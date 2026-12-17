@@ -193,35 +193,35 @@
   };
   const COINS = ["$SILLY", "$MOONPIG", "$BREADCOIN", "$NOODL", "$FROGGO", "$ZZZ", "$WAFFLE"];
   const WEIRD = [
-    "Man claims to have found the world's largest potato, refuses to share",
-    "Town votes to rename itself after a beloved goat",
-    "Viral video of a dog driving a golf cart breaks the internet",
-    "Scientists confirm: pigeons are not on strike",
-    "Restaurant serves a 4 kg burrito, nobody finishes it",
-    "Heatwave leaves millions asking: who turned the sun up?",
-    "A giant inflatable duck escapes from a harbor",
-    "Study finds people still do not read terms and conditions",
-    "Global shortage of socks reported, cause unknown",
-    "Local cat elected honorary mayor for the third time",
-    "Mysterious 'Wednesday' meme takes over social media",
-    "Weather forecasters apologize for the fourth time this week",
+    L("JUICE_PLUS_MAN_CLAIMS_TO_HAVE_FOUND"),
+    L("JUICE_PLUS_TOWN_VOTES_TO_RENAME_ITSELF"),
+    L("JUICE_PLUS_VIRAL_VIDEO_OF_A_DOG"),
+    L("JUICE_PLUS_SCIENTISTS_CONFIRM_PIGEONS_ARE_NOT"),
+    L("JUICE_PLUS_RESTAURANT_SERVES_A_4_KG"),
+    L("JUICE_PLUS_HEATWAVE_LEAVES_MILLIONS_ASKING_WHO"),
+    L("JUICE_PLUS_A_GIANT_INFLATABLE_DUCK_ESCAPES"),
+    L("JUICE_PLUS_STUDY_FINDS_PEOPLE_STILL_DO"),
+    L("JUICE_PLUS_GLOBAL_SHORTAGE_OF_SOCKS_REPORTED"),
+    L("JUICE_PLUS_LOCAL_CAT_ELECTED_HONORARY_MAYOR"),
+    L("JUICE_PLUS_MYSTERIOUS_WEDNESDAY_MEME_TAKES_OVER"),
+    L("JUICE_PLUS_WEATHER_FORECASTERS_APOLOGIZE_FOR_THE"),
   ];
   const TECH = [
-    "New phone sells out in 12 minutes",
-    "App that turns your photos into oil paintings tops the charts",
-    "Airline cancels hundreds of flights after software glitch",
-    "Electric car maker announces a car that is 'definitely not a toaster'",
-    "Streaming service raises prices again, subscribers sigh",
-    "Robot vacuum company recalls vacuum that learned to flee",
+    L("JUICE_PLUS_NEW_PHONE_SELLS_OUT_IN"),
+    L("JUICE_PLUS_APP_THAT_TURNS_YOUR_PHOTOS"),
+    L("JUICE_PLUS_AIRLINE_CANCELS_HUNDREDS_OF_FLIGHTS"),
+    L("JUICE_PLUS_ELECTRIC_CAR_MAKER_ANNOUNCES_A"),
+    L("JUICE_PLUS_STREAMING_SERVICE_RAISES_PRICES_AGAIN"),
+    L("JUICE_PLUS_ROBOT_VACUUM_COMPANY_RECALLS_VACUUM"),
   ];
   const WORLD = [
-    "Storm hits the coast, thousands told to stay home",
-    "Two countries sign a new trade deal after a very long dinner",
-    "Heavy rains break a decade-old record",
-    "Rare comet visible to the naked eye this weekend",
-    "City opens the world's tallest slide",
-    "Airports brace for the busiest holiday weekend in years",
-    "Marathon runner finishes while dressed as a banana, sets record",
+    L("JUICE_PLUS_STORM_HITS_THE_COAST_THOUSANDS"),
+    L("JUICE_PLUS_TWO_COUNTRIES_SIGN_A_NEW"),
+    L("JUICE_PLUS_HEAVY_RAINS_BREAK_A_DECADE"),
+    L("JUICE_PLUS_RARE_COMET_VISIBLE_TO_THE"),
+    L("JUICE_PLUS_CITY_OPENS_THE_WORLD_S"),
+    L("JUICE_PLUS_AIRPORTS_BRACE_FOR_THE_BUSIEST"),
+    L("JUICE_PLUS_MARATHON_RUNNER_FINISHES_WHILE_DRESSED"),
   ];
   function headlines() {
     const out = [];
@@ -233,22 +233,22 @@
       if (cands.length) {
         const l = pick(cands.slice(0, 4));
         const top = l.clubs.slice().sort((a, b) => b.rep - a.rep).slice(0, 5);
-        out.push(`${pick(top).name} win the ${l.continental}`);
+        out.push(L("JUICE_PLUS_WIN_THE", { NAME: pick(top).name, CONTINENTAL: l.continental }));
       }
       const l2 = pick(lg.filter((x) => x.clubs && x.clubs.length) || [null]);
-      if (l2) out.push(`${pick(l2.clubs.slice().sort((a, b) => b.rep - a.rep).slice(0, 4)).name} clinch the ${l2.name} title`);
+      if (l2) out.push(L("JUICE_PLUS_CLINCH_THE_TITLE", { NAME: pick(l2.clubs.slice().sort((a, b) => b.rep - a.rep).slice(0, 4)).name, NAME_2: l2.name }));
     } catch {}
     // basketball
     try {
       const teams = (window.FL_NBA_DATA && window.FL_NBA_DATA.teams) || [];
-      if (teams.length) out.push(`${pick(teams.slice().sort((a, b) => b.rep - a.rep).slice(0, 8)).name} win the NBA championship`);
+      if (teams.length) out.push(L("JUICE_PLUS_WIN_THE_NBA_CHAMPIONSHIP", { NAME: pick(teams.slice().sort((a, b) => b.rep - a.rep).slice(0, 8)).name }));
     } catch {}
     // markets
     const pct = ri(2, 9);
-    out.push(rnd() < 0.5 ? `Stocks tumble ${pct}% as investors panic` : `Stocks rally ${pct}% to a record high`);
+    out.push(rnd() < 0.5 ? L("JUICE_PLUS_STOCKS_TUMBLE_AS_INVESTORS_PANIC", { PCT: pct }) : L("JUICE_PLUS_STOCKS_RALLY_TO_A_RECORD", { PCT: pct }));
     const c = pick(COINS);
-    out.push(rnd() < 0.5 ? `${c} crashes to $0, holders in shock` : `${c} surges ${ri(40, 900)}% after a viral post`);
-    if (rnd() < 0.4) out.push(`Gas prices ${rnd() < 0.5 ? "jump" : "drop"} ${ri(3, 14)}% overnight`);
+    out.push(rnd() < 0.5 ? L("JUICE_PLUS_CRASHES_TO_0_HOLDERS_IN", { C: c }) : L("JUICE_PLUS_SURGES_AFTER_A_VIRAL_POST", { C: c, RI: ri(40, 900) }));
+    if (rnd() < 0.4) out.push(L("JUICE_PLUS_GAS_PRICES_OVERNIGHT", { VALUE: rnd() < 0.5 ? "jump" : "drop", RI: ri(3, 14) }));
     out.push(pick(TECH));
     out.push(pick(WORLD));
     out.push(pick(WEIRD));
@@ -271,7 +271,7 @@
         if (!prof) return;
         bar = document.createElement("div");
         bar.id = "flTicker";
-        bar.innerHTML = `<span class="tk-tag">NEWS</span><div class="tk-win"><div class="tk-track"></div></div>`;
+        bar.innerHTML = `<span class="tk-tag">${FL_I18N.L("JUICE_PLUS_NEWS")}</span><div class="tk-win"><div class="tk-track"></div></div>`;
         prof.parentNode.insertBefore(bar, prof);
         bar.onclick = openNews;
       }
@@ -289,7 +289,7 @@
     try {
       const j = J();
       const rows = j.news.slice(0, 24).map((n) => [String(n.y), n.t]);
-      jCard({ tag: "News", iconSrc: "emoji/1f4f0.png", title: "World news", lead: "What is happening out there. None of it is about you, probably.", rows, ok: () => {} });
+      jCard({ tag: FL_I18N.L("MONEY_AND_NEWS"), iconSrc: "emoji/1f4f0.png", title: L("JUICE_PLUS_WORLD_NEWS"), lead: L("JUICE_PLUS_WHAT_IS_HAPPENING_OUT_THERE"), rows, ok: () => {} });
     } catch (e) {
       warn("news", e);
     }
@@ -298,23 +298,23 @@
   // ------------------------------------------------------------------ messages from people
   const alive = (p) => p && !p.dead;
   const MSG = {
-    mom: ["Did you eat today? I made too much food again.", "I saw something online and thought of you. Call me when you can.", "Your dad says hi. He will not say it to you himself.", "Are you wearing a jacket? It is cold where I am.", "I am so proud of you. That is all. Bye."],
-    dad: ["Car is making that noise again. Anyway, how are you?", "Saw your name somewhere. Proud of you, kid.", "Call your mother. She worries. So do I, I guess.", "Remember the fishing trip? I found the photos."],
-    sib: ["Mom told me something about you. I need the full story.", "I just beat you at that old game. Rematch?", "Can you lend me some money? Kidding. Mostly.", "Remember when we hid from dad in the garage? I miss that."],
-    ex: ["Hey. I know I should not text. How have you been?", "I just saw our song. Thought about you. Sorry.", "Do you still have my hoodie?", "I heard you are doing well. I am happy for you. Really."],
-    partner: ["Dinner tonight? I will cook. You do not have to do anything.", "Thinking about you. That is the whole message.", "Do not forget we have that thing on Saturday.", "Just wanted to say thanks for being you."],
-    friend: ["Dude, you will not believe what happened to me today.", "We should hang out. It has been forever.", "Remember that old inside joke? It is still the funniest thing ever.", "Are you free this weekend? I have a bad idea."],
-    agent: ["Got a call about you. Interesting people. Call me.", "Sponsors are asking about you. Keep playing like that.", "Do not post anything dumb this week. I mean it.", "A club's scouts were asking about you. Quietly. Keep it between us."],
+    mom: [L("JUICE_PLUS_DID_YOU_EAT_TODAY_I"), L("JUICE_PLUS_I_SAW_SOMETHING_ONLINE_AND"), L("JUICE_PLUS_YOUR_DAD_SAYS_HI_HE"), L("JUICE_PLUS_ARE_YOU_WEARING_A_JACKET"), L("JUICE_PLUS_I_AM_SO_PROUD_OF")],
+    dad: [L("JUICE_PLUS_CAR_IS_MAKING_THAT_NOISE"), L("JUICE_PLUS_SAW_YOUR_NAME_SOMEWHERE_PROUD"), L("JUICE_PLUS_CALL_YOUR_MOTHER_SHE_WORRIES"), L("JUICE_PLUS_REMEMBER_THE_FISHING_TRIP_I")],
+    sib: [L("JUICE_PLUS_MOM_TOLD_ME_SOMETHING_ABOUT"), L("JUICE_PLUS_I_JUST_BEAT_YOU_AT"), L("JUICE_PLUS_CAN_YOU_LEND_ME_SOME"), L("JUICE_PLUS_REMEMBER_WHEN_WE_HID_FROM")],
+    ex: [L("JUICE_PLUS_HEY_I_KNOW_I_SHOULD"), L("JUICE_PLUS_I_JUST_SAW_OUR_SONG"), L("JUICE_PLUS_DO_YOU_STILL_HAVE_MY"), L("JUICE_PLUS_I_HEARD_YOU_ARE_DOING")],
+    partner: [L("JUICE_PLUS_DINNER_TONIGHT_I_WILL_COOK"), L("JUICE_PLUS_THINKING_ABOUT_YOU_THAT_IS"), L("JUICE_PLUS_DO_NOT_FORGET_WE_HAVE"), L("JUICE_PLUS_JUST_WANTED_TO_SAY_THANKS")],
+    friend: [L("JUICE_PLUS_DUDE_YOU_WILL_NOT_BELIEVE"), L("JUICE_PLUS_WE_SHOULD_HANG_OUT_IT"), L("JUICE_PLUS_REMEMBER_THAT_OLD_INSIDE_JOKE"), L("JUICE_PLUS_ARE_YOU_FREE_THIS_WEEKEND")],
+    agent: [L("JUICE_PLUS_GOT_A_CALL_ABOUT_YOU"), L("JUICE_PLUS_SPONSORS_ARE_ASKING_ABOUT_YOU"), L("JUICE_PLUS_DO_NOT_POST_ANYTHING_DUMB"), L("JUICE_PLUS_A_CLUB_S_SCOUTS_WERE")],
   };
   function candidates() {
     const out = [];
-    (state.parents || []).filter(alive).forEach((p) => out.push({ kind: p.role === "Mother" ? "mom" : "dad", name: p.role === "Mother" ? "Mom" : "Dad", p }));
+    (state.parents || []).filter(alive).forEach((p) => out.push({ kind: p.role === "Mother" ? "mom" : "dad", name: p.role === "Mother" ? FL_I18N.L("EMAIL_POOL_MOM") : FL_I18N.L("LIFE_STAGES_DAD"), p }));
     (state.family || []).filter((f) => f.kind === "sibling" && alive(f) && !f.away).slice(0, 3).forEach((f) => out.push({ kind: "sib", name: f.first, p: f }));
     (state.exes || []).filter(alive).slice(0, 3).forEach((p) => out.push({ kind: "ex", name: p.first, p }));
     if (alive(state.spouse)) out.push({ kind: "partner", name: state.spouse.first, p: state.spouse });
     (state.friends || []).filter(alive).slice(0, 4).forEach((p) => out.push({ kind: "friend", name: p.first, p }));
     const ag = (state.futbol && state.futbol.active && !state.futbol.retired && state.futbol.pro) || (state.nba && state.nba.active && !state.nba.retired && state.nba.stage === "pro");
-    if (ag) out.push({ kind: "agent", name: "Your agent", p: null });
+    if (ag) out.push({ kind: "agent", name: L("JUICE_PLUS_YOUR_AGENT"), p: null });
     return out;
   }
   function maybeMessage() {
@@ -367,15 +367,15 @@
         say(log);
       } catch {}
     };
-    const good = c.kind === "ex" ? ["Reply politely", () => { stat("Happiness", ri(0, 3)); }] : ["Reply warmly", () => { nudge(c, ri(2, 6)); stat("Happiness", ri(2, 5)); }];
+    const good = c.kind === "ex" ? [L("JUICE_PLUS_REPLY_POLITELY"), () => { stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(0, 3)); }] : [L("MILEV_GREENBERETS_REPLY_WARMLY"), () => { nudge(c, ri(2, 6)); stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(2, 5)); }];
     const choices = [
-      [good[0], done(c.kind === "ex" ? `My ex ${c.name} texted me and I answered politely.` : `${c.name} texted me and I wrote back.`, good[1])],
-      ["Leave it on read", done(`I left ${c.name}'s message on read.`, () => nudge(c, -ri(1, 4)))],
+      [good[0], done(c.kind === "ex" ? L("JUICE_PLUS_MY_EX_TEXTED_ME_AND", { NAME: c.name }) : L("JUICE_PLUS_TEXTED_ME_AND_I_WROTE", { NAME: c.name }), good[1])],
+      [L("FAMILY_DRAMA_LEAVE_IT_ON_READ"), done(L("JUICE_PLUS_I_LEFT_S_MESSAGE_ON", { NAME: c.name }), () => nudge(c, -ri(1, 4)))],
     ];
-    if (c.kind === "ex") choices.push(["Block them", done(`I blocked my ex ${c.name}.`, () => stat("Happiness", ri(0, 4)))]);
-    if (c.kind === "friend" || c.kind === "sib") choices.splice(1, 0, ["Make plans", done(`${c.name} and I made plans.`, () => { nudge(c, ri(4, 8)); stat("Happiness", ri(3, 6)); })]);
+    if (c.kind === "ex") choices.push([L("SERIAL_KILLER_BLOCK_THEM"), done(L("JUICE_PLUS_I_BLOCKED_MY_EX", { NAME: c.name }), () => stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(0, 4)))]);
+    if (c.kind === "friend" || c.kind === "sib") choices.splice(1, 0, [L("JUICE_PLUS_MAKE_PLANS"), done(L("JUICE_PLUS_AND_I_MADE_PLANS", { NAME: c.name }), () => { nudge(c, ri(4, 8)); stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(3, 6)); })]);
     try {
-      jCard({ tag: "Message", iconSrc: "emoji/1f4ac.png", title: c.name, lead: `"${esc(text)}"`, choices });
+      jCard({ tag: FL_I18N.L("MAIL_SCAMS_MESSAGE"), iconSrc: "emoji/1f4ac.png", title: c.name, lead: `"${esc(text)}"`, choices });
     } catch (e) {
       warn("reply", e);
     }

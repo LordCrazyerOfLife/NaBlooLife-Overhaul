@@ -17,176 +17,176 @@
     },
     a = (a) => e(t[a] || "1f3ac"),
     o = [
-      "The Ninth Element",
-      "Illegally Blonde",
-      "30 Going On 13",
-      "Fear of Clothing in Las Vegas",
-      "Were We There?",
-      "Mermaid of the Light",
-      "A Doozy in Djibouti",
-      "The Norwegian Candidate",
-      "Homies",
-      "Untrue Grit",
-      "Pulp Friction",
-      "The Dark Night Shift",
-      "Jurassic Parking",
-      "Saving Private Brian",
-      "The Silence of the Clams",
-      "Gone with the Windbreaker",
-      "Back to the Futon",
-      "The Godmother",
-      "Forrest Jump",
-      "Titanic Two: The Iceberg Returns",
-      "Planet of the Grapes",
-      "Raiders of the Lost Bark",
-      "Good Will Bunting",
-      "The Wizard of Ozzie",
-      "No Country for Young Men",
-      "The Fast and the Curious",
-      "Mean Ghouls",
-      "Toy Saga",
-      "Finding Nemesis",
-      "Kung Fu Pandemonium",
-      "The Grand Budapest Motel",
-      "Inception Deception",
-      "Mad Max: Furry Road",
-      "Lord of the Kings",
-      "Harry Potter and the Missing Sock",
-      "The Social Notwork",
-      "Avatar: The Way of Wetness",
-      "Get Outta Here",
-      "Knives Down",
-      "Dune Buggy",
-      "La La Landlord",
-      "The Revenant Returns",
-      "Whiplash Lite",
-      "Bird Box Office",
-      "A Quiet Place to Nap",
-      "Top Gun: Maverick's Mom",
-      "Do You Know the Way?",
-      "Romeo & Juliet",
-      "Night at the Mausoleum",
-      "The Hangunder",
-      "Superbadder",
-      "Step Brothers-in-Law",
-      "Bridesmaids of Honor",
-      "The Notebook Pro",
-      "Pirates of the Carry-On",
-      "Men in Beige",
-      "Ghostbusted",
-      "The Matrix Revolts",
-      "Interstellar Overdrive",
+      FL_I18N.L("ACTING_THE_NINTH_ELEMENT"),
+      FL_I18N.L("ACTING_ILLEGALLY_BLONDE"),
+      FL_I18N.L("ACTING_30_GOING_ON_13"),
+      FL_I18N.L("ACTING_FEAR_OF_CLOTHING_IN_LAS"),
+      FL_I18N.L("ACTING_WERE_WE_THERE"),
+      FL_I18N.L("ACTING_MERMAID_OF_THE_LIGHT"),
+      FL_I18N.L("ACTING_A_DOOZY_IN_DJIBOUTI"),
+      FL_I18N.L("ACTING_THE_NORWEGIAN_CANDIDATE"),
+      FL_I18N.L("ACTING_HOMIES"),
+      FL_I18N.L("ACTING_UNTRUE_GRIT"),
+      FL_I18N.L("ACTING_PULP_FRICTION"),
+      FL_I18N.L("ACTING_THE_DARK_NIGHT_SHIFT"),
+      FL_I18N.L("ACTING_JURASSIC_PARKING"),
+      FL_I18N.L("ACTING_SAVING_PRIVATE_BRIAN"),
+      FL_I18N.L("ACTING_THE_SILENCE_OF_THE_CLAMS"),
+      FL_I18N.L("ACTING_GONE_WITH_THE_WINDBREAKER"),
+      FL_I18N.L("ACTING_BACK_TO_THE_FUTON"),
+      FL_I18N.L("ACTING_THE_GODMOTHER"),
+      FL_I18N.L("ACTING_FORREST_JUMP"),
+      FL_I18N.L("ACTING_TITANIC_TWO_THE_ICEBERG_RETURNS"),
+      FL_I18N.L("ACTING_PLANET_OF_THE_GRAPES"),
+      FL_I18N.L("ACTING_RAIDERS_OF_THE_LOST_BARK"),
+      FL_I18N.L("ACTING_GOOD_WILL_BUNTING"),
+      FL_I18N.L("ACTING_THE_WIZARD_OF_OZZIE"),
+      FL_I18N.L("ACTING_NO_COUNTRY_FOR_YOUNG_MEN"),
+      FL_I18N.L("ACTING_THE_FAST_AND_THE_CURIOUS"),
+      FL_I18N.L("ACTING_MEAN_GHOULS"),
+      FL_I18N.L("ACTING_TOY_SAGA"),
+      FL_I18N.L("ACTING_FINDING_NEMESIS"),
+      FL_I18N.L("ACTING_KUNG_FU_PANDEMONIUM"),
+      FL_I18N.L("ACTING_THE_GRAND_BUDAPEST_MOTEL"),
+      FL_I18N.L("ACTING_INCEPTION_DECEPTION"),
+      FL_I18N.L("ACTING_MAD_MAX_FURRY_ROAD"),
+      FL_I18N.L("ACTING_LORD_OF_THE_KINGS"),
+      FL_I18N.L("ACTING_HARRY_POTTER_AND_THE_MISSING"),
+      FL_I18N.L("ACTING_THE_SOCIAL_NOTWORK"),
+      FL_I18N.L("ACTING_AVATAR_THE_WAY_OF_WETNESS"),
+      FL_I18N.L("ACTING_GET_OUTTA_HERE"),
+      FL_I18N.L("ACTING_KNIVES_DOWN"),
+      FL_I18N.L("ACTING_DUNE_BUGGY"),
+      FL_I18N.L("ACTING_LA_LA_LANDLORD"),
+      FL_I18N.L("ACTING_THE_REVENANT_RETURNS"),
+      FL_I18N.L("ACTING_WHIPLASH_LITE"),
+      FL_I18N.L("ACTING_BIRD_BOX_OFFICE"),
+      FL_I18N.L("ACTING_A_QUIET_PLACE_TO_NAP"),
+      FL_I18N.L("ACTING_TOP_GUN_MAVERICK_S_MOM"),
+      FL_I18N.L("ACTING_DO_YOU_KNOW_THE_WAY"),
+      FL_I18N.L("ACTING_ROMEO_JULIET"),
+      FL_I18N.L("ACTING_NIGHT_AT_THE_MAUSOLEUM"),
+      FL_I18N.L("TIMBER_METALS_THE_HANGUNDER"),
+      FL_I18N.L("ACTING_SUPERBADDER"),
+      FL_I18N.L("TIMBER_METALS_STEP_BROTHERS_IN_LAW"),
+      FL_I18N.L("ACTING_BRIDESMAIDS_OF_HONOR"),
+      FL_I18N.L("ACTING_THE_NOTEBOOK_PRO"),
+      FL_I18N.L("ACTING_PIRATES_OF_THE_CARRY_ON"),
+      FL_I18N.L("ACTING_MEN_IN_BEIGE"),
+      FL_I18N.L("ACTING_GHOSTBUSTED"),
+      FL_I18N.L("ACTING_THE_MATRIX_REVOLTS"),
+      FL_I18N.L("ACTING_INTERSTELLAR_OVERDRIVE"),
       "Spider-Mann",
-      "Iron Woman",
-      "The Incredible Sulk",
-      "Paw Patrol: The Reckoning",
+      FL_I18N.L("ACTING_IRON_WOMAN"),
+      FL_I18N.L("ACTING_THE_INCREDIBLE_SULK"),
+      FL_I18N.L("ACTING_PAW_PATROL_THE_RECKONING"),
     ],
     i = [
-      "The Golden Pearls",
-      "Seamstresses Who Thread",
-      "Breaking Bread",
-      "Stranger Tings",
-      "Game of Phones",
-      "The Office Party",
-      "Friends with Benefits Package",
-      "Grey's Autonomy",
-      "The Walking Bread",
-      "Better Call Paul",
-      "Parks and Regulation",
-      "How I Met Your Brother",
-      "Two and a Half Mean Men",
-      "Law & Ordering Takeout",
-      "The Big Bang Thesis",
-      "Sons of Anarchy Junior",
-      "Desperate Housepets",
-      "Squid Games Night",
-      "Mad Women",
-      "The Crown Jewels",
-      "Succession Planning",
-      "Ted Lassoed",
+      FL_I18N.L("ACTING_THE_GOLDEN_PEARLS"),
+      FL_I18N.L("ACTING_SEAMSTRESSES_WHO_THREAD"),
+      FL_I18N.L("ACTING_BREAKING_BREAD"),
+      FL_I18N.L("ACTING_STRANGER_TINGS"),
+      FL_I18N.L("ACTING_GAME_OF_PHONES"),
+      FL_I18N.L("ACTING_THE_OFFICE_PARTY"),
+      FL_I18N.L("ACTING_FRIENDS_WITH_BENEFITS_PACKAGE"),
+      FL_I18N.L("ACTING_GREY_S_AUTONOMY"),
+      FL_I18N.L("ACTING_THE_WALKING_BREAD"),
+      FL_I18N.L("ACTING_BETTER_CALL_PAUL"),
+      FL_I18N.L("ACTING_PARKS_AND_REGULATION"),
+      FL_I18N.L("ACTING_HOW_I_MET_YOUR_BROTHER"),
+      FL_I18N.L("ACTING_TWO_AND_A_HALF_MEAN"),
+      FL_I18N.L("ACTING_LAW_ORDERING_TAKEOUT"),
+      FL_I18N.L("ACTING_THE_BIG_BANG_THESIS"),
+      FL_I18N.L("ACTING_SONS_OF_ANARCHY_JUNIOR"),
+      FL_I18N.L("ACTING_DESPERATE_HOUSEPETS"),
+      FL_I18N.L("ACTING_SQUID_GAMES_NIGHT"),
+      FL_I18N.L("ACTING_MAD_WOMEN"),
+      FL_I18N.L("ACTING_THE_CROWN_JEWELS"),
+      FL_I18N.L("ACTING_SUCCESSION_PLANNING"),
+      FL_I18N.L("ACTING_TED_LASSOED"),
     ],
     n = [
-      "Atlas Pictures",
-      "Silver Lake Studios",
-      "Crescent Films",
-      "Northstar Entertainment",
-      "Bluebird Studios",
-      "Harbor Light Pictures",
-      "Golden Gate Films",
-      "Meridian Pictures",
-      "Redwood Studios",
-      "Summit Peak Films",
-      "Orchid Pictures",
-      "Lantern Films",
-      "Chicago Studios",
-      "Atlanta Films",
+      FL_I18N.L("ACTING_ATLAS_PICTURES"),
+      FL_I18N.L("ACTING_SILVER_LAKE_STUDIOS"),
+      FL_I18N.L("ACTING_CRESCENT_FILMS"),
+      FL_I18N.L("ACTING_NORTHSTAR_ENTERTAINMENT"),
+      FL_I18N.L("ACTING_BLUEBIRD_STUDIOS"),
+      FL_I18N.L("ACTING_HARBOR_LIGHT_PICTURES"),
+      FL_I18N.L("ACTING_GOLDEN_GATE_FILMS"),
+      FL_I18N.L("ACTING_MERIDIAN_PICTURES"),
+      FL_I18N.L("ACTING_REDWOOD_STUDIOS"),
+      FL_I18N.L("ACTING_SUMMIT_PEAK_FILMS"),
+      FL_I18N.L("ACTING_ORCHID_PICTURES"),
+      FL_I18N.L("ACTING_LANTERN_FILMS"),
+      FL_I18N.L("ACTING_CHICAGO_STUDIOS"),
+      FL_I18N.L("ACTING_ATLANTA_FILMS"),
     ],
     s = [
-      "Beacon Broadcasting",
-      "Channel Nine Network",
-      "Vista TV",
-      "Prime Channel",
-      "Liberty Broadcasting Company",
-      "Paragon Network",
+      FL_I18N.L("ACTING_BEACON_BROADCASTING"),
+      FL_I18N.L("ACTING_CHANNEL_NINE_NETWORK"),
+      FL_I18N.L("ACTING_VISTA_TV"),
+      FL_I18N.L("ACTING_PRIME_CHANNEL"),
+      FL_I18N.L("ACTING_LIBERTY_BROADCASTING_COMPANY"),
+      FL_I18N.L("ACTING_PARAGON_NETWORK"),
     ],
     r = ["StarStream", "Streamline+", "FlixHub", "WaveTV"],
     l = [
-      "A Flight Attendant",
-      "A Waiter",
-      "Cop #2",
-      "A Barista",
-      "A Nurse",
-      "Taxi Driver",
-      "A Bank Teller",
-      "Party Guest",
-      "A Security Guard",
-      "Student #3",
-      "A Reporter",
-      "Mall Shopper",
+      FL_I18N.L("ACTING_A_FLIGHT_ATTENDANT"),
+      FL_I18N.L("ACTING_A_WAITER"),
+      FL_I18N.L("ACTING_COP_2"),
+      FL_I18N.L("ACTING_A_BARISTA"),
+      FL_I18N.L("ACTING_A_NURSE"),
+      FL_I18N.L("ACTING_TAXI_DRIVER"),
+      FL_I18N.L("ACTING_A_BANK_TELLER"),
+      FL_I18N.L("KID_SOCIAL_PARTY_GUEST"),
+      FL_I18N.L("ACTING_A_SECURITY_GUARD"),
+      FL_I18N.L("ACTING_STUDENT_3"),
+      FL_I18N.L("ACTING_A_REPORTER"),
+      FL_I18N.L("ACTING_MALL_SHOPPER"),
     ],
     c = [
-      "not worth watching past the title screen",
-      "a crime against cinema",
-      "two hours they will never get back",
-      "a masterclass in what not to do",
+      FL_I18N.L("ACTING_NOT_WORTH_WATCHING_PAST_THE"),
+      FL_I18N.L("ACTING_A_CRIME_AGAINST_CINEMA"),
+      FL_I18N.L("ACTING_TWO_HOURS_THEY_WILL_NEVER"),
+      FL_I18N.L("ACTING_A_MASTERCLASS_IN_WHAT_NOT"),
     ],
     d = [
-      "perfectly fine popcorn fun",
-      "forgettable, but harmless",
-      "better than it had any right to be",
-      "a decent way to spend a Friday night",
+      FL_I18N.L("ACTING_PERFECTLY_FINE_POPCORN_FUN"),
+      FL_I18N.L("ACTING_FORGETTABLE_BUT_HARMLESS"),
+      FL_I18N.L("ACTING_BETTER_THAN_IT_HAD_ANY"),
+      FL_I18N.L("ACTING_A_DECENT_WAY_TO_SPEND"),
     ],
     h = [
-      "the cinematic equivalent of a warm hug",
-      "an instant classic",
-      "a career-defining triumph",
-      "the best film of the year",
+      FL_I18N.L("ACTING_THE_CINEMATIC_EQUIVALENT_OF_A"),
+      FL_I18N.L("ACTING_AN_INSTANT_CLASSIC"),
+      FL_I18N.L("ACTING_A_CAREER_DEFINING_TRIUMPH"),
+      FL_I18N.L("ACTING_THE_BEST_FILM_OF_THE"),
     ],
     u = [
-      { k: "guild", name: "Stage Guild Award", img: "acting/award1.png", pres: "the Stage Guild" },
-      { k: "reel", name: "Silver Reel Award", img: "acting/award2.png", pres: "the Film Critics Circle" },
-      { k: "statue", name: "Golden Statuette", img: "acting/award3.png", pres: "the Motion Picture Academy" },
-      { k: "crystal", name: "Crystal Star Award", img: "acting/award4.png", pres: "the Television Academy" },
-      { k: "laurel", name: "Lifetime Laurel", img: "acting/award5.png", pres: "the Hall of Fame" },
+      { k: "guild", name: FL_I18N.L("ACTING_STAGE_GUILD_AWARD"), img: "acting/award1.png", pres: FL_I18N.L("ACTING_THE_STAGE_GUILD") },
+      { k: "reel", name: FL_I18N.L("ACTING_SILVER_REEL_AWARD"), img: "acting/award2.png", pres: FL_I18N.L("ACTING_THE_FILM_CRITICS_CIRCLE") },
+      { k: "statue", name: FL_I18N.L("ACTING_GOLDEN_STATUETTE"), img: "acting/award3.png", pres: FL_I18N.L("ACTING_THE_MOTION_PICTURE_ACADEMY") },
+      { k: "crystal", name: FL_I18N.L("ACTING_CRYSTAL_STAR_AWARD"), img: "acting/award4.png", pres: FL_I18N.L("ACTING_THE_TELEVISION_ACADEMY") },
+      { k: "laurel", name: FL_I18N.L("ACTING_LIFETIME_LAUREL"), img: "acting/award5.png", pres: FL_I18N.L("ACTING_THE_HALL_OF_FAME") },
     ],
     p = [
-      "says he knows where all the big directors eat lunch and can easily get you an audition",
-      "claims he discovered three Golden Statuette winners",
-      "says he has the private number of every casting director in town",
-      "promises to get you on a red carpet within a year",
-      "used to be a child star himself",
+      FL_I18N.L("ACTING_SAYS_HE_KNOWS_WHERE_ALL"),
+      FL_I18N.L("ACTING_CLAIMS_HE_DISCOVERED_THREE_GOLDEN"),
+      FL_I18N.L("ACTING_SAYS_HE_HAS_THE_PRIVATE"),
+      FL_I18N.L("ACTING_PROMISES_TO_GET_YOU_ON"),
+      FL_I18N.L("ACTING_USED_TO_BE_A_CHILD"),
     ],
     f = [
-      "Kevin Bacone",
-      "Meryl Strap",
-      "Tom Hankerchief",
-      "Scarlett Johanssen",
-      "Denzel Washingtown",
-      "Keanu Breeves",
-      "Emma Rockstone",
-      "Brad Pitts",
-      "Jennifer Lawrenz",
-      "Will Smithers",
+      FL_I18N.L("ACTING_KEVIN_BACONE"),
+      FL_I18N.L("ACTING_MERYL_STRAP"),
+      FL_I18N.L("ACTING_TOM_HANKERCHIEF"),
+      FL_I18N.L("ACTING_SCARLETT_JOHANSSEN"),
+      FL_I18N.L("ACTING_DENZEL_WASHINGTOWN"),
+      FL_I18N.L("ACTING_KEANU_BREEVES"),
+      FL_I18N.L("ACTING_EMMA_ROCKSTONE"),
+      FL_I18N.L("ACTING_BRAD_PITTS"),
+      FL_I18N.L("ACTING_JENNIFER_LAWRENZ"),
+      FL_I18N.L("ACTING_WILL_SMITHERS"),
     ],
     g = () =>
       (state.acting ||= {
@@ -204,7 +204,7 @@
       }),
     y = () => "acting" === state.talent,
     m = () => ("function" == typeof PG ? PG() : "f" === state.gender ? "f" : "m"),
-    k = () => ("f" === m() ? "Actress" : "Actor"),
+    k = () => ("f" === m() ? FL_I18N.L("ACTING_ACTRESS") : FL_I18N.L("JOBS_ACTOR")),
     w = () => (state.art && state.art.fameOn && state.art.fame) || 0,
     $ = (e) => g().did[e] === state.age,
     b = (e) => {
@@ -246,14 +246,14 @@
         (g().fameBank >= 10 || (a >= 2 && g().fameBank >= 3)) &&
           ((t.fameOn = !0),
           (t.fame = Math.max(t.fame || 0, Math.min(45, Math.max(4, Math.round(0.6 * g().fameBank))))),
-          say(`I became famous as ${x(k().toLowerCase())} ${k().toLowerCase()}.`),
+          say(FL_I18N.L("ACTING_I_BECAME_FAMOUS_AS", { X: x(k().toLowerCase()), TO_LOWER_CASE: k().toLowerCase() })),
           queuePopup(() =>
             notice(
-              "Famous",
-              `You are officially a famous ${k().toLowerCase()}!`,
+              FL_I18N.L("FAMILY_TREE_FAMOUS"),
+              FL_I18N.L("ACTING_YOU_ARE_OFFICIALLY_A_FAMOUS", { TO_LOWER_CASE: k().toLowerCase() }),
               null,
               !0,
-              `<div class="ev-bars nb"><b>Fame</b><i><u style="width:${Math.max(t.fame, 3)}%;background:${C}"></u></i></div>`,
+              `<div class="ev-bars nb"><b>${FL_I18N.L("SETUP_AND_FAME")}</b><i><u style="width:${Math.max(t.fame, 3)}%;background:${C}"></u></i></div>`,
             ),
           ));
       }
@@ -262,14 +262,14 @@
   }
   function R() {
     if (state.age < 18) return;
-    if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Actor")) return;
-    const e = w() >= 40 ? `Famous ${k()}` : k();
+    if (window.FL_CAREERS && !window.FL_CAREERS.canStart(FL_I18N.L("JOBS_ACTOR"))) return;
+    const e = w() >= 40 ? FL_I18N.L("ACTING_FAMOUS", { K: k() }) : k();
     state.job && state.job.acting
       ? (state.job.t = e)
       : ((state.job = {
           t: e,
-          c: "Film Studio",
-          emp: g().agent ? `${g().agent.first} ${g().agent.last} Talent` : "Freelance",
+          c: FL_I18N.L("JOBS_FILM_STUDIO"),
+          emp: g().agent ? FL_I18N.L("ACTING_TALENT", { FIRST: g().agent.first, LAST: g().agent.last }) : FL_I18N.L("JOBS_FREELANCE"),
           pay: 0,
           acting: !0,
           perf: 100,
@@ -282,34 +282,34 @@
         renderAvatar(),
         renderStats());
   }
-  MB_LIST.push(["acting", "Acting Classes", "Take acting classes", 5]),
+  MB_LIST.push(["acting", FL_I18N.L("ACTING_ACTING_CLASSES"), FL_I18N.L("ACTING_TAKE_ACTING_CLASSES"), 5]),
     (MB_DO.acting = () => {
       const e = g(),
         t = state.age < 18,
         a = t ? 0 : localPrice(600),
         o = e.skill;
       jCard({
-        tag: "Mind &amp; Body",
+        tag: `${FL_I18N.L("SPIRITS_AND_MIND")} &amp; ${FL_I18N.L("SPIRITS_AND_BODY")}`,
         iconSrc: "mind/acting.png",
-        title: "Acting Classes",
+        title: FL_I18N.L("ACTING_ACTING_CLASSES"),
         close: !0,
         lead: y()
-          ? "Enroll in acting classes! You were born with a talent for this."
-          : "Enroll in acting classes and learn the craft!",
-        rows: a ? [["Cost", usd(a)]] : [],
-        bars: [["Acting Skill", o]],
+          ? FL_I18N.L("ACTING_ENROLL_IN_ACTING_CLASSES_YOU")
+          : FL_I18N.L("ACTING_ENROLL_IN_ACTING_CLASSES_AND"),
+        rows: a ? [[FL_I18N.L("JOBS_AND_COST"), usd(a)]] : [],
+        bars: [[FL_I18N.L("ACTING_ACTING_SKILL"), o]],
         choices: [
           [
-            "Take an acting class",
+            FL_I18N.L("ACTING_TAKE_AN_ACTING_CLASS"),
             () => {
               if (t && !e.parentsOk) {
                 if (chance(y() ? 0.05 : 0.15))
                   return (
                     snapClose(),
-                    say("I asked my parents for acting classes, but they said no."),
-                    notice("Acting Classes", "Your parents won't pay for acting classes right now.", null, !0)
+                    say(FL_I18N.L("ACTING_I_ASKED_MY_PARENTS_FOR")),
+                    notice(FL_I18N.L("ACTING_ACTING_CLASSES"), FL_I18N.L("ACTING_YOUR_PARENTS_WON_T_PAY"), null, !0)
                   );
-                (e.parentsOk = !0), say("My parents signed me up for acting classes.");
+                (e.parentsOk = !0), say(FL_I18N.L("ACTING_MY_PARENTS_SIGNED_ME_UP"));
               }
               const i = () => {
                 (e.classN = e.classAge === state.age ? e.classN + 1 : 1), (e.classAge = state.age);
@@ -318,14 +318,14 @@
                   (e.skill = Math.min(100, o + t)),
                   (state.stats.Happiness = clamp(state.stats.Happiness + rint(0, 2))),
                   mbRes(
-                    pickR(["Break a leg", "And... action!", "Method acting", "Scene study", "Projection!"]),
+                    pickR([FL_I18N.L("ACTING_BREAK_A_LEG"), FL_I18N.L("ACTING_AND_ACTION"), FL_I18N.L("ACTING_METHOD_ACTING"), FL_I18N.L("ACTING_SCENE_STUDY"), FL_I18N.L("ACTING_PROJECTION")]),
                     pickR([
-                      "You practiced monologues and worked on your stage presence.",
-                      "You learned how to cry on command.",
-                      "You did improv games with your class.",
-                      "You studied script analysis and character work.",
-                    ]) + (y() ? "<br><br>Your teacher says you're a natural." : ""),
-                    { bars: [["Acting Skill", e.skill]], log: "I took an acting class." },
+                      FL_I18N.L("ACTING_YOU_PRACTICED_MONOLOGUES_AND_WORKED"),
+                      FL_I18N.L("ACTING_YOU_LEARNED_HOW_TO_CRY"),
+                      FL_I18N.L("ACTING_YOU_DID_IMPROV_GAMES_WITH"),
+                      FL_I18N.L("ACTING_YOU_STUDIED_SCRIPT_ANALYSIS_AND"),
+                    ]) + (y() ? `<br><br>${FL_I18N.L("ACTING_YOUR_TEACHER_SAYS_YOU_RE")}` : ""),
+                    { bars: [[FL_I18N.L("ACTING_ACTING_SKILL"), e.skill]], log: FL_I18N.L("ACTING_I_TOOK_AN_ACTING_CLASS") },
                   );
               };
               a ? mbPay(a, i) : i();
@@ -340,7 +340,7 @@
       t = sList.querySelector('[data-mb="acting"]');
     if (t && !t.classList.contains("dis")) {
       const e = t.querySelector(".t span");
-      e && (e.outerHTML = T("Skill", g().skill));
+      e && (e.outerHTML = T(FL_I18N.L("SPIRITS_AND_SKILL"), g().skill));
     }
     return e;
   };
@@ -362,11 +362,11 @@
   const E = window.openJobScreen;
   function N() {
     if (state.age < 5)
-      return notice("Acting", "You're too young to act. Try acting classes when you're 5.", null, !0);
+      return notice(FL_I18N.L("SETUP_AND_ACTING"), FL_I18N.L("ACTING_YOU_RE_TOO_YOUNG_TO"), null, !0);
     L(), q();
     const t = g();
     syncProfile(),
-      (sTitle.textContent = M() ? "JOB" : "ACTING"),
+      (sTitle.textContent = M() ? "JOB" : FL_I18N.L("ACTING_ACTING")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = M() ? openOccupation : openSpecialCareers);
@@ -379,50 +379,50 @@
       a(
         "me",
         "special/actor.png",
-        n ? `Child ${k()}` : w() >= 40 ? `Famous ${k()}` : k(),
-        T("Acting Skill", t.skill),
+        n ? FL_I18N.L("ACTING_CHILD", { K: k() }) : w() >= 40 ? FL_I18N.L("ACTING_FAMOUS", { K: k() }) : k(),
+        T(FL_I18N.L("ACTING_ACTING_SKILL"), t.skill),
         CHEV,
       ) +
-      a("fame", e("2b50"), "Fame", T("Fame", w(), C), "") +
-      '<div class="sec">Career</div>' +
+      a("fame", e("2b50"), FL_I18N.L("SETUP_AND_FAME"), T(FL_I18N.L("SETUP_AND_FAME"), w(), C), "") +
+      `<div class="sec">${FL_I18N.L("JOBS_AND_CAREER_2")}</div>` +
       a(
         "agent",
         e("1f4bc"),
-        t.agent ? `${t.agent.first} ${t.agent.last}` : "Talent Agent",
-        t.agent ? T("Agent Reputation", t.agent.rep) : "<span>Find someone to represent you</span>",
+        t.agent ? `${t.agent.first} ${t.agent.last}` : FL_I18N.L("ACTING_TALENT_AGENT"),
+        t.agent ? T(FL_I18N.L("ACTING_AGENT_REPUTATION"), t.agent.rep) : `<span>${FL_I18N.L("ACTING_FIND_SOMEONE_TO_REPRESENT_YOU")}</span>`,
         CHEV,
       ) +
       a(
         "aud",
         e("1f3ac"),
-        "Auditions",
-        `<span>${i >= 3 ? "No more auditions this year" : `${3 - i} audition${3 - i == 1 ? "" : "s"} left this year`}</span>`,
+        FL_I18N.L("ACTING_AUDITIONS"),
+        `<span>${i >= 3 ? FL_I18N.L("ACTING_NO_MORE_AUDITIONS_THIS_YEAR") : FL_I18N.L("ACTING_AUDITION_LEFT_THIS_YEAR", { VALUE: 3 - i, VALUE_2: 3 - i == 1 ? "" : "s" })}</span>`,
         CHEV,
         i >= 3,
       ) +
       a(
         "film",
         e("1f3a5"),
-        "In Production",
-        `<span>${o.length ? o.map((e) => e.title).join(", ") : "Nothing filming right now"}</span>`,
+        FL_I18N.L("ACTING_IN_PRODUCTION"),
+        `<span>${o.length ? o.map((e) => e.title).join(", ") : FL_I18N.L("ACTING_NOTHING_FILMING_RIGHT_NOW")}</span>`,
         "",
         !o.length,
       ) +
       a(
         "practice",
         e("1f4dd"),
-        "Practice Lines",
-        `<span>${$("practice") ? "You already practiced this year" : "Rehearse on your own"}</span>`,
+        FL_I18N.L("ACTING_PRACTICE_LINES"),
+        `<span>${$("practice") ? FL_I18N.L("ACTING_YOU_ALREADY_PRACTICED_THIS_YEAR") : FL_I18N.L("ACTING_REHEARSE_ON_YOUR_OWN")}</span>`,
         DOTS,
         $("practice"),
       ) +
-      a("classes", "mind/acting.png", "Acting Classes", "<span>Improve your skill</span>", CHEV) +
-      '<div class="sec">Your Work</div>' +
+      a("classes", "mind/acting.png", FL_I18N.L("ACTING_ACTING_CLASSES"), `<span>${FL_I18N.L("ACTING_IMPROVE_YOUR_SKILL")}</span>`, CHEV) +
+      `<div class="sec">${FL_I18N.L("ACTING_YOUR_WORK")}</div>` +
       a(
         "filmo",
         e("1f37f"),
-        "Filmography",
-        `<span>${t.films.length} project${1 === t.films.length ? "" : "s"}</span>`,
+        FL_I18N.L("ACTING_FILMOGRAPHY"),
+        `<span>${FL_I18N.L("ACTING_PROJECT", { LENGTH: t.films.length, VALUE: 1 === t.films.length ? "" : "s" })}</span>`,
         CHEV,
         !t.films.length,
       ) +
@@ -430,19 +430,19 @@
         "co",
         e("1f465"),
         "Co-workers",
-        `<span>${t.coworkers.length} people you've worked with</span>`,
+        `<span>${FL_I18N.L("ACTING_PEOPLE_YOU_VE_WORKED_WITH", { LENGTH: t.coworkers.length })}</span>`,
         CHEV,
         !t.coworkers.length,
       ) +
       a(
         "awards",
         "acting/award3.png",
-        "Awards",
-        `<span>${t.awards.length ? `${t.awards.length} won` : "No awards yet"}</span>`,
+        FL_I18N.L("WAR_AND_AWARDS"),
+        `<span>${t.awards.length ? FL_I18N.L("ACTING_WON", { LENGTH: t.awards.length }) : FL_I18N.L("ACTING_NO_AWARDS_YET")}</span>`,
         CHEV,
         !t.awards.length,
       ) +
-      (M() ? a("quit", "mafia/leave.png", "Quit Acting", "<span>Walk away from the business</span>") : "")),
+      (M() ? a("quit", "mafia/leave.png", FL_I18N.L("ACTING_QUIT_ACTING"), `<span>${FL_I18N.L("ACTING_WALK_AWAY_FROM_THE_BUSINESS")}</span>`) : "")),
       (sList.scrollTop = 0),
       sList.querySelectorAll("[data-ac]").forEach(
         (e) =>
@@ -469,20 +469,20 @@
   function V() {
     const e = g();
     jCard({
-      tag: "Acting",
+      tag: FL_I18N.L("SETUP_AND_ACTING"),
       iconSrc: "special/actor.png",
-      title: "Your Craft",
+      title: FL_I18N.L("ACTING_YOUR_CRAFT"),
       close: !0,
-      lead: `${e.skill >= 90 ? "Directors call you one of the finest actors of your generation." : e.skill >= 70 ? "You're a seriously skilled performer." : e.skill >= 40 ? "You're getting good. Keep training." : "You're still learning the basics."}${y() ? "<br><br>You were born with a talent for acting." : ""}`,
+      lead: `${e.skill >= 90 ? FL_I18N.L("ACTING_DIRECTORS_CALL_YOU_ONE_OF") : e.skill >= 70 ? FL_I18N.L("ACTING_YOU_RE_A_SERIOUSLY_SKILLED") : e.skill >= 40 ? FL_I18N.L("ACTING_YOU_RE_GETTING_GOOD_KEEP") : FL_I18N.L("ACTING_YOU_RE_STILL_LEARNING_THE")}${y() ? `<br><br>${FL_I18N.L("ACTING_YOU_WERE_BORN_WITH_A")}` : ""}`,
       rows: [
-        ["Projects", e.films.length],
-        ["Awards", e.awards.length],
-        ["Agent", e.agent ? `${e.agent.first} ${e.agent.last}` : "None"],
+        [FL_I18N.L("ACTING_PROJECTS"), e.films.length],
+        [FL_I18N.L("WAR_AND_AWARDS"), e.awards.length],
+        [FL_I18N.L("ACTING_AGENT"), e.agent ? `${e.agent.first} ${e.agent.last}` : FL_I18N.L("JOBS_NONE")],
       ],
       bars: [
-        ["Acting Skill", e.skill],
-        ["Looks", state.stats.Looks],
-        ["Fame", w()],
+        [FL_I18N.L("ACTING_ACTING_SKILL"), e.skill],
+        [FL_I18N.L("LIFE_EVENTS_LOOKS"), state.stats.Looks],
+        [FL_I18N.L("SETUP_AND_FAME"), w()],
       ],
       ok: () => {},
     });
@@ -492,13 +492,13 @@
     b("practice");
     const t = y() ? rint(3, 7) : rint(1, 3);
     (e.skill = Math.min(100, e.skill + t)),
-      say("I practiced my lines."),
+      say(FL_I18N.L("ACTING_I_PRACTICED_MY_LINES")),
       notice(
-        pickR(["To be or not to be", "Running lines", "Mirror work"]),
-        "You spent hours running monologues in front of a mirror.",
+        pickR([FL_I18N.L("ACTING_TO_BE_OR_NOT_TO"), FL_I18N.L("ACTING_RUNNING_LINES"), FL_I18N.L("ACTING_MIRROR_WORK")]),
+        FL_I18N.L("ACTING_YOU_SPENT_HOURS_RUNNING_MONOLOGUES"),
         N,
         !0,
-        `<div class="ev-bars nb"><b>Acting Skill</b><i><u style="width:${Math.max(e.skill, 2)}%;background:${barCol(e.skill)}"></u></i></div>`,
+        `<div class="ev-bars nb"><b>${FL_I18N.L("ACTING_ACTING_SKILL")}</b><i><u style="width:${Math.max(e.skill, 2)}%;background:${barCol(e.skill)}"></u></i></div>`,
       );
   }
   function D() {
@@ -506,7 +506,7 @@
     if (t.agent) {
       const a = t.agent;
       return jCard({
-        tag: "Acting",
+        tag: FL_I18N.L("SETUP_AND_ACTING"),
         person: {
           name: `${a.first} ${a.last}`,
           look: a.look,
@@ -515,29 +515,29 @@
           mood: "happy",
         },
         iconSrc: e("1f4bc"),
-        title: "Your Agent",
+        title: FL_I18N.L("ACTING_YOUR_AGENT"),
         close: !0,
-        lead: `${a.first} has represented you since you were ${a.hiredAt}.`,
+        lead: FL_I18N.L("ACTING_HAS_REPRESENTED_YOU_SINCE_YOU", { FIRST: a.first, HIRED_AT: a.hiredAt }),
         rows: [
-          ["Commission", `${a.comm}%`],
-          ["Famous Clients", a.clients],
+          [FL_I18N.L("JOBS_AND_COMMISSION"), `${a.comm}%`],
+          [FL_I18N.L("ACTING_FAMOUS_CLIENTS"), a.clients],
         ],
-        bars: [["Reputation", a.rep]],
+        bars: [[FL_I18N.L("CRIME_AND_REPUTATION"), a.rep]],
         choices: [
           [
-            "Fire them",
+            FL_I18N.L("ACTING_FIRE_THEM"),
             () => {
-              say(`I fired my agent, ${a.first} ${a.last}.`),
+              say(FL_I18N.L("ACTING_I_FIRED_MY_AGENT", { FIRST: a.first, LAST: a.last })),
                 (t.agent = null),
-                state.job && state.job.acting && (state.job.emp = "Freelance"),
-                notice("Fired", `You fired ${a.first}.`, N, !0);
+                state.job && state.job.acting && (state.job.emp = FL_I18N.L("JOBS_FREELANCE")),
+                notice(FL_I18N.L("WAR_AND_FIRED"), FL_I18N.L("ACTING_YOU_FIRED", { FIRST: a.first }), N, !0);
             },
           ],
-          ["Keep them", () => {}],
+          [FL_I18N.L("KID_EVENTS_KEEP_THEM"), () => {}],
         ],
       });
     }
-    if ($("agentHunt")) return notice("No callbacks", "No agents are returning your calls this year.", N, !0);
+    if ($("agentHunt")) return notice(FL_I18N.L("ACTING_NO_CALLBACKS"), FL_I18N.L("ACTING_NO_AGENTS_ARE_RETURNING_YOUR"), N, !0);
     b("agentHunt");
     const a = w() >= 50 ? 3 : t.skill >= 60 || w() >= 20 ? 2 : 1,
       o = chance(0.6) ? "m" : "f",
@@ -552,46 +552,46 @@
         yrs: n,
         comm: rint(10, 20),
         rep: S(rint(15, 45) + 15 * a + n / 2),
-        clients: chance(0.2 * a) ? pickR(f) : "None",
+        clients: chance(0.2 * a) ? pickR(f) : FL_I18N.L("JOBS_NONE"),
         hiredAt: state.age,
       },
       r = "f" === o ? "she" : "he",
-      l = "f" === o ? "She" : "He";
+      l = "f" === o ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
     jCard({
-      tag: "Acting",
+      tag: FL_I18N.L("SETUP_AND_ACTING"),
       person: { name: `${s.first} ${s.last}`, look: s.look, g: o, age: i, mood: "happy" },
       iconSrc: e("1f4bc"),
-      title: "Talent Agent",
+      title: FL_I18N.L("ACTING_TALENT_AGENT"),
       surprise: !0,
-      lead: `${"an" === x("f" === o ? "woman" : "guy") ? "An" : "A"} ${"f" === o ? "woman" : "guy"} named ${s.first} ${s.last} has offered to represent you as your agent.<br><br>${l} ${pickR(
+      lead: `${FL_I18N.L("ACTING_NAMED_HAS_OFFERED_TO_REPRESENT", { VALUE: "an" === x("f" === o ? "woman" : "guy") ? "An" : "A", VALUE_2: "f" === o ? "woman" : "guy", FIRST: s.first, LAST: s.last })}<br><br>${FL_I18N.L("ACTING_IF_YOU_HIRE", { L: l, REPLACE: pickR(
         p,
       )
         .replace(/\bhe\b/g, r)
         .replace(
           /\bhimself\b/g,
           "f" === o ? "herself" : "himself",
-        )} if you hire ${"f" === o ? "her" : "him"}.`,
+        ), VALUE: "f" === o ? "her" : "him" })}`,
       rows: [
-        ["Age", i],
-        ["Years of Experience", n],
-        ["Commission", `${s.comm}%`],
-        ["Famous Clients", s.clients],
+        [FL_I18N.L("GAME_HTML_AGE"), i],
+        [FL_I18N.L("ACTING_YEARS_OF_EXPERIENCE"), n],
+        [FL_I18N.L("JOBS_AND_COMMISSION"), `${s.comm}%`],
+        [FL_I18N.L("ACTING_FAMOUS_CLIENTS"), s.clients],
       ],
-      bars: [["Reputation", s.rep]],
+      bars: [[FL_I18N.L("CRIME_AND_REPUTATION"), s.rep]],
       choices: [
         [
-          "Hire " + ("f" === o ? "her" : "him"),
+          FL_I18N.L("ACTING_HIRE") + ("f" === o ? "her" : "him"),
           () => {
             (t.agent = s),
-              say(`I hired ${s.first} ${s.last} as my agent.`),
-              state.job && state.job.acting && (state.job.emp = `${s.first} ${s.last} Talent`),
-              notice("Hired", `${s.first} is your agent now. Expect better auditions.`, N, !0);
+              say(FL_I18N.L("ACTING_I_HIRED_AS_MY_AGENT", { FIRST: s.first, LAST: s.last })),
+              state.job && state.job.acting && (state.job.emp = FL_I18N.L("ACTING_TALENT", { FIRST: s.first, LAST: s.last })),
+              notice(FL_I18N.L("CRIME_AND_HIRED"), FL_I18N.L("ACTING_IS_YOUR_AGENT_NOW_EXPECT", { FIRST: s.first }), N, !0);
           },
         ],
         [
-          `Turn ${"f" === o ? "her" : "him"} down`,
+          FL_I18N.L("ACTING_TURN_DOWN", { VALUE: "f" === o ? "her" : "him" }),
           () => {
-            say(`I turned down a talent agent named ${s.first} ${s.last}.`);
+            say(FL_I18N.L("ACTING_I_TURNED_DOWN_A_TALENT", { FIRST: s.first, LAST: s.last }));
           },
         ],
       ],
@@ -607,7 +607,7 @@
       f = pickR(Object.keys(t)),
       y = (c ? 0.12 + c.rep / 400 : 0.03) + d / 220,
       k = (c ? 0.35 : 0.18) + d / 300,
-      $ = e || (chance(y) ? "Lead" : chance(k) ? "Supporting" : "Bit"),
+      $ = e || (chance(y) ? FL_I18N.L("ACTING_LEAD") : chance(k) ? FL_I18N.L("ACTING_SUPPORTING") : FL_I18N.L("ACTING_BIT")),
       b = m(),
       x = "Bit" === $ ? pickR(l) : `${uname(b)} ${any(LAST)}`,
       T = p ? (u >= 2013 && chance(0.4) ? pickR(r) : pickR(s)) : pickR(n),
@@ -623,7 +623,7 @@
       P = { first: uname(R), last: any(LAST), g: R, age: rint(32, 70) };
     return {
       id: ++a.seq,
-      kind: p ? "TV" : "Movie",
+      kind: p ? "TV" : FL_I18N.L("TIMBER_METALS_MOVIE"),
       title: p ? pickR(i) : pickR(o),
       genre: f,
       tier: $,
@@ -646,15 +646,15 @@
         e.board.list
       );
     })();
-    (sTitle.textContent = "AUDITIONS"),
+    (sTitle.textContent = FL_I18N.L("ACTING_AUDITIONS_2")),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = N),
       (sList.innerHTML =
-        '<div class="sec">Casting this year</div>' +
+        `<div class="sec">${FL_I18N.L("ACTING_CASTING_THIS_YEAR")}</div>` +
         e
           .map(
             (e, t) =>
-              `<div class="row${e.taken ? " dis" : ""}" data-pj="${t}"><img src="${a(e.genre)}"><div class="t"><b>${e.title} <em>(${e.tier} Role)</em></b>${T("Script Quality", e.quality)}</div>${e.taken ? "" : DOTS}</div>`,
+              `<div class="row${e.taken ? " dis" : ""}" data-pj="${t}"><img src="${a(e.genre)}"><div class="t"><b>${e.title} <em>(${e.tier} Role)</em></b>${T(FL_I18N.L("ACTING_SCRIPT_QUALITY"), e.quality)}</div>${e.taken ? "" : DOTS}</div>`,
           )
           .join("")),
       (sList.scrollTop = 0),
@@ -666,23 +666,23 @@
               (function (e) {
                 const t = "TV" === e.kind ? `${usd(e.pay)}/episode` : usd(e.pay);
                 jCard({
-                  tag: "TV" === e.kind ? "Television" : "Movie",
+                  tag: "TV" === e.kind ? FL_I18N.L("JOBS_TELEVISION") : FL_I18N.L("TIMBER_METALS_MOVIE"),
                   iconSrc: a(e.genre),
                   title: e.title,
                   close: () => O(),
-                  lead: `${e.studio} is casting ${"Bit" === e.tier ? "a bit part" : `the ${e.tier.toLowerCase()} role`} of ${e.char} in the ${e.genre.toLowerCase()} ${"TV" === e.kind ? "TV show" : "movie"} '${e.title}'.`,
+                  lead: FL_I18N.L("ACTING_IS_CASTING_OF_IN_THE", { STUDIO: e.studio, VALUE: "Bit" === e.tier ? FL_I18N.L("ACTING_A_BIT_PART") : FL_I18N.L("ACTING_THE_ROLE", { TO_LOWER_CASE: e.tier.toLowerCase() }), CHAR: e.char, TO_LOWER_CASE: e.genre.toLowerCase(), VALUE_2: "TV" === e.kind ? FL_I18N.L("ACTING_TV_SHOW") : "movie", TITLE: e.title }),
                   rows: [
-                    ["Role", `${e.char} (${e.tier})`],
-                    ["TV" === e.kind ? "TV Show" : "Movie", `${e.title} (${e.genre})`],
-                    ["Director", e.director],
-                    ["TV" === e.kind ? "Network" : "Producer", e.studio],
-                    ...("TV" === e.kind ? [["Episodes per Season", e.eps]] : [["Budget", usd(e.budget)]]),
-                    ["Pay", t],
+                    [FL_I18N.L("MUSICIAN_ROLE"), `${e.char} (${e.tier})`],
+                    ["TV" === e.kind ? FL_I18N.L("ACTING_TV_SHOW_2") : FL_I18N.L("TIMBER_METALS_MOVIE"), `${e.title} (${e.genre})`],
+                    [FL_I18N.L("ACTING_DIRECTOR"), e.director],
+                    ["TV" === e.kind ? FL_I18N.L("ACTING_NETWORK") : FL_I18N.L("ACTING_PRODUCER"), e.studio],
+                    ...("TV" === e.kind ? [[FL_I18N.L("ACTING_EPISODES_PER_SEASON"), e.eps]] : [[FL_I18N.L("ACTING_BUDGET"), usd(e.budget)]]),
+                    [FL_I18N.L("ACTING_PAY"), t],
                   ],
-                  bars: [["Script Quality", e.quality]],
+                  bars: [[FL_I18N.L("ACTING_SCRIPT_QUALITY"), e.quality]],
                   choices: [
                     [
-                      "Audition",
+                      FL_I18N.L("KID_EVENTS_AUDITION"),
                       () =>
                         (function (e) {
                           const t = g(),
@@ -692,8 +692,8 @@
                             t.aud.n >= 3)
                           )
                             return notice(
-                              "Too many auditions",
-                              "You've auditioned three times this year. Casting directors are getting tired of your face.",
+                              FL_I18N.L("ACTING_TOO_MANY_AUDITIONS"),
+                              FL_I18N.L("ACTING_YOU_VE_AUDITIONED_THREE_TIMES"),
                               N,
                               !0,
                             );
@@ -710,38 +710,38 @@
                               ),
                             );
                           say(
-                            `I auditioned for the ${e.tier.toLowerCase()} role of ${e.char} in '${e.title}'.`,
+                            FL_I18N.L("ACTING_I_AUDITIONED_FOR_THE_ROLE", { TO_LOWER_CASE: e.tier.toLowerCase(), CHAR: e.char, TITLE: e.title }),
                           );
                           const s = chance(n),
                             r =
                               i >= 80
-                                ? pickR(["Nailed it", "Standing ovation", "Showstopper"])
+                                ? pickR([FL_I18N.L("SALON_SURGERY_NAILED_IT"), FL_I18N.L("ACTING_STANDING_OVATION"), FL_I18N.L("MUSICIAN_SHOWSTOPPER")])
                                 : i >= 50
-                                  ? pickR(["Not bad", "Fingers crossed", "Decent read"])
-                                  : pickR(["Choked", "Forgot your lines", "Rough day"]);
+                                  ? pickR([FL_I18N.L("ACCOUNT_MARKET_NOT_BAD"), FL_I18N.L("MUSICIAN_FINGERS_CROSSED"), FL_I18N.L("ACTING_DECENT_READ")])
+                                  : pickR([FL_I18N.L("MUSICIAN_CHOKED"), FL_I18N.L("ACTING_FORGOT_YOUR_LINES"), FL_I18N.L("MUSICIAN_ROUGH_DAY")]);
                           notice(
                             r,
-                            `You auditioned for the role of ${e.char} in '${e.title}'.`,
+                            FL_I18N.L("ACTING_YOU_AUDITIONED_FOR_THE_ROLE", { CHAR: e.char, TITLE: e.title }),
                             () =>
                               setTimeout(
                                 () =>
                                   s
                                     ? F(e)
-                                    : (say(`I didn't get the part in '${e.title}'.`),
+                                    : (say(FL_I18N.L("ACTING_I_DIDN_T_GET_THE", { TITLE: e.title })),
                                       notice(
-                                        "Didn't get the part",
-                                        `${pickR(["The casting director went with someone else.", "They said you weren't right for the part.", "They decided to go with a bigger name.", "You never heard back."])}`,
+                                        FL_I18N.L("ACTING_DIDN_T_GET_THE_PART"),
+                                        `${pickR([FL_I18N.L("ACTING_THE_CASTING_DIRECTOR_WENT_WITH"), FL_I18N.L("ACTING_THEY_SAID_YOU_WEREN_T"), FL_I18N.L("ACTING_THEY_DECIDED_TO_GO_WITH"), FL_I18N.L("ACTING_YOU_NEVER_HEARD_BACK")])}`,
                                         O,
                                         !0,
                                       )),
                                 120,
                               ),
                             !0,
-                            `<div class="ev-bars nb"><b>Your Performance</b><i><u style="width:${Math.max(i, 2)}%;background:${barCol(i)}"></u></i></div>`,
+                            `<div class="ev-bars nb"><b>${FL_I18N.L("ACTING_YOUR_PERFORMANCE")}</b><i><u style="width:${Math.max(i, 2)}%;background:${barCol(i)}"></u></i></div>`,
                           );
                         })(e),
                     ],
-                    ["Never mind", () => setTimeout(O, 60)],
+                    [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => setTimeout(O, 60)],
                   ],
                 });
               })(e[+t.dataset.pj]));
@@ -752,23 +752,23 @@
     const o = "TV" === t.kind ? t.pay * t.eps : t.pay,
       i = g().agent ? g().agent.comm : 0;
     jCard({
-      tag: "TV" === t.kind ? "Television" : "Movie",
+      tag: "TV" === t.kind ? FL_I18N.L("JOBS_TELEVISION") : FL_I18N.L("TIMBER_METALS_MOVIE"),
       iconSrc: e("1f4dd"),
-      title: "Contract Offer",
+      title: FL_I18N.L("ACTING_CONTRACT_OFFER"),
       surprise: !0,
-      lead: `${t.studio} has offered you a contract to play ${t.char} in the ${"TV" === t.kind ? "TV show" : "movie"} '${t.title}'.${a ? "<br><br>They came to you. No audition needed." : ""}`,
+      lead: FL_I18N.L("ACTING_HAS_OFFERED_YOU_A_CONTRACT", { STUDIO: t.studio, CHAR: t.char, VALUE: "TV" === t.kind ? FL_I18N.L("ACTING_TV_SHOW") : "movie", TITLE: t.title, VALUE_2: a ? "<br><br>They came to you. No audition needed." : "" }),
       rows: [
-        ["Compensation", "TV" === t.kind ? `${usd(t.pay)}/episode` : usd(t.pay)],
-        ...("TV" === t.kind ? [["Episodes per Season", t.eps]] : []),
-        ["Role", `${t.char} (${t.tier})`],
-        ["TV" === t.kind ? "TV Show" : "Movie", `${t.title} (${t.genre})`],
-        ["Producer", t.studio],
-        ["Paid Up Front", usd(o)],
-        ...(i ? [["Agent Commission", `${i}%`]] : []),
+        [FL_I18N.L("SOCIAL_ACCOUNTS_COMPENSATION"), "TV" === t.kind ? `${usd(t.pay)}/episode` : usd(t.pay)],
+        ...("TV" === t.kind ? [[FL_I18N.L("ACTING_EPISODES_PER_SEASON"), t.eps]] : []),
+        [FL_I18N.L("MUSICIAN_ROLE"), `${t.char} (${t.tier})`],
+        ["TV" === t.kind ? FL_I18N.L("ACTING_TV_SHOW_2") : FL_I18N.L("TIMBER_METALS_MOVIE"), `${t.title} (${t.genre})`],
+        [FL_I18N.L("ACTING_PRODUCER"), t.studio],
+        [FL_I18N.L("ACTING_PAID_UP_FRONT"), usd(o)],
+        ...(i ? [[FL_I18N.L("ACTING_AGENT_COMMISSION"), `${i}%`]] : []),
       ],
       choices: [
         [
-          "Accept it",
+          FL_I18N.L("MILEV_GENERAL_ACCEPT_IT"),
           () =>
             (function (t) {
               const a = () => {
@@ -804,8 +804,8 @@
                     };
                   },
                   c = [
-                    l("Director", t.dir.g, t.dir.age),
-                    ...Array.from({ length: r }, () => l(chance(0.8) ? "Co-star" : "Producer")),
+                    l(FL_I18N.L("ACTING_DIRECTOR"), t.dir.g, t.dir.age),
+                    ...Array.from({ length: r }, () => l(chance(0.8) ? "Co-star" : FL_I18N.L("ACTING_PRODUCER"))),
                   ];
                 (c[0].first = t.dir.first),
                   (c[0].last = t.dir.last),
@@ -819,12 +819,12 @@
                   A("a16_sndCasinoCardFlip.wav"),
                   "function" == typeof chaChing && chaChing(),
                   say(
-                    `I was cast as ${t.char} in the ${"TV" === t.kind ? "TV show" : "movie"} '${t.title}' and got paid ${usd(n)} up front.`,
+                    FL_I18N.L("ACTING_I_WAS_CAST_AS_IN", { CHAR: t.char, VALUE: "TV" === t.kind ? FL_I18N.L("ACTING_TV_SHOW") : "movie", TITLE: t.title, USD: usd(n) }),
                   ),
                   renderStats(),
                   notice(
-                    "You got the part!",
-                    `You'll be playing ${t.char} in '${t.title}'. Filming starts right away.<br><br>${usd(n)} was paid up front${i ? ` (after your agent's ${usd(i)} cut)` : ""}.`,
+                    FL_I18N.L("ACTING_YOU_GOT_THE_PART"),
+                    `${FL_I18N.L("ACTING_YOU_LL_BE_PLAYING_IN_2", { CHAR: t.char, TITLE: t.title })}<br><br>${FL_I18N.L("ACTING_WAS_PAID_UP_FRONT", { USD: usd(n), VALUE: i ? FL_I18N.L("ACTING_AFTER_YOUR_AGENT_S_CUT", { USD: usd(i) }) : "" })}`,
                     () =>
                       setTimeout(
                         () =>
@@ -832,7 +832,7 @@
                             const o = t[0],
                               i = t.find((e) => "Co-star" === e.job);
                             jCard({
-                              tag: "TV" === a.kind ? "Television" : "Movie",
+                              tag: "TV" === a.kind ? FL_I18N.L("JOBS_TELEVISION") : FL_I18N.L("TIMBER_METALS_MOVIE"),
                               person: {
                                 name: `${o.first} ${o.last}`,
                                 look: o.look,
@@ -841,32 +841,32 @@
                                 mood: "happy",
                               },
                               iconSrc: e("1f3ac"),
-                              title: "First Day on Set",
-                              lead: `Your director, ${o.first} ${o.last}, walks you around set.${i ? `<br><br>You meet your co-star ${i.first} ${i.last}${i.famous ? ", who you definitely recognize from TV" : ""}.` : ""}<br><br>${t.length - 1} cast and crew members were added to your Co-workers.`,
+                              title: FL_I18N.L("ACTING_FIRST_DAY_ON_SET"),
+                              lead: `${FL_I18N.L("ACTING_YOUR_DIRECTOR_WALKS_YOU_AROUND", { FIRST: o.first, LAST: o.last, VALUE: i ? `<br><br>${FL_I18N.L("ACTING_YOU_MEET_YOUR_CO_STAR", { FIRST: i.first, LAST: i.last, L: i.famous ? FL_I18N.L("ACTING_WHO_YOU_DEFINITELY_RECOGNIZE_FROM") : "" })}` : "" })}<br><br>${FL_I18N.L("ACTING_CAST_AND_CREW_MEMBERS_WERE", { VALUE: t.length - 1 })}`,
                               choices: [
                                 [
-                                  "Introduce yourself to everyone",
+                                  FL_I18N.L("MILEV_DELTA_INTRODUCE_YOURSELF_TO_EVERYONE"),
                                   () => {
                                     t.forEach((e) => {
                                       e.rel = clamp(e.rel + rint(3, 8));
                                     }),
                                       notice(
-                                        "Good first impression",
-                                        "Everyone on set seems to like you.",
+                                        FL_I18N.L("ACTING_GOOD_FIRST_IMPRESSION"),
+                                        FL_I18N.L("ACTING_EVERYONE_ON_SET_SEEMS_TO"),
                                         null,
                                         !0,
                                       );
                                   },
                                 ],
                                 [
-                                  "Go straight to your trailer",
+                                  FL_I18N.L("ACTING_GO_STRAIGHT_TO_YOUR_TRAILER"),
                                   () => {
                                     t.forEach((e) => {
                                       e.rel = clamp(e.rel - rint(2, 6));
                                     }),
                                       notice(
-                                        "Diva",
-                                        "People are already whispering that you think you're too good for them.",
+                                        FL_I18N.L("ACTING_DIVA"),
+                                        FL_I18N.L("ACTING_PEOPLE_ARE_ALREADY_WHISPERING_THAT"),
                                         null,
                                         !0,
                                       );
@@ -883,10 +883,10 @@
               if (state.job && !state.job.acting && state.age >= 18) {
                 const e = state.job;
                 return iosConfirm(
-                  "Confirm",
-                  `Taking this role means quitting your job as ${e.t}. Continue?`,
+                  FL_I18N.L("JOBS_AND_CONFIRM"),
+                  FL_I18N.L("ACTING_TAKING_THIS_ROLE_MEANS_QUITTING", { T: e.t }),
                   () => {
-                    say(`I quit my job as ${e.t} to act.`), (state.job = null), a();
+                    say(FL_I18N.L("ACTING_I_QUIT_MY_JOB_AS", { T: e.t })), (state.job = null), a();
                   },
                 );
               }
@@ -894,9 +894,9 @@
             })(t),
         ],
         [
-          "Turn it down",
+          FL_I18N.L("MILEV_RAIDERS_TURN_IT_DOWN"),
           () => {
-            say(`I turned down a role in '${t.title}'.`);
+            say(FL_I18N.L("ACTING_I_TURNED_DOWN_A_ROLE", { TITLE: t.title }));
           },
         ],
       ],
@@ -940,11 +940,11 @@
           (e.breakShown = !0),
             queuePopup(() =>
               notice(
-                "Breakout Star",
-                `Your performance as ${e.char} in '${e.title}' made you a household name.`,
+                FL_I18N.L("ACTING_BREAKOUT_STAR"),
+                FL_I18N.L("ACTING_YOUR_PERFORMANCE_AS_IN_MADE", { CHAR: e.char, TITLE: e.title }),
                 null,
                 !0,
-                `<div class="ev-bars nb"><b>Fame</b><i><u style="width:${Math.max(w(), 3)}%;background:${C}"></u></i></div>`,
+                `<div class="ev-bars nb"><b>${FL_I18N.L("SETUP_AND_FAME")}</b><i><u style="width:${Math.max(w(), 3)}%;background:${C}"></u></i></div>`,
               ),
             );
         }),
@@ -986,11 +986,11 @@
           ((a.breakShown = !0),
           queuePopup(() =>
             notice(
-              "Breakout Star",
-              `Your performance as ${a.char} in '${a.title}' made you a household name. Everyone knows your face now.`,
+              FL_I18N.L("ACTING_BREAKOUT_STAR"),
+              FL_I18N.L("ACTING_YOUR_PERFORMANCE_AS_IN_MADE_2", { CHAR: a.char, TITLE: a.title }),
               null,
               !0,
-              `<div class="ev-bars nb"><b>Fame</b><i><u style="width:${Math.max(w(), 3)}%;background:${C}"></u></i></div>`,
+              `<div class="ev-bars nb"><b>${FL_I18N.L("SETUP_AND_FAME")}</b><i><u style="width:${Math.max(w(), 3)}%;background:${C}"></u></i></div>`,
             ),
           ));
       let l = 0;
@@ -1002,32 +1002,32 @@
       const u = z(a),
         p =
           r >= 80
-            ? "a smash hit"
+            ? FL_I18N.L("ACTING_A_SMASH_HIT")
             : r >= 55
-              ? "a commercial success"
+              ? FL_I18N.L("ACTING_A_COMMERCIAL_SUCCESS")
               : r >= 30
-                ? "a modest performer"
-                : "a box office flop",
+                ? FL_I18N.L("ACTING_A_MODEST_PERFORMER")
+                : FL_I18N.L("ACTING_A_BOX_OFFICE_FLOP"),
         f = s >= 75 ? pickR(h) : s >= 40 ? pickR(d) : pickR(c);
       say(
         "TV" === a.kind
-          ? `Season ${a.seasons} of my TV show '${a.title}' aired.`
-          : `My movie '${a.title}' came out and was ${p}.`,
+          ? FL_I18N.L("ACTING_SEASON_OF_MY_TV_SHOW", { SEASONS: a.seasons, TITLE: a.title })
+          : FL_I18N.L("ACTING_MY_MOVIE_CAME_OUT_AND", { TITLE: a.title, P: p }),
       ),
         o++ < 2 &&
           queuePopup(() =>
             _(
               a,
-              `${"TV" === a.kind ? `Season ${a.seasons} of your TV show` : "Your movie"} '${a.title}' was ${"TV" === a.kind ? (r >= 55 ? "a hit with viewers" : "mostly ignored") : p}!<br><br>Critics called it ${f}.${l ? `<br><br>You earned a ${usd(l)} box office bonus!` : ""}`,
+              `${FL_I18N.L("ACTING_WAS", { L: "TV" === a.kind ? FL_I18N.L("ACTING_SEASON_OF_YOUR_TV_SHOW", { SEASONS: a.seasons }) : FL_I18N.L("ACTING_YOUR_MOVIE"), TITLE: a.title, L_2: "TV" === a.kind ? (r >= 55 ? FL_I18N.L("ACTING_A_HIT_WITH_VIEWERS") : FL_I18N.L("ACTING_MOSTLY_IGNORED")) : p })}<br><br>${FL_I18N.L("ACTING_CRITICS_CALLED_IT", { F: f, VALUE: l ? `<br><br>${FL_I18N.L("ACTING_YOU_EARNED_A_BOX_OFFICE", { USD: usd(l) })}` : "" })}`,
             ),
           ),
         u && queuePopup(() => J(u, a)),
         "TV" === a.kind &&
           (function (t, a, o) {
             if (t.real && (t.left || "Bit" === t.tier || state.birthYear + state.age > t.end))
-              return (t.cancelled = !0), void ("Bit" !== t.tier && say(`'${t.title}' ended its run.`));
+              return (t.cancelled = !0), void ("Bit" !== t.tier && say(FL_I18N.L("ACTING_ENDED_ITS_RUN", { TITLE: t.title })));
             if (!chance(Math.min(0.85, (a + o) / 160)))
-              return (t.cancelled = !0), void say(`My TV show '${t.title}' was cancelled.`);
+              return (t.cancelled = !0), void say(FL_I18N.L("ACTING_MY_TV_SHOW_WAS_CANCELLED", { TITLE: t.title }));
             const i = g(),
               n = 1 + rint(5, 25) / 100,
               s = { ...t, id: ++i.seq, pay: v(Math.round(t.pay * n)), seasons: t.seasons + 1, taken: !1 };
@@ -1042,19 +1042,19 @@
               }),
               queuePopup(() =>
                 jCard({
-                  tag: "Television",
+                  tag: FL_I18N.L("JOBS_TELEVISION"),
                   iconSrc: e("1f4fa"),
-                  title: "Renewed!",
+                  title: FL_I18N.L("ACTING_RENEWED"),
                   surprise: !0,
-                  lead: `'${t.title}' was renewed for season ${s.seasons}! ${t.studio} wants you back as ${t.char}.`,
+                  lead: FL_I18N.L("ACTING_WAS_RENEWED_FOR_SEASON_WANTS", { TITLE: t.title, SEASONS: s.seasons, STUDIO: t.studio, CHAR: t.char }),
                   rows: [
-                    ["Pay", `${usd(s.pay)}/episode`],
-                    ["Episodes", s.eps],
-                    ["Paid Up Front", usd(s.pay * s.eps)],
+                    [FL_I18N.L("ACTING_PAY"), `${usd(s.pay)}/episode`],
+                    [FL_I18N.L("ACTING_EPISODES"), s.eps],
+                    [FL_I18N.L("ACTING_PAID_UP_FRONT"), usd(s.pay * s.eps)],
                   ],
                   choices: [
                     [
-                      "Sign on for another season",
+                      FL_I18N.L("ACTING_SIGN_ON_FOR_ANOTHER_SEASON"),
                       () => {
                         const e = g(),
                           a = s.pay * s.eps,
@@ -1069,26 +1069,26 @@
                           delete e.films[e.films.length - 1].dir,
                           (state.money += a - o),
                           renderStats(),
-                          say(`I signed on for season ${s.seasons} of '${t.title}' for ${usd(a - o)}.`);
+                          say(FL_I18N.L("ACTING_I_SIGNED_ON_FOR_SEASON", { SEASONS: s.seasons, TITLE: t.title, USD: usd(a - o) }));
                         const i = e.films[e.films.length - 1];
                         (i.bonus = 0),
                           notice(
-                            "Back to work",
-                            `You signed on for season ${s.seasons} and got ${usd(a - o)} up front.`,
+                            FL_I18N.L("ACTING_BACK_TO_WORK"),
+                            FL_I18N.L("ACTING_YOU_SIGNED_ON_FOR_SEASON", { SEASONS: s.seasons, USD: usd(a - o) }),
                             i.real ? () => setTimeout(() => Ke(i), 150) : null,
                             !0,
                           );
                       },
                     ],
                     [
-                      "Leave the show",
+                      FL_I18N.L("ACTING_LEAVE_THE_SHOW"),
                       () => {
                         (t.cancelled = !0),
                           L(),
-                          say(`I left the TV show '${t.title}'.`),
+                          say(FL_I18N.L("ACTING_I_LEFT_THE_TV_SHOW", { TITLE: t.title })),
                           notice(
-                            "Written off",
-                            `The writers killed off ${t.char} in a dramatic season finale.`,
+                            FL_I18N.L("ACTING_WRITTEN_OFF"),
+                            FL_I18N.L("ACTING_THE_WRITERS_KILLED_OFF_IN", { CHAR: t.char }),
                             null,
                             !0,
                           );
@@ -1109,7 +1109,7 @@
       w() >= 35 &&
         !state.prison &&
         chance(Math.min(0.6, w() / 120)) &&
-        queuePopup(() => F(I(w() >= 60 && chance(0.6) ? "Lead" : "Supporting"), !0)),
+        queuePopup(() => F(I(w() >= 60 && chance(0.6) ? FL_I18N.L("ACTING_LEAD") : FL_I18N.L("ACTING_SUPPORTING")), !0)),
       state.job && state.job.acting && R(),
       L();
   }
@@ -1121,11 +1121,11 @@
     const a =
         "Lead" === e.tier
           ? "f" === m()
-            ? "Best Actress"
-            : "Best Actor"
+            ? FL_I18N.L("ACTING_BEST_ACTRESS")
+            : FL_I18N.L("ACTING_BEST_ACTOR")
           : "f" === m()
-            ? "Best Supporting Actress"
-            : "Best Supporting Actor",
+            ? FL_I18N.L("ACTING_BEST_SUPPORTING_ACTRESS")
+            : FL_I18N.L("ACTING_BEST_SUPPORTING_ACTOR"),
       o =
         "TV" === e.kind
           ? u[3]
@@ -1139,7 +1139,7 @@
         k: o.k,
         name: o.name,
         img: o.img,
-        cat: e.critic >= 90 && chance(0.25) && "Lead" === e.tier ? "Best Picture" : a,
+        cat: e.critic >= 90 && chance(0.25) && "Lead" === e.tier ? FL_I18N.L("ACTING_BEST_PICTURE") : a,
         film: e.title,
         age: state.age,
         char: e.char,
@@ -1149,15 +1149,15 @@
       (i.awards.push(n),
       (e.award = `${n.cat} (${o.name})`),
       B("statue" === o.k ? 12 : 5),
-      say(`I won the ${o.name} for ${n.cat} for '${e.title}'.`),
+      say(FL_I18N.L("ACTING_I_WON_THE_FOR_FOR", { NAME: o.name, CAT: n.cat, TITLE: e.title })),
       i.awards.length >= 8 && w() >= 80 && !i.awards.some((e) => "laurel" === e.k))
     ) {
       const e = {
         k: "laurel",
         name: u[4].name,
         img: u[4].img,
-        cat: "Lifetime Achievement",
-        film: "Career",
+        cat: FL_I18N.L("ACTING_LIFETIME_ACHIEVEMENT"),
+        film: FL_I18N.L("JOBS_AND_CAREER_2"),
         age: state.age,
       };
       i.awards.push(e), queuePopup(() => J(e, null));
@@ -1167,66 +1167,66 @@
   function J(e, t) {
     A("a16_sndBugleSuccess.wav"),
       jCard({
-        tag: "TV" === e.kind ? "Television" : "Movie",
+        tag: "TV" === e.kind ? FL_I18N.L("JOBS_TELEVISION") : FL_I18N.L("TIMBER_METALS_MOVIE"),
         iconSrc: e.img,
         title: e.name,
         lead:
           "laurel" === e.k
-            ? "The Hall of Fame honored you with the Lifetime Laurel for an extraordinary career."
-            : `You won the ${e.name} for ${e.cat} for your portrayal of ${e.char} in '${e.film}'!<div style="text-align:center;margin-top:10px"><img src="${e.img}" alt="" style="width:110px;height:110px;object-fit:contain"></div>`,
+            ? FL_I18N.L("ACTING_THE_HALL_OF_FAME_HONORED")
+            : `${FL_I18N.L("ACTING_YOU_WON_THE_FOR_FOR", { NAME: e.name, CAT: e.cat, CHAR: e.char, FILM: e.film })}<div style="text-align:center;margin-top:10px"><img src="${e.img}" alt="" style="width:110px;height:110px;object-fit:contain"></div>`,
         rows: t
           ? [
-              ["Award", e.cat],
-              ["TV" === t.kind ? "TV Show" : "Movie", `${t.title} (${t.genre})`],
-              ["Your Role", `${t.char} (${t.tier})`],
-              ["Director", t.director],
-              ["Producer", t.studio],
+              [FL_I18N.L("WAR_AND_AWARD"), e.cat],
+              ["TV" === t.kind ? FL_I18N.L("ACTING_TV_SHOW_2") : FL_I18N.L("TIMBER_METALS_MOVIE"), `${t.title} (${t.genre})`],
+              [FL_I18N.L("ACTING_YOUR_ROLE"), `${t.char} (${t.tier})`],
+              [FL_I18N.L("ACTING_DIRECTOR"), t.director],
+              [FL_I18N.L("ACTING_PRODUCER"), t.studio],
             ]
           : [],
-        bars: t ? [["Your Performance", t.perf]] : [],
+        bars: t ? [[FL_I18N.L("ACTING_YOUR_PERFORMANCE"), t.perf]] : [],
         ok: () => {},
       });
   }
   function _(e, t, o) {
     const i = e.released ? state.age - e.releasedAge : 0;
     jCard({
-      tag: "TV" === e.kind ? "Television" : "Movie",
+      tag: "TV" === e.kind ? FL_I18N.L("JOBS_TELEVISION") : FL_I18N.L("TIMBER_METALS_MOVIE"),
       iconSrc: a(e.genre),
       title: e.title,
       close: o || !0,
       lead:
         t ||
         (e.released
-          ? `'${e.title}' came out ${i ? `${i} year${i > 1 ? "s" : ""} ago` : "this year"}.`
-          : `'${e.title}' is still filming.`),
+          ? FL_I18N.L("ACTING_CAME_OUT", { TITLE: e.title, VALUE: i ? FL_I18N.L("ACTING_YEAR_AGO", { I: i, VALUE: i > 1 ? "s" : "" }) : FL_I18N.L("WAR_AND_THIS_YEAR") })
+          : FL_I18N.L("ACTING_IS_STILL_FILMING", { TITLE: e.title })),
       rows: [
-        ["TV" === e.kind ? "TV Show" : "Movie", `${e.title} (${e.genre})`],
-        ["Your Role", `${e.char} (${e.tier})`],
-        ["Director", e.director],
-        ["Producer", e.studio],
+        ["TV" === e.kind ? FL_I18N.L("ACTING_TV_SHOW_2") : FL_I18N.L("TIMBER_METALS_MOVIE"), `${e.title} (${e.genre})`],
+        [FL_I18N.L("ACTING_YOUR_ROLE"), `${e.char} (${e.tier})`],
+        [FL_I18N.L("ACTING_DIRECTOR"), e.director],
+        [FL_I18N.L("ACTING_PRODUCER"), e.studio],
         ...("TV" === e.kind
           ? [
-              ["Season", e.seasons],
-              ["Episodes", e.eps],
+              [FL_I18N.L("ACTING_SEASON"), e.seasons],
+              [FL_I18N.L("ACTING_EPISODES"), e.eps],
             ]
-          : [["Budget", usd(e.budget)], ...(e.released ? [["Box Office", usd(e.boxOffice)]] : [])]),
-        ...(e.released ? [["Years Since Release", i]] : []),
-        ["Your Earnings", usd(e.paid)],
-        ...(e.award ? [["Award", e.award]] : []),
+          : [[FL_I18N.L("ACTING_BUDGET"), usd(e.budget)], ...(e.released ? [[FL_I18N.L("ACTING_BOX_OFFICE"), usd(e.boxOffice)]] : [])]),
+        ...(e.released ? [[FL_I18N.L("ACTING_YEARS_SINCE_RELEASE"), i]] : []),
+        [FL_I18N.L("ACTING_YOUR_EARNINGS"), usd(e.paid)],
+        ...(e.award ? [[FL_I18N.L("WAR_AND_AWARD"), e.award]] : []),
       ],
       bars: e.released
         ? [
-            ["TV" === e.kind ? "Ratings" : "Box Office Success", e.boxS],
-            ["Critical Reception", e.critic],
-            ["Your Performance", e.perf],
+            ["TV" === e.kind ? FL_I18N.L("ACTING_RATINGS") : FL_I18N.L("ACTING_BOX_OFFICE_SUCCESS"), e.boxS],
+            [FL_I18N.L("ACTING_CRITICAL_RECEPTION"), e.critic],
+            [FL_I18N.L("ACTING_YOUR_PERFORMANCE"), e.perf],
           ]
-        : [["Script Quality", e.quality]],
+        : [[FL_I18N.L("ACTING_SCRIPT_QUALITY"), e.quality]],
       ...(o ? {} : { ok: () => {} }),
     });
   }
   function U(e) {
     const t = g();
-    (sTitle.textContent = "FILMOGRAPHY"),
+    (sTitle.textContent = FL_I18N.L("ACTING_FILMOGRAPHY_2")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = "function" == typeof e ? e : Y);
@@ -1234,7 +1234,7 @@
     (sList.innerHTML = o
       .map(
         (e, t) =>
-          `<div class="row" data-fl="${t}"><img src="${a(e.genre)}"><div class="t"><b>${e.title}${"TV" === e.kind && e.seasons > 1 ? ` S${e.seasons}` : ""} <em>(${e.tier} Role)</em>${e.award ? ' <img src="emoji/1f3c6.png" alt="" style="width:15px;height:15px;vertical-align:-2px">' : ""}</b>${e.released ? T("TV" === e.kind ? "Ratings" : "Box Office", e.boxS || 0) : "<span>Filming now · comes out next year</span>"}</div>${DOTS}</div>`,
+          `<div class="row" data-fl="${t}"><img src="${a(e.genre)}"><div class="t"><b>${e.title}${"TV" === e.kind && e.seasons > 1 ? ` S${e.seasons}` : ""} <em>(${e.tier} Role)</em>${e.award ? ' <img src="emoji/1f3c6.png" alt="" style="width:15px;height:15px;vertical-align:-2px">' : ""}</b>${e.released ? T("TV" === e.kind ? FL_I18N.L("ACTING_RATINGS") : FL_I18N.L("ACTING_BOX_OFFICE"), e.boxS || 0) : `<span>${FL_I18N.L("ACTING_FILMING_NOW_COMES_OUT_NEXT")}</span>`}</div>${DOTS}</div>`,
       )
       .join("")),
       (sList.scrollTop = 0),
@@ -1248,7 +1248,7 @@
   }
   function Q(e) {
     const t = g();
-    (sTitle.textContent = "AWARDS"),
+    (sTitle.textContent = FL_I18N.L("ACTING_AWARDS")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = "function" == typeof e ? e : Y);
@@ -1257,10 +1257,10 @@
       ? a
           .map(
             (e, t) =>
-              `<div class="row" data-aw="${t}"><img src="${e.img}" style="object-fit:contain"><div class="t"><b>${e.name}</b><span>${e.cat}${"Career" !== e.film ? ` · '${e.film}'` : ""} · age ${e.age}</span></div>${DOTS}</div>`,
+              `<div class="row" data-aw="${t}"><img src="${e.img}" style="object-fit:contain"><div class="t"><b>${e.name}</b><span>${FL_I18N.L("ACTING_AGE", { CAT: e.cat, VALUE: "Career" !== e.film ? ` · '${e.film}'` : "", AGE: e.age })}</span></div>${DOTS}</div>`,
           )
           .join("")
-      : '<div class="row dis"><div class="t"><b>No awards</b><span>Your trophy shelf is empty.</span></div></div>'),
+      : `<div class="row dis"><div class="t"><b>${FL_I18N.L("ACTING_NO_AWARDS")}</b><span>${FL_I18N.L("ACTING_YOUR_TROPHY_SHELF_IS_EMPTY")}</span></div></div>`),
       (sList.scrollTop = 0),
       screen.classList.add("open"),
       sList.querySelectorAll("[data-aw]").forEach(
@@ -1271,31 +1271,31 @@
                 const a = X(e),
                   o =
                     {
-                      guild: "Collectors will pay a nice price for it.",
-                      reel: "Film collectors would pay good money for it.",
-                      crystal: "This one is worth a lot to the right collector.",
+                      guild: FL_I18N.L("ACTING_COLLECTORS_WILL_PAY_A_NICE"),
+                      reel: FL_I18N.L("ACTING_FILM_COLLECTORS_WOULD_PAY_GOOD"),
+                      crystal: FL_I18N.L("ACTING_THIS_ONE_IS_WORTH_A"),
                       statue:
-                        "This is the most valuable award in show business. Collectors would pay a fortune.",
-                      laurel: "There are only a handful of these in the world. It's priceless... almost.",
+                        FL_I18N.L("ACTING_THIS_IS_THE_MOST_VALUABLE"),
+                      laurel: FL_I18N.L("ACTING_THERE_ARE_ONLY_A_HANDFUL"),
                     }[e.k] || "";
                 jCard({
-                  tag: "Awards",
+                  tag: FL_I18N.L("WAR_AND_AWARDS"),
                   iconSrc: e.img,
                   title: e.name,
                   close: t,
-                  lead: `You won this for ${e.cat}${"Career" !== e.film ? ` in '${e.film}'` : ""} when you were ${e.age}.<div style="text-align:center;margin-top:10px"><img src="${e.img}" alt="" style="width:110px;height:110px;object-fit:contain"></div>${o}`,
+                  lead: `${FL_I18N.L("ACTING_YOU_WON_THIS_FOR_WHEN", { CAT: e.cat, VALUE: "Career" !== e.film ? ` in '${e.film}'` : "", AGE: e.age })}<div style="text-align:center;margin-top:10px"><img src="${e.img}" alt="" style="width:110px;height:110px;object-fit:contain"></div>${o}`,
                   rows: [
-                    ["Award", e.name],
-                    ["Category", e.cat],
-                    ["Estimated Value", usd(a)],
+                    [FL_I18N.L("WAR_AND_AWARD"), e.name],
+                    [FL_I18N.L("ACTING_CATEGORY"), e.cat],
+                    [FL_I18N.L("WAR_AND_ESTIMATED_VALUE"), usd(a)],
                   ],
                   choices: [
                     [
-                      "Sell it to a collector",
+                      FL_I18N.L("ACTING_SELL_IT_TO_A_COLLECTOR"),
                       () =>
                         iosConfirm(
-                          "Sell Award",
-                          `Sell your ${e.name} for ${usd(a)}? You can't get it back.`,
+                          FL_I18N.L("ACTING_SELL_AWARD"),
+                          FL_I18N.L("ACTING_SELL_YOUR_FOR_YOU_CAN", { NAME: e.name, USD: usd(a) }),
                           () => {
                             const o = g(),
                               i = o.awards.indexOf(e);
@@ -1303,21 +1303,21 @@
                               (state.money += a),
                               renderStats(),
                               "function" == typeof chaChing && chaChing(),
-                              say(`I sold my ${e.name} for ${e.cat} to a collector for ${usd(a)}.`),
+                              say(FL_I18N.L("ACTING_I_SOLD_MY_FOR_TO", { NAME: e.name, CAT: e.cat, USD: usd(a) })),
                               state.art &&
                                 state.art.fameOn &&
                                 "statue" === e.k &&
                                 (state.art.fame = Math.max(0, state.art.fame - rint(1, 4))),
                               notice(
-                                "Sold",
-                                `A collector bought your ${e.name} for ${usd(a)}.${"statue" === e.k ? "<br><br>Some fans think it's tacky that you sold it." : ""}`,
+                                FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"),
+                                FL_I18N.L("ACTING_A_COLLECTOR_BOUGHT_YOUR_FOR", { NAME: e.name, USD: usd(a), VALUE: "statue" === e.k ? "<br><br>Some fans think it's tacky that you sold it." : "" }),
                                 t,
                                 !0,
                               );
                           },
                         ),
                     ],
-                    ["Keep it on the shelf", () => t()],
+                    [FL_I18N.L("ACTING_KEEP_IT_ON_THE_SHELF"), () => t()],
                   ],
                 });
               })(a[+t.dataset.aw], () => Q(e));
@@ -1364,7 +1364,7 @@
                     notice(e, t, ee, !0);
                   };
                 jCard({
-                  tag: "Acting",
+                  tag: FL_I18N.L("SETUP_AND_ACTING"),
                   person: {
                     name: `${t.first} ${t.last}`,
                     look: t.look,
@@ -1375,54 +1375,54 @@
                   iconSrc: e("1f3ac"),
                   title: t.job,
                   close: () => ee(),
-                  lead: `You worked with ${t.first} on '${t.film}'.${t.famous ? `<br><br>${o[0].toUpperCase() + o.slice(1)}'s pretty famous.` : ""}`,
-                  bars: [["Relationship", t.rel]],
+                  lead: FL_I18N.L("ACTING_YOU_WORKED_WITH_ON", { FIRST: t.first, FILM: t.film, VALUE: t.famous ? `<br><br>${o[0].toUpperCase() + o.slice(1)}'s pretty famous.` : "" }),
+                  bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), t.rel]],
                   choices: [
                     [
-                      "Hang out",
+                      FL_I18N.L("ACTING_HANG_OUT"),
                       () => {
-                        if ($(i)) return n("Busy", `${t.first} is busy. Maybe next year.`);
+                        if ($(i)) return n(FL_I18N.L("WARD_BUSY"), FL_I18N.L("ACTING_IS_BUSY_MAYBE_NEXT_YEAR", { FIRST: t.first }));
                         b(i),
                           (t.rel = clamp(t.rel + rint(4, 12))),
-                          say(`I hung out with ${t.first} ${t.last}, who I worked with on '${t.film}'.`),
+                          say(FL_I18N.L("ACTING_I_HUNG_OUT_WITH_WHO", { FIRST: t.first, LAST: t.last, FILM: t.film })),
                           n(
-                            "Hung out",
+                            FL_I18N.L("ACTING_HUNG_OUT"),
                             pickR([
-                              `You grabbed drinks with ${t.first} and swapped set stories.`,
-                              `You and ${t.first} went to a premiere together.`,
-                              `${t.first} showed you around ${"her" === a ? "her" : "his"} favorite restaurant.`,
+                              FL_I18N.L("ACTING_YOU_GRABBED_DRINKS_WITH_AND", { FIRST: t.first }),
+                              FL_I18N.L("ACTING_YOU_AND_WENT_TO_A", { FIRST: t.first }),
+                              FL_I18N.L("ACTING_SHOWED_YOU_AROUND_FAVORITE_RESTAURANT", { FIRST: t.first, VALUE: "her" === a ? "her" : "his" }),
                             ]),
                           );
                       },
                     ],
                     [
-                      "Ask for acting advice",
+                      FL_I18N.L("ACTING_ASK_FOR_ACTING_ADVICE"),
                       () => {
                         if ($(i + "adv"))
-                          return n("Not now", `${t.first} already gave you advice this year.`);
+                          return n(FL_I18N.L("SPEND_EVENTS_NOT_NOW"), FL_I18N.L("ACTING_ALREADY_GAVE_YOU_ADVICE_THIS", { FIRST: t.first }));
                         b(i + "adv");
                         const e = "Director" === t.job ? rint(2, 4) : rint(1, 3);
                         (g().skill = Math.min(100, g().skill + e)),
                           (t.rel = clamp(t.rel + rint(1, 4))),
-                          n("Good advice", `${t.first} gave you some great notes on your craft.`);
+                          n(FL_I18N.L("ACTING_GOOD_ADVICE"), FL_I18N.L("ACTING_GAVE_YOU_SOME_GREAT_NOTES", { FIRST: t.first }));
                       },
                     ],
                     [
-                      "Become friends",
+                      FL_I18N.L("WARD_BECOME_FRIENDS"),
                       () => {
                         if (t.rel < 45 && !chance(0.35))
                           return (
                             (t.rel = clamp(t.rel - 3)),
-                            n("Not interested", `${t.first} doesn't seem that into hanging out with you.`)
+                            n(FL_I18N.L("KID_EVENTS_NOT_INTERESTED"), FL_I18N.L("ACTING_DOESN_T_SEEM_THAT_INTO", { FIRST: t.first }))
                           );
                         addFriend(
                           { first: t.first, last: t.last, g: t.g, look: t.look, age: G(t) },
                           clamp(t.rel + 10),
                         ),
-                          say(`I became friends with ${t.first} ${t.last}, who I met on set.`),
+                          say(FL_I18N.L("ACTING_I_BECAME_FRIENDS_WITH_WHO", { FIRST: t.first, LAST: t.last })),
                           n(
-                            "New friend",
-                            `You and ${t.first} are friends now. ${o[0].toUpperCase() + o.slice(1)}'s in your Relationships.`,
+                            FL_I18N.L("ACTING_NEW_FRIEND"),
+                            FL_I18N.L("ACTING_YOU_AND_ARE_FRIENDS_NOW", { FIRST: t.first, VALUE: o[0].toUpperCase() + o.slice(1) }),
                           );
                       },
                     ],
@@ -1433,15 +1433,15 @@
       );
   }
   function te() {
-    iosConfirm("Quit Acting", "Are you sure you want to walk away from acting?", () => {
+    iosConfirm(FL_I18N.L("ACTING_QUIT_ACTING"), FL_I18N.L("ACTING_ARE_YOU_SURE_YOU_WANT"), () => {
       state.job;
       (state.job = null),
-        say("I quit acting."),
+        say(FL_I18N.L("ACTING_I_QUIT_ACTING")),
         renderAvatar(),
         renderStats(),
         notice(
-          "Retired",
-          "You walked away from acting. You can always come back through Special Careers.",
+          FL_I18N.L("FAMILY_EVENTS_RETIRED"),
+          FL_I18N.L("ACTING_YOU_WALKED_AWAY_FROM_ACTING"),
           null,
           !0,
         );
@@ -1454,10 +1454,10 @@
     const a = state.acting,
       o =
         (a.films.length
-          ? `<div class="row" id="acFilmo"><img src="${e("1f37f")}"><div class="t"><b>Filmography</b><span>${a.films.length} movie${1 === a.films.length ? "" : "s"} and shows</span></div>${CHEV}</div>`
+          ? `<div class="row" id="acFilmo"><img src="${e("1f37f")}"><div class="t"><b>${FL_I18N.L("ACTING_FILMOGRAPHY")}</b><span>${FL_I18N.L("ACTING_MOVIE_AND_SHOWS", { LENGTH: a.films.length, VALUE: 1 === a.films.length ? "" : "s" })}</span></div>${CHEV}</div>`
           : "") +
         (a.awards.length
-          ? `<div class="row" id="acAwards"><img src="acting/award3.png" style="object-fit:contain"><div class="t"><b>Awards</b><span>${a.awards.length} trophies on your shelf</span></div>${CHEV}</div>`
+          ? `<div class="row" id="acAwards"><img src="acting/award3.png" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("WAR_AND_AWARDS")}</b><span>${FL_I18N.L("ACTING_TROPHIES_ON_YOUR_SHELF", { LENGTH: a.awards.length })}</span></div>${CHEV}</div>`
           : "");
     if (!o) return t;
     const i = document.getElementById("invRow");
@@ -1528,40 +1528,40 @@
     },
     de = (e) => (le(e) ? `<div class="ka-logo"><img src="${le(e)}" alt="${e}"></div>` : ""),
     he = [
-      "New Kid at School",
-      "Bully #2",
-      "Spelling Bee Contestant",
-      "Kid in the Cafeteria",
-      "Contest Winner",
-      "Talent Show Kid",
-      "Pizza Delivery Kid",
-      "Camp Kid",
-      "Science Fair Rival",
-      "Little Cousin",
-      "Kid at the Mall",
-      "Lost Kid",
+      FL_I18N.L("ACTING_NEW_KID_AT_SCHOOL"),
+      FL_I18N.L("ACTING_BULLY_2"),
+      FL_I18N.L("ACTING_SPELLING_BEE_CONTESTANT"),
+      FL_I18N.L("ACTING_KID_IN_THE_CAFETERIA"),
+      FL_I18N.L("ACTING_CONTEST_WINNER"),
+      FL_I18N.L("ACTING_TALENT_SHOW_KID"),
+      FL_I18N.L("ACTING_PIZZA_DELIVERY_KID"),
+      FL_I18N.L("ACTING_CAMP_KID"),
+      FL_I18N.L("ACTING_SCIENCE_FAIR_RIVAL"),
+      FL_I18N.L("LIFE_AND_LITTLE_COUSIN"),
+      FL_I18N.L("ACTING_KID_AT_THE_MALL"),
+      FL_I18N.L("WORK_EVENTS_LOST_KID"),
     ],
     ue = [
-      "Kid in the Crowd",
-      "Student #4",
-      "Kid on the Bus",
-      "Kid at the Party",
-      "Kid Running Away",
-      "Classroom Extra",
+      FL_I18N.L("ACTING_KID_IN_THE_CROWD"),
+      FL_I18N.L("ACTING_STUDENT_4"),
+      FL_I18N.L("ACTING_KID_ON_THE_BUS"),
+      FL_I18N.L("ACTING_KID_AT_THE_PARTY"),
+      FL_I18N.L("ACTING_KID_RUNNING_AWAY"),
+      FL_I18N.L("ACTING_CLASSROOM_EXTRA"),
     ],
     pe = {
-      guest: ["Bit", "Guest Star"],
-      recur: ["Supporting", "Recurring Role"],
-      main: ["Lead", "Series Regular"],
-      background: ["Bit", "Background Extra"],
-      supporting: ["Supporting", "Supporting Role"],
-      lead: ["Lead", "Lead Role"],
+      guest: [FL_I18N.L("ACTING_BIT"), FL_I18N.L("ACTING_GUEST_STAR")],
+      recur: [FL_I18N.L("ACTING_SUPPORTING"), FL_I18N.L("ACTING_RECURRING_ROLE")],
+      main: [FL_I18N.L("ACTING_LEAD"), FL_I18N.L("ACTING_SERIES_REGULAR")],
+      background: [FL_I18N.L("ACTING_BIT"), FL_I18N.L("ACTING_BACKGROUND_EXTRA")],
+      supporting: [FL_I18N.L("ACTING_SUPPORTING"), FL_I18N.L("ACTING_SUPPORTING_ROLE")],
+      lead: [FL_I18N.L("ACTING_LEAD"), FL_I18N.L("ACTING_LEAD_ROLE")],
     },
     fe = document.createElement("style");
   (fe.textContent =
     ".ka-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;padding:10px 12px}.ka-tabs button{min-width:0;display:flex;align-items:center;justify-content:center;min-height:34px;border:2px solid;border-radius:18px;padding:4px 6px;background:#fff;font-family:inherit;font-weight:800;font-size:11.5px;white-space:nowrap;overflow:hidden;cursor:pointer;opacity:.5}.ka-tabs button img{height:22px;max-width:100%;object-fit:contain}.ka-tabs button.two{gap:5px}.ka-tabs button.two img{height:16px;max-width:46%}.ka-tabs button.on{opacity:1;box-shadow:0 0 0 2px currentColor,0 2px 8px rgba(0,0,0,.3)}.row img.ka-net{width:58px;height:40px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;box-sizing:border-box}.ka-logo{text-align:center;margin:0 0 10px}.ka-logo img{max-width:170px;max-height:60px;object-fit:contain;background:#fff;border-radius:10px;padding:6px 10px}.ka-st{white-space:nowrap;margin:0;display:inline-flex;gap:2px;vertical-align:-2px}.ka-st img,.row .t b .ka-st img{width:15px!important;height:15px!important;margin:0!important}.ka-cast{margin-top:10px;text-align:left;font-size:13px;line-height:1.45}.ka-cast b{display:block;margin-top:8px;font-size:12px;text-transform:uppercase;opacity:.7}"),
     document.head.appendChild(fe);
-  let ge = "All";
+  let ge = FL_I18N.L("JOBS_AND_ALL");
   const ye = () => {
       const e = g();
       return (e.kaud && e.kaud.age === state.age) || (e.kaud = { age: state.age, n: 0, tried: [] }), e.kaud;
@@ -1586,87 +1586,87 @@
       }
     },
     we = [
-      "Totally",
-      "Seriously",
-      "Secretly",
-      "Super",
-      "Cosmic",
-      "Electric",
-      "Wild",
-      "Haunted",
-      "Undercover",
-      "Lucky",
-      "Epic",
-      "Glitchy",
-      "Mega",
-      "Midnight",
-      "Neon",
+      FL_I18N.L("ACTING_TOTALLY"),
+      FL_I18N.L("ACTING_SERIOUSLY"),
+      FL_I18N.L("ACTING_SECRETLY"),
+      FL_I18N.L("ACTING_SUPER"),
+      FL_I18N.L("ACTING_COSMIC"),
+      FL_I18N.L("HOUSING_CARS_ELECTRIC"),
+      FL_I18N.L("FERTILITY_AND_WILD"),
+      FL_I18N.L("ACTING_HAUNTED"),
+      FL_I18N.L("ACTING_UNDERCOVER"),
+      FL_I18N.L("KID_EVENTS_LUCKY"),
+      FL_I18N.L("ACTING_EPIC"),
+      FL_I18N.L("ACTING_GLITCHY"),
+      FL_I18N.L("ACTING_MEGA"),
+      FL_I18N.L("AVATAR_AND_MIDNIGHT"),
+      FL_I18N.L("FERTILITY_AND_NEON"),
     ],
     $e = [
-      "Sisters",
-      "Twins",
-      "Academy",
-      "Agents",
-      "Club",
-      "Squad",
-      "Camp",
-      "Neighbors",
-      "Superstars",
-      "Detectives",
-      "Wizards",
-      "Robots",
-      "Babysitters",
-      "Influencers",
-      "Gamers",
+      FL_I18N.L("ACTING_SISTERS"),
+      FL_I18N.L("ACTING_TWINS"),
+      FL_I18N.L("HOUSING_CARS_ACADEMY"),
+      FL_I18N.L("ACTING_AGENTS"),
+      FL_I18N.L("KID_EVENTS_CLUB"),
+      FL_I18N.L("ACTING_SQUAD"),
+      FL_I18N.L("ACTING_CAMP"),
+      FL_I18N.L("ACTING_NEIGHBORS"),
+      FL_I18N.L("ACTING_SUPERSTARS"),
+      FL_I18N.L("ACTING_DETECTIVES"),
+      FL_I18N.L("ACTING_WIZARDS"),
+      FL_I18N.L("ACTING_ROBOTS"),
+      FL_I18N.L("ACTING_BABYSITTERS"),
+      FL_I18N.L("ACTING_INFLUENCERS"),
+      FL_I18N.L("HEALTH_AND_GAMERS"),
     ],
     be = [
-      "Pine Hollow",
-      "Starfall Bay",
-      "Maple Creek",
-      "Camp Wildwood",
-      "Crystal Lake",
-      "Sunnyvale",
-      "Moonridge",
-      "Harbor Point",
-      "Willow Falls",
-      "Echo Valley",
+      FL_I18N.L("CRIME_AND_PINE_HOLLOW"),
+      FL_I18N.L("ACTING_STARFALL_BAY"),
+      FL_I18N.L("ACTING_MAPLE_CREEK"),
+      FL_I18N.L("ACTING_CAMP_WILDWOOD"),
+      FL_I18N.L("ACTING_CRYSTAL_LAKE"),
+      FL_I18N.L("ACTING_SUNNYVALE"),
+      FL_I18N.L("ACTING_MOONRIDGE"),
+      FL_I18N.L("ACTING_HARBOR_POINT"),
+      FL_I18N.L("ACTING_WILLOW_FALLS"),
+      FL_I18N.L("ACTING_ECHO_VALLEY"),
     ],
     xe = [
-      "Lost Robot",
-      "Secret Map",
-      "Dragon Egg",
-      "Time Machine",
-      "Magic Phone",
-      "Last Arcade",
-      "Missing Comet",
-      "Golden Skateboard",
-      "Shadow Portal",
-      "Invisible Dog",
+      FL_I18N.L("ACTING_LOST_ROBOT"),
+      FL_I18N.L("ACTING_SECRET_MAP"),
+      FL_I18N.L("ACTING_DRAGON_EGG"),
+      FL_I18N.L("TIMBER_METALS_TIME_MACHINE"),
+      FL_I18N.L("ACTING_MAGIC_PHONE"),
+      FL_I18N.L("ACTING_LAST_ARCADE"),
+      FL_I18N.L("ACTING_MISSING_COMET"),
+      FL_I18N.L("ACTING_GOLDEN_SKATEBOARD"),
+      FL_I18N.L("ACTING_SHADOW_PORTAL"),
+      FL_I18N.L("ACTING_INVISIBLE_DOG"),
     ],
     ve = [
-      "Walt Disney Pictures",
-      "Warner Bros.",
-      "Paramount Pictures",
-      "Universal Pictures",
-      "Sony Pictures",
-      "Netflix",
-      "Lionsgate",
-      "DreamWorks Pictures",
-      "20th Century Studios",
+      FL_I18N.L("KIDS_MEDIA_WALT_DISNEY_PICTURES"),
+      FL_I18N.L("KIDS_MEDIA_WARNER_BROS"),
+      FL_I18N.L("WEB_AND_PARAMOUNT_PICTURES"),
+      FL_I18N.L("ACTING_UNIVERSAL_PICTURES"),
+      FL_I18N.L("KIDS_MEDIA_SONY_PICTURES"),
+      FL_I18N.L("EMAIL_POOL_NETFLIX"),
+      FL_I18N.L("KIDS_MEDIA_LIONSGATE"),
+      FL_I18N.L("ACTING_DREAMWORKS_PICTURES"),
+      FL_I18N.L("ACTING_20TH_CENTURY_STUDIOS"),
     ],
     Se = [
-      "Sitcom",
-      "Sitcom",
-      "Comedy",
-      "Fantasy Sitcom",
-      "Superhero Sitcom",
-      "Musical Comedy",
-      "Mystery",
+      FL_I18N.L("KIDS_MEDIA_SITCOM"),
+      FL_I18N.L("KIDS_MEDIA_SITCOM"),
+      FL_I18N.L("RELATIONSHIPS_AND_COMEDY"),
+      FL_I18N.L("KIDS_MEDIA_FANTASY_SITCOM"),
+      FL_I18N.L("KIDS_MEDIA_SUPERHERO_SITCOM"),
+      FL_I18N.L("KIDS_MEDIA_MUSICAL_COMEDY"),
+      FL_I18N.L("SPIRITS_AND_MYSTERY"),
       "Sci-Fi",
-      "Drama",
-      "Sketch Comedy",
+      FL_I18N.L("RELATIONSHIPS_AND_DRAMA"),
+      FL_I18N.L("KIDS_MEDIA_SKETCH_COMEDY"),
     ],
-    Te = ["Comedy", "Adventure", "Fantasy", "Musical", "Sci-Fi", "Action", "Family", "Mystery", "Horror"],
+    Te = [FL_I18N.L("RELATIONSHIPS_AND_COMEDY"), FL_I18N.L("LIFE_AND_ADVENTURE"), FL_I18N.L("RELATIONSHIPS_AND_FANTASY"), FL_I18N.L("RELATIONSHIPS_AND_MUSICAL"), "Sci-Fi", FL_I18N.L("RELATIONSHIPS_AND_ACTION"), FL_I18N.L("KID_EVENTS_FAMILY"), FL_I18N.L("SPIRITS_AND_MYSTERY"), FL_I18N.L("RELATIONSHIPS_AND_HORROR")],
     Ce = (e) => {
       const t = `${pickR(namesOf("us")[e])} ${ulast("us")}`;
       return (ne[t] = e), t;
@@ -1682,19 +1682,19 @@
       ? Me[a]
       : (Me[a] = ke(7919 * e + 104729 * t + 17, () => {
           const t = [
-              ["Nickelodeon", "Nickelodeon"],
-              ["Disney Channel", "Disney Channel"],
-              ...(e >= 1995 ? [[e >= 2006 ? "The CW" : "UPN", "Network TV"]] : []),
-              ["ABC", "Network TV"],
-              ["CBS", "Network TV"],
-              ["Fox", "Network TV"],
+              [FL_I18N.L("LIFE1900_NICKELODEON"), FL_I18N.L("LIFE1900_NICKELODEON")],
+              [FL_I18N.L("KIDS_MEDIA_DISNEY_CHANNEL"), FL_I18N.L("KIDS_MEDIA_DISNEY_CHANNEL")],
+              ...(e >= 1995 ? [[e >= 2006 ? FL_I18N.L("ACTING_THE_CW") : "UPN", FL_I18N.L("KIDS_MEDIA_NETWORK_TV")]] : []),
+              ["ABC", FL_I18N.L("KIDS_MEDIA_NETWORK_TV")],
+              ["CBS", FL_I18N.L("KIDS_MEDIA_NETWORK_TV")],
+              [FL_I18N.L("FERTILITY_AND_FOX"), FL_I18N.L("KIDS_MEDIA_NETWORK_TV")],
               ...(e >= 2013
                 ? [
-                    ["Netflix", "Streaming"],
-                    ["Netflix", "Streaming"],
+                    [FL_I18N.L("EMAIL_POOL_NETFLIX"), FL_I18N.L("KIDS_MEDIA_STREAMING")],
+                    [FL_I18N.L("EMAIL_POOL_NETFLIX"), FL_I18N.L("KIDS_MEDIA_STREAMING")],
                   ]
                 : []),
-              ...(e >= 2019 ? [["Disney+", "Streaming"]] : []),
+              ...(e >= 2019 ? [["Disney+", FL_I18N.L("KIDS_MEDIA_STREAMING")]] : []),
             ],
             [a, o] = pickR(
               t.filter((t) => ("Nickelodeon" === t[0] ? e >= 1979 : "Disney Channel" !== t[0] || e >= 1983)),
@@ -1706,13 +1706,13 @@
           return {
             t: pickR([
               `${s} & ${r}`,
-              `${s} Goes Viral`,
-              `The ${ulast("us").replace(/(s|x|z|ch|sh)$/, "$1e")}s`,
+              FL_I18N.L("ACTING_GOES_VIRAL", { S: s }),
+              FL_I18N.L("ACTING_THE_S", { REPLACE: ulast("us").replace(/(s|x|z|ch|sh)$/, "$1e") }),
               `${pickR(we)} ${pickR($e)}`,
               `${pickR(we)} ${pickR($e)}`,
-              `Welcome to ${pickR(be)}`,
-              `${s} in Charge`,
-              `${s} Unplugged`,
+              FL_I18N.L("ACTING_WELCOME_TO", { PICK_R: pickR(be) }),
+              FL_I18N.L("ACTING_IN_CHARGE", { S: s }),
+              FL_I18N.L("ACTING_UNPLUGGED", { S: s }),
             ]),
             net: a,
             grp: o,
@@ -1734,13 +1734,13 @@
             a = t.kids[0].split(" ")[0];
           return {
             t: pickR([
-              `${a} and the ${pickR(xe)}`,
-              `The Last Summer at ${pickR(be)}`,
-              `Return to ${pickR(be)}`,
-              `Operation ${pickR($e)}`,
-              `The ${pickR(we)} ${pickR($e)}`,
-              `${pickR(we)} ${pickR($e)}: The Movie`,
-              `Escape from ${pickR(be)}`,
+              FL_I18N.L("ACTING_AND_THE", { A: a, PICK_R: pickR(xe) }),
+              FL_I18N.L("ACTING_THE_LAST_SUMMER_AT", { PICK_R: pickR(be) }),
+              FL_I18N.L("ACTING_RETURN_TO", { PICK_R: pickR(be) }),
+              FL_I18N.L("ACTING_OPERATION", { PICK_R: pickR($e) }),
+              FL_I18N.L("MUSICIAN_THE", { PICK_R: pickR(we), PICK_R_2: pickR($e) }),
+              FL_I18N.L("ACTING_THE_MOVIE", { PICK_R: pickR(we), PICK_R_2: pickR($e) }),
+              FL_I18N.L("ACTING_ESCAPE_FROM", { PICK_R: pickR(be) }),
             ]),
             y: e,
             genre: pickR(Te),
@@ -1779,13 +1779,13 @@
     Ee = (e) => `<small class="ka-st">${'<img src="emoji/2b50.png" alt="">'.repeat(e)}</small>`,
     Ne = () => g().films.filter((e) => e.real && !e.released && !e.left),
     Ve = (e, t, a) =>
-      `<div class="ka-cast"><b>Starring</b>${e.join("<br>")}${t && t.length ? `<b>Also starring</b>${t.join("<br>")}` : ""}${a ? `<b>New cast member</b>${a}` : ""}</div>`;
+      `<div class="ka-cast"><b>${FL_I18N.L("ACTING_STARRING")}</b>${e.join("<br>")}${t && t.length ? `<b>${FL_I18N.L("ACTING_ALSO_STARRING")}</b>${t.join("<br>")}` : ""}${a ? `<b>${FL_I18N.L("ACTING_NEW_CAST_MEMBER")}</b>${a}` : ""}</div>`;
   function He() {
     L(), q();
     const t = g(),
       a = ye();
     syncProfile(),
-      (sTitle.textContent = "ACTING"),
+      (sTitle.textContent = FL_I18N.L("ACTING_ACTING")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => window.openSpecialCareers());
@@ -1796,38 +1796,38 @@
       s = Re(),
       r = Math.max(0, 3 - a.n);
     (sList.innerHTML =
-      o("me", "special/actor.png", `Child ${k()}`, T("Acting Skill", t.skill), CHEV) +
-      `<div class="sec">Casting Calls · ${re()} · ${r} audition${1 === r ? "" : "s"} left</div>` +
+      o("me", "special/actor.png", FL_I18N.L("ACTING_CHILD", { K: k() }), T(FL_I18N.L("ACTING_ACTING_SKILL"), t.skill), CHEV) +
+      `<div class="sec">${FL_I18N.L("ACTING_CASTING_CALLS_AUDITION_LEFT", { RE: re(), R: r, VALUE: 1 === r ? "" : "s" })}</div>` +
       o(
         "tv",
         e("1f4fa"),
-        "TV Shows",
-        `<span>${n.length ? `${n.length} shows casting kids right now` : "No kids' shows are casting this year"}</span>`,
+        FL_I18N.L("ACTING_TV_SHOWS"),
+        `<span>${n.length ? FL_I18N.L("ACTING_SHOWS_CASTING_KIDS_RIGHT_NOW", { LENGTH: n.length }) : FL_I18N.L("ACTING_NO_KIDS_SHOWS_ARE_CASTING")}</span>`,
         CHEV,
         !n.length,
       ) +
       o(
         "movies",
         e("1f37f"),
-        "Movies",
-        `<span>${s.length ? `${s.length} movie${1 === s.length ? "" : "s"} casting kids right now` : "No kids' movies are casting this year"}</span>`,
+        FL_I18N.L("FIGHT_EVENTS_MOVIES"),
+        `<span>${s.length ? FL_I18N.L("ACTING_MOVIE_CASTING_KIDS_RIGHT_NOW", { LENGTH: s.length, VALUE: 1 === s.length ? "" : "s" }) : FL_I18N.L("ACTING_NO_KIDS_MOVIES_ARE_CASTING")}</span>`,
         CHEV,
         !s.length,
       ) +
-      '<div class="sec">Your Work</div>' +
+      `<div class="sec">${FL_I18N.L("ACTING_YOUR_WORK")}</div>` +
       o(
         "roles",
         e("1f3ac"),
-        "On Set",
-        `<span>${i.length ? i.map((e) => e.title).join(", ") : "You're not working on anything"}</span>`,
+        FL_I18N.L("ACTING_ON_SET"),
+        `<span>${i.length ? i.map((e) => e.title).join(", ") : FL_I18N.L("ACTING_YOU_RE_NOT_WORKING_ON")}</span>`,
         CHEV,
         !i.length,
       ) +
       o(
         "filmo",
         e("1f3a5"),
-        "Filmography",
-        `<span>${t.films.length} project${1 === t.films.length ? "" : "s"}</span>`,
+        FL_I18N.L("ACTING_FILMOGRAPHY"),
+        `<span>${FL_I18N.L("ACTING_PROJECT", { LENGTH: t.films.length, VALUE: 1 === t.films.length ? "" : "s" })}</span>`,
         CHEV,
         !t.films.length,
       ) +
@@ -1835,11 +1835,11 @@
         "co",
         e("1f465"),
         "Co-workers",
-        `<span>${t.coworkers.length} people you've worked with</span>`,
+        `<span>${FL_I18N.L("ACTING_PEOPLE_YOU_VE_WORKED_WITH", { LENGTH: t.coworkers.length })}</span>`,
         CHEV,
         !t.coworkers.length,
       ) +
-      o("classes", "mind/acting.png", "Acting Classes", "<span>Improve your skill</span>")),
+      o("classes", "mind/acting.png", FL_I18N.L("ACTING_ACTING_CLASSES"), `<span>${FL_I18N.L("ACTING_IMPROVE_YOUR_SKILL")}</span>`)),
       (sList.scrollTop = 0),
       sList.querySelectorAll("[data-ka]").forEach(
         (e) =>
@@ -1863,24 +1863,24 @@
   }
   function De(e) {
     return Ne().some((t) => t.title === e)
-      ? "You're working on this"
+      ? FL_I18N.L("ACTING_YOU_RE_WORKING_ON_THIS")
       : ye().tried.includes(e)
-        ? "Already auditioned this year"
+        ? FL_I18N.L("ACTING_ALREADY_AUDITIONED_THIS_YEAR")
         : "";
   }
   function Ie(t) {
-    (ge = t), (sTitle.textContent = "TV SHOWS"), (sBack.innerHTML = BACK_ICON), (sBack.onclick = He);
+    (ge = t), (sTitle.textContent = FL_I18N.L("ACTING_TV_SHOWS_2")), (sBack.innerHTML = BACK_ICON), (sBack.onclick = He);
     const a = Be(),
       o = "All" === t ? a : a.filter((e) => e.grp === t),
       i = [...a].sort((e, t) => Pe(t).pay - Pe(e).pay).slice(0, 3),
       n = [...a].sort((e, t) => Pe(t).hype - Pe(e).hype)[0],
       s = {
-        Nickelodeon: ["Nickelodeon"],
-        "Disney Channel": ["Disney Channel"],
+        Nickelodeon: [FL_I18N.L("LIFE1900_NICKELODEON")],
+        "Disney Channel": [FL_I18N.L("KIDS_MEDIA_DISNEY_CHANNEL")],
         "Network TV": ["ABC", "CBS"],
-        Streaming: ["Netflix", "Disney+"],
+        Streaming: [FL_I18N.L("EMAIL_POOL_NETFLIX"), "Disney+"],
       },
-      r = ["All", ...Object.keys(oe)]
+      r = [FL_I18N.L("JOBS_AND_ALL"), ...Object.keys(oe)]
         .map((e) => {
           const a = "All" === e ? "#2f3a44" : oe[e][1],
             o = (s[e] || []).map((e) => le(e)).filter(Boolean);
@@ -1896,10 +1896,10 @@
                 o = Pe(e).hype,
                 s = i.indexOf(e) + 1,
                 r = o >= 75 || (e === n && o >= 55);
-              return `<div class="row${t ? " dis" : ""}${r ? " ft-famous" : ""}" data-ks="${a.indexOf(e)}">${ce(e.net)}<div class="t"><b>${e.t}</b><span>${t || `${s ? Ee(4 - s) + " " : ""}${r ? "Hyped · " : ""}${e.net} · ${e.genre} · Season ${re() - e.from + 1}`}</span>${T("Expectations", o, je(o, r))}</div>${t ? "" : DOTS}</div>`;
+              return `<div class="row${t ? " dis" : ""}${r ? " ft-famous" : ""}" data-ks="${a.indexOf(e)}">${ce(e.net)}<div class="t"><b>${e.t}</b><span>${t || FL_I18N.L("ACTING_SEASON_2", { VALUE: s ? Ee(4 - s) + " " : "", L: r ? FL_I18N.L("ACTING_HYPED") : "", NET: e.net, GENRE: e.genre, VALUE_2: re() - e.from + 1 })}</span>${T(FL_I18N.L("ACTING_EXPECTATIONS"), o, je(o, r))}</div>${t ? "" : DOTS}</div>`;
             })
             .join("")
-        : `<div class="row dis"><div class="t"><b>Nothing casting</b><span>No ${t} shows are on the air in ${re()}.</span></div></div>`)),
+        : `<div class="row dis"><div class="t"><b>${FL_I18N.L("ACTING_NOTHING_CASTING")}</b><span>${FL_I18N.L("ACTING_NO_SHOWS_ARE_ON_THE", { T: t, RE: re() })}</span></div></div>`)),
       (sList.scrollTop = 0),
       sList.querySelectorAll("[data-kg]").forEach(
         (e) =>
@@ -1923,19 +1923,19 @@
                 close: i,
                 lead:
                   de(t.net) +
-                  `${t.net}'s ${t.genre.toLowerCase()} '${t.t}' is filming season ${re() - t.from + 1} and the casting office is looking for kids.${o ? "<br><br>Everyone is talking about this show right now." : ""}` +
+                  FL_I18N.L("ACTING_S_IS_FILMING_SEASON_AND", { NET: t.net, TO_LOWER_CASE: t.genre.toLowerCase(), T: t.t, VALUE: re() - t.from + 1, VALUE_2: o ? "<br><br>Everyone is talking about this show right now." : "" }) +
                   Ve(t.kids, t.adults),
                 rows: [
-                  ["Network", t.net],
-                  ["On the Air Since", t.from],
-                  ...(a ? [["Pay", `${Ee(4 - a)} #${a} highest paying`]] : []),
-                  ["Auditions Left", Math.max(0, 3 - ye().n)],
+                  [FL_I18N.L("ACTING_NETWORK"), t.net],
+                  [FL_I18N.L("ACTING_ON_THE_AIR_SINCE"), t.from],
+                  ...(a ? [[FL_I18N.L("ACTING_PAY"), FL_I18N.L("ACTING_HIGHEST_PAYING", { EE: Ee(4 - a), A: a })]] : []),
+                  [FL_I18N.L("ACTING_AUDITIONS_LEFT"), Math.max(0, 3 - ye().n)],
                 ],
-                bars: [["Expectations", n, je(n, o)]],
+                bars: [[FL_I18N.L("ACTING_EXPECTATIONS"), n, je(n, o)]],
                 choices: [
-                  ["Guest star in an episode", () => Fe(t, "guest", i)],
-                  ["Try out for a recurring role", () => Fe(t, "recur", i)],
-                  ["Try out for a series regular", () => Fe(t, "main", i)],
+                  [FL_I18N.L("ACTING_GUEST_STAR_IN_AN_EPISODE"), () => Fe(t, "guest", i)],
+                  [FL_I18N.L("ACTING_TRY_OUT_FOR_A_RECURRING"), () => Fe(t, "recur", i)],
+                  [FL_I18N.L("ACTING_TRY_OUT_FOR_A_SERIES"), () => Fe(t, "main", i)],
                 ],
               });
             })(o, i.indexOf(o) + 1, t.classList.contains("ft-famous"));
@@ -1943,19 +1943,19 @@
       );
   }
   function Oe() {
-    (sTitle.textContent = "MOVIES"), (sBack.innerHTML = BACK_ICON), (sBack.onclick = He);
+    (sTitle.textContent = FL_I18N.L("ACTING_MOVIES")), (sBack.innerHTML = BACK_ICON), (sBack.onclick = He);
     const t = Re(),
       o = [...t].sort((e, t) => Pe(t).pay - Pe(e).pay).slice(0, 3),
       i = [...t].sort((e, t) => Pe(t).hype - Pe(e).hype)[0];
     (sList.innerHTML =
-      '<div class="sec">Casting now</div>' +
+      `<div class="sec">${FL_I18N.L("ACTING_CASTING_NOW")}</div>` +
       t
         .map((t, a) => {
           const n = De(t.t),
             s = Pe(t).hype,
             r = o.indexOf(t) + 1,
             l = s >= 75 || (t === i && s >= 55);
-          return `<div class="row${n ? " dis" : ""}${l ? " ft-famous" : ""}" data-km="${a}"><img src="${e("1f37f")}"><div class="t"><b>${t.t}</b><span>${n || `${r ? Ee(4 - r) + " " : ""}${l ? "Hyped · " : ""}${t.studio} · ${t.genre} · Coming ${t.y}`}</span>${T("Expectations", s, je(s, l))}</div>${n ? "" : DOTS}</div>`;
+          return `<div class="row${n ? " dis" : ""}${l ? " ft-famous" : ""}" data-km="${a}"><img src="${e("1f37f")}"><div class="t"><b>${t.t}</b><span>${n || FL_I18N.L("ACTING_COMING", { VALUE: r ? Ee(4 - r) + " " : "", L: l ? FL_I18N.L("ACTING_HYPED") : "", STUDIO: t.studio, GENRE: t.genre, Y: t.y })}</span>${T(FL_I18N.L("ACTING_EXPECTATIONS"), s, je(s, l))}</div>${n ? "" : DOTS}</div>`;
         })
         .join("")),
       (sList.scrollTop = 0),
@@ -1969,24 +1969,24 @@
               const i = Oe,
                 n = Pe(e).hype;
               jCard({
-                tag: "Movie",
+                tag: FL_I18N.L("TIMBER_METALS_MOVIE"),
                 iconSrc: a(e.genre),
                 title: e.t,
                 close: i,
                 lead:
-                  `${e.studio} is casting kids for the ${e.genre.toLowerCase()} movie '${e.t}', coming to theaters in ${e.y}.${n >= 75 ? "<br><br>Everyone in Hollywood is talking about this one." : ""}` +
+                  FL_I18N.L("ACTING_IS_CASTING_KIDS_FOR_THE", { STUDIO: e.studio, TO_LOWER_CASE: e.genre.toLowerCase(), T: e.t, Y: e.y, VALUE: n >= 75 ? "<br><br>Everyone in Hollywood is talking about this one." : "" }) +
                   Ve(e.cast, []),
                 rows: [
-                  ["Studio", e.studio],
-                  ["Release", e.y],
-                  ...(t ? [["Pay", `${Ee(4 - t)} #${t} highest paying`]] : []),
-                  ["Auditions Left", Math.max(0, 3 - ye().n)],
+                  [FL_I18N.L("JOBS_STUDIO"), e.studio],
+                  [FL_I18N.L("22B_NIGHTLIFE_RELEASE"), e.y],
+                  ...(t ? [[FL_I18N.L("ACTING_PAY"), FL_I18N.L("ACTING_HIGHEST_PAYING_2", { EE: Ee(4 - t), T: t })]] : []),
+                  [FL_I18N.L("ACTING_AUDITIONS_LEFT"), Math.max(0, 3 - ye().n)],
                 ],
-                bars: [["Expectations", n, je(n, o)]],
+                bars: [[FL_I18N.L("ACTING_EXPECTATIONS"), n, je(n, o)]],
                 choices: [
-                  ["Be a background extra", () => Fe(e, "background", i)],
-                  ["Try out for a supporting role", () => Fe(e, "supporting", i)],
-                  ["Try out for the lead", () => Fe(e, "lead", i)],
+                  [FL_I18N.L("ACTING_BE_A_BACKGROUND_EXTRA"), () => Fe(e, "background", i)],
+                  [FL_I18N.L("ACTING_TRY_OUT_FOR_A_SUPPORTING"), () => Fe(e, "supporting", i)],
+                  [FL_I18N.L("ACTING_TRY_OUT_FOR_THE_LEAD"), () => Fe(e, "lead", i)],
                 ],
               });
             })(i, o.indexOf(i) + 1, e.classList.contains("ft-famous"));
@@ -2000,8 +2000,8 @@
       l = !!t.net;
     if (n.n >= 3)
       return notice(
-        "No more auditions",
-        "Your parents say three auditions a year is plenty with school.",
+        FL_I18N.L("ACTING_NO_MORE_AUDITIONS"),
+        FL_I18N.L("ACTING_YOUR_PARENTS_SAY_THREE_AUDITIONS"),
         o,
         !0,
       );
@@ -2011,16 +2011,16 @@
         0.08,
         Math.min(0.92, 0.6 + i.skill / 300 + w() / 200 + (i.agent ? 0.12 : 0) + (y() ? 0.08 : 0) - c),
       );
-    if ((say(`I asked to audition for ${x(r)} ${r.toLowerCase()} in '${t.t}'.`), !chance(d)))
+    if ((say(FL_I18N.L("ACTING_I_ASKED_TO_AUDITION_FOR", { X: x(r), TO_LOWER_CASE: r.toLowerCase(), T: t.t })), !chance(d)))
       return (
-        say(`The casting office for '${t.t}' never called me back.`),
+        say(FL_I18N.L("ACTING_THE_CASTING_OFFICE_FOR_NEVER", { T: t.t })),
         notice(
-          "No callback",
+          FL_I18N.L("ACTING_NO_CALLBACK"),
           pickR([
-            `The casting office for '${t.t}' never called you back.`,
-            "They said they already saw hundreds of kids for that part.",
-            "Your headshot ended up at the bottom of a very tall pile.",
-            "They're looking for someone with more experience.",
+            FL_I18N.L("ACTING_THE_CASTING_OFFICE_FOR_NEVER_2", { T: t.t }),
+            FL_I18N.L("ACTING_THEY_SAID_THEY_ALREADY_SAW"),
+            FL_I18N.L("ACTING_YOUR_HEADSHOT_ENDED_UP_AT"),
+            FL_I18N.L("ACTING_THEY_RE_LOOKING_FOR_SOMEONE"),
           ]),
           o,
           !0,
@@ -2030,16 +2030,16 @@
       u = /Comedy|Sitcom|Sketch/.test(t.genre),
       p = /Musical|Variety/.test(t.genre);
     jCard({
-      tag: "Audition",
+      tag: FL_I18N.L("KID_EVENTS_AUDITION"),
       iconSrc: e("1f3ac"),
-      title: "You got an audition!",
+      title: FL_I18N.L("ACTING_YOU_GOT_AN_AUDITION"),
       surprise: !0,
-      lead: `The casting office for '${t.t}' called you in to read for ${"Bit" === s ? "the part of" : "the role of"} ${h} (${r}).<br><br>You walk into a small room. The casting director hands you the script and says, "Whenever you're ready, sweetie."`,
+      lead: `${FL_I18N.L("ACTING_THE_CASTING_OFFICE_FOR_CALLED", { T: t.t, L: "Bit" === s ? FL_I18N.L("ACTING_THE_PART_OF") : FL_I18N.L("ACTING_THE_ROLE_OF"), H: h, R: r })}<br><br>${FL_I18N.L("ACTING_YOU_WALK_INTO_A_SMALL")}`,
       choices: [
-        ["Read it exactly as written", () => Ge(t, a, h, rint(-3, 6), o)],
-        ["Throw in a funny ad-lib", () => Ge(t, a, h, u ? rint(3, 16) : rint(-12, 8), o)],
-        ["Bust out a song and dance", () => Ge(t, a, h, p ? rint(6, 18) : rint(-10, 7), o)],
-        ["Cry real tears on cue", () => Ge(t, a, h, i.skill >= 50 ? rint(2, 14) : rint(-10, 5), o)],
+        [FL_I18N.L("ACTING_READ_IT_EXACTLY_AS_WRITTEN"), () => Ge(t, a, h, rint(-3, 6), o)],
+        [FL_I18N.L("ACTING_THROW_IN_A_FUNNY_AD"), () => Ge(t, a, h, u ? rint(3, 16) : rint(-12, 8), o)],
+        [FL_I18N.L("ACTING_BUST_OUT_A_SONG_AND"), () => Ge(t, a, h, p ? rint(6, 18) : rint(-10, 7), o)],
+        [FL_I18N.L("ACTING_CRY_REAL_TEARS_ON_CUE"), () => Ge(t, a, h, i.skill >= 50 ? rint(2, 14) : rint(-10, 5), o)],
       ],
     });
   }
@@ -2050,17 +2050,17 @@
       d = { guest: 0.7, recur: 0.4, main: 0.18, background: 0.85, supporting: 0.38, lead: 0.15 }[o],
       h = S(0.8 * r.skill + rint(-15, 20) + (y() ? 10 : 0) + (state.stats.Looks - 50) / 8 + n),
       u = Math.max(0.03, Math.min(0.95, d * (0.35 + h / 90) * (1 + w() / 150) * (1 + (l ? l.rep : 0) / 220)));
-    say(`I auditioned for the part of ${i} in '${t.t}'.`);
+    say(FL_I18N.L("ACTING_I_AUDITIONED_FOR_THE_PART", { I: i, T: t.t }));
     const p = chance(u),
       f =
         h >= 80
-          ? pickR(["Nailed it", "Standing ovation", "Showstopper"])
+          ? pickR([FL_I18N.L("SALON_SURGERY_NAILED_IT"), FL_I18N.L("ACTING_STANDING_OVATION"), FL_I18N.L("MUSICIAN_SHOWSTOPPER")])
           : h >= 50
-            ? pickR(["Not bad", "Fingers crossed", "Decent read"])
-            : pickR(["Choked", "Forgot your lines", "Rough day"]);
+            ? pickR([FL_I18N.L("ACCOUNT_MARKET_NOT_BAD"), FL_I18N.L("MUSICIAN_FINGERS_CROSSED"), FL_I18N.L("ACTING_DECENT_READ")])
+            : pickR([FL_I18N.L("MUSICIAN_CHOKED"), FL_I18N.L("ACTING_FORGOT_YOUR_LINES"), FL_I18N.L("MUSICIAN_ROUGH_DAY")]);
     notice(
       f,
-      `You read for the part of ${i} in '${t.t}'.`,
+      FL_I18N.L("ACTING_YOU_READ_FOR_THE_PART", { I: i, T: t.t }),
       () =>
         setTimeout(
           () =>
@@ -2087,7 +2087,7 @@
                     C = `${uname(T)} ${any(LAST)}`,
                     M = {
                       id: ++n.seq,
-                      kind: s ? "TV" : "Movie",
+                      kind: s ? "TV" : FL_I18N.L("TIMBER_METALS_MOVIE"),
                       title: t.t,
                       genre: t.genre,
                       tier: l,
@@ -2105,7 +2105,7 @@
                       co: [],
                       real: !0,
                       end: s ? t.to : t.y,
-                      grp: t.grp || "Movies",
+                      grp: t.grp || FL_I18N.L("FIGHT_EVENTS_MOVIES"),
                       role: c,
                       cast: [...b, ...x],
                       bonus: 0,
@@ -2132,7 +2132,7 @@
                     Y(e, "Co-star", Math.max(6, Math.min(25, state.age + rint(-2, 4))), se(e)),
                   ),
                     x.forEach((e) => Y(e, "Co-star", rint(30, 58), se(e))),
-                    Y(C, "Director", rint(32, 65), T),
+                    Y(C, FL_I18N.L("ACTING_DIRECTOR"), rint(32, 65), T),
                     (n.coworkers = n.coworkers.slice(0, 80)),
                     n.films.push(M),
                     (state.money += $),
@@ -2140,42 +2140,42 @@
                     A("a16_sndCasinoCardFlip.wav"),
                     "function" == typeof chaChing && chaChing();
                   say(
-                    `I was cast as ${i} (${c.toLowerCase()}) in ${s ? `the ${t.net} show` : "the movie"} '${t.t}' and got paid ${usd($)}.`,
+                    FL_I18N.L("ACTING_I_WAS_CAST_AS_IN_2", { I: i, TO_LOWER_CASE: c.toLowerCase(), VALUE: s ? FL_I18N.L("ACTING_THE_SHOW", { NET: t.net }) : FL_I18N.L("ACTING_THE_MOVIE_2"), T: t.t, USD: usd($) }),
                   ),
                     jCard({
-                      tag: s ? t.net : "Movie",
+                      tag: s ? t.net : FL_I18N.L("TIMBER_METALS_MOVIE"),
                       iconSrc: s ? e("1f4fa") : a(t.genre),
-                      title: "You got cast!",
+                      title: FL_I18N.L("ACTING_YOU_GOT_CAST"),
                       lead:
                         (s ? de(t.net) : "") +
-                        `You'll be playing ${i} in '${t.t}'!` +
-                        Ve(b, x, `You as ${i}`),
+                        FL_I18N.L("ACTING_YOU_LL_BE_PLAYING_IN", { I: i, T: t.t }) +
+                        Ve(b, x, FL_I18N.L("ACTING_YOU_AS", { I: i })),
                       rows: [
-                        [s ? "TV Show" : "Movie", t.t],
-                        [s ? "Network" : "Studio", M.studio],
-                        ["Your Role", c],
-                        ["Character", i],
+                        [s ? FL_I18N.L("ACTING_TV_SHOW_2") : FL_I18N.L("TIMBER_METALS_MOVIE"), t.t],
+                        [s ? FL_I18N.L("ACTING_NETWORK") : FL_I18N.L("JOBS_STUDIO"), M.studio],
+                        [FL_I18N.L("ACTING_YOUR_ROLE"), c],
+                        [FL_I18N.L("ACTING_CHARACTER"), i],
                         ...(s
                           ? [
-                              ["Episodes", p],
-                              ["Pay per Episode", usd(y)],
+                              [FL_I18N.L("ACTING_EPISODES"), p],
+                              [FL_I18N.L("ACTING_PAY_PER_EPISODE"), usd(y)],
                             ]
                           : []),
-                        ["Paid Up Front", usd($)],
-                        ...(k ? [["Agent Commission", usd(k)]] : []),
+                        [FL_I18N.L("ACTING_PAID_UP_FRONT"), usd($)],
+                        ...(k ? [[FL_I18N.L("ACTING_AGENT_COMMISSION"), usd(k)]] : []),
                       ],
                       ok: () => setTimeout(() => Ke(M, He, !0), 150),
                     }),
                     He();
                 })(t, o, i)
-              : (say(`I didn't get the part in '${t.t}'.`),
+              : (say(FL_I18N.L("ACTING_I_DIDN_T_GET_THE_2", { T: t.t })),
                 notice(
-                  "Didn't get the part",
+                  FL_I18N.L("ACTING_DIDN_T_GET_THE_PART"),
                   pickR([
-                    "The casting director went with another kid.",
-                    "They said you were great, but too tall for the part.",
-                    "They decided to go with someone who already had a big role.",
-                    "Your mom checked the phone all week. It never rang.",
+                    FL_I18N.L("ACTING_THE_CASTING_DIRECTOR_WENT_WITH_2"),
+                    FL_I18N.L("ACTING_THEY_SAID_YOU_WERE_GREAT"),
+                    FL_I18N.L("ACTING_THEY_DECIDED_TO_GO_WITH_2"),
+                    FL_I18N.L("ACTING_YOUR_MOM_CHECKED_THE_PHONE"),
                   ]),
                   s,
                   !0,
@@ -2183,17 +2183,17 @@
           120,
         ),
       !0,
-      `<div class="ev-bars nb"><b>Your Performance</b><i><u style="width:${Math.max(h, 2)}%;background:${barCol(h)}"></u></i></div>`,
+      `<div class="ev-bars nb"><b>${FL_I18N.L("ACTING_YOUR_PERFORMANCE")}</b><i><u style="width:${Math.max(h, 2)}%;background:${barCol(h)}"></u></i></div>`,
     );
   }
   function We() {
-    (sTitle.textContent = "ON SET"), (sBack.innerHTML = BACK_ICON), (sBack.onclick = He);
+    (sTitle.textContent = FL_I18N.L("ACTING_ON_SET_2")), (sBack.innerHTML = BACK_ICON), (sBack.onclick = He);
     const t = Ne();
     if (!t.length) return He();
     (sList.innerHTML = t
       .map(
         (t, a) =>
-          `<div class="row" data-kr="${a}">${"TV" === t.kind ? ce(t.studio) : `<img src="${e("1f37f")}">`}<div class="t"><b>${t.title} <em>(${t.role || t.tier})</em></b>${T("On-Set Performance", S(50 + 2 * (t.bonus || 0)))}</div>${CHEV}</div>`,
+          `<div class="row" data-kr="${a}">${"TV" === t.kind ? ce(t.studio) : `<img src="${e("1f37f")}">`}<div class="t"><b>${t.title} <em>(${t.role || t.tier})</em></b>${T(FL_I18N.L("ACTING_ON_SET_PERFORMANCE"), S(50 + 2 * (t.bonus || 0)))}</div>${CHEV}</div>`,
       )
       .join("")),
       (sList.scrollTop = 0),
@@ -2207,35 +2207,35 @@
                   n = i[t.id] || 0,
                   s = t.cast || [];
                 jCard({
-                  tag: "TV" === t.kind ? t.studio : "Movie",
+                  tag: "TV" === t.kind ? t.studio : FL_I18N.L("TIMBER_METALS_MOVIE"),
                   iconSrc: "TV" === t.kind ? e("1f4fa") : a(t.genre),
                   title: t.title,
                   close: () => We(),
                   lead:
                     ("TV" === t.kind ? de(t.studio) : "") +
-                    `You play ${t.char} (${(t.role || t.tier).toLowerCase()}) in '${t.title}'.` +
-                    (s.length ? Ve(s, [], `You as ${t.char}`) : ""),
+                    FL_I18N.L("ACTING_YOU_PLAY_IN", { CHAR: t.char, TO_LOWER_CASE: (t.role || t.tier).toLowerCase(), TITLE: t.title }) +
+                    (s.length ? Ve(s, [], FL_I18N.L("ACTING_YOU_AS_2", { CHAR: t.char })) : ""),
                   rows: [
-                    ["TV" === t.kind ? "Network" : "Studio", t.studio],
-                    ["Director", t.director],
+                    ["TV" === t.kind ? FL_I18N.L("ACTING_NETWORK") : FL_I18N.L("JOBS_STUDIO"), t.studio],
+                    [FL_I18N.L("ACTING_DIRECTOR"), t.director],
                     ...("TV" === t.kind
                       ? [
-                          ["Season", t.seasons],
-                          ["Episodes", t.eps],
+                          [FL_I18N.L("ACTING_SEASON"), t.seasons],
+                          [FL_I18N.L("ACTING_EPISODES"), t.eps],
                         ]
                       : []),
-                    ["Your Earnings", usd(t.paid)],
-                    ["Set Days Left", Math.max(0, 3 - n)],
+                    [FL_I18N.L("ACTING_YOUR_EARNINGS"), usd(t.paid)],
+                    [FL_I18N.L("ACTING_SET_DAYS_LEFT"), Math.max(0, 3 - n)],
                   ],
-                  bars: [["On-Set Performance", S(50 + 2 * (t.bonus || 0))]],
+                  bars: [[FL_I18N.L("ACTING_ON_SET_PERFORMANCE"), S(50 + 2 * (t.bonus || 0))]],
                   choices: [
                     [
-                      "Go to set",
+                      FL_I18N.L("ACTING_GO_TO_SET"),
                       () => {
                         if (n >= 3)
                           return notice(
-                            "Production break",
-                            `You've filmed all your scenes for '${t.title}' this year.`,
+                            FL_I18N.L("ACTING_PRODUCTION_BREAK"),
+                            FL_I18N.L("ACTING_YOU_VE_FILMED_ALL_YOUR", { TITLE: t.title }),
                             We,
                             !0,
                           );
@@ -2243,19 +2243,19 @@
                       },
                     ],
                     [
-                      "TV" === t.kind ? "Leave the show" : "Drop out of the movie",
+                      "TV" === t.kind ? FL_I18N.L("ACTING_LEAVE_THE_SHOW") : FL_I18N.L("ACTING_DROP_OUT_OF_THE_MOVIE"),
                       () =>
-                        iosConfirm("Leave", `Are you sure you want to leave '${t.title}'?`, () => {
+                        iosConfirm(FL_I18N.L("MILEV_SEALS_LEAVE"), FL_I18N.L("ACTING_ARE_YOU_SURE_YOU_WANT_2", { TITLE: t.title }), () => {
                           (t.left = !0),
                             (t.cancelled = !0),
                             (t.bonus = (t.bonus || 0) - 10),
                             L(),
-                            say(`I left '${t.title}'.`),
+                            say(FL_I18N.L("ACTING_I_LEFT", { TITLE: t.title })),
                             notice(
-                              "You're out",
+                              FL_I18N.L("ACTING_YOU_RE_OUT"),
                               "TV" === t.kind
-                                ? `The writers sent ${t.char} off to boarding school. You won't be back.`
-                                : `They recast ${t.char} with another kid.`,
+                                ? FL_I18N.L("ACTING_THE_WRITERS_SENT_OFF_TO", { CHAR: t.char })
+                                : FL_I18N.L("ACTING_THEY_RECAST_WITH_ANOTHER_KID", { CHAR: t.char }),
                               He,
                               !0,
                             );
@@ -2269,127 +2269,127 @@
   }
   const qe = [
     {
-      t: "Table Read",
+      t: FL_I18N.L("ACTING_TABLE_READ"),
       ico: "1f4d6",
       lead: (e) =>
-        `The whole cast sits around a big table to read this week's script out loud. ${e} is sitting right next to you.`,
+        FL_I18N.L("ACTING_THE_WHOLE_CAST_SITS_AROUND", { E: e }),
       ch: (e) => [
         [
-          "Read with tons of energy",
-          () => ({ txt: "The writers loved your energy and wrote you an extra joke.", perf: 4, rel: 3 }),
+          FL_I18N.L("ACTING_READ_WITH_TONS_OF_ENERGY"),
+          () => ({ txt: FL_I18N.L("ACTING_THE_WRITERS_LOVED_YOUR_ENERGY"), perf: 4, rel: 3 }),
         ],
         [
-          "Keep it low-key",
-          () => ({ txt: "You saved your energy for the real thing. Nobody really noticed you.", perf: 1 }),
+          FL_I18N.L("MILEV_GENERAL_KEEP_IT_LOW_KEY"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_SAVED_YOUR_ENERGY_FOR"), perf: 1 }),
         ],
         [
-          "Crack a joke between scenes",
+          FL_I18N.L("ACTING_CRACK_A_JOKE_BETWEEN_SCENES"),
           () =>
             chance(0.6)
-              ? { txt: `${e} laughed so hard they snorted juice out of their nose.`, rel: 8, perf: 2, hap: 3 }
-              : { txt: "Nobody laughed. The director told you to focus.", perf: -3 },
+              ? { txt: FL_I18N.L("ACTING_LAUGHED_SO_HARD_THEY_SNORTED", { E: e }), rel: 8, perf: 2, hap: 3 }
+              : { txt: FL_I18N.L("ACTING_NOBODY_LAUGHED_THE_DIRECTOR_TOLD"), perf: -3 },
         ],
       ],
     },
     {
-      t: "Blanked on Your Line",
+      t: FL_I18N.L("ACTING_BLANKED_ON_YOUR_LINE"),
       ico: "1f633",
       lead: () =>
-        "It's take twelve. The cameras are rolling, everyone is looking at you, and your line is completely gone.",
+        FL_I18N.L("ACTING_IT_S_TAKE_TWELVE_THE"),
       ch: () => [
         [
-          "Ask for your line",
-          () => ({ txt: "The script supervisor fed you the line. You nailed take thirteen.", perf: 0 }),
+          FL_I18N.L("ACTING_ASK_FOR_YOUR_LINE"),
+          () => ({ txt: FL_I18N.L("ACTING_THE_SCRIPT_SUPERVISOR_FED_YOU"), perf: 0 }),
         ],
         [
-          "Make something up",
+          FL_I18N.L("MILEV_GREENBERETS_MAKE_SOMETHING_UP"),
           () =>
             chance(0.55)
-              ? { txt: "The director loved it so much they kept it in the episode!", perf: 7, skill: 2 }
-              : { txt: "What came out of your mouth made no sense at all. Take fourteen.", perf: -4 },
+              ? { txt: FL_I18N.L("ACTING_THE_DIRECTOR_LOVED_IT_SO"), perf: 7, skill: 2 }
+              : { txt: FL_I18N.L("ACTING_WHAT_CAME_OUT_OF_YOUR"), perf: -4 },
         ],
         [
-          "Pretend you did it on purpose",
-          () => ({ txt: "Nobody believed you, but the crew thought it was funny.", perf: -1, hap: 1 }),
+          FL_I18N.L("ACTING_PRETEND_YOU_DID_IT_ON"),
+          () => ({ txt: FL_I18N.L("ACTING_NOBODY_BELIEVED_YOU_BUT_THE"), perf: -1, hap: 1 }),
         ],
       ],
     },
     {
-      t: "Prank War",
+      t: FL_I18N.L("COWORKER_EVENTS_PRANK_WAR"),
       ico: "1f4a6",
       lead: (e, t) =>
-        `Between takes, ${e} dumped ${"Nickelodeon" === t.grp ? "a bucket of green slime" : "a whole bag of glitter"} right on your head.`,
+        FL_I18N.L("ACTING_BETWEEN_TAKES_DUMPED_RIGHT_ON", { E: e, VALUE: "Nickelodeon" === t.grp ? FL_I18N.L("ACTING_A_BUCKET_OF_GREEN_SLIME") : FL_I18N.L("ACTING_A_WHOLE_BAG_OF_GLITTER") }),
       ch: (e) => [
         [
-          "Prank them back",
+          FL_I18N.L("ACTING_PRANK_THEM_BACK"),
           () =>
             chance(0.75)
               ? {
-                  txt: `You filled ${e}'s dressing room with balloons. They laughed for an hour.`,
+                  txt: FL_I18N.L("ACTING_YOU_FILLED_S_DRESSING_ROOM", { E: e }),
                   rel: 8,
                   hap: 4,
                 }
               : {
-                  txt: "Your prank went wrong and wardrobe had to redo everyone's costumes. The director was not happy.",
+                  txt: FL_I18N.L("ACTING_YOUR_PRANK_WENT_WRONG_AND"),
                   rel: 3,
                   perf: -3,
                 },
         ],
         [
-          "Laugh it off",
-          () => ({ txt: "You laughed it off. Everyone thinks you're a good sport.", rel: 5, hap: 2 }),
+          FL_I18N.L("MILEV_GENERAL_LAUGH_IT_OFF"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_LAUGHED_IT_OFF_EVERYONE"), rel: 5, hap: 2 }),
         ],
         [
-          "Tell the director",
-          () => ({ txt: `${e} got in trouble and is giving you the silent treatment.`, rel: -9 }),
+          FL_I18N.L("ACTING_TELL_THE_DIRECTOR"),
+          () => ({ txt: FL_I18N.L("ACTING_GOT_IN_TROUBLE_AND_IS", { E: e }), rel: -9 }),
         ],
       ],
     },
     {
-      t: "Stunt Day",
+      t: FL_I18N.L("ACTING_STUNT_DAY"),
       ico: "1f3c3",
       lead: () =>
-        "Today's scene has you falling off a bike into a pile of boxes. The stunt coordinator asks if you want to try it yourself.",
+        FL_I18N.L("ACTING_TODAY_S_SCENE_HAS_YOU"),
       ch: () => [
         [
-          "Do the stunt yourself",
+          FL_I18N.L("ACTING_DO_THE_STUNT_YOURSELF"),
           () =>
             chance(0.75)
-              ? { txt: "You did it in one take! The whole crew clapped.", perf: 6, fame: 1, hap: 3 }
+              ? { txt: FL_I18N.L("ACTING_YOU_DID_IT_IN_ONE"), perf: 6, fame: 1, hap: 3 }
               : {
-                  txt: "You landed wrong and twisted your ankle. You filmed the rest of the day on ice packs.",
+                  txt: FL_I18N.L("ACTING_YOU_LANDED_WRONG_AND_TWISTED"),
                   health: -rint(5, 12),
                   perf: 1,
                 },
         ],
         [
-          "Ask for a stunt double",
-          () => ({ txt: "A tiny stuntwoman in a wig did it for you. Nobody will ever know.", perf: 0 }),
+          FL_I18N.L("ACTING_ASK_FOR_A_STUNT_DOUBLE"),
+          () => ({ txt: FL_I18N.L("ACTING_A_TINY_STUNTWOMAN_IN_A"), perf: 0 }),
         ],
       ],
     },
     {
-      t: "Meet and Greet",
+      t: FL_I18N.L("ACTING_MEET_AND_GREET"),
       ico: "1f4f8",
       lead: (e, t) =>
-        `${t.studio} set up a fan meet and greet at the mall. The line of kids goes all the way past the food court.`,
+        FL_I18N.L("ACTING_SET_UP_A_FAN_MEET", { STUDIO: t.studio }),
       ch: () => [
         [
-          "Sign every single autograph",
+          FL_I18N.L("ACTING_SIGN_EVERY_SINGLE_AUTOGRAPH"),
           () => ({
-            txt: "You stayed until the very last fan. Your hand hurts but your heart is full.",
+            txt: FL_I18N.L("ACTING_YOU_STAYED_UNTIL_THE_VERY"),
             fame: 2,
             hap: 3,
           }),
         ],
         [
-          re() >= 2010 ? "Take selfies with fans" : "Pose for pictures with fans",
-          () => ({ txt: "The pictures went everywhere. More people know your face now.", fame: 2, hap: 1 }),
+          re() >= 2010 ? FL_I18N.L("ACTING_TAKE_SELFIES_WITH_FANS") : FL_I18N.L("ACTING_POSE_FOR_PICTURES_WITH_FANS"),
+          () => ({ txt: FL_I18N.L("ACTING_THE_PICTURES_WENT_EVERYWHERE_MORE"), fame: 2, hap: 1 }),
         ],
         [
-          "Leave early",
+          FL_I18N.L("FAMILY_DRAMA_LEAVE_EARLY"),
           () => ({
-            txt: "Some little kids cried when you left. A mom yelled at your publicist.",
+            txt: FL_I18N.L("ACTING_SOME_LITTLE_KIDS_CRIED_WHEN"),
             fame: -1,
             hap: -1,
           }),
@@ -2397,23 +2397,23 @@
       ],
     },
     {
-      t: "On-Set Tutor",
+      t: FL_I18N.L("ACTING_ON_SET_TUTOR"),
       ico: "1f4da",
       lead: () =>
-        "Kid actors still have to do school. Your on-set tutor is waiting in the classroom trailer with a stack of worksheets.",
+        FL_I18N.L("ACTING_KID_ACTORS_STILL_HAVE_TO"),
       ch: () => [
         [
-          "Do your schoolwork",
+          FL_I18N.L("ACTING_DO_YOUR_SCHOOLWORK"),
           () => ({
-            txt: "You finished every worksheet. Your tutor gave you a gold star.",
+            txt: FL_I18N.L("ACTING_YOU_FINISHED_EVERY_WORKSHEET_YOUR"),
             grades: rint(3, 7),
             smarts: 1,
           }),
         ],
         [
-          "Rehearse your lines instead",
+          FL_I18N.L("ACTING_REHEARSE_YOUR_LINES_INSTEAD"),
           () => ({
-            txt: "You were super prepared on set, but your grades are slipping.",
+            txt: FL_I18N.L("ACTING_YOU_WERE_SUPER_PREPARED_ON"),
             perf: 3,
             grades: -rint(3, 8),
           }),
@@ -2421,211 +2421,211 @@
       ],
     },
     {
-      t: "Writers' Room",
+      t: FL_I18N.L("ACTING_WRITERS_ROOM"),
       ico: "1f4dd",
       lead: (e, t) =>
-        `The writers want to give ${t.char} a bigger storyline next ${"TV" === t.kind ? "episode" : "week"}.`,
+        FL_I18N.L("ACTING_THE_WRITERS_WANT_TO_GIVE", { CHAR: t.char, VALUE: "TV" === t.kind ? "episode" : "week" }),
       ch: () => [
         [
-          "Say you love it",
-          () => ({ txt: "The writers were happy. Your character is getting more screen time.", perf: 3 }),
+          FL_I18N.L("ACTING_SAY_YOU_LOVE_IT"),
+          () => ({ txt: FL_I18N.L("ACTING_THE_WRITERS_WERE_HAPPY_YOUR"), perf: 3 }),
         ],
         [
-          "Ask for more lines",
+          FL_I18N.L("ACTING_ASK_FOR_MORE_LINES"),
           () =>
             chance(0.5)
-              ? { txt: "They actually gave you more lines!", perf: 5 }
-              : { txt: "The head writer rolled their eyes. You got fewer lines.", perf: -2 },
+              ? { txt: FL_I18N.L("ACTING_THEY_ACTUALLY_GAVE_YOU_MORE"), perf: 5 }
+              : { txt: FL_I18N.L("ACTING_THE_HEAD_WRITER_ROLLED_THEIR"), perf: -2 },
         ],
         [
-          "Pitch a musical episode",
+          FL_I18N.L("ACTING_PITCH_A_MUSICAL_EPISODE"),
           () =>
             chance(0.3)
-              ? { txt: "They loved it! You get to sing a song on the show.", perf: 6, fame: 2 }
-              : { txt: 'They said "maybe next season," which means no.', perf: 0 },
+              ? { txt: FL_I18N.L("ACTING_THEY_LOVED_IT_YOU_GET"), perf: 6, fame: 2 }
+              : { txt: FL_I18N.L("ACTING_THEY_SAID_MAYBE_NEXT_SEASON"), perf: 0 },
         ],
       ],
     },
     {
-      t: "Sad Co-Star",
+      t: FL_I18N.L("ACTING_SAD_CO_STAR"),
       ico: "1f62d",
-      lead: (e) => `You find ${e} sitting alone in their dressing room, looking really upset.`,
+      lead: (e) => FL_I18N.L("ACTING_YOU_FIND_SITTING_ALONE_IN", { E: e }),
       ch: (e) => [
         [
-          "Cheer them up",
+          FL_I18N.L("ACTING_CHEER_THEM_UP"),
           () => ({
-            txt: `You told ${e} your worst jokes until they laughed. You're closer now.`,
+            txt: FL_I18N.L("ACTING_YOU_TOLD_YOUR_WORST_JOKES", { E: e }),
             rel: 12,
             hap: 2,
           }),
         ],
-        ["Give them space", () => ({ txt: `You left ${e} alone. They seemed to appreciate it.`, rel: 2 })],
+        [FL_I18N.L("ACTING_GIVE_THEM_SPACE"), () => ({ txt: FL_I18N.L("ACTING_YOU_LEFT_ALONE_THEY_SEEMED", { E: e }), rel: 2 })],
         [
-          "Ask what's wrong",
-          () => ({ txt: `${e} said they just miss home. You shared your snacks.`, rel: 8 }),
+          FL_I18N.L("LIFE_EVENTS_ASK_WHAT_S_WRONG"),
+          () => ({ txt: FL_I18N.L("ACTING_SAID_THEY_JUST_MISS_HOME", { E: e }), rel: 8 }),
         ],
       ],
     },
     {
-      t: "Big Crying Scene",
+      t: FL_I18N.L("ACTING_BIG_CRYING_SCENE"),
       ico: "1f62d",
-      lead: () => "Today you have to cry on camera. The director needs real tears.",
+      lead: () => FL_I18N.L("ACTING_TODAY_YOU_HAVE_TO_CRY"),
       ch: () => [
         [
-          "Think about something really sad",
+          FL_I18N.L("ACTING_THINK_ABOUT_SOMETHING_REALLY_SAD"),
           () =>
             chance(Math.min(0.9, g().skill / 100 + 0.25))
               ? {
-                  txt: "Real tears. The whole crew was sniffling. That one's going on your reel.",
+                  txt: FL_I18N.L("ACTING_REAL_TEARS_THE_WHOLE_CREW"),
                   perf: 8,
                   skill: 2,
                 }
-              : { txt: "Nothing came out. You just looked constipated.", perf: -3 },
+              : { txt: FL_I18N.L("ACTING_NOTHING_CAME_OUT_YOU_JUST"), perf: -3 },
         ],
-        ["Use the eye drops", () => ({ txt: "Makeup put drops in your eyes. It looked okay.", perf: 1 })],
+        [FL_I18N.L("ACTING_USE_THE_EYE_DROPS"), () => ({ txt: FL_I18N.L("ACTING_MAKEUP_PUT_DROPS_IN_YOUR"), perf: 1 })],
         [
-          "Ask them to change the scene",
-          () => ({ txt: "The director sighed and rewrote it so you're crying off-camera.", perf: -3 }),
+          FL_I18N.L("ACTING_ASK_THEM_TO_CHANGE_THE"),
+          () => ({ txt: FL_I18N.L("ACTING_THE_DIRECTOR_SIGHED_AND_REWROTE"), perf: -3 }),
         ],
       ],
     },
     {
-      t: "Silly Costume",
+      t: FL_I18N.L("ACTING_SILLY_COSTUME"),
       ico: "1f454",
-      lead: () => "Wardrobe hands you your costume for today's scene. It's a giant hot dog suit.",
+      lead: () => FL_I18N.L("ACTING_WARDROBE_HANDS_YOU_YOUR_COSTUME"),
       ch: () => [
         [
-          "Wear it proudly",
+          FL_I18N.L("FAMILY_EVENTS_WEAR_IT_PROUDLY"),
           () => ({
-            txt: "You owned that hot dog suit. It became the funniest scene in the episode.",
+            txt: FL_I18N.L("ACTING_YOU_OWNED_THAT_HOT_DOG"),
             perf: 5,
             fame: 1,
           }),
         ],
         [
-          "Complain to wardrobe",
-          () => ({ txt: "You wore it anyway, but everyone heard you whining.", perf: -2 }),
+          FL_I18N.L("ACTING_COMPLAIN_TO_WARDROBE"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_WORE_IT_ANYWAY_BUT"), perf: -2 }),
         ],
       ],
     },
     {
-      t: "Wrap Party",
+      t: FL_I18N.L("ACTING_WRAP_PARTY"),
       ico: "1f389",
       lead: (e) =>
-        `It's the wrap party! There's a DJ, pizza, and a chocolate fountain. ${e} is already on the dance floor.`,
+        FL_I18N.L("ACTING_IT_S_THE_WRAP_PARTY", { E: e }),
       ch: (e) => [
         [
-          "Dance with everyone",
+          FL_I18N.L("ACTING_DANCE_WITH_EVERYONE"),
           () => ({
-            txt: `You and ${e} had a dance-off. The crew is still talking about it.`,
+            txt: FL_I18N.L("ACTING_YOU_AND_HAD_A_DANCE", { E: e }),
             rel: 7,
             hap: 5,
           }),
         ],
         [
-          "Eat way too much pizza",
-          () => ({ txt: "You ate seven slices and had a great time.", hap: 4, health: -1 }),
+          FL_I18N.L("ACTING_EAT_WAY_TOO_MUCH_PIZZA"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_ATE_SEVEN_SLICES_AND"), hap: 4, health: -1 }),
         ],
-        ["Go home early", () => ({ txt: "You went home and slept. You were rested, at least.", hap: 1 })],
+        [FL_I18N.L("WORK_EVENTS_GO_HOME_EARLY"), () => ({ txt: FL_I18N.L("ACTING_YOU_WENT_HOME_AND_SLEPT"), hap: 1 })],
       ],
     },
     {
-      t: "Dance Number",
+      t: FL_I18N.L("ACTING_DANCE_NUMBER"),
       ico: "1f483",
-      lead: () => "The episode has a big dance number, and the choreographer only has two days to teach it.",
+      lead: () => FL_I18N.L("ACTING_THE_EPISODE_HAS_A_BIG"),
       ch: () => [
         [
-          "Rehearse all weekend",
+          FL_I18N.L("ACTING_REHEARSE_ALL_WEEKEND"),
           () => ({
-            txt: "You nailed every step. The choreographer made you stand in front.",
+            txt: FL_I18N.L("ACTING_YOU_NAILED_EVERY_STEP_THE"),
             perf: 5,
             hap: -1,
           }),
         ],
         [
-          "Wing it",
+          FL_I18N.L("MILEV_GREENBERETS_WING_IT"),
           () =>
             chance(0.45)
-              ? { txt: "Somehow you pulled it off!", perf: 3 }
-              : { txt: "You crashed into the kid next to you. They cut you out of the shot.", perf: -5 },
+              ? { txt: FL_I18N.L("ACTING_SOMEHOW_YOU_PULLED_IT_OFF"), perf: 3 }
+              : { txt: FL_I18N.L("ACTING_YOU_CRASHED_INTO_THE_KID"), perf: -5 },
         ],
       ],
     },
     {
-      t: "Stage Parent",
+      t: FL_I18N.L("ACTING_STAGE_PARENT"),
       ico: "1f468-200d-1f467",
-      lead: () => "One of your parents wants to hang around set all day and watch every take.",
+      lead: () => FL_I18N.L("ACTING_ONE_OF_YOUR_PARENTS_WANTS"),
       ch: () => [
         [
-          "Let them stay",
+          FL_I18N.L("ACTING_LET_THEM_STAY"),
           () =>
             chance(0.35)
               ? {
-                  txt: "They kept giving the director notes. The director asked them to leave.",
+                  txt: FL_I18N.L("ACTING_THEY_KEPT_GIVING_THE_DIRECTOR"),
                   perf: -2,
                   hap: -1,
                 }
-              : { txt: "They watched quietly and cried a little at your big scene.", hap: 3 },
+              : { txt: FL_I18N.L("ACTING_THEY_WATCHED_QUIETLY_AND_CRIED"), hap: 3 },
         ],
         [
-          "Ask them to wait in the car",
-          () => ({ txt: "They sulked a bit, but you felt more relaxed on set.", perf: 1 }),
+          FL_I18N.L("ACTING_ASK_THEM_TO_WAIT_IN"),
+          () => ({ txt: FL_I18N.L("ACTING_THEY_SULKED_A_BIT_BUT"), perf: 1 }),
         ],
       ],
     },
     {
-      t: "Award Show",
+      t: FL_I18N.L("ACTING_AWARD_SHOW"),
       ico: "1f3c6",
       lead: (e, t) =>
-        `You got invited to ${"Nickelodeon" === t.grp ? "the Kids' Choice Awards" : "a big awards show"} with the cast of '${t.title}'.`,
+        FL_I18N.L("ACTING_YOU_GOT_INVITED_TO_WITH", { VALUE: "Nickelodeon" === t.grp ? FL_I18N.L("ACTING_THE_KIDS_CHOICE_AWARDS") : FL_I18N.L("ACTING_A_BIG_AWARDS_SHOW"), TITLE: t.title }),
       ch: (e, t) => [
         [
-          `Walk the ${"Nickelodeon" === t.grp ? "orange" : "red"} carpet`,
-          () => ({ txt: `Photographers screamed your name. ${e} posed with you.`, fame: 3, rel: 3, hap: 4 }),
+          FL_I18N.L("ACTING_WALK_THE_CARPET", { VALUE: "Nickelodeon" === t.grp ? "orange" : "red" }),
+          () => ({ txt: FL_I18N.L("ACTING_PHOTOGRAPHERS_SCREAMED_YOUR_NAME_POSED", { E: e }), fame: 3, rel: 3, hap: 4 }),
         ],
-        ["Stay home", () => ({ txt: "You watched it on TV in your pajamas.", hap: 1 })],
+        [FL_I18N.L("KID_EVENTS_STAY_HOME"), () => ({ txt: FL_I18N.L("ACTING_YOU_WATCHED_IT_ON_TV"), hap: 1 })],
       ],
     },
     {
-      t: "Scene Stealer",
+      t: FL_I18N.L("ACTING_SCENE_STEALER"),
       ico: "1f62c",
-      lead: (e) => `${e} keeps stepping in front of you in every single shot.`,
+      lead: (e) => FL_I18N.L("ACTING_KEEPS_STEPPING_IN_FRONT_OF", { E: e }),
       ch: (e) => [
         [
-          "Talk to them nicely",
-          () => ({ txt: `${e} said sorry. They didn't even notice they were doing it.`, rel: 4 }),
+          FL_I18N.L("ACTING_TALK_TO_THEM_NICELY"),
+          () => ({ txt: FL_I18N.L("ACTING_SAID_SORRY_THEY_DIDN_T", { E: e }), rel: 4 }),
         ],
         [
-          "Step in front of them back",
-          () => ({ txt: "You won the shot, but now there's tension on set.", perf: 2, rel: -7 }),
+          FL_I18N.L("ACTING_STEP_IN_FRONT_OF_THEM"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_WON_THE_SHOT_BUT"), perf: 2, rel: -7 }),
         ],
-        ["Let it go", () => ({ txt: "You let it go. You can barely be seen in the episode.", perf: -2 })],
+        [FL_I18N.L("MILEV_GENERAL_LET_IT_GO"), () => ({ txt: FL_I18N.L("ACTING_YOU_LET_IT_GO_YOU"), perf: -2 })],
       ],
     },
     {
-      t: "Improv Scene",
+      t: FL_I18N.L("ACTING_IMPROV_SCENE"),
       ico: "1f3ad",
-      lead: () => 'The director wants to try a take with no script. "Just have fun with it!"',
+      lead: () => FL_I18N.L("ACTING_THE_DIRECTOR_WANTS_TO_TRY"),
       ch: () => [
         [
-          "Go totally wild",
+          FL_I18N.L("ACTING_GO_TOTALLY_WILD"),
           () =>
             chance(g().skill >= 40 ? 0.65 : 0.35)
-              ? { txt: "You were hilarious! They're using your take.", perf: 7, skill: 2 }
-              : { txt: "You went too far and knocked over a lamp.", perf: -3 },
+              ? { txt: FL_I18N.L("ACTING_YOU_WERE_HILARIOUS_THEY_RE"), perf: 7, skill: 2 }
+              : { txt: FL_I18N.L("ACTING_YOU_WENT_TOO_FAR_AND"), perf: -3 },
         ],
-        ["Play it safe", () => ({ txt: "Solid, but nothing special.", perf: 1 })],
+        [FL_I18N.L("ACTING_PLAY_IT_SAFE"), () => ({ txt: FL_I18N.L("ACTING_SOLID_BUT_NOTHING_SPECIAL"), perf: 1 })],
       ],
     },
   ];
   function Ke(t, a, o) {
     const i = o ? qe[0] : pickR(qe),
-      n = pickR(t.cast && t.cast.length ? t.cast : ["Your co-star"]);
+      n = pickR(t.cast && t.cast.length ? t.cast : [FL_I18N.L("ACTING_YOUR_CO_STAR")]);
     jCard({
       tag: t.title,
       iconSrc: e(i.ico),
-      title: o ? "First Day on Set" : i.t,
-      lead: (o ? `Welcome to '${t.title}'! ` : "") + i.lead(n, t),
+      title: o ? FL_I18N.L("ACTING_FIRST_DAY_ON_SET") : i.t,
+      lead: (o ? FL_I18N.L("ACTING_WELCOME_TO_2", { TITLE: t.title }) : "") + i.lead(n, t),
       choices: i.ch(n, t).map(([e, o]) => [
         e,
         () =>
@@ -2647,14 +2647,14 @@
             o.smarts && (s.Smarts = clamp(s.Smarts + o.smarts));
             o.skill && (n.skill = Math.min(100, n.skill + o.skill));
             o.grades && state.school && (state.school.grades = clamp(state.school.grades + o.grades));
-            renderStats(), say(`I spent a day on the set of '${e.title}'.`);
+            renderStats(), say(FL_I18N.L("ACTING_I_SPENT_A_DAY_ON", { TITLE: e.title }));
             const r = S(50 + 2 * e.bonus);
             notice(
               a.t,
               o.txt,
               i || null,
               !0,
-              `<div class="ev-bars nb"><b>On-Set Performance</b><i><u style="width:${Math.max(r, 2)}%;background:${barCol(r)}"></u></i></div>`,
+              `<div class="ev-bars nb"><b>${FL_I18N.L("ACTING_ON_SET_PERFORMANCE")}</b><i><u style="width:${Math.max(r, 2)}%;background:${barCol(r)}"></u></i></div>`,
             );
           })(t, n, i, o(), a),
       ]),
@@ -2662,719 +2662,719 @@
   }
   const ze = [
     {
-      t: "Autograph Request",
+      t: FL_I18N.L("ACTING_AUTOGRAPH_REQUEST"),
       ico: "270d-fe0f",
-      lead: (e) => `${e.n} shyly walks up to your desk with a notebook and asks for your autograph.`,
+      lead: (e) => FL_I18N.L("ACTING_SHYLY_WALKS_UP_TO_YOUR", { N: e.n }),
       ch: (e) => [
         [
-          "Sign it with a doodle",
-          () => ({ txt: `${e.n} squealed and showed the whole class.`, pop: 4, rel: 8 }),
+          FL_I18N.L("ACTING_SIGN_IT_WITH_A_DOODLE"),
+          () => ({ txt: FL_I18N.L("ACTING_SQUEALED_AND_SHOWED_THE_WHOLE", { N: e.n }), pop: 4, rel: 8 }),
         ],
         [
-          "Say you only sign after school",
-          () => ({ txt: `${e.n} waited by the gate for an hour. You signed it.`, rel: 4 }),
+          FL_I18N.L("ACTING_SAY_YOU_ONLY_SIGN_AFTER"),
+          () => ({ txt: FL_I18N.L("ACTING_WAITED_BY_THE_GATE_FOR", { N: e.n }), rel: 4 }),
         ],
         [
-          "Charge a dollar",
-          () => ({ txt: `${e.n} paid up, but some kids think you're greedy now.`, cash: 1, pop: -3 }),
+          FL_I18N.L("ACTING_CHARGE_A_DOLLAR"),
+          () => ({ txt: FL_I18N.L("ACTING_PAID_UP_BUT_SOME_KIDS", { N: e.n }), cash: 1, pop: -3 }),
         ],
       ],
     },
     {
-      t: "Sudden Best Friend",
+      t: FL_I18N.L("ACTING_SUDDEN_BEST_FRIEND"),
       ico: "1f91d",
       lead: (e) =>
-        `${e.n} has never talked to you before, but today ${e.he} saved you a seat and keeps calling you ${e.his} best friend.`,
+        FL_I18N.L("ACTING_HAS_NEVER_TALKED_TO_YOU", { N: e.n, HE: e.he, HIS: e.his }),
       ch: (e) => [
         [
-          "Go along with it",
+          FL_I18N.L("MILEV_GENERAL_GO_ALONG_WITH_IT"),
           () =>
             chance(0.5)
-              ? { txt: `Turns out ${e.n} is actually really fun. You're friends now.`, friend: 55 }
+              ? { txt: FL_I18N.L("ACTING_TURNS_OUT_IS_ACTUALLY_REALLY", { N: e.n }), friend: 55 }
               : {
-                  txt: `${e.n} only wanted to be seen with you. ${e.He} stopped talking to you a week later.`,
+                  txt: FL_I18N.L("ACTING_ONLY_WANTED_TO_BE_SEEN", { N: e.n, HE: e.He }),
                   hap: -3,
                 },
         ],
         [
-          "Ask why the sudden interest",
+          FL_I18N.L("ACTING_ASK_WHY_THE_SUDDEN_INTEREST"),
           () => ({
-            txt: `${e.n} turned red and admitted ${e.he} saw your show. At least ${e.he} was honest.`,
+            txt: FL_I18N.L("ACTING_TURNED_RED_AND_ADMITTED_SAW", { N: e.n, HE: e.he, HE_2: e.he }),
             rel: 5,
           }),
         ],
-        ["Keep your distance", () => ({ txt: `${e.n} got the message.`, rel: -6 })],
+        [FL_I18N.L("LIFE1900_KEEP_YOUR_DISTANCE"), () => ({ txt: FL_I18N.L("ACTING_GOT_THE_MESSAGE", { N: e.n }), rel: -6 })],
       ],
     },
     {
-      t: "Lunch Table",
+      t: FL_I18N.L("KID_SOCIAL_LUNCH_TABLE"),
       ico: "1f354",
-      lead: () => "Walking into the cafeteria, three different tables wave you over.",
+      lead: () => FL_I18N.L("ACTING_WALKING_INTO_THE_CAFETERIA_THREE"),
       ch: () => [
         [
-          "Sit with your old friends",
-          () => ({ txt: "Your real friends were glad you didn't forget them.", hap: 4, pop: 1 }),
+          FL_I18N.L("ACTING_SIT_WITH_YOUR_OLD_FRIENDS"),
+          () => ({ txt: FL_I18N.L("ACTING_YOUR_REAL_FRIENDS_WERE_GLAD"), hap: 4, pop: 1 }),
         ],
         [
-          "Sit with the popular kids",
-          () => ({ txt: "The popular kids hung on your every word.", pop: 7, hap: 1 }),
+          FL_I18N.L("ACTING_SIT_WITH_THE_POPULAR_KIDS"),
+          () => ({ txt: FL_I18N.L("ACTING_THE_POPULAR_KIDS_HUNG_ON"), pop: 7, hap: 1 }),
         ],
         [
-          "Eat in the library",
-          () => ({ txt: "You ate in peace. It was kind of lonely.", hap: -2, smarts: 1 }),
+          FL_I18N.L("ACTING_EAT_IN_THE_LIBRARY"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_ATE_IN_PEACE_IT"), hap: -2, smarts: 1 }),
         ],
       ],
     },
     {
-      t: "Photo Request",
+      t: FL_I18N.L("ACTING_PHOTO_REQUEST"),
       ico: "1f4f8",
-      lead: (e) => `${e.n} asks if ${e.he} can take a ${re() >= 2010 ? "selfie" : "picture"} with you.`,
+      lead: (e) => FL_I18N.L("ACTING_ASKS_IF_CAN_TAKE_A", { N: e.n, HE: e.he, VALUE: re() >= 2010 ? "selfie" : "picture" }),
       ch: (e) => [
         [
-          "Strike a pose",
+          FL_I18N.L("SPIRITS_AND_STRIKE_A_POSE"),
           () => ({
-            txt: `${e.n} ${re() >= 2010 ? "posted it everywhere" : "got it printed and taped it in their locker"}.`,
+            txt: `${e.n} ${re() >= 2010 ? FL_I18N.L("ACTING_POSTED_IT_EVERYWHERE") : FL_I18N.L("ACTING_GOT_IT_PRINTED_AND_TAPED")}.`,
             rel: 6,
             fame: 1,
           }),
         ],
-        ["Make a goofy face", () => ({ txt: "It became the funniest picture in school.", pop: 3, rel: 4 })],
-        ["Say no pictures", () => ({ txt: `${e.n} looked crushed.`, rel: -5, pop: -2 })],
+        [FL_I18N.L("ACTING_MAKE_A_GOOFY_FACE"), () => ({ txt: FL_I18N.L("ACTING_IT_BECAME_THE_FUNNIEST_PICTURE"), pop: 3, rel: 4 })],
+        [FL_I18N.L("ACTING_SAY_NO_PICTURES"), () => ({ txt: FL_I18N.L("ACTING_LOOKED_CRUSHED", { N: e.n }), rel: -5, pop: -2 })],
       ],
     },
     {
-      t: "Jealous Kid",
+      t: FL_I18N.L("ACTING_JEALOUS_KID"),
       ico: "1f620",
       lead: (e) =>
-        `${e.n} rolls ${e.his} eyes and says, "You think you're so special just because you're on TV."`,
+        FL_I18N.L("ACTING_ROLLS_EYES_AND_SAYS_YOU", { N: e.n, HIS: e.his }),
       ch: (e) => [
         [
-          "Stand up for yourself",
-          () => ({ txt: `You told ${e.n} you just work hard. The class cheered.`, pop: 4, rel: -3 }),
+          FL_I18N.L("ACTING_STAND_UP_FOR_YOURSELF"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_TOLD_YOU_JUST_WORK", { N: e.n }), pop: 4, rel: -3 }),
         ],
-        ["Walk away", () => ({ txt: `You walked away. ${e.n} kept muttering.`, hap: -1 })],
+        [FL_I18N.L("MILEV_GREENBERETS_WALK_AWAY"), () => ({ txt: FL_I18N.L("ACTING_YOU_WALKED_AWAY_KEPT_MUTTERING", { N: e.n }), hap: -1 })],
         [
-          "Invite them to set",
+          FL_I18N.L("ACTING_INVITE_THEM_TO_SET"),
           () =>
             chance(0.6)
-              ? { txt: `${e.n} was stunned. ${e.He} is nicer to you now.`, rel: 15 }
-              : { txt: `${e.n} said that was "cringe."`, rel: -2 },
+              ? { txt: FL_I18N.L("ACTING_WAS_STUNNED_IS_NICER_TO", { N: e.n, HE: e.He }), rel: 15 }
+              : { txt: FL_I18N.L("ACTING_SAID_THAT_WAS_CRINGE", { N: e.n }), rel: -2 },
         ],
       ],
     },
     {
-      t: "Rumor Mill",
+      t: FL_I18N.L("LIFE_STAGES_RUMOR_MILL"),
       ico: "1f5e3-fe0f",
-      lead: () => "A rumor is going around school that you got fired from your show.",
+      lead: () => FL_I18N.L("ACTING_A_RUMOR_IS_GOING_AROUND"),
       ch: () => [
-        ["Set the record straight", () => ({ txt: "You cleared it up. People believed you.", pop: 3 })],
-        ["Ignore it", () => ({ txt: "The rumor died down after a week.", hap: -2 })],
+        [FL_I18N.L("WARD_SET_THE_RECORD_STRAIGHT"), () => ({ txt: FL_I18N.L("ACTING_YOU_CLEARED_IT_UP_PEOPLE"), pop: 3 })],
+        [FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), () => ({ txt: FL_I18N.L("ACTING_THE_RUMOR_DIED_DOWN_AFTER"), hap: -2 })],
         [
-          "Make up a crazier rumor",
-          () => ({ txt: "Now everyone thinks you were abducted by aliens on set. Iconic.", pop: 5 }),
+          FL_I18N.L("ACTING_MAKE_UP_A_CRAZIER_RUMOR"),
+          () => ({ txt: FL_I18N.L("ACTING_NOW_EVERYONE_THINKS_YOU_WERE"), pop: 5 }),
         ],
       ],
     },
     {
-      t: "Teacher's Request",
+      t: FL_I18N.L("ACTING_TEACHER_S_REQUEST"),
       ico: "1f9d1-200d-1f3eb",
       lead: () =>
-        'Your teacher pulls you aside after class. "My niece is a huge fan. Could you sign this for her?"',
+        FL_I18N.L("ACTING_YOUR_TEACHER_PULLS_YOU_ASIDE"),
       ch: () => [
         [
-          "Sign it",
+          FL_I18N.L("MILEV_GENERAL_SIGN_IT"),
           () => ({
-            txt: "Your teacher was so grateful. You might be getting the benefit of the doubt on your next test.",
+            txt: FL_I18N.L("ACTING_YOUR_TEACHER_WAS_SO_GRATEFUL"),
             grades: 4,
           }),
         ],
         [
-          "Write a personal message",
-          () => ({ txt: "You wrote a whole letter. Your teacher teared up.", grades: 6, hap: 2 }),
+          FL_I18N.L("ACTING_WRITE_A_PERSONAL_MESSAGE"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_WROTE_A_WHOLE_LETTER"), grades: 6, hap: 2 }),
         ],
-        ["Say not at school", () => ({ txt: "Your teacher respected that. Mostly.", grades: -1 })],
+        [FL_I18N.L("ACTING_SAY_NOT_AT_SCHOOL"), () => ({ txt: FL_I18N.L("ACTING_YOUR_TEACHER_RESPECTED_THAT_MOSTLY"), grades: -1 })],
       ],
     },
     {
-      t: "Catchphrase",
+      t: FL_I18N.L("ACTING_CATCHPHRASE"),
       ico: "1f602",
-      lead: () => "Half the school keeps shouting your character's catchphrase at you in the hallway.",
+      lead: () => FL_I18N.L("ACTING_HALF_THE_SCHOOL_KEEPS_SHOUTING"),
       ch: () => [
-        ["Shout it back", () => ({ txt: "The hallway went wild.", pop: 5, hap: 3 })],
-        ["Pretend not to hear", () => ({ txt: "They just shouted it louder.", hap: -1 })],
+        [FL_I18N.L("ACTING_SHOUT_IT_BACK"), () => ({ txt: FL_I18N.L("ACTING_THE_HALLWAY_WENT_WILD"), pop: 5, hap: 3 })],
+        [FL_I18N.L("KID_EVENTS_PRETEND_NOT_TO_HEAR"), () => ({ txt: FL_I18N.L("ACTING_THEY_JUST_SHOUTED_IT_LOUDER"), hap: -1 })],
       ],
     },
     {
-      t: "Party Invite",
+      t: FL_I18N.L("SCHOOL_EVENTS_PARTY_INVITE"),
       ico: "1f382",
       lead: (e) =>
-        `${e.n} invites you to ${e.his} birthday party. You hear ${e.he} told everyone you'd be there before asking you.`,
+        FL_I18N.L("ACTING_INVITES_YOU_TO_BIRTHDAY_PARTY", { N: e.n, HIS: e.his, HE: e.he }),
       ch: (e) => [
         [
-          "Go anyway",
-          () => ({ txt: `You showed up and made ${e.n}'s whole year.`, rel: 15, pop: 4, hap: 2 }),
+          FL_I18N.L("MILEV_GREENBERETS_GO_ANYWAY"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_SHOWED_UP_AND_MADE", { N: e.n }), rel: 15, pop: 4, hap: 2 }),
         ],
         [
-          "Send a gift instead",
-          () => ({ txt: `${e.n} was a little disappointed but loved the gift.`, rel: 6, cash: -15 }),
+          FL_I18N.L("ACTING_SEND_A_GIFT_INSTEAD"),
+          () => ({ txt: FL_I18N.L("ACTING_WAS_A_LITTLE_DISAPPOINTED_BUT", { N: e.n }), rel: 6, cash: -15 }),
         ],
-        ["Don't go", () => ({ txt: `${e.n} had to tell everyone you weren't coming. Awkward.`, rel: -10 })],
+        [FL_I18N.L("KID_EVENTS_DON_T_GO"), () => ({ txt: FL_I18N.L("ACTING_HAD_TO_TELL_EVERYONE_YOU", { N: e.n }), rel: -10 })],
       ],
     },
     {
-      t: "Class President",
+      t: FL_I18N.L("ACTING_CLASS_PRESIDENT"),
       ico: "1f5f3-fe0f",
-      lead: () => 'A group of kids beg you to run for class president. "You\'d win easily!"',
+      lead: () => FL_I18N.L("ACTING_A_GROUP_OF_KIDS_BEG"),
       ch: () => [
         [
-          "Run for it",
+          FL_I18N.L("KID_SOCIAL_RUN_FOR_IT"),
           () =>
             chance(0.75)
-              ? { txt: "You won in a landslide. Your first act was more pizza days.", pop: 10, hap: 4 }
-              : { txt: "You lost to the kid who promised a vending machine. Humbling.", pop: -2, hap: -3 },
+              ? { txt: FL_I18N.L("ACTING_YOU_WON_IN_A_LANDSLIDE"), pop: 10, hap: 4 }
+              : { txt: FL_I18N.L("ACTING_YOU_LOST_TO_THE_KID"), pop: -2, hap: -3 },
         ],
-        ["Decline", () => ({ txt: "You said you were too busy with work.", pop: -1 })],
+        [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), () => ({ txt: FL_I18N.L("ACTING_YOU_SAID_YOU_WERE_TOO"), pop: -1 })],
       ],
     },
     {
-      t: "Locker Note",
+      t: FL_I18N.L("ACTING_LOCKER_NOTE"),
       ico: "1f48c",
-      lead: () => "You open your locker and a pile of fan letters falls out.",
+      lead: () => FL_I18N.L("ACTING_YOU_OPEN_YOUR_LOCKER_AND"),
       ch: () => [
         [
-          "Read every one",
-          () => ({ txt: "Some of them were really sweet. One was just a drawing of a horse.", hap: 4 }),
+          FL_I18N.L("ACTING_READ_EVERY_ONE"),
+          () => ({ txt: FL_I18N.L("ACTING_SOME_OF_THEM_WERE_REALLY"), hap: 4 }),
         ],
         [
-          "Write replies",
-          () => ({ txt: "You replied to all of them. Word got around fast.", pop: 6, hap: 2 }),
+          FL_I18N.L("ACTING_WRITE_REPLIES"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_REPLIED_TO_ALL_OF"), pop: 6, hap: 2 }),
         ],
-        ["Toss them", () => ({ txt: "Someone saw you throw them out. Yikes.", pop: -6 })],
+        [FL_I18N.L("ACTING_TOSS_THEM"), () => ({ txt: FL_I18N.L("ACTING_SOMEONE_SAW_YOU_THROW_THEM"), pop: -6 })],
       ],
     },
     {
-      t: "Big Dreams",
+      t: FL_I18N.L("ACTING_BIG_DREAMS"),
       ico: "1f3ac",
-      lead: (e) => `${e.n} asks if you can get ${e.him} a part in your next ${pickR(["movie", "episode"])}.`,
+      lead: (e) => FL_I18N.L("ACTING_ASKS_IF_YOU_CAN_GET", { N: e.n, HIM: e.him, PICK_R: pickR(["movie", "episode"]) }),
       ch: (e) => [
-        ["Promise to ask", () => ({ txt: `${e.n} has been practicing lines every day since.`, rel: 10 })],
-        ["Give acting tips", () => ({ txt: `You taught ${e.n} some tricks from set.`, rel: 6, skill: 1 })],
-        ["Laugh", () => ({ txt: `${e.n} didn't think it was funny.`, rel: -8 })],
+        [FL_I18N.L("ACTING_PROMISE_TO_ASK"), () => ({ txt: FL_I18N.L("ACTING_HAS_BEEN_PRACTICING_LINES_EVERY", { N: e.n }), rel: 10 })],
+        [FL_I18N.L("ACTING_GIVE_ACTING_TIPS"), () => ({ txt: FL_I18N.L("ACTING_YOU_TAUGHT_SOME_TRICKS_FROM", { N: e.n }), rel: 6, skill: 1 })],
+        [FL_I18N.L("KID_SOCIAL_LAUGH"), () => ({ txt: FL_I18N.L("ACTING_DIDN_T_THINK_IT_WAS", { N: e.n }), rel: -8 })],
       ],
     },
     {
-      t: "Borrowing Money",
+      t: FL_I18N.L("COWORKER_EVENTS_BORROWING_MONEY"),
       ico: "1f4b5",
-      lead: (e) => `${e.n} thinks you're rich now and asks to borrow twenty bucks.`,
+      lead: (e) => FL_I18N.L("ACTING_THINKS_YOU_RE_RICH_NOW", { N: e.n }),
       ch: (e) => [
         [
-          "Lend it",
+          FL_I18N.L("FAMILY_EVENTS_LEND_IT"),
           () =>
             chance(0.4)
-              ? { txt: `${e.n} actually paid you back!`, rel: 8 }
-              : { txt: "You never saw that money again.", cash: -20, rel: 3 },
+              ? { txt: FL_I18N.L("ACTING_ACTUALLY_PAID_YOU_BACK", { N: e.n }), rel: 8 }
+              : { txt: FL_I18N.L("ACTING_YOU_NEVER_SAW_THAT_MONEY"), cash: -20, rel: 3 },
         ],
-        ["Say no", () => ({ txt: `${e.n} called you stingy.`, rel: -4 })],
+        [FL_I18N.L("KID_EVENTS_SAY_NO_2"), () => ({ txt: FL_I18N.L("ACTING_CALLED_YOU_STINGY", { N: e.n }), rel: -4 })],
       ],
     },
     {
-      t: "Yearbook",
+      t: FL_I18N.L("HEALTH_AND_YEARBOOK"),
       ico: "1f4d6",
-      lead: () => "It's yearbook day and there's a line of kids waiting for you to sign theirs.",
+      lead: () => FL_I18N.L("ACTING_IT_S_YEARBOOK_DAY_AND"),
       ch: () => [
-        ["Sign them all", () => ({ txt: "Your hand cramped up, but everyone loved it.", pop: 6 })],
+        [FL_I18N.L("ACTING_SIGN_THEM_ALL"), () => ({ txt: FL_I18N.L("ACTING_YOUR_HAND_CRAMPED_UP_BUT"), pop: 6 })],
         [
-          "Only sign your friends'",
-          () => ({ txt: "Your friends felt special. Others felt left out.", hap: 2, pop: -2 }),
+          FL_I18N.L("ACTING_ONLY_SIGN_YOUR_FRIENDS"),
+          () => ({ txt: FL_I18N.L("ACTING_YOUR_FRIENDS_FELT_SPECIAL_OTHERS"), hap: 2, pop: -2 }),
         ],
       ],
     },
     {
-      t: "School Assembly",
+      t: FL_I18N.L("ACTING_SCHOOL_ASSEMBLY"),
       ico: "1f3a4",
-      lead: () => "The principal asks you to say a few words at the school assembly.",
+      lead: () => FL_I18N.L("ACTING_THE_PRINCIPAL_ASKS_YOU_TO"),
       ch: () => [
         [
-          "Give an inspiring speech",
+          FL_I18N.L("ACTING_GIVE_AN_INSPIRING_SPEECH"),
           () =>
             chance(0.6 + g().skill / 300)
-              ? { txt: "Standing ovation from the whole gym.", pop: 8, fame: 1 }
-              : { txt: "You froze up. Funny how that's harder than acting.", pop: -3, hap: -2 },
+              ? { txt: FL_I18N.L("ACTING_STANDING_OVATION_FROM_THE_WHOLE"), pop: 8, fame: 1 }
+              : { txt: FL_I18N.L("ACTING_YOU_FROZE_UP_FUNNY_HOW"), pop: -3, hap: -2 },
         ],
-        ["Do a bit from your show", () => ({ txt: "The little kids lost their minds.", pop: 6 })],
-        ["Politely decline", () => ({ txt: "The principal understood.", hap: 1 })],
+        [FL_I18N.L("ACTING_DO_A_BIT_FROM_YOUR"), () => ({ txt: FL_I18N.L("ACTING_THE_LITTLE_KIDS_LOST_THEIR"), pop: 6 })],
+        [FL_I18N.L("MILEV_GENERAL_POLITELY_DECLINE"), () => ({ txt: FL_I18N.L("ACTING_THE_PRINCIPAL_UNDERSTOOD"), hap: 1 })],
       ],
     },
     {
-      t: "Talent Show",
+      t: FL_I18N.L("KID_EVENTS_TALENT_SHOW"),
       ico: "1f3ad",
-      lead: () => "The school talent show is coming up and everyone expects you to perform.",
+      lead: () => FL_I18N.L("ACTING_THE_SCHOOL_TALENT_SHOW_IS"),
       ch: () => [
-        ["Perform a monologue", () => ({ txt: "You crushed it.", pop: 6, skill: 1 })],
+        [FL_I18N.L("ACTING_PERFORM_A_MONOLOGUE"), () => ({ txt: FL_I18N.L("ACTING_YOU_CRUSHED_IT"), pop: 6, skill: 1 })],
         [
-          "Offer to be a judge",
-          () => ({ txt: "You gave everyone nice scores. The kids loved you.", pop: 4 }),
+          FL_I18N.L("ACTING_OFFER_TO_BE_A_JUDGE"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_GAVE_EVERYONE_NICE_SCORES"), pop: 4 }),
         ],
-        ["Skip it", () => ({ txt: "People were disappointed.", pop: -3 })],
+        [FL_I18N.L("MILEV_GENERAL_SKIP_IT"), () => ({ txt: FL_I18N.L("ACTING_PEOPLE_WERE_DISAPPOINTED"), pop: -3 })],
       ],
     },
     {
-      t: "Fan Art",
+      t: FL_I18N.L("MONEY_AND_FAN_ART"),
       ico: "1f3a8",
-      lead: (e) => `${e.n} made a drawing of you. It's... very enthusiastic.`,
+      lead: (e) => FL_I18N.L("ACTING_MADE_A_DRAWING_OF_YOU", { N: e.n }),
       ch: (e) => [
-        ["Hang it in your locker", () => ({ txt: `${e.n} is over the moon.`, rel: 12, hap: 2 })],
-        ["Say thanks", () => ({ txt: `${e.n} smiled.`, rel: 4 })],
+        [FL_I18N.L("ACTING_HANG_IT_IN_YOUR_LOCKER"), () => ({ txt: FL_I18N.L("ACTING_IS_OVER_THE_MOON", { N: e.n }), rel: 12, hap: 2 })],
+        [FL_I18N.L("FAMILY_EVENTS_SAY_THANKS"), () => ({ txt: FL_I18N.L("ACTING_SMILED", { N: e.n }), rel: 4 })],
         [
-          "Point out it looks nothing like you",
-          () => ({ txt: `${e.n} cried in the bathroom.`, rel: -12, pop: -3 }),
+          FL_I18N.L("ACTING_POINT_OUT_IT_LOOKS_NOTHING"),
+          () => ({ txt: FL_I18N.L("ACTING_CRIED_IN_THE_BATHROOM", { N: e.n }), rel: -12, pop: -3 }),
         ],
       ],
     },
     {
-      t: "Group Project",
+      t: FL_I18N.L("SCHOOL_EVENTS_GROUP_PROJECT"),
       ico: "1f4dd",
-      lead: () => "Your teacher assigns a group project and suddenly everyone wants to be in your group.",
+      lead: () => FL_I18N.L("ACTING_YOUR_TEACHER_ASSIGNS_A_GROUP"),
       ch: () => [
-        ["Pick the smart kids", () => ({ txt: "You got an A.", grades: 6 })],
-        ["Pick the popular kids", () => ({ txt: "You had fun but got a C.", pop: 4, grades: -3 })],
-        ["Do it alone", () => ({ txt: "You worked hard and did okay.", grades: 2, hap: -1 })],
+        [FL_I18N.L("ACTING_PICK_THE_SMART_KIDS"), () => ({ txt: FL_I18N.L("ACTING_YOU_GOT_AN_A"), grades: 6 })],
+        [FL_I18N.L("ACTING_PICK_THE_POPULAR_KIDS"), () => ({ txt: FL_I18N.L("ACTING_YOU_HAD_FUN_BUT_GOT"), pop: 4, grades: -3 })],
+        [FL_I18N.L("ACTING_DO_IT_ALONE"), () => ({ txt: FL_I18N.L("ACTING_YOU_WORKED_HARD_AND_DID"), grades: 2, hap: -1 })],
       ],
     },
     {
-      t: "Fake Friend",
+      t: FL_I18N.L("ACTING_FAKE_FRIEND"),
       ico: "1f62e",
       lead: (e) =>
-        `You found out ${e.n} has been telling a gossip ${re() >= 2006 ? "account" : "magazine"} stuff about you.`,
+        FL_I18N.L("ACTING_YOU_FOUND_OUT_HAS_BEEN", { N: e.n, VALUE: re() >= 2006 ? "account" : "magazine" }),
       ch: (e) => [
         [
-          "Confront them",
-          () => ({ txt: `${e.n} denied it, then cried, then admitted it.`, rel: -20, hap: -2 }),
+          FL_I18N.L("SALON_SURGERY_CONFRONT_THEM"),
+          () => ({ txt: FL_I18N.L("ACTING_DENIED_IT_THEN_CRIED_THEN", { N: e.n }), rel: -20, hap: -2 }),
         ],
-        ["Cut them off quietly", () => ({ txt: "You stopped telling them anything.", rel: -15 })],
-        ["Forgive them", () => ({ txt: `${e.n} promised never to do it again.`, rel: 5, hap: -1 })],
+        [FL_I18N.L("ACTING_CUT_THEM_OFF_QUIETLY"), () => ({ txt: FL_I18N.L("ACTING_YOU_STOPPED_TELLING_THEM_ANYTHING"), rel: -15 })],
+        [FL_I18N.L("DEATH_AND_FORGIVE_THEM"), () => ({ txt: FL_I18N.L("ACTING_PROMISED_NEVER_TO_DO_IT", { N: e.n }), rel: 5, hap: -1 })],
       ],
     },
     {
-      t: "Online Post",
+      t: FL_I18N.L("ACTING_ONLINE_POST"),
       ico: "1f4f1",
       when: () => re() >= 2006,
-      lead: (e) => `${e.n} posted a video of you at school and it's blowing up.`,
+      lead: (e) => FL_I18N.L("ACTING_POSTED_A_VIDEO_OF_YOU", { N: e.n }),
       ch: (e) => [
         [
-          "Repost it",
-          () => ({ txt: "Your fans loved the behind-the-scenes look at your life.", fame: 2, rel: 6 }),
+          FL_I18N.L("ACTING_REPOST_IT"),
+          () => ({ txt: FL_I18N.L("ACTING_YOUR_FANS_LOVED_THE_BEHIND"), fame: 2, rel: 6 }),
         ],
         [
-          "Ask them to take it down",
-          () => ({ txt: `${e.n} took it down, but it was already everywhere.`, rel: -3 }),
+          FL_I18N.L("ACTING_ASK_THEM_TO_TAKE_IT"),
+          () => ({ txt: FL_I18N.L("ACTING_TOOK_IT_DOWN_BUT_IT", { N: e.n }), rel: -3 }),
         ],
       ],
     },
     {
-      t: "Parents at Pickup",
+      t: FL_I18N.L("ACTING_PARENTS_AT_PICKUP"),
       ico: "1f697",
-      lead: () => "At pickup, a group of parents surround you asking for autographs for their kids.",
+      lead: () => FL_I18N.L("ACTING_AT_PICKUP_A_GROUP_OF"),
       ch: () => [
-        ["Sign for everyone", () => ({ txt: "Your ride waited 20 minutes. Worth it.", pop: 3, fame: 1 })],
-        ["Wave and hop in the car", () => ({ txt: "Some parents grumbled.", pop: -1 })],
+        [FL_I18N.L("ACTING_SIGN_FOR_EVERYONE"), () => ({ txt: FL_I18N.L("ACTING_YOUR_RIDE_WAITED_20_MINUTES"), pop: 3, fame: 1 })],
+        [FL_I18N.L("ACTING_WAVE_AND_HOP_IN_THE"), () => ({ txt: FL_I18N.L("ACTING_SOME_PARENTS_GRUMBLED"), pop: -1 })],
       ],
     },
     {
-      t: "Field Trip",
+      t: FL_I18N.L("KID_EVENTS_FIELD_TRIP"),
       ico: "1f68c",
-      lead: () => "On the class field trip, strangers at the museum start recognizing you.",
+      lead: () => FL_I18N.L("ACTING_ON_THE_CLASS_FIELD_TRIP"),
       ch: () => [
         [
-          "Sign everything",
+          FL_I18N.L("ACTING_SIGN_EVERYTHING"),
           () => ({
-            txt: "Your class waited while you signed. Your teacher was not thrilled.",
+            txt: FL_I18N.L("ACTING_YOUR_CLASS_WAITED_WHILE_YOU"),
             fame: 2,
             grades: -2,
           }),
         ],
-        ["Hide behind the chaperone", () => ({ txt: "You saw the dinosaurs in peace.", smarts: 1 })],
-        ["Pretend you're your own twin", () => ({ txt: "Somehow it worked.", hap: 3, pop: 2 })],
+        [FL_I18N.L("ACTING_HIDE_BEHIND_THE_CHAPERONE"), () => ({ txt: FL_I18N.L("ACTING_YOU_SAW_THE_DINOSAURS_IN"), smarts: 1 })],
+        [FL_I18N.L("ACTING_PRETEND_YOU_RE_YOUR_OWN"), () => ({ txt: FL_I18N.L("ACTING_SOMEHOW_IT_WORKED"), hap: 3, pop: 2 })],
       ],
     },
     {
-      t: "Starstruck",
+      t: FL_I18N.L("ACTING_STARSTRUCK"),
       ico: "1f633",
-      lead: (e) => `When you said hi to ${e.n}, ${e.he} got so nervous ${e.he} dropped all ${e.his} books.`,
+      lead: (e) => FL_I18N.L("ACTING_WHEN_YOU_SAID_HI_TO", { N: e.n, HE: e.he, HE_2: e.he, HIS: e.his }),
       ch: (e) => [
-        ["Help pick them up", () => ({ txt: `${e.n} will remember that forever.`, rel: 15, pop: 2 })],
-        ["Laugh", () => ({ txt: `${e.n} was humiliated.`, rel: -12, pop: -2 })],
+        [FL_I18N.L("ACTING_HELP_PICK_THEM_UP"), () => ({ txt: FL_I18N.L("ACTING_WILL_REMEMBER_THAT_FOREVER", { N: e.n }), rel: 15, pop: 2 })],
+        [FL_I18N.L("KID_SOCIAL_LAUGH"), () => ({ txt: FL_I18N.L("ACTING_WAS_HUMILIATED", { N: e.n }), rel: -12, pop: -2 })],
       ],
     },
     {
-      t: "Hallway Poster",
+      t: FL_I18N.L("ACTING_HALLWAY_POSTER"),
       ico: "1f5bc-fe0f",
-      lead: () => "Someone taped a giant poster of your character in the hallway.",
+      lead: () => FL_I18N.L("ACTING_SOMEONE_TAPED_A_GIANT_POSTER"),
       ch: () => [
-        ["Sign the poster", () => ({ txt: "It stays up all year. Legend.", pop: 5 })],
-        ["Take it down", () => ({ txt: "People thought you were being a buzzkill.", pop: -2 })],
+        [FL_I18N.L("ACTING_SIGN_THE_POSTER"), () => ({ txt: FL_I18N.L("ACTING_IT_STAYS_UP_ALL_YEAR"), pop: 5 })],
+        [FL_I18N.L("ACTING_TAKE_IT_DOWN"), () => ({ txt: FL_I18N.L("ACTING_PEOPLE_THOUGHT_YOU_WERE_BEING"), pop: -2 })],
       ],
     },
     {
-      t: "Coach's Offer",
+      t: FL_I18N.L("ACTING_COACH_S_OFFER"),
       ico: "26bd",
-      lead: () => 'The coach wants you on the team. "Imagine the crowds you\'d bring to games!"',
+      lead: () => FL_I18N.L("ACTING_THE_COACH_WANTS_YOU_ON"),
       ch: () => [
         [
-          "Join the team",
-          () => ({ txt: "Games are packed now. You're terrible, but nobody cares.", pop: 5, health: 3 }),
+          FL_I18N.L("COWORKER_EVENTS_JOIN_THE_TEAM"),
+          () => ({ txt: FL_I18N.L("ACTING_GAMES_ARE_PACKED_NOW_YOU"), pop: 5, health: 3 }),
         ],
-        ["Say you're too busy", () => ({ txt: "The coach looked disappointed.", pop: -1 })],
+        [FL_I18N.L("LIFE_STAGES_SAY_YOU_RE_TOO_BUSY"), () => ({ txt: FL_I18N.L("ACTING_THE_COACH_LOOKED_DISAPPOINTED"), pop: -1 })],
       ],
     },
     {
-      t: "Sleepover",
+      t: FL_I18N.L("KID_EVENTS_SLEEPOVER"),
       ico: "1f6cf-fe0f",
-      lead: (e) => `${e.n} invites you to a sleepover.`,
+      lead: (e) => FL_I18N.L("ACTING_INVITES_YOU_TO_A_SLEEPOVER", { N: e.n }),
       ch: (e) => [
         [
-          "Go",
+          FL_I18N.L("MILEV_RANGERS_GO"),
           () => ({
-            txt: "You stayed up all night watching movies. One of them was yours.",
+            txt: FL_I18N.L("ACTING_YOU_STAYED_UP_ALL_NIGHT"),
             friend: 60,
             hap: 4,
           }),
         ],
-        ["Your schedule's too packed", () => ({ txt: `${e.n} said maybe next time.`, rel: -3 })],
+        [FL_I18N.L("ACTING_YOUR_SCHEDULE_S_TOO_PACKED"), () => ({ txt: FL_I18N.L("ACTING_SAID_MAYBE_NEXT_TIME", { N: e.n }), rel: -3 })],
       ],
     },
     {
-      t: "Fan Club",
+      t: FL_I18N.L("ACTING_FAN_CLUB"),
       ico: "2b50",
-      lead: (e) => `${e.n} wants to start an official fan club for you at school.`,
+      lead: (e) => FL_I18N.L("ACTING_WANTS_TO_START_AN_OFFICIAL", { N: e.n }),
       ch: (e) => [
         [
-          "Let them",
-          () => ({ txt: "The fan club has 30 members and matching shirts.", pop: 6, fame: 1, rel: 10 }),
+          FL_I18N.L("ACTING_LET_THEM"),
+          () => ({ txt: FL_I18N.L("ACTING_THE_FAN_CLUB_HAS_30"), pop: 6, fame: 1, rel: 10 }),
         ],
-        ["Say that's too much", () => ({ txt: `${e.n} started it anyway, but secretly.`, rel: -2 })],
+        [FL_I18N.L("ACTING_SAY_THAT_S_TOO_MUCH"), () => ({ txt: FL_I18N.L("ACTING_STARTED_IT_ANYWAY_BUT_SECRETLY", { N: e.n }), rel: -2 })],
       ],
     },
     {
-      t: "Career Advice",
+      t: FL_I18N.L("FAMILY_EVENTS_CAREER_ADVICE"),
       ico: "1f4a1",
-      lead: (e) => `${e.n} asks how ${e.he} can become ${x(k().toLowerCase())} ${k().toLowerCase()} too.`,
+      lead: (e) => FL_I18N.L("ACTING_ASKS_HOW_CAN_BECOME_TOO", { N: e.n, HE: e.he, X: x(k().toLowerCase()), TO_LOWER_CASE: k().toLowerCase() }),
       ch: (e) => [
         [
-          "Tell them to take classes",
-          () => ({ txt: `${e.n} signed up for drama club the next day.`, rel: 8 }),
+          FL_I18N.L("ACTING_TELL_THEM_TO_TAKE_CLASSES"),
+          () => ({ txt: FL_I18N.L("ACTING_SIGNED_UP_FOR_DRAMA_CLUB", { N: e.n }), rel: 8 }),
         ],
-        ["Tell them it's really hard", () => ({ txt: `${e.n} looked a little discouraged.`, rel: -2 })],
-        ["Put in a word with your agent", () => ({ txt: `${e.n} can't stop thanking you.`, rel: 15 })],
+        [FL_I18N.L("ACTING_TELL_THEM_IT_S_REALLY"), () => ({ txt: FL_I18N.L("ACTING_LOOKED_A_LITTLE_DISCOURAGED", { N: e.n }), rel: -2 })],
+        [FL_I18N.L("ACTING_PUT_IN_A_WORD_WITH"), () => ({ txt: FL_I18N.L("ACTING_CAN_T_STOP_THANKING_YOU", { N: e.n }), rel: 15 })],
       ],
     },
     {
-      t: "Older Kids",
+      t: FL_I18N.L("ACTING_OLDER_KIDS"),
       ico: "1f60e",
-      lead: () => "Some older kids who never noticed you before invite you to hang out behind the gym.",
+      lead: () => FL_I18N.L("ACTING_SOME_OLDER_KIDS_WHO_NEVER"),
       ch: () => [
         [
-          "Go",
+          FL_I18N.L("MILEV_RANGERS_GO"),
           () =>
             chance(0.5)
-              ? { txt: "They were actually pretty cool.", pop: 6 }
-              : { txt: "They just wanted you to buy them snacks.", cash: -10, hap: -2 },
+              ? { txt: FL_I18N.L("ACTING_THEY_WERE_ACTUALLY_PRETTY_COOL"), pop: 6 }
+              : { txt: FL_I18N.L("ACTING_THEY_JUST_WANTED_YOU_TO"), cash: -10, hap: -2 },
         ],
-        ["Stick with your friends", () => ({ txt: "Your friends noticed you chose them.", hap: 3 })],
+        [FL_I18N.L("ACTING_STICK_WITH_YOUR_FRIENDS"), () => ({ txt: FL_I18N.L("ACTING_YOUR_FRIENDS_NOTICED_YOU_CHOSE"), hap: 3 })],
       ],
     },
     {
-      t: "Snack Trade",
+      t: FL_I18N.L("ACTING_SNACK_TRADE"),
       ico: "1f36a",
-      lead: (e) => `${e.n} offers you ${e.his} entire lunch for one photo with you.`,
+      lead: (e) => FL_I18N.L("ACTING_OFFERS_YOU_ENTIRE_LUNCH_FOR", { N: e.n, HIS: e.his }),
       ch: (e) => [
-        ["Take the deal", () => ({ txt: "You ate like royalty.", rel: 6, health: 1 })],
-        ["Do the photo for free", () => ({ txt: `${e.n} thinks you're the nicest person alive.`, rel: 12 })],
+        [FL_I18N.L("ACTING_TAKE_THE_DEAL"), () => ({ txt: FL_I18N.L("ACTING_YOU_ATE_LIKE_ROYALTY"), rel: 6, health: 1 })],
+        [FL_I18N.L("ACTING_DO_THE_PHOTO_FOR_FREE"), () => ({ txt: FL_I18N.L("ACTING_THINKS_YOU_RE_THE_NICEST", { N: e.n }), rel: 12 })],
       ],
     },
     {
-      t: "Substitute Teacher",
+      t: FL_I18N.L("ACTING_SUBSTITUTE_TEACHER"),
       ico: "1f9d1-200d-1f3eb",
-      lead: () => "The substitute teacher has no idea who you are and keeps calling you the wrong name.",
+      lead: () => FL_I18N.L("ACTING_THE_SUBSTITUTE_TEACHER_HAS_NO"),
       ch: () => [
-        ["Correct them", () => ({ txt: "The class laughed.", pop: 1 })],
-        ["Enjoy being a normal kid", () => ({ txt: "Honestly, it was the best day all year.", hap: 6 })],
+        [FL_I18N.L("ACTING_CORRECT_THEM"), () => ({ txt: FL_I18N.L("ACTING_THE_CLASS_LAUGHED"), pop: 1 })],
+        [FL_I18N.L("ACTING_ENJOY_BEING_A_NORMAL_KID"), () => ({ txt: FL_I18N.L("ACTING_HONESTLY_IT_WAS_THE_BEST"), hap: 6 })],
       ],
     },
     {
-      t: "School Newspaper",
+      t: FL_I18N.L("ACTING_SCHOOL_NEWSPAPER"),
       ico: "1f4f0",
-      lead: (e) => `${e.n} from the school newspaper wants to interview you.`,
+      lead: (e) => FL_I18N.L("ACTING_FROM_THE_SCHOOL_NEWSPAPER_WANTS", { N: e.n }),
       ch: (e) => [
-        ["Do the interview", () => ({ txt: "It was the most-read issue ever.", pop: 4, rel: 8 })],
+        [FL_I18N.L("ACCOUNT_SECURITY_DO_THE_INTERVIEW"), () => ({ txt: FL_I18N.L("ACTING_IT_WAS_THE_MOST_READ"), pop: 4, rel: 8 })],
         [
-          "Give a funny fake interview",
-          () => ({ txt: "People loved it. The teacher advisor did not.", pop: 5, grades: -1 }),
+          FL_I18N.L("ACTING_GIVE_A_FUNNY_FAKE_INTERVIEW"),
+          () => ({ txt: FL_I18N.L("ACTING_PEOPLE_LOVED_IT_THE_TEACHER"), pop: 5, grades: -1 }),
         ],
-        ["No comment", () => ({ txt: `${e.n} ran the headline "STAR SNUBS PAPER."`, pop: -3 })],
+        [FL_I18N.L("MILEV_PARARESCUE_NO_COMMENT"), () => ({ txt: FL_I18N.L("ACTING_RAN_THE_HEADLINE_STAR_SNUBS", { N: e.n }), pop: -3 })],
       ],
     },
     {
-      t: "Fake Cousin",
+      t: FL_I18N.L("ACTING_FAKE_COUSIN"),
       ico: "1f921",
-      lead: (e) => `${e.n} has been telling everyone ${e.he}'s your cousin.`,
+      lead: (e) => FL_I18N.L("ACTING_HAS_BEEN_TELLING_EVERYONE_S", { N: e.n, HE: e.he }),
       ch: (e) => [
-        ["Play along", () => ({ txt: `${e.n} owes you big time.`, rel: 12 })],
-        ["Expose the lie", () => ({ txt: `${e.n} was mortified.`, rel: -15, pop: 2 })],
+        [FL_I18N.L("MILEV_RANGERS_PLAY_ALONG"), () => ({ txt: FL_I18N.L("ACTING_OWES_YOU_BIG_TIME", { N: e.n }), rel: 12 })],
+        [FL_I18N.L("ACTING_EXPOSE_THE_LIE"), () => ({ txt: FL_I18N.L("ACTING_WAS_MORTIFIED", { N: e.n }), rel: -15, pop: 2 })],
       ],
     },
     {
-      t: "Bus Ride",
+      t: FL_I18N.L("ACTING_BUS_RIDE"),
       ico: "1f68c",
-      lead: () => "The whole school bus starts singing your show's theme song.",
+      lead: () => FL_I18N.L("ACTING_THE_WHOLE_SCHOOL_BUS_STARTS"),
       ch: () => [
-        ["Sing along", () => ({ txt: "Best bus ride ever.", pop: 5, hap: 4 })],
-        ["Put your headphones in", () => ({ txt: "They sang louder.", hap: -1 })],
+        [FL_I18N.L("KID_SOCIAL_SING_ALONG"), () => ({ txt: FL_I18N.L("ACTING_BEST_BUS_RIDE_EVER"), pop: 5, hap: 4 })],
+        [FL_I18N.L("ACTING_PUT_YOUR_HEADPHONES_IN"), () => ({ txt: FL_I18N.L("ACTING_THEY_SANG_LOUDER"), hap: -1 })],
       ],
     },
     {
-      t: "Recess",
+      t: FL_I18N.L("KID_EVENTS_RECESS"),
       ico: "1f3c0",
-      lead: () => "At recess, everyone keeps letting you win at every game.",
+      lead: () => FL_I18N.L("ACTING_AT_RECESS_EVERYONE_KEEPS_LETTING"),
       ch: () => [
         [
-          "Tell them to play for real",
-          () => ({ txt: "You lost every game and had a blast.", hap: 4, pop: 2 }),
+          FL_I18N.L("ACTING_TELL_THEM_TO_PLAY_FOR"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_LOST_EVERY_GAME_AND"), hap: 4, pop: 2 }),
         ],
         [
-          "Enjoy the winning streak",
-          () => ({ txt: "You're undefeated. Feels a little empty though.", hap: 1 }),
+          FL_I18N.L("ACTING_ENJOY_THE_WINNING_STREAK"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_RE_UNDEFEATED_FEELS_A"), hap: 1 }),
         ],
       ],
     },
     {
-      t: "Left Out",
+      t: FL_I18N.L("ACTING_LEFT_OUT"),
       ico: "1f61e",
-      lead: (e) => `${e.n}, one of your oldest friends, says you never have time for ${e.him} anymore.`,
+      lead: (e) => FL_I18N.L("ACTING_ONE_OF_YOUR_OLDEST_FRIENDS", { N: e.n, HIM: e.him }),
       ch: (e) => [
         [
-          "Make time this weekend",
-          () => ({ txt: `You hung out like old times. ${e.n} was so happy.`, friend: 70, hap: 4 }),
+          FL_I18N.L("ACTING_MAKE_TIME_THIS_WEEKEND"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_HUNG_OUT_LIKE_OLD", { N: e.n }), friend: 70, hap: 4 }),
         ],
         [
-          "Say you're just busy",
-          () => ({ txt: `${e.n} said "okay" in that way that means it's not okay.`, rel: -10, hap: -2 }),
+          FL_I18N.L("ACTING_SAY_YOU_RE_JUST_BUSY"),
+          () => ({ txt: FL_I18N.L("ACTING_SAID_OKAY_IN_THAT_WAY", { N: e.n }), rel: -10, hap: -2 }),
         ],
       ],
     },
     {
-      t: "Pencil Thief",
+      t: FL_I18N.L("ACTING_PENCIL_THIEF"),
       ico: "270f-fe0f",
-      lead: () => 'Someone stole your pencil and is trying to sell it online as a "celebrity pencil."',
+      lead: () => FL_I18N.L("ACTING_SOMEONE_STOLE_YOUR_PENCIL_AND"),
       ch: () => [
-        ["Laugh about it", () => ({ txt: "It sold for twelve dollars.", hap: 3 })],
-        ["Report it", () => ({ txt: "The principal made them give it back.", pop: -1 })],
+        [FL_I18N.L("FAMILY_EVENTS_LAUGH_ABOUT_IT"), () => ({ txt: FL_I18N.L("ACTING_IT_SOLD_FOR_TWELVE_DOLLARS"), hap: 3 })],
+        [FL_I18N.L("MILEV_GENERAL_REPORT_IT"), () => ({ txt: FL_I18N.L("ACTING_THE_PRINCIPAL_MADE_THEM_GIVE"), pop: -1 })],
       ],
     },
     {
-      t: "Valentine's Day",
+      t: FL_I18N.L("LIFE_STAGES_VALENTINE_S_DAY"),
       ico: "1f498",
-      lead: () => "Your desk is buried in valentines and candy.",
+      lead: () => FL_I18N.L("ACTING_YOUR_DESK_IS_BURIED_IN"),
       ch: () => [
-        ["Share the candy with the class", () => ({ txt: "Instant hero.", pop: 6 })],
-        ["Eat it all", () => ({ txt: "You felt sick for two days.", health: -3, hap: 2 })],
+        [FL_I18N.L("ACTING_SHARE_THE_CANDY_WITH_THE"), () => ({ txt: FL_I18N.L("ACTING_INSTANT_HERO"), pop: 6 })],
+        [FL_I18N.L("ACTING_EAT_IT_ALL"), () => ({ txt: FL_I18N.L("ACTING_YOU_FELT_SICK_FOR_TWO"), health: -3, hap: 2 })],
       ],
     },
     {
-      t: "Spelling Bee",
+      t: FL_I18N.L("SCHOOL_EVENTS_SPELLING_BEE"),
       ico: "1f41d",
-      lead: () => "The whole school showed up to watch you in the spelling bee.",
+      lead: () => FL_I18N.L("ACTING_THE_WHOLE_SCHOOL_SHOWED_UP"),
       ch: () => [
         [
-          "Focus hard",
+          FL_I18N.L("ACTING_FOCUS_HARD"),
           () =>
             chance(0.4 + state.stats.Smarts / 250)
-              ? { txt: "You won! The headline wrote itself.", smarts: 2, pop: 4 }
-              : { txt: 'You misspelled "necessary." In front of everyone.', hap: -3 },
+              ? { txt: FL_I18N.L("ACTING_YOU_WON_THE_HEADLINE_WROTE"), smarts: 2, pop: 4 }
+              : { txt: FL_I18N.L("ACTING_YOU_MISSPELLED_NECESSARY_IN_FRONT"), hap: -3 },
         ],
         [
-          "Ham it up for the crowd",
-          () => ({ txt: "You lost in round one, but the crowd loved it.", pop: 4 }),
+          FL_I18N.L("ACTING_HAM_IT_UP_FOR_THE"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_LOST_IN_ROUND_ONE"), pop: 4 }),
         ],
       ],
     },
     {
-      t: "Video Request",
+      t: FL_I18N.L("ACTING_VIDEO_REQUEST"),
       ico: "1f3a5",
       when: () => re() >= 2008,
       lead: (e) =>
-        `${e.n} wants to film you for ${e.his} ${re() >= 2020 ? "TikTok" : re() >= 2014 ? "Musical.ly" : "YouTube channel"}.`,
+        FL_I18N.L("ACTING_WANTS_TO_FILM_YOU_FOR", { N: e.n, HIS: e.his, VALUE: re() >= 2020 ? "TikTok" : re() >= 2014 ? "Musical.ly" : FL_I18N.L("ACTING_YOUTUBE_CHANNEL") }),
       ch: (e) => [
-        ["Do a skit", () => ({ txt: `${e.n}'s video went viral.`, fame: 2, rel: 10 })],
-        ["Say your agent wouldn't like it", () => ({ txt: `${e.n} understood.`, rel: -2 })],
+        [FL_I18N.L("ACTING_DO_A_SKIT"), () => ({ txt: FL_I18N.L("ACTING_S_VIDEO_WENT_VIRAL", { N: e.n }), fame: 2, rel: 10 })],
+        [FL_I18N.L("ACTING_SAY_YOUR_AGENT_WOULDN_T"), () => ({ txt: FL_I18N.L("ACTING_UNDERSTOOD", { N: e.n }), rel: -2 })],
       ],
     },
     {
-      t: "Broken Arm",
+      t: FL_I18N.L("HEALTH_AND_BROKEN_ARM"),
       ico: "1f915",
-      lead: (e) => `${e.n} broke ${e.his} arm and asks you to sign ${e.his} cast.`,
+      lead: (e) => FL_I18N.L("ACTING_BROKE_ARM_AND_ASKS_YOU", { N: e.n, HIS: e.his, HIS_2: e.his }),
       ch: (e) => [
-        ["Sign it big", () => ({ txt: `${e.n} says ${e.he}'s never washing it.`, rel: 10 })],
-        ["Draw a funny picture", () => ({ txt: "Everyone wanted to see the cast.", rel: 8, pop: 2 })],
+        [FL_I18N.L("ACTING_SIGN_IT_BIG"), () => ({ txt: FL_I18N.L("ACTING_SAYS_S_NEVER_WASHING_IT", { N: e.n, HE: e.he }), rel: 10 })],
+        [FL_I18N.L("ACTING_DRAW_A_FUNNY_PICTURE"), () => ({ txt: FL_I18N.L("ACTING_EVERYONE_WANTED_TO_SEE_THE"), rel: 8, pop: 2 })],
       ],
     },
     {
-      t: "Read Lines",
+      t: FL_I18N.L("ACTING_READ_LINES"),
       ico: "1f4dc",
-      lead: (e) => `${e.n} asks if ${e.he} can help you run lines during study hall.`,
+      lead: (e) => FL_I18N.L("ACTING_ASKS_IF_CAN_HELP_YOU", { N: e.n, HE: e.he }),
       ch: (e) => [
-        ["Sure", () => ({ txt: `${e.n} was a surprisingly good scene partner.`, skill: 1, rel: 8 })],
-        ["Study instead", () => ({ txt: "You actually got some homework done.", grades: 3 })],
+        [FL_I18N.L("WARD_SURE"), () => ({ txt: FL_I18N.L("ACTING_WAS_A_SURPRISINGLY_GOOD_SCENE", { N: e.n }), skill: 1, rel: 8 })],
+        [FL_I18N.L("ACTING_STUDY_INSTEAD"), () => ({ txt: FL_I18N.L("ACTING_YOU_ACTUALLY_GOT_SOME_HOMEWORK"), grades: 3 })],
       ],
     },
     {
-      t: "Friendship Bracelet",
+      t: FL_I18N.L("PERK_BRACELET"),
       ico: "1f381",
-      lead: (e) => `${e.n} made you a friendship bracelet with your name on it.`,
+      lead: (e) => FL_I18N.L("ACTING_MADE_YOU_A_FRIENDSHIP_BRACELET", { N: e.n }),
       ch: (e) => [
-        ["Wear it", () => ({ txt: `${e.n} noticed you wearing it every day.`, rel: 14, friend: 50 })],
-        ["Say thanks and pocket it", () => ({ txt: `${e.n} seemed a little let down.`, rel: 2 })],
+        [FL_I18N.L("ACTING_WEAR_IT"), () => ({ txt: FL_I18N.L("ACTING_NOTICED_YOU_WEARING_IT_EVERY", { N: e.n }), rel: 14, friend: 50 })],
+        [FL_I18N.L("ACTING_SAY_THANKS_AND_POCKET_IT"), () => ({ txt: FL_I18N.L("ACTING_SEEMED_A_LITTLE_LET_DOWN", { N: e.n }), rel: 2 })],
       ],
     },
     {
-      t: "Dodgeball",
+      t: FL_I18N.L("SCHOOL_EVENTS_DODGEBALL"),
       ico: "1f3d0",
-      lead: () => "Everyone in gym class wants to hit the famous kid in dodgeball.",
+      lead: () => FL_I18N.L("ACTING_EVERYONE_IN_GYM_CLASS_WANTS"),
       ch: () => [
         [
-          "Fight back",
+          FL_I18N.L("KID_EVENTS_FIGHT_BACK"),
           () =>
             chance(0.5)
-              ? { txt: "You caught three balls in a row. Action star energy.", pop: 5 }
-              : { txt: "You got pelted. Your nose is still red.", health: -2, hap: -2 },
+              ? { txt: FL_I18N.L("ACTING_YOU_CAUGHT_THREE_BALLS_IN"), pop: 5 }
+              : { txt: FL_I18N.L("ACTING_YOU_GOT_PELTED_YOUR_NOSE"), health: -2, hap: -2 },
         ],
-        ["Sit out", () => ({ txt: "You watched from the bench.", pop: -1 })],
+        [FL_I18N.L("ACTING_SIT_OUT"), () => ({ txt: FL_I18N.L("ACTING_YOU_WATCHED_FROM_THE_BENCH"), pop: -1 })],
       ],
     },
     {
-      t: "Picture Day",
+      t: FL_I18N.L("KID_EVENTS_PICTURE_DAY"),
       ico: "1f4f7",
-      lead: () => "The school photographer gets way too excited about taking your picture.",
+      lead: () => FL_I18N.L("ACTING_THE_SCHOOL_PHOTOGRAPHER_GETS_WAY"),
       ch: () => [
         [
-          "Give your best headshot face",
-          () => ({ txt: "Your school photo looks better than your real headshots.", hap: 2 }),
+          FL_I18N.L("ACTING_GIVE_YOUR_BEST_HEADSHOT_FACE"),
+          () => ({ txt: FL_I18N.L("ACTING_YOUR_SCHOOL_PHOTO_LOOKS_BETTER"), hap: 2 }),
         ],
-        ["Blink on purpose", () => ({ txt: "They made you retake it four times.", pop: 2 })],
+        [FL_I18N.L("ACTING_BLINK_ON_PURPOSE"), () => ({ txt: FL_I18N.L("ACTING_THEY_MADE_YOU_RETAKE_IT"), pop: 2 })],
       ],
     },
     {
-      t: "Science Fair",
+      t: FL_I18N.L("KID_EVENTS_SCIENCE_FAIR"),
       ico: "1f52c",
-      lead: (e) => `${e.n} wants your name on ${e.his} science fair project so the judges notice it.`,
+      lead: (e) => FL_I18N.L("ACTING_WANTS_YOUR_NAME_ON_SCIENCE", { N: e.n, HIS: e.his }),
       ch: (e) => [
-        ["Actually help build it", () => ({ txt: "You won second place together.", smarts: 2, rel: 10 })],
-        ["Just lend your name", () => ({ txt: "The judges saw through it.", grades: -2 })],
-        ["Say no", () => ({ txt: `${e.n} was annoyed.`, rel: -5 })],
+        [FL_I18N.L("ACTING_ACTUALLY_HELP_BUILD_IT"), () => ({ txt: FL_I18N.L("ACTING_YOU_WON_SECOND_PLACE_TOGETHER"), smarts: 2, rel: 10 })],
+        [FL_I18N.L("ACTING_JUST_LEND_YOUR_NAME"), () => ({ txt: FL_I18N.L("ACTING_THE_JUDGES_SAW_THROUGH_IT"), grades: -2 })],
+        [FL_I18N.L("KID_EVENTS_SAY_NO_2"), () => ({ txt: FL_I18N.L("ACTING_WAS_ANNOYED", { N: e.n }), rel: -5 })],
       ],
     },
     {
-      t: "Ignored Fan",
+      t: FL_I18N.L("ACTING_IGNORED_FAN"),
       ico: "1f622",
-      lead: (e) => `You didn't notice ${e.n} waving at you this morning and now ${e.he}'s crying.`,
+      lead: (e) => FL_I18N.L("ACTING_YOU_DIDN_T_NOTICE_WAVING", { N: e.n, HE: e.he }),
       ch: (e) => [
-        ["Go apologize", () => ({ txt: `${e.n} cheered right up.`, rel: 12 })],
-        ["It's not your fault", () => ({ txt: "Word got around that you're stuck up.", pop: -4 })],
+        [FL_I18N.L("ACTING_GO_APOLOGIZE"), () => ({ txt: FL_I18N.L("ACTING_CHEERED_RIGHT_UP", { N: e.n }), rel: 12 })],
+        [FL_I18N.L("ACTING_IT_S_NOT_YOUR_FAULT"), () => ({ txt: FL_I18N.L("ACTING_WORD_GOT_AROUND_THAT_YOU"), pop: -4 })],
       ],
     },
     {
-      t: "Teacher's Warning",
+      t: FL_I18N.L("ACTING_TEACHER_S_WARNING"),
       ico: "1f6ab",
-      lead: () => "Your teacher says all the attention you get is distracting the class.",
+      lead: () => FL_I18N.L("ACTING_YOUR_TEACHER_SAYS_ALL_THE"),
       ch: () => [
-        ["Promise to keep it low-key", () => ({ txt: "Your teacher appreciated it.", grades: 3 })],
-        ["Argue that it's not your fault", () => ({ txt: "You got a detention.", grades: -3, hap: -2 })],
+        [FL_I18N.L("ACTING_PROMISE_TO_KEEP_IT_LOW"), () => ({ txt: FL_I18N.L("ACTING_YOUR_TEACHER_APPRECIATED_IT"), grades: 3 })],
+        [FL_I18N.L("ACTING_ARGUE_THAT_IT_S_NOT"), () => ({ txt: FL_I18N.L("ACTING_YOU_GOT_A_DETENTION"), grades: -3, hap: -2 })],
       ],
     },
     {
-      t: "Lunch Lady",
+      t: FL_I18N.L("ACTING_LUNCH_LADY"),
       ico: "1f35f",
-      lead: () => "The lunch lady keeps giving you extra fries because she loves your show.",
+      lead: () => FL_I18N.L("ACTING_THE_LUNCH_LADY_KEEPS_GIVING"),
       ch: () => [
-        ["Share them with friends", () => ({ txt: "Your table loves you.", pop: 3 })],
-        ["Eat them all", () => ({ txt: "Delicious. Your stomach disagrees.", health: -1, hap: 2 })],
+        [FL_I18N.L("ACTING_SHARE_THEM_WITH_FRIENDS"), () => ({ txt: FL_I18N.L("ACTING_YOUR_TABLE_LOVES_YOU"), pop: 3 })],
+        [FL_I18N.L("PARENT_EVENTS_EAT_THEM_ALL"), () => ({ txt: FL_I18N.L("ACTING_DELICIOUS_YOUR_STOMACH_DISAGREES"), health: -1, hap: 2 })],
       ],
     },
     {
-      t: "Hater",
+      t: FL_I18N.L("ACTING_HATER"),
       ico: "1f644",
-      lead: (e) => `${e.n} tells everyone your show is "for babies."`,
+      lead: (e) => FL_I18N.L("ACTING_TELLS_EVERYONE_YOUR_SHOW_IS", { N: e.n }),
       ch: (e) => [
         [
-          "Roast them back",
+          FL_I18N.L("ACTING_ROAST_THEM_BACK"),
           () =>
             chance(0.6)
-              ? { txt: 'The class went "OOOOH." You won that one.', pop: 5, rel: -8 }
-              : { txt: "Your comeback flopped.", pop: -3 },
+              ? { txt: FL_I18N.L("ACTING_THE_CLASS_WENT_OOOOH_YOU"), pop: 5, rel: -8 }
+              : { txt: FL_I18N.L("ACTING_YOUR_COMEBACK_FLOPPED"), pop: -3 },
         ],
-        ["Shrug it off", () => ({ txt: "Nobody really cared what they said anyway.", hap: 1 })],
+        [FL_I18N.L("FAMILY_EVENTS_SHRUG_IT_OFF"), () => ({ txt: FL_I18N.L("ACTING_NOBODY_REALLY_CARED_WHAT_THEY"), hap: 1 })],
       ],
     },
     {
-      t: "New Kid",
+      t: FL_I18N.L("KID_EVENTS_NEW_KID"),
       ico: "1f60a",
-      lead: (e) => `The new kid, ${e.n}, has no idea who you are and doesn't care at all.`,
+      lead: (e) => FL_I18N.L("ACTING_THE_NEW_KID_HAS_NO", { N: e.n }),
       ch: (e) => [
-        ["Befriend them", () => ({ txt: `${e.n} likes you for you. That's rare.`, friend: 65, hap: 5 })],
-        ["Feel weirdly offended", () => ({ txt: "You spent all day thinking about it.", hap: -2 })],
+        [FL_I18N.L("ACTING_BEFRIEND_THEM"), () => ({ txt: FL_I18N.L("ACTING_LIKES_YOU_FOR_YOU_THAT", { N: e.n }), friend: 65, hap: 5 })],
+        [FL_I18N.L("ACTING_FEEL_WEIRDLY_OFFENDED"), () => ({ txt: FL_I18N.L("ACTING_YOU_SPENT_ALL_DAY_THINKING"), hap: -2 })],
       ],
     },
     {
-      t: "School Play",
+      t: FL_I18N.L("KID_EVENTS_SCHOOL_PLAY"),
       ico: "1f3ad",
-      lead: () => "The drama teacher begs you to star in the school play.",
+      lead: () => FL_I18N.L("ACTING_THE_DRAMA_TEACHER_BEGS_YOU"),
       ch: () => [
-        ["Take the lead", () => ({ txt: "The play sold out for the first time ever.", pop: 8, skill: 2 })],
+        [FL_I18N.L("ACTING_TAKE_THE_LEAD"), () => ({ txt: FL_I18N.L("ACTING_THE_PLAY_SOLD_OUT_FOR"), pop: 8, skill: 2 })],
         [
-          "Take a small role",
-          () => ({ txt: "You played Tree #3. The crowd still cheered for you.", pop: 4, hap: 3 }),
+          FL_I18N.L("ACTING_TAKE_A_SMALL_ROLE"),
+          () => ({ txt: FL_I18N.L("ACTING_YOU_PLAYED_TREE_3_THE"), pop: 4, hap: 3 }),
         ],
-        ["Decline", () => ({ txt: "The drama kids were hurt.", pop: -3 })],
+        [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), () => ({ txt: FL_I18N.L("ACTING_THE_DRAMA_KIDS_WERE_HURT"), pop: -3 })],
       ],
     },
     {
-      t: "Copycat",
+      t: FL_I18N.L("FAMILY_EVENTS_COPYCAT"),
       ico: "1f465",
-      lead: (e) => `${e.n} started dressing exactly like you.`,
+      lead: (e) => FL_I18N.L("ACTING_STARTED_DRESSING_EXACTLY_LIKE_YOU", { N: e.n }),
       ch: (e) => [
-        ["Be flattered", () => ({ txt: `${e.n} thinks you're twins now.`, rel: 8 })],
-        ["Ask them to stop", () => ({ txt: `${e.n} switched to copying someone else.`, rel: -6 })],
+        [FL_I18N.L("ACTING_BE_FLATTERED"), () => ({ txt: FL_I18N.L("ACTING_THINKS_YOU_RE_TWINS_NOW", { N: e.n }), rel: 8 })],
+        [FL_I18N.L("WARD_ASK_THEM_TO_STOP"), () => ({ txt: FL_I18N.L("ACTING_SWITCHED_TO_COPYING_SOMEONE_ELSE", { N: e.n }), rel: -6 })],
       ],
     },
     {
-      t: "Hall Pass",
+      t: FL_I18N.L("ACTING_HALL_PASS"),
       ico: "1f6aa",
-      lead: () => 'A hall monitor lets you go anywhere without a pass because "you\'re famous."',
+      lead: () => FL_I18N.L("ACTING_A_HALL_MONITOR_LETS_YOU"),
       ch: () => [
-        ["Use it to skip class", () => ({ txt: "You got caught by the principal.", grades: -4, hap: 2 })],
-        ["Go back to class", () => ({ txt: "Responsible.", grades: 1 })],
+        [FL_I18N.L("ACTING_USE_IT_TO_SKIP_CLASS"), () => ({ txt: FL_I18N.L("ACTING_YOU_GOT_CAUGHT_BY_THE"), grades: -4, hap: 2 })],
+        [FL_I18N.L("ACTING_GO_BACK_TO_CLASS"), () => ({ txt: FL_I18N.L("ACTING_RESPONSIBLE"), grades: 1 })],
       ],
     },
     {
-      t: "Gift Box",
+      t: FL_I18N.L("ACTING_GIFT_BOX"),
       ico: "1f381",
-      lead: () => "A classmate's mom sent a box of homemade cookies to school for you.",
+      lead: () => FL_I18N.L("ACTING_A_CLASSMATE_S_MOM_SENT"),
       ch: () => [
-        ["Share them with the class", () => ({ txt: "Everyone loved them.", pop: 4 })],
-        ["Write a thank-you note", () => ({ txt: "The mom framed your note.", hap: 3 })],
+        [FL_I18N.L("ACTING_SHARE_THEM_WITH_THE_CLASS"), () => ({ txt: FL_I18N.L("ACTING_EVERYONE_LOVED_THEM"), pop: 4 })],
+        [FL_I18N.L("ACTING_WRITE_A_THANK_YOU_NOTE"), () => ({ txt: FL_I18N.L("ACTING_THE_MOM_FRAMED_YOUR_NOTE"), hap: 3 })],
       ],
     },
     {
-      t: "Award Brag",
+      t: FL_I18N.L("ACTING_AWARD_BRAG"),
       ico: "1f3c6",
       when: () => g().awards.length > 0,
-      lead: () => "Kids keep asking to see your award.",
+      lead: () => FL_I18N.L("ACTING_KIDS_KEEP_ASKING_TO_SEE"),
       ch: () => [
         [
-          "Bring it to show and tell",
-          () => ({ txt: "Everyone took turns holding it. Nobody dropped it. Barely.", pop: 7 }),
+          FL_I18N.L("ACTING_BRING_IT_TO_SHOW_AND"),
+          () => ({ txt: FL_I18N.L("ACTING_EVERYONE_TOOK_TURNS_HOLDING_IT"), pop: 7 }),
         ],
-        ["Keep it at home", () => ({ txt: "Some kids think you made it up.", pop: -1 })],
+        [FL_I18N.L("ACTING_KEEP_IT_AT_HOME"), () => ({ txt: FL_I18N.L("ACTING_SOME_KIDS_THINK_YOU_MADE"), pop: -1 })],
       ],
     },
   ];
@@ -3399,14 +3399,14 @@
       n = {
         n: o.first,
         he: i ? "she" : "he",
-        He: i ? "She" : "He",
+        He: i ? FL_I18N.L("LIFE_EVENTS_SHE") : "He",
         him: i ? "her" : "him",
         his: i ? "her" : "his",
       },
       s = pickR(ze.filter((e) => !e.when || e.when())),
       r = Math.max(4, state.age + (o.ageOffset || 0));
     jCard({
-      tag: "School",
+      tag: FL_I18N.L("JOBS_SCHOOL"),
       person: { name: `${o.first} ${o.last}`, look: o.look, g: o.g, age: r, mood: "happy" },
       iconSrc: e(s.ico),
       title: s.t,
@@ -3429,7 +3429,7 @@
               addFriend({ first: o.first, last: o.last, g: o.g, look: o.look, age: r }, e.friend, "school"),
             renderStats(),
             say(
-              `At school, ${o.first} ${o.last} ${pickR(["came up to me", "recognized me", "wanted to talk to me"])} because I'm famous.`,
+              FL_I18N.L("ACTING_AT_SCHOOL_BECAUSE_I_M", { FIRST: o.first, LAST: o.last, PICK_R: pickR([FL_I18N.L("ACTING_CAME_UP_TO_ME"), FL_I18N.L("ACTING_RECOGNIZED_ME"), FL_I18N.L("ACTING_WANTED_TO_TALK_TO_ME")]) }),
             ),
             notice(s.t, e.txt, null, !0);
         },
@@ -3440,7 +3440,7 @@
   (window.openSchool = function () {
     const e = _e.apply(this, arguments);
     if ("SCHOOL" !== sTitle.textContent || state.age < 5) return e;
-    const t = `<div class="row" id="kaRow"><img src="occ/special.png"><div class="t"><b>Special Careers</b><span>Find a special career</span></div>${CHEV}</div>`,
+    const t = `<div class="row" id="kaRow"><img src="occ/special.png"><div class="t"><b>${FL_I18N.L("AVATAR_AND_SPECIAL_CAREERS")}</b><span>${FL_I18N.L("AVATAR_AND_FIND_A_SPECIAL_CAREER")}</span></div>${CHEV}</div>`,
       a = sList.querySelector('[data-s="class"]');
     return (
       a ? a.insertAdjacentHTML("beforebegin", t) : sList.insertAdjacentHTML("beforeend", t),

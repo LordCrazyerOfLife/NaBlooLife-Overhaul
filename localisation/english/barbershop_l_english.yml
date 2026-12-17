@@ -1,0 +1,4 @@
+﻿l_english:
+ BARBERSHOP_THIS_COSTS_AND_YOU_DON:0 "This costs $MONEY$ and you don't have it."
+ BARBERSHOP_IT_COST_ME:0 "It cost me $MONEY$."
+ BARBERSHOP_COST:0 "Cost: $MONEY$"

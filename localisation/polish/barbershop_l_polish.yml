@@ -1,0 +1,4 @@
+﻿l_polish:
+ BARBERSHOP_THIS_COSTS_AND_YOU_DON:0 "To kosztuje $MONEY$, a ty ich nie masz."
+ BARBERSHOP_IT_COST_ME:0 "Kosztowało mnie $MONEY$."
+ BARBERSHOP_COST:0 "Koszt: $MONEY$"

@@ -1,0 +1,7 @@
+﻿l_simp_chinese:
+ MAIL_REPLY_WIRE_FRAUD:0 "电信诈骗"
+ MAIL_REPLY_MAKING_THREATS:0 "威胁他人"
+ MAIL_REPLY_POLICE_REPORT:0 "报警记录"
+ MAIL_REPLY_NO_SUBJECT:0 "（no subject）"
+ MAIL_REPLY_YOU_DON_T_HAVE_ANYONE:0 "你没有anyone old enough to email right now. People need to be at least 10。"
+ MAIL_REPLY_TO:0 "到达:"

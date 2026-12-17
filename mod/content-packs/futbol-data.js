@@ -4,135 +4,135 @@ window.FL_FUTBOL_DATA = {
   "leagues": [
     {
       "id": "epl",
-      "name": "Premier League",
-      "country": "England",
+      "name": L("FUTBOL_DATA_PREMIER_LEAGUE"),
+      "country": FL_I18N.L("MENUS_AND_ENGLAND"),
       "flag": "gb",
       "rep": 93,
-      "cup": "FA Cup",
+      "cup": L("FUTBOL_DATA_FA_CUP"),
       "cupLogo": "sports/europe/england/torneos/emirates-fa-cup.png",
       "logo": "sports/europe/england/torneos/english-premier-league.png",
-      "continental": "Champions League",
-      "conf": "UEFA",
-      "tier2Name": "EFL Championship",
+      "continental": L("FUTBOL_DATA_CHAMPIONS_LEAGUE"),
+      "conf": FL_I18N.L("FUTBOL_DATA_UEFA"),
+      "tier2Name": L("FUTBOL_DATA_EFL_CHAMPIONSHIP"),
       "tier2Logo": "sports/europe/england/torneos/efl-championship.png",
       "clubs": [
         {
           "id": "manchester-city",
-          "name": "Manchester City",
+          "name": L("FUTBOL_DATA_MANCHESTER_CITY"),
           "rep": 97,
           "logo": "sports/europe/england/english-premier-league/manchester-city.png"
         },
         {
           "id": "liverpool",
-          "name": "Liverpool",
+          "name": FL_I18N.L("MARKET_HORSES_LIVERPOOL"),
           "rep": 95,
           "logo": "sports/europe/england/english-premier-league/liverpool.png"
         },
         {
           "id": "arsenal",
-          "name": "Arsenal",
+          "name": FL_I18N.L("FUTBOL_DATA_ARSENAL"),
           "rep": 94,
           "logo": "sports/europe/england/english-premier-league/arsenal.png"
         },
         {
           "id": "chelsea",
-          "name": "Chelsea",
+          "name": FL_I18N.L("FUTBOL_DATA_CHELSEA"),
           "rep": 94,
           "logo": "sports/europe/england/english-premier-league/chelsea.png"
         },
         {
           "id": "manchester-united",
-          "name": "Manchester United",
+          "name": L("FUTBOL_DATA_MANCHESTER_UNITED"),
           "rep": 93,
           "logo": "sports/europe/england/english-premier-league/manchester-united.png"
         },
         {
           "id": "fulham",
-          "name": "Fulham",
+          "name": FL_I18N.L("FUTBOL_DATA_FULHAM"),
           "rep": 90,
           "logo": "sports/europe/england/english-premier-league/fulham.png"
         },
         {
           "id": "nottingham-forest",
-          "name": "Nottingham Forest",
+          "name": L("FUTBOL_DATA_NOTTINGHAM_FOREST"),
           "rep": 90,
           "logo": "sports/europe/england/english-premier-league/nottingham-forest.png"
         },
         {
           "id": "brentford",
-          "name": "Brentford",
+          "name": FL_I18N.L("FUTBOL_DATA_BRENTFORD"),
           "rep": 88,
           "logo": "sports/europe/england/english-premier-league/brentford.png"
         },
         {
           "id": "hull-city",
-          "name": "Hull City",
+          "name": L("FUTBOL_DATA_HULL_CITY"),
           "rep": 88,
           "logo": "sports/europe/england/english-premier-league/hull-city.png"
         },
         {
           "id": "tottenham",
-          "name": "Tottenham",
+          "name": FL_I18N.L("FUTBOL_DATA_TOTTENHAM"),
           "rep": 88,
           "logo": "sports/europe/england/english-premier-league/tottenham.png"
         },
         {
           "id": "leeds-united",
-          "name": "Leeds United",
+          "name": L("FUTBOL_DATA_LEEDS_UNITED"),
           "rep": 87,
           "logo": "sports/europe/england/english-premier-league/leeds-united.png"
         },
         {
           "id": "coventry-city",
-          "name": "Coventry City",
+          "name": L("FUTBOL_DATA_COVENTRY_CITY"),
           "rep": 86,
           "logo": "sports/europe/england/english-premier-league/coventry-city.png"
         },
         {
           "id": "sunderland",
-          "name": "Sunderland",
+          "name": FL_I18N.L("FUTBOL_DATA_SUNDERLAND"),
           "rep": 85,
           "logo": "sports/europe/england/english-premier-league/sunderland.png"
         },
         {
           "id": "everton",
-          "name": "Everton",
+          "name": FL_I18N.L("FUTBOL_DATA_EVERTON"),
           "rep": 84,
           "logo": "sports/europe/england/english-premier-league/everton.png"
         },
         {
           "id": "crystal-palace",
-          "name": "Crystal Palace",
+          "name": L("FUTBOL_DATA_CRYSTAL_PALACE"),
           "rep": 83,
           "logo": "sports/europe/england/english-premier-league/crystal-palace.png"
         },
         {
           "id": "ipswich",
-          "name": "Ipswich",
+          "name": FL_I18N.L("FUTBOL_DATA_IPSWICH"),
           "rep": 81,
           "logo": "sports/europe/england/english-premier-league/ipswich.png"
         },
         {
           "id": "aston-villa",
-          "name": "Aston Villa",
+          "name": L("FUTBOL_DATA_ASTON_VILLA"),
           "rep": 80,
           "logo": "sports/europe/england/english-premier-league/aston-villa.png"
         },
         {
           "id": "brighton",
-          "name": "Brighton",
+          "name": FL_I18N.L("FUTBOL_DATA_BRIGHTON"),
           "rep": 79,
           "logo": "sports/europe/england/english-premier-league/brighton.png"
         },
         {
           "id": "newcastle",
-          "name": "Newcastle",
+          "name": FL_I18N.L("FUTBOL_DATA_NEWCASTLE"),
           "rep": 79,
           "logo": "sports/europe/england/english-premier-league/newcastle.png"
         },
         {
           "id": "bournemouth",
-          "name": "Bournemouth",
+          "name": FL_I18N.L("FUTBOL_DATA_BOURNEMOUTH"),
           "rep": 77,
           "logo": "sports/europe/england/english-premier-league/bournemouth.png"
         }
@@ -140,42 +140,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "crystal-palace-b",
-          "name": "Crystal Palace B",
+          "name": L("FUTBOL_DATA_CRYSTAL_PALACE_B"),
           "rep": 71,
           "logo": "sports/europe/england/english-premier-league/crystal-palace.png",
           "parent": "crystal-palace"
         },
         {
           "id": "ipswich-b",
-          "name": "Ipswich Reserves",
+          "name": L("FUTBOL_DATA_IPSWICH_RESERVES"),
           "rep": 72,
           "logo": "sports/europe/england/english-premier-league/ipswich.png",
           "parent": "ipswich"
         },
         {
           "id": "aston-villa-b",
-          "name": "Aston Villa II",
+          "name": L("FUTBOL_DATA_ASTON_VILLA_II"),
           "rep": 71,
           "logo": "sports/europe/england/english-premier-league/aston-villa.png",
           "parent": "aston-villa"
         },
         {
           "id": "brighton-b",
-          "name": "Brighton Academy",
+          "name": L("FUTBOL_DATA_BRIGHTON_ACADEMY"),
           "rep": 72,
           "logo": "sports/europe/england/english-premier-league/brighton.png",
           "parent": "brighton"
         },
         {
           "id": "newcastle-b",
-          "name": "Newcastle U21",
+          "name": L("FUTBOL_DATA_NEWCASTLE_U21"),
           "rep": 72,
           "logo": "sports/europe/england/english-premier-league/newcastle.png",
           "parent": "newcastle"
         },
         {
           "id": "bournemouth-b",
-          "name": "Bournemouth Castilla",
+          "name": L("FUTBOL_DATA_BOURNEMOUTH_CASTILLA"),
           "rep": 72,
           "logo": "sports/europe/england/english-premier-league/bournemouth.png",
           "parent": "bournemouth"
@@ -184,135 +184,135 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "laliga",
-      "name": "La Liga",
-      "country": "Spain",
+      "name": L("FUTBOL_DATA_LA_LIGA"),
+      "country": FL_I18N.L("FUTBOL_DATA_SPAIN"),
       "flag": "es",
       "rep": 92,
-      "cup": "Copa del Rey",
+      "cup": L("FUTBOL_DATA_COPA_DEL_REY"),
       "cupLogo": "sports/europe/spain/torneos/copa-del-rey.png",
       "logo": "sports/europe/spain/torneos/la-liga.png",
-      "continental": "Champions League",
-      "conf": "UEFA",
-      "tier2Name": "LaLiga 2",
+      "continental": L("FUTBOL_DATA_CHAMPIONS_LEAGUE"),
+      "conf": FL_I18N.L("FUTBOL_DATA_UEFA"),
+      "tier2Name": L("FUTBOL_DATA_LALIGA_2"),
       "tier2Logo": "sports/europe/spain/torneos/la-liga-2.png",
       "clubs": [
         {
           "id": "real-madrid",
-          "name": "Real Madrid",
+          "name": L("FUTBOL_DATA_REAL_MADRID"),
           "rep": 99,
           "logo": "sports/europe/spain/la-liga/real-madrid.png"
         },
         {
           "id": "barcelona",
-          "name": "Barcelona",
+          "name": FL_I18N.L("LIFE_AND_BARCELONA"),
           "rep": 98,
           "logo": "sports/europe/spain/la-liga/barcelona.png"
         },
         {
           "id": "atletico-madrid",
-          "name": "Atlético Madrid",
+          "name": L("FUTBOL_DATA_ATLE_TICO_MADRID"),
           "rep": 92,
           "logo": "sports/europe/spain/la-liga/atletico-madrid.png"
         },
         {
           "id": "elche",
-          "name": "Elche",
+          "name": FL_I18N.L("FUTBOL_DATA_ELCHE"),
           "rep": 89,
           "logo": "sports/europe/spain/la-liga/elche.png"
         },
         {
           "id": "levante",
-          "name": "Levante",
+          "name": FL_I18N.L("FUTBOL_DATA_LEVANTE"),
           "rep": 89,
           "logo": "sports/europe/spain/la-liga/levante.png"
         },
         {
           "id": "celta",
-          "name": "Celta",
+          "name": FL_I18N.L("FUTBOL_DATA_CELTA"),
           "rep": 88,
           "logo": "sports/europe/spain/la-liga/celta.png"
         },
         {
           "id": "sevilla",
-          "name": "Sevilla",
+          "name": FL_I18N.L("FUTBOL_DATA_SEVILLA"),
           "rep": 88,
           "logo": "sports/europe/spain/la-liga/sevilla.png"
         },
         {
           "id": "athletic-club",
-          "name": "Athletic Club",
+          "name": L("FUTBOL_DATA_ATHLETIC_CLUB"),
           "rep": 87,
           "logo": "sports/europe/spain/la-liga/athletic-club.png"
         },
         {
           "id": "getafe",
-          "name": "Getafe",
+          "name": FL_I18N.L("FUTBOL_DATA_GETAFE"),
           "rep": 87,
           "logo": "sports/europe/spain/la-liga/getafe.png"
         },
         {
           "id": "real-sociedad",
-          "name": "Real Sociedad",
+          "name": L("FUTBOL_DATA_REAL_SOCIEDAD"),
           "rep": 87,
           "logo": "sports/europe/spain/la-liga/real-sociedad.png"
         },
         {
           "id": "deportivo-alaves",
-          "name": "Deportivo Alaves",
+          "name": L("FUTBOL_DATA_DEPORTIVO_ALAVES"),
           "rep": 83,
           "logo": "sports/europe/spain/la-liga/deportivo-alaves.png"
         },
         {
           "id": "osasuna",
-          "name": "Osasuna",
+          "name": FL_I18N.L("FUTBOL_DATA_OSASUNA"),
           "rep": 81,
           "logo": "sports/europe/spain/la-liga/osasuna.png"
         },
         {
           "id": "rayo-vallecano",
-          "name": "Rayo Vallecano",
+          "name": L("FUTBOL_DATA_RAYO_VALLECANO"),
           "rep": 81,
           "logo": "sports/europe/spain/la-liga/rayo-vallecano.png"
         },
         {
           "id": "deportivo-la-coruna",
-          "name": "Deportivo La Coruna",
+          "name": L("FUTBOL_DATA_DEPORTIVO_LA_CORUNA"),
           "rep": 79,
           "logo": "sports/europe/spain/la-liga/deportivo-la-coruna.png"
         },
         {
           "id": "valencia",
-          "name": "Valencia",
+          "name": FL_I18N.L("FUTBOL_DATA_VALENCIA"),
           "rep": 78,
           "logo": "sports/europe/spain/la-liga/valencia.png"
         },
         {
           "id": "villarreal",
-          "name": "Villarreal",
+          "name": FL_I18N.L("FUTBOL_DATA_VILLARREAL"),
           "rep": 78,
           "logo": "sports/europe/spain/la-liga/villarreal.png"
         },
         {
           "id": "espanyol",
-          "name": "Espanyol",
+          "name": FL_I18N.L("FUTBOL_DATA_ESPANYOL"),
           "rep": 77,
           "logo": "sports/europe/spain/la-liga/espanyol.png"
         },
         {
           "id": "malaga",
-          "name": "Malaga",
+          "name": FL_I18N.L("FUTBOL_DATA_MALAGA"),
           "rep": 77,
           "logo": "sports/europe/spain/la-liga/malaga.png"
         },
         {
           "id": "real-betis",
-          "name": "Real Betis",
+          "name": L("FUTBOL_DATA_REAL_BETIS"),
           "rep": 77,
           "logo": "sports/europe/spain/la-liga/real-betis.png"
         },
         {
           "id": "racing",
-          "name": "Racing",
+          "name": FL_I18N.L("FUTBOL_DATA_RACING"),
           "rep": 76,
           "logo": "sports/europe/spain/la-liga/racing.png"
         }
@@ -320,42 +320,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "valencia-b",
-          "name": "Valencia B",
+          "name": L("FUTBOL_DATA_VALENCIA_B"),
           "rep": 72,
           "logo": "sports/europe/spain/la-liga/valencia.png",
           "parent": "valencia"
         },
         {
           "id": "villarreal-b",
-          "name": "Villarreal Reserves",
+          "name": L("FUTBOL_DATA_VILLARREAL_RESERVES"),
           "rep": 72,
           "logo": "sports/europe/spain/la-liga/villarreal.png",
           "parent": "villarreal"
         },
         {
           "id": "espanyol-b",
-          "name": "Espanyol II",
+          "name": L("FUTBOL_DATA_ESPANYOL_II"),
           "rep": 71,
           "logo": "sports/europe/spain/la-liga/espanyol.png",
           "parent": "espanyol"
         },
         {
           "id": "malaga-b",
-          "name": "Malaga Academy",
+          "name": L("FUTBOL_DATA_MALAGA_ACADEMY"),
           "rep": 72,
           "logo": "sports/europe/spain/la-liga/malaga.png",
           "parent": "malaga"
         },
         {
           "id": "real-betis-b",
-          "name": "Real Betis U21",
+          "name": L("FUTBOL_DATA_REAL_BETIS_U21"),
           "rep": 71,
           "logo": "sports/europe/spain/la-liga/real-betis.png",
           "parent": "real-betis"
         },
         {
           "id": "racing-b",
-          "name": "Racing Castilla",
+          "name": L("FUTBOL_DATA_RACING_CASTILLA"),
           "rep": 72,
           "logo": "sports/europe/spain/la-liga/racing.png",
           "parent": "racing"
@@ -364,135 +364,135 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "seriea",
-      "name": "Serie A",
-      "country": "Italy",
+      "name": L("FUTBOL_DATA_SERIE_A"),
+      "country": FL_I18N.L("WW_ITALY"),
       "flag": "it",
       "rep": 89,
-      "cup": "Coppa Italia",
+      "cup": L("FUTBOL_DATA_COPPA_ITALIA"),
       "cupLogo": "sports/europe/italy/torneos/coppa-italia.png",
       "logo": "sports/europe/italy/torneos/serie-a.png",
-      "continental": "Champions League",
-      "conf": "UEFA",
-      "tier2Name": "Serie B",
+      "continental": L("FUTBOL_DATA_CHAMPIONS_LEAGUE"),
+      "conf": FL_I18N.L("FUTBOL_DATA_UEFA"),
+      "tier2Name": L("FUTBOL_DATA_SERIE_B"),
       "tier2Logo": "sports/europe/italy/torneos/serie-b.png",
       "clubs": [
         {
           "id": "juventus",
-          "name": "Juventus",
+          "name": FL_I18N.L("FUTBOL_DATA_JUVENTUS"),
           "rep": 93,
           "logo": "sports/europe/italy/serie-a/juventus.png"
         },
         {
           "id": "inter",
-          "name": "Inter",
+          "name": FL_I18N.L("FUTBOL_DATA_INTER"),
           "rep": 92,
           "logo": "sports/europe/italy/serie-a/inter.png"
         },
         {
           "id": "napoli",
-          "name": "Napoli",
+          "name": FL_I18N.L("FUTBOL_DATA_NAPOLI"),
           "rep": 90,
           "logo": "sports/europe/italy/serie-a/napoli.png"
         },
         {
           "id": "parma",
-          "name": "Parma",
+          "name": FL_I18N.L("FUTBOL_DATA_PARMA"),
           "rep": 87,
           "logo": "sports/europe/italy/serie-a/parma.png"
         },
         {
           "id": "frosinone",
-          "name": "Frosinone",
+          "name": FL_I18N.L("FUTBOL_DATA_FROSINONE"),
           "rep": 85,
           "logo": "sports/europe/italy/serie-a/frosinone.png"
         },
         {
           "id": "genoa",
-          "name": "Genoa",
+          "name": FL_I18N.L("FUTBOL_DATA_GENOA"),
           "rep": 85,
           "logo": "sports/europe/italy/serie-a/genoa.png"
         },
         {
           "id": "monza",
-          "name": "Monza",
+          "name": FL_I18N.L("FUTBOL_DATA_MONZA"),
           "rep": 83,
           "logo": "sports/europe/italy/serie-a/monza.png"
         },
         {
           "id": "roma",
-          "name": "Roma",
+          "name": FL_I18N.L("FUTBOL_DATA_ROMA"),
           "rep": 83,
           "logo": "sports/europe/italy/serie-a/roma.png"
         },
         {
           "id": "milan",
-          "name": "Milan",
+          "name": FL_I18N.L("FUTBOL_DATA_MILAN"),
           "rep": 82,
           "logo": "sports/europe/italy/serie-a/milan.png"
         },
         {
           "id": "udinese",
-          "name": "Udinese",
+          "name": FL_I18N.L("FUTBOL_DATA_UDINESE"),
           "rep": 82,
           "logo": "sports/europe/italy/serie-a/udinese.png"
         },
         {
           "id": "bologna",
-          "name": "Bologna",
+          "name": FL_I18N.L("FUTBOL_DATA_BOLOGNA"),
           "rep": 80,
           "logo": "sports/europe/italy/serie-a/bologna.png"
         },
         {
           "id": "torino",
-          "name": "Torino",
+          "name": FL_I18N.L("FUTBOL_DATA_TORINO"),
           "rep": 80,
           "logo": "sports/europe/italy/serie-a/torino.png"
         },
         {
           "id": "atalanta",
-          "name": "Atalanta",
+          "name": FL_I18N.L("FUTBOL_DATA_ATALANTA"),
           "rep": 79,
           "logo": "sports/europe/italy/serie-a/atalanta.png"
         },
         {
           "id": "venezia",
-          "name": "Venezia",
+          "name": FL_I18N.L("FUTBOL_DATA_VENEZIA"),
           "rep": 78,
           "logo": "sports/europe/italy/serie-a/venezia.png"
         },
         {
           "id": "fiorentina",
-          "name": "Fiorentina",
+          "name": FL_I18N.L("FUTBOL_DATA_FIORENTINA"),
           "rep": 77,
           "logo": "sports/europe/italy/serie-a/fiorentina.png"
         },
         {
           "id": "lazio",
-          "name": "Lazio",
+          "name": FL_I18N.L("FUTBOL_DATA_LAZIO"),
           "rep": 76,
           "logo": "sports/europe/italy/serie-a/lazio.png"
         },
         {
           "id": "sassuolo",
-          "name": "Sassuolo",
+          "name": FL_I18N.L("FUTBOL_DATA_SASSUOLO"),
           "rep": 76,
           "logo": "sports/europe/italy/serie-a/sassuolo.png"
         },
         {
           "id": "cagliari",
-          "name": "Cagliari",
+          "name": FL_I18N.L("FUTBOL_DATA_CAGLIARI"),
           "rep": 74,
           "logo": "sports/europe/italy/serie-a/cagliari.png"
         },
         {
           "id": "lecce",
-          "name": "Lecce",
+          "name": FL_I18N.L("FUTBOL_DATA_LECCE"),
           "rep": 74,
           "logo": "sports/europe/italy/serie-a/lecce.png"
         },
         {
           "id": "como-1907",
-          "name": "Como 1907",
+          "name": L("FUTBOL_DATA_COMO_1907"),
           "rep": 73,
           "logo": "sports/europe/italy/serie-a/como-1907.png"
         }
@@ -500,42 +500,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "fiorentina-b",
-          "name": "Fiorentina B",
+          "name": L("FUTBOL_DATA_FIORENTINA_B"),
           "rep": 72,
           "logo": "sports/europe/italy/serie-a/fiorentina.png",
           "parent": "fiorentina"
         },
         {
           "id": "lazio-b",
-          "name": "Lazio Reserves",
+          "name": L("FUTBOL_DATA_LAZIO_RESERVES"),
           "rep": 72,
           "logo": "sports/europe/italy/serie-a/lazio.png",
           "parent": "lazio"
         },
         {
           "id": "sassuolo-b",
-          "name": "Sassuolo II",
+          "name": L("FUTBOL_DATA_SASSUOLO_II"),
           "rep": 67,
           "logo": "sports/europe/italy/serie-a/sassuolo.png",
           "parent": "sassuolo"
         },
         {
           "id": "cagliari-b",
-          "name": "Cagliari Academy",
+          "name": L("FUTBOL_DATA_CAGLIARI_ACADEMY"),
           "rep": 72,
           "logo": "sports/europe/italy/serie-a/cagliari.png",
           "parent": "cagliari"
         },
         {
           "id": "lecce-b",
-          "name": "Lecce U21",
+          "name": L("FUTBOL_DATA_LECCE_U21"),
           "rep": 71,
           "logo": "sports/europe/italy/serie-a/lecce.png",
           "parent": "lecce"
         },
         {
           "id": "como-1907-b",
-          "name": "Como 1907 Castilla",
+          "name": L("FUTBOL_DATA_COMO_1907_CASTILLA"),
           "rep": 72,
           "logo": "sports/europe/italy/serie-a/como-1907.png",
           "parent": "como-1907"
@@ -544,123 +544,123 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "bundesliga",
-      "name": "Bundesliga",
-      "country": "Germany",
+      "name": FL_I18N.L("FUTBOL_DATA_BUNDESLIGA"),
+      "country": FL_I18N.L("WW_GERMANY"),
       "flag": "de",
       "rep": 90,
       "cup": "DFB-Pokal",
       "cupLogo": "sports/europe/germany/torneos/dfb-pokal.png",
       "logo": "sports/europe/germany/torneos/bundesliga.png",
-      "continental": "Champions League",
-      "conf": "UEFA",
+      "continental": L("FUTBOL_DATA_CHAMPIONS_LEAGUE"),
+      "conf": FL_I18N.L("FUTBOL_DATA_UEFA"),
       "tier2Name": "2. Bundesliga",
       "tier2Logo": "sports/europe/germany/torneos/2-bundesliga.png",
       "clubs": [
         {
           "id": "bayern-munchen",
-          "name": "Bayern Munchen",
+          "name": L("FUTBOL_DATA_BAYERN_MUNCHEN"),
           "rep": 97,
           "logo": "sports/europe/germany/bundesliga/bayern-munchen.png"
         },
         {
           "id": "borussia-dortmund",
-          "name": "Borussia Dortmund",
+          "name": L("FUTBOL_DATA_BORUSSIA_DORTMUND"),
           "rep": 91,
           "logo": "sports/europe/germany/bundesliga/borussia-dortmund.png"
         },
         {
           "id": "koln",
-          "name": "Koln",
+          "name": FL_I18N.L("FUTBOL_DATA_KOLN"),
           "rep": 88,
           "logo": "sports/europe/germany/bundesliga/koln.png"
         },
         {
           "id": "mainz-05",
-          "name": "Mainz 05",
+          "name": L("FUTBOL_DATA_MAINZ_05"),
           "rep": 88,
           "logo": "sports/europe/germany/bundesliga/mainz-05.png"
         },
         {
           "id": "eintracht-frankfurt",
-          "name": "Eintracht Frankfurt",
+          "name": L("FUTBOL_DATA_EINTRACHT_FRANKFURT"),
           "rep": 87,
           "logo": "sports/europe/germany/bundesliga/eintracht-frankfurt.png"
         },
         {
           "id": "freiburg",
-          "name": "Freiburg",
+          "name": FL_I18N.L("FUTBOL_DATA_FREIBURG"),
           "rep": 87,
           "logo": "sports/europe/germany/bundesliga/freiburg.png"
         },
         {
           "id": "hoffenheim",
-          "name": "Hoffenheim",
+          "name": FL_I18N.L("FUTBOL_DATA_HOFFENHEIM"),
           "rep": 87,
           "logo": "sports/europe/germany/bundesliga/hoffenheim.png"
         },
         {
           "id": "sv-elversberg",
-          "name": "SV Elversberg",
+          "name": L("FUTBOL_DATA_SV_ELVERSBERG"),
           "rep": 87,
           "logo": "sports/europe/germany/bundesliga/sv-elversberg.png"
         },
         {
           "id": "schalke-04",
-          "name": "Schalke 04",
+          "name": L("FUTBOL_DATA_SCHALKE_04"),
           "rep": 86,
           "logo": "sports/europe/germany/bundesliga/schalke-04.png"
         },
         {
           "id": "augsburg",
-          "name": "Augsburg",
+          "name": FL_I18N.L("FUTBOL_DATA_AUGSBURG"),
           "rep": 85,
           "logo": "sports/europe/germany/bundesliga/augsburg.png"
         },
         {
           "id": "bayer-leverkusen",
-          "name": "Bayer Leverkusen",
+          "name": L("FUTBOL_DATA_BAYER_LEVERKUSEN"),
           "rep": 85,
           "logo": "sports/europe/germany/bundesliga/bayer-leverkusen.png"
         },
         {
           "id": "paderborn",
-          "name": "Paderborn",
+          "name": FL_I18N.L("FUTBOL_DATA_PADERBORN"),
           "rep": 85,
           "logo": "sports/europe/germany/bundesliga/paderborn.png"
         },
         {
           "id": "rb-leipzig",
-          "name": "RB Leipzig",
+          "name": L("FUTBOL_DATA_RB_LEIPZIG"),
           "rep": 84,
           "logo": "sports/europe/germany/bundesliga/rb-leipzig.png"
         },
         {
           "id": "union-berlin",
-          "name": "Union Berlin",
+          "name": L("FUTBOL_DATA_UNION_BERLIN"),
           "rep": 84,
           "logo": "sports/europe/germany/bundesliga/union-berlin.png"
         },
         {
           "id": "werder-bremen",
-          "name": "Werder Bremen",
+          "name": L("FUTBOL_DATA_WERDER_BREMEN"),
           "rep": 83,
           "logo": "sports/europe/germany/bundesliga/werder-bremen.png"
         },
         {
           "id": "hamburger-sv",
-          "name": "Hamburger SV",
+          "name": L("FUTBOL_DATA_HAMBURGER_SV"),
           "rep": 79,
           "logo": "sports/europe/germany/bundesliga/hamburger-sv.png"
         },
         {
           "id": "vfb-stuttgart",
-          "name": "VFB Stuttgart",
+          "name": L("FUTBOL_DATA_VFB_STUTTGART"),
           "rep": 79,
           "logo": "sports/europe/germany/bundesliga/vfb-stuttgart.png"
         },
         {
           "id": "borussia-monchengladbach",
-          "name": "Borussia Monchengladbach",
+          "name": L("FUTBOL_DATA_BORUSSIA_MONCHENGLADBACH"),
           "rep": 78,
           "logo": "sports/europe/germany/bundesliga/borussia-monchengladbach.png"
         }
@@ -668,42 +668,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "rb-leipzig-b",
-          "name": "RB Leipzig B",
+          "name": L("FUTBOL_DATA_RB_LEIPZIG_B"),
           "rep": 72,
           "logo": "sports/europe/germany/bundesliga/rb-leipzig.png",
           "parent": "rb-leipzig"
         },
         {
           "id": "union-berlin-b",
-          "name": "Union Berlin Reserves",
+          "name": L("FUTBOL_DATA_UNION_BERLIN_RESERVES"),
           "rep": 69,
           "logo": "sports/europe/germany/bundesliga/union-berlin.png",
           "parent": "union-berlin"
         },
         {
           "id": "werder-bremen-b",
-          "name": "Werder Bremen II",
+          "name": L("FUTBOL_DATA_WERDER_BREMEN_II"),
           "rep": 71,
           "logo": "sports/europe/germany/bundesliga/werder-bremen.png",
           "parent": "werder-bremen"
         },
         {
           "id": "hamburger-sv-b",
-          "name": "Hamburger SV Academy",
+          "name": L("FUTBOL_DATA_HAMBURGER_SV_ACADEMY"),
           "rep": 72,
           "logo": "sports/europe/germany/bundesliga/hamburger-sv.png",
           "parent": "hamburger-sv"
         },
         {
           "id": "vfb-stuttgart-b",
-          "name": "VFB Stuttgart U21",
+          "name": L("FUTBOL_DATA_VFB_STUTTGART_U21"),
           "rep": 72,
           "logo": "sports/europe/germany/bundesliga/vfb-stuttgart.png",
           "parent": "vfb-stuttgart"
         },
         {
           "id": "borussia-monchengladbach-b",
-          "name": "Borussia Monchengladbach Castilla",
+          "name": L("FUTBOL_DATA_BORUSSIA_MONCHENGLADBACH_CASTILLA"),
           "rep": 72,
           "logo": "sports/europe/germany/bundesliga/borussia-monchengladbach.png",
           "parent": "borussia-monchengladbach"
@@ -712,123 +712,123 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "ligue1",
-      "name": "Ligue 1",
-      "country": "France",
+      "name": L("FUTBOL_DATA_LIGUE_1"),
+      "country": FL_I18N.L("WW_FRANCE"),
       "flag": "fr",
       "rep": 86,
-      "cup": "Coupe de France",
+      "cup": L("FUTBOL_DATA_COUPE_DE_FRANCE"),
       "cupLogo": "sports/europe/france/torneos/french-cup.png",
       "logo": "sports/europe/france/torneos/ligue-1.png",
-      "continental": "Champions League",
-      "conf": "UEFA",
-      "tier2Name": "Ligue 2",
+      "continental": L("FUTBOL_DATA_CHAMPIONS_LEAGUE"),
+      "conf": FL_I18N.L("FUTBOL_DATA_UEFA"),
+      "tier2Name": L("FUTBOL_DATA_LIGUE_2"),
       "tier2Logo": "sports/europe/france/torneos/ligue-2.png",
       "clubs": [
         {
           "id": "paris-saint-germain",
-          "name": "Paris Saint-Germain",
+          "name": L("FUTBOL_DATA_PARIS_SAINT_GERMAIN"),
           "rep": 96,
           "logo": "sports/europe/france/ligue-1/paris-saint-germain.png"
         },
         {
           "id": "le-havre-ac",
-          "name": "Le Havre AC",
+          "name": L("FUTBOL_DATA_LE_HAVRE_AC"),
           "rep": 84,
           "logo": "sports/europe/france/ligue-1/le-havre-ac.png"
         },
         {
           "id": "rc-lens",
-          "name": "RC Lens",
+          "name": L("FUTBOL_DATA_RC_LENS"),
           "rep": 84,
           "logo": "sports/europe/france/ligue-1/rc-lens.png"
         },
         {
           "id": "lorient",
-          "name": "Lorient",
+          "name": FL_I18N.L("FUTBOL_DATA_LORIENT"),
           "rep": 83,
           "logo": "sports/europe/france/ligue-1/lorient.png"
         },
         {
           "id": "as-monaco",
-          "name": "AS Monaco",
+          "name": L("FUTBOL_DATA_AS_MONACO"),
           "rep": 82,
           "logo": "sports/europe/france/ligue-1/as-monaco.png"
         },
         {
           "id": "troyes",
-          "name": "Troyes",
+          "name": FL_I18N.L("FUTBOL_DATA_TROYES"),
           "rep": 81,
           "logo": "sports/europe/france/ligue-1/troyes.png"
         },
         {
           "id": "lille",
-          "name": "Lille",
+          "name": FL_I18N.L("FUTBOL_DATA_LILLE"),
           "rep": 80,
           "logo": "sports/europe/france/ligue-1/lille.png"
         },
         {
           "id": "brest",
-          "name": "Brest",
+          "name": FL_I18N.L("FUTBOL_DATA_BREST"),
           "rep": 79,
           "logo": "sports/europe/france/ligue-1/brest.png"
         },
         {
           "id": "marseille",
-          "name": "Marseille",
+          "name": FL_I18N.L("FUTBOL_DATA_MARSEILLE"),
           "rep": 79,
           "logo": "sports/europe/france/ligue-1/marseille.png"
         },
         {
           "id": "rc-strasbourg-alsace",
-          "name": "RC Strasbourg Alsace",
+          "name": L("FUTBOL_DATA_RC_STRASBOURG_ALSACE"),
           "rep": 79,
           "logo": "sports/europe/france/ligue-1/rc-strasbourg-alsace.png"
         },
         {
           "id": "rennes",
-          "name": "Rennes",
+          "name": FL_I18N.L("FUTBOL_DATA_RENNES"),
           "rep": 79,
           "logo": "sports/europe/france/ligue-1/rennes.png"
         },
         {
           "id": "paris-fc",
-          "name": "Paris FC",
+          "name": L("FUTBOL_DATA_PARIS_FC"),
           "rep": 78,
           "logo": "sports/europe/france/ligue-1/paris-fc.png"
         },
         {
           "id": "toulouse",
-          "name": "Toulouse",
+          "name": FL_I18N.L("FUTBOL_DATA_TOULOUSE"),
           "rep": 78,
           "logo": "sports/europe/france/ligue-1/toulouse.png"
         },
         {
           "id": "angers",
-          "name": "Angers",
+          "name": FL_I18N.L("FUTBOL_DATA_ANGERS"),
           "rep": 77,
           "logo": "sports/europe/france/ligue-1/angers.png"
         },
         {
           "id": "auxerre",
-          "name": "Auxerre",
+          "name": FL_I18N.L("FUTBOL_DATA_AUXERRE"),
           "rep": 71,
           "logo": "sports/europe/france/ligue-1/auxerre.png"
         },
         {
           "id": "le-mans",
-          "name": "Le Mans",
+          "name": L("FUTBOL_DATA_LE_MANS"),
           "rep": 71,
           "logo": "sports/europe/france/ligue-1/le-mans.png"
         },
         {
           "id": "lyon",
-          "name": "Lyon",
+          "name": FL_I18N.L("FUTBOL_DATA_LYON"),
           "rep": 70,
           "logo": "sports/europe/france/ligue-1/lyon.png"
         },
         {
           "id": "nice",
-          "name": "Nice",
+          "name": FL_I18N.L("FIRST_DATE_NICE"),
           "rep": 70,
           "logo": "sports/europe/france/ligue-1/nice.png"
         }
@@ -836,42 +836,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "toulouse-b",
-          "name": "Toulouse B",
+          "name": L("FUTBOL_DATA_TOULOUSE_B"),
           "rep": 72,
           "logo": "sports/europe/france/ligue-1/toulouse.png",
           "parent": "toulouse"
         },
         {
           "id": "angers-b",
-          "name": "Angers Reserves",
+          "name": L("FUTBOL_DATA_ANGERS_RESERVES"),
           "rep": 65,
           "logo": "sports/europe/france/ligue-1/angers.png",
           "parent": "angers"
         },
         {
           "id": "auxerre-b",
-          "name": "Auxerre II",
+          "name": L("FUTBOL_DATA_AUXERRE_II"),
           "rep": 65,
           "logo": "sports/europe/france/ligue-1/auxerre.png",
           "parent": "auxerre"
         },
         {
           "id": "le-mans-b",
-          "name": "Le Mans Academy",
+          "name": L("FUTBOL_DATA_LE_MANS_ACADEMY"),
           "rep": 65,
           "logo": "sports/europe/france/ligue-1/le-mans.png",
           "parent": "le-mans"
         },
         {
           "id": "lyon-b",
-          "name": "Lyon U21",
+          "name": L("FUTBOL_DATA_LYON_U21"),
           "rep": 64,
           "logo": "sports/europe/france/ligue-1/lyon.png",
           "parent": "lyon"
         },
         {
           "id": "nice-b",
-          "name": "Nice Castilla",
+          "name": L("FUTBOL_DATA_NICE_CASTILLA"),
           "rep": 70,
           "logo": "sports/europe/france/ligue-1/nice.png",
           "parent": "nice"
@@ -880,123 +880,123 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "primeira",
-      "name": "Primeira Liga",
-      "country": "Portugal",
+      "name": L("FUTBOL_DATA_PRIMEIRA_LIGA"),
+      "country": FL_I18N.L("FUTBOL_DATA_PORTUGAL"),
       "flag": "pt",
       "rep": 82,
-      "cup": "Taça de Portugal",
+      "cup": L("FUTBOL_DATA_TAC_A_DE_PORTUGAL"),
       "cupLogo": "sports/europe/portugal/torneos/taca-de-portugal.png",
       "logo": "sports/europe/portugal/torneos/primeira-liga.png",
-      "continental": "Champions League",
-      "conf": "UEFA",
-      "tier2Name": "Liga Portugal 2",
+      "continental": L("FUTBOL_DATA_CHAMPIONS_LEAGUE"),
+      "conf": FL_I18N.L("FUTBOL_DATA_UEFA"),
+      "tier2Name": L("FUTBOL_DATA_LIGA_PORTUGAL_2"),
       "tier2Logo": "sports/europe/portugal/torneos/liga-portugal-2.png",
       "clubs": [
         {
           "id": "benfica",
-          "name": "Benfica",
+          "name": FL_I18N.L("FUTBOL_DATA_BENFICA"),
           "rep": 89,
           "logo": "sports/europe/portugal/primeira-liga/benfica.png"
         },
         {
           "id": "sporting-cp",
-          "name": "Sporting CP",
+          "name": L("FUTBOL_DATA_SPORTING_CP"),
           "rep": 88,
           "logo": "sports/europe/portugal/primeira-liga/sporting-cp.png"
         },
         {
           "id": "nacional-da-madeira",
-          "name": "Nacional Da Madeira",
+          "name": L("FUTBOL_DATA_NACIONAL_DA_MADEIRA"),
           "rep": 80,
           "logo": "sports/europe/portugal/primeira-liga/nacional-da-madeira.png"
         },
         {
           "id": "famalicao",
-          "name": "Famalicao",
+          "name": FL_I18N.L("FUTBOL_DATA_FAMALICAO"),
           "rep": 78,
           "logo": "sports/europe/portugal/primeira-liga/famalicao.png"
         },
         {
           "id": "rio-ave",
-          "name": "Rio Ave",
+          "name": L("FUTBOL_DATA_RIO_AVE"),
           "rep": 77,
           "logo": "sports/europe/portugal/primeira-liga/rio-ave.png"
         },
         {
           "id": "estoril",
-          "name": "Estoril",
+          "name": FL_I18N.L("FUTBOL_DATA_ESTORIL"),
           "rep": 76,
           "logo": "sports/europe/portugal/primeira-liga/estoril.png"
         },
         {
           "id": "arouca",
-          "name": "Arouca",
+          "name": FL_I18N.L("FUTBOL_DATA_AROUCA"),
           "rep": 75,
           "logo": "sports/europe/portugal/primeira-liga/arouca.png"
         },
         {
           "id": "estrela-da-amadora",
-          "name": "Estrela Da Amadora",
+          "name": L("FUTBOL_DATA_ESTRELA_DA_AMADORA"),
           "rep": 75,
           "logo": "sports/europe/portugal/primeira-liga/estrela-da-amadora.png"
         },
         {
           "id": "fc-porto",
-          "name": "FC Porto",
+          "name": L("FUTBOL_DATA_FC_PORTO"),
           "rep": 73,
           "logo": "sports/europe/portugal/primeira-liga/fc-porto.png"
         },
         {
           "id": "academico-de-viseu",
-          "name": "Academico De Viseu",
+          "name": L("FUTBOL_DATA_ACADEMICO_DE_VISEU"),
           "rep": 72,
           "logo": "sports/europe/portugal/primeira-liga/academico-de-viseu.png"
         },
         {
           "id": "alverca",
-          "name": "Alverca",
+          "name": FL_I18N.L("FUTBOL_DATA_ALVERCA"),
           "rep": 72,
           "logo": "sports/europe/portugal/primeira-liga/alverca.png"
         },
         {
           "id": "vitoria-de-guimaraes",
-          "name": "Vitoria De Guimaraes",
+          "name": L("FUTBOL_DATA_VITORIA_DE_GUIMARAES"),
           "rep": 72,
           "logo": "sports/europe/portugal/primeira-liga/vitoria-de-guimaraes.png"
         },
         {
           "id": "gil-vicente",
-          "name": "Gil Vicente",
+          "name": L("FUTBOL_DATA_GIL_VICENTE"),
           "rep": 71,
           "logo": "sports/europe/portugal/primeira-liga/gil-vicente.png"
         },
         {
           "id": "maritimo",
-          "name": "Maritimo",
+          "name": FL_I18N.L("FUTBOL_DATA_MARITIMO"),
           "rep": 70,
           "logo": "sports/europe/portugal/primeira-liga/maritimo.png"
         },
         {
           "id": "moreirense",
-          "name": "Moreirense",
+          "name": FL_I18N.L("FUTBOL_DATA_MOREIRENSE"),
           "rep": 70,
           "logo": "sports/europe/portugal/primeira-liga/moreirense.png"
         },
         {
           "id": "santa-clara",
-          "name": "Santa Clara",
+          "name": L("FUTBOL_DATA_SANTA_CLARA"),
           "rep": 70,
           "logo": "sports/europe/portugal/primeira-liga/santa-clara.png"
         },
         {
           "id": "sc-braga",
-          "name": "SC Braga",
+          "name": L("FUTBOL_DATA_SC_BRAGA"),
           "rep": 69,
           "logo": "sports/europe/portugal/primeira-liga/sc-braga.png"
         },
         {
           "id": "casa-pia-ac",
-          "name": "Casa Pia AC",
+          "name": L("FUTBOL_DATA_CASA_PIA_AC"),
           "rep": 66,
           "logo": "sports/europe/portugal/primeira-liga/casa-pia-ac.png"
         }
@@ -1004,42 +1004,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "gil-vicente-b",
-          "name": "Gil Vicente B",
+          "name": L("FUTBOL_DATA_GIL_VICENTE_B"),
           "rep": 62,
           "logo": "sports/europe/portugal/primeira-liga/gil-vicente.png",
           "parent": "gil-vicente"
         },
         {
           "id": "maritimo-b",
-          "name": "Maritimo Reserves",
+          "name": L("FUTBOL_DATA_MARITIMO_RESERVES"),
           "rep": 61,
           "logo": "sports/europe/portugal/primeira-liga/maritimo.png",
           "parent": "maritimo"
         },
         {
           "id": "moreirense-b",
-          "name": "Moreirense II",
+          "name": L("FUTBOL_DATA_MOREIRENSE_II"),
           "rep": 67,
           "logo": "sports/europe/portugal/primeira-liga/moreirense.png",
           "parent": "moreirense"
         },
         {
           "id": "santa-clara-b",
-          "name": "Santa Clara Academy",
+          "name": L("FUTBOL_DATA_SANTA_CLARA_ACADEMY"),
           "rep": 64,
           "logo": "sports/europe/portugal/primeira-liga/santa-clara.png",
           "parent": "santa-clara"
         },
         {
           "id": "sc-braga-b",
-          "name": "SC Braga U21",
+          "name": L("FUTBOL_DATA_SC_BRAGA_U21"),
           "rep": 60,
           "logo": "sports/europe/portugal/primeira-liga/sc-braga.png",
           "parent": "sc-braga"
         },
         {
           "id": "casa-pia-ac-b",
-          "name": "Casa Pia AC Castilla",
+          "name": L("FUTBOL_DATA_CASA_PIA_AC_CASTILLA"),
           "rep": 63,
           "logo": "sports/europe/portugal/primeira-liga/casa-pia-ac.png",
           "parent": "casa-pia-ac"
@@ -1048,27 +1048,27 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "eredivisie",
-      "name": "Eredivisie",
-      "country": "Netherlands",
+      "name": FL_I18N.L("FUTBOL_DATA_EREDIVISIE"),
+      "country": FL_I18N.L("FUTBOL_DATA_NETHERLANDS"),
       "flag": "nl",
       "rep": 80,
-      "cup": "KNVB Cup",
+      "cup": L("FUTBOL_DATA_KNVB_CUP"),
       "cupLogo": "sports/europe/netherlands/torneos/knvb-cup.png",
       "logo": "sports/europe/netherlands/torneos/eredivisie.png",
-      "continental": "Europa League",
-      "conf": "UEFA",
-      "tier2Name": "Eerste Divisie",
+      "continental": L("FUTBOL_DATA_EUROPA_LEAGUE"),
+      "conf": FL_I18N.L("FUTBOL_DATA_UEFA"),
+      "tier2Name": L("FUTBOL_DATA_EERSTE_DIVISIE"),
       "tier2Logo": "sports/europe/netherlands/torneos/eerste-divisie.png",
       "clubs": [
         {
           "id": "ajax",
-          "name": "Ajax",
+          "name": FL_I18N.L("FUTBOL_DATA_AJAX"),
           "rep": 87,
           "logo": "sports/europe/netherlands/eredivisie/ajax.png"
         },
         {
           "id": "feyenoord",
-          "name": "Feyenoord",
+          "name": FL_I18N.L("FUTBOL_DATA_FEYENOORD"),
           "rep": 84,
           "logo": "sports/europe/netherlands/eredivisie/feyenoord.png"
         },
@@ -1080,91 +1080,91 @@ window.FL_FUTBOL_DATA = {
         },
         {
           "id": "az-alkmaar",
-          "name": "Az Alkmaar",
+          "name": L("FUTBOL_DATA_AZ_ALKMAAR"),
           "rep": 78,
           "logo": "sports/europe/netherlands/eredivisie/az-alkmaar.png"
         },
         {
           "id": "go-ahead-eagles",
-          "name": "Go Ahead Eagles",
+          "name": L("FUTBOL_DATA_GO_AHEAD_EAGLES"),
           "rep": 78,
           "logo": "sports/europe/netherlands/eredivisie/go-ahead-eagles.png"
         },
         {
           "id": "nec-nijmegen",
-          "name": "Nec Nijmegen",
+          "name": L("FUTBOL_DATA_NEC_NIJMEGEN"),
           "rep": 78,
           "logo": "sports/europe/netherlands/eredivisie/nec-nijmegen.png"
         },
         {
           "id": "sparta-rotterdam",
-          "name": "Sparta Rotterdam",
+          "name": L("FUTBOL_DATA_SPARTA_ROTTERDAM"),
           "rep": 77,
           "logo": "sports/europe/netherlands/eredivisie/sparta-rotterdam.png"
         },
         {
           "id": "sc-cambuur",
-          "name": "SC Cambuur",
+          "name": L("FUTBOL_DATA_SC_CAMBUUR"),
           "rep": 76,
           "logo": "sports/europe/netherlands/eredivisie/sc-cambuur.png"
         },
         {
           "id": "fc-utrecht",
-          "name": "FC Utrecht",
+          "name": L("FUTBOL_DATA_FC_UTRECHT"),
           "rep": 73,
           "logo": "sports/europe/netherlands/eredivisie/fc-utrecht.png"
         },
         {
           "id": "pec-zwolle",
-          "name": "Pec Zwolle",
+          "name": L("FUTBOL_DATA_PEC_ZWOLLE"),
           "rep": 73,
           "logo": "sports/europe/netherlands/eredivisie/pec-zwolle.png"
         },
         {
           "id": "ado-den-haag",
-          "name": "Ado Den Haag",
+          "name": L("FUTBOL_DATA_ADO_DEN_HAAG"),
           "rep": 72,
           "logo": "sports/europe/netherlands/eredivisie/ado-den-haag.png"
         },
         {
           "id": "excelsior-rotterdam",
-          "name": "Excelsior Rotterdam",
+          "name": L("FUTBOL_DATA_EXCELSIOR_ROTTERDAM"),
           "rep": 72,
           "logo": "sports/europe/netherlands/eredivisie/excelsior-rotterdam.png"
         },
         {
           "id": "telstar",
-          "name": "Telstar",
+          "name": FL_I18N.L("FUTBOL_DATA_TELSTAR"),
           "rep": 71,
           "logo": "sports/europe/netherlands/eredivisie/telstar.png"
         },
         {
           "id": "fortuna-sittard",
-          "name": "Fortuna Sittard",
+          "name": L("FUTBOL_DATA_FORTUNA_SITTARD"),
           "rep": 70,
           "logo": "sports/europe/netherlands/eredivisie/fortuna-sittard.png"
         },
         {
           "id": "sc-heerenveen",
-          "name": "SC Heerenveen",
+          "name": L("FUTBOL_DATA_SC_HEERENVEEN"),
           "rep": 68,
           "logo": "sports/europe/netherlands/eredivisie/sc-heerenveen.png"
         },
         {
           "id": "twente",
-          "name": "Twente",
+          "name": FL_I18N.L("FUTBOL_DATA_TWENTE"),
           "rep": 68,
           "logo": "sports/europe/netherlands/eredivisie/twente.png"
         },
         {
           "id": "willem-ii",
-          "name": "Willem Ii",
+          "name": L("FUTBOL_DATA_WILLEM_II"),
           "rep": 68,
           "logo": "sports/europe/netherlands/eredivisie/willem-ii.png"
         },
         {
           "id": "fc-groningen",
-          "name": "FC Groningen",
+          "name": L("FUTBOL_DATA_FC_GRONINGEN"),
           "rep": 64,
           "logo": "sports/europe/netherlands/eredivisie/fc-groningen.png"
         }
@@ -1172,42 +1172,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "telstar-b",
-          "name": "Telstar B",
+          "name": L("FUTBOL_DATA_TELSTAR_B"),
           "rep": 59,
           "logo": "sports/europe/netherlands/eredivisie/telstar.png",
           "parent": "telstar"
         },
         {
           "id": "fortuna-sittard-b",
-          "name": "Fortuna Sittard Reserves",
+          "name": L("FUTBOL_DATA_FORTUNA_SITTARD_RESERVES"),
           "rep": 61,
           "logo": "sports/europe/netherlands/eredivisie/fortuna-sittard.png",
           "parent": "fortuna-sittard"
         },
         {
           "id": "sc-heerenveen-b",
-          "name": "SC Heerenveen II",
+          "name": L("FUTBOL_DATA_SC_HEERENVEEN_II"),
           "rep": 62,
           "logo": "sports/europe/netherlands/eredivisie/sc-heerenveen.png",
           "parent": "sc-heerenveen"
         },
         {
           "id": "twente-b",
-          "name": "Twente Academy",
+          "name": L("FUTBOL_DATA_TWENTE_ACADEMY"),
           "rep": 59,
           "logo": "sports/europe/netherlands/eredivisie/twente.png",
           "parent": "twente"
         },
         {
           "id": "willem-ii-b",
-          "name": "Willem Ii U21",
+          "name": L("FUTBOL_DATA_WILLEM_II_U21"),
           "rep": 65,
           "logo": "sports/europe/netherlands/eredivisie/willem-ii.png",
           "parent": "willem-ii"
         },
         {
           "id": "fc-groningen-b",
-          "name": "FC Groningen Castilla",
+          "name": L("FUTBOL_DATA_FC_GRONINGEN_CASTILLA"),
           "rep": 61,
           "logo": "sports/europe/netherlands/eredivisie/fc-groningen.png",
           "parent": "fc-groningen"
@@ -1216,123 +1216,123 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "superlig",
-      "name": "Süper Lig",
-      "country": "Turkey",
+      "name": L("FUTBOL_DATA_SU_PER_LIG"),
+      "country": FL_I18N.L("FUTBOL_DATA_TURKEY"),
       "flag": "tr",
       "rep": 78,
-      "cup": "Turkish Cup",
+      "cup": L("FUTBOL_DATA_TURKISH_CUP"),
       "cupLogo": "sports/europe/turkey/torneos/turkish-cup.png",
       "logo": "sports/europe/turkey/torneos/super-lig.png",
-      "continental": "Europa League",
-      "conf": "UEFA",
+      "continental": L("FUTBOL_DATA_EUROPA_LEAGUE"),
+      "conf": FL_I18N.L("FUTBOL_DATA_UEFA"),
       "tier2Name": "1. Lig",
       "tier2Logo": "sports/europe/turkey/torneos/1st-lig.png",
       "clubs": [
         {
           "id": "fenerbahce",
-          "name": "Fenerbahce",
+          "name": FL_I18N.L("FUTBOL_DATA_FENERBAHCE"),
           "rep": 84,
           "logo": "sports/europe/turkey/super-lig/fenerbahce.png"
         },
         {
           "id": "galatasaray",
-          "name": "Galatasaray",
+          "name": FL_I18N.L("FUTBOL_DATA_GALATASARAY"),
           "rep": 84,
           "logo": "sports/europe/turkey/super-lig/galatasaray.png"
         },
         {
           "id": "corum",
-          "name": "Corum",
+          "name": FL_I18N.L("FUTBOL_DATA_CORUM"),
           "rep": 74,
           "logo": "sports/europe/turkey/super-lig/corum.png"
         },
         {
           "id": "besiktas",
-          "name": "Besiktas",
+          "name": FL_I18N.L("FUTBOL_DATA_BESIKTAS"),
           "rep": 73,
           "logo": "sports/europe/turkey/super-lig/besiktas.png"
         },
         {
           "id": "rizespor",
-          "name": "Rizespor",
+          "name": FL_I18N.L("FUTBOL_DATA_RIZESPOR"),
           "rep": 73,
           "logo": "sports/europe/turkey/super-lig/rizespor.png"
         },
         {
           "id": "gaziantep",
-          "name": "Gaziantep",
+          "name": FL_I18N.L("FUTBOL_DATA_GAZIANTEP"),
           "rep": 71,
           "logo": "sports/europe/turkey/super-lig/gaziantep.png"
         },
         {
           "id": "basaksehir",
-          "name": "Basaksehir",
+          "name": FL_I18N.L("FUTBOL_DATA_BASAKSEHIR"),
           "rep": 70,
           "logo": "sports/europe/turkey/super-lig/basaksehir.png"
         },
         {
           "id": "erzurumspor",
-          "name": "Erzurumspor",
+          "name": FL_I18N.L("FUTBOL_DATA_ERZURUMSPOR"),
           "rep": 69,
           "logo": "sports/europe/turkey/super-lig/erzurumspor.png"
         },
         {
           "id": "kocaelispor",
-          "name": "Kocaelispor",
+          "name": FL_I18N.L("FUTBOL_DATA_KOCAELISPOR"),
           "rep": 67,
           "logo": "sports/europe/turkey/super-lig/kocaelispor.png"
         },
         {
           "id": "konyaspor",
-          "name": "Konyaspor",
+          "name": FL_I18N.L("FUTBOL_DATA_KONYASPOR"),
           "rep": 67,
           "logo": "sports/europe/turkey/super-lig/konyaspor.png"
         },
         {
           "id": "samsunspor",
-          "name": "Samsunspor",
+          "name": FL_I18N.L("FUTBOL_DATA_SAMSUNSPOR"),
           "rep": 67,
           "logo": "sports/europe/turkey/super-lig/samsunspor.png"
         },
         {
           "id": "alanyaspor",
-          "name": "Alanyaspor",
+          "name": FL_I18N.L("FUTBOL_DATA_ALANYASPOR"),
           "rep": 65,
           "logo": "sports/europe/turkey/super-lig/alanyaspor.png"
         },
         {
           "id": "trabzonspor",
-          "name": "Trabzonspor",
+          "name": FL_I18N.L("FUTBOL_DATA_TRABZONSPOR"),
           "rep": 65,
           "logo": "sports/europe/turkey/super-lig/trabzonspor.png"
         },
         {
           "id": "eyupspor",
-          "name": "Eyupspor",
+          "name": FL_I18N.L("FUTBOL_DATA_EYUPSPOR"),
           "rep": 64,
           "logo": "sports/europe/turkey/super-lig/eyupspor.png"
         },
         {
           "id": "genclerbirligi",
-          "name": "Genclerbirligi",
+          "name": FL_I18N.L("FUTBOL_DATA_GENCLERBIRLIGI"),
           "rep": 64,
           "logo": "sports/europe/turkey/super-lig/genclerbirligi.png"
         },
         {
           "id": "kasimpasa",
-          "name": "Kasimpasa",
+          "name": FL_I18N.L("FUTBOL_DATA_KASIMPASA"),
           "rep": 64,
           "logo": "sports/europe/turkey/super-lig/kasimpasa.png"
         },
         {
           "id": "amed",
-          "name": "Amed",
+          "name": FL_I18N.L("FUTBOL_DATA_AMED"),
           "rep": 62,
           "logo": "sports/europe/turkey/super-lig/amed.png"
         },
         {
           "id": "goztepe-izmir",
-          "name": "Goztepe Izmir",
+          "name": L("FUTBOL_DATA_GOZTEPE_IZMIR"),
           "rep": 62,
           "logo": "sports/europe/turkey/super-lig/goztepe-izmir.png"
         }
@@ -1340,42 +1340,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "trabzonspor-b",
-          "name": "Trabzonspor B",
+          "name": L("FUTBOL_DATA_TRABZONSPOR_B"),
           "rep": 59,
           "logo": "sports/europe/turkey/super-lig/trabzonspor.png",
           "parent": "trabzonspor"
         },
         {
           "id": "eyupspor-b",
-          "name": "Eyupspor Reserves",
+          "name": L("FUTBOL_DATA_EYUPSPOR_RESERVES"),
           "rep": 58,
           "logo": "sports/europe/turkey/super-lig/eyupspor.png",
           "parent": "eyupspor"
         },
         {
           "id": "genclerbirligi-b",
-          "name": "Genclerbirligi II",
+          "name": L("FUTBOL_DATA_GENCLERBIRLIGI_II"),
           "rep": 64,
           "logo": "sports/europe/turkey/super-lig/genclerbirligi.png",
           "parent": "genclerbirligi"
         },
         {
           "id": "kasimpasa-b",
-          "name": "Kasimpasa Academy",
+          "name": L("FUTBOL_DATA_KASIMPASA_ACADEMY"),
           "rep": 58,
           "logo": "sports/europe/turkey/super-lig/kasimpasa.png",
           "parent": "kasimpasa"
         },
         {
           "id": "amed-b",
-          "name": "Amed U21",
+          "name": L("FUTBOL_DATA_AMED_U21"),
           "rep": 56,
           "logo": "sports/europe/turkey/super-lig/amed.png",
           "parent": "amed"
         },
         {
           "id": "goztepe-izmir-b",
-          "name": "Goztepe Izmir Castilla",
+          "name": L("FUTBOL_DATA_GOZTEPE_IZMIR_CASTILLA"),
           "rep": 59,
           "logo": "sports/europe/turkey/super-lig/goztepe-izmir.png",
           "parent": "goztepe-izmir"
@@ -1384,123 +1384,123 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "jupiler",
-      "name": "Jupiler Pro League",
-      "country": "Belgium",
+      "name": L("FUTBOL_DATA_JUPILER_PRO_LEAGUE"),
+      "country": FL_I18N.L("WW_BELGIUM"),
       "flag": "be",
       "rep": 77,
-      "cup": "Belgian Cup",
+      "cup": L("FUTBOL_DATA_BELGIAN_CUP"),
       "cupLogo": "sports/europe/belgium/torneos/belgian-cup.png",
       "logo": "sports/europe/belgium/torneos/jupiler-pro-league.png",
-      "continental": "Europa League",
-      "conf": "UEFA",
-      "tier2Name": "Challenger Pro League",
+      "continental": L("FUTBOL_DATA_EUROPA_LEAGUE"),
+      "conf": FL_I18N.L("FUTBOL_DATA_UEFA"),
+      "tier2Name": L("FUTBOL_DATA_CHALLENGER_PRO_LEAGUE"),
       "tier2Logo": "sports/europe/belgium/torneos/challenger-pro-league.png",
       "clubs": [
         {
           "id": "anderlecht",
-          "name": "Anderlecht",
+          "name": FL_I18N.L("FUTBOL_DATA_ANDERLECHT"),
           "rep": 75,
           "logo": "sports/europe/belgium/jupiler-pro-league/anderlecht.png"
         },
         {
           "id": "zulte-waregem",
-          "name": "Zulte Waregem",
+          "name": L("FUTBOL_DATA_ZULTE_WAREGEM"),
           "rep": 75,
           "logo": "sports/europe/belgium/jupiler-pro-league/zulte-waregem.png"
         },
         {
           "id": "genk",
-          "name": "Genk",
+          "name": FL_I18N.L("FUTBOL_DATA_GENK"),
           "rep": 74,
           "logo": "sports/europe/belgium/jupiler-pro-league/genk.png"
         },
         {
           "id": "kortrijk",
-          "name": "Kortrijk",
+          "name": FL_I18N.L("FUTBOL_DATA_KORTRIJK"),
           "rep": 74,
           "logo": "sports/europe/belgium/jupiler-pro-league/kortrijk.png"
         },
         {
           "id": "standard-liege",
-          "name": "Standard Liege",
+          "name": L("FUTBOL_DATA_STANDARD_LIEGE"),
           "rep": 74,
           "logo": "sports/europe/belgium/jupiler-pro-league/standard-liege.png"
         },
         {
           "id": "antwerp",
-          "name": "Antwerp",
+          "name": FL_I18N.L("FAMILY_TREE_ANTWERP"),
           "rep": 72,
           "logo": "sports/europe/belgium/jupiler-pro-league/antwerp.png"
         },
         {
           "id": "cercle-brugge",
-          "name": "Cercle Brugge",
+          "name": L("FUTBOL_DATA_CERCLE_BRUGGE"),
           "rep": 71,
           "logo": "sports/europe/belgium/jupiler-pro-league/cercle-brugge.png"
         },
         {
           "id": "raal-la-louviere",
-          "name": "Raal La Louviere",
+          "name": L("FUTBOL_DATA_RAAL_LA_LOUVIERE"),
           "rep": 70,
           "logo": "sports/europe/belgium/jupiler-pro-league/raal-la-louviere.png"
         },
         {
           "id": "beveren",
-          "name": "Beveren",
+          "name": FL_I18N.L("FUTBOL_DATA_BEVEREN"),
           "rep": 69,
           "logo": "sports/europe/belgium/jupiler-pro-league/beveren.png"
         },
         {
           "id": "oud-heverlee-leuven",
-          "name": "Oud Heverlee Leuven",
+          "name": L("FUTBOL_DATA_OUD_HEVERLEE_LEUVEN"),
           "rep": 68,
           "logo": "sports/europe/belgium/jupiler-pro-league/oud-heverlee-leuven.png"
         },
         {
           "id": "westerlo",
-          "name": "Westerlo",
+          "name": FL_I18N.L("FUTBOL_DATA_WESTERLO"),
           "rep": 67,
           "logo": "sports/europe/belgium/jupiler-pro-league/westerlo.png"
         },
         {
           "id": "mechelen",
-          "name": "Mechelen",
+          "name": FL_I18N.L("FUTBOL_DATA_MECHELEN"),
           "rep": 65,
           "logo": "sports/europe/belgium/jupiler-pro-league/mechelen.png"
         },
         {
           "id": "sint-truidense",
-          "name": "Sint Truidense",
+          "name": L("FUTBOL_DATA_SINT_TRUIDENSE"),
           "rep": 65,
           "logo": "sports/europe/belgium/jupiler-pro-league/sint-truidense.png"
         },
         {
           "id": "club-brugge",
-          "name": "Club Brugge",
+          "name": L("FUTBOL_DATA_CLUB_BRUGGE"),
           "rep": 64,
           "logo": "sports/europe/belgium/jupiler-pro-league/club-brugge.png"
         },
         {
           "id": "gent",
-          "name": "Gent",
+          "name": FL_I18N.L("FUTBOL_DATA_GENT"),
           "rep": 63,
           "logo": "sports/europe/belgium/jupiler-pro-league/gent.png"
         },
         {
           "id": "charleroi",
-          "name": "Charleroi",
+          "name": FL_I18N.L("FUTBOL_DATA_CHARLEROI"),
           "rep": 61,
           "logo": "sports/europe/belgium/jupiler-pro-league/charleroi.png"
         },
         {
           "id": "lommel",
-          "name": "Lommel",
+          "name": FL_I18N.L("FUTBOL_DATA_LOMMEL"),
           "rep": 61,
           "logo": "sports/europe/belgium/jupiler-pro-league/lommel.png"
         },
         {
           "id": "union-saint-gilloise",
-          "name": "Union Saint Gilloise",
+          "name": L("FUTBOL_DATA_UNION_SAINT_GILLOISE"),
           "rep": 61,
           "logo": "sports/europe/belgium/jupiler-pro-league/union-saint-gilloise.png"
         }
@@ -1508,42 +1508,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "sint-truidense-b",
-          "name": "Sint Truidense B",
+          "name": L("FUTBOL_DATA_SINT_TRUIDENSE_B"),
           "rep": 56,
           "logo": "sports/europe/belgium/jupiler-pro-league/sint-truidense.png",
           "parent": "sint-truidense"
         },
         {
           "id": "club-brugge-b",
-          "name": "Club Brugge Reserves",
+          "name": L("FUTBOL_DATA_CLUB_BRUGGE_RESERVES"),
           "rep": 58,
           "logo": "sports/europe/belgium/jupiler-pro-league/club-brugge.png",
           "parent": "club-brugge"
         },
         {
           "id": "gent-b",
-          "name": "Gent II",
+          "name": L("FUTBOL_DATA_GENT_II"),
           "rep": 57,
           "logo": "sports/europe/belgium/jupiler-pro-league/gent.png",
           "parent": "gent"
         },
         {
           "id": "charleroi-b",
-          "name": "Charleroi Academy",
+          "name": L("FUTBOL_DATA_CHARLEROI_ACADEMY"),
           "rep": 61,
           "logo": "sports/europe/belgium/jupiler-pro-league/charleroi.png",
           "parent": "charleroi"
         },
         {
           "id": "lommel-b",
-          "name": "Lommel U21",
+          "name": L("FUTBOL_DATA_LOMMEL_U21"),
           "rep": 55,
           "logo": "sports/europe/belgium/jupiler-pro-league/lommel.png",
           "parent": "lommel"
         },
         {
           "id": "union-saint-gilloise-b",
-          "name": "Union Saint Gilloise Castilla",
+          "name": L("FUTBOL_DATA_UNION_SAINT_GILLOISE_CASTILLA"),
           "rep": 55,
           "logo": "sports/europe/belgium/jupiler-pro-league/union-saint-gilloise.png",
           "parent": "union-saint-gilloise"
@@ -1552,87 +1552,87 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "scottish",
-      "name": "Scottish Premiership",
-      "country": "Scotland",
+      "name": L("FUTBOL_DATA_SCOTTISH_PREMIERSHIP"),
+      "country": FL_I18N.L("FUTBOL_DATA_SCOTLAND"),
       "flag": "gb-sct",
       "rep": 72,
-      "cup": "Scottish Cup",
+      "cup": L("FUTBOL_DATA_SCOTTISH_CUP"),
       "cupLogo": "sports/europe/scotland/torneos/scottish-premiership.png",
       "logo": "sports/europe/scotland/torneos/scottish-premiership.png",
-      "continental": "Europa League",
-      "conf": "UEFA",
-      "tier2Name": "Scottish Championship",
+      "continental": L("FUTBOL_DATA_EUROPA_LEAGUE"),
+      "conf": FL_I18N.L("FUTBOL_DATA_UEFA"),
+      "tier2Name": L("FUTBOL_DATA_SCOTTISH_CHAMPIONSHIP"),
       "tier2Logo": "sports/europe/scotland/torneos/scottish-championship.png",
       "clubs": [
         {
           "id": "falkirk",
-          "name": "Falkirk",
+          "name": FL_I18N.L("FUTBOL_DATA_FALKIRK"),
           "rep": 70,
           "logo": "sports/europe/scotland/scottish-premiership/falkirk.png"
         },
         {
           "id": "st-mirren",
-          "name": "St Mirren",
+          "name": L("FUTBOL_DATA_ST_MIRREN"),
           "rep": 69,
           "logo": "sports/europe/scotland/scottish-premiership/st-mirren.png"
         },
         {
           "id": "dundee",
-          "name": "Dundee",
+          "name": FL_I18N.L("FUTBOL_DATA_DUNDEE"),
           "rep": 68,
           "logo": "sports/europe/scotland/scottish-premiership/dundee.png"
         },
         {
           "id": "st-johnstone",
-          "name": "St Johnstone",
+          "name": L("FUTBOL_DATA_ST_JOHNSTONE"),
           "rep": 67,
           "logo": "sports/europe/scotland/scottish-premiership/st-johnstone.png"
         },
         {
           "id": "hearts",
-          "name": "Hearts",
+          "name": FL_I18N.L("MUSICIAN_HEARTS"),
           "rep": 66,
           "logo": "sports/europe/scotland/scottish-premiership/hearts.png"
         },
         {
           "id": "hibernian",
-          "name": "Hibernian",
+          "name": FL_I18N.L("FUTBOL_DATA_HIBERNIAN"),
           "rep": 64,
           "logo": "sports/europe/scotland/scottish-premiership/hibernian.png"
         },
         {
           "id": "kilmarnock",
-          "name": "Kilmarnock",
+          "name": FL_I18N.L("FUTBOL_DATA_KILMARNOCK"),
           "rep": 64,
           "logo": "sports/europe/scotland/scottish-premiership/kilmarnock.png"
         },
         {
           "id": "rangers",
-          "name": "Rangers",
+          "name": FL_I18N.L("FUTBOL_DATA_RANGERS"),
           "rep": 60,
           "logo": "sports/europe/scotland/scottish-premiership/rangers.png"
         },
         {
           "id": "dundee-united",
-          "name": "Dundee United",
+          "name": L("FUTBOL_DATA_DUNDEE_UNITED"),
           "rep": 59,
           "logo": "sports/europe/scotland/scottish-premiership/dundee-united.png"
         },
         {
           "id": "aberdeen",
-          "name": "Aberdeen",
+          "name": FL_I18N.L("FUTBOL_DATA_ABERDEEN"),
           "rep": 58,
           "logo": "sports/europe/scotland/scottish-premiership/aberdeen.png"
         },
         {
           "id": "motherwell",
-          "name": "Motherwell",
+          "name": FL_I18N.L("FUTBOL_DATA_MOTHERWELL"),
           "rep": 58,
           "logo": "sports/europe/scotland/scottish-premiership/motherwell.png"
         },
         {
           "id": "celtic",
-          "name": "Celtic",
+          "name": FL_I18N.L("FUTBOL_DATA_CELTIC"),
           "rep": 56,
           "logo": "sports/europe/scotland/scottish-premiership/celtic.png"
         }
@@ -1640,42 +1640,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "kilmarnock-b",
-          "name": "Kilmarnock B",
+          "name": L("FUTBOL_DATA_KILMARNOCK_B"),
           "rep": 55,
           "logo": "sports/europe/scotland/scottish-premiership/kilmarnock.png",
           "parent": "kilmarnock"
         },
         {
           "id": "rangers-b",
-          "name": "Rangers Reserves",
+          "name": L("FUTBOL_DATA_RANGERS_RESERVES"),
           "rep": 54,
           "logo": "sports/europe/scotland/scottish-premiership/rangers.png",
           "parent": "rangers"
         },
         {
           "id": "dundee-united-b",
-          "name": "Dundee United II",
+          "name": L("FUTBOL_DATA_DUNDEE_UNITED_II"),
           "rep": 53,
           "logo": "sports/europe/scotland/scottish-premiership/dundee-united.png",
           "parent": "dundee-united"
         },
         {
           "id": "aberdeen-b",
-          "name": "Aberdeen Academy",
+          "name": L("FUTBOL_DATA_ABERDEEN_ACADEMY"),
           "rep": 58,
           "logo": "sports/europe/scotland/scottish-premiership/aberdeen.png",
           "parent": "aberdeen"
         },
         {
           "id": "motherwell-b",
-          "name": "Motherwell U21",
+          "name": L("FUTBOL_DATA_MOTHERWELL_U21"),
           "rep": 58,
           "logo": "sports/europe/scotland/scottish-premiership/motherwell.png",
           "parent": "motherwell"
         },
         {
           "id": "celtic-b",
-          "name": "Celtic Castilla",
+          "name": L("FUTBOL_DATA_CELTIC_CASTILLA"),
           "rep": 56,
           "logo": "sports/europe/scotland/scottish-premiership/celtic.png",
           "parent": "celtic"
@@ -1684,195 +1684,195 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "argentina",
-      "name": "Liga Profesional",
-      "country": "Argentina",
+      "name": L("FUTBOL_DATA_LIGA_PROFESIONAL"),
+      "country": FL_I18N.L("FUTBOL_DATA_ARGENTINA"),
       "flag": "ar",
       "rep": 82,
-      "cup": "Copa Argentina",
+      "cup": L("FUTBOL_DATA_COPA_ARGENTINA"),
       "cupLogo": "sports/america/argentina/torneos/copa-argentina.png",
       "logo": "sports/america/argentina/torneos/argentina-primera-division.png",
-      "continental": "Copa Libertadores",
-      "conf": "CONMEBOL",
-      "tier2Name": "Primera Nacional",
+      "continental": L("FUTBOL_DATA_COPA_LIBERTADORES"),
+      "conf": FL_I18N.L("FUTBOL_DATA_CONMEBOL"),
+      "tier2Name": L("FUTBOL_DATA_PRIMERA_NACIONAL"),
       "tier2Logo": "sports/america/argentina/torneos/primera-nacional.png",
       "clubs": [
         {
           "id": "river-plate",
-          "name": "River Plate",
+          "name": L("FUTBOL_DATA_RIVER_PLATE"),
           "rep": 89,
           "logo": "sports/america/argentina/argentina-primera-division/river-plate.png"
         },
         {
           "id": "boca-juniors",
-          "name": "Boca Juniors",
+          "name": L("FUTBOL_DATA_BOCA_JUNIORS"),
           "rep": 88,
           "logo": "sports/america/argentina/argentina-primera-division/boca-juniors.png"
         },
         {
           "id": "ca-huracan",
-          "name": "CA Huracan",
+          "name": L("FUTBOL_DATA_CA_HURACAN"),
           "rep": 80,
           "logo": "sports/america/argentina/argentina-primera-division/ca-huracan.png"
         },
         {
           "id": "gimnasia-y-esgrima",
-          "name": "Gimnasia Y Esgrima",
+          "name": L("FUTBOL_DATA_GIMNASIA_Y_ESGRIMA"),
           "rep": 80,
           "logo": "sports/america/argentina/argentina-primera-division/gimnasia-y-esgrima.png"
         },
         {
           "id": "independiente",
-          "name": "Independiente",
+          "name": FL_I18N.L("FUTBOL_DATA_INDEPENDIENTE"),
           "rep": 80,
           "logo": "sports/america/argentina/argentina-primera-division/independiente.png"
         },
         {
           "id": "racing-club",
-          "name": "Racing Club",
+          "name": L("FUTBOL_DATA_RACING_CLUB"),
           "rep": 80,
           "logo": "sports/america/argentina/argentina-primera-division/racing-club.png"
         },
         {
           "id": "estudiantes-de-rio-cuarto",
-          "name": "Estudiantes De Rio Cuarto",
+          "name": L("FUTBOL_DATA_ESTUDIANTES_DE_RIO_CUARTO"),
           "rep": 79,
           "logo": "sports/america/argentina/argentina-primera-division/estudiantes-de-rio-cuarto.png"
         },
         {
           "id": "velez-sarsfield",
-          "name": "Velez Sarsfield",
+          "name": L("FUTBOL_DATA_VELEZ_SARSFIELD"),
           "rep": 77,
           "logo": "sports/america/argentina/argentina-primera-division/velez-sarsfield.png"
         },
         {
           "id": "barracas-central",
-          "name": "Barracas Central",
+          "name": L("FUTBOL_DATA_BARRACAS_CENTRAL"),
           "rep": 76,
           "logo": "sports/america/argentina/argentina-primera-division/barracas-central.png"
         },
         {
           "id": "gimnasia-lp",
-          "name": "Gimnasia Lp",
+          "name": L("FUTBOL_DATA_GIMNASIA_LP"),
           "rep": 76,
           "logo": "sports/america/argentina/argentina-primera-division/gimnasia-lp.png"
         },
         {
           "id": "independiente-rivadavia",
-          "name": "Independiente Rivadavia",
+          "name": L("FUTBOL_DATA_INDEPENDIENTE_RIVADAVIA"),
           "rep": 76,
           "logo": "sports/america/argentina/argentina-primera-division/independiente-rivadavia.png"
         },
         {
           "id": "san-lorenzo-de-almagro",
-          "name": "San Lorenzo De Almagro",
+          "name": L("FUTBOL_DATA_SAN_LORENZO_DE_ALMAGRO"),
           "rep": 76,
           "logo": "sports/america/argentina/argentina-primera-division/san-lorenzo-de-almagro.png"
         },
         {
           "id": "atletico-tucuman",
-          "name": "Atletico Tucuman",
+          "name": L("FUTBOL_DATA_ATLETICO_TUCUMAN"),
           "rep": 74,
           "logo": "sports/america/argentina/argentina-primera-division/atletico-tucuman.png"
         },
         {
           "id": "deportivo-riestra",
-          "name": "Deportivo Riestra",
+          "name": L("FUTBOL_DATA_DEPORTIVO_RIESTRA"),
           "rep": 74,
           "logo": "sports/america/argentina/argentina-primera-division/deportivo-riestra.png"
         },
         {
           "id": "talleres",
-          "name": "Talleres",
+          "name": FL_I18N.L("FUTBOL_DATA_TALLERES"),
           "rep": 73,
           "logo": "sports/america/argentina/argentina-primera-division/talleres.png"
         },
         {
           "id": "tigre",
-          "name": "Tigre",
+          "name": FL_I18N.L("FUTBOL_DATA_TIGRE"),
           "rep": 73,
           "logo": "sports/america/argentina/argentina-primera-division/tigre.png"
         },
         {
           "id": "argentinos-juniors",
-          "name": "Argentinos Juniors",
+          "name": L("FUTBOL_DATA_ARGENTINOS_JUNIORS"),
           "rep": 72,
           "logo": "sports/america/argentina/argentina-primera-division/argentinos-juniors.png"
         },
         {
           "id": "banfield",
-          "name": "Banfield",
+          "name": FL_I18N.L("FUTBOL_DATA_BANFIELD"),
           "rep": 72,
           "logo": "sports/america/argentina/argentina-primera-division/banfield.png"
         },
         {
           "id": "platense",
-          "name": "Platense",
+          "name": FL_I18N.L("FUTBOL_DATA_PLATENSE"),
           "rep": 72,
           "logo": "sports/america/argentina/argentina-primera-division/platense.png"
         },
         {
           "id": "belgrano",
-          "name": "Belgrano",
+          "name": FL_I18N.L("FUTBOL_DATA_BELGRANO"),
           "rep": 70,
           "logo": "sports/america/argentina/argentina-primera-division/belgrano.png"
         },
         {
           "id": "defensa-y-justicia",
-          "name": "Defensa Y Justicia",
+          "name": L("FUTBOL_DATA_DEFENSA_Y_JUSTICIA"),
           "rep": 70,
           "logo": "sports/america/argentina/argentina-primera-division/defensa-y-justicia.png"
         },
         {
           "id": "instituto-cordoba",
-          "name": "Instituto Cordoba",
+          "name": L("FUTBOL_DATA_INSTITUTO_CORDOBA"),
           "rep": 69,
           "logo": "sports/america/argentina/argentina-primera-division/instituto-cordoba.png"
         },
         {
           "id": "union",
-          "name": "Union",
+          "name": FL_I18N.L("FUTBOL_DATA_UNION"),
           "rep": 68,
           "logo": "sports/america/argentina/argentina-primera-division/union.png"
         },
         {
           "id": "aldosivi",
-          "name": "Aldosivi",
+          "name": FL_I18N.L("FUTBOL_DATA_ALDOSIVI"),
           "rep": 67,
           "logo": "sports/america/argentina/argentina-primera-division/aldosivi.png"
         },
         {
           "id": "lanus",
-          "name": "Lanus",
+          "name": FL_I18N.L("FUTBOL_DATA_LANUS"),
           "rep": 67,
           "logo": "sports/america/argentina/argentina-primera-division/lanus.png"
         },
         {
           "id": "central-cordoba",
-          "name": "Central Cordoba",
+          "name": L("FUTBOL_DATA_CENTRAL_CORDOBA"),
           "rep": 66,
           "logo": "sports/america/argentina/argentina-primera-division/central-cordoba.png"
         },
         {
           "id": "estudiantes-de-la-plata",
-          "name": "Estudiantes De La Plata",
+          "name": L("FUTBOL_DATA_ESTUDIANTES_DE_LA_PLATA"),
           "rep": 66,
           "logo": "sports/america/argentina/argentina-primera-division/estudiantes-de-la-plata.png"
         },
         {
           "id": "newells-old-boys",
-          "name": "Newells Old Boys",
+          "name": L("FUTBOL_DATA_NEWELLS_OLD_BOYS"),
           "rep": 66,
           "logo": "sports/america/argentina/argentina-primera-division/newells-old-boys.png"
         },
         {
           "id": "rosario-central",
-          "name": "Rosario Central",
+          "name": L("FUTBOL_DATA_ROSARIO_CENTRAL"),
           "rep": 66,
           "logo": "sports/america/argentina/argentina-primera-division/rosario-central.png"
         },
         {
           "id": "sarmiento",
-          "name": "Sarmiento",
+          "name": FL_I18N.L("FUTBOL_DATA_SARMIENTO"),
           "rep": 66,
           "logo": "sports/america/argentina/argentina-primera-division/sarmiento.png"
         }
@@ -1880,42 +1880,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "lanus-b",
-          "name": "Lanus B",
+          "name": L("FUTBOL_DATA_LANUS_B"),
           "rep": 67,
           "logo": "sports/america/argentina/argentina-primera-division/lanus.png",
           "parent": "lanus"
         },
         {
           "id": "central-cordoba-b",
-          "name": "Central Cordoba Reserves",
+          "name": L("FUTBOL_DATA_CENTRAL_CORDOBA_RESERVES"),
           "rep": 60,
           "logo": "sports/america/argentina/argentina-primera-division/central-cordoba.png",
           "parent": "central-cordoba"
         },
         {
           "id": "estudiantes-de-la-plata-b",
-          "name": "Estudiantes De La Plata II",
+          "name": L("FUTBOL_DATA_ESTUDIANTES_DE_LA_PLATA_II"),
           "rep": 63,
           "logo": "sports/america/argentina/argentina-primera-division/estudiantes-de-la-plata.png",
           "parent": "estudiantes-de-la-plata"
         },
         {
           "id": "newells-old-boys-b",
-          "name": "Newells Old Boys Academy",
+          "name": L("FUTBOL_DATA_NEWELLS_OLD_BOYS_ACADEMY"),
           "rep": 66,
           "logo": "sports/america/argentina/argentina-primera-division/newells-old-boys.png",
           "parent": "newells-old-boys"
         },
         {
           "id": "rosario-central-b",
-          "name": "Rosario Central U21",
+          "name": L("FUTBOL_DATA_ROSARIO_CENTRAL_U21"),
           "rep": 60,
           "logo": "sports/america/argentina/argentina-primera-division/rosario-central.png",
           "parent": "rosario-central"
         },
         {
           "id": "sarmiento-b",
-          "name": "Sarmiento Castilla",
+          "name": L("FUTBOL_DATA_SARMIENTO_CASTILLA"),
           "rep": 60,
           "logo": "sports/america/argentina/argentina-primera-division/sarmiento.png",
           "parent": "sarmiento"
@@ -1924,135 +1924,135 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "brazil",
-      "name": "Brasileirão Série A",
-      "country": "Brazil",
+      "name": L("FUTBOL_DATA_BRASILEIRA_O_SE_RIE_A"),
+      "country": FL_I18N.L("RELATIONSHIPS_AND_BRAZIL"),
       "flag": "br",
       "rep": 84,
-      "cup": "Copa do Brasil",
+      "cup": L("FUTBOL_DATA_COPA_DO_BRASIL"),
       "cupLogo": "sports/america/brazil/torneos/copa-do-brasil.png",
       "logo": "sports/america/brazil/torneos/brazilian-serie-a.png",
-      "continental": "Copa Libertadores",
-      "conf": "CONMEBOL",
-      "tier2Name": "Série B",
+      "continental": L("FUTBOL_DATA_COPA_LIBERTADORES"),
+      "conf": FL_I18N.L("FUTBOL_DATA_CONMEBOL"),
+      "tier2Name": L("FUTBOL_DATA_SE_RIE_B"),
       "tier2Logo": "sports/america/brazil/torneos/brazilian-serie-b.png",
       "clubs": [
         {
           "id": "flamengo",
-          "name": "Flamengo",
+          "name": FL_I18N.L("FUTBOL_DATA_FLAMENGO"),
           "rep": 89,
           "logo": "sports/america/brazil/brazilian-serie-a/flamengo.png"
         },
         {
           "id": "palmeiras",
-          "name": "Palmeiras",
+          "name": FL_I18N.L("FUTBOL_DATA_PALMEIRAS"),
           "rep": 88,
           "logo": "sports/america/brazil/brazilian-serie-a/palmeiras.png"
         },
         {
           "id": "sao-paulo",
-          "name": "Sao Paulo",
+          "name": L("FUTBOL_DATA_SAO_PAULO"),
           "rep": 85,
           "logo": "sports/america/brazil/brazilian-serie-a/sao-paulo.png"
         },
         {
           "id": "santos",
-          "name": "Santos",
+          "name": FL_I18N.L("CHURCH_SANTOS"),
           "rep": 84,
           "logo": "sports/america/brazil/brazilian-serie-a/santos.png"
         },
         {
           "id": "coritiba",
-          "name": "Coritiba",
+          "name": FL_I18N.L("FUTBOL_DATA_CORITIBA"),
           "rep": 82,
           "logo": "sports/america/brazil/brazilian-serie-a/coritiba.png"
         },
         {
           "id": "fluminense",
-          "name": "Fluminense",
+          "name": FL_I18N.L("FUTBOL_DATA_FLUMINENSE"),
           "rep": 81,
           "logo": "sports/america/brazil/brazilian-serie-a/fluminense.png"
         },
         {
           "id": "atletico-mineiro",
-          "name": "Atletico Mineiro",
+          "name": L("FUTBOL_DATA_ATLETICO_MINEIRO"),
           "rep": 80,
           "logo": "sports/america/brazil/brazilian-serie-a/atletico-mineiro.png"
         },
         {
           "id": "chapecoense",
-          "name": "Chapecoense",
+          "name": FL_I18N.L("FUTBOL_DATA_CHAPECOENSE"),
           "rep": 78,
           "logo": "sports/america/brazil/brazilian-serie-a/chapecoense.png"
         },
         {
           "id": "internacional",
-          "name": "Internacional",
+          "name": FL_I18N.L("FUTBOL_DATA_INTERNACIONAL"),
           "rep": 76,
           "logo": "sports/america/brazil/brazilian-serie-a/internacional.png"
         },
         {
           "id": "mirassol",
-          "name": "Mirassol",
+          "name": FL_I18N.L("FUTBOL_DATA_MIRASSOL"),
           "rep": 76,
           "logo": "sports/america/brazil/brazilian-serie-a/mirassol.png"
         },
         {
           "id": "rb-bragantino",
-          "name": "RB Bragantino",
+          "name": L("FUTBOL_DATA_RB_BRAGANTINO"),
           "rep": 76,
           "logo": "sports/america/brazil/brazilian-serie-a/rb-bragantino.png"
         },
         {
           "id": "athletico-paranaense",
-          "name": "Athletico Paranaense",
+          "name": L("FUTBOL_DATA_ATHLETICO_PARANAENSE"),
           "rep": 75,
           "logo": "sports/america/brazil/brazilian-serie-a/athletico-paranaense.png"
         },
         {
           "id": "bahia",
-          "name": "Bahia",
+          "name": FL_I18N.L("FUTBOL_DATA_BAHIA"),
           "rep": 75,
           "logo": "sports/america/brazil/brazilian-serie-a/bahia.png"
         },
         {
           "id": "corinthians",
-          "name": "Corinthians",
+          "name": FL_I18N.L("FUTBOL_DATA_CORINTHIANS"),
           "rep": 75,
           "logo": "sports/america/brazil/brazilian-serie-a/corinthians.png"
         },
         {
           "id": "cruzeiro",
-          "name": "Cruzeiro",
+          "name": FL_I18N.L("FUTBOL_DATA_CRUZEIRO"),
           "rep": 74,
           "logo": "sports/america/brazil/brazilian-serie-a/cruzeiro.png"
         },
         {
           "id": "gremio",
-          "name": "Gremio",
+          "name": FL_I18N.L("FUTBOL_DATA_GREMIO"),
           "rep": 73,
           "logo": "sports/america/brazil/brazilian-serie-a/gremio.png"
         },
         {
           "id": "vitoria",
-          "name": "Vitoria",
+          "name": FL_I18N.L("FUTBOL_DATA_VITORIA"),
           "rep": 73,
           "logo": "sports/america/brazil/brazilian-serie-a/vitoria.png"
         },
         {
           "id": "botafogo",
-          "name": "Botafogo",
+          "name": FL_I18N.L("FUTBOL_DATA_BOTAFOGO"),
           "rep": 70,
           "logo": "sports/america/brazil/brazilian-serie-a/botafogo.png"
         },
         {
           "id": "clube-do-remo",
-          "name": "Clube Do Remo",
+          "name": L("FUTBOL_DATA_CLUBE_DO_REMO"),
           "rep": 70,
           "logo": "sports/america/brazil/brazilian-serie-a/clube-do-remo.png"
         },
         {
           "id": "vasco-da-gama",
-          "name": "Vasco Da Gama",
+          "name": L("FUTBOL_DATA_VASCO_DA_GAMA"),
           "rep": 69,
           "logo": "sports/america/brazil/brazilian-serie-a/vasco-da-gama.png"
         }
@@ -2060,42 +2060,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "cruzeiro-b",
-          "name": "Cruzeiro B",
+          "name": L("FUTBOL_DATA_CRUZEIRO_B"),
           "rep": 62,
           "logo": "sports/america/brazil/brazilian-serie-a/cruzeiro.png",
           "parent": "cruzeiro"
         },
         {
           "id": "gremio-b",
-          "name": "Gremio Reserves",
+          "name": L("FUTBOL_DATA_GREMIO_RESERVES"),
           "rep": 64,
           "logo": "sports/america/brazil/brazilian-serie-a/gremio.png",
           "parent": "gremio"
         },
         {
           "id": "vitoria-b",
-          "name": "Vitoria II",
+          "name": L("FUTBOL_DATA_VITORIA_II"),
           "rep": 67,
           "logo": "sports/america/brazil/brazilian-serie-a/vitoria.png",
           "parent": "vitoria"
         },
         {
           "id": "botafogo-b",
-          "name": "Botafogo Academy",
+          "name": L("FUTBOL_DATA_BOTAFOGO_ACADEMY"),
           "rep": 70,
           "logo": "sports/america/brazil/brazilian-serie-a/botafogo.png",
           "parent": "botafogo"
         },
         {
           "id": "clube-do-remo-b",
-          "name": "Clube Do Remo U21",
+          "name": L("FUTBOL_DATA_CLUBE_DO_REMO_U21"),
           "rep": 70,
           "logo": "sports/america/brazil/brazilian-serie-a/clube-do-remo.png",
           "parent": "clube-do-remo"
         },
         {
           "id": "vasco-da-gama-b",
-          "name": "Vasco Da Gama Castilla",
+          "name": L("FUTBOL_DATA_VASCO_DA_GAMA_CASTILLA"),
           "rep": 63,
           "logo": "sports/america/brazil/brazilian-serie-a/vasco-da-gama.png",
           "parent": "vasco-da-gama"
@@ -2104,123 +2104,123 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "mexico",
-      "name": "Liga MX",
-      "country": "Mexico",
+      "name": L("FUTBOL_DATA_LIGA_MX"),
+      "country": FL_I18N.L("FUTBOL_DATA_MEXICO"),
       "flag": "mx",
       "rep": 76,
-      "cup": "Copa MX",
+      "cup": L("FUTBOL_DATA_COPA_MX"),
       "cupLogo": "sports/america/mexico/torneos/copa-mx.png",
       "logo": "sports/america/mexico/torneos/liga-mx.png",
-      "continental": "CONCACAF Champions Cup",
-      "conf": "CONCACAF",
-      "tier2Name": "Liga de Expansión MX",
+      "continental": L("FUTBOL_DATA_CONCACAF_CHAMPIONS_CUP"),
+      "conf": FL_I18N.L("FUTBOL_DATA_CONCACAF"),
+      "tier2Name": L("FUTBOL_DATA_LIGA_DE_EXPANSIO_N_MX"),
       "tier2Logo": "sports/america/mexico/torneos/liga-de-expansion-mx.png",
       "clubs": [
         {
           "id": "club-america",
-          "name": "Club América",
+          "name": L("FUTBOL_DATA_CLUB_AME_RICA"),
           "rep": 82,
           "logo": "sports/america/mexico/liga-mx/club-america.png"
         },
         {
           "id": "monterrey",
-          "name": "Monterrey",
+          "name": FL_I18N.L("FUTBOL_DATA_MONTERREY"),
           "rep": 82,
           "logo": "sports/america/mexico/liga-mx/monterrey.png"
         },
         {
           "id": "atletico-de-san-luis",
-          "name": "Atletico De San Luis",
+          "name": L("FUTBOL_DATA_ATLETICO_DE_SAN_LUIS"),
           "rep": 74,
           "logo": "sports/america/mexico/liga-mx/atletico-de-san-luis.png"
         },
         {
           "id": "pachuca",
-          "name": "Pachuca",
+          "name": FL_I18N.L("FUTBOL_DATA_PACHUCA"),
           "rep": 74,
           "logo": "sports/america/mexico/liga-mx/pachuca.png"
         },
         {
           "id": "santos-laguna",
-          "name": "Santos Laguna",
+          "name": L("FUTBOL_DATA_SANTOS_LAGUNA"),
           "rep": 74,
           "logo": "sports/america/mexico/liga-mx/santos-laguna.png"
         },
         {
           "id": "club-leon",
-          "name": "Club Leon",
+          "name": L("FUTBOL_DATA_CLUB_LEON"),
           "rep": 72,
           "logo": "sports/america/mexico/liga-mx/club-leon.png"
         },
         {
           "id": "puebla",
-          "name": "Puebla",
+          "name": FL_I18N.L("FUTBOL_DATA_PUEBLA"),
           "rep": 72,
           "logo": "sports/america/mexico/liga-mx/puebla.png"
         },
         {
           "id": "fc-juarez",
-          "name": "FC Juarez",
+          "name": L("FUTBOL_DATA_FC_JUAREZ"),
           "rep": 71,
           "logo": "sports/america/mexico/liga-mx/fc-juarez.png"
         },
         {
           "id": "unam-pumas",
-          "name": "Unam Pumas",
+          "name": L("FUTBOL_DATA_UNAM_PUMAS"),
           "rep": 71,
           "logo": "sports/america/mexico/liga-mx/unam-pumas.png"
         },
         {
           "id": "queretaro-fc",
-          "name": "Queretaro FC",
+          "name": L("FUTBOL_DATA_QUERETARO_FC"),
           "rep": 68,
           "logo": "sports/america/mexico/liga-mx/queretaro-fc.png"
         },
         {
           "id": "atlas",
-          "name": "Atlas",
+          "name": FL_I18N.L("ACCOUNT_MARKET_ATLAS"),
           "rep": 67,
           "logo": "sports/america/mexico/liga-mx/atlas.png"
         },
         {
           "id": "atlante",
-          "name": "Atlante",
+          "name": FL_I18N.L("FUTBOL_DATA_ATLANTE"),
           "rep": 66,
           "logo": "sports/america/mexico/liga-mx/atlante.png"
         },
         {
           "id": "toluca",
-          "name": "Toluca",
+          "name": FL_I18N.L("FUTBOL_DATA_TOLUCA"),
           "rep": 66,
           "logo": "sports/america/mexico/liga-mx/toluca.png"
         },
         {
           "id": "club-tijuana",
-          "name": "Club Tijuana",
+          "name": L("FUTBOL_DATA_CLUB_TIJUANA"),
           "rep": 65,
           "logo": "sports/america/mexico/liga-mx/club-tijuana.png"
         },
         {
           "id": "tigres-uanl",
-          "name": "Tigres Uanl",
+          "name": L("FUTBOL_DATA_TIGRES_UANL"),
           "rep": 65,
           "logo": "sports/america/mexico/liga-mx/tigres-uanl.png"
         },
         {
           "id": "cruz-azul",
-          "name": "Cruz Azul",
+          "name": L("FUTBOL_DATA_CRUZ_AZUL"),
           "rep": 63,
           "logo": "sports/america/mexico/liga-mx/cruz-azul.png"
         },
         {
           "id": "cd-guadalajara",
-          "name": "CD Guadalajara",
+          "name": L("FUTBOL_DATA_CD_GUADALAJARA"),
           "rep": 61,
           "logo": "sports/america/mexico/liga-mx/cd-guadalajara.png"
         },
         {
           "id": "necaxa",
-          "name": "Necaxa",
+          "name": FL_I18N.L("FUTBOL_DATA_NECAXA"),
           "rep": 60,
           "logo": "sports/america/mexico/liga-mx/necaxa.png"
         }
@@ -2228,42 +2228,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "toluca-b",
-          "name": "Toluca B",
+          "name": L("FUTBOL_DATA_TOLUCA_B"),
           "rep": 60,
           "logo": "sports/america/mexico/liga-mx/toluca.png",
           "parent": "toluca"
         },
         {
           "id": "club-tijuana-b",
-          "name": "Club Tijuana Reserves",
+          "name": L("FUTBOL_DATA_CLUB_TIJUANA_RESERVES"),
           "rep": 59,
           "logo": "sports/america/mexico/liga-mx/club-tijuana.png",
           "parent": "club-tijuana"
         },
         {
           "id": "tigres-uanl-b",
-          "name": "Tigres Uanl II",
+          "name": L("FUTBOL_DATA_TIGRES_UANL_II"),
           "rep": 56,
           "logo": "sports/america/mexico/liga-mx/tigres-uanl.png",
           "parent": "tigres-uanl"
         },
         {
           "id": "cruz-azul-b",
-          "name": "Cruz Azul Academy",
+          "name": L("FUTBOL_DATA_CRUZ_AZUL_ACADEMY"),
           "rep": 54,
           "logo": "sports/america/mexico/liga-mx/cruz-azul.png",
           "parent": "cruz-azul"
         },
         {
           "id": "cd-guadalajara-b",
-          "name": "CD Guadalajara U21",
+          "name": L("FUTBOL_DATA_CD_GUADALAJARA_U21"),
           "rep": 58,
           "logo": "sports/america/mexico/liga-mx/cd-guadalajara.png",
           "parent": "cd-guadalajara"
         },
         {
           "id": "necaxa-b",
-          "name": "Necaxa Castilla",
+          "name": L("FUTBOL_DATA_NECAXA_CASTILLA"),
           "rep": 54,
           "logo": "sports/america/mexico/liga-mx/necaxa.png",
           "parent": "necaxa"
@@ -2272,195 +2272,195 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "mls",
-      "name": "Major League Soccer",
-      "country": "United States",
+      "name": L("FUTBOL_DATA_MAJOR_LEAGUE_SOCCER"),
+      "country": L("MY_JOB_UNITED_STATES"),
       "flag": "us",
       "rep": 73,
-      "cup": "U.S. Open Cup",
+      "cup": L("FUTBOL_DATA_U_S_OPEN_CUP"),
       "cupLogo": "sports/america/usa/torneos/us-open-cup.png",
       "logo": "sports/america/usa/torneos/mls.png",
-      "continental": "CONCACAF Champions Cup",
-      "conf": "CONCACAF",
-      "tier2Name": "USL Championship",
+      "continental": L("FUTBOL_DATA_CONCACAF_CHAMPIONS_CUP"),
+      "conf": FL_I18N.L("FUTBOL_DATA_CONCACAF"),
+      "tier2Name": L("FUTBOL_DATA_USL_CHAMPIONSHIP"),
       "tier2Logo": "sports/america/usa/torneos/usl-championship.png",
       "clubs": [
         {
           "id": "la-galaxy",
-          "name": "LA Galaxy",
+          "name": L("FUTBOL_DATA_LA_GALAXY"),
           "rep": 76,
           "logo": "sports/america/usa/mls/la-galaxy.png"
         },
         {
           "id": "atlanta-united",
-          "name": "Atlanta United",
+          "name": L("FUTBOL_DATA_ATLANTA_UNITED"),
           "rep": 70,
           "logo": "sports/america/usa/mls/atlanta-united.png"
         },
         {
           "id": "los-angeles-fc",
-          "name": "Los Angeles FC",
+          "name": L("FUTBOL_DATA_LOS_ANGELES_FC"),
           "rep": 70,
           "logo": "sports/america/usa/mls/los-angeles-fc.png"
         },
         {
           "id": "new-york-city-fc",
-          "name": "New York City FC",
+          "name": L("FUTBOL_DATA_NEW_YORK_CITY_FC"),
           "rep": 69,
           "logo": "sports/america/usa/mls/new-york-city-fc.png"
         },
         {
           "id": "vancouver-whitecaps-fc",
-          "name": "Vancouver Whitecaps FC",
+          "name": L("FUTBOL_DATA_VANCOUVER_WHITECAPS_FC"),
           "rep": 69,
           "logo": "sports/america/usa/mls/vancouver-whitecaps-fc.png"
         },
         {
           "id": "colorado-rapids",
-          "name": "Colorado Rapids",
+          "name": L("FUTBOL_DATA_COLORADO_RAPIDS"),
           "rep": 68,
           "logo": "sports/america/usa/mls/colorado-rapids.png"
         },
         {
           "id": "minnesota-united-fc",
-          "name": "Minnesota United FC",
+          "name": L("FUTBOL_DATA_MINNESOTA_UNITED_FC"),
           "rep": 68,
           "logo": "sports/america/usa/mls/minnesota-united-fc.png"
         },
         {
           "id": "san-jose-earthquakes",
-          "name": "San Jose Earthquakes",
+          "name": L("FUTBOL_DATA_SAN_JOSE_EARTHQUAKES"),
           "rep": 67,
           "logo": "sports/america/usa/mls/san-jose-earthquakes.png"
         },
         {
           "id": "cf-montreal",
-          "name": "CF Montreal",
+          "name": L("FUTBOL_DATA_CF_MONTREAL"),
           "rep": 66,
           "logo": "sports/america/usa/mls/cf-montreal.png"
         },
         {
           "id": "seattle-sounders-fc",
-          "name": "Seattle Sounders FC",
+          "name": L("FUTBOL_DATA_SEATTLE_SOUNDERS_FC"),
           "rep": 66,
           "logo": "sports/america/usa/mls/seattle-sounders-fc.png"
         },
         {
           "id": "new-york-red-bulls",
-          "name": "New York Red Bulls",
+          "name": L("FUTBOL_DATA_NEW_YORK_RED_BULLS"),
           "rep": 65,
           "logo": "sports/america/usa/mls/new-york-red-bulls.png"
         },
         {
           "id": "inter-miami-cf",
-          "name": "Inter Miami CF",
+          "name": L("FUTBOL_DATA_INTER_MIAMI_CF"),
           "rep": 64,
           "logo": "sports/america/usa/mls/inter-miami-cf.png"
         },
         {
           "id": "st-louis-city-sc",
-          "name": "St Louis City SC",
+          "name": L("FUTBOL_DATA_ST_LOUIS_CITY_SC"),
           "rep": 64,
           "logo": "sports/america/usa/mls/st-louis-city-sc.png"
         },
         {
           "id": "austins-fc",
-          "name": "Austins FC",
+          "name": L("FUTBOL_DATA_AUSTINS_FC"),
           "rep": 63,
           "logo": "sports/america/usa/mls/austins-fc.png"
         },
         {
           "id": "orlando-city",
-          "name": "Orlando City",
+          "name": L("FUTBOL_DATA_ORLANDO_CITY"),
           "rep": 63,
           "logo": "sports/america/usa/mls/orlando-city.png"
         },
         {
           "id": "dc-united",
-          "name": "Dc United",
+          "name": L("FUTBOL_DATA_DC_UNITED"),
           "rep": 62,
           "logo": "sports/america/usa/mls/dc-united.png"
         },
         {
           "id": "fc-dallas",
-          "name": "FC Dallas",
+          "name": L("FUTBOL_DATA_FC_DALLAS"),
           "rep": 61,
           "logo": "sports/america/usa/mls/fc-dallas.png"
         },
         {
           "id": "real-salt-lake",
-          "name": "Real Salt Lake",
+          "name": L("FUTBOL_DATA_REAL_SALT_LAKE"),
           "rep": 61,
           "logo": "sports/america/usa/mls/real-salt-lake.png"
         },
         {
           "id": "charlotte-fc",
-          "name": "Charlotte FC",
+          "name": L("FUTBOL_DATA_CHARLOTTE_FC"),
           "rep": 60,
           "logo": "sports/america/usa/mls/charlotte-fc.png"
         },
         {
           "id": "chicago-fire-fc",
-          "name": "Chicago Fire FC",
+          "name": L("FUTBOL_DATA_CHICAGO_FIRE_FC"),
           "rep": 59,
           "logo": "sports/america/usa/mls/chicago-fire-fc.png"
         },
         {
           "id": "columbus-crew",
-          "name": "Columbus Crew",
+          "name": L("FUTBOL_DATA_COLUMBUS_CREW"),
           "rep": 59,
           "logo": "sports/america/usa/mls/columbus-crew.png"
         },
         {
           "id": "philadelphia-union",
-          "name": "Philadelphia Union",
+          "name": L("FUTBOL_DATA_PHILADELPHIA_UNION"),
           "rep": 59,
           "logo": "sports/america/usa/mls/philadelphia-union.png"
         },
         {
           "id": "toronto-fc",
-          "name": "Toronto FC",
+          "name": L("FUTBOL_DATA_TORONTO_FC"),
           "rep": 59,
           "logo": "sports/america/usa/mls/toronto-fc.png"
         },
         {
           "id": "fc-cincinnati",
-          "name": "FC Cincinnati",
+          "name": L("FUTBOL_DATA_FC_CINCINNATI"),
           "rep": 58,
           "logo": "sports/america/usa/mls/fc-cincinnati.png"
         },
         {
           "id": "nashville-sc",
-          "name": "Nashville SC",
+          "name": L("FUTBOL_DATA_NASHVILLE_SC"),
           "rep": 58,
           "logo": "sports/america/usa/mls/nashville-sc.png"
         },
         {
           "id": "new-england-revolution",
-          "name": "New England Revolution",
+          "name": L("FUTBOL_DATA_NEW_ENGLAND_REVOLUTION"),
           "rep": 58,
           "logo": "sports/america/usa/mls/new-england-revolution.png"
         },
         {
           "id": "sporting-kansas-city",
-          "name": "Sporting Kansas City",
+          "name": L("FUTBOL_DATA_SPORTING_KANSAS_CITY"),
           "rep": 58,
           "logo": "sports/america/usa/mls/sporting-kansas-city.png"
         },
         {
           "id": "houston-dynamo",
-          "name": "Houston Dynamo",
+          "name": L("FUTBOL_DATA_HOUSTON_DYNAMO"),
           "rep": 57,
           "logo": "sports/america/usa/mls/houston-dynamo.png"
         },
         {
           "id": "portland-timbers",
-          "name": "Portland Timbers",
+          "name": L("FUTBOL_DATA_PORTLAND_TIMBERS"),
           "rep": 57,
           "logo": "sports/america/usa/mls/portland-timbers.png"
         },
         {
           "id": "san-diego-fc",
-          "name": "San Diego FC",
+          "name": L("FUTBOL_DATA_SAN_DIEGO_FC"),
           "rep": 57,
           "logo": "sports/america/usa/mls/san-diego-fc.png"
         }
@@ -2468,42 +2468,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "nashville-sc-b",
-          "name": "Nashville SC B",
+          "name": L("FUTBOL_DATA_NASHVILLE_SC_B"),
           "rep": 52,
           "logo": "sports/america/usa/mls/nashville-sc.png",
           "parent": "nashville-sc"
         },
         {
           "id": "new-england-revolution-b",
-          "name": "New England Revolution Reserves",
+          "name": L("FUTBOL_DATA_NEW_ENGLAND_REVOLUTION_RESERVES"),
           "rep": 52,
           "logo": "sports/america/usa/mls/new-england-revolution.png",
           "parent": "new-england-revolution"
         },
         {
           "id": "sporting-kansas-city-b",
-          "name": "Sporting Kansas City II",
+          "name": L("FUTBOL_DATA_SPORTING_KANSAS_CITY_II"),
           "rep": 58,
           "logo": "sports/america/usa/mls/sporting-kansas-city.png",
           "parent": "sporting-kansas-city"
         },
         {
           "id": "houston-dynamo-b",
-          "name": "Houston Dynamo Academy",
+          "name": L("FUTBOL_DATA_HOUSTON_DYNAMO_ACADEMY"),
           "rep": 51,
           "logo": "sports/america/usa/mls/houston-dynamo.png",
           "parent": "houston-dynamo"
         },
         {
           "id": "portland-timbers-b",
-          "name": "Portland Timbers U21",
+          "name": L("FUTBOL_DATA_PORTLAND_TIMBERS_U21"),
           "rep": 51,
           "logo": "sports/america/usa/mls/portland-timbers.png",
           "parent": "portland-timbers"
         },
         {
           "id": "san-diego-fc-b",
-          "name": "San Diego FC Castilla",
+          "name": L("FUTBOL_DATA_SAN_DIEGO_FC_CASTILLA"),
           "rep": 54,
           "logo": "sports/america/usa/mls/san-diego-fc.png",
           "parent": "san-diego-fc"
@@ -2512,135 +2512,135 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "colombia",
-      "name": "Categoría Primera A",
-      "country": "Colombia",
+      "name": L("FUTBOL_DATA_CATEGORI_A_PRIMERA_A"),
+      "country": FL_I18N.L("MY_JOB_COLOMBIA"),
       "flag": "co",
       "rep": 74,
-      "cup": "Copa Colombia",
+      "cup": L("FUTBOL_DATA_COPA_COLOMBIA"),
       "cupLogo": "",
       "logo": "",
-      "continental": "Copa Libertadores",
-      "conf": "CONMEBOL",
-      "tier2Name": "Primera B",
+      "continental": L("FUTBOL_DATA_COPA_LIBERTADORES"),
+      "conf": FL_I18N.L("FUTBOL_DATA_CONMEBOL"),
+      "tier2Name": L("FUTBOL_DATA_PRIMERA_B"),
       "tier2Logo": "",
       "clubs": [
         {
           "id": "atletico-nacional",
-          "name": "Atlético Nacional",
+          "name": L("FUTBOL_DATA_ATLE_TICO_NACIONAL"),
           "rep": 78,
           "logo": "sports/america/colombia/categoria-primera-a/atletico-nacional.png"
         },
         {
           "id": "millonarios",
-          "name": "Millonarios",
+          "name": FL_I18N.L("FUTBOL_DATA_MILLONARIOS"),
           "rep": 76,
           "logo": "sports/america/colombia/categoria-primera-a/millonarios.png"
         },
         {
           "id": "bucaramanga",
-          "name": "Bucaramanga",
+          "name": FL_I18N.L("FUTBOL_DATA_BUCARAMANGA"),
           "rep": 72,
           "logo": "sports/america/colombia/categoria-primera-a/bucaramanga.png"
         },
         {
           "id": "cucuta-deportivo",
-          "name": "Cucuta Deportivo",
+          "name": L("FUTBOL_DATA_CUCUTA_DEPORTIVO"),
           "rep": 72,
           "logo": "sports/america/colombia/categoria-primera-a/cucuta-deportivo.png"
         },
         {
           "id": "fortaleza",
-          "name": "Fortaleza",
+          "name": FL_I18N.L("FUTBOL_DATA_FORTALEZA"),
           "rep": 72,
           "logo": "sports/america/colombia/categoria-primera-a/fortaleza.png"
         },
         {
           "id": "llaneros",
-          "name": "Llaneros",
+          "name": FL_I18N.L("FUTBOL_DATA_LLANEROS"),
           "rep": 70,
           "logo": "sports/america/colombia/categoria-primera-a/llaneros.png"
         },
         {
           "id": "atletico-junior",
-          "name": "Atletico Junior",
+          "name": L("FUTBOL_DATA_ATLETICO_JUNIOR"),
           "rep": 68,
           "logo": "sports/america/colombia/categoria-primera-a/atletico-junior.png"
         },
         {
           "id": "aguilas-doradas",
-          "name": "Aguilas Doradas",
+          "name": L("FUTBOL_DATA_AGUILAS_DORADAS"),
           "rep": 67,
           "logo": "sports/america/colombia/categoria-primera-a/aguilas-doradas.png"
         },
         {
           "id": "once-caldas",
-          "name": "Once Caldas",
+          "name": L("FUTBOL_DATA_ONCE_CALDAS"),
           "rep": 67,
           "logo": "sports/america/colombia/categoria-primera-a/once-caldas.png"
         },
         {
           "id": "jaguares-de-cordoba",
-          "name": "Jaguares De Cordoba",
+          "name": L("FUTBOL_DATA_JAGUARES_DE_CORDOBA"),
           "rep": 66,
           "logo": "sports/america/colombia/categoria-primera-a/jaguares-de-cordoba.png"
         },
         {
           "id": "alianza-valledupar",
-          "name": "Alianza Valledupar",
+          "name": L("FUTBOL_DATA_ALIANZA_VALLEDUPAR"),
           "rep": 65,
           "logo": "sports/america/colombia/categoria-primera-a/alianza-valledupar.png"
         },
         {
           "id": "independiente-medellin",
-          "name": "Independiente Medellin",
+          "name": L("FUTBOL_DATA_INDEPENDIENTE_MEDELLIN"),
           "rep": 63,
           "logo": "sports/america/colombia/categoria-primera-a/independiente-medellin.png"
         },
         {
           "id": "independiente-santa-fe",
-          "name": "Independiente Santa Fe",
+          "name": L("FUTBOL_DATA_INDEPENDIENTE_SANTA_FE"),
           "rep": 63,
           "logo": "sports/america/colombia/categoria-primera-a/independiente-santa-fe.png"
         },
         {
           "id": "deportivo-pasto",
-          "name": "Deportivo Pasto",
+          "name": L("FUTBOL_DATA_DEPORTIVO_PASTO"),
           "rep": 62,
           "logo": "sports/america/colombia/categoria-primera-a/deportivo-pasto.png"
         },
         {
           "id": "deportivo-pereira",
-          "name": "Deportivo Pereira",
+          "name": L("FUTBOL_DATA_DEPORTIVO_PEREIRA"),
           "rep": 61,
           "logo": "sports/america/colombia/categoria-primera-a/deportivo-pereira.png"
         },
         {
           "id": "deportes-tolima",
-          "name": "Deportes Tolima",
+          "name": L("FUTBOL_DATA_DEPORTES_TOLIMA"),
           "rep": 60,
           "logo": "sports/america/colombia/categoria-primera-a/deportes-tolima.png"
         },
         {
           "id": "internacional-de-bogota",
-          "name": "Internacional De Bogota",
+          "name": L("FUTBOL_DATA_INTERNACIONAL_DE_BOGOTA"),
           "rep": 60,
           "logo": "sports/america/colombia/categoria-primera-a/internacional-de-bogota.png"
         },
         {
           "id": "deportivo-cali",
-          "name": "Deportivo Cali",
+          "name": L("FUTBOL_DATA_DEPORTIVO_CALI"),
           "rep": 59,
           "logo": "sports/america/colombia/categoria-primera-a/deportivo-cali.png"
         },
         {
           "id": "america-de-cali",
-          "name": "America De Cali",
+          "name": L("FUTBOL_DATA_AMERICA_DE_CALI"),
           "rep": 58,
           "logo": "sports/america/colombia/categoria-primera-a/america-de-cali.png"
         },
         {
           "id": "boyaca-chico",
-          "name": "Boyaca Chico",
+          "name": L("FUTBOL_DATA_BOYACA_CHICO"),
           "rep": 58,
           "logo": "sports/america/colombia/categoria-primera-a/boyaca-chico.png"
         }
@@ -2648,42 +2648,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "deportivo-pereira-b",
-          "name": "Deportivo Pereira B",
+          "name": L("FUTBOL_DATA_DEPORTIVO_PEREIRA_B"),
           "rep": 58,
           "logo": "sports/america/colombia/categoria-primera-a/deportivo-pereira.png",
           "parent": "deportivo-pereira"
         },
         {
           "id": "deportes-tolima-b",
-          "name": "Deportes Tolima Reserves",
+          "name": L("FUTBOL_DATA_DEPORTES_TOLIMA_RESERVES"),
           "rep": 54,
           "logo": "sports/america/colombia/categoria-primera-a/deportes-tolima.png",
           "parent": "deportes-tolima"
         },
         {
           "id": "internacional-de-bogota-b",
-          "name": "Internacional De Bogota II",
+          "name": L("FUTBOL_DATA_INTERNACIONAL_DE_BOGOTA_II"),
           "rep": 60,
           "logo": "sports/america/colombia/categoria-primera-a/internacional-de-bogota.png",
           "parent": "internacional-de-bogota"
         },
         {
           "id": "deportivo-cali-b",
-          "name": "Deportivo Cali Academy",
+          "name": L("FUTBOL_DATA_DEPORTIVO_CALI_ACADEMY"),
           "rep": 56,
           "logo": "sports/america/colombia/categoria-primera-a/deportivo-cali.png",
           "parent": "deportivo-cali"
         },
         {
           "id": "america-de-cali-b",
-          "name": "America De Cali U21",
+          "name": L("FUTBOL_DATA_AMERICA_DE_CALI_U21"),
           "rep": 58,
           "logo": "sports/america/colombia/categoria-primera-a/america-de-cali.png",
           "parent": "america-de-cali"
         },
         {
           "id": "boyaca-chico-b",
-          "name": "Boyaca Chico Castilla",
+          "name": L("FUTBOL_DATA_BOYACA_CHICO_CASTILLA"),
           "rep": 58,
           "logo": "sports/america/colombia/categoria-primera-a/boyaca-chico.png",
           "parent": "boyaca-chico"
@@ -2692,16 +2692,16 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "chile",
-      "name": "Primera División",
-      "country": "Chile",
+      "name": L("FUTBOL_DATA_PRIMERA_DIVISIO_N"),
+      "country": FL_I18N.L("FUTBOL_DATA_CHILE"),
       "flag": "cl",
       "rep": 72,
-      "cup": "Copa Chile",
+      "cup": L("FUTBOL_DATA_COPA_CHILE"),
       "cupLogo": "",
       "logo": "",
-      "continental": "Copa Libertadores",
-      "conf": "CONMEBOL",
-      "tier2Name": "Primera B",
+      "continental": L("FUTBOL_DATA_COPA_LIBERTADORES"),
+      "conf": FL_I18N.L("FUTBOL_DATA_CONMEBOL"),
+      "tier2Name": L("FUTBOL_DATA_PRIMERA_B"),
       "tier2Logo": "",
       "clubs": [
         {
@@ -2712,91 +2712,91 @@ window.FL_FUTBOL_DATA = {
         },
         {
           "id": "universidad-de-chile",
-          "name": "Universidad de Chile",
+          "name": L("FUTBOL_DATA_UNIVERSIDAD_DE_CHILE"),
           "rep": 76,
           "logo": "sports/america/chile/liga-de-primera/universidad-de-chile.png"
         },
         {
           "id": "universidad-de-concepcion",
-          "name": "Universidad De Concepcion",
+          "name": L("FUTBOL_DATA_UNIVERSIDAD_DE_CONCEPCION"),
           "rep": 69,
           "logo": "sports/america/chile/liga-de-primera/universidad-de-concepcion.png"
         },
         {
           "id": "la-serena",
-          "name": "La Serena",
+          "name": L("FUTBOL_DATA_LA_SERENA"),
           "rep": 68,
           "logo": "sports/america/chile/liga-de-primera/la-serena.png"
         },
         {
           "id": "nublense",
-          "name": "Nublense",
+          "name": FL_I18N.L("FUTBOL_DATA_NUBLENSE"),
           "rep": 68,
           "logo": "sports/america/chile/liga-de-primera/nublense.png"
         },
         {
           "id": "universidad-catolica",
-          "name": "Universidad Catolica",
+          "name": L("FUTBOL_DATA_UNIVERSIDAD_CATOLICA"),
           "rep": 68,
           "logo": "sports/america/chile/liga-de-primera/universidad-catolica.png"
         },
         {
           "id": "huachipato",
-          "name": "Huachipato",
+          "name": FL_I18N.L("FUTBOL_DATA_HUACHIPATO"),
           "rep": 67,
           "logo": "sports/america/chile/liga-de-primera/huachipato.png"
         },
         {
           "id": "deportes-limache",
-          "name": "Deportes Limache",
+          "name": L("FUTBOL_DATA_DEPORTES_LIMACHE"),
           "rep": 66,
           "logo": "sports/america/chile/liga-de-primera/deportes-limache.png"
         },
         {
           "id": "deportes-concepcion",
-          "name": "Deportes Concepcion",
+          "name": L("FUTBOL_DATA_DEPORTES_CONCEPCION"),
           "rep": 64,
           "logo": "sports/america/chile/liga-de-primera/deportes-concepcion.png"
         },
         {
           "id": "cobresal",
-          "name": "Cobresal",
+          "name": FL_I18N.L("FUTBOL_DATA_COBRESAL"),
           "rep": 63,
           "logo": "sports/america/chile/liga-de-primera/cobresal.png"
         },
         {
           "id": "everton",
-          "name": "Everton",
+          "name": FL_I18N.L("FUTBOL_DATA_EVERTON"),
           "rep": 63,
           "logo": "sports/america/chile/liga-de-primera/everton.png"
         },
         {
           "id": "audax-italiano",
-          "name": "Audax Italiano",
+          "name": L("FUTBOL_DATA_AUDAX_ITALIANO"),
           "rep": 62,
           "logo": "sports/america/chile/liga-de-primera/audax-italiano.png"
         },
         {
           "id": "ohiggins",
-          "name": "Ohiggins",
+          "name": FL_I18N.L("FUTBOL_DATA_OHIGGINS"),
           "rep": 62,
           "logo": "sports/america/chile/liga-de-primera/ohiggins.png"
         },
         {
           "id": "palestino",
-          "name": "Palestino",
+          "name": FL_I18N.L("FUTBOL_DATA_PALESTINO"),
           "rep": 60,
           "logo": "sports/america/chile/liga-de-primera/palestino.png"
         },
         {
           "id": "coquimbo-unido",
-          "name": "Coquimbo Unido",
+          "name": L("FUTBOL_DATA_COQUIMBO_UNIDO"),
           "rep": 57,
           "logo": "sports/america/chile/liga-de-primera/coquimbo-unido.png"
         },
         {
           "id": "union-la-calera",
-          "name": "Union La Calera",
+          "name": L("FUTBOL_DATA_UNION_LA_CALERA"),
           "rep": 56,
           "logo": "sports/america/chile/liga-de-primera/union-la-calera.png"
         }
@@ -2804,42 +2804,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "everton-b",
-          "name": "Everton B",
+          "name": L("FUTBOL_DATA_EVERTON_B"),
           "rep": 51,
           "logo": "sports/america/chile/liga-de-primera/everton.png",
           "parent": "everton"
         },
         {
           "id": "audax-italiano-b",
-          "name": "Audax Italiano Reserves",
+          "name": L("FUTBOL_DATA_AUDAX_ITALIANO_RESERVES"),
           "rep": 50,
           "logo": "sports/america/chile/liga-de-primera/audax-italiano.png",
           "parent": "audax-italiano"
         },
         {
           "id": "ohiggins-b",
-          "name": "Ohiggins II",
+          "name": L("FUTBOL_DATA_OHIGGINS_II"),
           "rep": 50,
           "logo": "sports/america/chile/liga-de-primera/ohiggins.png",
           "parent": "ohiggins"
         },
         {
           "id": "palestino-b",
-          "name": "Palestino Academy",
+          "name": L("FUTBOL_DATA_PALESTINO_ACADEMY"),
           "rep": 51,
           "logo": "sports/america/chile/liga-de-primera/palestino.png",
           "parent": "palestino"
         },
         {
           "id": "coquimbo-unido-b",
-          "name": "Coquimbo Unido U21",
+          "name": L("FUTBOL_DATA_COQUIMBO_UNIDO_U21"),
           "rep": 51,
           "logo": "sports/america/chile/liga-de-primera/coquimbo-unido.png",
           "parent": "coquimbo-unido"
         },
         {
           "id": "union-la-calera-b",
-          "name": "Union La Calera Castilla",
+          "name": L("FUTBOL_DATA_UNION_LA_CALERA_CASTILLA"),
           "rep": 56,
           "logo": "sports/america/chile/liga-de-primera/union-la-calera.png",
           "parent": "union-la-calera"
@@ -2848,21 +2848,21 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "uruguay",
-      "name": "Liga AUF Uruguaya",
-      "country": "Uruguay",
+      "name": L("FUTBOL_DATA_LIGA_AUF_URUGUAYA"),
+      "country": FL_I18N.L("FUTBOL_DATA_URUGUAY"),
       "flag": "uy",
       "rep": 73,
-      "cup": "Copa Uruguay",
+      "cup": L("FUTBOL_DATA_COPA_URUGUAY"),
       "cupLogo": "",
       "logo": "",
-      "continental": "Copa Libertadores",
-      "conf": "CONMEBOL",
-      "tier2Name": "Segunda División",
+      "continental": L("FUTBOL_DATA_COPA_LIBERTADORES"),
+      "conf": FL_I18N.L("FUTBOL_DATA_CONMEBOL"),
+      "tier2Name": L("FUTBOL_DATA_SEGUNDA_DIVISIO_N"),
       "tier2Logo": "",
       "clubs": [
         {
           "id": "nacional",
-          "name": "Nacional",
+          "name": FL_I18N.L("FUTBOL_DATA_NACIONAL"),
           "rep": 79,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/nacional.png"
         },
@@ -2874,85 +2874,85 @@ window.FL_FUTBOL_DATA = {
         },
         {
           "id": "cerro-largo",
-          "name": "Cerro Largo",
+          "name": L("FUTBOL_DATA_CERRO_LARGO"),
           "rep": 70,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/cerro-largo.png"
         },
         {
           "id": "juventud",
-          "name": "Juventud",
+          "name": FL_I18N.L("FUTBOL_DATA_JUVENTUD"),
           "rep": 70,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/juventud.png"
         },
         {
           "id": "defensor-sporting",
-          "name": "Defensor Sporting",
+          "name": L("FUTBOL_DATA_DEFENSOR_SPORTING"),
           "rep": 69,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/defensor-sporting.png"
         },
         {
           "id": "racing-montevideo",
-          "name": "Racing Montevideo",
+          "name": L("FUTBOL_DATA_RACING_MONTEVIDEO"),
           "rep": 68,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/racing-montevideo.png"
         },
         {
           "id": "albion",
-          "name": "Albion",
+          "name": FL_I18N.L("FUTBOL_DATA_ALBION"),
           "rep": 67,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/albion.png"
         },
         {
           "id": "montevideo-city-torque",
-          "name": "Montevideo City Torque",
+          "name": L("FUTBOL_DATA_MONTEVIDEO_CITY_TORQUE"),
           "rep": 67,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/montevideo-city-torque.png"
         },
         {
           "id": "cerro",
-          "name": "Cerro",
+          "name": FL_I18N.L("FUTBOL_DATA_CERRO"),
           "rep": 66,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/cerro.png"
         },
         {
           "id": "danubio",
-          "name": "Danubio",
+          "name": FL_I18N.L("FUTBOL_DATA_DANUBIO"),
           "rep": 64,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/danubio.png"
         },
         {
           "id": "deportivo-maldonado",
-          "name": "Deportivo Maldonado",
+          "name": L("FUTBOL_DATA_DEPORTIVO_MALDONADO"),
           "rep": 64,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/deportivo-maldonado.png"
         },
         {
           "id": "boston-river",
-          "name": "Boston River",
+          "name": L("FUTBOL_DATA_BOSTON_RIVER"),
           "rep": 63,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/boston-river.png"
         },
         {
           "id": "central-espanol",
-          "name": "Central Espanol",
+          "name": L("FUTBOL_DATA_CENTRAL_ESPANOL"),
           "rep": 63,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/central-espanol.png"
         },
         {
           "id": "montevideo-wanderers",
-          "name": "Montevideo Wanderers",
+          "name": L("FUTBOL_DATA_MONTEVIDEO_WANDERERS"),
           "rep": 61,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/montevideo-wanderers.png"
         },
         {
           "id": "liverpool",
-          "name": "Liverpool",
+          "name": FL_I18N.L("MARKET_HORSES_LIVERPOOL"),
           "rep": 59,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/liverpool.png"
         },
         {
           "id": "progreso",
-          "name": "Progreso",
+          "name": FL_I18N.L("FUTBOL_DATA_PROGRESO"),
           "rep": 57,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/progreso.png"
         }
@@ -2960,42 +2960,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "deportivo-maldonado-b",
-          "name": "Deportivo Maldonado B",
+          "name": L("FUTBOL_DATA_DEPORTIVO_MALDONADO_B"),
           "rep": 55,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/deportivo-maldonado.png",
           "parent": "deportivo-maldonado"
         },
         {
           "id": "boston-river-b",
-          "name": "Boston River Reserves",
+          "name": L("FUTBOL_DATA_BOSTON_RIVER_RESERVES"),
           "rep": 51,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/boston-river.png",
           "parent": "boston-river"
         },
         {
           "id": "central-espanol-b",
-          "name": "Central Espanol II",
+          "name": L("FUTBOL_DATA_CENTRAL_ESPANOL_II"),
           "rep": 51,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/central-espanol.png",
           "parent": "central-espanol"
         },
         {
           "id": "montevideo-wanderers-b",
-          "name": "Montevideo Wanderers Academy",
+          "name": L("FUTBOL_DATA_MONTEVIDEO_WANDERERS_ACADEMY"),
           "rep": 55,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/montevideo-wanderers.png",
           "parent": "montevideo-wanderers"
         },
         {
           "id": "liverpool-b",
-          "name": "Liverpool U21",
+          "name": L("FUTBOL_DATA_LIVERPOOL_U21"),
           "rep": 53,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/liverpool.png",
           "parent": "liverpool"
         },
         {
           "id": "progreso-b",
-          "name": "Progreso Castilla",
+          "name": L("FUTBOL_DATA_PROGRESO_CASTILLA"),
           "rep": 54,
           "logo": "sports/america/uruguay/liga-auf-uruguaya/progreso.png",
           "parent": "progreso"
@@ -3004,111 +3004,111 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "ecuador",
-      "name": "LigaPro Serie A",
-      "country": "Ecuador",
+      "name": L("FUTBOL_DATA_LIGAPRO_SERIE_A"),
+      "country": FL_I18N.L("FUTBOL_DATA_ECUADOR"),
       "flag": "ec",
       "rep": 71,
-      "cup": "Copa Ecuador",
+      "cup": L("FUTBOL_DATA_COPA_ECUADOR"),
       "cupLogo": "",
       "logo": "",
-      "continental": "Copa Libertadores",
-      "conf": "CONMEBOL",
-      "tier2Name": "Serie B",
+      "continental": L("FUTBOL_DATA_COPA_LIBERTADORES"),
+      "conf": FL_I18N.L("FUTBOL_DATA_CONMEBOL"),
+      "tier2Name": L("FUTBOL_DATA_SERIE_B"),
       "tier2Logo": "",
       "clubs": [
         {
           "id": "delfin",
-          "name": "Delfin",
+          "name": FL_I18N.L("FUTBOL_DATA_DELFIN"),
           "rep": 69,
           "logo": "sports/america/ecuador/liga-pro-serie-a/delfin.png"
         },
         {
           "id": "deportivo-cuenca",
-          "name": "Deportivo Cuenca",
+          "name": L("FUTBOL_DATA_DEPORTIVO_CUENCA"),
           "rep": 68,
           "logo": "sports/america/ecuador/liga-pro-serie-a/deportivo-cuenca.png"
         },
         {
           "id": "macara",
-          "name": "Macara",
+          "name": FL_I18N.L("FUTBOL_DATA_MACARA"),
           "rep": 68,
           "logo": "sports/america/ecuador/liga-pro-serie-a/macara.png"
         },
         {
           "id": "guayaquil-city",
-          "name": "Guayaquil City",
+          "name": L("FUTBOL_DATA_GUAYAQUIL_CITY"),
           "rep": 67,
           "logo": "sports/america/ecuador/liga-pro-serie-a/guayaquil-city.png"
         },
         {
           "id": "liga-de-quito",
-          "name": "Liga De Quito",
+          "name": L("FUTBOL_DATA_LIGA_DE_QUITO"),
           "rep": 67,
           "logo": "sports/america/ecuador/liga-pro-serie-a/liga-de-quito.png"
         },
         {
           "id": "manta-fc",
-          "name": "Manta FC",
+          "name": L("FUTBOL_DATA_MANTA_FC"),
           "rep": 67,
           "logo": "sports/america/ecuador/liga-pro-serie-a/manta-fc.png"
         },
         {
           "id": "tecnico-universitario",
-          "name": "Tecnico Universitario",
+          "name": L("FUTBOL_DATA_TECNICO_UNIVERSITARIO"),
           "rep": 67,
           "logo": "sports/america/ecuador/liga-pro-serie-a/tecnico-universitario.png"
         },
         {
           "id": "universidad-catolica-quito",
-          "name": "Universidad Catolica Quito",
+          "name": L("FUTBOL_DATA_UNIVERSIDAD_CATOLICA_QUITO"),
           "rep": 63,
           "logo": "sports/america/ecuador/liga-pro-serie-a/universidad-catolica-quito.png"
         },
         {
           "id": "independiente-del-valle",
-          "name": "Independiente Del Valle",
+          "name": L("FUTBOL_DATA_INDEPENDIENTE_DEL_VALLE"),
           "rep": 61,
           "logo": "sports/america/ecuador/liga-pro-serie-a/independiente-del-valle.png"
         },
         {
           "id": "mushuc-runa",
-          "name": "Mushuc Runa",
+          "name": L("FUTBOL_DATA_MUSHUC_RUNA"),
           "rep": 61,
           "logo": "sports/america/ecuador/liga-pro-serie-a/mushuc-runa.png"
         },
         {
           "id": "orense",
-          "name": "Orense",
+          "name": FL_I18N.L("FUTBOL_DATA_ORENSE"),
           "rep": 61,
           "logo": "sports/america/ecuador/liga-pro-serie-a/orense.png"
         },
         {
           "id": "emelec",
-          "name": "Emelec",
+          "name": FL_I18N.L("FUTBOL_DATA_EMELEC"),
           "rep": 60,
           "logo": "sports/america/ecuador/liga-pro-serie-a/emelec.png"
         },
         {
           "id": "libertad",
-          "name": "Libertad",
+          "name": FL_I18N.L("FUTBOL_DATA_LIBERTAD"),
           "rep": 60,
           "logo": "sports/america/ecuador/liga-pro-serie-a/libertad.png"
         },
         {
           "id": "aucas",
-          "name": "Aucas",
+          "name": FL_I18N.L("FUTBOL_DATA_AUCAS"),
           "rep": 58,
           "logo": "sports/america/ecuador/liga-pro-serie-a/aucas.png"
         },
         {
           "id": "barcelona-sc",
-          "name": "Barcelona SC",
+          "name": L("FUTBOL_DATA_BARCELONA_SC"),
           "rep": 57,
           "logo": "sports/america/ecuador/liga-pro-serie-a/barcelona-sc.png"
         },
         {
           "id": "leones-del-norte",
-          "name": "Leones Del Norte",
+          "name": L("FUTBOL_DATA_LEONES_DEL_NORTE"),
           "rep": 57,
           "logo": "sports/america/ecuador/liga-pro-serie-a/leones-del-norte.png"
         }
@@ -3116,42 +3116,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "orense-b",
-          "name": "Orense B",
+          "name": L("FUTBOL_DATA_ORENSE_B"),
           "rep": 52,
           "logo": "sports/america/ecuador/liga-pro-serie-a/orense.png",
           "parent": "orense"
         },
         {
           "id": "emelec-b",
-          "name": "Emelec Reserves",
+          "name": L("FUTBOL_DATA_EMELEC_RESERVES"),
           "rep": 54,
           "logo": "sports/america/ecuador/liga-pro-serie-a/emelec.png",
           "parent": "emelec"
         },
         {
           "id": "libertad-b",
-          "name": "Libertad II",
+          "name": L("FUTBOL_DATA_LIBERTAD_II"),
           "rep": 57,
           "logo": "sports/america/ecuador/liga-pro-serie-a/libertad.png",
           "parent": "libertad"
         },
         {
           "id": "aucas-b",
-          "name": "Aucas Academy",
+          "name": L("FUTBOL_DATA_AUCAS_ACADEMY"),
           "rep": 52,
           "logo": "sports/america/ecuador/liga-pro-serie-a/aucas.png",
           "parent": "aucas"
         },
         {
           "id": "barcelona-sc-b",
-          "name": "Barcelona SC U21",
+          "name": L("FUTBOL_DATA_BARCELONA_SC_U21"),
           "rep": 54,
           "logo": "sports/america/ecuador/liga-pro-serie-a/barcelona-sc.png",
           "parent": "barcelona-sc"
         },
         {
           "id": "leones-del-norte-b",
-          "name": "Leones Del Norte Castilla",
+          "name": L("FUTBOL_DATA_LEONES_DEL_NORTE_CASTILLA"),
           "rep": 57,
           "logo": "sports/america/ecuador/liga-pro-serie-a/leones-del-norte.png",
           "parent": "leones-del-norte"
@@ -3160,123 +3160,123 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "peru",
-      "name": "Primera División",
-      "country": "Peru",
+      "name": L("FUTBOL_DATA_PRIMERA_DIVISIO_N"),
+      "country": FL_I18N.L("RELATIONSHIPS_AND_PERU"),
       "flag": "pe",
       "rep": 68,
-      "cup": "Copa Perú",
+      "cup": L("FUTBOL_DATA_COPA_PERU"),
       "cupLogo": "",
       "logo": "",
-      "continental": "Copa Libertadores",
-      "conf": "CONMEBOL",
-      "tier2Name": "Segunda División",
+      "continental": L("FUTBOL_DATA_COPA_LIBERTADORES"),
+      "conf": FL_I18N.L("FUTBOL_DATA_CONMEBOL"),
+      "tier2Name": L("FUTBOL_DATA_SEGUNDA_DIVISIO_N"),
       "tier2Logo": "",
       "clubs": [
         {
           "id": "sport-boys",
-          "name": "Sport Boys",
+          "name": L("FUTBOL_DATA_SPORT_BOYS"),
           "rep": 66,
           "logo": "sports/america/peru/peruvian-primera-division/sport-boys.png"
         },
         {
           "id": "utc",
-          "name": "Utc",
+          "name": FL_I18N.L("FUTBOL_DATA_UTC"),
           "rep": 65,
           "logo": "sports/america/peru/peruvian-primera-division/utc.png"
         },
         {
           "id": "atletico-grau",
-          "name": "Atletico Grau",
+          "name": L("FUTBOL_DATA_ATLETICO_GRAU"),
           "rep": 64,
           "logo": "sports/america/peru/peruvian-primera-division/atletico-grau.png"
         },
         {
           "id": "adt",
-          "name": "Adt",
+          "name": FL_I18N.L("FUTBOL_DATA_ADT"),
           "rep": 63,
           "logo": "sports/america/peru/peruvian-primera-division/adt.png"
         },
         {
           "id": "juan-pablo-ii",
-          "name": "Juan Pablo Ii",
+          "name": L("FUTBOL_DATA_JUAN_PABLO_II"),
           "rep": 61,
           "logo": "sports/america/peru/peruvian-primera-division/juan-pablo-ii.png"
         },
         {
           "id": "sport-huancayo",
-          "name": "Sport Huancayo",
+          "name": L("FUTBOL_DATA_SPORT_HUANCAYO"),
           "rep": 61,
           "logo": "sports/america/peru/peruvian-primera-division/sport-huancayo.png"
         },
         {
           "id": "sporting-cristal",
-          "name": "Sporting Cristal",
+          "name": L("FUTBOL_DATA_SPORTING_CRISTAL"),
           "rep": 61,
           "logo": "sports/america/peru/peruvian-primera-division/sporting-cristal.png"
         },
         {
           "id": "universitario",
-          "name": "Universitario",
+          "name": FL_I18N.L("FUTBOL_DATA_UNIVERSITARIO"),
           "rep": 60,
           "logo": "sports/america/peru/peruvian-primera-division/universitario.png"
         },
         {
           "id": "alianza-lima",
-          "name": "Alianza Lima",
+          "name": L("FUTBOL_DATA_ALIANZA_LIMA"),
           "rep": 59,
           "logo": "sports/america/peru/peruvian-primera-division/alianza-lima.png"
         },
         {
           "id": "cienciano-del-cusco",
-          "name": "Cienciano Del Cusco",
+          "name": L("FUTBOL_DATA_CIENCIANO_DEL_CUSCO"),
           "rep": 59,
           "logo": "sports/america/peru/peruvian-primera-division/cienciano-del-cusco.png"
         },
         {
           "id": "fc-cajamarca",
-          "name": "FC Cajamarca",
+          "name": L("FUTBOL_DATA_FC_CAJAMARCA"),
           "rep": 59,
           "logo": "sports/america/peru/peruvian-primera-division/fc-cajamarca.png"
         },
         {
           "id": "deportivo-moquegua",
-          "name": "Deportivo Moquegua",
+          "name": L("FUTBOL_DATA_DEPORTIVO_MOQUEGUA"),
           "rep": 56,
           "logo": "sports/america/peru/peruvian-primera-division/deportivo-moquegua.png"
         },
         {
           "id": "deportivo-garcilaso",
-          "name": "Deportivo Garcilaso",
+          "name": L("FUTBOL_DATA_DEPORTIVO_GARCILASO"),
           "rep": 54,
           "logo": "sports/america/peru/peruvian-primera-division/deportivo-garcilaso.png"
         },
         {
           "id": "los-chankas",
-          "name": "Los Chankas",
+          "name": L("FUTBOL_DATA_LOS_CHANKAS"),
           "rep": 54,
           "logo": "sports/america/peru/peruvian-primera-division/los-chankas.png"
         },
         {
           "id": "comerciantes-unidos",
-          "name": "Comerciantes Unidos",
+          "name": L("FUTBOL_DATA_COMERCIANTES_UNIDOS"),
           "rep": 53,
           "logo": "sports/america/peru/peruvian-primera-division/comerciantes-unidos.png"
         },
         {
           "id": "alianza-atletico",
-          "name": "Alianza Atletico",
+          "name": L("FUTBOL_DATA_ALIANZA_ATLETICO"),
           "rep": 52,
           "logo": "sports/america/peru/peruvian-primera-division/alianza-atletico.png"
         },
         {
           "id": "cusco",
-          "name": "Cusco",
+          "name": FL_I18N.L("FUTBOL_DATA_CUSCO"),
           "rep": 52,
           "logo": "sports/america/peru/peruvian-primera-division/cusco.png"
         },
         {
           "id": "melgar",
-          "name": "Melgar",
+          "name": FL_I18N.L("FUTBOL_DATA_MELGAR"),
           "rep": 52,
           "logo": "sports/america/peru/peruvian-primera-division/melgar.png"
         }
@@ -3284,42 +3284,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "deportivo-garcilaso-b",
-          "name": "Deportivo Garcilaso B",
+          "name": L("FUTBOL_DATA_DEPORTIVO_GARCILASO_B"),
           "rep": 51,
           "logo": "sports/america/peru/peruvian-primera-division/deportivo-garcilaso.png",
           "parent": "deportivo-garcilaso"
         },
         {
           "id": "los-chankas-b",
-          "name": "Los Chankas Reserves",
+          "name": L("FUTBOL_DATA_LOS_CHANKAS_RESERVES"),
           "rep": 51,
           "logo": "sports/america/peru/peruvian-primera-division/los-chankas.png",
           "parent": "los-chankas"
         },
         {
           "id": "comerciantes-unidos-b",
-          "name": "Comerciantes Unidos II",
+          "name": L("FUTBOL_DATA_COMERCIANTES_UNIDOS_II"),
           "rep": 47,
           "logo": "sports/america/peru/peruvian-primera-division/comerciantes-unidos.png",
           "parent": "comerciantes-unidos"
         },
         {
           "id": "alianza-atletico-b",
-          "name": "Alianza Atletico Academy",
+          "name": L("FUTBOL_DATA_ALIANZA_ATLETICO_ACADEMY"),
           "rep": 52,
           "logo": "sports/america/peru/peruvian-primera-division/alianza-atletico.png",
           "parent": "alianza-atletico"
         },
         {
           "id": "cusco-b",
-          "name": "Cusco U21",
+          "name": L("FUTBOL_DATA_CUSCO_U21"),
           "rep": 46,
           "logo": "sports/america/peru/peruvian-primera-division/cusco.png",
           "parent": "cusco"
         },
         {
           "id": "melgar-b",
-          "name": "Melgar Castilla",
+          "name": L("FUTBOL_DATA_MELGAR_CASTILLA"),
           "rep": 46,
           "logo": "sports/america/peru/peruvian-primera-division/melgar.png",
           "parent": "melgar"
@@ -3328,87 +3328,87 @@ window.FL_FUTBOL_DATA = {
     },
     {
       "id": "paraguay",
-      "name": "Primera División",
-      "country": "Paraguay",
+      "name": L("FUTBOL_DATA_PRIMERA_DIVISIO_N"),
+      "country": FL_I18N.L("FUTBOL_DATA_PARAGUAY"),
       "flag": "py",
       "rep": 69,
-      "cup": "Copa Paraguay",
+      "cup": L("FUTBOL_DATA_COPA_PARAGUAY"),
       "cupLogo": "",
       "logo": "",
-      "continental": "Copa Libertadores",
-      "conf": "CONMEBOL",
-      "tier2Name": "División Intermedia",
+      "continental": L("FUTBOL_DATA_COPA_LIBERTADORES"),
+      "conf": FL_I18N.L("FUTBOL_DATA_CONMEBOL"),
+      "tier2Name": L("FUTBOL_DATA_DIVISIO_N_INTERMEDIA"),
       "tier2Logo": "",
       "clubs": [
         {
           "id": "olimpia",
-          "name": "Olimpia",
+          "name": FL_I18N.L("FUTBOL_DATA_OLIMPIA"),
           "rep": 76,
           "logo": "sports/america/paraguay/copa-de-primera/olimpia.png"
         },
         {
           "id": "cerro-porteno",
-          "name": "Cerro Porteño",
+          "name": L("FUTBOL_DATA_CERRO_PORTEN_O"),
           "rep": 74,
           "logo": "sports/america/paraguay/copa-de-primera/cerro-porteno.png"
         },
         {
           "id": "deportivo-recoleta",
-          "name": "Deportivo Recoleta",
+          "name": L("FUTBOL_DATA_DEPORTIVO_RECOLETA"),
           "rep": 67,
           "logo": "sports/america/paraguay/copa-de-primera/deportivo-recoleta.png"
         },
         {
           "id": "sportivo-ameliano",
-          "name": "Sportivo Ameliano",
+          "name": L("FUTBOL_DATA_SPORTIVO_AMELIANO"),
           "rep": 67,
           "logo": "sports/america/paraguay/copa-de-primera/sportivo-ameliano.png"
         },
         {
           "id": "guarani",
-          "name": "Guarani",
+          "name": FL_I18N.L("FUTBOL_DATA_GUARANI"),
           "rep": 63,
           "logo": "sports/america/paraguay/copa-de-primera/guarani.png"
         },
         {
           "id": "nacional",
-          "name": "Nacional",
+          "name": FL_I18N.L("FUTBOL_DATA_NACIONAL"),
           "rep": 63,
           "logo": "sports/america/paraguay/copa-de-primera/nacional.png"
         },
         {
           "id": "rubio-nu",
-          "name": "Rubio Nu",
+          "name": L("FUTBOL_DATA_RUBIO_NU"),
           "rep": 63,
           "logo": "sports/america/paraguay/copa-de-primera/rubio-nu.png"
         },
         {
           "id": "sportivo-san-lorenzo",
-          "name": "Sportivo San Lorenzo",
+          "name": L("FUTBOL_DATA_SPORTIVO_SAN_LORENZO"),
           "rep": 63,
           "logo": "sports/america/paraguay/copa-de-primera/sportivo-san-lorenzo.png"
         },
         {
           "id": "2-de-mayo",
-          "name": "2 De Mayo",
+          "name": L("FUTBOL_DATA_2_DE_MAYO"),
           "rep": 62,
           "logo": "sports/america/paraguay/copa-de-primera/2-de-mayo.png"
         },
         {
           "id": "libertad",
-          "name": "Libertad",
+          "name": FL_I18N.L("FUTBOL_DATA_LIBERTAD"),
           "rep": 58,
           "logo": "sports/america/paraguay/copa-de-primera/libertad.png"
         },
         {
           "id": "sportivo-luqueno",
-          "name": "Sportivo Luqueno",
+          "name": L("FUTBOL_DATA_SPORTIVO_LUQUENO"),
           "rep": 56,
           "logo": "sports/america/paraguay/copa-de-primera/sportivo-luqueno.png"
         },
         {
           "id": "trinidense",
-          "name": "Trinidense",
+          "name": FL_I18N.L("FUTBOL_DATA_TRINIDENSE"),
           "rep": 55,
           "logo": "sports/america/paraguay/copa-de-primera/trinidense.png"
         }
@@ -3416,42 +3416,42 @@ window.FL_FUTBOL_DATA = {
       "tier2": [
         {
           "id": "rubio-nu-b",
-          "name": "Rubio Nu B",
+          "name": L("FUTBOL_DATA_RUBIO_NU_B"),
           "rep": 51,
           "logo": "sports/america/paraguay/copa-de-primera/rubio-nu.png",
           "parent": "rubio-nu"
         },
         {
           "id": "sportivo-san-lorenzo-b",
-          "name": "Sportivo San Lorenzo Reserves",
+          "name": L("FUTBOL_DATA_SPORTIVO_SAN_LORENZO_RESERVES"),
           "rep": 54,
           "logo": "sports/america/paraguay/copa-de-primera/sportivo-san-lorenzo.png",
           "parent": "sportivo-san-lorenzo"
         },
         {
           "id": "2-de-mayo-b",
-          "name": "2 De Mayo II",
+          "name": L("FUTBOL_DATA_2_DE_MAYO_II"),
           "rep": 53,
           "logo": "sports/america/paraguay/copa-de-primera/2-de-mayo.png",
           "parent": "2-de-mayo"
         },
         {
           "id": "libertad-b",
-          "name": "Libertad Academy",
+          "name": L("FUTBOL_DATA_LIBERTAD_ACADEMY"),
           "rep": 55,
           "logo": "sports/america/paraguay/copa-de-primera/libertad.png",
           "parent": "libertad"
         },
         {
           "id": "sportivo-luqueno-b",
-          "name": "Sportivo Luqueno U21",
+          "name": L("FUTBOL_DATA_SPORTIVO_LUQUENO_U21"),
           "rep": 47,
           "logo": "sports/america/paraguay/copa-de-primera/sportivo-luqueno.png",
           "parent": "sportivo-luqueno"
         },
         {
           "id": "trinidense-b",
-          "name": "Trinidense Castilla",
+          "name": L("FUTBOL_DATA_TRINIDENSE_CASTILLA"),
           "rep": 55,
           "logo": "sports/america/paraguay/copa-de-primera/trinidense.png",
           "parent": "trinidense"

@@ -1,0 +1,13 @@
+﻿l_italian:
+ INSTRUMENTS_BUY_THIS_BRAND_NEW_TODAY:0 "Acquista questo brand new $TO_LOWER_CASE$ oggi!"
+ INSTRUMENTS_I_BOUGHT_FROM_FOR:0 "Ho comprato $I$ $O$ da $D$ per $USD$."
+ INSTRUMENTS_YOU_ARE_NOW_THE_OWNER:0 "Ora sei il proprietario di $I$ $O$."
+ INSTRUMENTS_DONATE_YOUR_TO_CHARITY:0 "Dona your $O$ to charity?"
+ INSTRUMENTS_YOU_SOLD_YOUR_FOR:0 "Hai venduto $O$ per $USD$."
+ INSTRUMENTS_I_SOLD_MY_FOR:0 "Ho venduto il mio $O$ per $USD$."
+ INSTRUMENTS_SOLD_OUT_COME_BACK_NEXT:0 "Esaurito! Torna l'anno prossimo."
+ INSTRUMENTS_VIEW_YOUR:0 "Visualizza il tuo $TO_LOWER_CASE$"
+ INSTRUMENTS_A_BUYER_IS_INTERESTED_IN:0 "Un acquirente è interessato al tuo $O$."
+ INSTRUMENTS_CHERRY:0 "ciliegia"
+ INSTRUMENTS_FINISH:0 "Finale"
+ INSTRUMENTS_INSTRUMENTS:0 "Strumenti musicali"

@@ -1,0 +1,11 @@
+﻿l_german:
+ DRIFT_TRACK_TAKE_THE_BET:0 "Nimm das · $MONEY$ setzen"
+ DRIFT_TRACK_BET_WON:0 "Gewonnen! setzen"
+ DRIFT_TRACK_NEW:0 "Neu!"
+ DRIFT_TRACK_SHIN:0 "Schienbein"
+ DRIFT_TRACK_SMOKE:0 "Rauch"
+ DRIFT_TRACK_STORM:0 "Sturm"
+ DRIFT_TRACK_ENGINE:0 "Motor"
+ DRIFT_TRACK_SOLO:0 "Solo"
+ DRIFT_TRACK_TIME:0 "Zeit"
+ DRIFT_TRACK_RESUME:0 "fortfahren"

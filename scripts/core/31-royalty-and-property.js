@@ -39,7 +39,14 @@ function openTimeMachine(fromStart) {
   const panel = document.createElement("div");
   panel.className = "tm-wrap";
   panel.id = "tmWrap";
-  panel.innerHTML = `\n      <div class="tm-x" id="tmX"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="tm-panel">\n        <h3><img src="ui/tm-tornado.png" alt=""><span>Time Machine</span></h3>\n        <p>Travel back in time today!</p>\n        ${options.map((age) => `<div class="tm-row" data-n="${age}"><i class="tm-box"></i><span><b>${age} year${age > 1 ? "s" : ""} ago</b> (Age ${state.age - age})</span></div>`).join("")}\n      </div>\n      <button class="tm-go" id="tmGo"><img src="ui/tm-infinity.png" alt=""><span>Do it!</span></button>`;
+  panel.innerHTML = `
+      <div class="tm-x" id="tmX"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div class="tm-panel">
+        <h3><img src="ui/tm-tornado.png" alt=""><span>${FL_I18N.L("TIMBER_METALS_TIME_MACHINE")}</span></h3>
+        <p>${FL_I18N.L("ROYALTY_AND_TRAVEL_BACK_IN_TIME_TODAY")}</p>
+        ${options.map((age) => `<div class="tm-row" data-n="${age}"><i class="tm-box"></i><span><b>${FL_I18N.L("ROYALTY_AND_YEAR_AGO", { AGE: age, VALUE: age > 1 ? "s" : "" })}</b> (Age ${state.age - age})</span></div>`).join("")}
+      </div>
+      <button class="tm-go" id="tmGo"><img src="ui/tm-infinity.png" alt=""><span>${FL_I18N.L("ROYALTY_AND_DO_IT")}</span></button>`;
   document.querySelector(".phone").append(panel);
   const refresh = () =>
     panel.querySelectorAll(".tm-row").forEach((row) => row.classList.toggle("on", +row.dataset.n === chosen));
@@ -79,10 +86,10 @@ function timeTravel(index) {
   phone.classList.add("tm-shake");
   setTimeout(() => phone.classList.remove("tm-shake"), 1550);
   const fact = any([
-    "I fell through a wormhole and ended up back in the past!",
-    "I found a time machine and traveled back to the past!",
-    "I was struck by lightning and woke up in the past!",
-    "I stumbled through a glowing portal and came out in the past!",
+    L("ROYALTY_AND_I_FELL_THROUGH_A_WORMHOLE"),
+    L("ROYALTY_AND_I_FOUND_A_TIME_MACHINE"),
+    L("ROYALTY_AND_I_WAS_STRUCK_BY_LIGHTNING"),
+    L("ROYALTY_AND_I_STUMBLED_THROUGH_A_GLOWING"),
   ]);
   setTimeout(() => {
     const saved = {
@@ -142,45 +149,45 @@ document.addEventListener(
 tmBtn.addEventListener("click", openTimeMachine);
 SND.royal = new Audio("sounds/a16_sndRoyalTrumpet.wav");
 const ROY_PLACES = [
-  "Crocker",
-  "Hamilton",
-  "Ashford",
-  "Bexley",
-  "Wexford",
-  "Kingsbury",
-  "Ravenscroft",
-  "Thornbury",
-  "Aldridge",
-  "Belmont",
-  "Coldwater",
-  "Dunmore",
-  "Easton",
-  "Fairhaven",
-  "Glenmore",
-  "Harrowgate",
-  "Ivybridge",
-  "Lockwood",
-  "Marlow",
-  "Northcliffe",
-  "Oakhurst",
-  "Pembroke",
-  "Queensbury",
-  "Redcliffe",
-  "Somerton",
-  "Tewkesbury",
-  "Umberleigh",
-  "Westmoor",
-  "Yarmouth",
-  "Ellesmere",
-  "Brackley",
-  "Stanmore",
+  FL_I18N.L("ROYALTY_AND_CROCKER"),
+  FL_I18N.L("ACCOUNT_MARKET_HAMILTON"),
+  FL_I18N.L("ROYALTY_AND_ASHFORD"),
+  FL_I18N.L("ROYALTY_AND_BEXLEY"),
+  FL_I18N.L("ROYALTY_AND_WEXFORD"),
+  FL_I18N.L("ROYALTY_AND_KINGSBURY"),
+  FL_I18N.L("ROYALTY_AND_RAVENSCROFT"),
+  FL_I18N.L("ROYALTY_AND_THORNBURY"),
+  FL_I18N.L("ROYALTY_AND_ALDRIDGE"),
+  FL_I18N.L("ROYALTY_AND_BELMONT"),
+  FL_I18N.L("CRIME_AND_COLDWATER"),
+  FL_I18N.L("ROYALTY_AND_DUNMORE"),
+  FL_I18N.L("ROYALTY_AND_EASTON"),
+  FL_I18N.L("ROYALTY_AND_FAIRHAVEN"),
+  FL_I18N.L("ROYALTY_AND_GLENMORE"),
+  FL_I18N.L("ROYALTY_AND_HARROWGATE"),
+  FL_I18N.L("ROYALTY_AND_IVYBRIDGE"),
+  FL_I18N.L("ROYALTY_AND_LOCKWOOD"),
+  FL_I18N.L("ROYALTY_AND_MARLOW"),
+  FL_I18N.L("ROYALTY_AND_NORTHCLIFFE"),
+  FL_I18N.L("ROYALTY_AND_OAKHURST"),
+  FL_I18N.L("ROYALTY_AND_PEMBROKE"),
+  FL_I18N.L("ROYALTY_AND_QUEENSBURY"),
+  FL_I18N.L("ROYALTY_AND_REDCLIFFE"),
+  FL_I18N.L("ROYALTY_AND_SOMERTON"),
+  FL_I18N.L("ROYALTY_AND_TEWKESBURY"),
+  FL_I18N.L("ROYALTY_AND_UMBERLEIGH"),
+  FL_I18N.L("ROYALTY_AND_WESTMOOR"),
+  FL_I18N.L("ROYALTY_AND_YARMOUTH"),
+  FL_I18N.L("ROYALTY_AND_ELLESMERE"),
+  FL_I18N.L("ROYALTY_AND_BRACKLEY"),
+  FL_I18N.L("ROYALTY_AND_STANMORE"),
 ];
 const ROY_HONORIFICS = [
-  "Your excellency",
-  "Your grace",
-  "Your highness",
-  "Your majesty",
-  "Your royal highness",
+  L("ROYALTY_AND_YOUR_EXCELLENCY"),
+  L("ROYALTY_AND_YOUR_GRACE"),
+  L("CRIME_AND_YOUR_HIGHNESS"),
+  L("ROYALTY_AND_YOUR_MAJESTY"),
+  L("ROYALTY_AND_YOUR_ROYAL_HIGHNESS"),
 ];
 const theLand = () => {
   const country = COUNTRIES[state.country][0];
@@ -191,7 +198,7 @@ const theLand = () => {
   }
 };
 const royTitle = (rank, place, gender) =>
-  `${royWord(rank, place)} of ${rank === "monarch" ? (state.country === "gb" ? "England" : theLand()) : gender}`;
+  `${royWord(rank, place)} of ${rank === "monarch" ? (state.country === "gb" ? FL_I18N.L("MENUS_AND_ENGLAND") : theLand()) : gender}`;
 function relName(person, suffix) {
   if (person.royal && !person.dead) {
     return `${royWord(person.royal.rank, person.gender || person.g)} ${person.first}`;
@@ -209,7 +216,7 @@ function ennoble(person, rank, place, age) {
   if (age >= 18) {
     const profile = profileOf(person, age);
     profile.money = Math.max(profile.money, ROY_RANKS[rank].pay * rint(3, 8));
-    profile.job = "Royalty";
+    profile.job = FL_I18N.L("TIMBER_METALS_ROYALTY");
   }
 }
 const sibRank = () => {
@@ -225,15 +232,15 @@ if (PICK && PICK.royal && ROY_RANKS[PICK.royal] && ROYAL_LANDS.includes(state.co
   const rankInfo = ROY_RANKS[royal];
   const place = pickR(ROY_PLACES);
   const gender2 = PG();
-  const estate = `${pickR(ROY_PLACES.filter((other) => other !== place))} ${royal === "prince" || royal === "duke" ? "Palace" : pickR(["Castle", "Manor", "Hall", "House"])}`;
+  const estate = `${pickR(ROY_PLACES.filter((other) => other !== place))} ${royal === "prince" || royal === "duke" ? FL_I18N.L("HOUSES_PALACE") : pickR([FL_I18N.L("RELATIONSHIPS_AND_CASTLE"), FL_I18N.L("ROYALTY_AND_MANOR"), FL_I18N.L("ROYALTY_AND_HALL"), FL_I18N.L("RELATIONSHIPS_AND_HOUSE")])}`;
   state.royal = {
     rank: royal,
     place: place,
     title: royTitle(royal, gender2, place),
     respect: rint(55, 75),
     honorific:
-      royal === "prince" ? "Your royal highness" : royal === "duke" ? "Your grace" : "Your excellency",
-    acquired: "Birth",
+      royal === "prince" ? L("ROYALTY_AND_YOUR_ROYAL_HIGHNESS") : royal === "duke" ? L("ROYALTY_AND_YOUR_GRACE") : L("ROYALTY_AND_YOUR_EXCELLENCY"),
+    acquired: FL_I18N.L("ROYALTY_AND_BIRTH"),
     years: 0,
     salary: Math.round(rankInfo.pay * (0.9 + Math.random() * 0.2)),
     estate: estate,
@@ -254,16 +261,16 @@ if (PICK && PICK.royal && ROY_RANKS[PICK.royal] && ROYAL_LANDS.includes(state.co
   state.money += state.royal.salary * rint(2, 4);
   const [house, houseName, lo, hi, minBed, maxBed] =
     royal === "prince" || royal === "duke"
-      ? ["house22", "Palace", 15, 80, 28, 40]
+      ? ["house22", FL_I18N.L("HOUSES_PALACE"), 15, 80, 28, 40]
       : royal === "earl" || royal === "marquess"
-        ? ["house21", "Grand Estate", 6, 25, 14, 22]
-        : ["house14", "Victorian Manor", 2.5, 10, 8, 14];
+        ? ["house21", L("HOUSES_GRAND_ESTATE"), 6, 25, 14, 22]
+        : ["house14", L("HOUSES_VICTORIAN_MANOR"), 2.5, 10, 8, 14];
   const haunted = chance(0.35);
   const price = Math.round(((lo + Math.random() * (hi - lo)) * 1000000) / 1000) * 1000;
   const beds = rint(minBed, maxBed);
   state.props.push({
     sprite: haunted ? house + "-haunted" : house,
-    name: haunted ? "Haunted " + houseName : houseName,
+    name: haunted ? FL_I18N.L("HOUSING_CARS_HAUNTED") + houseName : houseName,
     title: estate,
     price: price,
     royal: true,
@@ -282,7 +289,7 @@ if (PICK && PICK.royal && ROY_RANKS[PICK.royal] && ROYAL_LANDS.includes(state.co
   const newsSpot = lastItem.querySelector(".news");
   (newsSpot || lastItem).insertAdjacentHTML(
     newsSpot ? "beforebegin" : "beforeend",
-    `<p>I was born into royalty as the ${state.royal.title}.</p><p>My parents are ${relName(parents, SURNAME)} and ${relName(parentsList, SURNAME)}.</p>`,
+    `<p>${FL_I18N.L("ROYALTY_AND_I_WAS_BORN_INTO_ROYALTY", { TITLE: state.royal.title })}</p><p>${FL_I18N.L("ROYALTY_AND_MY_PARENTS_ARE_AND", { REL_NAME: relName(parents, SURNAME), REL_NAME_2: relName(parentsList, SURNAME) })}</p>`,
   );
   setTimeout(royalFanfare, 700);
 }
@@ -296,7 +303,7 @@ if (PICK && PICK.heir) {
       const diedAgo = kid.diedAgo || 0;
       return {
         first: kid.first,
-        role: kid.g === "f" ? "Mother" : "Father",
+        role: kid.g === "f" ? FL_I18N.L("KID_SOCIAL_MOTHER") : FL_I18N.L("KID_SOCIAL_FATHER"),
         pron: kid.g === "f" ? "her" : "him",
         gender: kid.g,
         look: {
@@ -567,16 +574,16 @@ if (PICK && PICK.heir) {
       respect: rint(55, 75),
       honorific:
         heirRank === "monarch"
-          ? "Your majesty"
+          ? L("ROYALTY_AND_YOUR_MAJESTY")
           : heirRank === "prince"
-            ? "Your royal highness"
+            ? L("ROYALTY_AND_YOUR_ROYAL_HIGHNESS")
             : heirRank === "duke"
-              ? "Your grace"
-              : "Your excellency",
-      acquired: "Birth",
+              ? L("ROYALTY_AND_YOUR_GRACE")
+              : L("ROYALTY_AND_YOUR_EXCELLENCY"),
+      acquired: FL_I18N.L("ROYALTY_AND_BIRTH"),
       years: 0,
       salary: Math.round(heirInfo.pay * (0.9 + Math.random() * 0.2)),
-      estate: `${pickR(ROY_PLACES.filter((place) => place !== heirPlace))} ${pickR(["Castle", "Manor", "Hall", "House", "Palace"])}`,
+      estate: `${pickR(ROY_PLACES.filter((place) => place !== heirPlace))} ${pickR([FL_I18N.L("RELATIONSHIPS_AND_CASTLE"), FL_I18N.L("ROYALTY_AND_MANOR"), FL_I18N.L("ROYALTY_AND_HALL"), FL_I18N.L("RELATIONSHIPS_AND_HOUSE"), FL_I18N.L("HOUSES_PALACE")])}`,
       activeAt: -1,
       lawAt: -1,
       celebAt: -1,
@@ -603,11 +610,11 @@ if (PICK && PICK.heir) {
   if (levelFor(state.age)) {
     state.school = newSchool();
   }
-  log.innerHTML = `<div class="year"><h3>Age: ${heir.age} years<span class="yr"> (${state.birthYear + heir.age})</span></h3></div>`;
-  say(`My name is ${state.first} ${SURNAME}. I am ${heir.age} years old.`);
+  log.innerHTML = `<div class="year"><h3>${FL_I18N.L("SETUP_AND_AGE_YEARS", { AGE: heir.age })}<span class="yr"> (${state.birthYear + heir.age})</span></h3></div>`;
+  say(L("ROYALTY_AND_MY_NAME_IS_I_AM", { FIRST: state.first, SURNAME: SURNAME, AGE: heir.age }));
   (heir.intro || []).forEach(say);
   if (state.school) {
-    say(`I attend ${state.school.name}.`);
+    say(FL_I18N.L("ROYALTY_AND_I_ATTEND", { NAME: state.school.name }));
   }
   renderStats();
   renderAvatar();
@@ -634,11 +641,11 @@ if (PICK && PICK.heir) {
       return setTimeout(maybeStart, 400);
     }
     notice(
-      "WELCOME TO YOURLIFE!",
-      "NaBlooLife is a <b>FREE</b> life simulator with no in-game purchases, made for entertainment and heavily inspired by BitLife. It was recoded from scratch by a single person. NaBlooLife isn't made for profit: it's entirely self-funded by one person.<br><br>NaBlooLife will never charge you for in-game features or show ads. If you'd like to support the project and get your name on the site and in the Discord, click the button below. You may also get early access to features being tested.",
+      L("ROYALTY_AND_WELCOME_TO_YOURLIFE"),
+      `${FL_I18N.L("ROYALTY_AND_NABLOOLIFE_IS_A")} <b>${FL_I18N.L("ROYALTY_AND_FREE")}</b> ${FL_I18N.L("ROYALTY_AND_LIFE_SIMULATOR_WITH_NO_IN")}<br><br>${FL_I18N.L("ROYALTY_AND_NABLOOLIFE_WILL_NEVER_CHARGE_YOU")}`,
       null,
       true,
-      '<button class="jm-apply ev-btn" id="flSupport" style="margin-top:20px;width:100%">Support NaBlooLife</button>',
+      `<button class="jm-apply ev-btn" id="flSupport" style="margin-top:20px;width:100%">${FL_I18N.L("ROYALTY_AND_SUPPORT_NABLOOLIFE")}</button>`,
     );
     const button = document.getElementById("flSupport");
     if (button) {
@@ -663,18 +670,18 @@ function crownMe() {
     .sort((dead, diedAt) => (diedAt.diedAt ?? -1) - (dead.diedAt ?? -1))[0];
   royal.rank = "monarch";
   royal.title = royTitle("monarch", gender, royal.place);
-  royal.acquired = "Inheritance";
+  royal.acquired = FL_I18N.L("ROYALTY_AND_INHERITANCE");
   royal.salary = ROY_RANKS.monarch.pay;
   royal.years = 0;
   state.art.fameOn = true;
   state.art.fame = Math.max(state.art.fame, ROY_RANKS.monarch.fame);
   const parentWord = parent ? (parent.role === "Mother" ? "mother" : "father") : "parent";
-  say(`I succeeded my ${parentWord} and became the ${royal.title}.`);
+  say(L("ROYALTY_AND_I_SUCCEEDED_MY_AND_BECAME", { PARENT_WORD: parentWord, TITLE: royal.title }));
   renderAvatar();
   queuePopup(() => {
     royalFanfare();
     jCard({
-      tag: "You",
+      tag: FL_I18N.L("JOBS_AND_YOU"),
       person: {
         name: royal.title,
         look: state.look,
@@ -682,12 +689,12 @@ function crownMe() {
         age: state.age,
       },
       iconSrc: "royal/monarch.png",
-      title: "Royal Succession",
-      lead: `You have succeeded your ${parentWord} and become the ${royal.title}.`,
-      rows: [["Coronation Viewers", (rint(8, 60) * 1000000 + rint(0, 999) * 500).toLocaleString("en-US")]],
+      title: L("ROYALTY_AND_ROYAL_SUCCESSION"),
+      lead: L("ROYALTY_AND_YOU_HAVE_SUCCEEDED_YOUR_AND", { PARENT_WORD: parentWord, TITLE: royal.title }),
+      rows: [[L("ROYALTY_AND_CORONATION_VIEWERS"), (rint(8, 60) * 1000000 + rint(0, 999) * 500).toLocaleString("en-US")]],
       ok: () => {
         if (!achSeen.has("Monarch")) {
-          setTimeout(() => showAchievement("Monarch", "Become a monarch"), 400);
+          setTimeout(() => showAchievement(FL_I18N.L("ROYALTY_AND_MONARCH"), L("ROYALTY_AND_BECOME_A_MONARCH")), 400);
         }
       },
     });
@@ -725,7 +732,7 @@ ageBtnEl.addEventListener("click", () => {
       royal.backlash === state.age - 1 &&
       chance(Math.min(0.85, 0.4 + (royal.defiance || 0) * 0.1))
     ) {
-      queuePopup(() => royalOutrage(royal.backlashFor || "denouncing your critics"));
+      queuePopup(() => royalOutrage(royal.backlashFor || L("ROYALTY_AND_DENOUNCING_YOUR_CRITICS")));
     } else if (state.age >= 6 && state.age <= 18 && state.school && !state.school.college && chance(0.2)) {
       queuePopup(royalClassmate);
     } else if (state.age >= 10 && chance(0.25)) {
@@ -750,52 +757,52 @@ renderStats = function () {
   if (state.money + (state.props || []).reduce((total, item) => total + (item.price || 0), 0) >= 20000000) {
     setTimeout(() => {
       if (!achSeen.has("Rich")) {
-        showAchievement("Rich", "Achieve a net worth of $20m");
+        showAchievement(FL_I18N.L("ERA_ACTIVITIES_RICH"), L("ROYALTY_AND_ACHIEVE_A_NET_WORTH_OF"));
       }
     }, 700);
   }
 };
 const ROY_ACTS = [
-  ["abdicate", "royal/abdicate.png", "Abdicate", "Relinquish your title", 18],
-  ["celebrity", "royal/celebrity.png", "Celebrity", "Mingle with the stars", 13],
-  ["execute", "royal/execute.png", "Execute", "Have someone executed", 18],
-  ["honorific", "royal/honorific.png", "Honorific", "Choose how to be addressed", 7],
-  ["law", "royal/law.png", "Law Review", "Support a new law", 7],
-  ["shoot", "royal/photoshoot.png", "Photo Shoot", "Pose for a magazine", 18],
-  ["disservice", "royal/disservice.png", "Public Disservice", "Cause some chaos", 7],
-  ["service", "royal/service.png", "Public Service", "Perform royal duties", 7],
-  ["talk", "royal/talkshow.png", "Talk Show", "Appear on a talk show", 16],
-  ["book", "royal/book.png", "Write a Book", "Become a royal author", 16],
+  ["abdicate", "royal/abdicate.png", FL_I18N.L("ROYALTY_AND_ABDICATE"), L("ROYALTY_AND_RELINQUISH_YOUR_TITLE"), 18],
+  ["celebrity", "royal/celebrity.png", FL_I18N.L("ACCOUNT_MARKET_CELEBRITY"), L("ROYALTY_AND_MINGLE_WITH_THE_STARS"), 13],
+  ["execute", "royal/execute.png", FL_I18N.L("ROYALTY_AND_EXECUTE"), L("ROYALTY_AND_HAVE_SOMEONE_EXECUTED"), 18],
+  ["honorific", "royal/honorific.png", FL_I18N.L("ROYALTY_AND_HONORIFIC"), L("ROYALTY_AND_CHOOSE_HOW_TO_BE_ADDRESSED"), 7],
+  ["law", "royal/law.png", L("ROYALTY_AND_LAW_REVIEW"), L("ROYALTY_AND_SUPPORT_A_NEW_LAW"), 7],
+  ["shoot", "royal/photoshoot.png", L("ROYALTY_AND_PHOTO_SHOOT"), L("ROYALTY_AND_POSE_FOR_A_MAGAZINE"), 18],
+  ["disservice", "royal/disservice.png", L("ROYALTY_AND_PUBLIC_DISSERVICE"), L("ROYALTY_AND_CAUSE_SOME_CHAOS"), 7],
+  ["service", "royal/service.png", L("ROYALTY_AND_PUBLIC_SERVICE"), L("ROYALTY_AND_PERFORM_ROYAL_DUTIES"), 7],
+  ["talk", "royal/talkshow.png", L("ROYALTY_AND_TALK_SHOW"), L("ROYALTY_AND_APPEAR_ON_A_TALK_SHOW"), 16],
+  ["book", "royal/book.png", L("TIMBER_METALS_WRITE_A_BOOK"), L("ROYALTY_AND_BECOME_A_ROYAL_AUTHOR"), 16],
 ];
 const ROY_MOVIES = [
-  "Attack of the Killer Tomatoes",
-  "The Room",
-  "Sharknado",
-  "Cats",
-  "Plan 9 from Outer Space",
-  "Battlefield Earth",
-  "Gigli",
-  "The Love Guru",
+  L("ROYALTY_AND_ATTACK_OF_THE_KILLER_TOMATOES"),
+  L("ROYALTY_AND_THE_ROOM"),
+  FL_I18N.L("ROYALTY_AND_SHARKNADO"),
+  FL_I18N.L("ROYALTY_AND_CATS"),
+  L("ROYALTY_AND_PLAN_9_FROM_OUTER_SPACE"),
+  L("ROYALTY_AND_BATTLEFIELD_EARTH"),
+  FL_I18N.L("ROYALTY_AND_GIGLI"),
+  L("ROYALTY_AND_THE_LOVE_GURU"),
 ];
 const ROY_LAWS = [
-  ["Protect Bigfoot from being killed if he is ever discovered", "s", "normal"],
-  ["Ban editing job application photos with Photoshop", "s", "normal"],
-  ["Require airline passengers to applaud every safe landing", "s", "minor"],
-  ["Ban parents from giving their children unusual or ridiculous names", "d", "normal"],
-  ["Require government permission before reincarnating", "d", "normal"],
-  ["Ban camouflage-patterned clothing", "d", "minor"],
-  ["Require criminals to notify the police 24 hours before committing a crime", "d", "normal"],
-  ["Ban profanity among children younger than eight", "d", "normal"],
-  ["Tax children's lemonade stands", "d", "normal", 1],
-  ["Ban sharing streaming service passwords", "d", "normal"],
-  ["Ban certain facial hair on Sundays", "d", "minor"],
-  ["Make forgetting an immediate family member's birthday a crime", "d", "normal"],
-  ["Require coffee shops to serve only decaf after 8 PM", "d", "normal"],
-  ["Limit virtual reality gaming sessions to six consecutive hours", "d", "normal"],
-  ["Require every citizen to donate at least one body part after death, where possible", "d", "major", 1],
-  ["Legalize recreational drugs", "d", "major", 1],
-  ["Require adult children to visit their parents every week", "d", "normal"],
-  [() => `Ban the movie "${pickR(ROY_MOVIES)}" nationwide`, "d", "normal", 1],
+  [L("ROYALTY_AND_PROTECT_BIGFOOT_FROM_BEING_KILLED"), "s", "normal"],
+  [L("ROYALTY_AND_BAN_EDITING_JOB_APPLICATION_PHOTOS"), "s", "normal"],
+  [L("ROYALTY_AND_REQUIRE_AIRLINE_PASSENGERS_TO_APPLAUD"), "s", "minor"],
+  [L("ROYALTY_AND_BAN_PARENTS_FROM_GIVING_THEIR"), "d", "normal"],
+  [L("ROYALTY_AND_REQUIRE_GOVERNMENT_PERMISSION_BEFORE_REINCARNATI"), "d", "normal"],
+  [L("ROYALTY_AND_BAN_CAMOUFLAGE_PATTERNED_CLOTHING"), "d", "minor"],
+  [L("ROYALTY_AND_REQUIRE_CRIMINALS_TO_NOTIFY_THE"), "d", "normal"],
+  [L("ROYALTY_AND_BAN_PROFANITY_AMONG_CHILDREN_YOUNGER"), "d", "normal"],
+  [L("ROYALTY_AND_TAX_CHILDREN_S_LEMONADE_STANDS"), "d", "normal", 1],
+  [L("ROYALTY_AND_BAN_SHARING_STREAMING_SERVICE_PASSWORDS"), "d", "normal"],
+  [L("ROYALTY_AND_BAN_CERTAIN_FACIAL_HAIR_ON"), "d", "minor"],
+  [L("ROYALTY_AND_MAKE_FORGETTING_AN_IMMEDIATE_FAMILY"), "d", "normal"],
+  [L("ROYALTY_AND_REQUIRE_COFFEE_SHOPS_TO_SERVE"), "d", "normal"],
+  [L("ROYALTY_AND_LIMIT_VIRTUAL_REALITY_GAMING_SESSIONS"), "d", "normal"],
+  [L("ROYALTY_AND_REQUIRE_EVERY_CITIZEN_TO_DONATE"), "d", "major", 1],
+  [L("ROYALTY_AND_LEGALIZE_RECREATIONAL_DRUGS"), "d", "major", 1],
+  [L("ROYALTY_AND_REQUIRE_ADULT_CHILDREN_TO_VISIT"), "d", "normal"],
+  [() => L("ROYALTY_AND_BAN_THE_MOVIE_NATIONWIDE", { PICK_R: pickR(ROY_MOVIES) }), "d", "normal", 1],
 ];
 const royFame = (bonus) => {
   const art = state.art;
@@ -805,75 +812,75 @@ const royFame = (bonus) => {
 };
 const ROY_SERVICE = [
   [
-    "Good karma",
-    "You decreed that all living mothers be honored by all living children no less than once per week.",
+    L("ROYALTY_AND_GOOD_KARMA"),
+    L("ROYALTY_AND_YOU_DECREED_THAT_ALL_LIVING"),
   ],
-  ["A warm welcome", "You visited a children's hospital and read bedtime stories to the patients."],
-  ["Ribbon cutting", "You officially opened a brand new public library."],
-  ["Feeding the masses", "You served soup at a homeless shelter for the afternoon."],
-  ["Green thumb", "You planted the first tree in a new national forest."],
-  ["Royal visit", "You toured a retirement home and shook hands with every resident."],
-  ["Good karma", "You donated a royal painting to be auctioned for charity."],
-  ["Honoring heroes", "You presented medals to the nation's bravest firefighters."],
-  ["A royal decree", "You decreed that every school gets a free ice cream day."],
-  ["Patron saint", "You became the royal patron of an animal rescue charity."],
-  ["Champion of the people", "You gave a moving speech at a veterans' memorial."],
-  ["Smile for the cameras", "You christened a new ship at the docks with a bottle of champagne."],
+  [L("ROYALTY_AND_A_WARM_WELCOME"), L("ROYALTY_AND_YOU_VISITED_A_CHILDREN_S")],
+  [L("ROYALTY_AND_RIBBON_CUTTING"), L("ROYALTY_AND_YOU_OFFICIALLY_OPENED_A_BRAND")],
+  [L("ROYALTY_AND_FEEDING_THE_MASSES"), L("ROYALTY_AND_YOU_SERVED_SOUP_AT_A")],
+  [L("ROYALTY_AND_GREEN_THUMB"), L("ROYALTY_AND_YOU_PLANTED_THE_FIRST_TREE")],
+  [L("ROYALTY_AND_ROYAL_VISIT"), L("ROYALTY_AND_YOU_TOURED_A_RETIREMENT_HOME")],
+  [L("ROYALTY_AND_GOOD_KARMA"), L("ROYALTY_AND_YOU_DONATED_A_ROYAL_PAINTING")],
+  [L("ROYALTY_AND_HONORING_HEROES"), L("ROYALTY_AND_YOU_PRESENTED_MEDALS_TO_THE")],
+  [L("ROYALTY_AND_A_ROYAL_DECREE"), L("ROYALTY_AND_YOU_DECREED_THAT_EVERY_SCHOOL")],
+  [L("ROYALTY_AND_PATRON_SAINT"), L("ROYALTY_AND_YOU_BECAME_THE_ROYAL_PATRON")],
+  [L("ROYALTY_AND_CHAMPION_OF_THE_PEOPLE"), L("ROYALTY_AND_YOU_GAVE_A_MOVING_SPEECH")],
+  [L("ROYALTY_AND_SMILE_FOR_THE_CAMERAS"), L("ROYALTY_AND_YOU_CHRISTENED_A_NEW_SHIP")],
 ];
 const ROY_CHAOS = [
   [
-    "You officially cut the ribbon at a sperm bank's grand opening, helping it get off to an explosive start. So many people came!",
-    "cutting the ribbon at a new sperm bank's grand opening",
+    L("ROYALTY_AND_YOU_OFFICIALLY_CUT_THE_RIBBON"),
+    L("ROYALTY_AND_CUTTING_THE_RIBBON_AT_A"),
   ],
   [
-    "You knighted your pet goldfish in a lavish ceremony paid for by taxpayers.",
-    "knighting a goldfish with taxpayer money",
+    L("ROYALTY_AND_YOU_KNIGHTED_YOUR_PET_GOLDFISH"),
+    L("ROYALTY_AND_KNIGHTING_A_GOLDFISH_WITH_TAXPAYER"),
   ],
-  ["You showed up to a state funeral wearing a clown nose.", "wearing a clown nose to a state funeral"],
-  ["You declared a national holiday for your own hangover.", "declaring a national holiday for a hangover"],
+  [L("ROYALTY_AND_YOU_SHOWED_UP_TO_A"), L("ROYALTY_AND_WEARING_A_CLOWN_NOSE_TO")],
+  [L("ROYALTY_AND_YOU_DECLARED_A_NATIONAL_HOLIDAY"), L("ROYALTY_AND_DECLARING_A_NATIONAL_HOLIDAY_FOR")],
   [
-    "You rode a horse through a five-star restaurant during dinner service.",
-    "riding a horse through a crowded restaurant",
-  ],
-  [
-    "You challenged a foreign ambassador to an arm-wrestling match on live TV.",
-    "challenging an ambassador to arm-wrestling on live TV",
-  ],
-  ["You had the palace guards do the macarena for tourists.", "making the palace guards dance for tourists"],
-  [
-    'You sold the crown jewels on an online auction site as a "joke".',
-    "listing the crown jewels for sale online",
+    L("ROYALTY_AND_YOU_RODE_A_HORSE_THROUGH"),
+    L("ROYALTY_AND_RIDING_A_HORSE_THROUGH_A"),
   ],
   [
-    "You replaced the national anthem with a song about yourself for a day.",
-    "replacing the national anthem with a song about yourself",
+    L("ROYALTY_AND_YOU_CHALLENGED_A_FOREIGN_AMBASSADOR"),
+    L("ROYALTY_AND_CHALLENGING_AN_AMBASSADOR_TO_ARM"),
+  ],
+  [L("ROYALTY_AND_YOU_HAD_THE_PALACE_GUARDS"), L("ROYALTY_AND_MAKING_THE_PALACE_GUARDS_DANCE")],
+  [
+    L("ROYALTY_AND_YOU_SOLD_THE_CROWN_JEWELS"),
+    L("ROYALTY_AND_LISTING_THE_CROWN_JEWELS_FOR"),
+  ],
+  [
+    L("ROYALTY_AND_YOU_REPLACED_THE_NATIONAL_ANTHEM"),
+    L("ROYALTY_AND_REPLACING_THE_NATIONAL_ANTHEM_WITH"),
   ],
 ];
 const ROY_CELEB_JOBS = [
   "actor",
-  "pop star",
+  L("ROYALTY_AND_POP_STAR"),
   "rapper",
   "supermodel",
-  "pro athlete",
-  "movie director",
-  "TV host",
-  "reality star",
-  "rock star",
+  L("CRIME_AND_PRO_ATHLETE"),
+  L("ROYALTY_AND_MOVIE_DIRECTOR"),
+  L("ROYALTY_AND_TV_HOST"),
+  L("ROYALTY_AND_REALITY_STAR"),
+  L("ROYALTY_AND_ROCK_STAR"),
   "YouTuber",
 ];
 const ROY_CELEB_OUTINGS = [
-  ["go pop off some rounds at a shooting range", "went to a shooting range"],
-  ["go yachting off the coast", "went yachting"],
-  ["a private screening of their new movie", "went to a private movie screening"],
-  ["go skydiving", "went skydiving"],
-  ["a charity polo match", "went to a charity polo match"],
-  ["play a round of golf", "played a round of golf"],
-  ["an exclusive rooftop party", "went to a rooftop party"],
-  ["go deep-sea fishing", "went deep-sea fishing"],
-  ["a five-star dinner", "had a five-star dinner"],
-  ["go to a music festival", "went to a music festival"],
-  ["go go-karting", "went go-karting"],
-  ["a ski trip in the Alps", "went skiing in the Alps"],
+  [L("ROYALTY_AND_GO_POP_OFF_SOME_ROUNDS"), L("ROYALTY_AND_WENT_TO_A_SHOOTING_RANGE")],
+  [L("ROYALTY_AND_GO_YACHTING_OFF_THE_COAST"), L("ROYALTY_AND_WENT_YACHTING")],
+  [L("ROYALTY_AND_A_PRIVATE_SCREENING_OF_THEIR"), L("ROYALTY_AND_WENT_TO_A_PRIVATE_MOVIE")],
+  [L("ROYALTY_AND_GO_SKYDIVING"), L("ROYALTY_AND_WENT_SKYDIVING")],
+  [L("ROYALTY_AND_A_CHARITY_POLO_MATCH"), L("ROYALTY_AND_WENT_TO_A_CHARITY_POLO")],
+  [L("ROYALTY_AND_PLAY_A_ROUND_OF_GOLF"), L("LIFE_AND_PLAYED_A_ROUND_OF_GOLF")],
+  [L("ROYALTY_AND_AN_EXCLUSIVE_ROOFTOP_PARTY"), L("ROYALTY_AND_WENT_TO_A_ROOFTOP_PARTY")],
+  [L("ROYALTY_AND_GO_DEEP_SEA_FISHING"), L("ROYALTY_AND_WENT_DEEP_SEA_FISHING")],
+  [L("ROYALTY_AND_A_FIVE_STAR_DINNER"), L("ROYALTY_AND_HAD_A_FIVE_STAR_DINNER")],
+  [L("ROYALTY_AND_GO_TO_A_MUSIC_FESTIVAL"), L("ROYALTY_AND_WENT_TO_A_MUSIC_FESTIVAL")],
+  [L("ROYALTY_AND_GO_GO_KARTING"), L("ROYALTY_AND_WENT_GO_KARTING")],
+  [L("ROYALTY_AND_A_SKI_TRIP_IN_THE"), L("ROYALTY_AND_WENT_SKIING_IN_THE_ALPS")],
 ];
 // =================================================================================================
 // 4. ROYAL NEWS, PRAISE AND RESPECT
@@ -883,35 +890,35 @@ function royalNews() {
   if (!royal || royal.abdicated || state.dead) {
     return;
   }
-  const paper = `${state.city || COUNTRIES[state.country][1]} Today`;
+  const paper = FL_I18N.L("ROYALTY_AND_TODAY", { CITY: state.city || COUNTRIES[state.country][1] });
   const reporter = person(30, 70);
   const objPronoun = reporter.g === "m" ? "him" : "her";
   const possessive = reporter.g === "m" ? "his" : "her";
   const story = pickR([
-    `suggests that ${reporter.full}, author of a bestselling vampire romance series, is your favorite author, and you intend to grant ${objPronoun} the nation's highest honor for ${possessive} contribution to literature`,
-    "claims that you secretly sleep in a coffin in the palace basement",
-    "suggests that you plan to replace the national anthem with a polka",
-    `claims that you were spotted buying ${pickR(["300 rubber ducks", "a lifetime supply of glitter", "a pet alligator", "a gold-plated toilet"])} with taxpayer money`,
-    "alleges that you still can't tie your own shoes",
-    `suggests that you are secretly engaged to ${reporter.full}, a reality TV star`,
-    "claims that you have the palace corgis taste your food for poison",
-    "suggests that you cheated your way through school",
+    L("ROYALTY_AND_SUGGESTS_THAT_AUTHOR_OF_A", { FULL: reporter.full, OBJ_PRONOUN: objPronoun, POSSESSIVE: possessive }),
+    L("ROYALTY_AND_CLAIMS_THAT_YOU_SECRETLY_SLEEP"),
+    L("ROYALTY_AND_SUGGESTS_THAT_YOU_PLAN_TO"),
+    L("ROYALTY_AND_CLAIMS_THAT_YOU_WERE_SPOTTED", { PICK_R: pickR([L("ROYALTY_AND_300_RUBBER_DUCKS"), L("ROYALTY_AND_A_LIFETIME_SUPPLY_OF_GLITTER"), L("ROYALTY_AND_A_PET_ALLIGATOR"), L("ROYALTY_AND_A_GOLD_PLATED_TOILET")]) }),
+    L("ROYALTY_AND_ALLEGES_THAT_YOU_STILL_CAN"),
+    L("ROYALTY_AND_SUGGESTS_THAT_YOU_ARE_SECRETLY", { FULL: reporter.full }),
+    L("ROYALTY_AND_CLAIMS_THAT_YOU_HAVE_THE"),
+    L("ROYALTY_AND_SUGGESTS_THAT_YOU_CHEATED_YOUR"),
   ]);
   jCard({
-    tag: "Royalty",
+    tag: FL_I18N.L("TIMBER_METALS_ROYALTY"),
     iconSrc: "royal/newspaper.png",
     title: paper,
     surprise: true,
-    lead: `The ${paper} published an outrageous story which ${story}.<br><br>What will you do?`,
+    lead: `${FL_I18N.L("ROYALTY_AND_THE_PUBLISHED_AN_OUTRAGEOUS_STORY", { PAPER: paper, STORY: story })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
       [
-        "Find and punish the writer",
+        L("ROYALTY_AND_FIND_AND_PUNISH_THE_WRITER"),
         () => {
           royRespect(-rint(1, 3));
-          say(`I had the writer of a story in the ${paper} punished.`);
+          say(L("ROYALTY_AND_I_HAD_THE_WRITER_OF", { PAPER: paper }));
           notice(
-            "Lesson learned",
-            "You had the writer of the story thrown in the dungeon for a week.",
+            L("ROYALTY_AND_LESSON_LEARNED"),
+            L("ROYALTY_AND_YOU_HAD_THE_WRITER_OF"),
             royRefresh,
           );
         },
@@ -919,16 +926,16 @@ function royalNews() {
       ...(royal.rank === "monarch"
         ? [
             [
-              "Find and execute the writer",
+              L("ROYALTY_AND_FIND_AND_EXECUTE_THE_WRITER"),
               () => {
                 royRespect(-rint(6, 12));
-                say(`I had the writer of a story in the ${paper} executed.`);
+                say(L("ROYALTY_AND_I_HAD_THE_WRITER_OF_2", { PAPER: paper }));
                 notice(
-                  "Off with their head!",
-                  "You had the writer of the story executed. The press is terrified of you now.",
+                  L("ROYALTY_AND_OFF_WITH_THEIR_HEAD"),
+                  L("ROYALTY_AND_YOU_HAD_THE_WRITER_OF_2"),
                   () => {
                     royRefresh();
-                    royalExecuted(`a journalist from the ${paper}`);
+                    royalExecuted(L("ROYALTY_AND_A_JOURNALIST_FROM_THE", { PAPER: paper }));
                   },
                 );
               },
@@ -936,18 +943,18 @@ function royalNews() {
           ]
         : []),
       [
-        "Ignore it",
+        L("MILEV_GENERAL_IGNORE_IT"),
         () => {
           royRespect(rint(0, 1));
           notice(
-            "Water off a duck's back",
-            "You ignored the story. It was forgotten within a week.",
+            L("ROYALTY_AND_WATER_OFF_A_DUCK_S"),
+            L("ROYALTY_AND_YOU_IGNORED_THE_STORY_IT"),
             royRefresh,
           );
         },
       ],
       [
-        "Insult the writer",
+        L("ROYALTY_AND_INSULT_THE_WRITER"),
         () => {
           royRespect(-rint(0, 2));
           fx(
@@ -956,25 +963,25 @@ function royalNews() {
             },
             "",
           );
-          say(`I publicly insulted the writer of a story in the ${paper}.`);
+          say(L("ROYALTY_AND_I_PUBLICLY_INSULTED_THE_WRITER", { PAPER: paper }));
           notice(
-            "Pen is mightier",
-            `You called the writer ${pickR(["a talentless hack", "a gutter rat with a keyboard", "the worst writer in the kingdom"])} in front of the cameras.`,
+            L("ROYALTY_AND_PEN_IS_MIGHTIER"),
+            L("ROYALTY_AND_YOU_CALLED_THE_WRITER_IN", { PICK_R: pickR([L("ROYALTY_AND_A_TALENTLESS_HACK"), L("ROYALTY_AND_A_GUTTER_RAT_WITH_A"), L("ROYALTY_AND_THE_WORST_WRITER_IN_THE")]) }),
             royRefresh,
           );
         },
       ],
       [
-        "Denounce the newspaper",
+        L("ROYALTY_AND_DENOUNCE_THE_NEWSPAPER"),
         () => {
           const good = chance(0.5);
           royRespect(good ? rint(1, 3) : -rint(1, 3));
-          say(`I publicly denounced the ${paper}.`);
+          say(L("ROYALTY_AND_I_PUBLICLY_DENOUNCED_THE", { PAPER: paper }));
           notice(
-            good ? "Fake news" : "Streisand effect",
+            good ? L("ROYALTY_AND_FAKE_NEWS") : L("ROYALTY_AND_STREISAND_EFFECT"),
             good
-              ? `The public sided with you against the ${paper}.`
-              : `Denouncing the ${paper} only made more people read the story.`,
+              ? L("ROYALTY_AND_THE_PUBLIC_SIDED_WITH_YOU", { PAPER: paper })
+              : L("ROYALTY_AND_DENOUNCING_THE_ONLY_MADE_MORE", { PAPER: paper }),
             royRefresh,
           );
         },
@@ -1007,84 +1014,84 @@ function royalPraise() {
     renderStats();
   };
   const lead = any([
-    "While watching a premiere showing at a historic theater",
-    "While touring a children's hospital",
-    "During a royal parade",
-    "While cutting the ribbon at a new bridge",
-    "While leaving a state banquet",
-    "While waving from the palace balcony",
+    L("ROYALTY_AND_WHILE_WATCHING_A_PREMIERE_SHOWING"),
+    L("ROYALTY_AND_WHILE_TOURING_A_CHILDREN_S"),
+    L("ROYALTY_AND_DURING_A_ROYAL_PARADE"),
+    L("ROYALTY_AND_WHILE_CUTTING_THE_RIBBON_AT"),
+    L("ROYALTY_AND_WHILE_LEAVING_A_STATE_BANQUET"),
+    L("ROYALTY_AND_WHILE_WAVING_FROM_THE_PALACE"),
   ]);
-  const praise = `shouted out that you are the greatest ${rankWord} of all time`;
+  const praise = L("ROYALTY_AND_SHOUTED_OUT_THAT_YOU_ARE", { RANK_WORD: rankWord });
   jCard({
-    tag: "Royalty",
+    tag: FL_I18N.L("TIMBER_METALS_ROYALTY"),
     iconSrc: "found/mouse.png",
-    title: "Respect",
+    title: FL_I18N.L("SETUP_AND_RESPECT"),
     surprise: true,
-    lead: `${lead}, a common ${noun} ${praise}.<br><br>What will you do?`,
+    lead: `${FL_I18N.L("ROYALTY_AND_A_COMMON", { LEAD: lead, NOUN: noun, PRAISE: praise })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
       [
-        `Compliment ${objWord}`,
+        FL_I18N.L("ROYALTY_AND_COMPLIMENT", { OBJ_WORD: objWord }),
         () => {
           if (chance(0.85)) {
             royRespect(rint(1, 3));
-            say(`I complimented a commoner who called me the greatest ${rankWord} of all time.`);
-            return notice("Charming", "You complimented the commoner, who nearly fainted.");
+            say(L("ROYALTY_AND_I_COMPLIMENTED_A_COMMONER_WHO", { RANK_WORD: rankWord }));
+            return notice(FL_I18N.L("FAMILY_TREE_CHARMING"), L("ROYALTY_AND_YOU_COMPLIMENTED_THE_COMMONER_WHO"));
           }
           royRespect(-rint(1, 3));
           adjustFame(-rint(1, 3));
-          say("My compliment to a commoner was taken the wrong way.");
+          say(L("ROYALTY_AND_MY_COMPLIMENT_TO_A_COMMONER"));
           notice(
-            "Awkward",
-            "Your compliment came out wrong, and the press says you were flirting with a commoner.",
+            FL_I18N.L("WAR_AND_AWKWARD"),
+            L("ROYALTY_AND_YOUR_COMPLIMENT_CAME_OUT_WRONG"),
           );
         },
       ],
       [
-        `Punish ${objWord}`,
+        FL_I18N.L("ROYALTY_AND_PUNISH", { OBJ_WORD: objWord }),
         () => {
           royRespect(-rint(4, 8));
           adjustFame(chance(0.5) ? -rint(1, 4) : rint(1, 3));
-          say(`I had a commoner punished for calling me the greatest ${rankWord} of all time.`);
+          say(L("ROYALTY_AND_I_HAD_A_COMMONER_PUNISHED", { RANK_WORD: rankWord }));
           notice(
-            "Off to the dungeon",
-            "You had the commoner thrown in the dungeon for speaking out of turn.",
+            L("ROYALTY_AND_OFF_TO_THE_DUNGEON"),
+            L("ROYALTY_AND_YOU_HAD_THE_COMMONER_THROWN"),
           );
         },
       ],
       [
-        `Ignore ${objWord}`,
+        FL_I18N.L("ROYALTY_AND_IGNORE", { OBJ_WORD: objWord }),
         () => {
           if (chance(0.7)) {
-            say("I ignored a commoner who sang my praises.");
+            say(L("ROYALTY_AND_I_IGNORED_A_COMMONER_WHO"));
           } else {
             royRespect(-rint(2, 5));
             adjustFame(-rint(1, 4));
-            say("I ignored a commoner who praised me, and the press called me heartless.");
+            say(L("ROYALTY_AND_I_IGNORED_A_COMMONER_WHO_2"));
             notice(
-              "Cold shoulder",
-              "The press caught you ignoring an adoring commoner and called you cold and heartless.",
+              L("LIFE_AND_COLD_SHOULDER"),
+              L("ROYALTY_AND_THE_PRESS_CAUGHT_YOU_IGNORING"),
             );
           }
         },
       ],
       [
-        `Reward ${objWord}`,
+        FL_I18N.L("ROYALTY_AND_REWARD", { OBJ_WORD: objWord }),
         () => {
           if (chance(0.7)) {
             royRespect(rint(2, 5));
             adjustFame(rint(1, 3));
-            say(`I rewarded a commoner who ${praise.replace("you are", "I am")}.`);
+            say(L("ROYALTY_AND_I_REWARDED_A_COMMONER_WHO", { REPLACE: praise.replace("you are", "I am") }));
             return notice(
-              "You shall be rewarded",
-              `You rewarded a commoner with ${any(["a giant bear hug", "a bag of gold coins", "a royal knighthood", "a tour of the palace"])} after ${subj} ${praise}.`,
+              L("ROYALTY_AND_YOU_SHALL_BE_REWARDED"),
+              L("ROYALTY_AND_YOU_REWARDED_A_COMMONER_WITH", { ANY: any([L("ROYALTY_AND_A_GIANT_BEAR_HUG"), L("ROYALTY_AND_A_BAG_OF_GOLD_COINS"), L("ROYALTY_AND_A_ROYAL_KNIGHTHOOD"), L("ROYALTY_AND_A_TOUR_OF_THE_PALACE")]), SUBJ: subj, PRAISE: praise }),
             );
           }
           royRespect(-rint(3, 8));
           adjustFame(-rint(3, 8));
-          say("A commoner I rewarded turned out to be a tabloid reporter.");
+          say(L("ROYALTY_AND_A_COMMONER_I_REWARDED_TURNED"));
           notice(
-            "Played for a fool",
-            "The commoner you rewarded turned out to be a tabloid reporter, and the story made you look like a fool.",
+            L("ROYALTY_AND_PLAYED_FOR_A_FOOL"),
+            L("ROYALTY_AND_THE_COMMONER_YOU_REWARDED_TURNED"),
           );
         },
       ],
@@ -1103,11 +1110,12 @@ function openRoyalty() {
     return openActivities();
   }
   syncProfile();
-  sTitle.textContent = "ROYALTY";
+  sTitle.textContent = FL_I18N.L("ROYALTY_AND_ROYALTY");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
-  sList.innerHTML = `<div class="row" data-rinfo="1"><img src="${ROY_RANKS[royal.rank].ico}"><div class="t"><b>${royal.title}</b>${sBar("Respect", royal.respect)}</div>${DOTS}</div>\n      <div class="sec">Activities</div>${ROY_ACTS.map(
+  sList.innerHTML = `<div class="row" data-rinfo="1"><img src="${ROY_RANKS[royal.rank].ico}"><div class="t"><b>${royal.title}</b>${sBar(FL_I18N.L("SETUP_AND_RESPECT"), royal.respect)}</div>${DOTS}</div>
+      <div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>${ROY_ACTS.map(
     ([rowId, label, icon, extra, minAge]) => {
       const allowed = state.age >= minAge && !state.prison;
       return `<div class="row${allowed ? "" : " dis"}"${allowed ? ` data-ra="${rowId}"` : ""}><img src="${label}"><div class="t"><b>${icon}</b><span>${extra}</span></div>${allowed ? DOTS : ""}</div>`;
@@ -1121,7 +1129,7 @@ function openRoyalty() {
 function royalInfo() {
   const royal = state.royal;
   jCard({
-    tag: "You",
+    tag: FL_I18N.L("JOBS_AND_YOU"),
     person: {
       name: royal.title,
       look: state.look,
@@ -1132,14 +1140,14 @@ function royalInfo() {
     title: royal.title,
     close: true,
     rows: [
-      ["Title", royal.title],
-      ["Country", COUNTRIES[state.country][0]],
-      ["Acquired", royal.acquired],
-      ["Royal Salary", usd(royal.salary)],
-      ["Years Served", royal.years],
-      ["Estate", royal.estate],
+      [FL_I18N.L("JOBS_AND_TITLE"), royal.title],
+      [FL_I18N.L("RELATIONSHIPS_AND_COUNTRY"), COUNTRIES[state.country][0]],
+      [FL_I18N.L("ROYALTY_AND_ACQUIRED"), royal.acquired],
+      [L("ROYALTY_AND_ROYAL_SALARY"), usd(royal.salary)],
+      [L("WAR_AND_YEARS_SERVED"), royal.years],
+      [FL_I18N.L("SPEND_EVENTS_ESTATE"), royal.estate],
     ],
-    bars: [["Respect", royal.respect]],
+    bars: [[FL_I18N.L("SETUP_AND_RESPECT"), royal.respect]],
   });
 }
 const ROY_DO = {
@@ -1149,14 +1157,14 @@ const ROY_DO = {
   honorific() {
     const royal = state.royal;
     jCard({
-      tag: "Royalty",
+      tag: FL_I18N.L("TIMBER_METALS_ROYALTY"),
       iconSrc: "royal/honorific.png",
-      title: "Honorific",
+      title: FL_I18N.L("ROYALTY_AND_HONORIFIC"),
       close: true,
-      lead: `Choose how you want to be addressed today!<div class="roy-pick"><label>Pick your honorific:</label><select id="royHon">${ROY_HONORIFICS.map((hon) => `<option${hon === royal.honorific ? " selected" : ""}>${hon}</option>`).join("")}</select></div>`,
+      lead: `${FL_I18N.L("ROYALTY_AND_CHOOSE_HOW_YOU_WANT_TO")}<div class="roy-pick"><label>${FL_I18N.L("ROYALTY_AND_PICK_YOUR_HONORIFIC")}</label><select id="royHon">${ROY_HONORIFICS.map((hon) => `<option${hon === royal.honorific ? " selected" : ""}>${hon}</option>`).join("")}</select></div>`,
       choices: [
         [
-          "That sounds right",
+          L("ROYALTY_AND_THAT_SOUNDS_RIGHT"),
           () => {
             const chosen2 = (document.getElementById("royHon") || {}).value || royal.honorific;
             const tooHigh = chosen2 === "Your majesty" && royal.rank !== "monarch";
@@ -1164,12 +1172,12 @@ const ROY_DO = {
             if (tooHigh) {
               royRespect(-rint(1, 3));
             }
-            say(`I asked to be addressed as "${chosen2}".`);
+            say(L("ROYALTY_AND_I_ASKED_TO_BE_ADDRESSED", { CHOSEN2: chosen2 }));
             notice(
-              tooHigh ? "Delusions of grandeur" : "As you wish",
+              tooHigh ? L("ROYALTY_AND_DELUSIONS_OF_GRANDEUR") : L("ROYALTY_AND_AS_YOU_WISH"),
               tooHigh
-                ? `You demanded to be called "${chosen2}". People are rolling their eyes.`
-                : `From now on, everyone will address you as "${chosen2}".`,
+                ? L("ROYALTY_AND_YOU_DEMANDED_TO_BE_CALLED", { CHOSEN2: chosen2 })
+                : L("ROYALTY_AND_FROM_NOW_ON_EVERYONE_WILL", { CHOSEN2: chosen2 }),
               royRefresh,
               true,
             );
@@ -1181,7 +1189,7 @@ const ROY_DO = {
   law() {
     const royal = state.royal;
     if (royal.lawAt === state.age) {
-      return notice("Law Review", "You've already weighed in on a proposed law this year.", null, true);
+      return notice(L("ROYALTY_AND_LAW_REVIEW"), L("ROYALTY_AND_YOU_VE_ALREADY_WEIGHED_IN"), null, true);
     }
     const [law, lawType, lawScope, lawAgain] = pickR(ROY_LAWS);
     const lawTitle = typeof law == "function" ? law() : law;
@@ -1205,19 +1213,19 @@ const ROY_DO = {
       renderStats();
       royRefresh();
       say(
-        `I ${support ? "supported" : "denounced"} a proposed law to ${lawTitle[0].toLowerCase() + lawTitle.slice(1)}. ${agree ? "The public agreed with me." : "The public disagreed with me."}`,
+        L("ROYALTY_AND_I_A_PROPOSED_LAW_TO", { VALUE: support ? "supported" : "denounced", VALUE_2: lawTitle[0].toLowerCase() + lawTitle.slice(1), VALUE_3: agree ? L("ROYALTY_AND_THE_PUBLIC_AGREED_WITH_ME") : L("ROYALTY_AND_THE_PUBLIC_DISAGREED_WITH_ME") }),
       );
     };
     jCard({
-      tag: "Royalty",
+      tag: FL_I18N.L("TIMBER_METALS_ROYALTY"),
       iconSrc: "royal/law.png",
-      title: "Law",
+      title: FL_I18N.L("AVATAR_AND_LAW"),
       close: true,
-      lead: `Offer your support for a new law that has been proposed in ${theLand()}.<br><br>What will you do?`,
-      rows: [["Proposed Law", lawTitle]],
+      lead: `${FL_I18N.L("ROYALTY_AND_OFFER_YOUR_SUPPORT_FOR_A", { THE_LAND: theLand() })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+      rows: [[L("ROYALTY_AND_PROPOSED_LAW"), lawTitle]],
       choices: [
-        ["Support it", () => vote(true)],
-        ["Denounce it", () => vote(false)],
+        [L("ROYALTY_AND_SUPPORT_IT"), () => vote(true)],
+        [L("ROYALTY_AND_DENOUNCE_IT"), () => vote(false)],
       ],
     });
   },
@@ -1241,7 +1249,7 @@ const ROY_DO = {
     notice(service, serviceText, royRefresh, true);
   },
   disservice() {
-    iosConfirm("Confirm", "Are you sure you want to perform a public disservice?", () => {
+    iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("ROYALTY_AND_ARE_YOU_SURE_YOU_WANT"), () => {
       const [chaos, chaosLine] = pickR(ROY_CHAOS);
       royRespect(-rint(3, 8));
       fx(
@@ -1258,7 +1266,7 @@ const ROY_DO = {
           .replace(/\.?$/, "."),
       );
       notice(
-        "Watching the world burn",
+        L("ROYALTY_AND_WATCHING_THE_WORLD_BURN"),
         chaos,
         () => {
           royRefresh();
@@ -1273,23 +1281,23 @@ const ROY_DO = {
   celebrity() {
     const royal = state.royal;
     if (royal.celebAt === state.age) {
-      return notice("Celebrity", "You've already mingled with the stars this year.", null, true);
+      return notice(FL_I18N.L("ACCOUNT_MARKET_CELEBRITY"), L("ROYALTY_AND_YOU_VE_ALREADY_MINGLED_WITH"), null, true);
     }
     royal.celebAt = state.age;
     const celeb = person(25, 70);
     const celebName = celeb.full;
-    const possessive2 = celeb.g === "m" ? "His" : "Her";
+    const possessive2 = celeb.g === "m" ? FL_I18N.L("WAR_AND_HIS") : FL_I18N.L("WAR_AND_HER");
     const [outing, doing] = pickR(ROY_CELEB_OUTINGS);
     state.art;
     jCard({
-      tag: "Royalty",
+      tag: FL_I18N.L("TIMBER_METALS_ROYALTY"),
       iconSrc: "royal/celebrity.png",
       title: celebName,
       surprise: true,
-      lead: `${celebName} invites you to ${outing}.<br><br>What will you say?`,
+      lead: `${FL_I18N.L("ROYALTY_AND_INVITES_YOU_TO", { CELEB_NAME: celebName, OUTING: outing })}<br><br>${FL_I18N.L("ROYALTY_AND_WHAT_WILL_YOU_SAY")}`,
       choices: [
         [
-          "I'd love to",
+          L("ROYALTY_AND_I_D_LOVE_TO"),
           () => {
             const enjoyment = rint(15, 100);
             const enjoymentTwo = rint(15, 100);
@@ -1299,21 +1307,21 @@ const ROY_DO = {
               },
               "",
             );
-            say(`I ${doing} with the ${pickR(ROY_CELEB_JOBS)} ${celebName}.`);
+            say(L("ROYALTY_AND_I_WITH_THE", { DOING: doing, PICK_R: pickR(ROY_CELEB_JOBS), CELEB_NAME: celebName }));
             notice(
               pickR([
-                "No autographs, okay?",
+                L("ROYALTY_AND_NO_AUTOGRAPHS_OKAY"),
                 "Star-studded",
-                "Paparazzi everywhere",
-                "Living the dream",
-                "Brush with fame",
+                L("ROYALTY_AND_PAPARAZZI_EVERYWHERE"),
+                L("ROYALTY_AND_LIVING_THE_DREAM"),
+                L("ROYALTY_AND_BRUSH_WITH_FAME"),
               ]),
-              `You ${doing} with ${celebName}.`,
+              L("ROYALTY_AND_YOU_WITH", { DOING: doing, CELEB_NAME: celebName }),
               royRefresh,
               true,
               `<div class="ev-bars nb">${[
-                ["Your Enjoyment", enjoyment],
-                [`${possessive2} Enjoyment`, enjoymentTwo],
+                [L("RELATIONSHIPS_AND_YOUR_ENJOYMENT"), enjoyment],
+                [FL_I18N.L("ROYALTY_AND_ENJOYMENT", { POSSESSIVE2: possessive2 }), enjoymentTwo],
               ]
                 .map(
                   ([label, value]) =>
@@ -1324,7 +1332,7 @@ const ROY_DO = {
           },
         ],
         [
-          "Absolutely not",
+          L("22B_NIGHTLIFE_ABSOLUTELY_NOT"),
           () => {
             if (chance(0.3)) {
               fx(
@@ -1334,14 +1342,14 @@ const ROY_DO = {
                 "",
               );
             }
-            say(`I bluntly turned down an invitation from ${celebName}.`);
-            notice("Hard pass", `You turned down ${celebName}'s invitation.`, royRefresh, true);
+            say(L("ROYALTY_AND_I_BLUNTLY_TURNED_DOWN_AN", { CELEB_NAME: celebName }));
+            notice(L("22B_NIGHTLIFE_HARD_PASS"), L("ROYALTY_AND_YOU_TURNED_DOWN_S_INVITATION", { CELEB_NAME: celebName }), royRefresh, true);
           },
         ],
         [
-          "Maybe some other time",
+          L("ROYALTY_AND_MAYBE_SOME_OTHER_TIME"),
           () => {
-            notice("Rain check", `You told ${celebName} you'd love to some other time.`, royRefresh, true);
+            notice(L("ROYALTY_AND_RAIN_CHECK"), L("ROYALTY_AND_YOU_TOLD_YOU_D_LOVE", { CELEB_NAME: celebName }), royRefresh, true);
           },
         ],
       ],
@@ -1364,18 +1372,18 @@ const ROY_DO = {
       })),
     ].slice(0, 8);
     if (!relatives.length) {
-      return notice("Execute", "There's nobody you can have executed right now.", null, true);
+      return notice(FL_I18N.L("ROYALTY_AND_EXECUTE"), L("ROYALTY_AND_THERE_S_NOBODY_YOU_CAN"), null, true);
     }
     jCard({
-      tag: "Royalty",
+      tag: FL_I18N.L("TIMBER_METALS_ROYALTY"),
       iconSrc: "royal/execute.png",
-      title: "Execute",
+      title: FL_I18N.L("ROYALTY_AND_EXECUTE"),
       close: true,
-      lead: "Who would you like to have executed?",
+      lead: L("ROYALTY_AND_WHO_WOULD_YOU_LIKE_TO"),
       choices: relatives.map((entry) => [
         `${entry.name} (${capFirst(entry.label)})`,
         () =>
-          iosConfirm("Confirm", `Are you sure you want to have ${entry.name} executed?`, () => {
+          iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("ROYALTY_AND_ARE_YOU_SURE_YOU_WANT_2", { NAME: entry.name }), () => {
             if (entry.friend) {
               state.friends.splice(state.friends.indexOf(entry.p), 1);
             } else {
@@ -1389,13 +1397,13 @@ const ROY_DO = {
                 kin.rel = clamp(kin.rel - rint(5, 15));
               }
             });
-            say(`I had my ${entry.label}, ${entry.name}, executed.`);
+            say(L("ROYALTY_AND_I_HAD_MY_EXECUTED", { LABEL: entry.label, NAME: entry.name }));
             notice(
-              "Off with their head!",
-              `${entry.name} was executed by order of the crown.`,
+              L("ROYALTY_AND_OFF_WITH_THEIR_HEAD"),
+              L("ROYALTY_AND_WAS_EXECUTED_BY_ORDER_OF", { NAME: entry.name }),
               () => {
                 royRefresh();
-                royalExecuted(`your own ${entry.label}, ${entry.name},`, true);
+                royalExecuted(L("ROYALTY_AND_YOUR_OWN", { LABEL: entry.label, NAME: entry.name }), true);
               },
               true,
             );
@@ -1404,15 +1412,15 @@ const ROY_DO = {
     });
   },
   abdicate() {
-    iosConfirm("Confirm", "Are you sure you want to abdicate your title?", () => {
+    iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("ROYALTY_AND_ARE_YOU_SURE_YOU_WANT_3"), () => {
       const royal = state.royal;
-      say(`I abdicated my title as the ${royal.title}.`);
+      say(L("ROYALTY_AND_I_ABDICATED_MY_TITLE_AS", { TITLE: royal.title }));
       royal.abdicated = true;
       royal.respect = 0;
       royal.salary = 0;
       notice(
-        "Abdicated",
-        `You relinquished your title. You are no longer the ${royal.title}.`,
+        FL_I18N.L("ROYALTY_AND_ABDICATED"),
+        L("ROYALTY_AND_YOU_RELINQUISHED_YOUR_TITLE_YOU", { TITLE: royal.title }),
         royRefresh,
         true,
       );
@@ -1466,15 +1474,15 @@ function royalOutrage(reason, kind) {
   const isText = typeof kind == "string";
   const always = kind === true;
   jCard({
-    tag: "Royalty",
+    tag: FL_I18N.L("TIMBER_METALS_ROYALTY"),
     iconSrc: "emoji/1f92c.png",
-    title: "Public Outrage",
+    title: L("ROYALTY_AND_PUBLIC_OUTRAGE"),
     surprise: true,
-    lead: `${isText ? reason : always ? `The public is denouncing you for ${reason}.` : `Journalists across the country have spoken out about you for ${reason}.`}<br><br>What will you do?`,
-    bars: [["Their Anger", Math.min(100, heat), "#b3261e"]],
+    lead: `${isText ? reason : always ? L("ROYALTY_AND_THE_PUBLIC_IS_DENOUNCING_YOU", { REASON: reason }) : L("ROYALTY_AND_JOURNALISTS_ACROSS_THE_COUNTRY_HAVE", { REASON: reason })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+    bars: [[L("ROYALTY_AND_THEIR_ANGER"), Math.min(100, heat), "#b3261e"]],
     choices: [
       [
-        isText || always ? "Apologize" : "Apologize for my actions",
+        isText || always ? FL_I18N.L("FIGHT_EVENTS_APOLOGIZE") : L("DEATH_AND_APOLOGIZE_FOR_MY_ACTIONS"),
         () => {
           const lucky = chance(heat < 50 ? 0.65 : 0.35);
           const lost = rint(...tabloid);
@@ -1483,21 +1491,21 @@ function royalOutrage(reason, kind) {
           renderStats();
           if (lucky) {
             royalNow.trust = state.age;
-            say("I publicly apologized, and the public began to forgive me.");
+            say(L("ROYALTY_AND_I_PUBLICLY_APOLOGIZED_AND_THE"));
             notice(
-              "Apology accepted",
-              "The public accepted your apology, but some damage has been done.",
+              L("ROYALTY_AND_APOLOGY_ACCEPTED"),
+              L("ROYALTY_AND_THE_PUBLIC_ACCEPTED_YOUR_APOLOGY"),
               royRefresh,
               true,
             );
           } else {
-            say("I publicly apologized, but nobody bought it.");
-            notice("Too little, too late", "Nobody believed your apology.", royRefresh, true);
+            say(L("ROYALTY_AND_I_PUBLICLY_APOLOGIZED_BUT_NOBODY"));
+            notice(L("ROYALTY_AND_TOO_LITTLE_TOO_LATE"), L("ROYALTY_AND_NOBODY_BELIEVED_YOUR_APOLOGY"), royRefresh, true);
           }
         },
       ],
       [
-        "Denounce the criticism",
+        L("ROYALTY_AND_DENOUNCE_THE_CRITICISM"),
         () => {
           royRespect(-rint(...mob));
           royFame(-rint(...shock));
@@ -1511,12 +1519,12 @@ function royalOutrage(reason, kind) {
           if (heat >= 45 || royalNow.defiance >= 3) {
             royalNow.backlash = state.age;
             royalNow.backlashFor =
-              "denouncing the people who criticized you" + (isText ? "" : ` for ${reason}`);
+              L("ROYALTY_AND_DENOUNCING_THE_PEOPLE_WHO_CRITICIZED") + (isText ? "" : ` for ${reason}`);
           }
-          say("I publicly denounced my critics.");
+          say(L("ROYALTY_AND_I_PUBLICLY_DENOUNCED_MY_CRITICS"));
           notice(
-            "Nobody asked what you thought",
-            "You publicly denounced your critics. The public is angrier than ever.",
+            L("ROYALTY_AND_NOBODY_ASKED_WHAT_YOU_THOUGHT"),
+            L("ROYALTY_AND_YOU_PUBLICLY_DENOUNCED_YOUR_CRITICS"),
             royRefresh,
             true,
           );
@@ -1530,27 +1538,27 @@ function royalOutrage(reason, kind) {
 // =================================================================================================
 const ROY_BOOKS = {
   memoir: [
-    "Behind the Palace Doors",
-    "Crowned and Confused",
-    "My Royal Life",
-    "The Spare Heir",
-    "Tiaras and Tears",
-    "Off With Their Heads",
+    L("ROYALTY_AND_BEHIND_THE_PALACE_DOORS"),
+    L("ROYALTY_AND_CROWNED_AND_CONFUSED"),
+    L("ROYALTY_AND_MY_ROYAL_LIFE"),
+    L("ROYALTY_AND_THE_SPARE_HEIR"),
+    L("ROYALTY_AND_TIARAS_AND_TEARS"),
+    L("ROYALTY_AND_OFF_WITH_THEIR_HEADS"),
   ],
   kids: [
-    "The Little Corgi Who Wanted a Crown",
-    "Princess Pickle Goes to School",
-    "The Royal Bedtime Book",
-    "Teddy Bears at the Palace",
+    L("ROYALTY_AND_THE_LITTLE_CORGI_WHO_WANTED"),
+    L("ROYALTY_AND_PRINCESS_PICKLE_GOES_TO_SCHOOL"),
+    L("ROYALTY_AND_THE_ROYAL_BEDTIME_BOOK"),
+    L("ROYALTY_AND_TEDDY_BEARS_AT_THE_PALACE"),
   ],
-  cook: ["Fit for a King", "The Palace Kitchen", "Royal Roasts", "Tea Time at the Castle"],
+  cook: [L("ROYALTY_AND_FIT_FOR_A_KING"), L("ROYALTY_AND_THE_PALACE_KITCHEN"), L("ROYALTY_AND_ROYAL_ROASTS"), L("ROYALTY_AND_TEA_TIME_AT_THE_CASTLE")],
 };
 const royPay = (lo, hi) =>
   Math.round((rint(lo, hi) * (1 + (state.art.fameOn ? state.art.fame : 0) / 50)) / 1000) * 1000;
 const once = (key, text) => {
   const royal = state.royal;
   if (royal[key] === state.age) {
-    notice(text, "You've already done that this year.", null, true);
+    notice(text, L("CRIME_AND_YOU_VE_ALREADY_DONE_THAT"), null, true);
     return false;
   } else {
     royal[key] = state.age;
@@ -1560,30 +1568,30 @@ const once = (key, text) => {
 };
 function royalBook() {
   state.royal;
-  if (!once("bookAt", "Write a Book")) {
+  if (!once("bookAt", L("TIMBER_METALS_WRITE_A_BOOK"))) {
     return;
   }
   const publish = (kind, lo, hi) => {
     const title = pickR(ROY_BOOKS[kind]);
     const pay = royPay(lo, hi);
-    const kindWord = kind === "memoir" ? "tell-all memoir" : kind === "kids" ? "children's book" : "cookbook";
+    const kindWord = kind === "memoir" ? "tell-all memoir" : kind === "kids" ? L("ROYALTY_AND_CHILDREN_S_BOOK") : "cookbook";
     state.money += pay;
     royFame(kind === "memoir" ? rint(3, 6) : rint(1, 2));
     if (kind === "kids") {
       royRespect(rint(1, 3));
     }
     renderStats();
-    say(`I published a ${kindWord}, "${title}", and earned ${usd(pay)}.`);
+    say(L("ROYALTY_AND_I_PUBLISHED_A_AND_EARNED", { KIND_WORD: kindWord, TITLE: title, USD: usd(pay) }));
     const memoir = kind === "memoir" && chance(0.8);
     notice(
-      kind === "memoir" ? "Bestseller" : "Published",
-      `Your ${kindWord}, "${title}", was published and earned you ${usd(pay)}.`,
+      kind === "memoir" ? FL_I18N.L("ROYALTY_AND_BESTSELLER") : FL_I18N.L("ROYALTY_AND_PUBLISHED"),
+      L("ROYALTY_AND_YOUR_WAS_PUBLISHED_AND_EARNED", { KIND_WORD: kindWord, TITLE: title, USD: usd(pay) }),
       () => {
         royRefresh();
         if (memoir) {
           queuePopup(() =>
             royalOutrage(
-              `Journalists across the country have condemned you for profiting from your royal celebrity with your new book, "${title}".`,
+              L("ROYALTY_AND_JOURNALISTS_ACROSS_THE_COUNTRY_HAVE_2", { TITLE: title }),
               "book",
             ),
           );
@@ -1593,25 +1601,25 @@ function royalBook() {
     );
   };
   jCard({
-    tag: "Royalty",
+    tag: FL_I18N.L("TIMBER_METALS_ROYALTY"),
     iconSrc: "royal/book.png",
-    title: "Write a Book",
+    title: L("TIMBER_METALS_WRITE_A_BOOK"),
     close: true,
-    lead: "Publishers are lining up to sign a royal author.<br><br>What kind of book will you write?",
+    lead: `${FL_I18N.L("ROYALTY_AND_PUBLISHERS_ARE_LINING_UP_TO")}<br><br>${FL_I18N.L("ROYALTY_AND_WHAT_KIND_OF_BOOK_WILL")}`,
     choices: [
-      ["A tell-all memoir", () => publish("memoir", 200000, 2000000)],
-      ["A children's book", () => publish("kids", 20000, 150000)],
-      ["A royal cookbook", () => publish("cook", 30000, 250000)],
+      [L("ROYALTY_AND_A_TELL_ALL_MEMOIR"), () => publish("memoir", 200000, 2000000)],
+      [L("ROYALTY_AND_A_CHILDREN_S_BOOK"), () => publish("kids", 20000, 150000)],
+      [L("ROYALTY_AND_A_ROYAL_COOKBOOK"), () => publish("cook", 30000, 250000)],
     ],
   });
 }
-const ROY_MAGS = ["Playboy", "Vanity Fair", "Rolling Stone", "GQ", "Esquire", "Vogue", "Tatler"];
+const ROY_MAGS = [FL_I18N.L("ROYALTY_AND_PLAYBOY"), L("ROYALTY_AND_VANITY_FAIR"), L("ROYALTY_AND_ROLLING_STONE"), "GQ", FL_I18N.L("ROYALTY_AND_ESQUIRE"), FL_I18N.L("ROYALTY_AND_VOGUE"), FL_I18N.L("ROYALTY_AND_TATLER")];
 function royalMagazine() {
-  if (!once("shootAt", "Photo Shoot")) {
+  if (!once("shootAt", L("ROYALTY_AND_PHOTO_SHOOT"))) {
     return;
   }
   const mag = pickR(ROY_MAGS.filter((name) => name !== "Playboy"));
-  const pick = pickR(["Playboy", mag]);
+  const pick = pickR([FL_I18N.L("ROYALTY_AND_PLAYBOY"), mag]);
   const shoot = (kind) => {
     const fee = royPay(
       ...(kind === "nude" ? [100000, 1500000] : kind === "swim" ? [40000, 400000] : [10000, 120000]),
@@ -1625,23 +1633,23 @@ function royalMagazine() {
     renderStats();
     const shootName =
       kind === "nude"
-        ? "a nude photo shoot"
+        ? L("ROYALTY_AND_A_NUDE_PHOTO_SHOOT")
         : kind === "swim"
-          ? "a swimsuit photo shoot"
-          : "a royal portrait";
-    say(`I posed for ${shootName} in ${where} and was paid ${usd(fee)}.`);
+          ? L("ROYALTY_AND_A_SWIMSUIT_PHOTO_SHOOT")
+          : L("ROYALTY_AND_A_ROYAL_PORTRAIT");
+    say(L("ROYALTY_AND_I_POSED_FOR_IN_AND", { SHOOT_NAME: shootName, WHERE: where, USD: usd(fee) }));
     const wantsPopup = kind === "nude" || (kind === "swim" && chance(0.25));
     notice(
-      "Cover star",
-      `You posed for ${shootName} in ${where} and were paid ${usd(fee)}.`,
+      L("ROYALTY_AND_COVER_STAR"),
+      L("ROYALTY_AND_YOU_POSED_FOR_IN_AND", { SHOOT_NAME: shootName, WHERE: where, USD: usd(fee) }),
       () => {
         royRefresh();
         if (wantsPopup) {
           queuePopup(() =>
             royalOutrage(
               kind === "nude"
-                ? `The public is outraged that a member of the royal family posed nude in ${where}.`
-                : `The public thinks your swimsuit shoot in ${where} was beneath a member of the royal family.`,
+                ? L("ROYALTY_AND_THE_PUBLIC_IS_OUTRAGED_THAT", { WHERE: where })
+                : L("ROYALTY_AND_THE_PUBLIC_THINKS_YOUR_SWIMSUIT", { WHERE: where }),
               "magazine",
             ),
           );
@@ -1651,76 +1659,76 @@ function royalMagazine() {
     );
   };
   jCard({
-    tag: "Royalty",
+    tag: FL_I18N.L("TIMBER_METALS_ROYALTY"),
     iconSrc: "royal/photoshoot.png",
-    title: "Photo Shoot",
+    title: L("ROYALTY_AND_PHOTO_SHOOT"),
     close: true,
-    lead: `${mag} wants you for a photo shoot.<br><br>What kind of shoot will you do?`,
+    lead: `${FL_I18N.L("ROYALTY_AND_WANTS_YOU_FOR_A_PHOTO", { MAG: mag })}<br><br>${FL_I18N.L("ROYALTY_AND_WHAT_KIND_OF_SHOOT_WILL")}`,
     choices: [
-      ["A classy royal portrait", () => shoot("classy")],
-      ["A swimsuit shoot", () => shoot("swim")],
-      ["A nude shoot", () => shoot("nude")],
+      [L("ROYALTY_AND_A_CLASSY_ROYAL_PORTRAIT"), () => shoot("classy")],
+      [L("ROYALTY_AND_A_SWIMSUIT_SHOOT"), () => shoot("swim")],
+      [L("ROYALTY_AND_A_NUDE_SHOOT"), () => shoot("nude")],
     ],
   });
 }
 const ROY_SHOWS = [
-  "Late Night Live",
-  "The Morning Couch",
-  "Tonight with Tyler",
-  "The Chat Show",
-  "Weekend Gossip Hour",
-  "Sunday Night Talk",
+  L("ROYALTY_AND_LATE_NIGHT_LIVE"),
+  L("ROYALTY_AND_THE_MORNING_COUCH"),
+  L("ROYALTY_AND_TONIGHT_WITH_TYLER"),
+  L("ROYALTY_AND_THE_CHAT_SHOW"),
+  L("ROYALTY_AND_WEEKEND_GOSSIP_HOUR"),
+  L("ROYALTY_AND_SUNDAY_NIGHT_TALK"),
 ];
 function royalTalkShow() {
-  if (!once("talkAt", "Talk Show")) {
+  if (!once("talkAt", L("ROYALTY_AND_TALK_SHOW"))) {
     return;
   }
   const show = pickR(ROY_SHOWS);
   jCard({
-    tag: "Royalty",
+    tag: FL_I18N.L("TIMBER_METALS_ROYALTY"),
     iconSrc: "royal/talkshow.png",
     title: show,
     close: true,
-    lead: `You've been invited to appear on ${show}.<br><br>What will you talk about?`,
+    lead: `${FL_I18N.L("ROYALTY_AND_YOU_VE_BEEN_INVITED_TO", { SHOW: show })}<br><br>${FL_I18N.L("ROYALTY_AND_WHAT_WILL_YOU_TALK_ABOUT")}`,
     choices: [
       [
-        "Your charity work",
+        L("ROYALTY_AND_YOUR_CHARITY_WORK"),
         () => {
           royRespect(rint(1, 3));
           royFame(rint(1, 3));
           renderStats();
-          say(`I talked about my charity work on ${show}.`);
-          notice("Good press", "You talked about your charity work. Viewers loved it.", royRefresh, true);
+          say(L("ROYALTY_AND_I_TALKED_ABOUT_MY_CHARITY", { SHOW: show }));
+          notice(L("ROYALTY_AND_GOOD_PRESS"), L("ROYALTY_AND_YOU_TALKED_ABOUT_YOUR_CHARITY"), royRefresh, true);
         },
       ],
       [
-        "Embarrassing royal stories",
+        L("ROYALTY_AND_EMBARRASSING_ROYAL_STORIES"),
         () => {
           royFame(rint(2, 5));
           royRespect(-rint(0, 3));
           renderStats();
-          say(`I told embarrassing royal stories on ${show}.`);
+          say(L("ROYALTY_AND_I_TOLD_EMBARRASSING_ROYAL_STORIES", { SHOW: show }));
           notice(
-            "Ratings gold",
-            "You told embarrassing stories about the royal family. The audience howled, but the palace is not amused.",
+            L("ROYALTY_AND_RATINGS_GOLD"),
+            L("ROYALTY_AND_YOU_TOLD_EMBARRASSING_STORIES_ABOUT"),
             royRefresh,
             true,
           );
         },
       ],
       [
-        "Promote your royal agenda",
+        L("ROYALTY_AND_PROMOTE_YOUR_ROYAL_AGENDA"),
         () => {
           royFame(rint(1, 3));
           renderStats();
-          say(`I promoted my royal agenda on ${show}.`);
+          say(L("ROYALTY_AND_I_PROMOTED_MY_ROYAL_AGENDA", { SHOW: show }));
           notice(
-            "Soapbox",
-            `You used your time on ${show} to push your royal agenda.`,
+            FL_I18N.L("ROYALTY_AND_SOAPBOX"),
+            L("ROYALTY_AND_YOU_USED_YOUR_TIME_ON", { SHOW: show }),
             () => {
               royRefresh();
               if (chance(0.7)) {
-                queuePopup(() => royalOutrage("promoting your royal agenda on a talk show", true));
+                queuePopup(() => royalOutrage(L("ROYALTY_AND_PROMOTING_YOUR_ROYAL_AGENDA_ON"), true));
               }
             },
             true,
@@ -1740,7 +1748,7 @@ function royalExecuted(what, forced) {
     if (forced || chance(0.6)) {
       queuePopup(() =>
         royalOutrage(
-          `The public is horrified that you had ${what} executed${royal.executions > 1 ? `. It is the ${["", "", "second", "third", "fourth", "fifth"][royal.executions] || `${royal.executions}th`} execution you have ordered` : ""}.`,
+          L("ROYALTY_AND_THE_PUBLIC_IS_HORRIFIED_THAT", { WHAT: what, VALUE: royal.executions > 1 ? L("ROYALTY_AND_IT_IS_THE_EXECUTION_YOU", { VALUE: ["", "", "second", "third", "fourth", "fifth"][royal.executions] || `${royal.executions}th` }) : "" }),
           "execution",
         ),
       );
@@ -1759,14 +1767,14 @@ function royalRevolt() {
     royal.lowYears = 0;
     say(text);
     notice(
-      "Long live the crown",
+      L("ROYALTY_AND_LONG_LIVE_THE_CROWN"),
       `${text.replace(/^I /, "You ").replace(/\bmy\b/g, "your")}`,
       royRefresh,
       true,
     );
   };
   const overthrow = (exiled, prefix) => {
-    say(`I was overthrown as the ${royal.title}${exiled ? ` and exiled from ${land}` : ""}.`);
+    say(L("ROYALTY_AND_I_WAS_OVERTHROWN_AS_THE", { TITLE: royal.title, VALUE: exiled ? FL_I18N.L("ROYALTY_AND_AND_EXILED_FROM", { LAND: land }) : "" }));
     royal.abdicated = true;
     royal.deposed = true;
     royal.exiled = !!exiled;
@@ -1778,10 +1786,10 @@ function royalRevolt() {
     renderAvatar();
     renderStats();
     notice(
-      exiled ? "Exiled" : "Overthrown",
+      exiled ? FL_I18N.L("ROYALTY_AND_EXILED") : FL_I18N.L("ROYALTY_AND_OVERTHROWN"),
       exiled
-        ? `${prefix} You were stripped of your title and fortune and sent into exile.`
-        : `${prefix} You were stripped of your title and most of your fortune.`,
+        ? L("ROYALTY_AND_YOU_WERE_STRIPPED_OF_YOUR", { PREFIX: prefix })
+        : L("ROYALTY_AND_YOU_WERE_STRIPPED_OF_YOUR_2", { PREFIX: prefix }),
       royRefresh,
       true,
     );
@@ -1789,58 +1797,58 @@ function royalRevolt() {
   const pacify = (text) => {
     say(text);
     notice(
-      "Off with your head!",
+      L("ROYALTY_AND_OFF_WITH_YOUR_HEAD"),
       text.replace(/^I /, "You ").replace(/\bmy\b/g, "your"),
-      () => die("an angry mob"),
+      () => die(L("ROYALTY_AND_AN_ANGRY_MOB")),
       true,
     );
   };
   jCard({
-    tag: "Royalty",
+    tag: FL_I18N.L("TIMBER_METALS_ROYALTY"),
     iconSrc: "emoji/1f451.png",
-    title: "Royal Revolt",
+    title: L("ROYALTY_AND_ROYAL_REVOLT"),
     surprise: true,
-    lead: `A crowd of ${crowd} angry citizens has surrounded the palace. They are demanding that you surrender power immediately.<br><br>What will you do?`,
+    lead: `${FL_I18N.L("ROYALTY_AND_A_CROWD_OF_ANGRY_CITIZENS", { CROWD: crowd })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     bars: [
-      ["Respect", royal.respect],
-      ["Their Anger", rint(80, 100), "#b3261e"],
+      [FL_I18N.L("SETUP_AND_RESPECT"), royal.respect],
+      [L("ROYALTY_AND_THEIR_ANGER"), rint(80, 100), "#b3261e"],
     ],
     choices: [
       [
-        "Apologize",
+        FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"),
         () => {
           const roll = Math.random();
           if (roll < 0.35) {
-            return apology("I apologized to my people from the palace balcony, and the crowd went home.");
+            return apology(L("ROYALTY_AND_I_APOLOGIZED_TO_MY_PEOPLE"));
           } else if (roll < 0.9) {
-            return overthrow(chance(0.4), "Your apology fell on deaf ears.");
+            return overthrow(chance(0.4), L("ROYALTY_AND_YOUR_APOLOGY_FELL_ON_DEAF"));
           } else {
-            pacify("I apologized to the mob, but they stormed the palace anyway.");
+            pacify(L("ROYALTY_AND_I_APOLOGIZED_TO_THE_MOB"));
             return;
           }
         },
       ],
       [
-        "Insult the people",
+        L("ROYALTY_AND_INSULT_THE_PEOPLE"),
         () => {
           const roll = Math.random();
           if (roll < 0.12) {
-            return apology("I insulted the mob from the balcony, and they were too scared to stay.");
+            return apology(L("ROYALTY_AND_I_INSULTED_THE_MOB_FROM"));
           } else if (roll < 0.55) {
-            return overthrow(true, "Your insults only made the crowd angrier.");
+            return overthrow(true, L("ROYALTY_AND_YOUR_INSULTS_ONLY_MADE_THE"));
           } else {
-            pacify("I insulted the angry mob, and they stormed the palace.");
+            pacify(L("ROYALTY_AND_I_INSULTED_THE_ANGRY_MOB"));
             return;
           }
         },
       ],
       [
-        "Accept your fate",
+        L("MILEV_GENERAL_ACCEPT_YOUR_FATE"),
         () => {
           if (chance(0.92)) {
-            return overthrow(chance(0.5), "You gave up the throne without a fight.");
+            return overthrow(chance(0.5), L("ROYALTY_AND_YOU_GAVE_UP_THE_THRONE"));
           }
-          pacify("I surrendered to the mob, but they showed me no mercy.");
+          pacify(L("ROYALTY_AND_I_SURRENDERED_TO_THE_MOB"));
         },
       ],
     ],
@@ -1855,54 +1863,54 @@ function royalHonorificSlip() {
   const pronoun = commoner.him;
   const honorific = pickR(ROY_HONORIFICS.filter((hon) => hon !== royal.honorific));
   const setting = pickR([
-    `a waiter named ${commoner.full}`,
-    `a palace guard named ${commoner.full}`,
-    `a reporter named ${commoner.full}`,
-    `a tourist named ${commoner.full}`,
-    `a shopkeeper named ${commoner.full}`,
-    `the mayor, ${commoner.full}`,
+    L("ROYALTY_AND_A_WAITER_NAMED", { FULL: commoner.full }),
+    L("ROYALTY_AND_A_PALACE_GUARD_NAMED", { FULL: commoner.full }),
+    L("ROYALTY_AND_A_REPORTER_NAMED", { FULL: commoner.full }),
+    L("ROYALTY_AND_A_TOURIST_NAMED", { FULL: commoner.full }),
+    L("ROYALTY_AND_A_SHOPKEEPER_NAMED", { FULL: commoner.full }),
+    L("ROYALTY_AND_THE_MAYOR", { FULL: commoner.full }),
   ]);
   jCard({
-    tag: "Royalty",
+    tag: FL_I18N.L("TIMBER_METALS_ROYALTY"),
     iconSrc: "emoji/1f621.png",
-    title: "Incorrect Honorific",
+    title: L("ROYALTY_AND_INCORRECT_HONORIFIC"),
     surprise: true,
-    lead: `${pickR(["At a state banquet", "During a ribbon-cutting ceremony", "While touring a local factory", "On a royal walkabout", "At a charity gala"])}, ${setting} addressed you as "${honorific}" instead of "${royal.honorific}".<br><br>What will you do?`,
+    lead: `${FL_I18N.L("ROYALTY_AND_ADDRESSED_YOU_AS_INSTEAD_OF", { PICK_R: pickR([L("ROYALTY_AND_AT_A_STATE_BANQUET"), L("ROYALTY_AND_DURING_A_RIBBON_CUTTING_CEREMONY"), L("ROYALTY_AND_WHILE_TOURING_A_LOCAL_FACTORY"), L("ROYALTY_AND_ON_A_ROYAL_WALKABOUT"), L("ROYALTY_AND_AT_A_CHARITY_GALA")]), SETTING: setting, HONORIFIC: honorific, HONORIFIC_2: royal.honorific })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
       [
-        "Ignore it",
+        L("MILEV_GENERAL_IGNORE_IT"),
         () => {
           royRespect(rint(0, 2));
-          say(`I let it slide when someone called me "${honorific}".`);
+          say(L("ROYALTY_AND_I_LET_IT_SLIDE_WHEN", { HONORIFIC: honorific }));
           notice(
-            "Gracious",
-            `You let the mistake slide. ${capFirst(commoner.he)} was very relieved.`,
+            FL_I18N.L("ROYALTY_AND_GRACIOUS"),
+            L("ROYALTY_AND_YOU_LET_THE_MISTAKE_SLIDE", { CAP_FIRST: capFirst(commoner.he) }),
             royRefresh,
             true,
           );
         },
       ],
       [
-        `Insult ${pronoun}`,
+        FL_I18N.L("WAR_AND_INSULT_2", { PRONOUN: pronoun }),
         () => {
           royRespect(-rint(1, 3));
-          say(`I insulted ${commoner.full} for calling me "${honorific}".`);
+          say(L("ROYALTY_AND_I_INSULTED_FOR_CALLING_ME", { FULL: commoner.full, HONORIFIC: honorific }));
           notice(
-            "Royal tantrum",
-            `You told ${commoner.full} that ${commoner.he} ${pickR(["has the manners of a goat", "should go back to school", "is a disgrace to the kingdom"])}.`,
+            L("ROYALTY_AND_ROYAL_TANTRUM"),
+            L("ROYALTY_AND_YOU_TOLD_THAT", { FULL: commoner.full, HE: commoner.he, PICK_R: pickR([L("ROYALTY_AND_HAS_THE_MANNERS_OF_A"), L("ROYALTY_AND_SHOULD_GO_BACK_TO_SCHOOL"), L("ROYALTY_AND_IS_A_DISGRACE_TO_THE")]) }),
             royRefresh,
             true,
           );
         },
       ],
       [
-        `Have ${pronoun} imprisoned`,
+        L("ROYALTY_AND_HAVE_IMPRISONED", { PRONOUN: pronoun }),
         () => {
           royRespect(-rint(4, 8));
-          say(`I had ${commoner.full} imprisoned for calling me "${honorific}".`);
+          say(L("ROYALTY_AND_I_HAD_IMPRISONED_FOR_CALLING", { FULL: commoner.full, HONORIFIC: honorific }));
           notice(
-            "To the dungeon",
-            `You had ${commoner.full} thrown in the dungeon for getting your title wrong. People think you're a tyrant.`,
+            L("ROYALTY_AND_TO_THE_DUNGEON"),
+            L("ROYALTY_AND_YOU_HAD_THROWN_IN_THE", { FULL: commoner.full }),
             royRefresh,
             true,
           );
@@ -1911,16 +1919,16 @@ function royalHonorificSlip() {
       ...(royal.rank === "monarch"
         ? [
             [
-              `Have ${pronoun} executed`,
+              L("ROYALTY_AND_HAVE_EXECUTED", { PRONOUN: pronoun }),
               () => {
                 royRespect(-rint(10, 18));
-                say(`I had ${commoner.full} executed for calling me "${honorific}".`);
+                say(L("ROYALTY_AND_I_HAD_EXECUTED_FOR_CALLING", { FULL: commoner.full, HONORIFIC: honorific }));
                 notice(
-                  "Off with their head!",
-                  `${commoner.full} was executed for getting your title wrong. The whole kingdom is horrified.`,
+                  L("ROYALTY_AND_OFF_WITH_THEIR_HEAD"),
+                  L("ROYALTY_AND_WAS_EXECUTED_FOR_GETTING_YOUR", { FULL: commoner.full }),
                   () => {
                     royRefresh();
-                    royalExecuted(`${commoner.full} for getting your title wrong`, true);
+                    royalExecuted(L("ROYALTY_AND_FOR_GETTING_YOUR_TITLE_WRONG", { FULL: commoner.full }), true);
                   },
                   true,
                 );
@@ -1941,14 +1949,14 @@ function royalClassmate() {
   const subj = chum.he;
   const noun = royWord(royal.rank, PG()).toLowerCase();
   const line = pickR([
-    `you are the coolest ${noun} in the whole world`,
-    `you have the nicest crown ${subj} has ever seen`,
-    `it must be amazing being a real ${noun}`,
-    `you are ${chum.g === "m" ? "his" : "her"} favorite member of the royal family`,
-    "you are way smarter than everyone else in class",
+    L("ROYALTY_AND_YOU_ARE_THE_COOLEST_IN", { NOUN: noun }),
+    L("ROYALTY_AND_YOU_HAVE_THE_NICEST_CROWN", { SUBJ: subj }),
+    L("ROYALTY_AND_IT_MUST_BE_AMAZING_BEING", { NOUN: noun }),
+    L("ROYALTY_AND_YOU_ARE_FAVORITE_MEMBER_OF", { VALUE: chum.g === "m" ? "his" : "her" }),
+    L("ROYALTY_AND_YOU_ARE_WAY_SMARTER_THAN"),
   ]);
   jCard({
-    tag: "Classmate",
+    tag: FL_I18N.L("SALON_SURGERY_CLASSMATE"),
     person: {
       name: chum.full,
       look: chum.look,
@@ -1957,12 +1965,12 @@ function royalClassmate() {
       mood: "happy",
     },
     iconSrc: "emoji/1f3eb.png",
-    title: "Royal Classmate",
+    title: L("ROYALTY_AND_ROYAL_CLASSMATE"),
     surprise: true,
-    lead: `Your classmate ${chum.full} told you that ${line}.<br><br>What will you do?`,
+    lead: `${FL_I18N.L("ROYALTY_AND_YOUR_CLASSMATE_TOLD_YOU_THAT", { FULL: chum.full, LINE: line })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
       [
-        `Compliment ${pronoun}`,
+        FL_I18N.L("WAR_AND_COMPLIMENT", { PRONOUN: pronoun }),
         () => {
           royRespect(rint(1, 2));
           fx(
@@ -1971,48 +1979,48 @@ function royalClassmate() {
             },
             "",
           );
-          say(`I complimented my classmate ${chum.full}.`);
+          say(L("ROYALTY_AND_I_COMPLIMENTED_MY_CLASSMATE", { FULL: chum.full }));
           notice(
-            "Friendly royal",
-            `You told ${chum.full} that ${subj} ${pickR(["has great taste", "is very kind", "is the best in class at art"])}. ${capFirst(subj)} beamed all day.`,
+            L("ROYALTY_AND_FRIENDLY_ROYAL"),
+            L("ROYALTY_AND_YOU_TOLD_THAT_BEAMED_ALL", { FULL: chum.full, SUBJ: subj, PICK_R: pickR([L("ROYALTY_AND_HAS_GREAT_TASTE"), L("ROYALTY_AND_IS_VERY_KIND"), L("ROYALTY_AND_IS_THE_BEST_IN_CLASS")]), CAP_FIRST: capFirst(subj) }),
             royRefresh,
             true,
           );
         },
       ],
       [
-        `Ignore ${pronoun}`,
+        FL_I18N.L("ROYALTY_AND_IGNORE_2", { PRONOUN: pronoun }),
         () => {
           if (chance(0.6)) {
-            return say(`I ignored my classmate ${chum.full}.`);
+            return say(L("ROYALTY_AND_I_IGNORED_MY_CLASSMATE", { FULL: chum.full }));
           }
           royRespect(-rint(1, 2));
-          say(`I ignored my classmate ${chum.full}, and the whole school called me stuck-up.`);
+          say(L("ROYALTY_AND_I_IGNORED_MY_CLASSMATE_AND", { FULL: chum.full }));
           notice(
             "Stuck-up",
-            `You ignored ${chum.full}. Now the whole school thinks you're stuck-up.`,
+            L("ROYALTY_AND_YOU_IGNORED_NOW_THE_WHOLE", { FULL: chum.full }),
             royRefresh,
             true,
           );
         },
       ],
       [
-        `Reward ${pronoun}`,
+        FL_I18N.L("ROYALTY_AND_REWARD_2", { PRONOUN: pronoun }),
         () => {
           royRespect(rint(2, 5));
           say(
-            `I rewarded my classmate ${chum.full} with ${pickR(["a tour of the palace", "a ride in the royal carriage", "a signed royal portrait"])}.`,
+            L("ROYALTY_AND_I_REWARDED_MY_CLASSMATE_WITH", { FULL: chum.full, PICK_R: pickR([L("ROYALTY_AND_A_TOUR_OF_THE_PALACE"), L("ROYALTY_AND_A_RIDE_IN_THE_ROYAL"), L("ROYALTY_AND_A_SIGNED_ROYAL_PORTRAIT")]) }),
           );
           notice(
-            "Royal favor",
-            `You rewarded ${chum.full}. ${capFirst(subj)} told everyone at school how generous you are.`,
+            L("ROYALTY_AND_ROYAL_FAVOR"),
+            L("ROYALTY_AND_YOU_REWARDED_TOLD_EVERYONE_AT", { FULL: chum.full, CAP_FIRST: capFirst(subj) }),
             royRefresh,
             true,
           );
         },
       ],
       [
-        `Punish ${pronoun}`,
+        FL_I18N.L("ROYALTY_AND_PUNISH_2", { PRONOUN: pronoun }),
         () => {
           royRespect(-rint(3, 6));
           fx(
@@ -2021,10 +2029,10 @@ function royalClassmate() {
             },
             "",
           );
-          say(`I had my classmate ${chum.full} punished for sucking up to me.`);
+          say(L("ROYALTY_AND_I_HAD_MY_CLASSMATE_PUNISHED", { FULL: chum.full }));
           notice(
-            "Teacher's pet",
-            `You had ${chum.full} sent to detention for "flattering the royal family". The other kids are scared of you now.`,
+            L("DEATH_AND_TEACHER_S_PET"),
+            L("ROYALTY_AND_YOU_HAD_SENT_TO_DETENTION", { FULL: chum.full }),
             royRefresh,
             true,
           );
@@ -2041,20 +2049,20 @@ const isHaunted = (prop) => /-haunted$/.test(prop.sprite);
 const propLabel = (prop) => (prop.title ? `${prop.title} <em>(${prop.name})</em>` : prop.name);
 function openProperties() {
   syncProfile();
-  sTitle.textContent = "PROPERTIES";
+  sTitle.textContent = FL_I18N.L("ROYALTY_AND_PROPERTIES");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openAssets;
   sList.innerHTML =
-    '<div class="sec">Owned</div>' +
+    `<div class="sec">${FL_I18N.L("ERA_ACTIVITIES_OWNED")}</div>` +
     (state.props.length
       ? state.props
           .map(
             (prop, id) =>
-              `<div class="row" data-own="${id}">${houseRowImg(prop)}<div class="t"><b>${propLabel(prop)}</b><div class="rel">Condition <i><u style="width:${Math.max(2, prop.cond)}%;background:${barCol(prop.cond)}"></u></i></div></div>${CHEV}</div>`,
+              `<div class="row" data-own="${id}">${houseRowImg(prop)}<div class="t"><b>${propLabel(prop)}</b><div class="rel">${FL_I18N.L("HOUSING_CARS_CONDITION")} <i><u style="width:${Math.max(2, prop.cond)}%;background:${barCol(prop.cond)}"></u></i></div></div>${CHEV}</div>`,
           )
           .join("")
-      : '<div class="row dis"><div class="t"><b>No properties</b><span>You don\'t own any real estate</span></div></div>');
+      : `<div class="row dis"><div class="t"><b>${FL_I18N.L("ROYALTY_AND_NO_PROPERTIES")}</b><span>${FL_I18N.L("ROYALTY_AND_YOU_DON_T_OWN_ANY")}</span></div></div>`);
   sList
     .querySelectorAll("[data-own]")
     .forEach((row) => (row.onclick = () => openPropertyScreen(state.props[+row.dataset.own])));
@@ -2071,7 +2079,8 @@ function openPropertyScreen(prop) {
   sTitle.textContent = prop.name.toUpperCase();
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openProperties;
-  sList.innerHTML = `<div class="row" data-pa="card">${houseRowImg(prop)}<div class="t"><b>${prop.title || prop.name}</b><span>View your ${prop.br}br/${prop.ba}ba ${prop.name.toLowerCase()}</span></div>${DOTS}</div>\n      <div class="sec">Activities</div>${isPenthouse(prop) ? item("amenities", "amenity/amenities.png", "Amenities", "<span>Enjoy your penthouse amenities</span>", CHEV) : ""}${item("party", "ghost/party.png", "Party", "<span>Throw a house party</span>")}${item("renovate", "ghost/renovate.png", "Renovate", "<span>Undertake a renovation project</span>")}${isHaunted(prop) ? item("spirits", "ghost/ghost.png", "Spirits", sBar("Hauntedness", haunt(prop)), CHEV) : ""}${item("sell", "pets/ui-sell.png", prop.forSale ? "For Sale" : "Sell", `<span>${prop.forSale ? `Listed for ${usd(prop.forSale.price)}` : "Put it on the market"}</span>`)}`;
+  sList.innerHTML = `<div class="row" data-pa="card">${houseRowImg(prop)}<div class="t"><b>${prop.title || prop.name}</b><span>${FL_I18N.L("ROYALTY_AND_VIEW_YOUR_BR_BA", { BR: prop.br, BA: prop.ba, TO_LOWER_CASE: prop.name.toLowerCase() })}</span></div>${DOTS}</div>
+      <div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>${isPenthouse(prop) ? item("amenities", "amenity/amenities.png", FL_I18N.L("ROYALTY_AND_AMENITIES"), `<span>${FL_I18N.L("ROYALTY_AND_ENJOY_YOUR_PENTHOUSE_AMENITIES")}</span>`, CHEV) : ""}${item("party", "ghost/party.png", FL_I18N.L("KID_EVENTS_PARTY"), `<span>${FL_I18N.L("ROYALTY_AND_THROW_A_HOUSE_PARTY")}</span>`)}${item("renovate", "ghost/renovate.png", FL_I18N.L("ROYALTY_AND_RENOVATE"), `<span>${FL_I18N.L("ROYALTY_AND_UNDERTAKE_A_RENOVATION_PROJECT")}</span>`)}${isHaunted(prop) ? item("spirits", "ghost/ghost.png", FL_I18N.L("ROYALTY_AND_SPIRITS"), sBar(FL_I18N.L("ROYALTY_AND_HAUNTEDNESS"), haunt(prop)), CHEV) : ""}${item("sell", "pets/ui-sell.png", prop.forSale ? L("ROYALTY_AND_FOR_SALE") : FL_I18N.L("HOUSING_CARS_SELL"), `<span>${prop.forSale ? L("HOUSING_CARS_LISTED_FOR", { USD: usd(prop.forSale.price) }) : L("ROYALTY_AND_PUT_IT_ON_THE_MARKET")}</span>`)}`;
   const actions = {
     card: () => propertyCard(prop, true),
     party: () => houseParty(prop),
@@ -2094,53 +2103,53 @@ const isPenthouse = (prop) => /penthouse/i.test(prop.name || "") || /^house24\b/
 const AMENITIES = [
   [
     "firepit",
-    "Fire Pit",
-    "Get toasty next to open flames",
+    L("ROYALTY_AND_FIRE_PIT"),
+    L("ROYALTY_AND_GET_TOASTY_NEXT_TO_OPEN"),
     [
-      "You roasted marshmallows by the fire pit under the stars.",
-      "You sat by the fire pit and watched the flames dance.",
+      L("ROYALTY_AND_YOU_ROASTED_MARSHMALLOWS_BY_THE"),
+      L("ROYALTY_AND_YOU_SAT_BY_THE_FIRE"),
     ],
   ],
   [
     "gym",
-    "Gym",
-    "Work out in your home gym",
-    ["You crushed a workout in your home gym.", "You hit a new personal record on the bench press."],
+    FL_I18N.L("JOBS_GYM"),
+    L("ROYALTY_AND_WORK_OUT_IN_YOUR_HOME"),
+    [L("ROYALTY_AND_YOU_CRUSHED_A_WORKOUT_IN"), L("ROYALTY_AND_YOU_HIT_A_NEW_PERSONAL")],
     {
       Health: [2, 5],
     },
   ],
   [
     "patio",
-    "Patio",
-    "Enjoy the outside on your patio",
-    ["You sipped lemonade on your patio and soaked up the view.", "You had brunch out on the patio."],
+    FL_I18N.L("ROYALTY_AND_PATIO"),
+    L("ROYALTY_AND_ENJOY_THE_OUTSIDE_ON_YOUR"),
+    [L("ROYALTY_AND_YOU_SIPPED_LEMONADE_ON_YOUR"), L("ROYALTY_AND_YOU_HAD_BRUNCH_OUT_ON")],
   ],
   [
     "hottub",
-    "Hot Tub",
-    "Sit and soak in your hot tub",
-    ["You soaked in the hot tub until your fingers wrinkled.", "You relaxed in the bubbling hot tub."],
+    L("RELATIONSHIPS_AND_HOT_TUB"),
+    L("ROYALTY_AND_SIT_AND_SOAK_IN_YOUR"),
+    [L("ROYALTY_AND_YOU_SOAKED_IN_THE_HOT"), L("ROYALTY_AND_YOU_RELAXED_IN_THE_BUBBLING")],
     {
       Health: [1, 2],
     },
   ],
   [
     "theater",
-    "Home Theater",
-    "Watch a movie at home",
+    L("ROYALTY_AND_HOME_THEATER"),
+    L("ROYALTY_AND_WATCH_A_MOVIE_AT_HOME"),
     [
-      "You watched a blockbuster on the big screen in your home theater.",
-      "You had a movie marathon in your home theater.",
+      L("ROYALTY_AND_YOU_WATCHED_A_BLOCKBUSTER_ON"),
+      L("ROYALTY_AND_YOU_HAD_A_MOVIE_MARATHON"),
     ],
   ],
   [
     "yoga",
-    "Yoga Studio",
-    "Get zen in your yoga studio",
+    L("ROYALTY_AND_YOGA_STUDIO"),
+    L("ROYALTY_AND_GET_ZEN_IN_YOUR_YOGA"),
     [
-      "You found your inner peace in your yoga studio.",
-      "You held a perfect tree pose for five whole minutes.",
+      L("ROYALTY_AND_YOU_FOUND_YOUR_INNER_PEACE"),
+      L("ROYALTY_AND_YOU_HELD_A_PERFECT_TREE"),
     ],
     {
       Health: [1, 3],
@@ -2148,71 +2157,71 @@ const AMENITIES = [
   ],
   [
     "pool",
-    "Swimming Pool",
-    "Take a dip in your swimming pool",
-    ["You swam laps in your swimming pool.", "You floated around your pool on an inflatable flamingo."],
+    L("JOBS_SWIMMING_POOL"),
+    L("ROYALTY_AND_TAKE_A_DIP_IN_YOUR"),
+    [L("ROYALTY_AND_YOU_SWAM_LAPS_IN_YOUR"), L("ROYALTY_AND_YOU_FLOATED_AROUND_YOUR_POOL")],
     {
       Health: [1, 3],
     },
   ],
   [
     "studio",
-    "Recording Studio",
-    "Lay down tracks in your home studio",
+    L("ROYALTY_AND_RECORDING_STUDIO"),
+    L("ROYALTY_AND_LAY_DOWN_TRACKS_IN_YOUR"),
     [
-      "You laid down a fresh track in your recording studio.",
-      "You spent the night freestyling in your home studio.",
+      L("ROYALTY_AND_YOU_LAID_DOWN_A_FRESH"),
+      L("ROYALTY_AND_YOU_SPENT_THE_NIGHT_FREESTYLING"),
     ],
   ],
   [
     "gameroom",
-    "Game Room",
-    "Challenge friends to your favorite games",
+    L("ROYALTY_AND_GAME_ROOM"),
+    L("ROYALTY_AND_CHALLENGE_FRIENDS_TO_YOUR_FAVORITE"),
     [
-      "You challenged your friends in the game room and won.",
-      "You spent hours playing video games in your game room.",
+      L("ROYALTY_AND_YOU_CHALLENGED_YOUR_FRIENDS_IN"),
+      L("ROYALTY_AND_YOU_SPENT_HOURS_PLAYING_VIDEO"),
     ],
   ],
   [
     "basketball",
-    "Basketball Court",
-    "Shoot hoops on your private court",
-    ["You shot hoops on your private court.", "You sank a buzzer-beater on your own court."],
+    L("ROYALTY_AND_BASKETBALL_COURT"),
+    L("ROYALTY_AND_SHOOT_HOOPS_ON_YOUR_PRIVATE"),
+    [L("ROYALTY_AND_YOU_SHOT_HOOPS_ON_YOUR"), L("ROYALTY_AND_YOU_SANK_A_BUZZER_BEATER")],
     {
       Health: [1, 3],
     },
   ],
   [
     "tennis",
-    "Tennis Court",
-    "Practice your serve at home",
-    ["You practiced your serve on your tennis court.", "You aced a friendly match on your court."],
+    L("ROYALTY_AND_TENNIS_COURT"),
+    L("ROYALTY_AND_PRACTICE_YOUR_SERVE_AT_HOME"),
+    [L("ROYALTY_AND_YOU_PRACTICED_YOUR_SERVE_ON"), L("ROYALTY_AND_YOU_ACED_A_FRIENDLY_MATCH")],
     {
       Health: [1, 3],
     },
   ],
   [
     "bowling",
-    "Bowling Alley",
-    "Roll a strike in your own lane",
-    ["You rolled a strike in your private bowling alley!", "You bowled a few games in your own lane."],
+    L("JOBS_BOWLING_ALLEY"),
+    L("ROYALTY_AND_ROLL_A_STRIKE_IN_YOUR"),
+    [L("ROYALTY_AND_YOU_ROLLED_A_STRIKE_IN"), L("ROYALTY_AND_YOU_BOWLED_A_FEW_GAMES")],
   ],
   [
     "sauna",
-    "Sauna",
-    "Unwind in your private sauna",
-    ["You sweated out your stress in the sauna.", "You unwound in your private sauna."],
+    FL_I18N.L("ROYALTY_AND_SAUNA"),
+    L("ROYALTY_AND_UNWIND_IN_YOUR_PRIVATE_SAUNA"),
+    [L("ROYALTY_AND_YOU_SWEATED_OUT_YOUR_STRESS"), L("ROYALTY_AND_YOU_UNWOUND_IN_YOUR_PRIVATE")],
     {
       Health: [1, 2],
     },
   ],
   [
     "library",
-    "Library",
-    "Get lost in a good book",
+    FL_I18N.L("JOBS_LIBRARY"),
+    L("ROYALTY_AND_GET_LOST_IN_A_GOOD"),
     [
-      "You got lost in a good book in your library.",
-      "You read a classic novel cover to cover in your library.",
+      L("ROYALTY_AND_YOU_GOT_LOST_IN_A"),
+      L("ROYALTY_AND_YOU_READ_A_CLASSIC_NOVEL"),
     ],
     {
       Smarts: [1, 3],
@@ -2220,36 +2229,36 @@ const AMENITIES = [
   ],
   [
     "wine",
-    "Wine Cellar",
-    "Store your favorite vintage wines",
-    ["You uncorked a vintage bottle from your wine cellar.", "You added a rare bottle to your wine cellar."],
+    L("ROYALTY_AND_WINE_CELLAR"),
+    L("ROYALTY_AND_STORE_YOUR_FAVORITE_VINTAGE_WINES"),
+    [L("ROYALTY_AND_YOU_UNCORKED_A_VINTAGE_BOTTLE"), L("ROYALTY_AND_YOU_ADDED_A_RARE_BOTTLE")],
   ],
   [
     "rooftop",
-    "Rooftop Lounge",
-    "Relax above it all",
+    L("ROYALTY_AND_ROOFTOP_LOUNGE"),
+    L("ROYALTY_AND_RELAX_ABOVE_IT_ALL"),
     [
-      "You watched the sunset from your rooftop lounge.",
-      "You relaxed above the city lights in your rooftop lounge.",
+      L("ROYALTY_AND_YOU_WATCHED_THE_SUNSET_FROM"),
+      L("ROYALTY_AND_YOU_RELAXED_ABOVE_THE_CITY"),
     ],
   ],
   [
     "greenhouse",
-    "Greenhouse",
-    "Grow plants all year round",
-    ["You tended to the plants in your greenhouse.", "You harvested fresh tomatoes from your greenhouse."],
+    FL_I18N.L("ROYALTY_AND_GREENHOUSE"),
+    L("ROYALTY_AND_GROW_PLANTS_ALL_YEAR_ROUND"),
+    [L("ROYALTY_AND_YOU_TENDED_TO_THE_PLANTS"), L("ROYALTY_AND_YOU_HARVESTED_FRESH_TOMATOES_FROM")],
   ],
   [
     "aquarium",
-    "Aquarium",
-    "Enjoy your own underwater world",
-    ["You watched the fish swim around your aquarium.", "You fed the fish in your aquarium."],
+    FL_I18N.L("KID_EVENTS_AQUARIUM"),
+    L("ROYALTY_AND_ENJOY_YOUR_OWN_UNDERWATER_WORLD"),
+    [L("ROYALTY_AND_YOU_WATCHED_THE_FISH_SWIM"), L("ROYALTY_AND_YOU_FED_THE_FISH_IN")],
   ],
   [
     "spa",
-    "Private Spa",
-    "Treat yourself to a day of relaxation",
-    ["You treated yourself to a full day at your private spa.", "You got a massage in your private spa."],
+    L("ROYALTY_AND_PRIVATE_SPA"),
+    L("ROYALTY_AND_TREAT_YOURSELF_TO_A_DAY"),
+    [L("ROYALTY_AND_YOU_TREATED_YOURSELF_TO_A"), L("ROYALTY_AND_YOU_GOT_A_MASSAGE_IN")],
     {
       Looks: [1, 2],
     },
@@ -2262,7 +2271,7 @@ function openAmenities(prop) {
   prop.amen ||= AMENITIES.map((pair) => pair[0]);
   prop.amenUsed ||= {};
   const list = AMENITIES.filter((amenity) => prop.amen.includes(amenity[0]));
-  sTitle.textContent = "AMENITIES";
+  sTitle.textContent = FL_I18N.L("ROYALTY_AND_AMENITIES_2");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => openPropertyScreen(prop);
@@ -2274,9 +2283,9 @@ function openAmenities(prop) {
               `<div class="row" data-am="${key}"><img src="amenity/${key}.png"><div class="t"><b>${label}</b><span>${icon}</span></div>${DOTS}</div>`,
           )
           .join("")
-      : '<div class="row dis"><div class="t"><b>No amenities</b><span>You demolished all of your amenities</span></div></div>') +
+      : `<div class="row dis"><div class="t"><b>${FL_I18N.L("ROYALTY_AND_NO_AMENITIES")}</b><span>${FL_I18N.L("ROYALTY_AND_YOU_DEMOLISHED_ALL_OF_YOUR")}</span></div></div>`) +
     (list.length
-      ? '<div class="amen-demo" data-demo><img src="amenity/demolish.png" alt=""><span>Demolish Amenity...</span></div>'
+      ? `<div class="amen-demo" data-demo><img src="amenity/demolish.png" alt=""><span>${FL_I18N.L("ROYALTY_AND_DEMOLISH_AMENITY_2")}</span></div>`
       : "");
   sList.querySelectorAll("[data-am]").forEach(
     (row) =>
@@ -2302,7 +2311,7 @@ function useAmenity(prop, [key, amenity, , pool, nudges = {}]) {
   if (prop.amenUsed[key] === state.age) {
     return notice(
       amenity,
-      `You already enjoyed your ${amenity.toLowerCase()} this year. Try again next year!`,
+      L("ROYALTY_AND_YOU_ALREADY_ENJOYED_YOUR_THIS", { TO_LOWER_CASE: amenity.toLowerCase() }),
       null,
       true,
     );
@@ -2331,30 +2340,30 @@ function useAmenity(prop, [key, amenity, , pool, nudges = {}]) {
     line,
     () => openAmenities(prop),
     true,
-    `<div class="ev-bars nb">${((label = "Enjoyment"), (bar = looks), `<b>${label}</b><i><u style="width:${Math.max(3, bar)}%;background:${barCol(bar)}"></u></i>`)}</div>`,
+    `<div class="ev-bars nb">${((label = FL_I18N.L("22B_NIGHTLIFE_ENJOYMENT")), (bar = looks), `<b>${label}</b><i><u style="width:${Math.max(3, bar)}%;background:${barCol(bar)}"></u></i>`)}</div>`,
   );
 }
 function demolishCard(prop) {
   const list = AMENITIES.filter((pair) => prop.amen.includes(pair[0]));
   jCard({
-    tag: "Property",
+    tag: FL_I18N.L("HOUSING_CARS_PROPERTY"),
     iconSrc: "amenity/demolish.png",
-    title: "Demolish Amenity",
+    title: L("ROYALTY_AND_DEMOLISH_AMENITY"),
     close: () => openAmenities(prop),
-    lead: `Which amenity do you want to tear out of your ${prop.name.toLowerCase()}?`,
+    lead: L("ROYALTY_AND_WHICH_AMENITY_DO_YOU_WANT", { TO_LOWER_CASE: prop.name.toLowerCase() }),
     choices: list.map(([name, amenity]) => [
       amenity,
       () =>
         iosConfirm(
-          "Demolish",
-          `Are you sure you want to demolish your ${amenity.toLowerCase()}? This can't be undone.`,
+          FL_I18N.L("ROYALTY_AND_DEMOLISH"),
+          L("ROYALTY_AND_ARE_YOU_SURE_YOU_WANT_4", { TO_LOWER_CASE: amenity.toLowerCase() }),
           () => {
             prop.amen = prop.amen.filter((other) => other !== name);
             new Audio("sounds/a16_sndAmenityRenovation.wav").play().catch(() => {});
-            say(`I demolished the ${amenity.toLowerCase()} in my ${prop.name.toLowerCase()}.`);
+            say(L("ROYALTY_AND_I_DEMOLISHED_THE_IN_MY", { TO_LOWER_CASE: amenity.toLowerCase(), TO_LOWER_CASE_2: prop.name.toLowerCase() }));
             notice(
-              "Demolished",
-              `You demolished the ${amenity.toLowerCase()} in your ${prop.name.toLowerCase()}.`,
+              FL_I18N.L("ROYALTY_AND_DEMOLISHED"),
+              L("ROYALTY_AND_YOU_DEMOLISHED_THE_IN_YOUR", { TO_LOWER_CASE: amenity.toLowerCase(), TO_LOWER_CASE_2: prop.name.toLowerCase() }),
               () => openAmenities(prop),
               true,
             );
@@ -2367,59 +2376,59 @@ function demolishCard(prop) {
 // 11. SELLING HOUSES
 // =================================================================================================
 const OLD_HOUSE_BUYERS = [
-  "a retired sea captain",
-  "a young farming couple",
-  "a railroad man",
-  "a widow with five children",
-  "a wealthy merchant",
+  L("ROYALTY_AND_A_RETIRED_SEA_CAPTAIN"),
+  L("ROYALTY_AND_A_YOUNG_FARMING_COUPLE"),
+  L("ROYALTY_AND_A_RAILROAD_MAN"),
+  L("ROYALTY_AND_A_WIDOW_WITH_FIVE_CHILDREN"),
+  L("ROYALTY_AND_A_WEALTHY_MERCHANT"),
   "a schoolteacher",
   "a banker",
   "a blacksmith",
-  "a newlywed couple",
-  "a gold rush millionaire",
-  "an immigrant family",
-  "a country doctor",
-  "a cattle baron",
-  "a riverboat gambler",
-  "a parson and his family",
-  "a mill owner",
-  "a land speculator",
-  "a retired colonel",
+  L("ROYALTY_AND_A_NEWLYWED_COUPLE"),
+  L("ROYALTY_AND_A_GOLD_RUSH_MILLIONAIRE"),
+  L("ROYALTY_AND_AN_IMMIGRANT_FAMILY"),
+  L("ROYALTY_AND_A_COUNTRY_DOCTOR"),
+  L("ROYALTY_AND_A_CATTLE_BARON"),
+  L("ROYALTY_AND_A_RIVERBOAT_GAMBLER"),
+  L("ROYALTY_AND_A_PARSON_AND_HIS_FAMILY"),
+  L("ROYALTY_AND_A_MILL_OWNER"),
+  L("ROYALTY_AND_A_LAND_SPECULATOR"),
+  L("ROYALTY_AND_A_RETIRED_COLONEL"),
 ];
 const houseBuyer = () => pickR(isOldEra() ? OLD_HOUSE_BUYERS : HOUSE_BUYERS);
 const HOUSE_BUYERS = [
-  "a crypto trader",
-  "a retired old man",
-  "a mafia boss",
-  "a family of 5",
-  "a young couple",
-  "a famous rapper",
-  "a tech startup founder",
-  "a divorced dentist",
-  "a pro wrestler",
-  "a widow and her 3 cats",
-  "a real estate flipper",
-  "a professional poker player",
-  "a soap opera actress",
-  "a newlywed couple",
-  "an eccentric billionaire",
-  "a retired NFL player",
-  "a group of college roommates",
-  "a heavy metal drummer",
-  "a nervous first-time buyer",
-  "a TikTok influencer",
-  "a doomsday prepper",
-  "a family of 8",
-  "a Hollywood stuntman",
-  "a mysterious woman who paid in cash",
-  "a retired schoolteacher",
-  "a reality TV star",
-  "a single dad of twins",
-  "a foreign prince",
-  "a lottery winner",
-  "a cult leader",
+  L("ROYALTY_AND_A_CRYPTO_TRADER"),
+  L("ROYALTY_AND_A_RETIRED_OLD_MAN"),
+  L("ROYALTY_AND_A_MAFIA_BOSS"),
+  L("ROYALTY_AND_A_FAMILY_OF_5"),
+  L("ROYALTY_AND_A_YOUNG_COUPLE"),
+  L("ROYALTY_AND_A_FAMOUS_RAPPER"),
+  L("ROYALTY_AND_A_TECH_STARTUP_FOUNDER"),
+  L("ROYALTY_AND_A_DIVORCED_DENTIST"),
+  L("ROYALTY_AND_A_PRO_WRESTLER"),
+  L("ROYALTY_AND_A_WIDOW_AND_HER_3"),
+  L("ROYALTY_AND_A_REAL_ESTATE_FLIPPER"),
+  L("ROYALTY_AND_A_PROFESSIONAL_POKER_PLAYER"),
+  L("ROYALTY_AND_A_SOAP_OPERA_ACTRESS"),
+  L("ROYALTY_AND_A_NEWLYWED_COUPLE"),
+  L("ROYALTY_AND_AN_ECCENTRIC_BILLIONAIRE"),
+  L("ROYALTY_AND_A_RETIRED_NFL_PLAYER"),
+  L("ROYALTY_AND_A_GROUP_OF_COLLEGE_ROOMMATES"),
+  L("ROYALTY_AND_A_HEAVY_METAL_DRUMMER"),
+  L("ROYALTY_AND_A_NERVOUS_FIRST_TIME_BUYER"),
+  L("HOUSING_CARS_A_TIKTOK_INFLUENCER"),
+  L("ROYALTY_AND_A_DOOMSDAY_PREPPER"),
+  L("ROYALTY_AND_A_FAMILY_OF_8"),
+  L("ROYALTY_AND_A_HOLLYWOOD_STUNTMAN"),
+  L("ROYALTY_AND_A_MYSTERIOUS_WOMAN_WHO_PAID"),
+  L("ROYALTY_AND_A_RETIRED_SCHOOLTEACHER"),
+  L("ROYALTY_AND_A_REALITY_TV_STAR"),
+  L("ROYALTY_AND_A_SINGLE_DAD_OF_TWINS"),
+  L("ROYALTY_AND_A_FOREIGN_PRINCE"),
+  L("ROYALTY_AND_A_LOTTERY_WINNER"),
+  L("ROYALTY_AND_A_CULT_LEADER"),
   "a surgeon",
-  "a pastor and his family",
+  L("ROYALTY_AND_A_PASTOR_AND_HIS_FAMILY"),
 ];
 const homeValue = (prop) => Math.round(prop.price * (0.8 + prop.cond / 250));
 const homeOwe = (prop) =>
@@ -2439,10 +2448,10 @@ function soldHome(prop, price, where) {
     state.money += profit;
     renderStats();
     chaChing();
-    say(`I sold my ${prop.name.toLowerCase()} at ${prop.addr} to ${where} for ${usd(price)}.`);
+    say(L("ROYALTY_AND_I_SOLD_MY_AT_TO", { TO_LOWER_CASE: prop.name.toLowerCase(), ADDR: prop.addr, WHERE: where, USD: usd(price) }));
     notice(
-      "Sold!",
-      `You sold your ${prop.name.toLowerCase()} at ${prop.addr} to ${where} for ${usd(price)}!${owed ? `<br><br>${usd(owed)} went to paying off the mortgage.` : ""}`,
+      L("ACCOUNT_SECURITY_SOLD"),
+      L("ROYALTY_AND_YOU_SOLD_YOUR_AT_TO", { TO_LOWER_CASE: prop.name.toLowerCase(), ADDR: prop.addr, WHERE: where, USD: usd(price), VALUE: owed ? `<br><br>${FL_I18N.L("ROYALTY_AND_WENT_TO_PAYING_OFF_THE", { USD: usd(owed) })}` : "" }),
       null,
       true,
     );
@@ -2451,11 +2460,11 @@ function soldHome(prop, price, where) {
 function sellHouseCard(prop) {
   if (prop.forSale) {
     return iosConfirm(
-      "For Sale",
-      `Your ${prop.name.toLowerCase()} is listed for ${usd(prop.forSale.price)}. Take it off the market?`,
+      L("ROYALTY_AND_FOR_SALE"),
+      L("ROYALTY_AND_YOUR_IS_LISTED_FOR_TAKE", { TO_LOWER_CASE: prop.name.toLowerCase(), USD: usd(prop.forSale.price) }),
       () => {
         prop.forSale = null;
-        say(`I took my ${prop.name.toLowerCase()} off the market.`);
+        say(L("ROYALTY_AND_I_TOOK_MY_OFF_THE", { TO_LOWER_CASE: prop.name.toLowerCase() }));
         openPropertyScreen(prop);
       },
     );
@@ -2464,7 +2473,15 @@ function sellHouseCard(prop) {
   const owed = homeOwe(prop);
   const multipliers = [0.8, 0.9, 1, 1.1, 1.2, 1.35, 1.5, 1.75].map((mult) => hRound(value * mult));
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div>\n      <div class="jm-tag" style="margin-top:12px">Property</div>\n      <h4><img src="houses/${prop.sprite}.png" alt=""><span>${prop.addr}</span></h4>\n      <div class="lead">Sell your ${prop.br}br/${prop.ba}ba ${prop.name.toLowerCase()} today!</div>\n      <table><tbody><tr><td><b>Type:</b> ${prop.name}</td></tr><tr><td><b>Purchase Price:</b> ${usd(prop.paid || prop.price)}</td></tr>\n        <tr><td><b>Estimated Value:</b> ${usd(value)}</td></tr>${owed ? `<tr><td><b>Mortgage Owed:</b> ${usd(owed)}</td></tr>` : ""}</tbody></table>\n      <div class="ev-bars"><b>Condition</b><i><u style="width:${Math.max(2, prop.cond)}%;background:${barCol(prop.cond)}"></u></i></div>\n      <label class="hr-lab">Pick your asking price:</label><div class="hr-sel"><select id="hsSel">${multipliers.map((price, opt) => `<option value="${opt}"${opt === 2 ? " selected" : ""}>${usd(price)}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="hsGo">List it for sale</button>`;
+  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("HOUSING_CARS_PROPERTY")}</div>
+      <h4><img src="houses/${prop.sprite}.png" alt=""><span>${prop.addr}</span></h4>
+      <div class="lead">${FL_I18N.L("ROYALTY_AND_SELL_YOUR_BR_BA_TODAY", { BR: prop.br, BA: prop.ba, TO_LOWER_CASE: prop.name.toLowerCase() })}</div>
+      <table><tbody><tr><td><b>${FL_I18N.L("HOUSING_CARS_TYPE")}</b> ${prop.name}</td></tr><tr><td><b>${FL_I18N.L("ROYALTY_AND_PURCHASE_PRICE")}</b> ${usd(prop.paid || prop.price)}</td></tr>
+        <tr><td><b>${FL_I18N.L("WAR_AND_ESTIMATED_VALUE_2")}</b> ${usd(value)}</td></tr>${owed ? `<tr><td><b>${FL_I18N.L("ROYALTY_AND_MORTGAGE_OWED")}</b> ${usd(owed)}</td></tr>` : ""}</tbody></table>
+      <div class="ev-bars"><b>${FL_I18N.L("HOUSING_CARS_CONDITION")}</b><i><u style="width:${Math.max(2, prop.cond)}%;background:${barCol(prop.cond)}"></u></i></div>
+      <label class="hr-lab">${FL_I18N.L("BASKETBALL_PICK_YOUR_ASKING_PRICE")}</label><div class="hr-sel"><select id="hsSel">${multipliers.map((price, opt) => `<option value="${opt}"${opt === 2 ? " selected" : ""}>${usd(price)}</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="hsGo">${FL_I18N.L("ROYALTY_AND_LIST_IT_FOR_SALE")}</button>`;
   const close = () => evWrap.classList.remove("open");
   document.getElementById("propX").onclick = close;
   document.getElementById("hsGo").onclick = () => {
@@ -2474,14 +2491,14 @@ function sellHouseCard(prop) {
       price: price,
       since: state.age,
     };
-    say(`I listed my ${prop.name.toLowerCase()} at ${prop.addr} for ${usd(price)}.`);
+    say(L("ROYALTY_AND_I_LISTED_MY_AT_FOR", { TO_LOWER_CASE: prop.name.toLowerCase(), ADDR: prop.addr, USD: usd(price) }));
     if (chance(saleOdds(prop, price) * 0.45)) {
       screen.classList.remove("open");
       return soldHome(prop, price, houseBuyer());
     }
     notice(
-      "Listed",
-      `You listed your ${prop.name.toLowerCase()} for ${usd(price)}.<br><br>You'll hear from your realtor when a buyer comes along.`,
+      FL_I18N.L("ACCOUNT_MARKET_LISTED"),
+      `${FL_I18N.L("ROYALTY_AND_YOU_LISTED_YOUR_FOR", { TO_LOWER_CASE: prop.name.toLowerCase(), USD: usd(price) })}<br><br>${FL_I18N.L("ROYALTY_AND_YOU_LL_HEAR_FROM_YOUR")}`,
       () => openPropertyScreen(prop),
       true,
     );
@@ -2492,16 +2509,16 @@ function houseParty(prop) {
   const back = () => openPropertyScreen(prop);
   const addr = prop.name.toLowerCase();
   if (state.age < 16) {
-    return notice("Too young", "You're too young to throw a house party.", null, true);
+    return notice(L("JOBS_AND_TOO_YOUNG_2"), L("ROYALTY_AND_YOU_RE_TOO_YOUNG_TO"), null, true);
   }
   if (prop.partyAt === state.age) {
-    return notice("Party", `You already threw a party at your ${addr} this year.`, null, true);
+    return notice(FL_I18N.L("KID_EVENTS_PARTY"), L("ROYALTY_AND_YOU_ALREADY_THREW_A_PARTY", { ADDR: addr }), null, true);
   }
   const cost = isOldEra()
     ? eraCash(rint(5, 20) * 0.2 * Math.max(1, prop.br / 3))
     : Math.round(rint(5, 20) * 100 * Math.max(1, prop.br / 3));
   if (state.money < cost) {
-    return notice("Flat broke", "You can't afford to throw a party right now.", null, true, brokeRows(cost));
+    return notice(L("HOUSING_CARS_FLAT_BROKE"), L("ROYALTY_AND_YOU_CAN_T_AFFORD_TO"), null, true, brokeRows(cost));
   }
   prop.partyAt = state.age;
   state.money -= cost;
@@ -2514,10 +2531,10 @@ function houseParty(prop) {
       },
       "",
     );
-    say(`${host.name} haunted my house party and scared everyone away.`);
+    say(L("ROYALTY_AND_HAUNTED_MY_HOUSE_PARTY_AND", { NAME: host.name }));
     return notice(
-      "Uninvited guest",
-      `${host.name} crashed your party at your ${addr}, and your guests ran out screaming!`,
+      L("ROYALTY_AND_UNINVITED_GUEST"),
+      L("ROYALTY_AND_CRASHED_YOUR_PARTY_AT_YOUR", { NAME: host.name, ADDR: addr }),
       back,
       true,
     );
@@ -2531,10 +2548,10 @@ function houseParty(prop) {
       "",
     );
     state.friends.forEach((rel) => (rel.rel = clamp(rel.rel + rint(1, 5))));
-    say(`I threw a party at my ${addr}. ${guests} people came!`);
+    say(L("ROYALTY_AND_I_THREW_A_PARTY_AT", { ADDR: addr, GUESTS: guests }));
     return notice(
-      pickR(["Party animal", "Raging success", "What a night"]),
-      `You threw a party at your ${addr}. ${guests} people showed up and had a blast!`,
+      pickR([L("22B_NIGHTLIFE_PARTY_ANIMAL"), L("ROYALTY_AND_RAGING_SUCCESS"), L("ROYALTY_AND_WHAT_A_NIGHT")]),
+      L("ROYALTY_AND_YOU_THREW_A_PARTY_AT", { ADDR: addr, GUESTS: guests }),
       back,
       true,
     );
@@ -2545,21 +2562,29 @@ function houseParty(prop) {
     },
     "",
   );
-  say(`I threw a party at my ${addr}, but hardly anyone came.`);
-  notice("Party pooper", `You threw a party at your ${addr}, but hardly anyone showed up.`, back, true);
+  say(L("ROYALTY_AND_I_THREW_A_PARTY_AT_2", { ADDR: addr }));
+  notice(L("ROYALTY_AND_PARTY_POOPER"), L("ROYALTY_AND_YOU_THREW_A_PARTY_AT_2", { ADDR: addr }), back, true);
 }
 // =================================================================================================
 // 12. RENOVATIONS AND HOME PARTIES
 // =================================================================================================
 function renovateCard(prop) {
   if (state.age < 18) {
-    return notice("Too young", "You must be at least 18 to renovate a property.", null, true);
+    return notice(L("JOBS_AND_TOO_YOUNG_2"), L("ROYALTY_AND_YOU_MUST_BE_AT_LEAST"), null, true);
   }
   const newValue = Math.round(prop.price * (0.8 + prop.cond / 250));
   const round = hRound;
   const rates = [0.0326, 0.0978, 0.163, 0.228, 0.326].map((rate) => round(newValue * rate));
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div>\n      <div class="jm-tag" style="margin-top:12px">Property</div>\n      <h4><img src="houses/${prop.sprite}.png" alt=""><span>${prop.addr}</span></h4>\n      <div class="lead">Renovate your ${prop.name.toLowerCase()} today!</div>\n      <table><tbody><tr><td><b>Type:</b> ${prop.name}</td></tr><tr><td><b>Size:</b> ${prop.br}br/${prop.ba}ba</td></tr><tr><td><b>Age:</b> ${prop.built} Years</td></tr>\n        <tr><td><b>Estimated Value:</b> ${usd(newValue)}</td></tr></tbody></table>\n      <div class="ev-bars"><b>Condition</b><i><u style="width:${Math.max(2, prop.cond)}%;background:${barCol(prop.cond)}"></u></i></div>\n      <label class="hr-lab">Pick your budget:</label><div class="hr-sel"><select id="renoSel">${rates.map((cost, value) => `<option value="${value}">${usd(cost)}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="renoGo">Renovate it</button>`;
+  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("HOUSING_CARS_PROPERTY")}</div>
+      <h4><img src="houses/${prop.sprite}.png" alt=""><span>${prop.addr}</span></h4>
+      <div class="lead">${FL_I18N.L("ROYALTY_AND_RENOVATE_YOUR_TODAY", { TO_LOWER_CASE: prop.name.toLowerCase() })}</div>
+      <table><tbody><tr><td><b>${FL_I18N.L("HOUSING_CARS_TYPE")}</b> ${prop.name}</td></tr><tr><td><b>${FL_I18N.L("HOUSING_CARS_SIZE")}</b> ${prop.br}br/${prop.ba}ba</td></tr><tr><td><b>${FL_I18N.L("WAR_AND_AGE")}</b> ${FL_I18N.L("HOUSING_CARS_YEARS", { BUILT: prop.built })}</td></tr>
+        <tr><td><b>${FL_I18N.L("WAR_AND_ESTIMATED_VALUE_2")}</b> ${usd(newValue)}</td></tr></tbody></table>
+      <div class="ev-bars"><b>${FL_I18N.L("HOUSING_CARS_CONDITION")}</b><i><u style="width:${Math.max(2, prop.cond)}%;background:${barCol(prop.cond)}"></u></i></div>
+      <label class="hr-lab">${FL_I18N.L("ROYALTY_AND_PICK_YOUR_BUDGET")}</label><div class="hr-sel"><select id="renoSel">${rates.map((cost, value) => `<option value="${value}">${usd(cost)}</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="renoGo">${FL_I18N.L("ROYALTY_AND_RENOVATE_IT")}</button>`;
   ev.style.overflow = "visible";
   const close = () => {
     evWrap.classList.remove("open");
@@ -2574,7 +2599,7 @@ function renovateCard(prop) {
     const cost = rates[pick];
     close();
     if (state.money < cost) {
-      return notice("Flat broke", `You can't afford a ${usd(cost)} renovation.`, null, true, brokeRows(cost));
+      return notice(L("HOUSING_CARS_FLAT_BROKE"), L("ROYALTY_AND_YOU_CAN_T_AFFORD_A", { USD: usd(cost) }), null, true, brokeRows(cost));
     }
     state.money -= cost;
     renderStats();
@@ -2587,10 +2612,10 @@ function renovateCard(prop) {
     ][pick];
     const boost = prop.cond;
     prop.cond = Math.min(100, prop.cond + rint(lo, hi));
-    say(`I spent ${usd(cost)} renovating my ${prop.name.toLowerCase()}.`);
+    say(L("ROYALTY_AND_I_SPENT_RENOVATING_MY", { USD: usd(cost), TO_LOWER_CASE: prop.name.toLowerCase() }));
     notice(
-      prop.cond >= 95 ? "Good as new" : "Renovated",
-      `Your renovation of your ${prop.name.toLowerCase()} is complete. Its condition went from ${boost}% to ${prop.cond}%.`,
+      prop.cond >= 95 ? L("HOUSING_CARS_GOOD_AS_NEW") : FL_I18N.L("ROYALTY_AND_RENOVATED"),
+      L("ROYALTY_AND_YOUR_RENOVATION_OF_YOUR_IS", { TO_LOWER_CASE: prop.name.toLowerCase(), BOOST: boost, COND: prop.cond }),
       () => openPropertyScreen(prop),
       true,
     );
@@ -2625,51 +2650,51 @@ document.getElementById("ageBtn").addEventListener("click", () => {
               ? hRound(forSale.price * pct)
               : Math.max(1000, Math.round((forSale.price * pct) / 1000) * 1000);
             jCard({
-              tag: "Property",
+              tag: FL_I18N.L("HOUSING_CARS_PROPERTY"),
               iconSrc: `houses/${prop.sprite}.png`,
-              title: "Offer",
+              title: FL_I18N.L("WAR_AND_OFFER"),
               surprise: true,
-              lead: `${buyer[0].toUpperCase() + buyer.slice(1)} has offered you ${usd(fair)} for your ${prop.name.toLowerCase()} at ${prop.addr}.<br><br>What will you do?`,
+              lead: `${FL_I18N.L("ROYALTY_AND_HAS_OFFERED_YOU_FOR_YOUR", { VALUE: buyer[0].toUpperCase() + buyer.slice(1), USD: usd(fair), TO_LOWER_CASE: prop.name.toLowerCase(), ADDR: prop.addr })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
               rows: [
-                ["Offer", usd(fair)],
-                ["Asking Price", usd(forSale.price)],
-                ["Time on Market", `${years} Year${years === 1 ? "" : "s"}`],
+                [FL_I18N.L("WAR_AND_OFFER"), usd(fair)],
+                [L("ROYALTY_AND_ASKING_PRICE"), usd(forSale.price)],
+                [L("ROYALTY_AND_TIME_ON_MARKET"), FL_I18N.L("CRIME_AND_YEAR", { YEARS: years, VALUE: years === 1 ? "" : "s" })],
               ],
               choices: [
-                ["Accept the offer", () => soldHome(prop, fair, buyer)],
+                [L("PRISON_EVENTS_ACCEPT_THE_OFFER"), () => soldHome(prop, fair, buyer)],
                 [
-                  `Counter at ${usd(forSale.price)}`,
+                  L("ROYALTY_AND_COUNTER_AT", { USD: usd(forSale.price) }),
                   () => {
                     if (chance(Math.max(0.12, 0.55 - (forSale.price / homeValue(prop) - 1)))) {
                       return soldHome(prop, forSale.price, buyer);
                     }
                     say(
-                      `I countered ${buyer}'s offer on my ${prop.name.toLowerCase()}, and they walked away.`,
+                      L("ROYALTY_AND_I_COUNTERED_S_OFFER_ON", { BUYER: buyer, TO_LOWER_CASE: prop.name.toLowerCase() }),
                     );
                     notice(
-                      "No deal",
-                      `${buyer[0].toUpperCase() + buyer.slice(1)} walked away from the deal.`,
+                      L("KID_SOCIAL_NO_DEAL"),
+                      L("ROYALTY_AND_WALKED_AWAY_FROM_THE_DEAL", { VALUE: buyer[0].toUpperCase() + buyer.slice(1) }),
                       null,
                       true,
                     );
                   },
                 ],
                 [
-                  "Reject it",
-                  () => say(`I rejected an offer of ${usd(fair)} for my ${prop.name.toLowerCase()}.`),
+                  L("ROYALTY_AND_REJECT_IT"),
+                  () => say(L("ROYALTY_AND_I_REJECTED_AN_OFFER_OF", { USD: usd(fair), TO_LOWER_CASE: prop.name.toLowerCase() })),
                 ],
                 [
-                  "Take it off the market",
+                  L("ACCOUNT_MARKET_TAKE_IT_OFF_THE_MARKET"),
                   () => {
                     prop.forSale = null;
-                    say(`I took my ${prop.name.toLowerCase()} off the market.`);
+                    say(L("ROYALTY_AND_I_TOOK_MY_OFF_THE", { TO_LOWER_CASE: prop.name.toLowerCase() }));
                   },
                 ],
               ],
             });
           });
         } else if (years >= 2) {
-          say(`My ${prop.name.toLowerCase()} is still on the market.`);
+          say(L("ROYALTY_AND_MY_IS_STILL_ON_THE", { TO_LOWER_CASE: prop.name.toLowerCase() }));
         }
       }
     }
@@ -2679,26 +2704,26 @@ document.getElementById("ageBtn").addEventListener("click", () => {
 // 13. GHOSTS
 // =================================================================================================
 const GHOST_NAMES = [
-  "The Grey Lady",
-  "Bloody Mary",
-  "The Headless Horseman",
-  "The Weeping Widow",
-  "Old Man Withers",
-  "The Phantom Butler",
-  "Little Agnes",
-  "Sir Reginald the Restless",
-  "The Hooded Monk",
-  "Captain Blackwood",
-  "Lady Ashworth",
-  "The Drummer Boy",
-  "The Lady in White",
-  "Mad Jack the Miller",
-  "The Screaming Skull",
-  "Countess Vespera",
-  "The Cellar Dweller",
-  "Brother Ambrose",
-  "The Chimney Sweep",
-  "Ethel the Unseen",
+  L("ROYALTY_AND_THE_GREY_LADY"),
+  L("22B_NIGHTLIFE_BLOODY_MARY"),
+  L("ROYALTY_AND_THE_HEADLESS_HORSEMAN"),
+  L("ROYALTY_AND_THE_WEEPING_WIDOW"),
+  L("ROYALTY_AND_OLD_MAN_WITHERS"),
+  L("ROYALTY_AND_THE_PHANTOM_BUTLER"),
+  L("ROYALTY_AND_LITTLE_AGNES"),
+  L("ROYALTY_AND_SIR_REGINALD_THE_RESTLESS"),
+  L("ROYALTY_AND_THE_HOODED_MONK"),
+  L("ROYALTY_AND_CAPTAIN_BLACKWOOD"),
+  L("ROYALTY_AND_LADY_ASHWORTH"),
+  L("ROYALTY_AND_THE_DRUMMER_BOY"),
+  L("ROYALTY_AND_THE_LADY_IN_WHITE"),
+  L("ROYALTY_AND_MAD_JACK_THE_MILLER"),
+  L("ROYALTY_AND_THE_SCREAMING_SKULL"),
+  L("ROYALTY_AND_COUNTESS_VESPERA"),
+  L("ROYALTY_AND_THE_CELLAR_DWELLER"),
+  L("ROYALTY_AND_BROTHER_AMBROSE"),
+  L("ROYALTY_AND_THE_CHIMNEY_SWEEP"),
+  L("ROYALTY_AND_ETHEL_THE_UNSEEN"),
 ];
 function makeGhost(taken) {
   const name = any(GHOST_NAMES.filter((entry) => !taken.includes(entry)));

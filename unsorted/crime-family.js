@@ -107,7 +107,7 @@
         he: y ? "she" : "he",
         him: y ? "her" : "him",
         his: y ? "her" : "his",
-        He: y ? "She" : "He",
+        He: y ? FL_I18N.L("LIFE_EVENTS_SHE") : "He",
       };
     let c;
     if (l) c = o(t);
@@ -123,7 +123,7 @@
       );
     }
     var g, m;
-    const w = l ? (y ? "Wife" : "Husband") : h.role,
+    const w = l ? (y ? FL_I18N.L("RELATIONSHIPS_AND_WIFE") : FL_I18N.L("RELATIONSHIPS_AND_HUSBAND")) : h.role,
       p = l ? `${h.first} ${h.last}` : `${h.first} ${SURNAME}`,
       f = l ? loverAge(h) : h.ageAtBirth + state.age,
       k = (e) => {
@@ -137,49 +137,49 @@
               n(t, u),
               null,
               !0,
-              `<div class="ev-bars nb"><b>Relationship</b><i><u style="width:${Math.max(1, h.rel)}%;background:${barCol(h.rel)}"></u></i></div>`,
+              `<div class="ev-bars nb"><b>${FL_I18N.L("WAR_AND_RELATIONSHIP")}</b><i><u style="width:${Math.max(1, h.rel)}%;background:${barCol(h.rel)}"></u></i></div>`,
             ),
           60,
         );
-    say(`My ${w.toLowerCase()}, ${h.first}, found out I was convicted of ${i}.`),
+    say(L("CRIME_FAMILY_MY_FOUND_OUT_I_WAS", { TO_LOWER_CASE: w.toLowerCase(), FIRST: h.first, I: i })),
       jCard({
         tag: w,
         brick: !0,
         person: { name: p, look: h.look, g: y ? "f" : "m", age: f, mood: chance(0.5) ? "angry" : "sad" },
         iconSrc: "prison/sentence.png",
-        title: r && r.juv ? "Family Visit: Juvie" : "Family Visit",
-        lead: `${n(c, u)}<br><br>What will you do?`,
-        bars: [["Relationship", h.rel ?? 50]],
+        title: r && r.juv ? L("CRIME_FAMILY_FAMILY_VISIT_JUVIE") : L("MILEV_SEALS_FAMILY_VISIT"),
+        lead: `${n(c, u)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+        bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), h.rel ?? 50]],
         choices: [
           [
-            "Apologize",
+            FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"),
             () => {
               if (chance(0.6))
-                return k(rint(2, 6)), v("Forgiven", '{n} hugged you. "We\'ll get through this. Together."');
-              k(rint(-2, 1)), v("Not enough", '{n} said, "Sorry doesn\'t undo this."');
+                return k(rint(2, 6)), v(FL_I18N.L("FAMILY_DRAMA_FORGIVEN"), '{n} hugged you. "We\'ll get through this. Together."');
+              k(rint(-2, 1)), v(L("JOBS_AND_NOT_ENOUGH"), '{n} said, "Sorry doesn\'t undo this."');
             },
           ],
           [
-            "Promise to change",
+            L("DEATH_AND_PROMISE_TO_CHANGE"),
             () => {
               k(rint(4, 8)),
                 (state.crimePromise = state.age),
-                v("A promise", '{n} said, "I\'m going to hold you to that."');
+                v(L("CRIME_FAMILY_A_PROMISE"), '{n} said, "I\'m going to hold you to that."');
             },
           ],
           [
-            "Blame someone else",
+            L("CRIME_FAMILY_BLAME_SOMEONE_ELSE"),
             () => {
-              k(-rint(2, 6)), v("Excuses", '{n} said, "Take some responsibility for once in your life."');
+              k(-rint(2, 6)), v(FL_I18N.L("CRIME_FAMILY_EXCUSES"), '{n} said, "Take some responsibility for once in your life."');
             },
           ],
           [
-            "Say you don't care",
+            L("DEATH_AND_SAY_YOU_DON_T_CARE"),
             () => {
               k(-rint(6, 12)),
                 (state.stats.Happiness = clamp(state.stats.Happiness - 2)),
                 renderStats(),
-                v("Cold", "{n} left without saying goodbye.");
+                v(FL_I18N.L("CRIME_FAMILY_COLD"), "{n} left without saying goodbye.");
             },
           ],
         ],
@@ -195,7 +195,7 @@
       ) {
         const e = pickR(state.parents.filter((e) => !e.dead));
         (e.rel = clamp((e.rel ?? 50) - rint(5, 10))),
-          say(`My ${e.role.toLowerCase()}, ${e.first}, reminded me that I promised to change.`);
+          say(L("CRIME_FAMILY_MY_REMINDED_ME_THAT_I", { TO_LOWER_CASE: e.role.toLowerCase(), FIRST: e.first }));
       }
       queuePopup(() => i(e, t));
     }

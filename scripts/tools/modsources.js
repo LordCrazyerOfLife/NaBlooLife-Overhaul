@@ -66,8 +66,8 @@
       console.warn("[modsources] could not save (storage full or blocked)", e);
       typeof notice === "function" &&
         notice(
-          "Couldn't Save",
-          "That source wasn't saved — local storage may be full. Try removing an old source first.",
+          L("MODSOURCES_COULDN_T_SAVE"),
+          L("MODSOURCES_THAT_SOURCE_WASN_T_SAVED"),
           null,
           !0,
         );
@@ -80,7 +80,7 @@
   function addFileSource(name, code64) {
     const list = readCustom(),
       id = newId();
-    list.push({ kind: "file", id, name: name || "Custom Mod", code64 });
+    list.push({ kind: "file", id, name: name || L("MODSOURCES_CUSTOM_MOD"), code64 });
     return writeCustom(list) ? id : null;
   }
   // on/off is stored on the source itself. Sources switched off by the earlier,
@@ -171,9 +171,9 @@
   }
 
   const statusText = (id) => {
-    if (isOn(id)) return "Enabled";
+    if (isOn(id)) return FL_I18N.L("MODS_ENABLED");
     const h = hooks.get(id);
-    return h && h.active ? "Off after reload" : "Disabled";
+    return h && h.active ? L("MODSOURCES_OFF_AFTER_RELOAD") : FL_I18N.L("SOCIAL_ACCOUNTS_DISABLED");
   };
 
   // Builds the list of {id,name,icon,src,desc} for the saved sources.
@@ -192,14 +192,14 @@
         } catch (e) {
           console.warn("[modsources] couldn't rebuild file source", c.name, e);
         }
-        return { id: c.id, name: c.name || "Custom Mod", icon: "ui/gear.png", src, desc: "Custom source · picked file" };
+        return { id: c.id, name: c.name || L("MODSOURCES_CUSTOM_MOD"), icon: "ui/gear.png", src, desc: L("MODSOURCES_CUSTOM_SOURCE_PICKED_FILE") };
       }
       return {
         id: c.id,
         name: c.name || c.src,
         icon: "ui/gear.png",
         src: c.src,
-        desc: `Custom source · ${c.src}`,
+        desc: L("MODSOURCES_CUSTOM_SOURCE", { SRC: c.src }),
       };
     });
   }
@@ -234,7 +234,7 @@
   function init() {
     function openSources() {
       typeof play === "function" && play("choice");
-      (sTitle.textContent = "CUSTOM MOD SOURCES"), (sSub.style.display = "none");
+      (sTitle.textContent = L("MODSOURCES_CUSTOM_MOD_SOURCES")), (sSub.style.display = "none");
       (sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;"),
         (sBack.onclick = () => openMainMenu());
 
@@ -247,15 +247,15 @@
 
       const pickRow =
         '<div class="row" id="msPick"><img src="ui/gear.png"><div class="t"><b>+ Pick a .js File From This Device</b>' +
-        "<span>Load a mod straight from your device's storage</span></div></div>";
+        `<span>${FL_I18N.L("MODSOURCES_LOAD_A_MOD_STRAIGHT_FROM")}</span></div></div>`;
 
       sList.innerHTML =
         '<div class="mm-foot" style="padding:8px 14px; text-align:left">Add your own mods by picking a .js file from this device' +
-        ". They load and toggle on/off alongside the built-in mods.</div>" +
-        '<div class="sec">Your Sources</div>' +
+        `${FL_I18N.L("MODSOURCES_THEY_LOAD_AND_TOGGLE_ON")}</div>` +
+        `<div class="sec">${FL_I18N.L("MODSOURCES_YOUR_SOURCES")}</div>` +
         (list.length
           ? list.map(row).join("")
-          : '<div class="row"><div class="t"><b>No custom sources yet</b><span>Add one below</span></div></div>') +
+          : `<div class="row"><div class="t"><b>${FL_I18N.L("MODSOURCES_NO_CUSTOM_SOURCES_YET")}</b><span>${FL_I18N.L("MODSOURCES_ADD_ONE_BELOW")}</span></div></div>`) +
         pickRow;
 
       sList.querySelectorAll("[data-ms]").forEach((el) => {
@@ -271,13 +271,13 @@
           const label = escapeHtml(m.name);
           typeof notice === "function" &&
             notice(
-              nowOn ? "Source Enabled" : "Source Disabled",
+              nowOn ? L("MODSOURCES_SOURCE_ENABLED") : L("MODSOURCES_SOURCE_DISABLED"),
               {
-                on: `${label} is on.`,
-                off: `${label} is off.`,
-                auto: `${label} is off. If it changed your save or things already on screen, those changes stay until you reload.`,
-                reload: `${label} couldn't switch itself off, so it may keep running until you reload the game.`,
-                failed: `${label} couldn't be started. Try reloading the game.`,
+                on: L("MODSOURCES_IS_ON", { LABEL: label }),
+                off: L("MODSOURCES_IS_OFF", { LABEL: label }),
+                auto: L("MODSOURCES_IS_OFF_IF_IT_CHANGED", { LABEL: label }),
+                reload: L("MODSOURCES_COULDN_T_SWITCH_ITSELF_OFF", { LABEL: label }),
+                failed: L("MODSOURCES_COULDN_T_BE_STARTED_TRY", { LABEL: label }),
               }[result],
               null,
               !0,
@@ -292,13 +292,13 @@
           const id = el.dataset.msDel,
             m = list.find((x) => x.id === id);
           if (!m) return;
-          const ok = typeof confirm !== "function" || confirm(`Remove "${m.name}" from your custom sources?`);
+          const ok = typeof confirm !== "function" || confirm(L("MODSOURCES_REMOVE_FROM_YOUR_CUSTOM_SOURCES", { NAME: m.name }));
           if (ok) {
             const result = removeSource(id);
             openSources();
             (result === "reload" || result === "auto") &&
               typeof notice === "function" &&
-              notice("Source Removed", `${escapeHtml(m.name)} was removed. Reload to clear anything it left behind.`, null, !0);
+              notice(L("MODSOURCES_SOURCE_REMOVED"), L("MODSOURCES_WAS_REMOVED_RELOAD_TO_CLEAR", { ESCAPE_HTML: escapeHtml(m.name) }), null, !0);
           }
         };
       });
@@ -310,7 +310,7 @@
     const warnAndContinue = () =>
       typeof confirm !== "function" ||
       confirm(
-        "This will run that JavaScript automatically every time you play, with no sandboxing or review — it can do anything a mod can do, including things you wouldn't want. Only add sources from people you actually trust.\n\nAdd this source?",
+        L("MODSOURCES_THIS_WILL_RUN_THAT_JAVASCRIPT"),
       );
 
     function pickFile() {
@@ -339,7 +339,7 @@
         if (!proceedAnyway) return;
       }
       if (!warnAndContinue()) return;
-      const defaultName = (pickedName || "Custom Mod").replace(/\.js$/i, "");
+      const defaultName = (pickedName || L("MODSOURCES_CUSTOM_MOD")).replace(/\.js$/i, "");
       let code64 = "";
       try {
         code64 = await readBase64(file);
@@ -348,20 +348,20 @@
       }
       if (!code64) {
         typeof notice === "function" &&
-          notice("No File Loaded", "Couldn't read that file. Try a different one.", null, !0);
+          notice(L("MODSOURCES_NO_FILE_LOADED"), L("MODSOURCES_COULDN_T_READ_THAT_FILE"), null, !0);
         return;
       }
-      const name = ((typeof prompt === "function" ? prompt("Name this source:", defaultName) : "") || defaultName).trim();
+      const name = ((typeof prompt === "function" ? prompt(L("MODSOURCES_NAME_THIS_SOURCE"), defaultName) : "") || defaultName).trim();
       const id = addFileSource(name, code64);
       if (id) {
         const ran = start(id);
         openSources();
         typeof notice === "function" &&
           notice(
-            "Source Added",
+            L("MODSOURCES_SOURCE_ADDED"),
             ran
-              ? `"${escapeHtml(name)}" has been started. If nothing changes, the file may have an error or need a reload.`
-              : `"${escapeHtml(name)}" was saved. Reload the game to try running it.`,
+              ? L("MODSOURCES_HAS_BEEN_STARTED_IF_NOTHING", { ESCAPE_HTML: escapeHtml(name) })
+              : L("MODSOURCES_WAS_SAVED_RELOAD_THE_GAME", { ESCAPE_HTML: escapeHtml(name) }),
             null,
             !0,
           );
@@ -378,7 +378,7 @@
     openMainMenu = function () {
       const r = orig.apply(this, arguments);
       try {
-        MOD_SWITCH.menuRow("msRow", 3, "Custom Mod Sources", "Add your own mods from a file on this device", openSources);
+        MOD_SWITCH.menuRow("msRow", 3, L("MODSOURCES_CUSTOM_MOD_SOURCES_2"), L("MODSOURCES_ADD_YOUR_OWN_MODS_FROM"), openSources);
       } catch (e) {
         console.warn("[modsources] menu", e);
       }

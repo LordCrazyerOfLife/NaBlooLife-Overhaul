@@ -109,12 +109,12 @@ que el usuario diga "es mio" no cuenta.
   };
   // Relation choices as [value, label]. The Family Pack relations are listed in EXT.
   const ROLES = [
-    ["sibling", "Sibling"],
-    ["nibling", "Niece / Nephew"],
-    ["friend", "Friend"],
-    ["cousin", "Cousin (Family Pack)"],
-    ["auntuncle", "Aunt / Uncle (Family Pack)"],
-    ["grandparent", "Grandparent (Family Pack)"],
+    ["sibling", FL_I18N.L("LIFE_AND_SIBLING")],
+    ["nibling", L("CUSTOM_CONTENT_NIECE_NEPHEW")],
+    ["friend", FL_I18N.L("KID_EVENTS_FRIEND")],
+    ["cousin", L("CUSTOM_CONTENT_COUSIN_FAMILY_PACK")],
+    ["auntuncle", L("CUSTOM_CONTENT_AUNT_UNCLE_FAMILY_PACK")],
+    ["grandparent", L("CUSTOM_CONTENT_GRANDPARENT_FAMILY_PACK")],
   ];
   // Relations that need the Family Pack. They are only saved as family when the pack is on.
   const EXT = ["cousin", "auntuncle", "grandparent"];
@@ -182,7 +182,7 @@ que el usuario diga "es mio" no cuenta.
     }
     state.customIn.push(person.id);
     if (!quiet && typeof say === "function") {
-      say(`${person.first} ${person.last} is part of your life now.`);
+      say(L("CUSTOM_CONTENT_IS_PART_OF_YOUR_LIFE", { FIRST: person.first, LAST: person.last }));
     }
     if (!quiet && typeof renderStats === "function") {
       renderStats();
@@ -266,31 +266,31 @@ que el usuario diga "es mio" no cuenta.
     const rows = list
       .map((person) => {
         const inLife = ((typeof state !== "undefined" && state && state.customIn) || []).includes(person.id);
-        return `<div class="row sm cu-p"><div class="cu-av">${esc((person.first || "?").charAt(0).toUpperCase())}</div><div class="t"><b>${esc(person.first)} ${esc(person.last)}</b><span>${esc(roleName(person.role))} · ${person.age} · ${person.g === "f" ? "Female" : "Male"}${inLife ? " · in your life" : ""}</span></div><div class="cu-acts">${live && !inLife ? `<button class="cu-b go" data-cu="add-person" data-id="${esc(person.id)}">Add</button>` : ""}<button class="cu-b del" data-cu="del-person" data-id="${esc(person.id)}">Delete</button></div></div>`;
+        return `<div class="row sm cu-p"><div class="cu-av">${esc((person.first || "?").charAt(0).toUpperCase())}</div><div class="t"><b>${esc(person.first)} ${esc(person.last)}</b><span>${esc(roleName(person.role))} · ${person.age} · ${person.g === "f" ? FL_I18N.L("WAR_AND_FEMALE") : FL_I18N.L("WAR_AND_MALE")}${inLife ? FL_I18N.L("CUSTOM_CONTENT_IN_YOUR_LIFE") : ""}</span></div><div class="cu-acts">${live && !inLife ? `<button class="cu-b go" data-cu="add-person" data-id="${esc(person.id)}">${FL_I18N.L("CUSTOM_CONTENT_ADD")}</button>` : ""}<button class="cu-b del" data-cu="del-person" data-id="${esc(person.id)}">${FL_I18N.L("BANKING_AND_DELETE")}</button></div></div>`;
       })
       .join("");
     showScreen(
-      "CUSTOM PEOPLE",
+      L("CUSTOM_CONTENT_CUSTOM_PEOPLE"),
       () => openMainMenuSafe(),
-      '<div class="sec">Your people</div>' +
-        (rows || emptyRow("Nobody yet", "Create someone below")) +
-        '<div class="sec">New person</div>' +
+      `<div class="sec">${FL_I18N.L("CUSTOM_CONTENT_YOUR_PEOPLE")}</div>` +
+        (rows || emptyRow(L("CUSTOM_CONTENT_NOBODY_YET"), L("CUSTOM_CONTENT_CREATE_SOMEONE_BELOW"))) +
+        `<div class="sec">${FL_I18N.L("CUSTOM_CONTENT_NEW_PERSON")}</div>` +
         two(
-          ["First name", '<input id="cu-first" maxlength="24" autocomplete="off">'],
-          ["Last name", '<input id="cu-last" maxlength="24" autocomplete="off">'],
+          [L("CUSTOM_CONTENT_FIRST_NAME"), '<input id="cu-first" maxlength="24" autocomplete="off">'],
+          [L("CUSTOM_CONTENT_LAST_NAME"), '<input id="cu-last" maxlength="24" autocomplete="off">'],
         ) +
         two(
           [
-            "Gender",
+            FL_I18N.L("WAR_AND_GENDER_2"),
             `<select id="cu-g">${opts([
-              ["f", "Female"],
-              ["m", "Male"],
+              ["f", FL_I18N.L("WAR_AND_FEMALE")],
+              ["m", FL_I18N.L("WAR_AND_MALE")],
             ])}</select>`,
           ],
-          ["Age", '<input id="cu-age" type="number" min="0" max="99" value="25" inputmode="numeric">'],
+          [FL_I18N.L("GAME_HTML_AGE"), '<input id="cu-age" type="number" min="0" max="99" value="25" inputmode="numeric">'],
         ) +
-        frow("Relation", `<select id="cu-role">${opts(ROLES)}</select>`) +
-        saveRow("save-person", "Save person"),
+        frow(FL_I18N.L("LIFE_AND_RELATION"), `<select id="cu-role">${opts(ROLES)}</select>`) +
+        saveRow("save-person", L("CUSTOM_CONTENT_SAVE_PERSON")),
     );
   }
   // Custom Cities editor: your saved cities, and a form to add a new one.
@@ -303,19 +303,19 @@ que el usuario diga "es mio" no cuenta.
     const rows = list
       .map(
         (city, index) =>
-          `<div class="row sm cu-p"><div class="cu-av">${esc((city.name || "?").charAt(0).toUpperCase())}</div><div class="t"><b>${esc(city.name)}</b><span>${esc((window.COUNTRIES?.[city.country] || [city.country])[0])}</span></div><div class="cu-acts"><button class="cu-b del" data-cu="del-city" data-id="${index}">Delete</button></div></div>`,
+          `<div class="row sm cu-p"><div class="cu-av">${esc((city.name || "?").charAt(0).toUpperCase())}</div><div class="t"><b>${esc(city.name)}</b><span>${esc((window.COUNTRIES?.[city.country] || [city.country])[0])}</span></div><div class="cu-acts"><button class="cu-b del" data-cu="del-city" data-id="${index}">${FL_I18N.L("BANKING_AND_DELETE")}</button></div></div>`,
       )
       .join("");
     showScreen(
-      "CUSTOM CITIES",
+      L("CUSTOM_CONTENT_CUSTOM_CITIES"),
       () => openMainMenuSafe(),
-      '<div class="sec">Your cities</div>' +
-        (rows || emptyRow("No custom cities", "Add your hometown below")) +
-        '<div class="sec">New city</div>' +
-        frow("City name", '<input id="cu-city" maxlength="40" autocomplete="off">') +
-        frow("Country", `<select id="cu-country">${opts(countryList)}</select>`) +
-        saveRow("save-city", "Save city") +
-        noteRow("Shows up in the New Life city picker for that country."),
+      `<div class="sec">${FL_I18N.L("CUSTOM_CONTENT_YOUR_CITIES")}</div>` +
+        (rows || emptyRow(L("CUSTOM_CONTENT_NO_CUSTOM_CITIES"), L("CUSTOM_CONTENT_ADD_YOUR_HOMETOWN_BELOW"))) +
+        `<div class="sec">${FL_I18N.L("CUSTOM_CONTENT_NEW_CITY")}</div>` +
+        frow(L("CUSTOM_CONTENT_CITY_NAME"), '<input id="cu-city" maxlength="40" autocomplete="off">') +
+        frow(FL_I18N.L("RELATIONSHIPS_AND_COUNTRY"), `<select id="cu-country">${opts(countryList)}</select>`) +
+        saveRow("save-city", L("CUSTOM_CONTENT_SAVE_CITY")) +
+        noteRow(L("CUSTOM_CONTENT_SHOWS_UP_IN_THE_NEW")),
     );
   }
   // Edit Sports Teams: the list of leagues.
@@ -326,16 +326,16 @@ que el usuario diga "es mio" no cuenta.
       .filter((league) => Array.isArray(league.clubs))
       .map(
         (league) =>
-          `<div class="row" data-cu="league" data-id="${esc(league.id)}"><div class="t"><b>${esc(league.name)}</b><span>${league.clubs.length} clubs</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`,
+          `<div class="row" data-cu="league" data-id="${esc(league.id)}"><div class="t"><b>${esc(league.name)}</b><span>${FL_I18N.L("CUSTOM_CONTENT_CLUBS", { LENGTH: league.clubs.length })}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`,
       )
       .join("");
     showScreen(
-      "EDIT SPORTS TEAMS",
+      L("CUSTOM_CONTENT_EDIT_SPORTS_TEAMS"),
       () => openMainMenuSafe(),
-      '<div class="sec">Leagues</div>' +
-        (rows || emptyRow("No leagues loaded", "Football data isn't available")) +
+      `<div class="sec">${FL_I18N.L("CUSTOM_CONTENT_LEAGUES")}</div>` +
+        (rows || emptyRow(L("CUSTOM_CONTENT_NO_LEAGUES_LOADED"), L("CUSTOM_CONTENT_FOOTBALL_DATA_ISN_T_AVAILABLE"))) +
         noteRow(
-          "Changes apply the next time the page loads (reload the game), before a Football Career starts.",
+          L("CUSTOM_CONTENT_CHANGES_APPLY_THE_NEXT_TIME"),
         ),
     );
   }
@@ -350,7 +350,7 @@ que el usuario diga "es mio" no cuenta.
     const rows = (league.clubs || [])
       .map(
         (club) =>
-          `<div class="row" data-cu="club" data-id="${esc(club.id)}"><div class="t"><b>${esc(club.name)}</b><span>Strength ${club.rep}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`,
+          `<div class="row" data-cu="club" data-id="${esc(club.id)}"><div class="t"><b>${esc(club.name)}</b><span>${FL_I18N.L("CUSTOM_CONTENT_STRENGTH", { REP: club.rep })}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`,
       )
       .join("");
     const leagueOpts = opts(
@@ -360,7 +360,7 @@ que el usuario diga "es mio" no cuenta.
     showScreen(
       league.name.toUpperCase(),
       () => openSports(),
-      `${'<div class="sec">Clubs</div>' + rows + '<div class="sec">Add a team</div>' + frow("Team name", '<input id="cu-tname" maxlength="40" autocomplete="off">') + two(["Strength (1-100)", '<input id="cu-trep" type="number" min="1" max="100" value="60" inputmode="numeric">'], ["League", `<select id="cu-tleague">${leagueOpts}</select>`]) + saveRow("add-team", "Add team")}<input type="hidden" id="cu-curleague" value="${esc(leagueId)}">`,
+      `${`<div class="sec">${FL_I18N.L("CUSTOM_CONTENT_CLUBS_2")}</div>` + rows + `<div class="sec">${FL_I18N.L("CUSTOM_CONTENT_ADD_A_TEAM")}</div>` + frow(L("CUSTOM_CONTENT_TEAM_NAME"), '<input id="cu-tname" maxlength="40" autocomplete="off">') + two([L("CUSTOM_CONTENT_STRENGTH_1_100"), '<input id="cu-trep" type="number" min="1" max="100" value="60" inputmode="numeric">'], [FL_I18N.L("CUSTOM_CONTENT_LEAGUE"), `<select id="cu-tleague">${leagueOpts}</select>`]) + saveRow("add-team", L("CUSTOM_CONTENT_ADD_TEAM"))}<input type="hidden" id="cu-curleague" value="${esc(leagueId)}">`,
     );
   }
   // One club: a form to change its name, strength (1-100) and league.
@@ -386,16 +386,16 @@ que el usuario diga "es mio" no cuenta.
     showScreen(
       club.name.toUpperCase(),
       () => openLeague(league.id),
-      '<div class="sec">Edit team</div>' +
-        frow("Name", `<input id="cu-cname" maxlength="40" value="${esc(club.name)}" autocomplete="off">`) +
+      `<div class="sec">${FL_I18N.L("CUSTOM_CONTENT_EDIT_TEAM")}</div>` +
+        frow(FL_I18N.L("WAR_AND_NAME"), `<input id="cu-cname" maxlength="40" value="${esc(club.name)}" autocomplete="off">`) +
         two(
           [
-            "Strength (1-100)",
+            L("CUSTOM_CONTENT_STRENGTH_1_100"),
             `<input id="cu-crep" type="number" min="1" max="100" value="${club.rep}" inputmode="numeric">`,
           ],
-          ["League / level", `<select id="cu-cleague">${leagueOpts}</select>`],
+          [L("CUSTOM_CONTENT_LEAGUE_LEVEL"), `<select id="cu-cleague">${leagueOpts}</select>`],
         ) +
-        saveRow("save-club", "Save team", clubId),
+        saveRow("save-club", L("CUSTOM_CONTENT_SAVE_TEAM"), clubId),
     );
   }
   // Goes back to the Main Menu.
@@ -415,10 +415,10 @@ que el usuario diga "es mio" no cuenta.
       const last = val("cu-last");
       const age = Math.round(Number(val("cu-age")));
       if (!first) {
-        return note("Missing name", "Give the person a first name.");
+        return note(L("CUSTOM_CONTENT_MISSING_NAME"), L("CUSTOM_CONTENT_GIVE_THE_PERSON_A_FIRST"));
       }
       if (!(age >= 0) || !(age <= 99)) {
-        return note("Bad age", "Age must be between 0 and 99.");
+        return note(L("CUSTOM_CONTENT_BAD_AGE"), L("CUSTOM_CONTENT_AGE_MUST_BE_BETWEEN_0"));
       }
       const list = read(K_PEOPLE, []);
       const person = {
@@ -432,7 +432,7 @@ que el usuario diga "es mio" no cuenta.
       list.push(person);
       write(K_PEOPLE, list);
       if (EXT.includes(person.role) && (!window.mods || !mods.extFamily)) {
-        note("Saved", "Family Pack roles only show in Relationships if the Family Pack is on.");
+        note(FL_I18N.L("BANKING_AND_SAVED"), L("CUSTOM_CONTENT_FAMILY_PACK_ROLES_ONLY_SHOW"));
       } else {
         addToLife(person, false);
       }
@@ -448,7 +448,7 @@ que el usuario diga "es mio" no cuenta.
       };
       const person = read(K_PEOPLE, []).find((item) => item.id === targetId);
       if (typeof iosConfirm === "function") {
-        return iosConfirm("Delete", `Delete ${person ? person.first : "this person"}?`, doDel);
+        return iosConfirm(FL_I18N.L("BANKING_AND_DELETE"), FL_I18N.L("CUSTOM_CONTENT_DELETE", { FIRST: person ? person.first : L("CUSTOM_CONTENT_THIS_PERSON") }), doDel);
       } else {
         return doDel();
       }
@@ -464,14 +464,14 @@ que el usuario diga "es mio" no cuenta.
       const name = val("cu-city").slice(0, 40);
       const country = val("cu-country");
       if (!name) {
-        return note("Missing name", "Type a city name.");
+        return note(L("CUSTOM_CONTENT_MISSING_NAME"), L("CUSTOM_CONTENT_TYPE_A_CITY_NAME"));
       }
       if (!window.COUNTRIES || !window.COUNTRIES[country]) {
-        return note("Bad country", "Pick a country from the list.");
+        return note(L("CUSTOM_CONTENT_BAD_COUNTRY"), L("CUSTOM_CONTENT_PICK_A_COUNTRY_FROM_THE"));
       }
       const list = read(K_CITIES, []);
       if (list.some((city) => city.name === name && city.country === country)) {
-        return note("Already there", "That city is already in the list.");
+        return note(L("CUSTOM_CONTENT_ALREADY_THERE"), L("CUSTOM_CONTENT_THAT_CITY_IS_ALREADY_IN"));
       }
       list.push({
         name,
@@ -498,7 +498,7 @@ que el usuario diga "es mio" no cuenta.
       const rep = Math.max(1, Math.min(100, Math.round(Number(val("cu-crep")) || 1)));
       const leagueId = val("cu-cleague");
       if (!name) {
-        return note("Missing name", "A team needs a name.");
+        return note(L("CUSTOM_CONTENT_MISSING_NAME"), L("CUSTOM_CONTENT_A_TEAM_NEEDS_A_NAME"));
       }
       const data = read(K_TEAMS, {
         edits: {},
@@ -511,7 +511,7 @@ que el usuario diga "es mio" no cuenta.
         leagueId,
       };
       write(K_TEAMS, data);
-      note("Saved", "Reload the game to see the change in football careers.");
+      note(FL_I18N.L("BANKING_AND_SAVED"), L("CUSTOM_CONTENT_RELOAD_THE_GAME_TO_SEE"));
       return openClub(targetId);
     }
     if (action === "add-team") {
@@ -520,7 +520,7 @@ que el usuario diga "es mio" no cuenta.
       const leagueId = val("cu-tleague");
       const cur = val("cu-curleague") || leagueId;
       if (!name) {
-        return note("Missing name", "A team needs a name.");
+        return note(L("CUSTOM_CONTENT_MISSING_NAME"), L("CUSTOM_CONTENT_A_TEAM_NEEDS_A_NAME"));
       }
       const data = read(K_TEAMS, {
         edits: {},
@@ -534,7 +534,7 @@ que el usuario diga "es mio" no cuenta.
         leagueId,
       });
       write(K_TEAMS, data);
-      note("Added", "Reload the game to see the new team in football careers.");
+      note(FL_I18N.L("CUSTOM_CONTENT_ADDED"), L("CUSTOM_CONTENT_RELOAD_THE_GAME_TO_SEE_2"));
       return openLeague(cur);
     }
   }

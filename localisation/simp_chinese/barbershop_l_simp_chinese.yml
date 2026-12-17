@@ -1,0 +1,4 @@
+﻿l_simp_chinese:
+ BARBERSHOP_THIS_COSTS_AND_YOU_DON:0 "这要花$MONEY$，你拿不出来。"
+ BARBERSHOP_IT_COST_ME:0 "我花了$MONEY$。"
+ BARBERSHOP_COST:0 "费用：$MONEY$"

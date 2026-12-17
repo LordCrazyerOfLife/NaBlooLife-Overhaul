@@ -182,7 +182,7 @@
     l = [
       [
         "{n} said, \"Babe, you're up {amt} on crypto. Can I get the {item}? It's only {ask}.\"",
-        "designer bag",
+        L("CRYPTO_RICH_DESIGNER_BAG"),
         3e3,
         12e3,
       ],
@@ -213,14 +213,14 @@
         8e3,
         25e3,
       ],
-      ["{n} sent you a screenshot of a {item} with a heart emoji. It costs {ask}.", "Rolex", 12e3, 45e3],
+      ["{n} sent you a screenshot of a {item} with a heart emoji. It costs {ask}.", FL_I18N.L("CRYPTO_RICH_ROLEX"), 12e3, 45e3],
       [
         '{n} said, "My mom needs help with her bills. Could you send her {ask}? She\'d love you forever."',
         "bills",
         5e3,
         2e4,
       ],
-      ['{n} said, "I saw a {item} I want. It\'s {ask}. Pretty please?"', "designer wardrobe", 6e3, 25e3],
+      ['{n} said, "I saw a {item} I want. It\'s {ask}. Pretty please?"', L("CRYPTO_RICH_DESIGNER_WARDROBE"), 6e3, 25e3],
       [
         '{n} said, "My birthday is coming up. I want something big this year. Like {ask} big."',
         "gift",
@@ -236,7 +236,7 @@
       ],
       [
         "{n} said, \"Let's buy a vacation house. Together. You pay the {ask} and I'll decorate.\"",
-        "vacation house",
+        L("CRYPTO_RICH_VACATION_HOUSE"),
         1e5,
         4e5,
       ],
@@ -271,7 +271,7 @@
         he: o ? "she" : "he",
         him: o ? "her" : "him",
         his: o ? "her" : "his",
-        He: o ? "She" : "He",
+        He: o ? FL_I18N.L("LIFE_EVENTS_SHE") : "He",
         kid: "f" === state.gender ? "daughter" : "son",
         you: state.first || "you",
         ...a,
@@ -290,7 +290,7 @@
             null,
             !0,
             ((e) =>
-              `<div class="ev-bars nb"><b>Relationship</b><i><u style="width:${Math.max(1, e.rel)}%;background:${barCol(e.rel)}"></u></i></div>`)(
+              `<div class="ev-bars nb"><b>${FL_I18N.L("WAR_AND_RELATIONSHIP")}</b><i><u style="width:${Math.max(1, e.rel)}%;background:${barCol(e.rel)}"></u></i></div>`)(
               a,
             ),
           ),
@@ -308,7 +308,7 @@
     b = () => (w.length ? ` in ${w.join(" and ")}` : ""),
     I = (e, t) =>
       k(
-        "Nothing to Give",
+        L("CRYPTO_RICH_NOTHING_TO_GIVE"),
         c("You don't have any cash or crypto left to give {n}. {He} looked disappointed.", t),
         e,
       );
@@ -345,11 +345,11 @@
                   const i = "function" == typeof mainLover && mainLover(),
                     r = m(s.g, s.first, { amt: n });
                   say(
-                    `My ex, ${s.first} ${s.last}, begged me to take ${r.him} back after hearing about my crypto profits.`,
+                    L("CRYPTO_RICH_MY_EX_BEGGED_ME_TO", { FIRST: s.first, LAST: s.last, HIM: r.him }),
                   );
                   const d = [
                     [
-                      "Get back together",
+                      L("CRYPTO_RICH_GET_BACK_TOGETHER"),
                       () => {
                         const e = state.exes.indexOf(s);
                         e >= 0 && state.exes.splice(e, 1),
@@ -359,37 +359,37 @@
                         const a = addLover(s) || "";
                         (state.stats.Happiness = clamp(state.stats.Happiness + rint(3, 8))),
                           renderStats(),
-                          say(`I got back together with ${s.first} ${s.last}.`),
-                          k("Back Together", c(pickR(t), r) + a, s);
+                          say(L("CRYPTO_RICH_I_GOT_BACK_TOGETHER_WITH", { FIRST: s.first, LAST: s.last })),
+                          k(L("CRYPTO_RICH_BACK_TOGETHER"), c(pickR(t), r) + a, s);
                       },
                     ],
                     [
-                      "Turn " + r.him + " down",
+                      FL_I18N.L("CRYPTO_RICH_TURN") + r.him + " down",
                       () => {
                         (state.stats.Happiness = clamp(state.stats.Happiness + rint(1, 4))),
                           renderStats(),
                           (s.begged = state.age),
-                          k("Rejected", c(pickR(a), r), s);
+                          k(FL_I18N.L("LIFE_EVENTS_REJECTED"), c(pickR(a), r), s);
                       },
                     ],
                     [
-                      '"Where were you when I was broke?"',
+                      L("CRYPTO_RICH_WHERE_WERE_YOU_WHEN_I"),
                       () => {
                         (state.stats.Happiness = clamp(state.stats.Happiness + rint(3, 7))),
                           renderStats(),
                           (s.begged = state.age),
-                          k("Burned", c(pickR(o), r), s);
+                          k(FL_I18N.L("CLIQUES_BURNED"), c(pickR(o), r), s);
                       },
                     ],
                   ];
                   i &&
                     d.splice(1, 0, [
-                      `Say you're with ${i.first}`,
+                      L("CRYPTO_RICH_SAY_YOU_RE_WITH", { FIRST: i.first }),
                       () => {
                         (s.begged = state.age),
                           (i.rel = clamp((i.rel ?? 50) + rint(2, 6))),
                           k(
-                            "Taken",
+                            FL_I18N.L("BANKING_AND_TAKEN"),
                             c(
                               `{n} said, "${i.first}? Really? Well... if it ever doesn't work out, you have my number."`,
                               r,
@@ -408,8 +408,8 @@
                         mood: "sad",
                       },
                       iconSrc: "emoji/1f494.png",
-                      title: "Take Me Back",
-                      lead: `${c(g(e, "ex"), r)}<br><br>What will you do?`,
+                      title: L("CRYPTO_RICH_TAKE_ME_BACK"),
+                      lead: `${c(g(e, "ex"), r)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
                       choices: d,
                     });
                 })(s, M);
@@ -434,7 +434,7 @@
           g: "f" === e.g ? "f" : "m",
           name: `${e.first} ${e.last || SURNAME}`,
           age: state.age + (e.ageOffset || 0),
-          tag: "f" === e.g ? "Sister" : "Brother",
+          tag: "f" === e.g ? FL_I18N.L("LIFE_AND_SISTER") : FL_I18N.L("LIFE_AND_BROTHER"),
           sib: !0,
         })),
     ];
@@ -459,42 +459,42 @@
                 a.rel = clamp((a.rel ?? 50) + e);
               };
             say(
-              `My ${e.tag.toLowerCase()}, ${a.first}, asked me for ${usd(h)} after hearing about my crypto profits.`,
+              L("CRYPTO_RICH_MY_ASKED_ME_FOR_AFTER", { TO_LOWER_CASE: e.tag.toLowerCase(), FIRST: a.first, USD: usd(h) }),
             ),
               jCard({
                 tag: e.tag,
                 person: { name: e.name, look: a.look, g: e.g, age: e.age, mood: "happy" },
                 iconSrc: "emoji/1f4b8.png",
-                title: "Family Favor",
-                lead: `${c(l, w)}<br><br>What will you do?`,
-                bars: [["Relationship", a.rel ?? 50]],
+                title: L("CRYPTO_RICH_FAMILY_FAVOR"),
+                lead: `${c(l, w)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+                bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), a.rel ?? 50]],
                 choices: [
                   [
-                    `Give ${w.him} ${usd(h)}`,
+                    FL_I18N.L("CRYPTO_RICH_GIVE", { HIM: w.him, USD: usd(h) }),
                     () => {
                       const t = f(h);
                       if (!(t > 0)) return v(-rint(2, 5)), I(a, w);
                       v(rint(8, 15)),
                         (state.stats.Happiness = clamp(state.stats.Happiness + rint(1, 4))),
                         renderStats(),
-                        say(`I gave my ${e.tag.toLowerCase()} ${usd(t)}${b()}.`),
-                        k("Generous", c(pickR(i), w) + `<br><br>You gave ${a.first} ${usd(t)}${b()}.`, a);
+                        say(L("CRYPTO_RICH_I_GAVE_MY", { TO_LOWER_CASE: e.tag.toLowerCase(), USD: usd(t), B: b() })),
+                        k(FL_I18N.L("RELATIONSHIPS_AND_GENEROUS"), c(pickR(i), w) + `<br><br>${FL_I18N.L("CRYPTO_RICH_YOU_GAVE", { FIRST: a.first, USD: usd(t), B: b() })}`, a);
                     },
                   ],
                   [
-                    "Give half",
+                    L("CRYPTO_RICH_GIVE_HALF"),
                     () => {
                       const t = f(Math.round(h / 2));
                       if (!(t > 0)) return v(-rint(2, 5)), I(a, w);
                       v(rint(1, 6)),
-                        say(`I gave my ${e.tag.toLowerCase()} ${usd(t)}${b()}.`),
-                        k("Half", c(pickR(r), w) + `<br><br>You gave ${a.first} ${usd(t)}${b()}.`, a);
+                        say(L("CRYPTO_RICH_I_GAVE_MY", { TO_LOWER_CASE: e.tag.toLowerCase(), USD: usd(t), B: b() })),
+                        k(FL_I18N.L("CRYPTO_RICH_HALF"), c(pickR(r), w) + `<br><br>${FL_I18N.L("CRYPTO_RICH_YOU_GAVE", { FIRST: a.first, USD: usd(t), B: b() })}`, a);
                     },
                   ],
                   [
-                    "Say no",
+                    L("KID_EVENTS_SAY_NO_2"),
                     () => {
-                      v(-rint(6, 14)), k("Turned Down", c(pickR(d), w), a);
+                      v(-rint(6, 14)), k(L("CRYPTO_RICH_TURNED_DOWN"), c(pickR(d), w), a);
                     },
                   ],
                 ],
@@ -515,12 +515,12 @@
             const [a, o, s, n] = g(l, "gf"),
               i = p(s, n),
               r = m(e.g, e.first, { amt: t, ask: usd(i), item: o }),
-              d = "function" == typeof loverTitle ? loverTitle(e) : "Partner",
+              d = "function" == typeof loverTitle ? loverTitle(e) : FL_I18N.L("JOBS_PARTNER"),
               w = Math.max(50, Math.round(localPrice(150))),
               v = (t) => {
                 e.rel = clamp((e.rel ?? 50) + t);
               };
-            say(`My ${d.toLowerCase()}, ${e.first}, asked me for ${usd(i)}.`),
+            say(L("CRYPTO_RICH_MY_ASKED_ME_FOR", { TO_LOWER_CASE: d.toLowerCase(), FIRST: e.first, USD: usd(i) })),
               jCard({
                 tag: d,
                 person: {
@@ -531,29 +531,29 @@
                   mood: "happy",
                 },
                 iconSrc: "emoji/1f48b.png",
-                title: "Spoil Me",
-                lead: `${c(a, r)}<br><br>What will you do?`,
-                bars: [["Relationship", e.rel ?? 50]],
+                title: L("CRYPTO_RICH_SPOIL_ME"),
+                lead: `${c(a, r)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+                bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), e.rel ?? 50]],
                 choices: [
                   [
-                    `Pay ${usd(i)}`,
+                    FL_I18N.L("ACCOUNT_SECURITY_PAY", { USD: usd(i) }),
                     () => {
                       const t = f(i);
                       if (!(t > 0)) return v(-rint(3, 6)), I(e, r);
                       v(rint(8, 16)),
-                        say(`I spent ${usd(t)} on ${e.first}${b()}.`),
-                        k("Spoiled", c(pickR(u), r) + `<br><br>It cost you ${usd(t)}${b()}.`, e);
+                        say(L("CRYPTO_RICH_I_SPENT_ON", { USD: usd(t), FIRST: e.first, B: b() })),
+                        k(FL_I18N.L("CRYPTO_RICH_SPOILED"), c(pickR(u), r) + `<br><br>${FL_I18N.L("CRYPTO_RICH_IT_COST_YOU", { USD: usd(t), B: b() })}`, e);
                     },
                   ],
                   [
-                    "Buy flowers instead",
+                    L("CRYPTO_RICH_BUY_FLOWERS_INSTEAD"),
                     () => {
                       if (!(f(w) > 0)) return v(-rint(3, 6)), I(e, r);
-                      v(rint(-6, 3)), k("Flowers", c(pickR(y), r), e);
+                      v(rint(-6, 3)), k(FL_I18N.L("CRYPTO_RICH_FLOWERS"), c(pickR(y), r), e);
                     },
                   ],
                   [
-                    "Say no",
+                    L("KID_EVENTS_SAY_NO_2"),
                     () => {
                       if (
                         (v(-rint(8, 16)),
@@ -563,9 +563,9 @@
                           toEx(e),
                           (state.stats.Happiness = clamp(state.stats.Happiness - rint(5, 10))),
                           renderStats(),
-                          say(`${e.first} broke up with me because I wouldn't pay for ${r.his} ${o}.`),
+                          say(L("CRYPTO_RICH_BROKE_UP_WITH_ME_BECAUSE", { FIRST: e.first, HIS: r.his, O: o })),
                           k(
-                            "Dumped",
+                            FL_I18N.L("FERTILITY_AND_DUMPED"),
                             c(
                               "{n} said, \"If you won't spend money on me, I'll find someone who will.\" {He} broke up with you.",
                               r,
@@ -573,7 +573,7 @@
                             e,
                           )
                         );
-                      k("Turned Down", c(pickR(h), r), e);
+                      k(L("CRYPTO_RICH_TURNED_DOWN"), c(pickR(h), r), e);
                     },
                   ],
                 ],

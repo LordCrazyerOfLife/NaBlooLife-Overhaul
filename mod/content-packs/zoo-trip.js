@@ -31,183 +31,183 @@ que el usuario diga "es mio" no cuenta.
     {
       id: "escape",
       icon: "emoji/1f981.png",
-      title: "A lion cub got out of the fence",
-      lead: "The keepers are running around shouting. The cub is heading straight for the snack bar.",
+      title: L("ZOO_TRIP_A_LION_CUB_GOT_OUT"),
+      lead: L("ZOO_TRIP_THE_KEEPERS_ARE_RUNNING_AROUND"),
       choices: [
-        ["Help chase it", { Happiness: 4, Health: -4 }, "You run in the dust for ten minutes. The cub is returned, and you are covered in mud."],
-        ["Step back and let the keepers handle it", { Happiness: -1 }, "You film it from a safe distance. Somebody tells you to stop filming."],
+        [L("ZOO_TRIP_HELP_CHASE_IT"), { Happiness: 4, Health: -4 }, L("ZOO_TRIP_YOU_RUN_IN_THE_DUST")],
+        [L("ZOO_TRIP_STEP_BACK_AND_LET_THE"), { Happiness: -1 }, L("ZOO_TRIP_YOU_FILM_IT_FROM_A")],
       ],
     },
     {
       id: "monkey_bite",
       icon: "emoji/1f412.png",
-      title: "A monkey bit you through the railing",
-      lead: "You were holding a peanut bag a little too close. It bit your finger and ran off with the bag.",
+      title: L("ZOO_TRIP_A_MONKEY_BIT_YOU_THROUGH"),
+      lead: L("ZOO_TRIP_YOU_WERE_HOLDING_A_PEANUT"),
       choices: [
-        ["Go to the first aid tent", { money: -60, Health: -2 }, "The nurse cleans it and gives you a tetanus shot. The bill comes in the mail later."],
-        ["Walk it off", { Health: -5, Happiness: -2 }, "It swells all afternoon. You tell everyone it was a sloth."],
+        [L("ZOO_TRIP_GO_TO_THE_FIRST_AID"), { money: -60, Health: -2 }, L("ZOO_TRIP_THE_NURSE_CLEANS_IT_AND")],
+        [L("LIFE_AND_WALK_IT_OFF"), { Health: -5, Happiness: -2 }, L("ZOO_TRIP_IT_SWELLS_ALL_AFTERNOON_YOU")],
       ],
     },
     {
       id: "baby_born",
       icon: "emoji/1f43c.png",
-      title: "A baby panda was born this morning",
-      lead: "A sign says the cub is six hours old. The line to see it through the glass goes around the corner.",
+      title: L("ZOO_TRIP_A_BABY_PANDA_WAS_BORN"),
+      lead: L("ZOO_TRIP_A_SIGN_SAYS_THE_CUB"),
       choices: [
-        ["Wait in line for the glass", { Happiness: 6 }, "It is the size of a stick of butter and it is absolutely perfect."],
-        ["Name it in the suggestion box", { Happiness: 3, Smarts: 1 }, "Your suggestion is read out loud at the next show. It does not get picked."],
+        [L("ZOO_TRIP_WAIT_IN_LINE_FOR_THE"), { Happiness: 6 }, L("ZOO_TRIP_IT_IS_THE_SIZE_OF")],
+        [L("ZOO_TRIP_NAME_IT_IN_THE_SUGGESTION"), { Happiness: 3, Smarts: 1 }, L("ZOO_TRIP_YOUR_SUGGESTION_IS_READ_OUT")],
       ],
     },
     {
       id: "giraffe_lettuce",
       icon: "emoji/1f9d1.png",
-      title: "Feed the giraffe",
-      lead: "For two dollars you get a bunch of leaves. The giraffe leans down, very slowly, and takes them from your hand.",
+      title: L("ZOO_TRIP_FEED_THE_GIRAFFE"),
+      lead: L("ZOO_TRIP_FOR_TWO_DOLLARS_YOU_GET"),
       choices: [
-        ["Feed it with both hands", { Happiness: 5, Health: -1 }, "Its tongue is 20 inches long and wet. You will never forget it."],
-        ["Keep your distance", { Happiness: 1 }, "It takes the leaves anyway, from the next person in line."],
+        [L("ZOO_TRIP_FEED_IT_WITH_BOTH_HANDS"), { Happiness: 5, Health: -1 }, L("ZOO_TRIP_ITS_TONGUE_IS_20_INCHES")],
+        [L("LIFE1900_KEEP_YOUR_DISTANCE"), { Happiness: 1 }, L("ZOO_TRIP_IT_TAKES_THE_LEAVES_ANYWAY")],
       ],
     },
     {
       id: "lost_reptile",
       icon: "emoji/1f40d.png",
-      title: "You got lost in the reptile house",
-      lead: "All the glass looks the same in the dark. Every corridor has a sign that points back to the entrance, except one.",
+      title: L("ZOO_TRIP_YOU_GOT_LOST_IN_THE"),
+      lead: L("ZOO_TRIP_ALL_THE_GLASS_LOOKS_THE"),
       choices: [
-        ["Ask a staff member", { Smarts: 1, Happiness: -1 }, "They point you to the exit and ask if you need a map. You say no to the map."],
-        ["Wander until you find it", { Health: -2, Happiness: -4 }, "It takes forty minutes. Your feet are dead when you finally see the sunlight."],
+        [L("ZOO_TRIP_ASK_A_STAFF_MEMBER"), { Smarts: 1, Happiness: -1 }, L("ZOO_TRIP_THEY_POINT_YOU_TO_THE")],
+        [L("ZOO_TRIP_WANDER_UNTIL_YOU_FIND_IT"), { Health: -2, Happiness: -4 }, L("ZOO_TRIP_IT_TAKES_FORTY_MINUTES_YOUR")],
       ],
     },
     {
       id: "keeper_friend",
       icon: "emoji/1f9d1-200d-1f33e.png",
-      title: "A keeper offers a back-of-house tour",
-      lead: "Staff only. He says you can see the kitchen where they prep the fish, and the room where they keep the baby birds warm.",
+      title: L("ZOO_TRIP_A_KEEPER_OFFERS_A_BACK"),
+      lead: L("ZOO_TRIP_STAFF_ONLY_HE_SAYS_YOU"),
       choices: [
-        ["Take the tour", { Smarts: 3, Happiness: 5 }, "He gives you his number. He says to come back on a Tuesday, when it is quiet.", "friend"],
-        ["Politely decline", {}, "You say thanks and go back to the public path. The fish smell follows you."],
+        [L("ZOO_TRIP_TAKE_THE_TOUR"), { Smarts: 3, Happiness: 5 }, L("ZOO_TRIP_HE_GIVES_YOU_HIS_NUMBER"), "friend"],
+        [L("MILEV_GENERAL_POLITELY_DECLINE"), {}, L("ZOO_TRIP_YOU_SAY_THANKS_AND_GO")],
       ],
     },
     {
       id: "plush_shop",
       icon: "emoji/1f9f8.png",
-      title: "The gift shop has a plush you want",
-      lead: "It is a stuffed sloth with a sad face. It costs more than it should, and it looks very soft.",
+      title: L("ZOO_TRIP_THE_GIFT_SHOP_HAS_A"),
+      lead: L("ZOO_TRIP_IT_IS_A_STUFFED_SLOTH"),
       choices: [
-        ["Buy the sloth", { money: -40, Happiness: 4 }, "It sits on your passenger seat the whole way home."],
-        ["Buy a keychain instead", { money: -8, Happiness: 1 }, "It is a little tiger with a broken tail. You like it anyway."],
-        ["Keep your money", {}, "You promise yourself you will buy one at the next zoo."],
+        [L("ZOO_TRIP_BUY_THE_SLOTH"), { money: -40, Happiness: 4 }, L("ZOO_TRIP_IT_SITS_ON_YOUR_PASSENGER")],
+        [L("ZOO_TRIP_BUY_A_KEYCHAIN_INSTEAD"), { money: -8, Happiness: 1 }, L("ZOO_TRIP_IT_IS_A_LITTLE_TIGER")],
+        [L("LIFE_AND_KEEP_YOUR_MONEY"), {}, L("ZOO_TRIP_YOU_PROMISE_YOURSELF_YOU_WILL")],
       ],
     },
     {
       id: "ticket_scalper",
       icon: "emoji/1f3ab.png",
-      title: "A man wants to buy your tickets",
-      lead: "He says he has a group coming in an hour and will pay double. He is very friendly and very pushy.",
+      title: L("ZOO_TRIP_A_MAN_WANTS_TO_BUY"),
+      lead: L("ZOO_TRIP_HE_SAYS_HE_HAS_A"),
       choices: [
-        ["Sell them to him", { money: 150, Happiness: -2 }, "The group never shows up. You feel a little bad about it."],
-        ["Say no and keep walking", { Happiness: 1 }, "He tries to sell a balloon to the next family instead."],
+        [L("ZOO_TRIP_SELL_THEM_TO_HIM"), { money: 150, Happiness: -2 }, L("ZOO_TRIP_THE_GROUP_NEVER_SHOWS_UP")],
+        [L("ZOO_TRIP_SAY_NO_AND_KEEP_WALKING"), { Happiness: 1 }, L("ZOO_TRIP_HE_TRIES_TO_SELL_A")],
       ],
     },
     {
       id: "heat_wave",
       icon: "emoji/1f9ca.png",
-      title: "Heat wave at the zoo",
-      lead: "It is 98 degrees, the penguins are standing in the freezer room, and the cold drinks cost $6.",
+      title: L("ZOO_TRIP_HEAT_WAVE_AT_THE_ZOO"),
+      lead: L("ZOO_TRIP_IT_IS_98_DEGREES_THE"),
       choices: [
-        ["Buy a cold drink", { money: -12, Health: 2 }, "The drink is worth it. You are back on your feet within the hour."],
-        ["Tough it out in the sun", { Health: -6, Happiness: -3 }, "You get a headache that lasts until the next morning."],
+        [L("ZOO_TRIP_BUY_A_COLD_DRINK"), { money: -12, Health: 2 }, L("ZOO_TRIP_THE_DRINK_IS_WORTH_IT")],
+        [L("ZOO_TRIP_TOUGH_IT_OUT_IN_THE"), { Health: -6, Happiness: -3 }, L("ZOO_TRIP_YOU_GET_A_HEADACHE_THAT")],
       ],
     },
     {
       id: "snake_show",
       icon: "emoji/1f40d.png",
-      title: "The snake show needs a volunteer",
-      lead: "The presenter asks for someone brave. Everyone looks at their shoes, including you.",
+      title: L("ZOO_TRIP_THE_SNAKE_SHOW_NEEDS_A"),
+      lead: L("ZOO_TRIP_THE_PRESENTER_ASKS_FOR_SOMEONE"),
       choices: [
-        ["Raise your hand", { Happiness: 5, Smarts: 1 }, "You hold the python for three minutes while the crowd cheers. It risk-assesses you, and it is fine.", null, { p: 0.3, fx: { Health: -8 }, msg: "The snake gets bored halfway through and tightens up. The keeper apologizes." }],
-        ["Stay in your seat", {}, "You enjoy the show from the back row, with a slushie."],
+        [L("ZOO_TRIP_RAISE_YOUR_HAND"), { Happiness: 5, Smarts: 1 }, L("ZOO_TRIP_YOU_HOLD_THE_PYTHON_FOR"), null, { p: 0.3, fx: { Health: -8 }, msg: L("ZOO_TRIP_THE_SNAKE_GETS_BORED_HALFWAY") }],
+        [L("SCHOOL_EVENTS_STAY_IN_YOUR_SEAT"), {}, L("ZOO_TRIP_YOU_ENJOY_THE_SHOW_FROM")],
       ],
     },
     {
       id: "viral_sloth",
       icon: "emoji/1f4f8.png",
-      title: "Your photo with the sloth is everywhere",
-      lead: "Someone posted you hugging a sloth. It has 40,000 likes by lunch.",
+      title: L("ZOO_TRIP_YOUR_PHOTO_WITH_THE_SLOTH"),
+      lead: L("ZOO_TRIP_SOMEONE_POSTED_YOU_HUGGING_A"),
       choices: [
-        ["Post it on your own page", { money: 900, Happiness: 2 }, "The likes come in. So do some strangers who have opinions about the sloth.", null, { p: 0.25, fx: { Happiness: -6 }, msg: "Half of the comments are about your outfit. You delete the post." }],
-        ["Keep it private", { Happiness: 2 }, "It is your photo, and the sloth looks happy."],
+        [L("ZOO_TRIP_POST_IT_ON_YOUR_OWN"), { money: 900, Happiness: 2 }, L("ZOO_TRIP_THE_LIKES_COME_IN_SO"), null, { p: 0.25, fx: { Happiness: -6 }, msg: L("ZOO_TRIP_HALF_OF_THE_COMMENTS_ARE") }],
+        [L("WARD_KEEP_IT_PRIVATE"), { Happiness: 2 }, L("ZOO_TRIP_IT_IS_YOUR_PHOTO_AND")],
       ],
     },
     {
       id: "penguin_tour",
       icon: "emoji/1f9ca.png",
-      title: "Behind-the-scenes penguin feeding",
-      lead: "A small group gets to watch the penguins being fed. The keeper explains their diet in fascinating detail.",
+      title: L("ZOO_TRIP_BEHIND_THE_SCENES_PENGUIN_FEEDING"),
+      lead: L("ZOO_TRIP_A_SMALL_GROUP_GETS_TO"),
       choices: [
-        ["Join the group", { Smarts: 3, Happiness: 3, money: -20 }, "You learn more about fish than you ever wanted to know, and you still enjoyed it."],
-        ["Stay with the crowd", { Happiness: 1 }, "You watch from the rail. It is fine."],
+        [L("DEATH_AND_JOIN_THE_GROUP"), { Smarts: 3, Happiness: 3, money: -20 }, L("ZOO_TRIP_YOU_LEARN_MORE_ABOUT_FISH")],
+        [L("ZOO_TRIP_STAY_WITH_THE_CROWD"), { Happiness: 1 }, L("ZOO_TRIP_YOU_WATCH_FROM_THE_RAIL")],
       ],
     },
     {
       id: "lost_kid",
       icon: "emoji/1f9d1.png",
-      title: "A kid is crying by the monkey bridge",
-      lead: "She says she lost her parents. She is holding a balloon that is starting to deflate.",
+      title: L("ZOO_TRIP_A_KID_IS_CRYING_BY"),
+      lead: L("ZOO_TRIP_SHE_SAYS_SHE_LOST_HER"),
       choices: [
-        ["Help her find them", { Happiness: 4 }, "Her parents are at the bathroom. They thank you three times and give you a candy bar.", "friend"],
-        ["Tell a staff member", { Happiness: 1 }, "A staff member takes her to the desk. You never find out how it ends."],
-        ["Keep walking", { Happiness: -3 }, "You try not to hear her crying behind you."],
+        [L("ZOO_TRIP_HELP_HER_FIND_THEM"), { Happiness: 4 }, L("ZOO_TRIP_HER_PARENTS_ARE_AT_THE"), "friend"],
+        [L("WARD_TELL_A_STAFF_MEMBER"), { Happiness: 1 }, L("ZOO_TRIP_A_STAFF_MEMBER_TAKES_HER")],
+        [L("MILEV_GREENBERETS_KEEP_WALKING"), { Happiness: -3 }, L("ZOO_TRIP_YOU_TRY_NOT_TO_HEAR")],
       ],
     },
     {
       id: "ticket_price",
       icon: "emoji/1f4b8.png",
-      title: "Surprise: the upgrade fee",
-      lead: "The 'VIP Walk-Through' upgrade costs extra at the desk. The line is long and the sun is out.",
+      title: L("ZOO_TRIP_SURPRISE_THE_UPGRADE_FEE"),
+      lead: L("ZOO_TRIP_THE_VIP_WALK_THROUGH_UPGRADE"),
       choices: [
-        ["Pay for the upgrade", { money: -90, Happiness: 6 }, "The walk-through includes a close look at the otters. It was worth it."],
-        ["Skip it", { Happiness: -2 }, "You see the otters through a window from far away."],
+        [L("ZOO_TRIP_PAY_FOR_THE_UPGRADE"), { money: -90, Happiness: 6 }, L("ZOO_TRIP_THE_WALK_THROUGH_INCLUDES_A")],
+        [L("MILEV_GENERAL_SKIP_IT"), { Happiness: -2 }, L("ZOO_TRIP_YOU_SEE_THE_OTTERS_THROUGH")],
       ],
     },
     {
       id: "lion_moat",
       icon: "emoji/1f981.png",
-      title: "Your phone fell into the lion moat",
-      lead: "It is not in the water. It is on a ledge, right above a sleeping lion.",
+      title: L("ZOO_TRIP_YOUR_PHONE_FELL_INTO_THE"),
+      lead: L("ZOO_TRIP_IT_IS_NOT_IN_THE"),
       choices: [
-        ["Climb down and grab it", { Health: -4, Happiness: 2 }, "The staff say they have never seen someone do that and live. The phone works fine."],
-        ["Pay the staff to retrieve it", { money: -120, Happiness: -1 }, "The staff use a grabber. It takes twenty minutes and a clipboard."],
+        [L("ZOO_TRIP_CLIMB_DOWN_AND_GRAB_IT"), { Health: -4, Happiness: 2 }, L("ZOO_TRIP_THE_STAFF_SAY_THEY_HAVE")],
+        [L("ZOO_TRIP_PAY_THE_STAFF_TO_RETRIEVE"), { money: -120, Happiness: -1 }, L("ZOO_TRIP_THE_STAFF_USE_A_GRABBER")],
       ],
     },
     {
       id: "volunteer",
       icon: "emoji/1f9d1-200d-2695-fe0f.png",
-      title: "The keepers need an extra hand today",
-      lead: "They ask if you want to help clean the aviary for a few hours. It is paid, in cash, at the end.",
+      title: L("ZOO_TRIP_THE_KEEPERS_NEED_AN_EXTRA"),
+      lead: L("ZOO_TRIP_THEY_ASK_IF_YOU_WANT"),
       choices: [
-        ["Clean the aviary", { money: 150, Smarts: 2, Health: -2 }, "You are covered in feathers and bird seed. The cash envelope is a nice surprise."],
-        ["Pass, you are on vacation", {}, "You head to the gift shop instead."],
+        [L("ZOO_TRIP_CLEAN_THE_AVIARY"), { money: 150, Smarts: 2, Health: -2 }, L("ZOO_TRIP_YOU_ARE_COVERED_IN_FEATHERS")],
+        [L("ZOO_TRIP_PASS_YOU_ARE_ON_VACATION"), {}, L("ZOO_TRIP_YOU_HEAD_TO_THE_GIFT")],
       ],
     },
     {
       id: "sloth_nap",
       icon: "emoji/1f9f8.png",
-      title: "The sloth exhibit is the best nap spot",
-      lead: "You sit on the bench for ten minutes. Nobody is in a hurry. The sloth is not in a hurry either.",
+      title: L("ZOO_TRIP_THE_SLOTH_EXHIBIT_IS_THE"),
+      lead: L("ZOO_TRIP_YOU_SIT_ON_THE_BENCH"),
       choices: [
-        ["Take the nap", { Health: 3, Happiness: 2 }, "You wake up with a sunburn on one shoulder and a smile."],
-        ["Keep moving", { Smarts: 1 }, "You read the placards. The sloth is 80% of the sign."],
+        [L("ZOO_TRIP_TAKE_THE_NAP"), { Health: 3, Happiness: 2 }, L("ZOO_TRIP_YOU_WAKE_UP_WITH_A")],
+        [L("MILEV_RANGERS_KEEP_MOVING"), { Smarts: 1 }, L("ZOO_TRIP_YOU_READ_THE_PLACARDS_THE")],
       ],
     },
     {
       id: "rain_cafe",
       icon: "emoji/1f370.png",
-      title: "Sudden downpour",
-      lead: "The sky goes gray in four seconds. Everyone runs for the cafe. The line is out the door.",
+      title: L("ZOO_TRIP_SUDDEN_DOWNPOUR"),
+      lead: L("ZOO_TRIP_THE_SKY_GOES_GRAY_IN"),
       choices: [
-        ["Wait it out with a slice of cake", { money: -15, Happiness: 3 }, "The cake is dense and perfect. The storm passes by the time you finish."],
-        ["Run for the parking lot", { Health: -2, Happiness: -2 }, "You are soaked before you reach the car, and your shoes squish all the way home."],
+        [L("ZOO_TRIP_WAIT_IT_OUT_WITH_A"), { money: -15, Happiness: 3 }, L("ZOO_TRIP_THE_CAKE_IS_DENSE_AND")],
+        [L("ZOO_TRIP_RUN_FOR_THE_PARKING_LOT"), { Health: -2, Happiness: -2 }, L("ZOO_TRIP_YOU_ARE_SOAKED_BEFORE_YOU")],
       ],
     },
   ];
@@ -223,7 +223,7 @@ que el usuario diga "es mio" no cuenta.
     if (!fx) return;
     if (fx.money) state.money = (Number(state.money) || 0) + fx.money;
     if (state.stats) {
-      for (const k of ["Happiness", "Health", "Smarts", "Looks"]) {
+      for (const k of [FL_I18N.L("LIFE_EVENTS_HAPPINESS"), FL_I18N.L("KID_EVENTS_HEALTH"), FL_I18N.L("LIFE_EVENTS_SMARTS"), FL_I18N.L("LIFE_EVENTS_LOOKS")]) {
         if (fx[k]) state.stats[k] = cl((Number(state.stats[k]) || 0) + fx[k]);
       }
     }
@@ -249,9 +249,9 @@ que el usuario diga "es mio" no cuenta.
     }
     if (relKind) {
       const who = nudgeRel(relKind);
-      if (who) text += ` ${who.first} is glad you came by.`;
+      if (who) text += FL_I18N.L("ZOO_TRIP_IS_GLAD_YOU_CAME_BY", { FIRST: who.first });
     }
-    if (typeof say === "function") say(`Zoo trip: ${text}`);
+    if (typeof say === "function") say(L("ZOO_TRIP_ZOO_TRIP", { TEXT: text }));
     if (typeof renderStats === "function") renderStats();
     if (state.money > money0 && typeof chaChing === "function") chaChing();
     S().seen = [...new Set([...S().seen, ev.id])];
@@ -273,7 +273,7 @@ que el usuario diga "es mio" no cuenta.
 
   function eventCard(ev) {
     jCard({
-      tag: "Zoo Trip",
+      tag: L("KID_EVENTS_ZOO_TRIP"),
       iconSrc: ev.icon,
       title: ev.title,
       lead: ev.lead,
@@ -285,9 +285,9 @@ que el usuario diga "es mio" no cuenta.
   }
 
   function startTrip() {
-    if (doneThisYear()) return notice("Already visited", "You went to the zoo this year. Come back next age.", null, true);
+    if (doneThisYear()) return notice(L("ZOO_TRIP_ALREADY_VISITED"), L("ZOO_TRIP_YOU_WENT_TO_THE_ZOO"), null, true);
     const cost = price(35);
-    if ((Number(state.money) || 0) < cost) return notice("Not enough cash", `A zoo ticket costs ${money(cost)}.`, null, true);
+    if ((Number(state.money) || 0) < cost) return notice(L("DIRECTOR_NOT_ENOUGH_CASH"), L("ZOO_TRIP_A_ZOO_TICKET_COSTS", { MONEY: money(cost) }), null, true);
     state.money -= cost;
     const z = S();
     z.year = state.age;
@@ -311,7 +311,7 @@ que el usuario diga "es mio" no cuenta.
           const done = doneThisYear();
           base.classList.toggle("dis", !!done || state.age < 5);
           const sp = base.querySelector(".t span");
-          if (sp) sp.textContent = done ? "Already went this year" : "Animals, surprises and a $35 ticket";
+          if (sp) sp.textContent = done ? L("ZOO_TRIP_ALREADY_WENT_THIS_YEAR") : L("ZOO_TRIP_ANIMALS_SURPRISES_AND_A_35");
           base.onclick = () => {
             if (state.dead || base.classList.contains("dis")) return;
             if (typeof play === "function") play("choice");
@@ -321,7 +321,7 @@ que el usuario diga "es mio" no cuenta.
           if (extra) extra.remove();
         } else if (sTitle.textContent === "ACTIVITIES" && !document.getElementById("flZooTrip")) {
           const done = doneThisYear();
-          const html = `<div class="row${done ? " dis" : ""}" id="flZooTrip"><img src="emoji/1f981.png" alt="" style="object-fit:contain"><div class="t"><b>Zoo Trip</b><span>${done ? "Already went this year" : "Animals, surprises and a $35 ticket"}</span></div></div>`;
+          const html = `<div class="row${done ? " dis" : ""}" id="flZooTrip"><img src="emoji/1f981.png" alt="" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("KID_EVENTS_ZOO_TRIP")}</b><span>${done ? L("ZOO_TRIP_ALREADY_WENT_THIS_YEAR") : L("ZOO_TRIP_ANIMALS_SURPRISES_AND_A_35")}</span></div></div>`;
           const sur = document.getElementById("actSurrender");
           if (sur) sur.insertAdjacentHTML("beforebegin", html);
           else sList.insertAdjacentHTML("beforeend", html);

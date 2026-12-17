@@ -70,27 +70,27 @@
 
   // ------------------------------------------------------------------ data
   const SK = [
-    ["shoot", "Shooting"],
-    ["finish", "Finishing"],
-    ["play", "Playmaking"],
-    ["def", "Defense"],
-    ["reb", "Rebounding"],
-    ["ath", "Athleticism"],
+    ["shoot", FL_I18N.L("BASKETBALL_SHOOTING")],
+    ["finish", FL_I18N.L("NBA_FINISHING")],
+    ["play", FL_I18N.L("NBA_PLAYMAKING")],
+    ["def", FL_I18N.L("MYCARTEL_DEFENSE_2")],
+    ["reb", FL_I18N.L("BASKETBALL_REBOUNDING")],
+    ["ath", FL_I18N.L("VAMPIRE_ATHLETICISM")],
   ];
   const POS = {
-    PG: { n: "Point Guard", w: { shoot: 1.1, finish: 0.8, play: 1.6, def: 0.8, reb: 0.4, ath: 1 }, reb: 0.3, ast: 1, sc: 0.95 },
-    SG: { n: "Shooting Guard", w: { shoot: 1.6, finish: 1, play: 0.9, def: 0.8, reb: 0.5, ath: 1 }, reb: 0.4, ast: 0.55, sc: 1.05 },
-    SF: { n: "Small Forward", w: { shoot: 1.2, finish: 1.2, play: 0.8, def: 1, reb: 0.8, ath: 1.1 }, reb: 0.6, ast: 0.5, sc: 1 },
-    PF: { n: "Power Forward", w: { shoot: 0.8, finish: 1.3, play: 0.6, def: 1.1, reb: 1.4, ath: 1 }, reb: 0.85, ast: 0.35, sc: 0.95 },
-    C: { n: "Center", w: { shoot: 0.5, finish: 1.5, play: 0.5, def: 1.3, reb: 1.7, ath: 0.9 }, reb: 1.1, ast: 0.3, sc: 0.9 },
+    PG: { n: L("BASKETBALL_POINT_GUARD"), w: { shoot: 1.1, finish: 0.8, play: 1.6, def: 0.8, reb: 0.4, ath: 1 }, reb: 0.3, ast: 1, sc: 0.95 },
+    SG: { n: L("BASKETBALL_SHOOTING_GUARD"), w: { shoot: 1.6, finish: 1, play: 0.9, def: 0.8, reb: 0.5, ath: 1 }, reb: 0.4, ast: 0.55, sc: 1.05 },
+    SF: { n: L("BASKETBALL_SMALL_FORWARD"), w: { shoot: 1.2, finish: 1.2, play: 0.8, def: 1, reb: 0.8, ath: 1.1 }, reb: 0.6, ast: 0.5, sc: 1 },
+    PF: { n: L("BASKETBALL_POWER_FORWARD"), w: { shoot: 0.8, finish: 1.3, play: 0.6, def: 1.1, reb: 1.4, ath: 1 }, reb: 0.85, ast: 0.35, sc: 0.95 },
+    C: { n: FL_I18N.L("BASKETBALL_CENTER"), w: { shoot: 0.5, finish: 1.5, play: 0.5, def: 1.3, reb: 1.7, ath: 0.9 }, reb: 1.1, ast: 0.3, sc: 0.9 },
   };
   const FOCUS = SK.map(([k, n]) => [k, n]);
-  const BRANDS = ["Strideline", "Apex Kicks", "Volt Athletics", "Northpeak", "Hardwood Co."];
+  const BRANDS = [FL_I18N.L("NBA_STRIDELINE"), L("NBA_APEX_KICKS"), L("NBA_VOLT_ATHLETICS"), FL_I18N.L("NBA_NORTHPEAK"), L("NBA_HARDWOOD_CO")];
   const INJ = [
-    ["a sprained ankle", 3, 0], ["a jammed finger", 2, 0], ["a bruised knee", 5, 0], ["a strained hamstring", 8, 0], ["a concussion", 6, 0],
-    ["a broken hand", 20, 0], ["a stress fracture", 35, 1], ["a dislocated shoulder", 40, 1], ["a torn meniscus", 30, 1], ["a torn ACL", 82, 2], ["a torn Achilles", 82, 2],
+    [L("BASKETBALL_A_SPRAINED_ANKLE"), 3, 0], [L("BASKETBALL_A_JAMMED_FINGER"), 2, 0], [L("BASKETBALL_A_BRUISED_KNEE"), 5, 0], [L("BASKETBALL_A_STRAINED_HAMSTRING"), 8, 0], ["a concussion", 6, 0],
+    [L("FIGHTER_A_BROKEN_HAND"), 20, 0], [L("BASKETBALL_A_STRESS_FRACTURE"), 35, 1], [L("BASKETBALL_A_DISLOCATED_SHOULDER"), 40, 1], [L("NBA_A_TORN_MENISCUS"), 30, 1], [L("BASKETBALL_A_TORN_ACL"), 82, 2], [L("NBA_A_TORN_ACHILLES"), 82, 2],
   ];
-  const COLLEGES = ["Duke", "Kentucky", "Kansas", "North Carolina", "UCLA", "Gonzaga", "Michigan State", "Arizona", "Houston", "Connecticut", "Villanova", "Baylor", "Purdue", "Texas", "Florida", "Alabama", "Auburn", "Syracuse", "Louisville", "Indiana", "Illinois", "Tennessee", "Virginia", "Arkansas"];
+  const COLLEGES = [FL_I18N.L("SETUP_AND_DUKE"), FL_I18N.L("NBA_DATA_KENTUCKY"), FL_I18N.L("NBA_DATA_KANSAS"), L("NBA_DATA_NORTH_CAROLINA"), FL_I18N.L("NBA_DATA_UCLA"), FL_I18N.L("NBA_DATA_GONZAGA"), L("NBA_MICHIGAN_STATE"), FL_I18N.L("NBA_DATA_ARIZONA"), FL_I18N.L("INVEST_HOUSTON"), FL_I18N.L("NBA_CONNECTICUT"), FL_I18N.L("NBA_DATA_VILLANOVA"), FL_I18N.L("NBA_DATA_BAYLOR"), FL_I18N.L("NBA_DATA_PURDUE"), FL_I18N.L("NBA_DATA_TEXAS"), FL_I18N.L("JOBS_AND_FLORIDA"), FL_I18N.L("JOBS_AND_ALABAMA"), FL_I18N.L("HAIR_AND_AUBURN"), FL_I18N.L("NBA_DATA_SYRACUSE"), FL_I18N.L("NBA_DATA_LOUISVILLE"), FL_I18N.L("NBA_DATA_INDIANA"), FL_I18N.L("NBA_DATA_ILLINOIS"), FL_I18N.L("JOBS_AND_TENNESSEE"), FL_I18N.L("JOBS_AND_VIRGINIA"), FL_I18N.L("NBA_DATA_ARKANSAS")];
   const PICKSAL = (p) => Math.round(14500000 * Math.pow(0.955, p - 1));
   const FASAL = (ovr) => Math.min(58000000, Math.max(1300000, 1200000 * Math.exp((ovr - 55) * 0.118)));
 
@@ -114,7 +114,7 @@
     return Math.round(s / t);
   };
   const tm = (n) => (n.team ? TEAM(n.team) : null);
-  const stageName = (n) => (n.stage === "hs" ? "High school" : n.stage === "college" ? n.school || "College" : n.stage === "pro" ? (tm(n) ? tm(n).name : "Free agent") : "Draft");
+  const stageName = (n) => (n.stage === "hs" ? L("NBA_HIGH_SCHOOL") : n.stage === "college" ? n.school || FL_I18N.L("SPEND_EVENTS_COLLEGE") : n.stage === "pro" ? (tm(n) ? tm(n).name : L("BASKETBALL_FREE_AGENT")) : FL_I18N.L("BASKETBALL_DRAFT"));
 
   // ------------------------------------------------------------------ league sim
   function league() {
@@ -176,8 +176,8 @@
     const t = tm(n);
     const rep = t ? league()[t.abbr].str : 60;
     const s = ovr(n) + (n.trust - 50) * 0.2 - (rep - 65) * 0.25 + (n.contract && n.contract.two ? -8 : 0);
-    if (n.stage === "hs" || n.stage === "college") return s >= 52 ? "Starter" : s >= 42 ? "Rotation" : "Bench";
-    return s >= 64 ? "Starter" : s >= 53 ? "Rotation" : "Bench";
+    if (n.stage === "hs" || n.stage === "college") return s >= 52 ? FL_I18N.L("DEATH_AND_STARTER") : s >= 42 ? FL_I18N.L("NBA_ROTATION") : FL_I18N.L("NBA_BENCH");
+    return s >= 64 ? FL_I18N.L("DEATH_AND_STARTER") : s >= 53 ? FL_I18N.L("NBA_ROTATION") : FL_I18N.L("NBA_BENCH");
   }
   function lineOf(n, games) {
     const o = ovr(n);
@@ -198,8 +198,8 @@
     if (!n.active || n.stage !== "pro" || !n.contract) return;
     const t = tm(n);
     state.job = {
-      t: n.contract.two ? "Two-way Player" : "NBA Player",
-      c: "Basketball",
+      t: n.contract.two ? L("NBA_TWO_WAY_PLAYER") : L("NBA_NBA_PLAYER"),
+      c: FL_I18N.L("RELATIONSHIPS_AND_BASKETBALL"),
       emp: t ? t.name : "NBA",
       pay: Math.round(n.contract.sal),
       icon: t ? t.logo : ICON,
@@ -237,16 +237,16 @@
   function startCareer() {
     const n = N();
     if (n.active && !n.retired) return openNba();
-    if (state.prison) return note("NBA Career", "You cannot start from prison.");
-    if (state.age < 14) return note("NBA Career", "You need to be 14 or older to join a team.");
-    if (state.age > 28) return note("NBA Career", "It is too late to start a playing career.");
-    if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Pro Athlete")) return;
-    if (state.job && state.job.athlete && !state.job.nba) return note("NBA Career", "You are already a pro athlete.");
+    if (state.prison) return note(L("NBA_NBA_CAREER"), L("NBA_YOU_CANNOT_START_FROM_PRISON"));
+    if (state.age < 14) return note(L("NBA_NBA_CAREER"), L("NBA_YOU_NEED_TO_BE_14"));
+    if (state.age > 28) return note(L("NBA_NBA_CAREER"), L("NBA_IT_IS_TOO_LATE_TO"));
+    if (window.FL_CAREERS && !window.FL_CAREERS.canStart(L("JOBS_AND_PRO_ATHLETE"))) return;
+    if (state.job && state.job.athlete && !state.job.nba) return note(L("NBA_NBA_CAREER"), L("NBA_YOU_ARE_ALREADY_A_PRO"));
     card({
       iconSrc: ICON,
-      title: "NBA Career",
-      lead: "Pick your position. From here it is high school, college, the draft and, if you are good enough, the league.",
-      choices: [...Object.keys(POS).map((k) => [POS[k].n, () => begin(k)]), ["Not now", () => {}]],
+      title: L("NBA_NBA_CAREER"),
+      lead: L("NBA_PICK_YOUR_POSITION_FROM_HERE"),
+      choices: [...Object.keys(POS).map((k) => [POS[k].n, () => begin(k)]), [L("SPEND_EVENTS_NOT_NOW"), () => {}]],
     });
   }
   function begin(pos) {
@@ -267,11 +267,11 @@
       n.stage = state.age <= 21 ? "college" : "undrafted";
       n.collegeYr = state.age - 17;
     }
-    sayIt("I decided to chase an NBA career.");
+    sayIt(L("NBA_I_DECIDED_TO_CHASE_AN"));
     snd("achievement");
     if (n.stage === "college") return collegeOffers(() => open0());
     if (n.stage === "undrafted") return undraftedTryout();
-    card({ iconSrc: ICON, title: "Varsity tryouts", lead: `You make the high school varsity team as a ${POS[pos].n.toLowerCase()}. Train hard, play well and the scouts will come.`, ok: () => openNba() });
+    card({ iconSrc: ICON, title: L("NBA_VARSITY_TRYOUTS"), lead: L("NBA_YOU_MAKE_THE_HIGH_SCHOOL", { TO_LOWER_CASE: POS[pos].n.toLowerCase() }), ok: () => openNba() });
   }
   const open0 = () => openNba();
 
@@ -289,20 +289,20 @@
     let pool = COLLEGES.filter((c) => presOf(c) <= ceil && presOf(c) >= ceil - 38);
     if (pool.length < count) pool = COLLEGES.filter((c) => presOf(c) <= ceil + 12);
     let opts = pool.sort(() => rnd() - 0.5).slice(0, count).map((c) => ({ c, pres: presOf(c) }));
-    if (appeal < 40 || !opts.length) opts = [{ c: "Metro Community College", pres: 25 }];
+    if (appeal < 40 || !opts.length) opts = [{ c: L("NBA_METRO_COMMUNITY_COLLEGE"), pres: 25 }];
     opts.sort((x, y) => y.pres - x.pres);
     card({
       iconSrc: ICON,
-      title: "College offers",
-      lead: appeal >= 86 ? "Everyone wants you. Blue bloods are sitting in your living room." : appeal >= 58 ? "Several programs have been watching you all season." : appeal >= 40 ? "A couple of schools want you." : "Not many scouts came to your games. A community college is your only offer.",
-      rows: [["Your pull", `${Math.round(appeal)}`], ["Offers", String(opts.length)]],
-      choices: opts.map((o) => [`${o.c} (prestige ${o.pres})`, () => {
+      title: L("NBA_COLLEGE_OFFERS"),
+      lead: appeal >= 86 ? L("NBA_EVERYONE_WANTS_YOU_BLUE_BLOODS") : appeal >= 58 ? L("NBA_SEVERAL_PROGRAMS_HAVE_BEEN_WATCHING") : appeal >= 40 ? L("NBA_A_COUPLE_OF_SCHOOLS_WANT") : L("NBA_NOT_MANY_SCOUTS_CAME_TO"),
+      rows: [[L("NBA_YOUR_PULL"), `${Math.round(appeal)}`], [FL_I18N.L("NBA_OFFERS"), String(opts.length)]],
+      choices: opts.map((o) => [FL_I18N.L("NBA_PRESTIGE", { C: o.c, PRES: o.pres }), () => {
         n.school = o.c;
         n.pres = o.pres;
         n.stage = "college";
         n.collegeYr = n.collegeYr || 1;
         n.trust = 55;
-        sayIt(`I committed to play college basketball at ${o.c}.`);
+        sayIt(L("NBA_I_COMMITTED_TO_PLAY_COLLEGE", { C: o.c }));
         next();
       }]),
     });
@@ -312,21 +312,21 @@
     const o = ovr(n);
     card({
       iconSrc: ICON,
-      title: "Summer league",
-      lead: "No college, no draft. You pay your own way to a summer league tryout. A few teams are watching.",
-      rows: [["Your overall", String(o)]],
-      choices: [["Go for it", () => {
+      title: L("NBA_SUMMER_LEAGUE"),
+      lead: L("NBA_NO_COLLEGE_NO_DRAFT_YOU"),
+      rows: [[L("NBA_YOUR_OVERALL"), String(o)]],
+      choices: [[L("MILEV_GENERAL_GO_FOR_IT"), () => {
         if (ch(cl((o - 42) / 40, 0.05, 0.8))) {
           const t = pick(D());
-          signDeal(n, t, { yrs: 2, sal: Math.round(700000 * ifx()), two: true, kind: "Two-way deal" });
+          signDeal(n, t, { yrs: 2, sal: Math.round(700000 * ifx()), two: true, kind: L("NBA_TWO_WAY_DEAL") });
           n.stage = "pro";
-          sayIt(`I signed a two-way contract with the ${t.name}.`);
-          card({ iconSrc: t.logo, title: "Two-way contract", lead: `The ${t.name} sign you to a two-way deal. It is not much, but it is the NBA.`, ok: () => openNba() });
+          sayIt(L("NBA_I_SIGNED_A_TWO_WAY", { NAME: t.name }));
+          card({ iconSrc: t.logo, title: L("NBA_TWO_WAY_CONTRACT"), lead: L("NBA_THE_SIGN_YOU_TO_A", { NAME: t.name }), ok: () => openNba() });
         } else {
-          endCareer(n, "unsigned after college");
-          note("No offers", "Nobody called. The dream ends here, for now.");
+          endCareer(n, L("NBA_UNSIGNED_AFTER_COLLEGE"));
+          note(L("NBA_NO_OFFERS"), L("NBA_NOBODY_CALLED_THE_DREAM_ENDS"));
         }
-      }], ["Walk away", () => { endCareer(n, "walked away"); }]],
+      }], [L("MILEV_GREENBERETS_WALK_AWAY"), () => { endCareer(n, L("NBA_WALKED_AWAY")); }]],
     });
   }
   // [fix] every way a career can end (no offers, walked away, overseas...) keeps its history in n.legacy; before, only the
@@ -360,35 +360,35 @@
     n.drafted = true;
     n.college = wasHs ? "" : n.school;
     if (pickNo > 60) {
-      sayIt("I went undrafted in the NBA draft.");
+      sayIt(L("NBA_I_WENT_UNDRAFTED_IN_THE"));
       return card({
         iconSrc: ICON,
-        title: "Draft night",
-        lead: "Sixty names are called and yours is not one of them. Your phone is still quiet.",
-        choices: [["Sign a two-way deal after the draft", () => {
-          if (ovr(n) < 46 && ch(0.5)) { endCareer(n, "no team after the draft"); return note('No team', 'No team picked up your contract. It is over.'); }
+        title: L("NBA_DRAFT_NIGHT"),
+        lead: L("NBA_SIXTY_NAMES_ARE_CALLED_AND"),
+        choices: [[L("NBA_SIGN_A_TWO_WAY_DEAL"), () => {
+          if (ovr(n) < 46 && ch(0.5)) { endCareer(n, L("NBA_NO_TEAM_AFTER_THE_DRAFT")); return note(L("NBA_NO_TEAM"), L("NBA_NO_TEAM_PICKED_UP_YOUR")); }
           const t = pick(D());
-          signDeal(n, t, { yrs: 2, sal: Math.round(650000 * ifx()), two: true, kind: "Two-way deal" });
+          signDeal(n, t, { yrs: 2, sal: Math.round(650000 * ifx()), two: true, kind: L("NBA_TWO_WAY_DEAL") });
           n.pickNo = 0;
-          sayIt(`I signed a two-way deal with the ${t.name}.`);
-          card({ iconSrc: t.logo, title: "Welcome", lead: `The ${t.name} take a chance on you with a two-way deal.`, ok: () => openNba() });
-        }], ["Play overseas (retire from the NBA dream)", () => { endCareer(n, "went overseas"); }]],
+          sayIt(L("NBA_I_SIGNED_A_TWO_WAY_2", { NAME: t.name }));
+          card({ iconSrc: t.logo, title: FL_I18N.L("ACCOUNT_MARKET_WELCOME_2"), lead: L("NBA_THE_TAKE_A_CHANCE_ON", { NAME: t.name }), ok: () => openNba() });
+        }], [L("NBA_PLAY_OVERSEAS_RETIRE_FROM_THE"), () => { endCareer(n, L("NBA_WENT_OVERSEAS")); }]],
       });
     }
     const t = pickNo <= 30 ? order[pickNo - 1] : order[60 - pickNo];
     n.pickNo = pickNo;
     const first = pickNo <= 30;
     const sal = Math.round((first ? PICKSAL(pickNo) : 1250000 + (60 - pickNo) * 8000) * ifx());
-    signDeal(n, t, { yrs: first ? 4 : 2, sal, kind: first ? "Rookie scale" : "Second-round deal", rookie: true });
+    signDeal(n, t, { yrs: first ? 4 : 2, sal, kind: first ? L("NBA_ROOKIE_SCALE") : L("NBA_SECOND_ROUND_DEAL"), rookie: true });
     n.fame = cl(n.fame + (first ? Math.max(5, 35 - pickNo) : 4));
     snd("achievement");
-    sayIt(`I was drafted ${ord(pickNo)} overall by the ${t.name}.`);
-    stat("Happiness", 8);
+    sayIt(L("NBA_I_WAS_DRAFTED_OVERALL_BY", { ORD: ord(pickNo), NAME: t.name }));
+    stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 8);
     card({
       iconSrc: t.logo,
-      title: `Pick #${pickNo}`,
-      lead: `With the ${ord(pickNo)} pick in the NBA draft, the ${t.name} select you. Your name is on the screen and your family is losing it.`,
-      rows: [["Team", t.name], ["Coach", t.coach], ["Contract", `${n.contract.yrs} yr · ${money(sal)}/yr`]],
+      title: FL_I18N.L("NBA_PICK", { PICK_NO: pickNo }),
+      lead: L("NBA_WITH_THE_PICK_IN_THE", { ORD: ord(pickNo), NAME: t.name }),
+      rows: [[FL_I18N.L("WAR_AND_TEAM"), t.name], [FL_I18N.L("FIGHTER_COACH"), t.coach], [FL_I18N.L("MAFIA_CONTRACT"), L("NBA_YR_YR", { YRS: n.contract.yrs, MONEY: money(sal) })]],
       ok: () => openNba(),
     });
   }
@@ -450,13 +450,13 @@
     const state_ = ch(0.25 + ovr(n) / 300);
     const hon = [];
     if (ovr(n) >= 66 && ch(0.5)) hon.push("All-State");
-    if (n.age >= 17 && ovr(n) >= 74 && ch(0.5)) { hon.push("McDonald's All-American"); n.hype += 14; }
-    if (state_) hon.push("State champions");
+    if (n.age >= 17 && ovr(n) >= 74 && ch(0.5)) { hon.push(L("NBA_MCDONALD_S_ALL_AMERICAN")); n.hype += 14; }
+    if (state_) hon.push(L("NBA_STATE_CHAMPIONS"));
     n.hype += Math.max(0, (ovr(n) - 50) / 3);
     n.fame = cl(n.fame + (ovr(n) - 40) / 10);
     n.trust = cl(n.trust + ri(-3, 5));
     hon.forEach((h) => n.awards.push({ y: yr(), a: h }));
-    steps.push(info(`${yr()} · High school`, `${ln.ppg} points, ${ln.rpg} rebounds and ${ln.apg} assists per game as a ${ln.role.toLowerCase()}.${inj ? ` You missed time with ${inj[0]}.` : ""}${hon.length ? ` ${hon.join(", ")}.` : ""}`, [["Overall", String(ovr(n))], ["Hype", `${Math.round(n.hype)}`]]));
+    steps.push(info(FL_I18N.L("NBA_HIGH_SCHOOL_2", { YR: yr() }), FL_I18N.L("NBA_POINTS_REBOUNDS_AND_ASSISTS_PER", { PPG: ln.ppg, RPG: ln.rpg, APG: ln.apg, TO_LOWER_CASE: ln.role.toLowerCase(), L: inj ? FL_I18N.L("NBA_YOU_MISSED_TIME_WITH", { INJ: inj[0] }) : "", VALUE: hon.length ? ` ${hon.join(", ")}.` : "" }), [[FL_I18N.L("FUTBOL_OVERALL"), String(ovr(n))], [FL_I18N.L("FIGHTER_HYPE"), `${Math.round(n.hype)}`]]));
     if (state.age >= 17 || (state.age >= 16 && ovr(n) > 80)) {
       steps.push((next) => {
         if (state.age >= 18) {
@@ -477,11 +477,11 @@
     n.seasons.push(ln);
     const hon = [];
     const tourney = ch(cl(0.01 + (n.pres - 40) / 400 + ovr(n) / 900, 0, 0.35));
-    if (tourney) { hon.push("NCAA champions"); n.awards.push({ y: yr(), a: "NCAA champions", k: "ncaa" }); n.fame += 10; }
+    if (tourney) { hon.push(L("NBA_NCAA_CHAMPIONS")); n.awards.push({ y: yr(), a: L("NBA_NCAA_CHAMPIONS"), k: "ncaa" }); n.fame += 10; }
     if (ovr(n) >= 70 && ch(0.5)) { hon.push("All-American"); n.hype += 12; n.awards.push({ y: yr(), a: "All-American" }); }
     n.hype += Math.max(0, (ovr(n) - 55) / 2.5);
     n.fame = cl(n.fame + (ovr(n) - 45) / 7);
-    steps.push(info(`${yr()} · ${n.school}`, `Year ${n.collegeYr}: ${ln.ppg} points, ${ln.rpg} rebounds and ${ln.apg} assists per game${inj ? ` after ${inj[0]}` : ""}.${hon.length ? ` ${hon.join(", ")}.` : ""}`, [["Overall", String(ovr(n))], ["Draft hype", `${Math.round(n.hype)}`]], ICON));
+    steps.push(info(`${yr()} · ${n.school}`, FL_I18N.L("NBA_YEAR_POINTS_REBOUNDS_AND_ASSISTS", { COLLEGE_YR: n.collegeYr, PPG: ln.ppg, RPG: ln.rpg, APG: ln.apg, VALUE: inj ? ` after ${inj[0]}` : "", VALUE_2: hon.length ? ` ${hon.join(", ")}.` : "" }), [[FL_I18N.L("FUTBOL_OVERALL"), String(ovr(n))], [L("NBA_DRAFT_HYPE"), `${Math.round(n.hype)}`]], ICON));
     steps.push((next) => {
       const yrc = n.collegeYr;
       n.collegeYr++;
@@ -494,10 +494,10 @@
         const proj = o + (n.pot - o) * 0.35 + n.hype * 0.25;
         return card({
           iconSrc: ICON,
-          title: "Declare for the draft?",
-          lead: `Scouts have you projected as ${proj >= 78 ? "a lottery pick" : proj >= 66 ? "a first-round pick" : proj >= 56 ? "a second-round pick" : "a long shot"}. One more year of college could raise or hurt your stock.`,
-          rows: [["Overall", String(o)], ["Draft hype", `${Math.round(n.hype)}`]],
-          choices: [["Declare", go], ["Stay in school", next]],
+          title: L("NBA_DECLARE_FOR_THE_DRAFT"),
+          lead: L("NBA_SCOUTS_HAVE_YOU_PROJECTED_AS", { VALUE: proj >= 78 ? L("NBA_A_LOTTERY_PICK") : proj >= 66 ? L("NBA_A_FIRST_ROUND_PICK") : proj >= 56 ? L("NBA_A_SECOND_ROUND_PICK") : L("NBA_A_LONG_SHOT") }),
+          rows: [[FL_I18N.L("FUTBOL_OVERALL"), String(o)], [L("NBA_DRAFT_HYPE"), `${Math.round(n.hype)}`]],
+          choices: [[FL_I18N.L("NBA_DECLARE"), go], [L("LIFE_AND_STAY_IN_SCHOOL"), next]],
         });
       }
       next();
@@ -534,32 +534,32 @@
       aw.push(label);
       if (key === "mvp") n.fame += 20;
     };
-    if (elite && ovr(n) + noise >= 77 && sc >= 17) { n.allstar++; award("allstar", "All-Star"); n.fame += 6; if (ovr(n) + noise >= 86 && ch(0.2)) award("asmvp", "All-Star MVP"); }
-    if (elite && ovr(n) + noise >= 88) award("allnba", "All-NBA First Team");
-    else if (elite && ovr(n) + noise >= 84) award("allnba", "All-NBA Second Team");
-    else if (elite && ovr(n) + noise >= 80) award("allnba", "All-NBA Third Team");
+    if (elite && ovr(n) + noise >= 77 && sc >= 17) { n.allstar++; award("allstar", "All-Star"); n.fame += 6; if (ovr(n) + noise >= 86 && ch(0.2)) award("asmvp", L("NBA_ALL_STAR_MVP")); }
+    if (elite && ovr(n) + noise >= 88) award("allnba", L("NBA_ALL_NBA_FIRST_TEAM"));
+    else if (elite && ovr(n) + noise >= 84) award("allnba", L("NBA_ALL_NBA_SECOND_TEAM"));
+    else if (elite && ovr(n) + noise >= 80) award("allnba", L("NBA_ALL_NBA_THIRD_TEAM"));
     if (elite && ovr(n) + noise >= 92 && w >= 50 && ch(0.45)) award("mvp", "MVP");
-    if (elite && n.sk.def >= 82 && ovr(n) + noise >= 78 && ch(0.28)) award("dpoy", "Defensive Player of the Year");
-    else if (elite && n.sk.def >= 74 && ovr(n) + noise >= 70 && ch(0.2)) award("alld", "All-Defensive Team");
-    if (elite && sc >= 28 && ch(0.5)) award("scorer", "Scoring Champion");
-    if (n.yrsPro === 1 && games >= 40 && ovr(n) + noise >= 64 && ch(0.35)) award("roy", "Rookie of the Year");
-    if (ln.role === "Rotation" && sc >= 12 && games >= 55 && ch(0.15)) award("smoy", "Sixth Man of the Year");
+    if (elite && n.sk.def >= 82 && ovr(n) + noise >= 78 && ch(0.28)) award("dpoy", L("BASKETBALL_DEFENSIVE_PLAYER_OF_THE_YEAR"));
+    else if (elite && n.sk.def >= 74 && ovr(n) + noise >= 70 && ch(0.2)) award("alld", L("NBA_ALL_DEFENSIVE_TEAM"));
+    if (elite && sc >= 28 && ch(0.5)) award("scorer", L("NBA_SCORING_CHAMPION"));
+    if (n.yrsPro === 1 && games >= 40 && ovr(n) + noise >= 64 && ch(0.35)) award("roy", L("BASKETBALL_ROOKIE_OF_THE_YEAR"));
+    if (ln.role === "Rotation" && sc >= 12 && games >= 55 && ch(0.15)) award("smoy", L("BASKETBALL_SIXTH_MAN_OF_THE_YEAR"));
     if (ln.champ) {
       n.champs++;
-      award("champ", "NBA Champion");
-      if (ovr(n) + noise >= 76 && games >= 50 && ch(0.3)) award("fmvp", "Finals MVP");
+      award("champ", L("NBA_NBA_CHAMPION"));
+      if (ovr(n) + noise >= 76 && games >= 50 && ch(0.3)) award("fmvp", L("NBA_FINALS_MVP"));
     }
     const lvl = ovr(n);
     n.fame = cl(n.fame + (lvl - 55) / 10 + (ln.champ ? 8 : 0) + (ln.rounds >= 2 ? 2 : 0));
     n.trust = cl(n.trust + (ln.role === "Starter" ? 2 : -1) + ri(-4, 4));
-    stat("Happiness", ln.champ ? 10 : w >= 50 ? 2 : -1);
+    stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ln.champ ? 10 : w >= 50 ? 2 : -1);
     const seed = res.seeds[n.team];
-    const resTxt = ln.champ ? "You won the NBA championship!" : res.finals === n.team ? "You lost in the NBA Finals." : seed ? `Playoffs: eliminated after ${ln.rounds === 0 ? "round 1" : ln.rounds === 1 ? "round 2" : "the conference finals"}.` : "The team missed the playoffs.";
-    steps.push(info(`${yr()} · ${t.name}`, `${w}-${82 - w}. ${resTxt}${inj ? ` You missed time with ${inj[0]}.` : ""}`, [
-      ["Role", ln.role], ["Games", String(games)], ["Points", String(ln.ppg)], ["Rebounds", String(ln.rpg)], ["Assists", String(ln.apg)], ["Overall", String(ovr(n))], ...aw.map((a) => ["Award", a]),
+    const resTxt = ln.champ ? L("NBA_YOU_WON_THE_NBA_CHAMPIONSHIP") : res.finals === n.team ? L("NBA_YOU_LOST_IN_THE_NBA") : seed ? L("NBA_PLAYOFFS_ELIMINATED_AFTER", { VALUE: ln.rounds === 0 ? "round 1" : ln.rounds === 1 ? "round 2" : L("NBA_THE_CONFERENCE_FINALS") }) : L("NBA_THE_TEAM_MISSED_THE_PLAYOFFS");
+    steps.push(info(`${yr()} · ${t.name}`, `${w}-${82 - w}. ${resTxt}${inj ? FL_I18N.L("NBA_YOU_MISSED_TIME_WITH", { INJ: inj[0] }) : ""}`, [
+      [FL_I18N.L("MUSICIAN_ROLE"), ln.role], [FL_I18N.L("WEB_AND_GAMES"), String(games)], [FL_I18N.L("NBA_POINTS"), String(ln.ppg)], [FL_I18N.L("NBA_REBOUNDS"), String(ln.rpg)], [FL_I18N.L("FUTBOL_ASSISTS"), String(ln.apg)], [FL_I18N.L("FUTBOL_OVERALL"), String(ovr(n))], ...aw.map((a) => [FL_I18N.L("WAR_AND_AWARD"), a]),
     ], aw.includes("NBA Champion") ? TROPHY.champ : t.logo));
-    if (ln.champ) sayIt(`I won the NBA championship with the ${t.name}.`);
-    aw.filter((a) => a !== "NBA Champion").forEach((a) => sayIt(`I was named ${a}.`));
+    if (ln.champ) sayIt(L("NBA_I_WON_THE_NBA_CHAMPIONSHIP", { NAME: t.name }));
+    aw.filter((a) => a !== "NBA Champion").forEach((a) => sayIt(L("NBA_I_WAS_NAMED", { A: a })));
     // endorsements
     if (n.endorse) {
       addMoney(Math.round(n.endorse.pay * ifx()));
@@ -590,10 +590,10 @@
     const b = pick(BRANDS);
     card({
       iconSrc: "emoji/1f45f.png",
-      title: "Sneaker deal",
-      lead: `${b} wants you as the face of their next shoe line.`,
-      rows: [["Brand", b], ["Pay", `${money(pay)}/yr`]],
-      choices: [["Sign it", () => { n.endorse = { brand: b, pay }; n.fame = cl(n.fame + 3); sayIt(`I signed a shoe deal with ${b}.`); next(); }], ["Decline", next]],
+      title: L("NBA_SNEAKER_DEAL"),
+      lead: L("NBA_WANTS_YOU_AS_THE_FACE", { B: b }),
+      rows: [[FL_I18N.L("NBA_BRAND"), b], [FL_I18N.L("ACTING_PAY"), `${money(pay)}/yr`]],
+      choices: [[L("MILEV_GENERAL_SIGN_IT"), () => { n.endorse = { brand: b, pay }; n.fame = cl(n.fame + 3); sayIt(L("NBA_I_SIGNED_A_SHOE_DEAL", { B: b })); next(); }], [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), next]],
     });
   }
 
@@ -601,7 +601,7 @@
   function freeAgency(n, next) {
     const o = ovr(n);
     if (o < 52 && (n.contract ? n.contract.yrs <= 0 : true) && (n.contract && (n.contract.two || n.yrsPro >= 3))) {
-      return card({ iconSrc: ICON, title: "No offers", lead: "Your contract expires and nobody calls. The league has moved on.", ok: () => { endCareer(n, "no offers in free agency"); sayIt("My NBA career ended when no team offered me a contract."); } });
+      return card({ iconSrc: ICON, title: L("NBA_NO_OFFERS"), lead: L("NBA_YOUR_CONTRACT_EXPIRES_AND_NOBODY"), ok: () => { endCareer(n, L("NBA_NO_OFFERS_IN_FREE_AGENCY")); sayIt(L("NBA_MY_NBA_CAREER_ENDED_WHEN")); } });
     }
     const val = FASAL(o) * (1 + (n.fame - 40) / 400);
     const offers = [];
@@ -613,17 +613,17 @@
     const minSal = Math.round(1300000 * ifx());
     card({
       iconSrc: cur ? cur.logo : ICON,
-      title: "Free agency",
-      lead: `Your contract is up. Agents are calling. Overall ${o}, fame ${Math.round(n.fame)}%.`,
+      title: L("NBA_FREE_AGENCY"),
+      lead: L("NBA_YOUR_CONTRACT_IS_UP_AGENTS", { O: o, ROUND: Math.round(n.fame) }),
       choices: [
-        ...offers.map((f) => [`${f.t.name} · ${f.yrs} yr · ${money(Math.max(minSal, f.sal))}/yr`, () => {
+        ...offers.map((f) => [L("NBA_YR_YR_2", { NAME: f.t.name, YRS: f.yrs, MONEY: money(Math.max(minSal, f.sal)) }), () => {
           const same = cur && f.t.abbr === cur.abbr;
-          signDeal(n, f.t, { yrs: f.yrs, sal: Math.max(minSal, f.sal), kind: same ? "Re-signed" : "Free agent deal" });
+          signDeal(n, f.t, { yrs: f.yrs, sal: Math.max(minSal, f.sal), kind: same ? "Re-signed" : L("NBA_FREE_AGENT_DEAL") });
           n.trust = same ? n.trust : 55;
-          sayIt(`I ${same ? "re-signed with" : "signed with"} the ${f.t.name} for ${money(Math.max(minSal, f.sal))} a year.`);
-          note("Signed", `${f.yrs} years with the ${f.t.name}.`, next);
+          sayIt(L("NBA_I_THE_FOR_A_YEAR", { VALUE: same ? "re-signed with" : L("NBA_SIGNED_WITH"), NAME: f.t.name, MONEY: money(Math.max(minSal, f.sal)) }));
+          note(FL_I18N.L("FIGHTER_SIGNED"), L("NBA_YEARS_WITH_THE", { YRS: f.yrs, NAME: f.t.name }), next);
         }]),
-        ["Retire", () => retireCard(n, false)],
+        [FL_I18N.L("MILEV_RANGERS_RETIRE"), () => retireCard(n, false)],
       ],
     });
   }
@@ -632,18 +632,18 @@
     const t = pick(D().filter((x) => x.abbr !== cur.abbr));
     card({
       iconSrc: t.logo,
-      title: "You have been traded",
-      lead: `The ${cur.name} send you to the ${t.name}. Your phone will not stop buzzing.`,
-      choices: [["Accept it", () => {
+      title: L("NBA_YOU_HAVE_BEEN_TRADED"),
+      lead: L("NBA_THE_SEND_YOU_TO_THE", { NAME: cur.name, NAME_2: t.name }),
+      choices: [[L("MILEV_GENERAL_ACCEPT_IT"), () => {
         n.team = t.abbr;
         n.trust = 55;
         n.contract.sal = n.contract.sal;
-        sayIt(`I was traded to the ${t.name}.`);
+        sayIt(L("NBA_I_WAS_TRADED_TO_THE", { NAME: t.name }));
         syncJob(n);
         next();
-      }], ["Demand to stay (risky)", () => {
-        if (ch(0.35)) { stat("Happiness", 4); note("It worked", "The front office backs down. You stay.", next); }
-        else { n.team = t.abbr; n.trust = 40; syncJob(n); sayIt(`I was traded to the ${t.name} anyway.`); note("Traded anyway", "They did it anyway, and word got around that you are difficult.", next); }
+      }], [L("NBA_DEMAND_TO_STAY_RISKY"), () => {
+        if (ch(0.35)) { stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 4); note(L("NBA_IT_WORKED"), L("NBA_THE_FRONT_OFFICE_BACKS_DOWN"), next); }
+        else { n.team = t.abbr; n.trust = 40; syncJob(n); sayIt(L("NBA_I_WAS_TRADED_TO_THE_2", { NAME: t.name })); note(L("NBA_TRADED_ANYWAY"), L("NBA_THEY_DID_IT_ANYWAY_AND"), next); }
       }]],
     });
   }
@@ -661,25 +661,25 @@
       const sc = legacy(n);
       const hof = sc >= 60;
       n.legacy = { score: sc, hof, champs: n.champs };
-      sayIt(hof ? "I retired from the NBA and was elected to the Hall of Fame." : "I retired from the NBA.");
+      sayIt(hof ? L("NBA_I_RETIRED_FROM_THE_NBA") : L("NBA_I_RETIRED_FROM_THE_NBA_2"));
       const pro = n.seasons.filter((s) => s.w != null);
       const g = pro.reduce((s, x) => s + x.g, 0) || 1;
       const pts = (pro.reduce((s, x) => s + x.ppg * x.g, 0) / g).toFixed(1);
-      if (hof) { n.fame = 100; stat("Happiness", 12); }
+      if (hof) { n.fame = 100; stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 12); }
       card({
         iconSrc: hof ? "bball/hof.png" : ICON,
-        title: hof ? "Hall of Fame" : "Retirement",
-        lead: hof ? "A legendary career. Your jersey goes to the rafters and your bust to Springfield." : "The game gave you a lot. Time for what comes next.",
-        rows: [["Seasons", String(pro.length)], ["Career points per game", pts], ["Championships", String(n.champs)], ["All-Stars", String(n.allstar)], ["Legacy score", String(sc)]],
+        title: hof ? L("BASKETBALL_HALL_OF_FAME") : FL_I18N.L("MILEV_RANGERS_RETIREMENT"),
+        lead: hof ? L("NBA_A_LEGENDARY_CAREER_YOUR_JERSEY") : L("NBA_THE_GAME_GAVE_YOU_A"),
+        rows: [[FL_I18N.L("BASKETBALL_SEASONS"), String(pro.length)], [L("NBA_CAREER_POINTS_PER_GAME"), pts], [FL_I18N.L("BASKETBALL_CHAMPIONSHIPS_2"), String(n.champs)], ["All-Stars", String(n.allstar)], [L("NBA_LEGACY_SCORE"), String(sc)]],
         ok: () => {
           if (pro.length >= 3) {
-            card({ iconSrc: "emoji/1f3a4.png", title: "TV offer", lead: "A network offers you a seat on the studio panel.", choices: [["Take it", () => { state.job = { t: "Sports Analyst", c: "Media", emp: "Sports Network", pay: Math.round(450000 * ifx()), icon: "emoji/1f3a4.png", perf: 70, yrs: 0 }; render(); }], ["No thanks", () => {}]] });
+            card({ iconSrc: "emoji/1f3a4.png", title: L("NBA_TV_OFFER"), lead: L("NBA_A_NETWORK_OFFERS_YOU_A"), choices: [[L("MILEV_GREENBERETS_TAKE_IT"), () => { state.job = { t: L("NBA_SPORTS_ANALYST"), c: FL_I18N.L("RELATIONSHIPS_AND_MEDIA"), emp: L("NBA_SPORTS_NETWORK"), pay: Math.round(450000 * ifx()), icon: "emoji/1f3a4.png", perf: 70, yrs: 0 }; render(); }], [L("KID_EVENTS_NO_THANKS"), () => {}]] });
           }
         },
       });
     };
-    if (forced) return card({ iconSrc: ICON, title: "The end of the road", lead: "Your body and the numbers agree: it is time to hang it up.", ok: go });
-    card({ iconSrc: ICON, title: "Retire?", lead: "You walk away from the league. You cannot come back.", choices: [["Retire", go], ["Keep playing", () => {}]] });
+    if (forced) return card({ iconSrc: ICON, title: L("NBA_THE_END_OF_THE_ROAD"), lead: L("NBA_YOUR_BODY_AND_THE_NUMBERS"), ok: go });
+    card({ iconSrc: ICON, title: L("NBA_RETIRE"), lead: L("NBA_YOU_WALK_AWAY_FROM_THE"), choices: [[FL_I18N.L("MILEV_RANGERS_RETIRE"), go], [L("KID_SOCIAL_KEEP_PLAYING"), () => {}]] });
   }
 
   // ------------------------------------------------------------------ events
@@ -695,108 +695,108 @@
     if (fx.trust) n.trust = cl(n.trust + fx.trust);
     if (fx.fit) n.fit = cl(n.fit + fx.fit);
     if (fx.hype) n.hype = Math.max(0, n.hype + fx.hype);
-    if (fx.hap) stat("Happiness", fx.hap);
-    if (fx.hea) stat("Health", fx.hea);
+    if (fx.hap) stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), fx.hap);
+    if (fx.hea) stat(FL_I18N.L("KID_EVENTS_HEALTH"), fx.hea);
     if (fx.money) addMoney(Math.round(fx.money * ifx()));
-    if (fx.inj) { n.inj = { name: "a bad injury", left: fx.inj, sev: 1 }; }
+    if (fx.inj) { n.inj = { name: L("NBA_A_BAD_INJURY"), left: fx.inj, sev: 1 }; }
   };
   const EV = [
-    { id: "agent", st: ["pro"], w: 3, t: "Your agent calls", d: (n) => "Your agent says another agency wants to sign you and promises bigger deals.", c: [
-      ["Switch agents", 0.55, { fame: 4, money: 150000 }, { fame: -4, hap: -3 }, "The new agent finds you a few small deals.", "The new agent is all talk and the old one is furious."],
-      ["Stay loyal", null, { hap: 2, trust: 2 }, null, "You stay put. The old agent works harder for you."],
+    { id: "agent", st: ["pro"], w: 3, t: L("NBA_YOUR_AGENT_CALLS"), d: (n) => L("NBA_YOUR_AGENT_SAYS_ANOTHER_AGENCY"), c: [
+      [L("NBA_SWITCH_AGENTS"), 0.55, { fame: 4, money: 150000 }, { fame: -4, hap: -3 }, L("NBA_THE_NEW_AGENT_FINDS_YOU"), L("NBA_THE_NEW_AGENT_IS_ALL")],
+      [L("WALMART_ROLE_STAY_LOYAL"), null, { hap: 2, trust: 2 }, null, L("NBA_YOU_STAY_PUT_THE_OLD")],
     ] },
-    { id: "coach", st: ["pro", "college"], w: 4, t: "Words with the coach", d: (n) => `${tm(n) ? tm(n).coach : "The coach"} benches you in the fourth quarter and you did not like it.`, c: [
-      ["Talk to him privately", 0.7, { trust: 6 }, { trust: -5, hap: -2 }, "You clear the air. He respects it.", "He takes it as an attack."],
-      ["Say it to the media", 0.3, { fame: 4, hype: 2 }, { trust: -14, fame: -3 }, "The fans take your side.", "The coach is livid and so is the front office."],
-      ["Swallow it", null, { hap: -2, trust: 1 }, null, "You keep it inside."],
+    { id: "coach", st: ["pro", "college"], w: 4, t: L("NBA_WORDS_WITH_THE_COACH"), d: (n) => L("NBA_BENCHES_YOU_IN_THE_FOURTH", { COACH: tm(n) ? tm(n).coach : L("NBA_THE_COACH") }), c: [
+      [L("MILEV_DELTA_TALK_TO_HIM_PRIVATELY"), 0.7, { trust: 6 }, { trust: -5, hap: -2 }, L("NBA_YOU_CLEAR_THE_AIR_HE"), L("NBA_HE_TAKES_IT_AS_AN")],
+      [L("NBA_SAY_IT_TO_THE_MEDIA"), 0.3, { fame: 4, hype: 2 }, { trust: -14, fame: -3 }, L("NBA_THE_FANS_TAKE_YOUR_SIDE"), L("NBA_THE_COACH_IS_LIVID_AND")],
+      [L("KID_EVENTS_SWALLOW_IT"), null, { hap: -2, trust: 1 }, null, L("NBA_YOU_KEEP_IT_INSIDE")],
     ] },
-    { id: "rival", st: ["pro", "college", "hs"], w: 4, t: "Trash talk", d: (n) => "A rival star talks trash to you during warm-ups and the whole arena sees it.", c: [
-      ["Answer on the court", 0.55, { fame: 4, hype: 3, skill: 0 }, { fame: -2, hap: -3 }, "You drop a big night on him. The clip is everywhere.", "He torches you and you hear about it."],
-      ["Ignore him", null, { hap: 1 }, null, "You stay quiet."],
+    { id: "rival", st: ["pro", "college", "hs"], w: 4, t: L("NBA_TRASH_TALK"), d: (n) => L("NBA_A_RIVAL_STAR_TALKS_TRASH"), c: [
+      [L("NBA_ANSWER_ON_THE_COURT"), 0.55, { fame: 4, hype: 3, skill: 0 }, { fame: -2, hap: -3 }, L("NBA_YOU_DROP_A_BIG_NIGHT"), L("NBA_HE_TORCHES_YOU_AND_YOU")],
+      [L("CHURCH_IGNORE_HIM"), null, { hap: 1 }, null, L("NBA_YOU_STAY_QUIET")],
     ] },
-    { id: "charity", st: ["pro"], w: 3, t: "Charity game", d: (n) => "A kids' hospital asks you to host a charity game.", c: [
-      ["Host it and donate", null, { fame: 4, hap: 6, money: -50000, trust: 2 }, null, "The kids remember it forever, and so do you."],
-      ["Send a signed jersey", null, { fame: 1, hap: 1 }, null, "A nice gesture, nothing more."],
+    { id: "charity", st: ["pro"], w: 3, t: L("NBA_CHARITY_GAME"), d: (n) => L("NBA_A_KIDS_HOSPITAL_ASKS_YOU"), c: [
+      [L("NBA_HOST_IT_AND_DONATE"), null, { fame: 4, hap: 6, money: -50000, trust: 2 }, null, L("NBA_THE_KIDS_REMEMBER_IT_FOREVER")],
+      [L("NBA_SEND_A_SIGNED_JERSEY"), null, { fame: 1, hap: 1 }, null, L("NBA_A_NICE_GESTURE_NOTHING_MORE")],
     ] },
-    { id: "dunk", st: ["pro"], w: 2, t: "Dunk contest", d: (n) => "The league invites you to the All-Star Saturday dunk contest.", c: [
-      ["Enter", (n) => cl(0.2 + n.sk.ath / 180, 0.2, 0.7), { fame: 8, hype: 3, hap: 4 }, { hea: -6, fame: -2 }, "A perfect fifty. The arena erupts.", "You bang it off the rim and hurt your wrist."],
-      ["Pass", null, { fit: 4 }, null, "You rest."],
+    { id: "dunk", st: ["pro"], w: 2, t: L("NBA_DUNK_CONTEST"), d: (n) => L("NBA_THE_LEAGUE_INVITES_YOU_TO"), c: [
+      [FL_I18N.L("ARMS_EVENTS_ENTER"), (n) => cl(0.2 + n.sk.ath / 180, 0.2, 0.7), { fame: 8, hype: 3, hap: 4 }, { hea: -6, fame: -2 }, L("NBA_A_PERFECT_FIFTY_THE_ARENA"), L("NBA_YOU_BANG_IT_OFF_THE")],
+      [FL_I18N.L("MILEV_GREENBERETS_PASS"), null, { fit: 4 }, null, L("NBA_YOU_REST")],
     ] },
-    { id: "party", st: ["pro", "college"], w: 4, t: "A wild night", d: (n) => "Teammates invite you out the night before a big game.", c: [
-      ["Go", 0.4, { hap: 6, fame: 1 }, { fit: -12, trust: -6, fame: -2 }, "A great night and no consequences.", "You play like a ghost and the coach noticed."],
-      ["Stay in", null, { fit: 5, trust: 3 }, null, "You sleep early and feel it."],
+    { id: "party", st: ["pro", "college"], w: 4, t: L("NBA_A_WILD_NIGHT"), d: (n) => L("NBA_TEAMMATES_INVITE_YOU_OUT_THE"), c: [
+      [L("MILEV_RANGERS_GO"), 0.4, { hap: 6, fame: 1 }, { fit: -12, trust: -6, fame: -2 }, L("NBA_A_GREAT_NIGHT_AND_NO"), L("NBA_YOU_PLAY_LIKE_A_GHOST")],
+      [L("MILEV_RAIDERS_STAY_IN"), null, { fit: 5, trust: 3 }, null, L("NBA_YOU_SLEEP_EARLY_AND_FEEL")],
     ] },
-    { id: "buzzer", st: ["pro", "college", "hs"], w: 3, t: "Buzzer beater", d: (n) => "Down one, three seconds left. The ball is yours.", c: [
-      ["Take the shot", (n) => cl(0.2 + n.sk.shoot / 220, 0.2, 0.6), { fame: 8, hype: 5, hap: 8, trust: 4 }, { hap: -5, fame: -3 }, "Bang! The crowd goes wild.", "It rattles out. You are crushed."],
-      ["Pass to the open man", 0.6, { trust: 3, hap: 2 }, { trust: -1 }, "The pass works. Everyone shares the win.", "He misses. You take the blame anyway."],
+    { id: "buzzer", st: ["pro", "college", "hs"], w: 3, t: L("NBA_BUZZER_BEATER"), d: (n) => L("NBA_DOWN_ONE_THREE_SECONDS_LEFT"), c: [
+      [L("MILEV_GREENBERETS_TAKE_THE_SHOT"), (n) => cl(0.2 + n.sk.shoot / 220, 0.2, 0.6), { fame: 8, hype: 5, hap: 8, trust: 4 }, { hap: -5, fame: -3 }, L("NBA_BANG_THE_CROWD_GOES_WILD"), L("NBA_IT_RATTLES_OUT_YOU_ARE")],
+      [L("NBA_PASS_TO_THE_OPEN_MAN"), 0.6, { trust: 3, hap: 2 }, { trust: -1 }, L("NBA_THE_PASS_WORKS_EVERYONE_SHARES"), L("NBA_HE_MISSES_YOU_TAKE_THE")],
     ] },
-    { id: "social", st: ["pro", "college"], w: 4, t: "A post goes viral", d: (n) => "A rough tweet from your past surfaces and it is trending.", c: [
-      ["Apologize publicly", 0.7, { fame: -1, trust: 2 }, { fame: -5 }, "People forgive you.", "The apology makes things worse."],
-      ["Say nothing", 0.4, {}, { fame: -6, hap: -4 }, "It blows over.", "It lingers all week."],
+    { id: "social", st: ["pro", "college"], w: 4, t: L("NBA_A_POST_GOES_VIRAL"), d: (n) => L("NBA_A_ROUGH_TWEET_FROM_YOUR"), c: [
+      [L("CHURCH_APOLOGIZE_PUBLICLY"), 0.7, { fame: -1, trust: 2 }, { fame: -5 }, L("NBA_PEOPLE_FORGIVE_YOU"), L("NBA_THE_APOLOGY_MAKES_THINGS_WORSE")],
+      [L("MILEV_RANGERS_SAY_NOTHING"), 0.4, {}, { fame: -6, hap: -4 }, L("MILEV_RAIDERS_IT_BLOWS_OVER"), L("NBA_IT_LINGERS_ALL_WEEK")],
     ] },
-    { id: "veteran", st: ["pro"], w: 3, t: "A veteran takes you under his wing", d: (n) => `${mate(n)} offers to show you how to prepare like a pro.`, c: [
-      ["Listen and learn", null, { skill: 1, trust: 3, fit: 3 }, null, "Everything you pick up is worth it."],
-      ["Do it your way", 0.4, { hap: 1 }, { trust: -3 }, "You do alright.", "He drops it, and the room takes his side."],
+    { id: "veteran", st: ["pro"], w: 3, t: L("NBA_A_VETERAN_TAKES_YOU_UNDER"), d: (n) => L("NBA_OFFERS_TO_SHOW_YOU_HOW", { MATE: mate(n) }), c: [
+      [L("CHURCH_LISTEN_AND_LEARN"), null, { skill: 1, trust: 3, fit: 3 }, null, L("NBA_EVERYTHING_YOU_PICK_UP_IS")],
+      [L("NBA_DO_IT_YOUR_WAY"), 0.4, { hap: 1 }, { trust: -3 }, L("NBA_YOU_DO_ALRIGHT"), L("NBA_HE_DROPS_IT_AND_THE")],
     ] },
-    { id: "ref", st: ["pro", "college"], w: 2, t: "A bad call", d: (n) => "A terrible foul call gives the other team the win.", c: [
-      ["Scream at the ref", 0.25, { fame: 3 }, { money: -25000, trust: -2, hap: -2 }, "He ignores you.", "You get ejected and fined."],
-      ["Walk away", null, { hap: -1 }, null, "You cool off in the tunnel."],
+    { id: "ref", st: ["pro", "college"], w: 2, t: L("NBA_A_BAD_CALL"), d: (n) => L("NBA_A_TERRIBLE_FOUL_CALL_GIVES"), c: [
+      [L("NBA_SCREAM_AT_THE_REF"), 0.25, { fame: 3 }, { money: -25000, trust: -2, hap: -2 }, L("NBA_HE_IGNORES_YOU"), L("NBA_YOU_GET_EJECTED_AND_FINED")],
+      [L("MILEV_GREENBERETS_WALK_AWAY"), null, { hap: -1 }, null, L("NBA_YOU_COOL_OFF_IN_THE")],
     ] },
-    { id: "sneaker", st: ["pro"], w: 2, t: "Signature shoe", d: (n) => "A brand wants to design a signature shoe with you.", gate: (n) => n.fame >= 55, c: [
-      ["Co-design it", null, { fame: 6, money: 1200000, hap: 4 }, null, "The shoe sells out in a weekend."],
-      ["Pass", null, {}, null, "You say no."],
+    { id: "sneaker", st: ["pro"], w: 2, t: L("NBA_SIGNATURE_SHOE"), d: (n) => L("NBA_A_BRAND_WANTS_TO_DESIGN"), gate: (n) => n.fame >= 55, c: [
+      [L("NBA_CO_DESIGN_IT"), null, { fame: 6, money: 1200000, hap: 4 }, null, L("NBA_THE_SHOE_SELLS_OUT_IN")],
+      [FL_I18N.L("MILEV_GREENBERETS_PASS"), null, {}, null, L("NBA_YOU_SAY_NO")],
     ] },
-    { id: "olympics", st: ["pro"], w: 2, t: "National team", d: (n) => "USA Basketball invites you to the national team camp.", gate: (n) => ovr(n) >= 76, c: [
-      ["Join", 0.55, { fame: 10, hap: 6, hype: 2 }, { fame: 2, hea: -4 }, "You bring home the gold.", "A hard bronze and a sore back."],
-      ["Rest your body", null, { fit: 8, trust: 1 }, null, "A quiet summer."],
+    { id: "olympics", st: ["pro"], w: 2, t: L("FUTBOL_NATIONAL_TEAM"), d: (n) => L("NBA_USA_BASKETBALL_INVITES_YOU_TO"), gate: (n) => ovr(n) >= 76, c: [
+      [FL_I18N.L("KID_EVENTS_JOIN"), 0.55, { fame: 10, hap: 6, hype: 2 }, { fame: 2, hea: -4 }, L("NBA_YOU_BRING_HOME_THE_GOLD"), L("NBA_A_HARD_BRONZE_AND_A")],
+      [L("NBA_REST_YOUR_BODY"), null, { fit: 8, trust: 1 }, null, L("NBA_A_QUIET_SUMMER")],
     ] },
-    { id: "slump", st: ["pro", "college"], w: 4, t: "A shooting slump", d: (n) => "You have missed twenty shots in a row. The crowd is getting restless.", c: [
-      ["Extra gym hours", 0.65, { skill: 1, fit: -6 }, { fit: -10, hap: -3 }, "It pays off. The shot comes back.", "You burn yourself out."],
-      ["See the team psychologist", null, { hap: 3, trust: 1 }, null, "You talk, you breathe, you move on."],
+    { id: "slump", st: ["pro", "college"], w: 4, t: L("NBA_A_SHOOTING_SLUMP"), d: (n) => L("NBA_YOU_HAVE_MISSED_TWENTY_SHOTS"), c: [
+      [L("NBA_EXTRA_GYM_HOURS"), 0.65, { skill: 1, fit: -6 }, { fit: -10, hap: -3 }, L("NBA_IT_PAYS_OFF_THE_SHOT"), L("NBA_YOU_BURN_YOURSELF_OUT")],
+      [L("NBA_SEE_THE_TEAM_PSYCHOLOGIST"), null, { hap: 3, trust: 1 }, null, L("NBA_YOU_TALK_YOU_BREATHE_YOU")],
     ] },
-    { id: "fan", st: ["pro", "college"], w: 3, t: "A fan at the airport", d: (n) => "A kid runs up in the airport, almost crying, and asks for a photo.", c: [
-      ["Stop and chat", null, { fame: 3, hap: 4 }, null, "You make his year."],
-      ["Keep walking", null, { fame: -1 }, null, "A phone catches it."],
+    { id: "fan", st: ["pro", "college"], w: 3, t: L("NBA_A_FAN_AT_THE_AIRPORT"), d: (n) => L("NBA_A_KID_RUNS_UP_IN"), c: [
+      [L("NBA_STOP_AND_CHAT"), null, { fame: 3, hap: 4 }, null, L("NBA_YOU_MAKE_HIS_YEAR")],
+      [L("MILEV_GREENBERETS_KEEP_WALKING"), null, { fame: -1 }, null, L("NBA_A_PHONE_CATCHES_IT")],
     ] },
-    { id: "workout", st: ["pro", "college", "hs"], w: 3, t: "Summer workouts", d: (n) => "A famous trainer opens a spot for you at his camp.", c: [
-      ["Pay for the camp", (n) => 0.8, { skill: 1, fit: 6, money: -40000 }, { fit: 2 }, "You come back sharper.", "A decent camp, nothing special."],
-      ["Work out at home", null, { fit: 3 }, null, "A solid summer."],
+    { id: "workout", st: ["pro", "college", "hs"], w: 3, t: L("NBA_SUMMER_WORKOUTS"), d: (n) => L("NBA_A_FAMOUS_TRAINER_OPENS_A"), c: [
+      [L("NBA_PAY_FOR_THE_CAMP"), (n) => 0.8, { skill: 1, fit: 6, money: -40000 }, { fit: 2 }, L("NBA_YOU_COME_BACK_SHARPER"), L("NBA_A_DECENT_CAMP_NOTHING_SPECIAL")],
+      [L("NBA_WORK_OUT_AT_HOME"), null, { fit: 3 }, null, L("NBA_A_SOLID_SUMMER")],
     ] },
-    { id: "media", st: ["pro"], w: 3, t: "The press room", d: (n) => "A reporter asks about your team's playoff chances.", c: [
-      ["Be honest", 0.6, { fame: 2, trust: 2 }, { trust: -4 }, "A mature answer.", "Your honesty hurts feelings in the locker room."],
-      ["Stay on script", null, {}, null, "Nobody remembers it."],
+    { id: "media", st: ["pro"], w: 3, t: L("NBA_THE_PRESS_ROOM"), d: (n) => L("NBA_A_REPORTER_ASKS_ABOUT_YOUR"), c: [
+      [L("MILEV_GREENBERETS_BE_HONEST"), 0.6, { fame: 2, trust: 2 }, { trust: -4 }, L("NBA_A_MATURE_ANSWER"), L("NBA_YOUR_HONESTY_HURTS_FEELINGS_IN")],
+      [L("NBA_STAY_ON_SCRIPT"), null, {}, null, L("NBA_NOBODY_REMEMBERS_IT")],
     ] },
-    { id: "family", st: ["pro", "college", "hs"], w: 2, t: "Family needs help", d: (n) => "A relative asks you for money to cover an emergency.", c: [
-      ["Help out", null, { money: -30000, hap: 3 }, null, "Family is family."],
-      ["Say no", null, { hap: -3 }, null, "It gets awkward."],
+    { id: "family", st: ["pro", "college", "hs"], w: 2, t: L("NBA_FAMILY_NEEDS_HELP"), d: (n) => L("NBA_A_RELATIVE_ASKS_YOU_FOR"), c: [
+      [L("PARENT_EVENTS_HELP_OUT"), null, { money: -30000, hap: 3 }, null, L("NBA_FAMILY_IS_FAMILY")],
+      [L("KID_EVENTS_SAY_NO_2"), null, { hap: -3 }, null, L("NBA_IT_GETS_AWKWARD")],
     ] },
-    { id: "gym", st: ["pro", "college", "hs"], w: 3, t: "Late-night session", d: (n) => "The gym is empty at midnight and the shot is calling.", c: [
-      ["Shoot until dawn", 0.7, { skill: 1, fit: -4 }, { fit: -9 }, "The reps pay off.", "You are wrecked at practice."],
-      ["Sleep", null, { fit: 5 }, null, "You take care of yourself."],
+    { id: "gym", st: ["pro", "college", "hs"], w: 3, t: L("NBA_LATE_NIGHT_SESSION"), d: (n) => L("NBA_THE_GYM_IS_EMPTY_AT"), c: [
+      [L("NBA_SHOOT_UNTIL_DAWN"), 0.7, { skill: 1, fit: -4 }, { fit: -9 }, L("NBA_THE_REPS_PAY_OFF"), L("NBA_YOU_ARE_WRECKED_AT_PRACTICE")],
+      [FL_I18N.L("WAR_EVENTS_SLEEP"), null, { fit: 5 }, null, L("NBA_YOU_TAKE_CARE_OF_YOURSELF")],
     ] },
-    { id: "gambling", st: ["pro"], w: 1, t: "Teammates organize a poker night", d: (n) => "The stakes are higher than you thought.", c: [
-      ["Play", 0.45, { money: 150000, hap: 4 }, { money: -250000, hap: -4 }, "You clean the table.", "You lose a lot of money."],
-      ["Skip", null, {}, null, "You stay out of it."],
+    { id: "gambling", st: ["pro"], w: 1, t: L("NBA_TEAMMATES_ORGANIZE_A_POKER_NIGHT"), d: (n) => L("NBA_THE_STAKES_ARE_HIGHER_THAN"), c: [
+      [FL_I18N.L("KID_EVENTS_PLAY"), 0.45, { money: 150000, hap: 4 }, { money: -250000, hap: -4 }, L("NBA_YOU_CLEAN_THE_TABLE"), L("NBA_YOU_LOSE_A_LOT_OF")],
+      [FL_I18N.L("CHURCH_SKIP"), null, {}, null, L("NBA_YOU_STAY_OUT_OF_IT")],
     ] },
-    { id: "hype", st: ["hs", "college"], w: 4, t: "A scout is watching", d: (n) => "A scout from the league is in the stands tonight.", c: [
-      ["Go for the highlights", 0.45, { hype: 8, fame: 3 }, { hype: -3, trust: -3 }, "You throw down a poster dunk.", "You force it and the coach is mad."],
-      ["Play your game", null, { hype: 2, trust: 2 }, null, "A clean, smart game."],
+    { id: "hype", st: ["hs", "college"], w: 4, t: L("NBA_A_SCOUT_IS_WATCHING"), d: (n) => L("NBA_A_SCOUT_FROM_THE_LEAGUE"), c: [
+      [L("NBA_GO_FOR_THE_HIGHLIGHTS"), 0.45, { hype: 8, fame: 3 }, { hype: -3, trust: -3 }, L("NBA_YOU_THROW_DOWN_A_POSTER"), L("NBA_YOU_FORCE_IT_AND_THE")],
+      [L("NBA_PLAY_YOUR_GAME"), null, { hype: 2, trust: 2 }, null, L("NBA_A_CLEAN_SMART_GAME")],
     ] },
-    { id: "recruit", st: ["hs"], w: 3, t: "Recruiting letters", d: (n) => "Letters from big programs fill your mailbox.", c: [
-      ["Answer all of them", null, { hype: 5, fame: 2 }, null, "Coaches start calling your parents."],
-      ["Focus on school", null, { skill: 0, hap: 1 }, null, "Your grades stay safe."],
+    { id: "recruit", st: ["hs"], w: 3, t: L("NBA_RECRUITING_LETTERS"), d: (n) => L("NBA_LETTERS_FROM_BIG_PROGRAMS_FILL"), c: [
+      [L("NBA_ANSWER_ALL_OF_THEM"), null, { hype: 5, fame: 2 }, null, L("NBA_COACHES_START_CALLING_YOUR_PARENTS")],
+      [L("NBA_FOCUS_ON_SCHOOL"), null, { skill: 0, hap: 1 }, null, L("NBA_YOUR_GRADES_STAY_SAFE")],
     ] },
-    { id: "nil", st: ["college"], w: 3, t: "NIL deal", d: (n) => "A local company offers you money to be their ambassador.", c: [
-      ["Take it", null, { money: 80000, fame: 3 }, null, "Easy money."],
-      ["Say no", null, { trust: 2 }, null, "You keep your head on the court."],
+    { id: "nil", st: ["college"], w: 3, t: L("NBA_NIL_DEAL"), d: (n) => L("NBA_A_LOCAL_COMPANY_OFFERS_YOU"), c: [
+      [L("MILEV_GREENBERETS_TAKE_IT"), null, { money: 80000, fame: 3 }, null, L("NBA_EASY_MONEY")],
+      [L("KID_EVENTS_SAY_NO_2"), null, { trust: 2 }, null, L("NBA_YOU_KEEP_YOUR_HEAD_ON")],
     ] },
-    { id: "fight", st: ["pro", "college"], w: 2, t: "Tempers flare", d: (n) => "A scuffle breaks out on the court and you are right in the middle of it.", c: [
-      ["Step in to calm it", 0.6, { trust: 3, fame: 1 }, { money: -30000, trust: -3 }, "You break it up.", "You get fined for being involved."],
-      ["Throw a punch", 0.3, { fame: 4 }, { money: -100000, trust: -8, hap: -3 }, "Nobody sees it.", "Suspended for two games and fined."],
+    { id: "fight", st: ["pro", "college"], w: 2, t: L("NBA_TEMPERS_FLARE"), d: (n) => L("NBA_A_SCUFFLE_BREAKS_OUT_ON"), c: [
+      [L("NBA_STEP_IN_TO_CALM_IT"), 0.6, { trust: 3, fame: 1 }, { money: -30000, trust: -3 }, L("NBA_YOU_BREAK_IT_UP"), L("NBA_YOU_GET_FINED_FOR_BEING")],
+      [L("POLICE_EVENTS_THROW_A_PUNCH"), 0.3, { fame: 4 }, { money: -100000, trust: -8, hap: -3 }, L("NBA_NOBODY_SEES_IT"), L("NBA_SUSPENDED_FOR_TWO_GAMES_AND")],
     ] },
-    { id: "ownership", st: ["pro"], w: 2, t: "Contract extension", d: (n) => `${tm(n) ? tm(n).name : "Your team"} want to talk about an extension.`, gate: (n) => n.contract && !n.contract.two && n.contract.yrs >= 1, c: [
-      ["Extend (+2 yrs)", null, { hap: 2 }, null, "You get paid more.", "", (n) => { n.contract.yrs += 2; n.contract.sal = Math.round(n.contract.sal * 1.15); syncJob(n); }],
-      ["Wait for free agency", 0.55, { fame: 1 }, { hap: -2 }, "You bet on yourself.", "No improved offer later."],
+    { id: "ownership", st: ["pro"], w: 2, t: L("NBA_CONTRACT_EXTENSION"), d: (n) => L("NBA_WANT_TO_TALK_ABOUT_AN", { NAME: tm(n) ? tm(n).name : L("DRIFT_YOUR_TEAM") }), gate: (n) => n.contract && !n.contract.two && n.contract.yrs >= 1, c: [
+      [L("NBA_EXTEND_2_YRS"), null, { hap: 2 }, null, L("NBA_YOU_GET_PAID_MORE"), "", (n) => { n.contract.yrs += 2; n.contract.sal = Math.round(n.contract.sal * 1.15); syncJob(n); }],
+      [L("NBA_WAIT_FOR_FREE_AGENCY"), 0.55, { fame: 1 }, { hap: -2 }, L("NBA_YOU_BET_ON_YOURSELF"), L("NBA_NO_IMPROVED_OFFER_LATER")],
     ] },
   ];
   const evId = (id) => EV.find((e) => e.id === id);
@@ -812,7 +812,7 @@
         const win = p == null ? true : ch(p);
         if (window.FL_SND) FL_SND.result(win);
         fxApply(n, win ? c[2] : c[3]);
-        const text = win ? c[4] : c[5] || "It did not go your way.";
+        const text = win ? c[4] : c[5] || L("DIRECTOR_IT_DID_NOT_GO_YOUR");
         if (c[6] && win) c[6](n);
         syncJob(n);
         render();
@@ -860,98 +860,98 @@
     const n = N();
     if (!n.active || n.retired) return openHub0();
     snd("choice");
-    if (!openScreen("NBA CAREER", () => (typeof openSpecialCareers === "function" ? openSpecialCareers() : screen.classList.remove("open")))) return;
+    if (!openScreen(L("NBA_NBA_CAREER_2"), () => (typeof openSpecialCareers === "function" ? openSpecialCareers() : screen.classList.remove("open")))) return;
     const t = tm(n);
     const logo = t ? t.logo : ICON;
     const o = ovr(n);
-    let h = `<div class="sec">${esc(stageName(n))}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${logo}" alt="" style="width:44px;height:44px;object-fit:contain"><div><b>${esc(POS[n.pos].n)} · ${n.stage === "pro" ? role(n) : stageLabel(n)}</b><div style="font-size:12px;opacity:.75">${n.contract ? `${esc(n.contract.kind || "Contract")} · ${money(n.contract.sal)}/yr · ${n.contract.yrs} yr left` : n.stage === "college" ? `Year ${n.collegeYr} of 4` : "Keep working"}</div></div></div>` + bar("Overall", o, col(o)) + bar("Fitness", n.fit, col(n.fit)) + bar("Fame", n.fame, "#6b2f8f") + bar("Coach trust", n.trust, col(n.trust)) + (n.stage !== "pro" ? bar("Draft hype", cl(n.hype), "#2d7dd2") : "") + (n.inj ? `<span style="font-size:12px;color:#b3261e">Injured: ${esc(n.inj.name)} (about ${Math.max(1, Math.round(n.inj.left))} games left)</span>` : "") + `</div>`;
-    h += `<div class="sec">Work</div>`;
-    h += row("train", "emoji/1f3cb-fe0f.png", "Training", n.trainLeft > 0 ? `${n.trainLeft} sessions left this year` : "No sessions left this year");
-    h += row("skills", "bball/ball.png", "Skills", `Overall ${o} · potential is hidden`);
-    h += row("stats", "emoji/1f4ca.png", "Stats", `${n.seasons.length} season${n.seasons.length === 1 ? "" : "s"}`);
+    let h = `<div class="sec">${esc(stageName(n))}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${logo}" alt="" style="width:44px;height:44px;object-fit:contain"><div><b>${esc(POS[n.pos].n)} · ${n.stage === "pro" ? role(n) : stageLabel(n)}</b><div style="font-size:12px;opacity:.75">${n.contract ? L("NBA_YR_YR_LEFT", { ESC: esc(n.contract.kind || FL_I18N.L("MAFIA_CONTRACT")), MONEY: money(n.contract.sal), YRS: n.contract.yrs }) : n.stage === "college" ? L("NBA_YEAR_OF_4", { COLLEGE_YR: n.collegeYr }) : L("COWORKER_EVENTS_KEEP_WORKING")}</div></div></div>` + bar(FL_I18N.L("FUTBOL_OVERALL"), o, col(o)) + bar(FL_I18N.L("RELATIONSHIPS_AND_FITNESS"), n.fit, col(n.fit)) + bar(FL_I18N.L("SETUP_AND_FAME"), n.fame, "#6b2f8f") + bar(L("NBA_COACH_TRUST"), n.trust, col(n.trust)) + (n.stage !== "pro" ? bar(L("NBA_DRAFT_HYPE"), cl(n.hype), "#2d7dd2") : "") + (n.inj ? `<span style="font-size:12px;color:#b3261e">${FL_I18N.L("NBA_INJURED_ABOUT_GAMES_LEFT", { ESC: esc(n.inj.name), MAX: Math.max(1, Math.round(n.inj.left)) })}</span>` : "") + `</div>`;
+    h += `<div class="sec">${FL_I18N.L("WAR_AND_WORK")}</div>`;
+    h += row("train", "emoji/1f3cb-fe0f.png", FL_I18N.L("FIGHTER_TRAINING"), n.trainLeft > 0 ? L("NBA_SESSIONS_LEFT_THIS_YEAR", { TRAIN_LEFT: n.trainLeft }) : L("NBA_NO_SESSIONS_LEFT_THIS_YEAR"));
+    h += row("skills", "bball/ball.png", FL_I18N.L("NBA_SKILLS"), L("NBA_OVERALL_POTENTIAL_IS_HIDDEN", { O: o }));
+    h += row("stats", "emoji/1f4ca.png", FL_I18N.L("ERA_ACTIVITIES_STATS"), FL_I18N.L("NBA_SEASON", { LENGTH: n.seasons.length, VALUE: n.seasons.length === 1 ? "" : "s" }));
     if (n.stage === "pro") {
-      h += row("roster", logo, "Team roster", t ? `${t.name} · coach ${t.coach}` : "");
-      h += row("table", "emoji/1f3c0.png", "League standings", "Wins, conference and your seed");
-      h += row("deal", "emoji/1f4b0.png", "Contract and money", n.endorse ? `Endorsement: ${n.endorse.brand} ${money(n.endorse.pay)}/yr` : "No endorsements yet");
+      h += row("roster", logo, L("NBA_TEAM_ROSTER"), t ? FL_I18N.L("NBA_COACH", { NAME: t.name, COACH: t.coach }) : "");
+      h += row("table", "emoji/1f3c0.png", L("NBA_LEAGUE_STANDINGS"), L("NBA_WINS_CONFERENCE_AND_YOUR_SEED"));
+      h += row("deal", "emoji/1f4b0.png", L("NBA_CONTRACT_AND_MONEY"), n.endorse ? L("NBA_ENDORSEMENT_YR", { BRAND: n.endorse.brand, MONEY: money(n.endorse.pay) }) : L("NBA_NO_ENDORSEMENTS_YET"));
     }
-    h += row("awards", TROPHY.champ, "Trophy case", `${n.champs} title${n.champs === 1 ? "" : "s"} · ${n.awards.length} honors`);
-    h += row("retire", "emoji/1f6aa.png", "Retire", "Hang it up");
+    h += row("awards", TROPHY.champ, L("NBA_TROPHY_CASE"), L("NBA_TITLE_HONORS", { CHAMPS: n.champs, VALUE: n.champs === 1 ? "" : "s", LENGTH: n.awards.length }));
+    h += row("retire", "emoji/1f6aa.png", FL_I18N.L("MILEV_RANGERS_RETIRE"), L("COWORKER_EVENTS_HANG_IT_UP"));
     sList.innerHTML = h;
     wire({ train: openTrain, skills: openSkills, stats: openStats, roster: openRoster, table: openTable, deal: openDeal, awards: openAwards, retire: () => retireCard(n, false) });
   }
-  const stageLabel = (n) => (n.stage === "hs" ? `High school · age ${state.age}` : n.stage === "college" ? n.school : "Undrafted");
+  const stageLabel = (n) => (n.stage === "hs" ? L("NBA_HIGH_SCHOOL_AGE", { AGE: state.age }) : n.stage === "college" ? n.school : FL_I18N.L("NBA_UNDRAFTED"));
   function openHub0() {
     const n = N();
-    if (!openScreen("NBA CAREER", () => (typeof openSpecialCareers === "function" ? openSpecialCareers() : screen.classList.remove("open")))) return;
+    if (!openScreen(L("NBA_NBA_CAREER_2"), () => (typeof openSpecialCareers === "function" ? openSpecialCareers() : screen.classList.remove("open")))) return;
     let h = `<div class="sec">NBA</div>`;
-    if (n.retired && n.legacy) h += row("legacy", n.legacy.hof ? "bball/hof.png" : ICON, "Your last career", n.legacy.hof ? `Hall of Famer · ${n.legacy.champs} titles` : `Legacy score ${n.legacy.score}${n.legacy.how && n.legacy.how !== "retired" ? " · " + n.legacy.how : ""}`);
-    if (n.retired && n.seasons && n.seasons.length) h += row("hist", ICON, "Career history", `${n.seasons.length} season${n.seasons.length === 1 ? "" : "s"} on record`);
-    h += row("start", ICON, "Start an NBA career", "High school, college, the draft and the league (age 14-28)");
+    if (n.retired && n.legacy) h += row("legacy", n.legacy.hof ? "bball/hof.png" : ICON, L("NBA_YOUR_LAST_CAREER"), n.legacy.hof ? L("NBA_HALL_OF_FAMER_TITLES", { CHAMPS: n.legacy.champs }) : L("NBA_LEGACY_SCORE_2", { SCORE: n.legacy.score, VALUE: n.legacy.how && n.legacy.how !== "retired" ? " · " + n.legacy.how : "" }));
+    if (n.retired && n.seasons && n.seasons.length) h += row("hist", ICON, L("NBA_CAREER_HISTORY"), L("NBA_SEASON_ON_RECORD", { LENGTH: n.seasons.length, VALUE: n.seasons.length === 1 ? "" : "s" }));
+    h += row("start", ICON, L("NBA_START_AN_NBA_CAREER"), L("NBA_HIGH_SCHOOL_COLLEGE_THE_DRAFT"));
     sList.innerHTML = h;
-    wire({ start: () => startCareer(), hist: () => openStats(), legacy: () => note("NBA", n.legacy.hof ? "You are in the Hall of Fame." : "A career worth remembering.") });
+    wire({ start: () => startCareer(), hist: () => openStats(), legacy: () => note("NBA", n.legacy.hof ? L("NBA_YOU_ARE_IN_THE_HALL") : L("NBA_A_CAREER_WORTH_REMEMBERING")) });
   }
   function openTrain() {
     const n = N();
-    if (!openScreen("TRAINING", () => openNba())) return;
-    let h = `<div class="sec">${n.trainLeft} sessions left</div>`;
-    if (n.inj && n.inj.sev > 0) h += `<div class="mm-foot" style="padding:8px 14px">You are injured, so training is lighter.</div>`;
-    h += FOCUS.map(([k, nm]) => row(k, "bball/ball.png", `Train ${nm.toLowerCase()}`, `${n.sk[k]}%`)).join("");
-    h += row("rest", "emoji/1f4a4.png", "Rest and recovery", `Fitness ${Math.round(n.fit)}%`);
+    if (!openScreen(FL_I18N.L("NBA_TRAINING"), () => openNba())) return;
+    let h = `<div class="sec">${FL_I18N.L("NBA_SESSIONS_LEFT", { TRAIN_LEFT: n.trainLeft })}</div>`;
+    if (n.inj && n.inj.sev > 0) h += `<div class="mm-foot" style="padding:8px 14px">${FL_I18N.L("NBA_YOU_ARE_INJURED_SO_TRAINING")}</div>`;
+    h += FOCUS.map(([k, nm]) => row(k, "bball/ball.png", FL_I18N.L("NBA_TRAIN", { TO_LOWER_CASE: nm.toLowerCase() }), `${n.sk[k]}%`)).join("");
+    h += row("rest", "emoji/1f4a4.png", L("NBA_REST_AND_RECOVERY"), FL_I18N.L("NBA_FITNESS", { ROUND: Math.round(n.fit) }));
     sList.innerHTML = h;
     const map = {};
     FOCUS.forEach(([k, nm]) => (map[k] = () => {
-      if (n.trainLeft <= 0) return note("No sessions left", "You are done for this year. Age up for more.");
+      if (n.trainLeft <= 0) return note(L("NBA_NO_SESSIONS_LEFT"), L("NBA_YOU_ARE_DONE_FOR_THIS"));
       n.trainLeft--;
       n.sk[k] = cl(n.sk[k] + (ch(0.75) ? ri(1, 2) : 0), 15, 99);
       n.fit = cl(n.fit - (n.inj ? 1 : 3));
-      stat("Health", 0);
-      note("Training", `You put in the work on your ${nm.toLowerCase()}.`, () => openTrain());
+      stat(FL_I18N.L("KID_EVENTS_HEALTH"), 0);
+      note(FL_I18N.L("FIGHTER_TRAINING"), L("NBA_YOU_PUT_IN_THE_WORK", { TO_LOWER_CASE: nm.toLowerCase() }), () => openTrain());
     }));
     map.rest = () => {
-      if (n.trainLeft <= 0) return note("No sessions left", "You are done for this year.");
+      if (n.trainLeft <= 0) return note(L("NBA_NO_SESSIONS_LEFT"), L("NBA_YOU_ARE_DONE_FOR_THIS_2"));
       n.trainLeft--;
       n.fit = cl(n.fit + 14);
-      note("Rest", "A full week of recovery.", () => openTrain());
+      note(FL_I18N.L("FAMILY_TREE_REST"), L("NBA_A_FULL_WEEK_OF_RECOVERY"), () => openTrain());
     };
     wire(map);
   }
   function openSkills() {
     const n = N();
-    if (!openScreen("SKILLS", () => openNba())) return;
-    sList.innerHTML = `<div class="sec">${esc(POS[n.pos].n)} · overall ${ovr(n)}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px">${SK.map(([k, nm]) => bar(nm, n.sk[k], col(n.sk[k]))).join("")}</div>`;
+    if (!openScreen(FL_I18N.L("NBA_SKILLS_2"), () => openNba())) return;
+    sList.innerHTML = `<div class="sec">${FL_I18N.L("NBA_OVERALL", { ESC: esc(POS[n.pos].n), OVR: ovr(n) })}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px">${SK.map(([k, nm]) => bar(nm, n.sk[k], col(n.sk[k]))).join("")}</div>`;
   }
   function openStats() {
     const n = N();
-    if (!openScreen("STATS", () => openNba())) return;
-    const rows = n.seasons.slice().reverse().map((s) => `<div class="row"><div class="t"><b>${s.yr} · ${esc(s.w != null && TEAM(s.team) ? TEAM(s.team).name : s.team)}</b><span>${s.ppg} pts · ${s.rpg} reb · ${s.apg} ast · ${s.g} g${s.w != null ? ` · ${s.w}-${82 - s.w}` : ""}${s.champ ? " · Champions" : ""}</span></div></div>`).join("");
-    sList.innerHTML = `<div class="sec">Seasons</div>` + (rows || `<div class="mm-foot" style="padding:12px 14px">No seasons yet.</div>`);
+    if (!openScreen(FL_I18N.L("BASKETBALL_STATS"), () => openNba())) return;
+    const rows = n.seasons.slice().reverse().map((s) => `<div class="row"><div class="t"><b>${s.yr} · ${esc(s.w != null && TEAM(s.team) ? TEAM(s.team).name : s.team)}</b><span>${FL_I18N.L("NBA_PTS_REB_AST_G", { PPG: s.ppg, RPG: s.rpg, APG: s.apg, G: s.g, VALUE: s.w != null ? ` · ${s.w}-${82 - s.w}` : "", VALUE_2: s.champ ? " · Champions" : "" })}</span></div></div>`).join("");
+    sList.innerHTML = `<div class="sec">${FL_I18N.L("BASKETBALL_SEASONS")}</div>` + (rows || `<div class="mm-foot" style="padding:12px 14px">${FL_I18N.L("NBA_NO_SEASONS_YET")}</div>`);
   }
   function openRoster() {
     const n = N();
     const t = tm(n);
-    if (!t || !openScreen("ROSTER", () => openNba())) return;
+    if (!t || !openScreen(FL_I18N.L("NBA_ROSTER"), () => openNba())) return;
     const list = t.players.slice().sort((a, b) => b.yrs - a.yrs);
-    sList.innerHTML = `<div class="sec">${esc(t.name)} · coach ${esc(t.coach)}</div><div class="row"><img src="${n.contract ? t.logo : ICON}" alt="" style="object-fit:contain"><div class="t"><b>You · ${esc(POS[n.pos].n)}</b><span>${role(n)} · overall ${ovr(n)}</span></div></div>` + list.map((p) => `<div class="row"><div class="t"><b>${esc(p.n)}</b><span>${p.pos} · ${p.age} · ${esc(p.ht)}${p.col ? " · " + esc(p.col) : ""}</span></div></div>`).join("");
+    sList.innerHTML = `<div class="sec">${FL_I18N.L("NBA_COACH_2", { ESC: esc(t.name), ESC_2: esc(t.coach) })}</div><div class="row"><img src="${n.contract ? t.logo : ICON}" alt="" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("NBA_YOU", { ESC: esc(POS[n.pos].n) })}</b><span>${FL_I18N.L("NBA_OVERALL_2", { ROLE: role(n), OVR: ovr(n) })}</span></div></div>` + list.map((p) => `<div class="row"><div class="t"><b>${esc(p.n)}</b><span>${p.pos} · ${p.age} · ${esc(p.ht)}${p.col ? " · " + esc(p.col) : ""}</span></div></div>`).join("");
   }
   function openTable() {
     const n = N();
-    if (!openScreen("STANDINGS", () => openNba())) return;
+    if (!openScreen(FL_I18N.L("NBA_STANDINGS"), () => openNba())) return;
     const lg = league();
     const mk = (conf) => D().filter((t) => t.conf === conf).sort((a, b) => lg[b.abbr].w - lg[a.abbr].w).map((t, i) => `<div class="row"${t.abbr === n.team ? ' style="background:#2d7dd222"' : ""}><img src="${t.logo}" alt="" style="object-fit:contain"><div class="t"><b>${i + 1}. ${esc(t.name)}</b><span>${lg[t.abbr].w}-${82 - lg[t.abbr].w}</span></div></div>`).join("");
-    sList.innerHTML = `<div class="sec">Eastern Conference</div>${mk("E")}<div class="sec">Western Conference</div>${mk("W")}`;
+    sList.innerHTML = `<div class="sec">${FL_I18N.L("NBA_EASTERN_CONFERENCE")}</div>${mk("E")}<div class="sec">${FL_I18N.L("NBA_WESTERN_CONFERENCE")}</div>${mk("W")}`;
   }
   function openDeal() {
     const n = N();
-    if (!openScreen("CONTRACT", () => openNba())) return;
+    if (!openScreen(FL_I18N.L("NBA_CONTRACT"), () => openNba())) return;
     const c = n.contract;
-    sList.innerHTML = `<div class="sec">Contract</div>` + (c ? `<div class="row"><div class="t"><b>${esc(c.kind || "Contract")}</b><span>${money(c.sal)} a year · ${c.yrs} year${c.yrs === 1 ? "" : "s"} left${n.pickNo ? ` · pick #${n.pickNo}` : ""}</span></div></div>` : "") + `<div class="sec">Endorsements</div><div class="row"><div class="t"><b>${n.endorse ? esc(n.endorse.brand) : "None"}</b><span>${n.endorse ? money(n.endorse.pay) + " a year" : "Win games and gain fame to get offers"}</span></div></div>`;
+    sList.innerHTML = `<div class="sec">${FL_I18N.L("MAFIA_CONTRACT")}</div>` + (c ? `<div class="row"><div class="t"><b>${esc(c.kind || FL_I18N.L("MAFIA_CONTRACT"))}</b><span>${FL_I18N.L("NBA_A_YEAR_YEAR_LEFT", { MONEY: money(c.sal), YRS: c.yrs, VALUE: c.yrs === 1 ? "" : "s", VALUE_2: n.pickNo ? ` · pick #${n.pickNo}` : "" })}</span></div></div>` : "") + `<div class="sec">${FL_I18N.L("NBA_ENDORSEMENTS")}</div><div class="row"><div class="t"><b>${n.endorse ? esc(n.endorse.brand) : FL_I18N.L("JOBS_NONE")}</b><span>${n.endorse ? money(n.endorse.pay) + " a year" : L("NBA_WIN_GAMES_AND_GAIN_FAME")}</span></div></div>`;
   }
   function openAwards() {
     const n = N();
-    if (!openScreen("TROPHY CASE", () => openNba())) return;
+    if (!openScreen(L("BASKETBALL_TROPHY_CASE_2"), () => openNba())) return;
     const img = (k) => TROPHY[k] || TROPHY.champ;
     const rows = n.awards.slice().reverse().map((a) => `<div class="row"><img src="${img(a.k)}" alt="" style="object-fit:contain"><div class="t"><b>${esc(a.a)}</b><span>${a.y}</span></div></div>`).join("");
-    sList.innerHTML = `<div class="sec">${n.champs} championship${n.champs === 1 ? "" : "s"} · ${n.allstar} All-Star</div>` + (rows || `<div class="mm-foot" style="padding:12px 14px">Nothing yet.</div>`);
+    sList.innerHTML = `<div class="sec">${FL_I18N.L("NBA_CHAMPIONSHIP_ALL_STAR", { CHAMPS: n.champs, VALUE: n.champs === 1 ? "" : "s", ALLSTAR: n.allstar })}</div>` + (rows || `<div class="mm-foot" style="padding:12px 14px">${FL_I18N.L("NBA_NOTHING_YET")}</div>`);
   }
 
   // ------------------------------------------------------------------ hooks
@@ -971,7 +971,7 @@
             prev.apply(this, arguments);
             if (sList.querySelector('[data-n="nba"]')) return;
             const n = N();
-            sList.insertAdjacentHTML("beforeend", row("nba", ICON, "NBA Career", on() ? `${stageName(n)} · ${POS[n.pos].n}` : "High school to the league, the draft and the Hall of Fame"));
+            sList.insertAdjacentHTML("beforeend", row("nba", ICON, L("NBA_NBA_CAREER"), on() ? `${stageName(n)} · ${POS[n.pos].n}` : L("NBA_HIGH_SCHOOL_TO_THE_LEAGUE")));
             const el = sList.querySelector('[data-n="nba"]');
             el.onclick = () => (snd("choice"), openNba());
           };

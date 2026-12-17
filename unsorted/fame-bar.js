@@ -30,7 +30,7 @@
       const el = document.getElementById("stats");
       el.insertAdjacentHTML(
         "beforeend",
-        `<div class="stat-l" id="flFameL">Fame<span class="e"><img src="stat-emoji/star.png" alt="" style="width:24px;height:24px;vertical-align:middle"></span></div>${statBar(v, "fame")}`,
+        `<div class="stat-l" id="flFameL">${L("SETUP_AND_FAME")}<span class="e"><img src="stat-emoji/star.png" alt="" style="width:24px;height:24px;vertical-align:middle"></span></div>${statBar(v, "fame")}`,
       );
     } catch (e) {
       console.warn("[fame-bar]", e);

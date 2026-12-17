@@ -1,18 +1,18 @@
 /*! Copyright (c) 2026 Free Life. All rights reserved. Unauthorized copying, re-hosting or redistribution of this code is prohibited. */
 (() => {
   const e = {
-      none: "None",
-      hs: "High School",
-      cc: "Community College",
-      uni: "University",
-      grad: "Graduate School",
-      business: "Business School",
-      law: "Law School",
-      medical: "Medical School",
-      dental: "Dental School",
-      pharmacy: "Pharmacy School",
-      vet: "Veterinary School",
-      nursing: "Nursing School",
+      none: FL_I18N.L("JOBS_NONE"),
+      hs: L("JOBS_HIGH_SCHOOL"),
+      cc: L("SCHOOL_AND_COMMUNITY_COLLEGE"),
+      uni: FL_I18N.L("JOBS_UNIVERSITY"),
+      grad: L("JOBS_GRADUATE_SCHOOL"),
+      business: L("SCHOOL_AND_BUSINESS_SCHOOL"),
+      law: L("JOBS_LAW_SCHOOL"),
+      medical: L("JOBS_MEDICAL_SCHOOL"),
+      dental: L("JOBS_DENTAL_SCHOOL"),
+      pharmacy: L("JOBS_PHARMACY_SCHOOL"),
+      vet: L("JOBS_VETERINARY_SCHOOL"),
+      nursing: L("JOBS_NURSING_SCHOOL"),
     },
     i = {
       None: "none",
@@ -41,31 +41,31 @@
             ? hasUni()
             : n(e)),
     t = (e, i = [], n = {}) => ({ edu: "uni", majors: e, alt: i, ...n }),
-    s = ["Biology", "Chemistry", "Physics"],
+    s = [FL_I18N.L("SCHOOL_AND_BIOLOGY"), FL_I18N.L("AVATAR_AND_CHEMISTRY"), FL_I18N.L("SCHOOL_AND_PHYSICS")],
     r = {
-      Accountant: t(["Accounting"], ["Finance", "Economics", "Business"]),
-      "Jr. Banker": t(["Accounting", "Finance"], ["Economics", "Business"]),
-      Banker: t(["Accounting", "Finance"], ["Economics", "Business"]),
-      "Sr. Banker": t(["Accounting", "Finance"], ["Economics", "Business"]),
-      "Jr. Financial Advisor": t(["Finance"], ["Economics", "Accounting", "Business"]),
-      "Financial Advisor": t(["Finance"], ["Economics", "Accounting", "Business"]),
-      "Sr. Financial Advisor": t(["Finance"], ["Economics", "Accounting", "Business"]),
-      "Financial Analyst": t(["Finance"], ["Economics", "Mathematics", "Accounting", "Business"]),
-      "Jr. Internal Auditor": t(["Accounting"], ["Finance", "Business", "Economics"]),
-      "Internal Auditor": t(["Accounting"], ["Finance", "Business", "Economics"]),
-      "Sr. Internal Auditor": t(["Accounting"], ["Finance", "Business", "Economics"]),
-      "Jr. Business Analyst": t(["Finance"], ["Business", "Economics", "Information Systems"]),
-      "Business Analyst": t(["Finance"], ["Business", "Economics", "Information Systems"]),
-      "Sr. Business Analyst": t(["Finance"], ["Business", "Economics", "Information Systems"]),
-      "Operations Analyst": t(["Information Systems", "Finance"], ["Business", "Economics"]),
-      Stockbroker: t(["Finance"], ["Economics", "Business"]),
-      "Policy Analyst": t(["Political Science"], ["Economics", "Sociology"]),
-      Lobbyist: t(["Political Science"], ["Criminal Justice", "Economics"]),
-      "Communications Director": t(["Communications"], ["Journalism", "English", "Marketing", "Business"], {
+      Accountant: t([FL_I18N.L("HOUSING_CARS_ACCOUNTING")], [FL_I18N.L("RELATIONSHIPS_AND_FINANCE"), FL_I18N.L("SCHOOL_AND_ECONOMICS"), FL_I18N.L("KID_EVENTS_BUSINESS")]),
+      "Jr. Banker": t([FL_I18N.L("HOUSING_CARS_ACCOUNTING"), FL_I18N.L("RELATIONSHIPS_AND_FINANCE")], [FL_I18N.L("SCHOOL_AND_ECONOMICS"), FL_I18N.L("KID_EVENTS_BUSINESS")]),
+      Banker: t([FL_I18N.L("HOUSING_CARS_ACCOUNTING"), FL_I18N.L("RELATIONSHIPS_AND_FINANCE")], [FL_I18N.L("SCHOOL_AND_ECONOMICS"), FL_I18N.L("KID_EVENTS_BUSINESS")]),
+      "Sr. Banker": t([FL_I18N.L("HOUSING_CARS_ACCOUNTING"), FL_I18N.L("RELATIONSHIPS_AND_FINANCE")], [FL_I18N.L("SCHOOL_AND_ECONOMICS"), FL_I18N.L("KID_EVENTS_BUSINESS")]),
+      "Jr. Financial Advisor": t([FL_I18N.L("RELATIONSHIPS_AND_FINANCE")], [FL_I18N.L("SCHOOL_AND_ECONOMICS"), FL_I18N.L("HOUSING_CARS_ACCOUNTING"), FL_I18N.L("KID_EVENTS_BUSINESS")]),
+      "Financial Advisor": t([FL_I18N.L("RELATIONSHIPS_AND_FINANCE")], [FL_I18N.L("SCHOOL_AND_ECONOMICS"), FL_I18N.L("HOUSING_CARS_ACCOUNTING"), FL_I18N.L("KID_EVENTS_BUSINESS")]),
+      "Sr. Financial Advisor": t([FL_I18N.L("RELATIONSHIPS_AND_FINANCE")], [FL_I18N.L("SCHOOL_AND_ECONOMICS"), FL_I18N.L("HOUSING_CARS_ACCOUNTING"), FL_I18N.L("KID_EVENTS_BUSINESS")]),
+      "Financial Analyst": t([FL_I18N.L("RELATIONSHIPS_AND_FINANCE")], [FL_I18N.L("SCHOOL_AND_ECONOMICS"), FL_I18N.L("AVATAR_AND_MATHEMATICS"), FL_I18N.L("HOUSING_CARS_ACCOUNTING"), FL_I18N.L("KID_EVENTS_BUSINESS")]),
+      "Jr. Internal Auditor": t([FL_I18N.L("HOUSING_CARS_ACCOUNTING")], [FL_I18N.L("RELATIONSHIPS_AND_FINANCE"), FL_I18N.L("KID_EVENTS_BUSINESS"), FL_I18N.L("SCHOOL_AND_ECONOMICS")]),
+      "Internal Auditor": t([FL_I18N.L("HOUSING_CARS_ACCOUNTING")], [FL_I18N.L("RELATIONSHIPS_AND_FINANCE"), FL_I18N.L("KID_EVENTS_BUSINESS"), FL_I18N.L("SCHOOL_AND_ECONOMICS")]),
+      "Sr. Internal Auditor": t([FL_I18N.L("HOUSING_CARS_ACCOUNTING")], [FL_I18N.L("RELATIONSHIPS_AND_FINANCE"), FL_I18N.L("KID_EVENTS_BUSINESS"), FL_I18N.L("SCHOOL_AND_ECONOMICS")]),
+      "Jr. Business Analyst": t([FL_I18N.L("RELATIONSHIPS_AND_FINANCE")], [FL_I18N.L("KID_EVENTS_BUSINESS"), FL_I18N.L("SCHOOL_AND_ECONOMICS"), L("SCHOOL_AND_INFORMATION_SYSTEMS")]),
+      "Business Analyst": t([FL_I18N.L("RELATIONSHIPS_AND_FINANCE")], [FL_I18N.L("KID_EVENTS_BUSINESS"), FL_I18N.L("SCHOOL_AND_ECONOMICS"), L("SCHOOL_AND_INFORMATION_SYSTEMS")]),
+      "Sr. Business Analyst": t([FL_I18N.L("RELATIONSHIPS_AND_FINANCE")], [FL_I18N.L("KID_EVENTS_BUSINESS"), FL_I18N.L("SCHOOL_AND_ECONOMICS"), L("SCHOOL_AND_INFORMATION_SYSTEMS")]),
+      "Operations Analyst": t([L("SCHOOL_AND_INFORMATION_SYSTEMS"), FL_I18N.L("RELATIONSHIPS_AND_FINANCE")], [FL_I18N.L("KID_EVENTS_BUSINESS"), FL_I18N.L("SCHOOL_AND_ECONOMICS")]),
+      Stockbroker: t([FL_I18N.L("RELATIONSHIPS_AND_FINANCE")], [FL_I18N.L("SCHOOL_AND_ECONOMICS"), FL_I18N.L("KID_EVENTS_BUSINESS")]),
+      "Policy Analyst": t([L("SCHOOL_AND_POLITICAL_SCIENCE")], [FL_I18N.L("SCHOOL_AND_ECONOMICS"), FL_I18N.L("SCHOOL_AND_SOCIOLOGY")]),
+      Lobbyist: t([L("SCHOOL_AND_POLITICAL_SCIENCE")], [L("SCHOOL_AND_CRIMINAL_JUSTICE"), FL_I18N.L("SCHOOL_AND_ECONOMICS")]),
+      "Communications Director": t([FL_I18N.L("SCHOOL_AND_COMMUNICATIONS")], [FL_I18N.L("SCHOOL_AND_JOURNALISM"), FL_I18N.L("WEB_AND_ENGLISH"), FL_I18N.L("SCHOOL_AND_MARKETING"), FL_I18N.L("KID_EVENTS_BUSINESS")], {
         exp: 5,
       }),
-      "PR Assistant": t(["Communications", "English", "Journalism"], ["Marketing", "Business"]),
-      "Public Relations Manager": t(["Communications", "English", "Journalism"], ["Marketing", "Business"]),
+      "PR Assistant": t([FL_I18N.L("SCHOOL_AND_COMMUNICATIONS"), FL_I18N.L("WEB_AND_ENGLISH"), FL_I18N.L("SCHOOL_AND_JOURNALISM")], [FL_I18N.L("SCHOOL_AND_MARKETING"), FL_I18N.L("KID_EVENTS_BUSINESS")]),
+      "Public Relations Manager": t([FL_I18N.L("SCHOOL_AND_COMMUNICATIONS"), FL_I18N.L("WEB_AND_ENGLISH"), FL_I18N.L("SCHOOL_AND_JOURNALISM")], [FL_I18N.L("SCHOOL_AND_MARKETING"), FL_I18N.L("KID_EVENTS_BUSINESS")]),
       "Assistant Vice President": { edu: "business", exp: 15, entry: !0 },
       "Vice President": { edu: "business", promo: "business" },
       "First Vice President": { edu: "business", promo: "business" },
@@ -74,81 +74,81 @@
       "Managing Director": { edu: "business", promo: "business" },
       President: { edu: "business", promo: "business" },
       "Chief Executive Officer (CEO)": { edu: "business", promo: "business" },
-      "Computer Programmer": t(["Computer Science"], ["Information Systems", "Mathematics", "Engineering"]),
-      "Database Administrator": t(["Computer Science"], ["Information Systems"]),
-      "Technical Support Specialist": t(["Computer Science"], ["Information Systems"]),
-      "IT Support": t(["Computer Science"], ["Information Systems"]),
-      "Mobile App Developer": t(["Computer Science"], ["Information Systems"]),
-      "Jr. Animator": t(["Computer Science"], ["Art", "Graphic Design", "Film"]),
-      Animator: t(["Computer Science"], ["Art", "Graphic Design", "Film"]),
-      "Sr. Animator": t(["Computer Science"], ["Art", "Graphic Design", "Film"]),
-      "Jr. Architect": t(["Architecture"], ["Engineering"]),
-      Architect: t(["Architecture"], ["Engineering"]),
-      "Chemical Engineer": t(["Engineering"], ["Chemistry"]),
-      "Mechanical Engineer": t(["Engineering"], ["Physics"]),
-      "Engineer I": t(["Engineering"], ["Physics", "Mathematics", "Computer Science"]),
-      "Jr. Microbiologist": t(["Biology"], ["Chemistry"]),
-      Microbiologist: t(["Biology"], ["Chemistry"]),
-      "Jr. Biotechnologist": t(["Biology"], ["Chemistry"]),
-      Biotechnologist: t(["Biology"], ["Chemistry"]),
-      "Sr. Biotechnologist": t(["Biology"], ["Chemistry"]),
-      "Environmental Scientist": t(["Physics"], ["Biology", "Chemistry"]),
-      "Forensic Scientist": t(["Criminal Justice", "Chemistry"], ["Biology"]),
-      "Crime Scene Technician": t(["Criminal Justice"], ["Chemistry", "Biology"]),
-      "Marine Biologist": { edu: "grad", majors: ["Biology"], alt: ["Mathematics"] },
-      "Jr. Archaeologist": { edu: "grad", majors: ["History"], alt: ["Art", "Sociology"] },
-      Archaeologist: { edu: "grad", majors: ["History"], alt: ["Art", "Sociology"] },
-      "Sr. Archaeologist": { edu: "grad", majors: ["History"], alt: ["Art", "Sociology"] },
-      Mortician: t(["Chemistry"], ["Biology"]),
-      "History Teacher": t(["History"]),
-      "Jr. Private Investigator": t(["Criminal Justice"], ["Psychology", "Sociology"]),
-      "Private Investigator": t(["Criminal Justice"], ["Psychology", "Sociology"]),
-      "Jr. Detective": t(["Criminal Justice"], ["Psychology", "Sociology", "Political Science"], {
+      "Computer Programmer": t([L("SCHOOL_AND_COMPUTER_SCIENCE")], [L("SCHOOL_AND_INFORMATION_SYSTEMS"), FL_I18N.L("AVATAR_AND_MATHEMATICS"), FL_I18N.L("AVATAR_AND_ENGINEERING")]),
+      "Database Administrator": t([L("SCHOOL_AND_COMPUTER_SCIENCE")], [L("SCHOOL_AND_INFORMATION_SYSTEMS")]),
+      "Technical Support Specialist": t([L("SCHOOL_AND_COMPUTER_SCIENCE")], [L("SCHOOL_AND_INFORMATION_SYSTEMS")]),
+      "IT Support": t([L("SCHOOL_AND_COMPUTER_SCIENCE")], [L("SCHOOL_AND_INFORMATION_SYSTEMS")]),
+      "Mobile App Developer": t([L("SCHOOL_AND_COMPUTER_SCIENCE")], [L("SCHOOL_AND_INFORMATION_SYSTEMS")]),
+      "Jr. Animator": t([L("SCHOOL_AND_COMPUTER_SCIENCE")], [FL_I18N.L("KID_EVENTS_ART"), L("SCHOOL_AND_GRAPHIC_DESIGN"), FL_I18N.L("SCHOOL_AND_FILM")]),
+      Animator: t([L("SCHOOL_AND_COMPUTER_SCIENCE")], [FL_I18N.L("KID_EVENTS_ART"), L("SCHOOL_AND_GRAPHIC_DESIGN"), FL_I18N.L("SCHOOL_AND_FILM")]),
+      "Sr. Animator": t([L("SCHOOL_AND_COMPUTER_SCIENCE")], [FL_I18N.L("KID_EVENTS_ART"), L("SCHOOL_AND_GRAPHIC_DESIGN"), FL_I18N.L("SCHOOL_AND_FILM")]),
+      "Jr. Architect": t([FL_I18N.L("AVATAR_AND_ARCHITECTURE")], [FL_I18N.L("AVATAR_AND_ENGINEERING")]),
+      Architect: t([FL_I18N.L("AVATAR_AND_ARCHITECTURE")], [FL_I18N.L("AVATAR_AND_ENGINEERING")]),
+      "Chemical Engineer": t([FL_I18N.L("AVATAR_AND_ENGINEERING")], [FL_I18N.L("AVATAR_AND_CHEMISTRY")]),
+      "Mechanical Engineer": t([FL_I18N.L("AVATAR_AND_ENGINEERING")], [FL_I18N.L("SCHOOL_AND_PHYSICS")]),
+      "Engineer I": t([FL_I18N.L("AVATAR_AND_ENGINEERING")], [FL_I18N.L("SCHOOL_AND_PHYSICS"), FL_I18N.L("AVATAR_AND_MATHEMATICS"), L("SCHOOL_AND_COMPUTER_SCIENCE")]),
+      "Jr. Microbiologist": t([FL_I18N.L("SCHOOL_AND_BIOLOGY")], [FL_I18N.L("AVATAR_AND_CHEMISTRY")]),
+      Microbiologist: t([FL_I18N.L("SCHOOL_AND_BIOLOGY")], [FL_I18N.L("AVATAR_AND_CHEMISTRY")]),
+      "Jr. Biotechnologist": t([FL_I18N.L("SCHOOL_AND_BIOLOGY")], [FL_I18N.L("AVATAR_AND_CHEMISTRY")]),
+      Biotechnologist: t([FL_I18N.L("SCHOOL_AND_BIOLOGY")], [FL_I18N.L("AVATAR_AND_CHEMISTRY")]),
+      "Sr. Biotechnologist": t([FL_I18N.L("SCHOOL_AND_BIOLOGY")], [FL_I18N.L("AVATAR_AND_CHEMISTRY")]),
+      "Environmental Scientist": t([FL_I18N.L("SCHOOL_AND_PHYSICS")], [FL_I18N.L("SCHOOL_AND_BIOLOGY"), FL_I18N.L("AVATAR_AND_CHEMISTRY")]),
+      "Forensic Scientist": t([L("SCHOOL_AND_CRIMINAL_JUSTICE"), FL_I18N.L("AVATAR_AND_CHEMISTRY")], [FL_I18N.L("SCHOOL_AND_BIOLOGY")]),
+      "Crime Scene Technician": t([L("SCHOOL_AND_CRIMINAL_JUSTICE")], [FL_I18N.L("AVATAR_AND_CHEMISTRY"), FL_I18N.L("SCHOOL_AND_BIOLOGY")]),
+      "Marine Biologist": { edu: "grad", majors: [FL_I18N.L("SCHOOL_AND_BIOLOGY")], alt: [FL_I18N.L("AVATAR_AND_MATHEMATICS")] },
+      "Jr. Archaeologist": { edu: "grad", majors: [FL_I18N.L("AVATAR_AND_HISTORY")], alt: [FL_I18N.L("KID_EVENTS_ART"), FL_I18N.L("SCHOOL_AND_SOCIOLOGY")] },
+      Archaeologist: { edu: "grad", majors: [FL_I18N.L("AVATAR_AND_HISTORY")], alt: [FL_I18N.L("KID_EVENTS_ART"), FL_I18N.L("SCHOOL_AND_SOCIOLOGY")] },
+      "Sr. Archaeologist": { edu: "grad", majors: [FL_I18N.L("AVATAR_AND_HISTORY")], alt: [FL_I18N.L("KID_EVENTS_ART"), FL_I18N.L("SCHOOL_AND_SOCIOLOGY")] },
+      Mortician: t([FL_I18N.L("AVATAR_AND_CHEMISTRY")], [FL_I18N.L("SCHOOL_AND_BIOLOGY")]),
+      "History Teacher": t([FL_I18N.L("AVATAR_AND_HISTORY")]),
+      "Jr. Private Investigator": t([L("SCHOOL_AND_CRIMINAL_JUSTICE")], [FL_I18N.L("SCHOOL_AND_PSYCHOLOGY"), FL_I18N.L("SCHOOL_AND_SOCIOLOGY")]),
+      "Private Investigator": t([L("SCHOOL_AND_CRIMINAL_JUSTICE")], [FL_I18N.L("SCHOOL_AND_PSYCHOLOGY"), FL_I18N.L("SCHOOL_AND_SOCIOLOGY")]),
+      "Jr. Detective": t([L("SCHOOL_AND_CRIMINAL_JUSTICE")], [FL_I18N.L("SCHOOL_AND_PSYCHOLOGY"), FL_I18N.L("SCHOOL_AND_SOCIOLOGY"), L("SCHOOL_AND_POLITICAL_SCIENCE")], {
         exp: 10,
         entry: !0,
       }),
-      Detective: t(["Criminal Justice"], ["Psychology", "Sociology", "Political Science"]),
-      Teacher: t(["Education"], ["English", "History", "Mathematics", ...s, "Music", "Art"]),
-      "School Teacher": t(["Education"], ["English", "History", "Mathematics", ...s, "Music", "Art"]),
+      Detective: t([L("SCHOOL_AND_CRIMINAL_JUSTICE")], [FL_I18N.L("SCHOOL_AND_PSYCHOLOGY"), FL_I18N.L("SCHOOL_AND_SOCIOLOGY"), L("SCHOOL_AND_POLITICAL_SCIENCE")]),
+      Teacher: t([FL_I18N.L("SPEND_EVENTS_EDUCATION")], [FL_I18N.L("WEB_AND_ENGLISH"), FL_I18N.L("AVATAR_AND_HISTORY"), FL_I18N.L("AVATAR_AND_MATHEMATICS"), ...s, FL_I18N.L("KID_EVENTS_MUSIC"), FL_I18N.L("KID_EVENTS_ART")]),
+      "School Teacher": t([FL_I18N.L("SPEND_EVENTS_EDUCATION")], [FL_I18N.L("WEB_AND_ENGLISH"), FL_I18N.L("AVATAR_AND_HISTORY"), FL_I18N.L("AVATAR_AND_MATHEMATICS"), ...s, FL_I18N.L("KID_EVENTS_MUSIC"), FL_I18N.L("KID_EVENTS_ART")]),
       "Assistant Principal": { edu: "uni", promo: "grad" },
       Principal: { edu: "grad", promo: "grad" },
       "Assistant Superintendent": { edu: "grad", promo: "grad" },
       Superintendent: { edu: "grad", promo: "grad" },
       "School President": { edu: "grad", promo: "grad" },
-      "School Psychologist": t(["Psychology"]),
-      "Marriage Counselor": t(["Psychology"], ["Sociology"]),
+      "School Psychologist": t([FL_I18N.L("SCHOOL_AND_PSYCHOLOGY")]),
+      "Marriage Counselor": t([FL_I18N.L("SCHOOL_AND_PSYCHOLOGY")], [FL_I18N.L("SCHOOL_AND_SOCIOLOGY")]),
       Professor: { edu: "grad", exp: 10 },
       "School Administrator": {
         edu: "grad",
-        majors: ["Education"],
-        alt: ["Psychology", "History", "English"],
+        majors: [FL_I18N.L("SPEND_EVENTS_EDUCATION")],
+        alt: [FL_I18N.L("SCHOOL_AND_PSYCHOLOGY"), FL_I18N.L("AVATAR_AND_HISTORY"), FL_I18N.L("WEB_AND_ENGLISH")],
         exp: 5,
       },
       "College Dean": { edu: "uni", exp: 30 },
-      "Jr. Graphic Designer": t(["Graphic Design"], ["Art"]),
-      "Graphic Designer": t(["Graphic Design"], ["Art"]),
-      "Sr. Graphic Designer": t(["Graphic Design"], ["Art"]),
-      "Jr. Fashion Designer": t(["Graphic Design"], ["Art"]),
-      "Fashion Designer": t(["Graphic Design"], ["Art"]),
-      "Interior Designer": t(["Graphic Design", "Art"], ["Architecture"]),
-      "Art Gallery Worker": t(["Art"], ["History"]),
-      "Museum Worker": t(["History"], ["Art"]),
-      "Exhibit Associate": t(["History"], ["Art"]),
-      Reporter: t(["Journalism"], ["English", "Communications"]),
-      "Jr. Editor": t(["English"], ["Journalism", "Communications"], { exp: 7 }),
-      Editor: t(["English"], ["Journalism", "Communications"]),
-      "Sr. Editor": t(["English"], ["Journalism", "Communications"]),
-      "Apprentice Music Composer": t(["Music"]),
-      "Music Composer": t(["Music"]),
-      Choreographer: t(["Dance"], ["Theater"]),
-      "Dance Instructor": t(["Dance"], ["Theater"]),
-      "Jr. Translator": t(["Communications"], ["English", "Journalism"]),
-      Translator: t(["Communications"], ["English", "Journalism"]),
-      "Sr. Translator": t(["Communications"], ["English", "Journalism"]),
-      Writer: t(["English"], ["Journalism", "Communications", "Philosophy"]),
+      "Jr. Graphic Designer": t([L("SCHOOL_AND_GRAPHIC_DESIGN")], [FL_I18N.L("KID_EVENTS_ART")]),
+      "Graphic Designer": t([L("SCHOOL_AND_GRAPHIC_DESIGN")], [FL_I18N.L("KID_EVENTS_ART")]),
+      "Sr. Graphic Designer": t([L("SCHOOL_AND_GRAPHIC_DESIGN")], [FL_I18N.L("KID_EVENTS_ART")]),
+      "Jr. Fashion Designer": t([L("SCHOOL_AND_GRAPHIC_DESIGN")], [FL_I18N.L("KID_EVENTS_ART")]),
+      "Fashion Designer": t([L("SCHOOL_AND_GRAPHIC_DESIGN")], [FL_I18N.L("KID_EVENTS_ART")]),
+      "Interior Designer": t([L("SCHOOL_AND_GRAPHIC_DESIGN"), FL_I18N.L("KID_EVENTS_ART")], [FL_I18N.L("AVATAR_AND_ARCHITECTURE")]),
+      "Art Gallery Worker": t([FL_I18N.L("KID_EVENTS_ART")], [FL_I18N.L("AVATAR_AND_HISTORY")]),
+      "Museum Worker": t([FL_I18N.L("AVATAR_AND_HISTORY")], [FL_I18N.L("KID_EVENTS_ART")]),
+      "Exhibit Associate": t([FL_I18N.L("AVATAR_AND_HISTORY")], [FL_I18N.L("KID_EVENTS_ART")]),
+      Reporter: t([FL_I18N.L("SCHOOL_AND_JOURNALISM")], [FL_I18N.L("WEB_AND_ENGLISH"), FL_I18N.L("SCHOOL_AND_COMMUNICATIONS")]),
+      "Jr. Editor": t([FL_I18N.L("WEB_AND_ENGLISH")], [FL_I18N.L("SCHOOL_AND_JOURNALISM"), FL_I18N.L("SCHOOL_AND_COMMUNICATIONS")], { exp: 7 }),
+      Editor: t([FL_I18N.L("WEB_AND_ENGLISH")], [FL_I18N.L("SCHOOL_AND_JOURNALISM"), FL_I18N.L("SCHOOL_AND_COMMUNICATIONS")]),
+      "Sr. Editor": t([FL_I18N.L("WEB_AND_ENGLISH")], [FL_I18N.L("SCHOOL_AND_JOURNALISM"), FL_I18N.L("SCHOOL_AND_COMMUNICATIONS")]),
+      "Apprentice Music Composer": t([FL_I18N.L("KID_EVENTS_MUSIC")]),
+      "Music Composer": t([FL_I18N.L("KID_EVENTS_MUSIC")]),
+      Choreographer: t([FL_I18N.L("KID_EVENTS_DANCE")], [FL_I18N.L("KID_EVENTS_THEATER")]),
+      "Dance Instructor": t([FL_I18N.L("KID_EVENTS_DANCE")], [FL_I18N.L("KID_EVENTS_THEATER")]),
+      "Jr. Translator": t([FL_I18N.L("SCHOOL_AND_COMMUNICATIONS")], [FL_I18N.L("WEB_AND_ENGLISH"), FL_I18N.L("SCHOOL_AND_JOURNALISM")]),
+      Translator: t([FL_I18N.L("SCHOOL_AND_COMMUNICATIONS")], [FL_I18N.L("WEB_AND_ENGLISH"), FL_I18N.L("SCHOOL_AND_JOURNALISM")]),
+      "Sr. Translator": t([FL_I18N.L("SCHOOL_AND_COMMUNICATIONS")], [FL_I18N.L("WEB_AND_ENGLISH"), FL_I18N.L("SCHOOL_AND_JOURNALISM")]),
+      Writer: t([FL_I18N.L("WEB_AND_ENGLISH")], [FL_I18N.L("SCHOOL_AND_JOURNALISM"), FL_I18N.L("SCHOOL_AND_COMMUNICATIONS"), FL_I18N.L("AVATAR_AND_PHILOSOPHY")]),
       "Set Designer": { edu: "hs" },
       "Assistant Set Designer": { edu: "hs" },
-      "Cat Behavior Consultant": t(["Psychology", "Biology"]),
+      "Cat Behavior Consultant": t([FL_I18N.L("SCHOOL_AND_PSYCHOLOGY"), FL_I18N.L("SCHOOL_AND_BIOLOGY")]),
       "Pilot Trainee": { edu: "uni" },
       "Apprentice Midwife": { edu: "nursing" },
       Midwife: { edu: "nursing" },
@@ -225,20 +225,20 @@
           })();
         e.includes(i) ||
           t.push([
-            "Degree",
+            FL_I18N.L("CAREERS_DEGREE"),
             `${p(n.majors)}${!mods.strictMajors && n.alt.length ? ` (also: ${p(n.alt)})` : ""}`,
           ]);
       }
-    } else t.push(["Education", e[n.edu]]);
+    } else t.push([FL_I18N.L("SPEND_EVENTS_EDUCATION"), e[n.edu]]);
     if (
       (n.exp &&
         (state.workYears || 0) < n.exp &&
-        t.push(["Experience", `${n.exp} years of work (you have ${state.workYears || 0})`]),
+        t.push([FL_I18N.L("INVEST_EXPERIENCE"), L("CAREERS_YEARS_OF_WORK_YOU_HAVE", { EXP: n.exp, WORK_YEARS: state.workYears || 0 })]),
       n.fexp &&
         ((state.fieldYears || {})[n.field] || 0) < n.fexp &&
         t.push([
-          "Experience",
-          `${n.fexp} years of ${u[n.field] || n.field} work (you have ${(state.fieldYears || {})[n.field] || 0})`,
+          FL_I18N.L("INVEST_EXPERIENCE"),
+          L("CAREERS_YEARS_OF_WORK_YOU_HAVE_2", { FEXP: n.fexp, U: u[n.field] || n.field, FIELD_YEARS: (state.fieldYears || {})[n.field] || 0 }),
         ]),
       i.ladder && i.rank > 0 && !n.entry)
     ) {
@@ -247,7 +247,7 @@
         o = i.rank === i.ladder.length - 1 && a.test(i.t);
       n < i.rank - 1 &&
         (o || (state.workYears || 0) < 3 * i.rank) &&
-        t.push(["Rank", `Promotion from ${i.ladder[i.rank - 1].t}`]);
+        t.push([FL_I18N.L("WAR_AND_RANK"), L("CAREERS_PROMOTION_FROM", { T: i.ladder[i.rank - 1].t })]);
     }
     return t.length ? t : null;
   }
@@ -255,16 +255,16 @@
   openJob = function (i, n) {
     if ((S.apply(this, arguments), "freelance" === n || "military" === n || h())) return;
     const o = [...jmTable.querySelectorAll("tr")].find((e) => /Education:/.test(e.textContent));
-    o && (o.innerHTML = `<td><b>Education:</b> ${e[d(i).edu]}</td>`);
+    o && (o.innerHTML = `<td><b>${FL_I18N.L("HOUSING_CARS_EDUCATION")}</b> ${e[d(i).edu]}</td>`);
     const t = jmApply.onclick;
     jmApply.onclick = () => {
       if (!y(i)) return t();
       jmWrap.classList.remove("open");
       const e = i.minAge || ("parttime" === n ? 14 : 18);
-      if (state.age < e) return notice("Too Young", `You must be at least ${e} to apply for this.`, null, !0);
+      if (state.age < e) return notice(L("JOBS_AND_TOO_YOUNG"), L("CAREERS_YOU_MUST_BE_AT_LEAST", { E: e }), null, !0);
       screen.classList.remove("open");
-      const o = jmTable.textContent.match(/Employer:\s*(.+?)Salary/)?.[1]?.trim() || "The employer";
-      notice("Rejected", `${o} decided not to hire you.`, null, !0);
+      const o = jmTable.textContent.match(/Employer:\s*(.+?)Salary/)?.[1]?.trim() || L("CAREERS_THE_EMPLOYER");
+      notice(FL_I18N.L("LIFE_EVENTS_REJECTED"), L("CAREERS_DECIDED_NOT_TO_HIRE_YOU", { O: o }), null, !0);
     };
   };
   const f = hireJob;
@@ -290,9 +290,9 @@
       return void (
         (state.job.toldPromo && state.job.toldPromo === state.age) ||
         ((state.job.toldPromo = state.age),
-        say(`I was passed over for ${e.next.t}: it requires ${e.need}.`),
+        say(L("CAREERS_I_WAS_PASSED_OVER_FOR", { T: e.next.t, NEED: e.need })),
         whenClear(() =>
-          notice("Promotion blocked", `You can't be promoted to ${e.next.t} without ${e.need}.`, null, !0),
+          notice(L("CAREERS_PROMOTION_BLOCKED"), L("CAREERS_YOU_CAN_T_BE_PROMOTED", { T: e.next.t, NEED: e.need }), null, !0),
         ))
       );
     const i = A.apply(this, arguments);
@@ -308,7 +308,7 @@
     const e = C();
     if (!e) return;
     const i = [...ev.querySelectorAll("tr")].find((e) => /Next promotion:/.test(e.textContent));
-    i && i.insertAdjacentHTML("afterend", `<tr><td><b>Needs:</b> ${e.need}</td></tr>`);
+    i && i.insertAdjacentHTML("afterend", `<tr><td><b>${FL_I18N.L("CAREERS_NEEDS")}</b> ${e.need}</td></tr>`);
   }),
     ageBtnEl.addEventListener("click", () => {
       const e = state.job;
@@ -337,10 +337,10 @@
           o = [];
         return (
           "none" !== n.edu && o.push(n.majors.length ? `${e[n.edu]} (${p(n.majors)})` : e[n.edu]),
-          n.exp && o.push(`${n.exp}+ years of work`),
-          n.fexp && o.push(`${n.fexp}+ years of ${u[n.field] || n.field} work`),
-          i.ladder && i.rank > 0 && !n.entry && o.push(`promotion from ${i.ladder[i.rank - 1].t}`),
-          o.join(" · ") || "None"
+          n.exp && o.push(L("CAREERS_YEARS_OF_WORK", { EXP: n.exp })),
+          n.fexp && o.push(L("CAREERS_YEARS_OF_WORK_2", { FEXP: n.fexp, U: u[n.field] || n.field })),
+          i.ladder && i.rank > 0 && !n.entry && o.push(L("CAREERS_PROMOTION_FROM_2", { T: i.ladder[i.rank - 1].t })),
+          o.join(" · ") || FL_I18N.L("JOBS_NONE")
         );
       },
       fieldOf: l,

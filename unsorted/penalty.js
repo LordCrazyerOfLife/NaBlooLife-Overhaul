@@ -119,7 +119,7 @@
     ensureDom();
     S = state;
     ov.style.display = "flex";
-    document.getElementById("flPenX").textContent = S.closeLabel || tr("Skip");
+    document.getElementById("flPenX").textContent = S.closeLabel || tr(FL_I18N.L("CHURCH_SKIP"));
     fit();
     cancelAnimationFrame(raf);
     last = performance.now();
@@ -222,7 +222,7 @@
   }
   function reveal() {
     const r = S.outcome.result;
-    S.banner = { goal: tr("GOAL!"), saved: tr("SAVED!"), post: tr("OFF THE POST!"), over: tr("OVER THE BAR!"), wide: tr("WIDE!") }[r];
+    S.banner = { goal: tr(FL_I18N.L("CASINO_GAMES_GOAL")), saved: tr(FL_I18N.L("PENALTY_SAVED")), post: tr(FL_I18N.L("PENALTY_OFF_THE_POST")), over: tr(FL_I18N.L("PENALTY_OVER_THE_BAR")), wide: tr(FL_I18N.L("PENALTY_WIDE")) }[r];
     S.bannerCol = r === "goal" ? "#5df07e" : r === "saved" ? "#ffd54a" : "#ff7a6b";
     if (r === "goal") {
       S.ripple = { x: S.target.x, y: S.target.y, t: 0 };
@@ -603,7 +603,7 @@
       g.stroke();
     }
     // far ad boards
-    const ads = [["FREE LIFE", "#27c3d1", "#0b1226"], ["PLAY FAIR", "#0b1226", "#f5c242"], ["GOAL TV", "#e2401f", "#fff"], ["SPORT 24", "#0b1226", "#36b34a"], ["ENERGY+", "#f5c242", "#0b1226"]];
+    const ads = [[FL_I18N.L("PENALTY_FREE_LIFE"), "#27c3d1", "#0b1226"], [FL_I18N.L("PENALTY_PLAY_FAIR"), "#0b1226", "#f5c242"], [FL_I18N.L("PENALTY_GOAL_TV"), "#e2401f", "#fff"], [FL_I18N.L("PENALTY_SPORT_24"), "#0b1226", "#36b34a"], ["ENERGY+", "#f5c242", "#0b1226"]];
     const bx0 = sideXY(0, 12, 0, false)[0], bw = (W - 2 * bx0) / 5;
     g.textAlign = "center";
     g.font = "900 9px system-ui,sans-serif";
@@ -1158,10 +1158,10 @@
     cx.ellipse(0, -79, 6.5, 2.2, 0, 0, Math.PI);
     cx.fill();
     // name and number
-    const nm = String(S.name || "PLAYER").toUpperCase().slice(0, 12);
+    const nm = String(S.name || FL_I18N.L("PENALTY_PLAYER")).toUpperCase().slice(0, 12);
     cx.textAlign = "center";
     cx.fillStyle = "rgba(255,255,255,.95)";
-    cx.font = `800 ${Math.min(6, 44 / Math.max(1, nm.length)).toFixed(2)}px system-ui,sans-serif`;
+    cx.font = FL_I18N.L("PENALTY_800_PX_SYSTEM_UI_SANS", { TO_FIXED: Math.min(6, 44 / Math.max(1, nm.length)).toFixed(2) });
     cx.fillText(nm, 0, -67);
     cx.font = "900 18px system-ui,sans-serif";
     cx.lineWidth = 1.6;
@@ -1272,7 +1272,7 @@
     cx.fillRect(0, 54, W, 2);
     cx.fillStyle = "#fff";
     cx.font = "900 22px system-ui,sans-serif";
-    cx.fillText(S.title || tr("Penalty kick"), W / 2, 25);
+    cx.fillText(S.title || tr(FL_I18N.L("PENALTY_PENALTY_KICK")), W / 2, 25);
     cx.font = "700 14px system-ui,sans-serif";
     cx.fillStyle = "#9fe8ef";
     cx.fillText(S.subtitle || "", W / 2, 45);
@@ -1286,7 +1286,7 @@
       cx.stroke();
       cx.fillStyle = "#fff";
       cx.font = "800 16px system-ui,sans-serif";
-      cx.fillText(tr("Click where you want to shoot"), W / 2, 86);
+      cx.fillText(tr(FL_I18N.L("PENALTY_CLICK_WHERE_YOU_WANT_TO")), W / 2, 86);
       // aim reticle and the area your shot may stray into
       const m = S.mouse;
       if (m) {
@@ -1381,16 +1381,16 @@
 
   // ------------------------------------------------------------------ public modes
   const baseState = (o) => ({
-    name: o.name || "PLAYER", number: o.number ?? 10, kit: o.kit ?? (hash(o.name || "x") % 360), kit2: ((o.kit ?? 0) + 140) % 360,
+    name: o.name || FL_I18N.L("PENALTY_PLAYER"), number: o.number ?? 10, kit: o.kit ?? (hash(o.name || "x") % 360), kit2: ((o.kit ?? 0) + 140) % 360,
     skill: o.skill ?? 65, keeper: o.keeper ?? 0.5, pressure: o.pressure ?? 0, clock: 0, mouse: null,
   });
 
   function kick(o = {}) {
     const st = baseState(o);
     st.panenka = !!o.panenka;
-    st.title = o.title || tr("Penalty kick");
+    st.title = o.title || tr(FL_I18N.L("PENALTY_PENALTY_KICK"));
     st.subtitle = o.subtitle || "";
-    st.closeLabel = tr("Skip");
+    st.closeLabel = tr(FL_I18N.L("CHURCH_SKIP"));
     newKick(st);
     st.onKick = null;
     const finish = (r) => {
@@ -1412,13 +1412,13 @@
     const st = baseState(o);
     let i = 0, scored = 0;
     const total = o.total || 5;
-    st.title = tr("Penalty practice");
-    st.closeLabel = tr("Quit");
-    const board = { myName: tr("Score"), my: [], oppName: "", opp: [] };
+    st.title = tr(FL_I18N.L("PENALTY_PENALTY_PRACTICE"));
+    st.closeLabel = tr(FL_I18N.L("MILEV_PARARESCUE_QUIT"));
+    const board = { myName: tr(FL_I18N.L("PENALTY_SCORE")), my: [], oppName: "", opp: [] };
     const begin = () => {
       newKick(st);
       st.keeper = cl(0.35 + rnd() * 0.4, 0, 1);
-      st.subtitle = `${tr("Kick")} ${i + 1}/${total}`;
+      st.subtitle = `${tr(FL_I18N.L("MONEY_AND_KICK"))} ${i + 1}/${total}`;
       st.banner = null;
       st.cheer = 0;
       st.ripple = null;
@@ -1449,9 +1449,9 @@
     const st = baseState(o);
     const my = [], opp = [];
     const oppRate = o.oppRate ?? 0.74;
-    st.title = tr("Penalty shootout");
-    st.closeLabel = tr("Skip (simulate)");
-    const board = { myName: o.myTeam || tr("You"), my, oppName: o.oppTeam || tr("Opponent"), opp };
+    st.title = tr(FL_I18N.L("PENALTY_PENALTY_SHOOTOUT"));
+    st.closeLabel = tr(FL_I18N.L("PENALTY_SKIP_SIMULATE"));
+    const board = { myName: o.myTeam || tr(FL_I18N.L("JOBS_AND_YOU")), my, oppName: o.oppTeam || tr(FL_I18N.L("PENALTY_OPPONENT")), opp };
     st.board = board;
     let round = 0;
     const decided = () => {
@@ -1470,7 +1470,7 @@
     };
     const end = (w) => {
       const res = { won: w === "me", my: my.filter(Boolean).length, opp: opp.filter(Boolean).length };
-      st.banner = res.won ? tr("YOU WIN!") : tr("YOU LOSE");
+      st.banner = res.won ? tr(FL_I18N.L("PENALTY_YOU_WIN")) : tr(FL_I18N.L("PENALTY_YOU_LOSE"));
       st.bannerCol = res.won ? "#5df07e" : "#ff7a6b";
       st.bannerSub = `${res.my} - ${res.opp}`;
       st.phase = "result";
@@ -1488,7 +1488,7 @@
       newKick(st);
       st.keeper = cl(o.keeper ?? 0.5, 0, 1);
       st.pressure = my.length >= 4 ? 0.7 : 0.25;
-      st.subtitle = `${tr("Kick")} ${my.length + 1}${my.length >= 5 ? ` (${tr("sudden death")})` : ""}`;
+      st.subtitle = `${tr(FL_I18N.L("MONEY_AND_KICK"))} ${my.length + 1}${my.length >= 5 ? ` (${tr(FL_I18N.L("PENALTY_SUDDEN_DEATH"))})` : ""}`;
       st.banner = null;
       st.cheer = 0;
       st.ripple = null;
@@ -1501,7 +1501,7 @@
       // opponent's kick
       const ok = rnd() < oppRate;
       opp.push(ok);
-      st.banner = ok ? `${board.oppName.slice(0, 12)}: ${tr("scores")}` : `${tr("Saved by your keeper!")}`;
+      st.banner = ok ? `${board.oppName.slice(0, 12)}: ${tr("scores")}` : `${tr(FL_I18N.L("PENALTY_SAVED_BY_YOUR_KEEPER"))}`;
       st.bannerCol = ok ? "#ff9e7a" : "#5df07e";
       st.bannerSub = "";
       st.phase = "opp";

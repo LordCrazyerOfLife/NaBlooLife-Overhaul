@@ -81,7 +81,7 @@ que el usuario diga "es mio" no cuenta.
       if (active) return;
       api = window.FL_ELITE_LIFE;
       if (!api || !Array.isArray(api.CATALOG && api.CATALOG.islands))
-        throw Error("Island catalog unavailable");
+        throw Error(L("PRIVATE_ISLANDS_ISLAND_CATALOG_UNAVAILABLE"));
       originals = new Map(
         api.CATALOG.islands.map((d) => [
           d,

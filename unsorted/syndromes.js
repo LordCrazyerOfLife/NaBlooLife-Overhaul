@@ -2,163 +2,163 @@
 (() => {
   const e = [
       ["b", "A toddler at the park screamed and ran to {his} mom when {he} saw your furry face."],
-      ["b", "A lady leaned into your stroller to coo at you, then gasped and walked away fast."],
-      ["b", "Another baby at daycare wouldn't stop crying whenever you crawled near."],
-      ["b", 'A kid at the playground pointed at you and yelled, "Mommy, a puppy!"'],
-      ["b", "The photographer at the mall asked your parents if you were wearing a costume."],
-      ["b", "At your first birthday party, one of the little guests hid under the table from you."],
-      ["b", "An old man in the grocery store crossed himself when he saw you in the cart."],
-      ["b", 'The kids at daycare wouldn\'t share the sandbox with "the hairy baby."'],
-      ["k", "A kid in your class howled at you every time the teacher turned around."],
-      ["k", "Nobody would sit next to you on the school bus. Again."],
-      ["k", "A girl at school told everyone that if you bite them, they'll turn into a werewolf too."],
-      ["k", 'At recess, a group of kids threw a tennis ball and yelled "Fetch!"'],
+      ["b", L("SYNDROMES_A_LADY_LEANED_INTO_YOUR")],
+      ["b", L("SYNDROMES_ANOTHER_BABY_AT_DAYCARE_WOULDN")],
+      ["b", L("SYNDROMES_A_KID_AT_THE_PLAYGROUND")],
+      ["b", L("SYNDROMES_THE_PHOTOGRAPHER_AT_THE_MALL")],
+      ["b", L("SYNDROMES_AT_YOUR_FIRST_BIRTHDAY_PARTY")],
+      ["b", L("SYNDROMES_AN_OLD_MAN_IN_THE")],
+      ["b", L("SYNDROMES_THE_KIDS_AT_DAYCARE_WOULDN")],
+      ["k", L("SYNDROMES_A_KID_IN_YOUR_CLASS")],
+      ["k", L("SYNDROMES_NOBODY_WOULD_SIT_NEXT_TO")],
+      ["k", L("SYNDROMES_A_GIRL_AT_SCHOOL_TOLD")],
+      ["k", L("SYNDROMES_AT_RECESS_A_GROUP_OF")],
       ["k", "A little kid at the supermarket burst into tears and hid behind {his} dad when you walked by."],
-      ["k", "Your class photo came back and someone had drawn a dog collar on you."],
-      ["k", 'At a sleepover, the other kids made you sleep in the hallway "in case of the full moon."'],
-      ["k", "Kids at school started a rumor that you eat raw meat at home."],
-      ["k", 'A substitute teacher asked you to "take off the mask" in front of the whole class.'],
-      ["k", "On Halloween, a group of older kids told you that you didn't need a costume."],
-      ["k", 'A kid at the pool refused to get in the water after you did. "It\'s full of fur now!"'],
-      ["k", "Nobody picked you for their team in gym class. The teacher had to assign you."],
-      ["k", "A boy at school barked at you in the lunch line, and everyone laughed."],
+      ["k", L("SYNDROMES_YOUR_CLASS_PHOTO_CAME_BACK")],
+      ["k", L("SYNDROMES_AT_A_SLEEPOVER_THE_OTHER")],
+      ["k", L("SYNDROMES_KIDS_AT_SCHOOL_STARTED_A")],
+      ["k", L("SYNDROMES_A_SUBSTITUTE_TEACHER_ASKED_YOU")],
+      ["k", L("SYNDROMES_ON_HALLOWEEN_A_GROUP_OF")],
+      ["k", L("SYNDROMES_A_KID_AT_THE_POOL")],
+      ["k", L("SYNDROMES_NOBODY_PICKED_YOU_FOR_THEIR")],
+      ["k", L("SYNDROMES_A_BOY_AT_SCHOOL_BARKED")],
       ["k", 'Your best friend stopped hanging out with you because {his} parents said you were "strange."'],
-      ["t", 'Someone filmed you at school and posted it with the caption "real life werewolf??"'],
+      ["t", L("SYNDROMES_SOMEONE_FILMED_YOU_AT_SCHOOL")],
       ["t", 'Your crush said you were sweet, but {he} could "never date someone hairier than {his} dad."'],
-      ["t", "A group of kids put a bowl of dog food on your desk."],
-      ["t", "At a party, someone tried to shave a stripe into your cheek while you were sleeping."],
-      ["t", 'A teacher made a joke about "wolf-whistling" and looked straight at you.'],
-      ["t", "You overheard classmates making bets on whether you have to shave your palms."],
-      ["t", 'A kid at the mall asked to take a selfie with you "for the views."'],
+      ["t", L("SYNDROMES_A_GROUP_OF_KIDS_PUT")],
+      ["t", L("SYNDROMES_AT_A_PARTY_SOMEONE_TRIED")],
+      ["t", L("SYNDROMES_A_TEACHER_MADE_A_JOKE")],
+      ["t", L("SYNDROMES_YOU_OVERHEARD_CLASSMATES_MAKING_BETS")],
+      ["t", L("SYNDROMES_A_KID_AT_THE_MALL")],
       ["t", "Your prom date cancelled the night before. {He} didn't say why. You know why."],
-      ["t", "Some kids left a full-moon calendar in your locker with every full moon circled."],
-      ["t", "A new kid at school screamed when you turned around in class."],
+      ["t", L("SYNDROMES_SOME_KIDS_LEFT_A_FULL")],
+      ["t", L("SYNDROMES_A_NEW_KID_AT_SCHOOL")],
       ["a", "A child in the waiting room clung to {his} mother and wouldn't stop staring at you."],
-      ["a", "A job interviewer kept glancing at your face and ended the interview after five minutes."],
-      ["a", "Someone on a dating app matched with you, saw a real photo, and unmatched immediately."],
-      ["a", 'A circus manager handed you his business card. "You\'d be our star attraction."'],
-      ["a", "A woman pulled her kids to the other side of the street when she saw you coming."],
-      ["a", 'A bartender refused to serve you until you "took off the costume."'],
-      ["a", 'A stranger on the subway sprayed you with water and yelled, "Bad dog!"'],
-      ["a", "Someone posted a blurry photo of you on a cryptid forum. It has 40,000 likes."],
+      ["a", L("SYNDROMES_A_JOB_INTERVIEWER_KEPT_GLANCING")],
+      ["a", L("SYNDROMES_SOMEONE_ON_A_DATING_APP")],
+      ["a", L("SYNDROMES_A_CIRCUS_MANAGER_HANDED_YOU")],
+      ["a", L("SYNDROMES_A_WOMAN_PULLED_HER_KIDS")],
+      ["a", L("SYNDROMES_A_BARTENDER_REFUSED_TO_SERVE")],
+      ["a", L("SYNDROMES_A_STRANGER_ON_THE_SUBWAY")],
+      ["a", L("SYNDROMES_SOMEONE_POSTED_A_BLURRY_PHOTO")],
       ["a", "A kid trick-or-treating at your door dropped {his} candy bag and ran."],
-      ["a", 'Your neighbors complained to the landlord that you "scare their children."'],
-      ["a", 'A coworker asked if you get "fleas in the summer." The whole break room went quiet.'],
-      ["a", "At a wedding, the photographer asked you to stand at the very back of every photo."],
+      ["a", L("SYNDROMES_YOUR_NEIGHBORS_COMPLAINED_TO_THE")],
+      ["a", L("SYNDROMES_A_COWORKER_ASKED_IF_YOU")],
+      ["a", L("SYNDROMES_AT_A_WEDDING_THE_PHOTOGRAPHER")],
     ],
     t = {
       b: null,
       k: [
-        ["Cry", -1],
-        ["Growl back", 1],
-        ["Walk away", 0],
+        [FL_I18N.L("KID_EVENTS_CRY"), -1],
+        [L("SYNDROMES_GROWL_BACK"), 1],
+        [L("MILEV_GREENBERETS_WALK_AWAY"), 0],
       ],
       t: [
-        ["Laugh it off", 0],
-        ["Get angry", 1],
-        ["Go somewhere to be alone", -1],
+        [L("MILEV_GENERAL_LAUGH_IT_OFF"), 0],
+        [L("SYNDROMES_GET_ANGRY"), 1],
+        [L("SYNDROMES_GO_SOMEWHERE_TO_BE_ALONE"), -1],
       ],
       a: [
-        ["Ignore it", 0],
-        ["Explain your condition", -1],
-        ["Snap at them", 1],
+        [L("MILEV_GENERAL_IGNORE_IT"), 0],
+        [L("SYNDROMES_EXPLAIN_YOUR_CONDITION"), -1],
+        [L("SYNDROMES_SNAP_AT_THEM"), 1],
       ],
     },
     o = [
-      ["b", "scare", "A nurse dropped a tray of instruments the first time she saw both of your heads."],
-      ["b", "scare", 'A toddler at the park pointed at you and screamed, "Two faces! Two faces!"'],
-      ["b", "scare", "Strangers kept peeking into your double-wide stroller, then backing away slowly."],
-      ["b", "scare", "Another baby at daycare cried every time both of your heads looked at it."],
-      ["b", "scare", "Your grandparents refused to hold you at your first birthday party."],
-      ["b", "scare", "A mall Santa froze, then asked your parents which head should sit on his lap."],
-      ["b", "scare", "A pastor at your baptism asked if he should do it twice."],
-      ["k", "scare", "A kid at school fainted when you turned around in the lunch line."],
-      ["k", "scare", 'Nobody would trade lunches with you. "Which mouth is it going in?"'],
+      ["b", "scare", L("SYNDROMES_A_NURSE_DROPPED_A_TRAY")],
+      ["b", "scare", L("SYNDROMES_A_TODDLER_AT_THE_PARK")],
+      ["b", "scare", L("SYNDROMES_STRANGERS_KEPT_PEEKING_INTO_YOUR")],
+      ["b", "scare", L("SYNDROMES_ANOTHER_BABY_AT_DAYCARE_CRIED")],
+      ["b", "scare", L("SYNDROMES_YOUR_GRANDPARENTS_REFUSED_TO_HOLD")],
+      ["b", "scare", L("SYNDROMES_A_MALL_SANTA_FROZE_THEN")],
+      ["b", "scare", L("SYNDROMES_A_PASTOR_AT_YOUR_BAPTISM")],
+      ["k", "scare", L("SYNDROMES_A_KID_AT_SCHOOL_FAINTED")],
+      ["k", "scare", L("SYNDROMES_NOBODY_WOULD_TRADE_LUNCHES_WITH")],
       [
         "k",
         "scare",
-        "A substitute teacher called the principal because she thought there were two students at one desk.",
+        L("SYNDROMES_A_SUBSTITUTE_TEACHER_CALLED_THE"),
       ],
-      ["k", "scare", "Kids at school told everyone you were a monster from a science experiment."],
-      ["k", "scare", "A younger kid at the playground started crying and wouldn't stop until you left."],
-      ["k", "scare", "A dog at the park barked at you nonstop. It barked at each head separately."],
+      ["k", "scare", L("SYNDROMES_KIDS_AT_SCHOOL_TOLD_EVERYONE")],
+      ["k", "scare", L("SYNDROMES_A_YOUNGER_KID_AT_THE")],
+      ["k", "scare", L("SYNDROMES_A_DOG_AT_THE_PARK")],
       [
         "k",
         "scare",
-        "Your class field trip to the zoo went wrong when the other kids said you belonged in an exhibit.",
+        L("SYNDROMES_YOUR_CLASS_FIELD_TRIP_TO"),
       ],
-      ["k", "scare", "At a birthday party, the clown took one look at you and left early."],
+      ["k", "scare", L("SYNDROMES_AT_A_BIRTHDAY_PARTY_THE")],
       [
         "k",
         "scare",
-        'A kid on the bus asked if you were "two people stuck together." Then everyone moved seats.',
+        L("SYNDROMES_A_KID_ON_THE_BUS"),
       ],
-      ["k", "scare", "On picture day, the photographer didn't know which head to center."],
+      ["k", "scare", L("SYNDROMES_ON_PICTURE_DAY_THE_PHOTOGRAPHER")],
       ["k", "scare", "A neighbor kid's mom told {him} not to play with you anymore."],
       [
         "t",
         "scare",
-        "Someone at school made a fake account pretending to be your second head. It has more followers than you.",
+        L("SYNDROMES_SOMEONE_AT_SCHOOL_MADE_A"),
       ],
-      ["t", "scare", "A new student screamed in the hallway when both of your heads said hi."],
+      ["t", "scare", L("SYNDROMES_A_NEW_STUDENT_SCREAMED_IN")],
       ["t", "scare", 'Your date to the dance said {he}\'d go, but only if "the other one stays quiet."'],
-      ["t", "scare", 'A video of you eating with both mouths went viral with the caption "nightmare fuel."'],
-      ["t", "scare", "Kids at school dared each other to touch your second head."],
-      ["t", "scare", 'A driving instructor refused to get in the car with "two drivers."'],
-      ["t", "scare", "Someone left a horror movie DVD in your locker. The monster had two heads."],
-      ["a", "scare", "A woman on the bus fainted when both of your heads sneezed at once."],
-      ["a", "scare", "A job interviewer asked which of you was applying. Then said the position was filled."],
-      ["a", "scare", "A waiter brought two menus, then two checks, then didn't come back."],
+      ["t", "scare", L("SYNDROMES_A_VIDEO_OF_YOU_EATING")],
+      ["t", "scare", L("SYNDROMES_KIDS_AT_SCHOOL_DARED_EACH")],
+      ["t", "scare", L("SYNDROMES_A_DRIVING_INSTRUCTOR_REFUSED_TO")],
+      ["t", "scare", L("SYNDROMES_SOMEONE_LEFT_A_HORROR_MOVIE")],
+      ["a", "scare", L("SYNDROMES_A_WOMAN_ON_THE_BUS")],
+      ["a", "scare", L("SYNDROMES_A_JOB_INTERVIEWER_ASKED_WHICH")],
+      ["a", "scare", L("SYNDROMES_A_WAITER_BROUGHT_TWO_MENUS")],
       [
         "a",
         "scare",
-        "Kids trick-or-treating at your house screamed and ran before you even opened the door all the way.",
+        L("SYNDROMES_KIDS_TRICK_OR_TREATING_AT"),
       ],
-      ["a", "scare", "A hotel clerk insisted on charging you for two guests."],
-      ["a", "scare", "A man at the airport security line asked if you needed two passports."],
-      ["a", "scare", 'Your new neighbors put up a "No Trespassing" sign the day after meeting you.'],
+      ["a", "scare", L("SYNDROMES_A_HOTEL_CLERK_INSISTED_ON")],
+      ["a", "scare", L("SYNDROMES_A_MAN_AT_THE_AIRPORT")],
+      ["a", "scare", L("SYNDROMES_YOUR_NEW_NEIGHBORS_PUT_UP")],
       [
         "a",
         "scare",
-        'Someone called the police on you for "carrying a body." It was just your other head, asleep.',
+        L("SYNDROMES_SOMEONE_CALLED_THE_POLICE_ON"),
       ],
       [
         "a",
         "scare",
-        "A fortune teller looked at your palm, then both your faces, then refused to charge you.",
+        L("SYNDROMES_A_FORTUNE_TELLER_LOOKED_AT"),
       ],
-      ["a", "scare", "A little girl in the supermarket asked her mom if you were a dragon."],
-      ["a", "scare", "A barber charged you double and still looked terrified the whole time."],
-      ["", "scare", "Somebody started a rumor that you can read minds with your second head."],
-      ["", "scare", "A street preacher pointed at you and shouted that the end times had come."],
+      ["a", "scare", L("SYNDROMES_A_LITTLE_GIRL_IN_THE")],
+      ["a", "scare", L("SYNDROMES_A_BARBER_CHARGED_YOU_DOUBLE")],
+      ["", "scare", L("SYNDROMES_SOMEBODY_STARTED_A_RUMOR_THAT")],
+      ["", "scare", L("SYNDROMES_A_STREET_PREACHER_POINTED_AT")],
       [
         "k",
         "fame",
-        'A local news station wants to do a heartwarming story about "the two-headed kid next door."',
+        L("SYNDROMES_A_LOCAL_NEWS_STATION_WANTS"),
       ],
-      ["k", "fame", "A kids' TV show wants you as a guest on an episode about being different."],
-      ["k", "fame", "A science magazine wants to put both of your faces on its cover."],
-      ["t", "fame", 'A popular YouTuber wants to film a "day in the life" with you and your second head.'],
-      ["t", "fame", "A documentary crew wants to follow you through your senior year."],
-      ["t", "fame", "A teen magazine wants to interview you about dating with two heads."],
-      ["t", "fame", "A late-night talk show wants you on to talk about your condition."],
-      ["a", "fame", "A national newspaper wants to write a feature about your life as a chimera."],
-      ["a", "fame", "A podcast host wants to interview both of you. Separately, then together."],
-      ["a", "fame", "A morning TV show wants you on to talk about the science of being a chimera."],
+      ["k", "fame", L("SYNDROMES_A_KIDS_TV_SHOW_WANTS")],
+      ["k", "fame", L("SYNDROMES_A_SCIENCE_MAGAZINE_WANTS_TO")],
+      ["t", "fame", L("SYNDROMES_A_POPULAR_YOUTUBER_WANTS_TO")],
+      ["t", "fame", L("SYNDROMES_A_DOCUMENTARY_CREW_WANTS_TO")],
+      ["t", "fame", L("SYNDROMES_A_TEEN_MAGAZINE_WANTS_TO")],
+      ["t", "fame", L("SYNDROMES_A_LATE_NIGHT_TALK_SHOW")],
+      ["a", "fame", L("SYNDROMES_A_NATIONAL_NEWSPAPER_WANTS_TO")],
+      ["a", "fame", L("SYNDROMES_A_PODCAST_HOST_WANTS_TO")],
+      ["a", "fame", L("SYNDROMES_A_MORNING_TV_SHOW_WANTS")],
       [
         "a",
         "fame",
-        'A streaming service wants to make a reality show about you. Working title: "Two Heads Are Better."',
+        L("SYNDROMES_A_STREAMING_SERVICE_WANTS_TO"),
       ],
       [
         "a",
         "fame",
-        "A medical university wants you to speak at their graduation about living with your condition.",
+        L("SYNDROMES_A_MEDICAL_UNIVERSITY_WANTS_YOU"),
       ],
-      ["a", "fame", "A famous interviewer flew in to do a one-hour special on you."],
-      ["a", "fame", "A Guinness World Records official wants to talk to you."],
-      ["", "fame", 'A reporter showed up at your door asking for "an exclusive with both of you."'],
-      ["", "fame", 'A magazine wants to photograph you for a feature on "the world\'s rarest bodies."'],
+      ["a", "fame", L("SYNDROMES_A_FAMOUS_INTERVIEWER_FLEW_IN")],
+      ["a", "fame", L("SYNDROMES_A_GUINNESS_WORLD_RECORDS_OFFICIAL")],
+      ["", "fame", L("SYNDROMES_A_REPORTER_SHOWED_UP_AT")],
+      ["", "fame", L("SYNDROMES_A_MAGAZINE_WANTS_TO_PHOTOGRAPH")],
       ["b", "twin", "You wanted to sleep. {t} wanted to scream. Nobody in the house slept."],
       [
         "b",
@@ -212,29 +212,29 @@
       ["", "twin", "{t} won't stop humming during movies."],
       ["", "twin", "{t} says you never let {T_him} choose anything."],
       ["", "twin", "{t} had a nightmare and woke you both up screaming."],
-      ["b", "doctor", "A team of doctors from another country flew in just to examine you."],
-      ["b", "doctor", "Your pediatrician asked if he could write a paper about you."],
-      ["k", "doctor", "A medical student at the hospital asked to take a photo for a textbook."],
+      ["b", "doctor", L("SYNDROMES_A_TEAM_OF_DOCTORS_FROM")],
+      ["b", "doctor", L("SYNDROMES_YOUR_PEDIATRICIAN_ASKED_IF_HE")],
+      ["k", "doctor", L("SYNDROMES_A_MEDICAL_STUDENT_AT_THE")],
       [
         "k",
         "doctor",
-        "The school nurse called your parents because she didn't know which head had the fever.",
+        L("SYNDROMES_THE_SCHOOL_NURSE_CALLED_YOUR"),
       ],
       [
         "t",
         "doctor",
         "A surgeon offered to talk to your family about separating you. {t} said absolutely not.",
       ],
-      ["t", "doctor", "A geneticist wants a blood sample from you. Two, actually."],
-      ["a", "doctor", "A research lab is offering money to study your DNA."],
-      ["a", "doctor", "A doctor asked which of you should sign the consent form."],
-      ["a", "doctor", "Your insurance company sent a letter asking whether you count as one person or two."],
-      ["", "doctor", "A doctor at a conference showed a picture of you to 500 people."],
+      ["t", "doctor", L("SYNDROMES_A_GENETICIST_WANTS_A_BLOOD")],
+      ["a", "doctor", L("SYNDROMES_A_RESEARCH_LAB_IS_OFFERING")],
+      ["a", "doctor", L("SYNDROMES_A_DOCTOR_ASKED_WHICH_OF")],
+      ["a", "doctor", L("SYNDROMES_YOUR_INSURANCE_COMPANY_SENT_A")],
+      ["", "doctor", L("SYNDROMES_A_DOCTOR_AT_A_CONFERENCE")],
     ],
     a = [
       ["Let {t} win", "let"],
-      ["Argue about it", "argue"],
-      ["Find a compromise", "deal"],
+      [L("MILEV_GENERAL_ARGUE_ABOUT_IT"), "argue"],
+      [L("SYNDROMES_FIND_A_COMPROMISE"), "deal"],
     ],
     r = {
       let: [
@@ -243,35 +243,35 @@
         "You did it {t}'s way. It wasn't that bad.",
       ],
       argue: [
-        "You argued for an hour. Your shared neck hurt.",
-        "You both stopped talking to each other for a whole day.",
-        "The argument ended when you both got hungry.",
+        L("SYNDROMES_YOU_ARGUED_FOR_AN_HOUR"),
+        L("SYNDROMES_YOU_BOTH_STOPPED_TALKING_TO"),
+        L("SYNDROMES_THE_ARGUMENT_ENDED_WHEN_YOU"),
       ],
       deal: [
-        "You agreed to take turns. It worked, mostly.",
+        L("SYNDROMES_YOU_AGREED_TO_TAKE_TURNS"),
         "{t} grumbled but agreed.",
         "You flipped a coin. {t} wanted best two out of three.",
       ],
     },
     n = [
-      ["Wave with both heads", 1],
-      ["Look away", -1],
-      ["Explain your condition", 0],
+      [L("SYNDROMES_WAVE_WITH_BOTH_HEADS"), 1],
+      [L("MILEV_GENERAL_LOOK_AWAY"), -1],
+      [L("SYNDROMES_EXPLAIN_YOUR_CONDITION"), 0],
     ],
     i = () => (state.age <= 3 ? "b" : state.age <= 12 ? "k" : state.age <= 17 ? "t" : "a"),
     s = (e) => (state.genes || []).includes(e),
     h = () =>
       "f" === PG()
-        ? { he: "she", He: "She", him: "her", his: "her" }
+        ? { he: "she", He: FL_I18N.L("LIFE_EVENTS_SHE"), him: "her", his: "her" }
         : { he: "he", He: "He", him: "him", his: "his" },
     d = () => (state.twinHead && state.twinHead.g) || PG(),
     u = () => (state.twinHead ||= { name: uname(PG()), g: PG(), rel: rint(40, 70) }),
     l = (e) => {
-      const t = "f" === d() ? { he: "she", He: "She", him: "her" } : { he: "he", He: "He", him: "him" },
+      const t = "f" === d() ? { he: "she", He: FL_I18N.L("LIFE_EVENTS_SHE"), him: "her" } : { he: "he", He: "He", him: "him" },
         o = h(),
         a = chance(0.5) ? o : h();
       return e
-        .replace(/\{t\}/g, s("chimera") ? u().name : "your other head")
+        .replace(/\{t\}/g, s("chimera") ? u().name : L("SYNDROMES_YOUR_OTHER_HEAD"))
         .replace(/\{T_he\}/g, t.he)
         .replace(/\{T_He\}/g, t.He)
         .replace(/\{T_him\}/g, t.him)
@@ -292,7 +292,7 @@
     },
     m = () => {
       const e = mindOf();
-      return `<div class="ev-bars nb"><b>Happiness</b><i><u style="width:${Math.max(1, state.stats.Happiness)}%;background:${barCol(state.stats.Happiness)}"></u></i><b>Mental Health</b><i><u style="width:${Math.max(1, e.mh)}%;background:${barCol(e.mh)}"></u></i></div>`;
+      return `<div class="ev-bars nb"><b>${FL_I18N.L("LIFE_EVENTS_HAPPINESS")}</b><i><u style="width:${Math.max(1, state.stats.Happiness)}%;background:${barCol(state.stats.Happiness)}"></u></i><b>${FL_I18N.L("SETUP_AND_MENTAL_HEALTH")}</b><i><u style="width:${Math.max(1, e.mh)}%;background:${barCol(e.mh)}"></u></i></div>`;
     },
     p = () => s("hypertrichosis") && state.stats.Looks < 40;
   function g() {
@@ -308,13 +308,13 @@
       s = l(a.text),
       h = t[o];
     if ((say(s.replace(/\byour\b/gi, "my").replace(/\byou\b/g, "me")), !h))
-      return n(), notice("Werewolf Syndrome", s, null, !0, m());
+      return n(), notice(L("SETUP_AND_WEREWOLF_SYNDROME"), s, null, !0, m());
     jCard({
-      tag: "Werewolf Syndrome",
+      tag: L("SETUP_AND_WEREWOLF_SYNDROME"),
       iconSrc: "genes/hypertrichosis.png",
-      title: pickR(["Stares", "Scared", "Whispers", "Cruel World"]),
+      title: pickR([FL_I18N.L("SYNDROMES_STARES"), FL_I18N.L("SYNDROMES_SCARED"), FL_I18N.L("SYNDROMES_WHISPERS"), L("SYNDROMES_CRUEL_WORLD")]),
       surprise: !0,
-      lead: `${s}<br><br>What will you do?`,
+      lead: `${s}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: h.map(([e, t]) => [
         e,
         () => {
@@ -324,10 +324,10 @@
                 notice(
                   e,
                   1 === t
-                    ? "You stood your ground. It still hurt."
+                    ? L("SYNDROMES_YOU_STOOD_YOUR_GROUND_IT")
                     : -1 === t
-                      ? "It stayed with you all day."
-                      : "You got through it.",
+                      ? L("SYNDROMES_IT_STAYED_WITH_YOU_ALL")
+                      : L("SYNDROMES_YOU_GOT_THROUGH_IT"),
                   null,
                   !0,
                   m(),
@@ -353,31 +353,31 @@
       return (
         "scare" === h.kind && w(-rint(1, 3), -rint(0, 2), rint(0, 1)),
         say(c.replace(/\byour\b/gi, "my").replace(/\byou\b/g, "me")),
-        notice("twin" === h.kind ? p.name : "Chimera", c, null, !0, m())
+        notice("twin" === h.kind ? p.name : FL_I18N.L("SYNDROMES_CHIMERA"), c, null, !0, m())
       );
     if ("scare" === h.kind)
       return jCard({
-        tag: "Chimera Body",
+        tag: L("SETUP_AND_CHIMERA_BODY"),
         iconSrc: "genes/chimera.png",
-        title: pickR(["Two Heads", "Stares", "Frightened"]),
+        title: pickR([L("SYNDROMES_TWO_HEADS"), FL_I18N.L("SYNDROMES_STARES"), FL_I18N.L("SYNDROMES_FRIGHTENED")]),
         surprise: !0,
-        lead: `${c}<br><br>What will you do?`,
+        lead: `${c}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: n.map(([e, t]) => [
           e,
           () => {
             w(-rint(2, 5) + t, -rint(1, 4), rint(0, 2)),
               say(
-                `${c.replace(/\byour\b/gi, "my").replace(/\byou\b/g, "me")} I chose to ${e.toLowerCase()}.`,
+                L("FAMILY_DRAMA_I_CHOSE_TO", { REPLACE: c.replace(/\byour\b/gi, "my").replace(/\byou\b/g, "me"), TO_LOWER_CASE: e.toLowerCase() }),
               ),
               setTimeout(
                 () =>
                   notice(
                     e,
                     t > 0
-                      ? "Both of your heads smiled. A few people smiled back."
+                      ? L("SYNDROMES_BOTH_OF_YOUR_HEADS_SMILED")
                       : t < 0
-                        ? "You wished you could hide both heads."
-                        : "Some people listened. Some didn't.",
+                        ? L("SYNDROMES_YOU_WISHED_YOU_COULD_HIDE")
+                        : L("SYNDROMES_SOME_PEOPLE_LISTENED_SOME_DIDN"),
                     null,
                     !0,
                     m(),
@@ -389,30 +389,30 @@
       });
     if ("fame" === h.kind)
       return jCard({
-        tag: "Chimera Body",
+        tag: L("SETUP_AND_CHIMERA_BODY"),
         iconSrc: "emoji/1f3a4.png",
-        title: "Interview Request",
+        title: L("SYNDROMES_INTERVIEW_REQUEST"),
         surprise: !0,
-        lead: `${c}<br><br>What will you do?`,
+        lead: `${c}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Do the interview",
+            L("ACCOUNT_SECURITY_DO_THE_INTERVIEW"),
             () => {
               const e = state.art;
-              let t = "People were fascinated by your story.";
+              let t = L("SYNDROMES_PEOPLE_WERE_FASCINATED_BY_YOUR");
               if (e) {
                 const o = rint(3, 8);
                 (e.fameOn = !0),
                   (e.fame = clamp(Math.min(Math.max(e.fame || 0, 0) + o, Math.max(e.fame || 0, 25)))),
-                  (t += " You're a little bit famous now.");
+                  (t += FL_I18N.L("SYNDROMES_YOU_RE_A_LITTLE_BIT"));
               }
               w(rint(2, 6), rint(1, 3), 0),
-                say("I gave an interview about being a chimera."),
-                setTimeout(() => notice("On the air", t, null, !0), 60);
+                say(L("SYNDROMES_I_GAVE_AN_INTERVIEW_ABOUT")),
+                setTimeout(() => notice(L("SYNDROMES_ON_THE_AIR"), t, null, !0), 60);
             },
           ],
           [
-            "Let your twin do the talking",
+            L("SYNDROMES_LET_YOUR_TWIN_DO_THE"),
             () => {
               const e = state.art;
               e &&
@@ -420,12 +420,12 @@
                 (e.fame = clamp(Math.min((e.fame || 0) + rint(2, 6), Math.max(e.fame || 0, 25))))),
                 (p.rel = clamp(p.rel + rint(4, 9))),
                 w(rint(0, 3), 0, 0),
-                say(`I let ${p.name} do the interview about our condition.`),
+                say(L("SYNDROMES_I_LET_DO_THE_INTERVIEW", { NAME: p.name })),
                 setTimeout(
                   () =>
                     notice(
-                      "Star of the show",
-                      `${p.name} loved the spotlight. The audience loved ${p.name}.`,
+                      L("SYNDROMES_STAR_OF_THE_SHOW"),
+                      L("SYNDROMES_LOVED_THE_SPOTLIGHT_THE_AUDIENCE", { NAME: p.name, NAME_2: p.name }),
                       null,
                       !0,
                     ),
@@ -434,21 +434,21 @@
             },
           ],
           [
-            "Turn it down",
+            L("MILEV_RAIDERS_TURN_IT_DOWN"),
             () => {
-              say("I turned down an interview about my condition.");
+              say(L("SYNDROMES_I_TURNED_DOWN_AN_INTERVIEW"));
             },
           ],
         ],
       });
     const g = "f" === d() ? "her" : "him";
     jCard({
-      tag: "Chimera Body",
+      tag: L("SETUP_AND_CHIMERA_BODY"),
       iconSrc: "genes/chimera.png",
-      title: `${p.name} Disagrees`,
+      title: FL_I18N.L("SYNDROMES_DISAGREES", { NAME: p.name }),
       surprise: !0,
-      lead: `${c}<br><br>What will you do?`,
-      bars: [[`${p.name} (your other head)`, p.rel]],
+      lead: `${c}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+      bars: [[L("SYNDROMES_YOUR_OTHER_HEAD_2", { NAME: p.name }), p.rel]],
       choices: a.map(([e, t]) => [
         l(e),
         () => {
@@ -458,7 +458,7 @@
               ? ((p.rel = clamp(p.rel - rint(5, 10))), w(-rint(2, 5), -rint(1, 3), rint(0, 2)))
               : ((p.rel = clamp(p.rel + rint(1, 4))), w(rint(0, 2), 0, 0)),
             say(
-              `${p.name}, my other head, and I disagreed. ${"let" === t ? `I let ${g} win.` : "argue" === t ? "We argued." : "We worked it out."}`,
+              L("SYNDROMES_MY_OTHER_HEAD_AND_I", { NAME: p.name, VALUE: "let" === t ? L("SYNDROMES_I_LET_WIN", { G: g }) : "argue" === t ? L("SYNDROMES_WE_ARGUED") : L("SYNDROMES_WE_WORKED_IT_OUT") }),
             ),
             setTimeout(() => notice(e.replace("{t}", p.name), l(pickR(r[t])), null, !0), 60);
         },

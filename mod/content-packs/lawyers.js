@@ -54,19 +54,19 @@ que el usuario diga "es mio" no cuenta.
     }
   };
 
-  const FIRST = ["Harvey", "Marla", "Elliot", "Nora", "Saul", "Alicia", "Dennis", "Rachel", "Omar", "Vivian", "Caleb", "Tess", "Julian", "Priya", "Marcus", "Lena", "Arthur", "Sofia", "Dante", "Greta"];
-  const LAST = ["Specter", "Vance", "Hollis", "Reyes", "Goodman", "Florrick", "Crane", "Weiss", "Haddad", "Lockhart", "Boone", "Kessler", "Mercer", "Nair", "Cole", "Petrova", "Bell", "Duarte", "Moretti", "Sloan"];
-  const FIRMS = ["Specter & Associates", "Vance Legal Group", "Hollis Law Offices", "Reyes & Partners", "Goodman & McGill", "Florrick Legal", "Crane & Crane", "Weiss & Weiss", "Haddad Law", "Lockhart Gardner", "Boone & Boone", "Kessler Legal", "Mercer & Sons", "Nair Law Group", "Cole & Bailey", "Petrov & Associates", "Bell, Ross & Bell", "Duarte Legal", "Moretti Law Offices", "Sloan & Hart"];
-  const SPECS = ["criminal defense", "civil litigation", "white-collar crime", "personal injury", "corporate law", "family law"];
+  const FIRST = [FL_I18N.L("LAWYERS_HARVEY"), FL_I18N.L("LAWYERS_MARLA"), FL_I18N.L("LAWYERS_ELLIOT"), FL_I18N.L("BUSINESSES_AND_NORA"), FL_I18N.L("LAWYERS_SAUL"), FL_I18N.L("LAWYERS_ALICIA"), FL_I18N.L("LAWYERS_DENNIS"), FL_I18N.L("LAWYERS_RACHEL"), FL_I18N.L("LANDLORD_OMAR"), FL_I18N.L("LAWYERS_VIVIAN"), FL_I18N.L("LAWYERS_CALEB"), FL_I18N.L("LAWYERS_TESS"), FL_I18N.L("LAWYERS_JULIAN"), FL_I18N.L("LANDLORD_PRIYA"), FL_I18N.L("SIM_SWAPPING_MARCUS"), FL_I18N.L("LAW_CAREER_LENA"), FL_I18N.L("CHURCH_ARTHUR"), FL_I18N.L("MAFIA_SOFIA"), FL_I18N.L("DIRECTOR_DATA_DANTE"), FL_I18N.L("LAWYERS_GRETA")];
+  const LAST = [FL_I18N.L("LAWYERS_SPECTER"), FL_I18N.L("LAWYERS_VANCE"), FL_I18N.L("LAWYERS_HOLLIS"), FL_I18N.L("CHURCH_REYES"), FL_I18N.L("LAWYERS_GOODMAN"), FL_I18N.L("LAWYERS_FLORRICK"), FL_I18N.L("LAWYERS_CRANE"), FL_I18N.L("LAWYERS_WEISS"), FL_I18N.L("CHURCH_HADDAD"), FL_I18N.L("HOUSING_CARS_LOCKHART"), FL_I18N.L("LAWYERS_BOONE"), FL_I18N.L("LAWYERS_KESSLER"), FL_I18N.L("DIRECTOR_DATA_MERCER"), FL_I18N.L("LAWYERS_NAIR"), FL_I18N.L("GANGWARS_COLE"), FL_I18N.L("LAWYERS_PETROVA"), FL_I18N.L("GANG_BELL"), FL_I18N.L("LAW_CAREER_DUARTE"), FL_I18N.L("MAFIA_MORETTI"), FL_I18N.L("LAWYERS_SLOAN")];
+  const FIRMS = [L("LAWYERS_SPECTER_ASSOCIATES"), L("LAWYERS_VANCE_LEGAL_GROUP"), L("LAWYERS_HOLLIS_LAW_OFFICES"), L("LAWYERS_REYES_PARTNERS"), L("LAWYERS_GOODMAN_MCGILL"), L("LAWYERS_FLORRICK_LEGAL"), L("LAWYERS_CRANE_CRANE"), L("LAWYERS_WEISS_WEISS"), L("LAWYERS_HADDAD_LAW"), L("LAWYERS_LOCKHART_GARDNER"), L("LAWYERS_BOONE_BOONE"), L("LAWYERS_KESSLER_LEGAL"), L("LAWYERS_MERCER_SONS"), L("LAWYERS_NAIR_LAW_GROUP"), L("LAWYERS_COLE_BAILEY"), L("LAWYERS_PETROV_ASSOCIATES"), L("LAWYERS_BELL_ROSS_BELL"), L("LAWYERS_DUARTE_LEGAL"), L("LAWYERS_MORETTI_LAW_OFFICES"), L("LAWYERS_SLOAN_HART")];
+  const SPECS = [L("LAWYERS_CRIMINAL_DEFENSE"), L("LAWYERS_CIVIL_LITIGATION"), "white-collar crime", L("LAWYERS_PERSONAL_INJURY"), L("LAWYERS_CORPORATE_LAW"), L("LAWYERS_FAMILY_LAW")];
   const BIOS = [
-    "Keeps a framed photo of a not-guilty verdict on the wall behind the desk.",
-    "Talks fast, bills faster, and has never lost a case he actually wanted.",
-    "Started as a public defender and never forgot what a bad deal looks like.",
-    "Has a judge on speed dial and a tailor on standby.",
-    "Reads the whole file twice before saying a word in court.",
-    "Known for finding the one paragraph the prosecution hoped nobody would read.",
-    "Charges by the hour, wins by the year.",
-    "Once got a confession thrown out because the coffee was cold.",
+    L("LAWYERS_KEEPS_A_FRAMED_PHOTO_OF"),
+    L("LAWYERS_TALKS_FAST_BILLS_FASTER_AND"),
+    L("LAWYERS_STARTED_AS_A_PUBLIC_DEFENDER"),
+    L("LAWYERS_HAS_A_JUDGE_ON_SPEED"),
+    L("LAWYERS_READS_THE_WHOLE_FILE_TWICE"),
+    L("LAWYERS_KNOWN_FOR_FINDING_THE_ONE"),
+    L("LAWYERS_CHARGES_BY_THE_HOUR_WINS"),
+    L("LAWYERS_ONCE_GOT_A_CONFESSION_THROWN"),
   ];
 
   function makeRoster() {
@@ -123,22 +123,22 @@ que el usuario diga "es mio" no cuenta.
   function retain(l) {
     const d = D();
     if (state.money < l.fee)
-      return notice("Not enough", `You need ${usdf(l.fee)} to put ${esc(l.name)} on retainer.`, () => lawyerCard(l), true, broke(l.fee));
+      return notice(L("JOBS_AND_NOT_ENOUGH"), L("LAWYERS_YOU_NEED_TO_PUT_ON", { USDF: usdf(l.fee), ESC: esc(l.name) }), () => lawyerCard(l), true, broke(l.fee));
     state.money -= l.fee;
     d.retained = l.id;
     d.paidAge = state.age;
     try {
       renderStats();
     } catch {}
-    say(`I retained ${l.name} of ${l.firm} for ${usdf(l.fee)} a year.`);
-    notice("On retainer", `${esc(l.name)} will handle your cases for the next year.`, () => openLawyers(), true);
+    say(L("LAWYERS_I_RETAINED_OF_FOR_A", { NAME: l.name, FIRM: l.firm, USDF: usdf(l.fee) }));
+    notice(L("LAWYERS_ON_RETAINER"), L("LAWYERS_WILL_HANDLE_YOUR_CASES_FOR", { ESC: esc(l.name) }), () => openLawyers(), true);
   }
 
   function release(l) {
     const d = D();
     d.retained = null;
-    say(`I let ${l.name} go. The retainer was getting expensive.`);
-    notice("Off retainer", `${esc(l.name)} is no longer representing you.`, () => openLawyers(), true);
+    say(L("LAWYERS_I_LET_GO_THE_RETAINER", { NAME: l.name }));
+    notice(L("LAWYERS_OFF_RETAINER"), L("LAWYERS_IS_NO_LONGER_REPRESENTING_YOU", { ESC: esc(l.name) }), () => openLawyers(), true);
   }
 
   function lawyerCard(l) {
@@ -146,22 +146,22 @@ que el usuario diga "es mio" no cuenta.
       cur = retained();
     const onIt = cur && cur.id === l.id;
     jCard({
-      tag: "Lawyer",
+      tag: FL_I18N.L("JOBS_LAWYER"),
       iconSrc: "act/lawsuit.png",
       title: l.name,
       close: () => openLawyers(),
       lead: `${esc(l.bio)}<br><br>${esc(l.firm)} · ${esc(l.spec)}`,
       rows: [
-        ["Skill", `${l.skill}/100`],
-        ["Retainer", `${usdf(l.fee)} a year`],
-        ["Record", `${l.wins}W – ${l.losses}L`],
-        ["In court", `+${Math.round((l.skill / 6))}% to win · shorter sentences`],
+        [FL_I18N.L("SPIRITS_AND_SKILL"), `${l.skill}/100`],
+        [FL_I18N.L("LAWYERS_RETAINER"), FL_I18N.L("LAWYERS_A_YEAR", { USDF: usdf(l.fee) })],
+        [FL_I18N.L("FAMILY_TREE_RECORD"), `${l.wins}W – ${l.losses}L`],
+        [L("LAWYERS_IN_COURT"), L("LAWYERS_TO_WIN_SHORTER_SENTENCES", { ROUND: Math.round((l.skill / 6)) })],
       ],
       choices: [
         onIt
-          ? ["Release from retainer", () => release(l)]
-          : [`Retain for ${usdf(l.fee)}`, () => retain(l)],
-        ["Back", () => openLawyers()],
+          ? [L("LAWYERS_RELEASE_FROM_RETAINER"), () => release(l)]
+          : [L("LAWYERS_RETAIN_FOR", { USDF: usdf(l.fee) }), () => retain(l)],
+        [FL_I18N.L("WAR_AND_BACK"), () => openLawyers()],
       ],
     });
   }
@@ -171,22 +171,22 @@ que el usuario diga "es mio" no cuenta.
     snd();
     const d = D(),
       cur = retained();
-    sTitle.textContent = "LAWYERS";
+    sTitle.textContent = FL_I18N.L("LAWYERS_LAWYERS");
     if (typeof sSub !== "undefined" && sSub && sSub.style) sSub.style.display = "none";
     sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;";
     sBack.onclick = () => (typeof openActivities === "function" ? openActivities() : screen.classList.remove("open"));
-    let h = `<div class="sec">Your attorney</div>`;
+    let h = `<div class="sec">${FL_I18N.L("LAWYERS_YOUR_ATTORNEY")}</div>`;
     h += cur
-      ? `<div class="row" data-lw="${cur.id}"><img src="act/lawsuit.png" alt=""><div class="t"><b>${esc(cur.name)} <em>(on retainer)</em></b><span>${esc(cur.firm)} · Skill ${cur.skill}/100 · ${usdf(cur.fee)} a year</span></div>${chev()}</div>`
-      : `<div class="row" style="cursor:default"><img src="prison/scale.png" alt=""><div class="t"><b>No lawyer on retainer</b><span>Pick a firm below. The fee is charged every year.</span></div></div>`;
-    h += `<div class="sec">Local firms (${d.list.length})</div>`;
+      ? `<div class="row" data-lw="${cur.id}"><img src="act/lawsuit.png" alt=""><div class="t"><b>${esc(cur.name)} <em>${FL_I18N.L("LAWYERS_ON_RETAINER_2")}</em></b><span>${FL_I18N.L("LAWYERS_SKILL_100_A_YEAR", { ESC: esc(cur.firm), SKILL: cur.skill, USDF: usdf(cur.fee) })}</span></div>${chev()}</div>`
+      : `<div class="row" style="cursor:default"><img src="prison/scale.png" alt=""><div class="t"><b>${FL_I18N.L("LAWYERS_NO_LAWYER_ON_RETAINER")}</b><span>${FL_I18N.L("LAWYERS_PICK_A_FIRM_BELOW_THE")}</span></div></div>`;
+    h += `<div class="sec">${FL_I18N.L("LAWYERS_LOCAL_FIRMS", { LENGTH: d.list.length })}</div>`;
     h += d.list
       .map(
         (l) =>
-          `<div class="row${cur && cur.id === l.id ? " dis" : ""}" data-lw="${l.id}"><img src="act/lawsuit.png" alt=""><div class="t"><b>${esc(l.name)}</b><span>${esc(l.firm)} · Skill ${l.skill}/100 · ${usdf(l.fee)}/yr</span></div>${cur && cur.id === l.id ? "" : chev()}</div>`,
+          `<div class="row${cur && cur.id === l.id ? " dis" : ""}" data-lw="${l.id}"><img src="act/lawsuit.png" alt=""><div class="t"><b>${esc(l.name)}</b><span>${FL_I18N.L("LAWYERS_SKILL_100_YR", { ESC: esc(l.firm), SKILL: l.skill, USDF: usdf(l.fee) })}</span></div>${cur && cur.id === l.id ? "" : chev()}</div>`,
       )
       .join("");
-    h += `<div class="mm-foot" style="padding:10px 14px;text-align:left">A retained lawyer joins your criminal case for free, improves your odds of a dismissal or a not-guilty verdict, and gets you a shorter sentence. They also help in civil lawsuits.</div>`;
+    h += `<div class="mm-foot" style="padding:10px 14px;text-align:left">${FL_I18N.L("LAWYERS_A_RETAINED_LAWYER_JOINS_YOUR")}</div>`;
     sList.innerHTML = h;
     sList.querySelectorAll("[data-lw]").forEach((el) => {
       if (el.classList.contains("dis")) return;
@@ -209,13 +209,13 @@ que el usuario diga "es mio" no cuenta.
         if (!l || d.paidAge === state.age) return;
         if (state.money < l.fee) {
           d.retained = null;
-          say(`I couldn't pay ${l.name}'s ${usdf(l.fee)} retainer, so ${l.firm} dropped me as a client.`);
+          say(L("LAWYERS_I_COULDN_T_PAY_S", { NAME: l.name, USDF: usdf(l.fee), FIRM: l.firm }));
           return;
         }
         state.money -= l.fee;
         d.paidAge = state.age;
         renderStats();
-        say(`I paid ${l.name} ${usdf(l.fee)} to stay on retainer for another year.`);
+        say(L("LAWYERS_I_PAID_TO_STAY_ON", { NAME: l.name, USDF: usdf(l.fee) }));
       } catch (e) {
         console.warn("[lawyers] retainer", e);
       }
@@ -230,9 +230,9 @@ que el usuario diga "es mio" no cuenta.
         if (typeof sTitle !== "undefined" && sTitle.textContent === "ACTIVITIES" && !document.getElementById("flLawRow")) {
           const cur = retained();
           const sub = cur
-            ? `${cur.name} on retainer · Skill ${cur.skill}/100 · ${usdf(cur.fee)}/yr`
-            : "Five local firms · no lawyer on retainer";
-          const html = `<div class="row" id="flLawRow"><img src="act/lawsuit.png" alt=""><div class="t"><b>Lawyers</b><span>${esc(sub)}</span></div>${chev()}</div>`;
+            ? L("LAWYERS_ON_RETAINER_SKILL_100_YR", { NAME: cur.name, SKILL: cur.skill, USDF: usdf(cur.fee) })
+            : L("LAWYERS_FIVE_LOCAL_FIRMS_NO_LAWYER");
+          const html = `<div class="row" id="flLawRow"><img src="act/lawsuit.png" alt=""><div class="t"><b>${FL_I18N.L("MOD_REGISTRY_LAWYERS")}</b><span>${esc(sub)}</span></div>${chev()}</div>`;
           const sur = document.getElementById("actSurrender");
           if (sur) sur.insertAdjacentHTML("beforebegin", html);
           else sList.insertAdjacentHTML("beforeend", html);

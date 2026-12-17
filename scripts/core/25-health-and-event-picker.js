@@ -76,7 +76,7 @@ state.nextDanger = 18 + rnd(8, 20);
 const dangerEvent = (danger) => ({
   min: 18,
   max: 200,
-  kind: "Danger",
+  kind: FL_I18N.L("KID_EVENTS_DANGER"),
   key: "danger:" + danger.t,
   make() {
     const card = {
@@ -102,7 +102,7 @@ const dangerEvent = (danger) => ({
               Health: -rint(15, 35),
               Happiness: -rint(3, 8),
             },
-            `${text} I was badly hurt, but I survived.`,
+            L("HEALTH_AND_I_WAS_BADLY_HURT_BUT", { TEXT: text }),
           );
         },
       ]),
@@ -110,7 +110,7 @@ const dangerEvent = (danger) => ({
     if (window.FL_IS_ARMED && packOn("game-features-v2") && window.FL_IS_ARMED()) {
       // [Game Features v2 pack] armed self-defense
       choices.unshift([
-        "Shoot and defend myself with my firearm",
+        L("HEALTH_AND_SHOOT_AND_DEFEND_MYSELF_WITH"),
         () => {
           if (typeof playSnd == "function") {
             playSnd("buzzer");
@@ -119,7 +119,7 @@ const dangerEvent = (danger) => ({
             {
               Happiness: 15,
             },
-            "I drew my firearm and fired at the attacker in self-defense! They panicked and fled the scene.",
+            L("HEALTH_AND_I_DREW_MY_FIREARM_AND"),
           );
         },
       ]);
@@ -130,55 +130,55 @@ const dangerEvent = (danger) => ({
 });
 const BROKEN_THINGS = [
   "chainsaw",
-  "cell phone",
-  "TV remote",
+  L("HEALTH_AND_CELL_PHONE"),
+  L("HEALTH_AND_TV_REMOTE"),
   "laptop",
-  "flower vase",
-  "reading lamp",
-  "coffee maker",
+  L("HEALTH_AND_FLOWER_VASE"),
+  L("HEALTH_AND_READING_LAMP"),
+  L("HEALTH_AND_COFFEE_MAKER"),
   "blender",
   "sunglasses",
-  "favorite mug",
-  "picture frame",
-  "garden hose",
-  "lawn mower",
-  "leaf blower",
+  L("HEALTH_AND_FAVORITE_MUG"),
+  L("HEALTH_AND_PICTURE_FRAME"),
+  L("HEALTH_AND_GARDEN_HOSE"),
+  L("HEALTH_AND_LAWN_MOWER"),
+  L("HEALTH_AND_LEAF_BLOWER"),
   "tablet",
-  "game console",
+  L("HEALTH_AND_GAME_CONSOLE"),
   "camera",
   "wristwatch",
   "headphones",
   "printer",
   "microwave",
   "toaster",
-  "vacuum cleaner",
-  "hair dryer",
-  "electric drill",
-  "bathroom mirror",
-  "record player",
+  L("HEALTH_AND_VACUUM_CLEANER"),
+  L("HEALTH_AND_HAIR_DRYER"),
+  L("HEALTH_AND_ELECTRIC_DRILL"),
+  L("HEALTH_AND_BATHROOM_MIRROR"),
+  L("HEALTH_AND_RECORD_PLAYER"),
   "guitar",
   "keyboard",
-  "fishing rod",
+  L("HEALTH_AND_FISHING_ROD"),
   "umbrella",
-  "car keys",
-  "smoke detector",
-  "wall clock",
+  L("HEALTH_AND_CAR_KEYS"),
+  L("HEALTH_AND_SMOKE_DETECTOR"),
+  L("HEALTH_AND_WALL_CLOCK"),
   "bookshelf",
-  "ceiling fan",
-  "snow globe",
-  "jewelry box",
+  L("HEALTH_AND_CEILING_FAN"),
+  L("HEALTH_AND_SNOW_GLOBE"),
+  L("HEALTH_AND_JEWELRY_BOX"),
   "telescope",
-  "antique clock",
-  "kitchen scale",
-  "rice cooker",
+  L("HEALTH_AND_ANTIQUE_CLOCK"),
+  L("HEALTH_AND_KITCHEN_SCALE"),
+  L("HEALTH_AND_RICE_COOKER"),
   "bicycle",
-  "computer monitor",
-  "Wi-Fi router",
-  "electric kettle",
-  "flat-screen TV",
-  "hedge trimmer",
-  "air fryer",
-  "robot vacuum",
+  L("HEALTH_AND_COMPUTER_MONITOR"),
+  L("HEALTH_AND_WI_FI_ROUTER"),
+  L("HEALTH_AND_ELECTRIC_KETTLE"),
+  L("HEALTH_AND_FLAT_SCREEN_TV"),
+  L("HEALTH_AND_HEDGE_TRIMMER"),
+  L("HEALTH_AND_AIR_FRYER"),
+  L("HEALTH_AND_ROBOT_VACUUM"),
 ];
 // =================================================================================================
 // 3. CHILDHOOD EVENTS
@@ -198,13 +198,13 @@ const kidCard = (kind, iconSrc, title, desc, choices) =>
 function teethingEvent() {
   const mother = parentsAlive().find((adult) => adult.role === "Mother");
   kidCard(
-    "Childhood",
+    FL_I18N.L("KID_EVENTS_CHILDHOOD"),
     "kid/tooth.png",
-    "Teething",
-    "Your gums hurt, and you're looking for something within reach to chew on to make them feel better.<br><br>What will you grab?",
+    FL_I18N.L("KID_EVENTS_TEETHING"),
+    `${FL_I18N.L("HEALTH_AND_YOUR_GUMS_HURT_AND_YOU")}<br><br>${FL_I18N.L("HEALTH_AND_WHAT_WILL_YOU_GRAB")}`,
     [
       [
-        mother ? "My mother's cell phone" : "My father's cell phone",
+        mother ? L("HEALTH_AND_MY_MOTHER_S_CELL_PHONE") : L("HEALTH_AND_MY_FATHER_S_CELL_PHONE"),
         () => {
           const target = mother || parentsAlive()[0];
           if (target) {
@@ -214,39 +214,39 @@ function teethingEvent() {
             {
               Happiness: 2,
             },
-            `I chewed on my ${mother ? "mother" : "father"}'s cell phone. ${mother ? "She" : "He"} was not happy about the drool.`,
+            L("HEALTH_AND_I_CHEWED_ON_MY_S", { VALUE: mother ? "mother" : "father", VALUE_2: mother ? FL_I18N.L("LIFE_EVENTS_SHE") : "He" }),
           );
         },
       ],
       [
-        "The TV remote",
+        L("HEALTH_AND_THE_TV_REMOTE"),
         () =>
           fx(
             {
               Happiness: 2,
             },
-            "I chewed on the TV remote until it was covered in drool.",
+            L("HEALTH_AND_I_CHEWED_ON_THE_TV"),
           ),
       ],
       [
-        "A Sharpie marker",
+        L("HEALTH_AND_A_SHARPIE_MARKER"),
         () =>
           fx(
             {
               Health: -3,
               Happiness: -1,
             },
-            "I chewed on a Sharpie marker and my whole mouth turned black.",
+            L("HEALTH_AND_I_CHEWED_ON_A_SHARPIE"),
           ),
       ],
       [
-        "Rubber chew ring",
+        L("HEALTH_AND_RUBBER_CHEW_RING"),
         () =>
           fx(
             {
               Happiness: 5,
             },
-            "I chewed on a rubber chew ring. My gums felt much better.",
+            L("HEALTH_AND_I_CHEWED_ON_A_RUBBER"),
           ),
       ],
     ],
@@ -263,15 +263,15 @@ function integrityEvent() {
           ? "mother"
           : "father"
         : "parents";
-  const possessive = who === "parents" ? "my parents'" : `my ${who}'s`;
+  const possessive = who === "parents" ? L("HEALTH_AND_MY_PARENTS") : `my ${who}'s`;
   kidCard(
-    "Childhood",
+    FL_I18N.L("KID_EVENTS_CHILDHOOD"),
     "kid/face-flushed.png",
-    "Integrity",
-    `You broke ${who === "parents" ? "your parents'" : `your ${who}'s`} ${broken} while you were playing.<br><br>What will you do?`,
+    FL_I18N.L("LIFE_AND_INTEGRITY"),
+    `${FL_I18N.L("HEALTH_AND_YOU_BROKE_WHILE_YOU_WERE", { L: who === "parents" ? L("HEALTH_AND_YOUR_PARENTS") : `your ${who}'s`, BROKEN: broken })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     [
       [
-        "Admit that I broke it",
+        L("LIFE_AND_ADMIT_THAT_I_BROKE_IT"),
         () => {
           parents.forEach((adult) => (adult.rel = clamp(adult.rel + rint(0, 2))));
           const pronoun = who === "parents" ? "their" : parents[0].gender === "f" ? "her" : "his";
@@ -279,12 +279,12 @@ function integrityEvent() {
             {
               Happiness: -2,
             },
-            `I admitted to ${who === "parents" ? "my parents" : `my ${who}`} that I broke ${pronoun} ${broken}. ${who === "parents" ? "They were" : parents[0].gender === "f" ? "She was" : "He was"} glad I told the truth.`,
+            L("HEALTH_AND_I_ADMITTED_TO_THAT_I", { VALUE: who === "parents" ? L("HEALTH_AND_MY_PARENTS_2") : `my ${who}`, PRONOUN: pronoun, BROKEN: broken, VALUE_2: who === "parents" ? L("HEALTH_AND_THEY_WERE") : parents[0].gender === "f" ? L("HEALTH_AND_SHE_WAS") : L("HEALTH_AND_HE_WAS") }),
           );
         },
       ],
       [
-        "It wasn't me",
+        L("LIFE_AND_IT_WASN_T_ME"),
         () => {
           const caught = chance(0.55);
           parents.forEach((adult) => (adult.rel = clamp(adult.rel - (caught ? rint(8, 15) : rint(2, 5)))));
@@ -293,14 +293,14 @@ function integrityEvent() {
               {
                 Happiness: -4,
               },
-              `I lied about breaking ${possessive} ${broken}, but they figured out it was me. They're disappointed in me.`,
+              L("HEALTH_AND_I_LIED_ABOUT_BREAKING_BUT", { POSSESSIVE: possessive, BROKEN: broken }),
             );
           } else {
             return fx(
               {
                 Happiness: -1,
               },
-              `I lied about breaking ${possessive} ${broken}. They didn't believe me and trust me a little less now.`,
+              L("HEALTH_AND_I_LIED_ABOUT_BREAKING_THEY", { POSSESSIVE: possessive, BROKEN: broken }),
             );
           }
         },
@@ -327,7 +327,7 @@ const EYE_PAIRS = [
 ];
 const healthCard = (item) => {
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">Healthcare</div>${item}</div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("HEALTH_AND_HEALTHCARE")}</div>${item}</div>`;
   if (!evWrap.classList.contains("open")) {
     play("scenario");
   }
@@ -338,8 +338,8 @@ function eyesightIntro() {
   const mother = parentsAlive().find((adult) => adult.role === "Mother");
   const guardian = mother || parentsAlive()[0];
   notice(
-    "Eyesight",
-    `${guardian ? `Your ${guardian.role === "Mother" ? "mother" : "father"} is` : "Your teacher is"} concerned with your eyesight and is taking you for an eye exam at the optometrist.`,
+    FL_I18N.L("HEALTH_AND_EYESIGHT"),
+    L("HEALTH_AND_CONCERNED_WITH_YOUR_EYESIGHT_AND", { VALUE: guardian ? L("HEALTH_AND_YOUR_IS", { VALUE: guardian.role === "Mother" ? "mother" : "father" }) : L("HEALTH_AND_YOUR_TEACHER_IS") }),
     () => setTimeout(eyeExam, 250),
     true,
   );
@@ -347,7 +347,10 @@ function eyesightIntro() {
 function eyeExam() {
   state.eyeExam = state.age;
   healthCard(
-    `<h4><img src="kid/eye.png" alt=""><span>Eye Exam</span></h4>\n      <div class="lead">Start the test and then tap the letter or number that's different than the others before time runs out!</div>\n      <div class="eye-grid">${"<span>?</span>".repeat(169)}</div><div class="eye-time"></div>\n      <button class="jm-apply ev-btn hr-green" id="eyeGo">Start</button><div class="eye-skip" id="eyeSkip">Forget it, I need glasses</div>`,
+    `<h4><img src="kid/eye.png" alt=""><span>${FL_I18N.L("HEALTH_AND_EYE_EXAM")}</span></h4>
+      <div class="lead">${FL_I18N.L("HEALTH_AND_START_THE_TEST_AND_THEN")}</div>
+      <div class="eye-grid">${"<span>?</span>".repeat(169)}</div><div class="eye-time"></div>
+      <button class="jm-apply ev-btn hr-green" id="eyeGo">${FL_I18N.L("HEALTH_AND_START")}</button><div class="eye-skip" id="eyeSkip">${FL_I18N.L("HEALTH_AND_FORGET_IT_I_NEED_GLASSES")}</div>`,
   );
   const grid = ev.querySelector(".eye-grid");
   const cells = [...grid.children];
@@ -372,13 +375,13 @@ function eyeExam() {
         () => {
           finish();
           if (correct) {
-            say("I passed my eye exam with perfect vision.");
-            notice("Eagle eyes", "You passed your eye exam with flying colors!");
+            say(L("HEALTH_AND_I_PASSED_MY_EYE_EXAM"));
+            notice(L("HEALTH_AND_EAGLE_EYES"), L("HEALTH_AND_YOU_PASSED_YOUR_EYE_EXAM"));
           } else {
-            say("I failed my eye exam and got a prescription for glasses.");
+            say(L("HEALTH_AND_I_FAILED_MY_EYE_EXAM"));
             notice(
-              "Blind as a bat",
-              "You failed your eye exam and have been issued a prescription for eyeglasses!",
+              L("HEALTH_AND_BLIND_AS_A_BAT"),
+              L("HEALTH_AND_YOU_FAILED_YOUR_EYE_EXAM"),
               optometrist,
             );
           }
@@ -399,12 +402,12 @@ function eyeExam() {
     document.getElementById("eyeGo").remove();
     let secondsLeft = 5;
     const tick = () => {
-      timeLabel.textContent = `Time remaining: ${secondsLeft} second${secondsLeft === 1 ? "" : "s"}`;
+      timeLabel.textContent = L("HEALTH_AND_TIME_REMAINING_SECOND", { SECONDS_LEFT: secondsLeft, VALUE: secondsLeft === 1 ? "" : "s" });
     };
     tick();
     timer = setInterval(() => {
       if (--secondsLeft <= 0) {
-        timeLabel.textContent = "Time remaining: 0 seconds";
+        timeLabel.textContent = L("HEALTH_AND_TIME_REMAINING_0_SECONDS");
         choose(false);
       } else {
         tick();
@@ -415,7 +418,7 @@ function eyeExam() {
     if (!answered) {
       answered = true;
       finish();
-      say("I gave up on the eye exam and got a prescription for glasses.");
+      say(L("HEALTH_AND_I_GAVE_UP_ON_THE"));
       setTimeout(optometrist, 250);
     }
   };
@@ -429,7 +432,9 @@ function optometrist() {
   let layerIndex = 0;
   const mood = state.stats.Happiness < 25 ? "sad" : state.stats.Happiness < 40 ? "angry" : "happy";
   healthCard(
-    '<h4><img src="kid/eye.png" alt=""><span>Optometrist</span></h4><div class="lead">Pick out some glasses today!</div>\n      <div class="acc-prev"><span class="acc-arrow l" id="optL"></span><canvas width="250" height="250" id="optCv"></canvas><span class="acc-arrow r" id="optR"></span></div>\n      <button class="jm-apply ev-btn" id="optGo">Select this look</button>',
+    `<h4><img src="kid/eye.png" alt=""><span>${FL_I18N.L("HEALTH_AND_OPTOMETRIST")}</span></h4><div class="lead">${FL_I18N.L("HEALTH_AND_PICK_OUT_SOME_GLASSES_TODAY")}</div>
+      <div class="acc-prev"><span class="acc-arrow l" id="optL"></span><canvas width="250" height="250" id="optCv"></canvas><span class="acc-arrow r" id="optR"></span></div>
+      <button class="jm-apply ev-btn" id="optGo">${FL_I18N.L("HAIR_AND_SELECT_THIS_LOOK")}</button>`,
   );
   ev.style.overflow = "visible";
   const ctx = document.getElementById("optCv").getContext("2d");
@@ -471,8 +476,8 @@ function optometrist() {
     state.look.glasses = layers[layerIndex];
     state.glasses = true;
     renderAvatar();
-    say("I picked out some glasses at the optometrist.");
-    notice("Should I get transitions?", "You picked out some glasses at the optometrist.");
+    say(L("HEALTH_AND_I_PICKED_OUT_SOME_GLASSES"));
+    notice(L("HEALTH_AND_SHOULD_I_GET_TRANSITIONS"), L("HEALTH_AND_YOU_PICKED_OUT_SOME_GLASSES"));
   };
   draw();
 }
@@ -480,48 +485,48 @@ function optometrist() {
 // 5. CLASSMATES, CRUSHES AND BREAKUPS
 // =================================================================================================
 const CM_ACTIVITY = [
-  "Magic Club",
-  "Drama Club",
-  "Band",
-  "Chess Club",
-  "Debate Team",
-  "Soccer",
-  "Basketball",
-  "Cheerleading",
-  "Student Council",
-  "Art Club",
-  "Robotics Club",
-  "Choir",
-  "Yearbook",
-  "Track & Field",
-  "Swim Team",
-  "Science Club",
-  "Gaming Club",
-  "Volleyball",
+  L("HEALTH_AND_MAGIC_CLUB"),
+  L("HEALTH_AND_DRAMA_CLUB"),
+  FL_I18N.L("HEALTH_AND_BAND"),
+  L("KID_EVENTS_CHESS_CLUB"),
+  L("HEALTH_AND_DEBATE_TEAM"),
+  FL_I18N.L("RELATIONSHIPS_AND_SOCCER"),
+  FL_I18N.L("RELATIONSHIPS_AND_BASKETBALL"),
+  FL_I18N.L("HEALTH_AND_CHEERLEADING"),
+  L("HEALTH_AND_STUDENT_COUNCIL"),
+  L("HEALTH_AND_ART_CLUB"),
+  L("KID_SOCIAL_ROBOTICS_CLUB"),
+  FL_I18N.L("HEALTH_AND_CHOIR"),
+  FL_I18N.L("HEALTH_AND_YEARBOOK"),
+  L("HEALTH_AND_TRACK_FIELD"),
+  L("HEALTH_AND_SWIM_TEAM"),
+  L("HEALTH_AND_SCIENCE_CLUB"),
+  L("HEALTH_AND_GAMING_CLUB"),
+  FL_I18N.L("HEALTH_AND_VOLLEYBALL"),
 ];
 const CM_CLIQUE = {
   f: [
-    "Mean Girls",
-    "Nerds",
-    "Goths",
-    "Preps",
-    "Band Geeks",
-    "Theater Kids",
-    "Popular Kids",
-    "Artsy Kids",
-    "Loners",
+    L("HEALTH_AND_MEAN_GIRLS"),
+    FL_I18N.L("HEALTH_AND_NERDS"),
+    FL_I18N.L("HEALTH_AND_GOTHS"),
+    FL_I18N.L("HEALTH_AND_PREPS"),
+    L("HEALTH_AND_BAND_GEEKS"),
+    L("HEALTH_AND_THEATER_KIDS"),
+    L("HEALTH_AND_POPULAR_KIDS"),
+    L("HEALTH_AND_ARTSY_KIDS"),
+    FL_I18N.L("HEALTH_AND_LONERS"),
   ],
   m: [
-    "Jocks",
-    "Nerds",
-    "Goths",
-    "Preps",
-    "Band Geeks",
-    "Skaters",
-    "Theater Kids",
-    "Gamers",
-    "Popular Kids",
-    "Loners",
+    FL_I18N.L("HEALTH_AND_JOCKS"),
+    FL_I18N.L("HEALTH_AND_NERDS"),
+    FL_I18N.L("HEALTH_AND_GOTHS"),
+    FL_I18N.L("HEALTH_AND_PREPS"),
+    L("HEALTH_AND_BAND_GEEKS"),
+    FL_I18N.L("HEALTH_AND_SKATERS"),
+    L("HEALTH_AND_THEATER_KIDS"),
+    FL_I18N.L("HEALTH_AND_GAMERS"),
+    L("HEALTH_AND_POPULAR_KIDS"),
+    FL_I18N.L("HEALTH_AND_LONERS"),
   ],
 };
 const crushGender = () =>
@@ -550,7 +555,7 @@ function loveInterestEvent() {
   classmate.activity ??= any(CM_ACTIVITY);
   classmate.clique ??= any(CM_CLIQUE[classmate.g]);
   openEvent({
-    kind: "Classmate",
+    kind: FL_I18N.L("SALON_SURGERY_CLASSMATE"),
     make: () => ({
       who: `${classmate.first} ${classmate.last}`,
       av: "1f464",
@@ -560,23 +565,23 @@ function loveInterestEvent() {
         age: age,
       },
       iconSrc: "emoji/2764-fe0f.png",
-      title: "Love Interest",
-      desc: `Your classmate, ${classmate.first}, has asked you out.`,
+      title: L("HEALTH_AND_LOVE_INTEREST"),
+      desc: L("HEALTH_AND_YOUR_CLASSMATE_HAS_ASKED_YOU", { FIRST: classmate.first }),
       table: [
-        ["Name", `${classmate.first} ${classmate.last}`],
-        ["Gender", classmate.g === "f" ? "Female" : "Male"],
-        ["Age", age],
-        ["Activity", classmate.activity],
-        ["Clique", classmate.clique],
+        [FL_I18N.L("WAR_AND_NAME"), `${classmate.first} ${classmate.last}`],
+        [FL_I18N.L("WAR_AND_GENDER_2"), classmate.g === "f" ? FL_I18N.L("WAR_AND_FEMALE") : FL_I18N.L("WAR_AND_MALE")],
+        [FL_I18N.L("GAME_HTML_AGE"), age],
+        [FL_I18N.L("MONEY_AND_ACTIVITY"), classmate.activity],
+        [FL_I18N.L("HEALTH_AND_CLIQUE"), classmate.clique],
       ],
       bars: [
-        ["Looks", classmate.looks],
-        ["Grades", classmate.grades],
-        ["Popularity", classmate.pop],
+        [FL_I18N.L("LIFE_EVENTS_LOOKS"), classmate.looks],
+        [FL_I18N.L("JOBS_AND_GRADES"), classmate.grades],
+        [FL_I18N.L("WAR_AND_POPULARITY"), classmate.pop],
       ],
       choices: [
         [
-          `Start going out with ${objPronoun}`,
+          L("HEALTH_AND_START_GOING_OUT_WITH", { OBJ_PRONOUN: objPronoun }),
           () => {
             const newLover = {
               first: classmate.first,
@@ -586,9 +591,9 @@ function loveInterestEvent() {
               ageOffset: age - state.age,
               look: classmate.look,
               rel: rint(55, 80),
-              sexuality: "Straight",
-              job: "Student",
-              house: "Lives with parents",
+              sexuality: FL_I18N.L("WAR_AND_STRAIGHT"),
+              job: FL_I18N.L("RELATIONSHIPS_AND_STUDENT"),
+              house: L("RELATIONSHIPS_AND_LIVES_WITH_PARENTS"),
               celeb: false,
               looks: classmate.looks,
               smarts: rint(5, 100),
@@ -599,28 +604,28 @@ function loveInterestEvent() {
                 relig: rint(0, 100),
                 gen: rint(0, 100),
                 edu: eduFor(age),
-                job: "Student",
-                marital: "Single",
+                job: FL_I18N.L("RELATIONSHIPS_AND_STUDENT"),
+                marital: FL_I18N.L("RELATIONSHIPS_AND_SINGLE"),
               },
             };
             classmate.rel = clamp(classmate.rel + 15);
             const added = addLover(newLover);
             return {
-              msg: `My classmate, ${classmate.first}, asked me out. I started going out with ${objPronoun}.`,
-              title: "Class mating",
-              text: `You are now going out with your classmate, ${classmate.first} ${classmate.last}.${added}`,
+              msg: L("HEALTH_AND_MY_CLASSMATE_ASKED_ME_OUT", { FIRST: classmate.first, OBJ_PRONOUN: objPronoun }),
+              title: L("HEALTH_AND_CLASS_MATING"),
+              text: L("HEALTH_AND_YOU_ARE_NOW_GOING_OUT", { FIRST: classmate.first, LAST: classmate.last, ADDED: added }),
             };
           },
         ],
         [
-          `Reject ${objPronoun}`,
+          FL_I18N.L("HEALTH_AND_REJECT", { OBJ_PRONOUN: objPronoun }),
           () => {
             classmate.rel = clamp(classmate.rel - rint(5, 15));
             return fx(
               {
                 Happiness: -1,
               },
-              `My classmate, ${classmate.first}, asked me out. I rejected ${objPronoun}.`,
+              L("HEALTH_AND_MY_CLASSMATE_ASKED_ME_OUT_2", { FIRST: classmate.first, OBJ_PRONOUN: objPronoun }),
             );
           },
         ],
@@ -649,12 +654,12 @@ function breakupEvent(lover, extra = "") {
         age: loverAge(lover),
       },
       iconSrc: "emoji/1f494.png",
-      title: "Break Up",
-      desc: `Your ${loverKind.toLowerCase()}, ${lover.first}, wants to break up with you.${extra ? `<br><br>${extra}` : ""}<br><br>What will you do?`,
+      title: L("RELATIONSHIPS_AND_BREAK_UP"),
+      desc: `${FL_I18N.L("HEALTH_AND_YOUR_WANTS_TO_BREAK_UP", { TO_LOWER_CASE: loverKind.toLowerCase(), FIRST: lover.first, VALUE: extra ? `<br><br>${extra}` : "" })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       angry: true,
       choices: [
         [
-          `Wish ${possessive} well`,
+          L("HEALTH_AND_WISH_WELL", { POSSESSIVE: possessive }),
           () => {
             toEx(lover);
             fx(
@@ -664,22 +669,22 @@ function breakupEvent(lover, extra = "") {
               "",
             );
             return {
-              msg: `${lover.first} broke up with me. I wished ${possessive} well.`,
-              title: "Moving on",
-              text: `You wished ${lover.first} well.<br><br>You two are no longer together.`,
+              msg: L("HEALTH_AND_BROKE_UP_WITH_ME_I", { FIRST: lover.first, POSSESSIVE: possessive }),
+              title: L("LIFE_AND_MOVING_ON"),
+              text: `${FL_I18N.L("HEALTH_AND_YOU_WISHED_WELL", { FIRST: lover.first })}<br><br>${FL_I18N.L("HEALTH_AND_YOU_TWO_ARE_NO_LONGER")}`,
             };
           },
         ],
         [
-          `Beg ${possessive} to stay`,
+          L("HEALTH_AND_BEG_TO_STAY", { POSSESSIVE: possessive }),
           () => {
             if (chance(stayOdds)) {
               lover.rel = clamp(lover.rel + 5);
               lover.neglectYears = 0;
               return {
-                msg: `I begged ${lover.first} to stay with me. ${subject} changed ${pronoun} mind.`,
-                title: "No shame",
-                text: `You begged ${lover.first} to stay with you.<br><br>${subject} decided to stay with you.`,
+                msg: L("HEALTH_AND_I_BEGGED_TO_STAY_WITH", { FIRST: lover.first, SUBJECT: subject, PRONOUN: pronoun }),
+                title: L("HEALTH_AND_NO_SHAME"),
+                text: `${FL_I18N.L("HEALTH_AND_YOU_BEGGED_TO_STAY_WITH", { FIRST: lover.first })}<br><br>${FL_I18N.L("HEALTH_AND_DECIDED_TO_STAY_WITH_YOU", { SUBJECT: subject })}`,
               };
             }
             toEx(lover);
@@ -690,14 +695,14 @@ function breakupEvent(lover, extra = "") {
               "",
             );
             return {
-              msg: `I begged ${lover.first} to stay with me, but ${subjectLower} left me anyway.`,
-              title: "No shame",
-              text: `You begged ${lover.first} to stay with you.<br><br>${subject} left you anyway.`,
+              msg: L("HEALTH_AND_I_BEGGED_TO_STAY_WITH_2", { FIRST: lover.first, SUBJECT_LOWER: subjectLower }),
+              title: L("HEALTH_AND_NO_SHAME"),
+              text: `${FL_I18N.L("HEALTH_AND_YOU_BEGGED_TO_STAY_WITH", { FIRST: lover.first })}<br><br>${FL_I18N.L("HEALTH_AND_LEFT_YOU_ANYWAY", { SUBJECT: subject })}`,
             };
           },
         ],
         [
-          `Insult ${possessive} one last time`,
+          L("HEALTH_AND_INSULT_ONE_LAST_TIME", { POSSESSIVE: possessive }),
           () => {
             toEx(lover);
             fx(
@@ -708,17 +713,17 @@ function breakupEvent(lover, extra = "") {
             );
             const insult = pickR(INSULTS);
             return {
-              msg: `${lover.first} broke up with me. I called ${possessive} ${insult} on the way out.`,
-              title: "Parting words",
-              text: `You called ${lover.first} ${insult} one last time.`,
+              msg: L("HEALTH_AND_BROKE_UP_WITH_ME_I_2", { FIRST: lover.first, POSSESSIVE: possessive, INSULT: insult }),
+              title: L("HEALTH_AND_PARTING_WORDS"),
+              text: L("HEALTH_AND_YOU_CALLED_ONE_LAST_TIME", { FIRST: lover.first, INSULT: insult }),
             };
           },
         ],
         [
-          `Lunge at ${possessive}`,
+          L("HEALTH_AND_LUNGE_AT", { POSSESSIVE: possessive }),
           () => {
             setTimeout(() => attackPartner(lover, loverKind.toLowerCase()), 80);
-            return `${lover.first} wanted to break up with me.`;
+            return L("HEALTH_AND_WANTED_TO_BREAK_UP_WITH", { FIRST: lover.first });
           },
         ],
       ],
@@ -729,17 +734,17 @@ function breakupEvent(lover, extra = "") {
 // 6. ATTACKING A PARTNER
 // =================================================================================================
 const ATTACK_MOVES = [
-  "Uppercut",
-  "Punch",
-  "Slap",
-  "Kick",
-  "Karate kick",
-  "Headbutt",
-  "Elbow strike",
-  "Body slam",
-  "Haymaker",
-  "Knee strike",
-  "Choke slam",
+  FL_I18N.L("22B_NIGHTLIFE_UPPERCUT"),
+  FL_I18N.L("22B_NIGHTLIFE_PUNCH"),
+  FL_I18N.L("22B_NIGHTLIFE_SLAP"),
+  FL_I18N.L("MONEY_AND_KICK"),
+  L("HEALTH_AND_KARATE_KICK"),
+  FL_I18N.L("22B_NIGHTLIFE_HEADBUTT"),
+  L("HEALTH_AND_ELBOW_STRIKE"),
+  L("HEALTH_AND_BODY_SLAM"),
+  FL_I18N.L("22B_NIGHTLIFE_HAYMAKER"),
+  L("HEALTH_AND_KNEE_STRIKE"),
+  L("HEALTH_AND_CHOKE_SLAM"),
 ];
 const ATTACK_TARGETS = [
   "throat",
@@ -769,10 +774,14 @@ const ATTACK_FOLLOW = [
 ];
 function attackPartner(partner, relation) {
   const possessive = herOf(partner);
-  const capPossessive = partner.g === "f" ? "Her" : "His";
+  const capPossessive = partner.g === "f" ? FL_I18N.L("WAR_AND_HER") : FL_I18N.L("WAR_AND_HIS");
   const subject = sheOf(partner);
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">Conflict</div><h4><img src="kid/fist.png" alt=""><span>Attack</span></h4>\n      <div class="lead">How will you attack your ${relation}, ${partner.first}?</div>\n      <label class="hr-lab">Pick your move:</label><div class="hr-sel"><select id="atMove">${ATTACK_MOVES.map((name) => `<option>${name}</option>`).join("")}</select></div>\n      <label class="hr-lab">Pick your target:</label><div class="hr-sel"><select id="atTarget">${ATTACK_TARGETS.map((name) => `<option value="${name}">${capPossessive} ${name}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="atGo">Attack ${possessive}</button></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("WAR_AND_CONFLICT")}</div><h4><img src="kid/fist.png" alt=""><span>${FL_I18N.L("CRIME_AND_ATTACK_2")}</span></h4>
+      <div class="lead">${FL_I18N.L("HEALTH_AND_HOW_WILL_YOU_ATTACK_YOUR", { RELATION: relation, FIRST: partner.first })}</div>
+      <label class="hr-lab">${FL_I18N.L("CRIME_AND_PICK_YOUR_MOVE")}</label><div class="hr-sel"><select id="atMove">${ATTACK_MOVES.map((name) => `<option>${name}</option>`).join("")}</select></div>
+      <label class="hr-lab">${FL_I18N.L("CRIME_AND_PICK_YOUR_TARGET")}</label><div class="hr-sel"><select id="atTarget">${ATTACK_TARGETS.map((name) => `<option value="${name}">${capPossessive} ${name}</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="atGo">${FL_I18N.L("HEALTH_AND_ATTACK", { POSSESSIVE: possessive })}</button></div>`;
   evWrap.classList.add("open");
   document.getElementById("atGo").onclick = () => {
     const move = document.getElementById("atMove").value;
@@ -795,35 +804,35 @@ function attackPartner(partner, relation) {
           .replace(/\{himself\}/g, partner.g === "f" ? "herself" : "himself")
       : "";
     say(
-      `I attacked my ${relation}, ${partner.first}, after ${partner.g === "f" ? "she" : "he"} tried to break up with me.`,
+      L("HEALTH_AND_I_ATTACKED_MY_AFTER_TRIED", { RELATION: relation, FIRST: partner.first, VALUE: partner.g === "f" ? "she" : "he" }),
     );
     notice(
-      "More where that came from",
-      `You delivered ${article} ${move.toLowerCase()} to your ${relation}, ${partner.first}'s, ${targetName}!${followUp}`,
+      L("HEALTH_AND_MORE_WHERE_THAT_CAME_FROM"),
+      L("HEALTH_AND_YOU_DELIVERED_TO_YOUR_S", { ARTICLE: article, TO_LOWER_CASE: move.toLowerCase(), RELATION: relation, FIRST: partner.first, TARGET_NAME: targetName, FOLLOW_UP: followUp }),
       () => {
         if (chance(0.5)) {
-          say(`${partner.first} called the cops on me.`);
-          notice("What a snitch", `${subject} called the cops on you!`, () => arrest("assault"));
+          say(L("HEALTH_AND_CALLED_THE_COPS_ON_ME", { FIRST: partner.first }));
+          notice(L("RELATIONSHIPS_AND_WHAT_A_SNITCH"), L("22B_NIGHTLIFE_CALLED_THE_COPS_ON_YOU", { SUBJECT: subject }), () => arrest("assault"));
         }
       },
       false,
-      `<div class="ev-bars nb"><b>Damage</b><i><u style="width:${damage}%;background:#b3261e"></u></i></div>`,
+      `<div class="ev-bars nb"><b>${FL_I18N.L("ERA_ACTIVITIES_DAMAGE")}</b><i><u style="width:${damage}%;background:#b3261e"></u></i></div>`,
     );
   };
 }
 // =================================================================================================
 // 7. ILLNESS CARDS AND THE AGE CHECK
 // =================================================================================================
-function illnessCard(icon, title, lead, tag = "Illness") {
+function illnessCard(icon, title, lead, tag = FL_I18N.L("HEALTH_AND_ILLNESS")) {
   ev.classList.remove("death18");
   ev.innerHTML = `<div class="jcw" data-green><div class="jm-tag" style="margin-top:12px">${tag}</div><h4>${icon.startsWith("<") ? icon : `<img src="${icon}" alt="">`}<span>${title}</span></h4>\n      <div class="lead">${lead}</div><button class="jm-apply ev-btn hr-green" id="illOk">OK</button></div>`;
   document.getElementById("illOk").onclick = () => evWrap.classList.remove("open");
   evWrap.classList.add("open");
 }
-function curedCard(lead, tag = "Illness") {
+function curedCard(lead, tag = FL_I18N.L("HEALTH_AND_ILLNESS")) {
   snapClose();
   play("boost");
-  illnessCard("found/dove.png", "Cured", lead, tag);
+  illnessCard("found/dove.png", FL_I18N.L("HEALTH_AND_CURED"), lead, tag);
 }
 document.getElementById("ageBtn").addEventListener("click", () => {
   if (state.dead || state.prison) {
@@ -892,15 +901,15 @@ function sadWatch() {
             since: state.age,
             famYears: [],
           };
-          say("I was diagnosed with depression.");
+          say(L("HEALTH_AND_I_WAS_DIAGNOSED_WITH_DEPRESSION"));
           queuePopup(() =>
-            illnessCard("kid/face-crying.png", "Depression", "You are suffering from depression."),
+            illnessCard("kid/face-crying.png", FL_I18N.L("HEALTH_AND_DEPRESSION"), L("HEALTH_AND_YOU_ARE_SUFFERING_FROM_DEPRESSION")),
           );
         }
       }
       if (
         state.age >= 8 &&
-        !hasIll("Anxiety") &&
+        !hasIll(FL_I18N.L("HEALTH_AND_ANXIETY")) &&
         (happiness < 25 || mind.mh < 20 || mind.ins >= 65) &&
         state.sadAnx !== state.age
       ) {
@@ -919,7 +928,7 @@ const depressionCheck = () => {
   const level = Math.min(state.stats.Happiness, mindOf().mh + 5);
   if (state.depressed) {
     if (level >= 60) {
-      return recoverDepression("I got my happiness back and recovered from depression.");
+      return recoverDepression(L("HEALTH_AND_I_GOT_MY_HAPPINESS_BACK"));
     } else {
       state.stats.Happiness = clamp(state.stats.Happiness - rint(1, 4));
       renderStats();
@@ -931,14 +940,14 @@ const depressionCheck = () => {
       since: state.age,
       famYears: [],
     };
-    say("I was diagnosed with depression.");
-    queuePopup(() => illnessCard("kid/face-crying.png", "Depression", "You are suffering from depression."));
+    say(L("HEALTH_AND_I_WAS_DIAGNOSED_WITH_DEPRESSION"));
+    queuePopup(() => illnessCard("kid/face-crying.png", FL_I18N.L("HEALTH_AND_DEPRESSION"), L("HEALTH_AND_YOU_ARE_SUFFERING_FROM_DEPRESSION")));
   }
 };
 function recoverDepression(reason) {
   state.depressed = null;
   say(reason);
-  queuePopup(() => curedCard("You are no longer suffering from depression."));
+  queuePopup(() => curedCard(L("HEALTH_AND_YOU_ARE_NO_LONGER_SUFFERING")));
 }
 document.getElementById("ageBtn").addEventListener("click", () => setTimeout(depressionCheck, 200));
 // =================================================================================================
@@ -1007,7 +1016,7 @@ const STDS = {
     cure: 0.9,
     fatal: 0,
     drain: [1, 2],
-    sym: "It burns when you pee.",
+    sym: L("HEALTH_AND_IT_BURNS_WHEN_YOU_PEE"),
   },
   Gonorrhea: {
     odds: 0.05,
@@ -1015,7 +1024,7 @@ const STDS = {
     cure: 0.85,
     fatal: 0,
     drain: [1, 3],
-    sym: "You have a strange discharge and it burns when you pee.",
+    sym: L("HEALTH_AND_YOU_HAVE_A_STRANGE_DISCHARGE"),
   },
   Syphilis: {
     odds: 0.025,
@@ -1023,7 +1032,7 @@ const STDS = {
     cure: 0.8,
     fatal: 0.01,
     drain: [2, 4],
-    sym: "You found a painless sore and a rash on your hands.",
+    sym: L("HEALTH_AND_YOU_FOUND_A_PAINLESS_SORE"),
   },
   Herpes: {
     odds: 0.04,
@@ -1032,7 +1041,7 @@ const STDS = {
     fatal: 0,
     drain: [0, 1],
     chronic: true,
-    sym: "You have painful blisters down there.",
+    sym: L("HEALTH_AND_YOU_HAVE_PAINFUL_BLISTERS_DOWN"),
   },
   "Hepatitis B": {
     odds: 0.015,
@@ -1041,7 +1050,7 @@ const STDS = {
     fatal: 0.02,
     drain: [2, 4],
     chronic: true,
-    sym: "Your skin and eyes have turned a little yellow.",
+    sym: L("HEALTH_AND_YOUR_SKIN_AND_EYES_HAVE"),
   },
   HIV: {
     odds: 0.012,
@@ -1381,11 +1390,11 @@ const ILL_WORDS = {
   "Hepatitis A": "hepatitis A",
   "Hepatitis B": "hepatitis B",
   "Hepatitis C": "hepatitis C",
-  "Lyme Disease": "Lyme disease",
-  "Alzheimer's Disease": "Alzheimer's disease",
-  ADHD: "ADHD",
+  "Lyme Disease": L("HEALTH_AND_LYME_DISEASE"),
+  "Alzheimer's Disease": L("HEALTH_AND_ALZHEIMER_S_DISEASE"),
+  ADHD: FL_I18N.L("HEALTH_AND_ADHD"),
   OCD: "OCD",
-  PTSD: "PTSD",
+  PTSD: FL_I18N.L("HEALTH_AND_PTSD"),
   Mono: "mono",
 };
 const illWord = (name) => ILL_WORDS[name] || name.toLowerCase();
@@ -1422,13 +1431,13 @@ function payMedical(fromParents, ledger) {
     return fromParents;
   }
 }
-const billLabel = (amount) => (freeCare() ? "Free (public healthcare)" : usd(amount));
+const billLabel = (amount) => (freeCare() ? L("HEALTH_AND_FREE_PUBLIC_HEALTHCARE") : usd(amount));
 const canPay = (amount) => !amount || freeCare() || parentsPay() || state.money >= amount;
 function cantAffordCard(ill, cost) {
-  say(`I couldn't afford treatment for my ${illWord(ill.name)}.`);
+  say(L("HEALTH_AND_I_COULDN_T_AFFORD_TREATMENT", { ILL_WORD: illWord(ill.name) }));
   notice(
-    "Medical Treatment",
-    `Your doctor has recommended treatment for your ${illWord(ill.name)}.<br><br><b>Treatment Cost:</b> ${usd(cost)}<br><b>Available Balance:</b> ${usd(state.money)}<br><br>You cannot afford this medical treatment.`,
+    L("HEALTH_AND_MEDICAL_TREATMENT"),
+    `${FL_I18N.L("HEALTH_AND_YOUR_DOCTOR_HAS_RECOMMENDED_TREATMENT", { ILL_WORD: illWord(ill.name) })}<br><br><b>${FL_I18N.L("HEALTH_AND_TREATMENT_COST")}</b> ${usd(cost)}<br><b>${FL_I18N.L("HEALTH_AND_AVAILABLE_BALANCE")}</b> ${usd(state.money)}<br><br>${FL_I18N.L("HEALTH_AND_YOU_CANNOT_AFFORD_THIS_MEDICAL")}`,
     null,
     true,
   );
@@ -1459,11 +1468,11 @@ function seriousIllnessEvent() {
   });
   state.stats.Health = clamp(state.stats.Health - rint(3, 10));
   renderStats();
-  say(`I was diagnosed with ${illWord(illName)}.`);
+  say(L("HEALTH_AND_I_WAS_DIAGNOSED_WITH", { ILL_WORD: illWord(illName) }));
   illnessCard(
     "health/face-sick.png",
     illName,
-    `You are suffering from ${illWord(illName)}.${info.fatal >= 0.5 ? "<br><br>This is serious. You should see a doctor right away." : ""}`,
+    L("HEALTH_AND_YOU_ARE_SUFFERING_FROM", { ILL_WORD: illWord(illName), VALUE: info.fatal >= 0.5 ? `<br><br>${FL_I18N.L("HEALTH_AND_THIS_IS_SERIOUS_YOU_SHOULD")}` : "" }),
   );
 }
 function catchSTDs(safe) {
@@ -1488,92 +1497,92 @@ function catchSTDs(safe) {
   return stds;
 }
 const COMMON_ILLS = [
-  ["Common Cold", 1, 120, 10, [0, 1], 1, 60],
-  ["Flu", 1, 120, 8, [1, 3], 1, 140],
-  ["Strep Throat", 3, 60, 4, [1, 3], 1, 180],
-  ["Tonsillitis", 3, 40, 3, [1, 3], 2, 220],
-  ["Ear Infection", 1, 12, 5, [1, 2], 1, 150],
-  ["Pink Eye", 2, 120, 4, [0, 1], 1, 90],
-  ["Chickenpox", 1, 14, 6, [1, 2], 1, 120],
-  ["Bronchiolitis", 1, 3, 3, [1, 3], 1, 200],
-  ["Croup", 1, 6, 3, [1, 2], 1, 140],
-  ["Rotavirus", 1, 5, 3, [1, 3], 1, 160],
-  ["Hand, Foot and Mouth Disease", 1, 8, 3, [1, 2], 1, 120],
-  ["Impetigo", 2, 12, 2, [0, 1], 1, 110],
-  ["Lice", 3, 14, 4, [0, 1], 1, 60],
-  ["Pinworms", 3, 12, 2, [0, 1], 1, 70],
-  ["Mumps", 2, 14, 1, [1, 3], 1, 200],
-  ["Rubella", 1, 12, 1, [1, 2], 1, 180],
-  ["Fifth Disease", 2, 12, 2, [0, 1], 1, 90],
-  ["Nosebleeds", 4, 14, 2, [0, 1], 1, 50],
-  ["Sleepwalking", 4, 14, 1, [0, 1], 3, 150],
-  ["Bedwetting", 3, 10, 2, [0, 0], 2, 90],
-  ["Acne", 12, 30, 6, [0, 1], 4, 150],
-  ["Mono", 13, 30, 2, [2, 4], 2, 260],
-  ["Sinusitis", 10, 120, 3, [1, 2], 2, 170],
-  ["Norovirus", 1, 120, 4, [1, 3], 1, 120],
-  ["Laryngitis", 8, 120, 2, [0, 1], 1, 90],
-  ["Cold Sores", 5, 120, 3, [0, 1], 1, 80],
-  ["Warts", 5, 60, 3, [0, 0], 2, 120],
-  ["Stye", 5, 120, 2, [0, 0], 1, 60],
-  ["Hives", 2, 120, 2, [0, 1], 1, 120],
-  ["Ringworm", 3, 120, 2, [0, 1], 1, 100],
-  ["Athlete's Foot", 10, 120, 3, [0, 0], 1, 70],
-  ["Scabies", 5, 120, 1, [0, 1], 1, 140],
-  ["Swimmer's Ear", 5, 40, 2, [0, 1], 1, 90],
-  ["Motion Sickness", 5, 30, 2, [0, 0], 3, 60],
-  ["Sunburn", 5, 120, 3, [0, 1], 1, 40],
-  ["Dehydration", 5, 120, 2, [1, 2], 1, 150],
-  ["Heat Stroke", 10, 120, 1, [2, 4], 1, 600],
-  ["Frostbite", 10, 120, 1, [1, 3], 1, 500],
-  ["Sprained Ankle", 8, 80, 3, [0, 1], 1, 200],
-  ["Broken Arm", 5, 90, 2, [1, 2], 1, 1500],
-  ["Concussion", 6, 90, 1, [1, 3], 1, 800],
-  ["Food Allergy", 1, 120, 2, [0, 1], 0, 250],
-  ["Hay Fever", 5, 120, 3, [0, 1], 0, 150],
-  ["Eczema", 1, 120, 2, [0, 1], 0, 200],
-  ["Cavities", 5, 120, 4, [0, 0], 1, 200],
-  ["Toothache", 5, 120, 3, [0, 1], 1, 150],
-  ["Gingivitis", 15, 120, 2, [0, 1], 2, 180],
-  ["Vitamin D Deficiency", 10, 120, 2, [0, 1], 2, 60],
+  [L("HEALTH_AND_COMMON_COLD"), 1, 120, 10, [0, 1], 1, 60],
+  [FL_I18N.L("HEALTH_AND_FLU"), 1, 120, 8, [1, 3], 1, 140],
+  [L("HEALTH_AND_STREP_THROAT"), 3, 60, 4, [1, 3], 1, 180],
+  [FL_I18N.L("HEALTH_AND_TONSILLITIS"), 3, 40, 3, [1, 3], 2, 220],
+  [L("HEALTH_AND_EAR_INFECTION"), 1, 12, 5, [1, 2], 1, 150],
+  [L("HEALTH_AND_PINK_EYE"), 2, 120, 4, [0, 1], 1, 90],
+  [FL_I18N.L("HEALTH_AND_CHICKENPOX"), 1, 14, 6, [1, 2], 1, 120],
+  [FL_I18N.L("HEALTH_AND_BRONCHIOLITIS"), 1, 3, 3, [1, 3], 1, 200],
+  [FL_I18N.L("LIFE_AND_CROUP"), 1, 6, 3, [1, 2], 1, 140],
+  [FL_I18N.L("HEALTH_AND_ROTAVIRUS"), 1, 5, 3, [1, 3], 1, 160],
+  [L("HEALTH_AND_HAND_FOOT_AND_MOUTH_DISEASE"), 1, 8, 3, [1, 2], 1, 120],
+  [FL_I18N.L("HEALTH_AND_IMPETIGO"), 2, 12, 2, [0, 1], 1, 110],
+  [FL_I18N.L("HEALTH_AND_LICE"), 3, 14, 4, [0, 1], 1, 60],
+  [FL_I18N.L("HEALTH_AND_PINWORMS"), 3, 12, 2, [0, 1], 1, 70],
+  [FL_I18N.L("LIFE_AND_MUMPS"), 2, 14, 1, [1, 3], 1, 200],
+  [FL_I18N.L("HEALTH_AND_RUBELLA"), 1, 12, 1, [1, 2], 1, 180],
+  [L("HEALTH_AND_FIFTH_DISEASE"), 2, 12, 2, [0, 1], 1, 90],
+  [FL_I18N.L("HEALTH_AND_NOSEBLEEDS"), 4, 14, 2, [0, 1], 1, 50],
+  [FL_I18N.L("HEALTH_AND_SLEEPWALKING"), 4, 14, 1, [0, 1], 3, 150],
+  [FL_I18N.L("HEALTH_AND_BEDWETTING"), 3, 10, 2, [0, 0], 2, 90],
+  [FL_I18N.L("HEALTH_AND_ACNE"), 12, 30, 6, [0, 1], 4, 150],
+  [FL_I18N.L("HEALTH_AND_MONO"), 13, 30, 2, [2, 4], 2, 260],
+  [FL_I18N.L("HEALTH_AND_SINUSITIS"), 10, 120, 3, [1, 2], 2, 170],
+  [FL_I18N.L("HEALTH_AND_NOROVIRUS"), 1, 120, 4, [1, 3], 1, 120],
+  [FL_I18N.L("HEALTH_AND_LARYNGITIS"), 8, 120, 2, [0, 1], 1, 90],
+  [L("HEALTH_AND_COLD_SORES"), 5, 120, 3, [0, 1], 1, 80],
+  [FL_I18N.L("HEALTH_AND_WARTS"), 5, 60, 3, [0, 0], 2, 120],
+  [FL_I18N.L("HEALTH_AND_STYE"), 5, 120, 2, [0, 0], 1, 60],
+  [FL_I18N.L("HEALTH_AND_HIVES"), 2, 120, 2, [0, 1], 1, 120],
+  [FL_I18N.L("HEALTH_AND_RINGWORM"), 3, 120, 2, [0, 1], 1, 100],
+  [L("HEALTH_AND_ATHLETE_S_FOOT"), 10, 120, 3, [0, 0], 1, 70],
+  [FL_I18N.L("HEALTH_AND_SCABIES"), 5, 120, 1, [0, 1], 1, 140],
+  [L("HEALTH_AND_SWIMMER_S_EAR"), 5, 40, 2, [0, 1], 1, 90],
+  [L("HEALTH_AND_MOTION_SICKNESS"), 5, 30, 2, [0, 0], 3, 60],
+  [FL_I18N.L("HEALTH_AND_SUNBURN"), 5, 120, 3, [0, 1], 1, 40],
+  [FL_I18N.L("HEALTH_AND_DEHYDRATION"), 5, 120, 2, [1, 2], 1, 150],
+  [L("MILEV_RESCUESWIMMERS_HEAT_STROKE"), 10, 120, 1, [2, 4], 1, 600],
+  [FL_I18N.L("HEALTH_AND_FROSTBITE"), 10, 120, 1, [1, 3], 1, 500],
+  [L("HEALTH_AND_SPRAINED_ANKLE"), 8, 80, 3, [0, 1], 1, 200],
+  [L("HEALTH_AND_BROKEN_ARM"), 5, 90, 2, [1, 2], 1, 1500],
+  [FL_I18N.L("HEALTH_AND_CONCUSSION"), 6, 90, 1, [1, 3], 1, 800],
+  [L("HEALTH_AND_FOOD_ALLERGY"), 1, 120, 2, [0, 1], 0, 250],
+  [L("HEALTH_AND_HAY_FEVER"), 5, 120, 3, [0, 1], 0, 150],
+  [FL_I18N.L("HEALTH_AND_ECZEMA"), 1, 120, 2, [0, 1], 0, 200],
+  [FL_I18N.L("HEALTH_AND_CAVITIES"), 5, 120, 4, [0, 0], 1, 200],
+  [FL_I18N.L("HEALTH_AND_TOOTHACHE"), 5, 120, 3, [0, 1], 1, 150],
+  [FL_I18N.L("HEALTH_AND_GINGIVITIS"), 15, 120, 2, [0, 1], 2, 180],
+  [L("HEALTH_AND_VITAMIN_D_DEFICIENCY"), 10, 120, 2, [0, 1], 2, 60],
   ["UTI", 15, 120, 3, [1, 2], 1, 120],
-  ["Yeast Infection", 15, 80, 2, [0, 1], 1, 90],
-  ["Kidney Infection", 18, 120, 1, [2, 4], 1, 700],
-  ["Cellulitis", 10, 120, 1, [1, 3], 1, 500],
-  ["Acid Reflux", 20, 120, 3, [0, 1], 0, 200],
+  [L("HEALTH_AND_YEAST_INFECTION"), 15, 80, 2, [0, 1], 1, 90],
+  [L("HEALTH_AND_KIDNEY_INFECTION"), 18, 120, 1, [2, 4], 1, 700],
+  [FL_I18N.L("HEALTH_AND_CELLULITIS"), 10, 120, 1, [1, 3], 1, 500],
+  [L("HEALTH_AND_ACID_REFLUX"), 20, 120, 3, [0, 1], 0, 200],
   ["IBS", 15, 120, 2, [0, 1], 0, 300],
-  ["Lactose Intolerance", 5, 120, 2, [0, 0], 0, 80],
-  ["Celiac Disease", 5, 120, 1, [0, 1], 0, 400],
-  ["Back Pain", 25, 120, 4, [0, 1], 2, 250],
-  ["Tendinitis", 20, 120, 2, [0, 1], 2, 300],
-  ["Carpal Tunnel", 25, 120, 2, [0, 1], 0, 900],
-  ["Sciatica", 30, 120, 2, [1, 2], 2, 600],
-  ["Plantar Fasciitis", 30, 120, 2, [0, 1], 2, 300],
-  ["Hemorrhoids", 25, 120, 2, [0, 1], 2, 250],
-  ["Gallstones", 30, 120, 1, [1, 3], 1, 2500],
-  ["Hernia", 30, 120, 1, [1, 2], 0, 3000],
-  ["Psoriasis", 15, 120, 1, [0, 1], 0, 500],
-  ["Rosacea", 30, 120, 1, [0, 0], 0, 250],
-  ["Migraines", 12, 120, 2, [0, 1], 0, 290],
-  ["Insomnia", 15, 120, 2, [1, 2], 2, 220],
-  ["Vertigo", 30, 120, 1, [0, 1], 1, 300],
-  ["Tinnitus", 20, 120, 1, [0, 0], 0, 400],
-  ["Hypothyroidism", 30, 120, 1, [0, 1], 0, 300],
-  ["Fibromyalgia", 25, 70, 1, [1, 2], 0, 800],
-  ["Varicose Veins", 35, 120, 1, [0, 0], 0, 700],
-  ["Bursitis", 35, 120, 1, [0, 1], 2, 300],
-  ["Frozen Shoulder", 40, 120, 1, [0, 1], 2, 500],
-  ["Restless Leg Syndrome", 40, 120, 1, [0, 1], 0, 250],
-  ["Shingles", 50, 120, 2, [2, 4], 1, 380],
-  ["Kidney Stones", 25, 120, 2, [3, 6], 1, 1200],
-  ["Gout", 40, 120, 2, [1, 3], 0, 450],
-  ["Arthritis", 50, 120, 3, [1, 3], 0, 520],
-  ["High Blood Pressure", 50, 120, 3, [2, 4], 0, 380],
-  ["Osteoporosis", 55, 120, 2, [2, 4], 0, 600],
-  ["Cataracts", 60, 120, 2, [1, 2], 0, 900],
-  ["Glaucoma", 50, 120, 1, [0, 1], 0, 800],
-  ["Dry Eye", 40, 120, 2, [0, 0], 0, 100],
-  ["Hearing Loss", 60, 120, 2, [0, 1], 0, 700],
+  [L("HEALTH_AND_LACTOSE_INTOLERANCE"), 5, 120, 2, [0, 0], 0, 80],
+  [L("HEALTH_AND_CELIAC_DISEASE"), 5, 120, 1, [0, 1], 0, 400],
+  [L("HEALTH_AND_BACK_PAIN"), 25, 120, 4, [0, 1], 2, 250],
+  [FL_I18N.L("HEALTH_AND_TENDINITIS"), 20, 120, 2, [0, 1], 2, 300],
+  [L("HEALTH_AND_CARPAL_TUNNEL"), 25, 120, 2, [0, 1], 0, 900],
+  [FL_I18N.L("HEALTH_AND_SCIATICA"), 30, 120, 2, [1, 2], 2, 600],
+  [L("HEALTH_AND_PLANTAR_FASCIITIS"), 30, 120, 2, [0, 1], 2, 300],
+  [FL_I18N.L("HEALTH_AND_HEMORRHOIDS"), 25, 120, 2, [0, 1], 2, 250],
+  [FL_I18N.L("HEALTH_AND_GALLSTONES"), 30, 120, 1, [1, 3], 1, 2500],
+  [FL_I18N.L("HEALTH_AND_HERNIA"), 30, 120, 1, [1, 2], 0, 3000],
+  [FL_I18N.L("HEALTH_AND_PSORIASIS"), 15, 120, 1, [0, 1], 0, 500],
+  [FL_I18N.L("HEALTH_AND_ROSACEA"), 30, 120, 1, [0, 0], 0, 250],
+  [FL_I18N.L("HEALTH_AND_MIGRAINES"), 12, 120, 2, [0, 1], 0, 290],
+  [FL_I18N.L("HEALTH_AND_INSOMNIA"), 15, 120, 2, [1, 2], 2, 220],
+  [FL_I18N.L("HEALTH_AND_VERTIGO"), 30, 120, 1, [0, 1], 1, 300],
+  [FL_I18N.L("HEALTH_AND_TINNITUS"), 20, 120, 1, [0, 0], 0, 400],
+  [FL_I18N.L("HEALTH_AND_HYPOTHYROIDISM"), 30, 120, 1, [0, 1], 0, 300],
+  [FL_I18N.L("HEALTH_AND_FIBROMYALGIA"), 25, 70, 1, [1, 2], 0, 800],
+  [L("HEALTH_AND_VARICOSE_VEINS"), 35, 120, 1, [0, 0], 0, 700],
+  [FL_I18N.L("HEALTH_AND_BURSITIS"), 35, 120, 1, [0, 1], 2, 300],
+  [L("HEALTH_AND_FROZEN_SHOULDER"), 40, 120, 1, [0, 1], 2, 500],
+  [L("HEALTH_AND_RESTLESS_LEG_SYNDROME"), 40, 120, 1, [0, 1], 0, 250],
+  [FL_I18N.L("HEALTH_AND_SHINGLES"), 50, 120, 2, [2, 4], 1, 380],
+  [L("HEALTH_AND_KIDNEY_STONES"), 25, 120, 2, [3, 6], 1, 1200],
+  [FL_I18N.L("HEALTH_AND_GOUT"), 40, 120, 2, [1, 3], 0, 450],
+  [FL_I18N.L("HEALTH_AND_ARTHRITIS"), 50, 120, 3, [1, 3], 0, 520],
+  [L("HEALTH_AND_HIGH_BLOOD_PRESSURE"), 50, 120, 3, [2, 4], 0, 380],
+  [FL_I18N.L("HEALTH_AND_OSTEOPOROSIS"), 55, 120, 2, [2, 4], 0, 600],
+  [FL_I18N.L("HEALTH_AND_CATARACTS"), 60, 120, 2, [1, 2], 0, 900],
+  [FL_I18N.L("HEALTH_AND_GLAUCOMA"), 50, 120, 1, [0, 1], 0, 800],
+  [L("HEALTH_AND_DRY_EYE"), 40, 120, 2, [0, 0], 0, 100],
+  [L("MILEV_GENERAL_HEARING_LOSS"), 60, 120, 2, [0, 1], 0, 700],
 ];
 const ILL_INFO = Object.fromEntries(COMMON_ILLS.map((entry) => [entry[0], entry]));
 function illnessEvent() {
@@ -1606,10 +1615,10 @@ function illnessEvent() {
   renderStats();
   say(
     delay
-      ? `I came down with ${word.replace(/^(common cold|flu)$/, (name) => "the " + name)}.`
-      : `I developed ${word}.`,
+      ? L("HEALTH_AND_I_CAME_DOWN_WITH", { REPLACE: word.replace(/^(common cold|flu)$/, (name) => "the " + name) })
+      : FL_I18N.L("HEALTH_AND_I_DEVELOPED", { WORD: word }),
   );
-  illnessCard("health/face-sick.png", picked, `You are suffering from ${word}.`);
+  illnessCard("health/face-sick.png", picked, L("HEALTH_AND_YOU_ARE_SUFFERING_FROM_2", { WORD: word }));
 }
 COMMON_ILLS.forEach(([name, , , , , medInfo, base]) => {
   ILLS[name] ??= base;
@@ -1628,79 +1637,79 @@ COMMON_ILLS.forEach(([name, , , , , medInfo, base]) => {
 Object.assign(ILL_WORDS, {
   IBS: "IBS",
   UTI: "a UTI",
-  "Vitamin D Deficiency": "vitamin D deficiency",
-  "Hand, Foot and Mouth Disease": "hand, foot and mouth disease",
+  "Vitamin D Deficiency": L("HEALTH_AND_VITAMIN_D_DEFICIENCY_2"),
+  "Hand, Foot and Mouth Disease": L("HEALTH_AND_HAND_FOOT_AND_MOUTH_DISEASE_2"),
 });
 // =================================================================================================
 // 11. SYMPTOMS AND ILLNESS STATE
 // =================================================================================================
 const SYMPTOMS = [
   [
-    "Difficulty Concentrating",
+    L("HEALTH_AND_DIFFICULTY_CONCENTRATING"),
     "health/brain.png",
-    "While doing some research, you try to concentrate but just can't seem to stay focused.<br><br>What will you do?",
-    ["Sleep Apnea", "ADHD", "Insomnia"],
+    `${FL_I18N.L("HEALTH_AND_WHILE_DOING_SOME_RESEARCH_YOU")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+    [L("HEALTH_AND_SLEEP_APNEA"), FL_I18N.L("HEALTH_AND_ADHD"), FL_I18N.L("HEALTH_AND_INSOMNIA")],
   ],
   [
-    "Persistent Cough",
+    L("HEALTH_AND_PERSISTENT_COUGH"),
     "health/cough-syrup.png",
-    "You've had a nagging cough for weeks now and it just won't go away.<br><br>What will you do?",
-    ["Bronchitis", "Pneumonia", "Allergies"],
+    `${FL_I18N.L("HEALTH_AND_YOU_VE_HAD_A_NAGGING")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+    [FL_I18N.L("HEALTH_AND_BRONCHITIS"), FL_I18N.L("HEALTH_AND_PNEUMONIA"), FL_I18N.L("HEALTH_AND_ALLERGIES")],
   ],
   [
-    "Nausea",
+    FL_I18N.L("HEALTH_AND_NAUSEA"),
     "health/worried.png",
-    "You've been feeling queasy and nauseous for days.<br><br>What will you do?",
-    ["Food Poisoning", "Stomach Flu", "Ulcer"],
+    `${FL_I18N.L("HEALTH_AND_YOU_VE_BEEN_FEELING_QUEASY")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+    [L("MY_JOB_FOOD_POISONING"), L("HEALTH_AND_STOMACH_FLU"), FL_I18N.L("HEALTH_AND_ULCER")],
   ],
   [
-    "Cold Sweats",
+    L("HEALTH_AND_COLD_SWEATS"),
     "health/sweat.png",
-    "You keep waking up drenched in cold sweats.<br><br>What will you do?",
-    ["Flu", "Infection", "Insomnia"],
+    `${FL_I18N.L("HEALTH_AND_YOU_KEEP_WAKING_UP_DRENCHED")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+    [FL_I18N.L("HEALTH_AND_FLU"), FL_I18N.L("HEALTH_AND_INFECTION"), FL_I18N.L("HEALTH_AND_INSOMNIA")],
   ],
   [
-    "Headaches",
+    FL_I18N.L("HEALTH_AND_HEADACHES"),
     "health/worried.png",
-    "You've been getting pounding headaches every afternoon.<br><br>What will you do?",
-    ["Migraines", "Sleep Apnea", "Flu"],
+    `${FL_I18N.L("HEALTH_AND_YOU_VE_BEEN_GETTING_POUNDING")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+    [FL_I18N.L("HEALTH_AND_MIGRAINES"), L("HEALTH_AND_SLEEP_APNEA"), FL_I18N.L("HEALTH_AND_FLU")],
   ],
   [
-    "Chest Tightness",
+    L("HEALTH_AND_CHEST_TIGHTNESS"),
     "xc/shocked.png",
-    "Your chest has become progressively more tight over the last few days. You've also been struggling with getting a good night's rest lately.<br><br>What will you do?",
-    ["Asthma", "Bronchitis", "Pneumonia"],
+    `${FL_I18N.L("HEALTH_AND_YOUR_CHEST_HAS_BECOME_PROGRESSIVELY")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+    [FL_I18N.L("HEALTH_AND_ASTHMA"), FL_I18N.L("HEALTH_AND_BRONCHITIS"), FL_I18N.L("HEALTH_AND_PNEUMONIA")],
   ],
   [
-    "Dizziness",
+    FL_I18N.L("HEALTH_AND_DIZZINESS"),
     "xc/dizzy.png",
-    "You've been feeling dizzy every time you stand up too fast.<br><br>What will you do?",
-    ["Anemia", "Flu", "Migraines"],
+    `${FL_I18N.L("HEALTH_AND_YOU_VE_BEEN_FEELING_DIZZY")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+    [FL_I18N.L("HEALTH_AND_ANEMIA"), FL_I18N.L("HEALTH_AND_FLU"), FL_I18N.L("HEALTH_AND_MIGRAINES")],
   ],
   [
-    "Upset Stomach",
+    L("HEALTH_AND_UPSET_STOMACH"),
     "xc/sick.png",
-    "Your stomach has been churning for a week and you can barely keep food down.<br><br>What will you do?",
-    ["Food Poisoning", "Ulcer", "Stomach Flu"],
+    `${FL_I18N.L("HEALTH_AND_YOUR_STOMACH_HAS_BEEN_CHURNING")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+    [L("MY_JOB_FOOD_POISONING"), FL_I18N.L("HEALTH_AND_ULCER"), L("HEALTH_AND_STOMACH_FLU")],
   ],
 ];
 const DOC_LAST = [
-  "Tickle",
-  "Patel",
-  "Nguyen",
-  "Hart",
-  "Ramirez",
-  "Klein",
-  "Okafor",
-  "Brooks",
-  "Sato",
-  "Moreau",
-  "Fisher",
-  "Lindqvist",
-  "Abbott",
-  "Cruz",
-  "Feldman",
-  "Kowalski",
+  FL_I18N.L("HEALTH_AND_TICKLE"),
+  FL_I18N.L("HEALTH_AND_PATEL"),
+  FL_I18N.L("HEALTH_AND_NGUYEN"),
+  FL_I18N.L("HEALTH_AND_HART"),
+  FL_I18N.L("HEALTH_AND_RAMIREZ"),
+  FL_I18N.L("HEALTH_AND_KLEIN"),
+  FL_I18N.L("HEALTH_AND_OKAFOR"),
+  FL_I18N.L("HEALTH_AND_BROOKS"),
+  FL_I18N.L("HEALTH_AND_SATO"),
+  FL_I18N.L("HEALTH_AND_MOREAU"),
+  FL_I18N.L("HEALTH_AND_FISHER"),
+  FL_I18N.L("HEALTH_AND_LINDQVIST"),
+  FL_I18N.L("HEALTH_AND_ABBOTT"),
+  FL_I18N.L("HEALTH_AND_CRUZ"),
+  FL_I18N.L("HEALTH_AND_FELDMAN"),
+  FL_I18N.L("HEALTH_AND_KOWALSKI"),
 ];
 const ills = () => (state.ills ||= []);
 const hasIll = (name) => ills().some((ill) => ill.name === name);
@@ -1742,8 +1751,8 @@ const INH_ADD = {
   lsd: "LSD",
   gambling: "gambling",
   caffeine: "caffeine",
-  gaming: "video games",
-  internet: "social media",
+  gaming: L("LIFE_AND_VIDEO_GAMES"),
+  internet: L("MONEY_AND_SOCIAL_MEDIA_2"),
 };
 const INH_ICON = {
   depression: "kid/face-crying.png",
@@ -1779,23 +1788,23 @@ function inheritedCheck() {
       ? relatives
           .map((relative) => `your ${(relative.role || "relative").toLowerCase()} ${relative.first}`)
           .join(" and ")
-      : "your family";
+      : L("HEALTH_AND_YOUR_FAMILY");
     const pic = cond.img ? ftGenePic(cond, 30) : cond.spr && FT_SPR[cond.spr] ? ftSpr(cond.spr, 30) : null;
     const text = trait.general
-      ? `Addiction runs in ${family === "your family" ? "your family" : `the family (${family})`}.`
-      : `It runs in the family: you inherited it from ${family}.`;
+      ? L("HEALTH_AND_ADDICTION_RUNS_IN", { VALUE: family === "your family" ? L("HEALTH_AND_YOUR_FAMILY") : L("HEALTH_AND_THE_FAMILY", { FAMILY: family }) })
+      : L("HEALTH_AND_IT_RUNS_IN_THE_FAMILY", { FAMILY: family });
     if (cond.grp === "add") {
       const habit = INH_ADD[trait.id] || cond.name.toLowerCase();
       if (!addictions().includes(habit)) {
         addictions().push(habit);
       }
-      say(`I became addicted to ${habit}, just like ${family.replace(/\byour\b/g, "my")}.`);
+      say(L("HEALTH_AND_I_BECAME_ADDICTED_TO_JUST", { HABIT: habit, REPLACE: family.replace(/\byour\b/g, "my") }));
       queuePopup(() =>
         illnessCard(
           pic || "vice/brain.png",
           cond.name,
-          `You are now addicted to ${habit}.<br><br>${text}`,
-          "Addiction",
+          `${FL_I18N.L("HEALTH_AND_YOU_ARE_NOW_ADDICTED_TO", { HABIT: habit })}<br><br>${text}`,
+          FL_I18N.L("22B_NIGHTLIFE_ADDICTION"),
         ),
       );
     } else if (trait.id === "depression") {
@@ -1806,12 +1815,12 @@ function inheritedCheck() {
       inheritIll(cond, trait.id);
       state.stats.Happiness = clamp(state.stats.Happiness - rint(10, 20));
       renderStats();
-      say("I was diagnosed with depression, which runs in my family.");
+      say(L("HEALTH_AND_I_WAS_DIAGNOSED_WITH_DEPRESSION_2"));
       queuePopup(() =>
         illnessCard(
           pic || INH_ICON.depression,
-          "Depression",
-          `You are suffering from depression.<br><br>${text}`,
+          FL_I18N.L("HEALTH_AND_DEPRESSION"),
+          `${FL_I18N.L("HEALTH_AND_YOU_ARE_SUFFERING_FROM_DEPRESSION")}<br><br>${text}`,
         ),
       );
     } else {
@@ -1819,13 +1828,13 @@ function inheritedCheck() {
       state.stats.Happiness = clamp(state.stats.Happiness - rint(4, 12));
       state.stats.Health = clamp(state.stats.Health - rint(2, 6));
       renderStats();
-      say(`I developed ${cond.name}, which runs in my family.`);
+      say(L("HEALTH_AND_I_DEVELOPED_WHICH_RUNS_IN", { NAME: cond.name }));
       queuePopup(() =>
         illnessCard(
           pic || INH_ICON[trait.id] || "health/brain.png",
           cond.name,
-          `You are suffering from ${cond.name}.<br><br>${text}`,
-          "Ailment",
+          `${FL_I18N.L("HEALTH_AND_YOU_ARE_SUFFERING_FROM_3", { NAME: cond.name })}<br><br>${text}`,
+          FL_I18N.L("HEALTH_AND_AILMENT"),
         ),
       );
     }
@@ -1856,10 +1865,10 @@ function inheritIll(ill, name) {
 // 13. ANXIETY, SYMPTOMS AND ASTHMA
 // =================================================================================================
 function anxietyEvent() {
-  catchIll("Anxiety");
+  catchIll(FL_I18N.L("HEALTH_AND_ANXIETY"));
   ills().find((ill) => ill.name === "Anxiety").known = true;
-  say("I started suffering from anxiety.");
-  illnessCard("health/anxious.png", "Anxiety", "You are suffering from anxiety.", "Ailment");
+  say(L("HEALTH_AND_I_STARTED_SUFFERING_FROM_ANXIETY"));
+  illnessCard("health/anxious.png", FL_I18N.L("HEALTH_AND_ANXIETY"), L("HEALTH_AND_YOU_ARE_SUFFERING_FROM_ANXIETY"), FL_I18N.L("HEALTH_AND_AILMENT"));
 }
 function symptomEvent() {
   const [symptom, icon, lead, related] = any(SYMPTOMS);
@@ -1867,18 +1876,18 @@ function symptomEvent() {
   const symptomLower = symptom.toLowerCase();
   catchIll(illName);
   jCard({
-    tag: "Symptom",
+    tag: FL_I18N.L("HEALTH_AND_SYMPTOM"),
     green: true,
     iconSrc: icon,
     title: symptom,
     lead: lead,
-    bars: [["Your Concern", rint(15, 90), "#b3261e"]],
+    bars: [[L("HEALTH_AND_YOUR_CONCERN"), rint(15, 90), "#b3261e"]],
     surprise: true,
     choices: [
-      ["Go to the doctor", () => setTimeout(doctorCard, 80)],
-      ["It doesn't bother me", () => say(`I ignored my ${symptomLower}.`)],
+      [L("HEALTH_AND_GO_TO_THE_DOCTOR"), () => setTimeout(doctorCard, 80)],
+      [L("SCHOOL_EVENTS_IT_DOESN_T_BOTHER_ME"), () => say(L("HEALTH_AND_I_IGNORED_MY", { SYMPTOM_LOWER: symptomLower }))],
       [
-        "Chug some water",
+        L("HEALTH_AND_CHUG_SOME_WATER"),
         () => {
           if (chance(0.25)) {
             state.ills = ills().filter((ill) => ill.name !== illName);
@@ -1886,27 +1895,27 @@ function symptomEvent() {
               {
                 Health: 2,
               },
-              `I chugged some water and my ${symptomLower} went away.`,
+              L("HEALTH_AND_I_CHUGGED_SOME_WATER_AND", { SYMPTOM_LOWER: symptomLower }),
             );
-            return notice("Hydrated", `You chugged some water and your ${symptomLower} went away!`);
+            return notice(FL_I18N.L("HEALTH_AND_HYDRATED"), L("HEALTH_AND_YOU_CHUGGED_SOME_WATER_AND", { SYMPTOM_LOWER: symptomLower }));
           }
-          say(`I chugged some water, but it didn't help my ${symptomLower}.`);
+          say(L("HEALTH_AND_I_CHUGGED_SOME_WATER_BUT", { SYMPTOM_LOWER: symptomLower }));
           notice(
-            "Still there",
-            `You chugged a whole bottle of water, but your ${symptomLower} didn't go away.`,
+            L("HEALTH_AND_STILL_THERE"),
+            L("HEALTH_AND_YOU_CHUGGED_A_WHOLE_BOTTLE", { SYMPTOM_LOWER: symptomLower }),
           );
         },
       ],
       [
-        "Search the web",
+        L("HEALTH_AND_SEARCH_THE_WEB"),
         () => {
           const otherLower = chance(0.4)
             ? illName
             : any(Object.keys(ILLS).filter((name) => name !== illName && name !== "Anxiety"));
-          say(`I searched the web about my ${symptomLower}.`);
+          say(L("HEALTH_AND_I_SEARCHED_THE_WEB_ABOUT", { SYMPTOM_LOWER: symptomLower }));
           notice(
-            "Web search",
-            `According to the internet, your ${symptomLower} is a sign of ${otherLower.toLowerCase()}. Or cancer. The internet always says cancer.`,
+            L("HEALTH_AND_WEB_SEARCH"),
+            L("HEALTH_AND_ACCORDING_TO_THE_INTERNET_YOUR", { SYMPTOM_LOWER: symptomLower, TO_LOWER_CASE: otherLower.toLowerCase() }),
           );
         },
       ],
@@ -1914,12 +1923,12 @@ function symptomEvent() {
   });
 }
 function asthmaEvent() {
-  catchIll("Asthma");
+  catchIll(FL_I18N.L("HEALTH_AND_ASTHMA"));
   const asthma = ills().find((ill) => ill.name === "Asthma");
   asthma.known = true;
   asthma.drain = rint(1, 2);
-  say("I started suffering from asthma.");
-  illnessCard("xc/grimace.png", "Asthma", "You are suffering from asthma.", "Ailment");
+  say(L("HEALTH_AND_I_STARTED_SUFFERING_FROM_ASTHMA"));
+  illnessCard("xc/grimace.png", FL_I18N.L("HEALTH_AND_ASTHMA"), L("HEALTH_AND_YOU_ARE_SUFFERING_FROM_ASTHMA"), FL_I18N.L("HEALTH_AND_AILMENT"));
 }
 // =================================================================================================
 // 14. DOCTORS
@@ -1938,21 +1947,21 @@ function doctorCard() {
   ];
   const consult = ep(rint(...HEALTHCARE.consult));
   jCard({
-    tag: "Healthcare",
+    tag: FL_I18N.L("HEALTH_AND_HEALTHCARE"),
     iconSrc: "health/doctor.png",
-    title: "Doctor",
-    lead: "Which local doctor will you schedule an appointment to see?",
+    title: FL_I18N.L("AVATAR_AND_DOCTOR"),
+    lead: L("HEALTH_AND_WHICH_LOCAL_DOCTOR_WILL_YOU"),
     surprise: true,
-    rows: [["Consultation Fee", billLabel(consult)]],
-    bars: doctors.map((doc) => [`${doc.name}'s Reputation`, doc.rep, doc.rep < 13 ? "#b3261e" : "#2fa03b"]),
+    rows: [[L("HEALTH_AND_CONSULTATION_FEE"), billLabel(consult)]],
+    bars: doctors.map((doc) => [FL_I18N.L("SALON_SURGERY_S_REPUTATION", { NAME: doc.name }), doc.rep, doc.rep < 13 ? "#b3261e" : "#2fa03b"]),
     choices: [
       ...doctors.map((doc) => [
         doc.name,
         () => {
           if (!canPay(consult)) {
             return notice(
-              "Flat broke",
-              "You can't afford the consultation fee.",
+              L("HOUSING_CARS_FLAT_BROKE"),
+              L("HEALTH_AND_YOU_CAN_T_AFFORD_THE"),
               null,
               false,
               brokeRows(consult),
@@ -1962,7 +1971,7 @@ function doctorCard() {
           setTimeout(() => visitDoctor(doc), 80);
         },
       ]),
-      ["Actually, never mind", () => {}],
+      [L("RELATIONSHIPS_AND_ACTUALLY_NEVER_MIND"), () => {}],
     ],
   });
 }
@@ -1971,15 +1980,15 @@ document.getElementById("ageBtn").addEventListener("click", () => setTimeout(inh
 // 15. DOCTOR VISITS AND DIAGNOSIS
 // =================================================================================================
 const GENE_TREAT = {
-  hypertrichosis: [0.55, 2500, "laser hair removal"],
-  heterochromia: [0.6, 900, "tinted contact lenses"],
-  chimera: [0.3, 60000, "a separation surgery"],
-  rhnull: [0.05, 8000, "experimental gene therapy"],
-  hivimmune: [0.05, 8000, "experimental gene therapy"],
+  hypertrichosis: [0.55, 2500, L("HEALTH_AND_LASER_HAIR_REMOVAL")],
+  heterochromia: [0.6, 900, L("HEALTH_AND_TINTED_CONTACT_LENSES")],
+  chimera: [0.3, 60000, L("HEALTH_AND_A_SEPARATION_SURGERY")],
+  rhnull: [0.05, 8000, L("HEALTH_AND_EXPERIMENTAL_GENE_THERAPY")],
+  hivimmune: [0.05, 8000, L("HEALTH_AND_EXPERIMENTAL_GENE_THERAPY")],
   lrp5: [0.08, 6000, "bone-density treatment"],
-  tetrachromacy: [0.1, 3000, "a vision treatment"],
-  supertaster: [0.15, 1200, "taste bud therapy"],
-  dec2: [0.1, 3500, "a sleep program"],
+  tetrachromacy: [0.1, 3000, L("HEALTH_AND_A_VISION_TREATMENT")],
+  supertaster: [0.15, 1200, L("HEALTH_AND_TASTE_BUD_THERAPY")],
+  dec2: [0.1, 3500, L("HEALTH_AND_A_SLEEP_PROGRAM")],
 };
 function visitDoctor(doc) {
   const illList = ills();
@@ -1997,7 +2006,7 @@ function visitDoctor(doc) {
     shown.forEach((ill) => (ill.known = true));
     return diagnosisCard(doc, shown);
   }
-  say(`I visited ${doc.name}, who said I was perfectly healthy.`);
+  say(L("HEALTH_AND_I_VISITED_WHO_SAID_I", { NAME: doc.name }));
   if (!illList.length) {
     fx(
       {
@@ -2006,16 +2015,20 @@ function visitDoctor(doc) {
       "",
     );
   }
-  notice("Clean bill of health", `${doc.name} says you're as healthy as a horse!`);
+  notice(L("22B_NIGHTLIFE_CLEAN_BILL_OF_HEALTH"), L("HEALTH_AND_SAYS_YOU_RE_AS_HEALTHY", { NAME: doc.name }));
 }
 function diagnosisCard(doc, list) {
   const names = list.map((ill) => illWord(ill.name));
   const prices = list.map(treatmentPrice);
   const joined =
     names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0];
-  say(`${doc.name} diagnosed me with ${joined}.`);
+  say(L("HEALTH_AND_DIAGNOSED_ME_WITH", { NAME: doc.name, JOINED: joined }));
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">Healthcare</div><h4><img src="health/pill-green.png" alt=""><span>Diagnosis</span></h4>\n      <div class="lead">${doc.name} has diagnosed you with ${joined}. Select a treatment today!</div>\n      <label class="hr-lab">Pick your treatment:</label><div class="hr-sel"><select id="dxSel">${list.map((ill, index) => `<option value="${index}">${ill.name} (${freeCare() ? "Free" : usd(prices[index])})</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="dxGo">Treat me</button><button class="jm-apply ev-btn" id="dxNo">I'll pass for now</button>\n      <div class="ev-surprise"><img src="emoji/1f3b2.png"><span>Surprise me!</span></div></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("HEALTH_AND_HEALTHCARE")}</div><h4><img src="health/pill-green.png" alt=""><span>${FL_I18N.L("HEALTH_AND_DIAGNOSIS")}</span></h4>
+      <div class="lead">${FL_I18N.L("HEALTH_AND_HAS_DIAGNOSED_YOU_WITH_SELECT", { NAME: doc.name, JOINED: joined })}</div>
+      <label class="hr-lab">${FL_I18N.L("HEALTH_AND_PICK_YOUR_TREATMENT")}</label><div class="hr-sel"><select id="dxSel">${list.map((ill, index) => `<option value="${index}">${ill.name} (${freeCare() ? FL_I18N.L("ACCOUNT_MARKET_FREE") : usd(prices[index])})</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="dxGo">${FL_I18N.L("HEALTH_AND_TREAT_ME")}</button><button class="jm-apply ev-btn" id="dxNo">${FL_I18N.L("HEALTH_AND_I_LL_PASS_FOR_NOW")}</button>
+      <div class="ev-surprise"><img src="emoji/1f3b2.png"><span>${FL_I18N.L("RELATIONSHIPS_AND_SURPRISE_ME")}</span></div></div>`;
   evWrap.classList.add("open");
   const onPick = (index) => {
     evWrap.classList.remove("open");
@@ -2031,8 +2044,8 @@ function diagnosisCard(doc, list) {
       const [odds, , treatment] = GENE_TREAT[ill.gene];
       const geneInfo = BT[ill.gene];
       if (ill.gene === "chimera" && chance(0.08)) {
-        say(`I died during ${treatment} for my chimera body.`);
-        return setTimeout(() => die("complications from a separation surgery"), 300);
+        say(L("HEALTH_AND_I_DIED_DURING_FOR_MY", { TREATMENT: treatment }));
+        return setTimeout(() => die(L("HEALTH_AND_COMPLICATIONS_FROM_A_SEPARATION_SURGERY")), 300);
       }
       if (chance(odds + doc.rep / 1000)) {
         state.genes = state.genes.filter((gene) => gene !== ill.gene);
@@ -2043,20 +2056,20 @@ function diagnosisCard(doc, list) {
         geneLook(state.look, state.genes);
         renderStats();
         renderAvatar();
-        say(`${doc.name} treated my ${word} with ${treatment}.`);
+        say(L("HEALTH_AND_TREATED_MY_WITH", { NAME: doc.name, WORD: word, TREATMENT: treatment }));
         return setTimeout(
           () =>
             curedCard(
-              `${doc.name} treated your ${word} with ${treatment}. You no longer have ${word}.`,
-              "Ailment",
+              L("HEALTH_AND_TREATED_YOUR_WITH_YOU_NO", { NAME: doc.name, WORD: word, TREATMENT: treatment, WORD_2: word }),
+              FL_I18N.L("HEALTH_AND_AILMENT"),
             ),
           80,
         );
       }
-      say(`${doc.name} tried to treat my ${word} with ${treatment}, but it didn't work.`);
+      say(L("HEALTH_AND_TRIED_TO_TREAT_MY_WITH", { NAME: doc.name, WORD: word, TREATMENT: treatment }));
       return notice(
-        "Treatment failed",
-        `${doc.name} tried ${treatment}, but your ${word} is still there. It's written in your DNA.`,
+        L("HEALTH_AND_TREATMENT_FAILED"),
+        L("HEALTH_AND_TRIED_BUT_YOUR_IS_STILL", { NAME: doc.name, TREATMENT: treatment, WORD: word }),
       );
     }
     if (MED[ill.name] && ill.cureLeft == null && !ill.inherited) {
@@ -2097,9 +2110,9 @@ function diagnosisCard(doc, list) {
           {
             Health: rint(4, 12),
           },
-          `${doc.name} successfully treated my ${word}.`,
+          L("HEALTH_AND_SUCCESSFULLY_TREATED_MY", { NAME: doc.name, WORD: word }),
         );
-        return setTimeout(() => curedCard(`You are no longer suffering from ${word}.`, "Ailment"), 80);
+        return setTimeout(() => curedCard(L("HEALTH_AND_YOU_ARE_NO_LONGER_SUFFERING_2", { WORD: word }), FL_I18N.L("HEALTH_AND_AILMENT")), 80);
       } else if (medInfo.chronic || chance(0.4)) {
         log("improved");
         ill.lastResult = "improved";
@@ -2108,24 +2121,24 @@ function diagnosisCard(doc, list) {
           {
             Health: rint(2, 6),
           },
-          `${doc.name} treated my ${word}. It's still there, but I feel a bit better.`,
+          L("HEALTH_AND_TREATED_MY_IT_S_STILL", { NAME: doc.name, WORD: word }),
         );
         return notice(
-          "Some improvement",
-          `${doc.name} couldn't cure your ${word}, but the treatment helped you feel a bit better.${medInfo.chronic ? " Keep up your treatment to slow it down." : ""}`,
+          L("HEALTH_AND_SOME_IMPROVEMENT"),
+          L("HEALTH_AND_COULDN_T_CURE_YOUR_BUT", { NAME: doc.name, WORD: word, VALUE: medInfo.chronic ? FL_I18N.L("HEALTH_AND_KEEP_UP_YOUR_TREATMENT_TO") : "" }),
         );
       } else {
         log("failed");
         ill.lastResult = "failed";
-        say(`${doc.name} tried to treat my ${word}, but it didn't work.`);
-        return notice("Treatment failed", `${doc.name}'s treatment for your ${word} didn't work.`);
+        say(L("HEALTH_AND_TRIED_TO_TREAT_MY_BUT", { NAME: doc.name, WORD: word }));
+        return notice(L("HEALTH_AND_TREATMENT_FAILED"), L("HEALTH_AND_S_TREATMENT_FOR_YOUR_DIDN", { NAME: doc.name, WORD: word }));
       }
     }
     if (ill.cureLeft != null && --ill.cureLeft > 0) {
-      say(`${doc.name} treated my ${word}, but I'm still suffering from it.`);
+      say(L("HEALTH_AND_TREATED_MY_BUT_I_M", { NAME: doc.name, WORD: word }));
       return notice(
-        "Treatment failed",
-        `${doc.name}'s treatment helped a little, but you are still suffering from ${word}. This is going to take a lot more treatment.`,
+        L("HEALTH_AND_TREATMENT_FAILED"),
+        L("HEALTH_AND_S_TREATMENT_HELPED_A_LITTLE", { NAME: doc.name, WORD: word }),
       );
     } else if (ill.cureLeft != null || chance(Math.min(0.95, HEALTHCARE.doctorRepMult(doc.rep) * 0.55))) {
       state.ills = ills().filter((other) => other !== ill);
@@ -2141,19 +2154,19 @@ function diagnosisCard(doc, list) {
           : {
               Health: rint(4, 12),
             },
-        `${doc.name} successfully treated my ${word}.`,
+        L("HEALTH_AND_SUCCESSFULLY_TREATED_MY", { NAME: doc.name, WORD: word }),
       );
-      return setTimeout(() => curedCard(`You are no longer suffering from ${word}.`, "Ailment"), 80);
+      return setTimeout(() => curedCard(L("HEALTH_AND_YOU_ARE_NO_LONGER_SUFFERING_2", { WORD: word }), FL_I18N.L("HEALTH_AND_AILMENT")), 80);
     } else {
-      say(`${doc.name} tried to treat my ${word}, but it didn't work.`);
-      notice("Treatment failed", `${doc.name}'s treatment for your ${word} didn't work.`);
+      say(L("HEALTH_AND_TRIED_TO_TREAT_MY_BUT", { NAME: doc.name, WORD: word }));
+      notice(L("HEALTH_AND_TREATMENT_FAILED"), L("HEALTH_AND_S_TREATMENT_FOR_YOUR_DIDN", { NAME: doc.name, WORD: word }));
       return;
     }
   };
   document.getElementById("dxGo").onclick = () => onPick(+document.getElementById("dxSel").value);
   document.getElementById("dxNo").onclick = () => {
     evWrap.classList.remove("open");
-    say(`I passed on treatment for my ${joined}.`);
+    say(L("HEALTH_AND_I_PASSED_ON_TREATMENT_FOR", { JOINED: joined }));
   };
   ev.querySelector(".ev-surprise").onclick = () =>
     chance(0.5) ? onPick(rint(0, list.length - 1)) : document.getElementById("dxNo").onclick();
@@ -2162,17 +2175,17 @@ function diagnosisCard(doc, list) {
 // 16. DOCTOR MENU, EMERGENCY ROOM AND ALTERNATIVE CARE
 // =================================================================================================
 function openDoctorMenu() {
-  sTitle.textContent = "DOCTOR";
+  sTitle.textContent = FL_I18N.L("HEALTH_AND_DOCTOR");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
   const row = (key, title, desc) =>
     `<div class="row" data-dm="${key}"><img src="health/${key}.png"><div class="t"><b>${title}</b><span>${desc}</span></div>${DOTS}</div>`;
   sList.innerHTML =
-    row("medical-doctor", "Medical Doctor", "Visit a medical doctor") +
-    row("emergency-room", "Emergency Room", "Visit the emergency room") +
-    row("alternative-doctor", "Alternative Doctor", "Try an alternative treatment") +
-    row("witch-doctor", "Witch Doctor", "Visit the witch doctor");
+    row("medical-doctor", L("HEALTH_AND_MEDICAL_DOCTOR"), L("HEALTH_AND_VISIT_A_MEDICAL_DOCTOR")) +
+    row("emergency-room", L("HEALTH_AND_EMERGENCY_ROOM"), L("HEALTH_AND_VISIT_THE_EMERGENCY_ROOM")) +
+    row("alternative-doctor", L("HEALTH_AND_ALTERNATIVE_DOCTOR"), L("HEALTH_AND_TRY_AN_ALTERNATIVE_TREATMENT")) +
+    row("witch-doctor", L("HEALTH_AND_WITCH_DOCTOR"), L("HEALTH_AND_VISIT_THE_WITCH_DOCTOR"));
   sList.scrollTop = 0;
   const handlers = {
     "medical-doctor": doctorCard,
@@ -2193,19 +2206,19 @@ const knownIlls = () => ills().filter((ill) => ill.known);
 function emergencyRoom() {
   const fee = ep(rint(...HEALTHCARE.er));
   jCard({
-    tag: "Healthcare",
+    tag: FL_I18N.L("HEALTH_AND_HEALTHCARE"),
     iconSrc: "health/emergency-room.png",
-    title: "Emergency Room",
-    lead: "Rush to the emergency room to get checked out and stabilized?",
+    title: L("HEALTH_AND_EMERGENCY_ROOM"),
+    lead: L("HEALTH_AND_RUSH_TO_THE_EMERGENCY_ROOM"),
     close: true,
-    rows: [["Cost", billLabel(fee)]],
-    bars: [["Your Health", state.stats.Health]],
+    rows: [[FL_I18N.L("JOBS_AND_COST"), billLabel(fee)]],
+    bars: [[L("MY_JOB_YOUR_HEALTH"), state.stats.Health]],
     choices: [
       [
-        "Go to the ER",
+        L("HEALTH_AND_GO_TO_THE_ER"),
         () => {
           if (!canPay(fee)) {
-            return notice("Flat broke", "You can't afford the emergency room.", null, false, brokeRows(fee));
+            return notice(L("HOUSING_CARS_FLAT_BROKE"), L("HEALTH_AND_YOU_CAN_T_AFFORD_THE_2"), null, false, brokeRows(fee));
           }
           payMedical(fee);
           screen.classList.remove("open");
@@ -2219,14 +2232,14 @@ function emergencyRoom() {
               Health: rint(5, 15),
             },
             known.length
-              ? `The ER stabilized my ${illWord(known[0].name)}.`
-              : "I went to the emergency room to get checked out.",
+              ? L("HEALTH_AND_THE_ER_STABILIZED_MY", { ILL_WORD: illWord(known[0].name) })
+              : L("HEALTH_AND_I_WENT_TO_THE_EMERGENCY"),
           );
           notice(
-            "Emergency Room",
+            L("HEALTH_AND_EMERGENCY_ROOM"),
             known.length
-              ? `The ER doctors stabilized your ${known.map((ill) => illWord(ill.name)).join(" and ")} and sent you home. You should still see a medical doctor.`
-              : "The ER doctors checked you over, patched you up and sent you home.",
+              ? L("HEALTH_AND_THE_ER_DOCTORS_STABILIZED_YOUR", { JOIN: known.map((ill) => illWord(ill.name)).join(" and ") })
+              : L("HEALTH_AND_THE_ER_DOCTORS_CHECKED_YOU"),
             null,
             true,
           );
@@ -2235,20 +2248,26 @@ function emergencyRoom() {
     ],
   });
 }
-const ALT_TREATMENTS = ["Acupuncture", "Herbal Medicine", "Chiropractor", "Reiki", "Hypnotherapy"];
+const ALT_TREATMENTS = [FL_I18N.L("HEALTH_AND_ACUPUNCTURE"), L("HEALTH_AND_HERBAL_MEDICINE"), FL_I18N.L("JOBS_CHIROPRACTOR"), FL_I18N.L("HEALTH_AND_REIKI"), FL_I18N.L("HEALTH_AND_HYPNOTHERAPY")];
 function alternativeDoctor() {
   const knownList = knownIlls();
   if (!knownList.length) {
     return notice(
-      "Alternative Doctor",
-      "You don't have any known illnesses to treat. Visit a medical doctor to get diagnosed first.",
+      L("HEALTH_AND_ALTERNATIVE_DOCTOR"),
+      L("HEALTH_AND_YOU_DON_T_HAVE_ANY"),
       null,
       true,
     );
   }
   const fee = ep(rint(...HEALTHCARE.alt));
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="altX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">Healthcare</div>\n      <h4><img src="health/alternative-doctor.png" alt=""><span>Alternative Doctor</span></h4>\n      <div class="lead">Try an alternative treatment for one of your ailments.</div>\n      <table class="jc"><tbody><tr><td><b>Cost:</b> ${usd(fee)}</td></tr></tbody></table>\n      <label class="hr-lab">Pick your ailment:</label><div class="hr-sel"><select id="altIll">${knownList.map((ill, index) => `<option value="${index}">${ill.name}</option>`).join("")}</select></div>\n      <label class="hr-lab">Pick your treatment:</label><div class="hr-sel"><select id="altKind">${ALT_TREATMENTS.map((name) => `<option>${name}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="altGo">Try it</button></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="altX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("HEALTH_AND_HEALTHCARE")}</div>
+      <h4><img src="health/alternative-doctor.png" alt=""><span>${FL_I18N.L("HEALTH_AND_ALTERNATIVE_DOCTOR")}</span></h4>
+      <div class="lead">${FL_I18N.L("HEALTH_AND_TRY_AN_ALTERNATIVE_TREATMENT_FOR")}</div>
+      <table class="jc"><tbody><tr><td><b>${FL_I18N.L("RELATIONSHIPS_AND_COST")}</b> ${usd(fee)}</td></tr></tbody></table>
+      <label class="hr-lab">${FL_I18N.L("HEALTH_AND_PICK_YOUR_AILMENT")}</label><div class="hr-sel"><select id="altIll">${knownList.map((ill, index) => `<option value="${index}">${ill.name}</option>`).join("")}</select></div>
+      <label class="hr-lab">${FL_I18N.L("HEALTH_AND_PICK_YOUR_TREATMENT")}</label><div class="hr-sel"><select id="altKind">${ALT_TREATMENTS.map((name) => `<option>${name}</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="altGo">${FL_I18N.L("MILEV_GENERAL_TRY_IT")}</button></div>`;
   ev.style.overflow = "visible";
   const close = () => {
     evWrap.classList.remove("open");
@@ -2261,7 +2280,7 @@ function alternativeDoctor() {
     const word = illWord(ill.name);
     close();
     if (!parentsPay() && state.money < fee) {
-      return notice("Flat broke", `You can't afford ${kind.toLowerCase()}.`, null, false, brokeRows(fee));
+      return notice(L("HOUSING_CARS_FLAT_BROKE"), L("HEALTH_AND_YOU_CAN_T_AFFORD", { TO_LOWER_CASE: kind.toLowerCase() }), null, false, brokeRows(fee));
     }
     if (!parentsPay()) {
       state.money -= fee;
@@ -2278,30 +2297,30 @@ function alternativeDoctor() {
         {
           Health: rint(3, 8),
         },
-        `I tried ${kind.toLowerCase()} and it cured my ${word}!`,
+        L("HEALTH_AND_I_TRIED_AND_IT_CURED", { TO_LOWER_CASE: kind.toLowerCase(), WORD: word }),
       );
-      return setTimeout(() => curedCard(`${kind} cured your ${word}!`, "Ailment"), 80);
+      return setTimeout(() => curedCard(L("HEALTH_AND_CURED_YOUR", { KIND: kind, WORD: word }), FL_I18N.L("HEALTH_AND_AILMENT")), 80);
     }
-    say(`I tried ${kind.toLowerCase()} for my ${word}, but it didn't help.`);
-    notice("No improvement", `${kind} didn't do anything for your ${word}.`, null, true);
+    say(L("HEALTH_AND_I_TRIED_FOR_MY_BUT", { TO_LOWER_CASE: kind.toLowerCase(), WORD: word }));
+    notice(L("HEALTH_AND_NO_IMPROVEMENT"), L("HEALTH_AND_DIDN_T_DO_ANYTHING_FOR", { KIND: kind, WORD: word }), null, true);
   };
   evWrap.classList.add("open");
 }
 function witchDoctor() {
   const fee = ep(rint(...HEALTHCARE.witch));
   jCard({
-    tag: "Healthcare",
+    tag: FL_I18N.L("HEALTH_AND_HEALTHCARE"),
     iconSrc: "health/witch-doctor.png",
-    title: "Witch Doctor",
+    title: L("HEALTH_AND_WITCH_DOCTOR"),
     close: true,
-    lead: "A witch doctor offers to cure whatever ails you with an ancient remedy. Results are not guaranteed.",
-    rows: [["Cost", usd(fee)]],
+    lead: L("HEALTH_AND_A_WITCH_DOCTOR_OFFERS_TO"),
+    rows: [[FL_I18N.L("JOBS_AND_COST"), usd(fee)]],
     choices: [
       [
-        "Let the witch doctor treat me",
+        L("HEALTH_AND_LET_THE_WITCH_DOCTOR_TREAT"),
         () => {
           if (state.money < fee) {
-            return notice("Flat broke", "You can't afford the witch doctor.", null, false, brokeRows(fee));
+            return notice(L("HOUSING_CARS_FLAT_BROKE"), L("HEALTH_AND_YOU_CAN_T_AFFORD_THE_3"), null, false, brokeRows(fee));
           }
           state.money -= fee;
           med().lifetime += fee;
@@ -2311,8 +2330,8 @@ function witchDoctor() {
           const roll = Math.random();
           const known = ills();
           if (roll < 0.03) {
-            say("I drank a potion from a witch doctor.");
-            return setTimeout(() => die("a witch doctor's potion"), 300);
+            say(L("HEALTH_AND_I_DRANK_A_POTION_FROM"));
+            return setTimeout(() => die(L("HEALTH_AND_A_WITCH_DOCTOR_S_POTION")), 300);
           }
           if (roll < 0.15 && known.length) {
             const pick = any(known);
@@ -2321,10 +2340,10 @@ function witchDoctor() {
               {
                 Health: rint(2, 8),
               },
-              `A witch doctor somehow cured my ${illWord(pick.name)}!`,
+              L("HEALTH_AND_A_WITCH_DOCTOR_SOMEHOW_CURED", { ILL_WORD: illWord(pick.name) }),
             );
             return setTimeout(
-              () => curedCard(`Somehow, the witch doctor cured your ${illWord(pick.name)}!`, "Ailment"),
+              () => curedCard(L("HEALTH_AND_SOMEHOW_THE_WITCH_DOCTOR_CURED", { ILL_WORD: illWord(pick.name) }), FL_I18N.L("HEALTH_AND_AILMENT")),
               80,
             );
           }
@@ -2333,19 +2352,19 @@ function witchDoctor() {
               {
                 Health: -rint(5, 20),
               },
-              "A witch doctor's remedy made me sick.",
+              L("HEALTH_AND_A_WITCH_DOCTOR_S_REMEDY"),
             );
             return notice(
-              "That was a mistake",
-              "The witch doctor's remedy made you violently ill.",
+              L("HEALTH_AND_THAT_WAS_A_MISTAKE"),
+              L("HEALTH_AND_THE_WITCH_DOCTOR_S_REMEDY"),
               null,
               true,
             );
           }
-          say("I visited a witch doctor, but nothing happened.");
+          say(L("HEALTH_AND_I_VISITED_A_WITCH_DOCTOR"));
           notice(
-            "Nothing happened",
-            "The witch doctor chanted and waved some feathers around. You feel exactly the same.",
+            L("HEALTH_AND_NOTHING_HAPPENED"),
+            L("HEALTH_AND_THE_WITCH_DOCTOR_CHANTED_AND"),
             null,
             true,
           );
@@ -2363,13 +2382,13 @@ const isSingle = () =>
   !(state.exes || []).some((ex) => ex.exAt === state.age);
 function loveInTheAir() {
   jCard({
-    tag: "Love",
+    tag: FL_I18N.L("RELATIONSHIPS_AND_LOVE"),
     iconSrc: "health/heart.png",
-    title: "Love in the Air",
-    lead: "You're noticing that everyone you know is coupled up with someone, but you're not.",
+    title: L("HEALTH_AND_LOVE_IN_THE_AIR"),
+    lead: L("HEALTH_AND_YOU_RE_NOTICING_THAT_EVERYONE"),
     choices: [
       [
-        "Help me find a date",
+        L("HEALTH_AND_HELP_ME_FIND_A_DATE"),
         () =>
           setTimeout(() => {
             openActivities();
@@ -2378,13 +2397,13 @@ function loveInTheAir() {
           }, 80),
       ],
       [
-        "I'm okay with that, actually",
+        L("HEALTH_AND_I_M_OKAY_WITH_THAT"),
         () => {
           fx(
             {
               Happiness: 2,
             },
-            "I decided I was fine being single.",
+            L("HEALTH_AND_I_DECIDED_I_WAS_FINE"),
           );
         },
       ],
@@ -2393,46 +2412,46 @@ function loveInTheAir() {
 }
 function sharkBait() {
   const job = state.job;
-  const rank = `${any(["Petty Officer", "Seaman", "Chief Petty Officer"])} ${any(DOC_LAST)}`;
+  const rank = `${any([L("HEALTH_AND_PETTY_OFFICER"), FL_I18N.L("JOBS_SEAMAN"), L("JOBS_CHIEF_PETTY_OFFICER")])} ${any(DOC_LAST)}`;
   jCard({
-    tag: "Job",
+    tag: FL_I18N.L("GAME_HTML_JOB"),
     iconSrc: "health/boat.png",
-    title: "Shark Bait",
-    lead: "Your commanding officer informs the team of a life-threatening rescue mission in shark-infested waters and is asking for volunteers. What will you do?",
+    title: L("HEALTH_AND_SHARK_BAIT"),
+    lead: L("HEALTH_AND_YOUR_COMMANDING_OFFICER_INFORMS_THE"),
     choices: [
       [
-        "Volunteer a fellow guardsman",
+        L("HEALTH_AND_VOLUNTEER_A_FELLOW_GUARDSMAN"),
         () => {
           job.perf = clamp((job.perf ?? 50) - 3);
           if (chance(0.35)) {
-            say(`I volunteered ${rank} for a rescue mission. A shark bit them.`);
+            say(L("HEALTH_AND_I_VOLUNTEERED_FOR_A_RESCUE", { RANK: rank }));
             return notice(
-              "Shark bait",
-              `You volunteered ${rank} for the mission. A shark took a chunk out of their leg, and they haven't spoken to you since.`,
+              L("HEALTH_AND_SHARK_BAIT_2"),
+              L("HEALTH_AND_YOU_VOLUNTEERED_FOR_THE_MISSION", { RANK: rank }),
             );
           }
-          say(`I volunteered ${rank} for a rescue mission in shark-infested waters.`);
-          notice("Volunteered", `You volunteered ${rank}. They completed the rescue and got all the credit.`);
+          say(L("HEALTH_AND_I_VOLUNTEERED_FOR_A_RESCUE_2", { RANK: rank }));
+          notice(FL_I18N.L("HEALTH_AND_VOLUNTEERED"), L("HEALTH_AND_YOU_VOLUNTEERED_THEY_COMPLETED_THE", { RANK: rank }));
         },
       ],
       [
-        "Hide in the latrine",
+        L("HEALTH_AND_HIDE_IN_THE_LATRINE"),
         () => {
           job.perf = clamp((job.perf ?? 50) - rint(8, 15));
-          say("I hid in the latrine to avoid a dangerous rescue mission.");
+          say(L("HEALTH_AND_I_HID_IN_THE_LATRINE"));
           notice(
-            "Caught",
-            "Your commanding officer found you hiding in the latrine. They were not impressed.",
+            FL_I18N.L("MY_JOB_CAUGHT"),
+            L("HEALTH_AND_YOUR_COMMANDING_OFFICER_FOUND_YOU"),
           );
         },
       ],
       [
-        "Volunteer",
+        FL_I18N.L("MILEV_GREENBERETS_VOLUNTEER"),
         () => {
           const roll = Math.random();
           if (roll < 0.04) {
-            say("I volunteered for a rescue mission and was eaten by a shark.");
-            return die("shark attack");
+            say(L("HEALTH_AND_I_VOLUNTEERED_FOR_A_RESCUE_3"));
+            return die(L("HEALTH_AND_SHARK_ATTACK"));
           }
           if (roll < 0.25) {
             job.perf = clamp((job.perf ?? 50) + 8);
@@ -2441,11 +2460,11 @@ function sharkBait() {
                 Health: -rint(15, 40),
                 Happiness: -5,
               },
-              "I was bitten by a shark during a rescue mission!",
+              L("HEALTH_AND_I_WAS_BITTEN_BY_A"),
             );
             return notice(
-              "Shark attack!",
-              "A shark bit you during the rescue, but you still got everyone out of the water.",
+              L("HEALTH_AND_SHARK_ATTACK_2"),
+              L("HEALTH_AND_A_SHARK_BIT_YOU_DURING"),
             );
           }
           const count = rint(2, 9);
@@ -2454,11 +2473,11 @@ function sharkBait() {
             {
               Happiness: 6,
             },
-            `I volunteered for a rescue mission and saved ${count} people from shark-infested waters.`,
+            L("HEALTH_AND_I_VOLUNTEERED_FOR_A_RESCUE_4", { COUNT: count }),
           );
           notice(
-            "Hero",
-            `You rescued ${NUM_WORDS[count] || count} people from shark-infested waters without a scratch!`,
+            FL_I18N.L("HEALTH_AND_HERO"),
+            L("HEALTH_AND_YOU_RESCUED_PEOPLE_FROM_SHARK", { NUM_WORDS: NUM_WORDS[count] || count }),
           );
         },
       ],
@@ -2472,14 +2491,14 @@ function depressedFamilyTime() {
   }
   depressed.timeAt ??= {};
   if ((depressed.timeAt[state.age] = (depressed.timeAt[state.age] || 0) + 1) > 2) {
-    return "still down";
+    return L("HEALTH_AND_STILL_DOWN");
   } else {
     if (!depressed.famYears.includes(state.age)) {
       depressed.famYears.push(state.age);
     }
     if (depressed.famYears.includes(state.age - 1)) {
       setTimeout(
-        () => recoverDepression("Spending time with my family helped me recover from depression."),
+        () => recoverDepression(L("HEALTH_AND_SPENDING_TIME_WITH_MY_FAMILY")),
         600,
       );
       return "cured";
@@ -2516,7 +2535,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     }
     healable.forEach((ill) =>
       say(
-        `I recovered from ${/^(Mono|Gout|Chickenpox)$/.test(ill.name) ? ill.name : ill.name.toLowerCase()}.`,
+        L("HEALTH_AND_I_RECOVERED_FROM", { NAME: /^(Mono|Gout|Chickenpox)$/.test(ill.name) ? ill.name : ill.name.toLowerCase() }),
       ),
     );
   }
@@ -2538,8 +2557,8 @@ document.getElementById("ageBtn").addEventListener("click", () => {
       state.age >= 35 &&
       chance(recent ? 0.002 : 0.005)
     ) {
-      const cause = chance(0.5) ? "a massive heart attack" : "a stroke";
-      say(`I suffered ${cause}.`);
+      const cause = chance(0.5) ? L("HEALTH_AND_A_MASSIVE_HEART_ATTACK") : "a stroke";
+      say(FL_I18N.L("HEALTH_AND_I_SUFFERED", { CAUSE: cause }));
       setTimeout(() => die(cause), 300);
       return;
     }
@@ -2556,8 +2575,8 @@ document.getElementById("ageBtn").addEventListener("click", () => {
           (state.age >= 25 || hpNow < 20) &&
           chance(info.fatal * 0.25 * (recent ? 0.3 : 1) * (hpNow < 30 ? 1.25 : hpNow > 80 ? 0.85 : 1))
         ) {
-          say(`My ${illWord(ill.name)} got worse.`);
-          setTimeout(() => die(ill.name === "HIV" ? "complications from AIDS" : illWord(ill.name)), 300);
+          say(L("HEALTH_AND_MY_GOT_WORSE", { ILL_WORD: illWord(ill.name) }));
+          setTimeout(() => die(ill.name === "HIV" ? L("HEALTH_AND_COMPLICATIONS_FROM_AIDS") : illWord(ill.name)), 300);
           return;
         }
       } else {
@@ -2566,14 +2585,14 @@ document.getElementById("ageBtn").addEventListener("click", () => {
         ill.warned = true;
         ill.warnedAt = state.age;
         if (unknown) {
-          say(`I found out I have ${illWord(ill.name)}.`);
+          say(L("HEALTH_AND_I_FOUND_OUT_I_HAVE", { ILL_WORD: illWord(ill.name) }));
           if (!found) {
             found = true;
             queuePopup(() =>
               illnessCard(
                 "health/face-sick.png",
                 ill.name,
-                `You've been feeling awful, and you found out you have ${illWord(ill.name)}.<br><br>See a doctor before it gets worse.`,
+                `${FL_I18N.L("HEALTH_AND_YOU_VE_BEEN_FEELING_AWFUL", { ILL_WORD: illWord(ill.name) })}<br><br>${FL_I18N.L("HEALTH_AND_SEE_A_DOCTOR_BEFORE_IT")}`,
               ),
             );
           }
@@ -2583,13 +2602,13 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     const stdInfo = ill.std && STDS[ill.name];
     if (stdInfo && !ill.known && !stdInfo.silent && !ill.symShown && state.age > ill.since) {
       ill.symShown = true;
-      say("Something didn't feel right down there.");
-      queuePopup(() => notice("Something's wrong", `${stdInfo.sym}<br><br>You should see a doctor.`));
+      say(L("HEALTH_AND_SOMETHING_DIDN_T_FEEL_RIGHT"));
+      queuePopup(() => notice(L("HEALTH_AND_SOMETHING_S_WRONG"), `${stdInfo.sym}<br><br>${FL_I18N.L("HEALTH_AND_YOU_SHOULD_SEE_A_DOCTOR")}`));
     }
   }
   const age = state.age;
   const pool = [];
-  if (age >= 3 && !hasIll("Asthma") && chance(0.025)) {
+  if (age >= 3 && !hasIll(FL_I18N.L("HEALTH_AND_ASTHMA")) && chance(0.025)) {
     pool.push(asthmaEvent);
   }
   const health = state.stats.Health;
@@ -3116,7 +3135,7 @@ new MutationObserver((mutations) => {
         if (text && isFight(text)) {
           setTimeout(() => {
             if (!achSeen.has("Fight Club")) {
-              showAchievement("Fight Club", "Get into a fight");
+              showAchievement(L("HEALTH_AND_FIGHT_CLUB"), L("HEALTH_AND_GET_INTO_A_FIGHT"));
             }
           }, 600);
           return;
@@ -3180,12 +3199,12 @@ function showAchievementNow(title, text) {
     localStorage.setItem("bitlifepp-welcomed", "1");
   } catch {}
   if (!first) {
-    setTimeout(() => showAchievement("Welcome to NaBlooLife", "No bugs, they're features!"), 400);
+    setTimeout(() => showAchievement(L("HEALTH_AND_WELCOME_TO_NABLOOLIFE"), L("HEALTH_AND_NO_BUGS_THEY_RE_FEATURES")), 400);
   }
 })();
 document.getElementById("ageBtn").addEventListener("click", () => {
   if (!state.dead && !achSeen.has("We All Started Somewhere")) {
-    setTimeout(() => showAchievement("We All Started Somewhere", "Age up for the first time"), 500);
+    setTimeout(() => showAchievement(L("HEALTH_AND_WE_ALL_STARTED_SOMEWHERE"), L("HEALTH_AND_AGE_UP_FOR_THE_FIRST")), 500);
   }
 });
 SND.flashlight = new Audio("sounds/a16_sndFlashlightOn.wav");
@@ -3199,7 +3218,7 @@ state.heirlooms = [];
 const hlWrap = document.getElementById("hlWrap");
 const hl = document.getElementById("hl");
 const heirBtn = document.getElementById("heirBtn");
-const HL_RARITY = ["common", "rare", "very rare", "super rare"];
+const HL_RARITY = ["common", "rare", L("SOCIAL_ACCOUNTS_VERY_RARE"), L("HEALTH_AND_SUPER_RARE")];
 const HL_BADGE = [null, "ui-tableHeirloomRare", "ui-tableHeirloomVeryRare", "ui-tableHeirloomSuperRare"];
 const hlImg = (path) => `heirloom/${path.replace(/[^A-Za-z0-9-]/g, "").toLowerCase()}.png`;
 const hlMoney = (amount) =>
@@ -3230,7 +3249,9 @@ function pickHeirloom() {
   };
 }
 const HL_HEAD =
-  '<div class="jm-x" id="hlX"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="#e2401f" stroke-width="3" stroke-linecap="round"/></svg></div>\n    <div class="jm-tag">Heirloom</div>\n    <h4 style="justify-content:center"><img src="heirloom/ui-emoji-flashlight.png"><span>Find Heirloom</span></h4>';
+  `<div class="jm-x" id="hlX"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="#e2401f" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="jm-tag">${FL_I18N.L("HEALTH_AND_HEIRLOOM")}</div>
+    <h4 style="justify-content:center"><img src="heirloom/ui-emoji-flashlight.png"><span>${FL_I18N.L("HEALTH_AND_FIND_HEIRLOOM")}</span></h4>`;
 const HL_SPOTS = [
   [55, 17.6],
   [64, 17.6],
@@ -3259,7 +3280,14 @@ function openHeirloom(after) {
   }
   const heirloom = pickHeirloom();
   const [spotX, spotY] = any(HL_SPOTS);
-  hl.innerHTML = `${HL_HEAD}<div class="lead">Drag the flashlight around the attic to discover your next heirloom!</div>\n      <div class="hl-scene off" id="hlScene">\n        <img class="bg" src="heirloom/ui-heirloomScene.png">\n        <img class="item" src="${hlImg(heirloom.sprite)}" style="left:${spotX}%;top:${spotY}%">\n        <img class="ring" src="heirloom/ui-heirloomRing.png" style="left:50%;top:50%">\n        <div class="dark"></div>\n        <img class="frame" src="heirloom/ui-heirloomFrame.png">      </div>\n      <div class="hl-tray"><img class="hl-torch" id="hlTorch" src="heirloom/ui-heirloomFlashlight.png" draggable="false"></div>`;
+  hl.innerHTML = `${HL_HEAD}<div class="lead">${FL_I18N.L("HEALTH_AND_DRAG_THE_FLASHLIGHT_AROUND_THE")}</div>
+      <div class="hl-scene off" id="hlScene">
+        <img class="bg" src="heirloom/ui-heirloomScene.png">
+        <img class="item" src="${hlImg(heirloom.sprite)}" style="left:${spotX}%;top:${spotY}%">
+        <img class="ring" src="heirloom/ui-heirloomRing.png" style="left:50%;top:50%">
+        <div class="dark"></div>
+        <img class="frame" src="heirloom/ui-heirloomFrame.png">      </div>
+      <div class="hl-tray"><img class="hl-torch" id="hlTorch" src="heirloom/ui-heirloomFlashlight.png" draggable="false"></div>`;
   hlWrap.classList.add("open");
   play("scenario");
   const scene = hl.querySelector("#hlScene");
@@ -3406,7 +3434,7 @@ function heirHistory(heirloom) {
             ? great
               ? "great-great-grandmother"
               : "great-great-grandfather"
-            : "distant ancestors";
+            : L("HEALTH_AND_DISTANT_ANCESTORS");
   }
   return heirloom;
 }
@@ -3421,8 +3449,8 @@ function hlSold(heirloom, amount, where) {
   renderStats();
   chaChing();
   screen.classList.remove("open");
-  say(`I sold my family's ${heirloom.name} ${where} for ${usd(amount)}.`);
-  notice("Done deal", `You sold your family's ${heirloom.name} ${where} for ${usd(amount)}.`);
+  say(L("HEALTH_AND_I_SOLD_MY_FAMILY_S", { NAME: heirloom.name, WHERE: where, USD: usd(amount) }));
+  notice(L("WAR_AND_DONE_DEAL"), L("HEALTH_AND_YOU_SOLD_YOUR_FAMILY_S", { NAME: heirloom.name, WHERE: where, USD: usd(amount) }));
 }
 const hlTitle = (heirloom) =>
   heirloom.name.replace(/(^|\s)(\S)/g, (prefix, rest, head) => rest + head.toUpperCase());
@@ -3434,13 +3462,13 @@ const hlRemove = (heirloom) => {
 };
 function openHeirloomScreen(heirloom) {
   heirHistory(heirloom);
-  sTitle.textContent = "HEIRLOOM";
+  sTitle.textContent = FL_I18N.L("HEALTH_AND_HEIRLOOM_2");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openAssets;
   const button = (icon, label, note, action) =>
     `<div class="row" data-ha="${action}"><img src="${icon}"><div class="t"><b>${label}</b><span>${note}</span></div>${DOTS}</div>`;
-  sList.innerHTML = `<div class="row" data-ha="view"><img src="${hlImg(heirloom.sprite)}"><div class="t"><b>${hlTitle(heirloom)}</b><span>View your heirloom</span></div>${DOTS}</div><div class="sec">Activities</div>${button("cars/ui-sign-litter.png", "Discard", "Get rid of it", "discard")}${button("stat-emoji/face-halo.png", "Donate", "Donate it to charity", "donate")}${button("job-emoji/juggler.png", "Play", "Play with it", "play")}${button("cars/ui-hand-waving.png", "Sell", "Sell it", "sell")}`;
+  sList.innerHTML = `<div class="row" data-ha="view"><img src="${hlImg(heirloom.sprite)}"><div class="t"><b>${hlTitle(heirloom)}</b><span>${FL_I18N.L("HEALTH_AND_VIEW_YOUR_HEIRLOOM")}</span></div>${DOTS}</div><div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>${button("cars/ui-sign-litter.png", FL_I18N.L("HEALTH_AND_DISCARD"), L("HEALTH_AND_GET_RID_OF_IT"), "discard")}${button("stat-emoji/face-halo.png", FL_I18N.L("HEALTH_AND_DONATE"), L("HEALTH_AND_DONATE_IT_TO_CHARITY"), "donate")}${button("job-emoji/juggler.png", FL_I18N.L("KID_EVENTS_PLAY"), L("HEALTH_AND_PLAY_WITH_IT"), "play")}${button("cars/ui-hand-waving.png", FL_I18N.L("HOUSING_CARS_SELL"), L("MILEV_RAIDERS_SELL_IT"), "sell")}`;
   sList.scrollTop = 0;
   const finish = (title, text, msg) => {
     if (msg) {
@@ -3462,28 +3490,28 @@ function openHeirloomScreen(heirloom) {
         } else if (action === "discard") {
           hlRemove(heirloom);
           return finish(
-            "Discarded",
-            `You threw out your family's ${heirloom.name}. Your ${heirloom.from} would be heartbroken.`,
-            `I threw out my family's ${heirloom.name}.`,
+            FL_I18N.L("HEALTH_AND_DISCARDED"),
+            L("HEALTH_AND_YOU_THREW_OUT_YOUR_FAMILY", { NAME: heirloom.name, FROM: heirloom.from }),
+            L("HEALTH_AND_I_THREW_OUT_MY_FAMILY", { NAME: heirloom.name }),
           );
         } else if (action === "donate") {
           hlRemove(heirloom);
           state.stats.Happiness = clamp(state.stats.Happiness + rint(3, 8));
           return finish(
-            "Donated",
-            `You donated your family's ${heirloom.name} to charity. It was worth about ${usd(heirloom.value)}.`,
-            `I donated my family's ${heirloom.name} to charity.`,
+            FL_I18N.L("HEALTH_AND_DONATED"),
+            L("HEALTH_AND_YOU_DONATED_YOUR_FAMILY_S", { NAME: heirloom.name, USD: usd(heirloom.value) }),
+            L("HEALTH_AND_I_DONATED_MY_FAMILY_S", { NAME: heirloom.name }),
           );
         } else if (action === "play") {
           if (heirloom.played === state.age) {
-            return finish("Play", `You already played with your ${heirloom.name} this year.`);
+            return finish(FL_I18N.L("KID_EVENTS_PLAY"), L("HEALTH_AND_YOU_ALREADY_PLAYED_WITH_YOUR", { NAME: heirloom.name }));
           } else {
             heirloom.played = state.age;
             state.stats.Happiness = clamp(state.stats.Happiness + rint(2, 6));
             return finish(
-              "Play",
-              `You played with your family's ${heirloom.name}. ${pickR(["You had a great time.", "It brought back old family memories.", "You wondered who else in the family played with it.", "It was more fun than you expected."])}`,
-              `I played with my family's ${heirloom.name}.`,
+              FL_I18N.L("KID_EVENTS_PLAY"),
+              L("HEALTH_AND_YOU_PLAYED_WITH_YOUR_FAMILY", { NAME: heirloom.name, PICK_R: pickR([L("HEALTH_AND_YOU_HAD_A_GREAT_TIME"), L("HEALTH_AND_IT_BROUGHT_BACK_OLD_FAMILY"), L("HEALTH_AND_YOU_WONDERED_WHO_ELSE_IN"), L("HEALTH_AND_IT_WAS_MORE_FUN_THAN")]) }),
+              L("HEALTH_AND_I_PLAYED_WITH_MY_FAMILY", { NAME: heirloom.name }),
             );
           }
         } else {
@@ -3498,36 +3526,36 @@ function heirloomCard(heirloom) {
   const years = state.birthYear + state.age - heirloom.since;
   const rarityInfo = HL_RARITY[heirloom.rarity];
   jCard({
-    tag: "Heirloom",
+    tag: FL_I18N.L("HEALTH_AND_HEIRLOOM"),
     iconSrc: hlImg(heirloom.sprite),
     title: hlTitle(heirloom),
     close: true,
-    lead: `This ${rarityInfo} heirloom has been in your family for ${years} year${years === 1 ? "" : "s"}. It was passed down from your ${heirloom.from}, and you found it in the attic in ${heirloom.found}.`,
+    lead: L("HEALTH_AND_THIS_HEIRLOOM_HAS_BEEN_IN", { RARITY_INFO: rarityInfo, YEARS: years, VALUE: years === 1 ? "" : "s", FROM: heirloom.from, FOUND: heirloom.found }),
     rows: [
-      ["In the Family Since", heirloom.since],
-      ["Years in the Family", years],
-      ["Rarity", rarityInfo[0].toUpperCase() + rarityInfo.slice(1)],
-      ["Estimated Value", usd(heirloom.value)],
+      [L("HEALTH_AND_IN_THE_FAMILY_SINCE"), heirloom.since],
+      [L("HEALTH_AND_YEARS_IN_THE_FAMILY"), years],
+      [FL_I18N.L("ACCOUNT_MARKET_RARITY"), rarityInfo[0].toUpperCase() + rarityInfo.slice(1)],
+      [L("WAR_AND_ESTIMATED_VALUE"), usd(heirloom.value)],
     ],
   });
 }
 function sellHeirloomCard(heirloom) {
   jCard({
-    tag: "Heirloom",
+    tag: FL_I18N.L("HEALTH_AND_HEIRLOOM"),
     iconSrc: hlImg(heirloom.sprite),
     title: hlTitle(heirloom),
     close: true,
-    lead: `Try to sell your family's ${heirloom.name} today!`,
+    lead: L("HEALTH_AND_TRY_TO_SELL_YOUR_FAMILY", { NAME: heirloom.name }),
     rows: [
-      ["In the Family Since", heirloom.since],
-      ["Estimated Value", usd(heirloom.value)],
+      [L("HEALTH_AND_IN_THE_FAMILY_SINCE"), heirloom.since],
+      [L("WAR_AND_ESTIMATED_VALUE"), usd(heirloom.value)],
     ],
     choices: [
       [
-        "Sell it to a pawn shop",
-        () => hlSold(heirloom, hlRound(heirloom.value * (0.3 + Math.random() * 0.3)), "to a pawn shop"),
+        L("HEALTH_AND_SELL_IT_TO_A_PAWN"),
+        () => hlSold(heirloom, hlRound(heirloom.value * (0.3 + Math.random() * 0.3)), L("HEALTH_AND_TO_A_PAWN_SHOP")),
       ],
-      ["Put it up for auction", () => setTimeout(() => auctionHeirloom(heirloom), 50)],
+      [L("HEALTH_AND_PUT_IT_UP_FOR_AUCTION"), () => setTimeout(() => auctionHeirloom(heirloom), 50)],
     ],
   });
 }
@@ -3536,7 +3564,14 @@ function auctionHeirloom(heirloom) {
     ...new Set([0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5].map((factor) => hlRound(heirloom.value * factor))),
   ];
   const base = factors[Math.min(3, factors.length - 1)];
-  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div>\n      <div class="jm-tag" style="margin-top:12px">Heirloom</div>\n      <h4><img src="${hlImg(heirloom.sprite)}" alt=""><span>${hlName(heirloom)}</span></h4>\n      <div class="lead">Put your family's ${heirloom.name} up for auction!</div>\n      <table class="jc"><tbody><tr><td><b>In the Family Since:</b> ${heirloom.since}</td></tr><tr><td><b>Estimated Value:</b> ${usd(heirloom.value)}</td></tr></tbody></table>\n      <label class="hr-lab">Pick your starting price:</label>\n      <div class="hr-sel"><select id="hlList">${factors.map((mult) => `<option value="${mult}"${mult === base ? " selected" : ""}>${usd(mult)}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="hlGo">Auction it off</button></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("HEALTH_AND_HEIRLOOM")}</div>
+      <h4><img src="${hlImg(heirloom.sprite)}" alt=""><span>${hlName(heirloom)}</span></h4>
+      <div class="lead">${FL_I18N.L("HEALTH_AND_PUT_YOUR_FAMILY_S_UP", { NAME: heirloom.name })}</div>
+      <table class="jc"><tbody><tr><td><b>${FL_I18N.L("HEALTH_AND_IN_THE_FAMILY_SINCE_2")}</b> ${heirloom.since}</td></tr><tr><td><b>${FL_I18N.L("WAR_AND_ESTIMATED_VALUE_2")}</b> ${usd(heirloom.value)}</td></tr></tbody></table>
+      <label class="hr-lab">${FL_I18N.L("HEALTH_AND_PICK_YOUR_STARTING_PRICE")}</label>
+      <div class="hr-sel"><select id="hlList">${factors.map((mult) => `<option value="${mult}"${mult === base ? " selected" : ""}>${usd(mult)}</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="hlGo">${FL_I18N.L("HEALTH_AND_AUCTION_IT_OFF")}</button></div>`;
   ev.style.overflow = "visible";
   const dismiss = () => {
     evWrap.classList.remove("open");
@@ -3547,49 +3582,49 @@ function auctionHeirloom(heirloom) {
     const factor = +document.getElementById("hlList").value;
     const ratio = factor / heirloom.value;
     const buyer = pickR([
-      "an antiques dealer",
-      "a wealthy collector",
-      "a museum curator",
-      "a TV antiques appraiser",
-      "a history buff",
-      "a celebrity memorabilia hunter",
+      L("WAR_AND_AN_ANTIQUES_DEALER"),
+      L("HOUSING_CARS_A_WEALTHY_COLLECTOR"),
+      L("HEALTH_AND_A_MUSEUM_CURATOR"),
+      L("HEALTH_AND_A_TV_ANTIQUES_APPRAISER"),
+      L("HEALTH_AND_A_HISTORY_BUFF"),
+      L("HEALTH_AND_A_CELEBRITY_MEMORABILIA_HUNTER"),
     ]);
     dismiss();
     screen.classList.remove("open");
-    say(`I put my family's ${heirloom.name} up for auction at ${usd(factor)}.`);
+    say(L("HEALTH_AND_I_PUT_MY_FAMILY_S", { NAME: heirloom.name, USD: usd(factor) }));
     if (!chance(Math.max(0.08, Math.min(0.95, 1.45 - ratio)))) {
       return notice(
-        "No bids",
-        `Nobody bid on your ${heirloom.name}${ratio > 1.15 ? `. ${usd(factor)} might be too much` : ""}.`,
+        L("WAR_AND_NO_BIDS"),
+        L("WAR_AND_NOBODY_BID_ON_YOUR", { NAME: heirloom.name, VALUE: ratio > 1.15 ? L("WAR_AND_MIGHT_BE_TOO_MUCH", { USD: usd(factor) }) : "" }),
       );
     }
     if (chance(0.3 / Math.max(0.6, ratio))) {
-      return hlSold(heirloom, factor, `at auction to ${buyer}`);
+      return hlSold(heirloom, factor, L("HEALTH_AND_AT_AUCTION_TO", { BUYER: buyer }));
     }
     const sale = hlRound(factor * (0.7 + Math.random() * 0.2));
     jCard({
-      tag: "Heirloom",
+      tag: FL_I18N.L("HEALTH_AND_HEIRLOOM"),
       iconSrc: hlImg(heirloom.sprite),
-      title: "Offer",
+      title: FL_I18N.L("WAR_AND_OFFER"),
       surprise: true,
-      lead: `${buyer[0].toUpperCase() + buyer.slice(1)} has offered you ${usd(sale)} for your ${heirloom.name}.<br><br>What will you do?`,
+      lead: `${FL_I18N.L("HEALTH_AND_HAS_OFFERED_YOU_FOR_YOUR", { VALUE: buyer[0].toUpperCase() + buyer.slice(1), USD: usd(sale), NAME: heirloom.name })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       rows: [
-        ["Offer", usd(sale)],
-        ["Starting Price", usd(factor)],
+        [FL_I18N.L("WAR_AND_OFFER"), usd(sale)],
+        [L("HEALTH_AND_STARTING_PRICE"), usd(factor)],
       ],
       choices: [
-        ["Take the offer", () => hlSold(heirloom, sale, `at auction to ${buyer}`)],
+        [L("WAR_AND_TAKE_THE_OFFER"), () => hlSold(heirloom, sale, L("HEALTH_AND_AT_AUCTION_TO", { BUYER: buyer }))],
         [
-          `Insist on ${usd(factor)}`,
+          L("WAR_AND_INSIST_ON", { USD: usd(factor) }),
           () => {
             if (chance(Math.max(0.15, 0.65 - (ratio - 1) * 1.2))) {
-              return hlSold(heirloom, factor, `at auction to ${buyer}`);
+              return hlSold(heirloom, factor, L("HEALTH_AND_AT_AUCTION_TO", { BUYER: buyer }));
             }
-            say(`I insisted on ${usd(factor)} for my ${heirloom.name}, but the buyer backed out.`);
-            return notice("No deal", `You insisted on ${usd(factor)}, but ${buyer} backed out.`);
+            say(L("WAR_AND_I_INSISTED_ON_FOR_MY", { USD: usd(factor), NAME: heirloom.name }));
+            return notice(L("KID_SOCIAL_NO_DEAL"), L("WAR_AND_YOU_INSISTED_ON_BUT_BACKED", { USD: usd(factor), BUYER: buyer }));
           },
         ],
-        ["Never mind, keep it in the family", () => say(`I decided to keep my family's ${heirloom.name}.`)],
+        [L("HEALTH_AND_NEVER_MIND_KEEP_IT_IN"), () => say(L("HEALTH_AND_I_DECIDED_TO_KEEP_MY", { NAME: heirloom.name }))],
       ],
     });
   };
@@ -3600,11 +3635,19 @@ function showHeirloom(heirloom, after, scene) {
   const article = /^[aeiou]/i.test(heirloom.name) ? "an" : "a";
   log.lastElementChild.insertAdjacentHTML(
     "beforeend",
-    `<p>I found ${heirloom.name[0] === heirloom.name[0].toUpperCase() ? "the " + heirloom.name : article + " " + heirloom.name} in the attic!</p>`,
+    `<p>${FL_I18N.L("HEALTH_AND_I_FOUND_IN_THE_ATTIC", { VALUE: heirloom.name[0] === heirloom.name[0].toUpperCase() ? "the " + heirloom.name : article + " " + heirloom.name })}</p>`,
   );
   log.scrollTop = log.scrollHeight;
   const fromRect = scene && scene.querySelector(".item").getBoundingClientRect();
-  hl.innerHTML = `${HL_HEAD}<div class="lead">Drag the flashlight around the attic to discover your next heirloom!</div>\n      <div class="hl-stage"><div class="hl-res">\n        <div class="panel"><div class="txt"><b>${heirloom.name[0].toUpperCase() + heirloom.name.slice(1)}</b>\n          <p>The average value for this ${HL_RARITY[heirloom.rarity]} item is ${hlMoney(heirloom.value)}.</p></div></div>\n        <img class="burst" src="heirloom/ui-heirloomResultsBurst.png">\n        <img class="item" src="${hlImg(heirloom.sprite)}">\n        ${HL_BADGE[heirloom.rarity] ? `<img class="badge grow" src="heirloom/${HL_BADGE[heirloom.rarity]}.png">` : ""}\n      </div>\n      <div class="hl-btnrow"><button class="jm-apply hl-more" id="hlMore"><img src="heirloom/ui-video.png"><span>Get another heirloom now!</span></button></div></div>`;
+  hl.innerHTML = `${HL_HEAD}<div class="lead">${FL_I18N.L("HEALTH_AND_DRAG_THE_FLASHLIGHT_AROUND_THE")}</div>
+      <div class="hl-stage"><div class="hl-res">
+        <div class="panel"><div class="txt"><b>${heirloom.name[0].toUpperCase() + heirloom.name.slice(1)}</b>
+          <p>${FL_I18N.L("HEALTH_AND_THE_AVERAGE_VALUE_FOR_THIS", { HL_RARITY: HL_RARITY[heirloom.rarity], HL_MONEY: hlMoney(heirloom.value) })}</p></div></div>
+        <img class="burst" src="heirloom/ui-heirloomResultsBurst.png">
+        <img class="item" src="${hlImg(heirloom.sprite)}">
+        ${HL_BADGE[heirloom.rarity] ? `<img class="badge grow" src="heirloom/${HL_BADGE[heirloom.rarity]}.png">` : ""}
+      </div>
+      <div class="hl-btnrow"><button class="jm-apply hl-more" id="hlMore"><img src="heirloom/ui-video.png"><span>${FL_I18N.L("HEALTH_AND_GET_ANOTHER_HEIRLOOM_NOW")}</span></button></div></div>`;
   if (scene) {
     hl.querySelector(".hl-stage").append(scene);
     scene.classList.add("shrink");

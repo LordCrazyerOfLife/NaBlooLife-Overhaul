@@ -116,10 +116,10 @@ que el usuario diga "es mio" no cuenta.
 
   // ---------- armas ----------
   function makeWeapon(power, name) {
-    if (!(power > 0)) return { fists: true, name: T("Fists", "Puños", "Punhos"), dmg: 5, cd: 0.42, range: 12, mag: 0 };
+    if (!(power > 0)) return { fists: true, name: T(FL_I18N.L("MINIGAME_SHOOTER_FISTS"), "Puños", FL_I18N.L("MINIGAME_SHOOTER_PUNHOS")), dmg: 5, cd: 0.42, range: 12, mag: 0 };
     const k = clamp(power / 0.34, 0, 1);
     return {
-      fists: false, name: name || T("Gun", "Arma", "Arma"),
+      fists: false, name: name || T(FL_I18N.L("ARMS_EVENTS_GUN"), FL_I18N.L("ARMS_EVENTS_ARMA"), FL_I18N.L("ARMS_EVENTS_ARMA")),
       dmg: 8 + 22 * k, cd: 0.32 - 0.22 * k, spread: 0.22 - 0.18 * k,
       mag: 12 + Math.round(18 * k), reload: 1.6 - 0.8 * k, speed: 300
     };
@@ -175,7 +175,7 @@ que el usuario diga "es mio" no cuenta.
     G.maxAlive = 8;
     while (G.queue.length && G.enemies.length < G.maxAlive) spawnEnemy(G.queue.shift());
     G.spawnT = 0.6;
-    G.banner = { txt: w === G.opts.waves && w > 1 ? T("FINAL WAVE", "OLEADA FINAL", "ONDA FINAL") : T("WAVE", "OLEADA", "ONDA") + " " + w, t: 1.6 };
+    G.banner = { txt: w === G.opts.waves && w > 1 ? T(FL_I18N.L("MINIGAME_SHOOTER_FINAL_WAVE"), FL_I18N.L("MINIGAME_SHOOTER_OLEADA_FINAL"), FL_I18N.L("MINIGAME_SHOOTER_ONDA_FINAL")) : T(FL_I18N.L("MINIGAME_SHOOTER_WAVE"), FL_I18N.L("MINIGAME_SHOOTER_OLEADA"), FL_I18N.L("MINIGAME_SHOOTER_ONDA")) + " " + w, t: 1.6 };
   }
   function particles(x, y, n, col, spd, life, ground, size) {
     for (let i = 0; i < n; i++) {
@@ -206,7 +206,7 @@ que el usuario diga "es mio" no cuenta.
       if (G.decals.length > 120) G.decals.shift();
       G.streak = G.streakT > 0 ? G.streak + 1 : 1; G.streakT = 2.5;
       if (G.streak >= 2) {
-        const names = [T("DOUBLE KILL", "DOBLE KILL", "KILL DUPLO"), T("TRIPLE KILL", "TRIPLE KILL", "KILL TRIPLO"), T("RAMPAGE", "MASACRE", "MASSACRE")];
+        const names = [T(FL_I18N.L("MINIGAME_SHOOTER_DOUBLE_KILL"), FL_I18N.L("MINIGAME_SHOOTER_DOBLE_KILL"), FL_I18N.L("MINIGAME_SHOOTER_KILL_DUPLO")), T(FL_I18N.L("MINIGAME_SHOOTER_TRIPLE_KILL"), FL_I18N.L("MINIGAME_SHOOTER_TRIPLE_KILL"), FL_I18N.L("MINIGAME_SHOOTER_KILL_TRIPLO")), T(FL_I18N.L("MINIGAME_SHOOTER_RAMPAGE"), FL_I18N.L("MINIGAME_SHOOTER_MASACRE"), FL_I18N.L("MINIGAME_SHOOTER_MASSACRE"))];
         G.streakTxt = { txt: names[Math.min(G.streak - 2, 2)] + " x" + G.streak, t: 1.2 };
       }
       if (Math.random() < (e.def.boss ? 1 : 0.15)) G.pickups.push({ x: e.x, y: e.y, t: 0 });
@@ -236,7 +236,7 @@ que el usuario diga "es mio" no cuenta.
       a.dead = true;
       blood(a.x, a.y, 0, 0, 12);
       G.decals.push({ x: a.x, y: a.y, r: a.r + 1, col: "#5a0a10" });
-      G.banner = { txt: a.name + " " + T("DOWN", "CAYÓ", "CAIU"), t: 1.2 };
+      G.banner = { txt: a.name + " " + T(FL_I18N.L("MINIGAME_SHOOTER_DOWN"), "CAYÓ", FL_I18N.L("MINIGAME_SHOOTER_CAIU")), t: 1.2 };
       beep(70, 0.3, "sawtooth", 0.04);
     }
   }
@@ -756,7 +756,7 @@ que el usuario diga "es mio" no cuenta.
     drawHud(c);
   }
   function txt(c, s, x, y, col, align, size) {
-    c.font = "bold " + (size || 8) + "px monospace"; c.textAlign = align || "left"; c.textBaseline = "top";
+    c.font = "bold " + (size || 8) + FL_I18N.L("MINIGAME_SHOOTER_PX_MONOSPACE"); c.textAlign = align || "left"; c.textBaseline = "top";
     c.fillStyle = "#000"; c.fillText(s, x + 1, y + 1); c.fillStyle = col; c.fillText(s, x, y);
   }
   function drawHud(c) {
@@ -781,7 +781,7 @@ que el usuario diga "es mio" no cuenta.
     txt(c, w.name.length > 16 ? w.name.slice(0, 15) + "." : w.name, 3, H - 11, "#cfd8e3", "left", 7);
     if (!w.fists) {
       if (p.reload > 0) {
-        txt(c, T("RELOAD", "RECARGA", "RECARGA"), W - 3, H - 11, "#ffd84a", "right", 7);
+        txt(c, T(FL_I18N.L("MINIGAME_SHOOTER_RELOAD"), FL_I18N.L("MINIGAME_SHOOTER_RECARGA"), FL_I18N.L("MINIGAME_SHOOTER_RECARGA")), W - 3, H - 11, "#ffd84a", "right", 7);
         c.fillStyle = "#ffd84a"; c.fillRect(W - 40, H - 2, Math.round(37 * (1 - p.reload / w.reload)), 1);
       } else txt(c, p.ammo + "/" + w.mag, W - 3, H - 11, p.ammo <= w.mag / 4 ? "#f66" : "#fff", "right");
     }
@@ -806,13 +806,13 @@ que el usuario diga "es mio" no cuenta.
       c.fillStyle = "rgba(0,0,0,0.75)"; c.fillRect(0, 0, W, H);
       c.fillStyle = r.win ? "#1d3a1d" : "#3a1414"; c.fillRect(20, 90, W - 40, 132);
       c.fillStyle = r.win ? "#5f5" : "#f55"; c.fillRect(20, 90, W - 40, 2); c.fillRect(20, 220, W - 40, 2);
-      txt(c, r.win ? T("CLEARED!", "¡LIMPIO!", "LIMPO!") : T("WASTED", "MUERTO", "MORTO"), W / 2, 98, r.win ? "#7f7" : "#f66", "center", 16);
-      txt(c, T("Kills", "Bajas", "Abates") + ": " + r.kills, 32, 124, "#fff");
-      txt(c, T("HP left", "Vida", "Vida") + ": " + r.hpLeft, 32, 136, "#fff");
-      txt(c, T("Time", "Tiempo", "Tempo") + ": " + r.time + "s", 32, 148, "#fff");
-      txt(c, T("Shots", "Disparos", "Tiros") + ": " + r.shots, 32, 160, "#fff");
-      txt(c, T("Wave", "Oleada", "Onda") + ": " + G.wave + "/" + G.opts.waves, 32, 172, "#fff");
-      if (r.alliesTotal) txt(c, T("Crew alive", "Panas vivos", "Parceiros vivos") + ": " + r.alliesAlive + "/" + r.alliesTotal, 32, 184, "#fff");
+      txt(c, r.win ? T(FL_I18N.L("MINIGAME_SHOOTER_CLEARED"), "¡LIMPIO!", FL_I18N.L("MINIGAME_SHOOTER_LIMPO")) : T(FL_I18N.L("MINIGAME_SHOOTER_WASTED"), FL_I18N.L("MINIGAME_SHOOTER_MUERTO"), FL_I18N.L("MINIGAME_SHOOTER_MORTO")), W / 2, 98, r.win ? "#7f7" : "#f66", "center", 16);
+      txt(c, T(FL_I18N.L("CRIME_AND_KILLS"), FL_I18N.L("MINIGAME_SHOOTER_BAJAS"), FL_I18N.L("MINIGAME_SHOOTER_ABATES")) + ": " + r.kills, 32, 124, "#fff");
+      txt(c, T(FL_I18N.L("MINIGAME_SHOOTER_HP_LEFT"), FL_I18N.L("MINIGAME_SHOOTER_VIDA"), FL_I18N.L("MINIGAME_SHOOTER_VIDA")) + ": " + r.hpLeft, 32, 136, "#fff");
+      txt(c, T(FL_I18N.L("DRIFT_TRACK_TIME"), FL_I18N.L("MINIGAME_SHOOTER_TIEMPO"), FL_I18N.L("MINIGAME_SHOOTER_TEMPO")) + ": " + r.time + "s", 32, 148, "#fff");
+      txt(c, T(FL_I18N.L("MINIGAME_SHOOTER_SHOTS"), FL_I18N.L("MINIGAME_SHOOTER_DISPAROS"), FL_I18N.L("MINIGAME_SHOOTER_TIROS")) + ": " + r.shots, 32, 160, "#fff");
+      txt(c, T(FL_I18N.L("AVATAR_AND_WAVE"), FL_I18N.L("MINIGAME_SHOOTER_OLEADA_2"), FL_I18N.L("MINIGAME_SHOOTER_ONDA_2")) + ": " + G.wave + "/" + G.opts.waves, 32, 172, "#fff");
+      if (r.alliesTotal) txt(c, T(FL_I18N.L("MINIGAME_SHOOTER_CREW_ALIVE"), FL_I18N.L("MINIGAME_SHOOTER_PANAS_VIVOS"), FL_I18N.L("MINIGAME_SHOOTER_PARCEIROS_VIVOS")) + ": " + r.alliesAlive + "/" + r.alliesTotal, 32, 184, "#fff");
     }
   }
 
@@ -949,7 +949,7 @@ que el usuario diga "es mio" no cuenta.
       wave: 1, phase: "play", acc: 0, last: 0, prevOverflow: document.body.style.overflow, ended: false
     };
     if (G.ctx) G.ctx.imageSmoothingEnabled = false;
-    const defNames = ["Dre", "Kiko", "Mo"], starts = [[83, 291], [107, 291], [95, 276]];
+    const defNames = [FL_I18N.L("GANGWARS_DRE"), FL_I18N.L("MINIGAME_SHOOTER_KIKO"), "Mo"], starts = [[83, 291], [107, 291], [95, 276]];
     for (let i = 0; i < nAllies; i++) {
       const pal = ALLY_COLS[i % ALLY_COLS.length];
       G.allies.push({ x: starts[i][0], y: starts[i][1], r: 3, hp: 60, max: 60, ang: -Math.PI / 2, cd: rnd(0.3, 0.8), flash: 0, flashT: 0, walk: 0, coverT: 0, cover: null, dead: false,
@@ -959,10 +959,10 @@ que el usuario diga "es mio" no cuenta.
     for (let y = 1; y < GH - 6; y++) for (let x = 1; x < GW - 1; x++) if (G.map.g[y * GW + x] === 0) G.free.push({ x: x * TS + 5, y: y * TS + 5 });
     G.roster = buildRoster();
     G.ui = {
-      exit: mkBtn(T("Give up", "Rendirse", "Desistir"), "font-size:11px;padding:3px 6px;", giveUp),
+      exit: mkBtn(T(FL_I18N.L("KID_EVENTS_GIVE_UP"), FL_I18N.L("MINIGAME_SHOOTER_RENDIRSE"), FL_I18N.L("GANG_DESISTIR")), "font-size:11px;padding:3px 6px;", giveUp),
       reload: mkBtn("R", "width:44px;height:44px;padding:0;", startReload),
-      dash: mkBtn(T("DASH", "ESQUIVAR", "ESQUIVA"), "height:44px;padding:0 8px;", startDash),
-      close: mkBtn(T("Close", "Cerrar", "Fechar"), "display:none;font-size:15px;padding:8px 18px;background:#1f6f2f;", finish)
+      dash: mkBtn(T(FL_I18N.L("MINIGAME_SHOOTER_DASH"), FL_I18N.L("MINIGAME_SHOOTER_ESQUIVAR"), FL_I18N.L("MINIGAME_SHOOTER_ESQUIVA")), "height:44px;padding:0 8px;", startDash),
+      close: mkBtn(T(FL_I18N.L("SERIAL_KILLER_CLOSE"), FL_I18N.L("MINIGAME_SHOOTER_CERRAR"), FL_I18N.L("MINIGAME_SHOOTER_FECHAR")), "display:none;font-size:15px;padding:8px 18px;background:#1f6f2f;", finish)
     };
     overlay.appendChild(canvas);
     Object.keys(G.ui).forEach((k) => overlay.appendChild(G.ui[k]));

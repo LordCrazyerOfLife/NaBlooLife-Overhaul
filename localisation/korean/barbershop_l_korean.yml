@@ -1,0 +1,4 @@
+﻿l_korean:
+ BARBERSHOP_THIS_COSTS_AND_YOU_DON:0 "이건 $MONEY$이고 너한텐 돈이 없어."
+ BARBERSHOP_IT_COST_ME:0 "나한테 $MONEY$ 들었다."
+ BARBERSHOP_COST:0 "비용: $MONEY$"

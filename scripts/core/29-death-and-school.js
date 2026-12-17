@@ -42,7 +42,7 @@ function die(cause) {
   const playerName = document.getElementById("pname").textContent;
   log.lastElementChild.insertAdjacentHTML(
     "beforeend",
-    `<p>${cause === "surrender" ? "I surrendered." : `I died from ${cause}.`}</p>`,
+    `<p>${cause === "surrender" ? L("DEATH_AND_I_SURRENDERED") : L("DEATH_AND_I_DIED_FROM", { CAUSE: cause })}</p>`,
   );
   log.scrollTop = log.scrollHeight;
   if ((!!state.job && !!MIL_RANKS[state.job.c]) || !!state.veteran) {
@@ -57,7 +57,7 @@ function die(cause) {
     const icon = occTab.querySelector(".ic");
     icon.classList.add("img");
     icon.innerHTML = '<img src="ui/toolbarDeathButton.png" alt="">';
-    occTab.querySelector("span").textContent = "Death";
+    occTab.querySelector("span").textContent = FL_I18N.L("CRIME_AND_DEATH");
   }
   document.getElementById("ageBtn").onclick = () => startNewLife();
   const blood = document.getElementById("blood");
@@ -70,81 +70,100 @@ function die(cause) {
     const work = state.job
       ? state.job.t
       : state.age >= 65
-        ? "Retired"
+        ? FL_I18N.L("FAMILY_EVENTS_RETIRED")
         : state.age >= 18
-          ? "Unemployed"
-          : "Student";
+          ? FL_I18N.L("FAMILY_EVENTS_UNEMPLOYED")
+          : FL_I18N.L("RELATIONSHIPS_AND_STUDENT");
     const ageLabel =
       state.age < 6
-        ? "None"
+        ? FL_I18N.L("JOBS_NONE")
         : state.age < 18
-          ? "Primary School"
+          ? L("DEATH_AND_PRIMARY_SCHOOL")
           : stats.Smarts >= 70
-            ? "University"
-            : "Secondary School";
+            ? FL_I18N.L("JOBS_UNIVERSITY")
+            : L("HOUSING_CARS_SECONDARY_SCHOOL");
     const [moneyWord, moneyFace] =
       state.money >= 1000000
-        ? ["Wealthy", "face-dollar"]
+        ? [FL_I18N.L("DEATH_AND_WEALTHY"), "face-dollar"]
         : state.age >= 95
-          ? ["Ancient", "face-halo"]
+          ? [FL_I18N.L("FAMILY_TREE_ANCIENT"), "face-halo"]
           : stats.Smarts >= 80
-            ? ["Brilliant", "face-nerd"]
+            ? [FL_I18N.L("DEATH_AND_BRILLIANT"), "face-nerd"]
             : stats.Looks >= 85
-              ? ["Gorgeous", "face-cool"]
+              ? [FL_I18N.L("DEATH_AND_GORGEOUS"), "face-cool"]
               : stats.Happiness < 25
-                ? ["Miserable", "face-crying"]
+                ? [FL_I18N.L("DEATH_AND_MISERABLE"), "face-crying"]
                 : stats.Health < 20
-                  ? ["Sickly", "face-sick"]
+                  ? [FL_I18N.L("DEATH_AND_SICKLY"), "face-sick"]
                   : state.age < 30
-                    ? ["Tragic", "face-sobbing"]
+                    ? [FL_I18N.L("DEATH_AND_TRAGIC"), "face-sobbing"]
                     : stats.Happiness >= 75
-                      ? ["Cheerful", "face-xd"]
-                      : ["Ordinary", "face-nothing"];
+                      ? [FL_I18N.L("DEATH_AND_CHEERFUL"), "face-xd"]
+                      : [FL_I18N.L("DEATH_AND_ORDINARY"), "face-nothing"];
     const pronouns =
       PG() === "f"
         ? {
             he: "she",
             his: "her",
-            He: "She",
-            His: "Her",
+            He: FL_I18N.L("LIFE_EVENTS_SHE"),
+            His: FL_I18N.L("WAR_AND_HER"),
           }
         : {
             he: "he",
             his: "his",
             He: "He",
-            His: "His",
+            His: FL_I18N.L("WAR_AND_HIS"),
           };
     const causeText =
       cause === "old age"
-        ? `died peacefully in ${pronouns.his} sleep`
+        ? L("DEATH_AND_DIED_PEACEFULLY_IN_SLEEP", { HIS: pronouns.his })
         : cause === "surrender"
           ? "surrendered"
-          : `died from ${cause}`;
+          : L("DEATH_AND_DIED_FROM", { CAUSE: cause });
     const parent = any(
       state.parents || [
         {
-          role: "Mother",
+          role: FL_I18N.L("KID_SOCIAL_MOTHER"),
         },
       ],
     );
     const praise =
       stats.Smarts >= 70
-        ? `A sharp mind, ${firstName} was always the smartest person in the room.`
+        ? L("DEATH_AND_A_SHARP_MIND_WAS_ALWAYS", { FIRST_NAME: firstName })
         : stats.Looks >= 80
-          ? `${firstName} turned heads everywhere ${pronouns.he} went and knew it.`
+          ? L("DEATH_AND_TURNED_HEADS_EVERYWHERE_WENT_AND", { FIRST_NAME: firstName, HE: pronouns.he })
           : stats.Happiness < 30
-            ? `${firstName} never quite found happiness. Friends say ${pronouns.he} carried a quiet sadness all ${pronouns.his} life.`
+            ? L("DEATH_AND_NEVER_QUITE_FOUND_HAPPINESS_FRIENDS", { FIRST_NAME: firstName, HE: pronouns.he, HIS: pronouns.his })
             : state.money >= 100000
-              ? `${firstName} worked hard and left behind a comfortable fortune.`
-              : `${firstName} lived a simple life and will be remembered fondly by those who knew him.`;
+              ? L("DEATH_AND_WORKED_HARD_AND_LEFT_BEHIND", { FIRST_NAME: firstName })
+              : L("DEATH_AND_LIVED_A_SIMPLE_LIFE_AND", { FIRST_NAME: firstName });
     const famous = !!state.art && !!state.art.fameOn && !!(state.art.fame >= 25);
     const royal = state.royal && !state.royal.abdicated ? state.royal : null;
-    deathWrap.innerHTML = `\n        <div class="grave">${famous ? '<img class="sash" src="ui/sash-famous.png" alt="Famous">' : ""}\n          <div class="txt">\n            <h2>${(royal ? `${royWord(royal.rank, PG())} ${firstName}` : playerName).toUpperCase()}</h2>\n            <h3>AGED ${state.age} ${state.age === 1 ? "YEAR" : "YEARS"}</h3>\n            <ul>\n              <li><b>Net Worth:</b> ${cur()}${state.money.toLocaleString("en-US")}</li>\n              <li><b>Residence:</b> ${place === country ? place : `${place}, ${country}`}</li>\n              <li><b>Occupation:</b> ${royal ? royal.title : work}</li>\n              <li><b>Education:</b> ${ageLabel}</li>\n              <li><b>Lived:</b> ${state.birthYear} – ${year}</li>\n            </ul>\n            <p>${playerName} ${causeText} at the age of ${state.age}. ${royal ? (PG() === "f" ? "Her" : "His") + " royal services were attended by tens of thousands of devoted followers." : state.age < 60 ? `${pronouns.His} ${parent.role.toLowerCase()} was devastated.` : `${pronouns.He} is survived by ${pronouns.his} memories.`}</p>\n            <p>${praise}</p>\n          </div>\n          <div class="grass"></div>\n        </div>\n        <button class="continue" id="newLife">Continue</button>`;
+    deathWrap.innerHTML = `
+        <div class="grave">${famous ? '<img class="sash" src="ui/sash-famous.png" alt="Famous">' : ""}
+          <div class="txt">
+            <h2>${(royal ? `${royWord(royal.rank, PG())} ${firstName}` : playerName).toUpperCase()}</h2>
+            <h3>${FL_I18N.L("DEATH_AND_AGED", { AGE: state.age, VALUE: state.age === 1 ? FL_I18N.L("DEATH_AND_YEAR") : FL_I18N.L("DEATH_AND_YEARS") })}</h3>
+            <ul>
+              <li><b>${FL_I18N.L("HOUSING_CARS_NET_WORTH")}</b> ${cur()}${state.money.toLocaleString("en-US")}</li>
+              <li><b>${FL_I18N.L("DEATH_AND_RESIDENCE")}</b> ${place === country ? place : `${place}, ${country}`}</li>
+              <li><b>${FL_I18N.L("HOUSING_CARS_OCCUPATION")}</b> ${royal ? royal.title : work}</li>
+              <li><b>${FL_I18N.L("HOUSING_CARS_EDUCATION")}</b> ${ageLabel}</li>
+              <li><b>${FL_I18N.L("DEATH_AND_LIVED")}</b> ${state.birthYear} – ${year}</li>
+            </ul>
+            <p>${FL_I18N.L("DEATH_AND_AT_THE_AGE_OF", { PLAYER_NAME: playerName, CAUSE_TEXT: causeText, AGE: state.age, VALUE: royal ? (PG() === "f" ? "Her" : "His") + FL_I18N.L("DEATH_AND_ROYAL_SERVICES_WERE_ATTENDED_BY") : state.age < 60 ? L("DEATH_AND_WAS_DEVASTATED", { HIS: pronouns.His, TO_LOWER_CASE: parent.role.toLowerCase() }) : L("DEATH_AND_IS_SURVIVED_BY_MEMORIES", { HE: pronouns.He, HIS: pronouns.his }) })}</p>
+            <p>${praise}</p>
+          </div>
+          <div class="grass"></div>
+        </div>
+        <button class="continue" id="newLife">${FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE")}</button>`;
     const children = (state.family || []).filter((kid) => kid.kind === "child" && !kid.dead);
     document.getElementById("newLife").onclick = () => {
       if (children.length) {
         play("choice");
-        deathWrap.innerHTML = `<div class="heir-pick"><h2><img src="emoji/2620-fe0f.png" alt="">${playerName}</h2><p>Continue as one of your children, or start an all-new life!</p>\n          ${children.map((child, index) => `<button class="heir-btn ${child.g === "f" ? "g" : "b"}" data-k="${index}"><i class="face"></i>Continue as ${child.first} <small>(${Math.max(0, relAge(child))})</small></button>`).join("")}\n          <button class="heir-btn n" data-new>Start a new life!</button></div>`;
+        deathWrap.innerHTML = `<div class="heir-pick"><h2><img src="emoji/2620-fe0f.png" alt="">${playerName}</h2><p>${FL_I18N.L("DEATH_AND_CONTINUE_AS_ONE_OF_YOUR")}</p>
+          ${children.map((child, index) => `<button class="heir-btn ${child.g === "f" ? "g" : "b"}" data-k="${index}"><i class="face"></i>${FL_I18N.L("DEATH_AND_CONTINUE_AS", { FIRST: child.first })} <small>(${Math.max(0, relAge(child))})</small></button>`).join("")}
+          <button class="heir-btn n" data-new>${FL_I18N.L("MENUS_AND_START_A_NEW_LIFE")}</button></div>`;
         deathWrap.querySelectorAll("[data-k]").forEach((button) => {
           const heir = children[+button.dataset.k];
           button
@@ -225,20 +244,20 @@ const SCHOOL_LEVELS = [
   {
     min: 6,
     max: 10,
-    name: "Elementary School",
+    name: L("HOUSING_CARS_ELEMENTARY_SCHOOL"),
     ico: "elementary-school",
   },
   {
     min: 11,
     max: 13,
-    name: "Middle School",
+    name: L("KID_EVENTS_MIDDLE_SCHOOL"),
     ico: "middle-school",
     logo: "ms-us",
   },
   {
     min: 14,
     max: 17,
-    name: "High School",
+    name: L("JOBS_HIGH_SCHOOL"),
     ico: "high-school",
     logo: "hs-us",
   },
@@ -248,28 +267,28 @@ const barCol = (value) => (value >= 31 ? "#2fa03b" : value >= 13 ? "#f5841f" : "
 const sBar = (label, value) =>
   `<div class="rel">${label} <i><u style="width:${Math.max(value, 2)}%;background:${barCol(value)}"></u></i></div>`;
 const SCHOOL_WORDS = [
-  "Lincoln",
-  "Washington",
-  "Jefferson",
-  "Roosevelt",
-  "Riverside",
-  "Oak Grove",
-  "Maple Ridge",
-  "Cedar Hill",
-  "Lakeview",
-  "Hillcrest",
-  "Westwood",
-  "Pinecrest",
-  "Fairview",
-  "Sunnydale",
-  "Brookside",
-  "Kennedy",
-  "Franklin",
-  "Madison",
-  "Highland",
-  "Valley View",
-  "Eastwood",
-  "Willow Creek",
+  FL_I18N.L("CARS_LINCOLN"),
+  FL_I18N.L("JOBS_AND_WASHINGTON"),
+  FL_I18N.L("DEATH_AND_JEFFERSON"),
+  FL_I18N.L("DEATH_AND_ROOSEVELT"),
+  FL_I18N.L("DEATH_AND_RIVERSIDE"),
+  L("DEATH_AND_OAK_GROVE"),
+  L("DEATH_AND_MAPLE_RIDGE"),
+  L("DEATH_AND_CEDAR_HILL"),
+  FL_I18N.L("DEATH_AND_LAKEVIEW"),
+  FL_I18N.L("DEATH_AND_HILLCREST"),
+  FL_I18N.L("DEATH_AND_WESTWOOD"),
+  FL_I18N.L("DEATH_AND_PINECREST"),
+  FL_I18N.L("DEATH_AND_FAIRVIEW"),
+  FL_I18N.L("DEATH_AND_SUNNYDALE"),
+  FL_I18N.L("DEATH_AND_BROOKSIDE"),
+  FL_I18N.L("DEATH_AND_KENNEDY"),
+  FL_I18N.L("DEATH_AND_FRANKLIN"),
+  FL_I18N.L("DEATH_AND_MADISON"),
+  FL_I18N.L("DEATH_AND_HIGHLAND"),
+  L("DEATH_AND_VALLEY_VIEW"),
+  FL_I18N.L("DEATH_AND_EASTWOOD"),
+  L("DEATH_AND_WILLOW_CREEK"),
 ];
 function schoolPerson(age, gender) {
   return {
@@ -290,9 +309,9 @@ function newSchool(type) {
   type =
     type === "All-Boys" || type === "All-Girls"
       ? kind
-      : type || (chance(0.2) ? (chance(0.5) ? kind : "Private") : "Public");
+      : type || (chance(0.2) ? (chance(0.5) ? kind : FL_I18N.L("JOBS_PRIVATE")) : FL_I18N.L("DEATH_AND_PUBLIC"));
   const schoolWord = chance(0.5) ? any(SCHOOL_WORDS) : any(LAST);
-  const honorific = (gender, last) => `${gender === "m" ? "Mr." : chance(0.5) ? "Mrs." : "Ms."} ${last}`;
+  const honorific = (gender, last) => `${gender === "m" ? "Mr." : chance(0.5) ? FL_I18N.L("DEATH_AND_MRS") : "Ms."} ${last}`;
   const makeStaff = (role, gender = Math.random() < 0.5 ? "m" : "f") => {
     const staff = schoolPerson(rint(26, 64), gender);
     return {
@@ -312,10 +331,10 @@ function newSchool(type) {
     popularity: rint(10, 50),
     studied: 0,
     faculty: [
-      makeStaff("Teacher"),
-      makeStaff("PE Teacher"),
-      makeStaff(level.name === "High School" ? "Science Teacher" : "Music Teacher"),
-      makeStaff("Principal"),
+      makeStaff(FL_I18N.L("JOBS_TEACHER")),
+      makeStaff(L("DEATH_AND_PE_TEACHER")),
+      makeStaff(level.name === "High School" ? L("DEATH_AND_SCIENCE_TEACHER") : L("AVATAR_AND_MUSIC_TEACHER")),
+      makeStaff(FL_I18N.L("JOBS_PRINCIPAL")),
     ],
     classmates: Array.from(
       {
@@ -338,7 +357,7 @@ function newSchool(type) {
 // 3. SCHOOL SCREEN AND ACTIONS
 // =================================================================================================
 const yearsLeft = () => levelFor(state.age).max - state.age + 1;
-const schoolTitle = (school) => `${school.type === "Public" ? "Public" : school.type} ${school.level}`;
+const schoolTitle = (school) => `${school.type === "Public" ? FL_I18N.L("DEATH_AND_PUBLIC") : school.type} ${school.level}`;
 function openSchool() {
   const school = state.school;
   if (!school) {
@@ -348,7 +367,7 @@ function openSchool() {
     return openCollege();
   }
   syncProfile();
-  sTitle.textContent = "SCHOOL";
+  sTitle.textContent = FL_I18N.L("DEATH_AND_SCHOOL");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => screen.classList.remove("open");
@@ -356,49 +375,49 @@ function openSchool() {
     `<div class="row" data-s="${key}"><img src="school/${img}.png"><div class="t"><b>${title}</b>${body}</div>${extra}</div>`;
   const otherKind = school.type === "Public" ? "private" : "public";
   sList.innerHTML =
-    row("info", school.logo || school.ico, schoolTitle(school), sBar("Grades", school.grades), DOTS) +
+    row("info", school.logo || school.ico, schoolTitle(school), sBar(FL_I18N.L("JOBS_AND_GRADES"), school.grades), DOTS) +
     (school.club
       ? row(
           "myclub",
           `../xc/${clubBy(school.club.id)[2]}`,
           clubBy(school.club.id)[1],
-          "<span>View your extracurricular activity</span>",
+          `<span>${FL_I18N.L("DEATH_AND_VIEW_YOUR_EXTRACURRICULAR_ACTIVITY")}</span>`,
           DOTS,
         )
       : "") +
-    '<div class="sec">Activities</div>' +
-    row("change", "ledger", "Change Schools", `<span>Ask to go to ${otherKind} school</span>`, DOTS) +
+    `<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
+    row("change", "ledger", L("DEATH_AND_CHANGE_SCHOOLS"), `<span>${FL_I18N.L("DEATH_AND_ASK_TO_GO_TO_SCHOOL", { OTHER_KIND: otherKind })}</span>`, DOTS) +
     (/High School|Middle School/.test(school.level)
-      ? row("clubs", "../xc/soccer", "Activities", "<span>Join an extracurricular activity</span>", CHEV)
+      ? row("clubs", "../xc/soccer", FL_I18N.L("GAME_HTML_ACTIVITIES"), `<span>${FL_I18N.L("DEATH_AND_JOIN_AN_EXTRACURRICULAR_ACTIVITY")}</span>`, CHEV)
       : "") +
     (state.job
       ? row(
           "myjob",
           `../${(state.job.icon || jobIcon(state.job)).replace(/\.png$/, "")}`,
           state.job.t,
-          sBar("Performance", state.job.perf ?? 50),
+          sBar(FL_I18N.L("JOBS_AND_PERFORMANCE"), state.job.perf ?? 50),
           CHEV,
         )
       : state.age >= (isOldEra() ? 7 : 14)
         ? row(
             "parttime",
             "../occ/parttime",
-            isOldEra() ? "Part-Time Work" : "Part-Time Jobs",
-            `<span>${isOldEra() ? "Earn a few pennies after lessons" : "Browse hourly job listings"}</span>`,
+            isOldEra() ? L("DEATH_AND_PART_TIME_WORK") : L("AVATAR_AND_PART_TIME_JOBS"),
+            `<span>${isOldEra() ? L("DEATH_AND_EARN_A_FEW_PENNIES_AFTER") : L("AVATAR_AND_BROWSE_HOURLY_JOB_LISTINGS")}</span>`,
             CHEV,
           )
         : "") +
     (state.age >= 12
-      ? row("gigs", "../occ/freelance", "Freelance Gigs", "<span>Make some quick money</span>", CHEV)
+      ? row("gigs", "../occ/freelance", L("AVATAR_AND_FREELANCE_GIGS"), `<span>${FL_I18N.L("AVATAR_AND_MAKE_SOME_QUICK_MONEY")}</span>`, CHEV)
       : "") +
-    row("class", "pencil", "Class", sBar("Popularity", school.popularity), CHEV) +
-    row("drop", "hand-waving", "Drop Out", `<span>Drop out of ${school.level.toLowerCase()}</span>`, DOTS) +
-    row("faculty", "woman-teacher", "Faculty", "<span>Interact with your teachers</span>", CHEV) +
-    row("nurse", "woman-doctor", "Nurse", "<span>Visit the school nurse</span>", DOTS) +
-    row("skip", "../edu/skip", "Skip School", "<span>Skip class and do something else</span>", DOTS) +
-    row("study", "books", "Study Harder", "<span>Put in some extra effort</span>", DOTS) +
+    row("class", "pencil", FL_I18N.L("KID_EVENTS_CLASS"), sBar(FL_I18N.L("WAR_AND_POPULARITY"), school.popularity), CHEV) +
+    row("drop", "hand-waving", L("DEATH_AND_DROP_OUT"), `<span>${FL_I18N.L("DEATH_AND_DROP_OUT_OF", { TO_LOWER_CASE: school.level.toLowerCase() })}</span>`, DOTS) +
+    row("faculty", "woman-teacher", FL_I18N.L("DEATH_AND_FACULTY"), `<span>${FL_I18N.L("DEATH_AND_INTERACT_WITH_YOUR_TEACHERS")}</span>`, CHEV) +
+    row("nurse", "woman-doctor", FL_I18N.L("JOBS_NURSE"), `<span>${FL_I18N.L("DEATH_AND_VISIT_THE_SCHOOL_NURSE")}</span>`, DOTS) +
+    row("skip", "../edu/skip", L("DEATH_AND_SKIP_SCHOOL"), `<span>${FL_I18N.L("DEATH_AND_SKIP_CLASS_AND_DO_SOMETHING")}</span>`, DOTS) +
+    row("study", "books", L("DEATH_AND_STUDY_HARDER"), `<span>${FL_I18N.L("WAR_AND_PUT_IN_SOME_EXTRA_EFFORT")}</span>`, DOTS) +
     (mods.painting
-      ? `<div class="row" data-s="paint"><img src="art/ui-palette.png"><div class="t"><b>Painting</b><span>Paint, exhibit and sell your art</span></div>${CHEV}</div>`
+      ? `<div class="row" data-s="paint"><img src="art/ui-palette.png"><div class="t"><b>${FL_I18N.L("AVATAR_AND_PAINTING")}</b><span>${FL_I18N.L("AVATAR_AND_PAINT_EXHIBIT_AND_SELL_YOUR")}</span></div>${CHEV}</div>`
       : "");
   sList
     .querySelectorAll("[data-s]")
@@ -459,11 +478,11 @@ function schoolAction(action) {
       school.studied = 1;
       school.grades = clamp(school.grades + rint(3, 9));
       state.stats.Smarts = clamp(state.stats.Smarts + rint(1, 3));
-      say(`I began studying harder for ${levelName}.`);
+      say(L("DEATH_AND_I_BEGAN_STUDYING_HARDER_FOR", { LEVEL_NAME: levelName }));
       renderStats();
     }
     screen.classList.remove("open");
-    notice("Nose in the books", `You began studying harder for ${levelName}.`, null, true);
+    notice(L("DEATH_AND_NOSE_IN_THE_BOOKS"), L("DEATH_AND_YOU_BEGAN_STUDYING_HARDER_FOR", { LEVEL_NAME: levelName }), null, true);
     return;
   }
   if (action === "skip") {
@@ -476,31 +495,31 @@ function schoolAction(action) {
     }
     say(
       lowHealth
-        ? "I visited the school nurse and felt a little better."
-        : "I visited the school nurse, who said I was perfectly healthy.",
+        ? L("DEATH_AND_I_VISITED_THE_SCHOOL_NURSE")
+        : L("DEATH_AND_I_VISITED_THE_SCHOOL_NURSE_2"),
     );
     renderStats();
     return show(
-      "School Nurse",
+      L("DEATH_AND_SCHOOL_NURSE"),
       lowHealth
-        ? "The nurse gave you a lollipop and an ice pack. You feel a little better."
-        : "The nurse checked you out and said you are perfectly healthy. Back to class!",
+        ? L("DEATH_AND_THE_NURSE_GAVE_YOU_A")
+        : L("DEATH_AND_THE_NURSE_CHECKED_YOU_OUT"),
     );
   }
   if (action === "drop") {
     if (state.age < 16) {
       return show(
-        "Drop Out",
-        `Your parents would never let you drop out of ${school.level.toLowerCase()} at your age!`,
+        L("DEATH_AND_DROP_OUT"),
+        L("DEATH_AND_YOUR_PARENTS_WOULD_NEVER_LET", { TO_LOWER_CASE: school.level.toLowerCase() }),
       );
     } else {
-      say(`I dropped out of ${school.level.toLowerCase()}.`);
+      say(L("DEATH_AND_I_DROPPED_OUT_OF", { TO_LOWER_CASE: school.level.toLowerCase() }));
       state.school = null;
       state.droppedOut = true;
       updateDockTab();
       renderAvatar();
       screen.classList.remove("open");
-      return show("Dropped Out", `You dropped out of ${school.name}.`);
+      return show(L("DEATH_AND_DROPPED_OUT"), L("DEATH_AND_YOU_DROPPED_OUT_OF", { NAME: school.name }));
     }
   } else if (action === "change") {
     return changeSchoolCard();
@@ -510,11 +529,17 @@ function schoolAction(action) {
 }
 function changeSchoolCard() {
   const school = state.school;
-  const otherType = school.type === "Public" ? "Private" : "Public";
+  const otherType = school.type === "Public" ? FL_I18N.L("JOBS_PRIVATE") : FL_I18N.L("DEATH_AND_PUBLIC");
   const parent = any(aliveParents());
   const parentWord = parent ? (parent.role === "Mother" ? "mother" : "father") : "guardian";
   const next = newSchool(otherType);
-  ev.innerHTML = `\n      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="jm-tag" style="margin-top:12px">School</div>\n      <h4><img src="emoji/1f514.png"><span>${otherType} School</span></h4>\n      <div class="lead">Ask your ${parentWord} if you can switch to a ${otherType.toLowerCase()} school today!</div>\n      <table><tbody><tr><td><b>Current School:</b> ${school.name}</td></tr><tr><td><b>${otherType} School:</b> ${next.name}</td></tr></tbody></table>\n      <button class="jm-apply ev-btn" id="csGo">Do it</button>`;
+  ev.innerHTML = `
+      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("JOBS_SCHOOL")}</div>
+      <h4><img src="emoji/1f514.png"><span>${FL_I18N.L("DEATH_AND_SCHOOL_2", { OTHER_TYPE: otherType })}</span></h4>
+      <div class="lead">${FL_I18N.L("DEATH_AND_ASK_YOUR_IF_YOU_CAN", { PARENT_WORD: parentWord, TO_LOWER_CASE: otherType.toLowerCase() })}</div>
+      <table><tbody><tr><td><b>${FL_I18N.L("DEATH_AND_CURRENT_SCHOOL")}</b> ${school.name}</td></tr><tr><td><b>${FL_I18N.L("DEATH_AND_SCHOOL_3", { OTHER_TYPE: otherType })}</b> ${next.name}</td></tr></tbody></table>
+      <button class="jm-apply ev-btn" id="csGo">${FL_I18N.L("MILEV_RANGERS_DO_IT")}</button>`;
   ev.style.overflow = "visible";
   const close = () => {
     evWrap.classList.remove("open");
@@ -537,15 +562,15 @@ function changeSchoolCard() {
           captain: false,
         };
       }
-      say(`I asked my ${parentWord} if I could change schools, and ${pronoun} agreed.`);
-      say(`I started attending ${next.name}.`);
+      say(L("DEATH_AND_I_ASKED_MY_IF_I", { PARENT_WORD: parentWord, PRONOUN: pronoun }));
+      say(L("DEATH_AND_I_STARTED_ATTENDING", { NAME: next.name }));
       notice(
-        otherType === "Public" ? "No more uniforms" : "Fancy new school",
-        `Your ${parentWord} agreed to switch you to ${next.name}, a ${otherType.toLowerCase()} school in ${city}.`,
+        otherType === "Public" ? L("DEATH_AND_NO_MORE_UNIFORMS") : L("DEATH_AND_FANCY_NEW_SCHOOL"),
+        L("DEATH_AND_YOUR_AGREED_TO_SWITCH_YOU", { PARENT_WORD: parentWord, NAME: next.name, TO_LOWER_CASE: otherType.toLowerCase(), CITY: city }),
       );
     } else {
-      say(`I asked my ${parentWord} if I could change schools, but ${pronoun} said no.`);
-      notice("Request denied", `Your ${parentWord} refused to let you switch to ${next.name}.`);
+      say(L("DEATH_AND_I_ASKED_MY_IF_I_2", { PARENT_WORD: parentWord, PRONOUN: pronoun }));
+      notice(L("MY_JOB_REQUEST_DENIED"), L("DEATH_AND_YOUR_REFUSED_TO_LET_YOU", { PARENT_WORD: parentWord, NAME: next.name }));
     }
     openSchool();
   };
@@ -590,7 +615,7 @@ function notice(title, message, after, quiet, extra = "") {
   document.querySelector(".phone").append(box);
   setTimeout(() => {
     if (box.isConnected) {
-      box.insertAdjacentHTML("beforeend", '<div class="tap-hint">Tap anywhere to continue</div>');
+      box.insertAdjacentHTML("beforeend", `<div class="tap-hint">${FL_I18N.L("DEATH_AND_TAP_ANYWHERE_TO_CONTINUE")}</div>`);
     }
   }, 5000);
 }
@@ -599,26 +624,26 @@ function notice(title, message, after, quiet, extra = "") {
 // 5. CHAT TOPICS AND THE SCHOOL CARD
 // =================================================================================================
 const CHAT_TOPICS = [
-  "the weather",
-  "video games",
-  "their weekend",
-  "a TV show",
-  "their pets",
+  L("RELATIONSHIPS_AND_THE_WEATHER"),
+  L("LIFE_AND_VIDEO_GAMES"),
+  L("DEATH_AND_THEIR_WEEKEND"),
+  L("RELATIONSHIPS_AND_A_TV_SHOW"),
+  L("DEATH_AND_THEIR_PETS"),
   "sports",
   "music",
   "food",
   "school",
-  "a funny video",
-  "their family",
-  "the news",
+  L("DEATH_AND_A_FUNNY_VIDEO"),
+  L("DEATH_AND_THEIR_FAMILY"),
+  L("RELATIONSHIPS_AND_THE_NEWS"),
   "a movie",
-  "their dreams",
+  L("DEATH_AND_THEIR_DREAMS"),
   "aliens",
-  "the meaning of life",
-  "their favorite snack",
+  L("DEATH_AND_THE_MEANING_OF_LIFE"),
+  L("DEATH_AND_THEIR_FAVORITE_SNACK"),
 ];
 function chatNotice(name) {
-  notice("Conversation", `You had a conversation with ${name} about ${any(CHAT_TOPICS)}.`, null, true);
+  notice(FL_I18N.L("WAR_AND_CONVERSATION"), L("DEATH_AND_YOU_HAD_A_CONVERSATION_WITH", { NAME: name, ANY: any(CHAT_TOPICS) }), null, true);
 }
 function schoolCard() {
   const school = state.school;
@@ -627,14 +652,19 @@ function schoolCard() {
   const college = school.college;
   const leftYears = college ? Math.max(1, Math.ceil(school.years - (state.age - school.start))) : yearsLeft();
   const rows = [
-    ["School", school.name],
-    ...(college && school.major ? [["Major", school.major]] : []),
-    ["Type", school.type],
-    ["Level", school.level],
-    ["Years Left", leftYears],
+    [FL_I18N.L("JOBS_SCHOOL"), school.name],
+    ...(college && school.major ? [[FL_I18N.L("JOBS_MAJOR"), school.major]] : []),
+    [FL_I18N.L("MINING_AND_TYPE"), school.type],
+    [FL_I18N.L("DEATH_AND_LEVEL"), school.level],
+    [L("BANKING_AND_YEARS_LEFT"), leftYears],
   ];
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw">\n      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${document.getElementById("pname").textContent}</span><span class="kind">You</span></div>\n      <h4><img src="${college ? `edu/${EDU_PROGS[school.prog].ico}` : `school/${school.logo || school.ico}`}.png"><span>${school.level}</span></h4>\n      <table class="jc jc-left"><tbody>${rows.map(([label, value]) => `<tr><td><b>${label}:</b> ${value}</td></tr>`).join("")}</tbody></table>\n      <div class="ev-bars">${line("Grades", school.grades)}${line("Popularity", school.popularity)}${college ? `<b>Stress</b><i><u style="width:${Math.max(school.stress, 3)}%;background:${school.stress > 60 ? "#b3261e" : "#2fa03b"}"></u></i>` : ""}</div></div>`;
+  ev.innerHTML = `<div class="jcw">
+      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${document.getElementById("pname").textContent}</span><span class="kind">${FL_I18N.L("JOBS_AND_YOU")}</span></div>
+      <h4><img src="${college ? `edu/${EDU_PROGS[school.prog].ico}` : `school/${school.logo || school.ico}`}.png"><span>${school.level}</span></h4>
+      <table class="jc jc-left"><tbody>${rows.map(([label, value]) => `<tr><td><b>${label}:</b> ${value}</td></tr>`).join("")}</tbody></table>
+      <div class="ev-bars">${line(FL_I18N.L("JOBS_AND_GRADES"), school.grades)}${line(FL_I18N.L("WAR_AND_POPULARITY"), school.popularity)}${college ? `<b>${FL_I18N.L("JOBS_AND_STRESS")}</b><i><u style="width:${Math.max(school.stress, 3)}%;background:${school.stress > 60 ? "#b3261e" : "#2fa03b"}"></u></i>` : ""}</div></div>`;
   ev.querySelector("canvas.ev-av")
     .getContext("2d")
     .drawImage(document.querySelector(".phone > .profile canvas.avatar"), 0, 0);
@@ -654,7 +684,7 @@ function personRows(people, attr) {
   return people
     .map(
       (p, id) =>
-        `<div class="row" data-${attr}="${id}"><i class="spf" data-k="${attr}" data-i="${id}"></i><div class="t"><b>${p.title || p.first + " " + p.last}${p.role ? ` <em>(${p.role})</em>` : ""}</b>${sBar("Relationship", p.rel)}</div>${CHEV}</div>`,
+        `<div class="row" data-${attr}="${id}"><i class="spf" data-k="${attr}" data-i="${id}"></i><div class="t"><b>${p.title || p.first + " " + p.last}${p.role ? ` <em>(${p.role})</em>` : ""}</b>${sBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), p.rel)}</div>${CHEV}</div>`,
     )
     .join("");
 }
@@ -669,13 +699,13 @@ function fillSchoolFaces() {
 function openClass() {
   const school = state.school;
   const headTeacher = school.faculty[0];
-  sTitle.textContent = "CLASS";
+  sTitle.textContent = FL_I18N.L("DEATH_AND_CLASS");
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSchool;
   const sorted = school.classmates
     .map((person, index) => [person, index])
     .sort((left, right) => left[0].first.localeCompare(right[0].first));
-  sList.innerHTML = `<div class="row" data-tch="1"><i class="spf" data-k="fac" data-i="t"></i><div class="t"><b>${headTeacher.title} <em>(${headTeacher.role || "Teacher"})</em></b>${sBar("Relationship", headTeacher.rel)}</div>${CHEV}</div>${sorted.map(([person, index]) => `<div class="row" data-cm="${index}"><i class="spf" data-k="cm" data-i="${index}"></i><div class="t"><b>${person.first} ${person.last}</b>${sBar("Relationship", person.rel)}</div>${CHEV}</div>`).join("")}`;
+  sList.innerHTML = `<div class="row" data-tch="1"><i class="spf" data-k="fac" data-i="t"></i><div class="t"><b>${headTeacher.title} <em>(${headTeacher.role || FL_I18N.L("JOBS_TEACHER")})</em></b>${sBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), headTeacher.rel)}</div>${CHEV}</div>${sorted.map(([person, index]) => `<div class="row" data-cm="${index}"><i class="spf" data-k="cm" data-i="${index}"></i><div class="t"><b>${person.first} ${person.last}</b>${sBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), person.rel)}</div>${CHEV}</div>`).join("")}`;
   fillSchoolFaces();
   sList.querySelector("[data-tch]").onclick = () => openSchoolPerson("fac", 0, openClass);
   sList
@@ -685,13 +715,13 @@ function openClass() {
 }
 function openFaculty() {
   const school = state.school;
-  sTitle.textContent = "FACULTY";
+  sTitle.textContent = FL_I18N.L("DEATH_AND_FACULTY_2");
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSchool;
   sList.innerHTML = school.faculty
     .map(
       (teacher, index) =>
-        `<div class="row" data-fac="${index}"><i class="spf" data-k="fac" data-i="${index}"></i><div class="t"><b>${teacher.title} <em>(${teacher.role})</em></b>${sBar("Relationship", teacher.rel)}</div>${CHEV}</div>`,
+        `<div class="row" data-fac="${index}"><i class="spf" data-k="fac" data-i="${index}"></i><div class="t"><b>${teacher.title} <em>(${teacher.role})</em></b>${sBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), teacher.rel)}</div>${CHEV}</div>`,
     )
     .join("");
   fillSchoolFaces();
@@ -710,7 +740,7 @@ function openSchoolPerson(kind, list, back) {
   const objPronoun = person.g === "m" ? "him" : "her";
   const name = person.title || `${person.first} ${person.last}`;
   const isFaculty = kind === "fac";
-  sTitle.textContent = isFaculty ? person.role.toUpperCase() : "CLASSMATE";
+  sTitle.textContent = isFaculty ? person.role.toUpperCase() : FL_I18N.L("DEATH_AND_CLASSMATE");
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = back;
   const hasLover = state.lovers.some((lover) => lover.first === person.first && lover.last === person.last);
@@ -721,38 +751,40 @@ function openSchoolPerson(kind, list, back) {
     personAge(person) >= 13 &&
     personAge(person) <= 17 &&
     !hasLover;
-  const roleLabel = isFaculty ? person.role : "Classmate";
+  const roleLabel = isFaculty ? person.role : FL_I18N.L("SALON_SURGERY_CLASSMATE");
   const hookOpts = isFaculty && school.college && state.age >= 18 && personAge(person) >= 18;
   person.looks ??= rint(5, 100);
   person.strict ??= rint(5, 100);
   person.pop ??= rint(5, 100);
   person.smarts ??= rint(5, 100);
-  person.sexuality ??= chance(0.85) ? "Straight" : pickR(["Gay", "Bisexual"]);
+  person.sexuality ??= chance(0.85) ? FL_I18N.L("WAR_AND_STRAIGHT") : pickR([FL_I18N.L("WAR_AND_GAY"), FL_I18N.L("WAR_AND_BISEXUAL")]);
   const actOpts = isFaculty
     ? [
-        ["actup", "Act Up", `Act up in ${person.g === "m" ? "his" : "her"} class`],
-        ["befriend", "Befriend", `Befriend ${objPronoun}`],
-        ["compliment", "Compliment", `Pay ${objPronoun} a compliment`],
-        ["disrespect", "Disrespect", `Disrespect ${objPronoun}`],
-        ["gift", "Gift", `Give ${objPronoun} a gift`],
-        ...(hookOpts ? [["hookup", "Hook Up", `Hook up with ${objPronoun}`]] : []),
-        ["insult", "Insult", `Insult ${objPronoun}`],
-        ["spy", "Spy", `Spy on ${objPronoun}`, false],
-        ["suckup", "Suck Up", `Suck up to ${objPronoun}`],
+        ["actup", L("DEATH_AND_ACT_UP"), L("DEATH_AND_ACT_UP_IN_CLASS", { VALUE: person.g === "m" ? "his" : "her" })],
+        ["befriend", FL_I18N.L("WAR_AND_BEFRIEND"), FL_I18N.L("DEATH_AND_BEFRIEND", { OBJ_PRONOUN: objPronoun })],
+        ["compliment", FL_I18N.L("COWORKER_EVENTS_COMPLIMENT"), L("DEATH_AND_PAY_A_COMPLIMENT", { OBJ_PRONOUN: objPronoun })],
+        ["disrespect", FL_I18N.L("DEATH_AND_DISRESPECT"), FL_I18N.L("DEATH_AND_DISRESPECT_2", { OBJ_PRONOUN: objPronoun })],
+        ["gift", FL_I18N.L("WAR_AND_GIFT"), L("DEATH_AND_GIVE_A_GIFT", { OBJ_PRONOUN: objPronoun })],
+        ...(hookOpts ? [["hookup", L("WAR_AND_HOOK_UP"), L("DEATH_AND_HOOK_UP_WITH", { OBJ_PRONOUN: objPronoun })]] : []),
+        ["insult", FL_I18N.L("WAR_AND_INSULT"), FL_I18N.L("CRIME_AND_INSULT", { OBJ_PRONOUN: objPronoun })],
+        ["spy", FL_I18N.L("RELATIONSHIPS_AND_SPY"), L("DEATH_AND_SPY_ON", { OBJ_PRONOUN: objPronoun }), false],
+        ["suckup", L("DEATH_AND_SUCK_UP"), L("DEATH_AND_SUCK_UP_TO", { OBJ_PRONOUN: objPronoun })],
       ]
     : [
-        ...(options ? [["askout", "Ask Out", `Ask ${objPronoun} out`]] : []),
-        ["befriend", "Befriend", `Befriend ${objPronoun}`],
-        ["compliment", "Compliment", `Pay ${objPronoun} a compliment`],
-        ["talk", "Conversation", `Have a conversation with ${objPronoun}`],
-        ["deal", "Deal", `Sell something to ${objPronoun}`],
-        ["flirt", "Flirt", `Flirt with ${objPronoun}`],
-        ["gift", "Gift", `Give ${objPronoun} a gift`],
-        ["insult", "Insult", `Insult ${objPronoun}`],
-        ["mess", "Mess", `Mess with ${objPronoun}`],
-        ["spy", "Spy", `Spy on ${objPronoun}`, false],
+        ...(options ? [["askout", L("WAR_AND_ASK_OUT"), L("DEATH_AND_ASK_OUT", { OBJ_PRONOUN: objPronoun })]] : []),
+        ["befriend", FL_I18N.L("WAR_AND_BEFRIEND"), FL_I18N.L("DEATH_AND_BEFRIEND", { OBJ_PRONOUN: objPronoun })],
+        ["compliment", FL_I18N.L("COWORKER_EVENTS_COMPLIMENT"), L("DEATH_AND_PAY_A_COMPLIMENT", { OBJ_PRONOUN: objPronoun })],
+        ["talk", FL_I18N.L("WAR_AND_CONVERSATION"), L("DEATH_AND_HAVE_A_CONVERSATION_WITH", { OBJ_PRONOUN: objPronoun })],
+        ["deal", FL_I18N.L("WAR_AND_DEAL"), L("DEATH_AND_SELL_SOMETHING_TO", { OBJ_PRONOUN: objPronoun })],
+        ["flirt", FL_I18N.L("DEATH_AND_FLIRT"), L("DEATH_AND_FLIRT_WITH", { OBJ_PRONOUN: objPronoun })],
+        ["gift", FL_I18N.L("WAR_AND_GIFT"), L("DEATH_AND_GIVE_A_GIFT", { OBJ_PRONOUN: objPronoun })],
+        ["insult", FL_I18N.L("WAR_AND_INSULT"), FL_I18N.L("CRIME_AND_INSULT", { OBJ_PRONOUN: objPronoun })],
+        ["mess", FL_I18N.L("DEATH_AND_MESS"), L("CRIME_AND_MESS_WITH", { OBJ_PRONOUN: objPronoun })],
+        ["spy", FL_I18N.L("RELATIONSHIPS_AND_SPY"), L("DEATH_AND_SPY_ON", { OBJ_PRONOUN: objPronoun }), false],
       ];
-  sList.innerHTML = `<div class="row" data-a="prof"><i class="spf" data-k="${kind}" data-i="${list}"></i><div class="t"><b>${name}${isFaculty ? ` <em>(${person.role})</em>` : ""}</b>${sBar("Relationship", person.rel)}</div>${DOTS}</div>\n       <div class="row sm" data-a="edit"><img src="school/ui-edit.png"><div class="t"><b>Edit</b><span>Edit ${objPronoun}</span></div>${GOD_SEAL}</div>\n       <div class="sec">Activities</div>${actOpts.map(([key, label, text, enabled]) => ((optKey, optLabel, optText, optOn = true) => `<div class="row sm${optOn ? "" : " dis"}" ${optOn ? `data-a="${optKey}"` : ""}><img src="${optKey === "hookup" ? "occ/cw-hookup.png" : optKey === "askout" ? "emoji/2764-fe0f.png" : `school/ui-${optKey}.png`}"><div class="t"><b>${optLabel}</b><span>${optText}</span></div>${optOn ? DOTS : ""}</div>`)(key, label, text, enabled)).join("")}`;
+  sList.innerHTML = `<div class="row" data-a="prof"><i class="spf" data-k="${kind}" data-i="${list}"></i><div class="t"><b>${name}${isFaculty ? ` <em>(${person.role})</em>` : ""}</b>${sBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), person.rel)}</div>${DOTS}</div>
+       <div class="row sm" data-a="edit"><img src="school/ui-edit.png"><div class="t"><b>${FL_I18N.L("WAR_AND_EDIT")}</b><span>${FL_I18N.L("DEATH_AND_EDIT", { OBJ_PRONOUN: objPronoun })}</span></div>${GOD_SEAL}</div>
+       <div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>${actOpts.map(([key, label, text, enabled]) => ((optKey, optLabel, optText, optOn = true) => `<div class="row sm${optOn ? "" : " dis"}" ${optOn ? `data-a="${optKey}"` : ""}><img src="${optKey === "hookup" ? "occ/cw-hookup.png" : optKey === "askout" ? "emoji/2764-fe0f.png" : `school/ui-${optKey}.png`}"><div class="t"><b>${optLabel}</b><span>${optText}</span></div>${optOn ? DOTS : ""}</div>`)(key, label, text, enabled)).join("")}`;
   fillSchoolFaces();
   const personInfo = {
     role: roleLabel,
@@ -795,7 +827,11 @@ function openSchoolPerson(kind, list, back) {
             `<tr><td style="text-align:center;padding-left:0"><b>${label}:</b> ${value}</td></tr>`;
           const addBar = (label, value) =>
             `<b>${label}</b><i><u style="width:${Math.max(value, 1)}%;background:${barCol(value)}"></u></i>`;
-          ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${closeIcon}</div>\n          <div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${name}</span><span class="kind">${roleLabel}</span></div>\n          <h4><img src="act/profile.png"><span>Profile</span></h4>\n          <table><tbody>${addRow("Name", `${person.first} ${person.last}`)}${isFaculty ? addRow("Job", person.role) : ""}${addRow("Gender", person.g === "m" ? "Male" : "Female")}${addRow("Age", personAge(person))}${personAge(person) >= 13 ? addRow("Sexuality", person.sexuality) : ""}</tbody></table>\n          <div class="ev-bars">${addBar("Relationship", person.rel)}${addBar("Looks", person.looks)}${isFaculty ? addBar("Strictness", person.strict) : addBar("Smarts", person.smarts)}${addBar("Popularity", person.pop)}</div>`;
+          ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${closeIcon}</div>
+          <div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${name}</span><span class="kind">${roleLabel}</span></div>
+          <h4><img src="act/profile.png"><span>${FL_I18N.L("WAR_AND_PROFILE")}</span></h4>
+          <table><tbody>${addRow(FL_I18N.L("WAR_AND_NAME"), `${person.first} ${person.last}`)}${isFaculty ? addRow(FL_I18N.L("GAME_HTML_JOB"), person.role) : ""}${addRow(FL_I18N.L("WAR_AND_GENDER_2"), person.g === "m" ? FL_I18N.L("WAR_AND_MALE") : FL_I18N.L("WAR_AND_FEMALE"))}${addRow(FL_I18N.L("GAME_HTML_AGE"), personAge(person))}${personAge(person) >= 13 ? addRow(FL_I18N.L("WAR_AND_SEXUALITY"), person.sexuality) : ""}</tbody></table>
+          <div class="ev-bars">${addBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), person.rel)}${addBar(FL_I18N.L("LIFE_EVENTS_LOOKS"), person.looks)}${isFaculty ? addBar(FL_I18N.L("DEATH_AND_STRICTNESS"), person.strict) : addBar(FL_I18N.L("LIFE_EVENTS_SMARTS"), person.smarts)}${addBar(FL_I18N.L("WAR_AND_POPULARITY"), person.pop)}</div>`;
           ev.querySelector(".ev-av").replaceWith(
             npcFace(person.look, person.g, personAge(person), moodOf(person.rel), "ev-av"),
           );
@@ -845,8 +881,8 @@ function openSchoolPerson(kind, list, back) {
               look: person.look,
               rel: Math.max(60, person.rel),
               sexuality: person.sexuality,
-              job: "Student",
-              house: "Lives with parents",
+              job: FL_I18N.L("RELATIONSHIPS_AND_STUDENT"),
+              house: L("RELATIONSHIPS_AND_LIVES_WITH_PARENTS"),
               celeb: false,
               looks: person.looks,
               smarts: person.smarts ?? rint(5, 100),
@@ -858,25 +894,25 @@ function openSchoolPerson(kind, list, back) {
                 relig: rint(0, 100),
                 gen: rint(0, 100),
                 edu: eduFor(theirAge),
-                job: "Student",
-                marital: "Single",
+                job: FL_I18N.L("RELATIONSHIPS_AND_STUDENT"),
+                marital: FL_I18N.L("RELATIONSHIPS_AND_SINGLE"),
               },
             };
             person.rel = clamp(person.rel + rint(5, 12));
             school.popularity = clamp(school.popularity + rint(1, 4));
             const added = addLover(newLover);
             state.stats.Happiness = clamp(state.stats.Happiness + rint(5, 10));
-            say(`I asked out my classmate, ${name}, and ${subject} said yes!`);
+            say(L("DEATH_AND_I_ASKED_OUT_MY_CLASSMATE", { NAME: name, SUBJECT: subject }));
             return popup(
-              "Class mating",
-              `You asked out your classmate, ${name}, and ${subject} said yes!<br><br>You are now going out with ${objPronoun}.${added}`,
+              L("HEALTH_AND_CLASS_MATING"),
+              `${FL_I18N.L("DEATH_AND_YOU_ASKED_OUT_YOUR_CLASSMATE_2", { NAME: name, SUBJECT: subject })}<br><br>${FL_I18N.L("DEATH_AND_YOU_ARE_NOW_GOING_OUT", { OBJ_PRONOUN: objPronoun, ADDED: added })}`,
             );
           }
           person.rel = clamp(person.rel - rint(5, 12));
           school.popularity = clamp(school.popularity - rint(0, 3));
           state.stats.Happiness = clamp(state.stats.Happiness - rint(2, 5));
-          say(`I asked out my classmate, ${name}, but ${subject} said no.`);
-          return popup("Rejected", `You asked out your classmate, ${name}, but ${subject} turned you down.`);
+          say(L("DEATH_AND_I_ASKED_OUT_MY_CLASSMATE_2", { NAME: name, SUBJECT: subject }));
+          return popup(FL_I18N.L("LIFE_EVENTS_REJECTED"), L("DEATH_AND_YOU_ASKED_OUT_YOUR_CLASSMATE", { NAME: name, SUBJECT: subject }));
         }
         if (action === "befriend") {
           if (
@@ -886,12 +922,12 @@ function openSchoolPerson(kind, list, back) {
               : person.rel >= 40 && chance(0.5 + person.rel / 200))
           ) {
             person.rel = clamp(person.rel - (isFaculty ? rint(5, 10) : 5));
-            say(`${name} didn't want to be my friend.`);
+            say(L("DEATH_AND_DIDN_T_WANT_TO_BE", { NAME: name }));
             return popup(
-              "Rejected",
+              FL_I18N.L("LIFE_EVENTS_REJECTED"),
               isFaculty
-                ? `${name} says it wouldn't be appropriate for a ${person.role.toLowerCase()} to be friends with a student.`
-                : `${name} doesn't want to be your friend.`,
+                ? L("DEATH_AND_SAYS_IT_WOULDN_T_BE", { NAME: name, TO_LOWER_CASE: person.role.toLowerCase() })
+                : L("WAR_AND_DOESN_T_WANT_TO_BE", { NAME: name }),
             );
           } else {
             person.rel = clamp(person.rel + 10);
@@ -907,21 +943,21 @@ function openSchoolPerson(kind, list, back) {
               person.rel,
               "school",
             );
-            say(`${name} agreed to be my friend!`);
-            return popup("New Friend", `You are now friends with ${name}!`);
+            say(L("WAR_AND_AGREED_TO_BE_MY_FRIEND", { NAME: name }));
+            return popup(L("WAR_AND_NEW_FRIEND"), L("DEATH_AND_YOU_ARE_NOW_FRIENDS_WITH", { NAME: name }));
           }
         }
         if (action === "suckup") {
           const score = rint(30, 100);
           person.rel = clamp(person.rel + rint(4, 10));
           school.grades = clamp(school.grades + 1);
-          say(`I sucked up to ${name}.`);
+          say(L("DEATH_AND_I_SUCKED_UP_TO", { NAME: name }));
           return popup(
-            "Teacher's pet",
-            `You sucked up to ${name}.`,
+            L("DEATH_AND_TEACHER_S_PET"),
+            L("DEATH_AND_YOU_SUCKED_UP_TO", { NAME: name }),
             ((label, value) =>
               `<div class="ev-bars nb"><b>${label}</b><i><u style="width:${Math.max(value, 1)}%;background:${barCol(value)}"></u></i></div>`)(
-              (person.g === "m" ? "His" : "Her") + " Appreciation",
+              (person.g === "m" ? FL_I18N.L("WAR_AND_HIS") : FL_I18N.L("WAR_AND_HER")) + FL_I18N.L("DEATH_AND_APPRECIATION"),
               score,
             ),
           );
@@ -929,19 +965,19 @@ function openSchoolPerson(kind, list, back) {
         if (action === "actup") {
           person.rel = clamp(person.rel - rint(5, 12));
           school.popularity = clamp(school.popularity + rint(2, 6));
-          say(`I acted up in ${name}'s class.`);
-          popup("Class clown", `You acted up in ${name}'s class. Your classmates loved it.`);
+          say(L("DEATH_AND_I_ACTED_UP_IN_S", { NAME: name }));
+          popup(L("DEATH_AND_CLASS_CLOWN"), L("DEATH_AND_YOU_ACTED_UP_IN_S", { NAME: name }));
           if (chance(0.4)) {
-            setTimeout(() => schoolTrouble(1, false, "acting up in class"), 0);
+            setTimeout(() => schoolTrouble(1, false, L("DEATH_AND_ACTING_UP_IN_CLASS")), 0);
           }
           return;
         }
         if (action === "disrespect") {
           person.rel = clamp(person.rel - rint(10, 18));
-          say(`I disrespected ${name}.`);
-          popup("Rude", `You disrespected ${name}.`);
+          say(FL_I18N.L("DEATH_AND_I_DISRESPECTED", { NAME: name }));
+          popup(FL_I18N.L("FERTILITY_AND_RUDE"), L("DEATH_AND_YOU_DISRESPECTED", { NAME: name }));
           if (chance(0.5)) {
-            setTimeout(() => schoolTrouble(1, false, "disrespecting a teacher"), 0);
+            setTimeout(() => schoolTrouble(1, false, L("DEATH_AND_DISRESPECTING_A_TEACHER")), 0);
           }
           return;
         }
@@ -950,30 +986,30 @@ function openSchoolPerson(kind, list, back) {
           person.rel = clamp(person.rel + (flirted ? rint(5, 10) : -rint(3, 8)));
           say(
             flirted
-              ? `I flirted with ${name}. ${person.g === "m" ? "He" : "She"} flirted back!`
-              : `I flirted with ${name}, but it was awkward.`,
+              ? L("DEATH_AND_I_FLIRTED_WITH_FLIRTED_BACK", { NAME: name, VALUE: person.g === "m" ? "He" : FL_I18N.L("LIFE_EVENTS_SHE") })
+              : L("DEATH_AND_I_FLIRTED_WITH_BUT_IT", { NAME: name }),
           );
           return popup(
-            flirted ? "Smooth" : "Awkward",
+            flirted ? FL_I18N.L("CRIME_AND_SMOOTH") : FL_I18N.L("WAR_AND_AWKWARD"),
             flirted
-              ? `You flirted with ${name}, and ${person.g === "m" ? "he" : "she"} flirted back!`
-              : `You tried to flirt with ${name}, but ${person.g === "m" ? "he" : "she"} wasn't interested.`,
+              ? L("DEATH_AND_YOU_FLIRTED_WITH_AND_FLIRTED", { NAME: name, VALUE: person.g === "m" ? "he" : "she" })
+              : L("DEATH_AND_YOU_TRIED_TO_FLIRT_WITH", { NAME: name, VALUE: person.g === "m" ? "he" : "she" }),
           );
         }
         if (action === "mess") {
           const gesture = pickR([
-            "pulled their chair out",
-            "stuck gum in their hair",
-            "hid their backpack",
-            "flicked their ear",
-            "stole their lunch",
+            L("DEATH_AND_PULLED_THEIR_CHAIR_OUT"),
+            L("DEATH_AND_STUCK_GUM_IN_THEIR_HAIR"),
+            L("DEATH_AND_HID_THEIR_BACKPACK"),
+            L("DEATH_AND_FLICKED_THEIR_EAR"),
+            L("DEATH_AND_STOLE_THEIR_LUNCH"),
           ]);
           person.rel = clamp(person.rel - rint(6, 14));
           school.popularity = clamp(school.popularity + rint(0, 4));
-          say(`I messed with ${name}. I ${gesture.replace(/their/g, person.g === "m" ? "his" : "her")}.`);
+          say(L("DEATH_AND_I_MESSED_WITH_I", { NAME: name, REPLACE: gesture.replace(/their/g, person.g === "m" ? "his" : "her") }));
           return popup(
-            "Gotcha",
-            `You messed with ${name}. You ${gesture.replace(/their/g, person.g === "m" ? "his" : "her")}.`,
+            FL_I18N.L("WAR_AND_GOTCHA"),
+            L("DEATH_AND_YOU_MESSED_WITH_YOU", { NAME: name, REPLACE: gesture.replace(/their/g, person.g === "m" ? "his" : "her") }),
           );
         }
       }),
@@ -996,19 +1032,24 @@ function openProfile() {
     (state.lovers || []).find((lover) => lover.married) ||
     (state.lovers || []).find((current) => current.main);
   const partnerLine = partner
-    ? `${partner.married ? "Married to" : partner.bride ? "Engaged to" : "Dating"} ${partner.first} ${partner.last}`
-    : "Single";
+    ? `${partner.married ? L("DEATH_AND_MARRIED_TO") : partner.bride ? L("DEATH_AND_ENGAGED_TO") : FL_I18N.L("DEATH_AND_DATING")} ${partner.first} ${partner.last}`
+    : FL_I18N.L("RELATIONSHIPS_AND_SINGLE");
   const schoolLevel = state.school
     ? state.school.level
     : state.age < 6
-      ? "None"
+      ? FL_I18N.L("JOBS_NONE")
       : state.age < 18
-        ? "Primary School"
+        ? L("DEATH_AND_PRIMARY_SCHOOL")
         : state.stats.Smarts >= 70
-          ? "University"
-          : "High School";
+          ? FL_I18N.L("JOBS_UNIVERSITY")
+          : L("JOBS_HIGH_SCHOOL");
   const row = (label, value) => `<tr><td><b>${label}:</b> ${value}</td></tr>`;
-  ev.innerHTML = `<div class="jm-x" id="profX">${closeIcon}</div><div style="height:26px"></div>\n      <div class="ev-tag"><img class="ev-av" src="emoji/1f476.png"><span class="who">${fullName}</span><span class="kind">${"You"}</span></div>\n      <h4>${'<img src="menu/magnifier.png" alt="">'}<span>${"Profile"}</span></h4>\n      <table class="prof"><tbody>${row("Gender", state.genderId && state.genderId !== "Cisgender" ? state.genderId : PG() === "f" ? "Female" : "Male")}${row("Species", state.species && state.species !== "human" ? "Hybrid" : "Human")}${row("Age", state.age)}${state.age >= 13 ? row("Sexuality", state.sexuality || "Straight") + row("Marital Status", partnerLine) : ""}\n        ${row("Education", schoolLevel)}${row("Location", city === country ? city : `${city}, ${country}`)}${state.talent && TALENTS[state.talent] ? row("Special Talent", TALENTS[state.talent].name) : ""}</tbody></table>\n      <div class="ev-bars" style="row-gap:9px;margin-top:22px">${Object.entries(
+  ev.innerHTML = `<div class="jm-x" id="profX">${closeIcon}</div><div style="height:26px"></div>
+      <div class="ev-tag"><img class="ev-av" src="emoji/1f476.png"><span class="who">${fullName}</span><span class="kind">${FL_I18N.L("JOBS_AND_YOU")}</span></div>
+      <h4>${'<img src="menu/magnifier.png" alt="">'}<span>${FL_I18N.L("WAR_AND_PROFILE")}</span></h4>
+      <table class="prof"><tbody>${row(FL_I18N.L("WAR_AND_GENDER_2"), state.genderId && state.genderId !== "Cisgender" ? state.genderId : PG() === "f" ? FL_I18N.L("WAR_AND_FEMALE") : FL_I18N.L("WAR_AND_MALE"))}${row(FL_I18N.L("MENUS_AND_SPECIES"), state.species && state.species !== "human" ? FL_I18N.L("DEATH_AND_HYBRID") : FL_I18N.L("MENUS_AND_HUMAN"))}${row(FL_I18N.L("GAME_HTML_AGE"), state.age)}${state.age >= 13 ? row(FL_I18N.L("WAR_AND_SEXUALITY"), state.sexuality || FL_I18N.L("WAR_AND_STRAIGHT")) + row(L("DEATH_AND_MARITAL_STATUS"), partnerLine) : ""}
+        ${row(FL_I18N.L("SPEND_EVENTS_EDUCATION"), schoolLevel)}${row(FL_I18N.L("WEB_AND_LOCATION_2"), city === country ? city : `${city}, ${country}`)}${state.talent && TALENTS[state.talent] ? row(L("MENUS_AND_SPECIAL_TALENT"), TALENTS[state.talent].name) : ""}</tbody></table>
+      <div class="ev-bars" style="row-gap:9px;margin-top:22px">${Object.entries(
     {
       ...state.stats,
       ...(state.attrs || {}),
@@ -1020,7 +1061,8 @@ function openProfile() {
     )
     .join(
       "",
-    )}</div>\n      <button class="jm-apply ev-btn" id="profMoney">My finances</button><button class="jm-apply ev-btn" id="profSocial"${isOldEra() ? ' style="display:none"' : ""}>Social media</button>`;
+    )}</div>
+      <button class="jm-apply ev-btn" id="profMoney">${FL_I18N.L("DEATH_AND_MY_FINANCES")}</button><button class="jm-apply ev-btn" id="profSocial"${isOldEra() ? ' style="display:none"' : ""}>${FL_I18N.L("DEATH_AND_SOCIAL_MEDIA")}</button>`;
   ev.querySelector(".ev-av").replaceWith(npcFace(state.look, PG(), state.age, "happy", "ev-av"));
   const faceCanvas = ev.querySelector(".prof-face");
   if (faceCanvas) {
@@ -1040,11 +1082,11 @@ function openProfile() {
     const worth = netWorth();
     const job = state.job;
     notice(
-      "My finances",
-      "Here's where you stand financially.",
+      L("DEATH_AND_MY_FINANCES"),
+      L("DEATH_AND_HERE_S_WHERE_YOU_STAND"),
       null,
       true,
-      `<table class="nt"><tr><td><b>Bank Balance:</b> ${usd(state.money)}</td></tr><tr><td><b>Net Worth:</b> ${usd(worth)}</td></tr><tr><td><b>Income:</b> ${job ? usd(job.pay) + "/yr" : "None"}</td></tr><tr><td><b>Properties:</b> ${state.props.length}</td></tr><tr><td><b>Cars:</b> ${state.cars.length}</td></tr></table>`,
+      `<table class="nt"><tr><td><b>${FL_I18N.L("RELATIONSHIPS_AND_BANK_BALANCE")}</b> ${usd(state.money)}</td></tr><tr><td><b>${FL_I18N.L("HOUSING_CARS_NET_WORTH")}</b> ${usd(worth)}</td></tr><tr><td><b>${FL_I18N.L("DEATH_AND_INCOME")}</b> ${job ? usd(job.pay) + "/yr" : FL_I18N.L("JOBS_NONE")}</td></tr><tr><td><b>${FL_I18N.L("DEATH_AND_PROPERTIES")}</b> ${state.props.length}</td></tr><tr><td><b>${FL_I18N.L("DEATH_AND_CARS")}</b> ${state.cars.length}</td></tr></table>`,
     );
   };
   document.getElementById("profSocial").onclick = () => {
@@ -1148,7 +1190,11 @@ function runPopupQueue() {
 // 10. EDUCATION CARD AND PARENT ARGUMENTS
 // =================================================================================================
 function eduCard({ icon: icon, title: title, lead: lead, rows: rows }) {
-  ev.innerHTML = `<div class="jm-tag">Education</div>\n      <h4><img src="emoji/${icon}.png" alt=""><span>${title}</span></h4>\n      <div class="lead">${lead}</div>\n      <table><tbody>${rows.map(([label, value]) => `<tr><td style="text-align:center;padding-left:0"><b>${label}:</b> ${value}</td></tr>`).join("")}</tbody></table>\n      <button class="jm-apply hr-green ev-btn" id="eduOk">OK</button>`;
+  ev.innerHTML = `<div class="jm-tag">${FL_I18N.L("SPEND_EVENTS_EDUCATION")}</div>
+      <h4><img src="emoji/${icon}.png" alt=""><span>${title}</span></h4>
+      <div class="lead">${lead}</div>
+      <table><tbody>${rows.map(([label, value]) => `<tr><td style="text-align:center;padding-left:0"><b>${label}:</b> ${value}</td></tr>`).join("")}</tbody></table>
+      <button class="jm-apply hr-green ev-btn" id="eduOk">OK</button>`;
   document.getElementById("eduOk").onclick = () => evWrap.classList.remove("open");
   evWrap.classList.add("open");
 }
@@ -1175,20 +1221,20 @@ function parentArgument(kind) {
   });
   const objPronoun = female ? "her" : "him";
   const subject = female ? "she" : "he";
-  const subjectCap = female ? "She" : "He";
+  const subjectCap = female ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
   const what = {
-    office: "getting sent to the principal's office",
-    detention: "getting detention",
-    skip: "skipping school",
-    suspend: "getting suspended from school",
-    expel: "getting expelled from school",
+    office: L("DEATH_AND_GETTING_SENT_TO_THE_PRINCIPAL"),
+    detention: L("DEATH_AND_GETTING_DETENTION"),
+    skip: L("DEATH_AND_SKIPPING_SCHOOL"),
+    suspend: L("DEATH_AND_GETTING_SUSPENDED_FROM_SCHOOL"),
+    expel: L("DEATH_AND_GETTING_EXPELLED_FROM_SCHOOL"),
   }[kind];
   const tale = {
-    office: `Your ${parentWord} found out you were sent to the principal's office today and is yelling at you.`,
-    detention: `Your ${parentWord} found out you got detention today and is yelling at you.`,
-    skip: `The school called your ${parentWord} to say you skipped school, and ${subject}'s furious with you.`,
-    suspend: `After being suspended from school, your ${parentWord} is screaming at you about how embarrassed ${subject} is.`,
-    expel: `After you got expelled from school, your ${parentWord} is furious that you'll have to start over at a new school next year.`,
+    office: L("DEATH_AND_YOUR_FOUND_OUT_YOU_WERE", { PARENT_WORD: parentWord }),
+    detention: L("DEATH_AND_YOUR_FOUND_OUT_YOU_GOT", { PARENT_WORD: parentWord }),
+    skip: L("DEATH_AND_THE_SCHOOL_CALLED_YOUR_TO", { PARENT_WORD: parentWord, SUBJECT: subject }),
+    suspend: L("DEATH_AND_AFTER_BEING_SUSPENDED_FROM_SCHOOL", { PARENT_WORD: parentWord, SUBJECT: subject }),
+    expel: L("DEATH_AND_AFTER_YOU_GOT_EXPELLED_FROM", { PARENT_WORD: parentWord }),
   }[kind];
   queuePopup(() =>
     openEvent({
@@ -1197,8 +1243,8 @@ function parentArgument(kind) {
         who: `${parent.first} ${SURNAME}`,
         av: PICON[parent.role],
         icon: "1f92c",
-        title: "Argument",
-        desc: tale + "<br><br>What will you do?",
+        title: FL_I18N.L("FIGHT_EVENTS_ARGUMENT"),
+        desc: tale + `<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         angry: true,
         feedback: true,
         person: {
@@ -1206,10 +1252,10 @@ function parentArgument(kind) {
           g: parent.gender,
           age: parent.ageAtBirth + state.age,
         },
-        bars: [["Relationship", parent.rel]],
+        bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), parent.rel]],
         choices: [
           [
-            `Apologize to ${objPronoun}`,
+            L("ACCOUNT_SECURITY_APOLOGIZE_TO", { OBJ_PRONOUN: objPronoun }),
             () => {
               if (chance(0.65)) {
                 parent.rel = clamp(parent.rel + rint(3, 8));
@@ -1217,7 +1263,7 @@ function parentArgument(kind) {
                   {
                     Happiness: 2,
                   },
-                  `I apologized to my ${parentWord} for ${what}. ${subjectCap} forgave me.`,
+                  L("DEATH_AND_I_APOLOGIZED_TO_MY_FOR", { PARENT_WORD: parentWord, WHAT: what, SUBJECT_CAP: subjectCap }),
                 );
               }
               parent.rel = clamp(parent.rel - 2);
@@ -1225,19 +1271,19 @@ function parentArgument(kind) {
                 {
                   Happiness: -2,
                 },
-                `I apologized to my ${parentWord} for ${what}, but ${subject} was still furious.`,
+                L("DEATH_AND_I_APOLOGIZED_TO_MY_FOR_2", { PARENT_WORD: parentWord, WHAT: what, SUBJECT: subject }),
               );
             },
           ],
           [
-            `Argue back to ${objPronoun}`,
+            L("DEATH_AND_ARGUE_BACK_TO", { OBJ_PRONOUN: objPronoun }),
             () => {
               parent.rel = clamp(parent.rel - rint(8, 18));
               return fx(
                 {
                   Happiness: -4,
                 },
-                `I argued with my ${parentWord} after ${what}.`,
+                L("DEATH_AND_I_ARGUED_WITH_MY_AFTER", { PARENT_WORD: parentWord, WHAT: what }),
               );
             },
           ],
@@ -1318,16 +1364,16 @@ function oldInkReaction() {
   const parent = parents.find((candidate) => candidate.role === "Mother") || parents[0];
   const female = parent.gender === "f" || parent.role === "Mother";
   const roleWord = parent.role.toLowerCase();
-  const subjectCap = female ? "She" : "He";
+  const subjectCap = female ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
   const subject = female ? "she" : "he";
   const objPronoun = female ? "her" : "him";
   const line = pickR([
-    "What in heaven's name is that on your skin? Did you fall face-first into the inkwell?",
-    "Is that a drawing? On your FACE? Have you run off and joined the circus?",
-    "Only sailors and convicts wear marks like that! What will the neighbors say?",
-    "Did a traveling sideshow get hold of you? Scrub it off this instant!",
-    "Is that some kind of disease? Should I send for the doctor?",
-    "Lord have mercy, has the devil written on you?",
+    L("DEATH_AND_WHAT_IN_HEAVEN_S_NAME"),
+    L("DEATH_AND_IS_THAT_A_DRAWING_ON"),
+    L("DEATH_AND_ONLY_SAILORS_AND_CONVICTS_WEAR"),
+    L("DEATH_AND_DID_A_TRAVELING_SIDESHOW_GET"),
+    L("DEATH_AND_IS_THAT_SOME_KIND_OF"),
+    L("DEATH_AND_LORD_HAVE_MERCY_HAS_THE"),
   ]);
   queuePopup(() =>
     openEvent({
@@ -1336,29 +1382,29 @@ function oldInkReaction() {
         who: `${parent.first} ${SURNAME}`,
         av: PICON[parent.role],
         icon: "1f633",
-        title: "What Is That?!",
-        desc: `Your ${roleWord}, ${parent.first}, grabs your arm and squints at the fresh ink, completely baffled.<br><br>"${line}"<br><br>What will you tell ${objPronoun}?`,
+        title: L("DEATH_AND_WHAT_IS_THAT"),
+        desc: `${FL_I18N.L("DEATH_AND_YOUR_GRABS_YOUR_ARM_AND", { ROLE_WORD: roleWord, FIRST: parent.first })}<br><br>"${line}"<br><br>${FL_I18N.L("DEATH_AND_WHAT_WILL_YOU_TELL", { OBJ_PRONOUN: objPronoun })}`,
         person: {
           look: parent.look,
           g: parent.gender,
           age: parent.ageAtBirth + state.age,
         },
-        bars: [["Relationship", parent.rel]],
+        bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), parent.rel]],
         choices: [
           [
-            "Sailors all have them",
+            L("DEATH_AND_SAILORS_ALL_HAVE_THEM"),
             () => {
               parent.rel = clamp(parent.rel - rint(2, 6));
               fx(
                 {
                   Happiness: 1,
                 },
-                `I told my ${roleWord} that all the sailors have tattoos. ${subjectCap} said ${subject} didn't raise me to be a sailor.`,
+                L("DEATH_AND_I_TOLD_MY_THAT_ALL", { ROLE_WORD: roleWord, SUBJECT_CAP: subjectCap, SUBJECT: subject }),
               );
             },
           ],
           [
-            "It's for good luck",
+            L("DEATH_AND_IT_S_FOR_GOOD_LUCK"),
             () => {
               if (chance(0.5)) {
                 parent.rel = clamp(parent.rel + rint(1, 3));
@@ -1366,7 +1412,7 @@ function oldInkReaction() {
                   {
                     Happiness: 3,
                   },
-                  `I told my ${roleWord} my tattoo was a good luck charm. ${subjectCap} grudgingly accepted it.`,
+                  L("DEATH_AND_I_TOLD_MY_MY_TATTOO", { ROLE_WORD: roleWord, SUBJECT_CAP: subjectCap }),
                 );
               }
               parent.rel = clamp(parent.rel - rint(4, 8));
@@ -1374,31 +1420,31 @@ function oldInkReaction() {
                 {
                   Happiness: -2,
                 },
-                `I told my ${roleWord} my tattoo was for luck. ${subjectCap} said it looked like bad luck to ${objPronoun}.`,
+                L("DEATH_AND_I_TOLD_MY_MY_TATTOO_2", { ROLE_WORD: roleWord, SUBJECT_CAP: subjectCap, OBJ_PRONOUN: objPronoun }),
               );
             },
           ],
           [
-            "It's the fashion now",
+            L("DEATH_AND_IT_S_THE_FASHION_NOW"),
             () => {
               parent.rel = clamp(parent.rel - rint(5, 10));
               fx(
                 {
                   Happiness: -1,
                 },
-                `I told my ${roleWord} tattoos were the fashion now. ${subjectCap} said the fashion was for heathens.`,
+                L("DEATH_AND_I_TOLD_MY_TATTOOS_WERE", { ROLE_WORD: roleWord, SUBJECT_CAP: subjectCap }),
               );
             },
           ],
           [
-            "Hide it under your sleeve",
+            L("DEATH_AND_HIDE_IT_UNDER_YOUR_SLEEVE"),
             () => {
               parent.rel = clamp(parent.rel - rint(1, 4));
               fx(
                 {
                   Happiness: -3,
                 },
-                `I hid my tattoo from my ${roleWord} under my sleeve. ${subjectCap} knows something's going on.`,
+                L("DEATH_AND_I_HID_MY_TATTOO_FROM", { ROLE_WORD: roleWord, SUBJECT_CAP: subjectCap }),
               );
             },
           ],
@@ -1419,7 +1465,7 @@ function gangInkArgument() {
   const parentWord = parent.role === "Mother" ? "mom" : "dad";
   const female = parent.gender === "f";
   const subject = female ? "she" : "he";
-  const subjectCap = female ? "She" : "He";
+  const subjectCap = female ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
   const objPronoun = female ? "her" : "him";
   const possPronoun = female ? "her" : "his";
   parents.forEach((candidate) => {
@@ -1440,8 +1486,8 @@ function gangInkArgument() {
         who: `${parent.first} ${SURNAME}`,
         av: PICON[parent.role],
         icon: "1f92c",
-        title: "Argument",
-        desc: text + "<br><br>What will you do?",
+        title: FL_I18N.L("FIGHT_EVENTS_ARGUMENT"),
+        desc: text + `<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         angry: true,
         feedback: true,
         person: {
@@ -1449,10 +1495,10 @@ function gangInkArgument() {
           g: parent.gender,
           age: parent.ageAtBirth + state.age,
         },
-        bars: [["Relationship", parent.rel]],
+        bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), parent.rel]],
         choices: [
           [
-            `Apologize to ${objPronoun}`,
+            L("ACCOUNT_SECURITY_APOLOGIZE_TO", { OBJ_PRONOUN: objPronoun }),
             () => {
               if (chance(0.35)) {
                 parent.rel = clamp(parent.rel + rint(2, 6));
@@ -1460,7 +1506,7 @@ function gangInkArgument() {
                   {
                     Happiness: -2,
                   },
-                  `I apologized to my ${parentWord} for getting a gang tattoo. ${subjectCap} is still upset, but ${subject} accepted my apology.`,
+                  L("DEATH_AND_I_APOLOGIZED_TO_MY_FOR_3", { PARENT_WORD: parentWord, SUBJECT_CAP: subjectCap, SUBJECT: subject }),
                 );
               }
               parent.rel = clamp(parent.rel - rint(3, 6));
@@ -1468,31 +1514,31 @@ function gangInkArgument() {
                 {
                   Happiness: -4,
                 },
-                `I apologized to my ${parentWord} for getting a gang tattoo, but ${subject} said sorry won't wash it off my face.`,
+                L("DEATH_AND_I_APOLOGIZED_TO_MY_FOR_4", { PARENT_WORD: parentWord, SUBJECT: subject }),
               );
             },
           ],
           [
-            `Tell ${objPronoun} it's your life`,
+            L("DEATH_AND_TELL_IT_S_YOUR_LIFE", { OBJ_PRONOUN: objPronoun }),
             () => {
               parent.rel = clamp(parent.rel - rint(10, 18));
               return fx(
                 {
                   Happiness: -3,
                 },
-                `I told my ${parentWord} my face tattoo is my business. ${subjectCap} stormed out of the room.`,
+                L("DEATH_AND_I_TOLD_MY_MY_FACE", { PARENT_WORD: parentWord, SUBJECT_CAP: subjectCap }),
               );
             },
           ],
           [
-            `Argue back to ${objPronoun}`,
+            L("DEATH_AND_ARGUE_BACK_TO", { OBJ_PRONOUN: objPronoun }),
             () => {
               parent.rel = clamp(parent.rel - rint(15, 25));
               return fx(
                 {
                   Happiness: -6,
                 },
-                `I screamed at my ${parentWord} after ${subject} yelled at me about my gang tattoo.`,
+                L("DEATH_AND_I_SCREAMED_AT_MY_AFTER", { PARENT_WORD: parentWord, SUBJECT: subject }),
               );
             },
           ],
@@ -1512,7 +1558,7 @@ function schoolTrouble(severity, quiet, why, after) {
     return;
   }
   if (!quiet && !chance(Math.min(0.9, 0.25 + severity * 0.3))) {
-    say("Luckily, nobody reported me to the principal.");
+    say(L("DEATH_AND_LUCKILY_NOBODY_REPORTED_ME_TO"));
     return;
   }
   const principal = school.faculty.find((candidate) => candidate.role === "Principal");
@@ -1521,16 +1567,16 @@ function schoolTrouble(severity, quiet, why, after) {
   }
   const subject = principal.g === "f" ? "she" : "he";
   const objPronoun = principal.g === "f" ? "her" : "him";
-  const subjectCap = principal.g === "f" ? "She" : "He";
+  const subjectCap = principal.g === "f" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
   queuePopup(() =>
     openEvent({
-      kind: "Principal",
+      kind: FL_I18N.L("JOBS_PRINCIPAL"),
       make: () => ({
         who: principal.title,
         av: "1f468",
         icon: "1f62e",
-        title: "Principal's Office",
-        desc: `You have been sent to the principal, ${principal.title}'s, office for ${why || "misbehaving"}.<br><br>What will you do?`,
+        title: L("SCHOOL_EVENTS_PRINCIPAL_S_OFFICE"),
+        desc: `${FL_I18N.L("DEATH_AND_YOU_HAVE_BEEN_SENT_TO", { TITLE: principal.title, WHY: why || "misbehaving" })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         angry: true,
         feedback: true,
         person: {
@@ -1540,15 +1586,15 @@ function schoolTrouble(severity, quiet, why, after) {
         },
         choices: [
           [
-            `Argue with ${objPronoun}`,
+            L("DEATH_AND_ARGUE_WITH", { OBJ_PRONOUN: objPronoun }),
             () => {
               principal.rel = clamp(principal.rel - rint(8, 14));
               setTimeout(() => punish(severity + 1, after), 0);
-              return `I argued with the principal, ${principal.title}.`;
+              return L("DEATH_AND_I_ARGUED_WITH_THE_PRINCIPAL", { TITLE: principal.title });
             },
           ],
           [
-            `Insult ${objPronoun}`,
+            FL_I18N.L("CRIME_AND_INSULT", { OBJ_PRONOUN: objPronoun }),
             () => {
               principal.rel = clamp(principal.rel - rint(15, 25));
               school.trouble = (school.trouble || 0) + severity + 1;
@@ -1558,7 +1604,7 @@ function schoolTrouble(severity, quiet, why, after) {
                   {
                     Happiness: 2,
                   },
-                  `I insulted the principal, ${principal.title}.`,
+                  L("DEATH_AND_I_INSULTED_THE_PRINCIPAL", { TITLE: principal.title }),
                 );
               }
               const count = rint(2, 5);
@@ -1572,27 +1618,27 @@ function schoolTrouble(severity, quiet, why, after) {
               );
               setTimeout(() => parentArgument("suspend"), 0);
               return {
-                msg: `I insulted the principal, ${principal.title}. ${subjectCap} suspended me from school for ${count} days.`,
-                title: "Don't gotta tell me twice",
-                text: `The principal, ${principal.title}, suspended you from school for ${NUM_WORDS[count].toLowerCase()} days.`,
+                msg: L("DEATH_AND_I_INSULTED_THE_PRINCIPAL_SUSPENDED", { TITLE: principal.title, SUBJECT_CAP: subjectCap, COUNT: count }),
+                title: L("DEATH_AND_DON_T_GOTTA_TELL_ME"),
+                text: L("DEATH_AND_THE_PRINCIPAL_SUSPENDED_YOU_FROM", { TITLE: principal.title, TO_LOWER_CASE: NUM_WORDS[count].toLowerCase() }),
               };
             },
             {
-              confirm: `Are you sure you want to insult the principal, ${principal.title}?`,
+              confirm: L("DEATH_AND_ARE_YOU_SURE_YOU_WANT", { TITLE: principal.title }),
             },
           ],
           [
-            "Apologize for my actions",
+            L("DEATH_AND_APOLOGIZE_FOR_MY_ACTIONS"),
             () => {
               principal.rel = clamp(principal.rel + rint(2, 6));
               if (chance(0.6)) {
                 if (after) {
                   setTimeout(() => parentArgument("office"), 0);
                 }
-                return `I apologized to the principal, ${principal.title}. ${subjectCap} let me off with a warning.`;
+                return L("DEATH_AND_I_APOLOGIZED_TO_THE_PRINCIPAL", { TITLE: principal.title, SUBJECT_CAP: subjectCap });
               } else {
                 setTimeout(() => punish(severity, after), 0);
-                return `I apologized to the principal, ${principal.title}, but ${subject} still punished me.`;
+                return L("DEATH_AND_I_APOLOGIZED_TO_THE_PRINCIPAL_2", { TITLE: principal.title, SUBJECT: subject });
               }
             },
           ],
@@ -1617,26 +1663,26 @@ function gotDetention(reason) {
 // 13. SKIPPING SCHOOL
 // =================================================================================================
 const SKIP_DOINGS = [
-  "go to the mall",
-  "play video games all day",
-  "go to the beach",
-  "see a movie",
-  "hang out at the park",
-  "go fishing",
-  "sleep in",
-  "go to the arcade",
-  "binge-watch a TV show",
-  "go skateboarding",
-  "go to the zoo",
-  "eat junk food at a diner",
-  "go swimming at the lake",
-  "go bowling",
-  "ride your bike around town",
-  "go to a concert",
-  "play basketball at the park",
-  "go thrift shopping",
-  "visit the aquarium",
-  "hang out at a friend's house",
+  L("DEATH_AND_GO_TO_THE_MALL"),
+  L("DEATH_AND_PLAY_VIDEO_GAMES_ALL_DAY"),
+  L("RELATIONSHIPS_AND_GO_TO_THE_BEACH"),
+  L("LIFE_AND_SEE_A_MOVIE"),
+  L("DEATH_AND_HANG_OUT_AT_THE_PARK"),
+  L("RELATIONSHIPS_AND_GO_FISHING"),
+  L("DEATH_AND_SLEEP_IN"),
+  L("DEATH_AND_GO_TO_THE_ARCADE"),
+  L("DEATH_AND_BINGE_WATCH_A_TV_SHOW"),
+  L("DEATH_AND_GO_SKATEBOARDING"),
+  L("DEATH_AND_GO_TO_THE_ZOO"),
+  L("DEATH_AND_EAT_JUNK_FOOD_AT_A"),
+  L("DEATH_AND_GO_SWIMMING_AT_THE_LAKE"),
+  L("RELATIONSHIPS_AND_GO_BOWLING"),
+  L("DEATH_AND_RIDE_YOUR_BIKE_AROUND_TOWN"),
+  L("DEATH_AND_GO_TO_A_CONCERT"),
+  L("DEATH_AND_PLAY_BASKETBALL_AT_THE_PARK"),
+  L("DEATH_AND_GO_THRIFT_SHOPPING"),
+  L("DEATH_AND_VISIT_THE_AQUARIUM"),
+  L("DEATH_AND_HANG_OUT_AT_A_FRIEND"),
 ];
 function skipSchool() {
   const school = state.school;
@@ -1665,19 +1711,19 @@ function skipSchool() {
     }
   }
   if (chance(Math.min(0.6, 0.2 + (school.skips - 1) * 0.1))) {
-    say(`I skipped ${place} to ${myDoing}, but I got caught.`);
+    say(L("DEATH_AND_I_SKIPPED_TO_BUT_I", { PLACE: place, MY_DOING: myDoing }));
     if (school.college) {
       school.grades = clamp(school.grades - rint(4, 9));
       return notice(
-        "Busted",
-        `You skipped class to ${doing}, but your professor noticed. Your grades took a hit.`,
+        FL_I18N.L("WAR_AND_BUSTED"),
+        L("DEATH_AND_YOU_SKIPPED_CLASS_TO_BUT", { DOING: doing }),
         null,
         true,
       );
     } else {
       notice(
-        "Busted",
-        `You skipped school to ${doing}, but you got caught!`,
+        FL_I18N.L("WAR_AND_BUSTED"),
+        L("DEATH_AND_YOU_SKIPPED_SCHOOL_TO_BUT", { DOING: doing }),
         () => {
           if (school.skips >= 2 && school.grades < 35) {
             school.trouble = Math.max(school.trouble || 0, 2);
@@ -1687,15 +1733,15 @@ function skipSchool() {
           queuePopup(() =>
             eduCard({
               icon: "23f0",
-              title: "Detention",
-              lead: "You got detention for skipping school!",
+              title: FL_I18N.L("DEATH_AND_DETENTION"),
+              lead: L("DEATH_AND_YOU_GOT_DETENTION_FOR_SKIPPING"),
               rows: [
-                ["Reason", "Skipping school"],
-                ["Length", `${hours} hour${hours > 1 ? "s" : ""} after school`],
+                [FL_I18N.L("WAR_AND_REASON"), L("DEATH_AND_SKIPPING_SCHOOL_2")],
+                [FL_I18N.L("DEATH_AND_LENGTH"), L("DEATH_AND_HOUR_AFTER_SCHOOL", { HOURS: hours, VALUE: hours > 1 ? "s" : "" })],
               ],
             }),
           );
-          gotDetention("skipping school");
+          gotDetention(L("DEATH_AND_SKIPPING_SCHOOL"));
         },
         true,
       );
@@ -1712,8 +1758,8 @@ function skipSchool() {
     if (school.college) {
       school.stress = clamp(school.stress - rint(5, 12));
     }
-    say(`I skipped ${place} to ${myDoing}.`);
-    return notice("Playing hooky", `You skipped ${place} to ${doing}.`, null, true);
+    say(L("DEATH_AND_I_SKIPPED_TO", { PLACE: place, MY_DOING: myDoing }));
+    return notice(L("DEATH_AND_PLAYING_HOOKY"), L("DEATH_AND_YOU_SKIPPED_TO", { PLACE: place, DOING: doing }), null, true);
   }
 }
 // Skip-school events; the SK(...) calls below fill this list.
@@ -1734,7 +1780,7 @@ const skPr = (person) =>
         he: "she",
         him: "her",
         his: "her",
-        He: "She",
+        He: FL_I18N.L("LIFE_EVENTS_SHE"),
       }
     : {
         he: "he",
@@ -1764,7 +1810,7 @@ function skCtx() {
     cm: classmate,
     fr: friend,
     mom: parentLabel,
-    parName: parent ? `your ${parentLabel}, ${parent.first}` : "your guardian",
+    parName: parent ? `your ${parentLabel}, ${parent.first}` : L("DEATH_AND_YOUR_GUARDIAN"),
   };
 }
 const skWho = (person) =>
@@ -1822,11 +1868,11 @@ const skDet = (reason) => {
   queuePopup(() =>
     eduCard({
       icon: "23f0",
-      title: "Detention",
-      lead: `You got detention for ${reason}!`,
+      title: FL_I18N.L("DEATH_AND_DETENTION"),
+      lead: L("DEATH_AND_YOU_GOT_DETENTION_FOR", { REASON: reason }),
       rows: [
-        ["Reason", capFirst(reason)],
-        ["Length", `${hours} hour${hours > 1 ? "s" : ""} after school`],
+        [FL_I18N.L("WAR_AND_REASON"), capFirst(reason)],
+        [FL_I18N.L("DEATH_AND_LENGTH"), L("DEATH_AND_HOUR_AFTER_SCHOOL", { HOURS: hours, VALUE: hours > 1 ? "s" : "" })],
       ],
     }),
   );
@@ -1882,7 +1928,7 @@ function skipEventPick() {
 }
 function skEvent(def) {
   return {
-    kind: "Skipping School",
+    kind: L("LIFE_AND_SKIPPING_SCHOOL"),
     school: true,
     make() {
       const ctx = skCtx();
@@ -1921,408 +1967,408 @@ function skEvent(def) {
 // =================================================================================================
 // True when the player has at least one living parent.
 const HAS_PAR = () => aliveParents().length > 0;
-SK("school", "Busted!", [8, 18], "disc", null, (principal) => ({
+SK("school", FL_I18N.L("CRIME_AND_BUSTED"), [8, 18], "disc", null, (principal) => ({
   ...skWho(principal.prin),
   angry: true,
-  desc: `You decided to skip school today, but just as you were leaving the school grounds, your principal, ${principal.prin.title}, spotted you sneaking through the front gate!`,
+  desc: L("DEATH_AND_YOU_DECIDED_TO_SKIP_SCHOOL", { TITLE: principal.prin.title }),
   choices: [
     [
-      "Run away",
+      L("KID_EVENTS_RUN_AWAY"),
       () => {
         if (skCaught(0.45)) {
-          skDet("skipping school");
-          return `I tried to run from the principal, ${principal.prin.title}, but I got caught.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_TRIED_TO_RUN_FROM", { TITLE: principal.prin.title });
         }
         skFx({
           Happiness: 4,
         });
-        return "I outran the principal and escaped from school!";
+        return L("DEATH_AND_I_OUTRAN_THE_PRINCIPAL_AND");
       },
     ],
     [
-      "Pretend you're sick",
+      L("DEATH_AND_PRETEND_YOU_RE_SICK"),
       () => {
         if (chance(0.4)) {
           skFx({
             Happiness: 2,
           });
-          return `I pretended to be sick and ${principal.prin.title} sent me to the school nurse instead of punishing me.`;
+          return L("DEATH_AND_I_PRETENDED_TO_BE_SICK", { TITLE: principal.prin.title });
         }
         skR(principal.prin, -4);
-        skDet("skipping school");
-        return `${principal.prin.title} didn't believe I was sick.`;
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_DIDN_T_BELIEVE_I_WAS", { TITLE: principal.prin.title });
       },
     ],
     [
-      "Tell the truth",
+      L("MILEV_GENERAL_TELL_THE_TRUTH"),
       () => {
         skR(principal.prin, 3);
         const hours = rint(1, 2);
         queuePopup(() =>
           eduCard({
             icon: "23f0",
-            title: "Detention",
-            lead: "You got detention for skipping school!",
+            title: FL_I18N.L("DEATH_AND_DETENTION"),
+            lead: L("DEATH_AND_YOU_GOT_DETENTION_FOR_SKIPPING"),
             rows: [
-              ["Reason", "Skipping school"],
-              ["Length", `${hours} hour${hours > 1 ? "s" : ""} after school`],
+              [FL_I18N.L("WAR_AND_REASON"), L("DEATH_AND_SKIPPING_SCHOOL_2")],
+              [FL_I18N.L("DEATH_AND_LENGTH"), L("DEATH_AND_HOUR_AFTER_SCHOOL", { HOURS: hours, VALUE: hours > 1 ? "s" : "" })],
             ],
           }),
         );
         const school = state.school;
         school.grades = clamp(school.grades - 1);
-        return `I told ${principal.prin.title} the truth about skipping, so I only got a short detention.`;
+        return L("DEATH_AND_I_TOLD_THE_TRUTH_ABOUT", { TITLE: principal.prin.title });
       },
     ],
     [
-      "Insult the principal",
+      L("DEATH_AND_INSULT_THE_PRINCIPAL"),
       () => {
         skR(principal.prin, -20);
         skSuspend();
-        return `I insulted the principal, ${principal.prin.title}, when ${skPr(principal.prin).he} caught me skipping school.`;
+        return L("DEATH_AND_I_INSULTED_THE_PRINCIPAL_WHEN", { TITLE: principal.prin.title, HE: skPr(principal.prin).he });
       },
     ],
   ],
 }));
-SK("sick", "Fake Sick", [8, 18], "conf", HAS_PAR, (parent) => ({
+SK("sick", L("DEATH_AND_FAKE_SICK"), [8, 18], "conf", HAS_PAR, (parent) => ({
   ...skWho(parent.par),
-  desc: `You don't feel like going to school today, so you consider pretending to be sick. ${capFirst(parent.parName)}, is standing in your bedroom doorway, waiting for an explanation.`,
+  desc: L("DEATH_AND_YOU_DON_T_FEEL_LIKE", { CAP_FIRST: capFirst(parent.parName) }),
   choices: [
     [
-      "Pretend to vomit",
+      L("DEATH_AND_PRETEND_TO_VOMIT"),
       () => {
         if (chance(0.5)) {
           skFx({
             Happiness: 4,
           });
-          return `I pretended to throw up and ${parent.par.first} let me stay home.`;
+          return L("DEATH_AND_I_PRETENDED_TO_THROW_UP", { FIRST: parent.par.first });
         }
         skAttend();
         skR(parent.par, -4);
-        return `I faked throwing up, but my ${parent.mom} saw right through it and drove me to school.`;
+        return L("DEATH_AND_I_FAKED_THROWING_UP_BUT", { MOM: parent.mom });
       },
     ],
     [
-      "Fake a fever",
+      L("DEATH_AND_FAKE_A_FEVER"),
       () => {
         if (chance(0.4)) {
           skFx({
             Happiness: 4,
           });
-          return "I faked a fever and got to stay home from school.";
+          return L("DEATH_AND_I_FAKED_A_FEVER_AND");
         }
         skAttend();
         skR(parent.par, -3);
-        return `My ${parent.mom} took my temperature and sent me to school.`;
+        return L("DEATH_AND_MY_TOOK_MY_TEMPERATURE_AND", { MOM: parent.mom });
       },
     ],
     [
-      "Admit you don't want to go",
+      L("DEATH_AND_ADMIT_YOU_DON_T_WANT"),
       () => {
         if (chance(0.45)) {
           skR(parent.par, 4);
           skFx({
             Happiness: 5,
           });
-          return `I admitted I didn't want to go to school and my ${parent.mom} gave me a mental health day.`;
+          return L("DEATH_AND_I_ADMITTED_I_DIDN_T", { MOM: parent.mom });
         }
         skAttend();
         skR(parent.par, 1);
-        return `I told my ${parent.mom} I didn't want to go to school. ${skPr(parent.par).He} made me go anyway.`;
+        return L("DEATH_AND_I_TOLD_MY_I_DIDN", { MOM: parent.mom, HE: skPr(parent.par).He });
       },
     ],
     [
-      "Sneak out of the house",
+      L("DEATH_AND_SNEAK_OUT_OF_THE_HOUSE"),
       () => {
         if (skCaught(0.55)) {
           skR(parent.par, -10);
           skFx({
             Happiness: -4,
           });
-          return `My ${parent.mom} caught me sneaking out of the house to skip school.`;
+          return L("DEATH_AND_MY_CAUGHT_ME_SNEAKING_OUT", { MOM: parent.mom });
         }
         skFx({
           Happiness: 5,
         });
-        return "I snuck out of the house and spent the day doing whatever I wanted.";
+        return L("DEATH_AND_I_SNUCK_OUT_OF_THE");
       },
     ],
   ],
 }));
-SK("phone", "The Attendance Call", [8, 18], "conf", HAS_PAR, (who) => ({
+SK("phone", L("DEATH_AND_THE_ATTENDANCE_CALL"), [8, 18], "conf", HAS_PAR, (who) => ({
   ...skWho(who.par),
-  desc: `You skipped school today and were enjoying your freedom when your phone started ringing. It's ${who.parName}, who just received a call from the school about your absence!`,
+  desc: L("DEATH_AND_YOU_SKIPPED_SCHOOL_TODAY_AND", { PAR_NAME: who.parName }),
   choices: [
     [
-      "Ignore the call",
+      L("DEATH_AND_IGNORE_THE_CALL"),
       () => {
         skR(who.par, -10);
         skFx({
           Happiness: 1,
         });
-        return `I ignored my ${who.mom}'s calls after the school reported me absent.`;
+        return L("DEATH_AND_I_IGNORED_MY_S_CALLS", { MOM: who.mom });
       },
     ],
     [
-      "Make up an excuse",
+      L("LIFE_AND_MAKE_UP_AN_EXCUSE"),
       () => {
         if (chance(0.4)) {
-          return `I made up an excuse and my ${who.mom} believed me.`;
+          return L("DEATH_AND_I_MADE_UP_AN_EXCUSE", { MOM: who.mom });
         }
         skR(who.par, -8);
-        skDet("skipping school");
-        return `My ${who.mom} didn't buy my excuse for skipping school.`;
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_MY_DIDN_T_BUY_MY", { MOM: who.mom });
       },
     ],
     [
-      "Confess",
+      FL_I18N.L("KID_EVENTS_CONFESS"),
       () => {
         skR(who.par, -5);
         skFx({
           Happiness: -3,
         });
-        return `I confessed to my ${who.mom} that I skipped school. ${skPr(who.par).He} was very disappointed in me.`;
+        return L("DEATH_AND_I_CONFESSED_TO_MY_THAT", { MOM: who.mom, HE: skPr(who.par).He });
       },
     ],
     [
-      "Blame a teacher",
+      L("DEATH_AND_BLAME_A_TEACHER"),
       () => {
         if (chance(0.25)) {
           skR(who.tch, -6);
-          return `I blamed my teacher, ${who.tch.title}, and my ${who.mom} believed me.`;
+          return L("DEATH_AND_I_BLAMED_MY_TEACHER_AND", { TITLE: who.tch.title, MOM: who.mom });
         }
         skR(who.par, -12);
         skR(who.tch, -8);
-        skDet("lying about skipping school");
-        return `I tried to blame ${who.tch.title} for my absence. It made everything worse.`;
+        skDet(L("DEATH_AND_LYING_ABOUT_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_I_TRIED_TO_BLAME_FOR", { TITLE: who.tch.title });
       },
     ],
   ],
 }));
-SK("burger", "Fast Food Freedom", [10, 18], "conf", null, (teacher) => ({
+SK("burger", L("DEATH_AND_FAST_FOOD_FREEDOM"), [10, 18], "conf", null, (teacher) => ({
   ...skWho(teacher.tch),
-  desc: `After skipping school, you decide to visit a fast-food restaurant. Unfortunately, one of your teachers, ${teacher.tch.title}, walks in while you're eating a burger!`,
+  desc: L("DEATH_AND_AFTER_SKIPPING_SCHOOL_YOU_DECIDE", { TITLE: teacher.tch.title }),
   choices: [
     [
-      "Hide behind the counter",
+      L("DEATH_AND_HIDE_BEHIND_THE_COUNTER"),
       () => {
         if (skCaught(0.35)) {
           skR(teacher.tch, -6);
-          skDet("skipping school");
-          return `${teacher.tch.title} spotted me hiding behind the counter.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_SPOTTED_ME_HIDING_BEHIND_THE", { TITLE: teacher.tch.title });
         }
         skFx({
           Happiness: 3,
         });
-        return `I hid behind the counter until ${teacher.tch.title} left.`;
+        return L("DEATH_AND_I_HID_BEHIND_THE_COUNTER", { TITLE: teacher.tch.title });
       },
     ],
     [
-      "Pretend you don't recognize them",
+      L("DEATH_AND_PRETEND_YOU_DON_T_RECOGNIZE"),
       () => {
         if (skCaught(0.5)) {
           skR(teacher.tch, -6);
-          skDet("skipping school");
-          return `${teacher.tch.title} recognized me and reported me to the school.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_RECOGNIZED_ME_AND_REPORTED_ME", { TITLE: teacher.tch.title });
         }
-        return `I pretended not to recognize ${teacher.tch.title}, and it worked.`;
+        return L("DEATH_AND_I_PRETENDED_NOT_TO_RECOGNIZE", { TITLE: teacher.tch.title });
       },
     ],
     [
-      "Offer to buy them food",
+      L("DEATH_AND_OFFER_TO_BUY_THEM_FOOD"),
       () => {
         const price = localPrice(12);
         skCash(-Math.min(price, state.money));
         if (chance(0.3)) {
           skR(teacher.tch, 5);
-          return `I bought ${teacher.tch.title} a burger and ${skPr(teacher.tch).he} agreed to keep quiet.`;
+          return L("DEATH_AND_I_BOUGHT_A_BURGER_AND", { TITLE: teacher.tch.title, HE: skPr(teacher.tch).he });
         } else {
           skR(teacher.tch, -8);
-          skDet("skipping school");
-          return `${teacher.tch.title} refused my bribe and reported me.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_REFUSED_MY_BRIBE_AND_REPORTED", { TITLE: teacher.tch.title });
         }
       },
     ],
     [
-      "Run out of the restaurant",
+      L("DEATH_AND_RUN_OUT_OF_THE_RESTAURANT"),
       () => {
         if (skCaught(0.4)) {
-          skDet("skipping school");
-          return `I ran out of the restaurant, but ${teacher.tch.title} saw me anyway.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_RAN_OUT_OF_THE", { TITLE: teacher.tch.title });
         }
         skFx({
           Happiness: 1,
         });
-        return "I left my burger behind and ran out of the restaurant before my teacher saw me.";
+        return L("DEATH_AND_I_LEFT_MY_BURGER_BEHIND");
       },
     ],
   ],
 }));
-SK("mall", "Mall Adventure", [10, 18], "conf", null, (ctx) => ({
-  desc: "You skipped school to spend the afternoon at the shopping mall. A security guard approaches you and asks why you're not in class.",
+SK("mall", L("DEATH_AND_MALL_ADVENTURE"), [10, 18], "conf", null, (ctx) => ({
+  desc: L("DEATH_AND_YOU_SKIPPED_SCHOOL_TO_SPEND"),
   choices: [
     [
-      "Say school ended early",
+      L("DEATH_AND_SAY_SCHOOL_ENDED_EARLY"),
       () => {
         if (chance(0.5)) {
           skFx({
             Happiness: 4,
           });
-          return "I told the mall security guard that school let out early. He believed me.";
+          return L("DEATH_AND_I_TOLD_THE_MALL_SECURITY");
         }
-        skDet("skipping school");
-        return "The mall security guard called my school.";
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_THE_MALL_SECURITY_GUARD_CALLED");
       },
     ],
     [
-      "Tell the truth",
+      L("MILEV_GENERAL_TELL_THE_TRUTH"),
       () => {
         if (chance(0.6)) {
-          skDet("skipping school");
-          return "I told the mall security guard the truth and he called my school.";
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_TOLD_THE_MALL_SECURITY_2");
         }
-        return "I told the mall security guard the truth. He just told me to go back to school.";
+        return L("DEATH_AND_I_TOLD_THE_MALL_SECURITY_3");
       },
     ],
     [
-      "Walk away",
+      L("MILEV_GREENBERETS_WALK_AWAY"),
       () => {
         if (chance(0.5)) {
-          return "I walked away from the mall security guard.";
+          return L("DEATH_AND_I_WALKED_AWAY_FROM_THE");
         }
         skFx({
           Happiness: -3,
         });
         skP(-2);
-        return "Mall security escorted me out of the mall in front of everyone.";
+        return L("DEATH_AND_MALL_SECURITY_ESCORTED_ME_OUT");
       },
     ],
     [
-      "Pretend you're homeschooled",
+      L("DEATH_AND_PRETEND_YOU_RE_HOMESCHOOLED"),
       () => {
         if (chance(0.55)) {
           skFx({
             Happiness: 4,
           });
-          return "I told the mall security guard I was homeschooled, and he bought it.";
+          return L("DEATH_AND_I_TOLD_THE_MALL_SECURITY_4");
         }
-        skDet("skipping school");
-        return "The mall security guard didn't believe I was homeschooled.";
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_THE_MALL_SECURITY_GUARD_DIDN");
       },
     ],
   ],
 }));
-SK("game", "Gaming All Day", [8, 18], "conf", HAS_PAR, (parent) => ({
+SK("game", L("DEATH_AND_GAMING_ALL_DAY"), [8, 18], "conf", HAS_PAR, (parent) => ({
   ...skWho(parent.par),
-  desc: `You decided to skip school and spend the entire day playing video games. After several hours, ${parent.parName}, suddenly comes home early!`,
+  desc: L("DEATH_AND_YOU_DECIDED_TO_SKIP_SCHOOL_2", { PAR_NAME: parent.parName }),
   choices: [
     [
-      "Turn off the console",
+      L("DEATH_AND_TURN_OFF_THE_CONSOLE"),
       () => {
         if (skCaught(0.4)) {
           skR(parent.par, -8);
-          skDet("skipping school");
-          return `My ${parent.mom} felt the warm console and knew I'd skipped school.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_MY_FELT_THE_WARM_CONSOLE", { MOM: parent.mom });
         }
         skFx({
           Happiness: 4,
         });
-        return `I turned off my console just before my ${parent.mom} walked in.`;
+        return L("DEATH_AND_I_TURNED_OFF_MY_CONSOLE", { MOM: parent.mom });
       },
     ],
     [
-      "Hide under your bed",
+      L("DEATH_AND_HIDE_UNDER_YOUR_BED"),
       () => {
         if (skCaught(0.5)) {
           skR(parent.par, -8);
-          skDet("skipping school");
-          return `My ${parent.mom} found me hiding under my bed.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_MY_FOUND_ME_HIDING_UNDER", { MOM: parent.mom });
         }
-        return `I hid under my bed until my ${parent.mom} left again.`;
+        return L("DEATH_AND_I_HID_UNDER_MY_BED", { MOM: parent.mom });
       },
     ],
     [
-      "Pretend you're studying",
+      L("DEATH_AND_PRETEND_YOU_RE_STUDYING"),
       () => {
         if (chance(0.4)) {
           skR(parent.par, 3);
-          return `I pretended to be studying and my ${parent.mom} was impressed.`;
+          return L("DEATH_AND_I_PRETENDED_TO_BE_STUDYING", { MOM: parent.mom });
         }
         skR(parent.par, -10);
-        skDet("skipping school");
-        return `My ${parent.mom} saw the game on the screen behind my textbook.`;
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_MY_SAW_THE_GAME_ON", { MOM: parent.mom });
       },
     ],
     [
-      "Keep playing",
+      L("KID_SOCIAL_KEEP_PLAYING"),
       () => {
         skR(parent.par, -15);
         skFx({
           Happiness: 2,
         });
-        skDet("skipping school");
-        return `I kept playing video games in front of my ${parent.mom}. ${skPr(parent.par).He} took my console away.`;
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_I_KEPT_PLAYING_VIDEO_GAMES", { MOM: parent.mom, HE: skPr(parent.par).He });
       },
     ],
   ],
 }));
-SK("police", "Truancy Officer", [8, 18], "disc", null, (ctx) => ({
-  who: "Truancy Officer",
+SK("police", L("DEATH_AND_TRUANCY_OFFICER"), [8, 18], "disc", null, (ctx) => ({
+  who: L("DEATH_AND_TRUANCY_OFFICER"),
   av: "1f46e",
   iconSrc: "skip/police.png",
-  desc: "While wandering around town during school hours, you're approached by a truancy officer who wants to know why you're not at school.",
+  desc: L("DEATH_AND_WHILE_WANDERING_AROUND_TOWN_DURING"),
   choices: [
     [
-      "Run away",
+      L("KID_EVENTS_RUN_AWAY"),
       () => {
         if (skCaught(0.5)) {
-          skOffice("running from a truancy officer");
-          return "The truancy officer chased me down and took me back to school.";
+          skOffice(L("DEATH_AND_RUNNING_FROM_A_TRUANCY_OFFICER"));
+          return L("DEATH_AND_THE_TRUANCY_OFFICER_CHASED_ME");
         }
         skFx({
           Happiness: 4,
         });
-        return "I outran the truancy officer!";
+        return L("DEATH_AND_I_OUTRAN_THE_TRUANCY_OFFICER");
       },
     ],
     [
-      "Give a fake name",
+      L("DEATH_AND_GIVE_A_FAKE_NAME"),
       () => {
         if (chance(0.35)) {
-          return "I gave the truancy officer a fake name and he let me go.";
+          return L("DEATH_AND_I_GAVE_THE_TRUANCY_OFFICER");
         }
         skSuspend();
-        return "The truancy officer found out I gave him a fake name.";
+        return L("DEATH_AND_THE_TRUANCY_OFFICER_FOUND_OUT");
       },
     ],
     [
-      "Cooperate",
+      FL_I18N.L("DEATH_AND_COOPERATE"),
       () => {
         skAttend();
-        skDet("skipping school");
-        return "I cooperated with the truancy officer and he drove me back to school.";
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_I_COOPERATED_WITH_THE_TRUANCY");
       },
     ],
     [
-      "Claim you're on a school trip",
+      L("DEATH_AND_CLAIM_YOU_RE_ON_A"),
       () => {
         if (chance(0.4)) {
           skFx({
             Happiness: 3,
           });
-          return "I told the truancy officer I was on a school trip, and he believed me.";
+          return L("DEATH_AND_I_TOLD_THE_TRUANCY_OFFICER");
         }
-        skDet("skipping school");
-        return 'The truancy officer called my school to check on my "school trip".';
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_THE_TRUANCY_OFFICER_CALLED_MY");
       },
     ],
   ],
 }));
-SK("cool", "The Cool Kids", [11, 18], "fun", null, (teacher) => ({
-  desc: "A group of popular students invites you to skip your next class and hang out behind the school. They promise you'll have more fun than sitting in class.",
+SK("cool", L("DEATH_AND_THE_COOL_KIDS"), [11, 18], "fun", null, (teacher) => ({
+  desc: L("DEATH_AND_A_GROUP_OF_POPULAR_STUDENTS"),
   choices: [
     [
-      "Join them",
+      L("PRISON_EVENTS_JOIN_THEM"),
       () => {
         skP(rint(4, 9));
         skG(-rint(2, 5));
@@ -2330,32 +2376,32 @@ SK("cool", "The Cool Kids", [11, 18], "fun", null, (teacher) => ({
           Happiness: 5,
         });
         if (skCaught(0.3)) {
-          skDet("skipping class");
-          return "I skipped class with the popular kids, but a teacher caught us.";
+          skDet(L("LIFE_AND_SKIPPING_CLASS"));
+          return L("DEATH_AND_I_SKIPPED_CLASS_WITH_THE");
         } else {
-          return "I skipped class to hang out with the popular kids.";
+          return L("DEATH_AND_I_SKIPPED_CLASS_TO_HANG");
         }
       },
     ],
     [
-      "Refuse",
+      FL_I18N.L("MILEV_GENERAL_REFUSE"),
       () => {
         skAttend();
         skP(-1);
-        return "I turned down the popular kids and went to class.";
+        return L("DEATH_AND_I_TURNED_DOWN_THE_POPULAR");
       },
     ],
     [
-      "Tell a teacher",
+      L("KID_EVENTS_TELL_A_TEACHER"),
       () => {
         skAttend();
         skR(teacher.tch, 6);
         skP(-rint(4, 8));
-        return `I told ${teacher.tch.title} that the popular kids were skipping class.`;
+        return L("DEATH_AND_I_TOLD_THAT_THE_POPULAR", { TITLE: teacher.tch.title });
       },
     ],
     [
-      "Suggest somewhere else",
+      L("DEATH_AND_SUGGEST_SOMEWHERE_ELSE"),
       () => {
         skP(rint(3, 7));
         skG(-rint(1, 4));
@@ -2363,26 +2409,26 @@ SK("cool", "The Cool Kids", [11, 18], "fun", null, (teacher) => ({
           Happiness: 4,
         });
         if (skCaught(0.15)) {
-          skDet("skipping class");
-          return "I talked the popular kids into hiding somewhere else, but we still got caught.";
+          skDet(L("LIFE_AND_SKIPPING_CLASS"));
+          return L("DEATH_AND_I_TALKED_THE_POPULAR_KIDS");
         } else {
-          return "I talked the popular kids into skipping somewhere nobody would find us.";
+          return L("DEATH_AND_I_TALKED_THE_POPULAR_KIDS_2");
         }
       },
     ],
   ],
 }));
-SK("pizza", "Pizza Party", [10, 18], "fun", null, (friend) => {
+SK("pizza", L("LIFE_AND_PIZZA_PARTY"), [10, 18], "fun", null, (friend) => {
   const friendObj = friend.fr;
-  const friendName = friendObj ? friendObj.first : "your best friend";
+  const friendName = friendObj ? friendObj.first : L("MONEY_AND_YOUR_BEST_FRIEND");
   return {
     ...skWho(friendObj),
     desc:
-      (friendObj ? `Your best friend, ${friendName},` : "Your best friend") +
-      " suggests skipping school to order an enormous pizza and watch movies at their house while their parents are away.",
+      (friendObj ? L("DEATH_AND_YOUR_BEST_FRIEND", { FRIEND_NAME: friendName }) : L("DEATH_AND_YOUR_BEST_FRIEND_2")) +
+      FL_I18N.L("DEATH_AND_SUGGESTS_SKIPPING_SCHOOL_TO_ORDER"),
     choices: [
       [
-        "Join the party",
+        L("DEATH_AND_JOIN_THE_PARTY"),
         () => {
           skFx({
             Happiness: 6,
@@ -2390,23 +2436,23 @@ SK("pizza", "Pizza Party", [10, 18], "fun", null, (friend) => {
           skR(friendObj, 6);
           skG(-rint(1, 4));
           if (skCaught(0.25)) {
-            skDet("skipping school");
-            return `I skipped school for a pizza party at ${friendName}'s house, but we got caught.`;
+            skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+            return L("DEATH_AND_I_SKIPPED_SCHOOL_FOR_A", { FRIEND_NAME: friendName });
           } else {
-            return `I skipped school to eat pizza and watch movies with ${friendName}.`;
+            return L("DEATH_AND_I_SKIPPED_SCHOOL_TO_EAT", { FRIEND_NAME: friendName });
           }
         },
       ],
       [
-        "Decline",
+        FL_I18N.L("MILEV_GREENBERETS_DECLINE"),
         () => {
           skAttend();
           skR(friendObj, -2);
-          return `I turned down ${friendName}'s pizza party and went to school.`;
+          return L("DEATH_AND_I_TURNED_DOWN_S_PIZZA", { FRIEND_NAME: friendName });
         },
       ],
       [
-        "Invite more friends",
+        L("DEATH_AND_INVITE_MORE_FRIENDS"),
         () => {
           skFx({
             Happiness: 9,
@@ -2415,29 +2461,29 @@ SK("pizza", "Pizza Party", [10, 18], "fun", null, (friend) => {
           skR(friendObj, 4);
           skG(-rint(2, 5));
           if (skCaught(0.5)) {
-            skDet("skipping school");
-            return `Too many of us skipped for ${friendName}'s pizza party and the school noticed.`;
+            skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+            return L("DEATH_AND_TOO_MANY_OF_US_SKIPPED", { FRIEND_NAME: friendName });
           } else {
-            return `I invited half the class to skip school for ${friendName}'s pizza party.`;
+            return L("DEATH_AND_I_INVITED_HALF_THE_CLASS", { FRIEND_NAME: friendName });
           }
         },
       ],
       [
-        "Tell your friend it's a bad idea",
+        L("DEATH_AND_TELL_YOUR_FRIEND_IT_S"),
         () => {
           skAttend();
           skR(friendObj, -6);
-          return `I told ${friendName} that skipping school for pizza was a bad idea.`;
+          return L("DEATH_AND_I_TOLD_THAT_SKIPPING_SCHOOL", { FRIEND_NAME: friendName });
         },
       ],
     ],
   };
 });
-SK("bus", "Missed the Bus", [6, 18], "fun", null, (parent) => ({
-  desc: "You missed your school bus this morning. Rather than asking for a ride, you consider taking the entire day off without permission.",
+SK("bus", L("DEATH_AND_MISSED_THE_BUS"), [6, 18], "fun", null, (parent) => ({
+  desc: L("DEATH_AND_YOU_MISSED_YOUR_SCHOOL_BUS"),
   choices: [
     [
-      "Walk to school",
+      L("DEATH_AND_WALK_TO_SCHOOL"),
       () => {
         skAttend();
         skFx({
@@ -2445,124 +2491,124 @@ SK("bus", "Missed the Bus", [6, 18], "fun", null, (parent) => ({
         });
         if (chance(0.5)) {
           skG(-1);
-          return "I walked to school and arrived late.";
+          return L("DEATH_AND_I_WALKED_TO_SCHOOL_AND");
         } else {
-          return "I walked to school and made it just in time.";
+          return L("DEATH_AND_I_WALKED_TO_SCHOOL_AND_2");
         }
       },
     ],
     [
-      "Skip school",
+      L("DEATH_AND_SKIP_SCHOOL_2"),
       () => {
         skFx({
           Happiness: 4,
         });
         skG(-rint(1, 3));
-        return "I missed the bus and skipped school for the day.";
+        return L("DEATH_AND_I_MISSED_THE_BUS_AND");
       },
     ],
     [
-      "Ask your parent for a ride",
+      L("DEATH_AND_ASK_YOUR_PARENT_FOR_A"),
       () => {
         skAttend();
         if (parent.par) {
           skR(parent.par, chance(0.6) ? 2 : -3);
         }
-        return `My ${parent.mom} drove me to school.`;
+        return L("DEATH_AND_MY_DROVE_ME_TO_SCHOOL", { MOM: parent.mom });
       },
     ],
     [
-      "Go back to sleep",
+      L("SCHOOL_EVENTS_GO_BACK_TO_SLEEP"),
       () => {
         skFx({
           Happiness: 5,
         });
         skG(-rint(1, 3));
-        return "I missed the bus, so I went back to bed.";
+        return L("DEATH_AND_I_MISSED_THE_BUS_SO");
       },
     ],
   ],
 }));
 SK(
   "angry",
-  "Angry Parent",
+  L("DEATH_AND_ANGRY_PARENT"),
   [8, 18],
   "conf",
   (school) => HAS_PAR() && (school.skips || 0) >= 3,
   (parent) => ({
     ...skWho(parent.par),
     angry: true,
-    desc: `${capFirst(parent.parName)}, discovers that you've been secretly skipping classes for several days. ${skPr(parent.par).He} demands to know what you've been doing instead.`,
+    desc: L("DEATH_AND_DISCOVERS_THAT_YOU_VE_BEEN", { CAP_FIRST: capFirst(parent.parName), HE: skPr(parent.par).He }),
     choices: [
       [
-        "Apologize",
+        FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"),
         () => {
           if (chance(0.6)) {
             skR(parent.par, 4);
-            return `I apologized to my ${parent.mom} for skipping school and ${skPr(parent.par).he} forgave me.`;
+            return L("DEATH_AND_I_APOLOGIZED_TO_MY_FOR_5", { MOM: parent.mom, HE: skPr(parent.par).he });
           }
           skR(parent.par, -3);
-          return `I apologized to my ${parent.mom}, but ${skPr(parent.par).he} grounded me anyway.`;
+          return L("DEATH_AND_I_APOLOGIZED_TO_MY_BUT", { MOM: parent.mom, HE: skPr(parent.par).he });
         },
       ],
       [
-        "Lie about being bullied",
+        L("DEATH_AND_LIE_ABOUT_BEING_BULLIED"),
         () => {
           if (chance(0.5)) {
             skR(parent.par, 2);
-            skOffice("a meeting about bullying");
-            return `I told my ${parent.mom} I'd been skipping because I was being bullied. ${skPr(parent.par).He} called the school.`;
+            skOffice(L("DEATH_AND_A_MEETING_ABOUT_BULLYING"));
+            return L("DEATH_AND_I_TOLD_MY_I_D", { MOM: parent.mom, HE: skPr(parent.par).He });
           }
           skR(parent.par, -14);
-          return `My ${parent.mom} found out I lied about being bullied.`;
+          return L("DEATH_AND_MY_FOUND_OUT_I_LIED", { MOM: parent.mom });
         },
       ],
       [
-        "Argue",
+        FL_I18N.L("PARENT_EVENTS_ARGUE"),
         () => {
           skR(parent.par, -12);
           skFx({
             Happiness: -4,
           });
-          return `I argued with my ${parent.mom} about skipping school.`;
+          return L("DEATH_AND_I_ARGUED_WITH_MY_ABOUT", { MOM: parent.mom });
         },
       ],
       [
-        "Promise to improve",
+        L("DEATH_AND_PROMISE_TO_IMPROVE"),
         () => {
           skR(parent.par, 2);
           state.school.promise = state.age;
-          return `I promised my ${parent.mom} I'd stop skipping school.`;
+          return L("DEATH_AND_I_PROMISED_MY_I_D", { MOM: parent.mom });
         },
       ],
     ],
   }),
 );
-SK("books", "Surprise Exam", [10, 18], "disc", null, (who) => ({
+SK("books", L("DEATH_AND_SURPRISE_EXAM"), [10, 18], "disc", null, (who) => ({
   ...skWho(who.tch),
-  desc: `You skipped school on the same day your teacher, ${who.tch.title}, announced an important surprise exam. Your classmates are now texting you about what you missed.`,
+  desc: L("DEATH_AND_YOU_SKIPPED_SCHOOL_ON_THE", { TITLE: who.tch.title }),
   choices: [
     [
-      "Ask for a makeup exam",
+      L("DEATH_AND_ASK_FOR_A_MAKEUP_EXAM"),
       () => {
         if (chance(0.5)) {
           skG(-1);
           skR(who.tch, 2);
-          return `${who.tch.title} let me take a makeup exam.`;
+          return L("DEATH_AND_LET_ME_TAKE_A_MAKEUP", { TITLE: who.tch.title });
         }
         skG(-6);
-        return `${who.tch.title} refused to give me a makeup exam.`;
+        return L("DEATH_AND_REFUSED_TO_GIVE_ME_A", { TITLE: who.tch.title });
       },
     ],
     [
-      "Ignore it",
+      L("MILEV_GENERAL_IGNORE_IT"),
       () => {
         skG(-rint(6, 10));
-        return "I got a zero on the surprise exam I skipped.";
+        return L("DEATH_AND_I_GOT_A_ZERO_ON");
       },
     ],
     [
-      "Ask a friend for notes",
+      L("DEATH_AND_ASK_A_FRIEND_FOR_NOTES"),
       () => {
         const friend = who.fr;
         skR(friend, 4);
@@ -2571,393 +2617,393 @@ SK("books", "Surprise Exam", [10, 18], "disc", null, (who) => ({
           Smarts: 1,
         });
         if (friend) {
-          return `${friend.first} gave me notes from the exam day.`;
+          return L("DEATH_AND_GAVE_ME_NOTES_FROM_THE", { FIRST: friend.first });
         } else {
-          return "A classmate gave me notes from the exam day.";
+          return L("DEATH_AND_A_CLASSMATE_GAVE_ME_NOTES");
         }
       },
     ],
     [
-      "Pretend you were ill",
+      L("DEATH_AND_PRETEND_YOU_WERE_ILL"),
       () => {
         if (chance(0.45)) {
           skG(-1);
-          return `I told ${who.tch.title} I was sick, and ${skPr(who.tch).he} let me retake the exam.`;
+          return L("DEATH_AND_I_TOLD_I_WAS_SICK", { TITLE: who.tch.title, HE: skPr(who.tch).he });
         }
         skR(who.tch, -6);
         skG(-6);
-        skDet("lying about being sick");
-        return `${who.tch.title} knew I was lying about being sick.`;
+        skDet(L("DEATH_AND_LYING_ABOUT_BEING_SICK"));
+        return L("DEATH_AND_KNEW_I_WAS_LYING_ABOUT", { TITLE: who.tch.title });
       },
     ],
   ],
 }));
-SK("movie", "Movie Marathon", [10, 18], "conf", null, (principal) => ({
+SK("movie", L("PARENT_EVENTS_MOVIE_MARATHON"), [10, 18], "conf", null, (principal) => ({
   ...skWho(principal.prin),
-  desc: `You skipped school to watch movies at a local theater. Halfway through the film, you recognize your principal, ${principal.prin.title}, sitting a few rows ahead!`,
+  desc: L("DEATH_AND_YOU_SKIPPED_SCHOOL_TO_WATCH", { TITLE: principal.prin.title }),
   choices: [
     [
-      "Sneak out",
+      L("FAMILY_EVENTS_SNEAK_OUT"),
       () => {
         if (skCaught(0.3)) {
-          skOffice("skipping school");
-          return `${principal.prin.title} saw me sneaking out of the theater.`;
+          skOffice(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_SAW_ME_SNEAKING_OUT_OF", { TITLE: principal.prin.title });
         }
-        return "I snuck out of the movie theater before the principal saw me.";
+        return L("DEATH_AND_I_SNUCK_OUT_OF_THE_2");
       },
     ],
     [
-      "Remain seated",
+      L("DEATH_AND_REMAIN_SEATED"),
       () => {
         if (skCaught(0.45)) {
-          skOffice("skipping school");
-          return `${principal.prin.title} turned around and saw me in the theater.`;
+          skOffice(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_TURNED_AROUND_AND_SAW_ME", { TITLE: principal.prin.title });
         }
         skFx({
           Happiness: 4,
         });
-        return "I finished the movie without the principal noticing me.";
+        return L("DEATH_AND_I_FINISHED_THE_MOVIE_WITHOUT");
       },
     ],
     [
-      "Hide your face",
+      L("DEATH_AND_HIDE_YOUR_FACE"),
       () => {
         if (skCaught(0.2)) {
-          skOffice("skipping school");
-          return `${principal.prin.title} noticed me hiding my face.`;
+          skOffice(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_NOTICED_ME_HIDING_MY_FACE", { TITLE: principal.prin.title });
         }
         skFx({
           Happiness: 3,
         });
-        return "I hid my face through the whole movie. The principal never noticed me.";
+        return L("DEATH_AND_I_HID_MY_FACE_THROUGH");
       },
     ],
     [
-      "Approach the principal",
+      L("DEATH_AND_APPROACH_THE_PRINCIPAL"),
       () => {
         skR(principal.prin, chance(0.5) ? 3 : -5);
-        skOffice("skipping school");
-        return `I walked up to ${principal.prin.title} in the theater and explained why I wasn't at school.`;
+        skOffice(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_I_WALKED_UP_TO_IN", { TITLE: principal.prin.title });
       },
     ],
   ],
 }));
-SK("beach", "Beach Day", [12, 18], "fun", null, (classmate) => ({
+SK("beach", L("KID_EVENTS_BEACH_DAY"), [12, 18], "fun", null, (classmate) => ({
   ...skWho(classmate.cm),
-  desc: `Instead of attending school, you and your friends have decided to spend the afternoon at the beach. Unfortunately, one of your classmates${classmate.cm ? `, ${classmate.cm.first},` : ""} posts photos online.`,
+  desc: L("DEATH_AND_INSTEAD_OF_ATTENDING_SCHOOL_YOU", { VALUE: classmate.cm ? `, ${classmate.cm.first},` : "" }),
   choices: [
     [
-      "Enjoy the beach",
+      L("DEATH_AND_ENJOY_THE_BEACH"),
       () => {
         skFx({
           Happiness: 7,
           Health: 1,
         });
         if (skCaught(0.35)) {
-          skDet("skipping school");
-          return "The school saw the beach photos and gave me detention.";
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_THE_SCHOOL_SAW_THE_BEACH");
         } else {
-          return "I spent a day at the beach instead of going to school.";
+          return L("DEATH_AND_I_SPENT_A_DAY_AT");
         }
       },
     ],
     [
-      "Ask them to delete the photos",
+      L("DEATH_AND_ASK_THEM_TO_DELETE_THE"),
       () => {
         if (chance(0.6)) {
           skR(classmate.cm, -2);
-          return `${classmate.cm ? classmate.cm.first : "My classmate"} deleted the beach photos.`;
+          return L("DEATH_AND_DELETED_THE_BEACH_PHOTOS", { FIRST: classmate.cm ? classmate.cm.first : L("DEATH_AND_MY_CLASSMATE") });
         }
-        skDet("skipping school");
-        return "The beach photos were already all over school.";
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_THE_BEACH_PHOTOS_WERE_ALREADY");
       },
     ],
     [
-      "Go home immediately",
+      L("DEATH_AND_GO_HOME_IMMEDIATELY"),
       () => {
         if (skCaught(0.15)) {
-          skDet("skipping school");
-          return "I left the beach, but I was already in the photos.";
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_LEFT_THE_BEACH_BUT");
         }
-        return "I left the beach before anyone could tag me.";
+        return L("DEATH_AND_I_LEFT_THE_BEACH_BEFORE");
       },
     ],
     [
-      "Post your own photos",
+      L("DEATH_AND_POST_YOUR_OWN_PHOTOS"),
       () => {
         skP(rint(4, 8));
         skFx({
           Happiness: 5,
         });
         if (skCaught(0.65)) {
-          skDet("skipping school");
-          return "I posted my own beach photos and the school saw them.";
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_POSTED_MY_OWN_BEACH");
         } else {
-          return "I posted my own beach photos. Everyone thought I was so cool.";
+          return L("DEATH_AND_I_POSTED_MY_OWN_BEACH_2");
         }
       },
     ],
   ],
 }));
-SK("house", "Home Alone", [8, 18], "conf", HAS_PAR, (parent) => ({
+SK("house", L("DEATH_AND_HOME_ALONE"), [8, 18], "conf", HAS_PAR, (parent) => ({
   ...skWho(parent.par),
-  desc: `You stayed home from school without telling anyone. Suddenly, you hear ${parent.parName}, unlocking the front door much earlier than expected!`,
+  desc: L("DEATH_AND_YOU_STAYED_HOME_FROM_SCHOOL", { PAR_NAME: parent.parName }),
   choices: [
     [
-      "Hide in a closet",
+      L("DEATH_AND_HIDE_IN_A_CLOSET"),
       () => {
         if (skCaught(0.4)) {
           skR(parent.par, -8);
-          skDet("skipping school");
-          return `My ${parent.mom} found me hiding in the closet.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_MY_FOUND_ME_HIDING_IN", { MOM: parent.mom });
         }
-        return `I hid in the closet until my ${parent.mom} left.`;
+        return L("DEATH_AND_I_HID_IN_THE_CLOSET", { MOM: parent.mom });
       },
     ],
     [
-      "Pretend you're asleep",
+      L("DEATH_AND_PRETEND_YOU_RE_ASLEEP"),
       () => {
         if (chance(0.45)) {
           skFx({
             Happiness: 2,
           });
-          return `I pretended to be asleep and my ${parent.mom} thought I was sick.`;
+          return L("DEATH_AND_I_PRETENDED_TO_BE_ASLEEP", { MOM: parent.mom });
         }
         skR(parent.par, -6);
-        skDet("skipping school");
-        return `My ${parent.mom} didn't believe I was sick.`;
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_MY_DIDN_T_BELIEVE_I", { MOM: parent.mom });
       },
     ],
     [
-      "Explain yourself",
+      L("DEATH_AND_EXPLAIN_YOURSELF"),
       () => {
         skR(parent.par, -4);
         if (chance(0.5)) {
-          return `I told my ${parent.mom} I'd skipped school. ${skPr(parent.par).He} let it slide this once.`;
+          return L("DEATH_AND_I_TOLD_MY_I_D_2", { MOM: parent.mom, HE: skPr(parent.par).He });
         } else {
-          skDet("skipping school");
-          return `I told my ${parent.mom} I'd skipped school, and ${skPr(parent.par).he} called the school.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_TOLD_MY_I_D_3", { MOM: parent.mom, HE: skPr(parent.par).he });
         }
       },
     ],
     [
-      "Escape through another exit",
+      L("DEATH_AND_ESCAPE_THROUGH_ANOTHER_EXIT"),
       () => {
         if (skCaught(0.5)) {
           skR(parent.par, -10);
-          skDet("skipping school");
-          return `My ${parent.mom} caught me climbing out the window.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_MY_CAUGHT_ME_CLIMBING_OUT", { MOM: parent.mom });
         }
         skFx({
           Happiness: 3,
         });
-        return "I climbed out the back window before anyone saw me.";
+        return L("DEATH_AND_I_CLIMBED_OUT_THE_BACK");
       },
     ],
   ],
 }));
-SK("money", "Money for Lunch", [8, 18], "fun", HAS_PAR, (parent) => {
+SK("money", L("DEATH_AND_MONEY_FOR_LUNCH"), [8, 18], "fun", HAS_PAR, (parent) => {
   const price = localPrice(rint(2, 4) * 5);
   return {
     ...skWho(parent.par),
-    desc: `${capFirst(parent.parName)}, gave you money for school lunch, but since you skipped school today, you still have the cash.<br><br>Lunch money: ${usd(price)}`,
+    desc: `${FL_I18N.L("DEATH_AND_GAVE_YOU_MONEY_FOR_SCHOOL", { CAP_FIRST: capFirst(parent.parName) })}<br><br>${FL_I18N.L("DEATH_AND_LUNCH_MONEY", { USD: usd(price) })}`,
     choices: [
       [
-        "Keep the money",
+        L("DEATH_AND_KEEP_THE_MONEY"),
         () => {
           skCash(price);
-          return `I kept the ${usd(price)} lunch money.`;
+          return L("DEATH_AND_I_KEPT_THE_LUNCH_MONEY", { USD: usd(price) });
         },
       ],
       [
-        "Buy snacks",
+        L("DEATH_AND_BUY_SNACKS"),
         () => {
           skFx({
             Happiness: 4,
             Health: -1,
           });
-          return "I spent my lunch money on snacks.";
+          return L("DEATH_AND_I_SPENT_MY_LUNCH_MONEY");
         },
       ],
       [
-        "Return it",
+        L("SALON_SURGERY_RETURN_IT"),
         () => {
           skR(parent.par, 6);
-          return `I gave my lunch money back to my ${parent.mom}.`;
+          return L("DEATH_AND_I_GAVE_MY_LUNCH_MONEY", { MOM: parent.mom });
         },
       ],
       [
-        "Spend it on games",
+        L("DEATH_AND_SPEND_IT_ON_GAMES"),
         () => {
           skFx({
             Happiness: 5,
           });
           if (chance(0.35)) {
             skR(parent.par, -8);
-            return `I spent my lunch money at the arcade. My ${parent.mom} found out and grounded me.`;
+            return L("DEATH_AND_I_SPENT_MY_LUNCH_MONEY_2", { MOM: parent.mom });
           } else {
-            return "I spent my lunch money at the arcade.";
+            return L("DEATH_AND_I_SPENT_MY_LUNCH_MONEY_3");
           }
         },
       ],
     ],
   };
 });
-SK("teacher", "Teacher Encounter", [8, 18], "conf", null, (teacher) => ({
+SK("teacher", L("DEATH_AND_TEACHER_ENCOUNTER"), [8, 18], "conf", null, (teacher) => ({
   ...skWho(teacher.tch),
-  desc: `You skipped class to wander around town, but you unexpectedly run into your teacher, ${teacher.tch.title}, who is out running errands.`,
+  desc: L("DEATH_AND_YOU_SKIPPED_CLASS_TO_WANDER", { TITLE: teacher.tch.title }),
   choices: [
     [
-      "Pretend to be someone else",
+      L("DEATH_AND_PRETEND_TO_BE_SOMEONE_ELSE"),
       () => {
         if (chance(0.3)) {
-          return `I pretended to be someone else, and ${teacher.tch.title} bought it.`;
+          return L("DEATH_AND_I_PRETENDED_TO_BE_SOMEONE", { TITLE: teacher.tch.title });
         }
         skR(teacher.tch, -6);
-        skDet("skipping school");
-        return `${teacher.tch.title} recognized me right away.`;
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_RECOGNIZED_ME_RIGHT_AWAY", { TITLE: teacher.tch.title });
       },
     ],
     [
-      "Explain yourself",
+      L("DEATH_AND_EXPLAIN_YOURSELF"),
       () => {
         skR(teacher.tch, 2);
         if (chance(0.5)) {
-          return `I explained myself to ${teacher.tch.title}, who let me off with a warning.`;
+          return L("DEATH_AND_I_EXPLAINED_MYSELF_TO_WHO", { TITLE: teacher.tch.title });
         } else {
-          skDet("skipping school");
-          return `I explained myself to ${teacher.tch.title}, but I still got detention.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_EXPLAINED_MYSELF_TO_BUT", { TITLE: teacher.tch.title });
         }
       },
     ],
     [
-      "Run away",
+      L("KID_EVENTS_RUN_AWAY"),
       () => {
         if (skCaught(0.45)) {
           skR(teacher.tch, -8);
-          skDet("skipping school");
-          return `I ran from ${teacher.tch.title}, but ${skPr(teacher.tch).he} reported me anyway.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_RAN_FROM_BUT_REPORTED", { TITLE: teacher.tch.title, HE: skPr(teacher.tch).he });
         }
-        return `I ran away from ${teacher.tch.title}.`;
+        return L("DEATH_AND_I_RAN_AWAY_FROM", { TITLE: teacher.tch.title });
       },
     ],
     [
-      "Ask them not to tell",
+      L("DEATH_AND_ASK_THEM_NOT_TO_TELL"),
       () => {
         if (chance((teacher.tch.rel ?? 50) / 140)) {
           skR(teacher.tch, -2);
-          return `${teacher.tch.title} agreed not to tell anyone.`;
+          return L("DEATH_AND_AGREED_NOT_TO_TELL_ANYONE", { TITLE: teacher.tch.title });
         }
-        skDet("skipping school");
-        return `I begged ${teacher.tch.title} not to tell, but ${skPr(teacher.tch).he} reported me.`;
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_I_BEGGED_NOT_TO_TELL", { TITLE: teacher.tch.title, HE: skPr(teacher.tch).he });
       },
     ],
   ],
 }));
-SK("lying", "Fake Doctor's Note", [12, 18], "disc", null, (who) => ({
+SK("lying", L("DEATH_AND_FAKE_DOCTOR_S_NOTE"), [12, 18], "disc", null, (who) => ({
   ...skWho(who.cm),
-  desc: `After skipping school, you realize the attendance office wants written proof that you were sick. A classmate${who.cm ? `, ${who.cm.first},` : ""} suggests using a fake doctor's note.`,
+  desc: L("DEATH_AND_AFTER_SKIPPING_SCHOOL_YOU_REALIZE", { VALUE: who.cm ? `, ${who.cm.first},` : "" }),
   choices: [
     [
-      "Submit the fake note",
+      L("DEATH_AND_SUBMIT_THE_FAKE_NOTE"),
       () => {
         if (chance(0.5)) {
           skAttend();
-          return "I handed in a fake doctor's note and the attendance office accepted it.";
+          return L("DEATH_AND_I_HANDED_IN_A_FAKE");
         }
         skSuspend();
-        return "The attendance office spotted my fake doctor's note.";
+        return L("DEATH_AND_THE_ATTENDANCE_OFFICE_SPOTTED_MY");
       },
     ],
     [
-      "Admit you skipped",
+      L("DEATH_AND_ADMIT_YOU_SKIPPED"),
       () => {
-        skDet("skipping school");
-        return "I admitted to the attendance office that I skipped school.";
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_I_ADMITTED_TO_THE_ATTENDANCE");
       },
     ],
     [
-      "Ask your parent for help",
+      L("DEATH_AND_ASK_YOUR_PARENT_FOR_HELP"),
       () => {
         if (who.par && chance(0.4)) {
           skR(who.par, -2);
           skAttend();
-          return `My ${who.mom} wrote a note excusing my absence.`;
+          return L("DEATH_AND_MY_WROTE_A_NOTE_EXCUSING", { MOM: who.mom });
         }
         if (who.par) {
           skR(who.par, -8);
         }
-        skDet("skipping school");
-        return `My ${who.mom} refused to cover for me.`;
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_MY_REFUSED_TO_COVER_FOR", { MOM: who.mom });
       },
     ],
     [
-      "Ignore the request",
+      L("DEATH_AND_IGNORE_THE_REQUEST"),
       () => {
         skGradRisk(1);
         skG(-2);
-        return "I ignored the attendance office. My unexcused absence stayed on my record.";
+        return L("DEATH_AND_I_IGNORED_THE_ATTENDANCE_OFFICE");
       },
     ],
   ],
 }));
 SK(
   "dog",
-  "Walking the Dog",
+  L("DEATH_AND_WALKING_THE_DOG"),
   [8, 18],
   "fun",
   () => state.pets.some((pet) => pet.species === "Dog" && !pet.dead),
   (parent) => {
     const dog = state.pets.find((pet) => pet.species === "Dog" && !pet.dead);
     return {
-      desc: `You decided to skip school and take your dog, ${dog.name}, for an unusually long walk. A neighbor recognizes you and asks why you're not in class.`,
+      desc: L("DEATH_AND_YOU_DECIDED_TO_SKIP_SCHOOL_3", { NAME: dog.name }),
       choices: [
         [
-          "Say you're on vacation",
+          L("DEATH_AND_SAY_YOU_RE_ON_VACATION"),
           () => {
             skR(dog, 6);
             if (chance(0.55)) {
-              return "I told the neighbor I was on vacation. They believed me.";
+              return L("DEATH_AND_I_TOLD_THE_NEIGHBOR_I");
             } else {
               if (parent.par) {
                 skR(parent.par, -6);
               }
-              return "The neighbor told my parents they saw me walking the dog during school.";
+              return L("DEATH_AND_THE_NEIGHBOR_TOLD_MY_PARENTS");
             }
           },
         ],
         [
-          "Tell the truth",
+          L("MILEV_GENERAL_TELL_THE_TRUTH"),
           () => {
             skR(dog, 6);
             if (chance(0.6)) {
               if (parent.par) {
                 skR(parent.par, -7);
               }
-              return `The neighbor told my ${parent.mom} I was skipping school.`;
+              return L("DEATH_AND_THE_NEIGHBOR_TOLD_MY_I", { MOM: parent.mom });
             } else {
-              return "I told the neighbor the truth. They laughed it off.";
+              return L("DEATH_AND_I_TOLD_THE_NEIGHBOR_THE");
             }
           },
         ],
         [
-          "Quickly leave",
+          L("DEATH_AND_QUICKLY_LEAVE"),
           () => {
             skR(dog, 4);
-            return `I hurried home with ${dog.name}.`;
+            return L("DEATH_AND_I_HURRIED_HOME_WITH", { NAME: dog.name });
           },
         ],
         [
-          "Ask them to keep quiet",
+          L("DEATH_AND_ASK_THEM_TO_KEEP_QUIET"),
           () => {
             skR(dog, 6);
             if (chance(0.5)) {
-              return "The neighbor promised to keep my secret.";
+              return L("DEATH_AND_THE_NEIGHBOR_PROMISED_TO_KEEP");
             } else {
               if (parent.par) {
                 skR(parent.par, -7);
               }
-              return "The neighbor told my parents anyway.";
+              return L("DEATH_AND_THE_NEIGHBOR_TOLD_MY_PARENTS_2");
             }
           },
         ],
@@ -2965,87 +3011,87 @@ SK(
     };
   },
 );
-SK("bike", "Bicycle Escape", [10, 18], "conf", null, (principal) => ({
+SK("bike", L("DEATH_AND_BICYCLE_ESCAPE"), [10, 18], "conf", null, (principal) => ({
   ...skWho(principal.prin),
-  desc: `You skipped school and went for a bicycle ride. Suddenly, you spot your principal, ${principal.prin.title}, driving down the street toward you!`,
+  desc: L("DEATH_AND_YOU_SKIPPED_SCHOOL_AND_WENT", { TITLE: principal.prin.title }),
   choices: [
     [
-      "Pedal away",
+      L("DEATH_AND_PEDAL_AWAY"),
       () => {
         skFx({
           Health: 1,
         });
         if (skCaught(0.4)) {
-          skOffice("skipping school");
-          return `I pedaled away, but ${principal.prin.title} recognized my bike.`;
+          skOffice(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_PEDALED_AWAY_BUT_RECOGNIZED", { TITLE: principal.prin.title });
         } else {
-          return "I pedaled away as fast as I could and escaped.";
+          return L("DEATH_AND_I_PEDALED_AWAY_AS_FAST");
         }
       },
     ],
     [
-      "Turn onto another street",
+      L("DEATH_AND_TURN_ONTO_ANOTHER_STREET"),
       () => {
         if (skCaught(0.25)) {
-          skOffice("skipping school");
-          return `${principal.prin.title} followed me down the side street.`;
+          skOffice(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_FOLLOWED_ME_DOWN_THE_SIDE", { TITLE: principal.prin.title });
         }
-        return "I turned down a side street before the principal saw me.";
+        return L("DEATH_AND_I_TURNED_DOWN_A_SIDE");
       },
     ],
     [
-      "Stop and explain",
+      L("DEATH_AND_STOP_AND_EXPLAIN"),
       () => {
         skR(principal.prin, 2);
-        skDet("skipping school");
-        return `I stopped my bike and explained myself to ${principal.prin.title}.`;
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_I_STOPPED_MY_BIKE_AND", { TITLE: principal.prin.title });
       },
     ],
     [
-      "Wave at the principal",
+      L("DEATH_AND_WAVE_AT_THE_PRINCIPAL"),
       () => {
         skR(principal.prin, -5);
-        skOffice("skipping school");
-        return `I waved at the principal, ${principal.prin.title}, while skipping school.`;
+        skOffice(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_I_WAVED_AT_THE_PRINCIPAL", { TITLE: principal.prin.title });
       },
     ],
   ],
 }));
-SK("cake", "Birthday Excuse", [8, 18], "conf", HAS_PAR, (who) => ({
+SK("cake", L("DEATH_AND_BIRTHDAY_EXCUSE"), [8, 18], "conf", HAS_PAR, (who) => ({
   ...skWho(who.tch),
-  desc: `You skipped school because you wanted to celebrate your birthday your own way, but your teacher, ${who.tch.title}, contacts your parents asking where you are.`,
+  desc: L("DEATH_AND_YOU_SKIPPED_SCHOOL_BECAUSE_YOU", { TITLE: who.tch.title }),
   choices: [
     [
-      "Claim your family gave permission",
+      L("DEATH_AND_CLAIM_YOUR_FAMILY_GAVE_PERMISSION"),
       () => {
         if (chance(0.4)) {
           skFx({
             Happiness: 5,
           });
-          return "I said my family let me take my birthday off, and everyone believed me.";
+          return L("DEATH_AND_I_SAID_MY_FAMILY_LET");
         }
         skR(who.par, -6);
-        skDet("skipping school");
-        return `${who.tch.title} called my ${who.mom}, who said I never had permission.`;
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_CALLED_MY_WHO_SAID_I", { TITLE: who.tch.title, MOM: who.mom });
       },
     ],
     [
-      "Admit you wanted the day off",
+      L("DEATH_AND_ADMIT_YOU_WANTED_THE_DAY"),
       () => {
         if (chance(0.5)) {
           skR(who.par, 2);
           skFx({
             Happiness: 4,
           });
-          return `My ${who.mom} let my birthday skip slide.`;
+          return L("DEATH_AND_MY_LET_MY_BIRTHDAY_SKIP", { MOM: who.mom });
         }
         skR(who.par, -5);
-        skDet("skipping school");
-        return `My ${who.mom} wasn't happy I skipped school for my birthday.`;
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_MY_WASN_T_HAPPY_I", { MOM: who.mom });
       },
     ],
     [
-      "Ignore everyone",
+      L("DEATH_AND_IGNORE_EVERYONE"),
       () => {
         skGradRisk(1);
         skR(who.par, -6);
@@ -3053,62 +3099,62 @@ SK("cake", "Birthday Excuse", [8, 18], "conf", HAS_PAR, (who) => ({
         skFx({
           Happiness: 3,
         });
-        return "I ignored everyone and celebrated my birthday my own way.";
+        return L("DEATH_AND_I_IGNORED_EVERYONE_AND_CELEBRATED");
       },
     ],
     [
-      "Promise to make up missed work",
+      L("DEATH_AND_PROMISE_TO_MAKE_UP_MISSED"),
       () => {
         skR(who.tch, 4);
         skG(-1);
-        return `I promised ${who.tch.title} I'd make up the work I missed on my birthday.`;
+        return L("DEATH_AND_I_PROMISED_I_D_MAKE", { TITLE: who.tch.title });
       },
     ],
   ],
 }));
-SK("sleep", "Overslept", [8, 18], "fun", null, (parent) => ({
-  desc: "You accidentally slept through your alarm and woke up several hours after school started. You now have to decide whether attending is worth the trouble.",
+SK("sleep", FL_I18N.L("MILEV_GENERAL_OVERSLEPT"), [8, 18], "fun", null, (parent) => ({
+  desc: L("DEATH_AND_YOU_ACCIDENTALLY_SLEPT_THROUGH_YOUR"),
   choices: [
     [
-      "Go to school late",
+      L("DEATH_AND_GO_TO_SCHOOL_LATE"),
       () => {
         skAttend();
         skG(-1);
-        return "I overslept and went to school late.";
+        return L("DEATH_AND_I_OVERSLEPT_AND_WENT_TO");
       },
     ],
     [
-      "Sleep all day",
+      L("DEATH_AND_SLEEP_ALL_DAY"),
       () => {
         skFx({
           Happiness: 5,
           Health: 1,
         });
         skG(-rint(2, 4));
-        return "I overslept and decided to sleep the whole day.";
+        return L("DEATH_AND_I_OVERSLEPT_AND_DECIDED_TO");
       },
     ],
     [
-      "Pretend you're sick",
+      L("DEATH_AND_PRETEND_YOU_RE_SICK"),
       () => {
         if (chance(0.55)) {
-          return "I overslept and pretended to be sick. Nobody suspected a thing.";
+          return L("DEATH_AND_I_OVERSLEPT_AND_PRETENDED_TO");
         }
-        skDet("skipping school");
-        return "I pretended to be sick after oversleeping, but my school found out.";
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_I_PRETENDED_TO_BE_SICK_2");
       },
     ],
     [
-      "Ask your parent what to do",
+      L("DEATH_AND_ASK_YOUR_PARENT_WHAT_TO"),
       () => {
         skAttend();
         if (parent.par) {
           skR(parent.par, 2);
         }
         if (parent.par) {
-          return `My ${parent.mom} drove me to school.`;
+          return L("DEATH_AND_MY_DROVE_ME_TO_SCHOOL", { MOM: parent.mom });
         } else {
-          return "I went to school late.";
+          return L("DEATH_AND_I_WENT_TO_SCHOOL_LATE");
         }
       },
     ],
@@ -3116,7 +3162,7 @@ SK("sleep", "Overslept", [8, 18], "fun", null, (parent) => ({
 }));
 SK(
   "handshake",
-  "Best Friend's Idea",
+  L("DEATH_AND_BEST_FRIEND_S_IDEA"),
   [10, 18],
   "fun",
   () => state.friends.some((buddy) => buddy.best && !buddy.away),
@@ -3125,10 +3171,10 @@ SK(
     const pronouns = skPr(friend);
     return {
       ...skWho(friend),
-      desc: `Your best friend, ${friend.first}, begs you to skip class with ${pronouns.him} because ${pronouns.he} doesn't want to be alone. ${pronouns.He} insists you owe ${pronouns.him} a favor.`,
+      desc: L("DEATH_AND_YOUR_BEST_FRIEND_BEGS_YOU", { FIRST: friend.first, HIM: pronouns.him, HE: pronouns.he, HE_2: pronouns.He, HIM_2: pronouns.him }),
       choices: [
         [
-          "Skip together",
+          L("DEATH_AND_SKIP_TOGETHER"),
           () => {
             skR(friend, 8);
             skFx({
@@ -3136,244 +3182,244 @@ SK(
             });
             skG(-2);
             if (skCaught(0.3)) {
-              skDet("skipping class");
-              return `I skipped class with ${friend.first}, but we got caught.`;
+              skDet(L("LIFE_AND_SKIPPING_CLASS"));
+              return L("DEATH_AND_I_SKIPPED_CLASS_WITH_BUT", { FIRST: friend.first });
             } else {
-              return `I skipped class with my best friend, ${friend.first}.`;
+              return L("DEATH_AND_I_SKIPPED_CLASS_WITH_MY", { FIRST: friend.first });
             }
           },
         ],
         [
-          "Refuse politely",
+          L("MILEV_SEALS_REFUSE_POLITELY"),
           () => {
             skAttend();
             skR(friend, -2);
-            return `I politely told ${friend.first} I couldn't skip class.`;
+            return L("DEATH_AND_I_POLITELY_TOLD_I_COULDN", { FIRST: friend.first });
           },
         ],
         [
-          "Argue",
+          FL_I18N.L("PARENT_EVENTS_ARGUE"),
           () => {
             skAttend();
             skR(friend, -10);
-            return `I argued with ${friend.first} about skipping class.`;
+            return L("DEATH_AND_I_ARGUED_WITH_ABOUT_SKIPPING", { FIRST: friend.first });
           },
         ],
         [
-          "Suggest meeting after school",
+          L("DEATH_AND_SUGGEST_MEETING_AFTER_SCHOOL"),
           () => {
             skAttend();
             skR(friend, 3);
-            return `I convinced ${friend.first} to hang out after school instead.`;
+            return L("DEATH_AND_I_CONVINCED_TO_HANG_OUT", { FIRST: friend.first });
           },
         ],
       ],
     };
   },
 );
-SK("camera", "Caught on Camera", [12, 18], "disc", null, (who) => ({
+SK("camera", L("DEATH_AND_CAUGHT_ON_CAMERA"), [12, 18], "disc", null, (who) => ({
   ...skWho(who.prin),
   angry: true,
-  desc: `You thought nobody noticed you leaving school early, but a security camera recorded everything. The principal, ${who.prin.title}, now wants an explanation.`,
+  desc: L("DEATH_AND_YOU_THOUGHT_NOBODY_NOTICED_YOU", { TITLE: who.prin.title }),
   choices: [
     [
-      "Admit it",
+      L("MILEV_RAIDERS_ADMIT_IT"),
       () => {
         if (chance(0.4)) {
           skR(who.prin, 2);
-          return `I admitted it and ${who.prin.title} let me off with a warning.`;
+          return L("DEATH_AND_I_ADMITTED_IT_AND_LET", { TITLE: who.prin.title });
         }
-        skDet("leaving school early");
-        return `I admitted to ${who.prin.title} that I left school early.`;
+        skDet(L("DEATH_AND_LEAVING_SCHOOL_EARLY"));
+        return L("DEATH_AND_I_ADMITTED_TO_THAT_I", { TITLE: who.prin.title });
       },
     ],
     [
-      "Deny it",
+      L("MILEV_RANGERS_DENY_IT"),
       () => {
         skR(who.prin, -10);
         if (chance(0.5)) {
           skSuspend();
-          return `I denied it even though ${who.prin.title} had me on camera.`;
+          return L("DEATH_AND_I_DENIED_IT_EVEN_THOUGH", { TITLE: who.prin.title });
         } else {
-          skDet("lying to the principal");
-          return "I denied leaving school, but the camera footage was clear.";
+          skDet(L("DEATH_AND_LYING_TO_THE_PRINCIPAL"));
+          return L("DEATH_AND_I_DENIED_LEAVING_SCHOOL_BUT");
         }
       },
     ],
     [
-      "Blame a misunderstanding",
+      L("DEATH_AND_BLAME_A_MISUNDERSTANDING"),
       () => {
         if (chance(0.4)) {
-          return `I convinced ${who.prin.title} it was all a misunderstanding.`;
+          return L("DEATH_AND_I_CONVINCED_IT_WAS_ALL", { TITLE: who.prin.title });
         }
-        skDet("leaving school early");
-        return `${who.prin.title} didn't believe it was a misunderstanding.`;
+        skDet(L("DEATH_AND_LEAVING_SCHOOL_EARLY"));
+        return L("DEATH_AND_DIDN_T_BELIEVE_IT_WAS", { TITLE: who.prin.title });
       },
     ],
     [
-      "Apologize",
+      FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"),
       () => {
         skR(who.prin, 5);
         skR(who.tch, 3);
         if (chance(0.5)) {
-          return `I apologized to ${who.prin.title}, who let me off with a warning.`;
+          return L("DEATH_AND_I_APOLOGIZED_TO_WHO_LET", { TITLE: who.prin.title });
         } else {
-          skDet("leaving school early");
-          return `I apologized to ${who.prin.title}, but still got detention.`;
+          skDet(L("DEATH_AND_LEAVING_SCHOOL_EARLY"));
+          return L("DEATH_AND_I_APOLOGIZED_TO_BUT_STILL", { TITLE: who.prin.title });
         }
       },
     ],
   ],
 }));
-SK("siren", "School Lockdown Confusion", [10, 18], "rare", null, (who) => ({
-  desc: "While skipping class outside the campus, you receive a message telling students to remain in their classrooms because of a school safety lockdown.",
+SK("siren", L("DEATH_AND_SCHOOL_LOCKDOWN_CONFUSION"), [10, 18], "rare", null, (who) => ({
+  desc: L("DEATH_AND_WHILE_SKIPPING_CLASS_OUTSIDE_THE"),
   choices: [
     [
-      "Follow official safety instructions",
+      L("DEATH_AND_FOLLOW_OFFICIAL_SAFETY_INSTRUCTIONS"),
       () => {
         skFx({
           Smarts: 1,
         });
-        return "I followed the official safety instructions during the school lockdown. Everyone was safe.";
+        return L("DEATH_AND_I_FOLLOWED_THE_OFFICIAL_SAFETY");
       },
     ],
     [
-      "Contact your parents",
+      L("DEATH_AND_CONTACT_YOUR_PARENTS"),
       () => {
         if (who.par) {
           skR(who.par, chance(0.5) ? 5 : -4);
-          return `I called my ${who.mom} during the school lockdown. ${skPr(who.par).He} was relieved I was safe, but upset I'd skipped.`;
+          return L("DEATH_AND_I_CALLED_MY_DURING_THE", { MOM: who.mom, HE: skPr(who.par).He });
         }
-        return "I called home during the school lockdown.";
+        return L("DEATH_AND_I_CALLED_HOME_DURING_THE");
       },
     ],
     [
-      "Contact the school office",
+      L("DEATH_AND_CONTACT_THE_SCHOOL_OFFICE"),
       () => {
         skR(who.prin, 3);
-        skDet("skipping class");
-        return "I called the school office. They told me where to go, and gave me detention for skipping.";
+        skDet(L("LIFE_AND_SKIPPING_CLASS"));
+        return L("DEATH_AND_I_CALLED_THE_SCHOOL_OFFICE");
       },
     ],
     [
-      "Ignore the message",
+      L("DEATH_AND_IGNORE_THE_MESSAGE"),
       () => {
         skR(who.prin, -10);
         skSuspend();
-        return "I ignored the school lockdown message.";
+        return L("DEATH_AND_I_IGNORED_THE_SCHOOL_LOCKDOWN");
       },
     ],
   ],
 }));
-SK("icecream", "Ice Cream Break", [8, 18], "conf", null, (teacher) => ({
+SK("icecream", L("DEATH_AND_ICE_CREAM_BREAK"), [8, 18], "conf", null, (teacher) => ({
   ...skWho(teacher.tch),
-  desc: `You skipped school to visit an ice cream shop. As you pay, your teacher, ${teacher.tch.title}, walks in with another member of the school staff.`,
+  desc: L("DEATH_AND_YOU_SKIPPED_SCHOOL_TO_VISIT", { TITLE: teacher.tch.title }),
   choices: [
     [
-      "Hide behind the menu",
+      L("DEATH_AND_HIDE_BEHIND_THE_MENU"),
       () => {
         if (skCaught(0.35)) {
-          skDet("skipping school");
-          return `${teacher.tch.title} spotted me behind the menu.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_SPOTTED_ME_BEHIND_THE_MENU", { TITLE: teacher.tch.title });
         }
         skFx({
           Happiness: 3,
         });
-        return "I hid behind the menu until my teacher left.";
+        return L("DEATH_AND_I_HID_BEHIND_THE_MENU");
       },
     ],
     [
-      "Leave immediately",
+      L("DEATH_AND_LEAVE_IMMEDIATELY"),
       () => {
         if (skCaught(0.3)) {
-          skDet("skipping school");
-          return `${teacher.tch.title} saw me running out of the ice cream shop.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_SAW_ME_RUNNING_OUT_OF", { TITLE: teacher.tch.title });
         }
-        return "I left the ice cream shop before my teacher noticed me.";
+        return L("DEATH_AND_I_LEFT_THE_ICE_CREAM");
       },
     ],
     [
-      "Offer an explanation",
+      L("DEATH_AND_OFFER_AN_EXPLANATION"),
       () => {
         skR(teacher.tch, 2);
         if (chance(0.4)) {
-          return `I explained myself to ${teacher.tch.title}, who let it go.`;
+          return L("DEATH_AND_I_EXPLAINED_MYSELF_TO_WHO_2", { TITLE: teacher.tch.title });
         } else {
-          skDet("skipping school");
-          return `I explained myself to ${teacher.tch.title}, but I still got detention.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_EXPLAINED_MYSELF_TO_BUT", { TITLE: teacher.tch.title });
         }
       },
     ],
     [
-      "Continue eating",
+      L("DEATH_AND_CONTINUE_EATING"),
       () => {
         skFx({
           Happiness: 5,
         });
         if (skCaught(0.6)) {
           skR(teacher.tch, -6);
-          skDet("skipping school");
-          return `I kept eating my ice cream right in front of ${teacher.tch.title}.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_KEPT_EATING_MY_ICE", { TITLE: teacher.tch.title });
         } else {
-          return "I kept eating my ice cream. My teacher somehow never noticed.";
+          return L("DEATH_AND_I_KEPT_EATING_MY_ICE_2");
         }
       },
     ],
   ],
 }));
-SK("coaster", "Amusement Park Escape", [12, 18], "fun", null, (classmate) => ({
+SK("coaster", L("DEATH_AND_AMUSEMENT_PARK_ESCAPE"), [12, 18], "fun", null, (classmate) => ({
   ...skWho(classmate.cm),
-  desc: `You and some classmates skipped school to visit an amusement park. One of the students${classmate.cm ? `, ${classmate.cm.first},` : ""} wants to upload a group photo with the school's location tagged.`,
+  desc: L("DEATH_AND_YOU_AND_SOME_CLASSMATES_SKIPPED", { VALUE: classmate.cm ? `, ${classmate.cm.first},` : "" }),
   choices: [
     [
-      "Let them upload it",
+      L("DEATH_AND_LET_THEM_UPLOAD_IT"),
       () => {
         skFx({
           Happiness: 6,
         });
         skP(5);
         if (skCaught(0.7)) {
-          skDet("skipping school");
-          return "The amusement park photo went viral at school and we all got detention.";
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_THE_AMUSEMENT_PARK_PHOTO_WENT");
         } else {
-          return "Our amusement park photo got tons of likes.";
+          return L("DEATH_AND_OUR_AMUSEMENT_PARK_PHOTO_GOT");
         }
       },
     ],
     [
-      "Ask them not to",
+      L("DEATH_AND_ASK_THEM_NOT_TO"),
       () => {
         skR(classmate.cm, -2);
         skFx({
           Happiness: 4,
         });
         if (skCaught(0.15)) {
-          skDet("skipping school");
-          return "We still got caught skipping school for the amusement park.";
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_WE_STILL_GOT_CAUGHT_SKIPPING");
         } else {
-          return "I talked everyone out of posting our amusement park photo.";
+          return L("DEATH_AND_I_TALKED_EVERYONE_OUT_OF");
         }
       },
     ],
     [
-      "Leave the group",
+      L("DEATH_AND_LEAVE_THE_GROUP"),
       () => {
         skR(classmate.cm, -6);
         skP(-2);
-        return "I left the group at the amusement park.";
+        return L("DEATH_AND_I_LEFT_THE_GROUP_AT");
       },
     ],
     [
-      "Enjoy the rides anyway",
+      L("DEATH_AND_ENJOY_THE_RIDES_ANYWAY"),
       () => {
         skFx({
           Happiness: 8,
         });
         if (skCaught(0.4)) {
-          skDet("skipping school");
-          return "I rode every ride at the amusement park, but the school found out.";
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_RODE_EVERY_RIDE_AT");
         } else {
-          return "I spent the day on roller coasters instead of at school.";
+          return L("DEATH_AND_I_SPENT_THE_DAY_ON");
         }
       },
     ],
@@ -3381,25 +3427,25 @@ SK("coaster", "Amusement Park Escape", [12, 18], "fun", null, (classmate) => ({
 }));
 SK(
   "broom",
-  "Detention Disaster",
+  L("DEATH_AND_DETENTION_DISASTER"),
   [8, 18],
   "disc",
   (school) => (school.trouble || 0) >= 1,
   (teacher) => ({
     ...skWho(teacher.tch),
-    desc: `Your teacher, ${teacher.tch.title}, has assigned you detention because of your previous absences. However, you've been invited to hang out with friends at the same time.`,
+    desc: L("DEATH_AND_YOUR_TEACHER_HAS_ASSIGNED_YOU", { TITLE: teacher.tch.title }),
     choices: [
       [
-        "Attend detention",
+        L("DEATH_AND_ATTEND_DETENTION"),
         () => {
           skR(teacher.tch, 4);
           const school = state.school;
           school.trouble = Math.max(0, (school.trouble || 0) - 1);
-          return "I served my detention.";
+          return L("DEATH_AND_I_SERVED_MY_DETENTION");
         },
       ],
       [
-        "Skip detention",
+        L("DEATH_AND_SKIP_DETENTION"),
         () => {
           skFx({
             Happiness: 4,
@@ -3407,121 +3453,121 @@ SK(
           skR(teacher.tch, -8);
           if (skCaught(0.6)) {
             skSuspend();
-            return "I skipped detention to hang out with friends.";
+            return L("DEATH_AND_I_SKIPPED_DETENTION_TO_HANG");
           } else {
-            return "I skipped detention and nobody noticed.";
+            return L("DEATH_AND_I_SKIPPED_DETENTION_AND_NOBODY");
           }
         },
       ],
       [
-        "Ask to reschedule",
+        L("DEATH_AND_ASK_TO_RESCHEDULE"),
         () => {
           if (chance(0.5)) {
             skR(teacher.tch, 1);
-            return `${teacher.tch.title} let me reschedule my detention.`;
+            return L("DEATH_AND_LET_ME_RESCHEDULE_MY_DETENTION", { TITLE: teacher.tch.title });
           }
           skR(teacher.tch, -3);
-          return `${teacher.tch.title} refused to reschedule my detention.`;
+          return L("DEATH_AND_REFUSED_TO_RESCHEDULE_MY_DETENTION", { TITLE: teacher.tch.title });
         },
       ],
       [
-        "Refuse punishment",
+        L("DEATH_AND_REFUSE_PUNISHMENT"),
         () => {
           skR(teacher.tch, -12);
-          skOffice("refusing detention");
-          return `I told ${teacher.tch.title} I wasn't going to detention.`;
+          skOffice(L("DEATH_AND_REFUSING_DETENTION"));
+          return L("DEATH_AND_I_TOLD_I_WASN_T", { TITLE: teacher.tch.title });
         },
       ],
     ],
   }),
 );
-SK("car", "Parent Drives Past", [10, 18], "conf", HAS_PAR, (parent) => ({
+SK("car", L("DEATH_AND_PARENT_DRIVES_PAST"), [10, 18], "conf", HAS_PAR, (parent) => ({
   ...skWho(parent.par),
-  desc: `You were walking through town during school hours when you suddenly saw ${parent.parName}'s car approaching an intersection.`,
+  desc: L("DEATH_AND_YOU_WERE_WALKING_THROUGH_TOWN", { PAR_NAME: parent.parName }),
   choices: [
     [
-      "Hide behind a building",
+      L("DEATH_AND_HIDE_BEHIND_A_BUILDING"),
       () => {
         if (skCaught(0.3)) {
           skR(parent.par, -8);
-          return `My ${parent.mom} saw me duck behind a building.`;
+          return L("DEATH_AND_MY_SAW_ME_DUCK_BEHIND", { MOM: parent.mom });
         }
-        return `I hid behind a building until my ${parent.mom}'s car passed.`;
+        return L("DEATH_AND_I_HID_BEHIND_A_BUILDING", { MOM: parent.mom });
       },
     ],
     [
-      "Act naturally",
+      L("DEATH_AND_ACT_NATURALLY"),
       () => {
         if (skCaught(0.5)) {
           skR(parent.par, -8);
-          return `My ${parent.mom} recognized me walking around town.`;
+          return L("DEATH_AND_MY_RECOGNIZED_ME_WALKING_AROUND", { MOM: parent.mom });
         }
-        return `I acted natural and my ${parent.mom} drove right past.`;
+        return L("DEATH_AND_I_ACTED_NATURAL_AND_MY", { MOM: parent.mom });
       },
     ],
     [
-      "Run",
+      FL_I18N.L("SCHOOL_EVENTS_RUN"),
       () => {
         if (skCaught(0.6)) {
           skR(parent.par, -10);
-          return `My ${parent.mom} saw me running away from the car.`;
+          return L("DEATH_AND_MY_SAW_ME_RUNNING_AWAY", { MOM: parent.mom });
         }
-        return `I ran before my ${parent.mom} could see me.`;
+        return L("DEATH_AND_I_RAN_BEFORE_MY_COULD", { MOM: parent.mom });
       },
     ],
     [
-      "Wave hello",
+      L("DEATH_AND_WAVE_HELLO"),
       () => {
         skR(parent.par, -10);
-        skDet("skipping school");
-        return `I waved at my ${parent.mom} while skipping school.`;
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_I_WAVED_AT_MY_WHILE", { MOM: parent.mom });
       },
     ],
   ],
 }));
 SK(
   "chat",
-  "Group Chat Leak",
+  L("DEATH_AND_GROUP_CHAT_LEAK"),
   [12, 18],
   "disc",
   (school) => school.classmates.length > 0,
   (classmate) => ({
     ...skWho(classmate.cm),
-    desc: `A classmate${classmate.cm ? `, ${classmate.cm.first},` : ""} accidentally shared screenshots of your group's plan to skip school. The screenshots have reached several teachers.`,
+    desc: L("DEATH_AND_A_CLASSMATE_ACCIDENTALLY_SHARED_SCREENSHOTS", { VALUE: classmate.cm ? `, ${classmate.cm.first},` : "" }),
     choices: [
       [
-        "Admit your involvement",
+        L("DEATH_AND_ADMIT_YOUR_INVOLVEMENT"),
         () => {
-          skDet("skipping school");
-          return "I admitted I was part of the plan to skip school.";
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_ADMITTED_I_WAS_PART");
         },
       ],
       [
-        "Deny everything",
+        L("PARENT_EVENTS_DENY_EVERYTHING"),
         () => {
           if (chance(0.4)) {
-            return "I denied everything and got away with it.";
+            return L("DEATH_AND_I_DENIED_EVERYTHING_AND_GOT");
           }
           skSuspend();
-          return "I denied everything, but my messages were in the screenshots.";
+          return L("DEATH_AND_I_DENIED_EVERYTHING_BUT_MY");
         },
       ],
       [
-        "Apologize to the group",
+        L("DEATH_AND_APOLOGIZE_TO_THE_GROUP"),
         () => {
           skP(3);
           S_rel(classmate);
-          skDet("skipping school");
-          return "I apologized to the group chat for getting everyone in trouble.";
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_APOLOGIZED_TO_THE_GROUP");
         },
       ],
       [
-        "Blame the person who leaked it",
+        L("DEATH_AND_BLAME_THE_PERSON_WHO_LEAKED"),
         () => {
           skR(classmate.cm, -12);
           skP(-2);
-          skDet("skipping school");
-          return `I blamed ${classmate.cm ? classmate.cm.first : "the leaker"} for leaking our plans.`;
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_BLAMED_FOR_LEAKING_OUR", { FIRST: classmate.cm ? classmate.cm.first : L("DEATH_AND_THE_LEAKER") });
         },
       ],
     ],
@@ -3537,57 +3583,57 @@ const S_rel = (person) => {
     other.rel = clamp(other.rel + rint(0, 3));
   });
 };
-SK("basketball", "Basketball Instead", [10, 18], "fun", null, (ctx) => ({
-  who: "Police Officer",
+SK("basketball", L("DEATH_AND_BASKETBALL_INSTEAD"), [10, 18], "fun", null, (ctx) => ({
+  who: L("HOUSING_CARS_POLICE_OFFICER"),
   av: "1f46e",
-  desc: "You skipped school to play basketball with friends at a nearby court. A local police officer stops to watch your game and asks whether school is out.",
+  desc: L("DEATH_AND_YOU_SKIPPED_SCHOOL_TO_PLAY"),
   choices: [
     [
-      "Tell the truth",
+      L("MILEV_GENERAL_TELL_THE_TRUTH"),
       () => {
         if (chance(0.5)) {
-          skDet("skipping school");
-          return "I told the police officer the truth, and he called my school.";
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_TOLD_THE_POLICE_OFFICER");
         }
-        return "I told the police officer the truth. He told me to go back to school.";
+        return L("DEATH_AND_I_TOLD_THE_POLICE_OFFICER_2");
       },
     ],
     [
-      "Pretend it's a holiday",
+      L("DEATH_AND_PRETEND_IT_S_A_HOLIDAY"),
       () => {
         if (chance(0.5)) {
           skFx({
             Happiness: 3,
           });
-          return "I told the police officer it was a holiday. He believed me.";
+          return L("DEATH_AND_I_TOLD_THE_POLICE_OFFICER_3");
         }
-        skDet("skipping school");
-        return "The police officer didn't believe it was a holiday.";
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_THE_POLICE_OFFICER_DIDN_T");
       },
     ],
     [
-      "Continue playing",
+      L("DEATH_AND_CONTINUE_PLAYING"),
       () => {
         skFx({
           Happiness: 5,
           Health: 3,
         });
         if (skCaught(0.35)) {
-          skDet("skipping school");
-          return "I kept playing basketball, so the officer called my school.";
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_KEPT_PLAYING_BASKETBALL_SO");
         } else {
-          return "I kept playing basketball and the officer left.";
+          return L("DEATH_AND_I_KEPT_PLAYING_BASKETBALL_AND");
         }
       },
     ],
-    ["Leave", () => "I left the basketball court."],
+    [FL_I18N.L("MILEV_SEALS_LEAVE"), () => L("DEATH_AND_I_LEFT_THE_BASKETBALL_COURT")],
   ],
 }));
-SK("mic", "Street Performer", [12, 18], "fun", null, (ctx) => ({
-  desc: "While skipping school downtown, you find a street performer attracting a large audience. They invite you to join their performance!",
+SK("mic", L("JOBS_STREET_PERFORMER"), [12, 18], "fun", null, (ctx) => ({
+  desc: L("DEATH_AND_WHILE_SKIPPING_SCHOOL_DOWNTOWN_YOU"),
   choices: [
     [
-      "Perform with them",
+      L("DEATH_AND_PERFORM_WITH_THEM"),
       () => {
         if (chance(0.6)) {
           skFx({
@@ -3595,137 +3641,137 @@ SK("mic", "Street Performer", [12, 18], "fun", null, (ctx) => ({
             Looks: 1,
           });
           skP(3);
-          return "I performed with a street performer downtown and the crowd loved it!";
+          return L("DEATH_AND_I_PERFORMED_WITH_A_STREET");
         }
         skFx({
           Happiness: -3,
         });
-        return "I performed with a street performer and completely bombed.";
+        return L("DEATH_AND_I_PERFORMED_WITH_A_STREET_2");
       },
     ],
     [
-      "Watch quietly",
+      L("MILEV_RESCUESWIMMERS_WATCH_QUIETLY"),
       () => {
         skFx({
           Happiness: 2,
         });
-        return "I watched a street performer downtown.";
+        return L("DEATH_AND_I_WATCHED_A_STREET_PERFORMER");
       },
     ],
-    ["Decline", () => "I declined to perform with a street performer."],
+    [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), () => L("DEATH_AND_I_DECLINED_TO_PERFORM_WITH")],
     [
-      "Attempt to steal the spotlight",
+      L("DEATH_AND_ATTEMPT_TO_STEAL_THE_SPOTLIGHT"),
       () => {
         if (chance(0.4)) {
           skP(6);
           skFx({
             Happiness: 5,
           });
-          return "I stole the spotlight from a street performer. The crowd went wild!";
+          return L("DEATH_AND_I_STOLE_THE_SPOTLIGHT_FROM");
         }
         skP(-4);
         skFx({
           Happiness: -4,
         });
-        return "I tried to steal the spotlight from a street performer and got booed.";
+        return L("DEATH_AND_I_TRIED_TO_STEAL_THE");
       },
     ],
   ],
 }));
-SK("book", "Library Hideout", [10, 18], "fun", null, (ctx) => ({
-  desc: "You decide to skip school and hide in the public library. A librarian notices that you're supposed to be attending classes.",
+SK("book", L("DEATH_AND_LIBRARY_HIDEOUT"), [10, 18], "fun", null, (ctx) => ({
+  desc: L("DEATH_AND_YOU_DECIDE_TO_SKIP_SCHOOL"),
   choices: [
     [
-      "Explain you're studying independently",
+      L("DEATH_AND_EXPLAIN_YOU_RE_STUDYING_INDEPENDENTLY"),
       () => {
         if (chance(0.55)) {
           skFx({
             Smarts: 2,
           });
-          return "I told the librarian I was studying independently. She left me alone.";
+          return L("DEATH_AND_I_TOLD_THE_LIBRARIAN_I");
         }
-        skDet("skipping school");
-        return "The librarian called my school.";
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_THE_LIBRARIAN_CALLED_MY_SCHOOL");
       },
     ],
     [
-      "Read books",
+      L("DEATH_AND_READ_BOOKS"),
       () => {
         skFx({
           Smarts: +rint(2, 4),
         });
         if (skCaught(0.25)) {
-          skDet("skipping school");
-          return "I read books at the library all day, but the librarian reported me.";
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_I_READ_BOOKS_AT_THE");
         } else {
-          return "I spent the whole school day reading at the library.";
+          return L("DEATH_AND_I_SPENT_THE_WHOLE_SCHOOL");
         }
       },
     ],
-    ["Leave", () => "I left the library before the librarian could ask questions."],
+    [FL_I18N.L("MILEV_SEALS_LEAVE"), () => L("DEATH_AND_I_LEFT_THE_LIBRARY_BEFORE")],
     [
-      "Lie about your schedule",
+      L("DEATH_AND_LIE_ABOUT_YOUR_SCHEDULE"),
       () => {
         if (chance(0.45)) {
-          return "I lied to the librarian about my schedule, and she believed me.";
+          return L("DEATH_AND_I_LIED_TO_THE_LIBRARIAN");
         }
-        skDet("skipping school");
-        return "The librarian checked my story and reported me.";
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_THE_LIBRARIAN_CHECKED_MY_STORY");
       },
     ],
   ],
 }));
-SK("cupcake", "Bakery Trip", [8, 18], "fun", null, (ctx) => ({
-  desc: "You skipped class to buy pastries from a bakery. The employee recognizes your school uniform and starts asking questions.",
+SK("cupcake", L("DEATH_AND_BAKERY_TRIP"), [8, 18], "fun", null, (ctx) => ({
+  desc: L("DEATH_AND_YOU_SKIPPED_CLASS_TO_BUY"),
   choices: [
     [
-      "Say it's a teacher workday",
+      L("DEATH_AND_SAY_IT_S_A_TEACHER"),
       () => {
         if (chance(0.55)) {
           skFx({
             Happiness: 3,
           });
-          return "I told the bakery employee it was a teacher workday. They believed me.";
+          return L("DEATH_AND_I_TOLD_THE_BAKERY_EMPLOYEE");
         }
-        skDet("skipping school");
-        return "The bakery employee called my school.";
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_THE_BAKERY_EMPLOYEE_CALLED_MY");
       },
     ],
     [
-      "Tell the truth",
+      L("MILEV_GENERAL_TELL_THE_TRUTH"),
       () => {
         if (chance(0.4)) {
-          skDet("skipping school");
-          return "The bakery employee reported me for skipping school.";
+          skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+          return L("DEATH_AND_THE_BAKERY_EMPLOYEE_REPORTED_ME");
         }
-        return "I told the bakery employee the truth. They laughed and gave me a free cookie.";
+        return L("DEATH_AND_I_TOLD_THE_BAKERY_EMPLOYEE_2");
       },
     ],
     [
-      "Buy your pastries and leave",
+      L("DEATH_AND_BUY_YOUR_PASTRIES_AND_LEAVE"),
       () => {
         skCash(-Math.min(state.money, localPrice(6)));
         skFx({
           Happiness: 4,
         });
-        return "I bought pastries and left the bakery.";
+        return L("DEATH_AND_I_BOUGHT_PASTRIES_AND_LEFT");
       },
     ],
     [
-      "Ask them not to tell anyone",
+      L("DEATH_AND_ASK_THEM_NOT_TO_TELL_2"),
       () => {
         if (chance(0.6)) {
-          return "The bakery employee promised not to tell anyone.";
+          return L("DEATH_AND_THE_BAKERY_EMPLOYEE_PROMISED_NOT");
         }
-        skDet("skipping school");
-        return "The bakery employee told my school anyway.";
+        skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+        return L("DEATH_AND_THE_BAKERY_EMPLOYEE_TOLD_MY");
       },
     ],
   ],
 }));
 SK(
   "broken",
-  "Betrayed by a Friend",
+  L("DEATH_AND_BETRAYED_BY_A_FRIEND"),
   [10, 18],
   "rare",
   () => !!skCtx().fr,
@@ -3736,42 +3782,42 @@ SK(
     return {
       ...skWho(friend),
       angry: true,
-      desc: `You skipped school with your close friend, ${friend.first}, but ${pronouns.he} returned early and told a teacher that you convinced ${pronouns.him} to leave!`,
+      desc: L("DEATH_AND_YOU_SKIPPED_SCHOOL_WITH_YOUR", { FIRST: friend.first, HE: pronouns.he, HIM: pronouns.him }),
       choices: [
         [
-          "Confront your friend",
+          L("DEATH_AND_CONFRONT_YOUR_FRIEND"),
           () => {
             skR(friend, -10);
-            return `I confronted ${friend.first} for ratting me out.`;
+            return L("DEATH_AND_I_CONFRONTED_FOR_RATTING_ME", { FIRST: friend.first });
           },
         ],
         [
-          "Forgive them",
+          L("DEATH_AND_FORGIVE_THEM"),
           () => {
             skR(friend, chance(0.6) ? 4 : -2);
             skFx({
               Happiness: -2,
             });
-            return `I forgave ${friend.first} for betraying me.`;
+            return L("DEATH_AND_I_FORGAVE_FOR_BETRAYING_ME", { FIRST: friend.first });
           },
         ],
         [
-          "Explain the truth to the principal",
+          L("DEATH_AND_EXPLAIN_THE_TRUTH_TO_THE"),
           () => {
             skR(who.prin, 3);
-            skDet("skipping school");
-            return `I told ${who.prin.title} the truth about skipping school with ${friend.first}.`;
+            skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+            return L("DEATH_AND_I_TOLD_THE_TRUTH_ABOUT_2", { TITLE: who.prin.title, FIRST: friend.first });
           },
         ],
         [
-          "End the friendship",
+          L("LIFE_AND_END_THE_FRIENDSHIP"),
           () => {
             if (isFriend) {
               frEnd(friend);
             } else {
               friend.rel = 0;
             }
-            return `I ended my friendship with ${friend.first}.`;
+            return L("RELATIONSHIPS_AND_I_ENDED_MY_FRIENDSHIP_WITH", { FIRST: friend.first });
           },
         ],
       ],
@@ -3780,52 +3826,52 @@ SK(
 );
 SK(
   "telephone",
-  "The Principal Calls",
+  L("DEATH_AND_THE_PRINCIPAL_CALLS"),
   [8, 18],
   "disc",
   (school) => (school.skips || 0) >= 3,
   (who) => ({
     ...skWho(who.prin),
-    desc: `Your school principal, ${who.prin.title}, personally calls your home because you've been absent without permission several times this year.`,
+    desc: L("DEATH_AND_YOUR_SCHOOL_PRINCIPAL_PERSONALLY_CALLS", { TITLE: who.prin.title }),
     choices: [
       [
-        "Apologize",
+        FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"),
         () => {
           skR(who.prin, 5);
           const school = state.school;
           school.trouble = Math.max(0, (school.trouble || 0) - 1);
-          return `I apologized to ${who.prin.title} for all my absences.`;
+          return L("DEATH_AND_I_APOLOGIZED_TO_FOR_ALL", { TITLE: who.prin.title });
         },
       ],
       [
-        "Promise to attend regularly",
+        L("DEATH_AND_PROMISE_TO_ATTEND_REGULARLY"),
         () => {
           state.school.promise = state.age;
           skR(who.prin, 3);
-          return `I promised ${who.prin.title} I would attend school every day.`;
+          return L("DEATH_AND_I_PROMISED_I_WOULD_ATTEND", { TITLE: who.prin.title });
         },
       ],
       [
-        "Argue",
+        FL_I18N.L("PARENT_EVENTS_ARGUE"),
         () => {
           skR(who.prin, -10);
           if (chance(0.5)) {
             skSuspend();
-            return `I argued with ${who.prin.title} over the phone.`;
+            return L("DEATH_AND_I_ARGUED_WITH_OVER_THE", { TITLE: who.prin.title });
           } else {
-            skDet("arguing with the principal");
-            return `I argued with ${who.prin.title} over the phone.`;
+            skDet(L("DEATH_AND_ARGUING_WITH_THE_PRINCIPAL"));
+            return L("DEATH_AND_I_ARGUED_WITH_OVER_THE", { TITLE: who.prin.title });
           }
         },
       ],
       [
-        "Refuse to speak",
+        L("DEATH_AND_REFUSE_TO_SPEAK"),
         () => {
           if (who.par) {
             skR(who.par, -10);
           }
           skR(who.prin, -5);
-          return `I refused to talk to ${who.prin.title}, so my ${who.mom} had to.`;
+          return L("DEATH_AND_I_REFUSED_TO_TALK_TO", { TITLE: who.prin.title, MOM: who.mom });
         },
       ],
     ],
@@ -3879,15 +3925,15 @@ function teacherDetention(teacher, title) {
   if (school.trouble >= 6 || (school.trouble >= 3 && !school.suspended)) {
     return punish(0, true);
   }
-  say(`${title} gave me detention for insulting ${objPronoun}.`);
+  say(L("DEATH_AND_GAVE_ME_DETENTION_FOR_INSULTING", { TITLE: title, OBJ_PRONOUN: objPronoun }));
   queuePopup(() =>
     eduCard({
       icon: "23f0",
-      title: "Detention",
-      lead: `${title} gave you detention for insulting ${objPronoun}!`,
+      title: FL_I18N.L("DEATH_AND_DETENTION"),
+      lead: L("DEATH_AND_GAVE_YOU_DETENTION_FOR_INSULTING", { TITLE: title, OBJ_PRONOUN: objPronoun }),
       rows: [
-        ["Reason", "Insulting a teacher"],
-        ["Length", `${hours} hour${hours > 1 ? "s" : ""} after school`],
+        [FL_I18N.L("WAR_AND_REASON"), L("DEATH_AND_INSULTING_A_TEACHER")],
+        [FL_I18N.L("DEATH_AND_LENGTH"), L("DEATH_AND_HOUR_AFTER_SCHOOL", { HOURS: hours, VALUE: hours > 1 ? "s" : "" })],
       ],
     }),
   );
@@ -3898,15 +3944,15 @@ function punish(amount, suspend) {
   if (school) {
     school.trouble = (school.trouble || 0) + amount;
     if (school.trouble >= 6) {
-      say(`I was expelled from ${school.name}.`);
+      say(L("DEATH_AND_I_WAS_EXPELLED_FROM", { NAME: school.name }));
       queuePopup(() =>
         eduCard({
           icon: "1f97e",
-          title: "Expelled",
-          lead: `You have been expelled from ${school.name} for disciplinary issues! You'll have to start at a new school next year.`,
+          title: FL_I18N.L("SALON_SURGERY_EXPELLED"),
+          lead: L("DEATH_AND_YOU_HAVE_BEEN_EXPELLED_FROM", { NAME: school.name }),
           rows: [
-            ["Reason", "Disciplinary"],
-            ["Back At School", "Next year"],
+            [FL_I18N.L("WAR_AND_REASON"), FL_I18N.L("DEATH_AND_DISCIPLINARY")],
+            [L("SALON_SURGERY_BACK_AT_SCHOOL"), L("ACCOUNT_MARKET_NEXT_YEAR")],
           ],
         }),
       );
@@ -3923,21 +3969,21 @@ function punish(amount, suspend) {
     if (school.trouble >= 3 && !school.suspended) {
       school.suspended = true;
       school.grades = clamp(school.grades - 6);
-      say(`I was suspended from ${school.name}.`);
+      say(L("DEATH_AND_I_WAS_SUSPENDED_FROM", { NAME: school.name }));
       queuePopup(() =>
         eduCard({
           icon: "1f6ab",
-          title: "Suspended",
-          lead: `You have been suspended from ${school.name} for disciplinary issues!`,
+          title: FL_I18N.L("DEATH_AND_SUSPENDED"),
+          lead: L("DEATH_AND_YOU_HAVE_BEEN_SUSPENDED_FROM", { NAME: school.name }),
           rows: [
-            ["Reason", "Disciplinary"],
-            ["Length", `${rint(2, 5)} days`],
+            [FL_I18N.L("WAR_AND_REASON"), FL_I18N.L("DEATH_AND_DISCIPLINARY")],
+            [FL_I18N.L("DEATH_AND_LENGTH"), FL_I18N.L("DEATH_AND_DAYS", { RINT: rint(2, 5) })],
           ],
         }),
       );
       return parentArgument("suspend");
     }
-    say("I got detention.");
+    say(L("DEATH_AND_I_GOT_DETENTION"));
     school.grades = clamp(school.grades - 2);
     if (suspend || chance(0.5)) {
       parentArgument("office");
@@ -3946,7 +3992,7 @@ function punish(amount, suspend) {
 }
 SK(
   "hospital",
-  "Unexpected Hospital Visit",
+  L("DEATH_AND_UNEXPECTED_HOSPITAL_VISIT"),
   [10, 18],
   "rare",
   () => skFam().length > 0,
@@ -3957,40 +4003,40 @@ SK(
       : `${relTitle(kin).toLowerCase()}, ${kin.first}`;
     return {
       ...skWho(kin),
-      desc: `You skipped school, only to learn that your ${kinLabel}, was taken to the hospital. You now have to decide whether to visit them.`,
+      desc: L("DEATH_AND_YOU_SKIPPED_SCHOOL_ONLY_TO", { KIN_LABEL: kinLabel }),
       choices: [
         [
-          "Visit the hospital",
+          L("DEATH_AND_VISIT_THE_HOSPITAL"),
           () => {
             skR(kin, 12);
             skFx({
               Happiness: -2,
             });
-            return `I visited my ${kinLabel}, in the hospital.`;
+            return L("DEATH_AND_I_VISITED_MY_IN_THE", { KIN_LABEL: kinLabel });
           },
         ],
         [
-          "Call them",
+          L("DEATH_AND_CALL_THEM"),
           () => {
             skR(kin, 5);
-            return `I called my ${kinLabel}, in the hospital.`;
+            return L("DEATH_AND_I_CALLED_MY_IN_THE", { KIN_LABEL: kinLabel });
           },
         ],
         [
-          "Continue enjoying your day",
+          L("DEATH_AND_CONTINUE_ENJOYING_YOUR_DAY"),
           () => {
             skR(kin, -12);
             skFx({
               Happiness: 2,
             });
-            return `I kept enjoying my day off instead of visiting my ${kinLabel}, in the hospital.`;
+            return L("DEATH_AND_I_KEPT_ENJOYING_MY_DAY", { KIN_LABEL: kinLabel });
           },
         ],
         [
-          "Go home",
+          L("MILEV_PARARESCUE_GO_HOME"),
           () => {
             skR(kin, -3);
-            return "I went home instead of visiting the hospital.";
+            return L("DEATH_AND_I_WENT_HOME_INSTEAD_OF");
           },
         ],
       ],
@@ -3999,29 +4045,29 @@ SK(
 );
 SK(
   "grad",
-  "Graduation Warning",
+  L("DEATH_AND_GRADUATION_WARNING"),
   [14, 18],
   "disc",
   (school) => (school.absent || 0) >= 4,
   (principal) => ({
-    who: "School Counselor",
+    who: L("DEATH_AND_SCHOOL_COUNSELOR"),
     av: "1f9d1",
-    desc: "Your school counselor warns you that your repeated absences may prevent you from graduating on time.",
+    desc: L("DEATH_AND_YOUR_SCHOOL_COUNSELOR_WARNS_YOU"),
     choices: [
       [
-        "Promise to attend school",
+        L("DEATH_AND_PROMISE_TO_ATTEND_SCHOOL"),
         () => {
           state.school.promise = state.age;
           if (chance(0.6)) {
             skGradRisk(-2);
-            return "I promised my school counselor I would start attending school.";
+            return L("DEATH_AND_I_PROMISED_MY_SCHOOL_COUNSELOR");
           } else {
-            return "I promised my counselor I'd attend, but she didn't look convinced.";
+            return L("DEATH_AND_I_PROMISED_MY_COUNSELOR_I");
           }
         },
       ],
       [
-        "Ask for extra assignments",
+        L("DEATH_AND_ASK_FOR_EXTRA_ASSIGNMENTS"),
         () => {
           skG(rint(3, 6));
           skGradRisk(-1);
@@ -4029,22 +4075,22 @@ SK(
             Smarts: 1,
             Happiness: -2,
           });
-          return "I asked my school counselor for extra assignments to catch up.";
+          return L("DEATH_AND_I_ASKED_MY_SCHOOL_COUNSELOR");
         },
       ],
       [
-        "Ignore the warning",
+        L("DEATH_AND_IGNORE_THE_WARNING"),
         () => {
           skGradRisk(2);
-          return "I ignored my school counselor's warning about graduating.";
+          return L("DEATH_AND_I_IGNORED_MY_SCHOOL_COUNSELOR");
         },
       ],
       [
-        "Argue with the counselor",
+        L("DEATH_AND_ARGUE_WITH_THE_COUNSELOR"),
         () => {
           skGradRisk(1);
           skR(principal.prin, -5);
-          return "I argued with my school counselor about my absences.";
+          return L("DEATH_AND_I_ARGUED_WITH_MY_SCHOOL");
         },
       ],
     ],
@@ -4052,128 +4098,128 @@ SK(
 );
 SK(
   "family",
-  "Parent-Teacher Meeting",
+  L("DEATH_AND_PARENT_TEACHER_MEETING"),
   [8, 18],
   "disc",
   (school) => HAS_PAR() && (school.skips || 0) >= 2,
   (who) => ({
     ...skWho(who.par),
     angry: true,
-    desc: `Your school has arranged a meeting with your parents because of your frequent unexplained absences. ${capFirst(who.parName)}, demands to know why you've been skipping.`,
+    desc: L("DEATH_AND_YOUR_SCHOOL_HAS_ARRANGED_A", { CAP_FIRST: capFirst(who.parName) }),
     choices: [
       [
-        "Admit everything",
+        L("DEATH_AND_ADMIT_EVERYTHING"),
         () => {
           skR(who.par, -4);
           skR(who.tch, 4);
-          return "I admitted everything at the parent-teacher meeting.";
+          return L("DEATH_AND_I_ADMITTED_EVERYTHING_AT_THE");
         },
       ],
       [
-        "Blame your classmates",
+        L("DEATH_AND_BLAME_YOUR_CLASSMATES"),
         () => {
           skR(who.cm, -8);
           skR(who.par, -3);
           if (chance(0.5)) {
-            return `I blamed ${who.cm ? who.cm.first : "my classmates"} for my absences.`;
+            return L("DEATH_AND_I_BLAMED_FOR_MY_ABSENCES", { FIRST: who.cm ? who.cm.first : L("DEATH_AND_MY_CLASSMATES") });
           } else {
-            skDet("skipping school");
-            return "I blamed my classmates, but nobody believed me.";
+            skDet(L("DEATH_AND_SKIPPING_SCHOOL"));
+            return L("DEATH_AND_I_BLAMED_MY_CLASSMATES_BUT");
           }
         },
       ],
       [
-        "Promise to change",
+        L("DEATH_AND_PROMISE_TO_CHANGE"),
         () => {
           state.school.promise = state.age;
           skR(who.par, 3);
-          return `I promised my ${who.mom} and ${who.tch.title} that I would change.`;
+          return L("DEATH_AND_I_PROMISED_MY_AND_THAT", { MOM: who.mom, TITLE: who.tch.title });
         },
       ],
       [
-        "Refuse to explain",
+        L("DEATH_AND_REFUSE_TO_EXPLAIN"),
         () => {
           skR(who.par, -10);
           skR(who.tch, -8);
-          skDet("refusing to explain my absences");
-          return "I refused to explain my absences at the parent-teacher meeting.";
+          skDet(L("DEATH_AND_REFUSING_TO_EXPLAIN_MY_ABSENCES"));
+          return L("DEATH_AND_I_REFUSED_TO_EXPLAIN_MY");
         },
       ],
     ],
   }),
 );
-SK("busstop", "Wrong Bus", [8, 18], "fun", null, (parent) => ({
-  desc: "You boarded the wrong bus on your way to school and ended up in an unfamiliar part of town. You're now considering whether to make your way back or skip the day.",
+SK("busstop", L("DEATH_AND_WRONG_BUS"), [8, 18], "fun", null, (parent) => ({
+  desc: L("DEATH_AND_YOU_BOARDED_THE_WRONG_BUS"),
   choices: [
     [
-      "Find a bus back to school",
+      L("DEATH_AND_FIND_A_BUS_BACK_TO"),
       () => {
         skAttend();
         skG(-1);
-        return "I took the wrong bus and arrived at school late.";
+        return L("DEATH_AND_I_TOOK_THE_WRONG_BUS");
       },
     ],
     [
-      "Call your parent",
+      L("DEATH_AND_CALL_YOUR_PARENT"),
       () => {
         skAttend();
         if (parent.par) {
           skR(parent.par, chance(0.6) ? 3 : -3);
         }
         if (parent.par) {
-          return `My ${parent.mom} picked me up and drove me to school.`;
+          return L("DEATH_AND_MY_PICKED_ME_UP_AND", { MOM: parent.mom });
         } else {
-          return "I made it back to school.";
+          return L("DEATH_AND_I_MADE_IT_BACK_TO");
         }
       },
     ],
     [
-      "Explore the area",
+      L("DEATH_AND_EXPLORE_THE_AREA"),
       () => {
         skFx({
           Happiness: 5,
         });
         skG(-2);
-        return "I took the wrong bus and spent the day exploring a new part of town.";
+        return L("DEATH_AND_I_TOOK_THE_WRONG_BUS_2");
       },
     ],
     [
-      "Ask someone for directions",
+      L("DEATH_AND_ASK_SOMEONE_FOR_DIRECTIONS"),
       () => {
         if (chance(0.65)) {
           skAttend();
-          return "A stranger gave me directions and I made it to school.";
+          return L("DEATH_AND_A_STRANGER_GAVE_ME_DIRECTIONS");
         }
         skFx({
           Happiness: -2,
         });
-        return "I asked for directions, but I got even more lost and missed school.";
+        return L("DEATH_AND_I_ASKED_FOR_DIRECTIONS_BUT");
       },
     ],
   ],
 }));
-SK("cat", "Stray Cat", [8, 18], "fun", null, (ctx, extra) => ({
-  desc: "While skipping school, you notice a hungry stray cat sitting outside a convenience store. It follows you down the sidewalk.",
+SK("cat", L("DEATH_AND_STRAY_CAT"), [8, 18], "fun", null, (ctx, extra) => ({
+  desc: L("DEATH_AND_WHILE_SKIPPING_SCHOOL_YOU_NOTICE"),
   choices: [
     [
-      "Give it some food",
+      L("DEATH_AND_GIVE_IT_SOME_FOOD"),
       () => {
         skFx({
           Happiness: 4,
         });
-        return "I bought food for a hungry stray cat.";
+        return L("DEATH_AND_I_BOUGHT_FOOD_FOR_A");
       },
     ],
     [
-      "Try to adopt it",
+      L("DEATH_AND_TRY_TO_ADOPT_IT"),
       (run) => {
         const catList = PETS.filter((template) => template.sp === "Cat" && !/x/.test(template.w));
         if (!catList.length) {
-          return "I tried to take the stray cat home, but it ran off.";
+          return L("DEATH_AND_I_TRIED_TO_TAKE_THE");
         }
         if (state.age < 15 && ctx.par && chance(0.5)) {
           skR(ctx.par, -2);
-          return `My ${ctx.mom} wouldn't let me keep the stray cat.`;
+          return L("DEATH_AND_MY_WOULDN_T_LET_ME", { MOM: ctx.mom });
         }
         const cat = makePet(any(catList), "shelter");
         cat.price = 0;
@@ -4183,34 +4229,34 @@ SK("cat", "Stray Cat", [8, 18], "fun", null, (ctx, extra) => ({
           Happiness: 8,
         });
         run(() => petNameCard(cat));
-        return `I adopted a stray cat and named ${pHim(cat)} ${cat.name}.`;
+        return L("DEATH_AND_I_ADOPTED_A_STRAY_CAT", { P_HIM: pHim(cat), NAME: cat.name });
       },
     ],
     [
-      "Pet it",
+      L("KID_EVENTS_PET_IT"),
       () => {
         if (chance(0.75)) {
           skFx({
             Happiness: 4,
           });
-          return "I petted a friendly stray cat.";
+          return L("DEATH_AND_I_PETTED_A_FRIENDLY_STRAY");
         }
         skFx({
           Health: -2,
         });
-        return "I tried to pet a stray cat and it scratched me.";
+        return L("DEATH_AND_I_TRIED_TO_PET_A");
       },
     ],
-    ["Ignore it", () => "I ignored a stray cat."],
+    [L("MILEV_GENERAL_IGNORE_IT"), () => L("DEATH_AND_I_IGNORED_A_STRAY_CAT")],
   ],
 }));
-SK("joystick", "Arcade Tournament", [10, 18], "fun", null, (ctx) => {
+SK("joystick", L("DEATH_AND_ARCADE_TOURNAMENT"), [10, 18], "fun", null, (ctx) => {
   const price = localPrice(100);
   return {
-    desc: `Your friends tell you about a video game tournament happening at the local arcade during school hours. The grand prize is ${usd(price)}!`,
+    desc: L("DEATH_AND_YOUR_FRIENDS_TELL_YOU_ABOUT", { USD: usd(price) }),
     choices: [
       [
-        "Enter the tournament",
+        L("DEATH_AND_ENTER_THE_TOURNAMENT"),
         () => {
           skG(-2);
           if (chance(0.25)) {
@@ -4218,54 +4264,54 @@ SK("joystick", "Arcade Tournament", [10, 18], "fun", null, (ctx) => {
             skFx({
               Happiness: 8,
             });
-            return `I won the arcade tournament and ${usd(price)}!`;
+            return L("DEATH_AND_I_WON_THE_ARCADE_TOURNAMENT", { USD: usd(price) });
           } else {
             skFx({
               Happiness: 2,
             });
-            return "I entered the arcade tournament and lost.";
+            return L("DEATH_AND_I_ENTERED_THE_ARCADE_TOURNAMENT");
           }
         },
       ],
       [
-        "Watch your friends",
+        L("DEATH_AND_WATCH_YOUR_FRIENDS"),
         () => {
           skFx({
             Happiness: 4,
           });
           skG(-1);
-          return "I skipped school to watch my friends at the arcade tournament.";
+          return L("DEATH_AND_I_SKIPPED_SCHOOL_TO_WATCH");
         },
       ],
       [
-        "Return to school",
+        L("DEATH_AND_RETURN_TO_SCHOOL"),
         () => {
           skAttend();
-          return "I skipped the arcade tournament and went back to school.";
+          return L("DEATH_AND_I_SKIPPED_THE_ARCADE_TOURNAMENT");
         },
       ],
       [
-        "Decline and go home",
+        L("DEATH_AND_DECLINE_AND_GO_HOME"),
         () => {
           skFx({
             Happiness: 1,
           });
-          return "I went home instead of going to the arcade tournament.";
+          return L("DEATH_AND_I_WENT_HOME_INSTEAD_OF_2");
         },
       ],
     ],
   };
 });
-SK("rain", "Rainstorm", [8, 18], "rare", null, (parent) => ({
-  desc: "You skipped school to spend the day outdoors, but a sudden rainstorm leaves you soaked and stranded far from home.",
+SK("rain", FL_I18N.L("DEATH_AND_RAINSTORM"), [8, 18], "rare", null, (parent) => ({
+  desc: L("DEATH_AND_YOU_SKIPPED_SCHOOL_TO_SPEND_2"),
   choices: [
     [
-      "Run home",
+      L("DEATH_AND_RUN_HOME"),
       () => {
         if (chance(0.35)) {
-          if (!hasIll("Common Cold")) {
+          if (!hasIll(L("HEALTH_AND_COMMON_COLD"))) {
             ills().push({
-              name: "Common Cold",
+              name: L("HEALTH_AND_COMMON_COLD"),
               drain: rint(0, 1),
               known: true,
               heal: state.age + 1,
@@ -4274,63 +4320,63 @@ SK("rain", "Rainstorm", [8, 18], "rare", null, (parent) => ({
           skFx({
             Health: -3,
           });
-          return "I ran home through the rainstorm and caught a cold.";
+          return L("DEATH_AND_I_RAN_HOME_THROUGH_THE");
         }
         skFx({
           Health: -1,
         });
-        return "I ran home through the rainstorm, soaking wet.";
+        return L("DEATH_AND_I_RAN_HOME_THROUGH_THE_2");
       },
     ],
-    ["Find shelter", () => "I found shelter and waited out the rainstorm."],
+    [L("DEATH_AND_FIND_SHELTER"), () => L("DEATH_AND_I_FOUND_SHELTER_AND_WAITED")],
     [
-      "Call your parent",
+      L("DEATH_AND_CALL_YOUR_PARENT"),
       () => {
         if (parent.par) {
           skR(parent.par, -5);
-          return `My ${parent.mom} picked me up in the rainstorm and found out I skipped school.`;
+          return L("DEATH_AND_MY_PICKED_ME_UP_IN", { MOM: parent.mom });
         }
-        return "I called for a ride home.";
+        return L("DEATH_AND_I_CALLED_FOR_A_RIDE");
       },
     ],
     [
-      "Continue walking",
+      L("DEATH_AND_CONTINUE_WALKING"),
       () => {
         skFx({
           Health: -rint(3, 6),
           Happiness: -3,
         });
-        return "I kept walking through the rainstorm and got completely drenched.";
+        return L("DEATH_AND_I_KEPT_WALKING_THROUGH_THE");
       },
     ],
   ],
 }));
-SK("moneyfly", "Suspicious Offer", [14, 18], "rare", null, (ctx) => {
+SK("moneyfly", L("DEATH_AND_SUSPICIOUS_OFFER"), [14, 18], "rare", null, (ctx) => {
   const price = localPrice(50);
   return {
-    who: "Stranger",
+    who: FL_I18N.L("FERTILITY_AND_STRANGER"),
     av: "1f9d4",
-    desc: `While wandering around town instead of attending school, a stranger offers to pay you ${usd(price)} to deliver an unopened package to another person.`,
+    desc: L("DEATH_AND_WHILE_WANDERING_AROUND_TOWN_INSTEAD", { USD: usd(price) }),
     choices: [
-      ["Refuse", () => "I refused to deliver a suspicious package for a stranger."],
+      [FL_I18N.L("MILEV_GENERAL_REFUSE"), () => L("DEATH_AND_I_REFUSED_TO_DELIVER_A")],
       [
-        "Ask what's inside",
+        L("DEATH_AND_ASK_WHAT_S_INSIDE"),
         () =>
           chance(0.6)
-            ? "I asked the stranger what was in the package. He walked away."
-            : 'I asked what was in the package. The stranger just said "don\'t worry about it" and left.',
+            ? L("DEATH_AND_I_ASKED_THE_STRANGER_WHAT")
+            : L("DEATH_AND_I_ASKED_WHAT_WAS_IN"),
       ],
       [
-        "Report the suspicious offer",
+        L("DEATH_AND_REPORT_THE_SUSPICIOUS_OFFER"),
         () => {
           skFx({
             Happiness: 2,
           });
-          return "I reported the suspicious stranger to the police.";
+          return L("DEATH_AND_I_REPORTED_THE_SUSPICIOUS_STRANGER");
         },
       ],
       [
-        "Accept",
+        FL_I18N.L("MILEV_RANGERS_ACCEPT"),
         () => {
           skCash(price);
           if (chance(0.35)) {
@@ -4339,9 +4385,9 @@ SK("moneyfly", "Suspicious Offer", [14, 18], "rare", null, (ctx) => {
               Happiness: -8,
             });
             skSuspend();
-            return `I delivered a package for ${usd(price)}. It was full of drugs, and the police questioned me.`;
+            return L("DEATH_AND_I_DELIVERED_A_PACKAGE_FOR", { USD: usd(price) });
           } else {
-            return `I delivered a mysterious package for ${usd(price)}.`;
+            return L("DEATH_AND_I_DELIVERED_A_MYSTERIOUS_PACKAGE", { USD: usd(price) });
           }
         },
       ],
@@ -4350,45 +4396,45 @@ SK("moneyfly", "Suspicious Offer", [14, 18], "rare", null, (ctx) => {
 });
 SK(
   "trophy",
-  "Perfect Attendance Ruined",
+  L("DEATH_AND_PERFECT_ATTENDANCE_RUINED"),
   [8, 18],
   "rare",
   (school) => (school.yearSkips || 0) === 1 && !(school.lastYearSkips > 0),
   (teacher) => ({
     ...skWho(teacher.tch),
-    desc: `You skipped school for the first time this year, completely ruining your perfect attendance record. Your teacher, ${teacher.tch.title}, expresses disappointment in you.`,
+    desc: L("DEATH_AND_YOU_SKIPPED_SCHOOL_FOR_THE", { TITLE: teacher.tch.title }),
     choices: [
       [
-        "Apologize",
+        FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"),
         () => {
           skR(teacher.tch, 4);
-          return `I apologized to ${teacher.tch.title} for ruining my perfect attendance.`;
+          return L("DEATH_AND_I_APOLOGIZED_TO_FOR_RUINING", { TITLE: teacher.tch.title });
         },
       ],
       [
-        "Ask for another chance",
+        L("DEATH_AND_ASK_FOR_ANOTHER_CHANCE"),
         () => {
           if (chance(0.5)) {
             skAttend();
             skR(teacher.tch, 2);
-            return `${teacher.tch.title} excused my absence.`;
+            return L("DEATH_AND_EXCUSED_MY_ABSENCE", { TITLE: teacher.tch.title });
           }
-          return `${teacher.tch.title} said rules are rules.`;
+          return L("DEATH_AND_SAID_RULES_ARE_RULES", { TITLE: teacher.tch.title });
         },
       ],
       [
-        "Say you don't care",
+        L("DEATH_AND_SAY_YOU_DON_T_CARE"),
         () => {
           skR(teacher.tch, -8);
-          return `I told ${teacher.tch.title} I didn't care about perfect attendance.`;
+          return L("DEATH_AND_I_TOLD_I_DIDN_T", { TITLE: teacher.tch.title });
         },
       ],
       [
-        "Promise to improve",
+        L("DEATH_AND_PROMISE_TO_IMPROVE"),
         () => {
           state.school.promise = state.age;
           skR(teacher.tch, 3);
-          return `I promised ${teacher.tch.title} I wouldn't skip again.`;
+          return L("DEATH_AND_I_PROMISED_I_WOULDN_T", { TITLE: teacher.tch.title });
         },
       ],
     ],
@@ -4424,7 +4470,7 @@ for (const scene of window.SCHOOL_EVENTS || []) {
   EVENTS.push({
     min: scene.a[0],
     max: scene.a[1],
-    kind: "School",
+    kind: FL_I18N.L("JOBS_SCHOOL"),
     school: true,
     src: "school",
     t: scene.t,
@@ -4444,9 +4490,9 @@ for (const scene of window.SCHOOL_EVENTS || []) {
           .replace(/\{school\}/g, school.name)
           .replace(/\{him\}/g, subject === "he" ? "him" : "her")
           .replace(/\{his\}/g, subject === "he" ? "his" : "her")
-          .replace(/\{He\}/g, subject === "he" ? "He" : "She")
+          .replace(/\{He\}/g, subject === "he" ? "He" : FL_I18N.L("LIFE_EVENTS_SHE"))
           .replace(/\{he\}/g, subject);
-      this.kind = scene.who === "bully" ? "Bully" : titled ? person.role : "Classmate";
+      this.kind = scene.who === "bully" ? FL_I18N.L("KID_EVENTS_BULLY") : titled ? person.role : FL_I18N.L("SALON_SURGERY_CLASSMATE");
       const runAction = (opts, line) => {
         if ((opts = opts || {}).r) {
           person.rel = clamp(person.rel + opts.r);
@@ -4467,9 +4513,9 @@ for (const scene of window.SCHOOL_EVENTS || []) {
                 opts.t,
                 /office|called me in|called my parents|detention|caught/i.test(result),
                 titled
-                  ? "disrespecting a teacher"
+                  ? L("DEATH_AND_DISRESPECTING_A_TEACHER")
                   : scene.who === "cm" || scene.who === "bully"
-                    ? "messing with another student"
+                    ? L("DEATH_AND_MESSING_WITH_ANOTHER_STUDENT")
                     : "misbehaving",
               ),
             0,
@@ -4482,14 +4528,14 @@ for (const scene of window.SCHOOL_EVENTS || []) {
         av: "1f466",
         icon: scene.i,
         title: fill(scene.t),
-        desc: fill(scene.d) + "<br><br>What will you do?",
+        desc: fill(scene.d) + `<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         angry: scene.who === "bully",
         person: {
           look: person.look,
           g: person.g,
           age: personAge(person),
         },
-        bars: [["Relationship", person.rel]],
+        bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), person.rel]],
         choices: scene.c.map(([text, fx, target, bonus, fallback, other]) => [
           fill(text),
           () =>
@@ -4502,14 +4548,14 @@ for (const scene of window.SCHOOL_EVENTS || []) {
   });
 }
 const BULLY_TAUNTS = [
-  "tells you every day that your face is just so punchable",
-  "keeps telling everyone that you smell like old cheese",
-  "trips you in the hallway every single morning",
-  "keeps stealing your lunch and eating it in front of you",
-  "calls you a loser every time you walk past",
-  "keeps flicking your ears during class",
-  "tells everyone that you still wet the bed",
-  "shoved you into a locker in front of the whole class",
+  L("DEATH_AND_TELLS_YOU_EVERY_DAY_THAT"),
+  L("DEATH_AND_KEEPS_TELLING_EVERYONE_THAT_YOU"),
+  L("DEATH_AND_TRIPS_YOU_IN_THE_HALLWAY"),
+  L("DEATH_AND_KEEPS_STEALING_YOUR_LUNCH_AND"),
+  L("DEATH_AND_CALLS_YOU_A_LOSER_EVERY"),
+  L("DEATH_AND_KEEPS_FLICKING_YOUR_EARS_DURING"),
+  L("DEATH_AND_TELLS_EVERYONE_THAT_YOU_STILL"),
+  L("DEATH_AND_SHOVED_YOU_INTO_A_LOCKER"),
 ];
 const DEFEND_HITS = [
   "bashed {his} nostril",
@@ -4532,17 +4578,17 @@ const defenders = () =>
 function bullyMake() {
   const school = state.school;
   const bully = schoolWho(school, "bully");
-  const subjectCap = bully.g === "f" ? "She" : "He";
+  const subjectCap = bully.g === "f" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
   const objPronoun = bully.g === "f" ? "her" : "him";
   const possPronoun = bully.g === "f" ? "her" : "his";
-  this.kind = "Classmate";
+  this.kind = FL_I18N.L("SALON_SURGERY_CLASSMATE");
   const defender = any(defenders());
   const choices = [];
   if (defender) {
     const relation = relLabel(defender);
-    const subjectUp = defender.g === "f" ? "She" : "He";
+    const subjectUp = defender.g === "f" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
     choices.push([
-      `Tell my ${relation}`,
+      L("DEATH_AND_TELL_MY", { RELATION: relation }),
       () => {
         if (chance(0.8 + (defender.rel ?? 50) / 500 - 0.1)) {
           bully.rel = clamp(bully.rel - 15);
@@ -4557,23 +4603,23 @@ function bullyMake() {
             "",
           );
           return {
-            msg: `I told my ${relation}, ${defender.first}, about my bully, ${bully.first}. ${subjectUp} attacked ${objPronoun} and ${line}.`,
-            title: `${subjectUp}'s got my back`,
-            text: `Your ${relation} attacked ${bully.first}!<br><br>${subjectUp} ${line}.`,
+            msg: L("DEATH_AND_I_TOLD_MY_ABOUT_MY", { RELATION: relation, FIRST: defender.first, FIRST_2: bully.first, SUBJECT_UP: subjectUp, OBJ_PRONOUN: objPronoun, LINE: line }),
+            title: L("DEATH_AND_S_GOT_MY_BACK", { SUBJECT_UP: subjectUp }),
+            text: `${FL_I18N.L("DEATH_AND_YOUR_ATTACKED", { RELATION: relation, FIRST: bully.first })}<br><br>${subjectUp} ${line}.`,
           };
         }
         defender.rel = clamp((defender.rel ?? 50) - 3);
         return {
-          msg: `I told my ${relation}, ${defender.first}, about my bully, ${bully.first}, but ${subjectUp.toLowerCase()} didn't want to get involved.`,
-          title: "On your own",
-          text: `Your ${relation}, ${defender.first}, told you to handle ${bully.first} yourself.`,
+          msg: L("DEATH_AND_I_TOLD_MY_ABOUT_MY_2", { RELATION: relation, FIRST: defender.first, FIRST_2: bully.first, TO_LOWER_CASE: subjectUp.toLowerCase() }),
+          title: L("DEATH_AND_ON_YOUR_OWN"),
+          text: L("DEATH_AND_YOUR_TOLD_YOU_TO_HANDLE", { RELATION: relation, FIRST: defender.first, FIRST_2: bully.first }),
         };
       },
     ]);
   }
   choices.push(
     [
-      `Report ${objPronoun} to the principal`,
+      L("DEATH_AND_REPORT_TO_THE_PRINCIPAL", { OBJ_PRONOUN: objPronoun }),
       () => {
         bully.rel = clamp(bully.rel - 10);
         if (chance(0.5)) {
@@ -4581,34 +4627,34 @@ function bullyMake() {
             {
               Happiness: 3,
             },
-            `I reported my bully, ${bully.first}, to the principal. ${subjectCap} got detention.`,
+            L("DEATH_AND_I_REPORTED_MY_BULLY_TO", { FIRST: bully.first, SUBJECT_CAP: subjectCap }),
           );
         } else {
           return fx(
             {
               Happiness: -1,
             },
-            `I reported my bully, ${bully.first}, to the principal, but nothing happened.`,
+            L("DEATH_AND_I_REPORTED_MY_BULLY_TO_2", { FIRST: bully.first }),
           );
         }
       },
     ],
     [
-      "Do nothing about it",
+      L("DEATH_AND_DO_NOTHING_ABOUT_IT"),
       () =>
         fx(
           {
             Happiness: -4,
           },
-          `I did nothing about my bully, ${bully.first}.`,
+          L("DEATH_AND_I_DID_NOTHING_ABOUT_MY", { FIRST: bully.first }),
         ),
     ],
     [
-      `Attack ${objPronoun}`,
+      FL_I18N.L("CRIME_AND_ATTACK", { OBJ_PRONOUN: objPronoun }),
       () => {
         bully.rel = clamp(bully.rel - 15);
         setTimeout(
-          () => assaultAfter(bully.first, 0.2, () => schoolTrouble(1, false, "fighting another student")),
+          () => assaultAfter(bully.first, 0.2, () => schoolTrouble(1, false, L("DEATH_AND_FIGHTING_ANOTHER_STUDENT"))),
           0,
         );
         if (chance(0.5)) {
@@ -4616,12 +4662,12 @@ function bullyMake() {
             {
               Happiness: 6,
             },
-            `I attacked my bully, ${bully.first}, and won the fight!`,
+            L("DEATH_AND_I_ATTACKED_MY_BULLY_AND", { FIRST: bully.first }),
           );
         } else {
           hurt();
           pendingHit = {
-            text: `You attacked your bully, ${bully.first}, but ${subjectCap.toLowerCase()} ${any(["punched you right in the nose", "shoved you to the ground", "slammed you into a locker", "kicked you in the shin"])}!`,
+            text: L("DEATH_AND_YOU_ATTACKED_YOUR_BULLY_BUT", { FIRST: bully.first, TO_LOWER_CASE: subjectCap.toLowerCase(), ANY: any([L("DEATH_AND_PUNCHED_YOU_RIGHT_IN_THE"), L("DEATH_AND_SHOVED_YOU_TO_THE_GROUND"), L("DEATH_AND_SLAMMED_YOU_INTO_A_LOCKER"), L("DEATH_AND_KICKED_YOU_IN_THE_SHIN")]) }),
             dmg: rint(35, 75),
           };
           return fx(
@@ -4629,7 +4675,7 @@ function bullyMake() {
               Health: -8,
               Happiness: -4,
             },
-            `I attacked my bully, ${bully.first}, but ${subjectCap.toLowerCase()} beat me up.`,
+            L("DEATH_AND_I_ATTACKED_MY_BULLY_BUT", { FIRST: bully.first, TO_LOWER_CASE: subjectCap.toLowerCase() }),
           );
         }
       },
@@ -4639,9 +4685,9 @@ function bullyMake() {
     who: `${bully.first} ${bully.last}`,
     av: "1f466",
     iconSrc: "found/hand-fist.png",
-    title: "Bully",
+    title: FL_I18N.L("KID_EVENTS_BULLY"),
     angry: true,
-    desc: `Your classmate, ${bully.first}, ${any(BULLY_TAUNTS)}.<br><br>What will you do?`,
+    desc: `${FL_I18N.L("DEATH_AND_YOUR_CLASSMATE", { FIRST: bully.first, ANY: any(BULLY_TAUNTS) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     person: {
       look: bully.look,
       g: bully.g,
@@ -4660,24 +4706,24 @@ function examMake() {
   const subject = classmate.g === "f" ? "she" : "he";
   const objPronoun = classmate.g === "f" ? "her" : "him";
   const teacher = school.faculty.find((member) => member.role === "Teacher") || school.faculty[0];
-  const subjectName = any(["math", "science", "history", "English", "chemistry", "biology"]);
-  const possCap = classmate.g === "f" ? "Her" : "His";
-  this.kind = "Classmate";
+  const subjectName = any(["math", "science", "history", FL_I18N.L("WEB_AND_ENGLISH"), "chemistry", "biology"]);
+  const possCap = classmate.g === "f" ? FL_I18N.L("WAR_AND_HER") : FL_I18N.L("WAR_AND_HIS");
+  this.kind = FL_I18N.L("SALON_SURGERY_CLASSMATE");
   const outcome = (kind, verb, odds, extra) => {
     const passed = chance(odds);
     return {
-      msg: `I ${verb} my classmate, ${classmate.first}, ${kind === "Study buddies" ? "study for" : "cheat on"} an exam. ${subject === "she" ? "She" : "He"} ${passed ? "passed" : "still failed"}.`,
+      msg: L("DEATH_AND_I_MY_CLASSMATE_AN_EXAM", { VERB: verb, FIRST: classmate.first, VALUE: kind === "Study buddies" ? L("DEATH_AND_STUDY_FOR") : L("DEATH_AND_CHEAT_ON"), VALUE_2: subject === "she" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He", VALUE_3: passed ? "passed" : L("DEATH_AND_STILL_FAILED") }),
       title: kind,
-      text: `You ${verb} your classmate, ${classmate.first}, ${kind === "Study buddies" ? "study for" : "cheat on"} a test.<br><br>${subject === "she" ? "She" : "He"} ${passed ? "passed the exam!" : "still failed the exam."}`,
-      bar: [`${possCap} Appreciation`, passed ? rint(70, 100) : rint(20, 55)],
+      text: `${FL_I18N.L("DEATH_AND_YOU_YOUR_CLASSMATE_A_TEST", { VERB: verb, FIRST: classmate.first, L: kind === "Study buddies" ? L("DEATH_AND_STUDY_FOR") : L("DEATH_AND_CHEAT_ON") })}<br><br>${subject === "she" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He"} ${passed ? L("DEATH_AND_PASSED_THE_EXAM") : L("DEATH_AND_STILL_FAILED_THE_EXAM")}`,
+      bar: [FL_I18N.L("DEATH_AND_APPRECIATION_2", { POSS_CAP: possCap }), passed ? rint(70, 100) : rint(20, 55)],
     };
   };
   return {
     who: `${classmate.first} ${classmate.last}`,
     av: "1f466",
     icon: "1f441-fe0f",
-    title: "Exam Ethics",
-    desc: `Your classmate, ${classmate.first}, tells you that ${subject} is going to fail your ${subjectName} teacher, ${teacher ? teacher.title + "'s" : "teacher's"}, class unless you let ${objPronoun} cheat off of you on the upcoming exam.<br><br>What will you do?`,
+    title: L("DEATH_AND_EXAM_ETHICS"),
+    desc: `${FL_I18N.L("DEATH_AND_YOUR_CLASSMATE_TELLS_YOU_THAT", { FIRST: classmate.first, SUBJECT: subject, SUBJECT_NAME: subjectName, VALUE: teacher ? teacher.title + "'s" : "teacher's", OBJ_PRONOUN: objPronoun })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     person: {
       look: classmate.look,
       g: classmate.g,
@@ -4685,26 +4731,26 @@ function examMake() {
     },
     choices: [
       [
-        `Refuse to help ${objPronoun}`,
+        L("DEATH_AND_REFUSE_TO_HELP", { OBJ_PRONOUN: objPronoun }),
         () => {
           classmate.rel = clamp(classmate.rel - 8);
-          return `I refused to let my classmate, ${classmate.first}, cheat off me.`;
+          return L("DEATH_AND_I_REFUSED_TO_LET_MY", { FIRST: classmate.first });
         },
       ],
       [
-        `Report ${objPronoun} to the principal`,
+        L("DEATH_AND_REPORT_TO_THE_PRINCIPAL", { OBJ_PRONOUN: objPronoun }),
         () => {
           classmate.rel = clamp(classmate.rel - 20);
           return fx(
             {
               Smarts: 1,
             },
-            `I reported my classmate, ${classmate.first}, to the principal for wanting to cheat.`,
+            L("DEATH_AND_I_REPORTED_MY_CLASSMATE_TO", { FIRST: classmate.first }),
           );
         },
       ],
       [
-        `Help ${objPronoun} study instead`,
+        L("DEATH_AND_HELP_STUDY_INSTEAD", { OBJ_PRONOUN: objPronoun }),
         () => {
           classmate.rel = clamp(classmate.rel + 8);
           fx(
@@ -4713,23 +4759,23 @@ function examMake() {
             },
             "",
           );
-          return outcome("Study buddies", "helped", 0.3 + state.stats.Smarts / 200);
+          return outcome(L("DEATH_AND_STUDY_BUDDIES"), "helped", 0.3 + state.stats.Smarts / 200);
         },
       ],
       [
-        `Let ${objPronoun} cheat off me`,
+        L("DEATH_AND_LET_CHEAT_OFF_ME", { OBJ_PRONOUN: objPronoun }),
         () => {
           classmate.rel = clamp(classmate.rel + 6);
           if (chance(0.4)) {
-            setTimeout(() => schoolTrouble(1, true, "helping a classmate cheat on an exam", true), 0);
+            setTimeout(() => schoolTrouble(1, true, L("DEATH_AND_HELPING_A_CLASSMATE_CHEAT_ON"), true), 0);
             return fx(
               {
                 Happiness: -3,
               },
-              `I let my classmate, ${classmate.first}, cheat off me on an exam, but we got caught and I was sent to the principal's office.`,
+              L("DEATH_AND_I_LET_MY_CLASSMATE_CHEAT", { FIRST: classmate.first }),
             );
           } else {
-            return outcome("You owe me one", "helped", 0.35 + state.stats.Smarts / 250);
+            return outcome(L("DEATH_AND_YOU_OWE_ME_ONE"), "helped", 0.35 + state.stats.Smarts / 250);
           }
         },
       ],
@@ -4741,7 +4787,7 @@ for (let tries = 0; tries < 2; tries++) {
     {
       min: 6,
       max: 17,
-      kind: "Classmate",
+      kind: FL_I18N.L("SALON_SURGERY_CLASSMATE"),
       school: true,
       ok: () => !!state.school,
       make: bullyMake,
@@ -4749,7 +4795,7 @@ for (let tries = 0; tries < 2; tries++) {
     {
       min: 10,
       max: 17,
-      kind: "Classmate",
+      kind: FL_I18N.L("SALON_SURGERY_CLASSMATE"),
       school: true,
       ok: () => !!state.school,
       make: examMake,
@@ -4764,9 +4810,9 @@ function assaultAfter(name, odds, after) {
   if (state.prison || state.dead || !chance(odds)) {
     return after && after();
   }
-  say(`${name}'s parents called the cops on me.`);
+  say(L("DEATH_AND_S_PARENTS_CALLED_THE_COPS", { NAME: name }));
   queuePopup(() =>
-    notice("What a snitch", `${name}'s parents called the cops on you!`, () => arrest("assault"), true),
+    notice(L("RELATIONSHIPS_AND_WHAT_A_SNITCH"), L("DEATH_AND_S_PARENTS_CALLED_THE_COPS_2", { NAME: name }), () => arrest("assault"), true),
   );
 }
 const KID_HITS = [
@@ -4777,7 +4823,7 @@ const KID_HITS = [
   "headbutted",
   "elbowed",
   "pinched",
-  "karate chopped",
+  L("DEATH_AND_KARATE_CHOPPED"),
   "shoved",
   "bonked",
 ];
@@ -4787,51 +4833,51 @@ const ANTICS = [
   "hiding a frog in your teacher, {t}'s, desk drawer",
   "shooting spitballs at the back of your teacher, {t}'s, head",
   "putting thumbtacks on your teacher, {t}'s, chair",
-  "setting the classroom clock forward an hour",
+  L("DEATH_AND_SETTING_THE_CLASSROOM_CLOCK_FORWARD"),
   "filling your teacher, {t}'s, coffee mug with salt",
-  "balancing a bucket of water on top of the classroom door",
-  "hacking the classroom smartboard to play memes",
-  "eating glue in front of the whole class",
-  "flicking boogers at the kids in the front row",
-  "throwing all of the dry erase markers in the trash",
+  L("DEATH_AND_BALANCING_A_BUCKET_OF_WATER"),
+  L("DEATH_AND_HACKING_THE_CLASSROOM_SMARTBOARD_TO"),
+  L("DEATH_AND_EATING_GLUE_IN_FRONT_OF"),
+  L("DEATH_AND_FLICKING_BOOGERS_AT_THE_KIDS"),
+  L("DEATH_AND_THROWING_ALL_OF_THE_DRY"),
   "stealing the answer key from your teacher, {t}'s, desk",
   "hiding a stink bomb under your teacher, {t}'s, desk",
   "making fart noises every time your teacher, {t}, turns around",
-  "replacing the class goldfish with a baby carrot",
+  L("DEATH_AND_REPLACING_THE_CLASS_GOLDFISH_WITH"),
   'taping a "kick me" sign to your teacher, {t}\'s, back',
-  "drawing rude pictures in all of the library books",
-  "locking the substitute teacher out of the classroom",
-  "switching the salt and sugar in the cafeteria",
+  L("DEATH_AND_DRAWING_RUDE_PICTURES_IN_ALL"),
+  L("DEATH_AND_LOCKING_THE_SUBSTITUTE_TEACHER_OUT"),
+  L("DEATH_AND_SWITCHING_THE_SALT_AND_SUGAR"),
   "unscrewing the legs on your teacher, {t}'s, chair",
-  "blasting music from a phone hidden in the ceiling tiles",
+  L("DEATH_AND_BLASTING_MUSIC_FROM_A_PHONE"),
 ];
 const ANTIC_WHEN = [
-  "Before class",
-  "During recess",
-  "While nobody is looking",
-  "Right before the bell rings",
-  "During lunch",
+  L("DEATH_AND_BEFORE_CLASS"),
+  L("DEATH_AND_DURING_RECESS"),
+  L("DEATH_AND_WHILE_NOBODY_IS_LOOKING"),
+  L("DEATH_AND_RIGHT_BEFORE_THE_BELL_RINGS"),
+  L("DEATH_AND_DURING_LUNCH"),
 ];
 function anticsMake() {
   const school = state.school;
   const classmate = schoolWho(school, "cm");
   const teacher = school.faculty.find((member) => /Teacher|Professor/.test(member.role)) || school.faculty[0];
-  const subjectCap = classmate.g === "f" ? "She" : "He";
+  const subjectCap = classmate.g === "f" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
   const objPronoun = classmate.g === "f" ? "her" : "him";
   const possPronoun = classmate.g === "f" ? "her" : "his";
   classmate.g;
   const principal = school.faculty.find((member) => member.role === "Principal");
-  const principalName = principal ? principal.title : "the principal";
+  const principalName = principal ? principal.title : L("DEATH_AND_THE_PRINCIPAL");
   const pSubject = principal && principal.g === "f" ? "she" : "he";
   const anticsLine = any(ANTICS).replace(/\{t\}/g, teacher.title);
-  this.kind = "Classmate";
+  this.kind = FL_I18N.L("SALON_SURGERY_CLASSMATE");
   return {
     who: `${classmate.first} ${classmate.last}`,
     av: "1f466",
     iconSrc: "xc/clown.png",
-    title: "Troublemaker",
+    title: FL_I18N.L("DEATH_AND_TROUBLEMAKER"),
     angry: true,
-    desc: `${any(ANTIC_WHEN)}, your classmate, ${classmate.first}, is ${anticsLine}.<br><br>What will you do?`,
+    desc: `${FL_I18N.L("DEATH_AND_YOUR_CLASSMATE_IS", { ANY: any(ANTIC_WHEN), FIRST: classmate.first, ANTICS_LINE: anticsLine })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     person: {
       look: classmate.look,
       g: classmate.g,
@@ -4839,72 +4885,72 @@ function anticsMake() {
     },
     choices: [
       [
-        `Laugh at ${objPronoun}`,
+        L("DEATH_AND_LAUGH_AT", { OBJ_PRONOUN: objPronoun }),
         () => {
           classmate.rel = clamp(classmate.rel + rint(3, 8));
           school.popularity = clamp(school.popularity + rint(0, 3));
           if (chance(0.2)) {
-            setTimeout(() => schoolTrouble(1, true, `laughing along with ${classmate.first}`), 0);
+            setTimeout(() => schoolTrouble(1, true, L("DEATH_AND_LAUGHING_ALONG_WITH", { FIRST: classmate.first })), 0);
             return fx(
               {
                 Happiness: 2,
               },
-              `I laughed at my classmate, ${classmate.first}'s, antics. My teacher caught me and sent me to the office.`,
+              L("DEATH_AND_I_LAUGHED_AT_MY_CLASSMATE", { FIRST: classmate.first }),
             );
           } else {
             return fx(
               {
                 Happiness: 3,
               },
-              `I laughed at my classmate, ${classmate.first}'s, antics.`,
+              L("DEATH_AND_I_LAUGHED_AT_MY_CLASSMATE_2", { FIRST: classmate.first }),
             );
           }
         },
       ],
-      [`Ignore ${possPronoun} antics`, () => `I ignored my classmate, ${classmate.first}'s, antics.`],
+      [L("DEATH_AND_IGNORE_ANTICS", { POSS_PRONOUN: possPronoun }), () => L("DEATH_AND_I_IGNORED_MY_CLASSMATE_S", { FIRST: classmate.first })],
       [
-        `Report ${objPronoun} to the principal`,
+        L("DEATH_AND_REPORT_TO_THE_PRINCIPAL", { OBJ_PRONOUN: objPronoun }),
         () => {
           classmate.rel = clamp(classmate.rel - rint(10, 20));
           school.popularity = clamp(school.popularity - rint(2, 6));
           if (chance(0.5)) {
             const count = rint(1, 5);
             return {
-              msg: `I reported my classmate, ${classmate.first}, to the principal. ${subjectCap} got suspended.`,
-              title: "Snitch",
-              text: `You visited the principal's office and reported your classmate, ${classmate.first}, for acting up in class.<br><br>The principal, ${principalName}, suspended ${objPronoun} for ${NUM_WORDS[count].toLowerCase()} day${count > 1 ? "s" : ""}.`,
+              msg: L("DEATH_AND_I_REPORTED_MY_CLASSMATE_TO_2", { FIRST: classmate.first, SUBJECT_CAP: subjectCap }),
+              title: FL_I18N.L("COWORKER_EVENTS_SNITCH"),
+              text: `${FL_I18N.L("DEATH_AND_YOU_VISITED_THE_PRINCIPAL_S", { FIRST: classmate.first })}<br><br>${FL_I18N.L("DEATH_AND_THE_PRINCIPAL_SUSPENDED_FOR_DAY", { PRINCIPAL_NAME: principalName, OBJ_PRONOUN: objPronoun, TO_LOWER_CASE: NUM_WORDS[count].toLowerCase(), VALUE: count > 1 ? "s" : "" })}`,
             };
           }
           return {
-            msg: `I reported my classmate, ${classmate.first}, to the principal for acting up in class.`,
-            title: "Snitch",
-            text: `You visited the principal's office and reported your classmate, ${classmate.first}, for acting up in class.<br><br>The principal, ${principalName}, said ${pSubject} would look into it.`,
+            msg: L("DEATH_AND_I_REPORTED_MY_CLASSMATE_TO_3", { FIRST: classmate.first }),
+            title: FL_I18N.L("COWORKER_EVENTS_SNITCH"),
+            text: `${FL_I18N.L("DEATH_AND_YOU_VISITED_THE_PRINCIPAL_S", { FIRST: classmate.first })}<br><br>${FL_I18N.L("DEATH_AND_THE_PRINCIPAL_SAID_WOULD_LOOK", { PRINCIPAL_NAME: principalName, P_SUBJECT: pSubject })}`,
           };
         },
       ],
       [
-        `Attack ${objPronoun}`,
+        FL_I18N.L("CRIME_AND_ATTACK", { OBJ_PRONOUN: objPronoun }),
         () => {
           classmate.rel = clamp(classmate.rel - rint(20, 35));
           const damage = rint(15, 95);
           const hit = any(KID_HITS);
           const target = any(ATTACK_TARGETS);
-          say(`I attacked my classmate, ${classmate.first}.`);
+          say(L("DEATH_AND_I_ATTACKED_MY_CLASSMATE", { FIRST: classmate.first }));
           setTimeout(
             () =>
               notice(
-                any(["Try me again", "Take that", "Not today"]),
-                `You ${hit} your classmate, ${classmate.first}'s, ${target}!`,
+                any([L("LIFE_AND_TRY_ME_AGAIN"), L("CRIME_AND_TAKE_THAT"), L("LIFE_AND_NOT_TODAY")]),
+                L("DEATH_AND_YOU_YOUR_CLASSMATE_S", { HIT: hit, FIRST: classmate.first, TARGET: target }),
                 () =>
                   assaultAfter(classmate.first, 0.3, () =>
-                    schoolTrouble(1, true, "attacking another student"),
+                    schoolTrouble(1, true, L("DEATH_AND_ATTACKING_ANOTHER_STUDENT")),
                   ),
                 true,
-                `<div class="ev-bars nb"><b>Damage</b><i><u style="width:${damage}%;background:#b3261e"></u></i></div>`,
+                `<div class="ev-bars nb"><b>${FL_I18N.L("ERA_ACTIVITIES_DAMAGE")}</b><i><u style="width:${damage}%;background:#b3261e"></u></i></div>`,
               ),
             0,
           );
-          return `I ${hit} my classmate, ${classmate.first}'s, ${target}.`;
+          return L("DEATH_AND_I_MY_CLASSMATE_S", { HIT: hit, FIRST: classmate.first, TARGET: target });
         },
       ],
     ],
@@ -4915,32 +4961,32 @@ function anticsMake() {
 // 20. CLUBS
 // =================================================================================================
 const CLUBS = [
-  ["art", "Art Club", "art", "club"],
-  ["astronomy", "Astronomy Club", "telescope", "club"],
-  ["badminton", "Badminton Team", "badminton", "team"],
-  ["baseball", "Baseball Team", "baseball", "team"],
-  ["basketball", "Basketball Team", "basketball", "team"],
-  ["cheer", "Cheerleading Team", "megaphone", "team"],
-  ["cs", "Computer Science Club", "computer", "club"],
-  ["xc", "Cross Country Team", "crosscountry", "team"],
-  ["cycling", "Cycling Club", "cycling", "club"],
-  ["dance", "Dance Club", "dance", "tryclub"],
-  ["drama", "Drama Club", "drama", "tryclub"],
-  ["football", "Football Team", "football", "team"],
-  ["language", "Foreign Language Club", "language", "club"],
-  ["habitat", "Habitat For Humanity", "habitat", "group"],
-  ["homeec", "Home Economics Club", "homeec", "club"],
-  ["hockey", "Ice Hockey Team", "hockey", "team"],
-  ["outdoors", "Outdoors Club", "outdoors", "club"],
-  ["rowing", "Rowing Team", "rowing", "team"],
-  ["skate", "Skateboarding Club", "skateboard", "club"],
-  ["soccer", "Soccer Team", "soccer", "team"],
-  ["swim", "Swim Team", "swim", "team"],
-  ["tennis", "Tennis Team", "tennis", "team"],
-  ["track", "Track Team", "track", "team"],
-  ["tutoring", "Tutoring Club", "tutoring", "club"],
-  ["volleyball", "Volleyball Team", "volleyball", "team"],
-  ["weights", "Weightlifting Club", "weights", "club"],
+  ["art", L("HEALTH_AND_ART_CLUB"), "art", "club"],
+  ["astronomy", L("DEATH_AND_ASTRONOMY_CLUB"), "telescope", "club"],
+  ["badminton", L("DEATH_AND_BADMINTON_TEAM"), "badminton", "team"],
+  ["baseball", L("DEATH_AND_BASEBALL_TEAM"), "baseball", "team"],
+  ["basketball", L("DEATH_AND_BASKETBALL_TEAM"), "basketball", "team"],
+  ["cheer", L("DEATH_AND_CHEERLEADING_TEAM"), "megaphone", "team"],
+  ["cs", L("DEATH_AND_COMPUTER_SCIENCE_CLUB"), "computer", "club"],
+  ["xc", L("DEATH_AND_CROSS_COUNTRY_TEAM"), "crosscountry", "team"],
+  ["cycling", L("DEATH_AND_CYCLING_CLUB"), "cycling", "club"],
+  ["dance", L("DEATH_AND_DANCE_CLUB"), "dance", "tryclub"],
+  ["drama", L("HEALTH_AND_DRAMA_CLUB"), "drama", "tryclub"],
+  ["football", L("DEATH_AND_FOOTBALL_TEAM"), "football", "team"],
+  ["language", L("DEATH_AND_FOREIGN_LANGUAGE_CLUB"), "language", "club"],
+  ["habitat", L("DEATH_AND_HABITAT_FOR_HUMANITY"), "habitat", "group"],
+  ["homeec", L("DEATH_AND_HOME_ECONOMICS_CLUB"), "homeec", "club"],
+  ["hockey", L("DEATH_AND_ICE_HOCKEY_TEAM"), "hockey", "team"],
+  ["outdoors", L("DEATH_AND_OUTDOORS_CLUB"), "outdoors", "club"],
+  ["rowing", L("DEATH_AND_ROWING_TEAM"), "rowing", "team"],
+  ["skate", L("DEATH_AND_SKATEBOARDING_CLUB"), "skateboard", "club"],
+  ["soccer", L("DEATH_AND_SOCCER_TEAM"), "soccer", "team"],
+  ["swim", L("HEALTH_AND_SWIM_TEAM"), "swim", "team"],
+  ["tennis", L("DEATH_AND_TENNIS_TEAM"), "tennis", "team"],
+  ["track", L("DEATH_AND_TRACK_TEAM"), "track", "team"],
+  ["tutoring", L("DEATH_AND_TUTORING_CLUB"), "tutoring", "club"],
+  ["volleyball", L("DEATH_AND_VOLLEYBALL_TEAM"), "volleyball", "team"],
+  ["weights", L("DEATH_AND_WEIGHTLIFTING_CLUB"), "weights", "club"],
 ];
 const clubBy = (id) => CLUBS.find((club) => club[0] === id);
 const athleticism = () => (state.talent === "sports" ? 100 : (state.athl ??= rint(15, 90)));
@@ -4948,12 +4994,12 @@ const teamOdds = (skill, health) =>
   skill >= 100 ? 1 : Math.min(0.98, 0.05 + skill * 0.0085 + health * 0.001);
 const clubSub = (club) =>
   club[3] === "team"
-    ? `Try out for the ${club[1].replace(/ Team$/, "").toLowerCase()} team`
+    ? L("DEATH_AND_TRY_OUT_FOR_THE_TEAM", { TO_LOWER_CASE: club[1].replace(/ Team$/, "").toLowerCase() })
     : club[3] === "tryclub"
-      ? `Try out for the ${club[1]}`
+      ? L("DEATH_AND_TRY_OUT_FOR_THE", { CLUB: club[1] })
       : club[3] === "group"
-        ? `Join ${club[1]}`
-        : `Join the ${club[1]}`;
+        ? FL_I18N.L("DEATH_AND_JOIN", { CLUB: club[1] })
+        : L("DEATH_AND_JOIN_THE", { CLUB: club[1] });
 const schoolClubs = (school) => {
   school.clubs ||= CLUBS.filter((club) => club[0] === "habitat" || chance(0.8)).map((club) => club[0]);
   if (!school.clubs.includes("basketball")) {
@@ -4971,12 +5017,12 @@ function joinClub(id, extra) {
     hours: entry[3] === "team" ? rint(6, 12) : rint(2, 5),
   };
   say(
-    `I joined ${entry[3] === "team" ? "the " : entry[3] === "group" ? "" : "the "}${entry[1]}${extra ? " " + extra : ""}.`,
+    FL_I18N.L("DEATH_AND_I_JOINED", { VALUE: entry[3] === "team" ? "the " : entry[3] === "group" ? "" : "the ", ENTRY: entry[1], VALUE_2: extra ? " " + extra : "" }),
   );
   screen.classList.remove("open");
   notice(
-    "Everyone needs a hobby",
-    `You have joined ${entry[3] === "group" ? "" : "the "}${entry[1]} at your ${school.college ? (school.prog === "uni" ? "university" : "school") : "high school"}!`,
+    L("DEATH_AND_EVERYONE_NEEDS_A_HOBBY"),
+    L("DEATH_AND_YOU_HAVE_JOINED_AT_YOUR", { VALUE: entry[3] === "group" ? "" : "the ", ENTRY: entry[1], VALUE_2: school.college ? (school.prog === "uni" ? "university" : "school") : L("DEATH_AND_HIGH_SCHOOL") }),
     null,
     true,
   );
@@ -4986,7 +5032,7 @@ function openClubs() {
   if (!isHS() && (!school || !school.college) && (!school || school.level !== "Middle School")) {
     return openSchool();
   }
-  sTitle.textContent = "ACTIVITIES";
+  sTitle.textContent = FL_I18N.L("TIMBER_METALS_ACTIVITIES");
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSchool;
   const clubs = schoolClubs(school)
@@ -5009,16 +5055,16 @@ function clubCard(id) {
   const isTryout = club[3] === "team" || club[3] === "tryclub";
   if (school.club) {
     return notice(
-      "Activities",
-      `You're already in ${clubBy(school.club.id)[1]}. Quit it first to join something else.`,
+      FL_I18N.L("GAME_HTML_ACTIVITIES"),
+      L("DEATH_AND_YOU_RE_ALREADY_IN_QUIT", { CLUB_BY: clubBy(school.club.id)[1] }),
       null,
       true,
     );
   }
   if (school.clubBan === state.age) {
     return notice(
-      "Activities",
-      "You were kicked out of an activity this year. Bring your grades up first!",
+      FL_I18N.L("GAME_HTML_ACTIVITIES"),
+      L("DEATH_AND_YOU_WERE_KICKED_OUT_OF"),
       null,
       true,
     );
@@ -5027,20 +5073,20 @@ function clubCard(id) {
   const athletic = athleticism();
   const health = state.stats.Health;
   jCard({
-    tag: "Education",
+    tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
     iconSrc: `xc/${club[2]}.png`,
     title: club[1],
     close: true,
-    lead: `${clubSub(club)} today!`,
+    lead: FL_I18N.L("DEATH_AND_TODAY", { CLUB_SUB: clubSub(club) }),
     bars: isTeam
       ? [
-          ["Your Athleticism", athletic],
-          ["Your Health", health],
+          [L("LIFE_AND_YOUR_ATHLETICISM"), athletic],
+          [L("MY_JOB_YOUR_HEALTH"), health],
         ]
       : [],
     choices: [
       [
-        isTeam ? "Try out for the team" : isTryout ? "Try out" : "Join",
+        isTeam ? L("DEATH_AND_TRY_OUT_FOR_THE_TEAM_2") : isTryout ? L("MILEV_SEALS_TRY_OUT") : FL_I18N.L("KID_EVENTS_JOIN"),
         () => {
           if (
             !isTryout ||
@@ -5052,11 +5098,11 @@ function clubCard(id) {
           ) {
             return joinClub(id);
           }
-          say(`I tried out for the ${club[1]}, but I didn't make it.`);
+          say(L("DEATH_AND_I_TRIED_OUT_FOR_THE", { CLUB: club[1] }));
           screen.classList.remove("open");
           notice(
-            "Cut",
-            `You didn't make the ${club[1].replace(/ (Team|Club)$/, "").toLowerCase()} ${club[3] === "team" ? "team" : "club"}. Better luck next year!`,
+            FL_I18N.L("TIMBER_METALS_CUT"),
+            L("DEATH_AND_YOU_DIDN_T_MAKE_THE", { TO_LOWER_CASE: club[1].replace(/ (Team|Club)$/, "").toLowerCase(), VALUE: club[3] === "team" ? "team" : "club" }),
             null,
             true,
           );
@@ -5070,7 +5116,12 @@ function myClubCard() {
   const membership = school.club;
   const club = clubBy(membership.id);
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="clX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${document.getElementById("pname").textContent}</span><span class="kind">You</span></div>\n      <h4><img src="xc/${club[2]}.png"><span>${club[1]}</span></h4>\n      <table class="jc jc-left"><tbody><tr><td><b>Activity:</b> ${club[1]}</td></tr><tr><td><b>Status:</b> ${membership.years >= 2 && club[3] === "team" ? "Starter" : "Member"}</td></tr>\n        <tr><td><b>Years in Activity:</b> ${membership.years}</td></tr><tr><td><b>Weekly Hours:</b> ${membership.hours}</td></tr></tbody></table>\n      <button class="jm-apply ev-btn" id="clQuit">Quit the group</button></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="clX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${document.getElementById("pname").textContent}</span><span class="kind">${FL_I18N.L("JOBS_AND_YOU")}</span></div>
+      <h4><img src="xc/${club[2]}.png"><span>${club[1]}</span></h4>
+      <table class="jc jc-left"><tbody><tr><td><b>${FL_I18N.L("DEATH_AND_ACTIVITY")}</b> ${club[1]}</td></tr><tr><td><b>${FL_I18N.L("JOBS_AND_STATUS")}</b> ${membership.years >= 2 && club[3] === "team" ? FL_I18N.L("DEATH_AND_STARTER") : FL_I18N.L("DEATH_AND_MEMBER")}</td></tr>
+        <tr><td><b>${FL_I18N.L("DEATH_AND_YEARS_IN_ACTIVITY")}</b> ${membership.years}</td></tr><tr><td><b>${FL_I18N.L("DEATH_AND_WEEKLY_HOURS")}</b> ${membership.hours}</td></tr></tbody></table>
+      <button class="jm-apply ev-btn" id="clQuit">${FL_I18N.L("DEATH_AND_QUIT_THE_GROUP")}</button></div>`;
   ev.querySelector("canvas.ev-av")
     .getContext("2d")
     .drawImage(document.querySelector(".phone > .profile canvas.avatar"), 0, 0);
@@ -5086,14 +5137,14 @@ function myClubCard() {
   document.getElementById("clQuit").onclick = () => {
     close();
     iosConfirm(
-      "Confirm",
-      `Are you sure you want to quit ${club[3] === "group" ? "" : "the "}${club[1]}?`,
+      FL_I18N.L("JOBS_AND_CONFIRM"),
+      L("DEATH_AND_ARE_YOU_SURE_YOU_WANT_2", { VALUE: club[3] === "group" ? "" : "the ", CLUB: club[1] }),
       () => {
         const article = club[3] === "group" ? "" : "the ";
         school.club = null;
-        say(`I quit ${article}${club[1]}.`);
+        say(FL_I18N.L("DEATH_AND_I_QUIT", { ARTICLE: article, CLUB: club[1] }));
         screen.classList.remove("open");
-        notice("Quitter", `You quit ${article}${club[1]}.`, null, true);
+        notice(FL_I18N.L("DEATH_AND_QUITTER"), L("DEATH_AND_YOU_QUIT", { ARTICLE: article, CLUB: club[1] }), null, true);
       },
     );
   };
@@ -5111,10 +5162,10 @@ function encourageMake() {
     plain: true,
     iconSrc: `xc/${club[2]}.png`,
     title: club[1],
-    desc: `Some friends that you ${freshman ? "are starting high school" : "go to school"} with are encouraging you to ${club[3] === "team" ? "try out for" : "join"} ${club[3] === "group" ? "" : "the "}${club[1]} with them.<br><br>What will you do?`,
+    desc: `${FL_I18N.L("DEATH_AND_SOME_FRIENDS_THAT_YOU_WITH", { L: freshman ? L("DEATH_AND_ARE_STARTING_HIGH_SCHOOL") : L("DEATH_AND_GO_TO_SCHOOL"), L_2: club[3] === "team" ? L("DEATH_AND_TRY_OUT_FOR") : "join", VALUE: club[3] === "group" ? "" : "the ", CLUB: club[1] })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
       [
-        (club[3] === "team" ? "Try out" : "Join the group") + " with them",
+        (club[3] === "team" ? L("MILEV_SEALS_TRY_OUT") : L("DEATH_AND_JOIN_THE_GROUP")) + FL_I18N.L("DEATH_AND_WITH_THEM"),
         () => {
           if (club[3] !== "team" || chance(teamOdds(athleticism(), state.stats.Health))) {
             school.club = {
@@ -5123,22 +5174,22 @@ function encourageMake() {
               hours: club[3] === "team" ? rint(6, 12) : rint(2, 5),
             };
             return {
-              msg: `I joined ${club[3] === "group" ? "" : "the "}${club[1]} with my friends.`,
-              title: "Everyone needs a hobby",
-              text: `You have joined ${club[3] === "group" ? "" : "the "}${club[1]} at your high school!`,
+              msg: L("DEATH_AND_I_JOINED_WITH_MY_FRIENDS", { VALUE: club[3] === "group" ? "" : "the ", CLUB: club[1] }),
+              title: L("DEATH_AND_EVERYONE_NEEDS_A_HOBBY"),
+              text: L("DEATH_AND_YOU_HAVE_JOINED_AT_YOUR_2", { VALUE: club[3] === "group" ? "" : "the ", CLUB: club[1] }),
             };
           }
           return {
-            msg: `I tried out for the ${club[1]} with my friends, but I didn't make it.`,
-            title: "Cut",
-            text: `You tried out for the ${club[1]} with your friends, but you didn't make it.`,
+            msg: L("DEATH_AND_I_TRIED_OUT_FOR_THE_2", { CLUB: club[1] }),
+            title: FL_I18N.L("TIMBER_METALS_CUT"),
+            text: L("DEATH_AND_YOU_TRIED_OUT_FOR_THE", { CLUB: club[1] }),
           };
         },
       ],
       [
-        "I'm not interested in that",
+        L("LIFE_AND_I_M_NOT_INTERESTED_IN"),
         () =>
-          `I told my friends I wasn't interested in joining ${club[3] === "group" ? "" : "the "}${club[1]}.`,
+          L("DEATH_AND_I_TOLD_MY_FRIENDS_I", { VALUE: club[3] === "group" ? "" : "the ", CLUB: club[1] }),
       ],
     ],
   };
@@ -5156,13 +5207,13 @@ ageBtnEl.addEventListener("click", () => {
   if (school.grades < 30 && chance(0.6)) {
     school.club = null;
     school.clubBan = state.age;
-    say(`I was kicked out of ${club[3] === "group" ? "" : "the "}${club[1]} because of my bad grades.`);
+    say(L("DEATH_AND_I_WAS_KICKED_OUT_OF", { VALUE: club[3] === "group" ? "" : "the ", CLUB: club[1] }));
     return setTimeout(
       () =>
         queuePopup(() =>
           notice(
-            "Kicked out",
-            `You were kicked out of ${club[3] === "group" ? "" : "the "}${club[1]} because your grades are too low!`,
+            L("DEATH_AND_KICKED_OUT"),
+            L("DEATH_AND_YOU_WERE_KICKED_OUT_OF_2", { VALUE: club[3] === "group" ? "" : "the ", CLUB: club[1] }),
           ),
         ),
       400,
@@ -5178,63 +5229,63 @@ ageBtnEl.addEventListener("click", () => {
 });
 const FIELD_TRIPS = [
   [
-    "a local art collective that's become famous for its provocative works of art",
-    "some people think urinals can be priceless art",
+    L("DEATH_AND_A_LOCAL_ART_COLLECTIVE_THAT"),
+    L("DEATH_AND_SOME_PEOPLE_THINK_URINALS_CAN"),
   ],
-  ["the natural history museum", "a Tyrannosaurus rex had arms too short to scratch its own nose"],
-  ["a dairy farm", "a cow can produce over six gallons of milk a day"],
-  ["the city aquarium", "an octopus has three hearts"],
-  ["a chocolate factory", "it takes about 400 cocoa beans to make a pound of chocolate"],
-  ["the planetarium", "a day on Venus is longer than its year"],
-  ["the state capitol building", "laws take a really, really long time to pass"],
-  ["a recycling plant", "aluminum cans can be recycled forever"],
-  ["the science center", "lightning is five times hotter than the surface of the sun"],
-  ["a historic battlefield", "more soldiers died from disease than from battle"],
-  ["the local zoo", "flamingos are pink because of what they eat"],
-  ["a water treatment plant", "you have probably drunk water a dinosaur once drank"],
+  [L("DEATH_AND_THE_NATURAL_HISTORY_MUSEUM"), L("DEATH_AND_A_TYRANNOSAURUS_REX_HAD_ARMS")],
+  [L("DEATH_AND_A_DAIRY_FARM"), L("DEATH_AND_A_COW_CAN_PRODUCE_OVER")],
+  [L("DEATH_AND_THE_CITY_AQUARIUM"), L("DEATH_AND_AN_OCTOPUS_HAS_THREE_HEARTS")],
+  [L("DEATH_AND_A_CHOCOLATE_FACTORY"), L("DEATH_AND_IT_TAKES_ABOUT_400_COCOA")],
+  [L("DEATH_AND_THE_PLANETARIUM"), L("DEATH_AND_A_DAY_ON_VENUS_IS")],
+  [L("DEATH_AND_THE_STATE_CAPITOL_BUILDING"), L("DEATH_AND_LAWS_TAKE_A_REALLY_REALLY")],
+  [L("DEATH_AND_A_RECYCLING_PLANT"), L("DEATH_AND_ALUMINUM_CANS_CAN_BE_RECYCLED")],
+  [L("DEATH_AND_THE_SCIENCE_CENTER"), L("DEATH_AND_LIGHTNING_IS_FIVE_TIMES_HOTTER")],
+  [L("DEATH_AND_A_HISTORIC_BATTLEFIELD"), L("DEATH_AND_MORE_SOLDIERS_DIED_FROM_DISEASE")],
+  [L("DEATH_AND_THE_LOCAL_ZOO"), L("DEATH_AND_FLAMINGOS_ARE_PINK_BECAUSE_OF")],
+  [L("DEATH_AND_A_WATER_TREATMENT_PLANT"), L("DEATH_AND_YOU_HAVE_PROBABLY_DRUNK_WATER")],
 ];
 function fieldTripMake() {
   const school = state.school;
   const teacher = school.faculty.find((member) => member.role === "Teacher") || school.faculty[0];
   const [goofTrip, goodTrip] = any(FIELD_TRIPS);
   teacher.g;
-  this.kind = "School";
+  this.kind = FL_I18N.L("JOBS_SCHOOL");
   return {
     who: teacher.title,
     av: "1f469",
     iconSrc: "xc/bus.png",
-    title: "Field Trip",
+    title: L("KID_EVENTS_FIELD_TRIP"),
     person: {
       look: teacher.look,
       g: teacher.g,
       age: personAge(teacher),
     },
-    desc: `Your teacher, ${teacher.title}, is taking the class on a field trip to ${goofTrip}.<br><br>What will you do?`,
+    desc: `${FL_I18N.L("DEATH_AND_YOUR_TEACHER_IS_TAKING_THE", { TITLE: teacher.title, GOOF_TRIP: goofTrip })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
       [
-        "Goof off",
+        L("DEATH_AND_GOOF_OFF"),
         () => {
           school.grades = clamp(school.grades - rint(1, 4));
           teacher.rel = clamp(teacher.rel - rint(2, 6));
           if (chance(0.25)) {
-            setTimeout(() => schoolTrouble(1, true, "goofing off on a field trip"), 0);
+            setTimeout(() => schoolTrouble(1, true, L("DEATH_AND_GOOFING_OFF_ON_A_FIELD")), 0);
             return fx(
               {
                 Happiness: 3,
               },
-              `I goofed off during my class field trip to ${goofTrip}, and my teacher sent me to the principal.`,
+              L("DEATH_AND_I_GOOFED_OFF_DURING_MY", { GOOF_TRIP: goofTrip }),
             );
           } else {
             return {
-              msg: `I goofed off during my class field trip to ${goofTrip}.`,
-              title: "Class clown",
-              text: `You goofed off during your class field trip to ${goofTrip}.`,
+              msg: L("DEATH_AND_I_GOOFED_OFF_DURING_MY_2", { GOOF_TRIP: goofTrip }),
+              title: L("DEATH_AND_CLASS_CLOWN"),
+              text: L("DEATH_AND_YOU_GOOFED_OFF_DURING_YOUR", { GOOF_TRIP: goofTrip }),
             };
           }
         },
       ],
       [
-        "Stay home",
+        L("KID_EVENTS_STAY_HOME"),
         () => {
           school.grades = clamp(school.grades - rint(0, 2));
           fx(
@@ -5244,29 +5295,29 @@ function fieldTripMake() {
             "",
           );
           return {
-            msg: `I stayed home instead of going on my class field trip to ${goofTrip}.`,
-            title: "Day off",
-            text: `You stayed home instead of going on your class field trip to ${goofTrip}.`,
+            msg: L("DEATH_AND_I_STAYED_HOME_INSTEAD_OF", { GOOF_TRIP: goofTrip }),
+            title: L("DEATH_AND_DAY_OFF"),
+            text: L("DEATH_AND_YOU_STAYED_HOME_INSTEAD_OF", { GOOF_TRIP: goofTrip }),
           };
         },
       ],
       [
-        "Pay attention",
+        L("KID_SOCIAL_PAY_ATTENTION"),
         () => {
           school.grades = clamp(school.grades + rint(3, 8));
           teacher.rel = clamp(teacher.rel + rint(2, 5));
           state.stats.Smarts = clamp(state.stats.Smarts + rint(1, 2));
           renderStats();
           return {
-            msg: `I paid attention during my class field trip to ${goofTrip}. I learned that ${goodTrip}.`,
-            title: "Learned something new",
-            text: `You paid attention during your class field trip to ${goofTrip}.<br><br>You learned that ${goodTrip}.`,
-            bar: ["Grades", school.grades],
+            msg: L("DEATH_AND_I_PAID_ATTENTION_DURING_MY", { GOOF_TRIP: goofTrip, GOOD_TRIP: goodTrip }),
+            title: L("DEATH_AND_LEARNED_SOMETHING_NEW"),
+            text: `${FL_I18N.L("DEATH_AND_YOU_PAID_ATTENTION_DURING_YOUR", { GOOF_TRIP: goofTrip })}<br><br>${FL_I18N.L("DEATH_AND_YOU_LEARNED_THAT", { GOOD_TRIP: goodTrip })}`,
+            bar: [FL_I18N.L("JOBS_AND_GRADES"), school.grades],
           };
         },
       ],
       [
-        "Socialize",
+        FL_I18N.L("DEATH_AND_SOCIALIZE"),
         () => {
           school.popularity = clamp(school.popularity + rint(3, 8));
           fx(
@@ -5276,10 +5327,10 @@ function fieldTripMake() {
             "",
           );
           return {
-            msg: `I socialized with my classmates during our field trip to ${goofTrip}.`,
-            title: "Social butterfly",
-            text: `You spent your class field trip to ${goofTrip} socializing with your classmates.`,
-            bar: ["Popularity", school.popularity],
+            msg: L("DEATH_AND_I_SOCIALIZED_WITH_MY_CLASSMATES", { GOOF_TRIP: goofTrip }),
+            title: L("DEATH_AND_SOCIAL_BUTTERFLY"),
+            text: L("DEATH_AND_YOU_SPENT_YOUR_CLASS_FIELD", { GOOF_TRIP: goofTrip }),
+            bar: [FL_I18N.L("WAR_AND_POPULARITY"), school.popularity],
           };
         },
       ],
@@ -5297,15 +5348,15 @@ function educationPopup(school, level) {
         setTimeout(done, 500);
       } else {
         jCard({
-          tag: "Education",
+          tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
           iconSrc: `school/${level.logo || level.ico}.png`,
           title: level.name,
-          lead: `You are starting ${level.name.toLowerCase()}.`,
+          lead: L("DEATH_AND_YOU_ARE_STARTING", { TO_LOWER_CASE: level.name.toLowerCase() }),
           rows: [
-            ["School", school.name],
-            ["Type", school.type],
-            ["Level", level.name],
-            ["Years", level.max - level.min + 1],
+            [FL_I18N.L("JOBS_SCHOOL"), school.name],
+            [FL_I18N.L("MINING_AND_TYPE"), school.type],
+            [FL_I18N.L("DEATH_AND_LEVEL"), level.name],
+            [FL_I18N.L("WAR_AND_YEARS"), level.max - level.min + 1],
           ],
           ok: () => {},
         });
@@ -5318,28 +5369,28 @@ EVENTS.push(
   {
     min: 6,
     max: 17,
-    kind: "Classmate",
+    kind: FL_I18N.L("SALON_SURGERY_CLASSMATE"),
     school: true,
     make: anticsMake,
   },
   {
     min: 6,
     max: 17,
-    kind: "Classmate",
+    kind: FL_I18N.L("SALON_SURGERY_CLASSMATE"),
     school: true,
     make: anticsMake,
   },
   {
     min: 6,
     max: 17,
-    kind: "School",
+    kind: FL_I18N.L("JOBS_SCHOOL"),
     school: true,
     make: fieldTripMake,
   },
   {
     min: 14,
     max: 17,
-    kind: "Education",
+    kind: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
     school: true,
     ok: () => isHS() && !state.school.club,
     make: encourageMake,
@@ -5369,7 +5420,7 @@ ageBtnEl.addEventListener("click", () => {
     if (total >= 5 && !school.stressNote) {
       school.stressNote = true;
       say(
-        `Juggling ${state.job ? "my job" : ""}${state.job && school.club ? " and " : ""}${school.club ? "extracurriculars" : ""} with school stressed me out, and my grades slipped.`,
+        L("DEATH_AND_JUGGLING_WITH_SCHOOL_STRESSED_ME", { VALUE: state.job ? L("MY_JOB_MY_JOB") : "", VALUE_2: state.job && school.club ? " and " : "", VALUE_3: school.club ? "extracurriculars" : "" }),
       );
     }
     school.studied = 0;
@@ -5391,20 +5442,20 @@ ageBtnEl.addEventListener("click", () => {
     ) {
       school.heldBack = true;
       school.absent = 0;
-      say(`I didn't graduate from ${school.name} on time because I skipped too much school.`);
+      say(L("DEATH_AND_I_DIDN_T_GRADUATE_FROM", { NAME: school.name }));
       queuePopup(() =>
         eduCard({
           icon: "1f393",
-          title: "Held Back",
-          lead: `You missed too much school to graduate from ${school.name} on time. You'll have to finish another year.`,
+          title: L("DEATH_AND_HELD_BACK"),
+          lead: L("DEATH_AND_YOU_MISSED_TOO_MUCH_SCHOOL", { NAME: school.name }),
           rows: [
-            ["Reason", "Too many absences"],
-            ["Graduation", "Next year"],
+            [FL_I18N.L("WAR_AND_REASON"), L("DEATH_AND_TOO_MANY_ABSENCES")],
+            [FL_I18N.L("DEATH_AND_GRADUATION"), L("ACCOUNT_MARKET_NEXT_YEAR")],
           ],
         }),
       );
     } else if (school && !level) {
-      say(`I graduated from ${school.level.toLowerCase()} at ${school.name}!`);
+      say(L("DEATH_AND_I_GRADUATED_FROM_AT", { TO_LOWER_CASE: school.level.toLowerCase(), NAME: school.name }));
       state.graduated = true;
       state.school = null;
       recordSchool(school);
@@ -5420,7 +5471,7 @@ ageBtnEl.addEventListener("click", () => {
     const expelled = state.expelled;
     state.expelled = null;
     if (school) {
-      say(`I graduated from ${school.level.toLowerCase()}.`);
+      say(L("DEATH_AND_I_GRADUATED_FROM", { TO_LOWER_CASE: school.level.toLowerCase() }));
       recordSchool(school);
     }
     state.school = newSchool(school ? school.type : expelled ? expelled.type : null);
@@ -5431,8 +5482,8 @@ ageBtnEl.addEventListener("click", () => {
     }
     say(
       expelled
-        ? `After being expelled from ${expelled.from}, I got a fresh start at ${state.school.name}.`
-        : `I started ${level.name.toLowerCase()} at ${state.school.name}${state.school.type === "Public" ? "" : `, ${state.school.type === "Private" ? "a private" : state.school.type === "All-Girls" ? "an all-girls" : "an all-boys"} school`}.`,
+        ? L("DEATH_AND_AFTER_BEING_EXPELLED_FROM_I", { FROM: expelled.from, NAME: state.school.name })
+        : L("DEATH_AND_I_STARTED_AT", { TO_LOWER_CASE: level.name.toLowerCase(), NAME: state.school.name, VALUE: state.school.type === "Public" ? "" : `, ${state.school.type === "Private" ? "a private" : state.school.type === "All-Girls" ? L("DEATH_AND_AN_ALL_GIRLS") : L("DEATH_AND_AN_ALL_BOYS")} school` }),
     );
     educationPopup(state.school, level);
   }
@@ -5441,18 +5492,18 @@ ageBtnEl.addEventListener("click", () => {
     state.uni = null;
     state.degree = uni.major;
     state.stats.Smarts = clamp(state.stats.Smarts + rint(3, 8));
-    say(`I graduated from ${uni.name} with a degree in ${uni.major}!`);
+    say(L("DEATH_AND_I_GRADUATED_FROM_WITH_A", { NAME: uni.name, MAJOR: uni.major }));
     setTimeout(
       () =>
         whenClear(() =>
           jCard({
-            tag: "Education",
+            tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
             iconSrc: "school/grad-cap.png",
-            title: "Graduation",
-            lead: `You graduated from ${uni.name} with a degree in ${uni.major}!`,
+            title: FL_I18N.L("DEATH_AND_GRADUATION"),
+            lead: L("DEATH_AND_YOU_GRADUATED_FROM_WITH_A", { NAME: uni.name, MAJOR: uni.major }),
             rows: [
-              ["University", uni.name],
-              ["Major", uni.major],
+              [FL_I18N.L("JOBS_UNIVERSITY"), uni.name],
+              [FL_I18N.L("JOBS_MAJOR"), uni.major],
             ],
             ok: () => {},
           }),

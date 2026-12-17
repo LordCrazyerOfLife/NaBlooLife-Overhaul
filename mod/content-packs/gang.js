@@ -21,7 +21,7 @@ que el usuario diga "es mio" no cuenta.
 (() => {
   "use strict";
   const T = (en) => en;
-  const CAREER = T("Gang Bang", "Gang Bang", "Gang Bang"); // nombre de la carrera (cambiar acá)
+  const CAREER = T(L("MODS_GANG_BANG"), L("MODS_GANG_BANG"), L("MODS_GANG_BANG")); // nombre de la carrera (cambiar acá)
   const ICON = "special/gangbang.png";
   // Screen effect functions for gang shootouts
   let screenShakeActive = false;
@@ -77,40 +77,40 @@ que el usuario diga "es mio" no cuenta.
   // Nombres de pandillas que eligió el usuario. Su gente es 100% ficticia (generada al unirte), sin personas reales.
   // nation: folk (azul/negro, lado derecho) | people (rojo/negro, lado izquierdo) | indie (cliques sin alianza). Como en Chicago.
   const GANGS = [
-    { name: "Gangster Disciples", short: "GDs", icon: E("1f48e"), nation: "folk" },
-    { name: "Black Disciples", short: "BDs", icon: E("1f5a4"), nation: "folk" },
-    { name: "Slime Gang", short: "Slime", icon: E("1f40d"), nation: "indie" },
-    { name: "Toss Gang", short: "Toss", icon: E("1f3b2"), nation: "indie" },
+    { name: L("GANG_GANGSTER_DISCIPLES"), short: "GDs", icon: E("1f48e"), nation: "folk" },
+    { name: L("GANG_BLACK_DISCIPLES"), short: "BDs", icon: E("1f5a4"), nation: "folk" },
+    { name: L("GANG_SLIME_GANG"), short: FL_I18N.L("GANG_SLIME"), icon: E("1f40d"), nation: "indie" },
+    { name: L("GANG_TOSS_GANG"), short: FL_I18N.L("GANG_TOSS"), icon: E("1f3b2"), nation: "indie" },
     { name: "95 Mob", short: "95", icon: E("1f4af"), nation: "indie" },
-    { name: "Bloodhounds", short: "Hounds", icon: E("1f415"), nation: "indie" },
-    { name: "Vice Lords", short: "VLs", icon: E("1f451"), nation: "people" },
-    { name: "Latin Kings", short: "Kings", icon: E("1f981"), nation: "people" },
-    { name: "Black P Stones", short: "Stones", icon: E("1f3d4-fe0f"), nation: "people" },
-    { name: "Four Corner Hustlers", short: "4CH", icon: E("1f4b5"), nation: "people" },
+    { name: FL_I18N.L("GANG_BLOODHOUNDS"), short: FL_I18N.L("GANG_HOUNDS"), icon: E("1f415"), nation: "indie" },
+    { name: L("GANG_VICE_LORDS"), short: "VLs", icon: E("1f451"), nation: "people" },
+    { name: L("GANG_LATIN_KINGS"), short: FL_I18N.L("MUSICIAN_KINGS"), icon: E("1f981"), nation: "people" },
+    { name: L("GANG_BLACK_P_STONES"), short: FL_I18N.L("GANG_STONES"), icon: E("1f3d4-fe0f"), nation: "people" },
+    { name: L("GANG_FOUR_CORNER_HUSTLERS"), short: "4CH", icon: E("1f4b5"), nation: "people" },
   ];
 
   // ---------------------------------------------------------------- la gente de la pandilla (ficticia)
   const ROLES = {
     og: { t: T("OG", "OG", "OG"), icon: E("1f474"), age: [34, 55] },
-    big: { t: T("Big Homie", "Big Homie", "Big Homie"), icon: E("1f60e"), age: [24, 34] },
-    homie: { t: T("Homie", "Homie", "Parça"), icon: E("1f468"), age: [18, 28] },
-    lil: { t: T("Lil Homie", "Lil Homie", "Pivete"), icon: E("1f466"), age: [13, 17] },
-    rapper: { t: T("Rapper", "Rapero", "Rapper"), icon: E("1f3a4"), age: [18, 27] },
-    hustler: { t: T("Hustler", "Buscavidas", "Corre-certo"), icon: E("1f4b5"), age: [19, 35] },
+    big: { t: T(L("GANG_BIG_HOMIE"), L("GANG_BIG_HOMIE"), L("GANG_BIG_HOMIE")), icon: E("1f60e"), age: [24, 34] },
+    homie: { t: T(FL_I18N.L("GANG_HOMIE"), FL_I18N.L("GANG_HOMIE"), "Parça"), icon: E("1f468"), age: [18, 28] },
+    lil: { t: T(L("GANG_LIL_HOMIE"), L("GANG_LIL_HOMIE"), FL_I18N.L("GANG_PIVETE")), icon: E("1f466"), age: [13, 17] },
+    rapper: { t: T(FL_I18N.L("RELATIONSHIPS_AND_RAPPER"), FL_I18N.L("GANG_RAPERO"), FL_I18N.L("RELATIONSHIPS_AND_RAPPER")), icon: E("1f3a4"), age: [18, 27] },
+    hustler: { t: T(FL_I18N.L("GANG_HUSTLER"), FL_I18N.L("GANG_BUSCAVIDAS"), "Corre-certo"), icon: E("1f4b5"), age: [19, 35] },
   };
   const CREW_SHAPE = ["og", "og", "big", "big", "homie", "homie", "homie", "lil", "lil", "rapper", "hustler"];
   const NICKS = [
-    "Lil Dre", "Big Moe", "Tooky", "Peanut", "Scrap", "Stacks", "Juju", "Ghost", "Bam", "Lil Ced", "Pooh", "Duke",
-    "Man Man", "Ray Ray", "Boo", "Spook", "Lil Mike", "Big Rell", "Tank", "Fresh", "Lil Bit", "June", "T-Bone", "Dooley",
-    "Smurf", "Nephew", "Pudge", "Cash", "Lil Twin", "Big Twin", "Quez", "Deuce", "Shorty", "Bandit", "Pharaoh", "Slim",
-    "Big Lou", "Rico", "Kilo", "Trey Dog", "Mookie", "Boogie", "Tay", "Zay",
+    L("GANG_LIL_DRE"), L("GANG_BIG_MOE"), FL_I18N.L("GANG_TOOKY"), FL_I18N.L("22B_NIGHTLIFE_PEANUT"), FL_I18N.L("HOUSING_CARS_SCRAP"), FL_I18N.L("GANG_STACKS"), FL_I18N.L("22B_NIGHTLIFE_JUJU"), FL_I18N.L("CARS_GHOST"), FL_I18N.L("GANG_BAM"), L("GANG_LIL_CED"), FL_I18N.L("GANG_POOH"), FL_I18N.L("SETUP_AND_DUKE"),
+    L("GANG_MAN_MAN"), L("GANG_RAY_RAY"), FL_I18N.L("GANG_BOO"), FL_I18N.L("GANG_SPOOK"), L("GANG_LIL_MIKE"), L("GANG_BIG_RELL"), FL_I18N.L("CRIME_AND_TANK"), FL_I18N.L("ERA_ACTIVITIES_FRESH"), L("GANG_LIL_BIT"), FL_I18N.L("SOCIAL_ACCOUNTS_JUNE"), "T-Bone", FL_I18N.L("GANG_DOOLEY"),
+    FL_I18N.L("GANG_SMURF"), FL_I18N.L("FAMILY_TREE_NEPHEW"), FL_I18N.L("GANG_PUDGE"), FL_I18N.L("GAME_HTML_CASH"), L("GANG_LIL_TWIN"), L("GANG_BIG_TWIN"), FL_I18N.L("GANG_QUEZ"), FL_I18N.L("GANG_DEUCE"), FL_I18N.L("GANG_SHORTY"), FL_I18N.L("22B_NIGHTLIFE_BANDIT"), FL_I18N.L("GANG_PHARAOH"), FL_I18N.L("CRIME_AND_SLIM"),
+    L("GANG_BIG_LOU"), FL_I18N.L("GANG_RICO"), FL_I18N.L("GANG_KILO"), L("GANG_TREY_DOG"), FL_I18N.L("GANG_MOOKIE"), FL_I18N.L("MUSICIAN_BOOGIE"), FL_I18N.L("GANG_TAY"), FL_I18N.L("GANG_ZAY"),
   ];
-  const OG_NICKS = ["Unc", "Old Head Earl", "Pops", "Old Man Rob", "Big Unc", "Pop Pop", "Saint", "Smoke", "Deacon", "Chief"];
-  const FIRST = ["Andre", "Marcus", "Terrell", "Darnell", "Jamal", "Tyrone", "DeShawn", "Malik", "Kendrick", "Rashad", "Cedric", "Maurice",
-    "Javon", "Isaiah", "Xavier", "Derrick", "Lamar", "Reggie", "Curtis", "Quentin", "Jalen", "Trevon", "Dominique", "Corey",
-    "Luis", "Carlos", "Miguel", "Hector", "Angel", "Jose", "Victor", "Ramon"];
-  const LAST = ["Johnson", "Williams", "Jackson", "Davis", "Brown", "Harris", "Robinson", "Walker", "Thompson", "Carter", "Mitchell",
-    "Turner", "Price", "Hayes", "Bell", "Coleman", "Rivera", "Ortiz", "Santos", "Cruz", "Morales", "Banks", "Lewis", "Green"];
+  const OG_NICKS = [FL_I18N.L("GANG_UNC"), L("GANG_OLD_HEAD_EARL"), FL_I18N.L("GANG_POPS"), L("GANG_OLD_MAN_ROB"), L("GANG_BIG_UNC"), L("GANG_POP_POP"), FL_I18N.L("GANG_SAINT"), FL_I18N.L("DRIFT_TRACK_SMOKE"), FL_I18N.L("JOBS_DEACON"), FL_I18N.L("GANG_CHIEF")];
+  const FIRST = [FL_I18N.L("LANDLORD_ANDRE"), FL_I18N.L("SIM_SWAPPING_MARCUS"), FL_I18N.L("GANG_TERRELL"), FL_I18N.L("GANG_DARNELL"), FL_I18N.L("GANG_JAMAL"), FL_I18N.L("LANDLORD_TYRONE"), "DeShawn", FL_I18N.L("GANG_MALIK"), FL_I18N.L("GANG_KENDRICK"), FL_I18N.L("GANG_RASHAD"), FL_I18N.L("GANG_CEDRIC"), FL_I18N.L("HOUSING_CARS_MAURICE"),
+    FL_I18N.L("GANG_JAVON"), FL_I18N.L("FIGHTER_ISAIAH"), FL_I18N.L("GANG_XAVIER"), FL_I18N.L("GANG_DERRICK"), FL_I18N.L("GANG_LAMAR"), FL_I18N.L("GANG_REGGIE"), FL_I18N.L("GANG_CURTIS"), FL_I18N.L("GANG_QUENTIN"), FL_I18N.L("GANG_JALEN"), FL_I18N.L("GANG_TREVON"), FL_I18N.L("CHURCH_DOMINIQUE"), FL_I18N.L("GANG_COREY"),
+    FL_I18N.L("CHURCH_LUIS"), FL_I18N.L("CHURCH_CARLOS"), FL_I18N.L("CHURCH_MIGUEL"), FL_I18N.L("MAFIA_HECTOR"), FL_I18N.L("GANG_ANGEL"), FL_I18N.L("CHURCH_JOSE"), FL_I18N.L("GANG_VICTOR"), FL_I18N.L("MAFIA_RAMON")];
+  const LAST = [FL_I18N.L("BUSINESSES_AND_JOHNSON"), FL_I18N.L("FUTBOL_WILLIAMS"), FL_I18N.L("GANG_JACKSON"), FL_I18N.L("BUSINESSES_AND_DAVIS"), FL_I18N.L("BUSINESSES_AND_BROWN"), FL_I18N.L("GANG_HARRIS"), FL_I18N.L("GANG_ROBINSON"), FL_I18N.L("BUSINESSES_AND_WALKER"), FL_I18N.L("GANG_THOMPSON"), FL_I18N.L("BUSINESSES_AND_CARTER"), FL_I18N.L("BUSINESSES_AND_MITCHELL"),
+    FL_I18N.L("BUSINESSES_AND_TURNER"), FL_I18N.L("HOUSING_CARS_PRICE"), FL_I18N.L("SIM_SWAPPING_HAYES"), FL_I18N.L("GANG_BELL"), FL_I18N.L("GANG_COLEMAN"), FL_I18N.L("SIM_SWAPPING_RIVERA"), FL_I18N.L("GANG_ORTIZ"), FL_I18N.L("CHURCH_SANTOS"), FL_I18N.L("HEALTH_AND_CRUZ"), FL_I18N.L("CHURCH_MORALES"), FL_I18N.L("BANKING_AND_BANKS"), FL_I18N.L("GANG_LEWIS"), FL_I18N.L("JOBS_AND_GREEN")];
 
   function makeMember(role, used) {
     const pool = role === "og" ? OG_NICKS : NICKS; // los apodos de viejo solo para los OGs
@@ -126,12 +126,12 @@ que el usuario diga "es mio" no cuenta.
     return CREW_SHAPE.map((r) => makeMember(r, used));
   }
   const RANKS = [
-    { t: T("Prospect", "Aspirante", "Aspirante"), rep: 0, cut: 0 },
-    { t: T("Soldier", "Soldado", "Soldado"), rep: 20, cut: 2000 },
-    { t: T("Enforcer", "Matón", "Executor"), rep: 40, cut: 6000 },
-    { t: T("Lieutenant", "Teniente", "Tenente"), rep: 60, cut: 15000 },
-    { t: T("Shot Caller", "El que manda", "Chefe de área"), rep: 80, cut: 35000 },
-    { t: T("Boss", "Jefe", "Chefão"), rep: 95, cut: 80000 },
+    { t: T(FL_I18N.L("BASKETBALL_PROSPECT"), FL_I18N.L("GANG_ASPIRANTE"), FL_I18N.L("GANG_ASPIRANTE")), rep: 0, cut: 0 },
+    { t: T(FL_I18N.L("AVATAR_AND_SOLDIER"), FL_I18N.L("GANG_SOLDADO"), FL_I18N.L("GANG_SOLDADO")), rep: 20, cut: 2000 },
+    { t: T(FL_I18N.L("GANG_ENFORCER"), "Matón", FL_I18N.L("GANG_EXECUTOR")), rep: 40, cut: 6000 },
+    { t: T(FL_I18N.L("JOBS_LIEUTENANT"), FL_I18N.L("GANG_TENIENTE"), FL_I18N.L("GANG_TENENTE")), rep: 60, cut: 15000 },
+    { t: T(L("GANG_SHOT_CALLER"), L("GANG_EL_QUE_MANDA"), L("GANG_CHEFE_DE_A_REA")), rep: 80, cut: 35000 },
+    { t: T(FL_I18N.L("SERIAL_KILLER_BOSS"), FL_I18N.L("GANG_JEFE"), "Chefão"), rep: 95, cut: 80000 },
   ];
   const MAX_ACTS = 4;
 
@@ -158,17 +158,17 @@ que el usuario diga "es mio" no cuenta.
   }
 
   // textos sueltos que arma el código (para el i18n)
-  T("Gang", "Pandilla", "Gangue");
-  T("Rank", "Rango", "Patente");
-  T("Reputation", "Reputación", "Reputação");
-  T("Police heat", "Calor policial", "Atenção da polícia");
-  T("Money", "Dinero", "Dinheiro");
-  T("Health", "Salud", "Saúde");
-  T("Happiness", "Felicidad", "Felicidade");
-  T("Your cut this year", "Tu parte este año", "Sua parte este ano");
-  T("Role", "Papel", "Papel");
-  T("Bond", "Confianza", "Confiança");
-  T("Run with a street gang. Rise from Prospect to Boss.", "Únete a una pandilla callejera. Sube de aspirante a jefe.", "Entre para uma gangue de rua. Suba de aspirante a chefão.");
+  T(FL_I18N.L("CRIME_AND_GANG"), FL_I18N.L("GANG_PANDILLA"), FL_I18N.L("GANG_GANGUE"));
+  T(FL_I18N.L("WAR_AND_RANK"), FL_I18N.L("GANG_RANGO"), FL_I18N.L("GANG_PATENTE"));
+  T(FL_I18N.L("CRIME_AND_REPUTATION"), "Reputación", "Reputação");
+  T(L("ARMS_EVENTS_POLICE_HEAT"), L("ARMS_EVENTS_CALOR_POLICIAL"), L("ARMS_EVENTS_ATENC_A_O_DA_POLI"));
+  T(FL_I18N.L("RELATIONSHIPS_AND_MONEY_2"), FL_I18N.L("ARMS_EVENTS_DINERO"), FL_I18N.L("ARMS_EVENTS_DINHEIRO"));
+  T(FL_I18N.L("KID_EVENTS_HEALTH"), FL_I18N.L("ARMS_EVENTS_SALUD"), "Saúde");
+  T(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), FL_I18N.L("ARMS_EVENTS_FELICIDAD"), FL_I18N.L("ARMS_EVENTS_FELICIDADE"));
+  T(L("GANG_YOUR_CUT_THIS_YEAR"), L("GANG_TU_PARTE_ESTE_AN_O"), L("GANG_SUA_PARTE_ESTE_ANO"));
+  T(FL_I18N.L("MUSICIAN_ROLE"), FL_I18N.L("GANG_PAPEL"), FL_I18N.L("GANG_PAPEL"));
+  T(FL_I18N.L("INVEST_BOND_2"), FL_I18N.L("GANG_CONFIANZA"), "Confiança");
+  T(L("GANG_RUN_WITH_A_STREET_GANG"), L("GANG_U_NETE_A_UNA_PANDILLA"), L("GANG_ENTRE_PARA_UMA_GANGUE_DE"));
 
   // ---------------------------------------------------------------- estado
   const G = () => {
@@ -198,19 +198,19 @@ que el usuario diga "es mio" no cuenta.
       const m = price(Math.abs(f.money)) * Math.sign(f.money);
       state.money += m;
       if (m > 0) (g.earned += m), typeof chaChing === "function" && chaChing();
-      rows.push(["Money", `${m > 0 ? "+" : "-"}${money(Math.abs(m))}`]);
+      rows.push([FL_I18N.L("RELATIONSHIPS_AND_MONEY_2"), `${m > 0 ? "+" : "-"}${money(Math.abs(m))}`]);
     }
     if (f.rep) {
       const b = g.rep;
       g.rep = clampN(g.rep + f.rep, 0, 100);
-      if (g.rep !== b) rows.push(["Reputation", sign(g.rep - b)]);
+      if (g.rep !== b) rows.push([FL_I18N.L("CRIME_AND_REPUTATION"), sign(g.rep - b)]);
     }
     if (f.heat) {
       const b = g.heat;
       g.heat = clampN(g.heat + f.heat, 0, 100);
-      if (g.heat !== b) rows.push(["Police heat", sign(g.heat - b)]);
+      if (g.heat !== b) rows.push([L("ARMS_EVENTS_POLICE_HEAT"), sign(g.heat - b)]);
     }
-    for (const [k, name] of [["He", "Health"], ["H", "Happiness"]]) {
+    for (const [k, name] of [["He", FL_I18N.L("KID_EVENTS_HEALTH")], ["H", FL_I18N.L("LIFE_EVENTS_HAPPINESS")]]) {
       if (!f[k] || !state.stats) continue;
       state.stats[name] = clampN((state.stats[name] || 0) + f[k], 0, 100);
       rows.push([name, sign(f[k])]);
@@ -246,15 +246,15 @@ que el usuario diga "es mio" no cuenta.
 
   // ---------------------------------------------------------------- unirse
   function joinMenu() {
-    if (state.age < 13) return notice(CAREER, T("You're too young to run with a gang.", "Eres muy chiquito para andar en una pandilla.", "Você é novo demais para andar com uma gangue."), null, !0);
+    if (state.age < 13) return notice(CAREER, T(L("GANG_YOU_RE_TOO_YOUNG_TO"), L("GANG_ERES_MUY_CHIQUITO_PARA_ANDAR"), L("GANG_VOCE_E_NOVO_DEMAIS_PARA")), null, !0);
     socSelCard({
       tag: CAREER,
       icon: ICON,
-      title: T("Join a Gang", "Unirte a una pandilla", "Entrar para uma gangue"),
-      lead: T("Crews run the streets in your city, some under the Folks, some under the People, some on their own. Which one do you want to roll with?", "Las pandillas controlan las calles de tu ciudad, unas con los Folks, otras con los People y otras por su cuenta. ¿Con cuál quieres andar?", "As gangues mandam nas ruas da sua cidade, umas com os Folks, outras com os People e outras por conta própria. Com qual você quer andar?"),
-      label: T("Gang:", "Pandilla:", "Gangue:"),
+      title: T(L("GANG_JOIN_A_GANG"), L("GANG_UNIRTE_A_UNA_PANDILLA"), L("GANG_ENTRAR_PARA_UMA_GANGUE")),
+      lead: T(L("GANG_CREWS_RUN_THE_STREETS_IN"), L("GANG_LAS_PANDILLAS_CONTROLAN_LAS_CALLES"), L("GANG_AS_GANGUES_MANDAM_NAS_RUAS")),
+      label: T(L("GANG_GANG"), FL_I18N.L("GANG_PANDILLA_2"), FL_I18N.L("GANG_GANGUE_2")),
       opts: GANGS.map((x) => x.name),
-      btn: T("Approach them", "Acercarte a ellos", "Chegar neles"),
+      btn: T(L("GANG_APPROACH_THEM"), L("GANG_ACERCARTE_A_ELLOS"), L("GANG_CHEGAR_NELES")),
       onGo: (i) => initiation(i),
     });
   }
@@ -264,85 +264,85 @@ que el usuario diga "es mio" no cuenta.
     jCard({
       tag: CAREER,
       iconSrc: GANGS[i].icon,
-      title: T("Initiation", "Iniciación", "Iniciação"),
-      lead: T("The crew says nobody gets in for free. You have to prove yourself.", "La pandilla dice que nadie entra gratis. Tienes que demostrar lo que vales.", "A gangue diz que ninguém entra de graça. Você tem que provar seu valor."),
+      title: T(FL_I18N.L("GANG_INITIATION"), "Iniciación", "Iniciação"),
+      lead: T(L("GANG_THE_CREW_SAYS_NOBODY_GETS"), L("GANG_LA_PANDILLA_DICE_QUE_NADIE"), L("GANG_A_GANGUE_DIZ_QUE_NINGUE")),
       choices: [
-        [T("Get jumped in", "Aguantar la golpiza de entrada", "Aguentar a surra de entrada"), () => join(g, i, { He: -18, rep: 12 }, T("They beat you for thirteen seconds. You took it without falling. You're in.", "Te dieron golpes durante trece segundos. Aguantaste sin caerte. Ya estás adentro.", "Te bateram por treze segundos. Você aguentou sem cair. Está dentro."))],
-        [T("Do a job for them", "Hacerles un trabajo", "Fazer um serviço para eles"), () => {
+        [T(L("GANG_GET_JUMPED_IN"), L("GANG_AGUANTAR_LA_GOLPIZA_DE_ENTRADA"), L("GANG_AGUENTAR_A_SURRA_DE_ENTRADA")), () => join(g, i, { He: -18, rep: 12 }, T(L("GANG_THEY_BEAT_YOU_FOR_THIRTEEN"), L("GANG_TE_DIERON_GOLPES_DURANTE_TRECE"), L("GANG_TE_BATERAM_POR_TREZE_SEGUNDOS")))],
+        [T(L("GANG_DO_A_JOB_FOR_THEM"), L("GANG_HACERLES_UN_TRABAJO"), L("GANG_FAZER_UM_SERVIC_O_PARA")), () => {
           if (busted(g, 0.15, "vandalism")) return;
-          join(g, i, { rep: 10, money: 300, heat: 10 }, T("You tagged a rival's wall in broad daylight. They were impressed.", "Pintaste la pared de los rivales a plena luz del día. Quedaron impresionados.", "Você pichou o muro dos rivais em plena luz do dia. Eles ficaram impressionados."));
+          join(g, i, { rep: 10, money: 300, heat: 10 }, T(L("GANG_YOU_TAGGED_A_RIVAL_S"), L("GANG_PINTASTE_LA_PARED_DE_LOS"), L("GANG_VOCE_PICHOU_O_MURO_DOS")));
         }],
-        [T("Back out", "Echarte para atrás", "Desistir"), () => notice(CAREER, T("You walked away. Maybe it's for the best.", "Te fuiste. Tal vez es lo mejor.", "Você foi embora. Talvez seja o melhor."), null, !0)],
+        [T(L("CRIME_AND_BACK_OUT"), L("GANG_ECHARTE_PARA_ATRA_S"), FL_I18N.L("GANG_DESISTIR")), () => notice(CAREER, T(L("GANG_YOU_WALKED_AWAY_MAYBE_IT"), L("GANG_TE_FUISTE_TAL_VEZ_ES"), L("GANG_VOCE_FOI_EMBORA_TALVEZ_SEJA")), null, !0)],
       ],
     });
   }
 
   function join(g, i, f, text) {
-    if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Gang member")) return;
+    if (window.FL_CAREERS && !window.FL_CAREERS.canStart(L("CAREER_DOCK_GANG_MEMBER"))) return;
     Object.assign(g, { member: true, gang: i, rank: 0, rep: 0, heat: 0, years: 0, left: false, crew: makeCrew() });
     window.FL_GANGWARS && window.FL_GANGWARS.onJoin(g);
     const rows = fx(g, f);
-    say(T("I joined a street gang.", "Me uní a una pandilla callejera.", "Entrei para uma gangue de rua."));
-    card(T("Welcome to the crew", "Bienvenido a la pandilla", "Bem-vindo à gangue"), text, [["Gang", GANGS[i].name], ...rows], openGang);
+    say(T(L("GANG_I_JOINED_A_STREET_GANG"), L("GANG_ME_UNI_A_UNA_PANDILLA"), L("GANG_ENTREI_PARA_UMA_GANGUE_DE")));
+    card(T(L("GANG_WELCOME_TO_THE_CREW"), L("GANG_BIENVENIDO_A_LA_PANDILLA"), L("GANG_BEM_VINDO_A_GANGUE")), text, [[FL_I18N.L("CRIME_AND_GANG"), GANGS[i].name], ...rows], openGang);
   }
 
   // ---------------------------------------------------------------- acciones
   const ACTIONS = [
     {
       id: "hustle", icon: E("1f4b0"), min: 0,
-      t: T("Hustle the Block", "Mover en la esquina", "Fazer corre na quebrada"),
-      s: T("Make money on the corner", "Hacer plata en la esquina", "Fazer dinheiro na esquina"),
+      t: T(L("GANG_HUSTLE_THE_BLOCK"), L("GANG_MOVER_EN_LA_ESQUINA"), L("GANG_FAZER_CORRE_NA_QUEBRADA")),
+      s: T(L("GANG_MAKE_MONEY_ON_THE_CORNER"), L("GANG_HACER_PLATA_EN_LA_ESQUINA"), L("GANG_FAZER_DINHEIRO_NA_ESQUINA")),
       run: (g) => {
-        if (busted(g, 0.1, "drug dealing")) return;
+        if (busted(g, 0.1, L("CRIME_AND_DRUG_DEALING"))) return;
         const rows = fx(g, { money: ri(400, 1200) * (1 + g.rank), rep: 3, heat: 12 });
-        say(T("I hustled on the corner for my gang.", "Moví mercancía en la esquina para mi pandilla.", "Fiz corre na esquina para a minha gangue."));
-        card(T("Hustle the Block", "Mover en la esquina", "Fazer corre na quebrada"), T("A long night on the corner, but the money was good.", "Una noche larga en la esquina, pero la plata estuvo buena.", "Uma noite longa na esquina, mas o dinheiro foi bom."), rows, openGang);
+        say(T(L("GANG_I_HUSTLED_ON_THE_CORNER"), L("GANG_MOVI_MERCANCI_A_EN_LA"), L("GANG_FIZ_CORRE_NA_ESQUINA_PARA")));
+        card(T(L("GANG_HUSTLE_THE_BLOCK"), L("GANG_MOVER_EN_LA_ESQUINA"), L("GANG_FAZER_CORRE_NA_QUEBRADA")), T(L("GANG_A_LONG_NIGHT_ON_THE"), L("GANG_UNA_NOCHE_LARGA_EN_LA"), L("GANG_UMA_NOITE_LONGA_NA_ESQUINA")), rows, openGang);
       },
     },
     {
       id: "tag", icon: E("1f58d-fe0f"), min: 0,
-      t: T("Tag Territory", "Marcar territorio", "Marcar território"),
-      s: T("Spray your colors on the walls", "Pintar tus colores en las paredes", "Pichar suas cores nos muros"),
+      t: T(L("GANG_TAG_TERRITORY"), L("GANG_MARCAR_TERRITORIO"), L("GANG_MARCAR_TERRITO_RIO")),
+      s: T(L("GANG_SPRAY_YOUR_COLORS_ON_THE"), L("GANG_PINTAR_TUS_COLORES_EN_LAS"), L("GANG_PICHAR_SUAS_CORES_NOS_MUROS")),
       run: (g) => {
         if (busted(g, 0.06, "vandalism")) return;
         // marcar territorio da reputación: más mientras más cuadras controle tu pandilla (gangwars.js)
         const held = window.FL_GANGWARS ? window.FL_GANGWARS.blocksHeld(g) : 2;
         const rows = fx(g, { rep: 8 + clampN(held - 2, 0, 4), heat: 5 });
-        say(T("I tagged my gang's territory.", "Marqué el territorio de mi pandilla.", "Marquei o território da minha gangue."));
-        card(T("Tag Territory", "Marcar territorio", "Marcar território"), T("Everybody on the block knows whose streets these are now.", "Ahora todo el barrio sabe de quién son estas calles.", "Agora todo o bairro sabe de quem são essas ruas."), rows, openGang);
+        say(T(L("GANG_I_TAGGED_MY_GANG_S"), L("GANG_MARQUE_EL_TERRITORIO_DE_MI"), L("GANG_MARQUEI_O_TERRITO_RIO_DA")));
+        card(T(L("GANG_TAG_TERRITORY"), L("GANG_MARCAR_TERRITORIO"), L("GANG_MARCAR_TERRITO_RIO")), T(L("GANG_EVERYBODY_ON_THE_BLOCK_KNOWS"), L("GANG_AHORA_TODO_EL_BARRIO_SABE"), L("GANG_AGORA_TODO_O_BAIRRO_SABE")), rows, openGang);
       },
     },
     {
       id: "protection", icon: E("1f4bc"), min: 2,
-      t: T("Collect Protection Money", "Cobrar protección", "Cobrar proteção"),
-      s: T("Shake down local businesses", "Sacarle plata a los negocios del barrio", "Cobrar dos comércios do bairro"),
+      t: T(L("GANG_COLLECT_PROTECTION_MONEY"), L("GANG_COBRAR_PROTECCIO_N"), L("GANG_COBRAR_PROTEC_A_O")),
+      s: T(L("GANG_SHAKE_DOWN_LOCAL_BUSINESSES"), L("GANG_SACARLE_PLATA_A_LOS_NEGOCIOS"), L("GANG_COBRAR_DOS_COME_RCIOS_DO")),
       run: (g) => {
         if (busted(g, 0.12, "extortion")) return;
         const rows = fx(g, { money: ri(2000, 6000) * g.rank, rep: 4, heat: 15, H: -3 });
-        say(T("I collected protection money from local businesses.", "Cobré protección a los negocios del barrio.", "Cobrei proteção dos comércios do bairro."));
-        card(T("Collect Protection Money", "Cobrar protección", "Cobrar proteção"), T("The shop owners paid. They didn't look happy about it.", "Los dueños de los negocios pagaron. No se veían nada contentos.", "Os donos das lojas pagaram. Não pareciam nada felizes."), rows, openGang);
+        say(T(L("GANG_I_COLLECTED_PROTECTION_MONEY_FROM"), L("GANG_COBRE_PROTECCIO_N_A_LOS"), L("GANG_COBREI_PROTEC_A_O_DOS")));
+        card(T(L("GANG_COLLECT_PROTECTION_MONEY"), L("GANG_COBRAR_PROTECCIO_N"), L("GANG_COBRAR_PROTEC_A_O")), T(L("GANG_THE_SHOP_OWNERS_PAID_THEY"), L("GANG_LOS_DUEN_OS_DE_LOS"), L("GANG_OS_DONOS_DAS_LOJAS_PAGARAM")), rows, openGang);
       },
     },
     {
       id: "rob", icon: E("1f45f"), min: 1,
-      t: T("Rob a Rival", "Robarle a un rival", "Roubar um rival"),
-      s: T("Hit a rival gang's stash", "Asaltar el escondite de otra pandilla", "Atacar o esconderijo de outra gangue"),
+      t: T(L("GANG_ROB_A_RIVAL"), L("GANG_ROBARLE_A_UN_RIVAL"), L("GANG_ROUBAR_UM_RIVAL")),
+      s: T(L("GANG_HIT_A_RIVAL_GANG_S"), L("GANG_ASALTAR_EL_ESCONDITE_DE_OTRA"), L("GANG_ATACAR_O_ESCONDERIJO_DE_OUTRA")),
       run: (g) => {
         if (busted(g, 0.08, "burglary")) return;
         if (rnd() < 0.55 + gunPower(g)) {
           const rows = fx(g, { money: ri(1500, 5000) * (1 + g.rank), rep: 8, heat: 10 });
-          say(T("I robbed a rival gang's stash.", "Le robé el escondite a una pandilla rival.", "Roubei o esconderijo de uma gangue rival."));
-          return card(T("Rob a Rival", "Robarle a un rival", "Roubar um rival"), T("You got in and out clean. The crew is talking about you.", "Entraste y saliste limpio. La pandilla no deja de hablar de ti.", "Você entrou e saiu sem problemas. A gangue só fala de você."), rows, openGang);
+          say(T(L("GANG_I_ROBBED_A_RIVAL_GANG"), L("GANG_LE_ROBE_EL_ESCONDITE_A"), L("GANG_ROUBEI_O_ESCONDERIJO_DE_UMA")));
+          return card(T(L("GANG_ROB_A_RIVAL"), L("GANG_ROBARLE_A_UN_RIVAL"), L("GANG_ROUBAR_UM_RIVAL")), T(L("GANG_YOU_GOT_IN_AND_OUT"), L("GANG_ENTRASTE_Y_SALISTE_LIMPIO_LA"), L("GANG_VOCE_ENTROU_E_SAIU_SEM")), rows, openGang);
         }
         const rows = fx(g, { He: -20, rep: -5 });
-        say(T("A robbery against a rival gang went wrong.", "Un robo a una pandilla rival salió mal.", "Um roubo contra uma gangue rival deu errado."));
-        card(T("Rob a Rival", "Robarle a un rival", "Roubar um rival"), T("They were waiting for you. You barely made it out.", "Te estaban esperando. Saliste de milagro.", "Eles estavam te esperando. Você escapou por pouco."), rows, openGang);
+        say(T(L("GANG_A_ROBBERY_AGAINST_A_RIVAL"), L("GANG_UN_ROBO_A_UNA_PANDILLA"), L("GANG_UM_ROUBO_CONTRA_UMA_GANGUE")));
+        card(T(L("GANG_ROB_A_RIVAL"), L("GANG_ROBARLE_A_UN_RIVAL"), L("GANG_ROUBAR_UM_RIVAL")), T(L("GANG_THEY_WERE_WAITING_FOR_YOU"), L("GANG_TE_ESTABAN_ESPERANDO_SALISTE_DE"), L("GANG_ELES_ESTAVAM_TE_ESPERANDO_VOCE")), rows, openGang);
       },
     },
     {
       id: "rumble", icon: E("270a"), min: 1,
-      t: T("Turf War", "Guerra por territorio", "Guerra por território"),
-      s: T("Fight a rival crew for a block", "Pelear con otra pandilla por una cuadra", "Brigar com outra gangue por um quarteirão"),
+      t: T(L("DRUGS_TURF_WAR"), L("GANG_GUERRA_POR_TERRITORIO"), L("GANG_GUERRA_POR_TERRITO_RIO")),
+      s: T(L("GANG_FIGHT_A_RIVAL_CREW_FOR"), L("GANG_PELEAR_CON_OTRA_PANDILLA_POR"), L("GANG_BRIGAR_COM_OUTRA_GANGUE_POR")),
       pre: (g) => {
         if (!window.FL_SHOOTER || state.age < 16) return true;
         const go = (play) => {
@@ -352,9 +352,9 @@ que el usuario diga "es mio" no cuenta.
           window.FL_SHOOTER.play({ ...(window.FL_GANGWARS ? window.FL_GANGWARS.shooterOpts(g, { map: "warehouse" }) : { enemies: 4, waves: 1, map: "warehouse" }), onEnd: (r) => a.run(g, !!r.win) });
         };
         jCard({
-          tag: CAREER, iconSrc: ICON, title: T("Turf War", "Guerra por territorio", "Guerra por território"),
-          lead: T("Your crew is rolling on a rival block tonight. Fight it yourself, or let the crew handle it?", "Tu pandilla va a caerle a una cuadra rival esta noche. ¿Peleas tú mismo o lo deja a la gente?", "Sua gangue vai cair num quarteirão rival hoje. Você luta por conta própria ou deixa a turma resolver?"),
-          choices: [[T("Fight it yourself", "Pelear tú mismo", "Lutar você mesmo"), () => go(true)], [T("Let the crew handle it", "Que lo haga la gente", "Deixar a turma resolver"), () => go(false)], [T("Back", "Volver", "Voltar"), () => {}]],
+          tag: CAREER, iconSrc: ICON, title: T(L("DRUGS_TURF_WAR"), L("GANG_GUERRA_POR_TERRITORIO"), L("GANG_GUERRA_POR_TERRITO_RIO")),
+          lead: T(L("GANG_YOUR_CREW_IS_ROLLING_ON"), L("GANG_TU_PANDILLA_VA_A_CAERLE"), L("GANG_SUA_GANGUE_VAI_CAIR_NUM")),
+          choices: [[T(L("GANG_FIGHT_IT_YOURSELF"), L("GANG_PELEAR_TU_MISMO"), L("GANG_LUTAR_VOCE_MESMO")), () => go(true)], [T(L("GANG_LET_THE_CREW_HANDLE_IT"), L("GANG_QUE_LO_HAGA_LA_GENTE"), L("GANG_DEIXAR_A_TURMA_RESOLVER")), () => go(false)], [T(FL_I18N.L("WAR_AND_BACK"), FL_I18N.L("CAREER_DOCK_VOLVER"), FL_I18N.L("CAREER_DOCK_VOLTAR")), () => {}]],
         });
         return false;
       },
@@ -363,46 +363,46 @@ que el usuario diga "es mio" no cuenta.
         if (forced != null ? forced : rnd() < 0.5 + g.rank * 0.05 + gunPower(g)) {
           const rows = fx(g, { rep: 12, He: -10, heat: 15 });
           const blk = window.FL_GANGWARS ? window.FL_GANGWARS.turfWon(g) : null;
-          if (blk) rows.push([T("Block taken", "Cuadra tomada", "Quarteirão tomado"), blk]);
-          say(T("My gang won a turf war.", "Mi pandilla ganó una guerra por territorio.", "Minha gangue venceu uma guerra por território."));
-          return card(T("Turf War", "Guerra por territorio", "Guerra por território"), T("Your crew took the block. You've got bruises, but it was worth it.", "Tu pandilla se quedó con la cuadra. Quedaste golpeado, pero valió la pena.", "Sua gangue ficou com o quarteirão. Você ficou machucado, mas valeu a pena."), rows, openGang);
+          if (blk) rows.push([T(L("GANG_BLOCK_TAKEN"), L("GANG_CUADRA_TOMADA"), L("GANG_QUARTEIRA_O_TOMADO")), blk]);
+          say(T(L("GANG_MY_GANG_WON_A_TURF"), L("GANG_MI_PANDILLA_GANO_UNA_GUERRA"), L("GANG_MINHA_GANGUE_VENCEU_UMA_GUERRA")));
+          return card(T(L("DRUGS_TURF_WAR"), L("GANG_GUERRA_POR_TERRITORIO"), L("GANG_GUERRA_POR_TERRITO_RIO")), T(L("GANG_YOUR_CREW_TOOK_THE_BLOCK"), L("GANG_TU_PANDILLA_SE_QUEDO_CON"), L("GANG_SUA_GANGUE_FICOU_COM_O")), rows, openGang);
         }
         const rows = fx(g, { rep: -8, He: -25, heat: 10 });
         const lost = window.FL_GANGWARS ? window.FL_GANGWARS.turfLost(g) : null;
-        if (lost) rows.push([T("Block lost", "Cuadra perdida", "Quarteirão perdido"), lost]);
-        say(T("My gang lost a turf war.", "Mi pandilla perdió una guerra por territorio.", "Minha gangue perdeu uma guerra por território."));
-        card(T("Turf War", "Guerra por territorio", "Guerra por território"), T("The other crew had more people. You ended up in the hospital.", "La otra pandilla tenía más gente. Terminaste en el hospital.", "A outra gangue tinha mais gente. Você foi parar no hospital."), rows, openGang);
+        if (lost) rows.push([T(L("GANG_BLOCK_LOST"), L("GANG_CUADRA_PERDIDA"), L("GANG_QUARTEIRA_O_PERDIDO")), lost]);
+        say(T(L("GANG_MY_GANG_LOST_A_TURF"), L("GANG_MI_PANDILLA_PERDIO_UNA_GUERRA"), L("GANG_MINHA_GANGUE_PERDEU_UMA_GUERRA")));
+        card(T(L("DRUGS_TURF_WAR"), L("GANG_GUERRA_POR_TERRITORIO"), L("GANG_GUERRA_POR_TERRITO_RIO")), T(L("GANG_THE_OTHER_CREW_HAD_MORE"), L("GANG_LA_OTRA_PANDILLA_TENI_A"), L("GANG_A_OUTRA_GANGUE_TINHA_MAIS")), rows, openGang);
       },
     },
     {
       id: "recruit", icon: E("1f91d"), min: 3,
-      t: T("Recruit", "Reclutar", "Recrutar"),
-      s: T("Bring new blood into the crew", "Meter gente nueva a la pandilla", "Trazer gente nova para a gangue"),
+      t: T(FL_I18N.L("RELATIONSHIPS_AND_RECRUIT"), FL_I18N.L("GANG_RECLUTAR"), FL_I18N.L("GANG_RECRUTAR")),
+      s: T(L("GANG_BRING_NEW_BLOOD_INTO_THE"), L("GANG_METER_GENTE_NUEVA_A_LA"), L("GANG_TRAZER_GENTE_NOVA_PARA_A")),
       run: (g) => {
         const rows = fx(g, { rep: 6, heat: 4 });
-        say(T("I recruited new members for my gang.", "Recluté miembros nuevos para mi pandilla.", "Recrutei novos membros para a minha gangue."));
-        card(T("Recruit", "Reclutar", "Recrutar"), T("A few kids from the neighborhood are now under your wing.", "Unos chamacos del barrio ahora están bajo tu cuidado.", "Uns moleques do bairro agora estão sob suas ordens."), rows, openGang);
+        say(T(L("GANG_I_RECRUITED_NEW_MEMBERS_FOR"), L("GANG_RECLUTE_MIEMBROS_NUEVOS_PARA_MI"), L("GANG_RECRUTEI_NOVOS_MEMBROS_PARA_A")));
+        card(T(FL_I18N.L("RELATIONSHIPS_AND_RECRUIT"), FL_I18N.L("GANG_RECLUTAR"), FL_I18N.L("GANG_RECRUTAR")), T(L("GANG_A_FEW_KIDS_FROM_THE"), L("GANG_UNOS_CHAMACOS_DEL_BARRIO_AHORA"), L("GANG_UNS_MOLEQUES_DO_BAIRRO_AGORA")), rows, openGang);
       },
     },
     {
       id: "operation", icon: E("1f3e2"), min: 4,
-      t: T("Run the Operation", "Manejar el negocio", "Comandar a operação"),
-      s: T("Big money, big risk", "Mucha plata, mucho riesgo", "Muito dinheiro, muito risco"),
+      t: T(L("GANG_RUN_THE_OPERATION"), L("GANG_MANEJAR_EL_NEGOCIO"), L("GANG_COMANDAR_A_OPERAC_A_O")),
+      s: T(L("GANG_BIG_MONEY_BIG_RISK"), L("GANG_MUCHA_PLATA_MUCHO_RIESGO"), L("GANG_MUITO_DINHEIRO_MUITO_RISCO")),
       run: (g) => {
         if (busted(g, 0.14, "racketeering")) return;
         const rows = fx(g, { money: ri(20000, 60000) * (g.rank - 2), rep: 5, heat: 20, H: -2 });
-        say(T("I ran my gang's whole operation this year.", "Manejé todo el negocio de mi pandilla este año.", "Comandei toda a operação da minha gangue este ano."));
-        card(T("Run the Operation", "Manejar el negocio", "Comandar a operação"), T("Everything goes through you now. The money keeps coming.", "Ahora todo pasa por tus manos. La plata no deja de entrar.", "Agora tudo passa por você. O dinheiro não para de entrar."), rows, openGang);
+        say(T(L("GANG_I_RAN_MY_GANG_S"), L("GANG_MANEJE_TODO_EL_NEGOCIO_DE"), L("GANG_COMANDEI_TODA_A_OPERAC_A")));
+        card(T(L("GANG_RUN_THE_OPERATION"), L("GANG_MANEJAR_EL_NEGOCIO"), L("GANG_COMANDAR_A_OPERAC_A_O")), T(L("GANG_EVERYTHING_GOES_THROUGH_YOU_NOW"), L("GANG_AHORA_TODO_PASA_POR_TUS"), L("GANG_AGORA_TUDO_PASSA_POR_VOCE")), rows, openGang);
       },
     },
     {
       id: "laylow", icon: E("1f3e0"), min: 0, free: true,
-      t: T("Lay Low", "Esconderte un tiempo", "Ficar na moita"),
-      s: T("Cool down the police heat", "Bajarle al calor de la policía", "Baixar a atenção da polícia"),
+      t: T(L("DRUGS_LAY_LOW"), L("GANG_ESCONDERTE_UN_TIEMPO"), L("GANG_FICAR_NA_MOITA")),
+      s: T(L("GANG_COOL_DOWN_THE_POLICE_HEAT"), L("GANG_BAJARLE_AL_CALOR_DE_LA"), L("GANG_BAIXAR_A_ATENC_A_O")),
       run: (g) => {
         const rows = fx(g, { heat: -30, rep: -2, H: 3 });
-        say(T("I laid low for a while.", "Me escondí por un tiempo.", "Fiquei na moita por um tempo."));
-        card(T("Lay Low", "Esconderte un tiempo", "Ficar na moita"), T("You stayed home and kept your head down. The cops moved on.", "Te quedaste en casa sin llamar la atención. La policía se olvidó de ti.", "Você ficou em casa sem chamar atenção. A polícia te esqueceu."), rows, openGang);
+        say(T(L("GANG_I_LAID_LOW_FOR_A"), L("GANG_ME_ESCONDI_POR_UN_TIEMPO"), L("GANG_FIQUEI_NA_MOITA_POR_UM")));
+        card(T(L("DRUGS_LAY_LOW"), L("GANG_ESCONDERTE_UN_TIEMPO"), L("GANG_FICAR_NA_MOITA")), T(L("GANG_YOU_STAYED_HOME_AND_KEPT"), L("GANG_TE_QUEDASTE_EN_CASA_SIN"), L("GANG_VOCE_FICOU_EM_CASA_SEM")), rows, openGang);
       },
     },
   ];
@@ -410,20 +410,20 @@ que el usuario diga "es mio" no cuenta.
   function leaveGang() {
     const g = G();
     iosConfirm(
-      T("Leave the Gang", "Salirte de la pandilla", "Sair da gangue"),
-      T("People don't just walk away from the crew. Are you sure?", "De la pandilla no se sale así nomás. ¿Estás seguro?", "Ninguém sai da gangue assim do nada. Tem certeza?"),
+      T(L("GANG_LEAVE_THE_GANG"), L("GANG_SALIRTE_DE_LA_PANDILLA"), L("GANG_SAIR_DA_GANGUE")),
+      T(L("GANG_PEOPLE_DON_T_JUST_WALK"), L("GANG_DE_LA_PANDILLA_NO_SE"), L("GANG_NINGUE_M_SAI_DA_GANGUE")),
       () => {
         const hard = g.rank >= 2 && rnd() < 0.5;
         const rows = fx(g, hard ? { He: -30, H: -10 } : { H: 5 });
         g.member = false;
         g.left = true;
         window.FL_GANGWARS && window.FL_GANGWARS.onLeave(g);
-        say(T("I left my gang.", "Me salí de mi pandilla.", "Saí da minha gangue."));
+        say(T(L("GANG_I_LEFT_MY_GANG"), L("GANG_ME_SALI_DE_MI_PANDILLA"), L("GANG_SAI_DA_MINHA_GANGUE")));
         card(
-          T("Out of the Gang", "Fuera de la pandilla", "Fora da gangue"),
+          T(L("GANG_OUT_OF_THE_GANG"), L("GANG_FUERA_DE_LA_PANDILLA"), L("GANG_FORA_DA_GANGUE")),
           hard
-            ? T("They didn't let you go easy. You got beaten badly on your way out.", "No te dejaron ir fácil. Te dieron una golpiza al salir.", "Não te deixaram sair fácil. Você levou uma surra na saída.")
-            : T("You told them you're done. Nobody stopped you.", "Les dijiste que ya no más. Nadie te detuvo.", "Você disse que estava fora. Ninguém te impediu."),
+            ? T(L("GANG_THEY_DIDN_T_LET_YOU"), L("GANG_NO_TE_DEJARON_IR_FA"), L("GANG_NA_O_TE_DEIXARAM_SAIR"))
+            : T(L("GANG_YOU_TOLD_THEM_YOU_RE"), L("GANG_LES_DIJISTE_QUE_YA_NO"), L("GANG_VOCE_DISSE_QUE_ESTAVA_FORA")),
           rows,
           () => (typeof openOccupation === "function" ? openOccupation() : null),
         );
@@ -439,12 +439,12 @@ que el usuario diga "es mio" no cuenta.
   const gunSub = () => {
     const c = carried();
     const n = window.FL_ARMS && window.FL_ARMS.state() ? (window.FL_ARMS.state().guns || []).length : 0;
-    return c ? `${T("Carrying", "Llevas", "Levando")}: ${c.name}` : n ? `${n} ${T("guns in your arsenal", "armas en tu arsenal", "armas no seu arsenal")}` : T("Legal store, street dealers, attachments and mags", "Tienda legal, dealers de la calle, accesorios y cargadores", "Loja legal, dealers da rua, acessórios e pentes");
+    return c ? `${T(FL_I18N.L("MINING_AND_CARRYING"), FL_I18N.L("GANG_LLEVAS"), FL_I18N.L("GANG_LEVANDO"))}: ${c.name}` : n ? `${n} ${T(L("GANG_GUNS_IN_YOUR_ARSENAL"), L("GANG_ARMAS_EN_TU_ARSENAL"), L("GANG_ARMAS_NO_SEU_ARSENAL"))}` : T(L("GANG_LEGAL_STORE_STREET_DEALERS_ATTACHMENTS"), L("GANG_TIENDA_LEGAL_DEALERS_DE_LA"), L("GANG_LOJA_LEGAL_DEALERS_DA_RUA"));
   };
 
   function openGang() {
     const g = G();
-    if (state.prison) return notice(CAREER, T("You can't do that from prison.", "No puedes hacer eso desde la cárcel.", "Você não pode fazer isso da prisão."), null, !0);
+    if (state.prison) return notice(CAREER, T(L("VAMPIRE_YOU_CAN_T_DO_THAT"), L("GANG_NO_PUEDES_HACER_ESO_DESDE"), L("GANG_VOCE_NA_O_PODE_FAZER")), null, !0);
     if (!g.member) return joinMenu();
     if (!Array.isArray(g.crew) || !g.crew.length) g.crew = makeCrew(); // saves de antes de la gente
     if (g.gang >= GANGS.length) g.gang = 0;
@@ -458,21 +458,21 @@ que el usuario diga "es mio" no cuenta.
     const wm = window.FL_GANGWARS ? window.FL_GANGWARS.menu(g) : null; // gangwars.js: relaciones, territorio, cuerpos
     const piece = (p) => `<em style="font-style:normal">${p}</em>`;
     sList.innerHTML =
-      `<div class="sec">${T("My Gang", "Mi pandilla", "Minha gangue")}</div>` +
-      row("gStat", GANGS[g.gang].icon, gangName(g), [piece(rankName(g)), piece(`Rep ${g.rep}`), piece(`Heat ${g.heat}`)].join(" · "), false, " ") +
-      row("gCrew", E("1f91d"), T("The Crew", "La gente", "A rapaziada"), [piece(`${g.crew.length} ${T("members", "miembros", "membros")}`)].join(""), false, typeof CHEV !== "undefined" ? CHEV : "") +
+      `<div class="sec">${T(L("GANG_MY_GANG"), L("GANG_MI_PANDILLA"), L("GANG_MINHA_GANGUE"))}</div>` +
+      row("gStat", GANGS[g.gang].icon, gangName(g), [piece(rankName(g)), piece(FL_I18N.L("GANG_REP", { REP: g.rep })), piece(FL_I18N.L("GANG_HEAT", { HEAT: g.heat }))].join(" · "), false, " ") +
+      row("gCrew", E("1f91d"), T(L("GANG_THE_CREW"), L("GANG_LA_GENTE"), L("GANG_A_RAPAZIADA")), [piece(`${g.crew.length} ${T("members", "miembros", "membros")}`)].join(""), false, typeof CHEV !== "undefined" ? CHEV : "") +
       (wm ? wm.html : "") +
-      `<div class="sec">${T("Street Business", "Negocios de la calle", "Negócios da rua")}</div>` +
+      `<div class="sec">${T(L("GANG_STREET_BUSINESS"), L("GANG_NEGOCIOS_DE_LA_CALLE"), L("GANG_NEGO_CIOS_DA_RUA"))}</div>` +
       ACTIONS.map((a) => {
         const locked = g.rank < a.min;
-        const sub = locked ? `${T("Requires rank", "Requiere rango", "Requer patente")}: ${RANKS[a.min].t}` : !a.free && left <= 0 ? T("Done for this year", "Ya no más este año", "Chega por este ano") : a.s;
+        const sub = locked ? `${T(L("GANG_REQUIRES_RANK"), L("GANG_REQUIERE_RANGO"), L("GANG_REQUER_PATENTE"))}: ${RANKS[a.min].t}` : !a.free && left <= 0 ? T(L("GANG_DONE_FOR_THIS_YEAR"), L("GANG_YA_NO_MA_S_ESTE"), L("GANG_CHEGA_POR_ESTE_ANO")) : a.s;
         return row(`gA_${a.id}`, a.icon, a.t, sub, locked || (!a.free && left <= 0));
       }).join("") +
-      `<div class="sec">${T("Guns", "Armas", "Armas")}</div>` +
-      row("gDealers", E("1f3ea"), T("Gun Dealers", "Vendedores de armas", "Vendedores de armas"), gunSub(), false, typeof CHEV !== "undefined" ? CHEV : "") +
-      (carried() ? row("gHolster", E("1f45c"), T("Put It Away", "Guardarla", "Guardar"), T("Stop carrying a gun", "Dejar de andar armado", "Parar de andar armado")) : "") +
-      `<div class="sec">${T("Get Out", "Salirte", "Sair")}</div>` +
-      row("gLeave", E("1f6aa"), T("Leave the Gang", "Salirte de la pandilla", "Sair da gangue"), T("Walk away from the life", "Dejar esta vida", "Largar essa vida"));
+      `<div class="sec">${T(FL_I18N.L("ERA_ACTIVITIES_GUNS"), FL_I18N.L("ARMS_EVENTS_ARMAS"), FL_I18N.L("ARMS_EVENTS_ARMAS"))}</div>` +
+      row("gDealers", E("1f3ea"), T(L("GANG_GUN_DEALERS"), L("GANG_VENDEDORES_DE_ARMAS"), L("GANG_VENDEDORES_DE_ARMAS")), gunSub(), false, typeof CHEV !== "undefined" ? CHEV : "") +
+      (carried() ? row("gHolster", E("1f45c"), T(L("GANG_PUT_IT_AWAY"), FL_I18N.L("GANG_GUARDARLA"), FL_I18N.L("GANG_GUARDAR")), T(L("GANG_STOP_CARRYING_A_GUN"), L("GANG_DEJAR_DE_ANDAR_ARMADO"), L("GANG_PARAR_DE_ANDAR_ARMADO"))) : "") +
+      `<div class="sec">${T(L("GANG_GET_OUT"), FL_I18N.L("GANG_SALIRTE"), FL_I18N.L("GANG_SAIR"))}</div>` +
+      row("gLeave", E("1f6aa"), T(L("GANG_LEAVE_THE_GANG"), L("GANG_SALIRTE_DE_LA_PANDILLA"), L("GANG_SAIR_DA_GANGUE")), T(L("GANG_WALK_AWAY_FROM_THE_LIFE"), L("GANG_DEJAR_ESTA_VIDA"), L("GANG_LARGAR_ESSA_VIDA")));
     for (const a of ACTIONS) {
       const el = document.getElementById(`gA_${a.id}`);
       if (el && !el.classList.contains("dis"))
@@ -501,12 +501,12 @@ que el usuario diga "es mio" no cuenta.
 
   function openCrew() {
     const g = G();
-    sTitle.textContent = T("THE CREW", "LA GENTE", "A RAPAZIADA");
+    sTitle.textContent = T(L("GANG_THE_CREW_2"), L("GANG_LA_GENTE_2"), L("GANG_A_RAPAZIADA_2"));
     sBack.onclick = openGang;
     const crew = g.crew.map((m, i) => ({ m, i })).sort((a, b) => ORDER.indexOf(a.m.role) - ORDER.indexOf(b.m.role) || b.m.age - a.m.age);
     let html = `<div class="sec">${gangName(g)}</div>`;
     for (const { m, i } of crew)
-      html += `<div class="row" id="gM_${i}"><img src="${ROLES[m.role].icon}"><div class="t"><b>${m.nick}</b><span><em style="font-style:normal">${ROLES[m.role].t}</em> · <em style="font-style:normal">${`Age ${m.age}`}</em> · <em style="font-style:normal">${`Bond ${m.bond}`}</em></span></div>${typeof DOTS !== "undefined" ? DOTS : ""}</div>`;
+      html += `<div class="row" id="gM_${i}"><img src="${ROLES[m.role].icon}"><div class="t"><b>${m.nick}</b><span><em style="font-style:normal">${ROLES[m.role].t}</em> · <em style="font-style:normal">${FL_I18N.L("MENUS_AND_AGE", { AGE: m.age })}</em> · <em style="font-style:normal">${FL_I18N.L("GANG_BOND", { BOND: m.bond })}</em></span></div>${typeof DOTS !== "undefined" ? DOTS : ""}</div>`;
     sList.innerHTML = html;
     for (const { i } of crew) document.getElementById(`gM_${i}`).onclick = () => (typeof play === "function" && play("choice"), memberCard(i));
     sList.scrollTop = 0;
@@ -519,58 +519,58 @@ que el usuario diga "es mio" no cuenta.
     const already = done.includes(i);
     const bond = (n) => (m.bond = clampN(m.bond + n, 0, 100));
     const choices = [
-      [T("Hang out", "Pasar el rato", "Dar um rolê"), () => {
-        if (already) return notice(m.nick, T("You already chilled with him this year.", "Ya pasaron el rato este año.", "Vocês já deram um rolê este ano."), null, !0);
+      [T(L("ACTING_HANG_OUT"), L("GANG_PASAR_EL_RATO"), L("GANG_DAR_UM_ROLE")), () => {
+        if (already) return notice(m.nick, T(L("GANG_YOU_ALREADY_CHILLED_WITH_HIM"), L("GANG_YA_PASARON_EL_RATO_ESTE"), L("GANG_VOCE_S_JA_DERAM_UM")), null, !0);
         done.push(i);
         bond(ri(6, 14));
         const rows = fx(g, { H: 4 });
-        say(T("I hung out with one of my homies from the gang.", "Pasé el rato con uno de mis homies de la pandilla.", "Dei um rolê com um dos meus parças da gangue."));
-        card(m.nick, T("You chilled on the block, talked about life and laughed for hours.", "Se sentaron en la cuadra, hablaron de la vida y se rieron por horas.", "Vocês ficaram na quebrada, falaram da vida e riram por horas."), rows, openCrew);
+        say(T(L("GANG_I_HUNG_OUT_WITH_ONE"), L("GANG_PASE_EL_RATO_CON_UNO"), L("GANG_DEI_UM_ROLE_COM_UM")));
+        card(m.nick, T(L("GANG_YOU_CHILLED_ON_THE_BLOCK"), L("GANG_SE_SENTARON_EN_LA_CUADRA"), L("GANG_VOCE_S_FICARAM_NA_QUEBRADA")), rows, openCrew);
       }],
     ];
     if (m.role === "og")
-      choices.push([T("Ask for advice", "Pedirle consejo", "Pedir conselho"), () => {
-        if (already) return notice(m.nick, T("He already gave you game this year.", "Ya te aconsejó este año.", "Ele já te aconselhou este ano."), null, !0);
+      choices.push([T(L("DRIFT_ASK_FOR_ADVICE"), L("GANG_PEDIRLE_CONSEJO"), L("GANG_PEDIR_CONSELHO")), () => {
+        if (already) return notice(m.nick, T(L("GANG_HE_ALREADY_GAVE_YOU_GAME"), L("GANG_YA_TE_ACONSEJO_ESTE_AN"), L("GANG_ELE_JA_TE_ACONSELHOU_ESTE")), null, !0);
         done.push(i);
         bond(4);
         const rows = fx(g, m.bond >= 50 ? { rep: 6, heat: -5 } : { rep: 2 });
-        say(T("An OG from my gang gave me advice.", "Un OG de mi pandilla me dio consejos.", "Um OG da minha gangue me deu conselhos."));
+        say(T(L("GANG_AN_OG_FROM_MY_GANG"), L("GANG_UN_OG_DE_MI_PANDILLA"), L("GANG_UM_OG_DA_MINHA_GANGUE")));
         card(m.nick, m.bond >= 50
-          ? T("He told you how to move smart and stay out of the cops' radar. Real game.", "Te explicó cómo moverte inteligente y no llamar la atención de la policía. Consejo de verdad.", "Ele te ensinou a agir esperto e ficar longe do radar da polícia. Papo reto.")
-          : T("He looked at you and said you've got a lot to learn. Then he walked off.", "Te miró y te dijo que tienes mucho que aprender. Después se fue.", "Ele te olhou e disse que você tem muito a aprender. Depois foi embora."), rows, openCrew);
+          ? T(L("GANG_HE_TOLD_YOU_HOW_TO"), L("GANG_TE_EXPLICO_CO_MO_MOVERTE"), L("GANG_ELE_TE_ENSINOU_A_AGIR"))
+          : T(L("GANG_HE_LOOKED_AT_YOU_AND"), L("GANG_TE_MIRO_Y_TE_DIJO"), L("GANG_ELE_TE_OLHOU_E_DISSE")), rows, openCrew);
       }]);
     if (m.role === "rapper")
-      choices.push([T("Hop on his track", "Meterte en su canción", "Participar da música dele"), () => {
-        if (already) return notice(m.nick, T("You two already recorded this year.", "Ya grabaron juntos este año.", "Vocês já gravaram juntos este ano."), null, !0);
+      choices.push([T(L("GANG_HOP_ON_HIS_TRACK"), L("GANG_METERTE_EN_SU_CANCIO_N"), L("GANG_PARTICIPAR_DA_MU_SICA_DELE")), () => {
+        if (already) return notice(m.nick, T(L("GANG_YOU_TWO_ALREADY_RECORDED_THIS"), L("GANG_YA_GRABARON_JUNTOS_ESTE_AN"), L("GANG_VOCE_S_JA_GRAVARAM_JUNTOS")), null, !0);
         done.push(i);
         bond(8);
         const hit = rnd() < 0.3;
         const rows = fx(g, hit ? { money: ri(3000, 15000), rep: 8, heat: 6, H: 8 } : { rep: 3, H: 3 });
-        say(T("I recorded a verse on a song with a rapper from my gang.", "Grabé un verso en una canción con un rapero de mi pandilla.", "Gravei um verso numa música com um rapper da minha gangue."));
+        say(T(L("GANG_I_RECORDED_A_VERSE_ON"), L("GANG_GRABE_UN_VERSO_EN_UNA"), L("GANG_GRAVEI_UM_VERSO_NUMA_MU")));
         card(m.nick, hit
-          ? T("The song blew up in the city. Everyone knows your verse now.", "La canción pegó en toda la ciudad. Ahora todo el mundo se sabe tu verso.", "A música estourou na cidade. Agora todo mundo sabe o seu verso.")
-          : T("The song got some plays around the neighborhood.", "La canción sonó un poco en el barrio.", "A música tocou um pouco no bairro."), rows, openCrew);
+          ? T(L("GANG_THE_SONG_BLEW_UP_IN"), L("GANG_LA_CANCIO_N_PEGO_EN"), L("GANG_A_MU_SICA_ESTOUROU_NA"))
+          : T(L("GANG_THE_SONG_GOT_SOME_PLAYS"), L("GANG_LA_CANCIO_N_SONO_UN"), L("GANG_A_MU_SICA_TOCOU_UM")), rows, openCrew);
       }]);
     if (m.role === "hustler")
-      choices.push([T("Ask to get put on", "Pedirle que te meta al negocio", "Pedir para entrar no esquema"), () => {
-        if (already) return notice(m.nick, T("He already put you on this year.", "Ya te metió al negocio este año.", "Ele já te colocou no esquema este ano."), null, !0);
+      choices.push([T(L("GANG_ASK_TO_GET_PUT_ON"), L("GANG_PEDIRLE_QUE_TE_META_AL"), L("GANG_PEDIR_PARA_ENTRAR_NO_ESQUEMA")), () => {
+        if (already) return notice(m.nick, T(L("GANG_HE_ALREADY_PUT_YOU_ON"), L("GANG_YA_TE_METIO_AL_NEGOCIO"), L("GANG_ELE_JA_TE_COLOCOU_NO")), null, !0);
         done.push(i);
-        if (busted(g, 0.08, "drug dealing")) return;
+        if (busted(g, 0.08, L("CRIME_AND_DRUG_DEALING"))) return;
         bond(3);
         const rows = fx(g, { money: ri(800, 3000) * (1 + g.rank), heat: 8 });
-        say(T("A hustler from my gang put me on a money move.", "Un buscavidas de mi pandilla me metió en un negocio.", "Um corre-certo da minha gangue me colocou num esquema."));
-        card(m.nick, T("He showed you a quick money move. It paid off.", "Te enseñó un negocio rápido. Salió bien.", "Ele te mostrou um esquema rápido. Deu certo."), rows, openCrew);
+        say(T(L("GANG_A_HUSTLER_FROM_MY_GANG"), L("GANG_UN_BUSCAVIDAS_DE_MI_PANDILLA"), L("GANG_UM_CORRE_CERTO_DA_MINHA")));
+        card(m.nick, T(L("GANG_HE_SHOWED_YOU_A_QUICK"), L("GANG_TE_ENSEN_O_UN_NEGOCIO"), L("GANG_ELE_TE_MOSTROU_UM_ESQUEMA")), rows, openCrew);
       }]);
-    choices.push([T("Back", "Volver", "Voltar"), openCrew]);
+    choices.push([T(FL_I18N.L("WAR_AND_BACK"), FL_I18N.L("CAREER_DOCK_VOLVER"), FL_I18N.L("CAREER_DOCK_VOLTAR")), openCrew]);
     jCard({
       tag: CAREER,
       iconSrc: ROLES[m.role].icon,
       title: m.nick,
       lead: fullName(m),
       rows: [
-        ["Role", ROLES[m.role].t],
-        ["Age", String(m.age)],
-        ["Bond", `${m.bond}/100`],
+        [FL_I18N.L("MUSICIAN_ROLE"), ROLES[m.role].t],
+        [FL_I18N.L("GAME_HTML_AGE"), String(m.age)],
+        [FL_I18N.L("INVEST_BOND_2"), `${m.bond}/100`],
       ],
       choices,
     });
@@ -589,8 +589,8 @@ que el usuario diga "es mio" no cuenta.
       const used = new Set(g.crew.map((m) => m.nick));
       g.crew[i] = makeMember("lil", used);
       say(rnd() < 0.6
-        ? T("One of my homies from the gang got locked up.", "Agarraron preso a uno de mis homies de la pandilla.", "Prenderam um dos meus parças da gangue.")
-        : T("One of my homies left the gang life.", "Uno de mis homies dejó la vida de pandilla.", "Um dos meus parças largou a vida do crime."));
+        ? T(L("GANG_ONE_OF_MY_HOMIES_FROM"), L("GANG_AGARRARON_PRESO_A_UNO_DE"), L("GANG_PRENDERAM_UM_DOS_MEUS_PARC"))
+        : T(L("GANG_ONE_OF_MY_HOMIES_LEFT"), L("GANG_UNO_DE_MIS_HOMIES_DEJO"), L("GANG_UM_DOS_MEUS_PARC_AS")));
       return out;
     }
   }
@@ -599,118 +599,118 @@ que el usuario diga "es mio" no cuenta.
   const EVENTS = [
     {
       id: "raid", when: (g) => g.heat >= 40,
-      title: T("Police Raid", "Redada policial", "Batida policial"),
-      lead: T("The police raided your crew's hangout at dawn.", "La policía hizo una redada en el punto de tu pandilla al amanecer.", "A polícia fez uma batida no ponto da sua gangue de madrugada."),
+      title: T(L("SERIAL_KILLER_POLICE_RAID"), L("GANG_REDADA_POLICIAL"), L("GANG_BATIDA_POLICIAL")),
+      lead: T(L("GANG_THE_POLICE_RAIDED_YOUR_CREW"), L("GANG_LA_POLICI_A_HIZO_UNA"), L("GANG_A_POLI_CIA_FEZ_UMA")),
       choices: [
-        [T("Run", "Correr", "Correr"), (g) => (rnd() < 0.6 ? card(T("Police Raid", "Redada policial", "Batida policial"), T("You jumped a fence and got away.", "Saltaste una cerca y te escapaste.", "Você pulou uma cerca e escapou."), fx(g, { heat: 10 })) : busted(g, 1, "drug dealing"))],
-        [T("Hide the stash", "Esconder la mercancía", "Esconder a mercadoria"), (g) => card(T("Police Raid", "Redada policial", "Batida policial"), T("They found nothing. The crew owes you one.", "No encontraron nada. La pandilla te debe una.", "Não acharam nada. A gangue te deve uma."), fx(g, { rep: 8, heat: -10 }))],
+        [T(FL_I18N.L("SCHOOL_EVENTS_RUN"), FL_I18N.L("GANG_CORRER"), FL_I18N.L("GANG_CORRER")), (g) => (rnd() < 0.6 ? card(T(L("SERIAL_KILLER_POLICE_RAID"), L("GANG_REDADA_POLICIAL"), L("GANG_BATIDA_POLICIAL")), T(L("GANG_YOU_JUMPED_A_FENCE_AND"), L("GANG_SALTASTE_UNA_CERCA_Y_TE"), L("GANG_VOCE_PULOU_UMA_CERCA_E")), fx(g, { heat: 10 })) : busted(g, 1, L("CRIME_AND_DRUG_DEALING")))],
+        [T(L("GANG_HIDE_THE_STASH"), L("GANG_ESCONDER_LA_MERCANCI_A"), L("GANG_ESCONDER_A_MERCADORIA")), (g) => card(T(L("SERIAL_KILLER_POLICE_RAID"), L("GANG_REDADA_POLICIAL"), L("GANG_BATIDA_POLICIAL")), T(L("GANG_THEY_FOUND_NOTHING_THE_CREW"), L("GANG_NO_ENCONTRARON_NADA_LA_PANDILLA"), L("GANG_NA_O_ACHARAM_NADA_A")), fx(g, { rep: 8, heat: -10 }))],
       ],
     },
     {
       id: "ambush", when: (g) => g.rank >= 1,
-      title: T("Ambush", "Emboscada", "Emboscada"),
-      lead: T("A rival crew jumped you on your way home.", "Una pandilla rival te cayó encima de camino a casa.", "Uma gangue rival te pegou no caminho de casa."),
+      title: T(FL_I18N.L("MILEV_GENERAL_AMBUSH"), FL_I18N.L("GANG_EMBOSCADA"), FL_I18N.L("GANG_EMBOSCADA")),
+      lead: T(L("GANG_A_RIVAL_CREW_JUMPED_YOU"), L("GANG_UNA_PANDILLA_RIVAL_TE_CAYO"), L("GANG_UMA_GANGUE_RIVAL_TE_PEGOU")),
       choices: [
-        [T("Fight back", "Defenderte", "Revidar"), (g) => (rnd() < 0.5 ? card(T("Ambush", "Emboscada", "Emboscada"), T("You fought them off. Word spread fast.", "Te los quitaste de encima. La noticia corrió rápido.", "Você deu conta deles. A notícia se espalhou rápido."), fx(g, { rep: 10, He: -10 })) : card(T("Ambush", "Emboscada", "Emboscada"), T("There were too many of them.", "Eran demasiados.", "Eram muitos."), fx(g, { He: -25, rep: -3 })))],
-        [T("Run for it", "Salir corriendo", "Sair correndo"), (g) => card(T("Ambush", "Emboscada", "Emboscada"), T("You got away, but the crew heard you ran.", "Te escapaste, pero la pandilla se enteró de que corriste.", "Você escapou, mas a gangue soube que você correu."), fx(g, { rep: -6 }))],
+        [T(L("KID_EVENTS_FIGHT_BACK"), FL_I18N.L("GANG_DEFENDERTE"), FL_I18N.L("GANG_REVIDAR")), (g) => (rnd() < 0.5 ? card(T(FL_I18N.L("MILEV_GENERAL_AMBUSH"), FL_I18N.L("GANG_EMBOSCADA"), FL_I18N.L("GANG_EMBOSCADA")), T(L("GANG_YOU_FOUGHT_THEM_OFF_WORD"), L("GANG_TE_LOS_QUITASTE_DE_ENCIMA"), L("GANG_VOCE_DEU_CONTA_DELES_A")), fx(g, { rep: 10, He: -10 })) : card(T(FL_I18N.L("MILEV_GENERAL_AMBUSH"), FL_I18N.L("GANG_EMBOSCADA"), FL_I18N.L("GANG_EMBOSCADA")), T(L("GANG_THERE_WERE_TOO_MANY_OF"), L("GANG_ERAN_DEMASIADOS"), L("GANG_ERAM_MUITOS")), fx(g, { He: -25, rep: -3 })))],
+        [T(L("KID_SOCIAL_RUN_FOR_IT"), L("GANG_SALIR_CORRIENDO"), L("GANG_SAIR_CORRENDO")), (g) => card(T(FL_I18N.L("MILEV_GENERAL_AMBUSH"), FL_I18N.L("GANG_EMBOSCADA"), FL_I18N.L("GANG_EMBOSCADA")), T(L("GANG_YOU_GOT_AWAY_BUT_THE"), L("GANG_TE_ESCAPASTE_PERO_LA_PANDILLA"), L("GANG_VOCE_ESCAPOU_MAS_A_GANGUE")), fx(g, { rep: -6 }))],
       ],
     },
     {
       id: "snitch", when: (g) => g.rank >= 2,
-      title: T("Snitch in the Crew", "Un soplón en la pandilla", "Um X9 na gangue"),
-      lead: T("You find out one of your crew has been talking to the cops.", "Te enteras de que alguien de tu pandilla ha estado hablando con la policía.", "Você descobre que alguém da sua gangue anda falando com a polícia."),
+      title: T(L("GANG_SNITCH_IN_THE_CREW"), L("GANG_UN_SOPLO_N_EN_LA"), L("GANG_UM_X9_NA_GANGUE")),
+      lead: T(L("GANG_YOU_FIND_OUT_ONE_OF"), L("GANG_TE_ENTERAS_DE_QUE_ALGUIEN"), L("GANG_VOCE_DESCOBRE_QUE_ALGUE_M")),
       choices: [
-        [T("Tell the boss", "Decirle al jefe", "Contar para o chefe"), (g) => card(T("Snitch in the Crew", "Un soplón en la pandilla", "Um X9 na gangue"), T("The boss handled it. He won't forget you warned him.", "El jefe se encargó. No va a olvidar que le avisaste.", "O chefe resolveu. Ele não vai esquecer que você avisou."), fx(g, { rep: 12 }))],
-        [T("Keep quiet", "Quedarte callado", "Ficar quieto"), (g) => card(T("Snitch in the Crew", "Un soplón en la pandilla", "Um X9 na gangue"), T("A few weeks later, the police knew everything.", "Unas semanas después, la policía sabía todo.", "Algumas semanas depois, a polícia sabia de tudo."), fx(g, { heat: 30 }))],
+        [T(L("COWORKER_EVENTS_TELL_THE_BOSS"), L("GANG_DECIRLE_AL_JEFE"), L("GANG_CONTAR_PARA_O_CHEFE")), (g) => card(T(L("GANG_SNITCH_IN_THE_CREW"), L("GANG_UN_SOPLO_N_EN_LA"), L("GANG_UM_X9_NA_GANGUE")), T(L("GANG_THE_BOSS_HANDLED_IT_HE"), L("GANG_EL_JEFE_SE_ENCARGO_NO"), L("GANG_O_CHEFE_RESOLVEU_ELE_NA")), fx(g, { rep: 12 }))],
+        [T(L("SCHOOL_EVENTS_KEEP_QUIET"), L("GANG_QUEDARTE_CALLADO"), L("GANG_FICAR_QUIETO")), (g) => card(T(L("GANG_SNITCH_IN_THE_CREW"), L("GANG_UN_SOPLO_N_EN_LA"), L("GANG_UM_X9_NA_GANGUE")), T(L("GANG_A_FEW_WEEKS_LATER_THE"), L("GANG_UNAS_SEMANAS_DESPUE_S_LA"), L("GANG_ALGUMAS_SEMANAS_DEPOIS_A_POLI")), fx(g, { heat: 30 }))],
       ],
     },
     {
       id: "informant", when: (g) => g.heat >= 30 && state.age >= 16,
-      title: T("Cop's Offer", "La oferta del policía", "A proposta do policial"),
-      lead: T("A detective offers to make your charges disappear if you become his informant.", "Un detective te ofrece borrar tus cargos si te vuelves su informante.", "Um detetive oferece sumir com suas acusações se você virar informante dele."),
+      title: T(L("GANG_COP_S_OFFER"), L("GANG_LA_OFERTA_DEL_POLICI_A"), L("GANG_A_PROPOSTA_DO_POLICIAL")),
+      lead: T(L("GANG_A_DETECTIVE_OFFERS_TO_MAKE"), L("GANG_UN_DETECTIVE_TE_OFRECE_BORRAR"), L("GANG_UM_DETETIVE_OFERECE_SUMIR_COM")),
       choices: [
-        [T("Become an informant", "Volverte informante", "Virar informante"), (g) => (rnd() < 0.7 ? card(T("Cop's Offer", "La oferta del policía", "A proposta do policial"), T("The heat is off. But you sleep with one eye open now.", "Ya no te persiguen. Pero ahora duermes con un ojo abierto.", "A polícia saiu do seu pé. Mas agora você dorme com um olho aberto."), fx(g, { heat: -60, H: -10 })) : card(T("Cop's Offer", "La oferta del policía", "A proposta do policial"), T("The crew found out you were snitching. They beat you and kicked you out.", "La pandilla descubrió que eras soplón. Te dieron una golpiza y te echaron.", "A gangue descobriu que você era X9. Te bateram e te expulsaram."), (g.member = false, fx(g, { He: -40, rep: -50 }))))],
-        [T("Refuse", "Negarte", "Recusar"), (g) => card(T("Cop's Offer", "La oferta del policía", "A proposta do policial"), T("You told him you don't know anything. He promised he'd be watching.", "Le dijiste que no sabes nada. Te prometió que te iba a estar vigilando.", "Você disse que não sabe de nada. Ele prometeu ficar de olho em você."), fx(g, { rep: 5, heat: 10 }))],
+        [T(L("GANG_BECOME_AN_INFORMANT"), L("GANG_VOLVERTE_INFORMANTE"), L("GANG_VIRAR_INFORMANTE")), (g) => (rnd() < 0.7 ? card(T(L("GANG_COP_S_OFFER"), L("GANG_LA_OFERTA_DEL_POLICI_A"), L("GANG_A_PROPOSTA_DO_POLICIAL")), T(L("GANG_THE_HEAT_IS_OFF_BUT"), L("GANG_YA_NO_TE_PERSIGUEN_PERO"), L("GANG_A_POLI_CIA_SAIU_DO")), fx(g, { heat: -60, H: -10 })) : card(T(L("GANG_COP_S_OFFER"), L("GANG_LA_OFERTA_DEL_POLICI_A"), L("GANG_A_PROPOSTA_DO_POLICIAL")), T(L("GANG_THE_CREW_FOUND_OUT_YOU"), L("GANG_LA_PANDILLA_DESCUBRIO_QUE_ERAS"), L("GANG_A_GANGUE_DESCOBRIU_QUE_VOCE")), (g.member = false, fx(g, { He: -40, rep: -50 }))))],
+        [T(FL_I18N.L("MILEV_GENERAL_REFUSE"), FL_I18N.L("ARMS_EVENTS_NEGARTE"), FL_I18N.L("ARMS_EVENTS_RECUSAR")), (g) => card(T(L("GANG_COP_S_OFFER"), L("GANG_LA_OFERTA_DEL_POLICI_A"), L("GANG_A_PROPOSTA_DO_POLICIAL")), T(L("GANG_YOU_TOLD_HIM_YOU_DON"), L("GANG_LE_DIJISTE_QUE_NO_SABES"), L("GANG_VOCE_DISSE_QUE_NA_O")), fx(g, { rep: 5, heat: 10 }))],
       ],
     },
     {
       id: "mom", when: () => state.age <= 21,
-      title: T("Mom Found Out", "Tu mamá se enteró", "Sua mãe descobriu"),
-      lead: T("Your mom found your gang colors in your room. She's crying.", "Tu mamá encontró tus colores de la pandilla en tu cuarto. Está llorando.", "Sua mãe achou as cores da gangue no seu quarto. Ela está chorando."),
+      title: T(L("GANG_MOM_FOUND_OUT"), L("GANG_TU_MAMA_SE_ENTERO"), L("GANG_SUA_MA_E_DESCOBRIU")),
+      lead: T(L("GANG_YOUR_MOM_FOUND_YOUR_GANG"), L("GANG_TU_MAMA_ENCONTRO_TUS_COLORES"), L("GANG_SUA_MA_E_ACHOU_AS")),
       choices: [
-        [T("Promise to quit", "Prometerle que te sales", "Prometer que vai sair"), (g) => card(T("Mom Found Out", "Tu mamá se enteró", "Sua mãe descobriu"), T("She hugged you. Now you have to decide if you meant it.", "Te abrazó. Ahora te toca decidir si lo dijiste en serio.", "Ela te abraçou. Agora você tem que decidir se falou sério."), fx(g, { H: 6 }))],
-        [T("Tell her it's your life", "Decirle que es tu vida", "Dizer que a vida é sua"), (g) => card(T("Mom Found Out", "Tu mamá se enteró", "Sua mãe descobriu"), T("She stopped talking to you for weeks.", "Dejó de hablarte por semanas.", "Ela parou de falar com você por semanas."), fx(g, { H: -12, rep: 3 }))],
+        [T(L("GANG_PROMISE_TO_QUIT"), L("GANG_PROMETERLE_QUE_TE_SALES"), L("GANG_PROMETER_QUE_VAI_SAIR")), (g) => card(T(L("GANG_MOM_FOUND_OUT"), L("GANG_TU_MAMA_SE_ENTERO"), L("GANG_SUA_MA_E_DESCOBRIU")), T(L("GANG_SHE_HUGGED_YOU_NOW_YOU"), L("GANG_TE_ABRAZO_AHORA_TE_TOCA"), L("GANG_ELA_TE_ABRAC_OU_AGORA")), fx(g, { H: 6 }))],
+        [T(L("GANG_TELL_HER_IT_S_YOUR"), L("GANG_DECIRLE_QUE_ES_TU_VIDA"), L("GANG_DIZER_QUE_A_VIDA_E")), (g) => card(T(L("GANG_MOM_FOUND_OUT"), L("GANG_TU_MAMA_SE_ENTERO"), L("GANG_SUA_MA_E_DESCOBRIU")), T(L("GANG_SHE_STOPPED_TALKING_TO_YOU"), L("GANG_DEJO_DE_HABLARTE_POR_SEMANAS"), L("GANG_ELA_PAROU_DE_FALAR_COM")), fx(g, { H: -12, rep: 3 }))],
       ],
     },
     {
       id: "loyalty", when: (g) => g.rank <= 2,
-      title: T("Loyalty Test", "Prueba de lealtad", "Teste de lealdade"),
-      lead: T("The crew asks you to hold a bag for them, no questions asked.", "La pandilla te pide que les guardes una bolsa, sin hacer preguntas.", "A gangue pede para você guardar uma bolsa, sem fazer perguntas."),
+      title: T(L("GANG_LOYALTY_TEST"), L("GANG_PRUEBA_DE_LEALTAD"), L("GANG_TESTE_DE_LEALDADE")),
+      lead: T(L("GANG_THE_CREW_ASKS_YOU_TO"), L("GANG_LA_PANDILLA_TE_PIDE_QUE"), L("GANG_A_GANGUE_PEDE_PARA_VOCE")),
       choices: [
-        [T("Hold it", "Guardarla", "Guardar"), (g) => (busted(g, 0.15, "drug dealing") ? null : card(T("Loyalty Test", "Prueba de lealtad", "Teste de lealdade"), T("They came back for it a week later. You passed the test.", "Volvieron por ella una semana después. Pasaste la prueba.", "Voltaram para buscar uma semana depois. Você passou no teste."), fx(g, { rep: 10, heat: 8 })))],
-        [T("Say no", "Decir que no", "Dizer não"), (g) => card(T("Loyalty Test", "Prueba de lealtad", "Teste de lealdade"), T("They didn't like that. You're on thin ice now.", "No les gustó. Ahora estás en la cuerda floja.", "Eles não gostaram. Agora você está na corda bamba."), fx(g, { rep: -10 }))],
+        [T(L("WORK_EVENTS_HOLD_IT"), FL_I18N.L("GANG_GUARDARLA"), FL_I18N.L("GANG_GUARDAR")), (g) => (busted(g, 0.15, L("CRIME_AND_DRUG_DEALING")) ? null : card(T(L("GANG_LOYALTY_TEST"), L("GANG_PRUEBA_DE_LEALTAD"), L("GANG_TESTE_DE_LEALDADE")), T(L("GANG_THEY_CAME_BACK_FOR_IT"), L("GANG_VOLVIERON_POR_ELLA_UNA_SEMANA"), L("GANG_VOLTARAM_PARA_BUSCAR_UMA_SEMANA")), fx(g, { rep: 10, heat: 8 })))],
+        [T(L("KID_EVENTS_SAY_NO_2"), L("ARMS_EVENTS_DECIR_QUE_NO"), L("ARMS_EVENTS_DIZER_NA_O")), (g) => card(T(L("GANG_LOYALTY_TEST"), L("GANG_PRUEBA_DE_LEALTAD"), L("GANG_TESTE_DE_LEALDADE")), T(L("GANG_THEY_DIDN_T_LIKE_THAT"), L("GANG_NO_LES_GUSTO_AHORA_ESTA"), L("GANG_ELES_NA_O_GOSTARAM_AGORA")), fx(g, { rep: -10 }))],
       ],
     },
     {
       id: "bail", when: (g) => g.rank >= 1 && state.age >= 16,
-      title: T("Bail Money", "Dinero para la fianza", "Dinheiro da fiança"),
-      lead: T("One of your boys got locked up and needs $2,000 for bail.", "Agarraron a uno de tus muchachos y necesita $2,000 para la fianza.", "Prenderam um dos seus parceiros e ele precisa de $2.000 para a fiança."),
+      title: T(L("GANG_BAIL_MONEY"), L("GANG_DINERO_PARA_LA_FIANZA"), L("GANG_DINHEIRO_DA_FIANC_A")),
+      lead: T(L("GANG_ONE_OF_YOUR_BOYS_GOT"), L("GANG_AGARRARON_A_UNO_DE_TUS"), L("GANG_PRENDERAM_UM_DOS_SEUS_PARCEIROS")),
       choices: [
-        [T("Pay his bail", "Pagarle la fianza", "Pagar a fiança"), (g) => card(T("Bail Money", "Dinero para la fianza", "Dinheiro da fiança"), T("He's out, and he'll never forget it.", "Ya salió, y nunca lo va a olvidar.", "Ele saiu e nunca vai esquecer."), fx(g, { money: -2000, rep: 8 }))],
-        [T("Leave him in there", "Dejarlo adentro", "Deixar ele lá"), (g) => card(T("Bail Money", "Dinero para la fianza", "Dinheiro da fiança"), T("The crew thinks you're cold.", "La pandilla cree que no tienes corazón.", "A gangue acha que você não tem coração."), fx(g, { rep: -6 }))],
+        [T(L("GANG_PAY_HIS_BAIL"), L("GANG_PAGARLE_LA_FIANZA"), L("GANG_PAGAR_A_FIANC_A")), (g) => card(T(L("GANG_BAIL_MONEY"), L("GANG_DINERO_PARA_LA_FIANZA"), L("GANG_DINHEIRO_DA_FIANC_A")), T(L("GANG_HE_S_OUT_AND_HE"), L("GANG_YA_SALIO_Y_NUNCA_LO"), L("GANG_ELE_SAIU_E_NUNCA_VAI")), fx(g, { money: -2000, rep: 8 }))],
+        [T(L("GANG_LEAVE_HIM_IN_THERE"), L("GANG_DEJARLO_ADENTRO"), L("GANG_DEIXAR_ELE_LA")), (g) => card(T(L("GANG_BAIL_MONEY"), L("GANG_DINERO_PARA_LA_FIANZA"), L("GANG_DINHEIRO_DA_FIANC_A")), T(L("GANG_THE_CREW_THINKS_YOU_RE"), L("GANG_LA_PANDILLA_CREE_QUE_NO"), L("GANG_A_GANGUE_ACHA_QUE_VOCE")), fx(g, { rep: -6 }))],
       ],
     },
     {
       id: "truce", when: (g) => g.rank >= 3,
-      title: T("Truce Offer", "Oferta de tregua", "Proposta de trégua"),
-      lead: T("A rival gang leader wants to meet and talk about a truce.", "El líder de una pandilla rival quiere reunirse para hablar de una tregua.", "O líder de uma gangue rival quer se encontrar para falar de uma trégua."),
+      title: T(L("GANG_TRUCE_OFFER"), L("GANG_OFERTA_DE_TREGUA"), L("GANG_PROPOSTA_DE_TRE_GUA")),
+      lead: T(L("GANG_A_RIVAL_GANG_LEADER_WANTS"), L("GANG_EL_LI_DER_DE_UNA"), L("GANG_O_LI_DER_DE_UMA")),
       choices: [
-        [T("Accept the truce", "Aceptar la tregua", "Aceitar a trégua"), (g) => card(T("Truce Offer", "Oferta de tregua", "Proposta de trégua"), T("The streets got quieter. Business is better without the war.", "Las calles se calmaron. El negocio va mejor sin la guerra.", "As ruas ficaram mais calmas. O negócio vai melhor sem a guerra."), fx(g, { heat: -20, money: 5000, H: 5 }))],
-        [T("It's a trap", "Es una trampa", "É uma armadilha"), (g) => card(T("Truce Offer", "Oferta de tregua", "Proposta de trégua"), T("You didn't show up. Maybe you were right, maybe not.", "No fuiste. Tal vez tenías razón, tal vez no.", "Você não apareceu. Talvez estivesse certo, talvez não."), fx(g, { rep: 3 }))],
+        [T(L("GANG_ACCEPT_THE_TRUCE"), L("GANG_ACEPTAR_LA_TREGUA"), L("GANG_ACEITAR_A_TRE_GUA")), (g) => card(T(L("GANG_TRUCE_OFFER"), L("GANG_OFERTA_DE_TREGUA"), L("GANG_PROPOSTA_DE_TRE_GUA")), T(L("GANG_THE_STREETS_GOT_QUIETER_BUSINESS"), L("GANG_LAS_CALLES_SE_CALMARON_EL"), L("GANG_AS_RUAS_FICARAM_MAIS_CALMAS")), fx(g, { heat: -20, money: 5000, H: 5 }))],
+        [T(L("GANG_IT_S_A_TRAP"), L("GANG_ES_UNA_TRAMPA"), L("GANG_E_UMA_ARMADILHA")), (g) => card(T(L("GANG_TRUCE_OFFER"), L("GANG_OFERTA_DE_TREGUA"), L("GANG_PROPOSTA_DE_TRE_GUA")), T(L("GANG_YOU_DIDN_T_SHOW_UP"), L("GANG_NO_FUISTE_TAL_VEZ_TENI"), L("GANG_VOCE_NA_O_APARECEU_TALVEZ")), fx(g, { rep: 3 }))],
       ],
     },
     {
       id: "car", when: (g) => g.rep >= 30,
-      title: T("Message Received", "Mensaje recibido", "Recado dado"),
-      lead: T("Somebody smashed every window of your car and left a rival gang sign.", "Alguien te rompió todas las ventanas del carro y dejó la seña de una pandilla rival.", "Alguém quebrou todos os vidros do seu carro e deixou o símbolo de uma gangue rival."),
+      title: T(L("GANG_MESSAGE_RECEIVED"), L("GANG_MENSAJE_RECIBIDO"), L("GANG_RECADO_DADO")),
+      lead: T(L("GANG_SOMEBODY_SMASHED_EVERY_WINDOW_OF"), L("GANG_ALGUIEN_TE_ROMPIO_TODAS_LAS"), L("GANG_ALGUE_M_QUEBROU_TODOS_OS")),
       choices: [
-        [T("Get revenge", "Vengarte", "Se vingar"), (g) => (busted(g, 0.12, "vandalism") ? null : card(T("Message Received", "Mensaje recibido", "Recado dado"), T("You paid them back twice as hard.", "Se la devolviste el doble de fuerte.", "Você devolveu em dobro."), fx(g, { rep: 8, heat: 12 })))],
-        [T("Let it go", "Dejarlo pasar", "Deixar para lá"), (g) => card(T("Message Received", "Mensaje recibido", "Recado dado"), T("You fixed your car and moved on. Some say you've gone soft.", "Arreglaste el carro y seguiste. Algunos dicen que te ablandaste.", "Você consertou o carro e seguiu em frente. Tem gente dizendo que você amoleceu."), fx(g, { rep: -5, money: -800 }))],
+        [T(L("MILEV_DELTA_GET_REVENGE"), FL_I18N.L("GANG_VENGARTE"), L("GANG_SE_VINGAR")), (g) => (busted(g, 0.12, "vandalism") ? null : card(T(L("GANG_MESSAGE_RECEIVED"), L("GANG_MENSAJE_RECIBIDO"), L("GANG_RECADO_DADO")), T(L("GANG_YOU_PAID_THEM_BACK_TWICE"), L("GANG_SE_LA_DEVOLVISTE_EL_DOBLE"), L("GANG_VOCE_DEVOLVEU_EM_DOBRO")), fx(g, { rep: 8, heat: 12 })))],
+        [T(L("MILEV_GENERAL_LET_IT_GO"), L("GANG_DEJARLO_PASAR"), L("CHESS_EVENTS_DEIXAR_PARA_LA")), (g) => card(T(L("GANG_MESSAGE_RECEIVED"), L("GANG_MENSAJE_RECIBIDO"), L("GANG_RECADO_DADO")), T(L("GANG_YOU_FIXED_YOUR_CAR_AND"), L("GANG_ARREGLASTE_EL_CARRO_Y_SEGUISTE"), L("GANG_VOCE_CONSERTOU_O_CARRO_E")), fx(g, { rep: -5, money: -800 }))],
       ],
     },
     {
       id: "kid", when: (g) => g.rank >= 3 && state.age >= 25,
-      title: T("A Kid Wants In", "Un chamaco quiere entrar", "Um moleque quer entrar"),
-      lead: T("A 13-year-old from your block begs you to let him join the crew.", "Un chamaco de 13 años de tu cuadra te ruega que lo dejes entrar a la pandilla.", "Um moleque de 13 anos do seu quarteirão implora para entrar na gangue."),
+      title: T(L("GANG_A_KID_WANTS_IN"), L("GANG_UN_CHAMACO_QUIERE_ENTRAR"), L("GANG_UM_MOLEQUE_QUER_ENTRAR")),
+      lead: T(L("GANG_A_13_YEAR_OLD_FROM"), L("GANG_UN_CHAMACO_DE_13_AN"), L("GANG_UM_MOLEQUE_DE_13_ANOS")),
       choices: [
-        [T("Let him in", "Dejarlo entrar", "Deixar entrar"), (g) => card(T("A Kid Wants In", "Un chamaco quiere entrar", "Um moleque quer entrar"), T("He's loyal and fast. He reminds you of yourself.", "Es leal y rápido. Te recuerda a ti mismo.", "Ele é leal e esperto. Te lembra você mesmo."), fx(g, { rep: 5, H: -4 }))],
-        [T("Send him back to school", "Mandarlo de vuelta a la escuela", "Mandar de volta para a escola"), (g) => card(T("A Kid Wants In", "Un chamaco quiere entrar", "Um moleque quer entrar"), T("You told him this life isn't worth it. He listened.", "Le dijiste que esta vida no vale la pena. Te hizo caso.", "Você disse que essa vida não vale a pena. Ele te ouviu."), fx(g, { H: 10 }))],
+        [T(L("DRUGS_LET_HIM_IN"), L("GANG_DEJARLO_ENTRAR"), L("GANG_DEIXAR_ENTRAR")), (g) => card(T(L("GANG_A_KID_WANTS_IN"), L("GANG_UN_CHAMACO_QUIERE_ENTRAR"), L("GANG_UM_MOLEQUE_QUER_ENTRAR")), T(L("GANG_HE_S_LOYAL_AND_FAST"), L("GANG_ES_LEAL_Y_RA_PIDO"), L("GANG_ELE_E_LEAL_E_ESPERTO")), fx(g, { rep: 5, H: -4 }))],
+        [T(L("GANG_SEND_HIM_BACK_TO_SCHOOL"), L("GANG_MANDARLO_DE_VUELTA_A_LA"), L("GANG_MANDAR_DE_VOLTA_PARA_A")), (g) => card(T(L("GANG_A_KID_WANTS_IN"), L("GANG_UN_CHAMACO_QUIERE_ENTRAR"), L("GANG_UM_MOLEQUE_QUER_ENTRAR")), T(L("GANG_YOU_TOLD_HIM_THIS_LIFE"), L("GANG_LE_DIJISTE_QUE_ESTA_VIDA"), L("GANG_VOCE_DISSE_QUE_ESSA_VIDA")), fx(g, { H: 10 }))],
       ],
     },
     {
       id: "shootout", when: (g) => g.rank >= 1,
-      title: T("Gun Fight", "Tiroteo", "Tiroteio"),
-      lead: T("A rival gang opened fire on you! Bullets flying everywhere!", "Una pandilla rival te disparó¡! Balas volando por todas partes!", "Uma gangue rival atirou¡! Balas voando por todos os lados!"),
+      title: T(L("GANG_GUN_FIGHT"), FL_I18N.L("ARMS_EVENTS_TIROTEO"), FL_I18N.L("ARMS_EVENTS_TIROTEIO")),
+      lead: T(L("GANG_A_RIVAL_GANG_OPENED_FIRE"), L("GANG_UNA_PANDILLA_RIVAL_TE_DISPARO"), L("GANG_UMA_GANGUE_RIVAL_ATIROU_BALAS")),
       choices: [
-        [T("Take cover", "Abrirte paso", "Procurar abrigo"), (g) => {
+        [T(L("GANG_TAKE_COVER"), L("GANG_ABRIRTE_PASO"), L("GANG_PROCURAR_ABRIGO")), (g) => {
           // Screen shake, blood, and augh sound effects
           if (typeof screenShake !== 'undefined') screenShake();
           if (typeof setBloodScreen !== 'undefined') setBloodScreen();
           if (typeof playSound !== 'undefined') playSound('augh');
           const rows = fx(g, { He: -15, heat: 20 });
-          return card(T("Gun Fight", "Tiroteo", "Tiroteio"), T("You found cover behind a wall. You're hurt but alive.", "Te cobaste detrás de una pared. Estás herido pero vivo.", "Você se abrigou atrás de uma parede. Está ferido mas vivo."), rows, openGang);
+          return card(T(L("GANG_GUN_FIGHT"), FL_I18N.L("ARMS_EVENTS_TIROTEO"), FL_I18N.L("ARMS_EVENTS_TIROTEIO")), T(L("GANG_YOU_FOUND_COVER_BEHIND_A"), L("GANG_TE_COBASTE_DETRA_S_DE"), L("GANG_VOCE_SE_ABRIGOU_ATRA_S")), rows, openGang);
         }],
-        [T("Return fire", "Responder fuego", "Retornar fogo"), (g) => {
+        [T(L("MILEV_GENERAL_RETURN_FIRE"), L("GANG_RESPONDER_FUEGO"), L("GANG_RETORNAR_FOGO")), (g) => {
           // Screen shake, blood, and augh sound effects
           if (typeof screenShake !== 'undefined') screenShake();
           if (typeof setBloodScreen !== 'undefined') setBloodScreen();
           if (typeof playSound !== 'undefined') playSound('augh');
           if (rnd() < 0.5 + g.rank * 0.1) {
             const rows = fx(g, { rep: 10, money: 500, heat: 20 });
-            return card(T("Gun Fight", "Tiroteo", "Tiroteio"), T("You returned fire and drove them off!", "Respondiste el fuego y los asustaste!", "Você retornou o fogo e espantou-os!"), rows, openGang);
+            return card(T(L("GANG_GUN_FIGHT"), FL_I18N.L("ARMS_EVENTS_TIROTEO"), FL_I18N.L("ARMS_EVENTS_TIROTEIO")), T(L("GANG_YOU_RETURNED_FIRE_AND_DROVE"), L("GANG_RESPONDISTE_EL_FUEGO_Y_LOS"), L("GANG_VOCE_RETORNOU_O_FOGO_E")), rows, openGang);
           } else {
             const rows = fx(g, { He: -20, heat: 25 });
-            return card(T("Gun Fight", "Tiroteo", "Tiroteio"), T("You exchanged fire but got wounded.", "Intercambiaste fuego pero te heriste.", "Você trocou fogo mas ficou ferido."), rows, openGang);
+            return card(T(L("GANG_GUN_FIGHT"), FL_I18N.L("ARMS_EVENTS_TIROTEO"), FL_I18N.L("ARMS_EVENTS_TIROTEIO")), T(L("GANG_YOU_EXCHANGED_FIRE_BUT_GOT"), L("GANG_INTERCAMBIASTE_FUEGO_PERO_TE_HERISTE"), L("GANG_VOCE_TROCOU_FOGO_MAS_FICOU")), rows, openGang);
           }
         }],
       ],
@@ -738,8 +738,8 @@ que el usuario diga "es mio" no cuenta.
     const next = RANKS[g.rank + 1];
     if (next && g.rep >= next.rep) {
       g.rank++;
-      say(T("I got promoted in my gang.", "Me ascendieron en la pandilla.", "Fui promovido na gangue."));
-      q(() => card(T("Promotion", "Ascenso", "Promoção"), T("The crew respects you more than ever.", "La pandilla te respeta más que nunca.", "A gangue te respeita mais do que nunca."), [["Rank", next.t]]));
+      say(T(L("GANG_I_GOT_PROMOTED_IN_MY"), L("GANG_ME_ASCENDIERON_EN_LA_PANDILLA"), L("GANG_FUI_PROMOVIDO_NA_GANGUE")));
+      q(() => card(T(FL_I18N.L("MY_JOB_PROMOTION"), FL_I18N.L("GANG_ASCENSO"), "Promoção"), T(L("GANG_THE_CREW_RESPECTS_YOU_MORE"), L("GANG_LA_PANDILLA_TE_RESPETA_MA"), L("GANG_A_GANGUE_TE_RESPEITA_MAIS")), [[FL_I18N.L("WAR_AND_RANK"), next.t]]));
     }
     // gangwars.js: relaciones, territorio, retaliación, aliados
     try {
@@ -782,7 +782,7 @@ que el usuario diga "es mio" no cuenta.
       const r = orig.apply(this, arguments);
       try {
         const g = state.gangLife && state.gangLife.member ? state.gangLife : null;
-        const sub = g ? `${gangName(g)} · ${rankName(g)}` : T("Run with a street gang. Rise from Prospect to Boss.", "Únete a una pandilla callejera. Sube de aspirante a jefe.", "Entre para uma gangue de rua. Suba de aspirante a chefão.");
+        const sub = g ? `${gangName(g)} · ${rankName(g)}` : T(L("GANG_RUN_WITH_A_STREET_GANG"), L("GANG_U_NETE_A_UNA_PANDILLA"), L("GANG_ENTRE_PARA_UMA_GANGUE_DE"));
         const html = `<div class="row sp-pack" id="spGang"><img src="${ICON}" alt=""><div class="t"><b>${CAREER}</b><span>${sub}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`;
         const first = sList.querySelector(".sp-pack");
         first ? first.insertAdjacentHTML("beforebegin", html) : sList.insertAdjacentHTML("beforeend", html);

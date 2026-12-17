@@ -2,11 +2,11 @@
 (() => {
   const e = [1e5, 1e6, 1e7, 1e8, 1e9],
     t = [
-      "Six-Figure Profit",
-      "Seven-Figure Profit",
-      "Eight-Figure Profit",
-      "Nine-Figure Profit",
-      "Ten-Figure Profit",
+      L("INVEST_BRAG_SIX_FIGURE_PROFIT"),
+      L("INVEST_BRAG_SEVEN_FIGURE_PROFIT"),
+      L("INVEST_BRAG_EIGHT_FIGURE_PROFIT"),
+      L("INVEST_BRAG_NINE_FIGURE_PROFIT"),
+      L("INVEST_BRAG_TEN_FIGURE_PROFIT"),
     ],
     o = ["1f4b0", "1f4c8", "1f911", "1f48e", "1f3c6"],
     a = [
@@ -134,8 +134,8 @@
         he: o ? "she" : "he",
         him: o ? "her" : "him",
         his: o ? "her" : "his",
-        He: o ? "She" : "He",
-        His: o ? "Her" : "His",
+        He: o ? FL_I18N.L("LIFE_EVENTS_SHE") : "He",
+        His: o ? FL_I18N.L("WAR_AND_HER") : FL_I18N.L("WAR_AND_HIS"),
         kid: "f" === state.gender ? "daughter" : "son",
         ...t,
       };
@@ -155,8 +155,8 @@
       person: { name: e.name, look: u.look, g: e.g, age: e.age, mood: n },
       iconSrc: `emoji/${a}.png`,
       title: o,
-      lead: `${d(i, r)}<br><br>What will you do?`,
-      bars: [["Relationship", u.rel ?? 60]],
+      lead: `${d(i, r)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+      bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), u.rel ?? 60]],
       choices: s.map(([t, [a, n], i, s, l = {}]) => [
         d(t, r),
         () => {
@@ -173,14 +173,14 @@
           };
           if (l.share) {
             const [e, o] = s(Math.max(localPrice(l.min), Math.round(l.share)));
-            e > 0 && (t = `<br><br>It cost you ${usd(e)}${o}.`);
+            e > 0 && (t = `<br><br>${FL_I18N.L("INVEST_BRAG_IT_COST_YOU", { USD: usd(e), O: o })}`);
           }
           if (l.give) {
             const [o, a] = s(l.give);
             t =
               o > 0
-                ? `<br><br>You gave ${e.first} ${usd(o)}${a}.`
-                : `<br><br>You didn't have any cash or crypto left to give ${e.first}.`;
+                ? `<br><br>${FL_I18N.L("INVEST_BRAG_YOU_GAVE", { FIRST: e.first, USD: usd(o), A: a })}`
+                : `<br><br>${FL_I18N.L("INVEST_BRAG_YOU_DIDN_T_HAVE_ANY", { FIRST: e.first })}`;
           }
           l.run && (t += l.run() || ""),
             renderStats(),
@@ -191,7 +191,7 @@
                   d(Array.isArray(s) ? pickR(s) : s, r) + t,
                   null,
                   !0,
-                  `<div class="ev-bars nb"><b>Relationship</b><i><u style="width:${Math.max(1, u.rel)}%;background:${barCol(u.rel)}"></u></i></div>`,
+                  `<div class="ev-bars nb"><b>${FL_I18N.L("WAR_AND_RELATIONSHIP")}</b><i><u style="width:${Math.max(1, u.rel)}%;background:${barCol(u.rel)}"></u></i></div>`,
                 ),
               60,
             );
@@ -201,7 +201,7 @@
   }
   function h(e, a, n, i, s, r, d) {
     l(e, a, t[n], o[n], "happy", i, s, r),
-      say(`My ${a.toLowerCase()}, ${e.first}, reacted to me making ${d} from investing.`);
+      say(L("INVEST_BRAG_MY_REACTED_TO_ME_MAKING", { TO_LOWER_CASE: a.toLowerCase(), FIRST: e.first, D: d }));
   }
   window.investBrag = (t, o) => {
     if ("1800s" === state.era || state.dead || state.prison || !(o > 0)) return;
@@ -222,11 +222,11 @@
             m =
               n.length > 1
                 ? "f" === l
-                  ? "your father"
-                  : "your mother"
+                  ? L("INVEST_BRAG_YOUR_FATHER")
+                  : L("INVEST_BRAG_YOUR_MOTHER")
                 : "f" === l
-                  ? "your father, rest his soul,"
-                  : "your mother, rest her soul,",
+                  ? L("INVEST_BRAG_YOUR_FATHER_REST_HIS_SOUL")
+                  : L("INVEST_BRAG_YOUR_MOTHER_REST_HER_SOUL"),
             g = r(y, { amt: o, Other: m[0].toUpperCase() + m.slice(1) }),
             f = "function" == typeof parentMoney ? n.reduce((e, t) => e + (parentMoney(t) || 0), 0) : 0,
             w = i.find(([e]) => f >= e);
@@ -247,7 +247,7 @@
                   '{n} laughed so hard {he} had to sit down. Then {he} said, "...Actually, maybe."',
                 ],
                 [
-                  "Gloat",
+                  FL_I18N.L("INVEST_BRAG_GLOAT"),
                   [-4, 3],
                   6,
                   '{n} said, "Enjoy it. You earned it. Just don\'t be insufferable at dinner."',
@@ -257,9 +257,9 @@
               ? ((c = u(w[1], "rich" + w[0])),
                 (p = [
                   ["Thank {him}", [3, 7], 3, '{n} said, "Don\'t thank us. You did this on your own."'],
-                  ['Say "I\'m coming for you"', [-1, 6], 5, '{n} laughed. "We\'ll see about that, {kid}."'],
+                  [L("INVEST_BRAG_SAY_I_M_COMING_FOR"), [-1, 6], 5, '{n} laughed. "We\'ll see about that, {kid}."'],
                   [
-                    "Ask for investing advice",
+                    L("INVEST_BRAG_ASK_FOR_INVESTING_ADVICE"),
                     [4, 9],
                     1,
                     "{n} talked your ear off for three hours. You learned a lot.",
@@ -269,7 +269,7 @@
                 (p = [
                   ["Thank {him}", [3, 7], 3, '{n} beamed. "Don\'t thank me. You did all the work."'],
                   [
-                    "Brag a little",
+                    L("INVEST_BRAG_BRAG_A_LITTLE"),
                     [-2, 4],
                     4,
                     "{n} rolled {his} eyes, but {he} was smiling the whole time.",
@@ -302,7 +302,7 @@
               d = r(s, { amt: o });
             h(
               s,
-              "Friend",
+              FL_I18N.L("KID_EVENTS_FRIEND"),
               e,
               u(n[e], "friend" + e),
               [
@@ -313,7 +313,7 @@
                   '{n} said, "Just don\'t forget who was there for you when you were broke."',
                 ],
                 [
-                  "Pay for dinner",
+                  L("INVEST_BRAG_PAY_FOR_DINNER"),
                   [5, 10],
                   3,
                   "You took {n} somewhere fancy. {He} ordered the most expensive thing on the menu.",
@@ -388,7 +388,7 @@
           first: e.first,
           name: `${e.first} ${e.last || SURNAME}`,
           age: state.age + (e.ageOffset || 0),
-          tag: "f" === e.g ? "Sister" : "Brother",
+          tag: "f" === e.g ? FL_I18N.L("LIFE_AND_SISTER") : FL_I18N.L("LIFE_AND_BROTHER"),
         })),
     ];
   window.investPressure = (e, { value: t, cost: o, ret: a, sell: n }) => {
@@ -418,7 +418,7 @@
                       l(
                         e,
                         e.tag,
-                        "I Was Wrong",
+                        L("FAMILY_DRAMA_I_WAS_WRONG"),
                         "1f64f",
                         "sad",
                         u(f, "beg"),
@@ -430,9 +430,9 @@
                             '{n} teared up. "I\'ll pay you back. Probably."',
                             { give: i },
                           ],
-                          ["Say no", [-10, -5], 1, '{n} said, "Wow. Okay. I said sorry, didn\'t I?"'],
+                          [L("KID_EVENTS_SAY_NO_2"), [-10, -5], 1, '{n} said, "Wow. Okay. I said sorry, didn\'t I?"'],
                           [
-                            "Accept the apology, not the request",
+                            L("INVEST_BRAG_ACCEPT_THE_APOLOGY_NOT_THE"),
                             [-3, 3],
                             2,
                             '{n} said, "Fair enough. Worth a shot."',
@@ -443,19 +443,19 @@
                     : l(
                         e,
                         e.tag,
-                        "I Was Wrong",
+                        L("FAMILY_DRAMA_I_WAS_WRONG"),
                         "1f64f",
                         "sad",
                         u(g, "sorry"),
                         [
                           [
-                            "Accept the apology",
+                            L("INVEST_BRAG_ACCEPT_THE_APOLOGY"),
                             [5, 10],
                             4,
                             '{n} hugged you. "Never let me give you financial advice again."',
                           ],
                           [
-                            'Say "I told you so"',
+                            L("FAMILY_EVENTS_SAY_I_TOLD_YOU_SO"),
                             [-3, 4],
                             6,
                             '{n} rolled {his} eyes. "Yeah, yeah. Enjoy it."',
@@ -465,7 +465,7 @@
                         a,
                       ),
                     say(
-                      `My ${e.tag.toLowerCase()}, ${e.first}, apologized for telling me to sell my investments.`,
+                      L("INVEST_BRAG_MY_APOLOGIZED_FOR_TELLING_ME", { TO_LOWER_CASE: e.tag.toLowerCase(), FIRST: e.first }),
                     );
                 })(o, e, t);
             }));
@@ -490,30 +490,30 @@
           l(
             e,
             e.tag,
-            "Sell It All?",
+            L("INVEST_BRAG_SELL_IT_ALL"),
             "1f4c9",
             "angry",
             u(y, "pressure"),
             [
               [
-                "Sell everything",
+                L("INVEST_BRAG_SELL_EVERYTHING"),
                 [2, 5],
                 -2,
                 '{n} sighed with relief. "Thank you. I can finally sleep tonight."',
                 {
                   run: () => {
                     const e = n();
-                    return e ? `<br><br>You sold everything for ${usd(e.total)}.` : "";
+                    return e ? `<br><br>${FL_I18N.L("INVEST_BRAG_YOU_SOLD_EVERYTHING_FOR", { USD: usd(e.total) })}` : "";
                   },
                 },
               ],
-              ["Hold on", [-12, -6], -1, m, { run: s }],
+              [L("INVEST_BRAG_HOLD_ON"), [-12, -6], -1, m, { run: s }],
               ["Tell {him} to mind {his} own business", [-16, -10], 2, m, { run: s }],
             ],
             i,
           ),
             say(
-              `My ${e.tag.toLowerCase()}, ${e.first}, pressured me to sell my investments after they crashed.`,
+              L("INVEST_BRAG_MY_PRESSURED_ME_TO_SELL", { TO_LOWER_CASE: e.tag.toLowerCase(), FIRST: e.first }),
             );
         })(d, e, t, o, n);
     });

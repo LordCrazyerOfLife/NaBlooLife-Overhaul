@@ -71,11 +71,11 @@ function revealGenes(atBirth) {
     const odds = condition && condition.odds != null ? Math.round(1e3 * condition.odds) / 10 : null;
     let origin = "";
     if (parents) {
-      origin = ` I inherited it from ${parents}${odds != null ? ` (a ${odds}% chance)` : ""}.`;
+      origin = FL_I18N.L("AVATAR_AND_I_INHERITED_IT_FROM", { PARENTS: parents, VALUE: odds != null ? ` (a ${odds}% chance)` : "" });
     } else if (odds != null) {
-      origin = ` Nobody in my family had it before me (a ${odds}% chance).`;
+      origin = FL_I18N.L("AVATAR_AND_NOBODY_IN_MY_FAMILY_HAD", { ODDS: odds });
     }
-    const sentence = (atBirth ? trait.born : `A DNA test showed ${trait.born}`) + origin;
+    const sentence = (atBirth ? trait.born : L("AVATAR_AND_A_DNA_TEST_SHOWED", { BORN: trait.born })) + origin;
     if (atBirth && firstNews) {
       firstNews.insertAdjacentHTML("beforebegin", `<p>${sentence}</p>`);
     } else {
@@ -283,7 +283,7 @@ function applyLookLater() {
   if (later.scar) state.acc.scar = `scar${later.scar}`;
   if (later.patch) state.acc.patch = "patch" + (later.patch - 1);
   if (typeof renderAvatar == "function") renderAvatar();
-  say(`I turned 16 and finally got the look I always wanted${later.tats || later.faceTat ? ", tattoos and all" : ""}.`);
+  say(L("AVATAR_AND_I_TURNED_16_AND_FINALLY", { VALUE: later.tats || later.faceTat ? L("AVATAR_AND_TATTOOS_AND_ALL") : "" }));
 }
 
 /** The player's accessories (ids from ACCESSORIES, or null). */
@@ -307,11 +307,11 @@ const stage = (age) => {
 
 /** The life stage shown under the player's name. */
 const stageName = (age) => {
-  if (age < 3) return "Baby";
-  if (age < 13) return "Child";
-  if (age < 18) return "Teen";
-  if (age < 60) return "Adult";
-  return "Retired";
+  if (age < 3) return FL_I18N.L("KID_EVENTS_BABY");
+  if (age < 13) return FL_I18N.L("AVATAR_AND_CHILD");
+  if (age < 18) return FL_I18N.L("AVATAR_AND_TEEN");
+  if (age < 60) return FL_I18N.L("AVATAR_AND_ADULT");
+  return FL_I18N.L("FAMILY_EVENTS_RETIRED");
 };
 
 /** Loaded layer images (promises), by layer name. */
@@ -344,44 +344,44 @@ const loadLayer = (name) =>
  * ownColors: true when the picture has its own colors (it isn't tinted with the hair color).
  */
 const HAIR_PACK = [
-  ...[1, 2, 3, 4, 5].map((n) => [`hhc${n}`, `Hip-Hop Hair ${n}`]),
-  ...[1, 2, 3].map((n) => [`long${n}`, `Long Hair ${n}`]),
-  ...[1, 2, 3, 4, 5].map((n) => [`short${n}`, `Short Hair ${n}`]),
-  ["buzz", "Buzz Cut"],
-  ...Array.from({ length: 48 }, (unused, i) => [`tx${String(i + 1).padStart(2, "0")}`, `Textured Hair ${i + 1}`, true]),
-  ["dread-green", "Green Dreads", true],
-  ["dread-blonde", "Blonde & Black Dreads", true],
-  ["dread-red", "Red Dreads", true],
-  ["dread-black", "Black Dreads", true],
-  ["emo-pink1", "Pink & Black Emo", true],
-  ["emo-pink2", "Pink & Black Emo 2", true],
-  ["rainbow-long", "Rainbow Hair", true],
-  ["braids-bw", "Box Braids", true],
-  ...Array.from({ length: 10 }, (unused, i) => [`west${i + 1}`, `Shaggy Hair ${i + 1}`]),
-  ["nh01", "Wave Cap", true],
-  ["nh02", "Curly Top", true],
-  ["nh03", "Spiky Fluff", true],
-  ["nh04", "Slick Side Part", true],
-  ["nh05", "Cornrow Fan", true],
-  ["nh06", "Tight Curls", true],
-  ["nh07", "Low Waves", true],
-  ["nh08", "Loose Curls", true],
-  ["nh09", "Textured Quiff", true],
-  ["nh10", "Waves & Part", true],
-  ["nh11", "Short Twists", true],
-  ["nh12", "Blond Curls", true],
-  ["nh13", "Box Braids Part", true],
-  ["nh14", "High Ponytail", true],
-  ["nh15", "Curly Afro", true],
-  ["nh16", "Blonde Bob", true],
-  ["nh17", "Long Waves", true],
-  ["nh18", "Messy Bun", true],
-  ["nh19", "Cornrow Cap", true],
-  ["nh20", "Long Twists", true],
-  ["nh21", "Curly Space Buns", true],
-  ["nh22", "Long Straight Blonde", true],
-  ["nh23", "Short Black Spikes", true],
-  ["nh24", "Layered Brown", true],
+  ...[1, 2, 3, 4, 5].map((n) => [`hhc${n}`, L("AVATAR_AND_HIP_HOP_HAIR", { N: n })]),
+  ...[1, 2, 3].map((n) => [`long${n}`, L("AVATAR_AND_LONG_HAIR", { N: n })]),
+  ...[1, 2, 3, 4, 5].map((n) => [`short${n}`, L("AVATAR_AND_SHORT_HAIR", { N: n })]),
+  ["buzz", L("AVATAR_AND_BUZZ_CUT")],
+  ...Array.from({ length: 48 }, (unused, i) => [`tx${String(i + 1).padStart(2, "0")}`, L("AVATAR_AND_TEXTURED_HAIR", { VALUE: i + 1 }), true]),
+  ["dread-green", L("AVATAR_AND_GREEN_DREADS"), true],
+  ["dread-blonde", L("AVATAR_AND_BLONDE_BLACK_DREADS"), true],
+  ["dread-red", L("AVATAR_AND_RED_DREADS"), true],
+  ["dread-black", L("AVATAR_AND_BLACK_DREADS"), true],
+  ["emo-pink1", L("AVATAR_AND_PINK_BLACK_EMO"), true],
+  ["emo-pink2", L("AVATAR_AND_PINK_BLACK_EMO_2"), true],
+  ["rainbow-long", L("AVATAR_AND_RAINBOW_HAIR"), true],
+  ["braids-bw", L("AVATAR_AND_BOX_BRAIDS"), true],
+  ...Array.from({ length: 10 }, (unused, i) => [`west${i + 1}`, L("AVATAR_AND_SHAGGY_HAIR", { VALUE: i + 1 })]),
+  ["nh01", L("AVATAR_AND_WAVE_CAP"), true],
+  ["nh02", L("AVATAR_AND_CURLY_TOP"), true],
+  ["nh03", L("AVATAR_AND_SPIKY_FLUFF"), true],
+  ["nh04", L("AVATAR_AND_SLICK_SIDE_PART"), true],
+  ["nh05", L("AVATAR_AND_CORNROW_FAN"), true],
+  ["nh06", L("AVATAR_AND_TIGHT_CURLS"), true],
+  ["nh07", L("AVATAR_AND_LOW_WAVES"), true],
+  ["nh08", L("AVATAR_AND_LOOSE_CURLS"), true],
+  ["nh09", L("AVATAR_AND_TEXTURED_QUIFF"), true],
+  ["nh10", L("AVATAR_AND_WAVES_PART"), true],
+  ["nh11", L("AVATAR_AND_SHORT_TWISTS"), true],
+  ["nh12", L("AVATAR_AND_BLOND_CURLS"), true],
+  ["nh13", L("AVATAR_AND_BOX_BRAIDS_PART"), true],
+  ["nh14", L("AVATAR_AND_HIGH_PONYTAIL"), true],
+  ["nh15", L("AVATAR_AND_CURLY_AFRO"), true],
+  ["nh16", L("AVATAR_AND_BLONDE_BOB"), true],
+  ["nh17", L("AVATAR_AND_LONG_WAVES"), true],
+  ["nh18", L("AVATAR_AND_MESSY_BUN"), true],
+  ["nh19", L("AVATAR_AND_CORNROW_CAP"), true],
+  ["nh20", L("AVATAR_AND_LONG_TWISTS"), true],
+  ["nh21", L("AVATAR_AND_CURLY_SPACE_BUNS"), true],
+  ["nh22", L("AVATAR_AND_LONG_STRAIGHT_BLONDE"), true],
+  ["nh23", L("AVATAR_AND_SHORT_BLACK_SPIKES"), true],
+  ["nh24", L("AVATAR_AND_LAYERED_BROWN"), true],
 ];
 
 /** The shaggy "west" styles are always available. */
@@ -418,102 +418,102 @@ const hairPackOn = () => true;
 const TAT_GANGS = [
   {
     mod: "gangTats",
-    name: "Compton Varrio Locos 38St",
+    name: L("AVATAR_AND_COMPTON_VARRIO_LOCOS_38ST"),
     fh: [
-      ["cvlocos", "CV Locos"],
-      ["els13", "ELS 13"],
-      ["locos", "Locos"],
-      ["oldenglish", "Old English"],
+      ["cvlocos", L("AVATAR_AND_CV_LOCOS")],
+      ["els13", L("AVATAR_AND_ELS_13")],
+      ["locos", FL_I18N.L("AVATAR_AND_LOCOS")],
+      ["oldenglish", L("AVATAR_AND_OLD_ENGLISH")],
     ],
-    cl: [["38st", "38th St"]],
-    cr: [["streetgang", "Street Gang"]],
+    cl: [["38st", L("AVATAR_AND_38TH_ST")]],
+    cr: [["streetgang", L("AVATAR_AND_STREET_GANG")]],
   },
   {
     mod: "pardinosTats",
-    name: "Barrio Los Pardinos 13",
+    name: L("AVATAR_AND_BARRIO_LOS_PARDINOS_13"),
     fh: [
-      ["blptrece", "BLP Trece"],
-      ["barriopardinos", "Barrio Pardinos X3"],
-      ["gotbarriop", "Got Barrio P"],
+      ["blptrece", L("AVATAR_AND_BLP_TRECE")],
+      ["barriopardinos", L("AVATAR_AND_BARRIO_PARDINOS_X3")],
+      ["gotbarriop", L("AVATAR_AND_GOT_BARRIO_P")],
     ],
-    cl: [["blsp", "BLSP"]],
-    cr: [["cblsp", "C BLSP"]],
+    cl: [["blsp", FL_I18N.L("AVATAR_AND_BLSP")]],
+    cr: [["cblsp", L("AVATAR_AND_C_BLSP")]],
   },
   {
     mod: "bloodelTats",
-    name: "Bloodel Street Piru",
+    name: L("AVATAR_AND_BLOODEL_STREET_PIRU"),
     fh: [
-      ["bloodelstreet", "Bloodel Street Piru"],
-      ["killagangstaz", "Everybody Killa Gangstaz"],
-      ["wblst", "WBLST Piru"],
-      ["spybp", "SPY BP"],
+      ["bloodelstreet", L("AVATAR_AND_BLOODEL_STREET_PIRU")],
+      ["killagangstaz", L("AVATAR_AND_EVERYBODY_KILLA_GANGSTAZ")],
+      ["wblst", L("AVATAR_AND_WBLST_PIRU")],
+      ["spybp", L("AVATAR_AND_SPY_BP")],
     ],
-    cl: [["blstpiru", "BLST Piru"]],
-    cr: [["bloodelpiru", "Bloodel Piru"]],
+    cl: [["blstpiru", L("AVATAR_AND_BLST_PIRU")]],
+    cr: [["bloodelpiru", L("AVATAR_AND_BLOODEL_PIRU")]],
   },
   {
-    name: "Six Nine",
+    name: L("AVATAR_AND_SIX_NINE"),
     fh: [
-      ["sn-gothic69", "Gothic 69"],
-      ["sn-bold69", "Bold 69"],
-      ["sn-sixnine", "SIX NINE"],
-      ["sn-script1", "Six nine Script"],
-      ["sn-script2", "Sixnine Script"],
-      ["sn-small69", "Small 69"],
+      ["sn-gothic69", L("AVATAR_AND_GOTHIC_69")],
+      ["sn-bold69", L("AVATAR_AND_BOLD_69")],
+      ["sn-sixnine", L("AVATAR_AND_SIX_NINE_2")],
+      ["sn-script1", L("AVATAR_AND_SIX_NINE_SCRIPT")],
+      ["sn-script2", L("AVATAR_AND_SIXNINE_SCRIPT")],
+      ["sn-small69", L("AVATAR_AND_SMALL_69")],
     ],
     cl: [
-      ["sn-rose", "Rose"],
-      ["sn-web-l", "Spider Web"],
+      ["sn-rose", FL_I18N.L("AVATAR_AND_ROSE")],
+      ["sn-web-l", L("AVATAR_AND_SPIDER_WEB")],
       ["sn-wings", "69 Wings"],
-      ["sn-jigsaw", "Jigsaw"],
-      ["sn-small69", "Small 69"],
-      ["sn-bold69", "Bold 69"],
+      ["sn-jigsaw", FL_I18N.L("AVATAR_AND_JIGSAW")],
+      ["sn-small69", L("AVATAR_AND_SMALL_69")],
+      ["sn-bold69", L("AVATAR_AND_BOLD_69")],
     ],
     cr: [
-      ["sn-rose", "Rose"],
-      ["sn-web-r", "Spider Web"],
+      ["sn-rose", FL_I18N.L("AVATAR_AND_ROSE")],
+      ["sn-web-r", L("AVATAR_AND_SPIDER_WEB")],
       ["sn-wings", "69 Wings"],
-      ["sn-jigsaw", "Jigsaw"],
-      ["sn-small69", "Small 69"],
-      ["sn-bold69", "Bold 69"],
+      ["sn-jigsaw", FL_I18N.L("AVATAR_AND_JIGSAW")],
+      ["sn-small69", L("AVATAR_AND_SMALL_69")],
+      ["sn-bold69", L("AVATAR_AND_BOLD_69")],
     ],
   },
   {
-    name: "Tribal & Script",
+    name: L("AVATAR_AND_TRIBAL_SCRIPT"),
     fh: [
       ["ts-1212", "1212"],
-      ["ts-tally", "Tally Marks"],
-      ["ts-big69", "Big 69"],
+      ["ts-tally", L("AVATAR_AND_TALLY_MARKS")],
+      ["ts-big69", L("AVATAR_AND_BIG_69")],
       ["ts-3e", "3E"],
-      ["ts-swirls", "Swirls"],
-      ["ts-cmmf", "CMMF"],
-      ["ts-arabic1", "Arabic Script"],
-      ["ts-arabic2", "Arabic Script 2"],
-      ["ts-stars", "Two Stars"],
-      ["ts-cross", "Red Cross"],
+      ["ts-swirls", FL_I18N.L("AVATAR_AND_SWIRLS")],
+      ["ts-cmmf", FL_I18N.L("AVATAR_AND_CMMF")],
+      ["ts-arabic1", L("AVATAR_AND_ARABIC_SCRIPT")],
+      ["ts-arabic2", L("AVATAR_AND_ARABIC_SCRIPT_2")],
+      ["ts-stars", L("AVATAR_AND_TWO_STARS")],
+      ["ts-cross", L("AVATAR_AND_RED_CROSS")],
     ],
     cl: [
-      ["ts-cross", "Red Cross"],
-      ["ts-slash", "Red Slash"],
-      ["ts-claw", "Red Claw"],
-      ["ts-star", "Red Star"],
-      ["ts-bang", "Exclamation"],
-      ["ts-heart", "Heart"],
-      ["ts-flame", "Tribal Flame"],
-      ["ts-spine", "Tribal Spine"],
-      ["ts-stars", "Two Stars"],
+      ["ts-cross", L("AVATAR_AND_RED_CROSS")],
+      ["ts-slash", L("AVATAR_AND_RED_SLASH")],
+      ["ts-claw", L("AVATAR_AND_RED_CLAW")],
+      ["ts-star", L("AVATAR_AND_RED_STAR")],
+      ["ts-bang", FL_I18N.L("AVATAR_AND_EXCLAMATION")],
+      ["ts-heart", FL_I18N.L("AVATAR_AND_HEART")],
+      ["ts-flame", L("AVATAR_AND_TRIBAL_FLAME")],
+      ["ts-spine", L("AVATAR_AND_TRIBAL_SPINE")],
+      ["ts-stars", L("AVATAR_AND_TWO_STARS")],
       ["ts-3e", "3E"],
     ],
     cr: [
-      ["ts-cross", "Red Cross"],
-      ["ts-slash", "Red Slash"],
-      ["ts-claw", "Red Claw"],
-      ["ts-star", "Red Star"],
-      ["ts-bang", "Exclamation"],
-      ["ts-heart", "Heart"],
-      ["ts-flame", "Tribal Flame"],
-      ["ts-spine", "Tribal Spine"],
-      ["ts-stars", "Two Stars"],
+      ["ts-cross", L("AVATAR_AND_RED_CROSS")],
+      ["ts-slash", L("AVATAR_AND_RED_SLASH")],
+      ["ts-claw", L("AVATAR_AND_RED_CLAW")],
+      ["ts-star", L("AVATAR_AND_RED_STAR")],
+      ["ts-bang", FL_I18N.L("AVATAR_AND_EXCLAMATION")],
+      ["ts-heart", FL_I18N.L("AVATAR_AND_HEART")],
+      ["ts-flame", L("AVATAR_AND_TRIBAL_FLAME")],
+      ["ts-spine", L("AVATAR_AND_TRIBAL_SPINE")],
+      ["ts-stars", L("AVATAR_AND_TWO_STARS")],
       ["ts-3e", "3E"],
     ],
   },
@@ -535,18 +535,18 @@ const TAT_SCALE = {
 
 /** Tattoo places: [slot, name]. */
 const TAT_SLOTS = [
-  ["fh", "Forehead Tattoo"],
-  ["cl", "Left Cheek Tattoo"],
-  ["cr", "Right Cheek Tattoo"],
-  ["td", "Teardrop Tattoo"],
+  ["fh", L("AVATAR_AND_FOREHEAD_TATTOO")],
+  ["cl", L("AVATAR_AND_LEFT_CHEEK_TATTOO")],
+  ["cr", L("AVATAR_AND_RIGHT_CHEEK_TATTOO")],
+  ["td", L("AVATAR_AND_TEARDROP_TATTOO")],
 ];
 
 /** Teardrop choices: [bits (1 = left eye, 2 = right eye), name]. */
 const TEARDROPS = [
-  [0, "None"],
-  [1, "Left eye"],
-  [2, "Right eye"],
-  [3, "Both eyes"],
+  [0, FL_I18N.L("JOBS_NONE")],
+  [1, L("AVATAR_AND_LEFT_EYE")],
+  [2, L("AVATAR_AND_RIGHT_EYE")],
+  [3, L("AVATAR_AND_BOTH_EYES")],
 ];
 
 /** True when any of the gang tattoo mods is on. */
@@ -559,11 +559,11 @@ const gangTatsOn = () => TAT_GANGS.some((set) => !set.mod || modFlag(set.mod));
 const tatGangsOn = () => TAT_GANGS.filter((set) => !set.mod || gangModOn());
 
 /** The [id, name] choices for a tattoo slot ("None" first). */
-const tatOpts = (slot) => (slot === "td" ? TEARDROPS : [[null, "None"], ...tatGangsOn().flatMap((set) => set[slot])]);
+const tatOpts = (slot) => (slot === "td" ? TEARDROPS : [[null, FL_I18N.L("JOBS_NONE")], ...tatGangsOn().flatMap((set) => set[slot])]);
 
 /** The name of the tattoo in a slot. */
 const tatLabel = (slot, id) =>
-  (tatOpts(slot).find((option) => option[0] === (id ?? (slot === "td" ? 0 : null))) || [, "None"])[1];
+  (tatOpts(slot).find((option) => option[0] === (id ?? (slot === "td" ? 0 : null))) || [, FL_I18N.L("JOBS_NONE")])[1];
 
 /** A look's tattoos that can be shown { fh, cl, cr, td }, or null when there are none. */
 const myTats = (look) => {
@@ -743,9 +743,9 @@ const FACE_TATS = {
 
 /** The full face tattoo choices: [id, name]. */
 const FULL_FACE_TATS = [
-  [null, "None"],
-  ["ft-thorncross", "Thorns & Cross"],
-  ["ft-tribal", "Tribal Mask"],
+  [null, FL_I18N.L("JOBS_NONE")],
+  ["ft-thorncross", L("AVATAR_AND_THORNS_CROSS")],
+  ["ft-tribal", L("AVATAR_AND_TRIBAL_MASK")],
 ];
 
 /** A full face tattoo, stretched so its eyes line up with the face's eyes. Null if it's unknown or missing. */
@@ -1190,16 +1190,16 @@ const npcCache = {};
 
 // Cowboy hats (cowboy1 to cowboy10). ACC_BOX is the box [left, top, right, bottom] of each hat picture.
 [
-  "Brown Cowboy Hat",
-  "Black Studded Cowboy Hat",
-  "Cream Lone Star Cowboy Hat",
-  "Braided Brown Cowboy Hat",
-  "Black Embroidered Cowboy Hat",
-  "Straw Cowboy Hat",
-  "Red Star Cowboy Hat",
-  "Cream Rope Cowboy Hat",
-  "Gunslinger Cowboy Hat",
-  "Brown Buckle Cowboy Hat",
+  L("AVATAR_AND_BROWN_COWBOY_HAT"),
+  L("AVATAR_AND_BLACK_STUDDED_COWBOY_HAT"),
+  L("AVATAR_AND_CREAM_LONE_STAR_COWBOY_HAT"),
+  L("AVATAR_AND_BRAIDED_BROWN_COWBOY_HAT"),
+  L("AVATAR_AND_BLACK_EMBROIDERED_COWBOY_HAT"),
+  L("AVATAR_AND_STRAW_COWBOY_HAT"),
+  L("AVATAR_AND_RED_STAR_COWBOY_HAT"),
+  L("AVATAR_AND_CREAM_ROPE_COWBOY_HAT"),
+  L("AVATAR_AND_GUNSLINGER_COWBOY_HAT"),
+  L("AVATAR_AND_BROWN_BUCKLE_COWBOY_HAT"),
 ].forEach((name, i) => {
   ACCESSORIES.headwear.push({ id: `cowboy${i + 1}`, name: name });
   ACC_BOX[`cowboy${i + 1}`] = [
@@ -1228,13 +1228,13 @@ const NPC_GLASSES = ACCESSORIES.eyewear
 
 ACCESSORIES.eyewear.unshift({
   id: "bitlifepp-aviators",
-  name: "NaBlooLife Aviators",
+  name: L("AVATAR_AND_NABLOOLIFE_AVIATORS"),
   strip: 120,
   glow: "rgba(255,24,24,.95)",
 });
-ACCESSORIES.headwear.unshift({ id: "helmet-camo", name: "Camo Military Helmet" });
+ACCESSORIES.headwear.unshift({ id: "helmet-camo", name: L("AVATAR_AND_CAMO_MILITARY_HELMET") });
 ACC_BOX["helmet-camo"] = [11, 0, 240, 157];
-ACCESSORIES.headwear.unshift({ id: "helmet-cartel", name: "Cartel Helmet" });
+ACCESSORIES.headwear.unshift({ id: "helmet-cartel", name: L("AVATAR_AND_CARTEL_HELMET") });
 ACC_BOX["helmet-cartel"] = [21, 0, 228, 146];
 
 /** True when the player is in the Army or Marines with the Military Expanded mod. */
@@ -1249,33 +1249,33 @@ const inMyUnit = (look) => {
 
 ACCESSORIES.scar = Array.from({ length: 75 }, (unused, i) => ({
   id: `scar${i + 1}`,
-  name: `Scar ${i + 1}`,
+  name: FL_I18N.L("AVATAR_AND_SCAR", { VALUE: i + 1 }),
 }));
 ACCESSORIES.patch = [
-  "Classic",
-  "Black",
-  "Brown Leather",
-  "Gray",
-  "Round Black",
-  "Slate",
-  "Red Leather",
-  "White",
-  "Skull & Crossbones",
-  "Gold Trim",
-  "Silver",
-  "Tactical",
-  "Matte Black",
-  "Cross",
-  "Chained",
-  "Red X",
-  "Belted",
-  "Spiked",
-  "Camo",
-  "Red Flame",
-  "Bandage",
-  "Fur",
-  "Cyborg",
-].map((name, i) => ({ id: `patch${i}`, name: `${name} Eye Patch` }));
+  FL_I18N.L("AVATAR_AND_CLASSIC"),
+  FL_I18N.L("AVATAR_AND_BLACK"),
+  L("AVATAR_AND_BROWN_LEATHER"),
+  FL_I18N.L("AVATAR_AND_GRAY"),
+  L("AVATAR_AND_ROUND_BLACK"),
+  FL_I18N.L("AVATAR_AND_SLATE"),
+  L("AVATAR_AND_RED_LEATHER"),
+  FL_I18N.L("AVATAR_AND_WHITE"),
+  L("AVATAR_AND_SKULL_CROSSBONES"),
+  L("AVATAR_AND_GOLD_TRIM"),
+  FL_I18N.L("AVATAR_AND_SILVER"),
+  FL_I18N.L("AVATAR_AND_TACTICAL"),
+  L("AVATAR_AND_MATTE_BLACK"),
+  FL_I18N.L("AVATAR_AND_CROSS"),
+  FL_I18N.L("AVATAR_AND_CHAINED"),
+  L("AVATAR_AND_RED_X"),
+  FL_I18N.L("AVATAR_AND_BELTED"),
+  FL_I18N.L("AVATAR_AND_SPIKED"),
+  FL_I18N.L("AVATAR_AND_CAMO"),
+  L("AVATAR_AND_RED_FLAME"),
+  FL_I18N.L("AVATAR_AND_BANDAGE"),
+  FL_I18N.L("AVATAR_AND_FUR"),
+  FL_I18N.L("AVATAR_AND_CYBORG"),
+].map((name, i) => ({ id: `patch${i}`, name: L("AVATAR_AND_EYE_PATCH", { NAME: name }) }));
 
 /**
  * Battle scars (Battle Scars mod): fixed for each face seed. 30% get a scar, 8% an eye patch.
@@ -1312,28 +1312,28 @@ const MODERN_TEXT =
 
 /** [year, words]: from that year on these words are fine again (they've been invented). */
 const ERA_OK = [
-  [1900, "phones?|cars?|trucks?|elevators?|escalators?|batteries|flashlights?|x-?rays?|subways?|roller coasters?"],
+  [1900, L("AVATAR_AND_PHONES_CARS_TRUCKS_ELEVATORS_ESCALATORS")],
   [1903, "airplanes?|planes?"],
-  [1905, "movies?|movie theaters?|cinema"],
+  [1905, L("AVATAR_AND_MOVIES_MOVIE_THEATERS_CINEMA")],
   [
     1910,
-    "driver'?s license|taxis?|highways?|motorcycles?|gas stations?|traffic jam|hollywood|parking tickets?|speeding ticket|police cars?|airports?",
+    L("AVATAR_AND_DRIVER_S_LICENSE_TAXIS_HIGHWAYS"),
   ],
   [
     1920,
-    "radios?|cheerleaders?|homecoming|school bus|parking lots?|road trips?|proms?|field trips?|talent shows?|refrigerator|fridge|vending machines?|mini ?golf|nightclubs?|box office",
+    L("AVATAR_AND_RADIOS_CHEERLEADERS_HOMECOMING_SCHOOL_BUS"),
   ],
-  [1930, "soap operas?|bingo|pizza|lottery tickets?"],
+  [1930, L("AVATAR_AND_SOAP_OPERAS_BINGO_PIZZA_LOTTERY")],
   [1939, "tv|television"],
-  [1940, "helicopters?|antibiotics|nuclear|rockets?|science fairs?|vaccines?|plastic"],
+  [1940, L("AVATAR_AND_HELICOPTERS_ANTIBIOTICS_NUCLEAR_ROCKETS_SCIENCE")],
   [
     1950,
     "credit cards?|fast food|mcdonald'?s|malls?|drive-thru|sleepovers?|frisbees?|remote control|air condition(?:er|ing)|stereos?|theme parks?|ice cream trucks?|dj|therapy|therapists?",
   ],
-  [1960, "astronauts?|skateboards?|lego|barbie|yoga|electric guitars?|cable"],
-  [1970, "video ?games?|arcades?|computers?|atms?|gym|calculators?|cds?"],
+  [1960, L("AVATAR_AND_ASTRONAUTS_SKATEBOARDS_LEGO_BARBIE_YOGA")],
+  [1970, L("AVATAR_AND_VIDEO_GAMES_ARCADES_COMPUTERS_ATMS")],
   [1975, "video"],
-  [1980, "nintendo|minivans?|laser tag|cell ?phones?|karaoke|headphones"],
+  [1980, L("AVATAR_AND_NINTENDO_MINIVANS_LASER_TAG_CELL")],
   [1990, "internet|online|websites?|e-?mails?|laptops?|dvds?|pokemon|playstation|suvs?"],
 ].map(([year, words]) => [year, new RegExp(`\\b(?:${words})\\b`, "gi")]);
 
@@ -1373,111 +1373,111 @@ const eraJobOk = (job) =>
   !isOldEra() || !!job.from || !MODERN_JOB.test(`${job.t}|${job.c || ""}|${job.emp || ""}`) || /Composer|Singer/.test(job.t);
 
 /** University subjects that count as "academic". */
-const ACADEMIC = ["Philosophy", "History", "Literature", "Classical Studies", "Mathematics", "Natural Philosophy"];
+const ACADEMIC = [FL_I18N.L("AVATAR_AND_PHILOSOPHY"), FL_I18N.L("AVATAR_AND_HISTORY"), FL_I18N.L("AVATAR_AND_LITERATURE"), L("AVATAR_AND_CLASSICAL_STUDIES"), FL_I18N.L("AVATAR_AND_MATHEMATICS"), L("AVATAR_AND_NATURAL_PHILOSOPHY")];
 
 /**
  * What old-era jobs need: deg (one of these degrees), teach (teacher training or any degree),
  * horse ("ride" or "work" horse), pick (a pickaxe), appr (that apprenticeship). label: how it's shown.
  */
 const OLD_REQ = {
-  Doctor: { deg: ["Medicine"], label: "Medicine degree" },
-  Surgeon: { deg: ["Medicine"], label: "Medicine degree" },
-  Lawyer: { deg: ["Law"], label: "Law degree" },
-  Priest: { deg: ["Theology"], label: "Theology degree" },
-  Clergyman: { deg: ["Theology"], label: "Theology degree" },
-  "Civil Engineer": { deg: ["Engineering"], label: "Engineering degree" },
+  Doctor: { deg: [FL_I18N.L("AVATAR_AND_MEDICINE")], label: L("AVATAR_AND_MEDICINE_DEGREE") },
+  Surgeon: { deg: [FL_I18N.L("AVATAR_AND_MEDICINE")], label: L("AVATAR_AND_MEDICINE_DEGREE") },
+  Lawyer: { deg: [FL_I18N.L("AVATAR_AND_LAW")], label: L("AVATAR_AND_LAW_DEGREE") },
+  Priest: { deg: [FL_I18N.L("AVATAR_AND_THEOLOGY")], label: L("AVATAR_AND_THEOLOGY_DEGREE") },
+  Clergyman: { deg: [FL_I18N.L("AVATAR_AND_THEOLOGY")], label: L("AVATAR_AND_THEOLOGY_DEGREE") },
+  "Civil Engineer": { deg: [FL_I18N.L("AVATAR_AND_ENGINEERING")], label: L("AVATAR_AND_ENGINEERING_DEGREE") },
   Scientist: {
-    deg: ["Natural Philosophy", "Chemistry"],
-    label: "Natural Philosophy or Chemistry degree",
+    deg: [L("AVATAR_AND_NATURAL_PHILOSOPHY"), FL_I18N.L("AVATAR_AND_CHEMISTRY")],
+    label: L("AVATAR_AND_NATURAL_PHILOSOPHY_OR_CHEMISTRY_DEGREE"),
   },
-  Surveyor: { deg: ["Mathematics", "Engineering"], label: "Mathematics or Engineering degree" },
-  Architect: { deg: ["Architecture"], label: "Architecture degree" },
-  Dentist: { deg: ["Dentistry"], label: "Dentistry degree" },
-  Pharmacist: { deg: ["Pharmacy", "Chemistry"], label: "Pharmacy or Chemistry degree" },
-  "Veterinary Surgeon": { deg: ["Veterinary Medicine"], label: "Veterinary Medicine degree" },
-  Chemist: { deg: ["Chemistry"], label: "Chemistry degree" },
-  "Agricultural Specialist": { deg: ["Agriculture"], label: "Agriculture degree" },
-  Historian: { deg: ["History"], label: "History degree" },
-  Professor: { deg: ACADEMIC, label: "Degree in an academic subject" },
-  Lecturer: { deg: ACADEMIC, label: "Degree in an academic subject" },
+  Surveyor: { deg: [FL_I18N.L("AVATAR_AND_MATHEMATICS"), FL_I18N.L("AVATAR_AND_ENGINEERING")], label: L("AVATAR_AND_MATHEMATICS_OR_ENGINEERING_DEGREE") },
+  Architect: { deg: [FL_I18N.L("AVATAR_AND_ARCHITECTURE")], label: L("AVATAR_AND_ARCHITECTURE_DEGREE") },
+  Dentist: { deg: [FL_I18N.L("AVATAR_AND_DENTISTRY")], label: L("AVATAR_AND_DENTISTRY_DEGREE") },
+  Pharmacist: { deg: [FL_I18N.L("JOBS_PHARMACY"), FL_I18N.L("AVATAR_AND_CHEMISTRY")], label: L("AVATAR_AND_PHARMACY_OR_CHEMISTRY_DEGREE") },
+  "Veterinary Surgeon": { deg: [L("AVATAR_AND_VETERINARY_MEDICINE")], label: L("AVATAR_AND_VETERINARY_MEDICINE_DEGREE") },
+  Chemist: { deg: [FL_I18N.L("AVATAR_AND_CHEMISTRY")], label: L("AVATAR_AND_CHEMISTRY_DEGREE") },
+  "Agricultural Specialist": { deg: [FL_I18N.L("AVATAR_AND_AGRICULTURE")], label: L("AVATAR_AND_AGRICULTURE_DEGREE") },
+  Historian: { deg: [FL_I18N.L("AVATAR_AND_HISTORY")], label: L("AVATAR_AND_HISTORY_DEGREE") },
+  Professor: { deg: ACADEMIC, label: L("AVATAR_AND_DEGREE_IN_AN_ACADEMIC_SUBJECT") },
+  Lecturer: { deg: ACADEMIC, label: L("AVATAR_AND_DEGREE_IN_AN_ACADEMIC_SUBJECT") },
   Tutor: {
-    deg: ["Classical Studies", "Literature", "Philosophy", "History", "Mathematics"],
-    label: "Classics, Literature, Philosophy, History or Mathematics degree",
+    deg: [L("AVATAR_AND_CLASSICAL_STUDIES"), FL_I18N.L("AVATAR_AND_LITERATURE"), FL_I18N.L("AVATAR_AND_PHILOSOPHY"), FL_I18N.L("AVATAR_AND_HISTORY"), FL_I18N.L("AVATAR_AND_MATHEMATICS")],
+    label: L("AVATAR_AND_CLASSICS_LITERATURE_PHILOSOPHY_HISTORY_OR"),
   },
-  Schoolteacher: { teach: true, label: "Teacher training or a university degree" },
-  "Bounty Hunter": { horse: "ride", label: "Must own a riding horse" },
-  Farmer: { horse: "work", label: "Must own a workhorse" },
-  "Cave Miner": { pick: true, label: "Must own a pickaxe" },
+  Schoolteacher: { teach: true, label: L("AVATAR_AND_TEACHER_TRAINING_OR_A_UNIVERSITY") },
+  "Bounty Hunter": { horse: "ride", label: L("AVATAR_AND_MUST_OWN_A_RIDING_HORSE") },
+  Farmer: { horse: "work", label: L("AVATAR_AND_MUST_OWN_A_WORKHORSE") },
+  "Cave Miner": { pick: true, label: L("AVATAR_AND_MUST_OWN_A_PICKAXE") },
   ...Object.fromEntries(
-    ["Blacksmith", "Carpenter", "Tailor", "Cobbler", "Printer", "Midwife", "Baker"].map((job) => [
+    [FL_I18N.L("JOBS_BLACKSMITH"), FL_I18N.L("JOBS_CARPENTER"), FL_I18N.L("JOBS_TAILOR"), FL_I18N.L("AVATAR_AND_COBBLER"), FL_I18N.L("AVATAR_AND_PRINTER"), FL_I18N.L("JOBS_MIDWIFE"), FL_I18N.L("JOBS_BAKER")].map((job) => [
       job,
-      { appr: job, label: `${job} apprenticeship` },
+      { appr: job, label: FL_I18N.L("AVATAR_AND_APPRENTICESHIP", { JOB: job }) },
     ]),
   ),
 };
 
 /** Full-time jobs of the 1800s: [title, icon, yearly pay (in 1800s dollars), minimum age, social class]. */
 const OLD_JOBS = [
-  ["Washerwoman", "emoji/1f9fa.png", 100, 10, "poor"],
-  ["Chimney Sweep", "emoji/1f9f9.png", 60, 8, "poor"],
-  ["Seamstress", "job-emoji/thread.png", 100, 12, "poor"],
-  ["Housemaid", "emoji/1f9fc.png", 90, 12, "poor"],
-  ["Farm Hand", "job-emoji/cow.png", 160, 10, "poor"],
-  ["Shepherd", "2018/emoji/1f411.png", 150, 10, "poor"],
-  ["Stable Hand", "2018/emoji/1f434.png", 150, 12, "poor"],
-  ["Fisherman", "job-emoji/fish.png", 200, 14, "poor"],
-  ["Servant", "job-emoji/broom.png", 120, 12, "poor"],
-  ["Dock Worker", "emoji/2693.png", 300, 14, "poor"],
-  ["Soldier", "freelife/apple/2694-fe0f.png", 156, 17, "poor"],
-  ["Carpenter", "job-emoji/hammer.png", 450, 16, "middle"],
-  ["Factory Worker", "emoji/2699-fe0f.png", 250, 10, "poor"],
-  ["Lumberjack", "job-emoji/axe.png", 260, 16, "poor"],
-  ["Baker", "job-emoji/croissant.png", 350, 16, "middle"],
-  ["Tavern Keeper", "emoji/1f37a.png", 400, 18, "middle"],
-  ["Coal Miner", "emoji/1f56f-fe0f.png", 300, 12, "poor"],
-  ["Tailor", "emoji/2702-fe0f.png", 350, 16, "middle"],
-  ["Blacksmith", "emoji/1f528.png", 450, 16, "middle"],
-  ["Schoolteacher", "job-emoji/books.png", 300, 18, "middle"],
-  ["Constable", "emoji/1f46e.png", 500, 18, "middle"],
-  ["Shopkeeper", "emoji/1f3ea.png", 600, 18, "middle"],
-  ["Clerk", "emoji/1f4dc.png", 500, 16, "middle"],
-  ["Priest", "emoji/26ea.png", 400, 21, "middle"],
-  ["Doctor", "emoji/1fa7a.png", 1200, 21, "rich"],
-  ["Lawyer", "emoji/2696-fe0f.png", 1500, 21, "rich"],
-  ["Merchant", "emoji/1f4b0.png", 2500, 16, "rich"],
-  ["Banker", "emoji/1f3e6.png", 3e3, 21, "rich"],
-  ["Cobbler", "emoji/1f9f5.png", 300, 16, "middle"],
-  ["Printer", "emoji/1f4f0.png", 450, 16, "middle"],
-  ["Midwife", "freelife/apple/1f469-200d-2695-fe0f.png", 200, 18, "middle"],
-  ["Farmer", "2018/emoji/1f33d.png", 400, 16, "middle"],
-  ["Railway Worker", "job-emoji/roadwork.png", 350, 15, "poor"],
-  ["Sailor", "job-emoji/boat.png", 180, 13, "poor"],
-  ["Bounty Hunter", "hunt/lever.png", 400, 18, "poor"],
-  ["Cave Miner", "mining/pick2.png", 350, 14, "poor"],
-  ["Surgeon", "emoji/1fa7a.png", 1800, 23, "rich"],
-  ["Clergyman", "emoji/26ea.png", 600, 21, "middle"],
-  ["Civil Engineer", "job-emoji/roadwork.png", 1500, 21, "rich"],
-  ["Scientist", "emoji/1f52c.png", 900, 21, "middle"],
-  ["Surveyor", "emoji/1f4d0.png", 700, 20, "middle"],
-  ["Architect", "emoji/1f3db-fe0f.png", 1500, 21, "rich"],
-  ["Dentist", "job-emoji/tooth.png", 1e3, 21, "middle"],
-  ["Pharmacist", "emoji/1f48a.png", 700, 20, "middle"],
-  ["Veterinary Surgeon", "2018/emoji/1f434.png", 700, 21, "middle"],
-  ["Professor", "emoji/1f393.png", 1500, 25, "rich"],
-  ["Lecturer", "emoji/1f4da.png", 900, 22, "middle"],
-  ["Chemist", "freelife/apple/2697-fe0f.png", 800, 21, "middle"],
-  ["Agricultural Specialist", "2018/emoji/1f33d.png", 600, 20, "middle"],
-  ["Historian", "emoji/1f4dc.png", 600, 21, "middle"],
-  ["Tutor", "emoji/1f4d6.png", 400, 19, "middle"],
+  [FL_I18N.L("AVATAR_AND_WASHERWOMAN"), "emoji/1f9fa.png", 100, 10, "poor"],
+  [L("JOBS_CHIMNEY_SWEEP"), "emoji/1f9f9.png", 60, 8, "poor"],
+  [FL_I18N.L("AVATAR_AND_SEAMSTRESS"), "job-emoji/thread.png", 100, 12, "poor"],
+  [FL_I18N.L("AVATAR_AND_HOUSEMAID"), "emoji/1f9fc.png", 90, 12, "poor"],
+  [L("AVATAR_AND_FARM_HAND"), "job-emoji/cow.png", 160, 10, "poor"],
+  [FL_I18N.L("AVATAR_AND_SHEPHERD"), "2018/emoji/1f411.png", 150, 10, "poor"],
+  [L("AVATAR_AND_STABLE_HAND"), "2018/emoji/1f434.png", 150, 12, "poor"],
+  [FL_I18N.L("JOBS_FISHERMAN"), "job-emoji/fish.png", 200, 14, "poor"],
+  [FL_I18N.L("AVATAR_AND_SERVANT"), "job-emoji/broom.png", 120, 12, "poor"],
+  [L("AVATAR_AND_DOCK_WORKER"), "emoji/2693.png", 300, 14, "poor"],
+  [FL_I18N.L("AVATAR_AND_SOLDIER"), "freelife/apple/2694-fe0f.png", 156, 17, "poor"],
+  [FL_I18N.L("JOBS_CARPENTER"), "job-emoji/hammer.png", 450, 16, "middle"],
+  [L("JOBS_FACTORY_WORKER"), "emoji/2699-fe0f.png", 250, 10, "poor"],
+  [FL_I18N.L("JOBS_LUMBERJACK"), "job-emoji/axe.png", 260, 16, "poor"],
+  [FL_I18N.L("JOBS_BAKER"), "job-emoji/croissant.png", 350, 16, "middle"],
+  [L("AVATAR_AND_TAVERN_KEEPER"), "emoji/1f37a.png", 400, 18, "middle"],
+  [L("AVATAR_AND_COAL_MINER"), "emoji/1f56f-fe0f.png", 300, 12, "poor"],
+  [FL_I18N.L("JOBS_TAILOR"), "emoji/2702-fe0f.png", 350, 16, "middle"],
+  [FL_I18N.L("JOBS_BLACKSMITH"), "emoji/1f528.png", 450, 16, "middle"],
+  [FL_I18N.L("AVATAR_AND_SCHOOLTEACHER"), "job-emoji/books.png", 300, 18, "middle"],
+  [FL_I18N.L("AVATAR_AND_CONSTABLE"), "emoji/1f46e.png", 500, 18, "middle"],
+  [FL_I18N.L("AVATAR_AND_SHOPKEEPER"), "emoji/1f3ea.png", 600, 18, "middle"],
+  [FL_I18N.L("JOBS_CLERK"), "emoji/1f4dc.png", 500, 16, "middle"],
+  [FL_I18N.L("JOBS_PRIEST"), "emoji/26ea.png", 400, 21, "middle"],
+  [FL_I18N.L("AVATAR_AND_DOCTOR"), "emoji/1fa7a.png", 1200, 21, "rich"],
+  [FL_I18N.L("JOBS_LAWYER"), "emoji/2696-fe0f.png", 1500, 21, "rich"],
+  [FL_I18N.L("AVATAR_AND_MERCHANT"), "emoji/1f4b0.png", 2500, 16, "rich"],
+  [FL_I18N.L("JOBS_BANKER"), "emoji/1f3e6.png", 3e3, 21, "rich"],
+  [FL_I18N.L("AVATAR_AND_COBBLER"), "emoji/1f9f5.png", 300, 16, "middle"],
+  [FL_I18N.L("AVATAR_AND_PRINTER"), "emoji/1f4f0.png", 450, 16, "middle"],
+  [FL_I18N.L("JOBS_MIDWIFE"), "freelife/apple/1f469-200d-2695-fe0f.png", 200, 18, "middle"],
+  [FL_I18N.L("JOBS_FARMER"), "2018/emoji/1f33d.png", 400, 16, "middle"],
+  [L("AVATAR_AND_RAILWAY_WORKER"), "job-emoji/roadwork.png", 350, 15, "poor"],
+  [FL_I18N.L("AVATAR_AND_SAILOR"), "job-emoji/boat.png", 180, 13, "poor"],
+  [L("AVATAR_AND_BOUNTY_HUNTER"), "hunt/lever.png", 400, 18, "poor"],
+  [L("AVATAR_AND_CAVE_MINER"), "mining/pick2.png", 350, 14, "poor"],
+  [FL_I18N.L("AVATAR_AND_SURGEON"), "emoji/1fa7a.png", 1800, 23, "rich"],
+  [FL_I18N.L("AVATAR_AND_CLERGYMAN"), "emoji/26ea.png", 600, 21, "middle"],
+  [L("AVATAR_AND_CIVIL_ENGINEER"), "job-emoji/roadwork.png", 1500, 21, "rich"],
+  [FL_I18N.L("AVATAR_AND_SCIENTIST"), "emoji/1f52c.png", 900, 21, "middle"],
+  [FL_I18N.L("AVATAR_AND_SURVEYOR"), "emoji/1f4d0.png", 700, 20, "middle"],
+  [FL_I18N.L("JOBS_ARCHITECT"), "emoji/1f3db-fe0f.png", 1500, 21, "rich"],
+  [FL_I18N.L("JOBS_DENTIST"), "job-emoji/tooth.png", 1e3, 21, "middle"],
+  [FL_I18N.L("JOBS_PHARMACIST"), "emoji/1f48a.png", 700, 20, "middle"],
+  [L("AVATAR_AND_VETERINARY_SURGEON"), "2018/emoji/1f434.png", 700, 21, "middle"],
+  [FL_I18N.L("JOBS_PROFESSOR"), "emoji/1f393.png", 1500, 25, "rich"],
+  [FL_I18N.L("AVATAR_AND_LECTURER"), "emoji/1f4da.png", 900, 22, "middle"],
+  [FL_I18N.L("AVATAR_AND_CHEMIST"), "freelife/apple/2697-fe0f.png", 800, 21, "middle"],
+  [L("AVATAR_AND_AGRICULTURAL_SPECIALIST"), "2018/emoji/1f33d.png", 600, 20, "middle"],
+  [FL_I18N.L("AVATAR_AND_HISTORIAN"), "emoji/1f4dc.png", 600, 21, "middle"],
+  [FL_I18N.L("JOBS_TUTOR"), "emoji/1f4d6.png", 400, 19, "middle"],
 ].map(([title, icon, pay, minAge, socialClass]) => ({
   t: title,
   img: icon,
   pay: pay,
   minAge: minAge,
   cls: socialClass,
-  c: "Trade",
-  emp: "Local Employer",
-  edu: (OLD_REQ[title] || {}).label || "None",
+  c: FL_I18N.L("KID_EVENTS_TRADE"),
+  emp: L("AVATAR_AND_LOCAL_EMPLOYER"),
+  edu: (OLD_REQ[title] || {}).label || FL_I18N.L("JOBS_NONE"),
   req: OLD_REQ[title] || null,
   old: true,
 }));
@@ -1504,41 +1504,41 @@ OLD_JOBS.forEach((job) => {
  * minimum age, social class, first year, last year (none = still around)].
  */
 const NEW_JOBS_1900 = [
-  ["Telephone Operator", "1f4de", 280, 16, "poor", 1880, 1975],
-  ["Typist", "2328-fe0f", 380, 16, "middle", 1885],
-  ["Stenographer", "1f4dd", 450, 17, "middle", 1890],
-  ["Streetcar Conductor", "1f68c", 420, 18, "poor", 1890, 1955],
-  ["Electrician", "26a1", 650, 18, "middle", 1890],
-  ["Lineman", "1f50c", 520, 18, "poor", 1890],
-  ["Steelworker", "1f3ed", 480, 16, "poor", 1890],
-  ["Plumber", "1f6bf", 560, 18, "middle", 1895],
-  ["Nurse", "1f469-200d-2695-fe0f", 400, 18, "middle", 1890],
-  ["Photographer", "1f4f8", 500, 18, "middle", 1890],
-  ["Newspaper Reporter", "1f4f0", 480, 18, "middle", 1890],
-  ["Accountant", "1f4c8", 900, 21, "middle", 1895],
-  ["Insurance Salesman", "1f4b5", 700, 18, "middle", 1895],
-  ["Elevator Operator", "1f6d7", 260, 16, "poor", 1900, 1975],
-  ["Milkman", "1f95b", 300, 16, "poor", 1900, 1980],
-  ["Iceman", "1f9ca", 280, 16, "poor", 1900, 1950],
-  ["Hotel Bellhop", "1f3e8", 240, 15, "poor", 1900],
-  ["Auto Mechanic", "1f468-200d-1f527", 550, 17, "middle", 1905],
-  ["Chauffeur", "1f697", 480, 18, "middle", 1905, 1960],
-  ["Movie Projectionist", "1f3ac", 400, 17, "middle", 1908],
-  ["Film Actor", "1f3ad", 900, 18, "middle", 1910],
-  ["Soda Jerk", "1f366", 200, 14, "poor", 1910, 1970],
-  ["Radio Operator", "1f4fb", 520, 18, "middle", 1912],
-  ["Assembly Line Worker", "1f527", 600, 17, "poor", 1913],
-  ["Aviator", "2708-fe0f", 1600, 21, "rich", 1915],
-  ["Truck Driver", "1f69a", 480, 18, "poor", 1915],
-  ["Gas Station Attendant", "26fd", 300, 16, "poor", 1915],
-  ["Bus Driver", "1f68c", 460, 18, "poor", 1920],
-  ["Construction Foreman", "1f3d7-fe0f", 800, 21, "middle", 1920],
-  ["Radio Announcer", "1f4fb", 1e3, 20, "middle", 1922],
-  ["Flight Attendant", "2708-fe0f", 650, 20, "middle", 1930],
-  ["Airline Pilot", "2708-fe0f", 2200, 23, "rich", 1930],
-  ["Television Repairman", "1f4fa", 700, 18, "middle", 1948],
-  ["Computer Programmer", "1f4bb", 1600, 21, "rich", 1955],
-  ["Rocket Engineer", "1f680", 2600, 23, "rich", 1955],
+  [L("AVATAR_AND_TELEPHONE_OPERATOR"), "1f4de", 280, 16, "poor", 1880, 1975],
+  [FL_I18N.L("AVATAR_AND_TYPIST"), "2328-fe0f", 380, 16, "middle", 1885],
+  [FL_I18N.L("AVATAR_AND_STENOGRAPHER"), "1f4dd", 450, 17, "middle", 1890],
+  [L("AVATAR_AND_STREETCAR_CONDUCTOR"), "1f68c", 420, 18, "poor", 1890, 1955],
+  [FL_I18N.L("JOBS_ELECTRICIAN"), "26a1", 650, 18, "middle", 1890],
+  [FL_I18N.L("AVATAR_AND_LINEMAN"), "1f50c", 520, 18, "poor", 1890],
+  [FL_I18N.L("AVATAR_AND_STEELWORKER"), "1f3ed", 480, 16, "poor", 1890],
+  [FL_I18N.L("JOBS_PLUMBER"), "1f6bf", 560, 18, "middle", 1895],
+  [FL_I18N.L("JOBS_NURSE"), "1f469-200d-2695-fe0f", 400, 18, "middle", 1890],
+  [FL_I18N.L("JOBS_PHOTOGRAPHER"), "1f4f8", 500, 18, "middle", 1890],
+  [L("AVATAR_AND_NEWSPAPER_REPORTER"), "1f4f0", 480, 18, "middle", 1890],
+  [FL_I18N.L("JOBS_ACCOUNTANT"), "1f4c8", 900, 21, "middle", 1895],
+  [L("AVATAR_AND_INSURANCE_SALESMAN"), "1f4b5", 700, 18, "middle", 1895],
+  [L("AVATAR_AND_ELEVATOR_OPERATOR"), "1f6d7", 260, 16, "poor", 1900, 1975],
+  [FL_I18N.L("AVATAR_AND_MILKMAN"), "1f95b", 300, 16, "poor", 1900, 1980],
+  [FL_I18N.L("AVATAR_AND_ICEMAN"), "1f9ca", 280, 16, "poor", 1900, 1950],
+  [L("AVATAR_AND_HOTEL_BELLHOP"), "1f3e8", 240, 15, "poor", 1900],
+  [L("JOBS_AUTO_MECHANIC"), "1f468-200d-1f527", 550, 17, "middle", 1905],
+  [FL_I18N.L("AVATAR_AND_CHAUFFEUR"), "1f697", 480, 18, "middle", 1905, 1960],
+  [L("AVATAR_AND_MOVIE_PROJECTIONIST"), "1f3ac", 400, 17, "middle", 1908],
+  [L("AVATAR_AND_FILM_ACTOR"), "1f3ad", 900, 18, "middle", 1910],
+  [L("AVATAR_AND_SODA_JERK"), "1f366", 200, 14, "poor", 1910, 1970],
+  [L("AVATAR_AND_RADIO_OPERATOR"), "1f4fb", 520, 18, "middle", 1912],
+  [L("AVATAR_AND_ASSEMBLY_LINE_WORKER"), "1f527", 600, 17, "poor", 1913],
+  [FL_I18N.L("AVATAR_AND_AVIATOR"), "2708-fe0f", 1600, 21, "rich", 1915],
+  [L("AVATAR_AND_TRUCK_DRIVER"), "1f69a", 480, 18, "poor", 1915],
+  [L("AVATAR_AND_GAS_STATION_ATTENDANT"), "26fd", 300, 16, "poor", 1915],
+  [L("JOBS_BUS_DRIVER"), "1f68c", 460, 18, "poor", 1920],
+  [L("AVATAR_AND_CONSTRUCTION_FOREMAN"), "1f3d7-fe0f", 800, 21, "middle", 1920],
+  [L("AVATAR_AND_RADIO_ANNOUNCER"), "1f4fb", 1e3, 20, "middle", 1922],
+  [L("JOBS_FLIGHT_ATTENDANT"), "2708-fe0f", 650, 20, "middle", 1930],
+  [L("AVATAR_AND_AIRLINE_PILOT"), "2708-fe0f", 2200, 23, "rich", 1930],
+  [L("AVATAR_AND_TELEVISION_REPAIRMAN"), "1f4fa", 700, 18, "middle", 1948],
+  [L("JOBS_COMPUTER_PROGRAMMER"), "1f4bb", 1600, 21, "rich", 1955],
+  [L("AVATAR_AND_ROCKET_ENGINEER"), "1f680", 2600, 23, "rich", 1955],
 ].map(([title, emoji, pay, minAge, socialClass, fromYear, toYear]) => ({
   t: title,
   img: `freelife/apple/${emoji}.png`,
@@ -1547,9 +1547,9 @@ const NEW_JOBS_1900 = [
   cls: socialClass,
   from: fromYear,
   to: toYear,
-  c: "Trade",
-  emp: "Local Employer",
-  edu: "None",
+  c: FL_I18N.L("KID_EVENTS_TRADE"),
+  emp: L("AVATAR_AND_LOCAL_EMPLOYER"),
+  edu: FL_I18N.L("JOBS_NONE"),
   req: null,
   old: true,
 }));
@@ -1580,62 +1580,62 @@ const oldJobsNow = () => {
 
 /** The end of the employer's name for old jobs ("The Smith Estate"). Others get "Shop". */
 const OLD_EMP = {
-  "Farm Hand": "Estate",
-  Shepherd: "Farm",
-  "Stable Hand": "Stables",
-  Servant: "Household",
-  Housemaid: "Household",
-  "Factory Worker": "Mill",
-  "Coal Miner": "Colliery",
-  "Dock Worker": "Shipping Co.",
-  Soldier: "Regiment",
-  Lumberjack: "Timber Co.",
+  "Farm Hand": FL_I18N.L("SPEND_EVENTS_ESTATE"),
+  Shepherd: FL_I18N.L("JOBS_FARM"),
+  "Stable Hand": FL_I18N.L("AVATAR_AND_STABLES"),
+  Servant: FL_I18N.L("AVATAR_AND_HOUSEHOLD"),
+  Housemaid: FL_I18N.L("AVATAR_AND_HOUSEHOLD"),
+  "Factory Worker": FL_I18N.L("AVATAR_AND_MILL"),
+  "Coal Miner": FL_I18N.L("AVATAR_AND_COLLIERY"),
+  "Dock Worker": L("AVATAR_AND_SHIPPING_CO"),
+  Soldier: FL_I18N.L("AVATAR_AND_REGIMENT"),
+  Lumberjack: L("AVATAR_AND_TIMBER_CO"),
   Clerk: "& Sons",
-  Banker: "Bank",
-  Merchant: "Trading Co.",
+  Banker: FL_I18N.L("JOBS_BANK"),
+  Merchant: L("AVATAR_AND_TRADING_CO"),
   Lawyer: "& Partners",
-  Printer: "Print Works",
-  "Railway Worker": "Railway Company",
-  Sailor: "Shipping Line",
-  "Bounty Hunter": "Sheriff's Office",
-  "Cave Miner": "Mining Co.",
-  Doctor: "Infirmary",
-  Surgeon: "Infirmary",
-  "Civil Engineer": "Engineering Works",
+  Printer: L("AVATAR_AND_PRINT_WORKS"),
+  "Railway Worker": L("AVATAR_AND_RAILWAY_COMPANY"),
+  Sailor: L("AVATAR_AND_SHIPPING_LINE"),
+  "Bounty Hunter": L("AVATAR_AND_SHERIFF_S_OFFICE"),
+  "Cave Miner": L("AVATAR_AND_MINING_CO"),
+  Doctor: FL_I18N.L("AVATAR_AND_INFIRMARY"),
+  Surgeon: FL_I18N.L("AVATAR_AND_INFIRMARY"),
+  "Civil Engineer": L("AVATAR_AND_ENGINEERING_WORKS"),
   Architect: "& Associates",
-  Professor: "College",
-  Lecturer: "College",
-  Scientist: "Laboratory",
-  Chemist: "Apothecary",
-  Pharmacist: "Apothecary",
-  Dentist: "Dental Rooms",
-  Surveyor: "Survey Office",
-  Priest: "Parish",
-  Clergyman: "Parish",
-  Farmer: "Farm",
-  Midwife: "Parish",
+  Professor: FL_I18N.L("SPEND_EVENTS_COLLEGE"),
+  Lecturer: FL_I18N.L("SPEND_EVENTS_COLLEGE"),
+  Scientist: FL_I18N.L("JOBS_LABORATORY"),
+  Chemist: FL_I18N.L("AVATAR_AND_APOTHECARY"),
+  Pharmacist: FL_I18N.L("AVATAR_AND_APOTHECARY"),
+  Dentist: L("AVATAR_AND_DENTAL_ROOMS"),
+  Surveyor: L("AVATAR_AND_SURVEY_OFFICE"),
+  Priest: FL_I18N.L("AVATAR_AND_PARISH"),
+  Clergyman: FL_I18N.L("AVATAR_AND_PARISH"),
+  Farmer: FL_I18N.L("JOBS_FARM"),
+  Midwife: FL_I18N.L("AVATAR_AND_PARISH"),
 };
 
 /** Part-time jobs for kids in the 1800s: [title, icon, yearly pay, minimum age, category, employer name ending, first year]. */
 const OLD_PART = [
-  ["Newsboy", "emoji/1f4f0.png", 30, 8, "Newspaper", "Gazette", 1833],
-  ["Bootblack", "freelife/apple/1f45e.png", 35, 8, "Street Trade", "Shoeshine Stand", 1800],
-  ["Errand Runner", "freelife/apple/1f4e6.png", 25, 8, "Shop", "Dry Goods Store", 1800],
-  ["Telegraph Messenger", "freelife/apple/1f4e8.png", 45, 12, "Telegraph Office", "Telegraph Office", 1846],
-  ["Stable Helper", "2018/emoji/1f434.png", 30, 10, "Livery Stable", "Livery Stable", 1800],
-  ["Bobbin Doffer", "freelife/apple/1f9f6.png", 50, 10, "Textile Mill", "Mill", 1814],
-  ["Shop Sweeper", "emoji/1f9f9.png", 25, 9, "Shop", "General Store", 1800],
-  ["Harvest Helper", "job-emoji/cow.png", 30, 8, "Farm", "Farm", 1800],
-  ["Lamplighter", "emoji/1f56f-fe0f.png", 60, 14, "Town", "Gas Works", 1820],
-  ["Grocer's Delivery Boy", "emoji/1f9fa.png", 35, 11, "Grocer", "Grocery", 1800],
-  ["Iceman's Helper", "freelife/apple/1f9ca.png", 40, 12, "Ice House", "Ice Company", 1820],
-  ["Nursemaid", "freelife/apple/1f37c.png", 30, 12, "Household", "Household", 1800],
-  ["Laundry Helper", "emoji/1f9fc.png", 25, 10, "Laundry", "Laundry", 1800],
-  ["Printer's Devil", "emoji/1f4f0.png", 40, 12, "Print Shop", "Print Works", 1800],
-  ["Scullery Maid", "freelife/apple/1f37d-fe0f.png", 30, 11, "Household", "Household", 1800],
-  ["Milk Delivery Boy", "freelife/apple/1f95b.png", 30, 10, "Dairy", "Dairy", 1800],
-  ["Woodpile Splitter", "freelife/apple/1fab5.png", 25, 10, "Odd Jobs", "Woodyard", 1800],
-  ["Rag Picker", "job-emoji/broom.png", 15, 7, "Street Trade", "Rag Shop", 1800],
+  [FL_I18N.L("AVATAR_AND_NEWSBOY"), "emoji/1f4f0.png", 30, 8, FL_I18N.L("JOBS_NEWSPAPER"), FL_I18N.L("AVATAR_AND_GAZETTE"), 1833],
+  [FL_I18N.L("AVATAR_AND_BOOTBLACK"), "freelife/apple/1f45e.png", 35, 8, L("AVATAR_AND_STREET_TRADE"), L("AVATAR_AND_SHOESHINE_STAND"), 1800],
+  [L("AVATAR_AND_ERRAND_RUNNER"), "freelife/apple/1f4e6.png", 25, 8, FL_I18N.L("AVATAR_AND_SHOP"), L("AVATAR_AND_DRY_GOODS_STORE"), 1800],
+  [L("AVATAR_AND_TELEGRAPH_MESSENGER"), "freelife/apple/1f4e8.png", 45, 12, L("AVATAR_AND_TELEGRAPH_OFFICE"), L("AVATAR_AND_TELEGRAPH_OFFICE"), 1846],
+  [L("AVATAR_AND_STABLE_HELPER"), "2018/emoji/1f434.png", 30, 10, L("AVATAR_AND_LIVERY_STABLE"), L("AVATAR_AND_LIVERY_STABLE"), 1800],
+  [L("AVATAR_AND_BOBBIN_DOFFER"), "freelife/apple/1f9f6.png", 50, 10, L("AVATAR_AND_TEXTILE_MILL"), FL_I18N.L("AVATAR_AND_MILL"), 1814],
+  [L("AVATAR_AND_SHOP_SWEEPER"), "emoji/1f9f9.png", 25, 9, FL_I18N.L("AVATAR_AND_SHOP"), L("AVATAR_AND_GENERAL_STORE"), 1800],
+  [L("AVATAR_AND_HARVEST_HELPER"), "job-emoji/cow.png", 30, 8, FL_I18N.L("JOBS_FARM"), FL_I18N.L("JOBS_FARM"), 1800],
+  [FL_I18N.L("AVATAR_AND_LAMPLIGHTER"), "emoji/1f56f-fe0f.png", 60, 14, FL_I18N.L("AVATAR_AND_TOWN"), L("AVATAR_AND_GAS_WORKS"), 1820],
+  [L("AVATAR_AND_GROCER_S_DELIVERY_BOY"), "emoji/1f9fa.png", 35, 11, FL_I18N.L("JOBS_GROCER"), FL_I18N.L("AVATAR_AND_GROCERY"), 1800],
+  [L("AVATAR_AND_ICEMAN_S_HELPER"), "freelife/apple/1f9ca.png", 40, 12, L("AVATAR_AND_ICE_HOUSE"), L("AVATAR_AND_ICE_COMPANY"), 1820],
+  [FL_I18N.L("AVATAR_AND_NURSEMAID"), "freelife/apple/1f37c.png", 30, 12, FL_I18N.L("AVATAR_AND_HOUSEHOLD"), FL_I18N.L("AVATAR_AND_HOUSEHOLD"), 1800],
+  [L("AVATAR_AND_LAUNDRY_HELPER"), "emoji/1f9fc.png", 25, 10, FL_I18N.L("AVATAR_AND_LAUNDRY"), FL_I18N.L("AVATAR_AND_LAUNDRY"), 1800],
+  [L("AVATAR_AND_PRINTER_S_DEVIL"), "emoji/1f4f0.png", 40, 12, L("AVATAR_AND_PRINT_SHOP"), L("AVATAR_AND_PRINT_WORKS"), 1800],
+  [L("AVATAR_AND_SCULLERY_MAID"), "freelife/apple/1f37d-fe0f.png", 30, 11, FL_I18N.L("AVATAR_AND_HOUSEHOLD"), FL_I18N.L("AVATAR_AND_HOUSEHOLD"), 1800],
+  [L("AVATAR_AND_MILK_DELIVERY_BOY"), "freelife/apple/1f95b.png", 30, 10, FL_I18N.L("AVATAR_AND_DAIRY"), FL_I18N.L("AVATAR_AND_DAIRY"), 1800],
+  [L("AVATAR_AND_WOODPILE_SPLITTER"), "freelife/apple/1fab5.png", 25, 10, L("AVATAR_AND_ODD_JOBS"), FL_I18N.L("AVATAR_AND_WOODYARD"), 1800],
+  [L("AVATAR_AND_RAG_PICKER"), "job-emoji/broom.png", 15, 7, L("AVATAR_AND_STREET_TRADE"), L("AVATAR_AND_RAG_SHOP"), 1800],
 ].map(([title, icon, pay, minAge, category, employerEnding, fromYear]) => ({
   t: title,
   img: icon,
@@ -1644,23 +1644,23 @@ const OLD_PART = [
   c: category,
   empSuffix: employerEnding,
   from: fromYear,
-  edu: "None",
+  edu: FL_I18N.L("JOBS_NONE"),
   old: true,
   part: true,
 }));
 
 /** A random employer name for an old job ("The Smith Gazette", "The King's Regiment", ...). */
 const oldEmpFor = (job) => {
-  if (job.part) return `The ${any(LAST)} ${job.empSuffix}`;
-  if (job.t === "Soldier") return `The ${pickR(["Royal", "King's", "Queen's", "1st", "4th", "9th"])} Regiment`;
-  return `The ${any(LAST)} ${OLD_EMP[job.t] || "Shop"}`;
+  if (job.part) return FL_I18N.L("AVATAR_AND_THE", { ANY: any(LAST), EMP_SUFFIX: job.empSuffix });
+  if (job.t === "Soldier") return L("AVATAR_AND_THE_REGIMENT", { PICK_R: pickR([FL_I18N.L("AVATAR_AND_ROYAL"), "King's", "Queen's", "1st", "4th", "9th"]) });
+  return FL_I18N.L("AVATAR_AND_THE_2", { ANY: any(LAST), OLD_EMP: OLD_EMP[job.t] || FL_I18N.L("AVATAR_AND_SHOP") });
 };
 
 /** The jobs parents can have in the 1800s, by social class. */
 const OLD_CLASS_JOBS = {
-  poor: ["Unemployed", ...OLD_JOBS.filter((job) => job.cls === "poor").map((job) => job.t)],
+  poor: [FL_I18N.L("FAMILY_EVENTS_UNEMPLOYED"), ...OLD_JOBS.filter((job) => job.cls === "poor").map((job) => job.t)],
   middle: OLD_JOBS.filter((job) => job.cls === "middle").map((job) => job.t),
-  rich: ["Landowner", "Factory Owner", ...OLD_JOBS.filter((job) => job.cls === "rich").map((job) => job.t)],
+  rich: [FL_I18N.L("AVATAR_AND_LANDOWNER"), L("AVATAR_AND_FACTORY_OWNER"), ...OLD_JOBS.filter((job) => job.cls === "rich").map((job) => job.t)],
 };
 
 /** Random money for a family of each social class in the 1800s. */
@@ -1671,7 +1671,7 @@ const OLD_CLASS_MONEY = {
 };
 
 /** The "Not invented yet" popup for something that doesn't exist in the 1800s. */
-const oldEraNo = (thing) => notice("Not invented yet", `There's no ${thing} in the 1800s.`, null, true);
+const oldEraNo = (thing) => notice(L("AVATAR_AND_NOT_INVENTED_YET"), L("AVATAR_AND_THERE_S_NO_IN_THE", { THING: thing }), null, true);
 
 // =====================================================================================================
 // 10. WHAT ACCESSORIES PEOPLE WEAR
@@ -1820,55 +1820,55 @@ const dyeKey = () =>
 
 /** Hair effects: [id, name, description]. The custom theme effects ("c:theme:animation") are added below. */
 const HAIR_FX = [
-  ["none", "Normal", "Your natural hair"],
-  ["rainbow", "RGB Rainbow", "Cycles through every color"],
-  ["lava", "Lava", "Molten, glowing and bubbling"],
-  ["water", "Water", "Rippling ocean waves"],
-  ["fade", "Disappearing", "Vanishes and comes back"],
-  ["huge", "Overly Large", "Way too much hair"],
-  ["tiny", "Tiny", "A miniature hairdo"],
-  ["gold", "Solid Gold", "Shiny 24-karat hair"],
-  ["neon", "Neon Glow", "Glows in changing neon colors"],
-  ["ghost", "Ghost", "Spooky see-through floating hair"],
-  ["glitch", "Glitch", "Corrupted and twitchy"],
-  ["galaxy", "Galaxy", "A night sky full of stars"],
-  ["frozen", "Frozen", "Icy and sparkling"],
-  ["bouncy", "Bouncy", "Boings up and down"],
-  ["spin", "Helicopter", "Spins around your head"],
-  ["bald", "Bald", "No hair at all"],
+  ["none", FL_I18N.L("AVATAR_AND_NORMAL"), L("AVATAR_AND_YOUR_NATURAL_HAIR")],
+  ["rainbow", L("AVATAR_AND_RGB_RAINBOW"), L("AVATAR_AND_CYCLES_THROUGH_EVERY_COLOR")],
+  ["lava", FL_I18N.L("AVATAR_AND_LAVA"), L("AVATAR_AND_MOLTEN_GLOWING_AND_BUBBLING")],
+  ["water", FL_I18N.L("AVATAR_AND_WATER"), L("AVATAR_AND_RIPPLING_OCEAN_WAVES")],
+  ["fade", FL_I18N.L("AVATAR_AND_DISAPPEARING"), L("AVATAR_AND_VANISHES_AND_COMES_BACK")],
+  ["huge", L("AVATAR_AND_OVERLY_LARGE"), L("AVATAR_AND_WAY_TOO_MUCH_HAIR")],
+  ["tiny", FL_I18N.L("AVATAR_AND_TINY"), L("AVATAR_AND_A_MINIATURE_HAIRDO")],
+  ["gold", L("AVATAR_AND_SOLID_GOLD"), L("AVATAR_AND_SHINY_24_KARAT_HAIR")],
+  ["neon", L("AVATAR_AND_NEON_GLOW"), L("AVATAR_AND_GLOWS_IN_CHANGING_NEON_COLORS")],
+  ["ghost", FL_I18N.L("CARS_GHOST"), L("AVATAR_AND_SPOOKY_SEE_THROUGH_FLOATING_HAIR")],
+  ["glitch", FL_I18N.L("AVATAR_AND_GLITCH"), L("AVATAR_AND_CORRUPTED_AND_TWITCHY")],
+  ["galaxy", FL_I18N.L("AVATAR_AND_GALAXY"), L("AVATAR_AND_A_NIGHT_SKY_FULL_OF")],
+  ["frozen", FL_I18N.L("AVATAR_AND_FROZEN"), L("AVATAR_AND_ICY_AND_SPARKLING")],
+  ["bouncy", FL_I18N.L("AVATAR_AND_BOUNCY"), L("AVATAR_AND_BOINGS_UP_AND_DOWN")],
+  ["spin", FL_I18N.L("AVATAR_AND_HELICOPTER"), L("AVATAR_AND_SPINS_AROUND_YOUR_HEAD")],
+  ["bald", FL_I18N.L("AVATAR_AND_BALD"), L("AVATAR_AND_NO_HAIR_AT_ALL")],
 ];
 
 /** Color themes for custom hair effects: [name, [three colors]]. */
 const HAIR_THEMES = [
-  ["Sunset", ["#ffcf5c", "#ff7e5f", "#c0392b"]],
-  ["Ocean", ["#a8edea", "#2193b0", "#0b3d91"]],
-  ["Mint", ["#e0fff4", "#3ee6a8", "#0f9d75"]],
-  ["Cotton Candy", ["#ffd1f0", "#f78fd6", "#9bd3ff"]],
-  ["Toxic", ["#f4ff61", "#7cff00", "#1c8c00"]],
-  ["Blood Moon", ["#ff6b6b", "#b3001b", "#3d0008"]],
-  ["Chrome", ["#ffffff", "#b8c2cc", "#59636e"]],
-  ["Bronze", ["#f3c28b", "#b0703b", "#5c3317"]],
-  ["Emerald", ["#a7f3c1", "#10b960", "#05522b"]],
-  ["Ruby", ["#ff9aa8", "#e0115f", "#6d0028"]],
-  ["Sapphire", ["#a9c7ff", "#1f5bd8", "#0a1f66"]],
-  ["Amethyst", ["#e2c6ff", "#9b4dff", "#3d0f73"]],
-  ["Pastel", ["#ffe3ec", "#d6f0ff", "#e8ffd6"]],
-  ["Cyberpunk", ["#00f0ff", "#ff00c8", "#3a00ff"]],
-  ["Aurora", ["#7bffb2", "#43c6ff", "#b56bff"]],
-  ["Peach", ["#ffe5c4", "#ffb38a", "#ff8160"]],
-  ["Midnight", ["#4a5bd4", "#1a1f5e", "#05061a"]],
-  ["Lemonade", ["#fffbd1", "#ffe74c", "#ff9f1c"]],
-  ["Bubblegum", ["#ffc8f2", "#ff6ec7", "#c2187a"]],
-  ["Forest", ["#c9e79a", "#4d8b31", "#1f3d12"]],
+  [FL_I18N.L("AVATAR_AND_SUNSET"), ["#ffcf5c", "#ff7e5f", "#c0392b"]],
+  [FL_I18N.L("AVATAR_AND_OCEAN"), ["#a8edea", "#2193b0", "#0b3d91"]],
+  [FL_I18N.L("AVATAR_AND_MINT"), ["#e0fff4", "#3ee6a8", "#0f9d75"]],
+  [L("AVATAR_AND_COTTON_CANDY"), ["#ffd1f0", "#f78fd6", "#9bd3ff"]],
+  [FL_I18N.L("AVATAR_AND_TOXIC"), ["#f4ff61", "#7cff00", "#1c8c00"]],
+  [L("AVATAR_AND_BLOOD_MOON"), ["#ff6b6b", "#b3001b", "#3d0008"]],
+  [FL_I18N.L("AVATAR_AND_CHROME"), ["#ffffff", "#b8c2cc", "#59636e"]],
+  [FL_I18N.L("AVATAR_AND_BRONZE"), ["#f3c28b", "#b0703b", "#5c3317"]],
+  [FL_I18N.L("AVATAR_AND_EMERALD"), ["#a7f3c1", "#10b960", "#05522b"]],
+  [FL_I18N.L("AVATAR_AND_RUBY"), ["#ff9aa8", "#e0115f", "#6d0028"]],
+  [FL_I18N.L("AVATAR_AND_SAPPHIRE"), ["#a9c7ff", "#1f5bd8", "#0a1f66"]],
+  [FL_I18N.L("AVATAR_AND_AMETHYST"), ["#e2c6ff", "#9b4dff", "#3d0f73"]],
+  [FL_I18N.L("AVATAR_AND_PASTEL"), ["#ffe3ec", "#d6f0ff", "#e8ffd6"]],
+  [FL_I18N.L("AVATAR_AND_CYBERPUNK"), ["#00f0ff", "#ff00c8", "#3a00ff"]],
+  [FL_I18N.L("AVATAR_AND_AURORA"), ["#7bffb2", "#43c6ff", "#b56bff"]],
+  [FL_I18N.L("AVATAR_AND_PEACH"), ["#ffe5c4", "#ffb38a", "#ff8160"]],
+  [FL_I18N.L("AVATAR_AND_MIDNIGHT"), ["#4a5bd4", "#1a1f5e", "#05061a"]],
+  [FL_I18N.L("AVATAR_AND_LEMONADE"), ["#fffbd1", "#ffe74c", "#ff9f1c"]],
+  [FL_I18N.L("AVATAR_AND_BUBBLEGUM"), ["#ffc8f2", "#ff6ec7", "#c2187a"]],
+  [FL_I18N.L("AVATAR_AND_FOREST"), ["#c9e79a", "#4d8b31", "#1f3d12"]],
 ];
 
 /** Animations for custom hair effects (in this order: 0 to 4): [name, description]. */
 const HAIR_ANIMS = [
-  ["Shimmer", "flowing colors"],
-  ["Pulse", "breathing glow"],
-  ["Sparkle", "twinkling glitter"],
-  ["Wave", "rippling strands"],
-  ["Stripes", "moving candy stripes"],
+  [FL_I18N.L("AVATAR_AND_SHIMMER"), L("AVATAR_AND_FLOWING_COLORS")],
+  [FL_I18N.L("AVATAR_AND_PULSE"), L("AVATAR_AND_BREATHING_GLOW")],
+  [FL_I18N.L("AVATAR_AND_SPARKLE"), L("AVATAR_AND_TWINKLING_GLITTER")],
+  [FL_I18N.L("AVATAR_AND_WAVE"), L("AVATAR_AND_RIPPLING_STRANDS")],
+  [FL_I18N.L("AVATAR_AND_STRIPES"), L("AVATAR_AND_MOVING_CANDY_STRIPES")],
 ];
 
 /** Draws hair with a custom effect: theme colors with an animation, at `time` seconds. */
@@ -1974,7 +1974,7 @@ function customHairFx(ctx, hair, time, themeIndex, animIndex) {
 // one custom effect for every theme and animation, e.g. ["c:0:1", "Sunset Pulse", "Custom: sunset colors, breathing glow"]
 HAIR_THEMES.forEach(([themeName], themeIndex) =>
   HAIR_ANIMS.forEach(([animName, animDescription], animIndex) =>
-    HAIR_FX.push([`c:${themeIndex}:${animIndex}`, `${themeName} ${animName}`, `Custom: ${themeName.toLowerCase()} colors, ${animDescription}`]),
+    HAIR_FX.push([`c:${themeIndex}:${animIndex}`, `${themeName} ${animName}`, L("AVATAR_AND_CUSTOM_COLORS", { TO_LOWER_CASE: themeName.toLowerCase(), ANIM_DESCRIPTION: animDescription })]),
   ),
 );
 
@@ -2382,7 +2382,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     if (Math.random() >= 0.6) return;
     state.look.beard = 1 + Math.floor(13 * Math.random());
   }
-  log.lastElementChild.insertAdjacentHTML("beforeend", "<p>I started growing facial hair.</p>");
+  log.lastElementChild.insertAdjacentHTML("beforeend", `<p>${FL_I18N.L("AVATAR_AND_I_STARTED_GROWING_FACIAL_HAIR")}</p>`);
   renderAvatar();
 });
 
@@ -2466,12 +2466,13 @@ else state.country = codes[Math.floor(Math.random() * codes.length)];
 if (PICK && PICK.city && PICK.country === state.country) state.city = PICK.city;
 state.species = PICK && PICK.species && PICK.species !== "human" ? PICK.species : "human";
 state.nkHeir = !!(state.country === "kp" && PICK && PICK.nkRuling);
+state.mgBorn = !!(PICK && PICK.magic); // [Arcana pack] chosen on the New Life screen; the pack reads it
 
 const [countryName, capital] = COUNTRIES[state.country];
 const city = state.city || capital;
 document.querySelector(".phone > .profile .pflag").src = `flags/${state.country}.png`;
 document.querySelector(".phone > .profile .pflag").alt = countryName;
-log.innerHTML = `<div class="year"><h3>Age: 0 years<span class="yr"> (${state.birthYear})</span></h3><p>I was born a ${PG() === "f" ? "female" : "male"} in ${city === countryName ? city : `${city}, ${countryName}`}.</p><p>My birthday is May 3, ${state.birthYear}.</p>${newsFor(state.birthYear)}</div>`;
+log.innerHTML = `<div class="year"><h3>${FL_I18N.L("AVATAR_AND_AGE_0_YEARS")}<span class="yr"> (${state.birthYear})</span></h3><p>${FL_I18N.L("AVATAR_AND_I_WAS_BORN_A_IN", { VALUE: PG() === "f" ? "female" : "male", CITY: city === countryName ? city : `${city}, ${countryName}` })}</p><p>${FL_I18N.L("AVATAR_AND_MY_BIRTHDAY_IS_MAY_3", { BIRTH_YEAR: state.birthYear })}</p>${newsFor(state.birthYear)}</div>`;
 
 /** Birth traits picked on the start screen or in the settings (a list of ids), or null for random ones. */
 const customGenes =
@@ -2507,7 +2508,7 @@ if (PICK && PICK.talent && TALENTS[PICK.talent]) {
   const firstNews = firstYear.querySelector(".news");
   (firstNews || firstYear).insertAdjacentHTML(
     firstNews ? "beforebegin" : "beforeend",
-    `<p>I was born with a special talent for ${talent.name.toLowerCase()}.</p>`,
+    `<p>${FL_I18N.L("AVATAR_AND_I_WAS_BORN_WITH_A", { TO_LOWER_CASE: talent.name.toLowerCase() })}</p>`,
   );
 }
 
@@ -2538,84 +2539,84 @@ const DOTS = '<div class="dots"><i></i><i></i><i></i></div>';
 
 /** The Occupation menu: [icon, title, subtitle, row end (CHEV or DOTS), list id, extra]. */
 const OCC = [
-  ["occ/education.png", "Education", "Go back to school", CHEV, "education"],
-  ["occ/freelance.png", "Freelance Gigs", "Make some quick money", CHEV],
-  ["occ/recruiter.png", "Job Recruiter", "Visit the job recruiter", DOTS, "recruiter"],
-  ["occ/jobs.png", "Jobs", "Browse full-time job listings", CHEV, "fulltime"],
-  ["occ/military.png", "Military", "Join the military", CHEV, "military"],
-  ["occ/parttime.png", "Part-Time Jobs", "Browse hourly job listings", CHEV, "parttime"],
-  ["occ/restaurants.png", "Restaurant Jobs", "Work at a real restaurant chain", CHEV, "restaurants"],
-  ["occ/employers.png", "Big Employers", "Amazon, Walmart, DoorDash & Uber Eats", CHEV, "employers"],
-  ["occ/special.png", "Special Careers", "Find a special career", CHEV, "special", "special"],
-  ["occ/painting.png", "Painting", "Paint, exhibit and sell your art", CHEV, "painting"],
+  ["occ/education.png", FL_I18N.L("SPEND_EVENTS_EDUCATION"), L("AVATAR_AND_GO_BACK_TO_SCHOOL"), CHEV, "education"],
+  ["occ/freelance.png", L("AVATAR_AND_FREELANCE_GIGS"), L("AVATAR_AND_MAKE_SOME_QUICK_MONEY"), CHEV],
+  ["occ/recruiter.png", L("AVATAR_AND_JOB_RECRUITER"), L("AVATAR_AND_VISIT_THE_JOB_RECRUITER"), DOTS, "recruiter"],
+  ["occ/jobs.png", FL_I18N.L("AVATAR_AND_JOBS"), L("AVATAR_AND_BROWSE_FULL_TIME_JOB_LISTINGS"), CHEV, "fulltime"],
+  ["occ/military.png", FL_I18N.L("AVATAR_AND_MILITARY"), L("AVATAR_AND_JOIN_THE_MILITARY"), CHEV, "military"],
+  ["occ/parttime.png", L("AVATAR_AND_PART_TIME_JOBS"), L("AVATAR_AND_BROWSE_HOURLY_JOB_LISTINGS"), CHEV, "parttime"],
+  ["occ/restaurants.png", L("AVATAR_AND_RESTAURANT_JOBS"), L("AVATAR_AND_WORK_AT_A_REAL_RESTAURANT"), CHEV, "restaurants"],
+  ["occ/employers.png", L("AVATAR_AND_BIG_EMPLOYERS"), L("AVATAR_AND_AMAZON_WALMART_DOORDASH_UBER_EATS"), CHEV, "employers"],
+  ["occ/special.png", L("AVATAR_AND_SPECIAL_CAREERS"), L("AVATAR_AND_FIND_A_SPECIAL_CAREER"), CHEV, "special", "special"],
+  ["occ/painting.png", FL_I18N.L("AVATAR_AND_PAINTING"), L("AVATAR_AND_PAINT_EXHIBIT_AND_SELL_YOUR"), CHEV, "painting"],
 ];
 OCC[1][4] = "freelance";
 
 // Freelance gigs added to JOB_DATA.freelance (unless one with that title exists):
 // [title, hourly pay, icon name, minimum age, extra gig settings { hard, adult, young, bg }]
 [
-  ["Car Washer", 12, "car-blue", 12],
-  ["Snow Shoveler", 11, "broom", 12],
-  ["House Cleaner", 15, "broom", 14],
-  ["Window Washer", 14, "sweat-drops", 14],
-  ["Grocery Delivery", 14, "shopping-bags", 16],
-  ["Food Delivery Driver", 16, "cheeseburger", 16],
-  ["Rideshare Driver", 18, "taxi", 18],
-  ["Mover", 18, "box", 16],
-  ["House Painter", 20, "roadwork", 16],
-  ["Gardener", 13, "sunflower", 12],
-  ["Pool Cleaner", 15, "man-swimming", 14],
-  ["Lifeguard", 15, "shield", 16],
-  ["Personal Trainer", 30, "man-lifting-weights", 18, { hard: 0.7 }],
-  ["Yoga Instructor", 25, "woman-lotus", 18],
-  ["Music Teacher", 22, "violin", 16, { bg: true }],
-  ["Street Performer", 9, "busker", 12],
-  ["Photographer", 28, "camera", 16, { hard: 0.75 }],
-  ["Videographer", 30, "movie-camera", 18, { hard: 0.65 }],
-  ["Graphic Designer", 32, "palette", 16, { hard: 0.65, adult: 20, young: 0.4 }],
-  ["Web Developer", 40, "laptop", 16, { hard: 0.55, adult: 22, young: 0.3 }],
-  ["Beta Tester", 14, "video-game", 13],
-  ["Video Editor", 27, "film-frames", 16, { hard: 0.7 }],
-  ["Social Media Manager", 22, "man-blogger", 16],
-  ["Copywriter", 24, "newspaper", 16, { hard: 0.75 }],
-  ["Translator", 26, "earth", 16, { hard: 0.6 }],
-  ["Voice Over Artist", 30, "mic-studio", 16, { hard: 0.6 }],
-  ["Party DJ", 35, "headphones", 18, { hard: 0.6, adult: 21, young: 0.4 }],
-  ["Event Server", 14, "dinner-plate", 16],
-  ["Event Bartender", 18, "cocktail-bar", 18],
-  ["Party Clown", 20, "juggler", 16, { bg: true }],
-  ["Magician", 25, "golden-wand", 14, { hard: 0.7, bg: true }],
-  ["Face Painter", 15, "circus-tent", 13, { bg: true }],
-  ["Hair Stylist", 22, "man-haircut", 16],
-  ["Nail Technician", 20, "manicure", 16],
-  ["Massage Therapist", 30, "man-massage", 18, { hard: 0.6 }],
-  ["Makeup Artist", 24, "lipstick", 16, { hard: 0.75 }],
-  ["Tailor", 18, "thread", 14],
-  ["Courier", 13, "mailbox", 14],
-  ["Plumber's Helper", 18, "wrench", 16],
-  ["Electrician's Helper", 20, "electric-plug", 18],
-  ["Mobile Mechanic", 26, "mechanic", 18, { hard: 0.6, adult: 21, young: 0.3 }],
-  ["Computer Repair", 24, "computer", 14, { hard: 0.75 }],
-  ["House Sitter", 11, "house-garden", 14, { bg: true }],
-  ["Plant Sitter", 9, "seedling", 12],
-  ["Errand Runner", 11, "luggage", 13],
-  ["Tour Guide", 18, "earth", 18],
-  ["Fishing Guide", 22, "fishing-pole", 18],
-  ["Home Baker", 16, "croissant", 14],
-  ["Cake Decorator", 18, "doughnut", 14],
-  ["Personal Chef", 30, "man-cook", 18, { hard: 0.6, adult: 21, young: 0.4 }],
-  ["Mystery Shopper", 15, "magnifier", 18],
-  ["Survey Taker", 8, "chart-bar", 13],
-  ["Horse Groomer", 15, "jockey", 14],
-  ["Dog Groomer", 16, "poodle", 16],
+  [L("AVATAR_AND_CAR_WASHER"), 12, "car-blue", 12],
+  [L("AVATAR_AND_SNOW_SHOVELER"), 11, "broom", 12],
+  [L("AVATAR_AND_HOUSE_CLEANER"), 15, "broom", 14],
+  [L("AVATAR_AND_WINDOW_WASHER"), 14, "sweat-drops", 14],
+  [L("AVATAR_AND_GROCERY_DELIVERY"), 14, "shopping-bags", 16],
+  [L("AVATAR_AND_FOOD_DELIVERY_DRIVER"), 16, "cheeseburger", 16],
+  [L("AVATAR_AND_RIDESHARE_DRIVER"), 18, "taxi", 18],
+  [FL_I18N.L("JOBS_MOVER"), 18, "box", 16],
+  [L("AVATAR_AND_HOUSE_PAINTER"), 20, "roadwork", 16],
+  [FL_I18N.L("AVATAR_AND_GARDENER"), 13, "sunflower", 12],
+  [L("JOBS_POOL_CLEANER"), 15, "man-swimming", 14],
+  [FL_I18N.L("JOBS_LIFEGUARD"), 15, "shield", 16],
+  [L("JOBS_PERSONAL_TRAINER"), 30, "man-lifting-weights", 18, { hard: 0.7 }],
+  [L("AVATAR_AND_YOGA_INSTRUCTOR"), 25, "woman-lotus", 18],
+  [L("AVATAR_AND_MUSIC_TEACHER"), 22, "violin", 16, { bg: true }],
+  [L("JOBS_STREET_PERFORMER"), 9, "busker", 12],
+  [FL_I18N.L("JOBS_PHOTOGRAPHER"), 28, "camera", 16, { hard: 0.75 }],
+  [FL_I18N.L("AVATAR_AND_VIDEOGRAPHER"), 30, "movie-camera", 18, { hard: 0.65 }],
+  [L("JOBS_GRAPHIC_DESIGNER"), 32, "palette", 16, { hard: 0.65, adult: 20, young: 0.4 }],
+  [L("AVATAR_AND_WEB_DEVELOPER"), 40, "laptop", 16, { hard: 0.55, adult: 22, young: 0.3 }],
+  [L("AVATAR_AND_BETA_TESTER"), 14, "video-game", 13],
+  [L("AVATAR_AND_VIDEO_EDITOR"), 27, "film-frames", 16, { hard: 0.7 }],
+  [L("JOBS_SOCIAL_MEDIA_MANAGER"), 22, "man-blogger", 16],
+  [FL_I18N.L("AVATAR_AND_COPYWRITER"), 24, "newspaper", 16, { hard: 0.75 }],
+  [FL_I18N.L("JOBS_TRANSLATOR"), 26, "earth", 16, { hard: 0.6 }],
+  [L("AVATAR_AND_VOICE_OVER_ARTIST"), 30, "mic-studio", 16, { hard: 0.6 }],
+  [L("AVATAR_AND_PARTY_DJ"), 35, "headphones", 18, { hard: 0.6, adult: 21, young: 0.4 }],
+  [L("AVATAR_AND_EVENT_SERVER"), 14, "dinner-plate", 16],
+  [L("AVATAR_AND_EVENT_BARTENDER"), 18, "cocktail-bar", 18],
+  [L("AVATAR_AND_PARTY_CLOWN"), 20, "juggler", 16, { bg: true }],
+  [FL_I18N.L("JOBS_MAGICIAN"), 25, "golden-wand", 14, { hard: 0.7, bg: true }],
+  [L("AVATAR_AND_FACE_PAINTER"), 15, "circus-tent", 13, { bg: true }],
+  [L("AVATAR_AND_HAIR_STYLIST"), 22, "man-haircut", 16],
+  [L("JOBS_NAIL_TECHNICIAN"), 20, "manicure", 16],
+  [L("JOBS_MASSAGE_THERAPIST"), 30, "man-massage", 18, { hard: 0.6 }],
+  [L("JOBS_MAKEUP_ARTIST"), 24, "lipstick", 16, { hard: 0.75 }],
+  [FL_I18N.L("JOBS_TAILOR"), 18, "thread", 14],
+  [FL_I18N.L("AVATAR_AND_COURIER"), 13, "mailbox", 14],
+  [L("AVATAR_AND_PLUMBER_S_HELPER"), 18, "wrench", 16],
+  [L("AVATAR_AND_ELECTRICIAN_S_HELPER"), 20, "electric-plug", 18],
+  [L("AVATAR_AND_MOBILE_MECHANIC"), 26, "mechanic", 18, { hard: 0.6, adult: 21, young: 0.3 }],
+  [L("AVATAR_AND_COMPUTER_REPAIR"), 24, "computer", 14, { hard: 0.75 }],
+  [L("AVATAR_AND_HOUSE_SITTER"), 11, "house-garden", 14, { bg: true }],
+  [L("AVATAR_AND_PLANT_SITTER"), 9, "seedling", 12],
+  [L("AVATAR_AND_ERRAND_RUNNER"), 11, "luggage", 13],
+  [L("JOBS_TOUR_GUIDE"), 18, "earth", 18],
+  [L("AVATAR_AND_FISHING_GUIDE"), 22, "fishing-pole", 18],
+  [L("AVATAR_AND_HOME_BAKER"), 16, "croissant", 14],
+  [L("AVATAR_AND_CAKE_DECORATOR"), 18, "doughnut", 14],
+  [L("AVATAR_AND_PERSONAL_CHEF"), 30, "man-cook", 18, { hard: 0.6, adult: 21, young: 0.4 }],
+  [L("JOBS_MYSTERY_SHOPPER"), 15, "magnifier", 18],
+  [L("AVATAR_AND_SURVEY_TAKER"), 8, "chart-bar", 13],
+  [L("AVATAR_AND_HORSE_GROOMER"), 15, "jockey", 14],
+  [L("AVATAR_AND_DOG_GROOMER"), 16, "poodle", 16],
 ].forEach(([title, pay, icon, minAge, settings = {}]) => {
   if (JOB_DATA.freelance.some((job) => job.t === title)) return;
   JOB_DATA.freelance.push({
     t: title,
     e: "1f4bc",
-    c: "Freelance",
+    c: FL_I18N.L("JOBS_FREELANCE"),
     pay: pay,
-    edu: "None",
+    edu: FL_I18N.L("JOBS_NONE"),
     s: icon,
     hourlyGig: true,
     gig: { min: minAge, ...settings },
@@ -2625,11 +2626,11 @@ JOB_DATA.freelance.sort((jobA, jobB) => jobB.pay - jobA.pay); // best paid first
 
 /** The job list screens: title and sections of jobs. */
 const LISTS = {
-  fulltime: { title: "JOBS", secs: [{ items: JOB_DATA.fulltime }] },
-  parttime: { title: "PART-TIME JOBS", secs: [{ items: JOB_DATA.parttime }] },
-  freelance: { title: "FREELANCE GIGS", secs: [{ items: JOB_DATA.freelance }] },
-  special: { title: "SPECIAL CAREERS", secs: [{ items: JOB_DATA.special }] },
-  military: { title: "MILITARY", secs: JOB_DATA.military },
+  fulltime: { title: FL_I18N.L("AVATAR_AND_JOBS_2"), secs: [{ items: JOB_DATA.fulltime }] },
+  parttime: { title: L("AVATAR_AND_PART_TIME_JOBS_2"), secs: [{ items: JOB_DATA.parttime }] },
+  freelance: { title: L("AVATAR_AND_FREELANCE_GIGS_2"), secs: [{ items: JOB_DATA.freelance }] },
+  special: { title: L("AVATAR_AND_SPECIAL_CAREERS_2"), secs: [{ items: JOB_DATA.special }] },
+  military: { title: FL_I18N.L("AVATAR_AND_MILITARY_2"), secs: JOB_DATA.military },
   old: { title: "1800s JOBS", secs: [{ items: OLD_JOBS }] },
 };
 
@@ -2641,7 +2642,7 @@ const hrLabel = (hourly) => {
 
 /** How a job's pay is shown in a list ("$40,000", "$12.50/hr", "$300 a year", ...). */
 const payLabel = (job, listId) => {
-  if (job.old) return `${usd(oldWage(job.pay))} a year`;
+  if (job.old) return FL_I18N.L("AVATAR_AND_A_YEAR", { USD: usd(oldWage(job.pay)) });
   if (job.hourly) return `${hrLabel(job.pay)}/hr`;
   if (listId === "parttime") return hrLabel(job.pay) + "/hour";
   if (listId === "freelance") return hrLabel(job.pay) + "+/hour";
@@ -2650,30 +2651,30 @@ const payLabel = (job, listId) => {
 
 /** First words of made-up company names. */
 const NAMES = [
-  "Aristotle",
-  "Pinnacle",
-  "Summit",
-  "Blue Reef",
-  "Iron Anvil",
-  "Lumen",
-  "Northstar",
-  "Evergreen",
-  "Silverline",
-  "Redwood",
-  "Crescent",
-  "Harbor",
-  "Keystone",
-  "Orion",
-  "Liberty",
+  FL_I18N.L("AVATAR_AND_ARISTOTLE"),
+  FL_I18N.L("AVATAR_AND_PINNACLE"),
+  FL_I18N.L("AVATAR_AND_SUMMIT"),
+  L("AVATAR_AND_BLUE_REEF"),
+  L("AVATAR_AND_IRON_ANVIL"),
+  FL_I18N.L("AVATAR_AND_LUMEN"),
+  FL_I18N.L("AVATAR_AND_NORTHSTAR"),
+  FL_I18N.L("AVATAR_AND_EVERGREEN"),
+  FL_I18N.L("AVATAR_AND_SILVERLINE"),
+  FL_I18N.L("AVATAR_AND_REDWOOD"),
+  FL_I18N.L("AVATAR_AND_CRESCENT"),
+  FL_I18N.L("AVATAR_AND_HARBOR"),
+  FL_I18N.L("AVATAR_AND_KEYSTONE"),
+  FL_I18N.L("AVATAR_AND_ORION"),
+  FL_I18N.L("AVATAR_AND_LIBERTY"),
 ];
 
 /** The employer of a job. Made-up names are always the same for the same job title. */
 const employerFor = (job) => {
   if (job.old) return oldEmpFor(job);
   if (job.emp) return job.emp;
-  if (job.c === "Private") return "Private Client";
+  if (job.c === "Private") return L("AVATAR_AND_PRIVATE_CLIENT");
   const letterSum = [...job.t].reduce((sum, letter) => sum + letter.charCodeAt(0), 0);
-  return `${NAMES[letterSum % NAMES.length]} ${job.c === "Corporate" ? "Holdings" : job.c}`;
+  return `${NAMES[letterSum % NAMES.length]} ${job.c === "Corporate" ? FL_I18N.L("AVATAR_AND_HOLDINGS") : job.c}`;
 };
 
 /** The full-screen menu and its list. */

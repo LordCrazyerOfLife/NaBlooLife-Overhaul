@@ -2,78 +2,78 @@
 (() => {
   const e = "emoji/1f4f1.png",
     t = [
-      ["Casual investor", 100, 5e3, "Low", 0.8, 30],
-      ["College student", 500, 15e3, "Low", 0.75, 25],
-      ["Small crypto trader", 5e3, 75e3, "Moderate", 0.68, 22],
-      ["Successful investor", 5e4, 5e5, "High", 0.6, 14],
-      ["Wealthy entrepreneur", 25e4, 2e6, "Very high", 0.52, 6],
-      ["Crypto millionaire", 1e6, 2e7, "Extreme", 0.45, 2.5],
-      ["Crypto billionaire", 1e8, 2e9, "Extreme", 0.38, 0.5],
-      ["Ultra-wealthy holder", 2e9, 5e9, "Extreme", 0.32, 0],
+      [FL_I18N.L("SIM_SWAPPING_CASUAL_INVESTOR"), 100, 5e3, FL_I18N.L("MY_JOB_LOW"), 0.8, 30],
+      [FL_I18N.L("SIM_SWAPPING_COLLEGE_STUDENT"), 500, 15e3, FL_I18N.L("MY_JOB_LOW"), 0.75, 25],
+      [FL_I18N.L("SIM_SWAPPING_SMALL_CRYPTO_TRADER"), 5e3, 75e3, FL_I18N.L("MY_JOB_MODERATE"), 0.68, 22],
+      [FL_I18N.L("SIM_SWAPPING_SUCCESSFUL_INVESTOR"), 5e4, 5e5, FL_I18N.L("MY_JOB_HIGH"), 0.6, 14],
+      [FL_I18N.L("SIM_SWAPPING_WEALTHY_ENTREPRENEUR"), 25e4, 2e6, FL_I18N.L("SIM_SWAPPING_VERY_HIGH"), 0.52, 6],
+      [FL_I18N.L("SIM_SWAPPING_CRYPTO_MILLIONAIRE"), 1e6, 2e7, FL_I18N.L("MY_JOB_EXTREME"), 0.45, 2.5],
+      [FL_I18N.L("SIM_SWAPPING_CRYPTO_BILLIONAIRE"), 1e8, 2e9, FL_I18N.L("MY_JOB_EXTREME"), 0.38, 0.5],
+      [FL_I18N.L("SIM_SWAPPING_ULTRA_WEALTHY_HOLDER"), 2e9, 5e9, FL_I18N.L("MY_JOB_EXTREME"), 0.32, 0],
     ],
     a = [
-      { id: "neon", name: "Neon Lantern Market", desc: "Small lists and premium collections" },
-      { id: "midnight", name: "Midnight Cabinet", desc: "Investor and high-value collections" },
-      { id: "phantom", name: "Phantom Bazaar", desc: "Trader lists and rare whale collections" },
+      { id: "neon", name: FL_I18N.L("SIM_SWAPPING_NEON_LANTERN_MARKET"), desc: FL_I18N.L("SIM_SWAPPING_SMALL_LISTS_AND_PREMIUM_COLLECTIONS") },
+      { id: "midnight", name: FL_I18N.L("SIM_SWAPPING_MIDNIGHT_CABINET"), desc: FL_I18N.L("SIM_SWAPPING_INVESTOR_AND_HIGH_VALUE_COLLECTIONS") },
+      { id: "phantom", name: FL_I18N.L("SIM_SWAPPING_PHANTOM_BAZAAR"), desc: FL_I18N.L("SIM_SWAPPING_TRADER_LISTS_AND_RARE_WHALE") },
     ],
     s = [
       {
         id: "violet",
         shop: "neon",
-        name: "Violet Ledger",
+        name: FL_I18N.L("SIM_SWAPPING_VIOLET_LEDGER"),
         price: 15e3,
         quality: 35,
         tiers: [1, 2, 2, 3],
-        desc: "A basic list of smaller crypto holders.",
+        desc: FL_I18N.L("SIM_SWAPPING_A_BASIC_LIST_OF_SMALLER"),
       },
       {
         id: "aurora",
         shop: "neon",
-        name: "Aurora Crown Archive",
+        name: FL_I18N.L("SIM_SWAPPING_AURORA_CROWN_ARCHIVE"),
         price: 1e5,
         quality: 100,
         tiers: [4, 4, 5, 5, 6, 7],
-        desc: "Top-quality data with an ultra-wealthy target. Rare $500M–$1B+ hauls, with extreme security.",
+        desc: FL_I18N.L("SIM_SWAPPING_TOP_QUALITY_DATA_WITH_AN"),
       },
       {
         id: "glass",
         shop: "midnight",
-        name: "Glass Harbor Index",
+        name: FL_I18N.L("SIM_SWAPPING_GLASS_HARBOR_INDEX"),
         price: 35e3,
         quality: 60,
         tiers: [2, 3, 3, 4, 4],
-        desc: "Better-quality data on established investors.",
+        desc: FL_I18N.L("SIM_SWAPPING_BETTER_QUALITY_DATA_ON_ESTABLISHED"),
       },
       {
         id: "eclipse",
         shop: "midnight",
-        name: "Eclipse Sovereign DB",
+        name: FL_I18N.L("SIM_SWAPPING_ECLIPSE_SOVEREIGN_DB"),
         price: 1e5,
         quality: 100,
         tiers: [3, 4, 5, 6, 6, 7],
-        desc: "A premium collection with billionaire targets. Rare $500M–$1B+ hauls, with extreme security.",
+        desc: FL_I18N.L("SIM_SWAPPING_A_PREMIUM_COLLECTION_WITH_BILLIONAIRE"),
       },
       {
         id: "obsidian",
         shop: "phantom",
-        name: "Obsidian Orchard",
+        name: FL_I18N.L("SIM_SWAPPING_OBSIDIAN_ORCHARD"),
         price: 65e3,
         quality: 80,
         tiers: [3, 4, 4, 5, 5],
-        desc: "High-quality data on wealthy crypto investors.",
+        desc: FL_I18N.L("SIM_SWAPPING_HIGH_QUALITY_DATA_ON_WEALTHY"),
       },
       {
         id: "leviathan",
         shop: "phantom",
-        name: "Leviathan Reserve DB",
+        name: FL_I18N.L("SIM_SWAPPING_LEVIATHAN_RESERVE_DB"),
         price: 1e5,
         quality: 100,
         tiers: [4, 5, 5, 6, 6, 7],
-        desc: "The best data quality and an ultra-wealthy target. Rare $500M–$1B+ hauls, with extreme security.",
+        desc: FL_I18N.L("SIM_SWAPPING_THE_BEST_DATA_QUALITY_AND"),
       },
     ],
-    r = ["Marcus", "Avery", "Jordan", "Taylor", "Morgan", "Casey", "Riley", "Cameron", "Alex", "Jamie"],
-    o = ["Reed", "Hayes", "Brooks", "Chen", "Patel", "Rivera", "Bennett", "Park", "Silva", "Morgan"],
+    r = [FL_I18N.L("SIM_SWAPPING_MARCUS"), FL_I18N.L("SIM_SWAPPING_AVERY"), FL_I18N.L("MY_JOB_JORDAN"), FL_I18N.L("BUSINESSES_AND_TAYLOR"), FL_I18N.L("MARKET_HORSES_MORGAN"), FL_I18N.L("SIM_SWAPPING_CASEY"), FL_I18N.L("SIM_SWAPPING_RILEY"), FL_I18N.L("CRIME_AND_CAMERON"), FL_I18N.L("FIGHTER_ALEX"), FL_I18N.L("SIM_SWAPPING_JAMIE")],
+    o = [FL_I18N.L("BUSINESSES_AND_REED"), FL_I18N.L("SIM_SWAPPING_HAYES"), FL_I18N.L("HEALTH_AND_BROOKS"), FL_I18N.L("MAFIA_CHEN"), FL_I18N.L("HEALTH_AND_PATEL"), FL_I18N.L("SIM_SWAPPING_RIVERA"), FL_I18N.L("SIM_SWAPPING_BENNETT"), FL_I18N.L("KID_EVENTS_PARK"), FL_I18N.L("CHURCH_SILVA"), FL_I18N.L("MARKET_HORSES_MORGAN")],
     i = () => !isOldEra() && state.birthYear + state.age >= 2013,
     n = () => {
       const e = (state.simSwap ||= { experience: 0, totalStolen: 0, cases: [] });
@@ -88,7 +88,7 @@
     c = () => {
       window.blSaveLife && window.blSaveLife();
     },
-    l = (t) => jCard({ tag: "Crime", iconSrc: e, ...t }),
+    l = (t) => jCard({ tag: FL_I18N.L("SETUP_AND_CRIME"), iconSrc: e, ...t }),
     d = (e) => e[Math.floor(Math.random() * e.length)],
     u = (e, t) => Math.round(e + Math.random() * (t - e)),
     h = () => n().workers.find((e) => e.id === n().assigned),
@@ -117,19 +117,19 @@
   function k() {
     O() &&
       (y(
-        "DARK WEB",
+        FL_I18N.L("SERIAL_KILLER_DARK_WEB"),
         _,
-        '<div class="sec">Fictional Data Shops</div>' +
+        `<div class="sec">${FL_I18N.L("SIM_SWAPPING_FICTIONAL_DATA_SHOPS")}</div>` +
           w(
-            "Buy a crypto database to unlock a fixed list of targets. Better data costs more. You need an assigned employee to attempt a swap.",
+            FL_I18N.L("SIM_SWAPPING_BUY_A_CRYPTO_DATABASE_TO"),
           ) +
           a.map((e) => f(e.id, "crime/laptop.png", e.name, e.desc)).join("") +
-          '<div class="sec">Your Purchases</div>' +
+          `<div class="sec">${FL_I18N.L("SIM_SWAPPING_YOUR_PURCHASES")}</div>` +
           f(
             "owned",
             "act/profile.png",
-            "My Databases",
-            `${n().databases.length} purchased lists · ${b()} unused targets`,
+            FL_I18N.L("SIM_SWAPPING_MY_DATABASES"),
+            FL_I18N.L("SIM_SWAPPING_PURCHASED_LISTS_UNUSED_TARGETS", { LENGTH: n().databases.length, B: b() }),
           ),
       ),
       sList.querySelectorAll("[data-sim-action]").forEach(
@@ -146,8 +146,8 @@
       (y(
         e.name.toUpperCase(),
         k,
-        '<div class="sec">Crypto Databases</div>' +
-          w(`Bank balance: ${usd(state.money)}. All purchases use in-game money.`) +
+        `<div class="sec">${FL_I18N.L("SIM_SWAPPING_CRYPTO_DATABASES")}</div>` +
+          w(FL_I18N.L("SIM_SWAPPING_BANK_BALANCE_ALL_PURCHASES_USE", { USD: usd(state.money) })) +
           s
             .filter((t) => t.shop === e.id)
             .map((e) =>
@@ -155,7 +155,7 @@
                 e.id,
                 "crime/laptop.png",
                 e.name,
-                `${usd(e.price)} · ${e.quality}% quality · ${e.tiers.length} targets`,
+                FL_I18N.L("SIM_SWAPPING_QUALITY_TARGETS", { USD: usd(e.price), QUALITY: e.quality, LENGTH: e.tiers.length }),
               ),
             )
             .join(""),
@@ -173,30 +173,30 @@
                 close: !0,
                 lead: `${e.desc}<br><br>Every target can be attempted once. The purchase unlocks the list; it does not guarantee a successful theft.`,
                 rows: [
-                  ["Shop", s.name],
-                  ["Database price", usd(e.price)],
-                  ["Bank balance", usd(state.money)],
-                  ["Targets unlocked", e.tiers.length],
-                  ["Data quality", `${e.quality}%`],
-                  ["Employee required", "Yes"],
+                  [FL_I18N.L("AVATAR_AND_SHOP"), s.name],
+                  [FL_I18N.L("SIM_SWAPPING_DATABASE_PRICE"), usd(e.price)],
+                  [FL_I18N.L("SIM_SWAPPING_BANK_BALANCE"), usd(state.money)],
+                  [FL_I18N.L("SIM_SWAPPING_TARGETS_UNLOCKED"), e.tiers.length],
+                  [FL_I18N.L("SIM_SWAPPING_DATA_QUALITY"), `${e.quality}%`],
+                  [FL_I18N.L("SIM_SWAPPING_EMPLOYEE_REQUIRED"), FL_I18N.L("WAR_AND_YES")],
                 ],
                 choices: [
                   [
-                    `Buy database (${usd(e.price)})`,
+                    FL_I18N.L("SIM_SWAPPING_BUY_DATABASE", { USD: usd(e.price) }),
                     () => {
                       if (i || !O()) return;
                       if (!Number.isFinite(state.money) || state.money < e.price)
                         return notice(
-                          "Not enough money",
-                          `You need ${usd(e.price)} in your bank account to buy ${e.name}.`,
+                          FL_I18N.L("MY_JOB_NOT_ENOUGH_MONEY"),
+                          FL_I18N.L("SIM_SWAPPING_YOU_NEED_IN_YOUR_BANK", { USD: usd(e.price), NAME: e.name }),
                           () => M(s),
                           !0,
                         );
                       const a = N();
                       if (!a.length)
                         return notice(
-                          "No active crypto",
-                          "There are no active cryptocurrencies for this list. You have not been charged.",
+                          FL_I18N.L("SIM_SWAPPING_NO_ACTIVE_CRYPTO"),
+                          FL_I18N.L("SIM_SWAPPING_THERE_ARE_NO_ACTIVE_CRYPTOCURRENCIES"),
                           () => M(s),
                           !0,
                         );
@@ -233,14 +233,14 @@
                         (state.money = Math.round(100 * (state.money - e.price)) / 100),
                         l.databases.push(p),
                         say(
-                          `I bought the fictional ${e.name} database from ${s.name} for ${usd(e.price)}, unlocking ${p.targets.length} targets.`,
+                          FL_I18N.L("SIM_SWAPPING_I_BOUGHT_THE_FICTIONAL_DATABASE", { NAME: e.name, NAME_2: s.name, USD: usd(e.price), LENGTH: p.targets.length }),
                         ),
                         renderStats(),
                         c(),
                         S(p);
                     },
                   ],
-                  ["Back to shop", () => M(s)],
+                  [FL_I18N.L("SIM_SWAPPING_BACK_TO_SHOP"), () => M(s)],
                 ],
               });
             })(s.find((t) => t.id === e.dataset.simAction))),
@@ -250,9 +250,9 @@
     if (!O()) return;
     const e = n();
     y(
-      "MY DATABASES",
+      FL_I18N.L("SIM_SWAPPING_MY_DATABASES_2"),
       _,
-      '<div class="sec">Purchased Target Lists</div>' +
+      `<div class="sec">${FL_I18N.L("SIM_SWAPPING_PURCHASED_TARGET_LISTS")}</div>` +
         (e.databases.length
           ? [...e.databases]
               .reverse()
@@ -261,12 +261,12 @@
                   `list-${e.id}`,
                   "crime/laptop.png",
                   g(e.name),
-                  `${e.quality}% quality · ${$(e)}/${e.targets.length} targets left · List #${e.id}`,
+                  FL_I18N.L("SIM_SWAPPING_QUALITY_TARGETS_LEFT_LIST", { QUALITY: e.quality, VALUE: $(e), LENGTH: e.targets.length, ID: e.id }),
                 ),
               )
               .join("")
-          : w("No databases purchased yet. Visit Dark Web to buy your first target list.")) +
-        f("market", "crime/laptop.png", "Dark Web", "Browse shops and buy another database"),
+          : w(FL_I18N.L("SIM_SWAPPING_NO_DATABASES_PURCHASED_YET_VISIT"))) +
+        f("market", "crime/laptop.png", FL_I18N.L("ARTTHEFT_DARK_WEB"), FL_I18N.L("SIM_SWAPPING_BROWSE_SHOPS_AND_BUY_ANOTHER")),
     ),
       sList.querySelectorAll("[data-sim-action]").forEach(
         (t) =>
@@ -281,13 +281,13 @@
     if (!O() || !n().databases.includes(t)) return;
     const a = h();
     y(
-      "DATABASE TARGETS",
+      FL_I18N.L("SIM_SWAPPING_DATABASE_TARGETS"),
       v,
       '<div class="sec">' +
         g(t.name) +
         "</div>" +
         w(
-          `${t.quality}% data quality · ${$(t)}/${t.targets.length} unused targets. ${a ? `Employee: ${g(m(a))} (${a.cut}% share).` : "Assign a mobile-shop employee before attempting a swap."}`,
+          FL_I18N.L("SIM_SWAPPING_DATA_QUALITY_UNUSED_TARGETS", { QUALITY: t.quality, VALUE: $(t), LENGTH: t.targets.length, VALUE_2: a ? FL_I18N.L("SIM_SWAPPING_EMPLOYEE_SHARE", { G: g(m(a)), CUT: a.cut }) : FL_I18N.L("SIM_SWAPPING_ASSIGN_A_MOBILE_SHOP_EMPLOYEE") }),
         ) +
         t.targets
           .map((t) =>
@@ -296,8 +296,8 @@
               e,
               g(t.name),
               t.used
-                ? `${"success" === t.result ? "Success" : "Failed"} · Target used${t.reward ? ` · You received ${usd(t.reward)}` : ""}`
-                : `${t.kind} · ${t.security} security · Haul ${usd(t.haulMin)}–${usd(t.haulMax)}`,
+                ? FL_I18N.L("SIM_SWAPPING_TARGET_USED", { VALUE: "success" === t.result ? "Success" : "Failed", VALUE_2: t.reward ? ` · You received ${usd(t.reward)}` : "" })
+                : FL_I18N.L("SIM_SWAPPING_SECURITY_HAUL", { KIND: t.kind, SECURITY: t.security, USD: usd(t.haulMin), USD_2: usd(t.haulMax) }),
             ),
           )
           .join("") +
@@ -305,7 +305,7 @@
           "crew",
           "occ/job-coworkers.png",
           "Co-Workers",
-          a ? "Change your assigned employee" : "Recruit and assign an employee",
+          a ? FL_I18N.L("SIM_SWAPPING_CHANGE_YOUR_ASSIGNED_EMPLOYEE") : FL_I18N.L("SIM_SWAPPING_RECRUIT_AND_ASSIGN_AN_EMPLOYEE"),
         ),
     ),
       sList.querySelectorAll("[data-sim-action]").forEach(
@@ -316,8 +316,8 @@
             return a
               ? a.used
                 ? notice(
-                    "Target already used",
-                    "Each purchased target can be attempted once. Choose another target or buy a new database.",
+                    FL_I18N.L("SIM_SWAPPING_TARGET_ALREADY_USED"),
+                    FL_I18N.L("SIM_SWAPPING_EACH_PURCHASED_TARGET_CAN_BE"),
                     () => S(t),
                     !0,
                   )
@@ -328,8 +328,8 @@
                     const a = N().find((t) => t.id === e.coin.id);
                     if (!a)
                       return notice(
-                        "Target unavailable",
-                        "This cryptocurrency is no longer trading. Choose another purchased target.",
+                        FL_I18N.L("SIM_SWAPPING_TARGET_UNAVAILABLE"),
+                        FL_I18N.L("SIM_SWAPPING_THIS_CRYPTOCURRENCY_IS_NO_LONGER"),
                         () => S(t),
                         !0,
                       );
@@ -338,44 +338,44 @@
                       r = Math.round(1e3 * D(e)) / 10,
                       o = h();
                     l({
-                      title: "SIM Swapping",
+                      title: FL_I18N.L("SIM_SWAPPING_SIM_SWAPPING"),
                       close: !0,
-                      lead: "Choose whether to attempt this fictional crime. All technical steps happen behind the scenes.",
+                      lead: FL_I18N.L("SIM_SWAPPING_CHOOSE_WHETHER_TO_ATTEMPT_THIS"),
                       rows: [
-                        ["Target", `${e.name}, ${e.kind}`],
-                        ["Estimated crypto holdings", usd(e.balance)],
-                        ["Cryptocurrency", e.coin.name],
-                        ["Database", g(t.name)],
-                        ["Data quality", `${t.quality}%`],
-                        ["Account security", e.security],
-                        ["Success chance", `${r}%`],
-                        ["Possible gross haul", `${usd(e.haulMin)}–${usd(e.haulMax)}`],
-                        ["Helping you", o ? `${g(m(o))} · ${o.cut}% share` : "Assign an employee first"],
+                        [FL_I18N.L("MAFIA_TARGET"), `${e.name}, ${e.kind}`],
+                        [FL_I18N.L("SIM_SWAPPING_ESTIMATED_CRYPTO_HOLDINGS"), usd(e.balance)],
+                        [FL_I18N.L("INVEST_CRYPTOCURRENCY"), e.coin.name],
+                        [FL_I18N.L("SIM_SWAPPING_DATABASE"), g(t.name)],
+                        [FL_I18N.L("SIM_SWAPPING_DATA_QUALITY"), `${t.quality}%`],
+                        [FL_I18N.L("SIM_SWAPPING_ACCOUNT_SECURITY"), e.security],
+                        [FL_I18N.L("SIM_SWAPPING_SUCCESS_CHANCE"), `${r}%`],
+                        [FL_I18N.L("SIM_SWAPPING_POSSIBLE_GROSS_HAUL"), `${usd(e.haulMin)}–${usd(e.haulMax)}`],
+                        [FL_I18N.L("SIM_SWAPPING_HELPING_YOU"), o ? FL_I18N.L("SIM_SWAPPING_SHARE", { G: g(m(o)), CUT: o.cut }) : FL_I18N.L("SIM_SWAPPING_ASSIGN_AN_EMPLOYEE_FIRST")],
                         [
-                          "Potential game sentence",
-                          `Up to ${state.age < 18 ? Math.min(3, s[1]) : s[1]} years`,
+                          FL_I18N.L("SIM_SWAPPING_POTENTIAL_GAME_SENTENCE"),
+                          FL_I18N.L("SIM_SWAPPING_UP_TO_YEARS", { MIN: state.age < 18 ? Math.min(3, s[1]) : s[1] }),
                         ],
                       ],
                       choices: [
                         o
                           ? [
-                              "Attempt SIM Swap",
+                              FL_I18N.L("SIM_SWAPPING_ATTEMPT_SIM_SWAP"),
                               () =>
                                 (function (e) {
                                   if (e.used || !O()) return;
                                   if (!I(e)) return;
                                   if (!h())
                                     return notice(
-                                      "Employee required",
-                                      "Recruit and assign a mobile-shop worker in Co-Workers before attempting a swap.",
+                                      FL_I18N.L("SIM_SWAPPING_EMPLOYEE_REQUIRED"),
+                                      FL_I18N.L("SIM_SWAPPING_RECRUIT_AND_ASSIGN_A_MOBILE"),
                                       B,
                                       !0,
                                     );
                                   const t = N().find((t) => t.id === e.coin.id);
                                   if (!t)
                                     return notice(
-                                      "Target unavailable",
-                                      "This cryptocurrency is no longer trading. Find a different target.",
+                                      FL_I18N.L("SIM_SWAPPING_TARGET_UNAVAILABLE"),
+                                      FL_I18N.L("SIM_SWAPPING_THIS_CRYPTOCURRENCY_IS_NO_LONGER_2"),
                                       _,
                                       !0,
                                     );
@@ -414,19 +414,19 @@
                                         (r.grossStolen = (r.grossStolen || 0) + t),
                                           (s.reward = 0),
                                           say(
-                                            `My SIM-swap partner, ${o}, ran off with all ${usd(t)} of the ${a.name} we stole from ${s.name} and quit ${u} job.`,
+                                            FL_I18N.L("SIM_SWAPPING_MY_SIM_SWAP_PARTNER_RAN", { O: o, USD: usd(t), NAME: a.name, NAME_2: s.name, U: u }),
                                           ),
                                           hackSnd("ComputerAccessFailure"),
                                           c(),
                                           l({
                                             title: "Double-Crossed!",
                                             person: { name: o, look: e.look, g: e.g, age: p(e) },
-                                            lead: `The SIM swap on ${s.name} worked, but ${g(o)} drained the wallet before you could touch it.<br><br>${i.charAt(0).toUpperCase() + i.slice(1)} disappeared with all ${usd(t)} worth of ${a.name}, quit ${u} job at ${g(e.shop)}, and stopped answering your calls.<br><br>You can't exactly report ${d} to the police.`,
+                                            lead: `${FL_I18N.L("SIM_SWAPPING_THE_SIM_SWAP_ON_WORKED", { NAME: s.name, G: g(o) })}<br><br>${FL_I18N.L("SIM_SWAPPING_DISAPPEARED_WITH_ALL_WORTH_OF", { VALUE: i.charAt(0).toUpperCase() + i.slice(1), USD: usd(t), NAME: a.name, U: u, G: g(e.shop) })}<br><br>${FL_I18N.L("SIM_SWAPPING_YOU_CAN_T_EXACTLY_REPORT", { D: d })}`,
                                             rows: [
-                                              ["Stolen by your partner", usd(t)],
-                                              ["You received", usd(0)],
+                                              [FL_I18N.L("SIM_SWAPPING_STOLEN_BY_YOUR_PARTNER"), usd(t)],
+                                              [FL_I18N.L("SIM_SWAPPING_YOU_RECEIVED"), usd(0)],
                                             ],
-                                            choices: [["Continue", _]],
+                                            choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), _]],
                                           });
                                       })(s, r, t, e);
                                     const d = INVEST.receiveCoin(t.id, i, !0);
@@ -435,8 +435,8 @@
                                         (e.result = "failed"),
                                         c(),
                                         notice(
-                                          "Empty wallet",
-                                          "The target moved their coins. You received no cryptocurrency.",
+                                          FL_I18N.L("SIM_SWAPPING_EMPTY_WALLET"),
+                                          FL_I18N.L("SIM_SWAPPING_THE_TARGET_MOVED_THEIR_COINS"),
                                           null,
                                           !0,
                                         )
@@ -458,30 +458,30 @@
                                       Math.random() < 0.12 &&
                                         a.cases.push({ age: state.age + u(1, 5), loss: r, name: e.name }),
                                       say(
-                                        `I stole ${+d.toPrecision(6)} ${t.tick} (${usd(i)}) from ${e.name} in a SIM-swapping scheme. The coins were added to my crypto portfolio.`,
+                                        FL_I18N.L("SIM_SWAPPING_I_STOLE_FROM_IN_A", { VALUE: +d.toPrecision(6), TICK: t.tick, USD: usd(i), NAME: e.name }),
                                       ),
                                       renderStats(),
                                       hackSnd("ComputerAccessSuccess"),
                                       setTimeout(() => crimeSnd("ChaChing"), 900),
                                       c(),
                                       l({
-                                        title: "Successful SIM Swap!",
-                                        lead: `You stole ${usd(r)} worth of ${t.name} from ${e.name}!${s ? `<br><br>${g(m(s))} received a ${s.cut}% share (${usd(o)}). Your share is ${usd(i)}.` : ""}<br><br>Your coins are now in your crypto portfolio. Their value will change with the market. Investigators could still catch up with you.`,
+                                        title: FL_I18N.L("SIM_SWAPPING_SUCCESSFUL_SIM_SWAP"),
+                                        lead: `${FL_I18N.L("SIM_SWAPPING_YOU_STOLE_WORTH_OF_FROM", { USD: usd(r), NAME: t.name, NAME_2: e.name, VALUE: s ? `<br><br>${FL_I18N.L("SIM_SWAPPING_RECEIVED_A_SHARE_YOUR_SHARE", { G: g(m(s)), CUT: s.cut, USD: usd(o), USD_2: usd(i) })}` : "" })}<br><br>${FL_I18N.L("SIM_SWAPPING_YOUR_COINS_ARE_NOW_IN")}`,
                                         rows: [
-                                          ["Crypto received", `${+d.toPrecision(6)} ${t.tick}`],
-                                          ["Your reward", usd(i)],
-                                          ["Added to", "Assets → Investments → Portfolio"],
+                                          [FL_I18N.L("SIM_SWAPPING_CRYPTO_RECEIVED"), `${+d.toPrecision(6)} ${t.tick}`],
+                                          [FL_I18N.L("SIM_SWAPPING_YOUR_REWARD"), usd(i)],
+                                          [FL_I18N.L("SIM_SWAPPING_ADDED_TO"), FL_I18N.L("SIM_SWAPPING_ASSETS_INVESTMENTS_PORTFOLIO")],
                                         ],
                                         choices: y
                                           ? [
                                               [
-                                                "Continue",
+                                                FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
                                                 () =>
                                                   (function (e) {
                                                     const t = n(),
                                                       a = m(e),
                                                       s = "f" === e.g ? "her" : "him",
-                                                      r = "f" === e.g ? "She" : "He";
+                                                      r = "f" === e.g ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
                                                     screen.classList.remove("open"),
                                                       (t.workers = t.workers.filter((t) => t !== e)),
                                                       t.assigned === e.id && (t.assigned = null);
@@ -490,48 +490,48 @@
                                                       ),
                                                       d = u(o, i);
                                                     say(
-                                                      `Police arrested my SIM-swap partner, ${a}, for stealing ${usd(e.haul)} in cryptocurrency.`,
+                                                      FL_I18N.L("SIM_SWAPPING_POLICE_ARRESTED_MY_SIM_SWAP", { A: a, USD: usd(e.haul) }),
                                                     ),
-                                                      crimeSnd("Cops"),
+                                                      crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")),
                                                       c(),
                                                       l({
-                                                        title: "Partner Arrested!",
+                                                        title: FL_I18N.L("SIM_SWAPPING_PARTNER_ARRESTED"),
                                                         person: { name: a, look: e.look, g: e.g, age: p(e) },
-                                                        lead: `Police raided ${g(e.shop)} and arrested your SIM-swap partner, ${g(a)}.<br><br>Investigators tied ${s} to ${usd(e.haul)} in stolen cryptocurrency, and detectives are pressing ${s} to give up the rest of the crew.`,
+                                                        lead: `${FL_I18N.L("SIM_SWAPPING_POLICE_RAIDED_AND_ARRESTED_YOUR", { G: g(e.shop), G_2: g(a) })}<br><br>${FL_I18N.L("SIM_SWAPPING_INVESTIGATORS_TIED_TO_IN_STOLEN", { S: s, USD: usd(e.haul), S_2: s })}`,
                                                         rows: [
                                                           [
-                                                            "Charges",
-                                                            "Wire fraud, aggravated identity theft",
+                                                            FL_I18N.L("SERIAL_KILLER_CHARGES"),
+                                                            FL_I18N.L("SIM_SWAPPING_WIRE_FRAUD_AGGRAVATED_IDENTITY_THEFT"),
                                                           ],
-                                                          ["Amount stolen", usd(e.haul)],
-                                                          ["Facing", `${o} to ${i} years`],
+                                                          [FL_I18N.L("SIM_SWAPPING_AMOUNT_STOLEN"), usd(e.haul)],
+                                                          [FL_I18N.L("SIM_SWAPPING_FACING"), FL_I18N.L("SIM_SWAPPING_TO_YEARS", { O: o, I: i })],
                                                         ],
                                                         choices: [
                                                           [
-                                                            "Wait and see",
+                                                            FL_I18N.L("SIM_SWAPPING_WAIT_AND_SEE"),
                                                             () => {
                                                               if (Math.random() < 0.5)
                                                                 return (
                                                                   say(
-                                                                    `${a} snitched on me to get a lighter sentence.`,
+                                                                    FL_I18N.L("SIM_SWAPPING_SNITCHED_ON_ME_TO_GET", { A: a }),
                                                                   ),
                                                                   notice(
-                                                                    "Snitch!",
-                                                                    `${g(a)} took a plea deal and told investigators everything about you.<br><br>Police are on their way to arrest you.`,
+                                                                    FL_I18N.L("SIM_SWAPPING_SNITCH"),
+                                                                    `${FL_I18N.L("SIM_SWAPPING_TOOK_A_PLEA_DEAL_AND", { G: g(a) })}<br><br>${FL_I18N.L("SIM_SWAPPING_POLICE_ARE_ON_THEIR_WAY")}`,
                                                                     () =>
                                                                       W(
                                                                         Math.max(e.haul, t.grossStolen || 0),
-                                                                        `my partner ${a}`,
+                                                                        FL_I18N.L("SIM_SWAPPING_MY_PARTNER", { A: a }),
                                                                       ),
                                                                     !0,
                                                                   )
                                                                 );
                                                               say(
-                                                                `${a} refused to snitch on me and was sentenced to ${d} years in prison.`,
+                                                                FL_I18N.L("SIM_SWAPPING_REFUSED_TO_SNITCH_ON_ME", { A: a, D: d }),
                                                               ),
                                                                 notice(
-                                                                  "Didn't snitch",
-                                                                  `${g(a)} kept quiet and refused to give you up.<br><br>${r} was sentenced to ${d} years in prison.`,
+                                                                  FL_I18N.L("SIM_SWAPPING_DIDN_T_SNITCH"),
+                                                                  `${FL_I18N.L("SIM_SWAPPING_KEPT_QUIET_AND_REFUSED_TO", { G: g(a) })}<br><br>${FL_I18N.L("SIM_SWAPPING_WAS_SENTENCED_TO_YEARS_IN", { R: r, D: d })}`,
                                                                   null,
                                                                   !0,
                                                                 );
@@ -543,8 +543,8 @@
                                               ],
                                             ]
                                           : [
-                                              ["View my crypto", () => INVEST.open()],
-                                              ["Continue", _],
+                                              [FL_I18N.L("SIM_SWAPPING_VIEW_MY_CRYPTO"), () => INVEST.open()],
+                                              [FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), _],
                                             ],
                                       })
                                     );
@@ -556,22 +556,22 @@
                                     o = Math.random() < r;
                                   if (
                                     (say(
-                                      `My SIM-swapping attempt against ${e.name} failed. I received no cryptocurrency.`,
+                                      FL_I18N.L("SIM_SWAPPING_MY_SIM_SWAPPING_ATTEMPT_AGAINST", { NAME: e.name }),
                                     ),
                                     c(),
                                     o)
                                   )
                                     return W(a.grossStolen || 0, e.name);
                                   l({
-                                    title: "Access Denied!",
-                                    lead: `${e.name}'s account security blocked the attempt. You received no cryptocurrency.`,
-                                    choices: [["Continue", () => {}]],
+                                    title: FL_I18N.L("SIM_SWAPPING_ACCESS_DENIED"),
+                                    lead: FL_I18N.L("SIM_SWAPPING_S_ACCOUNT_SECURITY_BLOCKED_THE", { NAME: e.name }),
+                                    choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => {}]],
                                   });
                                 })(e),
                             ]
-                          : ["Assign an employee", B],
-                        ["Back to target list", () => S(t)],
-                        ["Back out", _],
+                          : [FL_I18N.L("SIM_SWAPPING_ASSIGN_AN_EMPLOYEE"), B],
+                        [FL_I18N.L("SIM_SWAPPING_BACK_TO_TARGET_LIST"), () => S(t)],
+                        [FL_I18N.L("CRIME_AND_BACK_OUT"), _],
                       ],
                     });
                   })(a)
@@ -584,15 +584,15 @@
     return t && t.targets.includes(e)
       ? t
       : (notice(
-          "Database required",
-          "Buy a database in Dark Web and choose a target from your purchased list.",
+          FL_I18N.L("SIM_SWAPPING_DATABASE_REQUIRED"),
+          FL_I18N.L("SIM_SWAPPING_BUY_A_DATABASE_IN_DARK"),
           k,
           !0,
         ),
         null);
   }
   function A(e, t, a) {
-    return `<div class="row" data-sim-person="${t}"><i class="face" data-sim-face="${t}"></i><div class="t"><b>${g(m(e))}</b><span>${a}</span>${sBar("Relationship", e.rel)}</div>${CHEV}</div>`;
+    return `<div class="row" data-sim-person="${t}"><i class="face" data-sim-face="${t}"></i><div class="t"><b>${g(m(e))}</b><span>${a}</span>${sBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), e.rel)}</div>${CHEV}</div>`;
   }
   function C(e, t) {
     e.forEach((e, a) => {
@@ -613,8 +613,8 @@
       age: t,
       metAge: state.age,
       look: randomLook(e, t),
-      role: "Mobile Shop Worker",
-      shop: d(["Signal Street Mobile", "Pocket Planet", "CityLink Phones"]),
+      role: FL_I18N.L("SIM_SWAPPING_MOBILE_SHOP_WORKER"),
+      shop: d([FL_I18N.L("SIM_SWAPPING_SIGNAL_STREET_MOBILE"), FL_I18N.L("SIM_SWAPPING_POCKET_PLANET"), FL_I18N.L("SIM_SWAPPING_CITYLINK_PHONES")]),
       rel: u(35, 65),
       skill: u(35, 85),
       cut: u(15, 30),
@@ -628,38 +628,38 @@
     (e.applicants && e.shopAge === state.age) ||
       ((e.applicants = Array.from({ length: 3 }, T)), (e.shopAge = state.age), c()),
       y(
-        "MOBILE SHOP",
+        FL_I18N.L("SIM_SWAPPING_MOBILE_SHOP"),
         _,
-        '<div class="sec">Meet the staff</div>' +
-          w("Recruit a worker for your crew. Each worker takes a share of successful crypto rewards.") +
+        `<div class="sec">${FL_I18N.L("SIM_SWAPPING_MEET_THE_STAFF")}</div>` +
+          w(FL_I18N.L("SIM_SWAPPING_RECRUIT_A_WORKER_FOR_YOUR")) +
           (e.applicants.length
-            ? e.applicants.map((e, t) => A(e, t, `${g(e.shop)} · ${e.cut}% share`)).join("")
-            : '<div class="sec">You have met everyone here. More staff arrive next year.</div>'),
+            ? e.applicants.map((e, t) => A(e, t, FL_I18N.L("SIM_SWAPPING_SHARE", { G: g(e.shop), CUT: e.cut }))).join("")
+            : `<div class="sec">${FL_I18N.L("SIM_SWAPPING_YOU_HAVE_MET_EVERYONE_HERE")}</div>`),
       ),
       C(e.applicants, (t) =>
         l({
-          title: "Mobile Shop Worker",
+          title: FL_I18N.L("SIM_SWAPPING_MOBILE_SHOP_WORKER"),
           close: !0,
           person: { name: m(t), look: t.look, g: t.g, age: p(t) },
-          lead: `${g(t.first)} works at ${g(t.shop)} and is willing to join your fictional SIM-swap crew.`,
+          lead: FL_I18N.L("SIM_SWAPPING_WORKS_AT_AND_IS_WILLING", { G: g(t.first), G_2: g(t.shop) }),
           rows: [
-            ["Role", t.role],
-            ["Reward share", `${t.cut}% of successful thefts`],
-            ["Your share", 100 - t.cut + "%"],
+            [FL_I18N.L("MUSICIAN_ROLE"), t.role],
+            [FL_I18N.L("SIM_SWAPPING_REWARD_SHARE"), FL_I18N.L("SIM_SWAPPING_OF_SUCCESSFUL_THEFTS", { CUT: t.cut })],
+            [FL_I18N.L("CARTEL_YOUR_SHARE"), 100 - t.cut + "%"],
           ],
           bars: [
-            ["Skill", t.skill],
-            ["Relationship", t.rel],
+            [FL_I18N.L("SPIRITS_AND_SKILL"), t.skill],
+            [FL_I18N.L("WAR_AND_RELATIONSHIP"), t.rel],
           ],
           choices: [
             [
-              "Recruit worker",
+              FL_I18N.L("SIM_SWAPPING_RECRUIT_WORKER"),
               () => {
                 if (O() && e.applicants.includes(t)) {
                   if (e.workers.length >= 3)
                     return notice(
-                      "Crew full",
-                      "You can have up to three workers. End a partnership before recruiting someone else.",
+                      FL_I18N.L("SIM_SWAPPING_CREW_FULL"),
+                      FL_I18N.L("SIM_SWAPPING_YOU_CAN_HAVE_UP_TO"),
                       E,
                       !0,
                     );
@@ -667,14 +667,14 @@
                     e.workers.push(t),
                     (e.assigned = t.id),
                     say(
-                      `I recruited ${m(t)}, a mobile shop worker at ${t.shop}, for my SIM-swap crew. Their share is ${t.cut}%.`,
+                      FL_I18N.L("SIM_SWAPPING_I_RECRUITED_A_MOBILE_SHOP", { M: m(t), SHOP: t.shop, CUT: t.cut }),
                     ),
                     c(),
                     B();
                 }
               },
             ],
-            ["Back to the shop", E],
+            [FL_I18N.L("SIM_SWAPPING_BACK_TO_THE_SHOP"), E],
           ],
         }),
       );
@@ -682,15 +682,15 @@
   function x() {
     const t = n();
     return (
-      '<div class="sec">SIM-Swap Crew</div>' +
+      `<div class="sec">${FL_I18N.L("SIM_SWAPPING_SIM_SWAP_CREW")}</div>` +
       (t.workers.length
         ? t.workers
             .map((e, a) =>
-              A(e, a, `${g(e.role)} · ${e.id === t.assigned ? "Assigned" : "On standby"} · ${e.cut}% share`),
+              A(e, a, FL_I18N.L("SIM_SWAPPING_SHARE_2", { G: g(e.role), VALUE: e.id === t.assigned ? FL_I18N.L("SIM_SWAPPING_ASSIGNED") : FL_I18N.L("SIM_SWAPPING_ON_STANDBY"), CUT: e.cut })),
             )
             .join("")
-        : w("No workers yet. Visit a mobile shop to recruit someone.")) +
-      f("shop", e, "Visit a Mobile Shop", "Meet workers and recruit for your crew")
+        : w(FL_I18N.L("SIM_SWAPPING_NO_WORKERS_YET_VISIT_A"))) +
+      f("shop", e, FL_I18N.L("SIM_SWAPPING_VISIT_A_MOBILE_SHOP"), FL_I18N.L("SIM_SWAPPING_MEET_WORKERS_AND_RECRUIT_FOR"))
     );
   }
   function q() {
@@ -708,31 +708,31 @@
     const a = "f" === t.g ? "her" : "him",
       s = L(t),
       r = [
-        ...(s ? [] : [["befriend", "Befriend", `Ask ${a} to be your friend`]]),
-        ["compliment", "Compliment", `Pay ${a} a compliment`],
-        ["talk", "Conversation", `Have a conversation with ${a}`],
-        ["deal", "Deal", `Sell something to ${a}`],
-        ["flirt", "Flirt", `Flirt with ${a}`],
-        ["gift", "Gift", `Give ${a} a gift`],
-        ["insult", "Insult", `Insult ${a}`],
+        ...(s ? [] : [["befriend", FL_I18N.L("WAR_AND_BEFRIEND"), FL_I18N.L("SIM_SWAPPING_ASK_TO_BE_YOUR_FRIEND", { A: a })]]),
+        ["compliment", FL_I18N.L("COWORKER_EVENTS_COMPLIMENT"), FL_I18N.L("SIM_SWAPPING_PAY_A_COMPLIMENT", { A: a })],
+        ["talk", FL_I18N.L("WAR_AND_CONVERSATION"), FL_I18N.L("SIM_SWAPPING_HAVE_A_CONVERSATION_WITH", { A: a })],
+        ["deal", FL_I18N.L("WAR_AND_DEAL"), FL_I18N.L("SIM_SWAPPING_SELL_SOMETHING_TO", { A: a })],
+        ["flirt", FL_I18N.L("DEATH_AND_FLIRT"), FL_I18N.L("SIM_SWAPPING_FLIRT_WITH", { A: a })],
+        ["gift", FL_I18N.L("WAR_AND_GIFT"), FL_I18N.L("SIM_SWAPPING_GIVE_A_GIFT", { A: a })],
+        ["insult", FL_I18N.L("WAR_AND_INSULT"), FL_I18N.L("SIM_SWAPPING_INSULT", { A: a })],
       ];
     y(
       "CO-WORKER",
       B,
       A(t, 0, `${g(t.role)} · ${g(t.shop)}${s ? " · Friend" : ""}`) +
-        '<div class="sec">Crew Assignment</div>' +
+        `<div class="sec">${FL_I18N.L("SIM_SWAPPING_CREW_ASSIGNMENT")}</div>` +
         f(
           "assign",
           e,
-          t.id === n().assigned ? "Assigned to SIM Swaps" : "Assign to SIM Swaps",
+          t.id === n().assigned ? FL_I18N.L("SIM_SWAPPING_ASSIGNED_TO_SIM_SWAPS") : FL_I18N.L("SIM_SWAPPING_ASSIGN_TO_SIM_SWAPS"),
           t.id === n().assigned
-            ? "Tap to place this employee on standby"
-            : `Receives ${t.cut}% of each successful reward`,
+            ? FL_I18N.L("SIM_SWAPPING_TAP_TO_PLACE_THIS_EMPLOYEE")
+            : FL_I18N.L("SIM_SWAPPING_RECEIVES_OF_EACH_SUCCESSFUL_REWARD", { CUT: t.cut }),
         ) +
-        '<div class="sec">Activities</div>' +
+        `<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
         r.map(([e, t, a]) => f(e, `school/ui-${e}.png`, t, a)).join("") +
-        f("profile", "act/profile.png", "Profile", "View skill, reward share and crew earnings") +
-        f("dismiss", "occ/job-coworkers.png", "End Partnership", "Remove this worker from your crew"),
+        f("profile", "act/profile.png", FL_I18N.L("WAR_AND_PROFILE"), FL_I18N.L("SIM_SWAPPING_VIEW_SKILL_REWARD_SHARE_AND")) +
+        f("dismiss", "occ/job-coworkers.png", FL_I18N.L("SIM_SWAPPING_END_PARTNERSHIP"), FL_I18N.L("SIM_SWAPPING_REMOVE_THIS_WORKER_FROM_YOUR")),
     ),
       C([t], () => P(t));
     const o = (e, t) => {
@@ -752,11 +752,11 @@
             return !(window.SYNDROME && SYNDROME.shun()) && t.rel >= 40 && Math.random() < 0.5 + t.rel / 200
               ? ((t.rel = Math.min(100, t.rel + 10)),
                 addFriend({ first: t.first, last: t.last, g: t.g, look: t.look, age: p(t) }, t.rel),
-                say(`My co-worker, ${s}, agreed to be my friend!`),
-                o("New Friend", `You are now friends with ${g(s)}!`))
+                say(FL_I18N.L("SIM_SWAPPING_MY_CO_WORKER_AGREED_TO", { S: s })),
+                o(FL_I18N.L("WAR_AND_NEW_FRIEND"), FL_I18N.L("SIM_SWAPPING_YOU_ARE_NOW_FRIENDS_WITH", { G: g(s) })))
               : ((t.rel = Math.max(0, t.rel - 5)),
-                say(`My co-worker, ${s}, didn't want to be my friend.`),
-                o("Rejected", `${g(s)} doesn't want to be your friend.`));
+                say(FL_I18N.L("SIM_SWAPPING_MY_CO_WORKER_DIDN_T", { S: s })),
+                o(FL_I18N.L("LIFE_EVENTS_REJECTED"), FL_I18N.L("SIM_SWAPPING_DOESN_T_WANT_TO_BE", { G: g(s) })));
           }
           if ("flirt" === a) {
             const e = t.rel >= 35 && Math.random() < 0.55;
@@ -764,35 +764,35 @@
               (t.rel = Math.max(0, Math.min(100, t.rel + (e ? u(5, 10) : -u(3, 8))))),
               say(
                 e
-                  ? `I flirted with my co-worker, ${s}. ${"she" === r ? "She" : "He"} flirted back!`
-                  : `I flirted with my co-worker, ${s}, but it was awkward.`,
+                  ? FL_I18N.L("SIM_SWAPPING_I_FLIRTED_WITH_MY_CO", { S: s, VALUE: "she" === r ? "She" : "He" })
+                  : FL_I18N.L("SIM_SWAPPING_I_FLIRTED_WITH_MY_CO_2", { S: s }),
               ),
               o(
-                e ? "Smooth" : "Awkward",
+                e ? FL_I18N.L("CRIME_AND_SMOOTH") : FL_I18N.L("WAR_AND_AWKWARD"),
                 e
-                  ? `You flirted with ${g(s)}, and ${r} flirted back!`
-                  : `You tried to flirt with ${g(s)}, but ${r} wasn't interested.`,
+                  ? FL_I18N.L("SIM_SWAPPING_YOU_FLIRTED_WITH_AND_FLIRTED", { G: g(s), R: r })
+                  : FL_I18N.L("SIM_SWAPPING_YOU_TRIED_TO_FLIRT_WITH", { G: g(s), R: r }),
               )
             );
           }
           return "dismiss" === a
             ? l({
-                title: "End Partnership",
+                title: FL_I18N.L("SIM_SWAPPING_END_PARTNERSHIP"),
                 close: !0,
-                lead: `End your partnership with ${g(m(t))}?`,
+                lead: FL_I18N.L("SIM_SWAPPING_END_YOUR_PARTNERSHIP_WITH", { G: g(m(t)) }),
                 choices: [
                   [
-                    "End partnership",
+                    FL_I18N.L("SIM_SWAPPING_END_PARTNERSHIP_2"),
                     () => {
                       const e = n();
                       (e.workers = e.workers.filter((e) => e !== t)),
                         e.assigned === t.id && (e.assigned = null),
-                        say(`I ended my SIM-swap partnership with ${m(t)}.`),
+                        say(FL_I18N.L("SIM_SWAPPING_I_ENDED_MY_SIM_SWAP", { M: m(t) })),
                         c(),
                         B();
                     },
                   ],
-                  ["Keep working together", () => R(t)],
+                  [FL_I18N.L("SIM_SWAPPING_KEEP_WORKING_TOGETHER"), () => R(t)],
                 ],
               })
             : void 0;
@@ -801,24 +801,24 @@
   }
   function P(e) {
     l({
-      title: "Profile",
+      title: FL_I18N.L("WAR_AND_PROFILE"),
       close: () => R(e),
       person: { name: m(e), look: e.look, g: e.g, age: p(e) },
       rows: [
-        ["Name", g(m(e))],
-        ["Age", p(e)],
-        ["Job", e.role],
-        ["Employer", g(e.shop)],
-        ["Assignment", e.id === n().assigned ? "Helping with SIM swaps" : "On standby"],
-        ["Reward share", `${e.cut}%`],
-        ["Successful jobs", e.jobs],
-        ["Crypto earnings at receipt", usd(e.earned)],
+        [FL_I18N.L("WAR_AND_NAME"), g(m(e))],
+        [FL_I18N.L("GAME_HTML_AGE"), p(e)],
+        [FL_I18N.L("GAME_HTML_JOB"), e.role],
+        [FL_I18N.L("JOBS_AND_EMPLOYER"), g(e.shop)],
+        [FL_I18N.L("JOBS_AND_ASSIGNMENT"), e.id === n().assigned ? FL_I18N.L("SIM_SWAPPING_HELPING_WITH_SIM_SWAPS") : FL_I18N.L("SIM_SWAPPING_ON_STANDBY")],
+        [FL_I18N.L("SIM_SWAPPING_REWARD_SHARE"), `${e.cut}%`],
+        [FL_I18N.L("SIM_SWAPPING_SUCCESSFUL_JOBS"), e.jobs],
+        [FL_I18N.L("SIM_SWAPPING_CRYPTO_EARNINGS_AT_RECEIPT"), usd(e.earned)],
       ],
       bars: [
-        ["Skill", e.skill],
-        ["Relationship", e.rel],
+        [FL_I18N.L("SPIRITS_AND_SKILL"), e.skill],
+        [FL_I18N.L("WAR_AND_RELATIONSHIP"), e.rel],
       ],
-      choices: [["Back to co-worker", () => R(e)]],
+      choices: [[FL_I18N.L("SIM_SWAPPING_BACK_TO_CO_WORKER"), () => R(e)]],
     });
   }
   function j(e) {
@@ -842,7 +842,7 @@
     return t.map((e) => e + a);
   }
   const Y = (e) =>
-    e > 0 ? "SIM-swap wire fraud and aggravated identity theft" : "attempted SIM-swap wire fraud";
+    e > 0 ? FL_I18N.L("SIM_SWAPPING_SIM_SWAP_WIRE_FRAUD_AND") : FL_I18N.L("SIM_SWAPPING_ATTEMPTED_SIM_SWAP_WIRE_FRAUD");
   function D(e) {
     const t = n(),
       a = Math.max(0, Math.min(100, state.stats.Smarts || 0)),
@@ -871,11 +871,11 @@
       !state.dead &&
       !state.prison &&
       (state.age < 16
-        ? (notice("SIM Swapping", "You must be at least 16 years old to attempt this crime.", null, !0), !1)
+        ? (notice(FL_I18N.L("SIM_SWAPPING_SIM_SWAPPING"), FL_I18N.L("SIM_SWAPPING_YOU_MUST_BE_AT_LEAST"), null, !0), !1)
         : !!i() ||
           (notice(
-            "SIM Swapping",
-            "This activity becomes available in modern lives from 2013 onward.",
+            FL_I18N.L("SIM_SWAPPING_SIM_SWAPPING"),
+            FL_I18N.L("SIM_SWAPPING_THIS_ACTIVITY_BECOMES_AVAILABLE_IN"),
             null,
             !0,
           ),
@@ -888,7 +888,7 @@
     const r = j(e).map((e, t) => e + (t ? s : Math.ceil(s / 2)));
     (state.record = (state.record || 0) + 1),
       say(
-        `Investigators linked me to a SIM-swapping case involving ${t} and ${usd(e)} in stolen cryptocurrency.`,
+        FL_I18N.L("SIM_SWAPPING_INVESTIGATORS_LINKED_ME_TO_A", { T: t, USD: usd(e) }),
       );
     const o = (t, a) => {
       arrest(t, a),
@@ -899,28 +899,28 @@
           if ((t.fame || 0) >= a && t.fameOn) return;
           const s =
             e >= 1e9
-              ? "The Billion-Dollar SIM Swapper"
+              ? FL_I18N.L("SIM_SWAPPING_THE_BILLION_DOLLAR_SIM_SWAPPER")
               : e >= 1e8
-                ? "The Crypto Phantom"
+                ? FL_I18N.L("SIM_SWAPPING_THE_CRYPTO_PHANTOM")
                 : e >= 1e7
-                  ? "The SIM Swap King"
+                  ? FL_I18N.L("SIM_SWAPPING_THE_SIM_SWAP_KING")
                   : e >= 1e6
-                    ? "The Million-Dollar Hacker"
-                    : "The Phone Thief";
+                    ? FL_I18N.L("SIM_SWAPPING_THE_MILLION_DOLLAR_HACKER")
+                    : FL_I18N.L("SIM_SWAPPING_THE_PHONE_THIEF");
           (t.fameOn = !0),
             (t.fame = Math.max(t.fame || 0, a)),
             (n().nick = s),
             renderStats(),
-            say(`My SIM-swapping case made the news. The media is calling me "${s}."`);
+            say(FL_I18N.L("SIM_SWAPPING_MY_SIM_SWAPPING_CASE_MADE", { S: s }));
           const r = () => {
             if (!state.dead)
               return overlayOpen()
                 ? setTimeout(r, 450)
                 : void l({
-                    tag: "Breaking News",
+                    tag: FL_I18N.L("CRIME_AND_BREAKING_NEWS"),
                     title: s,
-                    lead: `Your arrest for stealing ${usd(e)} in cryptocurrency through SIM swapping is all over the news.<br><br>The media is calling you "${s}."`,
-                    bars: [["Fame", t.fame, "#e8b500"]],
+                    lead: `${FL_I18N.L("SIM_SWAPPING_YOUR_ARREST_FOR_STEALING_IN", { USD: usd(e) })}<br><br>${FL_I18N.L("SIM_SWAPPING_THE_MEDIA_IS_CALLING_YOU", { S: s })}`,
+                    bars: [[FL_I18N.L("SETUP_AND_FAME"), t.fame, "#e8b500"]],
                     ok: () => {},
                   });
           };
@@ -933,7 +933,7 @@
     i &&
       ((state.money = 0),
       renderStats(),
-      say(`Investigators froze my bank account and seized all ${usd(i)} in it.`));
+      say(FL_I18N.L("SIM_SWAPPING_INVESTIGATORS_FROZE_MY_BANK_ACCOUNT", { USD: usd(i) })));
     const d = n(),
       u = N().filter((e) => e.held > 0),
       h = u.length < 2 ? 0.92 : Math.max(0.35, 0.8 - 0.08 * (u.length - 2)),
@@ -946,59 +946,59 @@
     const g = p.reduce((e, t) => e + V(t.id), 0);
     if (
       (p.length &&
-        say(`Investigators got into my crypto wallets and seized ${usd(g)} in ${F(p.map((e) => e.name))}.`),
+        say(FL_I18N.L("SIM_SWAPPING_INVESTIGATORS_GOT_INTO_MY_CRYPTO", { USD: usd(g), F: F(p.map((e) => e.name)) })),
       !i && !u.length)
     )
       return o(a, r);
     const y = [
-        ["Bank account", i ? `${usd(i)} seized` : "Empty"],
+        [FL_I18N.L("SIM_SWAPPING_BANK_ACCOUNT"), i ? FL_I18N.L("SIM_SWAPPING_SEIZED", { USD: usd(i) }) : FL_I18N.L("SIM_SWAPPING_EMPTY")],
         ...(u.length
           ? [
               [
-                "Crypto seized",
-                p.length ? `${usd(g)} (${p.map((e) => e.tick || e.name).join(", ")})` : "None",
+                FL_I18N.L("SIM_SWAPPING_CRYPTO_SEIZED"),
+                p.length ? `${usd(g)} (${p.map((e) => e.tick || e.name).join(", ")})` : FL_I18N.L("JOBS_NONE"),
               ],
             ]
           : []),
       ],
       f = i
-        ? "Federal agents froze your bank account and took every dollar in it."
-        : "Federal agents froze your bank account, but there was nothing in it.";
+        ? FL_I18N.L("SIM_SWAPPING_FEDERAL_AGENTS_FROZE_YOUR_BANK")
+        : FL_I18N.L("SIM_SWAPPING_FEDERAL_AGENTS_FROZE_YOUR_BANK_2");
     if (!m.length)
       return l({
-        title: "Assets Seized",
+        title: FL_I18N.L("SIM_SWAPPING_ASSETS_SEIZED"),
         rows: y,
-        lead: `${f}${p.length ? `<br><br>Your crypto was all in one place, so they got into your wallet${p.length > 1 ? "s" : ""} and seized ${p.length > 1 ? "all of them" : "it"}.` : ""}`,
-        choices: [["Continue", () => o(a, r)]],
+        lead: `${f}${p.length ? `<br><br>${FL_I18N.L("SIM_SWAPPING_YOUR_CRYPTO_WAS_ALL_IN", { VALUE: p.length > 1 ? "s" : "", L: p.length > 1 ? FL_I18N.L("SIM_SWAPPING_ALL_OF_THEM") : "it" })}` : ""}`,
+        choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => o(a, r)]],
       });
     const w = m.reduce((e, t) => e + t.held, 0),
       $ = r.map((e) => Math.max(1, Math.round(0.55 * e))),
       b = [r[0] + 3, Math.round(1.4 * r[1]) + 4];
     l({
-      title: "Plea Deal",
+      title: FL_I18N.L("SIM_SWAPPING_PLEA_DEAL"),
       rows: [
         ...y,
-        ["Still hidden", F(m.map((e) => e.name))],
-        ["If you give it up", `${$[0]} to ${$[1]} years`],
-        ["If you refuse", `${b[0]} to ${b[1]} years`],
+        [FL_I18N.L("SIM_SWAPPING_STILL_HIDDEN"), F(m.map((e) => e.name))],
+        [FL_I18N.L("SIM_SWAPPING_IF_YOU_GIVE_IT_UP"), FL_I18N.L("SIM_SWAPPING_TO_YEARS_2", { VALUE: $[0], VALUE_2: $[1] })],
+        [FL_I18N.L("SIM_SWAPPING_IF_YOU_REFUSE"), FL_I18N.L("SIM_SWAPPING_TO_YEARS_3", { B: b[0], B_2: b[1] })],
       ],
-      lead: `${f}<br><br>Because your crypto was split across different coins, they couldn't get to all of it. Prosecutors know there is about ${usd(w)} more out there.<br><br>They are offering you a lighter sentence if you hand over the rest. If you refuse, they will add a new charge and push for a much longer sentence.`,
+      lead: `${f}<br><br>${FL_I18N.L("SIM_SWAPPING_BECAUSE_YOUR_CRYPTO_WAS_SPLIT", { USD: usd(w) })}<br><br>${FL_I18N.L("SIM_SWAPPING_THEY_ARE_OFFERING_YOU_A")}`,
       choices: [
         [
-          "Give it all up",
+          FL_I18N.L("SIM_SWAPPING_GIVE_IT_ALL_UP"),
           () => {
             const e = m.reduce((e, t) => e + V(t.id), 0);
-            say(`I took a deal and handed over the rest of my crypto (${usd(e)}) for a lighter sentence.`),
+            say(FL_I18N.L("SIM_SWAPPING_I_TOOK_A_DEAL_AND", { USD: usd(e) })),
               o(a, $);
           },
         ],
         [
-          "Refuse the deal",
+          FL_I18N.L("SIM_SWAPPING_REFUSE_THE_DEAL"),
           () => {
             say(
-              "I refused to hand over the rest of my crypto, so prosecutors added a charge for concealing criminal proceeds.",
+              FL_I18N.L("SIM_SWAPPING_I_REFUSED_TO_HAND_OVER"),
             ),
-              o(`${a} and concealment of criminal proceeds`, b);
+              o(FL_I18N.L("SIM_SWAPPING_AND_CONCEALMENT_OF_CRIMINAL_PROCEEDS", { A: a }), b);
           },
           "dark",
         ],
@@ -1018,16 +1018,16 @@
     const s = state.simSwap;
     return s && s.dirty && (delete s.dirty[e], s.hops && delete s.hops[e]), Math.round(a);
   }
-  const F = (e) => (e.length < 2 ? e.join("") : `${e.slice(0, -1).join(", ")} and ${e[e.length - 1]}`);
+  const F = (e) => (e.length < 2 ? e.join("") : FL_I18N.L("SIM_SWAPPING_AND", { JOIN: e.slice(0, -1).join(", "), E: e[e.length - 1] }));
   function H(e) {
     const t = n(),
       a = [
-        ...(e.reported ? [] : ["tax fraud"]),
-        "SIM swapping",
-        "wire fraud",
-        "aggravated identity theft",
+        ...(e.reported ? [] : [FL_I18N.L("SIM_SWAPPING_TAX_FRAUD")]),
+        FL_I18N.L("SIM_SWAPPING_SIM_SWAPPING_2"),
+        FL_I18N.L("MAIL_REPLY_WIRE_FRAUD"),
+        FL_I18N.L("SIM_SWAPPING_AGGRAVATED_IDENTITY_THEFT"),
         ...(t.workers.length || (t.grossStolen || 0) > (t.totalStolen || 0) ? ["bribery"] : []),
-        "money laundering",
+        FL_I18N.L("SPECIAL_CRIME_MONEY_LAUNDERING"),
       ];
     return { crime: F(a), add: (e.reported ? 0 : 3) + (a.includes("bribery") ? 2 : 0) + 2 };
   }
@@ -1036,9 +1036,9 @@
       a = Math.max(e.loss, t.grossStolen || 0),
       { crime: s, add: r } = H(e);
     say(
-      `Federal investigators traced the ${usd(e.loss)} I cashed out to my bank account back to stolen crypto.`,
+      FL_I18N.L("SIM_SWAPPING_FEDERAL_INVESTIGATORS_TRACED_THE_I", { USD: usd(e.loss) }),
     ),
-      W(a, "the money I cashed out", s, r);
+      W(a, FL_I18N.L("SIM_SWAPPING_THE_MONEY_I_CASHED_OUT"), s, r);
   }
   const U = (e) =>
     !!e &&
@@ -1065,37 +1065,37 @@
       r = U(s),
       { crime: o, add: i } = (function (e) {
         const t = [
-          "wire fraud",
-          "crypto fraud",
-          "tax fraud",
-          "buying stolen accounts",
-          ...(e.hops ? ["money laundering"] : []),
+          FL_I18N.L("MAIL_REPLY_WIRE_FRAUD"),
+          FL_I18N.L("SIM_SWAPPING_CRYPTO_FRAUD"),
+          FL_I18N.L("SIM_SWAPPING_TAX_FRAUD"),
+          FL_I18N.L("SIM_SWAPPING_BUYING_STOLEN_ACCOUNTS"),
+          ...(e.hops ? [FL_I18N.L("SPECIAL_CRIME_MONEY_LAUNDERING")] : []),
         ];
         return { crime: F(t), add: 3 + (e.celeb ? 2 : 0) + (e.hops ? 1 : 0) };
       })(e);
     a && (delete state.social[e.k], (state.myListings = (state.myListings || []).filter((t) => t.k !== e.k))),
       (t.acctTraces = (t.acctTraces || []).filter((t) => t !== e && t.k !== e.k)),
-      crimeSnd("Cops"),
+      crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")),
       c(),
       say(
-        `Investigators followed the stolen crypto I spent on the ${e.n} account @${e.h} ${s ? `to ${s}` : "back to me"}.`,
+        FL_I18N.L("SIM_SWAPPING_INVESTIGATORS_FOLLOWED_THE_STOLEN_CRYPTO", { N: e.n, H: e.h, VALUE: s ? `to ${s}` : FL_I18N.L("SIM_SWAPPING_BACK_TO_ME") }),
       );
     const d = state.age - e.at;
     l({
-      title: "Crypto Trail Traced!",
+      title: FL_I18N.L("SIM_SWAPPING_CRYPTO_TRAIL_TRACED"),
       lead:
-        `Federal investigators followed the ${usd(e.loss)} in stolen crypto from your SIM-swap wallet${e.hops ? `, through ${e.hops} swap${e.hops > 1 ? "s" : ""},` : ""} to the Username Market, where it paid for the ${e.n} account @${g(e.h)} ${d <= 0 ? "this year" : 1 === d ? "last year" : `${d} years ago`}.<br><br>` +
+        `${FL_I18N.L("SIM_SWAPPING_FEDERAL_INVESTIGATORS_FOLLOWED_THE_IN", { USD: usd(e.loss), L: e.hops ? FL_I18N.L("SIM_SWAPPING_THROUGH_SWAP", { HOPS: e.hops, VALUE: e.hops > 1 ? "s" : "" }) : "", N: e.n, G: g(e.h), L_2: d <= 0 ? FL_I18N.L("WAR_AND_THIS_YEAR") : 1 === d ? FL_I18N.L("SIM_SWAPPING_LAST_YEAR") : FL_I18N.L("SIM_SWAPPING_YEARS_AGO", { D: d }) })}<br><br>` +
         (a
-          ? `The account was registered to ${g(s)}${r ? ", the same email as your personal accounts. That led them straight to you." : ". It took them a while, but they connected that email to you."}`
-          : "You got rid of the account, but the exchange records still led back to you.") +
-        (a ? `<br><br>${e.n} has handed @${g(e.h)} over to investigators.` : ""),
+          ? FL_I18N.L("SIM_SWAPPING_THE_ACCOUNT_WAS_REGISTERED_TO", { G: g(s), VALUE: r ? FL_I18N.L("SIM_SWAPPING_THE_SAME_EMAIL_AS_YOUR") : FL_I18N.L("SIM_SWAPPING_IT_TOOK_THEM_A_WHILE") })
+          : FL_I18N.L("SIM_SWAPPING_YOU_GOT_RID_OF_THE")) +
+        (a ? `<br><br>${FL_I18N.L("SIM_SWAPPING_HAS_HANDED_OVER_TO_INVESTIGATORS", { N: e.n, G: g(e.h) })}` : ""),
       rows: [
-        ["Amount traced", usd(e.loss)],
-        ["Account", `@${g(e.h)}`],
-        ["Charges", o.charAt(0).toUpperCase() + o.slice(1)],
+        [FL_I18N.L("SIM_SWAPPING_AMOUNT_TRACED"), usd(e.loss)],
+        [FL_I18N.L("MONEY_AND_ACCOUNT_3"), `@${g(e.h)}`],
+        [FL_I18N.L("SERIAL_KILLER_CHARGES"), o.charAt(0).toUpperCase() + o.slice(1)],
       ],
       choices: [
-        ["Continue", () => W(Math.max(e.loss, t.grossStolen || 0), `the ${e.n} account @${e.h}`, o, i)],
+        [FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => W(Math.max(e.loss, t.grossStolen || 0), FL_I18N.L("SIM_SWAPPING_THE_ACCOUNT", { N: e.n, H: e.h }), o, i)],
       ],
     });
   }
@@ -1104,13 +1104,13 @@
       return b()
         ? void v()
         : l({
-            title: "Database Required",
+            title: FL_I18N.L("SIM_SWAPPING_DATABASE_REQUIRED_2"),
             close: !0,
-            lead: "Buy a crypto database in Dark Web to unlock its target list. You also need an assigned mobile-shop employee. Each target can be attempted once.",
+            lead: FL_I18N.L("SIM_SWAPPING_BUY_A_CRYPTO_DATABASE_IN"),
             choices: [
-              ["Browse Dark Web", k],
+              [FL_I18N.L("SIM_SWAPPING_BROWSE_DARK_WEB"), k],
               ["Co-Workers", B],
-              ["Back", _],
+              [FL_I18N.L("WAR_AND_BACK"), _],
             ],
           });
   }
@@ -1119,20 +1119,20 @@
     const t = n();
     h();
     y(
-      "SIM SWAPPING",
+      FL_I18N.L("SIM_SWAPPING_SIM_SWAPPING_3"),
       openCrime,
-      '<div class="sec">SIM Swapping</div>' +
-        f("target", e, "Start SIM Swap", `${b()} unlocked targets`) +
-        f("darkweb", "crime/laptop.png", "Dark Web", "Buy crypto databases from fictional shops") +
+      `<div class="sec">${FL_I18N.L("SIM_SWAPPING_SIM_SWAPPING")}</div>` +
+        f("target", e, FL_I18N.L("SIM_SWAPPING_START_SIM_SWAP"), FL_I18N.L("SIM_SWAPPING_UNLOCKED_TARGETS", { B: b() })) +
+        f("darkweb", "crime/laptop.png", FL_I18N.L("ARTTHEFT_DARK_WEB"), FL_I18N.L("SIM_SWAPPING_BUY_CRYPTO_DATABASES_FROM_FICTIONAL")) +
         f(
           "crew",
           "occ/job-coworkers.png",
           "Co-Workers",
-          `${t.workers.length} mobile shop worker${1 === t.workers.length ? "" : "s"} in your crew`,
+          FL_I18N.L("SIM_SWAPPING_MOBILE_SHOP_WORKER_IN_YOUR", { LENGTH: t.workers.length, VALUE: 1 === t.workers.length ? "" : "s" }),
         ) +
-        f("shop", e, "Visit a Mobile Shop", "Recruit a worker to help with SIM swaps") +
-        '<div class="sec">Your Crypto</div>' +
-        f("crypto", "emoji/1f4b0.png", "Crypto Portfolio", "View the coins you have received"),
+        f("shop", e, FL_I18N.L("SIM_SWAPPING_VISIT_A_MOBILE_SHOP"), FL_I18N.L("SIM_SWAPPING_RECRUIT_A_WORKER_TO_HELP")) +
+        `<div class="sec">${FL_I18N.L("SIM_SWAPPING_YOUR_CRYPTO")}</div>` +
+        f("crypto", "emoji/1f4b0.png", FL_I18N.L("SIM_SWAPPING_CRYPTO_PORTFOLIO"), FL_I18N.L("SIM_SWAPPING_VIEW_THE_COINS_YOU_HAVE")),
     );
     const a = { target: J, darkweb: k, crew: B, shop: E, crypto: () => INVEST.open() };
     sList.querySelectorAll("[data-sim-action]").forEach((e) => (e.onclick = a[e.dataset.simAction]));
@@ -1151,10 +1151,10 @@
       const s = N().find((t) => t.id === e),
         r = s ? s.name : "cryptocurrency";
       return (
-        say(`The tax office traced the ${r} I reported back to a SIM-swapping theft.`),
+        say(FL_I18N.L("SIM_SWAPPING_THE_TAX_OFFICE_TRACED_THE", { R: r })),
         notice(
-          "Flagged by the tax office",
-          `The ${r} you reported on your taxes was traced to a stolen wallet.<br><br>Investigators linked you to the SIM-swapping theft.`,
+          FL_I18N.L("SIM_SWAPPING_FLAGGED_BY_THE_TAX_OFFICE"),
+          `${FL_I18N.L("SIM_SWAPPING_THE_YOU_REPORTED_ON_YOUR", { R: r })}<br><br>${FL_I18N.L("SIM_SWAPPING_INVESTIGATORS_LINKED_YOU_TO_THE")}`,
           () => z(a),
           !0,
         ),
@@ -1191,12 +1191,12 @@
       const t = state.simSwap;
       return t && t.dirty && t.dirty[e] > 0
         ? [
-            "Very high (stolen coins, never moved)",
-            "High (moved once)",
-            "Medium (moved twice)",
-            "Low (moved 3 times)",
-            "Very low (moved 4 times)",
-            "Almost untraceable",
+            FL_I18N.L("SIM_SWAPPING_VERY_HIGH_STOLEN_COINS_NEVER"),
+            FL_I18N.L("SIM_SWAPPING_HIGH_MOVED_ONCE"),
+            FL_I18N.L("SIM_SWAPPING_MEDIUM_MOVED_TWICE"),
+            FL_I18N.L("SIM_SWAPPING_LOW_MOVED_3_TIMES"),
+            FL_I18N.L("SIM_SWAPPING_VERY_LOW_MOVED_4_TIMES"),
+            FL_I18N.L("SIM_SWAPPING_ALMOST_UNTRACEABLE"),
           ][Math.min(5, (t.hops || {})[e] || 0)]
         : null;
     },
@@ -1231,8 +1231,8 @@
     CRIMES.splice(
       CRIMES.findIndex((e) => "shoplift" === e[0]) + 1,
       0,
-      ["simswap", "../emoji/1f4f1.png", "SIM Swapping", "Attempt to steal in-game cryptocurrency", 16],
-      ["darkweb", "laptop", "Dark Web", "Buy fictional crypto databases", 16],
+      ["simswap", "../emoji/1f4f1.png", FL_I18N.L("SIM_SWAPPING_SIM_SWAPPING"), FL_I18N.L("SIM_SWAPPING_ATTEMPT_TO_STEAL_IN_GAME"), 16],
+      ["darkweb", "laptop", FL_I18N.L("ARTTHEFT_DARK_WEB"), FL_I18N.L("SIM_SWAPPING_BUY_FICTIONAL_CRYPTO_DATABASES"), 16],
     );
   const Q = crimeEvent;
   crimeEvent = function (e) {
@@ -1253,11 +1253,11 @@
           const t = sList.querySelector(`[data-cr="${e}"]`);
           t &&
             (t.classList.add("dis"),
-            (t.querySelector(".t span").textContent = "Available from 2013 in modern lives"),
+            (t.querySelector(".t span").textContent = FL_I18N.L("SIM_SWAPPING_AVAILABLE_FROM_2013_IN_MODERN")),
             (t.onclick = () =>
               notice(
-                "Not available",
-                "This activity becomes available in modern lives from 2013 onward.",
+                FL_I18N.L("CRIME_AND_NOT_AVAILABLE"),
+                FL_I18N.L("SIM_SWAPPING_THIS_ACTIVITY_BECOMES_AVAILABLE_IN"),
                 null,
                 !0,
               )));
@@ -1277,17 +1277,17 @@
             c(),
             void queuePopup(() => {
               if (state.dead || state.prison) return e.traces.push(a), void c();
-              crimeSnd("Cops");
+              crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS"));
               const { crime: t } = H(a),
                 s = state.age - a.at;
               l({
-                title: "Money Traced!",
-                lead: `Federal investigators followed the ${usd(a.loss)} you cashed out into your bank account ${1 === s ? "last year" : `${s} years ago`}. They traced it through the blockchain back to a stolen crypto wallet, and then to you.${a.reported ? "" : "<br><br>You never reported it on your taxes either."}`,
+                title: FL_I18N.L("SIM_SWAPPING_MONEY_TRACED"),
+                lead: FL_I18N.L("SIM_SWAPPING_FEDERAL_INVESTIGATORS_FOLLOWED_THE_YOU", { USD: usd(a.loss), VALUE: 1 === s ? FL_I18N.L("SIM_SWAPPING_LAST_YEAR") : FL_I18N.L("SIM_SWAPPING_YEARS_AGO_2", { S: s }), VALUE_2: a.reported ? "" : "<br><br>You never reported it on your taxes either." }),
                 rows: [
-                  ["Amount traced", usd(a.loss)],
-                  ["Charges", t.charAt(0).toUpperCase() + t.slice(1)],
+                  [FL_I18N.L("SIM_SWAPPING_AMOUNT_TRACED"), usd(a.loss)],
+                  [FL_I18N.L("SERIAL_KILLER_CHARGES"), t.charAt(0).toUpperCase() + t.slice(1)],
                 ],
-                choices: [["Continue", () => z(a)]],
+                choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => z(a)]],
               });
             })
           );
@@ -1309,9 +1309,9 @@
           queuePopup(() => {
             if (state.dead || state.prison) return e.cases.push(t), void c();
             l({
-              title: "Under Investigation!",
-              lead: `Investigators reopened the SIM-swapping case involving ${t.name}. The original loss was ${usd(t.loss)} in cryptocurrency. They have identified you as a suspect.`,
-              choices: [["Continue", () => W(t.loss, t.name)]],
+              title: FL_I18N.L("SIM_SWAPPING_UNDER_INVESTIGATION"),
+              lead: FL_I18N.L("SIM_SWAPPING_INVESTIGATORS_REOPENED_THE_SIM_SWAPPING", { NAME: t.name, USD: usd(t.loss) }),
+              choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => W(t.loss, t.name)]],
             });
           }));
       }, 0),

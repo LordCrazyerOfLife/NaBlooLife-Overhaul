@@ -29,13 +29,13 @@
 /** Spirits list for one property: each ghost with a face and an activeness bar. */
 function openSpirits(property) {
   const ghosts = ensureGhosts(property);
-  sTitle.textContent = "SPIRITS";
+  sTitle.textContent = FL_I18N.L("SPIRITS_AND_SPIRITS");
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => openPropertyScreen(property);
   sList.innerHTML = ghosts
     .map(
       (ghost, index) =>
-        `<div class="row sm" data-gh="${index}"><i class="ghf" data-gi="${index}"></i><div class="t"><b>${ghost.name} <em>(Ghost)</em></b><div class="rel">Activeness <i><u style="width:${Math.max(2, ghost.active)}%;background:#f5841f"></u></i></div></div>${DOTS}</div>`,
+        `<div class="row sm" data-gh="${index}"><i class="ghf" data-gi="${index}"></i><div class="t"><b>${ghost.name} <em>${FL_I18N.L("SPIRITS_AND_GHOST")}</em></b><div class="rel">${FL_I18N.L("SPIRITS_AND_ACTIVENESS")} <i><u style="width:${Math.max(2, ghost.active)}%;background:#f5841f"></u></i></div></div>${DOTS}</div>`,
     )
     .join("");
   sList.querySelectorAll("i.ghf").forEach((face) => {
@@ -56,7 +56,12 @@ function ghostCard(property, ghost) {
   const bar = (label, value, color) =>
     `<b>${label}</b><i><u style="width:${Math.max(value, 2)}%;background:${color}"></u></i>`;
   ev.classList.remove("death18");
-  ev.innerHTML = `<div data-ghost><div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div>\n      <div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${ghost.name}</span><span class="kind">Ghost</span></div>\n      <h4><img src="act/profile.png"><span>Profile</span></h4>\n      <table class="prof"><tbody><tr><td><b>Name:</b> ${ghost.name}</td></tr><tr><td><b>Entity:</b> Ghost</td></tr></tbody></table>\n      <div class="ev-bars">${bar("Friendliness", ghost.friend, barCol(ghost.friend))}${bar("Activeness", ghost.active, "#f5841f")}</div>\n      <button class="jm-apply ev-btn" data-gc="exorcise">Exorcise it</button><button class="jm-apply ev-btn" data-gc="summon">Try to summon it</button></div>`;
+  ev.innerHTML = `<div data-ghost><div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div>
+      <div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${ghost.name}</span><span class="kind">${FL_I18N.L("CARS_GHOST")}</span></div>
+      <h4><img src="act/profile.png"><span>${FL_I18N.L("WAR_AND_PROFILE")}</span></h4>
+      <table class="prof"><tbody><tr><td><b>${FL_I18N.L("RELATIONSHIPS_AND_NAME")}</b> ${ghost.name}</td></tr><tr><td><b>${FL_I18N.L("SPIRITS_AND_ENTITY")}</b> ${FL_I18N.L("CARS_GHOST")}</td></tr></tbody></table>
+      <div class="ev-bars">${bar(FL_I18N.L("SPIRITS_AND_FRIENDLINESS"), ghost.friend, barCol(ghost.friend))}${bar(FL_I18N.L("SPIRITS_AND_ACTIVENESS"), ghost.active, "#f5841f")}</div>
+      <button class="jm-apply ev-btn" data-gc="exorcise">${FL_I18N.L("SPIRITS_AND_EXORCISE_IT")}</button><button class="jm-apply ev-btn" data-gc="summon">${FL_I18N.L("SPIRITS_AND_TRY_TO_SUMMON_IT")}</button></div>`;
   ev.querySelector(".ev-av").replaceWith(npcFace(ghost.look, ghost.g, ghost.age, "happy", "ev-av"));
   ev.style.overflow = "visible";
   const close = () => {
@@ -72,7 +77,7 @@ function ghostCard(property, ghost) {
     setTimeout(() => exorcismCard(property, ghost), 80);
   };
   ev.querySelector('[data-gc="summon"]').onclick = () =>
-    iosConfirm("Confirm", `Are you sure you want to try to summon ${ghost.name}?`, () => {
+    iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("SPIRITS_AND_ARE_YOU_SURE_YOU_WANT", { NAME: ghost.name }), () => {
       close();
       summonGhost(property, ghost);
     });
@@ -83,7 +88,7 @@ function exorcismCard(property, ghost) {
   const price = ep(rint(15, 60) * 10);
   const propLower = property.name.toLowerCase();
   jCard({
-    tag: "Ghost",
+    tag: FL_I18N.L("CARS_GHOST"),
     person: {
       name: ghost.name,
       look: ghost.look,
@@ -91,16 +96,16 @@ function exorcismCard(property, ghost) {
       age: ghost.age,
     },
     iconSrc: "ghost/exorcism.png",
-    title: "Exorcism",
+    title: FL_I18N.L("SPIRITS_AND_EXORCISM"),
     close: true,
-    lead: `Hire your local exorcist to perform an exorcism on ${ghost.name} today!`,
-    rows: [["Cost", usd(price)]],
+    lead: L("SPIRITS_AND_HIRE_YOUR_LOCAL_EXORCIST_TO", { NAME: ghost.name }),
+    rows: [[FL_I18N.L("JOBS_AND_COST"), usd(price)]],
     choices: [
       [
-        "Hire the exorcist",
+        L("SPIRITS_AND_HIRE_THE_EXORCIST"),
         () => {
           if (state.money < price) {
-            return notice("Flat broke", "You can't afford the exorcist.", null, true, brokeRows(price));
+            return notice(L("HOUSING_CARS_FLAT_BROKE"), L("SPIRITS_AND_YOU_CAN_T_AFFORD_THE"), null, true, brokeRows(price));
           }
           state.money -= price;
           renderStats();
@@ -108,24 +113,24 @@ function exorcismCard(property, ghost) {
           // Calmer ghosts (low activeness) are easier to banish.
           if (chance(0.25 + (100 - ghost.active) / 160)) {
             property.ghosts.splice(property.ghosts.indexOf(ghost), 1);
-            say(`I hired an exorcist who banished ${ghost.name} from my ${propLower}.`);
+            say(L("SPIRITS_AND_I_HIRED_AN_EXORCIST_WHO", { NAME: ghost.name, PROP_LOWER: propLower }));
             if (property.ghosts.length) {
               return notice(
-                "The power compels you",
-                `The exorcist banished ${ghost.name} from your ${propLower}.`,
+                L("SPIRITS_AND_THE_POWER_COMPELS_YOU"),
+                L("SPIRITS_AND_THE_EXORCIST_BANISHED_FROM_YOUR", { NAME: ghost.name, PROP_LOWER: propLower }),
               );
             }
             property.sprite = property.sprite.replace(/-haunted$/, "");
             property.name = property.name.replace(/^Haunted /, "");
             property.price = Math.round(property.price / 0.7);
             return notice(
-              "The power compels you",
-              `The exorcist banished ${ghost.name}. Your ${property.name.toLowerCase()} is no longer haunted!`,
+              L("SPIRITS_AND_THE_POWER_COMPELS_YOU"),
+              L("SPIRITS_AND_THE_EXORCIST_BANISHED_YOUR_IS", { NAME: ghost.name, TO_LOWER_CASE: property.name.toLowerCase() }),
             );
           }
           ghost.active = clamp(ghost.active + rint(3, 10));
-          say(`I tried to have ${ghost.name} exorcised from my ${propLower}, but it failed.`);
-          notice("The power is uncompelling", `Your attempt to exorcise ${ghost.name} failed.`);
+          say(L("SPIRITS_AND_I_TRIED_TO_HAVE_EXORCISED", { NAME: ghost.name, PROP_LOWER: propLower }));
+          notice(L("SPIRITS_AND_THE_POWER_IS_UNCOMPELLING"), L("SPIRITS_AND_YOUR_ATTEMPT_TO_EXORCISE_FAILED", { NAME: ghost.name }));
           return;
         },
       ],
@@ -147,10 +152,10 @@ function summonGhost(property, ghost) {
         },
         "",
       );
-      say(`I summoned ${ghost.name}. We had a pleasant chat.`);
+      say(L("SPIRITS_AND_I_SUMMONED_WE_HAD_A", { NAME: ghost.name }));
       return notice(
-        "Spooky encounter",
-        `${ghost.name} appeared before you, smiled, and floated around the room for a while.`,
+        L("SPIRITS_AND_SPOOKY_ENCOUNTER"),
+        L("SPIRITS_AND_APPEARED_BEFORE_YOU_SMILED_AND", { NAME: ghost.name }),
         after,
         true,
       );
@@ -164,18 +169,18 @@ function summonGhost(property, ghost) {
         },
         "",
       );
-      say(`I summoned ${ghost.name}, who trashed my ${property.name.toLowerCase()}.`);
+      say(L("SPIRITS_AND_I_SUMMONED_WHO_TRASHED_MY", { NAME: ghost.name, TO_LOWER_CASE: property.name.toLowerCase() }));
       notice(
-        "Poltergeist!",
-        `${ghost.name} appeared in a rage and hurled furniture across the room!`,
+        FL_I18N.L("SPIRITS_AND_POLTERGEIST"),
+        L("SPIRITS_AND_APPEARED_IN_A_RAGE_AND", { NAME: ghost.name }),
         after,
         true,
       );
       return;
     }
   } else {
-    say(`I tried to summon ${ghost.name}, but nothing happened.`);
-    return notice("No luck", `You were unable to summon ${ghost.name}.`, after, true);
+    say(L("SPIRITS_AND_I_TRIED_TO_SUMMON_BUT", { NAME: ghost.name }));
+    return notice(L("RELATIONSHIPS_AND_NO_LUCK"), L("SPIRITS_AND_YOU_WERE_UNABLE_TO_SUMMON", { NAME: ghost.name }), after, true);
   }
 }
 // =================================================================================================
@@ -193,28 +198,28 @@ function fansWantSocial() {
   const [siteKey, siteName] = any(available);
   const article = /^[AEIOU]/.test(siteName) ? "an" : "a";
   jCard({
-    tag: "Social",
+    tag: FL_I18N.L("MONEY_AND_SOCIAL"),
     iconSrc: `social/${siteKey}.png`,
     title: siteName,
     surprise: true,
-    lead: `Your fans are demanding that you join ${siteName}.<br><br>What will you do?`,
+    lead: `${FL_I18N.L("SPIRITS_AND_YOUR_FANS_ARE_DEMANDING_THAT", { SITE_NAME: siteName })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
       [
-        `Sign up for ${siteName}`,
+        L("SPIRITS_AND_SIGN_UP_FOR", { SITE_NAME: siteName }),
         () =>
           pickEmail(siteName, (email) =>
             signUpWithPw(siteKey, siteName, email, () =>
               notice(
-                pickR(["Need...followers...", "Building a community", "Hello, world"]),
-                `You signed up for ${article} ${siteName} account on ${email}.`,
+                pickR(["Need...followers...", L("MONEY_AND_BUILDING_A_COMMUNITY"), L("SPIRITS_AND_HELLO_WORLD")]),
+                L("SPIRITS_AND_YOU_SIGNED_UP_FOR_ACCOUNT", { ARTICLE: article, SITE_NAME: siteName, EMAIL: email }),
               ),
             ),
           ),
       ],
       [
-        "Stay away from it",
+        L("SPIRITS_AND_STAY_AWAY_FROM_IT"),
         () => {
-          say(`I ignored my fans' demands to join ${siteName}.`);
+          say(L("SPIRITS_AND_I_IGNORED_MY_FANS_DEMANDS", { SITE_NAME: siteName }));
           if (chance(0.3)) {
             state.art.fame = clamp(state.art.fame - rint(1, 3));
           }
@@ -230,7 +235,7 @@ ageBtnEl.addEventListener("click", () => {
       for (const ghost of prop.ghosts || []) {
         ghost.active = clamp(ghost.active + rint(-6, 6));
         if (chance(ghost.active / 900)) {
-          say(`${ghost.name} kept me up all night in my ${prop.name.toLowerCase()}.`);
+          say(L("SPIRITS_AND_KEPT_ME_UP_ALL_NIGHT", { NAME: ghost.name, TO_LOWER_CASE: prop.name.toLowerCase() }));
           fx(
             {
               Happiness: -rint(1, 4),
@@ -240,8 +245,8 @@ ageBtnEl.addEventListener("click", () => {
           queuePopup(() => {
             play("ghost");
             notice(
-              "Things that go bump",
-              `${ghost.name} rattled chains and moaned all night long in your ${prop.name.toLowerCase()}.`,
+              L("SPIRITS_AND_THINGS_THAT_GO_BUMP"),
+              L("SPIRITS_AND_RATTLED_CHAINS_AND_MOANED_ALL", { NAME: ghost.name, TO_LOWER_CASE: prop.name.toLowerCase() }),
             );
           });
         }
@@ -268,7 +273,7 @@ ageBtnEl.addEventListener("click", () => {
     total += gain;
   }
   if (total) {
-    say(`My fame earned me ${fmtN(total)} new followers on social media.`);
+    say(L("SPIRITS_AND_MY_FAME_EARNED_ME_NEW", { FMT_N: fmtN(total) }));
   }
   socialStarCheck();
 });
@@ -277,51 +282,51 @@ ageBtnEl.addEventListener("click", () => {
 // =================================================================================================
 /** Found items (modern era): [name, phrase, image]. Drugs are in FOUND_DRUGS. */
 const FOUND_ITEMS = [
-  ["Man Purse", "man purse", "emoji/1f45c.png"],
-  ["Wallet", "wallet", "emoji/1f45b.png"],
-  ["Purse", "purse", "emoji/1f45c.png"],
-  ["Briefcase", "briefcase", "emoji/1f4bc.png"],
-  ["Backpack", "backpack", "found/backpack.png"],
-  ["Gold Watch", "gold watch", "found/watch-gold.png"],
-  ["Cell Phone", "cell phone", "emoji/1f4f1.png"],
+  [L("SPIRITS_AND_MAN_PURSE"), L("SPIRITS_AND_MAN_PURSE_2"), "emoji/1f45c.png"],
+  [FL_I18N.L("ACCOUNT_MARKET_WALLET"), "wallet", "emoji/1f45b.png"],
+  [FL_I18N.L("SPIRITS_AND_PURSE"), "purse", "emoji/1f45c.png"],
+  [FL_I18N.L("SPIRITS_AND_BRIEFCASE"), "briefcase", "emoji/1f4bc.png"],
+  [FL_I18N.L("SPIRITS_AND_BACKPACK"), "backpack", "found/backpack.png"],
+  [L("SPIRITS_AND_GOLD_WATCH"), L("SPIRITS_AND_GOLD_WATCH_2"), "found/watch-gold.png"],
+  [L("SPIRITS_AND_CELL_PHONE"), L("HEALTH_AND_CELL_PHONE"), "emoji/1f4f1.png"],
 ];
 /** Found drugs: [name, phrase, image, kind]. Kind decides what happens if you use it. */
 const FOUND_DRUGS = [
-  ["Pills", "bag of pills", "found/pill.png", "pills"],
-  ["Weed", "bag of weed", "found/weed.png", "weed"],
-  ["Syringe", "used syringe", "found/syringe.png", "heroin"],
-  ["Mushrooms", "bag of mushrooms", "found/mushroom.png", "shrooms"],
-  ["White Powder", "bag of white powder", "found/pill.png", "cocaine"],
+  [FL_I18N.L("22B_NIGHTLIFE_PILLS"), L("SPIRITS_AND_BAG_OF_PILLS"), "found/pill.png", "pills"],
+  [FL_I18N.L("22B_NIGHTLIFE_WEED"), L("SPIRITS_AND_BAG_OF_WEED"), "found/weed.png", "weed"],
+  [FL_I18N.L("SPIRITS_AND_SYRINGE"), L("SPIRITS_AND_USED_SYRINGE"), "found/syringe.png", "heroin"],
+  [FL_I18N.L("ACCOUNT_MARKET_MUSHROOMS"), L("SPIRITS_AND_BAG_OF_MUSHROOMS"), "found/mushroom.png", "shrooms"],
+  [L("SPIRITS_AND_WHITE_POWDER"), L("SPIRITS_AND_BAG_OF_WHITE_POWDER"), "found/pill.png", "cocaine"],
 ];
 /** Found items (old-west era): [name, phrase, image, kind, gun key, value]. Value 0 is worthless. */
 const FOUND_OLD = [
-  ["Rifle", "lever-action rifle", "hunt/lever.png", "gun", "lever", 250],
-  ["Shotgun", "double-barrel shotgun", "hunt/shotgun.png", "gun", "shotgun", 200],
-  ["Revolver", "loaded revolver", "freelife/apple/1f52b.png", "cash", null, 300],
-  ["Bowie Knife", "bowie knife", "freelife/apple/1f52a.png", "cash", null, 60],
-  ["Pocket Watch", "gold pocket watch", "found/watch-gold.png", "cash", null, 900],
-  ["Coin Purse", "leather coin purse", "freelife/apple/1f45b.png", "cash", null, 400],
-  ["Carpetbag", "carpetbag", "freelife/apple/1f45c.png", "cash", null, 300],
-  ["Gold Nugget", "gold nugget", "freelife/apple/1faa8.png", "cash", null, 1500],
-  ["Greenbacks", "roll of greenbacks", "freelife/apple/1f4b5.png", "cash", null, 700],
-  ["Money Sack", "sack of silver dollars", "freelife/apple/1f4b0.png", "cash", null, 2000],
-  ["Brooch", "jeweled brooch", "freelife/apple/1f48e.png", "cash", null, 1200],
-  ["Top Hat", "silk top hat", "freelife/apple/1f3a9.png", "cash", null, 80],
-  ["Spectacles", "pair of gold spectacles", "freelife/apple/1f453.png", "cash", null, 150],
-  ["Fiddle", "fiddle in a case", "freelife/apple/1f3bb.png", "cash", null, 250],
-  ["Family Bible", "family Bible", "freelife/apple/1f4d6.png", "cash", null, 40],
-  ["Land Deed", "land deed", "freelife/apple/1f4dc.png", "cash", null, 0],
-  ["Love Letter", "sealed love letter", "freelife/apple/1f48c.png", "letter", null, 0],
-  ["Rag Doll", "lost rag doll", "freelife/apple/1f9f8.png", "cash", null, 0],
-  ["Loaded Dice", "pair of loaded dice", "freelife/apple/1f3b2.png", "cash", null, 20],
-  ["Crystal Ball", "fortune teller's crystal ball", "freelife/apple/1f52e.png", "cash", null, 350],
+  [FL_I18N.L("SPIRITS_AND_RIFLE"), "lever-action rifle", "hunt/lever.png", "gun", "lever", 250],
+  [FL_I18N.L("SPIRITS_AND_SHOTGUN"), "double-barrel shotgun", "hunt/shotgun.png", "gun", "shotgun", 200],
+  [FL_I18N.L("SPIRITS_AND_REVOLVER"), L("SPIRITS_AND_LOADED_REVOLVER"), "freelife/apple/1f52b.png", "cash", null, 300],
+  [L("SPIRITS_AND_BOWIE_KNIFE"), L("SPIRITS_AND_BOWIE_KNIFE_2"), "freelife/apple/1f52a.png", "cash", null, 60],
+  [L("SPIRITS_AND_POCKET_WATCH"), L("SPIRITS_AND_GOLD_POCKET_WATCH"), "found/watch-gold.png", "cash", null, 900],
+  [L("SPIRITS_AND_COIN_PURSE"), L("SPIRITS_AND_LEATHER_COIN_PURSE"), "freelife/apple/1f45b.png", "cash", null, 400],
+  [FL_I18N.L("SPIRITS_AND_CARPETBAG"), "carpetbag", "freelife/apple/1f45c.png", "cash", null, 300],
+  [L("SPIRITS_AND_GOLD_NUGGET"), L("SPIRITS_AND_GOLD_NUGGET_2"), "freelife/apple/1faa8.png", "cash", null, 1500],
+  [FL_I18N.L("SPIRITS_AND_GREENBACKS"), L("SPIRITS_AND_ROLL_OF_GREENBACKS"), "freelife/apple/1f4b5.png", "cash", null, 700],
+  [L("SPIRITS_AND_MONEY_SACK"), L("SPIRITS_AND_SACK_OF_SILVER_DOLLARS"), "freelife/apple/1f4b0.png", "cash", null, 2000],
+  [FL_I18N.L("SPIRITS_AND_BROOCH"), L("SPIRITS_AND_JEWELED_BROOCH"), "freelife/apple/1f48e.png", "cash", null, 1200],
+  [L("SPIRITS_AND_TOP_HAT"), L("SPIRITS_AND_SILK_TOP_HAT"), "freelife/apple/1f3a9.png", "cash", null, 80],
+  [FL_I18N.L("SPIRITS_AND_SPECTACLES"), L("SPIRITS_AND_PAIR_OF_GOLD_SPECTACLES"), "freelife/apple/1f453.png", "cash", null, 150],
+  [FL_I18N.L("SPIRITS_AND_FIDDLE"), L("SPIRITS_AND_FIDDLE_IN_A_CASE"), "freelife/apple/1f3bb.png", "cash", null, 250],
+  [L("LIFE_AND_FAMILY_BIBLE"), L("SPIRITS_AND_FAMILY_BIBLE"), "freelife/apple/1f4d6.png", "cash", null, 40],
+  [L("LIFE_AND_LAND_DEED"), L("SPIRITS_AND_LAND_DEED"), "freelife/apple/1f4dc.png", "cash", null, 0],
+  [L("LIFE_AND_LOVE_LETTER"), L("SPIRITS_AND_SEALED_LOVE_LETTER"), "freelife/apple/1f48c.png", "letter", null, 0],
+  [L("LIFE_AND_RAG_DOLL"), L("SPIRITS_AND_LOST_RAG_DOLL"), "freelife/apple/1f9f8.png", "cash", null, 0],
+  [L("SPIRITS_AND_LOADED_DICE"), L("SPIRITS_AND_PAIR_OF_LOADED_DICE"), "freelife/apple/1f3b2.png", "cash", null, 20],
+  [L("SPIRITS_AND_CRYSTAL_BALL"), L("SPIRITS_AND_FORTUNE_TELLER_S_CRYSTAL_BALL"), "freelife/apple/1f52e.png", "cash", null, 350],
 ];
 /** Found vices (old-west era): [name, phrase, image, kind]. */
 const FOUND_OLD_VICE = [
-  ["Whiskey Jug", "jug of whiskey", "freelife/apple/1f943.png", "whiskey"],
-  ["Laudanum", "bottle of laudanum", "freelife/apple/1f9ea.png", "laudanum"],
-  ["Opium Tin", "tin of opium", "freelife/apple/1fa94.png", "opium"],
-  ["Tobacco Plug", "plug of chewing tobacco", "freelife/apple/1f6ac.png", "tobacco"],
+  [L("SPIRITS_AND_WHISKEY_JUG"), L("SPIRITS_AND_JUG_OF_WHISKEY"), "freelife/apple/1f943.png", "whiskey"],
+  [FL_I18N.L("22B_NIGHTLIFE_LAUDANUM"), L("SPIRITS_AND_BOTTLE_OF_LAUDANUM"), "freelife/apple/1f9ea.png", "laudanum"],
+  [L("SPIRITS_AND_OPIUM_TIN"), L("SPIRITS_AND_TIN_OF_OPIUM"), "freelife/apple/1fa94.png", "opium"],
+  [L("SPIRITS_AND_TOBACCO_PLUG"), L("SPIRITS_AND_PLUG_OF_CHEWING_TOBACCO"), "freelife/apple/1f6ac.png", "tobacco"],
 ];
 /** Old-west find: a vice to drink, smoke or pour out, or a valuable item to turn in, keep or sell. */
 function foundItemOld() {
@@ -329,27 +334,27 @@ function foundItemOld() {
   const isVice = state.age >= 13 && chance(0.3);
   const lawman = chance(0.5) ? "sheriff" : "constable";
   const place = any([
-    "On the way home from the general store",
-    "Walking along the wagon road",
-    "Down by the creek",
-    "Behind the livery stable",
-    "Along the railroad tracks",
-    "In the tall grass by the churchyard",
-    "Under the boardwalk on Main Street",
-    "Near the old mill",
+    L("SPIRITS_AND_ON_THE_WAY_HOME_FROM"),
+    L("SPIRITS_AND_WALKING_ALONG_THE_WAGON_ROAD"),
+    L("SPIRITS_AND_DOWN_BY_THE_CREEK"),
+    L("SPIRITS_AND_BEHIND_THE_LIVERY_STABLE"),
+    L("SPIRITS_AND_ALONG_THE_RAILROAD_TRACKS"),
+    L("SPIRITS_AND_IN_THE_TALL_GRASS_BY"),
+    L("SPIRITS_AND_UNDER_THE_BOARDWALK_ON_MAIN"),
+    L("SPIRITS_AND_NEAR_THE_OLD_MILL"),
   ]);
   if (isVice) {
     const [viceName, viceDesc, viceImg, viceKind] = any(FOUND_OLD_VICE);
     const det = /^[aeiou]/.test(viceDesc) ? "an" : "a";
     return jCard({
-      tag: "Citizen",
+      tag: FL_I18N.L("SPIRITS_AND_CITIZEN"),
       iconSrc: viceImg,
       title: viceName,
       surprise: true,
-      lead: `${place}, you find ${det} ${viceDesc}.<br><br>What will you do?`,
+      lead: `${FL_I18N.L("SPIRITS_AND_YOU_FIND", { PLACE: place, DET: det, VICE_DESC: viceDesc })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          `Take it to the ${lawman}`,
+          L("SPIRITS_AND_TAKE_IT_TO_THE", { LAWMAN: lawman }),
           () => {
             fx(
               {
@@ -358,20 +363,20 @@ function foundItemOld() {
               "",
             );
             state.respect = clamp((state.respect ?? 40) + 2);
-            say(`I took ${det} ${viceDesc} I found to the ${lawman}.`);
+            say(L("SPIRITS_AND_I_TOOK_I_FOUND_TO", { DET: det, VICE_DESC: viceDesc, LAWMAN: lawman }));
             notice(
-              "Upstanding citizen",
-              `You handed the ${viceDesc} over to the ${lawman}, who tipped his hat to you.`,
+              L("SPIRITS_AND_UPSTANDING_CITIZEN"),
+              L("SPIRITS_AND_YOU_HANDED_THE_OVER_TO", { VICE_DESC: viceDesc, LAWMAN: lawman }),
             );
           },
         ],
         [
-          viceKind === "tobacco" ? "Take a chaw" : "Take a swig",
+          viceKind === "tobacco" ? L("LIFE_AND_TAKE_A_CHAW") : L("SPIRITS_AND_TAKE_A_SWIG"),
           () => {
             if ((viceKind === "laudanum" || viceKind === "opium") && chance(0.08)) {
-              say(`I took ${det} ${viceDesc} I found.`);
+              say(L("SPIRITS_AND_I_TOOK_I_FOUND", { DET: det, VICE_DESC: viceDesc }));
               return setTimeout(
-                () => die(viceKind === "opium" ? "an opium overdose" : "an overdose of laudanum"),
+                () => die(viceKind === "opium" ? L("SPIRITS_AND_AN_OPIUM_OVERDOSE") : L("SPIRITS_AND_AN_OVERDOSE_OF_LAUDANUM")),
                 300,
               );
             }
@@ -383,25 +388,25 @@ function foundItemOld() {
                 },
                 "",
               );
-              say(`I got caught with ${det} ${viceDesc} I found and was marched to the woodshed.`);
+              say(L("SPIRITS_AND_I_GOT_CAUGHT_WITH_I", { DET: det, VICE_DESC: viceDesc }));
               return notice(
-                "Caught red-handed",
-                `Your ${chance(0.5) ? "father" : "mother"} caught you with the ${viceDesc} and took you straight to the woodshed.`,
+                L("SPIRITS_AND_CAUGHT_RED_HANDED"),
+                L("SPIRITS_AND_YOUR_CAUGHT_YOU_WITH_THE", { VALUE: chance(0.5) ? "father" : "mother", VICE_DESC: viceDesc }),
               );
             }
             const lines = {
-              whiskey: ["You drank until the stars spun.", "You sang loud enough to wake the whole county."],
+              whiskey: [L("SPIRITS_AND_YOU_DRANK_UNTIL_THE_STARS"), L("SPIRITS_AND_YOU_SANG_LOUD_ENOUGH_TO")],
               laudanum: [
-                "A warm, heavy dream settled over you for hours.",
-                "You floated through the afternoon like a cloud.",
+                L("SPIRITS_AND_A_WARM_HEAVY_DREAM_SETTLED"),
+                L("SPIRITS_AND_YOU_FLOATED_THROUGH_THE_AFTERNOON"),
               ],
               opium: [
-                "Strange, slow dreams carried you through the night.",
-                "You lost a whole day to sweet, foggy dreams.",
+                L("SPIRITS_AND_STRANGE_SLOW_DREAMS_CARRIED_YOU"),
+                L("SPIRITS_AND_YOU_LOST_A_WHOLE_DAY"),
               ],
               tobacco: [
-                "You turned green as a frog and spat for an hour.",
-                "Your head spun but you kept it down.",
+                L("SPIRITS_AND_YOU_TURNED_GREEN_AS_A"),
+                L("SPIRITS_AND_YOUR_HEAD_SPUN_BUT_YOU"),
               ],
             }[viceKind];
             fx(
@@ -411,13 +416,13 @@ function foundItemOld() {
               },
               "",
             );
-            say(`I ${viceKind === "tobacco" ? "chewed" : "drank"} ${det} ${viceDesc} I found.`);
-            notice(any(["Feeling queer", "Woozy", "Head spinning"]), any(lines));
+            say(FL_I18N.L("SPIRITS_AND_I_I_FOUND", { VALUE: viceKind === "tobacco" ? "chewed" : "drank", DET: det, VICE_DESC: viceDesc }));
+            notice(any([L("SPIRITS_AND_FEELING_QUEER"), FL_I18N.L("SPIRITS_AND_WOOZY"), L("SPIRITS_AND_HEAD_SPINNING")]), any(lines));
           },
         ],
         [
-          viceKind === "tobacco" ? "Toss it in the creek" : "Pour it out",
-          () => say(`I found ${det} ${viceDesc} and got rid of it.`),
+          viceKind === "tobacco" ? L("SPIRITS_AND_TOSS_IT_IN_THE_CREEK") : L("SPIRITS_AND_POUR_IT_OUT"),
+          () => say(L("SPIRITS_AND_I_FOUND_AND_GOT_RID", { DET: det, VICE_DESC: viceDesc })),
         ],
       ],
     });
@@ -425,14 +430,14 @@ function foundItemOld() {
   const [itemName, desc, img, kind, gunKey, value] = any(FOUND_OLD);
   const article = /^[aeiou]/.test(desc) ? "an" : "a";
   jCard({
-    tag: "Citizen",
+    tag: FL_I18N.L("SPIRITS_AND_CITIZEN"),
     iconSrc: img,
     title: itemName,
     surprise: true,
-    lead: `${place}, you find ${article} ${desc}.<br><br>What will you do?`,
+    lead: `${FL_I18N.L("SPIRITS_AND_YOU_FIND_2", { PLACE: place, ARTICLE: article, DESC: desc })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
       [
-        `Take it to the ${lawman}`,
+        L("SPIRITS_AND_TAKE_IT_TO_THE", { LAWMAN: lawman }),
         () => {
           const reward = value && chance(0.6) ? ep(rint(1, 4) * 25) : 0;
           if (reward) {
@@ -447,19 +452,19 @@ function foundItemOld() {
           );
           state.respect = clamp((state.respect ?? 40) + 2);
           say(
-            `I turned in ${article} ${desc} I found to the ${lawman}.${reward ? ` The owner gave me a ${usd(reward)} reward.` : ""}`,
+            L("SPIRITS_AND_I_TURNED_IN_I_FOUND", { ARTICLE: article, DESC: desc, LAWMAN: lawman, VALUE: reward ? FL_I18N.L("SPIRITS_AND_THE_OWNER_GAVE_ME_A", { USD: usd(reward) }) : "" }),
           );
           notice(
-            "Honest as the day is long",
-            `You turned the ${desc} in to the ${lawman}.${reward ? `<br><br>The owner came by and gave you a ${usd(reward)} reward for your honesty!` : " He thanked you kindly."}`,
+            L("SPIRITS_AND_HONEST_AS_THE_DAY_IS"),
+            L("SPIRITS_AND_YOU_TURNED_THE_IN_TO", { DESC: desc, LAWMAN: lawman, VALUE: reward ? `<br><br>${FL_I18N.L("SPIRITS_AND_THE_OWNER_CAME_BY_AND", { USD: usd(reward) })}` : FL_I18N.L("SPIRITS_AND_HE_THANKED_YOU_KINDLY") }),
           );
         },
       ],
       [
         {
-          gun: "Keep it",
-          letter: "Read it",
-          cash: "Keep it",
+          gun: L("FAMILY_EVENTS_KEEP_IT"),
+          letter: L("SPIRITS_AND_READ_IT"),
+          cash: L("FAMILY_EVENTS_KEEP_IT"),
         }[kind],
         () => {
           if (kind === "letter") {
@@ -469,22 +474,22 @@ function foundItemOld() {
               },
               "",
             );
-            say("I found a sealed love letter and read it.");
+            say(L("SPIRITS_AND_I_FOUND_A_SEALED_LOVE"));
             return notice(
-              "Scandalous!",
+              FL_I18N.L("SPIRITS_AND_SCANDALOUS"),
               any([
-                "It was from the parson's wife, and it was not addressed to the parson.",
-                "It was a heartfelt proposal of marriage, signed only with an initial.",
-                "It was full of poetry so bad you laughed until you cried.",
+                L("SPIRITS_AND_IT_WAS_FROM_THE_PARSON"),
+                L("SPIRITS_AND_IT_WAS_A_HEARTFELT_PROPOSAL"),
+                L("SPIRITS_AND_IT_WAS_FULL_OF_POETRY"),
               ]),
             );
           }
           if (kind === "gun") {
             if (state.age < 12) {
-              say(`I found ${article} ${desc}, but Father took it away from me.`);
+              say(L("SPIRITS_AND_I_FOUND_BUT_FATHER_TOOK", { ARTICLE: article, DESC: desc }));
               return notice(
-                "Not for children",
-                `Father took the ${desc} away and hung it over the fireplace until you're older.`,
+                L("SPIRITS_AND_NOT_FOR_CHILDREN"),
+                L("SPIRITS_AND_FATHER_TOOK_THE_AWAY_AND", { DESC: desc }),
               );
             }
             if (!hasGun(gunKey)) {
@@ -492,19 +497,19 @@ function foundItemOld() {
               const ammoType = gunOf(gunKey).cls;
               (state.ammo ||= {})[ammoType] = ammoOf(ammoType) + rint(3, 10);
               play("gunCock");
-              say(`I found ${article} ${desc} and kept it.`);
+              say(L("SPIRITS_AND_I_FOUND_AND_KEPT_IT", { ARTICLE: article, DESC: desc }));
               return notice(
-                "Finders keepers",
-                `The ${desc} is yours now, along with a few rounds still in it.`,
+                L("SPIRITS_AND_FINDERS_KEEPERS"),
+                L("SPIRITS_AND_THE_IS_YOURS_NOW_ALONG", { DESC: desc }),
               );
             }
             const price = ep(value);
             state.money += price;
             renderStats();
-            say(`I found ${article} ${desc} and sold it to the gunsmith for ${usd(price)}.`);
+            say(L("SPIRITS_AND_I_FOUND_AND_SOLD_IT", { ARTICLE: article, DESC: desc, USD: usd(price) }));
             return notice(
-              "Sold to the gunsmith",
-              `You already have one, so you sold the ${desc} to the gunsmith for ${usd(price)}.`,
+              L("SPIRITS_AND_SOLD_TO_THE_GUNSMITH"),
+              L("SPIRITS_AND_YOU_ALREADY_HAVE_ONE_SO", { DESC: desc, USD: usd(price) }),
             );
           }
           const reward = value ? ep(rint(Math.round(value * 0.4), value)) : 0;
@@ -512,18 +517,18 @@ function foundItemOld() {
             state.money += reward;
             renderStats();
           }
-          say(`I kept ${article} ${desc} I found.${reward ? ` It fetched ${usd(reward)}.` : ""}`);
+          say(L("SPIRITS_AND_I_KEPT_I_FOUND", { ARTICLE: article, DESC: desc, VALUE: reward ? FL_I18N.L("SPIRITS_AND_IT_FETCHED", { USD: usd(reward) }) : "" }));
           notice(
-            "Finders keepers",
+            L("SPIRITS_AND_FINDERS_KEEPERS"),
             reward
-              ? `You sold the ${desc} for ${usd(reward)}.`
+              ? L("SPIRITS_AND_YOU_SOLD_THE_FOR", { DESC: desc, USD: usd(reward) })
               : itemName === "Land Deed"
-                ? "The deed was for a swamp three counties over. Worthless."
-                : `The ${desc} wasn't worth a plugged nickel, but you kept it anyway.`,
+                ? L("SPIRITS_AND_THE_DEED_WAS_FOR_A")
+                : L("SPIRITS_AND_THE_WASN_T_WORTH_A", { DESC: desc }),
           );
         },
       ],
-      ["Leave it alone", () => say(`I found ${article} ${desc} and left it alone.`)],
+      [L("MILEV_RESCUESWIMMERS_LEAVE_IT_ALONE"), () => say(L("SPIRITS_AND_I_FOUND_AND_LEFT_IT", { ARTICLE: article, DESC: desc }))],
     ],
   });
 }
@@ -536,7 +541,7 @@ function foundItem() {
   const isDrug = state.age >= 13 && chance(0.35);
   const [itemName, desc, img, kind] = any(isDrug ? FOUND_DRUGS : FOUND_ITEMS);
   const article = /^[aeiou]/.test(desc) ? "an" : "a";
-  const spot = any(["On your walk", "While on your walk", "Walking through the park", "On your way home"]);
+  const spot = any([L("SPIRITS_AND_ON_YOUR_WALK"), L("SPIRITS_AND_WHILE_ON_YOUR_WALK"), L("SPIRITS_AND_WALKING_THROUGH_THE_PARK"), L("SPIRITS_AND_ON_YOUR_WAY_HOME")]);
   const turnIn = () => {
     const reward = isDrug ? rint(1, 5) * 100 : rint(0, 4) * 50;
     if (reward) {
@@ -550,45 +555,45 @@ function foundItem() {
       "",
     );
     say(
-      `I turned in ${article} ${desc} I found to the police.${reward ? ` They gave me a ${usd(reward)} reward.` : ""}`,
+      L("SPIRITS_AND_I_TURNED_IN_I_FOUND_2", { ARTICLE: article, DESC: desc, VALUE: reward ? FL_I18N.L("SPIRITS_AND_THEY_GAVE_ME_A_REWARD", { USD: usd(reward) }) : "" }),
     );
     notice(
-      isDrug ? "Model citizen" : "Good Samaritan",
-      `You turned the ${desc} in to the police.${reward ? `<br><br>They thanked you with a ${usd(reward)} reward for your honesty!` : " They thanked you for your honesty."}`,
+      isDrug ? L("SPIRITS_AND_MODEL_CITIZEN") : L("SPIRITS_AND_GOOD_SAMARITAN"),
+      L("SPIRITS_AND_YOU_TURNED_THE_IN_TO_2", { DESC: desc, VALUE: reward ? `<br><br>${FL_I18N.L("SPIRITS_AND_THEY_THANKED_YOU_WITH_A", { USD: usd(reward) })}` : FL_I18N.L("SPIRITS_AND_THEY_THANKED_YOU_FOR_YOUR") }),
     );
   };
   jCard({
-    tag: "Citizen",
+    tag: FL_I18N.L("SPIRITS_AND_CITIZEN"),
     iconSrc: "found/eyes.png",
     title: itemName,
     surprise: true,
-    lead: `${spot}, you find ${article} ${desc}.<br><br>What will you do?`,
+    lead: `${FL_I18N.L("SPIRITS_AND_YOU_FIND_3", { SPOT: spot, ARTICLE: article, DESC: desc })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: isDrug
       ? [
-          ["Turn it in", turnIn],
+          [L("MILEV_GREENBERETS_TURN_IT_IN"), turnIn],
           [
-            "Consume it",
+            L("SPIRITS_AND_CONSUME_IT"),
             () => {
               const roll = Math.random();
               // 12% overdose, then 20% caught by the police, otherwise a high.
               if (roll < 0.12) {
-                say(`I consumed ${article} ${desc} I found on the street.`);
+                say(L("SPIRITS_AND_I_CONSUMED_I_FOUND_ON", { ARTICLE: article, DESC: desc }));
                 return setTimeout(
                   () =>
                     die(
                       {
-                        pills: "a pill overdose",
-                        weed: "a drug overdose",
-                        heroin: "a heroin overdose",
-                        shrooms: "a bad mushroom trip",
-                        cocaine: "a cocaine overdose",
+                        pills: L("SPIRITS_AND_A_PILL_OVERDOSE"),
+                        weed: L("LIFE_AND_A_DRUG_OVERDOSE"),
+                        heroin: L("SPIRITS_AND_A_HEROIN_OVERDOSE"),
+                        shrooms: L("SPIRITS_AND_A_BAD_MUSHROOM_TRIP"),
+                        cocaine: L("SPIRITS_AND_A_COCAINE_OVERDOSE"),
                       }[kind],
                     ),
                   300,
                 );
               } else if (roll < 0.32 && state.age >= 13) {
-                say(`I was caught consuming ${article} ${desc} I found on the street.`);
-                return setTimeout(() => arrest("drug possession"), 300);
+                say(L("SPIRITS_AND_I_WAS_CAUGHT_CONSUMING_I", { ARTICLE: article, DESC: desc }));
+                return setTimeout(() => arrest(L("SPIRITS_AND_DRUG_POSSESSION")), 300);
               } else {
                 fx(
                   {
@@ -597,21 +602,21 @@ function foundItem() {
                   },
                   "",
                 );
-                say(`I consumed ${article} ${desc} I found on the street.`);
+                say(L("SPIRITS_AND_I_CONSUMED_I_FOUND_ON", { ARTICLE: article, DESC: desc }));
                 notice(
-                  any(["Trippy", "What a rush", "Seeing colors"]),
-                  `You consumed the ${desc}. ${any(["The walls started breathing.", "You felt amazing for a few hours.", "Everything was hilarious for a while."])}`,
+                  any([FL_I18N.L("SPIRITS_AND_TRIPPY"), L("LIFE_AND_WHAT_A_RUSH"), L("SPIRITS_AND_SEEING_COLORS")]),
+                  L("SPIRITS_AND_YOU_CONSUMED_THE", { DESC: desc, ANY: any([L("SPIRITS_AND_THE_WALLS_STARTED_BREATHING"), L("SPIRITS_AND_YOU_FELT_AMAZING_FOR_A"), L("SPIRITS_AND_EVERYTHING_WAS_HILARIOUS_FOR_A")]) }),
                 );
                 return;
               }
             },
           ],
-          ["Leave it alone", () => say(`I found ${article} ${desc} and left it alone.`)],
+          [L("MILEV_RESCUESWIMMERS_LEAVE_IT_ALONE"), () => say(L("SPIRITS_AND_I_FOUND_AND_LEFT_IT", { ARTICLE: article, DESC: desc }))],
         ]
       : [
-          ["Turn it in", turnIn],
+          [L("MILEV_GREENBERETS_TURN_IT_IN"), turnIn],
           [
-            "Keep it, it's mine now",
+            L("SPIRITS_AND_KEEP_IT_IT_S_MINE"),
             () => {
               const reward =
                 itemName === "Gold Watch"
@@ -624,17 +629,17 @@ function foundItem() {
                 renderStats();
               }
               say(
-                `I kept ${article} ${desc} I found.${reward ? ` It ${/Watch|Phone/.test(itemName) ? "was worth" : "contained"} ${usd(reward)}.` : ""}`,
+                L("SPIRITS_AND_I_KEPT_I_FOUND", { ARTICLE: article, DESC: desc, VALUE: reward ? ` It ${/Watch|Phone/.test(itemName) ? L("SPIRITS_AND_WAS_WORTH") : "contained"} ${usd(reward)}.` : "" }),
               );
               notice(
-                "I saw it, I wanted it, I took it",
+                L("SPIRITS_AND_I_SAW_IT_I_WANTED"),
                 reward
-                  ? `The ${desc} ${/Watch|Phone/.test(itemName) ? "was worth" : "contained"} ${usd(reward)}.`
-                  : `The ${desc} was empty.`,
+                  ? FL_I18N.L("SPIRITS_AND_THE", { DESC: desc, L: /Watch|Phone/.test(itemName) ? L("SPIRITS_AND_WAS_WORTH") : "contained", USD: usd(reward) })
+                  : L("SPIRITS_AND_THE_WAS_EMPTY", { DESC: desc }),
               );
             },
           ],
-          ["Leave it alone", () => say(`I found ${article} ${desc} and left it alone.`)],
+          [L("MILEV_RESCUESWIMMERS_LEAVE_IT_ALONE"), () => say(L("SPIRITS_AND_I_FOUND_AND_LEFT_IT", { ARTICLE: article, DESC: desc }))],
         ],
   });
 }
@@ -645,38 +650,38 @@ function foundItem() {
 const FEUD_JOBS = [
   "rapper",
   "actor",
-  "pop star",
+  L("ROYALTY_AND_POP_STAR"),
   "supermodel",
-  "reality star",
+  L("ROYALTY_AND_REALITY_STAR"),
   "comedian",
-  "talk show host",
-  "rock star",
+  L("SPIRITS_AND_TALK_SHOW_HOST"),
+  L("ROYALTY_AND_ROCK_STAR"),
   "YouTuber",
 ];
 const FEUD_INSULTS = [
-  "an untalented pumpkinhead",
-  "a washed-up nobody",
-  "a walking participation trophy",
-  "a human sleeping pill",
-  "a glorified potato",
-  "the human version of a wet sock",
-  "a total clown",
-  "a one-hit wonder",
+  L("SPIRITS_AND_AN_UNTALENTED_PUMPKINHEAD"),
+  L("SPIRITS_AND_A_WASHED_UP_NOBODY"),
+  L("SPIRITS_AND_A_WALKING_PARTICIPATION_TROPHY"),
+  L("SPIRITS_AND_A_HUMAN_SLEEPING_PILL"),
+  L("SPIRITS_AND_A_GLORIFIED_POTATO"),
+  L("SPIRITS_AND_THE_HUMAN_VERSION_OF_A"),
+  L("SPIRITS_AND_A_TOTAL_CLOWN"),
+  L("SPIRITS_AND_A_ONE_HIT_WONDER"),
 ];
 const FEUD_PLACES = [
-  "in a radio interview",
-  "on a late-night talk show",
-  "in a viral tweet",
-  "during a red carpet interview",
-  "on a podcast",
+  L("SPIRITS_AND_IN_A_RADIO_INTERVIEW"),
+  L("SPIRITS_AND_ON_A_LATE_NIGHT_TALK"),
+  L("SPIRITS_AND_IN_A_VIRAL_TWEET"),
+  L("SPIRITS_AND_DURING_A_RED_CARPET_INTERVIEW"),
+  L("SPIRITS_AND_ON_A_PODCAST"),
 ];
 const FEUD_BACK = [
-  "an overpaid cockalorum",
-  "a talentless hack",
-  "a thirsty clout chaser",
-  "a has-been",
-  "a walking airhorn",
-  "a bargain-bin celebrity",
+  L("SPIRITS_AND_AN_OVERPAID_COCKALORUM"),
+  L("ROYALTY_AND_A_TALENTLESS_HACK"),
+  L("SPIRITS_AND_A_THIRSTY_CLOUT_CHASER"),
+  L("SPIRITS_AND_A_HAS_BEEN"),
+  L("SPIRITS_AND_A_WALKING_AIRHORN"),
+  L("SPIRITS_AND_A_BARGAIN_BIN_CELEBRITY"),
 ];
 /** Random event: a famous person insults you in public. You can answer back or ignore it. */
 function celebrityFeud() {
@@ -689,21 +694,21 @@ function celebrityFeud() {
     renderStats();
   };
   jCard({
-    tag: "Fame",
+    tag: FL_I18N.L("SETUP_AND_FAME"),
     iconSrc: "emoji/1f92c.png",
-    title: "Celebrity Feud",
+    title: L("SPIRITS_AND_CELEBRITY_FEUD"),
     surprise: true,
-    lead: `The famous ${job}, ${celeb.full}, mentioned you were ${any(FEUD_INSULTS)} ${any(FEUD_PLACES)}.<br><br>What will you do?`,
+    lead: `${FL_I18N.L("SPIRITS_AND_THE_FAMOUS_MENTIONED_YOU_WERE", { JOB: job, FULL: celeb.full, ANY: any(FEUD_INSULTS), ANY_2: any(FEUD_PLACES) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
       [
-        "Return the insult",
+        L("SPIRITS_AND_RETURN_THE_INSULT"),
         () => {
           const insult = any(FEUD_BACK);
           const venue = any([
-            "in an award acceptance speech",
-            "on live TV",
-            "in a diss track",
-            "on social media",
+            L("SPIRITS_AND_IN_AN_AWARD_ACCEPTANCE_SPEECH"),
+            L("SPIRITS_AND_ON_LIVE_TV"),
+            L("SPIRITS_AND_IN_A_DISS_TRACK"),
+            L("SPIRITS_AND_ON_SOCIAL_MEDIA"),
           ]);
           if (chance(0.5)) {
             shiftFame(-rint(6, 15));
@@ -711,13 +716,13 @@ function celebrityFeud() {
             shiftFame(+rint(4, 10));
           }
           say(
-            `The famous ${job}, ${celeb.full}, called me names, so I called ${pronoun} ${insult} ${venue}.`,
+            L("SPIRITS_AND_THE_FAMOUS_CALLED_ME_NAMES", { JOB: job, FULL: celeb.full, PRONOUN: pronoun, INSULT: insult, VENUE: venue }),
           );
-          notice("Oh yeah?", `You called ${pronoun} ${insult} ${venue}.`);
+          notice(L("SPIRITS_AND_OH_YEAH"), L("SPIRITS_AND_YOU_CALLED", { PRONOUN: pronoun, INSULT: insult, VENUE: venue }));
         },
       ],
       [
-        `Ignore ${pronoun}`,
+        FL_I18N.L("ROYALTY_AND_IGNORE_2", { PRONOUN: pronoun }),
         () => {
           const roll = Math.random();
           if (roll < 0.15) {
@@ -725,7 +730,7 @@ function celebrityFeud() {
           } else if (roll < 0.3) {
             shiftFame(+rint(1, 4));
           }
-          say(`I ignored the famous ${job}, ${celeb.full}, who insulted me.`);
+          say(L("SPIRITS_AND_I_IGNORED_THE_FAMOUS_WHO", { JOB: job, FULL: celeb.full }));
         },
       ],
     ],
@@ -741,13 +746,13 @@ ageBtnEl.addEventListener("click", () =>
       return;
     }
     const happiness = state.stats.Happiness;
-    if (hasIll("Anxiety")) {
+    if (hasIll(FL_I18N.L("HEALTH_AND_ANXIETY"))) {
       if (happiness < 60 || ills().find((ill) => ill.name === "Anxiety").inherited) {
         return;
       }
       state.ills = ills().filter((ill) => ill.name !== "Anxiety");
-      say("I got my happiness back and recovered from anxiety.");
-      return queuePopup(() => curedCard("You are no longer suffering from anxiety."));
+      say(L("SPIRITS_AND_I_GOT_MY_HAPPINESS_BACK"));
+      return queuePopup(() => curedCard(L("SPIRITS_AND_YOU_ARE_NO_LONGER_SUFFERING")));
     }
     if (happiness < 30 ? chance(0.6) : happiness < 45 && chance(0.2)) {
       queuePopup(anxietyEvent);
@@ -778,7 +783,7 @@ SND.curse = new Audio("sounds/a16_sndCurse.wav");
 // 6. PRAYER AND THE HEIRLOOM BUTTON
 // =================================================================================================
 /** Prayer wishes. The order matches the wish dropdown. */
-const PRAY_WISHES = ["Wealth", "General", "Happiness", "Health", "Love", "Fertility"];
+const PRAY_WISHES = [FL_I18N.L("HOUSING_CARS_WEALTH"), FL_I18N.L("JOBS_GENERAL"), FL_I18N.L("LIFE_EVENTS_HAPPINESS"), FL_I18N.L("KID_EVENTS_HEALTH"), FL_I18N.L("RELATIONSHIPS_AND_LOVE"), FL_I18N.L("RELATIONSHIPS_AND_FERTILITY")];
 const heirIco = heirBtn.querySelector("img");
 const heirTxt = heirBtn.querySelector("span");
 /** True while the Pray button is showing instead of the heirloom button. */
@@ -796,13 +801,13 @@ function showPrayOffer(show) {
     heirBtn.classList.remove("hide");
     heirBtn.classList.add("praying");
     heirIco.src = "ui/rightButtonPrayIcon.png";
-    heirTxt.textContent = "Pray";
+    heirTxt.textContent = FL_I18N.L("GAME_HTML_PRAY");
   } else {
     state.prayOffer;
     state.prayOffer = null;
     heirBtn.classList.remove("praying");
     heirIco.src = "heirloom/ui-multiPurposeHeirloomIcon.png";
-    heirTxt.textContent = "New Heirloom!";
+    heirTxt.textContent = L("SPIRITS_AND_NEW_HEIRLOOM");
     heirBtn.classList.toggle("hide", !heirReady());
   }
 }
@@ -812,7 +817,7 @@ function prayCard() {
     return;
   }
   jCard({
-    tag: "You",
+    tag: FL_I18N.L("JOBS_AND_YOU"),
     person: {
       name:
         state.royal && !state.royal.abdicated
@@ -823,18 +828,18 @@ function prayCard() {
       age: state.age,
     },
     iconSrc: "act/pray.png",
-    title: "Pray",
+    title: FL_I18N.L("GAME_HTML_PRAY"),
     close: true,
-    lead: `Pray to the NaBlooLife devs today!<label class="hr-lab" style="text-align:left;margin-top:16px">Pick your wish:</label><div class="hr-sel"><select id="praySel">${PRAY_WISHES.map((wish) => `<option>${wish}</option>`).join("")}</select></div>`,
+    lead: `${FL_I18N.L("SPIRITS_AND_PRAY_TO_THE_NABLOOLIFE_DEVS")}<label class="hr-lab" style="text-align:left;margin-top:16px">${FL_I18N.L("SPIRITS_AND_PICK_YOUR_WISH")}</label><div class="hr-sel"><select id="praySel">${PRAY_WISHES.map((wish) => `<option>${wish}</option>`).join("")}</select></div>`,
     choices: [
       [
-        '<img src="heirloom/ui-video.png" alt="" style="height:20px;vertical-align:-4px;margin-right:8px">Pray to the BitLife devs',
-        () => answerPrayer(document.getElementById("praySel")?.value || "General"),
+        `<img src="heirloom/ui-video.png" alt="" style="height:20px;vertical-align:-4px;margin-right:8px">${FL_I18N.L("SPIRITS_AND_PRAY_TO_THE_BITLIFE_DEVS")}`,
+        () => answerPrayer(document.getElementById("praySel")?.value || FL_I18N.L("JOBS_GENERAL")),
         "dark",
       ],
       [
-        "Curse them instead",
-        () => iosConfirm("Confirm", "Are you sure you want to curse the NaBlooLife devs?", curseDevs),
+        L("SPIRITS_AND_CURSE_THEM_INSTEAD"),
+        () => iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("SPIRITS_AND_ARE_YOU_SURE_YOU_WANT_2"), curseDevs),
       ],
     ],
   });
@@ -847,14 +852,14 @@ function prayCard() {
 function answerPrayer(wish) {
   showPrayOffer(false);
   if (state.prayedAt === state.age) {
-    say("I prayed to the NaBlooLife devs again, but they were done listening for the year.");
-    return notice("Unanswered prayers", "The NaBlooLife devs already answered your prayers this year.");
+    say(L("SPIRITS_AND_I_PRAYED_TO_THE_NABLOOLIFE"));
+    return notice(L("SPIRITS_AND_UNANSWERED_PRAYERS"), L("SPIRITS_AND_THE_NABLOOLIFE_DEVS_ALREADY_ANSWERED"));
   }
   state.prayedAt = state.age;
-  say(`I prayed to the NaBlooLife devs for ${wish === "General" ? "a better life" : wish.toLowerCase()}.`);
+  say(L("SPIRITS_AND_I_PRAYED_TO_THE_NABLOOLIFE_2", { VALUE: wish === "General" ? L("SPIRITS_AND_A_BETTER_LIFE") : wish.toLowerCase() }));
   // 30% of prayers go unanswered.
   if (!chance(0.7)) {
-    return notice("Unanswered prayers", "The NaBlooLife devs didn't answer your prayers.");
+    return notice(L("SPIRITS_AND_UNANSWERED_PRAYERS"), L("SPIRITS_AND_THE_NABLOOLIFE_DEVS_DIDN_T"));
   }
   const stats = state.stats;
   const boost = () => rint(10, 25);
@@ -862,40 +867,40 @@ function answerPrayer(wish) {
     Wealth: () => {
       const money = rint(5, 50) * (state.age >= 18 ? 1000 : 100);
       state.money += money;
-      return `The NaBlooLife devs blessed you with ${usd(money)}!`;
+      return L("SPIRITS_AND_THE_NABLOOLIFE_DEVS_BLESSED_YOU", { USD: usd(money) });
     },
     General: () => {
       for (const stat in stats) {
         stats[stat] = clamp(stats[stat] + rint(3, 8));
       }
-      return "You feel better about everything.";
+      return L("SPIRITS_AND_YOU_FEEL_BETTER_ABOUT_EVERYTHING");
     },
     Happiness: () => {
       stats.Happiness = clamp(stats.Happiness + boost());
-      return "You feel a wave of happiness wash over you.";
+      return L("SPIRITS_AND_YOU_FEEL_A_WAVE_OF");
     },
     Health: () => {
       stats.Health = clamp(stats.Health + boost());
-      return "You feel healthier than you have in years.";
+      return L("SPIRITS_AND_YOU_FEEL_HEALTHIER_THAN_YOU");
     },
     Love: () => {
       const lover = state.lovers.find((candidate) => candidate.main) || state.lovers[0];
       if (lover) {
         lover.rel = clamp(lover.rel + boost());
-        return `You and ${lover.first} feel closer than ever.`;
+        return L("SPIRITS_AND_YOU_AND_FEEL_CLOSER_THAN", { FIRST: lover.first });
       } else {
         stats.Happiness = clamp(stats.Happiness + rint(3, 8));
-        return "You feel like love is just around the corner.";
+        return L("SPIRITS_AND_YOU_FEEL_LIKE_LOVE_IS");
       }
     },
     Fertility: () => {
       state.attrs = state.attrs || {};
       state.attrs.Fertility = clamp((state.attrs.Fertility ?? 50) + boost());
-      return "You feel more fertile than ever.";
+      return L("SPIRITS_AND_YOU_FEEL_MORE_FERTILE_THAN");
     },
   }[wish]();
   renderStats();
-  notice("Answered prayers", effects);
+  notice(L("SPIRITS_AND_ANSWERED_PRAYERS"), effects);
 }
 // =================================================================================================
 // 7. CURSING THE DEVS AND PRAYER OFFERS
@@ -922,9 +927,9 @@ function curseDevs() {
   showPrayOffer(false);
   say(
     any([
-      "I cursed the NaBlooLife devs and spat at the ground.",
-      "I cursed the NaBlooLife devs at the top of my lungs.",
-      "While at a hockey game, I thought about the NaBlooLife devs and spat at the ground.",
+      L("SPIRITS_AND_I_CURSED_THE_NABLOOLIFE_DEVS"),
+      L("SPIRITS_AND_I_CURSED_THE_NABLOOLIFE_DEVS_2"),
+      L("SPIRITS_AND_WHILE_AT_A_HOCKEY_GAME"),
     ]),
   );
   devStrike();
@@ -934,17 +939,17 @@ function curseDevs() {
   if (roll < 0.35 && state.money > 0) {
     const taken = Math.round(state.money * (0.3 + Math.random() * 0.7));
     state.money -= taken;
-    say(`The NaBlooLife devs took ${usd(taken)} from me.`);
-    note = `<br><br>The devs took ${usd(taken)} from your bank account.`;
+    say(L("SPIRITS_AND_THE_NABLOOLIFE_DEVS_TOOK_FROM", { USD: usd(taken) }));
+    note = `<br><br>${FL_I18N.L("SPIRITS_AND_THE_DEVS_TOOK_FROM_YOUR", { USD: usd(taken) })}`;
   } else if (roll < 0.6) {
     for (const stat in state.stats) {
       state.stats[stat] = rint(0, 12);
     }
-    say("The NaBlooLife devs wrecked my life.");
-    note = "<br><br>The devs struck back and wrecked all of your stats.";
+    say(L("SPIRITS_AND_THE_NABLOOLIFE_DEVS_WRECKED_MY"));
+    note = `<br><br>${FL_I18N.L("SPIRITS_AND_THE_DEVS_STRUCK_BACK_AND")}`;
   }
   renderStats();
-  setTimeout(() => notice("How the turns have tabled", `You cursed the NaBlooLife devs!${note}`), 1900);
+  setTimeout(() => notice(L("SPIRITS_AND_HOW_THE_TURNS_HAVE_TABLED"), L("SPIRITS_AND_YOU_CURSED_THE_NABLOOLIFE_DEVS", { NOTE: note })), 1900);
 }
 /** The heirloom button opens the prayer card while a prayer offer is showing. */
 heirBtn.addEventListener(
@@ -1000,20 +1005,20 @@ const ghostlyCard = () => {
 };
 /** Random phenomena (texts) for a haunted home. */
 const PHENOMENA = [
-  "While heading to bed after your nightly routine, you sense an icy chill running up the back of your neck. Your hair follicles sharpen as the room gets noticeably colder.",
-  "You hear slow footsteps pacing the hallway outside your bedroom, but nobody else is home.",
-  "Every door in the house slams shut at the same time while you are eating dinner.",
-  "The rocking chair in the corner of your living room starts rocking on its own.",
-  "You wake up at 3 AM to the sound of someone humming a lullaby in the attic.",
-  'Your bathroom mirror fogs up and the words "GET OUT" appear on the glass.',
+  L("SPIRITS_AND_WHILE_HEADING_TO_BED_AFTER"),
+  L("SPIRITS_AND_YOU_HEAR_SLOW_FOOTSTEPS_PACING"),
+  L("SPIRITS_AND_EVERY_DOOR_IN_THE_HOUSE"),
+  L("SPIRITS_AND_THE_ROCKING_CHAIR_IN_THE"),
+  L("SPIRITS_AND_YOU_WAKE_UP_AT_3"),
+  L("SPIRITS_AND_YOUR_BATHROOM_MIRROR_FOGS_UP"),
 ];
 /** Random apparitions (texts) for a ghost encounter. */
 const APPARITIONS = [
-  "A raven-haired female specter thinly cloaked in diaphanous lace suddenly appears, tiptoeing toward you with a seductive gaze.",
-  "A headless figure in a tattered suit drifts through the wall and points at you.",
-  "A pale little girl clutching a doll appears at the foot of your bed and giggles.",
-  "A translucent old man in a nightgown floats down the staircase, moaning your name.",
-  "A shadowy monk with glowing eyes rises out of the floorboards in front of you.",
+  L("SPIRITS_AND_A_RAVEN_HAIRED_FEMALE_SPECTER"),
+  L("SPIRITS_AND_A_HEADLESS_FIGURE_IN_A"),
+  L("SPIRITS_AND_A_PALE_LITTLE_GIRL_CLUTCHING"),
+  L("SPIRITS_AND_A_TRANSLUCENT_OLD_MAN_IN"),
+  L("SPIRITS_AND_A_SHADOWY_MONK_WITH_GLOWING"),
 ];
 /** The first property that has ghosts, or undefined. */
 const hauntedHome = () => state.props.find((prop) => isHaunted(prop) && ensureGhosts(prop).length);
@@ -1024,14 +1029,14 @@ function phenomena() {
     SND.paranormal.currentTime = 0;
     SND.paranormal.play().catch(() => {});
     jCard({
-      tag: "Paranormal",
+      tag: FL_I18N.L("SPIRITS_AND_PARANORMAL"),
       iconSrc: "found/cold-face.png",
-      title: "Phenomena",
+      title: FL_I18N.L("SPIRITS_AND_PHENOMENA"),
       surprise: true,
-      lead: `${any(PHENOMENA)}<br><br>What will you do?`,
+      lead: `${any(PHENOMENA)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "Hide",
+          FL_I18N.L("SPIRITS_AND_HIDE"),
           () => {
             fx(
               {
@@ -1039,17 +1044,17 @@ function phenomena() {
               },
               "",
             );
-            say("I hid under the covers until morning after something creepy happened in my house.");
+            say(L("SPIRITS_AND_I_HID_UNDER_THE_COVERS"));
           },
         ],
-        ["Investigate", () => setTimeout(() => encounter(house), 120)],
+        [FL_I18N.L("MILEV_GENERAL_INVESTIGATE"), () => setTimeout(() => encounter(house), 120)],
         [
-          "Think nothing of it",
+          L("LIFE_AND_THINK_NOTHING_OF_IT"),
           () => {
             if (chance(0.4)) {
               return setTimeout(() => encounter(house), 120);
             }
-            say("Something creepy happened in my house, but I thought nothing of it.");
+            say(L("SPIRITS_AND_SOMETHING_CREEPY_HAPPENED_IN_MY"));
           },
         ],
       ],
@@ -1072,54 +1077,54 @@ function encounter(house) {
     notice(title, text, schizoCheck);
   };
   jCard({
-    tag: "Paranormal",
+    tag: FL_I18N.L("SPIRITS_AND_PARANORMAL"),
     iconSrc: "ghost/ghost.png",
-    title: "Encounter",
+    title: FL_I18N.L("SPIRITS_AND_ENCOUNTER"),
     surprise: true,
-    lead: `${any(APPARITIONS)}<br><br>What will you do?`,
-    bars: [["Your Terror", terror, "#b3261e"]],
+    lead: `${any(APPARITIONS)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+    bars: [[L("SPIRITS_AND_YOUR_TERROR"), terror, "#b3261e"]],
     choices: [
       [
-        "Ask it to leave me alone",
+        L("SPIRITS_AND_ASK_IT_TO_LEAVE_ME"),
         () =>
           outcome(
-            "To the Boohamas with you",
-            "You begged it to leave you alone.<br><br>It vanished as quickly as it appeared.",
-            "I encountered a ghost and begged it to leave me alone.",
+            L("SPIRITS_AND_TO_THE_BOOHAMAS_WITH_YOU"),
+            `${FL_I18N.L("SPIRITS_AND_YOU_BEGGED_IT_TO_LEAVE")}<br><br>${FL_I18N.L("SPIRITS_AND_IT_VANISHED_AS_QUICKLY_AS")}`,
+            L("SPIRITS_AND_I_ENCOUNTERED_A_GHOST_AND"),
             {
               Happiness: -rint(1, 4),
             },
           ),
       ],
       [
-        "Insult it",
+        L("SPIRITS_AND_INSULT_IT"),
         () =>
           chance(0.5)
             ? outcome(
-                "Poltergeist!",
-                "You insulted the ghost. It shrieked and hurled a lamp at your head!",
-                "I insulted a ghost and it threw a lamp at me.",
+                FL_I18N.L("SPIRITS_AND_POLTERGEIST"),
+                L("SPIRITS_AND_YOU_INSULTED_THE_GHOST_IT"),
+                L("SPIRITS_AND_I_INSULTED_A_GHOST_AND"),
                 {
                   Health: -rint(3, 10),
                   Happiness: -rint(2, 5),
                 },
               )
             : outcome(
-                "Ghosted",
-                "You insulted the ghost. It looked hurt and faded away.",
-                "I insulted a ghost until it faded away.",
+                FL_I18N.L("RELATIONSHIPS_AND_GHOSTED"),
+                L("SPIRITS_AND_YOU_INSULTED_THE_GHOST_IT_2"),
+                L("SPIRITS_AND_I_INSULTED_A_GHOST_UNTIL"),
                 {
                   Happiness: +rint(1, 3),
                 },
               ),
       ],
       [
-        "Run for my life",
+        L("CRIME_AND_RUN_FOR_MY_LIFE"),
         () =>
           outcome(
-            "Run, Forrest, run!",
-            "You ran screaming out of the house and spent the night in your car.",
-            "I ran for my life from a ghost.",
+            L("SPIRITS_AND_RUN_FORREST_RUN"),
+            L("SPIRITS_AND_YOU_RAN_SCREAMING_OUT_OF"),
+            L("SPIRITS_AND_I_RAN_FOR_MY_LIFE"),
             {
               Health: -rint(0, 3),
               Happiness: -rint(2, 6),
@@ -1127,21 +1132,21 @@ function encounter(house) {
           ),
       ],
       [
-        "Try to stay calm",
+        L("LIFE_AND_TRY_TO_STAY_CALM"),
         () =>
           chance(0.55)
             ? outcome(
-                "Nerves of steel",
-                "You stayed perfectly calm. The ghost got bored and disappeared.",
-                "I stayed calm during a ghost encounter.",
+                L("SPIRITS_AND_NERVES_OF_STEEL"),
+                L("SPIRITS_AND_YOU_STAYED_PERFECTLY_CALM_THE"),
+                L("SPIRITS_AND_I_STAYED_CALM_DURING_A"),
                 {
                   Happiness: +rint(0, 2),
                 },
               )
             : outcome(
-                "Lost it",
-                "You tried to stay calm, but you fainted the moment it touched your shoulder.",
-                "I fainted during a ghost encounter.",
+                L("SPIRITS_AND_LOST_IT"),
+                L("SPIRITS_AND_YOU_TRIED_TO_STAY_CALM"),
+                L("SPIRITS_AND_I_FAINTED_DURING_A_GHOST"),
                 {
                   Health: -rint(2, 6),
                   Happiness: -rint(3, 6),
@@ -1156,22 +1161,22 @@ function encounter(house) {
 function schizoCheck() {
   if (
     !state.dead &&
-    !hasIll("Schizophrenia") &&
+    !hasIll(FL_I18N.L("FAMILY_TREE_SCHIZOPHRENIA")) &&
     !((state.paraCount || 0) < 3) &&
     !(state.stats.Health >= 50) &&
     !!chance(0.35)
   ) {
     ills().push({
-      name: "Schizophrenia",
+      name: FL_I18N.L("FAMILY_TREE_SCHIZOPHRENIA"),
       drain: rint(2, 4),
       known: true,
       cureLeft: rint(20, 40),
     });
     state.stats.Happiness = clamp(state.stats.Happiness - rint(5, 12));
     renderStats();
-    say("I was diagnosed with schizophrenia.");
+    say(L("SPIRITS_AND_I_WAS_DIAGNOSED_WITH_SCHIZOPHRENIA"));
     queuePopup(() =>
-      illnessCard("found/brain.png", "Schizophrenia", "You are suffering from schizophrenia."),
+      illnessCard("found/brain.png", FL_I18N.L("FAMILY_TREE_SCHIZOPHRENIA"), L("SPIRITS_AND_YOU_ARE_SUFFERING_FROM_SCHIZOPHRENIA")),
     );
   }
 }
@@ -1189,7 +1194,7 @@ ageBtnEl.addEventListener("click", () => {
 // 9. CASINO
 // =================================================================================================
 for (const sound of ["CardFlip", "CardFlipFast", "CasinoDraw", "CasinoWin2", "CasinoLose2", "CasinoOpen"]) {
-  SND[sound] = new Audio(`sounds/a16_snd${/^Casino/.test(sound) ? sound : "Casino" + sound}.wav`);
+  SND[sound] = new Audio(`sounds/a16_snd${/^Casino/.test(sound) ? sound : FL_I18N.L("JOBS_CASINO") + sound}.wav`);
 }
 /** Play a sound effect from the start. */
 const sfx = (key) => {
@@ -1201,34 +1206,34 @@ const sfx = (key) => {
 };
 /** Casino names. Two are picked at random when you open the blackjack list. */
 const CASINO_NAMES = [
-  "Secret Hotel & Casino",
-  "Aurora Resort & Gaming",
-  "Golden Horseshoe Casino",
-  "Lucky Seven Lounge",
-  "The Grand Royale",
-  "Silver Spur Casino",
-  "Neon Palms Resort",
-  "Diamond Dunes Casino",
-  "The Velvet Room",
-  "High Roller Hotel & Casino",
+  L("SPIRITS_AND_SECRET_HOTEL_CASINO"),
+  L("SPIRITS_AND_AURORA_RESORT_GAMING"),
+  L("SPIRITS_AND_GOLDEN_HORSESHOE_CASINO"),
+  L("SPIRITS_AND_LUCKY_SEVEN_LOUNGE"),
+  L("SPIRITS_AND_THE_GRAND_ROYALE"),
+  L("SPIRITS_AND_SILVER_SPUR_CASINO"),
+  L("SPIRITS_AND_NEON_PALMS_RESORT"),
+  L("SPIRITS_AND_DIAMOND_DUNES_CASINO"),
+  L("SPIRITS_AND_THE_VELVET_ROOM"),
+  L("SPIRITS_AND_HIGH_ROLLER_HOTEL_CASINO"),
 ];
 /** Dealers as [name, gender]. */
 const DEALERS = [
-  ["Felicity", "f"],
-  ["Marco", "m"],
-  ["Destiny", "f"],
-  ["Vince", "m"],
-  ["Gloria", "f"],
-  ["Tony", "m"],
-  ["Candice", "f"],
-  ["Rocco", "m"],
-  ["Bianca", "f"],
-  ["Sal", "m"],
+  [FL_I18N.L("SPIRITS_AND_FELICITY"), "f"],
+  [FL_I18N.L("SPIRITS_AND_MARCO"), "m"],
+  [FL_I18N.L("SPIRITS_AND_DESTINY"), "f"],
+  [FL_I18N.L("HOUSING_CARS_VINCE"), "m"],
+  [FL_I18N.L("SPIRITS_AND_GLORIA"), "f"],
+  [FL_I18N.L("SPIRITS_AND_TONY"), "m"],
+  [FL_I18N.L("SPIRITS_AND_CANDICE"), "f"],
+  [FL_I18N.L("HOUSING_CARS_ROCCO"), "m"],
+  [FL_I18N.L("SPIRITS_AND_BIANCA"), "f"],
+  [FL_I18N.L("SPIRITS_AND_SAL"), "m"],
 ];
 /** Casino games list. Only blackjack works; the others say Coming soon. Under 18s are turned away. */
 function openCasinoGames() {
   syncProfile();
-  sTitle.textContent = "CASINO GAMES";
+  sTitle.textContent = L("SPIRITS_AND_CASINO_GAMES");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
@@ -1236,7 +1241,7 @@ function openCasinoGames() {
     `<div class="row" data-cg="${key}"><img src="casino/casino-${key}.png"><div class="t"><b>${title}</b><span>${sub}</span></div><img class="seal" src="casino/seal.png" alt=""></div>`;
   const phone = document.querySelector(".phone");
   const premium = phone.classList.contains("flui");
-  sList.innerHTML = `<div class="row" data-cg="blackjack"><img src="casino/casino-blackjack.png"><div class="t"><b>Blackjack</b><span>Play blackjack</span></div>${DOTS}</div>${premium ? "" : '<div class="sec">Premium Casino Games</div>' + row("craps", "Craps", "Play at a craps table") + row("high-low", "High-Low", "Play at a high-low table") + row("keno", "Keno", "Play at a keno table") + row("roulette", "Roulette", "Play at a roulette table") + row("slots", "Slots", "Play at a slot machine") + row("sports-betting", "Sports Betting", "Participate in sports betting") + '<div class="row" data-cg="texas"><img src="casino/casino-texas.png"><div class="t"><b>Texas Hold\'em</b><span>Play Texas hold\'em</span></div><img class="free-badge" src="casino/free.png" alt="FREE!"></div>'}`;
+  sList.innerHTML = `<div class="row" data-cg="blackjack"><img src="casino/casino-blackjack.png"><div class="t"><b>${FL_I18N.L("SPIRITS_AND_BLACKJACK")}</b><span>${FL_I18N.L("SPIRITS_AND_PLAY_BLACKJACK")}</span></div>${DOTS}</div>${premium ? "" : `<div class="sec">${FL_I18N.L("SPIRITS_AND_PREMIUM_CASINO_GAMES")}</div>` + row("craps", FL_I18N.L("SPIRITS_AND_CRAPS"), L("SPIRITS_AND_PLAY_AT_A_CRAPS_TABLE")) + row("high-low", "High-Low", L("SPIRITS_AND_PLAY_AT_A_HIGH_LOW")) + row("keno", FL_I18N.L("SPIRITS_AND_KENO"), L("SPIRITS_AND_PLAY_AT_A_KENO_TABLE")) + row("roulette", FL_I18N.L("SPIRITS_AND_ROULETTE"), L("SPIRITS_AND_PLAY_AT_A_ROULETTE_TABLE")) + row("slots", FL_I18N.L("SPIRITS_AND_SLOTS"), L("SPIRITS_AND_PLAY_AT_A_SLOT_MACHINE")) + row("sports-betting", L("SPIRITS_AND_SPORTS_BETTING"), L("SPIRITS_AND_PARTICIPATE_IN_SPORTS_BETTING")) + `<div class="row" data-cg="texas"><img src="casino/casino-texas.png"><div class="t"><b>${FL_I18N.L("CASINO_GAMES_TEXAS_HOLD_EM")}</b><span>${FL_I18N.L("SPIRITS_AND_PLAY_TEXAS_HOLD_EM")}</span></div><img class="free-badge" src="casino/free.png" alt="FREE!"></div>`}`;
   sList.querySelectorAll("[data-cg]").forEach(
     (item) =>
       (item.onclick = () => {
@@ -1244,14 +1249,14 @@ function openCasinoGames() {
           return comingSoon();
         }
         if (state.age < 18) {
-          return notice("Too Young", "You must be at least 18 to gamble at a casino.", null, true);
+          return notice(L("JOBS_AND_TOO_YOUNG"), L("SPIRITS_AND_YOU_MUST_BE_AT_LEAST"), null, true);
         }
         jCard({
-          tag: "Leisure",
+          tag: FL_I18N.L("TIMBER_METALS_LEISURE"),
           iconSrc: "casino/spade-suit.png",
-          title: "Blackjack",
+          title: FL_I18N.L("SPIRITS_AND_BLACKJACK"),
           close: true,
-          lead: "Which local casino will you visit to play blackjack?",
+          lead: L("SPIRITS_AND_WHICH_LOCAL_CASINO_WILL_YOU"),
           choices: (state.casinos ||= [...CASINO_NAMES].sort(() => Math.random() - 0.5).slice(0, 2)).map(
             (casino) => [
               casino,
@@ -1288,7 +1293,13 @@ function blackjackBet(session) {
   const step = cap >= 1000000 ? 1000 : cap >= 10000 ? 100 : 10;
   const bet = Math.max(step, Math.min(cap, session.last || Math.round((cap * 0.1) / step) * step));
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="bjX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">Casino</div>\n      <h4><img src="casino/spade-suit.png" alt=""><span>${session.casino}</span></h4>\n      <div class="lead">${state.casinoLife ? `You have lifetime casino ${state.casinoLife > 0 ? "earnings" : "losses"} of ${usd(Math.abs(state.casinoLife))}.<br><br>` : ""}Place your blackjack bets!</div>\n      <table class="jc"><tbody><tr><td><b>Bank Balance:</b> ${usd(state.money)}</td></tr><tr><td><b>Session Earnings:</b> ${session.earned < 0 ? `-${usd(-session.earned)}` : usd(session.earned)}</td></tr></tbody></table>\n      <div class="gm-row" style="margin-top:18px"><span class="hr-lab" style="margin:0">Bet</span><b id="bjAmt">${usd(bet)}</b></div>\n      <input type="range" class="gm-range" id="bjRange" min="${step}" max="${Math.floor(cap / step) * step || step}" step="${step}" value="${bet}">\n      <button class="jm-apply ev-btn" id="bjDeal">Deal them!</button><button class="jm-apply ev-btn" id="bjLeave">Leave the casino</button></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="bjX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("JOBS_CASINO")}</div>
+      <h4><img src="casino/spade-suit.png" alt=""><span>${session.casino}</span></h4>
+      <div class="lead">${FL_I18N.L("SPIRITS_AND_PLACE_YOUR_BLACKJACK_BETS", { VALUE: state.casinoLife ? `${FL_I18N.L("SPIRITS_AND_YOU_HAVE_LIFETIME_CASINO_OF", { VALUE: state.casinoLife > 0 ? "earnings" : "losses", USD: usd(Math.abs(state.casinoLife)) })}<br><br>` : "" })}</div>
+      <table class="jc"><tbody><tr><td><b>${FL_I18N.L("RELATIONSHIPS_AND_BANK_BALANCE")}</b> ${usd(state.money)}</td></tr><tr><td><b>${FL_I18N.L("SPIRITS_AND_SESSION_EARNINGS")}</b> ${session.earned < 0 ? `-${usd(-session.earned)}` : usd(session.earned)}</td></tr></tbody></table>
+      <div class="gm-row" style="margin-top:18px"><span class="hr-lab" style="margin:0">${FL_I18N.L("SCHOOL_EVENTS_BET")}</span><b id="bjAmt">${usd(bet)}</b></div>
+      <input type="range" class="gm-range" id="bjRange" min="${step}" max="${Math.floor(cap / step) * step || step}" step="${step}" value="${bet}">
+      <button class="jm-apply ev-btn" id="bjDeal">${FL_I18N.L("SPIRITS_AND_DEAL_THEM")}</button><button class="jm-apply ev-btn" id="bjLeave">${FL_I18N.L("SPIRITS_AND_LEAVE_THE_CASINO")}</button></div>`;
   ev.style.overflow = "visible";
   const range = document.getElementById("bjRange");
   range.oninput = () => {
@@ -1317,7 +1328,7 @@ function blackjackBet(session) {
 /** Leave the casino. If broke, say so; otherwise maybe offer the Golden Neko statue. */
 function leaveCasino(session, broke) {
   if (broke) {
-    return notice("Flat broke", `You ran out of money at ${session.casino}.`, null, true);
+    return notice(L("HOUSING_CARS_FLAT_BROKE"), L("SPIRITS_AND_YOU_RAN_OUT_OF_MONEY", { CASINO: session.casino }), null, true);
   }
   if (!nekoLuck()) {
     setTimeout(nekoOffer, 150);
@@ -1334,26 +1345,26 @@ function nekoOffer() {
     return;
   }
   jCard({
-    tag: "Casino",
+    tag: FL_I18N.L("JOBS_CASINO"),
     iconSrc: "casino/neko.png",
-    title: "Golden Neko Statue",
+    title: L("PERK_NEKO"),
     surprise: true,
-    lead: "Just as you're leaving the casino, you see a little old lady counting the biggest pile of coins you've ever seen.<br><br>She tells you that ever since she bought a Golden Neko Statue, her casino winnings have increased by 20%.<br><br>What will you do?",
+    lead: `${FL_I18N.L("SPIRITS_AND_JUST_AS_YOU_RE_LEAVING")}<br><br>${FL_I18N.L("SPIRITS_AND_SHE_TELLS_YOU_THAT_EVER")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
       [
-        "Get one of my own",
+        L("SPIRITS_AND_GET_ONE_OF_MY_OWN"),
         () => {
           state.neko = true;
-          say("I got my own Golden Neko Statue for luck at the casino.");
+          say(L("SPIRITS_AND_I_GOT_MY_OWN_GOLDEN"));
           notice(
-            "Lucky cat",
-            "You got your very own Golden Neko Statue!<br><br>You now have luck at gambling. Your winnings will be 20% bigger.",
+            L("SPIRITS_AND_LUCKY_CAT"),
+            `${FL_I18N.L("SPIRITS_AND_YOU_GOT_YOUR_VERY_OWN")}<br><br>${FL_I18N.L("SPIRITS_AND_YOU_NOW_HAVE_LUCK_AT")}`,
             null,
             true,
           );
         },
       ],
-      ["Leave the casino", () => {}],
+      [L("SPIRITS_AND_LEAVE_THE_CASINO"), () => {}],
     ],
   });
   const heading = ev.querySelector("h4");
@@ -1402,7 +1413,13 @@ function blackjackTable(session, bet) {
   ev.style.overflow = "";
   setTimeout(() => {
     ev.classList.remove("death18");
-    ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">Blackjack</div>\n      <h4><i class="bj-face"></i><span>${dealerName} (Dealer)</span></h4>\n      <div class="lead">Get as close as possible to 21 without going over!<br><br>You have ${usd(bet)} riding on this bet.</div>\n      <div class="bj-table"><div class="bj-hand" id="bjD"></div>\n        <div class="bj-score"><span class="dl" id="bjDl">${dealerName}: <b id="bjDs">0</b></span><br><span id="bjPl">You: <b id="bjPs">0</b></span></div>\n        <div class="bj-hand" id="bjP"></div></div>\n      <div id="bjEnd"><button class="jm-apply ev-btn" id="bjHit">Hit me</button><button class="jm-apply ev-btn" id="bjStand">I'll stand</button></div></div>`;
+    ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SPIRITS_AND_BLACKJACK")}</div>
+      <h4><i class="bj-face"></i><span>${FL_I18N.L("SPIRITS_AND_DEALER", { DEALER_NAME: dealerName })}</span></h4>
+      <div class="lead">${FL_I18N.L("SPIRITS_AND_GET_AS_CLOSE_AS_POSSIBLE")}<br><br>${FL_I18N.L("SPIRITS_AND_YOU_HAVE_RIDING_ON_THIS", { USD: usd(bet) })}</div>
+      <div class="bj-table"><div class="bj-hand" id="bjD"></div>
+        <div class="bj-score"><span class="dl" id="bjDl">${dealerName}: <b id="bjDs">0</b></span><br><span id="bjPl">${FL_I18N.L("SPIRITS_AND_YOU")} <b id="bjPs">0</b></span></div>
+        <div class="bj-hand" id="bjP"></div></div>
+      <div id="bjEnd"><button class="jm-apply ev-btn" id="bjHit">${FL_I18N.L("SPIRITS_AND_HIT_ME")}</button><button class="jm-apply ev-btn" id="bjStand">${FL_I18N.L("SPIRITS_AND_I_LL_STAND")}</button></div></div>`;
     ev.querySelector("i.bj-face").replaceWith(
       npcFace(session.dealerLook, gender, session.dealerAge, "happy", "bj-face"),
     );
@@ -1425,7 +1442,7 @@ function blackjackTable(session, bet) {
       label.textContent = total;
       if (total > 21) {
         setTimeout(() => {
-          label.textContent = "Bust!";
+          label.textContent = FL_I18N.L("SPIRITS_AND_BUST");
           box.classList.add("bust");
         }, 300);
       }
@@ -1529,27 +1546,28 @@ function blackjackTable(session, bet) {
       }
       say(
         net > 0
-          ? `I won ${usd(net)} on a hand of blackjack at ${session.casino}.`
+          ? L("SPIRITS_AND_I_WON_ON_A_HAND", { USD: usd(net), CASINO: session.casino })
           : net < 0
-            ? `I lost ${usd(-net)} on a hand of blackjack at ${session.casino}.`
-            : `I broke even on a hand of blackjack at ${session.casino}.`,
+            ? L("SPIRITS_AND_I_LOST_ON_A_HAND", { USD: usd(-net), CASINO: session.casino })
+            : L("SPIRITS_AND_I_BROKE_EVEN_ON_A", { CASINO: session.casino }),
       );
-      endEl.innerHTML = `<div class="bj-result">${outcome === "blackjack" ? "Blackjack!" : outcome === "win" ? "You Won!" : outcome === "push" ? "Push!" : "You Lost!"}</div>\n        <button class="jm-apply ev-btn bj-pop" id="bjCont">Continue</button>`;
+      endEl.innerHTML = `<div class="bj-result">${outcome === "blackjack" ? FL_I18N.L("SPIRITS_AND_BLACKJACK_2") : outcome === "win" ? L("SPIRITS_AND_YOU_WON") : outcome === "push" ? L("SPIRITS_AND_PUSH") : L("SPIRITS_AND_YOU_LOST")}</div>
+        <button class="jm-apply ev-btn bj-pop" id="bjCont">${FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE")}</button>`;
       document.getElementById("bjCont").onclick = () => {
         evWrap.classList.remove("open");
         ev.style.overflow = "";
         const [title, message] =
           net > 0
             ? [
-                outcome === "blackjack" ? "Blackjack!" : any(["High roller", "Winner winner", "Lady luck"]),
-                `You won ${usd(net)} on the hand of blackjack!`,
+                outcome === "blackjack" ? FL_I18N.L("SPIRITS_AND_BLACKJACK_2") : any([L("SPIRITS_AND_HIGH_ROLLER"), L("SPIRITS_AND_WINNER_WINNER"), L("SPIRITS_AND_LADY_LUCK")]),
+                L("SPIRITS_AND_YOU_WON_ON_THE_HAND", { USD: usd(net) }),
               ]
             : net < 0
               ? [
-                  any(["What was I thinking", "House always wins", "Easy come, easy go"]),
-                  `You lost ${usd(-net)} on the hand of blackjack.`,
+                  any([L("SPIRITS_AND_WHAT_WAS_I_THINKING"), L("SPIRITS_AND_HOUSE_ALWAYS_WINS"), L("SPIRITS_AND_EASY_COME_EASY_GO")]),
+                  L("SPIRITS_AND_YOU_LOST_ON_THE_HAND", { USD: usd(-net) }),
                 ]
-              : ["Push", "You broke even on the hand of blackjack."];
+              : [FL_I18N.L("SPIRITS_AND_PUSH_2"), L("SPIRITS_AND_YOU_BROKE_EVEN_ON_THE")];
         notice(title, message, () => setTimeout(() => blackjackBet(session), 80), true);
       };
     }
@@ -1644,10 +1662,10 @@ curFix(document.querySelector(".phone"));
 // =================================================================================================
 /** Globe data. GL_ALIAS maps country codes to map names. */
 const GL_ALIAS = {
-  cd: "Dem. Rep. Congo",
-  cz: "Czechia",
-  do: "Dominican Rep.",
-  us: "United States of America",
+  cd: L("SPIRITS_AND_DEM_REP_CONGO"),
+  cz: FL_I18N.L("SPIRITS_AND_CZECHIA"),
+  do: L("SPIRITS_AND_DOMINICAN_REP"),
+  us: L("SPIRITS_AND_UNITED_STATES_OF_AMERICA"),
 };
 /** Fixed [lon, lat] points for small countries that have no shape on the map. */
 const GL_POINTS = {
@@ -1771,7 +1789,7 @@ function glPeople() {
   } catch (err) {}
   const people = [];
   const greatName = (gen) =>
-    gen === 0 ? "Great-grandparent" : gen === 1 ? "Great-great-grandparent" : `${gen + 1}× great-grandparent`;
+    gen === 0 ? "Great-grandparent" : gen === 1 ? "Great-great-grandparent" : L("SPIRITS_AND_GREAT_GRANDPARENT", { VALUE: gen + 1 });
   const add = (who, rel, side, order) => {
     if (!who) {
       return;
@@ -1794,27 +1812,27 @@ function glPeople() {
       conds: who.cave ? [] : ftConds(who),
     });
   };
-  add(state, "You", "Y", 0);
-  add(ctx.dad, "Father", "P", 1);
-  add(ctx.mom, "Mother", "M", 1);
+  add(state, FL_I18N.L("JOBS_AND_YOU"), "Y", 0);
+  add(ctx.dad, FL_I18N.L("KID_SOCIAL_FATHER"), "P", 1);
+  add(ctx.mom, FL_I18N.L("KID_SOCIAL_MOTHER"), "M", 1);
   setup.gp.forEach((gp, index) =>
     add(
       gp,
-      `${index % 2 ? "Grandmother" : "Grandfather"} (${index < 2 ? "dad's" : "mom's"} side)`,
+      FL_I18N.L("SPIRITS_AND_SIDE", { VALUE: index % 2 ? FL_I18N.L("FAMILY_TREE_GRANDMOTHER") : FL_I18N.L("FAMILY_TREE_GRANDFATHER"), VALUE_2: index < 2 ? "dad's" : "mom's" }),
       index < 2 ? "P" : "M",
       2,
     ),
   );
   setup.p.forEach((group, gen) =>
-    group.forEach((who) => add(who, `${greatName(gen)} (dad's side)`, "P", 3 + gen)),
+    group.forEach((who) => add(who, FL_I18N.L("SPIRITS_AND_DAD_S_SIDE_2", { GREAT_NAME: greatName(gen) }), "P", 3 + gen)),
   );
   setup.m.forEach((group, gen) =>
-    group.forEach((who) => add(who, `${greatName(gen)} (mom's side)`, "M", 3 + gen)),
+    group.forEach((who) => add(who, FL_I18N.L("SPIRITS_AND_MOM_S_SIDE_2", { GREAT_NAME: greatName(gen) }), "M", 3 + gen)),
   );
   const cave = setup.cave;
   if (cave) {
     [cave.elder, cave.dad, cave.mom, ...cave.kids].forEach((who) =>
-      add(who, `${cave.clan}, Ice Age`, "C", 99),
+      add(who, FL_I18N.L("SPIRITS_AND_ICE_AGE_2", { CLAN: cave.clan }), "C", 99),
     );
   }
   return people;
@@ -1830,7 +1848,7 @@ function glPlaces(people) {
           key: key,
           cave: !!who.where,
           name: who.where ? who.where : ftCountryName(key),
-          short: who.where ? "Ice Age clan" : ftCountryName(key),
+          short: who.where ? L("SPIRITS_AND_ICE_AGE_CLAN") : ftCountryName(key),
           pt: who.where ? GL_CAVE[who.where] || [36.5, -0.5] : glPointOf(key),
           people: [],
         });
@@ -1866,11 +1884,11 @@ const G = {
 /** Opens the globe, loads the map data and starts the spin loop. */
 async function openGlobe(mode = "anc") {
   glEl.classList.add("open");
-  glInfo.innerHTML = '<div class="gl-empty">Loading the world map…</div>';
+  glInfo.innerHTML = `<div class="gl-empty">${FL_I18N.L("SPIRITS_AND_LOADING_THE_WORLD_MAP")}</div>`;
   try {
     await glLoad();
   } catch (err) {
-    glInfo.innerHTML = '<div class="gl-empty">The world map files (globe/) are missing.</div>';
+    glInfo.innerHTML = `<div class="gl-empty">${FL_I18N.L("SPIRITS_AND_THE_WORLD_MAP_FILES_GLOBE")}</div>`;
     return;
   }
   G.people = glPeople();
@@ -1900,7 +1918,7 @@ function glSetMode(mode) {
     if (G.trait && !traits.some(([trait]) => trait.id === G.trait)) {
       G.trait = "";
     }
-    glChipsEl.innerHTML = `<button data-gt="" class="${G.trait ? "" : "on"}">All traits</button>${traits.map(([cond, count]) => `<button data-gt="${cond.id}" style="--cc:${cond.col}" class="${G.trait === cond.id ? "on" : ""}">${ftIco(cond.id)}${cond.name} <b>${count}</b></button>`).join("")}`;
+    glChipsEl.innerHTML = `<button data-gt="" class="${G.trait ? "" : "on"}">${FL_I18N.L("SPIRITS_AND_ALL_TRAITS")}</button>${traits.map(([cond, count]) => `<button data-gt="${cond.id}" style="--cc:${cond.col}" class="${G.trait === cond.id ? "on" : ""}">${ftIco(cond.id)}${cond.name} <b>${count}</b></button>`).join("")}`;
     glChipsEl.querySelectorAll("[data-gt]").forEach(
       (button) =>
         (button.onclick = () => {
@@ -1915,10 +1933,10 @@ function glSetMode(mode) {
     );
   } else {
     const sides = [
-      ["all", "Everyone", "#3e8ee8"],
-      ["P", "Dad's side", "#2f7fd8"],
-      ["M", "Mom's side", "#e05a9c"],
-      ["C", "Ice Age", "#8d6e63"],
+      ["all", FL_I18N.L("SPIRITS_AND_EVERYONE"), "#3e8ee8"],
+      ["P", L("SPIRITS_AND_DAD_S_SIDE"), "#2f7fd8"],
+      ["M", L("SPIRITS_AND_MOM_S_SIDE"), "#e05a9c"],
+      ["C", L("SPIRITS_AND_ICE_AGE"), "#8d6e63"],
     ];
     glChipsEl.innerHTML = sides
       .map(
@@ -1992,11 +2010,11 @@ function glPanel() {
   const total = groups.reduce((sum, [, people]) => sum + people.length, 0);
   const heading =
     G.mode === "traits"
-      ? `Where ${G.trait ? FT_COND[G.trait].name : "the family's traits"} came from`
+      ? L("SPIRITS_AND_WHERE_CAME_FROM", { NAME: G.trait ? FT_COND[G.trait].name : L("SPIRITS_AND_THE_FAMILY_S_TRAITS") })
       : G.sel
         ? G.sel.name
-        : `The ${SURNAME} family around the world`;
-  glInfo.innerHTML = `<h4>${G.sel ? glPlacePic(G.sel, "gl-hpic") : '<img class="gl-hpic" src="emoji/1f30e.png" alt="">'}${heading}<small class="gl-cnt">${total} ${total === 1 ? "person" : "people"}</small></h4>${G.sel ? '<button class="gl-all" id="glAll">‹ Whole family</button>' : ""}${
+        : L("SPIRITS_AND_THE_FAMILY_AROUND_THE_WORLD", { SURNAME: SURNAME });
+  glInfo.innerHTML = `<h4>${G.sel ? glPlacePic(G.sel, "gl-hpic") : '<img class="gl-hpic" src="emoji/1f30e.png" alt="">'}${heading}<small class="gl-cnt">${total} ${total === 1 ? "person" : "people"}</small></h4>${G.sel ? `<button class="gl-all" id="glAll">${FL_I18N.L("SPIRITS_AND_WHOLE_FAMILY")}</button>` : ""}${
     groups.length
       ? groups
           .map(
@@ -2012,11 +2030,11 @@ function glPanel() {
                           .join("")}</span></div>`;
                       })
                       .join("")
-                  : '<div class="gl-empty">Nobody from here.</div>'
+                  : `<div class="gl-empty">${FL_I18N.L("SPIRITS_AND_NOBODY_FROM_HERE")}</div>`
               }</div>`,
           )
           .join("")
-      : `<div class="gl-empty">${G.mode === "traits" ? `Nobody in the bloodline has ${G.trait ? FT_COND[G.trait].name : "a hereditary trait"}.` : "Nobody here."}</div>`
+      : `<div class="gl-empty">${G.mode === "traits" ? L("SPIRITS_AND_NOBODY_IN_THE_BLOODLINE_HAS", { NAME: G.trait ? FT_COND[G.trait].name : L("SPIRITS_AND_A_HEREDITARY_TRAIT") }) : L("SPIRITS_AND_NOBODY_HERE")}</div>`
   }`;
   glFillFaces(glInfo);
   glInfo.querySelectorAll("[data-pp]").forEach(
@@ -2160,7 +2178,7 @@ function glDraw() {
   ctx.fillStyle = rim;
   ctx.beginPath();
   path({
-    type: "Sphere",
+    type: FL_I18N.L("SPIRITS_AND_SPHERE"),
   });
   ctx.fill();
   ctx.strokeStyle = "rgba(255,255,255,.09)";
@@ -2199,7 +2217,7 @@ function glDraw() {
   ctx.fillStyle = shine;
   ctx.beginPath();
   path({
-    type: "Sphere",
+    type: FL_I18N.L("SPIRITS_AND_SPHERE"),
   });
   ctx.fill();
   const center = [-G.rot[0], -G.rot[1]];
@@ -2291,12 +2309,12 @@ function glDraw() {
       ctx.arc(labelX, ly, unit * 0.85, 0, 7);
       ctx.fill();
       ctx.fillStyle = "#1b2430";
-      ctx.font = `900 ${Math.round(unit * 0.9)}px Nunito, sans-serif`;
+      ctx.font = L("SPIRITS_AND_900_PX_NUNITO_SANS_SERIF", { ROUND: Math.round(unit * 0.9) });
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("+" + (others.length - 3), labelX, ly + dpr * 0.5);
     }
-    ctx.font = `900 ${Math.round(dpr * 10)}px Nunito, sans-serif`;
+    ctx.font = L("SPIRITS_AND_900_PX_NUNITO_SANS_SERIF", { ROUND: Math.round(dpr * 10) });
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
     ctx.lineWidth = dpr * 3;
@@ -2329,7 +2347,7 @@ function glDraw() {
     ctx.lineTo(focusX, labelY + ring);
     ctx.stroke();
     glDisc(ctx, glFace(focusWho), focusX, labelY, ring, 3, dpr);
-    ctx.font = `900 ${Math.round(dpr * 12)}px Nunito, sans-serif`;
+    ctx.font = L("SPIRITS_AND_900_PX_NUNITO_SANS_SERIF", { ROUND: Math.round(dpr * 12) });
     ctx.textAlign = "center";
     ctx.textBaseline = "bottom";
     ctx.lineWidth = dpr * 4;
@@ -2503,7 +2521,11 @@ function mbRes(title, text, { rows = [], bars = [], log: said, after: after } = 
 /** Activity card: icon, text, optional rows and dropdowns, and a button that calls onGo with the chosen values. */
 function mbCard({ icon: icon, title: title, lead: lead, rows = [], sels = [], btn: btn, onGo: onGo }) {
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">Mind &amp; Body</div>\n      <h4><img src="${icon}" alt=""><span>${title}</span></h4><div class="lead">${lead}</div>\n      ${rows.length ? `<table><tbody>${rows.map(([label, value]) => `<tr><td style="text-align:center;padding-left:0"><b>${label}:</b> ${value}</td></tr>`).join("")}</tbody></table>` : ""}\n      ${sels.map(([label, options, selected = 0], index) => `<label class="hr-lab">${label}</label><div class="hr-sel"><select id="mbS${index}">${options.map((choice, idx) => `<option value="${idx}"${idx === selected ? " selected" : ""}>${choice}</option>`).join("")}</select></div>`).join("")}\n      <button class="jm-apply ev-btn" id="mbGo">${btn}</button>`;
+  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SPIRITS_AND_MIND")} &amp; ${FL_I18N.L("SPIRITS_AND_BODY")}</div>
+      <h4><img src="${icon}" alt=""><span>${title}</span></h4><div class="lead">${lead}</div>
+      ${rows.length ? `<table><tbody>${rows.map(([label, value]) => `<tr><td style="text-align:center;padding-left:0"><b>${label}:</b> ${value}</td></tr>`).join("")}</tbody></table>` : ""}
+      ${sels.map(([label, options, selected = 0], index) => `<label class="hr-lab">${label}</label><div class="hr-sel"><select id="mbS${index}">${options.map((choice, idx) => `<option value="${idx}"${idx === selected ? " selected" : ""}>${choice}</option>`).join("")}</select></div>`).join("")}
+      <button class="jm-apply ev-btn" id="mbGo">${btn}</button>`;
   ev.style.overflow = "visible";
   const close = () => {
     cDropClose();
@@ -2522,7 +2544,7 @@ function mbCard({ icon: icon, title: title, lead: lead, rows = [], sels = [], bt
 const mbPay = (cost, done) => {
   if (state.money < cost) {
     snapClose();
-    return notice("Not enough", `You need ${usd(cost)} for that.`, null, true);
+    return notice(L("JOBS_AND_NOT_ENOUGH"), L("SALON_SURGERY_YOU_NEED_FOR_THAT", { USD: usd(cost) }), null, true);
   }
   state.money -= cost;
   renderStats();
@@ -2530,22 +2552,22 @@ const mbPay = (cost, done) => {
 };
 /** Mind & Body menu: [key, label, description, min age, max age]. Items outside the age range are greyed out. */
 const MB_LIST = [
-  ["book", "Book", "Find a good book", 6],
-  ["diet", "Diet", "Go on a diet", 18],
-  ["garden", "Garden", "Plant something", 12],
-  ["gym", "Gym", "Go to the gym", 12],
-  ["instrument", "Instruments", "Practice an instrument", 6],
-  ["library", "Library", "Visit the public library", 12],
-  ["martial", "Martial Arts", "Practice a martial art", 8],
-  ["meditate", "Meditation", "Clear your mind", 12],
-  ["memory", "Memory Test", "Test your memory", 6],
-  ["model", "Modeling Lessons", "Take modeling lessons", 13],
-  ["space", "Space Camp", "Go to space camp", 8, 17],
-  ["walk", "Walk", "Go for a walk", 8],
+  ["book", FL_I18N.L("SPIRITS_AND_BOOK"), L("SPIRITS_AND_FIND_A_GOOD_BOOK"), 6],
+  ["diet", FL_I18N.L("SPIRITS_AND_DIET"), L("SPIRITS_AND_GO_ON_A_DIET"), 18],
+  ["garden", FL_I18N.L("KID_EVENTS_GARDEN"), L("SPIRITS_AND_PLANT_SOMETHING"), 12],
+  ["gym", FL_I18N.L("JOBS_GYM"), L("SPIRITS_AND_GO_TO_THE_GYM"), 12],
+  ["instrument", FL_I18N.L("SPIRITS_AND_INSTRUMENTS"), L("SPIRITS_AND_PRACTICE_AN_INSTRUMENT"), 6],
+  ["library", FL_I18N.L("JOBS_LIBRARY"), L("SPIRITS_AND_VISIT_THE_PUBLIC_LIBRARY"), 12],
+  ["martial", L("KID_EVENTS_MARTIAL_ARTS"), L("SPIRITS_AND_PRACTICE_A_MARTIAL_ART"), 8],
+  ["meditate", FL_I18N.L("FAMILY_TREE_MEDITATION"), L("SPIRITS_AND_CLEAR_YOUR_MIND"), 12],
+  ["memory", L("SPIRITS_AND_MEMORY_TEST"), L("SPIRITS_AND_TEST_YOUR_MEMORY"), 6],
+  ["model", L("SPIRITS_AND_MODELING_LESSONS"), L("SPIRITS_AND_TAKE_MODELING_LESSONS"), 13],
+  ["space", L("SPIRITS_AND_SPACE_CAMP"), L("SPIRITS_AND_GO_TO_SPACE_CAMP"), 8, 17],
+  ["walk", FL_I18N.L("22B_NIGHTLIFE_WALK"), L("SPIRITS_AND_GO_FOR_A_WALK"), 8],
 ];
 /** Opens the Mind & Body list. */
 function openMindBodyAct() {
-  sTitle.textContent = "MIND & BODY";
+  sTitle.textContent = L("CRIME_AND_MIND_BODY");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
@@ -2566,11 +2588,11 @@ function openMindBodyAct() {
 }
 /** Gym illnesses: [name, icon, phrase, heal years]. Heal years 0 means no fixed end. */
 const GYM_ILLS = [
-  ["Athlete's Foot", "mind/foot.png", "athlete's foot", 2],
-  ["Ringworm", "mind/microbe.png", "ringworm", 2],
-  ["Staph Infection", "mind/petri.png", "a staph infection", 0],
-  ["Common Cold", "mind/mask.png", "the common cold", 1],
-  ["E. coli Infection", "mind/vomit.png", "an E. coli infection", 1],
+  [L("HEALTH_AND_ATHLETE_S_FOOT"), "mind/foot.png", L("SPIRITS_AND_ATHLETE_S_FOOT"), 2],
+  [FL_I18N.L("HEALTH_AND_RINGWORM"), "mind/microbe.png", "ringworm", 2],
+  [L("SPIRITS_AND_STAPH_INFECTION"), "mind/petri.png", L("SPIRITS_AND_A_STAPH_INFECTION"), 0],
+  [L("HEALTH_AND_COMMON_COLD"), "mind/mask.png", L("SPIRITS_AND_THE_COMMON_COLD"), 1],
+  [L("SPIRITS_AND_E_COLI_INFECTION"), "mind/vomit.png", L("SPIRITS_AND_AN_E_COLI_INFECTION"), 1],
 ];
 /** After a gym visit: 8% chance to catch an illness you don't have. Returns a card to show, or null. */
 function gymGerms(gymName) {
@@ -2591,9 +2613,9 @@ function gymGerms(gymName) {
   });
   state.stats.Health = clamp(state.stats.Health - rint(1, 4));
   renderStats();
-  say(`I caught ${phrase} at the gym.`);
+  say(L("SPIRITS_AND_I_CAUGHT_AT_THE_GYM", { PHRASE: phrase }));
   return () =>
-    illnessCard(img, illName, `You are suffering from ${phrase}. You must have picked it up at ${gymName}.`);
+    illnessCard(img, illName, L("SPIRITS_AND_YOU_ARE_SUFFERING_FROM_YOU", { PHRASE: phrase, GYM_NAME: gymName }));
 }
 // =================================================================================================
 // 14. DIETS
@@ -2641,25 +2663,25 @@ const DIETS = {
   },
   "Hot Cheetos": {
     h: [-12, -7],
-    bad: "eating nothing but Hot Cheetos",
+    bad: L("SPIRITS_AND_EATING_NOTHING_BUT_HOT_CHEETOS"),
   },
   Tapeworm: {
     h: [-10, -6],
     lk: [-6, -3],
-    bad: "the tapeworm diet",
+    bad: L("SPIRITS_AND_THE_TAPEWORM_DIET"),
   },
   Liquid: {
     h: [-5, -2],
     hap: [-2, -1],
     lk: [-2, -1],
     mal: 0.15,
-    bad: "malnutrition from the liquid diet",
+    bad: L("SPIRITS_AND_MALNUTRITION_FROM_THE_LIQUID_DIET"),
   },
   "High Calorie": {
     h: [-5, -2],
     hap: [1, 3],
     lk: [-2, -1],
-    bad: "complications from obesity",
+    bad: L("SPIRITS_AND_COMPLICATIONS_FROM_OBESITY"),
   },
   Atkins: {
     h: [-2, 0],
@@ -2682,7 +2704,7 @@ const DIETS = {
     h: [-4, -2],
     lk: [0, 2],
     mal: 0.15,
-    bad: "starving on the vinegar diet",
+    bad: L("SPIRITS_AND_STARVING_ON_THE_VINEGAR_DIET"),
     y: 1820,
   },
   "Banting Diet": {
@@ -2713,7 +2735,7 @@ const DIETS = {
   "Arsenic Wafers": {
     h: [-7, -3],
     lk: [1, 3],
-    bad: "arsenic poisoning from slimming wafers",
+    bad: L("SPIRITS_AND_ARSENIC_POISONING_FROM_SLIMMING_WAFERS"),
     y: 1850,
   },
   "Plain Living": {
@@ -2730,19 +2752,19 @@ const DIETS = {
 };
 /** Diets from the old era. */
 const OLD_DIETS = new Set([
-  "Graham Diet",
-  "Water Cure",
-  "Vinegar Diet",
-  "Banting Diet",
-  "Battle Creek Diet",
-  "Salisbury Diet",
-  "Fletcherism",
-  "Beef Tea Diet",
-  "Arsenic Wafers",
-  "Plain Living",
-  "Sanitarium Rest Cure",
-  "Vegetarian",
-  "Tapeworm",
+  L("SPIRITS_AND_GRAHAM_DIET"),
+  L("SPIRITS_AND_WATER_CURE"),
+  L("SPIRITS_AND_VINEGAR_DIET"),
+  L("SPIRITS_AND_BANTING_DIET"),
+  L("SPIRITS_AND_BATTLE_CREEK_DIET"),
+  L("SPIRITS_AND_SALISBURY_DIET"),
+  FL_I18N.L("SPIRITS_AND_FLETCHERISM"),
+  L("SPIRITS_AND_BEEF_TEA_DIET"),
+  L("SPIRITS_AND_ARSENIC_WAFERS"),
+  L("SPIRITS_AND_PLAIN_LIVING"),
+  L("SPIRITS_AND_SANITARIUM_REST_CURE"),
+  FL_I18N.L("SPIRITS_AND_VEGETARIAN"),
+  FL_I18N.L("SPIRITS_AND_TAPEWORM"),
 ]);
 /** Diets on offer now. Vegetarian and Tapeworm are offered in both eras. */
 const dietNames = () =>
@@ -2803,7 +2825,7 @@ function dietYear() {
   const cost = current.cost * (current.firstYear === false ? 12 : 11);
   if (state.money < cost) {
     state.diet = null;
-    return say(`I couldn't afford the ${current.name} diet anymore and quit.`);
+    return say(L("SPIRITS_AND_I_COULDN_T_AFFORD_THE", { NAME: current.name }));
   }
   state.money -= cost;
   current.firstYear = false;
@@ -2832,27 +2854,27 @@ const KM = () => state.country !== "us";
 const MB_DO = {
   book: () => {
     const genres = [
-      "Mystery",
-      "Romance",
-      "Science Fiction",
-      "Fantasy",
-      "Biography",
+      FL_I18N.L("SPIRITS_AND_MYSTERY"),
+      FL_I18N.L("RELATIONSHIPS_AND_ROMANCE"),
+      L("SPIRITS_AND_SCIENCE_FICTION"),
+      FL_I18N.L("RELATIONSHIPS_AND_FANTASY"),
+      FL_I18N.L("SPIRITS_AND_BIOGRAPHY"),
       "Self-Help",
-      "History",
-      "Horror",
-      "Poetry",
-      "Thriller",
+      FL_I18N.L("AVATAR_AND_HISTORY"),
+      FL_I18N.L("RELATIONSHIPS_AND_HORROR"),
+      FL_I18N.L("MONEY_AND_POETRY"),
+      FL_I18N.L("RELATIONSHIPS_AND_THRILLER"),
     ];
     mbCard({
       icon: "mind/book.png",
-      title: "Book",
-      lead: "Find a good book to read today!",
-      sels: [["Pick a genre:", genres]],
-      btn: "Read a book",
+      title: FL_I18N.L("SPIRITS_AND_BOOK"),
+      lead: L("SPIRITS_AND_FIND_A_GOOD_BOOK_TO"),
+      sels: [[L("SPIRITS_AND_PICK_A_GENRE"), genres]],
+      btn: L("CRIME_AND_READ_A_BOOK"),
       onGo: ([choice]) => {
         play("pageFlip");
         const firstTime = mbFirst("book");
-        const bookTitle = ftBook ? ftBook() : "a good book";
+        const bookTitle = ftBook ? ftBook() : L("SPIRITS_AND_A_GOOD_BOOK");
         const enjoy = rint(10, 100);
         if (firstTime) {
           fx(
@@ -2864,11 +2886,11 @@ const MB_DO = {
           );
         }
         mbRes(
-          any(["Page turner", "Bookworm", "Couldn't put it down", "Story time"]),
-          `You read a ${genres[choice].toLowerCase()} book called <i>${bookTitle}</i>.`,
+          any([L("SPIRITS_AND_PAGE_TURNER"), FL_I18N.L("LIFE_AND_BOOKWORM"), L("SPIRITS_AND_COULDN_T_PUT_IT_DOWN"), L("SPIRITS_AND_STORY_TIME")]),
+          `${FL_I18N.L("SPIRITS_AND_YOU_READ_A_BOOK_CALLED", { TO_LOWER_CASE: genres[choice].toLowerCase() })} <i>${bookTitle}</i>.`,
           {
-            bars: [["Enjoyment", enjoy]],
-            log: `I read a ${genres[choice].toLowerCase()} book called ${bookTitle}.`,
+            bars: [[FL_I18N.L("22B_NIGHTLIFE_ENJOYMENT"), enjoy]],
+            log: L("SPIRITS_AND_I_READ_A_BOOK_CALLED", { TO_LOWER_CASE: genres[choice].toLowerCase(), BOOK_TITLE: bookTitle }),
           },
         );
       },
@@ -2897,20 +2919,20 @@ const MB_DO = {
     ).list.filter(([dietName]) => !state.diet || dietName !== state.diet.name);
     const choices = prices
       .map(([dietName, price]) => `${dietName} (${usd(price)}/mo)`)
-      .concat(state.diet ? ["Stop dieting"] : []);
+      .concat(state.diet ? [L("SPIRITS_AND_STOP_DIETING")] : []);
     mbCard({
       icon: "mind/salad.png",
-      title: "Diet",
-      lead: "Start a diet today!",
-      rows: state.diet ? [["Current Diet", `${state.diet.name} (${usd(state.diet.cost)}/mo)`]] : [],
-      sels: [["Pick your diet:", choices]],
-      btn: "Start this diet",
+      title: FL_I18N.L("SPIRITS_AND_DIET"),
+      lead: L("SPIRITS_AND_START_A_DIET_TODAY"),
+      rows: state.diet ? [[L("SPIRITS_AND_CURRENT_DIET"), `${state.diet.name} (${usd(state.diet.cost)}/mo)`]] : [],
+      sels: [[L("SPIRITS_AND_PICK_YOUR_DIET"), choices]],
+      btn: L("SPIRITS_AND_START_THIS_DIET"),
       onGo: ([choice]) => {
         if (choice >= prices.length) {
           const oldDiet = state.diet.name;
           state.diet = null;
-          return mbRes("Back to normal", `You stopped the ${oldDiet} diet.`, {
-            log: `I stopped the ${oldDiet} diet.`,
+          return mbRes(L("SPIRITS_AND_BACK_TO_NORMAL"), L("SPIRITS_AND_YOU_STOPPED_THE_DIET", { OLD_DIET: oldDiet }), {
+            log: L("SPIRITS_AND_I_STOPPED_THE_DIET", { OLD_DIET: oldDiet }),
           });
         }
         const [dietName, cost] = prices[choice];
@@ -2920,8 +2942,8 @@ const MB_DO = {
             cost: cost,
             since: state.age,
           };
-          mbRes(any(["New me", "Eating right", "Fresh start"]), `You started the ${dietName} diet.`, {
-            log: `I started the ${dietName} diet.`,
+          mbRes(any([L("TIMBER_METALS_NEW_ME"), L("SPIRITS_AND_EATING_RIGHT"), L("SPIRITS_AND_FRESH_START")]), L("SPIRITS_AND_YOU_STARTED_THE_DIET", { DIET_NAME: dietName }), {
+            log: L("SPIRITS_AND_I_STARTED_THE_DIET", { DIET_NAME: dietName }),
           });
         });
       },
@@ -2944,10 +2966,10 @@ const MB_DO = {
       "zucchini",
     ]);
     const place = house
-      ? `the garden of your ${house.name.toLowerCase()} at ${house.addr}`
+      ? L("SPIRITS_AND_THE_GARDEN_OF_YOUR_AT", { TO_LOWER_CASE: house.name.toLowerCase(), ADDR: house.addr })
       : state.age < 18
-        ? "your parents' garden"
-        : "a community garden";
+        ? L("SPIRITS_AND_YOUR_PARENTS_GARDEN")
+        : L("SPIRITS_AND_A_COMMUNITY_GARDEN");
     if (mbFirst("garden")) {
       fx(
         {
@@ -2958,28 +2980,28 @@ const MB_DO = {
       );
     }
     mbRes(
-      any(["Planting for tomorrow", "Green thumb", "Getting my hands dirty"]),
-      `You planted some ${plant} in ${place}.`,
+      any([L("SPIRITS_AND_PLANTING_FOR_TOMORROW"), L("ROYALTY_AND_GREEN_THUMB"), L("SPIRITS_AND_GETTING_MY_HANDS_DIRTY")]),
+      L("SPIRITS_AND_YOU_PLANTED_SOME_IN", { PLANT: plant, PLACE: place }),
       {
-        bars: [["Relaxation", rint(5, 100)]],
-        log: `I planted some ${plant} in ${place}.`,
+        bars: [[FL_I18N.L("SPIRITS_AND_RELAXATION"), rint(5, 100)]],
+        log: L("SPIRITS_AND_I_PLANTED_SOME_IN", { PLANT: plant, PLACE: place }),
       },
     );
   },
   gym: () => {
     const save = MB();
-    save.gym ||= `${any(["Silicon", "Iron", "Titan", "Summit", "Golden", "Pulse", "Apex", "Core", "Elite", "Liberty", "Anytime", "Peak"])} Fitness Center`;
+    save.gym ||= L("SPIRITS_AND_FITNESS_CENTER", { ANY: any([FL_I18N.L("SPIRITS_AND_SILICON"), FL_I18N.L("MARKET_HORSES_IRON"), FL_I18N.L("CARS_TITAN"), FL_I18N.L("AVATAR_AND_SUMMIT"), FL_I18N.L("JOBS_AND_GOLDEN"), FL_I18N.L("AVATAR_AND_PULSE"), FL_I18N.L("SPIRITS_AND_APEX"), FL_I18N.L("SPIRITS_AND_CORE"), FL_I18N.L("SPIRITS_AND_ELITE"), FL_I18N.L("AVATAR_AND_LIBERTY"), FL_I18N.L("SPIRITS_AND_ANYTIME"), FL_I18N.L("SPIRITS_AND_PEAK")]) });
     // Free for under 18s, $15 otherwise.
     const fee = state.age < 18 ? 0 : 15;
     mbCard({
       icon: `mind/gym-${PG() === "f" ? "f" : "m"}.png`,
-      title: "Gym",
-      lead: "Go to your local gym and workout today!",
+      title: FL_I18N.L("JOBS_GYM"),
+      lead: L("SPIRITS_AND_GO_TO_YOUR_LOCAL_GYM"),
       rows: [
-        ["Gym", save.gym],
-        ["Cost", fee ? usd(fee) : "Free"],
+        [FL_I18N.L("JOBS_GYM"), save.gym],
+        [FL_I18N.L("JOBS_AND_COST"), fee ? usd(fee) : FL_I18N.L("ACCOUNT_MARKET_FREE")],
       ],
-      btn: "Go to the gym",
+      btn: L("SPIRITS_AND_GO_TO_THE_GYM"),
       onGo: () =>
         (fee ? (next) => mbPay(fee, next) : (next) => next())(() => {
           const enjoy = rint(5, 100);
@@ -2995,11 +3017,11 @@ const MB_DO = {
           }
           const germ = gymGerms(save.gym);
           mbRes(
-            any(["Pure gains", "Feel the burn", "Beast mode", "No pain, no gain"]),
-            `You worked out at ${save.gym}.`,
+            any([L("SPIRITS_AND_PURE_GAINS"), L("SPIRITS_AND_FEEL_THE_BURN"), L("SPIRITS_AND_BEAST_MODE"), L("SPIRITS_AND_NO_PAIN_NO_GAIN")]),
+            L("SPIRITS_AND_YOU_WORKED_OUT_AT", { GYM: save.gym }),
             {
-              bars: [["Enjoyment", enjoy]],
-              log: `I worked out at ${save.gym}.`,
+              bars: [[FL_I18N.L("22B_NIGHTLIFE_ENJOYMENT"), enjoy]],
+              log: L("SPIRITS_AND_I_WORKED_OUT_AT", { GYM: save.gym }),
               after: germ,
             },
           );
@@ -3008,26 +3030,26 @@ const MB_DO = {
   },
   instrument: () => {
     const instruments = [
-      "Guitar",
-      "Piano",
-      "Violin",
-      "Drums",
-      "Bass",
-      "Flute",
-      "Saxophone",
-      "Cello",
-      "Trumpet",
-      "Harp",
-      "Clarinet",
-      "Ukulele",
+      FL_I18N.L("SPIRITS_AND_GUITAR"),
+      FL_I18N.L("SPIRITS_AND_PIANO"),
+      FL_I18N.L("SPIRITS_AND_VIOLIN"),
+      FL_I18N.L("SPIRITS_AND_DRUMS"),
+      FL_I18N.L("SPIRITS_AND_BASS"),
+      FL_I18N.L("SPIRITS_AND_FLUTE"),
+      FL_I18N.L("SPIRITS_AND_SAXOPHONE"),
+      FL_I18N.L("SPIRITS_AND_CELLO"),
+      FL_I18N.L("SPIRITS_AND_TRUMPET"),
+      FL_I18N.L("SPIRITS_AND_HARP"),
+      FL_I18N.L("SPIRITS_AND_CLARINET"),
+      FL_I18N.L("SPIRITS_AND_UKULELE"),
     ];
     const save = MB();
     mbCard({
       icon: "mind/instrument.png",
-      title: "Instruments",
-      lead: "Practice an instrument today!",
-      sels: [["Pick your instrument:", instruments, save.lastInstr || 0]],
-      btn: "Practice",
+      title: FL_I18N.L("SPIRITS_AND_INSTRUMENTS"),
+      lead: L("SPIRITS_AND_PRACTICE_AN_INSTRUMENT_TODAY"),
+      sels: [[L("SPIRITS_AND_PICK_YOUR_INSTRUMENT"), instruments, save.lastInstr || 0]],
+      btn: FL_I18N.L("PARENT_EVENTS_PRACTICE"),
       onGo: ([index]) => {
         const instrName = instruments[index];
         save.lastInstr = index;
@@ -3047,11 +3069,11 @@ const MB_DO = {
           "",
         );
         mbRes(
-          any(["Practice makes perfect", "Making music", "Hitting the right notes"]),
-          `You practiced the ${instrName.toLowerCase()}.`,
+          any([L("SPIRITS_AND_PRACTICE_MAKES_PERFECT"), L("SPIRITS_AND_MAKING_MUSIC"), L("SPIRITS_AND_HITTING_THE_RIGHT_NOTES")]),
+          L("SPIRITS_AND_YOU_PRACTICED_THE", { TO_LOWER_CASE: instrName.toLowerCase() }),
           {
-            bars: [["Skill", skill]],
-            log: `I practiced the ${instrName.toLowerCase()}.`,
+            bars: [[FL_I18N.L("SPIRITS_AND_SKILL"), skill]],
+            log: L("SPIRITS_AND_I_PRACTICED_THE", { TO_LOWER_CASE: instrName.toLowerCase() }),
           },
         );
       },
@@ -3059,7 +3081,7 @@ const MB_DO = {
   },
   library: () => {
     const save = MB().lib;
-    const libName = `${state.city || city} Public Library`;
+    const libName = L("SPIRITS_AND_PUBLIC_LIBRARY", { CITY: state.city || city });
     let bonus = 0;
     if (save.year !== state.age) {
       save.streak = save.last === state.age - 1 ? save.streak + 1 : 1;
@@ -3074,10 +3096,10 @@ const MB_DO = {
       );
     }
     const activity = any([
-      `enjoying the scent of old books at ${libName}`,
-      `browsing the shelves at ${libName}`,
-      `reading in a quiet corner of ${libName}`,
-      `studying at ${libName}`,
+      L("SPIRITS_AND_ENJOYING_THE_SCENT_OF_OLD", { LIB_NAME: libName }),
+      L("SPIRITS_AND_BROWSING_THE_SHELVES_AT", { LIB_NAME: libName }),
+      L("SPIRITS_AND_READING_IN_A_QUIET_CORNER", { LIB_NAME: libName }),
+      L("SPIRITS_AND_STUDYING_AT", { LIB_NAME: libName }),
     ]);
     let after = null;
     if (state.age >= 14 && chance(0.14)) {
@@ -3090,38 +3112,38 @@ const MB_DO = {
       after = () =>
         loveInterest(
           lover,
-          `A ${noun} you met while ${activity.replace(/^enjoying the scent of old books/, "looking for a book")} has asked you on a date.`,
+          L("SPIRITS_AND_A_YOU_MET_WHILE_HAS", { NOUN: noun, REPLACE: activity.replace(/^enjoying the scent of old books/, "looking for a book") }),
         );
     }
     mbRes(
-      any(["Walking encyclopedia", "Bookworm", "Knowledge is power", "Shhh!"]),
-      `You spent some time ${activity}.`,
+      any([L("SPIRITS_AND_WALKING_ENCYCLOPEDIA"), FL_I18N.L("LIFE_AND_BOOKWORM"), L("MENUS_AND_KNOWLEDGE_IS_POWER"), FL_I18N.L("SPIRITS_AND_SHHH")]),
+      L("SPIRITS_AND_YOU_SPENT_SOME_TIME", { ACTIVITY: activity }),
       {
-        bars: [["Enjoyment", rint(5, 100)]],
-        log: `I visited ${libName}.${save.streak > 1 && bonus ? ` That's ${save.streak} years in a row.` : ""}`,
+        bars: [[FL_I18N.L("22B_NIGHTLIFE_ENJOYMENT"), rint(5, 100)]],
+        log: FL_I18N.L("SPIRITS_AND_I_VISITED", { LIB_NAME: libName, L: save.streak > 1 && bonus ? FL_I18N.L("SPIRITS_AND_THAT_S_YEARS_IN_A", { STREAK: save.streak }) : "" }),
         after: after,
       },
     );
   },
   martial: () => {
     const arts = [
-      "Karate",
-      "Judo",
-      "Taekwondo",
-      "Kung Fu",
+      FL_I18N.L("SPIRITS_AND_KARATE"),
+      FL_I18N.L("SPIRITS_AND_JUDO"),
+      FL_I18N.L("SPIRITS_AND_TAEKWONDO"),
+      L("SPIRITS_AND_KUNG_FU"),
       "Jiu-Jitsu",
-      "Krav Maga",
-      "Muay Thai",
-      "Aikido",
-      "Kickboxing",
+      L("SPIRITS_AND_KRAV_MAGA"),
+      L("SPIRITS_AND_MUAY_THAI"),
+      FL_I18N.L("SPIRITS_AND_AIKIDO"),
+      FL_I18N.L("SPIRITS_AND_KICKBOXING"),
     ];
     const save = MB();
     mbCard({
       icon: "mind/martial.png",
-      title: "Martial Arts",
-      lead: "Practice a martial art today!",
-      sels: [["Pick a martial art:", arts, save.lastMartial || 0]],
-      btn: "Practice",
+      title: L("KID_EVENTS_MARTIAL_ARTS"),
+      lead: L("SPIRITS_AND_PRACTICE_A_MARTIAL_ART_TODAY"),
+      sels: [[L("SPIRITS_AND_PICK_A_MARTIAL_ART"), arts, save.lastMartial || 0]],
+      btn: FL_I18N.L("PARENT_EVENTS_PRACTICE"),
       onGo: ([index]) => {
         const artName = arts[index];
         save.lastMartial = index;
@@ -3132,9 +3154,9 @@ const MB_DO = {
             },
             "",
           );
-          return mbRes("Ouch!", `You got hurt practicing ${artName.toLowerCase()}.`, {
-            bars: [["Damage", rint(20, 80), "#b3261e"]],
-            log: `I got hurt practicing ${artName}.`,
+          return mbRes(L("22B_NIGHTLIFE_OUCH"), L("SPIRITS_AND_YOU_GOT_HURT_PRACTICING", { TO_LOWER_CASE: artName.toLowerCase() }), {
+            bars: [[FL_I18N.L("ERA_ACTIVITIES_DAMAGE"), rint(20, 80), "#b3261e"]],
+            log: L("SPIRITS_AND_I_GOT_HURT_PRACTICING", { ART_NAME: artName }),
           });
         }
         const skill = (save.martial[artName] = Math.min(
@@ -3148,9 +3170,9 @@ const MB_DO = {
           },
           "",
         );
-        mbRes(any(["Hi-yah!", "Discipline", "Wax on, wax off"]), `You practiced ${artName.toLowerCase()}.`, {
-          bars: [["Skill", skill]],
-          log: `I practiced ${artName}.`,
+        mbRes(any(["Hi-yah!", FL_I18N.L("MENUS_AND_DISCIPLINE"), L("SPIRITS_AND_WAX_ON_WAX_OFF")]), L("SPIRITS_AND_YOU_PRACTICED", { TO_LOWER_CASE: artName.toLowerCase() }), {
+          bars: [[FL_I18N.L("SPIRITS_AND_SKILL"), skill]],
+          log: FL_I18N.L("SPIRITS_AND_I_PRACTICED", { ART_NAME: artName }),
         });
       },
     });
@@ -3166,19 +3188,19 @@ const MB_DO = {
         "",
       );
     }
-    mbRes(any(["Inner peace", "Zen", "Om"]), `You meditated for ${minutes} minutes.`, {
-      bars: [["Relaxation", rint(10, 100)]],
-      log: `I meditated for ${minutes} minutes.`,
+    mbRes(any([L("SPIRITS_AND_INNER_PEACE"), FL_I18N.L("SPIRITS_AND_ZEN"), "Om"]), L("SPIRITS_AND_YOU_MEDITATED_FOR_MINUTES", { MINUTES: minutes }), {
+      bars: [[FL_I18N.L("SPIRITS_AND_RELAXATION"), rint(10, 100)]],
+      log: L("SPIRITS_AND_I_MEDITATED_FOR_MINUTES", { MINUTES: minutes }),
     });
   },
   memory: () => memoryTest(),
   model: () => {
     mbCard({
       icon: "mind/model.png",
-      title: "Modeling Lessons",
-      lead: "Take modeling lessons today!",
-      rows: [["Cost", usd(250)]],
-      btn: "Take lessons",
+      title: L("SPIRITS_AND_MODELING_LESSONS"),
+      lead: L("SPIRITS_AND_TAKE_MODELING_LESSONS_TODAY"),
+      rows: [[FL_I18N.L("JOBS_AND_COST"), usd(250)]],
+      btn: L("LIFE_AND_TAKE_LESSONS"),
       onGo: () =>
         mbPay(250, () => {
           const save = MB();
@@ -3190,9 +3212,9 @@ const MB_DO = {
             },
             "",
           );
-          mbRes(any(["Strike a pose", "Work it", "Catwalk"]), "You took modeling lessons.", {
-            bars: [["Skill", save.model]],
-            log: "I took modeling lessons.",
+          mbRes(any([L("SPIRITS_AND_STRIKE_A_POSE"), L("SPIRITS_AND_WORK_IT"), FL_I18N.L("SPIRITS_AND_CATWALK")]), L("SPIRITS_AND_YOU_TOOK_MODELING_LESSONS"), {
+            bars: [[FL_I18N.L("SPIRITS_AND_SKILL"), save.model]],
+            log: L("SPIRITS_AND_I_TOOK_MODELING_LESSONS"),
           });
         }),
     });
@@ -3200,10 +3222,10 @@ const MB_DO = {
   space: () => {
     mbCard({
       icon: "mind/space.png",
-      title: "Space Camp",
-      lead: "Go to space camp today!",
-      rows: [["Cost", usd(1500)]],
-      btn: "Go to space camp",
+      title: L("SPIRITS_AND_SPACE_CAMP"),
+      lead: L("SPIRITS_AND_GO_TO_SPACE_CAMP_TODAY"),
+      rows: [[FL_I18N.L("JOBS_AND_COST"), usd(1500)]],
+      btn: L("SPIRITS_AND_GO_TO_SPACE_CAMP"),
       onGo: () =>
         mbPay(1500, () => {
           if (mbFirst("space")) {
@@ -3216,11 +3238,11 @@ const MB_DO = {
             );
           }
           mbRes(
-            any(["To infinity", "Houston, we have a problem", "Ground control"]),
-            `You spent a week at space camp and ${any(["rode the multi-axis trainer", "built a model rocket", "tried on a real space suit", "ate astronaut ice cream", "launched a rocket"])}.`,
+            any([L("SPIRITS_AND_TO_INFINITY"), L("SPIRITS_AND_HOUSTON_WE_HAVE_A_PROBLEM"), L("SPIRITS_AND_GROUND_CONTROL")]),
+            L("SPIRITS_AND_YOU_SPENT_A_WEEK_AT", { ANY: any([L("SPIRITS_AND_RODE_THE_MULTI_AXIS_TRAINER"), L("SPIRITS_AND_BUILT_A_MODEL_ROCKET"), L("SPIRITS_AND_TRIED_ON_A_REAL_SPACE"), L("SPIRITS_AND_ATE_ASTRONAUT_ICE_CREAM"), L("SPIRITS_AND_LAUNCHED_A_ROCKET")]) }),
             {
-              bars: [["Enjoyment", rint(30, 100)]],
-              log: "I went to space camp.",
+              bars: [[FL_I18N.L("22B_NIGHTLIFE_ENJOYMENT"), rint(30, 100)]],
+              log: L("SPIRITS_AND_I_WENT_TO_SPACE_CAMP"),
             },
           );
         }),
@@ -3228,10 +3250,10 @@ const MB_DO = {
   },
   walk: () => {
     const styles = [
-      ["Stroll", 3.2, "stroll"],
-      ["Normal", 4.8, "walk"],
-      ["Brisk", 6, "brisk walk"],
-      ["Speed walk", 7.4, "speed walk"],
+      [FL_I18N.L("SPIRITS_AND_STROLL"), 3.2, "stroll"],
+      [FL_I18N.L("AVATAR_AND_NORMAL"), 4.8, "walk"],
+      [FL_I18N.L("SPIRITS_AND_BRISK"), 6, L("SPIRITS_AND_BRISK_WALK")],
+      [L("WALMART_ROLE_SPEED_WALK"), 7.4, L("SPIRITS_AND_SPEED_WALK")],
     ];
     const durations = [
       ["5 minutes", 5],
@@ -3243,13 +3265,13 @@ const MB_DO = {
     ];
     mbCard({
       icon: "mind/walk.png",
-      title: "Walk",
-      lead: "Go for a walk today!",
+      title: FL_I18N.L("22B_NIGHTLIFE_WALK"),
+      lead: L("SPIRITS_AND_GO_FOR_A_WALK_TODAY"),
       sels: [
-        ["Pick your pace:", styles.map((style) => style[0]), 1],
-        ["Pick your time:", durations.map((duration) => duration[0]), 1],
+        [L("SPIRITS_AND_PICK_YOUR_PACE"), styles.map((style) => style[0]), 1],
+        [L("SPIRITS_AND_PICK_YOUR_TIME"), durations.map((duration) => duration[0]), 1],
       ],
-      btn: "Do it",
+      btn: L("MILEV_RANGERS_DO_IT"),
       onGo: ([styleIndex, durIndex]) => {
         play("footstep");
         const [, speed, styleWord] = styles[styleIndex];
@@ -3265,19 +3287,19 @@ const MB_DO = {
             "",
           );
         }
-        const distance = KM() ? `${miles.toFixed(2)} kilometers` : `${(miles / 1.609).toFixed(2)} miles`;
+        const distance = KM() ? FL_I18N.L("SPIRITS_AND_KILOMETERS", { TO_FIXED: miles.toFixed(2) }) : FL_I18N.L("SPIRITS_AND_MILES", { TO_FIXED: (miles / 1.609).toFixed(2) });
         const mood = roll > 80 ? "magnificent" : roll > 55 ? "lovely" : roll > 30 ? "pleasant" : "boring";
         mbRes(
           any(
             styleIndex >= 2
-              ? ["Blood pumping", "Working up a sweat"]
-              : ["Fresh air", "Stretching my legs", "Nice and easy"],
+              ? [L("SPIRITS_AND_BLOOD_PUMPING"), L("SPIRITS_AND_WORKING_UP_A_SWEAT")]
+              : [L("SPIRITS_AND_FRESH_AIR"), L("SPIRITS_AND_STRETCHING_MY_LEGS"), L("SPIRITS_AND_NICE_AND_EASY")],
           ),
-          `You went for ${mood === "boring" ? "a boring" : `a ${mood}`} ${styleWord} along ${any(["a scenic vista", "the river", "a quiet trail", "the beach", "the old town", "a park path", "the harbor"])}.`,
+          L("SPIRITS_AND_YOU_WENT_FOR_ALONG", { VALUE: mood === "boring" ? "a boring" : `a ${mood}`, STYLE_WORD: styleWord, ANY: any([L("SPIRITS_AND_A_SCENIC_VISTA"), L("SPIRITS_AND_THE_RIVER"), L("SPIRITS_AND_A_QUIET_TRAIL"), L("RELATIONSHIPS_AND_THE_BEACH"), L("SPIRITS_AND_THE_OLD_TOWN"), L("SPIRITS_AND_A_PARK_PATH"), L("SPIRITS_AND_THE_HARBOR")]) }),
           {
-            rows: [["Distance", distance]],
-            bars: [["Enjoyment", roll]],
-            log: `I went for a ${styleWord} (${distance}).`,
+            rows: [[FL_I18N.L("SPIRITS_AND_DISTANCE"), distance]],
+            bars: [[FL_I18N.L("22B_NIGHTLIFE_ENJOYMENT"), roll]],
+            log: L("SPIRITS_AND_I_WENT_FOR_A", { STYLE_WORD: styleWord, DISTANCE: distance }),
           },
         );
       },
@@ -3290,7 +3312,11 @@ const MB_DO = {
 /** Simon-style memory test: watch the pads light up in order, then tap them back. */
 function memoryTest() {
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">Mind &amp; Body</div>\n      <h4><img src="mind/memory.png" alt=""><span>Memory Test</span></h4><div class="lead">Start the test and then repeat back each sequence of lights and colors!</div>\n      <div class="simon" id="smB"><img src="mind/simonBoard.png" alt="">${[1, 2, 3, 4].map((pad) => `<img class="lit" data-q="${pad}" src="mind/simonLit${pad}.png" alt="">`).join("")}<img class="sc" id="smC" alt=""></div>\n      <div class="simon-msg" id="smM"></div><button class="jm-apply ev-btn hr-green" id="smGo">Start</button>\n      <div class="simon-n" id="smN">Sequences: 0</div><span class="simon-quit" id="smQ">Never mind</span></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SPIRITS_AND_MIND")} &amp; ${FL_I18N.L("SPIRITS_AND_BODY")}</div>
+      <h4><img src="mind/memory.png" alt=""><span>${FL_I18N.L("SPIRITS_AND_MEMORY_TEST")}</span></h4><div class="lead">${FL_I18N.L("SPIRITS_AND_START_THE_TEST_AND_THEN")}</div>
+      <div class="simon" id="smB"><img src="mind/simonBoard.png" alt="">${[1, 2, 3, 4].map((pad) => `<img class="lit" data-q="${pad}" src="mind/simonLit${pad}.png" alt="">`).join("")}<img class="sc" id="smC" alt=""></div>
+      <div class="simon-msg" id="smM"></div><button class="jm-apply ev-btn hr-green" id="smGo">${FL_I18N.L("HEALTH_AND_START")}</button>
+      <div class="simon-n" id="smN">${FL_I18N.L("SPIRITS_AND_SEQUENCES_0")}</div><span class="simon-quit" id="smQ">${FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND")}</span></div>`;
   const board = document.getElementById("smB");
   const pic = document.getElementById("smC");
   const message = document.getElementById("smM");
@@ -3320,8 +3346,8 @@ function memoryTest() {
   const reset = () => {
     accepting = false;
     pos = 0;
-    showEye("Eye");
-    message.textContent = "Watch the pattern!";
+    showEye(FL_I18N.L("SPIRITS_AND_EYE"));
+    message.textContent = L("SPIRITS_AND_WATCH_THE_PATTERN");
     message.className = "simon-msg";
     seq.push(rint(1, 4));
     const onTime = Math.max(260, 520 - seq.length * 20);
@@ -3330,8 +3356,8 @@ function memoryTest() {
     later(
       () => {
         accepting = true;
-        showEye("Hand");
-        message.textContent = "Your turn!";
+        showEye(FL_I18N.L("SPIRITS_AND_HAND"));
+        message.textContent = L("SPIRITS_AND_YOUR_TURN");
         message.className = "simon-msg go";
       },
       650 + seq.length * (onTime + offTime),
@@ -3351,17 +3377,17 @@ function memoryTest() {
     }
     mbRes(
       reward === 0
-        ? "Maybe I should read a book..."
+        ? L("SPIRITS_AND_MAYBE_I_SHOULD_READ_A")
         : reward < 4
-          ? "Not bad"
+          ? L("ACCOUNT_MARKET_NOT_BAD")
           : reward < 8
-            ? "Sharp as a tack"
+            ? L("SPIRITS_AND_SHARP_AS_A_TACK")
             : reward < 12
-              ? "Impressive!"
-              : "Photographic memory",
-      `You scored ${reward} on your memory test.`,
+              ? FL_I18N.L("SPIRITS_AND_IMPRESSIVE")
+              : L("SPIRITS_AND_PHOTOGRAPHIC_MEMORY"),
+      L("SPIRITS_AND_YOU_SCORED_ON_YOUR_MEMORY", { REWARD: reward }),
       {
-        log: `I scored ${reward} on a memory test.`,
+        log: L("SPIRITS_AND_I_SCORED_ON_A_MEMORY", { REWARD: reward }),
       },
     );
   };
@@ -3385,7 +3411,7 @@ function memoryTest() {
     flash(pad, 220);
     if (pad !== seq[pos]) {
       accepting = false;
-      showEye("Face");
+      showEye(FL_I18N.L("SPIRITS_AND_FACE"));
       message.textContent = "";
       play("buzzer");
       return later(stopAll, 1300);
@@ -3393,7 +3419,7 @@ function memoryTest() {
     if (++pos === seq.length) {
       accepting = false;
       reward++;
-      document.getElementById("smN").textContent = `Sequences: ${reward}`;
+      document.getElementById("smN").textContent = FL_I18N.L("SPIRITS_AND_SEQUENCES", { REWARD: reward });
       message.textContent = "";
       later(() => play("ding"), 260);
       later(reset, 900);
@@ -3401,7 +3427,7 @@ function memoryTest() {
   });
   goBtn.onclick = () => {
     goBtn.style.display = "none";
-    quitBtn.textContent = "Give up";
+    quitBtn.textContent = L("KID_EVENTS_GIVE_UP");
     reset();
   };
   quitBtn.onclick = () => {

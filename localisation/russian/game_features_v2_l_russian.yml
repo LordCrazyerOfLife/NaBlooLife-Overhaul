@@ -1,0 +1,9 @@
+﻿l_russian:
+ GAME_FEATURES_LOCAL_CURRENCY:0 "Местная валюта"
+ GAME_FEATURES_CURRENCY_EXCHANGE_RATES:0 "Курсы обмена валют"
+ GAME_FEATURES_CALL_FOR_A_CHAT:0 "Уравнять $HIM_HER$ for a chat"
+ GAME_FEATURES_CALL_OVER_FOR_AN_INTIMATE:0 "Уравнять $HIM_HER$ over for an intimate encounter"
+ GAME_FEATURES_NEW_FRIEND:0 "Новый друг!"
+ GAME_FEATURES_NOT_FAMOUS_ENOUGH:0 "Недостаточно знаменит"
+ GAME_FEATURES_YOU_NEED_TO_BECOME_MORE:0 "Вам нужно стать более известным, прежде чем агенты и продюсеры пригласят вас на публичные выступления."
+ GAME_FEATURES_VISIT_A_COUNTRY:0 "Посетите страну"

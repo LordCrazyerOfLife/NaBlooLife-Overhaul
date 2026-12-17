@@ -51,402 +51,402 @@
       ring: "fight/icon.png",
     },
     a = [
-      ["str", "Striking", t.box],
-      ["pow", "Power", t.pow],
-      ["grap", "Grappling", t.grap],
-      ["cardio", "Cardio", t.run],
-      ["chin", "Chin", t.ice],
-      ["foot", "Footwork", t.foot],
-      ["iq", "Fight IQ", t.iq],
+      ["str", FL_I18N.L("FIGHTER_STRIKING"), t.box],
+      ["pow", FL_I18N.L("FIGHTER_POWER"), t.pow],
+      ["grap", FL_I18N.L("FIGHTER_GRAPPLING"), t.grap],
+      ["cardio", FL_I18N.L("BASKETBALL_CARDIO"), t.run],
+      ["chin", FL_I18N.L("MAFIA_CHIN"), t.ice],
+      ["foot", FL_I18N.L("FIGHTER_FOOTWORK"), t.foot],
+      ["iq", FL_I18N.L("FIGHTER_FIGHT_IQ"), t.iq],
     ],
     o = [
-      "Flyweight",
-      "Bantamweight",
-      "Featherweight",
-      "Lightweight",
-      "Welterweight",
-      "Middleweight",
-      "Light Heavyweight",
-      "Heavyweight",
+      FL_I18N.L("FIGHTER_FLYWEIGHT"),
+      FL_I18N.L("FIGHTER_BANTAMWEIGHT"),
+      FL_I18N.L("FIGHTER_FEATHERWEIGHT"),
+      FL_I18N.L("FIGHTER_LIGHTWEIGHT"),
+      FL_I18N.L("FIGHTER_WELTERWEIGHT"),
+      FL_I18N.L("FIGHTER_MIDDLEWEIGHT"),
+      FL_I18N.L("FIGHTER_LIGHT_HEAVYWEIGHT"),
+      FL_I18N.L("FAMILY_TREE_HEAVYWEIGHT"),
     ],
     n = {
       boxing: {
-        n: "Boxing",
+        n: FL_I18N.L("RELATIONSHIPS_AND_BOXING"),
         ico: t.box,
-        jobs: ["Amateur Boxer", "Professional Boxer"],
-        promos: ["Church Hall Smokers", "Golden Mitts Circuit", "Prime Time Boxing", "Top Notch Promotions"],
-        belts: ["World Boxing Clique", "International Boxing Fellowship"],
+        jobs: [FL_I18N.L("FIGHTER_AMATEUR_BOXER"), FL_I18N.L("FIGHTER_PROFESSIONAL_BOXER")],
+        promos: [FL_I18N.L("FIGHTER_CHURCH_HALL_SMOKERS"), FL_I18N.L("FIGHTER_GOLDEN_MITTS_CIRCUIT"), FL_I18N.L("FIGHTER_PRIME_TIME_BOXING"), FL_I18N.L("FIGHTER_TOP_NOTCH_PROMOTIONS")],
+        belts: [FL_I18N.L("FIGHTER_WORLD_BOXING_CLIQUE"), FL_I18N.L("FIGHTER_INTERNATIONAL_BOXING_FELLOWSHIP")],
         rounds: [3, 6, 8, 10],
         titleRounds: 12,
       },
       mma: {
         n: "MMA",
         ico: t.mma,
-        jobs: ["Amateur MMA Fighter", "MMA Fighter"],
+        jobs: [FL_I18N.L("FIGHTER_AMATEUR_MMA_FIGHTER"), FL_I18N.L("FIGHTER_MMA_FIGHTER")],
         promos: [
-          "Backyard Brawl Nights",
-          "Thunderdome Regional FC",
-          "Cage Kings National",
-          "Ultimate Fighting League",
+          FL_I18N.L("FIGHTER_BACKYARD_BRAWL_NIGHTS"),
+          FL_I18N.L("FIGHTER_THUNDERDOME_REGIONAL_FC"),
+          FL_I18N.L("FIGHTER_CAGE_KINGS_NATIONAL"),
+          FL_I18N.L("FIGHTER_ULTIMATE_FIGHTING_LEAGUE"),
         ],
-        belts: ["UFL Championship"],
+        belts: [FL_I18N.L("FIGHTER_UFL_CHAMPIONSHIP")],
         rounds: [3, 3, 3, 3],
         titleRounds: 5,
       },
     },
     r = [
-      ["Amateur", [0, 500]],
-      ["Regional Circuit", [1e3, 1e4]],
-      ["National Promotion", [25e3, 25e4]],
-      ["Major League", [25e4, 5e6]],
+      [FL_I18N.L("FIGHTER_AMATEUR"), [0, 500]],
+      [FL_I18N.L("FIGHTER_REGIONAL_CIRCUIT"), [1e3, 1e4]],
+      [FL_I18N.L("FIGHTER_NATIONAL_PROMOTION"), [25e3, 25e4]],
+      [FL_I18N.L("FIGHTER_MAJOR_LEAGUE"), [25e4, 5e6]],
     ],
     i = [5e6, 1e8],
     s = [16, 32, 48],
     l = [
-      ["Garage Gym", 1, 0],
-      ["Iron Temple Fight Club", 1.2, 3e3],
-      ["Thrill Cliff Fight Team", 1.45, 25e3],
-      ["Apex Elite Camp", 1.75, 15e4],
+      [FL_I18N.L("FIGHTER_GARAGE_GYM"), 1, 0],
+      [FL_I18N.L("FIGHTER_IRON_TEMPLE_FIGHT_CLUB"), 1.2, 3e3],
+      [FL_I18N.L("FIGHTER_THRILL_CLIFF_FIGHT_TEAM"), 1.45, 25e3],
+      [FL_I18N.L("FIGHTER_APEX_ELITE_CAMP"), 1.75, 15e4],
     ],
     c = [
-      ["No Coach", 1, 0],
-      ["Sal the Cutman", 1.1, 2e3],
-      ["Freddie Cockroach", 1.3, 4e4],
-      ["Cus D'Amateur", 1.55, 25e4],
+      [FL_I18N.L("FIGHTER_NO_COACH"), 1, 0],
+      [FL_I18N.L("FIGHTER_SAL_THE_CUTMAN"), 1.1, 2e3],
+      [FL_I18N.L("FIGHTER_FREDDIE_COCKROACH"), 1.3, 4e4],
+      [FL_I18N.L("FIGHTER_CUS_D_AMATEUR"), 1.55, 25e4],
     ],
     d = [
-      "The Hammer",
-      "Lights Out",
-      "The Butcher",
-      "Smooth",
-      "The Truth",
-      "Bad Intentions",
-      "Mayhem",
-      "Thunder",
-      "The Snake",
-      "Pretty Boy",
-      "The Machine",
-      "Kid Dynamite",
-      "Iron Jaw",
-      "The Natural",
-      "Bulldog",
-      "Lightning",
-      "The Assassin",
-      "Hurricane",
-      "The Viking",
-      "Showtime",
+      FL_I18N.L("FIGHTER_THE_HAMMER"),
+      FL_I18N.L("WARD_LIGHTS_OUT"),
+      FL_I18N.L("FIGHTER_THE_BUTCHER"),
+      FL_I18N.L("CRIME_AND_SMOOTH"),
+      FL_I18N.L("FIGHTER_THE_TRUTH"),
+      FL_I18N.L("FIGHTER_BAD_INTENTIONS"),
+      FL_I18N.L("FIGHTER_MAYHEM"),
+      FL_I18N.L("MARKET_HORSES_THUNDER"),
+      FL_I18N.L("FIGHTER_THE_SNAKE"),
+      FL_I18N.L("FIGHTER_PRETTY_BOY"),
+      FL_I18N.L("FIGHTER_THE_MACHINE"),
+      FL_I18N.L("FIGHTER_KID_DYNAMITE"),
+      FL_I18N.L("FIGHTER_IRON_JAW"),
+      FL_I18N.L("FIGHTER_THE_NATURAL"),
+      FL_I18N.L("PETS_BULLDOG"),
+      FL_I18N.L("FIGHTER_LIGHTNING"),
+      FL_I18N.L("FIGHTER_THE_ASSASSIN"),
+      FL_I18N.L("22B_NIGHTLIFE_HURRICANE"),
+      FL_I18N.L("FIGHTER_THE_VIKING"),
+      FL_I18N.L("FIGHTER_SHOWTIME"),
     ],
     h = [
       [
-        "Conor",
-        "The Notorious",
+        FL_I18N.L("MAFIA_CONOR"),
+        FL_I18N.L("FIGHTER_THE_NOTORIOUS"),
         "McGreedy",
         "m",
         "mma",
-        "Lightweight",
+        FL_I18N.L("FIGHTER_LIGHTWEIGHT"),
         90,
         "pow",
-        "a devastating left hand",
-        "I'd like to apologize to absolutely nobody.",
+        FL_I18N.L("FIGHTER_A_DEVASTATING_LEFT_HAND"),
+        FL_I18N.L("FIGHTER_I_D_LIKE_TO_APOLOGIZE"),
       ],
       [
-        "Habib",
-        "The Beagle",
-        "Nurmagomeh",
+        FL_I18N.L("FIGHTER_HABIB"),
+        FL_I18N.L("FIGHTER_THE_BEAGLE"),
+        FL_I18N.L("FIGHTER_NURMAGOMEH"),
         "m",
         "mma",
-        "Lightweight",
+        FL_I18N.L("FIGHTER_LIGHTWEIGHT"),
         94,
         "grap",
-        "a smothering wrestling game",
-        "Send me location, brother.",
+        FL_I18N.L("FIGHTER_A_SMOTHERING_WRESTLING_GAME"),
+        FL_I18N.L("FIGHTER_SEND_ME_LOCATION_BROTHER"),
       ],
       [
-        "Islam",
-        "The Professor",
-        "Makhachoo",
+        FL_I18N.L("CHURCH_ISLAM"),
+        FL_I18N.L("FIGHTER_THE_PROFESSOR"),
+        FL_I18N.L("FIGHTER_MAKHACHOO"),
         "m",
         "mma",
-        "Lightweight",
+        FL_I18N.L("FIGHTER_LIGHTWEIGHT"),
         92,
         "grap",
-        "elite chain wrestling",
-        "I take you down and you stay down.",
+        FL_I18N.L("FIGHTER_ELITE_CHAIN_WRESTLING"),
+        FL_I18N.L("FIGHTER_I_TAKE_YOU_DOWN_AND"),
       ],
       [
-        "Jon",
-        "Bonez",
-        "Jonas",
+        FL_I18N.L("FIGHTER_JON"),
+        FL_I18N.L("FIGHTER_BONEZ"),
+        FL_I18N.L("FIGHTER_JONAS"),
         "m",
         "mma",
-        "Light Heavyweight",
+        FL_I18N.L("FIGHTER_LIGHT_HEAVYWEIGHT"),
         95,
         "iq",
-        "creative, unpredictable striking",
-        "Nobody has ever really beaten me.",
+        FL_I18N.L("FIGHTER_CREATIVE_UNPREDICTABLE_STRIKING"),
+        FL_I18N.L("FIGHTER_NOBODY_HAS_EVER_REALLY_BEATEN"),
       ],
       [
-        "Alex",
-        "Potato",
-        "Pereiro",
+        FL_I18N.L("FIGHTER_ALEX"),
+        FL_I18N.L("FIGHTER_POTATO"),
+        FL_I18N.L("FIGHTER_PEREIRO"),
         "m",
         "mma",
-        "Light Heavyweight",
+        FL_I18N.L("FIGHTER_LIGHT_HEAVYWEIGHT"),
         91,
         "pow",
-        "a one-punch left hook",
-        "Chama.",
+        FL_I18N.L("FIGHTER_A_ONE_PUNCH_LEFT_HOOK"),
+        FL_I18N.L("FIGHTER_CHAMA"),
       ],
       [
-        "Isaiah",
-        "The Last Stylebinder",
-        "Adeyanyo",
+        FL_I18N.L("FIGHTER_ISAIAH"),
+        FL_I18N.L("FIGHTER_THE_LAST_STYLEBINDER"),
+        FL_I18N.L("FIGHTER_ADEYANYO"),
         "m",
         "mma",
-        "Middleweight",
+        FL_I18N.L("FIGHTER_MIDDLEWEIGHT"),
         90,
         "foot",
-        "slick, rangy striking",
-        "I'm the main character here.",
+        FL_I18N.L("FIGHTER_SLICK_RANGY_STRIKING"),
+        FL_I18N.L("FIGHTER_I_M_THE_MAIN_CHARACTER"),
       ],
       [
-        "Franco",
-        "The Predator",
+        FL_I18N.L("MAFIA_FRANCO"),
+        FL_I18N.L("FIGHTER_THE_PREDATOR"),
         "N'Gannet",
         "m",
         "mma",
-        "Heavyweight",
+        FL_I18N.L("FAMILY_TREE_HEAVYWEIGHT"),
         91,
         "pow",
-        "the hardest punch on the planet",
-        "I hit like a truck. You will find out.",
+        FL_I18N.L("FIGHTER_THE_HARDEST_PUNCH_ON_THE"),
+        FL_I18N.L("FIGHTER_I_HIT_LIKE_A_TRUCK"),
       ],
       [
-        "Georges",
-        "Hush",
-        "St. Pierogi",
+        FL_I18N.L("FIGHTER_GEORGES"),
+        FL_I18N.L("FIGHTER_HUSH"),
+        FL_I18N.L("FIGHTER_ST_PIEROGI"),
         "m",
         "mma",
-        "Welterweight",
+        FL_I18N.L("FIGHTER_WELTERWEIGHT"),
         93,
         "iq",
-        "flawless game plans",
-        "I was not impressed by your performance.",
+        FL_I18N.L("FIGHTER_FLAWLESS_GAME_PLANS"),
+        FL_I18N.L("FIGHTER_I_WAS_NOT_IMPRESSED_BY"),
       ],
       [
-        "Nate",
-        "Stockton",
-        "Diazz",
+        FL_I18N.L("FIGHTER_NATE"),
+        FL_I18N.L("FIGHTER_STOCKTON"),
+        FL_I18N.L("FIGHTER_DIAZZ"),
         "m",
         "mma",
-        "Welterweight",
+        FL_I18N.L("FIGHTER_WELTERWEIGHT"),
         84,
         "cardio",
-        "endless cardio",
-        "Don't be scared, homie.",
+        FL_I18N.L("FIGHTER_ENDLESS_CARDIO"),
+        FL_I18N.L("FIGHTER_DON_T_BE_SCARED_HOMIE"),
       ],
       [
-        "Max",
-        "Blessed",
-        "Hollowway",
+        FL_I18N.L("CRIME_AND_MAX"),
+        FL_I18N.L("FIGHTER_BLESSED"),
+        FL_I18N.L("FIGHTER_HOLLOWWAY"),
         "m",
         "mma",
-        "Featherweight",
+        FL_I18N.L("FIGHTER_FEATHERWEIGHT"),
         90,
         "cardio",
         "record-breaking volume",
-        "Point at the ground. I'm the best boxer here.",
+        FL_I18N.L("FIGHTER_POINT_AT_THE_GROUND_I"),
       ],
       [
-        "Valentina",
-        "Bullet",
-        "Shevchenkko",
+        FL_I18N.L("FIGHTER_VALENTINA"),
+        FL_I18N.L("FIGHTER_BULLET"),
+        FL_I18N.L("FIGHTER_SHEVCHENKKO"),
         "f",
         "mma",
-        "Flyweight",
+        FL_I18N.L("FIGHTER_FLYWEIGHT"),
         92,
         "str",
-        "surgical precision",
-        "Every round is mine.",
+        FL_I18N.L("FIGHTER_SURGICAL_PRECISION"),
+        FL_I18N.L("FIGHTER_EVERY_ROUND_IS_MINE"),
       ],
       [
-        "Amanda",
-        "The Lioness",
-        "Noonez",
+        FL_I18N.L("FIGHTER_AMANDA"),
+        FL_I18N.L("FIGHTER_THE_LIONESS"),
+        FL_I18N.L("FIGHTER_NOONEZ"),
         "f",
         "mma",
-        "Bantamweight",
+        FL_I18N.L("FIGHTER_BANTAMWEIGHT"),
         93,
         "pow",
-        "knockout power in both hands",
-        "I am the greatest of all time.",
+        FL_I18N.L("FIGHTER_KNOCKOUT_POWER_IN_BOTH_HANDS"),
+        FL_I18N.L("FIGHTER_I_AM_THE_GREATEST_OF"),
       ],
       [
-        "Rhonda",
-        "Rowdy",
-        "Rowsey",
+        FL_I18N.L("FIGHTER_RHONDA"),
+        FL_I18N.L("CEMETERY_ROWDY"),
+        FL_I18N.L("FIGHTER_ROWSEY"),
         "f",
         "mma",
-        "Bantamweight",
+        FL_I18N.L("FIGHTER_BANTAMWEIGHT"),
         88,
         "grap",
-        "a lightning-fast armbar",
-        "I'll take your arm home with me.",
+        FL_I18N.L("FIGHTER_A_LIGHTNING_FAST_ARMBAR"),
+        FL_I18N.L("FIGHTER_I_LL_TAKE_YOUR_ARM"),
       ],
       [
-        "Mike",
-        "Iron",
-        "Tyzon",
+        FL_I18N.L("FIGHTER_MIKE"),
+        FL_I18N.L("MARKET_HORSES_IRON"),
+        FL_I18N.L("FIGHTER_TYZON"),
         "m",
         "boxing",
-        "Heavyweight",
+        FL_I18N.L("FAMILY_TREE_HEAVYWEIGHT"),
         94,
         "pow",
-        "terrifying peek-a-boo power",
-        "Everyone has a plan until I show up.",
+        FL_I18N.L("FIGHTER_TERRIFYING_PEEK_A_BOO_POWER"),
+        FL_I18N.L("FIGHTER_EVERYONE_HAS_A_PLAN_UNTIL"),
       ],
       [
-        "Tyson",
-        "The Gypsy King",
-        "Furry",
+        FL_I18N.L("FIGHTER_TYSON"),
+        FL_I18N.L("FIGHTER_THE_GYPSY_KING"),
+        FL_I18N.L("FIGHTER_FURRY"),
         "m",
         "boxing",
-        "Heavyweight",
+        FL_I18N.L("FAMILY_TREE_HEAVYWEIGHT"),
         93,
         "foot",
-        "freakish footwork for a giant",
-        "I'm the king and you're a peasant.",
+        FL_I18N.L("FIGHTER_FREAKISH_FOOTWORK_FOR_A_GIANT"),
+        FL_I18N.L("FIGHTER_I_M_THE_KING_AND"),
       ],
       [
-        "Oleksandr",
-        "The Cat",
-        "Usik",
+        FL_I18N.L("FIGHTER_OLEKSANDR"),
+        FL_I18N.L("FIGHTER_THE_CAT"),
+        FL_I18N.L("FIGHTER_USIK"),
         "m",
         "boxing",
-        "Heavyweight",
+        FL_I18N.L("FAMILY_TREE_HEAVYWEIGHT"),
         94,
         "iq",
-        "unreadable southpaw movement",
-        "Calm. Always calm.",
+        FL_I18N.L("FIGHTER_UNREADABLE_SOUTHPAW_MOVEMENT"),
+        FL_I18N.L("FIGHTER_CALM_ALWAYS_CALM"),
       ],
       [
-        "Anthony",
+        FL_I18N.L("CHURCH_ANTHONY"),
         "AJ",
-        "Joshuwa",
+        FL_I18N.L("FIGHTER_JOSHUWA"),
         "m",
         "boxing",
-        "Heavyweight",
+        FL_I18N.L("FAMILY_TREE_HEAVYWEIGHT"),
         89,
         "pow",
-        "a huge right hand",
-        "Stay humble, stay hungry.",
+        FL_I18N.L("FIGHTER_A_HUGE_RIGHT_HAND"),
+        FL_I18N.L("FIGHTER_STAY_HUMBLE_STAY_HUNGRY"),
       ],
       [
-        "Floyd",
-        "Money",
-        "Mayweaver",
+        FL_I18N.L("FIGHTER_FLOYD"),
+        FL_I18N.L("RELATIONSHIPS_AND_MONEY_2"),
+        FL_I18N.L("FIGHTER_MAYWEAVER"),
         "m",
         "boxing",
-        "Welterweight",
+        FL_I18N.L("FIGHTER_WELTERWEIGHT"),
         97,
         "foot",
-        "an untouchable shoulder roll",
-        "Hard work, dedication. Then I count my money.",
+        FL_I18N.L("FIGHTER_AN_UNTOUCHABLE_SHOULDER_ROLL"),
+        FL_I18N.L("FIGHTER_HARD_WORK_DEDICATION_THEN_I"),
       ],
       [
-        "Terrence",
-        "Bud",
-        "Crawfish",
+        FL_I18N.L("FIGHTER_TERRENCE"),
+        FL_I18N.L("FIGHTER_BUD"),
+        FL_I18N.L("FIGHTER_CRAWFISH"),
         "m",
         "boxing",
-        "Welterweight",
+        FL_I18N.L("FIGHTER_WELTERWEIGHT"),
         95,
         "iq",
         "switch-hitting genius",
-        "You're just another name on my list.",
+        FL_I18N.L("FIGHTER_YOU_RE_JUST_ANOTHER_NAME"),
       ],
       [
-        "Manny",
+        FL_I18N.L("FIGHTER_MANNY"),
         "Pac-Man",
-        "Pacquiaoo",
+        FL_I18N.L("FIGHTER_PACQUIAOO"),
         "m",
         "boxing",
-        "Welterweight",
+        FL_I18N.L("FIGHTER_WELTERWEIGHT"),
         92,
         "cardio",
-        "blinding hand speed",
-        "I fight for my people.",
+        FL_I18N.L("FIGHTER_BLINDING_HAND_SPEED"),
+        FL_I18N.L("FIGHTER_I_FIGHT_FOR_MY_PEOPLE"),
       ],
       [
-        "Kanelo",
-        "Cinnamon",
-        "Alvarado",
+        FL_I18N.L("FIGHTER_KANELO"),
+        FL_I18N.L("FIGHTER_CINNAMON"),
+        FL_I18N.L("FIGHTER_ALVARADO"),
         "m",
         "boxing",
-        "Middleweight",
+        FL_I18N.L("FIGHTER_MIDDLEWEIGHT"),
         94,
         "pow",
-        "brutal body shots",
-        "I don't lose to nobodies.",
+        FL_I18N.L("FIGHTER_BRUTAL_BODY_SHOTS"),
+        FL_I18N.L("FIGHTER_I_DON_T_LOSE_TO"),
       ],
       [
-        "Gervonta",
-        "Tank",
-        "Davies",
+        FL_I18N.L("FIGHTER_GERVONTA"),
+        FL_I18N.L("CRIME_AND_TANK"),
+        FL_I18N.L("FIGHTER_DAVIES"),
         "m",
         "boxing",
-        "Lightweight",
+        FL_I18N.L("FIGHTER_LIGHTWEIGHT"),
         92,
         "pow",
         "one-shot knockouts",
-        "Blink and you're asleep.",
+        FL_I18N.L("FIGHTER_BLINK_AND_YOU_RE_ASLEEP"),
       ],
       [
-        "Jake",
-        "The Problem Child",
-        "Pall",
+        FL_I18N.L("FIGHTER_JAKE"),
+        FL_I18N.L("FIGHTER_THE_PROBLEM_CHILD"),
+        FL_I18N.L("FIGHTER_PALL"),
         "m",
         "boxing",
-        "Light Heavyweight",
+        FL_I18N.L("FIGHTER_LIGHT_HEAVYWEIGHT"),
         72,
         "pow",
-        "a gigantic social media following",
-        "I'm the biggest draw in boxing.",
+        FL_I18N.L("FIGHTER_A_GIGANTIC_SOCIAL_MEDIA_FOLLOWING"),
+        FL_I18N.L("FIGHTER_I_M_THE_BIGGEST_DRAW"),
       ],
       [
-        "Claressa",
-        "GWOAT",
-        "Shieldz",
+        FL_I18N.L("FIGHTER_CLARESSA"),
+        FL_I18N.L("FIGHTER_GWOAT"),
+        FL_I18N.L("FIGHTER_SHIELDZ"),
         "f",
         "boxing",
-        "Middleweight",
+        FL_I18N.L("FIGHTER_MIDDLEWEIGHT"),
         94,
         "str",
-        "relentless pressure",
-        "I'm the greatest woman of all time.",
+        FL_I18N.L("FIGHTER_RELENTLESS_PRESSURE"),
+        FL_I18N.L("FIGHTER_I_M_THE_GREATEST_WOMAN"),
       ],
       [
-        "Katie",
+        FL_I18N.L("FIGHTER_KATIE"),
         "KT",
-        "Tailor",
+        FL_I18N.L("JOBS_TAILOR"),
         "f",
         "boxing",
-        "Lightweight",
+        FL_I18N.L("FIGHTER_LIGHTWEIGHT"),
         92,
         "cardio",
-        "a non-stop engine",
-        "Let my fists do the talking.",
+        FL_I18N.L("FIGHTER_A_NON_STOP_ENGINE"),
+        FL_I18N.L("FIGHTER_LET_MY_FISTS_DO_THE"),
       ],
     ],
     u = [
-      ["a broken hand", 1],
-      ["a cut over your eye", 0],
-      ["a torn ACL", 1],
+      [FL_I18N.L("FIGHTER_A_BROKEN_HAND"), 1],
+      [FL_I18N.L("FIGHTER_A_CUT_OVER_YOUR_EYE"), 0],
+      [FL_I18N.L("BASKETBALL_A_TORN_ACL"), 1],
       ["a concussion", 1],
-      ["a broken nose", 0],
-      ["bruised ribs", 0],
-      ["a separated shoulder", 1],
-      ["a sprained ankle", 0],
+      [FL_I18N.L("FIGHTER_A_BROKEN_NOSE"), 0],
+      [FL_I18N.L("FIGHTER_BRUISED_RIBS"), 0],
+      [FL_I18N.L("FIGHTER_A_SEPARATED_SHOULDER"), 1],
+      [FL_I18N.L("BASKETBALL_A_SPRAINED_ANKLE"), 0],
     ],
     p = {
       normal: { att: 1, def: 0, dmg: 1, taken: 1 },
@@ -470,12 +470,12 @@
     v = () => $(g().sk, g().disc),
     S = () => (state.art && state.art.fameOn && state.art.fame) || 0,
     T = [
-      "a shattered vertebra",
-      "a severe brain bleed",
-      "a destroyed knee",
-      "a detached retina",
-      "a crushed eye socket",
-      "nerve damage in your spine",
+      FL_I18N.L("FIGHTER_A_SHATTERED_VERTEBRA"),
+      FL_I18N.L("FIGHTER_A_SEVERE_BRAIN_BLEED"),
+      FL_I18N.L("FIGHTER_A_DESTROYED_KNEE"),
+      FL_I18N.L("FIGHTER_A_DETACHED_RETINA"),
+      FL_I18N.L("FIGHTER_A_CRUSHED_EYE_SOCKET"),
+      FL_I18N.L("FIGHTER_NERVE_DAMAGE_IN_YOUR_SPINE"),
     ],
     M = { me: !0 },
     I = () => (g().ladder || []).findIndex((e) => e.me),
@@ -483,7 +483,7 @@
     x = () => 0 === I(),
     L = () => {
       const e = I();
-      return e < 0 ? r[g().tier][0] : 0 === e ? "Champion" : `Ranked #${e}`;
+      return e < 0 ? r[g().tier][0] : 0 === e ? FL_I18N.L("FIGHTER_CHAMPION") : FL_I18N.L("FIGHTER_RANKED", { E: e });
     },
     j = (e) => (e.look ||= randomLook(e.g, e.age)),
     Y = () => g().fights.filter((e) => e.age === state.age).length,
@@ -550,7 +550,7 @@
       a = e.tier;
     (state.job = {
       t: t.jobs[a ? 1 : 0],
-      c: "Combat Sports",
+      c: FL_I18N.L("FIGHTER_COMBAT_SPORTS"),
       emp: t.promos[a],
       pay: 0,
       icon: t.ico,
@@ -564,19 +564,19 @@
       renderStats();
   }
   function E(e, t, a) {
-    if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Fighter")) return;
+    if (window.FL_CAREERS && !window.FL_CAREERS.canStart(FL_I18N.L("JOBS_AND_FIGHTER"))) return;
     const o = athleticism(),
       n = ("function" == typeof MB ? MB().martial : {}) || {},
       r = (e) => n[e] || 0,
       i = Math.max(
-        r("Karate"),
-        r("Kickboxing"),
-        r("Muay Thai"),
-        r("Taekwondo"),
-        r("Kung Fu"),
-        r("Krav Maga"),
+        r(FL_I18N.L("SPIRITS_AND_KARATE")),
+        r(FL_I18N.L("SPIRITS_AND_KICKBOXING")),
+        r(FL_I18N.L("SPIRITS_AND_MUAY_THAI")),
+        r(FL_I18N.L("SPIRITS_AND_TAEKWONDO")),
+        r(FL_I18N.L("SPIRITS_AND_KUNG_FU")),
+        r(FL_I18N.L("SPIRITS_AND_KRAV_MAGA")),
       ),
-      s = Math.max(r("Jiu-Jitsu"), r("Judo"), r("Aikido")),
+      s = Math.max(r("Jiu-Jitsu"), r(FL_I18N.L("SPIRITS_AND_JUDO")), r(FL_I18N.L("SPIRITS_AND_AIKIDO"))),
       l = g();
     (state.fighter = {
       disc: e,
@@ -615,31 +615,31 @@
       O(),
       a ||
         (say(
-          `I started training as ${"mma" === e ? "an MMA fighter" : "a boxer"} in the ${t.toLowerCase()} division.`,
+          FL_I18N.L("FIGHTER_I_STARTED_TRAINING_AS_IN", { VALUE: "mma" === e ? FL_I18N.L("FIGHTER_AN_MMA_FIGHTER") : "a boxer", TO_LOWER_CASE: t.toLowerCase() }),
         ),
         N(),
         jCard({
-          tag: "Fighter",
+          tag: FL_I18N.L("JOBS_AND_FIGHTER"),
           iconSrc: f().ico,
-          title: "Welcome to the Fight Game",
-          lead: `You start at the bottom: a garage gym, no coach, and unpaid smoker shows at ${f().promos[0]}.<br><br>Train hard, win fights and you'll climb all the way to the ${f().belts[0]}.`,
+          title: FL_I18N.L("FIGHTER_WELCOME_TO_THE_FIGHT_GAME"),
+          lead: `${FL_I18N.L("FIGHTER_YOU_START_AT_THE_BOTTOM", { PROMOS: f().promos[0] })}<br><br>${FL_I18N.L("FIGHTER_TRAIN_HARD_WIN_FIGHTS_AND", { BELTS: f().belts[0] })}`,
           bars: k(e).map(([e, t]) => [t, g().sk[e]]),
           ok: () => {},
         }));
   }
   function q() {
     if (isOldEra())
-      return notice("Fighter", "Pro fighting careers are only available in modern lives.", null, !0);
-    if (state.age < 16) return notice("Too young", "You must be at least 16 to start fighting.", null, !0);
+      return notice(FL_I18N.L("JOBS_AND_FIGHTER"), FL_I18N.L("FIGHTER_PRO_FIGHTING_CAREERS_ARE_ONLY"), null, !0);
+    if (state.age < 16) return notice(FL_I18N.L("JOBS_AND_TOO_YOUNG_2"), FL_I18N.L("FIGHTER_YOU_MUST_BE_AT_LEAST"), null, !0);
     if (m()) return N();
     if (g() && g().ended)
       return notice(
-        "Career Over",
-        `Your fighting career ended when you suffered ${g().ended}. No athletic commission will ever license you again.`,
+        FL_I18N.L("FIGHTER_CAREER_OVER"),
+        FL_I18N.L("FIGHTER_YOUR_FIGHTING_CAREER_ENDED_WHEN", { ENDED: g().ended }),
         null,
         !0,
       );
-    (sTitle.textContent = "FIGHTER"),
+    (sTitle.textContent = FL_I18N.L("FIGHTER_FIGHTER")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => window.openSpecialCareers());
@@ -648,11 +648,11 @@
       r = e && null != e.retired;
     (sList.innerHTML =
       (a
-        ? `<div class="sec">Your Career</div><div class="row" data-fi="comeback"><img src="${n[e.disc].ico}"><div class="t"><b>${r ? "Come Out of Retirement" : "Get Back in the Gym"}</b><span>${n[e.disc].n} · ${e.wc} · ${b(e.rec)}</span></div>${DOTS}</div>`
+        ? `<div class="sec">${FL_I18N.L("FIGHTER_YOUR_CAREER")}</div><div class="row" data-fi="comeback"><img src="${n[e.disc].ico}"><div class="t"><b>${r ? FL_I18N.L("FIGHTER_COME_OUT_OF_RETIREMENT") : FL_I18N.L("FIGHTER_GET_BACK_IN_THE_GYM")}</b><span>${n[e.disc].n} · ${e.wc} · ${b(e.rec)}</span></div>${DOTS}</div>`
         : "") +
-      '<div class="sec">Pick a Discipline</div>' +
-      `<div class="row" data-fi="boxing"><img src="${t.box}"><div class="t"><b>Boxing</b><span>Gloves, footwork and knockouts</span></div>${DOTS}</div>` +
-      `<div class="row" data-fi="mma"><img src="${t.mma}"><div class="t"><b>MMA</b><span>Striking, wrestling and submissions in the cage</span></div>${DOTS}</div>`),
+      `<div class="sec">${FL_I18N.L("FIGHTER_PICK_A_DISCIPLINE")}</div>` +
+      `<div class="row" data-fi="boxing"><img src="${t.box}"><div class="t"><b>${FL_I18N.L("RELATIONSHIPS_AND_BOXING")}</b><span>${FL_I18N.L("FIGHTER_GLOVES_FOOTWORK_AND_KNOCKOUTS")}</span></div>${DOTS}</div>` +
+      `<div class="row" data-fi="mma"><img src="${t.mma}"><div class="t"><b>MMA</b><span>${FL_I18N.L("FIGHTER_STRIKING_WRESTLING_AND_SUBMISSIONS_IN")}</span></div>${DOTS}</div>`),
       sList.querySelectorAll("[data-fi]").forEach(
         (e) =>
           (e.onclick = () => {
@@ -661,10 +661,10 @@
             if ("comeback" === t)
               return state.job && !state.job.fighter
                 ? iosConfirm(
-                    "Quit your job?",
-                    `You'll have to quit your job as ${state.job.t} to fight full-time.`,
+                    FL_I18N.L("FIGHTER_QUIT_YOUR_JOB"),
+                    FL_I18N.L("FIGHTER_YOU_LL_HAVE_TO_QUIT", { T: state.job.t }),
                     () => {
-                      say(`I quit my job as ${state.job.t} to fight again.`), (state.job = null), D();
+                      say(FL_I18N.L("FIGHTER_I_QUIT_MY_JOB_AS", { T: state.job.t })), (state.job = null), D();
                     },
                   )
                 : D();
@@ -672,19 +672,19 @@
               socSelCard({
                 icon: n[t].ico,
                 title: n[t].n,
-                tag: "Fighter",
-                lead: `Start your ${n[t].n.toLowerCase()} career as an amateur today!`,
-                label: "Weight class:",
+                tag: FL_I18N.L("JOBS_AND_FIGHTER"),
+                lead: FL_I18N.L("FIGHTER_START_YOUR_CAREER_AS_AN", { TO_LOWER_CASE: n[t].n.toLowerCase() }),
+                label: FL_I18N.L("FIGHTER_WEIGHT_CLASS"),
                 opts: o,
-                btn: "Start training",
+                btn: FL_I18N.L("LIFE1900_START_TRAINING"),
                 onGo: (e) => E(t, o[e]),
               });
             if (state.job && !state.job.fighter)
               return iosConfirm(
-                "Quit your job?",
-                `You'll have to quit your job as ${state.job.t} to fight full-time.`,
+                FL_I18N.L("FIGHTER_QUIT_YOUR_JOB"),
+                FL_I18N.L("FIGHTER_YOU_LL_HAVE_TO_QUIT", { T: state.job.t }),
                 () => {
-                  say(`I quit my job as ${state.job.t} to become a fighter.`), (state.job = null), a();
+                  say(FL_I18N.L("FIGHTER_I_QUIT_MY_JOB_AS_2", { T: state.job.t })), (state.job = null), a();
                 },
               );
             a();
@@ -697,8 +697,8 @@
     const e = g();
     if (e.damage >= 85)
       return notice(
-        "License denied",
-        "The athletic commission reviewed your brain scans and refused to license you. Your fighting days are over.",
+        FL_I18N.L("FIGHTER_LICENSE_DENIED"),
+        FL_I18N.L("FIGHTER_THE_ATHLETIC_COMMISSION_REVIEWED_YOUR"),
         null,
         !0,
       );
@@ -707,12 +707,12 @@
       (e.offer = null),
       e.ladder && 3 === e.tier && !C() && e.ladder.push(M),
       O(),
-      say(t ? "I came out of retirement to fight again." : "I went back to fighting."),
+      say(t ? FL_I18N.L("FIGHTER_I_CAME_OUT_OF_RETIREMENT") : FL_I18N.L("FIGHTER_I_WENT_BACK_TO_FIGHTING")),
       notice(
-        t ? "The comeback" : "Back in the gym",
+        t ? FL_I18N.L("FIGHTER_THE_COMEBACK") : FL_I18N.L("FIGHTER_BACK_IN_THE_GYM"),
         t
-          ? "You came out of retirement. The fight game never really lets go."
-          : "You picked up right where you left off.",
+          ? FL_I18N.L("FIGHTER_YOU_CAME_OUT_OF_RETIREMENT")
+          : FL_I18N.L("FIGHTER_YOU_PICKED_UP_RIGHT_WHERE"),
         N,
         !0,
       );
@@ -736,34 +736,34 @@
         `${state.first} ${SURNAME}`,
         `<span>${f().n} · ${e.wc} · ${b(e.rec)} (${e.rec.ko} KO${"mma" === e.disc ? `, ${e.rec.sub} SUB` : ""}) · ${L()}</span>`,
       ) +
-      '<div class="sec">Fight</div>' +
+      `<div class="sec">${FL_I18N.L("TIMBER_METALS_FIGHT")}</div>` +
       a(
         "next",
         t.ring,
-        "Next Fight",
-        `<span>${n ? "Suspended" : r ? `Injured: ${e.injury.n}` : o > 0 ? `${o} fight${o > 1 ? "s" : ""} left this year` : "No more fights this year"}</span>`,
+        FL_I18N.L("FIGHTER_NEXT_FIGHT"),
+        `<span>${n ? FL_I18N.L("DEATH_AND_SUSPENDED") : r ? FL_I18N.L("FIGHTER_INJURED", { N: e.injury.n }) : o > 0 ? FL_I18N.L("FIGHTER_FIGHT_LEFT_THIS_YEAR", { O: o, VALUE: o > 1 ? "s" : "" }) : FL_I18N.L("FIGHTER_NO_MORE_FIGHTS_THIS_YEAR")}</span>`,
       ) +
-      a("train", t.lift, "Train", `<span>${A()} session${1 === A() ? "" : "s"} left this year</span>`) +
-      a("rank", t.up, "Rankings", `<span>${e.wc} division</span>`, CHEV) +
+      a("train", t.lift, FL_I18N.L("CRIME_AND_TRAIN"), `<span>${FL_I18N.L("FIGHTER_SESSION_LEFT_THIS_YEAR", { A: A(), VALUE: 1 === A() ? "" : "s" })}</span>`) +
+      a("rank", t.up, FL_I18N.L("FIGHTER_RANKINGS"), `<span>${FL_I18N.L("FIGHTER_DIVISION", { WC: e.wc })}</span>`, CHEV) +
       a(
         "hist",
         t.note,
-        "Fight History",
-        `<span>${e.fights.length} fight${1 === e.fights.length ? "" : "s"}</span>`,
+        FL_I18N.L("FIGHTER_FIGHT_HISTORY"),
+        `<span>${FL_I18N.L("FIGHTER_FIGHT", { LENGTH: e.fights.length, VALUE: 1 === e.fights.length ? "" : "s" })}</span>`,
         CHEV,
       ) +
-      '<div class="sec">Business</div>' +
-      a("team", t.deal, "Team", `<span>${l[e.gym][0]} · ${c[e.coach][0]}</span>`, CHEV) +
+      `<div class="sec">${FL_I18N.L("KID_EVENTS_BUSINESS")}</div>` +
+      a("team", t.deal, FL_I18N.L("WAR_AND_TEAM"), `<span>${l[e.gym][0]} · ${c[e.coach][0]}</span>`, CHEV) +
       a(
         "deals",
         t.money,
-        "Contracts & Sponsors",
-        `<span>${e.sponsors.length} sponsor${1 === e.sponsors.length ? "" : "s"}${e.contract ? ` · ${e.contract.promo} deal` : ""}</span>`,
+        FL_I18N.L("FIGHTER_CONTRACTS_SPONSORS"),
+        `<span>${FL_I18N.L("FIGHTER_SPONSOR", { LENGTH: e.sponsors.length, VALUE: 1 === e.sponsors.length ? "" : "s", VALUE_2: e.contract ? ` · ${e.contract.promo} deal` : "" })}</span>`,
         CHEV,
       ) +
-      a("callout", t.mic, "Call Someone Out", "<span>Try to force a matchup</span>") +
-      a("peds", t.pill, "Performance Enhancers", "<span>Get a chemical edge</span>") +
-      a("retire", t.stop, "Retire", "<span>Hang up the gloves</span>")),
+      a("callout", t.mic, FL_I18N.L("FIGHTER_CALL_SOMEONE_OUT"), `<span>${FL_I18N.L("FIGHTER_TRY_TO_FORCE_A_MATCHUP")}</span>`) +
+      a("peds", t.pill, FL_I18N.L("FIGHTER_PERFORMANCE_ENHANCERS"), `<span>${FL_I18N.L("FIGHTER_GET_A_CHEMICAL_EDGE")}</span>`) +
+      a("retire", t.stop, FL_I18N.L("MILEV_RANGERS_RETIRE"), `<span>${FL_I18N.L("FIGHTER_HANG_UP_THE_GLOVES")}</span>`)),
       sList.querySelectorAll("[data-fj]").forEach(
         (e) =>
           (e.onclick = () => {
@@ -777,23 +777,23 @@
     me() {
       const e = g();
       jCard({
-        tag: "Fighter",
+        tag: FL_I18N.L("JOBS_AND_FIGHTER"),
         iconSrc: f().ico,
         title: `${state.first} ${SURNAME}`,
         close: !0,
         rows: [
-          ["Discipline", f().n],
-          ["Weight Class", e.wc],
-          ["Record", `${b(e.rec)} (${e.rec.ko} KO${"mma" === e.disc ? `, ${e.rec.sub} SUB` : ""})`],
-          ["Standing", L()],
-          ["Promotion", f().promos[e.tier]],
-          ...(e.belts.length ? [["Belts", e.belts.join(", ")]] : []),
-          ["Career Earnings", usd(e.earn)],
+          [FL_I18N.L("MENUS_AND_DISCIPLINE"), f().n],
+          [FL_I18N.L("FIGHTER_WEIGHT_CLASS_2"), e.wc],
+          [FL_I18N.L("FAMILY_TREE_RECORD"), `${b(e.rec)} (${e.rec.ko} KO${"mma" === e.disc ? `, ${e.rec.sub} SUB` : ""})`],
+          [FL_I18N.L("MAFIA_STANDING"), L()],
+          [FL_I18N.L("MY_JOB_PROMOTION"), f().promos[e.tier]],
+          ...(e.belts.length ? [[FL_I18N.L("FIGHTER_BELTS"), e.belts.join(", ")]] : []),
+          [FL_I18N.L("BASKETBALL_CAREER_EARNINGS"), usd(e.earn)],
         ],
         bars: [
           ...k(e.disc).map(([t, a]) => [a, e.sk[t]]),
-          ["Hype", e.hype, "#e8b500"],
-          ["Brain Damage", e.damage, "#b3261e"],
+          [FL_I18N.L("FIGHTER_HYPE"), e.hype, "#e8b500"],
+          [FL_I18N.L("FIGHTER_BRAIN_DAMAGE"), e.damage, "#b3261e"],
         ],
       });
     },
@@ -802,7 +802,7 @@
     rank: function () {
       const e = g();
       if (
-        ((sTitle.textContent = "RANKINGS"),
+        ((sTitle.textContent = FL_I18N.L("FIGHTER_RANKINGS_2")),
         (sSub.style.display = "none"),
         (sBack.innerHTML = BACK_ICON),
         (sBack.onclick = N),
@@ -810,7 +810,7 @@
       )
         return (
           (sList.innerHTML =
-            `<div class="sec">${e.wc} · ${f().promos[3]}</div><div class="row"><div class="t"><span style="white-space:normal;line-height:1.5">You're not ranked yet. Keep winning to get signed by the ${f().promos[3]}.</span></div></div>` +
+            `<div class="sec">${e.wc} · ${f().promos[3]}</div><div class="row"><div class="t"><span style="white-space:normal;line-height:1.5">${FL_I18N.L("FIGHTER_YOU_RE_NOT_RANKED_YET", { PROMOS: f().promos[3] })}</span></div></div>` +
             Q()
               .map(
                 (e, t) =>
@@ -829,7 +829,7 @@
         e.ladder
           .map(
             (a, o) =>
-              `<div class="row${a.me ? " dis" : ""}"><i class="face" data-fc="${o}"></i><div class="t"><b>${o ? `#${o}` : "C"} · ${a.me ? `${state.first} ${SURNAME} <em>(You)</em>` : y(a)}</b><span>${a.me ? b(e.rec) : `${b(a.rec)}${a.star ? ` · ${a.trait}` : ""}`}</span></div>${0 === o ? `<img class="seal" src="${t.belt}" alt="">` : ""}</div>`,
+              `<div class="row${a.me ? " dis" : ""}"><i class="face" data-fc="${o}"></i><div class="t"><b>${o ? `#${o}` : "C"} · ${a.me ? `${state.first} ${SURNAME} <em>${FL_I18N.L("CHURCH_YOU")}</em>` : y(a)}</b><span>${a.me ? b(e.rec) : `${b(a.rec)}${a.star ? ` · ${a.trait}` : ""}`}</span></div>${0 === o ? `<img class="seal" src="${t.belt}" alt="">` : ""}</div>`,
           )
           .join("")),
         e.ladder.forEach((e, t) => {
@@ -846,7 +846,7 @@
     },
     hist: function () {
       const e = g();
-      (sTitle.textContent = "FIGHT HISTORY"),
+      (sTitle.textContent = FL_I18N.L("FIGHTER_FIGHT_HISTORY_2")),
         (sSub.style.display = "none"),
         (sBack.innerHTML = BACK_ICON),
         (sBack.onclick = N),
@@ -857,42 +857,42 @@
                 .reverse()
                 .map(
                   (e) =>
-                    `<div class="row"><img src="${"W" === e.res ? (e.title ? t.belt : t.cool) : "L" === e.res ? t.sad : t.judge}"><div class="t"><b>${"W" === e.res ? "Win" : "L" === e.res ? "Loss" : "Draw"} vs ${e.opp}</b><span>${e.how}${e.r ? `, Round ${e.r}` : ""} · Age ${e.age}${e.title ? " · Title fight" : ""}</span></div></div>`,
+                    `<div class="row"><img src="${"W" === e.res ? (e.title ? t.belt : t.cool) : "L" === e.res ? t.sad : t.judge}"><div class="t"><b>${"W" === e.res ? FL_I18N.L("FIGHTER_WIN") : "L" === e.res ? FL_I18N.L("INVEST_LOSS") : FL_I18N.L("FIGHTER_DRAW")} vs ${e.opp}</b><span>${FL_I18N.L("FIGHTER_AGE", { HOW: e.how, VALUE: e.r ? `, Round ${e.r}` : "", AGE: e.age, L: e.title ? FL_I18N.L("FIGHTER_TITLE_FIGHT_2") : "" })}</span></div></div>`,
                 )
                 .join("")
-            : '<div class="row"><div class="t"><span>No fights yet</span></div></div>')),
+            : `<div class="row"><div class="t"><span>${FL_I18N.L("FIGHTER_NO_FIGHTS_YET")}</span></div></div>`)),
         (sList.scrollTop = 0),
         screen.classList.add("open");
     },
     team: function e() {
       const a = g();
-      (sTitle.textContent = "TEAM"),
+      (sTitle.textContent = FL_I18N.L("FIGHTER_TEAM")),
         (sSub.style.display = "none"),
         (sBack.innerHTML = BACK_ICON),
         (sBack.onclick = N);
       const o = (e, t, a, o, n) =>
-        `<div class="row${n ? " dis" : ""}" data-tm="${e}"><img src="${t}"><div class="t"><b>${a}${n ? " <em>(Current)</em>" : ""}</b><span>${o}</span></div>${n ? "" : DOTS}</div>`;
+        `<div class="row${n ? " dis" : ""}" data-tm="${e}"><img src="${t}"><div class="t"><b>${a}${n ? ` <em>${FL_I18N.L("FIGHTER_CURRENT")}</em>` : ""}</b><span>${o}</span></div>${n ? "" : DOTS}</div>`;
       (sList.innerHTML =
-        '<div class="sec">Gym</div>' +
+        `<div class="sec">${FL_I18N.L("JOBS_GYM")}</div>` +
         l
           .map(([e, n, r], i) =>
-            o(`g${i}`, t.lift, e, r ? `${usd(localPrice(r))}/year` : "Free", i === a.gym),
+            o(`g${i}`, t.lift, e, r ? `${usd(localPrice(r))}/year` : FL_I18N.L("ACCOUNT_MARKET_FREE"), i === a.gym),
           )
           .join("") +
-        '<div class="sec">Coach</div>' +
+        `<div class="sec">${FL_I18N.L("FIGHTER_COACH")}</div>` +
         c
           .map(([e, n, r], i) =>
             o(
               `c${i}`,
               i ? t.suit : t.ban,
               e,
-              r ? `${usd(localPrice(r))}/year` : "Train yourself",
+              r ? `${usd(localPrice(r))}/year` : FL_I18N.L("FIGHTER_TRAIN_YOURSELF"),
               i === a.coach,
             ),
           )
           .join("") +
-        '<div class="sec">Division</div>' +
-        o("wc", t.diet, "Change Weight Class", `Currently ${a.wc}`)),
+        `<div class="sec">${FL_I18N.L("FIGHTER_DIVISION_2")}</div>` +
+        o("wc", t.diet, FL_I18N.L("FIGHTER_CHANGE_WEIGHT_CLASS"), FL_I18N.L("FIGHTER_CURRENTLY", { WC: a.wc }))),
         sList.querySelectorAll("[data-tm]:not(.dis)").forEach(
           (t) =>
             (t.onclick = () => {
@@ -904,11 +904,11 @@
                 [i, , s] = (n ? l : c)[r],
                 d = localPrice(s);
               return s && state.money < d
-                ? notice("Flat broke", `${i} costs ${usd(d)} a year.`, null, !0)
+                ? notice(FL_I18N.L("HOUSING_CARS_FLAT_BROKE"), FL_I18N.L("FIGHTER_COSTS_A_YEAR", { I: i, USD: usd(d) }), null, !0)
                 : n && r >= 2 && a.tier < r - 1
                   ? notice(
-                      "Not yet",
-                      `${i} only works with established fighters. Win some more fights first.`,
+                      FL_I18N.L("ACCOUNT_MARKET_NOT_YET"),
+                      FL_I18N.L("FIGHTER_ONLY_WORKS_WITH_ESTABLISHED_FIGHTERS", { I: i }),
                       null,
                       !0,
                     )
@@ -918,8 +918,8 @@
                     renderStats(),
                     say(
                       r
-                        ? `I ${n ? "joined" : "hired"} ${i}${s ? ` for ${usd(d)} a year` : ""}.`
-                        : `I went back to ${n ? "training in the garage" : "training without a coach"}.`,
+                        ? `I ${n ? "joined" : "hired"} ${i}${s ? FL_I18N.L("FIGHTER_FOR_A_YEAR", { USD: usd(d) }) : ""}.`
+                        : FL_I18N.L("FIGHTER_I_WENT_BACK_TO", { VALUE: n ? FL_I18N.L("FIGHTER_TRAINING_IN_THE_GARAGE") : FL_I18N.L("FIGHTER_TRAINING_WITHOUT_A_COACH") }),
                     ),
                     void e());
             }),
@@ -932,28 +932,28 @@
       const e = g();
       if (!C())
         return notice(
-          "Who are you?",
-          "Nobody in the big leagues knows who you are yet. Get ranked first.",
+          FL_I18N.L("FIGHTER_WHO_ARE_YOU"),
+          FL_I18N.L("FIGHTER_NOBODY_IN_THE_BIG_LEAGUES"),
           null,
           !0,
         );
       const a = I(),
         o = e.ladder.slice(0, a).filter((e) => !e.me);
       if (!o.length)
-        return notice("Top of the mountain", "You're the champion. They call you out now.", null, !0);
+        return notice(FL_I18N.L("FIGHTER_TOP_OF_THE_MOUNTAIN"), FL_I18N.L("FIGHTER_YOU_RE_THE_CHAMPION_THEY"), null, !0);
       socSelCard({
         icon: t.mic,
-        title: "Call Someone Out",
-        tag: "Fighter",
-        lead: "Who do you want to call out?",
-        label: "Opponent:",
+        title: FL_I18N.L("FIGHTER_CALL_SOMEONE_OUT"),
+        tag: FL_I18N.L("JOBS_AND_FIGHTER"),
+        lead: FL_I18N.L("FIGHTER_WHO_DO_YOU_WANT_TO"),
+        label: FL_I18N.L("FIGHTER_OPPONENT"),
         opts: o.map((t) => `${e.ladder.indexOf(t) ? `#${e.ladder.indexOf(t)}` : "C"} ${w(t)}`),
-        btn: "Call them out",
+        btn: FL_I18N.L("MILEV_RANGERS_CALL_THEM_OUT"),
         onGo: (t) => {
           const n = o[t],
             r = a - e.ladder.indexOf(n);
           if (
-            (say(`I called out ${w(n)} in front of the cameras.`),
+            (say(FL_I18N.L("FIGHTER_I_CALLED_OUT_IN_FRONT", { W: w(n) })),
             chance(Math.max(0.1, 0.75 - 0.12 * r + e.hype / 250)))
           )
             return (
@@ -961,14 +961,14 @@
               (e.offer = null),
               (e.hype = clamp(e.hype + rint(2, 6))),
               notice(
-                "Fight on!",
-                `${w(n)} accepted your challenge. Your next fight is against ${"f" === n.g ? "her" : "him"}.`,
+                FL_I18N.L("FIGHTER_FIGHT_ON"),
+                FL_I18N.L("FIGHTER_ACCEPTED_YOUR_CHALLENGE_YOUR_NEXT", { W: w(n), VALUE: "f" === n.g ? "her" : "him" }),
                 null,
                 !0,
               )
             );
           (e.hype = clamp(e.hype - rint(1, 4))),
-            notice("Ignored", `${w(n)} laughed off your callout${n.talk ? `: "${n.talk}"` : "."}`, null, !0);
+            notice(FL_I18N.L("ACCOUNT_SECURITY_IGNORED"), FL_I18N.L("FIGHTER_LAUGHED_OFF_YOUR_CALLOUT", { W: w(n), VALUE: n.talk ? `: "${n.talk}"` : "." }), null, !0);
         },
       });
     },
@@ -976,34 +976,34 @@
       const e = g(),
         a = localPrice(1e3 * rint(2, 6));
       jCard({
-        tag: "Fighter",
+        tag: FL_I18N.L("JOBS_AND_FIGHTER"),
         iconSrc: t.pill,
-        title: "Performance Enhancers",
+        title: FL_I18N.L("FIGHTER_PERFORMANCE_ENHANCERS"),
         close: !0,
-        lead: "A guy at the gym says he can get you something that will make you stronger and recover faster.<br><br>Drug testers might not be so understanding.",
-        rows: [["Cost", usd(a)]],
+        lead: `${FL_I18N.L("FIGHTER_A_GUY_AT_THE_GYM")}<br><br>${FL_I18N.L("FIGHTER_DRUG_TESTERS_MIGHT_NOT_BE")}`,
+        rows: [[FL_I18N.L("JOBS_AND_COST"), usd(a)]],
         choices: [
           [
-            "Take them",
+            FL_I18N.L("WARD_TAKE_THEM"),
             () => {
-              if (state.money < a) return notice("Flat broke", "You can't afford them.", null, !0);
+              if (state.money < a) return notice(FL_I18N.L("HOUSING_CARS_FLAT_BROKE"), FL_I18N.L("CRIME_AND_YOU_CAN_T_AFFORD_THEM"), null, !0);
               (state.money -= a),
                 (e.ped = state.age + 2),
                 (e.pedEver = !0),
                 (e.sk.pow = clamp(e.sk.pow + rint(2, 5))),
                 (e.sk.cardio = clamp(e.sk.cardio + rint(2, 5))),
                 renderStats(),
-                say("I started taking performance-enhancing drugs."),
-                notice("Juiced", "You feel stronger than ever. You also feel a little paranoid.", null, !0);
+                say(FL_I18N.L("FIGHTER_I_STARTED_TAKING_PERFORMANCE_ENHANCING")),
+                notice(FL_I18N.L("FIGHTER_JUICED"), FL_I18N.L("FIGHTER_YOU_FEEL_STRONGER_THAN_EVER"), null, !0);
             },
             "dark",
           ],
-          ["Stay clean", () => say("I turned down performance-enhancing drugs.")],
+          [FL_I18N.L("FIGHTER_STAY_CLEAN"), () => say(FL_I18N.L("FIGHTER_I_TURNED_DOWN_PERFORMANCE_ENHANCING"))],
         ],
       });
     },
     retire() {
-      iosConfirm("Retire", `Are you sure you want to retire from ${f().n.toLowerCase()}?`, K);
+      iosConfirm(FL_I18N.L("MILEV_RANGERS_RETIRE"), FL_I18N.L("FIGHTER_ARE_YOU_SURE_YOU_WANT", { TO_LOWER_CASE: f().n.toLowerCase() }), K);
     },
   };
   function K() {
@@ -1013,29 +1013,29 @@
       renderAvatar(),
       renderStats(),
       C() && (e.ladder.splice(I(), 1), (e.belts = [])),
-      say(`I retired from ${f().n.toLowerCase()} with a record of ${b(e.rec)}.`),
-      notice("Retired", `You hung up the gloves with a record of ${b(e.rec)}.`, window.openOccupation, !0);
+      say(FL_I18N.L("FIGHTER_I_RETIRED_FROM_WITH_A", { TO_LOWER_CASE: f().n.toLowerCase(), B: b(e.rec) })),
+      notice(FL_I18N.L("FAMILY_EVENTS_RETIRED"), FL_I18N.L("FIGHTER_YOU_HUNG_UP_THE_GLOVES", { B: b(e.rec) }), window.openOccupation, !0);
   }
   const U = [
-    ["bag", "Heavy Bag", t.box, "Pound the bag", { str: 3, pow: 2 }],
-    ["pads", "Pad Work", t.box, "Work combinations with your coach", { str: 3, iq: 2 }],
-    ["spar", "Sparring", t.spar, "Get real rounds in", { str: 2, foot: 3, iq: 2 }],
-    ["grap", "Wrestling & Jiu-Jitsu", t.grap, "Takedowns and submissions", { grap: 4 }, "mma"],
-    ["sc", "Strength & Conditioning", t.lift, "Build power in the weight room", { pow: 3, cardio: 2 }],
-    ["road", "Roadwork", t.run, "Run before sunrise", { cardio: 4 }],
-    ["film", "Film Study", t.tv, "Break down fight footage", { iq: 4 }],
-    ["diet", "Diet & Weight Cut", t.diet, "Make weight for your next fight", {}],
-    ["ice", "Ice Bath & Recovery", t.ice, "Heal up and recover", {}],
-    ["zen", "Meditation", t.zen, "Get your mind right", {}],
+    ["bag", FL_I18N.L("FIGHTER_HEAVY_BAG"), t.box, FL_I18N.L("FIGHTER_POUND_THE_BAG"), { str: 3, pow: 2 }],
+    ["pads", FL_I18N.L("FIGHTER_PAD_WORK"), t.box, FL_I18N.L("FIGHTER_WORK_COMBINATIONS_WITH_YOUR_COACH"), { str: 3, iq: 2 }],
+    ["spar", FL_I18N.L("FIGHTER_SPARRING"), t.spar, FL_I18N.L("FIGHTER_GET_REAL_ROUNDS_IN"), { str: 2, foot: 3, iq: 2 }],
+    ["grap", FL_I18N.L("FIGHTER_WRESTLING_JIU_JITSU"), t.grap, FL_I18N.L("FIGHTER_TAKEDOWNS_AND_SUBMISSIONS"), { grap: 4 }, "mma"],
+    ["sc", FL_I18N.L("FIGHTER_STRENGTH_CONDITIONING"), t.lift, FL_I18N.L("FIGHTER_BUILD_POWER_IN_THE_WEIGHT"), { pow: 3, cardio: 2 }],
+    ["road", FL_I18N.L("FIGHTER_ROADWORK"), t.run, FL_I18N.L("FIGHTER_RUN_BEFORE_SUNRISE"), { cardio: 4 }],
+    ["film", FL_I18N.L("FIGHTER_FILM_STUDY"), t.tv, FL_I18N.L("FIGHTER_BREAK_DOWN_FIGHT_FOOTAGE"), { iq: 4 }],
+    ["diet", FL_I18N.L("FIGHTER_DIET_WEIGHT_CUT"), t.diet, FL_I18N.L("FIGHTER_MAKE_WEIGHT_FOR_YOUR_NEXT"), {}],
+    ["ice", FL_I18N.L("FIGHTER_ICE_BATH_RECOVERY"), t.ice, FL_I18N.L("FIGHTER_HEAL_UP_AND_RECOVER"), {}],
+    ["zen", FL_I18N.L("FAMILY_TREE_MEDITATION"), t.zen, FL_I18N.L("FIGHTER_GET_YOUR_MIND_RIGHT"), {}],
   ];
   function J() {
     const e = g();
-    (sTitle.textContent = "TRAIN"),
+    (sTitle.textContent = FL_I18N.L("FIGHTER_TRAIN")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = N),
       (sList.innerHTML =
-        `<div class="row" data-tr="int"><img src="${t.muscle}"><div class="t"><b>Intensity: ${["Light", "Normal", "Hard"][e.int]}</b><span>${A()} session${1 === A() ? "" : "s"} left this year · ${l[e.gym][0]}</span></div>${DOTS}</div><div class="sec">Sessions</div>` +
+        `<div class="row" data-tr="int"><img src="${t.muscle}"><div class="t"><b>${FL_I18N.L("FIGHTER_INTENSITY_2", { VALUE: [FL_I18N.L("HAIR_AND_LIGHT"), FL_I18N.L("AVATAR_AND_NORMAL"), FL_I18N.L("FIGHTER_HARD")][e.int] })}</b><span>${FL_I18N.L("FIGHTER_SESSION_LEFT_THIS_YEAR_2", { A: A(), VALUE: 1 === A() ? "" : "s", L: l[e.gym][0] })}</span></div>${DOTS}</div><div class="sec">${FL_I18N.L("FIGHTER_SESSIONS")}</div>` +
         U.filter((t) => !t[5] || t[5] === e.disc)
           .map(
             ([e, t, a, o]) =>
@@ -1049,15 +1049,15 @@
               "int" === e.dataset.tr
                 ? socSelCard({
                     icon: t.muscle,
-                    title: "Training Intensity",
-                    tag: "Fighter",
-                    lead: "How hard do you want to push yourself in training?<br><br>Harder training builds skills faster, but you will get hurt more and enjoy life less.",
-                    label: "Intensity:",
-                    opts: ["Light", "Normal", "Hard"],
-                    btn: "Set intensity",
+                    title: FL_I18N.L("FIGHTER_TRAINING_INTENSITY"),
+                    tag: FL_I18N.L("JOBS_AND_FIGHTER"),
+                    lead: `${FL_I18N.L("FIGHTER_HOW_HARD_DO_YOU_WANT")}<br><br>${FL_I18N.L("FIGHTER_HARDER_TRAINING_BUILDS_SKILLS_FASTER")}`,
+                    label: FL_I18N.L("FIGHTER_INTENSITY"),
+                    opts: [FL_I18N.L("HAIR_AND_LIGHT"), FL_I18N.L("AVATAR_AND_NORMAL"), FL_I18N.L("FIGHTER_HARD")],
+                    btn: FL_I18N.L("FIGHTER_SET_INTENSITY"),
                     onGo: (e) => {
                       (g().int = e),
-                        say(`I switched to ${["light", "normal", "hard"][e]} training.`),
+                        say(FL_I18N.L("FIGHTER_I_SWITCHED_TO_TRAINING", { VALUE: ["light", "normal", "hard"][e] })),
                         screen.classList.add("open"),
                         J();
                     },
@@ -1067,15 +1067,15 @@
                       o = U.find((t) => t[0] === e);
                     if (t.injury && t.injury.until > state.age && t.injury.bad && "ice" !== e)
                       return notice(
-                        "Injured",
-                        `You can't train hard with ${t.injury.n}. Try an ice bath and recovery instead.`,
+                        FL_I18N.L("BASKETBALL_INJURED"),
+                        FL_I18N.L("FIGHTER_YOU_CAN_T_TRAIN_HARD", { N: t.injury.n }),
                         null,
                         !0,
                       );
                     if (!A())
                       return notice(
-                        "Exhausted",
-                        "Your body can't take any more training this year.",
+                        FL_I18N.L("FIGHTER_EXHAUSTED"),
+                        FL_I18N.L("FIGHTER_YOUR_BODY_CAN_T_TAKE"),
                         null,
                         !0,
                       );
@@ -1087,10 +1087,10 @@
                     if ("diet" === e)
                       return (
                         (t.dietAge = state.age),
-                        say("I dialed in my diet and weight cut."),
+                        say(FL_I18N.L("FIGHTER_I_DIALED_IN_MY_DIET")),
                         notice(
-                          "On weight",
-                          "Your nutritionist has you right on weight for your next fight.",
+                          FL_I18N.L("FIGHTER_ON_WEIGHT"),
+                          FL_I18N.L("FIGHTER_YOUR_NUTRITIONIST_HAS_YOU_RIGHT"),
                           n,
                           !0,
                         )
@@ -1101,12 +1101,12 @@
                         e && (t.injury = null),
                         (state.stats.Health = clamp(state.stats.Health + rint(2, 5))),
                         renderStats(),
-                        say("I spent time in ice baths and recovery."),
+                        say(FL_I18N.L("FIGHTER_I_SPENT_TIME_IN_ICE")),
                         notice(
-                          "Recovered",
+                          FL_I18N.L("ACCOUNT_SECURITY_RECOVERED"),
                           e
-                            ? "The recovery work paid off. Your injury has healed."
-                            : "You feel fresh and loose again.",
+                            ? FL_I18N.L("FIGHTER_THE_RECOVERY_WORK_PAID_OFF")
+                            : FL_I18N.L("FIGHTER_YOU_FEEL_FRESH_AND_LOOSE"),
                           n,
                           !0,
                         )
@@ -1115,10 +1115,10 @@
                     if ("zen" === e)
                       return (
                         (t.edge = state.age),
-                        say("I meditated to get my mind right for fighting."),
+                        say(FL_I18N.L("FIGHTER_I_MEDITATED_TO_GET_MY")),
                         notice(
-                          "Locked in",
-                          "Your mind feels clear and calm. You will be sharper in your next fight.",
+                          FL_I18N.L("FIGHTER_LOCKED_IN"),
+                          FL_I18N.L("FIGHTER_YOUR_MIND_FEELS_CLEAR_AND"),
                           n,
                           !0,
                         )
@@ -1146,21 +1146,21 @@
                       const e = pickR(u.filter((e) => !e[1] || 2 === t.int));
                       (t.injury = { n: e[0], bad: !!e[1], until: state.age + 1 }),
                         hurt(),
-                        (s = `<br><br>You suffered ${e[0]} during the session.`);
+                        (s = `<br><br>${FL_I18N.L("FIGHTER_YOU_SUFFERED_DURING_THE_SESSION", { E: e[0] })}`);
                     }
                     "spar" === e &&
                       chance(0.12) &&
                       ((t.sk.chin = clamp(t.sk.chin - 1)), (t.damage = Math.min(100, t.damage + 1)));
                     if (2 === t.int && "spar" === e && chance(0.003))
-                      return say(`I trained ${o[1].toLowerCase()}.`), le(pickR(T));
+                      return say(FL_I18N.L("FIGHTER_I_TRAINED", { TO_LOWER_CASE: o[1].toLowerCase() })), le(pickR(T));
                     renderStats(),
                       O(),
-                      say(`I trained ${o[1].toLowerCase()}.`),
+                      say(FL_I18N.L("FIGHTER_I_TRAINED", { TO_LOWER_CASE: o[1].toLowerCase() })),
                       jCard({
-                        tag: "Training",
+                        tag: FL_I18N.L("FIGHTER_TRAINING"),
                         iconSrc: o[2],
                         title: o[1],
-                        lead: `${pickR(["You put in the work.", "Another day at the office.", "Blood, sweat and tears.", "You left everything in the gym."])}${i.some((e) => e[1]) ? "" : " It was a slow day and nothing really clicked."}${s}`,
+                        lead: `${pickR([FL_I18N.L("FIGHTER_YOU_PUT_IN_THE_WORK"), FL_I18N.L("FIGHTER_ANOTHER_DAY_AT_THE_OFFICE"), FL_I18N.L("FIGHTER_BLOOD_SWEAT_AND_TEARS"), FL_I18N.L("FIGHTER_YOU_LEFT_EVERYTHING_IN_THE")])}${i.some((e) => e[1]) ? "" : FL_I18N.L("FIGHTER_IT_WAS_A_SLOW_DAY")}${s}`,
                         bars: i.map(([e]) => [a.find((t) => t[0] === e)[1], t.sk[e]]),
                         ok: n,
                       });
@@ -1175,19 +1175,19 @@
       a = o.filter((t) => t !== e.wc);
     socSelCard({
       icon: t.diet,
-      title: "Change Weight Class",
-      tag: "Fighter",
-      lead: `Move to a new division?${C() ? "<br><br>You will start lower in the rankings of your new division." : ""}${x() ? " Your belt will be vacated." : ""}`,
-      label: "New division:",
+      title: FL_I18N.L("FIGHTER_CHANGE_WEIGHT_CLASS"),
+      tag: FL_I18N.L("JOBS_AND_FIGHTER"),
+      lead: FL_I18N.L("FIGHTER_MOVE_TO_A_NEW_DIVISION", { VALUE: C() ? "<br><br>You will start lower in the rankings of your new division." : "", VALUE_2: x() ? " Your belt will be vacated." : "" }),
+      label: FL_I18N.L("FIGHTER_NEW_DIVISION"),
       opts: a,
-      btn: "Change division",
+      btn: FL_I18N.L("FIGHTER_CHANGE_DIVISION"),
       onGo: (t) => {
         const o = C(),
           n = a[t];
         (e.wc = n),
           (e.belts = []),
           o && ((e.ladder = W(e.disc, n, PG())), e.ladder.splice(rint(7, 11), 0, M)),
-          say(`I moved to the ${n.toLowerCase()} division.`),
+          say(FL_I18N.L("FIGHTER_I_MOVED_TO_THE_DIVISION", { TO_LOWER_CASE: n.toLowerCase() })),
           screen.classList.add("open"),
           N();
       },
@@ -1195,40 +1195,40 @@
   }
   function _() {
     const e = g();
-    (sTitle.textContent = "DEALS"),
+    (sTitle.textContent = FL_I18N.L("FIGHTER_DEALS")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = N),
       (sList.innerHTML =
-        '<div class="sec">Promoter</div>' +
+        `<div class="sec">${FL_I18N.L("FIGHTER_PROMOTER")}</div>` +
         (e.contract
-          ? `<div class="row"><img src="${t.deal}"><div class="t"><b>${e.contract.promo}</b><span>${e.contract.left} fight${1 === e.contract.left ? "" : "s"} left · bigger purses</span></div></div>`
-          : `<div class="row"><img src="${t.deal}"><div class="t"><b>Free Agent</b><span>No exclusive promoter</span></div></div>`) +
-        '<div class="sec">Sponsors</div>' +
+          ? `<div class="row"><img src="${t.deal}"><div class="t"><b>${e.contract.promo}</b><span>${FL_I18N.L("FIGHTER_FIGHT_LEFT_BIGGER_PURSES", { LEFT: e.contract.left, VALUE: 1 === e.contract.left ? "" : "s" })}</span></div></div>`
+          : `<div class="row"><img src="${t.deal}"><div class="t"><b>${FL_I18N.L("FIGHTER_FREE_AGENT")}</b><span>${FL_I18N.L("FIGHTER_NO_EXCLUSIVE_PROMOTER")}</span></div></div>`) +
+        `<div class="sec">${FL_I18N.L("FIGHTER_SPONSORS")}</div>` +
         (e.sponsors.length
           ? e.sponsors
               .map(
                 (e) =>
-                  `<div class="row"><img src="${t.cash}"><div class="t"><b>${e.n}</b><span>${usd(e.pay)}/year · until age ${e.until}</span></div></div>`,
+                  `<div class="row"><img src="${t.cash}"><div class="t"><b>${e.n}</b><span>${FL_I18N.L("FIGHTER_YEAR_UNTIL_AGE", { USD: usd(e.pay), UNTIL: e.until })}</span></div></div>`,
               )
               .join("")
-          : '<div class="row"><div class="t"><span>No sponsors yet</span></div></div>') +
-        `<div class="row" data-dl="find"><img src="${t.money}"><div class="t"><b>Find a Sponsor</b><span>Pitch yourself to brands</span></div>${DOTS}</div>`);
+          : `<div class="row"><div class="t"><span>${FL_I18N.L("FIGHTER_NO_SPONSORS_YET")}</span></div></div>`) +
+        `<div class="row" data-dl="find"><img src="${t.money}"><div class="t"><b>${FL_I18N.L("FIGHTER_FIND_A_SPONSOR")}</b><span>${FL_I18N.L("FIGHTER_PITCH_YOURSELF_TO_BRANDS")}</span></div>${DOTS}</div>`);
     (sList.querySelector('[data-dl="find"]').onclick = () => {
       play("choice"),
         (function () {
           const e = g();
           if (e.pitchAge === state.age)
-            return notice("Not now", "You already pitched yourself to sponsors this year.", null, !0);
+            return notice(FL_I18N.L("SPEND_EVENTS_NOT_NOW"), FL_I18N.L("FIGHTER_YOU_ALREADY_PITCHED_YOURSELF_TO"), null, !0);
           if (
             ((e.pitchAge = state.age),
             !chance(Math.min(0.9, 0.1 + e.hype / 120 + 0.12 * e.tier)) || e.sponsors.length >= 3)
           )
             return (
-              say("No brands wanted to sponsor me."),
+              say(FL_I18N.L("FIGHTER_NO_BRANDS_WANTED_TO_SPONSOR")),
               notice(
-                "No takers",
-                "Brands aren't interested in sponsoring you yet. Build some hype first.",
+                FL_I18N.L("JOBS_AND_NO_TAKERS"),
+                FL_I18N.L("FIGHTER_BRANDS_AREN_T_INTERESTED_IN"),
                 null,
                 !0,
               )
@@ -1239,25 +1239,25 @@
             ),
             n = rint(1, 3);
           jCard({
-            tag: "Fighter",
+            tag: FL_I18N.L("JOBS_AND_FIGHTER"),
             iconSrc: t.cash,
             title: a,
-            lead: `${a} wants you to wear their logo on fight night.`,
+            lead: FL_I18N.L("FIGHTER_WANTS_YOU_TO_WEAR_THEIR", { A: a }),
             rows: [
-              ["Pay", `${usd(o)}/year`],
-              ["Length", `${n} year${n > 1 ? "s" : ""}`],
+              [FL_I18N.L("ACTING_PAY"), `${usd(o)}/year`],
+              [FL_I18N.L("DEATH_AND_LENGTH"), FL_I18N.L("MAFIA_YEAR", { N: n, VALUE: n > 1 ? "s" : "" })],
             ],
             choices: [
               [
-                "Sign it",
+                FL_I18N.L("MILEV_GENERAL_SIGN_IT"),
                 () => {
                   e.sponsors.push({ n: a, pay: o, until: state.age + n }),
                     (state.money += o),
                     renderStats(),
-                    say(`I signed a sponsorship deal with ${a}.`),
+                    say(FL_I18N.L("FIGHTER_I_SIGNED_A_SPONSORSHIP_DEAL", { A: a })),
                     notice(
-                      "Sponsored",
-                      `You're now sponsored by ${a}.`,
+                      FL_I18N.L("SOCIAL_ACCOUNTS_SPONSORED"),
+                      FL_I18N.L("FIGHTER_YOU_RE_NOW_SPONSORED_BY", { A: a }),
                       () => {
                         screen.classList.add("open"), _();
                       },
@@ -1266,7 +1266,7 @@
                 },
                 "green",
               ],
-              ["Turn it down", () => say(`I turned down a sponsorship from ${a}.`)],
+              [FL_I18N.L("MILEV_RAIDERS_TURN_IT_DOWN"), () => say(FL_I18N.L("FIGHTER_I_TURNED_DOWN_A_SPONSORSHIP", { A: a }))],
             ],
           });
         })();
@@ -1275,13 +1275,13 @@
       screen.classList.add("open");
   }
   const z = [
-    "Thunder Juice Energy",
-    "Knuckle Up Apparel",
-    "Iron Grip Supplements",
+    FL_I18N.L("FIGHTER_THUNDER_JUICE_ENERGY"),
+    FL_I18N.L("FIGHTER_KNUCKLE_UP_APPAREL"),
+    FL_I18N.L("FIGHTER_IRON_GRIP_SUPPLEMENTS"),
     "SlamCola",
-    "Venom Fightwear",
-    "Lion Heart Mouthguards",
-    "PrimeFuel Shakes",
+    FL_I18N.L("FIGHTER_VENOM_FIGHTWEAR"),
+    FL_I18N.L("FIGHTER_LION_HEART_MOUTHGUARDS"),
+    FL_I18N.L("FIGHTER_PRIMEFUEL_SHAKES"),
   ];
   const Q = () => {
     const e = g();
@@ -1329,17 +1329,17 @@
     const e = g();
     if (e.susp > state.age)
       return notice(
-        "Suspended",
-        "The athletic commission has suspended you. You cannot fight until the suspension ends.",
+        FL_I18N.L("DEATH_AND_SUSPENDED"),
+        FL_I18N.L("FIGHTER_THE_ATHLETIC_COMMISSION_HAS_SUSPENDED"),
         null,
         !0,
       );
     if (e.injury && e.injury.until > state.age && e.injury.bad)
-      return notice("Injured", `You can't fight with ${e.injury.n}. Let it heal.`, null, !0);
+      return notice(FL_I18N.L("BASKETBALL_INJURED"), FL_I18N.L("FIGHTER_YOU_CAN_T_FIGHT_WITH", { N: e.injury.n }), null, !0);
     if (Y() >= H())
       return notice(
-        "Done for the year",
-        "You've already had all the fights you can handle this year.",
+        FL_I18N.L("MINING_AND_DONE_FOR_THE_YEAR"),
+        FL_I18N.L("FIGHTER_YOU_VE_ALREADY_HAD_ALL"),
         null,
         !0,
       );
@@ -1347,13 +1347,13 @@
       return (function () {
         const e = g();
         jCard({
-          tag: "Fighter",
+          tag: FL_I18N.L("JOBS_AND_FIGHTER"),
           iconSrc: t.deal,
-          title: "Turn Pro",
-          lead: `Your amateur record of ${b(e.rec)} caught the eye of ${f().promos[1]}. They want to sign you as a professional.<br><br>What will you do?`,
+          title: FL_I18N.L("FIGHTER_TURN_PRO"),
+          lead: `${FL_I18N.L("FIGHTER_YOUR_AMATEUR_RECORD_OF_CAUGHT", { B: b(e.rec), PROMOS: f().promos[1] })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
           choices: [
             [
-              "Turn pro",
+              FL_I18N.L("FIGHTER_TURN_PRO_2"),
               () => {
                 (e.tier = 1),
                   (e.amateur = { ...e.rec }),
@@ -1361,10 +1361,10 @@
                   (e.streak = 0),
                   (e.offer = null),
                   O(),
-                  say(`I turned pro with ${f().promos[1]}.`),
+                  say(FL_I18N.L("FIGHTER_I_TURNED_PRO_WITH", { PROMOS: f().promos[1] })),
                   notice(
-                    "Pro fighter",
-                    `You signed with ${f().promos[1]}. Your professional record starts at 0-0.`,
+                    FL_I18N.L("FIGHTER_PRO_FIGHTER"),
+                    FL_I18N.L("FIGHTER_YOU_SIGNED_WITH_YOUR_PROFESSIONAL", { PROMOS: f().promos[1] }),
                     () => {
                       screen.classList.add("open"), N();
                     },
@@ -1374,9 +1374,9 @@
               "green",
             ],
             [
-              "Stay amateur for now",
+              FL_I18N.L("FIGHTER_STAY_AMATEUR_FOR_NOW"),
               () => {
-                (e.proNo = state.age), say("I decided to stay amateur a little longer."), (e.offer = null);
+                (e.proNo = state.age), say(FL_I18N.L("FIGHTER_I_DECIDED_TO_STAY_AMATEUR")), (e.offer = null);
               },
             ],
           ],
@@ -1395,36 +1395,36 @@
         r = a.offer && a.offer.scouted ? n : clamp(n + rint(-12, 12)),
         i = a.ladder ? a.ladder.indexOf(o) : -1;
       jCard({
-        tag: e.title ? "Title Fight" : "Fight",
+        tag: e.title ? FL_I18N.L("FIGHTER_TITLE_FIGHT") : FL_I18N.L("TIMBER_METALS_FIGHT"),
         iconSrc: e.title ? t.belt : t.ring,
         title: `vs. ${w(o)}`,
         close: !0,
         person: { name: y(o), look: j(o), g: o.g, age: o.age, mood: "angry" },
-        lead: `${e.title ? `You've been offered a shot at the ${f().belts[0]}!` : `${e.promo} wants to book you against ${w(o)}.`}${o.star ? `<br><br>${o.first} is known for ${o.trait}.` : ""}`,
+        lead: `${e.title ? FL_I18N.L("FIGHTER_YOU_VE_BEEN_OFFERED_A", { BELTS: f().belts[0] }) : FL_I18N.L("FIGHTER_WANTS_TO_BOOK_YOU_AGAINST", { PROMO: e.promo, W: w(o) })}${o.star ? `<br><br>${FL_I18N.L("FIGHTER_IS_KNOWN_FOR", { FIRST: o.first, TRAIT: o.trait })}` : ""}`,
         rows: [
-          ["Record", b(o.rec)],
-          ...(i >= 0 ? [["Ranking", i ? `#${i}` : "Champion"]] : []),
-          ["Rounds", e.rounds],
-          ["Purse", e.purse ? usd(e.purse) : "Unpaid (amateur)"],
+          [FL_I18N.L("FAMILY_TREE_RECORD"), b(o.rec)],
+          ...(i >= 0 ? [[FL_I18N.L("ARTTHEFT_RANKING"), i ? `#${i}` : FL_I18N.L("FIGHTER_CHAMPION")]] : []),
+          [FL_I18N.L("FIGHTER_ROUNDS"), e.rounds],
+          [FL_I18N.L("SPIRITS_AND_PURSE"), e.purse ? usd(e.purse) : FL_I18N.L("FIGHTER_UNPAID_AMATEUR")],
         ],
         bars: [
-          ["Your Rating", v()],
-          [`${o.last}'s Rating${a.offer && a.offer.scouted ? "" : " (est.)"}`, r, "#d0312d"],
+          [FL_I18N.L("FIGHTER_YOUR_RATING"), v()],
+          [FL_I18N.L("FIGHTER_S_RATING", { LAST: o.last, VALUE: a.offer && a.offer.scouted ? "" : " (est.)" }), r, "#d0312d"],
         ],
         choices: [
-          ["Accept the fight", () => (e.big && chance(0.6) ? te(e) : ae(e)), "dark"],
+          [FL_I18N.L("FIGHTER_ACCEPT_THE_FIGHT"), () => (e.big && chance(0.6) ? te(e) : ae(e)), "dark"],
           [
-            "Ask for someone else",
+            FL_I18N.L("FIGHTER_ASK_FOR_SOMEONE_ELSE"),
             () => {
               if (C() || !chance(0.5))
-                return notice("No dice", "The promoter says take it or leave it.", null, !0);
+                return notice(FL_I18N.L("FIGHTER_NO_DICE"), FL_I18N.L("FIGHTER_THE_PROMOTER_SAYS_TAKE_IT"), null, !0);
               (a.offer = null), ee();
             },
           ],
           [
-            "Decline",
+            FL_I18N.L("MILEV_GREENBERETS_DECLINE"),
             () => {
-              say(`I turned down a fight against ${w(o)}.`), (a.hype = clamp(a.hype - rint(0, 3)));
+              say(FL_I18N.L("FIGHTER_I_TURNED_DOWN_A_FIGHT", { W: w(o) })), (a.hype = clamp(a.hype - rint(0, 3)));
             },
           ],
         ],
@@ -1435,41 +1435,41 @@
     const a = e.opp,
       o = g();
     jCard({
-      tag: "Press Conference",
+      tag: FL_I18N.L("FIGHTER_PRESS_CONFERENCE"),
       iconSrc: t.mic,
-      title: "Press Conference",
+      title: FL_I18N.L("FIGHTER_PRESS_CONFERENCE"),
       person: { name: y(a), look: j(a), g: a.g, age: a.age, mood: "angry" },
-      lead: `The cameras are rolling. ${w(a)} leans into the mic: "${a.talk || pickR(["You look soft.", "I'm going to retire you.", "Enjoy your last payday.", "You're not on my level."])}"<br><br>What will you do?`,
+      lead: `${FL_I18N.L("FIGHTER_THE_CAMERAS_ARE_ROLLING_LEANS", { W: w(a), TALK: a.talk || pickR([FL_I18N.L("FIGHTER_YOU_LOOK_SOFT"), FL_I18N.L("FIGHTER_I_M_GOING_TO_RETIRE"), FL_I18N.L("FIGHTER_ENJOY_YOUR_LAST_PAYDAY"), FL_I18N.L("FIGHTER_YOU_RE_NOT_ON_MY")]) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "Talk trash right back",
+          FL_I18N.L("FIGHTER_TALK_TRASH_RIGHT_BACK"),
           () => {
             (o.hype = clamp(o.hype + rint(4, 9))),
               (e.mad = 1),
-              say(`I traded insults with ${w(a)} at the press conference.`),
+              say(FL_I18N.L("FIGHTER_I_TRADED_INSULTS_WITH_AT", { W: w(a) })),
               ae(e);
           },
         ],
         [
-          "Stay classy",
+          FL_I18N.L("RELATIONSHIPS_AND_STAY_CLASSY"),
           () => {
             (o.hype = clamp(o.hype + rint(0, 3))),
               (e.calm = 1),
-              say("I stayed classy at the press conference."),
+              say(FL_I18N.L("FIGHTER_I_STAYED_CLASSY_AT_THE")),
               ae(e);
           },
         ],
         [
-          "Shove them off the stage",
+          FL_I18N.L("FIGHTER_SHOVE_THEM_OFF_THE_STAGE"),
           () => {
             o.hype = clamp(o.hype + rint(8, 15));
             const t = localPrice(rint(5, 50) * (o.tier + 1) * 100);
             (state.money = Math.max(0, state.money - t)),
               renderStats(),
-              say(`I shoved ${w(a)} at the press conference and was fined ${usd(t)}.`),
+              say(FL_I18N.L("FIGHTER_I_SHOVED_AT_THE_PRESS", { W: w(a), USD: usd(t) })),
               notice(
-                "Brawl!",
-                `Security had to pull you apart. The commission fined you ${usd(t)}, but the video went viral.`,
+                FL_I18N.L("FIGHTER_BRAWL"),
+                FL_I18N.L("FIGHTER_SECURITY_HAD_TO_PULL_YOU", { USD: usd(t) }),
                 () => ae(e),
                 !0,
               );
@@ -1485,16 +1485,16 @@
       (e.camp = t), oe(e);
     }
     jCard({
-      tag: "Fight Camp",
+      tag: FL_I18N.L("FIGHTER_FIGHT_CAMP"),
       iconSrc: t.cal,
-      title: "Fight Camp",
-      lead: `How will you prepare for ${w(a)}?${a.star ? `<br><br>Watch out for ${a.trait}.` : ""}`,
+      title: FL_I18N.L("FIGHTER_FIGHT_CAMP"),
+      lead: FL_I18N.L("FIGHTER_HOW_WILL_YOU_PREPARE_FOR", { W: w(a), VALUE: a.star ? `<br><br>Watch out for ${a.trait}.` : "" }),
       choices: [
-        ["Sharpen your striking", () => o({ str: 6, pow: 4 })],
-        ...("mma" === e.disc ? [["Drill your grappling", () => o({ grap: 9 })]] : []),
-        ["Build your gas tank", () => o({ cardio: 9 })],
+        [FL_I18N.L("FIGHTER_SHARPEN_YOUR_STRIKING"), () => o({ str: 6, pow: 4 })],
+        ...("mma" === e.disc ? [[FL_I18N.L("FIGHTER_DRILL_YOUR_GRAPPLING"), () => o({ grap: 9 })]] : []),
+        [FL_I18N.L("FIGHTER_BUILD_YOUR_GAS_TANK"), () => o({ cardio: 9 })],
         [
-          "Study the opponent",
+          FL_I18N.L("FIGHTER_STUDY_THE_OPPONENT"),
           () => {
             g().offer && (g().offer.scouted = !0), o({ iq: 8, foot: 3 });
           },
@@ -1509,12 +1509,12 @@
         (e.penalty = 0.2),
         (e.drained = 1),
         (a.hype = clamp(a.hype - rint(2, 5))),
-        say(`I missed weight for my fight against ${w(e.opp)}.`),
+        say(FL_I18N.L("FIGHTER_I_MISSED_WEIGHT_FOR_MY", { W: w(e.opp) })),
         jCard({
           tag: "Weigh-In",
           iconSrc: t.cam,
-          title: "Missed Weight",
-          lead: "You stepped on the scale and came in heavy. The commission is taking 20% of your purse, and you feel drained from the cut.",
+          title: FL_I18N.L("FIGHTER_MISSED_WEIGHT"),
+          lead: FL_I18N.L("FIGHTER_YOU_STEPPED_ON_THE_SCALE"),
           ok: () => ne(e),
         })
       );
@@ -1523,13 +1523,13 @@
       iconSrc: t.cam,
       title: "Face-Off",
       person: { name: y(e.opp), look: j(e.opp), g: e.opp.g, age: e.opp.age, mood: "angry" },
-      lead: `You both made weight. ${w(e.opp)} stares a hole through you at the face-off.`,
-      choices: [["Let's get it on!", () => ne(e), "dark"]],
+      lead: FL_I18N.L("FIGHTER_YOU_BOTH_MADE_WEIGHT_STARES", { W: w(e.opp) }),
+      choices: [[FL_I18N.L("FIGHTER_LET_S_GET_IT_ON"), () => ne(e), "dark"]],
     });
   }
   function ne(e) {
     const t = re(e);
-    say(`I fought ${y(e.opp)}${e.title ? ` for the ${f().belts[0]}` : ""}.`), ie(e, t);
+    say(FL_I18N.L("FIGHTER_I_FOUGHT", { Y: y(e.opp), L: e.title ? FL_I18N.L("FIGHTER_FOR_THE", { BELTS: f().belts[0] }) : "" })), ie(e, t);
   }
   function re(e) {
     const t = g(),
@@ -1597,16 +1597,16 @@
                 a = 1 - e;
               (i.land[e][i.r - 1] = (i.land[e][i.r - 1] || 0) + Math.max(0, t / 4)),
                 chance(Math.min(0.45, Math.max(0, 0.05 + t / 140)) * (i.hp[a] < 50 ? 1.4 : 1))
-                  ? (i.end = { w: e, how: "Submission", r: i.r })
+                  ? (i.end = { w: e, how: FL_I18N.L("FIGHTER_SUBMISSION"), r: i.r })
                   : chance(Math.min(0.2, Math.max(0, -t / 220))) &&
-                    (i.end = { w: a, how: "Submission", r: i.r });
+                    (i.end = { w: a, how: FL_I18N.L("FIGHTER_SUBMISSION"), r: i.r });
             }
           for (const e of [0, 1])
             !i.end &&
               i.cut[e] &&
               i.hp[e] < 40 &&
               chance(0.35) &&
-              (i.end = { w: 1 - e, how: "Doctor Stoppage", r: i.r });
+              (i.end = { w: 1 - e, how: FL_I18N.L("FIGHTER_DOCTOR_STOPPAGE"), r: i.r });
           if (!i.end) {
             if (i.r >= i.rounds) return d();
             i.r++;
@@ -1646,12 +1646,12 @@
         w: n,
         how:
           n < 0
-            ? "Draw"
+            ? FL_I18N.L("FIGHTER_DRAW")
             : 3 === Math.max(a, o)
-              ? "Unanimous Decision"
+              ? FL_I18N.L("FIGHTER_UNANIMOUS_DECISION")
               : t.includes(-1)
-                ? "Majority Decision"
-                : "Split Decision",
+                ? FL_I18N.L("FIGHTER_MAJORITY_DECISION")
+                : FL_I18N.L("FIGHTER_SPLIT_DECISION"),
         r: 0,
         cards: e,
       };
@@ -1672,7 +1672,13 @@
     ev.classList.remove("death18"),
       (ev.style.overflow = ""),
       (ev.style.overflowX = "hidden"),
-      (ev.innerHTML = `<div class="uf-flash"></div><div class="jcw"><div class="jm-tag" style="margin-top:12px">${e.title ? "Title Fight" : "Fight Night"}</div>\n      <h4><img src="${e.title ? t.belt : t.ring}" alt=""><span>${SURNAME} vs ${o.last}</span></h4>\n      <table class="jc" style="margin-bottom:6px"><tbody><tr><td><b>Round:</b> ${a.r} of ${a.rounds}</td></tr></tbody></table>\n      <div class="uf-ring">${n.map((e, t) => `<div class="uf-f" data-f="${t}"><div class="uf-body"><i></i>\n        <img class="uf-g l" src="fight/glove-${t ? "blue" : "red"}-left.png" alt=""><img class="uf-g r" src="fight/glove-${t ? "blue" : "red"}-right.png" alt=""></div></div>`).join("")}</div>\n      <div class="uf-hp">${n.map((e) => `<div>${e.last}<div class="uf-bar"><u></u></div></div>`).join("")}</div>\n      <div class="uf-win" id="ufWin"></div>\n      <button class="jm-apply ev-btn" id="ufGo">${1 === a.r ? "Let's get it on!" : `Start Round ${a.r}`}</button></div>`);
+      (ev.innerHTML = `<div class="uf-flash"></div><div class="jcw"><div class="jm-tag" style="margin-top:12px">${e.title ? FL_I18N.L("FIGHTER_TITLE_FIGHT") : FL_I18N.L("FIGHTER_FIGHT_NIGHT")}</div>
+      <h4><img src="${e.title ? t.belt : t.ring}" alt=""><span>${SURNAME} vs ${o.last}</span></h4>
+      <table class="jc" style="margin-bottom:6px"><tbody><tr><td><b>${FL_I18N.L("FIGHTER_ROUND")}</b> ${a.r} of ${a.rounds}</td></tr></tbody></table>
+      <div class="uf-ring">${n.map((e, t) => `<div class="uf-f" data-f="${t}"><div class="uf-body"><i></i>\n        <img class="uf-g l" src="fight/glove-${t ? "blue" : "red"}-left.png" alt=""><img class="uf-g r" src="fight/glove-${t ? "blue" : "red"}-right.png" alt=""></div></div>`).join("")}</div>
+      <div class="uf-hp">${n.map((e) => `<div>${e.last}<div class="uf-bar"><u></u></div></div>`).join("")}</div>
+      <div class="uf-win" id="ufWin"></div>
+      <button class="jm-apply ev-btn" id="ufGo">${1 === a.r ? FL_I18N.L("FIGHTER_LET_S_GET_IT_ON") : FL_I18N.L("FIGHTER_START_ROUND", { R: a.r })}</button></div>`);
     const r = ev.querySelector(".uf-flash"),
       i = [...ev.querySelectorAll(".uf-f")],
       s = [...ev.querySelectorAll(".uf-bar u")];
@@ -1776,34 +1782,34 @@
                       r = a.hp[1],
                       i =
                         n < 35
-                          ? "Your corner is screaming at you to cover up. You are badly hurt."
+                          ? FL_I18N.L("FIGHTER_YOUR_CORNER_IS_SCREAMING_AT")
                           : r < 35
-                            ? `${e.opp.last} is hurt! Your corner smells blood.`
+                            ? FL_I18N.L("FIGHTER_IS_HURT_YOUR_CORNER_SMELLS", { LAST: e.opp.last })
                             : n > r + 15
-                              ? "You won that round clearly. Your coach wants more of the same."
+                              ? FL_I18N.L("FIGHTER_YOU_WON_THAT_ROUND_CLEARLY")
                               : r > n + 15
-                                ? "You lost that round. Your coach is slapping your face to wake you up."
-                                : "That round was close. Your coach is giving you instructions.";
+                                ? FL_I18N.L("FIGHTER_YOU_LOST_THAT_ROUND_YOUR")
+                                : FL_I18N.L("FIGHTER_THAT_ROUND_WAS_CLOSE_YOUR");
                     function s(t) {
                       (a.plan = t), ie(e, a);
                     }
                     jCard({
-                      tag: "Corner",
+                      tag: FL_I18N.L("FIGHTER_CORNER"),
                       iconSrc: t.box,
-                      title: `End of Round ${o}`,
-                      lead: `${i}<br><br>What's the plan for round ${a.r}?`,
+                      title: FL_I18N.L("FIGHTER_END_OF_ROUND", { O: o }),
+                      lead: `${i}<br><br>${FL_I18N.L("FIGHTER_WHAT_S_THE_PLAN_FOR", { R: a.r })}`,
                       bars: [
-                        ["You", Math.max(2, n)],
+                        [FL_I18N.L("JOBS_AND_YOU"), Math.max(2, n)],
                         [e.opp.last, Math.max(2, r), "#3a6fd8"],
                       ],
                       choices: [
-                        ["Pressure them", () => s("pressure")],
-                        ["Stick and move", () => s("stick")],
-                        ...(a.mma ? [["Take it to the ground", () => s("ground")]] : []),
-                        ...(n < 45 ? [["Survive the round", () => s("survive")]] : []),
-                        ["Go for the knockout", () => s("ko"), "dark"],
+                        [FL_I18N.L("FIGHTER_PRESSURE_THEM"), () => s("pressure")],
+                        [FL_I18N.L("FIGHTER_STICK_AND_MOVE"), () => s("stick")],
+                        ...(a.mma ? [[FL_I18N.L("FIGHTER_TAKE_IT_TO_THE_GROUND"), () => s("ground")]] : []),
+                        ...(n < 45 ? [[FL_I18N.L("FIGHTER_SURVIVE_THE_ROUND"), () => s("survive")]] : []),
+                        [FL_I18N.L("FIGHTER_GO_FOR_THE_KNOCKOUT"), () => s("ko"), "dark"],
                         [
-                          "Let the fight play out",
+                          FL_I18N.L("FIGHTER_LET_THE_FIGHT_PLAY_OUT"),
                           () => {
                             (a.plan = "normal"), a.auto(), se(e, a);
                           },
@@ -1833,14 +1839,14 @@
                   return UFM(any(["BlockedHit", "BlockedHit_2", "BlockedHit_3"]));
                 if (
                   (d(o),
-                  UFM(e.dmg > 13 ? "HitDouble" : any(["Hit", "Hit_2", "Hit_3", "Hit_4"])),
+                  UFM(e.dmg > 13 ? "HitDouble" : any([FL_I18N.L("TIMBER_METALS_HIT"), "Hit_2", "Hit_3", "Hit_4"])),
                   r.classList.remove("on"),
                   r.offsetWidth,
                   r.classList.add("on"),
                   ([s.x, s.y] = h(s.x + (u / m) * 0.05, s.y + (p / m) * 0.05)),
                   a.end && ("KO" === a.end.how || "TKO" === a.end.how))
                 ) {
-                  UFM(any(["Knockout", "Knockout_2", "Knockout_3"]));
+                  UFM(any([FL_I18N.L("TIMBER_METALS_KNOCKOUT"), "Knockout_2", "Knockout_3"]));
                   const e = u >= 0 ? 1 : -1;
                   g = { t: 0, x0: s.x, y0: s.y, x1: e > 0 ? 1.35 : -0.35, y1: s.y + (p / m) * 0.25, who: o };
                 }
@@ -1886,11 +1892,11 @@
     )
       ? pickR(T)
       : null;
-    if (m) p = `<br><br>Something is very wrong. You were rushed to the hospital with ${m}.`;
+    if (m) p = `<br><br>${FL_I18N.L("FIGHTER_SOMETHING_IS_VERY_WRONG_YOU", { M: m })}`;
     else if (chance(0.1 + (d > 70 ? 0.15 : 0))) {
       const e = pickR(u);
       (o.injury = { n: e[0], bad: !!e[1], until: state.age + 1 }),
-        (p = `<br><br>You came out of the fight with ${e[0]}.`);
+        (p = `<br><br>${FL_I18N.L("FIGHTER_YOU_CAME_OUT_OF_THE", { E: e[0] })}`);
     }
     const y = e.penalty ? Math.round(e.purse * e.penalty) : 0,
       k = i && o.tier ? Math.round(0.5 * e.purse) : 0,
@@ -1932,8 +1938,8 @@
       (I.fameOn = !0),
         (I.fame = Math.max(I.fame || 0, rint(5, 10))),
         (L = !0),
-        say("I became a famous fighter."),
-        (x = `<br><br>${C ? "Your finish went viral on every highlight reel." : "People are starting to recognize you on the street."} You're famous now!`);
+        say(FL_I18N.L("FIGHTER_I_BECAME_A_FAMOUS_FIGHTER")),
+        (x = `<br><br>${FL_I18N.L("FIGHTER_YOU_RE_FAMOUS_NOW", { L: C ? FL_I18N.L("FIGHTER_YOUR_FINISH_WENT_VIRAL_ON") : FL_I18N.L("FIGHTER_PEOPLE_ARE_STARTING_TO_RECOGNIZE") })}`);
     else if (I && I.fameOn) {
       const t = i
         ? Math.round(
@@ -1943,7 +1949,7 @@
               (e.cross ? 2 : 1),
           )
         : -rint(0, 3);
-      (I.fame = clamp(I.fame + t)), i && C && t >= 6 && (x = "<br><br>Your finish is all over social media.");
+      (I.fame = clamp(I.fame + t)), i && C && t >= 6 && (x = `<br><br>${FL_I18N.L("FIGHTER_YOUR_FINISH_IS_ALL_OVER")}`);
     }
     if (I && I.fameOn && i) {
       const e = Math.round(S() ** 2 * rint(5, 40) * (C ? 2 : 1));
@@ -1956,11 +1962,11 @@
         () =>
           whenClear(() =>
             jCard({
-              tag: "Fame",
+              tag: FL_I18N.L("SETUP_AND_FAME"),
               iconSrc: t.star,
-              title: "Famous",
-              lead: "You are officially a famous fighter! Fame will bring bigger purses, sponsors and endorsement money.",
-              bars: [["Fame", S(), "#f3c13a"]],
+              title: FL_I18N.L("FAMILY_TREE_FAMOUS"),
+              lead: FL_I18N.L("FIGHTER_YOU_ARE_OFFICIALLY_A_FAMOUS"),
+              bars: [[FL_I18N.L("SETUP_AND_FAME"), S(), "#f3c13a"]],
               ok: () => {},
             }),
           ),
@@ -1984,38 +1990,38 @@
       a || o.belts.push(t),
         o.titles.includes(o.wc) || o.titles.push(o.wc),
         (F = a
-          ? `<br><br>You defended the ${t}!`
+          ? `<br><br>${FL_I18N.L("FIGHTER_YOU_DEFENDED_THE", { T: t })}`
           : A
-            ? `<br><br>You took the ${t} belt and unified the titles.${o.belts.length >= f().belts.length ? " You are the undisputed champion of the world!" : ""}`
-            : `<br><br>You are the new ${t} ${o.wc.toLowerCase()} champion of the world!`),
+            ? `<br><br>${FL_I18N.L("FIGHTER_YOU_TOOK_THE_BELT_AND", { T: t, VALUE: o.belts.length >= f().belts.length ? FL_I18N.L("FIGHTER_YOU_ARE_THE_UNDISPUTED_CHAMPION") : "" })}`
+            : `<br><br>${FL_I18N.L("FIGHTER_YOU_ARE_THE_NEW_CHAMPION", { T: t, TO_LOWER_CASE: o.wc.toLowerCase() })}`),
         achSeen.has("World Champion") ||
-          setTimeout(() => showAchievement("World Champion", "Win a world title as a fighter"), 900),
+          setTimeout(() => showAchievement(FL_I18N.L("FIGHTER_WORLD_CHAMPION"), FL_I18N.L("FIGHTER_WIN_A_WORLD_TITLE_AS")), 900),
         "boxing" === o.disc &&
           o.belts.length >= f().belts.length &&
-          setTimeout(() => showAchievement("Undisputed", "Hold every major boxing belt at once"), 1400),
+          setTimeout(() => showAchievement(FL_I18N.L("FIGHTER_UNDISPUTED"), FL_I18N.L("FIGHTER_HOLD_EVERY_MAJOR_BOXING_BELT")), 1400),
         o.titles.length >= 2 &&
           setTimeout(
-            () => showAchievement("Two-Division Champion", "Win world titles in two weight classes"),
+            () => showAchievement(FL_I18N.L("FIGHTER_TWO_DIVISION_CHAMPION"), FL_I18N.L("FIGHTER_WIN_WORLD_TITLES_IN_TWO")),
             1900,
           );
     }
-    !A || (j[0] && j[0].me) || ((o.belts = []), (F = "<br><br>You lost your title."));
-    const P = i ? "beat" : s ? "fought to a draw with" : "lost to",
+    !A || (j[0] && j[0].me) || ((o.belts = []), (F = `<br><br>${FL_I18N.L("FIGHTER_YOU_LOST_YOUR_TITLE")}`));
+    const P = i ? "beat" : s ? FL_I18N.L("FIGHTER_FOUGHT_TO_A_DRAW_WITH") : FL_I18N.L("FIGHTER_LOST_TO"),
       B = s
-        ? "Draw"
+        ? FL_I18N.L("FIGHTER_DRAW")
         : l.includes("Decision")
           ? l.toLowerCase()
-          : `${"KO" === l || "TKO" === l ? l : l.toLowerCase()} in round ${r.r}`;
-    say(`I ${P} ${w(n)}${s ? "" : ` by ${B}`}${v ? ` and earned ${usd(v)}` : ""}.`);
+          : FL_I18N.L("FIGHTER_IN_ROUND", { L: "KO" === l || "TKO" === l ? l : l.toLowerCase(), R: r.r });
+    say(`I ${P} ${w(n)}${s ? "" : ` by ${B}`}${v ? FL_I18N.L("FIGHTER_AND_EARNED", { USD: usd(v) }) : ""}.`);
     const W = [
-        ["Result", i ? "Win" : s ? "Draw" : "Loss"],
-        ["Method", "Submission" === l ? (i ? `${n.last} tapped out` : "You tapped out") : l],
-        ...(r.r ? [["Round", r.r]] : []),
-        ...(r.cards ? r.cards.map((e, t) => [`Judge ${t + 1}`, `${e[0]}-${e[1]}`]) : []),
-        ["Record", b(o.rec)],
-        ...(v - $ ? [["Purse", usd(v - $)]] : []),
-        ...(y ? [["Weight Penalty", usd(y)]] : []),
-        ...($ ? [["PPV Share", usd($)]] : []),
+        [FL_I18N.L("BASKETBALL_RESULT"), i ? FL_I18N.L("FIGHTER_WIN") : s ? FL_I18N.L("FIGHTER_DRAW") : FL_I18N.L("INVEST_LOSS")],
+        [FL_I18N.L("CRIME_AND_METHOD"), "Submission" === l ? (i ? FL_I18N.L("FIGHTER_TAPPED_OUT", { LAST: n.last }) : FL_I18N.L("FIGHTER_YOU_TAPPED_OUT")) : l],
+        ...(r.r ? [[FL_I18N.L("FIGHTER_ROUND_2"), r.r]] : []),
+        ...(r.cards ? r.cards.map((e, t) => [FL_I18N.L("FIGHTER_JUDGE", { VALUE: t + 1 }), `${e[0]}-${e[1]}`]) : []),
+        [FL_I18N.L("FAMILY_TREE_RECORD"), b(o.rec)],
+        ...(v - $ ? [[FL_I18N.L("SPIRITS_AND_PURSE"), usd(v - $)]] : []),
+        ...(y ? [[FL_I18N.L("FIGHTER_WEIGHT_PENALTY"), usd(y)]] : []),
+        ...($ ? [[FL_I18N.L("FIGHTER_PPV_SHARE"), usd($)]] : []),
       ],
       R = () =>
         m
@@ -2027,26 +2033,26 @@
               if (2 === e.tier && e.rec.w >= 12 && (e.streak >= 3 || e.hype >= 40)) ce(3);
             })(),
             (h && o.damage >= 80 && chance(0.08)) || state.stats.Health <= 0
-              ? setTimeout(() => die("injuries from a fight"), 300)
+              ? setTimeout(() => die(FL_I18N.L("FIGHTER_INJURIES_FROM_A_FIGHT")), 300)
               : void 0);
     renderStats(),
       setTimeout(
         () =>
           jCard({
-            tag: e.title ? "Title Fight" : "Fight Result",
+            tag: e.title ? FL_I18N.L("FIGHTER_TITLE_FIGHT") : FL_I18N.L("FIGHTER_FIGHT_RESULT"),
             iconSrc: i ? (e.title ? t.belt : t.cool) : s ? t.judge : t.sad,
             title: i
               ? A
-                ? "And still..."
-                : pickR(["Victory!", "Winner!", "Ding DING"])
+                ? FL_I18N.L("FIGHTER_AND_STILL")
+                : pickR([FL_I18N.L("WW_VICTORY"), FL_I18N.L("FIGHTER_WINNER"), FL_I18N.L("TIMBER_METALS_DING_DING")])
               : s
-                ? "Draw"
+                ? FL_I18N.L("FIGHTER_DRAW")
                 : h
-                  ? pickR(["Lights out", "Knocked out"])
-                  : pickR(["Defeat", "Tough night"]),
-            lead: `${i ? `You beat ${w(n)}` : s ? `You and ${w(n)} fought to a draw` : `${w(n)} beat you`}${s ? "." : "Submission" === l ? " by submission." : l.includes("Decision") ? ` by ${l.toLowerCase()}.` : "Doctor Stoppage" === l ? " after the doctor stopped the fight." : ` by ${l}.`}${F}${x}${p}`,
+                  ? pickR([FL_I18N.L("CRIME_AND_LIGHTS_OUT"), FL_I18N.L("FIGHTER_KNOCKED_OUT")])
+                  : pickR([FL_I18N.L("CRIME_AND_DEFEAT"), FL_I18N.L("FIGHTER_TOUGH_NIGHT")]),
+            lead: `${i ? FL_I18N.L("FIGHTER_YOU_BEAT", { W: w(n) }) : s ? FL_I18N.L("FIGHTER_YOU_AND_FOUGHT_TO_A", { W: w(n) }) : FL_I18N.L("FIGHTER_BEAT_YOU", { W: w(n) })}${s ? "." : "Submission" === l ? FL_I18N.L("FIGHTER_BY_SUBMISSION") : l.includes("Decision") ? ` by ${l.toLowerCase()}.` : "Doctor Stoppage" === l ? FL_I18N.L("FIGHTER_AFTER_THE_DOCTOR_STOPPED_THE") : ` by ${l}.`}${F}${x}${p}`,
             rows: W,
-            bars: [["Health", state.stats.Health]],
+            bars: [[FL_I18N.L("KID_EVENTS_HEALTH"), state.stats.Health]],
             ok: R,
           }),
         350,
@@ -2068,17 +2074,17 @@
       renderAvatar(),
       renderStats(),
       screen.classList.remove("open"),
-      say(`My fighting career ended after I suffered ${e}.`),
+      say(FL_I18N.L("FIGHTER_MY_FIGHTING_CAREER_ENDED_AFTER", { E: e })),
       jCard({
-        tag: "Fighter",
+        tag: FL_I18N.L("JOBS_AND_FIGHTER"),
         iconSrc: t.doc,
-        title: "Career Over",
-        lead: `The doctors found ${e}. They say one more hit could leave you paralyzed or worse.<br><br>The athletic commission has permanently revoked your license. Your fighting career is over.`,
+        title: FL_I18N.L("FIGHTER_CAREER_OVER"),
+        lead: `${FL_I18N.L("FIGHTER_THE_DOCTORS_FOUND_THEY_SAY", { E: e })}<br><br>${FL_I18N.L("FIGHTER_THE_ATHLETIC_COMMISSION_HAS_PERMANENTLY")}`,
         rows: [
-          ["Final Record", b(a.rec)],
-          ["Career Earnings", usd(a.earn)],
+          [FL_I18N.L("FIGHTER_FINAL_RECORD"), b(a.rec)],
+          [FL_I18N.L("BASKETBALL_CAREER_EARNINGS"), usd(a.earn)],
         ],
-        bars: [["Health", state.stats.Health]],
+        bars: [[FL_I18N.L("KID_EVENTS_HEALTH"), state.stats.Health]],
         ok: () => {},
       });
   }
@@ -2088,16 +2094,16 @@
       (a.offer = null),
       3 === e && ((a.ladder = W(a.disc, a.wc, PG())), a.ladder.push(M)),
       O(),
-      say(`I signed with ${f().promos[e]}.`),
+      say(FL_I18N.L("FIGHTER_I_SIGNED_WITH", { PROMOS: f().promos[e] })),
       queuePopup(() =>
         jCard({
-          tag: "Fighter",
+          tag: FL_I18N.L("JOBS_AND_FIGHTER"),
           iconSrc: 3 === e ? t.rank : t.up,
-          title: 3 === e ? "The Big Leagues" : "Moving Up",
+          title: 3 === e ? FL_I18N.L("FIGHTER_THE_BIG_LEAGUES") : FL_I18N.L("FIGHTER_MOVING_UP"),
           lead:
             3 === e
-              ? `The ${f().promos[3]} signed you! You enter the ${a.wc.toLowerCase()} rankings at #15.<br><br>The ${f().belts[0]} is up there somewhere.`
-              : `${f().promos[2]} signed you. Your fights will be on TV now, and the purses are getting serious.`,
+              ? `${FL_I18N.L("FIGHTER_THE_SIGNED_YOU_YOU_ENTER", { PROMOS: f().promos[3], TO_LOWER_CASE: a.wc.toLowerCase() })}<br><br>${FL_I18N.L("FIGHTER_THE_IS_UP_THERE_SOMEWHERE", { BELTS: f().belts[0] })}`
+              : FL_I18N.L("FIGHTER_SIGNED_YOU_YOUR_FIGHTS_WILL", { PROMOS: f().promos[2] }),
           ok: () => {},
         }),
       );
@@ -2113,19 +2119,19 @@
         );
       return [
         [
-          `Sign with ${e}`,
+          FL_I18N.L("FIGHTER_SIGN_WITH", { E: e }),
           () => {
             o.sponsors.push({ n: e, pay: n, until: state.age + rint(1, 3), ...a }),
               (state.money += n),
               he(
-                "Sponsored",
-                `${e} is paying you ${usd(n)} a year.`,
-                `I signed a sponsorship deal with ${e}.`,
+                FL_I18N.L("SOCIAL_ACCOUNTS_SPONSORED"),
+                FL_I18N.L("FIGHTER_IS_PAYING_YOU_A_YEAR", { E: e, USD: usd(n) }),
+                FL_I18N.L("FIGHTER_I_SIGNED_A_SPONSORSHIP_DEAL_2", { E: e }),
               );
           },
           "green",
         ],
-        ["Turn it down", () => say(`I turned down a sponsorship from ${e}.`)],
+        [FL_I18N.L("MILEV_RAIDERS_TURN_IT_DOWN"), () => say(FL_I18N.L("FIGHTER_I_TURNED_DOWN_A_SPONSORSHIP_2", { E: e }))],
       ];
     },
     pe = () => {
@@ -2134,64 +2140,64 @@
     },
     ge = [
       de(
-        "Viral Callout",
+        FL_I18N.L("FIGHTER_VIRAL_CALLOUT"),
         t.fire,
         () => !0,
         (e) => {
           const t = (e.rv = pe());
-          return `${w(t)} posted a video mocking your last fight. It has millions of views.<br><br>What will you do?`;
+          return `${FL_I18N.L("FIGHTER_POSTED_A_VIDEO_MOCKING_YOUR", { W: w(t) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`;
         },
         (e) => [
           [
-            "Fire back online",
+            FL_I18N.L("FIGHTER_FIRE_BACK_ONLINE"),
             () => {
               (e.hype = clamp(e.hype + rint(3, 8))),
                 he(
-                  "Clapback",
-                  "Your response went even more viral than their video.",
-                  `I fired back at ${w(e.rv)} online.`,
+                  FL_I18N.L("FIGHTER_CLAPBACK"),
+                  FL_I18N.L("FIGHTER_YOUR_RESPONSE_WENT_EVEN_MORE"),
+                  FL_I18N.L("FIGHTER_I_FIRED_BACK_AT_ONLINE", { W: w(e.rv) }),
                 );
             },
           ],
           [
-            "Challenge them to a fight",
+            FL_I18N.L("FIGHTER_CHALLENGE_THEM_TO_A_FIGHT"),
             () => {
               C() && e.ladder.includes(e.rv) && (e.callout = e.rv.id),
                 (e.hype = clamp(e.hype + rint(2, 5))),
                 he(
-                  "Challenge issued",
-                  `You challenged ${w(e.rv)} to settle it in the ${"mma" === e.disc ? "cage" : "ring"}.`,
-                  `I challenged ${w(e.rv)} to a fight.`,
+                  FL_I18N.L("FIGHTER_CHALLENGE_ISSUED"),
+                  FL_I18N.L("FIGHTER_YOU_CHALLENGED_TO_SETTLE_IT", { W: w(e.rv), VALUE: "mma" === e.disc ? "cage" : "ring" }),
+                  FL_I18N.L("FIGHTER_I_CHALLENGED_TO_A_FIGHT", { W: w(e.rv) }),
                 );
             },
           ],
-          ["Ignore it", () => say(`I ignored ${w(e.rv)}'s video.`)],
+          [FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), () => say(FL_I18N.L("FIGHTER_I_IGNORED_S_VIDEO", { W: w(e.rv) }))],
         ],
       ),
       de(
-        "Energy Drink Deal",
+        FL_I18N.L("FIGHTER_ENERGY_DRINK_DEAL"),
         t.cash,
         (e) => e.tier >= 1 && e.sponsors.length < 3,
         () =>
-          "Thunder Juice Energy wants you to chug their drink in the cage after your fights.<br><br>What will you do?",
-        () => ue("Thunder Juice Energy", 2e4),
+          `${FL_I18N.L("FIGHTER_THUNDER_JUICE_ENERGY_WANTS_YOU")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+        () => ue(FL_I18N.L("FIGHTER_THUNDER_JUICE_ENERGY"), 2e4),
       ),
       de(
-        "Sportswear Deal",
+        FL_I18N.L("FIGHTER_SPORTSWEAR_DEAL"),
         t.cash,
         (e) => e.tier >= 2 && e.sponsors.length < 3,
         () =>
-          "Knuckle Up Apparel wants to design a signature line of fight shorts with your name on them.<br><br>What will you do?",
-        () => ue("Knuckle Up Apparel", 6e4),
+          `${FL_I18N.L("FIGHTER_KNUCKLE_UP_APPAREL_WANTS_TO")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+        () => ue(FL_I18N.L("FIGHTER_KNUCKLE_UP_APPAREL"), 6e4),
       ),
       de(
-        "Crypto Sponsor",
+        FL_I18N.L("FIGHTER_CRYPTO_SPONSOR"),
         t.cash,
         (e) => e.tier >= 2 && !e.cryptoAt,
         () =>
-          "MoonVault, a crypto exchange nobody has heard of, is offering a huge sponsorship deal.<br><br>What will you do?",
+          `${FL_I18N.L("FIGHTER_MOONVAULT_A_CRYPTO_EXCHANGE_NOBODY")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) =>
-          ue("MoonVault Crypto", 15e4, { crypto: 1 }).map((t, a) =>
+          ue(FL_I18N.L("FIGHTER_MOONVAULT_CRYPTO"), 15e4, { crypto: 1 }).map((t, a) =>
             a
               ? t
               : [
@@ -2204,195 +2210,195 @@
           ),
       ),
       de(
-        "Sponsor Collapse",
+        FL_I18N.L("FIGHTER_SPONSOR_COLLAPSE"),
         t.down,
         (e) => e.cryptoAt && state.age > e.cryptoAt && e.sponsors.some((e) => e.crypto),
         () =>
-          "MoonVault collapsed overnight and its founder vanished. Fans who lost their savings are blaming you for promoting it.<br><br>What will you do?",
+          `${FL_I18N.L("FIGHTER_MOONVAULT_COLLAPSED_OVERNIGHT_AND_ITS")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => {
           const t = () => {
             e.sponsors = e.sponsors.filter((e) => !e.crypto);
           };
           return [
             [
-              "Apologize publicly",
+              FL_I18N.L("CHURCH_APOLOGIZE_PUBLICLY"),
               () => {
                 t(),
                   (e.hype = clamp(e.hype - rint(2, 5))),
                   he(
-                    "Sorry",
-                    "You apologized. Most fans forgave you.",
-                    "I apologized for promoting a crypto exchange that collapsed.",
+                    FL_I18N.L("ACCOUNT_SECURITY_SORRY"),
+                    FL_I18N.L("FIGHTER_YOU_APOLOGIZED_MOST_FANS_FORGAVE"),
+                    FL_I18N.L("FIGHTER_I_APOLOGIZED_FOR_PROMOTING_A"),
                   );
               },
             ],
             [
-              "Blame the founder",
+              FL_I18N.L("FIGHTER_BLAME_THE_FOUNDER"),
               () => {
                 t(),
                   (e.hype = clamp(e.hype - rint(5, 10))),
                   he(
-                    "Backlash",
-                    "Fans thought you sounded like you were dodging responsibility.",
-                    "I blamed the founder of the collapsed crypto exchange I promoted.",
+                    FL_I18N.L("FIGHTER_BACKLASH"),
+                    FL_I18N.L("FIGHTER_FANS_THOUGHT_YOU_SOUNDED_LIKE"),
+                    FL_I18N.L("FIGHTER_I_BLAMED_THE_FOUNDER_OF"),
                   );
               },
             ],
             [
-              "Say nothing",
+              FL_I18N.L("MILEV_RANGERS_SAY_NOTHING"),
               () => {
                 t(),
                   (e.hype = clamp(e.hype - rint(3, 8))),
-                  say("I stayed quiet after my crypto sponsor collapsed.");
+                  say(FL_I18N.L("FIGHTER_I_STAYED_QUIET_AFTER_MY"));
               },
             ],
           ];
         },
       ),
       de(
-        "Promoter Contract",
+        FL_I18N.L("FIGHTER_PROMOTER_CONTRACT"),
         t.deal,
         (e) => e.tier >= 1 && !e.contract,
         (e) =>
-          `${f().promos[e.tier]} is offering you an exclusive four-fight contract with bigger purses.<br><br>What will you do?`,
+          `${FL_I18N.L("FIGHTER_IS_OFFERING_YOU_AN_EXCLUSIVE", { PROMOS: f().promos[e.tier] })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Sign the deal",
+            FL_I18N.L("FIGHTER_SIGN_THE_DEAL"),
             () => {
               (e.contract = { promo: f().promos[e.tier], left: 4 }),
                 he(
-                  "Signed",
-                  `You signed an exclusive deal with ${e.contract.promo}.`,
-                  `I signed an exclusive four-fight deal with ${e.contract.promo}.`,
+                  FL_I18N.L("FIGHTER_SIGNED"),
+                  FL_I18N.L("FIGHTER_YOU_SIGNED_AN_EXCLUSIVE_DEAL", { PROMO: e.contract.promo }),
+                  FL_I18N.L("FIGHTER_I_SIGNED_AN_EXCLUSIVE_FOUR", { PROMO: e.contract.promo }),
                 );
             },
             "green",
           ],
           [
-            "Stay a free agent",
-            () => say("I turned down an exclusive promoter contract to stay a free agent."),
+            FL_I18N.L("FIGHTER_STAY_A_FREE_AGENT"),
+            () => say(FL_I18N.L("FIGHTER_I_TURNED_DOWN_AN_EXCLUSIVE")),
           ],
         ],
       ),
       de(
-        "Bar Fight",
+        FL_I18N.L("MILEV_GREENBERETS_BAR_FIGHT"),
         t.siren,
         () => !0,
         () =>
-          "A drunk guy at a bar recognizes you and wants to prove he can take a fighter.<br><br>What will you do?",
+          `${FL_I18N.L("FIGHTER_A_DRUNK_GUY_AT_A")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Walk away",
+            FL_I18N.L("MILEV_GREENBERETS_WALK_AWAY"),
             () =>
               he(
-                "Bigger person",
-                "You laughed it off and left.",
-                "I walked away from a drunk who wanted to fight me at a bar.",
+                FL_I18N.L("POLICE_EVENTS_BIGGER_PERSON"),
+                FL_I18N.L("FIGHTER_YOU_LAUGHED_IT_OFF_AND"),
+                FL_I18N.L("FIGHTER_I_WALKED_AWAY_FROM_A"),
               ),
           ],
           [
-            "Knock him out",
+            FL_I18N.L("FIGHTER_KNOCK_HIM_OUT"),
             () => {
               if (chance(0.45))
                 return (
-                  say("I knocked out a drunk guy at a bar."),
+                  say(FL_I18N.L("FIGHTER_I_KNOCKED_OUT_A_DRUNK")),
                   notice(
-                    "Arrested",
-                    "Someone filmed it. The police showed up and arrested you for assault.",
+                    FL_I18N.L("POOR_FAMILY_ARRESTED"),
+                    FL_I18N.L("FIGHTER_SOMEONE_FILMED_IT_THE_POLICE"),
                     () => arrest("assault"),
                     !0,
                   )
                 );
               (e.hype = clamp(e.hype + rint(1, 4))),
                 he(
-                  "One punch",
-                  "One punch and he was asleep. Nobody called the cops.",
-                  "I knocked out a drunk guy at a bar.",
+                  FL_I18N.L("FIGHTER_ONE_PUNCH"),
+                  FL_I18N.L("FIGHTER_ONE_PUNCH_AND_HE_WAS"),
+                  FL_I18N.L("FIGHTER_I_KNOCKED_OUT_A_DRUNK"),
                 );
             },
             "dark",
           ],
           [
-            "Sign an autograph for him",
+            FL_I18N.L("FIGHTER_SIGN_AN_AUTOGRAPH_FOR_HIM"),
             () => {
               (e.hype = clamp(e.hype + rint(0, 2))),
                 he(
-                  "Disarmed",
-                  "He was so happy with the autograph that he bought you a drink.",
-                  "I signed an autograph for a drunk guy who wanted to fight me.",
+                  FL_I18N.L("FIGHTER_DISARMED"),
+                  FL_I18N.L("FIGHTER_HE_WAS_SO_HAPPY_WITH"),
+                  FL_I18N.L("FIGHTER_I_SIGNED_AN_AUTOGRAPH_FOR"),
                 );
             },
           ],
         ],
       ),
       de(
-        "Street Challenge",
+        FL_I18N.L("FIGHTER_STREET_CHALLENGE"),
         t.cop,
         () => !0,
         () =>
-          "A guy on the street pulls out his phone and dares you to spar him for his channel.<br><br>What will you do?",
+          `${FL_I18N.L("FIGHTER_A_GUY_ON_THE_STREET")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Spar him",
+            FL_I18N.L("FIGHTER_SPAR_HIM"),
             () => {
               if (chance(0.25))
                 return (
-                  say("A guy I sparred on the street sued me."),
+                  say(FL_I18N.L("FIGHTER_A_GUY_I_SPARRED_ON")),
                   (state.money = Math.max(0, state.money - localPrice(1e3 * rint(5, 30)))),
                   renderStats(),
-                  notice("Lawsuit", "You hit him a little too hard. He sued you and won.", null, !0)
+                  notice(FL_I18N.L("TIMBER_METALS_LAWSUIT"), FL_I18N.L("FIGHTER_YOU_HIT_HIM_A_LITTLE"), null, !0)
                 );
               (e.hype = clamp(e.hype + rint(2, 6))),
                 he(
-                  "Content",
-                  "The video blew up. Your fans loved it.",
-                  "I sparred a random guy on the street for his video.",
+                  FL_I18N.L("FIGHTER_CONTENT"),
+                  FL_I18N.L("FIGHTER_THE_VIDEO_BLEW_UP_YOUR"),
+                  FL_I18N.L("FIGHTER_I_SPARRED_A_RANDOM_GUY"),
                 );
             },
           ],
-          ["Say no", () => say("I turned down a street fight challenge.")],
+          [FL_I18N.L("KID_EVENTS_SAY_NO_2"), () => say(FL_I18N.L("FIGHTER_I_TURNED_DOWN_A_STREET"))],
         ],
       ),
       de(
-        "Shady Supplements",
+        FL_I18N.L("FIGHTER_SHADY_SUPPLEMENTS"),
         t.pill,
         (e) => !(e.ped > state.age),
         () =>
-          'A guy at your gym slides you a bag of pills. "Nobody tests for these," he whispers.<br><br>What will you do?',
+          `${FL_I18N.L("FIGHTER_A_GUY_AT_YOUR_GYM")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Take them",
+            FL_I18N.L("WARD_TAKE_THEM"),
             () => {
               (e.ped = state.age + 2),
                 (e.pedEver = !0),
                 (e.sk.pow = clamp(e.sk.pow + rint(2, 4))),
                 he(
-                  "Juiced",
-                  "You feel stronger. You also feel paranoid.",
-                  "I started taking pills from a guy at my gym.",
+                  FL_I18N.L("FIGHTER_JUICED"),
+                  FL_I18N.L("FIGHTER_YOU_FEEL_STRONGER_YOU_ALSO"),
+                  FL_I18N.L("FIGHTER_I_STARTED_TAKING_PILLS_FROM"),
                 );
             },
             "dark",
           ],
-          ["Throw them away", () => say("I threw away the pills a guy at my gym gave me.")],
+          [FL_I18N.L("FIGHTER_THROW_THEM_AWAY"), () => say(FL_I18N.L("FIGHTER_I_THREW_AWAY_THE_PILLS"))],
           [
-            "Report him",
+            FL_I18N.L("MILEV_GENERAL_REPORT_HIM"),
             () => {
               (e.hype = clamp(e.hype + rint(0, 2))),
                 he(
-                  "Snitch",
-                  "The gym kicked him out.",
-                  "I reported a guy at my gym for dealing performance enhancers.",
+                  FL_I18N.L("COWORKER_EVENTS_SNITCH"),
+                  FL_I18N.L("FIGHTER_THE_GYM_KICKED_HIM_OUT"),
+                  FL_I18N.L("FIGHTER_I_REPORTED_A_GUY_AT"),
                 );
             },
           ],
         ],
       ),
       de(
-        "Random Drug Test",
+        FL_I18N.L("MILEV_DELTA_RANDOM_DRUG_TEST"),
         t.needle,
         (e) => e.tier >= 1,
-        () => "Drug testers showed up at your door at six in the morning.<br><br>What will you do?",
+        () => `${FL_I18N.L("FIGHTER_DRUG_TESTERS_SHOWED_UP_AT")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => {
           const t = e.ped > state.age,
             a = () => {
@@ -2401,132 +2407,132 @@
                 (e.hype = clamp(e.hype - rint(10, 20))),
                 (e.offer = null),
                 t && (e.ladder.splice(0, 1), e.ladder.splice(rint(3, 6), 0, M), (e.belts = [])),
-                say(`I failed a drug test and was suspended${t ? " and stripped of my title" : ""}.`),
+                say(FL_I18N.L("FIGHTER_I_FAILED_A_DRUG_TEST", { VALUE: t ? " and stripped of my title" : "" })),
                 notice(
-                  "Failed!",
-                  `You failed the drug test. The commission suspended you${t ? " and stripped your title" : ""}.`,
+                  FL_I18N.L("FIGHTER_FAILED"),
+                  FL_I18N.L("FIGHTER_YOU_FAILED_THE_DRUG_TEST", { VALUE: t ? " and stripped your title" : "" }),
                   null,
                   !0,
                 );
             };
           return [
             [
-              "Take the test",
+              FL_I18N.L("HOUSING_CARS_TAKE_THE_TEST"),
               () =>
                 t && chance(0.7)
                   ? a()
-                  : he("Clean", "You passed the drug test.", "I passed a random drug test."),
+                  : he(FL_I18N.L("22B_NIGHTLIFE_CLEAN"), FL_I18N.L("BASKETBALL_YOU_PASSED_THE_DRUG_TEST"), FL_I18N.L("FIGHTER_I_PASSED_A_RANDOM_DRUG")),
             ],
             [
-              "Hide in the bathroom",
+              FL_I18N.L("FIGHT_EVENTS_HIDE_IN_THE_BATHROOM"),
               () =>
                 chance(0.85)
                   ? a()
-                  : he("Lucky", "The testers gave up and left. They will be back.", "I dodged a drug test."),
+                  : he(FL_I18N.L("KID_EVENTS_LUCKY"), FL_I18N.L("FIGHTER_THE_TESTERS_GAVE_UP_AND"), FL_I18N.L("FIGHTER_I_DODGED_A_DRUG_TEST")),
             ],
           ];
         },
       ),
       de(
-        "Camp Injury",
+        FL_I18N.L("FIGHTER_CAMP_INJURY"),
         t.band,
         (e) => !e.injury,
-        () => "Your sparring partner caught you with a knee and something popped.<br><br>What will you do?",
+        () => `${FL_I18N.L("FIGHTER_YOUR_SPARRING_PARTNER_CAUGHT_YOU")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Rest it",
+            FL_I18N.L("BASKETBALL_REST_IT"),
             () => {
-              (e.injury = { n: "a sprained knee", bad: !0, until: state.age + 1 }),
+              (e.injury = { n: FL_I18N.L("FIGHTER_A_SPRAINED_KNEE"), bad: !0, until: state.age + 1 }),
                 he(
-                  "Sidelined",
-                  "Your doctor ordered you to rest for the season.",
-                  "I hurt my knee in training and took time off.",
+                  FL_I18N.L("FIGHTER_SIDELINED"),
+                  FL_I18N.L("FIGHTER_YOUR_DOCTOR_ORDERED_YOU_TO"),
+                  FL_I18N.L("FIGHTER_I_HURT_MY_KNEE_IN"),
                 );
             },
           ],
           [
-            "Train through it",
+            FL_I18N.L("FIGHTER_TRAIN_THROUGH_IT"),
             () => {
               if (chance(0.5))
                 return (
-                  (e.injury = { n: "a torn ACL", bad: !0, until: state.age + 1 }),
+                  (e.injury = { n: FL_I18N.L("BASKETBALL_A_TORN_ACL"), bad: !0, until: state.age + 1 }),
                   hurt(),
                   he(
-                    "Torn",
-                    "Training through it made it much worse. You tore your ACL.",
-                    "I trained through a knee injury and tore my ACL.",
+                    FL_I18N.L("FIGHTER_TORN"),
+                    FL_I18N.L("FIGHTER_TRAINING_THROUGH_IT_MADE_IT"),
+                    FL_I18N.L("FIGHTER_I_TRAINED_THROUGH_A_KNEE"),
                   )
                 );
-              he("Tough", "You taped it up and kept going. It held up.", "I trained through a knee injury.");
+              he(FL_I18N.L("FIGHTER_TOUGH"), FL_I18N.L("FIGHTER_YOU_TAPED_IT_UP_AND"), FL_I18N.L("FIGHTER_I_TRAINED_THROUGH_A_KNEE_2"));
             },
           ],
         ],
       ),
       de(
-        "Young Prospect",
+        FL_I18N.L("FIGHTER_YOUNG_PROSPECT"),
         t.spar,
         () => !0,
         () =>
-          "A cocky young prospect asks to spar with you to make a name for himself.<br><br>What will you do?",
+          `${FL_I18N.L("FIGHTER_A_COCKY_YOUNG_PROSPECT_ASKS")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Teach him a lesson",
+            FL_I18N.L("FIGHTER_TEACH_HIM_A_LESSON"),
             () => {
               (e.sk.iq = clamp(e.sk.iq + rint(1, 2))),
                 he(
-                  "Schooled",
-                  "You gave him a free lesson in humility.",
-                  "I schooled a young prospect in sparring.",
+                  FL_I18N.L("FIGHTER_SCHOOLED"),
+                  FL_I18N.L("FIGHTER_YOU_GAVE_HIM_A_FREE"),
+                  FL_I18N.L("FIGHTER_I_SCHOOLED_A_YOUNG_PROSPECT"),
                 );
             },
           ],
           [
-            "Go easy on him",
+            FL_I18N.L("FIGHTER_GO_EASY_ON_HIM"),
             () =>
               he(
-                "Mentor",
-                "He thanked you after and said you are his hero.",
-                "I went easy on a young prospect in sparring.",
+                FL_I18N.L("FIGHTER_MENTOR"),
+                FL_I18N.L("FIGHTER_HE_THANKED_YOU_AFTER_AND"),
+                FL_I18N.L("FIGHTER_I_WENT_EASY_ON_A"),
               ),
           ],
-          ["Turn him down", () => say("I turned down a sparring request from a young prospect.")],
+          [FL_I18N.L("FIGHTER_TURN_HIM_DOWN"), () => say(FL_I18N.L("FIGHTER_I_TURNED_DOWN_A_SPARRING"))],
         ],
       ),
       de(
-        "Old Mentor",
+        FL_I18N.L("FIGHTER_OLD_MENTOR"),
         t.deal,
         () => !0,
         () =>
-          "The old trainer who first taught you to throw a punch shows up at your gym and offers to work with you for free.<br><br>What will you do?",
+          `${FL_I18N.L("FIGHTER_THE_OLD_TRAINER_WHO_FIRST")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Train with him",
+            FL_I18N.L("FIGHTER_TRAIN_WITH_HIM"),
             () => {
               const o = pickR(k(e.disc))[0];
               (e.sk[o] = clamp(e.sk[o] + rint(2, 5))),
                 jCard({
-                  tag: "Training",
+                  tag: FL_I18N.L("FIGHTER_TRAINING"),
                   iconSrc: t.deal,
-                  title: "Old School",
-                  lead: "He showed you a few tricks you never learned.",
+                  title: FL_I18N.L("FIGHTER_OLD_SCHOOL"),
+                  lead: FL_I18N.L("FIGHTER_HE_SHOWED_YOU_A_FEW"),
                   bars: [[a.find((e) => e[0] === o)[1], e.sk[o]]],
                   ok: () => {},
                 }),
-                say("I trained with my old mentor.");
+                say(FL_I18N.L("FIGHTER_I_TRAINED_WITH_MY_OLD"));
             },
           ],
-          ["Thank him and say no", () => say("I thanked my old mentor but turned down his help.")],
+          [FL_I18N.L("FIGHTER_THANK_HIM_AND_SAY_NO"), () => say(FL_I18N.L("FIGHTER_I_THANKED_MY_OLD_MENTOR"))],
         ],
       ),
       de(
-        "Documentary",
+        FL_I18N.L("NAME_FAMILY_DOCUMENTARY"),
         t.film,
         (e) => e.tier >= 2,
         () =>
-          "A streaming service wants to film a documentary about your fight camp.<br><br>What will you do?",
+          `${FL_I18N.L("FIGHTER_A_STREAMING_SERVICE_WANTS_TO")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Let the cameras in",
+            FL_I18N.L("FIGHTER_LET_THE_CAMERAS_IN"),
             () => {
               (e.hype = clamp(e.hype + rint(6, 12))),
                 (e.trainAge = state.age),
@@ -2534,23 +2540,23 @@
               const t = localPrice(1e4 * rint(2, 20));
               (state.money += t),
                 he(
-                  "Roll camera",
-                  `The documentary was a hit and paid you ${usd(t)}, but the cameras got in the way of your training.`,
-                  "I let a film crew make a documentary about my fight camp.",
+                  FL_I18N.L("FIGHTER_ROLL_CAMERA"),
+                  FL_I18N.L("FIGHTER_THE_DOCUMENTARY_WAS_A_HIT", { USD: usd(t) }),
+                  FL_I18N.L("FIGHTER_I_LET_A_FILM_CREW"),
                 );
             },
           ],
-          ["Keep camp private", () => say("I kept my fight camp private.")],
+          [FL_I18N.L("FIGHTER_KEEP_CAMP_PRIVATE"), () => say(FL_I18N.L("FIGHTER_I_KEPT_MY_FIGHT_CAMP"))],
         ],
       ),
       de(
-        "Reality Show",
+        FL_I18N.L("FIGHTER_REALITY_SHOW"),
         t.tv,
         (e) => e.tier >= 2 || state.age >= 30,
-        () => "A reality TV show wants you as a coach on its next season.<br><br>What will you do?",
+        () => `${FL_I18N.L("FIGHTER_A_REALITY_TV_SHOW_WANTS")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Sign on",
+            FL_I18N.L("LIFE_AND_SIGN_ON"),
             () => {
               const t = localPrice(1e4 * rint(5, 50));
               (state.money += t),
@@ -2558,242 +2564,242 @@
                 (e.trainAge = state.age),
                 (e.trains = Math.max(e.trains || 0, 3)),
                 he(
-                  "Reality star",
-                  `You coached on the show and earned ${usd(t)}. It ate into your training time.`,
-                  "I coached on a reality TV fight show.",
+                  FL_I18N.L("FIGHTER_REALITY_STAR"),
+                  FL_I18N.L("FIGHTER_YOU_COACHED_ON_THE_SHOW", { USD: usd(t) }),
+                  FL_I18N.L("FIGHTER_I_COACHED_ON_A_REALITY"),
                 );
             },
           ],
-          ["Pass", () => say("I passed on a reality TV show.")],
+          [FL_I18N.L("MILEV_GREENBERETS_PASS"), () => say(FL_I18N.L("FIGHTER_I_PASSED_ON_A_REALITY"))],
         ],
       ),
       de(
-        "Commentary Job",
+        FL_I18N.L("FIGHTER_COMMENTARY_JOB"),
         t.mic,
         () => state.age >= 33,
-        () => "A network wants you to call fights as a guest commentator.<br><br>What will you do?",
+        () => `${FL_I18N.L("FIGHTER_A_NETWORK_WANTS_YOU_TO")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Take the job",
+            FL_I18N.L("FAMILY_EVENTS_TAKE_THE_JOB"),
             () => {
               const e = localPrice(1e4 * rint(2, 15));
               (state.money += e),
                 he(
-                  "On the mic",
-                  `You called a big fight night and earned ${usd(e)}. People said you were a natural.`,
-                  "I worked as a guest fight commentator.",
+                  FL_I18N.L("FIGHTER_ON_THE_MIC"),
+                  FL_I18N.L("FIGHTER_YOU_CALLED_A_BIG_FIGHT", { USD: usd(e) }),
+                  FL_I18N.L("FIGHTER_I_WORKED_AS_A_GUEST"),
                 );
             },
           ],
-          ["Not yet", () => say("I said I wasn't ready to be a commentator yet.")],
+          [FL_I18N.L("ACCOUNT_MARKET_NOT_YET"), () => say(FL_I18N.L("FIGHTER_I_SAID_I_WASN_T"))],
         ],
       ),
       de(
-        "Short-Notice Title Shot",
+        FL_I18N.L("FIGHTER_SHORT_NOTICE_TITLE_SHOT"),
         t.crown,
         (e) => C() && !x() && I() <= 7 && !(e.susp > state.age),
         (e) =>
-          `The ${f().belts[0]} challenger pulled out with an injury. The promotion is offering you the title shot on two weeks' notice.<br><br>What will you do?`,
+          `${FL_I18N.L("FIGHTER_THE_CHALLENGER_PULLED_OUT_WITH", { BELTS: f().belts[0] })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Take it",
+            FL_I18N.L("MILEV_GREENBERETS_TAKE_IT"),
             () => {
               const t = Z(e.ladder[0], !0, { drained: 1, camp: {} });
-              say("I took a title fight on short notice."), oe(t);
+              say(FL_I18N.L("FIGHTER_I_TOOK_A_TITLE_FIGHT")), oe(t);
             },
             "dark",
           ],
           [
-            "Turn it down",
+            FL_I18N.L("MILEV_RAIDERS_TURN_IT_DOWN"),
             () => {
-              (e.hype = clamp(e.hype - rint(2, 6))), say("I turned down a short-notice title shot.");
+              (e.hype = clamp(e.hype - rint(2, 6))), say(FL_I18N.L("FIGHTER_I_TURNED_DOWN_A_SHORT"));
             },
           ],
         ],
       ),
       de(
-        "Losing Streak",
+        FL_I18N.L("FIGHTER_LOSING_STREAK"),
         t.sad,
         (e) => e.streak <= -3,
         (e) =>
-          `You've lost ${-e.streak} fights in a row. People are saying you're finished.<br><br>What will you do?`,
+          `${FL_I18N.L("FIGHTER_YOU_VE_LOST_FIGHTS_IN", { VALUE: -e.streak })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
-          ["Retire", () => K()],
+          [FL_I18N.L("MILEV_RANGERS_RETIRE"), () => K()],
           [
-            "Find a new gym",
+            FL_I18N.L("FIGHTER_FIND_A_NEW_GYM"),
             () => {
               (e.gym = Math.max(0, Math.min(l.length - 1, e.gym))),
                 (e.streak = 0),
                 he(
-                  "Fresh start",
-                  "You switched gyms and feel motivated again.",
-                  "I changed gyms to snap a losing streak.",
+                  FL_I18N.L("SPIRITS_AND_FRESH_START"),
+                  FL_I18N.L("FIGHTER_YOU_SWITCHED_GYMS_AND_FEEL"),
+                  FL_I18N.L("FIGHTER_I_CHANGED_GYMS_TO_SNAP"),
                 );
             },
           ],
-          ["Keep grinding", () => say("I kept grinding through a losing streak.")],
+          [FL_I18N.L("FIGHTER_KEEP_GRINDING"), () => say(FL_I18N.L("FIGHTER_I_KEPT_GRINDING_THROUGH_A"))],
         ],
       ),
       de(
-        "Brutal Weight Cut",
+        FL_I18N.L("FIGHTER_BRUTAL_WEIGHT_CUT"),
         t.diet,
         () => !0,
         () =>
-          "Your weight cut went badly and you ended up in the hospital on IV fluids.<br><br>What will you do?",
+          `${FL_I18N.L("FIGHTER_YOUR_WEIGHT_CUT_WENT_BADLY")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
-          ["Move up a weight class", () => V()],
+          [FL_I18N.L("FIGHTER_MOVE_UP_A_WEIGHT_CLASS"), () => V()],
           [
-            "Keep cutting",
+            FL_I18N.L("FIGHTER_KEEP_CUTTING"),
             () => {
               (state.stats.Health = clamp(state.stats.Health - rint(3, 8))),
                 hurt(),
                 he(
-                  "Dangerous",
-                  "You recovered, but your doctor is worried about your kidneys.",
-                  "I kept cutting weight after ending up in the hospital.",
+                  FL_I18N.L("FIGHTER_DANGEROUS"),
+                  FL_I18N.L("FIGHTER_YOU_RECOVERED_BUT_YOUR_DOCTOR"),
+                  FL_I18N.L("FIGHTER_I_KEPT_CUTTING_WEIGHT_AFTER"),
                 );
             },
           ],
         ],
       ),
       de(
-        "Young Fan",
+        FL_I18N.L("FIGHTER_YOUNG_FAN"),
         t.cool,
         () => !0,
         () =>
-          "A kid in your gloves and shorts runs up to you at the mall, shaking with excitement.<br><br>What will you do?",
+          `${FL_I18N.L("FIGHTER_A_KID_IN_YOUR_GLOVES")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Take a photo with him",
+            FL_I18N.L("FIGHTER_TAKE_A_PHOTO_WITH_HIM"),
             () => {
               (state.stats.Happiness = clamp(state.stats.Happiness + rint(3, 6))),
                 (e.hype = clamp(e.hype + 1)),
-                he("Hero", "The kid will remember that day forever.", "I took a photo with a young fan.");
+                he(FL_I18N.L("HEALTH_AND_HERO"), FL_I18N.L("FIGHTER_THE_KID_WILL_REMEMBER_THAT"), FL_I18N.L("FIGHTER_I_TOOK_A_PHOTO_WITH"));
             },
           ],
           [
-            "Keep walking",
+            FL_I18N.L("MILEV_GREENBERETS_KEEP_WALKING"),
             () => {
-              (e.hype = clamp(e.hype - 2)), say("I ignored a young fan at the mall.");
+              (e.hype = clamp(e.hype - 2)), say(FL_I18N.L("FIGHTER_I_IGNORED_A_YOUNG_FAN"));
             },
           ],
         ],
       ),
       de(
-        "Face-Off Slap",
+        FL_I18N.L("FIGHTER_FACE_OFF_SLAP"),
         t.mad,
         (e) => e.tier >= 2,
         (e) => {
           const t = (e.rv = pe());
-          return `At a media day, ${w(t)} slapped you across the face during the face-off.<br><br>What will you do?`;
+          return `${FL_I18N.L("FIGHTER_AT_A_MEDIA_DAY_SLAPPED", { W: w(t) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`;
         },
         (e) => [
           [
-            "Hit back",
+            FL_I18N.L("FIGHTER_HIT_BACK"),
             () => {
               const t = localPrice(100 * rint(10, 80));
               (state.money = Math.max(0, state.money - t)),
                 (e.hype = clamp(e.hype + rint(5, 10))),
                 he(
-                  "Chaos",
-                  `A brawl broke out on stage. You were fined ${usd(t)}, but the clip is everywhere.`,
-                  `I brawled with ${w(e.rv)} at a media day.`,
+                  FL_I18N.L("FERTILITY_AND_CHAOS"),
+                  FL_I18N.L("FIGHTER_A_BRAWL_BROKE_OUT_ON", { USD: usd(t) }),
+                  FL_I18N.L("FIGHTER_I_BRAWLED_WITH_AT_A", { W: w(e.rv) }),
                 );
             },
             "dark",
           ],
           [
-            "Smile and walk off",
+            FL_I18N.L("FIGHTER_SMILE_AND_WALK_OFF"),
             () => {
               (e.sk.iq = clamp(e.sk.iq + 1)),
                 he(
-                  "Ice cold",
-                  "You smiled and walked off. The internet called you a stone-cold killer.",
-                  `I smiled after ${w(e.rv)} slapped me.`,
+                  FL_I18N.L("BASKETBALL_ICE_COLD"),
+                  FL_I18N.L("FIGHTER_YOU_SMILED_AND_WALKED_OFF"),
+                  FL_I18N.L("FIGHTER_I_SMILED_AFTER_SLAPPED_ME", { W: w(e.rv) }),
                 );
             },
           ],
         ],
       ),
       de(
-        "Doctor's Warning",
+        FL_I18N.L("LIFE1900_DOCTOR_S_WARNING"),
         t.doc,
         (e) => e.damage >= 50 && !e.warned1,
         (e) => (
           (e.warned1 = 1),
-          "Your doctor is worried about your speech. Your scans show signs of brain damage from all those punches.<br><br>What will you do?"
+          `${FL_I18N.L("FIGHTER_YOUR_DOCTOR_IS_WORRIED_ABOUT")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`
         ),
         (e) => [
-          ["Retire", () => K()],
+          [FL_I18N.L("MILEV_RANGERS_RETIRE"), () => K()],
           [
-            "Get a second opinion",
+            FL_I18N.L("SALON_SURGERY_GET_A_SECOND_OPINION"),
             () => {
               const e = localPrice(1e3 * rint(2, 8));
               (state.money = Math.max(0, state.money - e)),
                 he(
-                  "Second opinion",
-                  `The specialist charged ${usd(e)} and told you the same thing.`,
-                  "I got a second opinion about my brain damage.",
+                  FL_I18N.L("SALON_SURGERY_SECOND_OPINION"),
+                  FL_I18N.L("FIGHTER_THE_SPECIALIST_CHARGED_AND_TOLD", { USD: usd(e) }),
+                  FL_I18N.L("FIGHTER_I_GOT_A_SECOND_OPINION"),
                 );
             },
           ],
-          ["Ignore it", () => say("I ignored my doctor's warning about brain damage.")],
+          [FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), () => say(FL_I18N.L("FIGHTER_I_IGNORED_MY_DOCTOR_S"))],
         ],
       ),
       de(
-        "License Review",
+        FL_I18N.L("FIGHTER_LICENSE_REVIEW"),
         t.hurt,
         (e) => e.damage >= 75 && !e.warned2,
         (e) => (
           (e.warned2 = 1),
-          "The athletic commission flagged your brain scans and wants to review your fighting license.<br><br>What will you do?"
+          `${FL_I18N.L("FIGHTER_THE_ATHLETIC_COMMISSION_FLAGGED_YOUR")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`
         ),
         (e) => [
-          ["Retire with dignity", () => K()],
+          [FL_I18N.L("FIGHTER_RETIRE_WITH_DIGNITY"), () => K()],
           [
-            "Fight the review",
+            FL_I18N.L("FIGHTER_FIGHT_THE_REVIEW"),
             () => {
               if (chance(0.5))
                 return (
                   (e.susp = state.age + 1),
                   he(
-                    "Suspended",
-                    "The commission suspended your license for a year.",
-                    "The athletic commission suspended my license over my brain scans.",
+                    FL_I18N.L("DEATH_AND_SUSPENDED"),
+                    FL_I18N.L("FIGHTER_THE_COMMISSION_SUSPENDED_YOUR_LICENSE"),
+                    FL_I18N.L("FIGHTER_THE_ATHLETIC_COMMISSION_SUSPENDED_MY"),
                   )
                 );
               he(
-                "Cleared",
-                "The commission cleared you to keep fighting.",
-                "The athletic commission cleared me to keep fighting.",
+                FL_I18N.L("MINING_AND_CLEARED"),
+                FL_I18N.L("FIGHTER_THE_COMMISSION_CLEARED_YOU_TO"),
+                FL_I18N.L("FIGHTER_THE_ATHLETIC_COMMISSION_CLEARED_ME"),
               );
             },
           ],
         ],
       ),
       de(
-        "Charity Exhibition",
+        FL_I18N.L("FIGHTER_CHARITY_EXHIBITION"),
         t.medal,
         (e) => e.tier >= 1,
-        () => "A children's hospital asked you to fight a charity exhibition.<br><br>What will you do?",
+        () => `${FL_I18N.L("FIGHTER_A_CHILDREN_S_HOSPITAL_ASKED")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Do it",
+            FL_I18N.L("MILEV_RANGERS_DO_IT"),
             () => {
               (state.stats.Happiness = clamp(state.stats.Happiness + rint(4, 8))),
                 (e.hype = clamp(e.hype + rint(1, 4))),
                 he(
-                  "Good cause",
-                  "You raised a fortune for the hospital and had fun doing it.",
-                  "I fought a charity exhibition for a children's hospital.",
+                  FL_I18N.L("FIGHTER_GOOD_CAUSE"),
+                  FL_I18N.L("FIGHTER_YOU_RAISED_A_FORTUNE_FOR"),
+                  FL_I18N.L("FIGHTER_I_FOUGHT_A_CHARITY_EXHIBITION"),
                 );
             },
           ],
-          ["Decline", () => say("I declined a charity exhibition.")],
+          [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), () => say(FL_I18N.L("FIGHTER_I_DECLINED_A_CHARITY_EXHIBITION"))],
         ],
       ),
       de(
-        "Crossover Mega-Fight",
+        FL_I18N.L("FIGHTER_CROSSOVER_MEGA_FIGHT"),
         t.fire,
         (e) => e.tier >= 3 && ((state.art && state.art.fame) || 0) >= 40 && !(e.susp > state.age),
         (e) => {
@@ -2801,13 +2807,13 @@
           return (
             (e.xo = t.length ? B(pickR(t)) : null),
             e.xo
-              ? `${y(e.xo)} from the ${n[e.xo.disc].n.toLowerCase()} world wants a crossover money fight under ${n[e.xo.disc].n.toLowerCase()} rules.<br><br>What will you do?`
+              ? `${FL_I18N.L("FIGHTER_FROM_THE_WORLD_WANTS_A", { Y: y(e.xo), TO_LOWER_CASE: n[e.xo.disc].n.toLowerCase(), TO_LOWER_CASE_2: n[e.xo.disc].n.toLowerCase() })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`
               : ""
           );
         },
         (e) => [
           [
-            "Make it happen",
+            FL_I18N.L("FIGHTER_MAKE_IT_HAPPEN"),
             () => {
               const t = Z(e.xo, !1, {
                 disc: e.xo.disc,
@@ -2815,71 +2821,71 @@
                 purse: localPrice(1e6 * rint(10, 80)),
                 cross: 1,
                 big: !0,
-                promo: "Crossover Superfight",
+                promo: FL_I18N.L("FIGHTER_CROSSOVER_SUPERFIGHT"),
               });
-              say(`I agreed to a crossover fight with ${w(e.xo)}.`), te(t);
+              say(FL_I18N.L("FIGHTER_I_AGREED_TO_A_CROSSOVER", { W: w(e.xo) })), te(t);
             },
             "dark",
           ],
-          ["Stick to my sport", () => say("I turned down a crossover fight.")],
+          [FL_I18N.L("FIGHTER_STICK_TO_MY_SPORT"), () => say(FL_I18N.L("FIGHTER_I_TURNED_DOWN_A_CROSSOVER"))],
         ],
       ),
       de(
-        "Unification Bout",
+        FL_I18N.L("FIGHTER_UNIFICATION_BOUT"),
         t.belt,
         (e) => "boxing" === e.disc && x() && e.belts.length < f().belts.length,
         (e) => {
           const t = f().belts.find((t) => !e.belts.includes(t));
           return (
             (e.uni = { b: t, o: e.ladder.find((e) => !e.me && e.star) || e.ladder[1] }),
-            `${y(e.uni.o)} holds the ${t} belt and wants to unify the titles.<br><br>What will you do?`
+            `${FL_I18N.L("FIGHTER_HOLDS_THE_BELT_AND_WANTS", { Y: y(e.uni.o), T: t })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`
           );
         },
         (e) => [
           [
-            "Unify the belts",
+            FL_I18N.L("FIGHTER_UNIFY_THE_BELTS"),
             () => {
               const t = Z(e.uni.o, !0, { belt: e.uni.b, rounds: 12, cross: 1 });
-              say(`I agreed to a unification bout with ${w(e.uni.o)}.`), te(t);
+              say(FL_I18N.L("FIGHTER_I_AGREED_TO_A_UNIFICATION", { W: w(e.uni.o) })), te(t);
             },
             "dark",
           ],
-          ["Not interested", () => say("I passed on a unification bout.")],
+          [FL_I18N.L("KID_EVENTS_NOT_INTERESTED"), () => say(FL_I18N.L("FIGHTER_I_PASSED_ON_A_UNIFICATION"))],
         ],
       ),
       de(
-        "Shady Manager",
+        FL_I18N.L("FIGHTER_SHADY_MANAGER"),
         t.suit,
         (e) => e.tier >= 2 && !e.mgr,
         () =>
-          'A slick manager in an expensive suit offers to "take care of all your money" for a small cut.<br><br>What will you do?',
+          `${FL_I18N.L("FIGHTER_A_SLICK_MANAGER_IN_AN")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Sign with him",
+            FL_I18N.L("FIGHTER_SIGN_WITH_HIM"),
             () => {
               (e.mgr = state.age),
                 (e.hype = clamp(e.hype + rint(2, 5))),
                 he(
-                  "Managed",
-                  "He promised you bigger fights and better deals.",
-                  "I signed with a new manager.",
+                  FL_I18N.L("INVEST_MANAGED"),
+                  FL_I18N.L("FIGHTER_HE_PROMISED_YOU_BIGGER_FIGHTS"),
+                  FL_I18N.L("FIGHTER_I_SIGNED_WITH_A_NEW"),
                 );
             },
           ],
           [
-            "Handle it yourself",
+            FL_I18N.L("FIGHTER_HANDLE_IT_YOURSELF"),
             () => {
-              (e.mgr = -1), say("I decided to manage my own money.");
+              (e.mgr = -1), say(FL_I18N.L("FIGHTER_I_DECIDED_TO_MANAGE_MY"));
             },
           ],
         ],
       ),
       de(
-        "Missing Money",
+        FL_I18N.L("FAMILY_EVENTS_MISSING_MONEY"),
         t.suit,
         (e) => e.mgr > 0 && state.age > e.mgr,
         () =>
-          "Your bank account looks a lot lighter than it should. Your manager stopped answering your calls.<br><br>What will you do?",
+          `${FL_I18N.L("FIGHTER_YOUR_BANK_ACCOUNT_LOOKS_A")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => {
           const t = Math.round((state.money * rint(10, 30)) / 100);
           return (
@@ -2888,74 +2894,74 @@
             renderStats(),
             [
               [
-                "Sue him",
+                FL_I18N.L("FIGHTER_SUE_HIM"),
                 () => {
                   if (chance(0.5))
                     return (
                       (state.money += Math.round(0.7 * t)),
                       he(
-                        "Justice",
-                        "You won the lawsuit and got most of it back.",
-                        "I sued my manager for stealing from me and won.",
+                        FL_I18N.L("FERTILITY_AND_JUSTICE"),
+                        FL_I18N.L("FIGHTER_YOU_WON_THE_LAWSUIT_AND"),
+                        FL_I18N.L("FIGHTER_I_SUED_MY_MANAGER_FOR"),
                       )
                     );
                   he(
-                    "Gone",
-                    "He skipped the country. The money is gone.",
-                    "My manager stole from me and disappeared.",
+                    FL_I18N.L("SOCIAL_ACCOUNTS_GONE"),
+                    FL_I18N.L("FIGHTER_HE_SKIPPED_THE_COUNTRY_THE"),
+                    FL_I18N.L("FIGHTER_MY_MANAGER_STOLE_FROM_ME"),
                   );
                 },
               ],
-              ["Let it go", () => say("My manager stole from me and I let it go.")],
+              [FL_I18N.L("MILEV_GENERAL_LET_IT_GO"), () => say(FL_I18N.L("FIGHTER_MY_MANAGER_STOLE_FROM_ME_2"))],
             ]
           );
         },
       ),
       de(
-        "Hometown Parade",
+        FL_I18N.L("FIGHTER_HOMETOWN_PARADE"),
         t.star,
         () => x(),
         () =>
-          "Your hometown is throwing a parade in your honor, with your belt riding on the lead float.<br><br>What will you do?",
+          `${FL_I18N.L("FIGHTER_YOUR_HOMETOWN_IS_THROWING_A")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Ride in the parade",
+            FL_I18N.L("FIGHTER_RIDE_IN_THE_PARADE"),
             () => {
               (state.stats.Happiness = clamp(state.stats.Happiness + rint(6, 12))),
                 he(
-                  "Hometown hero",
-                  "Thousands of people lined the streets to cheer for you.",
-                  "My hometown threw a parade for me.",
+                  FL_I18N.L("FIGHTER_HOMETOWN_HERO"),
+                  FL_I18N.L("FIGHTER_THOUSANDS_OF_PEOPLE_LINED_THE"),
+                  FL_I18N.L("FIGHTER_MY_HOMETOWN_THREW_A_PARADE"),
                 );
             },
           ],
           [
-            "Skip it",
+            FL_I18N.L("MILEV_GENERAL_SKIP_IT"),
             () => {
-              (e.hype = clamp(e.hype - 2)), say("I skipped my own hometown parade.");
+              (e.hype = clamp(e.hype - 2)), say(FL_I18N.L("FIGHTER_I_SKIPPED_MY_OWN_HOMETOWN"));
             },
           ],
         ],
       ),
       de(
-        "YouTuber Callout",
+        FL_I18N.L("FIGHTER_YOUTUBER_CALLOUT"),
         t.phone,
         (e) => "boxing" === e.disc && e.tier >= 2 && "m" === PG() && !e.pall,
         () =>
-          'Jake "The Problem Child" Pall posted a video calling you out for a boxing match. The money would be ridiculous.<br><br>What will you do?',
+          `${FL_I18N.L("FIGHTER_JAKE_THE_PROBLEM_CHILD_PALL")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         (e) => [
           [
-            "Accept",
+            FL_I18N.L("MILEV_RANGERS_ACCEPT"),
             () => {
               e.pall = 1;
               const t = B(h.find((e) => "Pall" === e[2]));
-              say("I accepted a fight with a YouTuber boxer."),
+              say(FL_I18N.L("FIGHTER_I_ACCEPTED_A_FIGHT_WITH")),
                 te(
                   Z(t, !1, {
                     purse: localPrice(1e6 * rint(5, 30)),
                     big: !0,
                     rounds: 8,
-                    promo: "Influencer Boxing",
+                    promo: FL_I18N.L("FIGHTER_INFLUENCER_BOXING"),
                     cross: 1,
                   }),
                 );
@@ -2963,9 +2969,9 @@
             "dark",
           ],
           [
-            "Ignore him",
+            FL_I18N.L("CHURCH_IGNORE_HIM"),
             () => {
-              (e.pall = 1), say("I ignored a YouTuber who called me out.");
+              (e.pall = 1), say(FL_I18N.L("FIGHTER_I_IGNORED_A_YOUTUBER_WHO"));
             },
           ],
         ],
@@ -2978,11 +2984,11 @@
     (state.money += o),
       (g().earn += o),
       renderStats(),
-      say(`I made ${usd(o)} from endorsements and appearances as a famous fighter.`),
+      say(FL_I18N.L("FIGHTER_I_MADE_FROM_ENDORSEMENTS_AND", { USD: usd(o) })),
       queuePopup(() =>
         notice(
-          "Fight Money",
-          `Endorsements, appearances and your merch line paid you ${usd(o)} this year.${t ? ` Your sponsors paid you another ${usd(t)}.` : ""}`,
+          FL_I18N.L("FIGHTER_FIGHT_MONEY"),
+          FL_I18N.L("FIGHTER_ENDORSEMENTS_APPEARANCES_AND_YOUR_MERCH", { USD: usd(o), VALUE: t ? ` Your sponsors paid you another ${usd(t)}.` : "" }),
           null,
           !0,
         ),
@@ -2995,21 +3001,21 @@
       if (!state.prison && S() && state.age - e.retired <= 15 && (me(0.3), !state.job)) {
         const e = state.art;
         (e.fame = clamp(e.fame - rint(1, 4))),
-          e.fame <= 0 && ((e.fame = 0), (e.fameOn = !1), say("I'm no longer famous."));
+          e.fame <= 0 && ((e.fame = 0), (e.fameOn = !1), say(FL_I18N.L("BASKETBALL_I_M_NO_LONGER_FAMOUS")));
       }
       return void (
         !e.hof &&
         state.age - e.retired >= 3 &&
         ((e.titles.length && e.rec.w >= 20) || e.rec.w >= 35) &&
         ((e.hof = !0),
-        say(`I was inducted into the ${n[e.disc].n} Hall of Fame.`),
+        say(FL_I18N.L("FIGHTER_I_WAS_INDUCTED_INTO_THE", { N: n[e.disc].n })),
         queuePopup(() =>
           jCard({
-            tag: "Fighter",
+            tag: FL_I18N.L("JOBS_AND_FIGHTER"),
             iconSrc: t.star,
-            title: "Hall of Fame",
-            lead: `You were inducted into the ${n[e.disc].n} Hall of Fame! Your ${b(e.rec)} record will be remembered forever.`,
-            ok: () => showAchievement("Hall of Famer", "Get inducted into a fighting Hall of Fame"),
+            title: FL_I18N.L("BASKETBALL_HALL_OF_FAME"),
+            lead: FL_I18N.L("FIGHTER_YOU_WERE_INDUCTED_INTO_THE", { N: n[e.disc].n, B: b(e.rec) }),
+            ok: () => showAchievement(FL_I18N.L("FIGHTER_HALL_OF_FAMER"), FL_I18N.L("FIGHTER_GET_INDUCTED_INTO_A_FIGHTING")),
           }),
         ))
       );
@@ -3021,14 +3027,14 @@
         a.length >= 2 &&
         a.every((e) => "W" === e.res) &&
         ((e.hype = clamp(e.hype + 8)),
-        say("I was named Fighter of the Year."),
+        say(FL_I18N.L("FIGHTER_I_WAS_NAMED_FIGHTER_OF")),
         queuePopup(() =>
           jCard({
-            tag: "Award",
+            tag: FL_I18N.L("WAR_AND_AWARD"),
             iconSrc: t.medal,
-            title: "Fighter of the Year",
-            lead: `You went undefeated last year and were named ${f().n} Fighter of the Year!`,
-            ok: () => showAchievement("Fighter of the Year", "Be named Fighter of the Year"),
+            title: FL_I18N.L("FIGHTER_FIGHTER_OF_THE_YEAR"),
+            lead: FL_I18N.L("FIGHTER_YOU_WENT_UNDEFEATED_LAST_YEAR", { N: f().n }),
+            ok: () => showAchievement(FL_I18N.L("FIGHTER_FIGHTER_OF_THE_YEAR"), FL_I18N.L("FIGHTER_BE_NAMED_FIGHTER_OF_THE")),
           }),
         ));
     for (const [t, a, o] of [
@@ -3041,11 +3047,11 @@
         else {
           const o = a[e[t]][0];
           (e[t] = 0),
-            say(`I couldn't afford ${o} anymore.`),
+            say(FL_I18N.L("FIGHTER_I_COULDN_T_AFFORD_ANYMORE", { O: o })),
             queuePopup(() =>
               notice(
-                "Cut loose",
-                `You couldn't pay ${o}, so you're back to ${"gym" === t ? "the garage" : "training yourself"}.`,
+                FL_I18N.L("FIGHTER_CUT_LOOSE"),
+                FL_I18N.L("FIGHTER_YOU_COULDN_T_PAY_SO", { O: o, VALUE: "gym" === t ? FL_I18N.L("FIGHTER_THE_GARAGE") : FL_I18N.L("FIGHTER_TRAINING_YOURSELF") }),
                 null,
                 !0,
               ),
@@ -3099,29 +3105,29 @@
       queueRoll(() => {
         if (!m()) return;
         const t = i.lead(e);
-        t && jCard({ tag: "Fighter", iconSrc: i.i, title: i.t, lead: t, choices: i.ch(e), surprise: !0 });
+        t && jCard({ tag: FL_I18N.L("JOBS_AND_FIGHTER"), iconSrc: i.i, title: i.t, lead: t, choices: i.ch(e), surprise: !0 });
       }, !0));
   }
   ageBtnEl.addEventListener("click", fe),
     ((window.REDEEM_CODES ||= {}).MMA1 = {
       ok: () =>
         state.dead
-          ? "Start a new life first."
+          ? FL_I18N.L("FIGHTER_START_A_NEW_LIFE_FIRST")
           : g() && g().ended
-            ? "Your injury ended your fighting career for good."
+            ? FL_I18N.L("FIGHTER_YOUR_INJURY_ENDED_YOUR_FIGHTING")
             : isOldEra()
-              ? "MMA only exists in modern lives."
+              ? FL_I18N.L("FIGHTER_MMA_ONLY_EXISTS_IN_MODERN")
               : state.prison
-                ? "You can't fight from prison."
+                ? FL_I18N.L("FIGHTER_YOU_CAN_T_FIGHT_FROM")
                 : state.age < 18
-                  ? "You must be at least 18 to use this code."
+                  ? FL_I18N.L("FIGHTER_YOU_MUST_BE_AT_LEAST_2")
                   : m() && "mma" === g().disc && 3 === g().tier
-                    ? `You're already in the ${n.mma.promos[3]}.`
+                    ? FL_I18N.L("FIGHTER_YOU_RE_ALREADY_IN_THE", { PROMOS: n.mma.promos[3] })
                     : "",
       run() {
-        state.job && !state.job.fighter && say(`I quit my job as ${state.job.t}.`);
+        state.job && !state.job.fighter && say(FL_I18N.L("JOBS_AND_I_QUIT_MY_JOB_AS", { T: state.job.t }));
         const e = g() && "mma" === g().disc;
-        e || ((state.job = null), E("mma", "f" === PG() ? "Bantamweight" : "Lightweight", !0));
+        e || ((state.job = null), E("mma", "f" === PG() ? FL_I18N.L("FIGHTER_BANTAMWEIGHT") : FL_I18N.L("FIGHTER_LIGHTWEIGHT"), !0));
         const o = g();
         (o.retired = null), (o.tier = 3), (o.offer = null), (o.susp = 0);
         for (const [e] of a) o.sk[e] = Math.max(o.sk[e], "chin" === e ? rint(70, 80) : rint(66, 74));
@@ -3133,13 +3139,13 @@
         const r = state.art;
         r && ((r.fameOn = !0), (r.fame = Math.max(r.fame || 0, 15))),
           O(),
-          say(`I signed with the ${n.mma.promos[3]} as a ${o.wc.toLowerCase()} MMA fighter.`),
+          say(FL_I18N.L("FIGHTER_I_SIGNED_WITH_THE_AS", { PROMOS: n.mma.promos[3], TO_LOWER_CASE: o.wc.toLowerCase() })),
           N(),
           jCard({
-            tag: "Fighter",
+            tag: FL_I18N.L("JOBS_AND_FIGHTER"),
             iconSrc: t.mma,
-            title: `Welcome to the ${n.mma.promos[3]}`,
-            lead: `You're a pro MMA fighter in the ${n.mma.promos[3]}, ranked #${I()} in the ${o.wc.toLowerCase()} division.<br><br>The ${n.mma.belts[0]} is waiting at the top.`,
+            title: FL_I18N.L("FIGHTER_WELCOME_TO_THE", { PROMOS: n.mma.promos[3] }),
+            lead: `${FL_I18N.L("FIGHTER_YOU_RE_A_PRO_MMA", { PROMOS: n.mma.promos[3], I: I(), TO_LOWER_CASE: o.wc.toLowerCase() })}<br><br>${FL_I18N.L("FIGHTER_THE_IS_WAITING_AT_THE", { BELTS: n.mma.belts[0] })}`,
             bars: k("mma").map(([e, t]) => [t, o.sk[e]]),
             ok: () => {},
           });

@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ BIKES_BUY_IT_WITH_CASH:0 "用现金买"
+ BIKES_YOU_CAN_T_AFFORD_THE:0 "你买不起the $MODEL$。"
+ BIKES_YOU_CAN_T_AFFORD_TO:0 "你买不起to restore your $MODEL$。"
+ BIKES_BICYCLES:0 "自行车"

@@ -7,8 +7,8 @@
     n = document.querySelector(".phone"),
     r = (e) =>
       "f" === e
-        ? { he: "she", He: "She", him: "her", his: "her", His: "Her" }
-        : { he: "he", He: "He", him: "him", his: "his", His: "His" },
+        ? { he: "she", He: FL_I18N.L("LIFE_EVENTS_SHE"), him: "her", his: "her", His: FL_I18N.L("WAR_AND_HER") }
+        : { he: "he", He: "He", him: "him", his: "his", His: FL_I18N.L("WAR_AND_HIS") },
     i = (e) => Math.max(0, Math.min(100, Math.round(e))),
     s = (e, t, o) =>
       `<div class="rel">${e} <i><u style="width:${Math.max(t, 2)}%;background:${o || barCol(t)}"></u></i></div>`,
@@ -19,29 +19,29 @@
     '.phone.warded .tab[data-tab]:not([data-tab="Occupation"]) > *{visibility:hidden}.phone.warded .tab[data-tab]:not([data-tab="Occupation"]){cursor:default}.phone.warded .tab[data-tab="Occupation"]{background:var(--blue)}.phone.warded .tab[data-tab="Occupation"] .ic.img img{width:40px;height:40px;margin-top:-4px}.phone.warded #ageBtn,.phone.warded #tmBtn{filter:grayscale(1) brightness(.85);opacity:.55}.phone.warded #weekBtn{filter:drop-shadow(0 0 6px #8e44ad)}.wd-face{width:44px;height:44px;flex:none;margin-right:10px}.wd-two .rel+.rel{margin-top:2px}'),
     document.head.appendChild(d);
   const c = [
-      "collects plastic spoons",
-      "only talks in a whisper",
-      "is here for the third time",
-      "draws dragons all day",
-      "is convinced the TV is talking to them",
-      "knows every nurse's birthday",
-      "paces the hallway every night",
-      "is really funny when they want to be",
-      "writes poems on napkins",
-      "barely speaks",
-      "is always asking to borrow things",
-      "swears the food is poisoned",
-      "is friendly to everyone",
-      "has been here longer than some of the staff",
-      "cries during group",
-      "plays the same card game every day",
+      FL_I18N.L("WARD_COLLECTS_PLASTIC_SPOONS"),
+      FL_I18N.L("WARD_ONLY_TALKS_IN_A_WHISPER"),
+      FL_I18N.L("WARD_IS_HERE_FOR_THE_THIRD"),
+      FL_I18N.L("WARD_DRAWS_DRAGONS_ALL_DAY"),
+      FL_I18N.L("WARD_IS_CONVINCED_THE_TV_IS"),
+      FL_I18N.L("WARD_KNOWS_EVERY_NURSE_S_BIRTHDAY"),
+      FL_I18N.L("WARD_PACES_THE_HALLWAY_EVERY_NIGHT"),
+      FL_I18N.L("WARD_IS_REALLY_FUNNY_WHEN_THEY"),
+      FL_I18N.L("WARD_WRITES_POEMS_ON_NAPKINS"),
+      FL_I18N.L("WARD_BARELY_SPEAKS"),
+      FL_I18N.L("WARD_IS_ALWAYS_ASKING_TO_BORROW"),
+      FL_I18N.L("WARD_SWEARS_THE_FOOD_IS_POISONED"),
+      FL_I18N.L("WARD_IS_FRIENDLY_TO_EVERYONE"),
+      FL_I18N.L("WARD_HAS_BEEN_HERE_LONGER_THAN"),
+      FL_I18N.L("WARD_CRIES_DURING_GROUP"),
+      FL_I18N.L("WARD_PLAYS_THE_SAME_CARD_GAME"),
     ],
     u = [
-      ["Psychiatrist", 1, [35, 64]],
-      ["Therapist", 0, [26, 58]],
-      ["Nurse", 0, [24, 60]],
-      ["Nurse", 0, [24, 60]],
-      ["Orderly", 0, [20, 55]],
+      [FL_I18N.L("JOBS_PSYCHIATRIST"), 1, [35, 64]],
+      [FL_I18N.L("ACCOUNT_MARKET_THERAPIST"), 0, [26, 58]],
+      [FL_I18N.L("JOBS_NURSE"), 0, [24, 60]],
+      [FL_I18N.L("JOBS_NURSE"), 0, [24, 60]],
+      [FL_I18N.L("WARD_ORDERLY"), 0, [20, 55]],
     ];
   function m(e, t) {
     return (
@@ -50,18 +50,18 @@
     );
   }
   function y(e) {
-    const t = state.city || (COUNTRIES[state.country] || [, "County"])[1];
+    const t = state.city || (COUNTRIES[state.country] || [, FL_I18N.L("WARD_COUNTY")])[1];
     return o() < 1960
-      ? `${t} State Asylum`
+      ? FL_I18N.L("WARD_STATE_ASYLUM", { T: t })
       : e
-        ? `${t} Youth Psychiatric Unit`
-        : `${t} ${pickR(["Behavioral Health Center", "Psychiatric Hospital", "Mental Health Institute", "Recovery Center"])}`;
+        ? FL_I18N.L("WARD_YOUTH_PSYCHIATRIC_UNIT", { T: t })
+        : `${t} ${pickR([FL_I18N.L("WARD_BEHAVIORAL_HEALTH_CENTER"), FL_I18N.L("WARD_PSYCHIATRIC_HOSPITAL"), FL_I18N.L("WARD_MENTAL_HEALTH_INSTITUTE"), FL_I18N.L("WARD_RECOVERY_CENTER")])}`;
   }
   function f(t) {
     const o = r(t.gender),
-      a = parentsAlive().length > 1 ? "Your parents" : `Your ${t.role.toLowerCase()}`;
+      a = parentsAlive().length > 1 ? FL_I18N.L("WARD_YOUR_PARENTS") : FL_I18N.L("ACCOUNT_MARKET_YOUR", { TO_LOWER_CASE: t.role.toLowerCase() });
     jCard({
-      tag: "Family",
+      tag: FL_I18N.L("KID_EVENTS_FAMILY"),
       person: {
         name: `${t.first} ${SURNAME}`,
         look: t.look,
@@ -70,22 +70,22 @@
         mood: "sad",
       },
       iconSrc: e("1f3e5"),
-      title: "Intervention",
-      lead: `${a} sat you down at the kitchen table. ${t.first} has clearly been crying.<br><br>"We've watched you get worse and worse, and you won't get help. We can't keep you safe on our own anymore. We've arranged for you to stay at a mental health facility for a year."`,
+      title: FL_I18N.L("DRUG_USE_INTERVENTION"),
+      lead: `${FL_I18N.L("WARD_SAT_YOU_DOWN_AT_THE", { A: a, FIRST: t.first })}<br><br>${FL_I18N.L("WARD_WE_VE_WATCHED_YOU_GET")}`,
       choices: [
-        ["Go quietly", () => p(t, 10, "I agreed to go.")],
+        [FL_I18N.L("WARD_GO_QUIETLY"), () => p(t, 10, FL_I18N.L("WARD_I_AGREED_TO_GO"))],
         [
-          "Beg them not to send you",
+          FL_I18N.L("WARD_BEG_THEM_NOT_TO_SEND"),
           () => {
             if (chance(0.15 + (t.rel ?? 50) / 250))
               return (
                 (mindOf().wardAt = state.age),
                 say(
-                  `I begged my ${t.role.toLowerCase()} not to send me away, and ${o.he} gave me one more chance.`,
+                  FL_I18N.L("WARD_I_BEGGED_MY_NOT_TO", { TO_LOWER_CASE: t.role.toLowerCase(), HE: o.he }),
                 ),
                 notice(
-                  "One more chance",
-                  `${t.first} broke down and agreed to let you stay home, as long as you promise to try to get better.`,
+                  FL_I18N.L("WARD_ONE_MORE_CHANCE"),
+                  FL_I18N.L("WARD_BROKE_DOWN_AND_AGREED_TO", { FIRST: t.first }),
                   null,
                   !0,
                 )
@@ -93,26 +93,26 @@
             p(
               t,
               -5,
-              `I begged my ${t.role.toLowerCase()} not to send me away, but ${o.he} wouldn't change ${o.his} mind.`,
+              FL_I18N.L("WARD_I_BEGGED_MY_NOT_TO_2", { TO_LOWER_CASE: t.role.toLowerCase(), HE: o.he, HIS: o.his }),
             );
           },
         ],
         [
-          "Try to run away",
+          FL_I18N.L("WARD_TRY_TO_RUN_AWAY"),
           () => {
             if (chance(0.2))
               return (
                 (mindOf().ins = clamp(mindOf().ins + rint(3, 8))),
                 (mindOf().wardAt = state.age),
-                say("I ran away before my parents could send me to a mental facility."),
+                say(FL_I18N.L("WARD_I_RAN_AWAY_BEFORE_MY")),
                 notice(
-                  "You ran",
-                  "You climbed out the window and stayed away for days. Nothing got better.",
+                  FL_I18N.L("WARD_YOU_RAN"),
+                  FL_I18N.L("WARD_YOU_CLIMBED_OUT_THE_WINDOW"),
                   null,
                   !0,
                 )
               );
-            p(t, -15, "I tried to run away, but I was caught and taken to the facility.");
+            p(t, -15, FL_I18N.L("WARD_I_TRIED_TO_RUN_AWAY"));
           },
         ],
       ],
@@ -147,11 +147,11 @@
       })),
     }),
       a && say(a),
-      say(`My ${e.role.toLowerCase()} had me admitted to ${state.ward.name}.`),
+      say(FL_I18N.L("WARD_MY_HAD_ME_ADMITTED_TO", { TO_LOWER_CASE: e.role.toLowerCase(), NAME: state.ward.name })),
       w(),
       notice(
-        "Admitted",
-        `You've been admitted to ${state.ward.name} for one year.<br><br>Your Age button is locked while you're here. Use the <b>5 Weeks</b> button to pass time.`,
+        FL_I18N.L("WARD_ADMITTED"),
+        `${FL_I18N.L("WARD_YOU_VE_BEEN_ADMITTED_TO", { NAME: state.ward.name })}<br><br>${FL_I18N.L("WARD_YOUR_AGE_BUTTON_IS_LOCKED")} <b>5 Weeks</b> ${FL_I18N.L("WARD_BUTTON_TO_PASS_TIME")}`,
         () => v(),
         !0,
       );
@@ -177,7 +177,7 @@
     const o = t.querySelector(".ic");
     o.classList.add("img"),
       (o.innerHTML = `<img src="${e("1f3e5")}" alt="">`),
-      (t.querySelector("span").textContent = "Facility");
+      (t.querySelector("span").textContent = FL_I18N.L("WARD_FACILITY"));
   }
   const k = window.queuePopup;
   window.queuePopup = function (e) {
@@ -191,7 +191,7 @@
     const o = t();
     if (!o) return;
     const a = mindOf();
-    (sTitle.textContent = "FACILITY"),
+    (sTitle.textContent = FL_I18N.L("WARD_FACILITY_2")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = X_ICON),
       (sBack.onclick = () => screen.classList.remove("open"));
@@ -201,20 +201,20 @@
       i = (e) => `<span>${e}</span>`,
       d = (e) => o.did[e] === h();
     (sList.innerHTML =
-      r("stay", e("1f3e5"), o.name, s("Recovery", o.prog, "#2fa03b")) +
+      r("stay", e("1f3e5"), o.name, s(FL_I18N.L("FAMILY_TREE_RECOVERY"), o.prog, "#2fa03b")) +
       r(
         "mind",
         e("1f9e0"),
-        "Your Mind",
-        `<div class="wd-two">${s("Mental Health", a.mh)}${s("Insanity", a.ins, l)}</div>`,
+        FL_I18N.L("WARD_YOUR_MIND"),
+        `<div class="wd-two">${s(FL_I18N.L("SETUP_AND_MENTAL_HEALTH"), a.mh)}${s(FL_I18N.L("SETUP_AND_INSANITY"), a.ins, l)}</div>`,
         "",
       ) +
-      `<div class="sec">Week ${o.week} of ${o.len} · ${n} weeks left</div>` +
+      `<div class="sec">${FL_I18N.L("WARD_WEEK_OF_WEEKS_LEFT", { WEEK: o.week, LEN: o.len, N: n })}</div>` +
       r(
         "group",
         e("1f465"),
-        "Group Therapy",
-        i(d("group") ? "Done for now" : "Talk it out with the group"),
+        FL_I18N.L("WARD_GROUP_THERAPY"),
+        i(d("group") ? FL_I18N.L("ACCOUNT_MARKET_DONE_FOR_NOW") : FL_I18N.L("WARD_TALK_IT_OUT_WITH_THE")),
         DOTS,
         d("group"),
       ) +
@@ -222,69 +222,69 @@
         "doc",
         e("1f9d1-200d-2695-fe0f"),
         `Dr. ${o.staff[0].last}`,
-        i(d("doc") ? "Done for now" : "One-on-one with your psychiatrist"),
+        i(d("doc") ? FL_I18N.L("ACCOUNT_MARKET_DONE_FOR_NOW") : FL_I18N.L("WARD_ONE_ON_ONE_WITH_YOUR")),
         DOTS,
         d("doc"),
       ) +
       r(
         "meds",
         e("1f48a"),
-        "Medication",
-        i(d("meds") ? "Done for now" : "Take your meds... or not"),
+        FL_I18N.L("FAMILY_TREE_MEDICATION"),
+        i(d("meds") ? FL_I18N.L("ACCOUNT_MARKET_DONE_FOR_NOW") : FL_I18N.L("WARD_TAKE_YOUR_MEDS_OR_NOT")),
         DOTS,
         d("meds"),
       ) +
       r(
         "art",
         e("1f3a8"),
-        "Art Therapy",
-        i(d("art") ? "Done for now" : "Paint how you feel"),
+        FL_I18N.L("WARD_ART_THERAPY"),
+        i(d("art") ? FL_I18N.L("ACCOUNT_MARKET_DONE_FOR_NOW") : FL_I18N.L("WARD_PAINT_HOW_YOU_FEEL")),
         DOTS,
         d("art"),
       ) +
       r(
         "journal",
         e("1f4dd"),
-        "Journal",
-        i(d("journal") ? "Done for now" : "Write down your thoughts"),
+        FL_I18N.L("WARD_JOURNAL"),
+        i(d("journal") ? FL_I18N.L("ACCOUNT_MARKET_DONE_FOR_NOW") : FL_I18N.L("WARD_WRITE_DOWN_YOUR_THOUGHTS")),
         DOTS,
         d("journal"),
       ) +
       r(
         "walk",
         e("1f333"),
-        "Courtyard",
-        i(d("walk") ? "Done for now" : "Get some fresh air"),
+        FL_I18N.L("WARD_COURTYARD"),
+        i(d("walk") ? FL_I18N.L("ACCOUNT_MARKET_DONE_FOR_NOW") : FL_I18N.L("WARD_GET_SOME_FRESH_AIR")),
         DOTS,
         d("walk"),
       ) +
-      '<div class="sec">People</div>' +
-      r("patients", e("1f465"), "Patients", i(`${o.patients.length} people on your ward`), CHEV) +
-      r("staff", e("1f9d1-200d-2695-fe0f"), "Staff", i("Doctors, nurses and orderlies"), CHEV) +
-      '<div class="sec">Other</div>' +
+      `<div class="sec">${FL_I18N.L("WEB_AND_PEOPLE")}</div>` +
+      r("patients", e("1f465"), FL_I18N.L("WARD_PATIENTS"), i(FL_I18N.L("WARD_PEOPLE_ON_YOUR_WARD", { LENGTH: o.patients.length })), CHEV) +
+      r("staff", e("1f9d1-200d-2695-fe0f"), FL_I18N.L("WARD_STAFF"), i(FL_I18N.L("WARD_DOCTORS_NURSES_AND_ORDERLIES")), CHEV) +
+      `<div class="sec">${FL_I18N.L("WEB_AND_OTHER")}</div>` +
       r(
         "call",
         e("1f4de"),
-        "Call Home",
-        i(d("call") ? "Done for now" : `Call your ${o.by}`),
+        FL_I18N.L("WARD_CALL_HOME"),
+        i(d("call") ? FL_I18N.L("ACCOUNT_MARKET_DONE_FOR_NOW") : FL_I18N.L("WARD_CALL_YOUR", { BY: o.by })),
         DOTS,
         d("call"),
       ) +
       r(
         "eval",
         e("1f4cb"),
-        "Request Evaluation",
+        FL_I18N.L("WARD_REQUEST_EVALUATION"),
         i(
           o.week < 20
-            ? "Available after week 20"
+            ? FL_I18N.L("WARD_AVAILABLE_AFTER_WEEK_20")
             : h() - o.evalBlock < 2
-              ? "Try again in a few weeks"
-              : "Try to convince them to release you",
+              ? FL_I18N.L("WARD_TRY_AGAIN_IN_A_FEW")
+              : FL_I18N.L("WARD_TRY_TO_CONVINCE_THEM_TO"),
         ),
         DOTS,
         o.week < 20 || h() - o.evalBlock < 2,
       ) +
-      r("escape", e("1f6aa"), "Try to Leave", i("Walk out when nobody's looking"))),
+      r("escape", e("1f6aa"), FL_I18N.L("WARD_TRY_TO_LEAVE"), i(FL_I18N.L("WARD_WALK_OUT_WHEN_NOBODY_S")))),
       (sList.scrollTop = 0),
       sList.querySelectorAll("[data-wd]").forEach(
         (o) =>
@@ -298,31 +298,31 @@
                   };
                 if ("stay" === o)
                   return jCard({
-                    tag: "Facility",
+                    tag: FL_I18N.L("WARD_FACILITY"),
                     iconSrc: e("1f3e5"),
                     title: a.name,
                     close: () => v(),
-                    lead: `Your ${a.by} had you admitted when you were ${a.start.age}.${a.quality < 35 ? " The place is understaffed and run down." : a.quality > 75 ? " It's one of the best facilities around." : ""}`,
+                    lead: FL_I18N.L("WARD_YOUR_HAD_YOU_ADMITTED_WHEN", { BY: a.by, AGE: a.start.age, VALUE: a.quality < 35 ? " The place is understaffed and run down." : a.quality > 75 ? " It's one of the best facilities around." : "" }),
                     rows: [
-                      ["Week", `${a.week} of ${a.len}`],
+                      [FL_I18N.L("WEEK_WEEK"), `${a.week} of ${a.len}`],
                       [
-                        "Facility Quality",
+                        FL_I18N.L("WARD_FACILITY_QUALITY"),
                         a.quality >= 75
-                          ? "Excellent"
+                          ? FL_I18N.L("ERA_ACTIVITIES_EXCELLENT")
                           : a.quality >= 50
-                            ? "Decent"
+                            ? FL_I18N.L("MINING_AND_DECENT")
                             : a.quality >= 30
-                              ? "Poor"
-                              : "Terrible",
+                              ? FL_I18N.L("ERA_ACTIVITIES_POOR")
+                              : FL_I18N.L("WARD_TERRIBLE"),
                       ],
-                      ["Mental Health When Admitted", `${a.start.mh}%`],
-                      ["Insanity When Admitted", `${a.start.ins}%`],
+                      [FL_I18N.L("WARD_MENTAL_HEALTH_WHEN_ADMITTED"), `${a.start.mh}%`],
+                      [FL_I18N.L("WARD_INSANITY_WHEN_ADMITTED"), `${a.start.ins}%`],
                     ],
                     bars: [
-                      ["Recovery", a.prog, "#2fa03b"],
-                      ["Cooperation", a.coop],
-                      ["Mental Health", mindOf().mh],
-                      ["Insanity", mindOf().ins, l],
+                      [FL_I18N.L("FAMILY_TREE_RECOVERY"), a.prog, "#2fa03b"],
+                      [FL_I18N.L("WARD_COOPERATION"), a.coop],
+                      [FL_I18N.L("SETUP_AND_MENTAL_HEALTH"), mindOf().mh],
+                      [FL_I18N.L("SETUP_AND_INSANITY"), mindOf().ins, l],
                     ],
                   });
                 if ("mind" === o) return;
@@ -330,25 +330,25 @@
                 if ("staff" === o) return I("staff");
                 if ("escape" === o)
                   return void jCard({
-                    tag: "Facility",
+                    tag: FL_I18N.L("WARD_FACILITY"),
                     iconSrc: e("1f6aa"),
-                    title: "Try to Leave",
-                    lead: "The door to the loading dock is propped open. Nobody is watching.",
+                    title: FL_I18N.L("WARD_TRY_TO_LEAVE"),
+                    lead: FL_I18N.L("WARD_THE_DOOR_TO_THE_LOADING"),
                     choices: [
                       [
-                        "Make a run for it",
+                        FL_I18N.L("WARD_MAKE_A_RUN_FOR_IT"),
                         () => {
                           if (chance(0.12))
                             return (
-                              say(`I escaped from ${t().name}.`),
+                              say(FL_I18N.L("WARD_I_ESCAPED_FROM", { NAME: t().name })),
                               O(
-                                `You slipped out the loading dock and didn't look back. Your ${t().by} is going to be furious.`,
-                                "Escaped",
+                                FL_I18N.L("WARD_YOU_SLIPPED_OUT_THE_LOADING", { BY: t().by }),
+                                FL_I18N.L("MARKET_HORSES_ESCAPED"),
                                 !0,
                               )
                             );
-                          S("Caught", {
-                            txt: "An orderly tackled you before you reached the fence. You spent the next week under close watch.",
+                          S(FL_I18N.L("MY_JOB_CAUGHT"), {
+                            txt: FL_I18N.L("WARD_AN_ORDERLY_TACKLED_YOU_BEFORE"),
                             c: -15,
                             p: -8,
                             ext: 6,
@@ -357,10 +357,10 @@
                         },
                       ],
                       [
-                        "Close the door and walk away",
+                        FL_I18N.L("WARD_CLOSE_THE_DOOR_AND_WALK"),
                         () =>
-                          S("Good call", {
-                            txt: "You closed the door. A nurse saw you do it and smiled.",
+                          S(FL_I18N.L("WARD_GOOD_CALL"), {
+                            txt: FL_I18N.L("WARD_YOU_CLOSED_THE_DOOR_A"),
                             c: 6,
                             p: 3,
                           }),
@@ -370,53 +370,53 @@
                 if ("eval" === o) return N(!1);
                 if (a.did[o] === h())
                   return notice(
-                    "Not right now",
-                    "You already did that recently. Use the 5 Weeks button to pass some time.",
+                    FL_I18N.L("WARD_NOT_RIGHT_NOW"),
+                    FL_I18N.L("WARD_YOU_ALREADY_DID_THAT_RECENTLY"),
                     v,
                     !0,
                   );
                 if ((n(o), "group" === o))
                   return jCard({
-                    tag: "Facility",
+                    tag: FL_I18N.L("WARD_FACILITY"),
                     iconSrc: e("1f465"),
-                    title: "Group Therapy",
-                    lead: 'Eight chairs in a circle. The therapist looks at you. "Would you like to share today?"',
+                    title: FL_I18N.L("WARD_GROUP_THERAPY"),
+                    lead: FL_I18N.L("WARD_EIGHT_CHAIRS_IN_A_CIRCLE"),
                     choices: [
                       [
-                        "Open up about how you feel",
+                        FL_I18N.L("WARD_OPEN_UP_ABOUT_HOW_YOU"),
                         () =>
                           S(
-                            "Group Therapy",
+                            FL_I18N.L("WARD_GROUP_THERAPY"),
                             x(0.1)
                               ? {
-                                  txt: "Saying it out loud helped. A few people nodded like they understood.",
+                                  txt: FL_I18N.L("WARD_SAYING_IT_OUT_LOUD_HELPED"),
                                   i: -rint(3, 7),
                                   m: rint(3, 7),
                                   p: rint(5, 10),
                                   c: 5,
                                 }
                               : {
-                                  txt: "Someone laughed while you were talking. You shut down for the rest of the session.",
+                                  txt: FL_I18N.L("WARD_SOMEONE_LAUGHED_WHILE_YOU_WERE"),
                                   m: -rint(1, 4),
                                   h: -3,
                                 },
                           ),
                       ],
                       [
-                        "Listen to the others",
+                        FL_I18N.L("WARD_LISTEN_TO_THE_OTHERS"),
                         () =>
-                          S("Group Therapy", {
-                            txt: "You listened. It's strange how much you had in common with them.",
+                          S(FL_I18N.L("WARD_GROUP_THERAPY"), {
+                            txt: FL_I18N.L("WARD_YOU_LISTENED_IT_S_STRANGE"),
                             i: -rint(1, 4),
                             m: rint(1, 4),
                             p: rint(2, 5),
                           }),
                       ],
                       [
-                        "Make jokes the whole time",
+                        FL_I18N.L("WARD_MAKE_JOKES_THE_WHOLE_TIME"),
                         () =>
-                          S("Group Therapy", {
-                            txt: "The group laughed. The therapist didn't.",
+                          S(FL_I18N.L("WARD_GROUP_THERAPY"), {
+                            txt: FL_I18N.L("WARD_THE_GROUP_LAUGHED_THE_THERAPIST"),
                             h: 3,
                             c: -6,
                             p: -2,
@@ -427,7 +427,7 @@
                 if ("doc" === o) {
                   const t = a.staff[0];
                   return jCard({
-                    tag: "Facility",
+                    tag: FL_I18N.L("WARD_FACILITY"),
                     person: {
                       name: `Dr. ${t.first} ${t.last}`,
                       look: t.look,
@@ -436,17 +436,17 @@
                       mood: "happy",
                     },
                     iconSrc: e("1f9d1-200d-2695-fe0f"),
-                    title: "Psychiatrist",
-                    lead: `Dr. ${t.last} flips through your chart. "So. How are we doing this week, really?"`,
+                    title: FL_I18N.L("JOBS_PSYCHIATRIST"),
+                    lead: FL_I18N.L("WARD_DR_FLIPS_THROUGH_YOUR_CHART", { LAST: t.last }),
                     choices: [
                       [
-                        "Tell the whole truth",
+                        FL_I18N.L("WARD_TELL_THE_WHOLE_TRUTH"),
                         () =>
                           S(
-                            "Psychiatrist",
+                            FL_I18N.L("JOBS_PSYCHIATRIST"),
                             chance(0.3 + t.skill / 160)
                               ? {
-                                  txt: `Dr. ${t.last} adjusted your treatment plan. For the first time, it feels like someone gets it.`,
+                                  txt: FL_I18N.L("WARD_DR_ADJUSTED_YOUR_TREATMENT_PLAN", { LAST: t.last }),
                                   i: -rint(4, 9),
                                   m: rint(3, 8),
                                   p: rint(6, 12),
@@ -454,7 +454,7 @@
                                   rel: 6,
                                 }
                               : {
-                                  txt: `Dr. ${t.last} wrote a lot of notes and said "hm" a lot. It didn't feel like it went anywhere.`,
+                                  txt: FL_I18N.L("WARD_DR_WROTE_A_LOT_OF", { LAST: t.last }),
                                   i: -rint(0, 2),
                                   p: rint(1, 3),
                                 },
@@ -462,12 +462,12 @@
                           ),
                       ],
                       [
-                        "Say you're totally fine",
+                        FL_I18N.L("WARD_SAY_YOU_RE_TOTALLY_FINE"),
                         () =>
                           S(
-                            "Psychiatrist",
+                            FL_I18N.L("JOBS_PSYCHIATRIST"),
                             {
-                              txt: `Dr. ${t.last} raised an eyebrow. "Everyone here is 'totally fine'."`,
+                              txt: FL_I18N.L("WARD_DR_RAISED_AN_EYEBROW_EVERYONE", { LAST: t.last }),
                               c: -4,
                               p: -2,
                             },
@@ -475,11 +475,11 @@
                           ),
                       ],
                       [
-                        "Ask when you can go home",
+                        FL_I18N.L("WARD_ASK_WHEN_YOU_CAN_GO"),
                         () =>
                           S(
-                            "Psychiatrist",
-                            { txt: `"When you're ready," Dr. ${t.last} said. Not helpful.`, h: -2 },
+                            FL_I18N.L("JOBS_PSYCHIATRIST"),
+                            { txt: FL_I18N.L("WARD_WHEN_YOU_RE_READY_DR", { LAST: t.last }), h: -2 },
                             t,
                           ),
                       ],
@@ -488,26 +488,26 @@
                 }
                 if ("meds" === o)
                   return jCard({
-                    tag: "Facility",
+                    tag: FL_I18N.L("WARD_FACILITY"),
                     iconSrc: e("1f48a"),
-                    title: "Medication",
-                    lead: "The nurse hands you a tiny paper cup with two pills and watches you closely.",
+                    title: FL_I18N.L("FAMILY_TREE_MEDICATION"),
+                    lead: FL_I18N.L("WARD_THE_NURSE_HANDS_YOU_A"),
                     choices: [
                       [
-                        "Take them",
+                        FL_I18N.L("WARD_TAKE_THEM"),
                         () =>
                           S(
-                            "Medication",
+                            FL_I18N.L("FAMILY_TREE_MEDICATION"),
                             a.quality >= 30 || chance(0.5)
                               ? {
-                                  txt: "A few days later, the noise in your head got a little quieter.",
+                                  txt: FL_I18N.L("WARD_A_FEW_DAYS_LATER_THE"),
                                   i: -rint(3, 8),
                                   m: rint(1, 5),
                                   p: rint(3, 7),
                                   c: 4,
                                 }
                               : {
-                                  txt: "These pills made you foggy and miserable. The doctor says it can take time to find the right ones.",
+                                  txt: FL_I18N.L("WARD_THESE_PILLS_MADE_YOU_FOGGY"),
                                   m: -rint(2, 5),
                                   hp: -2,
                                   i: rint(0, 2),
@@ -515,25 +515,25 @@
                           ),
                       ],
                       [
-                        "Hide them under your tongue",
+                        FL_I18N.L("WARD_HIDE_THEM_UNDER_YOUR_TONGUE"),
                         () =>
                           chance(0.5)
-                            ? S("Medication", {
-                                txt: "The nurse made you open your mouth. Caught. That went in your chart.",
+                            ? S(FL_I18N.L("FAMILY_TREE_MEDICATION"), {
+                                txt: FL_I18N.L("WARD_THE_NURSE_MADE_YOU_OPEN"),
                                 c: -10,
                                 p: -4,
                                 ext: 2,
                               })
-                            : S("Medication", {
-                                txt: "You spat them out later. Nobody noticed. Nothing changed, either.",
+                            : S(FL_I18N.L("FAMILY_TREE_MEDICATION"), {
+                                txt: FL_I18N.L("WARD_YOU_SPAT_THEM_OUT_LATER"),
                                 i: rint(0, 3),
                               }),
                       ],
                       [
-                        "Refuse",
+                        FL_I18N.L("MILEV_GENERAL_REFUSE"),
                         () =>
-                          S("Medication", {
-                            txt: "You refused. The nurse wrote it down without a word.",
+                          S(FL_I18N.L("FAMILY_TREE_MEDICATION"), {
+                            txt: FL_I18N.L("WARD_YOU_REFUSED_THE_NURSE_WROTE"),
                             c: -8,
                             p: -3,
                           }),
@@ -542,38 +542,38 @@
                   });
                 if ("art" === o)
                   return S(
-                    "Art Therapy",
+                    FL_I18N.L("WARD_ART_THERAPY"),
                     x()
                       ? {
                           txt: pickR([
-                            "You painted a stormy ocean. The therapist asked what the boat meant. You didn't know there was a boat.",
-                            "You made a clay bowl. It's lopsided, but you like it.",
-                            "You drew your family. It was harder than you expected.",
+                            FL_I18N.L("WARD_YOU_PAINTED_A_STORMY_OCEAN"),
+                            FL_I18N.L("WARD_YOU_MADE_A_CLAY_BOWL"),
+                            FL_I18N.L("WARD_YOU_DREW_YOUR_FAMILY_IT"),
                           ]),
                           i: -rint(2, 5),
                           m: rint(2, 5),
                           p: rint(3, 6),
                           h: 2,
                         }
-                      : { txt: "You stared at the blank paper for an hour.", m: -1 },
+                      : { txt: FL_I18N.L("WARD_YOU_STARED_AT_THE_BLANK"), m: -1 },
                   );
                 if ("journal" === o)
-                  return S("Journal", {
+                  return S(FL_I18N.L("WARD_JOURNAL"), {
                     txt: pickR([
-                      "You filled three pages. Some of it surprised you.",
-                      "You wrote a letter you'll never send. It helped anyway.",
-                      "You wrote down the things you're grateful for. It was a short list, but it was a list.",
+                      FL_I18N.L("WARD_YOU_FILLED_THREE_PAGES_SOME"),
+                      FL_I18N.L("WARD_YOU_WROTE_A_LETTER_YOU"),
+                      FL_I18N.L("WARD_YOU_WROTE_DOWN_THE_THINGS"),
                     ]),
                     i: -rint(1, 4),
                     m: rint(1, 4),
                     p: rint(2, 4),
                   });
                 if ("walk" === o)
-                  return S("Courtyard", {
+                  return S(FL_I18N.L("WARD_COURTYARD"), {
                     txt: pickR([
-                      "Twenty minutes of sky. You forgot how much you missed it.",
-                      "You walked laps around the courtyard and counted the birds.",
-                      "It was cold, but the air felt good.",
+                      FL_I18N.L("WARD_TWENTY_MINUTES_OF_SKY_YOU"),
+                      FL_I18N.L("WARD_YOU_WALKED_LAPS_AROUND_THE"),
+                      FL_I18N.L("WARD_IT_WAS_COLD_BUT_THE"),
                     ]),
                     m: rint(1, 4),
                     h: rint(1, 4),
@@ -583,7 +583,7 @@
                   const t = parentsAlive().find((e) => e.role.toLowerCase() === a.by) || parentsAlive()[0];
                   t
                     ? jCard({
-                        tag: "Facility",
+                        tag: FL_I18N.L("WARD_FACILITY"),
                         person: {
                           name: `${t.first} ${SURNAME}`,
                           look: t.look,
@@ -592,39 +592,39 @@
                           mood: "happy",
                         },
                         iconSrc: e("1f4de"),
-                        title: "Call Home",
-                        lead: '"Hi sweetheart. How are you holding up in there?"',
+                        title: FL_I18N.L("WARD_CALL_HOME"),
+                        lead: FL_I18N.L("WARD_HI_SWEETHEART_HOW_ARE_YOU"),
                         choices: [
                           [
-                            "Tell them it's helping",
+                            FL_I18N.L("WARD_TELL_THEM_IT_S_HELPING"),
                             () =>
                               S(
-                                "Call Home",
-                                { txt: `${t.first} cried a little. Happy tears.`, h: 4, m: 2, c: 3 },
+                                FL_I18N.L("WARD_CALL_HOME"),
+                                { txt: FL_I18N.L("WARD_CRIED_A_LITTLE_HAPPY_TEARS", { FIRST: t.first }), h: 4, m: 2, c: 3 },
                                 t,
                               ),
                           ],
                           [
-                            "Beg them to get you out",
+                            FL_I18N.L("WARD_BEG_THEM_TO_GET_YOU"),
                             () =>
                               S(
-                                "Call Home",
-                                { txt: '"I can\'t. Not yet. I love you." Click.', h: -4, m: -2 },
+                                FL_I18N.L("WARD_CALL_HOME"),
+                                { txt: FL_I18N.L("WARD_I_CAN_T_NOT_YET"), h: -4, m: -2 },
                                 t,
                               ),
                           ],
                           [
-                            "Yell at them for sending you here",
+                            FL_I18N.L("WARD_YELL_AT_THEM_FOR_SENDING"),
                             () =>
                               S(
-                                "Call Home",
-                                { txt: `${t.first} hung up in tears.`, h: -2, c: -4, rel: -10 },
+                                FL_I18N.L("WARD_CALL_HOME"),
+                                { txt: FL_I18N.L("WARD_HUNG_UP_IN_TEARS", { FIRST: t.first }), h: -2, c: -4, rel: -10 },
                                 t,
                               ),
                           ],
                         ],
                       })
-                    : S("Call Home", { txt: "Nobody picked up.", h: -2 });
+                    : S(FL_I18N.L("WARD_CALL_HOME"), { txt: FL_I18N.L("WARD_NOBODY_PICKED_UP"), h: -2 });
                 }
               })(o.dataset.wd));
           }),
@@ -647,8 +647,8 @@
             ? (e.stopImmediatePropagation(),
               e.preventDefault(),
               void notice(
-                "Locked",
-                `You can't age up while you're at ${t().name}. Use the <b>5 Weeks</b> button.`,
+                FL_I18N.L("WARD_LOCKED"),
+                `${FL_I18N.L("WARD_YOU_CAN_T_AGE_UP", { NAME: t().name })} <b>5 Weeks</b> button.`,
                 null,
                 !0,
               ))
@@ -674,7 +674,7 @@
                       (n.mh = clamp(n.mh + rint(1, 3))),
                       (e.prog = i(e.prog + rint(1, 3))))
                     : r < 35 && ((n.ins = clamp(n.ins + rint(0, 2))), (n.mh = clamp(n.mh - rint(0, 2))));
-                  say(`Week ${e.week} at ${e.name}.`),
+                  say(FL_I18N.L("WARD_WEEK_AT", { WEEK: e.week, NAME: e.name })),
                     renderStats(),
                     Math.floor(o / 52) < Math.floor(e.week / 52) &&
                       (function () {
@@ -712,18 +712,18 @@
       renderStats();
   }
   const S = (e, t, o, a = v) => {
-      Y(t, o), notice(e, t.txt + (t.ext ? `<br><br>Your stay was extended by ${t.ext} weeks.` : ""), a, !0);
+      Y(t, o), notice(e, t.txt + (t.ext ? `<br><br>${FL_I18N.L("WARD_YOUR_STAY_WAS_EXTENDED_BY", { EXT: t.ext })}` : ""), a, !0);
     },
     x = (e = 0) => chance(Math.min(0.9, (0.55 * t().quality + 0.35 * t().coop) / 100 + 0.08 + e));
   function I(e) {
     const o = t()[e];
-    (sTitle.textContent = "staff" === e ? "STAFF" : "PATIENTS"),
+    (sTitle.textContent = "staff" === e ? FL_I18N.L("WARD_STAFF_2") : FL_I18N.L("WARD_PATIENTS_2")),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = v),
       (sList.innerHTML = o
         .map(
           (t, o) =>
-            `<div class="row sm" data-pp="${o}"><i class="wdf" data-i="${o}"></i><div class="t"><b>${"staff" === e && t.dr ? "Dr. " : ""}${t.first} ${t.last} <em>(${"staff" === e ? t.role : `age ${t.age}`})</em></b>${s("Relationship", t.rel)}</div>${CHEV}</div>`,
+            `<div class="row sm" data-pp="${o}"><i class="wdf" data-i="${o}"></i><div class="t"><b>${"staff" === e && t.dr ? "Dr. " : ""}${t.first} ${t.last} <em>(${"staff" === e ? t.role : `age ${t.age}`})</em></b>${s(FL_I18N.L("WAR_AND_RELATIONSHIP"), t.rel)}</div>${CHEV}</div>`,
         )
         .join("")),
       sList.querySelectorAll("i.wdf").forEach((e) => {
@@ -747,11 +747,11 @@
       s = t(),
       l = () =>
         s.did[i] === h()
-          ? (notice("Busy", `${o.first} doesn't want to talk right now. Try again in a few weeks.`, n, !0),
+          ? (notice(FL_I18N.L("WARD_BUSY"), FL_I18N.L("WARD_DOESN_T_WANT_TO_TALK", { FIRST: o.first }), n, !0),
             !1)
           : ((s.did[i] = h()), !0);
     jCard({
-      tag: "Patient",
+      tag: FL_I18N.L("WARD_PATIENT"),
       person: {
         name: `${o.first} ${o.last}`,
         look: o.look,
@@ -760,25 +760,25 @@
         mood: o.rel >= 50 ? "happy" : "sad",
       },
       iconSrc: e("1f465"),
-      title: "Patient",
+      title: FL_I18N.L("WARD_PATIENT"),
       close: n,
       lead: `${o.first} ${o.quirk}.`,
-      bars: [["Relationship", o.rel]],
+      bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), o.rel]],
       choices: [
         [
-          "Talk",
+          FL_I18N.L("WARD_TALK"),
           () =>
             l() &&
             S(
-              "Talk",
+              FL_I18N.L("WARD_TALK"),
               chance(0.6)
                 ? {
-                    txt: `${o.first} told you about life before this place. ${a.He} seems a lot more normal than you expected.`,
+                    txt: FL_I18N.L("WARD_TOLD_YOU_ABOUT_LIFE_BEFORE", { FIRST: o.first, HE: a.He }),
                     rel: 8,
                     m: 2,
                   }
                 : {
-                    txt: `${o.first} talked at you for forty minutes about ${pickR(["the moon landing", "their ex", 'the "real" menu', "birds"])}.`,
+                    txt: FL_I18N.L("WARD_TALKED_AT_YOU_FOR_FORTY", { FIRST: o.first, PICK_R: pickR([FL_I18N.L("WARD_THE_MOON_LANDING"), FL_I18N.L("WARD_THEIR_EX"), FL_I18N.L("WARD_THE_REAL_MENU"), "birds"]) }),
                     rel: 3,
                     h: -1,
                   },
@@ -787,28 +787,28 @@
             ),
         ],
         [
-          "Play cards",
+          FL_I18N.L("ERA_ACTIVITIES_PLAY_CARDS"),
           () =>
             l() &&
             S(
-              "Cards",
+              FL_I18N.L("WARD_CARDS"),
               chance(0.5)
-                ? { txt: `You beat ${o.first} at Go Fish. ${a.He} demanded a rematch.`, rel: 6, h: 3 }
-                : { txt: `${o.first} won every hand. You suspect cheating.`, rel: 4, h: 1 },
+                ? { txt: FL_I18N.L("WARD_YOU_BEAT_AT_GO_FISH", { FIRST: o.first, HE: a.He }), rel: 6, h: 3 }
+                : { txt: FL_I18N.L("WARD_WON_EVERY_HAND_YOU_SUSPECT", { FIRST: o.first }), rel: 4, h: 1 },
               o,
               n,
             ),
         ],
         [
-          "Become friends",
+          FL_I18N.L("WARD_BECOME_FRIENDS"),
           () =>
             l() &&
             (o.rel >= 50 || chance(0.35)
               ? ((o.friend = !0),
                 S(
-                  "Friends",
+                  FL_I18N.L("KID_EVENTS_FRIENDS"),
                   {
-                    txt: `You and ${o.first} are friends now. It makes this place a lot less lonely.`,
+                    txt: FL_I18N.L("WARD_YOU_AND_ARE_FRIENDS_NOW", { FIRST: o.first }),
                     rel: 12,
                     m: 4,
                     h: 3,
@@ -817,18 +817,18 @@
                   n,
                 ))
               : S(
-                  "Not interested",
-                  { txt: `${o.first} said ${a.he} doesn't "do" friends in here.`, rel: -3 },
+                  FL_I18N.L("KID_EVENTS_NOT_INTERESTED"),
+                  { txt: FL_I18N.L("WARD_SAID_DOESN_T_DO_FRIENDS", { FIRST: o.first, HE: a.he }), rel: -3 },
                   o,
                   n,
                 )),
         ],
         [
-          "Avoid them",
+          FL_I18N.L("WARD_AVOID_THEM"),
           () =>
             S(
-              "Avoid",
-              { txt: `You started eating at the other end of the table from ${o.first}.`, rel: -8 },
+              FL_I18N.L("WARD_AVOID"),
+              { txt: FL_I18N.L("WARD_YOU_STARTED_EATING_AT_THE", { FIRST: o.first }), rel: -8 },
               o,
               n,
             ),
@@ -843,7 +843,7 @@
       i = t(),
       s = () =>
         i.did[r] === h()
-          ? (notice("Busy", `${n} is busy. Try again in a few weeks.`, a, !0), !1)
+          ? (notice(FL_I18N.L("WARD_BUSY"), FL_I18N.L("WARD_IS_BUSY_TRY_AGAIN_IN", { N: n }), a, !0), !1)
           : ((i.did[r] = h()), !0);
     jCard({
       tag: o.role,
@@ -851,40 +851,40 @@
       iconSrc: e("1f9d1-200d-2695-fe0f"),
       title: o.role,
       close: a,
-      lead: `${n} has worked here for ${rint(1, 25)} years.`,
+      lead: FL_I18N.L("WARD_HAS_WORKED_HERE_FOR_YEARS", { N: n, RINT: rint(1, 25) }),
       bars: [
-        ["Relationship", o.rel],
-        ["Skill", o.skill],
+        [FL_I18N.L("WAR_AND_RELATIONSHIP"), o.rel],
+        [FL_I18N.L("SPIRITS_AND_SKILL"), o.skill],
       ],
       choices: [
         [
-          "Talk to them",
+          FL_I18N.L("WARD_TALK_TO_THEM"),
           () =>
             s() &&
             S(
-              "Talk",
+              FL_I18N.L("WARD_TALK"),
               chance(0.3 + o.skill / 150)
                 ? {
-                    txt: `${n} gave you some advice that actually stuck.`,
+                    txt: FL_I18N.L("WARD_GAVE_YOU_SOME_ADVICE_THAT", { N: n }),
                     i: -rint(1, 4),
                     m: rint(2, 4),
                     p: rint(2, 5),
                     rel: 6,
                   }
-                : { txt: `${n} was nice, but clearly overworked.`, rel: 3 },
+                : { txt: FL_I18N.L("WARD_WAS_NICE_BUT_CLEARLY_OVERWORKED", { N: n }), rel: 3 },
               o,
               a,
             ),
         ],
         [
-          "Ask for more privileges",
+          FL_I18N.L("WARD_ASK_FOR_MORE_PRIVILEGES"),
           () =>
             s() &&
             (i.coop >= 60 && chance(0.6)
               ? S(
-                  "Privileges",
+                  FL_I18N.L("WARD_PRIVILEGES"),
                   {
-                    txt: "You got extra time in the courtyard and your own pen. Small wins.",
+                    txt: FL_I18N.L("WARD_YOU_GOT_EXTRA_TIME_IN"),
                     h: 4,
                     c: 2,
                     rel: 2,
@@ -892,19 +892,19 @@
                   o,
                   a,
                 )
-              : S("Denied", { txt: '"Show us you\'re cooperating first."', h: -2 }, o, a)),
+              : S(FL_I18N.L("RELATIONSHIPS_AND_DENIED"), { txt: FL_I18N.L("WARD_SHOW_US_YOU_RE_COOPERATING"), h: -2 }, o, a)),
         ],
         [
-          "Thank them",
-          () => s() && S("Thanks", { txt: `${n} looked genuinely touched.`, rel: 10, c: 4 }, o, a),
+          FL_I18N.L("WORK_EVENTS_THANK_THEM"),
+          () => s() && S(FL_I18N.L("WARD_THANKS"), { txt: FL_I18N.L("WARD_LOOKED_GENUINELY_TOUCHED", { N: n }), rel: 10, c: 4 }, o, a),
         ],
         [
-          "Complain about them",
+          FL_I18N.L("WARD_COMPLAIN_ABOUT_THEM"),
           () =>
             S(
-              "Complaint",
+              FL_I18N.L("WARD_COMPLAINT"),
               {
-                txt: `You filed a complaint about ${n}. Things got a little colder after that.`,
+                txt: FL_I18N.L("WARD_YOU_FILED_A_COMPLAINT_ABOUT", { N: n }),
                 rel: -15,
                 c: -3,
               },
@@ -918,259 +918,259 @@
   const H = (e, t) => ({ txt: e, ...t }),
     M = [
       {
-        t: "Morning Check-In",
+        t: FL_I18N.L("WARD_MORNING_CHECK_IN"),
         ico: "1f9d1-200d-2695-fe0f",
         who: "s",
         lead: (e) =>
-          `${e.name} knocks on your door with a clipboard. "Scale of one to ten, how are you feeling today?"`,
+          FL_I18N.L("WARD_KNOCKS_ON_YOUR_DOOR_WITH", { NAME: e.name }),
         ch: (e) => [
           [
-            "Answer honestly",
+            FL_I18N.L("MILEV_DELTA_ANSWER_HONESTLY"),
             () =>
               H(
-                "You said four. It was the truth. They wrote it down and said four is a fine place to start.",
+                FL_I18N.L("WARD_YOU_SAID_FOUR_IT_WAS"),
                 { p: 4, c: 4, m: 1 },
               ),
           ],
-          ["Say ten", () => H(`"Ten, huh?" ${e.name} didn't buy it.`, { c: -3 })],
+          [FL_I18N.L("WARD_SAY_TEN"), () => H(FL_I18N.L("WARD_TEN_HUH_DIDN_T_BUY", { NAME: e.name }), { c: -3 })],
           [
-            "Pull the blanket over your head",
-            () => H("They left you alone. You stayed in bed until lunch.", { m: -2, h: -1 }),
+            FL_I18N.L("WARD_PULL_THE_BLANKET_OVER_YOUR"),
+            () => H(FL_I18N.L("WARD_THEY_LEFT_YOU_ALONE_YOU"), { m: -2, h: -1 }),
           ],
         ],
       },
       {
-        t: "Med Round",
+        t: FL_I18N.L("WARD_MED_ROUND"),
         ico: "1f48a",
         who: "s",
-        lead: (e) => `${e.name} is doing the evening med round and stops at your door.`,
+        lead: (e) => FL_I18N.L("WARD_IS_DOING_THE_EVENING_MED", { NAME: e.name }),
         ch: () => [
-          ["Take them", () => H("You swallowed them without a fuss.", { i: -rint(2, 5), p: 3, c: 3 })],
+          [FL_I18N.L("WARD_TAKE_THEM"), () => H(FL_I18N.L("WARD_YOU_SWALLOWED_THEM_WITHOUT_A"), { i: -rint(2, 5), p: 3, c: 3 })],
           [
-            "Ask what they're for",
-            () => H("The nurse explained each one. It helped to know.", { c: 2, m: 1 }),
+            FL_I18N.L("WARD_ASK_WHAT_THEY_RE_FOR"),
+            () => H(FL_I18N.L("WARD_THE_NURSE_EXPLAINED_EACH_ONE"), { c: 2, m: 1 }),
           ],
           [
-            "Throw the cup",
-            () => H("The cup bounced off the wall. Security came.", { c: -12, ext: 3, i: rint(1, 4) }),
+            FL_I18N.L("WARD_THROW_THE_CUP"),
+            () => H(FL_I18N.L("WARD_THE_CUP_BOUNCED_OFF_THE"), { c: -12, ext: 3, i: rint(1, 4) }),
           ],
         ],
       },
       {
-        t: "New Therapist",
+        t: FL_I18N.L("WARD_NEW_THERAPIST"),
         ico: "1f6cb-fe0f",
         who: "s",
         lead: (e) =>
-          `A new therapist, ${e.name}, introduces ${e.him}self. ${e.He} looks about twelve years old.`,
+          FL_I18N.L("WARD_A_NEW_THERAPIST_INTRODUCES_SELF", { NAME: e.name, HIM: e.him, HE: e.He }),
         ch: (e) => [
           [
-            "Give them a chance",
+            FL_I18N.L("WARD_GIVE_THEM_A_CHANCE"),
             () =>
               D(
-                `${e.name} turned out to be really good at this.`,
-                `${e.name} tried hard, but it didn't click.`,
+                FL_I18N.L("WARD_TURNED_OUT_TO_BE_REALLY", { NAME: e.name }),
+                FL_I18N.L("WARD_TRIED_HARD_BUT_IT_DIDN", { NAME: e.name }),
                 4,
               ),
           ],
           [
-            "Test them with sarcasm",
-            () => H(`${e.name} gave it right back. You kind of respect that.`, { c: 1, h: 2 }),
+            FL_I18N.L("WARD_TEST_THEM_WITH_SARCASM"),
+            () => H(FL_I18N.L("WARD_GAVE_IT_RIGHT_BACK_YOU", { NAME: e.name }), { c: 1, h: 2 }),
           ],
-          ["Refuse to talk", () => H("An hour of silence. Long hour.", { c: -5 })],
+          [FL_I18N.L("WARD_REFUSE_TO_TALK"), () => H(FL_I18N.L("WARD_AN_HOUR_OF_SILENCE_LONG"), { c: -5 })],
         ],
       },
       {
-        t: "Night Nurse",
+        t: FL_I18N.L("LIFE_STAGES_NIGHT_NURSE"),
         ico: "1f319",
         who: "s",
         lead: (e) =>
-          `You can't sleep. ${e.name}, the night nurse, sees your light on and brings you a cup of tea.`,
+          FL_I18N.L("WARD_YOU_CAN_T_SLEEP_THE", { NAME: e.name }),
         ch: (e) => [
           [
-            "Talk with them",
+            FL_I18N.L("WARD_TALK_WITH_THEM"),
             () =>
-              H(`You talked until 2 a.m. ${e.name} has seen a lot of people get better.`, {
+              H(FL_I18N.L("WARD_YOU_TALKED_UNTIL_2_A", { NAME: e.name }), {
                 m: rint(2, 5),
                 i: -rint(1, 3),
                 rel: 10,
               }),
           ],
-          ["Ask to be left alone", () => H("They left the tea and turned off the hall light.", { h: 1 })],
+          [FL_I18N.L("WARD_ASK_TO_BE_LEFT_ALONE"), () => H(FL_I18N.L("WARD_THEY_LEFT_THE_TEA_AND"), { h: 1 })],
         ],
       },
       {
-        t: "Strict Orderly",
+        t: FL_I18N.L("WARD_STRICT_ORDERLY"),
         ico: "1f624",
         who: "s",
-        lead: (e) => `${e.name}, an orderly, yells at you for being in the hallway after lights out.`,
+        lead: (e) => FL_I18N.L("WARD_AN_ORDERLY_YELLS_AT_YOU", { NAME: e.name }),
         ch: (e) => [
-          ["Apologize", () => H("You went back to your room.", { c: 3 })],
+          [FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"), () => H(FL_I18N.L("WARD_YOU_WENT_BACK_TO_YOUR"), { c: 3 })],
           [
-            "Argue",
-            () => H(`You and ${e.name} got into it. It went in your chart.`, { c: -8, ext: 2, rel: -10 }),
+            FL_I18N.L("PARENT_EVENTS_ARGUE"),
+            () => H(FL_I18N.L("WARD_YOU_AND_GOT_INTO_IT", { NAME: e.name }), { c: -8, ext: 2, rel: -10 }),
           ],
           [
-            "Report them to the doctor",
-            () => H('The doctor said they would "look into it."', { rel: -6, c: 1 }),
+            FL_I18N.L("WARD_REPORT_THEM_TO_THE_DOCTOR"),
+            () => H(FL_I18N.L("WARD_THE_DOCTOR_SAID_THEY_WOULD"), { rel: -6, c: 1 }),
           ],
         ],
       },
       {
-        t: "Medication Change",
+        t: FL_I18N.L("WARD_MEDICATION_CHANGE"),
         ico: "1f48a",
         who: "d",
-        lead: (e) => `${e.name} wants to try you on a different medication.`,
+        lead: (e) => FL_I18N.L("WARD_WANTS_TO_TRY_YOU_ON", { NAME: e.name }),
         ch: () => [
           [
-            "Agree",
+            FL_I18N.L("MILEV_DELTA_AGREE"),
             () =>
               chance(t().quality / 120 + 0.3)
-                ? H("The new medication works better. You feel clearer.", {
+                ? H(FL_I18N.L("WARD_THE_NEW_MEDICATION_WORKS_BETTER"), {
                     i: -rint(4, 8),
                     m: rint(3, 6),
                     p: 6,
                   })
-                : H("Rough side effects for weeks: dizzy, tired, foggy.", { hp: -3, m: -3 }),
+                : H(FL_I18N.L("WARD_ROUGH_SIDE_EFFECTS_FOR_WEEKS"), { hp: -3, m: -3 }),
           ],
           [
-            "Ask about side effects first",
-            () => H("They walked you through everything. You agreed after that.", { c: 4, p: 2 }),
+            FL_I18N.L("WARD_ASK_ABOUT_SIDE_EFFECTS_FIRST"),
+            () => H(FL_I18N.L("WARD_THEY_WALKED_YOU_THROUGH_EVERYTHING"), { c: 4, p: 2 }),
           ],
-          ["Refuse", () => H('"It\'s your choice," the doctor said, and wrote something down.', { c: -6 })],
+          [FL_I18N.L("MILEV_GENERAL_REFUSE"), () => H(FL_I18N.L("WARD_IT_S_YOUR_CHOICE_THE"), { c: -6 })],
         ],
       },
       {
-        t: "Breakthrough",
+        t: FL_I18N.L("WARD_BREAKTHROUGH"),
         ico: "1f4ac",
         who: "d",
         lead: (e) =>
-          `In your session, ${e.name} asks about something from your childhood you've never talked about.`,
+          FL_I18N.L("WARD_IN_YOUR_SESSION_ASKS_ABOUT", { NAME: e.name }),
         ch: () => [
           [
-            "Tell the story",
+            FL_I18N.L("WARD_TELL_THE_STORY"),
             () =>
               D(
-                "You cried. It felt like something heavy came off your chest.",
-                "You told it, but it just brought the bad feelings back.",
+                FL_I18N.L("WARD_YOU_CRIED_IT_FELT_LIKE"),
+                FL_I18N.L("WARD_YOU_TOLD_IT_BUT_IT"),
                 6,
                 !0,
               ),
           ],
-          ["Change the subject", () => H("You talked about the weather for 50 minutes.", { p: -1 })],
+          [FL_I18N.L("MILEV_DELTA_CHANGE_THE_SUBJECT"), () => H(FL_I18N.L("WARD_YOU_TALKED_ABOUT_THE_WEATHER"), { p: -1 })],
         ],
       },
       {
-        t: "Room Search",
+        t: FL_I18N.L("FAMILY_DRAMA_ROOM_SEARCH"),
         ico: "1f575-fe0f",
         who: "s",
-        lead: () => "Staff are searching rooms for contraband. They're at your door.",
+        lead: () => FL_I18N.L("WARD_STAFF_ARE_SEARCHING_ROOMS_FOR"),
         ch: () => [
-          ["Cooperate", () => H("They found nothing. You got a nod of approval.", { c: 4 })],
-          ["Protest", () => H("They searched anyway, and it took twice as long.", { c: -5, h: -2 })],
+          [FL_I18N.L("DEATH_AND_COOPERATE"), () => H(FL_I18N.L("WARD_THEY_FOUND_NOTHING_YOU_GOT"), { c: 4 })],
+          [FL_I18N.L("WARD_PROTEST"), () => H(FL_I18N.L("WARD_THEY_SEARCHED_ANYWAY_AND_IT"), { c: -5, h: -2 })],
         ],
       },
       {
-        t: "Forgot Your Name",
+        t: FL_I18N.L("WARD_FORGOT_YOUR_NAME"),
         ico: "1f615",
         who: "s",
-        lead: (e) => `${e.name}, new on shift, keeps calling you by the wrong name.`,
+        lead: (e) => FL_I18N.L("WARD_NEW_ON_SHIFT_KEEPS_CALLING", { NAME: e.name }),
         ch: () => [
-          ["Correct them politely", () => H("They apologized and wrote it on their hand.", { c: 2 })],
-          ["Snap at them", () => H("You snapped. You felt bad about it later.", { c: -4, m: -1 })],
+          [FL_I18N.L("WARD_CORRECT_THEM_POLITELY"), () => H(FL_I18N.L("WARD_THEY_APOLOGIZED_AND_WROTE_IT"), { c: 2 })],
+          [FL_I18N.L("SYNDROMES_SNAP_AT_THEM"), () => H(FL_I18N.L("WARD_YOU_SNAPPED_YOU_FELT_BAD"), { c: -4, m: -1 })],
         ],
       },
       {
-        t: "Privilege Review",
+        t: FL_I18N.L("WARD_PRIVILEGE_REVIEW"),
         ico: "1f4cb",
         who: "s",
-        lead: () => "The treatment team is reviewing privileges this week.",
+        lead: () => FL_I18N.L("WARD_THE_TREATMENT_TEAM_IS_REVIEWING"),
         ch: () =>
           t().coop >= 60
             ? [
-                ["Ask for courtyard time", () => H("Granted. Daily sunshine!", { h: 4, m: 2 })],
-                ["Ask for phone time", () => H("Granted. You can call home more often.", { h: 3 })],
+                [FL_I18N.L("WARD_ASK_FOR_COURTYARD_TIME"), () => H(FL_I18N.L("WARD_GRANTED_DAILY_SUNSHINE"), { h: 4, m: 2 })],
+                [FL_I18N.L("WARD_ASK_FOR_PHONE_TIME"), () => H(FL_I18N.L("WARD_GRANTED_YOU_CAN_CALL_HOME"), { h: 3 })],
               ]
             : [
-                ["Ask anyway", () => H('"Work on your cooperation first."', { h: -2 })],
-                ["Promise to do better", () => H("They said they'd revisit it next month.", { c: 5 })],
+                [FL_I18N.L("WARD_ASK_ANYWAY"), () => H(FL_I18N.L("WARD_WORK_ON_YOUR_COOPERATION_FIRST"), { h: -2 })],
+                [FL_I18N.L("WARD_PROMISE_TO_DO_BETTER"), () => H(FL_I18N.L("WARD_THEY_SAID_THEY_D_REVISIT"), { c: 5 })],
               ],
       },
       {
-        t: "Homework",
+        t: FL_I18N.L("LIFE_STAGES_HOMEWORK"),
         ico: "1f4dd",
         who: "s",
-        lead: (e) => `${e.name} gives you "therapy homework": write down three good things every day.`,
+        lead: (e) => FL_I18N.L("WARD_GIVES_YOU_THERAPY_HOMEWORK_WRITE", { NAME: e.name }),
         ch: () => [
           [
-            "Do it every day",
+            FL_I18N.L("WARD_DO_IT_EVERY_DAY"),
             () =>
-              H("Some days it was hard to find three. But you found them.", {
+              H(FL_I18N.L("WARD_SOME_DAYS_IT_WAS_HARD"), {
                 m: rint(3, 6),
                 i: -rint(1, 3),
                 p: 5,
               }),
           ],
-          ["Skip it", () => H("The sheet stayed blank.", { c: -3 })],
+          [FL_I18N.L("MILEV_GENERAL_SKIP_IT"), () => H(FL_I18N.L("WARD_THE_SHEET_STAYED_BLANK"), { c: -3 })],
         ],
       },
       {
-        t: "Medical Student",
+        t: FL_I18N.L("WARD_MEDICAL_STUDENT"),
         ico: "1f393",
         who: null,
-        lead: () => "A medical student asks if they can sit in on your session.",
+        lead: () => FL_I18N.L("WARD_A_MEDICAL_STUDENT_ASKS_IF"),
         ch: () => [
-          ["Sure", () => H("They took a lot of notes. You felt like a textbook.", { c: 2, h: -1 })],
-          ["No thanks", () => H("They respected that.", {})],
+          [FL_I18N.L("WARD_SURE"), () => H(FL_I18N.L("WARD_THEY_TOOK_A_LOT_OF"), { c: 2, h: -1 })],
+          [FL_I18N.L("KID_EVENTS_NO_THANKS"), () => H(FL_I18N.L("WARD_THEY_RESPECTED_THAT"), {})],
         ],
       },
       {
-        t: "Lights Out",
+        t: FL_I18N.L("WARD_LIGHTS_OUT"),
         ico: "1f4a4",
         who: null,
-        lead: () => "Lights out was moved an hour earlier this week.",
+        lead: () => FL_I18N.L("WARD_LIGHTS_OUT_WAS_MOVED_AN"),
         ch: () => [
-          ["Go to bed", () => H("You slept better than you have in years.", { hp: 2, m: 2 })],
+          [FL_I18N.L("FAMILY_EVENTS_GO_TO_BED"), () => H(FL_I18N.L("WARD_YOU_SLEPT_BETTER_THAN_YOU"), { hp: 2, m: 2 })],
           [
-            "Sneak to the common room",
+            FL_I18N.L("WARD_SNEAK_TO_THE_COMMON_ROOM"),
             () =>
               chance(0.5)
-                ? H("You watched TV with the sound off. Nobody caught you.", { h: 3 })
-                : H("Caught. Back to bed, and a note in your chart.", { c: -5 }),
+                ? H(FL_I18N.L("WARD_YOU_WATCHED_TV_WITH_THE"), { h: 3 })
+                : H(FL_I18N.L("WARD_CAUGHT_BACK_TO_BED_AND"), { c: -5 }),
           ],
         ],
       },
       {
-        t: "Burnt-Out Staff",
+        t: FL_I18N.L("WARD_BURNT_OUT_STAFF"),
         ico: "1f62e-200d-1f4a8",
         who: "s",
         lead: (e) =>
-          `${e.name} is short with everyone today. You overhear that ${e.he} has worked three doubles in a row.`,
+          FL_I18N.L("WARD_IS_SHORT_WITH_EVERYONE_TODAY", { NAME: e.name, HE: e.he }),
         ch: (e) => [
           [
-            "Cut them some slack",
-            () => H(`${e.name} noticed. ${e.He} thanked you later.`, { rel: 10, c: 2 }),
+            FL_I18N.L("WARD_CUT_THEM_SOME_SLACK"),
+            () => H(FL_I18N.L("WARD_NOTICED_THANKED_YOU_LATER", { NAME: e.name, HE: e.He }), { rel: 10, c: 2 }),
           ],
-          ["File a complaint", () => H("Nothing changed, except now they avoid you.", { rel: -12 })],
+          [FL_I18N.L("SALON_SURGERY_FILE_A_COMPLAINT"), () => H(FL_I18N.L("WARD_NOTHING_CHANGED_EXCEPT_NOW_THEY"), { rel: -12 })],
         ],
       },
       {
-        t: "Stolen Pudding",
+        t: FL_I18N.L("WARD_STOLEN_PUDDING"),
         ico: "1f36a",
         who: "p",
-        lead: (e) => `${e.name} swiped the pudding cup off your lunch tray and ate it in front of you.`,
+        lead: (e) => FL_I18N.L("WARD_SWIPED_THE_PUDDING_CUP_OFF", { NAME: e.name }),
         ch: (e) => [
           [
-            "Confront them",
+            FL_I18N.L("SALON_SURGERY_CONFRONT_THEM"),
             () =>
               chance(0.5)
-                ? H(`${e.name} gave you ${e.his} cookie instead. Fair trade.`, { rel: 4 })
-                : H(`${e.name} laughed in your face.`, { rel: -6, h: -2 }),
+                ? H(FL_I18N.L("WARD_GAVE_YOU_COOKIE_INSTEAD_FAIR", { NAME: e.name, HIS: e.his }), { rel: 4 })
+                : H(FL_I18N.L("WARD_LAUGHED_IN_YOUR_FACE", { NAME: e.name }), { rel: -6, h: -2 }),
           ],
-          ["Let it go", () => H("It's just pudding.", { m: 1 })],
+          [FL_I18N.L("MILEV_GENERAL_LET_IT_GO"), () => H(FL_I18N.L("WARD_IT_S_JUST_PUDDING"), { m: 1 })],
           [
-            "Tell a nurse",
+            FL_I18N.L("WARD_TELL_A_NURSE"),
             () =>
-              H(`${e.name} lost dessert privileges for a week. ${e.He} glared at you all week.`, {
+              H(FL_I18N.L("WARD_LOST_DESSERT_PRIVILEGES_FOR_A", { NAME: e.name, HE: e.He }), {
                 rel: -10,
                 c: 2,
               }),
@@ -1178,479 +1178,479 @@
         ],
       },
       {
-        t: "Card Game",
+        t: FL_I18N.L("FAMILY_EVENTS_CARD_GAME"),
         ico: "1f0cf",
         who: "p",
-        lead: (e) => `${e.name} is shuffling a worn-out deck. "You play?"`,
+        lead: (e) => FL_I18N.L("WARD_IS_SHUFFLING_A_WORN_OUT", { NAME: e.name }),
         ch: (e) => [
-          ["Play", () => H(`You played until dinner. ${e.name} is surprisingly fun.`, { rel: 8, h: 3 })],
+          [FL_I18N.L("KID_EVENTS_PLAY"), () => H(FL_I18N.L("WARD_YOU_PLAYED_UNTIL_DINNER_IS", { NAME: e.name }), { rel: 8, h: 3 })],
           [
-            "Cheat",
+            FL_I18N.L("WARD_CHEAT"),
             () =>
               chance(0.5)
-                ? H("You won. They never found out.", { h: 2 })
-                : H(`${e.name} caught you and flipped the table.`, { rel: -12, c: -4 }),
+                ? H(FL_I18N.L("WARD_YOU_WON_THEY_NEVER_FOUND"), { h: 2 })
+                : H(FL_I18N.L("WARD_CAUGHT_YOU_AND_FLIPPED_THE", { NAME: e.name }), { rel: -12, c: -4 }),
           ],
-          ["Decline", () => H("They found someone else.", {})],
+          [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), () => H(FL_I18N.L("WARD_THEY_FOUND_SOMEONE_ELSE"), {})],
         ],
       },
       {
-        t: "Roommate",
+        t: FL_I18N.L("FAMILY_EVENTS_ROOMMATE"),
         ico: "1f634",
         who: "p",
-        lead: (e) => `Your roommate ${e.name} talks in ${e.his} sleep. Loudly. Every night.`,
+        lead: (e) => FL_I18N.L("WARD_YOUR_ROOMMATE_TALKS_IN_SLEEP", { NAME: e.name, HIS: e.his }),
         ch: (e) => [
-          ["Ask for earplugs", () => H("The nurse brought you earplugs. Game changer.", { hp: 2, m: 1 })],
+          [FL_I18N.L("WARD_ASK_FOR_EARPLUGS"), () => H(FL_I18N.L("WARD_THE_NURSE_BROUGHT_YOU_EARPLUGS"), { hp: 2, m: 1 })],
           [
-            "Ask to switch rooms",
+            FL_I18N.L("WARD_ASK_TO_SWITCH_ROOMS"),
             () =>
               chance(0.4)
-                ? H("You got a new room. Silence at last.", { m: 2, rel: -4 })
-                : H('Denied. "We don\'t have the space."', { h: -2 }),
+                ? H(FL_I18N.L("WARD_YOU_GOT_A_NEW_ROOM"), { m: 2, rel: -4 })
+                : H(FL_I18N.L("WARD_DENIED_WE_DON_T_HAVE"), { h: -2 }),
           ],
-          ["Wake them up", () => H(`${e.name} was not happy about it.`, { rel: -8 })],
+          [FL_I18N.L("WARD_WAKE_THEM_UP"), () => H(FL_I18N.L("WARD_WAS_NOT_HAPPY_ABOUT_IT", { NAME: e.name }), { rel: -8 })],
         ],
       },
       {
-        t: "Read Your Journal",
+        t: FL_I18N.L("WARD_READ_YOUR_JOURNAL"),
         ico: "1f4dd",
         who: "p",
-        lead: (e) => `You catch ${e.name} reading your journal.`,
+        lead: (e) => FL_I18N.L("WARD_YOU_CATCH_READING_YOUR_JOURNAL", { NAME: e.name }),
         ch: (e) => [
           [
-            "Confront them",
+            FL_I18N.L("SALON_SURGERY_CONFRONT_THEM"),
             () =>
-              H(`${e.name} said sorry. ${e.He} said ${e.he} felt the same way about a lot of it.`, {
+              H(FL_I18N.L("WARD_SAID_SORRY_SAID_FELT_THE", { NAME: e.name, HE: e.He, HE_2: e.he }), {
                 rel: 5,
               }),
           ],
-          ["Hide it better", () => H("Under the mattress it goes.", {})],
-          ["Tell staff", () => H(`${e.name} got moved to another hallway.`, { rel: -15, c: 2 })],
+          [FL_I18N.L("WARD_HIDE_IT_BETTER"), () => H(FL_I18N.L("WARD_UNDER_THE_MATTRESS_IT_GOES"), {})],
+          [FL_I18N.L("WARD_TELL_STAFF"), () => H(FL_I18N.L("WARD_GOT_MOVED_TO_ANOTHER_HALLWAY", { NAME: e.name }), { rel: -15, c: 2 })],
         ],
       },
       {
-        t: "Ward Rumor",
+        t: FL_I18N.L("WARD_WARD_RUMOR"),
         ico: "1f92b",
         who: "p",
         lead: (e) =>
-          `${e.name} is telling everyone you ${pickR(["bit a nurse", "are secretly famous", "tried to escape through the vents", "are an undercover reporter"])}.`,
+          FL_I18N.L("WARD_IS_TELLING_EVERYONE_YOU", { NAME: e.name, PICK_R: pickR([FL_I18N.L("WARD_BIT_A_NURSE"), FL_I18N.L("WARD_ARE_SECRETLY_FAMOUS"), FL_I18N.L("WARD_TRIED_TO_ESCAPE_THROUGH_THE"), FL_I18N.L("WARD_ARE_AN_UNDERCOVER_REPORTER")]) }),
         ch: (e) => [
-          ["Ignore it", () => H("The rumor died out in a week.", { h: -1 })],
-          ["Set the record straight", () => H("Most people believed you.", { m: 1 })],
+          [FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), () => H(FL_I18N.L("WARD_THE_RUMOR_DIED_OUT_IN"), { h: -1 })],
+          [FL_I18N.L("WARD_SET_THE_RECORD_STRAIGHT"), () => H(FL_I18N.L("WARD_MOST_PEOPLE_BELIEVED_YOU"), { m: 1 })],
           [
-            "Start a rumor about them",
-            () => H("Now there are two rumors. The staff are tired.", { rel: -10, c: -4, h: 2 }),
+            FL_I18N.L("WARD_START_A_RUMOR_ABOUT_THEM"),
+            () => H(FL_I18N.L("WARD_NOW_THERE_ARE_TWO_RUMORS"), { rel: -10, c: -4, h: 2 }),
           ],
         ],
       },
       {
-        t: "The Spy",
+        t: FL_I18N.L("WARD_THE_SPY"),
         ico: "1f575-fe0f",
         who: "p",
-        lead: (e) => `${e.name} is convinced you're a government spy and keeps asking for your "real name".`,
+        lead: (e) => FL_I18N.L("WARD_IS_CONVINCED_YOU_RE_A", { NAME: e.name }),
         ch: (e) => [
           [
-            "Gently tell them you're not",
-            () => H(`${e.name} said "that's what a spy would say", but smiled.`, { rel: 4 }),
+            FL_I18N.L("WARD_GENTLY_TELL_THEM_YOU_RE"),
+            () => H(FL_I18N.L("WARD_SAID_THAT_S_WHAT_A", { NAME: e.name }), { rel: 4 }),
           ],
           [
-            "Play along",
-            () => H(`${e.name} now salutes you in the hallway. It's kind of nice.`, { rel: 8, h: 2, c: -2 }),
+            FL_I18N.L("MILEV_RANGERS_PLAY_ALONG"),
+            () => H(FL_I18N.L("WARD_NOW_SALUTES_YOU_IN_THE", { NAME: e.name }), { rel: 8, h: 2, c: -2 }),
           ],
-          ["Avoid them", () => H(`You started taking the long way around ${e.name}.`, { rel: -5 })],
+          [FL_I18N.L("WARD_AVOID_THEM"), () => H(FL_I18N.L("WARD_YOU_STARTED_TAKING_THE_LONG", { NAME: e.name }), { rel: -5 })],
         ],
       },
       {
-        t: "Crying at Night",
+        t: FL_I18N.L("WARD_CRYING_AT_NIGHT"),
         ico: "1f62d",
         who: "p",
-        lead: (e) => `You hear ${e.name} crying in the room next door again.`,
+        lead: (e) => FL_I18N.L("WARD_YOU_HEAR_CRYING_IN_THE", { NAME: e.name }),
         ch: (e) => [
           [
-            "Knock and sit with them",
+            FL_I18N.L("WARD_KNOCK_AND_SIT_WITH_THEM"),
             () =>
-              H(`You sat with ${e.name} until ${e.he} fell asleep. Helping someone else helped you too.`, {
+              H(FL_I18N.L("WARD_YOU_SAT_WITH_UNTIL_FELL", { NAME: e.name, HE: e.he }), {
                 rel: 14,
                 m: 3,
                 i: -1,
               }),
           ],
-          ["Call the nurse", () => H("The nurse went in and it got quiet.", { rel: 3, c: 2 })],
-          ["Put your pillow over your head", () => H("You didn't sleep much.", { hp: -1 })],
+          [FL_I18N.L("WARD_CALL_THE_NURSE"), () => H(FL_I18N.L("WARD_THE_NURSE_WENT_IN_AND"), { rel: 3, c: 2 })],
+          [FL_I18N.L("WARD_PUT_YOUR_PILLOW_OVER_YOUR"), () => H(FL_I18N.L("WARD_YOU_DIDN_T_SLEEP_MUCH"), { hp: -1 })],
         ],
       },
       {
-        t: "Remote Control War",
+        t: FL_I18N.L("WARD_REMOTE_CONTROL_WAR"),
         ico: "1f4fa",
         who: "p",
-        lead: (e) => `${e.name} won't give up the TV remote. It's been cooking shows for six hours.`,
+        lead: (e) => FL_I18N.L("WARD_WON_T_GIVE_UP_THE", { NAME: e.name }),
         ch: (e) => [
-          ["Let them have it", () => H("You learned how to make risotto.", { m: 1 })],
+          [FL_I18N.L("WARD_LET_THEM_HAVE_IT"), () => H(FL_I18N.L("WARD_YOU_LEARNED_HOW_TO_MAKE"), { m: 1 })],
           [
-            "Grab the remote",
+            FL_I18N.L("WARD_GRAB_THE_REMOTE"),
             () =>
               chance(0.5)
-                ? H("You won the remote. You lost a friend.", { rel: -10, h: 2 })
-                : H(`${e.name} screamed until staff took the remote from both of you.`, { rel: -8, c: -4 }),
+                ? H(FL_I18N.L("WARD_YOU_WON_THE_REMOTE_YOU"), { rel: -10, h: 2 })
+                : H(FL_I18N.L("WARD_SCREAMED_UNTIL_STAFF_TOOK_THE", { NAME: e.name }), { rel: -8, c: -4 }),
           ],
-          ["Suggest a vote", () => H("Democracy prevailed. Cartoons won.", { rel: 3, h: 2, c: 2 })],
+          [FL_I18N.L("WARD_SUGGEST_A_VOTE"), () => H(FL_I18N.L("WARD_DEMOCRACY_PREVAILED_CARTOONS_WON"), { rel: 3, h: 2, c: 2 })],
         ],
       },
       {
-        t: "Escape Plan",
+        t: FL_I18N.L("WARD_ESCAPE_PLAN"),
         ico: "1f6aa",
         who: "p",
         lead: (e) =>
-          `${e.name} whispers that ${e.he} has an escape plan involving the laundry cart. ${e.He} wants you in.`,
+          FL_I18N.L("WARD_WHISPERS_THAT_HAS_AN_ESCAPE", { NAME: e.name, HE: e.he, HE_2: e.He }),
         ch: (e) => [
           [
-            "Join the plan",
+            FL_I18N.L("WARD_JOIN_THE_PLAN"),
             () =>
               chance(0.15)
-                ? H("Somehow the laundry cart plan worked. You're out the back door...", {
+                ? H(FL_I18N.L("WARD_SOMEHOW_THE_LAUNDRY_CART_PLAN"), {
                     i: rint(1, 3),
                     esc: !0,
                   })
-                : H("The laundry cart tipped over in the hallway. Both of you got caught.", {
+                : H(FL_I18N.L("WARD_THE_LAUNDRY_CART_TIPPED_OVER"), {
                     c: -15,
                     ext: 5,
                     rel: 6,
                   }),
           ],
-          ["Say no", () => H(`${e.name} called you a coward.`, { rel: -4 })],
+          [FL_I18N.L("KID_EVENTS_SAY_NO_2"), () => H(FL_I18N.L("WARD_CALLED_YOU_A_COWARD", { NAME: e.name }), { rel: -4 })],
           [
-            "Tell staff",
-            () => H("The plan was shut down. You earned some trust and an enemy.", { c: 8, rel: -20, p: 2 }),
+            FL_I18N.L("WARD_TELL_STAFF"),
+            () => H(FL_I18N.L("WARD_THE_PLAN_WAS_SHUT_DOWN"), { c: 8, rel: -20, p: 2 }),
           ],
         ],
       },
       {
-        t: "Contraband Candy",
+        t: FL_I18N.L("WARD_CONTRABAND_CANDY"),
         ico: "1f36c",
         who: "p",
-        lead: (e) => `${e.name} slips you a chocolate bar ${e.his} cousin smuggled in.`,
+        lead: (e) => FL_I18N.L("WARD_SLIPS_YOU_A_CHOCOLATE_BAR", { NAME: e.name, HIS: e.his }),
         ch: (e) => [
-          ["Eat it", () => H("Best chocolate of your life.", { h: 4, rel: 5 })],
-          ["Turn it down", () => H(`${e.name} shrugged and ate it ${e.him}self.`, {})],
+          [FL_I18N.L("MILEV_GENERAL_EAT_IT"), () => H(FL_I18N.L("WARD_BEST_CHOCOLATE_OF_YOUR_LIFE"), { h: 4, rel: 5 })],
+          [FL_I18N.L("MILEV_RAIDERS_TURN_IT_DOWN"), () => H(FL_I18N.L("WARD_SHRUGGED_AND_ATE_IT_SELF", { NAME: e.name, HIM: e.him }), {})],
         ],
       },
       {
-        t: "Mocked in Group",
+        t: FL_I18N.L("WARD_MOCKED_IN_GROUP"),
         ico: "1f624",
         who: "p",
-        lead: (e) => `${e.name} rolls ${e.his} eyes and mocks what you shared in group.`,
+        lead: (e) => FL_I18N.L("WARD_ROLLS_EYES_AND_MOCKS_WHAT", { NAME: e.name, HIS: e.his }),
         ch: (e) => [
-          ["Respond calmly", () => H("The therapist praised how you handled it.", { c: 6, p: 3, rel: -2 })],
+          [FL_I18N.L("CHURCH_RESPOND_CALMLY"), () => H(FL_I18N.L("WARD_THE_THERAPIST_PRAISED_HOW_YOU"), { c: 6, p: 3, rel: -2 })],
           [
-            "Snap back",
-            () => H("It turned into a shouting match. Group ended early.", { c: -6, rel: -10, m: -2 }),
+            FL_I18N.L("WARD_SNAP_BACK"),
+            () => H(FL_I18N.L("WARD_IT_TURNED_INTO_A_SHOUTING"), { c: -6, rel: -10, m: -2 }),
           ],
-          ["Walk out", () => H("You left. You felt worse after.", { m: -3, c: -3 })],
+          [FL_I18N.L("MILEV_GREENBERETS_WALK_OUT"), () => H(FL_I18N.L("WARD_YOU_LEFT_YOU_FELT_WORSE"), { m: -3, c: -3 })],
         ],
       },
       {
-        t: "A Drawing",
+        t: FL_I18N.L("WARD_A_DRAWING"),
         ico: "1f5bc-fe0f",
         who: "p",
-        lead: (e) => `${e.name} hands you a drawing ${e.he} made of you. You look like a superhero.`,
+        lead: (e) => FL_I18N.L("WARD_HANDS_YOU_A_DRAWING_MADE", { NAME: e.name, HE: e.he }),
         ch: (e) => [
-          ["Hang it on your wall", () => H(`${e.name} beamed.`, { rel: 12, h: 3, m: 2 })],
-          ["Say thanks", () => H("You put it in your drawer.", { rel: 4 })],
+          [FL_I18N.L("WARD_HANG_IT_ON_YOUR_WALL"), () => H(FL_I18N.L("WARD_BEAMED", { NAME: e.name }), { rel: 12, h: 3, m: 2 })],
+          [FL_I18N.L("FAMILY_EVENTS_SAY_THANKS"), () => H(FL_I18N.L("WARD_YOU_PUT_IT_IN_YOUR"), { rel: 4 })],
         ],
       },
       {
-        t: "Copycat",
+        t: FL_I18N.L("FAMILY_EVENTS_COPYCAT"),
         ico: "1f465",
         who: "p",
         lead: (e) =>
-          `${e.name} has started copying everything you do: how you sit, what you eat, how you talk.`,
+          FL_I18N.L("WARD_HAS_STARTED_COPYING_EVERYTHING_YOU", { NAME: e.name }),
         ch: (e) => [
-          ["Laugh about it", () => H("You both cracked up. It's an inside joke now.", { rel: 8, h: 2 })],
-          ["Ask them to stop", () => H(`${e.name} stopped. ${e.He} looked hurt.`, { rel: -6 })],
+          [FL_I18N.L("FAMILY_EVENTS_LAUGH_ABOUT_IT"), () => H(FL_I18N.L("WARD_YOU_BOTH_CRACKED_UP_IT"), { rel: 8, h: 2 })],
+          [FL_I18N.L("WARD_ASK_THEM_TO_STOP"), () => H(FL_I18N.L("WARD_STOPPED_LOOKED_HURT", { NAME: e.name, HE: e.He }), { rel: -6 })],
         ],
       },
       {
-        t: "Hallway Shove",
+        t: FL_I18N.L("WARD_HALLWAY_SHOVE"),
         ico: "1f624",
         who: "p",
-        lead: (e) => `${e.name} shoves you in the hallway, hard.`,
+        lead: (e) => FL_I18N.L("WARD_SHOVES_YOU_IN_THE_HALLWAY", { NAME: e.name }),
         ch: (e) => [
           [
-            "Walk away",
+            FL_I18N.L("MILEV_GREENBERETS_WALK_AWAY"),
             () =>
-              H("You walked away. A nurse saw the whole thing and wrote down that you stayed calm.", {
+              H(FL_I18N.L("WARD_YOU_WALKED_AWAY_A_NURSE"), {
                 c: 6,
                 p: 3,
               }),
           ],
           [
-            "Shove back",
-            () => H("Both of you got restrained and lost privileges.", { c: -15, ext: 4, hp: -2, rel: -15 }),
+            FL_I18N.L("FAMILY_DRAMA_SHOVE_BACK"),
+            () => H(FL_I18N.L("WARD_BOTH_OF_YOU_GOT_RESTRAINED"), { c: -15, ext: 4, hp: -2, rel: -15 }),
           ],
-          ["Get a staff member", () => H(`${e.name} got moved to another unit.`, { c: 3, rel: -15 })],
+          [FL_I18N.L("WARD_GET_A_STAFF_MEMBER"), () => H(FL_I18N.L("WARD_GOT_MOVED_TO_ANOTHER_UNIT", { NAME: e.name }), { c: 3, rel: -15 })],
         ],
       },
       {
-        t: "New Arrival",
+        t: FL_I18N.L("WARD_NEW_ARRIVAL"),
         ico: "1f97a",
         who: "p",
-        lead: (e) => `A new patient, ${e.name}, arrives. ${e.He} looks terrified.`,
+        lead: (e) => FL_I18N.L("WARD_A_NEW_PATIENT_ARRIVES_LOOKS", { NAME: e.name, HE: e.He }),
         ch: (e) => [
           [
-            "Show them around",
+            FL_I18N.L("WARD_SHOW_THEM_AROUND"),
             () =>
-              H(`You showed ${e.name} where everything is. You remembered how scared you were on day one.`, {
+              H(FL_I18N.L("WARD_YOU_SHOWED_WHERE_EVERYTHING_IS", { NAME: e.name }), {
                 rel: 15,
                 m: 3,
                 c: 3,
               }),
           ],
-          ["Leave them be", () => H("They figured it out eventually.", {})],
+          [FL_I18N.L("WARD_LEAVE_THEM_BE"), () => H(FL_I18N.L("WARD_THEY_FIGURED_IT_OUT_EVENTUALLY"), {})],
         ],
       },
       {
-        t: "Discharged",
+        t: FL_I18N.L("MY_JOB_DISCHARGED"),
         ico: "1f3e0",
         who: "p",
-        lead: (e) => `${e.name} is being discharged today. ${e.He} comes to say goodbye.`,
+        lead: (e) => FL_I18N.L("WARD_IS_BEING_DISCHARGED_TODAY_COMES", { NAME: e.name, HE: e.He }),
         ch: (e) => [
-          ["Hug them", () => H(`"You'll be next," ${e.name} said. You hope so.`, { h: 3, m: 2 })],
-          ["Wish them luck", () => H("They waved from the door.", { m: 1 })],
-          ["Feel jealous", () => H("It stung more than you expected.", { h: -3 })],
+          [FL_I18N.L("WARD_HUG_THEM"), () => H(FL_I18N.L("WARD_YOU_LL_BE_NEXT_SAID", { NAME: e.name }), { h: 3, m: 2 })],
+          [FL_I18N.L("WARD_WISH_THEM_LUCK"), () => H(FL_I18N.L("WARD_THEY_WAVED_FROM_THE_DOOR"), { m: 1 })],
+          [FL_I18N.L("WARD_FEEL_JEALOUS"), () => H(FL_I18N.L("WARD_IT_STUNG_MORE_THAN_YOU"), { h: -3 })],
         ],
       },
       {
-        t: "Conspiracy Hour",
+        t: FL_I18N.L("WARD_CONSPIRACY_HOUR"),
         ico: "1f575-fe0f",
         who: "p",
-        lead: (e) => `${e.name} explains, in great detail, why the cafeteria is run by the government.`,
+        lead: (e) => FL_I18N.L("WARD_EXPLAINS_IN_GREAT_DETAIL_WHY", { NAME: e.name }),
         ch: (e) => [
           [
-            "Listen",
-            () => H(`It was a wild story. ${e.name} appreciated having someone listen.`, { rel: 6 }),
+            FL_I18N.L("SCHOOL_EVENTS_LISTEN"),
+            () => H(FL_I18N.L("WARD_IT_WAS_A_WILD_STORY", { NAME: e.name }), { rel: 6 }),
           ],
-          ["Argue", () => H("Two hours. Nobody changed their mind.", { rel: -3, h: -1 })],
+          [FL_I18N.L("PARENT_EVENTS_ARGUE"), () => H(FL_I18N.L("WARD_TWO_HOURS_NOBODY_CHANGED_THEIR"), { rel: -3, h: -1 })],
         ],
       },
       {
-        t: "Chess Challenge",
+        t: FL_I18N.L("KID_SOCIAL_CHESS_CHALLENGE"),
         ico: "265f-fe0f",
         who: "p",
-        lead: (e) => `${e.name} challenges you to chess. ${e.He} claims ${e.he} used to be ranked.`,
+        lead: (e) => FL_I18N.L("WARD_CHALLENGES_YOU_TO_CHESS_CLAIMS", { NAME: e.name, HE: e.He, HE_2: e.he }),
         ch: (e) => [
           [
-            "Accept",
+            FL_I18N.L("MILEV_RANGERS_ACCEPT"),
             () =>
               chance(0.35)
-                ? H(`You beat ${e.name}! ${e.He} wants a rematch every day now.`, { rel: 8, h: 4, i: -1 })
-                : H(`${e.name} destroyed you in twelve moves.`, { rel: 5, h: -1 }),
+                ? H(FL_I18N.L("WARD_YOU_BEAT_WANTS_A_REMATCH", { NAME: e.name, HE: e.He }), { rel: 8, h: 4, i: -1 })
+                : H(FL_I18N.L("WARD_DESTROYED_YOU_IN_TWELVE_MOVES", { NAME: e.name }), { rel: 5, h: -1 }),
           ],
-          ["Decline", () => H("Maybe another time.", {})],
+          [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), () => H(FL_I18N.L("WARD_MAYBE_ANOTHER_TIME"), {})],
         ],
       },
       {
-        t: "Visiting Day",
+        t: FL_I18N.L("LIFE_STAGES_VISITING_DAY"),
         ico: "1f3e0",
         who: "fam",
-        lead: (e) => `It's visiting day. Your ${e.role} came.`,
+        lead: (e) => FL_I18N.L("WARD_IT_S_VISITING_DAY_YOUR", { ROLE: e.role }),
         ch: (e) => [
           [
-            "Tell them you're getting better",
-            () => H(`${e.name} squeezed your hand the whole visit.`, { h: 5, m: 3, c: 3 }),
+            FL_I18N.L("WARD_TELL_THEM_YOU_RE_GETTING"),
+            () => H(FL_I18N.L("WARD_SQUEEZED_YOUR_HAND_THE_WHOLE", { NAME: e.name }), { h: 5, m: 3, c: 3 }),
           ],
-          ["Beg to go home", () => H(`"Soon," ${e.name} said. ${e.He} cried in the parking lot.`, { h: -3 })],
-          ["Sit in silence", () => H("You sat together without saying much. It was still nice.", { h: 1 })],
+          [FL_I18N.L("FAMILY_EVENTS_BEG_TO_GO_HOME"), () => H(FL_I18N.L("WARD_SOON_SAID_CRIED_IN_THE", { NAME: e.name, HE: e.He }), { h: -3 })],
+          [FL_I18N.L("WARD_SIT_IN_SILENCE"), () => H(FL_I18N.L("WARD_YOU_SAT_TOGETHER_WITHOUT_SAYING"), { h: 1 })],
         ],
       },
       {
-        t: "Nobody Came",
+        t: FL_I18N.L("WARD_NOBODY_CAME"),
         ico: "1f622",
         who: null,
-        lead: () => "It's visiting day. Everyone else has visitors. Nobody came for you.",
+        lead: () => FL_I18N.L("WARD_IT_S_VISITING_DAY_EVERYONE"),
         ch: () => [
           [
-            "Talk to someone else's family",
+            FL_I18N.L("WARD_TALK_TO_SOMEONE_ELSE_S"),
             () =>
-              H("Another patient's grandma talked to you for an hour. She gave you a peppermint.", {
+              H(FL_I18N.L("WARD_ANOTHER_PATIENT_S_GRANDMA_TALKED"), {
                 h: 3,
                 m: 2,
               }),
           ],
-          ["Go back to your room", () => H("You stared at the ceiling.", { h: -4, m: -2 })],
+          [FL_I18N.L("WARD_GO_BACK_TO_YOUR_ROOM"), () => H(FL_I18N.L("WARD_YOU_STARED_AT_THE_CEILING"), { h: -4, m: -2 })],
         ],
       },
       {
-        t: "Rainy Week",
+        t: FL_I18N.L("WARD_RAINY_WEEK"),
         ico: "1f327-fe0f",
         who: null,
-        lead: () => "It's rained all week. Everyone on the ward is restless.",
+        lead: () => FL_I18N.L("WARD_IT_S_RAINED_ALL_WEEK"),
         ch: () => [
-          ["Read a book", () => H("You finished a whole novel.", { m: 2, s: 1 })],
+          [FL_I18N.L("CRIME_AND_READ_A_BOOK"), () => H(FL_I18N.L("WARD_YOU_FINISHED_A_WHOLE_NOVEL"), { m: 2, s: 1 })],
           [
-            "Start a sing-along",
+            FL_I18N.L("WARD_START_A_SING_ALONG"),
             () =>
               chance(0.6)
-                ? H("Half the ward joined in. Even a nurse sang.", { h: 5, m: 2 })
-                : H("Nobody joined in. Awkward.", { h: -2 }),
+                ? H(FL_I18N.L("WARD_HALF_THE_WARD_JOINED_IN"), { h: 5, m: 2 })
+                : H(FL_I18N.L("WARD_NOBODY_JOINED_IN_AWKWARD"), { h: -2 }),
           ],
-          ["Pace the halls", () => H("You walked about ten miles in circles.", { hp: 1 })],
+          [FL_I18N.L("WARD_PACE_THE_HALLS"), () => H(FL_I18N.L("WARD_YOU_WALKED_ABOUT_TEN_MILES"), { hp: 1 })],
         ],
       },
       {
-        t: "Fire Drill",
+        t: FL_I18N.L("WORK_EVENTS_FIRE_DRILL"),
         ico: "1f6a8",
         who: null,
-        lead: () => "The fire alarm goes off at 3 a.m. It's a drill.",
+        lead: () => FL_I18N.L("WARD_THE_FIRE_ALARM_GOES_OFF"),
         ch: () => [
-          ["Line up outside", () => H("You stood in the cold in your pajamas.", { c: 2 })],
-          ["Hide under the bed", () => H("They found you. It went in your chart.", { c: -5 })],
+          [FL_I18N.L("WARD_LINE_UP_OUTSIDE"), () => H(FL_I18N.L("WARD_YOU_STOOD_IN_THE_COLD"), { c: 2 })],
+          [FL_I18N.L("WARD_HIDE_UNDER_THE_BED"), () => H(FL_I18N.L("WARD_THEY_FOUND_YOU_IT_WENT"), { c: -5 })],
         ],
       },
       {
-        t: "Therapy Dog",
+        t: FL_I18N.L("WARD_THERAPY_DOG"),
         ico: "1f415",
         who: null,
-        lead: () => "A golden retriever named Biscuit is visiting the ward.",
+        lead: () => FL_I18N.L("WARD_A_GOLDEN_RETRIEVER_NAMED_BISCUIT"),
         ch: () => [
           [
-            "Pet Biscuit",
-            () => H("Biscuit put his head on your knee. Best day in weeks.", { h: 6, m: 4, i: -2 }),
+            FL_I18N.L("WARD_PET_BISCUIT"),
+            () => H(FL_I18N.L("WARD_BISCUIT_PUT_HIS_HEAD_ON"), { h: 6, m: 4, i: -2 }),
           ],
-          ["Stay back", () => H("You watched from across the room.", {})],
+          [FL_I18N.L("MILEV_PARARESCUE_STAY_BACK"), () => H(FL_I18N.L("WARD_YOU_WATCHED_FROM_ACROSS_THE"), {})],
         ],
       },
       {
-        t: "Art Show",
+        t: FL_I18N.L("WARD_ART_SHOW"),
         ico: "1f3a8",
         who: null,
-        lead: () => "The ward is hosting a little art show in the common room.",
+        lead: () => FL_I18N.L("WARD_THE_WARD_IS_HOSTING_A"),
         ch: () => [
           [
-            "Show your work",
-            () => H("People stopped and looked at your painting for a long time.", { h: 4, m: 3, p: 3 }),
+            FL_I18N.L("WARD_SHOW_YOUR_WORK"),
+            () => H(FL_I18N.L("WARD_PEOPLE_STOPPED_AND_LOOKED_AT"), { h: 4, m: 3, p: 3 }),
           ],
-          ["Keep it private", () => H("Your art stays in your folder.", {})],
+          [FL_I18N.L("WARD_KEEP_IT_PRIVATE"), () => H(FL_I18N.L("WARD_YOUR_ART_STAYS_IN_YOUR"), {})],
         ],
       },
       {
-        t: "Power Outage",
+        t: FL_I18N.L("WALMART_ROLE_POWER_OUTAGE"),
         ico: "1f56f-fe0f",
         who: null,
-        lead: () => "A storm knocks the power out. The ward goes pitch black and someone starts screaming.",
+        lead: () => FL_I18N.L("WARD_A_STORM_KNOCKS_THE_POWER"),
         ch: () => [
-          ["Stay calm", () => H("You sat still until the generators kicked in.", { c: 3 })],
+          [FL_I18N.L("WALMART_ROLE_STAY_CALM"), () => H(FL_I18N.L("WARD_YOU_SAT_STILL_UNTIL_THE"), { c: 3 })],
           [
-            "Help calm the others",
-            () => H("You talked people down in the dark. The staff noticed.", { c: 8, p: 4, m: 3 }),
+            FL_I18N.L("WARD_HELP_CALM_THE_OTHERS"),
+            () => H(FL_I18N.L("WARD_YOU_TALKED_PEOPLE_DOWN_IN"), { c: 8, p: 4, m: 3 }),
           ],
-          ["Panic", () => H("It took you hours to settle down.", { i: rint(2, 4), m: -3 })],
+          [FL_I18N.L("MILEV_RESCUESWIMMERS_PANIC"), () => H(FL_I18N.L("WARD_IT_TOOK_YOU_HOURS_TO"), { i: rint(2, 4), m: -3 })],
         ],
       },
       {
-        t: "Letter From Outside",
+        t: FL_I18N.L("WARD_LETTER_FROM_OUTSIDE"),
         ico: "1f48c",
         who: null,
-        lead: () => "You got a letter from a friend back home.",
+        lead: () => FL_I18N.L("WARD_YOU_GOT_A_LETTER_FROM"),
         ch: () => [
-          ["Read it right away", () => H("They miss you. They're saving you a seat.", { h: 5, m: 3 })],
-          ["Save it for a bad day", () => H("You tucked it under your pillow.", { m: 1 })],
+          [FL_I18N.L("WW_READ_IT_RIGHT_AWAY"), () => H(FL_I18N.L("WARD_THEY_MISS_YOU_THEY_RE"), { h: 5, m: 3 })],
+          [FL_I18N.L("WARD_SAVE_IT_FOR_A_BAD"), () => H(FL_I18N.L("WARD_YOU_TUCKED_IT_UNDER_YOUR"), { m: 1 })],
         ],
       },
       {
-        t: "Nightmare",
+        t: FL_I18N.L("WARD_NIGHTMARE"),
         ico: "1f631",
         who: null,
-        lead: () => "You wake up from a terrible nightmare, drenched in sweat.",
+        lead: () => FL_I18N.L("WARD_YOU_WAKE_UP_FROM_A"),
         ch: () => [
           [
-            "Talk to the night nurse",
-            () => H("Just saying it out loud took the power out of it.", { m: 2, i: -1 }),
+            FL_I18N.L("WARD_TALK_TO_THE_NIGHT_NURSE"),
+            () => H(FL_I18N.L("WARD_JUST_SAYING_IT_OUT_LOUD"), { m: 2, i: -1 }),
           ],
-          ["Write it down", () => H("You filled two pages. You brought it to your next session.", { p: 3 })],
-          ["Stay awake all night", () => H("You were a zombie the next day.", { hp: -2, m: -2 })],
+          [FL_I18N.L("FAMILY_EVENTS_WRITE_IT_DOWN"), () => H(FL_I18N.L("WARD_YOU_FILLED_TWO_PAGES_YOU"), { p: 3 })],
+          [FL_I18N.L("WARD_STAY_AWAKE_ALL_NIGHT"), () => H(FL_I18N.L("WARD_YOU_WERE_A_ZOMBIE_THE"), { hp: -2, m: -2 })],
         ],
       },
       {
-        t: "Movie Night",
+        t: FL_I18N.L("MILEV_RAIDERS_MOVIE_NIGHT"),
         ico: "1f3ac",
         who: null,
-        lead: () => "It's movie night and you get to pick.",
+        lead: () => FL_I18N.L("WARD_IT_S_MOVIE_NIGHT_AND"),
         ch: () => [
-          ["A comedy", () => H("The whole ward was laughing.", { h: 5, m: 2 })],
-          ["A horror movie", () => H("Not the best choice for this crowd. Nobody slept.", { h: -2, c: -3 })],
-          ["Skip it", () => H("You went to bed early.", {})],
+          [FL_I18N.L("WARD_A_COMEDY"), () => H(FL_I18N.L("WARD_THE_WHOLE_WARD_WAS_LAUGHING"), { h: 5, m: 2 })],
+          [FL_I18N.L("WARD_A_HORROR_MOVIE"), () => H(FL_I18N.L("WARD_NOT_THE_BEST_CHOICE_FOR"), { h: -2, c: -3 })],
+          [FL_I18N.L("MILEV_GENERAL_SKIP_IT"), () => H(FL_I18N.L("WARD_YOU_WENT_TO_BED_EARLY"), {})],
         ],
       },
       {
-        t: "Mystery Meat",
+        t: FL_I18N.L("LIFE_STAGES_MYSTERY_MEAT"),
         ico: "1f37d-fe0f",
         who: null,
-        lead: () => "Dinner is a grey meat of unknown origin.",
+        lead: () => FL_I18N.L("WARD_DINNER_IS_A_GREY_MEAT"),
         ch: () => [
           [
-            "Eat it",
-            () => (chance(0.6) ? H("It was... fine?", {}) : H("You were sick all night.", { hp: -3 })),
+            FL_I18N.L("MILEV_GENERAL_EAT_IT"),
+            () => (chance(0.6) ? H(FL_I18N.L("WARD_IT_WAS_FINE"), {}) : H(FL_I18N.L("LIFE_STAGES_YOU_WERE_SICK_ALL_NIGHT"), { hp: -3 })),
           ],
-          ["Trade it for bread", () => H("Bread and butter. Classic.", { h: 1 })],
+          [FL_I18N.L("WARD_TRADE_IT_FOR_BREAD"), () => H(FL_I18N.L("WARD_BREAD_AND_BUTTER_CLASSIC"), { h: 1 })],
         ],
       },
       {
-        t: "Sunset",
+        t: FL_I18N.L("AVATAR_AND_SUNSET"),
         ico: "1f305",
         who: null,
-        lead: () => "From the common room window, the sunset is turning everything orange.",
+        lead: () => FL_I18N.L("WARD_FROM_THE_COMMON_ROOM_WINDOW"),
         ch: () => [
           [
-            "Watch the whole thing",
-            () => H("For a few minutes, everything was quiet in your head too.", { m: 3, i: -2 }),
+            FL_I18N.L("WARD_WATCH_THE_WHOLE_THING"),
+            () => H(FL_I18N.L("WARD_FOR_A_FEW_MINUTES_EVERYTHING"), { m: 3, i: -2 }),
           ],
-          ["Ignore it", () => H("Just another day.", {})],
+          [FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), () => H(FL_I18N.L("LIFE_STAGES_JUST_ANOTHER_DAY"), {})],
         ],
       },
       {
-        t: "Can't Sleep",
+        t: FL_I18N.L("WARD_CAN_T_SLEEP"),
         ico: "1f4a4",
         who: null,
-        lead: () => "It's 4 a.m. and your brain won't turn off.",
+        lead: () => FL_I18N.L("WARD_IT_S_4_A_M"),
         ch: () => [
-          ["Ask for something to help you sleep", () => H("You slept like a rock.", { hp: 2, c: 1 })],
-          ["Count ceiling tiles", () => H("There are 148. You checked twice.", { m: -1 })],
+          [FL_I18N.L("WARD_ASK_FOR_SOMETHING_TO_HELP"), () => H(FL_I18N.L("WARD_YOU_SLEPT_LIKE_A_ROCK"), { hp: 2, c: 1 })],
+          [FL_I18N.L("WARD_COUNT_CEILING_TILES"), () => H(FL_I18N.L("WARD_THERE_ARE_148_YOU_CHECKED"), { m: -1 })],
         ],
       },
       {
-        t: "Bad Week",
+        t: FL_I18N.L("WARD_BAD_WEEK"),
         ico: "1f622",
         who: null,
-        lead: () => "Some weeks are worse than others. This one is bad. Everything feels heavy.",
+        lead: () => FL_I18N.L("WARD_SOME_WEEKS_ARE_WORSE_THAN"),
         ch: () => [
           [
-            "Tell a staff member",
+            FL_I18N.L("WARD_TELL_A_STAFF_MEMBER"),
             () =>
-              H("They sat with you and checked in every hour. It got a little lighter.", {
+              H(FL_I18N.L("WARD_THEY_SAT_WITH_YOU_AND"), {
                 m: 2,
                 c: 4,
                 p: 3,
               }),
           ],
-          ["Keep it to yourself", () => H("You got through it, barely.", { m: -4, i: rint(1, 3) })],
+          [FL_I18N.L("WARD_KEEP_IT_TO_YOURSELF"), () => H(FL_I18N.L("WARD_YOU_GOT_THROUGH_IT_BARELY"), { m: -4, i: rint(1, 3) })],
         ],
       },
       {
-        t: "Good Week",
+        t: FL_I18N.L("WARD_GOOD_WEEK"),
         ico: "1f31f",
         who: null,
-        lead: () => "For the first time in a long time, you had a genuinely good week.",
+        lead: () => FL_I18N.L("WARD_FOR_THE_FIRST_TIME_IN"),
         ch: () => [
           [
-            "Tell your doctor",
+            FL_I18N.L("WARD_TELL_YOUR_DOCTOR"),
             () =>
-              H('Your doctor was thrilled. It went in your chart: "Showing real improvement."', {
+              H(FL_I18N.L("WARD_YOUR_DOCTOR_WAS_THRILLED_IT"), {
                 p: 8,
                 m: 3,
                 c: 3,
               }),
           ],
-          ["Keep the streak going", () => H("You kept doing what was working.", { m: 3, i: -2 })],
+          [FL_I18N.L("WARD_KEEP_THE_STREAK_GOING"), () => H(FL_I18N.L("WARD_YOU_KEPT_DOING_WHAT_WAS"), { m: 3, i: -2 })],
         ],
       },
     ];
@@ -1694,11 +1694,11 @@
         mood: (i.rel ?? 50) >= 50 ? "happy" : "sad",
       }),
       jCard({
-        tag: o.name.length > 26 ? "Facility" : o.name,
+        tag: o.name.length > 26 ? FL_I18N.L("WARD_FACILITY") : o.name,
         ...(s ? { person: s } : {}),
         iconSrc: e(n.ico),
         title: n.t,
-        lead: `<b>Week ${o.week}.</b> ` + n.lead(l),
+        lead: `<b>${FL_I18N.L("WARD_WEEK", { WEEK: o.week })}</b> ` + n.lead(l),
         choices: n.ch(l).map(([e, o]) => [
           e,
           () => {
@@ -1706,10 +1706,10 @@
             if (
               (e.s && (state.stats.Smarts = clamp(state.stats.Smarts + e.s)), Y(e, i && (i.fam || i)), e.esc)
             )
-              return O(e.txt + " Your family is going to be furious.", "Escaped", !0);
+              return O(e.txt + FL_I18N.L("WARD_YOUR_FAMILY_IS_GOING_TO"), FL_I18N.L("MARKET_HORSES_ESCAPED"), !0);
             notice(
               n.t,
-              e.txt + (e.ext ? `<br><br>Your stay was extended by ${e.ext} weeks.` : ""),
+              e.txt + (e.ext ? `<br><br>${FL_I18N.L("WARD_YOUR_STAY_WAS_EXTENDED_BY", { EXT: e.ext })}` : ""),
               () => {
                 t() && t().week >= t().len && N(!0);
               },
@@ -1721,99 +1721,99 @@
   }
   const B = [
     [
-      "Why do you think you were brought here?",
+      FL_I18N.L("WARD_WHY_DO_YOU_THINK_YOU"),
       [
-        ["Because I wasn't okay, and I needed help", 2],
-        ["My family overreacted", 0],
-        ["I'm not sure, but I want to understand it", 1],
+        [FL_I18N.L("WARD_BECAUSE_I_WASN_T_OKAY"), 2],
+        [FL_I18N.L("WARD_MY_FAMILY_OVERREACTED"), 0],
+        [FL_I18N.L("WARD_I_M_NOT_SURE_BUT"), 1],
       ],
     ],
     [
-      "How have you been sleeping lately?",
+      FL_I18N.L("WARD_HOW_HAVE_YOU_BEEN_SLEEPING"),
       [
-        ["Much better than before", 2],
-        ["On and off", 1],
-        ["I don't really sleep", 0],
+        [FL_I18N.L("WARD_MUCH_BETTER_THAN_BEFORE"), 2],
+        [FL_I18N.L("WARD_ON_AND_OFF"), 1],
+        [FL_I18N.L("WARD_I_DON_T_REALLY_SLEEP"), 0],
       ],
     ],
     [
-      "What will you do if you start feeling overwhelmed after you leave?",
+      FL_I18N.L("WARD_WHAT_WILL_YOU_DO_IF"),
       [
-        ["Call my therapist or someone I trust", 2],
-        ["Just push through it", 0],
-        ["Go for a walk and write in my journal", 1],
+        [FL_I18N.L("WARD_CALL_MY_THERAPIST_OR_SOMEONE"), 2],
+        [FL_I18N.L("WARD_JUST_PUSH_THROUGH_IT"), 0],
+        [FL_I18N.L("WARD_GO_FOR_A_WALK_AND"), 1],
       ],
     ],
     [
-      "Will you keep taking your medication at home?",
+      FL_I18N.L("WARD_WILL_YOU_KEEP_TAKING_YOUR"),
       [
-        ["Yes, every day", 2],
-        ["If I remember", 1],
-        ["No, I don't need it", 0],
+        [FL_I18N.L("WARD_YES_EVERY_DAY"), 2],
+        [FL_I18N.L("WARD_IF_I_REMEMBER"), 1],
+        [FL_I18N.L("WARD_NO_I_DON_T_NEED"), 0],
       ],
     ],
     [
-      "Who can you reach out to for support?",
+      FL_I18N.L("WARD_WHO_CAN_YOU_REACH_OUT"),
       [
-        ["My family and my doctor", 2],
-        ["No one", 0],
-        ["A friend, maybe", 1],
+        [FL_I18N.L("WARD_MY_FAMILY_AND_MY_DOCTOR"), 2],
+        [FL_I18N.L("WARD_NO_ONE"), 0],
+        [FL_I18N.L("WARD_A_FRIEND_MAYBE"), 1],
       ],
     ],
     [
-      "Do you ever hear or see things other people don't?",
+      FL_I18N.L("WARD_DO_YOU_EVER_HEAR_OR"),
       [
-        ["Not anymore", 2],
-        ["Sometimes, but I know they're not real", 1],
-        ["All the time, and they're real", 0],
+        [FL_I18N.L("WARD_NOT_ANYMORE"), 2],
+        [FL_I18N.L("WARD_SOMETIMES_BUT_I_KNOW_THEY"), 1],
+        [FL_I18N.L("WARD_ALL_THE_TIME_AND_THEY"), 0],
       ],
     ],
     [
-      "How do you get along with the other patients?",
+      FL_I18N.L("WARD_HOW_DO_YOU_GET_ALONG"),
       [
-        ["Pretty well, I made a friend", 2],
-        ["I keep to myself", 1],
-        ["I can't stand any of them", 0],
+        [FL_I18N.L("WARD_PRETTY_WELL_I_MADE_A"), 2],
+        [FL_I18N.L("WARD_I_KEEP_TO_MYSELF"), 1],
+        [FL_I18N.L("WARD_I_CAN_T_STAND_ANY"), 0],
       ],
     ],
     [
-      "What's your plan for continuing treatment outside?",
+      FL_I18N.L("WARD_WHAT_S_YOUR_PLAN_FOR"),
       [
-        ["Weekly therapy and a check-in with my doctor", 2],
-        ["I'll figure it out", 0],
-        ["Maybe therapy once in a while", 1],
+        [FL_I18N.L("WARD_WEEKLY_THERAPY_AND_A_CHECK"), 2],
+        [FL_I18N.L("WARD_I_LL_FIGURE_IT_OUT"), 0],
+        [FL_I18N.L("WARD_MAYBE_THERAPY_ONCE_IN_A"), 1],
       ],
     ],
     [
-      "If someone upsets you, what do you do?",
+      FL_I18N.L("WARD_IF_SOMEONE_UPSETS_YOU_WHAT"),
       [
-        ["Take a breath and walk away", 2],
-        ["Yell until they stop", 0],
-        ["Stew on it for a while", 1],
+        [FL_I18N.L("WARD_TAKE_A_BREATH_AND_WALK"), 2],
+        [FL_I18N.L("WARD_YELL_UNTIL_THEY_STOP"), 0],
+        [FL_I18N.L("WARD_STEW_ON_IT_FOR_A"), 1],
       ],
     ],
     [
-      "Do you feel safe going home?",
+      FL_I18N.L("WARD_DO_YOU_FEEL_SAFE_GOING"),
       [
-        ["Yes, I do", 2],
-        ["I think so", 1],
-        ["No", 0],
+        [FL_I18N.L("WARD_YES_I_DO"), 2],
+        [FL_I18N.L("PRISON_EVENTS_I_THINK_SO"), 1],
+        [FL_I18N.L("WAR_AND_NO"), 0],
       ],
     ],
     [
-      "What have you learned about yourself here?",
+      FL_I18N.L("WARD_WHAT_HAVE_YOU_LEARNED_ABOUT"),
       [
-        ["That asking for help isn't weakness", 2],
-        ["Nothing", 0],
-        ["That I'm stronger than I thought", 2],
+        [FL_I18N.L("WARD_THAT_ASKING_FOR_HELP_ISN"), 2],
+        [FL_I18N.L("ACCOUNT_MARKET_NOTHING"), 0],
+        [FL_I18N.L("WARD_THAT_I_M_STRONGER_THAN"), 2],
       ],
     ],
     [
-      "What would you tell a new patient on their first day?",
+      FL_I18N.L("WARD_WHAT_WOULD_YOU_TELL_A"),
       [
-        ["It gets better if you let it", 2],
-        ["Keep your head down", 1],
-        ["Run", 0],
+        [FL_I18N.L("WARD_IT_GETS_BETTER_IF_YOU"), 2],
+        [FL_I18N.L("WW_KEEP_YOUR_HEAD_DOWN"), 1],
+        [FL_I18N.L("SCHOOL_EVENTS_RUN"), 0],
       ],
     ],
   ];
@@ -1828,11 +1828,11 @@
     const l = () => {
         const [t, a] = n[s];
         jCard({
-          tag: "Evaluation",
+          tag: FL_I18N.L("WARD_EVALUATION"),
           person: { name: `Dr. ${r.first} ${r.last}`, look: r.look, g: r.g, age: r.age, mood: "happy" },
           iconSrc: e("1f4cb"),
-          title: `Question ${s + 1} of 5`,
-          lead: `${0 === s ? (o ? "Your year is up. Before they can release you, the review board needs to evaluate you.<br><br>" : "You asked for an evaluation. Dr. " + r.last + " and two staff members sit across from you.<br><br>") : ""}"${t}"`,
+          title: FL_I18N.L("WARD_QUESTION_OF_5", { VALUE: s + 1 }),
+          lead: `${0 === s ? (o ? `${FL_I18N.L("WARD_YOUR_YEAR_IS_UP_BEFORE")}<br><br>` : FL_I18N.L("WARD_YOU_ASKED_FOR_AN_EVALUATION") + r.last + ` ${FL_I18N.L("WARD_AND_TWO_STAFF_MEMBERS_SIT")}<br><br>`) : ""}"${t}"`,
           choices: [...a]
             .sort(() => Math.random() - 0.5)
             .map(([e, t]) => [
@@ -1849,27 +1849,27 @@
           n = o ? t >= 9 : t >= 12 && e.ins < 65;
         return (
           say(
-            `I had a psychiatric evaluation at ${a.name}. ${n ? "They cleared me to go home." : "They said I wasn't ready yet."}`,
+            FL_I18N.L("WARD_I_HAD_A_PSYCHIATRIC_EVALUATION", { NAME: a.name, VALUE: n ? FL_I18N.L("WARD_THEY_CLEARED_ME_TO_GO") : FL_I18N.L("WARD_THEY_SAID_I_WASN_T") }),
           ),
           n
             ? O(
-                "The review board cleared you for discharge. " +
-                  (o ? "Your year is over." : `You're going home after ${a.week} weeks.`),
-                "Cleared for release",
+                FL_I18N.L("WARD_THE_REVIEW_BOARD_CLEARED_YOU") +
+                  (o ? FL_I18N.L("WARD_YOUR_YEAR_IS_OVER") : FL_I18N.L("WARD_YOU_RE_GOING_HOME_AFTER", { WEEK: a.week })),
+                FL_I18N.L("WARD_CLEARED_FOR_RELEASE"),
               )
             : o
               ? ((a.len += 10),
                 notice(
-                  "Not ready yet",
-                  "The review board decided you need more time. Your stay was extended by 10 weeks.",
+                  FL_I18N.L("WARD_NOT_READY_YET"),
+                  FL_I18N.L("WARD_THE_REVIEW_BOARD_DECIDED_YOU"),
                   v,
                   !0,
                 ))
               : void notice(
-                  "Not ready yet",
+                  FL_I18N.L("WARD_NOT_READY_YET"),
                   e.ins >= 65
-                    ? `You said all the right things, but Dr. ${r.last} said your symptoms are still too severe. You can ask again in about 10 weeks.`
-                    : `Dr. ${r.last} said you're making progress, but you're not ready. You can ask again in about 10 weeks.`,
+                    ? FL_I18N.L("WARD_YOU_SAID_ALL_THE_RIGHT", { LAST: r.last })
+                    : FL_I18N.L("WARD_DR_SAID_YOU_RE_MAKING", { LAST: r.last }),
                   v,
                   !0,
                 )
@@ -1901,23 +1901,23 @@
       screen.classList.remove("open"),
       say(
         n
-          ? `I escaped from ${r.name} after ${s} weeks.`
-          : `I was discharged from ${r.name} after ${s} weeks.`,
+          ? FL_I18N.L("WARD_I_ESCAPED_FROM_AFTER_WEEKS", { NAME: r.name, S: s })
+          : FL_I18N.L("WARD_I_WAS_DISCHARGED_FROM_AFTER", { NAME: r.name, S: s }),
       ),
       s < 52 && (state.weekNo = { age: state.age, n: Math.max(0, s % 52) }),
       jCard({
-        tag: "Facility",
+        tag: FL_I18N.L("WARD_FACILITY"),
         iconSrc: e(n ? "1f6aa" : "1f3e0"),
         title: a,
-        lead: `${o}<br><br>${c ? "Honestly, the place made things worse." : d ? "You leave in a much better place than when you came in." : "You're not sure if it helped, but you got through it."}`,
+        lead: `${o}<br><br>${c ? FL_I18N.L("WARD_HONESTLY_THE_PLACE_MADE_THINGS") : d ? FL_I18N.L("WARD_YOU_LEAVE_IN_A_MUCH") : FL_I18N.L("WARD_YOU_RE_NOT_SURE_IF")}`,
         rows: [
-          ["Time There", `${s} weeks`],
-          ["Mental Health", `${h.mh}% → ${Math.round(i.mh)}%`],
-          ["Insanity", `${h.ins}% → ${Math.round(i.ins)}%`],
+          [FL_I18N.L("WARD_TIME_THERE"), FL_I18N.L("WARD_WEEKS", { S: s })],
+          [FL_I18N.L("SETUP_AND_MENTAL_HEALTH"), `${h.mh}% → ${Math.round(i.mh)}%`],
+          [FL_I18N.L("SETUP_AND_INSANITY"), `${h.ins}% → ${Math.round(i.ins)}%`],
         ],
         bars: [
-          ["Mental Health", i.mh],
-          ["Insanity", i.ins, l],
+          [FL_I18N.L("SETUP_AND_MENTAL_HEALTH"), i.mh],
+          [FL_I18N.L("SETUP_AND_INSANITY"), i.ins, l],
         ],
         ok: () => {},
       }),

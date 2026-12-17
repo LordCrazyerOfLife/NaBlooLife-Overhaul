@@ -85,29 +85,29 @@
     <!-- ================= HOME ================= -->
     <section class="screen on" id="home">
       <img class="logo" src="../icons/icon-192.png" alt="" />
-      <h1>NaBlooLife</h1>
+      <h1 data-loc="MENU_HTML_NABLOOLIFE">NaBlooLife</h1>
       <p class="sub" id="homeSub"></p>
-      <button class="big start" data-go="start">▶ Start</button>
+      <button class="big start" data-go="start" data-loc="MENU_HTML_START">▶ Start</button>
       <button class="big" data-go="mods">🧩 Mods <small id="modCount"></small></button>
-      <button class="big" data-go="settings">⚙ Settings</button>
+      <button class="big" data-go="settings" data-loc="MENU_HTML_SETTINGS">⚙ Settings</button>
     </section>
 
     <!-- ================= MODS ================= -->
     <section class="screen" id="mods">
-      <div class="bar"><button class="back" data-go="home">‹ Back</button><h2>Mods</h2><span class="count" id="modsOn"></span></div>
+      <div class="bar"><button class="back" data-go="home" data-loc="MENU_HTML_BACK">‹ Back</button><h2 data-loc="MENUS_AND_MODS">Mods</h2><span class="count" id="modsOn"></span></div>
       <input class="search" id="modSearch" type="search" placeholder="Search mods" autocomplete="off" />
       <h3>Your mods</h3>
       <div class="list" id="customList"></div>
       <div class="row" style="padding:10px 0 0;border:0">
-        <button class="small-btn go" id="addMod">+ Add a mod file</button>
+        <button class="small-btn go" id="addMod" data-loc="MENU_HTML_ADD_A_MOD_FILE">+ Add a mod file</button>
         <input type="file" id="modFile" accept=".js,text/javascript" hidden />
       </div>
       <h3>Verified mods</h3>
       <div class="list" id="verifiedList"></div>
       <h3>Content packs</h3>
       <div class="row" style="padding:0 0 8px;border:0;gap:8px">
-        <button class="small-btn" id="packsAllOn">All on</button>
-        <button class="small-btn" id="packsAllOff">All off</button>
+        <button class="small-btn" id="packsAllOn" data-loc="MENU_HTML_ALL_ON">All on</button>
+        <button class="small-btn" id="packsAllOff" data-loc="MENU_HTML_ALL_OFF">All off</button>
       </div>
       <div class="list" id="packList"></div>
       <p class="note">Mods load when you press Start, after the game's own code. Changes take effect the next time the game starts.
@@ -116,19 +116,19 @@
 
     <!-- ================= SETTINGS ================= -->
     <section class="screen" id="settings">
-      <div class="bar"><button class="back" data-go="home">‹ Back</button><h2>Settings</h2></div>
+      <div class="bar"><button class="back" data-go="home" data-loc="MENU_HTML_BACK">‹ Back</button><h2 data-loc="MENUS_AND_SETTINGS">Settings</h2></div>
       <div class="list">
-        <div class="row"><div class="t"><b>Language</b><span>The game's language</span></div>
+        <div class="row"><div class="t"><b data-loc="MILEV_RAIDERS_LANGUAGE">Language</b><span data-loc="MENU_HTML_THE_GAME_S_LANGUAGE">The game's language</span></div>
           <select id="setLang"><option value="en">English</option><option value="es">Español</option><option value="pt">Português (Brasil)</option></select></div>
-        <div class="row"><div class="t"><b>Theme</b><span>Light or dark screens</span></div>
+        <div class="row"><div class="t"><b data-loc="DIRECTOR_THEME_2">Theme</b><span data-loc="MENU_HTML_LIGHT_OR_DARK_SCREENS">Light or dark screens</span></div>
           <select id="setTheme"><option value="dark">Dark</option><option value="light">Light</option></select></div>
-        <div class="row"><div class="t"><b>Sound</b><span>Game sounds and effects</span></div>
+        <div class="row"><div class="t"><b data-loc="MENU_HTML_SOUND">Sound</b><span data-loc="MENU_HTML_GAME_SOUNDS_AND_EFFECTS">Game sounds and effects</span></div>
           <label class="sw"><input type="checkbox" data-setting="sound" /><i></i></label></div>
-        <div class="row"><div class="t"><b>Big text</b><span>Larger text in the game</span></div>
+        <div class="row"><div class="t"><b data-loc="MENU_HTML_BIG_TEXT">Big text</b><span data-loc="MENU_HTML_LARGER_TEXT_IN_THE_GAME">Larger text in the game</span></div>
           <label class="sw"><input type="checkbox" data-setting="bigText" /><i></i></label></div>
-        <div class="row"><div class="t"><b>Snow</b><span>Falling snow on the loading screen</span></div>
+        <div class="row"><div class="t"><b data-loc="MENU_HTML_SNOW">Snow</b><span data-loc="MENU_HTML_FALLING_SNOW_ON_THE_LOADING">Falling snow on the loading screen</span></div>
           <label class="sw"><input type="checkbox" data-setting="snow" /><i></i></label></div>
-        <div class="row"><div class="t"><b>Game size</b><span id="sizeLabel"></span></div>
+        <div class="row"><div class="t"><b data-loc="MENU_HTML_GAME_SIZE">Game size</b><span id="sizeLabel"></span></div>
           <input type="range" id="setSize" min="0.7" max="1.3" step="0.05" /></div>
       </div>
       <p class="note">More settings are in the game: Main Menu › Settings.</p>
@@ -136,7 +136,16 @@
 
     <div id="toast"></div>
 
-    <script src="../scripts/tools/mod-registry.js?v=1"></script>
+    <!-- languages: the translator, the English text of every key, then the chosen language's file (as in game.html) -->
+    <script src="i18n.js?v=5"></script>
+    <script src="i18n/en.loc.js"></script>
+    <script>
+      if (FL_I18N.lang !== "en")
+        document.write(
+          '<script src="i18n/' + FL_I18N.lang + '.loc.js"><\/script>',
+        );
+    </script>
+    <script src="../scripts/tools/mod-registry.js?v=31"></script>
     <script>
       (() => {
         "use strict";
@@ -155,7 +164,7 @@
             localStorage.setItem(key, JSON.stringify(value));
             return true;
           } catch (e) {
-            toast("Couldn't save: storage is full.");
+            toast(L("MENU_HTML_COULDN_T_SAVE_STORAGE_IS"));
             return false;
           }
         };
@@ -214,8 +223,8 @@
         const customRow = (c) =>
           `<div class="row" data-name="${esc((c.name || "").toLowerCase())}">
             <img src="ui/gear.png" alt="" onerror="this.style.visibility='hidden'" />
-            <div class="t"><b>${esc(c.name || "Custom Mod")}</b><span>${c.kind === "file" ? "Your file" : "Added from a link"}</span></div>
-            <button class="small-btn bad" data-remove="${esc(c.id)}">Remove</button>
+            <div class="t"><b>${esc(c.name || L("MODSOURCES_CUSTOM_MOD"))}</b><span>${c.kind === "file" ? L("MENU_HTML_YOUR_FILE") : L("MENU_HTML_ADDED_FROM_A_LINK")}</span></div>
+            <button class="small-btn bad" data-remove="${esc(c.id)}">${L("MENU_HTML_REMOVE")}</button>
             <label class="sw"><input type="checkbox" data-custom="${esc(c.id)}" ${customOn(c) ? "checked" : ""} /><i></i></label>
           </div>`;
 
@@ -255,10 +264,10 @@
           const remove = e.target.closest("[data-remove]");
           if (!remove) return;
           const mod = customs().find((c) => c.id === remove.dataset.remove);
-          if (!mod || !confirm(`Remove "${mod.name}"?`)) return;
+          if (!mod || !confirm(L("MENU_HTML_REMOVE_2", { NAME: mod.name }))) return;
           writeJson(CUSTOM_KEY, customs().filter((c) => c.id !== mod.id));
           paintMods();
-          toast("Removed.");
+          toast(L("MENU_HTML_REMOVED"));
         });
         const setAllPacks = (on) => {
           const map = enabledMap();
@@ -281,10 +290,10 @@
             let binary = "";
             for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
             const id = `custom:${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
-            const name = file.name.replace(/\.js$/i, "") || "Custom Mod";
+            const name = file.name.replace(/\.js$/i, "") || L("MODSOURCES_CUSTOM_MOD");
             if (writeJson(CUSTOM_KEY, [...customs(), { kind: "file", id, name, code64: btoa(binary), on: true }])) {
               paintMods();
-              toast(`Added "${name}".`);
+              toast(L("MENU_HTML_ADDED", { NAME: name }));
             }
           };
           reader.readAsText(file);
@@ -318,14 +327,14 @@
         }
         $("#setLang").onchange = (e) => {
           saveSetting("lang", e.target.value);
-          toast("Language saved.");
+          toast(L("MENU_HTML_LANGUAGE_SAVED"));
         };
         $("#setTheme").onchange = (e) => {
           try {
             localStorage.setItem(THEME_KEY, e.target.value);
             localStorage.setItem("bitlifepp-dark-default", "1"); // so the game doesn't switch it back to dark on first run
           } catch (err) {}
-          toast("Theme saved.");
+          toast(L("MENU_HTML_THEME_SAVED"));
         };
         document.addEventListener("change", (e) => {
           const box = e.target.closest("[data-setting]");
@@ -342,9 +351,9 @@
         // ---------------------------------------------------------------- home
         function paintHome() {
           $("#modCount").textContent = `(${countOn()} on)`;
-          let sub = "Start a new life or continue your last one.";
+          let sub = L("MENU_HTML_START_A_NEW_LIFE_OR");
           try {
-            if (localStorage.getItem("bitlifepp-active")) sub = "Continue your life, or start a new one.";
+            if (localStorage.getItem("bitlifepp-active")) sub = L("MENU_HTML_CONTINUE_YOUR_LIFE_OR_START");
           } catch (e) {}
           $("#homeSub").textContent = sub;
         }

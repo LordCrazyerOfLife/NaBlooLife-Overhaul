@@ -34,7 +34,7 @@
       String(e)
         .replace(/[&<>"]/g, (e) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[e])
         .replace(/\n/g, "<br>"),
-    d = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    d = [FL_I18N.L("WEB_AND_JAN"), FL_I18N.L("WEB_AND_FEB"), FL_I18N.L("WEB_AND_MAR"), FL_I18N.L("WEB_AND_APR"), FL_I18N.L("SOCIAL_ACCOUNTS_MAY"), FL_I18N.L("WEB_AND_JUN"), FL_I18N.L("WEB_AND_JUL"), FL_I18N.L("WEB_AND_AUG"), FL_I18N.L("WEB_AND_SEP"), FL_I18N.L("WEB_AND_OCT"), FL_I18N.L("WEB_AND_NOV"), FL_I18N.L("WEB_AND_DEC")],
     c = (e) => {
       const t = Math.floor(e / 60);
       return `${t % 12 || 12}:${String(e % 60).padStart(2, "0")} ${t < 12 ? "AM" : "PM"}`;
@@ -74,8 +74,8 @@
             last: SURNAME,
             g: h(t.gender),
             age: t.ageAtBirth + state.age,
-            rel: t.role ? `the player's ${t.role.toLowerCase()}` : "the player's parent",
-            label: t.role || "Parent",
+            rel: t.role ? FL_I18N.L("MAIL_REPLY_THE_PLAYER_S", { TO_LOWER_CASE: t.role.toLowerCase() }) : FL_I18N.L("MAIL_REPLY_THE_PLAYER_S_PARENT"),
+            label: t.role || FL_I18N.L("MAIL_REPLY_PARENT"),
           }),
         ),
       (state.family || [])
@@ -89,14 +89,14 @@
             last: t.last || SURNAME,
             g: h(t.g),
             age: a,
-            rel: "the player's " + ("f" === t.g ? "sister" : "brother"),
-            label: "f" === t.g ? "Sister" : "Brother",
+            rel: FL_I18N.L("MAIL_REPLY_THE_PLAYER_S_3") + ("f" === t.g ? "sister" : "brother"),
+            label: "f" === t.g ? FL_I18N.L("LIFE_AND_SISTER") : FL_I18N.L("LIFE_AND_BROTHER"),
           });
         }),
       (state.lovers || [])
         .filter((e) => !e.dead && e.first)
         .forEach((t) => {
-          const a = "function" == typeof loverTitle ? loverTitle(t) : "Partner";
+          const a = "function" == typeof loverTitle ? loverTitle(t) : FL_I18N.L("JOBS_PARTNER");
           e.push({
             kind: "partner",
             p: t,
@@ -104,7 +104,7 @@
             last: t.last || "",
             g: h(t.g),
             age: loverAge(t),
-            rel: `the player's ${a.toLowerCase()}`,
+            rel: FL_I18N.L("MAIL_REPLY_THE_PLAYER_S", { TO_LOWER_CASE: a.toLowerCase() }),
             label: a,
           });
         }),
@@ -118,8 +118,8 @@
             last: t.last || "",
             g: h(t.g),
             age: friendAge(t),
-            rel: "the player's friend",
-            label: t.best ? "Best Friend" : "Friend",
+            rel: FL_I18N.L("MAIL_REPLY_THE_PLAYER_S_FRIEND"),
+            label: t.best ? FL_I18N.L("RELATIONSHIPS_AND_BEST_FRIEND") : FL_I18N.L("KID_EVENTS_FRIEND"),
           }),
         ),
       e
@@ -130,11 +130,11 @@
   window.mailCanReply = (e) => !1;
   const f = (e) =>
       e >= 80
-        ? "very close"
+        ? FL_I18N.L("MAIL_REPLY_VERY_CLOSE")
         : e >= 60
           ? "close"
           : e >= 40
-            ? "okay, not especially close"
+            ? FL_I18N.L("MAIL_REPLY_OKAY_NOT_ESPECIALLY_CLOSE")
             : e >= 20
               ? "strained"
               : "terrible",
@@ -153,8 +153,8 @@
         const s = e.textContent.trim();
         if (s && !(s.length > 220))
           return n && n.test(s)
-            ? o.push(`At age ${t}: ${s}`)
-            : void (!b.test(s) && g.test(s) && a.push(`At age ${t}: ${s}`));
+            ? o.push(FL_I18N.L("MAIL_REPLY_AT_AGE", { T: t, S: s }))
+            : void (!b.test(s) && g.test(s) && a.push(FL_I18N.L("MAIL_REPLY_AT_AGE", { T: t, S: s })));
       });
     });
     const s = [];
@@ -167,7 +167,7 @@
           /\b(I inherited|I got a (part-time )?job|I was promoted|I got promoted|I started working|I was fired|I got fired|I quit my job|I retired)\b/i.test(
             a,
           ) &&
-          s.push(`At age ${t ? t[1] : "?"}: ${a}`);
+          s.push(FL_I18N.L("MAIL_REPLY_AT_AGE_2", { T: t ? t[1] : "?", A: a }));
       });
     }),
       ($.news = s);
@@ -176,7 +176,7 @@
           .map((e) => e.textContent.trim())
           .filter((e) => e && e.length < 220 && !b.test(e) && !(n && n.test(e)))
           .slice(-8)
-          .map((e) => `This year: ${e}`)
+          .map((e) => FL_I18N.L("MAIL_REPLY_THIS_YEAR", { E: e }))
       : [];
     return { big: a.slice(-60), recent: r, mine: o.slice(-30) };
   }
@@ -199,7 +199,7 @@
         ).test(e.lead),
       s = state.choiceLog || [],
       r = (e) =>
-        `At age ${e.age}, "${e.title}"${e.tag ? ` (${e.tag}${e.who ? `, with ${e.who}` : ""})` : ""}: ${e.lead} The player chose: "${e.choice}".`;
+        FL_I18N.L("MAIL_REPLY_AT_AGE_THE_PLAYER_CHOSE", { AGE: e.age, TITLE: e.title, VALUE: e.tag ? ` (${e.tag}${e.who ? `, with ${e.who}` : ""})` : "", LEAD: e.lead, CHOICE: e.choice });
     return {
       about: s
         .filter(
@@ -226,7 +226,7 @@
         n = (e) => {
           const t = a.sec[e.id];
           return t && !t.dead && t.price > 0
-            ? `${e.name}${e.tick ? ` (${e.tick})` : ""}: ${o(t.price)}${"number" == typeof t.last ? `, ${t.last >= 0 ? "up" : "down"} ${Math.abs(Math.round(100 * t.last))}% over the last year` : ""}`
+            ? `${e.name}${e.tick ? ` (${e.tick})` : ""}: ${o(t.price)}${"number" == typeof t.last ? FL_I18N.L("MAIL_REPLY_OVER_THE_LAST_YEAR", { VALUE: t.last >= 0 ? "up" : "down", ABS: Math.abs(Math.round(100 * t.last)) }) : ""}`
             : null;
         },
         s = ["crypto", "stocks", "penny", "funds"].map((e) => {
@@ -282,11 +282,11 @@
       const s = (function (e) {
           return e && state.bankOpen
             ? "partner" === e.kind && state.spouse && e.p === state.spouse && !state.spouse.dead
-              ? "You are married to the player and share a joint bank account, so you can see their balance any time."
+              ? FL_I18N.L("MAIL_REPLY_YOU_ARE_MARRIED_TO_THE")
               : "parent" === e.kind && state.bankLock && state.bankLock.by === e.first
-                ? "You locked the player's bank account, so you can see exactly what is in it."
+                ? FL_I18N.L("MAIL_REPLY_YOU_LOCKED_THE_PLAYER_S")
                 : "parent" === e.kind && state.age < 18
-                  ? "The player is a minor, so their bank account is linked to yours and you can see the balance."
+                  ? FL_I18N.L("MAIL_REPLY_THE_PLAYER_IS_A_MINOR")
                   : ""
             : "";
         })(e),
@@ -304,22 +304,22 @@
               : (+e).toPrecision(3),
         h = [];
       if (
-        (s && h.push(`Bank balance right now: ${usd(Math.round(state.money || 0))}.`),
+        (s && h.push(FL_I18N.L("MAIL_REPLY_BANK_BALANCE_RIGHT_NOW", { USD: usd(Math.round(state.money || 0)) })),
         l && (l.rows.length || Math.abs(l.total) >= d))
       ) {
         const e = l.total - l.crypto;
         h.push(
-          `Investments worth ${usd(Math.round(l.worth))} in total. Overall profit from investing: ${c(l.total)}. From crypto: ${c(l.crypto)}. From stocks and funds: ${c(e)}.`,
+          FL_I18N.L("MAIL_REPLY_INVESTMENTS_WORTH_IN_TOTAL_OVERALL", { USD: usd(Math.round(l.worth)), C: c(l.total), C_2: c(l.crypto), C_3: c(e) }),
         ),
           l.rows
             .sort((e, t) => t.value - e.value)
             .slice(0, 12)
             .forEach((e) =>
               h.push(
-                `- ${u(e.units)} ${"crypto" === e.type ? "" : "shares of "}${e.name}${e.tick ? ` (${e.tick})` : ""}: worth ${usd(Math.round(e.value))} now, they paid ${usd(Math.round(e.cost))} (${c(e.value - e.cost)})${e.dead ? ", and it has collapsed" : ""}.`,
+                FL_I18N.L("MAIL_REPLY_WORTH_NOW_THEY_PAID", { U: u(e.units), VALUE: "crypto" === e.type ? "" : "shares of ", NAME: e.name, VALUE_2: e.tick ? ` (${e.tick})` : "", USD: usd(Math.round(e.value)), USD_2: usd(Math.round(e.cost)), C: c(e.value - e.cost), VALUE_3: e.dead ? FL_I18N.L("MAIL_REPLY_AND_IT_HAS_COLLAPSED") : "" }),
               ),
             );
-      } else h.push("They have no investments at all: no stocks and no crypto.");
+      } else h.push(FL_I18N.L("MAIL_REPLY_THEY_HAVE_NO_INVESTMENTS_AT"));
       return { facts: h.join("\n"), access: s, told: !!r };
     } catch (e) {
       return null;
@@ -329,13 +329,13 @@
     const e = state.look && state.look.addict;
     if (!e) return "";
     const t = [
-      e.red && "bloodshot red eyes",
-      e.bags >= 0.3 && (e.bags >= 0.7 ? "heavy, dark" : "dark") + " bags under their eyes",
-      e.hollow && "hollow, sunken cheeks",
-      e.sores > 0 && (e.sores >= 4 ? "lots of" : "some") + " sores on their face",
+      e.red && FL_I18N.L("MAIL_REPLY_BLOODSHOT_RED_EYES"),
+      e.bags >= 0.3 && (e.bags >= 0.7 ? FL_I18N.L("MAIL_REPLY_HEAVY_DARK") : "dark") + FL_I18N.L("MAIL_REPLY_BAGS_UNDER_THEIR_EYES"),
+      e.hollow && FL_I18N.L("MAIL_REPLY_HOLLOW_SUNKEN_CHEEKS"),
+      e.sores > 0 && (e.sores >= 4 ? FL_I18N.L("MAIL_REPLY_LOTS_OF") : "some") + FL_I18N.L("MAIL_REPLY_SORES_ON_THEIR_FACE"),
     ].filter(Boolean);
     return t.length
-      ? `Drug use has visibly changed how they look: ${t.join(", ")}. Anyone who sees them can tell something is wrong.`
+      ? FL_I18N.L("MAIL_REPLY_DRUG_USE_HAS_VISIBLY_CHANGED", { JOIN: t.join(", ") })
       : "";
   }
   const M = new Set([
@@ -344,14 +344,14 @@
     "mushrooms",
     "ecstasy",
     "pills",
-    "sleeping pills",
-    "Xanax",
+    FL_I18N.L("22B_NIGHTLIFE_SLEEPING_PILLS_2"),
+    FL_I18N.L("22B_NIGHTLIFE_XANAX"),
     "painkillers",
     "cocaine",
     "meth",
     "heroin",
     "fentanyl",
-    "cough syrup",
+    FL_I18N.L("22B_NIGHTLIFE_COUGH_SYRUP_2"),
   ]);
   function E(e, t) {
     const a = e ? (e.p.rel ?? 50) : 0,
@@ -374,15 +374,15 @@
         .filter(([e, t]) => t && !t.stranger && !t.banned && socOf(e) && (t.subs || 0) >= 1e3)
         .sort((e, t) => (t[1].subs || 0) - (e[1].subs || 0))
         .slice(0, 3)
-        .map(([e, t]) => `@${handleOf(e)} on ${socOf(e)[1]} (${fmtN(t.subs)} followers)`),
+        .map(([e, t]) => FL_I18N.L("MAIL_REPLY_ON_FOLLOWERS", { HANDLE_OF: handleOf(e), SOC_OF: socOf(e)[1], FMT_N: fmtN(t.subs) })),
       u = state.stats || {},
       h = "function" == typeof myTats ? myTats(state.look) : null,
       p = h
         ? [
-            h.fh && `"${tatLabel("fh", h.fh)}" tattooed on their forehead`,
-            h.cl && `a "${tatLabel("cl", h.cl)}" tattoo on their left cheek`,
-            h.cr && `a "${tatLabel("cr", h.cr)}" tattoo on their right cheek`,
-            h.td && "teardrop tattoo" + (3 === h.td ? "s under both eyes" : " under one eye"),
+            h.fh && FL_I18N.L("MAIL_REPLY_TATTOOED_ON_THEIR_FOREHEAD", { TAT_LABEL: tatLabel("fh", h.fh) }),
+            h.cl && FL_I18N.L("MAIL_REPLY_A_TATTOO_ON_THEIR_LEFT", { TAT_LABEL: tatLabel("cl", h.cl) }),
+            h.cr && FL_I18N.L("MAIL_REPLY_A_TATTOO_ON_THEIR_RIGHT", { TAT_LABEL: tatLabel("cr", h.cr) }),
+            h.td && FL_I18N.L("MAIL_REPLY_TEARDROP_TATTOO") + (3 === h.td ? FL_I18N.L("MAIL_REPLY_S_UNDER_BOTH_EYES") : FL_I18N.L("MAIL_REPLY_UNDER_ONE_EYE")),
           ].filter(Boolean)
         : [],
       m =
@@ -393,34 +393,34 @@
             ])[1]
           : "",
       g = [
-        `Their looks: ${y(u.Looks, ["stunning", "good-looking", "average-looking", "plain", "unattractive"])}.`,
-        p.length ? `They have face tattoos: ${p.join(", ")}.` : "",
-        m ? `They have a big "${m}" face tattoo.` : "",
-        state.look && state.look.beard ? "They have a beard." : "",
-        state.mod && state.mod.color ? "Their hair is dyed an unusual color." : "",
+        FL_I18N.L("MAIL_REPLY_THEIR_LOOKS", { Y: y(u.Looks, ["stunning", "good-looking", "average-looking", "plain", "unattractive"]) }),
+        p.length ? FL_I18N.L("MAIL_REPLY_THEY_HAVE_FACE_TATTOOS", { JOIN: p.join(", ") }) : "",
+        m ? FL_I18N.L("MAIL_REPLY_THEY_HAVE_A_BIG_FACE", { M: m }) : "",
+        state.look && state.look.beard ? FL_I18N.L("MAIL_REPLY_THEY_HAVE_A_BEARD") : "",
+        state.mod && state.mod.color ? FL_I18N.L("MAIL_REPLY_THEIR_HAIR_IS_DYED_AN") : "",
         S(),
       ]
         .filter(Boolean)
         .join(" "),
-      w = `Health: ${y(u.Health, ["very healthy", "healthy", "so-so", "sickly", "very sick"])}. Mood lately: ${y(u.Happiness, ["very happy", "happy", "okay", "unhappy", "miserable"])}. Smarts: ${y(u.Smarts, ["brilliant", "smart", "average", "not very bright", "struggles a lot"])}.`,
+      w = FL_I18N.L("MAIL_REPLY_HEALTH_MOOD_LATELY_SMARTS", { Y: y(u.Health, [FL_I18N.L("MAIL_REPLY_VERY_HEALTHY"), "healthy", "so-so", "sickly", FL_I18N.L("MAIL_REPLY_VERY_SICK")]), Y_2: y(u.Happiness, [FL_I18N.L("MAIL_REPLY_VERY_HAPPY"), "happy", "okay", "unhappy", "miserable"]), Y_3: y(u.Smarts, ["brilliant", "smart", "average", FL_I18N.L("MAIL_REPLY_NOT_VERY_BRIGHT"), FL_I18N.L("MAIL_REPLY_STRUGGLES_A_LOT")]) }),
       v = "function" == typeof netWorth ? netWorth() : state.money || 0,
-      x = `Money: ${v < localPrice(1e3) ? "broke" : v < localPrice(5e4) ? "getting by" : v < localPrice(1e6) ? "comfortable" : v < localPrice(5e7) ? "a millionaire" : "extremely rich"} (net worth about ${usd(Math.round(v))}).`,
+      x = FL_I18N.L("MAIL_REPLY_MONEY_NET_WORTH_ABOUT", { VALUE: v < localPrice(1e3) ? "broke" : v < localPrice(5e4) ? FL_I18N.L("MAIL_REPLY_GETTING_BY") : v < localPrice(1e6) ? "comfortable" : v < localPrice(5e7) ? "a millionaire" : FL_I18N.L("MAIL_REPLY_EXTREMELY_RICH"), USD: usd(Math.round(v)) }),
       T = state.prison
-        ? `They are in ${state.prison.name || "prison"} right now for ${state.prison.crime}.`
+        ? FL_I18N.L("MAIL_REPLY_THEY_ARE_IN_RIGHT_NOW", { NAME: state.prison.name || "prison", CRIME: state.prison.crime })
         : state.job
-          ? `They work as ${/^[aeiou]/i.test(state.job.t) ? "an" : "a"} ${state.job.t}${state.job.emp ? ` at ${state.job.emp}` : ""}${state.job.yrs ? ` (${state.job.yrs} year${state.job.yrs > 1 ? "s" : ""} there)` : " (they just started)"}.`
+          ? FL_I18N.L("MAIL_REPLY_THEY_WORK_AS", { VALUE: /^[aeiou]/i.test(state.job.t) ? "an" : "a", T: state.job.t, VALUE_2: state.job.emp ? ` at ${state.job.emp}` : "", VALUE_3: state.job.yrs ? ` (${state.job.yrs} year${state.job.yrs > 1 ? "s" : ""} there)` : " (they just started)" })
           : state.school
-            ? `They go to ${state.school.name}.`
+            ? FL_I18N.L("MAIL_REPLY_THEY_GO_TO", { NAME: state.school.name })
             : state.age >= 18
-              ? "They are unemployed."
+              ? FL_I18N.L("MAIL_REPLY_THEY_ARE_UNEMPLOYED")
               : "",
       E = state.felony
-        ? `They have a criminal record (convicted of ${state.felony.crime} at age ${state.felony.age}).`
+        ? FL_I18N.L("MAIL_REPLY_THEY_HAVE_A_CRIMINAL_RECORD", { CRIME: state.felony.crime, AGE: state.felony.age })
         : (state.record || 0) > 0
-          ? "They have had trouble with the police."
+          ? FL_I18N.L("MAIL_REPLY_THEY_HAVE_HAD_TROUBLE_WITH")
           : "";
     if (e) {
-      i.push(`Where they live: ${state.city || "unknown"}.`);
+      i.push(FL_I18N.L("MAIL_REPLY_WHERE_THEY_LIVE", { CITY: state.city || "unknown" }));
       const n = (function () {
           try {
             const e = window.INVEST;
@@ -433,17 +433,17 @@
               r = e.cryptoCost ? e.cryptoCost() : 0,
               i = (t.cryptoReal || 0) + s - r;
             if (a < localPrice(1e3) && Math.abs(n) < localPrice(1e3)) return null;
-            const l = [`They have about ${usd(Math.round(a))} invested`];
+            const l = [FL_I18N.L("MAIL_REPLY_THEY_HAVE_ABOUT_INVESTED", { USD: usd(Math.round(a)) })];
             return (
               Math.abs(n) >= localPrice(1e3) &&
                 l.push(
-                  `${n >= 0 ? "and have made" : "and have lost"} about ${usd(Math.round(Math.abs(n)))} from investing overall`,
+                  FL_I18N.L("MAIL_REPLY_ABOUT_FROM_INVESTING_OVERALL", { VALUE: n >= 0 ? FL_I18N.L("MAIL_REPLY_AND_HAVE_MADE") : FL_I18N.L("MAIL_REPLY_AND_HAVE_LOST"), USD: usd(Math.round(Math.abs(n))) }),
                 ),
               Math.abs(i) >= localPrice(1e3) &&
                 l.push(
                   i >= 0
-                    ? "with about " + usd(Math.round(i)) + " of profit from crypto"
-                    : "and lost about " + usd(Math.round(-i)) + " on crypto",
+                    ? FL_I18N.L("MAIL_REPLY_WITH_ABOUT") + usd(Math.round(i)) + FL_I18N.L("MAIL_REPLY_OF_PROFIT_FROM_CRYPTO")
+                    : FL_I18N.L("MAIL_REPLY_AND_LOST_ABOUT") + usd(Math.round(-i)) + FL_I18N.L("MAIL_REPLY_ON_CRYPTO"),
                 ),
               { text: l.join(" ") + ".", big: Math.max(n, i, a) }
             );
@@ -475,18 +475,18 @@
           l(
             "invest",
             Math.max(r - 0.1, p),
-            `${n.text}${n.big >= 1e6 * h ? " Word about this has spread around the family." : ""}`,
+            `${n.text}${n.big >= 1e6 * h ? FL_I18N.L("MAIL_REPLY_WORD_ABOUT_THIS_HAS_SPREAD") : ""}`,
           ),
         S() &&
           i.push(
-            `HOW THEY LOOK NOW: ${S()} React to this the way your character would: a parent is scared, heartbroken or furious and may beg them to get help, a sibling might be blunt or worried, a partner may feel lied to, a close friend may stage an intervention or slowly pull away. It changes how warm you are with them.`,
+            FL_I18N.L("MAIL_REPLY_HOW_THEY_LOOK_NOW_REACT", { S: S() }),
           ),
         l(
           "drugs",
           S() ? (o || "partner" === e.kind ? 0.9 : 0.7) : (o ? 0.35 : 0.2) + a / 400,
           (function () {
             const e = (state.addictions || []).filter((e) => M.has(e));
-            return e.length ? `They are addicted to ${e.join(", ")}.` : "";
+            return e.length ? FL_I18N.L("MAIL_REPLY_THEY_ARE_ADDICTED_TO", { JOIN: e.join(", ") }) : "";
           })(),
         ),
         state.bankLock &&
@@ -494,28 +494,28 @@
           l(
             "banklock",
             o ? 0.9 : 0.4,
-            `The player's ${state.bankLock.role.toLowerCase()} locked them out of their bank account because of their drug use${state.bankLock.taken ? " and took the money in it" : ""}.`,
+            FL_I18N.L("MAIL_REPLY_THE_PLAYER_S_LOCKED_THEM", { TO_LOWER_CASE: state.bankLock.role.toLowerCase(), VALUE: state.bankLock.taken ? " and took the money in it" : "" }),
           ),
         l("crime", o ? 0.85 : 0.5, E),
-        l("fame", 0.9, d >= 10 ? `They are famous (fame ${Math.round(d)}/100).` : ""),
-        l("social", 0.5, c.length ? `Their social media: ${c.join(", ")}.` : ""),
-        l("degree", r + 0.2, state.degree ? `They have a degree in ${state.degree}.` : ""),
+        l("fame", 0.9, d >= 10 ? FL_I18N.L("MAIL_REPLY_THEY_ARE_FAMOUS_FAME_100", { ROUND: Math.round(d) }) : ""),
+        l("social", 0.5, c.length ? FL_I18N.L("MAIL_REPLY_THEIR_SOCIAL_MEDIA", { JOIN: c.join(", ") }) : ""),
+        l("degree", r + 0.2, state.degree ? FL_I18N.L("MAIL_REPLY_THEY_HAVE_A_DEGREE_IN", { DEGREE: state.degree }) : ""),
         l(
           "sex",
           o ? r : r - 0.1,
           state.sexuality && "Straight" !== state.sexuality
-            ? `They are ${state.sexuality.toLowerCase()}.`
+            ? FL_I18N.L("MAIL_REPLY_THEY_ARE", { TO_LOWER_CASE: state.sexuality.toLowerCase() })
             : "",
         );
       const m = [],
         y = (t) => t === e.p,
         I = (e) =>
           y(e)
-            ? `THIS IS YOU. Your relationship with the player is ${f(e.rel ?? 50)}.`
-            : `the player's relationship with them is ${f(e.rel ?? 50)}.`;
+            ? FL_I18N.L("MAIL_REPLY_THIS_IS_YOU_YOUR_RELATIONSHIP", { F: f(e.rel ?? 50) })
+            : FL_I18N.L("MAIL_REPLY_THE_PLAYER_S_RELATIONSHIP_WITH", { F: f(e.rel ?? 50) });
       (state.parents || []).forEach((e) =>
         m.push(
-          `${e.role || "Parent"} ${e.first}${e.dead ? " (dead)" : `, age ${e.ageAtBirth + state.age}`}: ${I(e)}`,
+          `${e.role || FL_I18N.L("MAIL_REPLY_PARENT")} ${e.first}${e.dead ? " (dead)" : `, age ${e.ageAtBirth + state.age}`}: ${I(e)}`,
         ),
       ),
         (state.family || [])
@@ -528,29 +528,29 @@
           ),
         state.spouse &&
           !state.spouse.dead &&
-          m.push(`Spouse: ${state.spouse.first} ${state.spouse.last || ""}: ${I(state.spouse)}`),
+          m.push(FL_I18N.L("MAIL_REPLY_SPOUSE", { FIRST: state.spouse.first, LAST: state.spouse.last || "", I: I(state.spouse) })),
         (state.lovers || [])
           .filter((e) => e !== state.spouse && !e.dead)
           .forEach((e) =>
             m.push(
-              `${"function" == typeof loverTitle ? loverTitle(e) : "Partner"}: ${e.first} ${e.last || ""}: ${I(e)}`,
+              `${"function" == typeof loverTitle ? loverTitle(e) : FL_I18N.L("JOBS_PARTNER")}: ${e.first} ${e.last || ""}: ${I(e)}`,
             ),
           ),
         (state.exes || [])
           .slice(-3)
-          .forEach((e) => m.push(`Ex: ${e.first} ${e.last || ""} (broke up at age ${e.exAt ?? "?"}).`));
+          .forEach((e) => m.push(FL_I18N.L("MAIL_REPLY_EX_BROKE_UP_AT_AGE", { FIRST: e.first, LAST: e.last || "", EX_AT: e.exAt ?? "?" })));
       const A = (state.friends || [])
         .filter((e) => !e.dead && e.first)
         .sort((e, t) => (t.rel || 0) - (e.rel || 0))
         .slice(0, 4);
       A.length &&
         m.push(
-          `Closest friends: ${A.map((e) => (y(e) ? `${e.first} (THIS IS YOU)` : `${e.first} (${f(e.rel ?? 50)})`)).join(", ")}.`,
+          FL_I18N.L("MAIL_REPLY_CLOSEST_FRIENDS", { JOIN: A.map((e) => (y(e) ? FL_I18N.L("MAIL_REPLY_THIS_IS_YOU", { FIRST: e.first }) : `${e.first} (${f(e.rel ?? 50)})`)).join(", ") }),
         );
       const j = m.filter(
         (t, n) => /THIS IS YOU/.test(t) || !(!o && "partner" !== e.kind) || s("f" + n, 0.35 + a / 200),
       );
-      j.length && i.push(`THE PLAYER'S FAMILY AND PEOPLE IN THEIR LIFE:\n${j.join("\n")}`);
+      j.length && i.push(FL_I18N.L("MAIL_REPLY_THE_PLAYER_S_FAMILY_AND", { JOIN: j.join("\n") }));
       const Y = $(e.first),
         L = Y.big.filter((e, t) => s("e" + t, r)),
         P = Y.recent.filter((e, t) => s("r" + t, r));
@@ -567,17 +567,17 @@
           .flatMap((e) =>
             (e.thread || []).map(
               (t) =>
-                `${t.date || e.date}${t.me ? ", the player wrote" : ", you wrote"}: ${t.text.replace(/\s+/g, " ").slice(0, 240)}`,
+                `${t.date || e.date}${t.me ? FL_I18N.L("MAIL_REPLY_THE_PLAYER_WROTE") : FL_I18N.L("MAIL_REPLY_YOU_WROTE")}: ${t.text.replace(/\s+/g, " ").slice(0, 240)}`,
             ),
           )
           .slice(-10);
       })(e, t);
       R.length &&
         i.push(
-          `EARLIER EMAILS BETWEEN YOU AND THE PLAYER (older threads, you remember these):\n${R.join("\n")}`,
+          FL_I18N.L("MAIL_REPLY_EARLIER_EMAILS_BETWEEN_YOU_AND", { JOIN: R.join("\n") }),
         ),
         i.push(
-          "You have NOT seen any emails the player sent to anyone else. Only this thread and your own earlier emails with them are yours, plus anything listed under THINGS YOU HEARD SECONDHAND.",
+          FL_I18N.L("MAIL_REPLY_YOU_HAVE_NOT_SEEN_ANY"),
         );
       const N = (state.mailGossip || [])
           .filter((t) => state.age - t.age <= 3 && !(t.src.kind === e.kind && t.src.first === e.first))
@@ -591,14 +591,14 @@
       (t.pendingSeen = { g: N.map((e) => e.id), n: ($.news || []).slice() }),
         N.length &&
           i.push(
-            "THINGS YOU HEARD SECONDHAND (other people told you what the player emailed them. You only know this because they told you. React the way your character would: shocked, proud, worried, mad, amused or gossipy):\n" +
+            FL_I18N.L("MAIL_REPLY_THINGS_YOU_HEARD_SECONDHAND_OTHER") +
               N.slice(-5)
                 .map(
                   (e) =>
-                    `${e.label} told you that ${e.age === state.age ? "recently" : `when the player was ${e.age}`} the player emailed ${e.src.first} saying: "${e.text}"${e.note ? ` (${e.note})` : ""}` +
+                    FL_I18N.L("MAIL_REPLY_TOLD_YOU_THAT_THE_PLAYER", { LABEL: e.label, VALUE: e.age === state.age ? "recently" : FL_I18N.L("MAIL_REPLY_WHEN_THE_PLAYER_WAS", { AGE: e.age }), FIRST: e.src.first, TEXT: e.text, VALUE_2: e.note ? ` (${e.note})` : "" }) +
                     (O.includes(e.id)
-                      ? " [you already brought this up with the player before]"
-                      : " [NEW: you haven't said anything to the player about this yet. Bring it up in this email.]"),
+                      ? FL_I18N.L("MAIL_REPLY_YOU_ALREADY_BROUGHT_THIS_UP")
+                      : FL_I18N.L("MAIL_REPLY_NEW_YOU_HAVEN_T_SAID")),
                 )
                 .join("\n"),
           );
@@ -608,7 +608,7 @@
       t.pendingSeen && (t.pendingSeen.n = C.slice()),
         C.length &&
           i.push(
-            `BIG NEWS THAT GOT AROUND (you definitely heard about this):\n${C.map((t) => t + ((e.p.newsSeen || []).includes(t) ? " [already talked about]" : " [NEW: you haven't mentioned this to the player yet. React to it in this email.]")).join("\n")}`,
+            FL_I18N.L("MAIL_REPLY_BIG_NEWS_THAT_GOT_AROUND", { JOIN: C.map((t) => t + ((e.p.newsSeen || []).includes(t) ? " [already talked about]" : " [NEW: you haven't mentioned this to the player yet. React to it in this email.]")).join("\n") }),
           ),
         l(
           "pets",
@@ -618,12 +618,12 @@
               t = (state.petsGone || []).filter((e) => e && e.name).slice(-6);
             return [
               e.length
-                ? `Pets they have now: ${e.map((e) => `${e.name} (${"f" === e.g ? "female" : "male"} ${e.breed && e.breed !== e.species ? `${e.breed} ` : ""}${String(e.species || "pet").toLowerCase()}, age ${e.age ?? "?"})`).join(", ")}.`
-                : "They have no pets right now.",
+                ? FL_I18N.L("MAIL_REPLY_PETS_THEY_HAVE_NOW", { JOIN: e.map((e) => `${e.name} (${"f" === e.g ? "female" : "male"} ${e.breed && e.breed !== e.species ? `${e.breed} ` : ""}${String(e.species || "pet").toLowerCase()}, age ${e.age ?? "?"})`).join(", ") })
+                : FL_I18N.L("MAIL_REPLY_THEY_HAVE_NO_PETS_RIGHT"),
               t.length
-                ? `Pets they used to have: ${t.map((e) => `${e.name} the ${String(e.species || "pet").toLowerCase()} (${e.status || "gone"}${null != e.goneAt ? ` at age ${e.goneAt}` : ""})`).join(", ")}.`
+                ? FL_I18N.L("MAIL_REPLY_PETS_THEY_USED_TO_HAVE", { JOIN: t.map((e) => `${e.name} the ${String(e.species || "pet").toLowerCase()} (${e.status || "gone"}${null != e.goneAt ? ` at age ${e.goneAt}` : ""})`).join(", ") })
                 : "",
-              "Any pets that died are mentioned in their life story.",
+              FL_I18N.L("MAIL_REPLY_ANY_PETS_THAT_DIED_ARE"),
             ]
               .filter(Boolean)
               .join(" ");
@@ -632,13 +632,13 @@
       const H = k(e);
       H.about.length &&
         i.push(
-          `THINGS THAT HAPPENED BETWEEN YOU AND THE PLAYER (you were there, you remember how they acted and what they chose. These descriptions were written to the player: "you" means the player, and "${e.first}" means you):\n${H.about.join("\n")}`,
+          FL_I18N.L("MAIL_REPLY_THINGS_THAT_HAPPENED_BETWEEN_YOU", { FIRST: e.first, JOIN: H.about.join("\n") }),
         ),
         ("partner" !== e.kind && "friend" !== e.kind) ||
           i.push(
             H.family.length
-              ? `TIMES THE PLAYER MET OR SPENT TIME WITH YOUR FAMILY (you were there or your family told you how it went. These descriptions were written to the player: "you" means the player, and "${e.first}'s" or "her/his" family, mom, dad or grandma means YOUR family, mom, dad or grandma):\n${H.family.join("\n")}`
-              : "The player has never met your family. If it comes up, you know they haven't met them yet.",
+              ? FL_I18N.L("MAIL_REPLY_TIMES_THE_PLAYER_MET_OR", { FIRST: e.first, JOIN: H.family.join("\n") })
+              : FL_I18N.L("MAIL_REPLY_THE_PLAYER_HAS_NEVER_MET"),
           );
       const B = (function (e) {
         const t = "undefined" != typeof log && log ? [...log.querySelectorAll(".year")] : [],
@@ -649,7 +649,7 @@
               .filter((e) => !e.classList.contains("news"))
               .map((e) => e.textContent.replace(/\s+/g, " ").trim())
               .filter((e) => e && !b.test(e));
-          o.length && a.push(`Age ${t ? t[1] : "?"}${t ? ` (${t[2]})` : ""}: ${o.join(" ")}`);
+          o.length && a.push(FL_I18N.L("MAIL_REPLY_AGE", { T: t ? t[1] : "?", VALUE: t ? ` (${t[2]})` : "", JOIN: o.join(" ") }));
         });
         const o = [];
         let n = 0;
@@ -665,35 +665,35 @@
       })(o || "partner" === e.kind ? 26e3 : 14e3);
       B
         ? i.push(
-            `THE PLAYER'S WHOLE LIFE STORY, YEAR BY YEAR (their own diary, written as "I". ${o || "partner" === e.kind ? "As family you know all of this." : "As a friend you know most of the recent years and the big things from before."} Read it carefully so you understand their life: jobs they got or quit, pets they got or lost, moves, relationships, fights, crimes, money. The newest year is last. Use it naturally, don't recite it):\n${B}`,
+            FL_I18N.L("MAIL_REPLY_THE_PLAYER_S_WHOLE_LIFE", { VALUE: o || "partner" === e.kind ? FL_I18N.L("MAIL_REPLY_AS_FAMILY_YOU_KNOW_ALL") : FL_I18N.L("MAIL_REPLY_AS_A_FRIEND_YOU_KNOW"), B: B }),
           )
         : (L.length &&
             i.push(
-              `THINGS THAT HAPPENED IN THE PLAYER'S LIFE THAT YOU KNOW ABOUT:\n${L.slice(-25).join("\n")}`,
+              FL_I18N.L("MAIL_REPLY_THINGS_THAT_HAPPENED_IN_THE", { JOIN: L.slice(-25).join("\n") }),
             ),
-          P.length && i.push(`RECENT NEWS YOU HEARD ABOUT THEM:\n${P.join("\n")}`));
+          P.length && i.push(FL_I18N.L("MAIL_REPLY_RECENT_NEWS_YOU_HEARD_ABOUT", { JOIN: P.join("\n") })));
     } else
       l(
         "fame",
         1,
-        d >= 10 ? `The player is famous (fame ${Math.round(d)}/100). You may know them from that.` : "",
+        d >= 10 ? FL_I18N.L("MAIL_REPLY_THE_PLAYER_IS_FAMOUS_FAME", { ROUND: Math.round(d) }) : "",
       ),
         l("look", d >= 30 ? 0.7 : 0, g),
         l("money", d >= 30 ? 0.5 : 0, x),
-        l("social", t.buy ? 0.8 : 0.3, c.length ? `Their public social media: ${c.join(", ")}.` : ""),
-        i.push("You are a stranger. You only know what is public or what they tell you.");
+        l("social", t.buy ? 0.8 : 0.3, c.length ? FL_I18N.L("MAIL_REPLY_THEIR_PUBLIC_SOCIAL_MEDIA", { JOIN: c.join(", ") }) : ""),
+        i.push(FL_I18N.L("MAIL_REPLY_YOU_ARE_A_STRANGER_YOU"));
     return i.join("\n").slice(0, 4e4);
   }
   function I() {
     const e = "function" == typeof netWorth ? netWorth() : state.money || 0,
       t = "function" == typeof localPrice ? localPrice(1) : 1;
     return e < 1e3 * t
-      ? "They are broke."
+      ? FL_I18N.L("MAIL_REPLY_THEY_ARE_BROKE")
       : e < 1e5 * t
-        ? "They get by."
+        ? FL_I18N.L("MAIL_REPLY_THEY_GET_BY")
         : e < 2e6 * t
-          ? "They are well off."
-          : "They are rich.";
+          ? FL_I18N.L("MAIL_REPLY_THEY_ARE_WELL_OFF")
+          : FL_I18N.L("MAIL_REPLY_THEY_ARE_RICH");
   }
   const A =
     /\b(money|cash|loan|borrow|lend|spare|help me (out|pay)|pay (my|for|the)|rent|bills?|\$\s?\d|\d+\s?(bucks|dollars|euros|pounds)|venmo|paypal|wire|send me)\b/i;
@@ -723,17 +723,17 @@
       i = (r.find((e) => s <= e[0]) || r[r.length - 1])[1],
       l = "function" == typeof netWorth ? netWorth() : state.money || 0,
       d = [
-        state.homeless && "they are homeless",
-        l < localPrice(500) && "they are broke",
-        (state.stats || {}).Health < 25 && "their health is very bad",
-        (state.stats || {}).Happiness < 20 && "they seem really down",
-        state.prison && "they are in prison",
-        !state.job && state.age >= 18 && !state.school && "they have no job",
+        state.homeless && FL_I18N.L("MAIL_REPLY_THEY_ARE_HOMELESS"),
+        l < localPrice(500) && FL_I18N.L("MAIL_REPLY_THEY_ARE_BROKE_2"),
+        (state.stats || {}).Health < 25 && FL_I18N.L("MAIL_REPLY_THEIR_HEALTH_IS_VERY_BAD"),
+        (state.stats || {}).Happiness < 20 && FL_I18N.L("MAIL_REPLY_THEY_SEEM_REALLY_DOWN"),
+        state.prison && FL_I18N.L("MAIL_REPLY_THEY_ARE_IN_PRISON"),
+        !state.job && state.age >= 18 && !state.school && FL_I18N.L("MAIL_REPLY_THEY_HAVE_NO_JOB"),
       ].filter(Boolean),
       c = d.length
-        ? `The player seems to be going through a hard time: ${d.join(", ")}.`
+        ? FL_I18N.L("MAIL_REPLY_THE_PLAYER_SEEMS_TO_BE", { JOIN: d.join(", ") })
         : l >= localPrice(1e6)
-          ? "The player is rich and doesn't really need money."
+          ? FL_I18N.L("MAIL_REPLY_THE_PLAYER_IS_RICH_AND")
           : "";
     return {
       P: t,
@@ -750,7 +750,7 @@
     };
   }
   const Y = () => ("function" == typeof PG ? PG() : "f" === state.gender ? "f" : "m"),
-    L = (e) => e.sexuality || (e.prof && e.prof.sexuality) || "Straight";
+    L = (e) => e.sexuality || (e.prof && e.prof.sexuality) || FL_I18N.L("WAR_AND_STRAIGHT");
   function P(e) {
     const t = e.age,
       a = state.age;
@@ -764,16 +764,16 @@
       a = t.find((e) => e.main) || t[0],
       o =
         state.spouse && !state.spouse.dead
-          ? `married to ${state.spouse.first}`
+          ? FL_I18N.L("MAIL_REPLY_MARRIED_TO", { FIRST: state.spouse.first })
           : a
             ? `dating ${a.first}`
             : "single",
-      n = e.p.married || (e.p.prof && /^Married/.test(e.p.prof.marital || "")) ? "You are married." : "";
+      n = e.p.married || (e.p.prof && /^Married/.test(e.p.prof.marital || "")) ? FL_I18N.L("MAIL_REPLY_YOU_ARE_MARRIED") : "";
     return (
-      `Your sexuality: ${L(e.p)}. You are ${"f" === e.g ? "female" : "male"}, age ${e.age}. The player is ${"f" === Y() ? "female" : "male"}, age ${state.age}, and is currently ${o}. ${n}` +
+      FL_I18N.L("MAIL_REPLY_YOUR_SEXUALITY_YOU_ARE_AGE", { L: L(e.p), VALUE: "f" === e.g ? "female" : "male", AGE: e.age, VALUE_2: "f" === Y() ? "female" : "male", AGE_2: state.age, O: o, N: n }) +
       (P(e)
         ? ""
-        : " Dating the player is NOT possible for you (wrong sexuality match or an age gap that isn't allowed), so you must say no.")
+        : FL_I18N.L("MAIL_REPLY_DATING_THE_PLAYER_IS_NOT"))
     );
   }
   function N(e) {
@@ -794,38 +794,38 @@
             : t.prof && "number" == typeof t.prof.money
               ? t.prof.money
               : null,
-      s = o(t.looks, ["gorgeous", "good-looking", "average-looking", "plain", "not good-looking"]),
+      s = o(t.looks, ["gorgeous", "good-looking", "average-looking", "plain", FL_I18N.L("MAIL_REPLY_NOT_GOOD_LOOKING")]),
       r = o(t.smarts, [
         "brilliant",
         "smart",
-        "average intelligence",
-        "not very smart",
-        "struggles to understand things",
+        FL_I18N.L("MAIL_REPLY_AVERAGE_INTELLIGENCE"),
+        FL_I18N.L("MAIL_REPLY_NOT_VERY_SMART"),
+        FL_I18N.L("MAIL_REPLY_STRUGGLES_TO_UNDERSTAND_THINGS"),
       ]);
-    s && a.push(`You are ${s}.`),
-      r && a.push(`You are ${r}.`),
+    s && a.push(FL_I18N.L("MAIL_REPLY_YOU_ARE", { S: s })),
+      r && a.push(FL_I18N.L("MAIL_REPLY_YOU_ARE_2", { R: r })),
       "number" == typeof t.health &&
-        a.push(`Your health: ${y(t.health, ["excellent", "good", "okay", "poor", "very poor"])}.`),
+        a.push(FL_I18N.L("MAIL_REPLY_YOUR_HEALTH", { Y: y(t.health, ["excellent", "good", "okay", "poor", FL_I18N.L("MAIL_REPLY_VERY_POOR")]) })),
       "number" == typeof t.crazy &&
         t.crazy >= 70 &&
-        a.push("You are emotionally unpredictable and dramatic."),
+        a.push(FL_I18N.L("MAIL_REPLY_YOU_ARE_EMOTIONALLY_UNPREDICTABLE_AND")),
       null != n &&
         a.push(
-          `Your money: ${n < localPrice(1e3) ? "broke" : n < localPrice(5e4) ? "getting by" : n < localPrice(1e6) ? "comfortable" : "rich"} (about ${usd(Math.round(n))}).`,
+          FL_I18N.L("MAIL_REPLY_YOUR_MONEY_ABOUT", { VALUE: n < localPrice(1e3) ? "broke" : n < localPrice(5e4) ? FL_I18N.L("MAIL_REPLY_GETTING_BY") : n < localPrice(1e6) ? "comfortable" : "rich", USD: usd(Math.round(n)) }),
         );
     const i = t.job || (t.prof && t.prof.job);
     if (
-      (i && a.push(`Your job: ${i}.`),
-      t.house && a.push(`Where you live: ${t.house}.`),
-      t.prof && t.prof.edu && a.push(`Your education: ${t.prof.edu}.`),
+      (i && a.push(FL_I18N.L("MAIL_REPLY_YOUR_JOB", { I: i })),
+      t.house && a.push(FL_I18N.L("MAIL_REPLY_WHERE_YOU_LIVE", { HOUSE: t.house })),
+      t.prof && t.prof.edu && a.push(FL_I18N.L("MAIL_REPLY_YOUR_EDUCATION", { EDU: t.prof.edu })),
       null != t.relig || (t.prof && null != t.prof.relig))
     ) {
-      (t.relig ?? t.prof.relig) >= 75 && a.push("You are very religious.");
+      (t.relig ?? t.prof.relig) >= 75 && a.push(FL_I18N.L("MAIL_REPLY_YOU_ARE_VERY_RELIGIOUS"));
     }
     return (
       (t.married || (t.prof && t.prof.marital && "Single" !== t.prof.marital)) &&
-        a.push(`Marital status: ${t.married ? "married" : t.prof.marital}.`),
-      t.celeb && a.push("You are a celebrity."),
+        a.push(FL_I18N.L("MAIL_REPLY_MARITAL_STATUS", { VALUE: t.married ? "married" : t.prof.marital })),
+      t.celeb && a.push(FL_I18N.L("MAIL_REPLY_YOU_ARE_A_CELEBRITY")),
       a.join(" ")
     );
   }
@@ -841,11 +841,11 @@
         gender: "f" === state.gender ? "female" : "male",
         notes: [
           state.prison
-            ? "They are in prison right now."
+            ? FL_I18N.L("MAIL_REPLY_THEY_ARE_IN_PRISON_RIGHT")
             : state.job
-              ? `They work as ${/^[aeiou]/i.test(state.job.t) ? "an" : "a"} ${state.job.t}.`
+              ? FL_I18N.L("MAIL_REPLY_THEY_WORK_AS_2", { VALUE: /^[aeiou]/i.test(state.job.t) ? "an" : "a", T: state.job.t })
               : state.school
-                ? `They go to ${state.school.name}.`
+                ? FL_I18N.L("MAIL_REPLY_THEY_GO_TO", { NAME: state.school.name })
                 : "",
           I(),
         ].join(" "),
@@ -878,11 +878,11 @@
         a = e.by === t.first;
       i.lock = {
         facts:
-          `${a ? "You" : `The player's ${e.role.toLowerCase()}, ${e.by},`} locked the player out of their bank account at age ${e.age} because of their drug addiction. ` +
+          FL_I18N.L("MAIL_REPLY_LOCKED_THE_PLAYER_OUT_OF", { VALUE: a ? "You" : FL_I18N.L("MAIL_REPLY_THE_PLAYER_S_2", { TO_LOWER_CASE: e.role.toLowerCase(), BY: e.by }), AGE: e.age }) +
           (e.taken
-            ? `${a ? "You" : e.by} took the ${usd(e.held)} that was in it.`
-            : `The ${usd(e.held)} in it is frozen.`) +
-          ` It unlocks automatically when they turn 18 (they're ${state.age} now).`,
+            ? FL_I18N.L("MAIL_REPLY_TOOK_THE_THAT_WAS_IN", { VALUE: a ? "You" : e.by, USD: usd(e.held) })
+            : FL_I18N.L("MAIL_REPLY_THE_IN_IT_IS_FROZEN", { USD: usd(e.held) })) +
+          FL_I18N.L("MAIL_REPLY_IT_UNLOCKS_AUTOMATICALLY_WHEN_THEY", { AGE: state.age }),
         mine: a,
       };
     }
@@ -895,7 +895,7 @@
         closeness: Math.round(t.p.rel ?? 50),
         mood:
           (t.p.mailMad || 0) > 0 && state.age - (t.p.mailMadAt ?? -9) <= 1
-            ? "You are still upset because the player was rude to you recently."
+            ? FL_I18N.L("MAIL_REPLY_YOU_ARE_STILL_UPSET_BECAUSE")
             : "",
         style: oe(t),
         notes: N(t),
@@ -906,8 +906,8 @@
         name: e.from,
         relation:
           "buyer" === a
-            ? "someone who wants to buy a username from the player"
-            : "the person who sent the first email in this thread",
+            ? FL_I18N.L("MAIL_REPLY_SOMEONE_WHO_WANTS_TO_BUY")
+            : FL_I18N.L("MAIL_REPLY_THE_PERSON_WHO_SENT_THE"),
         age: t.age,
         style: t.style,
       };
@@ -923,16 +923,16 @@
           max: usd(t.max),
           example: usd(1234),
           banned: !(!state.social[t.k] || !state.social[t.k].banned),
-          wallet: e.wallet ? `${e.wallet.name} (${e.wallet.tick}) wallet address: ${e.wallet.addr}` : "",
+          wallet: e.wallet ? FL_I18N.L("MAIL_REPLY_WALLET_ADDRESS", { NAME: e.wallet.name, TICK: e.wallet.tick, ADDR: e.wallet.addr }) : "",
           paid:
             "banned" === e.loginResult
-              ? `You paid ${usd(e.dealt)} in crypto, the player sent you the login, you logged in to @${t.h} and the account is BANNED (suspended). You paid for a dead account. You're furious and you feel scammed.`
+              ? FL_I18N.L("MAIL_REPLY_YOU_PAID_IN_CRYPTO_THE", { USD: usd(e.dealt), H: t.h })
               : "ok" === e.loginResult
-                ? `You paid, the player sent you the login, you logged in to @${t.h} and it worked. The account is yours now. The deal is done and you're happy.`
+                ? FL_I18N.L("MAIL_REPLY_YOU_PAID_THE_PLAYER_SENT", { H: t.h })
                 : e.delivered
-                  ? `You paid and the player transferred @${t.h} to you. The deal is done.`
+                  ? FL_I18N.L("MAIL_REPLY_YOU_PAID_AND_THE_PLAYER", { H: t.h })
                   : e.await
-                    ? `You ALREADY SENT ${usd(e.await.amt)} in ${e.await.tick} to the player's wallet. You're waiting for them to email you the login to @${t.h} (username and password). ${"wrong" === e.login ? "They just sent login details but when you tried them it said wrong username or password. Tell them it didn't work and ask what's wrong." : "They have NOT sent a working login yet."}`
+                    ? FL_I18N.L("MAIL_REPLY_YOU_ALREADY_SENT_IN_TO", { USD: usd(e.await.amt), TICK: e.await.tick, H: t.h, VALUE: "wrong" === e.login ? FL_I18N.L("MAIL_REPLY_THEY_JUST_SENT_LOGIN_DETAILS") : FL_I18N.L("MAIL_REPLY_THEY_HAVE_NOT_SENT_A") })
                     : "",
         });
     }
@@ -945,7 +945,7 @@
     let n = null;
     try {
       const e = await fetch("/api/mail-reply", {
-        method: "POST",
+        method: FL_I18N.L("MAIL_REPLY_POST"),
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
         body: JSON.stringify(O(t, o)),
@@ -979,16 +979,16 @@
             ((a.p.rel = clamp((a.p.rel ?? 50) - rint(8, 16))),
             (a.p.mailMad = (a.p.mailMad || 0) + 1),
             (a.p.mailMadAt = state.age),
-            B(a, n, `the player was talking about committing ${o} over email`, !0));
-          if ((say(`I emailed ${r} about ${"drugs" === o ? "selling drugs" : o}.`), chance(0.3)))
+            B(a, n, FL_I18N.L("MAIL_REPLY_THE_PLAYER_WAS_TALKING_ABOUT", { O: o }), !0));
+          if ((say(FL_I18N.L("MAIL_REPLY_I_EMAILED_ABOUT", { R: r, VALUE: "drugs" === o ? FL_I18N.L("MAIL_REPLY_SELLING_DRUGS") : o })), chance(0.3)))
             return (
-              say(`${r} sent my email to the police.`),
+              say(FL_I18N.L("MAIL_REPLY_SENT_MY_EMAIL_TO_THE", { R: r })),
               queuePopup(() => {
                 state.dead ||
                   state.prison ||
                   notice(
-                    "Reported",
-                    `${r} sent your email to the police. They're treating it as evidence of ${s}.`,
+                    FL_I18N.L("WAR_AND_REPORTED"),
+                    FL_I18N.L("MAIL_REPLY_SENT_YOUR_EMAIL_TO_THE", { R: r, S: s }),
                     () => arrest(s),
                     !0,
                   );
@@ -1011,22 +1011,22 @@
             try {
               txNote = {
                 memo: "transfer",
-                type: "Transfer",
-                desc: `TRANSFER FROM ${s
+                type: FL_I18N.L("PRISON_EVENTS_TRANSFER"),
+                desc: FL_I18N.L("MAIL_REPLY_TRANSFER_FROM", { SLICE: s
                   .toUpperCase()
                   .replace(/[^A-Z0-9 ]/g, "")
-                  .slice(0, 22)}`,
+                  .slice(0, 22) }),
               };
             } catch (e) {}
             (state.money += n),
               renderStats(),
               "function" == typeof crimeSnd && crimeSnd("ChaChing"),
-              say(`My ${e.label.toLowerCase()}, ${e.first}, sent me ${usd(n)} after I asked by email.`),
+              say(FL_I18N.L("MAIL_REPLY_MY_SENT_ME_AFTER_I", { TO_LOWER_CASE: e.label.toLowerCase(), FIRST: e.first, USD: usd(n) })),
               setTimeout(
                 () =>
                   notice(
-                    "Money received",
-                    `${e.first} sent you ${usd(n)}. It's in your bank account.`,
+                    FL_I18N.L("MAIL_REPLY_MONEY_RECEIVED"),
+                    FL_I18N.L("MAIL_REPLY_SENT_YOU_IT_S_IN", { FIRST: e.first, USD: usd(n) }),
                     null,
                     !0,
                   ),
@@ -1040,8 +1040,8 @@
         setTimeout(
           () =>
             notice(
-              "Bank unlocked",
-              `${o.first === e ? o.first : `${o.first} talked ${e} into it, and`} unlocked your bank account.${t ? `<br><br>${usd(t)} is back in your account.` : ""}`,
+              FL_I18N.L("MONEY_AND_BANK_UNLOCKED"),
+              FL_I18N.L("MAIL_REPLY_UNLOCKED_YOUR_BANK_ACCOUNT", { FIRST: o.first === e ? o.first : FL_I18N.L("MAIL_REPLY_TALKED_INTO_IT_AND", { FIRST: o.first, E: e }), VALUE: t ? `<br><br>${usd(t)} is back in your account.` : "" }),
               null,
               !0,
             ),
@@ -1062,14 +1062,14 @@
               const o = addLover(a) || "";
               (t.ai = { role: "partner", ref: { kind: "partner", first: a.first, last: a.last || "" } }),
                 say(
-                  `I asked ${a.first} out by email and ${"f" === e.g ? "she" : "he"} said yes. We're dating now.`,
+                  FL_I18N.L("MAIL_REPLY_I_ASKED_OUT_BY_EMAIL", { FIRST: a.first, VALUE: "f" === e.g ? "she" : "he" }),
                 ),
                 renderStats(),
                 setTimeout(
                   () =>
                     notice(
-                      "It's official",
-                      `${a.first} said yes! You two are dating now. ${"f" === e.g ? "She" : "He"}'s in your Relationships now.${o}`,
+                      FL_I18N.L("MAIL_REPLY_IT_S_OFFICIAL"),
+                      FL_I18N.L("MAIL_REPLY_SAID_YES_YOU_TWO_ARE", { FIRST: a.first, VALUE: "f" === e.g ? "She" : "He", O: o }),
                       null,
                       !0,
                     ),
@@ -1079,7 +1079,7 @@
           : o &&
             "friend" === o.kind &&
             "no" === n.date &&
-            say(`I asked ${o.first} out by email, but ${"f" === o.g ? "she" : "he"} turned me down.`),
+            say(FL_I18N.L("MAIL_REPLY_I_ASKED_OUT_BY_EMAIL_2", { FIRST: o.first, VALUE: "f" === o.g ? "she" : "he" })),
         o && "number" == typeof n.mood)
       ) {
         !(function (e, t) {
@@ -1101,15 +1101,15 @@
           t.gossiped !== a &&
           ((t.gossiped = a),
           n.mood <= -4
-            ? B(o, e.text, "it really upset them", !0)
+            ? B(o, e.text, FL_I18N.L("MAIL_REPLY_IT_REALLY_UPSET_THEM"), !0)
             : n.mood >= 5
-              ? B(o, e.text, "it made them really happy", chance(0.5))
+              ? B(o, e.text, FL_I18N.L("MAIL_REPLY_IT_MADE_THEM_REALLY_HAPPY"), chance(0.5))
               : chance(0.15) && B(o, e.text, "", !1));
       }
     }
     if (t.buy && n) {
       const o = t.buy;
-      if (n.walk) (o.done = !0), (t.blocked = !0), say(`${o.who} gave up on buying my username @${o.h}.`);
+      if (n.walk) (o.done = !0), (t.blocked = !0), say(FL_I18N.L("MAIL_REPLY_GAVE_UP_ON_BUYING_MY", { WHO: o.who, H: o.h }));
       else if (n.deal && !o.done && s) {
         const r = state.social[o.k];
         if (r && handleOf(o.k).toLowerCase() === String(o.h).toLowerCase()) {
@@ -1132,8 +1132,8 @@
                           r && r.banned
                             ? V(e, t, a, o)
                             : notice(
-                                "Deal",
-                                `${n.who} agreed to buy @${n.h} for ${usd(a)}. You transferred the username to them.`,
+                                FL_I18N.L("WAR_AND_DEAL"),
+                                FL_I18N.L("ACCOUNT_SECURITY_AGREED_TO_BUY_FOR_YOU", { WHO: n.who, H: n.h, USD: usd(a) }),
                                 () => buyerPays(e, n, a, o),
                                 !0,
                               )
@@ -1150,9 +1150,9 @@
                       }),
                         mailTo(
                           e.addr,
-                          `${s.name} Wallet`,
-                          `🪙 You received ${l} ${s.tick}`,
-                          `${n.who} sent ${l} ${s.tick} (${usd(a)}) to your wallet ${s.addr.slice(0, 12)}... It's in your crypto (Assets → Investments).`,
+                          FL_I18N.L("ACCOUNT_SECURITY_WALLET", { NAME: s.name }),
+                          FL_I18N.L("MAIL_REPLY_YOU_RECEIVED", { L: l, TICK: s.tick }),
+                          FL_I18N.L("MAIL_REPLY_SENT_TO_YOUR_WALLET_IT", { WHO: n.who, L: l, TICK: s.tick, USD: usd(a), SLICE: s.addr.slice(0, 12) }),
                           `no-reply@${String(s.name)
                             .toLowerCase()
                             .replace(/[^a-z0-9]/g, "")}wallet.com`,
@@ -1161,12 +1161,12 @@
                         "function" == typeof crimeSnd && crimeSnd("ChaChing");
                       renderStats(),
                         say(
-                          `${n.who} sent me ${usd(a)} in ${s.tick} for my ${socOf(n.k)[1]} username @${n.h}.`,
+                          FL_I18N.L("MAIL_REPLY_SENT_ME_IN_FOR_MY", { WHO: n.who, USD: usd(a), TICK: s.tick, SOC_OF: socOf(n.k)[1], H: n.h }),
                         ),
                         de(),
                         notice(
-                          "Payment received",
-                          `${n.who} sent ${l} ${s.tick} (${usd(a)}) to your wallet. It's in your crypto now.<br><br>They're waiting for the login to @${n.h}. Reply with it as username:password. If you go quiet, they'll start to worry.`,
+                          FL_I18N.L("MAIL_REPLY_PAYMENT_RECEIVED"),
+                          `${FL_I18N.L("MAIL_REPLY_SENT_TO_YOUR_WALLET_IT_2", { WHO: n.who, L: l, TICK: s.tick, USD: usd(a) })}<br><br>${FL_I18N.L("MAIL_REPLY_THEY_RE_WAITING_FOR_THE", { H: n.h })}`,
                           null,
                           !0,
                         );
@@ -1180,8 +1180,8 @@
                   : setTimeout(
                       () =>
                         notice(
-                          "Deal",
-                          `${o.who} agreed to buy @${o.h} for ${usd(i)}. You transferred the username to them.`,
+                          FL_I18N.L("WAR_AND_DEAL"),
+                          FL_I18N.L("ACCOUNT_SECURITY_AGREED_TO_BUY_FOR_YOU", { WHO: o.who, H: o.h, USD: usd(i) }),
                           () => buyerPays(e, o, i, a),
                           !0,
                         ),
@@ -1196,18 +1196,18 @@
   const H = {
     extortion: "extortion",
     blackmail: "blackmail",
-    fraud: "wire fraud",
-    drugs: "drug dealing",
+    fraud: FL_I18N.L("MAIL_REPLY_WIRE_FRAUD"),
+    drugs: FL_I18N.L("CRIME_AND_DRUG_DEALING"),
     theft: "burglary",
     burglary: "burglary",
     robbery: "robbery",
     hacking: "hacking",
-    "identity theft": "identity theft",
+    "identity theft": FL_I18N.L("CRIME_AND_IDENTITY_THEFT_2"),
     arson: "arson",
     assault: "assault",
     kidnapping: "kidnapping",
     bribery: "bribery",
-    murder: "solicitation of murder",
+    murder: FL_I18N.L("MAIL_REPLY_SOLICITATION_OF_MURDER"),
   };
   function B(e, t, a, o) {
     if (!e || !t) return;
@@ -1256,7 +1256,7 @@
     const o = O(t, null);
     (o.nudge = a),
       fetch("/api/mail-reply", {
-        method: "POST",
+        method: FL_I18N.L("MAIL_REPLY_POST"),
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
         body: JSON.stringify(o),
@@ -1275,7 +1275,7 @@
             i !== t &&
               notice(
                 `<img class="nt-ico" src="emoji/1f4e7.png" alt="">${l(t.buy.who)}`,
-                `New email: ${l(a.length > 160 ? a.slice(0, 160) + "..." : a)}`,
+                FL_I18N.L("MAIL_REPLY_NEW_EMAIL", { L: l(a.length > 160 ? a.slice(0, 160) + "..." : a) }),
                 null,
                 !0,
               )),
@@ -1294,12 +1294,12 @@
             e.addr,
             a.who,
             `Re: ${t.subj}`,
-            `I sent you ${usd(o.amt)} in ${o.tick} and you never sent @${a.h}. I filed a police report with the transaction and your wallet address. Good luck.`,
+            FL_I18N.L("MAIL_REPLY_I_SENT_YOU_IN_AND", { USD: usd(o.amt), TICK: o.tick, H: a.h }),
             t.fa,
             !0,
           ),
           say(
-            `${a.who} reported me to the police after I took ${usd(o.amt)} in ${o.tick} and never sent the username.`,
+            FL_I18N.L("MAIL_REPLY_REPORTED_ME_TO_THE_POLICE", { WHO: a.who, USD: usd(o.amt), TICK: o.tick }),
           ),
           queuePopup(() => {
             if (state.dead || state.prison) return;
@@ -1308,9 +1308,9 @@
               e = INVEST.spendCoin(o.id, o.amt) || 0;
             } catch (e) {}
             notice(
-              "Reported",
-              `${a.who} gave the police the transaction and your wallet address. You took ${usd(o.amt)} in ${o.tick} and never sent @${a.h}.${e ? `<br><br>Police froze and seized ${usd(Math.round(e))} of your ${o.tick}.` : ""}`,
-              () => arrest("wire fraud"),
+              FL_I18N.L("WAR_AND_REPORTED"),
+              FL_I18N.L("MAIL_REPLY_GAVE_THE_POLICE_THE_TRANSACTION", { WHO: a.who, USD: usd(o.amt), TICK: o.tick, H: a.h, VALUE: e ? `<br><br>Police froze and seized ${usd(Math.round(e))} of your ${o.tick}.` : "" }),
+              () => arrest(FL_I18N.L("MAIL_REPLY_WIRE_FRAUD")),
               !0,
             );
           }))
@@ -1319,14 +1319,14 @@
             a.who,
             `Re: ${t.subj}`,
             pickR([
-              `wow. you really just took ${usd(o.amt)} and ghosted. scammer`,
-              "I can't believe I trusted you. enjoy the money I guess",
-              "blocked. you're a scammer and everyone in the trading groups will know",
+              FL_I18N.L("MAIL_REPLY_WOW_YOU_REALLY_JUST_TOOK", { USD: usd(o.amt) }),
+              FL_I18N.L("MAIL_REPLY_I_CAN_T_BELIEVE_I"),
+              FL_I18N.L("MAIL_REPLY_BLOCKED_YOU_RE_A_SCAMMER"),
             ]),
             t.fa,
             !0,
           ),
-          say(`I kept the ${usd(o.amt)} in ${o.tick} that ${a.who} sent me and never gave them @${a.h}.`)),
+          say(FL_I18N.L("MAIL_REPLY_I_KEPT_THE_IN_THAT", { USD: usd(o.amt), TICK: o.tick, WHO: a.who, H: a.h }))),
       de();
   }
   function V(e, t, a, o) {
@@ -1340,20 +1340,20 @@
       renderStats(),
       "function" == typeof noteBans && noteBans(),
       D(n.k, { to: n.who, fa: i, addr: e.addr, amt: a, tick: "", coin: null, banned: !0 }),
-      mailTo(e.addr, n.who, `Re: ${t.subj}`, `Sent ${usd(a)}. Send the login over.`, i, !0),
+      mailTo(e.addr, n.who, `Re: ${t.subj}`, FL_I18N.L("MAIL_REPLY_SENT_SEND_THE_LOGIN_OVER", { USD: usd(a) }), i, !0),
       "function" == typeof crimeSnd && crimeSnd("ChaChing"),
-      say(`I convinced ${n.who} to pay ${usd(a)} for my banned ${s} account @${r}.`),
+      say(FL_I18N.L("MAIL_REPLY_I_CONVINCED_TO_PAY_FOR", { WHO: n.who, USD: usd(a), S: s, R: r })),
       (state.fraudSales ||= []).push({ who: n.who, fa: i, addr: e.addr, amt: a, n: s, h: r, age: state.age }),
       notice(
-        "Paid",
-        `${n.who} believed you and sent ${usd(a)}. You gave them the login for your banned ${s} account @${r}.<br><br>Let's hope they don't report you.`,
+        FL_I18N.L("ACCOUNT_SECURITY_PAID"),
+        `${FL_I18N.L("MAIL_REPLY_BELIEVED_YOU_AND_SENT_YOU", { WHO: n.who, USD: usd(a), S: s, R: r })}<br><br>${FL_I18N.L("MAIL_REPLY_LET_S_HOPE_THEY_DON")}`,
         o,
         !0,
       );
   }
   function F(t, a, o, l) {
     if (!(l = l.replace(/\s+$/g, "").slice(0, 800)).trim() || r.has(a)) return;
-    if (state.age < 10) return notice("Too young", "You need to be at least 10 to email people.", null, !0);
+    if (state.age < 10) return notice(FL_I18N.L("JOBS_AND_TOO_YOUNG_2"), FL_I18N.L("MAIL_REPLY_YOU_NEED_TO_BE_AT"), null, !0);
     if (
       ((a.thread ||= []).push({ me: !0, text: l, ...u(a) }),
       (a.t = Math.max(a.t || 0, 400 * socYear() + 399)),
@@ -1370,18 +1370,18 @@
           const a = e.ai && e.ai.ref ? m(e.ai.ref) : null,
             o = a ? a.first : e.from,
             n = a ? (a.p.rel ?? 50) : 0;
-          say(`I emailed my ${t.name} seed phrase to ${o}.`),
+          say(FL_I18N.L("MAIL_REPLY_I_EMAILED_MY_SEED_PHRASE", { NAME: t.name, O: o })),
             (a && !chance(n < 30 ? 0.5 : n < 60 ? 0.15 : 0.03)) ||
               setTimeout(() => {
                 if (state.dead) return;
                 const e = INVEST.stealSeed(t.id, o);
                 if (!(e.units > 0))
-                  return say(`${o} took control of my ${t.name} wallet with the seed phrase I sent.`);
-                say(`${o} used the ${t.name} seed phrase I emailed them to empty my wallet.`),
+                  return say(FL_I18N.L("MAIL_REPLY_TOOK_CONTROL_OF_MY_WALLET", { O: o, NAME: t.name }));
+                say(FL_I18N.L("MAIL_REPLY_USED_THE_SEED_PHRASE_I", { O: o, NAME: t.name })),
                   a && (a.p.rel = clamp(n - rint(20, 40))),
                   notice(
-                    "Wallet emptied",
-                    `Soon after you emailed your seed phrase to ${o}, every ${e.tick} in your ${e.name} wallet was sent to an address you don't own:<br><br><b style="word-break:break-all">${e.addr}</b><br><br>Crypto transfers can't be reversed.`,
+                    FL_I18N.L("MAIL_REPLY_WALLET_EMPTIED"),
+                    `${FL_I18N.L("MAIL_REPLY_SOON_AFTER_YOU_EMAILED_YOUR", { O: o, TICK: e.tick, NAME: e.name })}<br><br><b style="word-break:break-all">${e.addr}</b><br><br>${FL_I18N.L("MAIL_REPLY_CRYPTO_TRANSFERS_CAN_T_BE")}`,
                     null,
                     !0,
                   );
@@ -1437,13 +1437,13 @@
               (t.loginResult = r ? "banned" : "ok"),
               (o.over = !0),
               say(
-                `I gave ${a.who} the login to my ${s} account @${i} after they paid me ${usd(o.amt)} in ${o.tick}.`,
+                FL_I18N.L("MAIL_REPLY_I_GAVE_THE_LOGIN_TO", { WHO: a.who, S: s, I: i, USD: usd(o.amt), TICK: o.tick }),
               ),
               !r)
             )
               return notice(
-                "Sold",
-                `${a.who} logged in to @${i}. The ${s} account is theirs now, and the ${usd(o.amt)} in ${o.tick} is yours to keep.`,
+                FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"),
+                FL_I18N.L("MAIL_REPLY_LOGGED_IN_TO_THE_ACCOUNT", { WHO: a.who, I: i, S: s, USD: usd(o.amt), TICK: o.tick }),
                 null,
                 !0,
               );
@@ -1455,12 +1455,12 @@
                     e.addr,
                     a.who,
                     `Re: ${t.subj}`,
-                    `I logged in and @${i} is BANNED. You took ${usd(o.amt)} in ${o.tick} for a dead account. I've reported you to the police with the transaction and your wallet address.`,
+                    FL_I18N.L("MAIL_REPLY_I_LOGGED_IN_AND_IS", { I: i, USD: usd(o.amt), TICK: o.tick }),
                     t.fa,
                     !0,
                   ),
                   say(
-                    `${a.who} reported me to the police for selling them a banned ${s} account for ${usd(o.amt)} in ${o.tick}.`,
+                    FL_I18N.L("MAIL_REPLY_REPORTED_ME_TO_THE_POLICE_2", { WHO: a.who, S: s, USD: usd(o.amt), TICK: o.tick }),
                   ),
                   queuePopup(() => {
                     if (state.dead || state.prison) return;
@@ -1469,32 +1469,32 @@
                       e = INVEST.spendCoin(o.id, o.amt) || 0;
                     } catch (e) {}
                     notice(
-                      "Reported",
-                      `${a.who} logged in, saw @${i} was banned, and went to the police with the transaction and your wallet address.${e ? `<br><br>Police froze and seized ${usd(Math.round(e))} of your ${o.tick}.` : ""}`,
-                      () => arrest("wire fraud"),
+                      FL_I18N.L("WAR_AND_REPORTED"),
+                      FL_I18N.L("MAIL_REPLY_LOGGED_IN_SAW_WAS_BANNED", { WHO: a.who, I: i, VALUE: e ? `<br><br>Police froze and seized ${usd(Math.round(e))} of your ${o.tick}.` : "" }),
+                      () => arrest(FL_I18N.L("MAIL_REPLY_WIRE_FRAUD")),
                       !0,
                     );
                   }))
-                : say(`${a.who} found out the ${s} account I sold them was banned.`);
+                : say(FL_I18N.L("MAIL_REPLY_FOUND_OUT_THE_ACCOUNT_I", { WHO: a.who, S: s }));
             }, 9e3);
           })(t, a);
     }
     const d = a.ai && a.ai.ref ? m(a.ai.ref) : null,
       c = d ? d.first : a.from;
     if (((h = l), n.some((e) => e.test(h)))) {
-      const e = s.test(l) ? "making terroristic threats" : "making threats";
+      const e = s.test(l) ? FL_I18N.L("MAIL_REPLY_MAKING_TERRORISTIC_THREATS") : FL_I18N.L("MAIL_REPLY_MAKING_THREATS");
       return (
         (a.blocked = !0),
         a.buy && (a.buy.done = !0),
         d &&
           ((d.p.rel = clamp((d.p.rel ?? 50) - rint(25, 45))), (d.p.mailMad = 9), (d.p.mailMadAt = state.age)),
-        B(d, l, "the player threatened them and they reported it to the police", !0),
-        say(`I sent ${c} a threatening email.`),
+        B(d, l, FL_I18N.L("MAIL_REPLY_THE_PLAYER_THREATENED_THEM_AND"), !0),
+        say(FL_I18N.L("MAIL_REPLY_I_SENT_A_THREATENING_EMAIL", { C: c })),
         (i = null),
         evWrap.classList.remove("open"),
         screen.classList.remove("open"),
         setTimeout(
-          () => notice("Reported", `${c} forwarded your email to the police.`, () => arrest(e), !0),
+          () => notice(FL_I18N.L("WAR_AND_REPORTED"), FL_I18N.L("MAIL_REPLY_FORWARDED_YOUR_EMAIL_TO_THE", { C: c }), () => arrest(e), !0),
           250,
         )
       );
@@ -1507,8 +1507,8 @@
           ((d.p.rel = clamp((d.p.rel ?? 50) - rint(3, 8))),
           (d.p.mailMad = (d.p.mailMad || 0) + 1),
           (d.p.mailMadAt = state.age),
-          say(`I insulted ${d.first} in an email.`),
-          B(d, l, "the player was insulting and rude to them", !0),
+          say(FL_I18N.L("MAIL_REPLY_I_INSULTED_IN_AN_EMAIL", { FIRST: d.first })),
+          B(d, l, FL_I18N.L("MAIL_REPLY_THE_PLAYER_WAS_INSULTING_AND"), !0),
           (a.gossiped = a.thread.length - 1)),
         !d && a.mad >= 3 && ((a.blocked = !0), a.buy && (a.buy.done = !0))),
       a.blocked)
@@ -1530,21 +1530,21 @@
     const o = socOf(a.key) ? socOf(a.key)[1] : a.key,
       n = a.triedAt === state.age;
     jCard({
-      tag: "Social",
+      tag: FL_I18N.L("MONEY_AND_SOCIAL"),
       iconSrc: "emoji/1f501.png",
-      title: "Recover Account",
+      title: FL_I18N.L("MAIL_REPLY_RECOVER_ACCOUNT"),
       close: t || !0,
-      lead: `You sold @${a.h} on ${o} to ${a.to}${a.amt ? ` for ${usd(a.amt)}${a.tick ? ` in ${a.tick}` : ""}` : ""}. They changed the login, so it's unavailable to you now.<br><br>You could tell ${o} support it was hacked and try to get it back.${n ? "<br><br>You already tried this year. Support is ignoring you until next year." : ""}`,
+      lead: `${FL_I18N.L("MAIL_REPLY_YOU_SOLD_ON_TO_THEY", { H: a.h, O: o, TO: a.to, VALUE: a.amt ? ` for ${usd(a.amt)}${a.tick ? ` in ${a.tick}` : ""}` : "" })}<br><br>${FL_I18N.L("MAIL_REPLY_YOU_COULD_TELL_SUPPORT_IT", { O: o, VALUE: n ? `<br><br>${FL_I18N.L("MAIL_REPLY_YOU_ALREADY_TRIED_THIS_YEAR")}` : "" })}`,
       rows: [
-        ["Account", `@${a.h}`],
-        ["Sold to", a.to],
-        ["Sold at age", a.age],
+        [FL_I18N.L("MONEY_AND_ACCOUNT_3"), `@${a.h}`],
+        [FL_I18N.L("MAIL_REPLY_SOLD_TO"), a.to],
+        [FL_I18N.L("MAIL_REPLY_SOLD_AT_AGE"), a.age],
       ],
       choices: n
         ? [["OK", () => {}]]
         : [
             [
-              `Tell ${o} it was hacked`,
+              FL_I18N.L("MAIL_REPLY_TELL_IT_WAS_HACKED", { O: o }),
               () => {
                 if (
                   ((a.triedAt = state.age),
@@ -1562,13 +1562,13 @@
                 )
                   return (
                     say(
-                      `I tried to get my old ${o} account @${a.h} back from support, but they didn't believe me.`,
+                      FL_I18N.L("MAIL_REPLY_I_TRIED_TO_GET_MY", { O: o, H: a.h }),
                     ),
                     setTimeout(
                       () =>
                         notice(
-                          "Denied",
-                          `${o} support couldn't verify the account was yours. @${a.h} stays with ${a.to}.`,
+                          FL_I18N.L("RELATIONSHIPS_AND_DENIED"),
+                          FL_I18N.L("MAIL_REPLY_SUPPORT_COULDN_T_VERIFY_THE", { O: o, H: a.h, TO: a.to }),
                           t,
                           !0,
                         ),
@@ -1584,28 +1584,28 @@
                 (state.social[e] = a.a),
                   state.soldAccts.splice(state.soldAccts.indexOf(a), 1),
                   say(
-                    `${o} support gave me back @${a.h} after I said it was hacked, even though I sold it to ${a.to}.`,
+                    FL_I18N.L("MAIL_REPLY_SUPPORT_GAVE_ME_BACK_AFTER", { O: o, H: a.h, TO: a.to }),
                   );
                 const n = localPrice(1),
                   s = a.amt ? Math.min(0.85, Math.max(0.08, 0.2 * Math.pow(a.amt / (1e3 * n), 0.25))) : 0.1;
                 setTimeout(
                   () =>
                     notice(
-                      "Recovered",
-                      `${o} support believed you and gave @${a.h} back. ${a.to} just lost the account they paid for.`,
+                      FL_I18N.L("ACCOUNT_SECURITY_RECOVERED"),
+                      FL_I18N.L("MAIL_REPLY_SUPPORT_BELIEVED_YOU_AND_GAVE", { O: o, H: a.h, TO: a.to }),
                       () => {
                         a.amt && chance(s)
                           ? (a.addr &&
                               mailTo(
                                 a.addr,
                                 a.to,
-                                "Police report",
-                                `I paid you ${usd(a.amt)}${a.tick ? ` in ${a.tick}` : ""} for @${a.h} and you pulled it back through support. I've reported you to the police.`,
+                                FL_I18N.L("MAIL_REPLY_POLICE_REPORT"),
+                                FL_I18N.L("MAIL_REPLY_I_PAID_YOU_FOR_AND", { USD: usd(a.amt), VALUE: a.tick ? ` in ${a.tick}` : "", H: a.h }),
                                 a.fa,
                                 !0,
                               ),
                             say(
-                              `${a.to} reported me to the police for taking back the ${o} account I sold them.`,
+                              FL_I18N.L("MAIL_REPLY_REPORTED_ME_TO_THE_POLICE_3", { TO: a.to, O: o }),
                             ),
                             queuePopup(() => {
                               if (state.dead || state.prison) return;
@@ -1615,9 +1615,9 @@
                                   e = INVEST.spendCoin(a.coin, a.amt) || 0;
                                 } catch (e) {}
                               notice(
-                                "Reported",
-                                `${a.to} went to the police after you pulled back @${a.h}.${e ? `<br><br>Police seized ${usd(Math.round(e))} of your ${a.tick}.` : ""}`,
-                                () => arrest("wire fraud"),
+                                FL_I18N.L("WAR_AND_REPORTED"),
+                                FL_I18N.L("MAIL_REPLY_WENT_TO_THE_POLICE_AFTER", { TO: a.to, H: a.h, VALUE: e ? `<br><br>Police seized ${usd(Math.round(e))} of your ${a.tick}.` : "" }),
+                                () => arrest(FL_I18N.L("MAIL_REPLY_WIRE_FRAUD")),
                                 !0,
                               );
                             }))
@@ -1627,9 +1627,9 @@
                               a.to,
                               `@${a.h}`,
                               pickR([
-                                "you pulled the account back after I paid you. unbelievable",
-                                'the account got "recovered" the day after I bought it. I know it was you',
-                                `scammer. I paid ${usd(a.amt)} for @${a.h} and you took it back`,
+                                FL_I18N.L("MAIL_REPLY_YOU_PULLED_THE_ACCOUNT_BACK"),
+                                FL_I18N.L("MAIL_REPLY_THE_ACCOUNT_GOT_RECOVERED_THE"),
+                                FL_I18N.L("MAIL_REPLY_SCAMMER_I_PAID_FOR_AND", { USD: usd(a.amt), H: a.h }),
                               ]),
                               a.fa,
                               !0,
@@ -1641,7 +1641,7 @@
                 );
               },
             ],
-            ["Leave it", () => {}],
+            [FL_I18N.L("MILEV_RANGERS_LEAVE_IT"), () => {}],
           ],
     });
   }),
@@ -1674,21 +1674,21 @@
                           e.who,
                           `@${e.h}`,
                           pickR([
-                            "you sold me a banned account. you know exactly what you did. scammer",
-                            `still waiting on a refund for @${e.h}. it was banned the whole time and you lied to me`,
-                            "the account never came back. i want my money back",
-                            "enjoy the money i guess. hope it was worth it",
+                            FL_I18N.L("MAIL_REPLY_YOU_SOLD_ME_A_BANNED"),
+                            FL_I18N.L("MAIL_REPLY_STILL_WAITING_ON_A_REFUND", { H: e.h }),
+                            FL_I18N.L("MAIL_REPLY_THE_ACCOUNT_NEVER_CAME_BACK"),
+                            FL_I18N.L("MAIL_REPLY_ENJOY_THE_MONEY_I_GUESS"),
                           ]),
                           e.fa,
                           !0,
                         ),
                       state.age - e.age < 3)
-                    : (say(`${e.who} reported me to the police for selling them a banned ${e.n} account.`),
+                    : (say(FL_I18N.L("MAIL_REPLY_REPORTED_ME_TO_THE_POLICE_4", { WHO: e.who, N: e.n })),
                       mailTo(
                         e.addr,
                         e.who,
-                        "Police report",
-                        `I filed a police report about the ${usd(e.amt)} I sent you for @${e.h}. You knew it was banned. Good luck.`,
+                        FL_I18N.L("MAIL_REPLY_POLICE_REPORT"),
+                        FL_I18N.L("MAIL_REPLY_I_FILED_A_POLICE_REPORT", { USD: usd(e.amt), H: e.h }),
                         e.fa,
                         !0,
                       ),
@@ -1696,9 +1696,9 @@
                         state.dead ||
                           state.prison ||
                           notice(
-                            "Reported",
-                            `${e.who} reported you to the police for selling them a banned ${e.n} account (@${e.h}) for ${usd(e.amt)}.`,
-                            () => arrest("wire fraud"),
+                            FL_I18N.L("WAR_AND_REPORTED"),
+                            FL_I18N.L("MAIL_REPLY_REPORTED_YOU_TO_THE_POLICE", { WHO: e.who, N: e.n, H: e.h, USD: usd(e.amt) }),
+                            () => arrest(FL_I18N.L("MAIL_REPLY_WIRE_FRAUD")),
                             !0,
                           );
                       }),
@@ -1719,13 +1719,13 @@
                     : state.age - e.age < 3),
             )),
               t &&
-                (say(`The police finally acted on the email I sent ${t.who} about ${t.crime}.`),
+                (say(FL_I18N.L("MAIL_REPLY_THE_POLICE_FINALLY_ACTED_ON", { WHO: t.who, CRIME: t.crime })),
                 queuePopup(() => {
                   state.dead ||
                     state.prison ||
                     notice(
-                      "Old Email",
-                      `Police showed up about the email you sent ${t.who} at age ${t.age}. It's being used as evidence of ${t.charge}.`,
+                      FL_I18N.L("MAIL_REPLY_OLD_EMAIL"),
+                      FL_I18N.L("MAIL_REPLY_POLICE_SHOWED_UP_ABOUT_THE", { WHO: t.who, AGE: t.age, CHARGE: t.charge }),
                       () => arrest(t.charge),
                       !0,
                     );
@@ -1735,44 +1735,44 @@
     );
   const J = (e, t) => [...e].sort(() => Math.random() - 0.5).slice(0, t),
     _ = () => [
-      "types in all lowercase with barely any punctuation",
-      "uses lots of abbreviations like u, ur, rn, pls, tho, idk",
-      "misspells words a lot",
-      "uses CAPS when excited",
-      "puts lol or lmao in most sentences",
-      "writes really short one-line emails",
-      'sends "??" or "hello??" if they feel ignored',
-      "calls people bro or dude",
-      "mentions their mom, their allowance or saving up",
-      socYear() >= 2012 ? "uses emoji a lot" : "uses text faces like :) XD and <3",
-      "is way too excited and uses lots of !!!",
-      "tries hard to sound grown up and professional but it is obvious they are a kid",
-      "gets distracted and goes off topic",
+      FL_I18N.L("MAIL_REPLY_TYPES_IN_ALL_LOWERCASE_WITH"),
+      FL_I18N.L("MAIL_REPLY_USES_LOTS_OF_ABBREVIATIONS_LIKE"),
+      FL_I18N.L("MAIL_REPLY_MISSPELLS_WORDS_A_LOT"),
+      FL_I18N.L("MAIL_REPLY_USES_CAPS_WHEN_EXCITED"),
+      FL_I18N.L("MAIL_REPLY_PUTS_LOL_OR_LMAO_IN"),
+      FL_I18N.L("MAIL_REPLY_WRITES_REALLY_SHORT_ONE_LINE"),
+      FL_I18N.L("MAIL_REPLY_SENDS_OR_HELLO_IF_THEY"),
+      FL_I18N.L("MAIL_REPLY_CALLS_PEOPLE_BRO_OR_DUDE"),
+      FL_I18N.L("MAIL_REPLY_MENTIONS_THEIR_MOM_THEIR_ALLOWANCE"),
+      socYear() >= 2012 ? FL_I18N.L("MAIL_REPLY_USES_EMOJI_A_LOT") : FL_I18N.L("MAIL_REPLY_USES_TEXT_FACES_LIKE_XD"),
+      FL_I18N.L("MAIL_REPLY_IS_WAY_TOO_EXCITED_AND"),
+      FL_I18N.L("MAIL_REPLY_TRIES_HARD_TO_SOUND_GROWN"),
+      FL_I18N.L("MAIL_REPLY_GETS_DISTRACTED_AND_GOES_OFF"),
     ],
     K = [
-      "short and blunt, skips greetings",
-      "writes proper full sentences",
-      "a bit stiff and formal",
-      "rambles a little about why they want it",
-      'uses "..." between thoughts',
-      "signs off with just their first initial",
-      "friendly and chatty",
-      "all business and wants it done fast",
-      "types in lowercase but is otherwise normal",
-      "makes small typos because they type on their phone",
+      FL_I18N.L("MAIL_REPLY_SHORT_AND_BLUNT_SKIPS_GREETINGS"),
+      FL_I18N.L("MAIL_REPLY_WRITES_PROPER_FULL_SENTENCES"),
+      FL_I18N.L("MAIL_REPLY_A_BIT_STIFF_AND_FORMAL"),
+      FL_I18N.L("MAIL_REPLY_RAMBLES_A_LITTLE_ABOUT_WHY"),
+      FL_I18N.L("MAIL_REPLY_USES_BETWEEN_THOUGHTS"),
+      FL_I18N.L("MAIL_REPLY_SIGNS_OFF_WITH_JUST_THEIR"),
+      FL_I18N.L("MAIL_REPLY_FRIENDLY_AND_CHATTY"),
+      FL_I18N.L("MAIL_REPLY_ALL_BUSINESS_AND_WANTS_IT"),
+      FL_I18N.L("MAIL_REPLY_TYPES_IN_LOWERCASE_BUT_IS"),
+      FL_I18N.L("MAIL_REPLY_MAKES_SMALL_TYPOS_BECAUSE_THEY"),
     ],
     X = [
       "impatient",
-      "very suspicious of scams",
-      "chill and easygoing",
-      "a stubborn haggler who hates paying full price",
-      "desperate for this exact name",
-      "a little rude",
-      "nervous and overly polite",
-      "braggy about their other usernames",
+      FL_I18N.L("MAIL_REPLY_VERY_SUSPICIOUS_OF_SCAMS"),
+      FL_I18N.L("MAIL_REPLY_CHILL_AND_EASYGOING"),
+      FL_I18N.L("MAIL_REPLY_A_STUBBORN_HAGGLER_WHO_HATES"),
+      FL_I18N.L("MAIL_REPLY_DESPERATE_FOR_THIS_EXACT_NAME"),
+      FL_I18N.L("MAIL_REPLY_A_LITTLE_RUDE"),
+      FL_I18N.L("MAIL_REPLY_NERVOUS_AND_OVERLY_POLITE"),
+      FL_I18N.L("MAIL_REPLY_BRAGGY_ABOUT_THEIR_OTHER_USERNAMES"),
       "sarcastic",
       "scatterbrained",
-      "super friendly",
+      FL_I18N.L("MAIL_REPLY_SUPER_FRIENDLY"),
       "dramatic",
       "awkward",
     ],
@@ -1789,7 +1789,7 @@
       "how much for @{h}. i got {amt}",
       "is @{h} taken by u or is it inactive? ill pay {amt} for it",
     ],
-    ee = ["ur username", "buying @{h}", "@{h}??", "hi", "username", "is @{h} for sale", "quick question"],
+    ee = [FL_I18N.L("MAIL_REPLY_UR_USERNAME"), "buying @{h}", "@{h}??", "hi", "username", "is @{h} for sale", FL_I18N.L("MAIL_REPLY_QUICK_QUESTION")],
     te = [
       "hey, any chance you'd sell @{h}? I could do {amt}.",
       "Is @{h} on {n} for sale? {amt}, can pay today.",
@@ -1810,7 +1810,7 @@
       ((e.persona = {
         age: r,
         teen: s,
-        style: `You are ${r} years old. You are ${i.join(" and ")}. How you write emails: ${l.join("; ")}.${s ? " You are a kid or teenager, not a professional, and you write like one." : ""}`,
+        style: FL_I18N.L("MAIL_REPLY_YOU_ARE_YEARS_OLD_YOU", { R: r, JOIN: i.join(" and "), JOIN_2: l.join("; "), VALUE: s ? " You are a kid or teenager, not a professional, and you write like one." : "" }),
       }),
       t && !(e.thread || []).length && "reseller" !== o && (s || chance(0.4)))
     ) {
@@ -1831,20 +1831,20 @@
     const a =
       "parent" === e.kind
         ? [
-            "writes full sentences and signs off with Mom or Dad",
-            "types in ALL CAPS sometimes by accident",
-            "uses way too many exclamation points",
-            "keeps it to one or two lines",
-            "writes long updates about relatives and neighbors",
-            'puts "..." between every thought',
-            "is bad with technology and mentions it",
-            "is warm and a little nosy",
-            "is strict and to the point",
+            FL_I18N.L("MAIL_REPLY_WRITES_FULL_SENTENCES_AND_SIGNS"),
+            FL_I18N.L("MAIL_REPLY_TYPES_IN_ALL_CAPS_SOMETIMES"),
+            FL_I18N.L("MAIL_REPLY_USES_WAY_TOO_MANY_EXCLAMATION"),
+            FL_I18N.L("MAIL_REPLY_KEEPS_IT_TO_ONE_OR"),
+            FL_I18N.L("MAIL_REPLY_WRITES_LONG_UPDATES_ABOUT_RELATIVES"),
+            FL_I18N.L("MAIL_REPLY_PUTS_BETWEEN_EVERY_THOUGHT"),
+            FL_I18N.L("MAIL_REPLY_IS_BAD_WITH_TECHNOLOGY_AND"),
+            FL_I18N.L("MAIL_REPLY_IS_WARM_AND_A_LITTLE"),
+            FL_I18N.L("MAIL_REPLY_IS_STRICT_AND_TO_THE"),
           ]
         : e.age < 18
           ? _()
           : K;
-    return (t.mailStyle = `You are ${pickR(X)}. How you write emails: ${J(a, 2).join("; ")}.`);
+    return (t.mailStyle = FL_I18N.L("MAIL_REPLY_YOU_ARE_HOW_YOU_WRITE", { PICK_R: pickR(X), JOIN: J(a, 2).join("; ") }));
   }
   const ne = (e, t) =>
       "function" == typeof emojify
@@ -1896,7 +1896,7 @@
       p = (e.q ||= new Set());
     sList.innerHTML =
       le +
-      `<div class="mt-wrap"><div class="mt-subj">${l(a.subj || "(no subject)")}<i>Inbox</i></div>` +
+      `<div class="mt-wrap"><div class="mt-subj">${l(a.subj || FL_I18N.L("MAIL_REPLY_NO_SUBJECT"))}<i>${FL_I18N.L("WEB_AND_INBOX")}</i></div>` +
       u
         .map((e, o) => {
           const n = e.me ? d : s,
@@ -1908,15 +1908,15 @@
           const f = u[o - 1],
             y = f ? (f.me ? d : s) : "",
             g = f ? (f.me ? t.addr : a.fa) : "";
-          return `<div class="mt-msg">${m}<div class="mt-to">to ${e.me ? l(c) : "me"}</div><div class="mt-body">${ne(e.text, e.date)}</div>\n        ${f ? `<span class="mt-dots" data-q="${o}">•••</span>${p.has(o) ? `<div class="mt-q"><u>On ${l(f.date || "")}${f.time ? ` at ${f.time}` : ""}, ${l(y)}${g ? ` &lt;${l(g)}&gt;` : ""} wrote:</u>${ne(f.text, f.date)}</div>` : ""}` : ""}</div></div>`;
+          return `<div class="mt-msg">${m}<div class="mt-to">to ${e.me ? l(c) : "me"}</div><div class="mt-body">${ne(e.text, e.date)}</div>\n        ${f ? `<span class="mt-dots" data-q="${o}">•••</span>${p.has(o) ? `<div class="mt-q"><u>${FL_I18N.L("MAIL_REPLY_ON_WROTE", { L: l(f.date || ""), VALUE: f.time ? ` at ${f.time}` : "", L_2: l(y), VALUE_2: g ? ` &lt;${l(g)}&gt;` : "" })}</u>${ne(f.text, f.date)}</div>` : ""}` : ""}</div></div>`;
         })
         .join("") +
       (!a.await || a.await.over || a.delivered
         ? ""
-        : `<div class="mt-pay"><span><img class="mt-emo" src="emoji/1f4b8.png" alt="">${l(a.buy.who)} sent you ${usd(a.await.amt)} in ${l(a.await.tick)}. They're waiting for the login to @${l(a.buy.h)}.</span><small>Reply with it as <b>username:password</b>.</small></div>`) +
+        : `<div class="mt-pay"><span><img class="mt-emo" src="emoji/1f4b8.png" alt="">${FL_I18N.L("MAIL_REPLY_SENT_YOU_IN_THEY_RE", { L: l(a.buy.who), USD: usd(a.await.amt), L_2: l(a.await.tick), L_3: l(a.buy.h) })}</span><small>${FL_I18N.L("MAIL_REPLY_REPLY_WITH_IT_AS")} <b>username:password</b>.</small></div>`) +
       (a.dealt
-        ? `<div class="mt-note">Sold for ${usd(a.dealt)}${a.delivered && a.wallet ? ` in ${l(a.wallet.tick)}` : ""}.</div>`
-        : `<div class="mt-reply"><div class="to">↩ <span>${l(c)}${a.fa ? ` &lt;${l(a.fa)}&gt;` : ""}</span></div><textarea id="mtText" maxlength="800" spellcheck="true"></textarea>\n          <button class="mt-send" id="mtSend"${r.has(a) ? " disabled" : ""}>${r.has(a) ? "Sending..." : "Send"}</button></div>`) +
+        ? `<div class="mt-note">${FL_I18N.L("MAIL_REPLY_SOLD_FOR", { USD: usd(a.dealt), VALUE: a.delivered && a.wallet ? ` in ${l(a.wallet.tick)}` : "" })}</div>`
+        : `<div class="mt-reply"><div class="to">↩ <span>${l(c)}${a.fa ? ` &lt;${l(a.fa)}&gt;` : ""}</span></div><textarea id="mtText" maxlength="800" spellcheck="true"></textarea>\n          <button class="mt-send" id="mtSend"${r.has(a) ? " disabled" : ""}>${r.has(a) ? "Sending..." : FL_I18N.L("MAIL_REPLY_SEND")}</button></div>`) +
       "</div>";
     const f = (t) => {
       const a = sList.scrollTop;
@@ -1948,13 +1948,13 @@
       if (!state.social[t.buy.k] || handleOf(t.buy.k).toLowerCase() !== String(t.buy.h).toLowerCase())
         return (
           (t.buy.done = !0),
-          notice(t.subj, `You don't have @${t.buy.h} anymore, so there's nothing to sell.`, a, !0)
+          notice(t.subj, FL_I18N.L("ACCOUNT_SECURITY_YOU_DON_T_HAVE_ANYMORE", { H: t.buy.h }), a, !0)
         );
     }
     t.ai || ae(t),
       (t.unread = !1),
       (i = { e: e, m: t, back: a, draft: "" }),
-      (sTitle.textContent = "EMAIL"),
+      (sTitle.textContent = FL_I18N.L("BANKING_AND_EMAIL_3")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => {
@@ -1964,35 +1964,39 @@
       de();
   }),
     (window.mailCompose = function (e, t) {
-      if (state.age < 10) return notice("Too young", "You need to be at least 10 to email people.", t, !0);
+      if (state.age < 10) return notice(FL_I18N.L("JOBS_AND_TOO_YOUNG_2"), FL_I18N.L("MAIL_REPLY_YOU_NEED_TO_BE_AT"), t, !0);
       const a = p().filter((e) => e.age >= 10);
       if (!a.length)
         return notice(
-          "No one to email",
-          "You don't have anyone old enough to email right now. People need to be at least 10.",
+          FL_I18N.L("MAIL_REPLY_NO_ONE_TO_EMAIL"),
+          FL_I18N.L("MAIL_REPLY_YOU_DON_T_HAVE_ANYONE"),
           t,
           !0,
         );
       socSelCard({
         icon: "emoji/1f4e7.png",
-        tag: "Email",
-        title: "New Email",
-        lead: `Who do you want to email from ${e.addr}?`,
-        label: "To:",
+        tag: FL_I18N.L("BANKING_AND_EMAIL_2"),
+        title: FL_I18N.L("MAIL_REPLY_NEW_EMAIL_2"),
+        lead: FL_I18N.L("MAIL_REPLY_WHO_DO_YOU_WANT_TO", { ADDR: e.addr }),
+        label: FL_I18N.L("MAIL_REPLY_TO"),
         opts: a.map((e) => `${e.first} ${e.last} (${e.label})`.replace(/\s+/g, " ")),
-        btn: "Next",
+        btn: FL_I18N.L("MONEY_AND_NEXT"),
         onGo: (o) =>
           setTimeout(() => {
             const n = a[o],
               s = personAddr(`${n.first} ${n.last}`.trim(), "partner" === n.kind ? "friend" : n.kind);
-            (ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">Email</div>\n          <h4><img src="emoji/1f4e7.png" alt=""><span>To ${l(n.first)}</span></h4><div class="lead">${l(s)}</div>\n          <label class="hr-lab">Subject:</label><div class="hr-sel txt"><input id="mcSubj" maxlength="80" autocomplete="off" style="width:100%;height:40px;border:none;background:transparent;font:inherit;font-size:16px;padding:0 10px"></div>\n          <label class="hr-lab">Message:</label><div class="hr-sel txt" style="height:auto"><textarea id="mcBody" maxlength="800" style="width:100%;min-height:90px;border:none;background:transparent;font:inherit;font-size:15px;padding:8px 10px;box-sizing:border-box;resize:vertical"></textarea></div>\n          <button class="jm-apply ev-btn" id="socGo">Send</button>`),
+            (ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("BANKING_AND_EMAIL_2")}</div>
+          <h4><img src="emoji/1f4e7.png" alt=""><span>To ${l(n.first)}</span></h4><div class="lead">${l(s)}</div>
+          <label class="hr-lab">${FL_I18N.L("FERTILITY_AND_SUBJECT")}</label><div class="hr-sel txt"><input id="mcSubj" maxlength="80" autocomplete="off" style="width:100%;height:40px;border:none;background:transparent;font:inherit;font-size:16px;padding:0 10px"></div>
+          <label class="hr-lab">${FL_I18N.L("MAIL_REPLY_MESSAGE")}</label><div class="hr-sel txt" style="height:auto"><textarea id="mcBody" maxlength="800" style="width:100%;min-height:90px;border:none;background:transparent;font:inherit;font-size:15px;padding:8px 10px;box-sizing:border-box;resize:vertical"></textarea></div>
+          <button class="jm-apply ev-btn" id="socGo">${FL_I18N.L("MAIL_REPLY_SEND")}</button>`),
               (ev.style.overflow = "visible");
             const r = () => {
               evWrap.classList.remove("open"), (ev.style.overflow = "");
             };
             (document.getElementById("propX").onclick = r),
               (document.getElementById("socGo").onclick = () => {
-                const a = document.getElementById("mcSubj").value.trim() || "Hey",
+                const a = document.getElementById("mcSubj").value.trim() || FL_I18N.L("SOCIAL_ACCOUNTS_HEY"),
                   o = document.getElementById("mcBody").value.trim();
                 if (!o) return;
                 r();
@@ -2001,7 +2005,7 @@
                   ((i.ai = { role: n.kind, ref: { kind: n.kind, first: n.first, last: n.last } }),
                   (i.unread = !1),
                   (i.mine = !0),
-                  say(`I emailed my ${n.label.toLowerCase()}, ${n.first}.`),
+                  say(FL_I18N.L("MAIL_REPLY_I_EMAILED_MY", { TO_LOWER_CASE: n.label.toLowerCase(), FIRST: n.first })),
                   mailThread(e, i, t),
                   F(e, i, t, o),
                   de());

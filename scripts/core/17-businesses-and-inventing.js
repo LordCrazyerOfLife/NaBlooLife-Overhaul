@@ -36,7 +36,7 @@
 let bizBack = null;
 function openBusiness() {
   bizBack = null;
-  sTitle.textContent = "BUSINESS";
+  sTitle.textContent = FL_I18N.L("BUSINESSES_AND_BUSINESS");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
@@ -44,7 +44,7 @@ function openBusiness() {
   const biz = (state.biz ||= []);
   const slump = slumpAt(year);
   const types = bizOpenTypes();
-  sList.innerHTML = `<div class="row"><img src="freelife/apple/${slump ? "1f4c9" : "1f4c8"}.png" alt=""><div class="t"><b>${slump ? `Hard Times · ${cap1(slump[2])}` : `Good Times in ${year}`}</b><span>A common laborer earns about ${usd(eraCash(wageIdx(year) * 300))} a year${slump ? " · trade is slow and banks are failing" : " · trade is brisk"}</span></div></div>${biz.length ? '<div class="sec">Your Businesses</div>' + biz.map((shop, index) => `<div class="row" data-biz="${index}"><img src="${bizIco(shop)}" alt=""><div class="t"><b>${shop.name}</b><span>${shop.n} ${bizT(shop).staff}${shop.last ? ` · last year ${shop.last.net >= 0 ? "cleared" : "lost"} ${usd(Math.abs(shop.last.net))}` : " · just opened"}</span></div>${CHEV}</div>`).join("") : ""}<div class="sec">Start or Buy a Business in ${year}</div>${types.map((type) => `<div class="row" data-new="${type.id}"><img src="${type.ico}" alt=""><div class="t"><b>${bizName(type)}</b><span>${usd(eraCash(bizBaseU(type)))} · ${type.desc}</span></div>${DOTS}</div>`).join("")}`;
+  sList.innerHTML = `<div class="row"><img src="freelife/apple/${slump ? "1f4c9" : "1f4c8"}.png" alt=""><div class="t"><b>${slump ? L("BUSINESSES_AND_HARD_TIMES", { CAP1: cap1(slump[2]) }) : L("BUSINESSES_AND_GOOD_TIMES_IN", { YEAR: year })}</b><span>${FL_I18N.L("BUSINESSES_AND_A_COMMON_LABORER_EARNS_ABOUT", { USD: usd(eraCash(wageIdx(year) * 300)), VALUE: slump ? FL_I18N.L("BUSINESSES_AND_TRADE_IS_SLOW_AND_BANKS") : FL_I18N.L("BUSINESSES_AND_TRADE_IS_BRISK") })}</span></div></div>${biz.length ? `<div class="sec">${FL_I18N.L("BUSINESSES_AND_YOUR_BUSINESSES")}</div>` + biz.map((shop, index) => `<div class="row" data-biz="${index}"><img src="${bizIco(shop)}" alt=""><div class="t"><b>${shop.name}</b><span>${shop.n} ${bizT(shop).staff}${shop.last ? FL_I18N.L("BUSINESSES_AND_LAST_YEAR", { VALUE: shop.last.net >= 0 ? "cleared" : "lost", USD: usd(Math.abs(shop.last.net)) }) : FL_I18N.L("BUSINESSES_AND_JUST_OPENED")}</span></div>${CHEV}</div>`).join("") : ""}<div class="sec">${FL_I18N.L("BUSINESSES_AND_START_OR_BUY_A_BUSINESS", { YEAR: year })}</div>${types.map((type) => `<div class="row" data-new="${type.id}"><img src="${type.ico}" alt=""><div class="t"><b>${bizName(type)}</b><span>${usd(eraCash(bizBaseU(type)))} · ${type.desc}</span></div>${DOTS}</div>`).join("")}`;
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-biz]").forEach(
     (el) =>
@@ -71,39 +71,39 @@ function bizBuy(type) {
   const cost = eraCash(bizBaseU(type));
   const biz = (state.biz ||= []);
   jCard({
-    tag: "Business",
+    tag: FL_I18N.L("KID_EVENTS_BUSINESS"),
     iconSrc: type.ico,
     title: bizName(type),
     close: true,
-    lead: `${type.desc}. You'll have to hire ${type.staff} before it earns a penny.`,
+    lead: L("BUSINESSES_AND_YOU_LL_HAVE_TO_HIRE", { DESC: type.desc, STAFF: type.staff }),
     rows: [
-      ["Price", usd(cost)],
-      ["Workers", `up to ${type.max} ${type.staff}`],
-      ["Wages", `${usd(eraCash(type.wage * wageIdx(year)))} a year each`],
-      ["Fire Risk", type.fire >= 0.05 ? "High" : type.fire >= 0.03 ? "Moderate" : "Low"],
-      ["Strikes", type.strike ? (type.strike >= 0.06 ? "Common" : "Occasional") : "Rare"],
-      ["Bank Balance", usd(state.money)],
+      [FL_I18N.L("HOUSING_CARS_PRICE"), usd(cost)],
+      [FL_I18N.L("MINING_AND_WORKERS"), L("BUSINESSES_AND_UP_TO", { MAX: type.max, STAFF: type.staff })],
+      [FL_I18N.L("BUSINESSES_AND_WAGES"), L("MINING_AND_A_YEAR_EACH", { USD: usd(eraCash(type.wage * wageIdx(year))) })],
+      [L("BUSINESSES_AND_FIRE_RISK"), type.fire >= 0.05 ? FL_I18N.L("MY_JOB_HIGH") : type.fire >= 0.03 ? FL_I18N.L("MY_JOB_MODERATE") : FL_I18N.L("MY_JOB_LOW")],
+      [FL_I18N.L("BUSINESSES_AND_STRIKES"), type.strike ? (type.strike >= 0.06 ? FL_I18N.L("ACCOUNT_SECURITY_COMMON") : FL_I18N.L("BUSINESSES_AND_OCCASIONAL")) : FL_I18N.L("BUSINESSES_AND_RARE")],
+      [L("SETUP_AND_BANK_BALANCE"), usd(state.money)],
     ],
     choices: [
       [
-        `Buy it (${usd(cost)})`,
+        L("BUSINESSES_AND_BUY_IT", { USD: usd(cost) }),
         () => {
           if (state.age < 18) {
-            return notice("Too young", "You must be 18 to own a business.", null, true);
+            return notice(L("JOBS_AND_TOO_YOUNG_2"), L("BUSINESSES_AND_YOU_MUST_BE_18_TO"), null, true);
           }
           if (biz.some((entry) => entry.type === type.id)) {
             return notice(
-              "Already own one",
-              `You already own ${bizA(bizName(type))} ${bizName(type).toLowerCase()}.`,
+              L("BUSINESSES_AND_ALREADY_OWN_ONE"),
+              L("BUSINESSES_AND_YOU_ALREADY_OWN", { BIZ_A: bizA(bizName(type)), TO_LOWER_CASE: bizName(type).toLowerCase() }),
               null,
               true,
             );
           }
           if (biz.length >= 6) {
-            return notice("Too many businesses", "You can only run six businesses at once.", null, true);
+            return notice(L("BUSINESSES_AND_TOO_MANY_BUSINESSES"), L("BUSINESSES_AND_YOU_CAN_ONLY_RUN_SIX"), null, true);
           }
           if (state.money < cost) {
-            return notice("Not enough money", `That costs ${usd(cost)}.`, null, true);
+            return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("RELATIONSHIPS_AND_THAT_COSTS", { USD: usd(cost) }), null, true);
           }
           state.money = cents(state.money - cost);
           const shop = {
@@ -135,20 +135,20 @@ function bizBuy(type) {
                 : "coins",
           );
           say(
-            `I bought ${bizA(bizName(type))} ${bizName(type).toLowerCase()} for ${usd(cost)} and named it ${shop.name}.`,
+            L("BUSINESSES_AND_I_BOUGHT_FOR_AND_NAMED", { BIZ_A: bizA(bizName(type)), TO_LOWER_CASE: bizName(type).toLowerCase(), USD: usd(cost), NAME: shop.name }),
           );
           const message =
             type.kind === "oil"
-              ? `${shop.dry ? "The drill came up dry. There is no oil here, unless you drill deeper." : shop.gusher ? "A gusher! Oil sprayed high over the derrick. This well is rich!" : "The drill struck oil. It looks like a steady well."} Hire some ${type.staff} to start pumping.`
-              : `${shop.name} is yours. Hire some ${type.staff} to get it running.`;
+              ? L("BUSINESSES_AND_HIRE_SOME_TO_START_PUMPING", { VALUE: shop.dry ? L("BUSINESSES_AND_THE_DRILL_CAME_UP_DRY") : shop.gusher ? L("BUSINESSES_AND_A_GUSHER_OIL_SPRAYED_HIGH") : L("BUSINESSES_AND_THE_DRILL_STRUCK_OIL_IT"), STAFF: type.staff })
+              : L("BUSINESSES_AND_IS_YOURS_HIRE_SOME_TO", { NAME: shop.name, STAFF: type.staff });
           notice(
             type.kind === "oil"
               ? shop.dry
-                ? "Dry hole"
+                ? L("BUSINESSES_AND_DRY_HOLE")
                 : shop.gusher
-                  ? "Gusher!"
-                  : "Oil!"
-              : "You own a business!",
+                  ? FL_I18N.L("BUSINESSES_AND_GUSHER")
+                  : FL_I18N.L("BUSINESSES_AND_OIL")
+              : L("BUSINESSES_AND_YOU_OWN_A_BUSINESS"),
             message,
             () => openBizDetail(shop),
             true,
@@ -178,18 +178,18 @@ function openBizDetail(shop) {
   sBack.onclick = bizBack || openBusiness;
   const drilling = type.kind === "vein" || type.kind === "oil";
   const note = shop.dry
-    ? "Dry hole"
+    ? L("BUSINESSES_AND_DRY_HOLE")
     : drilling
       ? shop.reserve > 10
-        ? "Still rich"
+        ? L("BUSINESSES_AND_STILL_RICH")
         : shop.reserve > 4
-          ? "Thinning out"
+          ? L("BUSINESSES_AND_THINNING_OUT")
           : shop.reserve >= 0
-            ? "Nearly played out"
-            : "Played out"
+            ? L("BUSINESSES_AND_NEARLY_PLAYED_OUT")
+            : L("BUSINESSES_AND_PLAYED_OUT")
       : "";
-  const deepLabel = type.kind === "oil" ? "Drill Deeper" : "Sink a New Shaft";
-  sList.innerHTML = `<div class="row"><img src="${bizIco(shop)}" alt=""><div class="t"><b>${shop.name}</b><span>${bizName(type)} · owned since ${shop.since}${note ? ` · ${note}` : ""}</span></div></div>${shop.last ? `<div class="row" data-b="report"><img src="freelife/apple/${shop.last.net >= 0 ? "1f4c8" : "1f4c9"}.png" alt=""><div class="t"><b>Last Year · ${shop.last.year}</b><span>${shop.last.net >= 0 ? `Cleared ${usd(shop.last.net)}` : `Lost ${usd(-shop.last.net)}`} after wages and costs</span></div>${CHEV}</div>` : ""}<div class="sec">Workers · ${shop.n} of ${max}</div>${shop.n ? "" : `<div class="row dis"><img src="freelife/apple/26a0-fe0f.png" alt=""><div class="t"><b>Nobody is working here</b><span>Hire ${type.staff} or the business earns nothing</span></div></div>`}${shop.n ? `<div class="row" data-b="crew"><img src="occ/job-coworkers.png" alt=""><div class="t"><b>Workers</b>${sBar("Relationship", shop.crew && shop.crew.length ? Math.round(shop.crew.reduce((total, member) => total + (member.rel ?? 50), 0) / shop.crew.length) : 50)}</div>${CHEV}</div>` : ""}<div class="row" data-b="hire"><img src="freelife/apple/1f477.png" alt=""><div class="t"><b>Hire ${cap1(type.staff)}</b><span>${usd(wage)} a year each at ${pay[0].toLowerCase()} pay</span></div>${DOTS}</div>${shop.n ? `<div class="row" data-b="let"><img src="freelife/apple/1f6aa.png" alt=""><div class="t"><b>Let Workers Go</b><span>Cut your wage bill</span></div>${DOTS}</div>` : ""}<div class="row" data-b="pay"><img src="freelife/apple/1f4b5.png" alt=""><div class="t"><b>Wages · ${pay[0]} Pay</b><span>${pay[3]}</span></div>${DOTS}</div><div class="sec">Running the Business</div><div class="row" data-b="over"><img src="freelife/apple/1f4cb.png" alt=""><div class="t"><b>Oversee the Business</b><span>${shop.over === state.age ? "You already put in the time this year" : "Spend the year keeping a close eye on things"}</span></div>${shop.over === state.age ? "" : DOTS}</div><div class="row" data-b="ins"><img src="freelife/apple/1f6e1-fe0f.png" alt=""><div class="t"><b>Fire Insurance</b><span>${shop.ins ? `Insured · ${usd(premium)} a year` : `Not insured · ${usd(premium)} a year to be paid ${usd(cents(value * 0.8))} if it burns`}</span></div>${DOTS}</div>${shop.dry || (drilling && shop.reserve < 0) ? `<div class="row" data-b="deep"><img src="${type.kind === "oil" ? "freelife/apple/1f6e2-fe0f.png" : "freelife/apple/26cf-fe0f.png"}" alt=""><div class="t"><b>${deepLabel}</b><span>${usd(eraCash(bizBaseU(type) * 0.35))} · it might strike more, or might not</span></div>${DOTS}</div>` : ""}${shop.lvl < 4 ? `<div class="row" data-b="grow"><img src="freelife/apple/1f3d7-fe0f.png" alt=""><div class="t"><b>Expand the Business</b><span>${usd(eraCash(bizBaseU(type) * (BIZ_LV[shop.lvl] - BIZ_LV[shop.lvl - 1]) * 0.85))} · room for ${Math.round(type.max * BIZ_LV[shop.lvl])} ${type.staff}</span></div>${DOTS}</div>` : ""}<div class="row" data-b="sell"><img src="pets/ui-sell.png" alt=""><div class="t"><b>Sell the Business</b><span>Worth about ${usd(value)}</span></div>${DOTS}</div>`;
+  const deepLabel = type.kind === "oil" ? L("BUSINESSES_AND_DRILL_DEEPER") : L("BUSINESSES_AND_SINK_A_NEW_SHAFT");
+  sList.innerHTML = `<div class="row"><img src="${bizIco(shop)}" alt=""><div class="t"><b>${shop.name}</b><span>${FL_I18N.L("BUSINESSES_AND_OWNED_SINCE", { BIZ_NAME: bizName(type), SINCE: shop.since, VALUE: note ? ` · ${note}` : "" })}</span></div></div>${shop.last ? `<div class="row" data-b="report"><img src="freelife/apple/${shop.last.net >= 0 ? "1f4c8" : "1f4c9"}.png" alt=""><div class="t"><b>${FL_I18N.L("BUSINESSES_AND_LAST_YEAR_2", { YEAR: shop.last.year })}</b><span>${FL_I18N.L("BUSINESSES_AND_AFTER_WAGES_AND_COSTS", { VALUE: shop.last.net >= 0 ? `Cleared ${usd(shop.last.net)}` : `Lost ${usd(-shop.last.net)}` })}</span></div>${CHEV}</div>` : ""}<div class="sec">${FL_I18N.L("BUSINESSES_AND_WORKERS_OF", { N: shop.n, MAX: max })}</div>${shop.n ? "" : `<div class="row dis"><img src="freelife/apple/26a0-fe0f.png" alt=""><div class="t"><b>${FL_I18N.L("BUSINESSES_AND_NOBODY_IS_WORKING_HERE")}</b><span>${FL_I18N.L("BUSINESSES_AND_HIRE_OR_THE_BUSINESS_EARNS", { STAFF: type.staff })}</span></div></div>`}${shop.n ? `<div class="row" data-b="crew"><img src="occ/job-coworkers.png" alt=""><div class="t"><b>${FL_I18N.L("MINING_AND_WORKERS")}</b>${sBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), shop.crew && shop.crew.length ? Math.round(shop.crew.reduce((total, member) => total + (member.rel ?? 50), 0) / shop.crew.length) : 50)}</div>${CHEV}</div>` : ""}<div class="row" data-b="hire"><img src="freelife/apple/1f477.png" alt=""><div class="t"><b>${FL_I18N.L("BUSINESSES_AND_HIRE", { CAP1: cap1(type.staff) })}</b><span>${FL_I18N.L("BUSINESSES_AND_A_YEAR_EACH_AT_PAY", { USD: usd(wage), TO_LOWER_CASE: pay[0].toLowerCase() })}</span></div>${DOTS}</div>${shop.n ? `<div class="row" data-b="let"><img src="freelife/apple/1f6aa.png" alt=""><div class="t"><b>${FL_I18N.L("BUSINESSES_AND_LET_WORKERS_GO")}</b><span>${FL_I18N.L("BUSINESSES_AND_CUT_YOUR_WAGE_BILL")}</span></div>${DOTS}</div>` : ""}<div class="row" data-b="pay"><img src="freelife/apple/1f4b5.png" alt=""><div class="t"><b>${FL_I18N.L("BUSINESSES_AND_WAGES_PAY", { PAY: pay[0] })}</b><span>${pay[3]}</span></div>${DOTS}</div><div class="sec">${FL_I18N.L("BUSINESSES_AND_RUNNING_THE_BUSINESS")}</div><div class="row" data-b="over"><img src="freelife/apple/1f4cb.png" alt=""><div class="t"><b>${FL_I18N.L("BUSINESSES_AND_OVERSEE_THE_BUSINESS")}</b><span>${shop.over === state.age ? L("BUSINESSES_AND_YOU_ALREADY_PUT_IN_THE") : L("BUSINESSES_AND_SPEND_THE_YEAR_KEEPING_A")}</span></div>${shop.over === state.age ? "" : DOTS}</div><div class="row" data-b="ins"><img src="freelife/apple/1f6e1-fe0f.png" alt=""><div class="t"><b>${FL_I18N.L("BUSINESSES_AND_FIRE_INSURANCE")}</b><span>${shop.ins ? L("BUSINESSES_AND_INSURED_A_YEAR", { USD: usd(premium) }) : L("BUSINESSES_AND_NOT_INSURED_A_YEAR_TO", { USD: usd(premium), USD_2: usd(cents(value * 0.8)) })}</span></div>${DOTS}</div>${shop.dry || (drilling && shop.reserve < 0) ? `<div class="row" data-b="deep"><img src="${type.kind === "oil" ? "freelife/apple/1f6e2-fe0f.png" : "freelife/apple/26cf-fe0f.png"}" alt=""><div class="t"><b>${deepLabel}</b><span>${FL_I18N.L("BUSINESSES_AND_IT_MIGHT_STRIKE_MORE_OR", { USD: usd(eraCash(bizBaseU(type) * 0.35)) })}</span></div>${DOTS}</div>` : ""}${shop.lvl < 4 ? `<div class="row" data-b="grow"><img src="freelife/apple/1f3d7-fe0f.png" alt=""><div class="t"><b>${FL_I18N.L("BUSINESSES_AND_EXPAND_THE_BUSINESS")}</b><span>${FL_I18N.L("BUSINESSES_AND_ROOM_FOR_2", { USD: usd(eraCash(bizBaseU(type) * (BIZ_LV[shop.lvl] - BIZ_LV[shop.lvl - 1]) * 0.85)), ROUND: Math.round(type.max * BIZ_LV[shop.lvl]), STAFF: type.staff })}</span></div>${DOTS}</div>` : ""}<div class="row" data-b="sell"><img src="pets/ui-sell.png" alt=""><div class="t"><b>${FL_I18N.L("BUSINESSES_AND_SELL_THE_BUSINESS")}</b><span>${FL_I18N.L("SERIAL_KILLER_WORTH_ABOUT", { USD: usd(value) })}</span></div>${DOTS}</div>`;
   sList.scrollTop = 0;
   const actions = {
     report: () => bizReport(shop),
@@ -214,13 +214,13 @@ function openBizDetail(shop) {
 }
 const bizRole = (type, index, count) => {
   if (index === 0 && count >= 10) {
-    return "Foreman";
+    return FL_I18N.L("BUSINESSES_AND_FOREMAN");
   }
   const roles = type.staff.split(" and ");
   const role = roles[index % roles.length];
   return cap1(
     role === "staff"
-      ? "staff member"
+      ? L("BUSINESSES_AND_STAFF_MEMBER")
       : /men$/.test(role)
         ? role.replace(/men$/, "man")
         : /sses$/.test(role)
@@ -242,113 +242,113 @@ const bizFem = (type) =>
 
 const CREW_FIRST = {
   m: [
-    "John",
-    "William",
-    "James",
-    "George",
-    "Charles",
-    "Thomas",
-    "Henry",
-    "Joseph",
-    "Samuel",
-    "Patrick",
-    "Michael",
-    "Frederick",
-    "Albert",
-    "Abraham",
-    "Isaac",
-    "Jacob",
-    "Daniel",
-    "Edward",
-    "Hans",
-    "Otto",
-    "Silas",
-    "Amos",
-    "Elijah",
-    "Josiah",
-    "Walter",
-    "Horace",
-    "Ezra",
-    "Moses",
-    "Peter",
-    "Owen",
+    FL_I18N.L("BUSINESSES_AND_JOHN"),
+    FL_I18N.L("BUSINESSES_AND_WILLIAM"),
+    FL_I18N.L("BUSINESSES_AND_JAMES"),
+    FL_I18N.L("BUSINESSES_AND_GEORGE"),
+    FL_I18N.L("BUSINESSES_AND_CHARLES"),
+    FL_I18N.L("BUSINESSES_AND_THOMAS"),
+    FL_I18N.L("BUSINESSES_AND_HENRY"),
+    FL_I18N.L("BUSINESSES_AND_JOSEPH"),
+    FL_I18N.L("BUSINESSES_AND_SAMUEL"),
+    FL_I18N.L("BUSINESSES_AND_PATRICK"),
+    FL_I18N.L("BUSINESSES_AND_MICHAEL"),
+    FL_I18N.L("BUSINESSES_AND_FREDERICK"),
+    FL_I18N.L("BUSINESSES_AND_ALBERT"),
+    FL_I18N.L("BUSINESSES_AND_ABRAHAM"),
+    FL_I18N.L("BUSINESSES_AND_ISAAC"),
+    FL_I18N.L("BUSINESSES_AND_JACOB"),
+    FL_I18N.L("BUSINESSES_AND_DANIEL"),
+    FL_I18N.L("BUSINESSES_AND_EDWARD"),
+    FL_I18N.L("BUSINESSES_AND_HANS"),
+    FL_I18N.L("BUSINESSES_AND_OTTO"),
+    FL_I18N.L("BUSINESSES_AND_SILAS"),
+    FL_I18N.L("BUSINESSES_AND_AMOS"),
+    FL_I18N.L("BUSINESSES_AND_ELIJAH"),
+    FL_I18N.L("BUSINESSES_AND_JOSIAH"),
+    FL_I18N.L("BUSINESSES_AND_WALTER"),
+    FL_I18N.L("BUSINESSES_AND_HORACE"),
+    FL_I18N.L("BUSINESSES_AND_EZRA"),
+    FL_I18N.L("BUSINESSES_AND_MOSES"),
+    FL_I18N.L("BUSINESSES_AND_PETER"),
+    FL_I18N.L("BUSINESSES_AND_OWEN"),
   ],
   f: [
-    "Mary",
-    "Anna",
-    "Margaret",
-    "Sarah",
-    "Elizabeth",
-    "Catherine",
-    "Bridget",
-    "Emma",
-    "Martha",
-    "Ellen",
-    "Nora",
-    "Lucy",
-    "Hannah",
-    "Abigail",
-    "Harriet",
-    "Agnes",
-    "Ida",
-    "Bertha",
-    "Clara",
-    "Rose",
-    "Julia",
-    "Alice",
-    "Edith",
-    "Louisa",
+    FL_I18N.L("BUSINESSES_AND_MARY"),
+    FL_I18N.L("BUSINESSES_AND_ANNA"),
+    FL_I18N.L("BUSINESSES_AND_MARGARET"),
+    FL_I18N.L("BUSINESSES_AND_SARAH"),
+    FL_I18N.L("BUSINESSES_AND_ELIZABETH"),
+    FL_I18N.L("BUSINESSES_AND_CATHERINE"),
+    FL_I18N.L("BUSINESSES_AND_BRIDGET"),
+    FL_I18N.L("BUSINESSES_AND_EMMA"),
+    FL_I18N.L("BUSINESSES_AND_MARTHA"),
+    FL_I18N.L("BUSINESSES_AND_ELLEN"),
+    FL_I18N.L("BUSINESSES_AND_NORA"),
+    FL_I18N.L("BUSINESSES_AND_LUCY"),
+    FL_I18N.L("BUSINESSES_AND_HANNAH"),
+    FL_I18N.L("BUSINESSES_AND_ABIGAIL"),
+    FL_I18N.L("BUSINESSES_AND_HARRIET"),
+    FL_I18N.L("BUSINESSES_AND_AGNES"),
+    FL_I18N.L("BUSINESSES_AND_IDA"),
+    FL_I18N.L("BUSINESSES_AND_BERTHA"),
+    FL_I18N.L("BUSINESSES_AND_CLARA"),
+    FL_I18N.L("AVATAR_AND_ROSE"),
+    FL_I18N.L("BUSINESSES_AND_JULIA"),
+    FL_I18N.L("BUSINESSES_AND_ALICE"),
+    FL_I18N.L("BUSINESSES_AND_EDITH"),
+    FL_I18N.L("BUSINESSES_AND_LOUISA"),
   ],
 };
 const CREW_LAST = [
-  "Smith",
-  "Johnson",
-  "Brown",
-  "Miller",
-  "Davis",
-  "Wilson",
-  "Taylor",
-  "Clark",
-  "Walker",
-  "Wright",
-  "Baker",
-  "Cooper",
-  "Turner",
-  "Carter",
-  "Mitchell",
-  "Hughes",
-  "Murphy",
+  FL_I18N.L("BUSINESSES_AND_SMITH"),
+  FL_I18N.L("BUSINESSES_AND_JOHNSON"),
+  FL_I18N.L("BUSINESSES_AND_BROWN"),
+  FL_I18N.L("BUSINESSES_AND_MILLER"),
+  FL_I18N.L("BUSINESSES_AND_DAVIS"),
+  FL_I18N.L("BUSINESSES_AND_WILSON"),
+  FL_I18N.L("BUSINESSES_AND_TAYLOR"),
+  FL_I18N.L("BUSINESSES_AND_CLARK"),
+  FL_I18N.L("BUSINESSES_AND_WALKER"),
+  FL_I18N.L("BUSINESSES_AND_WRIGHT"),
+  FL_I18N.L("JOBS_BAKER"),
+  FL_I18N.L("CARS_COOPER"),
+  FL_I18N.L("BUSINESSES_AND_TURNER"),
+  FL_I18N.L("BUSINESSES_AND_CARTER"),
+  FL_I18N.L("BUSINESSES_AND_MITCHELL"),
+  FL_I18N.L("BUSINESSES_AND_HUGHES"),
+  FL_I18N.L("BUSINESSES_AND_MURPHY"),
   "O'Brien",
-  "Kelly",
-  "Sullivan",
-  "Schmidt",
-  "Mueller",
-  "Becker",
-  "Fischer",
-  "Wagner",
-  "Hoffman",
-  "Olsen",
-  "Larsen",
-  "Fletcher",
-  "Porter",
-  "Fuller",
-  "Mason",
-  "Thatcher",
-  "Sawyer",
-  "Webb",
-  "Barnes",
-  "Reed",
-  "Morgan",
-  "Price",
-  "Ward",
-  "Doyle",
-  "Byrne",
-  "Walsh",
-  "Lynch",
-  "Burke",
-  "Evans",
-  "Jones",
-  "Griffiths",
+  FL_I18N.L("BUSINESSES_AND_KELLY"),
+  FL_I18N.L("BUSINESSES_AND_SULLIVAN"),
+  FL_I18N.L("BUSINESSES_AND_SCHMIDT"),
+  FL_I18N.L("BUSINESSES_AND_MUELLER"),
+  FL_I18N.L("BUSINESSES_AND_BECKER"),
+  FL_I18N.L("BUSINESSES_AND_FISCHER"),
+  FL_I18N.L("BUSINESSES_AND_WAGNER"),
+  FL_I18N.L("BUSINESSES_AND_HOFFMAN"),
+  FL_I18N.L("BUSINESSES_AND_OLSEN"),
+  FL_I18N.L("BUSINESSES_AND_LARSEN"),
+  FL_I18N.L("BUSINESSES_AND_FLETCHER"),
+  FL_I18N.L("BUSINESSES_AND_PORTER"),
+  FL_I18N.L("BUSINESSES_AND_FULLER"),
+  FL_I18N.L("BUSINESSES_AND_MASON"),
+  FL_I18N.L("BUSINESSES_AND_THATCHER"),
+  FL_I18N.L("BUSINESSES_AND_SAWYER"),
+  FL_I18N.L("BUSINESSES_AND_WEBB"),
+  FL_I18N.L("BUSINESSES_AND_BARNES"),
+  FL_I18N.L("BUSINESSES_AND_REED"),
+  FL_I18N.L("MARKET_HORSES_MORGAN"),
+  FL_I18N.L("HOUSING_CARS_PRICE"),
+  FL_I18N.L("BUSINESSES_AND_WARD"),
+  FL_I18N.L("BUSINESSES_AND_DOYLE"),
+  FL_I18N.L("BUSINESSES_AND_BYRNE"),
+  FL_I18N.L("BUSINESSES_AND_WALSH"),
+  FL_I18N.L("BUSINESSES_AND_LYNCH"),
+  FL_I18N.L("BUSINESSES_AND_BURKE"),
+  FL_I18N.L("BUSINESSES_AND_EVANS"),
+  FL_I18N.L("BUSINESSES_AND_JONES"),
+  FL_I18N.L("BUSINESSES_AND_GRIFFITHS"),
 ];
 // =================================================================================================
 // 5. CREW: MOOD AND SCREENS
@@ -408,7 +408,7 @@ function openBizCrew(shop) {
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => openBizDetail(shop);
-  sList.innerHTML = `<div class="sec">${crew.length} ${type.staff} · ${BIZ_PAY[shop.pay][0].toLowerCase()} pay</div>${shown.map((person, index) => `<div class="row" data-w="${index}"><i class="face" data-wf="${index}"></i><div class="t"><b>${person.first} ${person.last} <em>(${bizRole(type, index, crew.length)})</em></b>${sBar("Relationship", person.rel)}</div>${CHEV}</div>`).join("")}${crew.length > shown.length ? `<div class="row dis"><img src="occ/job-coworkers.png" alt=""><div class="t"><b>And ${crew.length - shown.length} more</b><span>Too many to know them all by name</span></div></div>` : ""}`;
+  sList.innerHTML = `<div class="sec">${FL_I18N.L("BUSINESSES_AND_PAY", { LENGTH: crew.length, STAFF: type.staff, TO_LOWER_CASE: BIZ_PAY[shop.pay][0].toLowerCase() })}</div>${shown.map((person, index) => `<div class="row" data-w="${index}"><i class="face" data-wf="${index}"></i><div class="t"><b>${person.first} ${person.last} <em>(${bizRole(type, index, crew.length)})</em></b>${sBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), person.rel)}</div>${CHEV}</div>`).join("")}${crew.length > shown.length ? `<div class="row dis"><img src="occ/job-coworkers.png" alt=""><div class="t"><b>${FL_I18N.L("BUSINESSES_AND_AND_MORE", { VALUE: crew.length - shown.length })}</b><span>${FL_I18N.L("BUSINESSES_AND_TOO_MANY_TO_KNOW_THEM")}</span></div></div>` : ""}`;
   sList.querySelectorAll("i.face").forEach((face) => {
     const person = crew[+face.dataset.wf];
     face.replaceWith(npcFace(person.look, person.g, year - person.born, moodOf(person.rel), "face"));
@@ -444,13 +444,13 @@ function openCrewPerson(shop, index) {
     g: person.g,
     age: age,
   };
-  sTitle.textContent = "WORKER";
+  sTitle.textContent = FL_I18N.L("BUSINESSES_AND_WORKER");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => openBizCrew(shop);
   const row = (key, icon, title, sub) =>
     `<div class="row sm" data-a="${key}"><img src="${icon}"><div class="t"><b>${title}</b><span>${sub}</span></div>${DOTS}</div>`;
-  sList.innerHTML = `<div class="row"><i class="face" id="crwFace"></i><div class="t"><b>${fullName} <em>(${role})</em></b>${sBar("Relationship", person.rel)}<span>Age ${age} · ${year > person.since ? `${year - person.since} year${year - person.since > 1 ? "s" : ""} with you` : "new hire"} · ${usd(eraCash(bizWage(shop)))} a year</span></div></div><div class="sec">Interactions</div>${row("compliment", "school/ui-compliment.png", "Compliment", `Praise ${crewHis(female)} work`)}${row("talk", "school/ui-talk.png", "Conversation", `Have a conversation with ${pronoun}`)}${row("gift", "school/ui-gift.png", "Gift", `Give ${pronoun} a gift`)}${row("time", "rel/time.png", "Spend Time", `Spend time with ${pronoun}`)}${row("insult", "school/ui-insult.png", "Insult", `Insult ${pronoun}`)}<div class="sec">Management</div>${row("bonus", "freelife/apple/1f4b5.png", "Give a Bonus", `${usd(tip)} for a job well done`)}${index > 0 && crew.length >= 10 ? row("foreman", "occ/job-coworkers.png", "Make Foreman", `Put ${pronoun} in charge of the other ${type.staff}`) : ""}${row("fire", "freelife/apple/1f6aa.png", "Let Go", `Fire ${pronoun} from ${shop.name}`)}`;
+  sList.innerHTML = `<div class="row"><i class="face" id="crwFace"></i><div class="t"><b>${fullName} <em>(${role})</em></b>${sBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), person.rel)}<span>${FL_I18N.L("BUSINESSES_AND_AGE_A_YEAR", { AGE: age, L: year > person.since ? L("BUSINESSES_AND_YEAR_WITH_YOU", { VALUE: year - person.since, VALUE_2: year - person.since > 1 ? "s" : "" }) : L("BUSINESSES_AND_NEW_HIRE"), USD: usd(eraCash(bizWage(shop))) })}</span></div></div><div class="sec">${FL_I18N.L("BUSINESSES_AND_INTERACTIONS")}</div>${row("compliment", "school/ui-compliment.png", FL_I18N.L("COWORKER_EVENTS_COMPLIMENT"), L("BUSINESSES_AND_PRAISE_WORK", { CREW_HIS: crewHis(female) }))}${row("talk", "school/ui-talk.png", FL_I18N.L("WAR_AND_CONVERSATION"), L("WAR_AND_HAVE_A_CONVERSATION_WITH", { PRONOUN: pronoun }))}${row("gift", "school/ui-gift.png", FL_I18N.L("WAR_AND_GIFT"), L("WAR_AND_GIVE_A_GIFT", { PRONOUN: pronoun }))}${row("time", "rel/time.png", L("WAR_AND_SPEND_TIME"), L("WAR_AND_SPEND_TIME_WITH", { PRONOUN: pronoun }))}${row("insult", "school/ui-insult.png", FL_I18N.L("WAR_AND_INSULT"), FL_I18N.L("WAR_AND_INSULT_2", { PRONOUN: pronoun }))}<div class="sec">${FL_I18N.L("BUSINESSES_AND_MANAGEMENT")}</div>${row("bonus", "freelife/apple/1f4b5.png", L("BUSINESSES_AND_GIVE_A_BONUS"), L("BUSINESSES_AND_FOR_A_JOB_WELL_DONE", { USD: usd(tip) }))}${index > 0 && crew.length >= 10 ? row("foreman", "occ/job-coworkers.png", L("BUSINESSES_AND_MAKE_FOREMAN"), L("BUSINESSES_AND_PUT_IN_CHARGE_OF_THE", { PRONOUN: pronoun, STAFF: type.staff })) : ""}${row("fire", "freelife/apple/1f6aa.png", L("BUSINESSES_AND_LET_GO"), L("BUSINESSES_AND_FIRE_FROM", { PRONOUN: pronoun, NAME: shop.name }))}`;
   document
     .getElementById("crwFace")
     .replaceWith(npcFace(person.look, person.g, age, moodOf(person.rel), "face"));
@@ -464,32 +464,32 @@ function openCrewPerson(shop, index) {
           return parentAction(person, action, again, info);
         } else if (action === "bonus") {
           if (state.money < tip) {
-            return notice("Not enough money", `A bonus costs ${usd(tip)}.`, null, true);
+            return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("BUSINESSES_AND_A_BONUS_COSTS", { USD: usd(tip) }), null, true);
           } else {
             state.money = cents(state.money - tip);
             person.rel = clamp(person.rel + rint(8, 15));
             renderStats();
             play("coins");
-            say(`I gave ${fullName} at ${shop.name} a bonus of ${usd(tip)}.`);
-            return notice("Bonus", `${fullName} couldn't stop thanking you.`, again, true);
+            say(L("BUSINESSES_AND_I_GAVE_AT_A_BONUS", { FULL_NAME: fullName, NAME: shop.name, USD: usd(tip) }));
+            return notice(FL_I18N.L("BUSINESSES_AND_BONUS"), L("BUSINESSES_AND_COULDN_T_STOP_THANKING_YOU", { FULL_NAME: fullName }), again, true);
           }
         } else if (action === "foreman") {
           crew.splice(index, 1);
           crew.unshift(person);
           person.rel = clamp(person.rel + 10);
-          say(`I made ${fullName} the foreman at ${shop.name}.`);
+          say(L("BUSINESSES_AND_I_MADE_THE_FOREMAN_AT", { FULL_NAME: fullName, NAME: shop.name }));
           return notice(
-            "New foreman",
-            `${fullName} is now the foreman at ${shop.name}.`,
+            L("BUSINESSES_AND_NEW_FOREMAN"),
+            L("BUSINESSES_AND_IS_NOW_THE_FOREMAN_AT", { FULL_NAME: fullName, NAME: shop.name }),
             () => openCrewPerson(shop, 0),
             true,
           );
         } else {
           if (action === "fire") {
-            iosConfirm("Let Go", `Fire ${fullName} from ${shop.name}?`, () => {
+            iosConfirm(L("BUSINESSES_AND_LET_GO"), L("BUSINESSES_AND_FIRE_FROM_2", { FULL_NAME: fullName, NAME: shop.name }), () => {
               crew.splice(index, 1);
               shop.n--;
-              say(`I let ${fullName} go from ${shop.name}.`);
+              say(L("BUSINESSES_AND_I_LET_GO_FROM", { FULL_NAME: fullName, NAME: shop.name }));
               openBizCrew(shop);
             });
           }
@@ -510,17 +510,17 @@ function bizReport(shop) {
     jCard({
       tag: shop.name,
       iconSrc: bizIco(shop),
-      title: `The Books for ${report.year}`,
+      title: L("BUSINESSES_AND_THE_BOOKS_FOR", { YEAR: report.year }),
       close: true,
-      lead: report.notes.length ? `${report.notes.join(". ")}.` : "An ordinary year of trade.",
+      lead: report.notes.length ? `${report.notes.join(". ")}.` : L("BUSINESSES_AND_AN_ORDINARY_YEAR_OF_TRADE"),
       rows: [
-        ["Sales", usd(Math.max(0, report.rev))],
-        ...(report.rev < 0 ? [["Claims Paid", `−${usd(-report.rev)}`]] : []),
-        ["Materials", `−${usd(report.mat)}`],
-        ["Wages", `−${usd(report.wages)}`],
-        ["Rent & Upkeep", `−${usd(report.up)}`],
-        ...(report.prem ? [["Insurance", `−${usd(report.prem)}`]] : []),
-        [report.net >= 0 ? "Cleared" : "Lost", usd(Math.abs(report.net))],
+        [FL_I18N.L("BUSINESSES_AND_SALES"), usd(Math.max(0, report.rev))],
+        ...(report.rev < 0 ? [[L("BUSINESSES_AND_CLAIMS_PAID"), `−${usd(-report.rev)}`]] : []),
+        [FL_I18N.L("BUSINESSES_AND_MATERIALS"), `−${usd(report.mat)}`],
+        [FL_I18N.L("BUSINESSES_AND_WAGES"), `−${usd(report.wages)}`],
+        [L("BUSINESSES_AND_RENT_UPKEEP"), `−${usd(report.up)}`],
+        ...(report.prem ? [[FL_I18N.L("SPEND_EVENTS_INSURANCE"), `−${usd(report.prem)}`]] : []),
+        [report.net >= 0 ? FL_I18N.L("MINING_AND_CLEARED") : FL_I18N.L("MINING_AND_LOST"), usd(Math.abs(report.net))],
       ],
       ok: () => {},
     });
@@ -536,8 +536,8 @@ function bizHire(shop) {
   const year = bizYear();
   if (openSlots <= 0) {
     return notice(
-      "No room",
-      `${shop.name} has no room for more ${type.staff}. Expand the business first.`,
+      L("MINING_AND_NO_ROOM"),
+      L("BUSINESSES_AND_HAS_NO_ROOM_FOR_MORE", { NAME: shop.name, STAFF: type.staff }),
       null,
       true,
     );
@@ -554,27 +554,27 @@ function bizHire(shop) {
   jCard({
     tag: shop.name,
     iconSrc: "freelife/apple/1f477.png",
-    title: `Hire ${cap1(type.staff)}`,
+    title: FL_I18N.L("BUSINESSES_AND_HIRE", { CAP1: cap1(type.staff) }),
     close: true,
-    lead: `You post a notice in the window and in the newspaper. Each one costs ${usd(eraCash(bizWage(shop)))} a year at ${BIZ_PAY[shop.pay][0].toLowerCase()} pay, paid at the end of the year.`,
+    lead: L("BUSINESSES_AND_YOU_POST_A_NOTICE_IN", { USD: usd(eraCash(bizWage(shop))), TO_LOWER_CASE: BIZ_PAY[shop.pay][0].toLowerCase() }),
     rows: [
-      ["Working Now", shop.n],
-      ["Room For", openSlots],
+      [L("BUSINESSES_AND_WORKING_NOW"), shop.n],
+      [L("BUSINESSES_AND_ROOM_FOR"), openSlots],
     ],
     choices: steps.map((pick) => [
-      pick === openSlots && pick > 1 ? `Fill every place (${pick})` : `Hire ${pick}`,
+      pick === openSlots && pick > 1 ? L("BUSINESSES_AND_FILL_EVERY_PLACE", { PICK: pick }) : FL_I18N.L("BUSINESSES_AND_HIRE_2", { PICK: pick }),
       () =>
         ((free) => {
           const hired = civilWar ? Math.max(1, Math.round(free * 0.6)) : free;
           shop.n += hired;
           play("coins");
           say(
-            `I hired ${hired} ${hired === 1 ? type.staff.replace(/s$/, "").replace(/s and /, " and ") : type.staff} at ${shop.name}.`,
+            L("BUSINESSES_AND_I_HIRED_AT", { HIRED: hired, REPLACE: hired === 1 ? type.staff.replace(/s$/, "").replace(/s and /, " and ") : type.staff, NAME: shop.name }),
           );
           if (hired < free) {
             return notice(
-              "Few answered",
-              `With so many men away at the war, only ${hired} answered your notice.`,
+              L("BUSINESSES_AND_FEW_ANSWERED"),
+              L("BUSINESSES_AND_WITH_SO_MANY_MEN_AWAY", { HIRED: hired }),
               () => openBizDetail(shop),
               true,
             );
@@ -588,18 +588,18 @@ function bizLetGo(shop) {
   const type = bizT(shop);
   const letGo = (count) => {
     shop.n = Math.max(0, shop.n - count);
-    say(`I let ${count} ${type.staff} go at ${shop.name}.`);
+    say(L("BUSINESSES_AND_I_LET_GO_AT", { COUNT: count, STAFF: type.staff, NAME: shop.name }));
     openBizDetail(shop);
   };
   jCard({
     tag: shop.name,
     iconSrc: "freelife/apple/1f6aa.png",
-    title: "Let Workers Go",
+    title: L("BUSINESSES_AND_LET_WORKERS_GO"),
     close: true,
-    lead: `You have ${shop.n} ${type.staff}. How many will you let go?`,
+    lead: L("BUSINESSES_AND_YOU_HAVE_HOW_MANY_WILL", { N: shop.n, STAFF: type.staff }),
     choices: [...new Set([1, 5, 25].filter((index) => index < shop.n))]
-      .map((howMany) => [`Let ${howMany} go`, () => letGo(howMany)])
-      .concat([[`Let all ${shop.n} go`, () => letGo(shop.n), "gray"]]),
+      .map((howMany) => [L("BUSINESSES_AND_LET_GO_2", { HOW_MANY: howMany }), () => letGo(howMany)])
+      .concat([[L("BUSINESSES_AND_LET_ALL_GO", { N: shop.n }), () => letGo(shop.n), "gray"]]),
   });
 }
 // =================================================================================================
@@ -612,14 +612,14 @@ function bizPayCard(shop) {
   jCard({
     tag: shop.name,
     iconSrc: "freelife/apple/1f4b5.png",
-    title: "Set the Wages",
+    title: L("BUSINESSES_AND_SET_THE_WAGES"),
     close: true,
-    lead: "Pay too little and your workers drift away or walk out on strike. Pay well and they stay loyal and work harder.",
+    lead: L("BUSINESSES_AND_PAY_TOO_LITTLE_AND_YOUR"),
     choices: Object.entries(BIZ_PAY).map(([pay, entry]) => [
-      `${entry[0]} pay (${usd(eraCash(type.wage * wageIdx(year) * entry[1]))} a year)`,
+      L("BUSINESSES_AND_PAY_A_YEAR", { ENTRY: entry[0], USD: usd(eraCash(type.wage * wageIdx(year) * entry[1])) }),
       () => {
         shop.pay = pay;
-        say(`I set ${entry[0].toLowerCase()} wages at ${shop.name}.`);
+        say(L("BUSINESSES_AND_I_SET_WAGES_AT", { TO_LOWER_CASE: entry[0].toLowerCase(), NAME: shop.name }));
         openBizDetail(shop);
       },
       pay === shop.pay ? "gray" : undefined,
@@ -628,7 +628,7 @@ function bizPayCard(shop) {
 }
 function bizOversee(shop) {
   if (shop.over === state.age) {
-    return notice("Done for the year", "You already put in the time this year.", null, true);
+    return notice(L("MINING_AND_DONE_FOR_THE_YEAR"), L("BUSINESSES_AND_YOU_ALREADY_PUT_IN_THE_2"), null, true);
   }
   const type = bizT(shop);
   const outcome = (good, bad) => {
@@ -638,29 +638,29 @@ function bizOversee(shop) {
   jCard({
     tag: shop.name,
     iconSrc: bizIco(shop),
-    title: "Oversee the Business",
+    title: L("BUSINESSES_AND_OVERSEE_THE_BUSINESS"),
     close: true,
-    lead: "A business does better when the owner is watching. How will you spend your time?",
+    lead: L("BUSINESSES_AND_A_BUSINESS_DOES_BETTER_WHEN"),
     choices: [
       [
-        "Work alongside the hands",
+        L("BUSINESSES_AND_WORK_ALONGSIDE_THE_HANDS"),
         () =>
-          outcome(`I rolled up my sleeves and worked alongside my ${type.staff} at ${shop.name}.`, {
+          outcome(L("BUSINESSES_AND_I_ROLLED_UP_MY_SLEEVES", { STAFF: type.staff, NAME: shop.name }), {
             Health: -2,
             Respect: 1,
           }),
       ],
       [
-        "Go over the books",
+        L("BUSINESSES_AND_GO_OVER_THE_BOOKS"),
         () =>
-          outcome(`I went over the books at ${shop.name} line by line and found where money was leaking.`, {
+          outcome(L("BUSINESSES_AND_I_WENT_OVER_THE_BOOKS", { NAME: shop.name }), {
             Smarts: 2,
           }),
       ],
       [
-        "Court new customers",
+        L("BUSINESSES_AND_COURT_NEW_CUSTOMERS"),
         () =>
-          outcome(`I shook hands all over town and brought new customers to ${shop.name}.`, {
+          outcome(L("BUSINESSES_AND_I_SHOOK_HANDS_ALL_OVER", { NAME: shop.name }), {
             Respect: 2,
             Happiness: 2,
           }),
@@ -673,22 +673,22 @@ function bizInsure(shop) {
   const premium = eraCash(bizPremU(shop));
   if (shop.ins) {
     return iosConfirm(
-      "Cancel Insurance",
-      `Stop paying ${usd(premium)} a year for fire insurance on ${shop.name}?`,
+      L("BUSINESSES_AND_CANCEL_INSURANCE"),
+      L("BUSINESSES_AND_STOP_PAYING_A_YEAR_FOR", { USD: usd(premium), NAME: shop.name }),
       () => {
         shop.ins = false;
-        say(`I canceled the fire insurance on ${shop.name}.`);
+        say(L("BUSINESSES_AND_I_CANCELED_THE_FIRE_INSURANCE", { NAME: shop.name }));
         openBizDetail(shop);
       },
     );
   }
   iosConfirm(
-    "Fire Insurance",
-    `Insure ${shop.name} for ${usd(premium)} a year? If it burns down, you'll be paid ${usd(cents(value * 0.8))}.`,
+    L("BUSINESSES_AND_FIRE_INSURANCE"),
+    L("BUSINESSES_AND_INSURE_FOR_A_YEAR_IF", { NAME: shop.name, USD: usd(premium), USD_2: usd(cents(value * 0.8)) }),
     () => {
       shop.ins = true;
       play("coins");
-      say(`I bought fire insurance for ${shop.name}.`);
+      say(L("BUSINESSES_AND_I_BOUGHT_FIRE_INSURANCE_FOR", { NAME: shop.name }));
       openBizDetail(shop);
     },
   );
@@ -701,11 +701,11 @@ function bizDeeper(shop) {
   const type = bizT(shop);
   const cost = eraCash(bizBaseU(type) * 0.35);
   if (state.money < cost) {
-    return notice("Not enough money", `That costs ${usd(cost)}.`, null, true);
+    return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("RELATIONSHIPS_AND_THAT_COSTS", { USD: usd(cost) }), null, true);
   }
   iosConfirm(
-    type.kind === "oil" ? "Drill Deeper" : "Sink a New Shaft",
-    `Spend ${usd(cost)} trying to find more ${type.kind === "oil" ? "oil" : "ore"}?`,
+    type.kind === "oil" ? L("BUSINESSES_AND_DRILL_DEEPER") : L("BUSINESSES_AND_SINK_A_NEW_SHAFT"),
+    L("BUSINESSES_AND_SPEND_TRYING_TO_FIND_MORE", { USD: usd(cost), VALUE: type.kind === "oil" ? "oil" : "ore" }),
     () => {
       state.money = cents(state.money - cost);
       renderStats();
@@ -716,18 +716,18 @@ function bizDeeper(shop) {
         if (type.kind === "oil") {
           shop.gusher = chance(0.1);
         }
-        say(`I spent ${usd(cost)} and struck ${type.kind === "oil" ? "oil" : "a new vein"} at ${shop.name}!`);
+        say(L("BUSINESSES_AND_I_SPENT_AND_STRUCK_AT", { USD: usd(cost), VALUE: type.kind === "oil" ? "oil" : L("BUSINESSES_AND_A_NEW_VEIN"), NAME: shop.name }));
         return notice(
-          "Struck it!",
+          L("BUSINESSES_AND_STRUCK_IT"),
           type.kind === "oil"
-            ? `The drill hit oil deeper down${shop.gusher ? " and it came up as a gusher" : ""}!`
-            : "Your miners broke into a fresh vein of ore!",
+            ? L("BUSINESSES_AND_THE_DRILL_HIT_OIL_DEEPER", { VALUE: shop.gusher ? FL_I18N.L("BUSINESSES_AND_AND_IT_CAME_UP_AS") : "" })
+            : L("BUSINESSES_AND_YOUR_MINERS_BROKE_INTO_A"),
           () => openBizDetail(shop),
           true,
         );
       }
-      say(`I spent ${usd(cost)} at ${shop.name} and found nothing.`);
-      notice("Nothing", "All that money, and nothing but rock.", () => openBizDetail(shop), true);
+      say(L("BUSINESSES_AND_I_SPENT_AT_AND_FOUND", { USD: usd(cost), NAME: shop.name }));
+      notice(FL_I18N.L("ACCOUNT_MARKET_NOTHING"), L("BUSINESSES_AND_ALL_THAT_MONEY_AND_NOTHING"), () => openBizDetail(shop), true);
     },
   );
 }
@@ -735,18 +735,18 @@ function bizExpand(shop) {
   const type = bizT(shop);
   const cost = eraCash(bizBaseU(type) * (BIZ_LV[shop.lvl] - BIZ_LV[shop.lvl - 1]) * 0.85);
   if (state.money < cost) {
-    return notice("Not enough money", `Expanding costs ${usd(cost)}.`, null, true);
+    return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("BUSINESSES_AND_EXPANDING_COSTS", { USD: usd(cost) }), null, true);
   }
   iosConfirm(
-    "Expand",
-    `Spend ${usd(cost)} to expand ${shop.name}, with room for ${Math.round(type.max * BIZ_LV[shop.lvl])} ${type.staff}?`,
+    FL_I18N.L("BUSINESSES_AND_EXPAND"),
+    L("BUSINESSES_AND_SPEND_TO_EXPAND_WITH_ROOM", { USD: usd(cost), NAME: shop.name, ROUND: Math.round(type.max * BIZ_LV[shop.lvl]), STAFF: type.staff }),
     () => {
       state.money = cents(state.money - cost);
       shop.lvl++;
       state.respect = clamp((state.respect ?? 40) + 2);
       renderStats();
       play("rockBreak");
-      say(`I spent ${usd(cost)} expanding ${shop.name}.`);
+      say(L("BUSINESSES_AND_I_SPENT_EXPANDING", { USD: usd(cost), NAME: shop.name }));
       openBizDetail(shop);
     },
   );
@@ -755,13 +755,13 @@ function bizSell(shop) {
   const price = cents(
     bizValue(shop) * (shop.last ? 0.85 + Math.random() * 0.25 : 0.65 + Math.random() * 0.2),
   );
-  iosConfirm("Sell the Business", `A buyer offers ${usd(price)} for ${shop.name}. Sell?`, () => {
+  iosConfirm(L("BUSINESSES_AND_SELL_THE_BUSINESS"), L("BUSINESSES_AND_A_BUYER_OFFERS_FOR_SELL", { USD: usd(price), NAME: shop.name }), () => {
     state.biz.splice(state.biz.indexOf(shop), 1);
     state.money = cents(state.money + price);
     renderStats();
     play("coins");
-    say(`I sold ${shop.name} for ${usd(price)}.`);
-    notice("Business sold", `You sold ${shop.name} for ${usd(price)}.`, bizBack || openBusiness, true);
+    say(L("MINING_AND_I_SOLD_FOR_2", { NAME: shop.name, USD: usd(price) }));
+    notice(L("BUSINESSES_AND_BUSINESS_SOLD"), L("MINING_AND_YOU_SOLD_FOR", { NAME: shop.name, USD: usd(price) }), bizBack || openBusiness, true);
   });
 }
 // =================================================================================================
@@ -784,23 +784,23 @@ function bizRun(shop, year) {
   }
   if (shop.lockout) {
     demand *= 0.6;
-    notes.push("The lockout cut production");
+    notes.push(L("BUSINESSES_AND_THE_LOCKOUT_CUT_PRODUCTION"));
     shop.lockout = false;
   }
   if (kind === "vein") {
     shop.reserve--;
     if (shop.reserve < 0) {
       demand *= 0.15;
-      notes.push("The vein is played out");
+      notes.push(L("BUSINESSES_AND_THE_VEIN_IS_PLAYED_OUT"));
     } else if (chance(0.05)) {
       demand *= 2;
-      notes.push("Your miners struck a rich pocket of ore");
+      notes.push(L("BUSINESSES_AND_YOUR_MINERS_STRUCK_A_RICH"));
     }
   }
   if (kind === "oil") {
     if (shop.dry) {
       demand = 0;
-      notes.push("The well is a dry hole");
+      notes.push(L("BUSINESSES_AND_THE_WELL_IS_A_DRY"));
     } else {
       demand *=
         (year < 1861
@@ -815,27 +815,27 @@ function bizRun(shop, year) {
                   ? 0.8
                   : 0.9) * (shop.gusher ? 3 : 1);
       if (year >= 1861 && year <= 1862) {
-        notes.push("So many wells came in that the price of oil collapsed");
+        notes.push(L("BUSINESSES_AND_SO_MANY_WELLS_CAME_IN"));
       }
       shop.reserve--;
       if (shop.reserve < 0) {
         demand *= 0.25;
-        notes.push("The well is running dry");
+        notes.push(L("BUSINESSES_AND_THE_WELL_IS_RUNNING_DRY"));
       }
     }
   }
   if (kind === "ranch") {
     if (year === 1886 || year === 1887) {
       demand *= 0.3;
-      notes.push("The terrible winter killed most of the herd");
+      notes.push(L("BUSINESSES_AND_THE_TERRIBLE_WINTER_KILLED_MOST"));
     } else if (chance(0.08)) {
       demand *= 0.6;
-      notes.push("A hard winter killed part of the herd");
+      notes.push(L("BUSINESSES_AND_A_HARD_WINTER_KILLED_PART"));
     }
   }
   if (kind === "stage" && (state.country === "us" ? year >= 1869 : year >= 1845)) {
     demand *= 0.65;
-    notes.push("The railroad is taking your passengers");
+    notes.push(L("BUSINESSES_AND_THE_RAILROAD_IS_TAKING_YOUR"));
   }
   if (kind === "rail" && slumpAt(year)) {
     demand *= 0.7;
@@ -843,52 +843,52 @@ function bizRun(shop, year) {
   if ((kind === "boat" || kind === "ship") && !!chance(0.05)) {
     demand *= 0.55;
     notes.push(
-      kind === "ship" ? "One of your ships went down in a storm" : "A boat was lost at sea with all hands",
+      kind === "ship" ? L("BUSINESSES_AND_ONE_OF_YOUR_SHIPS_WENT") : L("BUSINESSES_AND_A_BOAT_WAS_LOST_AT"),
     );
   }
   if (kind === "ins") {
     const claim = (
       state.country === "us"
         ? {
-            1835: "the Great Fire of New York",
-            1845: "the Great Fire of New York",
-            1871: "the Great Chicago Fire",
-            1872: "the Great Boston Fire",
-            1889: "the Great Seattle Fire",
-            1906: "the San Francisco earthquake and fire",
+            1835: L("BUSINESSES_AND_THE_GREAT_FIRE_OF_NEW"),
+            1845: L("BUSINESSES_AND_THE_GREAT_FIRE_OF_NEW"),
+            1871: L("BUSINESSES_AND_THE_GREAT_CHICAGO_FIRE"),
+            1872: L("BUSINESSES_AND_THE_GREAT_BOSTON_FIRE"),
+            1889: L("BUSINESSES_AND_THE_GREAT_SEATTLE_FIRE"),
+            1906: L("BUSINESSES_AND_THE_SAN_FRANCISCO_EARTHQUAKE_AND"),
           }
         : {
-            1861: "the Tooley Street fire",
-            1897: "the Cripplegate fire",
+            1861: L("BUSINESSES_AND_THE_TOOLEY_STREET_FIRE"),
+            1897: L("BUSINESSES_AND_THE_CRIPPLEGATE_FIRE"),
           }
     )[year];
     if (claim) {
       demand = -2.5;
-      notes.push(`The claims from ${claim} were enormous`);
+      notes.push(L("BUSINESSES_AND_THE_CLAIMS_FROM_WERE_ENORMOUS", { CLAIM: claim }));
     } else if (chance(0.08)) {
       demand *= 0.3;
-      notes.push("A string of fires brought in heavy claims");
+      notes.push(L("BUSINESSES_AND_A_STRING_OF_FIRES_BROUGHT"));
     }
   }
   if (kind === "inv") {
     if (!((state.invent || {}).patents || []).find((other) => other.id === shop.inv)) {
       demand *= 0.6;
-      notes.push("Without a patent, rivals copy your product");
+      notes.push(L("BUSINESSES_AND_WITHOUT_A_PATENT_RIVALS_COPY"));
     }
   }
   if (type.id === "tonic" && state.country === "us" && year >= 1906) {
     demand *= 0.5;
-    notes.push("The Pure Food and Drug Act hurt sales");
+    notes.push(L("BUSINESSES_AND_THE_PURE_FOOD_AND_DRUG"));
   }
   if (bizDry(year) && /saloon|brewery|still/.test(type.id)) {
     demand = 0;
-    notes.push("Prohibition shut you down");
+    notes.push(L("BUSINESSES_AND_PROHIBITION_SHUT_YOU_DOWN"));
   }
   if (slumpAt(year)) {
-    notes.push(`${cap1(slumpAt(year)[2])} hurt trade, so you cut wages and hours`);
+    notes.push(L("BUSINESSES_AND_HURT_TRADE_SO_YOU_CUT", { CAP1: cap1(slumpAt(year)[2]) }));
   }
   if (!shop.n) {
-    notes.push(`You had no ${type.staff} working`);
+    notes.push(L("BUSINESSES_AND_YOU_HAD_NO_WORKING", { STAFF: type.staff }));
   }
   const revenue = shop.n * bizRevPer(type) * revIdx(year) * demand;
   const materials = Math.max(0, revenue) * type.mat;
@@ -926,13 +926,13 @@ function bizAgeUp() {
       remove(shop);
       state.money = 0;
       state.respect = clamp((state.respect ?? 40) - 8);
-      say(`I couldn't pay the debts of ${shop.name}. My creditors seized it and I went bankrupt.`);
+      say(L("BUSINESSES_AND_I_COULDN_T_PAY_THE", { NAME: shop.name }));
       closing.push(() =>
         jCard({
           tag: shop.name,
           iconSrc: bizIco(shop),
-          title: "Bankrupt!",
-          lead: `${shop.name} lost ${usd(-result.net)} this year and you couldn't cover it. Your creditors seized the business and everything in it.`,
+          title: FL_I18N.L("BUSINESSES_AND_BANKRUPT"),
+          lead: L("BUSINESSES_AND_LOST_THIS_YEAR_AND_YOU", { NAME: shop.name, USD: usd(-result.net) }),
           ok: () => {},
         }),
       );
@@ -940,7 +940,7 @@ function bizAgeUp() {
     }
     state.money = cents(state.money + result.net);
     balance += result.net;
-    rows.push([shop.name, `${result.net >= 0 ? "Cleared" : "Lost"} ${usd(Math.abs(result.net))}`]);
+    rows.push([shop.name, `${result.net >= 0 ? FL_I18N.L("MINING_AND_CLEARED") : FL_I18N.L("MINING_AND_LOST")} ${usd(Math.abs(result.net))}`]);
     shop.losses = result.net < 0 ? (shop.losses || 0) + 1 : 0;
     const slump = slumpAt(year);
     const slumping = slump && slump[0] === year;
@@ -955,34 +955,34 @@ function bizAgeUp() {
           tag: shop.name,
           iconSrc: bizIco(shop),
           title: title,
-          lead: `${text}${salvaged ? ` You salvaged ${usd(salvaged)}.` : ""}`,
+          lead: `${text}${salvaged ? FL_I18N.L("BUSINESSES_AND_YOU_SALVAGED", { USD: usd(salvaged) }) : ""}`,
           ok: () => {},
         }),
       );
     };
     if (shop.losses >= 3 && chance(0.35)) {
       closeOut(
-        "Out of Business",
-        `${shop.name} lost money ${shop.losses} years running. Your creditors called in their loans and the doors closed for good.`,
-        `${shop.name} failed after losing money year after year.`,
+        L("BUSINESSES_AND_OUT_OF_BUSINESS"),
+        L("BUSINESSES_AND_LOST_MONEY_YEARS_RUNNING_YOUR", { NAME: shop.name, LOSSES: shop.losses }),
+        L("BUSINESSES_AND_FAILED_AFTER_LOSING_MONEY_YEAR", { NAME: shop.name }),
         0.25,
       );
       continue;
     }
     if (type.kind === "bank" && slumping && chance(0.3)) {
       closeOut(
-        "Run on the Bank!",
-        `When ${slump[2]} struck, depositors lined up around the block demanding their money. ${shop.name} ran out of cash and closed its doors.`,
-        `${slump[2]} caused a run on ${shop.name} and it collapsed.`,
+        L("BANKING_AND_RUN_ON_THE_BANK"),
+        L("BUSINESSES_AND_WHEN_STRUCK_DEPOSITORS_LINED_UP", { SLUMP: slump[2], NAME: shop.name }),
+        L("BUSINESSES_AND_CAUSED_A_RUN_ON_AND", { SLUMP: slump[2], NAME: shop.name }),
         0.1,
       );
       continue;
     }
     if (type.kind === "rail" && slumping && chance(0.2)) {
       closeOut(
-        "Receivership",
-        `${cap1(slump[2])} left ${shop.name} unable to pay its bondholders. A court handed the railroad to a receiver.`,
-        `${shop.name} went into receivership during ${slump[2]}.`,
+        FL_I18N.L("BUSINESSES_AND_RECEIVERSHIP"),
+        L("BUSINESSES_AND_LEFT_UNABLE_TO_PAY_ITS", { CAP1: cap1(slump[2]), NAME: shop.name }),
+        L("BUSINESSES_AND_WENT_INTO_RECEIVERSHIP_DURING", { NAME: shop.name, SLUMP: slump[2] }),
         0.3,
       );
       continue;
@@ -990,7 +990,7 @@ function bizAgeUp() {
     if (shop.pay === "low" && shop.n > 2 && chance(0.5)) {
       const quitters = Math.max(1, Math.round(shop.n * (0.1 + Math.random() * 0.15)));
       shop.n -= quitters;
-      result.notes.push(`${quitters} ${type.staff} quit over the low pay`);
+      result.notes.push(L("BUSINESSES_AND_QUIT_OVER_THE_LOW_PAY", { QUITTERS: quitters, STAFF: type.staff }));
     }
     if (shop.crew && shop.crew.length) {
       const retired = shop.crew.filter((member) => year - member.born >= 65 && chance(0.35));
@@ -1008,12 +1008,12 @@ function bizAgeUp() {
       const dead = rint(1, Math.max(2, Math.round(shop.n * 0.08)));
       shop.n -= dead;
       state.respect = clamp((state.respect ?? 40) - 3);
-      result.notes.push(`${dead} ${dead === 1 ? "miner" : "miners"} died in an accident`);
+      result.notes.push(L("BUSINESSES_AND_DIED_IN_AN_ACCIDENT", { DEAD: dead, VALUE: dead === 1 ? "miner" : "miners" }));
       closing.push(() => {
         crimeSnd("MineExplosion");
         notice(
-          "Mine Disaster",
-          `${type.kind === "mine" ? "A firedamp explosion" : "A cave-in"} at ${shop.name} killed ${dead} ${dead === 1 ? "miner" : "miners"}. Their widows are waiting at your door.`,
+          L("BUSINESSES_AND_MINE_DISASTER"),
+          L("BUSINESSES_AND_AT_KILLED_THEIR_WIDOWS_ARE", { VALUE: type.kind === "mine" ? L("BUSINESSES_AND_A_FIREDAMP_EXPLOSION") : L("BUSINESSES_AND_A_CAVE_IN"), NAME: shop.name, DEAD: dead, VALUE_2: dead === 1 ? "miner" : "miners" }),
           null,
           true,
         );
@@ -1045,17 +1045,17 @@ function bizAgeUp() {
   renderStats();
   if (rows.length) {
     say(
-      `My business${rows.length > 1 ? "es" : ""} ${balance >= 0 ? "cleared" : "lost"} ${usd(Math.abs(balance))} this year.`,
+      L("BUSINESSES_AND_MY_BUSINESS_THIS_YEAR", { VALUE: rows.length > 1 ? "es" : "", VALUE_2: balance >= 0 ? "cleared" : "lost", USD: usd(Math.abs(balance)) }),
     );
     const slumpNow = slumpAt(year);
     queuePopup(() =>
       jCard({
-        tag: `Business in ${year}`,
+        tag: L("BUSINESSES_AND_BUSINESS_IN", { YEAR: year }),
         iconSrc: "freelife/apple/1f4bc.png",
-        title: "Year-End Books",
+        title: L("BUSINESSES_AND_YEAR_END_BOOKS"),
         lead: slumpNow
-          ? `Hard times. ${cap1(slumpNow[2])} hurt trade everywhere.`
-          : "Trade was steady this year.",
+          ? L("BUSINESSES_AND_HARD_TIMES_HURT_TRADE_EVERYWHERE", { CAP1: cap1(slumpNow[2]) })
+          : L("BUSINESSES_AND_TRADE_WAS_STEADY_THIS_YEAR"),
         rows: rows,
         ok: () => {},
       }),
@@ -1078,29 +1078,29 @@ function bizStrike(shop) {
   jCard({
     tag: shop.name,
     iconSrc: bizIco(shop),
-    title: "Strike!",
-    lead: `Your ${type.staff} at ${shop.name} have walked off the job${shop.pay === "low" ? ". They say they cannot feed their families on what you pay" : " and are demanding higher wages"}. The place stands silent.`,
+    title: FL_I18N.L("BUSINESSES_AND_STRIKE"),
+    lead: L("BUSINESSES_AND_YOUR_AT_HAVE_WALKED_OFF", { STAFF: type.staff, NAME: shop.name, VALUE: shop.pay === "low" ? L("BUSINESSES_AND_THEY_SAY_THEY_CANNOT_FEED") : FL_I18N.L("BUSINESSES_AND_AND_ARE_DEMANDING_HIGHER_WAGES") }),
     rows: [
-      ["Workers Out", shop.n],
-      ["Their Pay", BIZ_PAY[shop.pay][0]],
+      [L("BUSINESSES_AND_WORKERS_OUT"), shop.n],
+      [L("BUSINESSES_AND_THEIR_PAY"), BIZ_PAY[shop.pay][0]],
     ],
     choices: [
       [
-        "Give them a raise",
+        L("BUSINESSES_AND_GIVE_THEM_A_RAISE"),
         () => {
           shop.pay = shop.pay === "low" ? "fair" : "good";
-          outcome(`I gave my ${type.staff} at ${shop.name} a raise and they went back to work.`, {
+          outcome(L("BUSINESSES_AND_I_GAVE_MY_AT_A", { STAFF: type.staff, NAME: shop.name }), {
             Respect: 3,
           });
         },
       ],
       [
-        `Hire strikebreakers (${usd(cost)})`,
+        L("BUSINESSES_AND_HIRE_STRIKEBREAKERS", { USD: usd(cost) }),
         () => {
           if (state.money < cost) {
             return notice(
-              "Not enough money",
-              `Strikebreakers cost ${usd(cost)}.`,
+              L("MY_JOB_NOT_ENOUGH_MONEY"),
+              L("BUSINESSES_AND_STRIKEBREAKERS_COST", { USD: usd(cost) }),
               () => bizStrike(shop),
               true,
             );
@@ -1110,33 +1110,33 @@ function bizStrike(shop) {
             play("riot");
             shop.n = Math.round(shop.n * 0.7);
             return outcome(
-              `I brought in strikebreakers at ${shop.name}. A riot broke out at the gates and men were hurt on both sides.`,
+              L("BUSINESSES_AND_I_BROUGHT_IN_STRIKEBREAKERS_AT", { NAME: shop.name }),
               {
                 Respect: -7,
                 Happiness: -5,
               },
             );
           }
-          outcome(`I brought in strikebreakers and broke the strike at ${shop.name}.`, {
+          outcome(L("BUSINESSES_AND_I_BROUGHT_IN_STRIKEBREAKERS_AND", { NAME: shop.name }), {
             Respect: -3,
           });
           return;
         },
       ],
       [
-        "Lock them out",
+        L("BUSINESSES_AND_LOCK_THEM_OUT"),
         () => {
           shop.lockout = true;
-          outcome(`I locked my striking ${type.staff} out of ${shop.name} until they come crawling back.`, {
+          outcome(L("BUSINESSES_AND_I_LOCKED_MY_STRIKING_OUT", { STAFF: type.staff, NAME: shop.name }), {
             Respect: -2,
           });
         },
       ],
       [
-        "Fire them all",
+        L("BUSINESSES_AND_FIRE_THEM_ALL"),
         () => {
           shop.n = 0;
-          outcome(`I fired every striking worker at ${shop.name}. I'll have to hire all new ${type.staff}.`, {
+          outcome(L("BUSINESSES_AND_I_FIRED_EVERY_STRIKING_WORKER", { NAME: shop.name, STAFF: type.staff }), {
             Respect: -4,
           });
         },
@@ -1151,13 +1151,13 @@ function bizFire(shop, year) {
   const payout = shop.ins ? cents(value * 0.8) : 0;
   const subject =
     state.country === "us" && year === 1871
-      ? "The Great Chicago Fire swept through the city."
+      ? L("BUSINESSES_AND_THE_GREAT_CHICAGO_FIRE_SWEPT")
       : pickR([
-          "A lamp tipped over in the night.",
-          "Sparks from the boiler caught the roof.",
-          "A careless worker dropped a lit match.",
-          "Lightning struck the roof during a storm.",
-          "Someone set the place alight in the night.",
+          L("BUSINESSES_AND_A_LAMP_TIPPED_OVER_IN"),
+          L("BUSINESSES_AND_SPARKS_FROM_THE_BOILER_CAUGHT"),
+          L("BUSINESSES_AND_A_CARELESS_WORKER_DROPPED_A"),
+          L("BUSINESSES_AND_LIGHTNING_STRUCK_THE_ROOF_DURING"),
+          L("BUSINESSES_AND_SOMEONE_SET_THE_PLACE_ALIGHT"),
         ]);
   play("fireCrackle");
   if (payout) {
@@ -1166,19 +1166,19 @@ function bizFire(shop, year) {
   state.stats.Happiness = clamp(state.stats.Happiness - 10);
   renderStats();
   say(
-    `${subject} ${shop.name} burned to the ground${payout ? `. My insurance paid ${usd(payout)}` : ", and I had no insurance"}.`,
+    L("BUSINESSES_AND_BURNED_TO_THE_GROUND", { SUBJECT: subject, NAME: shop.name, VALUE: payout ? L("BUSINESSES_AND_MY_INSURANCE_PAID", { USD: usd(payout) }) : L("BUSINESSES_AND_AND_I_HAD_NO_INSURANCE") }),
   );
   jCard({
     tag: shop.name,
     iconSrc: "freelife/apple/1f525.png",
-    title: "Fire!",
-    lead: `${subject} ${shop.name} burned to the ground. ${payout ? `Your insurance company paid you ${usd(payout)}.` : "You had no insurance. Everything is lost."}`,
+    title: FL_I18N.L("BUSINESSES_AND_FIRE"),
+    lead: L("BUSINESSES_AND_BURNED_TO_THE_GROUND_2", { SUBJECT: subject, NAME: shop.name, VALUE: payout ? L("BUSINESSES_AND_YOUR_INSURANCE_COMPANY_PAID_YOU", { USD: usd(payout) }) : L("BUSINESSES_AND_YOU_HAD_NO_INSURANCE_EVERYTHING") }),
     choices: [
       [
-        `Rebuild it (${usd(value)})`,
+        L("BUSINESSES_AND_REBUILD_IT", { USD: usd(value) }),
         () => {
           if (state.money < value) {
-            return notice("Not enough money", `Rebuilding costs ${usd(value)}.`, null, true);
+            return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("BUSINESSES_AND_REBUILDING_COSTS", { USD: usd(value) }), null, true);
           }
           state.money = cents(state.money - value);
           state.biz.push({
@@ -1191,16 +1191,16 @@ function bizFire(shop, year) {
           });
           renderStats();
           play("coins");
-          say(`I rebuilt ${shop.name} from the ashes.`);
+          say(L("BUSINESSES_AND_I_REBUILT_FROM_THE_ASHES", { NAME: shop.name }));
           notice(
-            "Rebuilt",
-            `${shop.name} rises from the ashes. You'll need to hire your ${type.staff} again.`,
+            FL_I18N.L("BUSINESSES_AND_REBUILT"),
+            L("BUSINESSES_AND_RISES_FROM_THE_ASHES_YOU", { NAME: shop.name, STAFF: type.staff }),
             null,
             true,
           );
         },
       ],
-      ["Walk away", () => {}, "gray"],
+      [L("MILEV_GREENBERETS_WALK_AWAY"), () => {}, "gray"],
     ],
   });
 }
@@ -1214,16 +1214,16 @@ function bizRows() {
   if (shops.length || patents.length) {
     return (
       (shops.length
-        ? '<div class="sec">Businesses</div>' +
+        ? `<div class="sec">${FL_I18N.L("BUSINESSES_AND_BUSINESSES")}</div>` +
           shops
             .map(
               (shop, index) =>
-                `<div class="row" data-bizrow="${index}"><img src="${bizIco(shop)}" alt=""><div class="t"><b>${shop.name}</b><span>Worth about ${usd(bizValue(shop))}${shop.last ? ` · last year ${shop.last.net >= 0 ? "cleared" : "lost"} ${usd(Math.abs(shop.last.net))}` : ""}</span></div>${CHEV}</div>`,
+                `<div class="row" data-bizrow="${index}"><img src="${bizIco(shop)}" alt=""><div class="t"><b>${shop.name}</b><span>${FL_I18N.L("MINING_AND_WORTH_ABOUT_2", { USD: usd(bizValue(shop)), VALUE: shop.last ? FL_I18N.L("BUSINESSES_AND_LAST_YEAR", { VALUE: shop.last.net >= 0 ? "cleared" : "lost", USD: usd(Math.abs(shop.last.net)) }) : "" })}</span></div>${CHEV}</div>`,
             )
             .join("")
         : "") +
       (patents.length
-        ? `<div class="sec">Patents</div><div class="row" data-patrow="1"><img src="freelife/apple/1f4dc.png" alt=""><div class="t"><b>${patents.length} Patent${patents.length > 1 ? "s" : ""}</b><span>${patents.map((patent) => INVENTIONS.find((entry) => entry.id === patent.id).name).join(", ")}</span></div>${CHEV}</div>`
+        ? `<div class="sec">${FL_I18N.L("BUSINESSES_AND_PATENTS")}</div><div class="row" data-patrow="1"><img src="freelife/apple/1f4dc.png" alt=""><div class="t"><b>${FL_I18N.L("BUSINESSES_AND_PATENT", { LENGTH: patents.length, VALUE: patents.length > 1 ? "s" : "" })}</b><span>${patents.map((patent) => INVENTIONS.find((entry) => entry.id === patent.id).name).join(", ")}</span></div>${CHEV}</div>`
         : "")
     );
   } else {
@@ -1274,38 +1274,38 @@ const INV_EMOJI = {
   airplane: "2708-fe0f",
 };
 const INVENTIONS = [
-  ["steamboat", "Steamboat", "biz/shipping.png", 1807, 8000, 40],
-  ["matches", "Friction Match", "freelife/apple/1f525.png", 1826, 2000, 3, 0.08],
-  ["locomotive", "Steam Locomotive", "biz/train.png", 1829, 12000, 60, 0.06],
-  ["mower", "Lawn Mower", "biz/gears.png", 1830, 1500, 10],
-  ["reaper", "Mechanical Reaper", "jobev/wheat.png", 1831, 6000, 15],
-  ["revolver", "Revolving Pistol", "biz/gunsmith.png", 1836, 5000, 20],
-  ["plow", "Steel Plow", "biz/plow.png", 1837, 3000, 8],
-  ["telegraph", "Electric Telegraph", "freelife/apple/1f50c.png", 1837, 8000, 25],
-  ["rubber", "Vulcanized Rubber", "biz/boot.png", 1844, 5000, 10],
-  ["sewing", "Sewing Machine", "biz/sewing.png", 1846, 10000, 25],
-  ["elevator", "Safety Elevator", "biz/gears.png", 1852, 4000, 30],
-  ["kerosene", "Kerosene Lamp", "biz/lamp.png", 1853, 3000, 6],
-  ["watch", "Machine-Made Watch", "biz/watch.png", 1854, 3000, 18],
-  ["dynamite", "Dynamite", "mining/dynamite.png", 1867, 9000, 20, 0.15],
-  ["typewriter", "Typewriter", "freelife/apple/1f4cb.png", 1868, 4000, 22],
-  ["barbed", "Barbed Wire", "biz/ranch.png", 1874, 6000, 5],
-  ["telephone", "Telephone", "freelife/apple/260e-fe0f.png", 1876, 20000, 25],
-  ["phonograph", "Phonograph", "biz/phonograph.png", 1877, 6000, 20],
-  ["refrig", "Refrigerated Railcar", "biz/train.png", 1878, 5000, 40],
-  ["bulb", "Electric Light Bulb", "freelife/apple/1f4a1.png", 1879, 15000, 30, 0.06],
-  ["cashreg", "Cash Register", "biz/store.png", 1879, 5000, 20],
-  ["pen", "Fountain Pen", "freelife/apple/1f58b-fe0f.png", 1884, 3000, 6],
-  ["bicycle", "Safety Bicycle", "freelife/apple/1f6b2.png", 1885, 6000, 18],
-  ["dishwasher", "Dishwasher", "freelife/apple/1f37d-fe0f.png", 1886, 3000, 20],
-  ["camera", "Roll-Film Camera", "biz/camera.png", 1888, 8000, 15],
-  ["tire", "Pneumatic Tire", "freelife/apple/1f6de.png", 1888, 7000, 12],
-  ["motor", "Electric Motor", "biz/gears.png", 1888, 12000, 30, 0.06],
-  ["movie", "Motion Picture Camera", "freelife/apple/1f3a5.png", 1891, 9000, 35],
-  ["zipper", "Zipper", "biz/tailor.png", 1893, 4000, 8],
-  ["wireless", "Wireless Telegraph", "freelife/apple/1f50c.png", 1896, 15000, 40, 0.06],
-  ["aircon", "Air Conditioner", "freelife/apple/2744-fe0f.png", 1902, 8000, 35],
-  ["airplane", "Flying Machine", "freelife/apple/2708-fe0f.png", 1903, 15000, 60, 0.15],
+  ["steamboat", FL_I18N.L("BUSINESSES_AND_STEAMBOAT"), "biz/shipping.png", 1807, 8000, 40],
+  ["matches", L("BUSINESSES_AND_FRICTION_MATCH"), "freelife/apple/1f525.png", 1826, 2000, 3, 0.08],
+  ["locomotive", L("BUSINESSES_AND_STEAM_LOCOMOTIVE"), "biz/train.png", 1829, 12000, 60, 0.06],
+  ["mower", L("JOBS_LAWN_MOWER"), "biz/gears.png", 1830, 1500, 10],
+  ["reaper", L("BUSINESSES_AND_MECHANICAL_REAPER"), "jobev/wheat.png", 1831, 6000, 15],
+  ["revolver", L("BUSINESSES_AND_REVOLVING_PISTOL"), "biz/gunsmith.png", 1836, 5000, 20],
+  ["plow", L("BUSINESSES_AND_STEEL_PLOW"), "biz/plow.png", 1837, 3000, 8],
+  ["telegraph", L("BUSINESSES_AND_ELECTRIC_TELEGRAPH"), "freelife/apple/1f50c.png", 1837, 8000, 25],
+  ["rubber", L("BUSINESSES_AND_VULCANIZED_RUBBER"), "biz/boot.png", 1844, 5000, 10],
+  ["sewing", L("MILEV_RESCUESWIMMERS_SEWING_MACHINE"), "biz/sewing.png", 1846, 10000, 25],
+  ["elevator", L("BUSINESSES_AND_SAFETY_ELEVATOR"), "biz/gears.png", 1852, 4000, 30],
+  ["kerosene", L("BUSINESSES_AND_KEROSENE_LAMP"), "biz/lamp.png", 1853, 3000, 6],
+  ["watch", L("BUSINESSES_AND_MACHINE_MADE_WATCH"), "biz/watch.png", 1854, 3000, 18],
+  ["dynamite", FL_I18N.L("BUSINESSES_AND_DYNAMITE"), "mining/dynamite.png", 1867, 9000, 20, 0.15],
+  ["typewriter", FL_I18N.L("BUSINESSES_AND_TYPEWRITER"), "freelife/apple/1f4cb.png", 1868, 4000, 22],
+  ["barbed", L("BUSINESSES_AND_BARBED_WIRE"), "biz/ranch.png", 1874, 6000, 5],
+  ["telephone", FL_I18N.L("BUSINESSES_AND_TELEPHONE"), "freelife/apple/260e-fe0f.png", 1876, 20000, 25],
+  ["phonograph", FL_I18N.L("BUSINESSES_AND_PHONOGRAPH"), "biz/phonograph.png", 1877, 6000, 20],
+  ["refrig", L("BUSINESSES_AND_REFRIGERATED_RAILCAR"), "biz/train.png", 1878, 5000, 40],
+  ["bulb", L("BUSINESSES_AND_ELECTRIC_LIGHT_BULB"), "freelife/apple/1f4a1.png", 1879, 15000, 30, 0.06],
+  ["cashreg", L("BUSINESSES_AND_CASH_REGISTER"), "biz/store.png", 1879, 5000, 20],
+  ["pen", L("BUSINESSES_AND_FOUNTAIN_PEN"), "freelife/apple/1f58b-fe0f.png", 1884, 3000, 6],
+  ["bicycle", L("BUSINESSES_AND_SAFETY_BICYCLE"), "freelife/apple/1f6b2.png", 1885, 6000, 18],
+  ["dishwasher", FL_I18N.L("JOBS_DISHWASHER"), "freelife/apple/1f37d-fe0f.png", 1886, 3000, 20],
+  ["camera", L("BUSINESSES_AND_ROLL_FILM_CAMERA"), "biz/camera.png", 1888, 8000, 15],
+  ["tire", L("BUSINESSES_AND_PNEUMATIC_TIRE"), "freelife/apple/1f6de.png", 1888, 7000, 12],
+  ["motor", L("BUSINESSES_AND_ELECTRIC_MOTOR"), "biz/gears.png", 1888, 12000, 30, 0.06],
+  ["movie", L("BUSINESSES_AND_MOTION_PICTURE_CAMERA"), "freelife/apple/1f3a5.png", 1891, 9000, 35],
+  ["zipper", FL_I18N.L("BUSINESSES_AND_ZIPPER"), "biz/tailor.png", 1893, 4000, 8],
+  ["wireless", L("BUSINESSES_AND_WIRELESS_TELEGRAPH"), "freelife/apple/1f50c.png", 1896, 15000, 40, 0.06],
+  ["aircon", L("BUSINESSES_AND_AIR_CONDITIONER"), "freelife/apple/2744-fe0f.png", 1902, 8000, 35],
+  ["airplane", L("BUSINESSES_AND_FLYING_MACHINE"), "freelife/apple/2708-fe0f.png", 1903, 15000, 60, 0.15],
 ].map(([id, name, icon, year, royalty, materials, danger]) => ({
   id: id,
   name: name,
@@ -1346,14 +1346,14 @@ const invIdeas = () => {
 };
 const fameWord = (fame) =>
   fame >= 80
-    ? "World-Famous Inventor"
+    ? L("BUSINESSES_AND_WORLD_FAMOUS_INVENTOR")
     : fame >= 50
-      ? "Famous Inventor"
+      ? L("BUSINESSES_AND_FAMOUS_INVENTOR")
       : fame >= 25
-        ? "Known Inventor"
+        ? L("BUSINESSES_AND_KNOWN_INVENTOR")
         : fame > 0
-          ? "Local Tinkerer"
-          : "Unknown Tinkerer";
+          ? L("BUSINESSES_AND_LOCAL_TINKERER")
+          : L("BUSINESSES_AND_UNKNOWN_TINKERER");
 const patentFee = (year) =>
   eraCash(state.country === "us" ? (year >= 1861 ? 35 : 30) : year >= 1852 ? 122 : 487);
 function openInventing() {
@@ -1361,47 +1361,43 @@ function openInventing() {
   const year = bizYear();
   const ideas = invIdeas();
   const cost = eraCash(lvlAt(year) * 40);
-  sTitle.textContent = "INVENTING";
+  sTitle.textContent = FL_I18N.L("BUSINESSES_AND_INVENTING");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
   if (!invent.shop) {
-    sList.innerHTML = `<div class="row" data-i="shop"><img src="freelife/apple/1f9ea.png" alt=""><div class="t"><b>Set Up a Workshop</b><span>${usd(cost)} for a bench, tools, wire and chemicals. Every inventor needs one</span></div>${DOTS}</div><div class="row dis"><img src="freelife/apple/1f4dc.png" alt=""><div class="t"><b>How it works</b><span>Tinker on ideas whose time is coming, patent them before your rivals do, and earn royalties for years</span></div></div>`;
+    sList.innerHTML = `<div class="row" data-i="shop"><img src="freelife/apple/1f9ea.png" alt=""><div class="t"><b>${FL_I18N.L("BUSINESSES_AND_SET_UP_A_WORKSHOP")}</b><span>${FL_I18N.L("BUSINESSES_AND_FOR_A_BENCH_TOOLS_WIRE", { USD: usd(cost) })}</span></div>${DOTS}</div><div class="row dis"><img src="freelife/apple/1f4dc.png" alt=""><div class="t"><b>${FL_I18N.L("DRIFT_HOW_IT_WORKS")}</b><span>${FL_I18N.L("BUSINESSES_AND_TINKER_ON_IDEAS_WHOSE_TIME")}</span></div></div>`;
     sList.querySelector("[data-i]").onclick = () => {
       play("choice");
       if (state.money < cost) {
-        return notice("Not enough money", `A workshop costs ${usd(cost)}.`, null, true);
+        return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("BUSINESSES_AND_A_WORKSHOP_COSTS", { USD: usd(cost) }), null, true);
       }
       state.money = cents(state.money - cost);
       invent.shop = true;
       renderStats();
       play("anvilHammer");
-      say("I set up an inventor's workshop in the shed.");
+      say(L("BUSINESSES_AND_I_SET_UP_AN_INVENTOR"));
       openInventing();
     };
     return screen.classList.add("open");
   }
   const sessions = invTries();
-  sList.innerHTML = `<div class="row"><img src="freelife/apple/1f9ea.png" alt=""><div class="t"><b>${fameWord(invent.fame)}</b><div class="rel">Fame <i><u style="width:${Math.max(invent.fame, 2)}%;background:#c9a227"></u></i></div></div></div><div class="sec">Ideas in ${year} · ${sessions > 0 ? `${sessions} workshop session${sessions > 1 ? "s" : ""} left this year` : "no time left this year"}</div>${
-    ideas.length
+  sList.innerHTML = `<div class="row"><img src="freelife/apple/1f9ea.png" alt=""><div class="t"><b>${fameWord(invent.fame)}</b><div class="rel">${FL_I18N.L("SETUP_AND_FAME")} <i><u style="width:${Math.max(invent.fame, 2)}%;background:#c9a227"></u></i></div></div></div><div class="sec">${FL_I18N.L("BUSINESSES_AND_IDEAS_IN", { YEAR: year, L: sessions > 0 ? L("BUSINESSES_AND_WORKSHOP_SESSION_LEFT_THIS_YEAR", { SESSIONS: sessions, VALUE: sessions > 1 ? "s" : "" }) : L("BUSINESSES_AND_NO_TIME_LEFT_THIS_YEAR") })}</div>${ideas.length
       ? ideas
           .map((idea) => {
             const progress = invent.work[idea.id] || 0;
-            return `<div class="row" data-idea="${idea.id}"><img src="${idea.ico}" alt=""><div class="t"><b>${idea.name}</b>${progress ? `<div class="rel">Progress <i><u style="width:${progress}%;background:#2fa03b"></u></i></div>` : `<span>${year < idea.y ? "Ahead of its time. Hard, but you could beat history" : "Rival inventors are racing you to the patent office"}</span>`}</div>${DOTS}</div>`;
+            return `<div class="row" data-idea="${idea.id}"><img src="${idea.ico}" alt=""><div class="t"><b>${idea.name}</b>${progress ? `<div class="rel">${FL_I18N.L("BUSINESSES_AND_PROGRESS")} <i><u style="width:${progress}%;background:#2fa03b"></u></i></div>` : `<span>${year < idea.y ? L("BUSINESSES_AND_AHEAD_OF_ITS_TIME_HARD") : L("BUSINESSES_AND_RIVAL_INVENTORS_ARE_RACING_YOU")}</span>`}</div>${DOTS}</div>`;
           })
           .join("")
-      : '<div class="row dis"><img src="freelife/apple/1f4a1.png" alt=""><div class="t"><b>No new ideas right now</b><span>Keep reading the papers. New ideas come with the times</span></div></div>'
-  }${
-    invent.patents.length
-      ? '<div class="sec">Your Patents</div>' +
+      : `<div class="row dis"><img src="freelife/apple/1f4a1.png" alt=""><div class="t"><b>${FL_I18N.L("BUSINESSES_AND_NO_NEW_IDEAS_RIGHT_NOW")}</b><span>${FL_I18N.L("BUSINESSES_AND_KEEP_READING_THE_PAPERS_NEW")}</span></div></div>`}${invent.patents.length
+      ? `<div class="sec">${FL_I18N.L("BUSINESSES_AND_YOUR_PATENTS")}</div>` +
         invent.patents
           .map((patent, index) => {
             const invention = INVENTIONS.find((item) => item.id === patent.id);
-            return `<div class="row" data-pat="${index}"><img src="${invention.ico}" alt=""><div class="t"><b>${invention.name}</b><span>Patented ${patent.y} · expires ${patent.exp} · earned ${usd(patent.earned || 0)}</span></div>${DOTS}</div>`;
+            return `<div class="row" data-pat="${index}"><img src="${invention.ico}" alt=""><div class="t"><b>${invention.name}</b><span>${FL_I18N.L("BUSINESSES_AND_PATENTED_EXPIRES_EARNED", { Y: patent.y, EXP: patent.exp, USD: usd(patent.earned || 0) })}</span></div>${DOTS}</div>`;
           })
           .join("")
-      : ""
-  }`;
+      : ""}`;
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-idea]").forEach(
     (el) =>
@@ -1428,27 +1424,27 @@ function ideaCard(idea) {
   const year = bizYear();
   const cost = eraCash(idea.mat * lvlAt(year));
   jCard({
-    tag: "Workshop",
+    tag: FL_I18N.L("BUSINESSES_AND_WORKSHOP"),
     iconSrc: idea.ico,
     title: idea.name,
     close: true,
     lead:
       year < idea.y
-        ? `Nobody has built a working ${idea.name.toLowerCase()} yet. If you crack it first, your name could go down in history.`
-        : `Other inventors are working on a ${idea.name.toLowerCase()} right now. Whoever reaches the patent office first wins.`,
+        ? L("BUSINESSES_AND_NOBODY_HAS_BUILT_A_WORKING", { TO_LOWER_CASE: idea.name.toLowerCase() })
+        : L("BUSINESSES_AND_OTHER_INVENTORS_ARE_WORKING_ON", { TO_LOWER_CASE: idea.name.toLowerCase() }),
     rows: [
-      ["Materials", `${usd(cost)} a session`],
-      ["Sessions Left", `${Math.max(0, invTries())} this year`],
+      [FL_I18N.L("BUSINESSES_AND_MATERIALS"), FL_I18N.L("BUSINESSES_AND_A_SESSION", { USD: usd(cost) })],
+      [L("BUSINESSES_AND_SESSIONS_LEFT"), L("BUSINESSES_AND_THIS_YEAR", { MAX: Math.max(0, invTries()) })],
     ],
     choices: [
-      ["Tinker with it", () => invWork(idea)],
+      [L("BUSINESSES_AND_TINKER_WITH_IT"), () => invWork(idea)],
       ...(work.work[idea.id]
         ? [
             [
-              "Give up on it",
+              L("BUSINESSES_AND_GIVE_UP_ON_IT"),
               () => {
                 delete work.work[idea.id];
-                say(`I gave up on my ${idea.name.toLowerCase()}.`);
+                say(L("BUSINESSES_AND_I_GAVE_UP_ON_MY", { TO_LOWER_CASE: idea.name.toLowerCase() }));
                 openInventing();
               },
               "gray",
@@ -1464,14 +1460,14 @@ function invWork(idea) {
   const cost = eraCash(idea.mat * lvlAt(year));
   if (invTries() <= 0) {
     return notice(
-      "Worn out",
-      "You have spent all your time in the workshop this year. Age up to keep working.",
+      L("BUSINESSES_AND_WORN_OUT"),
+      L("BUSINESSES_AND_YOU_HAVE_SPENT_ALL_YOUR"),
       null,
       true,
     );
   }
   if (state.money < cost) {
-    return notice("Not enough money", `The materials cost ${usd(cost)}.`, null, true);
+    return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("BUSINESSES_AND_THE_MATERIALS_COST", { USD: usd(cost) }), null, true);
   }
   state.money = cents(state.money - cost);
   invent.tries.n++;
@@ -1483,13 +1479,13 @@ function invWork(idea) {
     } else {
       play("fireCrackle");
     }
-    return eraResult("Workshop Accident", idea.ico, [
+    return eraResult(L("BUSINESSES_AND_WORKSHOP_ACCIDENT"), idea.ico, [
       1,
       idea.id === "dynamite"
-        ? "The nitroglycerin went off in my workshop. I was lucky to survive."
+        ? L("BUSINESSES_AND_THE_NITROGLYCERIN_WENT_OFF_IN")
         : idea.id === "airplane"
-          ? "My flying machine crashed on its test flight and I was thrown into a field."
-          : "A fire broke out in my workshop while I was tinkering. I got burned putting it out.",
+          ? L("BUSINESSES_AND_MY_FLYING_MACHINE_CRASHED_ON")
+          : L("BUSINESSES_AND_A_FIRE_BROKE_OUT_IN"),
       {
         Health: -rint(8, 25),
         Happiness: -5,
@@ -1505,13 +1501,13 @@ function invWork(idea) {
     return eureka(idea);
   }
   const line = pickR([
-    `I worked late into the night on my ${idea.name.toLowerCase()}. It is starting to come together.`,
-    `My ${idea.name.toLowerCase()} failed again, but I learned something.`,
-    `I redrew the plans for my ${idea.name.toLowerCase()} from scratch.`,
-    `I built a new model of my ${idea.name.toLowerCase()}. It almost works.`,
+    L("BUSINESSES_AND_I_WORKED_LATE_INTO_THE", { TO_LOWER_CASE: idea.name.toLowerCase() }),
+    L("BUSINESSES_AND_MY_FAILED_AGAIN_BUT_I", { TO_LOWER_CASE: idea.name.toLowerCase() }),
+    L("BUSINESSES_AND_I_REDREW_THE_PLANS_FOR", { TO_LOWER_CASE: idea.name.toLowerCase() }),
+    L("BUSINESSES_AND_I_BUILT_A_NEW_MODEL", { TO_LOWER_CASE: idea.name.toLowerCase() }),
   ]);
   say(line);
-  notice("Workshop", line, openInventing, true);
+  notice(FL_I18N.L("BUSINESSES_AND_WORKSHOP"), line, openInventing, true);
 }
 function invFame(points) {
   const invent = invSt();
@@ -1527,26 +1523,26 @@ function eureka(idea) {
   const bonus = eraCash(idea.roy * 1.5 * revIdx(year) * (early ? 1.3 : 1));
   const after = () =>
     notice(
-      "Famous Inventor!",
-      `Newspapers everywhere are writing about ${state.first} ${SURNAME}, inventor of the ${idea.name.toLowerCase()}. You're famous!`,
+      L("BUSINESSES_AND_FAMOUS_INVENTOR_2"),
+      L("BUSINESSES_AND_NEWSPAPERS_EVERYWHERE_ARE_WRITING_ABOUT", { FIRST: state.first, SURNAME: SURNAME, TO_LOWER_CASE: idea.name.toLowerCase() }),
       openInventing,
       true,
     );
   jCard({
-    tag: "Eureka!",
+    tag: FL_I18N.L("BUSINESSES_AND_EUREKA"),
     iconSrc: idea.ico,
     title: idea.name,
-    lead: `It works! Your ${idea.name.toLowerCase()} is finished${early ? ", years before anyone else thought of it" : ""}. Patent it and earn royalties for years, or sell the idea outright.`,
+    lead: L("BUSINESSES_AND_IT_WORKS_YOUR_IS_FINISHED", { TO_LOWER_CASE: idea.name.toLowerCase(), VALUE: early ? L("BUSINESSES_AND_YEARS_BEFORE_ANYONE_ELSE_THOUGHT") : "" }),
     rows: [
-      ["Patent Fee", usd(fee)],
-      ["A Manufacturer Offers", usd(bonus)],
+      [L("BUSINESSES_AND_PATENT_FEE"), usd(fee)],
+      [L("BUSINESSES_AND_A_MANUFACTURER_OFFERS"), usd(bonus)],
     ],
     choices: [
       [
-        `Patent it (${usd(fee)})`,
+        L("BUSINESSES_AND_PATENT_IT", { USD: usd(fee) }),
         () => {
           if (state.money < fee) {
-            return notice("Not enough money", `The patent fee is ${usd(fee)}.`, () => eureka(idea), true);
+            return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("BUSINESSES_AND_THE_PATENT_FEE_IS", { USD: usd(fee) }), () => eureka(idea), true);
           }
           state.money = cents(state.money - fee);
           invent.done.push(idea.id);
@@ -1563,17 +1559,17 @@ function eureka(idea) {
           state.respect = clamp((state.respect ?? 40) + (early ? 8 : 5));
           renderStats();
           play("coins");
-          say(`I was granted a patent for my ${idea.name.toLowerCase()}!`);
+          say(L("BUSINESSES_AND_I_WAS_GRANTED_A_PATENT", { TO_LOWER_CASE: idea.name.toLowerCase() }));
           notice(
-            "Patent granted",
-            `The patent office granted you a patent on the ${idea.name.toLowerCase()}. You'll earn royalties every year until ${expires}.`,
+            L("BUSINESSES_AND_PATENT_GRANTED"),
+            L("BUSINESSES_AND_THE_PATENT_OFFICE_GRANTED_YOU", { TO_LOWER_CASE: idea.name.toLowerCase(), EXPIRES: expires }),
             bigFame ? after : openInventing,
             true,
           );
         },
       ],
       [
-        `Sell the idea (${usd(bonus)})`,
+        L("BUSINESSES_AND_SELL_THE_IDEA", { USD: usd(bonus) }),
         () => {
           invent.done.push(idea.id);
           delete invent.work[idea.id];
@@ -1581,10 +1577,10 @@ function eureka(idea) {
           const smallFame = invFame(8);
           renderStats();
           play("coins");
-          say(`I sold my ${idea.name.toLowerCase()} to a manufacturer for ${usd(bonus)}.`);
+          say(L("BUSINESSES_AND_I_SOLD_MY_TO_A", { TO_LOWER_CASE: idea.name.toLowerCase(), USD: usd(bonus) }));
           notice(
-            "Idea sold",
-            `A manufacturer paid you ${usd(bonus)} for the rights to your ${idea.name.toLowerCase()}.`,
+            L("BUSINESSES_AND_IDEA_SOLD"),
+            L("BUSINESSES_AND_A_MANUFACTURER_PAID_YOU_FOR", { USD: usd(bonus), TO_LOWER_CASE: idea.name.toLowerCase() }),
             smallFame ? after : openInventing,
             true,
           );
@@ -1606,43 +1602,43 @@ function patentCard(patent) {
   const cost = eraCash(bizBaseU(shopType));
   const value = eraCash(invention.roy * revIdx(year) * Math.max(1, patent.exp - year) * 0.5);
   jCard({
-    tag: "Patent",
+    tag: FL_I18N.L("BUSINESSES_AND_PATENT_2"),
     iconSrc: "freelife/apple/1f4dc.png",
     title: invention.name,
     close: true,
-    lead: `Your patent on the ${invention.name.toLowerCase()} pays royalties every year until it expires in ${patent.exp}.`,
+    lead: L("BUSINESSES_AND_YOUR_PATENT_ON_THE_PAYS", { TO_LOWER_CASE: invention.name.toLowerCase(), EXP: patent.exp }),
     rows: [
-      ["Patented", patent.y],
-      ["Expires", patent.exp],
-      ["Earned So Far", usd(patent.earned || 0)],
+      [FL_I18N.L("BUSINESSES_AND_PATENTED"), patent.y],
+      [FL_I18N.L("BUSINESSES_AND_EXPIRES"), patent.exp],
+      [L("BUSINESSES_AND_EARNED_SO_FAR"), usd(patent.earned || 0)],
     ],
     choices: [
       ...(hasShop
         ? []
         : [
             [
-              `Build a factory (${usd(cost)})`,
+              L("BUSINESSES_AND_BUILD_A_FACTORY", { USD: usd(cost) }),
               () => {
                 if (state.age < 18) {
-                  return notice("Too young", "You must be 18 to own a business.", null, true);
+                  return notice(L("JOBS_AND_TOO_YOUNG_2"), L("BUSINESSES_AND_YOU_MUST_BE_18_TO"), null, true);
                 }
                 if ((state.biz ||= []).length >= 6) {
                   return notice(
-                    "Too many businesses",
-                    "You can only run six businesses at once.",
+                    L("BUSINESSES_AND_TOO_MANY_BUSINESSES"),
+                    L("BUSINESSES_AND_YOU_CAN_ONLY_RUN_SIX"),
                     null,
                     true,
                   );
                 }
                 if (state.money < cost) {
-                  return notice("Not enough money", `A factory costs ${usd(cost)}.`, null, true);
+                  return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("BUSINESSES_AND_A_FACTORY_COSTS", { USD: usd(cost) }), null, true);
                 }
                 state.money = cents(state.money - cost);
                 const shop = {
                   type: "inv",
                   inv: invention.id,
                   ico: invention.ico,
-                  name: `${SURNAME} ${invention.name} Company`,
+                  name: FL_I18N.L("BUSINESSES_AND_COMPANY", { SURNAME: SURNAME, NAME: invention.name }),
                   n: 0,
                   lvl: 1,
                   pay: "fair",
@@ -1655,12 +1651,12 @@ function patentCard(patent) {
                 renderStats();
                 play("coins");
                 say(
-                  `I built a factory to make my ${invention.name.toLowerCase()} and named it ${shop.name}.`,
+                  L("BUSINESSES_AND_I_BUILT_A_FACTORY_TO", { TO_LOWER_CASE: invention.name.toLowerCase(), NAME: shop.name }),
                 );
                 bizBack = openInventing;
                 notice(
-                  "Factory built",
-                  `${shop.name} is ready. Hire factory hands to start making your ${invention.name.toLowerCase()}.`,
+                  L("BUSINESSES_AND_FACTORY_BUILT"),
+                  L("BUSINESSES_AND_IS_READY_HIRE_FACTORY_HANDS", { NAME: shop.name, TO_LOWER_CASE: invention.name.toLowerCase() }),
                   () => openBizDetail(shop),
                   true,
                 );
@@ -1668,14 +1664,14 @@ function patentCard(patent) {
             ],
           ]),
       [
-        `Sell the patent (${usd(value)})`,
+        L("BUSINESSES_AND_SELL_THE_PATENT", { USD: usd(value) }),
         () => {
           invent.patents.splice(invent.patents.indexOf(patent), 1);
           state.money = cents(state.money + value);
           renderStats();
           play("coins");
-          say(`I sold my patent on the ${invention.name.toLowerCase()} for ${usd(value)}.`);
-          notice("Patent sold", `You sold the patent for ${usd(value)}.`, openInventing, true);
+          say(L("BUSINESSES_AND_I_SOLD_MY_PATENT_ON", { TO_LOWER_CASE: invention.name.toLowerCase(), USD: usd(value) }));
+          notice(L("BUSINESSES_AND_PATENT_SOLD"), L("BUSINESSES_AND_YOU_SOLD_THE_PATENT_FOR", { USD: usd(value) }), openInventing, true);
         },
         "gray",
       ],
@@ -1694,7 +1690,7 @@ function invAgeUp() {
     const invention = INVENTIONS.find((item) => item.id === patent.id);
     if (year > patent.exp) {
       patents.patents.splice(patents.patents.indexOf(patent), 1);
-      say(`My patent on the ${invention.name.toLowerCase()} expired. Anyone can make it now.`);
+      say(L("BUSINESSES_AND_MY_PATENT_ON_THE_EXPIRED", { TO_LOWER_CASE: invention.name.toLowerCase() }));
       continue;
     }
     const age = year - patent.y;
@@ -1716,7 +1712,7 @@ function invAgeUp() {
   if (total) {
     state.money = cents(state.money + total);
     renderStats();
-    say(`My patents earned ${usd(total)} in royalties this year.`);
+    say(L("BUSINESSES_AND_MY_PATENTS_EARNED_IN_ROYALTIES", { USD: usd(total) }));
   }
 }
 function suitCard(patent, invention) {
@@ -1724,38 +1720,38 @@ function suitCard(patent, invention) {
   const fee = eraCash(lvlAt(year) * 250);
   const royalty = eraCash(invention.roy * revIdx(year));
   jCard({
-    tag: "Patent Infringement",
+    tag: L("BUSINESSES_AND_PATENT_INFRINGEMENT"),
     iconSrc: "freelife/apple/1f4dc.png",
-    title: "Stolen Invention",
-    lead: `${pickR(["A rival manufacturer", "A big company back East", "A former partner of yours", "A crafty inventor"])} is selling copies of your ${invention.name.toLowerCase()} without paying you a cent.`,
+    title: L("BUSINESSES_AND_STOLEN_INVENTION"),
+    lead: L("BUSINESSES_AND_IS_SELLING_COPIES_OF_YOUR", { PICK_R: pickR([L("BUSINESSES_AND_A_RIVAL_MANUFACTURER"), L("BUSINESSES_AND_A_BIG_COMPANY_BACK_EAST"), L("BUSINESSES_AND_A_FORMER_PARTNER_OF_YOURS"), L("BUSINESSES_AND_A_CRAFTY_INVENTOR")]), TO_LOWER_CASE: invention.name.toLowerCase() }),
     choices: [
       [
-        `Sue them (${usd(fee)})`,
+        L("BUSINESSES_AND_SUE_THEM", { USD: usd(fee) }),
         () => {
           if (state.money < fee) {
             return notice(
-              "Not enough money",
-              `The lawyers want ${usd(fee)}.`,
+              L("MY_JOB_NOT_ENOUGH_MONEY"),
+              L("BUSINESSES_AND_THE_LAWYERS_WANT", { USD: usd(fee) }),
               () => suitCard(patent, invention),
               true,
             );
           }
           state.money = cents(state.money - fee);
-          crimeSnd("Stamp");
+          crimeSnd(FL_I18N.L("BUSINESSES_AND_STAMP"));
           if (chance(0.55 + (state.stats.Smarts || 50) / 400)) {
             state.money = cents(state.money + royalty);
-            return eraResult("Court", "freelife/apple/1f4dc.png", [
+            return eraResult(FL_I18N.L("BUSINESSES_AND_COURT"), "freelife/apple/1f4dc.png", [
               1,
-              `I won my patent lawsuit over the ${invention.name.toLowerCase()}. The court awarded me ${usd(royalty)} in damages.`,
+              L("BUSINESSES_AND_I_WON_MY_PATENT_LAWSUIT", { TO_LOWER_CASE: invention.name.toLowerCase(), USD: usd(royalty) }),
               {
                 Happiness: 6,
                 Respect: 3,
               },
             ]);
           }
-          eraResult("Court", "freelife/apple/1f4dc.png", [
+          eraResult(FL_I18N.L("BUSINESSES_AND_COURT"), "freelife/apple/1f4dc.png", [
             1,
-            `I lost my patent lawsuit over the ${invention.name.toLowerCase()}. The judge sided with the copycats.`,
+            L("BUSINESSES_AND_I_LOST_MY_PATENT_LAWSUIT", { TO_LOWER_CASE: invention.name.toLowerCase() }),
             {
               Happiness: -6,
             },
@@ -1764,12 +1760,12 @@ function suitCard(patent, invention) {
         },
       ],
       [
-        "Let it go",
+        L("MILEV_GENERAL_LET_IT_GO"),
         () => {
           patent.cut = (patent.cut || 1) * 0.75;
-          eraResult("Patent", "freelife/apple/1f4dc.png", [
+          eraResult(FL_I18N.L("BUSINESSES_AND_PATENT_2"), "freelife/apple/1f4dc.png", [
             1,
-            `I let the copycats sell my ${invention.name.toLowerCase()}. My royalties will suffer.`,
+            L("BUSINESSES_AND_I_LET_THE_COPYCATS_SELL", { TO_LOWER_CASE: invention.name.toLowerCase() }),
             {
               Happiness: -3,
             },
@@ -1792,18 +1788,18 @@ document.getElementById("ageBtn").addEventListener("click", () => {
 
 const TREES = Object.fromEntries(
   [
-    ["pine", "White Pine", "pine", "log-brown", 4, 0.6, [12, 30], 48],
-    ["spruce", "Spruce", "spruce", "log-brown", 4, 0.55, [10, 24], 40],
-    ["oak", "White Oak", "oak", "log-dark", 8, 1, [16, 36], 32],
-    ["maple", "Sugar Maple", "maple", "log-brown", 7, 0.9, [12, 28], 32],
-    ["birch", "Birch", "birch", "log-birch", 5, 0.75, [8, 18], 24],
-    ["hickory", "Hickory", "hickory", "log-dark", 9, 1.15, [12, 26], 32],
-    ["cherry", "Black Cherry", "cherry", "log-red", 15, 0.85, [10, 22], 24],
-    ["walnut", "Black Walnut", "walnut", "log-dark", 35, 0.9, [14, 32], 32],
-    ["redwood", "Redwood", "redwood", "log-red", 6, 0.5, [30, 80], 80],
-    ["willow", "Willow", "willow", "log-brown", 2, 0.5, [12, 30], 16],
-    ["aspen", "Aspen", "aspen", "log-birch", 3, 0.5, [8, 16], 24],
-    ["dead", "Dead Tree", "dead", "firewood", 0, 0.4, [10, 24], 16],
+    ["pine", L("BUSINESSES_AND_WHITE_PINE"), "pine", "log-brown", 4, 0.6, [12, 30], 48],
+    ["spruce", FL_I18N.L("BUSINESSES_AND_SPRUCE"), "spruce", "log-brown", 4, 0.55, [10, 24], 40],
+    ["oak", L("BUSINESSES_AND_WHITE_OAK"), "oak", "log-dark", 8, 1, [16, 36], 32],
+    ["maple", L("BUSINESSES_AND_SUGAR_MAPLE"), "maple", "log-brown", 7, 0.9, [12, 28], 32],
+    ["birch", FL_I18N.L("BUSINESSES_AND_BIRCH"), "birch", "log-birch", 5, 0.75, [8, 18], 24],
+    ["hickory", FL_I18N.L("BUSINESSES_AND_HICKORY"), "hickory", "log-dark", 9, 1.15, [12, 26], 32],
+    ["cherry", L("BUSINESSES_AND_BLACK_CHERRY"), "cherry", "log-red", 15, 0.85, [10, 22], 24],
+    ["walnut", L("BUSINESSES_AND_BLACK_WALNUT"), "walnut", "log-dark", 35, 0.9, [14, 32], 32],
+    ["redwood", FL_I18N.L("AVATAR_AND_REDWOOD"), "redwood", "log-red", 6, 0.5, [30, 80], 80],
+    ["willow", FL_I18N.L("BUSINESSES_AND_WILLOW"), "willow", "log-brown", 2, 0.5, [12, 30], 16],
+    ["aspen", FL_I18N.L("BUSINESSES_AND_ASPEN"), "aspen", "log-birch", 3, 0.5, [8, 16], 24],
+    ["dead", L("BUSINESSES_AND_DEAD_TREE"), "dead", "firewood", 0, 0.4, [10, 24], 16],
   ].map(([id, name, icon, stumpIcon, price, hard, dia, len]) => [
     id,
     {
@@ -1826,7 +1822,7 @@ const WOODS = () =>
   [
     {
       k: "lot",
-      name: state.country === "us" ? "Home Woodlot" : "Village Copse",
+      name: state.country === "us" ? L("BUSINESSES_AND_HOME_WOODLOT") : L("BUSINESSES_AND_VILLAGE_COPSE"),
       far: false,
       from: 1800,
       mix: [
@@ -1840,7 +1836,7 @@ const WOODS = () =>
     },
     {
       k: "hard",
-      name: "Hardwood Forest",
+      name: L("BUSINESSES_AND_HARDWOOD_FOREST"),
       far: false,
       from: 1800,
       mix: [
@@ -1854,7 +1850,7 @@ const WOODS = () =>
     },
     {
       k: "river",
-      name: "River Bottoms",
+      name: L("BUSINESSES_AND_RIVER_BOTTOMS"),
       far: false,
       from: 1800,
       mix: [
@@ -1867,7 +1863,7 @@ const WOODS = () =>
     },
     {
       k: "north",
-      name: state.country === "us" ? "Northern Pinery" : "Highland Pinewood",
+      name: state.country === "us" ? L("BUSINESSES_AND_NORTHERN_PINERY") : L("BUSINESSES_AND_HIGHLAND_PINEWOOD"),
       far: true,
       from: 1800,
       mix: [
@@ -1880,7 +1876,7 @@ const WOODS = () =>
       ? [
           {
             k: "coast",
-            name: "Redwood Coast, California",
+            name: L("BUSINESSES_AND_REDWOOD_COAST_CALIFORNIA"),
             far: true,
             from: 1850,
             mix: [
@@ -1899,72 +1895,72 @@ const WOODS = () =>
 const WOOD_TOOLS = [
   {
     id: "axe1",
-    name: "Felling Axe",
+    name: L("BUSINESSES_AND_FELLING_AXE"),
     ico: "timber/axe-felling.png",
     price: 1.25,
     power: 1,
     axe: true,
-    desc: "A plain single-bit axe for felling trees",
+    desc: L("BUSINESSES_AND_A_PLAIN_SINGLE_BIT_AXE"),
   },
   {
     id: "axe2",
-    name: "Kelly Axe",
+    name: L("BUSINESSES_AND_KELLY_AXE"),
     ico: "timber/axe-kelly.png",
     price: 1.75,
     power: 1.25,
     axe: true,
-    desc: "A sharper, better-balanced axe that bites deeper",
+    desc: L("BUSINESSES_AND_A_SHARPER_BETTER_BALANCED_AXE"),
   },
   {
     id: "axe3",
-    name: "Double-Bit Axe",
+    name: L("BUSINESSES_AND_DOUBLE_BIT_AXE"),
     ico: "timber/axe-double.png",
     price: 3,
     power: 1.6,
     axe: true,
-    desc: "Two edges, twice as long between sharpenings. The logger's favorite",
+    desc: L("BUSINESSES_AND_TWO_EDGES_TWICE_AS_LONG"),
   },
   {
     id: "broad",
-    name: "Broad Axe",
+    name: L("BUSINESSES_AND_BROAD_AXE"),
     ico: "timber/axe-broad.png",
     price: 2.5,
-    desc: "Hew logs into square timber. Sawmills and shipyards pay more for hewn logs",
+    desc: L("BUSINESSES_AND_HEW_LOGS_INTO_SQUARE_TIMBER"),
   },
   {
     id: "bucksaw",
-    name: "Bucksaw",
+    name: FL_I18N.L("BUSINESSES_AND_BUCKSAW"),
     ico: "timber/bucksaw.png",
     price: 1,
-    desc: "Cut fallen trees into firewood lengths",
+    desc: L("BUSINESSES_AND_CUT_FALLEN_TREES_INTO_FIREWOOD"),
   },
   {
     id: "maul",
-    name: "Splitting Maul",
+    name: L("BUSINESSES_AND_SPLITTING_MAUL"),
     ico: "timber/maul.png",
     price: 1.5,
-    desc: "Split firewood faster, so each tree makes more of it",
+    desc: L("BUSINESSES_AND_SPLIT_FIREWOOD_FASTER_SO_EACH"),
   },
   {
     id: "saw",
-    name: "Crosscut Saw",
+    name: L("BUSINESSES_AND_CROSSCUT_SAW"),
     ico: "timber/crosssaw.png",
     price: 5,
-    desc: "Saw through big trunks far faster than any axe",
+    desc: L("BUSINESSES_AND_SAW_THROUGH_BIG_TRUNKS_FAR"),
   },
   {
     id: "rope",
-    name: "Felling Rope",
+    name: L("BUSINESSES_AND_FELLING_ROPE"),
     ico: "timber/rope.png",
     price: 0.75,
-    desc: "Pull trees down where you want them. Far fewer accidents",
+    desc: L("BUSINESSES_AND_PULL_TREES_DOWN_WHERE_YOU"),
   },
   {
     id: "cart",
-    name: "Log Cart",
+    name: L("BUSINESSES_AND_LOG_CART"),
     ico: "timber/cart.png",
     price: 15,
-    desc: "Haul far more timber home. Needs a horse to pull it",
+    desc: L("BUSINESSES_AND_HAUL_FAR_MORE_TIMBER_HOME"),
   },
 ];
 const WOOD_TRIPS = 6;
@@ -2007,22 +2003,22 @@ const logValue = (load, rate = 1) =>
 const LOG_BUYERS = (load) => {
   if (load.kind === "firewood") {
     return [
-      ["Firewood Dealer", 1],
-      ["Village Market", 0.7],
+      [L("BUSINESSES_AND_FIREWOOD_DEALER"), 1],
+      [L("ERA_ACTIVITIES_VILLAGE_MARKET"), 0.7],
     ];
   }
   const tree = TREES[load.sp];
-  const buyers = [["Sawmill", 1]];
+  const buyers = [[FL_I18N.L("MINING_AND_SAWMILL"), 1]];
   if (/walnut|cherry|maple|oak|birch|hickory/.test(tree.id)) {
-    buyers.push(["Furniture Maker", tree.id === "walnut" || tree.id === "cherry" ? 1.45 : 1.25]);
+    buyers.push([L("BUSINESSES_AND_FURNITURE_MAKER"), tree.id === "walnut" || tree.id === "cherry" ? 1.45 : 1.25]);
   }
   if (/oak|pine|spruce|redwood/.test(tree.id) && load.dia >= 22) {
-    buyers.push(["Shipyard", 1.6]);
+    buyers.push([FL_I18N.L("BUSINESSES_AND_SHIPYARD"), 1.6]);
   }
   if (tree.id === "hickory") {
-    buyers.push(["Wagon Maker", 1.4]);
+    buyers.push([L("BUSINESSES_AND_WAGON_MAKER"), 1.4]);
   }
-  buyers.push(["Firewood Dealer", -1]);
+  buyers.push([L("BUSINESSES_AND_FIREWOOD_DEALER"), -1]);
   return buyers;
 };
 const buyerPay = (load, rate) => (rate < 0 ? woodCash(((load.bf * 2.5) / 500) * 0.8) : logValue(load, rate));

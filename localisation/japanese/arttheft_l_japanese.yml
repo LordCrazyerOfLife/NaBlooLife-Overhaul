@@ -1,0 +1,5 @@
+﻿l_japanese:
+ ARTTHEFT_CRAWL_THROUGH_THE_DUCTS_AND:0 "ダクトを這って進み、落ちられる格子を探す。"
+ ARTTHEFT_BLACK_MARKET:0 "闇市"
+ ARTTHEFT_I_SOLD_A_STOLEN_FOR:0 "盗んだ$S$「$TITLE$」を、$VALUE$に$L$で売った。"
+ ARTTHEFT_UNCOMMON:0 "アンコモン"

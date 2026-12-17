@@ -18,7 +18,7 @@
   window.__FL_POLITICIAN_LOADING = true;
 
   const T = (en, es, pt) => en;
-  const CAREER = T("Political Career", "Carrera Política", "Carreira Política");
+  const CAREER = T(L("MODS_POLITICAL_CAREER"), L("POLITICIAN_CARRERA_POLI_TICA"), L("POLITICIAN_CARREIRA_POLI_TICA"));
   const ICON = "special/politician.png";
   const E = (code) => `emoji/${code}.png`;
   const rnd = Math.random;
@@ -41,41 +41,41 @@
 
   // Partidos ficticios: evita meter nombres de partidos reales en el mod.
   const PARTIES = [
-    { name: T("Unity Party", "Partido Unidad", "Partido Unidade"), icon: E("1f5f3-fe0f") },
-    { name: T("Liberty Party", "Partido Libertad", "Partido Liberdade"), icon: E("1f5f3-fe0f") },
-    { name: T("Independent", "Independiente", "Independente"), icon: E("1f4a5") },
+    { name: T(L("POLITICIAN_UNITY_PARTY"), L("POLITICIAN_PARTIDO_UNIDAD"), L("POLITICIAN_PARTIDO_UNIDADE")), icon: E("1f5f3-fe0f") },
+    { name: T(L("POLITICIAN_LIBERTY_PARTY"), L("POLITICIAN_PARTIDO_LIBERTAD"), L("POLITICIAN_PARTIDO_LIBERDADE")), icon: E("1f5f3-fe0f") },
+    { name: T(FL_I18N.L("PETS_PLUS_INDEPENDENT"), FL_I18N.L("FUTBOL_DATA_INDEPENDIENTE"), FL_I18N.L("GANGWARS_INDEPENDENTE")), icon: E("1f4a5") },
   ];
 
   // Temas de campaña. Cada acción pide elegir uno; el tema cambia el resultado.
   const TOPICS = [
-    { id: "environment", icon: E("1f30d"), t: T("Environment", "Medio Ambiente", "Meio Ambiente"), appeal: 1, risk: 1 },
-    { id: "crime", icon: E("1f6a8"), t: T("Crime", "Crimen", "Crime"), appeal: 2, risk: 0 },
-    { id: "corruption", icon: E("1f4b0"), t: T("Corruption", "Corrupción", "Corrupção"), appeal: 2, risk: 2 },
-    { id: "economy", icon: E("1f4c8"), t: T("Economy", "Economía", "Economia"), appeal: 2, risk: 0 },
-    { id: "education", icon: E("1f3eb"), t: T("Education", "Educación", "Educação"), appeal: 1, risk: 0 },
-    { id: "healthcare", icon: E("1f3e5"), t: T("Healthcare", "Sanidad", "Saúde"), appeal: 1, risk: 0 },
-    { id: "immigration", icon: E("1f6c2"), t: T("Immigration", "Inmigración", "Imigração"), appeal: 1, risk: 2 },
-    { id: "infrastructure", icon: E("1f309"), t: T("Infrastructure", "Infraestructura", "Infraestrutura"), appeal: 1, risk: 0 },
-    { id: "taxes", icon: E("1f4b8"), t: T("Taxes", "Impuestos", "Impostos"), appeal: 0, risk: 1 },
-    { id: "housing", icon: E("1f3e0"), t: T("Housing", "Vivienda", "Moradia"), appeal: 1, risk: 1 },
-    { id: "jobs", icon: E("1f4bc"), t: T("Employment", "Empleo", "Emprego"), appeal: 2, risk: 0 },
-    { id: "rights", icon: E("2696-fe0f"), t: T("Civil Rights", "Derechos Civiles", "Direitos Civis"), appeal: 1, risk: 1 },
+    { id: "environment", icon: E("1f30d"), t: T(FL_I18N.L("POLITICIAN_ENVIRONMENT"), L("POLITICIAN_MEDIO_AMBIENTE"), L("POLITICIAN_MEIO_AMBIENTE")), appeal: 1, risk: 1 },
+    { id: "crime", icon: E("1f6a8"), t: T(FL_I18N.L("SETUP_AND_CRIME"), FL_I18N.L("POLITICIAN_CRIMEN"), FL_I18N.L("SETUP_AND_CRIME")), appeal: 2, risk: 0 },
+    { id: "corruption", icon: E("1f4b0"), t: T(FL_I18N.L("DIRECTOR_DATA_CORRUPTION"), "Corrupción", "Corrupção"), appeal: 2, risk: 2 },
+    { id: "economy", icon: E("1f4c8"), t: T(FL_I18N.L("POLITICIAN_ECONOMY"), "Economía", FL_I18N.L("POLITICIAN_ECONOMIA")), appeal: 2, risk: 0 },
+    { id: "education", icon: E("1f3eb"), t: T(FL_I18N.L("SPEND_EVENTS_EDUCATION"), "Educación", "Educação"), appeal: 1, risk: 0 },
+    { id: "healthcare", icon: E("1f3e5"), t: T(FL_I18N.L("HEALTH_AND_HEALTHCARE"), FL_I18N.L("POLITICIAN_SANIDAD"), "Saúde"), appeal: 1, risk: 0 },
+    { id: "immigration", icon: E("1f6c2"), t: T(FL_I18N.L("POLITICIAN_IMMIGRATION"), "Inmigración", "Imigração"), appeal: 1, risk: 2 },
+    { id: "infrastructure", icon: E("1f309"), t: T(FL_I18N.L("POLITICIAN_INFRASTRUCTURE"), FL_I18N.L("POLITICIAN_INFRAESTRUCTURA"), FL_I18N.L("POLITICIAN_INFRAESTRUTURA")), appeal: 1, risk: 0 },
+    { id: "taxes", icon: E("1f4b8"), t: T(FL_I18N.L("SPEND_EVENTS_TAXES"), FL_I18N.L("POLITICIAN_IMPUESTOS"), FL_I18N.L("POLITICIAN_IMPOSTOS")), appeal: 0, risk: 1 },
+    { id: "housing", icon: E("1f3e0"), t: T(FL_I18N.L("POLITICIAN_HOUSING"), FL_I18N.L("POLITICIAN_VIVIENDA"), FL_I18N.L("POLITICIAN_MORADIA")), appeal: 1, risk: 1 },
+    { id: "jobs", icon: E("1f4bc"), t: T(FL_I18N.L("POLITICIAN_EMPLOYMENT"), FL_I18N.L("POLITICIAN_EMPLEO"), FL_I18N.L("POLITICIAN_EMPREGO")), appeal: 2, risk: 0 },
+    { id: "rights", icon: E("2696-fe0f"), t: T(L("POLITICIAN_CIVIL_RIGHTS"), L("POLITICIAN_DERECHOS_CIVILES"), L("POLITICIAN_DIREITOS_CIVIS")), appeal: 1, risk: 1 },
   ];
-  const topicRows = (topic) => (topic ? [[T("Topic", "Tema", "Tema"), topic.t]] : []);
+  const topicRows = (topic) => (topic ? [[T(FL_I18N.L("POLITICIAN_TOPIC"), FL_I18N.L("POLITICIAN_TEMA"), FL_I18N.L("POLITICIAN_TEMA")), topic.t]] : []);
   const appealOf = (topic) => (topic ? topic.appeal || 0 : 0);
   const riskOf = (topic) => (topic ? topic.risk || 0 : 0);
   const campaignLabel = (p) => {
     const name = String(p.campaignName || "").trim();
     if (name) return name;
     const full = `${state.first || ""} ${typeof SURNAME !== "undefined" ? SURNAME : ""}`.trim();
-    return full || T("My Campaign", "Mi campaña", "Minha campanha");
+    return full || T(L("POLITICIAN_MY_CAMPAIGN"), L("POLITICIAN_MI_CAMPAN_A"), L("POLITICIAN_MINHA_CAMPANHA"));
   };
 
   // ---------------------------------------------------------------- la escalera
   // pay = salario anual de referencia (se ajusta con wage() del juego).
   const OFFICES = [
     {
-      t: T("School Board Member", "Miembro de la Junta Escolar", "Membro do Conselho Escolar"),
+      t: T(L("POLITICIAN_SCHOOL_BOARD_MEMBER"), L("POLITICIAN_MIEMBRO_DE_LA_JUNTA_ESCOLAR"), L("POLITICIAN_MEMBRO_DO_CONSELHO_ESCOLAR")),
       icon: E("1f3eb"),
       pay: 18000,
       term: 4,
@@ -86,20 +86,20 @@
       fundBase: 5000,
       campaignCost: 1200,
       minApproval: 40,
-      emp: T("School District", "Distrito Escolar", "Distrito Escolar"),
+      emp: T(L("JOBS_SCHOOL_DISTRICT"), L("POLITICIAN_DISTRITO_ESCOLAR"), L("POLITICIAN_DISTRITO_ESCOLAR")),
       powers: [
-        T("Set school policy", "Fijar la política escolar", "Definir a política escolar"),
-        T("Approve the curriculum", "Aprobar el currículo", "Aprovar o currículo"),
-        T("Hire the superintendent", "Contratar al superintendente", "Contratar o superintendente"),
+        T(L("POLITICIAN_SET_SCHOOL_POLICY"), L("POLITICIAN_FIJAR_LA_POLI_TICA_ESCOLAR"), L("POLITICIAN_DEFINIR_A_POLI_TICA_ESCOLAR")),
+        T(L("POLITICIAN_APPROVE_THE_CURRICULUM"), L("POLITICIAN_APROBAR_EL_CURRI_CULO"), L("POLITICIAN_APROVAR_O_CURRI_CULO")),
+        T(L("POLITICIAN_HIRE_THE_SUPERINTENDENT"), L("POLITICIAN_CONTRATAR_AL_SUPERINTENDENTE"), L("POLITICIAN_CONTRATAR_O_SUPERINTENDENTE")),
       ],
       about: T(
-        "The first rung. You run the local schools: policy, curriculum, budgets and the superintendent.",
-        "El primer escalón. Manejas las escuelas locales: política, currículo, presupuesto y el superintendente.",
-        "O primeiro degrau. Você comanda as escolas locais: política, currículo, orçamento e o superintendente.",
+        L("POLITICIAN_THE_FIRST_RUNG_YOU_RUN"),
+        L("POLITICIAN_EL_PRIMER_ESCALO_N_MANEJAS"),
+        L("POLITICIAN_O_PRIMEIRO_DEGRAU_VOCE_COMANDA"),
       ),
     },
     {
-      t: T("City Councilor", "Concejal Municipal", "Vereador"),
+      t: T(L("POLITICIAN_CITY_COUNCILOR"), L("POLITICIAN_CONCEJAL_MUNICIPAL"), FL_I18N.L("POLITICIAN_VEREADOR")),
       icon: E("1f3db-fe0f"),
       pay: 45000,
       term: 4,
@@ -110,20 +110,20 @@
       fundBase: 15000,
       campaignCost: 3500,
       minApproval: 42,
-      emp: T("City Hall", "Ayuntamiento", "Prefeitura"),
+      emp: T(L("POLITICIAN_CITY_HALL"), FL_I18N.L("POLITICIAN_AYUNTAMIENTO"), FL_I18N.L("POLITICIAN_PREFEITURA")),
       powers: [
-        T("Pass city ordinances", "Aprobar ordenanzas municipales", "Aprovar ordenanças municipais"),
-        T("Approve the city budget", "Aprobar el presupuesto municipal", "Aprovar o orçamento municipal"),
-        T("Decide zoning", "Decidir la zonificación", "Decidir o zoneamento"),
+        T(L("POLITICIAN_PASS_CITY_ORDINANCES"), L("POLITICIAN_APROBAR_ORDENANZAS_MUNICIPALES"), L("POLITICIAN_APROVAR_ORDENANC_AS_MUNICIPAIS")),
+        T(L("POLITICIAN_APPROVE_THE_CITY_BUDGET"), L("POLITICIAN_APROBAR_EL_PRESUPUESTO_MUNICIPAL"), L("POLITICIAN_APROVAR_O_ORC_AMENTO_MUNICIPAL")),
+        T(L("POLITICIAN_DECIDE_ZONING"), L("POLITICIAN_DECIDIR_LA_ZONIFICACIO_N"), L("POLITICIAN_DECIDIR_O_ZONEAMENTO")),
       ],
       about: T(
-        "You legislate for the city: ordinances, the budget, zoning and oversight of city agencies.",
-        "Legislas para la ciudad: ordenanzas, presupuesto, zonificación y vigilancia de las agencias municipales.",
-        "Você legisla para a cidade: ordenanças, orçamento, zoneamento e fiscalização das agências municipais.",
+        L("POLITICIAN_YOU_LEGISLATE_FOR_THE_CITY"),
+        L("POLITICIAN_LEGISLAS_PARA_LA_CIUDAD_ORDENANZAS"),
+        L("POLITICIAN_VOCE_LEGISLA_PARA_A_CIDADE"),
       ),
     },
     {
-      t: T("Mayor", "Alcalde", "Prefeito"),
+      t: T(FL_I18N.L("JOBS_MAYOR"), FL_I18N.L("POLITICIAN_ALCALDE"), FL_I18N.L("POLITICIAN_PREFEITO")),
       icon: E("1f3db-fe0f"),
       pay: 90000,
       term: 4,
@@ -134,21 +134,21 @@
       fundBase: 40000,
       campaignCost: 10000,
       minApproval: 45,
-      emp: T("City Hall", "Ayuntamiento", "Prefeitura"),
+      emp: T(L("POLITICIAN_CITY_HALL"), FL_I18N.L("POLITICIAN_AYUNTAMIENTO"), FL_I18N.L("POLITICIAN_PREFEITURA")),
       powers: [
-        T("Veto ordinances", "Vetar ordenanzas", "Vetar ordenanças"),
-        T("Issue executive orders", "Emitir órdenes ejecutivas", "Emitir ordens executivas"),
-        T("Appoint city officials", "Nombrar funcionarios municipales", "Nomear funcionários municipais"),
-        T("Run the city budget", "Manejar el presupuesto municipal", "Comandar o orçamento municipal"),
+        T(L("POLITICIAN_VETO_ORDINANCES"), L("POLITICIAN_VETAR_ORDENANZAS"), L("POLITICIAN_VETAR_ORDENANC_AS")),
+        T(L("POLITICIAN_ISSUE_EXECUTIVE_ORDERS"), L("POLITICIAN_EMITIR_O_RDENES_EJECUTIVAS"), L("POLITICIAN_EMITIR_ORDENS_EXECUTIVAS")),
+        T(L("POLITICIAN_APPOINT_CITY_OFFICIALS"), L("POLITICIAN_NOMBRAR_FUNCIONARIOS_MUNICIPALES"), L("POLITICIAN_NOMEAR_FUNCIONA_RIOS_MUNICIPAIS")),
+        T(L("POLITICIAN_RUN_THE_CITY_BUDGET"), L("POLITICIAN_MANEJAR_EL_PRESUPUESTO_MUNICIPAL"), L("POLITICIAN_COMANDAR_O_ORC_AMENTO_MUNICIPAL")),
       ],
       about: T(
-        "The city's chief executive. You veto laws, issue orders, appoint officials and run the budget.",
-        "El jefe ejecutivo de la ciudad. Vetas leyes, emites órdenes, nombras funcionarios y manejas el presupuesto.",
-        "O chefe executivo da cidade. Você veta leis, emite ordens, nomeia funcionários e comanda o orçamento.",
+        L("POLITICIAN_THE_CITY_S_CHIEF_EXECUTIVE"),
+        L("POLITICIAN_EL_JEFE_EJECUTIVO_DE_LA"),
+        L("POLITICIAN_O_CHEFE_EXECUTIVO_DA_CIDADE"),
       ),
     },
     {
-      t: T("State Representative", "Representante Estatal", "Deputado Estadual"),
+      t: T(L("POLITICIAN_STATE_REPRESENTATIVE"), L("POLITICIAN_REPRESENTANTE_ESTATAL"), L("POLITICIAN_DEPUTADO_ESTADUAL")),
       icon: E("1f4dc"),
       pay: 70000,
       term: 2,
@@ -159,20 +159,20 @@
       fundBase: 25000,
       campaignCost: 6000,
       minApproval: 44,
-      emp: T("State Assembly", "Asamblea Estatal", "Assembleia Estadual"),
+      emp: T(L("POLITICIAN_STATE_ASSEMBLY"), L("POLITICIAN_ASAMBLEA_ESTATAL"), L("POLITICIAN_ASSEMBLEIA_ESTADUAL")),
       powers: [
-        T("File state bills", "Presentar proyectos estatales", "Apresentar projetos estaduais"),
-        T("Vote on state laws", "Votar las leyes estatales", "Votar as leis estaduais"),
-        T("Serve on committees", "Trabajar en comisiones", "Atuar em comissões"),
+        T(L("POLITICIAN_FILE_STATE_BILLS"), L("POLITICIAN_PRESENTAR_PROYECTOS_ESTATALES"), L("POLITICIAN_APRESENTAR_PROJETOS_ESTADUAIS")),
+        T(L("POLITICIAN_VOTE_ON_STATE_LAWS"), L("POLITICIAN_VOTAR_LAS_LEYES_ESTATALES"), L("POLITICIAN_VOTAR_AS_LEIS_ESTADUAIS")),
+        T(L("POLITICIAN_SERVE_ON_COMMITTEES"), L("POLITICIAN_TRABAJAR_EN_COMISIONES"), L("POLITICIAN_ATUAR_EM_COMISSO_ES")),
       ],
       about: T(
-        "A state legislator. You file bills, vote on laws and use committees to shape the state budget.",
-        "Legislador estatal. Presentas proyectos, votas leyes y usas las comisiones para moldear el presupuesto estatal.",
-        "Legislador estadual. Você apresenta projetos, vota leis e usa comissões para moldar o orçamento estadual.",
+        L("POLITICIAN_A_STATE_LEGISLATOR_YOU_FILE"),
+        L("POLITICIAN_LEGISLADOR_ESTATAL_PRESENTAS_PROYECTOS_VOTAS"),
+        L("POLITICIAN_LEGISLADOR_ESTADUAL_VOCE_APRESENTA_PROJETOS"),
       ),
     },
     {
-      t: T("State Senator", "Senador Estatal", "Senador Estadual"),
+      t: T(L("POLITICIAN_STATE_SENATOR"), L("POLITICIAN_SENADOR_ESTATAL"), L("POLITICIAN_SENADOR_ESTADUAL")),
       icon: E("1f4dc"),
       pay: 95000,
       term: 4,
@@ -183,21 +183,21 @@
       fundBase: 50000,
       campaignCost: 15000,
       minApproval: 46,
-      emp: T("State Senate", "Senado Estatal", "Senado Estadual"),
+      emp: T(L("POLITICIAN_STATE_SENATE"), L("POLITICIAN_SENADO_ESTATAL"), L("POLITICIAN_SENADO_ESTADUAL")),
       powers: [
-        T("File state bills", "Presentar proyectos estatales", "Apresentar projetos estaduais"),
-        T("Vote on state laws", "Votar las leyes estatales", "Votar as leis estaduais"),
-        T("Confirm appointments", "Confirmar nombramientos", "Confirmar nomeações"),
-        T("Filibuster", "Hacer filibusterismo", "Fazer obstrução"),
+        T(L("POLITICIAN_FILE_STATE_BILLS"), L("POLITICIAN_PRESENTAR_PROYECTOS_ESTATALES"), L("POLITICIAN_APRESENTAR_PROJETOS_ESTADUAIS")),
+        T(L("POLITICIAN_VOTE_ON_STATE_LAWS"), L("POLITICIAN_VOTAR_LAS_LEYES_ESTATALES"), L("POLITICIAN_VOTAR_AS_LEIS_ESTADUAIS")),
+        T(L("POLITICIAN_CONFIRM_APPOINTMENTS"), L("POLITICIAN_CONFIRMAR_NOMBRAMIENTOS"), L("POLITICIAN_CONFIRMAR_NOMEAC_O_ES")),
+        T(FL_I18N.L("POLITICIAN_FILIBUSTER"), L("POLITICIAN_HACER_FILIBUSTERISMO"), L("POLITICIAN_FAZER_OBSTRUC_A_O")),
       ],
       about: T(
-        "The upper chamber of the state. You write laws, confirm appointments and can filibuster.",
-        "La cámara alta del estado. Escribes leyes, confirmas nombramientos y puedes hacer filibusterismo.",
-        "A câmara alta do estado. Você escreve leis, confirma nomeações e pode fazer obstrução.",
+        L("POLITICIAN_THE_UPPER_CHAMBER_OF_THE"),
+        L("POLITICIAN_LA_CA_MARA_ALTA_DEL"),
+        L("POLITICIAN_A_CA_MARA_ALTA_DO"),
       ),
     },
     {
-      t: T("Governor", "Gobernador", "Governador"),
+      t: T(FL_I18N.L("JOBS_GOVERNOR"), FL_I18N.L("POLITICIAN_GOBERNADOR"), FL_I18N.L("POLITICIAN_GOVERNADOR")),
       icon: E("1f3db-fe0f"),
       pay: 160000,
       term: 4,
@@ -208,21 +208,21 @@
       fundBase: 120000,
       campaignCost: 40000,
       minApproval: 48,
-      emp: T("State Capitol", "Capitolio Estatal", "Capitólio Estadual"),
+      emp: T(L("POLITICIAN_STATE_CAPITOL"), L("POLITICIAN_CAPITOLIO_ESTATAL"), L("POLITICIAN_CAPITO_LIO_ESTADUAL")),
       powers: [
-        T("Veto state bills", "Vetar proyectos estatales", "Vetar projetos estaduais"),
-        T("Issue executive orders", "Emitir órdenes ejecutivas", "Emitir ordens executivas"),
-        T("Pardon convicts", "Indultar convictos", "Indultar condenados"),
-        T("Appoint judges", "Nombrar jueces", "Nomear juízes"),
+        T(L("POLITICIAN_VETO_STATE_BILLS"), L("POLITICIAN_VETAR_PROYECTOS_ESTATALES"), L("POLITICIAN_VETAR_PROJETOS_ESTADUAIS")),
+        T(L("POLITICIAN_ISSUE_EXECUTIVE_ORDERS"), L("POLITICIAN_EMITIR_O_RDENES_EJECUTIVAS"), L("POLITICIAN_EMITIR_ORDENS_EXECUTIVAS")),
+        T(L("POLITICIAN_PARDON_CONVICTS"), L("POLITICIAN_INDULTAR_CONVICTOS"), L("POLITICIAN_INDULTAR_CONDENADOS")),
+        T(L("POLITICIAN_APPOINT_JUDGES"), L("POLITICIAN_NOMBRAR_JUECES"), L("POLITICIAN_NOMEAR_JUI_ZES")),
       ],
       about: T(
-        "You run the state: veto bills, issue orders, command the budget, pardon convicts and appoint judges.",
-        "Manejas el estado: vetas proyectos, emites órdenes, comandos el presupuesto, indultas convictos y nombras jueces.",
-        "Você comanda o estado: veta projetos, emite ordens, comanda o orçamento, indulta condenados e nomeia juízes.",
+        L("POLITICIAN_YOU_RUN_THE_STATE_VETO"),
+        L("POLITICIAN_MANEJAS_EL_ESTADO_VETAS_PROYECTOS"),
+        L("POLITICIAN_VOCE_COMANDA_O_ESTADO_VETA"),
       ),
     },
     {
-      t: T("U.S. Representative", "Representante Federal", "Deputado Federal"),
+      t: T(L("POLITICIAN_U_S_REPRESENTATIVE"), L("POLITICIAN_REPRESENTANTE_FEDERAL"), L("POLITICIAN_DEPUTADO_FEDERAL")),
       icon: E("1f5f3-fe0f"),
       pay: 174000,
       term: 2,
@@ -233,21 +233,21 @@
       fundBase: 90000,
       campaignCost: 25000,
       minApproval: 46,
-      emp: T("U.S. House", "Cámara de Representantes", "Câmara dos Deputados"),
+      emp: T(L("POLITICIAN_U_S_HOUSE"), L("POLITICIAN_CA_MARA_DE_REPRESENTANTES"), L("POLITICIAN_CA_MARA_DOS_DEPUTADOS")),
       powers: [
-        T("File federal bills", "Presentar proyectos federales", "Apresentar projetos federais"),
-        T("Vote on federal laws", "Votar las leyes federales", "Votar as leis federais"),
-        T("Serve on committees", "Trabajar en comisiones", "Atuar em comissões"),
-        T("Vote on impeachment", "Votar el impeachment", "Votar o impeachment"),
+        T(L("POLITICIAN_FILE_FEDERAL_BILLS"), L("POLITICIAN_PRESENTAR_PROYECTOS_FEDERALES"), L("POLITICIAN_APRESENTAR_PROJETOS_FEDERAIS")),
+        T(L("POLITICIAN_VOTE_ON_FEDERAL_LAWS"), L("POLITICIAN_VOTAR_LAS_LEYES_FEDERALES"), L("POLITICIAN_VOTAR_AS_LEIS_FEDERAIS")),
+        T(L("POLITICIAN_SERVE_ON_COMMITTEES"), L("POLITICIAN_TRABAJAR_EN_COMISIONES"), L("POLITICIAN_ATUAR_EM_COMISSO_ES")),
+        T(L("POLITICIAN_VOTE_ON_IMPEACHMENT"), L("POLITICIAN_VOTAR_EL_IMPEACHMENT"), L("POLITICIAN_VOTAR_O_IMPEACHMENT")),
       ],
       about: T(
-        "A seat in the federal House. You write federal laws, control the budget and can impeach officials.",
-        "Un escaño en la Cámara federal. Escribes leyes federales, controlas el presupuesto y puedes destituir funcionarios.",
-        "Uma cadeira na Câmara federal. Você escreve leis federais, controla o orçamento e pode impugnar autoridades.",
+        L("POLITICIAN_A_SEAT_IN_THE_FEDERAL"),
+        L("POLITICIAN_UN_ESCAN_O_EN_LA"),
+        L("POLITICIAN_UMA_CADEIRA_NA_CA_MARA"),
       ),
     },
     {
-      t: T("U.S. Senator", "Senador Federal", "Senador Federal"),
+      t: T(L("POLITICIAN_U_S_SENATOR"), L("POLITICIAN_SENADOR_FEDERAL"), L("POLITICIAN_SENADOR_FEDERAL")),
       icon: E("1f5f3-fe0f"),
       pay: 174000,
       term: 6,
@@ -258,21 +258,21 @@
       fundBase: 200000,
       campaignCost: 60000,
       minApproval: 48,
-      emp: T("U.S. Senate", "Senado Federal", "Senado Federal"),
+      emp: T(L("POLITICIAN_U_S_SENATE"), L("POLITICIAN_SENADO_FEDERAL"), L("POLITICIAN_SENADO_FEDERAL")),
       powers: [
-        T("File federal bills", "Presentar proyectos federales", "Apresentar projetos federais"),
-        T("Vote on federal laws", "Votar las leyes federales", "Votar as leis federais"),
-        T("Confirm judges and cabinet picks", "Confirmar jueces y ministros", "Confirmar juízes e ministros"),
-        T("Filibuster", "Hacer filibusterismo", "Fazer obstrução"),
+        T(L("POLITICIAN_FILE_FEDERAL_BILLS"), L("POLITICIAN_PRESENTAR_PROYECTOS_FEDERALES"), L("POLITICIAN_APRESENTAR_PROJETOS_FEDERAIS")),
+        T(L("POLITICIAN_VOTE_ON_FEDERAL_LAWS"), L("POLITICIAN_VOTAR_LAS_LEYES_FEDERALES"), L("POLITICIAN_VOTAR_AS_LEIS_FEDERAIS")),
+        T(L("POLITICIAN_CONFIRM_JUDGES_AND_CABINET_PICKS"), L("POLITICIAN_CONFIRMAR_JUECES_Y_MINISTROS"), L("POLITICIAN_CONFIRMAR_JUI_ZES_E_MINISTROS")),
+        T(FL_I18N.L("POLITICIAN_FILIBUSTER"), L("POLITICIAN_HACER_FILIBUSTERISMO"), L("POLITICIAN_FAZER_OBSTRUC_A_O")),
       ],
       about: T(
-        "The upper chamber of Congress. You confirm judges, ratify treaties, write laws and can filibuster.",
-        "La cámara alta del Congreso. Confirmas jueces, ratificas tratados, escribes leyes y puedes hacer filibusterismo.",
-        "A câmara alta do Congresso. Você confirma juízes, ratifica tratados, escreve leis e pode fazer obstrução.",
+        L("POLITICIAN_THE_UPPER_CHAMBER_OF_CONGRESS"),
+        L("POLITICIAN_LA_CA_MARA_ALTA_DEL_2"),
+        L("POLITICIAN_A_CA_MARA_ALTA_DO_2"),
       ),
     },
     {
-      t: T("President", "Presidente", "Presidente"),
+      t: T(FL_I18N.L("JOBS_PRESIDENT"), FL_I18N.L("POLITICIAN_PRESIDENTE"), FL_I18N.L("POLITICIAN_PRESIDENTE")),
       icon: E("1f454"),
       pay: 400000,
       term: 4,
@@ -283,18 +283,18 @@
       fundBase: 500000,
       campaignCost: 150000,
       minApproval: 50,
-      emp: T("The White House", "La Casa Blanca", "A Casa Branca"),
+      emp: T(L("POLITICIAN_THE_WHITE_HOUSE"), L("POLITICIAN_LA_CASA_BLANCA"), L("POLITICIAN_A_CASA_BRANCA")),
       powers: [
-        T("Veto federal bills", "Vetar proyectos federales", "Vetar projetos federais"),
-        T("Issue executive orders", "Emitir órdenes ejecutivas", "Emitir ordens executivas"),
-        T("Pardon convicts", "Indultar convictos", "Indultar condenados"),
-        T("Appoint Supreme Court justices", "Nombrar jueces de la Corte Suprema", "Nomear juízes da Suprema Corte"),
-        T("Give the State of the Union", "Dar el Estado de la Unión", "Fazer o Discurso do Estado da União"),
+        T(L("POLITICIAN_VETO_FEDERAL_BILLS"), L("POLITICIAN_VETAR_PROYECTOS_FEDERALES"), L("POLITICIAN_VETAR_PROJETOS_FEDERAIS")),
+        T(L("POLITICIAN_ISSUE_EXECUTIVE_ORDERS"), L("POLITICIAN_EMITIR_O_RDENES_EJECUTIVAS"), L("POLITICIAN_EMITIR_ORDENS_EXECUTIVAS")),
+        T(L("POLITICIAN_PARDON_CONVICTS"), L("POLITICIAN_INDULTAR_CONVICTOS"), L("POLITICIAN_INDULTAR_CONDENADOS")),
+        T(L("POLITICIAN_APPOINT_SUPREME_COURT_JUSTICES"), L("POLITICIAN_NOMBRAR_JUECES_DE_LA_CORTE"), L("POLITICIAN_NOMEAR_JUI_ZES_DA_SUPREMA")),
+        T(L("POLITICIAN_GIVE_THE_STATE_OF_THE"), L("POLITICIAN_DAR_EL_ESTADO_DE_LA"), L("POLITICIAN_FAZER_O_DISCURSO_DO_ESTADO")),
       ],
       about: T(
-        "The highest office. You sign or veto laws, issue orders, pardon convicts, appoint justices and command the armed forces.",
-        "El cargo más alto. Firmas o vetas leyes, emites órdenes, indultas convictos, nombras jueces y comandos las fuerzas armadas.",
-        "O cargo mais alto. Você assina ou veta leis, emite ordens, indulta condenados, nomeia juízes e comanda as forças armadas.",
+        L("POLITICIAN_THE_HIGHEST_OFFICE_YOU_SIGN"),
+        L("POLITICIAN_EL_CARGO_MA_S_ALTO"),
+        L("POLITICIAN_O_CARGO_MAIS_ALTO_VOCE"),
       ),
     },
   ];
@@ -360,33 +360,33 @@
       const m = Math.round(f.money);
       state.money += m;
       if (m > 0 && typeof chaChing === "function") chaChing();
-      rows.push([T("Money", "Dinero", "Dinheiro"), `${m > 0 ? "+" : "-"}${money(Math.abs(m))}`]);
+      rows.push([T(FL_I18N.L("RELATIONSHIPS_AND_MONEY_2"), FL_I18N.L("ARMS_EVENTS_DINERO"), FL_I18N.L("ARMS_EVENTS_DINHEIRO")), `${m > 0 ? "+" : "-"}${money(Math.abs(m))}`]);
     }
     if (f.funds) {
       const before = p.funds || 0;
       p.funds = Math.max(0, before + f.funds);
       const d = p.funds - before;
-      if (d) rows.push([T("Campaign funds", "Fondos de campaña", "Fundos de campanha"), `${d > 0 ? "+" : "-"}${money(Math.abs(d))}`]);
+      if (d) rows.push([T(L("POLITICIAN_CAMPAIGN_FUNDS"), L("POLITICIAN_FONDOS_DE_CAMPAN_A"), L("POLITICIAN_FUNDOS_DE_CAMPANHA")), `${d > 0 ? "+" : "-"}${money(Math.abs(d))}`]);
     }
     if (f.approval) {
       const before = p.approval;
       p.approval = clampN(p.approval + f.approval, 0, 100);
-      if (p.approval !== before) rows.push([T("Approval", "Aprobación", "Aprovação"), `${sign(p.approval - before)}%`]);
+      if (p.approval !== before) rows.push([T(FL_I18N.L("CHURCH_APPROVAL"), "Aprobación", "Aprovação"), `${sign(p.approval - before)}%`]);
     }
     if (f.happiness) {
       const before = state.stats.Happiness ?? 50;
       state.stats.Happiness = clampN(before + f.happiness, 0, 100);
-      if (state.stats.Happiness !== before) rows.push([T("Happiness", "Felicidad", "Felicidade"), sign(state.stats.Happiness - before)]);
+      if (state.stats.Happiness !== before) rows.push([T(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), FL_I18N.L("ARMS_EVENTS_FELICIDAD"), FL_I18N.L("ARMS_EVENTS_FELICIDADE")), sign(state.stats.Happiness - before)]);
       if (typeof renderStats === "function") renderStats();
     }
     if (f.laws) {
       p.laws = (p.laws || 0) + f.laws;
-      rows.push([T("Laws passed", "Leyes aprobadas", "Leis aprovadas"), p.laws]);
+      rows.push([T(L("POLITICIAN_LAWS_PASSED"), L("POLITICIAN_LEYES_APROBADAS"), L("POLITICIAN_LEIS_APROVADAS")), p.laws]);
       if (f.lawTitle) recordHistory(p, "law", f.lawTitle, f.lawDetail);
     }
     if (f.bills) {
       p.bills = (p.bills || 0) + f.bills;
-      rows.push([T("Bills filed", "Proyectos presentados", "Projetos apresentados"), p.bills]);
+      rows.push([T(L("POLITICIAN_BILLS_FILED"), L("POLITICIAN_PROYECTOS_PRESENTADOS"), L("POLITICIAN_PROJETOS_APRESENTADOS")), p.bills]);
     }
     return rows;
   }
@@ -398,7 +398,7 @@
       title,
       lead,
       rows,
-      choices: [[T("OK", "Listo", "Certo"), after || openPolitics]],
+      choices: [[T("OK", FL_I18N.L("GOLIVE_LISTO"), FL_I18N.L("POLITICIAN_CERTO")), after || openPolitics]],
     });
   }
 
@@ -408,9 +408,9 @@
     jCard({
       tag: CAREER,
       iconSrc: a.icon,
-      title: T("Choose a Topic", "Elige un tema", "Escolha um tema"),
-      lead: a.ask || T("What will you focus on?", "¿En qué te vas a enfocar?", "Em que você vai se concentrar?"),
-      rows: [[T("Action", "Acción", "Ação"), a.t]],
+      title: T(L("POLITICIAN_CHOOSE_A_TOPIC"), L("POLITICIAN_ELIGE_UN_TEMA"), L("POLITICIAN_ESCOLHA_UM_TEMA")),
+      lead: a.ask || T(L("POLITICIAN_WHAT_WILL_YOU_FOCUS_ON"), L("POLITICIAN_EN_QUE_TE_VAS_A"), L("POLITICIAN_EM_QUE_VOCE_VAI_SE")),
+      rows: [[T(FL_I18N.L("RELATIONSHIPS_AND_ACTION"), "Acción", "Ação"), a.t]],
       choices: topics.map((topic) => [
         topic.t,
         () => {
@@ -426,11 +426,11 @@
     const current = campaignLabel(p);
     ev.innerHTML =
       `<div class="jm-tag" style="margin-top:12px">${CAREER}</div>` +
-      `<h4><img src="${ICON}" alt=""><span>${T("Name Your Campaign", "Ponle nombre a tu campaña", "Dê um nome à sua campanha")}</span></h4>` +
-      `<div class="lead">${T("This is the name voters will see on the ballot and in the news.", "Este es el nombre que los votantes verán en la papeleta y en las noticias.", "Este é o nome que os eleitores verão na cédula e nas notícias.")}</div>` +
-      `<label class="hr-lab">${T("Campaign name:", "Nombre de la campaña:", "Nome da campanha:")}</label>` +
+      `<h4><img src="${ICON}" alt=""><span>${T(L("POLITICIAN_NAME_YOUR_CAMPAIGN"), L("POLITICIAN_PONLE_NOMBRE_A_TU_CAMPAN"), L("POLITICIAN_DE_UM_NOME_A_SUA"))}</span></h4>` +
+      `<div class="lead">${T(L("POLITICIAN_THIS_IS_THE_NAME_VOTERS"), L("POLITICIAN_ESTE_ES_EL_NOMBRE_QUE"), L("POLITICIAN_ESTE_E_O_NOME_QUE"))}</div>` +
+      `<label class="hr-lab">${T(L("POLITICIAN_CAMPAIGN_NAME"), L("POLITICIAN_NOMBRE_DE_LA_CAMPAN_A"), L("POLITICIAN_NOME_DA_CAMPANHA"))}</label>` +
       `<div class="hr-sel"><input id="pCampName" maxlength="32" autocomplete="off" spellcheck="false" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #c8d1dc;font:inherit;color:#24313f"></div>` +
-      `<button class="jm-apply ev-btn" id="pCampGo">${T("Use this name", "Usar este nombre", "Usar este nome")}</button>`;
+      `<button class="jm-apply ev-btn" id="pCampGo">${T(L("POLITICIAN_USE_THIS_NAME"), L("POLITICIAN_USAR_ESTE_NOMBRE"), L("POLITICIAN_USAR_ESTE_NOME"))}</button>`;
     ev.style.overflow = "visible";
     evWrap.classList.add("open");
     const input = document.getElementById("pCampName");
@@ -457,31 +457,31 @@
 
   function selfFundCard(p) {
     const max = Math.max(0, Math.floor(state.money || 0));
-    if (max <= 0) return notice(CAREER, T("You don't have any personal money to put into the campaign.", "No tienes dinero personal para poner en la campaña.", "Você não tem dinheiro pessoal para colocar na campanha."), null, true);
+    if (max <= 0) return notice(CAREER, T(L("POLITICIAN_YOU_DON_T_HAVE_ANY"), L("POLITICIAN_NO_TIENES_DINERO_PERSONAL_PARA"), L("POLITICIAN_VOCE_NA_O_TEM_DINHEIRO")), null, true);
     const amounts = [500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000].filter((n) => n < max);
     amounts.push(max);
     const opts = [...new Set(amounts)].sort((a, b) => a - b);
     socSelCard({
       tag: CAREER,
       icon: ICON,
-      title: T("Add Personal Funds", "Añadir fondos personales", "Adicionar fundos pessoais"),
-      lead: `${T("Personal money", "Dinero personal", "Dinheiro pessoal")}: ${money(max)}`,
-      label: T("Amount to transfer:", "Cantidad a transferir:", "Valor a transferir:"),
+      title: T(L("POLITICIAN_ADD_PERSONAL_FUNDS"), L("POLITICIAN_AN_ADIR_FONDOS_PERSONALES"), L("POLITICIAN_ADICIONAR_FUNDOS_PESSOAIS")),
+      lead: `${T(L("POLITICIAN_PERSONAL_MONEY"), L("POLITICIAN_DINERO_PERSONAL"), L("POLITICIAN_DINHEIRO_PESSOAL"))}: ${money(max)}`,
+      label: T(L("POLITICIAN_AMOUNT_TO_TRANSFER"), L("POLITICIAN_CANTIDAD_A_TRANSFERIR"), L("POLITICIAN_VALOR_A_TRANSFERIR")),
       opts: opts.map((n) => money(n)),
-      btn: T("Transfer to campaign", "Transferir a la campaña", "Transferir para a campanha"),
+      btn: T(L("POLITICIAN_TRANSFER_TO_CAMPAIGN"), L("POLITICIAN_TRANSFERIR_A_LA_CAMPAN_A"), L("POLITICIAN_TRANSFERIR_PARA_A_CAMPANHA")),
       onGo: (i) => {
         const amount = opts[i] || 0;
-        if (amount <= 0 || amount > (state.money || 0)) return notice(CAREER, T("You don't have that much personal money.", "No tienes tanto dinero personal.", "Você não tem tanto dinheiro pessoal."), null, true);
+        if (amount <= 0 || amount > (state.money || 0)) return notice(CAREER, T(L("POLITICIAN_YOU_DON_T_HAVE_THAT"), L("POLITICIAN_NO_TIENES_TANTO_DINERO_PERSONAL"), L("POLITICIAN_VOCE_NA_O_TEM_TANTO")), null, true);
         const rows = fx(p, { money: -amount, funds: amount });
-        card(T("Campaign Funded", "Campaña financiada", "Campanha financiada"), T("You moved your own money into the campaign.", "Moviste tu propio dinero a la campaña.", "Você moveu seu próprio dinheiro para a campanha."), rows);
+        card(T(L("POLITICIAN_CAMPAIGN_FUNDED"), L("POLITICIAN_CAMPAN_A_FINANCIADA"), L("POLITICIAN_CAMPANHA_FINANCIADA")), T(L("POLITICIAN_YOU_MOVED_YOUR_OWN_MONEY"), L("POLITICIAN_MOVISTE_TU_PROPIO_DINERO_A"), L("POLITICIAN_VOCE_MOVEU_SEU_PRO_PRIO")), rows);
       },
     });
   }
 
   // ---------------------------------------------------------------- elecciones
   function opponent(p) {
-    const first = ["Alan", "Barbara", "Curtis", "Diana", "Edward", "Gloria", "Harold", "Irene", "James", "Karen", "Louis", "Martha", "Norman", "Olivia", "Peter", "Rosa", "Samuel", "Teresa", "Victor", "Wendy"];
-    const last = ["Bennett", "Caldwell", "Dalton", "Everett", "Foster", "Gaines", "Holloway", "Ingram", "Jennings", "Keller", "Lawson", "Mercer", "Norris", "Osborne", "Pruitt", "Quintero", "Reeves", "Sutton", "Thornton", "Vargas"];
+    const first = [FL_I18N.L("POLITICIAN_ALAN"), FL_I18N.L("POLITICIAN_BARBARA"), FL_I18N.L("GANG_CURTIS"), FL_I18N.L("POLITICIAN_DIANA"), FL_I18N.L("BUSINESSES_AND_EDWARD"), FL_I18N.L("SPIRITS_AND_GLORIA"), FL_I18N.L("MENUS_AND_HAROLD"), FL_I18N.L("POLITICIAN_IRENE"), FL_I18N.L("BUSINESSES_AND_JAMES"), FL_I18N.L("POLITICIAN_KAREN"), FL_I18N.L("POLITICIAN_LOUIS"), FL_I18N.L("BUSINESSES_AND_MARTHA"), FL_I18N.L("POLITICIAN_NORMAN"), FL_I18N.L("POLITICIAN_OLIVIA"), FL_I18N.L("BUSINESSES_AND_PETER"), FL_I18N.L("MAFIA_ROSA"), FL_I18N.L("BUSINESSES_AND_SAMUEL"), FL_I18N.L("MAFIA_TERESA"), FL_I18N.L("GANG_VICTOR"), FL_I18N.L("POLITICIAN_WENDY")];
+    const last = [FL_I18N.L("SIM_SWAPPING_BENNETT"), FL_I18N.L("POLITICIAN_CALDWELL"), FL_I18N.L("POLITICIAN_DALTON"), FL_I18N.L("POLITICIAN_EVERETT"), FL_I18N.L("LANDLORD_FOSTER"), FL_I18N.L("POLITICIAN_GAINES"), FL_I18N.L("VAMPIRE_HOLLOWAY"), FL_I18N.L("POLITICIAN_INGRAM"), FL_I18N.L("POLITICIAN_JENNINGS"), FL_I18N.L("POLITICIAN_KELLER"), FL_I18N.L("POLITICIAN_LAWSON"), FL_I18N.L("DIRECTOR_DATA_MERCER"), FL_I18N.L("POLITICIAN_NORRIS"), FL_I18N.L("POLITICIAN_OSBORNE"), FL_I18N.L("FAMILY_DIVORCE_PRUITT"), FL_I18N.L("CARTEL_QUINTERO"), FL_I18N.L("POLITICIAN_REEVES"), FL_I18N.L("POLITICIAN_SUTTON"), FL_I18N.L("POLITICIAN_THORNTON"), FL_I18N.L("CHESS_VARGAS")];
     const party = p.party === 0 ? 1 : p.party === 1 ? 0 : pick([0, 1]);
     return { name: `${pick(first)} ${pick(last)}`, party: PARTIES[party].name };
   }
@@ -513,7 +513,7 @@
     p.yrs = 0;
     state.job = {
       t: o.t,
-      c: "Government",
+      c: FL_I18N.L("JOBS_GOVERNMENT"),
       emp: o.emp,
       pay: officeSalary(o),
       icon: o.icon,
@@ -541,21 +541,21 @@
     const opp = opponent(p);
     const win = share >= 50;
     const rows = [
-      [T("Political office", "Cargo político", "Cargo político"), o.t],
-      [T("Campaign", "Campaña", "Campanha"), esc(campaignLabel(p))],
-      [T("Your share", "Tu porcentaje", "Sua porcentagem"), `${share}%`],
-      [T("Opponent", "Rival", "Rival"), `${opp.name} (${opp.party})`],
-      [T("Opponent share", "Porcentaje del rival", "Porcentagem do rival"), `${100 - share}%`],
+      [T(L("POLITICIAN_POLITICAL_OFFICE"), L("POLITICIAN_CARGO_POLI_TICO"), L("POLITICIAN_CARGO_POLI_TICO")), o.t],
+      [T(FL_I18N.L("POLITICIAN_CAMPAIGN"), "Campaña", FL_I18N.L("POLITICIAN_CAMPANHA")), esc(campaignLabel(p))],
+      [T(L("CARTEL_YOUR_SHARE"), L("POLITICIAN_TU_PORCENTAJE"), L("POLITICIAN_SUA_PORCENTAGEM")), `${share}%`],
+      [T(FL_I18N.L("PENALTY_OPPONENT"), FL_I18N.L("DRIFT_TRACK_RIVAL"), FL_I18N.L("DRIFT_TRACK_RIVAL")), `${opp.name} (${opp.party})`],
+      [T(L("POLITICIAN_OPPONENT_SHARE"), L("POLITICIAN_PORCENTAJE_DEL_RIVAL"), L("POLITICIAN_PORCENTAGEM_DO_RIVAL")), `${100 - share}%`],
     ];
     if (win) {
       takeOffice(p, rank);
-      rows.push([T("Result", "Resultado", "Resultado"), T("You won!", "¡Ganaste!", "Você venceu!")]);
-      say(`${T("I won the election for", "Gané la elección para", "Venci a eleição para")} ${o.t}.`);
+      rows.push([T(FL_I18N.L("BASKETBALL_RESULT"), FL_I18N.L("POLITICIAN_RESULTADO"), FL_I18N.L("POLITICIAN_RESULTADO")), T(L("LIFE_STAGES_YOU_WON"), "¡Ganaste!", L("POLITICIAN_VOCE_VENCEU"))]);
+      say(`${T(L("POLITICIAN_I_WON_THE_ELECTION_FOR"), L("POLITICIAN_GANE_LA_ELECCIO_N_PARA"), L("POLITICIAN_VENCI_A_ELEIC_A_O"))} ${o.t}.`);
     } else {
       leaveOffice(p, "lost");
       p.approval = clampN(p.approval - 6, 0, 100);
-      rows.push([T("Result", "Resultado", "Resultado"), T("You lost.", "Perdiste.", "Você perdeu.")]);
-      say(`${T("I lost the election for", "Perdí la elección para", "Perdi a eleição para")} ${o.t}.`);
+      rows.push([T(FL_I18N.L("BASKETBALL_RESULT"), FL_I18N.L("POLITICIAN_RESULTADO"), FL_I18N.L("POLITICIAN_RESULTADO")), T(L("POLITICIAN_YOU_LOST"), FL_I18N.L("POLITICIAN_PERDISTE"), L("POLITICIAN_VOCE_PERDEU"))]);
+      say(`${T(L("POLITICIAN_I_LOST_THE_ELECTION_FOR"), L("POLITICIAN_PERDI_LA_ELECCIO_N_PARA"), L("POLITICIAN_PERDI_A_ELEIC_A_O"))} ${o.t}.`);
     }
     return { o, share, opp, win, rows };
   }
@@ -564,12 +564,12 @@
     jCard({
       tag: CAREER,
       iconSrc: E("1f5f3-fe0f"),
-      title: T("Election Night", "Noche de Elecciones", "Noite de Eleições"),
+      title: T(L("POLITICIAN_ELECTION_NIGHT"), L("POLITICIAN_NOCHE_DE_ELECCIONES"), L("POLITICIAN_NOITE_DE_ELEIC_O_ES")),
       lead: res.win
-        ? T("The results are in. You won.", "Ya salieron los resultados. Ganaste.", "Os resultados saíram. Você venceu.")
-        : T("The results are in. You lost.", "Ya salieron los resultados. Perdiste.", "Os resultados saíram. Você perdeu."),
+        ? T(L("POLITICIAN_THE_RESULTS_ARE_IN_YOU"), L("POLITICIAN_YA_SALIERON_LOS_RESULTADOS_GANASTE"), L("POLITICIAN_OS_RESULTADOS_SAI_RAM_VOCE"))
+        : T(L("POLITICIAN_THE_RESULTS_ARE_IN_YOU_2"), L("POLITICIAN_YA_SALIERON_LOS_RESULTADOS_PERDISTE"), L("POLITICIAN_OS_RESULTADOS_SAI_RAM_VOCE_2")),
       rows: res.rows,
-      choices: [[T("OK", "Listo", "Certo"), openPolitics]],
+      choices: [[T("OK", FL_I18N.L("GOLIVE_LISTO"), FL_I18N.L("POLITICIAN_CERTO")), openPolitics]],
     });
   }
 
@@ -578,81 +578,81 @@
     {
       id: "speech",
       icon: E("1f3a4"),
-      t: T("Give a Speech", "Dar un discurso", "Fazer um discurso"),
-      s: T("Win over the crowd", "Ganarte al público", "Conquistar o público"),
-      ask: T("What will your speech be about?", "¿Sobre qué va a ser tu discurso?", "Sobre o que será seu discurso?"),
+      t: T(L("POLITICIAN_GIVE_A_SPEECH"), L("POLITICIAN_DAR_UN_DISCURSO"), L("POLITICIAN_FAZER_UM_DISCURSO")),
+      s: T(L("POLITICIAN_WIN_OVER_THE_CROWD"), L("POLITICIAN_GANARTE_AL_PU_BLICO"), L("POLITICIAN_CONQUISTAR_O_PU_BLICO")),
+      ask: T(L("POLITICIAN_WHAT_WILL_YOUR_SPEECH_BE"), L("POLITICIAN_SOBRE_QUE_VA_A_SER"), L("POLITICIAN_SOBRE_O_QUE_SERA_SEU")),
       run(p, o, topic) {
         const bad = rnd() < 0.1 + riskOf(topic) * 0.02;
         if (bad) {
           const rows = [...topicRows(topic), ...fx(p, { approval: -ri(3, 7) })];
-          card(T("A Bad Speech", "Un mal discurso", "Um discurso ruim"), T("You stumbled over your words and the clip went viral for the wrong reason.", "Te trabaste y el clip se hizo viral por la razón equivocada.", "Você tropeçou nas palavras e o clipe viralizou pelo motivo errado."), rows);
+          card(T(L("POLITICIAN_A_BAD_SPEECH"), L("POLITICIAN_UN_MAL_DISCURSO"), L("POLITICIAN_UM_DISCURSO_RUIM")), T(L("POLITICIAN_YOU_STUMBLED_OVER_YOUR_WORDS"), L("POLITICIAN_TE_TRABASTE_Y_EL_CLIP"), L("POLITICIAN_VOCE_TROPEC_OU_NAS_PALAVRAS")), rows);
         } else {
           const rows = [...topicRows(topic), ...fx(p, { approval: ri(2, 6) + appealOf(topic), happiness: 1 })];
-          card(T("Give a Speech", "Dar un discurso", "Fazer um discurso"), T("You gave a strong speech and the room applauded.", "Diste un discurso fuerte y la sala aplaudió.", "Você fez um discurso forte e a sala aplaudiu."), rows);
+          card(T(L("POLITICIAN_GIVE_A_SPEECH"), L("POLITICIAN_DAR_UN_DISCURSO"), L("POLITICIAN_FAZER_UM_DISCURSO")), T(L("POLITICIAN_YOU_GAVE_A_STRONG_SPEECH"), L("POLITICIAN_DISTE_UN_DISCURSO_FUERTE_Y"), L("POLITICIAN_VOCE_FEZ_UM_DISCURSO_FORTE")), rows);
         }
       },
     },
     {
       id: "townhall",
       icon: E("1f91d"),
-      t: T("Town Hall", "Audiencia pública", "Assembleia pública"),
-      s: T("Meet your constituents", "Conoce a tus votantes", "Encontre seus eleitores"),
-      ask: T("What will you hear from constituents about?", "¿Sobre qué te van a hablar tus votantes?", "Sobre o que seus eleitores vão falar?"),
+      t: T(L("POLITICIAN_TOWN_HALL"), L("POLITICIAN_AUDIENCIA_PU_BLICA"), L("POLITICIAN_ASSEMBLEIA_PU_BLICA")),
+      s: T(L("POLITICIAN_MEET_YOUR_CONSTITUENTS"), L("POLITICIAN_CONOCE_A_TUS_VOTANTES"), L("POLITICIAN_ENCONTRE_SEUS_ELEITORES")),
+      ask: T(L("POLITICIAN_WHAT_WILL_YOU_HEAR_FROM"), L("POLITICIAN_SOBRE_QUE_TE_VAN_A"), L("POLITICIAN_SOBRE_O_QUE_SEUS_ELEITORES")),
       run(p, o, topic) {
         const rows = [...topicRows(topic), ...fx(p, { approval: ri(1, 4) + appealOf(topic), happiness: 2 })];
-        card(T("Town Hall", "Audiencia pública", "Assembleia pública"), T("You listened to complaints about potholes, schools and taxes. People felt heard.", "Escuchaste quejas sobre baches, escuelas e impuestos. La gente se sintió escuchada.", "Você ouviu reclamações sobre buracos, escolas e impostos. As pessoas se sentiram ouvidas."), rows);
+        card(T(L("POLITICIAN_TOWN_HALL"), L("POLITICIAN_AUDIENCIA_PU_BLICA"), L("POLITICIAN_ASSEMBLEIA_PU_BLICA")), T(L("POLITICIAN_YOU_LISTENED_TO_COMPLAINTS_ABOUT"), L("POLITICIAN_ESCUCHASTE_QUEJAS_SOBRE_BACHES_ESCUELAS"), L("POLITICIAN_VOCE_OUVIU_RECLAMAC_O_ES")), rows);
       },
     },
     {
       id: "fundraise",
       icon: E("1f4b0"),
-      t: T("Fundraiser", "Recaudar fondos", "Arrecadar fundos"),
-      s: T("Fill the campaign war chest", "Llenar la caja de campaña", "Encher o caixa de campanha"),
-      ask: T("What will you pitch to donors?", "¿Qué les vas a vender a los donantes?", "O que você vai apresentar aos doadores?"),
+      t: T(FL_I18N.L("POLITICIAN_FUNDRAISER"), L("POLITICIAN_RECAUDAR_FONDOS"), L("POLITICIAN_ARRECADAR_FUNDOS")),
+      s: T(L("POLITICIAN_FILL_THE_CAMPAIGN_WAR_CHEST"), L("POLITICIAN_LLENAR_LA_CAJA_DE_CAMPAN"), L("POLITICIAN_ENCHER_O_CAIXA_DE_CAMPANHA")),
+      ask: T(L("POLITICIAN_WHAT_WILL_YOU_PITCH_TO"), L("POLITICIAN_QUE_LES_VAS_A_VENDER"), L("POLITICIAN_O_QUE_VOCE_VAI_APRESENTAR")),
       run(p, o, topic) {
         const raised = Math.round(o.fundBase * (0.7 + rnd() * 0.6 + appealOf(topic) * 0.05));
         const rows = [...topicRows(topic), ...fx(p, { funds: raised, approval: -ri(0, 2) })];
-        card(T("Fundraiser", "Recaudar fondos", "Arrecadar fundos"), T("Donors wrote checks. Some of them will expect favors later.", "Los donantes firmaron cheques. Algunos van a esperar favores después.", "Os doadores assinaram cheques. Alguns vão esperar favores depois."), rows);
+        card(T(FL_I18N.L("POLITICIAN_FUNDRAISER"), L("POLITICIAN_RECAUDAR_FONDOS"), L("POLITICIAN_ARRECADAR_FUNDOS")), T(L("POLITICIAN_DONORS_WROTE_CHECKS_SOME_OF"), L("POLITICIAN_LOS_DONANTES_FIRMARON_CHEQUES_ALGUNOS"), L("POLITICIAN_OS_DOADORES_ASSINARAM_CHEQUES_ALGUNS")), rows);
       },
     },
     {
       id: "press",
       icon: E("1f4e3"),
-      t: T("Press Interview", "Entrevista de prensa", "Entrevista à imprensa"),
-      s: T("Face the media", "Enfrenta a los medios", "Enfrente a mídia"),
-      ask: T("What will you talk about in the interview?", "¿De qué vas a hablar en la entrevista?", "Sobre o que você vai falar na entrevista?"),
+      t: T(L("POLITICIAN_PRESS_INTERVIEW"), L("POLITICIAN_ENTREVISTA_DE_PRENSA"), L("POLITICIAN_ENTREVISTA_A_IMPRENSA")),
+      s: T(L("POLITICIAN_FACE_THE_MEDIA"), L("POLITICIAN_ENFRENTA_A_LOS_MEDIOS"), L("POLITICIAN_ENFRENTE_A_MI_DIA")),
+      ask: T(L("POLITICIAN_WHAT_WILL_YOU_TALK_ABOUT"), L("POLITICIAN_DE_QUE_VAS_A_HABLAR"), L("POLITICIAN_SOBRE_O_QUE_VOCE_VAI")),
       run(p, o, topic) {
         const good = rnd() < 0.55 + appealOf(topic) * 0.03 - riskOf(topic) * 0.03;
         if (good) {
           const rows = [...topicRows(topic), ...fx(p, { approval: ri(2, 6) + appealOf(topic) })];
-          card(T("Press Interview", "Entrevista de prensa", "Entrevista à imprensa"), T("You handled the questions well and the headline was friendly.", "Manejaste las preguntas bien y el titular fue amistoso.", "Você lidou bem com as perguntas e a manchete foi amigável."), rows);
+          card(T(L("POLITICIAN_PRESS_INTERVIEW"), L("POLITICIAN_ENTREVISTA_DE_PRENSA"), L("POLITICIAN_ENTREVISTA_A_IMPRENSA")), T(L("POLITICIAN_YOU_HANDLED_THE_QUESTIONS_WELL"), L("POLITICIAN_MANEJASTE_LAS_PREGUNTAS_BIEN_Y"), L("POLITICIAN_VOCE_LIDOU_BEM_COM_AS")), rows);
         } else {
           const rows = [...topicRows(topic), ...fx(p, { approval: -ri(2, 7) })];
-          card(T("Press Interview", "Entrevista de prensa", "Entrevista à imprensa"), T("You got defensive and the interviewer kept pressing. It looked bad.", "Te pusiste a la defensiva y el entrevistador siguió presionando. Se vio mal.", "Você ficou na defensiva e o entrevistador continuou pressionando. Ficou feio."), rows);
+          card(T(L("POLITICIAN_PRESS_INTERVIEW"), L("POLITICIAN_ENTREVISTA_DE_PRENSA"), L("POLITICIAN_ENTREVISTA_A_IMPRENSA")), T(L("POLITICIAN_YOU_GOT_DEFENSIVE_AND_THE"), L("POLITICIAN_TE_PUSISTE_A_LA_DEFENSIVA"), L("POLITICIAN_VOCE_FICOU_NA_DEFENSIVA_E")), rows);
         }
       },
     },
     {
       id: "rally",
       icon: E("1f4e2"),
-      t: T("Campaign Rally", "Mitin de campaña", "Comício de campanha"),
-      s: T("Spend campaign funds to fire up voters", "Gasta fondos para encender a los votantes", "Gaste fundos para animar os eleitores"),
-      ask: T("What will your rally focus on?", "¿En qué se va a enfocar tu mitin?", "Em que seu comício vai se concentrar?"),
+      t: T(L("POLITICIAN_CAMPAIGN_RALLY"), L("POLITICIAN_MITIN_DE_CAMPAN_A"), L("POLITICIAN_COMI_CIO_DE_CAMPANHA")),
+      s: T(L("POLITICIAN_SPEND_CAMPAIGN_FUNDS_TO_FIRE"), L("POLITICIAN_GASTA_FONDOS_PARA_ENCENDER_A"), L("POLITICIAN_GASTE_FUNDOS_PARA_ANIMAR_OS")),
+      ask: T(L("POLITICIAN_WHAT_WILL_YOUR_RALLY_FOCUS"), L("POLITICIAN_EN_QUE_SE_VA_A"), L("POLITICIAN_EM_QUE_SEU_COMI_CIO")),
       run(p, o, topic) {
         const cost = o.campaignCost;
         if ((p.funds || 0) < cost) {
           const rows = [...topicRows(topic), ...fx(p, { approval: 1 })];
-          return card(T("Campaign Rally", "Mitin de campaña", "Comício de campanha"), T("You couldn't afford a real rally. A few volunteers still showed up.", "No te alcanzó para un mitin de verdad. Igual llegaron unos voluntarios.", "Você não tinha dinheiro para um comício de verdade. Alguns voluntários apareceram."), rows);
+          return card(T(L("POLITICIAN_CAMPAIGN_RALLY"), L("POLITICIAN_MITIN_DE_CAMPAN_A"), L("POLITICIAN_COMI_CIO_DE_CAMPANHA")), T(L("POLITICIAN_YOU_COULDN_T_AFFORD_A"), L("POLITICIAN_NO_TE_ALCANZO_PARA_UN"), L("POLITICIAN_VOCE_NA_O_TINHA_DINHEIRO")), rows);
         }
         const rows = [...topicRows(topic), ...fx(p, { funds: -cost, approval: ri(4, 9) + appealOf(topic), happiness: 1 })];
-        card(T("Campaign Rally", "Mitin de campaña", "Comício de campanha"), T("The rally was packed. Your name is on everyone's lips.", "El mitin se llenó. Tu nombre está en boca de todos.", "O comício lotou. Seu nome está na boca de todos."), rows);
+        card(T(L("POLITICIAN_CAMPAIGN_RALLY"), L("POLITICIAN_MITIN_DE_CAMPAN_A"), L("POLITICIAN_COMI_CIO_DE_CAMPANHA")), T(L("POLITICIAN_THE_RALLY_WAS_PACKED_YOUR"), L("POLITICIAN_EL_MITIN_SE_LLENO_TU"), L("POLITICIAN_O_COMI_CIO_LOTOU_SEU")), rows);
       },
     },
     {
       id: "debate",
       icon: E("1f3a4"),
-      t: T("Debate Your Opponent", "Debatir con tu rival", "Debater com seu rival"),
-      s: T("High risk, high reward", "Mucho riesgo, mucha recompensa", "Muito risco, muita recompensa"),
+      t: T(L("POLITICIAN_DEBATE_YOUR_OPPONENT"), L("POLITICIAN_DEBATIR_CON_TU_RIVAL"), L("POLITICIAN_DEBATER_COM_SEU_RIVAL")),
+      s: T(L("POLITICIAN_HIGH_RISK_HIGH_REWARD"), L("POLITICIAN_MUCHO_RIESGO_MUCHA_RECOMPENSA"), L("POLITICIAN_MUITO_RISCO_MUITA_RECOMPENSA")),
       topic: false,
       when: (p) => isElectionSeason(p),
       run(p) {
@@ -664,38 +664,38 @@
       icon: E("1f4ca"),
       free: true,
       topic: false,
-      t: T("Check the Polls", "Ver las encuestas", "Ver as pesquisas"),
-      s: T("See where you stand", "Mira cómo vas", "Veja como você está"),
+      t: T(L("POLITICIAN_CHECK_THE_POLLS"), L("POLITICIAN_VER_LAS_ENCUESTAS"), L("POLITICIAN_VER_AS_PESQUISAS")),
+      s: T(L("POLITICIAN_SEE_WHERE_YOU_STAND"), L("POLITICIAN_MIRA_CO_MO_VAS"), L("POLITICIAN_VEJA_COMO_VOCE_ESTA")),
       run(p) {
         const target = p.active ? (p.seek != null ? p.seek : p.rank) : p.candidate.rank;
         const share = electionShare(target, p.active && p.rank === target, p);
         const rows = [
-          [T("Political office", "Cargo político", "Cargo político"), OFFICES[target].t],
-          [T("Projected share", "Porcentaje proyectado", "Porcentagem projetada"), `${share}%`],
-          [T("Approval", "Aprobación", "Aprovação"), `${p.approval}%`],
-          [T("Campaign funds", "Fondos de campaña", "Fundos de campanha"), money(p.funds || 0)],
+          [T(L("POLITICIAN_POLITICAL_OFFICE"), L("POLITICIAN_CARGO_POLI_TICO"), L("POLITICIAN_CARGO_POLI_TICO")), OFFICES[target].t],
+          [T(L("POLITICIAN_PROJECTED_SHARE"), L("POLITICIAN_PORCENTAJE_PROYECTADO"), L("POLITICIAN_PORCENTAGEM_PROJETADA")), `${share}%`],
+          [T(FL_I18N.L("CHURCH_APPROVAL"), "Aprobación", "Aprovação"), `${p.approval}%`],
+          [T(L("POLITICIAN_CAMPAIGN_FUNDS"), L("POLITICIAN_FONDOS_DE_CAMPAN_A"), L("POLITICIAN_FUNDOS_DE_CAMPANHA")), money(p.funds || 0)],
         ];
-        card(T("The Polls", "Las encuestas", "As pesquisas"), T("Polls are a snapshot, not a prophecy. Campaigning still matters.", "Las encuestas son una foto, no una profecía. La campaña todavía importa.", "As pesquisas são uma foto, não uma profecia. A campanha ainda importa."), rows);
+        card(T(L("POLITICIAN_THE_POLLS"), L("POLITICIAN_LAS_ENCUESTAS"), L("POLITICIAN_AS_PESQUISAS")), T(L("POLITICIAN_POLLS_ARE_A_SNAPSHOT_NOT"), L("POLITICIAN_LAS_ENCUESTAS_SON_UNA_FOTO"), L("POLITICIAN_AS_PESQUISAS_SA_O_UMA")), rows);
       },
     },
     {
       id: "bill",
       icon: E("1f4dc"),
       branch: "leg",
-      t: T("File a Bill", "Presentar un proyecto", "Apresentar um projeto"),
-      s: T("Write a law and fight for it", "Escribe una ley y pelea por ella", "Escreva uma lei e lute por ela"),
-      ask: T("What should your bill focus on?", "¿En qué se debe enfocar tu proyecto?", "Em que seu projeto deve se concentrar?"),
+      t: T(L("POLITICIAN_FILE_A_BILL"), L("POLITICIAN_PRESENTAR_UN_PROYECTO"), L("POLITICIAN_APRESENTAR_UM_PROJETO")),
+      s: T(L("POLITICIAN_WRITE_A_LAW_AND_FIGHT"), L("POLITICIAN_ESCRIBE_UNA_LEY_Y_PELEA"), L("POLITICIAN_ESCREVA_UMA_LEI_E_LUTE")),
+      ask: T(L("POLITICIAN_WHAT_SHOULD_YOUR_BILL_FOCUS"), L("POLITICIAN_EN_QUE_SE_DEBE_ENFOCAR"), L("POLITICIAN_EM_QUE_SEU_PROJETO_DEVE")),
       run(p, o, topic) {
         const rows = [...topicRows(topic), ...fx(p, { bills: 1 })];
         const bonus = p.committee ? 0.15 : 0;
         p.committee = 0;
         const pass = 0.35 + p.approval / 250 + (p.party === 2 ? 0 : p.party === p.majority ? 0.1 : -0.05) + bonus + appealOf(topic) * 0.02 - riskOf(topic) * 0.02;
         if (rnd() < pass) {
-          rows.push(...fx(p, { laws: 1, approval: ri(2, 6), lawTitle: T("Bill", "Proyecto", "Projeto"), lawDetail: topic ? topic.t : "" }));
-          card(T("Bill Passed", "Proyecto aprobado", "Projeto aprovado"), T("Your bill made it through. Your name is on a real law now.", "Tu proyecto pasó. Tu nombre está en una ley de verdad.", "Seu projeto passou. Seu nome está numa lei de verdade."), rows);
+          rows.push(...fx(p, { laws: 1, approval: ri(2, 6), lawTitle: T(FL_I18N.L("POLITICIAN_BILL"), FL_I18N.L("POLITICIAN_PROYECTO"), FL_I18N.L("POLITICIAN_PROJETO")), lawDetail: topic ? topic.t : "" }));
+          card(T(L("POLITICIAN_BILL_PASSED"), L("POLITICIAN_PROYECTO_APROBADO"), L("POLITICIAN_PROJETO_APROVADO")), T(L("POLITICIAN_YOUR_BILL_MADE_IT_THROUGH"), L("POLITICIAN_TU_PROYECTO_PASO_TU_NOMBRE"), L("POLITICIAN_SEU_PROJETO_PASSOU_SEU_NOME")), rows);
         } else {
           rows.push(...fx(p, { approval: -ri(0, 3) }));
-          card(T("Bill Failed", "Proyecto rechazado", "Projeto rejeitado"), T("The bill died in committee. You'll need more support next time.", "El proyecto murió en comisión. Vas a necesitar más apoyo la próxima vez.", "O projeto morreu na comissão. Você vai precisar de mais apoio na próxima vez."), rows);
+          card(T(L("POLITICIAN_BILL_FAILED"), L("POLITICIAN_PROYECTO_RECHAZADO"), L("POLITICIAN_PROJETO_REJEITADO")), T(L("POLITICIAN_THE_BILL_DIED_IN_COMMITTEE"), L("POLITICIAN_EL_PROYECTO_MURIO_EN_COMISIO"), L("POLITICIAN_O_PROJETO_MORREU_NA_COMISSA")), rows);
         }
       },
     },
@@ -703,24 +703,24 @@
       id: "vote",
       icon: E("1f5f3-fe0f"),
       branch: "leg",
-      t: T("Vote on a Bill", "Votar un proyecto", "Votar um projeto"),
-      s: T("Take a side on the floor", "Toma partido en el pleno", "Tome partido no plenário"),
-      ask: T("What is the bill about?", "¿De qué trata el proyecto?", "Sobre o que é o projeto?"),
+      t: T(L("POLITICIAN_VOTE_ON_A_BILL"), L("POLITICIAN_VOTAR_UN_PROYECTO"), L("POLITICIAN_VOTAR_UM_PROJETO")),
+      s: T(L("POLITICIAN_TAKE_A_SIDE_ON_THE"), L("POLITICIAN_TOMA_PARTIDO_EN_EL_PLENO"), L("POLITICIAN_TOME_PARTIDO_NO_PLENA_RIO")),
+      ask: T(L("POLITICIAN_WHAT_IS_THE_BILL_ABOUT"), L("POLITICIAN_DE_QUE_TRATA_EL_PROYECTO"), L("POLITICIAN_SOBRE_O_QUE_E_O")),
       run(p, o, topic) {
         jCard({
           tag: CAREER,
           iconSrc: ICON,
-          title: T("Vote on a Bill", "Votar un proyecto", "Votar um projeto"),
-          lead: T("A controversial bill is on the floor. Your vote will be remembered.", "Hay un proyecto controvertido en el pleno. Tu voto se va a recordar.", "Há um projeto polêmico no plenário. Seu voto será lembrado."),
-          rows: [...topicRows(topic), [T("Bill", "Proyecto", "Projeto"), T("Omnibus Reform Act", "Ley de Reforma Ómnibus", "Lei de Reforma Abrangente")]],
+          title: T(L("POLITICIAN_VOTE_ON_A_BILL"), L("POLITICIAN_VOTAR_UN_PROYECTO"), L("POLITICIAN_VOTAR_UM_PROJETO")),
+          lead: T(L("POLITICIAN_A_CONTROVERSIAL_BILL_IS_ON"), L("POLITICIAN_HAY_UN_PROYECTO_CONTROVERTIDO_EN"), L("POLITICIAN_HA_UM_PROJETO_POLE_MICO")),
+          rows: [...topicRows(topic), [T(FL_I18N.L("POLITICIAN_BILL"), FL_I18N.L("POLITICIAN_PROYECTO"), FL_I18N.L("POLITICIAN_PROJETO")), T(L("POLITICIAN_OMNIBUS_REFORM_ACT"), L("POLITICIAN_LEY_DE_REFORMA_O_MNIBUS"), L("POLITICIAN_LEI_DE_REFORMA_ABRANGENTE"))]],
           choices: [
-            [T("Vote Yes", "Votar sí", "Votar sim"), () => {
-              const rows = [...topicRows(topic), ...fx(p, { approval: ri(1, 5) + Math.round(appealOf(topic) / 2), laws: 1, lawTitle: T("Omnibus Reform Act", "Ley de Reforma Ómnibus", "Lei de Reforma Abrangente"), lawDetail: topic ? topic.t : "" })];
-              card(T("Vote on a Bill", "Votar un proyecto", "Votar um projeto"), T("You voted yes. Your allies are happy, your opponents are not.", "Votaste sí. Tus aliados están contentos, tus opositores no.", "Você votou sim. Seus aliados estão felizes, seus opositores não."), rows);
+            [T(L("POLITICIAN_VOTE_YES"), L("POLITICIAN_VOTAR_SI"), L("POLITICIAN_VOTAR_SIM")), () => {
+              const rows = [...topicRows(topic), ...fx(p, { approval: ri(1, 5) + Math.round(appealOf(topic) / 2), laws: 1, lawTitle: T(L("POLITICIAN_OMNIBUS_REFORM_ACT"), L("POLITICIAN_LEY_DE_REFORMA_O_MNIBUS"), L("POLITICIAN_LEI_DE_REFORMA_ABRANGENTE")), lawDetail: topic ? topic.t : "" })];
+              card(T(L("POLITICIAN_VOTE_ON_A_BILL"), L("POLITICIAN_VOTAR_UN_PROYECTO"), L("POLITICIAN_VOTAR_UM_PROJETO")), T(L("POLITICIAN_YOU_VOTED_YES_YOUR_ALLIES"), L("POLITICIAN_VOTASTE_SI_TUS_ALIADOS_ESTA"), L("POLITICIAN_VOCE_VOTOU_SIM_SEUS_ALIADOS")), rows);
             }],
-            [T("Vote No", "Votar no", "Votar não"), () => {
+            [T(L("POLITICIAN_VOTE_NO"), L("POLITICIAN_VOTAR_NO"), L("POLITICIAN_VOTAR_NA_O")), () => {
               const rows = [...topicRows(topic), ...fx(p, { approval: -ri(1, 4), happiness: 1 })];
-              card(T("Vote on a Bill", "Votar un proyecto", "Votar um projeto"), T("You voted no. Some people call it principle, others call it obstruction.", "Votaste no. Unos lo llaman principio, otros lo llaman obstrucción.", "Você votou não. Alguns chamam de princípio, outros de obstrução."), rows);
+              card(T(L("POLITICIAN_VOTE_ON_A_BILL"), L("POLITICIAN_VOTAR_UN_PROYECTO"), L("POLITICIAN_VOTAR_UM_PROJETO")), T(L("POLITICIAN_YOU_VOTED_NO_SOME_PEOPLE"), L("POLITICIAN_VOTASTE_NO_UNOS_LO_LLAMAN"), L("POLITICIAN_VOCE_VOTOU_NA_O_ALGUNS")), rows);
             }],
           ],
         });
@@ -730,13 +730,13 @@
       id: "committee",
       icon: E("1f3db-fe0f"),
       branch: "leg",
-      t: T("Committee Hearing", "Audiencia en comisión", "Audiência na comissão"),
-      s: T("Build support for your next bill", "Construye apoyo para tu próximo proyecto", "Construa apoio para seu próximo projeto"),
-      ask: T("What will the hearing focus on?", "¿En qué se va a enfocar la audiencia?", "Em que a audiência vai se concentrar?"),
+      t: T(L("POLITICIAN_COMMITTEE_HEARING"), L("POLITICIAN_AUDIENCIA_EN_COMISIO_N"), L("POLITICIAN_AUDIE_NCIA_NA_COMISSA_O")),
+      s: T(L("POLITICIAN_BUILD_SUPPORT_FOR_YOUR_NEXT"), L("POLITICIAN_CONSTRUYE_APOYO_PARA_TU_PRO"), L("POLITICIAN_CONSTRUA_APOIO_PARA_SEU_PRO")),
+      ask: T(L("POLITICIAN_WHAT_WILL_THE_HEARING_FOCUS"), L("POLITICIAN_EN_QUE_SE_VA_A_2"), L("POLITICIAN_EM_QUE_A_AUDIE_NCIA")),
       run(p, o, topic) {
         p.committee = 1;
         const rows = [...topicRows(topic), ...fx(p, { approval: ri(0, 3) + appealOf(topic) })];
-        card(T("Committee Hearing", "Audiencia en comisión", "Audiência na comissão"), T("You questioned witnesses and made your case. Your next bill has a better shot.", "Interrogaste testigos y defendiste tu caso. Tu próximo proyecto tiene mejor chance.", "Você questionou testemunhas e defendeu seu caso. Seu próximo projeto tem mais chance."), rows);
+        card(T(L("POLITICIAN_COMMITTEE_HEARING"), L("POLITICIAN_AUDIENCIA_EN_COMISIO_N"), L("POLITICIAN_AUDIE_NCIA_NA_COMISSA_O")), T(L("POLITICIAN_YOU_QUESTIONED_WITNESSES_AND_MADE"), L("POLITICIAN_INTERROGASTE_TESTIGOS_Y_DEFENDISTE_TU"), L("POLITICIAN_VOCE_QUESTIONOU_TESTEMUNHAS_E_DEFENDEU")), rows);
       },
     },
     {
@@ -744,12 +744,12 @@
       icon: E("1f4e2"),
       branch: "leg",
       when: (p) => p.rank === 4 || p.rank === 7,
-      t: T("Filibuster", "Filibusterismo", "Obstrução"),
-      s: T("Block a bill with your voice", "Bloquea un proyecto con tu voz", "Bloqueie um projeto com sua voz"),
-      ask: T("What will you speak about?", "¿Sobre qué vas a hablar?", "Sobre o que você vai falar?"),
+      t: T(FL_I18N.L("POLITICIAN_FILIBUSTER"), FL_I18N.L("POLITICIAN_FILIBUSTERISMO"), "Obstrução"),
+      s: T(L("POLITICIAN_BLOCK_A_BILL_WITH_YOUR"), L("POLITICIAN_BLOQUEA_UN_PROYECTO_CON_TU"), L("POLITICIAN_BLOQUEIE_UM_PROJETO_COM_SUA")),
+      ask: T(L("POLITICIAN_WHAT_WILL_YOU_SPEAK_ABOUT"), L("POLITICIAN_SOBRE_QUE_VAS_A_HABLAR"), L("POLITICIAN_SOBRE_O_QUE_VOCE_VAI_2")),
       run(p, o, topic) {
         const rows = [...topicRows(topic), ...fx(p, { approval: -ri(1, 4), happiness: -1 })];
-        card(T("Filibuster", "Filibusterismo", "Obstrução"), T("You held the floor for hours. The bill is stalled, and the cameras loved it.", "Te quedaste con la palabra por horas. El proyecto quedó estancado, y las cámaras lo amaron.", "Você segurou o plenário por horas. O projeto parou, e as câmeras adoraram."), rows);
+        card(T(FL_I18N.L("POLITICIAN_FILIBUSTER"), FL_I18N.L("POLITICIAN_FILIBUSTERISMO"), "Obstrução"), T(L("POLITICIAN_YOU_HELD_THE_FLOOR_FOR"), L("POLITICIAN_TE_QUEDASTE_CON_LA_PALABRA"), L("POLITICIAN_VOCE_SEGUROU_O_PLENA_RIO")), rows);
       },
     },
     {
@@ -757,24 +757,24 @@
       icon: E("1f6e1-fe0f"),
       branch: "exec",
       when: (p) => p.rank >= 2,
-      t: T("Veto a Bill", "Vetar un proyecto", "Vetar um projeto"),
-      s: T("Kill a law you oppose", "Mata una ley que te opones", "Mate uma lei que você se opõe"),
-      ask: T("What is the bill about?", "¿De qué trata el proyecto?", "Sobre o que é o projeto?"),
+      t: T(L("POLITICIAN_VETO_A_BILL"), L("POLITICIAN_VETAR_UN_PROYECTO"), L("POLITICIAN_VETAR_UM_PROJETO")),
+      s: T(L("POLITICIAN_KILL_A_LAW_YOU_OPPOSE"), L("POLITICIAN_MATA_UNA_LEY_QUE_TE"), L("POLITICIAN_MATE_UMA_LEI_QUE_VOCE")),
+      ask: T(L("POLITICIAN_WHAT_IS_THE_BILL_ABOUT"), L("POLITICIAN_DE_QUE_TRATA_EL_PROYECTO"), L("POLITICIAN_SOBRE_O_QUE_E_O")),
       run(p, o, topic) {
         jCard({
           tag: CAREER,
           iconSrc: ICON,
-          title: T("Veto a Bill", "Vetar un proyecto", "Vetar um projeto"),
-          lead: T("The legislature passed a bill you don't like. You can veto it or sign it.", "La legislatura aprobó un proyecto que no te gusta. Puedes vetarlo o firmarlo.", "A legislatura aprovou um projeto que você não gosta. Você pode vetar ou assinar."),
+          title: T(L("POLITICIAN_VETO_A_BILL"), L("POLITICIAN_VETAR_UN_PROYECTO"), L("POLITICIAN_VETAR_UM_PROJETO")),
+          lead: T(L("POLITICIAN_THE_LEGISLATURE_PASSED_A_BILL"), L("POLITICIAN_LA_LEGISLATURA_APROBO_UN_PROYECTO"), L("POLITICIAN_A_LEGISLATURA_APROVOU_UM_PROJETO")),
           rows: topicRows(topic),
           choices: [
-            [T("Veto it", "Vetarlo", "Vetar"), () => {
+            [T(L("MILEV_DELTA_VETO_IT"), FL_I18N.L("POLITICIAN_VETARLO"), FL_I18N.L("POLITICIAN_VETAR")), () => {
               const rows = [...topicRows(topic), ...fx(p, { approval: -ri(1, 4), happiness: 1 })];
-              card(T("Vetoed", "Vetado", "Vetado"), T("You vetoed the bill. Your base cheered; the other side called you a tyrant.", "Vetaste el proyecto. Tu base celebró; el otro lado te llamó tirano.", "Você vetou o projeto. Sua base comemorou; o outro lado chamou você de tirano."), rows);
+              card(T(FL_I18N.L("POLITICIAN_VETOED"), FL_I18N.L("POLITICIAN_VETADO"), FL_I18N.L("POLITICIAN_VETADO")), T("You vetoed the bill. Your base cheered; the other side called you a tyrant.", "Vetaste el proyecto. Tu base celebró; el otro lado te llamó tirano.", "Você vetou o projeto. Sua base comemorou; o outro lado chamou você de tirano."), rows);
             }],
-            [T("Sign it", "Firmarlo", "Assinar"), () => {
-              const rows = [...topicRows(topic), ...fx(p, { approval: ri(1, 4), laws: 1, lawTitle: T("Omnibus Reform Act", "Ley de Reforma Ómnibus", "Lei de Reforma Abrangente"), lawDetail: topic ? topic.t : "" })];
-              card(T("Signed", "Firmado", "Assinado"), T("You signed the bill into law. Compromise is rarely popular with everyone.", "Firmaste el proyecto como ley. El compromiso rara vez es popular con todos.", "Você assinou o projeto como lei. O compromisso raramente agrada a todos."), rows);
+            [T(L("MILEV_GENERAL_SIGN_IT"), FL_I18N.L("POLITICIAN_FIRMARLO"), FL_I18N.L("CHESS_EVENTS_ASSINAR")), () => {
+              const rows = [...topicRows(topic), ...fx(p, { approval: ri(1, 4), laws: 1, lawTitle: T(L("POLITICIAN_OMNIBUS_REFORM_ACT"), L("POLITICIAN_LEY_DE_REFORMA_O_MNIBUS"), L("POLITICIAN_LEI_DE_REFORMA_ABRANGENTE")), lawDetail: topic ? topic.t : "" })];
+              card(T(FL_I18N.L("FIGHTER_SIGNED"), FL_I18N.L("POLITICIAN_FIRMADO"), FL_I18N.L("POLITICIAN_ASSINADO")), T(L("POLITICIAN_YOU_SIGNED_THE_BILL_INTO"), L("POLITICIAN_FIRMASTE_EL_PROYECTO_COMO_LEY"), L("POLITICIAN_VOCE_ASSINOU_O_PROJETO_COMO")), rows);
             }],
           ],
         });
@@ -785,16 +785,16 @@
       icon: E("1f4dc"),
       branch: "exec",
       when: (p) => p.rank >= 2,
-      t: T("Executive Order", "Orden ejecutiva", "Ordem executiva"),
-      s: T("Act without the legislature", "Actúa sin la legislatura", "Aja sem a legislatura"),
-      ask: T("What will your order do?", "¿Qué va a hacer tu orden?", "O que sua ordem vai fazer?"),
+      t: T(L("POLITICIAN_EXECUTIVE_ORDER"), L("POLITICIAN_ORDEN_EJECUTIVA"), L("POLITICIAN_ORDEM_EXECUTIVA")),
+      s: T(L("POLITICIAN_ACT_WITHOUT_THE_LEGISLATURE"), L("POLITICIAN_ACTU_A_SIN_LA_LEGISLATURA"), L("POLITICIAN_AJA_SEM_A_LEGISLATURA")),
+      ask: T(L("POLITICIAN_WHAT_WILL_YOUR_ORDER_DO"), L("POLITICIAN_QUE_VA_A_HACER_TU"), L("POLITICIAN_O_QUE_SUA_ORDEM_VAI")),
       run(p, o, topic) {
         if (rnd() < 0.65 + appealOf(topic) * 0.02 - riskOf(topic) * 0.02) {
-          const rows = [...topicRows(topic), ...fx(p, { laws: 1, approval: ri(1, 4), lawTitle: T("Executive Order", "Orden ejecutiva", "Ordem executiva"), lawDetail: topic ? topic.t : "" })];
-          card(T("Executive Order", "Orden ejecutiva", "Ordem executiva"), T("You signed an order and it took effect immediately. Your supporters loved the speed.", "Firmaste una orden y entró en vigor de inmediato. Tus seguidores amaron la rapidez.", "Você assinou uma ordem e ela entrou em vigor imediatamente. Seus apoiadores adoraram a rapidez."), rows);
+          const rows = [...topicRows(topic), ...fx(p, { laws: 1, approval: ri(1, 4), lawTitle: T(L("POLITICIAN_EXECUTIVE_ORDER"), L("POLITICIAN_ORDEN_EJECUTIVA"), L("POLITICIAN_ORDEM_EXECUTIVA")), lawDetail: topic ? topic.t : "" })];
+          card(T(L("POLITICIAN_EXECUTIVE_ORDER"), L("POLITICIAN_ORDEN_EJECUTIVA"), L("POLITICIAN_ORDEM_EXECUTIVA")), T(L("POLITICIAN_YOU_SIGNED_AN_ORDER_AND"), L("POLITICIAN_FIRMASTE_UNA_ORDEN_Y_ENTRO"), L("POLITICIAN_VOCE_ASSINOU_UMA_ORDEM_E")), rows);
         } else {
           const rows = [...topicRows(topic), ...fx(p, { approval: -ri(2, 6) })];
-          card(T("Executive Order", "Orden ejecutiva", "Ordem executiva"), T("Critics called it an abuse of power. The courts may get involved.", "Los críticos lo llamaron abuso de poder. Los tribunales podrían meterse.", "Os críticos chamaram de abuso de poder. Os tribunais podem se envolver."), rows);
+          card(T(L("POLITICIAN_EXECUTIVE_ORDER"), L("POLITICIAN_ORDEN_EJECUTIVA"), L("POLITICIAN_ORDEM_EXECUTIVA")), T(L("POLITICIAN_CRITICS_CALLED_IT_AN_ABUSE"), L("POLITICIAN_LOS_CRI_TICOS_LO_LLAMARON"), L("POLITICIAN_OS_CRI_TICOS_CHAMARAM_DE")), rows);
         }
       },
     },
@@ -803,16 +803,16 @@
       icon: E("1f91d"),
       branch: "exec",
       when: (p) => p.rank >= 2,
-      t: T("Appoint an Official", "Nombrar un funcionario", "Nomear um funcionário"),
-      s: T("Put your people in power", "Pon a tu gente en el poder", "Coloque sua gente no poder"),
-      ask: T("What policy area will your appointee handle?", "¿Qué área política va a manejar tu nombrado?", "Qual área política seu nomeado vai cuidar?"),
+      t: T(L("POLITICIAN_APPOINT_AN_OFFICIAL"), L("POLITICIAN_NOMBRAR_UN_FUNCIONARIO"), L("POLITICIAN_NOMEAR_UM_FUNCIONA_RIO")),
+      s: T(L("POLITICIAN_PUT_YOUR_PEOPLE_IN_POWER"), L("POLITICIAN_PON_A_TU_GENTE_EN"), L("POLITICIAN_COLOQUE_SUA_GENTE_NO_PODER")),
+      ask: T(L("POLITICIAN_WHAT_POLICY_AREA_WILL_YOUR"), L("POLITICIAN_QUE_A_REA_POLI_TICA"), L("POLITICIAN_QUAL_A_REA_POLI_TICA")),
       run(p, o, topic) {
         const cost = Math.round(o.campaignCost * 0.25);
         if (state.money < cost) {
-          return notice(CAREER, T("You don't have enough money for the appointments and favors this requires.", "No tienes suficiente dinero para los nombramientos y favores que esto requiere.", "Você não tem dinheiro suficiente para as nomeações e favores que isso exige."), null, true);
+          return notice(CAREER, T(L("POLITICIAN_YOU_DON_T_HAVE_ENOUGH"), L("POLITICIAN_NO_TIENES_SUFICIENTE_DINERO_PARA"), L("POLITICIAN_VOCE_NA_O_TEM_DINHEIRO_2")), null, true);
         }
         const rows = [...topicRows(topic), ...fx(p, { money: -cost, approval: ri(1, 4) + Math.round(appealOf(topic) / 2) })];
-        card(T("Appoint an Official", "Nombrar un funcionario", "Nomear um funcionário"), T("You appointed a loyal ally. They'll remember who gave them the job.", "Nombraste a un aliado leal. Van a recordar quién les dio el puesto.", "Você nomeou um aliado leal. Eles vão lembrar quem lhes deu o cargo."), rows);
+        card(T(L("POLITICIAN_APPOINT_AN_OFFICIAL"), L("POLITICIAN_NOMBRAR_UN_FUNCIONARIO"), L("POLITICIAN_NOMEAR_UM_FUNCIONA_RIO")), T(L("POLITICIAN_YOU_APPOINTED_A_LOYAL_ALLY"), L("POLITICIAN_NOMBRASTE_A_UN_ALIADO_LEAL"), L("POLITICIAN_VOCE_NOMEOU_UM_ALIADO_LEAL")), rows);
       },
     },
     {
@@ -820,16 +820,16 @@
       icon: E("2696-fe0f"),
       branch: "exec",
       when: (p) => p.rank >= 5,
-      t: T("Pardon a Convict", "Indultar a un convicto", "Indultar um condenado"),
-      s: T("Use your clemency power", "Usa tu poder de clemencia", "Use seu poder de clemência"),
-      ask: T("What is the clemency case about?", "¿De qué trata el caso de clemencia?", "Sobre o que é o caso de clemência?"),
+      t: T(L("POLITICIAN_PARDON_A_CONVICT"), L("POLITICIAN_INDULTAR_A_UN_CONVICTO"), L("POLITICIAN_INDULTAR_UM_CONDENADO")),
+      s: T(L("POLITICIAN_USE_YOUR_CLEMENCY_POWER"), L("POLITICIAN_USA_TU_PODER_DE_CLEMENCIA"), L("POLITICIAN_USE_SEU_PODER_DE_CLEME")),
+      ask: T(L("POLITICIAN_WHAT_IS_THE_CLEMENCY_CASE"), L("POLITICIAN_DE_QUE_TRATA_EL_CASO"), L("POLITICIAN_SOBRE_O_QUE_E_O_2")),
       run(p, o, topic) {
         if (rnd() < 0.12) {
           const rows = [...topicRows(topic), ...fx(p, { approval: -ri(6, 12) })];
-          card(T("Pardon Scandal", "Escándalo de indulto", "Escândalo de indulto"), T("The person you pardoned was connected to a donor. The press is digging.", "La persona que indultaste estaba conectada a un donante. La prensa está investigando.", "A pessoa que você indultou estava ligada a um doador. A imprensa está investigando."), rows);
+          card(T(L("POLITICIAN_PARDON_SCANDAL"), L("POLITICIAN_ESCA_NDALO_DE_INDULTO"), L("POLITICIAN_ESCA_NDALO_DE_INDULTO_2")), T(L("POLITICIAN_THE_PERSON_YOU_PARDONED_WAS"), L("POLITICIAN_LA_PERSONA_QUE_INDULTASTE_ESTABA"), L("POLITICIAN_A_PESSOA_QUE_VOCE_INDULTOU")), rows);
         } else {
           const rows = [...topicRows(topic), ...fx(p, { approval: -ri(1, 4), happiness: 2 })];
-          card(T("Pardon a Convict", "Indultar a un convicto", "Indultar um condenado"), T("You granted clemency. Someone got a second chance, and someone else is angry.", "Concediste clemencia. Alguien tuvo una segunda oportunidad, y alguien más está enojado.", "Você concedeu clemência. Alguém ganhou uma segunda chance, e outra pessoa está furiosa."), rows);
+          card(T(L("POLITICIAN_PARDON_A_CONVICT"), L("POLITICIAN_INDULTAR_A_UN_CONVICTO"), L("POLITICIAN_INDULTAR_UM_CONDENADO")), T(L("POLITICIAN_YOU_GRANTED_CLEMENCY_SOMEONE_GOT"), L("POLITICIAN_CONCEDISTE_CLEMENCIA_ALGUIEN_TUVO_UNA"), L("POLITICIAN_VOCE_CONCEDEU_CLEME_NCIA_ALGUE")), rows);
         }
       },
     },
@@ -838,12 +838,12 @@
       icon: E("1f4b8"),
       branch: "exec",
       when: (p) => p.rank >= 2,
-      t: T("Present a Budget", "Presentar un presupuesto", "Apresentar um orçamento"),
-      s: T("Put your priorities in the numbers", "Pon tus prioridades en los números", "Coloque suas prioridades nos números"),
-      ask: T("What will your budget prioritize?", "¿Qué va a priorizar tu presupuesto?", "O que seu orçamento vai priorizar?"),
+      t: T(L("POLITICIAN_PRESENT_A_BUDGET"), L("POLITICIAN_PRESENTAR_UN_PRESUPUESTO"), L("POLITICIAN_APRESENTAR_UM_ORC_AMENTO")),
+      s: T(L("POLITICIAN_PUT_YOUR_PRIORITIES_IN_THE"), L("POLITICIAN_PON_TUS_PRIORIDADES_EN_LOS"), L("POLITICIAN_COLOQUE_SUAS_PRIORIDADES_NOS_NU")),
+      ask: T(L("POLITICIAN_WHAT_WILL_YOUR_BUDGET_PRIORITIZE"), L("POLITICIAN_QUE_VA_A_PRIORIZAR_TU"), L("POLITICIAN_O_QUE_SEU_ORC_AMENTO")),
       run(p, o, topic) {
         const rows = [...topicRows(topic), ...fx(p, { approval: ri(1, 5) + appealOf(topic), happiness: 1 })];
-        card(T("Budget", "Presupuesto", "Orçamento"), T("Your budget passed. Every number is a political choice, and everyone noticed.", "Tu presupuesto pasó. Cada número es una decisión política, y todos lo notaron.", "Seu orçamento passou. Cada número é uma escolha política, e todos notaram."), rows);
+        card(T(FL_I18N.L("ACTING_BUDGET"), FL_I18N.L("POLITICIAN_PRESUPUESTO"), "Orçamento"), T(L("POLITICIAN_YOUR_BUDGET_PASSED_EVERY_NUMBER"), L("POLITICIAN_TU_PRESUPUESTO_PASO_CADA_NU"), L("POLITICIAN_SEU_ORC_AMENTO_PASSOU_CADA")), rows);
       },
     },
     {
@@ -851,13 +851,13 @@
       icon: E("1f3a4"),
       branch: "exec",
       when: (p) => p.rank === 8 && p.sotuYear !== year(),
-      t: T("State of the Union", "Estado de la Unión", "Estado da União"),
-      s: T("Address the nation once a year", "Habla al país una vez al año", "Fale à nação uma vez por ano"),
-      ask: T("What will be the centerpiece of your speech?", "¿Cuál será el tema central de tu discurso?", "Qual será o tema central do seu discurso?"),
+      t: T(L("POLITICIAN_STATE_OF_THE_UNION"), L("POLITICIAN_ESTADO_DE_LA_UNIO_N"), L("POLITICIAN_ESTADO_DA_UNIA_O")),
+      s: T(L("POLITICIAN_ADDRESS_THE_NATION_ONCE_A"), L("POLITICIAN_HABLA_AL_PAI_S_UNA"), L("POLITICIAN_FALE_A_NAC_A_O")),
+      ask: T(L("POLITICIAN_WHAT_WILL_BE_THE_CENTERPIECE"), L("POLITICIAN_CUA_L_SERA_EL_TEMA"), L("POLITICIAN_QUAL_SERA_O_TEMA_CENTRAL")),
       run(p, o, topic) {
         p.sotuYear = year();
         const rows = [...topicRows(topic), ...fx(p, { approval: ri(3, 8) + appealOf(topic), happiness: 2 })];
-        card(T("State of the Union", "Estado de la Unión", "Estado da União"), T("You stood before Congress and the country. The speech will be replayed for years.", "Te paraste frente al Congreso y al país. El discurso se va a repetir por años.", "Você ficou diante do Congresso e do país. O discurso será reprisado por anos."), rows);
+        card(T(L("POLITICIAN_STATE_OF_THE_UNION"), L("POLITICIAN_ESTADO_DE_LA_UNIO_N"), L("POLITICIAN_ESTADO_DA_UNIA_O")), T(L("POLITICIAN_YOU_STOOD_BEFORE_CONGRESS_AND"), L("POLITICIAN_TE_PARASTE_FRENTE_AL_CONGRESO"), L("POLITICIAN_VOCE_FICOU_DIANTE_DO_CONGRESSO")), rows);
       },
     },
   ];
@@ -877,75 +877,75 @@
 
   const DEBATE_QUESTIONS = [
     {
-      t: T("Jobs and the Economy", "Empleo y Economía", "Emprego e Economia"),
-      q: T("What is your plan to create good-paying jobs?", "¿Cuál es tu plan para crear empleos bien pagados?", "Qual é seu plano para criar empregos bem remunerados?"),
+      t: T(L("POLITICIAN_JOBS_AND_THE_ECONOMY"), L("POLITICIAN_EMPLEO_Y_ECONOMI_A"), L("POLITICIAN_EMPREGO_E_ECONOMIA")),
+      q: T(L("POLITICIAN_WHAT_IS_YOUR_PLAN_TO"), L("POLITICIAN_CUA_L_ES_TU_PLAN"), L("POLITICIAN_QUAL_E_SEU_PLANO_PARA")),
       a: [
-        { t: T("Invest in small businesses and job training.", "Invertir en pequeñas empresas y capacitación laboral.", "Investir em pequenas empresas e capacitação profissional."), s: 3 },
-        { t: T("Cut taxes for the wealthy and wait for it to trickle down.", "Bajar impuestos a los ricos y esperar que gotee.", "Cortar impostos dos ricos e esperar que escorram."), s: 1 },
-        { t: T("Jobs are a state issue, not my problem.", "El empleo es un tema estatal, no mi problema.", "Emprego é uma questão estadual, não meu problema."), s: 0 },
+        { t: T(L("POLITICIAN_INVEST_IN_SMALL_BUSINESSES_AND"), L("POLITICIAN_INVERTIR_EN_PEQUEN_AS_EMPRESAS"), L("POLITICIAN_INVESTIR_EM_PEQUENAS_EMPRESAS_E")), s: 3 },
+        { t: T(L("POLITICIAN_CUT_TAXES_FOR_THE_WEALTHY"), L("POLITICIAN_BAJAR_IMPUESTOS_A_LOS_RICOS"), L("POLITICIAN_CORTAR_IMPOSTOS_DOS_RICOS_E")), s: 1 },
+        { t: T(L("POLITICIAN_JOBS_ARE_A_STATE_ISSUE"), L("POLITICIAN_EL_EMPLEO_ES_UN_TEMA"), L("POLITICIAN_EMPREGO_E_UMA_QUESTA_O")), s: 0 },
       ],
     },
     {
-      t: T("Environment", "Medio Ambiente", "Meio Ambiente"),
-      q: T("How will you address climate change?", "¿Cómo vas a enfrentar el cambio climático?", "Como você vai enfrentar as mudanças climáticas?"),
+      t: T(FL_I18N.L("POLITICIAN_ENVIRONMENT"), L("POLITICIAN_MEDIO_AMBIENTE"), L("POLITICIAN_MEIO_AMBIENTE")),
+      q: T(L("POLITICIAN_HOW_WILL_YOU_ADDRESS_CLIMATE"), L("POLITICIAN_CO_MO_VAS_A_ENFRENTAR"), L("POLITICIAN_COMO_VOCE_VAI_ENFRENTAR_AS")),
       a: [
-        { t: T("Clean energy investments and stricter pollution rules.", "Inversión en energía limpia y reglas de contaminación más estrictas.", "Investimento em energia limpa e regras de poluição mais rígidas."), s: 3 },
-        { t: T("Climate rules kill jobs, so I will weaken them.", "Las reglas climáticas matan empleos, así que las voy a debilitar.", "Regras climáticas matam empregos, então vou enfraquecê-las."), s: 1 },
-        { t: T("I don't believe the science.", "No creo en la ciencia.", "Não acredito na ciência."), s: 0 },
+        { t: T(L("POLITICIAN_CLEAN_ENERGY_INVESTMENTS_AND_STRICTER"), L("POLITICIAN_INVERSIO_N_EN_ENERGI_A"), L("POLITICIAN_INVESTIMENTO_EM_ENERGIA_LIMPA_E")), s: 3 },
+        { t: T(L("POLITICIAN_CLIMATE_RULES_KILL_JOBS_SO"), L("POLITICIAN_LAS_REGLAS_CLIMA_TICAS_MATAN"), L("POLITICIAN_REGRAS_CLIMA_TICAS_MATAM_EMPREGOS")), s: 1 },
+        { t: T(L("POLITICIAN_I_DON_T_BELIEVE_THE"), L("POLITICIAN_NO_CREO_EN_LA_CIENCIA"), L("POLITICIAN_NA_O_ACREDITO_NA_CIE")), s: 0 },
       ],
     },
     {
-      t: T("Crime", "Crimen", "Crime"),
-      q: T("What will you do about violent crime?", "¿Qué vas a hacer con el crimen violento?", "O que você vai fazer com o crime violento?"),
+      t: T(FL_I18N.L("SETUP_AND_CRIME"), FL_I18N.L("POLITICIAN_CRIMEN"), FL_I18N.L("SETUP_AND_CRIME")),
+      q: T(L("POLITICIAN_WHAT_WILL_YOU_DO_ABOUT"), L("POLITICIAN_QUE_VAS_A_HACER_CON"), L("POLITICIAN_O_QUE_VOCE_VAI_FAZER")),
       a: [
-        { t: T("Fund police and prevention programs together.", "Financiar a la policía y los programas de prevención juntos.", "Financiar a polícia e programas de prevenção juntos."), s: 3 },
-        { t: T("Build more prisons and cut everything else.", "Construir más prisiones y recortar todo lo demás.", "Construir mais prisões e cortar todo o resto."), s: 1 },
-        { t: T("Blame the other party.", "Culpar al otro partido.", "Culpar o outro partido."), s: 0 },
+        { t: T(L("POLITICIAN_FUND_POLICE_AND_PREVENTION_PROGRAMS"), L("POLITICIAN_FINANCIAR_A_LA_POLICI_A"), L("POLITICIAN_FINANCIAR_A_POLI_CIA_E")), s: 3 },
+        { t: T(L("POLITICIAN_BUILD_MORE_PRISONS_AND_CUT"), L("POLITICIAN_CONSTRUIR_MA_S_PRISIONES_Y"), L("POLITICIAN_CONSTRUIR_MAIS_PRISO_ES_E")), s: 1 },
+        { t: T(L("POLITICIAN_BLAME_THE_OTHER_PARTY"), L("POLITICIAN_CULPAR_AL_OTRO_PARTIDO"), L("POLITICIAN_CULPAR_O_OUTRO_PARTIDO")), s: 0 },
       ],
     },
     {
-      t: T("Corruption", "Corrupción", "Corrupção"),
-      q: T("A donor is under investigation. What will you do?", "Un donante está bajo investigación. ¿Qué vas a hacer?", "Um doador está sob investigação. O que você vai fazer?"),
+      t: T(FL_I18N.L("DIRECTOR_DATA_CORRUPTION"), "Corrupción", "Corrupção"),
+      q: T(L("POLITICIAN_A_DONOR_IS_UNDER_INVESTIGATION"), L("POLITICIAN_UN_DONANTE_ESTA_BAJO_INVESTIGACIO"), L("POLITICIAN_UM_DOADOR_ESTA_SOB_INVESTIGAC")),
       a: [
-        { t: T("Return the money and cooperate fully.", "Devolver el dinero y cooperar totalmente.", "Devolver o dinheiro e cooperar plenamente."), s: 3 },
-        { t: T("Deny everything and attack the press.", "Negarlo todo y atacar a la prensa.", "Negar tudo e atacar a imprensa."), s: 0 },
-        { t: T("Say the investigation is a partisan witch hunt.", "Decir que la investigación es una cacería política.", "Dizer que a investigação é uma caça às bruxas partidária."), s: 1 },
+        { t: T(L("POLITICIAN_RETURN_THE_MONEY_AND_COOPERATE"), L("POLITICIAN_DEVOLVER_EL_DINERO_Y_COOPERAR"), L("POLITICIAN_DEVOLVER_O_DINHEIRO_E_COOPERAR")), s: 3 },
+        { t: T(L("POLITICIAN_DENY_EVERYTHING_AND_ATTACK_THE"), L("POLITICIAN_NEGARLO_TODO_Y_ATACAR_A"), L("POLITICIAN_NEGAR_TUDO_E_ATACAR_A")), s: 0 },
+        { t: T(L("POLITICIAN_SAY_THE_INVESTIGATION_IS_A"), L("POLITICIAN_DECIR_QUE_LA_INVESTIGACIO_N"), L("POLITICIAN_DIZER_QUE_A_INVESTIGAC_A")), s: 1 },
       ],
     },
     {
-      t: T("Healthcare", "Sanidad", "Saúde"),
-      q: T("How will you fix rising healthcare costs?", "¿Cómo vas a arreglar el aumento de los costos de salud?", "Como você vai resolver o aumento dos custos de saúde?"),
+      t: T(FL_I18N.L("HEALTH_AND_HEALTHCARE"), FL_I18N.L("POLITICIAN_SANIDAD"), "Saúde"),
+      q: T(L("POLITICIAN_HOW_WILL_YOU_FIX_RISING"), L("POLITICIAN_CO_MO_VAS_A_ARREGLAR"), L("POLITICIAN_COMO_VOCE_VAI_RESOLVER_O")),
       a: [
-        { t: T("Negotiate drug prices and expand coverage.", "Negociar precios de medicamentos y ampliar la cobertura.", "Negociar preços de medicamentos e ampliar a cobertura."), s: 3 },
-        { t: T("Let the market decide everything.", "Dejar que el mercado decida todo.", "Deixar o mercado decidir tudo."), s: 1 },
-        { t: T("Repeal coverage and call it freedom.", "Derogar la cobertura y llamarlo libertad.", "Revogar a cobertura e chamar de liberdade."), s: 0 },
+        { t: T(L("POLITICIAN_NEGOTIATE_DRUG_PRICES_AND_EXPAND"), L("POLITICIAN_NEGOCIAR_PRECIOS_DE_MEDICAMENTOS_Y"), L("POLITICIAN_NEGOCIAR_PREC_OS_DE_MEDICAMENTOS")), s: 3 },
+        { t: T(L("POLITICIAN_LET_THE_MARKET_DECIDE_EVERYTHING"), L("POLITICIAN_DEJAR_QUE_EL_MERCADO_DECIDA"), L("POLITICIAN_DEIXAR_O_MERCADO_DECIDIR_TUDO")), s: 1 },
+        { t: T(L("POLITICIAN_REPEAL_COVERAGE_AND_CALL_IT"), L("POLITICIAN_DEROGAR_LA_COBERTURA_Y_LLAMARLO"), L("POLITICIAN_REVOGAR_A_COBERTURA_E_CHAMAR")), s: 0 },
       ],
     },
     {
-      t: T("Education", "Educación", "Educação"),
-      q: T("Are public schools getting enough funding?", "¿Las escuelas públicas reciben suficiente financiamiento?", "As escolas públicas recebem financiamento suficiente?"),
+      t: T(FL_I18N.L("SPEND_EVENTS_EDUCATION"), "Educación", "Educação"),
+      q: T(L("POLITICIAN_ARE_PUBLIC_SCHOOLS_GETTING_ENOUGH"), L("POLITICIAN_LAS_ESCUELAS_PU_BLICAS_RECIBEN"), L("POLITICIAN_AS_ESCOLAS_PU_BLICAS_RECEBEM")),
       a: [
-        { t: T("Raise teacher pay and fund classrooms.", "Subir el salario docente y financiar las aulas.", "Aumentar o salário dos professores e financiar as salas."), s: 3 },
-        { t: T("Cut taxes and hope schools figure it out.", "Bajar impuestos y esperar que las escuelas se arreglen.", "Cortar impostos e esperar que as escolas se resolvam."), s: 1 },
-        { t: T("Parents should pay for public school.", "Los padres deberían pagar la escuela pública.", "Os pais deveriam pagar pela escola pública."), s: 0 },
+        { t: T(L("POLITICIAN_RAISE_TEACHER_PAY_AND_FUND"), L("POLITICIAN_SUBIR_EL_SALARIO_DOCENTE_Y"), L("POLITICIAN_AUMENTAR_O_SALA_RIO_DOS")), s: 3 },
+        { t: T(L("POLITICIAN_CUT_TAXES_AND_HOPE_SCHOOLS"), L("POLITICIAN_BAJAR_IMPUESTOS_Y_ESPERAR_QUE"), L("POLITICIAN_CORTAR_IMPOSTOS_E_ESPERAR_QUE")), s: 1 },
+        { t: T(L("POLITICIAN_PARENTS_SHOULD_PAY_FOR_PUBLIC"), L("POLITICIAN_LOS_PADRES_DEBERI_AN_PAGAR"), L("POLITICIAN_OS_PAIS_DEVERIAM_PAGAR_PELA")), s: 0 },
       ],
     },
     {
-      t: T("Housing", "Vivienda", "Moradia"),
-      q: T("Rents are out of control. What is your plan?", "Los alquileres están por las nubes. ¿Cuál es tu plan?", "Os aluguéis estão fora de controle. Qual é seu plano?"),
+      t: T(FL_I18N.L("POLITICIAN_HOUSING"), FL_I18N.L("POLITICIAN_VIVIENDA"), FL_I18N.L("POLITICIAN_MORADIA")),
+      q: T(L("POLITICIAN_RENTS_ARE_OUT_OF_CONTROL"), L("POLITICIAN_LOS_ALQUILERES_ESTA_N_POR"), L("POLITICIAN_OS_ALUGUE_IS_ESTA_O")),
       a: [
-        { t: T("Build more housing and protect renters.", "Construir más vivienda y proteger a los inquilinos.", "Construir mais moradias e proteger os inquilinos."), s: 3 },
-        { t: T("Deregulate everything and hope prices fall.", "Desregular todo y esperar que bajen los precios.", "Desregulamentar tudo e esperar que os preços caiam."), s: 1 },
-        { t: T("It is not my problem.", "No es mi problema.", "Não é meu problema."), s: 0 },
+        { t: T(L("POLITICIAN_BUILD_MORE_HOUSING_AND_PROTECT"), L("POLITICIAN_CONSTRUIR_MA_S_VIVIENDA_Y"), L("POLITICIAN_CONSTRUIR_MAIS_MORADIAS_E_PROTEGER")), s: 3 },
+        { t: T(L("POLITICIAN_DEREGULATE_EVERYTHING_AND_HOPE_PRICES"), L("POLITICIAN_DESREGULAR_TODO_Y_ESPERAR_QUE"), L("POLITICIAN_DESREGULAMENTAR_TUDO_E_ESPERAR_QUE")), s: 1 },
+        { t: T(L("POLITICIAN_IT_IS_NOT_MY_PROBLEM"), L("POLITICIAN_NO_ES_MI_PROBLEMA"), L("POLITICIAN_NA_O_E_MEU_PROBLEMA")), s: 0 },
       ],
     },
     {
-      t: T("Infrastructure", "Infraestructura", "Infraestrutura"),
-      q: T("How will you fix roads and bridges?", "¿Cómo vas a arreglar las carreteras y los puentes?", "Como você vai consertar estradas e pontes?"),
+      t: T(FL_I18N.L("POLITICIAN_INFRASTRUCTURE"), FL_I18N.L("POLITICIAN_INFRAESTRUCTURA"), FL_I18N.L("POLITICIAN_INFRAESTRUTURA")),
+      q: T(L("POLITICIAN_HOW_WILL_YOU_FIX_ROADS"), L("POLITICIAN_CO_MO_VAS_A_ARREGLAR_2"), L("POLITICIAN_COMO_VOCE_VAI_CONSERTAR_ESTRADAS")),
       a: [
-        { t: T("A funded infrastructure plan with local workers.", "Un plan de infraestructura financiado con trabajadores locales.", "Um plano de infraestrutura financiado com trabalhadores locais."), s: 3 },
-        { t: T("Wait for the federal government to pay.", "Esperar que pague el gobierno federal.", "Esperar que o governo federal pague."), s: 1 },
-        { t: T("Tax cuts will fix the roads somehow.", "Los recortes de impuestos arreglarán las carreteras de alguna forma.", "Cortes de impostos vão consertar as estradas de alguma forma."), s: 0 },
+        { t: T(L("POLITICIAN_A_FUNDED_INFRASTRUCTURE_PLAN_WITH"), L("POLITICIAN_UN_PLAN_DE_INFRAESTRUCTURA_FINANCIADO"), L("POLITICIAN_UM_PLANO_DE_INFRAESTRUTURA_FINANCIADO")), s: 3 },
+        { t: T(L("POLITICIAN_WAIT_FOR_THE_FEDERAL_GOVERNMENT"), L("POLITICIAN_ESPERAR_QUE_PAGUE_EL_GOBIERNO"), L("POLITICIAN_ESPERAR_QUE_O_GOVERNO_FEDERAL")), s: 1 },
+        { t: T(L("POLITICIAN_TAX_CUTS_WILL_FIX_THE"), L("POLITICIAN_LOS_RECORTES_DE_IMPUESTOS_ARREGLARA"), L("POLITICIAN_CORTES_DE_IMPOSTOS_VA_O")), s: 0 },
       ],
     },
   ];
@@ -954,243 +954,243 @@
     {
       id: "river",
       icon: E("1f3ed"),
-      title: T("Factory Dumping", "Vertido de la fábrica", "Despejo da fábrica"),
-      lead: T("A factory has been dumping waste into the river. The cameras are waiting for your response.", "Una fábrica ha estado vertiendo residuos al río. Las cámaras esperan tu respuesta.", "Uma fábrica vem despejando resíduos no rio. As câmeras esperam sua resposta."),
+      title: T(L("POLITICIAN_FACTORY_DUMPING"), L("POLITICIAN_VERTIDO_DE_LA_FA_BRICA"), L("POLITICIAN_DESPEJO_DA_FA_BRICA")),
+      lead: T(L("POLITICIAN_A_FACTORY_HAS_BEEN_DUMPING"), L("POLITICIAN_UNA_FA_BRICA_HA_ESTADO"), L("POLITICIAN_UMA_FA_BRICA_VEM_DESPEJANDO")),
       choices: [
-        evChoice(T("Fund a cleanup", "Financiar una limpieza", "Financiar uma limpeza"), T("Cleanup Announced", "Limpieza anunciada", "Limpeza anunciada"), T("You sent crews to the river. Families can fish there again, and the photos are good.", "Enviaste cuadrillas al río. Las familias pueden pescar otra vez, y las fotos son buenas.", "Você enviou equipes ao rio. As famílias podem pescar de novo, e as fotos são boas."), { money: -12000, approval: 5, happiness: 2 }),
-        evChoice(T("Make the factory pay", "Hacer que la fábrica pague", "Fazer a fábrica pagar"), T("Factory Pays", "La fábrica paga", "A fábrica paga"), T("You forced the company to fund the cleanup. It wrote a check, and its lawyers are watching you.", "Obligaste a la empresa a financiar la limpieza. Firmó un cheque, y sus abogados te están vigilando.", "Você forçou a empresa a financiar a limpeza. Ela assinou um cheque, e seus advogados estão de olho em você."), { funds: 8000, approval: 2 }),
-        evChoice(T("Ignore the report", "Ignorar el informe", "Ignorar o relatório"), T("River Still Toxic", "El río sigue tóxico", "O rio continua tóxico"), T("The story grew for weeks. Voters noticed the silence.", "La historia creció durante semanas. Los votantes notaron el silencio.", "A história cresceu por semanas. Os eleitores notaram o silêncio."), { approval: -6, happiness: -2 }),
+        evChoice(T(L("POLITICIAN_FUND_A_CLEANUP"), L("POLITICIAN_FINANCIAR_UNA_LIMPIEZA"), L("POLITICIAN_FINANCIAR_UMA_LIMPEZA")), T(L("POLITICIAN_CLEANUP_ANNOUNCED"), L("POLITICIAN_LIMPIEZA_ANUNCIADA"), L("POLITICIAN_LIMPEZA_ANUNCIADA")), T(L("POLITICIAN_YOU_SENT_CREWS_TO_THE"), L("POLITICIAN_ENVIASTE_CUADRILLAS_AL_RI_O"), L("POLITICIAN_VOCE_ENVIOU_EQUIPES_AO_RIO")), { money: -12000, approval: 5, happiness: 2 }),
+        evChoice(T(L("POLITICIAN_MAKE_THE_FACTORY_PAY"), L("POLITICIAN_HACER_QUE_LA_FA_BRICA"), L("POLITICIAN_FAZER_A_FA_BRICA_PAGAR")), T(L("POLITICIAN_FACTORY_PAYS"), L("POLITICIAN_LA_FA_BRICA_PAGA"), L("POLITICIAN_A_FA_BRICA_PAGA")), T(L("POLITICIAN_YOU_FORCED_THE_COMPANY_TO"), L("POLITICIAN_OBLIGASTE_A_LA_EMPRESA_A"), L("POLITICIAN_VOCE_FORC_OU_A_EMPRESA")), { funds: 8000, approval: 2 }),
+        evChoice(T(L("POLITICIAN_IGNORE_THE_REPORT"), L("POLITICIAN_IGNORAR_EL_INFORME"), L("POLITICIAN_IGNORAR_O_RELATO_RIO")), T(L("POLITICIAN_RIVER_STILL_TOXIC"), L("POLITICIAN_EL_RI_O_SIGUE_TO"), L("POLITICIAN_O_RIO_CONTINUA_TO_XICO")), T(L("POLITICIAN_THE_STORY_GREW_FOR_WEEKS"), L("POLITICIAN_LA_HISTORIA_CRECIO_DURANTE_SEMANAS"), L("POLITICIAN_A_HISTO_RIA_CRESCEU_POR")), { approval: -6, happiness: -2 }),
       ],
     },
     {
       id: "donor",
       icon: E("1f4b0"),
-      title: T("Donor Investigation", "Investigación a un donante", "Investigação de um doador"),
-      lead: T("A major donor is under investigation. Reporters want to know what you knew.", "Un gran donante está bajo investigación. Los periodistas quieren saber qué sabías.", "Um grande doador está sob investigação. Os repórteres querem saber o que você sabia."),
+      title: T(L("POLITICIAN_DONOR_INVESTIGATION"), L("POLITICIAN_INVESTIGACIO_N_A_UN_DONANTE"), L("POLITICIAN_INVESTIGAC_A_O_DE_UM")),
+      lead: T(L("POLITICIAN_A_MAJOR_DONOR_IS_UNDER"), L("POLITICIAN_UN_GRAN_DONANTE_ESTA_BAJO"), L("POLITICIAN_UM_GRANDE_DOADOR_ESTA_SOB")),
       choices: [
-        evChoice(T("Cooperate fully", "Cooperar totalmente", "Cooperar plenamente"), T("Full Cooperation", "Cooperación total", "Cooperação total"), T("You released the records and answered every question. It cost you a donor, not your credibility.", "Publicaste los registros y respondiste todo. Te costó un donante, no tu credibilidad.", "Você divulgou os registros e respondeu tudo. Custou um doador, não sua credibilidade."), { approval: 6, funds: -10000 }),
-        evChoice(T("Deny everything", "Negarlo todo", "Negar tudo"), T("Denials Everywhere", "Negaciones por todas partes", "Negações por toda parte"), T("Your denials held for a day. Then a second document surfaced.", "Tus negaciones duraron un día. Luego apareció un segundo documento.", "Suas negações duraram um dia. Depois surgiu um segundo documento."), { approval: -5, funds: 5000 }),
-        evChoice(T("Return the donation", "Devolver la donación", "Devolver a doação"), T("Money Returned", "Dinero devuelto", "Dinheiro devolvido"), T("You returned the money and called for transparency. The story lost steam.", "Devolviste el dinero y pediste transparencia. La historia perdió fuerza.", "Você devolveu o dinheiro e pediu transparência. A história perdeu força."), { approval: 8, funds: -15000 }),
+        evChoice(T(L("MILEV_GENERAL_COOPERATE_FULLY"), L("POLITICIAN_COOPERAR_TOTALMENTE"), L("POLITICIAN_COOPERAR_PLENAMENTE")), T(L("POLITICIAN_FULL_COOPERATION"), L("POLITICIAN_COOPERACIO_N_TOTAL"), L("POLITICIAN_COOPERAC_A_O_TOTAL")), T(L("POLITICIAN_YOU_RELEASED_THE_RECORDS_AND"), L("POLITICIAN_PUBLICASTE_LOS_REGISTROS_Y_RESPONDISTE"), L("POLITICIAN_VOCE_DIVULGOU_OS_REGISTROS_E")), { approval: 6, funds: -10000 }),
+        evChoice(T(L("PARENT_EVENTS_DENY_EVERYTHING"), L("POLITICIAN_NEGARLO_TODO"), L("POLITICIAN_NEGAR_TUDO")), T(L("POLITICIAN_DENIALS_EVERYWHERE"), L("POLITICIAN_NEGACIONES_POR_TODAS_PARTES"), L("POLITICIAN_NEGAC_O_ES_POR_TODA")), T(L("POLITICIAN_YOUR_DENIALS_HELD_FOR_A"), L("POLITICIAN_TUS_NEGACIONES_DURARON_UN_DI"), L("POLITICIAN_SUAS_NEGAC_O_ES_DURARAM")), { approval: -5, funds: 5000 }),
+        evChoice(T(L("POLITICIAN_RETURN_THE_DONATION"), L("POLITICIAN_DEVOLVER_LA_DONACIO_N"), L("POLITICIAN_DEVOLVER_A_DOAC_A_O")), T(L("POLITICIAN_MONEY_RETURNED"), L("POLITICIAN_DINERO_DEVUELTO"), L("POLITICIAN_DINHEIRO_DEVOLVIDO")), T(L("POLITICIAN_YOU_RETURNED_THE_MONEY_AND"), L("POLITICIAN_DEVOLVISTE_EL_DINERO_Y_PEDISTE"), L("POLITICIAN_VOCE_DEVOLVEU_O_DINHEIRO_E")), { approval: 8, funds: -15000 }),
       ],
     },
     {
       id: "crimewave",
       icon: E("1f6a8"),
-      title: T("Crime Wave", "Ola de crimen", "Onda de crime"),
-      lead: T("Violent crime is up and the evening news leads with it every night.", "El crimen violento aumentó y las noticias de la noche lo ponen primero cada día.", "O crime violento aumentou e o noticiário da noite abre com isso toda noite."),
+      title: T(L("POLITICIAN_CRIME_WAVE"), L("POLITICIAN_OLA_DE_CRIMEN"), L("POLITICIAN_ONDA_DE_CRIME")),
+      lead: T(L("POLITICIAN_VIOLENT_CRIME_IS_UP_AND"), L("POLITICIAN_EL_CRIMEN_VIOLENTO_AUMENTO_Y"), L("POLITICIAN_O_CRIME_VIOLENTO_AUMENTOU_E")),
       choices: [
-        evChoice(T("Hire more police", "Contratar más policías", "Contratar mais policiais"), T("More Officers", "Más agentes", "Mais agentes"), T("You funded new patrols. The police union is grateful, and so are nervous voters.", "Financiaste nuevas patrullas. El sindicato policial está agradecido, y los votantes nerviosos también.", "Você financiou novas patrulhas. O sindicato da polícia agradece, e os eleitores nervosos também."), { money: -15000, approval: 5, happiness: -1 }),
-        evChoice(T("Fund prevention programs", "Financiar programas de prevención", "Financiar programas de prevenção"), T("Prevention First", "Prevención primero", "Prevenção em primeiro lugar"), T("You invested in youth centers and job programs. It will take years, but families feel heard.", "Invertiste en centros juveniles y programas de empleo. Tardará años, pero las familias se sienten escuchadas.", "Você investiu em centros juvenis e programas de emprego. Vai levar anos, mas as famílias se sentem ouvidas."), { money: -10000, approval: 4, happiness: 2 }),
-        evChoice(T("Blame your opponent", "Culpar a tu rival", "Culpar seu rival"), T("Attack Mode", "Modo ataque", "Modo ataque"), T("The attack played well on partisan media and badly everywhere else.", "El ataque funcionó en medios partidistas y mal en todo lo demás.", "O ataque funcionou na mídia partidária e mal em todo o resto."), { approval: -3, happiness: -1 }),
+        evChoice(T(L("POLITICIAN_HIRE_MORE_POLICE"), L("POLITICIAN_CONTRATAR_MA_S_POLICI_AS"), L("POLITICIAN_CONTRATAR_MAIS_POLICIAIS")), T(L("POLITICIAN_MORE_OFFICERS"), L("POLITICIAN_MA_S_AGENTES"), L("POLITICIAN_MAIS_AGENTES")), T(L("POLITICIAN_YOU_FUNDED_NEW_PATROLS_THE"), L("POLITICIAN_FINANCIASTE_NUEVAS_PATRULLAS_EL_SINDICATO"), L("POLITICIAN_VOCE_FINANCIOU_NOVAS_PATRULHAS_O")), { money: -15000, approval: 5, happiness: -1 }),
+        evChoice(T(L("POLITICIAN_FUND_PREVENTION_PROGRAMS"), L("POLITICIAN_FINANCIAR_PROGRAMAS_DE_PREVENCIO_N"), L("POLITICIAN_FINANCIAR_PROGRAMAS_DE_PREVENC_A")), T(L("POLITICIAN_PREVENTION_FIRST"), L("POLITICIAN_PREVENCIO_N_PRIMERO"), L("POLITICIAN_PREVENC_A_O_EM_PRIMEIRO")), T(L("POLITICIAN_YOU_INVESTED_IN_YOUTH_CENTERS"), L("POLITICIAN_INVERTISTE_EN_CENTROS_JUVENILES_Y"), L("POLITICIAN_VOCE_INVESTIU_EM_CENTROS_JUVENIS")), { money: -10000, approval: 4, happiness: 2 }),
+        evChoice(T(L("POLITICIAN_BLAME_YOUR_OPPONENT"), L("POLITICIAN_CULPAR_A_TU_RIVAL"), L("POLITICIAN_CULPAR_SEU_RIVAL")), T(L("POLITICIAN_ATTACK_MODE"), L("POLITICIAN_MODO_ATAQUE"), L("POLITICIAN_MODO_ATAQUE")), T(L("POLITICIAN_THE_ATTACK_PLAYED_WELL_ON"), L("POLITICIAN_EL_ATAQUE_FUNCIONO_EN_MEDIOS"), L("POLITICIAN_O_ATAQUE_FUNCIONOU_NA_MI")), { approval: -3, happiness: -1 }),
       ],
     },
     {
       id: "teachers",
       icon: E("1f3eb"),
-      title: T("Teachers' Strike", "Huelga de maestros", "Greve dos professores"),
-      lead: T("Teachers walked out over pay. Schools are closed and parents are furious.", "Los maestros se fueron a la huelga por el salario. Las escuelas están cerradas y los padres están furiosos.", "Os professores entraram em greve por salário. As escolas estão fechadas e os pais estão furiosos."),
+      title: T(L("POLITICIAN_TEACHERS_STRIKE"), L("POLITICIAN_HUELGA_DE_MAESTROS"), L("POLITICIAN_GREVE_DOS_PROFESSORES")),
+      lead: T(L("POLITICIAN_TEACHERS_WALKED_OUT_OVER_PAY"), L("POLITICIAN_LOS_MAESTROS_SE_FUERON_A"), L("POLITICIAN_OS_PROFESSORES_ENTRARAM_EM_GREVE")),
       choices: [
-        evChoice(T("Raise teacher pay", "Subir el salario docente", "Aumentar o salário dos professores"), T("Deal Reached", "Acuerdo alcanzado", "Acordo alcançado"), T("You funded a raise and the strike ended. Parents are relieved.", "Financiaste un aumento y la huelga terminó. Los padres están aliviados.", "Você financiou um aumento e a greve acabou. Os pais estão aliviados."), { money: -18000, approval: 6, happiness: 1 }),
-        evChoice(T("Replace the teachers", "Reemplazar a los maestros", "Substituir os professores"), T("Classrooms Empty", "Aulas vacías", "Salas vazias"), T("Substitutes could not cover the gap. The photos of empty classrooms hurt you.", "Los sustitutos no cubrieron el hueco. Las fotos de aulas vacías te hicieron daño.", "Os substitutos não cobriram a lacuna. As fotos de salas vazias te machucaram."), { money: -5000, approval: -7, happiness: -2 }),
-        evChoice(T("Wait them out", "Esperar a que se rindan", "Esperar que desistam"), T("Strike Drags On", "La huelga se alarga", "A greve se arrasta"), T("The strike lasted three weeks. Everyone blamed you.", "La huelga duró tres semanas. Todos te culparon.", "A greve durou três semanas. Todos culparam você."), { approval: -4, happiness: -2 }),
+        evChoice(T(L("POLITICIAN_RAISE_TEACHER_PAY"), L("POLITICIAN_SUBIR_EL_SALARIO_DOCENTE"), L("POLITICIAN_AUMENTAR_O_SALA_RIO_DOS_2")), T(L("POLITICIAN_DEAL_REACHED"), L("POLITICIAN_ACUERDO_ALCANZADO"), L("POLITICIAN_ACORDO_ALCANC_ADO")), T(L("POLITICIAN_YOU_FUNDED_A_RAISE_AND"), L("POLITICIAN_FINANCIASTE_UN_AUMENTO_Y_LA"), L("POLITICIAN_VOCE_FINANCIOU_UM_AUMENTO_E")), { money: -18000, approval: 6, happiness: 1 }),
+        evChoice(T(L("POLITICIAN_REPLACE_THE_TEACHERS"), L("POLITICIAN_REEMPLAZAR_A_LOS_MAESTROS"), L("POLITICIAN_SUBSTITUIR_OS_PROFESSORES")), T(L("POLITICIAN_CLASSROOMS_EMPTY"), L("POLITICIAN_AULAS_VACI_AS"), L("POLITICIAN_SALAS_VAZIAS")), T(L("POLITICIAN_SUBSTITUTES_COULD_NOT_COVER_THE"), L("POLITICIAN_LOS_SUSTITUTOS_NO_CUBRIERON_EL"), L("POLITICIAN_OS_SUBSTITUTOS_NA_O_COBRIRAM")), { money: -5000, approval: -7, happiness: -2 }),
+        evChoice(T(L("MYCARTEL_WAIT_THEM_OUT"), L("POLITICIAN_ESPERAR_A_QUE_SE_RINDAN"), L("POLITICIAN_ESPERAR_QUE_DESISTAM")), T(L("POLITICIAN_STRIKE_DRAGS_ON"), L("POLITICIAN_LA_HUELGA_SE_ALARGA"), L("POLITICIAN_A_GREVE_SE_ARRASTA")), T(L("POLITICIAN_THE_STRIKE_LASTED_THREE_WEEKS"), L("POLITICIAN_LA_HUELGA_DURO_TRES_SEMANAS"), L("POLITICIAN_A_GREVE_DUROU_TRE_S")), { approval: -4, happiness: -2 }),
       ],
     },
     {
       id: "hospital",
       icon: E("1f3e5"),
-      title: T("Hospital Closure", "Cierre de hospital", "Fechamento de hospital"),
-      lead: T("The only hospital in a poor neighborhood is closing. Thousands will lose care.", "El único hospital de un barrio pobre está cerrando. Miles perderán atención.", "O único hospital de um bairro pobre está fechando. Milhares perderão atendimento."),
+      title: T(L("POLITICIAN_HOSPITAL_CLOSURE"), L("POLITICIAN_CIERRE_DE_HOSPITAL"), L("POLITICIAN_FECHAMENTO_DE_HOSPITAL")),
+      lead: T(L("POLITICIAN_THE_ONLY_HOSPITAL_IN_A"), L("POLITICIAN_EL_U_NICO_HOSPITAL_DE"), L("POLITICIAN_O_U_NICO_HOSPITAL_DE")),
       choices: [
-        evChoice(T("Bail out the hospital", "Rescatar el hospital", "Salvar o hospital"), T("Hospital Saved", "Hospital salvado", "Hospital salvo"), T("You found the money. Nurses cheered and patients wrote thank-you notes.", "Encontraste el dinero. Las enfermeras celebraron y los pacientes escribieron notas de agradecimiento.", "Você encontrou o dinheiro. As enfermeiras comemoraram e os pacientes escreveram cartas de agradecimento."), { money: -20000, approval: 7, happiness: 2 }),
-        evChoice(T("Sell it to a private buyer", "Venderlo a un comprador privado", "Vender a um comprador privado"), T("Private Buyer", "Comprador privado", "Comprador privado"), T("The hospital reopened with fewer beds and higher bills. The new owner donated to your campaign.", "El hospital reabrió con menos camas y facturas más altas. El nuevo dueño donó a tu campaña.", "O hospital reabriu com menos leitos e contas mais altas. O novo dono doou para sua campanha."), { funds: 12000, approval: -5, happiness: -2 }),
-        evChoice(T("Visit for a photo op", "Visitar para una foto", "Visitar para uma foto"), T("Photo Op", "Foto para la prensa", "Foto para a imprensa"), T("You toured the ward and left. Nothing changed.", "Recorriste la sala y te fuiste. Nada cambió.", "Você visitou a ala e foi embora. Nada mudou."), { approval: 1, happiness: -1 }),
+        evChoice(T(L("POLITICIAN_BAIL_OUT_THE_HOSPITAL"), L("POLITICIAN_RESCATAR_EL_HOSPITAL"), L("POLITICIAN_SALVAR_O_HOSPITAL")), T(L("POLITICIAN_HOSPITAL_SAVED"), L("POLITICIAN_HOSPITAL_SALVADO"), L("POLITICIAN_HOSPITAL_SALVO")), T(L("POLITICIAN_YOU_FOUND_THE_MONEY_NURSES"), L("POLITICIAN_ENCONTRASTE_EL_DINERO_LAS_ENFERMERAS"), L("POLITICIAN_VOCE_ENCONTROU_O_DINHEIRO_AS")), { money: -20000, approval: 7, happiness: 2 }),
+        evChoice(T(L("POLITICIAN_SELL_IT_TO_A_PRIVATE"), L("POLITICIAN_VENDERLO_A_UN_COMPRADOR_PRIVADO"), L("POLITICIAN_VENDER_A_UM_COMPRADOR_PRIVADO")), T(L("POLITICIAN_PRIVATE_BUYER"), L("POLITICIAN_COMPRADOR_PRIVADO"), L("POLITICIAN_COMPRADOR_PRIVADO")), T(L("POLITICIAN_THE_HOSPITAL_REOPENED_WITH_FEWER"), L("POLITICIAN_EL_HOSPITAL_REABRIO_CON_MENOS"), L("POLITICIAN_O_HOSPITAL_REABRIU_COM_MENOS")), { funds: 12000, approval: -5, happiness: -2 }),
+        evChoice(T(L("POLITICIAN_VISIT_FOR_A_PHOTO_OP"), L("POLITICIAN_VISITAR_PARA_UNA_FOTO"), L("POLITICIAN_VISITAR_PARA_UMA_FOTO")), T(L("POLITICIAN_PHOTO_OP"), L("POLITICIAN_FOTO_PARA_LA_PRENSA"), L("POLITICIAN_FOTO_PARA_A_IMPRENSA")), T(L("POLITICIAN_YOU_TOURED_THE_WARD_AND"), L("POLITICIAN_RECORRISTE_LA_SALA_Y_TE"), L("POLITICIAN_VOCE_VISITOU_A_ALA_E")), { approval: 1, happiness: -1 }),
       ],
     },
     {
       id: "storm",
       icon: E("1f32a-fe0f"),
-      title: T("Hurricane Relief", "Ayuda por el huracán", "Ajuda pelo furacão"),
-      lead: T("A hurricane flattened entire neighborhoods. The state is asking what you will do.", "Un huracán arrasó barrios enteros. El estado pregunta qué vas a hacer.", "Um furacão arrasou bairros inteiros. O estado pergunta o que você vai fazer."),
+      title: T(L("MILEV_GENERAL_HURRICANE_RELIEF"), L("POLITICIAN_AYUDA_POR_EL_HURACA_N"), L("POLITICIAN_AJUDA_PELO_FURACA_O")),
+      lead: T(L("POLITICIAN_A_HURRICANE_FLATTENED_ENTIRE_NEIGHBORHOODS"), L("POLITICIAN_UN_HURACA_N_ARRASO_BARRIOS"), L("POLITICIAN_UM_FURACA_O_ARRASOU_BAIRROS")),
       choices: [
-        evChoice(T("Release emergency funds", "Liberar fondos de emergencia", "Liberar fundos de emergência"), T("Relief Arrives", "Llega la ayuda", "A ajuda chega"), T("You moved fast and people noticed. Shelters opened within hours.", "Actuaste rápido y la gente lo notó. Los refugios abrieron en horas.", "Você agiu rápido e as pessoas notaram. Os abrigos abriram em horas."), { money: -25000, approval: 8, happiness: 3 }),
-        evChoice(T("Visit the damage", "Visitar los daños", "Visitar os danos"), T("On the Ground", "En el terreno", "No local"), T("You spent the day with victims. It was symbolic, but it mattered.", "Pasaste el día con las víctimas. Fue simbólico, pero importó.", "Você passou o dia com as vítimas. Foi simbólico, mas importou."), { approval: 3, happiness: 1 }),
-        evChoice(T("Blame the federal government", "Culpar al gobierno federal", "Culpar o governo federal"), T("Washington Blame", "Culpa a Washington", "Culpa a Washington"), T("Your base liked it. The victims did not.", "A tu base le gustó. A las víctimas no.", "Sua base gostou. As vítimas não."), { approval: -2, happiness: -1 }),
+        evChoice(T(L("POLITICIAN_RELEASE_EMERGENCY_FUNDS"), L("POLITICIAN_LIBERAR_FONDOS_DE_EMERGENCIA"), L("POLITICIAN_LIBERAR_FUNDOS_DE_EMERGE_NCIA")), T(L("POLITICIAN_RELIEF_ARRIVES"), L("POLITICIAN_LLEGA_LA_AYUDA"), L("POLITICIAN_A_AJUDA_CHEGA")), T(L("POLITICIAN_YOU_MOVED_FAST_AND_PEOPLE"), L("POLITICIAN_ACTUASTE_RA_PIDO_Y_LA"), L("POLITICIAN_VOCE_AGIU_RA_PIDO_E")), { money: -25000, approval: 8, happiness: 3 }),
+        evChoice(T(L("POLITICIAN_VISIT_THE_DAMAGE"), L("POLITICIAN_VISITAR_LOS_DAN_OS"), L("POLITICIAN_VISITAR_OS_DANOS")), T(L("POLITICIAN_ON_THE_GROUND"), L("POLITICIAN_EN_EL_TERRENO"), L("POLITICIAN_NO_LOCAL")), T(L("POLITICIAN_YOU_SPENT_THE_DAY_WITH"), L("POLITICIAN_PASASTE_EL_DI_A_CON"), L("POLITICIAN_VOCE_PASSOU_O_DIA_COM")), { approval: 3, happiness: 1 }),
+        evChoice(T(L("POLITICIAN_BLAME_THE_FEDERAL_GOVERNMENT"), L("POLITICIAN_CULPAR_AL_GOBIERNO_FEDERAL"), L("POLITICIAN_CULPAR_O_GOVERNO_FEDERAL")), T(L("POLITICIAN_WASHINGTON_BLAME"), L("POLITICIAN_CULPA_A_WASHINGTON"), L("POLITICIAN_CULPA_A_WASHINGTON")), T(L("POLITICIAN_YOUR_BASE_LIKED_IT_THE"), L("POLITICIAN_A_TU_BASE_LE_GUSTO"), L("POLITICIAN_SUA_BASE_GOSTOU_AS_VI")), { approval: -2, happiness: -1 }),
       ],
     },
     {
       id: "border",
       icon: E("1f6c2"),
-      title: T("Border Surge", "Aumento en la frontera", "Aumento na fronteira"),
-      lead: T("A surge at the border is dominating the news. Both sides want a clear answer.", "Un aumento en la frontera domina las noticias. Ambos lados quieren una respuesta clara.", "Um aumento na fronteira domina as notícias. Os dois lados querem uma resposta clara."),
+      title: T(L("POLITICIAN_BORDER_SURGE"), L("POLITICIAN_AUMENTO_EN_LA_FRONTERA"), L("POLITICIAN_AUMENTO_NA_FRONTEIRA")),
+      lead: T(L("POLITICIAN_A_SURGE_AT_THE_BORDER"), L("POLITICIAN_UN_AUMENTO_EN_LA_FRONTERA"), L("POLITICIAN_UM_AUMENTO_NA_FRONTEIRA_DOMINA")),
       choices: [
-        evChoice(T("Pass a border security bill", "Aprobar una ley de seguridad fronteriza", "Aprovar uma lei de segurança na fronteira"), T("Security Bill", "Ley de seguridad", "Lei de segurança"), T("You passed a tough bill. It satisfied some voters and angered others.", "Aprobaste una ley dura. Satisfizo a algunos votantes y enojó a otros.", "Você aprovou uma lei dura. Satisfez alguns eleitores e irritou outros."), { approval: 4, happiness: -1, laws: 1, lawTitle: T("Border Security Act", "Ley de Seguridad Fronteriza", "Lei de Segurança da Fronteira") }),
-        evChoice(T("Fund humanitarian aid", "Financiar ayuda humanitaria", "Financiar ajuda humanitária"), T("Aid Approved", "Ayuda aprobada", "Ajuda aprovada"), T("You sent aid to shelters and processing centers. Advocates praised you.", "Enviaste ayuda a refugios y centros de procesamiento. Los defensores te elogiaron.", "Você enviou ajuda a abrigos e centros de processamento. Os defensores elogiaram você."), { money: -12000, approval: 5, happiness: 2 }),
-        evChoice(T("Avoid the issue", "Evitar el tema", "Evitar o assunto"), T("No Comment", "Sin comentarios", "Sem comentários"), T("The silence became the story.", "El silencio se convirtió en la historia.", "O silêncio virou a história."), { approval: -5, happiness: -1 }),
+        evChoice(T(L("POLITICIAN_PASS_A_BORDER_SECURITY_BILL"), L("POLITICIAN_APROBAR_UNA_LEY_DE_SEGURIDAD"), L("POLITICIAN_APROVAR_UMA_LEI_DE_SEGURANC")), T(L("POLITICIAN_SECURITY_BILL"), L("POLITICIAN_LEY_DE_SEGURIDAD"), L("POLITICIAN_LEI_DE_SEGURANC_A")), T(L("POLITICIAN_YOU_PASSED_A_TOUGH_BILL"), L("POLITICIAN_APROBASTE_UNA_LEY_DURA_SATISFIZO"), L("POLITICIAN_VOCE_APROVOU_UMA_LEI_DURA")), { approval: 4, happiness: -1, laws: 1, lawTitle: T(L("POLITICIAN_BORDER_SECURITY_ACT"), L("POLITICIAN_LEY_DE_SEGURIDAD_FRONTERIZA"), L("POLITICIAN_LEI_DE_SEGURANC_A_DA")) }),
+        evChoice(T(L("POLITICIAN_FUND_HUMANITARIAN_AID"), L("POLITICIAN_FINANCIAR_AYUDA_HUMANITARIA"), L("POLITICIAN_FINANCIAR_AJUDA_HUMANITA_RIA")), T(L("POLITICIAN_AID_APPROVED"), L("POLITICIAN_AYUDA_APROBADA"), L("POLITICIAN_AJUDA_APROVADA")), T(L("POLITICIAN_YOU_SENT_AID_TO_SHELTERS"), L("POLITICIAN_ENVIASTE_AYUDA_A_REFUGIOS_Y"), L("POLITICIAN_VOCE_ENVIOU_AJUDA_A_ABRIGOS")), { money: -12000, approval: 5, happiness: 2 }),
+        evChoice(T(L("POLITICIAN_AVOID_THE_ISSUE"), L("POLITICIAN_EVITAR_EL_TEMA"), L("POLITICIAN_EVITAR_O_ASSUNTO")), T(L("POLITICIAN_NO_COMMENT"), L("POLITICIAN_SIN_COMENTARIOS"), L("POLITICIAN_SEM_COMENTA_RIOS")), T(L("POLITICIAN_THE_SILENCE_BECAME_THE_STORY"), L("POLITICIAN_EL_SILENCIO_SE_CONVIRTIO_EN"), L("POLITICIAN_O_SILE_NCIO_VIROU_A")), { approval: -5, happiness: -1 }),
       ],
     },
     {
       id: "housing",
       icon: E("1f3e0"),
-      title: T("Housing Crisis", "Crisis de vivienda", "Crise de moradia"),
-      lead: T("Rents are rising faster than wages. Families are being priced out.", "Los alquileres suben más rápido que los salarios. Las familias no pueden pagar.", "Os aluguéis sobem mais rápido que os salários. As famílias estão sendo expulsas."),
+      title: T(L("POLITICIAN_HOUSING_CRISIS"), L("POLITICIAN_CRISIS_DE_VIVIENDA"), L("POLITICIAN_CRISE_DE_MORADIA")),
+      lead: T(L("POLITICIAN_RENTS_ARE_RISING_FASTER_THAN"), L("POLITICIAN_LOS_ALQUILERES_SUBEN_MA_S"), L("POLITICIAN_OS_ALUGUE_IS_SOBEM_MAIS")),
       choices: [
-        evChoice(T("Cap rents", "Limitar los alquileres", "Limitar os aluguéis"), T("Rent Cap Passed", "Tope de alquiler aprobado", "Teto de aluguel aprovado"), T("Tenants celebrated. Developers warned of fewer projects.", "Los inquilinos celebraron. Los desarrolladores advirtieron menos proyectos.", "Os inquilinos comemoraram. Os incorporadores avisaram sobre menos projetos."), { approval: 6, funds: -8000, happiness: 1 }),
-        evChoice(T("Give developers incentives", "Dar incentivos a los desarrolladores", "Dar incentivos aos incorporadores"), T("Building Boom", "Auge de construcción", "Boom de construção"), T("New towers broke ground. The developers remembered your help.", "Nuevas torres empezaron a construirse. Los desarrolladores recordaron tu ayuda.", "Novas torres começaram a ser construídas. Os incorporadores lembraram da sua ajuda."), { funds: 15000, approval: -4, happiness: -1 }),
-        evChoice(T("Create a task force", "Crear un grupo de trabajo", "Criar uma força-tarefa"), T("Task Force", "Grupo de trabajo", "Força-tarefa"), T("The task force will report next year. Nobody is holding their breath.", "El grupo de trabajo presentará su informe el próximo año. Nadie se aguanta la respiración.", "A força-tarefa vai relatar no próximo ano. Ninguém está ansioso."), { money: -3000, approval: 1 }),
+        evChoice(T(L("POLITICIAN_CAP_RENTS"), L("POLITICIAN_LIMITAR_LOS_ALQUILERES"), L("POLITICIAN_LIMITAR_OS_ALUGUE_IS")), T(L("POLITICIAN_RENT_CAP_PASSED"), L("POLITICIAN_TOPE_DE_ALQUILER_APROBADO"), L("POLITICIAN_TETO_DE_ALUGUEL_APROVADO")), T(L("POLITICIAN_TENANTS_CELEBRATED_DEVELOPERS_WARNED_OF"), L("POLITICIAN_LOS_INQUILINOS_CELEBRARON_LOS_DESARROLLADORES"), L("POLITICIAN_OS_INQUILINOS_COMEMORARAM_OS_INCORPORADORES")), { approval: 6, funds: -8000, happiness: 1 }),
+        evChoice(T(L("POLITICIAN_GIVE_DEVELOPERS_INCENTIVES"), L("POLITICIAN_DAR_INCENTIVOS_A_LOS_DESARROLLADORES"), L("POLITICIAN_DAR_INCENTIVOS_AOS_INCORPORADORES")), T(L("POLITICIAN_BUILDING_BOOM"), L("POLITICIAN_AUGE_DE_CONSTRUCCIO_N"), L("POLITICIAN_BOOM_DE_CONSTRUC_A_O")), T(L("POLITICIAN_NEW_TOWERS_BROKE_GROUND_THE"), L("POLITICIAN_NUEVAS_TORRES_EMPEZARON_A_CONSTRUIRSE"), L("POLITICIAN_NOVAS_TORRES_COMEC_ARAM_A")), { funds: 15000, approval: -4, happiness: -1 }),
+        evChoice(T(L("POLITICIAN_CREATE_A_TASK_FORCE"), L("POLITICIAN_CREAR_UN_GRUPO_DE_TRABAJO"), L("POLITICIAN_CRIAR_UMA_FORC_A_TAREFA")), T(L("SERIAL_KILLER_TASK_FORCE"), L("POLITICIAN_GRUPO_DE_TRABAJO"), "Força-tarefa"), T(L("POLITICIAN_THE_TASK_FORCE_WILL_REPORT"), L("POLITICIAN_EL_GRUPO_DE_TRABAJO_PRESENTARA"), L("POLITICIAN_A_FORC_A_TAREFA_VAI")), { money: -3000, approval: 1 }),
       ],
     },
     {
       id: "transit",
       icon: E("1f68c"),
-      title: T("Transit Strike", "Huelga de transporte", "Greve do transporte"),
-      lead: T("Bus and train workers are on strike. The city is crawling.", "Los trabajadores de autobuses y trenes están en huelga. La ciudad avanza a paso de tortuga.", "Os trabalhadores de ônibus e trens estão em greve. A cidade está engatinhando."),
+      title: T(L("POLITICIAN_TRANSIT_STRIKE"), L("POLITICIAN_HUELGA_DE_TRANSPORTE"), L("POLITICIAN_GREVE_DO_TRANSPORTE")),
+      lead: T(L("POLITICIAN_BUS_AND_TRAIN_WORKERS_ARE"), L("POLITICIAN_LOS_TRABAJADORES_DE_AUTOBUSES_Y"), L("POLITICIAN_OS_TRABALHADORES_DE_O_NIBUS")),
       choices: [
-        evChoice(T("Fund the transit authority", "Financiar la autoridad de transporte", "Financiar a autoridade de transporte"), T("Buses Roll Again", "Los autobuses vuelven", "Os ônibus voltam"), T("You brokered a deal and service resumed. Commuters are grateful.", "Negociaste un acuerdo y el servicio volvió. Los pasajeros están agradecidos.", "Você intermediou um acordo e o serviço voltou. Os passageiros agradecem."), { money: -14000, approval: 5, happiness: 2 }),
-        evChoice(T("Promote rideshare", "Promocionar el transporte compartido", "Promover o transporte compartilhado"), T("Rideshare Push", "Empuje al transporte compartido", "Impulso ao transporte compartilhado"), T("The app discounts helped some commuters and annoyed the union.", "Los descuentos de la app ayudaron a algunos pasajeros y molestaron al sindicato.", "Os descontos do app ajudaram alguns passageiros e irritaram o sindicato."), { approval: -2, happiness: 1 }),
-        evChoice(T("Let them strike", "Dejar que sigan en huelga", "Deixar que continuem em greve"), T("City Gridlock", "Ciudad bloqueada", "Cidade parada"), T("Traffic was a nightmare for weeks. Voters remembered.", "El tráfico fue una pesadilla durante semanas. Los votantes lo recordaron.", "O trânsito foi um pesadelo por semanas. Os eleitores lembraram."), { approval: -5, happiness: -3 }),
+        evChoice(T(L("POLITICIAN_FUND_THE_TRANSIT_AUTHORITY"), L("POLITICIAN_FINANCIAR_LA_AUTORIDAD_DE_TRANSPORTE"), L("POLITICIAN_FINANCIAR_A_AUTORIDADE_DE_TRANSPORTE")), T(L("POLITICIAN_BUSES_ROLL_AGAIN"), L("POLITICIAN_LOS_AUTOBUSES_VUELVEN"), L("POLITICIAN_OS_O_NIBUS_VOLTAM")), T(L("POLITICIAN_YOU_BROKERED_A_DEAL_AND"), L("POLITICIAN_NEGOCIASTE_UN_ACUERDO_Y_EL"), L("POLITICIAN_VOCE_INTERMEDIOU_UM_ACORDO_E")), { money: -14000, approval: 5, happiness: 2 }),
+        evChoice(T(L("POLITICIAN_PROMOTE_RIDESHARE"), L("POLITICIAN_PROMOCIONAR_EL_TRANSPORTE_COMPARTIDO"), L("POLITICIAN_PROMOVER_O_TRANSPORTE_COMPARTILHADO")), T(L("POLITICIAN_RIDESHARE_PUSH"), L("POLITICIAN_EMPUJE_AL_TRANSPORTE_COMPARTIDO"), L("POLITICIAN_IMPULSO_AO_TRANSPORTE_COMPARTILHADO")), T(L("POLITICIAN_THE_APP_DISCOUNTS_HELPED_SOME"), L("POLITICIAN_LOS_DESCUENTOS_DE_LA_APP"), L("POLITICIAN_OS_DESCONTOS_DO_APP_AJUDARAM")), { approval: -2, happiness: 1 }),
+        evChoice(T(L("POLITICIAN_LET_THEM_STRIKE"), L("POLITICIAN_DEJAR_QUE_SIGAN_EN_HUELGA"), L("POLITICIAN_DEIXAR_QUE_CONTINUEM_EM_GREVE")), T(L("POLITICIAN_CITY_GRIDLOCK"), L("POLITICIAN_CIUDAD_BLOQUEADA"), L("POLITICIAN_CIDADE_PARADA")), T(L("POLITICIAN_TRAFFIC_WAS_A_NIGHTMARE_FOR"), L("POLITICIAN_EL_TRA_FICO_FUE_UNA"), L("POLITICIAN_O_TRA_NSITO_FOI_UM")), { approval: -5, happiness: -3 }),
       ],
     },
     {
       id: "protest",
       icon: E("270a"),
-      title: T("Police Protest", "Protesta policial", "Protesto policial"),
-      lead: T("A controversial police shooting has sparked nightly protests.", "Un tiroteo policial controvertido ha provocado protestas nocturnas.", "Um tiroteio policial controverso provocou protestos noturnos."),
+      title: T(L("POLITICIAN_POLICE_PROTEST"), L("POLITICIAN_PROTESTA_POLICIAL"), L("POLITICIAN_PROTESTO_POLICIAL")),
+      lead: T(L("POLITICIAN_A_CONTROVERSIAL_POLICE_SHOOTING_HAS"), L("POLITICIAN_UN_TIROTEO_POLICIAL_CONTROVERTIDO_HA"), L("POLITICIAN_UM_TIROTEIO_POLICIAL_CONTROVERSO_PROVOCOU")),
       choices: [
-        evChoice(T("Order an independent review", "Ordenar una revisión independiente", "Ordenar uma revisão independente"), T("Independent Review", "Revisión independiente", "Revisão independente"), T("You called for a transparent investigation. Both sides are watching.", "Pediste una investigación transparente. Ambos lados están mirando.", "Você pediu uma investigação transparente. Os dois lados estão observando."), { approval: 3, happiness: 2, funds: -5000 }),
-        evChoice(T("Back the police", "Apoyar a la policía", "Apoiar a polícia"), T("Backing the Blue", "Apoyo a la policía", "Apoio à polícia"), T("The police union endorsed you. Protesters promised to remember.", "El sindicato policial te respaldó. Los manifestantes prometieron recordarlo.", "O sindicato da polícia apoiou você. Os manifestantes prometeram lembrar."), { approval: 2, happiness: -2 }),
-        evChoice(T("Impose a curfew", "Imponer un toque de queda", "Impor um toque de recolher"), T("Curfew", "Toque de queda", "Toque de recolher"), T("The curfew stopped some marches and inflamed others.", "El toque de queda detuvo algunas marchas e inflamó otras.", "O toque de recolher parou algumas marchas e inflamou outras."), { approval: -4, happiness: -3 }),
+        evChoice(T(L("POLITICIAN_ORDER_AN_INDEPENDENT_REVIEW"), L("POLITICIAN_ORDENAR_UNA_REVISIO_N_INDEPENDIENTE"), L("POLITICIAN_ORDENAR_UMA_REVISA_O_INDEPENDENTE")), T(L("POLITICIAN_INDEPENDENT_REVIEW"), L("POLITICIAN_REVISIO_N_INDEPENDIENTE"), L("POLITICIAN_REVISA_O_INDEPENDENTE")), T(L("POLITICIAN_YOU_CALLED_FOR_A_TRANSPARENT"), L("POLITICIAN_PEDISTE_UNA_INVESTIGACIO_N_TRANSPARENTE"), L("POLITICIAN_VOCE_PEDIU_UMA_INVESTIGAC_A")), { approval: 3, happiness: 2, funds: -5000 }),
+        evChoice(T(L("POLITICIAN_BACK_THE_POLICE"), L("POLITICIAN_APOYAR_A_LA_POLICI_A"), L("POLITICIAN_APOIAR_A_POLI_CIA")), T(L("POLITICIAN_BACKING_THE_BLUE"), L("POLITICIAN_APOYO_A_LA_POLICI_A"), L("POLITICIAN_APOIO_A_POLI_CIA")), T(L("POLITICIAN_THE_POLICE_UNION_ENDORSED_YOU"), L("POLITICIAN_EL_SINDICATO_POLICIAL_TE_RESPALDO"), L("POLITICIAN_O_SINDICATO_DA_POLI_CIA")), { approval: 2, happiness: -2 }),
+        evChoice(T(L("POLITICIAN_IMPOSE_A_CURFEW"), L("POLITICIAN_IMPONER_UN_TOQUE_DE_QUEDA"), L("POLITICIAN_IMPOR_UM_TOQUE_DE_RECOLHER")), T(FL_I18N.L("PARENT_EVENTS_CURFEW"), L("POLITICIAN_TOQUE_DE_QUEDA"), L("POLITICIAN_TOQUE_DE_RECOLHER")), T(L("POLITICIAN_THE_CURFEW_STOPPED_SOME_MARCHES"), L("POLITICIAN_EL_TOQUE_DE_QUEDA_DETUVO"), L("POLITICIAN_O_TOQUE_DE_RECOLHER_PAROU")), { approval: -4, happiness: -3 }),
       ],
     },
     {
       id: "wildfire",
       icon: E("1f525"),
-      title: T("Wildfire Season", "Temporada de incendios", "Temporada de incêndios"),
-      lead: T("Wildfires are spreading across the state. The air is hazardous.", "Los incendios se extienden por el estado. El aire es peligroso.", "Os incêndios estão se espalhando pelo estado. O ar é perigoso."),
+      title: T(L("POLITICIAN_WILDFIRE_SEASON"), L("POLITICIAN_TEMPORADA_DE_INCENDIOS"), L("POLITICIAN_TEMPORADA_DE_INCE_NDIOS")),
+      lead: T(L("POLITICIAN_WILDFIRES_ARE_SPREADING_ACROSS_THE"), L("POLITICIAN_LOS_INCENDIOS_SE_EXTIENDEN_POR"), L("POLITICIAN_OS_INCE_NDIOS_ESTA_O")),
       choices: [
-        evChoice(T("Pass a climate bill", "Aprobar una ley climática", "Aprovar uma lei climática"), T("Climate Bill", "Ley climática", "Lei climática"), T("You tied recovery to long-term climate action. Activists cheered.", "Vinculaste la recuperación a la acción climática a largo plazo. Los activistas celebraron.", "Você vinculou a recuperação à ação climática de longo prazo. Os ativistas comemoraram."), { approval: 6, funds: -7000, laws: 1, lawTitle: T("Climate Resilience Act", "Ley de Resiliencia Climática", "Lei de Resiliência Climática") }),
-        evChoice(T("Open logging jobs", "Abrir empleos forestales", "Abrir empregos florestais"), T("Logging Jobs", "Empleos forestales", "Empregos florestais"), T("The timber industry praised you. Environmental groups did not.", "La industria maderera te elogió. Los grupos ambientalistas no.", "A indústria madeireira elogiou você. Os grupos ambientalistas não."), { money: 8000, approval: -4, happiness: -1 }),
-        evChoice(T("Request federal aid", "Pedir ayuda federal", "Pedir ajuda federal"), T("Federal Aid", "Ayuda federal", "Ajuda federal"), T("Washington sent help. You shared the credit.", "Washington envió ayuda. Compartiste el crédito.", "Washington enviou ajuda. Você compartilhou o crédito."), { money: 5000, approval: 4 }),
+        evChoice(T(L("POLITICIAN_PASS_A_CLIMATE_BILL"), L("POLITICIAN_APROBAR_UNA_LEY_CLIMA_TICA"), L("POLITICIAN_APROVAR_UMA_LEI_CLIMA_TICA")), T(L("POLITICIAN_CLIMATE_BILL"), L("POLITICIAN_LEY_CLIMA_TICA"), L("POLITICIAN_LEI_CLIMA_TICA")), T(L("POLITICIAN_YOU_TIED_RECOVERY_TO_LONG"), L("POLITICIAN_VINCULASTE_LA_RECUPERACIO_N_A"), L("POLITICIAN_VOCE_VINCULOU_A_RECUPERAC_A")), { approval: 6, funds: -7000, laws: 1, lawTitle: T(L("POLITICIAN_CLIMATE_RESILIENCE_ACT"), L("POLITICIAN_LEY_DE_RESILIENCIA_CLIMA_TICA"), L("POLITICIAN_LEI_DE_RESILIE_NCIA_CLIMA")) }),
+        evChoice(T(L("POLITICIAN_OPEN_LOGGING_JOBS"), L("POLITICIAN_ABRIR_EMPLEOS_FORESTALES"), L("POLITICIAN_ABRIR_EMPREGOS_FLORESTAIS")), T(L("POLITICIAN_LOGGING_JOBS"), L("POLITICIAN_EMPLEOS_FORESTALES"), L("POLITICIAN_EMPREGOS_FLORESTAIS")), T(L("POLITICIAN_THE_TIMBER_INDUSTRY_PRAISED_YOU"), L("POLITICIAN_LA_INDUSTRIA_MADERERA_TE_ELOGIO"), L("POLITICIAN_A_INDU_STRIA_MADEIREIRA_ELOGIOU")), { money: 8000, approval: -4, happiness: -1 }),
+        evChoice(T(L("POLITICIAN_REQUEST_FEDERAL_AID"), L("POLITICIAN_PEDIR_AYUDA_FEDERAL"), L("POLITICIAN_PEDIR_AJUDA_FEDERAL")), T(L("POLITICIAN_FEDERAL_AID"), L("POLITICIAN_AYUDA_FEDERAL"), L("POLITICIAN_AJUDA_FEDERAL")), T(L("POLITICIAN_WASHINGTON_SENT_HELP_YOU_SHARED"), L("POLITICIAN_WASHINGTON_ENVIO_AYUDA_COMPARTISTE_EL"), L("POLITICIAN_WASHINGTON_ENVIOU_AJUDA_VOCE_COMPARTILHOU")), { money: 5000, approval: 4 }),
       ],
     },
     {
       id: "tech",
       icon: E("1f4bb"),
-      title: T("Tech Tax Break", "Exención fiscal tecnológica", "Isenção fiscal tecnológica"),
-      lead: T("A tech giant wants a tax break in exchange for building a campus.", "Un gigante tecnológico quiere una exención fiscal a cambio de construir un campus.", "Uma gigante da tecnologia quer uma isenção fiscal em troca de construir um campus."),
+      title: T(L("POLITICIAN_TECH_TAX_BREAK"), L("POLITICIAN_EXENCIO_N_FISCAL_TECNOLO_GICA"), L("POLITICIAN_ISENC_A_O_FISCAL_TECNOLO")),
+      lead: T(L("POLITICIAN_A_TECH_GIANT_WANTS_A"), L("POLITICIAN_UN_GIGANTE_TECNOLO_GICO_QUIERE"), L("POLITICIAN_UMA_GIGANTE_DA_TECNOLOGIA_QUER")),
       choices: [
-        evChoice(T("Give the break", "Dar la exención", "Dar a isenção"), T("Deal Signed", "Acuerdo firmado", "Acordo assinado"), T("The campus is coming. So is a large donation to your campaign.", "El campus viene. También una gran donación a tu campaña.", "O campus está vindo. Também uma grande doação para sua campanha."), { funds: 20000, approval: -5 }),
-        evChoice(T("Refuse the deal", "Rechazar el acuerdo", "Recusar o acordo"), T("No Special Deal", "Sin acuerdo especial", "Sem acordo especial"), T("You said no. Small businesses applauded.", "Dijiste no. Las pequeñas empresas aplaudieron.", "Você disse não. As pequenas empresas aplaudiram."), { approval: 4, funds: -5000 }),
-        evChoice(T("Negotiate terms", "Negociar condiciones", "Negociar termos"), T("Negotiated Deal", "Acuerdo negociado", "Acordo negociado"), T("You traded the break for local hiring and a smaller subsidy.", "Cambiaste la exención por contratación local y un subsidio menor.", "Você trocou a isenção por contratação local e um subsídio menor."), { funds: 10000, approval: 1 }),
+        evChoice(T(L("POLITICIAN_GIVE_THE_BREAK"), L("POLITICIAN_DAR_LA_EXENCIO_N"), L("POLITICIAN_DAR_A_ISENC_A_O")), T(L("POLITICIAN_DEAL_SIGNED"), L("POLITICIAN_ACUERDO_FIRMADO"), L("POLITICIAN_ACORDO_ASSINADO")), T(L("POLITICIAN_THE_CAMPUS_IS_COMING_SO"), L("POLITICIAN_EL_CAMPUS_VIENE_TAMBIE_N"), L("POLITICIAN_O_CAMPUS_ESTA_VINDO_TAMBE")), { funds: 20000, approval: -5 }),
+        evChoice(T(L("SIM_SWAPPING_REFUSE_THE_DEAL"), L("POLITICIAN_RECHAZAR_EL_ACUERDO"), L("POLITICIAN_RECUSAR_O_ACORDO")), T(L("POLITICIAN_NO_SPECIAL_DEAL"), L("POLITICIAN_SIN_ACUERDO_ESPECIAL"), L("POLITICIAN_SEM_ACORDO_ESPECIAL")), T(L("POLITICIAN_YOU_SAID_NO_SMALL_BUSINESSES"), L("POLITICIAN_DIJISTE_NO_LAS_PEQUEN_AS"), L("POLITICIAN_VOCE_DISSE_NA_O_AS")), { approval: 4, funds: -5000 }),
+        evChoice(T(L("POLITICIAN_NEGOTIATE_TERMS"), L("POLITICIAN_NEGOCIAR_CONDICIONES"), L("POLITICIAN_NEGOCIAR_TERMOS")), T(L("POLITICIAN_NEGOTIATED_DEAL"), L("POLITICIAN_ACUERDO_NEGOCIADO"), L("POLITICIAN_ACORDO_NEGOCIADO")), T(L("POLITICIAN_YOU_TRADED_THE_BREAK_FOR"), L("POLITICIAN_CAMBIASTE_LA_EXENCIO_N_POR"), L("POLITICIAN_VOCE_TROCOU_A_ISENC_A")), { funds: 10000, approval: 1 }),
       ],
     },
     {
       id: "books",
       icon: E("1f4da"),
-      title: T("School Book Fight", "Pelea por un libro escolar", "Briga por um livro escolar"),
-      lead: T("A parent group wants a book removed from school libraries.", "Un grupo de padres quiere retirar un libro de las bibliotecas escolares.", "Um grupo de pais quer remover um livro das bibliotecas escolares."),
+      title: T(L("POLITICIAN_SCHOOL_BOOK_FIGHT"), L("POLITICIAN_PELEA_POR_UN_LIBRO_ESCOLAR"), L("POLITICIAN_BRIGA_POR_UM_LIVRO_ESCOLAR")),
+      lead: T(L("POLITICIAN_A_PARENT_GROUP_WANTS_A"), L("POLITICIAN_UN_GRUPO_DE_PADRES_QUIERE"), L("POLITICIAN_UM_GRUPO_DE_PAIS_QUER")),
       choices: [
-        evChoice(T("Ban the book", "Prohibir el libro", "Proibir o livro"), T("Book Banned", "Libro prohibido", "Livro proibido"), T("The group celebrated. Students and teachers protested.", "El grupo celebró. Estudiantes y maestros protestaron.", "O grupo comemorou. Estudantes e professores protestaram."), { approval: 3, happiness: -2 }),
-        evChoice(T("Defend the library", "Defender la biblioteca", "Defender a biblioteca"), T("Library Defended", "Biblioteca defendida", "Biblioteca defendida"), T("You stood with librarians and free speech groups.", "Te pusiste del lado de bibliotecarios y grupos de libertad de expresión.", "Você ficou ao lado de bibliotecários e grupos de liberdade de expressão."), { approval: 2, happiness: 2, funds: -3000 }),
-        evChoice(T("Let the school decide", "Dejar que decida la escuela", "Deixar a escola decidir"), T("Local Control", "Control local", "Controle local"), T("You left it to the school board. Most people accepted the answer.", "Lo dejaste en manos de la junta escolar. La mayoría aceptó la respuesta.", "Você deixou para o conselho escolar. A maioria aceitou a resposta."), { approval: 1 }),
+        evChoice(T(L("POLITICIAN_BAN_THE_BOOK"), L("POLITICIAN_PROHIBIR_EL_LIBRO"), L("POLITICIAN_PROIBIR_O_LIVRO")), T(L("POLITICIAN_BOOK_BANNED"), L("POLITICIAN_LIBRO_PROHIBIDO"), L("POLITICIAN_LIVRO_PROIBIDO")), T(L("POLITICIAN_THE_GROUP_CELEBRATED_STUDENTS_AND"), L("POLITICIAN_EL_GRUPO_CELEBRO_ESTUDIANTES_Y"), L("POLITICIAN_O_GRUPO_COMEMOROU_ESTUDANTES_E")), { approval: 3, happiness: -2 }),
+        evChoice(T(L("POLITICIAN_DEFEND_THE_LIBRARY"), L("POLITICIAN_DEFENDER_LA_BIBLIOTECA"), L("POLITICIAN_DEFENDER_A_BIBLIOTECA")), T(L("POLITICIAN_LIBRARY_DEFENDED"), L("POLITICIAN_BIBLIOTECA_DEFENDIDA"), L("POLITICIAN_BIBLIOTECA_DEFENDIDA")), T(L("POLITICIAN_YOU_STOOD_WITH_LIBRARIANS_AND"), L("POLITICIAN_TE_PUSISTE_DEL_LADO_DE"), L("POLITICIAN_VOCE_FICOU_AO_LADO_DE")), { approval: 2, happiness: 2, funds: -3000 }),
+        evChoice(T(L("POLITICIAN_LET_THE_SCHOOL_DECIDE"), L("POLITICIAN_DEJAR_QUE_DECIDA_LA_ESCUELA"), L("POLITICIAN_DEIXAR_A_ESCOLA_DECIDIR")), T(L("POLITICIAN_LOCAL_CONTROL"), L("POLITICIAN_CONTROL_LOCAL"), L("POLITICIAN_CONTROLE_LOCAL")), T(L("POLITICIAN_YOU_LEFT_IT_TO_THE"), L("POLITICIAN_LO_DEJASTE_EN_MANOS_DE"), L("POLITICIAN_VOCE_DEIXOU_PARA_O_CONSELHO")), { approval: 1 }),
       ],
     },
     {
       id: "opioid",
       icon: E("1f48a"),
-      title: T("Opioid Epidemic", "Epidemia de opioides", "Epidemia de opioides"),
-      lead: T("Overdose deaths are rising. The county is asking for help.", "Las muertes por sobredosis aumentan. El condado pide ayuda.", "As mortes por overdose estão aumentando. O condado pede ajuda."),
+      title: T(L("POLITICIAN_OPIOID_EPIDEMIC"), L("POLITICIAN_EPIDEMIA_DE_OPIOIDES"), L("POLITICIAN_EPIDEMIA_DE_OPIOIDES")),
+      lead: T(L("POLITICIAN_OVERDOSE_DEATHS_ARE_RISING_THE"), L("POLITICIAN_LAS_MUERTES_POR_SOBREDOSIS_AUMENTAN"), L("POLITICIAN_AS_MORTES_POR_OVERDOSE_ESTA")),
       choices: [
-        evChoice(T("Fund treatment centers", "Financiar centros de tratamiento", "Financiar centros de tratamento"), T("Treatment Funded", "Tratamiento financiado", "Tratamento financiado"), T("You expanded treatment and naloxone access. Health workers praised you.", "Ampliaste el tratamiento y el acceso a naloxona. Los trabajadores de salud te elogiaron.", "Você ampliou o tratamento e o acesso à naloxona. Os profissionais de saúde elogiaram você."), { money: -16000, approval: 7, happiness: 2 }),
-        evChoice(T("Arrest the dealers", "Arrestar a los traficantes", "Prender os traficantes"), T("Crackdown", "Operativo", "Operação"), T("Police made arrests. Families said you ignored the root cause.", "La policía hizo arrestos. Las familias dijeron que ignoraste la causa de fondo.", "A polícia fez prisões. As famílias disseram que você ignorou a causa raiz."), { approval: 4, happiness: -1 }),
-        evChoice(T("Ignore the report", "Ignorar el informe", "Ignorar o relatório"), T("Overdoses Rise", "Aumentan las sobredosis", "Overdoses aumentam"), T("The death toll kept climbing and the story followed you.", "El número de muertes siguió subiendo y la historia te persiguió.", "O número de mortes continuou subindo e a história te seguiu."), { approval: -6, happiness: -2 }),
+        evChoice(T(L("POLITICIAN_FUND_TREATMENT_CENTERS"), L("POLITICIAN_FINANCIAR_CENTROS_DE_TRATAMIENTO"), L("POLITICIAN_FINANCIAR_CENTROS_DE_TRATAMENTO")), T(L("POLITICIAN_TREATMENT_FUNDED"), L("POLITICIAN_TRATAMIENTO_FINANCIADO"), L("POLITICIAN_TRATAMENTO_FINANCIADO")), T(L("POLITICIAN_YOU_EXPANDED_TREATMENT_AND_NALOXONE"), L("POLITICIAN_AMPLIASTE_EL_TRATAMIENTO_Y_EL"), L("POLITICIAN_VOCE_AMPLIOU_O_TRATAMENTO_E")), { money: -16000, approval: 7, happiness: 2 }),
+        evChoice(T(L("POLITICIAN_ARREST_THE_DEALERS"), L("POLITICIAN_ARRESTAR_A_LOS_TRAFICANTES"), L("POLITICIAN_PRENDER_OS_TRAFICANTES")), T(FL_I18N.L("POLITICIAN_CRACKDOWN"), FL_I18N.L("POLITICIAN_OPERATIVO"), "Operação"), T(L("POLITICIAN_POLICE_MADE_ARRESTS_FAMILIES_SAID"), L("POLITICIAN_LA_POLICI_A_HIZO_ARRESTOS"), L("POLITICIAN_A_POLI_CIA_FEZ_PRISO")), { approval: 4, happiness: -1 }),
+        evChoice(T(L("POLITICIAN_IGNORE_THE_REPORT"), L("POLITICIAN_IGNORAR_EL_INFORME"), L("POLITICIAN_IGNORAR_O_RELATO_RIO")), T(L("POLITICIAN_OVERDOSES_RISE"), L("POLITICIAN_AUMENTAN_LAS_SOBREDOSIS"), L("POLITICIAN_OVERDOSES_AUMENTAM")), T(L("POLITICIAN_THE_DEATH_TOLL_KEPT_CLIMBING"), L("POLITICIAN_EL_NU_MERO_DE_MUERTES"), L("POLITICIAN_O_NU_MERO_DE_MORTES")), { approval: -6, happiness: -2 }),
       ],
     },
     {
       id: "union",
       icon: E("1f91d"),
-      title: T("Union Endorsement", "Respaldo sindical", "Apoio sindical"),
-      lead: T("The largest union in the state is deciding whether to endorse you.", "El sindicato más grande del estado decide si te va a respaldar.", "O maior sindicato do estado está decidindo se vai apoiar você."),
+      title: T(L("POLITICIAN_UNION_ENDORSEMENT"), L("POLITICIAN_RESPALDO_SINDICAL"), L("POLITICIAN_APOIO_SINDICAL")),
+      lead: T(L("POLITICIAN_THE_LARGEST_UNION_IN_THE"), L("POLITICIAN_EL_SINDICATO_MA_S_GRANDE"), L("POLITICIAN_O_MAIOR_SINDICATO_DO_ESTADO")),
       choices: [
-        evChoice(T("Accept the endorsement", "Aceptar el respaldo", "Aceitar o apoio"), T("Union Endorsement", "Respaldo sindical", "Apoio sindical"), T("You accepted the endorsement and promised to protect workers.", "Aceptaste el respaldo y prometiste proteger a los trabajadores.", "Você aceitou o apoio e prometeu proteger os trabalhadores."), { funds: 10000, approval: 4, happiness: 1 }),
-        evChoice(T("Reject it", "Rechazarlo", "Recusar"), T("No Endorsement", "Sin respaldo", "Sem apoio"), T("You said you would not be owned by anyone. Business groups liked that.", "Dijiste que no serías propiedad de nadie. A los grupos empresariales les gustó.", "Você disse que não seria propriedade de ninguém. Os grupos empresariais gostaram."), { approval: -2, funds: -2000 }),
-        evChoice(T("Stay neutral", "Mantenerte neutral", "Manter-se neutro"), T("Neutral Ground", "Terreno neutral", "Terreno neutro"), T("You thanked the union but stayed quiet. Nobody got a headline.", "Agradeciste al sindicato pero te quedaste callado. Nadie tuvo titular.", "Você agradeceu ao sindicato mas ficou quieto. Ninguém teve manchete."), { approval: 0 }),
+        evChoice(T(L("POLITICIAN_ACCEPT_THE_ENDORSEMENT"), L("POLITICIAN_ACEPTAR_EL_RESPALDO"), L("POLITICIAN_ACEITAR_O_APOIO")), T(L("POLITICIAN_UNION_ENDORSEMENT"), L("POLITICIAN_RESPALDO_SINDICAL"), L("POLITICIAN_APOIO_SINDICAL")), T(L("POLITICIAN_YOU_ACCEPTED_THE_ENDORSEMENT_AND"), L("POLITICIAN_ACEPTASTE_EL_RESPALDO_Y_PROMETISTE"), L("POLITICIAN_VOCE_ACEITOU_O_APOIO_E")), { funds: 10000, approval: 4, happiness: 1 }),
+        evChoice(T(L("ROYALTY_AND_REJECT_IT"), FL_I18N.L("POLITICIAN_RECHAZARLO"), FL_I18N.L("ARMS_EVENTS_RECUSAR")), T(L("POLITICIAN_NO_ENDORSEMENT"), L("POLITICIAN_SIN_RESPALDO"), L("POLITICIAN_SEM_APOIO")), T(L("POLITICIAN_YOU_SAID_YOU_WOULD_NOT"), L("POLITICIAN_DIJISTE_QUE_NO_SERI_AS"), L("POLITICIAN_VOCE_DISSE_QUE_NA_O")), { approval: -2, funds: -2000 }),
+        evChoice(T(L("FAMILY_EVENTS_STAY_NEUTRAL"), L("POLITICIAN_MANTENERTE_NEUTRAL"), L("POLITICIAN_MANTER_SE_NEUTRO")), T(L("POLITICIAN_NEUTRAL_GROUND"), L("POLITICIAN_TERRENO_NEUTRAL"), L("POLITICIAN_TERRENO_NEUTRO")), T(L("POLITICIAN_YOU_THANKED_THE_UNION_BUT"), L("POLITICIAN_AGRADECISTE_AL_SINDICATO_PERO_TE"), L("POLITICIAN_VOCE_AGRADECEU_AO_SINDICATO_MAS")), { approval: 0 }),
       ],
     },
     {
       id: "paper",
       icon: E("1f4f0"),
-      title: T("Newspaper Endorsement", "Respaldo del periódico", "Apoio do jornal"),
-      lead: T("The city's biggest newspaper is endorsing you. The editorial board wants a meeting.", "El periódico más grande de la ciudad te va a respaldar. La junta editorial quiere una reunión.", "O maior jornal da cidade está apoiando você. O conselho editorial quer uma reunião."),
+      title: T(L("POLITICIAN_NEWSPAPER_ENDORSEMENT"), L("POLITICIAN_RESPALDO_DEL_PERIO_DICO"), L("POLITICIAN_APOIO_DO_JORNAL")),
+      lead: T(L("POLITICIAN_THE_CITY_S_BIGGEST_NEWSPAPER"), L("POLITICIAN_EL_PERIO_DICO_MA_S"), L("POLITICIAN_O_MAIOR_JORNAL_DA_CIDADE")),
       choices: [
-        evChoice(T("Accept the endorsement", "Aceptar el respaldo", "Aceitar o apoio"), T("Endorsed", "Respaldado", "Apoiado"), T("The front page called you the serious choice.", "La primera plana te llamó la opción seria.", "A primeira página chamou você de escolha séria."), { approval: 5 }),
-        evChoice(T("Demand a retraction", "Exigir una retractación", "Exigir uma retratação"), T("War With the Press", "Guerra con la prensa", "Guerra com a imprensa"), T("The paper published the demand and made you look thin-skinned.", "El periódico publicó la exigencia y te hizo ver susceptible.", "O jornal publicou a exigência e fez você parecer suscetível."), { approval: -3, happiness: -1 }),
-        evChoice(T("Ignore it", "Ignorarlo", "Ignorar"), T("No Comment", "Sin comentarios", "Sem comentários"), T("The endorsement ran without your comment. It still helped.", "El respaldo salió sin tu comentario. Igual ayudó.", "O apoio saiu sem seu comentário. Ainda ajudou."), { approval: 1 }),
+        evChoice(T(L("POLITICIAN_ACCEPT_THE_ENDORSEMENT"), L("POLITICIAN_ACEPTAR_EL_RESPALDO"), L("POLITICIAN_ACEITAR_O_APOIO")), T(FL_I18N.L("POLITICIAN_ENDORSED"), FL_I18N.L("POLITICIAN_RESPALDADO"), FL_I18N.L("POLITICIAN_APOIADO")), T(L("POLITICIAN_THE_FRONT_PAGE_CALLED_YOU"), L("POLITICIAN_LA_PRIMERA_PLANA_TE_LLAMO"), L("POLITICIAN_A_PRIMEIRA_PA_GINA_CHAMOU")), { approval: 5 }),
+        evChoice(T(L("POLITICIAN_DEMAND_A_RETRACTION"), L("POLITICIAN_EXIGIR_UNA_RETRACTACIO_N"), L("POLITICIAN_EXIGIR_UMA_RETRATAC_A_O")), T(L("POLITICIAN_WAR_WITH_THE_PRESS"), L("POLITICIAN_GUERRA_CON_LA_PRENSA"), L("POLITICIAN_GUERRA_COM_A_IMPRENSA")), T(L("POLITICIAN_THE_PAPER_PUBLISHED_THE_DEMAND"), L("POLITICIAN_EL_PERIO_DICO_PUBLICO_LA"), L("POLITICIAN_O_JORNAL_PUBLICOU_A_EXIGE")), { approval: -3, happiness: -1 }),
+        evChoice(T(L("MILEV_GENERAL_IGNORE_IT"), FL_I18N.L("ARMS_EVENTS_IGNORARLO"), FL_I18N.L("ARMS_EVENTS_IGNORAR")), T(L("POLITICIAN_NO_COMMENT"), L("POLITICIAN_SIN_COMENTARIOS"), L("POLITICIAN_SEM_COMENTA_RIOS")), T(L("POLITICIAN_THE_ENDORSEMENT_RAN_WITHOUT_YOUR"), L("POLITICIAN_EL_RESPALDO_SALIO_SIN_TU"), L("POLITICIAN_O_APOIO_SAIU_SEM_SEU")), { approval: 1 }),
       ],
     },
     {
       id: "attackad",
       icon: E("1f4fa"),
-      title: T("Attack Ad", "Anuncio de ataque", "Anúncio de ataque"),
-      lead: T("Your opponent released an ad questioning your honesty.", "Tu rival lanzó un anuncio cuestionando tu honestidad.", "Seu rival lançou um anúncio questionando sua honestidade."),
+      title: T(L("POLITICIAN_ATTACK_AD"), L("POLITICIAN_ANUNCIO_DE_ATAQUE"), L("POLITICIAN_ANU_NCIO_DE_ATAQUE")),
+      lead: T(L("POLITICIAN_YOUR_OPPONENT_RELEASED_AN_AD"), L("POLITICIAN_TU_RIVAL_LANZO_UN_ANUNCIO"), L("POLITICIAN_SEU_RIVAL_LANC_OU_UM")),
       choices: [
-        evChoice(T("Answer with your own ad", "Responder con tu propio anuncio", "Responder com seu próprio anúncio"), T("Counter Ad", "Contraanuncio", "Contra-anúncio"), T("Your ad hit back with receipts. The race tightened.", "Tu anuncio respondió con pruebas. La carrera se apretó.", "Seu anúncio respondeu com provas. A corrida apertou."), { funds: -8000, approval: 4 }),
-        evChoice(T("Ignore it", "Ignorarlo", "Ignorar"), T("No Response", "Sin respuesta", "Sem resposta"), T("The ad ran unanswered for a week.", "El anuncio estuvo una semana sin respuesta.", "O anúncio ficou uma semana sem resposta."), { approval: -3 }),
-        evChoice(T("Counterattack", "Contraatacar", "Contra-atacar"), T("Attack Politics", "Política de ataque", "Política de ataque"), T("You went personal. Some voters loved it; others were disgusted.", "Te fuiste a lo personal. A algunos votantes les encantó; a otros les dio asco.", "Você partiu para o pessoal. Alguns eleitores adoraram; outros ficaram enojados."), { funds: -5000, approval: -1, happiness: -1 }),
+        evChoice(T(L("POLITICIAN_ANSWER_WITH_YOUR_OWN_AD"), L("POLITICIAN_RESPONDER_CON_TU_PROPIO_ANUNCIO"), L("POLITICIAN_RESPONDER_COM_SEU_PRO_PRIO")), T(L("POLITICIAN_COUNTER_AD"), FL_I18N.L("POLITICIAN_CONTRAANUNCIO"), "Contra-anúncio"), T(L("POLITICIAN_YOUR_AD_HIT_BACK_WITH"), L("POLITICIAN_TU_ANUNCIO_RESPONDIO_CON_PRUEBAS"), L("POLITICIAN_SEU_ANU_NCIO_RESPONDEU_COM")), { funds: -8000, approval: 4 }),
+        evChoice(T(L("MILEV_GENERAL_IGNORE_IT"), FL_I18N.L("ARMS_EVENTS_IGNORARLO"), FL_I18N.L("ARMS_EVENTS_IGNORAR")), T(L("MUSICIAN_NO_RESPONSE"), L("POLITICIAN_SIN_RESPUESTA"), L("POLITICIAN_SEM_RESPOSTA")), T(L("POLITICIAN_THE_AD_RAN_UNANSWERED_FOR"), L("POLITICIAN_EL_ANUNCIO_ESTUVO_UNA_SEMANA"), L("POLITICIAN_O_ANU_NCIO_FICOU_UMA")), { approval: -3 }),
+        evChoice(T(FL_I18N.L("MILEV_RAIDERS_COUNTERATTACK"), FL_I18N.L("POLITICIAN_CONTRAATACAR"), "Contra-atacar"), T(L("POLITICIAN_ATTACK_POLITICS"), L("POLITICIAN_POLI_TICA_DE_ATAQUE"), L("POLITICIAN_POLI_TICA_DE_ATAQUE")), T("You went personal. Some voters loved it; others were disgusted.", "Te fuiste a lo personal. A algunos votantes les encantó; a otros les dio asco.", "Você partiu para o pessoal. Alguns eleitores adoraram; outros ficaram enojados."), { funds: -5000, approval: -1, happiness: -1 }),
       ],
     },
     {
       id: "leak",
       icon: E("1f3a7"),
-      title: T("Leaked Audio", "Audio filtrado", "Áudio vazado"),
-      lead: T("A recording of you complaining about voters just surfaced.", "Acaba de aparecer una grabación en la que te quejas de los votantes.", "Acabou de surgir uma gravação em que você reclama dos eleitores."),
+      title: T(L("POLITICIAN_LEAKED_AUDIO"), L("POLITICIAN_AUDIO_FILTRADO"), L("POLITICIAN_A_UDIO_VAZADO")),
+      lead: T(L("POLITICIAN_A_RECORDING_OF_YOU_COMPLAINING"), L("POLITICIAN_ACABA_DE_APARECER_UNA_GRABACIO"), L("POLITICIAN_ACABOU_DE_SURGIR_UMA_GRAVAC")),
       choices: [
-        evChoice(T("Apologize", "Disculparte", "Pedir desculpas"), T("Apology Accepted", "Disculpa aceptada", "Desculpas aceitas"), T("You apologized and took questions. The story faded faster than expected.", "Te disculpaste y aceptaste preguntas. La historia se apagó más rápido de lo esperado.", "Você pediu desculpas e aceitou perguntas. A história sumiu mais rápido do que o esperado."), { approval: 1, happiness: -1 }),
-        evChoice(T("Deny it", "Negarlo", "Negar"), T("Denial", "Negación", "Negação"), T("The audio was clear. Your denial made it worse.", "El audio era claro. Tu negación lo empeoró.", "O áudio era claro. Sua negação piorou tudo."), { approval: -5 }),
-        evChoice(T("Blame editing", "Culpar a la edición", "Culpar a edição"), T("Edited Clip", "Clip editado", "Clipe editado"), T("Your supporters believed you. Everyone else did not.", "Tus seguidores te creyeron. Todos los demás no.", "Seus apoiadores acreditaram em você. Todos os outros não."), { approval: -3, happiness: -1 }),
+        evChoice(T(FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"), FL_I18N.L("POLITICIAN_DISCULPARTE"), L("ARMS_EVENTS_PEDIR_DESCULPAS")), T(L("POLITICIAN_APOLOGY_ACCEPTED"), L("POLITICIAN_DISCULPA_ACEPTADA"), L("POLITICIAN_DESCULPAS_ACEITAS")), T(L("POLITICIAN_YOU_APOLOGIZED_AND_TOOK_QUESTIONS"), L("POLITICIAN_TE_DISCULPASTE_Y_ACEPTASTE_PREGUNTAS"), L("POLITICIAN_VOCE_PEDIU_DESCULPAS_E_ACEITOU")), { approval: 1, happiness: -1 }),
+        evChoice(T(L("MILEV_RANGERS_DENY_IT"), FL_I18N.L("POLITICIAN_NEGARLO"), FL_I18N.L("POLITICIAN_NEGAR")), T(FL_I18N.L("POLITICIAN_DENIAL"), "Negación", "Negação"), T(L("POLITICIAN_THE_AUDIO_WAS_CLEAR_YOUR"), L("POLITICIAN_EL_AUDIO_ERA_CLARO_TU"), L("POLITICIAN_O_A_UDIO_ERA_CLARO")), { approval: -5 }),
+        evChoice(T(L("POLITICIAN_BLAME_EDITING"), L("POLITICIAN_CULPAR_A_LA_EDICIO_N"), L("POLITICIAN_CULPAR_A_EDIC_A_O")), T(L("POLITICIAN_EDITED_CLIP"), L("POLITICIAN_CLIP_EDITADO"), L("POLITICIAN_CLIPE_EDITADO")), T(L("POLITICIAN_YOUR_SUPPORTERS_BELIEVED_YOU_EVERYONE"), L("POLITICIAN_TUS_SEGUIDORES_TE_CREYERON_TODOS"), L("POLITICIAN_SEUS_APOIADORES_ACREDITARAM_EM_VOCE")), { approval: -3, happiness: -1 }),
       ],
     },
     {
       id: "drought",
       icon: E("1f33e"),
-      title: T("Farm Drought", "Sequía agrícola", "Seca agrícola"),
-      lead: T("A drought is destroying crops. Farmers are asking for emergency aid.", "Una sequía está destruyendo las cosechas. Los agricultores piden ayuda de emergencia.", "Uma seca está destruindo as colheitas. Os agricultores pedem ajuda de emergência."),
+      title: T(L("POLITICIAN_FARM_DROUGHT"), L("POLITICIAN_SEQUI_A_AGRI_COLA"), L("POLITICIAN_SECA_AGRI_COLA")),
+      lead: T(L("POLITICIAN_A_DROUGHT_IS_DESTROYING_CROPS"), L("POLITICIAN_UNA_SEQUI_A_ESTA_DESTRUYENDO"), L("POLITICIAN_UMA_SECA_ESTA_DESTRUINDO_AS")),
       choices: [
-        evChoice(T("Aid the farmers", "Ayudar a los agricultores", "Ajudar os agricultores"), T("Farm Aid", "Ayuda agrícola", "Ajuda agrícola"), T("You approved relief and visited the fields. Rural voters noticed.", "Aprobaste ayuda y visitaste los campos. Los votantes rurales lo notaron.", "Você aprovou ajuda e visitou os campos. Os eleitores rurais notaram."), { money: -12000, approval: 5, happiness: 2 }),
-        evChoice(T("Order water restrictions", "Ordenar restricciones de agua", "Ordenar restrições de água"), T("Water Restrictions", "Restricciones de agua", "Restrições de água"), T("The restrictions helped the reservoir and angered suburban voters.", "Las restricciones ayudaron al embalse y enojaron a los votantes suburbanos.", "As restrições ajudaram o reservatório e irritaram os eleitores suburbanos."), { approval: -3, happiness: -1 }),
-        evChoice(T("Pray for rain", "Rezar por lluvia", "Rezar por chuva"), T("Prayers for Rain", "Oraciones por lluvia", "Orações por chuva"), T("You held a prayer service. It rained a week later.", "Hiciste un servicio de oración. Llovió una semana después.", "Você fez um culto de oração. Choveu uma semana depois."), { approval: 1, happiness: 1 }),
+        evChoice(T(L("POLITICIAN_AID_THE_FARMERS"), L("POLITICIAN_AYUDAR_A_LOS_AGRICULTORES"), L("POLITICIAN_AJUDAR_OS_AGRICULTORES")), T(L("POLITICIAN_FARM_AID"), L("POLITICIAN_AYUDA_AGRI_COLA"), L("POLITICIAN_AJUDA_AGRI_COLA")), T(L("POLITICIAN_YOU_APPROVED_RELIEF_AND_VISITED"), L("POLITICIAN_APROBASTE_AYUDA_Y_VISITASTE_LOS"), L("POLITICIAN_VOCE_APROVOU_AJUDA_E_VISITOU")), { money: -12000, approval: 5, happiness: 2 }),
+        evChoice(T(L("POLITICIAN_ORDER_WATER_RESTRICTIONS"), L("POLITICIAN_ORDENAR_RESTRICCIONES_DE_AGUA"), L("POLITICIAN_ORDENAR_RESTRIC_O_ES_DE")), T(L("POLITICIAN_WATER_RESTRICTIONS"), L("POLITICIAN_RESTRICCIONES_DE_AGUA"), L("POLITICIAN_RESTRIC_O_ES_DE_A")), T(L("POLITICIAN_THE_RESTRICTIONS_HELPED_THE_RESERVOIR"), L("POLITICIAN_LAS_RESTRICCIONES_AYUDARON_AL_EMBALSE"), L("POLITICIAN_AS_RESTRIC_O_ES_AJUDARAM")), { approval: -3, happiness: -1 }),
+        evChoice(T(L("LIFE_AND_PRAY_FOR_RAIN"), L("POLITICIAN_REZAR_POR_LLUVIA"), L("POLITICIAN_REZAR_POR_CHUVA")), T(L("POLITICIAN_PRAYERS_FOR_RAIN"), L("POLITICIAN_ORACIONES_POR_LLUVIA"), L("POLITICIAN_ORAC_O_ES_POR_CHUVA")), T(L("POLITICIAN_YOU_HELD_A_PRAYER_SERVICE"), L("POLITICIAN_HICISTE_UN_SERVICIO_DE_ORACIO"), L("POLITICIAN_VOCE_FEZ_UM_CULTO_DE")), { approval: 1, happiness: 1 }),
       ],
     },
     {
       id: "cyber",
       icon: E("1f4bb"),
-      title: T("Cyberattack", "Ciberataque", "Ciberataque"),
-      lead: T("Hackers breached city computers and stole residents' data.", "Los hackers entraron a las computadoras de la ciudad y robaron datos de los residentes.", "Hackers invadiram os computadores da cidade e roubaram dados dos moradores."),
+      title: T(FL_I18N.L("POLITICIAN_CYBERATTACK"), FL_I18N.L("POLITICIAN_CIBERATAQUE"), FL_I18N.L("POLITICIAN_CIBERATAQUE")),
+      lead: T(L("POLITICIAN_HACKERS_BREACHED_CITY_COMPUTERS_AND"), L("POLITICIAN_LOS_HACKERS_ENTRARON_A_LAS"), L("POLITICIAN_HACKERS_INVADIRAM_OS_COMPUTADORES_DA")),
       choices: [
-        evChoice(T("Invest in cybersecurity", "Invertir en ciberseguridad", "Investir em cibersegurança"), T("Security Upgraded", "Seguridad mejorada", "Segurança melhorada"), T("You funded a rebuild and notified every victim.", "Financiaste una reconstrucción y avisaste a cada víctima.", "Você financiou uma reconstrução e avisou cada vítima."), { money: -10000, approval: 5 }),
-        evChoice(T("Cover it up", "Encubrirlo", "Acobertar"), T("Cover-Up", "Encubrimiento", "Acobertamento"), T("The breach leaked anyway. The cover-up became the bigger scandal.", "La brecha se filtró igual. El encubrimiento se volvió el escándalo más grande.", "A invasão vazou de qualquer forma. O encobrimento virou o escândalo maior."), { approval: -7 }),
-        evChoice(T("Blame the hackers", "Culpar a los hackers", "Culpar os hackers"), T("Hackers Blamed", "Culpa a los hackers", "Culpa aos hackers"), T("You blamed foreign hackers. It played well for a day.", "Culpaste a hackers extranjeros. Funcionó bien por un día.", "Você culpou hackers estrangeiros. Funcionou bem por um dia."), { approval: 1 }),
+        evChoice(T(L("POLITICIAN_INVEST_IN_CYBERSECURITY"), L("POLITICIAN_INVERTIR_EN_CIBERSEGURIDAD"), L("POLITICIAN_INVESTIR_EM_CIBERSEGURANC_A")), T(L("POLITICIAN_SECURITY_UPGRADED"), L("POLITICIAN_SEGURIDAD_MEJORADA"), L("POLITICIAN_SEGURANC_A_MELHORADA")), T(L("POLITICIAN_YOU_FUNDED_A_REBUILD_AND"), L("POLITICIAN_FINANCIASTE_UNA_RECONSTRUCCIO_N_Y"), L("POLITICIAN_VOCE_FINANCIOU_UMA_RECONSTRUC_A")), { money: -10000, approval: 5 }),
+        evChoice(T(L("POLITICIAN_COVER_IT_UP"), FL_I18N.L("POLITICIAN_ENCUBRIRLO"), FL_I18N.L("POLITICIAN_ACOBERTAR")), T("Cover-Up", FL_I18N.L("POLITICIAN_ENCUBRIMIENTO"), FL_I18N.L("POLITICIAN_ACOBERTAMENTO")), T(L("POLITICIAN_THE_BREACH_LEAKED_ANYWAY_THE"), L("POLITICIAN_LA_BRECHA_SE_FILTRO_IGUAL"), L("POLITICIAN_A_INVASA_O_VAZOU_DE")), { approval: -7 }),
+        evChoice(T(L("ACCOUNT_SECURITY_BLAME_THE_HACKERS"), L("POLITICIAN_CULPAR_A_LOS_HACKERS"), L("POLITICIAN_CULPAR_OS_HACKERS")), T(L("POLITICIAN_HACKERS_BLAMED"), L("POLITICIAN_CULPA_A_LOS_HACKERS"), L("POLITICIAN_CULPA_AOS_HACKERS")), T(L("POLITICIAN_YOU_BLAMED_FOREIGN_HACKERS_IT"), L("POLITICIAN_CULPASTE_A_HACKERS_EXTRANJEROS_FUNCIONO"), L("POLITICIAN_VOCE_CULPOU_HACKERS_ESTRANGEIROS_FUNCIONOU")), { approval: 1 }),
       ],
     },
     {
       id: "homeless",
       icon: E("26fa"),
-      title: T("Homeless Camp", "Campamento de personas sin hogar", "Acampamento de moradores de rua"),
-      lead: T("A large homeless camp has appeared downtown. Businesses want it gone.", "Un gran campamento de personas sin hogar apareció en el centro. Los comercios quieren que se vaya.", "Um grande acampamento de moradores de rua apareceu no centro. As empresas querem que ele suma."),
+      title: T(L("POLITICIAN_HOMELESS_CAMP"), L("POLITICIAN_CAMPAMENTO_DE_PERSONAS_SIN_HOGAR"), L("POLITICIAN_ACAMPAMENTO_DE_MORADORES_DE_RUA")),
+      lead: T(L("POLITICIAN_A_LARGE_HOMELESS_CAMP_HAS"), L("POLITICIAN_UN_GRAN_CAMPAMENTO_DE_PERSONAS"), L("POLITICIAN_UM_GRANDE_ACAMPAMENTO_DE_MORADORES")),
       choices: [
-        evChoice(T("Open a shelter", "Abrir un refugio", "Abrir um abrigo"), T("Shelter Opens", "Abre el refugio", "O abrigo abre"), T("You funded a shelter with services. Advocates called it humane.", "Financiaste un refugio con servicios. Los defensores lo llamaron humano.", "Você financiou um abrigo com serviços. Os defensores chamaram de humano."), { money: -9000, approval: 5, happiness: 2 }),
-        evChoice(T("Clear the camp", "Despejar el campamento", "Limpar o acampamento"), T("Camp Cleared", "Campamento despejado", "Acampamento limpo"), T("Police cleared the camp. The people did not disappear.", "La policía despejó el campamento. Las personas no desaparecieron.", "A polícia limpou o acampamento. As pessoas não desapareceram."), { approval: -4, happiness: -2 }),
-        evChoice(T("Create a task force", "Crear un grupo de trabajo", "Criar uma força-tarefa"), T("Task Force", "Grupo de trabajo", "Força-tarefa"), T("The task force will study the problem for months.", "El grupo de trabajo estudiará el problema durante meses.", "A força-tarefa vai estudar o problema por meses."), { money: -2000, approval: 1 }),
+        evChoice(T(L("POLITICIAN_OPEN_A_SHELTER"), L("POLITICIAN_ABRIR_UN_REFUGIO"), L("POLITICIAN_ABRIR_UM_ABRIGO")), T(L("POLITICIAN_SHELTER_OPENS"), L("POLITICIAN_ABRE_EL_REFUGIO"), L("POLITICIAN_O_ABRIGO_ABRE")), T(L("POLITICIAN_YOU_FUNDED_A_SHELTER_WITH"), L("POLITICIAN_FINANCIASTE_UN_REFUGIO_CON_SERVICIOS"), L("POLITICIAN_VOCE_FINANCIOU_UM_ABRIGO_COM")), { money: -9000, approval: 5, happiness: 2 }),
+        evChoice(T(L("POLITICIAN_CLEAR_THE_CAMP"), L("POLITICIAN_DESPEJAR_EL_CAMPAMENTO"), L("POLITICIAN_LIMPAR_O_ACAMPAMENTO")), T(L("POLITICIAN_CAMP_CLEARED"), L("POLITICIAN_CAMPAMENTO_DESPEJADO"), L("POLITICIAN_ACAMPAMENTO_LIMPO")), T(L("POLITICIAN_POLICE_CLEARED_THE_CAMP_THE"), L("POLITICIAN_LA_POLICI_A_DESPEJO_EL"), L("POLITICIAN_A_POLI_CIA_LIMPOU_O")), { approval: -4, happiness: -2 }),
+        evChoice(T(L("POLITICIAN_CREATE_A_TASK_FORCE"), L("POLITICIAN_CREAR_UN_GRUPO_DE_TRABAJO"), L("POLITICIAN_CRIAR_UMA_FORC_A_TAREFA")), T(L("SERIAL_KILLER_TASK_FORCE"), L("POLITICIAN_GRUPO_DE_TRABAJO"), "Força-tarefa"), T(L("POLITICIAN_THE_TASK_FORCE_WILL_STUDY"), L("POLITICIAN_EL_GRUPO_DE_TRABAJO_ESTUDIARA"), L("POLITICIAN_A_FORC_A_TAREFA_VAI_2")), { money: -2000, approval: 1 }),
       ],
     },
     {
       id: "wage",
       icon: E("1f4b5"),
-      title: T("Minimum Wage Protest", "Protesta por el salario mínimo", "Protesto pelo salário mínimo"),
-      lead: T("Workers are marching for a higher minimum wage.", "Los trabajadores marchan por un salario mínimo más alto.", "Os trabalhadores estão marchando por um salário mínimo mais alto."),
+      title: T(L("POLITICIAN_MINIMUM_WAGE_PROTEST"), L("POLITICIAN_PROTESTA_POR_EL_SALARIO_MI"), L("POLITICIAN_PROTESTO_PELO_SALA_RIO_MI")),
+      lead: T(L("POLITICIAN_WORKERS_ARE_MARCHING_FOR_A"), L("POLITICIAN_LOS_TRABAJADORES_MARCHAN_POR_UN"), L("POLITICIAN_OS_TRABALHADORES_ESTA_O_MARCHANDO")),
       choices: [
-        evChoice(T("Raise the minimum wage", "Subir el salario mínimo", "Aumentar o salário mínimo"), T("Wage Raised", "Salario aumentado", "Salário aumentado"), T("You signed the increase. Workers cheered and business groups warned of costs.", "Firmaste el aumento. Los trabajadores celebraron y los grupos empresariales advirtieron sobre costos.", "Você assinou o aumento. Os trabalhadores comemoraram e os grupos empresariais alertaram sobre custos."), { approval: 6, funds: -6000, happiness: 2 }),
-        evChoice(T("Oppose the raise", "Oponerte al aumento", "Opor-se ao aumento"), T("Wage Frozen", "Salario congelado", "Salário congelado"), T("You argued the economy could not absorb it. The marchers booed.", "Argumentaste que la economía no podía absorberlo. Los manifestantes te abuchearon.", "Você argumentou que a economia não podia absorver. Os manifestantes vaiaram."), { approval: -5, funds: 8000, happiness: -1 }),
-        evChoice(T("Commission a study", "Encargar un estudio", "Encomendar um estudo"), T("Study Ordered", "Estudio encargado", "Estudo encomendado"), T("You bought time. Both sides called it a dodge.", "Compraste tiempo. Ambos lados lo llamaron evasión.", "Você comprou tempo. Os dois lados chamaram de fuga."), { approval: 1 }),
+        evChoice(T(L("POLITICIAN_RAISE_THE_MINIMUM_WAGE"), L("POLITICIAN_SUBIR_EL_SALARIO_MI_NIMO"), L("POLITICIAN_AUMENTAR_O_SALA_RIO_MI")), T(L("POLITICIAN_WAGE_RAISED"), L("POLITICIAN_SALARIO_AUMENTADO"), L("POLITICIAN_SALA_RIO_AUMENTADO")), T(L("POLITICIAN_YOU_SIGNED_THE_INCREASE_WORKERS"), L("POLITICIAN_FIRMASTE_EL_AUMENTO_LOS_TRABAJADORES"), L("POLITICIAN_VOCE_ASSINOU_O_AUMENTO_OS")), { approval: 6, funds: -6000, happiness: 2 }),
+        evChoice(T(L("POLITICIAN_OPPOSE_THE_RAISE"), L("POLITICIAN_OPONERTE_AL_AUMENTO"), L("POLITICIAN_OPOR_SE_AO_AUMENTO")), T(L("POLITICIAN_WAGE_FROZEN"), L("POLITICIAN_SALARIO_CONGELADO"), L("POLITICIAN_SALA_RIO_CONGELADO")), T(L("POLITICIAN_YOU_ARGUED_THE_ECONOMY_COULD"), L("POLITICIAN_ARGUMENTASTE_QUE_LA_ECONOMI_A"), L("POLITICIAN_VOCE_ARGUMENTOU_QUE_A_ECONOMIA")), { approval: -5, funds: 8000, happiness: -1 }),
+        evChoice(T(L("POLITICIAN_COMMISSION_A_STUDY"), L("POLITICIAN_ENCARGAR_UN_ESTUDIO"), L("POLITICIAN_ENCOMENDAR_UM_ESTUDO")), T(L("POLITICIAN_STUDY_ORDERED"), L("POLITICIAN_ESTUDIO_ENCARGADO"), L("POLITICIAN_ESTUDO_ENCOMENDADO")), T(L("POLITICIAN_YOU_BOUGHT_TIME_BOTH_SIDES"), L("POLITICIAN_COMPRASTE_TIEMPO_AMBOS_LADOS_LO"), L("POLITICIAN_VOCE_COMPROU_TEMPO_OS_DOIS")), { approval: 1 }),
       ],
     },
   ];
@@ -1214,15 +1214,15 @@
       return;
     }
     p.eventPending = false;
-    const office = p.active ? OFFICES[p.rank].t : `${T("Candidate for", "Candidato a", "Candidato a")} ${OFFICES[p.candidate.rank].t}`;
+    const office = p.active ? OFFICES[p.rank].t : `${T(L("POLITICIAN_CANDIDATE_FOR"), L("POLITICIAN_CANDIDATO_A"), L("POLITICIAN_CANDIDATO_A"))} ${OFFICES[p.candidate.rank].t}`;
     jCard({
       tag: CAREER,
       iconSrc: ev.icon,
       title: ev.title,
       lead: ev.lead,
       rows: [
-        [T("Year", "Año", "Ano"), String(year())],
-        [T("Office", "Cargo", "Cargo"), office],
+        [T(FL_I18N.L("WEB_AND_YEAR"), "Año", FL_I18N.L("POLITICIAN_ANO")), String(year())],
+        [T(FL_I18N.L("MAFIA_OFFICE"), FL_I18N.L("LAW_CAREER_CARGO"), FL_I18N.L("LAW_CAREER_CARGO")), office],
       ],
       choices: ev.choices.map((c) => [
         c.t,
@@ -1245,15 +1245,15 @@
     const q = d.qs[d.i];
     const answers = pickN(q.a, q.a.length);
     const rows = [
-      [T("Round", "Ronda", "Rodada"), `${d.i + 1}/${d.qs.length}`],
-      [T("Topic", "Tema", "Tema"), q.t],
-      [T("Opponent", "Rival", "Rival"), d.opp.name],
+      [T(FL_I18N.L("FIGHTER_ROUND_2"), FL_I18N.L("POLITICIAN_RONDA"), FL_I18N.L("POLITICIAN_RODADA")), `${d.i + 1}/${d.qs.length}`],
+      [T(FL_I18N.L("POLITICIAN_TOPIC"), FL_I18N.L("POLITICIAN_TEMA"), FL_I18N.L("POLITICIAN_TEMA")), q.t],
+      [T(FL_I18N.L("PENALTY_OPPONENT"), FL_I18N.L("DRIFT_TRACK_RIVAL"), FL_I18N.L("DRIFT_TRACK_RIVAL")), d.opp.name],
     ];
-    if (d.i) rows.push([T("Score", "Marcador", "Placar"), `${d.you}–${d.them}`]);
+    if (d.i) rows.push([T(FL_I18N.L("PENALTY_SCORE"), FL_I18N.L("POLITICIAN_MARCADOR"), FL_I18N.L("POLITICIAN_PLACAR")), `${d.you}–${d.them}`]);
     jCard({
       tag: CAREER,
       iconSrc: E("1f3a4"),
-      title: `${T("Debate", "Debate", "Debate")} · ${d.i + 1}/${d.qs.length}`,
+      title: `${T(FL_I18N.L("POLITICIAN_DEBATE"), FL_I18N.L("POLITICIAN_DEBATE"), FL_I18N.L("POLITICIAN_DEBATE"))} · ${d.i + 1}/${d.qs.length}`,
       lead: q.q,
       rows,
       choices: answers.map((ans) => [
@@ -1276,15 +1276,15 @@
     const win = d.you > d.them;
     const tie = d.you === d.them;
     const rows = [
-      [T("Final score", "Marcador final", "Placar final"), `${d.you}–${d.them}`],
-      [T("Opponent", "Rival", "Rival"), d.opp.name],
-      [T("Result", "Resultado", "Resultado"), win ? T("You won the debate", "Ganaste el debate", "Você venceu o debate") : tie ? T("The debate was a draw", "El debate fue un empate", "O debate foi um empate") : T("You lost the debate", "Perdiste el debate", "Você perdeu o debate")],
+      [T(L("CHESS_FINAL_SCORE"), L("POLITICIAN_MARCADOR_FINAL"), L("POLITICIAN_PLACAR_FINAL")), `${d.you}–${d.them}`],
+      [T(FL_I18N.L("PENALTY_OPPONENT"), FL_I18N.L("DRIFT_TRACK_RIVAL"), FL_I18N.L("DRIFT_TRACK_RIVAL")), d.opp.name],
+      [T(FL_I18N.L("BASKETBALL_RESULT"), FL_I18N.L("POLITICIAN_RESULTADO"), FL_I18N.L("POLITICIAN_RESULTADO")), win ? T(L("POLITICIAN_YOU_WON_THE_DEBATE"), L("POLITICIAN_GANASTE_EL_DEBATE"), L("POLITICIAN_VOCE_VENCEU_O_DEBATE")) : tie ? T(L("POLITICIAN_THE_DEBATE_WAS_A_DRAW"), L("POLITICIAN_EL_DEBATE_FUE_UN_EMPATE"), L("POLITICIAN_O_DEBATE_FOI_UM_EMPATE")) : T(L("POLITICIAN_YOU_LOST_THE_DEBATE"), L("POLITICIAN_PERDISTE_EL_DEBATE"), L("POLITICIAN_VOCE_PERDEU_O_DEBATE"))],
     ];
     const effects = win ? { approval: ri(5, 10) } : tie ? { approval: ri(1, 3) } : { approval: -ri(3, 8) };
     rows.push(...fx(d.p, effects));
     card(
-      T("Debate Result", "Resultado del debate", "Resultado do debate"),
-      win ? T("You controlled the room and landed the closing line.", "Controlaste la sala y diste el golpe final.", "Você controlou a sala e deu o golpe final.") : tie ? T("Neither side landed a decisive blow.", "Ningún lado dio un golpe decisivo.", "Nenhum lado deu um golpe decisivo.") : T("Your opponent was sharper on the night.", "Tu rival estuvo más afilado esa noche.", "Seu rival foi mais afiado naquela noite."),
+      T(L("POLITICIAN_DEBATE_RESULT"), L("POLITICIAN_RESULTADO_DEL_DEBATE"), L("POLITICIAN_RESULTADO_DO_DEBATE")),
+      win ? T(L("POLITICIAN_YOU_CONTROLLED_THE_ROOM_AND"), L("POLITICIAN_CONTROLASTE_LA_SALA_Y_DISTE"), L("POLITICIAN_VOCE_CONTROLOU_A_SALA_E")) : tie ? T(L("POLITICIAN_NEITHER_SIDE_LANDED_A_DECISIVE"), L("POLITICIAN_NINGU_N_LADO_DIO_UN"), L("POLITICIAN_NENHUM_LADO_DEU_UM_GOLPE")) : T(L("POLITICIAN_YOUR_OPPONENT_WAS_SHARPER_ON"), L("POLITICIAN_TU_RIVAL_ESTUVO_MA_S"), L("POLITICIAN_SEU_RIVAL_FOI_MAIS_AFIADO")),
       rows,
     );
   }
@@ -1296,14 +1296,14 @@
 
   function introScreen(p) {
     const last = p.lastResult
-      ? `<div class="sec">${T("Last Election", "Última elección", "Última eleição")}</div>` +
-        row("", E("1f4c9"), T("Last Result", "Último resultado", "Último resultado"), p.lastResult === "resigned" ? T("You resigned from office.", "Renunciaste al cargo.", "Você renunciou ao cargo.") : p.lastResult === "otherjob" ? T("You left politics for another job.", "Dejaste la política por otro trabajo.", "Você deixou a política por outro trabalho.") : T("You lost your last election.", "Perdiste tu última elección.", "Você perdeu sua última eleição."), true)
+      ? `<div class="sec">${T(L("POLITICIAN_LAST_ELECTION"), L("POLITICIAN_U_LTIMA_ELECCIO_N"), L("POLITICIAN_U_LTIMA_ELEIC_A_O"))}</div>` +
+        row("", E("1f4c9"), T(L("POLITICIAN_LAST_RESULT"), L("POLITICIAN_U_LTIMO_RESULTADO"), L("POLITICIAN_U_LTIMO_RESULTADO")), p.lastResult === "resigned" ? T(L("POLITICIAN_YOU_RESIGNED_FROM_OFFICE"), L("POLITICIAN_RENUNCIASTE_AL_CARGO"), L("POLITICIAN_VOCE_RENUNCIOU_AO_CARGO")) : p.lastResult === "otherjob" ? T(L("POLITICIAN_YOU_LEFT_POLITICS_FOR_ANOTHER"), L("POLITICIAN_DEJASTE_LA_POLI_TICA_POR"), L("POLITICIAN_VOCE_DEIXOU_A_POLI_TICA")) : T(L("POLITICIAN_YOU_LOST_YOUR_LAST_ELECTION"), L("POLITICIAN_PERDISTE_TU_U_LTIMA_ELECCIO"), L("POLITICIAN_VOCE_PERDEU_SUA_U_LTIMA")), true)
       : "";
     sList.innerHTML =
-      `<div class="sec">${T("Politics", "Política", "Política")}</div>` +
-      row("pStart", ICON, T("Start a Political Career", "Empezar una carrera política", "Começar uma carreira política"), T("Run for School Board and climb the ladder", "Postúlate a la junta escolar y sube la escalera", "Candidate-se ao conselho escolar e suba a escada")) +
-      row("pLadder", E("1f4dc"), T("The Political Ladder", "La escalera política", "A escada política"), T("Ranks, powers, terms and salaries", "Rangos, poderes, términos y salarios", "Cargos, poderes, mandatos e salários")) +
-      row("pHistory", E("1f4d6"), T("Career History", "Historial de la carrera", "Histórico da carreira"), T("Events and laws from your political career", "Eventos y leyes de tu carrera política", "Eventos e leis da sua carreira política")) +
+      `<div class="sec">${T(FL_I18N.L("POLITICIAN_POLITICS"), "Política", "Política")}</div>` +
+      row("pStart", ICON, T(L("POLITICIAN_START_A_POLITICAL_CAREER"), L("POLITICIAN_EMPEZAR_UNA_CARRERA_POLI_TICA"), L("POLITICIAN_COMEC_AR_UMA_CARREIRA_POLI")), T(L("POLITICIAN_RUN_FOR_SCHOOL_BOARD_AND"), L("POLITICIAN_POSTU_LATE_A_LA_JUNTA"), L("POLITICIAN_CANDIDATE_SE_AO_CONSELHO_ESCOLAR"))) +
+      row("pLadder", E("1f4dc"), T(L("POLITICIAN_THE_POLITICAL_LADDER"), L("POLITICIAN_LA_ESCALERA_POLI_TICA"), L("POLITICIAN_A_ESCADA_POLI_TICA")), T(L("POLITICIAN_RANKS_POWERS_TERMS_AND_SALARIES"), L("POLITICIAN_RANGOS_PODERES_TE_RMINOS_Y"), L("POLITICIAN_CARGOS_PODERES_MANDATOS_E_SALA"))) +
+      row("pHistory", E("1f4d6"), T(L("POLITICIAN_CAREER_HISTORY"), L("POLITICIAN_HISTORIAL_DE_LA_CARRERA"), L("POLITICIAN_HISTO_RICO_DA_CARREIRA")), T(L("POLITICIAN_EVENTS_AND_LAWS_FROM_YOUR"), L("POLITICIAN_EVENTOS_Y_LEYES_DE_TU"), L("POLITICIAN_EVENTOS_E_LEIS_DA_SUA"))) +
       last;
     document.getElementById("pStart").onclick = () => (typeof play === "function" && play("choice"), startCareer());
     document.getElementById("pLadder").onclick = () => (typeof play === "function" && play("choice"), ladderCard());
@@ -1312,18 +1312,18 @@
   }
 
   function startCareer() {
-    if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Politician")) return;
-    if (state.prison) return notice(CAREER, T("You can't run for office from prison.", "No puedes postularte desde la cárcel.", "Você não pode se candidatar da prisão."), null, true);
-    if (state.age < 18) return notice(CAREER, T("You must be at least 18 to run for office.", "Tienes que tener al menos 18 años para postularte.", "Você precisa ter pelo menos 18 anos para se candidatar."), null, true);
+    if (window.FL_CAREERS && !window.FL_CAREERS.canStart(FL_I18N.L("JOBS_POLITICIAN"))) return;
+    if (state.prison) return notice(CAREER, T(L("POLITICIAN_YOU_CAN_T_RUN_FOR"), L("POLITICIAN_NO_PUEDES_POSTULARTE_DESDE_LA"), L("POLITICIAN_VOCE_NA_O_PODE_SE")), null, true);
+    if (state.age < 18) return notice(CAREER, T(L("POLITICIAN_YOU_MUST_BE_AT_LEAST"), L("POLITICIAN_TIENES_QUE_TENER_AL_MENOS"), L("POLITICIAN_VOCE_PRECISA_TER_PELO_MENOS")), null, true);
     const p = P();
     socSelCard({
       tag: CAREER,
       icon: ICON,
-      title: T("Run for Office", "Postúlate a un cargo", "Candidate-se a um cargo"),
-      lead: T("Every political career starts somewhere. Pick a party and announce your first run for the School Board.", "Toda carrera política empieza en algún lugar. Elige un partido y anuncia tu primera candidatura a la junta escolar.", "Toda carreira política começa em algum lugar. Escolha um partido e anuncie sua primeira candidatura ao conselho escolar."),
-      label: T("Political party:", "Partido político:", "Partido político:"),
+      title: T(L("POLITICIAN_RUN_FOR_OFFICE"), L("POLITICIAN_POSTU_LATE_A_UN_CARGO"), L("POLITICIAN_CANDIDATE_SE_A_UM_CARGO")),
+      lead: T(L("POLITICIAN_EVERY_POLITICAL_CAREER_STARTS_SOMEWHERE"), L("POLITICIAN_TODA_CARRERA_POLI_TICA_EMPIEZA"), L("POLITICIAN_TODA_CARREIRA_POLI_TICA_COMEC")),
+      label: T(L("POLITICIAN_POLITICAL_PARTY"), L("POLITICIAN_PARTIDO_POLI_TICO"), L("POLITICIAN_PARTIDO_POLI_TICO")),
       opts: PARTIES.map((x) => x.name),
-      btn: T("Announce my candidacy", "Anunciar mi candidatura", "Anunciar minha candidatura"),
+      btn: T(L("POLITICIAN_ANNOUNCE_MY_CANDIDACY"), L("POLITICIAN_ANUNCIAR_MI_CANDIDATURA"), L("POLITICIAN_ANUNCIAR_MINHA_CANDIDATURA")),
       onGo: (i) => {
         const q = P();
         q.party = i;
@@ -1338,25 +1338,25 @@
   function announce(rank, forced) {
     const p = forced || P();
     const o = OFFICES[rank];
-    if (state.age < o.age) return notice(CAREER, `${T("You must be at least", "Tienes que tener al menos", "Você precisa ter pelo menos")} ${o.age} ${T("to run for this office.", "para postularte a este cargo.", "para se candidatar a este cargo.")}`, null, true);
-    if (o.edu === "uni" && !(typeof hasUni === "function" && hasUni())) return notice(CAREER, T("You need a university degree to run for this office.", "Necesitas un título universitario para postularte a este cargo.", "Você precisa de um diploma universitário para se candidatar a este cargo."), null, true);
+    if (state.age < o.age) return notice(CAREER, `${T(L("POLITICIAN_YOU_MUST_BE_AT_LEAST_2"), L("POLITICIAN_TIENES_QUE_TENER_AL_MENOS_2"), L("POLITICIAN_VOCE_PRECISA_TER_PELO_MENOS_2"))} ${o.age} ${T(L("POLITICIAN_TO_RUN_FOR_THIS_OFFICE"), L("POLITICIAN_PARA_POSTULARTE_A_ESTE_CARGO"), L("POLITICIAN_PARA_SE_CANDIDATAR_A_ESTE"))}`, null, true);
+    if (o.edu === "uni" && !(typeof hasUni === "function" && hasUni())) return notice(CAREER, T(L("POLITICIAN_YOU_NEED_A_UNIVERSITY_DEGREE"), L("POLITICIAN_NECESITAS_UN_TI_TULO_UNIVERSITARIO"), L("POLITICIAN_VOCE_PRECISA_DE_UM_DIPLOMA")), null, true);
     p.candidate = { rank, year: year() + 1 };
     p.seek = rank;
     p.approval = clampN(p.approval ?? 50, 0, 100);
-    say(`${T("I announced my candidacy for", "Anuncié mi candidatura para", "Anunciei minha candidatura para")} ${o.t}.`);
+    say(`${T(L("POLITICIAN_I_ANNOUNCED_MY_CANDIDACY_FOR"), L("POLITICIAN_ANUNCIE_MI_CANDIDATURA_PARA"), L("POLITICIAN_ANUNCIEI_MINHA_CANDIDATURA_PARA"))} ${o.t}.`);
     jCard({
       tag: CAREER,
       iconSrc: o.icon,
-      title: T("Announcement", "Anuncio", "Anúncio"),
-      lead: T("You announced your candidacy. You have one year to campaign before Election Night.", "Anunciaste tu candidatura. Tienes un año para hacer campaña antes de la Noche de Elecciones.", "Você anunciou sua candidatura. Tem um ano para fazer campanha antes da Noite de Eleições."),
+      title: T(FL_I18N.L("MONEY_AND_ANNOUNCEMENT"), FL_I18N.L("POLITICIAN_ANUNCIO"), "Anúncio"),
+      lead: T(L("POLITICIAN_YOU_ANNOUNCED_YOUR_CANDIDACY_YOU"), L("POLITICIAN_ANUNCIASTE_TU_CANDIDATURA_TIENES_UN"), L("POLITICIAN_VOCE_ANUNCIOU_SUA_CANDIDATURA_TEM")),
       rows: [
-        [T("Political office", "Cargo político", "Cargo político"), o.t],
-        [T("Campaign", "Campaña", "Campanha"), esc(campaignLabel(p))],
-        [T("Political party", "Partido político", "Partido político"), PARTIES[p.party].name],
-        [T("Election", "Elección", "Eleição"), String(year() + 1)],
-        [T("Approval", "Aprobación", "Aprovação"), `${p.approval}%`],
+        [T(L("POLITICIAN_POLITICAL_OFFICE"), L("POLITICIAN_CARGO_POLI_TICO"), L("POLITICIAN_CARGO_POLI_TICO")), o.t],
+        [T(FL_I18N.L("POLITICIAN_CAMPAIGN"), "Campaña", FL_I18N.L("POLITICIAN_CAMPANHA")), esc(campaignLabel(p))],
+        [T(L("POLITICIAN_POLITICAL_PARTY_2"), L("POLITICIAN_PARTIDO_POLI_TICO_2"), L("POLITICIAN_PARTIDO_POLI_TICO_2")), PARTIES[p.party].name],
+        [T(FL_I18N.L("SERIAL_KILLER_ELECTION"), "Elección", "Eleição"), String(year() + 1)],
+        [T(FL_I18N.L("CHURCH_APPROVAL"), "Aprobación", "Aprovação"), `${p.approval}%`],
       ],
-      choices: [[T("Start campaigning", "Empezar la campaña", "Começar a campanha"), openPolitics]],
+      choices: [[T(L("POLITICIAN_START_CAMPAIGNING"), L("POLITICIAN_EMPEZAR_LA_CAMPAN_A"), L("POLITICIAN_COMEC_AR_A_CAMPANHA")), openPolitics]],
     });
   }
 
@@ -1364,13 +1364,13 @@
     jCard({
       tag: CAREER,
       iconSrc: ICON,
-      title: T("The Political Ladder", "La escalera política", "A escada política"),
-      lead: T("From local school boards to the White House. Each office has its own term, salary and powers.", "De las juntas escolares locales a la Casa Blanca. Cada cargo tiene su término, salario y poderes.", "Dos conselhos escolares locais à Casa Branca. Cada cargo tem seu mandato, salário e poderes."),
+      title: T(L("POLITICIAN_THE_POLITICAL_LADDER"), L("POLITICIAN_LA_ESCALERA_POLI_TICA"), L("POLITICIAN_A_ESCADA_POLI_TICA")),
+      lead: T(L("POLITICIAN_FROM_LOCAL_SCHOOL_BOARDS_TO"), L("POLITICIAN_DE_LAS_JUNTAS_ESCOLARES_LOCALES"), L("POLITICIAN_DOS_CONSELHOS_ESCOLARES_LOCAIS_A")),
       rows: OFFICES.map((o) => [
         o.t,
-        `<span>${T("Term in office", "Mandato", "Mandato")}</span> <span>${o.term}</span> <span>${T("years", "años", "anos")}</span> · <span>${money(o.pay)}/${T("year", "año", "ano")}</span> · ${o.powers.map((x) => `<span>${x}</span>`).join(" · ")}`,
+        `<span>${T(L("POLITICIAN_TERM_IN_OFFICE"), FL_I18N.L("POLITICIAN_MANDATO"), FL_I18N.L("POLITICIAN_MANDATO"))}</span> <span>${o.term}</span> <span>${T("years", "años", "anos")}</span> · <span>${money(o.pay)}/${T("year", "año", "ano")}</span> · ${o.powers.map((x) => `<span>${x}</span>`).join(" · ")}`,
       ]),
-      choices: [[T("OK", "Listo", "Certo"), openPolitics]],
+      choices: [[T("OK", FL_I18N.L("GOLIVE_LISTO"), FL_I18N.L("POLITICIAN_CERTO")), openPolitics]],
     });
   }
 
@@ -1381,12 +1381,12 @@
       title: o.t,
       lead: o.about,
       rows: [
-        [T("Term in office", "Mandato", "Mandato"), `${o.term} ${T("years", "años", "anos")}`],
-        [T("Salary", "Salario", "Salário"), `${money(o.pay)}/${T("year", "año", "ano")}`],
-        [T("Powers", "Poderes", "Poderes"), o.powers.map((x) => `<span>${x}</span>`).join(" · ")],
-        [T("Next election", "Próxima elección", "Próxima eleição"), p.termEnd != null ? String(p.termEnd) : T("Not in office", "No estás en el cargo", "Você não está no cargo")],
+        [T(L("POLITICIAN_TERM_IN_OFFICE"), FL_I18N.L("POLITICIAN_MANDATO"), FL_I18N.L("POLITICIAN_MANDATO")), `${o.term} ${T("years", "años", "anos")}`],
+        [T(FL_I18N.L("JOBS_AND_SALARY_2"), FL_I18N.L("POLITICIAN_SALARIO"), "Salário"), `${money(o.pay)}/${T("year", "año", "ano")}`],
+        [T(FL_I18N.L("POLITICIAN_POWERS"), FL_I18N.L("POLITICIAN_PODERES"), FL_I18N.L("POLITICIAN_PODERES")), o.powers.map((x) => `<span>${x}</span>`).join(" · ")],
+        [T(L("POLITICIAN_NEXT_ELECTION"), L("POLITICIAN_PRO_XIMA_ELECCIO_N"), L("POLITICIAN_PRO_XIMA_ELEIC_A_O")), p.termEnd != null ? String(p.termEnd) : T(L("POLITICIAN_NOT_IN_OFFICE"), L("POLITICIAN_NO_ESTA_S_EN_EL"), L("POLITICIAN_VOCE_NA_O_ESTA_NO"))],
       ],
-      choices: [[T("OK", "Listo", "Certo"), openPolitics]],
+      choices: [[T("OK", FL_I18N.L("GOLIVE_LISTO"), FL_I18N.L("POLITICIAN_CERTO")), openPolitics]],
     });
   }
 
@@ -1394,19 +1394,19 @@
     const history = (p.history || []).slice(-40).reverse();
     const rows = history.length
       ? history.map((h) => {
-          const kind = h.kind === "law" ? T("Law", "Ley", "Lei") : T("Event", "Evento", "Evento");
+          const kind = h.kind === "law" ? T(FL_I18N.L("AVATAR_AND_LAW"), FL_I18N.L("POLITICIAN_LEY"), FL_I18N.L("MAFIA_LEI")) : T(FL_I18N.L("MONEY_AND_EVENT"), FL_I18N.L("POLITICIAN_EVENTO"), FL_I18N.L("POLITICIAN_EVENTO"));
           const label = `<span>${h.year}</span> · <span>${kind}</span>`;
           const value = `<span>${esc(h.title)}</span>${h.detail ? ` · <span>${esc(h.detail)}</span>` : ""}`;
           return [label, value];
         })
-      : [[T("No history yet", "Todavía no hay historial", "Ainda não há histórico"), T("Events and laws will appear here.", "Los eventos y las leyes van a aparecer aquí.", "Os eventos e as leis vão aparecer aqui.")]];
+      : [[T(L("POLITICIAN_NO_HISTORY_YET"), L("POLITICIAN_TODAVI_A_NO_HAY_HISTORIAL"), L("POLITICIAN_AINDA_NA_O_HA_HISTO")), T(L("POLITICIAN_EVENTS_AND_LAWS_WILL_APPEAR"), L("POLITICIAN_LOS_EVENTOS_Y_LAS_LEYES"), L("POLITICIAN_OS_EVENTOS_E_AS_LEIS"))]];
     jCard({
       tag: CAREER,
       iconSrc: E("1f4d6"),
-      title: T("Career History", "Historial de la carrera", "Histórico da carreira"),
-      lead: T("Your annual events and the laws you passed, newest first.", "Tus eventos anuales y las leyes que aprobaste, primero lo más reciente.", "Seus eventos anuais e as leis que você aprovou, primeiro o mais recente."),
+      title: T(L("POLITICIAN_CAREER_HISTORY"), L("POLITICIAN_HISTORIAL_DE_LA_CARRERA"), L("POLITICIAN_HISTO_RICO_DA_CARREIRA")),
+      lead: T(L("POLITICIAN_YOUR_ANNUAL_EVENTS_AND_THE"), L("POLITICIAN_TUS_EVENTOS_ANUALES_Y_LAS"), L("POLITICIAN_SEUS_EVENTOS_ANUAIS_E_AS")),
       rows,
-      choices: [[T("OK", "Listo", "Certo"), openPolitics]],
+      choices: [[T("OK", FL_I18N.L("GOLIVE_LISTO"), FL_I18N.L("POLITICIAN_CERTO")), openPolitics]],
     });
   }
 
@@ -1416,17 +1416,17 @@
     const inYears = Math.max(0, p.candidate.year - year());
     const actions = ACTIONS.filter((a) => !a.branch && (!a.when || a.when(p, o)));
     sList.innerHTML =
-      `<div class="sec">${T("My Campaign", "Mi campaña", "Minha campanha")}</div>` +
-      row("pCand", o.icon, `${T("Candidate for", "Candidato a", "Candidato a")} ${o.t}`, `${PARTIES[p.party].name} · ${T("Approval", "Aprobación", "Aprovação")} ${p.approval}%`, false, " ") +
-      row("pName", E("1f3f7-fe0f"), T("Campaign Name", "Nombre de la campaña", "Nome da campanha"), esc(campaignLabel(p)), false, typeof CHEV !== "undefined" ? CHEV : "") +
-      row("pFunds", E("1f4b0"), T("Campaign Funds", "Fondos de campaña", "Fundos de campanha"), money(p.funds || 0), false, " ") +
-      row("pSelfFund", E("1f4b5"), T("Add Personal Funds", "Añadir fondos personales", "Adicionar fundos pessoais"), T("Put your own money into the campaign", "Pon tu propio dinero en la campaña", "Coloque seu próprio dinheiro na campanha"), false, typeof CHEV !== "undefined" ? CHEV : "") +
-      row("pElection", E("1f4c5"), T("Election", "Elección", "Eleição"), inYears ? `${T("Election in", "Elección en", "Eleição em")} ${inYears} ${inYears === 1 ? T("year", "año", "ano") : T("years", "años", "anos")}` : T("Election this year", "Elección este año", "Eleição este ano"), false, " ") +
-      row("pHistory", E("1f4d6"), T("Career History", "Historial de la carrera", "Histórico da carreira"), T("Events and laws from your political career", "Eventos y leyes de tu carrera política", "Eventos e leis da sua carreira política"), false, typeof CHEV !== "undefined" ? CHEV : "") +
-      `<div class="sec">${T("Campaign Actions", "Acciones de campaña", "Ações de campanha")} (${left} ${T("left", "restantes", "restantes")})</div>` +
-      actions.map((a) => row(`pA_${a.id}`, a.icon, a.t, a.free || left > 0 ? a.s : T("No actions left this year", "No te quedan acciones este año", "Não restam ações este ano"), !a.free && left <= 0)).join("") +
-      `<div class="sec">${T("Get Out", "Salir", "Sair")}</div>` +
-      row("pWithdraw", E("1f6aa"), T("Withdraw Candidacy", "Retirar la candidatura", "Retirar a candidatura"), T("End your campaign", "Termina tu campaña", "Encerre sua campanha"));
+      `<div class="sec">${T(L("POLITICIAN_MY_CAMPAIGN"), L("POLITICIAN_MI_CAMPAN_A"), L("POLITICIAN_MINHA_CAMPANHA"))}</div>` +
+      row("pCand", o.icon, `${T(L("POLITICIAN_CANDIDATE_FOR"), L("POLITICIAN_CANDIDATO_A"), L("POLITICIAN_CANDIDATO_A"))} ${o.t}`, `${PARTIES[p.party].name} · ${T(FL_I18N.L("CHURCH_APPROVAL"), "Aprobación", "Aprovação")} ${p.approval}%`, false, " ") +
+      row("pName", E("1f3f7-fe0f"), T(L("POLITICIAN_CAMPAIGN_NAME_2"), L("POLITICIAN_NOMBRE_DE_LA_CAMPAN_A_2"), L("POLITICIAN_NOME_DA_CAMPANHA_2")), esc(campaignLabel(p)), false, typeof CHEV !== "undefined" ? CHEV : "") +
+      row("pFunds", E("1f4b0"), T(L("POLITICIAN_CAMPAIGN_FUNDS_2"), L("POLITICIAN_FONDOS_DE_CAMPAN_A"), L("POLITICIAN_FUNDOS_DE_CAMPANHA")), money(p.funds || 0), false, " ") +
+      row("pSelfFund", E("1f4b5"), T(L("POLITICIAN_ADD_PERSONAL_FUNDS"), L("POLITICIAN_AN_ADIR_FONDOS_PERSONALES"), L("POLITICIAN_ADICIONAR_FUNDOS_PESSOAIS")), T(L("POLITICIAN_PUT_YOUR_OWN_MONEY_INTO"), L("POLITICIAN_PON_TU_PROPIO_DINERO_EN"), L("POLITICIAN_COLOQUE_SEU_PRO_PRIO_DINHEIRO")), false, typeof CHEV !== "undefined" ? CHEV : "") +
+      row("pElection", E("1f4c5"), T(FL_I18N.L("SERIAL_KILLER_ELECTION"), "Elección", "Eleição"), inYears ? `${T(L("POLITICIAN_ELECTION_IN"), L("POLITICIAN_ELECCIO_N_EN"), L("POLITICIAN_ELEIC_A_O_EM"))} ${inYears} ${inYears === 1 ? T("year", "año", "ano") : T("years", "años", "anos")}` : T(L("POLITICIAN_ELECTION_THIS_YEAR"), L("POLITICIAN_ELECCIO_N_ESTE_AN_O"), L("POLITICIAN_ELEIC_A_O_ESTE_ANO")), false, " ") +
+      row("pHistory", E("1f4d6"), T(L("POLITICIAN_CAREER_HISTORY"), L("POLITICIAN_HISTORIAL_DE_LA_CARRERA"), L("POLITICIAN_HISTO_RICO_DA_CARREIRA")), T(L("POLITICIAN_EVENTS_AND_LAWS_FROM_YOUR"), L("POLITICIAN_EVENTOS_Y_LEYES_DE_TU"), L("POLITICIAN_EVENTOS_E_LEIS_DA_SUA")), false, typeof CHEV !== "undefined" ? CHEV : "") +
+      `<div class="sec">${T(L("POLITICIAN_CAMPAIGN_ACTIONS"), L("POLITICIAN_ACCIONES_DE_CAMPAN_A"), L("POLITICIAN_AC_O_ES_DE_CAMPANHA"))} (${left} ${T("left", "restantes", "restantes")})</div>` +
+      actions.map((a) => row(`pA_${a.id}`, a.icon, a.t, a.free || left > 0 ? a.s : T(L("POLITICIAN_NO_ACTIONS_LEFT_THIS_YEAR"), L("POLITICIAN_NO_TE_QUEDAN_ACCIONES_ESTE"), L("POLITICIAN_NA_O_RESTAM_AC_O")), !a.free && left <= 0)).join("") +
+      `<div class="sec">${T(L("GANG_GET_OUT"), FL_I18N.L("POLITICIAN_SALIR"), FL_I18N.L("GANG_SAIR"))}</div>` +
+      row("pWithdraw", E("1f6aa"), T(L("POLITICIAN_WITHDRAW_CANDIDACY"), L("POLITICIAN_RETIRAR_LA_CANDIDATURA"), L("POLITICIAN_RETIRAR_A_CANDIDATURA")), T(L("POLITICIAN_END_YOUR_CAMPAIGN"), L("POLITICIAN_TERMINA_TU_CAMPAN_A"), L("POLITICIAN_ENCERRE_SUA_CAMPANHA")));
     for (const a of actions) {
       const el = document.getElementById(`pA_${a.id}`);
       if (el && !el.classList.contains("dis")) el.onclick = () => doAction(a);
@@ -1439,10 +1439,10 @@
     if (historyEl) historyEl.onclick = () => (typeof play === "function" && play("choice"), historyCard(p));
     document.getElementById("pWithdraw").onclick = () => {
       if (typeof play === "function") play("choice");
-      iosConfirm(T("Withdraw", "Retirarte", "Desistir"), T("Withdrawing ends your campaign. You can run again next year.", "Si te retiras, termina tu campaña. Puedes postularte otra vez el próximo año.", "Se desistir, sua campanha termina. Você pode se candidatar de novo no próximo ano."), () => {
+      iosConfirm(T(FL_I18N.L("MILEV_DELTA_WITHDRAW"), FL_I18N.L("POLITICIAN_RETIRARTE"), FL_I18N.L("GANG_DESISTIR")), T(L("POLITICIAN_WITHDRAWING_ENDS_YOUR_CAMPAIGN_YOU"), L("POLITICIAN_SI_TE_RETIRAS_TERMINA_TU"), L("POLITICIAN_SE_DESISTIR_SUA_CAMPANHA_TERMINA")), () => {
         p.candidate = null;
         p.seek = null;
-        card(T("Campaign Over", "Campaña terminada", "Campanha encerrada"), T("You withdrew from the race.", "Te retiraste de la contienda.", "Você desistiu da disputa."), []);
+        card(T(L("POLITICIAN_CAMPAIGN_OVER"), L("POLITICIAN_CAMPAN_A_TERMINADA"), L("POLITICIAN_CAMPANHA_ENCERRADA")), T(L("POLITICIAN_YOU_WITHDREW_FROM_THE_RACE"), L("POLITICIAN_TE_RETIRASTE_DE_LA_CONTIENDA"), L("POLITICIAN_VOCE_DESISTIU_DA_DISPUTA")), []);
       });
     };
     sList.scrollTop = 0;
@@ -1450,10 +1450,10 @@
 
   function nextOfficeReason(p) {
     const next = OFFICES[p.rank + 1];
-    if (!next) return T("You already hold the highest office.", "Ya tienes el cargo más alto.", "Você já tem o cargo mais alto.");
-    if (state.age < next.age) return `${T("You must be at least", "Tienes que tener al menos", "Você precisa ter pelo menos")} ${next.age}.`;
-    if (next.edu === "uni" && !(typeof hasUni === "function" && hasUni())) return T("You need a university degree.", "Necesitas un título universitario.", "Você precisa de um diploma universitário.");
-    if (p.approval < (next.minApproval || 45)) return `${T("You need at least", "Necesitas al menos", "Você precisa de pelo menos")} ${next.minApproval || 45}% ${T("approval.", "de aprobación.", "de aprovação.")}`;
+    if (!next) return T(L("POLITICIAN_YOU_ALREADY_HOLD_THE_HIGHEST"), L("POLITICIAN_YA_TIENES_EL_CARGO_MA"), L("POLITICIAN_VOCE_JA_TEM_O_CARGO"));
+    if (state.age < next.age) return `${T(L("POLITICIAN_YOU_MUST_BE_AT_LEAST_2"), L("POLITICIAN_TIENES_QUE_TENER_AL_MENOS_2"), L("POLITICIAN_VOCE_PRECISA_TER_PELO_MENOS_2"))} ${next.age}.`;
+    if (next.edu === "uni" && !(typeof hasUni === "function" && hasUni())) return T(L("POLITICIAN_YOU_NEED_A_UNIVERSITY_DEGREE_2"), L("POLITICIAN_NECESITAS_UN_TI_TULO_UNIVERSITARIO_2"), L("POLITICIAN_VOCE_PRECISA_DE_UM_DIPLOMA_2"));
+    if (p.approval < (next.minApproval || 45)) return `${T(L("POLITICIAN_YOU_NEED_AT_LEAST"), L("POLITICIAN_NECESITAS_AL_MENOS"), L("POLITICIAN_VOCE_PRECISA_DE_PELO_MENOS"))} ${next.minApproval || 45}% ${T("approval.", L("POLITICIAN_DE_APROBACIO_N"), L("POLITICIAN_DE_APROVAC_A_O"))}`;
     return "";
   }
 
@@ -1467,29 +1467,29 @@
     const powerPreview = o.powers.slice(0, 2).map((x) => `<em style="font-style:normal">${x}</em>`).join(" · ");
     const electionRows = (() => {
       if (p.seek != null && p.seek !== p.rank) {
-        return row("pSeek", E("1f4c8"), `${T("Running for", "Postulado a", "Candidato a")} ${OFFICES[p.seek].t}`, `${T("Election in", "Elección en", "Eleição em")} ${Math.max(0, p.termEnd - year())} ${T("years", "años", "anos")} · ${T("Tap to switch back to re-election", "Toca para volver a la reelección", "Toque para voltar à reeleição")}`, false, typeof CHEV !== "undefined" ? CHEV : "");
+        return row("pSeek", E("1f4c8"), `${T(L("POLITICIAN_RUNNING_FOR"), L("POLITICIAN_POSTULADO_A"), L("POLITICIAN_CANDIDATO_A"))} ${OFFICES[p.seek].t}`, `${T(L("POLITICIAN_ELECTION_IN"), L("POLITICIAN_ELECCIO_N_EN"), L("POLITICIAN_ELEIC_A_O_EM"))} ${Math.max(0, p.termEnd - year())} ${T("years", "años", "anos")} · ${T(L("POLITICIAN_TAP_TO_SWITCH_BACK_TO"), L("POLITICIAN_TOCA_PARA_VOLVER_A_LA"), L("POLITICIAN_TOQUE_PARA_VOLTAR_A_REELEIC"))}`, false, typeof CHEV !== "undefined" ? CHEV : "");
       }
       if (isElectionSeason(p)) {
         const reason = next ? nextOfficeReason(p) : "";
-        return row("pReelect", E("1f5f3-fe0f"), T("Run for Re-election", "Postúlate a la reelección", "Candidate-se à reeleição"), T("Ask the voters for another term", "Pídele a los votantes otro término", "Peça aos eleitores outro mandato")) +
-          (next ? row("pNext", E("1f4c8"), `${T("Run for", "Postúlate a", "Candidate-se a")} ${next.t}`, reason || T("Risk your seat for a higher office", "Arriesga tu escaño por un cargo más alto", "Arrisque seu assento por um cargo mais alto"), !!reason) : "");
+        return row("pReelect", E("1f5f3-fe0f"), T(L("POLITICIAN_RUN_FOR_RE_ELECTION"), L("POLITICIAN_POSTU_LATE_A_LA_REELECCIO"), L("POLITICIAN_CANDIDATE_SE_A_REELEIC_A")), T(L("POLITICIAN_ASK_THE_VOTERS_FOR_ANOTHER"), L("POLITICIAN_PI_DELE_A_LOS_VOTANTES"), L("POLITICIAN_PEC_A_AOS_ELEITORES_OUTRO"))) +
+          (next ? row("pNext", E("1f4c8"), `${T(L("POLITICIAN_RUN_FOR"), L("POLITICIAN_POSTU_LATE_A"), L("POLITICIAN_CANDIDATE_SE_A"))} ${next.t}`, reason || T(L("POLITICIAN_RISK_YOUR_SEAT_FOR_A"), L("POLITICIAN_ARRIESGA_TU_ESCAN_O_POR"), L("POLITICIAN_ARRISQUE_SEU_ASSENTO_POR_UM")), !!reason) : "");
       }
-      return row("", E("1f4c5"), T("Next Election", "Próxima elección", "Próxima eleição"), `${p.termEnd != null ? `${p.termEnd} · ` : ""}${electionIn} ${electionIn === 1 ? T("year", "año", "ano") : T("years", "años", "anos")}`, true);
+      return row("", E("1f4c5"), T(L("POLITICIAN_NEXT_ELECTION_2"), L("POLITICIAN_PRO_XIMA_ELECCIO_N"), L("POLITICIAN_PRO_XIMA_ELEIC_A_O")), `${p.termEnd != null ? `${p.termEnd} · ` : ""}${electionIn} ${electionIn === 1 ? T("year", "año", "ano") : T("years", "años", "anos")}`, true);
     })();
     sList.innerHTML =
-      `<div class="sec">${T("My Office", "Mi cargo", "Meu cargo")}</div>` +
-      row("pOffice", o.icon, o.t, `${PARTIES[p.party].name} · ${T("Approval", "Aprobación", "Aprovação")} ${p.approval}%`, false, " ") +
-      row("pName", E("1f3f7-fe0f"), T("Campaign Name", "Nombre de la campaña", "Nome da campanha"), esc(campaignLabel(p)), false, typeof CHEV !== "undefined" ? CHEV : "") +
-      row("pFunds", E("1f4b0"), T("Campaign Funds", "Fondos de campaña", "Fundos de campanha"), money(p.funds || 0), false, " ") +
-      row("pSelfFund", E("1f4b5"), T("Add Personal Funds", "Añadir fondos personales", "Adicionar fundos pessoais"), T("Put your own money into the campaign", "Pon tu propio dinero en la campaña", "Coloque seu próprio dinheiro na campanha"), false, typeof CHEV !== "undefined" ? CHEV : "") +
-      row("pTerm", E("1f4c5"), T("Term in office", "Mandato", "Mandato"), `${p.termStart || "?"}–${p.termEnd || "?"} · ${electionIn ? `${T("Election in", "Elección en", "Eleição em")} ${electionIn} ${electionIn === 1 ? T("year", "año", "ano") : T("years", "años", "anos")}` : T("Election this year", "Elección este año", "Eleição este ano")}`, false, " ") +
-      row("pPowers", E("1f4dc"), T("Powers of the Office", "Poderes del cargo", "Poderes do cargo"), powerPreview, false, typeof CHEV !== "undefined" ? CHEV : "") +
-      row("pHistory", E("1f4d6"), T("Career History", "Historial de la carrera", "Histórico da carreira"), T("Events and laws from your political career", "Eventos y leyes de tu carrera política", "Eventos e leis da sua carreira política"), false, typeof CHEV !== "undefined" ? CHEV : "") +
-      `<div class="sec">${T("Actions", "Acciones", "Ações")} (${left} ${T("left", "restantes", "restantes")})</div>` +
-      actions.map((a) => row(`pA_${a.id}`, a.icon, a.t, a.free || left > 0 ? a.s : T("No actions left this year", "No te quedan acciones este año", "Não restam ações este ano"), !a.free && left <= 0)).join("") +
-      `<div class="sec">${T("Election", "Elección", "Eleição")}</div>` + electionRows +
-      `<div class="sec">${T("Leave Office", "Salir del cargo", "Sair do cargo")}</div>` +
-      row("pResign", E("1f6aa"), T("Resign", "Renunciar", "Renunciar"), T("End your political career", "Termina tu carrera política", "Encerre sua carreira política"));
+      `<div class="sec">${T(L("POLITICIAN_MY_OFFICE"), L("POLITICIAN_MI_CARGO"), L("POLITICIAN_MEU_CARGO"))}</div>` +
+      row("pOffice", o.icon, o.t, `${PARTIES[p.party].name} · ${T(FL_I18N.L("CHURCH_APPROVAL"), "Aprobación", "Aprovação")} ${p.approval}%`, false, " ") +
+      row("pName", E("1f3f7-fe0f"), T(L("POLITICIAN_CAMPAIGN_NAME_2"), L("POLITICIAN_NOMBRE_DE_LA_CAMPAN_A_2"), L("POLITICIAN_NOME_DA_CAMPANHA_2")), esc(campaignLabel(p)), false, typeof CHEV !== "undefined" ? CHEV : "") +
+      row("pFunds", E("1f4b0"), T(L("POLITICIAN_CAMPAIGN_FUNDS_2"), L("POLITICIAN_FONDOS_DE_CAMPAN_A"), L("POLITICIAN_FUNDOS_DE_CAMPANHA")), money(p.funds || 0), false, " ") +
+      row("pSelfFund", E("1f4b5"), T(L("POLITICIAN_ADD_PERSONAL_FUNDS"), L("POLITICIAN_AN_ADIR_FONDOS_PERSONALES"), L("POLITICIAN_ADICIONAR_FUNDOS_PESSOAIS")), T(L("POLITICIAN_PUT_YOUR_OWN_MONEY_INTO"), L("POLITICIAN_PON_TU_PROPIO_DINERO_EN"), L("POLITICIAN_COLOQUE_SEU_PRO_PRIO_DINHEIRO")), false, typeof CHEV !== "undefined" ? CHEV : "") +
+      row("pTerm", E("1f4c5"), T(L("POLITICIAN_TERM_IN_OFFICE"), FL_I18N.L("POLITICIAN_MANDATO"), FL_I18N.L("POLITICIAN_MANDATO")), `${p.termStart || "?"}–${p.termEnd || "?"} · ${electionIn ? `${T(L("POLITICIAN_ELECTION_IN"), L("POLITICIAN_ELECCIO_N_EN"), L("POLITICIAN_ELEIC_A_O_EM"))} ${electionIn} ${electionIn === 1 ? T("year", "año", "ano") : T("years", "años", "anos")}` : T(L("POLITICIAN_ELECTION_THIS_YEAR"), L("POLITICIAN_ELECCIO_N_ESTE_AN_O"), L("POLITICIAN_ELEIC_A_O_ESTE_ANO"))}`, false, " ") +
+      row("pPowers", E("1f4dc"), T(L("POLITICIAN_POWERS_OF_THE_OFFICE"), L("POLITICIAN_PODERES_DEL_CARGO"), L("POLITICIAN_PODERES_DO_CARGO")), powerPreview, false, typeof CHEV !== "undefined" ? CHEV : "") +
+      row("pHistory", E("1f4d6"), T(L("POLITICIAN_CAREER_HISTORY"), L("POLITICIAN_HISTORIAL_DE_LA_CARRERA"), L("POLITICIAN_HISTO_RICO_DA_CARREIRA")), T(L("POLITICIAN_EVENTS_AND_LAWS_FROM_YOUR"), L("POLITICIAN_EVENTOS_Y_LEYES_DE_TU"), L("POLITICIAN_EVENTOS_E_LEIS_DA_SUA")), false, typeof CHEV !== "undefined" ? CHEV : "") +
+      `<div class="sec">${T(FL_I18N.L("FUTBOL_ACTIONS"), FL_I18N.L("POLITICIAN_ACCIONES"), "Ações")} (${left} ${T("left", "restantes", "restantes")})</div>` +
+      actions.map((a) => row(`pA_${a.id}`, a.icon, a.t, a.free || left > 0 ? a.s : T(L("POLITICIAN_NO_ACTIONS_LEFT_THIS_YEAR"), L("POLITICIAN_NO_TE_QUEDAN_ACCIONES_ESTE"), L("POLITICIAN_NA_O_RESTAM_AC_O")), !a.free && left <= 0)).join("") +
+      `<div class="sec">${T(FL_I18N.L("SERIAL_KILLER_ELECTION"), "Elección", "Eleição")}</div>` + electionRows +
+      `<div class="sec">${T(L("POLITICIAN_LEAVE_OFFICE"), L("POLITICIAN_SALIR_DEL_CARGO"), L("POLITICIAN_SAIR_DO_CARGO"))}</div>` +
+      row("pResign", E("1f6aa"), T(FL_I18N.L("WAR_AND_RESIGN"), FL_I18N.L("POLITICIAN_RENUNCIAR"), FL_I18N.L("POLITICIAN_RENUNCIAR")), T(L("POLITICIAN_END_YOUR_POLITICAL_CAREER"), L("POLITICIAN_TERMINA_TU_CARRERA_POLI_TICA"), L("POLITICIAN_ENCERRE_SUA_CARREIRA_POLI_TICA")));
     for (const a of actions) {
       const el = document.getElementById(`pA_${a.id}`);
       if (el && !el.classList.contains("dis")) el.onclick = () => doAction(a);
@@ -1506,28 +1506,28 @@
     if (reelect) reelect.onclick = () => {
       if (typeof play === "function") play("choice");
       p.seek = p.rank;
-      card(T("Re-election", "Reelección", "Reeleição"), T("You will run for re-election when your term ends.", "Vas a ir a la reelección cuando termine tu término.", "Você vai disputar a reeleição quando seu mandato terminar."), [[T("Political office", "Cargo político", "Cargo político"), o.t], [T("Election", "Elección", "Eleição"), String(p.termEnd)]]);
+      card(T("Re-election", "Reelección", "Reeleição"), T(L("POLITICIAN_YOU_WILL_RUN_FOR_RE"), L("POLITICIAN_VAS_A_IR_A_LA"), L("POLITICIAN_VOCE_VAI_DISPUTAR_A_REELEIC")), [[T(L("POLITICIAN_POLITICAL_OFFICE"), L("POLITICIAN_CARGO_POLI_TICO"), L("POLITICIAN_CARGO_POLI_TICO")), o.t], [T(FL_I18N.L("SERIAL_KILLER_ELECTION"), "Elección", "Eleição"), String(p.termEnd)]]);
     };
     const seekEl = document.getElementById("pSeek");
     if (seekEl) seekEl.onclick = () => {
       if (typeof play === "function") play("choice");
       p.seek = p.rank;
-      card(T("Re-election", "Reelección", "Reeleição"), T("You switched back to running for re-election.", "Volviste a postularte a la reelección.", "Você voltou a disputar a reeleição."), [[T("Political office", "Cargo político", "Cargo político"), o.t]]);
+      card(T("Re-election", "Reelección", "Reeleição"), T(L("POLITICIAN_YOU_SWITCHED_BACK_TO_RUNNING"), L("POLITICIAN_VOLVISTE_A_POSTULARTE_A_LA"), L("POLITICIAN_VOCE_VOLTOU_A_DISPUTAR_A")), [[T(L("POLITICIAN_POLITICAL_OFFICE"), L("POLITICIAN_CARGO_POLI_TICO"), L("POLITICIAN_CARGO_POLI_TICO")), o.t]]);
     };
     const nextEl = document.getElementById("pNext");
     if (nextEl && next) nextEl.onclick = () => {
       if (typeof play === "function") play("choice");
       if (nextOfficeReason(p)) return notice(CAREER, nextOfficeReason(p), null, true);
       p.seek = p.rank + 1;
-      card(T("Higher Office", "Cargo más alto", "Cargo mais alto"), T("You will run for the higher office when your term ends. If you lose, you lose your current seat too.", "Vas a postularte al cargo más alto cuando termine tu término. Si pierdes, también pierdes tu escaño actual.", "Você vai disputar o cargo mais alto quando seu mandato terminar. Se perder, também perde sua cadeira atual."), [[T("Political office", "Cargo político", "Cargo político"), next.t], [T("Election", "Elección", "Eleição"), String(p.termEnd)]]);
+      card(T(L("POLITICIAN_HIGHER_OFFICE"), L("POLITICIAN_CARGO_MA_S_ALTO"), L("POLITICIAN_CARGO_MAIS_ALTO")), T(L("POLITICIAN_YOU_WILL_RUN_FOR_THE"), L("POLITICIAN_VAS_A_POSTULARTE_AL_CARGO"), L("POLITICIAN_VOCE_VAI_DISPUTAR_O_CARGO")), [[T(L("POLITICIAN_POLITICAL_OFFICE"), L("POLITICIAN_CARGO_POLI_TICO"), L("POLITICIAN_CARGO_POLI_TICO")), next.t], [T(FL_I18N.L("SERIAL_KILLER_ELECTION"), "Elección", "Eleição"), String(p.termEnd)]]);
     };
     document.getElementById("pResign").onclick = () => {
       if (typeof play === "function") play("choice");
-      iosConfirm(T("Resign", "Renunciar", "Renunciar"), T("Resigning ends your political career. Are you sure?", "Si renuncias, termina tu carrera política. ¿Estás seguro?", "Se renunciar, sua carreira política termina. Tem certeza?"), () => {
+      iosConfirm(T(FL_I18N.L("WAR_AND_RESIGN"), FL_I18N.L("POLITICIAN_RENUNCIAR"), FL_I18N.L("POLITICIAN_RENUNCIAR")), T(L("POLITICIAN_RESIGNING_ENDS_YOUR_POLITICAL_CAREER"), L("POLITICIAN_SI_RENUNCIAS_TERMINA_TU_CARRERA"), L("POLITICIAN_SE_RENUNCIAR_SUA_CARREIRA_POLI")), () => {
         const old = o.t;
         leaveOffice(p, "resigned");
-        say(`${T("I resigned as", "Renuncié como", "Renunciei como")} ${old}.`);
-        card(T("Resigned", "Renunciaste", "Renunciou"), T("You resigned from office.", "Renunciaste al cargo.", "Você renunciou ao cargo."), [], () => (typeof openOccupation === "function" ? openOccupation() : null));
+        say(`${T(L("POLITICIAN_I_RESIGNED_AS"), L("POLITICIAN_RENUNCIE_COMO"), L("POLITICIAN_RENUNCIEI_COMO"))} ${old}.`);
+        card(T(FL_I18N.L("WAR_AND_RESIGNED"), FL_I18N.L("POLITICIAN_RENUNCIASTE"), FL_I18N.L("POLITICIAN_RENUNCIOU")), T(L("POLITICIAN_YOU_RESIGNED_FROM_OFFICE"), L("POLITICIAN_RENUNCIASTE_AL_CARGO"), L("POLITICIAN_VOCE_RENUNCIOU_AO_CARGO")), [], () => (typeof openOccupation === "function" ? openOccupation() : null));
       });
     };
     sList.scrollTop = 0;
@@ -1535,9 +1535,9 @@
 
   function openPolitics() {
     const p = P();
-    if (state.prison) return notice(CAREER, T("You can't run a political career from prison.", "No puedes manejar una carrera política desde la cárcel.", "Você não pode tocar uma carreira política da prisão."), null, true);
+    if (state.prison) return notice(CAREER, T(L("POLITICIAN_YOU_CAN_T_RUN_A"), L("POLITICIAN_NO_PUEDES_MANEJAR_UNA_CARRERA"), L("POLITICIAN_VOCE_NA_O_PODE_TOCAR")), null, true);
     screen.classList.add("open");
-    sTitle.textContent = T("POLITICS", "POLÍTICA", "POLÍTICA");
+    sTitle.textContent = T(FL_I18N.L("POLITICIAN_POLITICS_2"), "POLÍTICA", "POLÍTICA");
     sSub.style.display = "none";
     sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "‹";
     sBack.onclick = () => (typeof openOccupation === "function" ? openOccupation() : screen.classList.remove("open"));
@@ -1550,7 +1550,7 @@
   function doAction(a) {
     const p = P();
     if (!p.active && !p.candidate) return openPolitics();
-    if (!a.free && p.yr.acts >= MAX_ACTS) return notice(CAREER, T("You have no actions left this year.", "No te quedan acciones este año.", "Não restam ações este ano."), null, true);
+    if (!a.free && p.yr.acts >= MAX_ACTS) return notice(CAREER, T(L("POLITICIAN_YOU_HAVE_NO_ACTIONS_LEFT"), L("POLITICIAN_NO_TE_QUEDAN_ACCIONES_ESTE_2"), L("POLITICIAN_NA_O_RESTAM_AC_O_2")), null, true);
     if (a.topic === false) {
       if (!a.free) p.yr.acts++;
       if (typeof play === "function") play("choice");
@@ -1564,7 +1564,7 @@
     if (!p || !p.v || state.dead) return;
     if (p.active && !state.prison && (!state.job || !state.job.politician)) {
       leaveOffice(p, "otherjob");
-      say(T("I left politics to take another job.", "Dejé la política por otro trabajo.", "Deixei a política por outro trabalho."));
+      say(T(L("POLITICIAN_I_LEFT_POLITICS_TO_TAKE"), L("POLITICIAN_DEJE_LA_POLI_TICA_POR"), L("POLITICIAN_DEIXEI_A_POLI_TICA_POR")));
     }
     if (state.prison) {
       p.yr = { age: state.age, acts: 0 };
@@ -1613,10 +1613,10 @@
       try {
         const p = state.politics;
         const sub = p && p.active
-          ? `${OFFICES[p.rank].t} · ${T("Approval", "Aprobación", "Aprovação")} ${p.approval}%`
+          ? `${OFFICES[p.rank].t} · ${T(FL_I18N.L("CHURCH_APPROVAL"), "Aprobación", "Aprovação")} ${p.approval}%`
           : p && p.candidate
-            ? `${T("Candidate for", "Candidato a", "Candidato a")} ${OFFICES[p.candidate.rank].t}`
-            : T("Run for office and climb the political ladder", "Postúlate y sube la escalera política", "Candidate-se e suba a escada política");
+            ? `${T(L("POLITICIAN_CANDIDATE_FOR"), L("POLITICIAN_CANDIDATO_A"), L("POLITICIAN_CANDIDATO_A"))} ${OFFICES[p.candidate.rank].t}`
+            : T(L("POLITICIAN_RUN_FOR_OFFICE_AND_CLIMB"), L("POLITICIAN_POSTU_LATE_Y_SUBE_LA"), L("POLITICIAN_CANDIDATE_SE_E_SUBA_A"));
         // Si el juego ya trae la fila "Politician" en Special Careers, la reutilizamos:
         // así el jugador no tiene que buscar una fila nueva y el pack deja de dar el error.
         const base = sList.querySelector('[data-pack="politician"]');

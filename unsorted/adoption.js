@@ -34,11 +34,11 @@
 
   // ------------------------------------------------------------------ where children come from
   const GROUPS = {
-    af: "dz ao bj bw bf bi cm cv cf td km cd cg ci dj eg gq er sz et ga gm gh gn gw ke ls lr ly mg mw ml mr mu ma mz na ne ng rw st sn sc sl so za ss sd tz tg tn ug zm zw",
-    ea: "cn jp kr kp mn tw hk mo vn th la kh mm my sg id ph bn tl",
-    sa: "in pk bd lk np bt mv af",
-    me: "sa ae qa kw bh om ye iq ir sy jo lb il tr ps",
-    la: "mx gt hn sv ni cr pa co ve ec pe bo br py uy ar cl cu do ht jm tt bb bs bz gy sr",
+    af: FL_I18N.L("ADOPTION_DZ_AO_BJ_BW_BF"),
+    ea: FL_I18N.L("ADOPTION_CN_JP_KR_KP_MN"),
+    sa: FL_I18N.L("ADOPTION_IN_PK_BD_LK_NP"),
+    me: FL_I18N.L("ADOPTION_SA_AE_QA_KW_BH"),
+    la: FL_I18N.L("ADOPTION_MX_GT_HN_SV_NI"),
   };
   const groupOf = (code) => {
     for (const g in GROUPS) if (GROUPS[g].split(" ").includes(code)) return g;
@@ -53,26 +53,26 @@
     eu: { skin: ["#f6d3b3", "#eebd94", "#d9a274", "#f6d3b3"], hair: ["#2a201b", "#5b3a22", "#8a5a2c", "#d8b26a", "#a8471f"], eyes: ["#6b4226", "#3f7fbf", "#4f8a4b", "#8a6a3a", "#5b6b7a"] },
   };
   const TRAITS = [
-    ["Curious", { sm: 12 }, "Asks why about everything."],
-    ["Shy", { sm: 4 }, "Takes time to open up, then it is all in."],
-    ["Energetic", { lk: 4 }, "Cannot sit still for ten minutes."],
-    ["Artistic", { lk: 6 }, "Draws on everything, walls included."],
-    ["Athletic", { lk: 8 }, "Lives for any game with a ball."],
-    ["Gentle", { sm: 4, lk: 4 }, "Gives away half of every snack."],
-    ["Stubborn", {}, "Has opinions, and shares them."],
-    ["Funny", { lk: 5 }, "Always has a joke ready."],
-    ["Bookish", { sm: 15 }, "Reads under the covers with a flashlight."],
-    ["Fearless", { lk: 2 }, "Has a lot of band-aids and no regrets."],
+    [FL_I18N.L("FERTILITY_AND_CURIOUS"), { sm: 12 }, FL_I18N.L("ADOPTION_ASKS_WHY_ABOUT_EVERYTHING")],
+    [FL_I18N.L("ADOPTION_SHY"), { sm: 4 }, FL_I18N.L("ADOPTION_TAKES_TIME_TO_OPEN_UP")],
+    [FL_I18N.L("PETS_PLUS_ENERGETIC"), { lk: 4 }, FL_I18N.L("ADOPTION_CANNOT_SIT_STILL_FOR_TEN")],
+    [FL_I18N.L("ADOPTION_ARTISTIC"), { lk: 6 }, FL_I18N.L("ADOPTION_DRAWS_ON_EVERYTHING_WALLS_INCLUDED")],
+    [FL_I18N.L("ADOPTION_ATHLETIC"), { lk: 8 }, FL_I18N.L("ADOPTION_LIVES_FOR_ANY_GAME_WITH")],
+    [FL_I18N.L("ADOPTION_GENTLE"), { sm: 4, lk: 4 }, FL_I18N.L("ADOPTION_GIVES_AWAY_HALF_OF_EVERY")],
+    [FL_I18N.L("LIFE_AND_STUBBORN"), {}, FL_I18N.L("ADOPTION_HAS_OPINIONS_AND_SHARES_THEM")],
+    [FL_I18N.L("FAMILY_TREE_FUNNY"), { lk: 5 }, FL_I18N.L("ADOPTION_ALWAYS_HAS_A_JOKE_READY")],
+    [FL_I18N.L("ADOPTION_BOOKISH"), { sm: 15 }, FL_I18N.L("ADOPTION_READS_UNDER_THE_COVERS_WITH")],
+    [FL_I18N.L("ADOPTION_FEARLESS"), { lk: 2 }, FL_I18N.L("ADOPTION_HAS_A_LOT_OF_BAND")],
   ];
   const ORIGINS = {
-    relative: { n: "A relative could not keep them", base: 1200, rel: [62, 88], story: (k) => `${k.first} lived with family who could no longer care for them. A familiar face would mean a lot.` },
-    foster: { n: "Foster care", base: 2500, rel: [40, 75], story: (k) => `${k.first} has moved between foster homes and has learned not to get too comfortable. They need stability more than anything.` },
-    infant: { n: "Private domestic adoption", base: 24000, rel: [78, 100], story: (k) => `${k.first} was placed with the agency at birth. A birth family chose adoption and asked for a loving home.` },
-    home: { n: "Children's home abroad", base: 19000, rel: [45, 80], story: (k) => `${k.first} grew up in a children's home in ${k.cn}. A new country, a new language and a new family are a lot to take in, and it takes time.` },
+    relative: { n: FL_I18N.L("ADOPTION_A_RELATIVE_COULD_NOT_KEEP"), base: 1200, rel: [62, 88], story: (k) => FL_I18N.L("ADOPTION_LIVED_WITH_FAMILY_WHO_COULD", { FIRST: k.first }) },
+    foster: { n: FL_I18N.L("ADOPTION_FOSTER_CARE"), base: 2500, rel: [40, 75], story: (k) => FL_I18N.L("ADOPTION_HAS_MOVED_BETWEEN_FOSTER_HOMES", { FIRST: k.first }) },
+    infant: { n: FL_I18N.L("ADOPTION_PRIVATE_DOMESTIC_ADOPTION"), base: 24000, rel: [78, 100], story: (k) => FL_I18N.L("ADOPTION_WAS_PLACED_WITH_THE_AGENCY", { FIRST: k.first }) },
+    home: { n: FL_I18N.L("ADOPTION_CHILDREN_S_HOME_ABROAD"), base: 19000, rel: [45, 80], story: (k) => FL_I18N.L("ADOPTION_GREW_UP_IN_A_CHILDREN", { FIRST: k.first, CN: k.cn }) },
   };
 
   // ------------------------------------------------------------------ state and pool
-  const homeName = () => state.country || "United States";
+  const homeName = () => state.country || FL_I18N.L("MY_JOB_UNITED_STATES");
   const countries = () => Object.entries(window.COUNTRIES || {}).map(([code, v]) => ({ code, name: v[0] }));
   const codeOf = (name) => {
     const c = countries().find((x) => x.name === name);
@@ -98,8 +98,8 @@
     const cn = dest ? dest.name : home;
     const code = dest ? dest.code : codeOf(home);
     const origin = dest ? "home" : age <= 1 && rnd() < 0.6 ? "infant" : rnd() < 0.25 ? "relative" : "foster";
-    let first = "Sam";
-    let last = "Doe";
+    let first = FL_I18N.L("ADOPTION_SAM");
+    let last = FL_I18N.L("ADOPTION_DOE");
     try {
       first = uname(g, cn);
       last = ulast(cn);
@@ -148,7 +148,7 @@
 
   // ------------------------------------------------------------------ screens
   let filter = "all";
-  const FILTERS = [["all", "All"], ["baby", "Babies"], ["child", "Kids"], ["teen", "Teens"]];
+  const FILTERS = [["all", FL_I18N.L("JOBS_AND_ALL")], ["baby", FL_I18N.L("ADOPTION_BABIES")], ["child", FL_I18N.L("SPEND_EVENTS_KIDS")], ["teen", FL_I18N.L("ADOPTION_TEENS")]];
   const faceUrl = (k) => {
     try {
       return npcFace(k.look, k.g, k.age, "happy", "").toDataURL("image/png");
@@ -156,28 +156,28 @@
       return "emoji/1f9f8.png";
     }
   };
-  const kidLine = (k) => `${k.age} year${k.age === 1 ? "" : "s"} old · ${k.g === "f" ? "girl" : "boy"} · ${esc(k.trait)}`;
+  const kidLine = (k) => FL_I18N.L("ADOPTION_YEAR_OLD", { AGE: k.age, VALUE: k.age === 1 ? "" : "s", VALUE_2: k.g === "f" ? "girl" : "boy", ESC: esc(k.trait) });
 
   function openAgency() {
     if (typeof screen === "undefined" || typeof sList === "undefined") return;
-    if (state.age < 21) return notice("Too young", "You must be at least 21 years old to adopt a child.", null, true);
-    if (state.prison) return notice("Not possible", "The agency will not work with someone in prison.", null, true);
+    if (state.age < 21) return notice(FL_I18N.L("JOBS_AND_TOO_YOUNG_2"), FL_I18N.L("TIMBER_METALS_YOU_MUST_BE_AT_LEAST"), null, true);
+    if (state.prison) return notice(FL_I18N.L("ADOPTION_NOT_POSSIBLE"), FL_I18N.L("ADOPTION_THE_AGENCY_WILL_NOT_WORK"), null, true);
     const p = pool();
     snd("choice");
-    sTitle.textContent = "ADOPTION";
+    sTitle.textContent = FL_I18N.L("ADOPTION_ADOPTION");
     if (typeof sSub !== "undefined" && sSub && sSub.style) sSub.style.display = "none";
     sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;";
     sBack.onclick = () => (typeof openActivities === "function" ? openActivities() : screen.classList.remove("open"));
     const list = p.kids.filter((k) => filter === "all" || ageGroup(k.age) === filter);
     const chips = FILTERS.map(([id, label]) => `<b data-f="${id}" style="display:inline-block;padding:7px 12px;margin:0 6px 6px 0;border-radius:16px;cursor:pointer;font-size:13px;background:${filter === id ? "#4da3ff" : "#0002"};color:${filter === id ? "#fff" : "inherit"}">${label}</b>`).join("");
     let h =
-      `<div class="sec">Adoption agency</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><span style="font-size:13px;opacity:.8">These children are waiting for a family. Tap one to read their story. The agency refreshes its list every year.</span><div style="margin-top:8px">${chips}</div><span style="font-size:12px;opacity:.7">Your money: ${money(state.money)}</span></div>` +
-      `<div class="sec">Children waiting${list.length ? ` (${list.length})` : ""}</div>`;
-    if (!list.length) h += `<div class="row dis"><div class="t"><b>Nobody in this group right now</b><span>Try another age group or ask for a new batch.</span></div></div>`;
+      `<div class="sec">${FL_I18N.L("TIMBER_METALS_ADOPTION_AGENCY")}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><span style="font-size:13px;opacity:.8">${FL_I18N.L("ADOPTION_THESE_CHILDREN_ARE_WAITING_FOR")}</span><div style="margin-top:8px">${chips}</div><span style="font-size:12px;opacity:.7">${FL_I18N.L("ADOPTION_YOUR_MONEY_2", { MONEY: money(state.money) })}</span></div>` +
+      `<div class="sec">${FL_I18N.L("ADOPTION_CHILDREN_WAITING", { VALUE: list.length ? ` (${list.length})` : "" })}</div>`;
+    if (!list.length) h += `<div class="row dis"><div class="t"><b>${FL_I18N.L("ADOPTION_NOBODY_IN_THIS_GROUP_RIGHT")}</b><span>${FL_I18N.L("ADOPTION_TRY_ANOTHER_AGE_GROUP_OR")}</span></div></div>`;
     h += list
       .map((k) => `<div class="row" data-k="${k.id}"><span class="adf" data-k="${k.id}" style="width:56px;height:56px;flex:none;margin-right:10px;border-radius:50%;overflow:hidden;display:inline-block"></span><div class="t"><b>${esc(k.first)} ${esc(k.last)}</b><span>${kidLine(k)}<br>${k.code ? `<img src="flags/${esc(k.code)}.png" alt="" style="width:16px;height:12px;vertical-align:-1px;margin-right:4px">` : ""}${esc(k.cn)} · ${money(costOf(k))}</span></div>${chev()}</div>`)
       .join("");
-    h += `<div class="row" id="adNew"><img src="emoji/1f504.png" alt="" style="object-fit:contain"><div class="t"><b>Ask for a new batch</b><span>See different children</span></div>${chev()}</div>`;
+    h += `<div class="row" id="adNew"><img src="emoji/1f504.png" alt="" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("ADOPTION_ASK_FOR_A_NEW_BATCH")}</b><span>${FL_I18N.L("ADOPTION_SEE_DIFFERENT_CHILDREN")}</span></div>${chev()}</div>`;
     sList.innerHTML = h;
     sList.querySelectorAll(".adf").forEach((el) => {
       const k = p.kids.find((x) => String(x.id) === el.dataset.k);
@@ -204,21 +204,21 @@
     const cost = costOf(k);
     const o = ORIGINS[k.origin];
     jCard({
-      tag: "Adoption",
+      tag: FL_I18N.L("TIMBER_METALS_ADOPTION"),
       iconSrc: faceUrl(k),
       title: `${k.first} ${k.last}`,
       lead: `${k.story}<br><br><i>${esc(k.trait)}: ${esc(k.traitNote)}</i>`,
       rows: [
-        ["Age", `${k.age} year${k.age === 1 ? "" : "s"} old`],
-        ["From", k.cn],
-        ["Background", o.n],
-        ["Adoption cost", money(cost)],
-        ["Your money", money(state.money)],
+        [FL_I18N.L("GAME_HTML_AGE"), FL_I18N.L("ADOPTION_YEAR_OLD_2", { AGE: k.age, VALUE: k.age === 1 ? "" : "s" })],
+        [FL_I18N.L("SERIAL_KILLER_FROM"), k.cn],
+        [FL_I18N.L("SERIAL_KILLER_BACKGROUND"), o.n],
+        [FL_I18N.L("ADOPTION_ADOPTION_COST"), money(cost)],
+        [FL_I18N.L("ADOPTION_YOUR_MONEY"), money(state.money)],
       ],
       choices: [
-        [`Adopt ${k.first} (my surname)`, () => adopt(k, true)],
-        [`Adopt ${k.first} (keep ${k.last})`, () => adopt(k, false)],
-        ["Back to the list", () => openAgency()],
+        [FL_I18N.L("ADOPTION_ADOPT_MY_SURNAME", { FIRST: k.first }), () => adopt(k, true)],
+        [FL_I18N.L("ADOPTION_ADOPT_KEEP", { FIRST: k.first, LAST: k.last }), () => adopt(k, false)],
+        [FL_I18N.L("ADOPTION_BACK_TO_THE_LIST"), () => openAgency()],
       ],
     });
   }
@@ -227,7 +227,7 @@
     const cost = costOf(k);
     if ((Number(state.money) || 0) < cost) {
       // one clear notice, then straight back to the menu (no stacking popups)
-      return notice("Not enough money", `The adoption of ${k.first} costs ${money(cost)} and you have ${money(state.money)}.`, () => openAgency(), true);
+      return notice(FL_I18N.L("MY_JOB_NOT_ENOUGH_MONEY"), FL_I18N.L("ADOPTION_THE_ADOPTION_OF_COSTS_AND", { FIRST: k.first, MONEY: money(cost), MONEY_2: money(state.money) }), () => openAgency(), true);
     }
     const last = mine && typeof SURNAME !== "undefined" ? SURNAME : k.last;
     state.money -= cost;
@@ -239,7 +239,7 @@
       ageOffset: k.age - state.age,
       look: { ...k.look },
       rel: k.rel,
-      otherParent: state.spouse ? `${state.spouse.first} ${state.spouse.last}` : "Adoption agency",
+      otherParent: state.spouse ? `${state.spouse.first} ${state.spouse.last}` : FL_I18N.L("TIMBER_METALS_ADOPTION_AGENCY"),
       smarts: k.smarts,
       looks: k.looks,
       adopted: true,
@@ -255,8 +255,8 @@
       renderStats();
     } catch {}
     screen.classList.remove("open");
-    say(`I adopted a ${k.age}-year-old ${k.g === "f" ? "girl" : "boy"} from ${k.cn} named ${k.first} ${last}.`);
-    notice("A new family member", `You adopted ${k.first} ${last}, age ${k.age}, from ${k.cn}. ${k.first} is now part of your family.${k.age >= 8 && k.origin !== "relative" ? " Trust will take time. Be patient." : ""}`, null, true);
+    say(FL_I18N.L("ADOPTION_I_ADOPTED_A_YEAR_OLD", { AGE: k.age, VALUE: k.g === "f" ? "girl" : "boy", CN: k.cn, FIRST: k.first, LAST: last }));
+    notice(FL_I18N.L("TIMBER_METALS_A_NEW_FAMILY_MEMBER"), FL_I18N.L("ADOPTION_YOU_ADOPTED_AGE_FROM_IS", { FIRST: k.first, LAST: last, AGE: k.age, CN: k.cn, FIRST_2: k.first, VALUE: k.age >= 8 && k.origin !== "relative" ? " Trust will take time. Be patient." : "" }), null, true);
     if (typeof saveLife === "function") saveLife();
   }
 

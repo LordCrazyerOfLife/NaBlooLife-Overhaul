@@ -115,7 +115,7 @@ que el usuario diga "es mio" no cuenta.
     // The section title row of the special careers list gets a clearer label.
     const sec = specialRows.find((node) => node.classList && node.classList.contains("sec"));
     if (sec) {
-      sec.textContent = "Special Careers";
+      sec.textContent = L("AVATAR_AND_SPECIAL_CAREERS");
     }
     // Rebuild sList: the Occupation rows, with the special rows inserted where the entry was.
     const frag = document.createDocumentFragment();

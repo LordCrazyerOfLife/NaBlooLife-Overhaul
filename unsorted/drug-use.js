@@ -1,16 +1,16 @@
 /*! Copyright (c) 2026 Free Life. All rights reserved. Unauthorized copying, re-hosting or redistribution of this code is prohibited. */
 (() => {
   const e = [
-      ["Weed", "vice/weed.png", 20, [1, 4], 0, "marijuana", 0.12, [4, 9], 1],
-      ["Magic Mushrooms", "vice/shrooms.png", 40, [2, 6], 0.003, "mushrooms", 0.08, [5, 12], 2],
-      ["Ecstasy", "vice/pill.png", 30, [4, 10], 0.02, "ecstasy", 0.22, [6, 13], 3],
-      ["Sleeping Pills", "vice/sleeping-pills.png", 15, [3, 8], 0.02, "sleeping pills", 0.25, [2, 6], 3],
-      ["Xanax", "vice/xanax.png", 25, [3, 9], 0.03, "Xanax", 0.3, [4, 9], 4],
-      ["Oxy", "night/pill.png", 40, [6, 14], 0.05, "painkillers", 0.38, [6, 12], 5],
-      ["Cocaine", "emoji/2744-fe0f.png", 100, [6, 14], 0.04, "cocaine", 0.38, [8, 15], 6],
-      ["Meth", "vice/meth.png", 60, [8, 18], 0.05, "meth", 0.5, [8, 16], 7],
-      ["Heroin", "vice/heroin.png", 80, [10, 20], 0.08, "heroin", 0.55, [9, 17], 8],
-      ["Fentanyl", "vice/fentanyl.png", 50, [12, 25], 0.15, "fentanyl", 0.62, [10, 18], 9],
+      [FL_I18N.L("22B_NIGHTLIFE_WEED"), "vice/weed.png", 20, [1, 4], 0, "marijuana", 0.12, [4, 9], 1],
+      [L("22B_NIGHTLIFE_MAGIC_MUSHROOMS"), "vice/shrooms.png", 40, [2, 6], 0.003, "mushrooms", 0.08, [5, 12], 2],
+      [FL_I18N.L("22B_NIGHTLIFE_ECSTASY"), "vice/pill.png", 30, [4, 10], 0.02, "ecstasy", 0.22, [6, 13], 3],
+      [L("22B_NIGHTLIFE_SLEEPING_PILLS"), "vice/sleeping-pills.png", 15, [3, 8], 0.02, L("22B_NIGHTLIFE_SLEEPING_PILLS_2"), 0.25, [2, 6], 3],
+      [FL_I18N.L("22B_NIGHTLIFE_XANAX"), "vice/xanax.png", 25, [3, 9], 0.03, FL_I18N.L("22B_NIGHTLIFE_XANAX"), 0.3, [4, 9], 4],
+      [FL_I18N.L("22B_NIGHTLIFE_OXY"), "night/pill.png", 40, [6, 14], 0.05, "painkillers", 0.38, [6, 12], 5],
+      [FL_I18N.L("22B_NIGHTLIFE_COCAINE"), "emoji/2744-fe0f.png", 100, [6, 14], 0.04, "cocaine", 0.38, [8, 15], 6],
+      [FL_I18N.L("22B_NIGHTLIFE_METH"), "vice/meth.png", 60, [8, 18], 0.05, "meth", 0.5, [8, 16], 7],
+      [FL_I18N.L("22B_NIGHTLIFE_HEROIN"), "vice/heroin.png", 80, [10, 20], 0.08, "heroin", 0.55, [9, 17], 8],
+      [FL_I18N.L("22B_NIGHTLIFE_FENTANYL"), "vice/fentanyl.png", 50, [12, 25], 0.15, "fentanyl", 0.62, [10, 18], 9],
     ],
     t = {
       marijuana: 1,
@@ -57,16 +57,16 @@
     r = () => s().reduce((e, a) => Math.max(e, t[a] || 3), 0);
   function c() {
     "function" == typeof syncProfile && syncProfile(),
-      (sTitle.textContent = "BUY DRUGS"),
+      (sTitle.textContent = L("DRUG_USE_BUY_DRUGS")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = openCrime),
       (sList.innerHTML =
-        '<div class="sec">From a dealer you know</div>' +
+        `<div class="sec">${FL_I18N.L("DRUG_USE_FROM_A_DEALER_YOU_KNOW")}</div>` +
         e
           .map((e, t) => {
             const a = o().includes(e[5]);
-            return `<div class="row" data-du="${t}"><img src="${e[1]}" style="object-fit:contain"><div class="t"><b>${e[0]}${a ? " <em>(addicted)</em>" : ""}</b><span>${usd(localPrice(e[2]))} · ${e[8] <= 2 ? "Mild" : e[8] <= 5 ? "Risky" : "Very dangerous"}</span></div>${DOTS}</div>`;
+            return `<div class="row" data-du="${t}"><img src="${e[1]}" style="object-fit:contain"><div class="t"><b>${e[0]}${a ? " <em>(addicted)</em>" : ""}</b><span>${usd(localPrice(e[2]))} · ${e[8] <= 2 ? FL_I18N.L("DRUG_USE_MILD") : e[8] <= 5 ? FL_I18N.L("DRUG_USE_RISKY") : L("DRUG_USE_VERY_DANGEROUS")}</span></div>${DOTS}</div>`;
           })
           .join("")),
       sList.querySelectorAll("[data-du]").forEach(
@@ -77,19 +77,19 @@
                 const [t, a, n, , r, l, , , d] = e,
                   u = localPrice(n);
                 jCard({
-                  tag: "Drugs",
+                  tag: FL_I18N.L("DRUG_USE_DRUGS"),
                   iconSrc: a,
                   title: t,
                   close: () => c(),
-                  lead: `A dealer you know can get you some ${t.toLowerCase()}.`,
+                  lead: L("DRUG_USE_A_DEALER_YOU_KNOW_CAN", { TO_LOWER_CASE: t.toLowerCase() }),
                   rows: [
-                    ["Price", usd(u)],
-                    ["Danger", d <= 2 ? "Mild" : d <= 5 ? "Risky" : "Very dangerous"],
-                    ...(o().includes(l) ? [["Status", "You're addicted"]] : []),
+                    [FL_I18N.L("HOUSING_CARS_PRICE"), usd(u)],
+                    [FL_I18N.L("KID_EVENTS_DANGER"), d <= 2 ? FL_I18N.L("DRUG_USE_MILD") : d <= 5 ? FL_I18N.L("DRUG_USE_RISKY") : L("DRUG_USE_VERY_DANGEROUS")],
+                    ...(o().includes(l) ? [[FL_I18N.L("MONEY_AND_STATUS_2"), L("DRUG_USE_YOU_RE_ADDICTED")]] : []),
                   ],
                   choices: [
                     [
-                      "Buy it and use it",
+                      L("DRUG_USE_BUY_IT_AND_USE_IT"),
                       () =>
                         (function (e, t) {
                           const [a, n, , r, l, d, u, h, p] = e,
@@ -97,13 +97,13 @@
                             g = i();
                           if ((state.cash || 0) < t)
                             return notice(
-                              "Cash only",
-                              `Dealers only take cash. You need ${usd(t)} in cash for the ${y}, and you have ${usd(state.cash || 0)} on you.<br><br>Withdraw cash from your bank first.`,
+                              L("DRUG_USE_CASH_ONLY"),
+                              `${FL_I18N.L("DRUG_USE_DEALERS_ONLY_TAKE_CASH_YOU", { USD: usd(t), Y: y, USD_2: usd(state.cash || 0) })}<br><br>${FL_I18N.L("DRUG_USE_WITHDRAW_CASH_FROM_YOUR_BANK")}`,
                               () => c(),
                               !0,
                             );
                           if ((screen.classList.remove("open"), (state.cash -= t), g.uses++, chance(0.03)))
-                            return say(`I was caught buying ${y}.`), renderStats(), arrest("drug possession");
+                            return say(L("DRUG_USE_I_WAS_CAUGHT_BUYING", { Y: y })), renderStats(), arrest(L("SPIRITS_AND_DRUG_POSSESSION"));
                           const m = o().includes(d);
                           try {
                             const e = new Audio("freelife/sounds/oh-yeah.wav");
@@ -113,20 +113,20 @@
                             (state.stats.Happiness = clamp(state.stats.Happiness + rint(...h))),
                             mindBump(-rint(2, 6), rint(0, 2)),
                             renderStats(),
-                            say(`I bought some ${y} and used it.`);
+                            say(L("DRUG_USE_I_BOUGHT_SOME_AND_USED", { Y: y }));
                           const f = l * (m ? 1.6 : 1) * (state.stats.Health < 30 ? 1.8 : 1);
                           if (f && chance(f))
                             return (
-                              say(`I overdosed on ${y}.`),
+                              say(L("DRUG_USE_I_OVERDOSED_ON", { Y: y })),
                               notice(
-                                "Overdose",
-                                `You overdosed on ${y}.`,
-                                () => die(`an overdose of ${y}`),
+                                FL_I18N.L("22B_NIGHTLIFE_OVERDOSE"),
+                                L("DRUG_USE_YOU_OVERDOSED_ON", { Y: y }),
+                                () => die(L("DRUG_USE_AN_OVERDOSE_OF", { Y: y })),
                                 !0,
                               )
                             );
                           const b = !m && chance(u);
-                          b && (o().push(d), say(`I became addicted to ${d}.`));
+                          b && (o().push(d), say(L("DRUG_USE_I_BECAME_ADDICTED_TO", { D: d })));
                           const v =
                             g.useYear && g.useYear.age === state.age
                               ? g.useYear
@@ -143,15 +143,15 @@
                             e.length && chance(0.35) && lockBank(pickR(e));
                           }
                           notice(
-                            pickR(["Feeling it", "Lifted", "Numb", "Floating"]),
-                            `You used some ${y}.${b ? `<br><br>You're addicted to ${d} now.` : ""}`,
+                            pickR([L("DRUG_USE_FEELING_IT"), FL_I18N.L("DRUG_USE_LIFTED"), FL_I18N.L("DRUG_USE_NUMB"), FL_I18N.L("DRUG_USE_FLOATING")]),
+                            L("DRUG_USE_YOU_USED_SOME", { Y: y, VALUE: b ? `<br><br>${FL_I18N.L("DRUG_USE_YOU_RE_ADDICTED_TO_NOW", { D: d })}` : "" }),
                             null,
                             !0,
-                            `<div class="ev-bars nb"><b>Health</b><i><u style="width:${Math.max(1, state.stats.Health)}%;background:${barCol(state.stats.Health)}"></u></i><b>Happiness</b><i><u style="width:${Math.max(1, state.stats.Happiness)}%;background:${barCol(state.stats.Happiness)}"></u></i></div>`,
+                            `<div class="ev-bars nb"><b>${FL_I18N.L("KID_EVENTS_HEALTH")}</b><i><u style="width:${Math.max(1, state.stats.Health)}%;background:${barCol(state.stats.Health)}"></u></i><b>${FL_I18N.L("LIFE_EVENTS_HAPPINESS")}</b><i><u style="width:${Math.max(1, state.stats.Happiness)}%;background:${barCol(state.stats.Happiness)}"></u></i></div>`,
                           );
                         })(e, u),
                     ],
-                    ["Never mind", () => c()],
+                    [L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => c()],
                   ],
                 });
               })(e[+t.dataset.du]);
@@ -173,11 +173,11 @@
             (n.hollow = n.hollow || (a > 0.45 && r() >= 5)),
             (n.sores = Math.max(n.sores, r() >= 7 && a > 0.6 ? Math.min(6, Math.round(6 * a)) : 0)),
             e.years === e.showAt &&
-              (say("The drugs are starting to show on my face."),
+              (say(L("DRUG_USE_THE_DRUGS_ARE_STARTING_TO")),
               queueRoll(() =>
                 notice(
-                  "Looking rough",
-                  "Years of using are showing on your face: red eyes and dark bags under them. People are starting to notice.",
+                  L("DRUG_USE_LOOKING_ROUGH"),
+                  L("DRUG_USE_YEARS_OF_USING_ARE_SHOWING"),
                   null,
                   !0,
                 ),
@@ -249,15 +249,15 @@
       return (
         (n.rel = clamp(n.rel - rint(15, 30))),
         chance(0.6)
-          ? (say(`${n.first} left me because of my drug use.`),
+          ? (say(L("DRUG_USE_LEFT_ME_BECAUSE_OF_MY", { FIRST: n.first })),
             state.spouse === n && window.MARRIAGE && MARRIAGE.theyDivorce
-              ? queueRoll(() => notice("It's Over", e, () => MARRIAGE.theyDivorce(n), !0))
+              ? queueRoll(() => notice(L("DRUG_USE_IT_S_OVER"), e, () => MARRIAGE.theyDivorce(n), !0))
               : (toEx(n),
-                queueRoll(() => notice("It's Over", `${e}<br><br>${n.first} broke up with you.`, null, !0))))
-          : (say(`${n.first} threatened to leave me because of my drug use.`),
+                queueRoll(() => notice(L("DRUG_USE_IT_S_OVER"), `${e}<br><br>${FL_I18N.L("RELATIONSHIPS_AND_BROKE_UP_WITH_YOU_2", { FIRST: n.first })}`, null, !0))))
+          : (say(L("DRUG_USE_THREATENED_TO_LEAVE_ME_BECAUSE", { FIRST: n.first })),
             queueRoll(() =>
               notice(
-                "Last Chance",
+                L("DRUG_USE_LAST_CHANCE"),
                 e.replace(/I'm leaving\.|We're over\.|I'm done\./, "This is your last chance."),
                 null,
                 !0,
@@ -275,35 +275,35 @@
             tag: l.role,
             person: y(l),
             iconSrc: "emoji/1f3e5.png",
-            title: "Intervention",
+            title: FL_I18N.L("DRUG_USE_INTERVENTION"),
             surprise: !0,
-            lead: `${p(pickR(d), l)}<br><br>What will you do?`,
+            lead: `${p(pickR(d), l)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
             choices: [
               [
-                "Go to rehab",
+                L("DRUG_USE_GO_TO_REHAB"),
                 () => {
                   (l.rel = clamp(l.rel + rint(5, 10))),
                     setTimeout(() => b(s().sort((e, a) => (t[a] || 3) - (t[e] || 3))[0], !0), 80);
                 },
               ],
               [
-                "Promise to quit on your own",
+                L("DRUG_USE_PROMISE_TO_QUIT_ON_YOUR"),
                 () => {
                   if (
                     ((l.rel = clamp(l.rel - rint(0, 4))),
-                    say(`My ${l.role.toLowerCase()} begged me to go to rehab. I promised to quit on my own.`),
+                    say(L("DRUG_USE_MY_BEGGED_ME_TO_GO", { TO_LOWER_CASE: l.role.toLowerCase() })),
                     chance(0.2))
                   ) {
                     const e = s().find((e) => (t[e] || 3) <= 4);
-                    e && (o().splice(o().indexOf(e), 1), say(`I actually quit ${e}.`));
+                    e && (o().splice(o().indexOf(e), 1), say(L("DRUG_USE_I_ACTUALLY_QUIT", { E: e })));
                   }
                 },
               ],
               [
-                "Storm out",
+                L("DRUG_USE_STORM_OUT"),
                 () => {
                   (l.rel = clamp(l.rel - rint(10, 18))),
-                    say(`My ${l.role.toLowerCase()} tried to get me help. I stormed out.`);
+                    say(L("DRUG_USE_MY_TRIED_TO_GET_ME", { TO_LOWER_CASE: l.role.toLowerCase() }));
                 },
               ],
             ],
@@ -311,31 +311,31 @@
         )
       );
     (l.rel = clamp((l.rel ?? 50) - rint(10, 20))),
-      say(`My ${l.role.toLowerCase()} cut me off because of my drug use.`),
-      queueRoll(() => notice("Cut Off", p(pickR(u), l), null, !0));
+      say(L("DRUG_USE_MY_CUT_ME_OFF_BECAUSE", { TO_LOWER_CASE: l.role.toLowerCase() })),
+      queueRoll(() => notice(L("DRUG_USE_CUT_OFF"), p(pickR(u), l), null, !0));
   }
   const m = [
-    ["State-funded program", 0, 0.3, "a state-funded rehab program"],
-    ["Outpatient clinic", [2e3, 6e3], 0.5, "an outpatient clinic"],
-    ["Residential rehab", [15e3, 3e4], 0.72, "a residential rehab center"],
-    ["Luxury rehab resort", [6e4, 12e4], 0.9, "a luxury rehab resort"],
+    [L("22B_NIGHTLIFE_STATE_FUNDED_PROGRAM"), 0, 0.3, L("22B_NIGHTLIFE_A_STATE_FUNDED_REHAB_PROGRAM")],
+    [L("22B_NIGHTLIFE_OUTPATIENT_CLINIC"), [2e3, 6e3], 0.5, L("22B_NIGHTLIFE_AN_OUTPATIENT_CLINIC")],
+    [L("22B_NIGHTLIFE_RESIDENTIAL_REHAB"), [15e3, 3e4], 0.72, L("22B_NIGHTLIFE_A_RESIDENTIAL_REHAB_CENTER")],
+    [L("22B_NIGHTLIFE_LUXURY_REHAB_RESORT"), [6e4, 12e4], 0.9, L("22B_NIGHTLIFE_A_LUXURY_REHAB_RESORT")],
   ];
   function f() {
     const e = o()
       .slice()
       .sort((e, a) => (t[e] || 3) - (t[a] || 3));
-    if (!e.length) return notice("Rehab", "You aren't addicted to anything right now.", null, !0);
+    if (!e.length) return notice(FL_I18N.L("TIMBER_METALS_REHAB"), L("22B_NIGHTLIFE_YOU_AREN_T_ADDICTED_TO"), null, !0);
     "function" == typeof syncProfile && syncProfile(),
-      (sTitle.textContent = "REHAB"),
+      (sTitle.textContent = FL_I18N.L("DRUG_USE_REHAB")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = openActivities),
       (sList.innerHTML =
-        '<div class="sec">Your addictions</div>' +
+        `<div class="sec">${FL_I18N.L("DRUG_USE_YOUR_ADDICTIONS")}</div>` +
         e
           .map((e) => {
             const n = t[e] || 3;
-            return `<div class="row" data-rh="${escAttr(e)}"><img src="${a[e] || "vice/brain.png"}" style="object-fit:contain"><div class="t"><b>${capFirst(e)}</b><span>${n <= 2 ? "Easier to quit" : n <= 5 ? "Hard to quit" : "Very hard to quit"}</span></div>${DOTS}</div>`;
+            return `<div class="row" data-rh="${escAttr(e)}"><img src="${a[e] || "vice/brain.png"}" style="object-fit:contain"><div class="t"><b>${capFirst(e)}</b><span>${n <= 2 ? L("DRUG_USE_EASIER_TO_QUIT") : n <= 5 ? L("DRUG_USE_HARD_TO_QUIT") : L("DRUG_USE_VERY_HARD_TO_QUIT")}</span></div>${DOTS}</div>`;
           })
           .join("")),
       sList.querySelectorAll("[data-rh]").forEach(
@@ -353,20 +353,20 @@
       i = m.map(([, e]) => (e ? 100 * Math.round((rint(...e) * (PRICE_LVL[state.country] || 1)) / 100) : 0)),
       r = (e) => Math.max(0.08, Math.min(0.95, m[e][2] - 0.035 * (s - 3) + state.stats.Smarts / 1e3));
     jCard({
-      tag: "Rehab",
+      tag: FL_I18N.L("TIMBER_METALS_REHAB"),
       iconSrc: a[e] || "vice/brain.png",
       title: capFirst(e),
       close: () => (n ? null : f()),
       lead: n
-        ? `Your family is paying. Pick a program for your ${e} addiction.`
-        : `Get help beating your ${e} addiction. Better programs cost more but work more often.`,
-      rows: m.map(([e], t) => [e, `${n || !i[t] ? "Free" : usd(i[t])} · ${Math.round(100 * r(t))}% success`]),
+        ? L("DRUG_USE_YOUR_FAMILY_IS_PAYING_PICK", { E: e })
+        : L("DRUG_USE_GET_HELP_BEATING_YOUR_ADDICTION", { E: e }),
+      rows: m.map(([e], t) => [e, FL_I18N.L("DRUG_USE_SUCCESS", { VALUE: n || !i[t] ? FL_I18N.L("ACCOUNT_MARKET_FREE") : usd(i[t]), ROUND: Math.round(100 * r(t)) })]),
       choices: m.map(([t, , , a], s) => [
         t,
         () => {
           const t = n ? 0 : i[s];
           return state.money < t
-            ? notice("Flat broke", `You can't afford ${a}.`, null, !1, brokeRows(t))
+            ? notice(L("HOUSING_CARS_FLAT_BROKE"), L("DRUG_USE_YOU_CAN_T_AFFORD", { A: a }), null, !1, brokeRows(t))
             : (screen.classList.remove("open"),
               t && ((state.money -= t), chaChing()),
               chance(r(s))
@@ -374,17 +374,17 @@
                   say(
                     fx(
                       { Health: +rint(4, 10), Happiness: +rint(6, 12) },
-                      `I completed ${a} and beat my ${e} addiction!`,
+                      L("DRUG_USE_I_COMPLETED_AND_BEAT_MY", { A: a, E: e }),
                     ),
                   ),
                   mindBump(-rint(2, 5), rint(4, 9)),
-                  notice("Clean", `You completed ${a} and beat your ${e} addiction!`, null, !0))
+                  notice(FL_I18N.L("22B_NIGHTLIFE_CLEAN"), L("DRUG_USE_YOU_COMPLETED_AND_BEAT_YOUR", { A: a, E: e }), null, !0))
                 : (say(
-                    fx({ Happiness: -rint(1, 4) }, `I went to ${a} for my ${e} addiction, but I relapsed.`),
+                    fx({ Happiness: -rint(1, 4) }, L("DRUG_USE_I_WENT_TO_FOR_MY", { A: a, E: e })),
                   ),
                   void notice(
-                    "Relapse",
-                    `You went to ${a} for your ${e} addiction, but you relapsed.<br><br>Don't give up. You can try again.`,
+                    FL_I18N.L("22B_NIGHTLIFE_RELAPSE"),
+                    `${FL_I18N.L("DRUG_USE_YOU_WENT_TO_FOR_YOUR", { A: a, E: e })}<br><br>${FL_I18N.L("22B_NIGHTLIFE_DON_T_GIVE_UP_YOU")}`,
                     null,
                     !0,
                   )));

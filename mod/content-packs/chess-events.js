@@ -12,22 +12,22 @@
   const T = (en) => en;
 
   const LABELS = [
-    T("Rating", "Rating", "Rating"),
-    T("Money", "Dinero", "Dinheiro"),
-    T("Happiness", "Felicidad", "Felicidade"),
-    T("Health", "Salud", "Saúde"),
-    T("Smarts", "Inteligencia", "Inteligência"),
-    T("Looks", "Apariencia", "Aparência"),
-    T("Followers", "Seguidores", "Seguidores"),
-    T("Online rating", "Rating en línea", "Rating online"),
-    T("Banned", "Suspendido", "Suspenso"),
-    T("Sponsor", "Patrocinador", "Patrocinador"),
-    T("League contract", "Contrato de liga", "Contrato de liga"),
-    T("Chess Life", "Vida de ajedrez", "Vida no xadrez"),
+    T(FL_I18N.L("RENTALS_RATING"), FL_I18N.L("RENTALS_RATING"), FL_I18N.L("RENTALS_RATING")),
+    T(FL_I18N.L("RELATIONSHIPS_AND_MONEY_2"), FL_I18N.L("ARMS_EVENTS_DINERO"), FL_I18N.L("ARMS_EVENTS_DINHEIRO")),
+    T(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), FL_I18N.L("ARMS_EVENTS_FELICIDAD"), FL_I18N.L("ARMS_EVENTS_FELICIDADE")),
+    T(FL_I18N.L("KID_EVENTS_HEALTH"), FL_I18N.L("ARMS_EVENTS_SALUD"), "Saúde"),
+    T(FL_I18N.L("LIFE_EVENTS_SMARTS"), FL_I18N.L("CHESS_EVENTS_INTELIGENCIA"), "Inteligência"),
+    T(FL_I18N.L("LIFE_EVENTS_LOOKS"), FL_I18N.L("CHESS_EVENTS_APARIENCIA"), "Aparência"),
+    T(FL_I18N.L("CHESS_EVENTS_FOLLOWERS"), FL_I18N.L("CHESS_EVENTS_SEGUIDORES"), FL_I18N.L("CHESS_EVENTS_SEGUIDORES")),
+    T(L("CHESS_EVENTS_ONLINE_RATING"), L("CHESS_EVENTS_RATING_EN_LI_NEA"), L("CHESS_EVENTS_RATING_ONLINE")),
+    T(FL_I18N.L("RENTALS_BANNED_2"), FL_I18N.L("CHESS_EVENTS_SUSPENDIDO"), FL_I18N.L("CHESS_EVENTS_SUSPENSO")),
+    T(FL_I18N.L("CHESS_EVENTS_SPONSOR"), FL_I18N.L("CHESS_EVENTS_PATROCINADOR"), FL_I18N.L("CHESS_EVENTS_PATROCINADOR")),
+    T(L("CHESS_EVENTS_LEAGUE_CONTRACT"), L("CHESS_EVENTS_CONTRATO_DE_LIGA"), L("CHESS_EVENTS_CONTRATO_DE_LIGA")),
+    T(L("CHESS_EVENTS_CHESS_LIFE"), L("CHESS_EVENTS_VIDA_DE_AJEDREZ"), L("CHESS_EVENTS_VIDA_NO_XADREZ")),
     T("years", "años", "anos"),
-    T("per year", "por año", "por ano"),
-    T("Account closed", "Cuenta cerrada", "Conta encerrada"),
-    T("Ended", "Terminado", "Encerrado"),
+    T(L("CHESS_EVENTS_PER_YEAR"), "por año", L("CHESS_EVENTS_POR_ANO")),
+    T(L("CHESS_EVENTS_ACCOUNT_CLOSED"), L("CHESS_EVENTS_CUENTA_CERRADA"), L("CHESS_EVENTS_CONTA_ENCERRADA")),
+    T(FL_I18N.L("LANDLORD_ENDED"), FL_I18N.L("CHESS_EVENTS_TERMINADO"), FL_I18N.L("CHESS_EVENTS_ENCERRADO")),
   ];
 
   const EVENTS = [
@@ -35,285 +35,285 @@
     {
       id: "cheat_offer", icon: "emoji/1f3a7.png",
       when: (X) => X.fide >= 1800 && X.yr.tourneys > 0,
-      title: T("Shady Offer", "Oferta turbia", "Oferta suspeita"),
-      lead: T("A shady guy offers you a tiny earpiece connected to a chess engine for your next tournament.", "Un tipo turbio te ofrece un audífono diminuto conectado a un motor de ajedrez para tu próximo torneo.", "Um cara suspeito te oferece um fone minúsculo ligado a um motor de xadrez para o seu próximo torneio."),
+      title: T(L("CHESS_EVENTS_SHADY_OFFER"), L("CHESS_EVENTS_OFERTA_TURBIA"), L("CHESS_EVENTS_OFERTA_SUSPEITA")),
+      lead: T(L("CHESS_EVENTS_A_SHADY_GUY_OFFERS_YOU"), L("CHESS_EVENTS_UN_TIPO_TURBIO_TE_OFRECE"), L("CHESS_EVENTS_UM_CARA_SUSPEITO_TE_OFERECE")),
       choices: [
-        [T("Use it", "Usarlo", "Usar"), (X) => X.chance(0.65)
-          ? X.out(T("Nobody noticed. You crushed the field, but you know the truth.", "Nadie se dio cuenta. Arrasaste en el torneo, pero tú sabes la verdad.", "Ninguém percebeu. Você arrasou no torneio, mas sabe a verdade."), { fide: 45, money: 2500, H: -5 }, T("I cheated with an engine in a tournament and got away with it.", "Hice trampa con un motor en un torneo y no me atraparon.", "Trapaceei com um motor num torneio e não me pegaram."))
-          : X.out(T("The arbiter found the earpiece. FIDE banned you and everyone knows.", "El árbitro encontró el audífono. La FIDE te suspendió y todo el mundo se enteró.", "O árbitro achou o fone. A FIDE te suspendeu e todo mundo ficou sabendo."), { fide: -80, H: -25, ban: 3, followers: -2000 }, T("I got caught cheating with an engine and FIDE banned me.", "Me atraparon haciendo trampa con un motor y la FIDE me suspendió.", "Fui pego trapaceando com um motor e a FIDE me suspendeu."))],
-        [T("Say no", "Decir que no", "Dizer não"), (X) => X.out(T("You told him to get lost. You'd rather lose honestly.", "Lo mandaste a volar. Prefieres perder con honestidad.", "Você mandou ele sumir. Prefere perder com honestidade."), { H: 5 }, T("I turned down an offer to cheat at chess.", "Rechacé una oferta para hacer trampa en el ajedrez.", "Recusei uma oferta para trapacear no xadrez."))],
-        [T("Report him", "Denunciarlo", "Denunciar"), (X) => X.out(T("The federation thanked you. Your name came up in the news as the honest one.", "La federación te dio las gracias. Saliste en las noticias como el honesto de la historia.", "A federação te agradeceu. Você apareceu nas notícias como o honesto da história."), { H: 8, followers: 800 }, T("I reported a guy who was selling chess cheating devices.", "Denuncié a un tipo que vendía aparatos para hacer trampa en el ajedrez.", "Denunciei um cara que vendia aparelhos para trapacear no xadrez."))],
+        [T(L("SCHOOL_EVENTS_USE_IT"), FL_I18N.L("CHESS_EVENTS_USARLO"), FL_I18N.L("CHESS_EVENTS_USAR")), (X) => X.chance(0.65)
+          ? X.out(T(L("CHESS_EVENTS_NOBODY_NOTICED_YOU_CRUSHED_THE"), L("CHESS_EVENTS_NADIE_SE_DIO_CUENTA_ARRASASTE"), L("CHESS_EVENTS_NINGUE_M_PERCEBEU_VOCE_ARRASOU")), { fide: 45, money: 2500, H: -5 }, T(L("CHESS_EVENTS_I_CHEATED_WITH_AN_ENGINE"), L("CHESS_EVENTS_HICE_TRAMPA_CON_UN_MOTOR"), L("CHESS_EVENTS_TRAPACEEI_COM_UM_MOTOR_NUM")))
+          : X.out(T(L("CHESS_EVENTS_THE_ARBITER_FOUND_THE_EARPIECE"), L("CHESS_EVENTS_EL_A_RBITRO_ENCONTRO_EL"), L("CHESS_EVENTS_O_A_RBITRO_ACHOU_O")), { fide: -80, H: -25, ban: 3, followers: -2000 }, T(L("CHESS_EVENTS_I_GOT_CAUGHT_CHEATING_WITH"), L("CHESS_EVENTS_ME_ATRAPARON_HACIENDO_TRAMPA_CON"), L("CHESS_EVENTS_FUI_PEGO_TRAPACEANDO_COM_UM")))],
+        [T(L("KID_EVENTS_SAY_NO_2"), L("ARMS_EVENTS_DECIR_QUE_NO"), L("ARMS_EVENTS_DIZER_NA_O")), (X) => X.out(T(L("CHESS_EVENTS_YOU_TOLD_HIM_TO_GET"), L("CHESS_EVENTS_LO_MANDASTE_A_VOLAR_PREFIERES"), L("CHESS_EVENTS_VOCE_MANDOU_ELE_SUMIR_PREFERE")), { H: 5 }, T(L("CHESS_EVENTS_I_TURNED_DOWN_AN_OFFER"), L("CHESS_EVENTS_RECHACE_UNA_OFERTA_PARA_HACER"), L("CHESS_EVENTS_RECUSEI_UMA_OFERTA_PARA_TRAPACEAR")))],
+        [T(L("MILEV_GENERAL_REPORT_HIM"), FL_I18N.L("ARMS_EVENTS_DENUNCIARLO"), FL_I18N.L("CHESS_EVENTS_DENUNCIAR")), (X) => X.out(T(L("CHESS_EVENTS_THE_FEDERATION_THANKED_YOU_YOUR"), L("CHESS_EVENTS_LA_FEDERACIO_N_TE_DIO"), L("CHESS_EVENTS_A_FEDERAC_A_O_TE")), { H: 8, followers: 800 }, T(L("CHESS_EVENTS_I_REPORTED_A_GUY_WHO"), L("CHESS_EVENTS_DENUNCIE_A_UN_TIPO_QUE"), L("CHESS_EVENTS_DENUNCIEI_UM_CARA_QUE_VENDIA")))],
       ],
     },
     // 2
     {
       id: "false_accusation", icon: "emoji/1f4f0.png",
       when: (X) => (X.fide >= 2000 || X.online >= 1900) && (X.yr.tourneys > 0 || X.yr.online > 0),
-      title: T("Cheating Accusation", "Acusación de trampa", "Acusação de trapaça"),
-      lead: T("After a great result, a well-known player publicly accuses you of cheating. You didn't.", "Después de un gran resultado, un jugador conocido te acusa públicamente de hacer trampa. No lo hiciste.", "Depois de um ótimo resultado, um jogador conhecido te acusa publicamente de trapaça. Você não trapaceou."),
+      title: T(L("CHESS_EVENTS_CHEATING_ACCUSATION"), L("CHESS_EVENTS_ACUSACIO_N_DE_TRAMPA"), L("CHESS_EVENTS_ACUSAC_A_O_DE_TRAPAC")),
+      lead: T(L("CHESS_EVENTS_AFTER_A_GREAT_RESULT_A"), L("CHESS_EVENTS_DESPUE_S_DE_UN_GRAN"), L("CHESS_EVENTS_DEPOIS_DE_UM_O_TIMO")),
       choices: [
-        [T("Sue him", "Demandarlo", "Processar"), (X) => X.chance(0.6)
-          ? X.out(T("You won the lawsuit. He had to pay and apologize publicly.", "Ganaste la demanda. Tuvo que pagarte y pedirte perdón en público.", "Você ganhou o processo. Ele teve que pagar e pedir desculpas em público."), { money: 25000, H: 15, followers: 3000 }, T("I sued a player who falsely accused me of cheating and won.", "Demandé a un jugador que me acusó de trampa sin pruebas y gané.", "Processei um jogador que me acusou de trapaça sem provas e ganhei."))
-          : X.out(T("The judge threw out the case. Your lawyer still sent you the bill.", "El juez desestimó el caso. Igual tu abogado te mandó la factura.", "O juiz arquivou o caso. Mesmo assim seu advogado mandou a conta."), { money: -8000, H: -10 }, T("I lost a lawsuit against a player who accused me of cheating.", "Perdí una demanda contra un jugador que me acusó de trampa.", "Perdi um processo contra um jogador que me acusou de trapaça."))],
-        [T("Ignore it", "Ignorarlo", "Ignorar"), (X) => X.out(T("It died down after a few weeks, but some people still whisper.", "Se calmó después de unas semanas, pero todavía hay gente que murmura.", "Acalmou depois de algumas semanas, mas ainda tem gente cochichando."), { H: -8 }, T("I ignored a cheating accusation against me.", "Ignoré una acusación de trampa en mi contra.", "Ignorei uma acusação de trapaça contra mim."))],
-        [T("Make a video about it", "Hacer un video sobre eso", "Fazer um vídeo sobre isso"), (X) => X.out(T("Your response video blew up. Drama is good for views.", "Tu video de respuesta explotó. El drama da vistas.", "Seu vídeo de resposta bombou. Drama dá views."), { followers: 12000, H: -3 }, T("I made a viral video answering a cheating accusation.", "Hice un video viral respondiendo a una acusación de trampa.", "Fiz um vídeo viral respondendo a uma acusação de trapaça."))],
+        [T(L("FIGHTER_SUE_HIM"), FL_I18N.L("CHESS_EVENTS_DEMANDARLO"), FL_I18N.L("CHESS_EVENTS_PROCESSAR")), (X) => X.chance(0.6)
+          ? X.out(T(L("CHESS_EVENTS_YOU_WON_THE_LAWSUIT_HE"), L("CHESS_EVENTS_GANASTE_LA_DEMANDA_TUVO_QUE"), L("CHESS_EVENTS_VOCE_GANHOU_O_PROCESSO_ELE")), { money: 25000, H: 15, followers: 3000 }, T(L("CHESS_EVENTS_I_SUED_A_PLAYER_WHO"), L("CHESS_EVENTS_DEMANDE_A_UN_JUGADOR_QUE"), L("CHESS_EVENTS_PROCESSEI_UM_JOGADOR_QUE_ME")))
+          : X.out(T(L("CHESS_EVENTS_THE_JUDGE_THREW_OUT_THE"), L("CHESS_EVENTS_EL_JUEZ_DESESTIMO_EL_CASO"), L("CHESS_EVENTS_O_JUIZ_ARQUIVOU_O_CASO")), { money: -8000, H: -10 }, T(L("CHESS_EVENTS_I_LOST_A_LAWSUIT_AGAINST"), L("CHESS_EVENTS_PERDI_UNA_DEMANDA_CONTRA_UN"), L("CHESS_EVENTS_PERDI_UM_PROCESSO_CONTRA_UM")))],
+        [T(L("MILEV_GENERAL_IGNORE_IT"), FL_I18N.L("ARMS_EVENTS_IGNORARLO"), FL_I18N.L("ARMS_EVENTS_IGNORAR")), (X) => X.out(T(L("CHESS_EVENTS_IT_DIED_DOWN_AFTER_A"), L("CHESS_EVENTS_SE_CALMO_DESPUE_S_DE"), L("CHESS_EVENTS_ACALMOU_DEPOIS_DE_ALGUMAS_SEMANAS")), { H: -8 }, T(L("CHESS_EVENTS_I_IGNORED_A_CHEATING_ACCUSATION"), L("CHESS_EVENTS_IGNORE_UNA_ACUSACIO_N_DE"), L("CHESS_EVENTS_IGNOREI_UMA_ACUSAC_A_O")))],
+        [T(L("CHESS_EVENTS_MAKE_A_VIDEO_ABOUT_IT"), L("CHESS_EVENTS_HACER_UN_VIDEO_SOBRE_ESO"), L("CHESS_EVENTS_FAZER_UM_VI_DEO_SOBRE")), (X) => X.out(T(L("CHESS_EVENTS_YOUR_RESPONSE_VIDEO_BLEW_UP"), L("CHESS_EVENTS_TU_VIDEO_DE_RESPUESTA_EXPLOTO"), L("CHESS_EVENTS_SEU_VI_DEO_DE_RESPOSTA")), { followers: 12000, H: -3 }, T(L("CHESS_EVENTS_I_MADE_A_VIRAL_VIDEO"), L("CHESS_EVENTS_HICE_UN_VIDEO_VIRAL_RESPONDIENDO"), L("CHESS_EVENTS_FIZ_UM_VI_DEO_VIRAL")))],
       ],
     },
     // 3
     {
       id: "rivalry", icon: "emoji/1f525.png",
       when: (X) => X.fide >= 1600 && X.yr.tourneys >= 2,
-      title: T("A Rivalry Is Born", "Nace una rivalidad", "Nasce uma rivalidade"),
-      lead: T("You keep getting paired against the same player at every tournament. People are calling it a rivalry.", "Te toca el mismo rival en todos los torneos. La gente ya lo llama una rivalidad.", "Você sempre pega o mesmo adversário em todos os torneios. O pessoal já chama de rivalidade."),
+      title: T(L("CHESS_EVENTS_A_RIVALRY_IS_BORN"), L("CHESS_EVENTS_NACE_UNA_RIVALIDAD"), L("CHESS_EVENTS_NASCE_UMA_RIVALIDADE")),
+      lead: T(L("CHESS_EVENTS_YOU_KEEP_GETTING_PAIRED_AGAINST"), L("CHESS_EVENTS_TE_TOCA_EL_MISMO_RIVAL"), L("CHESS_EVENTS_VOCE_SEMPRE_PEGA_O_MESMO")),
       choices: [
-        [T("Trash talk him online", "Tirarle en redes", "Provocar nas redes"), (X) => X.chance(0.5)
-          ? X.out(T("The beef got you fired up. You've never studied harder.", "El pique te motivó. Nunca habías estudiado tanto.", "A treta te motivou. Você nunca estudou tanto."), { str: 25, followers: 2500 }, T("I started a public rivalry with another chess player.", "Empecé una rivalidad pública con otro ajedrecista.", "Comecei uma rivalidade pública com outro enxadrista."))
-          : X.out(T("He crushed you in your next game and the internet roasted you.", "Te aplastó en la siguiente partida y el internet te funó.", "Ele te esmagou na partida seguinte e a internet te zoou."), { H: -12, followers: 1500 }, T("I trash talked a rival and then lost to him.", "Le tiré a un rival y después perdí contra él.", "Provoquei um rival e depois perdi para ele."))],
-        [T("Show respect", "Mostrar respeto", "Mostrar respeito"), (X) => X.out(T("You shook hands and grabbed a coffee. Turns out he's pretty cool.", "Se dieron la mano y fueron por un café. Resulta que es buena gente.", "Vocês apertaram as mãos e tomaram um café. Ele é gente boa."), { H: 8 }, T("I made peace with my chess rival.", "Hice las paces con mi rival de ajedrez.", "Fiz as pazes com meu rival de xadrez."))],
-        [T("Study his games", "Estudiar sus partidas", "Estudar as partidas dele"), (X) => X.out(T("You found the holes in his repertoire. Next time you'll be ready.", "Encontraste los huecos de su repertorio. La próxima vez vas a estar listo.", "Você achou os furos no repertório dele. Na próxima vez vai estar pronto."), { str: 15, S: 2 }, T("I studied every game of my chess rival.", "Estudié todas las partidas de mi rival.", "Estudei todas as partidas do meu rival."))],
+        [T(L("CHESS_EVENTS_TRASH_TALK_HIM_ONLINE"), L("CHESS_EVENTS_TIRARLE_EN_REDES"), L("CHESS_EVENTS_PROVOCAR_NAS_REDES")), (X) => X.chance(0.5)
+          ? X.out(T(L("CHESS_EVENTS_THE_BEEF_GOT_YOU_FIRED"), L("CHESS_EVENTS_EL_PIQUE_TE_MOTIVO_NUNCA"), L("CHESS_EVENTS_A_TRETA_TE_MOTIVOU_VOCE")), { str: 25, followers: 2500 }, T(L("CHESS_EVENTS_I_STARTED_A_PUBLIC_RIVALRY"), L("CHESS_EVENTS_EMPECE_UNA_RIVALIDAD_PU_BLICA"), L("CHESS_EVENTS_COMECEI_UMA_RIVALIDADE_PU_BLICA")))
+          : X.out(T(L("CHESS_EVENTS_HE_CRUSHED_YOU_IN_YOUR"), L("CHESS_EVENTS_TE_APLASTO_EN_LA_SIGUIENTE"), L("CHESS_EVENTS_ELE_TE_ESMAGOU_NA_PARTIDA")), { H: -12, followers: 1500 }, T(L("CHESS_EVENTS_I_TRASH_TALKED_A_RIVAL"), L("CHESS_EVENTS_LE_TIRE_A_UN_RIVAL"), L("CHESS_EVENTS_PROVOQUEI_UM_RIVAL_E_DEPOIS")))],
+        [T(L("CHESS_EVENTS_SHOW_RESPECT"), L("CHESS_EVENTS_MOSTRAR_RESPETO"), L("CHESS_EVENTS_MOSTRAR_RESPEITO")), (X) => X.out(T(L("CHESS_EVENTS_YOU_SHOOK_HANDS_AND_GRABBED"), L("CHESS_EVENTS_SE_DIERON_LA_MANO_Y"), L("CHESS_EVENTS_VOCE_S_APERTARAM_AS_MA")), { H: 8 }, T(L("CHESS_EVENTS_I_MADE_PEACE_WITH_MY"), L("CHESS_EVENTS_HICE_LAS_PACES_CON_MI"), L("CHESS_EVENTS_FIZ_AS_PAZES_COM_MEU")))],
+        [T(L("CHESS_EVENTS_STUDY_HIS_GAMES"), L("CHESS_EVENTS_ESTUDIAR_SUS_PARTIDAS"), L("CHESS_EVENTS_ESTUDAR_AS_PARTIDAS_DELE")), (X) => X.out(T(L("CHESS_EVENTS_YOU_FOUND_THE_HOLES_IN"), L("CHESS_EVENTS_ENCONTRASTE_LOS_HUECOS_DE_SU"), L("CHESS_EVENTS_VOCE_ACHOU_OS_FUROS_NO")), { str: 15, S: 2 }, T(L("CHESS_EVENTS_I_STUDIED_EVERY_GAME_OF"), L("CHESS_EVENTS_ESTUDIE_TODAS_LAS_PARTIDAS_DE"), L("CHESS_EVENTS_ESTUDEI_TODAS_AS_PARTIDAS_DO")))],
       ],
     },
     // 4
     {
       id: "time_trouble", icon: "emoji/23f1-fe0f.png",
       when: (X) => X.yr.tourneys > 0,
-      title: T("Time Trouble", "Apuro de tiempo", "Apuro de tempo"),
-      lead: T("You're winning, but you only have 10 seconds left on your clock.", "Vas ganando, pero solo te quedan 10 segundos en el reloj.", "Você está ganhando, mas só tem 10 segundos no relógio."),
+      title: T(L("CHESS_EVENTS_TIME_TROUBLE"), L("CHESS_EVENTS_APURO_DE_TIEMPO"), L("CHESS_EVENTS_APURO_DE_TEMPO")),
+      lead: T(L("CHESS_EVENTS_YOU_RE_WINNING_BUT_YOU"), L("CHESS_EVENTS_VAS_GANANDO_PERO_SOLO_TE"), L("CHESS_EVENTS_VOCE_ESTA_GANHANDO_MAS_SO")),
       choices: [
-        [T("Play fast and go for mate", "Jugar rápido y buscar el mate", "Jogar rápido e buscar o mate"), (X) => X.chance(0.55)
-          ? X.out(T("Checkmate with one second left! The crowd went wild.", "¡Jaque mate con un segundo en el reloj! El público se volvió loco.", "Xeque-mate com um segundo no relógio! A plateia foi à loucura."), { fide: 12, H: 10 }, T("I checkmated my opponent with one second left on my clock.", "Le di jaque mate a mi rival con un segundo en el reloj.", "Dei xeque-mate no meu adversário com um segundo no relógio."))
-          : X.out(T("Your flag fell. You lost a completely winning game.", "Se te cayó la bandera. Perdiste una partida que tenías ganada.", "Seu tempo acabou. Você perdeu uma partida ganha."), { fide: -12, H: -12 }, T("I lost a winning chess game on time.", "Perdí por tiempo una partida que tenía ganada.", "Perdi no tempo uma partida que estava ganha."))],
-        [T("Trade pieces and play safe", "Cambiar piezas y jugar seguro", "Trocar peças e jogar seguro"), (X) => X.out(T("You simplified into an easy endgame and won it slowly.", "Simplificaste a un final fácil y lo ganaste con calma.", "Você simplificou para um final fácil e venceu com calma."), { fide: 6 }, T("I won a tense chess game by playing it safe.", "Gané una partida tensa jugando seguro.", "Venci uma partida tensa jogando seguro."))],
-        [T("Offer a draw", "Ofrecer tablas", "Oferecer empate"), (X) => X.out(T("Your opponent accepted instantly. You'll never know if you would've won.", "Tu rival aceptó al instante. Nunca vas a saber si ganabas.", "Seu adversário aceitou na hora. Você nunca vai saber se teria vencido."), {}, T("I offered a draw in a winning position.", "Ofrecí tablas en una posición ganadora.", "Ofereci empate numa posição ganha."))],
+        [T(L("CHESS_EVENTS_PLAY_FAST_AND_GO_FOR"), L("CHESS_EVENTS_JUGAR_RA_PIDO_Y_BUSCAR"), L("CHESS_EVENTS_JOGAR_RA_PIDO_E_BUSCAR")), (X) => X.chance(0.55)
+          ? X.out(T(L("CHESS_EVENTS_CHECKMATE_WITH_ONE_SECOND_LEFT"), L("CHESS_EVENTS_JAQUE_MATE_CON_UN_SEGUNDO"), L("CHESS_EVENTS_XEQUE_MATE_COM_UM_SEGUNDO")), { fide: 12, H: 10 }, T(L("CHESS_EVENTS_I_CHECKMATED_MY_OPPONENT_WITH"), L("CHESS_EVENTS_LE_DI_JAQUE_MATE_A"), L("CHESS_EVENTS_DEI_XEQUE_MATE_NO_MEU")))
+          : X.out(T(L("CHESS_EVENTS_YOUR_FLAG_FELL_YOU_LOST"), L("CHESS_EVENTS_SE_TE_CAYO_LA_BANDERA"), L("CHESS_EVENTS_SEU_TEMPO_ACABOU_VOCE_PERDEU")), { fide: -12, H: -12 }, T(L("CHESS_EVENTS_I_LOST_A_WINNING_CHESS"), L("CHESS_EVENTS_PERDI_POR_TIEMPO_UNA_PARTIDA"), L("CHESS_EVENTS_PERDI_NO_TEMPO_UMA_PARTIDA")))],
+        [T(L("CHESS_EVENTS_TRADE_PIECES_AND_PLAY_SAFE"), L("CHESS_EVENTS_CAMBIAR_PIEZAS_Y_JUGAR_SEGURO"), L("CHESS_EVENTS_TROCAR_PEC_AS_E_JOGAR")), (X) => X.out(T(L("CHESS_EVENTS_YOU_SIMPLIFIED_INTO_AN_EASY"), L("CHESS_EVENTS_SIMPLIFICASTE_A_UN_FINAL_FA"), L("CHESS_EVENTS_VOCE_SIMPLIFICOU_PARA_UM_FINAL")), { fide: 6 }, T(L("CHESS_EVENTS_I_WON_A_TENSE_CHESS"), L("CHESS_EVENTS_GANE_UNA_PARTIDA_TENSA_JUGANDO"), L("CHESS_EVENTS_VENCI_UMA_PARTIDA_TENSA_JOGANDO")))],
+        [T(L("CHESS_EVENTS_OFFER_A_DRAW"), L("CHESS_EVENTS_OFRECER_TABLAS"), L("CHESS_EVENTS_OFERECER_EMPATE")), (X) => X.out(T(L("CHESS_EVENTS_YOUR_OPPONENT_ACCEPTED_INSTANTLY_YOU"), L("CHESS_EVENTS_TU_RIVAL_ACEPTO_AL_INSTANTE"), L("CHESS_EVENTS_SEU_ADVERSA_RIO_ACEITOU_NA")), {}, T(L("CHESS_EVENTS_I_OFFERED_A_DRAW_IN"), L("CHESS_EVENTS_OFRECI_TABLAS_EN_UNA_POSICIO"), L("CHESS_EVENTS_OFERECI_EMPATE_NUMA_POSIC_A")))],
       ],
     },
     // 5
     {
       id: "arranged_draw", icon: "emoji/1f91d.png",
       when: (X) => X.fide >= 2100 && X.yr.tourneys > 0,
-      title: T("Quick Draw?", "¿Tablas rápidas?", "Empate rápido?"),
-      lead: T("In the last round, a draw qualifies both you and your opponent. He whispers an offer to agree to a draw before the game.", "En la última ronda, unas tablas clasifican a los dos. Tu rival te susurra que pacten las tablas antes de jugar.", "Na última rodada, um empate classifica os dois. Seu adversário sussurra para combinarem o empate antes do jogo."),
+      title: T(L("CHESS_EVENTS_QUICK_DRAW"), L("CHESS_EVENTS_TABLAS_RA_PIDAS"), L("CHESS_EVENTS_EMPATE_RA_PIDO")),
+      lead: T(L("CHESS_EVENTS_IN_THE_LAST_ROUND_A"), L("CHESS_EVENTS_EN_LA_U_LTIMA_RONDA"), L("CHESS_EVENTS_NA_U_LTIMA_RODADA_UM")),
       choices: [
-        [T("Agree to the draw", "Pactar las tablas", "Combinar o empate"), (X) => X.chance(0.85)
-          ? X.out(T("Ten moves and a handshake. You both qualified.", "Diez jugadas y un apretón de manos. Los dos clasificaron.", "Dez lances e um aperto de mão. Os dois se classificaram."), { money: 1500 }, T("I agreed to a quick draw to qualify for the next event.", "Pacté unas tablas rápidas para clasificar.", "Combinei um empate rápido para me classificar."))
-          : X.out(T("The arbiter noticed. Both of you were fined and disqualified.", "El árbitro se dio cuenta. Los dos fueron multados y descalificados.", "O árbitro percebeu. Os dois foram multados e desclassificados."), { money: -1000, fide: -20, H: -15 }, T("I got disqualified for arranging a draw.", "Me descalificaron por pactar unas tablas.", "Fui desclassificado por combinar um empate."))],
-        [T("Play to win", "Jugar a ganar", "Jogar para vencer"), (X) => X.beats(X.fide)
-          ? X.out(T("You won the game and the tournament. Fortune favors the bold.", "Ganaste la partida y el torneo. La suerte favorece a los valientes.", "Você venceu a partida e o torneio. A sorte favorece os ousados."), { fide: 15, money: 4000, H: 12 }, T("I refused a draw and won the tournament.", "Rechacé las tablas y gané el torneo.", "Recusei o empate e venci o torneio."))
-          : X.out(T("You pushed too hard and lost. Now neither of you is happy.", "Te arriesgaste demasiado y perdiste. Ahora ninguno de los dos está contento.", "Você arriscou demais e perdeu. Agora nenhum dos dois está feliz."), { fide: -15, H: -10 }, T("I refused a draw offer and lost the game.", "Rechacé las tablas y perdí la partida.", "Recusei o empate e perdi a partida."))],
-        [T("Tell the arbiter", "Decírselo al árbitro", "Contar ao árbitro"), (X) => X.out(T("He got a warning. Half the players think you're a snitch, the other half respect you.", "Le dieron una advertencia. La mitad de los jugadores te ve como soplón y la otra mitad te respeta.", "Ele levou uma advertência. Metade dos jogadores te acha dedo-duro, a outra metade te respeita."), { H: 3 }, T("I reported an illegal draw offer to the arbiter.", "Denuncié una oferta ilegal de tablas al árbitro.", "Denunciei uma oferta ilegal de empate ao árbitro."))],
+        [T(L("CHESS_EVENTS_AGREE_TO_THE_DRAW"), L("CHESS_EVENTS_PACTAR_LAS_TABLAS"), L("CHESS_EVENTS_COMBINAR_O_EMPATE")), (X) => X.chance(0.85)
+          ? X.out(T(L("CHESS_EVENTS_TEN_MOVES_AND_A_HANDSHAKE"), L("CHESS_EVENTS_DIEZ_JUGADAS_Y_UN_APRETO"), L("CHESS_EVENTS_DEZ_LANCES_E_UM_APERTO")), { money: 1500 }, T(L("CHESS_EVENTS_I_AGREED_TO_A_QUICK"), L("CHESS_EVENTS_PACTE_UNAS_TABLAS_RA_PIDAS"), L("CHESS_EVENTS_COMBINEI_UM_EMPATE_RA_PIDO")))
+          : X.out(T(L("CHESS_EVENTS_THE_ARBITER_NOTICED_BOTH_OF"), L("CHESS_EVENTS_EL_A_RBITRO_SE_DIO"), L("CHESS_EVENTS_O_A_RBITRO_PERCEBEU_OS")), { money: -1000, fide: -20, H: -15 }, T(L("CHESS_EVENTS_I_GOT_DISQUALIFIED_FOR_ARRANGING"), L("CHESS_EVENTS_ME_DESCALIFICARON_POR_PACTAR_UNAS"), L("CHESS_EVENTS_FUI_DESCLASSIFICADO_POR_COMBINAR_UM")))],
+        [T(L("LIFE_STAGES_PLAY_TO_WIN"), L("CHESS_EVENTS_JUGAR_A_GANAR"), L("CHESS_EVENTS_JOGAR_PARA_VENCER")), (X) => X.beats(X.fide)
+          ? X.out(T(L("CHESS_EVENTS_YOU_WON_THE_GAME_AND"), L("CHESS_EVENTS_GANASTE_LA_PARTIDA_Y_EL"), L("CHESS_EVENTS_VOCE_VENCEU_A_PARTIDA_E")), { fide: 15, money: 4000, H: 12 }, T(L("CHESS_EVENTS_I_REFUSED_A_DRAW_AND"), L("CHESS_EVENTS_RECHACE_LAS_TABLAS_Y_GANE"), L("CHESS_EVENTS_RECUSEI_O_EMPATE_E_VENCI")))
+          : X.out(T(L("CHESS_EVENTS_YOU_PUSHED_TOO_HARD_AND"), L("CHESS_EVENTS_TE_ARRIESGASTE_DEMASIADO_Y_PERDISTE"), L("CHESS_EVENTS_VOCE_ARRISCOU_DEMAIS_E_PERDEU")), { fide: -15, H: -10 }, T(L("CHESS_EVENTS_I_REFUSED_A_DRAW_OFFER"), L("CHESS_EVENTS_RECHACE_LAS_TABLAS_Y_PERDI"), L("CHESS_EVENTS_RECUSEI_O_EMPATE_E_PERDI")))],
+        [T(L("CHESS_EVENTS_TELL_THE_ARBITER"), L("CHESS_EVENTS_DECI_RSELO_AL_A_RBITRO"), L("CHESS_EVENTS_CONTAR_AO_A_RBITRO")), (X) => X.out(T(L("CHESS_EVENTS_HE_GOT_A_WARNING_HALF"), L("CHESS_EVENTS_LE_DIERON_UNA_ADVERTENCIA_LA"), L("CHESS_EVENTS_ELE_LEVOU_UMA_ADVERTE_NCIA")), { H: 3 }, T(L("CHESS_EVENTS_I_REPORTED_AN_ILLEGAL_DRAW"), L("CHESS_EVENTS_DENUNCIE_UNA_OFERTA_ILEGAL_DE"), L("CHESS_EVENTS_DENUNCIEI_UMA_OFERTA_ILEGAL_DE")))],
       ],
     },
     // 6
     {
       id: "prep_leak", icon: "emoji/1f4bb.png",
       when: (X) => X.fide >= 2350 && X.yr.tourneys > 0,
-      title: T("Prep Leak", "Filtración", "Vazamento"),
-      lead: T("Your secret opening preparation leaked online right before a big tournament.", "Tu preparación secreta de aperturas se filtró en internet justo antes de un torneo importante.", "Sua preparação secreta de aberturas vazou na internet bem antes de um torneio importante."),
+      title: T(L("CHESS_EVENTS_PREP_LEAK"), "Filtración", FL_I18N.L("CHESS_EVENTS_VAZAMENTO")),
+      lead: T(L("CHESS_EVENTS_YOUR_SECRET_OPENING_PREPARATION_LEAKED"), L("CHESS_EVENTS_TU_PREPARACIO_N_SECRETA_DE"), L("CHESS_EVENTS_SUA_PREPARAC_A_O_SECRETA")),
       choices: [
-        [T("Change your whole repertoire", "Cambiar todo tu repertorio", "Mudar todo o repertório"), (X) => X.out(T("You spent weeks learning new lines. Exhausting, but nobody saw it coming.", "Pasaste semanas aprendiendo líneas nuevas. Agotador, pero nadie se lo esperaba.", "Você passou semanas aprendendo linhas novas. Cansativo, mas ninguém esperava."), { S: 3, H: -6, str: 5 }, T("I rebuilt my whole opening repertoire after a leak.", "Rehice todo mi repertorio de aperturas después de una filtración.", "Refiz todo o meu repertório de aberturas depois de um vazamento."))],
-        [T("Play it anyway", "Jugarla igual", "Jogar mesmo assim"), (X) => X.chance(0.4)
-          ? X.out(T("Your opponents prepared for the leak, but you had a twist ready. It worked.", "Tus rivales se prepararon para la filtración, pero tenías una sorpresa lista. Funcionó.", "Seus adversários se prepararam para o vazamento, mas você tinha uma surpresa pronta. Funcionou."), { fide: 15 }, T("I used my leaked preparation anyway and it worked.", "Usé igual mi preparación filtrada y me salió bien.", "Usei minha preparação vazada mesmo assim e deu certo."))
-          : X.out(T("Everyone knew your moves. It was a disaster.", "Todo el mundo se sabía tus jugadas. Fue un desastre.", "Todo mundo sabia seus lances. Foi um desastre."), { fide: -25, H: -8 }, T("My leaked preparation got punished at the board.", "Me castigaron la preparación filtrada en el tablero.", "Minha preparação vazada foi punida no tabuleiro."))],
-        [T("Find who leaked it", "Buscar quién la filtró", "Descobrir quem vazou"), (X) => X.out(T("It was your own second. You fired him.", "Fue tu propio segundo. Lo despediste.", "Foi seu próprio auxiliar. Você o demitiu."), { H: -5, S: 1 }, T("I fired my chess second for leaking my preparation.", "Despedí a mi segundo por filtrar mi preparación.", "Demiti meu auxiliar por vazar minha preparação."))],
+        [T(L("CHESS_EVENTS_CHANGE_YOUR_WHOLE_REPERTOIRE"), L("CHESS_EVENTS_CAMBIAR_TODO_TU_REPERTORIO"), L("CHESS_EVENTS_MUDAR_TODO_O_REPERTO_RIO")), (X) => X.out(T(L("CHESS_EVENTS_YOU_SPENT_WEEKS_LEARNING_NEW"), L("CHESS_EVENTS_PASASTE_SEMANAS_APRENDIENDO_LI_NEAS"), L("CHESS_EVENTS_VOCE_PASSOU_SEMANAS_APRENDENDO_LINHAS")), { S: 3, H: -6, str: 5 }, T(L("CHESS_EVENTS_I_REBUILT_MY_WHOLE_OPENING"), L("CHESS_EVENTS_REHICE_TODO_MI_REPERTORIO_DE"), L("CHESS_EVENTS_REFIZ_TODO_O_MEU_REPERTO")))],
+        [T(L("CHESS_EVENTS_PLAY_IT_ANYWAY"), L("CHESS_EVENTS_JUGARLA_IGUAL"), L("CHESS_EVENTS_JOGAR_MESMO_ASSIM")), (X) => X.chance(0.4)
+          ? X.out(T(L("CHESS_EVENTS_YOUR_OPPONENTS_PREPARED_FOR_THE"), L("CHESS_EVENTS_TUS_RIVALES_SE_PREPARARON_PARA"), L("CHESS_EVENTS_SEUS_ADVERSA_RIOS_SE_PREPARARAM")), { fide: 15 }, T(L("CHESS_EVENTS_I_USED_MY_LEAKED_PREPARATION"), L("CHESS_EVENTS_USE_IGUAL_MI_PREPARACIO_N"), L("CHESS_EVENTS_USEI_MINHA_PREPARAC_A_O")))
+          : X.out(T(L("CHESS_EVENTS_EVERYONE_KNEW_YOUR_MOVES_IT"), L("CHESS_EVENTS_TODO_EL_MUNDO_SE_SABI"), L("CHESS_EVENTS_TODO_MUNDO_SABIA_SEUS_LANCES")), { fide: -25, H: -8 }, T(L("CHESS_EVENTS_MY_LEAKED_PREPARATION_GOT_PUNISHED"), L("CHESS_EVENTS_ME_CASTIGARON_LA_PREPARACIO_N"), L("CHESS_EVENTS_MINHA_PREPARAC_A_O_VAZADA")))],
+        [T(L("CHESS_EVENTS_FIND_WHO_LEAKED_IT"), L("CHESS_EVENTS_BUSCAR_QUIE_N_LA_FILTRO"), L("CHESS_EVENTS_DESCOBRIR_QUEM_VAZOU")), (X) => X.out(T(L("CHESS_EVENTS_IT_WAS_YOUR_OWN_SECOND"), L("CHESS_EVENTS_FUE_TU_PROPIO_SEGUNDO_LO"), L("CHESS_EVENTS_FOI_SEU_PRO_PRIO_AUXILIAR")), { H: -5, S: 1 }, T(L("CHESS_EVENTS_I_FIRED_MY_CHESS_SECOND"), L("CHESS_EVENTS_DESPEDI_A_MI_SEGUNDO_POR"), L("CHESS_EVENTS_DEMITI_MEU_AUXILIAR_POR_VAZAR")))],
       ],
     },
     // 7
     {
       id: "sponsor_offer", icon: "emoji/1f4b0.png",
       when: (X) => !X.c.sponsor && (X.title === "GM" || X.c.followers >= 15000 || X.fide >= 2550),
-      title: T("Sponsorship Offer", "Oferta de patrocinio", "Proposta de patrocínio"),
-      lead: T("A brand wants to sponsor you and put their logo on your stream and your tournament jacket.", "Una marca quiere patrocinarte y poner su logo en tu stream y en tu chaqueta de torneo.", "Uma marca quer te patrocinar e colocar o logo dela na sua live e na sua jaqueta de torneio."),
+      title: T(L("CHESS_EVENTS_SPONSORSHIP_OFFER"), L("CHESS_EVENTS_OFERTA_DE_PATROCINIO"), L("CHESS_EVENTS_PROPOSTA_DE_PATROCI_NIO")),
+      lead: T(L("CHESS_EVENTS_A_BRAND_WANTS_TO_SPONSOR"), L("CHESS_EVENTS_UNA_MARCA_QUIERE_PATROCINARTE_Y"), L("CHESS_EVENTS_UMA_MARCA_QUER_TE_PATROCINAR")),
       choices: [
-        [T("Sign the deal", "Firmar el contrato", "Assinar o contrato"), (X) => X.out(T("You're officially a sponsored player. Money every year!", "Ya eres oficialmente un jugador patrocinado. ¡Plata todos los años!", "Agora você é oficialmente um jogador patrocinado. Dinheiro todo ano!"), { sponsor: X.title === "GM" ? 30000 : 15000, H: 10 }, T("I signed a sponsorship deal for my chess career.", "Firmé un contrato de patrocinio para mi carrera de ajedrez.", "Assinei um contrato de patrocínio para minha carreira no xadrez."))],
-        [T("Decline", "Rechazar", "Recusar"), (X) => X.out(T("You didn't like the brand. You'd rather stay independent.", "No te gustó la marca. Prefieres seguir independiente.", "Você não gostou da marca. Prefere continuar independente."), {}, T("I turned down a chess sponsorship.", "Rechacé un patrocinio de ajedrez.", "Recusei um patrocínio de xadrez."))],
+        [T(L("FIGHTER_SIGN_THE_DEAL"), L("CHESS_EVENTS_FIRMAR_EL_CONTRATO"), L("CHESS_EVENTS_ASSINAR_O_CONTRATO")), (X) => X.out(T(L("CHESS_EVENTS_YOU_RE_OFFICIALLY_A_SPONSORED"), L("CHESS_EVENTS_YA_ERES_OFICIALMENTE_UN_JUGADOR"), L("CHESS_EVENTS_AGORA_VOCE_E_OFICIALMENTE_UM")), { sponsor: X.title === "GM" ? 30000 : 15000, H: 10 }, T(L("CHESS_EVENTS_I_SIGNED_A_SPONSORSHIP_DEAL"), L("CHESS_EVENTS_FIRME_UN_CONTRATO_DE_PATROCINIO"), L("CHESS_EVENTS_ASSINEI_UM_CONTRATO_DE_PATROCI")))],
+        [T(FL_I18N.L("MILEV_GREENBERETS_DECLINE"), FL_I18N.L("CHESS_EVENTS_RECHAZAR"), FL_I18N.L("ARMS_EVENTS_RECUSAR")), (X) => X.out(T(L("CHESS_EVENTS_YOU_DIDN_T_LIKE_THE"), L("CHESS_EVENTS_NO_TE_GUSTO_LA_MARCA"), L("CHESS_EVENTS_VOCE_NA_O_GOSTOU_DA")), {}, T(L("CHESS_EVENTS_I_TURNED_DOWN_A_CHESS"), L("CHESS_EVENTS_RECHACE_UN_PATROCINIO_DE_AJEDREZ"), L("CHESS_EVENTS_RECUSEI_UM_PATROCI_NIO_DE")))],
       ],
     },
     // 8
     {
       id: "sponsor_drop", icon: "emoji/1f4c9.png",
       when: (X) => X.c.sponsor > 0,
-      title: T("Sponsor Pulled Out", "El patrocinador se fue", "O patrocinador saiu"),
-      lead: T("Your sponsor pulled out after a scandal at their own company.", "Tu patrocinador se retiró después de un escándalo en su propia empresa.", "Seu patrocinador saiu depois de um escândalo na própria empresa."),
+      title: T(L("CHESS_EVENTS_SPONSOR_PULLED_OUT"), L("CHESS_EVENTS_EL_PATROCINADOR_SE_FUE"), L("CHESS_EVENTS_O_PATROCINADOR_SAIU")),
+      lead: T(L("CHESS_EVENTS_YOUR_SPONSOR_PULLED_OUT_AFTER"), L("CHESS_EVENTS_TU_PATROCINADOR_SE_RETIRO_DESPUE"), L("CHESS_EVENTS_SEU_PATROCINADOR_SAIU_DEPOIS_DE")),
       choices: [
-        [T("Look for a new sponsor", "Buscar otro patrocinador", "Procurar outro patrocinador"), (X) => X.chance(0.5)
-          ? X.out(T("You found a smaller sponsor. It's something.", "Conseguiste un patrocinador más chico. Algo es algo.", "Você conseguiu um patrocinador menor. Já é alguma coisa."), { sponsor: Math.round(X.c.sponsor * 0.5) }, T("I found a new chess sponsor.", "Conseguí un nuevo patrocinador de ajedrez.", "Consegui um novo patrocinador de xadrez."))
-          : X.out(T("Nobody bit. You're on your own for now.", "Nadie mordió el anzuelo. Por ahora estás solo.", "Ninguém topou. Por enquanto você está sozinho."), { sponsor: 0, H: -10 }, T("I lost my chess sponsor.", "Perdí a mi patrocinador de ajedrez.", "Perdi meu patrocinador de xadrez."))],
-        [T("Cut your expenses", "Recortar gastos", "Cortar gastos"), (X) => X.out(T("No more business class flights. You'll survive.", "Se acabaron los vuelos en primera clase. Vas a sobrevivir.", "Chega de voos de classe executiva. Você vai sobreviver."), { sponsor: 0, H: -5 }, T("I lost my chess sponsor and cut my expenses.", "Perdí a mi patrocinador de ajedrez y recorté gastos.", "Perdi meu patrocinador de xadrez e cortei gastos."))],
+        [T(L("CHESS_EVENTS_LOOK_FOR_A_NEW_SPONSOR"), L("CHESS_EVENTS_BUSCAR_OTRO_PATROCINADOR"), L("CHESS_EVENTS_PROCURAR_OUTRO_PATROCINADOR")), (X) => X.chance(0.5)
+          ? X.out(T(L("CHESS_EVENTS_YOU_FOUND_A_SMALLER_SPONSOR"), L("CHESS_EVENTS_CONSEGUISTE_UN_PATROCINADOR_MA_S"), L("CHESS_EVENTS_VOCE_CONSEGUIU_UM_PATROCINADOR_MENOR")), { sponsor: Math.round(X.c.sponsor * 0.5) }, T(L("CHESS_EVENTS_I_FOUND_A_NEW_CHESS"), L("CHESS_EVENTS_CONSEGUI_UN_NUEVO_PATROCINADOR_DE"), L("CHESS_EVENTS_CONSEGUI_UM_NOVO_PATROCINADOR_DE")))
+          : X.out(T(L("CHESS_EVENTS_NOBODY_BIT_YOU_RE_ON"), L("CHESS_EVENTS_NADIE_MORDIO_EL_ANZUELO_POR"), L("CHESS_EVENTS_NINGUE_M_TOPOU_POR_ENQUANTO")), { sponsor: 0, H: -10 }, T(L("CHESS_EVENTS_I_LOST_MY_CHESS_SPONSOR"), L("CHESS_EVENTS_PERDI_A_MI_PATROCINADOR_DE"), L("CHESS_EVENTS_PERDI_MEU_PATROCINADOR_DE_XADREZ")))],
+        [T(L("CHESS_EVENTS_CUT_YOUR_EXPENSES"), L("CHESS_EVENTS_RECORTAR_GASTOS"), L("CHESS_EVENTS_CORTAR_GASTOS")), (X) => X.out(T(L("CHESS_EVENTS_NO_MORE_BUSINESS_CLASS_FLIGHTS"), L("CHESS_EVENTS_SE_ACABARON_LOS_VUELOS_EN"), L("CHESS_EVENTS_CHEGA_DE_VOOS_DE_CLASSE")), { sponsor: 0, H: -5 }, T(L("CHESS_EVENTS_I_LOST_MY_CHESS_SPONSOR_2"), L("CHESS_EVENTS_PERDI_A_MI_PATROCINADOR_DE_2"), L("CHESS_EVENTS_PERDI_MEU_PATROCINADOR_DE_XADREZ_2")))],
       ],
     },
     // 9
     {
       id: "student_better", icon: "emoji/1f9d1-200d-1f3eb.png",
       when: (X) => X.yr.lessons > 0 && X.age >= 22,
-      title: T("The Student Wins", "El alumno gana", "O aluno vence"),
-      lead: T("One of your teenage students just beat you in a blitz game, and he's grinning.", "Uno de tus alumnos adolescentes te acaba de ganar una partida de blitz, y está sonriendo.", "Um dos seus alunos adolescentes acabou de te vencer numa partida de blitz, e está sorrindo."),
+      title: T(L("CHESS_EVENTS_THE_STUDENT_WINS"), L("CHESS_EVENTS_EL_ALUMNO_GANA"), L("CHESS_EVENTS_O_ALUNO_VENCE")),
+      lead: T(L("CHESS_EVENTS_ONE_OF_YOUR_TEENAGE_STUDENTS"), L("CHESS_EVENTS_UNO_DE_TUS_ALUMNOS_ADOLESCENTES"), L("CHESS_EVENTS_UM_DOS_SEUS_ALUNOS_ADOLESCENTES")),
       choices: [
-        [T("Congratulate him", "Felicitarlo", "Parabenizar"), (X) => X.out(T("Nothing makes a coach prouder. His parents doubled your fee.", "No hay nada que enorgullezca más a un entrenador. Sus papás te doblaron la tarifa.", "Nada deixa um treinador mais orgulhoso. Os pais dele dobraram seu pagamento."), { money: 2000, H: 10 }, T("One of my chess students beat me and I was proud.", "Uno de mis alumnos de ajedrez me ganó y me sentí orgulloso.", "Um dos meus alunos de xadrez me venceu e fiquei orgulhoso."))],
-        [T("Challenge him to a rematch", "Retarlo a la revancha", "Desafiar para uma revanche"), (X) => X.beats(Math.max(1200, X.fide - 150))
-          ? X.out(T("You won the rematch 5-0. Lesson learned, kid.", "Ganaste la revancha 5-0. Lección aprendida, chamaco.", "Você venceu a revanche por 5 a 0. Lição aprendida, garoto."), { H: 6 }, T("I beat my chess student in a rematch.", "Le gané la revancha a mi alumno de ajedrez.", "Venci meu aluno de xadrez na revanche."))
-          : X.out(T("He won again. Maybe he should be teaching you.", "Volvió a ganar. Tal vez él debería darte clases a ti.", "Ele venceu de novo. Talvez ele devesse te dar aula."), { H: -10 }, T("My chess student beat me twice.", "Mi alumno de ajedrez me ganó dos veces.", "Meu aluno de xadrez me venceu duas vezes."))],
-        [T("Send him to a stronger coach", "Mandarlo con un entrenador más fuerte", "Mandar para um treinador mais forte"), (X) => X.out(T("You lost a student, but gained a lot of respect.", "Perdiste un alumno, pero ganaste mucho respeto.", "Você perdeu um aluno, mas ganhou muito respeito."), { money: -500, H: 5 }, T("I sent my best student to a stronger coach.", "Mandé a mi mejor alumno con un entrenador más fuerte.", "Mandei meu melhor aluno para um treinador mais forte."))],
+        [T(L("CHESS_EVENTS_CONGRATULATE_HIM"), FL_I18N.L("CHESS_EVENTS_FELICITARLO"), FL_I18N.L("CHESS_EVENTS_PARABENIZAR")), (X) => X.out(T(L("CHESS_EVENTS_NOTHING_MAKES_A_COACH_PROUDER"), L("CHESS_EVENTS_NO_HAY_NADA_QUE_ENORGULLEZCA"), L("CHESS_EVENTS_NADA_DEIXA_UM_TREINADOR_MAIS")), { money: 2000, H: 10 }, T(L("CHESS_EVENTS_ONE_OF_MY_CHESS_STUDENTS"), L("CHESS_EVENTS_UNO_DE_MIS_ALUMNOS_DE"), L("CHESS_EVENTS_UM_DOS_MEUS_ALUNOS_DE")))],
+        [T(L("CHESS_EVENTS_CHALLENGE_HIM_TO_A_REMATCH"), L("CHESS_EVENTS_RETARLO_A_LA_REVANCHA"), L("CHESS_EVENTS_DESAFIAR_PARA_UMA_REVANCHE")), (X) => X.beats(Math.max(1200, X.fide - 150))
+          ? X.out(T(L("CHESS_EVENTS_YOU_WON_THE_REMATCH_5"), L("CHESS_EVENTS_GANASTE_LA_REVANCHA_5_0"), L("CHESS_EVENTS_VOCE_VENCEU_A_REVANCHE_POR")), { H: 6 }, T(L("CHESS_EVENTS_I_BEAT_MY_CHESS_STUDENT"), L("CHESS_EVENTS_LE_GANE_LA_REVANCHA_A"), L("CHESS_EVENTS_VENCI_MEU_ALUNO_DE_XADREZ")))
+          : X.out(T(L("CHESS_EVENTS_HE_WON_AGAIN_MAYBE_HE"), L("CHESS_EVENTS_VOLVIO_A_GANAR_TAL_VEZ"), L("CHESS_EVENTS_ELE_VENCEU_DE_NOVO_TALVEZ")), { H: -10 }, T(L("CHESS_EVENTS_MY_CHESS_STUDENT_BEAT_ME"), L("CHESS_EVENTS_MI_ALUMNO_DE_AJEDREZ_ME"), L("CHESS_EVENTS_MEU_ALUNO_DE_XADREZ_ME")))],
+        [T(L("CHESS_EVENTS_SEND_HIM_TO_A_STRONGER"), L("CHESS_EVENTS_MANDARLO_CON_UN_ENTRENADOR_MA"), L("CHESS_EVENTS_MANDAR_PARA_UM_TREINADOR_MAIS")), (X) => X.out(T(L("CHESS_EVENTS_YOU_LOST_A_STUDENT_BUT"), L("CHESS_EVENTS_PERDISTE_UN_ALUMNO_PERO_GANASTE"), L("CHESS_EVENTS_VOCE_PERDEU_UM_ALUNO_MAS")), { money: -500, H: 5 }, T(L("CHESS_EVENTS_I_SENT_MY_BEST_STUDENT"), L("CHESS_EVENTS_MANDE_A_MI_MEJOR_ALUMNO"), L("CHESS_EVENTS_MANDEI_MEU_MELHOR_ALUNO_PARA")))],
       ],
     },
     // 10
     {
       id: "chess_parent", icon: "emoji/1f468.png", once: true,
       when: (X) => X.age >= 10 && X.age <= 16 && X.fide >= 1500,
-      title: T("Chess Dad", "Papá ajedrecista", "Pai do xadrez"),
-      lead: T("Your dad wants to quit his job to become your full-time chess manager.", "Tu papá quiere dejar su trabajo para ser tu mánager de ajedrez a tiempo completo.", "Seu pai quer largar o emprego para ser seu empresário de xadrez em tempo integral."),
+      title: T(L("CHESS_EVENTS_CHESS_DAD"), L("CHESS_EVENTS_PAPA_AJEDRECISTA"), L("CHESS_EVENTS_PAI_DO_XADREZ")),
+      lead: T(L("CHESS_EVENTS_YOUR_DAD_WANTS_TO_QUIT"), L("CHESS_EVENTS_TU_PAPA_QUIERE_DEJAR_SU"), L("CHESS_EVENTS_SEU_PAI_QUER_LARGAR_O")),
       choices: [
-        [T("Let him", "Dejarlo", "Deixar"), (X) => X.out(T("He drives you everywhere and books every tournament. You're improving fast, but it's a lot of pressure.", "Te lleva a todos lados y te inscribe en todos los torneos. Mejoras rápido, pero es mucha presión.", "Ele te leva para todo lado e te inscreve em todos os torneios. Você melhora rápido, mas é muita pressão."), { str: 40, H: -12 }, T("My dad quit his job to manage my chess career.", "Mi papá dejó su trabajo para manejar mi carrera de ajedrez.", "Meu pai largou o emprego para cuidar da minha carreira no xadrez."))],
-        [T("Tell him no", "Decirle que no", "Dizer não"), (X) => X.out(T("You want chess to stay fun. He was a little hurt, but he understood.", "Quieres que el ajedrez siga siendo divertido. Le dolió un poco, pero lo entendió.", "Você quer que o xadrez continue divertido. Ele ficou um pouco chateado, mas entendeu."), { H: 8 }, T("I told my dad I didn't want him managing my chess.", "Le dije a mi papá que no quería que manejara mi ajedrez.", "Disse ao meu pai que não queria que ele cuidasse do meu xadrez."))],
+        [T(L("CHESS_EVENTS_LET_HIM"), FL_I18N.L("CHESS_EVENTS_DEJARLO"), FL_I18N.L("CHESS_EVENTS_DEIXAR")), (X) => X.out(T(L("CHESS_EVENTS_HE_DRIVES_YOU_EVERYWHERE_AND"), L("CHESS_EVENTS_TE_LLEVA_A_TODOS_LADOS"), L("CHESS_EVENTS_ELE_TE_LEVA_PARA_TODO")), { str: 40, H: -12 }, T(L("CHESS_EVENTS_MY_DAD_QUIT_HIS_JOB"), L("CHESS_EVENTS_MI_PAPA_DEJO_SU_TRABAJO"), L("CHESS_EVENTS_MEU_PAI_LARGOU_O_EMPREGO")))],
+        [T(L("CHESS_EVENTS_TELL_HIM_NO"), L("CHESS_EVENTS_DECIRLE_QUE_NO"), L("ARMS_EVENTS_DIZER_NA_O")), (X) => X.out(T(L("CHESS_EVENTS_YOU_WANT_CHESS_TO_STAY"), L("CHESS_EVENTS_QUIERES_QUE_EL_AJEDREZ_SIGA"), L("CHESS_EVENTS_VOCE_QUER_QUE_O_XADREZ")), { H: 8 }, T(L("CHESS_EVENTS_I_TOLD_MY_DAD_I"), L("CHESS_EVENTS_LE_DIJE_A_MI_PAPA"), L("CHESS_EVENTS_DISSE_AO_MEU_PAI_QUE")))],
       ],
     },
     // 11
     {
       id: "burnout", icon: "emoji/1f634.png",
       when: (X) => X.age >= 14 && (X.yr.tourneys >= 3 || X.yr.train >= 3),
-      title: T("Burnout", "Agotamiento", "Esgotamento"),
-      lead: T("You're exhausted. You see chess positions when you close your eyes.", "Estás agotado. Ves posiciones de ajedrez cuando cierras los ojos.", "Você está exausto. Vê posições de xadrez quando fecha os olhos."),
+      title: T(FL_I18N.L("MILEV_RANGERS_BURNOUT"), FL_I18N.L("CHESS_EVENTS_AGOTAMIENTO"), FL_I18N.L("CHESS_EVENTS_ESGOTAMENTO")),
+      lead: T(L("CHESS_EVENTS_YOU_RE_EXHAUSTED_YOU_SEE"), L("CHESS_EVENTS_ESTA_S_AGOTADO_VES_POSICIONES"), L("CHESS_EVENTS_VOCE_ESTA_EXAUSTO_VE_POSIC")),
       choices: [
-        [T("Take a break", "Tomarte un descanso", "Fazer uma pausa"), (X) => X.out(T("A few months away from the board did wonders for your mind.", "Unos meses lejos del tablero te hicieron mucho bien.", "Alguns meses longe do tabuleiro fizeram muito bem para você."), { H: 15, He: 5, str: -15 }, T("I took a break from chess to recover from burnout.", "Me tomé un descanso del ajedrez para recuperarme del agotamiento.", "Dei uma pausa no xadrez para me recuperar do esgotamento."))],
-        [T("Push through", "Seguir de largo", "Seguir em frente"), (X) => X.chance(0.5)
-          ? X.out(T("You found a second wind. Champions are made like this.", "Te llegó un segundo aire. Así se hacen los campeones.", "Você ganhou um novo fôlego. É assim que se fazem campeões."), { str: 20, He: -5 }, T("I pushed through chess burnout and got stronger.", "Seguí a pesar del agotamiento y me hice más fuerte.", "Segui apesar do esgotamento e fiquei mais forte."))
-          : X.out(T("You crashed hard. Your health and your chess both suffered.", "Te estrellaste feo. Tu salud y tu ajedrez lo pagaron.", "Você desabou feio. Sua saúde e seu xadrez pagaram o preço."), { He: -12, H: -12, str: -10 }, T("I ignored my chess burnout and crashed.", "Ignoré el agotamiento y me derrumbé.", "Ignorei o esgotamento e desabei."))],
-        [T("Just play casually online", "Jugar tranquilo en línea", "Jogar só por diversão online"), (X) => X.out(T("Silly bullet games with friends reminded you why you love chess.", "Partidas de bullet con amigos te recordaron por qué amas el ajedrez.", "Partidas de bullet com amigos te lembraram por que você ama xadrez."), { H: 10, online: 30 }, T("I played casual online chess to beat burnout.", "Jugué ajedrez en línea por diversión para salir del agotamiento.", "Joguei xadrez online por diversão para sair do esgotamento."))],
+        [T(L("MUSICIAN_TAKE_A_BREAK"), L("CHESS_EVENTS_TOMARTE_UN_DESCANSO"), L("CHESS_EVENTS_FAZER_UMA_PAUSA")), (X) => X.out(T(L("CHESS_EVENTS_A_FEW_MONTHS_AWAY_FROM"), L("CHESS_EVENTS_UNOS_MESES_LEJOS_DEL_TABLERO"), L("CHESS_EVENTS_ALGUNS_MESES_LONGE_DO_TABULEIRO")), { H: 15, He: 5, str: -15 }, T(L("CHESS_EVENTS_I_TOOK_A_BREAK_FROM"), L("CHESS_EVENTS_ME_TOME_UN_DESCANSO_DEL"), L("CHESS_EVENTS_DEI_UMA_PAUSA_NO_XADREZ")))],
+        [T(L("MILEV_GREENBERETS_PUSH_THROUGH"), L("CHESS_EVENTS_SEGUIR_DE_LARGO"), L("CHESS_EVENTS_SEGUIR_EM_FRENTE")), (X) => X.chance(0.5)
+          ? X.out(T(L("CHESS_EVENTS_YOU_FOUND_A_SECOND_WIND"), L("CHESS_EVENTS_TE_LLEGO_UN_SEGUNDO_AIRE"), L("CHESS_EVENTS_VOCE_GANHOU_UM_NOVO_FO")), { str: 20, He: -5 }, T(L("CHESS_EVENTS_I_PUSHED_THROUGH_CHESS_BURNOUT"), L("CHESS_EVENTS_SEGUI_A_PESAR_DEL_AGOTAMIENTO"), L("CHESS_EVENTS_SEGUI_APESAR_DO_ESGOTAMENTO_E")))
+          : X.out(T(L("CHESS_EVENTS_YOU_CRASHED_HARD_YOUR_HEALTH"), L("CHESS_EVENTS_TE_ESTRELLASTE_FEO_TU_SALUD"), L("CHESS_EVENTS_VOCE_DESABOU_FEIO_SUA_SAU")), { He: -12, H: -12, str: -10 }, T(L("CHESS_EVENTS_I_IGNORED_MY_CHESS_BURNOUT"), L("CHESS_EVENTS_IGNORE_EL_AGOTAMIENTO_Y_ME"), L("CHESS_EVENTS_IGNOREI_O_ESGOTAMENTO_E_DESABEI")))],
+        [T(L("CHESS_EVENTS_JUST_PLAY_CASUALLY_ONLINE"), L("CHESS_EVENTS_JUGAR_TRANQUILO_EN_LI_NEA"), L("CHESS_EVENTS_JOGAR_SO_POR_DIVERSA_O")), (X) => X.out(T(L("CHESS_EVENTS_SILLY_BULLET_GAMES_WITH_FRIENDS"), L("CHESS_EVENTS_PARTIDAS_DE_BULLET_CON_AMIGOS"), L("CHESS_EVENTS_PARTIDAS_DE_BULLET_COM_AMIGOS")), { H: 10, online: 30 }, T(L("CHESS_EVENTS_I_PLAYED_CASUAL_ONLINE_CHESS"), L("CHESS_EVENTS_JUGUE_AJEDREZ_EN_LI_NEA"), L("CHESS_EVENTS_JOGUEI_XADREZ_ONLINE_POR_DIVERSA")))],
       ],
     },
     // 12
     {
       id: "league_offer", icon: "emoji/1f3c6.png",
       when: (X) => X.fide >= 2350 && !X.c.league,
-      title: T("League Contract", "Contrato de liga", "Contrato de liga"),
-      lead: T("A team in a European chess league offers you a contract to play a few weekends a year.", "Un equipo de una liga europea de ajedrez te ofrece un contrato para jugar unos fines de semana al año.", "Um time de uma liga europeia de xadrez te oferece um contrato para jogar alguns fins de semana por ano."),
+      title: T(L("CHESS_EVENTS_LEAGUE_CONTRACT_2"), L("CHESS_EVENTS_CONTRATO_DE_LIGA"), L("CHESS_EVENTS_CONTRATO_DE_LIGA")),
+      lead: T(L("CHESS_EVENTS_A_TEAM_IN_A_EUROPEAN"), L("CHESS_EVENTS_UN_EQUIPO_DE_UNA_LIGA"), L("CHESS_EVENTS_UM_TIME_DE_UMA_LIGA")),
       choices: [
-        [T("Sign", "Firmar", "Assinar"), (X) => X.out(T("Free hotels, a salary and good teammates. Not bad at all.", "Hotel gratis, sueldo y buenos compañeros. Nada mal.", "Hotel de graça, salário e bons colegas de time. Nada mal."), { league: X.fide >= 2550 ? 25000 : 12000, H: 6 }, T("I signed with a team in a European chess league.", "Firmé con un equipo de una liga europea de ajedrez.", "Assinei com um time de uma liga europeia de xadrez."))],
-        [T("Negotiate", "Negociar", "Negociar"), (X) => X.chance(0.6)
-          ? X.out(T("They raised the offer. You're worth it.", "Subieron la oferta. Lo vales.", "Eles aumentaram a proposta. Você vale isso."), { league: X.fide >= 2550 ? 35000 : 18000, H: 8 }, T("I negotiated a better chess league contract.", "Negocié un mejor contrato de liga.", "Negociei um contrato de liga melhor."))
-          : X.out(T("They signed someone else instead.", "Firmaron a otro en tu lugar.", "Eles contrataram outra pessoa."), { H: -6 }, T("I lost a chess league contract by negotiating too hard.", "Perdí un contrato de liga por negociar demasiado.", "Perdi um contrato de liga por negociar demais."))],
-        [T("Decline", "Rechazar", "Recusar"), (X) => X.out(T("You'd rather focus on individual events.", "Prefieres enfocarte en los torneos individuales.", "Você prefere focar nos torneios individuais."), {}, T("I turned down a chess league contract.", "Rechacé un contrato de liga de ajedrez.", "Recusei um contrato de liga de xadrez."))],
+        [T(FL_I18N.L("CHESS_EVENTS_SIGN"), FL_I18N.L("CHESS_EVENTS_FIRMAR"), FL_I18N.L("CHESS_EVENTS_ASSINAR")), (X) => X.out(T(L("CHESS_EVENTS_FREE_HOTELS_A_SALARY_AND"), L("CHESS_EVENTS_HOTEL_GRATIS_SUELDO_Y_BUENOS"), L("CHESS_EVENTS_HOTEL_DE_GRAC_A_SALA")), { league: X.fide >= 2550 ? 25000 : 12000, H: 6 }, T(L("CHESS_EVENTS_I_SIGNED_WITH_A_TEAM"), L("CHESS_EVENTS_FIRME_CON_UN_EQUIPO_DE"), L("CHESS_EVENTS_ASSINEI_COM_UM_TIME_DE")))],
+        [T(FL_I18N.L("MILEV_GREENBERETS_NEGOTIATE"), FL_I18N.L("CHESS_EVENTS_NEGOCIAR"), FL_I18N.L("CHESS_EVENTS_NEGOCIAR")), (X) => X.chance(0.6)
+          ? X.out(T(L("CHESS_EVENTS_THEY_RAISED_THE_OFFER_YOU"), L("CHESS_EVENTS_SUBIERON_LA_OFERTA_LO_VALES"), L("CHESS_EVENTS_ELES_AUMENTARAM_A_PROPOSTA_VOCE")), { league: X.fide >= 2550 ? 35000 : 18000, H: 8 }, T(L("CHESS_EVENTS_I_NEGOTIATED_A_BETTER_CHESS"), L("CHESS_EVENTS_NEGOCIE_UN_MEJOR_CONTRATO_DE"), L("CHESS_EVENTS_NEGOCIEI_UM_CONTRATO_DE_LIGA")))
+          : X.out(T(L("CHESS_EVENTS_THEY_SIGNED_SOMEONE_ELSE_INSTEAD"), L("CHESS_EVENTS_FIRMARON_A_OTRO_EN_TU"), L("CHESS_EVENTS_ELES_CONTRATARAM_OUTRA_PESSOA")), { H: -6 }, T(L("CHESS_EVENTS_I_LOST_A_CHESS_LEAGUE"), L("CHESS_EVENTS_PERDI_UN_CONTRATO_DE_LIGA"), L("CHESS_EVENTS_PERDI_UM_CONTRATO_DE_LIGA")))],
+        [T(FL_I18N.L("MILEV_GREENBERETS_DECLINE"), FL_I18N.L("CHESS_EVENTS_RECHAZAR"), FL_I18N.L("ARMS_EVENTS_RECUSAR")), (X) => X.out(T(L("CHESS_EVENTS_YOU_D_RATHER_FOCUS_ON"), L("CHESS_EVENTS_PREFIERES_ENFOCARTE_EN_LOS_TORNEOS"), L("CHESS_EVENTS_VOCE_PREFERE_FOCAR_NOS_TORNEIOS")), {}, T(L("CHESS_EVENTS_I_TURNED_DOWN_A_CHESS_2"), L("CHESS_EVENTS_RECHACE_UN_CONTRATO_DE_LIGA"), L("CHESS_EVENTS_RECUSEI_UM_CONTRATO_DE_LIGA")))],
       ],
     },
     // 13
     {
       id: "viral_game", icon: "emoji/1f4fa.png",
       when: (X) => (X.fide >= 1400 || X.online >= 1200) && (X.yr.tourneys > 0 || X.yr.online > 0 || X.yr.live > 0),
-      title: T("Viral Game", "Partida viral", "Partida viral"),
-      lead: T("One of your games went viral because of a crazy queen sacrifice.", "Una de tus partidas se hizo viral por un sacrificio de dama loquísimo.", "Uma das suas partidas viralizou por causa de um sacrifício de dama maluco."),
+      title: T(L("CHESS_EVENTS_VIRAL_GAME"), L("CHESS_EVENTS_PARTIDA_VIRAL"), L("CHESS_EVENTS_PARTIDA_VIRAL")),
+      lead: T(L("CHESS_EVENTS_ONE_OF_YOUR_GAMES_WENT"), L("CHESS_EVENTS_UNA_DE_TUS_PARTIDAS_SE"), L("CHESS_EVENTS_UMA_DAS_SUAS_PARTIDAS_VIRALIZOU")),
       choices: [
-        [T("Stream about it", "Hacer stream sobre eso", "Fazer live sobre isso"), (X) => X.out(T("Thousands of people watched you explain the game. New fans everywhere.", "Miles de personas te vieron explicar la partida. Fans nuevos por todos lados.", "Milhares de pessoas te viram explicar a partida. Fãs novos por todo lado."), { followers: 8000, H: 8 }, T("One of my chess games went viral and I streamed about it.", "Una de mis partidas se hizo viral e hice stream sobre eso.", "Uma das minhas partidas viralizou e eu fiz live sobre isso."))],
-        [T("Stay humble", "Mantener la humildad", "Manter a humildade"), (X) => X.out(T("You let the game speak for itself.", "Dejaste que la partida hablara por sí sola.", "Você deixou a partida falar por si."), { followers: 2000, H: 5 }, T("One of my chess games went viral.", "Una de mis partidas de ajedrez se hizo viral.", "Uma das minhas partidas de xadrez viralizou."))],
+        [T(L("CHESS_EVENTS_STREAM_ABOUT_IT"), L("CHESS_EVENTS_HACER_STREAM_SOBRE_ESO"), L("CHESS_EVENTS_FAZER_LIVE_SOBRE_ISSO")), (X) => X.out(T(L("CHESS_EVENTS_THOUSANDS_OF_PEOPLE_WATCHED_YOU"), L("CHESS_EVENTS_MILES_DE_PERSONAS_TE_VIERON"), L("CHESS_EVENTS_MILHARES_DE_PESSOAS_TE_VIRAM")), { followers: 8000, H: 8 }, T(L("CHESS_EVENTS_ONE_OF_MY_CHESS_GAMES"), L("CHESS_EVENTS_UNA_DE_MIS_PARTIDAS_SE"), L("CHESS_EVENTS_UMA_DAS_MINHAS_PARTIDAS_VIRALIZOU")))],
+        [T(L("MILEV_GENERAL_STAY_HUMBLE"), L("CHESS_EVENTS_MANTENER_LA_HUMILDAD"), L("CHESS_EVENTS_MANTER_A_HUMILDADE")), (X) => X.out(T(L("CHESS_EVENTS_YOU_LET_THE_GAME_SPEAK"), L("CHESS_EVENTS_DEJASTE_QUE_LA_PARTIDA_HABLARA"), L("CHESS_EVENTS_VOCE_DEIXOU_A_PARTIDA_FALAR")), { followers: 2000, H: 5 }, T(L("CHESS_EVENTS_ONE_OF_MY_CHESS_GAMES_2"), L("CHESS_EVENTS_UNA_DE_MIS_PARTIDAS_DE"), L("CHESS_EVENTS_UMA_DAS_MINHAS_PARTIDAS_DE")))],
       ],
     },
     // 14
     {
       id: "bathroom", icon: "emoji/1f6bd.png",
       when: (X) => X.yr.tourneys > 0 && X.age >= 13,
-      title: T("Suspicious Trips", "Viajes sospechosos", "Idas suspeitas"),
-      lead: T("Your opponent goes to the bathroom after every single move.", "Tu rival va al baño después de cada jugada.", "Seu adversário vai ao banheiro depois de cada lance."),
+      title: T(L("CHESS_EVENTS_SUSPICIOUS_TRIPS"), L("CHESS_EVENTS_VIAJES_SOSPECHOSOS"), L("CHESS_EVENTS_IDAS_SUSPEITAS")),
+      lead: T(L("CHESS_EVENTS_YOUR_OPPONENT_GOES_TO_THE"), L("CHESS_EVENTS_TU_RIVAL_VA_AL_BAN"), L("CHESS_EVENTS_SEU_ADVERSA_RIO_VAI_AO")),
       choices: [
-        [T("Ignore it", "Ignorarlo", "Ignorar"), (X) => X.beats(X.fide + 150)
-          ? X.out(T("You beat him anyway. Maybe he just drinks a lot of water.", "Le ganaste igual. Tal vez solo toma mucha agua.", "Você venceu mesmo assim. Talvez ele só beba muita água."), { fide: 8 }, T("I beat a suspicious opponent anyway.", "Le gané igual a un rival sospechoso.", "Venci um adversário suspeito mesmo assim."))
-          : X.out(T("He played like a computer and beat you.", "Jugó como una computadora y te ganó.", "Ele jogou como um computador e te venceu."), { fide: -10, H: -8 }, T("I lost to an opponent who was probably cheating.", "Perdí contra un rival que probablemente hacía trampa.", "Perdi para um adversário que provavelmente trapaceava."))],
-        [T("Tell the arbiter", "Decírselo al árbitro", "Contar ao árbitro"), (X) => X.chance(0.5)
-          ? X.out(T("They found a phone hidden in the bathroom. He was expelled.", "Encontraron un teléfono escondido en el baño. Lo expulsaron.", "Acharam um celular escondido no banheiro. Ele foi expulso."), { fide: 10, H: 10, followers: 1500 }, T("I caught an opponent cheating with a phone in the bathroom.", "Atrapé a un rival haciendo trampa con un teléfono en el baño.", "Peguei um adversário trapaceando com um celular no banheiro."))
-          : X.out(T("They found nothing. He just has a small bladder. Awkward.", "No encontraron nada. Solo tiene la vejiga chiquita. Qué incómodo.", "Não acharam nada. Ele só tem a bexiga pequena. Que constrangedor."), { H: -8 }, T("I wrongly accused an opponent of cheating.", "Acusé injustamente a un rival de hacer trampa.", "Acusei injustamente um adversário de trapaça."))],
+        [T(L("MILEV_GENERAL_IGNORE_IT"), FL_I18N.L("ARMS_EVENTS_IGNORARLO"), FL_I18N.L("ARMS_EVENTS_IGNORAR")), (X) => X.beats(X.fide + 150)
+          ? X.out(T(L("CHESS_EVENTS_YOU_BEAT_HIM_ANYWAY_MAYBE"), L("CHESS_EVENTS_LE_GANASTE_IGUAL_TAL_VEZ"), L("CHESS_EVENTS_VOCE_VENCEU_MESMO_ASSIM_TALVEZ")), { fide: 8 }, T(L("CHESS_EVENTS_I_BEAT_A_SUSPICIOUS_OPPONENT"), L("CHESS_EVENTS_LE_GANE_IGUAL_A_UN"), L("CHESS_EVENTS_VENCI_UM_ADVERSA_RIO_SUSPEITO")))
+          : X.out(T(L("CHESS_EVENTS_HE_PLAYED_LIKE_A_COMPUTER"), L("CHESS_EVENTS_JUGO_COMO_UNA_COMPUTADORA_Y"), L("CHESS_EVENTS_ELE_JOGOU_COMO_UM_COMPUTADOR")), { fide: -10, H: -8 }, T(L("CHESS_EVENTS_I_LOST_TO_AN_OPPONENT"), L("CHESS_EVENTS_PERDI_CONTRA_UN_RIVAL_QUE"), L("CHESS_EVENTS_PERDI_PARA_UM_ADVERSA_RIO")))],
+        [T(L("CHESS_EVENTS_TELL_THE_ARBITER"), L("CHESS_EVENTS_DECI_RSELO_AL_A_RBITRO"), L("CHESS_EVENTS_CONTAR_AO_A_RBITRO")), (X) => X.chance(0.5)
+          ? X.out(T(L("CHESS_EVENTS_THEY_FOUND_A_PHONE_HIDDEN"), L("CHESS_EVENTS_ENCONTRARON_UN_TELE_FONO_ESCONDIDO"), L("CHESS_EVENTS_ACHARAM_UM_CELULAR_ESCONDIDO_NO")), { fide: 10, H: 10, followers: 1500 }, T(L("CHESS_EVENTS_I_CAUGHT_AN_OPPONENT_CHEATING"), L("CHESS_EVENTS_ATRAPE_A_UN_RIVAL_HACIENDO"), L("CHESS_EVENTS_PEGUEI_UM_ADVERSA_RIO_TRAPACEANDO")))
+          : X.out(T(L("CHESS_EVENTS_THEY_FOUND_NOTHING_HE_JUST"), L("CHESS_EVENTS_NO_ENCONTRARON_NADA_SOLO_TIENE"), L("CHESS_EVENTS_NA_O_ACHARAM_NADA_ELE")), { H: -8 }, T(L("CHESS_EVENTS_I_WRONGLY_ACCUSED_AN_OPPONENT"), L("CHESS_EVENTS_ACUSE_INJUSTAMENTE_A_UN_RIVAL"), L("CHESS_EVENTS_ACUSEI_INJUSTAMENTE_UM_ADVERSA_RIO")))],
       ],
     },
     // 15
     {
       id: "pills", icon: "emoji/1f48a.png",
       when: (X) => X.age >= 17 && X.yr.tourneys >= 2,
-      title: T("Focus Pills", "Pastillas para concentrarse", "Remédio para foco"),
-      lead: T("A teammate offers you pills that supposedly help you focus during long tournaments.", "Un compañero te ofrece unas pastillas que supuestamente ayudan a concentrarse en torneos largos.", "Um colega te oferece uns comprimidos que supostamente ajudam a focar em torneios longos."),
+      title: T(L("CHESS_EVENTS_FOCUS_PILLS"), L("CHESS_EVENTS_PASTILLAS_PARA_CONCENTRARSE"), L("CHESS_EVENTS_REME_DIO_PARA_FOCO")),
+      lead: T(L("CHESS_EVENTS_A_TEAMMATE_OFFERS_YOU_PILLS"), L("CHESS_EVENTS_UN_COMPAN_ERO_TE_OFRECE"), L("CHESS_EVENTS_UM_COLEGA_TE_OFERECE_UNS")),
       choices: [
-        [T("Take them", "Tomarlas", "Tomar"), (X) => X.chance(0.75)
-          ? X.out(T("You played the best chess of your life. Your heart was racing for days.", "Jugaste el mejor ajedrez de tu vida. Tu corazón estuvo acelerado por días.", "Você jogou o melhor xadrez da sua vida. Seu coração ficou acelerado por dias."), { fide: 15, He: -10 }, T("I took focus pills during a chess tournament.", "Tomé pastillas para concentrarme en un torneo de ajedrez.", "Tomei remédio para foco durante um torneio de xadrez."))
-          : X.out(T("You failed a random drug test and got suspended.", "Saliste positivo en un control antidopaje y te suspendieron.", "Você foi pego num antidoping e foi suspenso."), { He: -10, H: -15, ban: 1 }, T("I got suspended from chess for failing a drug test.", "Me suspendieron del ajedrez por dar positivo en un control antidopaje.", "Fui suspenso do xadrez por falhar num antidoping."))],
-        [T("Stick to coffee", "Quedarte con el café", "Ficar no café"), (X) => X.out(T("Lots of coffee. Your hands were shaking, but you held on.", "Mucho café. Te temblaban las manos, pero aguantaste.", "Muito café. Suas mãos tremiam, mas você aguentou."), { He: -2 }, T("I survived a long chess tournament on coffee.", "Sobreviví a un torneo largo a punta de café.", "Sobrevivi a um torneio longo na base do café."))],
-        [T("Sleep well instead", "Mejor dormir bien", "Dormir bem"), (X) => X.out(T("Eight hours of sleep every night. Old school, but it works.", "Ocho horas de sueño cada noche. A la antigua, pero funciona.", "Oito horas de sono toda noite. Das antigas, mas funciona."), { He: 5, H: 3 }, T("I turned down focus pills and slept well instead.", "Rechacé las pastillas y mejor dormí bien.", "Recusei os comprimidos e dormi bem."))],
+        [T(L("WARD_TAKE_THEM"), FL_I18N.L("CHESS_EVENTS_TOMARLAS"), FL_I18N.L("CHESS_EVENTS_TOMAR")), (X) => X.chance(0.75)
+          ? X.out(T(L("CHESS_EVENTS_YOU_PLAYED_THE_BEST_CHESS"), L("CHESS_EVENTS_JUGASTE_EL_MEJOR_AJEDREZ_DE"), L("CHESS_EVENTS_VOCE_JOGOU_O_MELHOR_XADREZ")), { fide: 15, He: -10 }, T(L("CHESS_EVENTS_I_TOOK_FOCUS_PILLS_DURING"), L("CHESS_EVENTS_TOME_PASTILLAS_PARA_CONCENTRARME_EN"), L("CHESS_EVENTS_TOMEI_REME_DIO_PARA_FOCO")))
+          : X.out(T(L("CHESS_EVENTS_YOU_FAILED_A_RANDOM_DRUG"), L("CHESS_EVENTS_SALISTE_POSITIVO_EN_UN_CONTROL"), L("CHESS_EVENTS_VOCE_FOI_PEGO_NUM_ANTIDOPING")), { He: -10, H: -15, ban: 1 }, T(L("CHESS_EVENTS_I_GOT_SUSPENDED_FROM_CHESS"), L("CHESS_EVENTS_ME_SUSPENDIERON_DEL_AJEDREZ_POR"), L("CHESS_EVENTS_FUI_SUSPENSO_DO_XADREZ_POR")))],
+        [T(L("CHESS_EVENTS_STICK_TO_COFFEE"), L("CHESS_EVENTS_QUEDARTE_CON_EL_CAFE"), L("CHESS_EVENTS_FICAR_NO_CAFE")), (X) => X.out(T(L("CHESS_EVENTS_LOTS_OF_COFFEE_YOUR_HANDS"), L("CHESS_EVENTS_MUCHO_CAFE_TE_TEMBLABAN_LAS"), L("CHESS_EVENTS_MUITO_CAFE_SUAS_MA_OS")), { He: -2 }, T(L("CHESS_EVENTS_I_SURVIVED_A_LONG_CHESS"), L("CHESS_EVENTS_SOBREVIVI_A_UN_TORNEO_LARGO"), L("CHESS_EVENTS_SOBREVIVI_A_UM_TORNEIO_LONGO")))],
+        [T(L("CHESS_EVENTS_SLEEP_WELL_INSTEAD"), L("CHESS_EVENTS_MEJOR_DORMIR_BIEN"), L("CHESS_EVENTS_DORMIR_BEM")), (X) => X.out(T(L("CHESS_EVENTS_EIGHT_HOURS_OF_SLEEP_EVERY"), L("CHESS_EVENTS_OCHO_HORAS_DE_SUEN_O"), L("CHESS_EVENTS_OITO_HORAS_DE_SONO_TODA")), { He: 5, H: 3 }, T(L("CHESS_EVENTS_I_TURNED_DOWN_FOCUS_PILLS"), L("CHESS_EVENTS_RECHACE_LAS_PASTILLAS_Y_MEJOR"), L("CHESS_EVENTS_RECUSEI_OS_COMPRIMIDOS_E_DORMI")))],
       ],
     },
     // 16
     {
       id: "retire", icon: "emoji/1f474.png",
       when: (X) => X.age >= 45 && X.c.peak - (X.c.fide || 0) >= 120,
-      title: T("Time to Retire?", "¿Hora de retirarse?", "Hora de se aposentar?"),
-      lead: T("You've been playing worse every year. Maybe it's time to retire from competitive chess.", "Cada año juegas peor. Tal vez es hora de retirarte del ajedrez competitivo.", "Você joga pior a cada ano. Talvez seja hora de se aposentar do xadrez competitivo."),
+      title: T(L("CHESS_EVENTS_TIME_TO_RETIRE"), L("CHESS_EVENTS_HORA_DE_RETIRARSE"), L("CHESS_EVENTS_HORA_DE_SE_APOSENTAR")),
+      lead: T(L("CHESS_EVENTS_YOU_VE_BEEN_PLAYING_WORSE"), L("CHESS_EVENTS_CADA_AN_O_JUEGAS_PEOR"), L("CHESS_EVENTS_VOCE_JOGA_PIOR_A_CADA")),
       choices: [
-        [T("Retire with dignity", "Retirarte con dignidad", "Se aposentar com dignidade"), (X) => X.out(T("You played your farewell game in front of your family. Everyone stood up and clapped.", "Jugaste tu partida de despedida frente a tu familia. Todos se pararon a aplaudir.", "Você jogou sua partida de despedida na frente da família. Todos se levantaram para aplaudir."), { H: 15 }, T("I retired from competitive chess.", "Me retiré del ajedrez competitivo.", "Me aposentei do xadrez competitivo."))],
-        [T("Keep fighting", "Seguir peleando", "Continuar lutando"), (X) => X.out(T("Age is just a number. You booked three more tournaments.", "La edad es solo un número. Te inscribiste en tres torneos más.", "Idade é só um número. Você se inscreveu em mais três torneios."), { str: 15, H: 5 }, T("I refused to retire from chess.", "Me negué a retirarme del ajedrez.", "Me recusei a me aposentar do xadrez."))],
+        [T(L("FIGHTER_RETIRE_WITH_DIGNITY"), L("CHESS_EVENTS_RETIRARTE_CON_DIGNIDAD"), L("CHESS_EVENTS_SE_APOSENTAR_COM_DIGNIDADE")), (X) => X.out(T(L("CHESS_EVENTS_YOU_PLAYED_YOUR_FAREWELL_GAME"), L("CHESS_EVENTS_JUGASTE_TU_PARTIDA_DE_DESPEDIDA"), L("CHESS_EVENTS_VOCE_JOGOU_SUA_PARTIDA_DE")), { H: 15 }, T(L("CHESS_EVENTS_I_RETIRED_FROM_COMPETITIVE_CHESS"), L("CHESS_EVENTS_ME_RETIRE_DEL_AJEDREZ_COMPETITIVO"), L("CHESS_EVENTS_ME_APOSENTEI_DO_XADREZ_COMPETITIVO")))],
+        [T(L("CHESS_EVENTS_KEEP_FIGHTING"), L("CHESS_EVENTS_SEGUIR_PELEANDO"), L("CHESS_EVENTS_CONTINUAR_LUTANDO")), (X) => X.out(T(L("CHESS_EVENTS_AGE_IS_JUST_A_NUMBER"), L("CHESS_EVENTS_LA_EDAD_ES_SOLO_UN"), L("CHESS_EVENTS_IDADE_E_SO_UM_NU")), { str: 15, H: 5 }, T(L("CHESS_EVENTS_I_REFUSED_TO_RETIRE_FROM"), L("CHESS_EVENTS_ME_NEGUE_A_RETIRARME_DEL"), L("CHESS_EVENTS_ME_RECUSEI_A_ME_APOSENTAR")))],
       ],
     },
     // 17
     {
       id: "prodigy_simul", icon: "emoji/1f467.png",
       when: (X) => X.age >= 25 && X.title,
-      title: T("Little Prodigy", "Pequeño prodigio", "Pequeno prodígio"),
-      lead: T("A 9-year-old prodigy beat you during a simultaneous exhibition. The video is everywhere.", "Un prodigio de 9 años te ganó en una simultánea. El video está en todas partes.", "Um prodígio de 9 anos te venceu numa simultânea. O vídeo está em todo lugar."),
+      title: T(L("CHESS_EVENTS_LITTLE_PRODIGY"), L("CHESS_EVENTS_PEQUEN_O_PRODIGIO"), L("CHESS_EVENTS_PEQUENO_PRODI_GIO")),
+      lead: T(L("CHESS_EVENTS_A_9_YEAR_OLD_PRODIGY"), L("CHESS_EVENTS_UN_PRODIGIO_DE_9_AN"), L("CHESS_EVENTS_UM_PRODI_GIO_DE_9")),
       choices: [
-        [T("Laugh it off", "Tomarlo con humor", "Levar na esportiva"), (X) => X.out(T("You posted the clip yourself with a crying emoji. People loved it.", "Tú mismo subiste el clip con un emoji llorando. A la gente le encantó.", "Você mesmo postou o vídeo com um emoji chorando. O pessoal adorou."), { followers: 5000, H: 6 }, T("A 9-year-old beat me at chess and I laughed about it online.", "Un niño de 9 años me ganó al ajedrez y me reí de eso en redes.", "Uma criança de 9 anos me venceu no xadrez e eu ri disso nas redes."))],
-        [T("Offer to coach the kid", "Ofrecerte a entrenarlo", "Se oferecer para treinar a criança"), (X) => X.out(T("The parents said yes. You might be coaching a future champion.", "Los papás dijeron que sí. Puede que estés entrenando a un futuro campeón.", "Os pais aceitaram. Talvez você esteja treinando um futuro campeão."), { money: 4000, H: 8 }, T("I started coaching a 9-year-old chess prodigy.", "Empecé a entrenar a un prodigio de ajedrez de 9 años.", "Comecei a treinar um prodígio de xadrez de 9 anos."))],
-        [T("Demand a rematch", "Exigir la revancha", "Exigir revanche"), (X) => X.out(T("You won the rematch, but beating a child didn't look great.", "Ganaste la revancha, pero ganarle a un niño no se vio muy bien.", "Você venceu a revanche, mas vencer uma criança não pegou bem."), { H: -6, followers: -500 }, T("I demanded a rematch against a 9-year-old.", "Le exigí la revancha a un niño de 9 años.", "Exigi revanche contra uma criança de 9 anos."))],
+        [T(L("MILEV_GENERAL_LAUGH_IT_OFF"), L("CHESS_EVENTS_TOMARLO_CON_HUMOR"), L("CHESS_EVENTS_LEVAR_NA_ESPORTIVA")), (X) => X.out(T(L("CHESS_EVENTS_YOU_POSTED_THE_CLIP_YOURSELF"), L("CHESS_EVENTS_TU_MISMO_SUBISTE_EL_CLIP"), L("CHESS_EVENTS_VOCE_MESMO_POSTOU_O_VI")), { followers: 5000, H: 6 }, T(L("CHESS_EVENTS_A_9_YEAR_OLD_BEAT"), L("CHESS_EVENTS_UN_NIN_O_DE_9"), L("CHESS_EVENTS_UMA_CRIANC_A_DE_9")))],
+        [T(L("CHESS_EVENTS_OFFER_TO_COACH_THE_KID"), L("CHESS_EVENTS_OFRECERTE_A_ENTRENARLO"), L("CHESS_EVENTS_SE_OFERECER_PARA_TREINAR_A")), (X) => X.out(T(L("CHESS_EVENTS_THE_PARENTS_SAID_YES_YOU"), L("CHESS_EVENTS_LOS_PAPA_S_DIJERON_QUE"), L("CHESS_EVENTS_OS_PAIS_ACEITARAM_TALVEZ_VOCE")), { money: 4000, H: 8 }, T(L("CHESS_EVENTS_I_STARTED_COACHING_A_9"), L("CHESS_EVENTS_EMPECE_A_ENTRENAR_A_UN"), L("CHESS_EVENTS_COMECEI_A_TREINAR_UM_PRODI")))],
+        [T(L("CHESS_EVENTS_DEMAND_A_REMATCH"), L("CHESS_EVENTS_EXIGIR_LA_REVANCHA"), L("CHESS_EVENTS_EXIGIR_REVANCHE")), (X) => X.out(T(L("CHESS_EVENTS_YOU_WON_THE_REMATCH_BUT"), L("CHESS_EVENTS_GANASTE_LA_REVANCHA_PERO_GANARLE"), L("CHESS_EVENTS_VOCE_VENCEU_A_REVANCHE_MAS")), { H: -6, followers: -500 }, T(L("CHESS_EVENTS_I_DEMANDED_A_REMATCH_AGAINST"), L("CHESS_EVENTS_LE_EXIGI_LA_REVANCHA_A"), L("CHESS_EVENTS_EXIGI_REVANCHE_CONTRA_UMA_CRIANC")))],
       ],
     },
     // 18
     {
       id: "book_deal", icon: "emoji/1f4d6.png", once: true,
       when: (X) => X.age >= 22 && (X.title === "IM" || X.title === "GM" || X.c.followers >= 30000),
-      title: T("Book Deal", "Contrato de libro", "Contrato de livro"),
-      lead: T("A publisher wants you to write a chess book.", "Una editorial quiere que escribas un libro de ajedrez.", "Uma editora quer que você escreva um livro de xadrez."),
+      title: T(L("CHESS_EVENTS_BOOK_DEAL"), L("CHESS_EVENTS_CONTRATO_DE_LIBRO"), L("CHESS_EVENTS_CONTRATO_DE_LIVRO")),
+      lead: T(L("CHESS_EVENTS_A_PUBLISHER_WANTS_YOU_TO"), L("CHESS_EVENTS_UNA_EDITORIAL_QUIERE_QUE_ESCRIBAS"), L("CHESS_EVENTS_UMA_EDITORA_QUER_QUE_VOCE")),
       choices: [
-        [T("Write it", "Escribirlo", "Escrever"), (X) => X.out(T("It took a year, but your book is out. Chess players love it.", "Te tomó un año, pero tu libro ya salió. A los ajedrecistas les encanta.", "Levou um ano, mas seu livro saiu. Os enxadristas adoraram."), { money: 18000, S: 4, H: 8 }, T("I wrote a chess book.", "Escribí un libro de ajedrez.", "Escrevi um livro de xadrez."))],
-        [T("Decline", "Rechazar", "Recusar"), (X) => X.out(T("You'd rather play than write about playing.", "Prefieres jugar que escribir sobre jugar.", "Você prefere jogar a escrever sobre jogar."), {}, T("I turned down a chess book deal.", "Rechacé un contrato para escribir un libro de ajedrez.", "Recusei um contrato de livro de xadrez."))],
+        [T(L("CHESS_EVENTS_WRITE_IT"), FL_I18N.L("CHESS_EVENTS_ESCRIBIRLO"), FL_I18N.L("CHESS_EVENTS_ESCREVER")), (X) => X.out(T(L("CHESS_EVENTS_IT_TOOK_A_YEAR_BUT"), L("CHESS_EVENTS_TE_TOMO_UN_AN_O"), L("CHESS_EVENTS_LEVOU_UM_ANO_MAS_SEU")), { money: 18000, S: 4, H: 8 }, T(L("CHESS_EVENTS_I_WROTE_A_CHESS_BOOK"), L("CHESS_EVENTS_ESCRIBI_UN_LIBRO_DE_AJEDREZ"), L("CHESS_EVENTS_ESCREVI_UM_LIVRO_DE_XADREZ")))],
+        [T(FL_I18N.L("MILEV_GREENBERETS_DECLINE"), FL_I18N.L("CHESS_EVENTS_RECHAZAR"), FL_I18N.L("ARMS_EVENTS_RECUSAR")), (X) => X.out(T(L("CHESS_EVENTS_YOU_D_RATHER_PLAY_THAN"), L("CHESS_EVENTS_PREFIERES_JUGAR_QUE_ESCRIBIR_SOBRE"), L("CHESS_EVENTS_VOCE_PREFERE_JOGAR_A_ESCREVER")), {}, T(L("CHESS_EVENTS_I_TURNED_DOWN_A_CHESS_3"), L("CHESS_EVENTS_RECHACE_UN_CONTRATO_PARA_ESCRIBIR"), L("CHESS_EVENTS_RECUSEI_UM_CONTRATO_DE_LIVRO")))],
       ],
     },
     // 19
     {
       id: "simul_school", icon: "emoji/1f3eb.png",
       when: (X) => X.title && X.age >= 18,
-      title: T("School Exhibition", "Exhibición en una escuela", "Exibição numa escola"),
-      lead: T("A school invites you to play a simultaneous exhibition against 20 kids at once.", "Una escuela te invita a jugar una simultánea contra 20 niños a la vez.", "Uma escola te convida para jogar uma simultânea contra 20 crianças ao mesmo tempo."),
+      title: T(L("CHESS_EVENTS_SCHOOL_EXHIBITION"), L("CHESS_EVENTS_EXHIBICIO_N_EN_UNA_ESCUELA"), L("CHESS_EVENTS_EXIBIC_A_O_NUMA_ESCOLA")),
+      lead: T(L("CHESS_EVENTS_A_SCHOOL_INVITES_YOU_TO"), L("CHESS_EVENTS_UNA_ESCUELA_TE_INVITA_A"), L("CHESS_EVENTS_UMA_ESCOLA_TE_CONVIDA_PARA")),
       choices: [
-        [T("Accept", "Aceptar", "Aceitar"), (X) => X.out(T("You won 19 games and let the shyest kid get a draw. Best day ever.", "Ganaste 19 partidas y dejaste que el niño más tímido sacara tablas. El mejor día.", "Você venceu 19 partidas e deixou a criança mais tímida empatar. Melhor dia."), { money: 600, H: 12, followers: 600 }, T("I played a chess exhibition against 20 kids at a school.", "Jugué una simultánea contra 20 niños en una escuela.", "Joguei uma simultânea contra 20 crianças numa escola."))],
-        [T("Decline", "Rechazar", "Recusar"), (X) => X.out(T("You were too busy this week.", "Estabas muy ocupado esa semana.", "Você estava muito ocupado nessa semana."), {}, T("I turned down a school chess exhibition.", "Rechacé una exhibición de ajedrez en una escuela.", "Recusei uma exibição de xadrez numa escola."))],
+        [T(FL_I18N.L("MILEV_RANGERS_ACCEPT"), FL_I18N.L("CHESS_EVENTS_ACEPTAR"), FL_I18N.L("CHESS_EVENTS_ACEITAR")), (X) => X.out(T(L("CHESS_EVENTS_YOU_WON_19_GAMES_AND"), L("CHESS_EVENTS_GANASTE_19_PARTIDAS_Y_DEJASTE"), L("CHESS_EVENTS_VOCE_VENCEU_19_PARTIDAS_E")), { money: 600, H: 12, followers: 600 }, T(L("CHESS_EVENTS_I_PLAYED_A_CHESS_EXHIBITION"), L("CHESS_EVENTS_JUGUE_UNA_SIMULTA_NEA_CONTRA"), L("CHESS_EVENTS_JOGUEI_UMA_SIMULTA_NEA_CONTRA")))],
+        [T(FL_I18N.L("MILEV_GREENBERETS_DECLINE"), FL_I18N.L("CHESS_EVENTS_RECHAZAR"), FL_I18N.L("ARMS_EVENTS_RECUSAR")), (X) => X.out(T(L("CHESS_EVENTS_YOU_WERE_TOO_BUSY_THIS"), L("CHESS_EVENTS_ESTABAS_MUY_OCUPADO_ESA_SEMANA"), L("CHESS_EVENTS_VOCE_ESTAVA_MUITO_OCUPADO_NESSA")), {}, T(L("CHESS_EVENTS_I_TURNED_DOWN_A_SCHOOL"), L("CHESS_EVENTS_RECHACE_UNA_EXHIBICIO_N_DE"), L("CHESS_EVENTS_RECUSEI_UMA_EXIBIC_A_O")))],
       ],
     },
     // 20
     {
       id: "park_hustler", icon: "emoji/1f333.png",
       when: (X) => X.age >= 12,
-      title: T("Park Hustler", "El estafador del parque", "O malandro da praça"),
-      lead: T("A chess hustler in the park challenges you to a blitz game for $20.", "Un tahúr del ajedrez en el parque te reta a una partida de blitz por $20.", "Um malandro do xadrez na praça te desafia para um blitz valendo $20."),
+      title: T(L("CHESS_EVENTS_PARK_HUSTLER"), L("CHESS_EVENTS_EL_ESTAFADOR_DEL_PARQUE"), L("CHESS_EVENTS_O_MALANDRO_DA_PRAC_A")),
+      lead: T(L("CHESS_EVENTS_A_CHESS_HUSTLER_IN_THE"), L("CHESS_EVENTS_UN_TAHU_R_DEL_AJEDREZ"), L("CHESS_EVENTS_UM_MALANDRO_DO_XADREZ_NA")),
       choices: [
-        [T("Play him", "Jugarle", "Jogar"), (X) => X.beats(1850)
-          ? X.out(T("You took his money and his pride. He wants a rematch tomorrow.", "Le quitaste la plata y el orgullo. Quiere la revancha mañana.", "Você levou o dinheiro e o orgulho dele. Ele quer revanche amanhã."), { money: 20, H: 6 }, T("I beat a chess hustler in the park.", "Le gané a un tahúr del ajedrez en el parque.", "Venci um malandro do xadrez na praça."))
-          : X.out(T("He talked trash the whole game and beat you. Classic hustler.", "Te habló basura toda la partida y te ganó. Típico tahúr.", "Ele provocou a partida inteira e te venceu. Malandro clássico."), { money: -20, H: -4 }, T("A chess hustler in the park took my money.", "Un tahúr del ajedrez en el parque me sacó la plata.", "Um malandro do xadrez na praça levou meu dinheiro."))],
-        [T("Walk away", "Seguir caminando", "Ir embora"), (X) => X.out(T("You kept walking. He called you chicken.", "Seguiste caminando. Te gritó gallina.", "Você seguiu andando. Ele te chamou de frouxo."), {}, T("I ignored a chess hustler in the park.", "Ignoré a un tahúr del ajedrez en el parque.", "Ignorei um malandro do xadrez na praça."))],
+        [T(L("CHESS_EVENTS_PLAY_HIM"), FL_I18N.L("CHESS_EVENTS_JUGARLE"), FL_I18N.L("CHESS_EVENTS_JOGAR")), (X) => X.beats(1850)
+          ? X.out(T(L("CHESS_EVENTS_YOU_TOOK_HIS_MONEY_AND"), L("CHESS_EVENTS_LE_QUITASTE_LA_PLATA_Y"), L("CHESS_EVENTS_VOCE_LEVOU_O_DINHEIRO_E")), { money: 20, H: 6 }, T(L("CHESS_EVENTS_I_BEAT_A_CHESS_HUSTLER"), L("CHESS_EVENTS_LE_GANE_A_UN_TAHU"), L("CHESS_EVENTS_VENCI_UM_MALANDRO_DO_XADREZ")))
+          : X.out(T(L("CHESS_EVENTS_HE_TALKED_TRASH_THE_WHOLE"), L("CHESS_EVENTS_TE_HABLO_BASURA_TODA_LA"), L("CHESS_EVENTS_ELE_PROVOCOU_A_PARTIDA_INTEIRA")), { money: -20, H: -4 }, T(L("CHESS_EVENTS_A_CHESS_HUSTLER_IN_THE_2"), L("CHESS_EVENTS_UN_TAHU_R_DEL_AJEDREZ_2"), L("CHESS_EVENTS_UM_MALANDRO_DO_XADREZ_NA_2")))],
+        [T(L("MILEV_GREENBERETS_WALK_AWAY"), L("CHESS_EVENTS_SEGUIR_CAMINANDO"), L("ARMS_EVENTS_IR_EMBORA")), (X) => X.out(T(L("CHESS_EVENTS_YOU_KEPT_WALKING_HE_CALLED"), L("CHESS_EVENTS_SEGUISTE_CAMINANDO_TE_GRITO_GALLINA"), L("CHESS_EVENTS_VOCE_SEGUIU_ANDANDO_ELE_TE")), {}, T(L("CHESS_EVENTS_I_IGNORED_A_CHESS_HUSTLER"), L("CHESS_EVENTS_IGNORE_A_UN_TAHU_R"), L("CHESS_EVENTS_IGNOREI_UM_MALANDRO_DO_XADREZ")))],
       ],
     },
     // 21
     {
       id: "rich_bet", icon: "emoji/1f3b2.png",
       when: (X) => X.age >= 18 && X.fide >= 1500,
-      title: T("Big Bet", "Apuesta grande", "Aposta alta"),
-      lead: T("A rich guy at your chess club bets $1,000 that he can beat you.", "Un tipo con plata de tu club apuesta $1,000 a que te gana.", "Um ricaço do seu clube aposta $1.000 que consegue te vencer."),
+      title: T(L("CHESS_EVENTS_BIG_BET"), L("CHESS_EVENTS_APUESTA_GRANDE"), L("CHESS_EVENTS_APOSTA_ALTA")),
+      lead: T(L("CHESS_EVENTS_A_RICH_GUY_AT_YOUR"), L("CHESS_EVENTS_UN_TIPO_CON_PLATA_DE"), L("CHESS_EVENTS_UM_RICAC_O_DO_SEU")),
       choices: [
-        [T("Take the bet", "Aceptar la apuesta", "Aceitar a aposta"), (X) => X.beats(1650)
-          ? X.out(T("Easy money. He paid up with a smile.", "Plata fácil. Te pagó sonriendo.", "Dinheiro fácil. Ele pagou sorrindo."), { money: 1000, H: 6 }, T("I won a $1,000 chess bet.", "Gané una apuesta de ajedrez de $1,000.", "Ganhei uma aposta de xadrez de $1.000."))
-          : X.out(T("He was way better than he looked. Ouch.", "Era mucho mejor de lo que parecía. Auch.", "Ele era bem melhor do que parecia. Ai."), { money: -1000, H: -8 }, T("I lost a $1,000 chess bet.", "Perdí una apuesta de ajedrez de $1,000.", "Perdi uma aposta de xadrez de $1.000."))],
-        [T("Decline", "Rechazar", "Recusar"), (X) => X.out(T("You don't gamble on chess.", "Tú no apuestas en el ajedrez.", "Você não aposta no xadrez."), {}, T("I turned down a chess bet.", "Rechacé una apuesta de ajedrez.", "Recusei uma aposta de xadrez."))],
+        [T(L("MILEV_DELTA_TAKE_THE_BET"), L("CHESS_EVENTS_ACEPTAR_LA_APUESTA"), L("CHESS_EVENTS_ACEITAR_A_APOSTA")), (X) => X.beats(1650)
+          ? X.out(T(L("CHESS_EVENTS_EASY_MONEY_HE_PAID_UP"), L("CHESS_EVENTS_PLATA_FA_CIL_TE_PAGO"), L("CHESS_EVENTS_DINHEIRO_FA_CIL_ELE_PAGOU")), { money: 1000, H: 6 }, T(L("CHESS_EVENTS_I_WON_A_1_000"), L("CHESS_EVENTS_GANE_UNA_APUESTA_DE_AJEDREZ"), L("CHESS_EVENTS_GANHEI_UMA_APOSTA_DE_XADREZ")))
+          : X.out(T(L("CHESS_EVENTS_HE_WAS_WAY_BETTER_THAN"), L("CHESS_EVENTS_ERA_MUCHO_MEJOR_DE_LO"), L("CHESS_EVENTS_ELE_ERA_BEM_MELHOR_DO")), { money: -1000, H: -8 }, T(L("CHESS_EVENTS_I_LOST_A_1_000"), L("CHESS_EVENTS_PERDI_UNA_APUESTA_DE_AJEDREZ"), L("CHESS_EVENTS_PERDI_UMA_APOSTA_DE_XADREZ")))],
+        [T(FL_I18N.L("MILEV_GREENBERETS_DECLINE"), FL_I18N.L("CHESS_EVENTS_RECHAZAR"), FL_I18N.L("ARMS_EVENTS_RECUSAR")), (X) => X.out(T(L("CHESS_EVENTS_YOU_DON_T_GAMBLE_ON"), L("CHESS_EVENTS_TU_NO_APUESTAS_EN_EL"), L("CHESS_EVENTS_VOCE_NA_O_APOSTA_NO")), {}, T(L("CHESS_EVENTS_I_TURNED_DOWN_A_CHESS_4"), L("CHESS_EVENTS_RECHACE_UNA_APUESTA_DE_AJEDREZ"), L("CHESS_EVENTS_RECUSEI_UMA_APOSTA_DE_XADREZ")))],
       ],
     },
     // 22
     {
       id: "opening_named", icon: "emoji/2b50.png", once: true,
       when: (X) => X.title === "GM" && X.age >= 24,
-      title: T("Your Own Opening", "Tu propia apertura", "Sua própria abertura"),
-      lead: T("A new opening line you played so often is now officially named after you.", "Una línea de apertura que jugaste tantas veces ahora lleva oficialmente tu nombre.", "Uma linha de abertura que você jogou tantas vezes agora leva oficialmente o seu nome."),
+      title: T(L("CHESS_EVENTS_YOUR_OWN_OPENING"), L("CHESS_EVENTS_TU_PROPIA_APERTURA"), L("CHESS_EVENTS_SUA_PRO_PRIA_ABERTURA")),
+      lead: T(L("CHESS_EVENTS_A_NEW_OPENING_LINE_YOU"), L("CHESS_EVENTS_UNA_LI_NEA_DE_APERTURA"), L("CHESS_EVENTS_UMA_LINHA_DE_ABERTURA_QUE")),
       choices: [
-        [T("Thank the chess world", "Agradecerle al mundo del ajedrez", "Agradecer ao mundo do xadrez"), (X) => X.out(T("Your name will live forever in opening books.", "Tu nombre va a vivir para siempre en los libros de aperturas.", "Seu nome vai viver para sempre nos livros de aberturas."), { H: 20, followers: 4000 }, T("A chess opening was named after me.", "Le pusieron mi nombre a una apertura de ajedrez.", "Uma abertura de xadrez ganhou o meu nome."))],
-        [T("Brag about it", "Presumirlo", "Se gabar"), (X) => X.out(T("You made it your whole personality. Your friends are tired of hearing it.", "Lo convertiste en toda tu personalidad. Tus amigos ya están cansados de oírlo.", "Isso virou toda a sua personalidade. Seus amigos já cansaram de ouvir."), { H: 15, followers: 6000 }, T("A chess opening was named after me and I won't stop talking about it.", "Le pusieron mi nombre a una apertura y no dejo de hablar de eso.", "Uma abertura ganhou o meu nome e eu não paro de falar disso."))],
+        [T(L("CHESS_EVENTS_THANK_THE_CHESS_WORLD"), L("CHESS_EVENTS_AGRADECERLE_AL_MUNDO_DEL_AJEDREZ"), L("CHESS_EVENTS_AGRADECER_AO_MUNDO_DO_XADREZ")), (X) => X.out(T(L("CHESS_EVENTS_YOUR_NAME_WILL_LIVE_FOREVER"), L("CHESS_EVENTS_TU_NOMBRE_VA_A_VIVIR"), L("CHESS_EVENTS_SEU_NOME_VAI_VIVER_PARA")), { H: 20, followers: 4000 }, T(L("CHESS_EVENTS_A_CHESS_OPENING_WAS_NAMED"), L("CHESS_EVENTS_LE_PUSIERON_MI_NOMBRE_A"), L("CHESS_EVENTS_UMA_ABERTURA_DE_XADREZ_GANHOU")))],
+        [T(L("CHESS_EVENTS_BRAG_ABOUT_IT"), FL_I18N.L("CHESS_EVENTS_PRESUMIRLO"), L("CHESS_EVENTS_SE_GABAR")), (X) => X.out(T(L("CHESS_EVENTS_YOU_MADE_IT_YOUR_WHOLE"), L("CHESS_EVENTS_LO_CONVERTISTE_EN_TODA_TU"), L("CHESS_EVENTS_ISSO_VIROU_TODA_A_SUA")), { H: 15, followers: 6000 }, T(L("CHESS_EVENTS_A_CHESS_OPENING_WAS_NAMED_2"), L("CHESS_EVENTS_LE_PUSIERON_MI_NOMBRE_A_2"), L("CHESS_EVENTS_UMA_ABERTURA_GANHOU_O_MEU")))],
       ],
     },
     // 23
@@ -321,95 +321,95 @@
       id: "trolls", icon: "emoji/1f47a.png",
       // es sobre el chat de tu stream: hace falta haber streameado este año
       when: (X) => X.c.followers >= 1500 && X.yr.stream > 0,
-      title: T("Stream Trolls", "Trolls en el stream", "Trolls na live"),
-      lead: T("Trolls are spamming your stream chat and calling you a fraud.", "Unos trolls están llenando el chat de tu stream y diciendo que eres un fraude.", "Uns trolls estão lotando o chat da sua live e te chamando de fraude."),
+      title: T(L("CHESS_EVENTS_STREAM_TROLLS"), L("CHESS_EVENTS_TROLLS_EN_EL_STREAM"), L("CHESS_EVENTS_TROLLS_NA_LIVE")),
+      lead: T(L("CHESS_EVENTS_TROLLS_ARE_SPAMMING_YOUR_STREAM"), L("CHESS_EVENTS_UNOS_TROLLS_ESTA_N_LLENANDO"), L("CHESS_EVENTS_UNS_TROLLS_ESTA_O_LOTANDO")),
       choices: [
-        [T("Ban them all", "Banearlos a todos", "Banir todos"), (X) => X.out(T("Clean chat, happy viewers.", "Chat limpio, espectadores contentos.", "Chat limpo, espectadores felizes."), { H: 3 }, T("I banned trolls from my chess stream.", "Baneé a los trolls de mi stream de ajedrez.", "Bani os trolls da minha live de xadrez."))],
-        [T("Roast them back", "Devolverles la burla", "Zoar de volta"), (X) => X.out(T("You roasted them so hard the clip went viral.", "Te burlaste tan fuerte de ellos que el clip se hizo viral.", "Você zoou tanto que o clipe viralizou."), { followers: 4000, H: 6 }, T("I roasted trolls on my chess stream and it went viral.", "Me burlé de los trolls en mi stream y se hizo viral.", "Zoei os trolls na minha live e viralizou."))],
-        [T("Ignore them", "Ignorarlos", "Ignorar"), (X) => X.out(T("You ignored them, but it still got under your skin.", "Los ignoraste, pero igual te afectó.", "Você ignorou, mas mesmo assim te afetou."), { H: -6 }, T("Trolls ruined my chess stream.", "Los trolls me arruinaron el stream de ajedrez.", "Os trolls estragaram minha live de xadrez."))],
+        [T(L("CHESS_EVENTS_BAN_THEM_ALL"), L("CHESS_EVENTS_BANEARLOS_A_TODOS"), L("CHESS_EVENTS_BANIR_TODOS")), (X) => X.out(T(L("CHESS_EVENTS_CLEAN_CHAT_HAPPY_VIEWERS"), L("CHESS_EVENTS_CHAT_LIMPIO_ESPECTADORES_CONTENTOS"), L("CHESS_EVENTS_CHAT_LIMPO_ESPECTADORES_FELIZES")), { H: 3 }, T(L("CHESS_EVENTS_I_BANNED_TROLLS_FROM_MY"), L("CHESS_EVENTS_BANEE_A_LOS_TROLLS_DE"), L("CHESS_EVENTS_BANI_OS_TROLLS_DA_MINHA")))],
+        [T(L("ACTING_ROAST_THEM_BACK"), L("CHESS_EVENTS_DEVOLVERLES_LA_BURLA"), L("CHESS_EVENTS_ZOAR_DE_VOLTA")), (X) => X.out(T(L("CHESS_EVENTS_YOU_ROASTED_THEM_SO_HARD"), L("CHESS_EVENTS_TE_BURLASTE_TAN_FUERTE_DE"), L("CHESS_EVENTS_VOCE_ZOOU_TANTO_QUE_O")), { followers: 4000, H: 6 }, T(L("CHESS_EVENTS_I_ROASTED_TROLLS_ON_MY"), L("CHESS_EVENTS_ME_BURLE_DE_LOS_TROLLS"), L("CHESS_EVENTS_ZOEI_OS_TROLLS_NA_MINHA")))],
+        [T(L("KID_EVENTS_IGNORE_THEM"), FL_I18N.L("CHESS_EVENTS_IGNORARLOS"), FL_I18N.L("ARMS_EVENTS_IGNORAR")), (X) => X.out(T(L("CHESS_EVENTS_YOU_IGNORED_THEM_BUT_IT"), L("CHESS_EVENTS_LOS_IGNORASTE_PERO_IGUAL_TE"), L("CHESS_EVENTS_VOCE_IGNOROU_MAS_MESMO_ASSIM")), { H: -6 }, T(L("CHESS_EVENTS_TROLLS_RUINED_MY_CHESS_STREAM"), L("CHESS_EVENTS_LOS_TROLLS_ME_ARRUINARON_EL"), L("CHESS_EVENTS_OS_TROLLS_ESTRAGARAM_MINHA_LIVE")))],
       ],
     },
     // 24
     {
       id: "commentator", icon: "emoji/1f3a4.png",
       when: (X) => X.age >= 20 && (X.title === "IM" || X.title === "GM" || X.c.followers >= 20000),
-      title: T("Commentator Gig", "Trabajo de comentarista", "Trabalho de comentarista"),
-      lead: T("A big tournament wants you as a live commentator.", "Un torneo importante te quiere como comentarista en vivo.", "Um grande torneio quer você como comentarista ao vivo."),
+      title: T(L("CHESS_EVENTS_COMMENTATOR_GIG"), L("CHESS_EVENTS_TRABAJO_DE_COMENTARISTA"), L("CHESS_EVENTS_TRABALHO_DE_COMENTARISTA")),
+      lead: T(L("CHESS_EVENTS_A_BIG_TOURNAMENT_WANTS_YOU"), L("CHESS_EVENTS_UN_TORNEO_IMPORTANTE_TE_QUIERE"), L("CHESS_EVENTS_UM_GRANDE_TORNEIO_QUER_VOCE")),
       choices: [
-        [T("Accept", "Aceptar", "Aceitar"), (X) => X.out(T("You were funny and sharp on air. They already want you back next year.", "Estuviste chistoso y certero en vivo. Ya te quieren de vuelta el año que viene.", "Você foi engraçado e afiado ao vivo. Já querem você de volta no ano que vem."), { money: 6000, followers: 5000, H: 8 }, T("I worked as a live chess commentator.", "Trabajé como comentarista de ajedrez en vivo.", "Trabalhei como comentarista de xadrez ao vivo."))],
-        [T("Decline", "Rechazar", "Recusar"), (X) => X.out(T("You'd rather be the one playing.", "Prefieres ser tú el que juega.", "Você prefere ser quem joga."), {}, T("I turned down a chess commentator job.", "Rechacé un trabajo de comentarista de ajedrez.", "Recusei um trabalho de comentarista de xadrez."))],
+        [T(FL_I18N.L("MILEV_RANGERS_ACCEPT"), FL_I18N.L("CHESS_EVENTS_ACEPTAR"), FL_I18N.L("CHESS_EVENTS_ACEITAR")), (X) => X.out(T(L("CHESS_EVENTS_YOU_WERE_FUNNY_AND_SHARP"), L("CHESS_EVENTS_ESTUVISTE_CHISTOSO_Y_CERTERO_EN"), L("CHESS_EVENTS_VOCE_FOI_ENGRAC_ADO_E")), { money: 6000, followers: 5000, H: 8 }, T(L("CHESS_EVENTS_I_WORKED_AS_A_LIVE"), L("CHESS_EVENTS_TRABAJE_COMO_COMENTARISTA_DE_AJEDREZ"), L("CHESS_EVENTS_TRABALHEI_COMO_COMENTARISTA_DE_XADREZ")))],
+        [T(FL_I18N.L("MILEV_GREENBERETS_DECLINE"), FL_I18N.L("CHESS_EVENTS_RECHAZAR"), FL_I18N.L("ARMS_EVENTS_RECUSAR")), (X) => X.out(T(L("CHESS_EVENTS_YOU_D_RATHER_BE_THE"), L("CHESS_EVENTS_PREFIERES_SER_TU_EL_QUE"), L("CHESS_EVENTS_VOCE_PREFERE_SER_QUEM_JOGA")), {}, T(L("CHESS_EVENTS_I_TURNED_DOWN_A_CHESS_5"), L("CHESS_EVENTS_RECHACE_UN_TRABAJO_DE_COMENTARISTA"), L("CHESS_EVENTS_RECUSEI_UM_TRABALHO_DE_COMENTARISTA")))],
       ],
     },
     // 25
     {
       id: "olympiad", icon: "emoji/1f3c5.png",
       when: (X) => X.fide >= 2350 && X.age >= 15,
-      title: T("Chess Olympiad", "Olimpiada de Ajedrez", "Olimpíada de Xadrez"),
-      lead: T("Your national federation selected you for the Chess Olympiad team.", "Tu federación nacional te seleccionó para el equipo de la Olimpiada de Ajedrez.", "Sua federação nacional te convocou para o time da Olimpíada de Xadrez."),
+      title: T(L("CHESS_EVENTS_CHESS_OLYMPIAD"), L("CHESS_EVENTS_OLIMPIADA_DE_AJEDREZ"), L("CHESS_EVENTS_OLIMPI_ADA_DE_XADREZ")),
+      lead: T(L("CHESS_EVENTS_YOUR_NATIONAL_FEDERATION_SELECTED_YOU"), L("CHESS_EVENTS_TU_FEDERACIO_N_NACIONAL_TE"), L("CHESS_EVENTS_SUA_FEDERAC_A_O_NACIONAL")),
       choices: [
-        [T("Represent your country", "Representar a tu país", "Representar o seu país"), (X) => X.beats(X.fide)
-          ? X.out(T("You scored great on your board and your country celebrated.", "Hiciste un gran resultado en tu tablero y tu país lo celebró.", "Você fez um ótimo resultado no seu tabuleiro e o país comemorou."), { fide: 15, H: 15, followers: 3000 }, T("I represented my country at the Chess Olympiad.", "Representé a mi país en la Olimpiada de Ajedrez.", "Representei meu país na Olimpíada de Xadrez."))
-          : X.out(T("A tough event, but wearing your country's colors was special.", "Fue un torneo difícil, pero llevar los colores de tu país fue especial.", "Foi um torneio difícil, mas vestir as cores do seu país foi especial."), { fide: -8, H: 8 }, T("I represented my country at the Chess Olympiad.", "Representé a mi país en la Olimpiada de Ajedrez.", "Representei meu país na Olimpíada de Xadrez."))],
-        [T("Decline", "Rechazar", "Recusar"), (X) => X.out(T("The federation was not happy with you.", "La federación no quedó nada contenta contigo.", "A federação não ficou nada feliz com você."), { H: -5 }, T("I turned down a spot on my country's Olympiad team.", "Rechacé un lugar en el equipo olímpico de mi país.", "Recusei uma vaga no time olímpico do meu país."))],
+        [T(L("CHESS_EVENTS_REPRESENT_YOUR_COUNTRY"), L("CHESS_EVENTS_REPRESENTAR_A_TU_PAI_S"), L("CHESS_EVENTS_REPRESENTAR_O_SEU_PAI_S")), (X) => X.beats(X.fide)
+          ? X.out(T(L("CHESS_EVENTS_YOU_SCORED_GREAT_ON_YOUR"), L("CHESS_EVENTS_HICISTE_UN_GRAN_RESULTADO_EN"), L("CHESS_EVENTS_VOCE_FEZ_UM_O_TIMO")), { fide: 15, H: 15, followers: 3000 }, T(L("CHESS_EVENTS_I_REPRESENTED_MY_COUNTRY_AT"), L("CHESS_EVENTS_REPRESENTE_A_MI_PAI_S"), L("CHESS_EVENTS_REPRESENTEI_MEU_PAI_S_NA")))
+          : X.out(T(L("CHESS_EVENTS_A_TOUGH_EVENT_BUT_WEARING"), L("CHESS_EVENTS_FUE_UN_TORNEO_DIFI_CIL"), L("CHESS_EVENTS_FOI_UM_TORNEIO_DIFI_CIL")), { fide: -8, H: 8 }, T(L("CHESS_EVENTS_I_REPRESENTED_MY_COUNTRY_AT"), L("CHESS_EVENTS_REPRESENTE_A_MI_PAI_S"), L("CHESS_EVENTS_REPRESENTEI_MEU_PAI_S_NA")))],
+        [T(FL_I18N.L("MILEV_GREENBERETS_DECLINE"), FL_I18N.L("CHESS_EVENTS_RECHAZAR"), FL_I18N.L("ARMS_EVENTS_RECUSAR")), (X) => X.out(T(L("CHESS_EVENTS_THE_FEDERATION_WAS_NOT_HAPPY"), L("CHESS_EVENTS_LA_FEDERACIO_N_NO_QUEDO"), L("CHESS_EVENTS_A_FEDERAC_A_O_NA")), { H: -5 }, T(L("CHESS_EVENTS_I_TURNED_DOWN_A_SPOT"), L("CHESS_EVENTS_RECHACE_UN_LUGAR_EN_EL"), L("CHESS_EVENTS_RECUSEI_UMA_VAGA_NO_TIME")))],
       ],
     },
     // 26
     {
       id: "club_closing", icon: "emoji/1f3e0.png",
       when: (X) => X.age >= 10 && X.age <= 30 && (X.yr.tourneys > 0 || X.yr.train > 0),
-      title: T("Club in Trouble", "El club en problemas", "Clube em apuros"),
-      lead: T("Your local chess club is about to close because it can't pay the rent.", "Tu club de ajedrez local está por cerrar porque no puede pagar el alquiler.", "Seu clube de xadrez local está para fechar porque não consegue pagar o aluguel."),
+      title: T(L("CHESS_EVENTS_CLUB_IN_TROUBLE"), L("CHESS_EVENTS_EL_CLUB_EN_PROBLEMAS"), L("CHESS_EVENTS_CLUBE_EM_APUROS")),
+      lead: T(L("CHESS_EVENTS_YOUR_LOCAL_CHESS_CLUB_IS"), L("CHESS_EVENTS_TU_CLUB_DE_AJEDREZ_LOCAL"), L("CHESS_EVENTS_SEU_CLUBE_DE_XADREZ_LOCAL")),
       choices: [
-        [T("Donate money", "Donar dinero", "Doar dinheiro"), (X) => X.out(T("You saved the club. They hung your photo on the wall.", "Salvaste el club. Colgaron tu foto en la pared.", "Você salvou o clube. Penduraram sua foto na parede."), { money: -1500, H: 12 }, T("I donated money to save my chess club.", "Doné dinero para salvar mi club de ajedrez.", "Doei dinheiro para salvar meu clube de xadrez."))],
-        [T("Organize a fundraiser tournament", "Organizar un torneo benéfico", "Organizar um torneio beneficente"), (X) => X.out(T("Half the city showed up. The club is saved.", "Llegó media ciudad. El club se salvó.", "Meia cidade apareceu. O clube está salvo."), { H: 10, followers: 1200 }, T("I organized a tournament to save my chess club.", "Organicé un torneo para salvar mi club de ajedrez.", "Organizei um torneio para salvar meu clube de xadrez."))],
-        [T("Let it go", "Dejarlo ir", "Deixar para lá"), (X) => X.out(T("The club closed. It's not the same playing at home.", "El club cerró. No es lo mismo jugar en casa.", "O clube fechou. Não é a mesma coisa jogar em casa."), { H: -8 }, T("My chess club closed down.", "Mi club de ajedrez cerró.", "Meu clube de xadrez fechou."))],
+        [T(L("CHESS_EVENTS_DONATE_MONEY"), L("CHESS_EVENTS_DONAR_DINERO"), L("CHESS_EVENTS_DOAR_DINHEIRO")), (X) => X.out(T(L("CHESS_EVENTS_YOU_SAVED_THE_CLUB_THEY"), L("CHESS_EVENTS_SALVASTE_EL_CLUB_COLGARON_TU"), L("CHESS_EVENTS_VOCE_SALVOU_O_CLUBE_PENDURARAM")), { money: -1500, H: 12 }, T(L("CHESS_EVENTS_I_DONATED_MONEY_TO_SAVE"), L("CHESS_EVENTS_DONE_DINERO_PARA_SALVAR_MI"), L("CHESS_EVENTS_DOEI_DINHEIRO_PARA_SALVAR_MEU")))],
+        [T(L("CHESS_EVENTS_ORGANIZE_A_FUNDRAISER_TOURNAMENT"), L("CHESS_EVENTS_ORGANIZAR_UN_TORNEO_BENE_FICO"), L("CHESS_EVENTS_ORGANIZAR_UM_TORNEIO_BENEFICENTE")), (X) => X.out(T(L("CHESS_EVENTS_HALF_THE_CITY_SHOWED_UP"), L("CHESS_EVENTS_LLEGO_MEDIA_CIUDAD_EL_CLUB"), L("CHESS_EVENTS_MEIA_CIDADE_APARECEU_O_CLUBE")), { H: 10, followers: 1200 }, T(L("CHESS_EVENTS_I_ORGANIZED_A_TOURNAMENT_TO"), L("CHESS_EVENTS_ORGANICE_UN_TORNEO_PARA_SALVAR"), L("CHESS_EVENTS_ORGANIZEI_UM_TORNEIO_PARA_SALVAR")))],
+        [T(L("MILEV_GENERAL_LET_IT_GO"), L("CHESS_EVENTS_DEJARLO_IR"), L("CHESS_EVENTS_DEIXAR_PARA_LA")), (X) => X.out(T(L("CHESS_EVENTS_THE_CLUB_CLOSED_IT_S"), L("CHESS_EVENTS_EL_CLUB_CERRO_NO_ES"), L("CHESS_EVENTS_O_CLUBE_FECHOU_NA_O")), { H: -8 }, T(L("CHESS_EVENTS_MY_CHESS_CLUB_CLOSED_DOWN"), L("CHESS_EVENTS_MI_CLUB_DE_AJEDREZ_CERRO"), L("CHESS_EVENTS_MEU_CLUBE_DE_XADREZ_FECHOU")))],
       ],
     },
     // 27
     {
       id: "romance", icon: "emoji/1f498.png",
       when: (X) => X.age >= 18 && X.age <= 45 && X.yr.tourneys > 0,
-      title: T("Tournament Romance", "Romance de torneo", "Romance de torneio"),
-      lead: T("You hit it off with another player during the tournament's free day.", "Hiciste clic con otro jugador durante el día libre del torneo.", "Você se deu bem com outro jogador no dia de folga do torneio."),
+      title: T(L("CHESS_EVENTS_TOURNAMENT_ROMANCE"), L("CHESS_EVENTS_ROMANCE_DE_TORNEO"), L("CHESS_EVENTS_ROMANCE_DE_TORNEIO")),
+      lead: T(L("CHESS_EVENTS_YOU_HIT_IT_OFF_WITH"), L("CHESS_EVENTS_HICISTE_CLIC_CON_OTRO_JUGADOR"), L("CHESS_EVENTS_VOCE_SE_DEU_BEM_COM")),
       choices: [
-        [T("Ask them out", "Invitarlo a salir", "Chamar para sair"), (X) => X.chance(0.6)
-          ? X.out(T("You spent the whole night talking about openings. A perfect date.", "Se pasaron la noche entera hablando de aperturas. Una cita perfecta.", "Vocês passaram a noite inteira falando de aberturas. Um encontro perfeito."), { H: 15 }, T("I went on a date with another chess player.", "Salí con otro ajedrecista.", "Saí com outro enxadrista."))
-          : X.out(T("They said they only date grandmasters. Brutal.", "Te dijeron que solo salen con grandes maestros. Brutal.", "Disseram que só saem com grandes mestres. Brutal."), { H: -8 }, T("Another chess player turned me down.", "Otro ajedrecista me rechazó.", "Outro enxadrista me recusou."))],
-        [T("Stay focused on chess", "Enfocarte en el ajedrez", "Focar no xadrez"), (X) => X.out(T("No distractions. You won your next game.", "Nada de distracciones. Ganaste la siguiente partida.", "Sem distrações. Você venceu a partida seguinte."), { fide: 5 }, T("I chose chess over romance.", "Elegí el ajedrez antes que el romance.", "Escolhi o xadrez em vez do romance."))],
+        [T(L("CHESS_EVENTS_ASK_THEM_OUT"), L("CHESS_EVENTS_INVITARLO_A_SALIR"), L("CHESS_EVENTS_CHAMAR_PARA_SAIR")), (X) => X.chance(0.6)
+          ? X.out(T(L("CHESS_EVENTS_YOU_SPENT_THE_WHOLE_NIGHT"), L("CHESS_EVENTS_SE_PASARON_LA_NOCHE_ENTERA"), L("CHESS_EVENTS_VOCE_S_PASSARAM_A_NOITE")), { H: 15 }, T(L("CHESS_EVENTS_I_WENT_ON_A_DATE"), L("CHESS_EVENTS_SALI_CON_OTRO_AJEDRECISTA"), L("CHESS_EVENTS_SAI_COM_OUTRO_ENXADRISTA")))
+          : X.out(T(L("CHESS_EVENTS_THEY_SAID_THEY_ONLY_DATE"), L("CHESS_EVENTS_TE_DIJERON_QUE_SOLO_SALEN"), L("CHESS_EVENTS_DISSERAM_QUE_SO_SAEM_COM")), { H: -8 }, T(L("CHESS_EVENTS_ANOTHER_CHESS_PLAYER_TURNED_ME"), L("CHESS_EVENTS_OTRO_AJEDRECISTA_ME_RECHAZO"), L("CHESS_EVENTS_OUTRO_ENXADRISTA_ME_RECUSOU")))],
+        [T(L("CHESS_EVENTS_STAY_FOCUSED_ON_CHESS"), L("CHESS_EVENTS_ENFOCARTE_EN_EL_AJEDREZ"), L("CHESS_EVENTS_FOCAR_NO_XADREZ")), (X) => X.out(T(L("CHESS_EVENTS_NO_DISTRACTIONS_YOU_WON_YOUR"), L("CHESS_EVENTS_NADA_DE_DISTRACCIONES_GANASTE_LA"), L("CHESS_EVENTS_SEM_DISTRAC_O_ES_VOCE")), { fide: 5 }, T(L("CHESS_EVENTS_I_CHOSE_CHESS_OVER_ROMANCE"), L("CHESS_EVENTS_ELEGI_EL_AJEDREZ_ANTES_QUE"), L("CHESS_EVENTS_ESCOLHI_O_XADREZ_EM_VEZ")))],
       ],
     },
     // 28
     {
       id: "blunder_rage", icon: "emoji/1f621.png",
       when: (X) => X.yr.tourneys > 0 && X.age >= 8,
-      title: T("Terrible Blunder", "Error garrafal", "Erro grotesco"),
-      lead: T("You blundered your queen in a winning position and lost the game.", "Dejaste colgada la dama en una posición ganadora y perdiste la partida.", "Você entregou a dama numa posição ganha e perdeu a partida."),
+      title: T(L("CHESS_EVENTS_TERRIBLE_BLUNDER"), L("CHESS_EVENTS_ERROR_GARRAFAL"), L("CHESS_EVENTS_ERRO_GROTESCO")),
+      lead: T(L("CHESS_EVENTS_YOU_BLUNDERED_YOUR_QUEEN_IN"), L("CHESS_EVENTS_DEJASTE_COLGADA_LA_DAMA_EN"), L("CHESS_EVENTS_VOCE_ENTREGOU_A_DAMA_NUMA")),
       choices: [
-        [T("Shake hands politely", "Dar la mano con educación", "Apertar a mão com educação"), (X) => X.out(T("It hurt, but you handled it like a pro.", "Dolió, pero lo manejaste como un profesional.", "Doeu, mas você lidou como um profissional."), { H: -5 }, T("I lost a chess game after a terrible blunder.", "Perdí una partida por un error garrafal.", "Perdi uma partida por um erro grotesco."))],
-        [T("Throw a tantrum", "Hacer un berrinche", "Dar um chilique"), (X) => X.out(T("You knocked the pieces over. Someone filmed it, of course.", "Tiraste las piezas al piso. Alguien lo grabó, obviamente.", "Você derrubou as peças. Alguém filmou, claro."), { H: 4, followers: 3000, fide: -5 }, T("I threw a tantrum after losing a chess game and it got filmed.", "Hice un berrinche después de perder una partida y me grabaron.", "Dei um chilique depois de perder uma partida e me filmaram."))],
-        [T("Analyze what went wrong", "Analizar qué salió mal", "Analisar o que deu errado"), (X) => X.out(T("You'll never make that mistake again.", "Nunca vas a volver a cometer ese error.", "Você nunca mais vai cometer esse erro."), { str: 10, S: 1 }, T("I learned from a painful chess blunder.", "Aprendí de un error doloroso en el ajedrez.", "Aprendi com um erro doloroso no xadrez."))],
+        [T(L("CHESS_EVENTS_SHAKE_HANDS_POLITELY"), L("CHESS_EVENTS_DAR_LA_MANO_CON_EDUCACIO"), L("CHESS_EVENTS_APERTAR_A_MA_O_COM")), (X) => X.out(T(L("CHESS_EVENTS_IT_HURT_BUT_YOU_HANDLED"), L("CHESS_EVENTS_DOLIO_PERO_LO_MANEJASTE_COMO"), L("CHESS_EVENTS_DOEU_MAS_VOCE_LIDOU_COMO")), { H: -5 }, T(L("CHESS_EVENTS_I_LOST_A_CHESS_GAME"), L("CHESS_EVENTS_PERDI_UNA_PARTIDA_POR_UN"), L("CHESS_EVENTS_PERDI_UMA_PARTIDA_POR_UM")))],
+        [T(L("KID_EVENTS_THROW_A_TANTRUM"), L("CHESS_EVENTS_HACER_UN_BERRINCHE"), L("CHESS_EVENTS_DAR_UM_CHILIQUE")), (X) => X.out(T(L("CHESS_EVENTS_YOU_KNOCKED_THE_PIECES_OVER"), L("CHESS_EVENTS_TIRASTE_LAS_PIEZAS_AL_PISO"), L("CHESS_EVENTS_VOCE_DERRUBOU_AS_PEC_AS")), { H: 4, followers: 3000, fide: -5 }, T(L("CHESS_EVENTS_I_THREW_A_TANTRUM_AFTER"), L("CHESS_EVENTS_HICE_UN_BERRINCHE_DESPUE_S"), L("CHESS_EVENTS_DEI_UM_CHILIQUE_DEPOIS_DE")))],
+        [T(L("CHESS_EVENTS_ANALYZE_WHAT_WENT_WRONG"), L("CHESS_EVENTS_ANALIZAR_QUE_SALIO_MAL"), L("CHESS_EVENTS_ANALISAR_O_QUE_DEU_ERRADO")), (X) => X.out(T(L("CHESS_EVENTS_YOU_LL_NEVER_MAKE_THAT"), L("CHESS_EVENTS_NUNCA_VAS_A_VOLVER_A"), L("CHESS_EVENTS_VOCE_NUNCA_MAIS_VAI_COMETER")), { str: 10, S: 1 }, T(L("CHESS_EVENTS_I_LEARNED_FROM_A_PAINFUL"), L("CHESS_EVENTS_APRENDI_DE_UN_ERROR_DOLOROSO"), L("CHESS_EVENTS_APRENDI_COM_UM_ERRO_DOLOROSO")))],
       ],
     },
     // 29
     {
       id: "hacked", icon: "emoji/1f512.png",
       when: (X) => X.c.online && !X.c.onlineBan && X.age >= 12,
-      title: T("Account Hacked", "Cuenta hackeada", "Conta hackeada"),
-      lead: T("Someone hacked your Pawnder account and lost dozens of games on purpose.", "Alguien hackeó tu cuenta de Pawnder y perdió decenas de partidas a propósito.", "Alguém hackeou sua conta do Pawnder e perdeu dezenas de partidas de propósito."),
+      title: T(L("CHESS_EVENTS_ACCOUNT_HACKED"), L("CHESS_EVENTS_CUENTA_HACKEADA"), L("CHESS_EVENTS_CONTA_HACKEADA")),
+      lead: T(L("CHESS_EVENTS_SOMEONE_HACKED_YOUR_PAWNDER_ACCOUNT"), L("CHESS_EVENTS_ALGUIEN_HACKEO_TU_CUENTA_DE"), L("CHESS_EVENTS_ALGUE_M_HACKEOU_SUA_CONTA")),
       choices: [
-        [T("Contact support", "Contactar a soporte", "Falar com o suporte"), (X) => X.out(T("They restored your account, but not your ratings.", "Te devolvieron la cuenta, pero no los ratings.", "Devolveram sua conta, mas não os ratings."), { online: -120, H: -5 }, T("My Pawnder account got hacked.", "Me hackearon la cuenta de Pawnder.", "Hackearam minha conta do Pawnder."))],
-        [T("Make a new account", "Hacer una cuenta nueva", "Criar uma conta nova"), (X) => X.out(T("Fresh start. Your new ratings climbed back fast.", "Borrón y cuenta nueva. Tus ratings nuevos subieron rápido.", "Começo do zero. Seus novos ratings subiram rápido."), { online: -60, H: 2 }, T("I made a new Pawnder account after getting hacked.", "Me hice una cuenta nueva de Pawnder después del hackeo.", "Criei uma conta nova no Pawnder depois do hack."))],
+        [T(L("WORK_EVENTS_CONTACT_SUPPORT"), L("CHESS_EVENTS_CONTACTAR_A_SOPORTE"), L("CHESS_EVENTS_FALAR_COM_O_SUPORTE")), (X) => X.out(T(L("CHESS_EVENTS_THEY_RESTORED_YOUR_ACCOUNT_BUT"), L("CHESS_EVENTS_TE_DEVOLVIERON_LA_CUENTA_PERO"), L("CHESS_EVENTS_DEVOLVERAM_SUA_CONTA_MAS_NA")), { online: -120, H: -5 }, T(L("CHESS_EVENTS_MY_PAWNDER_ACCOUNT_GOT_HACKED"), L("CHESS_EVENTS_ME_HACKEARON_LA_CUENTA_DE"), L("CHESS_EVENTS_HACKEARAM_MINHA_CONTA_DO_PAWNDER")))],
+        [T(L("MONEY_AND_MAKE_A_NEW_ACCOUNT"), L("CHESS_EVENTS_HACER_UNA_CUENTA_NUEVA"), L("CHESS_EVENTS_CRIAR_UMA_CONTA_NOVA")), (X) => X.out(T(L("CHESS_EVENTS_FRESH_START_YOUR_NEW_RATINGS"), L("CHESS_EVENTS_BORRO_N_Y_CUENTA_NUEVA"), L("CHESS_EVENTS_COMEC_O_DO_ZERO_SEUS")), { online: -60, H: 2 }, T(L("CHESS_EVENTS_I_MADE_A_NEW_PAWNDER"), L("CHESS_EVENTS_ME_HICE_UNA_CUENTA_NUEVA"), L("CHESS_EVENTS_CRIEI_UMA_CONTA_NOVA_NO")))],
       ],
     },
     // 30
     {
       id: "training_camp", icon: "emoji/1f3d5-fe0f.png",
       when: (X) => X.age >= 10 && X.age <= 25 && X.fide >= 1900,
-      title: T("Elite Training Camp", "Campamento de élite", "Campo de treinamento de elite"),
-      lead: T("An elite chess training camp with grandmasters invites you. It costs $3,000.", "Un campamento de entrenamiento de élite con grandes maestros te invita. Cuesta $3,000.", "Um campo de treinamento de elite com grandes mestres te convida. Custa $3.000."),
+      title: T(L("CHESS_EVENTS_ELITE_TRAINING_CAMP"), L("CHESS_EVENTS_CAMPAMENTO_DE_E_LITE"), L("CHESS_EVENTS_CAMPO_DE_TREINAMENTO_DE_ELITE")),
+      lead: T(L("CHESS_EVENTS_AN_ELITE_CHESS_TRAINING_CAMP"), L("CHESS_EVENTS_UN_CAMPAMENTO_DE_ENTRENAMIENTO_DE"), L("CHESS_EVENTS_UM_CAMPO_DE_TREINAMENTO_DE")),
       choices: [
-        [T("Go", "Ir", "Ir"), (X) => X.out(T("Two weeks of intense training with the best. You came back a different player.", "Dos semanas de entrenamiento intenso con los mejores. Volviste siendo otro jugador.", "Duas semanas de treino intenso com os melhores. Você voltou outro jogador."), { money: X.age < 18 ? 0 : -3000, str: 40, S: 2 }, T("I went to an elite chess training camp.", "Fui a un campamento de entrenamiento de ajedrez de élite.", "Fui a um campo de treinamento de xadrez de elite."))],
-        [T("Decline", "Rechazar", "Recusar"), (X) => X.out(T("Too expensive. You'll keep training on your own.", "Muy caro. Vas a seguir entrenando por tu cuenta.", "Caro demais. Você vai continuar treinando sozinho."), {}, T("I skipped an elite chess training camp.", "No fui a un campamento de ajedrez de élite.", "Não fui a um campo de xadrez de elite."))],
+        [T(L("MILEV_RANGERS_GO"), "Ir", "Ir"), (X) => X.out(T(L("CHESS_EVENTS_TWO_WEEKS_OF_INTENSE_TRAINING"), L("CHESS_EVENTS_DOS_SEMANAS_DE_ENTRENAMIENTO_INTENSO"), L("CHESS_EVENTS_DUAS_SEMANAS_DE_TREINO_INTENSO")), { money: X.age < 18 ? 0 : -3000, str: 40, S: 2 }, T(L("CHESS_EVENTS_I_WENT_TO_AN_ELITE"), L("CHESS_EVENTS_FUI_A_UN_CAMPAMENTO_DE"), L("CHESS_EVENTS_FUI_A_UM_CAMPO_DE")))],
+        [T(FL_I18N.L("MILEV_GREENBERETS_DECLINE"), FL_I18N.L("CHESS_EVENTS_RECHAZAR"), FL_I18N.L("ARMS_EVENTS_RECUSAR")), (X) => X.out(T(L("CHESS_EVENTS_TOO_EXPENSIVE_YOU_LL_KEEP"), L("CHESS_EVENTS_MUY_CARO_VAS_A_SEGUIR"), L("CHESS_EVENTS_CARO_DEMAIS_VOCE_VAI_CONTINUAR")), {}, T(L("CHESS_EVENTS_I_SKIPPED_AN_ELITE_CHESS"), L("CHESS_EVENTS_NO_FUI_A_UN_CAMPAMENTO"), L("CHESS_EVENTS_NA_O_FUI_A_UM")))],
       ],
     },
   ];

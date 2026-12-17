@@ -49,22 +49,22 @@ function updateDockTab() {
           : dockTab.dataset.jobIc;
   dockTab.querySelector("span").textContent = inPrison
     ? state.prison.juv
-      ? "Juvie"
-      : "Prison"
+      ? FL_I18N.L("CRIME_AND_JUVIE_2")
+      : FL_I18N.L("CRIME_AND_PRISON")
     : hasJob
-      ? "Job"
+      ? FL_I18N.L("GAME_HTML_JOB")
       : tooYoung
-        ? "Infant"
+        ? FL_I18N.L("SALON_SURGERY_INFANT")
         : inSchool
-          ? "School"
-          : "Occupation";
+          ? FL_I18N.L("JOBS_SCHOOL")
+          : FL_I18N.L("GAME_HTML_OCCUPATION");
   dockTab.classList.remove("locked");
 }
 // =================================================================================================
 // 2. SALON: HAIR, MAKEUP, NAILS, TANNING, WAXING, MASSAGE
 // =================================================================================================
 function openSalon() {
-  sTitle.textContent = "SALON & SPA";
+  sTitle.textContent = L("SALON_SURGERY_SALON_SPA");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
@@ -83,15 +83,15 @@ function openSalon() {
     SALON[0],
     [
       "barberx",
-      "Barber Expanded",
-      hairPackOn() ? "Try the Hair Pack styles" : "Try the shaggy styles",
+      L("SALON_SURGERY_BARBER_EXPANDED"),
+      hairPackOn() ? L("SALON_SURGERY_TRY_THE_HAIR_PACK_STYLES") : L("SALON_SURGERY_TRY_THE_SHAGGY_STYLES"),
       "barber",
     ],
     ...(gangTatsOn()
       ? [
           [
             "gangtats",
-            gangModOn() ? "Gang Tattoos" : "Tattoo Parlor",
+            gangModOn() ? L("SALON_SURGERY_GANG_TATTOOS") : L("MILEV_SEALS_TATTOO_PARLOR"),
             tatGangsOn()
               .map((service) => service.name)
               .join(" · "),
@@ -99,13 +99,13 @@ function openSalon() {
           ],
         ]
       : []),
-    ["facetats", "Face Tattoos", "Full face ink", "tattoo/teardrop"],
+    ["facetats", L("SALON_SURGERY_FACE_TATTOOS"), L("SALON_SURGERY_FULL_FACE_INK"), "tattoo/teardrop"],
     ...SALON.slice(1),
   ];
   sList.innerHTML = services
     .map(([key, label, rowHtml, altKey]) => {
       const locked = state.age < (prices[key] ?? prices[altKey || key] ?? 0);
-      return `<div class="row${locked ? " dis" : ""}" data-sal="${key}"><img src="${(altKey || key).includes("/") ? altKey : "salon/" + (altKey || key)}.png"><div class="t"><b>${key === "barber" && PG() === "f" ? "Hair Stylist" : label}</b><span>${rowHtml}</span></div>${locked ? "" : DOTS}</div>`;
+      return `<div class="row${locked ? " dis" : ""}" data-sal="${key}"><img src="${(altKey || key).includes("/") ? altKey : "salon/" + (altKey || key)}.png"><div class="t"><b>${key === "barber" && PG() === "f" ? L("AVATAR_AND_HAIR_STYLIST") : label}</b><span>${rowHtml}</span></div>${locked ? "" : DOTS}</div>`;
     })
     .join("");
   sList.scrollTop = 0;
@@ -124,107 +124,107 @@ function openSalon() {
 const SURGERIES = [
   {
     id: "botox",
-    name: "Botox",
-    desc: "Smooth out the wrinkles",
+    name: FL_I18N.L("SALON_SURGERY_BOTOX"),
+    desc: L("SALON_SURGERY_SMOOTH_OUT_THE_WRINKLES"),
     price: [500, 1500],
     gain: [2, 6],
     loss: [3, 15],
-    ok: "Wrinkle free",
-    fail: "Your expression is now uneven.",
+    ok: L("SALON_SURGERY_WRINKLE_FREE"),
+    fail: L("SALON_SURGERY_YOUR_EXPRESSION_IS_NOW_UNEVEN"),
   },
   {
     id: "eyelid",
-    name: "Eyelid Surgery",
-    desc: "Reveal your beautiful eyes",
+    name: L("SALON_SURGERY_EYELID_SURGERY"),
+    desc: L("SALON_SURGERY_REVEAL_YOUR_BEAUTIFUL_EYES"),
     price: [2500, 6000],
     gain: [4, 10],
     loss: [10, 35],
-    ok: "Bright eyed",
-    fail: "Your eyelids healed unevenly.",
+    ok: L("SALON_SURGERY_BRIGHT_EYED"),
+    fail: L("SALON_SURGERY_YOUR_EYELIDS_HEALED_UNEVENLY"),
   },
   {
     id: "facelift",
-    name: "Face Lift",
-    desc: "Look years younger",
+    name: L("SALON_SURGERY_FACE_LIFT"),
+    desc: L("SALON_SURGERY_LOOK_YEARS_YOUNGER"),
     price: [6000, 18000],
     gain: [8, 20],
     loss: [20, 70],
-    ok: "Feeling a little stiff",
-    fail: "Your features are uneven and pulled too tight.",
+    ok: L("SALON_SURGERY_FEELING_A_LITTLE_STIFF"),
+    fail: L("SALON_SURGERY_YOUR_FEATURES_ARE_UNEVEN_AND"),
   },
   {
     id: "gender",
-    name: "Gender Reassignment",
-    desc: "Your body and identity become one",
+    name: L("SALON_SURGERY_GENDER_REASSIGNMENT"),
+    desc: L("SALON_SURGERY_YOUR_BODY_AND_IDENTITY_BECOME"),
     price: [15000, 40000],
     gain: [0, 4],
     loss: [5, 25],
-    ok: "A new you",
-    fail: "There were complications that need follow-up care.",
+    ok: L("SALON_SURGERY_A_NEW_YOU"),
+    fail: L("SALON_SURGERY_THERE_WERE_COMPLICATIONS_THAT_NEED"),
     identity: true,
   },
   {
     id: "lipo",
-    name: "Liposuction",
-    desc: "Remove unwanted body fat",
+    name: FL_I18N.L("SALON_SURGERY_LIPOSUCTION"),
+    desc: L("SALON_SURGERY_REMOVE_UNWANTED_BODY_FAT"),
     price: [3500, 10000],
     gain: [4, 12],
     loss: [10, 35],
-    ok: "Slimmed down",
-    fail: "It left your body lumpy and uneven.",
+    ok: L("SALON_SURGERY_SLIMMED_DOWN"),
+    fail: L("SALON_SURGERY_IT_LEFT_YOUR_BODY_LUMPY"),
   },
   {
     id: "nose",
-    name: "Nose Job",
-    desc: "Refine your facial aesthetic",
+    name: L("SALON_SURGERY_NOSE_JOB"),
+    desc: L("SALON_SURGERY_REFINE_YOUR_FACIAL_AESTHETIC"),
     price: [4000, 12000],
     gain: [6, 18],
     loss: [15, 60],
-    ok: "Nice nose",
-    fail: "Your nose is now noticeably crooked.",
+    ok: L("SALON_SURGERY_NICE_NOSE"),
+    fail: L("SALON_SURGERY_YOUR_NOSE_IS_NOW_NOTICEABLY"),
   },
   {
     id: "penis",
-    name: "Penis Enlargement Surgery",
-    desc: "Feel better about your manhood",
+    name: L("SALON_SURGERY_PENIS_ENLARGEMENT_SURGERY"),
+    desc: L("SALON_SURGERY_FEEL_BETTER_ABOUT_YOUR_MANHOOD"),
     price: [6000, 14000],
     gain: [0, 8],
     loss: [8, 30],
-    ok: "Feeling bigger",
-    fail: "It caused an injury and the result is disappointing.",
+    ok: L("SALON_SURGERY_FEELING_BIGGER"),
+    fail: L("SALON_SURGERY_IT_CAUSED_AN_INJURY_AND"),
     only: "m",
   },
   {
     id: "breast",
-    name: "Breast Augmentation",
-    desc: "Enhance your figure",
+    name: L("SALON_SURGERY_BREAST_AUGMENTATION"),
+    desc: L("SALON_SURGERY_ENHANCE_YOUR_FIGURE"),
     price: [5000, 12000],
     gain: [5, 15],
     loss: [10, 40],
-    ok: "Looking full",
-    fail: "The result is noticeably uneven.",
+    ok: L("SALON_SURGERY_LOOKING_FULL"),
+    fail: L("SALON_SURGERY_THE_RESULT_IS_NOTICEABLY_UNEVEN"),
     only: "f",
   },
   {
     id: "bbl",
-    name: "Brazilian Butt Lift",
-    desc: "Get a fuller figure",
+    name: L("SALON_SURGERY_BRAZILIAN_BUTT_LIFT"),
+    desc: L("SALON_SURGERY_GET_A_FULLER_FIGURE"),
     price: [7000, 18000],
     gain: [5, 15],
     loss: [15, 45],
-    ok: "Turning heads",
-    fail: "It left an uneven shape.",
+    ok: L("SALON_SURGERY_TURNING_HEADS"),
+    fail: L("SALON_SURGERY_IT_LEFT_AN_UNEVEN_SHAPE"),
     only: "f",
   },
   {
     id: "tummy",
-    name: "Tummy Tuck",
-    desc: "Contour your abdomen",
+    name: L("SALON_SURGERY_TUMMY_TUCK"),
+    desc: L("SALON_SURGERY_CONTOUR_YOUR_ABDOMEN"),
     price: [6000, 15000],
     gain: [5, 15],
     loss: [15, 45],
-    ok: "Flat stomach",
-    fail: "It left you uneven with visible scarring.",
+    ok: L("SALON_SURGERY_FLAT_STOMACH"),
+    fail: L("SALON_SURGERY_IT_LEFT_YOU_UNEVEN_WITH"),
   },
 ];
 const surgOdds = (risk) => ({
@@ -245,7 +245,7 @@ const banSurgeon = (surgeon) => {
   }
 };
 function openSurgery() {
-  sTitle.textContent = "PLASTIC SURGERY";
+  sTitle.textContent = L("SALON_SURGERY_PLASTIC_SURGERY");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
@@ -267,13 +267,13 @@ function openSurgery() {
 }
 function surgeonCard(surgeon) {
   if (state.age < 18) {
-    return notice("Too Young", "You must be at least 18 to book this procedure.", null, true);
+    return notice(L("JOBS_AND_TOO_YOUNG"), L("SALON_SURGERY_YOU_MUST_BE_AT_LEAST"), null, true);
   }
   if ((state.surgeryRecover ?? -1) >= state.age) {
-    return notice("Still Recovering", "You are still recovering from your previous procedure.", null, true);
+    return notice(L("SALON_SURGERY_STILL_RECOVERING"), L("SALON_SURGERY_YOU_ARE_STILL_RECOVERING_FROM"), null, true);
   }
   const bans = (state.surgeonBans ||= []);
-  const surnames = [...DOC_LAST, "Alexander", "Campbell", "Vale", "Flint", "Sterling", "Monroe"]
+  const surnames = [...DOC_LAST, FL_I18N.L("SALON_SURGERY_ALEXANDER"), FL_I18N.L("SALON_SURGERY_CAMPBELL"), FL_I18N.L("SALON_SURGERY_VALE"), FL_I18N.L("SALON_SURGERY_FLINT"), FL_I18N.L("SALON_SURGERY_STERLING"), FL_I18N.L("SALON_SURGERY_MONROE")]
     .sort(() => Math.random() - 0.5)
     .filter((surname) => !bans.includes(`Dr. ${surname}`))
     .slice(0, 2)
@@ -283,12 +283,12 @@ function surgeonCard(surgeon) {
       quote: localPrice(rint(...surgeon.price)),
     }));
   jCard({
-    tag: "Surgery",
+    tag: FL_I18N.L("SALON_SURGERY_SURGERY"),
     iconSrc: "surgery/surgeon.png",
-    title: "Plastic Surgeon",
+    title: L("JOBS_PLASTIC_SURGEON"),
     close: true,
-    lead: `Which local plastic surgeon will you consult for ${/^[aeiou]/i.test(surgeon.name) ? "an" : "a"} ${surgLow(surgeon)} procedure?`,
-    bars: surnames.map((doc) => [`${doc.name}'s Reputation`, doc.rep, doc.rep < 25 ? "#b3261e" : "#2fa03b"]),
+    lead: L("SALON_SURGERY_WHICH_LOCAL_PLASTIC_SURGEON_WILL", { VALUE: /^[aeiou]/i.test(surgeon.name) ? "an" : "a", SURG_LOW: surgLow(surgeon) }),
+    bars: surnames.map((doc) => [FL_I18N.L("SALON_SURGERY_S_REPUTATION", { NAME: doc.name }), doc.rep, doc.rep < 25 ? "#b3261e" : "#2fa03b"]),
     choices: surnames.map((docName) => [
       docName.name,
       () => setTimeout(() => surgeryConfirm(surgeon, docName), 80),
@@ -298,20 +298,20 @@ function surgeonCard(surgeon) {
 function surgeryConfirm(surgery, surgeon) {
   const part = surgLow(surgery);
   jCard({
-    tag: "Surgery",
+    tag: FL_I18N.L("SALON_SURGERY_SURGERY"),
     iconSrc: `surgery/${surgery.id}.png`,
     title: surgery.name,
     surprise: true,
-    lead: `${surgeon.name} has inspected you closely and determined that you are eligible for ${/^[aeiou]/i.test(surgery.name) ? "an" : "a"} ${part}.`,
-    rows: [["Cost", usd(surgeon.quote)]],
+    lead: L("SALON_SURGERY_HAS_INSPECTED_YOU_CLOSELY_AND", { NAME: surgeon.name, VALUE: /^[aeiou]/i.test(surgery.name) ? "an" : "a", PART: part }),
+    rows: [[FL_I18N.L("JOBS_AND_COST"), usd(surgeon.quote)]],
     choices: [
       [
-        "Get the surgery",
+        L("SALON_SURGERY_GET_THE_SURGERY"),
         () => {
           if (state.money < surgeon.quote) {
             return notice(
-              "Not enough",
-              `You need another ${usd(surgeon.quote - state.money)} to afford this operation.`,
+              L("JOBS_AND_NOT_ENOUGH"),
+              L("SALON_SURGERY_YOU_NEED_ANOTHER_TO_AFFORD", { USD: usd(surgeon.quote - state.money) }),
               null,
               true,
             );
@@ -324,9 +324,9 @@ function surgeryConfirm(surgery, surgeon) {
         },
       ],
       [
-        "No way I'm doing that",
+        L("SALON_SURGERY_NO_WAY_I_M_DOING"),
         () => {
-          say(`I decided not to get ${/^[aeiou]/i.test(surgery.name) ? "an" : "a"} ${part}.`);
+          say(L("SALON_SURGERY_I_DECIDED_NOT_TO_GET", { VALUE: /^[aeiou]/i.test(surgery.name) ? "an" : "a", PART: part }));
         },
       ],
     ],
@@ -342,9 +342,9 @@ function resolveSurgery(surgery, surgeon) {
     cost: surgeon.quote,
   });
   if (chance(odds.fatal)) {
-    say(`I went in for ${/^[aeiou]/i.test(surgery.name) ? "an" : "a"} ${part} with ${surgeon.name}.`);
+    say(L("SALON_SURGERY_I_WENT_IN_FOR_WITH", { VALUE: /^[aeiou]/i.test(surgery.name) ? "an" : "a", PART: part, NAME: surgeon.name }));
     return setTimeout(
-      () => die(`complications from ${/^[aeiou]/i.test(surgery.name) ? "an" : "a"} ${part}`),
+      () => die(L("SALON_SURGERY_COMPLICATIONS_FROM", { VALUE: /^[aeiou]/i.test(surgery.name) ? "an" : "a", PART: part })),
       300,
     );
   }
@@ -353,7 +353,7 @@ function resolveSurgery(surgery, surgeon) {
       const from = state.gender;
       state.birthGender ||= from;
       state.gender = from === "f" ? "m" : "f";
-      state.genderId = `Transgender ${state.gender === "f" ? "Female" : "Male"}`;
+      state.genderId = FL_I18N.L("SALON_SURGERY_TRANSGENDER", { VALUE: state.gender === "f" ? FL_I18N.L("WAR_AND_FEMALE") : FL_I18N.L("WAR_AND_MALE") });
       state.look.beard = 0;
       faceKey = "";
       renderAvatar();
@@ -364,14 +364,14 @@ function resolveSurgery(surgery, surgeon) {
       confidence: rint(4, 8),
     });
     say(
-      `I had ${/^[aeiou]/i.test(surgery.name) ? "an" : "a"} ${part} done by ${surgeon.name}, and it was a success.`,
+      L("SALON_SURGERY_I_HAD_DONE_BY_AND", { VALUE: /^[aeiou]/i.test(surgery.name) ? "an" : "a", PART: part, NAME: surgeon.name }),
     );
     return notice(
       surgery.ok,
-      `Your ${part} was successful.`,
+      L("SALON_SURGERY_YOUR_WAS_SUCCESSFUL", { PART: part }),
       null,
       true,
-      `<div class="ev-bars nb"><b>Results</b><i><u style="width:${rint(70, 100)}%;background:#2fa03b"></u></i></div>`,
+      `<div class="ev-bars nb"><b>${FL_I18N.L("SALON_SURGERY_RESULTS")}</b><i><u style="width:${rint(70, 100)}%;background:#2fa03b"></u></i></div>`,
     );
   }
   const roll = Math.random();
@@ -392,24 +392,24 @@ function resolveSurgery(surgery, surgeon) {
   });
   if (tier === "disappointing") {
     say(
-      `I had ${/^[aeiou]/i.test(surgery.name) ? "an" : "a"} ${part} done by ${surgeon.name}, but I'm not happy with how it turned out.`,
+      L("SALON_SURGERY_I_HAD_DONE_BY_BUT", { VALUE: /^[aeiou]/i.test(surgery.name) ? "an" : "a", PART: part, NAME: surgeon.name }),
     );
     return notice(
-      "Disappointing",
-      `Your ${part} healed, but you don't like how it looks.`,
+      FL_I18N.L("SALON_SURGERY_DISAPPOINTING"),
+      L("SALON_SURGERY_YOUR_HEALED_BUT_YOU_DON", { PART: part }),
       () => surgeryFollowUp(surgery, surgeon),
       true,
-      `<div class="ev-bars nb"><b>Results</b><i><u style="width:${rint(25, 50)}%;background:#e8a317"></u></i></div>`,
+      `<div class="ev-bars nb"><b>${FL_I18N.L("SALON_SURGERY_RESULTS")}</b><i><u style="width:${rint(25, 50)}%;background:#e8a317"></u></i></div>`,
     );
   }
   if (tier !== "minor") {
     banSurgeon(surgeon);
   }
-  say(`${surgeon.name} botched my ${part}.`);
+  say(L("SALON_SURGERY_BOTCHED_MY", { NAME: surgeon.name, PART: part }));
   addSuit({
     name: surgeon.name,
-    who: "Plastic Surgeon",
-    reason: `botching your ${part}`,
+    who: L("JOBS_PLASTIC_SURGEON"),
+    reason: L("SALON_SURGERY_BOTCHING_YOUR", { PART: part }),
     strength: {
       minor: 0.5,
       serious: 0.62,
@@ -430,11 +430,11 @@ function resolveSurgery(surgery, surgeon) {
   setTimeout(
     () =>
       notice(
-        `Botched ${surgery.name}`,
-        `${surgeon.name} botched your ${part}.<br><br>${surgery.fail}`,
+        FL_I18N.L("SALON_SURGERY_BOTCHED", { NAME: surgery.name }),
+        `${FL_I18N.L("SALON_SURGERY_BOTCHED_YOUR", { NAME: surgeon.name, PART: part })}<br><br>${surgery.fail}`,
         () => surgeryAftermath(surgery, surgeon),
         true,
-        `<div class="ev-bars nb"><b>Damage</b><i><u style="width:${damageHtml}%;background:#b3261e"></u></i></div><table class="nt">${addRow("looks", "Looks")}${addRow("health", "Health")}${addRow("happiness", "Happiness")}<tr><td><b>Procedure cost:</b> ${usd(surgeon.quote)}</td></tr></table>`,
+        `<div class="ev-bars nb"><b>${FL_I18N.L("ERA_ACTIVITIES_DAMAGE")}</b><i><u style="width:${damageHtml}%;background:#b3261e"></u></i></div><table class="nt">${addRow("looks", FL_I18N.L("LIFE_EVENTS_LOOKS"))}${addRow("health", FL_I18N.L("KID_EVENTS_HEALTH"))}${addRow("happiness", FL_I18N.L("LIFE_EVENTS_HAPPINESS"))}<tr><td><b>${FL_I18N.L("SALON_SURGERY_PROCEDURE_COST")}</b> ${usd(surgeon.quote)}</td></tr></table>`,
       ),
     950,
   );
@@ -443,35 +443,35 @@ function surgeryFollowUp(surgery, surgeon) {
   const part = surgLow(surgery);
   const cost = Math.round(surgeon.quote / 2);
   jCard({
-    tag: "Surgery",
+    tag: FL_I18N.L("SALON_SURGERY_SURGERY"),
     iconSrc: `surgery/${surgery.id}.png`,
-    title: "Not What You Wanted",
-    lead: `You aren't happy with how your ${part} turned out.<br><br>What will you do?`,
+    title: L("SALON_SURGERY_NOT_WHAT_YOU_WANTED"),
+    lead: `${FL_I18N.L("SALON_SURGERY_YOU_AREN_T_HAPPY_WITH", { PART: part })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     surprise: true,
     choices: [
       [
-        "Get a second opinion",
+        L("SALON_SURGERY_GET_A_SECOND_OPINION"),
         () => {
           LifeEvents.applyEffects(state, {
             confidence: 3,
             happiness: 2,
           });
-          say(`Another doctor told me my ${part} just needs more time to heal.`);
+          say(L("SALON_SURGERY_ANOTHER_DOCTOR_TOLD_ME_MY", { PART: part }));
           notice(
-            "Second opinion",
-            "Another doctor said it just needs more time to settle. You feel a bit better.",
+            L("SALON_SURGERY_SECOND_OPINION"),
+            L("SALON_SURGERY_ANOTHER_DOCTOR_SAID_IT_JUST"),
             null,
             true,
           );
         },
       ],
       [
-        `Ask for corrective treatment (${usd(cost)})`,
+        L("SALON_SURGERY_ASK_FOR_CORRECTIVE_TREATMENT", { USD: usd(cost) }),
         () => {
           if (state.money < cost) {
             return notice(
-              "Not enough",
-              `You need another ${usd(cost - state.money)} for corrective treatment.`,
+              L("JOBS_AND_NOT_ENOUGH"),
+              L("SALON_SURGERY_YOU_NEED_ANOTHER_FOR_CORRECTIVE", { USD: usd(cost - state.money) }),
               null,
               true,
             );
@@ -484,44 +484,44 @@ function surgeryFollowUp(surgery, surgeon) {
               confidence: 5,
               happiness: 4,
             });
-            say(`${surgeon.name} fixed my ${part}.`);
-            return notice("Fixed", `${surgeon.name} corrected your ${part}. Much better!`, null, true);
+            say(L("SALON_SURGERY_FIXED_MY", { NAME: surgeon.name, PART: part }));
+            return notice(FL_I18N.L("SALON_SURGERY_FIXED"), L("SALON_SURGERY_CORRECTED_YOUR_MUCH_BETTER", { NAME: surgeon.name, PART: part }), null, true);
           }
           LifeEvents.applyEffects(state, {
             happiness: -4,
             confidence: -3,
           });
-          say(`Corrective treatment on my ${part} didn't help.`);
-          notice("No change", "The corrective treatment didn't make a difference.", null, true);
+          say(L("SALON_SURGERY_CORRECTIVE_TREATMENT_ON_MY_DIDN", { PART: part }));
+          notice(L("SALON_SURGERY_NO_CHANGE"), L("SALON_SURGERY_THE_CORRECTIVE_TREATMENT_DIDN_T"), null, true);
         },
       ],
       [
-        "File a complaint",
+        L("SALON_SURGERY_FILE_A_COMPLAINT"),
         () => {
           if (chance(0.4)) {
             state.money += cost;
             renderStats();
-            say(`I got ${usd(cost)} back after complaining about my ${part}.`);
+            say(L("SALON_SURGERY_I_GOT_BACK_AFTER_COMPLAINING", { USD: usd(cost), PART: part }));
             return notice(
-              "Partial refund",
-              `${surgeon.name}'s clinic refunded you ${usd(cost)}.`,
+              L("SALON_SURGERY_PARTIAL_REFUND"),
+              L("SALON_SURGERY_S_CLINIC_REFUNDED_YOU", { NAME: surgeon.name, USD: usd(cost) }),
               null,
               true,
             );
           }
-          say(`I complained about my ${part}, but the clinic wouldn't budge.`);
-          notice("Denied", "The clinic rejected your complaint.", null, true);
+          say(L("SALON_SURGERY_I_COMPLAINED_ABOUT_MY_BUT", { PART: part }));
+          notice(FL_I18N.L("RELATIONSHIPS_AND_DENIED"), L("SALON_SURGERY_THE_CLINIC_REJECTED_YOUR_COMPLAINT"), null, true);
         },
       ],
       [
-        "Accept it",
+        L("MILEV_GENERAL_ACCEPT_IT"),
         () => {
           LifeEvents.applyEffects(state, {
             happiness: -2,
             confidence: -2,
           });
-          say(`I learned to live with my ${part}.`);
-          notice("Accepted", "You decided to live with it.", null, true);
+          say(L("SALON_SURGERY_I_LEARNED_TO_LIVE_WITH", { PART: part }));
+          notice(FL_I18N.L("SALON_SURGERY_ACCEPTED"), L("SALON_SURGERY_YOU_DECIDED_TO_LIVE_WITH"), null, true);
         },
       ],
     ],
@@ -531,18 +531,18 @@ function surgeryAftermath(surgery, surgeon) {
   const part = surgLow(surgery);
   const cost = freeCare() ? 0 : localPrice(rint(500, 2000));
   jCard({
-    tag: "Surgery",
+    tag: FL_I18N.L("SALON_SURGERY_SURGERY"),
     iconSrc: `surgery/${surgery.id}.png`,
-    title: "Surgery Aftermath",
-    lead: "What would you like to do?",
+    title: L("SALON_SURGERY_SURGERY_AFTERMATH"),
+    lead: L("SALON_SURGERY_WHAT_WOULD_YOU_LIKE_TO"),
     choices: [
       [
-        "Seek follow-up care" + (cost ? ` (${usd(cost)})` : ""),
+        L("SALON_SURGERY_SEEK_FOLLOW_UP_CARE") + (cost ? ` (${usd(cost)})` : ""),
         () => {
           if (state.money < cost) {
             return notice(
-              "Not enough",
-              `You need another ${usd(cost - state.money)} for follow-up care.`,
+              L("JOBS_AND_NOT_ENOUGH"),
+              L("SALON_SURGERY_YOU_NEED_ANOTHER_FOR_FOLLOW", { USD: usd(cost - state.money) }),
               null,
               true,
             );
@@ -551,24 +551,24 @@ function surgeryAftermath(surgery, surgeon) {
           LifeEvents.applyEffects(state, {
             health: rint(5, 15),
           });
-          say(`I got follow-up care after my botched ${part}.`);
+          say(L("SALON_SURGERY_I_GOT_FOLLOW_UP_CARE", { PART: part }));
           notice(
-            "Follow-up care",
-            "The doctors treated your injuries. Your looks are still damaged, but you are healing.",
+            L("SALON_SURGERY_FOLLOW_UP_CARE"),
+            L("SALON_SURGERY_THE_DOCTORS_TREATED_YOUR_INJURIES"),
             null,
             true,
           );
         },
       ],
       [
-        "Ask about corrective surgery",
+        L("SALON_SURGERY_ASK_ABOUT_CORRECTIVE_SURGERY"),
         () => {
           state.surgeryRecover = state.age - 1;
           setTimeout(() => surgeonCard(surgery), 80);
         },
       ],
       [
-        `Sue ${surgeon.name} for malpractice`,
+        L("SALON_SURGERY_SUE_FOR_MALPRACTICE", { NAME: surgeon.name }),
         () => {
           banSurgeon(surgeon);
           if (chance(0.35 + (100 - surgeon.rep) / 250)) {
@@ -577,10 +577,10 @@ function surgeryAftermath(surgery, surgeon) {
             LifeEvents.applyEffects(state, {
               happiness: 8,
             });
-            say(`I sued ${surgeon.name} for botching my ${part} and won ${usd(payout)}.`);
+            say(L("SALON_SURGERY_I_SUED_FOR_BOTCHING_MY", { NAME: surgeon.name, PART: part, USD: usd(payout) }));
             return notice(
-              "Lawsuit won",
-              `The jury awarded you ${usd(payout)}. ${surgeon.name} will never treat you again.`,
+              L("SALON_SURGERY_LAWSUIT_WON"),
+              L("SALON_SURGERY_THE_JURY_AWARDED_YOU_WILL", { USD: usd(payout), NAME: surgeon.name }),
               null,
               true,
             );
@@ -591,22 +591,22 @@ function surgeryAftermath(surgery, surgeon) {
             happiness: -6,
             stress: 8,
           });
-          say(`I sued ${surgeon.name} over my ${part} and lost.`);
+          say(L("SALON_SURGERY_I_SUED_OVER_MY_AND", { NAME: surgeon.name, PART: part }));
           notice(
-            "Lawsuit lost",
-            `You lost your lawsuit against ${surgeon.name} and paid ${usd(fee)} in legal fees.`,
+            L("SALON_SURGERY_LAWSUIT_LOST"),
+            L("SALON_SURGERY_YOU_LOST_YOUR_LAWSUIT_AGAINST", { NAME: surgeon.name, USD: usd(fee) }),
             null,
             true,
           );
         },
       ],
-      ["Return to my life", () => say(`I decided to live with my botched ${part}.`)],
+      [L("SALON_SURGERY_RETURN_TO_MY_LIFE"), () => say(L("SALON_SURGERY_I_DECIDED_TO_LIVE_WITH", { PART: part }))],
     ],
   });
 }
 const salonPay = (cost, then) => {
   if (state.money < cost) {
-    return notice("Not enough", `You need ${usd(cost)} for that.`, null, true);
+    return notice(L("JOBS_AND_NOT_ENOUGH"), L("SALON_SURGERY_YOU_NEED_FOR_THAT", { USD: usd(cost) }), null, true);
   }
   state.money -= cost;
   renderStats();
@@ -630,7 +630,11 @@ function salonPreview({
   const d = state.stats.Happiness;
   const u = d < 25 ? "sad" : d < 40 ? "angry" : "happy";
   let h = start;
-  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">Salon &amp; Spa</div>\n      <h4><img src="${icon}" alt=""><span>${title}</span></h4><div class="lead">${lead}</div>\n      <div class="acc-prev"><span class="acc-arrow l" id="accL"></span><canvas width="250" height="250" id="accCv"></canvas><span class="acc-arrow r" id="accR"></span></div>\n      ${nameFor ? '<div class="acc-name" id="accName"></div>' : ""}\n      <button class="jm-apply ev-btn" id="accPick">${btn}</button>`;
+  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("JOBS_SALON")} &amp; ${FL_I18N.L("SALON_SURGERY_SPA")}</div>
+      <h4><img src="${icon}" alt=""><span>${title}</span></h4><div class="lead">${lead}</div>
+      <div class="acc-prev"><span class="acc-arrow l" id="accL"></span><canvas width="250" height="250" id="accCv"></canvas><span class="acc-arrow r" id="accR"></span></div>
+      ${nameFor ? '<div class="acc-name" id="accName"></div>' : ""}
+      <button class="jm-apply ev-btn" id="accPick">${btn}</button>`;
   ev.style.overflow = "visible";
   const p = document.getElementById("accCv").getContext("2d");
   const m = () => {
@@ -678,7 +682,7 @@ function faceTatFame() {
   const bonus = signed ? rint(5, 10) : rint(2, 5);
   art.fame = clamp((art.fame || 0) + bonus);
   renderStats();
-  return `<br><br>The internet went crazy over it. Your fame went up${signed ? " a lot" : ""}!`;
+  return `<br><br>${FL_I18N.L("SALON_SURGERY_THE_INTERNET_WENT_CRAZY_OVER", { VALUE: signed ? " a lot" : "" })}`;
 }
 window.faceTatPicker = (done) => {
   const getTats = () =>
@@ -696,9 +700,9 @@ window.faceTatPicker = (done) => {
   if (options.length) {
     salonPreview({
       icon: "tattoo/teardrop.png",
-      title: "Face Tattoo",
-      lead: "Pick your ink today!",
-      btn: "Get this tattoo",
+      title: L("SALON_SURGERY_FACE_TATTOO"),
+      lead: L("SALON_SURGERY_PICK_YOUR_INK_TODAY"),
+      btn: L("SALON_SURGERY_GET_THIS_TATTOO"),
       count: options.length,
       start: 0,
       nameFor: (index) => `${options[index][2]} (${index + 1} of ${options.length})`,
@@ -722,13 +726,13 @@ window.faceTatPicker = (done) => {
         };
         renderAvatar();
         play("tattoo");
-        say("I got a tattoo on my face.");
+        say(L("SALON_SURGERY_I_GOT_A_TATTOO_ON"));
         if (done) {
           done();
         }
         notice(
-          "Fresh ink",
-          `You got a new face tattoo (${parts.split(": ")[1]}).${faceTatFame()}`,
+          L("SALON_SURGERY_FRESH_INK"),
+          L("SALON_SURGERY_YOU_GOT_A_NEW_FACE", { SPLIT: parts.split(": ")[1], FACE_TAT_FAME: faceTatFame() }),
           null,
           true,
         );
@@ -743,9 +747,9 @@ const SALON_OPEN = {
     const hairs = hairList(stage(state.age));
     salonPreview({
       icon: "salon/scissors.png",
-      title: PG() === "f" ? "Hair Stylist" : "Barber",
-      lead: "Pick a new hairstyle today!",
-      btn: "Select this style",
+      title: PG() === "f" ? L("AVATAR_AND_HAIR_STYLIST") : FL_I18N.L("22B_NIGHTLIFE_BARBER"),
+      lead: L("SALON_SURGERY_PICK_A_NEW_HAIRSTYLE_TODAY"),
+      btn: L("SALON_SURGERY_SELECT_THIS_STYLE"),
       count: hairs.length + 1,
       start: state.mod.style == null ? 0 : (state.mod.style % hairs.length) + 1,
       faceFor: (index, hair, color) => {
@@ -757,12 +761,12 @@ const SALON_OPEN = {
         }));
       },
       onPick: (index) => {
-        const place = PG() === "f" ? "hair salon" : "barber";
+        const place = PG() === "f" ? L("SALON_SURGERY_HAIR_SALON") : "barber";
         state.mod.style = index === 0 ? null : index - 1;
         state.mod.xHair = null;
         renderAvatar();
-        say(`I got a new haircut at the ${place}.`);
-        notice("Fresh cut", `You got a new haircut at the ${place}.`, null, true);
+        say(L("SALON_SURGERY_I_GOT_A_NEW_HAIRCUT", { PLACE: place }));
+        notice(L("SALON_SURGERY_FRESH_CUT"), L("SALON_SURGERY_YOU_GOT_A_NEW_HAIRCUT", { PLACE: place }), null, true);
       },
     });
   },
@@ -770,13 +774,13 @@ const SALON_OPEN = {
     const hairs = hairPackList().map((name) => name[0]);
     salonPreview({
       icon: "salon/scissors.png",
-      title: "Barber Expanded",
-      lead: "Pick a new hairstyle today!",
-      btn: "Select this style",
+      title: L("SALON_SURGERY_BARBER_EXPANDED"),
+      lead: L("SALON_SURGERY_PICK_A_NEW_HAIRSTYLE_TODAY"),
+      btn: L("SALON_SURGERY_SELECT_THIS_STYLE"),
       count: hairs.length + 1,
       start: hairs.indexOf(myXHair()) + 1,
       nameFor: (index) =>
-        `${index === 0 ? "Your normal hair" : packHairName(hairs[index - 1])} (${index + 1} of ${hairs.length + 1})`,
+        `${index === 0 ? L("SALON_SURGERY_YOUR_NORMAL_HAIR") : packHairName(hairs[index - 1])} (${index + 1} of ${hairs.length + 1})`,
       faceFor: (index, hair, color) => {
         const prevHair = index === 0 ? null : hairs[index - 1];
         const hairNum = prevHair ? null : moddedHairNum(hair);
@@ -795,19 +799,19 @@ const SALON_OPEN = {
         }));
       },
       onPick: (index) => {
-        const place = PG() === "f" ? "hair salon" : "barber";
+        const place = PG() === "f" ? L("SALON_SURGERY_HAIR_SALON") : "barber";
         state.mod.xHair = index === 0 ? null : hairs[index - 1];
         if (index === 0) {
           delete state.look.xHair;
         }
         renderAvatar();
-        say(`I got a new haircut at the ${place}.`);
-        notice("Fresh cut", `You got a new haircut at the ${place}.`, null, true);
+        say(L("SALON_SURGERY_I_GOT_A_NEW_HAIRCUT", { PLACE: place }));
+        notice(L("SALON_SURGERY_FRESH_CUT"), L("SALON_SURGERY_YOU_GOT_A_NEW_HAIRCUT", { PLACE: place }), null, true);
       },
     });
   },
   gangtats: () => {
-    sTitle.textContent = gangModOn() ? "GANG TATTOOS" : "TATTOO PARLOR";
+    sTitle.textContent = gangModOn() ? L("SALON_SURGERY_GANG_TATTOOS_2") : L("SALON_SURGERY_TATTOO_PARLOR");
     sBack.onclick = openSalon;
     const tats = () =>
       myTats(state.look) || {
@@ -836,8 +840,8 @@ const SALON_OPEN = {
           salonPreview({
             icon: "tattoo/teardrop.png",
             title: slot,
-            lead: "Pick your ink today!",
-            btn: "Get this tattoo",
+            lead: L("SALON_SURGERY_PICK_YOUR_INK_TODAY"),
+            btn: L("SALON_SURGERY_GET_THIS_TATTOO"),
             count: options.length,
             nameFor: (index) =>
               `${tatLabel(tatId, options[index])}${gangFor(options[index]) ? " · " + gangFor(options[index]) : ""} (${index + 1} of ${options.length})`,
@@ -869,19 +873,19 @@ const SALON_OPEN = {
               renderAvatar();
               if (options[index] !== current) {
                 if (!options[index]) {
-                  say("I had one of my face tattoos removed.");
+                  say(L("SALON_SURGERY_I_HAD_ONE_OF_MY"));
                   return notice(
-                    "Tattoo removed",
-                    "You had one of your face tattoos lasered off.",
+                    L("SALON_SURGERY_TATTOO_REMOVED"),
+                    L("SALON_SURGERY_YOU_HAD_ONE_OF_YOUR"),
                     null,
                     true,
                   );
                 }
                 play("tattoo");
-                say("I got a gang tattoo on my face.");
+                say(L("SALON_SURGERY_I_GOT_A_GANG_TATTOO"));
                 notice(
-                  "Fresh ink",
-                  `You got a new tattoo on your face. Everyone knows where you stand now.${faceTatFame()}`,
+                  L("SALON_SURGERY_FRESH_INK"),
+                  L("SALON_SURGERY_YOU_GOT_A_NEW_TATTOO", { FACE_TAT_FAME: faceTatFame() }),
                   null,
                   true,
                 );
@@ -896,9 +900,9 @@ const SALON_OPEN = {
     const tats = FULL_FACE_TATS;
     salonPreview({
       icon: "tattoo/teardrop.png",
-      title: "Face Tattoos",
-      lead: "Pick your ink today!",
-      btn: "Get this tattoo",
+      title: L("SALON_SURGERY_FACE_TATTOOS"),
+      lead: L("SALON_SURGERY_PICK_YOUR_INK_TODAY"),
+      btn: L("SALON_SURGERY_GET_THIS_TATTOO"),
       count: tats.length,
       start: Math.max(
         0,
@@ -930,12 +934,12 @@ const SALON_OPEN = {
         renderAvatar();
         if (pick !== before) {
           if (!pick) {
-            say("I had my face tattoo removed.");
-            return notice("Tattoo removed", "You had your face tattoo lasered off.", null, true);
+            say(L("SALON_SURGERY_I_HAD_MY_FACE_TATTOO"));
+            return notice(L("SALON_SURGERY_TATTOO_REMOVED"), L("SALON_SURGERY_YOU_HAD_YOUR_FACE_TATTOO"), null, true);
           }
           play("tattoo");
-          say(`I got a ${tats[index][1]} face tattoo.`);
-          notice("Fresh ink", `You got a new face tattoo (${tats[index][1]}).${faceTatFame()}`, null, true);
+          say(L("SALON_SURGERY_I_GOT_A_FACE_TATTOO", { TATS: tats[index][1] }));
+          notice(L("SALON_SURGERY_FRESH_INK"), L("SALON_SURGERY_YOU_GOT_A_NEW_FACE_2", { TATS: tats[index][1], FACE_TAT_FAME: faceTatFame() }), null, true);
           gangInkArgument();
         }
       },
@@ -945,9 +949,9 @@ const SALON_OPEN = {
     const colors = [[null, "natural"], ...SALON_COLORS.map(([entry, index]) => [index, entry])];
     salonPreview({
       icon: "salon/dye.png",
-      title: "Dye Job",
-      lead: "Pick a new hair color today!",
-      btn: "Select this color",
+      title: L("22B_NIGHTLIFE_DYE_JOB"),
+      lead: L("SALON_SURGERY_PICK_A_NEW_HAIR_COLOR"),
+      btn: L("SALON_SURGERY_SELECT_THIS_COLOR"),
       count: colors.length,
       start: Math.max(
         0,
@@ -976,10 +980,10 @@ const SALON_OPEN = {
         state.dyeRevert = null;
         renderAvatar();
         const colorName = colors[index][1].toLowerCase();
-        say(index === 0 ? "I dyed my hair back to its natural color." : `I dyed my hair ${colorName}.`);
+        say(index === 0 ? L("SALON_SURGERY_I_DYED_MY_HAIR_BACK") : L("SALON_SURGERY_I_DYED_MY_HAIR", { COLOR_NAME: colorName }));
         notice(
-          "New look",
-          index === 0 ? "You dyed your hair back to its natural color." : `You dyed your hair ${colorName}.`,
+          L("SALON_SURGERY_NEW_LOOK"),
+          index === 0 ? L("SALON_SURGERY_YOU_DYED_YOUR_HAIR_BACK") : L("SALON_SURGERY_YOU_DYED_YOUR_HAIR", { COLOR_NAME: colorName }),
           null,
           true,
         );
@@ -988,16 +992,16 @@ const SALON_OPEN = {
   },
   shave: () => {
     if (state.age < 16) {
-      return notice("Shave", "You don't have any facial hair to shave yet.", null, true);
+      return notice(FL_I18N.L("22B_NIGHTLIFE_SHAVE"), L("SALON_SURGERY_YOU_DON_T_HAVE_ANY"), null, true);
     }
     if (PG() === "f") {
-      return notice("Shave", "You don't have any facial hair to shave.", null, true);
+      return notice(FL_I18N.L("22B_NIGHTLIFE_SHAVE"), L("SALON_SURGERY_YOU_DON_T_HAVE_ANY_2"), null, true);
     }
     salonPreview({
       icon: "salon/shave.png",
-      title: "Shave",
-      lead: "Pick a new facial hair style today!",
-      btn: "Select this style",
+      title: FL_I18N.L("22B_NIGHTLIFE_SHAVE"),
+      lead: L("SALON_SURGERY_PICK_A_NEW_FACIAL_HAIR"),
+      btn: L("SALON_SURGERY_SELECT_THIS_STYLE"),
       count: Array.from(
         {
           length: 14,
@@ -1026,10 +1030,10 @@ const SALON_OPEN = {
       onPick: (beard) => {
         state.look.beard = beard;
         renderAvatar();
-        say(beard ? "I got my facial hair styled." : "I shaved off my facial hair.");
+        say(beard ? L("SALON_SURGERY_I_GOT_MY_FACIAL_HAIR") : L("SALON_SURGERY_I_SHAVED_OFF_MY_FACIAL"));
         notice(
-          "Smooth",
-          beard ? "You got your facial hair styled." : "You shaved off all your facial hair.",
+          FL_I18N.L("CRIME_AND_SMOOTH"),
+          beard ? L("SALON_SURGERY_YOU_GOT_YOUR_FACIAL_HAIR") : L("SALON_SURGERY_YOU_SHAVED_OFF_ALL_YOUR"),
           null,
           true,
         );
@@ -1038,18 +1042,18 @@ const SALON_OPEN = {
   },
   massage: () => {
     if (state.age < 16) {
-      return notice("Massage", "You must be at least 16 to get a massage.", null, true);
+      return notice(FL_I18N.L("22B_NIGHTLIFE_MASSAGE"), L("SALON_SURGERY_YOU_MUST_BE_AT_LEAST_2"), null, true);
     }
-    const types = ["Deep Tissue", "Shiatsu", "Swedish", "Thai"];
+    const types = [L("SALON_SURGERY_DEEP_TISSUE"), FL_I18N.L("SALON_SURGERY_SHIATSU"), FL_I18N.L("SALON_SURGERY_SWEDISH"), FL_I18N.L("SALON_SURGERY_THAI")];
     socSelCard({
-      tag: "Salon &amp; Spa",
+      tag: `${FL_I18N.L("JOBS_SALON")} &amp; ${FL_I18N.L("SALON_SURGERY_SPA")}`,
       icon: "salon/massage.png",
-      title: "Massage",
-      lead: "Get a massage today!",
-      rows: [["Cost", usd(155)]],
-      label: "Pick your massage:",
+      title: FL_I18N.L("22B_NIGHTLIFE_MASSAGE"),
+      lead: L("SALON_SURGERY_GET_A_MASSAGE_TODAY"),
+      rows: [[FL_I18N.L("JOBS_AND_COST"), usd(155)]],
+      label: L("SALON_SURGERY_PICK_YOUR_MASSAGE"),
       opts: types,
-      btn: "Get a massage",
+      btn: L("22B_NIGHTLIFE_GET_A_MASSAGE"),
       onGo: (index) =>
         salonPay(155, () => {
           const kind = types[index].toLowerCase();
@@ -1060,10 +1064,10 @@ const SALON_OPEN = {
               },
               "",
             );
-            say(`I got a ${kind} massage, but the masseuse pulled a muscle in my back.`);
+            say(L("SALON_SURGERY_I_GOT_A_MASSAGE_BUT", { KIND: kind }));
             return notice(
-              "Ouch",
-              `Your ${kind} massage went wrong and the masseuse pulled a muscle in your back.`,
+              FL_I18N.L("RELATIONSHIPS_AND_OUCH"),
+              L("SALON_SURGERY_YOUR_MASSAGE_WENT_WRONG_AND", { KIND: kind }),
               null,
               true,
             );
@@ -1075,26 +1079,26 @@ const SALON_OPEN = {
             },
             "",
           );
-          say(`I got a ${kind} massage.`);
-          notice("So relaxing", `You got a ${kind} massage. You feel amazing!`, null, true);
+          say(L("SALON_SURGERY_I_GOT_A_MASSAGE", { KIND: kind }));
+          notice(L("SALON_SURGERY_SO_RELAXING"), L("SALON_SURGERY_YOU_GOT_A_MASSAGE_YOU", { KIND: kind }), null, true);
         }),
     });
   },
   nails: () => {
     const options = [
-      ["Manicure", 35],
-      ["Pedicure", 60],
-      ["Manicure & Pedicure", 85],
+      [FL_I18N.L("SALON_SURGERY_MANICURE"), 35],
+      [FL_I18N.L("SALON_SURGERY_PEDICURE"), 60],
+      [L("SALON_SURGERY_MANICURE_PEDICURE"), 85],
     ];
     socSelCard({
-      tag: "Salon &amp; Spa",
+      tag: `${FL_I18N.L("JOBS_SALON")} &amp; ${FL_I18N.L("SALON_SURGERY_SPA")}`,
       icon: "salon/nails.png",
-      title: "Nail Salon",
-      lead: "Get a nail treatment today!",
+      title: L("22B_NIGHTLIFE_NAIL_SALON"),
+      lead: L("SALON_SURGERY_GET_A_NAIL_TREATMENT_TODAY"),
       rows: options.map(([option, price]) => [option, usd(price)]),
-      label: "Pick your service:",
+      label: L("SALON_SURGERY_PICK_YOUR_SERVICE"),
       opts: options.map((name) => name[0]),
-      btn: "Visit the nail salon",
+      btn: L("SALON_SURGERY_VISIT_THE_NAIL_SALON"),
       onGo: (index) =>
         salonPay(options[index][1], () => {
           fx(
@@ -1105,28 +1109,28 @@ const SALON_OPEN = {
             "",
           );
           const name = options[index][0].toLowerCase();
-          say(`I got a ${name} at the nail salon.`);
-          notice("Nailed it", `You got a ${name} at the nail salon.`, null, true);
+          say(L("SALON_SURGERY_I_GOT_A_AT_THE", { NAME: name }));
+          notice(L("SALON_SURGERY_NAILED_IT"), L("SALON_SURGERY_YOU_GOT_A_AT_THE", { NAME: name }), null, true);
         }),
     });
   },
   tanning: () => {
     if (state.age < 16) {
-      return notice("Tanning Salon", "You must be at least 16 to visit the tanning salon.", null, true);
+      return notice(L("22B_NIGHTLIFE_TANNING_SALON"), L("SALON_SURGERY_YOU_MUST_BE_AT_LEAST_3"), null, true);
     }
     const options = [
-      ["Spray Tan", 35],
-      ["Tanning Bed", 15],
+      [L("SALON_SURGERY_SPRAY_TAN"), 35],
+      [L("SALON_SURGERY_TANNING_BED"), 15],
     ];
     socSelCard({
-      tag: "Salon &amp; Spa",
+      tag: `${FL_I18N.L("JOBS_SALON")} &amp; ${FL_I18N.L("SALON_SURGERY_SPA")}`,
       icon: "salon/tanning.png",
-      title: "Tanning Salon",
-      lead: "Get a tanning treatment today!",
+      title: L("22B_NIGHTLIFE_TANNING_SALON"),
+      lead: L("SALON_SURGERY_GET_A_TANNING_TREATMENT_TODAY"),
       rows: options.map(([option, price]) => [option, usd(price)]),
-      label: "Pick your service:",
+      label: L("SALON_SURGERY_PICK_YOUR_SERVICE"),
       opts: options.map((name) => name[0]),
-      btn: "Visit the tanning salon",
+      btn: L("SALON_SURGERY_VISIT_THE_TANNING_SALON"),
       onGo: (index) =>
         salonPay(options[index][1], () => {
           if (index === 1 && chance(0.08)) {
@@ -1137,8 +1141,8 @@ const SALON_OPEN = {
               },
               "",
             );
-            say("I got badly burned in a tanning bed.");
-            return notice("Ouch", "You fell asleep in the tanning bed and got badly burned.", null, true);
+            say(L("SALON_SURGERY_I_GOT_BADLY_BURNED_IN"));
+            return notice(FL_I18N.L("RELATIONSHIPS_AND_OUCH"), L("SALON_SURGERY_YOU_FELL_ASLEEP_IN_THE"), null, true);
           }
           fx(
             {
@@ -1148,30 +1152,30 @@ const SALON_OPEN = {
             "",
           );
           const name = options[index][0].toLowerCase();
-          say(`I got a ${name} at the tanning salon.`);
-          notice("Sun-kissed", `You got a ${name}. You're looking golden!`, null, true);
+          say(L("SALON_SURGERY_I_GOT_A_AT_THE_2", { NAME: name }));
+          notice("Sun-kissed", L("SALON_SURGERY_YOU_GOT_A_YOU_RE", { NAME: name }), null, true);
         }),
     });
   },
   waxing: () => {
     if (state.age < 16) {
-      return notice("Waxing Studio", "You must be at least 16 to get waxed.", null, true);
+      return notice(L("SALON_SURGERY_WAXING_STUDIO"), L("SALON_SURGERY_YOU_MUST_BE_AT_LEAST_4"), null, true);
     }
     const options = [
-      ["Full Back", 35],
-      ["Chest & Back", 50],
-      ['"Bro"zilian Package', 55],
-      ["Face Wax", 40],
+      [L("SALON_SURGERY_FULL_BACK"), 35],
+      [L("SALON_SURGERY_CHEST_BACK"), 50],
+      [L("SALON_SURGERY_BRO_ZILIAN_PACKAGE"), 55],
+      [L("SALON_SURGERY_FACE_WAX"), 40],
     ];
     socSelCard({
-      tag: "Salon &amp; Spa",
+      tag: `${FL_I18N.L("JOBS_SALON")} &amp; ${FL_I18N.L("SALON_SURGERY_SPA")}`,
       icon: "salon/waxing.png",
-      title: "Waxing Studio",
-      lead: "Get a wax treatment today!",
+      title: L("SALON_SURGERY_WAXING_STUDIO"),
+      lead: L("SALON_SURGERY_GET_A_WAX_TREATMENT_TODAY"),
       rows: options.map(([option, price]) => [option, usd(price)]),
-      label: "Pick your service:",
+      label: L("SALON_SURGERY_PICK_YOUR_SERVICE"),
       opts: options.map((name) => name[0]),
-      btn: "Get waxed",
+      btn: L("22B_NIGHTLIFE_GET_WAXED"),
       onGo: (index) =>
         salonPay(options[index][1], () => {
           fx(
@@ -1182,13 +1186,13 @@ const SALON_OPEN = {
             "",
           );
           const phrase = [
-            "got your back waxed",
-            "got your chest and back waxed",
-            'got the "Bro"zilian Package',
-            "got your face waxed",
+            L("SALON_SURGERY_GOT_YOUR_BACK_WAXED"),
+            L("SALON_SURGERY_GOT_YOUR_CHEST_AND_BACK"),
+            L("SALON_SURGERY_GOT_THE_BRO_ZILIAN_PACKAGE"),
+            L("SALON_SURGERY_GOT_YOUR_FACE_WAXED"),
           ][index];
           say(`I ${phrase}.`);
-          notice("That stung", `You ${phrase}. It hurt, but you look great!`, null, true);
+          notice(L("SALON_SURGERY_THAT_STUNG"), L("SALON_SURGERY_YOU_IT_HURT_BUT_YOU", { PHRASE: phrase }), null, true);
         }),
     });
   },
@@ -1198,24 +1202,24 @@ const SALON_OPEN = {
 // =================================================================================================
 const accModOnly = (kind) => (kind === "scar" || kind === "patch") && !modFlag("allAccessories");
 const ACC_CATS = [
-  ["eyewear", "1f576-fe0f", "Eyewear", "Put on some eyewear", "Pick out some eyewear today!"],
-  ["scar", "1fa79", "Scars", "Get a scar on your face", "Pick out a scar today!"],
-  ["patch", "2620-fe0f", "Eye Patch", "Put on an eye patch", "Pick out an eye patch today!"],
-  ["headwear", "1f9e2", "Headwear", "Put on some headwear", "Pick out some headwear today!"],
-  ["mask", "1f383", "Mask", "Put on a halloween mask", "Pick out a halloween mask today!"],
+  ["eyewear", "1f576-fe0f", FL_I18N.L("SALON_SURGERY_EYEWEAR"), L("SALON_SURGERY_PUT_ON_SOME_EYEWEAR"), L("SALON_SURGERY_PICK_OUT_SOME_EYEWEAR_TODAY")],
+  ["scar", "1fa79", FL_I18N.L("SALON_SURGERY_SCARS"), L("SALON_SURGERY_GET_A_SCAR_ON_YOUR"), L("SALON_SURGERY_PICK_OUT_A_SCAR_TODAY")],
+  ["patch", "2620-fe0f", L("SALON_SURGERY_EYE_PATCH"), L("SALON_SURGERY_PUT_ON_AN_EYE_PATCH"), L("SALON_SURGERY_PICK_OUT_AN_EYE_PATCH")],
+  ["headwear", "1f9e2", FL_I18N.L("SALON_SURGERY_HEADWEAR"), L("SALON_SURGERY_PUT_ON_SOME_HEADWEAR"), L("SALON_SURGERY_PICK_OUT_SOME_HEADWEAR_TODAY")],
+  ["mask", "1f383", FL_I18N.L("SALON_SURGERY_MASK"), L("SALON_SURGERY_PUT_ON_A_HALLOWEEN_MASK"), L("SALON_SURGERY_PICK_OUT_A_HALLOWEEN_MASK")],
 ];
 function openAccessories() {
   if (noAccLife() && !isOldEra()) {
     return notice(
-      "Not available",
+      L("CRIME_AND_NOT_AVAILABLE"),
       isOldEra()
-        ? "Accessories aren't available in the 1800s."
-        : "Accessories aren't available while you're in the cartel or the mafia.",
+        ? L("SALON_SURGERY_ACCESSORIES_AREN_T_AVAILABLE_IN")
+        : L("SALON_SURGERY_ACCESSORIES_AREN_T_AVAILABLE_WHILE"),
       null,
       true,
     );
   }
-  sTitle.textContent = "ACCESSORIES";
+  sTitle.textContent = FL_I18N.L("SALON_SURGERY_ACCESSORIES");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
@@ -1232,10 +1236,10 @@ function openAccessories() {
       }
       const wornItem =
         state.acc[category] && ACCESSORIES[category].find((item) => item.id === state.acc[category]);
-      return `<div class="row" data-cat="${catKey}"><img src="emoji/${disabled}.png"><div class="t"><b>${worn}</b><span>${wornItem ? "Wearing: " + wornItem.name : hint}</span></div>${DOTS}</div>`;
+      return `<div class="row" data-cat="${catKey}"><img src="emoji/${disabled}.png"><div class="t"><b>${worn}</b><span>${wornItem ? FL_I18N.L("SALON_SURGERY_WEARING") + wornItem.name : hint}</span></div>${DOTS}</div>`;
     }).join("") +
     (mods.modHair || mods.modSkin
-      ? `<div class="row" id="accMod"><img src="emoji/${mods.modHair ? "2699-fe0f" : "270b"}.png"><div class="t"><b>${modLooksName()}</b><span>${mods.modHair ? (HAIR_FX.find((pair) => pair[0] === state.mod.effect) || [, "Normal"])[1] + " · " + (state.mod.style == null ? "own hair" : "style " + (state.mod.style + 1)) : "Eyes & skin"}</span></div>${CHEV}</div>`
+      ? `<div class="row" id="accMod"><img src="emoji/${mods.modHair ? "2699-fe0f" : "270b"}.png"><div class="t"><b>${modLooksName()}</b><span>${mods.modHair ? (HAIR_FX.find((pair) => pair[0] === state.mod.effect) || [, FL_I18N.L("AVATAR_AND_NORMAL")])[1] + " · " + (state.mod.style == null ? L("SALON_SURGERY_OWN_HAIR") : "style " + (state.mod.style + 1)) : L("SALON_SURGERY_EYES_SKIN")}</span></div>${CHEV}</div>`
       : "");
   sList.querySelectorAll("[data-cat]").forEach(
     (row) =>
@@ -1243,8 +1247,8 @@ function openAccessories() {
         const [cat, , catName] = ACC_CATS[+row.dataset.cat];
         if (accModOnly(cat)) {
           return notice(
-            "Error",
-            `${catName} are only available with the Unlock All Hats & Sunglasses mod enabled.`,
+            FL_I18N.L("JOBS_AND_ERROR"),
+            L("SALON_SURGERY_ARE_ONLY_AVAILABLE_WITH_THE", { CAT_NAME: catName }),
             null,
             true,
           );
@@ -1280,7 +1284,14 @@ function accessoryPicker(catKey) {
     0,
     items.findIndex((entry) => entry.id === state.acc[catId]),
   );
-  ev.innerHTML = `\n      <div class="jm-x" id="propX"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="jm-tag">Accessories</div>\n      <h4><img src="emoji/${catLabel}.png" alt=""><span>${catLower}</span></h4>\n      <div class="lead">${catNote}</div>\n      <div class="acc-prev"><span class="acc-arrow l" id="accL"></span><canvas width="250" height="250" id="accCv"></canvas><span class="acc-arrow r" id="accR"></span></div>\n      <div class="acc-name" id="accName"></div>\n      <button class="jm-apply ev-btn" id="accPick">Select this look</button>`;
+  ev.innerHTML = `
+      <div class="jm-x" id="propX"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div class="jm-tag">${FL_I18N.L("WEB_AND_ACCESSORIES")}</div>
+      <h4><img src="emoji/${catLabel}.png" alt=""><span>${catLower}</span></h4>
+      <div class="lead">${catNote}</div>
+      <div class="acc-prev"><span class="acc-arrow l" id="accL"></span><canvas width="250" height="250" id="accCv"></canvas><span class="acc-arrow r" id="accR"></span></div>
+      <div class="acc-name" id="accName"></div>
+      <button class="jm-apply ev-btn" id="accPick">${FL_I18N.L("HAIR_AND_SELECT_THIS_LOOK")}</button>`;
   const ctx = document.getElementById("accCv").getContext("2d");
   const happy = state.stats.Happiness;
   const mood = happy < 25 ? "sad" : happy < 40 ? "angry" : "happy";
@@ -1335,7 +1346,7 @@ function accessoryPicker(catKey) {
       if (items[start].id) {
         log.lastElementChild.insertAdjacentHTML(
           "beforeend",
-          `<p>${catId === "scar" ? "I got a scar on my face." : catId === "patch" ? "I started wearing an eye patch." : `I started wearing ${catId === "eyewear" ? "" : "a "}${items[start].name.toLowerCase()}.`}</p>`,
+          `<p>${catId === "scar" ? L("SALON_SURGERY_I_GOT_A_SCAR_ON") : catId === "patch" ? L("SALON_SURGERY_I_STARTED_WEARING_AN_EYE") : L("SALON_SURGERY_I_STARTED_WEARING", { VALUE: catId === "eyewear" ? "" : "a ", TO_LOWER_CASE: items[start].name.toLowerCase() })}</p>`,
         );
       }
       renderAvatar();
@@ -1367,9 +1378,9 @@ document.querySelectorAll(".tab[data-tab]").forEach((old) => {
             : state.expelled
               ? eduCard({
                   icon: "1f97e",
-                  title: "Expelled",
-                  lead: `You were expelled from ${state.expelled.from}. You'll start at a new school next year.`,
-                  rows: [["Back At School", "Next year"]],
+                  title: FL_I18N.L("SALON_SURGERY_EXPELLED"),
+                  lead: L("SALON_SURGERY_YOU_WERE_EXPELLED_FROM_YOU", { FROM: state.expelled.from }),
+                  rows: [[L("SALON_SURGERY_BACK_AT_SCHOOL"), L("ACCOUNT_MARKET_NEXT_YEAR")]],
                 })
               : state.age < 6
                 ? openProfile()
@@ -1386,7 +1397,7 @@ document.querySelectorAll(".tab[data-tab]").forEach((old) => {
   const nav = document.querySelector(".nav");
   const panel = document.createElement("div");
   panel.className = "back-tab";
-  panel.innerHTML = "<i></i><span>Back</span>";
+  panel.innerHTML = `<i></i><span>${FL_I18N.L("WAR_AND_BACK")}</span>`;
   nav.append(panel);
   let closing = null;
   let wasOpen = screen.classList.contains("open");
@@ -1562,7 +1573,7 @@ function renderJobLine() {
   const [src, text] = state.prison
     ? [
         "prison/sentence.png",
-        state.prison.death ? "Death Row Inmate" : state.prison.juv ? "Juvenile Delinquent" : "Prisoner",
+        state.prison.death ? L("SALON_SURGERY_DEATH_ROW_INMATE") : state.prison.juv ? L("SALON_SURGERY_JUVENILE_DELINQUENT") : FL_I18N.L("CRIME_AND_PRISONER"),
       ]
     : state.royal && !state.royal.abdicated
       ? [ROY_RANKS[state.royal.rank].ico, state.royal.title]
@@ -1571,26 +1582,26 @@ function renderJobLine() {
         : state.job && mods.militaryExpanded && MIL_RANKS[state.job.c]
           ? [rankInsignia(state.job), mosRole(state.job) || state.job.t]
           : state.uni
-            ? ["emoji/1f393.png", "University Student"]
+            ? ["emoji/1f393.png", L("SALON_SURGERY_UNIVERSITY_STUDENT")]
             : !state.job && state.retired
-              ? ["occ/job-retire.png", "Retired"]
+              ? ["occ/job-retire.png", FL_I18N.L("FAMILY_EVENTS_RETIRED")]
               : state.job
                 ? [state.job.icon || jobIcon(state.job), state.job.t]
                 : state.school && state.school.college
-                  ? ["school/apple.png", `${state.school.level} Student`]
+                  ? ["school/apple.png", FL_I18N.L("SALON_SURGERY_STUDENT", { LEVEL: state.school.level })]
                   : age < 6
-                    ? ["kid/baby-bottle.png", "Infant"]
+                    ? ["kid/baby-bottle.png", FL_I18N.L("SALON_SURGERY_INFANT")]
                     : age < 18 && !state.school && state.poor && state.poor.noSchool
-                      ? [emoji("1f3e0"), "Not in School"]
+                      ? [emoji("1f3e0"), L("SALON_SURGERY_NOT_IN_SCHOOL")]
                       : age < 11
-                        ? ["school/apple.png", "Elementary School Student"]
+                        ? ["school/apple.png", L("SALON_SURGERY_ELEMENTARY_SCHOOL_STUDENT")]
                         : age < 14
-                          ? ["school/apple.png", "Middle School Student"]
+                          ? ["school/apple.png", L("SALON_SURGERY_MIDDLE_SCHOOL_STUDENT")]
                           : age < 18
-                            ? ["school/apple.png", "High School Student"]
+                            ? ["school/apple.png", L("SALON_SURGERY_HIGH_SCHOOL_STUDENT")]
                             : state.money > 1000000
-                              ? [emoji("1f4b0"), "Independently Wealthy"]
-                              : [emoji("1f62c"), "Unemployed"];
+                              ? [emoji("1f4b0"), L("SALON_SURGERY_INDEPENDENTLY_WEALTHY")]
+                              : [emoji("1f62c"), FL_I18N.L("FAMILY_EVENTS_UNEMPLOYED")];
   document.querySelectorAll("#pjobIco").forEach((img) => {
     if (!img.src.endsWith(src)) {
       img.src = src;
@@ -1652,10 +1663,10 @@ const LIFE_G = {
     (state.school && state.school.club && /drama|theater|choir|band/i.test(state.school.club.id)) ||
     chance(0.15)
       ? {
-          first: "The casting director",
+          first: L("SALON_SURGERY_THE_CASTING_DIRECTOR"),
           g: "f",
           rel: 50,
-          role: any(["a TV commercial", "the school play", "a movie", "a music video", "a stage musical"]),
+          role: any([L("SALON_SURGERY_A_TV_COMMERCIAL"), L("SALON_SURGERY_THE_SCHOOL_PLAY"), "a movie", L("MONEY_AND_A_MUSIC_VIDEO"), L("SALON_SURGERY_A_STAGE_MUSICAL")]),
         }
       : null,
   anyone: () => {
@@ -1672,15 +1683,15 @@ const LIFE_G = {
   },
 };
 const LIFE_NAMES = {
-  happiness: "Happiness",
-  health: "Health",
-  looks: "Looks",
-  smarts: "Smarts",
-  confidence: "Confidence",
-  stress: "Stress",
-  relationship: "Relationship",
-  perf: "Job Performance",
-  money: "Money",
+  happiness: FL_I18N.L("LIFE_EVENTS_HAPPINESS"),
+  health: FL_I18N.L("KID_EVENTS_HEALTH"),
+  looks: FL_I18N.L("LIFE_EVENTS_LOOKS"),
+  smarts: FL_I18N.L("LIFE_EVENTS_SMARTS"),
+  confidence: FL_I18N.L("SALON_SURGERY_CONFIDENCE"),
+  stress: FL_I18N.L("JOBS_AND_STRESS"),
+  relationship: FL_I18N.L("WAR_AND_RELATIONSHIP"),
+  perf: L("SALON_SURGERY_JOB_PERFORMANCE"),
+  money: FL_I18N.L("RELATIONSHIPS_AND_MONEY_2"),
 };
 const lifeChanges = (changes) => {
   const parts = Object.entries(changes).filter(([, value]) => value);
@@ -1715,7 +1726,7 @@ function runLifeEvent(extra) {
   renderStats();
   const names = event.choices(npc).map((choice) => choice[0]);
   jCard({
-    tag: "Life",
+    tag: FL_I18N.L("SALON_SURGERY_LIFE"),
     ...(npc.look
       ? {
           person: {
@@ -1729,7 +1740,7 @@ function runLifeEvent(extra) {
       : {}),
     iconSrc: event.icon,
     title: event.title,
-    lead: `${event.text(npc)}<br><br>What will you do?`,
+    lead: `${event.text(npc)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     surprise: true,
     choices: names.map((choiceId, npcArg) => [
       choiceId,
@@ -1784,7 +1795,7 @@ function taxJobs() {
     });
   } else if (state.retired && state.retired.pension && !state.prison) {
     out.push({
-      title: "Pension",
+      title: FL_I18N.L("SALON_SURGERY_PENSION"),
       annualSalary: state.retired.pension,
       payType: "pension",
     });
@@ -1823,23 +1834,23 @@ function taxCard() {
   });
   const history = (state.taxHistory || []).slice(-5).reverse();
   const rows = [
-    ["Annual Salary", usd(tax.gross)],
-    ["Income Tax", `-${usd(tax.incomeTax)}`],
+    [L("SALON_SURGERY_ANNUAL_SALARY"), usd(tax.gross)],
+    [L("SALON_SURGERY_INCOME_TAX"), `-${usd(tax.incomeTax)}`],
     ...(tax.regionalName
-      ? [[tax.usState ? `State Tax (${tax.usState})` : tax.regionalName, `-${usd(tax.regionalTax)}`]]
+      ? [[tax.usState ? L("SALON_SURGERY_STATE_TAX", { US_STATE: tax.usState }) : tax.regionalName, `-${usd(tax.regionalTax)}`]]
       : []),
     ...tax.payrollLines.filter((entry) => entry.amount).map((item) => [item.name, `-${usd(item.amount)}`]),
-    ...(tax.pretax ? [["Health Insurance", `-${usd(tax.pretax)}`]] : []),
-    ...(tax.credits ? [["Child Tax Credit", `+${usd(tax.credits)}`]] : []),
-    ["Take-Home Pay", `<b>${usd(tax.net)}</b>`],
-    ["Effective Tax Rate", `${(tax.effective * 100).toFixed(1)}%`],
+    ...(tax.pretax ? [[L("SALON_SURGERY_HEALTH_INSURANCE"), `-${usd(tax.pretax)}`]] : []),
+    ...(tax.credits ? [[L("SALON_SURGERY_CHILD_TAX_CREDIT"), `+${usd(tax.credits)}`]] : []),
+    [L("SALON_SURGERY_TAKE_HOME_PAY"), `<b>${usd(tax.net)}</b>`],
+    [L("SALON_SURGERY_EFFECTIVE_TAX_RATE"), `${(tax.effective * 100).toFixed(1)}%`],
   ];
   jCard({
-    tag: "Job",
+    tag: FL_I18N.L("GAME_HTML_JOB"),
     iconSrc: "emoji/1f9fe.png",
-    title: "Taxes",
+    title: FL_I18N.L("SPEND_EVENTS_TAXES"),
     close: true,
-    lead: `Your estimated yearly paycheck as ${/^[aeiou]/i.test(job.t) ? "an" : "a"} ${job.t} in ${(COUNTRIES[state.country] || ["your country"])[0]}, before any tips, overtime or bonuses.${history.length ? `<br><br><b>Past years</b><br>${history.map((row) => `Age ${row.age}: earned ${usd(row.gross)}, paid ${usd(row.tax)}, kept ${usd(row.net)}`).join("<br>")}` : ""}`,
+    lead: L("SALON_SURGERY_YOUR_ESTIMATED_YEARLY_PAYCHECK_AS", { VALUE: /^[aeiou]/i.test(job.t) ? "an" : "a", T: job.t, COUNTRIES: (COUNTRIES[state.country] || [L("WAR_AND_YOUR_COUNTRY")])[0], VALUE_2: history.length ? `<br><br><b>${FL_I18N.L("SALON_SURGERY_PAST_YEARS")}</b><br>${history.map((row) => L("SALON_SURGERY_AGE_EARNED_PAID_KEPT", { AGE: row.age, USD: usd(row.gross), USD_2: usd(row.tax), USD_3: usd(row.net) })).join("<br>")}` : "" }),
     rows: rows,
   });
 }
@@ -1869,15 +1880,15 @@ function payAnnualIncome() {
   if (settled.skipped) {
     return;
   }
-  const employer = state.job ? state.job.emp || state.job.c || state.job.t : "EMPLOYER";
+  const employer = state.job ? state.job.emp || state.job.c || state.job.t : FL_I18N.L("MONEY_AND_EMPLOYER");
   if (txNote !== undefined) {
     txNote = {
       memo: "payroll",
-      type: "Payroll",
-      desc: `DIRECT DEP ${String(employer)
+      type: FL_I18N.L("SALON_SURGERY_PAYROLL"),
+      desc: L("MONEY_AND_DIRECT_DEP_PAYROLL", { SLICE: String(employer)
         .toUpperCase()
         .replace(/[^A-Z0-9 ]/g, "")
-        .slice(0, 18)} PAYROLL`,
+        .slice(0, 18) }),
     };
   }
   const gained = input.money - state.money;
@@ -1971,14 +1982,14 @@ const personCard = (who) => ({
   av: who.av,
   person: who,
   table: [
-    ["Name", who.full],
-    ["Gender", who.g === "m" ? "Male" : "Female"],
-    ["Age", who.age],
+    [FL_I18N.L("WAR_AND_NAME"), who.full],
+    [FL_I18N.L("WAR_AND_GENDER_2"), who.g === "m" ? FL_I18N.L("WAR_AND_MALE") : FL_I18N.L("WAR_AND_FEMALE")],
+    [FL_I18N.L("GAME_HTML_AGE"), who.age],
   ],
   bars: [
-    ["Looks", who.looks],
-    ["Smarts", who.smarts],
-    ["Craziness", who.crazy, "o"],
+    [FL_I18N.L("LIFE_EVENTS_LOOKS"), who.looks],
+    [FL_I18N.L("LIFE_EVENTS_SMARTS"), who.smarts],
+    [FL_I18N.L("RELATIONSHIPS_AND_CRAZINESS"), who.crazy, "o"],
   ],
 });
 // =================================================================================================
@@ -1988,35 +1999,35 @@ const EVENTS = [
   {
     min: 2,
     max: 12,
-    kind: "Friend",
+    kind: FL_I18N.L("KID_EVENTS_FRIEND"),
     make() {
       const kid = person(Math.max(2, state.age - 1), state.age + 1);
       return {
         ...personCard(kid),
         icon: "1f917",
-        title: "New Friend",
-        desc: `A little ${kid.kid} named ${kid.first} wants to become your friend.`,
+        title: L("WAR_AND_NEW_FRIEND"),
+        desc: L("SALON_SURGERY_A_LITTLE_NAMED_WANTS_TO", { KID: kid.kid, FIRST: kid.first }),
         choices: [
           [
-            `Become friends with ${kid.him}`,
+            L("SALON_SURGERY_BECOME_FRIENDS_WITH", { HIM: kid.him }),
             () => {
               addFriend(kid, rint(55, 80));
               return fx(
                 {
                   Happiness: 6,
                 },
-                `I became friends with ${kid.full}.`,
+                L("SALON_SURGERY_I_BECAME_FRIENDS_WITH", { FULL: kid.full }),
               );
             },
           ],
           [
-            `Reject ${kid.him}`,
+            FL_I18N.L("SALON_SURGERY_REJECT", { HIM: kid.him }),
             () =>
               fx(
                 {
                   Happiness: -1,
                 },
-                `I rejected ${kid.first}'s friendship.`,
+                L("SALON_SURGERY_I_REJECTED_S_FRIENDSHIP", { FIRST: kid.first }),
               ),
           ],
         ],
@@ -2026,7 +2037,7 @@ const EVENTS = [
   {
     min: 2,
     max: 6,
-    kind: "Playtime",
+    kind: FL_I18N.L("SALON_SURGERY_PLAYTIME"),
     make() {
       const child = person(2, 6);
       return {
@@ -2034,45 +2045,45 @@ const EVENTS = [
         av: child.av,
         person: child,
         icon: "1f9f8",
-        title: "Toy Trouble",
-        desc: `${child.first} is playing with a toy you really want.`,
+        title: L("SALON_SURGERY_TOY_TROUBLE"),
+        desc: L("SALON_SURGERY_IS_PLAYING_WITH_A_TOY", { FIRST: child.first }),
         choices: [
           [
-            "Ask nicely to share",
+            L("SALON_SURGERY_ASK_NICELY_TO_SHARE"),
             () =>
               chance(0.6)
                 ? fx(
                     {
                       Happiness: 4,
                     },
-                    `${child.first} shared the toy with me.`,
+                    L("SALON_SURGERY_SHARED_THE_TOY_WITH_ME", { FIRST: child.first }),
                   )
                 : fx(
                     {
                       Happiness: -3,
                     },
-                    `${child.first} refused to share.`,
+                    L("SALON_SURGERY_REFUSED_TO_SHARE", { FIRST: child.first }),
                   ),
           ],
           [
-            "Snatch it",
+            L("SALON_SURGERY_SNATCH_IT"),
             () =>
               fx(
                 {
                   Happiness: 2,
                   Looks: -1,
                 },
-                `I snatched a toy from ${child.first}. ${child.he[0].toUpperCase() + child.he.slice(1)} cried.`,
+                L("SALON_SURGERY_I_SNATCHED_A_TOY_FROM", { FIRST: child.first, VALUE: child.he[0].toUpperCase() + child.he.slice(1) }),
               ),
           ],
           [
-            "Throw a tantrum",
+            L("KID_EVENTS_THROW_A_TANTRUM"),
             () =>
               fx(
                 {
                   Happiness: -4,
                 },
-                "I threw a tantrum in front of everyone.",
+                L("SALON_SURGERY_I_THREW_A_TANTRUM_IN"),
               ),
           ],
         ],
@@ -2082,45 +2093,45 @@ const EVENTS = [
   {
     min: 4,
     max: 10,
-    kind: "Stranger",
+    kind: FL_I18N.L("FERTILITY_AND_STRANGER"),
     make() {
       person(35, 60);
       return {
-        who: "Stranger",
+        who: FL_I18N.L("FERTILITY_AND_STRANGER"),
         av: "1f9d4",
         icon: "1f36d",
-        title: "Free Candy",
-        desc: "A creepy stranger in a van offers you free candy.",
+        title: L("SALON_SURGERY_FREE_CANDY"),
+        desc: L("SALON_SURGERY_A_CREEPY_STRANGER_IN_A"),
         choices: [
           [
-            "Take the candy",
+            L("SALON_SURGERY_TAKE_THE_CANDY"),
             () =>
               fx(
                 {
                   Health: -6,
                   Happiness: -8,
                 },
-                "I took candy from a stranger. It tasted weird and I felt sick.",
+                L("SALON_SURGERY_I_TOOK_CANDY_FROM_A"),
               ),
           ],
           [
-            "Run away",
+            L("KID_EVENTS_RUN_AWAY"),
             () =>
               fx(
                 {
                   Happiness: 2,
                 },
-                "I ran away from a creepy stranger.",
+                L("SALON_SURGERY_I_RAN_AWAY_FROM_A"),
               ),
           ],
           [
-            "Tell my parents",
+            L("FAMILY_EVENTS_TELL_MY_PARENTS"),
             () =>
               fx(
                 {
                   Smarts: 2,
                 },
-                "I told my parents about a creepy stranger. They called the police.",
+                L("SALON_SURGERY_I_TOLD_MY_PARENTS_ABOUT"),
               ),
           ],
         ],
@@ -2130,52 +2141,52 @@ const EVENTS = [
   {
     min: 6,
     max: 15,
-    kind: "Bully",
+    kind: FL_I18N.L("KID_EVENTS_BULLY"),
     make() {
       const stranger = person(state.age, state.age + 2);
       stranger.crazy = rnd(60, 100);
       return {
         ...personCard(stranger),
         iconSrc: "found/hand-fist.png",
-        title: "Bully",
-        desc: `${stranger.first} cornered you and demanded your lunch money.`,
+        title: FL_I18N.L("KID_EVENTS_BULLY"),
+        desc: L("SALON_SURGERY_CORNERED_YOU_AND_DEMANDED_YOUR", { FIRST: stranger.first }),
         choices: [
           [
-            "Hand it over",
+            L("KID_SOCIAL_HAND_IT_OVER"),
             () =>
               fx(
                 {
                   Happiness: -6,
                 },
-                `I gave my lunch money to the bully, ${stranger.first}.`,
+                L("SALON_SURGERY_I_GAVE_MY_LUNCH_MONEY", { FIRST: stranger.first }),
               ),
           ],
           [
-            "Fight back",
+            L("KID_EVENTS_FIGHT_BACK"),
             () =>
               chance(0.5)
                 ? fx(
                     {
                       Happiness: 8,
                     },
-                    `I beat up the bully, ${stranger.first}!`,
+                    L("SALON_SURGERY_I_BEAT_UP_THE_BULLY", { FIRST: stranger.first }),
                   )
                 : fx(
                     {
                       Health: -10,
                       Looks: -3,
                     },
-                    `${stranger.first} beat me up.`,
+                    L("SALON_SURGERY_BEAT_ME_UP", { FIRST: stranger.first }),
                   ),
           ],
           [
-            "Tell a teacher",
+            L("KID_EVENTS_TELL_A_TEACHER"),
             () =>
               fx(
                 {
                   Happiness: 1,
                 },
-                `I reported ${stranger.first} to a teacher.`,
+                L("SALON_SURGERY_I_REPORTED_TO_A_TEACHER", { FIRST: stranger.first }),
               ),
           ],
         ],
@@ -2185,42 +2196,42 @@ const EVENTS = [
   {
     min: 5,
     max: 85,
-    kind: "Animal",
+    kind: FL_I18N.L("KID_EVENTS_ANIMAL"),
     make: () => ({
-      who: "Stray Puppy",
+      who: L("SALON_SURGERY_STRAY_PUPPY"),
       av: "1f436",
       icon: "1f436",
-      title: "Lost Puppy",
-      desc: "A scruffy, lost puppy is following you home.",
+      title: L("SALON_SURGERY_LOST_PUPPY"),
+      desc: L("SALON_SURGERY_A_SCRUFFY_LOST_PUPPY_IS"),
       choices: [
         [
-          "Keep it",
+          L("FAMILY_EVENTS_KEEP_IT"),
           () =>
             fx(
               {
                 Happiness: 10,
               },
-              "I adopted a stray puppy and named it Biscuit.",
+              L("SALON_SURGERY_I_ADOPTED_A_STRAY_PUPPY"),
             ),
         ],
         [
-          "Take it to a shelter",
+          L("MILEV_GENERAL_TAKE_IT_TO_A_SHELTER"),
           () =>
             fx(
               {
                 Happiness: 3,
               },
-              "I brought a lost puppy to the animal shelter.",
+              L("SALON_SURGERY_I_BROUGHT_A_LOST_PUPPY"),
             ),
         ],
         [
-          "Shoo it away",
+          L("WORK_EVENTS_SHOO_IT_AWAY"),
           () =>
             fx(
               {
                 Happiness: -3,
               },
-              "I shooed away a lost puppy.",
+              L("SALON_SURGERY_I_SHOOED_AWAY_A_LOST"),
             ),
         ],
       ],
@@ -2229,40 +2240,40 @@ const EVENTS = [
   {
     min: 3,
     max: 10,
-    kind: "Treat",
+    kind: FL_I18N.L("22B_NIGHTLIFE_TREAT"),
     make: () => ({
-      who: "Ice Cream Truck",
+      who: L("HOUSING_CARS_ICE_CREAM_TRUCK"),
       av: "1f368",
       icon: "1f368",
-      title: "Ice Cream Truck",
-      desc: "The ice cream truck is driving down your street!",
+      title: L("HOUSING_CARS_ICE_CREAM_TRUCK"),
+      desc: L("SALON_SURGERY_THE_ICE_CREAM_TRUCK_IS"),
       choices: [
         [
-          "Beg for ice cream",
+          L("SALON_SURGERY_BEG_FOR_ICE_CREAM"),
           () =>
             chance(0.6)
               ? fx(
                   {
                     Happiness: 6,
                   },
-                  "My parents bought me ice cream!",
+                  L("SALON_SURGERY_MY_PARENTS_BOUGHT_ME_ICE"),
                 )
               : fx(
                   {
                     Happiness: -4,
                   },
-                  "My parents said no to ice cream.",
+                  L("SALON_SURGERY_MY_PARENTS_SAID_NO_TO"),
                 ),
         ],
         [
-          "Chase the truck",
+          L("SALON_SURGERY_CHASE_THE_TRUCK"),
           () =>
             fx(
               {
                 Health: 2,
                 Happiness: 2,
               },
-              "I chased the ice cream truck down the street.",
+              L("SALON_SURGERY_I_CHASED_THE_ICE_CREAM"),
             ),
         ],
       ],
@@ -2271,16 +2282,16 @@ const EVENTS = [
   {
     min: 7,
     max: 12,
-    kind: "School",
+    kind: FL_I18N.L("JOBS_SCHOOL"),
     make: () => ({
-      who: "Your Teacher",
+      who: L("SALON_SURGERY_YOUR_TEACHER"),
       av: "1f469",
       icon: "1f4da",
-      title: "Spelling Bee",
-      desc: "Your school is holding a spelling bee. Do you want to compete?",
+      title: L("SCHOOL_EVENTS_SPELLING_BEE"),
+      desc: L("SALON_SURGERY_YOUR_SCHOOL_IS_HOLDING_A"),
       choices: [
         [
-          "Compete",
+          FL_I18N.L("KID_SOCIAL_COMPETE"),
           () =>
             state.stats.Smarts > 55 && chance(0.6)
               ? fx(
@@ -2288,56 +2299,56 @@ const EVENTS = [
                     Happiness: 10,
                     Smarts: 3,
                   },
-                  "I won the school spelling bee!",
+                  L("SALON_SURGERY_I_WON_THE_SCHOOL_SPELLING"),
                 )
               : fx(
                   {
                     Happiness: -5,
                   },
-                  "I was eliminated from the spelling bee in the first round.",
+                  L("SALON_SURGERY_I_WAS_ELIMINATED_FROM_THE"),
                 ),
         ],
-        ["Sit this one out", () => "I skipped the spelling bee."],
+        [L("MILEV_DELTA_SIT_THIS_ONE_OUT"), () => L("SALON_SURGERY_I_SKIPPED_THE_SPELLING_BEE")],
       ],
     }),
   },
   {
     min: 8,
     max: 17,
-    kind: "Classmate",
+    kind: FL_I18N.L("SALON_SURGERY_CLASSMATE"),
     make() {
       const peer = person(state.age, state.age);
       return {
         ...personCard(peer),
         icon: "1f4da",
-        title: "Copy Homework",
-        desc: `Your classmate ${peer.first} wants to copy your homework.`,
+        title: L("SALON_SURGERY_COPY_HOMEWORK"),
+        desc: L("SALON_SURGERY_YOUR_CLASSMATE_WANTS_TO_COPY", { FIRST: peer.first }),
         choices: [
           [
-            "Let them copy",
+            L("SALON_SURGERY_LET_THEM_COPY"),
             () =>
               chance(0.25)
                 ? fx(
                     {
                       Happiness: -6,
                     },
-                    `We got caught copying homework. ${peer.first} and I got detention.`,
+                    L("SALON_SURGERY_WE_GOT_CAUGHT_COPYING_HOMEWORK", { FIRST: peer.first }),
                   )
                 : fx(
                     {
                       Happiness: 3,
                     },
-                    `I let ${peer.first} copy my homework.`,
+                    L("SALON_SURGERY_I_LET_COPY_MY_HOMEWORK", { FIRST: peer.first }),
                   ),
           ],
           [
-            "Refuse",
+            FL_I18N.L("MILEV_GENERAL_REFUSE"),
             () =>
               fx(
                 {
                   Smarts: 1,
                 },
-                `I refused to let ${peer.first} copy my homework.`,
+                L("SALON_SURGERY_I_REFUSED_TO_LET_COPY", { FIRST: peer.first }),
               ),
           ],
         ],
@@ -2347,18 +2358,18 @@ const EVENTS = [
   {
     min: 12,
     max: 17,
-    kind: "Crush",
+    kind: FL_I18N.L("KID_EVENTS_CRUSH"),
     make() {
       const date = person(state.age, state.age + 1);
       date.looks = rnd(50, 100);
       return {
         ...personCard(date),
         icon: "1f48c",
-        title: "Secret Admirer",
-        desc: `${date.first} slipped a note into your locker saying ${date.he} likes you.`,
+        title: L("SALON_SURGERY_SECRET_ADMIRER"),
+        desc: L("SALON_SURGERY_SLIPPED_A_NOTE_INTO_YOUR", { FIRST: date.first, HE: date.he }),
         choices: [
           [
-            `Ask ${date.him} out`,
+            L("SALON_SURGERY_ASK_OUT", { HIM: date.him }),
             () =>
               chance(
                 romanceOdds(date, {
@@ -2370,16 +2381,16 @@ const EVENTS = [
                     {
                       Happiness: 12,
                     },
-                    `I started dating ${date.full}.`,
+                    L("SALON_SURGERY_I_STARTED_DATING", { FULL: date.full }),
                   )
                 : fx(
                     {
                       Happiness: -8,
                     },
-                    `${date.first} said it was a prank.`,
+                    L("SALON_SURGERY_SAID_IT_WAS_A_PRANK", { FIRST: date.first }),
                   ),
           ],
-          ["Ignore the note", () => "I ignored a love note."],
+          [L("SALON_SURGERY_IGNORE_THE_NOTE"), () => L("SALON_SURGERY_I_IGNORED_A_LOVE_NOTE")],
         ],
       };
     },
@@ -2387,35 +2398,35 @@ const EVENTS = [
   {
     min: 13,
     max: 30,
-    kind: "Peer Pressure",
+    kind: L("SALON_SURGERY_PEER_PRESSURE"),
     make() {
       const stranger = person(state.age, state.age + 3);
       stranger.crazy = rnd(50, 100);
       return {
         ...personCard(stranger),
         icon: "1f6ac",
-        title: "Cigarette",
-        desc: `${stranger.first} offers you a cigarette ${state.school && !state.school.college ? "behind the gym" : state.school ? "outside the campus library" : state.job ? "on a smoke break at work" : any(["outside a bar", "at a party", "at the bus stop", "in a parking lot"])}.`,
+        title: FL_I18N.L("22B_NIGHTLIFE_CIGARETTE"),
+        desc: L("SALON_SURGERY_OFFERS_YOU_A_CIGARETTE", { FIRST: stranger.first, VALUE: state.school && !state.school.college ? L("SALON_SURGERY_BEHIND_THE_GYM") : state.school ? L("SALON_SURGERY_OUTSIDE_THE_CAMPUS_LIBRARY") : state.job ? L("SALON_SURGERY_ON_A_SMOKE_BREAK_AT") : any([L("SALON_SURGERY_OUTSIDE_A_BAR"), L("RELATIONSHIPS_AND_AT_A_PARTY"), L("SALON_SURGERY_AT_THE_BUS_STOP"), L("SALON_SURGERY_IN_A_PARKING_LOT")]) }),
         choices: [
           [
-            "Smoke it",
+            L("SALON_SURGERY_SMOKE_IT"),
             () =>
               fx(
                 {
                   Health: -5,
                   Happiness: 2,
                 },
-                `I smoked a cigarette with ${stranger.first}.`,
+                L("SALON_SURGERY_I_SMOKED_A_CIGARETTE_WITH", { FIRST: stranger.first }),
               ),
           ],
           [
-            "No thanks",
+            L("KID_EVENTS_NO_THANKS"),
             () =>
               fx(
                 {
                   Health: 1,
                 },
-                `I turned down a cigarette from ${stranger.first}.`,
+                L("SALON_SURGERY_I_TURNED_DOWN_A_CIGARETTE", { FIRST: stranger.first }),
               ),
           ],
         ],
@@ -2425,40 +2436,40 @@ const EVENTS = [
   {
     min: 14,
     max: 25,
-    kind: "Party",
+    kind: FL_I18N.L("KID_EVENTS_PARTY"),
     make() {
       const pal = person(state.age, state.age + 2);
       return {
         ...personCard(pal),
         icon: "1f389",
-        title: "House Party",
-        desc: `${pal.first} is throwing a huge party while ${pal.he === "he" ? "his" : "her"} parents are away.`,
+        title: L("FAMILY_EVENTS_HOUSE_PARTY"),
+        desc: L("SALON_SURGERY_IS_THROWING_A_HUGE_PARTY", { FIRST: pal.first, VALUE: pal.he === "he" ? "his" : "her" }),
         choices: [
           [
-            "Go to the party",
+            L("SALON_SURGERY_GO_TO_THE_PARTY"),
             () =>
               chance(0.2)
                 ? fx(
                     {
                       Happiness: -5,
                     },
-                    "The cops busted the party. I ran home.",
+                    L("SALON_SURGERY_THE_COPS_BUSTED_THE_PARTY"),
                   )
                 : fx(
                     {
                       Happiness: 10,
                     },
-                    `I went to ${pal.first}'s party and had a blast.`,
+                    L("SALON_SURGERY_I_WENT_TO_S_PARTY", { FIRST: pal.first }),
                   ),
           ],
           [
-            "Stay home",
+            L("KID_EVENTS_STAY_HOME"),
             () =>
               fx(
                 {
                   Smarts: 1,
                 },
-                "I stayed home instead of partying.",
+                L("SALON_SURGERY_I_STAYED_HOME_INSTEAD_OF"),
               ),
           ],
         ],
@@ -2468,27 +2479,27 @@ const EVENTS = [
   {
     min: 16,
     max: 28,
-    kind: "Peer Pressure",
+    kind: L("SALON_SURGERY_PEER_PRESSURE"),
     make() {
       const stranger = person(state.age, state.age + 3);
       return {
         ...personCard(stranger),
         icon: "1f37a",
-        title: "Shotgun a Beer",
-        desc: `${stranger.first} dares you to shotgun a beer.`,
+        title: L("SALON_SURGERY_SHOTGUN_A_BEER"),
+        desc: L("SALON_SURGERY_DARES_YOU_TO_SHOTGUN_A", { FIRST: stranger.first }),
         choices: [
           [
-            "Chug it",
+            L("SALON_SURGERY_CHUG_IT"),
             () =>
               fx(
                 {
                   Health: -3,
                   Happiness: 5,
                 },
-                `I shotgunned a beer on a dare from ${stranger.first}.`,
+                L("SALON_SURGERY_I_SHOTGUNNED_A_BEER_ON", { FIRST: stranger.first }),
               ),
           ],
-          ["Decline", () => "I declined a beer."],
+          [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), () => L("SALON_SURGERY_I_DECLINED_A_BEER")],
         ],
       };
     },
@@ -2496,35 +2507,35 @@ const EVENTS = [
   {
     min: 8,
     max: 95,
-    kind: "Found Item",
+    kind: L("SALON_SURGERY_FOUND_ITEM"),
     make() {
       const cash = rnd(20, 400);
       return {
-        who: "A Wallet",
+        who: L("SALON_SURGERY_A_WALLET"),
         av: "1f45b",
         icon: "1f45b",
-        title: "Found Wallet",
-        desc: `You found a wallet on the sidewalk with ${cur()}${cash} inside.`,
+        title: L("SALON_SURGERY_FOUND_WALLET"),
+        desc: L("SALON_SURGERY_YOU_FOUND_A_WALLET_ON", { CUR: cur(), CASH: cash }),
         choices: [
           [
-            "Keep the cash",
+            L("SALON_SURGERY_KEEP_THE_CASH"),
             () =>
               fx(
                 {
                   money: +cash,
                   Happiness: 3,
                 },
-                `I kept ${cur()}${cash} from a wallet I found.`,
+                L("SALON_SURGERY_I_KEPT_FROM_A_WALLET", { CUR: cur(), CASH: cash }),
               ),
           ],
           [
-            "Return it",
+            L("SALON_SURGERY_RETURN_IT"),
             () =>
               fx(
                 {
                   Happiness: 6,
                 },
-                "I returned a lost wallet to its owner. They thanked me.",
+                L("SALON_SURGERY_I_RETURNED_A_LOST_WALLET"),
               ),
           ],
         ],
@@ -2534,33 +2545,33 @@ const EVENTS = [
   {
     min: 18,
     max: 60,
-    kind: "Romance",
+    kind: FL_I18N.L("RELATIONSHIPS_AND_ROMANCE"),
     make() {
       const relative = person(Math.max(18, state.age - 5), state.age + 5);
       return {
         ...personCard(relative),
         icon: "1f48c",
-        title: "Date Request",
-        desc: `${relative.first} asked for your number at the coffee shop.`,
+        title: L("SALON_SURGERY_DATE_REQUEST"),
+        desc: L("SALON_SURGERY_ASKED_FOR_YOUR_NUMBER_AT", { FIRST: relative.first }),
         choices: [
           [
-            "Give my number",
+            L("SALON_SURGERY_GIVE_MY_NUMBER"),
             () =>
               chance(0.75)
                 ? fx(
                     {
                       Happiness: 10,
                     },
-                    `I went on a date with ${relative.full}.`,
+                    L("SALON_SURGERY_I_WENT_ON_A_DATE", { FULL: relative.full }),
                   )
                 : fx(
                     {
                       Happiness: -3,
                     },
-                    `${relative.first} never called me.`,
+                    L("SALON_SURGERY_NEVER_CALLED_ME", { FIRST: relative.first }),
                   ),
           ],
-          [`Reject ${relative.him}`, () => `I rejected ${relative.first}.`],
+          [FL_I18N.L("SALON_SURGERY_REJECT", { HIM: relative.him }), () => FL_I18N.L("SALON_SURGERY_I_REJECTED", { FIRST: relative.first })],
         ],
       };
     },
@@ -2568,35 +2579,35 @@ const EVENTS = [
   {
     min: 18,
     max: 85,
-    kind: "Car Trouble",
+    kind: L("SALON_SURGERY_CAR_TROUBLE"),
     make() {
       const repair = rnd(200, 1500);
       return {
-        who: "Mechanic",
+        who: FL_I18N.L("HOUSING_CARS_MECHANIC"),
         av: "1f468",
         icon: "1f697",
-        title: "Breakdown",
-        desc: `Your car broke down on the highway. A mechanic quotes ${cur()}${repair} for repairs.`,
+        title: FL_I18N.L("SALON_SURGERY_BREAKDOWN"),
+        desc: L("SALON_SURGERY_YOUR_CAR_BROKE_DOWN_ON", { CUR: cur(), REPAIR: repair }),
         choices: [
           [
-            `Pay ${cur()}${repair}`,
+            FL_I18N.L("SALON_SURGERY_PAY", { CUR: cur(), REPAIR: repair }),
             () =>
               state.money >= repair
                 ? fx(
                     {
                       money: -repair,
                     },
-                    `I paid ${cur()}${repair} to fix my car.`,
+                    L("SALON_SURGERY_I_PAID_TO_FIX_MY", { CUR: cur(), REPAIR: repair }),
                   )
                 : fx(
                     {
                       Happiness: -6,
                     },
-                    "I couldn't afford to fix my car.",
+                    L("SALON_SURGERY_I_COULDN_T_AFFORD_TO"),
                   ),
           ],
           [
-            "Try fixing it myself",
+            L("SALON_SURGERY_TRY_FIXING_IT_MYSELF"),
             () =>
               chance(0.4)
                 ? fx(
@@ -2604,13 +2615,13 @@ const EVENTS = [
                       Smarts: 3,
                       Happiness: 5,
                     },
-                    "I fixed my own car!",
+                    L("SALON_SURGERY_I_FIXED_MY_OWN_CAR"),
                   )
                 : fx(
                     {
                       Health: -4,
                     },
-                    "I hurt my hand trying to fix my car.",
+                    L("SALON_SURGERY_I_HURT_MY_HAND_TRYING"),
                   ),
           ],
         ],
@@ -2620,16 +2631,16 @@ const EVENTS = [
   {
     min: 18,
     max: 95,
-    kind: "Gamble",
+    kind: FL_I18N.L("TIMBER_METALS_GAMBLE"),
     make: () => ({
-      who: "Gas Station",
+      who: L("RELATIONSHIPS_AND_GAS_STATION"),
       av: "1f9d1",
       icon: "1f3b0",
-      title: "Scratch Ticket",
-      desc: "The cashier asks if you want a $5 scratch-off ticket.",
+      title: L("SALON_SURGERY_SCRATCH_TICKET"),
+      desc: L("SALON_SURGERY_THE_CASHIER_ASKS_IF_YOU"),
       choices: [
         [
-          "Buy one",
+          L("SALON_SURGERY_BUY_ONE"),
           () =>
             chance(0.08)
               ? fx(
@@ -2637,66 +2648,66 @@ const EVENTS = [
                     money: 5000,
                     Happiness: 20,
                   },
-                  "I won $5,000 on a scratch ticket!",
+                  L("SALON_SURGERY_I_WON_5_000_ON"),
                 )
               : fx(
                   {
                     money: -5,
                   },
-                  "I lost $5 on a scratch ticket.",
+                  L("SALON_SURGERY_I_LOST_5_ON_A"),
                 ),
         ],
-        ["No thanks", () => "I passed on a lottery ticket."],
+        [L("KID_EVENTS_NO_THANKS"), () => L("SALON_SURGERY_I_PASSED_ON_A_LOTTERY")],
       ],
     }),
   },
   {
     min: 18,
     max: 70,
-    kind: "Work",
+    kind: FL_I18N.L("WAR_AND_WORK"),
     make() {
       const stranger = person(25, 55);
       return {
         ...personCard(stranger),
         icon: "1f494",
-        title: "Credit Thief",
-        desc: `Your coworker ${stranger.first} took credit for your hard work in a meeting.`,
+        title: L("MILEV_SEALS_CREDIT_THIEF"),
+        desc: L("SALON_SURGERY_YOUR_COWORKER_TOOK_CREDIT_FOR", { FIRST: stranger.first }),
         choices: [
           [
-            "Confront them",
+            L("SALON_SURGERY_CONFRONT_THEM"),
             () =>
               fx(
                 {
                   Happiness: 3,
                 },
-                `I confronted ${stranger.first} for stealing credit.`,
+                L("SALON_SURGERY_I_CONFRONTED_FOR_STEALING_CREDIT", { FIRST: stranger.first }),
               ),
           ],
           [
-            "Report to the boss",
+            L("SALON_SURGERY_REPORT_TO_THE_BOSS"),
             () =>
               chance(0.5)
                 ? fx(
                     {
                       Happiness: 6,
                     },
-                    `The boss sided with me against ${stranger.first}.`,
+                    L("SALON_SURGERY_THE_BOSS_SIDED_WITH_ME", { FIRST: stranger.first }),
                   )
                 : fx(
                     {
                       Happiness: -5,
                     },
-                    "The boss ignored my complaint.",
+                    L("SALON_SURGERY_THE_BOSS_IGNORED_MY_COMPLAINT"),
                   ),
           ],
           [
-            "Let it go",
+            L("MILEV_GENERAL_LET_IT_GO"),
             () =>
               fx(
                 {
                   Happiness: -4,
                 },
-                "I let a coworker steal credit for my work.",
+                L("SALON_SURGERY_I_LET_A_COWORKER_STEAL"),
               ),
           ],
         ],
@@ -2706,43 +2717,43 @@ const EVENTS = [
   {
     min: 18,
     max: 90,
-    kind: "Neighbor",
+    kind: FL_I18N.L("KID_EVENTS_NEIGHBOR"),
     make() {
       const stranger = person(20, 80);
       return {
         ...personCard(stranger),
         icon: "1f62d",
-        title: "Noisy Neighbor",
-        desc: `Your neighbor ${stranger.first} has been blasting music at 3 AM.`,
+        title: L("SALON_SURGERY_NOISY_NEIGHBOR"),
+        desc: L("SALON_SURGERY_YOUR_NEIGHBOR_HAS_BEEN_BLASTING", { FIRST: stranger.first }),
         choices: [
           [
-            "Knock on their door",
+            L("SALON_SURGERY_KNOCK_ON_THEIR_DOOR"),
             () =>
               fx(
                 {
                   Happiness: 2,
                 },
-                `I asked ${stranger.first} to turn the music down.`,
+                L("SALON_SURGERY_I_ASKED_TO_TURN_THE", { FIRST: stranger.first }),
               ),
           ],
           [
-            "Call the police",
+            L("WORK_EVENTS_CALL_THE_POLICE"),
             () =>
               fx(
                 {
                   Happiness: 1,
                 },
-                `I called the police on my neighbor, ${stranger.first}.`,
+                L("SALON_SURGERY_I_CALLED_THE_POLICE_ON", { FIRST: stranger.first }),
               ),
           ],
           [
-            "Bang on the wall",
+            L("SALON_SURGERY_BANG_ON_THE_WALL"),
             () =>
               fx(
                 {
                   Happiness: -2,
                 },
-                "I banged on the wall. The music got louder.",
+                L("SALON_SURGERY_I_BANGED_ON_THE_WALL"),
               ),
           ],
         ],
@@ -2752,16 +2763,16 @@ const EVENTS = [
   {
     min: 18,
     max: 70,
-    kind: "Fitness",
+    kind: FL_I18N.L("RELATIONSHIPS_AND_FITNESS"),
     make: () => ({
-      who: "Gym Salesman",
+      who: L("SALON_SURGERY_GYM_SALESMAN"),
       av: "1f468",
       icon: "1f3cb-fe0f",
-      title: "Gym Membership",
-      desc: "A gym is offering you a year-long membership for $300.",
+      title: L("SALON_SURGERY_GYM_MEMBERSHIP"),
+      desc: L("SALON_SURGERY_A_GYM_IS_OFFERING_YOU"),
       choices: [
         [
-          "Sign up ($300)",
+          L("SALON_SURGERY_SIGN_UP_300"),
           () =>
             state.money >= 300
               ? fx(
@@ -2770,46 +2781,46 @@ const EVENTS = [
                     Health: 8,
                     Looks: 4,
                   },
-                  "I signed up for a gym membership.",
+                  L("SALON_SURGERY_I_SIGNED_UP_FOR_A"),
                 )
-              : "I couldn't afford a gym membership.",
+              : L("SALON_SURGERY_I_COULDN_T_AFFORD_A"),
         ],
-        ["Pass", () => "I passed on a gym membership."],
+        [FL_I18N.L("MILEV_GREENBERETS_PASS"), () => L("SALON_SURGERY_I_PASSED_ON_A_GYM")],
       ],
     }),
   },
   {
     min: 40,
     max: 100,
-    kind: "Health",
+    kind: FL_I18N.L("KID_EVENTS_HEALTH"),
     make() {
       const cost = rnd(500, 4000);
       return {
-        who: "Your Doctor",
+        who: L("SALON_SURGERY_YOUR_DOCTOR"),
         av: "1f469",
         icon: "1f912",
-        title: "Health Scare",
-        desc: `Your doctor found something worrying and recommends a ${cur()}${cost} procedure.`,
+        title: L("FAMILY_EVENTS_HEALTH_SCARE"),
+        desc: L("SALON_SURGERY_YOUR_DOCTOR_FOUND_SOMETHING_WORRYING", { CUR: cur(), COST: cost }),
         choices: [
           [
-            `Get the procedure (${cur()}${cost})`,
+            L("SALON_SURGERY_GET_THE_PROCEDURE", { CUR: cur(), COST: cost }),
             () =>
               fx(
                 {
                   money: -cost,
                   Health: 15,
                 },
-                "I had a medical procedure. I feel much better.",
+                L("SALON_SURGERY_I_HAD_A_MEDICAL_PROCEDURE"),
               ),
           ],
           [
-            "Ignore it",
+            L("MILEV_GENERAL_IGNORE_IT"),
             () =>
               fx(
                 {
                   Health: -12,
                 },
-                "I ignored my doctor's advice.",
+                L("SALON_SURGERY_I_IGNORED_MY_DOCTOR_S"),
               ),
           ],
         ],
@@ -2819,16 +2830,16 @@ const EVENTS = [
   {
     min: 50,
     max: 100,
-    kind: "Scam",
+    kind: FL_I18N.L("SPEND_EVENTS_SCAM"),
     make: () => ({
-      who: "Unknown Caller",
+      who: L("SALON_SURGERY_UNKNOWN_CALLER"),
       av: "1f4de",
       icon: "1f4f1",
-      title: "Suspicious Call",
-      desc: "Someone claiming to be from your bank asks for your account PIN.",
+      title: L("SALON_SURGERY_SUSPICIOUS_CALL"),
+      desc: L("SALON_SURGERY_SOMEONE_CLAIMING_TO_BE_FROM"),
       choices: [
         [
-          "Give them the PIN",
+          L("SALON_SURGERY_GIVE_THEM_THE_PIN"),
           () => {
             const cut = Math.round(state.money * 0.3);
             return fx(
@@ -2836,18 +2847,18 @@ const EVENTS = [
                 money: -cut,
                 Happiness: -15,
               },
-              `I was scammed out of ${cur()}${cut.toLocaleString()}.`,
+              L("SALON_SURGERY_I_WAS_SCAMMED_OUT_OF", { CUR: cur(), TO_LOCALE_STRING: cut.toLocaleString() }),
             );
           },
         ],
         [
-          "Hang up",
+          L("SALON_SURGERY_HANG_UP"),
           () =>
             fx(
               {
                 Smarts: 2,
               },
-              "I hung up on a scam caller.",
+              L("SALON_SURGERY_I_HUNG_UP_ON_A"),
             ),
         ],
       ],
@@ -2856,34 +2867,34 @@ const EVENTS = [
   {
     min: 20,
     max: 85,
-    kind: "Invitation",
+    kind: FL_I18N.L("SALON_SURGERY_INVITATION"),
     make() {
       const stranger = person(20, 40);
       return {
         ...personCard(stranger),
         icon: "1f492",
-        title: "Wedding Invite",
-        desc: `Your old friend ${stranger.first} invited you to ${stranger.he === "he" ? "his" : "her"} wedding.`,
+        title: L("FAMILY_EVENTS_WEDDING_INVITE"),
+        desc: L("SALON_SURGERY_YOUR_OLD_FRIEND_INVITED_YOU", { FIRST: stranger.first, VALUE: stranger.he === "he" ? "his" : "her" }),
         choices: [
           [
-            "Attend",
+            FL_I18N.L("SALON_SURGERY_ATTEND"),
             () =>
               fx(
                 {
                   Happiness: 7,
                   money: -100,
                 },
-                `I attended ${stranger.full}'s wedding.`,
+                L("SALON_SURGERY_I_ATTENDED_S_WEDDING", { FULL: stranger.full }),
               ),
           ],
           [
-            "Make an excuse",
+            L("FAMILY_EVENTS_MAKE_AN_EXCUSE"),
             () =>
               fx(
                 {
                   Happiness: -2,
                 },
-                `I skipped ${stranger.first}'s wedding.`,
+                L("SALON_SURGERY_I_SKIPPED_S_WEDDING", { FIRST: stranger.first }),
               ),
           ],
         ],
@@ -2893,40 +2904,40 @@ const EVENTS = [
   {
     min: 8,
     max: 40,
-    kind: "Spooky",
+    kind: FL_I18N.L("SALON_SURGERY_SPOOKY"),
     make() {
       const friend = person(state.age, state.age + 2);
       return {
         ...personCard(friend),
         icon: "1f47b",
-        title: "Haunted House",
-        desc: `${friend.first} dares you to spend the night in the abandoned house down the road.`,
+        title: L("SALON_SURGERY_HAUNTED_HOUSE"),
+        desc: L("SALON_SURGERY_DARES_YOU_TO_SPEND_THE", { FIRST: friend.first }),
         choices: [
           [
-            "Accept the dare",
+            L("SALON_SURGERY_ACCEPT_THE_DARE"),
             () =>
               chance(0.5)
                 ? fx(
                     {
                       Happiness: 8,
                     },
-                    "I survived a night in a haunted house!",
+                    L("SALON_SURGERY_I_SURVIVED_A_NIGHT_IN"),
                   )
                 : fx(
                     {
                       Happiness: -10,
                     },
-                    "I saw a ghost and ran home screaming.",
+                    L("SALON_SURGERY_I_SAW_A_GHOST_AND"),
                   ),
           ],
           [
-            "Chicken out",
+            L("KID_SOCIAL_CHICKEN_OUT"),
             () =>
               fx(
                 {
                   Happiness: -2,
                 },
-                `I chickened out of ${friend.first}'s dare.`,
+                L("SALON_SURGERY_I_CHICKENED_OUT_OF_S", { FIRST: friend.first }),
               ),
           ],
         ],
@@ -2936,44 +2947,44 @@ const EVENTS = [
   {
     min: 2,
     max: 6,
-    kind: "Babysitter",
+    kind: FL_I18N.L("JOBS_BABYSITTER"),
     make() {
       const teen = person(16, 22);
       teen.crazy = rnd(40, 100);
       return {
         ...personCard(teen),
         icon: "1f63f",
-        title: "Mean Babysitter",
-        desc: `Your babysitter ${teen.first} won't let you watch cartoons.`,
+        title: L("SALON_SURGERY_MEAN_BABYSITTER"),
+        desc: L("SALON_SURGERY_YOUR_BABYSITTER_WON_T_LET", { FIRST: teen.first }),
         choices: [
           [
-            "Cry",
+            FL_I18N.L("KID_EVENTS_CRY"),
             () =>
               fx(
                 {
                   Happiness: -3,
                 },
-                "I cried until my babysitter gave up.",
+                L("SALON_SURGERY_I_CRIED_UNTIL_MY_BABYSITTER"),
               ),
           ],
           [
-            "Bite them",
+            L("SALON_SURGERY_BITE_THEM"),
             () =>
               fx(
                 {
                   Happiness: 3,
                 },
-                `I bit my babysitter, ${teen.first}.`,
+                L("SALON_SURGERY_I_BIT_MY_BABYSITTER", { FIRST: teen.first }),
               ),
           ],
           [
-            "Behave",
+            FL_I18N.L("FAMILY_EVENTS_BEHAVE"),
             () =>
               fx(
                 {
                   Smarts: 1,
                 },
-                "I behaved for my babysitter.",
+                L("SALON_SURGERY_I_BEHAVED_FOR_MY_BABYSITTER"),
               ),
           ],
         ],
@@ -2983,44 +2994,44 @@ const EVENTS = [
   {
     min: 55,
     max: 100,
-    kind: "Family",
+    kind: FL_I18N.L("KID_EVENTS_FAMILY"),
     make() {
       const kid = person(5, 12);
       return {
         ...personCard(kid),
         icon: "1f381",
-        title: "Grandkid Visit",
-        desc: `A neighborhood ${kid.kid}, ${kid.first}, asks if you have any stories from the old days.`,
+        title: L("SALON_SURGERY_GRANDKID_VISIT"),
+        desc: L("SALON_SURGERY_A_NEIGHBORHOOD_ASKS_IF_YOU", { KID: kid.kid, FIRST: kid.first }),
         choices: [
           [
-            "Tell a story",
+            L("SALON_SURGERY_TELL_A_STORY"),
             () =>
               fx(
                 {
                   Happiness: 6,
                 },
-                `I told ${kid.first} stories about my youth.`,
+                L("SALON_SURGERY_I_TOLD_STORIES_ABOUT_MY", { FIRST: kid.first }),
               ),
           ],
           [
-            "Give them $20",
+            L("SALON_SURGERY_GIVE_THEM_20"),
             () =>
               fx(
                 {
                   money: -20,
                   Happiness: 4,
                 },
-                `I gave ${kid.first} $20.`,
+                FL_I18N.L("SALON_SURGERY_I_GAVE_20", { FIRST: kid.first }),
               ),
           ],
           [
-            "Shoo them off my lawn",
+            L("SALON_SURGERY_SHOO_THEM_OFF_MY_LAWN"),
             () =>
               fx(
                 {
                   Happiness: -1,
                 },
-                "I yelled at a kid to get off my lawn.",
+                L("SALON_SURGERY_I_YELLED_AT_A_KID"),
               ),
           ],
         ],
@@ -3030,44 +3041,44 @@ const EVENTS = [
   {
     min: 16,
     max: 45,
-    kind: "Street",
+    kind: FL_I18N.L("SPEND_EVENTS_STREET"),
     make() {
       const teen = person(18, 35);
       teen.crazy = rnd(70, 100);
       return {
         ...personCard(teen),
         icon: "1f94a",
-        title: "Bar Fight",
-        desc: `${teen.first} bumped into you at a bar and is looking for a fight.`,
+        title: L("MILEV_GREENBERETS_BAR_FIGHT"),
+        desc: L("SALON_SURGERY_BUMPED_INTO_YOU_AT_A", { FIRST: teen.first }),
         choices: [
           [
-            "Fight",
+            FL_I18N.L("TIMBER_METALS_FIGHT"),
             () =>
               chance(0.5)
                 ? fx(
                     {
                       Happiness: 6,
                     },
-                    `I knocked out ${teen.first} in a bar fight.`,
+                    L("SALON_SURGERY_I_KNOCKED_OUT_IN_A", { FIRST: teen.first }),
                   )
                 : fx(
                     {
                       Health: -12,
                       Looks: -5,
                     },
-                    `${teen.first} beat me up in a bar.`,
+                    L("SALON_SURGERY_BEAT_ME_UP_IN_A", { FIRST: teen.first }),
                   ),
           ],
-          ["Walk away", () => "I walked away from a bar fight."],
+          [L("MILEV_GREENBERETS_WALK_AWAY"), () => L("SALON_SURGERY_I_WALKED_AWAY_FROM_A")],
           [
-            "Buy them a drink",
+            L("SALON_SURGERY_BUY_THEM_A_DRINK"),
             () =>
               fx(
                 {
                   money: -10,
                   Happiness: 3,
                 },
-                `I bought ${teen.first} a drink. We became friends.`,
+                L("SALON_SURGERY_I_BOUGHT_A_DRINK_WE", { FIRST: teen.first }),
               ),
           ],
         ],
@@ -3077,35 +3088,35 @@ const EVENTS = [
   {
     min: 17,
     max: 19,
-    kind: "College",
+    kind: FL_I18N.L("SPEND_EVENTS_COLLEGE"),
     make: () => ({
-      who: "Admissions",
+      who: FL_I18N.L("SALON_SURGERY_ADMISSIONS"),
       av: "1f393",
       icon: "1f393",
-      title: "College Letter",
-      desc: "A university sent you a scholarship offer letter!",
+      title: L("FAMILY_EVENTS_COLLEGE_LETTER"),
+      desc: L("SALON_SURGERY_A_UNIVERSITY_SENT_YOU_A"),
       choices: [
         [
-          "Accept",
+          FL_I18N.L("MILEV_RANGERS_ACCEPT"),
           () =>
             fx(
               {
                 Smarts: 8,
                 Happiness: 8,
               },
-              "I accepted a university scholarship.",
+              L("SALON_SURGERY_I_ACCEPTED_A_UNIVERSITY_SCHOLARSHIP"),
             ),
         ],
-        ["Decline", () => "I declined a university scholarship."],
+        [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), () => L("SALON_SURGERY_I_DECLINED_A_UNIVERSITY_SCHOLARSHIP")],
       ],
     }),
   },
 ];
 const FX_KEYS = {
-  h: "Happiness",
-  he: "Health",
-  s: "Smarts",
-  l: "Looks",
+  h: FL_I18N.L("LIFE_EVENTS_HAPPINESS"),
+  he: FL_I18N.L("KID_EVENTS_HEALTH"),
+  s: FL_I18N.L("LIFE_EVENTS_SMARTS"),
+  l: FL_I18N.L("LIFE_EVENTS_LOOKS"),
   m: "money",
 };
 const toFx = (src) =>

@@ -42,7 +42,7 @@
   const note = (title, text, cb) => notice(title, text, cb || null, true);
   const card = (o) => {
     try {
-      jCard({ tag: "Crime", ...o });
+      jCard({ tag: FL_I18N.L("SETUP_AND_CRIME"), ...o });
     } catch (e) {
       warn("card", e);
     }
@@ -51,7 +51,7 @@
   const caught = (charge, text) => {
     sfx(false);
     state.record = (state.record || 0) + 1;
-    note("Busted", text, () => {
+    note(FL_I18N.L("WAR_AND_BUSTED"), text, () => {
       try {
         arrest(charge);
       } catch (e) {
@@ -101,23 +101,23 @@
 
   // ------------------------------------------------------------------ trespassing
   const SPOTS = [
-    { id: "urbex", t: "Abandoned factory", d: "Urban exploring. Rusty stairs, graffiti and maybe something worth taking.", risk: 0.12 },
-    { id: "pool", t: "A rich neighbor's pool", d: "Midnight swim in a pool that is not yours.", risk: 0.28 },
-    { id: "roof", t: "A skyscraper rooftop", d: "The city from the edge, with no permission and no harness.", risk: 0.2 },
-    { id: "zoo", t: "The zoo after hours", d: "Climb the fence and meet the animals when nobody is looking.", risk: 0.3 },
-    { id: "base", t: "A military base", d: "Fences, floodlights, armed guards. The dumbest thing on this list.", risk: 0.55 },
+    { id: "urbex", t: L("CRIME_EXTRA_ABANDONED_FACTORY"), d: L("CRIME_EXTRA_URBAN_EXPLORING_RUSTY_STAIRS_GRAFFITI"), risk: 0.12 },
+    { id: "pool", t: L("CRIME_EXTRA_A_RICH_NEIGHBOR_S_POOL"), d: L("CRIME_EXTRA_MIDNIGHT_SWIM_IN_A_POOL"), risk: 0.28 },
+    { id: "roof", t: L("CRIME_EXTRA_A_SKYSCRAPER_ROOFTOP"), d: L("CRIME_EXTRA_THE_CITY_FROM_THE_EDGE"), risk: 0.2 },
+    { id: "zoo", t: L("CRIME_EXTRA_THE_ZOO_AFTER_HOURS"), d: L("CRIME_EXTRA_CLIMB_THE_FENCE_AND_MEET"), risk: 0.3 },
+    { id: "base", t: L("CRIME_EXTRA_A_MILITARY_BASE"), d: L("CRIME_EXTRA_FENCES_FLOODLIGHTS_ARMED_GUARDS_THE"), risk: 0.55 },
   ];
   function trespass() {
     snd("choice");
     const x = X();
     card({
       iconSrc: "crime/trespass.png",
-      title: "Trespassing",
-      lead: "Pick a place you are definitely not allowed to be.",
-      rows: [["Times caught", String(x.trespassCaught || 0)]],
+      title: FL_I18N.L("CRIME_AND_TRESPASSING"),
+      lead: L("CRIME_EXTRA_PICK_A_PLACE_YOU_ARE"),
+      rows: [[L("CRIME_EXTRA_TIMES_CAUGHT"), String(x.trespassCaught || 0)]],
       choices: [
         ...SPOTS.map((s) => [s.t, () => goTrespass(s)]),
-        ["Back out", () => back()],
+        [L("CRIME_AND_BACK_OUT"), () => back()],
       ],
     });
   }
@@ -127,70 +127,70 @@
     if (ch(risk)) {
       x.trespassCaught = (x.trespassCaught || 0) + 1;
       const base = s.id === "base";
-      return caught(base ? "trespassing on a military base" : s.id === "urbex" || s.id === "pool" ? "trespassing" : "criminal trespass", base ? "Floodlights, dogs and a very angry sergeant. You are on the ground with a rifle pointed at your head." : "Someone saw you and called the police. The patrol car is already there.");
+      return caught(base ? L("CRIME_EXTRA_TRESPASSING_ON_A_MILITARY_BASE") : s.id === "urbex" || s.id === "pool" ? "trespassing" : L("CRIME_EXTRA_CRIMINAL_TRESPASS"), base ? L("CRIME_EXTRA_FLOODLIGHTS_DOGS_AND_A_VERY") : L("CRIME_EXTRA_SOMEONE_SAW_YOU_AND_CALLED"));
     }
     const roll = rnd();
     if (s.id === "urbex") {
       if (roll < 0.1) {
-        stat("Health", -ri(5, 15));
-        sayIt("I fell through a rotten floor while exploring an abandoned factory.");
-        return note("Rotten floor", "A board gives way and you drop one level. Bruised, you limp out.", back);
+        stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(5, 15));
+        sayIt(L("CRIME_EXTRA_I_FELL_THROUGH_A_ROTTEN"));
+        return note(L("CRIME_EXTRA_ROTTEN_FLOOR"), L("CRIME_EXTRA_A_BOARD_GIVES_WAY_AND"), back);
       }
       if (roll < 0.4) {
         const g = price(ri(60, 900));
         addMoney(g);
-        stat("Happiness", ri(3, 6));
-        sayIt("I found something worth selling while exploring an abandoned factory.");
-        return note("Scrap and a surprise", `You come out with copper and an old toolbox. ${money(g)} at the scrapyard.`, back);
+        stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(3, 6));
+        sayIt(L("CRIME_EXTRA_I_FOUND_SOMETHING_WORTH_SELLING"));
+        return note(L("CRIME_EXTRA_SCRAP_AND_A_SURPRISE"), L("CRIME_EXTRA_YOU_COME_OUT_WITH_COPPER", { MONEY: money(g) }), back);
       }
-      stat("Happiness", ri(4, 8));
-      sayIt("I explored an abandoned factory.");
-      return note("Ghost town", "You walk through decades of dust and leave with the best photos of your life.", back);
+      stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(4, 8));
+      sayIt(L("CRIME_EXTRA_I_EXPLORED_AN_ABANDONED_FACTORY"));
+      return note(L("CRIME_EXTRA_GHOST_TOWN"), L("CRIME_EXTRA_YOU_WALK_THROUGH_DECADES_OF"), back);
     }
     if (s.id === "pool") {
-      stat("Happiness", ri(6, 10));
-      sayIt("I broke into a rich neighbor's pool for a midnight swim.");
-      return note("Midnight swim", "The water is perfect and the city lights shine on it. Nobody notices.", back);
+      stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(6, 10));
+      sayIt(L("CRIME_EXTRA_I_BROKE_INTO_A_RICH"));
+      return note(L("CRIME_EXTRA_MIDNIGHT_SWIM"), L("CRIME_EXTRA_THE_WATER_IS_PERFECT_AND"), back);
     }
     if (s.id === "roof") {
       if (roll < 0.06) {
-        stat("Health", -ri(20, 45));
-        sayIt("I slipped on a rooftop ledge.");
-        return note("Slipped", "Your foot slides on the ledge. You catch the railing, barely, and tear your shoulder.", back);
+        stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(20, 45));
+        sayIt(L("CRIME_EXTRA_I_SLIPPED_ON_A_ROOFTOP"));
+        return note(FL_I18N.L("CRIME_EXTRA_SLIPPED"), L("CRIME_EXTRA_YOUR_FOOT_SLIDES_ON_THE"), back);
       }
-      stat("Happiness", ri(8, 13));
-      sayIt("I snuck onto a skyscraper rooftop to watch the sunrise.");
-      return note("Top of the world", "You watch the sun come up over the whole city from the roof. Worth it.", back);
+      stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(8, 13));
+      sayIt(L("CRIME_EXTRA_I_SNUCK_ONTO_A_SKYSCRAPER"));
+      return note(L("CRIME_EXTRA_TOP_OF_THE_WORLD"), L("CRIME_EXTRA_YOU_WATCH_THE_SUN_COME"), back);
     }
     if (s.id === "zoo") {
       if (roll < 0.12) {
-        stat("Health", -ri(8, 20));
-        sayIt("I got bitten after sneaking into the zoo.");
-        return note("Too close", "You reach over the rail and something with teeth takes your hand. You run bleeding to the fence.", back);
+        stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(8, 20));
+        sayIt(L("CRIME_EXTRA_I_GOT_BITTEN_AFTER_SNEAKING"));
+        return note(L("SERIAL_KILLER_TOO_CLOSE"), L("CRIME_EXTRA_YOU_REACH_OVER_THE_RAIL"), back);
       }
-      stat("Happiness", ri(8, 12));
-      sayIt("I snuck into the zoo after hours.");
-      return note("After hours", "The zoo is silent and the animals are awake. A lion stares at you through the dark.", back);
+      stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(8, 12));
+      sayIt(L("CRIME_EXTRA_I_SNUCK_INTO_THE_ZOO"));
+      return note(L("CRIME_EXTRA_AFTER_HOURS"), L("CRIME_EXTRA_THE_ZOO_IS_SILENT_AND"), back);
     }
     if (roll < 0.25) {
-      stat("Happiness", ri(12, 18));
-      sayIt("I walked around a military base and saw something I was not supposed to see.");
-      return note("You saw it", "You slip between two hangars and see what is parked inside. You leave before anyone sees you. You will never tell anyone.", back);
+      stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(12, 18));
+      sayIt(L("CRIME_EXTRA_I_WALKED_AROUND_A_MILITARY"));
+      return note(L("CRIME_EXTRA_YOU_SAW_IT"), L("CRIME_EXTRA_YOU_SLIP_BETWEEN_TWO_HANGARS"), back);
     }
-    stat("Happiness", ri(5, 9));
-    sayIt("I snuck onto a military base and got away with it.");
-    note("Nobody noticed", "Your heart is trying to leave your chest. You get over the fence and sprint to the road.", back);
+    stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(5, 9));
+    sayIt(L("CRIME_EXTRA_I_SNUCK_ONTO_A_MILITARY"));
+    note(L("CRIME_EXTRA_NOBODY_NOTICED"), L("CRIME_EXTRA_YOUR_HEART_IS_TRYING_TO"), back);
   }
 
   // ------------------------------------------------------------------ street racing
   const TIERS = [
-    { t: "Rookie race", stake: 600, tough: 0 },
-    { t: "Local crew", stake: 4000, tough: 1 },
-    { t: "Pro circuit", stake: 20000, tough: 2 },
-    { t: "King of the street", stake: 90000, tough: 3 },
+    { t: L("CRIME_EXTRA_ROOKIE_RACE"), stake: 600, tough: 0 },
+    { t: L("CRIME_EXTRA_LOCAL_CREW"), stake: 4000, tough: 1 },
+    { t: L("CRIME_EXTRA_PRO_CIRCUIT"), stake: 20000, tough: 2 },
+    { t: L("CRIME_EXTRA_KING_OF_THE_STREET"), stake: 90000, tough: 3 },
   ];
   const bestCar = () => (Array.isArray(state.cars) ? state.cars.slice().sort((a, b) => (b.cond || 0) - (a.cond || 0))[0] : null);
-  const carName = (c) => `${c.make || ""} ${c.model || ""}`.trim() || "your car";
+  const carName = (c) => `${c.make || ""} ${c.model || ""}`.trim() || L("CRIME_EXTRA_YOUR_CAR");
   const carPower = (c) => {
     let tn = "";
     try {
@@ -202,23 +202,23 @@
   function race() {
     snd("choice");
     const c = bestCar();
-    if (state.age < 16) return note("Too young", "You can't enter a street race at your age.", back);
-    if (!c) return note("No car", "You need a car to race. Buy or steal one first.", back);
+    if (state.age < 16) return note(L("JOBS_AND_TOO_YOUNG_2"), L("CRIME_EXTRA_YOU_CAN_T_ENTER_A"), back);
+    if (!c) return note(L("CRIME_EXTRA_NO_CAR"), L("CRIME_EXTRA_YOU_NEED_A_CAR_TO"), back);
     card({
       iconSrc: "crime/streetrace.png",
-      title: "Street Racing",
-      lead: `Midnight, an empty industrial road and a crowd with phones. You roll up in your ${carName(c)} (condition ${Math.round(c.cond || 0)}%).`,
-      rows: [["Record", `${X().race.wins} wins · ${X().race.losses} losses`]],
+      title: L("CRIME_AND_STREET_RACING"),
+      lead: L("CRIME_EXTRA_MIDNIGHT_AN_EMPTY_INDUSTRIAL_ROAD", { CAR_NAME: carName(c), ROUND: Math.round(c.cond || 0) }),
+      rows: [[FL_I18N.L("FAMILY_TREE_RECORD"), L("CRIME_EXTRA_WINS_LOSSES", { WINS: X().race.wins, LOSSES: X().race.losses })]],
       choices: [
-        ...TIERS.map((t) => [`${t.t} (stake ${money(price(t.stake))})`, () => goRace(t, c)]),
-        ["Back out", () => back()],
+        ...TIERS.map((t) => [FL_I18N.L("CRIME_EXTRA_STAKE", { T: t.t, MONEY: money(price(t.stake)) }), () => goRace(t, c)]),
+        [L("CRIME_AND_BACK_OUT"), () => back()],
       ],
     });
   }
   function goRace(t, c) {
     const x = X();
     const stake = price(t.stake);
-    if (cash() < stake) return note("Not enough money", `They want ${money(stake)} on the table.`, race);
+    if (cash() < stake) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("CRIME_EXTRA_THEY_WANT_ON_THE_TABLE", { MONEY: money(stake) }), race);
     const p = cl(0.28 + carPower(c) * 0.55 - t.tough * 0.07, 0.1, 0.82);
     addMoney(-stake);
     const finish = () => {
@@ -226,15 +226,15 @@
         sfx(true);
         x.race.wins++;
         addMoney(stake * 2);
-        stat("Happiness", ri(6, 12));
-        sayIt(`I won a street race in my ${carName(c)} and took ${money(stake)}.`);
-        note("You won", `You cross the line first. The crowd goes crazy and you take home ${money(stake * 2)}.`, back);
+        stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(6, 12));
+        sayIt(L("CRIME_EXTRA_I_WON_A_STREET_RACE", { CAR_NAME: carName(c), MONEY: money(stake) }));
+        note(L("CRIME_EXTRA_YOU_WON"), L("CRIME_EXTRA_YOU_CROSS_THE_LINE_FIRST", { MONEY: money(stake * 2) }), back);
       } else {
         sfx(false);
         x.race.losses++;
-        stat("Happiness", -ri(1, 4));
-        sayIt("I lost a street race.");
-        note("You lost", `Taillights in front of you the whole way. Your ${money(stake)} stake is gone.`, back);
+        stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), -ri(1, 4));
+        sayIt(L("CRIME_EXTRA_I_LOST_A_STREET_RACE"));
+        note(L("CRIME_EXTRA_YOU_LOST"), L("CRIME_EXTRA_TAILLIGHTS_IN_FRONT_OF_YOU", { MONEY: money(stake) }), back);
       }
     };
     const r = rnd();
@@ -242,28 +242,28 @@
       sfx(false);
       x.race.crashes++;
       c.cond = Math.max(1, (c.cond || 50) - ri(15, 45));
-      stat("Health", -ri(8, 30));
-      sayIt("I crashed my car in a street race.");
-      return note("Crash", `You lose the back end in a corner and hit the barrier. ${carName(c)} is badly damaged. You lose the ${money(stake)} stake.`, back);
+      stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(8, 30));
+      sayIt(L("CRIME_EXTRA_I_CRASHED_MY_CAR_IN"));
+      return note(FL_I18N.L("CRIME_AND_CRASH"), L("CRIME_EXTRA_YOU_LOSE_THE_BACK_END", { CAR_NAME: carName(c), MONEY: money(stake) }), back);
     }
     if (r < 0.27) {
       return card({
         iconSrc: "crime/police-car.png",
-        title: "Sirens",
-        lead: "Blue lights come around the corner right in the middle of the race. Everyone scatters.",
+        title: FL_I18N.L("CRIME_EXTRA_SIRENS"),
+        lead: L("CRIME_EXTRA_BLUE_LIGHTS_COME_AROUND_THE"),
         choices: [
-          ["Pull over and take it", () => {
+          [L("CRIME_EXTRA_PULL_OVER_AND_TAKE_IT"), () => {
             addMoney(stake);
-            caught(ch(0.5) ? "street racing" : "reckless driving", "You pull over, hands on the wheel. The officer is not amused.");
+            caught(ch(0.5) ? L("CRIME_EXTRA_STREET_RACING") : L("POLICE_EVENTS_RECKLESS_DRIVING"), L("CRIME_EXTRA_YOU_PULL_OVER_HANDS_ON"));
           }],
-          ["Floor it", () => {
+          [L("MILEV_DELTA_FLOOR_IT"), () => {
             if (ch(0.5 + carPower(c) * 0.3)) {
-              stat("Happiness", ri(6, 10));
-              sayIt("I outran the police after a street race.");
-              return note("Gone", "You take three turns on two wheels and kill the lights. They never find you. Stake lost, adrenaline gained.", back);
+              stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(6, 10));
+              sayIt(L("CRIME_EXTRA_I_OUTRAN_THE_POLICE_AFTER"));
+              return note(FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), L("CRIME_EXTRA_YOU_TAKE_THREE_TURNS_ON"), back);
             }
             c.cond = Math.max(1, (c.cond || 50) - ri(5, 20));
-            caught("evading police", "They box you in on the highway ramp. The chase ends in handcuffs.");
+            caught(L("CRIME_EXTRA_EVADING_POLICE"), L("CRIME_EXTRA_THEY_BOX_YOU_IN_ON"));
           }],
         ],
       });
@@ -273,24 +273,24 @@
 
   // ------------------------------------------------------------------ illegal betting
   const GAMES = [
-    { t: "Underground fight night", p: 0.42, m: 2.2 },
-    { t: "Street dice", p: 0.46, m: 2 },
-    { t: "Backroom poker", p: 0.28, m: 3.2 },
-    { t: "The bookie (longshot)", p: 0.12, m: 7 },
+    { t: L("CRIME_EXTRA_UNDERGROUND_FIGHT_NIGHT"), p: 0.42, m: 2.2 },
+    { t: L("CRIME_EXTRA_STREET_DICE"), p: 0.46, m: 2 },
+    { t: L("CRIME_EXTRA_BACKROOM_POKER"), p: 0.28, m: 3.2 },
+    { t: L("CRIME_EXTRA_THE_BOOKIE_LONGSHOT"), p: 0.12, m: 7 },
   ];
   function bet() {
     snd("choice");
     const x = X();
-    if (state.age < 16) return note("Too young", "No underground ring will take your bets at your age.", back);
+    if (state.age < 16) return note(L("JOBS_AND_TOO_YOUNG_2"), L("CRIME_EXTRA_NO_UNDERGROUND_RING_WILL_TAKE"), back);
     card({
       iconSrc: "crime/betting.png",
-      title: "Illegal Betting",
-      lead: "No licenses, no limits and no refunds. Cash only.",
-      rows: [["Won", money(x.bet.won)], ["Lost", money(x.bet.lost)], ["Owed to the shark", money(x.bet.debt)]],
+      title: L("CRIME_AND_ILLEGAL_BETTING"),
+      lead: L("CRIME_EXTRA_NO_LICENSES_NO_LIMITS_AND"),
+      rows: [[FL_I18N.L("SERIAL_KILLER_WON"), money(x.bet.won)], [FL_I18N.L("MINING_AND_LOST"), money(x.bet.lost)], [L("CRIME_EXTRA_OWED_TO_THE_SHARK"), money(x.bet.debt)]],
       choices: [
         ...GAMES.map((g) => [g.t, () => stakes(g)]),
-        [x.bet.debt > 0 ? `Pay back the shark (${money(Math.min(x.bet.debt, cash()))})` : `Borrow from a loan shark (${money(price(3000))})`, () => shark()],
-        ["Walk away", () => back()],
+        [x.bet.debt > 0 ? L("CRIME_EXTRA_PAY_BACK_THE_SHARK", { MONEY: money(Math.min(x.bet.debt, cash())) }) : L("CRIME_EXTRA_BORROW_FROM_A_LOAN_SHARK", { MONEY: money(price(3000)) }), () => shark()],
+        [L("MILEV_GREENBERETS_WALK_AWAY"), () => back()],
       ],
     });
   }
@@ -298,15 +298,15 @@
     const x = X();
     if (x.bet.debt > 0) {
       const pay = Math.min(x.bet.debt, cash());
-      if (pay <= 0) return note("No money", "You have nothing to pay with.", bet);
+      if (pay <= 0) return note(L("MONEY_AND_NO_MONEY"), L("CRIME_EXTRA_YOU_HAVE_NOTHING_TO_PAY"), bet);
       addMoney(-pay);
       x.bet.debt -= pay;
-      return note("Payment", x.bet.debt > 0 ? `You hand over ${money(pay)}. You still owe ${money(x.bet.debt)}.` : "You are clean with the shark. For now.", bet);
+      return note(FL_I18N.L("CRIME_EXTRA_PAYMENT"), x.bet.debt > 0 ? L("CRIME_EXTRA_YOU_HAND_OVER_YOU_STILL", { MONEY: money(pay), MONEY_2: money(x.bet.debt) }) : L("CRIME_EXTRA_YOU_ARE_CLEAN_WITH_THE"), bet);
     }
     const n = price(3000);
     addMoney(n);
     x.bet.debt = Math.round(n * 1.1);
-    note("Loan", `A man with a thin smile counts out ${money(n)}. It grows every year. Do not be late.`, bet);
+    note(FL_I18N.L("TIMBER_METALS_LOAN"), L("CRIME_EXTRA_A_MAN_WITH_A_THIN", { MONEY: money(n) }), bet);
   }
   function stakes(g) {
     const m = cash();
@@ -314,17 +314,17 @@
     card({
       iconSrc: "crime/betting.png",
       title: g.t,
-      lead: `Pays x${g.m} if you win. Your money: ${money(m)}.`,
-      choices: [...opts.map((v) => [`Bet ${money(v)}`, () => play2(g, v)]), ["Back", () => bet()]],
+      lead: L("CRIME_EXTRA_PAYS_X_IF_YOU_WIN", { M: g.m, MONEY: money(m) }),
+      choices: [...opts.map((v) => [FL_I18N.L("CASINO_GAMES_BET", { MONEY: money(v) }), () => play2(g, v)]), [FL_I18N.L("WAR_AND_BACK"), () => bet()]],
     });
   }
   function play2(g, v) {
     const x = X();
-    if (cash() < v) return note("Not enough money", "You can't cover that bet.", bet);
+    if (cash() < v) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("CRIME_EXTRA_YOU_CAN_T_COVER_THAT"), bet);
     if (ch(0.07)) {
       addMoney(-v);
       x.bet.lost += v;
-      return caught("illegal gambling", "The ring gets raided mid-bet. Cops come through every door and your cash is evidence.");
+      return caught(L("CRIME_EXTRA_ILLEGAL_GAMBLING"), L("CRIME_EXTRA_THE_RING_GETS_RAIDED_MID"));
     }
     addMoney(-v);
     const rigged = ch(0.08);
@@ -333,49 +333,49 @@
       const w = Math.round(v * g.m);
       addMoney(w);
       x.bet.won += w - v;
-      stat("Happiness", ri(5, 10));
-      sayIt(`I won ${money(w - v)} in an underground bet.`);
-      note("You win", `${g.t}: ${money(w)} on the table, all yours.`, bet);
+      stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(5, 10));
+      sayIt(L("CRIME_EXTRA_I_WON_IN_AN_UNDERGROUND", { MONEY: money(w - v) }));
+      note(L("CRIME_EXTRA_YOU_WIN"), L("CRIME_EXTRA_ON_THE_TABLE_ALL_YOURS", { T: g.t, MONEY: money(w) }), bet);
     } else {
       sfx(false);
       x.bet.lost += v;
-      stat("Happiness", -ri(2, 6));
-      sayIt(`I lost ${money(v)} in an underground bet.`);
-      note(rigged ? "Rigged" : "You lose", rigged ? "The game was fixed from the start. You find out when it's too late." : `${g.t}: gone. ${money(v)} lighter.`, bet);
+      stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), -ri(2, 6));
+      sayIt(L("CRIME_EXTRA_I_LOST_IN_AN_UNDERGROUND", { MONEY: money(v) }));
+      note(rigged ? FL_I18N.L("CRIME_EXTRA_RIGGED") : L("CRIME_EXTRA_YOU_LOSE"), rigged ? L("CRIME_EXTRA_THE_GAME_WAS_FIXED_FROM") : L("CRIME_EXTRA_GONE_LIGHTER", { T: g.t, MONEY: money(v) }), bet);
     }
   }
 
   // ------------------------------------------------------------------ train robbery
   const CARGO = [
-    { t: "Freight cars (electronics)", base: 0.42, lo: 150000, hi: 600000 },
-    { t: "Armored cash car", base: 0.28, lo: 500000, hi: 2000000 },
-    { t: "Gold bullion shipment", base: 0.18, lo: 1500000, hi: 6000000 },
+    { t: L("CRIME_EXTRA_FREIGHT_CARS_ELECTRONICS"), base: 0.42, lo: 150000, hi: 600000 },
+    { t: L("CRIME_EXTRA_ARMORED_CASH_CAR"), base: 0.28, lo: 500000, hi: 2000000 },
+    { t: L("CRIME_EXTRA_GOLD_BULLION_SHIPMENT"), base: 0.18, lo: 1500000, hi: 6000000 },
   ];
   const HOW = [
-    { t: "Hop aboard at a slow curve", mod: 0.03 },
-    { t: "Block the tracks and board", mod: -0.05 },
-    { t: "Drop from a bridge onto the roof", mod: 0.06, hurt: 0.2 },
+    { t: L("CRIME_EXTRA_HOP_ABOARD_AT_A_SLOW"), mod: 0.03 },
+    { t: L("CRIME_EXTRA_BLOCK_THE_TRACKS_AND_BOARD"), mod: -0.05 },
+    { t: L("CRIME_EXTRA_DROP_FROM_A_BRIDGE_ONTO"), mod: 0.06, hurt: 0.2 },
   ];
   function train() {
     snd("choice");
     const x = X();
-    if (state.age < 16) return note("Too young", "You can't pull off a train robbery at your age.", back);
+    if (state.age < 16) return note(L("JOBS_AND_TOO_YOUNG_2"), L("CRIME_EXTRA_YOU_CAN_T_PULL_OFF"), back);
     const scouted = x.rail.scout === state.age;
     card({
       iconSrc: "crime/locomotive.png",
-      title: "Train Robbery",
-      lead: "A cargo train is passing through town. Pick the cargo, then how you get on.",
-      rows: [["Jobs pulled", String(x.rail.jobs)], ["Scouted this year", scouted ? "Yes (+ odds)" : "No"]],
+      title: L("CRIME_AND_TRAIN_ROBBERY"),
+      lead: L("CRIME_EXTRA_A_CARGO_TRAIN_IS_PASSING"),
+      rows: [[L("CRIME_EXTRA_JOBS_PULLED"), String(x.rail.jobs)], [L("CRIME_EXTRA_SCOUTED_THIS_YEAR"), scouted ? L("CRIME_EXTRA_YES_ODDS") : L("WAR_AND_NO")]],
       choices: [
-        [scouted ? "Already scouted this year" : "Scout the line first (safe)", () => {
+        [scouted ? L("CRIME_EXTRA_ALREADY_SCOUTED_THIS_YEAR") : L("CRIME_EXTRA_SCOUT_THE_LINE_FIRST_SAFE"), () => {
           if (!scouted) {
             x.rail.scout = state.age;
-            stat("Smarts", 1);
-            note("Scouted", "You time the schedule, find the blind curve and count the guards. You know where the cars are.", train);
+            stat(FL_I18N.L("LIFE_EVENTS_SMARTS"), 1);
+            note(FL_I18N.L("CRIME_EXTRA_SCOUTED"), L("CRIME_EXTRA_YOU_TIME_THE_SCHEDULE_FIND"), train);
           } else train();
         }],
         ...CARGO.map((c) => [c.t, () => how(c)]),
-        ["Back out", () => back()],
+        [L("CRIME_AND_BACK_OUT"), () => back()],
       ],
     });
   }
@@ -384,22 +384,22 @@
     card({
       iconSrc: "crime/locomotive.png",
       title: c.t,
-      lead: "How do you get on the train?",
+      lead: L("CRIME_EXTRA_HOW_DO_YOU_GET_ON"),
       choices: [
         ...HOW.map((h) => [h.t, () => crew(c, h)]),
-        ["Back", () => train()],
+        [FL_I18N.L("WAR_AND_BACK"), () => train()],
       ],
     });
   }
   function crew(c, h) {
     card({
       iconSrc: "crime/locomotive.png",
-      title: "Crew",
-      lead: "Solo means you keep it all. A crew helps, but takes a quarter and any of them can talk.",
+      title: FL_I18N.L("DRUGS_CREW"),
+      lead: L("CRIME_EXTRA_SOLO_MEANS_YOU_KEEP_IT"),
       choices: [
-        ["Go alone", () => run(c, h, false)],
-        ["Bring a crew (+ odds, 25% cut)", () => run(c, h, true)],
-        ["Back", () => how(c)],
+        [L("KID_EVENTS_GO_ALONE"), () => run(c, h, false)],
+        [L("CRIME_EXTRA_BRING_A_CREW_ODDS_25"), () => run(c, h, true)],
+        [FL_I18N.L("WAR_AND_BACK"), () => how(c)],
       ],
     });
   }
@@ -408,9 +408,9 @@
     const scouted = x.rail.scout === state.age;
     const p = cl(c.base + h.mod + (crewOn ? 0.14 : 0) + (scouted ? 0.12 : 0) + ((state.stats && state.stats.Smarts) || 50) / 1000, 0.05, 0.8);
     if (h.hurt && ch(h.hurt)) {
-      stat("Health", -ri(15, 40));
-      sayIt("I broke bones jumping onto a moving train.");
-      return note("Bad landing", "The jump goes wrong. You hit the roof wrong and roll, and the train rolls on without you. Everything hurts.", back);
+      stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(15, 40));
+      sayIt(L("CRIME_EXTRA_I_BROKE_BONES_JUMPING_ONTO"));
+      return note(L("CRIME_EXTRA_BAD_LANDING"), L("CRIME_EXTRA_THE_JUMP_GOES_WRONG_YOU"), back);
     }
     if (ch(p)) {
       sfx(true);
@@ -421,19 +421,19 @@
       x.rail.jobs++;
       x.rail.loot += g;
       x.rail.heat = ch(0.5) ? 2 : 1;
-      stat("Happiness", ri(8, 15));
-      sayIt(`I robbed a train and got away with ${money(g)}.`);
-      if (!crewOn || !ch(0.12)) return note("Clean getaway", `You clear the cars before the next station. ${money(g)} in the bag. The feds will be looking.`, back);
-      return note("Clean getaway", `${money(g)} in the bag, but someone in your crew has a big mouth.`, () => (x.rail.heat = 3, back()));
+      stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(8, 15));
+      sayIt(L("CRIME_EXTRA_I_ROBBED_A_TRAIN_AND", { MONEY: money(g) }));
+      if (!crewOn || !ch(0.12)) return note(L("CRIME_EXTRA_CLEAN_GETAWAY"), L("CRIME_EXTRA_YOU_CLEAR_THE_CARS_BEFORE", { MONEY: money(g) }), back);
+      return note(L("CRIME_EXTRA_CLEAN_GETAWAY"), L("CRIME_EXTRA_IN_THE_BAG_BUT_SOMEONE", { MONEY: money(g) }), () => (x.rail.heat = 3, back()));
     }
     if (ch(0.3)) {
-      stat("Health", -ri(20, 45));
+      stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(20, 45));
       const g = price(Math.round(ri(c.lo, c.hi) * 0.3));
       addMoney(g);
-      sayIt("I got shot during a train robbery.");
-      return note("Shot", `The guards open fire. You get out with ${money(g)} and a bullet in your side.`, () => caught("assaulting a rail guard", "Hospital, then handcuffs. The cops were waiting."));
+      sayIt(L("CRIME_EXTRA_I_GOT_SHOT_DURING_A"));
+      return note(FL_I18N.L("BASKETBALL_SHOT"), L("CRIME_EXTRA_THE_GUARDS_OPEN_FIRE_YOU", { MONEY: money(g) }), () => caught(L("CRIME_EXTRA_ASSAULTING_A_RAIL_GUARD"), L("CRIME_EXTRA_HOSPITAL_THEN_HANDCUFFS_THE_COPS")));
     }
-    caught("train robbery", "The guards were ready. A federal agent was riding in the second car and you walk straight into him.");
+    caught(L("MARKET_HORSES_TRAIN_ROBBERY"), L("CRIME_EXTRA_THE_GUARDS_WERE_READY_A"));
   }
 
   // ------------------------------------------------------------------ yearly: shark, feds
@@ -447,17 +447,17 @@
       if (cash() >= x.bet.debt) {
         addMoney(-x.bet.debt);
         x.bet.debt = 0;
-        setTimeout(() => note("The shark collected", "Two men picked up what you owed, with interest. At least it is over."), 600);
+        setTimeout(() => note(L("CRIME_EXTRA_THE_SHARK_COLLECTED"), L("CRIME_EXTRA_TWO_MEN_PICKED_UP_WHAT")), 600);
       } else if (x.bet.debt > price(1500)) {
-        stat("Health", -ri(8, 20));
-        stat("Happiness", -ri(6, 12));
-        sayIt("Loan sharks beat me up over my gambling debt.");
-        setTimeout(() => note("The shark's men", `You owe ${money(x.bet.debt)}. They break two of your ribs to make the point.`), 600);
+        stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(8, 20));
+        stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), -ri(6, 12));
+        sayIt(L("CRIME_EXTRA_LOAN_SHARKS_BEAT_ME_UP"));
+        setTimeout(() => note(L("CRIME_EXTRA_THE_SHARK_S_MEN"), L("CRIME_EXTRA_YOU_OWE_THEY_BREAK_TWO", { MONEY: money(x.bet.debt) })), 600);
       }
     }
     if (x.rail.heat > 0) {
       x.rail.heat--;
-      if (ch(0.18) && !state.prison) setTimeout(() => caught("train robbery", "Federal agents trace the loot back to you. They are at your door at dawn."), 800);
+      if (ch(0.18) && !state.prison) setTimeout(() => caught(L("MARKET_HORSES_TRAIN_ROBBERY"), L("CRIME_EXTRA_FEDERAL_AGENTS_TRACE_THE_LOOT")), 800);
     }
   }
 

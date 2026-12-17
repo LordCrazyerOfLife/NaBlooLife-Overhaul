@@ -9,8 +9,8 @@
     i = (e) => Math.max(0, Math.min(100, Math.round(e))),
     s = (e) =>
       "m" === e
-        ? { he: "he", him: "him", his: "his", He: "He", His: "His" }
-        : { he: "she", him: "her", his: "her", He: "She", His: "Her" },
+        ? { he: "he", him: "him", his: "his", He: "He", His: FL_I18N.L("WAR_AND_HIS") }
+        : { he: "she", him: "her", his: "her", He: FL_I18N.L("LIFE_EVENTS_SHE"), His: FL_I18N.L("WAR_AND_HER") },
     d = (e) => Math.max(0, state.age + e.off),
     l = (e) => `${e.first} ${e.last}`,
     h = (e) => (/^[aeiou]/i.test(e) ? "an" : "a"),
@@ -29,7 +29,7 @@
         .replace(/\{His\}/g, o.His);
     },
     c = (e, t = "happy") => ({ name: l(e), look: e.look, g: e.g, age: d(e), mood: t }),
-    y = (e) => jCard({ tag: "Serial Killer", ...e }),
+    y = (e) => jCard({ tag: FL_I18N.L("SERIAL_KILLER_SERIAL_KILLER"), ...e }),
     m = (t) => (e().used || {})[t] === state.age,
     g = (t) => {
       e().notice = i(e().notice + t);
@@ -60,93 +60,93 @@
   const w = (e) => play(`sk_${e}`),
     b = (e, t, o) =>
       `<div class="ev-bars" style="margin:22px 4px 0"><b>${e}</b><i><u style="width:${Math.max(4, i(t))}%;background:${o || barCol(i(t))}"></u></i></div>`,
-    k = (e) => b("Effectiveness", e),
+    k = (e) => b(FL_I18N.L("SERIAL_KILLER_EFFECTIVENESS"), e),
     v = (e, t) => {
       e.sus = i((e.sus || 0) + t);
     },
     I = [
-      "Grim Reaper",
-      "The Night Stalker",
-      "The Shadow",
-      "The Phantom",
-      "The Collector",
-      "The Butcher",
-      "The Ghost",
-      "The Hunter",
-      "The Artist",
-      "The Watcher",
-      "Mr. Nobody",
-      "The Puppeteer",
-      "The Undertaker",
-      "The Raven",
-      "The Surgeon",
-      "The Tailor",
-      "The Gentleman",
-      "The Wolf",
-      "The Silent One",
-      "The Midnight Man",
-      "The Lullaby",
-      "The Bogeyman",
-      "The Taxidermist",
-      "The Chameleon",
+      FL_I18N.L("SERIAL_KILLER_GRIM_REAPER"),
+      FL_I18N.L("SERIAL_KILLER_THE_NIGHT_STALKER"),
+      FL_I18N.L("SERIAL_KILLER_THE_SHADOW"),
+      FL_I18N.L("SMUGGLING_THE_PHANTOM"),
+      FL_I18N.L("SERIAL_KILLER_THE_COLLECTOR"),
+      FL_I18N.L("FIGHTER_THE_BUTCHER"),
+      FL_I18N.L("SMUGGLING_THE_GHOST"),
+      FL_I18N.L("SERIAL_KILLER_THE_HUNTER"),
+      FL_I18N.L("COUNTERFEIT_THE_ARTIST"),
+      FL_I18N.L("SERIAL_KILLER_THE_WATCHER"),
+      FL_I18N.L("SERIAL_KILLER_MR_NOBODY"),
+      FL_I18N.L("SERIAL_KILLER_THE_PUPPETEER"),
+      FL_I18N.L("LIFE_AND_THE_UNDERTAKER"),
+      FL_I18N.L("SERIAL_KILLER_THE_RAVEN"),
+      FL_I18N.L("SERIAL_KILLER_THE_SURGEON"),
+      FL_I18N.L("SERIAL_KILLER_THE_TAILOR"),
+      FL_I18N.L("SERIAL_KILLER_THE_GENTLEMAN"),
+      FL_I18N.L("SERIAL_KILLER_THE_WOLF"),
+      FL_I18N.L("SERIAL_KILLER_THE_SILENT_ONE"),
+      FL_I18N.L("SERIAL_KILLER_THE_MIDNIGHT_MAN"),
+      FL_I18N.L("SERIAL_KILLER_THE_LULLABY"),
+      FL_I18N.L("SERIAL_KILLER_THE_BOGEYMAN"),
+      FL_I18N.L("SERIAL_KILLER_THE_TAXIDERMIST"),
+      FL_I18N.L("SERIAL_KILLER_THE_CHAMELEON"),
     ],
     T = [
-      "Butcher",
-      "Strangler",
-      "Stalker",
-      "Slasher",
-      "Ripper",
-      "Phantom",
-      "Reaper",
-      "Shadow",
-      "Creeper",
-      "Monster",
-      "Killer",
-      "Hunter",
+      FL_I18N.L("JOBS_BUTCHER"),
+      FL_I18N.L("SERIAL_KILLER_STRANGLER"),
+      FL_I18N.L("SERIAL_KILLER_STALKER"),
+      FL_I18N.L("SERIAL_KILLER_SLASHER"),
+      FL_I18N.L("SERIAL_KILLER_RIPPER"),
+      FL_I18N.L("SERIAL_KILLER_PHANTOM"),
+      FL_I18N.L("SERIAL_KILLER_REAPER"),
+      FL_I18N.L("MARKET_HORSES_SHADOW"),
+      FL_I18N.L("SERIAL_KILLER_CREEPER"),
+      FL_I18N.L("SERIAL_KILLER_MONSTER"),
+      FL_I18N.L("SERIAL_KILLER_KILLER"),
+      FL_I18N.L("SERIAL_KILLER_HUNTER"),
     ],
     $ = [
-      "Bay Harbor",
-      "Riverside",
-      "Golden State",
-      "Green River",
-      "Hillside",
-      "Lakeshore",
-      "Midtown",
-      "Boardwalk",
-      "Moonlight",
-      "Westside",
-      "Harbor Hill",
-      "Twin Oaks",
+      FL_I18N.L("SERIAL_KILLER_BAY_HARBOR"),
+      FL_I18N.L("DEATH_AND_RIVERSIDE"),
+      FL_I18N.L("SERIAL_KILLER_GOLDEN_STATE"),
+      FL_I18N.L("SERIAL_KILLER_GREEN_RIVER"),
+      FL_I18N.L("SERIAL_KILLER_HILLSIDE"),
+      FL_I18N.L("SERIAL_KILLER_LAKESHORE"),
+      FL_I18N.L("SERIAL_KILLER_MIDTOWN"),
+      FL_I18N.L("SERIAL_KILLER_BOARDWALK"),
+      FL_I18N.L("ERA_ACTIVITIES_MOONLIGHT"),
+      FL_I18N.L("SERIAL_KILLER_WESTSIDE"),
+      FL_I18N.L("SERIAL_KILLER_HARBOR_HILL"),
+      FL_I18N.L("SERIAL_KILLER_TWIN_OAKS"),
     ],
     Y = [
-      ["The Strangler", "Strangle Them", "strangled {v}"],
-      ["The Blade", "Stab Them", "stabbed {v}"],
-      ["The Poisoner", "Poison Them", "poisoned {v}"],
-      ["The Bludgeoner", "Hit Them With a Bat", "beat {v} with a baseball bat"],
-      ["The Drowner", "Drown Them", "drowned {v}"],
-      ["The Torch", "Burn Them", "set {v} on fire"],
-      ["The Driver", "Run Them Over", "ran over {v} with a car"],
-      ["The Trapper", "Bear Trap", "caught {v} in a bear trap"],
-      ["The Electrician", "Electrocute Them", "electrocuted {v}"],
-      ["The Pusher", "Push Down Stairs", "pushed {v} down the stairs"],
+      [FL_I18N.L("SERIAL_KILLER_THE_STRANGLER"), FL_I18N.L("CRIME_AND_STRANGLE_THEM"), "strangled {v}"],
+      [FL_I18N.L("SERIAL_KILLER_THE_BLADE"), FL_I18N.L("CRIME_AND_STAB_THEM"), "stabbed {v}"],
+      [FL_I18N.L("SERIAL_KILLER_THE_POISONER"), FL_I18N.L("CRIME_AND_POISON_THEM"), "poisoned {v}"],
+      [FL_I18N.L("SERIAL_KILLER_THE_BLUDGEONER"), FL_I18N.L("CRIME_AND_HIT_THEM_WITH_A_BAT"), "beat {v} with a baseball bat"],
+      [FL_I18N.L("SERIAL_KILLER_THE_DROWNER"), FL_I18N.L("CRIME_AND_DROWN_THEM"), "drowned {v}"],
+      [FL_I18N.L("SERIAL_KILLER_THE_TORCH"), FL_I18N.L("CRIME_AND_BURN_THEM"), "set {v} on fire"],
+      [FL_I18N.L("SERIAL_KILLER_THE_DRIVER"), FL_I18N.L("CRIME_AND_RUN_THEM_OVER"), "ran over {v} with a car"],
+      [FL_I18N.L("SERIAL_KILLER_THE_TRAPPER"), FL_I18N.L("CRIME_AND_BEAR_TRAP"), "caught {v} in a bear trap"],
+      [FL_I18N.L("SERIAL_KILLER_THE_ELECTRICIAN"), FL_I18N.L("CRIME_AND_ELECTROCUTE_THEM"), "electrocuted {v}"],
+      [FL_I18N.L("SERIAL_KILLER_THE_PUSHER"), FL_I18N.L("CRIME_AND_PUSH_DOWN_STAIRS"), "pushed {v} down the stairs"],
     ],
-    S = ["Detective", "Detective", "Lieutenant", "Special Agent", "Inspector", "Sergeant"],
+    S = [FL_I18N.L("JOBS_DETECTIVE"), FL_I18N.L("JOBS_DETECTIVE"), FL_I18N.L("JOBS_LIEUTENANT"), FL_I18N.L("SERIAL_KILLER_SPECIAL_AGENT"), FL_I18N.L("JOBS_INSPECTOR"), FL_I18N.L("JOBS_SERGEANT")],
     A = [
-      "True Crime Weekly",
-      "the Midnight Murders podcast",
-      "Channel 7 News",
-      "the Daily Herald",
-      "a famous crime YouTuber",
-      "Unsolved Tonight",
-      "a documentary crew",
-      "the Morning Chronicle",
+      FL_I18N.L("SERIAL_KILLER_TRUE_CRIME_WEEKLY"),
+      FL_I18N.L("SERIAL_KILLER_THE_MIDNIGHT_MURDERS_PODCAST"),
+      FL_I18N.L("SERIAL_KILLER_CHANNEL_7_NEWS"),
+      FL_I18N.L("SERIAL_KILLER_THE_DAILY_HERALD"),
+      FL_I18N.L("SERIAL_KILLER_A_FAMOUS_CRIME_YOUTUBER"),
+      FL_I18N.L("SERIAL_KILLER_UNSOLVED_TONIGHT"),
+      FL_I18N.L("SERIAL_KILLER_A_DOCUMENTARY_CREW"),
+      FL_I18N.L("SERIAL_KILLER_THE_MORNING_CHRONICLE"),
     ],
     C = [
       "xX_D0c_Xx",
       "ShadowMedic",
       "QuietBuyer99",
       "ColdStorage",
-      "Dr. NoQuestions",
+      FL_I18N.L("SERIAL_KILLER_DR_NOQUESTIONS"),
       "Vital_Parts",
       "TheHarvester",
       "Anon7741",
@@ -155,22 +155,22 @@
     ],
     H = {
       club: {
-        t: "In a club",
+        t: FL_I18N.L("SERIAL_KILLER_IN_A_CLUB"),
         ages: [18, 38],
         heat: [1, 4],
         find: 0.6,
         jobs: [
-          "Bartender",
+          FL_I18N.L("JOBS_BARTENDER"),
           "DJ",
-          "Student",
-          "Nurse",
-          "Model",
-          "Accountant",
-          "Barista",
-          "Personal Trainer",
-          "Real Estate Agent",
-          "Waiter",
-          "Influencer",
+          FL_I18N.L("RELATIONSHIPS_AND_STUDENT"),
+          FL_I18N.L("JOBS_NURSE"),
+          FL_I18N.L("JOBS_MODEL"),
+          FL_I18N.L("JOBS_ACCOUNTANT"),
+          FL_I18N.L("JOBS_BARISTA"),
+          FL_I18N.L("JOBS_PERSONAL_TRAINER"),
+          FL_I18N.L("JOBS_REAL_ESTATE_AGENT"),
+          FL_I18N.L("VAMPIRE_WAITER"),
+          FL_I18N.L("RELATIONSHIPS_AND_INFLUENCER"),
         ],
         found: [
           "You spot {full}, {aj}, dancing alone near the speakers.",
@@ -181,29 +181,29 @@
           "{full}, {aj}, lost {his} friends and is wandering around the club alone.",
         ],
         empty: [
-          "The club was packed, but you couldn't get anyone alone.",
-          "The music was deafening and the bouncers were watching everyone. You left empty-handed.",
-          "Everyone at the club came in big groups tonight.",
-          "The club got shut down by the fire marshal an hour after you arrived.",
+          FL_I18N.L("SERIAL_KILLER_THE_CLUB_WAS_PACKED_BUT"),
+          FL_I18N.L("SERIAL_KILLER_THE_MUSIC_WAS_DEAFENING_AND"),
+          FL_I18N.L("SERIAL_KILLER_EVERYONE_AT_THE_CLUB_CAME"),
+          FL_I18N.L("SERIAL_KILLER_THE_CLUB_GOT_SHUT_DOWN"),
         ],
       },
       streets: {
-        t: "On the streets",
+        t: FL_I18N.L("SERIAL_KILLER_ON_THE_STREETS"),
         ages: [18, 80],
         heat: [2, 5],
         find: 0.55,
         jobs: [
-          "Cashier",
-          "Janitor",
-          "Student",
-          "Mechanic",
-          "Teacher",
-          "Construction Worker",
-          "Delivery Driver",
-          "Retired",
-          "Unemployed",
-          "Security Guard",
-          "Nurse",
+          FL_I18N.L("JOBS_CASHIER"),
+          FL_I18N.L("JOBS_JANITOR"),
+          FL_I18N.L("RELATIONSHIPS_AND_STUDENT"),
+          FL_I18N.L("HOUSING_CARS_MECHANIC"),
+          FL_I18N.L("JOBS_TEACHER"),
+          FL_I18N.L("JOBS_CONSTRUCTION_WORKER"),
+          FL_I18N.L("JOBS_AND_DELIVERY_DRIVER"),
+          FL_I18N.L("FAMILY_EVENTS_RETIRED"),
+          FL_I18N.L("FAMILY_EVENTS_UNEMPLOYED"),
+          FL_I18N.L("JOBS_SECURITY_GUARD"),
+          FL_I18N.L("JOBS_NURSE"),
         ],
         found: [
           "You notice {full}, {aj}, walking home alone with {his} earbuds in.",
@@ -214,14 +214,14 @@
           "{full}, {aj}, is taking a shortcut through an empty parking garage.",
         ],
         empty: [
-          "The streets were completely empty tonight.",
-          "There were police patrols on every corner. You went home.",
-          "It started pouring rain and everyone went inside.",
-          "A neighborhood watch group was out on patrol all night.",
+          FL_I18N.L("SERIAL_KILLER_THE_STREETS_WERE_COMPLETELY_EMPTY"),
+          FL_I18N.L("SERIAL_KILLER_THERE_WERE_POLICE_PATROLS_ON"),
+          FL_I18N.L("SERIAL_KILLER_IT_STARTED_POURING_RAIN_AND"),
+          FL_I18N.L("SERIAL_KILLER_A_NEIGHBORHOOD_WATCH_GROUP_WAS"),
         ],
       },
       job: {
-        t: "At your job",
+        t: FL_I18N.L("SERIAL_KILLER_AT_YOUR_JOB"),
         ages: [18, 66],
         heat: [3, 7],
         find: 0.7,
@@ -234,24 +234,24 @@
           "{full}, {aj}, has been bragging that {he} is getting the promotion you wanted.",
         ],
         empty: [
-          "Everyone at work went home on time today.",
-          "Your boss kept you busy all day. You never got a chance to look around.",
-          "HR was walking the floor all day.",
+          FL_I18N.L("SERIAL_KILLER_EVERYONE_AT_WORK_WENT_HOME"),
+          FL_I18N.L("SERIAL_KILLER_YOUR_BOSS_KEPT_YOU_BUSY"),
+          FL_I18N.L("SERIAL_KILLER_HR_WAS_WALKING_THE_FLOOR"),
         ],
       },
       police: {
-        t: "At the police station",
+        t: FL_I18N.L("SERIAL_KILLER_AT_THE_POLICE_STATION"),
         ages: [22, 60],
         heat: [8, 15],
         find: 0.45,
         cop: !0,
         jobs: [
-          "Police Officer",
-          "Police Officer",
-          "Detective",
-          "Desk Sergeant",
-          "Police Dispatcher",
-          "Crime Scene Technician",
+          FL_I18N.L("HOUSING_CARS_POLICE_OFFICER"),
+          FL_I18N.L("HOUSING_CARS_POLICE_OFFICER"),
+          FL_I18N.L("JOBS_DETECTIVE"),
+          FL_I18N.L("MY_JOB_DESK_SERGEANT"),
+          FL_I18N.L("SERIAL_KILLER_POLICE_DISPATCHER"),
+          FL_I18N.L("JOBS_CRIME_SCENE_TECHNICIAN"),
         ],
         found: [
           "{full}, {aj}, is filling out paperwork alone at the front desk.",
@@ -260,29 +260,29 @@
           "{full}, {aj}, walks out alone to an unmarked car in the far corner of the lot.",
         ],
         empty: [
-          "The station was swarming with officers. You turned around.",
-          "Nobody at the station was ever alone.",
-          "A detective looked right at you. You decided to leave.",
+          FL_I18N.L("SERIAL_KILLER_THE_STATION_WAS_SWARMING_WITH"),
+          FL_I18N.L("SERIAL_KILLER_NOBODY_AT_THE_STATION_WAS"),
+          FL_I18N.L("SERIAL_KILLER_A_DETECTIVE_LOOKED_RIGHT_AT"),
         ],
       },
     },
     L = {
       club: {
-        t: "In a saloon",
+        t: FL_I18N.L("SERIAL_KILLER_IN_A_SALOON"),
         ages: [18, 50],
         heat: [1, 4],
         find: 0.6,
         jobs: [
-          "Cowhand",
-          "Gambler",
-          "Saloon Girl",
-          "Miner",
-          "Drifter",
-          "Barkeep",
-          "Card Sharp",
-          "Railroad Man",
-          "Trapper",
-          "Blacksmith",
+          FL_I18N.L("SERIAL_KILLER_COWHAND"),
+          FL_I18N.L("SERIAL_KILLER_GAMBLER"),
+          FL_I18N.L("SERIAL_KILLER_SALOON_GIRL"),
+          FL_I18N.L("VAMPIRE_MINER"),
+          FL_I18N.L("SERIAL_KILLER_DRIFTER"),
+          FL_I18N.L("SERIAL_KILLER_BARKEEP"),
+          FL_I18N.L("SERIAL_KILLER_CARD_SHARP"),
+          FL_I18N.L("SERIAL_KILLER_RAILROAD_MAN"),
+          FL_I18N.L("SERIAL_KILLER_TRAPPER"),
+          FL_I18N.L("JOBS_BLACKSMITH"),
         ],
         found: [
           "{full}, {aj}, has been drinking alone at the end of the bar all night.",
@@ -293,28 +293,28 @@
           "{full}, {aj}, is too drunk to find {his} way home.",
         ],
         empty: [
-          "The saloon was full of rowdy cowhands who never went anywhere alone.",
-          "The sheriff was playing cards in the corner all night. You left.",
-          "A brawl broke out and everyone spilled into the street together.",
-          "The saloon closed early after a shooting.",
+          FL_I18N.L("SERIAL_KILLER_THE_SALOON_WAS_FULL_OF"),
+          FL_I18N.L("SERIAL_KILLER_THE_SHERIFF_WAS_PLAYING_CARDS"),
+          FL_I18N.L("SERIAL_KILLER_A_BRAWL_BROKE_OUT_AND"),
+          FL_I18N.L("SERIAL_KILLER_THE_SALOON_CLOSED_EARLY_AFTER"),
         ],
       },
       streets: {
-        t: "On the streets",
+        t: FL_I18N.L("SERIAL_KILLER_ON_THE_STREETS"),
         ages: [16, 80],
         heat: [2, 5],
         find: 0.55,
         jobs: [
-          "Washerwoman",
-          "Chimney Sweep",
-          "Peddler",
-          "Lamplighter",
-          "Farm Hand",
-          "Seamstress",
-          "Dock Worker",
-          "Newsboy",
-          "Beggar",
-          "Night Watchman",
+          FL_I18N.L("AVATAR_AND_WASHERWOMAN"),
+          FL_I18N.L("JOBS_CHIMNEY_SWEEP"),
+          FL_I18N.L("SERIAL_KILLER_PEDDLER"),
+          FL_I18N.L("AVATAR_AND_LAMPLIGHTER"),
+          FL_I18N.L("AVATAR_AND_FARM_HAND"),
+          FL_I18N.L("AVATAR_AND_SEAMSTRESS"),
+          FL_I18N.L("AVATAR_AND_DOCK_WORKER"),
+          FL_I18N.L("AVATAR_AND_NEWSBOY"),
+          FL_I18N.L("SERIAL_KILLER_BEGGAR"),
+          FL_I18N.L("SERIAL_KILLER_NIGHT_WATCHMAN"),
         ],
         found: [
           "You notice {full}, {aj}, walking home alone under the gaslights.",
@@ -325,14 +325,14 @@
           "{full}, {aj}, walks along the river path every evening.",
         ],
         empty: [
-          "A thick fog rolled in and you couldn't see a thing.",
-          "The night watchman was making his rounds all night.",
-          "It poured rain and everyone stayed indoors.",
-          "A torch-lit search party was out looking for a lost child.",
+          FL_I18N.L("SERIAL_KILLER_A_THICK_FOG_ROLLED_IN"),
+          FL_I18N.L("SERIAL_KILLER_THE_NIGHT_WATCHMAN_WAS_MAKING"),
+          FL_I18N.L("SERIAL_KILLER_IT_POURED_RAIN_AND_EVERYONE"),
+          FL_I18N.L("SERIAL_KILLER_A_TORCH_LIT_SEARCH_PARTY"),
         ],
       },
       job: {
-        t: "At your job",
+        t: FL_I18N.L("SERIAL_KILLER_AT_YOUR_JOB"),
         ages: [16, 66],
         heat: [3, 7],
         find: 0.7,
@@ -344,18 +344,18 @@
           "{full}, {aj}, has been bragging that {he} will get the foreman job you wanted.",
         ],
         empty: [
-          "Everyone went home at sundown today.",
-          "The foreman kept you busy all day.",
-          "The boss was watching everyone like a hawk.",
+          FL_I18N.L("SERIAL_KILLER_EVERYONE_WENT_HOME_AT_SUNDOWN"),
+          FL_I18N.L("SERIAL_KILLER_THE_FOREMAN_KEPT_YOU_BUSY"),
+          FL_I18N.L("SERIAL_KILLER_THE_BOSS_WAS_WATCHING_EVERYONE"),
         ],
       },
       police: {
-        t: "At the sheriff's office",
+        t: FL_I18N.L("SERIAL_KILLER_AT_THE_SHERIFF_S_OFFICE"),
         ages: [22, 60],
         heat: [8, 15],
         find: 0.45,
         cop: !0,
-        jobs: ["Deputy", "Deputy", "Sheriff", "Jailer", "Constable", "Marshal"],
+        jobs: [FL_I18N.L("SERIAL_KILLER_DEPUTY"), FL_I18N.L("SERIAL_KILLER_DEPUTY"), FL_I18N.L("SERIAL_KILLER_SHERIFF"), FL_I18N.L("SERIAL_KILLER_JAILER"), FL_I18N.L("AVATAR_AND_CONSTABLE"), FL_I18N.L("SERIAL_KILLER_MARSHAL")],
         found: [
           "{full}, {aj}, is dozing at the desk in front of the jail cells.",
           "You spot {full}, {aj}, rolling a cigarette alone behind the jailhouse.",
@@ -363,26 +363,26 @@
           "{full}, {aj}, rides out alone on patrol every night.",
         ],
         empty: [
-          "The office was full of armed deputies. You turned around.",
-          "A posse was gathering outside the jailhouse.",
-          "The sheriff looked right at you. You decided to leave.",
+          FL_I18N.L("SERIAL_KILLER_THE_OFFICE_WAS_FULL_OF"),
+          FL_I18N.L("SERIAL_KILLER_A_POSSE_WAS_GATHERING_OUTSIDE"),
+          FL_I18N.L("SERIAL_KILLER_THE_SHERIFF_LOOKED_RIGHT_AT"),
         ],
       },
     },
     M = () => ("1800s" === state.era ? L : H),
     x = [
-      "the Police Gazette",
-      "the Daily Herald",
-      "the Morning Chronicle",
-      "the Evening Star",
-      "the Illustrated Police News",
-      "the county newspaper",
+      FL_I18N.L("SERIAL_KILLER_THE_POLICE_GAZETTE"),
+      FL_I18N.L("SERIAL_KILLER_THE_DAILY_HERALD"),
+      FL_I18N.L("SERIAL_KILLER_THE_MORNING_CHRONICLE"),
+      FL_I18N.L("SERIAL_KILLER_THE_EVENING_STAR"),
+      FL_I18N.L("SERIAL_KILLER_THE_ILLUSTRATED_POLICE_NEWS"),
+      FL_I18N.L("SERIAL_KILLER_THE_COUNTY_NEWSPAPER"),
     ],
     B = [
       {
         k: "lake",
-        t: "Lake",
-        s: "Dump Using Boat",
+        t: FL_I18N.L("FERTILITY_AND_LAKE"),
+        s: FL_I18N.L("SERIAL_KILLER_DUMP_USING_BOAT"),
         ico: a("26f5"),
         find: 0.18,
         heat: [2, 5],
@@ -398,8 +398,8 @@
       },
       {
         k: "house",
-        t: "Abandoned House",
-        s: "Hide The Body Inside",
+        t: FL_I18N.L("SERIAL_KILLER_ABANDONED_HOUSE"),
+        s: FL_I18N.L("SERIAL_KILLER_HIDE_THE_BODY_INSIDE"),
         ico: a("1f3da-fe0f"),
         find: 0.3,
         heat: [3, 6],
@@ -415,8 +415,8 @@
       },
       {
         k: "burn",
-        t: "Burn",
-        s: "Destroy All Evidence",
+        t: FL_I18N.L("LIFE_AND_BURN"),
+        s: FL_I18N.L("SERIAL_KILLER_DESTROY_ALL_EVIDENCE"),
         ico: a("1f525"),
         find: 0.08,
         heat: [1, 3],
@@ -432,8 +432,8 @@
       },
       {
         k: "bury",
-        t: "Bury",
-        s: "Bury It In A Remote Area",
+        t: FL_I18N.L("SERIAL_KILLER_BURY"),
+        s: FL_I18N.L("SERIAL_KILLER_BURY_IT_IN_A_REMOTE"),
         ico: o("pickaxe"),
         find: 0.15,
         heat: [2, 4],
@@ -449,13 +449,13 @@
       },
       {
         k: "road",
-        t: "Dump On Road",
-        s: "Leave It Somewhere Random",
+        t: FL_I18N.L("SERIAL_KILLER_DUMP_ON_ROAD"),
+        s: FL_I18N.L("SERIAL_KILLER_LEAVE_IT_SOMEWHERE_RANDOM"),
         ico: o("road"),
         find: 0.75,
         heat: [6, 12],
         fame: 6,
-        snd: () => crimeSnd("Car"),
+        snd: () => crimeSnd(FL_I18N.L("SPEND_EVENTS_CAR")),
         hide: ["You dumped {n} on a lonely back road and drove off. Somehow, nobody has noticed yet."],
         found: [
           "A trucker spotted {n}'s body on the side of the highway.",
@@ -464,29 +464,29 @@
       },
       {
         k: "trash",
-        t: "Trash Disposal",
-        s: "Dispose With Garbage",
+        t: FL_I18N.L("SERIAL_KILLER_TRASH_DISPOSAL"),
+        s: FL_I18N.L("SERIAL_KILLER_DISPOSE_WITH_GARBAGE"),
         ico: a("1f5d1-fe0f"),
         find: 0.25,
         heat: [3, 6],
-        snd: () => crimeSnd("Bulldoze"),
+        snd: () => crimeSnd(FL_I18N.L("SERIAL_KILLER_BULLDOZE")),
         hide: [
           "You dropped {n} into a dumpster right before the garbage truck came by.",
           "You split {n} into heavy-duty trash bags and left them out on garbage day.",
         ],
         found: [
           "A sanitation worker found {n}'s body at the landfill.",
-          "A raccoon tore open one of the trash bags. A neighbor called the police.",
+          FL_I18N.L("SERIAL_KILLER_A_RACCOON_TORE_OPEN_ONE"),
         ],
       },
     ],
     j = [
-      ["exec", a("1f52a"), "Execute", "Carry out the plan."],
-      ["invest", o("magnifier"), "Investigate", "Learn their routine."],
-      ["manip", a("1f3ad"), "Manipulate", "Gain their trust and control the situation."],
-      ["cover", a("1f9f9"), "Cover Tracks", "Remove all evidence."],
-      ["break", a("1f512"), "Break In", "Enter unnoticed."],
-      ["plant", a("1f4dc"), "Plant Evidence", "Leave false clues."],
+      ["exec", a("1f52a"), FL_I18N.L("ROYALTY_AND_EXECUTE"), FL_I18N.L("SERIAL_KILLER_CARRY_OUT_THE_PLAN")],
+      ["invest", o("magnifier"), FL_I18N.L("MILEV_GENERAL_INVESTIGATE"), FL_I18N.L("SERIAL_KILLER_LEARN_THEIR_ROUTINE")],
+      ["manip", a("1f3ad"), FL_I18N.L("SERIAL_KILLER_MANIPULATE"), FL_I18N.L("SERIAL_KILLER_GAIN_THEIR_TRUST_AND_CONTROL")],
+      ["cover", a("1f9f9"), FL_I18N.L("SERIAL_KILLER_COVER_TRACKS"), FL_I18N.L("SERIAL_KILLER_REMOVE_ALL_EVIDENCE")],
+      ["break", a("1f512"), FL_I18N.L("SERIAL_KILLER_BREAK_IN"), FL_I18N.L("SERIAL_KILLER_ENTER_UNNOTICED")],
+      ["plant", a("1f4dc"), FL_I18N.L("SERIAL_KILLER_PLANT_EVIDENCE"), FL_I18N.L("SERIAL_KILLER_LEAVE_FALSE_CLUES")],
     ];
   let N = null;
   const P = () => {
@@ -495,7 +495,7 @@
     F = (e, t, o = "") => {
       renderStats(), notice(e, t, () => q(), !0, o), P();
     },
-    E = () => !!state.prison && (notice("Behind bars", "You can't do that from prison.", null, !0), !0);
+    E = () => !!state.prison && (notice(FL_I18N.L("VAMPIRE_BEHIND_BARS"), FL_I18N.L("VAMPIRE_YOU_CAN_T_DO_THAT"), null, !0), !0);
   function D() {
     const e = state.city && chance(0.5) ? state.city : any($),
       t = e[0].toUpperCase(),
@@ -521,12 +521,12 @@
         ? (o.nextElementSibling.outerHTML = a)
         : stats.insertAdjacentHTML(
             "beforeend",
-            `<div class="stat-l">Fame<span class="e"><img src="stat-emoji/star.png" alt="" style="width:24px;height:24px;vertical-align:middle"></span></div>${a}`,
+            `<div class="stat-l">${FL_I18N.L("SETUP_AND_FAME")}<span class="e"><img src="stat-emoji/star.png" alt="" style="width:24px;height:24px;vertical-align:middle"></span></div>${a}`,
           );
     }
     stats.insertAdjacentHTML(
       "beforeend",
-      `<div class="stat-l">Notoriety<span class="e"><img src="emoji/1f608.png" alt="" style="width:24px;height:24px;vertical-align:middle"></span></div>${statBar(t.notice, "sknot")}`,
+      `<div class="stat-l">${FL_I18N.L("CRIME_AND_NOTORIETY")}<span class="e"><img src="emoji/1f608.png" alt="" style="width:24px;height:24px;vertical-align:middle"></span></div>${statBar(t.notice, "sknot")}`,
     ),
       (document.querySelector(".home").style.backgroundPosition = `0 -${stats.offsetHeight}px`);
   }),
@@ -548,16 +548,16 @@
       renderStats(),
       w("famous"),
       say(
-        `After ${t.kills} murders, I became an infamous serial killer. The media started calling me the "${t.media}."`,
+        FL_I18N.L("SERIAL_KILLER_AFTER_MURDERS_I_BECAME_AN", { KILLS: t.kills, MEDIA: t.media }),
       ),
       setTimeout(
         () =>
           jCard({
-            tag: "Fame",
+            tag: FL_I18N.L("SETUP_AND_FAME"),
             iconSrc: a("1f31f"),
-            title: "Famous",
-            lead: `After ${NUM_WORDS[t.kills] ? NUM_WORDS[t.kills].toLowerCase() : t.kills} murders, you are now an infamous serial killer. People have started calling you the "${t.media}."${t.revealed ? "" : "<br><br>Nobody knows it's you. Yet."}`,
-            bars: [["Fame", t.revealed && state.art ? state.art.fame : t.fame, "#e8b500"]],
+            title: FL_I18N.L("FAMILY_TREE_FAMOUS"),
+            lead: FL_I18N.L("SERIAL_KILLER_AFTER_MURDERS_YOU_ARE_NOW", { TO_LOWER_CASE: NUM_WORDS[t.kills] ? NUM_WORDS[t.kills].toLowerCase() : t.kills, MEDIA: t.media, VALUE: t.revealed ? "" : "<br><br>Nobody knows it's you. Yet." }),
+            bars: [[FL_I18N.L("SETUP_AND_FAME"), t.revealed && state.art ? state.art.fame : t.fame, "#e8b500"]],
             ok: () => P(),
           }),
         300,
@@ -566,7 +566,7 @@
   function G(t) {
     const o = e(),
       a = o.unsolved,
-      n = a ? counts(a, "murder") : t || "conspiracy to commit murder";
+      n = a ? counts(a, "murder") : t || FL_I18N.L("CRIME_AND_CONSPIRACY_TO_COMMIT_MURDER");
     a && (CHARGES[n] = [Math.min(60, 12 + 6 * a), Math.min(99, 25 + 12 * a), !0]),
       o.arrests++,
       (o.unsolved = 0),
@@ -575,7 +575,7 @@
       (o.body = null),
       (o.inv = []),
       o.eaten && !o.cannibal && (o.cannibalPending = !0),
-      a && (W(8 + 3 * a), o.famous && say(`The police revealed that I am the "${o.media}."`)),
+      a && (W(8 + 3 * a), o.famous && say(FL_I18N.L("SERIAL_KILLER_THE_POLICE_REVEALED_THAT_I", { MEDIA: o.media }))),
       state.record++,
       (N = null),
       screen.classList.remove("open"),
@@ -585,12 +585,12 @@
   function K() {
     y({
       iconSrc: o("skull"),
-      title: "Dark Thoughts",
+      title: FL_I18N.L("SERIAL_KILLER_DARK_THOUGHTS"),
       surprise: !0,
-      lead: "You've been having dark thoughts lately. Thoughts you can't shake.<br><br>A voice in your head is telling you that you were born to hunt.<br><br>What will you do?",
+      lead: `${FL_I18N.L("SERIAL_KILLER_YOU_VE_BEEN_HAVING_DARK")}<br><br>${FL_I18N.L("SERIAL_KILLER_A_VOICE_IN_YOUR_HEAD")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "Embrace the darkness",
+          FL_I18N.L("SERIAL_KILLER_EMBRACE_THE_DARKNESS"),
           () => {
             (state.serial = {
               on: !0,
@@ -621,24 +621,24 @@
             }),
               w("start"),
               renderStats(),
-              say("I embraced the darkness and became a serial killer."),
+              say(FL_I18N.L("SERIAL_KILLER_I_EMBRACED_THE_DARKNESS_AND")),
               notice(
-                "Serial Killer",
-                `You've embraced the darkness.<br><br>Your killer nickname is "${e().nick}". Go hunt for your first victim.`,
+                FL_I18N.L("SERIAL_KILLER_SERIAL_KILLER"),
+                `${FL_I18N.L("SERIAL_KILLER_YOU_VE_EMBRACED_THE_DARKNESS")}<br><br>${FL_I18N.L("SERIAL_KILLER_YOUR_KILLER_NICKNAME_IS_GO", { NICK: e().nick })}`,
                 () => U(),
                 !0,
               );
           },
         ],
         [
-          "Push the thoughts away",
+          FL_I18N.L("SERIAL_KILLER_PUSH_THE_THOUGHTS_AWAY"),
           () => {
-            say("I pushed my dark thoughts away."),
-              notice("Not today", "You pushed the dark thoughts out of your head. For now.", null, !0);
+            say(FL_I18N.L("SERIAL_KILLER_I_PUSHED_MY_DARK_THOUGHTS")),
+              notice(FL_I18N.L("LIFE_AND_NOT_TODAY"), FL_I18N.L("SERIAL_KILLER_YOU_PUSHED_THE_DARK_THOUGHTS"), null, !0);
           },
         ],
         [
-          "1800s" === state.era ? "Confess to the priest" : "Talk to a therapist",
+          "1800s" === state.era ? FL_I18N.L("SERIAL_KILLER_CONFESS_TO_THE_PRIEST") : FL_I18N.L("SERIAL_KILLER_TALK_TO_A_THERAPIST"),
           () => {
             const e = chance(0.6),
               t = "1800s" === state.era;
@@ -647,21 +647,21 @@
               say(
                 t
                   ? e
-                    ? "I confessed my dark thoughts to the priest. It helped."
-                    : "I confessed my dark thoughts to the priest. It did not help."
+                    ? FL_I18N.L("SERIAL_KILLER_I_CONFESSED_MY_DARK_THOUGHTS")
+                    : FL_I18N.L("SERIAL_KILLER_I_CONFESSED_MY_DARK_THOUGHTS_2")
                   : e
-                    ? "I talked to a therapist about my dark thoughts. It helped."
-                    : "I talked to a therapist about my dark thoughts. It did not help.",
+                    ? FL_I18N.L("SERIAL_KILLER_I_TALKED_TO_A_THERAPIST")
+                    : FL_I18N.L("SERIAL_KILLER_I_TALKED_TO_A_THERAPIST_2"),
               ),
               notice(
-                t ? "Confession" : "Therapy",
+                t ? FL_I18N.L("MONEY_AND_CONFESSION") : FL_I18N.L("ACCOUNT_MARKET_THERAPY"),
                 t
                   ? e
-                    ? "The priest prayed with you, and the dark thoughts quieted. You feel better."
-                    : "The priest told you to say a hundred prayers. The dark thoughts are still there."
+                    ? FL_I18N.L("SERIAL_KILLER_THE_PRIEST_PRAYED_WITH_YOU")
+                    : FL_I18N.L("SERIAL_KILLER_THE_PRIEST_TOLD_YOU_TO")
                   : e
-                    ? "Your therapist helped you work through your dark thoughts. You feel better."
-                    : "Your therapist just nodded and wrote things down. The dark thoughts are still there.",
+                    ? FL_I18N.L("SERIAL_KILLER_YOUR_THERAPIST_HELPED_YOU_WORK")
+                    : FL_I18N.L("SERIAL_KILLER_YOUR_THERAPIST_JUST_NODDED_AND"),
                 null,
                 !0,
               );
@@ -671,7 +671,7 @@
     });
   }
   const z = (e) =>
-      `<div class="rel">Notoriety <i><u style="width:${Math.max(e, 3)}%;background:${r}"></u></i></div>`,
+      `<div class="rel">${FL_I18N.L("CRIME_AND_NOTORIETY")} <i><u style="width:${Math.max(e, 3)}%;background:${r}"></u></i></div>`,
     V = (e, t, o, a, n = DOTS, r = !1) =>
       `<div class="row${r ? " dis" : ""}" ${e}><img src="${t}"><div class="t"><b>${o}</b>${a.startsWith("<") ? a : `<span>${a}</span>`}</div>${r ? "" : n}</div>`;
   function U() {
@@ -680,7 +680,7 @@
     const n = e();
     (N = U),
       screen.classList.add("open"),
-      (sTitle.textContent = "SERIAL KILLER"),
+      (sTitle.textContent = FL_I18N.L("SERIAL_KILLER_SERIAL_KILLER_2")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => {
@@ -689,104 +689,104 @@
     const r = wo().length,
       i = "1800s" === state.era;
     sList.innerHTML =
-      `<div class="sec">Activities</div><div class="row" data-sk="me"><canvas class="face" width="250" height="250"></canvas><div class="t"><b>You (${n.nick})</b>${z(n.notice)}</div>${DOTS}</div>` +
-      V('data-sk="hunt"', o("magnifier"), "Hunt", "Search new victims") +
-      V('data-sk="known"', a("1f465"), "Someone You Know", "Stalk family, friends, partners or coworkers") +
+      `<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div><div class="row" data-sk="me"><canvas class="face" width="250" height="250"></canvas><div class="t"><b>${FL_I18N.L("SERIAL_KILLER_YOU", { NICK: n.nick })}</b>${z(n.notice)}</div>${DOTS}</div>` +
+      V('data-sk="hunt"', o("magnifier"), FL_I18N.L("VAMPIRE_HUNT"), FL_I18N.L("SERIAL_KILLER_SEARCH_NEW_VICTIMS")) +
+      V('data-sk="known"', a("1f465"), FL_I18N.L("SERIAL_KILLER_SOMEONE_YOU_KNOW"), FL_I18N.L("SERIAL_KILLER_STALK_FAMILY_FRIENDS_PARTNERS_OR")) +
       V(
         'data-sk="sig"',
         o("dagger"),
-        "Signature style",
-        null == n.sig ? "Choose your signature killing method" : `${Y[n.sig][0]} (${Y[n.sig][1]})`,
+        FL_I18N.L("SERIAL_KILLER_SIGNATURE_STYLE"),
+        null == n.sig ? FL_I18N.L("SERIAL_KILLER_CHOOSE_YOUR_SIGNATURE_KILLING_METHOD") : `${Y[n.sig][0]} (${Y[n.sig][1]})`,
       ) +
       V(
         'data-sk="giveup"',
         a("1f46e"),
-        "Give up",
-        i ? "Turn yourself in to the sheriff" : "Give yourself in to police",
+        FL_I18N.L("KID_EVENTS_GIVE_UP"),
+        i ? FL_I18N.L("SERIAL_KILLER_TURN_YOURSELF_IN_TO_THE") : FL_I18N.L("SERIAL_KILLER_GIVE_YOURSELF_IN_TO_POLICE"),
       ) +
       (i
         ? ""
         : V(
             'data-sk="organs"',
             a("1fac0"),
-            "Sell organs",
+            FL_I18N.L("SERIAL_KILLER_SELL_ORGANS"),
             r
-              ? `${r} organ${r > 1 ? "s" : ""} ready to sell on the dark web`
-              : "Profit off your victims on dark web",
+              ? FL_I18N.L("SERIAL_KILLER_ORGAN_READY_TO_SELL_ON", { R: r, VALUE: r > 1 ? "s" : "" })
+              : FL_I18N.L("SERIAL_KILLER_PROFIT_OFF_YOUR_VICTIMS_ON"),
           )) +
       V(
         'data-sk="eat"',
         o("mouth"),
-        "Cannibalism",
-        r || n.body || (n.stored || []).length ? "Eat your victims" : "Kill someone first",
+        FL_I18N.L("SERIAL_KILLER_CANNIBALISM"),
+        r || n.body || (n.stored || []).length ? FL_I18N.L("SERIAL_KILLER_EAT_YOUR_VICTIMS") : FL_I18N.L("SERIAL_KILLER_KILL_SOMEONE_FIRST"),
       ) +
       V(
         'data-sk="identity"',
         o("earth"),
-        "Change identity",
-        i ? "Flee abroad by ship under a new name" : "Escape to a random country with a new name",
+        FL_I18N.L("SERIAL_KILLER_CHANGE_IDENTITY"),
+        i ? FL_I18N.L("SERIAL_KILLER_FLEE_ABROAD_BY_SHIP_UNDER") : FL_I18N.L("SERIAL_KILLER_ESCAPE_TO_A_RANDOM_COUNTRY"),
         CHEV,
       ) +
-      V('data-sk="rename"', a("270d-fe0f"), "Rename", "Change your killer nickname") +
+      V('data-sk="rename"', a("270d-fe0f"), FL_I18N.L("COUNTERFEIT_RENAME"), FL_I18N.L("SERIAL_KILLER_CHANGE_YOUR_KILLER_NICKNAME")) +
       V(
         'data-sk="trophy"',
         o("mummy"),
-        "Taxidermies",
+        FL_I18N.L("SERIAL_KILLER_TAXIDERMIES"),
         n.trophies.length
-          ? `View taxidermies of your victims (${n.trophies.length})`
-          : "View taxidermies of your victims",
+          ? FL_I18N.L("SERIAL_KILLER_VIEW_TAXIDERMIES_OF_YOUR_VICTIMS", { LENGTH: n.trophies.length })
+          : FL_I18N.L("SERIAL_KILLER_VIEW_TAXIDERMIES_OF_YOUR_VICTIMS_2"),
         CHEV,
       ) +
       V(
         'data-sk="interview"',
         i ? a("270d-fe0f") : o("mic"),
-        i ? "Letter to the Press" : "Interview",
+        i ? FL_I18N.L("SERIAL_KILLER_LETTER_TO_THE_PRESS") : FL_I18N.L("SERIAL_KILLER_INTERVIEW"),
         m("interview")
           ? i
-            ? "You already wrote to the papers this year"
-            : "You already gave an interview this year"
+            ? FL_I18N.L("SERIAL_KILLER_YOU_ALREADY_WROTE_TO_THE")
+            : FL_I18N.L("SERIAL_KILLER_YOU_ALREADY_GAVE_AN_INTERVIEW")
           : i
-            ? "Send the newspapers an anonymous letter"
-            : "Anonymous interview to boost fame",
+            ? FL_I18N.L("SERIAL_KILLER_SEND_THE_NEWSPAPERS_AN_ANONYMOUS")
+            : FL_I18N.L("SERIAL_KILLER_ANONYMOUS_INTERVIEW_TO_BOOST_FAME"),
         CHEV,
         m("interview"),
       ) +
       V(
         'data-sk="sleep"',
         o("bed"),
-        "Sleep",
+        FL_I18N.L("WAR_EVENTS_SLEEP"),
         tt()
-          ? "Sleep through the day so you can work on your victims again"
-          : "You can't sleep any more this year",
+          ? FL_I18N.L("SERIAL_KILLER_SLEEP_THROUGH_THE_DAY_SO")
+          : FL_I18N.L("SERIAL_KILLER_YOU_CAN_T_SLEEP_ANY"),
         DOTS,
         !tt(),
       ) +
       (n.body
-        ? '<div class="sec">Body</div>' +
+        ? `<div class="sec">${FL_I18N.L("SPIRITS_AND_BODY")}</div>` +
           V(
             'data-sk="body"',
             o("coffin"),
-            "Dispose of the body",
-            `${l(n.body)} needs to disappear before someone finds it`,
+            FL_I18N.L("SERIAL_KILLER_DISPOSE_OF_THE_BODY"),
+            FL_I18N.L("SERIAL_KILLER_NEEDS_TO_DISAPPEAR_BEFORE_SOMEONE", { L: l(n.body) }),
             CHEV,
           )
         : "") +
       (Ke().length
-        ? '<div class="sec">Your Home</div>' +
+        ? `<div class="sec">${FL_I18N.L("HOUSING_CARS_YOUR_HOME")}</div>` +
           V(
             'data-sk="home"',
             a("1f3e0"),
-            "Hidden Bodies",
-            (1 === Ke().length ? "A body is" : `${Ke().length} bodies are`) + " hidden at home",
+            FL_I18N.L("SERIAL_KILLER_HIDDEN_BODIES"),
+            (1 === Ke().length ? FL_I18N.L("SERIAL_KILLER_A_BODY_IS") : FL_I18N.L("SERIAL_KILLER_BODIES_ARE", { LENGTH: Ke().length })) + FL_I18N.L("SERIAL_KILLER_HIDDEN_AT_HOME_3"),
             CHEV,
           )
         : "") +
       (n.targets.length
-        ? '<div class="sec">Victims</div>' +
+        ? `<div class="sec">${FL_I18N.L("SERIAL_KILLER_VICTIMS")}</div>` +
           n.targets
             .map(
               (e, t) =>
-                `<div class="row" data-tg="${t}"><i class="skf" data-i="${t}"></i><div class="t"><b>${l(e)} <em>(Age ${d(e)})</em></b>${sBar("Plan", e.prep)}</div>${DOTS}</div>`,
+                `<div class="row" data-tg="${t}"><i class="skf" data-i="${t}"></i><div class="t"><b>${l(e)} <em>(Age ${d(e)})</em></b>${sBar(FL_I18N.L("SERIAL_KILLER_PLAN"), e.prep)}</div>${DOTS}</div>`,
             )
             .join("")
         : "");
@@ -831,49 +831,49 @@
     const t = e();
     y({
       iconSrc: o("skull"),
-      title: `You (${t.nick})`,
+      title: FL_I18N.L("SERIAL_KILLER_YOU", { NICK: t.nick }),
       close: !0,
       lead: t.famous
-        ? `The media calls you the "${t.media}."`
-        : `The media hasn't noticed you yet. ${O - t.kills == 1 ? "One more kill" : `${capFirst((NUM_WORDS[O - t.kills] || String(O - t.kills)).toLowerCase())} more kills`} and everyone will know your work.`,
+        ? FL_I18N.L("SERIAL_KILLER_THE_MEDIA_CALLS_YOU_THE", { MEDIA: t.media })
+        : FL_I18N.L("SERIAL_KILLER_THE_MEDIA_HASN_T_NOTICED", { VALUE: O - t.kills == 1 ? FL_I18N.L("SERIAL_KILLER_ONE_MORE_KILL") : FL_I18N.L("SERIAL_KILLER_MORE_KILLS", { CAP_FIRST: capFirst((NUM_WORDS[O - t.kills] || String(O - t.kills)).toLowerCase()) }) }),
       rows: [
-        ["Nickname", t.nick],
-        ["Media Name", t.media || "None yet"],
-        ["Signature Style", null == t.sig ? "None" : Y[t.sig][0]],
-        ["Victims", t.kills],
-        ["Unsolved Murders", t.unsolved],
-        ["Bodies Found", t.found],
-        ["Taxidermies", t.trophies.length],
-        ...("1800s" === state.era ? [] : [["Organs Sold", `${t.sold} (${usd(t.earned)})`]]),
-        ["Organs Eaten", t.eaten || 0],
-        ["Times Arrested", t.arrests],
-        ["Police Sketch", t.sketch ? "Released" : "None"],
-        ["1800s" === state.era ? "On Wanted Posters" : "FBI Most Wanted", t.fbi ? "Yes" : "No"],
-        ["Killer Since", `Age ${t.since}`],
+        [FL_I18N.L("MAFIA_NICKNAME"), t.nick],
+        [FL_I18N.L("SERIAL_KILLER_MEDIA_NAME"), t.media || FL_I18N.L("BANKING_AND_NONE_YET")],
+        [FL_I18N.L("SERIAL_KILLER_SIGNATURE_STYLE_2"), null == t.sig ? FL_I18N.L("JOBS_NONE") : Y[t.sig][0]],
+        [FL_I18N.L("SERIAL_KILLER_VICTIMS"), t.kills],
+        [FL_I18N.L("SERIAL_KILLER_UNSOLVED_MURDERS"), t.unsolved],
+        [FL_I18N.L("SERIAL_KILLER_BODIES_FOUND"), t.found],
+        [FL_I18N.L("SERIAL_KILLER_TAXIDERMIES"), t.trophies.length],
+        ...("1800s" === state.era ? [] : [[FL_I18N.L("SERIAL_KILLER_ORGANS_SOLD"), `${t.sold} (${usd(t.earned)})`]]),
+        [FL_I18N.L("SERIAL_KILLER_ORGANS_EATEN"), t.eaten || 0],
+        [FL_I18N.L("CRIME_AND_TIMES_ARRESTED"), t.arrests],
+        [FL_I18N.L("SERIAL_KILLER_POLICE_SKETCH"), t.sketch ? FL_I18N.L("CRIME_AND_RELEASED") : FL_I18N.L("JOBS_NONE")],
+        ["1800s" === state.era ? FL_I18N.L("SERIAL_KILLER_ON_WANTED_POSTERS") : FL_I18N.L("ARTTHEFT_FBI_MOST_WANTED"), t.fbi ? FL_I18N.L("WAR_AND_YES") : FL_I18N.L("WAR_AND_NO")],
+        [FL_I18N.L("SERIAL_KILLER_KILLER_SINCE"), FL_I18N.L("SERIAL_KILLER_AGE", { SINCE: t.since })],
       ],
       bars: [
-        ["Notoriety", t.notice, r],
-        ["Fame", t.fame, "#e8b500"],
+        [FL_I18N.L("CRIME_AND_NOTORIETY"), t.notice, r],
+        [FL_I18N.L("SETUP_AND_FAME"), t.fame, "#e8b500"],
       ],
     });
   }
   function _() {
     const t = e();
     return t.hunts && t.hunts.age === state.age && t.hunts.n >= 3
-      ? notice("Lay low", "You've already gone hunting 3 times this year. Lay low until next year.", null, !0)
+      ? notice(FL_I18N.L("COUNTERFEIT_LAY_LOW"), FL_I18N.L("SERIAL_KILLER_YOU_VE_ALREADY_GONE_HUNTING"), null, !0)
       : t.targets.length >= 5
         ? notice(
-            "Too many victims",
-            "You're already stalking 5 people. Deal with them before you hunt for more.",
+            FL_I18N.L("SERIAL_KILLER_TOO_MANY_VICTIMS"),
+            FL_I18N.L("SERIAL_KILLER_YOU_RE_ALREADY_STALKING_5"),
             null,
             !0,
           )
         : void y({
             iconSrc: o("magnifier"),
-            title: "Hunting Time",
+            title: FL_I18N.L("SERIAL_KILLER_HUNTING_TIME"),
             surprise: !0,
             close: !0,
-            lead: "You need to find a victim for your murder.<br><br>Where will you look for?",
+            lead: `${FL_I18N.L("SERIAL_KILLER_YOU_NEED_TO_FIND_A")}<br><br>${FL_I18N.L("SERIAL_KILLER_WHERE_WILL_YOU_LOOK_FOR")}`,
             choices: Object.entries(M()).map(([t, n]) => [
               n.t,
               () =>
@@ -881,7 +881,7 @@
                   const n = e(),
                     r = M()[t];
                   if ("job" === t && !state.job)
-                    return notice("Unemployed", "You don't have a job to hunt at.", null, !0);
+                    return notice(FL_I18N.L("FAMILY_EVENTS_UNEMPLOYED"), FL_I18N.L("SERIAL_KILLER_YOU_DON_T_HAVE_A"), null, !0);
                   (n.hunts =
                     n.hunts && n.hunts.age === state.age
                       ? { age: state.age, n: n.hunts.n + 1 }
@@ -896,10 +896,10 @@
                           a =
                             "job" === e
                               ? state.job && state.job.t
-                                ? `Coworker (${state.job.t})`
-                                : "Coworker"
+                                ? FL_I18N.L("SERIAL_KILLER_COWORKER", { T: state.job.t })
+                                : FL_I18N.L("WAR_AND_COWORKER")
                               : o.age >= 67 && chance(0.6)
-                                ? "Retired"
+                                ? FL_I18N.L("FAMILY_EVENTS_RETIRED")
                                 : any(t.jobs);
                         return {
                           first: o.first,
@@ -920,37 +920,37 @@
                       })(t),
                       a = u(any(r.found), e);
                     return (
-                      say(`I went hunting ${r.t.toLowerCase()} and found a potential victim, ${l(e)}.`),
+                      say(FL_I18N.L("SERIAL_KILLER_I_WENT_HUNTING_AND_FOUND", { TO_LOWER_CASE: r.t.toLowerCase(), L: l(e) })),
                       setTimeout(() => {
                         w("found"),
                           y({
                             person: c(e),
                             iconSrc: o("magnifier"),
-                            title: "Potential Victim",
+                            title: FL_I18N.L("SERIAL_KILLER_POTENTIAL_VICTIM"),
                             surprise: !0,
-                            lead: `${a}<br><br>What will you do?`,
+                            lead: `${a}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
                             rows: [
-                              ["Name", l(e)],
-                              ["Gender", "m" === e.g ? "Male" : "Female"],
-                              ["Age", d(e)],
-                              ["Occupation", e.job],
+                              [FL_I18N.L("WAR_AND_NAME"), l(e)],
+                              [FL_I18N.L("WAR_AND_GENDER_2"), "m" === e.g ? FL_I18N.L("WAR_AND_MALE") : FL_I18N.L("WAR_AND_FEMALE")],
+                              [FL_I18N.L("GAME_HTML_AGE"), d(e)],
+                              [FL_I18N.L("GAME_HTML_OCCUPATION"), e.job],
                             ],
                             choices: [
                               [
-                                "Start stalking them",
+                                FL_I18N.L("SERIAL_KILLER_START_STALKING_THEM"),
                                 () => {
                                   n.targets.push(e),
-                                    say(`I started stalking ${l(e)}.`),
+                                    say(FL_I18N.L("SERIAL_KILLER_I_STARTED_STALKING", { L: l(e) })),
                                     F(
-                                      "New Victim",
-                                      `You've started stalking ${l(e)}.<br><br>Learn ${s(e.g).his} routine before you make your move.`,
+                                      FL_I18N.L("SERIAL_KILLER_NEW_VICTIM"),
+                                      `${FL_I18N.L("SERIAL_KILLER_YOU_VE_STARTED_STALKING", { L: l(e) })}<br><br>${FL_I18N.L("SERIAL_KILLER_LEARN_ROUTINE_BEFORE_YOU_MAKE", { HIS: s(e.g).his })}`,
                                     );
                                 },
                               ],
                               [
-                                "Let them go",
+                                FL_I18N.L("CARTEL_LET_THEM_GO"),
                                 () => {
-                                  say(`I decided to let ${l(e)} go.`), P();
+                                  say(FL_I18N.L("SERIAL_KILLER_I_DECIDED_TO_LET_GO", { L: l(e) })), P();
                                 },
                               ],
                             ],
@@ -960,14 +960,14 @@
                   }
                   if (i < r.find + 0.22)
                     return (
-                      say(`I went hunting ${r.t.toLowerCase()}, but couldn't find a victim.`),
-                      F("No luck", any(r.empty))
+                      say(FL_I18N.L("SERIAL_KILLER_I_WENT_HUNTING_BUT_COULDN", { TO_LOWER_CASE: r.t.toLowerCase() })),
+                      F(FL_I18N.L("RELATIONSHIPS_AND_NO_LUCK"), any(r.empty))
                     );
                   !(function (t) {
                     e();
                     const n = state.stats.Smarts,
                       r = state.stats.Looks,
-                      i = (e, t = "Close call", o = -2) => {
+                      i = (e, t = FL_I18N.L("LIFE_AND_CLOSE_CALL"), o = -2) => {
                         g(o), say(e), F(t, e);
                       },
                       s = (e, t, o) => {
@@ -975,41 +975,41 @@
                       },
                       d = {
                         club: {
-                          t: "Bouncer",
+                          t: FL_I18N.L("JOBS_BOUNCER"),
                           ico: a("1f378"),
-                          lead: "A bouncer noticed you staring at people all night and is walking straight toward you.",
+                          lead: FL_I18N.L("SERIAL_KILLER_A_BOUNCER_NOTICED_YOU_STARING"),
                           choices: [
                             [
-                              "Buy him a drink",
+                              FL_I18N.L("SERIAL_KILLER_BUY_HIM_A_DRINK"),
                               () =>
                                 chance(0.6)
-                                  ? i("I bought the bouncer a drink. He laughed it off and walked away.")
+                                  ? i(FL_I18N.L("SERIAL_KILLER_I_BOUGHT_THE_BOUNCER_A"))
                                   : s(
-                                      "The bouncer refused my drink and kicked me out of the club.",
-                                      "Kicked out",
+                                      FL_I18N.L("SERIAL_KILLER_THE_BOUNCER_REFUSED_MY_DRINK"),
+                                      FL_I18N.L("DEATH_AND_KICKED_OUT"),
                                       rint(4, 8),
                                     ),
                             ],
                             [
-                              "Leave immediately",
-                              () => s("I left the club before the bouncer reached me.", "Gone", 2),
+                              FL_I18N.L("DEATH_AND_LEAVE_IMMEDIATELY"),
+                              () => s(FL_I18N.L("SERIAL_KILLER_I_LEFT_THE_CLUB_BEFORE"), FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), 2),
                             ],
                             [
-                              "Stare back",
+                              FL_I18N.L("SERIAL_KILLER_STARE_BACK"),
                               () => {
                                 if (chance(0.35))
                                   return (
                                     (state.stats.Health = clamp(state.stats.Health - rint(10, 25))),
                                     hurt(),
                                     s(
-                                      "I stared down the bouncer. He threw me out the door face first.",
-                                      "Thrown out",
+                                      FL_I18N.L("SERIAL_KILLER_I_STARED_DOWN_THE_BOUNCER"),
+                                      FL_I18N.L("SERIAL_KILLER_THROWN_OUT"),
                                       rint(6, 10),
                                     )
                                   );
                                 i(
-                                  "I stared down the bouncer. He got uncomfortable and backed off.",
-                                  "Intimidating",
+                                  FL_I18N.L("SERIAL_KILLER_I_STARED_DOWN_THE_BOUNCER_2"),
+                                  FL_I18N.L("SERIAL_KILLER_INTIMIDATING"),
                                   1,
                                 );
                               },
@@ -1017,145 +1017,145 @@
                           ],
                         },
                         streets: {
-                          t: "Patrol Car",
+                          t: FL_I18N.L("SERIAL_KILLER_PATROL_CAR"),
                           ico: a("1f6a8"),
-                          lead: "A patrol car slows down next to you. The officer rolls down the window and asks what you're doing out here.",
+                          lead: FL_I18N.L("SERIAL_KILLER_A_PATROL_CAR_SLOWS_DOWN"),
                           choices: [
                             [
-                              "Say you're out for a walk",
+                              FL_I18N.L("SERIAL_KILLER_SAY_YOU_RE_OUT_FOR"),
                               () =>
                                 chance(0.45 + n / 250)
                                   ? i(
-                                      "I told the officer I was out for a walk. They believed me and drove off.",
+                                      FL_I18N.L("SERIAL_KILLER_I_TOLD_THE_OFFICER_I"),
                                     )
                                   : s(
-                                      "The officer didn't believe I was out for a walk and wrote down my name.",
-                                      "Name taken",
+                                      FL_I18N.L("SERIAL_KILLER_THE_OFFICER_DIDN_T_BELIEVE"),
+                                      FL_I18N.L("SERIAL_KILLER_NAME_TAKEN"),
                                       rint(6, 12),
                                     ),
                             ],
                             [
-                              "Run",
+                              FL_I18N.L("SCHOOL_EVENTS_RUN"),
                               () => {
                                 if (chance(0.25))
                                   return (
-                                    say("I ran from a patrol car and got caught."),
+                                    say(FL_I18N.L("SERIAL_KILLER_I_RAN_FROM_A_PATROL")),
                                     notice(
-                                      "Caught",
-                                      "The officer chased you down and arrested you for trespassing.",
+                                      FL_I18N.L("MY_JOB_CAUGHT"),
+                                      FL_I18N.L("SERIAL_KILLER_THE_OFFICER_CHASED_YOU_DOWN"),
                                       null,
                                       !0,
                                     ),
                                     busted("trespassing")
                                   );
                                 s(
-                                  "I ran from a patrol car and lost them in an alley.",
-                                  "Got away",
+                                  FL_I18N.L("SERIAL_KILLER_I_RAN_FROM_A_PATROL_2"),
+                                  FL_I18N.L("MARKET_HORSES_GOT_AWAY"),
                                   rint(8, 14),
                                 );
                               },
                             ],
                             [
-                              "Ask for directions",
+                              FL_I18N.L("SERIAL_KILLER_ASK_FOR_DIRECTIONS"),
                               () =>
                                 i(
-                                  "I asked the officer for directions. They pointed the way and drove off.",
-                                  "Directions",
+                                  FL_I18N.L("SERIAL_KILLER_I_ASKED_THE_OFFICER_FOR"),
+                                  FL_I18N.L("SERIAL_KILLER_DIRECTIONS"),
                                   -1,
                                 ),
                             ],
                           ],
                         },
                         job: {
-                          t: "Coworker",
+                          t: FL_I18N.L("WAR_AND_COWORKER"),
                           ico: a("1f4bc"),
-                          lead: "A coworker caught you going through somebody else's desk after hours.",
+                          lead: FL_I18N.L("SERIAL_KILLER_A_COWORKER_CAUGHT_YOU_GOING"),
                           choices: [
                             [
-                              "Say you were looking for a stapler",
+                              FL_I18N.L("SERIAL_KILLER_SAY_YOU_WERE_LOOKING_FOR"),
                               () =>
                                 chance(0.5 + n / 300)
-                                  ? i("I told my coworker I was looking for a stapler. They bought it.")
+                                  ? i(FL_I18N.L("SERIAL_KILLER_I_TOLD_MY_COWORKER_I"))
                                   : s(
-                                      "My coworker didn't buy my stapler excuse and told our boss.",
-                                      "Reported",
+                                      FL_I18N.L("SERIAL_KILLER_MY_COWORKER_DIDN_T_BUY"),
+                                      FL_I18N.L("WAR_AND_REPORTED"),
                                       rint(6, 10),
                                     ),
                             ],
                             [
-                              "Bribe them to stay quiet",
+                              FL_I18N.L("SERIAL_KILLER_BRIBE_THEM_TO_STAY_QUIET"),
                               () => {
                                 const e = 100 * rint(2, 8);
                                 if (state.money < e)
                                   return s(
-                                    "I tried to bribe my coworker but didn't have the cash.",
-                                    "Broke",
+                                    FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_BRIBE_MY"),
+                                    FL_I18N.L("CRIME_AND_BROKE"),
                                     rint(5, 9),
                                   );
                                 (state.money -= e),
                                   chaChing(),
-                                  i(`I paid my coworker ${usd(e)} to keep quiet.`, "Paid off", -3);
+                                  i(FL_I18N.L("SERIAL_KILLER_I_PAID_MY_COWORKER_TO", { USD: usd(e) }), FL_I18N.L("HOUSING_CARS_PAID_OFF"), -3);
                               },
                             ],
                             [
-                              "Flirt your way out of it",
+                              FL_I18N.L("SERIAL_KILLER_FLIRT_YOUR_WAY_OUT_OF"),
                               () =>
                                 chance(r / 140)
-                                  ? i("I flirted my way out of trouble with my coworker.", "Smooth")
+                                  ? i(FL_I18N.L("SERIAL_KILLER_I_FLIRTED_MY_WAY_OUT"), FL_I18N.L("CRIME_AND_SMOOTH"))
                                   : s(
-                                      "My coworker was creeped out by my flirting and told HR.",
-                                      "HR complaint",
+                                      FL_I18N.L("SERIAL_KILLER_MY_COWORKER_WAS_CREEPED_OUT"),
+                                      FL_I18N.L("SERIAL_KILLER_HR_COMPLAINT"),
                                       rint(5, 9),
                                     ),
                             ],
                           ],
                         },
                         police: {
-                          t: "Desk Sergeant",
+                          t: FL_I18N.L("MY_JOB_DESK_SERGEANT"),
                           ico: o("detective"),
-                          lead: "The desk sergeant looks up from the counter and asks what brings you to the station.",
+                          lead: FL_I18N.L("SERIAL_KILLER_THE_DESK_SERGEANT_LOOKS_UP"),
                           choices: [
                             [
-                              "Report a lost wallet",
+                              FL_I18N.L("SERIAL_KILLER_REPORT_A_LOST_WALLET"),
                               () =>
                                 i(
-                                  "I told the desk sergeant I lost my wallet. They handed me a form.",
-                                  "Paperwork",
+                                  FL_I18N.L("SERIAL_KILLER_I_TOLD_THE_DESK_SERGEANT"),
+                                  FL_I18N.L("SERIAL_KILLER_PAPERWORK"),
                                   -2,
                                 ),
                             ],
                             [
-                              "Ask about the serial killer case",
+                              FL_I18N.L("SERIAL_KILLER_ASK_ABOUT_THE_SERIAL_KILLER"),
                               () => {
                                 W(2),
                                   chance(0.5)
                                     ? s(
-                                        "I asked the desk sergeant about the serial killer case. A detective took a long look at me.",
-                                        "Too curious",
+                                        FL_I18N.L("SERIAL_KILLER_I_ASKED_THE_DESK_SERGEANT"),
+                                        FL_I18N.L("SERIAL_KILLER_TOO_CURIOUS"),
                                         rint(8, 15),
                                       )
                                     : i(
-                                        "I asked about the serial killer case. The sergeant said they have no leads.",
-                                        "No leads",
+                                        FL_I18N.L("SERIAL_KILLER_I_ASKED_ABOUT_THE_SERIAL"),
+                                        FL_I18N.L("SERIAL_KILLER_NO_LEADS"),
                                         -1,
                                       );
                               },
                             ],
                             [
-                              "Walk out",
-                              () => s("I turned around and walked out of the police station.", "Gone", 3),
+                              FL_I18N.L("MILEV_GREENBERETS_WALK_OUT"),
+                              () => s(FL_I18N.L("SERIAL_KILLER_I_TURNED_AROUND_AND_WALKED"), FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), 3),
                             ],
                           ],
                         },
                       }[t];
-                    say(`I went hunting ${M()[t].t.toLowerCase()} and ran into trouble.`),
+                    say(FL_I18N.L("SERIAL_KILLER_I_WENT_HUNTING_AND_RAN", { TO_LOWER_CASE: M()[t].t.toLowerCase() })),
                       setTimeout(
                         () =>
                           y({
                             iconSrc: d.ico,
                             title: d.t,
                             surprise: !0,
-                            lead: `${d.lead}<br><br>What will you do?`,
+                            lead: `${d.lead}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
                             choices: d.choices,
                           }),
                         250,
@@ -1166,17 +1166,17 @@
           });
   }
   const Q = (e) =>
-    `<div class="rel">Suspicion <i><u style="width:${Math.max(e.sus || 0, 2)}%;background:${n}"></u></i></div>`;
+    `<div class="rel">${FL_I18N.L("CRIME_AND_SUSPICION")} <i><u style="width:${Math.max(e.sus || 0, 2)}%;background:${n}"></u></i></div>`;
   function X(t) {
     const r = e();
     if (!r.targets.includes(t)) return U();
     (N = () => X(t)),
-      (sTitle.textContent = "VICTIMS"),
+      (sTitle.textContent = FL_I18N.L("SERIAL_KILLER_VICTIMS_2")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => U()),
       (sList.innerHTML =
-        `<div class="row" data-vi="info" style="height:auto;min-height:76px;padding-top:8px;padding-bottom:8px"><i class="skf"></i><div class="t"><b>${l(t)} <em>(Age ${d(t)})</em></b>${t.knows ? `<span style="color:${n};font-weight:800">Knows it's you</span>` : ""}${sBar("Plan", t.prep)}${sBar("Trust", t.trust)}${Q(t)}</div>${DOTS}</div><div class="sec">Activities</div>` +
+        `<div class="row" data-vi="info" style="height:auto;min-height:76px;padding-top:8px;padding-bottom:8px"><i class="skf"></i><div class="t"><b>${l(t)} <em>(Age ${d(t)})</em></b>${t.knows ? `<span style="color:${n};font-weight:800">${FL_I18N.L("SERIAL_KILLER_KNOWS_IT_S_YOU")}</span>` : ""}${sBar(FL_I18N.L("SERIAL_KILLER_PLAN"), t.prep)}${sBar(FL_I18N.L("FIRST_DATE_TRUST"), t.trust)}${Q(t)}</div>${DOTS}</div><div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
         j
           .map(([e, o, a, n]) => {
             if ("exec" === e) {
@@ -1185,16 +1185,16 @@
                 `data-va="${e}"`,
                 o,
                 a,
-                r || (ge(t).length > 1 ? "You have a plan. Pick your moment." : n),
+                r || (ge(t).length > 1 ? FL_I18N.L("SERIAL_KILLER_YOU_HAVE_A_PLAN_PICK") : n),
                 DOTS,
                 !!r,
               );
             }
             const r = t.did[e] === state.age;
-            return V(`data-va="${e}"`, o, a, r ? "Already done this year" : n, DOTS, r);
+            return V(`data-va="${e}"`, o, a, r ? FL_I18N.L("SERIAL_KILLER_ALREADY_DONE_THIS_YEAR") : n, DOTS, r);
           })
           .join("") +
-        V('data-va="free"', a("1f6aa"), "Let Them Go", "Stop stalking them")),
+        V('data-va="free"', a("1f6aa"), FL_I18N.L("SERIAL_KILLER_LET_THEM_GO"), FL_I18N.L("SERIAL_KILLER_STOP_STALKING_THEM"))),
       sList
         .querySelector("i.skf")
         .replaceWith(
@@ -1210,28 +1210,28 @@
               title: l(e),
               close: !0,
               rows: [
-                ["Age", d(e)],
-                ["Gender", "m" === e.g ? "Male" : "Female"],
-                ["Occupation", e.job],
-                ["Found", e.known ? `Your ${e.known.title.toLowerCase()}` : M()[e.where].t],
-                ["Routine Learned", et(e) ? "Yes" : "No"],
-                ["Been Inside Their Home", e.broke ? "Yes" : "No"],
-                ["False Clues Planted", e.planted ? "Yes" : "No"],
+                [FL_I18N.L("GAME_HTML_AGE"), d(e)],
+                [FL_I18N.L("WAR_AND_GENDER_2"), "m" === e.g ? FL_I18N.L("WAR_AND_MALE") : FL_I18N.L("WAR_AND_FEMALE")],
+                [FL_I18N.L("GAME_HTML_OCCUPATION"), e.job],
+                [FL_I18N.L("MINING_AND_FOUND"), e.known ? FL_I18N.L("ACCOUNT_MARKET_YOUR", { TO_LOWER_CASE: e.known.title.toLowerCase() }) : M()[e.where].t],
+                [FL_I18N.L("SERIAL_KILLER_ROUTINE_LEARNED"), et(e) ? FL_I18N.L("WAR_AND_YES") : FL_I18N.L("WAR_AND_NO")],
+                [FL_I18N.L("SERIAL_KILLER_BEEN_INSIDE_THEIR_HOME"), e.broke ? FL_I18N.L("WAR_AND_YES") : FL_I18N.L("WAR_AND_NO")],
+                [FL_I18N.L("SERIAL_KILLER_FALSE_CLUES_PLANTED"), e.planted ? FL_I18N.L("WAR_AND_YES") : FL_I18N.L("WAR_AND_NO")],
                 [
-                  "What You Know",
+                  FL_I18N.L("SERIAL_KILLER_WHAT_YOU_KNOW"),
                   re(e).length
                     ? re(e)
                         .map((t) => u(t.short, e))
                         .join("<br>")
-                    : "Nothing yet. Break in and look around.",
+                    : FL_I18N.L("SERIAL_KILLER_NOTHING_YET_BREAK_IN_AND"),
                 ],
               ],
               bars: [
-                ["Plan", e.prep],
-                ["Trust", e.trust],
-                ["Intel", ie(e)],
-                ["Suspicion", e.sus || 0, n],
-                ["Evidence Left", e.evidence, n],
+                [FL_I18N.L("SERIAL_KILLER_PLAN"), e.prep],
+                [FL_I18N.L("FIRST_DATE_TRUST"), e.trust],
+                [FL_I18N.L("INVEST_INTEL"), ie(e)],
+                [FL_I18N.L("CRIME_AND_SUSPICION"), e.sus || 0, n],
+                [FL_I18N.L("SERIAL_KILLER_EVIDENCE_LEFT"), e.evidence, n],
               ],
             });
           })(t);
@@ -1242,7 +1242,7 @@
         (function (t) {
           e();
           const o = state.stats.Smarts / 100;
-          ee(t, "invest", "Investigate", [
+          ee(t, "invest", FL_I18N.L("MILEV_GENERAL_INVESTIGATE"), [
             [
               0.55 + 0.15 * o,
               () => {
@@ -1259,7 +1259,7 @@
                   ]),
                   t,
                 );
-                say(o.replace(/^You/, "I").replace(/ you /g, " I ")), F("Investigation", o, k(45 + 1.6 * e));
+                say(o.replace(/^You/, "I").replace(/ you /g, " I ")), F(FL_I18N.L("MILEV_RANGERS_INVESTIGATION"), o, k(45 + 1.6 * e));
               },
             ],
             [
@@ -1273,8 +1273,8 @@
                   ]),
                   t,
                 );
-                say(`I tried to learn ${l(t)}'s routine, but didn't learn much.`),
-                  F("Investigation", e, k(rint(15, 30)));
+                say(FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_LEARN_S", { L: l(t) })),
+                  F(FL_I18N.L("MILEV_RANGERS_INVESTIGATION"), e, k(rint(15, 30)));
               },
             ],
             [
@@ -1292,7 +1292,7 @@
                   ]),
                   t,
                 );
-                say(`${l(t)} noticed me stalking ${s(t.g).him}.`), F("Spotted!", e, k(rint(0, 10)));
+                say(FL_I18N.L("SERIAL_KILLER_NOTICED_ME_STALKING", { L: l(t), HIM: s(t.g).him })), F(FL_I18N.L("SERIAL_KILLER_SPOTTED"), e, k(rint(0, 10)));
               },
             ],
           ]);
@@ -1301,7 +1301,7 @@
         (function (e) {
           if (e.knows)
             return notice(
-              "Manipulate",
+              FL_I18N.L("SERIAL_KILLER_MANIPULATE"),
               u(
                 any([
                   "{n} knows exactly what you tried to do. {He} won't let you anywhere near {him}.",
@@ -1329,14 +1329,14 @@
               y({
                 person: c(e),
                 iconSrc: a("1f3ad"),
-                title: "Manipulate",
+                title: FL_I18N.L("SERIAL_KILLER_MANIPULATE"),
                 surprise: !0,
                 close: !0,
                 lead: u(
-                  `You know {n} better than almost anyone. Your ${e.known.title.toLowerCase()} would never see it coming.<br><br>How will you get closer?`,
+                  `You know {n} better than almost anyone. Your ${e.known.title.toLowerCase()} would never see it coming.<br><br>${FL_I18N.L("SERIAL_KILLER_HOW_WILL_YOU_GET_CLOSER")}`,
                   e,
                 ),
-                bars: [["Their Trust In You", e.trust]],
+                bars: [[FL_I18N.L("SERIAL_KILLER_THEIR_TRUST_IN_YOU"), e.trust]],
                 choices: [
                   ...r.map((t) => [
                     u(t[0], e),
@@ -1344,7 +1344,7 @@
                       (function (e, [t, o, a]) {
                         (e.usedKnown ||= []).push(t);
                         const n = Math.min(0.9, 0.7 + 0.002 * e.trust);
-                        ee(e, "manip", "Manipulate", [
+                        ee(e, "manip", FL_I18N.L("SERIAL_KILLER_MANIPULATE"), [
                           [
                             n,
                             () => {
@@ -1352,8 +1352,8 @@
                               (e.trust = i(e.trust + t)),
                                 (e.prep = i(e.prep + rint(6, 12))),
                                 v(e, -rint(6, 12)),
-                                say(`I got closer to my ${e.known.title.toLowerCase()}, ${l(e)}.`),
-                                F("Closer", u(o, e), k(60 + t));
+                                say(FL_I18N.L("SERIAL_KILLER_I_GOT_CLOSER_TO_MY", { TO_LOWER_CASE: e.known.title.toLowerCase(), L: l(e) })),
+                                F(FL_I18N.L("SERIAL_KILLER_CLOSER"), u(o, e), k(60 + t));
                             },
                           ],
                           [
@@ -1361,9 +1361,9 @@
                             () => {
                               (e.trust = i(e.trust + rint(2, 6))),
                                 v(e, rint(1, 4)),
-                                say(`It was a little weird, but ${l(e)} let it slide.`),
+                                say(FL_I18N.L("SERIAL_KILLER_IT_WAS_A_LITTLE_WEIRD", { L: l(e) })),
                                 F(
-                                  "A little weird",
+                                  FL_I18N.L("SERIAL_KILLER_A_LITTLE_WEIRD"),
                                   `${u(a, e)}<br><br>${u("{He} knows you. {He} let it slide.", e)}`,
                                   k(rint(35, 50)),
                                 );
@@ -1375,10 +1375,10 @@
                               (e.trust = i(e.trust - rint(4, 8))),
                                 v(e, rint(10, 16)),
                                 say(
-                                  `My ${e.known.title.toLowerCase()}, ${l(e)}, thought I was acting strange.`,
+                                  FL_I18N.L("SERIAL_KILLER_MY_THOUGHT_I_WAS_ACTING", { TO_LOWER_CASE: e.known.title.toLowerCase(), L: l(e) }),
                                 ),
                                 F(
-                                  "Acting strange",
+                                  FL_I18N.L("SERIAL_KILLER_ACTING_STRANGE"),
                                   u(
                                     any([
                                       "{n} said you've been acting really strange lately and asked if you're okay.",
@@ -1394,7 +1394,7 @@
                       })(e, t),
                   ]),
                   ...s.map((t) => [u(t.opt, e), () => se(e, t)]),
-                  ["Just be charming", () => de(e)],
+                  [FL_I18N.L("SERIAL_KILLER_JUST_BE_CHARMING"), () => de(e)],
                 ],
               });
             })(e);
@@ -1403,19 +1403,19 @@
           y({
             person: c(e),
             iconSrc: a("1f3ad"),
-            title: "Manipulate",
+            title: FL_I18N.L("SERIAL_KILLER_MANIPULATE"),
             surprise: !0,
             close: !0,
-            lead: `You know a few things about ${e.first} that ${s(e.g).he} never told you.<br><br>How will you get close to ${s(e.g).him}?`,
+            lead: `${FL_I18N.L("SERIAL_KILLER_YOU_KNOW_A_FEW_THINGS", { FIRST: e.first, HE: s(e.g).he })}<br><br>${FL_I18N.L("SERIAL_KILLER_HOW_WILL_YOU_GET_CLOSE", { HIM: s(e.g).him })}`,
             choices: [
               ...t.slice(0, 4).map((t) => [u(t.opt, e), () => se(e, t)]),
-              ["Just be charming", () => de(e)],
+              [FL_I18N.L("SERIAL_KILLER_JUST_BE_CHARMING"), () => de(e)],
             ],
           });
         })(t),
       cover: () =>
         (function (e) {
-          ee(e, "cover", "Cover Tracks", [
+          ee(e, "cover", FL_I18N.L("SERIAL_KILLER_COVER_TRACKS"), [
             [
               0.65 + state.stats.Smarts / 400,
               () => {
@@ -1431,17 +1431,17 @@
                   ]),
                   e,
                 );
-                say(`I covered my tracks around ${l(e)}.`), F("Tracks covered", a, k(55 + t));
+                say(FL_I18N.L("SERIAL_KILLER_I_COVERED_MY_TRACKS_AROUND", { L: l(e) })), F(FL_I18N.L("SERIAL_KILLER_TRACKS_COVERED"), a, k(55 + t));
               },
             ],
             [
               0.2,
               () => {
                 (e.evidence = i(e.evidence - 5)),
-                  say("I tried to cover my tracks, but I'm not sure I got everything."),
+                  say(FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_COVER_MY")),
                   F(
-                    "Not sure",
-                    "You tried to clean up, but you're not sure you got everything.",
+                    FL_I18N.L("SERIAL_KILLER_NOT_SURE"),
+                    FL_I18N.L("SERIAL_KILLER_YOU_TRIED_TO_CLEAN_UP"),
                     k(rint(25, 40)),
                   );
               },
@@ -1451,10 +1451,10 @@
               () => {
                 g(rint(5, 10)),
                   v(e, rint(5, 10)),
-                  say("A neighbor saw me carrying trash bags out at 3 AM."),
+                  say(FL_I18N.L("SERIAL_KILLER_A_NEIGHBOR_SAW_ME_CARRYING")),
                   F(
-                    "Seen",
-                    "A neighbor watched you carry trash bags out at 3 AM. They looked suspicious.",
+                    FL_I18N.L("SERIAL_KILLER_SEEN"),
+                    FL_I18N.L("SERIAL_KILLER_A_NEIGHBOR_WATCHED_YOU_CARRY"),
                     k(rint(5, 15)),
                   );
               },
@@ -1472,7 +1472,7 @@
               .map(([e, t, o]) => ({ type: e, name: t, src: o })),
             h = {
               occ: t.first,
-              home: `${t.first}'s home`,
+              home: FL_I18N.L("SERIAL_KILLER_S_HOME", { FIRST: t.first }),
               w: 0.5,
               tier: 1,
               owner: chance((t.sus || 0) >= 40 ? 0.7 : 0.4),
@@ -1489,16 +1489,16 @@
               cops2: 1,
             };
           (N = null),
-            say(`I broke into ${l(t)}'s home.`),
+            say(FL_I18N.L("SERIAL_KILLER_I_BROKE_INTO_S_HOME", { L: l(t) })),
             w("breakin"),
             setTimeout(
               () =>
                 burglaryGame(h, null, {
-                  tag: "Serial Killer",
+                  tag: FL_I18N.L("SERIAL_KILLER_SERIAL_KILLER"),
                   icon: a("1f512"),
-                  title: "Break In",
-                  gotLabel: "Evidence found:",
-                  lead: `Search ${t.first}'s home for anything that tells you about ${o.him}, then get out before you're spotted!${h.owner ? `<br><br>${o.He} might be home.` : ""}`,
+                  title: FL_I18N.L("SERIAL_KILLER_BREAK_IN"),
+                  gotLabel: FL_I18N.L("SERIAL_KILLER_EVIDENCE_FOUND"),
+                  lead: FL_I18N.L("SERIAL_KILLER_SEARCH_S_HOME_FOR_ANYTHING", { FIRST: t.first, HIM: o.him, VALUE: h.owner ? `<br><br>${o.He} might be home.` : "" }),
                   items: r,
                   pickup: () => crimeSnd("BookPageFlip"),
                   done: (o, r, d) =>
@@ -1511,9 +1511,9 @@
                             renderStats(),
                             v(t, 10),
                             (t.evidence = i(t.evidence + 10)),
-                            say(`${l(t)}'s dog caught me, and I dropped everything to get away.`),
+                            say(FL_I18N.L("SERIAL_KILLER_S_DOG_CAUGHT_ME_AND", { L: l(t) })),
                             notice(
-                              "Dog!",
+                              FL_I18N.L("SERIAL_KILLER_DOG"),
                               u(
                                 any([
                                   "{n}'s dog bit your leg! You dropped everything and limped out the back door.",
@@ -1527,9 +1527,9 @@
                             ))
                           : "cop" === r.type
                             ? (v(t, 20),
-                              say(`The police caught me inside ${l(t)}'s home.`),
+                              say(FL_I18N.L("SERIAL_KILLER_THE_POLICE_CAUGHT_ME_INSIDE", { L: l(t) })),
                               notice(
-                                "Busted!",
+                                FL_I18N.L("CRIME_AND_BUSTED"),
                                 u(
                                   "The dog's barking brought the police, and they caught you inside {n}'s home!",
                                   t,
@@ -1542,40 +1542,40 @@
                               (t.trust = i(t.trust - 25)),
                               (t.evidence = i(t.evidence + 20)),
                               w("detective"),
-                              say(`${l(t)} caught me inside ${h.his} home.`),
+                              say(FL_I18N.L("SERIAL_KILLER_CAUGHT_ME_INSIDE_HOME", { L: l(t), HIS: h.his })),
                               y({
                                 person: c(t, "angry"),
                                 iconSrc: a("1f512"),
-                                title: "Caught Inside",
+                                title: FL_I18N.L("SERIAL_KILLER_CAUGHT_INSIDE"),
                                 surprise: !0,
-                                lead: `${u(any(["{n} walked into the room and found you standing next to {his} bed!", '{n} flipped on the lights and screamed. "WHAT ARE YOU DOING IN MY HOUSE?!"', '{n} caught you halfway out the window. "I know your face!"', '{n} grabbed a lamp and backed against the wall. "Get out! I\'m calling the police!"']), t)}<br><br>What will you do?`,
+                                lead: `${u(any(["{n} walked into the room and found you standing next to {his} bed!", '{n} flipped on the lights and screamed. "WHAT ARE YOU DOING IN MY HOUSE?!"', '{n} caught you halfway out the window. "I know your face!"', '{n} grabbed a lamp and backed against the wall. "Get out! I\'m calling the police!"']), t)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
                                 choices: [
                                   [
-                                    "Kill them right here",
+                                    FL_I18N.L("SERIAL_KILLER_KILL_THEM_RIGHT_HERE"),
                                     () => {
                                       (t.broke = !0), pe(t, !0);
                                     },
                                   ],
                                   [
-                                    "Run for it",
+                                    FL_I18N.L("KID_SOCIAL_RUN_FOR_IT"),
                                     () => (
                                       g(rint(8, 14)),
                                       !mods.neverCaught && chance(0.3)
                                         ? (say(
-                                            `${l(t)} called the police and they caught me running from ${h.his} house.`,
+                                            FL_I18N.L("SERIAL_KILLER_CALLED_THE_POLICE_AND_THEY", { L: l(t), HIS: h.his }),
                                           ),
                                           notice(
-                                            "Busted!",
-                                            "The police caught you a few blocks away!",
+                                            FL_I18N.L("CRIME_AND_BUSTED"),
+                                            FL_I18N.L("SERIAL_KILLER_THE_POLICE_CAUGHT_YOU_A"),
                                             null,
                                             !0,
                                           ),
                                           busted("burglary"))
                                         : chance(0.5)
                                           ? (m.targets.splice(m.targets.indexOf(t), 1),
-                                            say(`${l(t)} got a restraining order against me.`),
+                                            say(FL_I18N.L("SERIAL_KILLER_GOT_A_RESTRAINING_ORDER_AGAINST", { L: l(t) })),
                                             notice(
-                                              "Restraining Order",
+                                              FL_I18N.L("SERIAL_KILLER_RESTRAINING_ORDER"),
                                               u(
                                                 "{n} reported the break-in and got a restraining order against you.",
                                                 t,
@@ -1583,25 +1583,25 @@
                                               () => U(),
                                               !0,
                                             ))
-                                          : (say(`I ran from ${l(t)}'s house before the police arrived.`),
+                                          : (say(FL_I18N.L("SERIAL_KILLER_I_RAN_FROM_S_HOUSE", { L: l(t) })),
                                             void notice(
-                                              "Got away",
-                                              "You sprinted out the door and didn't stop running until you got home.",
+                                              FL_I18N.L("MARKET_HORSES_GOT_AWAY"),
+                                              FL_I18N.L("SERIAL_KILLER_YOU_SPRINTED_OUT_THE_DOOR"),
                                               () => le(t),
                                               !0,
-                                              b("Suspicion", t.sus, n),
+                                              b(FL_I18N.L("CRIME_AND_SUSPICION"), t.sus, n),
                                             ))
                                     ),
                                   ],
                                   [
-                                    "Make up an excuse",
+                                    FL_I18N.L("LIFE_AND_MAKE_UP_AN_EXCUSE"),
                                     () => {
                                       if (chance(0.3 + state.stats.Smarts / 300))
                                         return (
                                           v(t, -15),
-                                          say(`I convinced ${l(t)} I had the wrong house.`),
+                                          say(FL_I18N.L("SERIAL_KILLER_I_CONVINCED_I_HAD_THE", { L: l(t) })),
                                           notice(
-                                            "Wrong house",
+                                            FL_I18N.L("SERIAL_KILLER_WRONG_HOUSE"),
                                             u(
                                               any([
                                                 "You said you were the locksmith the landlord sent. {n} apologized for screaming.",
@@ -1611,21 +1611,21 @@
                                             ),
                                             () => le(t),
                                             !0,
-                                            b("Suspicion", t.sus, n),
+                                            b(FL_I18N.L("CRIME_AND_SUSPICION"), t.sus, n),
                                           )
                                         );
                                       v(t, 15),
                                         g(rint(5, 10)),
-                                        say(`${l(t)} didn't believe my excuse.`),
+                                        say(FL_I18N.L("SERIAL_KILLER_DIDN_T_BELIEVE_MY_EXCUSE", { L: l(t) })),
                                         notice(
-                                          "Not buying it",
+                                          FL_I18N.L("MAFIA_NOT_BUYING_IT"),
                                           u(
                                             "{n} didn't believe a word of it and chased you out with the lamp.",
                                             t,
                                           ),
                                           () => le(t),
                                           !0,
-                                          b("Suspicion", t.sus, n),
+                                          b(FL_I18N.L("CRIME_AND_SUSPICION"), t.sus, n),
                                         );
                                     },
                                   ],
@@ -1634,9 +1634,9 @@
                       if (((t.broke = !0), !d.length))
                         return (
                           (t.prep = i(t.prep + 4)),
-                          say(`I broke into ${l(t)}'s home but didn't find anything useful.`),
+                          say(FL_I18N.L("SERIAL_KILLER_I_BROKE_INTO_S_HOME_2", { L: l(t) })),
                           notice(
-                            "Break In",
+                            FL_I18N.L("SERIAL_KILLER_BREAK_IN"),
                             u("You got in and out of {n}'s home, but didn't find anything useful.", t),
                             () => le(t),
                             !0,
@@ -1649,11 +1649,11 @@
                           return (
                             say(
                               f
-                                ? `I learned ${1 === f ? "something" : "a lot"} about ${l(t)} from what I found in ${h.his} home.`
-                                : `I didn't learn anything new about ${l(t)}.`,
+                                ? FL_I18N.L("SERIAL_KILLER_I_LEARNED_ABOUT_FROM_WHAT", { VALUE: 1 === f ? "something" : "a lot", L: l(t), HIS: h.his })
+                                : FL_I18N.L("SERIAL_KILLER_I_DIDN_T_LEARN_ANYTHING", { L: l(t) }),
                             ),
                             notice(
-                              "Break In",
+                              FL_I18N.L("SERIAL_KILLER_BREAK_IN"),
                               u(
                                 f
                                   ? f >= 3
@@ -1664,7 +1664,7 @@
                               ),
                               () => le(t),
                               !0,
-                              k(f ? 35 + 20 * f : 15) + b("Intel", ie(t)),
+                              k(f ? 35 + 20 * f : 15) + b(FL_I18N.L("INVEST_INTEL"), ie(t)),
                             )
                           );
                         const o = d[e],
@@ -1676,8 +1676,8 @@
                             iconSrc: o.src,
                             title: o.name,
                             ok: () => p(e + 1),
-                            lead: `${u(any(ne[o.type]), t)}<br><br>${a ? u(a.found, t) : "There was nothing on it you didn't already know."}`,
-                            rows: a ? [["You learned", u(a.short, t)]] : [],
+                            lead: `${u(any(ne[o.type]), t)}<br><br>${a ? u(a.found, t) : FL_I18N.L("SERIAL_KILLER_THERE_WAS_NOTHING_ON_IT")}`,
+                            rows: a ? [[FL_I18N.L("SERIAL_KILLER_YOU_LEARNED"), u(a.short, t)]] : [],
                           });
                       };
                       p(0);
@@ -1689,7 +1689,7 @@
       plant: () =>
         (function (t) {
           e();
-          ee(t, "plant", "Plant Evidence", [
+          ee(t, "plant", FL_I18N.L("SERIAL_KILLER_PLANT_EVIDENCE"), [
             [
               0.6 + state.stats.Smarts / 500,
               () => {
@@ -1698,14 +1698,14 @@
                 const o = u(
                   any([
                     "You planted evidence that points straight at {n}'s ex.",
-                    "You left a stranger's hair somewhere the police will be looking.",
-                    "You framed a local drifter. The police will be chasing the wrong person.",
+                    FL_I18N.L("SERIAL_KILLER_YOU_LEFT_A_STRANGER_S"),
+                    FL_I18N.L("SERIAL_KILLER_YOU_FRAMED_A_LOCAL_DRIFTER"),
                     "You planted a fake diary full of threats in {n}'s neighbor's trash.",
                   ]),
                   t,
                 );
-                say("I planted false evidence to throw off the police."),
-                  F("Evidence planted", o, k(55 + 2.5 * e));
+                say(FL_I18N.L("SERIAL_KILLER_I_PLANTED_FALSE_EVIDENCE_TO")),
+                  F(FL_I18N.L("SERIAL_KILLER_EVIDENCE_PLANTED"), o, k(55 + 2.5 * e));
               },
             ],
             [
@@ -1714,19 +1714,19 @@
                 const e = rint(8, 14);
                 (t.evidence = i(t.evidence + 15)), g(e), v(t, 10);
                 const o = any([
-                  "The evidence you planted had your own fingerprints on it.",
-                  "A security camera caught you planting the evidence.",
-                  "The person you tried to frame had an airtight alibi.",
+                  FL_I18N.L("SERIAL_KILLER_THE_EVIDENCE_YOU_PLANTED_HAD"),
+                  FL_I18N.L("SERIAL_KILLER_A_SECURITY_CAMERA_CAUGHT_YOU"),
+                  FL_I18N.L("SERIAL_KILLER_THE_PERSON_YOU_TRIED_TO"),
                 ]);
-                say("My attempt to plant evidence backfired."), F("Backfired", o, k(rint(0, 12)));
+                say(FL_I18N.L("SERIAL_KILLER_MY_ATTEMPT_TO_PLANT_EVIDENCE")), F(FL_I18N.L("WAR_AND_BACKFIRED"), o, k(rint(0, 12)));
               },
             ],
           ]);
         })(t),
       free: () => {
         r.targets.splice(r.targets.indexOf(t), 1),
-          say(`I stopped stalking ${l(t)}.`),
-          notice("Free", `You decided to leave ${l(t)} alone.`, null, !0),
+          say(FL_I18N.L("SERIAL_KILLER_I_STOPPED_STALKING", { L: l(t) })),
+          notice(FL_I18N.L("ACCOUNT_MARKET_FREE"), FL_I18N.L("SERIAL_KILLER_YOU_DECIDED_TO_LEAVE_ALONE", { L: l(t) }), null, !0),
           U();
       },
     };
@@ -1752,7 +1752,7 @@
       return (function (e) {
         (N = null),
           screen.classList.remove("open"),
-          say(`${l(e)} caught on that I was stalking ${s(e.g).him}.`),
+          say(FL_I18N.L("SERIAL_KILLER_CAUGHT_ON_THAT_I_WAS", { L: l(e), HIM: s(e.g).him })),
           setTimeout(() => ce(e), 350);
       })(e);
     const n = Math.random();
@@ -1772,14 +1772,14 @@
     })),
     oe = window.SK_OPPS || {},
     ae = [
-      ["photo", "Photos", a("1f5bc-fe0f")],
-      ["phone", "Phone", a("1f4f1")],
-      ["pc", "Computer", "crime/burglary/imac.png"],
-      ["pc", "Laptop", "crime/burglary/laptop.png"],
-      ["diary", "Diary", a("1f4d4")],
-      ["calendar", "Calendar", a("1f4c5")],
-      ["mail", "Letters", a("1f48c")],
-      ["pills", "Pill Bottle", a("1f48a")],
+      ["photo", FL_I18N.L("SERIAL_KILLER_PHOTOS"), a("1f5bc-fe0f")],
+      ["phone", FL_I18N.L("SPEND_EVENTS_PHONE"), a("1f4f1")],
+      ["pc", FL_I18N.L("SERIAL_KILLER_COMPUTER"), "crime/burglary/imac.png"],
+      ["pc", FL_I18N.L("SERIAL_KILLER_LAPTOP"), "crime/burglary/laptop.png"],
+      ["diary", FL_I18N.L("MONEY_AND_DIARY"), a("1f4d4")],
+      ["calendar", FL_I18N.L("SERIAL_KILLER_CALENDAR"), a("1f4c5")],
+      ["mail", FL_I18N.L("SERIAL_KILLER_LETTERS"), a("1f48c")],
+      ["pills", FL_I18N.L("SERIAL_KILLER_PILL_BOTTLE"), a("1f48a")],
     ],
     ne = {
       photo: [
@@ -1794,7 +1794,7 @@
       ],
       pc: [
         "You logged into {n}'s computer. {He} never set a password.",
-        "The computer was asleep, not locked. You went through everything.",
+        FL_I18N.L("SERIAL_KILLER_THE_COMPUTER_WAS_ASLEEP_NOT"),
         "{n}'s password was on a sticky note under the keyboard.",
       ],
       diary: [
@@ -1834,9 +1834,9 @@
           (e.trust = i(e.trust + a)),
             (e.prep = i(e.prep + rint(8, 14))),
             v(e, -rint(8, 14)),
-            say(`I used what I learned about ${l(e)} to gain ${s(e.g).his} trust.`),
+            say(FL_I18N.L("SERIAL_KILLER_I_USED_WHAT_I_LEARNED", { L: l(e), HIS: s(e.g).his })),
             F(
-              "Trust gained",
+              FL_I18N.L("SERIAL_KILLER_TRUST_GAINED"),
               u(t.win, e) +
                 (t.opp && oe[t.opp]
                   ? `<br><br>${u("This gives you a perfect chance to get {n} alone.", e)}`
@@ -1851,8 +1851,8 @@
           o(),
             (e.trust = i(e.trust + 4)),
             v(e, 5),
-            say(`I tried to use what I knew about ${l(e)}, but it didn't land.`),
-            F("Didn't land", u(t.fail, e), k(rint(15, 30)));
+            say(FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_USE_WHAT", { L: l(e) })),
+            F(FL_I18N.L("SERIAL_KILLER_DIDN_T_LAND"), u(t.fail, e), k(rint(15, 30)));
         },
       ],
       [
@@ -1861,9 +1861,9 @@
           v(e, rint(20, 30)),
             (e.trust = i(e.trust - rint(10, 18))),
             g(rint(3, 6)),
-            say(`I let slip something about ${l(e)} that I shouldn't have known.`),
+            say(FL_I18N.L("SERIAL_KILLER_I_LET_SLIP_SOMETHING_ABOUT", { L: l(e) })),
             F(
-              "Too much",
+              FL_I18N.L("SERIAL_KILLER_TOO_MUCH"),
               u(
                 any([
                   '{n} went pale. "I never told you that. How do you know that?"',
@@ -1896,7 +1896,7 @@
             ]),
             e,
           );
-          say(`I gained ${l(e)}'s trust.`), F("Trust gained", o, k(40 + 1.5 * t));
+          say(FL_I18N.L("SERIAL_KILLER_I_GAINED_S_TRUST", { L: l(e) })), F(FL_I18N.L("SERIAL_KILLER_TRUST_GAINED"), o, k(40 + 1.5 * t));
         },
       ],
       [
@@ -1904,8 +1904,8 @@
         () => {
           (e.trust = i(e.trust + 4)),
             v(e, 5),
-            say(`I tried to get close to ${l(e)}, but ${s(e.g).he} kept ${s(e.g).his} distance.`),
-            F("Guarded", u("{n} was polite but kept {his} distance.", e), k(rint(20, 35)));
+            say(FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_GET_CLOSE", { L: l(e), HE: s(e.g).he, HIS: s(e.g).his })),
+            F(FL_I18N.L("SERIAL_KILLER_GUARDED"), u("{n} was polite but kept {his} distance.", e), k(rint(20, 35)));
         },
       ],
       [
@@ -1923,7 +1923,7 @@
             ]),
             e,
           );
-          say(`My attempt to manipulate ${l(e)} backfired.`), F("Backfired", t, k(rint(0, 10)));
+          say(FL_I18N.L("SERIAL_KILLER_MY_ATTEMPT_TO_MANIPULATE_BACKFIRED", { L: l(e) })), F(FL_I18N.L("WAR_AND_BACKFIRED"), t, k(rint(0, 10)));
         },
       ],
     ]);
@@ -2029,91 +2029,91 @@
       h = (e, t, o = "") => {
         renderStats(), notice(e, t, () => q(), !0, o);
       },
-      m = () => b("Suspicion", t.sus || 0, n),
+      m = () => b(FL_I18N.L("CRIME_AND_SUSPICION"), t.sus || 0, n),
       f = () => {
         const e = chance(0.5);
         if ((g(rint(8, 14)), (t.evidence = i(t.evidence + 15)), e))
           return (
             d(),
-            say(`${l(t)} got a restraining order against me.`),
-            h("Restraining Order", u(ue.report[1], t))
+            say(FL_I18N.L("SERIAL_KILLER_GOT_A_RESTRAINING_ORDER_AGAINST", { L: l(t) })),
+            h(FL_I18N.L("SERIAL_KILLER_RESTRAINING_ORDER"), u(ue.report[1], t))
           );
         v(t, 20),
-          say(`${l(t)} reported me to the police.`),
-          h("Reported", u(any([ue.report[0], ue.report[2]]), t), m());
+          say(FL_I18N.L("SERIAL_KILLER_REPORTED_ME_TO_THE_POLICE", { L: l(t) })),
+          h(FL_I18N.L("WAR_AND_REPORTED"), u(any([ue.report[0], ue.report[2]]), t), m());
       };
     w("detective"),
       y({
         person: c(t, "angry"),
         iconSrc: o("magnifier"),
-        title: "Caught Stalking",
+        title: FL_I18N.L("SERIAL_KILLER_CAUGHT_STALKING"),
         surprise: !0,
-        lead: `${u(any(he), t)}<br><br>What will you do?`,
+        lead: `${u(any(he), t)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Apologize and back off",
+            FL_I18N.L("SERIAL_KILLER_APOLOGIZE_AND_BACK_OFF"),
             () => {
               const e = Math.random();
               return e < 0.55
                 ? (v(t, -rint(15, 25)),
                   (t.trust = i(t.trust - 5)),
-                  say(`I apologized to ${l(t)} for following ${s(t.g).him}.`),
-                  h("Apology", r("calm"), m()))
+                  say(FL_I18N.L("SERIAL_KILLER_I_APOLOGIZED_TO_FOR_FOLLOWING", { L: l(t), HIM: s(t.g).him })),
+                  h(FL_I18N.L("SERIAL_KILLER_APOLOGY"), r("calm"), m()))
                 : e < 0.85
                   ? (v(t, -5),
                     (t.trust = i(t.trust - 10)),
-                    say(`I apologized to ${l(t)}, but ${s(t.g).he} didn't believe me.`),
-                    h("Not convinced", r("unconvinced"), m()))
+                    say(FL_I18N.L("SERIAL_KILLER_I_APOLOGIZED_TO_BUT_DIDN", { L: l(t), HE: s(t.g).he })),
+                    h(FL_I18N.L("SERIAL_KILLER_NOT_CONVINCED"), r("unconvinced"), m()))
                   : void f();
             },
           ],
           [
-            "Deny everything",
+            FL_I18N.L("PARENT_EVENTS_DENY_EVERYTHING"),
             () =>
               chance(0.35 + state.stats.Smarts / 250)
                 ? (v(t, -rint(10, 20)),
-                  say(`I convinced ${l(t)} I wasn't following ${s(t.g).him}.`),
-                  h("Denied", r("denyOk"), m()))
+                  say(FL_I18N.L("SERIAL_KILLER_I_CONVINCED_I_WASN_T", { L: l(t), HIM: s(t.g).him })),
+                  h(FL_I18N.L("RELATIONSHIPS_AND_DENIED"), r("denyOk"), m()))
                 : (v(t, 15),
                   (t.trust = i(t.trust - 15)),
-                  say(`${l(t)} didn't believe my denial.`),
-                  chance(0.35) ? f() : void h("Busted", r("denyBad"), m())),
+                  say(FL_I18N.L("SERIAL_KILLER_DIDN_T_BELIEVE_MY_DENIAL", { L: l(t) })),
+                  chance(0.35) ? f() : void h(FL_I18N.L("WAR_AND_BUSTED"), r("denyBad"), m())),
           ],
           [
-            "Flirt with them",
+            FL_I18N.L("CRIME_AND_FLIRT_WITH_THEM"),
             () => {
               if (chance(state.stats.Looks / 160))
                 return (
                   v(t, -20),
                   (t.trust = i(t.trust + 15)),
-                  say(`I flirted my way out of being called a stalker by ${l(t)}.`),
-                  h("Smooth", r("flirtOk"), m())
+                  say(FL_I18N.L("SERIAL_KILLER_I_FLIRTED_MY_WAY_OUT_2", { L: l(t) })),
+                  h(FL_I18N.L("CRIME_AND_SMOOTH"), r("flirtOk"), m())
                 );
               v(t, 20),
                 (t.trust = i(t.trust - 20)),
                 (state.stats.Happiness = clamp(state.stats.Happiness - 4)),
                 say(
-                  `I tried to flirt with ${l(t)} after ${s(t.g).he} caught me stalking ${s(t.g).him}. It went badly.`,
+                  FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_FLIRT_WITH", { L: l(t), HE: s(t.g).he, HIM: s(t.g).him }),
                 ),
-                h("Rejected", r("flirtBad"), m());
+                h(FL_I18N.L("LIFE_EVENTS_REJECTED"), r("flirtBad"), m());
             },
           ],
           [
-            "Threaten them",
+            FL_I18N.L("DRUGS_THREATEN_THEM"),
             () => {
               const e = Math.random();
               return e < 0.4
                 ? (v(t, -10),
                   (t.trust = 0),
                   g(3),
-                  say(`I threatened ${l(t)} into keeping quiet.`),
-                  h("Silenced", r("scared"), m()))
+                  say(FL_I18N.L("SERIAL_KILLER_I_THREATENED_INTO_KEEPING_QUIET", { L: l(t) })),
+                  h(FL_I18N.L("MAFIA_SILENCED"), r("scared"), m()))
                 : e < 0.75
                   ? !mods.neverCaught && chance(0.25)
-                    ? (say(`${l(t)} called the police after I threatened ${s(t.g).him}.`),
+                    ? (say(FL_I18N.L("SERIAL_KILLER_CALLED_THE_POLICE_AFTER_I", { L: l(t), HIM: s(t.g).him })),
                       d(),
                       notice(
-                        "Arrested",
+                        FL_I18N.L("POOR_FAMILY_ARRESTED"),
                         u("{n} called the police, and they arrested you for stalking!", t),
                         null,
                         !0,
@@ -2124,22 +2124,22 @@
                     hurt(),
                     v(t, 20),
                     g(5),
-                    say(`${l(t)} fought back when I threatened ${s(t.g).him}.`),
-                    void h("Fight!", r("fight"), m()));
+                    say(FL_I18N.L("SERIAL_KILLER_FOUGHT_BACK_WHEN_I_THREATENED", { L: l(t), HIM: s(t.g).him })),
+                    void h(FL_I18N.L("SERIAL_KILLER_FIGHT"), r("fight"), m()));
             },
           ],
-          ["Kill them right here", () => pe(t, !0)],
+          [FL_I18N.L("SERIAL_KILLER_KILL_THEM_RIGHT_HERE"), () => pe(t, !0)],
           [
-            "Walk away",
+            FL_I18N.L("MILEV_GREENBERETS_WALK_AWAY"),
             () => {
               if (
                 (v(t, 5),
                 (t.trust = i(t.trust - 10)),
-                say(`I walked away from ${l(t)} without saying a word.`),
+                say(FL_I18N.L("SERIAL_KILLER_I_WALKED_AWAY_FROM_WITHOUT", { L: l(t) })),
                 chance(0.3))
               )
-                return g(rint(4, 8)), h("Exposed", r("posted"), m());
-              h("Walked away", r("walk"), m());
+                return g(rint(4, 8)), h(FL_I18N.L("SERIAL_KILLER_EXPOSED"), r("posted"), m());
+              h(FL_I18N.L("ACCOUNT_SECURITY_WALKED_AWAY"), r("walk"), m());
             },
           ],
         ],
@@ -2147,9 +2147,9 @@
   }
   function ye(e) {
     return e.did.exec === state.age
-      ? "You need to lay low until next year"
+      ? FL_I18N.L("SERIAL_KILLER_YOU_NEED_TO_LAY_LOW")
       : !e.knows && e.prep < 30 && re(e).length < 2
-        ? "Not ready. Learn more about them first"
+        ? FL_I18N.L("SERIAL_KILLER_NOT_READY_LEARN_MORE_ABOUT")
         : "";
   }
   CHARGES.stalking = CHARGES.stalking || [1, 3];
@@ -2190,7 +2190,7 @@
         bonus: 0,
         ok: [
           "You caught {n} alone at the end of a long day.",
-          "An empty parking lot. Nobody else around. Your chance.",
+          FL_I18N.L("SERIAL_KILLER_AN_EMPTY_PARKING_LOT_NOBODY"),
         ],
         bad: [
           "{n} was never alone for more than a minute.",
@@ -2202,19 +2202,19 @@
   }
   const fe = {
     key: "now",
-    t: "Right here, right now",
+    t: FL_I18N.L("SERIAL_KILLER_RIGHT_HERE_RIGHT_NOW"),
     bonus: -0.12,
-    ok: ["There was no plan. You just lunged, and it worked.", "Pure instinct took over."],
+    ok: [FL_I18N.L("SERIAL_KILLER_THERE_WAS_NO_PLAN_YOU"), FL_I18N.L("SERIAL_KILLER_PURE_INSTINCT_TOOK_OVER")],
     bad: [
-      "With no plan, you hesitated a second too long.",
-      "You lunged without thinking and missed your chance.",
+      FL_I18N.L("SERIAL_KILLER_WITH_NO_PLAN_YOU_HESITATED"),
+      FL_I18N.L("SERIAL_KILLER_YOU_LUNGED_WITHOUT_THINKING_AND"),
     ],
   };
   function pe(t, o) {
     e();
     if (!o) {
       const e = ye(t);
-      if (e) return notice("Execute", `${e}.`, null, !0);
+      if (e) return notice(FL_I18N.L("ROYALTY_AND_EXECUTE"), `${e}.`, null, !0);
     }
     if (o) return setTimeout(() => we(t, fe, !0), 250);
     const n = ge(t);
@@ -2223,13 +2223,13 @@
         y({
           person: c(t),
           iconSrc: a("1f52a"),
-          title: "Plan the Attack",
+          title: FL_I18N.L("SERIAL_KILLER_PLAN_THE_ATTACK"),
           close: !0,
-          lead: `${re(t).length ? u("You know a lot about {n} now. Use it.", t) : u("You've been watching {n} for a while.", t)}<br><br>Where and when will you make your move?`,
+          lead: `${re(t).length ? u("You know a lot about {n} now. Use it.", t) : u("You've been watching {n} for a while.", t)}<br><br>${FL_I18N.L("SERIAL_KILLER_WHERE_AND_WHEN_WILL_YOU")}`,
           bars: [
-            ["Plan", t.prep],
-            ["Trust", t.trust],
-            ["Intel", ie(t)],
+            [FL_I18N.L("SERIAL_KILLER_PLAN"), t.prep],
+            [FL_I18N.L("FIRST_DATE_TRUST"), t.trust],
+            [FL_I18N.L("INVEST_INTEL"), ie(t)],
           ],
           choices: n.slice(0, 6).map((e) => [u(e.t, t), () => we(t, e, !1)]),
         });
@@ -2241,7 +2241,7 @@
         .filter((e) => e !== r.sig)
         .sort(() => Math.random() - 0.5)
         .slice(0, null == r.sig ? 4 : 3),
-      s = (null == r.sig ? [] : [[`Signature: ${Y[r.sig][1]}`, () => Ie(t, r.sig, n, o)]]).concat(
+      s = (null == r.sig ? [] : [[FL_I18N.L("SERIAL_KILLER_SIGNATURE", { Y: Y[r.sig][1] }), () => Ie(t, r.sig, n, o)]]).concat(
         i.map((e) => [Y[e][1], () => Ie(t, e, n, o)]),
       );
     setTimeout(() => {
@@ -2249,10 +2249,10 @@
         y({
           person: c(t),
           iconSrc: a("1f52a"),
-          title: "Execute",
+          title: FL_I18N.L("ROYALTY_AND_EXECUTE"),
           surprise: !0,
           close: !n,
-          lead: `${n ? "There's no plan. You're doing this right now." : u(`The plan: ${o.t.charAt(0).toLowerCase() + o.t.slice(1)}.`, t)}<br><br>How will you do it?`,
+          lead: `${n ? FL_I18N.L("SERIAL_KILLER_THERE_S_NO_PLAN_YOU") : u(FL_I18N.L("SERIAL_KILLER_THE_PLAN", { VALUE: o.t.charAt(0).toLowerCase() + o.t.slice(1) }), t)}<br><br>${FL_I18N.L("SERIAL_KILLER_HOW_WILL_YOU_DO_IT")}`,
           choices: s,
         });
     }, 250);
@@ -2278,12 +2278,12 @@
       "{n} wrestled the weapon away from you and threw it into the dark.",
     ],
     ve = [
-      "Headlights swept across you just as you made your move. You had to stop.",
-      "A dog started barking and every light on the street came on.",
-      'Someone shouted "HEY!" from a window. You ran.',
-      "A police siren wailed nearby. You panicked and let go.",
+      FL_I18N.L("SERIAL_KILLER_HEADLIGHTS_SWEPT_ACROSS_YOU_JUST"),
+      FL_I18N.L("SERIAL_KILLER_A_DOG_STARTED_BARKING_AND"),
+      FL_I18N.L("SERIAL_KILLER_SOMEONE_SHOUTED_HEY_FROM_A"),
+      FL_I18N.L("SERIAL_KILLER_A_POLICE_SIREN_WAILED_NEARBY"),
       "{n}'s phone rang, and {he} answered it screaming your name.",
-      "A group of teenagers came around the corner.",
+      FL_I18N.L("SERIAL_KILLER_A_GROUP_OF_TEENAGERS_CAME"),
     ];
   function Ie(t, a, c, m) {
     const p = e(),
@@ -2362,7 +2362,7 @@
                 ? (e.boss = null)
                 : (e.coworkers = (e.coworkers || []).filter((e) => `${e.first} ${e.last}` !== t.name)));
           }
-          g(rint(6, 12)), say(`The police are questioning everyone who knew ${t.name}, including me.`);
+          g(rint(6, 12)), say(FL_I18N.L("SERIAL_KILLER_THE_POLICE_ARE_QUESTIONING_EVERYONE", { NAME: t.name }));
         })(t),
         (p.lastKill = state.age);
       const n = Math.max(
@@ -2403,24 +2403,24 @@
           at: state.age,
         }),
         w("kill"),
-        setTimeout(() => crimeSnd("Scream"), 500),
+        setTimeout(() => crimeSnd(FL_I18N.L("FAMILY_EVENTS_SCREAM")), 500),
         say(
-          `I ${T.replace("{v}", t.known ? `my ${t.job.toLowerCase()}, ${l(t)}` : l(t))}${t.known ? "" : `, ${h(t.job)} ${t.job.toLowerCase()}`}.${I ? " It was my signature." : ""}`,
+          `I ${T.replace("{v}", t.known ? `my ${t.job.toLowerCase()}, ${l(t)}` : l(t))}${t.known ? "" : `, ${h(t.job)} ${t.job.toLowerCase()}`}.${I ? FL_I18N.L("SERIAL_KILLER_IT_WAS_MY_SIGNATURE") : ""}`,
         ),
         1 === p.kills &&
           "function" == typeof showAchievement &&
           setTimeout(
-            () => showAchievement("First Blood", "Commit your first murder as a serial killer"),
+            () => showAchievement(FL_I18N.L("SERIAL_KILLER_FIRST_BLOOD"), FL_I18N.L("SERIAL_KILLER_COMMIT_YOUR_FIRST_MURDER_AS")),
             700,
           ),
         10 === p.kills &&
           "function" == typeof showAchievement &&
-          setTimeout(() => showAchievement("Body Count", "Kill 10 victims as a serial killer"), 700);
-      const r = `${u(any(m.ok), t)}<br><br>You ${T.replace("{v}", t.first)}.${I ? " Your signature." : ""}`;
+          setTimeout(() => showAchievement(FL_I18N.L("SERIAL_KILLER_BODY_COUNT"), FL_I18N.L("SERIAL_KILLER_KILL_10_VICTIMS_AS_A")), 700);
+      const r = `${u(any(m.ok), t)}<br><br>${FL_I18N.L("SERIAL_KILLER_YOU_2", { REPLACE: T.replace("{v}", t.first), L: I ? FL_I18N.L("SERIAL_KILLER_YOUR_SIGNATURE") : "" })}`;
       return !mods.neverCaught && chance(p.notice / 900 + t.evidence / 500)
-        ? notice("Witness!", `${r}<br><br>But a witness saw everything and called the police!`, () => G(), !0)
+        ? notice(FL_I18N.L("SERIAL_KILLER_WITNESS"), `${r}<br><br>${FL_I18N.L("SERIAL_KILLER_BUT_A_WITNESS_SAW_EVERYTHING")}`, () => G(), !0)
         : notice(
-            "Execute",
+            FL_I18N.L("ROYALTY_AND_EXECUTE"),
             r,
             () =>
               (function () {
@@ -2430,15 +2430,15 @@
                 y({
                   person: { name: l(a), look: a.look, g: a.g, age: a.age, mood: "sad" },
                   iconSrc: o("coffin"),
-                  title: "The Body",
-                  lead: `${l(a)} is dead.<br><br>What will you do with the body?`,
+                  title: FL_I18N.L("SERIAL_KILLER_THE_BODY"),
+                  lead: `${FL_I18N.L("SERIAL_KILLER_IS_DEAD", { L: l(a) })}<br><br>${FL_I18N.L("SERIAL_KILLER_WHAT_WILL_YOU_DO_WITH")}`,
                   choices: [
-                    ["Dump it", () => $e()],
-                    ...("1800s" === state.era ? [] : [["Harvest organs first", () => vo()]]),
-                    ["Eat part of it", () => Fe(a)],
-                    ["Hide it at home", () => Ue()],
+                    [FL_I18N.L("MILEV_RANGERS_DUMP_IT"), () => $e()],
+                    ...("1800s" === state.era ? [] : [[FL_I18N.L("SERIAL_KILLER_HARVEST_ORGANS_FIRST"), () => vo()]]),
+                    [FL_I18N.L("SERIAL_KILLER_EAT_PART_OF_IT"), () => Fe(a)],
+                    [FL_I18N.L("SERIAL_KILLER_HIDE_IT_AT_HOME"), () => Ue()],
                     [
-                      "Preserve it as a taxidermy",
+                      FL_I18N.L("SERIAL_KILLER_PRESERVE_IT_AS_A_TAXIDERMY"),
                       () => {
                         if (!Oe()) return Ve();
                         t.trophies.push({ ...a }),
@@ -2446,10 +2446,10 @@
                           (f(l(a)).taxidermy = !0),
                           g(rint(4, 8)),
                           w("taxidermy"),
-                          say(`I preserved ${l(a)} and added ${s(a.g).him} to my taxidermy collection.`),
+                          say(FL_I18N.L("SERIAL_KILLER_I_PRESERVED_AND_ADDED_TO", { L: l(a), HIM: s(a.g).him })),
                           F(
-                            "Taxidermy",
-                            `You preserved ${l(a)} and added ${s(a.g).him} to your collection.<br><br>Let's hope nobody ever comes over.`,
+                            FL_I18N.L("LIFE_AND_TAXIDERMY"),
+                            `${FL_I18N.L("SERIAL_KILLER_YOU_PRESERVED_AND_ADDED_TO", { L: l(a), HIM: s(a.g).him })}<br><br>${FL_I18N.L("SERIAL_KILLER_LET_S_HOPE_NOBODY_EVER")}`,
                           );
                       },
                     ],
@@ -2475,23 +2475,23 @@
       g(rint(10, 18)), W(1);
       const e = `${chance(0.5) ? `${A} ${u("{n} got away.", t)}` : u(any(be), t)}${C}`;
       return (
-        say(`I tried to kill ${l(t)}, but ${k.he} escaped. ${k.He} knows it was me.`),
+        say(FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_KILL_BUT", { L: l(t), HE: k.he, HE_2: k.He })),
         !mods.neverCaught && chance(0.3)
           ? (g(rint(8, 14)),
             chance(0.45)
               ? (notice(
-                  "Escaped",
+                  FL_I18N.L("MARKET_HORSES_ESCAPED"),
                   `${e}<br><br>${u("{He} went straight to the police with your name.", t)}`,
                   null,
                   !0,
                 ),
-                busted("attempted murder"))
+                busted(FL_I18N.L("CRIME_AND_ATTEMPTED_MURDER")))
               : F(
-                  "Escaped",
+                  FL_I18N.L("MARKET_HORSES_ESCAPED"),
                   `${e}<br><br>${u("{He} filed a police report, but {he} has no proof. Yet.", t)}`,
-                  b("Notoriety", p.notice, r),
+                  b(FL_I18N.L("CRIME_AND_NOTORIETY"), p.notice, r),
                 ))
-          : F("Escaped", e, b("Suspicion", t.sus, n))
+          : F(FL_I18N.L("MARKET_HORSES_ESCAPED"), e, b(FL_I18N.L("CRIME_AND_SUSPICION"), t.sus, n))
       );
     }
     return H < 0.7
@@ -2500,23 +2500,23 @@
         hurt(),
         renderStats(),
         state.stats.Health <= 0
-          ? (say(`I tried to kill ${l(t)}, but ${k.he} fought back and killed me.`),
+          ? (say(FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_KILL_BUT_2", { L: l(t), HE: k.he })),
             notice(
-              "Fought back",
-              `${u(any(ke), t)}<br><br>You didn't get back up.`,
-              () => die(`fighting back against ${l(t)}`),
+              FL_I18N.L("CRIME_AND_FOUGHT_BACK"),
+              `${u(any(ke), t)}<br><br>${FL_I18N.L("SERIAL_KILLER_YOU_DIDN_T_GET_BACK")}`,
+              () => die(FL_I18N.L("SERIAL_KILLER_FIGHTING_BACK_AGAINST", { L: l(t) })),
               !0,
             ))
           : (say(
-              `I tried to kill ${l(t)}, but ${k.he} fought back and hurt me badly. ${k.He} knows it was me.`,
+              FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_KILL_BUT_3", { L: l(t), HE: k.he, HE_2: k.He }),
             ),
-            F("Fought back", `${u(any(ke), t)}${C}`, b("Health", state.stats.Health))))
+            F(FL_I18N.L("CRIME_AND_FOUGHT_BACK"), `${u(any(ke), t)}${C}`, b(FL_I18N.L("KID_EVENTS_HEALTH"), state.stats.Health))))
       : (g(rint(10, 16)),
-        say(`I tried to kill ${l(t)}, but someone interrupted me. ${k.He} knows it was me.`),
+        say(FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_KILL_BUT_4", { L: l(t), HE: k.He })),
         !mods.neverCaught && chance(0.2)
-          ? (notice("Interrupted", `${u(any(ve), t)}<br><br>A witness called the police!`, null, !0),
-            busted("attempted murder"))
-          : void F("Interrupted", `${u(any(ve), t)}${C}`, b("Suspicion", t.sus, n)));
+          ? (notice(FL_I18N.L("SERIAL_KILLER_INTERRUPTED"), `${u(any(ve), t)}<br><br>${FL_I18N.L("SERIAL_KILLER_A_WITNESS_CALLED_THE_POLICE")}`, null, !0),
+            busted(FL_I18N.L("CRIME_AND_ATTEMPTED_MURDER")))
+          : void F(FL_I18N.L("SERIAL_KILLER_INTERRUPTED"), `${u(any(ve), t)}${C}`, b(FL_I18N.L("CRIME_AND_SUSPICION"), t.sus, n)));
   }
   function Te(t) {
     const o = e(),
@@ -2527,9 +2527,9 @@
       };
     return i < 0.18
       ? (d(),
-        say(`${l(t)} moved away to get away from me.`),
+        say(FL_I18N.L("SERIAL_KILLER_MOVED_AWAY_TO_GET_AWAY", { L: l(t) })),
         notice(
-          "Gone",
+          FL_I18N.L("SOCIAL_ACCOUNTS_GONE"),
           u(
             any([
               "{n} packed up and moved across the country in the middle of the night.",
@@ -2543,17 +2543,17 @@
         ))
       : i < 0.34
         ? (g(rint(10, 16)),
-          say(`${l(t)} went to the police about me.`),
+          say(FL_I18N.L("SERIAL_KILLER_WENT_TO_THE_POLICE_ABOUT", { L: l(t) })),
           !mods.neverCaught && chance(0.25)
             ? (notice(
-                "Police",
+                FL_I18N.L("ACCOUNT_SECURITY_POLICE"),
                 u("{n} gave the police enough to arrest you for attempted murder!", t),
                 null,
                 !0,
               ),
-              busted("attempted murder"))
+              busted(FL_I18N.L("CRIME_AND_ATTEMPTED_MURDER")))
             : notice(
-                "Police",
+                FL_I18N.L("ACCOUNT_SECURITY_POLICE"),
                 u(
                   any([
                     "{n} told the police everything. They don't have enough to arrest you, yet.",
@@ -2563,13 +2563,13 @@
                 ),
                 null,
                 !0,
-                b("Notoriety", o.notice, r),
+                b(FL_I18N.L("CRIME_AND_NOTORIETY"), o.notice, r),
               ))
         : i < 0.48
           ? ((t.armed = !0),
-            say(`${l(t)} bought a gun.`),
+            say(FL_I18N.L("SERIAL_KILLER_BOUGHT_A_GUN", { L: l(t) })),
             notice(
-              "Armed",
+              FL_I18N.L("SERIAL_KILLER_ARMED"),
               u(
                 any([
                   "{n} bought a gun and carries it everywhere now.",
@@ -2583,9 +2583,9 @@
           : i < 0.6
             ? ((t.secure = !0),
               (t.prep = Math.round(0.7 * t.prep)),
-              say(`${l(t)} installed a security system.`),
+              say(FL_I18N.L("SERIAL_KILLER_INSTALLED_A_SECURITY_SYSTEM", { L: l(t) })),
               notice(
-                "Locked Down",
+                FL_I18N.L("SERIAL_KILLER_LOCKED_DOWN"),
                 u(
                   any([
                     "{n} installed cameras, motion lights and three new locks.",
@@ -2598,9 +2598,9 @@
               ))
             : i < 0.72
               ? (g(rint(5, 9)),
-                say(`${l(t)} posted my photo online as a warning.`),
+                say(FL_I18N.L("SERIAL_KILLER_POSTED_MY_PHOTO_ONLINE_AS", { L: l(t) })),
                 notice(
-                  "Warning",
+                  FL_I18N.L("SERIAL_KILLER_WARNING"),
                   u(
                     any([
                       '{n} posted your photo online: "If you see this person, call the police."',
@@ -2615,18 +2615,18 @@
                 ? y({
                     person: c(t, "angry"),
                     iconSrc: a("1f52a"),
-                    title: "Revenge",
+                    title: FL_I18N.L("FAMILY_TREE_REVENGE"),
                     surprise: !0,
-                    lead: `${u(any(["{n} is waiting outside your house with a baseball bat.", "{n} followed you home. Now {he}'s the one hunting you.", '{n} cornered you in a parking garage. "You thought I\'d just let it go?"']), t)}<br><br>What will you do?`,
+                    lead: `${u(any(["{n} is waiting outside your house with a baseball bat.", "{n} followed you home. Now {he}'s the one hunting you.", '{n} cornered you in a parking garage. "You thought I\'d just let it go?"']), t)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
                     choices: [
                       [
-                        "Fight back",
+                        FL_I18N.L("KID_EVENTS_FIGHT_BACK"),
                         () =>
                           chance(0.5)
                             ? ((t.knows = !0),
-                              say(`I fought off ${l(t)} when ${n.he} came after me.`),
+                              say(FL_I18N.L("SERIAL_KILLER_I_FOUGHT_OFF_WHEN_CAME", { L: l(t), HE: n.he })),
                               notice(
-                                "Fought off",
+                                FL_I18N.L("SERIAL_KILLER_FOUGHT_OFF"),
                                 u("You overpowered {n}. {He} ran, but {he}'ll be back.", t),
                                 null,
                                 !0,
@@ -2636,45 +2636,45 @@
                               renderStats(),
                               state.stats.Health <= 0
                                 ? notice(
-                                    "Revenge",
+                                    FL_I18N.L("FAMILY_TREE_REVENGE"),
                                     u("{n} got {his} revenge.", t),
-                                    () => die(`revenge from ${l(t)}`),
+                                    () => die(FL_I18N.L("SERIAL_KILLER_REVENGE_FROM", { L: l(t) })),
                                     !0,
                                   )
-                                : (say(`${l(t)} beat me badly.`),
+                                : (say(FL_I18N.L("SERIAL_KILLER_BEAT_ME_BADLY", { L: l(t) })),
                                   void notice(
-                                    "Beaten",
+                                    FL_I18N.L("MAFIA_BEATEN"),
                                     u("{n} beat you badly and walked away.", t),
                                     null,
                                     !0,
-                                    b("Health", state.stats.Health),
+                                    b(FL_I18N.L("KID_EVENTS_HEALTH"), state.stats.Health),
                                   ))),
                       ],
                       [
-                        "Run",
+                        FL_I18N.L("SCHOOL_EVENTS_RUN"),
                         () => {
-                          say(`I ran from ${l(t)}.`),
-                            notice("Ran", u("You ran. {n} watched you go.", t), null, !0);
+                          say(FL_I18N.L("SERIAL_KILLER_I_RAN_FROM", { L: l(t) })),
+                            notice(FL_I18N.L("CARTEL_RAN"), u("You ran. {n} watched you go.", t), null, !0);
                         },
                       ],
-                      ["Finish what you started", () => pe(t, !0)],
+                      [FL_I18N.L("SERIAL_KILLER_FINISH_WHAT_YOU_STARTED"), () => pe(t, !0)],
                     ],
                   })
                 : void y({
                     person: c(t, "sad"),
                     iconSrc: a("1f4f1"),
-                    title: "Begging",
+                    title: FL_I18N.L("SERIAL_KILLER_BEGGING"),
                     surprise: !0,
-                    lead: `${u(any(['{n} sent you a message: "Please. I won\'t tell anyone. Just leave me alone."', '{n} left a note on your car: "I\'m begging you. Stop."']), t)}<br><br>What will you do?`,
+                    lead: `${u(any(['{n} sent you a message: "Please. I won\'t tell anyone. Just leave me alone."', '{n} left a note on your car: "I\'m begging you. Stop."']), t)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
                     choices: [
                       [
-                        "Leave them alone for good",
+                        FL_I18N.L("SERIAL_KILLER_LEAVE_THEM_ALONE_FOR_GOOD"),
                         () => {
                           d(),
                             (state.stats.Happiness = clamp(state.stats.Happiness + 3)),
-                            say(`I decided to leave ${l(t)} alone for good.`),
+                            say(FL_I18N.L("SERIAL_KILLER_I_DECIDED_TO_LEAVE_ALONE", { L: l(t) })),
                             notice(
-                              "Spared",
+                              FL_I18N.L("MAFIA_SPARED"),
                               u("You let {n} go. {He}'ll never know how close {he} came twice.", t),
                               null,
                               !0,
@@ -2682,15 +2682,15 @@
                         },
                       ],
                       [
-                        "Lie and say it's over",
+                        FL_I18N.L("SERIAL_KILLER_LIE_AND_SAY_IT_S"),
                         () => {
                           (t.sus = 60),
                             (t.trust = 15),
                             (t.knows = !1),
                             t.known && Jt(t.known, !1),
-                            say(`I convinced ${l(t)} it was all a misunderstanding.`),
+                            say(FL_I18N.L("SERIAL_KILLER_I_CONVINCED_IT_WAS_ALL", { L: l(t) })),
                             notice(
-                              "Misunderstanding",
+                              FL_I18N.L("SERIAL_KILLER_MISUNDERSTANDING"),
                               u(
                                 "You convinced {n} it was all a terrible misunderstanding. {He} wants to believe you.",
                                 t,
@@ -2701,10 +2701,10 @@
                         },
                       ],
                       [
-                        "Ignore it",
+                        FL_I18N.L("MILEV_GENERAL_IGNORE_IT"),
                         () => {
-                          say(`I ignored ${l(t)}'s message.`),
-                            notice("Ignored", "You didn't reply.", null, !0);
+                          say(FL_I18N.L("SERIAL_KILLER_I_IGNORED_S_MESSAGE", { L: l(t) })),
+                            notice(FL_I18N.L("ACCOUNT_SECURITY_IGNORED"), FL_I18N.L("SERIAL_KILLER_YOU_DIDN_T_REPLY"), null, !0);
                         },
                       ],
                     ],
@@ -2714,22 +2714,22 @@
     if (!e().body) return U();
     (N = $e),
       screen.classList.add("open"),
-      (sTitle.textContent = "DUMP BODIES"),
+      (sTitle.textContent = FL_I18N.L("SERIAL_KILLER_DUMP_BODIES")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => (Oe() ? U() : Ve(() => $e()))),
       (sList.innerHTML =
         ("1800s" === state.era
           ? ""
-          : V('data-hvr="1"', go("heart.png"), "Harvest Organs", "Take what you can sell first", CHEV)) +
+          : V('data-hvr="1"', go("heart.png"), FL_I18N.L("SERIAL_KILLER_HARVEST_ORGANS"), FL_I18N.L("SERIAL_KILLER_TAKE_WHAT_YOU_CAN_SELL"), CHEV)) +
         V(
           'data-hhm="1"',
           a("1f3e0"),
-          "Hide It at Home",
-          Oe() ? "Keep it out of sight. For now." : "You don't own a home",
+          FL_I18N.L("SERIAL_KILLER_HIDE_IT_AT_HOME_2"),
+          Oe() ? FL_I18N.L("SERIAL_KILLER_KEEP_IT_OUT_OF_SIGHT") : FL_I18N.L("SERIAL_KILLER_YOU_DON_T_OWN_A"),
           CHEV,
         ) +
-        '<div class="sec">Get Rid of It</div>' +
+        `<div class="sec">${FL_I18N.L("SERIAL_KILLER_GET_RID_OF_IT")}</div>` +
         B.map((e, t) => V(`data-dp="${t}"`, e.ico, e.t, e.s, CHEV)).join("")),
       (sList.scrollTop = 0);
     const t = sList.querySelector("[data-hvr]");
@@ -2761,23 +2761,23 @@
                     g(e),
                     W(n),
                     setTimeout(() => w("bodyfound"), 900),
-                    say(`I dumped ${l(a)}'s body (${t.t.toLowerCase()}). It was found.`),
+                    say(FL_I18N.L("SERIAL_KILLER_I_DUMPED_S_BODY_IT", { L: l(a), TO_LOWER_CASE: t.t.toLowerCase() })),
                     notice(
-                      "Body Found",
-                      `${u(any(t.found), a)}<br><br>The murder is all over the news.`,
+                      FL_I18N.L("SERIAL_KILLER_BODY_FOUND"),
+                      `${u(any(t.found), a)}<br><br>${FL_I18N.L("SERIAL_KILLER_THE_MURDER_IS_ALL_OVER")}`,
                       () => {
                         q(), P(), o.notice >= 85 && !mods.neverCaught && chance(0.35) && G();
                       },
                       !1,
-                      b("Notoriety", o.notice, r),
+                      b(FL_I18N.L("CRIME_AND_NOTORIETY"), o.notice, r),
                     )
                   );
                 }
                 g(rint(...t.heat) - 3),
-                  say(`I got rid of ${l(a)}'s body (${t.t.toLowerCase()}).`),
+                  say(FL_I18N.L("SERIAL_KILLER_I_GOT_RID_OF_S", { L: l(a), TO_LOWER_CASE: t.t.toLowerCase() })),
                   F(
                     t.t,
-                    `${u(any(t.hide), a)}${n ? "<br><br>The flames flared up and burned you in the process." : ""}<br><br>${l(a)} may never be found.`,
+                    `${u(any(t.hide), a)}${n ? `<br><br>${FL_I18N.L("SERIAL_KILLER_THE_FLAMES_FLARED_UP_AND")}` : ""}<br><br>${FL_I18N.L("SERIAL_KILLER_MAY_NEVER_BE_FOUND", { L: l(a) })}`,
                   );
               })(B[+t.dataset.dp]);
           }),
@@ -2794,59 +2794,59 @@
   for (const [e, t] of Object.entries(Ye)) MED[e] || (MED[e] = t), null == ILLS[e] && (ILLS[e] = t.cost[1]);
   Object.assign(ILL_WORDS, {
     Kuru: "kuru",
-    "Creutzfeldt-Jakob Disease": "Creutzfeldt-Jakob disease",
-    "E. coli Infection": "E. coli",
+    "Creutzfeldt-Jakob Disease": FL_I18N.L("SERIAL_KILLER_CREUTZFELDT_JAKOB_DISEASE"),
+    "E. coli Infection": FL_I18N.L("SERIAL_KILLER_E_COLI"),
     Tapeworm: "a tapeworm",
   });
   const Se = {
       brain: [
-        ["Kuru", 0.35, !0],
-        ["Creutzfeldt-Jakob Disease", 0.12, !0],
+        [FL_I18N.L("SERIAL_KILLER_KURU"), 0.35, !0],
+        [FL_I18N.L("SERIAL_KILLER_CREUTZFELDT_JAKOB_DISEASE_2"), 0.12, !0],
       ],
       marrow: [
-        ["Creutzfeldt-Jakob Disease", 0.15, !0],
-        ["Salmonella", 0.2],
+        [FL_I18N.L("SERIAL_KILLER_CREUTZFELDT_JAKOB_DISEASE_2"), 0.15, !0],
+        [FL_I18N.L("SERIAL_KILLER_SALMONELLA"), 0.2],
       ],
       heart: [
-        ["Trichinosis", 0.3],
-        ["Tapeworm", 0.15],
+        [FL_I18N.L("SERIAL_KILLER_TRICHINOSIS"), 0.3],
+        [FL_I18N.L("SPIRITS_AND_TAPEWORM"), 0.15],
       ],
       lungs: [
-        ["Tuberculosis", 0.1],
-        ["E. coli Infection", 0.2],
+        [FL_I18N.L("SERIAL_KILLER_TUBERCULOSIS"), 0.1],
+        [FL_I18N.L("SPIRITS_AND_E_COLI_INFECTION"), 0.2],
       ],
       liver: [
-        ["Hepatitis B", 0.15],
-        ["E. coli Infection", 0.3],
+        [FL_I18N.L("SERIAL_KILLER_HEPATITIS_B"), 0.15],
+        [FL_I18N.L("SPIRITS_AND_E_COLI_INFECTION"), 0.3],
       ],
       kidney: [
-        ["E. coli Infection", 0.3],
-        ["Salmonella", 0.2],
+        [FL_I18N.L("SPIRITS_AND_E_COLI_INFECTION"), 0.3],
+        [FL_I18N.L("SERIAL_KILLER_SALMONELLA"), 0.2],
       ],
-      eye: [["Salmonella", 0.15]],
+      eye: [[FL_I18N.L("SERIAL_KILLER_SALMONELLA"), 0.15]],
       blood: [
-        ["Hepatitis B", 0.25],
+        [FL_I18N.L("SERIAL_KILLER_HEPATITIS_B"), 0.25],
         ["HIV", 0.05],
       ],
     },
     Ae = {
-      Kuru: 'Your hands won\'t stop trembling, you keep losing your balance, and you burst out laughing for no reason. The locals of Papua New Guinea had a name for it: the "laughing sickness."',
+      Kuru: FL_I18N.L("SERIAL_KILLER_YOUR_HANDS_WON_T_STOP"),
       "Creutzfeldt-Jakob Disease":
-        "You keep forgetting where you are. Your muscles twitch on their own, and your vision is going blurry.",
+        FL_I18N.L("SERIAL_KILLER_YOU_KEEP_FORGETTING_WHERE_YOU"),
     },
     Ce = {
-      Trichinosis: "Your muscles ache, your face is swollen and you have a high fever.",
-      "E. coli Infection": "You've had terrible stomach cramps for days.",
-      Salmonella: "You've been throwing up and running a fever since dinner.",
-      "Food Poisoning": "You've been throwing up all night. That meat was definitely bad.",
-      Tapeworm: "You're always hungry, but you keep losing weight.",
-      "Hepatitis B": "Your skin and eyes have turned a little yellow.",
-      Tuberculosis: "You can't stop coughing.",
-      HIV: "You don't feel any different. Yet.",
+      Trichinosis: FL_I18N.L("SERIAL_KILLER_YOUR_MUSCLES_ACHE_YOUR_FACE"),
+      "E. coli Infection": FL_I18N.L("SERIAL_KILLER_YOU_VE_HAD_TERRIBLE_STOMACH"),
+      Salmonella: FL_I18N.L("SERIAL_KILLER_YOU_VE_BEEN_THROWING_UP"),
+      "Food Poisoning": FL_I18N.L("SERIAL_KILLER_YOU_VE_BEEN_THROWING_UP_2"),
+      Tapeworm: FL_I18N.L("SERIAL_KILLER_YOU_RE_ALWAYS_HUNGRY_BUT"),
+      "Hepatitis B": FL_I18N.L("HEALTH_AND_YOUR_SKIN_AND_EYES_HAVE"),
+      Tuberculosis: FL_I18N.L("SERIAL_KILLER_YOU_CAN_T_STOP_COUGHING"),
+      HIV: FL_I18N.L("SERIAL_KILLER_YOU_DON_T_FEEL_ANY"),
     },
     He = [
       {
-        t: "Eat it raw",
+        t: FL_I18N.L("SERIAL_KILLER_EAT_IT_RAW"),
         germs: 1.6,
         happy: [4, 10],
         lines: [
@@ -2855,7 +2855,7 @@
         ],
       },
       {
-        t: "Cook it well done",
+        t: FL_I18N.L("SERIAL_KILLER_COOK_IT_WELL_DONE"),
         germs: 0.25,
         happy: [2, 6],
         lines: [
@@ -2864,7 +2864,7 @@
         ],
       },
       {
-        t: "Make a fancy dinner",
+        t: FL_I18N.L("SERIAL_KILLER_MAKE_A_FANCY_DINNER"),
         germs: 0.4,
         happy: [6, 12],
         cost: [80, 400],
@@ -2886,14 +2886,14 @@
           ? Object.assign(document.createElement("img"), { src: o("skull"), className: "face" })
           : npcFace(t.look, t.g, t.age, "sad", "face"),
       ),
-    Pe = (e) => (xe(e) ? "Just a skeleton now" : Me(e) ? "Rotting" : "Still fresh");
+    Pe = (e) => (xe(e) ? FL_I18N.L("SERIAL_KILLER_JUST_A_SKELETON_NOW") : Me(e) ? FL_I18N.L("SERIAL_KILLER_ROTTING") : FL_I18N.L("SERIAL_KILLER_STILL_FRESH"));
   function Fe(t) {
     const a = e(),
       r = wo();
     if (
       ((N = () => Fe(t)),
       screen.classList.add("open"),
-      (sTitle.textContent = "CANNIBALISM"),
+      (sTitle.textContent = FL_I18N.L("SERIAL_KILLER_CANNIBALISM_2")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => (t ? Fe() : U())),
@@ -2902,14 +2902,14 @@
       const e = je(t);
       return (
         (sList.innerHTML =
-          `<div class="row" style="height:auto;min-height:76px;padding-top:8px;padding-bottom:8px"><i class="skf"></i><div class="t"><b>${l(t)} <em>(Age ${t.age})</em></b><span>${xe(t) ? "Nothing left but bones." : Me(t) ? "It's starting to rot." : "Still fresh."}</span></div></div><div class="sec">What's Left</div>` +
+          `<div class="row" style="height:auto;min-height:76px;padding-top:8px;padding-bottom:8px"><i class="skf"></i><div class="t"><b>${l(t)} <em>(Age ${t.age})</em></b><span>${xe(t) ? FL_I18N.L("SERIAL_KILLER_NOTHING_LEFT_BUT_BONES") : Me(t) ? FL_I18N.L("SERIAL_KILLER_IT_S_STARTING_TO_ROT") : FL_I18N.L("SERIAL_KILLER_STILL_FRESH_2")}</span></div></div><div class="sec">${FL_I18N.L("SERIAL_KILLER_WHAT_S_LEFT")}</div>` +
           (e.length
             ? e
                 .map((e) =>
-                  V(`data-eo="${e.k}"`, e.ico, e.t, Me(t) ? "Rotten. You will get sick" : "Fresh", DOTS),
+                  V(`data-eo="${e.k}"`, e.ico, e.t, Me(t) ? FL_I18N.L("SERIAL_KILLER_ROTTEN_YOU_WILL_GET_SICK") : FL_I18N.L("ERA_ACTIVITIES_FRESH"), DOTS),
                 )
                 .join("")
-            : `<div class="row dis"><img src="${o(xe(t) ? "skull" : "plate")}"><div class="t"><b>${xe(t) ? "Just a skeleton" : "Nothing left"}</b><span>${xe(t) ? "Time took the rest. There's nothing left to eat" : "There's nothing left on this body to eat"}</span></div></div>`)),
+            : `<div class="row dis"><img src="${o(xe(t) ? "skull" : "plate")}"><div class="t"><b>${xe(t) ? FL_I18N.L("SERIAL_KILLER_JUST_A_SKELETON") : FL_I18N.L("SERIAL_KILLER_NOTHING_LEFT")}</b><span>${xe(t) ? FL_I18N.L("SERIAL_KILLER_TIME_TOOK_THE_REST_THERE") : FL_I18N.L("SERIAL_KILLER_THERE_S_NOTHING_LEFT_ON")}</span></div></div>`)),
         Ne(sList.querySelector("i.skf"), t),
         (sList.scrollTop = 0),
         void sList.querySelectorAll("[data-eo]").forEach(
@@ -2930,28 +2930,28 @@
     }
     const i = [...(a.body ? [a.body] : []), ...Ke()];
     (sList.innerHTML =
-      `<div class="row" style="height:auto;padding:10px 16px"><img src="${o("mouth")}"><div class="t"><span>Some of this can make you very sick. Cooking helps with some things. Not all of them.</span></div></div>` +
+      `<div class="row" style="height:auto;padding:10px 16px"><img src="${o("mouth")}"><div class="t"><span>${FL_I18N.L("SERIAL_KILLER_SOME_OF_THIS_CAN_MAKE")}</span></div></div>` +
       (i.length
-        ? '<div class="sec">Bodies</div>' +
+        ? `<div class="sec">${FL_I18N.L("SERIAL_KILLER_BODIES")}</div>` +
           i
             .map(
               (e, t) =>
-                `<div class="row" data-eb="${t}"><i class="skf" data-i="${t}"></i><div class="t"><b>${l(e)} <em>(Age ${e.age})</em></b><span>${e === a.body ? "The body you just killed" : `Hidden at home · ${Pe(e)}`}${xe(e) ? "" : ` · ${je(e).length} part${1 === je(e).length ? "" : "s"} left`}</span></div>${CHEV}</div>`,
+                `<div class="row" data-eb="${t}"><i class="skf" data-i="${t}"></i><div class="t"><b>${l(e)} <em>(Age ${e.age})</em></b><span>${e === a.body ? FL_I18N.L("SERIAL_KILLER_THE_BODY_YOU_JUST_KILLED") : FL_I18N.L("SERIAL_KILLER_HIDDEN_AT_HOME", { PE: Pe(e) })}${xe(e) ? "" : FL_I18N.L("SERIAL_KILLER_PART_LEFT", { LENGTH: je(e).length, VALUE: 1 === je(e).length ? "" : "s" })}</span></div>${CHEV}</div>`,
             )
             .join("")
         : "") +
       (r.length
-        ? '<div class="sec">On Ice</div>' +
+        ? `<div class="sec">${FL_I18N.L("SERIAL_KILLER_ON_ICE")}</div>` +
           r
             .map((e, t) => {
               const o = po(e.k);
-              return `<div class="row" data-eat="${t}"><img src="${o.ico}"><div class="t"><b>${o.t} <em>(from ${e.from})</em></b>${Be(e) ? `<span style="color:${n}">Rotten. You will get sick</span>` : sBar("Quality", e.q)}</div>${DOTS}</div>`;
+              return `<div class="row" data-eat="${t}"><img src="${o.ico}"><div class="t"><b>${o.t} <em>(from ${e.from})</em></b>${Be(e) ? `<span style="color:${n}">${FL_I18N.L("SERIAL_KILLER_ROTTEN_YOU_WILL_GET_SICK")}</span>` : sBar(FL_I18N.L("HOUSING_CARS_QUALITY"), e.q)}</div>${DOTS}</div>`;
             })
             .join("")
         : "") +
       (i.length || r.length
         ? ""
-        : `<div class="row dis"><img src="${o("plate")}"><div class="t"><b>Nothing to eat</b><span>${a.targets.length ? "Your victims are still alive. Kill one first." : "Kill someone first, then come back."}</span></div></div>`)),
+        : `<div class="row dis"><img src="${o("plate")}"><div class="t"><b>${FL_I18N.L("SERIAL_KILLER_NOTHING_TO_EAT")}</b><span>${a.targets.length ? FL_I18N.L("SERIAL_KILLER_YOUR_VICTIMS_ARE_STILL_ALIVE") : FL_I18N.L("SERIAL_KILLER_KILL_SOMEONE_FIRST_THEN_COME")}</span></div></div>`)),
       sList.querySelectorAll("i.skf").forEach((e) => Ne(e, i[+e.dataset.i])),
       (sList.scrollTop = 0),
       sList.querySelectorAll("[data-eb]").forEach(
@@ -2971,10 +2971,10 @@
     const a = po(t.k);
     y({
       iconSrc: o("mouth"),
-      title: "Cannibalism",
+      title: FL_I18N.L("SERIAL_KILLER_CANNIBALISM"),
       close: !0,
       surprise: !0,
-      lead: `${t.body ? `You're about to eat ${l(t.body)}'s ${a.t.toLowerCase()}${t.rot ? ", and it's been rotting for a while" : ""}.` : `You have ${h(a.t)} ${a.t.toLowerCase()} from ${t.from} on ice${Be(t) ? ", but it's gone rotten" : ""}.`}<br><br>${t.rot || (!t.body && Be(t)) ? "No amount of cooking will save you from this.<br><br>" : ""}How will you prepare it?`,
+      lead: `${t.body ? FL_I18N.L("SERIAL_KILLER_YOU_RE_ABOUT_TO_EAT", { L: l(t.body), TO_LOWER_CASE: a.t.toLowerCase(), VALUE: t.rot ? FL_I18N.L("SERIAL_KILLER_AND_IT_S_BEEN_ROTTING") : "" }) : FL_I18N.L("SERIAL_KILLER_YOU_HAVE_FROM_ON_ICE", { H: h(a.t), TO_LOWER_CASE: a.t.toLowerCase(), FROM: t.from, VALUE: Be(t) ? FL_I18N.L("SERIAL_KILLER_BUT_IT_S_GONE_ROTTEN") : "" })}<br><br>${FL_I18N.L("SERIAL_KILLER_HOW_WILL_YOU_PREPARE_IT", { VALUE: t.rot || (!t.body && Be(t)) ? `${FL_I18N.L("SERIAL_KILLER_NO_AMOUNT_OF_COOKING_WILL")}<br><br>` : "" })}`,
       choices: He.map((o) => [
         o.t,
         () =>
@@ -2986,8 +2986,8 @@
               const e = rint(...o.cost);
               if (state.money < e)
                 return notice(
-                  "Broke",
-                  "You can't afford the wine and ingredients for a fancy dinner.",
+                  FL_I18N.L("CRIME_AND_BROKE"),
+                  FL_I18N.L("SERIAL_KILLER_YOU_CAN_T_AFFORD_THE"),
                   null,
                   !0,
                 );
@@ -3003,7 +3003,7 @@
               (state.stats.Happiness = clamp(state.stats.Happiness + rint(...o.happy))),
               g(1),
               renderStats(),
-              say(`I ate ${h(n.t)} ${r} from ${t.from}.`);
+              say(FL_I18N.L("SERIAL_KILLER_I_ATE_FROM", { H: h(n.t), R: r, FROM: t.from }));
             const i = [],
               s = [],
               d = t.rot || (!t.body && Be(t));
@@ -3014,9 +3014,9 @@
             if (d && !i.length) {
               const e = [
                 ...(Se[t.k] || []).filter((e) => !e[2]).map((e) => e[0]),
-                "Food Poisoning",
-                "Salmonella",
-                "E. coli Infection",
+                FL_I18N.L("MY_JOB_FOOD_POISONING"),
+                FL_I18N.L("SERIAL_KILLER_SALMONELLA"),
+                FL_I18N.L("SPIRITS_AND_E_COLI_INFECTION"),
               ].filter((e) => !hasIll(e));
               e.length && i.push(e[0]);
             }
@@ -3031,17 +3031,17 @@
               });
             1 === a.eaten &&
               "function" == typeof showAchievement &&
-              setTimeout(() => showAchievement("Acquired Taste", "Eat a part of one of your victims"), 700);
-            F("Dinner", any(o.lines).replace(/\{o\}/g, r), b("Happiness", state.stats.Happiness)),
+              setTimeout(() => showAchievement(FL_I18N.L("SERIAL_KILLER_ACQUIRED_TASTE"), FL_I18N.L("SERIAL_KILLER_EAT_A_PART_OF_ONE")), 700);
+            F(FL_I18N.L("KID_EVENTS_DINNER"), any(o.lines).replace(/\{o\}/g, r), b(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), state.stats.Happiness)),
               i.forEach((e) =>
                 queuePopup(() => {
                   (state.stats.Health = clamp(state.stats.Health - rint(3, 10))),
                     renderStats(),
-                    say(`I got ${illWord(e)} from eating human organs.`),
+                    say(FL_I18N.L("SERIAL_KILLER_I_GOT_FROM_EATING_HUMAN", { ILL_WORD: illWord(e) })),
                     illnessCard(
                       "health/face-sick.png",
                       e,
-                      `${Ce[e] || "You feel awful."}<br><br>You are suffering from ${illWord(e)}.${MED[e].fatal >= 0.5 ? "<br><br>This is serious. You should see a doctor right away." : ""}`,
+                      `${Ce[e] || FL_I18N.L("SERIAL_KILLER_YOU_FEEL_AWFUL")}<br><br>${FL_I18N.L("HEALTH_AND_YOU_ARE_SUFFERING_FROM", { ILL_WORD: illWord(e), VALUE: MED[e].fatal >= 0.5 ? `<br><br>${FL_I18N.L("HEALTH_AND_THIS_IS_SERIOUS_YOU_SHOULD")}` : "" })}`,
                     );
                 }),
               );
@@ -3066,12 +3066,12 @@
           }),
           (state.stats.Health = clamp(state.stats.Health - rint(8, 15))),
           renderStats(),
-          say(`I was diagnosed with ${illWord(e)}, years after I started eating people.`),
+          say(FL_I18N.L("SERIAL_KILLER_I_WAS_DIAGNOSED_WITH_YEARS", { ILL_WORD: illWord(e) })),
           queuePopup(() =>
             illnessCard(
               "health/face-sick.png",
               e,
-              `${Ae[e]}<br><br>You are suffering from ${illWord(e)}. It came from eating human brain tissue years ago.<br><br>There is almost no cure. See a doctor right away.`,
+              `${Ae[e]}<br><br>${FL_I18N.L("SERIAL_KILLER_YOU_ARE_SUFFERING_FROM_IT", { ILL_WORD: illWord(e) })}<br><br>${FL_I18N.L("SERIAL_KILLER_THERE_IS_ALMOST_NO_CURE")}`,
             ),
           ));
     }
@@ -3082,29 +3082,29 @@
     (n.cannibal = !0), (n.cannibalPending = !1);
     const i = n.media;
     (n.media = chance(0.5)
-      ? `The ${state.city || any($)} Cannibal`
-      : any(["The Cannibal Killer", "The Hungry Killer", "The Dinner Party Killer", "The Cannibal"])),
+      ? FL_I18N.L("SERIAL_KILLER_THE_CANNIBAL", { CITY: state.city || any($) })
+      : any([FL_I18N.L("SERIAL_KILLER_THE_CANNIBAL_KILLER"), FL_I18N.L("SERIAL_KILLER_THE_HUNGRY_KILLER"), FL_I18N.L("SERIAL_KILLER_THE_DINNER_PARTY_KILLER"), FL_I18N.L("SERIAL_KILLER_THE_CANNIBAL_2")])),
       (n.famous = !0),
       g(15),
       W(12),
       renderStats(),
       w("bodyfound"),
-      say(`The media started calling me "${n.media}."`);
+      say(FL_I18N.L("SERIAL_KILLER_THE_MEDIA_STARTED_CALLING_ME", { MEDIA: n.media }));
     const s =
       "arrest" === t
-        ? "After your arrest, investigators found evidence that you ate parts of your victims."
+        ? FL_I18N.L("SERIAL_KILLER_AFTER_YOUR_ARREST_INVESTIGATORS_FOUND")
         : "raid" === t
-          ? "The police found more than bodies in your house. They found evidence you'd been eating them."
-          : `Investigators found organs missing from ${a ? l(a) : "a victim"}'s body, and evidence that the killer ate them.`;
+          ? FL_I18N.L("SERIAL_KILLER_THE_POLICE_FOUND_MORE_THAN")
+          : FL_I18N.L("SERIAL_KILLER_INVESTIGATORS_FOUND_ORGANS_MISSING_FROM", { L: a ? l(a) : "a victim" });
     queuePopup(() =>
       y({
-        tag: "Breaking News",
+        tag: FL_I18N.L("CRIME_AND_BREAKING_NEWS"),
         iconSrc: o("newspaper"),
-        title: "Cannibal Killer",
-        lead: `${s}<br><br>${i ? `The "${i}" has a new name. ` : ""}The media is calling you "${n.media}."`,
+        title: FL_I18N.L("SERIAL_KILLER_CANNIBAL_KILLER"),
+        lead: `${s}<br><br>${FL_I18N.L("SERIAL_KILLER_THE_MEDIA_IS_CALLING_YOU", { VALUE: i ? FL_I18N.L("SERIAL_KILLER_THE_HAS_A_NEW_NAME", { I: i }) : "", MEDIA: n.media })}`,
         bars: [
-          ["Notoriety", n.notice, r],
-          ["Fame", n.fame, "#e8b500"],
+          [FL_I18N.L("CRIME_AND_NOTORIETY"), n.notice, r],
+          [FL_I18N.L("SETUP_AND_FAME"), n.fame, "#e8b500"],
         ],
         ok: () => P(),
       }),
@@ -3114,7 +3114,7 @@
     Oe = () => Re().length > 0,
     qe = () => {
       const e = Re()[0];
-      return e ? `your ${e.name.toLowerCase()} at ${e.addr}` : "your home";
+      return e ? FL_I18N.L("SERIAL_KILLER_YOUR_AT", { TO_LOWER_CASE: e.name.toLowerCase(), ADDR: e.addr }) : FL_I18N.L("SERIAL_KILLER_YOUR_HOME");
     },
     Ge = () => (state.props || []).some((e) => e.country && e.country !== state.country),
     Ke = () => (e().stored ||= []),
@@ -3122,14 +3122,14 @@
   function Ve(e) {
     w("fail"),
       notice(
-        "Nowhere to Hide It",
+        FL_I18N.L("SERIAL_KILLER_NOWHERE_TO_HIDE_IT"),
         (Ge()
-          ? "Your house is in another country. You can't exactly ship a body across the border."
+          ? FL_I18N.L("SERIAL_KILLER_YOUR_HOUSE_IS_IN_ANOTHER")
           : any([
-              "You don't own a place of your own. There's nowhere to keep a body.",
-              "You don't have a home. You can't exactly keep a body in your car.",
-              "Without a house of your own, there's nowhere to hide it.",
-            ])) + "<br><br>You have no choice but to dump it somewhere.",
+              FL_I18N.L("SERIAL_KILLER_YOU_DON_T_OWN_A_2"),
+              FL_I18N.L("SERIAL_KILLER_YOU_DON_T_HAVE_A_2"),
+              FL_I18N.L("SERIAL_KILLER_WITHOUT_A_HOUSE_OF_YOUR"),
+            ])) + `<br><br>${FL_I18N.L("SERIAL_KILLER_YOU_HAVE_NO_CHOICE_BUT")}`,
         e || (() => $e()),
         !0,
       );
@@ -3144,9 +3144,9 @@
           (f(l(o)).home = !0),
           g(rint(2, 4)),
           w("house"),
-          say(`I hid ${l(o)}'s body at ${qe()}.`),
+          say(FL_I18N.L("SERIAL_KILLER_I_HID_S_BODY_AT", { L: l(o), QE: qe() })),
           void F(
-            "Hidden at Home",
+            FL_I18N.L("SERIAL_KILLER_HIDDEN_AT_HOME_2"),
             u(
               any([
                 "You wrapped {n} in plastic and hid {him} in the basement.",
@@ -3156,8 +3156,8 @@
                 "You hid {n} behind a fake wall in the closet.",
               ]),
               o,
-            ) + "<br><br>As long as nobody comes looking.",
-            b("Raid Risk", Math.min(100, 20 + 8 * ze()), n),
+            ) + `<br><br>${FL_I18N.L("SERIAL_KILLER_AS_LONG_AS_NOBODY_COMES")}`,
+            b(FL_I18N.L("SERIAL_KILLER_RAID_RISK"), Math.min(100, 20 + 8 * ze()), n),
           ))
         : Ve()
       : U();
@@ -3166,29 +3166,29 @@
     const t = e();
     (N = Je),
       screen.classList.add("open"),
-      (sTitle.textContent = "YOUR HOME"),
+      (sTitle.textContent = FL_I18N.L("SERIAL_KILLER_YOUR_HOME_2")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => U());
     const a = Ke();
     (sList.innerHTML =
-      `<div class="row" style="height:auto;padding:10px 16px"><div class="t"><span>Every year a body stays at ${qe()}, there's a chance the police raid it.</span></div></div>` +
+      `<div class="row" style="height:auto;padding:10px 16px"><div class="t"><span>${FL_I18N.L("SERIAL_KILLER_EVERY_YEAR_A_BODY_STAYS", { QE: qe() })}</span></div></div>` +
       (a.length
-        ? '<div class="sec">Hidden Bodies</div>' +
+        ? `<div class="sec">${FL_I18N.L("SERIAL_KILLER_HIDDEN_BODIES")}</div>` +
           a
             .map(
               (e, t) =>
-                `<div class="row" data-hb="${t}"><i class="skf" data-i="${t}"></i><div class="t"><b>${l(e)} <em>(Age ${e.age})</em></b><span>Hidden ${state.age - e.storedAt == 0 ? "this year" : `${state.age - e.storedAt} year${state.age - e.storedAt > 1 ? "s" : ""} ago`} · ${Pe(e)}</span></div>${CHEV}</div>`,
+                `<div class="row" data-hb="${t}"><i class="skf" data-i="${t}"></i><div class="t"><b>${l(e)} <em>(Age ${e.age})</em></b><span>${FL_I18N.L("SERIAL_KILLER_HIDDEN", { L: state.age - e.storedAt == 0 ? FL_I18N.L("WAR_AND_THIS_YEAR") : FL_I18N.L("SERIAL_KILLER_YEAR_AGO", { VALUE: state.age - e.storedAt, VALUE_2: state.age - e.storedAt > 1 ? "s" : "" }), PE: Pe(e) })}</span></div>${CHEV}</div>`,
             )
             .join("")
         : "") +
       (t.trophies.length
-        ? '<div class="sec">Taxidermies</div>' +
+        ? `<div class="sec">${FL_I18N.L("SERIAL_KILLER_TAXIDERMIES")}</div>` +
           V(
             'data-sk2="trophy"',
             o("mummy"),
-            "Taxidermies",
-            `${t.trophies.length} on display. The police would count these too.`,
+            FL_I18N.L("SERIAL_KILLER_TAXIDERMIES"),
+            FL_I18N.L("SERIAL_KILLER_ON_DISPLAY_THE_POLICE_WOULD", { LENGTH: t.trophies.length }),
             CHEV,
           )
         : "")),
@@ -3200,17 +3200,17 @@
             play("choice");
             const o = a[+e.dataset.hb];
             return t.body
-              ? notice("One at a time", `Deal with ${l(t.body)} first.`, null, !0)
+              ? notice(FL_I18N.L("SERIAL_KILLER_ONE_AT_A_TIME"), FL_I18N.L("SERIAL_KILLER_DEAL_WITH_FIRST", { L: l(t.body) }), null, !0)
               : o.country && o.country !== state.country
                 ? notice(
-                    "Too far away",
-                    `${l(o)} is hidden at your old house in ${(COUNTRIES[o.country] || [o.country])[0]}. You'd have to go back there to dig it up.`,
+                    FL_I18N.L("RELATIONSHIPS_AND_TOO_FAR_AWAY"),
+                    FL_I18N.L("SERIAL_KILLER_IS_HIDDEN_AT_YOUR_OLD", { L: l(o), COUNTRIES: (COUNTRIES[o.country] || [o.country])[0] }),
                     null,
                     !0,
                   )
                 : (a.splice(a.indexOf(o), 1),
                   (t.body = { ...o }),
-                  say(`I dug ${l(o)}'s body back out to get rid of it.`),
+                  say(FL_I18N.L("SERIAL_KILLER_I_DUG_S_BODY_BACK", { L: l(o) })),
                   void $e());
           }),
       );
@@ -3221,27 +3221,27 @@
       });
   }
   const _e = [
-      "A neighbor called in a noise disturbance at 3 AM.",
-      "The people next door reported a horrible smell coming from your house.",
-      "Your neighbor told the police they saw you dragging something heavy into the garage.",
-      "A mail carrier reported flies swarming your windows.",
-      'A kid on your street told their parents there\'s "a sleeping person" in your basement window.',
-      "The gas company reported a suspected leak and the fire department brought the police.",
-      "An anonymous tip line caller gave the police your address.",
-      "Your neighbor's dog won't stop digging at your fence, and they called it in.",
-      "A wellness check was called on you after nobody saw you for weeks.",
-      "The police got a search warrant after a detective connected your car to a missing person.",
-      "Your neighbors reported screaming coming from your house.",
-      "A delivery driver smelled something awful and called 911.",
-      "A home inspector for the city noticed something strange in your crawl space.",
-      "Your ex called the police and told them to check your basement.",
+      FL_I18N.L("SERIAL_KILLER_A_NEIGHBOR_CALLED_IN_A"),
+      FL_I18N.L("SERIAL_KILLER_THE_PEOPLE_NEXT_DOOR_REPORTED"),
+      FL_I18N.L("SERIAL_KILLER_YOUR_NEIGHBOR_TOLD_THE_POLICE"),
+      FL_I18N.L("SERIAL_KILLER_A_MAIL_CARRIER_REPORTED_FLIES"),
+      FL_I18N.L("SERIAL_KILLER_A_KID_ON_YOUR_STREET"),
+      FL_I18N.L("SERIAL_KILLER_THE_GAS_COMPANY_REPORTED_A"),
+      FL_I18N.L("SERIAL_KILLER_AN_ANONYMOUS_TIP_LINE_CALLER"),
+      FL_I18N.L("SERIAL_KILLER_YOUR_NEIGHBOR_S_DOG_WON"),
+      FL_I18N.L("SERIAL_KILLER_A_WELLNESS_CHECK_WAS_CALLED"),
+      FL_I18N.L("SERIAL_KILLER_THE_POLICE_GOT_A_SEARCH"),
+      FL_I18N.L("SERIAL_KILLER_YOUR_NEIGHBORS_REPORTED_SCREAMING_COMING"),
+      FL_I18N.L("SERIAL_KILLER_A_DELIVERY_DRIVER_SMELLED_SOMETHING"),
+      FL_I18N.L("SERIAL_KILLER_A_HOME_INSPECTOR_FOR_THE"),
+      FL_I18N.L("SERIAL_KILLER_YOUR_EX_CALLED_THE_POLICE"),
     ],
     Qe = [
-      "The officers found everything you were hiding.",
-      "A cadaver dog went straight for your basement.",
-      "An officer pulled up the floorboards. That was it.",
-      "They opened the chest freezer in the garage.",
-      "One of the officers threw up in your backyard.",
+      FL_I18N.L("SERIAL_KILLER_THE_OFFICERS_FOUND_EVERYTHING_YOU"),
+      FL_I18N.L("SERIAL_KILLER_A_CADAVER_DOG_WENT_STRAIGHT"),
+      FL_I18N.L("SERIAL_KILLER_AN_OFFICER_PULLED_UP_THE"),
+      FL_I18N.L("SERIAL_KILLER_THEY_OPENED_THE_CHEST_FREEZER"),
+      FL_I18N.L("SERIAL_KILLER_ONE_OF_THE_OFFICERS_THREW"),
     ];
   function Xe() {
     const t = e(),
@@ -3257,11 +3257,11 @@
           (t.cannibalWhy = "raid"),
           g(30),
           W(6 + 3 * e),
-          setTimeout(() => crimeSnd("Scream"), 300),
-          say(`The police raided my home and found ${1 === e ? "a body" : `${e} bodies`}.`),
+          setTimeout(() => crimeSnd(FL_I18N.L("FAMILY_EVENTS_SCREAM")), 300),
+          say(FL_I18N.L("SERIAL_KILLER_THE_POLICE_RAIDED_MY_HOME", { VALUE: 1 === e ? "a body" : `${e} bodies` })),
           notice(
-            "Bodies Found",
-            `${any(Qe)}<br><br>They found ${1 === e ? "a body" : `${e} bodies`} at ${qe()}.`,
+            FL_I18N.L("SERIAL_KILLER_BODIES_FOUND"),
+            `${any(Qe)}<br><br>${FL_I18N.L("SERIAL_KILLER_THEY_FOUND_AT", { VALUE: 1 === e ? "a body" : `${e} bodies`, QE: qe() })}`,
             () => G(),
             !0,
           );
@@ -3270,88 +3270,88 @@
         g(rint(10, 18)),
           say(e),
           F(
-            "Nothing Found",
+            FL_I18N.L("SERIAL_KILLER_NOTHING_FOUND"),
             e.replace(/^I /, "You ").replace(/ my /g, " your "),
-            b("Notoriety", t.notice, r),
+            b(FL_I18N.L("CRIME_AND_NOTORIETY"), t.notice, r),
           );
       };
-    crimeSnd("Cops"),
+    crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")),
       y({
         iconSrc: a("1f6a8"),
-        title: "Police Raid",
+        title: FL_I18N.L("SERIAL_KILLER_POLICE_RAID"),
         surprise: !0,
-        lead: `${any(_e)}<br><br>${NUM_WORDS[i]} officers are at your door with a warrant to search ${qe()}.<br><br>What will you do?`,
-        bars: [["Bodies at Home", Math.min(100, 20 * o), n]],
+        lead: `${any(_e)}<br><br>${FL_I18N.L("SERIAL_KILLER_OFFICERS_ARE_AT_YOUR_DOOR", { NUM_WORDS: NUM_WORDS[i], QE: qe() })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+        bars: [[FL_I18N.L("SERIAL_KILLER_BODIES_AT_HOME"), Math.min(100, 20 * o), n]],
         choices: [
           [
-            "Let them search",
+            FL_I18N.L("SERIAL_KILLER_LET_THEM_SEARCH"),
             () => {
               if (mods.neverCaught || chance(0.12))
-                return d("The police searched my house top to bottom and somehow missed everything.");
+                return d(FL_I18N.L("SERIAL_KILLER_THE_POLICE_SEARCHED_MY_HOUSE"));
               s();
             },
           ],
           [
-            "Stall them at the door",
+            FL_I18N.L("SERIAL_KILLER_STALL_THEM_AT_THE_DOOR"),
             () => {
               if (chance(0.35))
                 return (
                   (t.stored = t.stored.slice(0, Math.max(0, t.stored.length - 1))),
-                  d("I stalled the police long enough to move a body out the back. They found nothing.")
+                  d(FL_I18N.L("SERIAL_KILLER_I_STALLED_THE_POLICE_LONG"))
                 );
-              say("I tried to stall the police, but they pushed past me."),
+              say(FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_STALL_THE")),
                 notice(
-                  "Pushed past",
-                  "The officers shoved you aside and stormed in.",
-                  () => (mods.neverCaught ? d("The police searched everywhere but came up empty.") : s()),
+                  FL_I18N.L("SERIAL_KILLER_PUSHED_PAST"),
+                  FL_I18N.L("SERIAL_KILLER_THE_OFFICERS_SHOVED_YOU_ASIDE"),
+                  () => (mods.neverCaught ? d(FL_I18N.L("SERIAL_KILLER_THE_POLICE_SEARCHED_EVERYWHERE_BUT")) : s()),
                   !0,
                 );
             },
           ],
           [
-            "Run out the back",
+            FL_I18N.L("SERIAL_KILLER_RUN_OUT_THE_BACK"),
             () => {
               if (chance(0.3))
                 return (
                   g(25),
-                  say("I ran out the back door while the police searched my house."),
+                  say(FL_I18N.L("SERIAL_KILLER_I_RAN_OUT_THE_BACK")),
                   void notice(
-                    "Ran",
-                    "You sprinted out the back door and over the fence.<br><br>The police found what was in your house. You're a wanted fugitive now.",
+                    FL_I18N.L("CARTEL_RAN"),
+                    `${FL_I18N.L("SERIAL_KILLER_YOU_SPRINTED_OUT_THE_BACK")}<br><br>${FL_I18N.L("SERIAL_KILLER_THE_POLICE_FOUND_WHAT_WAS")}`,
                     () => {
                       mods.neverCaught || s();
                     },
                     !0,
                   )
                 );
-              say("I tried to run from a police raid and was tackled in my backyard."),
+              say(FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_RUN_FROM")),
                 notice(
-                  "Tackled",
-                  "An officer tackled you before you reached the fence.",
-                  () => (mods.neverCaught ? d("Somehow, the police found nothing.") : s()),
+                  FL_I18N.L("CRIME_AND_TACKLED"),
+                  FL_I18N.L("SERIAL_KILLER_AN_OFFICER_TACKLED_YOU_BEFORE"),
+                  () => (mods.neverCaught ? d(FL_I18N.L("SERIAL_KILLER_SOMEHOW_THE_POLICE_FOUND_NOTHING")) : s()),
                   !0,
                 );
             },
           ],
           [
-            "Burn the evidence",
+            FL_I18N.L("COUNTERFEIT_BURN_THE_EVIDENCE"),
             () => {
               if (chance(0.4))
                 return (
                   (t.stored = []),
                   (t.trophies = []),
                   d(
-                    "I set the basement on fire before the police got in. Whatever they were looking for is ash now.",
+                    FL_I18N.L("SERIAL_KILLER_I_SET_THE_BASEMENT_ON"),
                   )
                 );
               (state.stats.Health = clamp(state.stats.Health - rint(10, 25))),
                 hurt(),
                 renderStats(),
-                say("I tried to burn the evidence during a police raid. The firefighters put it out."),
+                say(FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_BURN_THE")),
                 notice(
-                  "Put out",
-                  "The fire department put out your fire in minutes. The police found everything.",
-                  () => (mods.neverCaught ? d("The firefighters missed it all.") : s()),
+                  FL_I18N.L("SERIAL_KILLER_PUT_OUT"),
+                  FL_I18N.L("SERIAL_KILLER_THE_FIRE_DEPARTMENT_PUT_OUT"),
+                  () => (mods.neverCaught ? d(FL_I18N.L("SERIAL_KILLER_THE_FIREFIGHTERS_MISSED_IT_ALL")) : s()),
                   !0,
                 );
             },
@@ -3366,23 +3366,23 @@
       return Ze - (t && t.age === state.age ? t.n : 0);
     },
     ot = [
-      "You dreamed about your first kill.",
-      "You dreamed someone was standing over your bed. Nobody was there when you woke up.",
-      "You dreamed the police were knocking. It was just the wind.",
-      "You slept like a baby.",
-      "You dreamed about all the people you're watching.",
-      "You woke up in a cold sweat with a name on your lips.",
-      "You dreamed you were being hunted for once.",
-      "You didn't dream at all.",
-      "You dreamed about the sound of a shovel hitting dirt.",
-      "You woke up feeling rested and ready.",
+      FL_I18N.L("SERIAL_KILLER_YOU_DREAMED_ABOUT_YOUR_FIRST"),
+      FL_I18N.L("SERIAL_KILLER_YOU_DREAMED_SOMEONE_WAS_STANDING"),
+      FL_I18N.L("SERIAL_KILLER_YOU_DREAMED_THE_POLICE_WERE"),
+      FL_I18N.L("SERIAL_KILLER_YOU_SLEPT_LIKE_A_BABY"),
+      FL_I18N.L("SERIAL_KILLER_YOU_DREAMED_ABOUT_ALL_THE"),
+      FL_I18N.L("SERIAL_KILLER_YOU_WOKE_UP_IN_A"),
+      FL_I18N.L("SERIAL_KILLER_YOU_DREAMED_YOU_WERE_BEING"),
+      FL_I18N.L("SERIAL_KILLER_YOU_DIDN_T_DREAM_AT"),
+      FL_I18N.L("SERIAL_KILLER_YOU_DREAMED_ABOUT_THE_SOUND"),
+      FL_I18N.L("SERIAL_KILLER_YOU_WOKE_UP_FEELING_RESTED"),
     ];
   function at() {
     const t = e();
     if (!tt())
       return notice(
-        "Wide awake",
-        `You've already slept through ${Ze} days this year. You can't sleep any more.`,
+        FL_I18N.L("SERIAL_KILLER_WIDE_AWAKE"),
+        FL_I18N.L("SERIAL_KILLER_YOU_VE_ALREADY_SLEPT_THROUGH", { ZE: Ze }),
         null,
         !0,
       );
@@ -3394,12 +3394,12 @@
       (state.stats.Happiness = clamp(state.stats.Happiness + rint(0, 3))),
       g(-rint(0, 2)),
       renderStats(),
-      say("I slept through the day."),
+      say(FL_I18N.L("SERIAL_KILLER_I_SLEPT_THROUGH_THE_DAY")),
       y({
         iconSrc: o("zzz"),
-        title: "Sleep",
-        lead: `You slept through the day.<br><br>${any(ot)}<br><br>It's a new day. You can work on your victims again.`,
-        rows: [["Days Left This Year", tt()]],
+        title: FL_I18N.L("WAR_EVENTS_SLEEP"),
+        lead: `${FL_I18N.L("SERIAL_KILLER_YOU_SLEPT_THROUGH_THE_DAY")}<br><br>${any(ot)}<br><br>${FL_I18N.L("SERIAL_KILLER_IT_S_A_NEW_DAY")}`,
+        rows: [[FL_I18N.L("SERIAL_KILLER_DAYS_LEFT_THIS_YEAR"), tt()]],
         ok: () => P(),
       });
   }
@@ -3426,13 +3426,13 @@
       g(rint(12, 18)),
       renderStats(),
       w("bodyfound"),
-      say("The police released a sketch of me after three of my victims survived and went to the news."),
+      say(FL_I18N.L("SERIAL_KILLER_THE_POLICE_RELEASED_A_SKETCH")),
       y({
         iconSrc: o("pencil"),
-        title: "Police Sketch",
-        lead: `${nt}${t.spotted >= 4 ? "Your victims" : "Three of your victims"} survived, and they all went to the news with the same story.<br><br>The police put together a sketch of you from their descriptions. It's on every channel.`,
-        rows: [["Survivors Who Talked", t.spotted || 3]],
-        bars: [["Notoriety", t.notice, r]],
+        title: FL_I18N.L("SERIAL_KILLER_POLICE_SKETCH"),
+        lead: `${FL_I18N.L("SERIAL_KILLER_SURVIVED_AND_THEY_ALL_WENT", { NT: nt, L: t.spotted >= 4 ? FL_I18N.L("SERIAL_KILLER_YOUR_VICTIMS") : FL_I18N.L("SERIAL_KILLER_THREE_OF_YOUR_VICTIMS") })}<br><br>${FL_I18N.L("SERIAL_KILLER_THE_POLICE_PUT_TOGETHER_A")}`,
+        rows: [[FL_I18N.L("SERIAL_KILLER_SURVIVORS_WHO_TALKED"), t.spotted || 3]],
+        bars: [[FL_I18N.L("CRIME_AND_NOTORIETY"), t.notice, r]],
         ok: () => P(),
       }),
       rt());
@@ -3443,21 +3443,21 @@
     if (((t.fbiAt ||= rint(10, 30)), t.kills < t.fbiAt)) return;
     (t.fbi = !0), (t.sketch = !0), (t.notice = Math.max(t.notice, 60)), W(15), renderStats();
     const a = 1e4 * rint(10, 100);
-    say(`After ${t.kills} murders, the FBI added me to its Ten Most Wanted list.`),
+    say(FL_I18N.L("SERIAL_KILLER_AFTER_MURDERS_THE_FBI_ADDED", { KILLS: t.kills })),
       queuePopup(() => {
         w("detective"),
-          setTimeout(() => crimeSnd("Cops"), 600),
+          setTimeout(() => crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")), 600),
           y({
             tag: "FBI",
             iconSrc: o("detective"),
-            title: "Ten Most Wanted",
-            lead: `${nt}After ${t.kills} murders, the FBI has put you on its Ten Most Wanted list.<br><br>Your sketch is on every news channel in the country, and there's a reward for information.`,
+            title: FL_I18N.L("SERIAL_KILLER_TEN_MOST_WANTED"),
+            lead: `${FL_I18N.L("SERIAL_KILLER_AFTER_MURDERS_THE_FBI_HAS", { NT: nt, KILLS: t.kills })}<br><br>${FL_I18N.L("SERIAL_KILLER_YOUR_SKETCH_IS_ON_EVERY")}`,
             rows: [
-              ["Wanted For", `${t.kills} counts of murder`],
-              ["Alias", t.media || t.nick],
-              ["Reward", usd(a)],
+              [FL_I18N.L("SERIAL_KILLER_WANTED_FOR"), FL_I18N.L("SERIAL_KILLER_COUNTS_OF_MURDER", { KILLS: t.kills })],
+              [FL_I18N.L("SERIAL_KILLER_ALIAS"), t.media || t.nick],
+              [FL_I18N.L("VAMPIRE_REWARD"), usd(a)],
             ],
-            bars: [["Notoriety", t.notice, r]],
+            bars: [[FL_I18N.L("CRIME_AND_NOTORIETY"), t.notice, r]],
             ok: () => P(),
           }),
           rt();
@@ -3473,19 +3473,19 @@
           if (
             ((a.trial = null),
             say(
-              "guilty" === o ? "I plead guilty." : "nc" === o ? "I plead no contest." : "I plead not guilty.",
+              "guilty" === o ? FL_I18N.L("CRIME_AND_I_PLEAD_GUILTY") : "nc" === o ? FL_I18N.L("CRIME_AND_I_PLEAD_NO_CONTEST") : FL_I18N.L("CRIME_AND_I_PLEAD_NOT_GUILTY"),
             ),
-            crimeSnd("Stamp"),
+            crimeSnd(FL_I18N.L("BUSINESSES_AND_STAMP")),
             "not" === o && chance(Math.min(0.1, 0.15 * (t.q + t.lean))))
           )
             return (
-              say(`Somehow, I was found not guilty of ${t.crime}!`),
+              say(FL_I18N.L("SERIAL_KILLER_SOMEHOW_I_WAS_FOUND_NOT", { CRIME: t.crime })),
               setTimeout(
                 () =>
                   jCard({
                     iconSrc: "prison/gavel.png",
-                    title: "Not Guilty",
-                    lead: `Against all odds, the jury found you not guilty of ${t.crime}!<br><br>The whole country is outraged. You are free to go.`,
+                    title: FL_I18N.L("CRIME_AND_NOT_GUILTY"),
+                    lead: `${FL_I18N.L("SERIAL_KILLER_AGAINST_ALL_ODDS_THE_JURY", { CRIME: t.crime })}<br><br>${FL_I18N.L("SERIAL_KILLER_THE_WHOLE_COUNTRY_IS_OUTRAGED")}`,
                     ok: () => {
                       g(20), W(10), renderStats();
                     },
@@ -3496,8 +3496,8 @@
           (a.cannibalChecked = !0),
             say(
               "guilty" === o
-                ? "The judge accepted my guilty plea."
-                : `The jury found me guilty of ${t.crime}.`,
+                ? FL_I18N.L("SERIAL_KILLER_THE_JUDGE_ACCEPTED_MY_GUILTY")
+                : FL_I18N.L("SERIAL_KILLER_THE_JURY_FOUND_ME_GUILTY", { CRIME: t.crime }),
             );
           const i = t.mood || { d: 0, out: 0 },
             s = () => {
@@ -3522,8 +3522,8 @@
                   crime: t.crime,
                   years: u,
                   served: 0,
-                  name: `${any(PRISON_WORDS)} Max Security Prison`,
-                  sec: "Maximum",
+                  name: FL_I18N.L("SERIAL_KILLER_MAX_SECURITY_PRISON", { ANY: any(PRISON_WORDS) }),
+                  sec: FL_I18N.L("CRIME_AND_MAXIMUM"),
                   juv: !1,
                   behavior: rint(40, 65),
                   respect: rint(85, 98),
@@ -3535,37 +3535,37 @@
                 };
               W(Math.min(60, 5 * n + Math.round(a.notice / 3)));
               const m = l
-                ? `death by ${c.death.how.toLowerCase()}`
+                ? FL_I18N.L("CRIME_AND_DEATH_BY", { TO_LOWER_CASE: c.death.how.toLowerCase() })
                 : u >= 99
-                  ? "life in prison without parole"
-                  : `${yrs(u)} in prison`;
-              say(`I have been sentenced to ${m}!`),
+                  ? FL_I18N.L("SERIAL_KILLER_LIFE_IN_PRISON_WITHOUT_PAROLE")
+                  : FL_I18N.L("CRIME_AND_IN_PRISON", { YRS: yrs(u) });
+              say(FL_I18N.L("SERIAL_KILLER_I_HAVE_BEEN_SENTENCED_TO", { M: m })),
                 setTimeout(
                   () =>
                     (function (t, o, a, n) {
                       const r = e(),
                         i = [
                           r.cannibal
-                            ? "In thirty years on the bench, I have never seen crimes this depraved. What you did to these victims, after you killed them, is beyond comprehension."
-                            : "You have shown this court, and these families, nothing but cruelty.",
+                            ? FL_I18N.L("SERIAL_KILLER_IN_THIRTY_YEARS_ON_THE")
+                            : FL_I18N.L("SERIAL_KILLER_YOU_HAVE_SHOWN_THIS_COURT"),
                           a.d >= 0.1
-                            ? "Your behavior in this courtroom today told me everything I needed to know about you."
+                            ? FL_I18N.L("SERIAL_KILLER_YOUR_BEHAVIOR_IN_THIS_COURTROOM")
                             : a.d < 0
-                              ? "I noted your apology. It does not change what you did."
-                              : "You sat there while these families poured their hearts out.",
+                              ? FL_I18N.L("SERIAL_KILLER_I_NOTED_YOUR_APOLOGY_IT")
+                              : FL_I18N.L("SERIAL_KILLER_YOU_SAT_THERE_WHILE_THESE"),
                           t.death
-                            ? "The State will carry out the sentence of death."
+                            ? FL_I18N.L("SERIAL_KILLER_THE_STATE_WILL_CARRY_OUT")
                             : t.years >= 99
-                              ? "You will die in prison."
-                              : "I am bound by the law in this sentence. If I were not, you would never see daylight again.",
+                              ? FL_I18N.L("SERIAL_KILLER_YOU_WILL_DIE_IN_PRISON")
+                              : FL_I18N.L("SERIAL_KILLER_I_AM_BOUND_BY_THE"),
                         ];
                       y({
-                        tag: "Sentencing",
+                        tag: FL_I18N.L("SERIAL_KILLER_SENTENCING"),
                         iconSrc: "prison/gavel.png",
-                        title: "The Judge",
-                        lead: `"${i.join(" ")}"<br><br>The judge sentenced you to ${o}.`,
+                        title: FL_I18N.L("SERIAL_KILLER_THE_JUDGE"),
+                        lead: `"${i.join(" ")}"<br><br>${FL_I18N.L("SERIAL_KILLER_THE_JUDGE_SENTENCED_YOU_TO", { O: o })}`,
                         ok: () => {
-                          crimeSnd("Stamp"), n();
+                          crimeSnd(FL_I18N.L("BUSINESSES_AND_STAMP")), n();
                         },
                       });
                     })(c, m, i, () =>
@@ -3581,50 +3581,50 @@
                             !chance(0.6) ||
                             ((n.cannibal = !0),
                             (n.media = chance(0.5)
-                              ? `The ${state.city || any($)} Cannibal`
-                              : "The Cannibal Killer"),
+                              ? FL_I18N.L("SERIAL_KILLER_THE_CANNIBAL", { CITY: state.city || any($) })
+                              : FL_I18N.L("SERIAL_KILLER_THE_CANNIBAL_KILLER")),
                             g(10),
                             W(10)),
                           (n.cannibalPending = !1),
                           (s = [
-                            "Cannibalism",
-                            n.cannibal ? "Discovered. The whole world knows." : "They never found out",
+                            FL_I18N.L("SERIAL_KILLER_CANNIBALISM"),
+                            n.cannibal ? FL_I18N.L("SERIAL_KILLER_DISCOVERED_THE_WHOLE_WORLD_KNOWS") : FL_I18N.L("SERIAL_KILLER_THEY_NEVER_FOUND_OUT"),
                           ]),
                           (n.cannibalChecked = !1));
                         const d = [
                             [
-                              "Sentence",
+                              FL_I18N.L("CRIME_AND_SENTENCE"),
                               o.death
-                                ? `Death (${o.death.how})`
+                                ? FL_I18N.L("CRIME_AND_DEATH_2", { HOW: o.death.how })
                                 : o.years >= 99
-                                  ? "Life without parole"
+                                  ? FL_I18N.L("SERIAL_KILLER_LIFE_WITHOUT_PAROLE")
                                   : yrs(o.years),
                             ],
-                            ...(o.death ? [["Execution Date", `${ordN(o.death.age)} Birthday`]] : []),
-                            ["Prison", o.name],
-                            ["Charged With", capFirst(t.crime)],
-                            ["Total Victims", n.kills],
-                            ["Bodies Never Found", Math.max(0, n.kills - n.found)],
-                            ...(n.sold ? [["Organs Trafficked", n.sold]] : []),
-                            ...(n.eaten ? [["Organs Eaten", n.eaten]] : []),
+                            ...(o.death ? [[FL_I18N.L("CRIME_AND_EXECUTION_DATE"), FL_I18N.L("CRIME_AND_BIRTHDAY", { ORD_N: ordN(o.death.age) })]] : []),
+                            [FL_I18N.L("CRIME_AND_PRISON"), o.name],
+                            [FL_I18N.L("SERIAL_KILLER_CHARGED_WITH"), capFirst(t.crime)],
+                            [FL_I18N.L("SERIAL_KILLER_TOTAL_VICTIMS"), n.kills],
+                            [FL_I18N.L("SERIAL_KILLER_BODIES_NEVER_FOUND"), Math.max(0, n.kills - n.found)],
+                            ...(n.sold ? [[FL_I18N.L("SERIAL_KILLER_ORGANS_TRAFFICKED"), n.sold]] : []),
+                            ...(n.eaten ? [[FL_I18N.L("SERIAL_KILLER_ORGANS_EATEN"), n.eaten]] : []),
                             ...(s ? [s] : []),
-                            ["Public Nickname", `"${n.media}"`],
-                            ["Your Nickname", i ? `"${n.nick}" (police found it)` : "Never discovered"],
+                            [FL_I18N.L("SERIAL_KILLER_PUBLIC_NICKNAME"), `"${n.media}"`],
+                            [FL_I18N.L("SERIAL_KILLER_YOUR_NICKNAME"), i ? FL_I18N.L("SERIAL_KILLER_POLICE_FOUND_IT", { NICK: n.nick }) : FL_I18N.L("SERIAL_KILLER_NEVER_DISCOVERED")],
                           ],
-                          l = `You have been convicted of ${t.crime} and sentenced to ${a}!<br><br>${i ? `Investigators found out you called yourself "${n.nick}." ` : `The police never learned that you called yourself "${n.nick}." `}The public knows you as "${n.media}."`;
+                          l = `${FL_I18N.L("SERIAL_KILLER_YOU_HAVE_BEEN_CONVICTED_OF", { CRIME: t.crime, A: a })}<br><br>${FL_I18N.L("SERIAL_KILLER_THE_PUBLIC_KNOWS_YOU_AS", { VALUE: i ? FL_I18N.L("SERIAL_KILLER_INVESTIGATORS_FOUND_OUT_YOU_CALLED", { NICK: n.nick }) : FL_I18N.L("SERIAL_KILLER_THE_POLICE_NEVER_LEARNED_THAT", { NICK: n.nick }), MEDIA: n.media })}`;
                         jCard({
                           brick: !0,
                           iconSrc: "prison/sentence.png",
-                          title: "Guilty",
+                          title: FL_I18N.L("CRIME_AND_GUILTY"),
                           lead: l,
                           rows: d,
                           bars: [
-                            ["Fame", n.fame, "#e8b500"],
-                            ["Notoriety", n.notice, r],
+                            [FL_I18N.L("SETUP_AND_FAME"), n.fame, "#e8b500"],
+                            [FL_I18N.L("CRIME_AND_NOTORIETY"), n.notice, r],
                           ],
                           ok: () => {
                             goToPrison(o),
-                              say(`Every inmate in ${o.name} knows who I am.`),
+                              say(FL_I18N.L("SERIAL_KILLER_EVERY_INMATE_IN_KNOWS_WHO", { NAME: o.name })),
                               setTimeout(xt, 900);
                           },
                         });
@@ -3636,11 +3636,11 @@
           setTimeout(
             () =>
               y({
-                tag: "Court",
+                tag: FL_I18N.L("BUSINESSES_AND_COURT"),
                 iconSrc: "prison/gavel.png",
-                title: "guilty" === o ? "Guilty Plea" : "Verdict",
-                lead: `${"guilty" === o ? "The judge accepted your guilty plea." : "The jury foreperson stood up and read the verdict: guilty on all counts."}<br><br>${i.d >= 0.1 ? "Nobody in the courtroom has forgotten how you acted while the families spoke." : "The courtroom goes silent as the judge prepares to hand down a sentence."}`,
-                rows: [["Charges", capFirst(t.crime)]],
+                title: "guilty" === o ? FL_I18N.L("SERIAL_KILLER_GUILTY_PLEA") : FL_I18N.L("SERIAL_KILLER_VERDICT"),
+                lead: `${"guilty" === o ? FL_I18N.L("SERIAL_KILLER_THE_JUDGE_ACCEPTED_YOUR_GUILTY") : FL_I18N.L("SERIAL_KILLER_THE_JURY_FOREPERSON_STOOD_UP")}<br><br>${i.d >= 0.1 ? FL_I18N.L("SERIAL_KILLER_NOBODY_IN_THE_COURTROOM_HAS") : FL_I18N.L("SERIAL_KILLER_THE_COURTROOM_GOES_SILENT_AS")}`,
+                rows: [[FL_I18N.L("SERIAL_KILLER_CHARGES"), capFirst(t.crime)]],
                 ok: s,
               }),
             350,
@@ -3661,20 +3661,20 @@
         ((o.cannibalChecked = !0),
         chance(0.6) &&
           ((o.cannibal = !0),
-          (o.media = chance(0.5) ? `The ${state.city || any($)} Cannibal` : "The Cannibal Killer"),
+          (o.media = chance(0.5) ? FL_I18N.L("SERIAL_KILLER_THE_CANNIBAL", { CITY: state.city || any($) }) : FL_I18N.L("SERIAL_KILLER_THE_CANNIBAL_KILLER")),
           g(10),
           W(10))),
       (o.cannibalChecked = !0);
     const a = ht(Math.max(1, murderCount(t.crime)));
-    say("My trial began with statements from my victims' families."),
+    say(FL_I18N.L("SERIAL_KILLER_MY_TRIAL_BEGAN_WITH_STATEMENTS")),
       y({
-        tag: "Court",
+        tag: FL_I18N.L("BUSINESSES_AND_COURT"),
         iconSrc: "prison/gavel.png",
-        title: "Court Is in Session",
-        lead: "The courtroom is packed. Reporters fill the back rows.<br><br>Before you enter your plea, the families of your victims have asked to address the court.",
+        title: FL_I18N.L("SERIAL_KILLER_COURT_IS_IN_SESSION"),
+        lead: `${FL_I18N.L("SERIAL_KILLER_THE_COURTROOM_IS_PACKED_REPORTERS")}<br><br>${FL_I18N.L("SERIAL_KILLER_BEFORE_YOU_ENTER_YOUR_PLEA")}`,
         rows: [
-          ["Charges", capFirst(t.crime)],
-          ["Families Speaking", a.length],
+          [FL_I18N.L("SERIAL_KILLER_CHARGES"), capFirst(t.crime)],
+          [FL_I18N.L("SERIAL_KILLER_FAMILIES_SPEAKING"), a.length],
         ],
         ok: () => gt(a, 0, t.mood, () => setTimeout(() => lt(t), 250)),
       });
@@ -3683,11 +3683,11 @@
       const o = (e().history || []).slice(-t).reverse();
       return o.length
         ? o.slice(0, 6)
-        : [{ name: "your victim", first: "them", g: "f", how: "Stab Them", did: "killed {v}" }];
+        : [{ name: FL_I18N.L("SERIAL_KILLER_YOUR_VICTIM"), first: "them", g: "f", how: FL_I18N.L("CRIME_AND_STAB_THEM"), did: "killed {v}" }];
     },
     ut = {
-      f: ["Mother", "Father", "Sister", "Brother", "Husband", "Daughter", "Son", "Best Friend"],
-      m: ["Mother", "Father", "Sister", "Brother", "Wife", "Daughter", "Son", "Best Friend"],
+      f: [FL_I18N.L("KID_SOCIAL_MOTHER"), FL_I18N.L("KID_SOCIAL_FATHER"), FL_I18N.L("LIFE_AND_SISTER"), FL_I18N.L("LIFE_AND_BROTHER"), FL_I18N.L("RELATIONSHIPS_AND_HUSBAND"), FL_I18N.L("HOUSING_CARS_DAUGHTER"), FL_I18N.L("HOUSING_CARS_SON"), FL_I18N.L("RELATIONSHIPS_AND_BEST_FRIEND")],
+      m: [FL_I18N.L("KID_SOCIAL_MOTHER"), FL_I18N.L("KID_SOCIAL_FATHER"), FL_I18N.L("LIFE_AND_SISTER"), FL_I18N.L("LIFE_AND_BROTHER"), FL_I18N.L("RELATIONSHIPS_AND_WIFE"), FL_I18N.L("HOUSING_CARS_DAUGHTER"), FL_I18N.L("HOUSING_CARS_SON"), FL_I18N.L("RELATIONSHIPS_AND_BEST_FRIEND")],
     },
     ct = {
       Mother: [
@@ -3712,7 +3712,7 @@
       ],
       Wife: [
         "{n} was my husband. Our kids ask me when Daddy is coming home. What am I supposed to tell them?",
-        "We were married for eleven years. You gave me eleven more years of nightmares.",
+        FL_I18N.L("SERIAL_KILLER_WE_WERE_MARRIED_FOR_ELEVEN"),
       ],
       Daughter: [
         "{n} was my {par}. {He} was supposed to walk me down the aisle.",
@@ -3720,7 +3720,7 @@
       ],
       Son: [
         "{n} was my {par}. I was twelve when you took {him}. I'm an adult now, and I still don't understand why.",
-        "Every milestone in my life has an empty chair, because of you.",
+        FL_I18N.L("SERIAL_KILLER_EVERY_MILESTONE_IN_MY_LIFE"),
       ],
       "Best Friend": [
         "{n} was my best friend since the second grade. There is a hole in my life that will never close.",
@@ -3759,14 +3759,14 @@
     },
     mt = [
       "I hope you spend every second of the rest of your life thinking about {n}.",
-      "I will never forgive you. I don't want to. That anger is the only thing that gets me out of bed.",
+      FL_I18N.L("SERIAL_KILLER_I_WILL_NEVER_FORGIVE_YOU"),
       "I forgive you. Not for you. For me. So I can finally let {n} go.",
-      "I want you to look at me. Look at me. That's what you did.",
-      "Your Honor, I am asking for the maximum sentence the law allows.",
-      "I hope you are never, ever free again.",
+      FL_I18N.L("SERIAL_KILLER_I_WANT_YOU_TO_LOOK"),
+      FL_I18N.L("SERIAL_KILLER_YOUR_HONOR_I_AM_ASKING"),
+      FL_I18N.L("SERIAL_KILLER_I_HOPE_YOU_ARE_NEVER"),
       "You will be forgotten. {n} will not.",
-      "I pray for you. I don't know why. But I do.",
-      "There is no sentence long enough. There is no punishment big enough. But I'll take what we can get.",
+      FL_I18N.L("SERIAL_KILLER_I_PRAY_FOR_YOU_I"),
+      FL_I18N.L("SERIAL_KILLER_THERE_IS_NO_SENTENCE_LONG"),
       "I don't have anything else to say to you. I just wanted you to see {his} face one more time.",
     ];
   function gt(t, o, a, n) {
@@ -3777,7 +3777,7 @@
           a = s(o),
           n = ut["m" === o ? "m" : "f"],
           r = (t.organs || []).filter((e) => !(t.eaten || []).includes(e)),
-          i = t.known ? any(["Best Friend", ...n.slice(0, 4)]) : any(n),
+          i = t.known ? any([FL_I18N.L("RELATIONSHIPS_AND_BEST_FRIEND"), ...n.slice(0, 4)]) : any(n),
           d = [any(ct[i])];
         return (
           yt.method[t.how] && d.push(yt.method[t.how]),
@@ -3817,7 +3817,7 @@
                       Wife: "husband",
                       Daughter: "m" === o ? "father" : "mother",
                       Son: "m" === o ? "father" : "mother",
-                      "Best Friend": "best friend",
+                      "Best Friend": FL_I18N.L("LIFE_AND_BEST_FRIEND"),
                     }[i],
                   )
                   .replace(/\{organ\}/g, (r.length ? any(r) : "heart").toLowerCase()),
@@ -3842,7 +3842,7 @@
         };
     w("confess"),
       y({
-        tag: "Victim Impact Statement",
+        tag: FL_I18N.L("SERIAL_KILLER_VICTIM_IMPACT_STATEMENT"),
         person: {
           name: `${r.first || r.name}'s ${i.rel.toLowerCase()}`,
           look: l,
@@ -3852,81 +3852,81 @@
         },
         iconSrc: "prison/scale.png",
         title: r.name,
-        lead: `"${i.text}"<br><br>How do you react?`,
+        lead: `"${i.text}"<br><br>${FL_I18N.L("SERIAL_KILLER_HOW_DO_YOU_REACT")}`,
         rows: [
-          ["Victim", `${r.name}${r.age ? `, ${r.age}` : ""}`],
-          ...(r.how ? [["How They Died", r.how.replace(" Them", "").replace("Them", "")]] : []),
+          [FL_I18N.L("VAMPIRE_VICTIM"), `${r.name}${r.age ? `, ${r.age}` : ""}`],
+          ...(r.how ? [[FL_I18N.L("SERIAL_KILLER_HOW_THEY_DIED"), r.how.replace(" Them", "").replace("Them", "")]] : []),
         ],
         choices: [
           [
-            "Look down at the table",
-            h(0, `I looked down while ${r.first || "my victim"}'s ${i.rel.toLowerCase()} spoke in court.`),
+            FL_I18N.L("SERIAL_KILLER_LOOK_DOWN_AT_THE_TABLE"),
+            h(0, FL_I18N.L("SERIAL_KILLER_I_LOOKED_DOWN_WHILE_S", { FIRST: r.first || FL_I18N.L("SERIAL_KILLER_MY_VICTIM"), TO_LOWER_CASE: i.rel.toLowerCase() })),
           ],
           [
-            "Show no emotion",
+            FL_I18N.L("SERIAL_KILLER_SHOW_NO_EMOTION"),
             h(
               0.02,
-              `I showed no emotion while ${r.first || "my victim"}'s ${i.rel.toLowerCase()} spoke in court.`,
+              FL_I18N.L("SERIAL_KILLER_I_SHOWED_NO_EMOTION_WHILE", { FIRST: r.first || FL_I18N.L("SERIAL_KILLER_MY_VICTIM"), TO_LOWER_CASE: i.rel.toLowerCase() }),
               1,
             ),
           ],
           [
-            "Apologize",
+            FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"),
             () => {
               if (chance(0.6))
                 return (
                   (a.d -= 0.05),
-                  say(`I apologized to ${r.first || "my victim"}'s family in court.`),
+                  say(FL_I18N.L("SERIAL_KILLER_I_APOLOGIZED_TO_S_FAMILY", { FIRST: r.first || FL_I18N.L("SERIAL_KILLER_MY_VICTIM") })),
                   notice(
-                    "Apology",
-                    `${r.first || "Your victim"}'s ${i.rel.toLowerCase()} stared at you for a long moment. "${any(["I hope you mean that.", "It doesn't bring them back.", "Thank you. I needed to hear that."])}"`,
+                    FL_I18N.L("SERIAL_KILLER_APOLOGY"),
+                    FL_I18N.L("SERIAL_KILLER_S_STARED_AT_YOU_FOR", { FIRST: r.first || FL_I18N.L("SERIAL_KILLER_YOUR_VICTIM_2"), TO_LOWER_CASE: i.rel.toLowerCase(), ANY: any([FL_I18N.L("SERIAL_KILLER_I_HOPE_YOU_MEAN_THAT"), FL_I18N.L("SERIAL_KILLER_IT_DOESN_T_BRING_THEM"), FL_I18N.L("SERIAL_KILLER_THANK_YOU_I_NEEDED_TO")]) }),
                     () => gt(t, o + 1, a, n),
                     !0,
                   )
                 );
               (a.d += 0.02),
-                say(`My apology to ${r.first || "my victim"}'s family was rejected.`),
+                say(FL_I18N.L("SERIAL_KILLER_MY_APOLOGY_TO_S_FAMILY", { FIRST: r.first || FL_I18N.L("SERIAL_KILLER_MY_VICTIM") })),
                 notice(
-                  "Rejected",
-                  `"Don't you DARE apologize to me," ${"f" === d ? "she" : "he"} shouted. The courtroom erupted.`,
+                  FL_I18N.L("LIFE_EVENTS_REJECTED"),
+                  FL_I18N.L("SERIAL_KILLER_DON_T_YOU_DARE_APOLOGIZE", { VALUE: "f" === d ? "she" : "he" }),
                   () => gt(t, o + 1, a, n),
                   !0,
                 );
             },
           ],
           [
-            "Smirk at them",
+            FL_I18N.L("SERIAL_KILLER_SMIRK_AT_THEM"),
             () => {
               (a.d += 0.07),
                 W(3),
                 g(3),
-                say(`I smirked at ${r.first || "my victim"}'s family while they spoke in court.`),
+                say(FL_I18N.L("SERIAL_KILLER_I_SMIRKED_AT_S_FAMILY", { FIRST: r.first || FL_I18N.L("SERIAL_KILLER_MY_VICTIM") })),
                 notice(
-                  "Outrage",
-                  `${any(["The courtroom erupted. A bailiff had to hold back a family member.", "Someone in the gallery screamed at you. The judge banged the gavel for order.", "A reporter in the front row gasped. The photo of your smirk will be on every front page tomorrow."])}`,
+                  FL_I18N.L("SERIAL_KILLER_OUTRAGE"),
+                  `${any([FL_I18N.L("SERIAL_KILLER_THE_COURTROOM_ERUPTED_A_BAILIFF"), FL_I18N.L("SERIAL_KILLER_SOMEONE_IN_THE_GALLERY_SCREAMED"), FL_I18N.L("SERIAL_KILLER_A_REPORTER_IN_THE_FRONT")])}`,
                   () => gt(t, o + 1, a, n),
                   !0,
                 );
             },
           ],
           [
-            "Interrupt them",
+            FL_I18N.L("SERIAL_KILLER_INTERRUPT_THEM"),
             () => {
               if ((a.out++, (a.d += 0.08), g(4), a.out >= 2))
                 return (
-                  say("I was removed from the courtroom for interrupting a victim's family."),
+                  say(FL_I18N.L("SERIAL_KILLER_I_WAS_REMOVED_FROM_THE")),
                   (a.d += 0.05),
                   notice(
-                    "Removed",
-                    "The judge had you removed from the courtroom. You'll hear the rest of the statements from a holding cell.",
+                    FL_I18N.L("SERIAL_KILLER_REMOVED"),
+                    FL_I18N.L("SERIAL_KILLER_THE_JUDGE_HAD_YOU_REMOVED"),
                     () => n(),
                     !0,
                   )
                 );
-              say(`I interrupted ${r.first || "my victim"}'s family in court.`),
+              say(FL_I18N.L("SERIAL_KILLER_I_INTERRUPTED_S_FAMILY_IN", { FIRST: r.first || FL_I18N.L("SERIAL_KILLER_MY_VICTIM") })),
                 notice(
-                  "Order!",
-                  '"One more outburst and you will be removed from this courtroom," the judge warned.',
+                  FL_I18N.L("SERIAL_KILLER_ORDER"),
+                  FL_I18N.L("SERIAL_KILLER_ONE_MORE_OUTBURST_AND_YOU"),
                   () => gt(t, o + 1, a, n),
                   !0,
                 );
@@ -3967,63 +3967,63 @@
         .replace(/\{n\}/g, a.name)
         .replace(/\{media\}/g, t.media || t.nick),
       s = (e, t, a) => {
-        say(a), renderStats(), notice(e, t, null, !0, b("Respect", o.respect));
+        say(a), renderStats(), notice(e, t, null, !0, b(FL_I18N.L("SETUP_AND_RESPECT"), o.respect));
       };
-    crimeSnd("Riot"),
+    crimeSnd(FL_I18N.L("CRIME_AND_RIOT")),
       jCard({
-        tag: "Prison",
+        tag: FL_I18N.L("CRIME_AND_PRISON"),
         person: { name: a.name, look: a.look, g: a.g, age: inmateAge(a), mood: "angry" },
         iconSrc: "prison/yard.png",
-        title: "Inmate",
+        title: FL_I18N.L("SERIAL_KILLER_INMATE"),
         surprise: !0,
-        lead: `${i}<br><br>What will you do?`,
-        rows: [["Crime", a.crime]],
-        bars: [["Your Respect", o.respect]],
+        lead: `${i}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+        rows: [[FL_I18N.L("SETUP_AND_CRIME"), a.crime]],
+        bars: [[FL_I18N.L("SERIAL_KILLER_YOUR_RESPECT"), o.respect]],
         choices: [
           [
-            "Ignore them",
+            FL_I18N.L("KID_EVENTS_IGNORE_THEM"),
             () => {
               if (((o.respect = clamp(o.respect - rint(0, 3))), chance(0.4)))
                 return (
                   (state.stats.Health = clamp(state.stats.Health - rint(5, 15))),
                   hurt(),
                   s(
-                    "Escalated",
-                    `You ignored ${a.name}, so ${n} jumped you from behind.`,
-                    `${a.name} attacked me after I ignored ${r}.`,
+                    FL_I18N.L("SERIAL_KILLER_ESCALATED"),
+                    FL_I18N.L("SERIAL_KILLER_YOU_IGNORED_SO_JUMPED_YOU", { NAME: a.name, N: n }),
+                    FL_I18N.L("SERIAL_KILLER_ATTACKED_ME_AFTER_I_IGNORED", { NAME: a.name, R: r }),
                   )
                 );
               s(
-                "Ignored",
-                `You ignored ${a.name}. ${capFirst(n)} got bored and walked away.`,
-                `I ignored ${a.name}.`,
+                FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+                FL_I18N.L("SERIAL_KILLER_YOU_IGNORED_GOT_BORED_AND", { NAME: a.name, CAP_FIRST: capFirst(n) }),
+                FL_I18N.L("SERIAL_KILLER_I_IGNORED", { NAME: a.name }),
               );
             },
           ],
           [
-            "Stare them down",
+            FL_I18N.L("SERIAL_KILLER_STARE_THEM_DOWN"),
             () => {
               if (chance(o.respect / 115))
                 return (
                   (o.respect = clamp(o.respect + 2)),
                   s(
-                    "Backed off",
-                    `You stared at ${a.name} until ${n} looked away and left. Nobody wants to test you.`,
-                    `I stared down ${a.name}.`,
+                    FL_I18N.L("SERIAL_KILLER_BACKED_OFF"),
+                    FL_I18N.L("SERIAL_KILLER_YOU_STARED_AT_UNTIL_LOOKED", { NAME: a.name, N: n }),
+                    FL_I18N.L("SERIAL_KILLER_I_STARED_DOWN", { NAME: a.name }),
                   )
                 );
               (o.fights = (o.fights || 0) + 1),
                 (state.stats.Health = clamp(state.stats.Health - rint(10, 25))),
                 hurt(),
                 s(
-                  "Fight!",
-                  `${a.name} wasn't scared of you. ${capFirst(n)} swung first.`,
-                  `${a.name} fought me after I tried to stare ${r} down.`,
+                  FL_I18N.L("SERIAL_KILLER_FIGHT"),
+                  FL_I18N.L("SERIAL_KILLER_WASN_T_SCARED_OF_YOU", { NAME: a.name, CAP_FIRST: capFirst(n) }),
+                  FL_I18N.L("SERIAL_KILLER_FOUGHT_ME_AFTER_I_TRIED", { NAME: a.name, R: r }),
                 );
             },
           ],
           [
-            "Fight them",
+            FL_I18N.L("SERIAL_KILLER_FIGHT_THEM"),
             () => (
               (o.fights = (o.fights || 0) + 1),
               (o.behavior = clamp(o.behavior - 8)),
@@ -4031,44 +4031,44 @@
               chance(0.45 + o.respect / 300 - (a.size || 50) / 300)
                 ? ((o.respect = clamp(o.respect + rint(3, 6))),
                   s(
-                    "Won",
-                    `You beat ${a.name} so badly the guards had to drag ${r} to the infirmary.`,
-                    `I beat up ${a.name} in prison.`,
+                    FL_I18N.L("SERIAL_KILLER_WON"),
+                    FL_I18N.L("SERIAL_KILLER_YOU_BEAT_SO_BADLY_THE", { NAME: a.name, R: r }),
+                    FL_I18N.L("SERIAL_KILLER_I_BEAT_UP_IN_PRISON", { NAME: a.name }),
                   ))
                 : ((state.stats.Health = clamp(state.stats.Health - rint(15, 35))),
                   hurt(),
                   state.stats.Health <= 0
-                    ? (say(`${a.name} killed me in a prison fight.`),
+                    ? (say(FL_I18N.L("SERIAL_KILLER_KILLED_ME_IN_A_PRISON", { NAME: a.name })),
                       notice(
-                        "Killed",
-                        `${a.name} got ${bt(a)} revenge.`,
-                        () => die(`a prison fight with ${a.name}`),
+                        FL_I18N.L("DRUGS_KILLED"),
+                        FL_I18N.L("SERIAL_KILLER_GOT_REVENGE", { NAME: a.name, BT: bt(a) }),
+                        () => die(FL_I18N.L("SERIAL_KILLER_A_PRISON_FIGHT_WITH", { NAME: a.name })),
                         !0,
                       ))
                     : void s(
-                        "Lost",
-                        `${a.name} beat you badly. The guards took their time breaking it up.`,
-                        `${a.name} beat me up in prison.`,
+                        FL_I18N.L("MINING_AND_LOST"),
+                        FL_I18N.L("SERIAL_KILLER_BEAT_YOU_BADLY_THE_GUARDS", { NAME: a.name }),
+                        FL_I18N.L("SERIAL_KILLER_BEAT_ME_UP_IN_PRISON", { NAME: a.name }),
                       ))
             ),
           ],
           [
-            "Tell them exactly what you did",
+            FL_I18N.L("SERIAL_KILLER_TELL_THEM_EXACTLY_WHAT_YOU"),
             () => {
               if (chance(0.7))
                 return (
                   (o.respect = clamp(o.respect + rint(2, 5))),
                   s(
-                    "Terrified",
-                    `You described one of your murders to ${a.name} in a calm, quiet voice. ${capFirst(n)} hasn't looked at you since.`,
-                    `I told ${a.name} about one of my murders. ${capFirst(n)} left me alone after that.`,
+                    FL_I18N.L("SERIAL_KILLER_TERRIFIED"),
+                    FL_I18N.L("SERIAL_KILLER_YOU_DESCRIBED_ONE_OF_YOUR", { NAME: a.name, CAP_FIRST: capFirst(n) }),
+                    FL_I18N.L("SERIAL_KILLER_I_TOLD_ABOUT_ONE_OF", { NAME: a.name, CAP_FIRST: capFirst(n) }),
                   )
                 );
               (o.behavior = clamp(o.behavior - 10)),
                 s(
-                  "Overheard",
-                  "A guard overheard you describing a murder. That's going in your file.",
-                  "A prison guard overheard me describing one of my murders.",
+                  FL_I18N.L("FAMILY_DRAMA_OVERHEARD"),
+                  FL_I18N.L("SERIAL_KILLER_A_GUARD_OVERHEARD_YOU_DESCRIBING"),
+                  FL_I18N.L("SERIAL_KILLER_A_PRISON_GUARD_OVERHEARD_ME"),
                 );
             },
           ],
@@ -4078,76 +4078,76 @@
   const bt = (e) => ("f" === e.g ? "her" : "his"),
     kt = {
       fan: [
-        "I've followed your case since the first headline. I know what they say about you, but I think you're the most fascinating person alive.",
+        FL_I18N.L("SERIAL_KILLER_I_VE_FOLLOWED_YOUR_CASE"),
         "Dear {me}, I have every newspaper article about you in a binder. Is it true about the {detail}? You can tell me. I won't tell anyone.",
-        "I named my cat after you. I hope that's not weird. Please write back, even just one line.",
-        "Everyone at work thinks I'm crazy for writing to you. I don't care. You're the realest person I've ever read about.",
-        "I watched the documentary about you three times. They got so much wrong. I want to hear it from you.",
+        FL_I18N.L("SERIAL_KILLER_I_NAMED_MY_CAT_AFTER"),
+        FL_I18N.L("SERIAL_KILLER_EVERYONE_AT_WORK_THINKS_I"),
+        FL_I18N.L("SERIAL_KILLER_I_WATCHED_THE_DOCUMENTARY_ABOUT"),
         "Hi {me}! I run a fan page about you with 40,000 followers. Would you answer a few questions for us?",
-        "I drove six hours just to stand outside the prison where they're keeping you. I waved. I don't know if you saw me.",
-        'You\'re my favorite. Sorry if that sounds wrong. Not "favorite" like good, just... the most interesting.',
-        "I got a tattoo of the nickname the news gave you. My mom stopped talking to me. Worth it.",
-        "I don't condone what you did. But I can't stop thinking about how you got away with it for so long.",
-        "Can you sign the photo I put in this envelope? I'll frame it next to my bed.",
-        "I'm writing a song about you. Can I send you the lyrics? I want to make sure I got it right.",
-        "Do they let you watch TV in there? You're on it every single night.",
-        "I've sent you a book of crossword puzzles. I hope the guards let you have it. You must be so bored.",
+        FL_I18N.L("SERIAL_KILLER_I_DROVE_SIX_HOURS_JUST"),
+        FL_I18N.L("SERIAL_KILLER_YOU_RE_MY_FAVORITE_SORRY"),
+        FL_I18N.L("SERIAL_KILLER_I_GOT_A_TATTOO_OF"),
+        FL_I18N.L("SERIAL_KILLER_I_DON_T_CONDONE_WHAT"),
+        FL_I18N.L("SERIAL_KILLER_CAN_YOU_SIGN_THE_PHOTO"),
+        FL_I18N.L("SERIAL_KILLER_I_M_WRITING_A_SONG"),
+        FL_I18N.L("SERIAL_KILLER_DO_THEY_LET_YOU_WATCH"),
+        FL_I18N.L("SERIAL_KILLER_I_VE_SENT_YOU_A"),
       ],
       love: [
-        "I know this is crazy, but I think I'm in love with you. I see something in your eyes in those courtroom photos.",
-        "Will you marry me? People do it in prison all the time. I already picked out a dress.",
-        "I can't stop thinking about you. I sleep with your mugshot under my pillow.",
-        "I think we're soulmates. Nobody understands me either. Write back and I'll prove it.",
-        "I've put money in your commissary account. You don't have to thank me. Just write back.",
-        "Every night I pray they let you out so we can finally be together.",
-        "I moved to the town next to your prison so I can visit you every weekend. Please put me on your visitor list.",
-        "I've written you a letter every day for a year. This is the first one I was brave enough to mail.",
-        "They call you a monster. I call you misunderstood. Let me be the one person on your side.",
-        "I know you could never hurt me. I can feel it. Write back soon, my love.",
+        FL_I18N.L("SERIAL_KILLER_I_KNOW_THIS_IS_CRAZY"),
+        FL_I18N.L("SERIAL_KILLER_WILL_YOU_MARRY_ME_PEOPLE"),
+        FL_I18N.L("SERIAL_KILLER_I_CAN_T_STOP_THINKING"),
+        FL_I18N.L("SERIAL_KILLER_I_THINK_WE_RE_SOULMATES"),
+        FL_I18N.L("SERIAL_KILLER_I_VE_PUT_MONEY_IN"),
+        FL_I18N.L("SERIAL_KILLER_EVERY_NIGHT_I_PRAY_THEY"),
+        FL_I18N.L("SERIAL_KILLER_I_MOVED_TO_THE_TOWN"),
+        FL_I18N.L("SERIAL_KILLER_I_VE_WRITTEN_YOU_A"),
+        FL_I18N.L("SERIAL_KILLER_THEY_CALL_YOU_A_MONSTER"),
+        FL_I18N.L("SERIAL_KILLER_I_KNOW_YOU_COULD_NEVER"),
       ],
       hate: [
-        "I hope you rot in there. Every single day.",
-        "You're not a legend. You're a coward who preyed on people who trusted you.",
-        "I hope every inmate in there knows exactly what you did.",
-        "People like you should never have been born.",
-        "I wrote this letter just to tell you that nobody will remember your name in ten years.",
-        "My little sister is scared to walk home at night because of people like you. I hope you never see the sun again.",
-        "You're pathetic. The only reason you lasted so long is because the police were lazy.",
-        "I hope the guards lose your mail. Including this one.",
+        FL_I18N.L("SERIAL_KILLER_I_HOPE_YOU_ROT_IN"),
+        FL_I18N.L("SERIAL_KILLER_YOU_RE_NOT_A_LEGEND"),
+        FL_I18N.L("SERIAL_KILLER_I_HOPE_EVERY_INMATE_IN"),
+        FL_I18N.L("SERIAL_KILLER_PEOPLE_LIKE_YOU_SHOULD_NEVER"),
+        FL_I18N.L("SERIAL_KILLER_I_WROTE_THIS_LETTER_JUST"),
+        FL_I18N.L("SERIAL_KILLER_MY_LITTLE_SISTER_IS_SCARED"),
+        FL_I18N.L("SERIAL_KILLER_YOU_RE_PATHETIC_THE_ONLY"),
+        FL_I18N.L("SERIAL_KILLER_I_HOPE_THE_GUARDS_LOSE"),
       ],
       writer: [
-        "I'm a true crime author working on a book about your case. I'd love to hear your side of the story. Everything stays between us until it's published.",
-        "I'm a journalist with a national magazine. Would you agree to a written interview? We'd pay for your legal fees.",
-        "I'm producing a podcast about your case. Would you record a message for our listeners? Just send it on paper and we'll read it out.",
-        "I'm a screenwriter. The studio wants a movie about you, but I want to get it right. What should people know?",
-        "I'm writing my criminology thesis on you. Would you answer twenty questions? I promise to keep it academic.",
+        FL_I18N.L("SERIAL_KILLER_I_M_A_TRUE_CRIME"),
+        FL_I18N.L("SERIAL_KILLER_I_M_A_JOURNALIST_WITH"),
+        FL_I18N.L("SERIAL_KILLER_I_M_PRODUCING_A_PODCAST"),
+        FL_I18N.L("SERIAL_KILLER_I_M_A_SCREENWRITER_THE"),
+        FL_I18N.L("SERIAL_KILLER_I_M_WRITING_MY_CRIMINOLOGY"),
       ],
       faith: [
-        "I'm praying for your soul. It's never too late to ask for forgiveness.",
-        "God hasn't given up on you, even if everyone else has.",
-        "I volunteer with a prison ministry. I'd like to send you a Bible and talk about redemption.",
-        "I forgive you, even though you never hurt me. Maybe one day you can forgive yourself.",
-        "There's still good in you. I believe that. Write back if you want to talk.",
+        FL_I18N.L("SERIAL_KILLER_I_M_PRAYING_FOR_YOUR"),
+        FL_I18N.L("SERIAL_KILLER_GOD_HASN_T_GIVEN_UP"),
+        FL_I18N.L("SERIAL_KILLER_I_VOLUNTEER_WITH_A_PRISON"),
+        FL_I18N.L("SERIAL_KILLER_I_FORGIVE_YOU_EVEN_THOUGH"),
+        FL_I18N.L("SERIAL_KILLER_THERE_S_STILL_GOOD_IN"),
       ],
       family: [
-        "You took my brother from me. I need to know why. Please. Just tell me why.",
-        "I've spent years hating you. My therapist says I need to write this letter to move on. So here it is.",
-        "I'm the cousin of one of your victims. I want you to know her name every day you're in there.",
-        "I don't forgive you. But I need to know where the rest of them are buried. Their families deserve that.",
+        FL_I18N.L("SERIAL_KILLER_YOU_TOOK_MY_BROTHER_FROM"),
+        FL_I18N.L("SERIAL_KILLER_I_VE_SPENT_YEARS_HATING"),
+        FL_I18N.L("SERIAL_KILLER_I_M_THE_COUSIN_OF"),
+        FL_I18N.L("SERIAL_KILLER_I_DON_T_FORGIVE_YOU"),
       ],
       student: [
-        "I'm a psychology student studying people like you. Can I ask what you were thinking the first time?",
-        "My professor says you're a textbook case. I think you're more complicated than that. Can we write?",
-        "I want to be an FBI profiler. I think learning from you would help me catch the next one. Is that weird?",
-        "For my criminal justice class, I have to interview a convicted criminal. You were my first choice.",
+        FL_I18N.L("SERIAL_KILLER_I_M_A_PSYCHOLOGY_STUDENT"),
+        FL_I18N.L("SERIAL_KILLER_MY_PROFESSOR_SAYS_YOU_RE"),
+        FL_I18N.L("SERIAL_KILLER_I_WANT_TO_BE_AN"),
+        FL_I18N.L("SERIAL_KILLER_FOR_MY_CRIMINAL_JUSTICE_CLASS"),
       ],
       weird: [
-        "I think I'm your reincarnated brother. I had a dream about it. Write back if you remember me.",
-        "Can you send me a lock of your hair? I collect them. I have twelve so far.",
-        "I'm starting a church in your honor. We have three members. Would you be our prophet?",
-        "I want to recreate your crimes in a video game. Purely artistic. What color were the walls?",
-        "I bought your childhood home. It still smells like you. Is that okay?",
-        "I think aliens made you do it. Tell me about the lights in the sky.",
+        FL_I18N.L("SERIAL_KILLER_I_THINK_I_M_YOUR"),
+        FL_I18N.L("SERIAL_KILLER_CAN_YOU_SEND_ME_A"),
+        FL_I18N.L("SERIAL_KILLER_I_M_STARTING_A_CHURCH"),
+        FL_I18N.L("SERIAL_KILLER_I_WANT_TO_RECREATE_YOUR"),
+        FL_I18N.L("SERIAL_KILLER_I_BOUGHT_YOUR_CHILDHOOD_HOME"),
+        FL_I18N.L("SERIAL_KILLER_I_THINK_ALIENS_MADE_YOU"),
       ],
     },
     vt = [
@@ -4171,48 +4171,48 @@
       weird: [40, 60],
     },
     Tt = [
-      "Nurse",
-      "Cashier",
-      "Teacher",
-      "Accountant",
-      "Hairstylist",
-      "Barista",
-      "Truck Driver",
-      "Librarian",
-      "Student",
-      "Waitress",
-      "Mechanic",
-      "Unemployed",
-      "Retired",
-      "Office Clerk",
-      "Dog Groomer",
+      FL_I18N.L("JOBS_NURSE"),
+      FL_I18N.L("JOBS_CASHIER"),
+      FL_I18N.L("JOBS_TEACHER"),
+      FL_I18N.L("JOBS_ACCOUNTANT"),
+      FL_I18N.L("HOUSING_CARS_HAIRSTYLIST"),
+      FL_I18N.L("JOBS_BARISTA"),
+      FL_I18N.L("AVATAR_AND_TRUCK_DRIVER"),
+      FL_I18N.L("JOBS_LIBRARIAN"),
+      FL_I18N.L("RELATIONSHIPS_AND_STUDENT"),
+      FL_I18N.L("SERIAL_KILLER_WAITRESS"),
+      FL_I18N.L("HOUSING_CARS_MECHANIC"),
+      FL_I18N.L("FAMILY_EVENTS_UNEMPLOYED"),
+      FL_I18N.L("FAMILY_EVENTS_RETIRED"),
+      FL_I18N.L("SERIAL_KILLER_OFFICE_CLERK"),
+      FL_I18N.L("AVATAR_AND_DOG_GROOMER"),
     ],
-    $t = ["basement", "shovel", "lake", "signature", "nickname", "last victim", "organs", "dinner parties"],
+    $t = ["basement", "shovel", "lake", "signature", "nickname", FL_I18N.L("SERIAL_KILLER_LAST_VICTIM"), "organs", FL_I18N.L("SERIAL_KILLER_DINNER_PARTIES")],
     Yt = [
-      "their favorite movies",
-      "your childhood",
-      "their job",
-      "the news",
-      "the books you've been reading",
-      "their family",
-      "what they'd do if you met in person",
-      "your case",
+      FL_I18N.L("SERIAL_KILLER_THEIR_FAVORITE_MOVIES"),
+      FL_I18N.L("SERIAL_KILLER_YOUR_CHILDHOOD"),
+      FL_I18N.L("SERIAL_KILLER_THEIR_JOB"),
+      FL_I18N.L("RELATIONSHIPS_AND_THE_NEWS"),
+      FL_I18N.L("SERIAL_KILLER_THE_BOOKS_YOU_VE_BEEN"),
+      FL_I18N.L("DEATH_AND_THEIR_FAMILY"),
+      FL_I18N.L("SERIAL_KILLER_WHAT_THEY_D_DO_IF"),
+      FL_I18N.L("SERIAL_KILLER_YOUR_CASE"),
       "religion",
       "music",
-      "their pets",
-      "the food in prison",
-      "what freedom feels like",
-      "their dreams",
+      FL_I18N.L("DEATH_AND_THEIR_PETS"),
+      FL_I18N.L("SERIAL_KILLER_THE_FOOD_IN_PRISON"),
+      FL_I18N.L("SERIAL_KILLER_WHAT_FREEDOM_FEELS_LIKE"),
+      FL_I18N.L("DEATH_AND_THEIR_DREAMS"),
     ],
     St = {
-      fan: "Fan",
-      love: "Admirer",
-      hate: "Hater",
-      writer: "Writer",
-      faith: "Believer",
-      family: "Victim's Family",
-      student: "Student",
-      weird: "Weirdo",
+      fan: FL_I18N.L("SERIAL_KILLER_FAN"),
+      love: FL_I18N.L("SERIAL_KILLER_ADMIRER"),
+      hate: FL_I18N.L("ACTING_HATER"),
+      writer: FL_I18N.L("JOBS_WRITER"),
+      faith: FL_I18N.L("SERIAL_KILLER_BELIEVER"),
+      family: FL_I18N.L("SERIAL_KILLER_VICTIM_S_FAMILY"),
+      student: FL_I18N.L("RELATIONSHIPS_AND_STUDENT"),
+      weird: FL_I18N.L("SERIAL_KILLER_WEIRDO"),
     },
     At = () => (e().pens ||= []),
     Ct = () => (e().mail ||= []),
@@ -4235,7 +4235,7 @@
       g: o.g,
       off: o.age - state.age,
       look: o.look,
-      job: o.age > 66 ? "Retired" : any(Tt),
+      job: o.age > 66 ? FL_I18N.L("FAMILY_EVENTS_RETIRED") : any(Tt),
       city: any($),
       kind: t,
       text: a,
@@ -4248,11 +4248,11 @@
       o = Math.min(6, rint(1, 2) + Math.floor(t.fame / 30) + Math.floor(t.notice / 50));
     for (let e = 0; e < o; e++) Ct().push(Mt());
     (t.mail = Ct().slice(-12)),
-      say(`I got ${1 === o ? "a letter" : `${o} letters`} from people who know what I did.`),
+      say(FL_I18N.L("SERIAL_KILLER_I_GOT_FROM_PEOPLE_WHO", { VALUE: 1 === o ? "a letter" : `${o} letters` })),
       queuePopup(() =>
         notice(
-          "Mail Call",
-          `A guard dropped ${1 === o ? "a letter" : `${o} letters`} on your bunk. Everyone in here knows who they're for.`,
+          FL_I18N.L("MY_JOB_MAIL_CALL"),
+          FL_I18N.L("SERIAL_KILLER_A_GUARD_DROPPED_ON_YOUR", { VALUE: 1 === o ? "a letter" : `${o} letters` }),
           null,
           !0,
         ),
@@ -4265,11 +4265,11 @@
     Nt = (e, t, o = "") => {
       renderStats(), notice(e, t, null, !0, o), jt();
     },
-    Pt = (e) => sBar("Relationship", e);
+    Pt = (e) => sBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), e);
   function Ft() {
     (Bt = Ft),
       screen.classList.add("open"),
-      (sTitle.textContent = "LETTERS"),
+      (sTitle.textContent = FL_I18N.L("SERIAL_KILLER_LETTERS_2")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => {
@@ -4278,7 +4278,7 @@
     const e = Ct(),
       t = At();
     (sList.innerHTML =
-      '<div class="sec">New Letters</div>' +
+      `<div class="sec">${FL_I18N.L("SERIAL_KILLER_NEW_LETTERS")}</div>` +
       (e.length
         ? e
             .map(
@@ -4286,16 +4286,16 @@
                 `<div class="row" data-ml="${t}"><img src="${a("1f48c")}"><div class="t"><b>${e.first} ${e.last} <em>(${St[e.kind]})</em></b><span>${e.text.slice(0, 54)}...</span></div>${DOTS}</div>`,
             )
             .join("")
-        : `<div class="row dis"><img src="${a("1f4ec")}"><div class="t"><b>No new letters</b><span>More will come next year</span></div></div>`) +
-      '<div class="sec">Pen Pals</div>' +
+        : `<div class="row dis"><img src="${a("1f4ec")}"><div class="t"><b>${FL_I18N.L("SERIAL_KILLER_NO_NEW_LETTERS")}</b><span>${FL_I18N.L("SERIAL_KILLER_MORE_WILL_COME_NEXT_YEAR")}</span></div></div>`) +
+      `<div class="sec">${FL_I18N.L("SERIAL_KILLER_PEN_PALS")}</div>` +
       (t.length
         ? t
             .map(
               (e, t) =>
-                `<div class="row" data-pp="${t}"><i class="pf" data-i="${t}"></i><div class="t"><b>${e.first} ${e.last} <em>(${e.jailed ? "In prison with you" : St[e.kind]})</em></b>${Pt(e.rel)}</div>${CHEV}</div>`,
+                `<div class="row" data-pp="${t}"><i class="pf" data-i="${t}"></i><div class="t"><b>${e.first} ${e.last} <em>(${e.jailed ? FL_I18N.L("SERIAL_KILLER_IN_PRISON_WITH_YOU") : St[e.kind]})</em></b>${Pt(e.rel)}</div>${CHEV}</div>`,
             )
             .join("")
-        : `<div class="row dis"><img src="${a("270d-fe0f")}"><div class="t"><b>No pen pals yet</b><span>Write back to someone</span></div></div>`)),
+        : `<div class="row dis"><img src="${a("270d-fe0f")}"><div class="t"><b>${FL_I18N.L("SERIAL_KILLER_NO_PEN_PALS_YET")}</b><span>${FL_I18N.L("SERIAL_KILLER_WRITE_BACK_TO_SOMEONE")}</span></div></div>`)),
       sList.querySelectorAll("i.pf").forEach((e) => {
         const o = t[+e.dataset.i];
         e.replaceWith(npcFace(o.look, o.g, d(o), o.rel < 25 ? "sad" : "happy", "face"));
@@ -4311,7 +4311,7 @@
                   t.includes(e) && t.splice(t.indexOf(e), 1);
                 };
                 jCard({
-                  tag: "Letter",
+                  tag: FL_I18N.L("CRIME_AND_LETTER"),
                   person: {
                     name: `${e.first} ${e.last}`,
                     look: e.look,
@@ -4324,38 +4324,38 @@
                   close: !0,
                   lead: `"${e.text}"<br><br>- ${e.first}`,
                   rows: [
-                    ["From", `${e.first} ${e.last}, ${d(e)}`],
-                    ["Occupation", e.job],
-                    ["City", e.city],
+                    [FL_I18N.L("SERIAL_KILLER_FROM"), `${e.first} ${e.last}, ${d(e)}`],
+                    [FL_I18N.L("GAME_HTML_OCCUPATION"), e.job],
+                    [FL_I18N.L("MENUS_AND_CITY"), e.city],
                   ],
                   choices: [
                     [
-                      "Write back",
+                      FL_I18N.L("MILEV_RANGERS_WRITE_BACK"),
                       () => {
                         t();
                         const o = { ...e, rel: rint(...It[e.kind]), letters: 2, did: {} };
                         delete o.text,
                           At().push(o),
-                          say(`I wrote back to ${e.first} ${e.last}, who sent me a letter in prison.`),
+                          say(FL_I18N.L("SERIAL_KILLER_I_WROTE_BACK_TO_WHO", { FIRST: e.first, LAST: e.last })),
                           Nt(
-                            "Pen Pal",
-                            `You wrote back to ${e.first}. ${"hate" === e.kind ? "You're not sure why." : ("m" === e.g ? "He" : "She") + "'s going to be thrilled."}`,
+                            FL_I18N.L("KID_SOCIAL_PEN_PAL"),
+                            FL_I18N.L("SERIAL_KILLER_YOU_WROTE_BACK_TO", { FIRST: e.first, VALUE: "hate" === e.kind ? FL_I18N.L("SERIAL_KILLER_YOU_RE_NOT_SURE_WHY") : ("m" === e.g ? "He" : "She") + FL_I18N.L("SERIAL_KILLER_S_GOING_TO_BE_THRILLED") }),
                             Pt(o.rel),
                           );
                       },
                     ],
                     [
-                      "Ignore it",
+                      FL_I18N.L("MILEV_GENERAL_IGNORE_IT"),
                       () => {
-                        t(), say(`I ignored a letter from ${e.first} ${e.last}.`), jt();
+                        t(), say(FL_I18N.L("SERIAL_KILLER_I_IGNORED_A_LETTER_FROM", { FIRST: e.first, LAST: e.last })), jt();
                       },
                     ],
                     [
-                      "Tear it up",
+                      FL_I18N.L("FAMILY_DRAMA_TEAR_IT_UP"),
                       () => {
                         t(),
                           (state.prison.respect = clamp(state.prison.respect + 1)),
-                          say(`I tore up a letter from ${e.first} ${e.last} in front of my cellmate.`),
+                          say(FL_I18N.L("SERIAL_KILLER_I_TORE_UP_A_LETTER", { FIRST: e.first, LAST: e.last })),
                           jt();
                       },
                     ],
@@ -4374,29 +4374,29 @@
   function Et(t) {
     (Bt = () => Et(t)),
       screen.classList.add("open"),
-      (sTitle.textContent = "PEN PAL"),
+      (sTitle.textContent = FL_I18N.L("SERIAL_KILLER_PEN_PAL")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => Ft());
     const o = (e) => t.did[e] === state.age,
       n = (e, t, a, n, r = !1) =>
-        V(`data-pa="${e}"`, t, a, o(e) ? "Already done this year" : n, DOTS, o(e) || r);
+        V(`data-pa="${e}"`, t, a, o(e) ? FL_I18N.L("SERIAL_KILLER_ALREADY_DONE_THIS_YEAR") : n, DOTS, o(e) || r);
     (sList.innerHTML =
-      `<div class="row" data-pa="profile" style="height:auto;min-height:76px;padding-top:8px;padding-bottom:8px"><i class="pf"></i><div class="t"><b>${t.first} ${t.last} <em>(Age ${d(t)})</em></b><span>${t.jailed ? "In prison with you" : `${t.job} from ${t.city}`}</span>${Pt(t.rel)}</div>${DOTS}</div><div class="sec">Write To Them</div>` +
+      `<div class="row" data-pa="profile" style="height:auto;min-height:76px;padding-top:8px;padding-bottom:8px"><i class="pf"></i><div class="t"><b>${t.first} ${t.last} <em>(Age ${d(t)})</em></b><span>${t.jailed ? FL_I18N.L("SERIAL_KILLER_IN_PRISON_WITH_YOU") : FL_I18N.L("SERIAL_KILLER_FROM_2", { JOB: t.job, CITY: t.city })}</span>${Pt(t.rel)}</div>${DOTS}</div><div class="sec">${FL_I18N.L("SERIAL_KILLER_WRITE_TO_THEM")}</div>` +
       (t.jailed
-        ? `<div class="row dis"><img src="prison/yard.png"><div class="t"><b>Locked up</b><span>${t.first} is in here with you now. Find ${"m" === t.g ? "him" : "her"} in the Prison Yard.</span></div></div>`
-        : n("talk", a("1f4ac"), "Talk", "Write about anything") +
-          n("compliment", a("1f60d"), "Compliment", "Say something nice") +
-          n("manip", a("1f3ad"), "Manipulate", "Make them need you") +
-          n("money", a("1f4b5"), "Ask for Money", "Have them put money on your books") +
+        ? `<div class="row dis"><img src="prison/yard.png"><div class="t"><b>${FL_I18N.L("SERIAL_KILLER_LOCKED_UP")}</b><span>${FL_I18N.L("SERIAL_KILLER_IS_IN_HERE_WITH_YOU", { FIRST: t.first, VALUE: "m" === t.g ? "him" : "her" })}</span></div></div>`
+        : n("talk", a("1f4ac"), FL_I18N.L("WARD_TALK"), FL_I18N.L("SERIAL_KILLER_WRITE_ABOUT_ANYTHING")) +
+          n("compliment", a("1f60d"), FL_I18N.L("COWORKER_EVENTS_COMPLIMENT"), FL_I18N.L("SERIAL_KILLER_SAY_SOMETHING_NICE")) +
+          n("manip", a("1f3ad"), FL_I18N.L("SERIAL_KILLER_MANIPULATE"), FL_I18N.L("SERIAL_KILLER_MAKE_THEM_NEED_YOU")) +
+          n("money", a("1f4b5"), FL_I18N.L("RELATIONSHIPS_AND_ASK_FOR_MONEY"), FL_I18N.L("SERIAL_KILLER_HAVE_THEM_PUT_MONEY_ON")) +
           n(
             "break",
             a("1f6aa"),
-            "Break Out",
-            t.rel >= 85 ? "Convince them to break you out" : "They need to trust you completely first",
+            FL_I18N.L("SERIAL_KILLER_BREAK_OUT"),
+            t.rel >= 85 ? FL_I18N.L("SERIAL_KILLER_CONVINCE_THEM_TO_BREAK_YOU") : FL_I18N.L("SERIAL_KILLER_THEY_NEED_TO_TRUST_YOU"),
             t.rel < 85,
           ) +
-          V('data-pa="stop"', a("1f6ab"), "Stop Writing", "Cut them off"))),
+          V('data-pa="stop"', a("1f6ab"), FL_I18N.L("SERIAL_KILLER_STOP_WRITING"), FL_I18N.L("SERIAL_KILLER_CUT_THEM_OFF")))),
       sList
         .querySelector("i.pf")
         .replaceWith(npcFace(t.look, t.g, d(t), t.rel < 25 ? "sad" : "happy", "face")),
@@ -4405,20 +4405,20 @@
       profile: () =>
         (function (e) {
           jCard({
-            tag: "Pen Pal",
+            tag: FL_I18N.L("KID_SOCIAL_PEN_PAL"),
             person: { name: `${e.first} ${e.last}`, look: e.look, g: e.g, age: d(e), mood: "happy" },
             iconSrc: a("1f48c"),
             title: `${e.first} ${e.last}`,
             close: !0,
             rows: [
-              ["Age", d(e)],
-              ["Gender", "m" === e.g ? "Male" : "Female"],
-              ["Occupation", e.job],
-              ["City", e.city],
-              ["Wrote To You As", St[e.kind]],
-              ["Letters Exchanged", e.letters],
+              [FL_I18N.L("GAME_HTML_AGE"), d(e)],
+              [FL_I18N.L("WAR_AND_GENDER_2"), "m" === e.g ? FL_I18N.L("WAR_AND_MALE") : FL_I18N.L("WAR_AND_FEMALE")],
+              [FL_I18N.L("GAME_HTML_OCCUPATION"), e.job],
+              [FL_I18N.L("MENUS_AND_CITY"), e.city],
+              [FL_I18N.L("SERIAL_KILLER_WROTE_TO_YOU_AS"), St[e.kind]],
+              [FL_I18N.L("SERIAL_KILLER_LETTERS_EXCHANGED"), e.letters],
             ],
-            bars: [["Relationship", e.rel]],
+            bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), e.rel]],
           });
         })(t),
       talk: () =>
@@ -4426,10 +4426,10 @@
           Dt(e, "talk");
           const t = rint(2, 8);
           (e.rel = clamp(e.rel + t)),
-            say(`I wrote to ${e.first} about ${any(Yt)}.`),
+            say(FL_I18N.L("SERIAL_KILLER_I_WROTE_TO_ABOUT", { FIRST: e.first, ANY: any(Yt) })),
             Nt(
-              "Letter",
-              `You wrote ${e.first} a long letter about ${any(Yt)}. ${"m" === e.g ? "He" : "She"} wrote back within a week.`,
+              FL_I18N.L("CRIME_AND_LETTER"),
+              FL_I18N.L("SERIAL_KILLER_YOU_WROTE_A_LONG_LETTER", { FIRST: e.first, ANY: any(Yt), VALUE: "m" === e.g ? "He" : "She" }),
               Pt(e.rel),
             );
         })(t),
@@ -4438,9 +4438,9 @@
           if ((Dt(e, "compliment"), chance(0.8)))
             return (
               (e.rel = clamp(e.rel + rint(4, 10))),
-              say(`I complimented my pen pal, ${e.first}.`),
+              say(FL_I18N.L("SERIAL_KILLER_I_COMPLIMENTED_MY_PEN_PAL", { FIRST: e.first })),
               Nt(
-                "Compliment",
+                FL_I18N.L("COWORKER_EVENTS_COMPLIMENT"),
                 any([
                   "{n} said nobody has ever said anything that nice to them.",
                   "{n} framed your letter.",
@@ -4450,8 +4450,8 @@
               )
             );
           (e.rel = clamp(e.rel - rint(2, 6))),
-            say(`My compliment to ${e.first} came out creepy.`),
-            Nt("Creepy", `${e.first} said your compliment was "a little intense."`, Pt(e.rel));
+            say(FL_I18N.L("SERIAL_KILLER_MY_COMPLIMENT_TO_CAME_OUT", { FIRST: e.first })),
+            Nt(FL_I18N.L("SERIAL_KILLER_CREEPY"), FL_I18N.L("SERIAL_KILLER_SAID_YOUR_COMPLIMENT_WAS_A", { FIRST: e.first }), Pt(e.rel));
         })(t),
       manip: () =>
         (function (e) {
@@ -4459,9 +4459,9 @@
             const t = rint(10, 20);
             return (
               (e.rel = clamp(e.rel + t)),
-              say(`I manipulated my pen pal, ${e.first}.`),
+              say(FL_I18N.L("SERIAL_KILLER_I_MANIPULATED_MY_PEN_PAL", { FIRST: e.first })),
               Nt(
-                "Wrapped around your finger",
+                FL_I18N.L("SERIAL_KILLER_WRAPPED_AROUND_YOUR_FINGER"),
                 any([
                   "You told {n} they're the only person who truly understands you. They believe it.",
                   "You made {n} feel guilty for not writing more. Now they write every day.",
@@ -4475,10 +4475,10 @@
           if (chance(0.3))
             return (
               At().splice(At().indexOf(e), 1),
-              say(`${e.first} saw right through me and stopped writing.`),
+              say(FL_I18N.L("SERIAL_KILLER_SAW_RIGHT_THROUGH_ME_AND", { FIRST: e.first })),
               notice(
-                "Saw through it",
-                `${e.first} saw right through you and stopped writing. ${"m" === e.g ? "He" : "She"} sent your letters to a newspaper.`,
+                FL_I18N.L("SERIAL_KILLER_SAW_THROUGH_IT"),
+                FL_I18N.L("SERIAL_KILLER_SAW_RIGHT_THROUGH_YOU_AND", { FIRST: e.first, VALUE: "m" === e.g ? "He" : "She" }),
                 null,
                 !0,
               ),
@@ -4486,8 +4486,8 @@
               Ft()
             );
           (e.rel = clamp(e.rel - rint(5, 10))),
-            say(`My attempt to manipulate ${e.first} fell flat.`),
-            Nt("Fell flat", `${e.first} didn't take the bait.`, Pt(e.rel));
+            say(FL_I18N.L("SERIAL_KILLER_MY_ATTEMPT_TO_MANIPULATE_FELL", { FIRST: e.first })),
+            Nt(FL_I18N.L("SERIAL_KILLER_FELL_FLAT"), FL_I18N.L("SERIAL_KILLER_DIDN_T_TAKE_THE_BAIT", { FIRST: e.first }), Pt(e.rel));
         })(t),
       money: () =>
         (function (e) {
@@ -4496,15 +4496,15 @@
             return (
               (state.money += t),
               chaChing(),
-              say(`My pen pal, ${e.first}, put ${usd(t)} on my commissary account.`),
-              Nt("Money", `${e.first} put ${usd(t)} on your commissary account.`, Pt(e.rel))
+              say(FL_I18N.L("SERIAL_KILLER_MY_PEN_PAL_PUT_ON", { FIRST: e.first, USD: usd(t) })),
+              Nt(FL_I18N.L("RELATIONSHIPS_AND_MONEY_2"), FL_I18N.L("SERIAL_KILLER_PUT_ON_YOUR_COMMISSARY_ACCOUNT", { FIRST: e.first, USD: usd(t) }), Pt(e.rel))
             );
           }
           (e.rel = clamp(e.rel - rint(3, 8))),
-            say(`${e.first} refused to send me money.`),
+            say(FL_I18N.L("SERIAL_KILLER_REFUSED_TO_SEND_ME_MONEY", { FIRST: e.first })),
             Nt(
-              "No money",
-              `${e.first} said ${"m" === e.g ? "he" : "she"} can't afford it right now.`,
+              FL_I18N.L("MONEY_AND_NO_MONEY"),
+              FL_I18N.L("SERIAL_KILLER_SAID_CAN_T_AFFORD_IT", { FIRST: e.first, VALUE: "m" === e.g ? "he" : "she" }),
               Pt(e.rel),
             );
         })(t),
@@ -4513,16 +4513,16 @@
           const o = state.prison,
             n = s(t.g);
           jCard({
-            tag: "Break Out",
+            tag: FL_I18N.L("SERIAL_KILLER_BREAK_OUT"),
             iconSrc: a("1f6aa"),
-            title: "Break Out",
+            title: FL_I18N.L("SERIAL_KILLER_BREAK_OUT"),
             person: { name: `${t.first} ${t.last}`, look: t.look, g: t.g, age: d(t), mood: "happy" },
             close: !0,
-            lead: `${t.first} would do anything for you. You're thinking about asking ${n.him} to help you escape.<br><br>If this goes wrong, you'll get a lot more time, and ${t.first} will end up in prison too.`,
-            bars: [["Relationship", t.rel]],
+            lead: `${FL_I18N.L("SERIAL_KILLER_WOULD_DO_ANYTHING_FOR_YOU", { FIRST: t.first, HIM: n.him })}<br><br>${FL_I18N.L("SERIAL_KILLER_IF_THIS_GOES_WRONG_YOU", { FIRST: t.first })}`,
+            bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), t.rel]],
             choices: [
               [
-                "Ask them to break you out",
+                FL_I18N.L("SERIAL_KILLER_ASK_THEM_TO_BREAK_YOU"),
                 () => {
                   if (
                     ((t.did.break = state.age),
@@ -4530,18 +4530,18 @@
                     chance(0.1 + t.rel / 1e3 + state.stats.Smarts / 1500))
                   )
                     return (
-                      say(`My pen pal, ${t.first} ${t.last}, broke me out of ${o.name}!`),
+                      say(FL_I18N.L("SERIAL_KILLER_MY_PEN_PAL_BROKE_ME", { FIRST: t.first, LAST: t.last, NAME: o.name })),
                       (e().notice = 100),
                       W(15),
                       (e().fugitive = !0),
                       At().splice(At().indexOf(t), 1),
                       notice(
-                        "Broken out",
-                        `${any(Rt).replace(/\{n\}/g, t.first)}<br><br>You're free, and every cop in the country is looking for you.`,
+                        FL_I18N.L("SERIAL_KILLER_BROKEN_OUT"),
+                        `${any(Rt).replace(/\{n\}/g, t.first)}<br><br>${FL_I18N.L("SERIAL_KILLER_YOU_RE_FREE_AND_EVERY")}`,
                         () =>
                           release(
-                            `I escaped from ${o.name} with help from my pen pal, ${t.first}.`,
-                            "Escaped!",
+                            FL_I18N.L("SERIAL_KILLER_I_ESCAPED_FROM_WITH_HELP", { NAME: o.name, FIRST: t.first }),
+                            FL_I18N.L("CRIME_AND_ESCAPED"),
                           ),
                         !0,
                       )
@@ -4562,32 +4562,32 @@
                       respect: rint(10, 30),
                       sexuality: any(SEXUALITIES),
                       gang: null,
-                      crime: "Aiding a prison escape",
+                      crime: FL_I18N.L("SERIAL_KILLER_AIDING_A_PRISON_ESCAPE"),
                       penpal: !0,
                     }),
                     say(
-                      `My escape plan with ${t.first} ${t.last} failed. We were both caught, and I got ${o.death ? "sent back to death row" : `${a} more years`}.`,
+                      FL_I18N.L("SERIAL_KILLER_MY_ESCAPE_PLAN_WITH_FAILED", { FIRST: t.first, LAST: t.last, VALUE: o.death ? FL_I18N.L("SERIAL_KILLER_SENT_BACK_TO_DEATH_ROW") : FL_I18N.L("SERIAL_KILLER_MORE_YEARS", { A: a }) }),
                     ),
-                    crimeSnd("Cops"),
+                    crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")),
                     notice(
-                      "Caught",
-                      `${any(Wt).replace(/\{n\}/g, t.first)}<br><br>${o.death ? "You were dragged back to death row." : `${a} years were added to your sentence.`} ${t.first} was arrested for helping you and is now locked up in the same prison.`,
+                      FL_I18N.L("MY_JOB_CAUGHT"),
+                      `${any(Wt).replace(/\{n\}/g, t.first)}<br><br>${FL_I18N.L("SERIAL_KILLER_WAS_ARRESTED_FOR_HELPING_YOU", { L: o.death ? FL_I18N.L("SERIAL_KILLER_YOU_WERE_DRAGGED_BACK_TO") : FL_I18N.L("SERIAL_KILLER_YEARS_WERE_ADDED_TO_YOUR", { A: a }), FIRST: t.first })}`,
                       () => {
                         (Bt = null), openPrison();
                       },
                       !0,
-                      b("Behavior", o.behavior),
+                      b(FL_I18N.L("CRIME_AND_BEHAVIOR"), o.behavior),
                     );
                 },
               ],
-              ["Not yet", () => {}],
+              [FL_I18N.L("ACCOUNT_MARKET_NOT_YET"), () => {}],
             ],
           });
         })(t),
       stop: () => {
         At().splice(At().indexOf(t), 1),
-          say(`I stopped writing to ${t.first} ${t.last}.`),
-          notice("Stopped writing", `You stopped answering ${t.first}'s letters.`, null, !0),
+          say(FL_I18N.L("SERIAL_KILLER_I_STOPPED_WRITING_TO", { FIRST: t.first, LAST: t.last })),
+          notice(FL_I18N.L("SERIAL_KILLER_STOPPED_WRITING"), FL_I18N.L("SERIAL_KILLER_YOU_STOPPED_ANSWERING_S_LETTERS", { FIRST: t.first }), null, !0),
           Ft();
       },
     };
@@ -4619,32 +4619,32 @@
       "{n} got a job in the prison kitchen and smuggled you out in a food delivery truck.",
     ];
   const Ot = [
-      ["self", "Self-Portrait", 450, "A pencil portrait of yourself, staring straight ahead."],
-      ["victim", "Portrait of a Victim", 1100, "A soft, detailed drawing of someone you killed."],
-      ["clown", "Clown Painting", 900, "A smiling clown. Something is wrong with its eyes."],
-      ["cell", "Your Cell", 250, "The four walls you stare at every day."],
-      ["skull", "Skull", 350, "A skull, shaded with a contraband pencil."],
-      ["chair", "The Electric Chair", 600, "The chair, drawn from memory."],
-      ["flower", "A Flower", 150, "A single rose. Nobody expects this from you."],
-      ["weapon", "Your Weapon", 950, "Your signature weapon, drawn in loving detail."],
-      ["fan", "Portrait of a Fan", 400, "One of your pen pals, drawn from the photo they sent."],
+      ["self", "Self-Portrait", 450, FL_I18N.L("SERIAL_KILLER_A_PENCIL_PORTRAIT_OF_YOURSELF")],
+      ["victim", FL_I18N.L("SERIAL_KILLER_PORTRAIT_OF_A_VICTIM"), 1100, FL_I18N.L("SERIAL_KILLER_A_SOFT_DETAILED_DRAWING_OF")],
+      ["clown", FL_I18N.L("SERIAL_KILLER_CLOWN_PAINTING"), 900, FL_I18N.L("SERIAL_KILLER_A_SMILING_CLOWN_SOMETHING_IS")],
+      ["cell", FL_I18N.L("SERIAL_KILLER_YOUR_CELL"), 250, FL_I18N.L("SERIAL_KILLER_THE_FOUR_WALLS_YOU_STARE")],
+      ["skull", FL_I18N.L("SERIAL_KILLER_SKULL"), 350, FL_I18N.L("SERIAL_KILLER_A_SKULL_SHADED_WITH_A")],
+      ["chair", FL_I18N.L("SERIAL_KILLER_THE_ELECTRIC_CHAIR"), 600, FL_I18N.L("SERIAL_KILLER_THE_CHAIR_DRAWN_FROM_MEMORY")],
+      ["flower", FL_I18N.L("SERIAL_KILLER_A_FLOWER"), 150, FL_I18N.L("SERIAL_KILLER_A_SINGLE_ROSE_NOBODY_EXPECTS")],
+      ["weapon", FL_I18N.L("SERIAL_KILLER_YOUR_WEAPON"), 950, FL_I18N.L("SERIAL_KILLER_YOUR_SIGNATURE_WEAPON_DRAWN_IN")],
+      ["fan", FL_I18N.L("SERIAL_KILLER_PORTRAIT_OF_A_FAN"), 400, FL_I18N.L("SERIAL_KILLER_ONE_OF_YOUR_PEN_PALS")],
       [
         "map",
-        "Mysterious Map",
+        FL_I18N.L("SERIAL_KILLER_MYSTERIOUS_MAP"),
         2200,
-        "A hand-drawn map with an X on it. People will wonder what's buried there.",
+        FL_I18N.L("SERIAL_KILLER_A_HAND_DRAWN_MAP_WITH"),
       ],
-      ["scene", "Crime Scene Sketch", 1500, "A quiet room. Nobody knows which one."],
-      ["abstract", "Abstract Art", 200, "Red scribbles. Lots of red scribbles."],
+      ["scene", FL_I18N.L("SERIAL_KILLER_CRIME_SCENE_SKETCH"), 1500, FL_I18N.L("SERIAL_KILLER_A_QUIET_ROOM_NOBODY_KNOWS")],
+      ["abstract", FL_I18N.L("SERIAL_KILLER_ABSTRACT_ART"), 200, FL_I18N.L("SERIAL_KILLER_RED_SCRIBBLES_LOTS_OF_RED")],
     ],
     qt = [
-      ["A private collector", 1],
-      ["A true crime superfan", 0.8],
-      ["The Museum of Death", 1.3],
-      ["An anonymous bidder", 1.1],
-      ["An art gallery owner", 1.2],
-      ["A podcast host", 0.9],
-      ["A horror movie director", 1.25],
+      [FL_I18N.L("SMUGGLING_A_PRIVATE_COLLECTOR"), 1],
+      [FL_I18N.L("SERIAL_KILLER_A_TRUE_CRIME_SUPERFAN"), 0.8],
+      [FL_I18N.L("SERIAL_KILLER_THE_MUSEUM_OF_DEATH"), 1.3],
+      [FL_I18N.L("SERIAL_KILLER_AN_ANONYMOUS_BIDDER"), 1.1],
+      [FL_I18N.L("SERIAL_KILLER_AN_ART_GALLERY_OWNER"), 1.2],
+      [FL_I18N.L("SERIAL_KILLER_A_PODCAST_HOST"), 0.9],
+      [FL_I18N.L("SERIAL_KILLER_A_HORROR_MOVIE_DIRECTOR"), 1.25],
     ],
     Gt = (t, o) => {
       const a = e().fame;
@@ -4655,7 +4655,7 @@
     (t.art ||= []),
       (Bt = Kt),
       screen.classList.add("open"),
-      (sTitle.textContent = "DRAWINGS"),
+      (sTitle.textContent = FL_I18N.L("SERIAL_KILLER_DRAWINGS")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => {
@@ -4663,18 +4663,18 @@
       });
     const o = 3 - (t.drew && t.drew.age === state.age ? t.drew.n : 0);
     (sList.innerHTML =
-      `<div class="row" style="height:auto;padding:10px 16px"><img src="${a("1f3a8")}"><div class="t"><span>${e().fame >= 40 ? "Collectors pay a fortune for anything you draw." : e().fame >= 15 ? "People will pay decent money for your art." : "Hardly anyone knows your name. Your art won't sell for much."} You can draw ${o} more this year.</span></div></div>` +
+      `<div class="row" style="height:auto;padding:10px 16px"><img src="${a("1f3a8")}"><div class="t"><span>${FL_I18N.L("SERIAL_KILLER_YOU_CAN_DRAW_MORE_THIS", { L: e().fame >= 40 ? FL_I18N.L("SERIAL_KILLER_COLLECTORS_PAY_A_FORTUNE_FOR") : e().fame >= 15 ? FL_I18N.L("SERIAL_KILLER_PEOPLE_WILL_PAY_DECENT_MONEY") : FL_I18N.L("SERIAL_KILLER_HARDLY_ANYONE_KNOWS_YOUR_NAME"), O: o })}</span></div></div>` +
       (t.art.length
-        ? '<div class="sec">Your Drawings</div>' +
+        ? `<div class="sec">${FL_I18N.L("SERIAL_KILLER_YOUR_DRAWINGS")}</div>` +
           t.art
             .map((e, t) =>
-              V(`data-sa="${t}"`, a("1f5bc-fe0f"), e.t, `Worth about ${usd(Gt(e.base, e.q))}`, DOTS),
+              V(`data-sa="${t}"`, a("1f5bc-fe0f"), e.t, FL_I18N.L("SERIAL_KILLER_WORTH_ABOUT", { USD: usd(Gt(e.base, e.q)) }), DOTS),
             )
             .join("")
         : "") +
-      '<div class="sec">Draw Something</div>' +
+      `<div class="sec">${FL_I18N.L("SERIAL_KILLER_DRAW_SOMETHING")}</div>` +
       Ot.map(([e, t, n, r]) =>
-        V(`data-dw="${e}"`, a("270f-fe0f"), t, o > 0 ? r : "You're out of paper this year", DOTS, o <= 0),
+        V(`data-dw="${e}"`, a("270f-fe0f"), t, o > 0 ? r : FL_I18N.L("SERIAL_KILLER_YOU_RE_OUT_OF_PAPER"), DOTS, o <= 0),
       ).join("")),
       (sList.scrollTop = 0),
       sList.querySelectorAll("[data-dw]").forEach(
@@ -4691,11 +4691,11 @@
                 const n = clamp(rint(25, 75) + Math.round(state.stats.Smarts / 5) + rint(-10, 15));
                 a.art.push({ k: e, t: t, base: o, q: n }),
                   (state.stats.Happiness = clamp(state.stats.Happiness + rint(1, 4))),
-                  say(`I drew ${h(t)} ${t.toLowerCase()} in my cell.`),
+                  say(FL_I18N.L("SERIAL_KILLER_I_DREW_IN_MY_CELL", { H: h(t), TO_LOWER_CASE: t.toLowerCase() })),
                   Nt(
-                    "Drawing",
-                    `You spent days on your ${t.toLowerCase()}. It's ${n >= 80 ? "honestly beautiful" : n >= 50 ? "pretty good" : "rough, but it has something"}.`,
-                    b("Quality", n),
+                    FL_I18N.L("SERIAL_KILLER_DRAWING"),
+                    FL_I18N.L("SERIAL_KILLER_YOU_SPENT_DAYS_ON_YOUR", { TO_LOWER_CASE: t.toLowerCase(), VALUE: n >= 80 ? FL_I18N.L("SERIAL_KILLER_HONESTLY_BEAUTIFUL") : n >= 50 ? FL_I18N.L("SERIAL_KILLER_PRETTY_GOOD") : FL_I18N.L("SERIAL_KILLER_ROUGH_BUT_IT_HAS_SOMETHING") }),
+                    b(FL_I18N.L("HOUSING_CARS_QUALITY"), n),
                   );
               })(Ot.find((t) => t[0] === e.dataset.dw)));
           }),
@@ -4712,19 +4712,19 @@
                   n = Gt(t.base, t.q),
                   r = o.map(([e, t]) => [e, 10 * Math.round((n * t * (0.85 + 0.4 * Math.random())) / 10)]);
                 jCard({
-                  tag: "Art",
+                  tag: FL_I18N.L("KID_EVENTS_ART"),
                   iconSrc: a("1f5bc-fe0f"),
                   title: t.t,
                   close: !0,
-                  lead: `Two buyers want your ${t.t.toLowerCase()}.<br><br>Who will you sell it to?`,
+                  lead: `${FL_I18N.L("SERIAL_KILLER_TWO_BUYERS_WANT_YOUR", { TO_LOWER_CASE: t.t.toLowerCase() })}<br><br>${FL_I18N.L("SERIAL_KILLER_WHO_WILL_YOU_SELL_IT")}`,
                   rows: r.map(([e, t]) => [e, usd(t)]),
                   bars: [
-                    ["Quality", t.q],
-                    ["Your Fame", e().fame, "#e8b500"],
+                    [FL_I18N.L("HOUSING_CARS_QUALITY"), t.q],
+                    [FL_I18N.L("RENTALS_YOUR_FAME"), e().fame, "#e8b500"],
                   ],
                   choices: [
                     ...r.map(([e, o]) => [
-                      `Sell to ${e.replace(/^(A|An|The) /, (e) => e.toLowerCase())}`,
+                      FL_I18N.L("SERIAL_KILLER_SELL_TO", { REPLACE: e.replace(/^(A|An|The) /, (e) => e.toLowerCase()) }),
                       () => {
                         const a = state.prison;
                         a.art.splice(a.art.indexOf(t), 1),
@@ -4732,12 +4732,12 @@
                           chaChing(),
                           W(1),
                           say(
-                            `I sold my ${t.t.toLowerCase()} from prison to ${e.toLowerCase()} for ${usd(o)}.`,
+                            FL_I18N.L("SERIAL_KILLER_I_SOLD_MY_FROM_PRISON", { TO_LOWER_CASE: t.t.toLowerCase(), TO_LOWER_CASE_2: e.toLowerCase(), USD: usd(o) }),
                           ),
-                          Nt("Sold", `${e} bought your ${t.t.toLowerCase()} for ${usd(o)}.`);
+                          Nt(FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"), FL_I18N.L("SERIAL_KILLER_BOUGHT_YOUR_FOR", { E: e, TO_LOWER_CASE: t.t.toLowerCase(), USD: usd(o) }));
                       },
                     ]),
-                    ["Keep it", () => {}],
+                    [FL_I18N.L("FAMILY_EVENTS_KEEP_IT"), () => {}],
                   ],
                 });
               })(state.prison.art[+t.dataset.sa]);
@@ -4755,12 +4755,12 @@
         V(
           'data-skp="letters"',
           a("1f48c"),
-          "Letters",
+          FL_I18N.L("SERIAL_KILLER_LETTERS"),
           n
-            ? `${n} new letter${1 === n ? "" : "s"} from people who know what you did`
-            : `${At().length} pen pal${1 === At().length ? "" : "s"}`,
+            ? FL_I18N.L("SERIAL_KILLER_NEW_LETTER_FROM_PEOPLE_WHO", { N: n, VALUE: 1 === n ? "" : "s" })
+            : FL_I18N.L("SERIAL_KILLER_PEN_PAL_2", { LENGTH: At().length, VALUE: 1 === At().length ? "" : "s" }),
           CHEV,
-        ) + V('data-skp="draw"', a("1f3a8"), "Drawings", "Draw and sell your art", CHEV),
+        ) + V('data-skp="draw"', a("1f3a8"), FL_I18N.L("SERIAL_KILLER_DRAWINGS_2"), FL_I18N.L("SERIAL_KILLER_DRAW_AND_SELL_YOUR_ART"), CHEV),
       i = [...sList.querySelectorAll(".sec")].find((e) => /Activities/.test(e.textContent));
     return (
       i ? i.insertAdjacentHTML("afterend", r) : sList.insertAdjacentHTML("afterbegin", r),
@@ -4774,10 +4774,10 @@
     );
   };
   const Vt = [
-    ["family", "Family"],
-    ["friend", "Friends"],
-    ["lover", "Partners"],
-    ["coworker", "Coworkers"],
+    ["family", FL_I18N.L("KID_EVENTS_FAMILY")],
+    ["friend", FL_I18N.L("KID_EVENTS_FRIENDS")],
+    ["lover", FL_I18N.L("JOBS_AND_PARTNERS")],
+    ["coworker", FL_I18N.L("CARTEL_COWORKERS")],
   ];
   function Ut() {
     e();
@@ -4807,7 +4807,7 @@
               a(
                 "coworker",
                 `${e.first} ${e.last}`,
-                e === n.boss ? "Boss" : "Coworker",
+                e === n.boss ? FL_I18N.L("SERIAL_KILLER_BOSS") : FL_I18N.L("WAR_AND_COWORKER"),
                 e.g,
                 e.look,
                 e.age || 35,
@@ -4819,12 +4819,12 @@
     })();
     (N = Ut),
       screen.classList.add("open"),
-      (sTitle.textContent = "PEOPLE YOU KNOW"),
+      (sTitle.textContent = FL_I18N.L("SERIAL_KILLER_PEOPLE_YOU_KNOW")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => U()),
       (sList.innerHTML =
-        '<div class="row" style="height:auto;padding:10px 16px"><div class="t"><span>They already trust you, and you know their routines. But the police always look at the people closest to a victim first.</span></div></div>' +
+        `<div class="row" style="height:auto;padding:10px 16px"><div class="t"><span>${FL_I18N.L("SERIAL_KILLER_THEY_ALREADY_TRUST_YOU_AND")}</span></div></div>` +
         (t.length
           ? Vt.map(([e, o]) => {
               const a = t.filter((t) => t.kind === e);
@@ -4833,12 +4833,12 @@
                     a
                       .map(
                         (e) =>
-                          `<div class="row" data-kn="${t.indexOf(e)}"><i class="kf" data-i="${t.indexOf(e)}"></i><div class="t"><b>${e.name} <em>(${e.title})</em></b>${sBar("Relationship", e.rel)}</div>${DOTS}</div>`,
+                          `<div class="row" data-kn="${t.indexOf(e)}"><i class="kf" data-i="${t.indexOf(e)}"></i><div class="t"><b>${e.name} <em>(${e.title})</em></b>${sBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), e.rel)}</div>${DOTS}</div>`,
                       )
                       .join("")
                 : "";
             }).join("")
-          : `<div class="row dis"><img src="${o("magnifier")}"><div class="t"><b>Nobody to stalk</b><span>You don't know anyone you aren't already watching</span></div></div>`)),
+          : `<div class="row dis"><img src="${o("magnifier")}"><div class="t"><b>${FL_I18N.L("SERIAL_KILLER_NOBODY_TO_STALK")}</b><span>${FL_I18N.L("SERIAL_KILLER_YOU_DON_T_KNOW_ANYONE")}</span></div></div>`)),
       sList.querySelectorAll("i.kf").forEach((e) => {
         const o = t[+e.dataset.i];
         e.replaceWith(npcFace(o.look, o.g, o.age, o.rel < 25 ? "sad" : "happy", "face"));
@@ -4852,8 +4852,8 @@
                 const a = e();
                 if (a.targets.length >= 5)
                   return notice(
-                    "Too many victims",
-                    "You're already stalking 5 people. Deal with them before you add more.",
+                    FL_I18N.L("SERIAL_KILLER_TOO_MANY_VICTIMS"),
+                    FL_I18N.L("SERIAL_KILLER_YOU_RE_ALREADY_STALKING_5_2"),
                     null,
                     !0,
                   );
@@ -4862,17 +4862,17 @@
                 y({
                   person: { name: t.name, look: t.look, g: t.g, age: t.age, mood: "happy" },
                   iconSrc: o("magnifier"),
-                  title: "Someone You Know",
+                  title: FL_I18N.L("SERIAL_KILLER_SOMEONE_YOU_KNOW"),
                   close: !0,
-                  lead: `You're thinking about adding your ${i}, ${n}, to your list.<br><br>${any(["They would never suspect you.", "You already know where they live, where they go and when they're alone.", "They trust you completely. That's what makes it easy."])}`,
+                  lead: `${FL_I18N.L("SERIAL_KILLER_YOU_RE_THINKING_ABOUT_ADDING", { I: i, N: n })}<br><br>${any([FL_I18N.L("SERIAL_KILLER_THEY_WOULD_NEVER_SUSPECT_YOU"), FL_I18N.L("SERIAL_KILLER_YOU_ALREADY_KNOW_WHERE_THEY"), FL_I18N.L("SERIAL_KILLER_THEY_TRUST_YOU_COMPLETELY_THAT")])}`,
                   rows: [
-                    ["Relationship", t.title],
-                    ["Age", t.age],
+                    [FL_I18N.L("WAR_AND_RELATIONSHIP"), t.title],
+                    [FL_I18N.L("GAME_HTML_AGE"), t.age],
                   ],
-                  bars: [["Their Trust In You", t.rel]],
+                  bars: [[FL_I18N.L("SERIAL_KILLER_THEIR_TRUST_IN_YOU"), t.rel]],
                   choices: [
                     [
-                      "Start stalking them",
+                      FL_I18N.L("SERIAL_KILLER_START_STALKING_THEM"),
                       () => {
                         const e = {
                           first: n,
@@ -4893,15 +4893,15 @@
                           known: { kind: t.kind, name: t.name, title: t.title },
                         };
                         a.targets.push(e),
-                          say(`I started secretly stalking my ${i}, ${t.name}.`),
+                          say(FL_I18N.L("SERIAL_KILLER_I_STARTED_SECRETLY_STALKING_MY", { I: i, NAME: t.name })),
                           F(
-                            "New Victim",
-                            `You've started watching your ${i}, ${n}.<br><br>${t.rel >= 60 ? "They have no idea." : "You two aren't close, so you'll have to be careful."}`,
-                            b("Their Trust", e.trust),
+                            FL_I18N.L("SERIAL_KILLER_NEW_VICTIM"),
+                            `${FL_I18N.L("SERIAL_KILLER_YOU_VE_STARTED_WATCHING_YOUR", { I: i, N: n })}<br><br>${t.rel >= 60 ? FL_I18N.L("SERIAL_KILLER_THEY_HAVE_NO_IDEA") : FL_I18N.L("SERIAL_KILLER_YOU_TWO_AREN_T_CLOSE")}`,
+                            b(FL_I18N.L("SERIAL_KILLER_THEIR_TRUST"), e.trust),
                           );
                       },
                     ],
-                    ["Never mind", () => P()],
+                    [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => P()],
                   ],
                 });
               })(t[+a.dataset.kn]);
@@ -4938,46 +4938,46 @@
         .replace(/\{he\}/g, i.he)
         .replace(/\{him\}/g, i.him)
         .replace(/\{his\}/g, i.his)
-        .replace("He's here", ("f" === state.gender ? "She" : "He") + "'s here"),
+        .replace("He's here", ("f" === state.gender ? FL_I18N.L("LIFE_EVENTS_SHE") : "He") + "'s here"),
       u = (o && o.age) || (null != t.ageAtBirth ? t.ageAtBirth + state.age : 40);
     w("detective"),
       jCard({
-        tag: (o && o.role) || "Relationship",
+        tag: (o && o.role) || FL_I18N.L("WAR_AND_RELATIONSHIP"),
         person: { name: d, look: t.look, g: t.g || t.gender, age: u, mood: "angry" },
         iconSrc: a("1f4de"),
-        title: "Calling the Police",
-        lead: `${h}<br><br>What will you do?`,
-        bars: [["Relationship", 0]],
+        title: FL_I18N.L("SERIAL_KILLER_CALLING_THE_POLICE"),
+        lead: `${h}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+        bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), 0]],
         choices: [
           [
-            "Leave",
+            FL_I18N.L("MILEV_SEALS_LEAVE"),
             () => {
               if (chance(0.5))
                 return (
                   g(rint(8, 14)),
-                  say(`${d} called the police after I showed up.`),
+                  say(FL_I18N.L("SERIAL_KILLER_CALLED_THE_POLICE_AFTER_I_2", { D: d })),
                   !mods.neverCaught && chance(0.15)
                     ? (notice(
-                        "Police",
-                        `${l} called the police, and they arrested you for attempted murder!`,
+                        FL_I18N.L("ACCOUNT_SECURITY_POLICE"),
+                        FL_I18N.L("SERIAL_KILLER_CALLED_THE_POLICE_AND_THEY_2", { L: l }),
                         null,
                         !0,
                       ),
-                      busted("attempted murder"))
+                      busted(FL_I18N.L("CRIME_AND_ATTEMPTED_MURDER")))
                     : notice(
-                        "Police",
-                        `You left, but ${l} called the police anyway. Detectives now have your name.`,
+                        FL_I18N.L("ACCOUNT_SECURITY_POLICE"),
+                        FL_I18N.L("SERIAL_KILLER_YOU_LEFT_BUT_CALLED_THE", { L: l }),
                         n,
                         !0,
-                        b("Notoriety", e().notice, r),
+                        b(FL_I18N.L("CRIME_AND_NOTORIETY"), e().notice, r),
                       )
                 );
-              say(`I left before ${d} could call the police.`),
-                notice("Left", `You left before ${l} could finish dialing.`, n, !0);
+              say(FL_I18N.L("SERIAL_KILLER_I_LEFT_BEFORE_COULD_CALL", { D: d })),
+                notice(FL_I18N.L("CRIME_AND_LEFT"), FL_I18N.L("SERIAL_KILLER_YOU_LEFT_BEFORE_COULD_FINISH", { L: l }), n, !0);
             },
           ],
           [
-            "Kill them",
+            FL_I18N.L("SERIAL_KILLER_KILL_THEM"),
             () => {
               const e = (function (e, t, o) {
                 const a = victims().find((e) => e.name === t);
@@ -4987,7 +4987,7 @@
                     ? {
                         name: t,
                         rel: `your ${((o && o.role) || "partner").toLowerCase()}`,
-                        title: (o && o.role) || "Partner",
+                        title: (o && o.role) || FL_I18N.L("JOBS_PARTNER"),
                         g: e.g,
                         look: e.look,
                         age: loverAge(e),
@@ -5004,7 +5004,7 @@
                     : null)
                 );
               })(t, d, o);
-              if (!e) return notice("Too late", `${l} is gone.`, n, !0);
+              if (!e) return notice(FL_I18N.L("FAMILY_DRAMA_TOO_LATE"), FL_I18N.L("SERIAL_KILLER_IS_GONE", { L: l }), n, !0);
               screen.classList.remove("open"), murderCard([e]);
             },
           ],
@@ -5052,7 +5052,7 @@
           '{n} looked at you for a long time. "Are you in some kind of trouble?" You laughed it off.',
         ],
         [
-          "Look through old family photo albums together",
+          FL_I18N.L("SERIAL_KILLER_LOOK_THROUGH_OLD_FAMILY_PHOTO"),
           "You and {n} spent hours laughing at old photos. {He} keeps one of you on {his} fridge now.",
           "{n} noticed you lingering on a photo a little too long, but shrugged it off.",
         ],
@@ -5067,14 +5067,14 @@
           '{n} raised an eyebrow. "You never ask about that." But {he} answered every question.',
         ],
         [
-          "Promise to visit more often",
+          FL_I18N.L("SERIAL_KILLER_PROMISE_TO_VISIT_MORE_OFTEN"),
           '{n} hugged you at the door. "I\'d love that."',
           '"You always say that," {n} said, but {he} was smiling.',
         ],
       ],
       sibling: [
         [
-          "Bring up an inside joke from when you were kids",
+          FL_I18N.L("SERIAL_KILLER_BRING_UP_AN_INSIDE_JOKE"),
           "You and {n} laughed until you cried. Just like old times.",
           '{n} gave you a weird look, then cracked up anyway. "I forgot about that."',
         ],
@@ -5089,7 +5089,7 @@
           "{n} was suspicious that you volunteered, but {he} let you carry the couch.",
         ],
         [
-          "Settle an old fight",
+          FL_I18N.L("SERIAL_KILLER_SETTLE_AN_OLD_FIGHT"),
           "You apologized for that thing from years ago. {n} hugged you for the first time in years.",
           '"You remember that?" {n} said, confused. But {he} accepted the apology.',
         ],
@@ -5099,7 +5099,7 @@
           "{n} was surprised you took {his} side, but {he} isn't complaining.",
         ],
         [
-          "Plan a sibling trip",
+          FL_I18N.L("SERIAL_KILLER_PLAN_A_SIBLING_TRIP"),
           "{n} loved the idea. You're going camping, just the two of you.",
           '"Since when do you want to hang out with me?" {n} asked, but {he} said yes.',
         ],
@@ -5148,12 +5148,12 @@
       ],
       relative: [
         [
-          "Bring up an old family holiday",
+          FL_I18N.L("SERIAL_KILLER_BRING_UP_AN_OLD_FAMILY"),
           "You and {n} talked about that one holiday for hours. {He} invited you to the next one.",
           "{n} didn't remember it the way you do, but {he} laughed along.",
         ],
         [
-          "Ask about the family tree",
+          FL_I18N.L("SERIAL_KILLER_ASK_ABOUT_THE_FAMILY_TREE"),
           "{n} pulled out old photos and told you every story. {He} loved it.",
           "{n} wondered why you suddenly cared, but kept talking.",
         ],
@@ -5168,7 +5168,7 @@
           '"You didn\'t have to do that," {n} said, a little confused, but grateful.',
         ],
         [
-          "Gossip about the rest of the family",
+          FL_I18N.L("SERIAL_KILLER_GOSSIP_ABOUT_THE_REST_OF"),
           "You and {n} gossiped for hours. You're {his} favorite relative now.",
           '{n} said "I shouldn\'t say this, but..." and kept going.',
         ],
@@ -5190,7 +5190,7 @@
           '{n} read it twice. "This is a little intense... but I love it."',
         ],
         [
-          "Talk about your future together",
+          FL_I18N.L("SERIAL_KILLER_TALK_ABOUT_YOUR_FUTURE_TOGETHER"),
           "{n} lit up talking about the house and the kids you'll have.",
           '{n} was surprised you brought it up, but {he} said "I want that too."',
         ],
@@ -5200,7 +5200,7 @@
           '"Who are you and what did you do with my partner?" {n} joked, then ate two plates.',
         ],
         [
-          "Ask to move in together",
+          FL_I18N.L("SERIAL_KILLER_ASK_TO_MOVE_IN_TOGETHER"),
           "{n} said yes before you even finished asking.",
           '{n} hesitated, then smiled. "Okay. Yeah. Let\'s do it."',
         ],
@@ -5222,7 +5222,7 @@
       ],
       friend: [
         [
-          "Bring up the craziest night you two ever had",
+          FL_I18N.L("SERIAL_KILLER_BRING_UP_THE_CRAZIEST_NIGHT"),
           "You and {n} laughed about that night for an hour. Best friends forever.",
           "{n} remembered it a little differently, but laughed anyway.",
         ],
@@ -5232,7 +5232,7 @@
           "\"You hated my ex, didn't you?\" {n} asked. You didn't deny it. {He} laughed.",
         ],
         [
-          "Plan a weekend trip together",
+          FL_I18N.L("SERIAL_KILLER_PLAN_A_WEEKEND_TRIP_TOGETHER"),
           "{n} is already counting down the days.",
           "{n} was surprised you planned it, but {he}'s in.",
         ],
@@ -5269,7 +5269,7 @@
           "{n} was surprised you offered, but took the day off.",
         ],
         [
-          "Grab lunch together every day",
+          FL_I18N.L("SERIAL_KILLER_GRAB_LUNCH_TOGETHER_EVERY_DAY"),
           "You and {n} are lunch buddies now. {He} tells you everything about {his} life.",
           "{n} wondered why you suddenly want to hang out, but {he} likes the company.",
         ],
@@ -5279,7 +5279,7 @@
           "{n} was suspicious you wanted to help, but {he} was desperate.",
         ],
         [
-          "Complain about the boss together",
+          FL_I18N.L("SERIAL_KILLER_COMPLAIN_ABOUT_THE_BOSS_TOGETHER"),
           "You and {n} bonded over hating the boss. You're on the same team now.",
           "{n} looked around nervously, then agreed with everything you said.",
         ],
@@ -5323,11 +5323,11 @@
       n = a.fugitiveP || {};
     a.fugitive = !1;
     const r = {
-      crime: /escaping prison/.test(n.crime || "") ? n.crime : `${n.crime || "murder"} and escaping prison`,
+      crime: /escaping prison/.test(n.crime || "") ? n.crime : FL_I18N.L("CRIME_AND_AND_ESCAPING_PRISON", { CRIME: n.crime || "murder" }),
       years: n.death ? 99 : Math.min(99, (n.years || 30) + o),
       served: n.served || 0,
-      name: `${any(PRISON_WORDS)} Max Security Prison`,
-      sec: "Maximum",
+      name: FL_I18N.L("SERIAL_KILLER_MAX_SECURITY_PRISON", { ANY: any(PRISON_WORDS) }),
+      sec: FL_I18N.L("CRIME_AND_MAXIMUM"),
       juv: !1,
       behavior: rint(10, 30),
       respect: clamp((n.respect || 90) + 5),
@@ -5337,21 +5337,21 @@
       killer: !0,
       death: n.death ? { age: Math.max(state.age + 1, n.death.age), how: n.death.how } : null,
     };
-    crimeSnd("Cops"),
+    crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")),
       W(8),
-      say("I was captured and sent back to prison."),
+      say(FL_I18N.L("SERIAL_KILLER_I_WAS_CAPTURED_AND_SENT")),
       jCard({
-        tag: "Justice",
+        tag: FL_I18N.L("FERTILITY_AND_JUSTICE"),
         brick: !0,
         iconSrc: "prison/police.png",
-        title: "Captured",
-        lead: `${t}<br><br>${r.death ? "You were sent straight back to death row." : `${o} years were added to your sentence for escaping.`}`,
+        title: FL_I18N.L("SERIAL_KILLER_CAPTURED"),
+        lead: `${t}<br><br>${r.death ? FL_I18N.L("SERIAL_KILLER_YOU_WERE_SENT_STRAIGHT_BACK") : FL_I18N.L("SERIAL_KILLER_YEARS_WERE_ADDED_TO_YOUR_2", { O: o })}`,
         rows: [
           [
-            "Sentence",
-            r.death ? `Death (${r.death.how})` : r.years >= 99 ? "Life without parole" : yrs(r.years),
+            FL_I18N.L("CRIME_AND_SENTENCE"),
+            r.death ? FL_I18N.L("CRIME_AND_DEATH_2", { HOW: r.death.how }) : r.years >= 99 ? FL_I18N.L("SERIAL_KILLER_LIFE_WITHOUT_PAROLE") : yrs(r.years),
           ],
-          ["Prison", r.name],
+          [FL_I18N.L("CRIME_AND_PRISON"), r.name],
         ],
         ok: () => goToPrison(r),
       });
@@ -5361,8 +5361,8 @@
     (o.evaded = (o.evaded || 0) + 1),
       W(4),
       g(-rint(2, 6)),
-      say("I escaped the police again. I'm still on the run."),
-      notice("Still Free", `${t}<br><br>You're still on the run.`, null, !0, b("Notoriety", o.notice, r));
+      say(FL_I18N.L("SERIAL_KILLER_I_ESCAPED_THE_POLICE_AGAIN")),
+      notice(FL_I18N.L("SERIAL_KILLER_STILL_FREE"), `${t}<br><br>${FL_I18N.L("SERIAL_KILLER_YOU_RE_STILL_ON_THE")}`, null, !0, b(FL_I18N.L("CRIME_AND_NOTORIETY"), o.notice, r));
   }
   release = function (t, o) {
     const a = state.prison,
@@ -5382,305 +5382,305 @@
       () =>
         chance(t)
           ? (function (e, t) {
-              crimeSnd("Gunshot"),
-                setTimeout(() => crimeSnd("Gunshot"), 350),
+              crimeSnd(FL_I18N.L("WAR_AND_GUNSHOT")),
+                setTimeout(() => crimeSnd(FL_I18N.L("WAR_AND_GUNSHOT")), 350),
                 hurt(),
-                say(`I was shot and killed by ${t} while on the run.`),
-                notice("Shot", `${e}`, () => die(`being shot by ${t} while on the run`), !0);
+                say(FL_I18N.L("SERIAL_KILLER_I_WAS_SHOT_AND_KILLED", { T: t })),
+                notice(FL_I18N.L("BASKETBALL_SHOT"), `${e}`, () => die(FL_I18N.L("SERIAL_KILLER_BEING_SHOT_BY_WHILE_ON", { T: t })), !0);
             })(a, n)
           : chance(0.4)
             ? no(o)
-            : void ao(`${o.split(".")[0]}. But they caught you a few blocks away.`, rint(20, 35)),
+            : void ao(FL_I18N.L("SERIAL_KILLER_BUT_THEY_CAUGHT_YOU_A", { SPLIT: o.split(".")[0] }), rint(20, 35)),
     ],
     so = (e, t) => [e, () => ao(t, rint(5, 10))],
     lo = [
       () => ({
-        t: "SWAT Team",
+        t: FL_I18N.L("SERIAL_KILLER_SWAT_TEAM"),
         ico: a("1f6a8"),
-        lead: 'You hear boots on the stairs. Then a voice outside your apartment door: "SWAT! Open the door!"',
+        lead: FL_I18N.L("SERIAL_KILLER_YOU_HEAR_BOOTS_ON_THE"),
         c: [
           ro(
-            "Climb out the bathroom window",
+            FL_I18N.L("SERIAL_KILLER_CLIMB_OUT_THE_BATHROOM_WINDOW"),
             0.35,
-            "You squeezed through the bathroom window and dropped onto a dumpster in the alley.",
-            "A SWAT officer was waiting under the window.",
+            FL_I18N.L("SERIAL_KILLER_YOU_SQUEEZED_THROUGH_THE_BATHROOM"),
+            FL_I18N.L("SERIAL_KILLER_A_SWAT_OFFICER_WAS_WAITING"),
           ),
           io(
-            "Barricade the door and fight",
+            FL_I18N.L("SERIAL_KILLER_BARRICADE_THE_DOOR_AND_FIGHT"),
             0.7,
-            "You held them off long enough to slip out the fire escape.",
-            "The door exploded inward. The SWAT team opened fire.",
-            "a SWAT team",
+            FL_I18N.L("SERIAL_KILLER_YOU_HELD_THEM_OFF_LONG"),
+            FL_I18N.L("SERIAL_KILLER_THE_DOOR_EXPLODED_INWARD_THE"),
+            FL_I18N.L("SERIAL_KILLER_A_SWAT_TEAM"),
           ),
           ro(
-            "Hide in the ceiling",
+            FL_I18N.L("SERIAL_KILLER_HIDE_IN_THE_CEILING"),
             0.25,
-            "You hid above the ceiling tiles for six hours. They never looked up.",
-            "A K9 dog started barking at the ceiling.",
+            FL_I18N.L("SERIAL_KILLER_YOU_HID_ABOVE_THE_CEILING"),
+            FL_I18N.L("SERIAL_KILLER_A_K9_DOG_STARTED_BARKING"),
           ),
           so(
-            "Open the door with your hands up",
-            "You opened the door with your hands up. Twenty rifles were pointed at your chest.",
+            FL_I18N.L("SERIAL_KILLER_OPEN_THE_DOOR_WITH_YOUR"),
+            FL_I18N.L("SERIAL_KILLER_YOU_OPENED_THE_DOOR_WITH"),
           ),
         ],
       }),
       () => ({
-        t: "Checkpoint",
+        t: FL_I18N.L("SERIAL_KILLER_CHECKPOINT"),
         ico: a("1f697"),
-        lead: "You turn a corner and there's a police roadblock ahead. Every car is being searched.",
+        lead: FL_I18N.L("SERIAL_KILLER_YOU_TURN_A_CORNER_AND"),
         c: [
           ro(
-            "Make a U-turn",
+            FL_I18N.L("SERIAL_KILLER_MAKE_A_U_TURN"),
             0.45,
-            "You whipped the car around and disappeared down a side road.",
-            "Three patrol cars boxed you in before you finished turning.",
+            FL_I18N.L("SERIAL_KILLER_YOU_WHIPPED_THE_CAR_AROUND"),
+            FL_I18N.L("SERIAL_KILLER_THREE_PATROL_CARS_BOXED_YOU"),
           ),
           io(
-            "Floor it through the barricade",
+            FL_I18N.L("SERIAL_KILLER_FLOOR_IT_THROUGH_THE_BARRICADE"),
             0.55,
-            "You smashed through the barricade and lost them on the highway.",
-            "Officers opened fire on your windshield.",
-            "police at a roadblock",
+            FL_I18N.L("SERIAL_KILLER_YOU_SMASHED_THROUGH_THE_BARRICADE"),
+            FL_I18N.L("SERIAL_KILLER_OFFICERS_OPENED_FIRE_ON_YOUR"),
+            FL_I18N.L("SERIAL_KILLER_POLICE_AT_A_ROADBLOCK"),
           ),
           ro(
-            "Bluff your way through",
+            FL_I18N.L("SERIAL_KILLER_BLUFF_YOUR_WAY_THROUGH"),
             0.3,
-            "You smiled, showed a fake ID, and the officer waved you through.",
-            "The officer looked at your face, then at the poster taped to the barricade.",
+            FL_I18N.L("SERIAL_KILLER_YOU_SMILED_SHOWED_A_FAKE"),
+            FL_I18N.L("SERIAL_KILLER_THE_OFFICER_LOOKED_AT_YOUR"),
           ),
-          so("Pull over and surrender", "You pulled over and put your hands on the steering wheel."),
+          so(FL_I18N.L("SERIAL_KILLER_PULL_OVER_AND_SURRENDER"), FL_I18N.L("SERIAL_KILLER_YOU_PULLED_OVER_AND_PUT")),
         ],
       }),
       () => ({
-        t: "U.S. Marshals",
+        t: FL_I18N.L("SERIAL_KILLER_U_S_MARSHALS"),
         ico: o("detective"),
-        lead: "You're eating at a diner when two men in windbreakers sit down at the counter. The backs of their jackets say U.S. MARSHALS.",
+        lead: FL_I18N.L("SERIAL_KILLER_YOU_RE_EATING_AT_A"),
         c: [
           ro(
-            "Slip out through the kitchen",
+            FL_I18N.L("SERIAL_KILLER_SLIP_OUT_THROUGH_THE_KITCHEN"),
             0.45,
-            "You walked through the kitchen like you worked there and out the back door.",
-            "A third marshal was waiting by the back door.",
+            FL_I18N.L("SERIAL_KILLER_YOU_WALKED_THROUGH_THE_KITCHEN"),
+            FL_I18N.L("SERIAL_KILLER_A_THIRD_MARSHAL_WAS_WAITING"),
           ),
           io(
-            "Grab a steak knife",
+            FL_I18N.L("SERIAL_KILLER_GRAB_A_STEAK_KNIFE"),
             0.65,
-            "You fought your way out and stole a car from the parking lot.",
-            "Both marshals drew their guns at the same time.",
-            "U.S. Marshals",
+            FL_I18N.L("SERIAL_KILLER_YOU_FOUGHT_YOUR_WAY_OUT"),
+            FL_I18N.L("SERIAL_KILLER_BOTH_MARSHALS_DREW_THEIR_GUNS"),
+            FL_I18N.L("SERIAL_KILLER_U_S_MARSHALS"),
           ),
           ro(
-            "Stay calm and finish your coffee",
+            FL_I18N.L("SERIAL_KILLER_STAY_CALM_AND_FINISH_YOUR"),
             0.4,
-            "They ate their pancakes and left. They never recognized you.",
-            "One of them finished his coffee, stood up, and said your real name.",
+            FL_I18N.L("SERIAL_KILLER_THEY_ATE_THEIR_PANCAKES_AND"),
+            FL_I18N.L("SERIAL_KILLER_ONE_OF_THEM_FINISHED_HIS"),
           ),
           so(
-            "Walk over and give yourself up",
-            'You sat down next to them and said, "I\'m tired." They cuffed you right there at the counter.',
+            FL_I18N.L("SERIAL_KILLER_WALK_OVER_AND_GIVE_YOURSELF"),
+            FL_I18N.L("SERIAL_KILLER_YOU_SAT_DOWN_NEXT_TO"),
           ),
         ],
       }),
       () => ({
-        t: "Helicopter",
+        t: FL_I18N.L("AVATAR_AND_HELICOPTER"),
         ico: a("1f681"),
-        lead: "A police helicopter's spotlight swings across the field you're crossing at night.",
+        lead: FL_I18N.L("SERIAL_KILLER_A_POLICE_HELICOPTER_S_SPOTLIGHT"),
         c: [
           ro(
-            "Run for the tree line",
+            FL_I18N.L("SERIAL_KILLER_RUN_FOR_THE_TREE_LINE"),
             0.4,
-            "You made it into the woods before the spotlight found you.",
-            "The spotlight locked onto you, and the dogs weren't far behind.",
+            FL_I18N.L("SERIAL_KILLER_YOU_MADE_IT_INTO_THE"),
+            FL_I18N.L("SERIAL_KILLER_THE_SPOTLIGHT_LOCKED_ONTO_YOU"),
           ),
           ro(
-            "Lie flat in the tall grass",
+            FL_I18N.L("SERIAL_KILLER_LIE_FLAT_IN_THE_TALL"),
             0.35,
-            "You lay still for two hours. The helicopter gave up.",
-            "The thermal camera saw right through the grass.",
+            FL_I18N.L("SERIAL_KILLER_YOU_LAY_STILL_FOR_TWO"),
+            FL_I18N.L("SERIAL_KILLER_THE_THERMAL_CAMERA_SAW_RIGHT"),
           ),
           io(
-            "Shoot at the helicopter",
+            FL_I18N.L("SERIAL_KILLER_SHOOT_AT_THE_HELICOPTER"),
             0.8,
-            "The helicopter pulled away, and you disappeared into the dark.",
-            "The ground team followed the muzzle flash.",
-            "a police tactical team",
+            FL_I18N.L("SERIAL_KILLER_THE_HELICOPTER_PULLED_AWAY_AND"),
+            FL_I18N.L("SERIAL_KILLER_THE_GROUND_TEAM_FOLLOWED_THE"),
+            FL_I18N.L("SERIAL_KILLER_A_POLICE_TACTICAL_TEAM"),
           ),
-          so("Stand up with your hands raised", "You stood up in the spotlight and raised your hands."),
+          so(FL_I18N.L("SERIAL_KILLER_STAND_UP_WITH_YOUR_HANDS"), FL_I18N.L("SERIAL_KILLER_YOU_STOOD_UP_IN_THE")),
         ],
       }),
       () => ({
-        t: "Motel Raid",
+        t: FL_I18N.L("SERIAL_KILLER_MOTEL_RAID"),
         ico: a("1f6cf-fe0f"),
-        lead: "You're hiding in a cheap motel room. Through the curtains you see police cars pulling into the parking lot with their lights off.",
+        lead: FL_I18N.L("SERIAL_KILLER_YOU_RE_HIDING_IN_A"),
         c: [
           ro(
-            "Sneak out through the room next door",
+            FL_I18N.L("SERIAL_KILLER_SNEAK_OUT_THROUGH_THE_ROOM"),
             0.35,
-            "You broke through the connecting door and walked out of the next room in a bathrobe.",
-            "The room next door was full of officers.",
+            FL_I18N.L("SERIAL_KILLER_YOU_BROKE_THROUGH_THE_CONNECTING"),
+            FL_I18N.L("SERIAL_KILLER_THE_ROOM_NEXT_DOOR_WAS"),
           ),
           io(
-            "Take the motel clerk hostage",
+            FL_I18N.L("SERIAL_KILLER_TAKE_THE_MOTEL_CLERK_HOSTAGE"),
             0.75,
-            "You held the clerk long enough to get to a car.",
-            "A sniper across the street took the shot.",
-            "a police sniper",
+            FL_I18N.L("SERIAL_KILLER_YOU_HELD_THE_CLERK_LONG"),
+            FL_I18N.L("SERIAL_KILLER_A_SNIPER_ACROSS_THE_STREET"),
+            FL_I18N.L("SERIAL_KILLER_A_POLICE_SNIPER"),
           ),
           ro(
-            "Hide in the laundry room",
+            FL_I18N.L("SERIAL_KILLER_HIDE_IN_THE_LAUNDRY_ROOM"),
             0.25,
-            "You hid in a laundry cart until they left.",
-            "A maid screamed when she found you.",
+            FL_I18N.L("SERIAL_KILLER_YOU_HID_IN_A_LAUNDRY"),
+            FL_I18N.L("SERIAL_KILLER_A_MAID_SCREAMED_WHEN_SHE"),
           ),
           so(
-            "Turn on the TV and wait",
-            "You turned on the news, saw your own face, and waited for them to knock.",
+            FL_I18N.L("SERIAL_KILLER_TURN_ON_THE_TV_AND"),
+            FL_I18N.L("SERIAL_KILLER_YOU_TURNED_ON_THE_NEWS"),
           ),
         ],
       }),
       () => ({
-        t: "Border Crossing",
+        t: FL_I18N.L("SERIAL_KILLER_BORDER_CROSSING"),
         ico: o("earth"),
-        lead: "You're in line at the border with a fake passport. The agent is taking a long time with the person in front of you.",
+        lead: FL_I18N.L("SERIAL_KILLER_YOU_RE_IN_LINE_AT"),
         c: [
           ro(
-            "Stay in line and hope",
+            FL_I18N.L("SERIAL_KILLER_STAY_IN_LINE_AND_HOPE"),
             0.35,
-            "The agent stamped your passport without looking up. You're out of the country.",
-            "The agent scanned your face and a red light started flashing.",
+            FL_I18N.L("SERIAL_KILLER_THE_AGENT_STAMPED_YOUR_PASSPORT"),
+            FL_I18N.L("SERIAL_KILLER_THE_AGENT_SCANNED_YOUR_FACE"),
             [15, 25],
           ),
           ro(
-            "Leave the line and try the river",
+            FL_I18N.L("SERIAL_KILLER_LEAVE_THE_LINE_AND_TRY"),
             0.3,
-            "You crossed the river at night and made it to the other side.",
-            "Border patrol found you halfway across.",
+            FL_I18N.L("SERIAL_KILLER_YOU_CROSSED_THE_RIVER_AT"),
+            FL_I18N.L("SERIAL_KILLER_BORDER_PATROL_FOUND_YOU_HALFWAY"),
           ),
           io(
-            "Rush the gate",
+            FL_I18N.L("SERIAL_KILLER_RUSH_THE_GATE"),
             0.8,
-            "You ran the gate and made it across.",
-            "Border agents opened fire.",
-            "border agents",
+            FL_I18N.L("SERIAL_KILLER_YOU_RAN_THE_GATE_AND"),
+            FL_I18N.L("SERIAL_KILLER_BORDER_AGENTS_OPENED_FIRE"),
+            FL_I18N.L("SERIAL_KILLER_BORDER_AGENTS"),
           ),
           so(
-            "Turn yourself in to the agent",
-            'You handed the agent your fake passport and said, "You\'re going to want to call someone."',
+            FL_I18N.L("SERIAL_KILLER_TURN_YOURSELF_IN_TO_THE_2"),
+            FL_I18N.L("SERIAL_KILLER_YOU_HANDED_THE_AGENT_YOUR"),
           ),
         ],
       }),
       () => ({
-        t: "Recognized",
+        t: FL_I18N.L("SERIAL_KILLER_RECOGNIZED"),
         ico: a("1f441-fe0f"),
-        lead: "A cashier at the grocery store keeps glancing from you to her phone. You can see your mugshot on the screen.",
+        lead: FL_I18N.L("SERIAL_KILLER_A_CASHIER_AT_THE_GROCERY"),
         c: [
           ro(
-            "Leave everything and walk out",
+            FL_I18N.L("SERIAL_KILLER_LEAVE_EVERYTHING_AND_WALK_OUT"),
             0.55,
-            "You left your cart and walked out. By the time police arrived, you were gone.",
-            "Police were already pulling into the parking lot.",
+            FL_I18N.L("SERIAL_KILLER_YOU_LEFT_YOUR_CART_AND"),
+            FL_I18N.L("SERIAL_KILLER_POLICE_WERE_ALREADY_PULLING_INTO"),
           ),
           ro(
-            "Pay and act natural",
+            FL_I18N.L("SERIAL_KILLER_PAY_AND_ACT_NATURAL"),
             0.4,
-            "You paid in cash and smiled. She decided she was wrong.",
-            "She called the police the second you walked out.",
+            FL_I18N.L("SERIAL_KILLER_YOU_PAID_IN_CASH_AND"),
+            FL_I18N.L("SERIAL_KILLER_SHE_CALLED_THE_POLICE_THE"),
           ),
           io(
-            "Threaten her",
+            FL_I18N.L("SERIAL_KILLER_THREATEN_HER"),
             0.5,
-            "She was too scared to call. You got away.",
-            "An off-duty cop in line drew his gun.",
-            "an off-duty police officer",
+            FL_I18N.L("SERIAL_KILLER_SHE_WAS_TOO_SCARED_TO"),
+            FL_I18N.L("SERIAL_KILLER_AN_OFF_DUTY_COP_IN"),
+            FL_I18N.L("SERIAL_KILLER_AN_OFF_DUTY_POLICE_OFFICER"),
           ),
-          so("Wait for the police", "You sat down on the curb outside and waited."),
+          so(FL_I18N.L("COUNTERFEIT_WAIT_FOR_THE_POLICE"), FL_I18N.L("SERIAL_KILLER_YOU_SAT_DOWN_ON_THE")),
         ],
       }),
       () => ({
-        t: "K9 Unit",
+        t: FL_I18N.L("SERIAL_KILLER_K9_UNIT"),
         ico: a("1f415"),
-        lead: "You're hiding in the woods when you hear dogs barking. They're getting closer.",
+        lead: FL_I18N.L("SERIAL_KILLER_YOU_RE_HIDING_IN_THE"),
         c: [
           ro(
-            "Run through the creek to lose the scent",
+            FL_I18N.L("SERIAL_KILLER_RUN_THROUGH_THE_CREEK_TO"),
             0.45,
-            "You waded downstream for an hour. The dogs lost your scent.",
-            "The dogs picked up your trail on the other bank.",
+            FL_I18N.L("SERIAL_KILLER_YOU_WADED_DOWNSTREAM_FOR_AN"),
+            FL_I18N.L("SERIAL_KILLER_THE_DOGS_PICKED_UP_YOUR"),
           ),
           ro(
-            "Climb a tree",
+            FL_I18N.L("DANGER_EVENTS_CLIMB_A_TREE"),
             0.3,
-            "The dogs ran right under you. The handlers moved on.",
-            "The dogs circled your tree and wouldn't stop barking.",
+            FL_I18N.L("SERIAL_KILLER_THE_DOGS_RAN_RIGHT_UNDER"),
+            FL_I18N.L("SERIAL_KILLER_THE_DOGS_CIRCLED_YOUR_TREE"),
           ),
           io(
-            "Fight the dogs off",
+            FL_I18N.L("SERIAL_KILLER_FIGHT_THE_DOGS_OFF"),
             0.55,
-            "You fought off the dogs and limped deeper into the woods.",
-            "The handlers caught up and opened fire.",
-            "police K9 handlers",
+            FL_I18N.L("SERIAL_KILLER_YOU_FOUGHT_OFF_THE_DOGS"),
+            FL_I18N.L("SERIAL_KILLER_THE_HANDLERS_CAUGHT_UP_AND"),
+            FL_I18N.L("SERIAL_KILLER_POLICE_K9_HANDLERS"),
           ),
           so(
-            "Come out with your hands up",
-            "You walked out of the woods with your hands up before the dogs reached you.",
+            FL_I18N.L("SERIAL_KILLER_COME_OUT_WITH_YOUR_HANDS"),
+            FL_I18N.L("SERIAL_KILLER_YOU_WALKED_OUT_OF_THE"),
           ),
         ],
       }),
       () => ({
-        t: "Bus Station",
+        t: FL_I18N.L("SERIAL_KILLER_BUS_STATION"),
         ico: a("1f68c"),
-        lead: "You're at a bus station with a one-way ticket. Two transit cops are walking down the line checking faces.",
+        lead: FL_I18N.L("SERIAL_KILLER_YOU_RE_AT_A_BUS"),
         c: [
           ro(
-            "Board early through the back",
+            FL_I18N.L("SERIAL_KILLER_BOARD_EARLY_THROUGH_THE_BACK"),
             0.45,
-            "You slipped onto the bus through the back door. It pulled away with you on it.",
-            "The driver called the cops over.",
+            FL_I18N.L("SERIAL_KILLER_YOU_SLIPPED_ONTO_THE_BUS"),
+            FL_I18N.L("SERIAL_KILLER_THE_DRIVER_CALLED_THE_COPS"),
           ),
           ro(
-            "Hide in the bathroom until they pass",
+            FL_I18N.L("SERIAL_KILLER_HIDE_IN_THE_BATHROOM_UNTIL"),
             0.4,
-            "They checked every face in line but never checked the bathroom.",
-            "One of them kicked open your stall door.",
+            FL_I18N.L("SERIAL_KILLER_THEY_CHECKED_EVERY_FACE_IN"),
+            FL_I18N.L("SERIAL_KILLER_ONE_OF_THEM_KICKED_OPEN"),
           ),
           io(
-            "Make a run for it through the crowd",
+            FL_I18N.L("SERIAL_KILLER_MAKE_A_RUN_FOR_IT"),
             0.5,
-            "You disappeared into the crowd and out the back exit.",
-            "One officer drew his weapon as you ran.",
-            "transit police",
+            FL_I18N.L("SERIAL_KILLER_YOU_DISAPPEARED_INTO_THE_CROWD"),
+            FL_I18N.L("SERIAL_KILLER_ONE_OFFICER_DREW_HIS_WEAPON"),
+            FL_I18N.L("SERIAL_KILLER_TRANSIT_POLICE"),
           ),
-          so("Walk up to the officers", "You walked up to the officers and held out your wrists."),
+          so(FL_I18N.L("SERIAL_KILLER_WALK_UP_TO_THE_OFFICERS"), FL_I18N.L("SERIAL_KILLER_YOU_WALKED_UP_TO_THE")),
         ],
       }),
       () => ({
-        t: "Surrounded",
+        t: FL_I18N.L("SERIAL_KILLER_SURROUNDED"),
         ico: a("1f3e0"),
-        lead: 'You\'re hiding out in a cabin in the woods. You wake up to a voice on a megaphone: "This is the FBI. The cabin is surrounded."',
+        lead: FL_I18N.L("SERIAL_KILLER_YOU_RE_HIDING_OUT_IN"),
         c: [
           ro(
-            "Escape through the root cellar",
+            FL_I18N.L("SERIAL_KILLER_ESCAPE_THROUGH_THE_ROOT_CELLAR"),
             0.3,
-            "The old root cellar had a tunnel to the woods. You were gone before they breached.",
-            "Agents were waiting at the other end of the tunnel.",
+            FL_I18N.L("SERIAL_KILLER_THE_OLD_ROOT_CELLAR_HAD"),
+            FL_I18N.L("SERIAL_KILLER_AGENTS_WERE_WAITING_AT_THE"),
           ),
           io(
-            "Fight it out",
+            FL_I18N.L("MILEV_GREENBERETS_FIGHT_IT_OUT"),
             0.9,
-            "You somehow made it into the woods during the chaos.",
-            "The FBI breached the cabin. It was over in seconds.",
-            "FBI agents",
+            FL_I18N.L("SERIAL_KILLER_YOU_SOMEHOW_MADE_IT_INTO"),
+            FL_I18N.L("SERIAL_KILLER_THE_FBI_BREACHED_THE_CABIN"),
+            FL_I18N.L("SERIAL_KILLER_FBI_AGENTS"),
           ),
           ro(
-            "Set the cabin on fire and run",
+            FL_I18N.L("SERIAL_KILLER_SET_THE_CABIN_ON_FIRE"),
             0.25,
-            "You slipped away in the smoke.",
-            "Agents tackled you as you ran out of the smoke.",
+            FL_I18N.L("SERIAL_KILLER_YOU_SLIPPED_AWAY_IN_THE"),
+            FL_I18N.L("SERIAL_KILLER_AGENTS_TACKLED_YOU_AS_YOU"),
             [20, 35],
           ),
           so(
-            "Walk out with your hands up",
-            "You walked out onto the porch with your hands up. Dozens of agents moved in.",
+            FL_I18N.L("SERIAL_KILLER_WALK_OUT_WITH_YOUR_HANDS"),
+            FL_I18N.L("SERIAL_KILLER_YOU_WALKED_OUT_ONTO_THE"),
           ),
         ],
       }),
@@ -5695,18 +5695,21 @@
     const i = lo[n]();
     w("detective"),
       y({
-        tag: "Manhunt",
+        tag: FL_I18N.L("SERIAL_KILLER_MANHUNT"),
         iconSrc: i.ico,
         title: i.t,
         surprise: !0,
-        lead: `${i.lead}<br><br>What will you do?`,
-        bars: [["Notoriety", t.notice, r]],
+        lead: `${i.lead}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+        bars: [[FL_I18N.L("CRIME_AND_NOTORIETY"), t.notice, r]],
         choices: i.c,
       });
   }
   function uo({ icon: e, title: t, lead: o, label: a, opts: n, def: r = 0, btn: i, onGo: s }) {
     ev.classList.remove("death18"),
-      (ev.innerHTML = `<div class="jcw"><div class="jm-x" id="skX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">Serial Killer</div>\n      <h4><img src="${e}" alt=""><span>${t}</span></h4><div class="lead">${o}</div>\n      <label class="hr-lab">${a}</label><div class="hr-sel"><select id="skSel">${n.map((e, t) => `<option value="${t}"${t === r ? " selected" : ""}>${e}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="skGo">${i}</button></div>`),
+      (ev.innerHTML = `<div class="jcw"><div class="jm-x" id="skX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SERIAL_KILLER_SERIAL_KILLER")}</div>
+      <h4><img src="${e}" alt=""><span>${t}</span></h4><div class="lead">${o}</div>
+      <label class="hr-lab">${a}</label><div class="hr-sel"><select id="skSel">${n.map((e, t) => `<option value="${t}"${t === r ? " selected" : ""}>${e}</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="skGo">${i}</button></div>`),
       (ev.style.overflow = "visible");
     const d = () => {
       evWrap.classList.remove("open"), (ev.style.overflow = "");
@@ -5724,21 +5727,21 @@
     const t = e();
     uo({
       icon: o("dagger"),
-      title: "Signature Style",
-      label: "Pick your signature:",
-      btn: "Make it my signature",
+      title: FL_I18N.L("SERIAL_KILLER_SIGNATURE_STYLE_2"),
+      label: FL_I18N.L("SERIAL_KILLER_PICK_YOUR_SIGNATURE"),
+      btn: FL_I18N.L("SERIAL_KILLER_MAKE_IT_MY_SIGNATURE"),
       def: t.sig ?? 0,
-      lead: "Every great killer has a signature. Using yours makes your kills cleaner and your legend bigger, but it also gives detectives a pattern to follow.",
+      lead: FL_I18N.L("SERIAL_KILLER_EVERY_GREAT_KILLER_HAS_A"),
       opts: Y.map(([e, t]) => `${e} (${t})`),
       onGo: (e) => {
         if (e === t.sig) return;
         const o = null != t.sig;
         (t.sig = e),
           (t.sigUses = o ? Math.floor(t.sigUses / 2) : 0),
-          say(`I made "${Y[e][1]}" my signature killing method.`),
+          say(FL_I18N.L("SERIAL_KILLER_I_MADE_MY_SIGNATURE_KILLING", { Y: Y[e][1] })),
           F(
-            "Signature Style",
-            `Your signature is now ${Y[e][0]} (${Y[e][1].toLowerCase()}).${o ? "<br><br>Switching styles cost you some of your experience." : ""}`,
+            FL_I18N.L("SERIAL_KILLER_SIGNATURE_STYLE_2"),
+            FL_I18N.L("SERIAL_KILLER_YOUR_SIGNATURE_IS_NOW", { Y: Y[e][0], TO_LOWER_CASE: Y[e][1].toLowerCase(), VALUE: o ? "<br><br>Switching styles cost you some of your experience." : "" }),
           );
       },
     });
@@ -5748,69 +5751,69 @@
       o = I.filter((e) => e !== t.nick);
     uo({
       icon: a("270d-fe0f"),
-      title: "Rename",
-      label: "Pick your new nickname:",
-      btn: "Change my nickname",
-      lead: `Your current killer nickname is "${t.nick}".`,
+      title: FL_I18N.L("COUNTERFEIT_RENAME"),
+      label: FL_I18N.L("SERIAL_KILLER_PICK_YOUR_NEW_NICKNAME"),
+      btn: FL_I18N.L("SERIAL_KILLER_CHANGE_MY_NICKNAME"),
+      lead: FL_I18N.L("SERIAL_KILLER_YOUR_CURRENT_KILLER_NICKNAME_IS", { NICK: t.nick }),
       opts: o,
       onGo: (e) => {
         const a = t.nick;
         (t.nick = o[e]),
-          say(`I changed my killer nickname from "${a}" to "${t.nick}".`),
-          F("Rename", `You now call yourself "${t.nick}".`);
+          say(FL_I18N.L("SERIAL_KILLER_I_CHANGED_MY_KILLER_NICKNAME", { A: a, NICK: t.nick })),
+          F(FL_I18N.L("COUNTERFEIT_RENAME"), FL_I18N.L("SERIAL_KILLER_YOU_NOW_CALL_YOURSELF", { NICK: t.nick }));
       },
     });
   }
   function mo() {
     const t = e();
     if (!t.kills)
-      return notice("Give up", "You haven't killed anyone yet. There's nothing to confess.", null, !0);
+      return notice(FL_I18N.L("KID_EVENTS_GIVE_UP"), FL_I18N.L("SERIAL_KILLER_YOU_HAVEN_T_KILLED_ANYONE"), null, !0);
     const o = t.unsolved;
     y({
       iconSrc: a("1f46e"),
-      title: "Give Up",
+      title: FL_I18N.L("DRUGS_GIVE_UP"),
       close: !0,
       lead: o
-        ? `You're thinking about walking into the ${"1800s" === state.era ? "sheriff's office" : "police station"} and confessing to ${1 === o ? "your murder" : `all ${o} of your unsolved murders`}.<br><br>You will be charged with ${counts(o, "murder")}.`
-        : "The police have already convicted you for your past murders. There is nothing new to confess.",
+        ? `${FL_I18N.L("SERIAL_KILLER_YOU_RE_THINKING_ABOUT_WALKING", { L: "1800s" === state.era ? FL_I18N.L("SERIAL_KILLER_SHERIFF_S_OFFICE") : FL_I18N.L("ARSON_EVENTS_POLICE_STATION"), L_2: 1 === o ? FL_I18N.L("SERIAL_KILLER_YOUR_MURDER") : FL_I18N.L("SERIAL_KILLER_ALL_OF_YOUR_UNSOLVED_MURDERS", { O: o }) })}<br><br>${FL_I18N.L("SERIAL_KILLER_YOU_WILL_BE_CHARGED_WITH", { COUNTS: counts(o, "murder") })}`
+        : FL_I18N.L("SERIAL_KILLER_THE_POLICE_HAVE_ALREADY_CONVICTED"),
       choices: o
         ? [
             [
-              "Turn myself in",
+              FL_I18N.L("SERIAL_KILLER_TURN_MYSELF_IN"),
               () => {
-                say(`I turned myself in and confessed to ${counts(o, "murder")}.`),
+                say(FL_I18N.L("SERIAL_KILLER_I_TURNED_MYSELF_IN_AND", { COUNTS: counts(o, "murder") })),
                   W(5),
                   w("confess"),
                   notice(
-                    "Confession",
-                    `You walked into the ${"1800s" === state.era ? "sheriff's office" : "police station"} and confessed to everything.${t.famous ? `<br><br>The whole world now knows that you are the "${t.media}."` : ""}`,
+                    FL_I18N.L("MONEY_AND_CONFESSION"),
+                    FL_I18N.L("SERIAL_KILLER_YOU_WALKED_INTO_THE_AND", { VALUE: "1800s" === state.era ? FL_I18N.L("SERIAL_KILLER_SHERIFF_S_OFFICE") : FL_I18N.L("ARSON_EVENTS_POLICE_STATION"), VALUE_2: t.famous ? `<br><br>The whole world now knows that you are the "${t.media}."` : "" }),
                     () => G(),
                     !0,
                   );
               },
             ],
-            ["Never mind", () => P()],
+            [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => P()],
           ]
         : [["OK", () => P()]],
     });
   }
   const go = (e) => `serial/organs/${e}`,
     fo = [
-      { k: "heart", t: "Heart", ico: go("heart.png"), max: 1, price: [14e4, 26e4], diff: 0.32 },
-      { k: "lungs", t: "Lungs", ico: go("lungs.png"), max: 1, price: [11e4, 19e4], diff: 0.28 },
-      { k: "liver", t: "Liver", ico: go("liver.png"), max: 1, price: [95e3, 17e4], diff: 0.24 },
-      { k: "kidney", t: "Kidney", ico: go("kidney.png"), max: 2, price: [65e3, 13e4], diff: 0.18 },
-      { k: "eye", t: "Cornea", ico: go("eye.png"), max: 2, price: [18e3, 45e3], diff: 0.2 },
-      { k: "marrow", t: "Bone Marrow", ico: go("bone.png"), max: 1, price: [25e3, 6e4], diff: 0.15 },
-      { k: "blood", t: "Blood", ico: go("blood.png"), max: 1, price: [5e3, 14e3], diff: 0.06 },
-      { k: "brain", t: "Brain", ico: go("brain.png"), max: 1, price: [45e3, 95e3], diff: 0.3, odd: !0 },
+      { k: "heart", t: FL_I18N.L("AVATAR_AND_HEART"), ico: go("heart.png"), max: 1, price: [14e4, 26e4], diff: 0.32 },
+      { k: "lungs", t: FL_I18N.L("SERIAL_KILLER_LUNGS"), ico: go("lungs.png"), max: 1, price: [11e4, 19e4], diff: 0.28 },
+      { k: "liver", t: FL_I18N.L("SERIAL_KILLER_LIVER"), ico: go("liver.png"), max: 1, price: [95e3, 17e4], diff: 0.24 },
+      { k: "kidney", t: FL_I18N.L("SERIAL_KILLER_KIDNEY"), ico: go("kidney.png"), max: 2, price: [65e3, 13e4], diff: 0.18 },
+      { k: "eye", t: FL_I18N.L("SERIAL_KILLER_CORNEA"), ico: go("eye.png"), max: 2, price: [18e3, 45e3], diff: 0.2 },
+      { k: "marrow", t: FL_I18N.L("SERIAL_KILLER_BONE_MARROW"), ico: go("bone.png"), max: 1, price: [25e3, 6e4], diff: 0.15 },
+      { k: "blood", t: FL_I18N.L("SERIAL_KILLER_BLOOD"), ico: go("blood.png"), max: 1, price: [5e3, 14e3], diff: 0.06 },
+      { k: "brain", t: FL_I18N.L("SERIAL_KILLER_BRAIN"), ico: go("brain.png"), max: 1, price: [45e3, 95e3], diff: 0.3, odd: !0 },
     ],
     po = (e) => fo.find((t) => t.k === e),
     wo = () => {
       const t = e();
       if (!t.inv) {
         t.inv = [];
-        for (let e = 0; e < (t.organs || 0); e++) t.inv.push({ k: "kidney", q: 70, from: "an old victim" });
+        for (let e = 0; e < (t.organs || 0); e++) t.inv.push({ k: "kidney", q: 70, from: FL_I18N.L("SERIAL_KILLER_AN_OLD_VICTIM") });
         t.organs = 0;
       }
       for (const e of t.inv) null == e.at && (e.at = state.age);
@@ -5837,7 +5840,7 @@
       (t.ruined ||= {}),
       (N = vo),
       screen.classList.add("open"),
-      (sTitle.textContent = "HARVEST"),
+      (sTitle.textContent = FL_I18N.L("SERIAL_KILLER_HARVEST")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => $e());
@@ -5845,26 +5848,26 @@
       n = xe(t),
       r = Me(t);
     (sList.innerHTML =
-      `<div class="row" style="height:auto;min-height:76px;padding-top:8px;padding-bottom:8px"><i class="skf"></i><div class="t"><b>${l(t)} <em>(Age ${t.age})</em></b><span>${n ? "Just a skeleton. There's nothing left to take." : r ? "It's rotting. Nothing you take from it can be sold." : t.age < 35 ? "Young and healthy. Top dollar." : t.age < 55 ? "Decent condition." : "Older organs sell for less."}</span></div></div><div class="sec">Organs</div>` +
+      `<div class="row" style="height:auto;min-height:76px;padding-top:8px;padding-bottom:8px"><i class="skf"></i><div class="t"><b>${l(t)} <em>(Age ${t.age})</em></b><span>${n ? FL_I18N.L("SERIAL_KILLER_JUST_A_SKELETON_THERE_S") : r ? FL_I18N.L("SERIAL_KILLER_IT_S_ROTTING_NOTHING_YOU") : t.age < 35 ? FL_I18N.L("SERIAL_KILLER_YOUNG_AND_HEALTHY_TOP_DOLLAR") : t.age < 55 ? FL_I18N.L("SERIAL_KILLER_DECENT_CONDITION") : FL_I18N.L("SERIAL_KILLER_OLDER_ORGANS_SELL_FOR_LESS")}</span></div></div><div class="sec">${FL_I18N.L("SERIAL_KILLER_ORGANS")}</div>` +
       fo
         .map((e) => {
           const o = n ? 0 : e.max - (t.taken[e.k] || 0) - (t.ruined[e.k] || 0),
             i = Math.round((e.price[0] * a) / 1e3),
             s = Math.round((e.price[1] * a) / 1e3),
             d = n
-              ? "Gone"
+              ? FL_I18N.L("SOCIAL_ACCOUNTS_GONE")
               : o > 0
                 ? r
-                  ? "Rotten. Worth nothing"
-                  : `Worth ${usd(1e3 * i)} to ${usd(1e3 * s)}${e.max > 1 ? ` · ${o} left` : ""}`
+                  ? FL_I18N.L("SERIAL_KILLER_ROTTEN_WORTH_NOTHING")
+                  : FL_I18N.L("SERIAL_KILLER_WORTH_TO", { USD: usd(1e3 * i), USD_2: usd(1e3 * s), VALUE: e.max > 1 ? ` · ${o} left` : "" })
                 : t.taken[e.k]
-                  ? "Harvested"
-                  : "Ruined";
+                  ? FL_I18N.L("DRUGS_HARVESTED")
+                  : FL_I18N.L("SERIAL_KILLER_RUINED");
           return V(`data-hv="${e.k}"`, e.ico, e.t, d, DOTS, o <= 0);
         })
         .join("") +
-      '<div class="sec">Finish</div>' +
-      V('data-hv="done"', o("coffin"), "Done Harvesting", "Get rid of the body", CHEV)),
+      `<div class="sec">${FL_I18N.L("INSTRUMENTS_FINISH")}</div>` +
+      V('data-hv="done"', o("coffin"), FL_I18N.L("SERIAL_KILLER_DONE_HARVESTING"), FL_I18N.L("SERIAL_KILLER_GET_RID_OF_THE_BODY"), CHEV)),
       Ne(sList.querySelector("i.skf"), t),
       (sList.scrollTop = 0),
       sList.querySelectorAll("[data-hv]").forEach(
@@ -5882,8 +5885,8 @@
                       return (
                         (a.ruined[t.k] = (a.ruined[t.k] || 0) + 1),
                         w("fail"),
-                        say(`I ruined ${l(a)}'s ${t.t.toLowerCase()} trying to harvest it.`),
-                        F("Ruined", any(ko).replace(/\{o\}/g, t.t.toLowerCase()), k(rint(0, 10)))
+                        say(FL_I18N.L("SERIAL_KILLER_I_RUINED_S_TRYING_TO", { L: l(a), TO_LOWER_CASE: t.t.toLowerCase() })),
+                        F(FL_I18N.L("SERIAL_KILLER_RUINED"), any(ko).replace(/\{o\}/g, t.t.toLowerCase()), k(rint(0, 10)))
                       );
                     const r = Math.min(
                       100,
@@ -5901,95 +5904,95 @@
                         rotten: Me(a) || void 0,
                       }),
                       crimeSnd("BookPageFlip"),
-                      say(`I harvested ${l(a)}'s ${t.t.toLowerCase()}.`),
-                      F("Harvested", any(bo).replace(/\{o\}/g, t.t.toLowerCase()), b("Quality", r));
+                      say(FL_I18N.L("SERIAL_KILLER_I_HARVESTED_S", { L: l(a), TO_LOWER_CASE: t.t.toLowerCase() })),
+                      F(FL_I18N.L("DRUGS_HARVESTED"), any(bo).replace(/\{o\}/g, t.t.toLowerCase()), b(FL_I18N.L("HOUSING_CARS_QUALITY"), r));
                   })(po(t.dataset.hv)));
           }),
       );
   }
   const Io = [
       [
-        "A hospital loading dock at 3 AM",
+        FL_I18N.L("SERIAL_KILLER_A_HOSPITAL_LOADING_DOCK_AT"),
         [
-          "The buyer pulled up in an unmarked van, checked the cooler and handed you a duffel bag of cash.",
-          "A man in scrubs took the cooler without a word and left an envelope stuffed with cash.",
+          FL_I18N.L("SERIAL_KILLER_THE_BUYER_PULLED_UP_IN"),
+          FL_I18N.L("SERIAL_KILLER_A_MAN_IN_SCRUBS_TOOK"),
         ],
       ],
       [
-        "An abandoned parking garage",
+        FL_I18N.L("SERIAL_KILLER_AN_ABANDONED_PARKING_GARAGE"),
         [
-          "The buyer flashed their headlights twice. You swapped the cooler for a briefcase full of cash.",
-          "You met on the top floor. The buyer counted the cash in front of you and left.",
+          FL_I18N.L("SERIAL_KILLER_THE_BUYER_FLASHED_THEIR_HEADLIGHTS"),
+          FL_I18N.L("SERIAL_KILLER_YOU_MET_ON_THE_TOP"),
         ],
       ],
       [
-        "A motel room off the highway",
+        FL_I18N.L("SERIAL_KILLER_A_MOTEL_ROOM_OFF_THE"),
         [
-          "Room 14. The buyer opened the cooler, nodded and slid a stack of cash across the bed.",
-          "The buyer was already waiting in the motel room with the money laid out.",
+          FL_I18N.L("SERIAL_KILLER_ROOM_14_THE_BUYER_OPENED"),
+          FL_I18N.L("SERIAL_KILLER_THE_BUYER_WAS_ALREADY_WAITING"),
         ],
       ],
       [
-        "Behind a truck stop diner",
+        FL_I18N.L("SERIAL_KILLER_BEHIND_A_TRUCK_STOP_DINER"),
         [
-          "A trucker took the cooler, tossed it in his rig and handed you a paper bag of cash.",
-          "The buyer paid you in cash and was back on the highway in minutes.",
+          FL_I18N.L("SERIAL_KILLER_A_TRUCKER_TOOK_THE_COOLER"),
+          FL_I18N.L("SERIAL_KILLER_THE_BUYER_PAID_YOU_IN"),
         ],
       ],
       [
-        "The marina after dark",
+        FL_I18N.L("SERIAL_KILLER_THE_MARINA_AFTER_DARK"),
         [
-          "The buyer pulled up in a speedboat, took the cooler and tossed you a waterproof bag of cash.",
-          "You handed off the cooler on the dock. The cash was in a tackle box.",
+          FL_I18N.L("SERIAL_KILLER_THE_BUYER_PULLED_UP_IN_2"),
+          FL_I18N.L("SERIAL_KILLER_YOU_HANDED_OFF_THE_COOLER"),
         ],
       ],
       [
-        "An underground nightclub",
+        FL_I18N.L("SERIAL_KILLER_AN_UNDERGROUND_NIGHTCLUB"),
         [
-          "The buyer met you in the VIP room and paid you in a bottle-service bucket full of cash.",
-          "In the back of the club, the buyer swapped the cooler for a gym bag of cash.",
+          FL_I18N.L("SERIAL_KILLER_THE_BUYER_MET_YOU_IN"),
+          FL_I18N.L("SERIAL_KILLER_IN_THE_BACK_OF_THE"),
         ],
       ],
     ],
     To = [
-      'The "buyer" opened the cooler and said, "FBI. Get on the ground!"',
-      "Floodlights blinded you. Federal agents were everywhere.",
-      "The van doors flew open and a SWAT team poured out.",
-      "The buyer was wearing a wire. Agents swarmed you the second the cash changed hands.",
-      "Undercover cops had been watching the meetup spot for weeks.",
-      "A helicopter spotlight hit you just as you handed over the cooler.",
+      FL_I18N.L("SERIAL_KILLER_THE_BUYER_OPENED_THE_COOLER"),
+      FL_I18N.L("SERIAL_KILLER_FLOODLIGHTS_BLINDED_YOU_FEDERAL_AGENTS"),
+      FL_I18N.L("SERIAL_KILLER_THE_VAN_DOORS_FLEW_OPEN"),
+      FL_I18N.L("SERIAL_KILLER_THE_BUYER_WAS_WEARING_A"),
+      FL_I18N.L("SERIAL_KILLER_UNDERCOVER_COPS_HAD_BEEN_WATCHING"),
+      FL_I18N.L("SERIAL_KILLER_A_HELICOPTER_SPOTLIGHT_HIT_YOU"),
     ],
     $o = [
-      "The buyer pulled a gun, took the cooler and drove off without paying.",
-      "Two guys jumped you from behind and stole the cooler.",
-      "The buyer pistol-whipped you and walked off with the cooler.",
+      FL_I18N.L("SERIAL_KILLER_THE_BUYER_PULLED_A_GUN"),
+      FL_I18N.L("SERIAL_KILLER_TWO_GUYS_JUMPED_YOU_FROM"),
+      FL_I18N.L("SERIAL_KILLER_THE_BUYER_PISTOL_WHIPPED_YOU"),
     ];
   function Yo() {
     e();
     const t = wo();
     (N = Yo),
       screen.classList.add("open"),
-      (sTitle.textContent = "DARK WEB"),
+      (sTitle.textContent = FL_I18N.L("SERIAL_KILLER_DARK_WEB")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => U()),
       (sList.innerHTML = t.length
-        ? '<div class="sec">Your Organs (on ice)</div>' +
+        ? `<div class="sec">${FL_I18N.L("SERIAL_KILLER_YOUR_ORGANS_ON_ICE")}</div>` +
           t
             .map((e, t) => {
               const o = po(e.k),
                 a = Be(e);
-              return `<div class="row${a ? " dis" : ""}" data-mk="${t}"><img src="${o.ico}"><div class="t"><b>${o.t} <em>(from ${e.from})</em></b>${a ? "<span>Rotten. Nobody will buy it</span>" : sBar("Quality", e.q)}</div>${a ? "" : DOTS}</div>`;
+              return `<div class="row${a ? " dis" : ""}" data-mk="${t}"><img src="${o.ico}"><div class="t"><b>${o.t} <em>(from ${e.from})</em></b>${a ? `<span>${FL_I18N.L("SERIAL_KILLER_ROTTEN_NOBODY_WILL_BUY_IT")}</span>` : sBar(FL_I18N.L("HOUSING_CARS_QUALITY"), e.q)}</div>${a ? "" : DOTS}</div>`;
             })
             .join("") +
-          '<div class="row" style="height:auto;padding:10px 16px"><div class="t"><span>Organs rot after a year on ice, and nobody buys rotten organs. Every meetup is a risk.</span></div></div>'
-        : `<div class="row dis"><img src="${go("ice.png")}"><div class="t"><b>Nothing to sell</b><span>Harvest organs from a victim's body before you dump it</span></div></div>`),
+          `<div class="row" style="height:auto;padding:10px 16px"><div class="t"><span>${FL_I18N.L("SERIAL_KILLER_ORGANS_ROT_AFTER_A_YEAR")}</span></div></div>`
+        : `<div class="row dis"><img src="${go("ice.png")}"><div class="t"><b>${FL_I18N.L("ACCOUNT_MARKET_NOTHING_TO_SELL")}</b><span>${FL_I18N.L("SERIAL_KILLER_HARVEST_ORGANS_FROM_A_VICTIM")}</span></div></div>`),
       (sList.scrollTop = 0),
       sList.querySelectorAll("[data-mk]").forEach(
         (t) =>
           (t.onclick = () => {
             if (t.classList.contains("dis"))
-              return notice("Rotten", "No buyer on the dark web wants a rotten organ.", null, !0);
+              return notice(FL_I18N.L("SERIAL_KILLER_ROTTEN"), FL_I18N.L("SERIAL_KILLER_NO_BUYER_ON_THE_DARK"), null, !0);
             play("choice"),
               (function (t) {
                 const o = po(t.k),
@@ -6008,12 +6011,12 @@
                     title: o.t,
                     close: !0,
                     surprise: !0,
-                    lead: `${o.odd ? "A very strange collector" : "Two anonymous buyers"} answered your listing for ${h(o.t)} ${o.t.toLowerCase()}.<br><br>${s[1][0]} is offering more, but ${s[1][0]} has no reviews.<br><br>Who will you sell to?`,
+                    lead: `${FL_I18N.L("SERIAL_KILLER_ANSWERED_YOUR_LISTING_FOR", { L: o.odd ? FL_I18N.L("SERIAL_KILLER_A_VERY_STRANGE_COLLECTOR") : FL_I18N.L("SERIAL_KILLER_TWO_ANONYMOUS_BUYERS"), H: h(o.t), TO_LOWER_CASE: o.t.toLowerCase() })}<br><br>${FL_I18N.L("SERIAL_KILLER_IS_OFFERING_MORE_BUT_HAS", { S: s[1][0], S_2: s[1][0] })}<br><br>${FL_I18N.L("SERIAL_KILLER_WHO_WILL_YOU_SELL_TO")}`,
                     rows: s.map(([e, t]) => [e, usd(t)]),
-                    bars: [["Quality", t.q]],
+                    bars: [[FL_I18N.L("HOUSING_CARS_QUALITY"), t.q]],
                     choices: [
                       ...s.map(([o, n, r]) => [
-                        `Sell to ${o}`,
+                        FL_I18N.L("SERIAL_KILLER_SELL_TO_2", { O: o }),
                         () =>
                           (function (t, o, n, r) {
                             const i = Io.slice()
@@ -6023,9 +6026,9 @@
                               () =>
                                 y({
                                   iconSrc: a("1f91d"),
-                                  title: "The Handoff",
+                                  title: FL_I18N.L("SERIAL_KILLER_THE_HANDOFF"),
                                   surprise: !0,
-                                  lead: `${o} wants to meet in person to pay ${usd(n)}.<br><br>Or you can ship it in a cooler for a lot less money, and hope it gets there.`,
+                                  lead: `${FL_I18N.L("SERIAL_KILLER_WANTS_TO_MEET_IN_PERSON", { O: o, USD: usd(n) })}<br><br>${FL_I18N.L("SERIAL_KILLER_OR_YOU_CAN_SHIP_IT")}`,
                                   choices: [
                                     ...i.map(([a, i]) => [
                                       a,
@@ -6040,19 +6043,19 @@
                                           )
                                             return (
                                               So(t),
-                                              setTimeout(() => crimeSnd("Cops"), 400),
+                                              setTimeout(() => crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")), 400),
                                               say(
-                                                `I tried to sell ${h(d.t)} ${d.t.toLowerCase()} to ${o} at ${r.toLowerCase()}. It was a police sting.`,
+                                                FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_SELL_TO", { H: h(d.t), TO_LOWER_CASE: d.t.toLowerCase(), O: o, TO_LOWER_CASE_2: r.toLowerCase() }),
                                               ),
                                               notice(
-                                                "Sting!",
-                                                `${r}.<br><br>${any(To)}<br><br>The organ was traced back to ${t.from}. You're being charged with murder and organ trafficking.`,
+                                                FL_I18N.L("DRUGS_STING"),
+                                                `${r}.<br><br>${any(To)}<br><br>${FL_I18N.L("SERIAL_KILLER_THE_ORGAN_WAS_TRACED_BACK", { FROM: t.from })}`,
                                                 () =>
                                                   (function () {
                                                     const t = e(),
                                                       o = Math.max(1, t.unsolved),
                                                       a = 1 + wo().length,
-                                                      n = `${counts(o, "murder")} and ${counts(a, "organ trafficking")}`;
+                                                      n = FL_I18N.L("SERIAL_KILLER_AND", { COUNTS: counts(o, "murder"), COUNTS_2: counts(a, FL_I18N.L("SERIAL_KILLER_ORGAN_TRAFFICKING")) });
                                                     (CHARGES[n] = [
                                                       Math.min(90, 35 + 10 * o + 4 * a),
                                                       99,
@@ -6068,7 +6071,7 @@
                                                     W(10 + 3 * o),
                                                       t.famous &&
                                                         say(
-                                                          `The police revealed that I am the "${t.media}."`,
+                                                          FL_I18N.L("SERIAL_KILLER_THE_POLICE_REVEALED_THAT_I", { MEDIA: t.media }),
                                                         );
                                                     state.record++,
                                                       (N = null),
@@ -6086,12 +6089,12 @@
                                               hurt(),
                                               renderStats(),
                                               say(
-                                                `${o} robbed me at ${r.toLowerCase()} and took the ${d.t.toLowerCase()}.`,
+                                                FL_I18N.L("SERIAL_KILLER_ROBBED_ME_AT_AND_TOOK", { O: o, TO_LOWER_CASE: r.toLowerCase(), TO_LOWER_CASE_2: d.t.toLowerCase() }),
                                               ),
                                               F(
-                                                "Robbed",
+                                                FL_I18N.L("JEWEL_ROBBERY_ROBBED"),
                                                 `${r}.<br><br>${any($o)}`,
-                                                b("Health", state.stats.Health),
+                                                b(FL_I18N.L("KID_EVENTS_HEALTH"), state.stats.Health),
                                               )
                                             );
                                           So(t),
@@ -6102,17 +6105,17 @@
                                             g(rint(2, 5)),
                                             renderStats(),
                                             say(
-                                              `I sold ${h(d.t)} ${d.t.toLowerCase()} to ${o} at ${r.toLowerCase()} for ${usd(a)}.`,
+                                              FL_I18N.L("SERIAL_KILLER_I_SOLD_TO_AT_FOR", { H: h(d.t), TO_LOWER_CASE: d.t.toLowerCase(), O: o, TO_LOWER_CASE_2: r.toLowerCase(), USD: usd(a) }),
                                             ),
                                             F(
-                                              "Sold",
-                                              `${r}.<br><br>${any(i)}<br><br>You made ${usd(a)}.`,
+                                              FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"),
+                                              `${r}.<br><br>${any(i)}<br><br>${FL_I18N.L("SERIAL_KILLER_YOU_MADE", { USD: usd(a) })}`,
                                               k(Math.min(100, 40 + t.q / 2)),
                                             );
                                         })(t, o, n, r, a, i),
                                     ]),
                                     [
-                                      `Ship it (${usd(100 * Math.round((0.55 * n) / 100))})`,
+                                      FL_I18N.L("SERIAL_KILLER_SHIP_IT", { USD: usd(100 * Math.round((0.55 * n) / 100)) }),
                                       () =>
                                         (function (t, o, a) {
                                           const n = e(),
@@ -6121,11 +6124,11 @@
                                           if ((So(t), i < 0.15))
                                             return (
                                               say(
-                                                `I shipped ${h(r.t)} ${r.t.toLowerCase()} to ${o}, but never got paid.`,
+                                                FL_I18N.L("SERIAL_KILLER_I_SHIPPED_TO_BUT_NEVER", { H: h(r.t), TO_LOWER_CASE: r.t.toLowerCase(), O: o }),
                                               ),
                                               F(
-                                                "Scammed",
-                                                `${o} says the cooler "never arrived." The money never came.`,
+                                                FL_I18N.L("SOCIAL_ACCOUNTS_SCAMMED"),
+                                                FL_I18N.L("SERIAL_KILLER_SAYS_THE_COOLER_NEVER_ARRIVED", { O: o }),
                                                 k(rint(0, 10)),
                                               )
                                             );
@@ -6133,17 +6136,17 @@
                                             return (
                                               g(rint(10, 16)),
                                               say(
-                                                `A package I shipped with ${h(r.t)} ${r.t.toLowerCase()} inside was intercepted.`,
+                                                FL_I18N.L("SERIAL_KILLER_A_PACKAGE_I_SHIPPED_WITH", { H: h(r.t), TO_LOWER_CASE: r.t.toLowerCase() }),
                                               ),
-                                              (CHARGES[counts(1, "organ trafficking")] = [8, 25]),
+                                              (CHARGES[counts(1, FL_I18N.L("SERIAL_KILLER_ORGAN_TRAFFICKING"))] = [8, 25]),
                                               notice(
-                                                "Intercepted",
-                                                "A postal inspector opened your cooler. Federal agents traced the shipping label back to you!",
+                                                FL_I18N.L("SERIAL_KILLER_INTERCEPTED"),
+                                                FL_I18N.L("SERIAL_KILLER_A_POSTAL_INSPECTOR_OPENED_YOUR"),
                                                 () => {
                                                   state.record++,
                                                     (N = null),
                                                     screen.classList.remove("open"),
-                                                    arrest(counts(1, "organ trafficking"));
+                                                    arrest(counts(1, FL_I18N.L("SERIAL_KILLER_ORGAN_TRAFFICKING")));
                                                 },
                                                 !0,
                                               )
@@ -6155,11 +6158,11 @@
                                             g(1),
                                             renderStats(),
                                             say(
-                                              `I shipped ${h(r.t)} ${r.t.toLowerCase()} to ${o} for ${usd(a)}.`,
+                                              FL_I18N.L("SERIAL_KILLER_I_SHIPPED_TO_FOR", { H: h(r.t), TO_LOWER_CASE: r.t.toLowerCase(), O: o, USD: usd(a) }),
                                             ),
                                             F(
-                                              "Shipped",
-                                              `${o} got the cooler and paid you ${usd(a)} in crypto.`,
+                                              FL_I18N.L("SERIAL_KILLER_SHIPPED"),
+                                              FL_I18N.L("SERIAL_KILLER_GOT_THE_COOLER_AND_PAID", { O: o, USD: usd(a) }),
                                               k(Math.min(100, 25 + t.q / 3)),
                                             );
                                         })(t, o, 100 * Math.round((0.55 * n) / 100)),
@@ -6170,7 +6173,7 @@
                             );
                           })(t, o, n, r),
                       ]),
-                      ["Not yet", () => P()],
+                      [FL_I18N.L("ACCOUNT_MARKET_NOT_YET"), () => P()],
                     ],
                   });
               })(wo()[+t.dataset.mk]);
@@ -6195,16 +6198,16 @@
       d = Math.round(1e3 * rint(15, 45) * (1 + 0.5 * t.ids));
     y({
       iconSrc: o("earth"),
-      title: "Change Identity",
+      title: FL_I18N.L("SERIAL_KILLER_CHANGE_IDENTITY_2"),
       surprise: !0,
       close: !0,
       lead:
         "1800s" === state.era
-          ? "A forger can get you false papers, a new name, and passage on the next ship out.<br><br>Where would you like to go?"
-          : "A forger can get you a new passport, a new name, and a one-way ticket out of the country.<br><br>Where would you like to go?",
+          ? `${FL_I18N.L("SERIAL_KILLER_A_FORGER_CAN_GET_YOU")}<br><br>${FL_I18N.L("LIFE_AND_WHERE_WOULD_YOU_LIKE_TO")}`
+          : `${FL_I18N.L("SERIAL_KILLER_A_FORGER_CAN_GET_YOU_2")}<br><br>${FL_I18N.L("LIFE_AND_WHERE_WOULD_YOU_LIKE_TO")}`,
       rows: [
-        ["Cost", usd(d)],
-        ["Bank Balance", usd(state.money)],
+        [FL_I18N.L("JOBS_AND_COST"), usd(d)],
+        [FL_I18N.L("SETUP_AND_BANK_BALANCE"), usd(state.money)],
       ],
       choices: [
         ...s.map((e) => [
@@ -6213,8 +6216,8 @@
             (([e, o, a]) => {
               if (state.money < d)
                 return notice(
-                  "Flat broke",
-                  `A forger wants ${usd(d)} for a new identity. You can't afford it.`,
+                  FL_I18N.L("HOUSING_CARS_FLAT_BROKE"),
+                  FL_I18N.L("SERIAL_KILLER_A_FORGER_WANTS_FOR_A", { USD: usd(d) }),
                   null,
                   !0,
                   brokeRows(d),
@@ -6226,13 +6229,13 @@
                 !mods.neverCaught && chance((t.notice >= 60 ? 0.18 : 0.08) + (t.fbi ? 0.1 : 0)))
               )
                 return (
-                  say("The forger I hired to make me a new identity was a police informant."),
+                  say(FL_I18N.L("SERIAL_KILLER_THE_FORGER_I_HIRED_TO")),
                   notice(
-                    "Informant!",
+                    FL_I18N.L("SERIAL_KILLER_INFORMANT"),
                     "1800s" === state.era
-                      ? "The forger you hired sold you out. Deputies were waiting for you at the docks!"
-                      : "The forger you hired was a police informant. Officers were waiting for you at the airport!",
-                    () => G("identity fraud"),
+                      ? FL_I18N.L("SERIAL_KILLER_THE_FORGER_YOU_HIRED_SOLD")
+                      : FL_I18N.L("SERIAL_KILLER_THE_FORGER_YOU_HIRED_WAS"),
+                    () => G(FL_I18N.L("SERIAL_KILLER_IDENTITY_FRAUD")),
                     !0,
                   )
                 );
@@ -6246,7 +6249,7 @@
               const s = document.querySelector(".phone > .profile .pflag");
               s && ((s.src = `flags/${e}.png`), (s.alt = a)),
                 state.job &&
-                  (say(`I lost my job as ${h(state.job.t)} ${state.job.t} when I fled the country.`),
+                  (say(FL_I18N.L("SERIAL_KILLER_I_LOST_MY_JOB_AS", { H: h(state.job.t), T: state.job.t })),
                   (state.job = null),
                   "function" == typeof updateDockTab && updateDockTab());
               const l = rint(45, 70);
@@ -6258,23 +6261,23 @@
                 syncProfile(),
                 w("identity"),
                 say(
-                  `I paid a forger ${usd(d)} and fled to ${o}, ${a}. ${n} is now ${state.first} ${SURNAME}.`,
+                  FL_I18N.L("SERIAL_KILLER_I_PAID_A_FORGER_AND", { USD: usd(d), O: o, A: a, N: n, FIRST: state.first, SURNAME: SURNAME }),
                 ),
                 F(
-                  "New Identity",
-                  `You are now ${state.first} ${SURNAME}, living in ${o}, ${a}.`,
-                  b("Notoriety", t.notice, r),
+                  FL_I18N.L("MAFIA_NEW_IDENTITY"),
+                  FL_I18N.L("SERIAL_KILLER_YOU_ARE_NOW_LIVING_IN", { FIRST: state.first, SURNAME: SURNAME, O: o, A: a }),
+                  b(FL_I18N.L("CRIME_AND_NOTORIETY"), t.notice, r),
                 );
             })(e),
         ]),
-        ["Never mind", () => P()],
+        [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => P()],
       ],
     });
   }
   function Co() {
     const t = e();
     (N = Co),
-      (sTitle.textContent = "TAXIDERMIES"),
+      (sTitle.textContent = FL_I18N.L("SERIAL_KILLER_TAXIDERMIES_2")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => U()),
@@ -6285,7 +6288,7 @@
                 `<div class="row" data-tr="${t}"><i class="skf" data-i="${t}"></i><div class="t"><b>${l(e)} <em>(Age ${e.age})</em></b><span>${e.job} · ${e.how}</span></div>${DOTS}</div>`,
             )
             .join("")
-        : `<div class="row dis"><img src="${o("mummy")}"><div class="t"><b>No taxidermies</b><span>Preserve a victim's body instead of dumping it</span></div></div>`),
+        : `<div class="row dis"><img src="${o("mummy")}"><div class="t"><b>${FL_I18N.L("SERIAL_KILLER_NO_TAXIDERMIES")}</b><span>${FL_I18N.L("SERIAL_KILLER_PRESERVE_A_VICTIM_S_BODY")}</span></div></div>`),
       sList.querySelectorAll("i.skf").forEach((e) => {
         const o = t.trophies[+e.dataset.i];
         e.replaceWith(npcFace(o.look, o.g, o.age, "sad", "face"));
@@ -6300,33 +6303,33 @@
                 y({
                   person: { name: l(t), look: t.look, g: t.g, age: t.age, mood: "sad" },
                   iconSrc: o("mummy"),
-                  title: "Taxidermy",
+                  title: FL_I18N.L("LIFE_AND_TAXIDERMY"),
                   close: !0,
                   rows: [
-                    ["Name", l(t)],
-                    ["Age at Death", t.age],
-                    ["Occupation", t.job],
-                    ["Method", t.how],
-                    ["Killed", `When you were ${t.at}`],
+                    [FL_I18N.L("WAR_AND_NAME"), l(t)],
+                    [FL_I18N.L("SERIAL_KILLER_AGE_AT_DEATH"), t.age],
+                    [FL_I18N.L("GAME_HTML_OCCUPATION"), t.job],
+                    [FL_I18N.L("CRIME_AND_METHOD"), t.how],
+                    [FL_I18N.L("DRUGS_KILLED"), FL_I18N.L("SERIAL_KILLER_WHEN_YOU_WERE", { AT: t.at })],
                   ],
                   choices: [
                     [
-                      "Admire it",
+                      FL_I18N.L("SERIAL_KILLER_ADMIRE_IT"),
                       () => {
                         w("taxidermy"),
                           (state.stats.Happiness = clamp(state.stats.Happiness + rint(2, 6))),
                           renderStats(),
-                          say(`I admired my taxidermy of ${l(t)}.`),
-                          F("Admire", `You spent the evening admiring ${l(t)}. A true masterpiece.`);
+                          say(FL_I18N.L("SERIAL_KILLER_I_ADMIRED_MY_TAXIDERMY_OF", { L: l(t) })),
+                          F(FL_I18N.L("SERIAL_KILLER_ADMIRE"), FL_I18N.L("SERIAL_KILLER_YOU_SPENT_THE_EVENING_ADMIRING", { L: l(t) }));
                       },
                     ],
                     [
-                      "Get rid of it",
+                      FL_I18N.L("HEALTH_AND_GET_RID_OF_IT"),
                       () => {
                         a.trophies.splice(a.trophies.indexOf(t), 1),
                           g(-3),
-                          say(`I got rid of my taxidermy of ${l(t)}.`),
-                          F("Gone", `You got rid of ${l(t)}. One less thing for the police to find.`);
+                          say(FL_I18N.L("SERIAL_KILLER_I_GOT_RID_OF_MY", { L: l(t) })),
+                          F(FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), FL_I18N.L("SERIAL_KILLER_YOU_GOT_RID_OF_ONE", { L: l(t) }));
                       },
                     ],
                   ],
@@ -6337,12 +6340,12 @@
   }
   function Ho() {
     const t = e();
-    if (m("interview")) return notice("Interview", "You already gave an interview this year.", null, !0);
+    if (m("interview")) return notice(FL_I18N.L("SERIAL_KILLER_INTERVIEW"), FL_I18N.L("SERIAL_KILLER_YOU_ALREADY_GAVE_AN_INTERVIEW_2"), null, !0);
     if (!t.kills)
-      return notice("Interview", "Nobody wants to interview a killer who hasn't killed anyone.", null, !0);
+      return notice(FL_I18N.L("SERIAL_KILLER_INTERVIEW"), FL_I18N.L("SERIAL_KILLER_NOBODY_WANTS_TO_INTERVIEW_A"), null, !0);
     const n = "1800s" === state.era,
       r = any(n ? x : A),
-      i = n ? "sent an anonymous letter" : "gave an anonymous interview",
+      i = n ? FL_I18N.L("SERIAL_KILLER_SENT_AN_ANONYMOUS_LETTER") : FL_I18N.L("SERIAL_KILLER_GAVE_AN_ANONYMOUS_INTERVIEW"),
       s = (o, a, s, d) => {
         var l;
         if (
@@ -6354,18 +6357,18 @@
           return (
             g(rint(15, 25)),
             W(o),
-            say(`I ${i} to ${r}, but ${n ? "the sheriff" : "the police"} traced it.`),
+            say(FL_I18N.L("SERIAL_KILLER_I_TO_BUT_TRACED_IT", { I: i, R: r, VALUE: n ? FL_I18N.L("SERIAL_KILLER_THE_SHERIFF") : FL_I18N.L("SERIAL_KILLER_THE_POLICE") })),
             notice(
-              "Traced!",
+              FL_I18N.L("SERIAL_KILLER_TRACED"),
               n
-                ? `${capFirst(r)} handed your letter to the sheriff, who matched the handwriting to you!`
-                : `${capFirst(r)} was working with the police. They traced the call back to you!`,
+                ? FL_I18N.L("SERIAL_KILLER_HANDED_YOUR_LETTER_TO_THE", { CAP_FIRST: capFirst(r) })
+                : FL_I18N.L("SERIAL_KILLER_WAS_WORKING_WITH_THE_POLICE", { CAP_FIRST: capFirst(r) }),
               () =>
                 chance(0.4)
                   ? G()
                   : F(
-                      "Close call",
-                      `You got away before ${n ? "the posse" : "the police"} arrived, but they're getting closer.`,
+                      FL_I18N.L("LIFE_AND_CLOSE_CALL"),
+                      FL_I18N.L("SERIAL_KILLER_YOU_GOT_AWAY_BEFORE_ARRIVED", { VALUE: n ? FL_I18N.L("SERIAL_KILLER_THE_POSSE") : FL_I18N.L("SERIAL_KILLER_THE_POLICE") }),
                     ),
               !0,
             )
@@ -6373,56 +6376,56 @@
         W(o),
           g(a),
           say(`I ${i} to ${r}. ${d}`),
-          F(n ? "Letter to the Press" : "Interview", `You ${i} to ${r}.<br><br>${d}`, k(20 + 6 * o));
+          F(n ? FL_I18N.L("SERIAL_KILLER_LETTER_TO_THE_PRESS") : FL_I18N.L("SERIAL_KILLER_INTERVIEW"), `${FL_I18N.L("SERIAL_KILLER_YOU_TO", { I: i, R: r })}<br><br>${d}`, k(20 + 6 * o));
       };
     w("interview"),
       y({
         iconSrc: n ? a("270d-fe0f") : o("mic"),
-        title: n ? "Letter to the Press" : "Interview",
+        title: n ? FL_I18N.L("SERIAL_KILLER_LETTER_TO_THE_PRESS") : FL_I18N.L("SERIAL_KILLER_INTERVIEW"),
         surprise: !0,
         close: !0,
         lead: n
-          ? `You could send ${r} an anonymous letter signed by ${t.famous ? `the "${t.media}"` : "the killer everyone is talking about"}.<br><br>What will you write?`
-          : `${capFirst(r)} wants to do an anonymous interview with ${t.famous ? `the "${t.media}"` : "the killer everyone is talking about"}.<br><br>What will you say?`,
+          ? `${FL_I18N.L("SERIAL_KILLER_YOU_COULD_SEND_AN_ANONYMOUS", { R: r, VALUE: t.famous ? `the "${t.media}"` : FL_I18N.L("SERIAL_KILLER_THE_KILLER_EVERYONE_IS_TALKING") })}<br><br>${FL_I18N.L("SERIAL_KILLER_WHAT_WILL_YOU_WRITE")}`
+          : `${FL_I18N.L("SERIAL_KILLER_WANTS_TO_DO_AN_ANONYMOUS", { CAP_FIRST: capFirst(r), VALUE: t.famous ? `the "${t.media}"` : FL_I18N.L("SERIAL_KILLER_THE_KILLER_EVERYONE_IS_TALKING") })}<br><br>${FL_I18N.L("ROYALTY_AND_WHAT_WILL_YOU_SAY")}`,
         choices: [
           [
-            "Brag about your kills",
+            FL_I18N.L("SERIAL_KILLER_BRAG_ABOUT_YOUR_KILLS"),
             () =>
               s(
                 rint(5, 9),
                 rint(4, 8),
                 0.08,
-                n ? "The letter was printed on the front page." : "The interview went viral.",
+                n ? FL_I18N.L("SERIAL_KILLER_THE_LETTER_WAS_PRINTED_ON") : FL_I18N.L("SERIAL_KILLER_THE_INTERVIEW_WENT_VIRAL"),
               ),
           ],
           [
-            n ? "Taunt the sheriff" : "Taunt the police",
+            n ? FL_I18N.L("SERIAL_KILLER_TAUNT_THE_SHERIFF") : FL_I18N.L("SERIAL_KILLER_TAUNT_THE_POLICE"),
             () => {
               s(
                 rint(8, 14),
                 rint(8, 14),
                 0.15,
                 n
-                  ? "The sheriff swore in a dozen new deputies the next morning."
-                  : "The police chief called a press conference to respond.",
+                  ? FL_I18N.L("SERIAL_KILLER_THE_SHERIFF_SWORE_IN_A")
+                  : FL_I18N.L("SERIAL_KILLER_THE_POLICE_CHIEF_CALLED_A"),
               );
             },
           ],
           [
-            "Leave a cryptic riddle",
+            FL_I18N.L("SERIAL_KILLER_LEAVE_A_CRYPTIC_RIDDLE"),
             () =>
               s(
                 rint(4, 8),
                 rint(2, 5),
                 0.05,
                 n
-                  ? "Every tavern in town is arguing over what your riddle means."
-                  : "Internet sleuths are obsessed with solving your riddle.",
+                  ? FL_I18N.L("SERIAL_KILLER_EVERY_TAVERN_IN_TOWN_IS")
+                  : FL_I18N.L("SERIAL_KILLER_INTERNET_SLEUTHS_ARE_OBSESSED_WITH"),
               ),
           ],
           [
-            "Claim to be a copycat",
-            () => s(rint(1, 3), -rint(3, 7), 0.04, "Detectives are now chasing a killer who doesn't exist."),
+            FL_I18N.L("SERIAL_KILLER_CLAIM_TO_BE_A_COPYCAT"),
+            () => s(rint(1, 3), -rint(3, 7), 0.04, FL_I18N.L("SERIAL_KILLER_DETECTIVES_ARE_NOW_CHASING_A")),
           ],
         ],
       });
@@ -6434,7 +6437,7 @@
       d = s(n.g),
       l = state.stats.Smarts / 100,
       h = t.history[t.history.length - 1],
-      u = h ? `the death of ${h.name}` : "a string of disappearances";
+      u = h ? FL_I18N.L("SERIAL_KILLER_THE_DEATH_OF", { NAME: h.name }) : FL_I18N.L("SERIAL_KILLER_A_STRING_OF_DISAPPEARANCES");
     t.detAt = state.age;
     const c = (e) =>
         e
@@ -6448,406 +6451,406 @@
         e,
         () => {
           if (s) {
-            if (state.money < s) return notice("Broke", "You can't afford it.", null, !0);
+            if (state.money < s) return notice(FL_I18N.L("CRIME_AND_BROKE"), FL_I18N.L("LIFE_AND_YOU_CAN_T_AFFORD_IT"), null, !0);
             (state.money -= s), chaChing();
           }
           return chance(Math.max(0.05, Math.min(0.92, o)))
-            ? (g(-rint(6, 14)), say(c(n[1])), F(n[0], c(n[1]), b("Notoriety", t.notice, r)))
+            ? (g(-rint(6, 14)), say(c(n[1])), F(n[0], c(n[1]), b(FL_I18N.L("CRIME_AND_NOTORIETY"), t.notice, r)))
             : !mods.neverCaught && chance(a)
               ? (say(c(i[1])),
                 notice(
-                  "Arrested",
+                  FL_I18N.L("POOR_FAMILY_ARRESTED"),
                   `${c(i[1])}<br><br>${c(any(["{d} put the handcuffs on you personally.", "{d} read you your rights.", "This time, {he} had enough."]))}`,
                   () => G(),
                   !0,
                 ))
-              : (g(rint(8, 16)), say(c(i[1])), void F(i[0], c(i[1]), b("Notoriety", t.notice, r)));
+              : (g(rint(8, 16)), say(c(i[1])), void F(i[0], c(i[1]), b(FL_I18N.L("CRIME_AND_NOTORIETY"), t.notice, r)));
         },
       ],
       f = t.notice / 300,
       p = 1e3 * rint(2, 6),
       k = [
         {
-          t: "Detective",
+          t: FL_I18N.L("JOBS_DETECTIVE"),
           ico: o("detective"),
           lead: "{d} knocked on your door and wants to ask you a few questions about {about}.",
           c: [
             m(
-              "Answer calmly",
+              FL_I18N.L("SERIAL_KILLER_ANSWER_CALMLY"),
               0.45 + 0.4 * l - f,
               0.8 * f,
-              ["Cleared", "{d} wrote a few notes, thanked you and crossed you off the list."],
-              ["Suspicious", "Your story had holes. {d} didn't like your answers."],
+              [FL_I18N.L("MINING_AND_CLEARED"), "{d} wrote a few notes, thanked you and crossed you off the list."],
+              [FL_I18N.L("MAFIA_SUSPICIOUS"), "Your story had holes. {d} didn't like your answers."],
             ),
             m(
-              `Ask for a lawyer (${usd(p)})`,
+              FL_I18N.L("SERIAL_KILLER_ASK_FOR_A_LAWYER", { USD: usd(p) }),
               0.7 - f,
               0.05,
-              ["Nothing said", "Your lawyer did all the talking. {d} left with nothing."],
-              ["Lawyered up", "{d} is convinced an innocent person wouldn't need a lawyer."],
+              [FL_I18N.L("SERIAL_KILLER_NOTHING_SAID"), "Your lawyer did all the talking. {d} left with nothing."],
+              [FL_I18N.L("SERIAL_KILLER_LAWYERED_UP"), "{d} is convinced an innocent person wouldn't need a lawyer."],
               p,
             ),
             m(
-              "Give a fake alibi",
+              FL_I18N.L("SERIAL_KILLER_GIVE_A_FAKE_ALIBI"),
               0.45,
               0.3,
-              ["Alibi held", "{d} checked your alibi and it held up."],
-              ["Alibi fell apart", "{d} checked your alibi. It didn't hold up."],
+              [FL_I18N.L("SERIAL_KILLER_ALIBI_HELD"), "{d} checked your alibi and it held up."],
+              [FL_I18N.L("SERIAL_KILLER_ALIBI_FELL_APART"), "{d} checked your alibi. It didn't hold up."],
             ),
             m(
-              "Slam the door",
+              FL_I18N.L("SERIAL_KILLER_SLAM_THE_DOOR"),
               0.25,
               1.5 * f,
-              ["Gone", "{d} left a business card in your mailbox and drove away."],
-              ["Warrant", "{d} came back two hours later with a warrant."],
+              [FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), "{d} left a business card in your mailbox and drove away."],
+              [FL_I18N.L("SERIAL_KILLER_WARRANT"), "{d} came back two hours later with a warrant."],
             ),
           ],
         },
         {
-          t: "Station Interview",
+          t: FL_I18N.L("SERIAL_KILLER_STATION_INTERVIEW"),
           ico: a("1f6a8"),
           lead: 'You were asked to come down to the station for a "routine chat" about {about}.',
           c: [
             m(
-              "Go in and charm them",
+              FL_I18N.L("SERIAL_KILLER_GO_IN_AND_CHARM_THEM"),
               0.4 + 0.45 * l - f,
               f,
-              ["Charmed", "You joked with the officers and brought donuts. {d} walked you out personally."],
-              ["Too smooth", '{d} said you were "way too comfortable" for an innocent person.'],
+              [FL_I18N.L("SERIAL_KILLER_CHARMED"), "You joked with the officers and brought donuts. {d} walked you out personally."],
+              [FL_I18N.L("SERIAL_KILLER_TOO_SMOOTH"), '{d} said you were "way too comfortable" for an innocent person.'],
             ),
             m(
-              `Bring a lawyer (${usd(p)})`,
+              FL_I18N.L("SERIAL_KILLER_BRING_A_LAWYER", { USD: usd(p) }),
               0.72 - f,
               0.04,
-              ["Short visit", "You were in and out in twenty minutes."],
-              ["Noted", '{d} noted that you showed up with a lawyer to a "routine chat."'],
+              [FL_I18N.L("SERIAL_KILLER_SHORT_VISIT"), FL_I18N.L("SERIAL_KILLER_YOU_WERE_IN_AND_OUT")],
+              [FL_I18N.L("SERIAL_KILLER_NOTED"), '{d} noted that you showed up with a lawyer to a "routine chat."'],
               p,
             ),
             m(
-              "Refuse to go",
+              FL_I18N.L("KID_SOCIAL_REFUSE_TO_GO"),
               0.35,
               0.1,
-              ["Dropped", "{d} never followed up."],
-              ["Followed up", "{d} started parking outside your house every night."],
+              [FL_I18N.L("WAR_AND_DROPPED"), "{d} never followed up."],
+              [FL_I18N.L("SERIAL_KILLER_FOLLOWED_UP"), "{d} started parking outside your house every night."],
             ),
             m(
-              "Skip town for a week",
+              FL_I18N.L("SERIAL_KILLER_SKIP_TOWN_FOR_A_WEEK"),
               0.5,
               0.15,
-              ["Blew over", "By the time you got back, they had moved on to another lead."],
-              ["Running", '{d} told the press a "person of interest" fled the city.'],
+              [FL_I18N.L("SERIAL_KILLER_BLEW_OVER"), FL_I18N.L("SERIAL_KILLER_BY_THE_TIME_YOU_GOT")],
+              [FL_I18N.L("SERIAL_KILLER_RUNNING"), '{d} told the press a "person of interest" fled the city.'],
             ),
           ],
         },
         {
-          t: "At Your Job",
+          t: FL_I18N.L("SERIAL_KILLER_AT_YOUR_JOB_2"),
           ico: a("1f4bc"),
           lead: "{d} showed up at your job and asked your boss and coworkers about you.",
           c: [
             m(
-              "Act completely normal",
+              FL_I18N.L("SERIAL_KILLER_ACT_COMPLETELY_NORMAL"),
               0.5 + 0.3 * l - f,
               0.5 * f,
-              ["Normal", "Your coworkers told {d} you're the nicest person in the office."],
-              ["Whispers", "Now everyone at work is whispering about you."],
+              [FL_I18N.L("AVATAR_AND_NORMAL"), "Your coworkers told {d} you're the nicest person in the office."],
+              [FL_I18N.L("SYNDROMES_WHISPERS"), FL_I18N.L("SERIAL_KILLER_NOW_EVERYONE_AT_WORK_IS")],
             ),
             m(
               "Confront {d} in the lobby",
               0.3,
               0.15,
-              ["Backed off", '{d} apologized for "the inconvenience" and left.'],
-              ["Scene", "You made a scene in the lobby. Security had to escort you out."],
+              [FL_I18N.L("SERIAL_KILLER_BACKED_OFF"), '{d} apologized for "the inconvenience" and left.'],
+              [FL_I18N.L("SERIAL_KILLER_SCENE"), FL_I18N.L("SERIAL_KILLER_YOU_MADE_A_SCENE_IN")],
             ),
             m(
-              "Call in sick for a week",
+              FL_I18N.L("SERIAL_KILLER_CALL_IN_SICK_FOR_A"),
               0.55,
               0.08,
-              ["Laying low", "By the time you came back, the whispers had stopped."],
-              ["Missing", "{d} noticed you stopped showing up to work."],
+              [FL_I18N.L("CRIME_AND_LAYING_LOW"), FL_I18N.L("SERIAL_KILLER_BY_THE_TIME_YOU_CAME")],
+              [FL_I18N.L("SERIAL_KILLER_MISSING"), "{d} noticed you stopped showing up to work."],
             ),
           ],
         },
         {
-          t: "Traffic Stop",
+          t: FL_I18N.L("SERIAL_KILLER_TRAFFIC_STOP"),
           ico: a("1f697"),
           lead: 'A patrol car pulled you over for a "broken taillight." {d} is in the passenger seat and wants to look in your trunk.',
           c: [
             m(
-              "Let them search",
+              FL_I18N.L("SERIAL_KILLER_LET_THEM_SEARCH"),
               e().body || (e().stored || []).length ? 0.45 : 0.8,
               0.3,
-              ["Clean", "Your trunk was spotless. {d} looked disappointed."],
-              ["Something", "{d} found something in your trunk that you couldn't explain."],
+              [FL_I18N.L("22B_NIGHTLIFE_CLEAN"), "Your trunk was spotless. {d} looked disappointed."],
+              [FL_I18N.L("SERIAL_KILLER_SOMETHING"), "{d} found something in your trunk that you couldn't explain."],
             ),
             m(
-              "Say they need a warrant",
+              FL_I18N.L("SERIAL_KILLER_SAY_THEY_NEED_A_WARRANT"),
               0.55,
               0.1,
-              ["Free to go", "They wrote you a ticket and let you go."],
-              ["Towed", 'They towed your car "for safety reasons."'],
+              [FL_I18N.L("SERIAL_KILLER_FREE_TO_GO"), FL_I18N.L("SERIAL_KILLER_THEY_WROTE_YOU_A_TICKET")],
+              [FL_I18N.L("SERIAL_KILLER_TOWED"), FL_I18N.L("SERIAL_KILLER_THEY_TOWED_YOUR_CAR_FOR")],
             ),
             m(
-              "Floor it",
+              FL_I18N.L("MILEV_DELTA_FLOOR_IT"),
               0.2,
               0.45,
-              ["Lost them", "You lost them on the back roads. Your car is going in a lake tonight."],
-              ["Chase", "They chased you for twenty minutes before your engine gave out."],
+              [FL_I18N.L("SERIAL_KILLER_LOST_THEM"), FL_I18N.L("SERIAL_KILLER_YOU_LOST_THEM_ON_THE")],
+              [FL_I18N.L("MONEY_AND_CHASE"), FL_I18N.L("SERIAL_KILLER_THEY_CHASED_YOU_FOR_TWENTY")],
             ),
           ],
         },
         {
-          t: "Polygraph",
+          t: FL_I18N.L("SERIAL_KILLER_POLYGRAPH"),
           ico: a("1f4c8"),
           lead: '{d} asked you to take a lie detector test about {about} to "clear things up."',
           c: [
             m(
-              "Take the test",
+              FL_I18N.L("HOUSING_CARS_TAKE_THE_TEST"),
               0.35 + 0.5 * l - f,
               0.7 * f,
-              ["Passed", "You passed. {d} couldn't believe it."],
-              ["Failed", "The needle went wild on every question about the murders."],
+              [FL_I18N.L("ACCOUNT_MARKET_PASSED"), "You passed. {d} couldn't believe it."],
+              [FL_I18N.L("HOUSING_CARS_FAILED"), FL_I18N.L("SERIAL_KILLER_THE_NEEDLE_WENT_WILD_ON")],
             ),
             m(
-              "Refuse",
+              FL_I18N.L("MILEV_GENERAL_REFUSE"),
               0.5,
               0.05,
-              ["Your right", "You can't be forced to take one. {d} dropped it."],
-              ["Guilty look", "{d} told the press you refused a polygraph."],
+              [FL_I18N.L("SERIAL_KILLER_YOUR_RIGHT"), "You can't be forced to take one. {d} dropped it."],
+              [FL_I18N.L("SERIAL_KILLER_GUILTY_LOOK"), "{d} told the press you refused a polygraph."],
             ),
             m(
-              "Take it after practicing all night",
+              FL_I18N.L("SERIAL_KILLER_TAKE_IT_AFTER_PRACTICING_ALL"),
               0.45 + 0.5 * l - f,
               0.5 * f,
-              ["Ice cold", 'Your heart rate didn\'t move once. The examiner said you were "too calm."'],
-              ["Exhausted", "You were so tired you slipped up on the third question."],
+              [FL_I18N.L("BASKETBALL_ICE_COLD"), FL_I18N.L("SERIAL_KILLER_YOUR_HEART_RATE_DIDN_T")],
+              [FL_I18N.L("FIGHTER_EXHAUSTED"), FL_I18N.L("SERIAL_KILLER_YOU_WERE_SO_TIRED_YOU")],
             ),
           ],
         },
         {
-          t: "DNA Swab",
+          t: FL_I18N.L("SERIAL_KILLER_DNA_SWAB"),
           ico: a("1f9ec"),
           lead: '{d} wants a voluntary DNA sample, just to "rule you out" of {about}.',
           c: [
             m(
-              "Agree to the swab",
+              FL_I18N.L("SERIAL_KILLER_AGREE_TO_THE_SWAB"),
               0.3 - f,
               0.55,
-              ["No match", "Somehow, the lab came back inconclusive."],
-              ["Match", "Your DNA matched evidence from a crime scene."],
+              [FL_I18N.L("SERIAL_KILLER_NO_MATCH"), FL_I18N.L("SERIAL_KILLER_SOMEHOW_THE_LAB_CAME_BACK")],
+              [FL_I18N.L("RELATIONSHIPS_AND_MATCH"), FL_I18N.L("SERIAL_KILLER_YOUR_DNA_MATCHED_EVIDENCE_FROM")],
             ),
             m(
-              "Refuse",
+              FL_I18N.L("MILEV_GENERAL_REFUSE"),
               0.55,
               0.08,
-              ["Refused", "Without a warrant, they couldn't force you."],
-              ["Trash pull", "{d} pulled a coffee cup out of your trash and sent it to the lab anyway."],
+              [FL_I18N.L("ACCOUNT_SECURITY_REFUSED"), FL_I18N.L("SERIAL_KILLER_WITHOUT_A_WARRANT_THEY_COULDN")],
+              [FL_I18N.L("SERIAL_KILLER_TRASH_PULL"), "{d} pulled a coffee cup out of your trash and sent it to the lab anyway."],
             ),
             m(
-              "Swab with someone else's spit",
+              FL_I18N.L("SERIAL_KILLER_SWAB_WITH_SOMEONE_ELSE_S"),
               0.5,
               0.25,
-              ["Swapped", "The sample came back as someone the police have never heard of."],
-              ["Contaminated", "The lab noticed the sample was tampered with."],
+              [FL_I18N.L("INVEST_SWAPPED"), FL_I18N.L("SERIAL_KILLER_THE_SAMPLE_CAME_BACK_AS")],
+              [FL_I18N.L("SERIAL_KILLER_CONTAMINATED"), FL_I18N.L("SERIAL_KILLER_THE_LAB_NOTICED_THE_SAMPLE")],
             ),
           ],
         },
         {
-          t: "Lineup",
+          t: FL_I18N.L("SERIAL_KILLER_LINEUP"),
           ico: a("1f465"),
           lead: "A witness has agreed to look at a police lineup. {d} wants you to stand in it.",
           c: [
             m(
-              "Stand in the lineup",
+              FL_I18N.L("SERIAL_KILLER_STAND_IN_THE_LINEUP"),
               0.55 - f,
               0.35,
-              ["Not picked", "The witness picked a man who wasn't even a suspect."],
-              ["Picked", "The witness pointed straight at you."],
+              [FL_I18N.L("SERIAL_KILLER_NOT_PICKED"), FL_I18N.L("SERIAL_KILLER_THE_WITNESS_PICKED_A_MAN")],
+              [FL_I18N.L("BASKETBALL_PICKED"), FL_I18N.L("SERIAL_KILLER_THE_WITNESS_POINTED_STRAIGHT_AT")],
             ),
             m(
-              "Change your look first",
+              FL_I18N.L("SERIAL_KILLER_CHANGE_YOUR_LOOK_FIRST"),
               0.7 - f,
               0.2,
               [
-                "Unrecognizable",
-                "New haircut, new glasses, ten pounds lighter. The witness didn't even pause on you.",
+                FL_I18N.L("SERIAL_KILLER_UNRECOGNIZABLE"),
+                FL_I18N.L("SERIAL_KILLER_NEW_HAIRCUT_NEW_GLASSES_TEN"),
               ],
-              ["Still you", "The witness hesitated on you for a long time."],
+              [FL_I18N.L("SERIAL_KILLER_STILL_YOU"), FL_I18N.L("SERIAL_KILLER_THE_WITNESS_HESITATED_ON_YOU")],
             ),
             m(
-              "Refuse",
+              FL_I18N.L("MILEV_GENERAL_REFUSE"),
               0.45,
               0.1,
-              ["Refused", "They couldn't make you do it."],
-              ["Photo lineup", "They used your driver's license photo instead."],
+              [FL_I18N.L("ACCOUNT_SECURITY_REFUSED"), FL_I18N.L("SERIAL_KILLER_THEY_COULDN_T_MAKE_YOU")],
+              [FL_I18N.L("SERIAL_KILLER_PHOTO_LINEUP"), FL_I18N.L("SERIAL_KILLER_THEY_USED_YOUR_DRIVER_S")],
             ),
           ],
         },
         {
-          t: "2 AM Phone Call",
+          t: FL_I18N.L("SERIAL_KILLER_2_AM_PHONE_CALL"),
           ico: a("1f4de"),
           lead: "Your phone rang at 2 AM. It was {d}. \"I know it's you. I just can't prove it yet.\"",
           c: [
             m(
-              "Hang up",
+              FL_I18N.L("SALON_SURGERY_HANG_UP"),
               0.7,
               0.02,
-              ["Click", "You hung up and went back to sleep."],
-              ["Again", "{d} called back every night for a week."],
+              [FL_I18N.L("SERIAL_KILLER_CLICK"), FL_I18N.L("SERIAL_KILLER_YOU_HUNG_UP_AND_WENT")],
+              [FL_I18N.L("SERIAL_KILLER_AGAIN"), "{d} called back every night for a week."],
             ),
             m(
-              "Taunt them",
+              FL_I18N.L("SERIAL_KILLER_TAUNT_THEM"),
               0.45,
               0.12,
-              ["Rattled", "{d} went quiet, then hung up. You could hear {him} breathing hard."],
-              ["Recorded", "{d} recorded the whole call."],
+              [FL_I18N.L("SERIAL_KILLER_RATTLED"), "{d} went quiet, then hung up. You could hear {him} breathing hard."],
+              [FL_I18N.L("SERIAL_KILLER_RECORDED"), "{d} recorded the whole call."],
             ),
             m(
-              "Stay silent and listen",
+              FL_I18N.L("SERIAL_KILLER_STAY_SILENT_AND_LISTEN"),
               0.6,
               0.03,
-              ["Fishing", "{d} talked for ten minutes. {He} doesn't have anything. {He}'s fishing."],
-              ["Breathing", '{d} heard you breathing and said, "I\'ll see you soon."'],
+              [FL_I18N.L("ERA_ACTIVITIES_FISHING"), "{d} talked for ten minutes. {He} doesn't have anything. {He}'s fishing."],
+              [FL_I18N.L("SERIAL_KILLER_BREATHING"), '{d} heard you breathing and said, "I\'ll see you soon."'],
             ),
           ],
         },
         {
-          t: "Search Warrant",
+          t: FL_I18N.L("SERIAL_KILLER_SEARCH_WARRANT"),
           ico: a("1f4cb"),
           lead: "{d} showed up with a warrant to search your car and your garage.",
           c: [
             m(
-              "Let them search",
+              FL_I18N.L("SERIAL_KILLER_LET_THEM_SEARCH"),
               (e().stored || []).length ? 0.35 : 0.7,
               0.35,
-              ["Nothing found", "They tore your garage apart and found nothing."],
-              ["Evidence", "They bagged a few things from your garage. You're not sure what."],
+              [FL_I18N.L("SERIAL_KILLER_NOTHING_FOUND_2"), FL_I18N.L("SERIAL_KILLER_THEY_TORE_YOUR_GARAGE_APART")],
+              [FL_I18N.L("MAFIA_EVIDENCE"), FL_I18N.L("SERIAL_KILLER_THEY_BAGGED_A_FEW_THINGS")],
             ),
             m(
-              "Stall while you hide things",
+              FL_I18N.L("SERIAL_KILLER_STALL_WHILE_YOU_HIDE_THINGS"),
               0.45,
               0.3,
-              ["Stalled", "You bought enough time to toss a bag over the back fence."],
-              ["Caught stalling", "An officer caught you sneaking out the back with a bag."],
+              [FL_I18N.L("SERIAL_KILLER_STALLED"), FL_I18N.L("SERIAL_KILLER_YOU_BOUGHT_ENOUGH_TIME_TO")],
+              [FL_I18N.L("SERIAL_KILLER_CAUGHT_STALLING"), FL_I18N.L("SERIAL_KILLER_AN_OFFICER_CAUGHT_YOU_SNEAKING")],
             ),
             m(
-              `Call your lawyer (${usd(p)})`,
+              FL_I18N.L("SERIAL_KILLER_CALL_YOUR_LAWYER", { USD: usd(p) }),
               0.6,
               0.1,
-              ["Thrown out", "Your lawyer found a mistake in the warrant. The search was cancelled."],
-              ["Valid", "The warrant was valid. They searched anyway."],
+              [FL_I18N.L("SERIAL_KILLER_THROWN_OUT"), FL_I18N.L("SERIAL_KILLER_YOUR_LAWYER_FOUND_A_MISTAKE")],
+              [FL_I18N.L("SERIAL_KILLER_VALID"), FL_I18N.L("SERIAL_KILLER_THE_WARRANT_WAS_VALID_THEY")],
               p,
             ),
           ],
         },
         {
-          t: "Friendly Stranger",
+          t: FL_I18N.L("SERIAL_KILLER_FRIENDLY_STRANGER"),
           ico: a("1f37a"),
           lead: "A friendly stranger at the bar keeps buying you drinks and asking about the murders. You're pretty sure it's {d}, off duty.",
           c: [
             m(
-              "Play along with fake stories",
+              FL_I18N.L("SERIAL_KILLER_PLAY_ALONG_WITH_FAKE_STORIES"),
               0.4 + 0.4 * l,
               0.1,
-              ["Wild goose chase", 'You fed {d} a story about a "weird guy" from your gym. {He} bought it.'],
-              ["Too drunk", "You had one drink too many and said something you shouldn't have."],
+              [FL_I18N.L("SERIAL_KILLER_WILD_GOOSE_CHASE"), 'You fed {d} a story about a "weird guy" from your gym. {He} bought it.'],
+              [FL_I18N.L("SERIAL_KILLER_TOO_DRUNK"), FL_I18N.L("SERIAL_KILLER_YOU_HAD_ONE_DRINK_TOO")],
             ),
             m(
-              "Leave",
+              FL_I18N.L("MILEV_SEALS_LEAVE"),
               0.75,
               0.02,
-              ["Gone", "You paid your tab and left."],
-              ["Followed", "{d} followed you home."],
+              [FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), FL_I18N.L("SERIAL_KILLER_YOU_PAID_YOUR_TAB_AND")],
+              [FL_I18N.L("SERIAL_KILLER_FOLLOWED"), "{d} followed you home."],
             ),
             m(
-              "Get them drunk instead",
+              FL_I18N.L("SERIAL_KILLER_GET_THEM_DRUNK_INSTEAD"),
               0.5,
               0.05,
-              ["Loose lips", "{d} got drunk and told you everything the police have. It's not much."],
-              ["Iron liver", "{d} drank you under the table."],
+              [FL_I18N.L("SERIAL_KILLER_LOOSE_LIPS"), "{d} got drunk and told you everything the police have. It's not much."],
+              [FL_I18N.L("SERIAL_KILLER_IRON_LIVER"), "{d} drank you under the table."],
             ),
           ],
         },
         {
-          t: "Canvassing",
+          t: FL_I18N.L("SERIAL_KILLER_CANVASSING"),
           ico: a("1f3e0"),
           lead: "{d} is going door to door asking your neighbors about your schedule.",
           c: [
             m(
-              "Talk to the neighbors first",
+              FL_I18N.L("SERIAL_KILLER_TALK_TO_THE_NEIGHBORS_FIRST"),
               0.55,
               0.08,
-              ["Good neighbor", "Your neighbors told {d} you're quiet, polite and always wave."],
-              ["Too eager", "A neighbor told {d} you came by first asking what to say."],
+              [FL_I18N.L("SERIAL_KILLER_GOOD_NEIGHBOR"), "Your neighbors told {d} you're quiet, polite and always wave."],
+              [FL_I18N.L("SERIAL_KILLER_TOO_EAGER"), "A neighbor told {d} you came by first asking what to say."],
             ),
             m(
               "Invite {d} in for coffee",
               0.4 + 0.4 * l - f,
               0.15,
-              ["Coffee", "{d} left convinced you were just a lonely, harmless neighbor."],
-              ["Looked around", "{d} took a long look around your living room."],
+              [FL_I18N.L("SERIAL_KILLER_COFFEE"), "{d} left convinced you were just a lonely, harmless neighbor."],
+              [FL_I18N.L("SERIAL_KILLER_LOOKED_AROUND"), "{d} took a long look around your living room."],
             ),
             m(
-              "Hide until they leave",
+              FL_I18N.L("JEWEL_ROBBERY_HIDE_UNTIL_THEY_LEAVE"),
               0.5,
               0.05,
-              ["Hidden", "{d} skipped your house."],
-              ["Noted", "A neighbor told {d} your lights went off the second {he} pulled up."],
+              [FL_I18N.L("ACCOUNT_SECURITY_HIDDEN"), "{d} skipped your house."],
+              [FL_I18N.L("SERIAL_KILLER_NOTED"), "A neighbor told {d} your lights went off the second {he} pulled up."],
             ),
           ],
         },
         {
-          t: "Old Friend",
+          t: FL_I18N.L("LIFE1900_OLD_FRIEND"),
           ico: a("1f465"),
           lead: "{d} tracked down your childhood best friend and interviewed them about you.",
           c: [
             m(
-              "Call your old friend",
+              FL_I18N.L("SERIAL_KILLER_CALL_YOUR_OLD_FRIEND"),
               0.55,
               0.06,
-              ["Covered", "Your friend told {d} you were a sweet, quiet kid."],
-              ["Stories", "Your friend told {d} about the animals you hurt as a kid."],
+              [FL_I18N.L("SERIAL_KILLER_COVERED"), "Your friend told {d} you were a sweet, quiet kid."],
+              [FL_I18N.L("SERIAL_KILLER_STORIES"), "Your friend told {d} about the animals you hurt as a kid."],
             ),
             m(
-              "Ignore it",
+              FL_I18N.L("MILEV_GENERAL_IGNORE_IT"),
               0.5,
               0.04,
-              ["Nothing", "Your friend barely remembered you."],
-              ["Remembered", "Your friend remembered a lot more than you hoped."],
+              [FL_I18N.L("ACCOUNT_MARKET_NOTHING"), FL_I18N.L("SERIAL_KILLER_YOUR_FRIEND_BARELY_REMEMBERED_YOU")],
+              [FL_I18N.L("SERIAL_KILLER_REMEMBERED"), FL_I18N.L("SERIAL_KILLER_YOUR_FRIEND_REMEMBERED_A_LOT")],
             ),
             m(
-              "Threaten your old friend",
+              FL_I18N.L("SERIAL_KILLER_THREATEN_YOUR_OLD_FRIEND"),
               0.4,
               0.3,
-              ["Silenced", "Your friend stopped returning {d}'s calls."],
-              ["Reported", "Your friend went straight to {d} with the threat."],
+              [FL_I18N.L("MAFIA_SILENCED"), "Your friend stopped returning {d}'s calls."],
+              [FL_I18N.L("WAR_AND_REPORTED"), "Your friend went straight to {d} with the threat."],
             ),
           ],
         },
         {
-          t: "Garbage Day",
+          t: FL_I18N.L("SERIAL_KILLER_GARBAGE_DAY"),
           ico: a("1f5d1-fe0f"),
           lead: "You caught {d} going through your trash at 5 AM.",
           c: [
             m(
-              "Confront them",
+              FL_I18N.L("SALON_SURGERY_CONFRONT_THEM"),
               0.4,
               0.08,
-              ["Caught red-handed", "{d} dropped the bag and drove off, embarrassed."],
-              ["Already gone", "{d} already had what {he} needed."],
+              [FL_I18N.L("SPIRITS_AND_CAUGHT_RED_HANDED"), "{d} dropped the bag and drove off, embarrassed."],
+              [FL_I18N.L("SERIAL_KILLER_ALREADY_GONE"), "{d} already had what {he} needed."],
             ),
             m(
-              "Burn your trash from now on",
+              FL_I18N.L("SERIAL_KILLER_BURN_YOUR_TRASH_FROM_NOW"),
               0.7,
               0.03,
-              ["Ashes", "From now on, nothing leaves your house except ashes."],
-              ["Suspicious", "The neighbors are asking why you burn your trash every night."],
+              [FL_I18N.L("SERIAL_KILLER_ASHES"), FL_I18N.L("SERIAL_KILLER_FROM_NOW_ON_NOTHING_LEAVES")],
+              [FL_I18N.L("MAFIA_SUSPICIOUS"), FL_I18N.L("SERIAL_KILLER_THE_NEIGHBORS_ARE_ASKING_WHY")],
             ),
             m(
-              "Plant fake evidence in the trash",
+              FL_I18N.L("SERIAL_KILLER_PLANT_FAKE_EVIDENCE_IN_THE"),
               0.5,
               0.15,
-              ["Wrong direction", "Your fake receipts sent {d} chasing a suspect in another state."],
-              ["Too obvious", '{d} realized the "evidence" was planted for {him} to find.'],
+              [FL_I18N.L("SERIAL_KILLER_WRONG_DIRECTION"), "Your fake receipts sent {d} chasing a suspect in another state."],
+              [FL_I18N.L("SERIAL_KILLER_TOO_OBVIOUS"), '{d} realized the "evidence" was planted for {him} to find.'],
             ),
           ],
         },
@@ -6863,91 +6866,91 @@
         iconSrc: T.ico,
         title: T.t,
         surprise: !0,
-        lead: `${c(T.lead)}<br><br>What will you do?`,
-        bars: [["Notoriety", t.notice, r]],
+        lead: `${c(T.lead)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+        bars: [[FL_I18N.L("CRIME_AND_NOTORIETY"), t.notice, r]],
         choices: T.c.map(([e, t]) => [c(e), t]),
       });
   }
   const Mo = [
       () => ({
         ico: o("newspaper"),
-        t: "Breaking News",
-        d: `The evening news is running a story about ${e().famous ? `the "${e().media}"` : "a killer on the loose"} in your area.`,
+        t: FL_I18N.L("CRIME_AND_BREAKING_NEWS"),
+        d: FL_I18N.L("SERIAL_KILLER_THE_EVENING_NEWS_IS_RUNNING", { VALUE: e().famous ? `the "${e().media}"` : FL_I18N.L("SERIAL_KILLER_A_KILLER_ON_THE_LOOSE") }),
         c: [
           [
-            "Watch it proudly",
+            FL_I18N.L("SERIAL_KILLER_WATCH_IT_PROUDLY"),
             () => {
               (state.stats.Happiness = clamp(state.stats.Happiness + rint(4, 8))),
-                say("I proudly watched a news report about my murders."),
-                F("Proud", "You watched every second of it with a smile on your face.");
+                say(FL_I18N.L("SERIAL_KILLER_I_PROUDLY_WATCHED_A_NEWS")),
+                F(FL_I18N.L("FERTILITY_AND_PROUD"), FL_I18N.L("SERIAL_KILLER_YOU_WATCHED_EVERY_SECOND_OF"));
             },
           ],
           [
-            "Call in a fake tip",
+            FL_I18N.L("SERIAL_KILLER_CALL_IN_A_FAKE_TIP"),
             () =>
               chance(0.6)
                 ? (g(-rint(6, 12)),
-                  say("I called in a fake tip to the police hotline."),
-                  F("Fake tip", "The police are now chasing a lead that goes nowhere."))
+                  say(FL_I18N.L("SERIAL_KILLER_I_CALLED_IN_A_FAKE")),
+                  F(FL_I18N.L("SERIAL_KILLER_FAKE_TIP"), FL_I18N.L("SERIAL_KILLER_THE_POLICE_ARE_NOW_CHASING")))
                 : (g(rint(8, 12)),
-                  say("I called in a fake tip, but the call was recorded."),
-                  F("Recorded", "The hotline records every call. Your voice is now on file.")),
+                  say(FL_I18N.L("SERIAL_KILLER_I_CALLED_IN_A_FAKE_2")),
+                  F(FL_I18N.L("SERIAL_KILLER_RECORDED"), FL_I18N.L("SERIAL_KILLER_THE_HOTLINE_RECORDS_EVERY_CALL"))),
           ],
           [
-            "Change the channel",
+            FL_I18N.L("SERIAL_KILLER_CHANGE_THE_CHANNEL"),
             () => {
-              say("I changed the channel."), P();
+              say(FL_I18N.L("SERIAL_KILLER_I_CHANGED_THE_CHANNEL")), P();
             },
           ],
         ],
       }),
       () => ({
         ico: o("skull"),
-        t: "Copycat",
-        d: "Somebody is copying your murders, and the media is giving them credit for your work.",
+        t: FL_I18N.L("FAMILY_EVENTS_COPYCAT"),
+        d: FL_I18N.L("SERIAL_KILLER_SOMEBODY_IS_COPYING_YOUR_MURDERS"),
         c: [
           [
-            "Hunt down the copycat",
+            FL_I18N.L("SERIAL_KILLER_HUNT_DOWN_THE_COPYCAT"),
             () => {
               if (chance(0.5))
                 return (
                   W(rint(6, 10)),
                   e().kills++,
                   e().unsolved++,
-                  say("I hunted down the copycat killer."),
+                  say(FL_I18N.L("SERIAL_KILLER_I_HUNTED_DOWN_THE_COPYCAT")),
                   F(
-                    "No more copycat",
-                    "You tracked down the copycat and made sure they never copied anyone again.",
+                    FL_I18N.L("SERIAL_KILLER_NO_MORE_COPYCAT"),
+                    FL_I18N.L("SERIAL_KILLER_YOU_TRACKED_DOWN_THE_COPYCAT"),
                   )
                 );
               (state.stats.Health = clamp(state.stats.Health - rint(15, 30))),
                 hurt(),
                 g(rint(5, 10)),
-                say("I tried to hunt down a copycat killer, but they got the jump on me."),
-                F("Ambushed", "The copycat was waiting for you. You barely got away.");
+                say(FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_HUNT_DOWN")),
+                F(FL_I18N.L("SERIAL_KILLER_AMBUSHED"), FL_I18N.L("SERIAL_KILLER_THE_COPYCAT_WAS_WAITING_FOR"));
             },
           ],
           [
-            "Let them take the credit",
+            FL_I18N.L("SERIAL_KILLER_LET_THEM_TAKE_THE_CREDIT"),
             () => {
               g(-rint(10, 18)),
                 W(-rint(3, 6)),
-                say("I let a copycat killer take credit for my murders."),
+                say(FL_I18N.L("SERIAL_KILLER_I_LET_A_COPYCAT_KILLER")),
                 F(
-                  "Credit stolen",
-                  "The police are chasing the copycat now. Your fame took a hit, but so did the heat.",
+                  FL_I18N.L("SERIAL_KILLER_CREDIT_STOLEN"),
+                  FL_I18N.L("SERIAL_KILLER_THE_POLICE_ARE_CHASING_THE"),
                 );
             },
           ],
           [
-            "Write to the police to expose them",
+            FL_I18N.L("SERIAL_KILLER_WRITE_TO_THE_POLICE_TO"),
             () => {
               W(rint(5, 9)),
                 g(rint(6, 12)),
-                say("I wrote an anonymous letter to the police exposing the copycat."),
+                say(FL_I18N.L("SERIAL_KILLER_I_WROTE_AN_ANONYMOUS_LETTER")),
                 F(
-                  "Letter",
-                  "Your letter was published in every newspaper. Everyone knows who the real killer is now.",
+                  FL_I18N.L("CRIME_AND_LETTER"),
+                  FL_I18N.L("SERIAL_KILLER_YOUR_LETTER_WAS_PUBLISHED_IN"),
                 );
             },
           ],
@@ -6955,79 +6958,79 @@
       }),
       () => ({
         ico: a("1f441-fe0f"),
-        t: "Witness",
-        d: "A neighbor told a reporter they saw someone matching your description near one of your crime scenes.",
+        t: FL_I18N.L("LIFE_AND_WITNESS"),
+        d: FL_I18N.L("SERIAL_KILLER_A_NEIGHBOR_TOLD_A_REPORTER"),
         c: [
           [
-            "Pay them to forget",
+            FL_I18N.L("SERIAL_KILLER_PAY_THEM_TO_FORGET"),
             () => {
               const e = 1e3 * rint(5, 20);
               if (state.money < e)
                 return (
                   g(rint(8, 14)),
-                  say("I couldn't afford to pay off a witness."),
-                  F("Broke", "You couldn't afford to buy their silence.")
+                  say(FL_I18N.L("SERIAL_KILLER_I_COULDN_T_AFFORD_TO")),
+                  F(FL_I18N.L("CRIME_AND_BROKE"), FL_I18N.L("SERIAL_KILLER_YOU_COULDN_T_AFFORD_TO"))
                 );
               (state.money -= e),
                 chaChing(),
                 g(-rint(8, 14)),
-                say(`I paid a witness ${usd(e)} to forget what they saw.`),
-                F("Forgotten", `${usd(e)} later, the witness can't remember a thing.`);
+                say(FL_I18N.L("SERIAL_KILLER_I_PAID_A_WITNESS_TO", { USD: usd(e) })),
+                F(FL_I18N.L("LIFE_EVENTS_FORGOTTEN"), FL_I18N.L("SERIAL_KILLER_LATER_THE_WITNESS_CAN_T", { USD: usd(e) }));
             },
           ],
           [
-            "Scare them into silence",
+            FL_I18N.L("SERIAL_KILLER_SCARE_THEM_INTO_SILENCE"),
             () =>
               chance(0.55)
                 ? (g(-rint(5, 10)),
-                  say("I scared a witness into silence."),
-                  F("Silenced", "The witness took back their statement."))
+                  say(FL_I18N.L("SERIAL_KILLER_I_SCARED_A_WITNESS_INTO")),
+                  F(FL_I18N.L("MAFIA_SILENCED"), FL_I18N.L("SERIAL_KILLER_THE_WITNESS_TOOK_BACK_THEIR")))
                 : (g(rint(12, 20)),
-                  say("I tried to scare a witness, and they went straight to the police."),
+                  say(FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_SCARE_A")),
                   F(
-                    "Reported",
-                    "The witness went straight to the police with a second statement about you.",
+                    FL_I18N.L("WAR_AND_REPORTED"),
+                    FL_I18N.L("SERIAL_KILLER_THE_WITNESS_WENT_STRAIGHT_TO"),
                   )),
           ],
           [
-            "Ignore it",
+            FL_I18N.L("MILEV_GENERAL_IGNORE_IT"),
             () => {
               g(rint(5, 9)),
-                say("I ignored the witness report."),
-                F("Ignored", "The witness report is now in the case file.");
+                say(FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_WITNESS_REPORT")),
+                F(FL_I18N.L("ACCOUNT_SECURITY_IGNORED"), FL_I18N.L("SERIAL_KILLER_THE_WITNESS_REPORT_IS_NOW"));
             },
           ],
         ],
       }),
       () => ({
         ico: a("1f4fa"),
-        t: "Grieving Family",
-        d: `The family of ${e().history.length ? any(e().history).name : "one of your victims"} went on TV begging the killer to come forward.`,
+        t: FL_I18N.L("SERIAL_KILLER_GRIEVING_FAMILY"),
+        d: FL_I18N.L("SERIAL_KILLER_THE_FAMILY_OF_WENT_ON", { NAME: e().history.length ? any(e().history).name : FL_I18N.L("SERIAL_KILLER_ONE_OF_YOUR_VICTIMS") }),
         c: [
           [
-            "Feel remorse",
+            FL_I18N.L("SERIAL_KILLER_FEEL_REMORSE"),
             () => {
               (state.stats.Happiness = clamp(state.stats.Happiness - rint(5, 12))),
-                say("I felt remorse watching my victim's family on TV."),
-                F("Remorse", "For the first time, you feel something like guilt.");
+                say(FL_I18N.L("SERIAL_KILLER_I_FELT_REMORSE_WATCHING_MY")),
+                F(FL_I18N.L("SERIAL_KILLER_REMORSE"), FL_I18N.L("SERIAL_KILLER_FOR_THE_FIRST_TIME_YOU"));
             },
           ],
           [
-            "Send them an anonymous letter",
+            FL_I18N.L("SERIAL_KILLER_SEND_THEM_AN_ANONYMOUS_LETTER"),
             () => {
               W(rint(4, 7)),
                 g(rint(6, 12)),
-                say("I sent an anonymous letter to my victim's family."),
+                say(FL_I18N.L("SERIAL_KILLER_I_SENT_AN_ANONYMOUS_LETTER")),
                 F(
-                  "Letter",
-                  "The family handed your letter to the police. It was on every channel by morning.",
+                  FL_I18N.L("CRIME_AND_LETTER"),
+                  FL_I18N.L("SERIAL_KILLER_THE_FAMILY_HANDED_YOUR_LETTER"),
                 );
             },
           ],
           [
-            "Feel nothing",
+            FL_I18N.L("SERIAL_KILLER_FEEL_NOTHING"),
             () => {
-              say("I felt nothing watching my victim's family on TV."), P();
+              say(FL_I18N.L("SERIAL_KILLER_I_FELT_NOTHING_WATCHING_MY")), P();
             },
           ],
         ],
@@ -7035,30 +7038,30 @@
       () => ({
         any: !0,
         ico: a("1f9e0"),
-        t: "Dark Urges",
+        t: FL_I18N.L("SERIAL_KILLER_DARK_URGES"),
         d:
           null != e().lastKill && state.age - e().lastKill >= 2
-            ? "It's been a long time since your last kill. The urges are getting stronger."
-            : "The voice in your head is getting louder.",
+            ? FL_I18N.L("SERIAL_KILLER_IT_S_BEEN_A_LONG")
+            : FL_I18N.L("SERIAL_KILLER_THE_VOICE_IN_YOUR_HEAD"),
         c: [
-          ["Go hunting", () => _()],
+          [FL_I18N.L("SERIAL_KILLER_GO_HUNTING"), () => _()],
           [
-            "Resist the urges",
+            FL_I18N.L("SERIAL_KILLER_RESIST_THE_URGES"),
             () => {
               (state.stats.Happiness = clamp(state.stats.Happiness - rint(6, 12))),
                 g(-rint(3, 6)),
-                say("I resisted my dark urges."),
-                F("Resisted", "You resisted the urges. You feel awful, but the police have nothing new.");
+                say(FL_I18N.L("SERIAL_KILLER_I_RESISTED_MY_DARK_URGES")),
+                F(FL_I18N.L("VAMPIRE_RESISTED"), FL_I18N.L("SERIAL_KILLER_YOU_RESISTED_THE_URGES_YOU"));
             },
           ],
           [
-            "Take up a hobby instead",
+            FL_I18N.L("SERIAL_KILLER_TAKE_UP_A_HOBBY_INSTEAD"),
             () => {
               (state.stats.Happiness = clamp(state.stats.Happiness + rint(2, 5))),
                 say(
-                  `I took up ${any(["woodworking", "fishing", "knitting", "gardening", "birdwatching", "chess"])} to distract myself.`,
+                  FL_I18N.L("SERIAL_KILLER_I_TOOK_UP_TO_DISTRACT", { ANY: any(["woodworking", "fishing", "knitting", "gardening", "birdwatching", "chess"]) }),
                 ),
-                F("Hobby", "It helped. A little.");
+                F(FL_I18N.L("KID_EVENTS_HOBBY"), FL_I18N.L("SERIAL_KILLER_IT_HELPED_A_LITTLE"));
             },
           ],
         ],
@@ -7067,42 +7070,42 @@
         e().sketch
           ? {
               ico: o("pencil"),
-              t: "Police Sketch",
-              d: "Your police sketch is back on the news. A coworker just said it looks a lot like you.",
+              t: FL_I18N.L("SERIAL_KILLER_POLICE_SKETCH"),
+              d: FL_I18N.L("SERIAL_KILLER_YOUR_POLICE_SKETCH_IS_BACK"),
               c: [
                 [
-                  "Change your look",
+                  FL_I18N.L("SERIAL_KILLER_CHANGE_YOUR_LOOK"),
                   () => {
                     g(-rint(8, 14)),
-                      say("I changed my look after the police released a sketch that looked like me."),
-                      F("New look", "New haircut, new glasses. Nobody would recognize you now.");
+                      say(FL_I18N.L("SERIAL_KILLER_I_CHANGED_MY_LOOK_AFTER")),
+                      F(FL_I18N.L("SALON_SURGERY_NEW_LOOK"), FL_I18N.L("SERIAL_KILLER_NEW_HAIRCUT_NEW_GLASSES_NOBODY"));
                   },
                 ],
                 [
-                  "Stay inside for a while",
+                  FL_I18N.L("SERIAL_KILLER_STAY_INSIDE_FOR_A_WHILE"),
                   () => {
                     g(-rint(4, 8)),
                       (state.stats.Happiness = clamp(state.stats.Happiness - 4)),
-                      say("I stayed inside after a police sketch of me was released."),
-                      F("Hiding", "You didn't leave the house for a month.");
+                      say(FL_I18N.L("SERIAL_KILLER_I_STAYED_INSIDE_AFTER_A")),
+                      F(FL_I18N.L("SERIAL_KILLER_HIDING"), FL_I18N.L("SERIAL_KILLER_YOU_DIDN_T_LEAVE_THE"));
                   },
                 ],
                 [
-                  "Go out like normal",
+                  FL_I18N.L("SERIAL_KILLER_GO_OUT_LIKE_NORMAL"),
                   () => {
                     if (!mods.neverCaught && chance(0.12 + e().notice / 500))
                       return (
-                        say("Someone recognized me from the police sketch."),
+                        say(FL_I18N.L("SERIAL_KILLER_SOMEONE_RECOGNIZED_ME_FROM_THE")),
                         notice(
-                          "Recognized",
-                          "A cashier recognized you from the sketch and called the police!",
+                          FL_I18N.L("SERIAL_KILLER_RECOGNIZED"),
+                          FL_I18N.L("SERIAL_KILLER_A_CASHIER_RECOGNIZED_YOU_FROM"),
                           () => G(),
                           !0,
                         )
                       );
                     g(rint(4, 8)),
-                      say("I went out like normal after the police sketch was released."),
-                      F("Bold", "Nobody said anything. A few people stared.");
+                      say(FL_I18N.L("SERIAL_KILLER_I_WENT_OUT_LIKE_NORMAL")),
+                      F(FL_I18N.L("SERIAL_KILLER_BOLD"), FL_I18N.L("SERIAL_KILLER_NOBODY_SAID_ANYTHING_A_FEW"));
                   },
                 ],
               ],
@@ -7110,51 +7113,51 @@
           : null,
       () => ({
         ico: o("tombstone"),
-        t: "Search Party",
-        d: "Volunteers are organizing a search party near one of your old dump sites.",
+        t: FL_I18N.L("SERIAL_KILLER_SEARCH_PARTY"),
+        d: FL_I18N.L("SERIAL_KILLER_VOLUNTEERS_ARE_ORGANIZING_A_SEARCH"),
         c: [
           [
-            "Join the search",
+            FL_I18N.L("SERIAL_KILLER_JOIN_THE_SEARCH"),
             () => {
               if (chance(0.5))
                 return (
                   g(-rint(5, 10)),
                   W(2),
-                  say("I joined the search party looking for my own victim."),
+                  say(FL_I18N.L("SERIAL_KILLER_I_JOINED_THE_SEARCH_PARTY")),
                   F(
-                    "Volunteer",
-                    "You led the search party in the wrong direction all day. Everyone thanked you.",
+                    FL_I18N.L("MILEV_GREENBERETS_VOLUNTEER"),
+                    FL_I18N.L("SERIAL_KILLER_YOU_LED_THE_SEARCH_PARTY"),
                   )
                 );
               g(rint(10, 16)),
-                say("I joined the search party and a detective noticed how much I knew."),
-                F("Too helpful", "A detective noticed you seemed to know exactly where to look.");
+                say(FL_I18N.L("SERIAL_KILLER_I_JOINED_THE_SEARCH_PARTY_2")),
+                F(FL_I18N.L("SERIAL_KILLER_TOO_HELPFUL"), FL_I18N.L("SERIAL_KILLER_A_DETECTIVE_NOTICED_YOU_SEEMED"));
             },
           ],
           [
-            "Move the body",
+            FL_I18N.L("SERIAL_KILLER_MOVE_THE_BODY"),
             () =>
               chance(0.6)
                 ? (g(-rint(4, 8)),
-                  say("I moved a body before the search party found it."),
-                  F("Moved", "You moved the body the night before the search. They found nothing."))
+                  say(FL_I18N.L("SERIAL_KILLER_I_MOVED_A_BODY_BEFORE")),
+                  F(FL_I18N.L("SERIAL_KILLER_MOVED"), FL_I18N.L("SERIAL_KILLER_YOU_MOVED_THE_BODY_THE")))
                 : (e().found++,
                   g(rint(12, 18)),
                   W(rint(3, 6)),
-                  say("I tried to move a body, but the search party found it first."),
-                  F("Found", "The search party found the body before you could move it.")),
+                  say(FL_I18N.L("SERIAL_KILLER_I_TRIED_TO_MOVE_A")),
+                  F(FL_I18N.L("MINING_AND_FOUND"), FL_I18N.L("SERIAL_KILLER_THE_SEARCH_PARTY_FOUND_THE"))),
           ],
           [
-            "Stay far away",
+            FL_I18N.L("LIFE_AND_STAY_FAR_AWAY"),
             () => {
               const t = chance(0.35);
               t && (e().found++, g(rint(6, 10)), W(rint(2, 5))),
-                say(t ? "The search party found one of my victims." : "The search party came up empty."),
+                say(t ? FL_I18N.L("SERIAL_KILLER_THE_SEARCH_PARTY_FOUND_ONE") : FL_I18N.L("SERIAL_KILLER_THE_SEARCH_PARTY_CAME_UP")),
                 F(
-                  t ? "Found" : "Nothing",
+                  t ? FL_I18N.L("MINING_AND_FOUND") : FL_I18N.L("ACCOUNT_MARKET_NOTHING"),
                   t
-                    ? "The search party found one of your victims. The case is back in the news."
-                    : "The search party came up empty.",
+                    ? FL_I18N.L("SERIAL_KILLER_THE_SEARCH_PARTY_FOUND_ONE_2")
+                    : FL_I18N.L("SERIAL_KILLER_THE_SEARCH_PARTY_CAME_UP"),
                 );
             },
           ],
@@ -7164,43 +7167,43 @@
         ze()
           ? {
               ico: o("mummy"),
-              t: "Nosy Neighbor",
-              d: "Your neighbor says there's a weird smell coming from your house and wants to come inside.",
+              t: FL_I18N.L("SERIAL_KILLER_NOSY_NEIGHBOR"),
+              d: FL_I18N.L("SERIAL_KILLER_YOUR_NEIGHBOR_SAYS_THERE_S"),
               c: [
                 [
-                  "Blame a dead raccoon",
+                  FL_I18N.L("SERIAL_KILLER_BLAME_A_DEAD_RACCOON"),
                   () =>
                     chance(0.65)
-                      ? (say("I told my neighbor a raccoon died in the walls."),
-                        F("Raccoon", "Your neighbor bought it and offered to lend you an air freshener."))
+                      ? (say(FL_I18N.L("SERIAL_KILLER_I_TOLD_MY_NEIGHBOR_A")),
+                        F(FL_I18N.L("SERIAL_KILLER_RACCOON"), FL_I18N.L("SERIAL_KILLER_YOUR_NEIGHBOR_BOUGHT_IT_AND")))
                       : (g(rint(8, 14)),
-                        say("My neighbor didn't believe the raccoon story."),
-                        F("Suspicious", "Your neighbor didn't believe you and called the city.")),
+                        say(FL_I18N.L("SERIAL_KILLER_MY_NEIGHBOR_DIDN_T_BELIEVE")),
+                        F(FL_I18N.L("MAFIA_SUSPICIOUS"), FL_I18N.L("SERIAL_KILLER_YOUR_NEIGHBOR_DIDN_T_BELIEVE"))),
                 ],
                 [
-                  "Invite them in",
+                  FL_I18N.L("SERIAL_KILLER_INVITE_THEM_IN"),
                   () => {
                     if (chance(0.4))
                       return (
                         g(rint(20, 30)),
-                        say("My neighbor found my taxidermy collection."),
+                        say(FL_I18N.L("SERIAL_KILLER_MY_NEIGHBOR_FOUND_MY_TAXIDERMY")),
                         notice(
-                          "Discovered!",
-                          "Your neighbor opened the wrong door and found your taxidermy collection!",
+                          FL_I18N.L("SERIAL_KILLER_DISCOVERED"),
+                          FL_I18N.L("SERIAL_KILLER_YOUR_NEIGHBOR_OPENED_THE_WRONG"),
                           () => (mods.neverCaught ? P() : G()),
                           !0,
                         )
                       );
-                    say("I invited my neighbor in. They didn't open any doors."),
-                      F("Phew", "Your neighbor had a coffee and left. They never opened the basement door.");
+                    say(FL_I18N.L("SERIAL_KILLER_I_INVITED_MY_NEIGHBOR_IN")),
+                      F(FL_I18N.L("CRIME_AND_PHEW"), FL_I18N.L("SERIAL_KILLER_YOUR_NEIGHBOR_HAD_A_COFFEE"));
                   },
                 ],
                 [
-                  "Slam the door",
+                  FL_I18N.L("SERIAL_KILLER_SLAM_THE_DOOR"),
                   () => {
                     g(rint(4, 8)),
-                      say("I slammed the door on my nosy neighbor."),
-                      F("Rude", "Your neighbor is telling everyone on the street how rude you are.");
+                      say(FL_I18N.L("SERIAL_KILLER_I_SLAMMED_THE_DOOR_ON")),
+                      F(FL_I18N.L("FERTILITY_AND_RUDE"), FL_I18N.L("SERIAL_KILLER_YOUR_NEIGHBOR_IS_TELLING_EVERYONE"));
                   },
                 ],
               ],
@@ -7208,151 +7211,151 @@
           : null,
       () => ({
         ico: o("detective"),
-        t: "FBI Profiler",
-        d: "The FBI brought in a famous profiler. On TV, they described the killer's personality almost perfectly.",
+        t: FL_I18N.L("SERIAL_KILLER_FBI_PROFILER"),
+        d: FL_I18N.L("SERIAL_KILLER_THE_FBI_BROUGHT_IN_A"),
         c: [
           [
-            "Act the opposite",
+            FL_I18N.L("SERIAL_KILLER_ACT_THE_OPPOSITE"),
             () => {
               g(-rint(5, 10)),
-                say("I started acting the opposite of the FBI profile."),
+                say(FL_I18N.L("SERIAL_KILLER_I_STARTED_ACTING_THE_OPPOSITE")),
                 F(
-                  "Opposite",
-                  "You started volunteering and smiling at your neighbors. Nobody suspects a thing.",
+                  FL_I18N.L("SERIAL_KILLER_OPPOSITE"),
+                  FL_I18N.L("SERIAL_KILLER_YOU_STARTED_VOLUNTEERING_AND_SMILING"),
                 );
             },
           ],
           [
-            "Send the profiler a taunt",
+            FL_I18N.L("SERIAL_KILLER_SEND_THE_PROFILER_A_TAUNT"),
             () => {
               W(rint(6, 10)),
                 g(rint(10, 15)),
-                say("I sent the FBI profiler a taunting letter."),
-                F("Taunt", "The profiler read your letter on national TV. You're famous now.");
+                say(FL_I18N.L("SERIAL_KILLER_I_SENT_THE_FBI_PROFILER")),
+                F(FL_I18N.L("SERIAL_KILLER_TAUNT"), FL_I18N.L("SERIAL_KILLER_THE_PROFILER_READ_YOUR_LETTER"));
             },
           ],
           [
-            "Ignore it",
+            FL_I18N.L("MILEV_GENERAL_IGNORE_IT"),
             () => {
-              g(rint(2, 5)), say("I ignored the FBI profiler."), P();
+              g(rint(2, 5)), say(FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_FBI_PROFILER")), P();
             },
           ],
         ],
       }),
       () => ({
         ico: a("1f4f1"),
-        t: "True Crime Fans",
-        d: `A true crime podcast with millions of listeners just did a whole season about ${e().famous ? `the "${e().media}"` : "your murders"}.`,
+        t: FL_I18N.L("SERIAL_KILLER_TRUE_CRIME_FANS"),
+        d: FL_I18N.L("SERIAL_KILLER_A_TRUE_CRIME_PODCAST_WITH", { VALUE: e().famous ? `the "${e().media}"` : FL_I18N.L("SERIAL_KILLER_YOUR_MURDERS") }),
         c: [
           [
-            "Binge every episode",
+            FL_I18N.L("SERIAL_KILLER_BINGE_EVERY_EPISODE"),
             () => {
               (state.stats.Happiness = clamp(state.stats.Happiness + rint(4, 8))),
                 W(2),
-                say("I binged a podcast about my own murders."),
-                F("Binge", "They got a lot of things wrong. You loved it anyway.");
+                say(FL_I18N.L("SERIAL_KILLER_I_BINGED_A_PODCAST_ABOUT")),
+                F(FL_I18N.L("SERIAL_KILLER_BINGE"), FL_I18N.L("SERIAL_KILLER_THEY_GOT_A_LOT_OF"));
             },
           ],
           [
-            "Leave anonymous comments",
+            FL_I18N.L("SERIAL_KILLER_LEAVE_ANONYMOUS_COMMENTS"),
             () => {
               W(rint(3, 6)),
                 chance(0.3)
                   ? (g(rint(10, 15)),
-                    say("The police traced an anonymous comment I left back to my IP address."),
-                    F("Traced", "The police traced one of your comments to your IP address."))
+                    say(FL_I18N.L("SERIAL_KILLER_THE_POLICE_TRACED_AN_ANONYMOUS")),
+                    F(FL_I18N.L("SERIAL_KILLER_TRACED_2"), FL_I18N.L("SERIAL_KILLER_THE_POLICE_TRACED_ONE_OF")))
                   : (g(rint(1, 3)),
-                    say("I left anonymous comments on a true crime podcast about me."),
-                    F("Commenter", "Your comments started a wild fan theory."));
+                    say(FL_I18N.L("SERIAL_KILLER_I_LEFT_ANONYMOUS_COMMENTS_ON")),
+                    F(FL_I18N.L("SERIAL_KILLER_COMMENTER"), FL_I18N.L("SERIAL_KILLER_YOUR_COMMENTS_STARTED_A_WILD")));
             },
           ],
           [
-            "Ignore it",
+            FL_I18N.L("MILEV_GENERAL_IGNORE_IT"),
             () => {
-              say("I ignored the true crime podcast about me."), P();
+              say(FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_TRUE_CRIME")), P();
             },
           ],
         ],
       }),
       () => ({
         ico: a("1f4b0"),
-        t: "Reward Offered",
-        d: `The city is offering a ${usd(1e4 * rint(5, 50))} reward for information about the killer.`,
+        t: FL_I18N.L("SERIAL_KILLER_REWARD_OFFERED"),
+        d: FL_I18N.L("SERIAL_KILLER_THE_CITY_IS_OFFERING_A", { USD: usd(1e4 * rint(5, 50)) }),
         c: [
           [
-            "Lay low",
+            FL_I18N.L("COUNTERFEIT_LAY_LOW"),
             () => {
               g(-rint(3, 6)),
-                say("I laid low after a reward was offered for information about me."),
-                F("Laying low", "You kept your head down all year.");
+                say(FL_I18N.L("SERIAL_KILLER_I_LAID_LOW_AFTER_A")),
+                F(FL_I18N.L("CRIME_AND_LAYING_LOW"), FL_I18N.L("SERIAL_KILLER_YOU_KEPT_YOUR_HEAD_DOWN"));
             },
           ],
           [
-            "Frame someone for the reward",
+            FL_I18N.L("SERIAL_KILLER_FRAME_SOMEONE_FOR_THE_REWARD"),
             () =>
               chance(0.4)
                 ? (g(-rint(12, 20)),
-                  say("I framed someone and almost claimed the reward."),
-                  F("Framed", 'The police arrested the wrong person. The case is officially "closed."'))
+                  say(FL_I18N.L("SERIAL_KILLER_I_FRAMED_SOMEONE_AND_ALMOST")),
+                  F(FL_I18N.L("FAMILY_DRAMA_FRAMED"), FL_I18N.L("SERIAL_KILLER_THE_POLICE_ARRESTED_THE_WRONG")))
                 : (g(rint(10, 15)),
-                  say("My attempt to frame someone for the reward fell apart."),
+                  say(FL_I18N.L("SERIAL_KILLER_MY_ATTEMPT_TO_FRAME_SOMEONE")),
                   F(
-                    "Fell apart",
-                    "The person you framed had an alibi. Now the police want to know why you called.",
+                    FL_I18N.L("SERIAL_KILLER_FELL_APART"),
+                    FL_I18N.L("SERIAL_KILLER_THE_PERSON_YOU_FRAMED_HAD"),
                   )),
           ],
           [
-            "Ignore it",
+            FL_I18N.L("MILEV_GENERAL_IGNORE_IT"),
             () => {
-              g(rint(1, 4)), say("I ignored the reward."), P();
+              g(rint(1, 4)), say(FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_REWARD")), P();
             },
           ],
         ],
       }),
       () => ({
         ico: a("1f9ea"),
-        t: "Forensics Breakthrough",
-        d: "A new DNA technology is letting police reopen old cold cases.",
+        t: FL_I18N.L("SERIAL_KILLER_FORENSICS_BREAKTHROUGH"),
+        d: FL_I18N.L("SERIAL_KILLER_A_NEW_DNA_TECHNOLOGY_IS"),
         c: [
           [
-            "Destroy anything with your DNA",
+            FL_I18N.L("SERIAL_KILLER_DESTROY_ANYTHING_WITH_YOUR_DNA"),
             () => {
               g(-rint(6, 12)),
-                say("I destroyed everything that could have my DNA on it."),
-                F("Destroyed", "You burned your hairbrush, toothbrush and half your wardrobe.");
+                say(FL_I18N.L("SERIAL_KILLER_I_DESTROYED_EVERYTHING_THAT_COULD")),
+                F(FL_I18N.L("SERIAL_KILLER_DESTROYED"), FL_I18N.L("SERIAL_KILLER_YOU_BURNED_YOUR_HAIRBRUSH_TOOTHBRUSH"));
             },
           ],
           [
-            "Delete your ancestry account",
+            FL_I18N.L("SERIAL_KILLER_DELETE_YOUR_ANCESTRY_ACCOUNT"),
             () => {
               g(-rint(3, 7)),
-                say("I deleted my DNA ancestry account."),
-                F("Deleted", "You deleted your ancestry account. Hopefully nobody in your family has one.");
+                say(FL_I18N.L("SERIAL_KILLER_I_DELETED_MY_DNA_ANCESTRY")),
+                F(FL_I18N.L("BANKING_AND_DELETED"), FL_I18N.L("SERIAL_KILLER_YOU_DELETED_YOUR_ANCESTRY_ACCOUNT"));
             },
           ],
           [
-            "Don't worry about it",
+            FL_I18N.L("SERIAL_KILLER_DON_T_WORRY_ABOUT_IT"),
             () => {
               if (!mods.neverCaught && chance(0.08 + e().notice / 600))
                 return (
-                  say("A DNA match tied me to one of my murders."),
+                  say(FL_I18N.L("SERIAL_KILLER_A_DNA_MATCH_TIED_ME")),
                   notice(
-                    "DNA Match",
-                    "A distant cousin uploaded their DNA to an ancestry site. It led the police straight to you!",
+                    FL_I18N.L("SERIAL_KILLER_DNA_MATCH"),
+                    FL_I18N.L("SERIAL_KILLER_A_DISTANT_COUSIN_UPLOADED_THEIR"),
                     () => G(),
                     !0,
                   )
                 );
               g(rint(3, 7)),
-                say("I didn't worry about the new DNA technology."),
-                F("Fine", "Nothing happened. Yet.");
+                say(FL_I18N.L("SERIAL_KILLER_I_DIDN_T_WORRY_ABOUT")),
+                F(FL_I18N.L("ERA_ACTIVITIES_FINE"), FL_I18N.L("SERIAL_KILLER_NOTHING_HAPPENED_YET"));
             },
           ],
         ],
       }),
     ],
-    xo = () => (e().media ? `"${e().media}"` : "the killer"),
-    Bo = () => (e().history.length ? any(e().history).name : "one of your victims"),
+    xo = () => (e().media ? `"${e().media}"` : FL_I18N.L("SERIAL_KILLER_THE_KILLER")),
+    Bo = () => (e().history.length ? any(e().history).name : FL_I18N.L("SERIAL_KILLER_ONE_OF_YOUR_VICTIMS")),
     jo = (t, o, a, n) => [
       t,
       () => {
@@ -7364,738 +7367,738 @@
             g(i),
             say(s || o),
             renderStats(),
-            F(e, o, n > 0 ? b("Fame", t.fame, "#e8b500") : i ? b("Notoriety", t.notice, r) : "")
+            F(e, o, n > 0 ? b(FL_I18N.L("SETUP_AND_FAME"), t.fame, "#e8b500") : i ? b(FL_I18N.L("CRIME_AND_NOTORIETY"), t.notice, r) : "")
           );
         }
         const [i, s, d = 0, l = 0, h] = n;
         if ((g(d), say(h || s), renderStats(), l && !mods.neverCaught && chance(l)))
-          return notice(i, `${s}<br><br>The police are already on their way.`, () => G(), !0);
-        F(i, s, b("Notoriety", t.notice, r));
+          return notice(i, `${s}<br><br>${FL_I18N.L("SERIAL_KILLER_THE_POLICE_ARE_ALREADY_ON")}`, () => G(), !0);
+        F(i, s, b(FL_I18N.L("CRIME_AND_NOTORIETY"), t.notice, r));
       },
     ],
     No = (e, t, o, a, n = 0.7) => [
       e,
       () => {
-        if (state.money < t) return notice("Broke", `You don't have ${usd(t)}.`, null, !0);
+        if (state.money < t) return notice(FL_I18N.L("CRIME_AND_BROKE"), FL_I18N.L("MY_JOB_YOU_DON_T_HAVE", { USD: usd(t) }), null, !0);
         (state.money -= t), chaChing(), jo(e, n, o, a)[1]();
       },
     ];
   Mo.push(
     () => ({
       ico: o("newspaper"),
-      t: "Nosy Reporter",
-      d: "A crime reporter published a theory about the killer's job, age and neighborhood. She's uncomfortably close.",
+      t: FL_I18N.L("SERIAL_KILLER_NOSY_REPORTER"),
+      d: FL_I18N.L("SERIAL_KILLER_A_CRIME_REPORTER_PUBLISHED_A"),
       c: [
         jo(
-          "Feed her a false lead",
+          FL_I18N.L("SERIAL_KILLER_FEED_HER_A_FALSE_LEAD"),
           0.6,
           [
-            "False lead",
-            "She ran a whole story about your fake lead. The police are now looking in the wrong city.",
+            FL_I18N.L("SERIAL_KILLER_FALSE_LEAD"),
+            FL_I18N.L("SERIAL_KILLER_SHE_RAN_A_WHOLE_STORY"),
             2,
             -8,
-            "I fed a reporter a false lead about myself.",
+            FL_I18N.L("SERIAL_KILLER_I_FED_A_REPORTER_A"),
           ],
           [
-            "Traced",
-            "She traced your burner phone back to your neighborhood.",
+            FL_I18N.L("SERIAL_KILLER_TRACED_2"),
+            FL_I18N.L("SERIAL_KILLER_SHE_TRACED_YOUR_BURNER_PHONE"),
             12,
             0.1,
-            "A reporter traced my fake tip back to my neighborhood.",
+            FL_I18N.L("SERIAL_KILLER_A_REPORTER_TRACED_MY_FAKE"),
           ],
         ),
         jo(
-          "Send her an anonymous warning",
+          FL_I18N.L("SERIAL_KILLER_SEND_HER_AN_ANONYMOUS_WARNING"),
           0.5,
           [
-            "Scared off",
-            "She stopped writing about the case. Her editor printed your note on the front page.",
+            FL_I18N.L("SERIAL_KILLER_SCARED_OFF"),
+            FL_I18N.L("SERIAL_KILLER_SHE_STOPPED_WRITING_ABOUT_THE"),
             6,
             5,
-            "I sent a reporter an anonymous warning.",
+            FL_I18N.L("SERIAL_KILLER_I_SENT_A_REPORTER_AN"),
           ],
           [
-            "Handed over",
-            "She handed your note straight to the FBI.",
+            FL_I18N.L("SERIAL_KILLER_HANDED_OVER"),
+            FL_I18N.L("SERIAL_KILLER_SHE_HANDED_YOUR_NOTE_STRAIGHT"),
             15,
             0.15,
-            "A reporter gave my warning note to the FBI.",
+            FL_I18N.L("SERIAL_KILLER_A_REPORTER_GAVE_MY_WARNING"),
           ],
         ),
-        jo("Ignore it", 1, [
-          "Ignored",
-          "You ignored the article. Hopefully nobody else reads it.",
+        jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+          FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+          FL_I18N.L("SERIAL_KILLER_YOU_IGNORED_THE_ARTICLE_HOPEFULLY"),
           0,
           3,
-          "I ignored a reporter's theory about me.",
+          FL_I18N.L("SERIAL_KILLER_I_IGNORED_A_REPORTER_S"),
         ]),
       ],
     }),
     () => ({
       ico: a("1f4b0"),
-      t: "Murderabilia",
-      d: `An online collector is paying big money for anything connected to ${xo()}.`,
+      t: FL_I18N.L("SERIAL_KILLER_MURDERABILIA"),
+      d: FL_I18N.L("SERIAL_KILLER_AN_ONLINE_COLLECTOR_IS_PAYING", { XO: xo() }),
       c: [
         jo(
-          `Sell something from ${Bo()}`,
+          FL_I18N.L("SERIAL_KILLER_SELL_SOMETHING_FROM", { BO: Bo() }),
           0.6,
           [
-            "Sold",
-            "The collector paid you in crypto and posted the item online. True crime fans went wild.",
+            FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"),
+            FL_I18N.L("SERIAL_KILLER_THE_COLLECTOR_PAID_YOU_IN"),
             6,
             6,
-            "I sold something that belonged to one of my victims to a collector.",
+            FL_I18N.L("SERIAL_KILLER_I_SOLD_SOMETHING_THAT_BELONGED"),
           ],
           [
-            "Sting",
-            'The "collector" was an FBI agent.',
+            FL_I18N.L("SERIAL_KILLER_STING"),
+            FL_I18N.L("SERIAL_KILLER_THE_COLLECTOR_WAS_AN_FBI"),
             15,
             0.4,
-            "The murderabilia collector I sold to was an FBI agent.",
+            FL_I18N.L("SERIAL_KILLER_THE_MURDERABILIA_COLLECTOR_I_SOLD"),
           ],
         ),
         jo(
-          "Sell a fake",
+          FL_I18N.L("SERIAL_KILLER_SELL_A_FAKE"),
           0.75,
           [
-            "Scammed them",
-            "You sold a cheap knife from the dollar store as the real thing. They bought it.",
+            FL_I18N.L("SERIAL_KILLER_SCAMMED_THEM"),
+            FL_I18N.L("SERIAL_KILLER_YOU_SOLD_A_CHEAP_KNIFE"),
             2,
             0,
-            "I sold a fake murder weapon to a collector.",
+            FL_I18N.L("SERIAL_KILLER_I_SOLD_A_FAKE_MURDER"),
           ],
-          ["Called out", "The collector posted that you're a fraud. The comments are brutal.", 2, 0],
+          [FL_I18N.L("SERIAL_KILLER_CALLED_OUT"), FL_I18N.L("SERIAL_KILLER_THE_COLLECTOR_POSTED_THAT_YOU"), 2, 0],
         ),
-        jo("Ignore it", 1, [
-          "Ignored",
-          "You ignored the offer.",
+        jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+          FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+          FL_I18N.L("SERIAL_KILLER_YOU_IGNORED_THE_OFFER"),
           0,
           0,
-          "I ignored a murderabilia collector.",
+          FL_I18N.L("SERIAL_KILLER_I_IGNORED_A_MURDERABILIA_COLLECTOR"),
         ]),
       ],
     }),
     () => ({
       ico: a("1f3a8"),
-      t: "Mural",
-      d: `Someone spray-painted a huge mural of ${xo()} on the side of a building downtown.`,
+      t: FL_I18N.L("SERIAL_KILLER_MURAL"),
+      d: FL_I18N.L("SERIAL_KILLER_SOMEONE_SPRAY_PAINTED_A_HUGE", { XO: xo() }),
       c: [
         jo(
-          "Go see it in person",
+          FL_I18N.L("SERIAL_KILLER_GO_SEE_IT_IN_PERSON"),
           0.8,
           [
-            "Admired it",
-            "You stood in front of the mural for an hour. Nobody noticed the real thing was standing right there.",
+            FL_I18N.L("SERIAL_KILLER_ADMIRED_IT"),
+            FL_I18N.L("SERIAL_KILLER_YOU_STOOD_IN_FRONT_OF"),
             3,
             2,
-            "I went to see the mural of myself.",
+            FL_I18N.L("SERIAL_KILLER_I_WENT_TO_SEE_THE"),
           ],
-          ["Recognized", "A man looked from the mural to you, and back to the mural.", 10, 0.1],
+          [FL_I18N.L("SERIAL_KILLER_RECOGNIZED"), FL_I18N.L("SERIAL_KILLER_A_MAN_LOOKED_FROM_THE"), 10, 0.1],
         ),
         jo(
-          "Post a selfie with it anonymously",
+          FL_I18N.L("SERIAL_KILLER_POST_A_SELFIE_WITH_IT"),
           0.6,
           [
-            "Viral",
-            "Your faceless selfie went viral. Millions of people are guessing who posted it.",
+            FL_I18N.L("SERIAL_KILLER_VIRAL"),
+            FL_I18N.L("SERIAL_KILLER_YOUR_FACELESS_SELFIE_WENT_VIRAL"),
             9,
             10,
-            "My anonymous selfie with the mural went viral.",
+            FL_I18N.L("SERIAL_KILLER_MY_ANONYMOUS_SELFIE_WITH_THE"),
           ],
           [
-            "Reflection",
-            "Your face was visible in a window reflection in the photo.",
+            FL_I18N.L("CHURCH_REFLECTION"),
+            FL_I18N.L("SERIAL_KILLER_YOUR_FACE_WAS_VISIBLE_IN"),
             18,
             0.2,
-            "My face showed up in the reflection of a photo I posted.",
+            FL_I18N.L("SERIAL_KILLER_MY_FACE_SHOWED_UP_IN"),
           ],
         ),
-        jo("Stay away", 1, [
-          "Stayed away",
-          "You stayed far away from it.",
+        jo(FL_I18N.L("SPEND_EVENTS_STAY_AWAY"), 1, [
+          FL_I18N.L("SERIAL_KILLER_STAYED_AWAY"),
+          FL_I18N.L("SERIAL_KILLER_YOU_STAYED_FAR_AWAY_FROM"),
           0,
           -2,
-          "I stayed away from the mural of myself.",
+          FL_I18N.L("SERIAL_KILLER_I_STAYED_AWAY_FROM_THE"),
         ]),
       ],
     }),
     () => ({
       ico: a("1f383"),
-      t: "Halloween",
-      d: `Kids all over town are dressing up as ${xo()} for Halloween.`,
+      t: FL_I18N.L("KID_EVENTS_HALLOWEEN"),
+      d: FL_I18N.L("SERIAL_KILLER_KIDS_ALL_OVER_TOWN_ARE", { XO: xo() }),
       c: [
         jo(
-          "Hand out candy in the same costume",
+          FL_I18N.L("SERIAL_KILLER_HAND_OUT_CANDY_IN_THE"),
           0.7,
           [
-            "Trick or treat",
-            'You handed out candy dressed as yourself. Parents told you the costume was "very realistic."',
+            FL_I18N.L("SERIAL_KILLER_TRICK_OR_TREAT"),
+            FL_I18N.L("SERIAL_KILLER_YOU_HANDED_OUT_CANDY_DRESSED"),
             5,
             3,
-            "I handed out Halloween candy dressed as myself.",
+            FL_I18N.L("SERIAL_KILLER_I_HANDED_OUT_HALLOWEEN_CANDY"),
           ],
-          ["Too realistic", "A parent recognized the weapon you were carrying. The real one.", 14, 0.2],
+          [FL_I18N.L("SERIAL_KILLER_TOO_REALISTIC"), FL_I18N.L("SERIAL_KILLER_A_PARENT_RECOGNIZED_THE_WEAPON"), 14, 0.2],
         ),
         jo(
-          "Write to the paper that it's tasteless",
+          FL_I18N.L("SERIAL_KILLER_WRITE_TO_THE_PAPER_THAT"),
           0.9,
           [
-            "Letter printed",
-            "The paper printed your letter. Nobody suspects the person complaining.",
+            FL_I18N.L("SERIAL_KILLER_LETTER_PRINTED"),
+            FL_I18N.L("SERIAL_KILLER_THE_PAPER_PRINTED_YOUR_LETTER"),
             0,
             -5,
-            "I wrote to the paper saying the costumes were tasteless.",
+            FL_I18N.L("SERIAL_KILLER_I_WROTE_TO_THE_PAPER"),
           ],
           [
-            "Handwriting",
-            "A handwriting expert said your letter matches a note left at a crime scene.",
+            FL_I18N.L("SERIAL_KILLER_HANDWRITING"),
+            FL_I18N.L("SERIAL_KILLER_A_HANDWRITING_EXPERT_SAID_YOUR"),
             15,
             0.15,
           ],
         ),
-        jo("Enjoy the show", 1, [
-          "Proud",
-          "You watched dozens of little versions of yourself walk by.",
+        jo(FL_I18N.L("SERIAL_KILLER_ENJOY_THE_SHOW"), 1, [
+          FL_I18N.L("FERTILITY_AND_PROUD"),
+          FL_I18N.L("SERIAL_KILLER_YOU_WATCHED_DOZENS_OF_LITTLE"),
           2,
           0,
-          "I enjoyed seeing kids dressed as me for Halloween.",
+          FL_I18N.L("SERIAL_KILLER_I_ENJOYED_SEEING_KIDS_DRESSED"),
         ]),
       ],
     }),
     () => ({
       ico: a("1f52e"),
-      t: "TV Psychic",
-      d: "A TV psychic claims she knows the killer's identity and will reveal it live next week.",
+      t: FL_I18N.L("SERIAL_KILLER_TV_PSYCHIC"),
+      d: FL_I18N.L("SERIAL_KILLER_A_TV_PSYCHIC_CLAIMS_SHE"),
       c: [
         jo(
-          "Call in to the show",
+          FL_I18N.L("SERIAL_KILLER_CALL_IN_TO_THE_SHOW"),
           0.6,
           [
-            "On air",
-            "You called in and told her she was wrong. Your voice played on every channel.",
+            FL_I18N.L("SERIAL_KILLER_ON_AIR"),
+            FL_I18N.L("SERIAL_KILLER_YOU_CALLED_IN_AND_TOLD"),
             7,
             8,
-            "I called in to a psychic's TV show about me.",
+            FL_I18N.L("SERIAL_KILLER_I_CALLED_IN_TO_A"),
           ],
-          ["Voice match", "A detective matched your voice to an old 911 call.", 15, 0.2],
+          [FL_I18N.L("SERIAL_KILLER_VOICE_MATCH"), FL_I18N.L("SERIAL_KILLER_A_DETECTIVE_MATCHED_YOUR_VOICE"), 15, 0.2],
         ),
         jo(
-          'Send her a "prediction" of your own',
+          FL_I18N.L("SERIAL_KILLER_SEND_HER_A_PREDICTION_OF"),
           0.55,
           [
-            "Spooky",
-            "You mailed her a prediction that came true. Now the whole country thinks you're a ghost.",
+            FL_I18N.L("SALON_SURGERY_SPOOKY"),
+            FL_I18N.L("SERIAL_KILLER_YOU_MAILED_HER_A_PREDICTION"),
             10,
             12,
-            "I mailed a TV psychic a prediction that came true.",
+            FL_I18N.L("SERIAL_KILLER_I_MAILED_A_TV_PSYCHIC"),
           ],
-          ["Postmark", "The postmark led police to your local post office.", 14, 0.15],
+          [FL_I18N.L("SERIAL_KILLER_POSTMARK"), FL_I18N.L("SERIAL_KILLER_THE_POSTMARK_LED_POLICE_TO"), 14, 0.15],
         ),
-        jo("Ignore it", 1, [
-          "Nothing",
-          "She guessed a dentist from Ohio. Not even close.",
+        jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+          FL_I18N.L("ACCOUNT_MARKET_NOTHING"),
+          FL_I18N.L("SERIAL_KILLER_SHE_GUESSED_A_DENTIST_FROM"),
           0,
           0,
-          "I ignored a TV psychic who claimed to know who I am.",
+          FL_I18N.L("SERIAL_KILLER_I_IGNORED_A_TV_PSYCHIC"),
         ]),
       ],
     }),
     () => ({
       ico: o("detective"),
-      t: "Detective Podcast",
-      d: "The lead detective on your case started a podcast about the investigation.",
+      t: FL_I18N.L("SERIAL_KILLER_DETECTIVE_PODCAST"),
+      d: FL_I18N.L("SERIAL_KILLER_THE_LEAD_DETECTIVE_ON_YOUR"),
       c: [
         jo(
-          "Leave a taunting voicemail",
+          FL_I18N.L("SERIAL_KILLER_LEAVE_A_TAUNTING_VOICEMAIL"),
           0.55,
           [
-            "Episode 12",
-            "They played your voicemail on the show. It's their most downloaded episode ever.",
+            FL_I18N.L("SERIAL_KILLER_EPISODE_12"),
+            FL_I18N.L("SERIAL_KILLER_THEY_PLAYED_YOUR_VOICEMAIL_ON"),
             10,
             14,
-            "I left a taunting voicemail on a detective's podcast.",
+            FL_I18N.L("SERIAL_KILLER_I_LEFT_A_TAUNTING_VOICEMAIL"),
           ],
-          ["Traced", "The voicemail was traced to a payphone a block from your house.", 18, 0.2],
+          [FL_I18N.L("SERIAL_KILLER_TRACED_2"), FL_I18N.L("SERIAL_KILLER_THE_VOICEMAIL_WAS_TRACED_TO"), 18, 0.2],
         ),
         jo(
-          "Listen to every episode",
+          FL_I18N.L("SERIAL_KILLER_LISTEN_TO_EVERY_EPISODE"),
           0.9,
           [
-            "Studied",
-            "You learned exactly what the police know, and what they don't.",
+            FL_I18N.L("SERIAL_KILLER_STUDIED"),
+            FL_I18N.L("SERIAL_KILLER_YOU_LEARNED_EXACTLY_WHAT_THE"),
             0,
             -6,
-            "I listened to a podcast about my own investigation.",
+            FL_I18N.L("SERIAL_KILLER_I_LISTENED_TO_A_PODCAST"),
           ],
-          ["Spotted", "You realized they're closer than you thought.", 8, 0],
+          [FL_I18N.L("22B_NIGHTLIFE_SPOTTED"), FL_I18N.L("SERIAL_KILLER_YOU_REALIZED_THEY_RE_CLOSER"), 8, 0],
         ),
-        jo("Ignore it", 1, [
-          "Ignored",
-          "You didn't listen.",
+        jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+          FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+          FL_I18N.L("SERIAL_KILLER_YOU_DIDN_T_LISTEN"),
           0,
           2,
-          "I ignored a detective's podcast about me.",
+          FL_I18N.L("SERIAL_KILLER_I_IGNORED_A_DETECTIVE_S"),
         ]),
       ],
     }),
     () => ({
       ico: a("1f3a5"),
-      t: "Documentary Crew",
-      d: "A documentary crew is interviewing people in your neighborhood about the murders.",
+      t: FL_I18N.L("SERIAL_KILLER_DOCUMENTARY_CREW"),
+      d: FL_I18N.L("SERIAL_KILLER_A_DOCUMENTARY_CREW_IS_INTERVIEWING"),
       c: [
         jo(
-          'Give an interview as a "neighbor"',
+          FL_I18N.L("SERIAL_KILLER_GIVE_AN_INTERVIEW_AS_A"),
           0.7,
           [
-            "Screen time",
-            'You told the camera you "never felt safe" here. The documentary became a hit.',
+            FL_I18N.L("SERIAL_KILLER_SCREEN_TIME"),
+            FL_I18N.L("SERIAL_KILLER_YOU_TOLD_THE_CAMERA_YOU"),
             6,
             4,
-            "I gave an interview to a documentary about my own murders.",
+            FL_I18N.L("SERIAL_KILLER_I_GAVE_AN_INTERVIEW_TO"),
           ],
           [
-            "Too much detail",
-            "You knew details that were never released. The director called the police.",
+            FL_I18N.L("SERIAL_KILLER_TOO_MUCH_DETAIL"),
+            FL_I18N.L("SERIAL_KILLER_YOU_KNEW_DETAILS_THAT_WERE"),
             16,
             0.25,
           ],
         ),
-        jo("Hide inside until they leave", 1, [
-          "Hidden",
-          "You kept your curtains closed for a week.",
+        jo(FL_I18N.L("SERIAL_KILLER_HIDE_INSIDE_UNTIL_THEY_LEAVE"), 1, [
+          FL_I18N.L("ACCOUNT_SECURITY_HIDDEN"),
+          FL_I18N.L("SERIAL_KILLER_YOU_KEPT_YOUR_CURTAINS_CLOSED"),
           0,
           -3,
-          "I hid from a documentary crew.",
+          FL_I18N.L("SERIAL_KILLER_I_HID_FROM_A_DOCUMENTARY"),
         ]),
         jo(
-          "Slash their van tires",
+          FL_I18N.L("SERIAL_KILLER_SLASH_THEIR_VAN_TIRES"),
           0.6,
           [
-            "Delayed",
-            "The crew left town to get new tires and never came back.",
+            FL_I18N.L("SERIAL_KILLER_DELAYED"),
+            FL_I18N.L("SERIAL_KILLER_THE_CREW_LEFT_TOWN_TO"),
             2,
             3,
-            "I slashed a documentary crew's tires.",
+            FL_I18N.L("SERIAL_KILLER_I_SLASHED_A_DOCUMENTARY_CREW"),
           ],
-          ["On camera", "Their dash cam caught you.", 14, 0.25],
+          [FL_I18N.L("SERIAL_KILLER_ON_CAMERA"), FL_I18N.L("SERIAL_KILLER_THEIR_DASH_CAM_CAUGHT_YOU"), 14, 0.25],
         ),
       ],
     }),
     () => ({
       ico: a("1f37f"),
-      t: "Movie Deal",
-      d: `A big Hollywood studio announced a movie about ${xo()}.`,
+      t: FL_I18N.L("SERIAL_KILLER_MOVIE_DEAL"),
+      d: FL_I18N.L("SERIAL_KILLER_A_BIG_HOLLYWOOD_STUDIO_ANNOUNCED", { XO: xo() }),
       c: [
         jo(
-          'Send the studio "corrections"',
+          FL_I18N.L("SERIAL_KILLER_SEND_THE_STUDIO_CORRECTIONS"),
           0.6,
           [
-            "Rewrite",
-            "The studio rewrote the script based on your letter. The trailer has 50 million views.",
+            FL_I18N.L("SERIAL_KILLER_REWRITE"),
+            FL_I18N.L("SERIAL_KILLER_THE_STUDIO_REWROTE_THE_SCRIPT"),
             12,
             12,
-            "I sent a movie studio corrections about my own murders.",
+            FL_I18N.L("SERIAL_KILLER_I_SENT_A_MOVIE_STUDIO"),
           ],
-          ["Evidence", "The studio handed your letter to the FBI.", 16, 0.15],
+          [FL_I18N.L("MAFIA_EVIDENCE"), FL_I18N.L("SERIAL_KILLER_THE_STUDIO_HANDED_YOUR_LETTER"), 16, 0.15],
         ),
         jo(
-          "Get hired as an extra",
+          FL_I18N.L("SERIAL_KILLER_GET_HIRED_AS_AN_EXTRA"),
           0.65,
           [
-            "Background",
-            "You're in the background of a scene about yourself. Nobody will ever know.",
+            FL_I18N.L("SERIAL_KILLER_BACKGROUND"),
+            FL_I18N.L("SERIAL_KILLER_YOU_RE_IN_THE_BACKGROUND"),
             6,
             3,
-            "I got hired as an extra in a movie about myself.",
+            FL_I18N.L("SERIAL_KILLER_I_GOT_HIRED_AS_AN"),
           ],
-          ["Too accurate", 'The director asked why you know how to hold the knife "so naturally."', 10, 0.08],
+          [FL_I18N.L("SERIAL_KILLER_TOO_ACCURATE"), FL_I18N.L("SERIAL_KILLER_THE_DIRECTOR_ASKED_WHY_YOU"), 10, 0.08],
         ),
-        jo("Ignore it", 1, [
-          "Ignored",
-          "You'll watch it when it comes out.",
+        jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+          FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+          FL_I18N.L("SERIAL_KILLER_YOU_LL_WATCH_IT_WHEN"),
           2,
           0,
-          "I ignored the movie about me.",
+          FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_MOVIE_ABOUT"),
         ]),
       ],
     }),
     () => ({
       ico: o("detective"),
-      t: "Wrong Man",
-      d: "The police arrested an innocent man for your murders. He's on the news crying in handcuffs.",
+      t: FL_I18N.L("SERIAL_KILLER_WRONG_MAN"),
+      d: FL_I18N.L("SERIAL_KILLER_THE_POLICE_ARRESTED_AN_INNOCENT"),
       c: [
-        jo("Let him take the fall", 1, [
-          "Off the hook",
-          'The case is "closed." The real killer is still out there.',
+        jo(FL_I18N.L("SERIAL_KILLER_LET_HIM_TAKE_THE_FALL"), 1, [
+          FL_I18N.L("SERIAL_KILLER_OFF_THE_HOOK"),
+          FL_I18N.L("SERIAL_KILLER_THE_CASE_IS_CLOSED_THE"),
           -4,
           -18,
-          "An innocent man was arrested for my crimes, and I let him take the fall.",
+          FL_I18N.L("SERIAL_KILLER_AN_INNOCENT_MAN_WAS_ARRESTED"),
         ]),
         jo(
-          "Send proof it wasn't him",
+          FL_I18N.L("SERIAL_KILLER_SEND_PROOF_IT_WASN_T"),
           0.6,
           [
-            "Freed",
-            "He was released, and the whole country knows the real killer is still out there.",
+            FL_I18N.L("SERIAL_KILLER_FREED"),
+            FL_I18N.L("SERIAL_KILLER_HE_WAS_RELEASED_AND_THE"),
             12,
             14,
-            "I sent the police proof that the man they arrested was innocent.",
+            FL_I18N.L("SERIAL_KILLER_I_SENT_THE_POLICE_PROOF"),
           ],
-          ["Fingerprint", "There was a partial fingerprint on your letter.", 18, 0.2],
+          [FL_I18N.L("SERIAL_KILLER_FINGERPRINT"), FL_I18N.L("SERIAL_KILLER_THERE_WAS_A_PARTIAL_FINGERPRINT"), 18, 0.2],
         ),
         jo(
-          "Kill again while he's locked up",
+          FL_I18N.L("SERIAL_KILLER_KILL_AGAIN_WHILE_HE_S"),
           0.5,
           [
-            "Proof",
-            "He was released the next day. The media went crazy.",
+            FL_I18N.L("SERIAL_KILLER_PROOF"),
+            FL_I18N.L("SERIAL_KILLER_HE_WAS_RELEASED_THE_NEXT"),
             14,
             18,
-            "I killed again while an innocent man was in jail for my crimes.",
+            FL_I18N.L("SERIAL_KILLER_I_KILLED_AGAIN_WHILE_AN"),
           ],
-          ["Sloppy", "You rushed it and left evidence behind.", 20, 0.25],
+          [FL_I18N.L("COUNTERFEIT_SLOPPY"), FL_I18N.L("SERIAL_KILLER_YOU_RUSHED_IT_AND_LEFT"), 20, 0.25],
         ),
       ],
     }),
     () => ({
       ico: a("1f56f-fe0f"),
-      t: "Vigil",
-      d: `The town is holding a candlelight vigil for ${Bo()}.`,
+      t: FL_I18N.L("SERIAL_KILLER_VIGIL"),
+      d: FL_I18N.L("SERIAL_KILLER_THE_TOWN_IS_HOLDING_A", { BO: Bo() }),
       c: [
         jo(
-          "Attend the vigil",
+          FL_I18N.L("SERIAL_KILLER_ATTEND_THE_VIGIL"),
           0.75,
           [
-            "Candle",
-            "You held a candle and hugged the family. Nobody suspected a thing.",
+            FL_I18N.L("ARTTHEFT_CANDLE"),
+            FL_I18N.L("SERIAL_KILLER_YOU_HELD_A_CANDLE_AND"),
             4,
             2,
-            "I attended a candlelight vigil for one of my victims.",
+            FL_I18N.L("SERIAL_KILLER_I_ATTENDED_A_CANDLELIGHT_VIGIL"),
           ],
-          ["Watched", "Undercover detectives were photographing everyone who came.", 14, 0.1],
+          [FL_I18N.L("SERIAL_KILLER_WATCHED"), FL_I18N.L("SERIAL_KILLER_UNDERCOVER_DETECTIVES_WERE_PHOTOGRAPHING_EVERY"), 14, 0.1],
         ),
         jo(
-          "Leave flowers anonymously",
+          FL_I18N.L("SERIAL_KILLER_LEAVE_FLOWERS_ANONYMOUSLY"),
           0.85,
           [
-            "Flowers",
-            'Your flowers made the news. Reporters are calling it "the killer\'s apology."',
+            FL_I18N.L("CRYPTO_RICH_FLOWERS"),
+            FL_I18N.L("SERIAL_KILLER_YOUR_FLOWERS_MADE_THE_NEWS"),
             6,
             6,
-            "I left flowers at a vigil for one of my victims.",
+            FL_I18N.L("SERIAL_KILLER_I_LEFT_FLOWERS_AT_A"),
           ],
-          ["Florist", "The police tracked down the florist who sold them.", 12, 0.1],
+          [FL_I18N.L("MAFIA_FLORIST"), FL_I18N.L("SERIAL_KILLER_THE_POLICE_TRACKED_DOWN_THE"), 12, 0.1],
         ),
-        jo("Stay home", 1, [
-          "Stayed home",
-          "You watched it on the news.",
+        jo(FL_I18N.L("KID_EVENTS_STAY_HOME"), 1, [
+          FL_I18N.L("SERIAL_KILLER_STAYED_HOME"),
+          FL_I18N.L("SERIAL_KILLER_YOU_WATCHED_IT_ON_THE"),
           0,
           0,
-          "I watched a vigil for one of my victims on the news.",
+          FL_I18N.L("SERIAL_KILLER_I_WATCHED_A_VIGIL_FOR"),
         ]),
       ],
     }),
     () => ({
       ico: a("1f4d6"),
-      t: "True Crime Book",
-      d: `An author published a bestselling book about ${xo()}. Almost everything in it is wrong.`,
+      t: FL_I18N.L("SERIAL_KILLER_TRUE_CRIME_BOOK"),
+      d: FL_I18N.L("SERIAL_KILLER_AN_AUTHOR_PUBLISHED_A_BESTSELLING", { XO: xo() }),
       c: [
         jo(
-          "Post a rebuttal online",
+          FL_I18N.L("SERIAL_KILLER_POST_A_REBUTTAL_ONLINE"),
           0.6,
           [
-            "Rebuttal",
-            'Your post went viral. Fans are calling it the "real story."',
+            FL_I18N.L("SERIAL_KILLER_REBUTTAL"),
+            FL_I18N.L("SERIAL_KILLER_YOUR_POST_WENT_VIRAL_FANS"),
             8,
             10,
-            "I posted a rebuttal to a true crime book about me.",
+            FL_I18N.L("SERIAL_KILLER_I_POSTED_A_REBUTTAL_TO"),
           ],
-          ["Too accurate", "Police noticed your post had details only the killer would know.", 16, 0.2],
+          [FL_I18N.L("SERIAL_KILLER_TOO_ACCURATE"), FL_I18N.L("SERIAL_KILLER_POLICE_NOTICED_YOUR_POST_HAD"), 16, 0.2],
         ),
-        No("Buy every copy in town", 800, [
-          "Bought out",
-          "You bought every copy in town. The author thinks the book is selling great.",
+        No(FL_I18N.L("SERIAL_KILLER_BUY_EVERY_COPY_IN_TOWN"), 800, [
+          FL_I18N.L("SERIAL_KILLER_BOUGHT_OUT"),
+          FL_I18N.L("SERIAL_KILLER_YOU_BOUGHT_EVERY_COPY_IN"),
           2,
           0,
-          "I bought every copy of a book about me.",
+          FL_I18N.L("SERIAL_KILLER_I_BOUGHT_EVERY_COPY_OF"),
         ]),
-        jo("Read it for fun", 1, [
-          "Fiction",
-          "It was like reading about a stranger.",
+        jo(FL_I18N.L("SERIAL_KILLER_READ_IT_FOR_FUN"), 1, [
+          FL_I18N.L("SERIAL_KILLER_FICTION"),
+          FL_I18N.L("SERIAL_KILLER_IT_WAS_LIKE_READING_ABOUT"),
           0,
           0,
-          "I read a true crime book about myself.",
+          FL_I18N.L("SERIAL_KILLER_I_READ_A_TRUE_CRIME"),
         ]),
       ],
     }),
     () => ({
       ico: a("1f4bb"),
-      t: "Internet Dare",
-      d: "An online forum dared the killer to prove they're real by striking on a specific date.",
+      t: FL_I18N.L("SERIAL_KILLER_INTERNET_DARE"),
+      d: FL_I18N.L("SERIAL_KILLER_AN_ONLINE_FORUM_DARED_THE"),
       c: [
         jo(
-          "Take the dare",
+          FL_I18N.L("LIFE_AND_TAKE_THE_DARE"),
           0.55,
           [
-            "Proved it",
-            "You did it on the exact date. The forum crashed from all the traffic.",
+            FL_I18N.L("SERIAL_KILLER_PROVED_IT"),
+            FL_I18N.L("SERIAL_KILLER_YOU_DID_IT_ON_THE"),
             14,
             18,
-            "I took an online dare to prove I was real.",
+            FL_I18N.L("SERIAL_KILLER_I_TOOK_AN_ONLINE_DARE"),
           ],
-          ["Expected", "The police were waiting near every likely target that night.", 20, 0.25],
+          [FL_I18N.L("SERIAL_KILLER_EXPECTED"), FL_I18N.L("SERIAL_KILLER_THE_POLICE_WERE_WAITING_NEAR"), 20, 0.25],
         ),
         jo(
-          "Post fake proof",
+          FL_I18N.L("SERIAL_KILLER_POST_FAKE_PROOF"),
           0.7,
           [
-            "Believers",
-            "Half the forum believes you. The other half thinks you're a troll.",
+            FL_I18N.L("SERIAL_KILLER_BELIEVERS"),
+            FL_I18N.L("SERIAL_KILLER_HALF_THE_FORUM_BELIEVES_YOU"),
             4,
             4,
-            "I posted fake proof on a true crime forum.",
+            FL_I18N.L("SERIAL_KILLER_I_POSTED_FAKE_PROOF_ON"),
           ],
-          ["IP address", "A moderator handed your IP address to the police.", 12, 0.12],
+          [FL_I18N.L("SERIAL_KILLER_IP_ADDRESS"), FL_I18N.L("SERIAL_KILLER_A_MODERATOR_HANDED_YOUR_IP"), 12, 0.12],
         ),
-        jo("Ignore it", 1, [
-          "Ignored",
-          "You don't take orders from the internet.",
+        jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+          FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+          FL_I18N.L("SERIAL_KILLER_YOU_DON_T_TAKE_ORDERS"),
           -2,
           0,
-          "I ignored an internet dare.",
+          FL_I18N.L("SERIAL_KILLER_I_IGNORED_AN_INTERNET_DARE"),
         ]),
       ],
     }),
     () => ({
       ico: o("detective"),
-      t: "Bounty Hunter",
-      d: "A famous bounty hunter announced he's going after the reward on your head.",
+      t: FL_I18N.L("AVATAR_AND_BOUNTY_HUNTER"),
+      d: FL_I18N.L("SERIAL_KILLER_A_FAMOUS_BOUNTY_HUNTER_ANNOUNCED"),
       c: [
         jo(
-          "Set a trap for him",
+          FL_I18N.L("SERIAL_KILLER_SET_A_TRAP_FOR_HIM"),
           0.5,
           [
-            "Gone",
-            "The bounty hunter vanished. The media is terrified.",
+            FL_I18N.L("SOCIAL_ACCOUNTS_GONE"),
+            FL_I18N.L("SERIAL_KILLER_THE_BOUNTY_HUNTER_VANISHED_THE"),
             12,
             15,
-            "I dealt with a bounty hunter who was after me.",
+            FL_I18N.L("SERIAL_KILLER_I_DEALT_WITH_A_BOUNTY"),
           ],
-          ["Ambushed", "He was ready for you and called the police.", 15, 0.3],
+          [FL_I18N.L("SERIAL_KILLER_AMBUSHED"), FL_I18N.L("SERIAL_KILLER_HE_WAS_READY_FOR_YOU"), 15, 0.3],
         ),
-        No("Skip town for a while", 3e3, [
-          "Laying low",
-          "You spent the year in a cheap motel three states away.",
+        No(FL_I18N.L("SERIAL_KILLER_SKIP_TOWN_FOR_A_WHILE"), 3e3, [
+          FL_I18N.L("CRIME_AND_LAYING_LOW"),
+          FL_I18N.L("SERIAL_KILLER_YOU_SPENT_THE_YEAR_IN"),
           0,
           -12,
-          "I skipped town to avoid a bounty hunter.",
+          FL_I18N.L("SERIAL_KILLER_I_SKIPPED_TOWN_TO_AVOID"),
         ]),
         jo(
-          "Ignore him",
+          FL_I18N.L("CHURCH_IGNORE_HIM"),
           0.8,
-          ["Nothing", "He went after the wrong guy.", 2, 0, "I ignored a bounty hunter."],
-          ["Found you", "He found your house.", 14, 0.2],
+          [FL_I18N.L("ACCOUNT_MARKET_NOTHING"), FL_I18N.L("SERIAL_KILLER_HE_WENT_AFTER_THE_WRONG"), 2, 0, FL_I18N.L("SERIAL_KILLER_I_IGNORED_A_BOUNTY_HUNTER")],
+          [FL_I18N.L("SERIAL_KILLER_FOUND_YOU"), FL_I18N.L("SERIAL_KILLER_HE_FOUND_YOUR_HOUSE"), 14, 0.2],
         ),
       ],
     }),
     () => ({
       ico: a("1f4de"),
-      t: "Tip Line",
-      d: "The police set up a tip line just for your case.",
+      t: FL_I18N.L("SERIAL_KILLER_TIP_LINE"),
+      d: FL_I18N.L("SERIAL_KILLER_THE_POLICE_SET_UP_A"),
       c: [
         jo(
-          "Flood it with fake tips",
+          FL_I18N.L("SERIAL_KILLER_FLOOD_IT_WITH_FAKE_TIPS"),
           0.65,
           [
-            "Swamped",
-            "The tip line is drowning in nonsense. Real tips are getting lost.",
+            FL_I18N.L("SERIAL_KILLER_SWAMPED"),
+            FL_I18N.L("SERIAL_KILLER_THE_TIP_LINE_IS_DROWNING"),
             2,
             -10,
-            "I flooded the police tip line with fake tips.",
+            FL_I18N.L("SERIAL_KILLER_I_FLOODED_THE_POLICE_TIP"),
           ],
-          ["Traced", "One of the calls was traced back to you.", 14, 0.12],
+          [FL_I18N.L("SERIAL_KILLER_TRACED_2"), FL_I18N.L("SERIAL_KILLER_ONE_OF_THE_CALLS_WAS"), 14, 0.12],
         ),
         jo(
-          "Call in a tip about yourself",
+          FL_I18N.L("SERIAL_KILLER_CALL_IN_A_TIP_ABOUT"),
           0.5,
           [
-            "Taunt",
-            "You described yourself perfectly, then hung up. The recording went viral.",
+            FL_I18N.L("SERIAL_KILLER_TAUNT"),
+            FL_I18N.L("SERIAL_KILLER_YOU_DESCRIBED_YOURSELF_PERFECTLY_THEN"),
             12,
             16,
-            "I called the police tip line and described myself.",
+            FL_I18N.L("SERIAL_KILLER_I_CALLED_THE_POLICE_TIP"),
           ],
-          ["Too close", "They traced the call before you hung up.", 20, 0.3],
+          [FL_I18N.L("SERIAL_KILLER_TOO_CLOSE"), FL_I18N.L("SERIAL_KILLER_THEY_TRACED_THE_CALL_BEFORE"), 20, 0.3],
         ),
-        jo("Ignore it", 1, ["Ignored", "You didn't call.", 0, 2, "I ignored the police tip line."]),
+        jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [FL_I18N.L("ACCOUNT_SECURITY_IGNORED"), FL_I18N.L("SERIAL_KILLER_YOU_DIDN_T_CALL"), 0, 2, FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_POLICE_TIP")]),
       ],
     }),
     () => ({
       ico: a("1f48c"),
-      t: "Superfan",
-      d: `Someone online says they're ${xo()}'s biggest fan and wants to meet in person.`,
+      t: FL_I18N.L("SERIAL_KILLER_SUPERFAN"),
+      d: FL_I18N.L("SERIAL_KILLER_SOMEONE_ONLINE_SAYS_THEY_RE", { XO: xo() }),
       c: [
         jo(
-          "Meet them",
+          FL_I18N.L("SERIAL_KILLER_MEET_THEM"),
           0.5,
           [
-            "Superfan",
-            "They cried when they realized it was really you. They'll never tell anyone.",
+            FL_I18N.L("SERIAL_KILLER_SUPERFAN"),
+            FL_I18N.L("SERIAL_KILLER_THEY_CRIED_WHEN_THEY_REALIZED"),
             8,
             6,
-            "I met my biggest fan in person.",
+            FL_I18N.L("SERIAL_KILLER_I_MET_MY_BIGGEST_FAN"),
           ],
-          ["Undercover", 'The "superfan" was an undercover cop.', 15, 0.5],
+          [FL_I18N.L("ACTING_UNDERCOVER"), FL_I18N.L("SERIAL_KILLER_THE_SUPERFAN_WAS_AN_UNDERCOVER"), 15, 0.5],
         ),
         jo(
-          "Send them a signed note",
+          FL_I18N.L("SERIAL_KILLER_SEND_THEM_A_SIGNED_NOTE"),
           0.75,
           [
-            "Treasure",
-            "They posted your note online. It's been shared a million times.",
+            FL_I18N.L("SERIAL_KILLER_TREASURE"),
+            FL_I18N.L("SERIAL_KILLER_THEY_POSTED_YOUR_NOTE_ONLINE"),
             8,
             8,
-            "I sent a signed note to my biggest fan.",
+            FL_I18N.L("SERIAL_KILLER_I_SENT_A_SIGNED_NOTE"),
           ],
-          ["Handwriting", "Police compared your handwriting to old evidence.", 12, 0.12],
+          [FL_I18N.L("SERIAL_KILLER_HANDWRITING"), FL_I18N.L("SERIAL_KILLER_POLICE_COMPARED_YOUR_HANDWRITING_TO"), 12, 0.12],
         ),
-        jo("Block them", 1, ["Blocked", "You blocked them.", 0, 0, "I blocked a superfan."]),
+        jo(FL_I18N.L("SERIAL_KILLER_BLOCK_THEM"), 1, [FL_I18N.L("ACCOUNT_SECURITY_BLOCKED"), FL_I18N.L("SERIAL_KILLER_YOU_BLOCKED_THEM"), 0, 0, FL_I18N.L("SERIAL_KILLER_I_BLOCKED_A_SUPERFAN")]),
       ],
     }),
     () => ({
       ico: o("pencil"),
-      t: "New Sketch",
-      d: "The police released a brand new sketch of the killer. It looks nothing like you.",
+      t: FL_I18N.L("SERIAL_KILLER_NEW_SKETCH"),
+      d: FL_I18N.L("SERIAL_KILLER_THE_POLICE_RELEASED_A_BRAND"),
       c: [
-        jo("Laugh it off", 1, [
-          "Safe",
-          "You're in the clear. For now.",
+        jo(FL_I18N.L("MILEV_GENERAL_LAUGH_IT_OFF"), 1, [
+          FL_I18N.L("SERIAL_KILLER_SAFE"),
+          FL_I18N.L("SERIAL_KILLER_YOU_RE_IN_THE_CLEAR"),
           0,
           -6,
-          "The police released a sketch that looked nothing like me.",
+          FL_I18N.L("SERIAL_KILLER_THE_POLICE_RELEASED_A_SKETCH_2"),
         ]),
         jo(
-          'Mail them a "correction"',
+          FL_I18N.L("SERIAL_KILLER_MAIL_THEM_A_CORRECTION"),
           0.5,
           [
-            "Mocked",
-            "The police chief read your letter on TV, furious. You're a legend now.",
+            FL_I18N.L("SERIAL_KILLER_MOCKED"),
+            FL_I18N.L("SERIAL_KILLER_THE_POLICE_CHIEF_READ_YOUR"),
             12,
             14,
-            "I mailed the police a correction to their sketch.",
+            FL_I18N.L("SERIAL_KILLER_I_MAILED_THE_POLICE_A"),
           ],
-          ["Self-portrait", 'Your "correction" was a little too accurate.', 20, 0.2],
+          ["Self-portrait", FL_I18N.L("SERIAL_KILLER_YOUR_CORRECTION_WAS_A_LITTLE"), 20, 0.2],
         ),
-        jo("Change your look anyway", 1, [
-          "New look",
-          "Better safe than sorry.",
+        jo(FL_I18N.L("SERIAL_KILLER_CHANGE_YOUR_LOOK_ANYWAY"), 1, [
+          FL_I18N.L("SALON_SURGERY_NEW_LOOK"),
+          FL_I18N.L("SERIAL_KILLER_BETTER_SAFE_THAN_SORRY"),
           0,
           -4,
-          "I changed my look just in case.",
+          FL_I18N.L("SERIAL_KILLER_I_CHANGED_MY_LOOK_JUST"),
         ]),
       ],
     }),
     () => ({
       ico: a("1f5f3-fe0f"),
-      t: "Election",
-      d: "A local politician is promising to catch the killer before the election.",
+      t: FL_I18N.L("SERIAL_KILLER_ELECTION"),
+      d: FL_I18N.L("SERIAL_KILLER_A_LOCAL_POLITICIAN_IS_PROMISING"),
       c: [
         jo(
-          "Send them a threatening letter",
+          FL_I18N.L("SERIAL_KILLER_SEND_THEM_A_THREATENING_LETTER"),
           0.6,
           [
-            "Headlines",
-            "Your letter made national news. Their campaign is falling apart.",
+            FL_I18N.L("SERIAL_KILLER_HEADLINES"),
+            FL_I18N.L("SERIAL_KILLER_YOUR_LETTER_MADE_NATIONAL_NEWS"),
             10,
             12,
-            "I sent a threatening letter to a politician.",
+            FL_I18N.L("SERIAL_KILLER_I_SENT_A_THREATENING_LETTER"),
           ],
-          ["Secret Service", "Federal agents are now involved.", 18, 0.2],
+          [FL_I18N.L("SERIAL_KILLER_SECRET_SERVICE"), FL_I18N.L("SERIAL_KILLER_FEDERAL_AGENTS_ARE_NOW_INVOLVED"), 18, 0.2],
         ),
-        No("Donate to their opponent", 1e3, [
-          "Upset",
-          "Their opponent won. The investigation lost funding.",
+        No(FL_I18N.L("SERIAL_KILLER_DONATE_TO_THEIR_OPPONENT"), 1e3, [
+          FL_I18N.L("SERIAL_KILLER_UPSET"),
+          FL_I18N.L("SERIAL_KILLER_THEIR_OPPONENT_WON_THE_INVESTIGATION"),
           2,
           -10,
-          "I donated to the opponent of a politician who wanted to catch me.",
+          FL_I18N.L("SERIAL_KILLER_I_DONATED_TO_THE_OPPONENT"),
         ]),
-        jo("Ignore it", 1, [
-          "Ignored",
-          "Politicians always promise things.",
+        jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+          FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+          FL_I18N.L("SERIAL_KILLER_POLITICIANS_ALWAYS_PROMISE_THINGS"),
           0,
           2,
-          "I ignored a politician's promise to catch me.",
+          FL_I18N.L("SERIAL_KILLER_I_IGNORED_A_POLITICIAN_S"),
         ]),
       ],
     }),
     () => ({
       ico: a("1f415"),
-      t: "Stray Dog",
-      d: `${Bo()}'s dog keeps showing up at your front door.`,
+      t: FL_I18N.L("LIFE1900_STRAY_DOG"),
+      d: FL_I18N.L("SERIAL_KILLER_S_DOG_KEEPS_SHOWING_UP", { BO: Bo() }),
       c: [
         jo(
-          "Adopt it",
+          FL_I18N.L("SERIAL_KILLER_ADOPT_IT"),
           0.8,
           [
-            "New best friend",
-            "The dog sleeps at the foot of your bed now.",
+            FL_I18N.L("SERIAL_KILLER_NEW_BEST_FRIEND"),
+            FL_I18N.L("SERIAL_KILLER_THE_DOG_SLEEPS_AT_THE"),
             0,
             2,
-            "I adopted my victim's dog.",
+            FL_I18N.L("SERIAL_KILLER_I_ADOPTED_MY_VICTIM_S"),
           ],
-          ["Microchip", "A vet scanned its microchip and called the police.", 15, 0.2],
+          [FL_I18N.L("SERIAL_KILLER_MICROCHIP"), FL_I18N.L("SERIAL_KILLER_A_VET_SCANNED_ITS_MICROCHIP"), 15, 0.2],
         ),
         jo(
-          "Take it to a shelter",
+          FL_I18N.L("MILEV_GENERAL_TAKE_IT_TO_A_SHELTER"),
           0.9,
-          ["Shelter", "You dropped it off anonymously.", 0, 0, "I took a stray dog to the shelter."],
-          ["Cameras", "The shelter's camera got a clear shot of your face.", 10, 0.08],
+          [FL_I18N.L("SERIAL_KILLER_SHELTER"), FL_I18N.L("SERIAL_KILLER_YOU_DROPPED_IT_OFF_ANONYMOUSLY"), 0, 0, FL_I18N.L("SERIAL_KILLER_I_TOOK_A_STRAY_DOG")],
+          [FL_I18N.L("SERIAL_KILLER_CAMERAS"), FL_I18N.L("SERIAL_KILLER_THE_SHELTER_S_CAMERA_GOT"), 10, 0.08],
         ),
-        jo("Ignore it", 1, ["Gone", "Eventually it stopped coming back.", 0, 3, "I ignored a stray dog."]),
+        jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), FL_I18N.L("SERIAL_KILLER_EVENTUALLY_IT_STOPPED_COMING_BACK"), 0, 3, FL_I18N.L("SERIAL_KILLER_I_IGNORED_A_STRAY_DOG")]),
       ],
     }),
     () => ({
       ico: a("1f4bc"),
-      t: "Office Gossip",
-      d: `Your coworkers won't stop talking about ${xo()} at lunch.`,
+      t: FL_I18N.L("COWORKER_EVENTS_OFFICE_GOSSIP"),
+      d: FL_I18N.L("SERIAL_KILLER_YOUR_COWORKERS_WON_T_STOP", { XO: xo() }),
       c: [
         jo(
-          'Share your "theories"',
+          FL_I18N.L("SERIAL_KILLER_SHARE_YOUR_THEORIES"),
           0.7,
           [
-            "Office expert",
-            "Everyone thinks you're a true crime genius.",
+            FL_I18N.L("SERIAL_KILLER_OFFICE_EXPERT"),
+            FL_I18N.L("SERIAL_KILLER_EVERYONE_THINKS_YOU_RE_A"),
             3,
             3,
-            "I shared my theories about the killer with my coworkers.",
+            FL_I18N.L("SERIAL_KILLER_I_SHARED_MY_THEORIES_ABOUT"),
           ],
           [
-            "Slip of the tongue",
-            "You mentioned a detail that was never released. Someone noticed.",
+            FL_I18N.L("SERIAL_KILLER_SLIP_OF_THE_TONGUE"),
+            FL_I18N.L("SERIAL_KILLER_YOU_MENTIONED_A_DETAIL_THAT"),
             14,
             0.15,
           ],
         ),
-        jo("Change the subject", 1, [
-          "Small talk",
-          "You talked about the weather instead.",
+        jo(FL_I18N.L("MILEV_DELTA_CHANGE_THE_SUBJECT"), 1, [
+          FL_I18N.L("SERIAL_KILLER_SMALL_TALK"),
+          FL_I18N.L("SERIAL_KILLER_YOU_TALKED_ABOUT_THE_WEATHER"),
           0,
           -2,
-          "I changed the subject when coworkers talked about the killer.",
+          FL_I18N.L("SERIAL_KILLER_I_CHANGED_THE_SUBJECT_WHEN"),
         ]),
         jo(
-          "Report a coworker as suspicious",
+          FL_I18N.L("SERIAL_KILLER_REPORT_A_COWORKER_AS_SUSPICIOUS"),
           0.6,
           [
-            "Distraction",
-            "The police questioned your coworker for hours. They're looking at the wrong person.",
+            FL_I18N.L("SERIAL_KILLER_DISTRACTION"),
+            FL_I18N.L("SERIAL_KILLER_THE_POLICE_QUESTIONED_YOUR_COWORKER"),
             2,
             -12,
-            "I reported a coworker to the police as a suspect.",
+            FL_I18N.L("SERIAL_KILLER_I_REPORTED_A_COWORKER_TO"),
           ],
           [
-            "Backfired",
-            "Your coworker had an alibi, and now the police want to talk to the person who reported them.",
+            FL_I18N.L("WAR_AND_BACKFIRED"),
+            FL_I18N.L("SERIAL_KILLER_YOUR_COWORKER_HAD_AN_ALIBI"),
             14,
             0.12,
           ],
@@ -8104,386 +8107,386 @@
     }),
     () => ({
       ico: a("1f4fa"),
-      t: "Late Night Joke",
-      d: `A late night talk show host made a whole monologue about ${xo()}.`,
+      t: FL_I18N.L("SERIAL_KILLER_LATE_NIGHT_JOKE"),
+      d: FL_I18N.L("SERIAL_KILLER_A_LATE_NIGHT_TALK_SHOW", { XO: xo() }),
       c: [
         jo(
-          "Call the show",
+          FL_I18N.L("SERIAL_KILLER_CALL_THE_SHOW"),
           0.6,
           [
-            "Live TV",
-            "You got through and the host went pale. The clip has 30 million views.",
+            FL_I18N.L("SERIAL_KILLER_LIVE_TV"),
+            FL_I18N.L("SERIAL_KILLER_YOU_GOT_THROUGH_AND_THE"),
             10,
             10,
-            "I called a late night talk show about me.",
+            FL_I18N.L("SERIAL_KILLER_I_CALLED_A_LATE_NIGHT"),
           ],
-          ["Traced", "The network gave the call records to the FBI.", 16, 0.15],
+          [FL_I18N.L("SERIAL_KILLER_TRACED_2"), FL_I18N.L("SERIAL_KILLER_THE_NETWORK_GAVE_THE_CALL"), 16, 0.15],
         ),
-        jo("Laugh along", 1, [
-          "Funny",
-          "Honestly, some of the jokes were pretty good.",
+        jo(FL_I18N.L("PARENT_EVENTS_LAUGH_ALONG"), 1, [
+          FL_I18N.L("FAMILY_TREE_FUNNY"),
+          FL_I18N.L("SERIAL_KILLER_HONESTLY_SOME_OF_THE_JOKES"),
           1,
           0,
-          "I laughed at a talk show joke about me.",
+          FL_I18N.L("SERIAL_KILLER_I_LAUGHED_AT_A_TALK"),
         ]),
         jo(
-          "Send the host a gift",
+          FL_I18N.L("SERIAL_KILLER_SEND_THE_HOST_A_GIFT"),
           0.5,
           [
-            "Terrified",
-            "The host announced on air that the killer sent him a gift. Ratings exploded.",
+            FL_I18N.L("SERIAL_KILLER_TERRIFIED"),
+            FL_I18N.L("SERIAL_KILLER_THE_HOST_ANNOUNCED_ON_AIR"),
             14,
             16,
-            "I sent a talk show host a gift.",
+            FL_I18N.L("SERIAL_KILLER_I_SENT_A_TALK_SHOW"),
           ],
-          ["Return address", "There was a fingerprint on the wrapping paper.", 20, 0.2],
+          [FL_I18N.L("SERIAL_KILLER_RETURN_ADDRESS"), FL_I18N.L("SERIAL_KILLER_THERE_WAS_A_FINGERPRINT_ON"), 20, 0.2],
         ),
       ],
     }),
     () => ({
       ico: a("1f9ea"),
-      t: "Crime Show",
-      d: "A forensic TV show reconstructed one of your murders and got everything wrong.",
+      t: FL_I18N.L("SERIAL_KILLER_CRIME_SHOW"),
+      d: FL_I18N.L("SERIAL_KILLER_A_FORENSIC_TV_SHOW_RECONSTRUCTED"),
       c: [
         jo(
-          "Correct them online",
+          FL_I18N.L("SERIAL_KILLER_CORRECT_THEM_ONLINE"),
           0.55,
           [
-            "Fact check",
-            "Fans are calling your post the real answer. The show had to issue a correction.",
+            FL_I18N.L("SERIAL_KILLER_FACT_CHECK"),
+            FL_I18N.L("SERIAL_KILLER_FANS_ARE_CALLING_YOUR_POST"),
             8,
             12,
-            "I corrected a forensic TV show about my murder online.",
+            FL_I18N.L("SERIAL_KILLER_I_CORRECTED_A_FORENSIC_TV"),
           ],
-          ["Too accurate", "The police wondered how you knew.", 16, 0.15],
+          [FL_I18N.L("SERIAL_KILLER_TOO_ACCURATE"), FL_I18N.L("SERIAL_KILLER_THE_POLICE_WONDERED_HOW_YOU"), 16, 0.15],
         ),
-        jo("Feel relieved", 1, [
-          "Relieved",
-          "If that's what they think happened, you're safe.",
+        jo(FL_I18N.L("SERIAL_KILLER_FEEL_RELIEVED"), 1, [
+          FL_I18N.L("SERIAL_KILLER_RELIEVED"),
+          FL_I18N.L("SERIAL_KILLER_IF_THAT_S_WHAT_THEY"),
           0,
           -5,
-          "A crime show got my murder completely wrong.",
+          FL_I18N.L("SERIAL_KILLER_A_CRIME_SHOW_GOT_MY"),
         ]),
-        jo("Ignore it", 1, ["Ignored", "You turned it off.", 0, 0, "I ignored a crime show about me."]),
+        jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [FL_I18N.L("ACCOUNT_SECURITY_IGNORED"), FL_I18N.L("SERIAL_KILLER_YOU_TURNED_IT_OFF"), 0, 0, FL_I18N.L("SERIAL_KILLER_I_IGNORED_A_CRIME_SHOW")]),
       ],
     }),
     () => ({
       ico: a("1f52a"),
-      t: "Creek Discovery",
-      d: "Kids posted a video of a weapon they found in a creek. It's yours.",
+      t: FL_I18N.L("SERIAL_KILLER_CREEK_DISCOVERY"),
+      d: FL_I18N.L("SERIAL_KILLER_KIDS_POSTED_A_VIDEO_OF"),
       c: [
         No(
-          "Buy it from them",
+          FL_I18N.L("SERIAL_KILLER_BUY_IT_FROM_THEM"),
           500,
           [
-            "Bought",
-            "You told the kids you collect old knives and paid them cash. They deleted the video.",
+            FL_I18N.L("MARKET_HORSES_BOUGHT"),
+            FL_I18N.L("SERIAL_KILLER_YOU_TOLD_THE_KIDS_YOU"),
             0,
             -6,
-            "I bought my old weapon back from some kids.",
+            FL_I18N.L("SERIAL_KILLER_I_BOUGHT_MY_OLD_WEAPON"),
           ],
-          ["Remembered", "One of the kids' parents remembered your face and called the police.", 14, 0.2],
+          [FL_I18N.L("SERIAL_KILLER_REMEMBERED"), FL_I18N.L("SERIAL_KILLER_ONE_OF_THE_KIDS_PARENTS"), 14, 0.2],
           0.7,
         ),
         jo(
-          "Comment that it's a prank",
+          FL_I18N.L("SERIAL_KILLER_COMMENT_THAT_IT_S_A"),
           0.6,
           [
-            "Prank",
-            "Everyone believed it was fake.",
+            FL_I18N.L("KID_EVENTS_PRANK"),
+            FL_I18N.L("SERIAL_KILLER_EVERYONE_BELIEVED_IT_WAS_FAKE"),
             0,
             -4,
-            "I convinced people a video of my weapon was a prank.",
+            FL_I18N.L("SERIAL_KILLER_I_CONVINCED_PEOPLE_A_VIDEO"),
           ],
-          ["Turned in", "The kids turned it in to the police anyway.", 12, 0.12],
+          [FL_I18N.L("SERIAL_KILLER_TURNED_IN"), FL_I18N.L("SERIAL_KILLER_THE_KIDS_TURNED_IT_IN"), 12, 0.12],
         ),
         jo(
-          "Ignore it",
+          FL_I18N.L("MILEV_GENERAL_IGNORE_IT"),
           0.5,
-          ["Lost", "The kids lost it in the creek again.", 0, 0, "I ignored a video of my old weapon."],
-          ["Evidence", "The police collected it for testing.", 14, 0.15],
+          [FL_I18N.L("MINING_AND_LOST"), FL_I18N.L("SERIAL_KILLER_THE_KIDS_LOST_IT_IN"), 0, 0, FL_I18N.L("SERIAL_KILLER_I_IGNORED_A_VIDEO_OF")],
+          [FL_I18N.L("MAFIA_EVIDENCE"), FL_I18N.L("SERIAL_KILLER_THE_POLICE_COLLECTED_IT_FOR"), 14, 0.15],
         ),
       ],
     }),
     () => ({
       ico: a("1f4f8"),
-      t: "Old Yearbook",
-      d: 'An old classmate posted your yearbook photo online with the caption "Remember this weird kid?"',
+      t: FL_I18N.L("SERIAL_KILLER_OLD_YEARBOOK"),
+      d: FL_I18N.L("SERIAL_KILLER_AN_OLD_CLASSMATE_POSTED_YOUR"),
       c: [
         jo(
-          "Get it taken down",
+          FL_I18N.L("SERIAL_KILLER_GET_IT_TAKEN_DOWN"),
           0.8,
           [
-            "Deleted",
-            "You reported it and the post was removed.",
+            FL_I18N.L("BANKING_AND_DELETED"),
+            FL_I18N.L("SERIAL_KILLER_YOU_REPORTED_IT_AND_THE"),
             0,
             -2,
-            "I got an old yearbook photo of me taken down.",
+            FL_I18N.L("SERIAL_KILLER_I_GOT_AN_OLD_YEARBOOK"),
           ],
           [
-            "Screenshots",
-            "People already took screenshots, and someone compared it to the police sketch.",
+            FL_I18N.L("SERIAL_KILLER_SCREENSHOTS"),
+            FL_I18N.L("SERIAL_KILLER_PEOPLE_ALREADY_TOOK_SCREENSHOTS_AND"),
             12,
             0.1,
           ],
         ),
         jo(
-          "Message the classmate",
+          FL_I18N.L("SERIAL_KILLER_MESSAGE_THE_CLASSMATE"),
           0.6,
           [
-            "Friendly",
-            "You laughed it off with them. They deleted it.",
+            FL_I18N.L("SERIAL_KILLER_FRIENDLY"),
+            FL_I18N.L("SERIAL_KILLER_YOU_LAUGHED_IT_OFF_WITH"),
             0,
             -2,
-            "I messaged an old classmate about my yearbook photo.",
+            FL_I18N.L("SERIAL_KILLER_I_MESSAGED_AN_OLD_CLASSMATE"),
           ],
-          ["Creeped out", "They said you gave them chills and blocked you.", 6, 0],
+          [FL_I18N.L("SERIAL_KILLER_CREEPED_OUT"), FL_I18N.L("SERIAL_KILLER_THEY_SAID_YOU_GAVE_THEM"), 6, 0],
         ),
-        jo("Ignore it", 1, [
-          "Ignored",
-          "Nobody cares about old yearbook photos.",
+        jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+          FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+          FL_I18N.L("SERIAL_KILLER_NOBODY_CARES_ABOUT_OLD_YEARBOOK"),
           0,
           1,
-          "I ignored an old yearbook photo of me.",
+          FL_I18N.L("SERIAL_KILLER_I_IGNORED_AN_OLD_YEARBOOK"),
         ]),
       ],
     }),
     () => ({
       ico: a("1f47b"),
-      t: "Ghost Tour",
-      d: "A local ghost tour now stops at your crime scenes.",
+      t: FL_I18N.L("SERIAL_KILLER_GHOST_TOUR"),
+      d: FL_I18N.L("SERIAL_KILLER_A_LOCAL_GHOST_TOUR_NOW"),
       c: [
         jo(
-          "Join the tour",
+          FL_I18N.L("SERIAL_KILLER_JOIN_THE_TOUR"),
           0.8,
           [
-            "Tourist",
-            "The guide got almost everything wrong. You tipped him anyway.",
+            FL_I18N.L("SERIAL_KILLER_TOURIST"),
+            FL_I18N.L("SERIAL_KILLER_THE_GUIDE_GOT_ALMOST_EVERYTHING"),
             3,
             2,
-            "I joined a ghost tour of my own crime scenes.",
+            FL_I18N.L("SERIAL_KILLER_I_JOINED_A_GHOST_TOUR"),
           ],
-          ["Recognized", "Someone on the tour kept staring at you.", 10, 0.08],
+          [FL_I18N.L("SERIAL_KILLER_RECOGNIZED"), FL_I18N.L("SERIAL_KILLER_SOMEONE_ON_THE_TOUR_KEPT"), 10, 0.08],
         ),
         jo(
-          "Correct the tour guide",
+          FL_I18N.L("SERIAL_KILLER_CORRECT_THE_TOUR_GUIDE"),
           0.55,
           [
-            "Expert",
-            "The tour group was amazed by how much you knew.",
+            FL_I18N.L("BOOTCAMP_EXPERT"),
+            FL_I18N.L("SERIAL_KILLER_THE_TOUR_GROUP_WAS_AMAZED"),
             8,
             10,
-            "I corrected a tour guide about my own murders.",
+            FL_I18N.L("SERIAL_KILLER_I_CORRECTED_A_TOUR_GUIDE"),
           ],
-          ["Too much", "A retired cop on the tour wrote down your license plate.", 16, 0.2],
+          [FL_I18N.L("SERIAL_KILLER_TOO_MUCH"), FL_I18N.L("SERIAL_KILLER_A_RETIRED_COP_ON_THE"), 16, 0.2],
         ),
-        jo("Ignore it", 1, ["Ignored", "You avoided that part of town.", 0, 0, "I ignored the ghost tour."]),
+        jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [FL_I18N.L("ACCOUNT_SECURITY_IGNORED"), FL_I18N.L("SERIAL_KILLER_YOU_AVOIDED_THAT_PART_OF"), 0, 0, FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_GHOST_TOUR")]),
       ],
     }),
     () => ({
       ico: a("1f4ec"),
-      t: "Fan Mail",
-      d: `Letters addressed to ${xo()} keep showing up at a P.O. box people think is yours. It is.`,
+      t: FL_I18N.L("SERIAL_KILLER_FAN_MAIL"),
+      d: FL_I18N.L("SERIAL_KILLER_LETTERS_ADDRESSED_TO_KEEP_SHOWING", { XO: xo() }),
       c: [
-        jo("Read them all", 1, [
-          "Fan mail",
-          "Hundreds of letters. Some of them are proposals.",
+        jo(FL_I18N.L("SERIAL_KILLER_READ_THEM_ALL"), 1, [
+          FL_I18N.L("SERIAL_KILLER_FAN_MAIL_2"),
+          FL_I18N.L("SERIAL_KILLER_HUNDREDS_OF_LETTERS_SOME_OF"),
           3,
           0,
-          "I read my fan mail.",
+          FL_I18N.L("SERIAL_KILLER_I_READ_MY_FAN_MAIL"),
         ]),
         jo(
-          "Write back to one",
+          FL_I18N.L("SERIAL_KILLER_WRITE_BACK_TO_ONE"),
           0.6,
-          ["Pen pal", "Your reply was posted online and shared everywhere.", 9, 10, "I wrote back to a fan."],
-          ["Stakeout", "The police were watching the post office when you picked up the mail.", 15, 0.3],
+          [FL_I18N.L("SERIAL_KILLER_PEN_PAL_3"), FL_I18N.L("SERIAL_KILLER_YOUR_REPLY_WAS_POSTED_ONLINE"), 9, 10, FL_I18N.L("SERIAL_KILLER_I_WROTE_BACK_TO_A")],
+          [FL_I18N.L("SERIAL_KILLER_STAKEOUT"), FL_I18N.L("SERIAL_KILLER_THE_POLICE_WERE_WATCHING_THE"), 15, 0.3],
         ),
-        jo("Close the P.O. box", 1, [
-          "Closed",
-          "Better not to leave a trail.",
+        jo(FL_I18N.L("SERIAL_KILLER_CLOSE_THE_P_O_BOX"), 1, [
+          FL_I18N.L("MONEY_AND_CLOSED"),
+          FL_I18N.L("SERIAL_KILLER_BETTER_NOT_TO_LEAVE_A"),
           0,
           -6,
-          "I closed my P.O. box.",
+          FL_I18N.L("SERIAL_KILLER_I_CLOSED_MY_P_O"),
         ]),
       ],
     }),
     () => ({
       ico: o("detective"),
-      t: "Retirement",
-      d: "The detective who has chased you for years announced their retirement.",
+      t: FL_I18N.L("MILEV_RANGERS_RETIREMENT"),
+      d: FL_I18N.L("SERIAL_KILLER_THE_DETECTIVE_WHO_HAS_CHASED"),
       c: [
         jo(
-          "Send a retirement card",
+          FL_I18N.L("SERIAL_KILLER_SEND_A_RETIREMENT_CARD"),
           0.55,
           [
-            "Card",
-            "The detective held up your card at their retirement party. The whole department was furious.",
+            FL_I18N.L("SERIAL_KILLER_CARD"),
+            FL_I18N.L("SERIAL_KILLER_THE_DETECTIVE_HELD_UP_YOUR"),
             10,
             12,
-            "I sent the detective chasing me a retirement card.",
+            FL_I18N.L("SERIAL_KILLER_I_SENT_THE_DETECTIVE_CHASING"),
           ],
-          ["Last case", "The detective used the card to crack your case on their last day.", 18, 0.25],
+          [FL_I18N.L("SERIAL_KILLER_LAST_CASE"), FL_I18N.L("SERIAL_KILLER_THE_DETECTIVE_USED_THE_CARD"), 18, 0.25],
         ),
-        jo("Celebrate", 1, [
-          "Celebrated",
-          "You opened a bottle of champagne alone.",
+        jo(FL_I18N.L("WALMART_ROLE_CELEBRATE"), 1, [
+          FL_I18N.L("SERIAL_KILLER_CELEBRATED"),
+          FL_I18N.L("SERIAL_KILLER_YOU_OPENED_A_BOTTLE_OF"),
           0,
           -8,
-          "I celebrated the retirement of the detective chasing me.",
+          FL_I18N.L("SERIAL_KILLER_I_CELEBRATED_THE_RETIREMENT_OF"),
         ]),
-        jo("Ignore it", 1, [
-          "Ignored",
-          "A new detective will take over.",
+        jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+          FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+          FL_I18N.L("SERIAL_KILLER_A_NEW_DETECTIVE_WILL_TAKE"),
           0,
           0,
-          "I ignored the detective's retirement.",
+          FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_DETECTIVE_S"),
         ]),
       ],
     }),
     () => ({
       ico: a("1f3ab"),
-      t: "True Crime Convention",
-      d: `A true crime convention is holding a huge panel about ${xo()}.`,
+      t: FL_I18N.L("SERIAL_KILLER_TRUE_CRIME_CONVENTION"),
+      d: FL_I18N.L("SERIAL_KILLER_A_TRUE_CRIME_CONVENTION_IS", { XO: xo() }),
       c: [
         jo(
-          "Attend in disguise",
+          FL_I18N.L("SERIAL_KILLER_ATTEND_IN_DISGUISE"),
           0.75,
           [
-            "Incognito",
-            "You sat in the front row of a panel about yourself.",
+            FL_I18N.L("SERIAL_KILLER_INCOGNITO"),
+            FL_I18N.L("SERIAL_KILLER_YOU_SAT_IN_THE_FRONT"),
             5,
             3,
-            "I went to a true crime convention panel about myself.",
+            FL_I18N.L("SERIAL_KILLER_I_WENT_TO_A_TRUE"),
           ],
-          ["Facial recognition", "The convention center had facial recognition cameras.", 14, 0.2],
+          [FL_I18N.L("SERIAL_KILLER_FACIAL_RECOGNITION"), FL_I18N.L("SERIAL_KILLER_THE_CONVENTION_CENTER_HAD_FACIAL"), 14, 0.2],
         ),
         jo(
-          "Ask the panel a question",
+          FL_I18N.L("SERIAL_KILLER_ASK_THE_PANEL_A_QUESTION"),
           0.55,
           [
-            "Mic drop",
-            "You asked a question only the killer could answer. The room went silent. The clip went viral.",
+            FL_I18N.L("BASKETBALL_MIC_DROP"),
+            FL_I18N.L("SERIAL_KILLER_YOU_ASKED_A_QUESTION_ONLY"),
             12,
             16,
-            "I asked a panel about my murders a question only I could answer.",
+            FL_I18N.L("SERIAL_KILLER_I_ASKED_A_PANEL_ABOUT"),
           ],
-          ["Detained", "Security held you until the police arrived.", 18, 0.35],
+          [FL_I18N.L("SERIAL_KILLER_DETAINED"), FL_I18N.L("SERIAL_KILLER_SECURITY_HELD_YOU_UNTIL_THE"), 18, 0.35],
         ),
-        jo("Stay home", 1, [
-          "Stayed home",
-          "You watched the livestream.",
+        jo(FL_I18N.L("KID_EVENTS_STAY_HOME"), 1, [
+          FL_I18N.L("SERIAL_KILLER_STAYED_HOME"),
+          FL_I18N.L("SERIAL_KILLER_YOU_WATCHED_THE_LIVESTREAM"),
           1,
           0,
-          "I watched a true crime panel about me online.",
+          FL_I18N.L("SERIAL_KILLER_I_WATCHED_A_TRUE_CRIME"),
         ]),
       ],
     }),
     () => ({
       ico: a("1f9ec"),
-      t: "Cold Case Lab",
-      d: "A crime lab is retesting evidence from one of your old scenes.",
+      t: FL_I18N.L("SERIAL_KILLER_COLD_CASE_LAB"),
+      d: FL_I18N.L("SERIAL_KILLER_A_CRIME_LAB_IS_RETESTING"),
       c: [
         jo(
-          "Break into the lab",
+          FL_I18N.L("SERIAL_KILLER_BREAK_INTO_THE_LAB"),
           0.45,
           [
-            "Destroyed",
-            "You destroyed the evidence. The case is cold again.",
+            FL_I18N.L("SERIAL_KILLER_DESTROYED"),
+            FL_I18N.L("SERIAL_KILLER_YOU_DESTROYED_THE_EVIDENCE_THE"),
             4,
             -20,
-            "I broke into a crime lab and destroyed evidence.",
+            FL_I18N.L("SERIAL_KILLER_I_BROKE_INTO_A_CRIME"),
           ],
-          ["Caught on camera", "Lab security caught you on camera.", 20, 0.4],
+          [FL_I18N.L("ARTTHEFT_CAUGHT_ON_CAMERA"), FL_I18N.L("SERIAL_KILLER_LAB_SECURITY_CAUGHT_YOU_ON"), 20, 0.4],
         ),
         No(
-          "Bribe a lab tech",
+          FL_I18N.L("SERIAL_KILLER_BRIBE_A_LAB_TECH"),
           5e3,
           [
-            "Contaminated",
-            'The lab tech "accidentally" contaminated the sample.',
+            FL_I18N.L("SERIAL_KILLER_CONTAMINATED"),
+            FL_I18N.L("SERIAL_KILLER_THE_LAB_TECH_ACCIDENTALLY_CONTAMINATED"),
             0,
             -15,
-            "I bribed a lab tech to ruin evidence against me.",
+            FL_I18N.L("SERIAL_KILLER_I_BRIBED_A_LAB_TECH"),
           ],
-          ["Snitch", "The lab tech reported the bribe.", 16, 0.3],
+          [FL_I18N.L("COWORKER_EVENTS_SNITCH"), FL_I18N.L("SERIAL_KILLER_THE_LAB_TECH_REPORTED_THE"), 16, 0.3],
           0.6,
         ),
         jo(
-          "Wait and hope",
+          FL_I18N.L("SERIAL_KILLER_WAIT_AND_HOPE"),
           0.7,
           [
-            "Inconclusive",
-            "The results were inconclusive.",
+            FL_I18N.L("SERIAL_KILLER_INCONCLUSIVE"),
+            FL_I18N.L("SERIAL_KILLER_THE_RESULTS_WERE_INCONCLUSIVE"),
             0,
             0,
-            "The lab retest on my old case came back inconclusive.",
+            FL_I18N.L("SERIAL_KILLER_THE_LAB_RETEST_ON_MY"),
           ],
-          ["Match", "The DNA matched someone in your family's ancestry account.", 18, 0.2],
+          [FL_I18N.L("RELATIONSHIPS_AND_MATCH"), FL_I18N.L("SERIAL_KILLER_THE_DNA_MATCHED_SOMEONE_IN"), 18, 0.2],
         ),
       ],
     }),
     () => ({
       ico: a("1f3a4"),
-      t: "Fake Confession",
-      d: `A random attention seeker went on TV claiming to be ${xo()}.`,
+      t: FL_I18N.L("SERIAL_KILLER_FAKE_CONFESSION"),
+      d: FL_I18N.L("SERIAL_KILLER_A_RANDOM_ATTENTION_SEEKER_WENT", { XO: xo() }),
       c: [
         jo(
-          "Expose them",
+          FL_I18N.L("SERIAL_KILLER_EXPOSE_THEM"),
           0.6,
           [
-            "The real one",
-            "You sent proof only the real killer could have. The impostor was humiliated, and you're bigger than ever.",
+            FL_I18N.L("SERIAL_KILLER_THE_REAL_ONE"),
+            FL_I18N.L("SERIAL_KILLER_YOU_SENT_PROOF_ONLY_THE"),
             12,
             12,
-            "I exposed someone falsely claiming to be me.",
+            FL_I18N.L("SERIAL_KILLER_I_EXPOSED_SOMEONE_FALSELY_CLAIMING"),
           ],
-          ["Proof", 'The "proof" you sent gave the police something new to work with.', 16, 0.15],
+          [FL_I18N.L("SERIAL_KILLER_PROOF"), FL_I18N.L("SERIAL_KILLER_THE_PROOF_YOU_SENT_GAVE"), 16, 0.15],
         ),
-        jo("Let them take the credit", 1, [
-          "Credit stolen",
-          "The police wasted months on the impostor.",
+        jo(FL_I18N.L("SERIAL_KILLER_LET_THEM_TAKE_THE_CREDIT"), 1, [
+          FL_I18N.L("SERIAL_KILLER_CREDIT_STOLEN"),
+          FL_I18N.L("SERIAL_KILLER_THE_POLICE_WASTED_MONTHS_ON"),
           -6,
           -12,
-          "I let someone falsely claim to be me.",
+          FL_I18N.L("SERIAL_KILLER_I_LET_SOMEONE_FALSELY_CLAIM"),
         ]),
         jo(
-          "Mock them online",
+          FL_I18N.L("SERIAL_KILLER_MOCK_THEM_ONLINE"),
           0.8,
-          ["Roasted", "Your post mocking the impostor went viral.", 4, 4, "I mocked an impostor online."],
-          ["Traced", "Your account was traced.", 10, 0.08],
+          [FL_I18N.L("SERIAL_KILLER_ROASTED"), FL_I18N.L("SERIAL_KILLER_YOUR_POST_MOCKING_THE_IMPOSTOR"), 4, 4, FL_I18N.L("SERIAL_KILLER_I_MOCKED_AN_IMPOSTOR_ONLINE")],
+          [FL_I18N.L("SERIAL_KILLER_TRACED_2"), FL_I18N.L("SERIAL_KILLER_YOUR_ACCOUNT_WAS_TRACED"), 10, 0.08],
         ),
       ],
     }),
     () => ({
       ico: a("1f382"),
-      t: "Anniversary",
-      d: "The anniversary of your first murder is all over the news.",
+      t: FL_I18N.L("LIFE1900_ANNIVERSARY"),
+      d: FL_I18N.L("SERIAL_KILLER_THE_ANNIVERSARY_OF_YOUR_FIRST"),
       c: [
-        jo("Celebrate quietly", 1, [
-          "Anniversary",
-          "You lit a single candle.",
+        jo(FL_I18N.L("SERIAL_KILLER_CELEBRATE_QUIETLY"), 1, [
+          FL_I18N.L("LIFE1900_ANNIVERSARY"),
+          FL_I18N.L("SERIAL_KILLER_YOU_LIT_A_SINGLE_CANDLE"),
           1,
           0,
-          "I quietly celebrated the anniversary of my first murder.",
+          FL_I18N.L("SERIAL_KILLER_I_QUIETLY_CELEBRATED_THE_ANNIVERSARY"),
         ]),
         jo(
-          "Leave a calling card at the scene",
+          FL_I18N.L("SERIAL_KILLER_LEAVE_A_CALLING_CARD_AT"),
           0.55,
           [
-            "Calling card",
-            "The police found your card the next morning. The news ran nothing else all week.",
+            FL_I18N.L("SERIAL_KILLER_CALLING_CARD"),
+            FL_I18N.L("SERIAL_KILLER_THE_POLICE_FOUND_YOUR_CARD"),
             14,
             16,
-            "I left a calling card at the scene of my first murder.",
+            FL_I18N.L("SERIAL_KILLER_I_LEFT_A_CALLING_CARD"),
           ],
-          ["Stakeout", "Detectives were watching the scene that night.", 20, 0.3],
+          [FL_I18N.L("SERIAL_KILLER_STAKEOUT"), FL_I18N.L("SERIAL_KILLER_DETECTIVES_WERE_WATCHING_THE_SCENE"), 20, 0.3],
         ),
-        jo("Ignore it", 1, [
-          "Just another day",
-          "You went to work like normal.",
+        jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+          FL_I18N.L("SERIAL_KILLER_JUST_ANOTHER_DAY"),
+          FL_I18N.L("SERIAL_KILLER_YOU_WENT_TO_WORK_LIKE"),
           0,
           -2,
-          "I ignored the anniversary of my first murder.",
+          FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_ANNIVERSARY_OF"),
         ]),
       ],
     }),
@@ -8496,46 +8499,46 @@
     },
     Fo = () => {
       const e = Po();
-      return e <= 1 ? "a year" : `${e} years`;
+      return e <= 1 ? "a year" : FL_I18N.L("SERIAL_KILLER_YEARS", { E: e });
     },
     Eo = [
       {
         min: 1,
         f: () => ({
           ico: o("detective"),
-          t: "Task Force",
-          d: `The police formed a special task force just to catch ${xo()}.`,
+          t: FL_I18N.L("SERIAL_KILLER_TASK_FORCE"),
+          d: FL_I18N.L("SERIAL_KILLER_THE_POLICE_FORMED_A_SPECIAL", { XO: xo() }),
           c: [
             jo(
-              "Study the task force",
+              FL_I18N.L("SERIAL_KILLER_STUDY_THE_TASK_FORCE"),
               0.75,
               [
-                "Know your enemy",
-                "You learned every detective's name and where they park.",
+                FL_I18N.L("SERIAL_KILLER_KNOW_YOUR_ENEMY"),
+                FL_I18N.L("SERIAL_KILLER_YOU_LEARNED_EVERY_DETECTIVE_S"),
                 2,
                 -6,
-                "I studied the task force formed to catch me.",
+                FL_I18N.L("SERIAL_KILLER_I_STUDIED_THE_TASK_FORCE"),
               ],
-              ["Noticed", "A detective noticed you hanging around the precinct.", 12, 0.1],
+              [FL_I18N.L("SERIAL_KILLER_NOTICED"), FL_I18N.L("SERIAL_KILLER_A_DETECTIVE_NOTICED_YOU_HANGING"), 12, 0.1],
             ),
             jo(
-              "Send them a welcome letter",
+              FL_I18N.L("SERIAL_KILLER_SEND_THEM_A_WELCOME_LETTER"),
               0.55,
               [
-                "Welcome",
-                "The task force leader read your letter at a press conference, shaking with anger.",
+                FL_I18N.L("ACCOUNT_MARKET_WELCOME_2"),
+                FL_I18N.L("SERIAL_KILLER_THE_TASK_FORCE_LEADER_READ"),
                 10,
                 12,
-                "I sent the new task force a welcome letter.",
+                FL_I18N.L("SERIAL_KILLER_I_SENT_THE_NEW_TASK"),
               ],
-              ["Fingerprint", "They pulled a print off the envelope.", 16, 0.18],
+              [FL_I18N.L("SERIAL_KILLER_FINGERPRINT"), FL_I18N.L("SERIAL_KILLER_THEY_PULLED_A_PRINT_OFF"), 16, 0.18],
             ),
-            jo("Lay low", 1, [
-              "Laying low",
-              "You stayed out of sight while they got organized.",
+            jo(FL_I18N.L("COUNTERFEIT_LAY_LOW"), 1, [
+              FL_I18N.L("CRIME_AND_LAYING_LOW"),
+              FL_I18N.L("SERIAL_KILLER_YOU_STAYED_OUT_OF_SIGHT"),
               0,
               -4,
-              "I laid low after a task force was formed to catch me.",
+              FL_I18N.L("SERIAL_KILLER_I_LAID_LOW_AFTER_A_2"),
             ]),
           ],
         }),
@@ -8544,39 +8547,39 @@
         min: 1,
         f: () => ({
           ico: a("1f4de"),
-          t: "Hotline Overload",
-          d: "The tip line for your case has gotten 10,000 calls. Almost all of them are useless.",
+          t: FL_I18N.L("SERIAL_KILLER_HOTLINE_OVERLOAD"),
+          d: FL_I18N.L("SERIAL_KILLER_THE_TIP_LINE_FOR_YOUR"),
           c: [
             jo(
-              "Add a few more useless ones",
+              FL_I18N.L("SERIAL_KILLER_ADD_A_FEW_MORE_USELESS"),
               0.7,
               [
-                "Noise",
-                "Your fake tips disappeared in the flood.",
+                FL_I18N.L("FERTILITY_AND_NOISE"),
+                FL_I18N.L("SERIAL_KILLER_YOUR_FAKE_TIPS_DISAPPEARED_IN"),
                 1,
                 -6,
-                "I called in fake tips to the hotline for my own case.",
+                FL_I18N.L("SERIAL_KILLER_I_CALLED_IN_FAKE_TIPS"),
               ],
-              ["Voice match", "An analyst flagged your voice.", 12, 0.1],
+              [FL_I18N.L("SERIAL_KILLER_VOICE_MATCH"), FL_I18N.L("SERIAL_KILLER_AN_ANALYST_FLAGGED_YOUR_VOICE"), 12, 0.1],
             ),
             jo(
-              "Call in a real clue",
+              FL_I18N.L("SERIAL_KILLER_CALL_IN_A_REAL_CLUE"),
               0.5,
               [
-                "Teasing",
-                "You gave them one tiny real detail. The media went into a frenzy.",
+                FL_I18N.L("SERIAL_KILLER_TEASING"),
+                FL_I18N.L("SERIAL_KILLER_YOU_GAVE_THEM_ONE_TINY"),
                 10,
                 12,
-                "I gave the hotline a real clue about my own case.",
+                FL_I18N.L("SERIAL_KILLER_I_GAVE_THE_HOTLINE_A"),
               ],
-              ["Too real", "They traced the call.", 18, 0.25],
+              [FL_I18N.L("SERIAL_KILLER_TOO_REAL"), FL_I18N.L("SERIAL_KILLER_THEY_TRACED_THE_CALL"), 18, 0.25],
             ),
-            jo("Ignore it", 1, [
-              "Ignored",
-              "Let them drown in calls.",
+            jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+              FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+              FL_I18N.L("SERIAL_KILLER_LET_THEM_DROWN_IN_CALLS"),
               0,
               0,
-              "I ignored the tip line for my case.",
+              FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_TIP_LINE"),
             ]),
           ],
         }),
@@ -8585,29 +8588,29 @@
         min: 1,
         f: () => ({
           ico: a("1f4cb"),
-          t: "Profile Leaked",
-          d: "The FBI's secret profile of the killer was leaked online. Some of it is scarily accurate.",
+          t: FL_I18N.L("SERIAL_KILLER_PROFILE_LEAKED"),
+          d: FL_I18N.L("SERIAL_KILLER_THE_FBI_S_SECRET_PROFILE"),
           c: [
-            jo("Change everything it says about you", 1, [
-              "New habits",
-              "You changed your car, your gym and your coffee order.",
+            jo(FL_I18N.L("SERIAL_KILLER_CHANGE_EVERYTHING_IT_SAYS_ABOUT"), 1, [
+              FL_I18N.L("SERIAL_KILLER_NEW_HABITS"),
+              FL_I18N.L("SERIAL_KILLER_YOU_CHANGED_YOUR_CAR_YOUR"),
               0,
               -8,
-              "I changed my habits after the FBI profile leaked.",
+              FL_I18N.L("SERIAL_KILLER_I_CHANGED_MY_HABITS_AFTER"),
             ]),
             jo(
-              "Post a review of it",
+              FL_I18N.L("SERIAL_KILLER_POST_A_REVIEW_OF_IT"),
               0.55,
               [
                 "3 stars",
-                'Your "review" of the profile went viral. People are calling it the coldest thing they\'ve ever read.',
+                FL_I18N.L("SERIAL_KILLER_YOUR_REVIEW_OF_THE_PROFILE"),
                 10,
                 12,
-                "I posted a review of the FBI profile of me.",
+                FL_I18N.L("SERIAL_KILLER_I_POSTED_A_REVIEW_OF"),
               ],
-              ["Traced", "The FBI traced the post.", 16, 0.2],
+              [FL_I18N.L("SERIAL_KILLER_TRACED_2"), FL_I18N.L("SERIAL_KILLER_THE_FBI_TRACED_THE_POST"), 16, 0.2],
             ),
-            jo("Ignore it", 1, ["Ignored", "It's just paper.", 0, 2, "I ignored the leaked FBI profile."]),
+            jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [FL_I18N.L("ACCOUNT_SECURITY_IGNORED"), FL_I18N.L("SERIAL_KILLER_IT_S_JUST_PAPER"), 0, 2, FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_LEAKED_FBI")]),
           ],
         }),
       },
@@ -8615,39 +8618,39 @@
         min: 2,
         f: () => ({
           ico: a("1f4b8"),
-          t: "Funding Cut",
-          d: "The city cut funding for the task force hunting you.",
+          t: FL_I18N.L("SERIAL_KILLER_FUNDING_CUT"),
+          d: FL_I18N.L("SERIAL_KILLER_THE_CITY_CUT_FUNDING_FOR"),
           c: [
-            jo("Celebrate", 1, [
-              "Champagne",
-              "Fewer detectives, more freedom.",
+            jo(FL_I18N.L("WALMART_ROLE_CELEBRATE"), 1, [
+              FL_I18N.L("SERIAL_KILLER_CHAMPAGNE"),
+              FL_I18N.L("SERIAL_KILLER_FEWER_DETECTIVES_MORE_FREEDOM"),
               0,
               -10,
-              "The task force hunting me lost its funding.",
+              FL_I18N.L("SERIAL_KILLER_THE_TASK_FORCE_HUNTING_ME"),
             ]),
             jo(
-              "Strike again to embarrass the city",
+              FL_I18N.L("SERIAL_KILLER_STRIKE_AGAIN_TO_EMBARRASS_THE"),
               0.5,
               [
-                "Embarrassed",
-                "The mayor restored the funding the next day, red-faced.",
+                FL_I18N.L("FAMILY_EVENTS_EMBARRASSED"),
+                FL_I18N.L("SERIAL_KILLER_THE_MAYOR_RESTORED_THE_FUNDING"),
                 12,
                 16,
-                "I struck again right after the task force lost funding.",
+                FL_I18N.L("SERIAL_KILLER_I_STRUCK_AGAIN_RIGHT_AFTER"),
               ],
-              ["Sloppy", "You rushed it.", 20, 0.2],
+              [FL_I18N.L("COUNTERFEIT_SLOPPY"), FL_I18N.L("SERIAL_KILLER_YOU_RUSHED_IT"), 20, 0.2],
             ),
             jo(
-              "Send the mayor a thank-you note",
+              FL_I18N.L("SERIAL_KILLER_SEND_THE_MAYOR_A_THANK"),
               0.55,
               [
-                "Thank you",
-                "The mayor's office leaked your note. The city is furious at the mayor.",
+                FL_I18N.L("SERIAL_KILLER_THANK_YOU"),
+                FL_I18N.L("SERIAL_KILLER_THE_MAYOR_S_OFFICE_LEAKED"),
                 10,
                 10,
-                "I sent the mayor a thank-you note for cutting the task force.",
+                FL_I18N.L("SERIAL_KILLER_I_SENT_THE_MAYOR_A"),
               ],
-              ["Handwriting", "Your handwriting is now in an FBI database.", 14, 0.12],
+              [FL_I18N.L("SERIAL_KILLER_HANDWRITING"), FL_I18N.L("SERIAL_KILLER_YOUR_HANDWRITING_IS_NOW_IN"), 14, 0.12],
             ),
           ],
         }),
@@ -8656,39 +8659,39 @@
         min: 2,
         f: () => ({
           ico: o("detective"),
-          t: "Obsessed Detective",
-          d: "The lead detective on your case is sleeping at the office. Their marriage is falling apart.",
+          t: FL_I18N.L("SERIAL_KILLER_OBSESSED_DETECTIVE"),
+          d: FL_I18N.L("SERIAL_KILLER_THE_LEAD_DETECTIVE_ON_YOUR_2"),
           c: [
             jo(
-              "Send flowers to their spouse",
+              FL_I18N.L("SERIAL_KILLER_SEND_FLOWERS_TO_THEIR_SPOUSE"),
               0.55,
               [
-                "Mind games",
-                "The detective broke down on camera. Your fans loved it.",
+                FL_I18N.L("VAMPIRE_MIND_GAMES"),
+                FL_I18N.L("SERIAL_KILLER_THE_DETECTIVE_BROKE_DOWN_ON"),
                 10,
                 12,
-                "I sent flowers to the spouse of the detective hunting me.",
+                FL_I18N.L("SERIAL_KILLER_I_SENT_FLOWERS_TO_THE"),
               ],
-              ["Delivery", "The florist remembered you.", 16, 0.2],
+              [FL_I18N.L("CRIME_AND_DELIVERY"), FL_I18N.L("SERIAL_KILLER_THE_FLORIST_REMEMBERED_YOU"), 16, 0.2],
             ),
-            jo("Feel a little sorry for them", 1, [
-              "Pity",
-              "For a second, you almost felt bad.",
+            jo(FL_I18N.L("SERIAL_KILLER_FEEL_A_LITTLE_SORRY_FOR"), 1, [
+              FL_I18N.L("SERIAL_KILLER_PITY"),
+              FL_I18N.L("SERIAL_KILLER_FOR_A_SECOND_YOU_ALMOST"),
               0,
               0,
-              "I felt sorry for the detective hunting me.",
+              FL_I18N.L("SERIAL_KILLER_I_FELT_SORRY_FOR_THE"),
             ]),
             jo(
-              "Study their routine",
+              FL_I18N.L("SERIAL_KILLER_STUDY_THEIR_ROUTINE"),
               0.7,
               [
-                "Advantage",
-                "You know where they eat, sleep and drink now.",
+                FL_I18N.L("SERIAL_KILLER_ADVANTAGE"),
+                FL_I18N.L("SERIAL_KILLER_YOU_KNOW_WHERE_THEY_EAT"),
                 2,
                 -4,
-                "I studied the routine of the detective hunting me.",
+                FL_I18N.L("SERIAL_KILLER_I_STUDIED_THE_ROUTINE_OF"),
               ],
-              ["Spotted", "The detective spotted you watching them.", 14, 0.15],
+              [FL_I18N.L("22B_NIGHTLIFE_SPOTTED"), FL_I18N.L("SERIAL_KILLER_THE_DETECTIVE_SPOTTED_YOU_WATCHING"), 14, 0.15],
             ),
           ],
         }),
@@ -8697,39 +8700,39 @@
         min: 2,
         f: () => ({
           ico: a("1f4b0"),
-          t: "Billboard",
-          d: `${Bo()}'s family put up a billboard with a reward, right on the highway you drive every day.`,
+          t: FL_I18N.L("SERIAL_KILLER_BILLBOARD"),
+          d: FL_I18N.L("SERIAL_KILLER_S_FAMILY_PUT_UP_A", { BO: Bo() }),
           c: [
-            jo("Take a different route", 1, [
-              "Detour",
-              "You avoid that highway now.",
+            jo(FL_I18N.L("MILEV_GENERAL_TAKE_A_DIFFERENT_ROUTE"), 1, [
+              FL_I18N.L("SERIAL_KILLER_DETOUR"),
+              FL_I18N.L("SERIAL_KILLER_YOU_AVOID_THAT_HIGHWAY_NOW"),
               0,
               -2,
-              "I started avoiding the billboard about my victim.",
+              FL_I18N.L("SERIAL_KILLER_I_STARTED_AVOIDING_THE_BILLBOARD"),
             ]),
             jo(
-              "Vandalize the billboard",
+              FL_I18N.L("SERIAL_KILLER_VANDALIZE_THE_BILLBOARD"),
               0.55,
               [
-                "Defaced",
-                "Photos of the vandalized billboard made national news.",
+                FL_I18N.L("SERIAL_KILLER_DEFACED"),
+                FL_I18N.L("SERIAL_KILLER_PHOTOS_OF_THE_VANDALIZED_BILLBOARD"),
                 8,
                 10,
-                "I vandalized a billboard about one of my victims.",
+                FL_I18N.L("SERIAL_KILLER_I_VANDALIZED_A_BILLBOARD_ABOUT"),
               ],
-              ["Camera", "A traffic camera caught your car.", 16, 0.2],
+              [FL_I18N.L("SERIAL_KILLER_CAMERA"), FL_I18N.L("SERIAL_KILLER_A_TRAFFIC_CAMERA_CAUGHT_YOUR"), 16, 0.2],
             ),
             jo(
-              "Call the number on it",
+              FL_I18N.L("SERIAL_KILLER_CALL_THE_NUMBER_ON_IT"),
               0.5,
               [
-                "Prank",
-                'You described the killer as "tall, with a mustache." You have neither.',
+                FL_I18N.L("KID_EVENTS_PRANK"),
+                FL_I18N.L("SERIAL_KILLER_YOU_DESCRIBED_THE_KILLER_AS"),
                 2,
                 -6,
-                "I called the reward number on a billboard about my victim.",
+                FL_I18N.L("SERIAL_KILLER_I_CALLED_THE_REWARD_NUMBER"),
               ],
-              ["Recorded", "The family's private investigator recorded the call.", 12, 0.1],
+              [FL_I18N.L("SERIAL_KILLER_RECORDED"), FL_I18N.L("SERIAL_KILLER_THE_FAMILY_S_PRIVATE_INVESTIGATOR"), 12, 0.1],
             ),
           ],
         }),
@@ -8738,34 +8741,34 @@
         min: 3,
         f: () => ({
           ico: a("1f9ca"),
-          t: "Case Goes Cold",
-          d: `After ${Fo()}, the police officially declared your case cold.`,
+          t: FL_I18N.L("SERIAL_KILLER_CASE_GOES_COLD"),
+          d: FL_I18N.L("SERIAL_KILLER_AFTER_THE_POLICE_OFFICIALLY_DECLARED", { FO: Fo() }),
           c: [
-            jo("Relax for the first time in years", 1, [
-              "Cold",
-              "You slept through the night for the first time in years.",
+            jo(FL_I18N.L("SERIAL_KILLER_RELAX_FOR_THE_FIRST_TIME"), 1, [
+              FL_I18N.L("CRIME_FAMILY_COLD"),
+              FL_I18N.L("SERIAL_KILLER_YOU_SLEPT_THROUGH_THE_NIGHT"),
               0,
               -14,
-              "The police declared my case cold.",
+              FL_I18N.L("SERIAL_KILLER_THE_POLICE_DECLARED_MY_CASE"),
             ]),
             jo(
-              "Remind them you're still out there",
+              FL_I18N.L("SERIAL_KILLER_REMIND_THEM_YOU_RE_STILL"),
               0.5,
               [
-                "Still here",
-                "The case was reopened the same day. You're back on the front page.",
+                FL_I18N.L("SERIAL_KILLER_STILL_HERE"),
+                FL_I18N.L("SERIAL_KILLER_THE_CASE_WAS_REOPENED_THE"),
                 14,
                 18,
-                "I reminded the police I was still out there after they declared my case cold.",
+                FL_I18N.L("SERIAL_KILLER_I_REMINDED_THE_POLICE_I"),
               ],
-              ["Clue", "Your reminder gave them a brand new lead.", 20, 0.2],
+              [FL_I18N.L("SERIAL_KILLER_CLUE"), FL_I18N.L("SERIAL_KILLER_YOUR_REMINDER_GAVE_THEM_A"), 20, 0.2],
             ),
-            jo("Ignore it", 1, [
-              "Ignored",
-              "Cold is good.",
+            jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+              FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+              FL_I18N.L("SERIAL_KILLER_COLD_IS_GOOD"),
               -2,
               -6,
-              "I ignored the news that my case went cold.",
+              FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_NEWS_THAT"),
             ]),
           ],
         }),
@@ -8774,39 +8777,39 @@
         min: 3,
         f: () => ({
           ico: o("detective"),
-          t: "Detective Transferred",
-          d: "The detective who has hunted you for years was transferred to a desk job.",
+          t: FL_I18N.L("SERIAL_KILLER_DETECTIVE_TRANSFERRED"),
+          d: FL_I18N.L("SERIAL_KILLER_THE_DETECTIVE_WHO_HAS_HUNTED"),
           c: [
-            jo("Celebrate", 1, [
-              "Gone",
-              "The new detective doesn't know half of what the old one did.",
+            jo(FL_I18N.L("WALMART_ROLE_CELEBRATE"), 1, [
+              FL_I18N.L("SOCIAL_ACCOUNTS_GONE"),
+              FL_I18N.L("SERIAL_KILLER_THE_NEW_DETECTIVE_DOESN_T"),
               0,
               -10,
-              "The detective hunting me was transferred.",
+              FL_I18N.L("SERIAL_KILLER_THE_DETECTIVE_HUNTING_ME_WAS"),
             ]),
             jo(
-              "Send the old detective a goodbye gift",
+              FL_I18N.L("SERIAL_KILLER_SEND_THE_OLD_DETECTIVE_A"),
               0.5,
               [
-                "Goodbye",
-                "The old detective framed your note in their new office. They haven't given up.",
+                FL_I18N.L("RELATIONSHIPS_AND_GOODBYE"),
+                FL_I18N.L("SERIAL_KILLER_THE_OLD_DETECTIVE_FRAMED_YOUR"),
                 10,
                 10,
-                "I sent the transferred detective a goodbye gift.",
+                FL_I18N.L("SERIAL_KILLER_I_SENT_THE_TRANSFERRED_DETECTIVE"),
               ],
-              ["Reassigned", "Your gift got them put back on the case.", 18, 0.15],
+              [FL_I18N.L("SERIAL_KILLER_REASSIGNED"), FL_I18N.L("SERIAL_KILLER_YOUR_GIFT_GOT_THEM_PUT"), 18, 0.15],
             ),
             jo(
-              "Size up the new detective",
+              FL_I18N.L("SERIAL_KILLER_SIZE_UP_THE_NEW_DETECTIVE"),
               0.7,
               [
-                "Rookie",
-                "The new detective is young and sloppy.",
+                FL_I18N.L("SERIAL_KILLER_ROOKIE"),
+                FL_I18N.L("SERIAL_KILLER_THE_NEW_DETECTIVE_IS_YOUNG"),
                 0,
                 -5,
-                "I sized up the new detective on my case.",
+                FL_I18N.L("SERIAL_KILLER_I_SIZED_UP_THE_NEW"),
               ],
-              ["Sharp", "The new detective is sharper than the old one.", 10, 0],
+              [FL_I18N.L("BOOTCAMP_SHARP"), FL_I18N.L("SERIAL_KILLER_THE_NEW_DETECTIVE_IS_SHARPER"), 10, 0],
             ),
           ],
         }),
@@ -8815,34 +8818,34 @@
         min: 3,
         f: () => ({
           ico: a("1f4fa"),
-          t: "Anniversary Special",
-          d: `A news channel aired a special for the anniversary of ${xo()}'s first murder.`,
+          t: FL_I18N.L("SERIAL_KILLER_ANNIVERSARY_SPECIAL"),
+          d: FL_I18N.L("SERIAL_KILLER_A_NEWS_CHANNEL_AIRED_A", { XO: xo() }),
           c: [
-            jo("Watch it with popcorn", 1, [
-              "Showtime",
-              "They used the wrong photo of the crime scene.",
+            jo(FL_I18N.L("SERIAL_KILLER_WATCH_IT_WITH_POPCORN"), 1, [
+              FL_I18N.L("FIGHTER_SHOWTIME"),
+              FL_I18N.L("SERIAL_KILLER_THEY_USED_THE_WRONG_PHOTO"),
               2,
               0,
-              "I watched an anniversary special about my murders.",
+              FL_I18N.L("SERIAL_KILLER_I_WATCHED_AN_ANNIVERSARY_SPECIAL"),
             ]),
             jo(
-              "Call in live",
+              FL_I18N.L("SERIAL_KILLER_CALL_IN_LIVE"),
               0.5,
               [
-                "Live",
-                "The anchor's face went white. The clip is everywhere.",
+                FL_I18N.L("MONEY_AND_LIVE"),
+                FL_I18N.L("SERIAL_KILLER_THE_ANCHOR_S_FACE_WENT"),
                 12,
                 14,
-                "I called in live during an anniversary special about my murders.",
+                FL_I18N.L("SERIAL_KILLER_I_CALLED_IN_LIVE_DURING"),
               ],
-              ["Traced", "The network traced the call.", 18, 0.25],
+              [FL_I18N.L("SERIAL_KILLER_TRACED_2"), FL_I18N.L("SERIAL_KILLER_THE_NETWORK_TRACED_THE_CALL"), 18, 0.25],
             ),
-            jo("Turn it off", 1, [
-              "Off",
-              "You went to bed early.",
+            jo(FL_I18N.L("FIRST_DATE_TURN_IT_OFF"), 1, [
+              FL_I18N.L("INVEST_OFF"),
+              FL_I18N.L("WARD_YOU_WENT_TO_BED_EARLY"),
               0,
               0,
-              "I turned off the anniversary special about me.",
+              FL_I18N.L("SERIAL_KILLER_I_TURNED_OFF_THE_ANNIVERSARY"),
             ]),
           ],
         }),
@@ -8851,44 +8854,44 @@
         min: 3,
         f: () => ({
           ico: a("1f4cb"),
-          t: "Suspect List Leaked",
-          d: "A list of suspects in your case leaked online. Your name is on it.",
+          t: FL_I18N.L("SERIAL_KILLER_SUSPECT_LIST_LEAKED"),
+          d: FL_I18N.L("SERIAL_KILLER_A_LIST_OF_SUSPECTS_IN"),
           c: [
             jo(
-              "Get ahead of it publicly",
+              FL_I18N.L("SERIAL_KILLER_GET_AHEAD_OF_IT_PUBLICLY"),
               0.5,
               [
-                "Victim of the internet",
-                "You gave an interview about being falsely accused. People felt sorry for you.",
+                FL_I18N.L("SERIAL_KILLER_VICTIM_OF_THE_INTERNET"),
+                FL_I18N.L("SERIAL_KILLER_YOU_GAVE_AN_INTERVIEW_ABOUT"),
                 4,
                 -10,
-                "I gave an interview about being falsely named as a suspect.",
+                FL_I18N.L("SERIAL_KILLER_I_GAVE_AN_INTERVIEW_ABOUT"),
               ],
-              ["Too rehearsed", "Detectives said your interview sounded rehearsed.", 16, 0.15],
+              [FL_I18N.L("SERIAL_KILLER_TOO_REHEARSED"), FL_I18N.L("SERIAL_KILLER_DETECTIVES_SAID_YOUR_INTERVIEW_SOUNDED"), 16, 0.15],
             ),
             jo(
-              "Lay very low",
+              FL_I18N.L("SERIAL_KILLER_LAY_VERY_LOW"),
               0.8,
               [
-                "Quiet",
-                "Nobody paid attention to the 47th name on the list.",
+                FL_I18N.L("CRIME_AND_QUIET"),
+                FL_I18N.L("SERIAL_KILLER_NOBODY_PAID_ATTENTION_TO_THE"),
                 0,
                 -2,
-                "I laid low after my name showed up on a leaked suspect list.",
+                FL_I18N.L("SERIAL_KILLER_I_LAID_LOW_AFTER_MY"),
               ],
-              ["Doxxed", "Internet sleuths posted your home address.", 12, 0.05],
+              [FL_I18N.L("SERIAL_KILLER_DOXXED"), FL_I18N.L("SERIAL_KILLER_INTERNET_SLEUTHS_POSTED_YOUR_HOME"), 12, 0.05],
             ),
             jo(
-              "Sue whoever leaked it",
+              FL_I18N.L("SERIAL_KILLER_SUE_WHOEVER_LEAKED_IT"),
               0.55,
               [
-                "Settled",
-                "The city settled out of court. You got paid.",
+                FL_I18N.L("SERIAL_KILLER_SETTLED"),
+                FL_I18N.L("SERIAL_KILLER_THE_CITY_SETTLED_OUT_OF"),
                 2,
                 -4,
-                "I sued over a leaked suspect list.",
+                FL_I18N.L("SERIAL_KILLER_I_SUED_OVER_A_LEAKED"),
               ],
-              ["Discovery", "The lawsuit forced you to answer questions under oath.", 14, 0.15],
+              [FL_I18N.L("CARS_DISCOVERY"), FL_I18N.L("SERIAL_KILLER_THE_LAWSUIT_FORCED_YOU_TO"), 14, 0.15],
             ),
           ],
         }),
@@ -8897,34 +8900,34 @@
         min: 4,
         f: () => ({
           ico: o("magnifier"),
-          t: "Missing Persons",
-          d: "Police are now linking old missing persons cases to you. Some of them weren't even yours.",
+          t: FL_I18N.L("SERIAL_KILLER_MISSING_PERSONS"),
+          d: FL_I18N.L("SERIAL_KILLER_POLICE_ARE_NOW_LINKING_OLD"),
           c: [
-            jo("Let them think it was you", 1, [
-              "Legend",
-              "Your body count keeps growing in the press.",
+            jo(FL_I18N.L("SERIAL_KILLER_LET_THEM_THINK_IT_WAS"), 1, [
+              FL_I18N.L("MUSICIAN_LEGEND"),
+              FL_I18N.L("SERIAL_KILLER_YOUR_BODY_COUNT_KEEPS_GROWING"),
               12,
               8,
-              "Police started blaming me for missing persons cases that weren't mine.",
+              FL_I18N.L("SERIAL_KILLER_POLICE_STARTED_BLAMING_ME_FOR"),
             ]),
             jo(
-              "Send proof the extras weren't you",
+              FL_I18N.L("SERIAL_KILLER_SEND_PROOF_THE_EXTRAS_WEREN"),
               0.5,
               [
-                "Corrected",
-                "The police had to admit there's another killer out there.",
+                FL_I18N.L("SERIAL_KILLER_CORRECTED"),
+                FL_I18N.L("SERIAL_KILLER_THE_POLICE_HAD_TO_ADMIT"),
                 6,
                 8,
-                "I sent the police proof that some missing persons cases weren't mine.",
+                FL_I18N.L("SERIAL_KILLER_I_SENT_THE_POLICE_PROOF_2"),
               ],
-              ["Detail", "Your proof included a detail they could use.", 16, 0.2],
+              [FL_I18N.L("SERIAL_KILLER_DETAIL"), FL_I18N.L("SERIAL_KILLER_YOUR_PROOF_INCLUDED_A_DETAIL"), 16, 0.2],
             ),
-            jo("Ignore it", 1, [
-              "Ignored",
-              "More suspects means more confusion.",
+            jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+              FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+              FL_I18N.L("SERIAL_KILLER_MORE_SUSPECTS_MEANS_MORE_CONFUSION"),
               2,
               -4,
-              "I ignored the missing persons cases linked to me.",
+              FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_MISSING_PERSONS"),
             ]),
           ],
         }),
@@ -8933,38 +8936,38 @@
         min: 4,
         f: () => ({
           ico: a("1f4bb"),
-          t: "Internet Sleuths",
-          d: "A huge online group of amateur sleuths is trying to solve your case. They're getting close.",
+          t: FL_I18N.L("SERIAL_KILLER_INTERNET_SLEUTHS"),
+          d: FL_I18N.L("SERIAL_KILLER_A_HUGE_ONLINE_GROUP_OF"),
           c: [
             jo(
-              "Join the group undercover",
+              FL_I18N.L("SERIAL_KILLER_JOIN_THE_GROUP_UNDERCOVER"),
               0.65,
               [
-                "Mod",
-                "You became a moderator and steered them in the wrong direction for a year.",
+                FL_I18N.L("SERIAL_KILLER_MOD"),
+                FL_I18N.L("SERIAL_KILLER_YOU_BECAME_A_MODERATOR_AND"),
                 4,
                 -12,
-                "I joined an online group trying to solve my own case.",
+                FL_I18N.L("SERIAL_KILLER_I_JOINED_AN_ONLINE_GROUP"),
               ],
-              ["Unmasked", "Another member traced your account.", 16, 0.2],
+              [FL_I18N.L("SERIAL_KILLER_UNMASKED"), FL_I18N.L("SERIAL_KILLER_ANOTHER_MEMBER_TRACED_YOUR_ACCOUNT"), 16, 0.2],
             ),
             jo(
-              "Post a cryptic clue",
+              FL_I18N.L("SERIAL_KILLER_POST_A_CRYPTIC_CLUE"),
               0.5,
               [
-                "Obsessed",
-                "The group went into a frenzy trying to decode it.",
+                FL_I18N.L("SERIAL_KILLER_OBSESSED"),
+                FL_I18N.L("SERIAL_KILLER_THE_GROUP_WENT_INTO_A"),
                 10,
                 12,
-                "I posted a cryptic clue for internet sleuths.",
+                FL_I18N.L("SERIAL_KILLER_I_POSTED_A_CRYPTIC_CLUE"),
               ],
-              ["Decoded", "They decoded it in a day.", 18, 0.2],
+              [FL_I18N.L("SERIAL_KILLER_DECODED"), FL_I18N.L("SERIAL_KILLER_THEY_DECODED_IT_IN_A"), 18, 0.2],
             ),
             jo(
-              "Ignore them",
+              FL_I18N.L("KID_EVENTS_IGNORE_THEM"),
               0.7,
-              ["Gave up", "The group fell apart over arguments.", 0, 0, "I ignored the internet sleuths."],
-              ["Close", "They posted a theory that's almost exactly right.", 14, 0.08],
+              [FL_I18N.L("SERIAL_KILLER_GAVE_UP"), FL_I18N.L("SERIAL_KILLER_THE_GROUP_FELL_APART_OVER"), 0, 0, FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_INTERNET_SLEUTHS")],
+              [FL_I18N.L("SERIAL_KILLER_CLOSE"), FL_I18N.L("SERIAL_KILLER_THEY_POSTED_A_THEORY_THAT"), 14, 0.08],
             ),
           ],
         }),
@@ -8973,39 +8976,39 @@
         min: 5,
         f: () => ({
           ico: a("1f9ea"),
-          t: "Cold Case Unit",
-          d: `After ${Fo()}, a cold case unit reopened your files with fresh eyes.`,
+          t: FL_I18N.L("SERIAL_KILLER_COLD_CASE_UNIT"),
+          d: FL_I18N.L("SERIAL_KILLER_AFTER_A_COLD_CASE_UNIT", { FO: Fo() }),
           c: [
-            jo("Destroy anything left over", 1, [
-              "Clean slate",
-              "You burned the last few things you had kept.",
+            jo(FL_I18N.L("SERIAL_KILLER_DESTROY_ANYTHING_LEFT_OVER"), 1, [
+              FL_I18N.L("SERIAL_KILLER_CLEAN_SLATE"),
+              FL_I18N.L("SERIAL_KILLER_YOU_BURNED_THE_LAST_FEW"),
               0,
               -10,
-              "I destroyed my last souvenirs after the cold case unit reopened my case.",
+              FL_I18N.L("SERIAL_KILLER_I_DESTROYED_MY_LAST_SOUVENIRS"),
             ]),
             jo(
-              "Watch them from a distance",
+              FL_I18N.L("SERIAL_KILLER_WATCH_THEM_FROM_A_DISTANCE"),
               0.7,
               [
-                "Watching",
-                "They don't have anything new.",
+                FL_I18N.L("SERIAL_KILLER_WATCHING"),
+                FL_I18N.L("SERIAL_KILLER_THEY_DON_T_HAVE_ANYTHING"),
                 0,
                 -3,
-                "I watched the cold case unit from a distance.",
+                FL_I18N.L("SERIAL_KILLER_I_WATCHED_THE_COLD_CASE"),
               ],
-              ["Seen", "A cold case detective noticed you twice.", 12, 0.12],
+              [FL_I18N.L("SERIAL_KILLER_SEEN"), FL_I18N.L("SERIAL_KILLER_A_COLD_CASE_DETECTIVE_NOTICED"), 12, 0.12],
             ),
             jo(
-              "Leave them a souvenir",
+              FL_I18N.L("SERIAL_KILLER_LEAVE_THEM_A_SOUVENIR"),
               0.45,
               [
-                "Taunted",
-                "They found a souvenir from your first murder on their doorstep. The case is headline news again.",
+                FL_I18N.L("SERIAL_KILLER_TAUNTED"),
+                FL_I18N.L("SERIAL_KILLER_THEY_FOUND_A_SOUVENIR_FROM"),
                 14,
                 18,
-                "I left a souvenir for the cold case unit.",
+                FL_I18N.L("SERIAL_KILLER_I_LEFT_A_SOUVENIR_FOR"),
               ],
-              ["Evidence", "The souvenir had your DNA on it.", 20, 0.3],
+              [FL_I18N.L("MAFIA_EVIDENCE"), FL_I18N.L("SERIAL_KILLER_THE_SOUVENIR_HAD_YOUR_DNA"), 20, 0.3],
             ),
           ],
         }),
@@ -9014,34 +9017,34 @@
         min: 5,
         f: () => ({
           ico: a("1f4e6"),
-          t: "Evidence Lost",
-          d: "Reporters found out the police lost a box of evidence from your case.",
+          t: FL_I18N.L("SERIAL_KILLER_EVIDENCE_LOST"),
+          d: FL_I18N.L("SERIAL_KILLER_REPORTERS_FOUND_OUT_THE_POLICE"),
           c: [
-            jo("Celebrate", 1, [
-              "Lost",
-              "Whatever was in that box is gone forever.",
+            jo(FL_I18N.L("WALMART_ROLE_CELEBRATE"), 1, [
+              FL_I18N.L("MINING_AND_LOST"),
+              FL_I18N.L("SERIAL_KILLER_WHATEVER_WAS_IN_THAT_BOX"),
               2,
               -12,
-              "The police lost a box of evidence from my case.",
+              FL_I18N.L("SERIAL_KILLER_THE_POLICE_LOST_A_BOX"),
             ]),
             jo(
-              'Mail them a replacement "clue"',
+              FL_I18N.L("SERIAL_KILLER_MAIL_THEM_A_REPLACEMENT_CLUE"),
               0.5,
               [
-                "Mocked",
-                "The police chief resigned in embarrassment.",
+                FL_I18N.L("SERIAL_KILLER_MOCKED"),
+                FL_I18N.L("SERIAL_KILLER_THE_POLICE_CHIEF_RESIGNED_IN"),
                 12,
                 12,
-                "I mailed the police a replacement clue after they lost evidence.",
+                FL_I18N.L("SERIAL_KILLER_I_MAILED_THE_POLICE_A_2"),
               ],
-              ["Useful", "Your clue was more useful than you meant it to be.", 16, 0.2],
+              [FL_I18N.L("SERIAL_KILLER_USEFUL"), FL_I18N.L("SERIAL_KILLER_YOUR_CLUE_WAS_MORE_USEFUL"), 16, 0.2],
             ),
-            jo("Ignore it", 1, [
-              "Ignored",
-              "Good news is good news.",
+            jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+              FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+              FL_I18N.L("SERIAL_KILLER_GOOD_NEWS_IS_GOOD_NEWS"),
               0,
               -4,
-              "I ignored the lost evidence story.",
+              FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_LOST_EVIDENCE"),
             ]),
           ],
         }),
@@ -9050,44 +9053,44 @@
         min: 5,
         f: () => ({
           ico: o("detective"),
-          t: "Retired Cop",
-          d: "A retired cop has spent his whole retirement hunting you in his basement.",
+          t: FL_I18N.L("SERIAL_KILLER_RETIRED_COP"),
+          d: FL_I18N.L("SERIAL_KILLER_A_RETIRED_COP_HAS_SPENT"),
           c: [
             jo(
-              "Find out what he has",
+              FL_I18N.L("SERIAL_KILLER_FIND_OUT_WHAT_HE_HAS"),
               0.55,
               [
-                "Nothing",
-                "His basement wall is full of the wrong people.",
+                FL_I18N.L("ACCOUNT_MARKET_NOTHING"),
+                FL_I18N.L("SERIAL_KILLER_HIS_BASEMENT_WALL_IS_FULL"),
                 0,
                 -6,
-                "I found out what the retired cop hunting me knows.",
+                FL_I18N.L("SERIAL_KILLER_I_FOUND_OUT_WHAT_THE"),
               ],
-              ["Your photo", "Your photo is pinned in the middle of his wall.", 16, 0.15],
+              [FL_I18N.L("SERIAL_KILLER_YOUR_PHOTO"), FL_I18N.L("SERIAL_KILLER_YOUR_PHOTO_IS_PINNED_IN"), 16, 0.15],
             ),
             jo(
-              "Pay him a visit",
+              FL_I18N.L("SERIAL_KILLER_PAY_HIM_A_VISIT"),
               0.45,
               [
-                "Gone quiet",
-                "He stopped posting about the case after your visit.",
+                FL_I18N.L("SERIAL_KILLER_GONE_QUIET"),
+                FL_I18N.L("SERIAL_KILLER_HE_STOPPED_POSTING_ABOUT_THE"),
                 8,
                 12,
-                "I paid a visit to the retired cop hunting me.",
+                FL_I18N.L("SERIAL_KILLER_I_PAID_A_VISIT_TO"),
               ],
-              ["Recognized", "He recognized you the second he opened the door.", 20, 0.35],
+              [FL_I18N.L("SERIAL_KILLER_RECOGNIZED"), FL_I18N.L("SERIAL_KILLER_HE_RECOGNIZED_YOU_THE_SECOND"), 20, 0.35],
             ),
             jo(
-              "Ignore him",
+              FL_I18N.L("CHURCH_IGNORE_HIM"),
               0.8,
               [
-                "Harmless",
-                "He's just an old man with a corkboard.",
+                FL_I18N.L("SERIAL_KILLER_HARMLESS"),
+                FL_I18N.L("SERIAL_KILLER_HE_S_JUST_AN_OLD"),
                 0,
                 0,
-                "I ignored the retired cop hunting me.",
+                FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_RETIRED_COP"),
               ],
-              ["Breakthrough", "He sent the police a tip that actually helped.", 12, 0.1],
+              [FL_I18N.L("WARD_BREAKTHROUGH"), FL_I18N.L("SERIAL_KILLER_HE_SENT_THE_POLICE_A"), 12, 0.1],
             ),
           ],
         }),
@@ -9096,38 +9099,38 @@
         min: 6,
         f: () => ({
           ico: a("1f9ec"),
-          t: "Genealogy Search",
-          d: "Investigators uploaded crime scene DNA to a genealogy website. They're building your family tree.",
+          t: FL_I18N.L("SERIAL_KILLER_GENEALOGY_SEARCH"),
+          d: FL_I18N.L("SERIAL_KILLER_INVESTIGATORS_UPLOADED_CRIME_SCENE_DNA"),
           c: [
             jo(
-              "Convince your relatives to delete their accounts",
+              FL_I18N.L("SERIAL_KILLER_CONVINCE_YOUR_RELATIVES_TO_DELETE"),
               0.55,
               [
-                "Branch cut",
-                "Your cousins deleted their accounts. The tree dead-ends.",
+                FL_I18N.L("SERIAL_KILLER_BRANCH_CUT"),
+                FL_I18N.L("SERIAL_KILLER_YOUR_COUSINS_DELETED_THEIR_ACCOUNTS"),
                 0,
                 -12,
-                "I convinced my relatives to delete their genealogy accounts.",
+                FL_I18N.L("SERIAL_KILLER_I_CONVINCED_MY_RELATIVES_TO"),
               ],
-              ["Suspicious cousin", "A cousin asked why you cared so much.", 12, 0.1],
+              [FL_I18N.L("SERIAL_KILLER_SUSPICIOUS_COUSIN"), FL_I18N.L("SERIAL_KILLER_A_COUSIN_ASKED_WHY_YOU"), 12, 0.1],
             ),
             jo(
-              "Upload fake family DNA",
+              FL_I18N.L("SERIAL_KILLER_UPLOAD_FAKE_FAMILY_DNA"),
               0.5,
               [
-                "Wrong tree",
-                "Investigators are now hunting a family in another country.",
+                FL_I18N.L("SERIAL_KILLER_WRONG_TREE"),
+                FL_I18N.L("SERIAL_KILLER_INVESTIGATORS_ARE_NOW_HUNTING_A"),
                 4,
                 -10,
-                "I uploaded fake DNA to a genealogy site.",
+                FL_I18N.L("SERIAL_KILLER_I_UPLOADED_FAKE_DNA_TO"),
               ],
-              ["Traced", "The site traced the fake upload to your IP.", 18, 0.25],
+              [FL_I18N.L("SERIAL_KILLER_TRACED_2"), FL_I18N.L("SERIAL_KILLER_THE_SITE_TRACED_THE_FAKE"), 18, 0.25],
             ),
             jo(
-              "Hope for the best",
+              FL_I18N.L("MILEV_GENERAL_HOPE_FOR_THE_BEST"),
               0.6,
-              ["Dead end", "The search hit a dead end.", 0, 0, "A genealogy search for me hit a dead end."],
-              ["Close relative", "They found your second cousin.", 18, 0.2],
+              [FL_I18N.L("ACCOUNT_SECURITY_DEAD_END"), FL_I18N.L("SERIAL_KILLER_THE_SEARCH_HIT_A_DEAD"), 0, 0, FL_I18N.L("SERIAL_KILLER_A_GENEALOGY_SEARCH_FOR_ME")],
+              [FL_I18N.L("SERIAL_KILLER_CLOSE_RELATIVE"), FL_I18N.L("SERIAL_KILLER_THEY_FOUND_YOUR_SECOND_COUSIN"), 18, 0.2],
             ),
           ],
         }),
@@ -9136,39 +9139,39 @@
         min: 6,
         f: () => ({
           ico: a("1f4d6"),
-          t: "Detective's Book",
-          d: "The lead detective wrote a bestselling book about failing to catch you.",
+          t: FL_I18N.L("SERIAL_KILLER_DETECTIVE_S_BOOK"),
+          d: FL_I18N.L("SERIAL_KILLER_THE_LEAD_DETECTIVE_WROTE_A"),
           c: [
-            jo("Read it", 1, [
-              "Research",
-              "You now know every mistake they made.",
+            jo(FL_I18N.L("SPIRITS_AND_READ_IT"), 1, [
+              FL_I18N.L("SERIAL_KILLER_RESEARCH"),
+              FL_I18N.L("SERIAL_KILLER_YOU_NOW_KNOW_EVERY_MISTAKE"),
               2,
               -6,
-              "I read the detective's book about failing to catch me.",
+              FL_I18N.L("SERIAL_KILLER_I_READ_THE_DETECTIVE_S"),
             ]),
             jo(
-              "Leave a review",
+              FL_I18N.L("SERIAL_KILLER_LEAVE_A_REVIEW"),
               0.55,
               [
-                "Review",
-                "Your one-star review called out details only the killer would know. It went viral.",
+                FL_I18N.L("MONEY_AND_REVIEW"),
+                FL_I18N.L("SERIAL_KILLER_YOUR_ONE_STAR_REVIEW_CALLED"),
                 12,
                 14,
-                "I left a review of the detective's book about me.",
+                FL_I18N.L("SERIAL_KILLER_I_LEFT_A_REVIEW_OF"),
               ],
-              ["Too accurate", "The detective handed your review to the FBI.", 16, 0.2],
+              [FL_I18N.L("SERIAL_KILLER_TOO_ACCURATE"), FL_I18N.L("SERIAL_KILLER_THE_DETECTIVE_HANDED_YOUR_REVIEW"), 16, 0.2],
             ),
             jo(
-              "Go to their book signing",
+              FL_I18N.L("SERIAL_KILLER_GO_TO_THEIR_BOOK_SIGNING"),
               0.5,
               [
-                "Signed",
-                'They signed your copy "To my biggest fan." If only they knew.',
+                FL_I18N.L("FIGHTER_SIGNED"),
+                FL_I18N.L("SERIAL_KILLER_THEY_SIGNED_YOUR_COPY_TO"),
                 8,
                 6,
-                "I got the detective's book signed at a book signing.",
+                FL_I18N.L("SERIAL_KILLER_I_GOT_THE_DETECTIVE_S"),
               ],
-              ["Recognized", "The detective stared at you for a long time.", 18, 0.25],
+              [FL_I18N.L("SERIAL_KILLER_RECOGNIZED"), FL_I18N.L("SERIAL_KILLER_THE_DETECTIVE_STARED_AT_YOU"), 18, 0.25],
             ),
           ],
         }),
@@ -9177,29 +9180,29 @@
         min: 7,
         f: () => ({
           ico: a("1f441-fe0f"),
-          t: "Witness Recants",
-          d: "The only witness in your case recanted their story. They say their memory is gone.",
+          t: FL_I18N.L("SERIAL_KILLER_WITNESS_RECANTS"),
+          d: FL_I18N.L("SERIAL_KILLER_THE_ONLY_WITNESS_IN_YOUR"),
           c: [
-            jo("Breathe easy", 1, [
-              "Relief",
-              "The case just lost its best lead.",
+            jo(FL_I18N.L("SERIAL_KILLER_BREATHE_EASY"), 1, [
+              FL_I18N.L("SERIAL_KILLER_RELIEF"),
+              FL_I18N.L("SERIAL_KILLER_THE_CASE_JUST_LOST_ITS"),
               0,
               -12,
-              "The only witness in my case recanted.",
+              FL_I18N.L("SERIAL_KILLER_THE_ONLY_WITNESS_IN_MY"),
             ]),
             jo(
-              "Send them flowers",
+              FL_I18N.L("SERIAL_KILLER_SEND_THEM_FLOWERS"),
               0.5,
               [
-                "Thanks",
-                "The witness moved away the next week.",
+                FL_I18N.L("WARD_THANKS"),
+                FL_I18N.L("SERIAL_KILLER_THE_WITNESS_MOVED_AWAY_THE"),
                 4,
                 4,
-                "I sent flowers to the witness who recanted.",
+                FL_I18N.L("SERIAL_KILLER_I_SENT_FLOWERS_TO_THE_2"),
               ],
-              ["Frightened", "The witness took your flowers to the police.", 16, 0.2],
+              [FL_I18N.L("SYNDROMES_FRIGHTENED"), FL_I18N.L("SERIAL_KILLER_THE_WITNESS_TOOK_YOUR_FLOWERS"), 16, 0.2],
             ),
-            jo("Ignore it", 1, ["Ignored", "One less problem.", 0, -6, "I ignored the witness recanting."]),
+            jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [FL_I18N.L("ACCOUNT_SECURITY_IGNORED"), FL_I18N.L("SERIAL_KILLER_ONE_LESS_PROBLEM"), 0, -6, FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_WITNESS_RECANTING")]),
           ],
         }),
       },
@@ -9207,39 +9210,39 @@
         min: 7,
         f: () => ({
           ico: a("1f6cf-fe0f"),
-          t: "Deathbed Confession",
-          d: `A dying man confessed to being ${xo()}. He wasn't.`,
+          t: FL_I18N.L("SERIAL_KILLER_DEATHBED_CONFESSION"),
+          d: FL_I18N.L("SERIAL_KILLER_A_DYING_MAN_CONFESSED_TO", { XO: xo() }),
           c: [
-            jo("Let him take it to the grave", 1, [
-              "Case closed",
-              "The police happily closed the case.",
+            jo(FL_I18N.L("SERIAL_KILLER_LET_HIM_TAKE_IT_TO"), 1, [
+              FL_I18N.L("TIMBER_METALS_CASE_CLOSED"),
+              FL_I18N.L("SERIAL_KILLER_THE_POLICE_HAPPILY_CLOSED_THE"),
               -8,
               -20,
-              "A dying man falsely confessed to my murders, and I let it go.",
+              FL_I18N.L("SERIAL_KILLER_A_DYING_MAN_FALSELY_CONFESSED"),
             ]),
             jo(
-              "Prove he was lying",
+              FL_I18N.L("SERIAL_KILLER_PROVE_HE_WAS_LYING"),
               0.55,
               [
-                "Not him",
-                "You proved he was lying. The whole country realized the killer is still out there.",
+                FL_I18N.L("SERIAL_KILLER_NOT_HIM"),
+                FL_I18N.L("SERIAL_KILLER_YOU_PROVED_HE_WAS_LYING"),
                 14,
                 16,
-                "I proved that a man's deathbed confession to my crimes was fake.",
+                FL_I18N.L("SERIAL_KILLER_I_PROVED_THAT_A_MAN"),
               ],
-              ["Detail", "Your proof handed the police a new lead.", 18, 0.2],
+              [FL_I18N.L("SERIAL_KILLER_DETAIL"), FL_I18N.L("SERIAL_KILLER_YOUR_PROOF_HANDED_THE_POLICE"), 18, 0.2],
             ),
             jo(
-              "Visit him in the hospital",
+              FL_I18N.L("SERIAL_KILLER_VISIT_HIM_IN_THE_HOSPITAL"),
               0.5,
               [
-                "Last words",
-                'He looked at you and smiled. "I know who you are." Then he died.',
+                FL_I18N.L("SERIAL_KILLER_LAST_WORDS"),
+                FL_I18N.L("SERIAL_KILLER_HE_LOOKED_AT_YOU_AND"),
                 4,
                 2,
-                "I visited the dying man who confessed to my crimes.",
+                FL_I18N.L("SERIAL_KILLER_I_VISITED_THE_DYING_MAN"),
               ],
-              ["Told the nurse", "He pointed at you and told the nurse.", 18, 0.3],
+              [FL_I18N.L("SERIAL_KILLER_TOLD_THE_NURSE"), FL_I18N.L("SERIAL_KILLER_HE_POINTED_AT_YOU_AND"), 18, 0.3],
             ),
           ],
         }),
@@ -9248,34 +9251,34 @@
         min: 8,
         f: () => ({
           ico: a("1f3a5"),
-          t: "Documentary Reboot",
-          d: `A streaming service is making a big new documentary about ${xo()}.`,
+          t: FL_I18N.L("SERIAL_KILLER_DOCUMENTARY_REBOOT"),
+          d: FL_I18N.L("SERIAL_KILLER_A_STREAMING_SERVICE_IS_MAKING", { XO: xo() }),
           c: [
             jo(
-              "Submit an anonymous interview",
+              FL_I18N.L("SERIAL_KILLER_SUBMIT_AN_ANONYMOUS_INTERVIEW"),
               0.5,
               [
-                "Headliner",
-                "Your anonymous voice is the most talked-about part of the documentary.",
+                FL_I18N.L("SERIAL_KILLER_HEADLINER"),
+                FL_I18N.L("SERIAL_KILLER_YOUR_ANONYMOUS_VOICE_IS_THE"),
                 14,
                 14,
-                "I gave an anonymous interview to a new documentary about me.",
+                FL_I18N.L("SERIAL_KILLER_I_GAVE_AN_ANONYMOUS_INTERVIEW"),
               ],
-              ["Voice analysis", "A voice analyst on the show compared you to old recordings.", 18, 0.2],
+              [FL_I18N.L("SERIAL_KILLER_VOICE_ANALYSIS"), FL_I18N.L("SERIAL_KILLER_A_VOICE_ANALYST_ON_THE"), 18, 0.2],
             ),
-            jo("Watch it", 1, [
-              "Binge",
-              "It's good. Mostly wrong, but good.",
+            jo(FL_I18N.L("SCHOOL_EVENTS_WATCH_IT"), 1, [
+              FL_I18N.L("SERIAL_KILLER_BINGE"),
+              FL_I18N.L("SERIAL_KILLER_IT_S_GOOD_MOSTLY_WRONG"),
               3,
               0,
-              "I watched the new documentary about me.",
+              FL_I18N.L("SERIAL_KILLER_I_WATCHED_THE_NEW_DOCUMENTARY"),
             ]),
-            jo("Ignore it", 1, [
-              "Ignored",
-              "You've seen enough of yourself on TV.",
+            jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+              FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+              FL_I18N.L("SERIAL_KILLER_YOU_VE_SEEN_ENOUGH_OF"),
               0,
               0,
-              "I ignored the new documentary about me.",
+              FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_NEW_DOCUMENTARY"),
             ]),
           ],
         }),
@@ -9284,38 +9287,38 @@
         min: 8,
         f: () => ({
           ico: o("detective"),
-          t: "Second Generation",
-          d: "The original detective's daughter joined the force and took over your case.",
+          t: FL_I18N.L("SERIAL_KILLER_SECOND_GENERATION"),
+          d: FL_I18N.L("SERIAL_KILLER_THE_ORIGINAL_DETECTIVE_S_DAUGHTER"),
           c: [
             jo(
-              "Watch her carefully",
+              FL_I18N.L("SERIAL_KILLER_WATCH_HER_CAREFULLY"),
               0.7,
               [
-                "Inexperienced",
-                "She's smart, but she's still learning.",
+                FL_I18N.L("SERIAL_KILLER_INEXPERIENCED"),
+                FL_I18N.L("SERIAL_KILLER_SHE_S_SMART_BUT_SHE"),
                 0,
                 -4,
-                "I started watching the new detective on my case.",
+                FL_I18N.L("SERIAL_KILLER_I_STARTED_WATCHING_THE_NEW"),
               ],
-              ["Better than her father", "She found something her father missed.", 14, 0.1],
+              [FL_I18N.L("SERIAL_KILLER_BETTER_THAN_HER_FATHER"), FL_I18N.L("SERIAL_KILLER_SHE_FOUND_SOMETHING_HER_FATHER"), 14, 0.1],
             ),
             jo(
-              "Send her a message about her father",
+              FL_I18N.L("SERIAL_KILLER_SEND_HER_A_MESSAGE_ABOUT"),
               0.45,
               [
-                "Rattled",
-                "She went on TV in tears. Your fans went wild.",
+                FL_I18N.L("SERIAL_KILLER_RATTLED"),
+                FL_I18N.L("SERIAL_KILLER_SHE_WENT_ON_TV_IN"),
                 12,
                 14,
-                "I sent the detective a message about her father.",
+                FL_I18N.L("SERIAL_KILLER_I_SENT_THE_DETECTIVE_A"),
               ],
-              ["Fuel", "She used your message to get a warrant.", 18, 0.25],
+              [FL_I18N.L("SERIAL_KILLER_FUEL"), FL_I18N.L("SERIAL_KILLER_SHE_USED_YOUR_MESSAGE_TO"), 18, 0.25],
             ),
             jo(
-              "Ignore her",
+              FL_I18N.L("MILEV_RAIDERS_IGNORE_HER"),
               0.7,
-              ["Ignored", "She's just another cop.", 0, 0, "I ignored the new detective on my case."],
-              ["Persistent", "She won't stop digging.", 10, 0],
+              [FL_I18N.L("ACCOUNT_SECURITY_IGNORED"), FL_I18N.L("SERIAL_KILLER_SHE_S_JUST_ANOTHER_COP"), 0, 0, FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_NEW_DETECTIVE")],
+              [FL_I18N.L("SERIAL_KILLER_PERSISTENT"), FL_I18N.L("SERIAL_KILLER_SHE_WON_T_STOP_DIGGING"), 10, 0],
             ),
           ],
         }),
@@ -9324,38 +9327,38 @@
         min: 9,
         f: () => ({
           ico: a("1f697"),
-          t: "Old Car Found",
-          d: "Your old car turned up in a junkyard. Investigators are swabbing the trunk.",
+          t: FL_I18N.L("SERIAL_KILLER_OLD_CAR_FOUND"),
+          d: FL_I18N.L("SERIAL_KILLER_YOUR_OLD_CAR_TURNED_UP"),
           c: [
             jo(
-              "Get to the junkyard first",
+              FL_I18N.L("SERIAL_KILLER_GET_TO_THE_JUNKYARD_FIRST"),
               0.5,
               [
-                "Crushed",
-                "You paid the junkyard owner to crush it before anyone could test it.",
+                FL_I18N.L("SERIAL_KILLER_CRUSHED"),
+                FL_I18N.L("SERIAL_KILLER_YOU_PAID_THE_JUNKYARD_OWNER"),
                 0,
                 -12,
-                "I had my old car crushed before investigators could test it.",
+                FL_I18N.L("SERIAL_KILLER_I_HAD_MY_OLD_CAR"),
               ],
-              ["Caught there", "Investigators were already at the junkyard when you showed up.", 20, 0.35],
+              [FL_I18N.L("SERIAL_KILLER_CAUGHT_THERE"), FL_I18N.L("SERIAL_KILLER_INVESTIGATORS_WERE_ALREADY_AT_THE"), 20, 0.35],
             ),
             jo(
-              "Report it stolen years ago",
+              FL_I18N.L("SERIAL_KILLER_REPORT_IT_STOLEN_YEARS_AGO"),
               0.6,
               [
-                "Alibi",
-                'Your "stolen car" report confused the investigation.',
+                FL_I18N.L("SERIAL_KILLER_ALIBI"),
+                FL_I18N.L("SERIAL_KILLER_YOUR_STOLEN_CAR_REPORT_CONFUSED"),
                 0,
                 -6,
-                "I claimed my old car was stolen years ago.",
+                FL_I18N.L("SERIAL_KILLER_I_CLAIMED_MY_OLD_CAR"),
               ],
-              ["No report", "There's no record of you ever reporting it stolen.", 14, 0.15],
+              [FL_I18N.L("SERIAL_KILLER_NO_REPORT"), FL_I18N.L("SERIAL_KILLER_THERE_S_NO_RECORD_OF"), 14, 0.15],
             ),
             jo(
-              "Hope nothing's left",
+              FL_I18N.L("SERIAL_KILLER_HOPE_NOTHING_S_LEFT"),
               0.55,
-              ["Clean", "Years of rain washed everything away.", 0, 0, "My old car turned up clean."],
-              ["Hair", "They found a strand of hair in the trunk.", 18, 0.25],
+              [FL_I18N.L("22B_NIGHTLIFE_CLEAN"), FL_I18N.L("SERIAL_KILLER_YEARS_OF_RAIN_WASHED_EVERYTHING"), 0, 0, FL_I18N.L("SERIAL_KILLER_MY_OLD_CAR_TURNED_UP")],
+              [FL_I18N.L("HAIR_AND_HAIR"), FL_I18N.L("SERIAL_KILLER_THEY_FOUND_A_STRAND_OF"), 18, 0.25],
             ),
           ],
         }),
@@ -9364,34 +9367,34 @@
         min: 10,
         f: () => ({
           ico: a("1f382"),
-          t: "Ten Years",
-          d: "Ten years after your first unsolved murder, every news channel is running specials about you.",
+          t: FL_I18N.L("SERIAL_KILLER_TEN_YEARS"),
+          d: FL_I18N.L("SERIAL_KILLER_TEN_YEARS_AFTER_YOUR_FIRST"),
           c: [
-            jo("Celebrate the anniversary", 1, [
-              "A decade",
-              "Ten years. Nobody has caught you yet.",
+            jo(FL_I18N.L("SERIAL_KILLER_CELEBRATE_THE_ANNIVERSARY"), 1, [
+              FL_I18N.L("SERIAL_KILLER_A_DECADE"),
+              FL_I18N.L("SERIAL_KILLER_TEN_YEARS_NOBODY_HAS_CAUGHT"),
               6,
               2,
-              "I celebrated ten years of being uncaught.",
+              FL_I18N.L("SERIAL_KILLER_I_CELEBRATED_TEN_YEARS_OF"),
             ]),
             jo(
-              'Send the media a "10 year" letter',
+              FL_I18N.L("SERIAL_KILLER_SEND_THE_MEDIA_A_10"),
               0.45,
               [
-                "Iconic",
-                "Your letter is the biggest story in the country.",
+                FL_I18N.L("BASKETBALL_ICONIC"),
+                FL_I18N.L("SERIAL_KILLER_YOUR_LETTER_IS_THE_BIGGEST"),
                 18,
                 18,
-                "I sent the media a letter on the tenth anniversary of my murders.",
+                FL_I18N.L("SERIAL_KILLER_I_SENT_THE_MEDIA_A"),
               ],
-              ["Final clue", "Your letter gave them the break they needed.", 20, 0.3],
+              [FL_I18N.L("SERIAL_KILLER_FINAL_CLUE"), FL_I18N.L("SERIAL_KILLER_YOUR_LETTER_GAVE_THEM_THE"), 20, 0.3],
             ),
-            jo("Ignore it", 1, [
-              "Just another year",
-              "You went to work like normal.",
+            jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+              FL_I18N.L("SERIAL_KILLER_JUST_ANOTHER_YEAR"),
+              FL_I18N.L("SERIAL_KILLER_YOU_WENT_TO_WORK_LIKE"),
               2,
               0,
-              "I ignored the ten year anniversary of my murders.",
+              FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_TEN_YEAR"),
             ]),
           ],
         }),
@@ -9400,39 +9403,39 @@
         min: 10,
         f: () => ({
           ico: o("detective"),
-          t: "All Grown Up",
-          d: `${Bo()}'s child grew up and became a police officer, just to catch you.`,
+          t: FL_I18N.L("SERIAL_KILLER_ALL_GROWN_UP"),
+          d: FL_I18N.L("SERIAL_KILLER_S_CHILD_GREW_UP_AND", { BO: Bo() }),
           c: [
             jo(
-              "Watch them carefully",
+              FL_I18N.L("SERIAL_KILLER_WATCH_THEM_CAREFULLY"),
               0.7,
               [
-                "Watched",
-                "They're driven, but they're not good at this yet.",
+                FL_I18N.L("SERIAL_KILLER_WATCHED"),
+                FL_I18N.L("SERIAL_KILLER_THEY_RE_DRIVEN_BUT_THEY"),
                 0,
                 -3,
-                "I started watching my victim's child, who became a cop.",
+                FL_I18N.L("SERIAL_KILLER_I_STARTED_WATCHING_MY_VICTIM"),
               ],
-              ["Driven", "They found something new.", 14, 0.12],
+              [FL_I18N.L("SERIAL_KILLER_DRIVEN"), FL_I18N.L("SERIAL_KILLER_THEY_FOUND_SOMETHING_NEW"), 14, 0.12],
             ),
             jo(
-              "Send them an anonymous apology",
+              FL_I18N.L("SERIAL_KILLER_SEND_THEM_AN_ANONYMOUS_APOLOGY"),
               0.5,
               [
-                "Shaken",
-                "They read your apology on TV. The whole country cried.",
+                FL_I18N.L("SERIAL_KILLER_SHAKEN"),
+                FL_I18N.L("SERIAL_KILLER_THEY_READ_YOUR_APOLOGY_ON"),
                 12,
                 10,
-                "I sent my victim's child an anonymous apology.",
+                FL_I18N.L("SERIAL_KILLER_I_SENT_MY_VICTIM_S"),
               ],
-              ["Fingerprint", "There was a print on the letter.", 16, 0.2],
+              [FL_I18N.L("SERIAL_KILLER_FINGERPRINT"), FL_I18N.L("SERIAL_KILLER_THERE_WAS_A_PRINT_ON"), 16, 0.2],
             ),
-            jo("Ignore it", 1, [
-              "Ignored",
-              "You don't look back.",
+            jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+              FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+              FL_I18N.L("SERIAL_KILLER_YOU_DON_T_LOOK_BACK"),
               0,
               0,
-              "I ignored my victim's child joining the police.",
+              FL_I18N.L("SERIAL_KILLER_I_IGNORED_MY_VICTIM_S"),
             ]),
           ],
         }),
@@ -9441,39 +9444,39 @@
         min: 12,
         f: () => ({
           ico: o("tombstone"),
-          t: "Exhumation",
-          d: `Investigators exhumed ${Bo()}'s body for new tests.`,
+          t: FL_I18N.L("SERIAL_KILLER_EXHUMATION"),
+          d: FL_I18N.L("SERIAL_KILLER_INVESTIGATORS_EXHUMED_S_BODY_FOR", { BO: Bo() }),
           c: [
             jo(
-              "Hope time erased everything",
+              FL_I18N.L("SERIAL_KILLER_HOPE_TIME_ERASED_EVERYTHING"),
               0.6,
               [
-                "Nothing",
-                "The new tests found nothing.",
+                FL_I18N.L("ACCOUNT_MARKET_NOTHING"),
+                FL_I18N.L("SERIAL_KILLER_THE_NEW_TESTS_FOUND_NOTHING"),
                 0,
                 -4,
-                "An exhumation of one of my victims found nothing.",
+                FL_I18N.L("SERIAL_KILLER_AN_EXHUMATION_OF_ONE_OF"),
               ],
-              ["Fiber", "They found a fiber from your old jacket.", 18, 0.2],
+              [FL_I18N.L("SERIAL_KILLER_FIBER"), FL_I18N.L("SERIAL_KILLER_THEY_FOUND_A_FIBER_FROM"), 18, 0.2],
             ),
-            jo("Get rid of anything that could match", 1, [
-              "Purged",
-              "You burned your old clothes, shoes and tools.",
+            jo(FL_I18N.L("SERIAL_KILLER_GET_RID_OF_ANYTHING_THAT"), 1, [
+              FL_I18N.L("SERIAL_KILLER_PURGED"),
+              FL_I18N.L("SERIAL_KILLER_YOU_BURNED_YOUR_OLD_CLOTHES"),
               0,
               -8,
-              "I destroyed anything that could match evidence from an exhumation.",
+              FL_I18N.L("SERIAL_KILLER_I_DESTROYED_ANYTHING_THAT_COULD"),
             ]),
             jo(
-              "Watch from the cemetery",
+              FL_I18N.L("SERIAL_KILLER_WATCH_FROM_THE_CEMETERY"),
               0.55,
               [
-                "Watching",
-                "Nobody noticed one more mourner.",
+                FL_I18N.L("SERIAL_KILLER_WATCHING"),
+                FL_I18N.L("SERIAL_KILLER_NOBODY_NOTICED_ONE_MORE_MOURNER"),
                 2,
                 2,
-                "I watched the exhumation of my victim from the cemetery.",
+                FL_I18N.L("SERIAL_KILLER_I_WATCHED_THE_EXHUMATION_OF"),
               ],
-              ["Photographed", "A detective photographed everyone at the cemetery.", 14, 0.15],
+              [FL_I18N.L("SERIAL_KILLER_PHOTOGRAPHED"), FL_I18N.L("SERIAL_KILLER_A_DETECTIVE_PHOTOGRAPHED_EVERYONE_AT"), 14, 0.15],
             ),
           ],
         }),
@@ -9482,29 +9485,29 @@
         min: 12,
         f: () => ({
           ico: o("skull"),
-          t: "New Generation",
-          d: `A new generation of teenagers is obsessed with ${xo()}. Some of them want to be you.`,
+          t: FL_I18N.L("SERIAL_KILLER_NEW_GENERATION"),
+          d: FL_I18N.L("SERIAL_KILLER_A_NEW_GENERATION_OF_TEENAGERS", { XO: xo() }),
           c: [
-            jo("Enjoy the attention", 1, [
-              "Icon",
-              "You're a legend to people who weren't even born yet.",
+            jo(FL_I18N.L("SERIAL_KILLER_ENJOY_THE_ATTENTION"), 1, [
+              FL_I18N.L("SERIAL_KILLER_ICON"),
+              FL_I18N.L("SERIAL_KILLER_YOU_RE_A_LEGEND_TO"),
               10,
               4,
-              "A new generation became obsessed with me.",
+              FL_I18N.L("SERIAL_KILLER_A_NEW_GENERATION_BECAME_OBSESSED"),
             ]),
             jo(
-              'Post anonymous "advice" online',
+              FL_I18N.L("SERIAL_KILLER_POST_ANONYMOUS_ADVICE_ONLINE"),
               0.5,
               [
-                "Guru",
-                "Your posts got millions of views before they were taken down.",
+                FL_I18N.L("SERIAL_KILLER_GURU"),
+                FL_I18N.L("SERIAL_KILLER_YOUR_POSTS_GOT_MILLIONS_OF"),
                 14,
                 16,
-                "I posted anonymous messages for my young fans.",
+                FL_I18N.L("SERIAL_KILLER_I_POSTED_ANONYMOUS_MESSAGES_FOR"),
               ],
-              ["FBI", "The FBI tracked the posts.", 20, 0.25],
+              ["FBI", FL_I18N.L("SERIAL_KILLER_THE_FBI_TRACKED_THE_POSTS"), 20, 0.25],
             ),
-            jo("Ignore them", 1, ["Ignored", "Kids these days.", 0, 0, "I ignored my young fans."]),
+            jo(FL_I18N.L("KID_EVENTS_IGNORE_THEM"), 1, [FL_I18N.L("ACCOUNT_SECURITY_IGNORED"), FL_I18N.L("SERIAL_KILLER_KIDS_THESE_DAYS"), 0, 0, FL_I18N.L("SERIAL_KILLER_I_IGNORED_MY_YOUNG_FANS")]),
           ],
         }),
       },
@@ -9512,23 +9515,23 @@
         min: 15,
         f: () => ({
           ico: a("1f47b"),
-          t: "Urban Legend",
-          d: `You've become an urban legend. Kids tell ghost stories about ${xo()} at sleepovers.`,
+          t: FL_I18N.L("SERIAL_KILLER_URBAN_LEGEND"),
+          d: FL_I18N.L("SERIAL_KILLER_YOU_VE_BECOME_AN_URBAN", { XO: xo() }),
           c: [
             jo(
-              "Live up to the legend",
+              FL_I18N.L("SERIAL_KILLER_LIVE_UP_TO_THE_LEGEND"),
               0.5,
-              ["Legend", "The stories got even scarier.", 14, 14, "I lived up to my urban legend."],
-              ["Too real", 'Someone matched the "legend" to a real person.', 18, 0.2],
+              [FL_I18N.L("MUSICIAN_LEGEND"), FL_I18N.L("SERIAL_KILLER_THE_STORIES_GOT_EVEN_SCARIER"), 14, 14, FL_I18N.L("SERIAL_KILLER_I_LIVED_UP_TO_MY")],
+              [FL_I18N.L("SERIAL_KILLER_TOO_REAL"), FL_I18N.L("SERIAL_KILLER_SOMEONE_MATCHED_THE_LEGEND_TO"), 18, 0.2],
             ),
-            jo("Enjoy being a myth", 1, [
-              "Myth",
-              "Half the town doesn't believe you were ever real.",
+            jo(FL_I18N.L("SERIAL_KILLER_ENJOY_BEING_A_MYTH"), 1, [
+              FL_I18N.L("MUSICIAN_MYTH"),
+              FL_I18N.L("SERIAL_KILLER_HALF_THE_TOWN_DOESN_T"),
               4,
               -10,
-              "I became an urban legend.",
+              FL_I18N.L("SERIAL_KILLER_I_BECAME_AN_URBAN_LEGEND"),
             ]),
-            jo("Ignore it", 1, ["Ignored", "Just stories.", 0, -4, "I ignored the urban legend about me."]),
+            jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [FL_I18N.L("ACCOUNT_SECURITY_IGNORED"), FL_I18N.L("SERIAL_KILLER_JUST_STORIES"), 0, -4, FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_URBAN_LEGEND")]),
           ],
         }),
       },
@@ -9536,39 +9539,39 @@
         min: 15,
         f: () => ({
           ico: a("1f48c"),
-          t: "Dying Detective",
-          d: "The original detective on your case is dying. They want to know the truth before they go.",
+          t: FL_I18N.L("SERIAL_KILLER_DYING_DETECTIVE"),
+          d: FL_I18N.L("SERIAL_KILLER_THE_ORIGINAL_DETECTIVE_ON_YOUR"),
           c: [
             jo(
-              "Send them an anonymous confession",
+              FL_I18N.L("SERIAL_KILLER_SEND_THEM_AN_ANONYMOUS_CONFESSION"),
               0.5,
               [
-                "Peace",
-                'The detective died with your letter in their hand. The media called it "the end of an era."',
+                FL_I18N.L("SERIAL_KILLER_PEACE"),
+                FL_I18N.L("SERIAL_KILLER_THE_DETECTIVE_DIED_WITH_YOUR"),
                 16,
                 14,
-                "I sent the dying detective an anonymous confession.",
+                FL_I18N.L("SERIAL_KILLER_I_SENT_THE_DYING_DETECTIVE"),
               ],
-              ["Shared", "The detective gave your letter to the police before dying.", 20, 0.25],
+              [FL_I18N.L("SERIAL_KILLER_SHARED"), FL_I18N.L("SERIAL_KILLER_THE_DETECTIVE_GAVE_YOUR_LETTER"), 20, 0.25],
             ),
             jo(
-              "Visit them in hospice",
+              FL_I18N.L("SERIAL_KILLER_VISIT_THEM_IN_HOSPICE"),
               0.45,
               [
-                "Final meeting",
-                "They squeezed your hand and smiled. They knew. They never told anyone.",
+                FL_I18N.L("SERIAL_KILLER_FINAL_MEETING"),
+                FL_I18N.L("SERIAL_KILLER_THEY_SQUEEZED_YOUR_HAND_AND"),
                 8,
                 4,
-                "I visited the dying detective who hunted me.",
+                FL_I18N.L("SERIAL_KILLER_I_VISITED_THE_DYING_DETECTIVE"),
               ],
-              ["Last words", "With their last breath, they said your name to a nurse.", 20, 0.4],
+              [FL_I18N.L("SERIAL_KILLER_LAST_WORDS"), FL_I18N.L("SERIAL_KILLER_WITH_THEIR_LAST_BREATH_THEY"), 20, 0.4],
             ),
-            jo("Let them die wondering", 1, [
-              "Unsolved",
-              "They died never knowing for sure.",
+            jo(FL_I18N.L("SERIAL_KILLER_LET_THEM_DIE_WONDERING"), 1, [
+              FL_I18N.L("SERIAL_KILLER_UNSOLVED"),
+              FL_I18N.L("SERIAL_KILLER_THEY_DIED_NEVER_KNOWING_FOR"),
               2,
               -8,
-              "The detective who hunted me died without answers.",
+              FL_I18N.L("SERIAL_KILLER_THE_DETECTIVE_WHO_HUNTED_ME"),
             ]),
           ],
         }),
@@ -9577,34 +9580,34 @@
         min: 20,
         f: () => ({
           ico: a("1f570-fe0f"),
-          t: "Twenty Years",
-          d: "Twenty years have passed since your first unsolved murder. The case is still open.",
+          t: FL_I18N.L("SERIAL_KILLER_TWENTY_YEARS"),
+          d: FL_I18N.L("SERIAL_KILLER_TWENTY_YEARS_HAVE_PASSED_SINCE"),
           c: [
-            jo("Feel untouchable", 1, [
-              "Untouchable",
-              "Twenty years. You're a ghost.",
+            jo(FL_I18N.L("SERIAL_KILLER_FEEL_UNTOUCHABLE"), 1, [
+              FL_I18N.L("MENUS_AND_UNTOUCHABLE"),
+              FL_I18N.L("SERIAL_KILLER_TWENTY_YEARS_YOU_RE_A"),
               6,
               -10,
-              "Twenty years passed and my case was still unsolved.",
+              FL_I18N.L("SERIAL_KILLER_TWENTY_YEARS_PASSED_AND_MY"),
             ]),
             jo(
-              "Give the world one last clue",
+              FL_I18N.L("SERIAL_KILLER_GIVE_THE_WORLD_ONE_LAST"),
               0.45,
               [
-                "Mystery",
-                "The country is obsessed with you all over again.",
+                FL_I18N.L("SPIRITS_AND_MYSTERY"),
+                FL_I18N.L("SERIAL_KILLER_THE_COUNTRY_IS_OBSESSED_WITH"),
                 18,
                 18,
-                "I gave the world one last clue twenty years later.",
+                FL_I18N.L("SERIAL_KILLER_I_GAVE_THE_WORLD_ONE"),
               ],
-              ["The end", "The last clue was one too many.", 20, 0.35],
+              [FL_I18N.L("SERIAL_KILLER_THE_END"), FL_I18N.L("SERIAL_KILLER_THE_LAST_CLUE_WAS_ONE"), 20, 0.35],
             ),
-            jo("Ignore it", 1, [
-              "Ignored",
-              "You're older now. Quieter.",
+            jo(FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), 1, [
+              FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+              FL_I18N.L("SERIAL_KILLER_YOU_RE_OLDER_NOW_QUIETER"),
               0,
               -4,
-              "I ignored the twentieth anniversary of my murders.",
+              FL_I18N.L("SERIAL_KILLER_I_IGNORED_THE_TWENTIETH_ANNIVERSARY"),
             ]),
           ],
         }),
@@ -9613,39 +9616,39 @@
         min: 20,
         f: () => ({
           ico: o("tombstone"),
-          t: "Memorial",
-          d: "The city built a memorial for your victims. Every name is carved in stone.",
+          t: FL_I18N.L("SERIAL_KILLER_MEMORIAL"),
+          d: FL_I18N.L("SERIAL_KILLER_THE_CITY_BUILT_A_MEMORIAL"),
           c: [
             jo(
-              "Visit the memorial",
+              FL_I18N.L("SERIAL_KILLER_VISIT_THE_MEMORIAL"),
               0.7,
               [
-                "Names",
-                "You read every name. You remembered every one.",
+                FL_I18N.L("SERIAL_KILLER_NAMES"),
+                FL_I18N.L("SERIAL_KILLER_YOU_READ_EVERY_NAME_YOU"),
                 2,
                 0,
-                "I visited the memorial for my victims.",
+                FL_I18N.L("SERIAL_KILLER_I_VISITED_THE_MEMORIAL_FOR"),
               ],
-              ["Watched", "Undercover officers were watching the memorial.", 14, 0.15],
+              [FL_I18N.L("SERIAL_KILLER_WATCHED"), FL_I18N.L("SERIAL_KILLER_UNDERCOVER_OFFICERS_WERE_WATCHING_THE"), 14, 0.15],
             ),
             jo(
-              "Leave something at the memorial",
+              FL_I18N.L("SERIAL_KILLER_LEAVE_SOMETHING_AT_THE_MEMORIAL"),
               0.5,
               [
-                "Message",
-                "The object you left made headlines across the country.",
+                FL_I18N.L("MAIL_SCAMS_MESSAGE"),
+                FL_I18N.L("SERIAL_KILLER_THE_OBJECT_YOU_LEFT_MADE"),
                 14,
                 14,
-                "I left something at the memorial for my victims.",
+                FL_I18N.L("SERIAL_KILLER_I_LEFT_SOMETHING_AT_THE"),
               ],
-              ["Prints", "They lifted prints off it.", 18, 0.25],
+              [FL_I18N.L("SERIAL_KILLER_PRINTS"), FL_I18N.L("SERIAL_KILLER_THEY_LIFTED_PRINTS_OFF_IT"), 18, 0.25],
             ),
-            jo("Stay away", 1, [
-              "Away",
-              "You never went.",
+            jo(FL_I18N.L("SPEND_EVENTS_STAY_AWAY"), 1, [
+              FL_I18N.L("SERIAL_KILLER_AWAY"),
+              FL_I18N.L("SERIAL_KILLER_YOU_NEVER_WENT"),
               0,
               -2,
-              "I stayed away from the memorial for my victims.",
+              FL_I18N.L("SERIAL_KILLER_I_STAYED_AWAY_FROM_THE_2"),
             ]),
           ],
         }),
@@ -9654,34 +9657,34 @@
         min: 25,
         f: () => ({
           ico: a("1f4f0"),
-          t: "Forgotten",
-          d: "The media has moved on. Young people have never heard of you.",
+          t: FL_I18N.L("LIFE_EVENTS_FORGOTTEN"),
+          d: FL_I18N.L("SERIAL_KILLER_THE_MEDIA_HAS_MOVED_ON"),
           c: [
             jo(
-              "Remind them who you are",
+              FL_I18N.L("SERIAL_KILLER_REMIND_THEM_WHO_YOU_ARE"),
               0.45,
               [
-                "Remembered",
-                "Your name is trending for the first time in years.",
+                FL_I18N.L("SERIAL_KILLER_REMEMBERED"),
+                FL_I18N.L("SERIAL_KILLER_YOUR_NAME_IS_TRENDING_FOR"),
                 20,
                 18,
-                "I reminded the world who I am.",
+                FL_I18N.L("SERIAL_KILLER_I_REMINDED_THE_WORLD_WHO"),
               ],
-              ["Too old for this", "You made a mistake you never would have made twenty years ago.", 20, 0.3],
+              [FL_I18N.L("SERIAL_KILLER_TOO_OLD_FOR_THIS"), FL_I18N.L("SERIAL_KILLER_YOU_MADE_A_MISTAKE_YOU"), 20, 0.3],
             ),
-            jo("Accept it", 1, [
-              "Forgotten",
-              "Being forgotten is the best way to never get caught.",
+            jo(FL_I18N.L("MILEV_GENERAL_ACCEPT_IT"), 1, [
+              FL_I18N.L("LIFE_EVENTS_FORGOTTEN"),
+              FL_I18N.L("SERIAL_KILLER_BEING_FORGOTTEN_IS_THE_BEST"),
               -10,
               -20,
-              "I accepted that the world forgot about me.",
+              FL_I18N.L("SERIAL_KILLER_I_ACCEPTED_THAT_THE_WORLD"),
             ]),
-            jo("Write your memoir in secret", 1, [
-              "Memoir",
-              "You wrote everything down and hid it. Someone will find it after you're gone.",
+            jo(FL_I18N.L("SERIAL_KILLER_WRITE_YOUR_MEMOIR_IN_SECRET"), 1, [
+              FL_I18N.L("SERIAL_KILLER_MEMOIR"),
+              FL_I18N.L("SERIAL_KILLER_YOU_WROTE_EVERYTHING_DOWN_AND"),
               4,
               0,
-              "I secretly wrote my memoir.",
+              FL_I18N.L("SERIAL_KILLER_I_SECRETLY_WROTE_MY_MEMOIR"),
             ]),
           ],
         }),
@@ -9702,12 +9705,12 @@
       w("event"),
       queuePopup(() =>
         y({
-          tag: "Cold Case",
+          tag: FL_I18N.L("SERIAL_KILLER_COLD_CASE"),
           iconSrc: s.ico,
           title: s.t,
           surprise: !0,
-          lead: `${s.d}<br><br>What will you do?`,
-          rows: [["Case Open For", Fo()]],
+          lead: `${s.d}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+          rows: [[FL_I18N.L("SERIAL_KILLER_CASE_OPEN_FOR"), Fo()]],
           choices: s.c,
         }),
       ),
@@ -9729,7 +9732,7 @@
           iconSrc: r.ico,
           title: r.t,
           surprise: !0,
-          lead: `${r.d}<br><br>What will you do?`,
+          lead: `${r.d}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
           choices: r.c,
         }));
   }
@@ -9738,31 +9741,31 @@
       any: !0,
       pre: !0,
       ico: a("1f4fa"),
-      t: "Morbid Curiosity",
-      d: "You stayed up all night watching documentaries about famous serial killers.",
+      t: FL_I18N.L("SERIAL_KILLER_MORBID_CURIOSITY"),
+      d: FL_I18N.L("SERIAL_KILLER_YOU_STAYED_UP_ALL_NIGHT"),
       c: [
         [
-          "Take notes",
+          FL_I18N.L("FAMILY_EVENTS_TAKE_NOTES"),
           () => {
             (state.stats.Smarts = clamp(state.stats.Smarts + rint(1, 3))),
-              say("I took notes while watching serial killer documentaries."),
-              F("Notes", "You filled a whole notebook with what the famous ones did wrong.");
+              say(FL_I18N.L("SERIAL_KILLER_I_TOOK_NOTES_WHILE_WATCHING")),
+              F(FL_I18N.L("SERIAL_KILLER_NOTES"), FL_I18N.L("SERIAL_KILLER_YOU_FILLED_A_WHOLE_NOTEBOOK"));
           },
         ],
         [
-          "Feel sick and turn it off",
+          FL_I18N.L("SERIAL_KILLER_FEEL_SICK_AND_TURN_IT"),
           () => {
             (state.stats.Happiness = clamp(state.stats.Happiness - 3)),
-              say("I turned off a serial killer documentary feeling sick."),
-              F("Off", "You turned it off halfway through. The thoughts didn't stop.");
+              say(FL_I18N.L("SERIAL_KILLER_I_TURNED_OFF_A_SERIAL")),
+              F(FL_I18N.L("INVEST_OFF"), FL_I18N.L("SERIAL_KILLER_YOU_TURNED_IT_OFF_HALFWAY"));
           },
         ],
         [
-          "Burn the notebook",
+          FL_I18N.L("SERIAL_KILLER_BURN_THE_NOTEBOOK"),
           () => {
             g(-2),
-              say("I burned my notebook full of dark thoughts."),
-              F("Burned", "No evidence. Not that there's anything to find yet.");
+              say(FL_I18N.L("SERIAL_KILLER_I_BURNED_MY_NOTEBOOK_FULL")),
+              F(FL_I18N.L("CLIQUES_BURNED"), FL_I18N.L("SERIAL_KILLER_NO_EVIDENCE_NOT_THAT_THERE"));
           },
         ],
       ],
@@ -9771,32 +9774,32 @@
       any: !0,
       pre: !0,
       ico: a("1f441-fe0f"),
-      t: "Staring",
-      d: "Someone at the grocery store caught you staring at them a little too long.",
+      t: FL_I18N.L("SERIAL_KILLER_STARING"),
+      d: FL_I18N.L("SERIAL_KILLER_SOMEONE_AT_THE_GROCERY_STORE"),
       c: [
         [
-          "Smile and wave",
+          FL_I18N.L("SERIAL_KILLER_SMILE_AND_WAVE"),
           () =>
             chance(0.6)
-              ? (say("I smiled at a stranger who caught me staring."),
-                F("Awkward", "They smiled back, a little confused."))
+              ? (say(FL_I18N.L("SERIAL_KILLER_I_SMILED_AT_A_STRANGER")),
+                F(FL_I18N.L("WAR_AND_AWKWARD"), FL_I18N.L("SERIAL_KILLER_THEY_SMILED_BACK_A_LITTLE")))
               : (g(2),
-                say("A stranger complained to the manager that I was staring."),
-                F("Complaint", "They told the store manager a creep was watching them.")),
+                say(FL_I18N.L("SERIAL_KILLER_A_STRANGER_COMPLAINED_TO_THE")),
+                F(FL_I18N.L("WARD_COMPLAINT"), FL_I18N.L("SERIAL_KILLER_THEY_TOLD_THE_STORE_MANAGER"))),
         ],
         [
-          "Look away fast",
+          FL_I18N.L("SERIAL_KILLER_LOOK_AWAY_FAST"),
           () => {
-            say("I looked away when a stranger caught me staring."),
-              F("Looked away", "Your heart was pounding the whole way home.");
+            say(FL_I18N.L("SERIAL_KILLER_I_LOOKED_AWAY_WHEN_A")),
+              F(FL_I18N.L("SERIAL_KILLER_LOOKED_AWAY"), FL_I18N.L("SERIAL_KILLER_YOUR_HEART_WAS_POUNDING_THE"));
           },
         ],
         [
-          "Keep staring",
+          FL_I18N.L("SERIAL_KILLER_KEEP_STARING"),
           () => {
             g(rint(2, 4)),
-              say("I kept staring at a stranger until they left the store."),
-              F("Unsettling", "They abandoned their cart and walked out.");
+              say(FL_I18N.L("SERIAL_KILLER_I_KEPT_STARING_AT_A")),
+              F(FL_I18N.L("SERIAL_KILLER_UNSETTLING"), FL_I18N.L("SERIAL_KILLER_THEY_ABANDONED_THEIR_CART_AND"));
           },
         ],
       ],
@@ -9805,30 +9808,30 @@
       any: !0,
       pre: !0,
       ico: a("1f9e0"),
-      t: "Sleepless Nights",
-      d: "You haven't slept properly in weeks. You keep imagining what it would feel like.",
+      t: FL_I18N.L("SERIAL_KILLER_SLEEPLESS_NIGHTS"),
+      d: FL_I18N.L("SERIAL_KILLER_YOU_HAVEN_T_SLEPT_PROPERLY"),
       c: [
         [
-          "Go for a walk at night",
+          FL_I18N.L("SERIAL_KILLER_GO_FOR_A_WALK_AT"),
           () => {
-            say("I walked the empty streets at night to clear my head."),
-              F("Night walk", "The streets are so quiet at 3 AM. Anyone could be out here alone.");
+            say(FL_I18N.L("SERIAL_KILLER_I_WALKED_THE_EMPTY_STREETS")),
+              F(FL_I18N.L("SERIAL_KILLER_NIGHT_WALK"), FL_I18N.L("SERIAL_KILLER_THE_STREETS_ARE_SO_QUIET"));
           },
         ],
         [
-          "Try sleeping pills",
+          FL_I18N.L("SERIAL_KILLER_TRY_SLEEPING_PILLS"),
           () => {
             (state.stats.Health = clamp(state.stats.Health + 2)),
-              say("I took sleeping pills to quiet my head."),
-              F("Out cold", "You slept for fourteen hours. The thoughts were still there when you woke up.");
+              say(FL_I18N.L("SERIAL_KILLER_I_TOOK_SLEEPING_PILLS_TO")),
+              F(FL_I18N.L("SERIAL_KILLER_OUT_COLD"), FL_I18N.L("SERIAL_KILLER_YOU_SLEPT_FOR_FOURTEEN_HOURS"));
           },
         ],
         [
-          "Call a crisis line",
+          FL_I18N.L("SERIAL_KILLER_CALL_A_CRISIS_LINE"),
           () => {
             (state.stats.Happiness = clamp(state.stats.Happiness + 4)),
-              say("I called a crisis line about my dark thoughts."),
-              F("Talked it out", "You hung up feeling a little lighter.");
+              say(FL_I18N.L("SERIAL_KILLER_I_CALLED_A_CRISIS_LINE")),
+              F(FL_I18N.L("SERIAL_KILLER_TALKED_IT_OUT"), FL_I18N.L("SERIAL_KILLER_YOU_HUNG_UP_FEELING_A"));
           },
         ],
       ],
@@ -9837,8 +9840,8 @@
     CRIMES.splice(CRIMES.findIndex((e) => "porch" === e[0]) + 1, 0, [
       "serial",
       "../serial/skull",
-      "Serial Killer",
-      "Hunt, kill and become infamous",
+      FL_I18N.L("SERIAL_KILLER_SERIAL_KILLER"),
+      FL_I18N.L("SERIAL_KILLER_HUNT_KILL_AND_BECOME_INFAMOUS"),
       18,
     ]);
   const Ro = crimeEvent;
@@ -9868,14 +9871,14 @@
               ((t.revealed = !0),
               (state.art.fameOn = !0),
               (state.art.fame = Math.max(state.art.fame || 0, t.fame, 25)),
-              say("Now that I'm out of prison, everyone knows who I am. People started following me online."),
+              say(FL_I18N.L("SERIAL_KILLER_NOW_THAT_I_M_OUT")),
               queuePopup(() =>
                 jCard({
-                  tag: "Fame",
+                  tag: FL_I18N.L("SETUP_AND_FAME"),
                   iconSrc: a("1f31f"),
-                  title: "Infamous",
-                  lead: `You're out of prison, and the whole world knows your face now${t.media ? `. You're the "${t.media}"` : ""}.<br><br>True crime fans are following your every move online.`,
-                  bars: [["Fame", state.art.fame, "#e8b500"]],
+                  title: FL_I18N.L("CRIME_AND_INFAMOUS"),
+                  lead: `${FL_I18N.L("SERIAL_KILLER_YOU_RE_OUT_OF_PRISON", { L: t.media ? FL_I18N.L("SERIAL_KILLER_YOU_RE_THE", { MEDIA: t.media }) : "" })}<br><br>${FL_I18N.L("SERIAL_KILLER_TRUE_CRIME_FANS_ARE_FOLLOWING")}`,
+                  bars: [[FL_I18N.L("SETUP_AND_FAME"), state.art.fame, "#e8b500"]],
                   ok: () => renderStats(),
                 }),
               ));
@@ -9886,12 +9889,12 @@
       (N = null), (t.notice = i(t.notice - rint(3, 8)));
       const o = wo().filter((e) => !e.rotten && state.age - e.at == 1).length,
         n = wo().filter((e) => state.age - e.at >= 2).length;
-      o && say(`The ${1 === o ? "organ" : `${o} organs`} I had on ice went rotten.`),
+      o && say(FL_I18N.L("SERIAL_KILLER_THE_I_HAD_ON_ICE", { VALUE: 1 === o ? "organ" : `${o} organs` })),
         n &&
-          (say(`I threw out ${1 === n ? "a rotten organ" : `${n} rotten organs`}.`),
+          (say(FL_I18N.L("SERIAL_KILLER_I_THREW_OUT", { VALUE: 1 === n ? FL_I18N.L("SERIAL_KILLER_A_ROTTEN_ORGAN") : FL_I18N.L("SERIAL_KILLER_ROTTEN_ORGANS", { N: n }) })),
           (t.inv = wo().filter((e) => state.age - e.at < 2))),
         (t.targets = t.targets.filter(
-          (e) => !chance(0.06) || (say(`${l(e)}, a person I was stalking, moved away.`), !1),
+          (e) => !chance(0.06) || (say(FL_I18N.L("SERIAL_KILLER_A_PERSON_I_WAS_STALKING", { L: l(e) })), !1),
         )),
         t.targets.forEach((e) => {
           (e.sus = i((e.sus || 0) - rint(8, 15))), (e.acts = Math.max(0, (e.acts || 0) - 2));
@@ -9913,7 +9916,7 @@
         const e = t.body;
         (t.body = null),
           Ke().push({ ...e, storedAt: state.age, country: state.country }),
-          say(`I never got rid of ${l(e)}'s body, so it's still hidden at my house.`);
+          say(FL_I18N.L("SERIAL_KILLER_I_NEVER_GOT_RID_OF", { L: l(e) }));
       }
       if (t.body) {
         const e = t.body;
@@ -9923,11 +9926,11 @@
           setTimeout(() => w("bodyfound"), 1200),
           g(rint(18, 28)),
           W(rint(5, 9)),
-          say(`Someone found ${l(e)}'s body before I got rid of it.`),
+          say(FL_I18N.L("SERIAL_KILLER_SOMEONE_FOUND_S_BODY_BEFORE", { L: l(e) })),
           void queuePopup(() =>
             notice(
-              "Body Found",
-              `You never got rid of ${l(e)}'s body. Someone found it, and the police are swarming the area.`,
+              FL_I18N.L("SERIAL_KILLER_BODY_FOUND"),
+              FL_I18N.L("SERIAL_KILLER_YOU_NEVER_GOT_RID_OF", { L: l(e) }),
               () => {
                 q(), !mods.neverCaught && chance(0.3) && G();
               },

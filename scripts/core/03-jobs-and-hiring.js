@@ -28,7 +28,7 @@
 // =================================================================================================
 function openOccupation() {
   syncProfile();
-  sTitle.textContent = "OCCUPATION";
+  sTitle.textContent = FL_I18N.L("JOBS_AND_OCCUPATION");
   sSub.style.display = "";
   sBack.innerHTML = X_ICON;
   sBack.onclick = () => screen.classList.remove("open");
@@ -36,17 +36,17 @@ function openOccupation() {
   const partJob = state.partJob;
   const school = state.school && state.school.college ? state.school : null;
   const html = school
-    ? `<div class="sec">You</div>${window.FL_MAKE_FRIENDS && packOn("game-features-v2") ? `<div class="row" data-go="makefriends"><img src="emoji/1f91d.png"><div class="t"><b>Make Friends</b><span>Hang out with classmates and make new friends</span></div>${DOTS}</div>` : ""}<div class="row" data-go="college"><img src="edu/${EDU_PROGS[school.prog].ico}.png"><div class="t"><b>${school.level}</b>${sBar("Grades", school.grades)}</div>${CHEV}</div><div class="row" data-go="schedule"><img src="edu/schedule.png"><div class="t"><b>Schedule</b><div class="rel">Stress <i><u style="width:${Math.max(school.stress, 2)}%;background:${school.stress > 60 ? "#b3261e" : school.stress > 40 ? "#f5841f" : "#2fa03b"}"></u></i></div></div>${DOTS}</div>`
+    ? `<div class="sec">${FL_I18N.L("JOBS_AND_YOU")}</div>${window.FL_MAKE_FRIENDS && packOn("game-features-v2") ? `<div class="row" data-go="makefriends"><img src="emoji/1f91d.png"><div class="t"><b>${FL_I18N.L("JOBS_AND_MAKE_FRIENDS")}</b><span>${FL_I18N.L("JOBS_AND_HANG_OUT_WITH_CLASSMATES_AND")}</span></div>${DOTS}</div>` : ""}<div class="row" data-go="college"><img src="edu/${EDU_PROGS[school.prog].ico}.png"><div class="t"><b>${school.level}</b>${sBar(FL_I18N.L("JOBS_AND_GRADES"), school.grades)}</div>${CHEV}</div><div class="row" data-go="schedule"><img src="edu/schedule.png"><div class="t"><b>${FL_I18N.L("JOBS_AND_SCHEDULE")}</b><div class="rel">${FL_I18N.L("JOBS_AND_STRESS")} <i><u style="width:${Math.max(school.stress, 2)}%;background:${school.stress > 60 ? "#b3261e" : school.stress > 40 ? "#f5841f" : "#2fa03b"}"></u></i></div></div>${DOTS}</div>`
     : "";
   sList.innerHTML =
     html +
     (job
-      ? `<div class="sec">Your Job</div><div class="row" data-go="myjob"><img src="${job.icon || "emoji/1f4bc.png"}"><div class="t"><b>${job.t}</b><div class="rel">Performance <i><u style="width:${job.perf ?? 50}%"></u></i></div></div>${CHEV}</div>${window.FL_MAKE_FRIENDS && packOn("game-features-v2") ? `<div class="row" data-go="coworker_friends"><img src="emoji/1f91d.png"><div class="t"><b>Socialize & Make Friends</b><span>Hang out with coworkers after work</span></div>${DOTS}</div>` : ""}`
+      ? `<div class="sec">${FL_I18N.L("JOBS_AND_YOUR_JOB")}</div><div class="row" data-go="myjob"><img src="${job.icon || "emoji/1f4bc.png"}"><div class="t"><b>${job.t}</b><div class="rel">${FL_I18N.L("JOBS_AND_PERFORMANCE")} <i><u style="width:${job.perf ?? 50}%"></u></i></div></div>${CHEV}</div>${window.FL_MAKE_FRIENDS && packOn("game-features-v2") ? `<div class="row" data-go="coworker_friends"><img src="emoji/1f91d.png"><div class="t"><b>${FL_I18N.L("JOBS_AND_SOCIALIZE_MAKE_FRIENDS")}</b><span>${FL_I18N.L("JOBS_AND_HANG_OUT_WITH_COWORKERS_AFTER")}</span></div>${DOTS}</div>` : ""}`
       : "") +
     (partJob
-      ? `<div class="sec">Part-Time Job</div><div class="row" data-go="partjob"><img src="${partJob.icon || "occ/parttime.png"}"><div class="t"><b>${partJob.t}</b><span>${partJob.emp} · ${usd(partJob.pay)}/year</span></div>${DOTS}</div>`
+      ? `<div class="sec">${FL_I18N.L("JOBS_AND_PART_TIME_JOB")}</div><div class="row" data-go="partjob"><img src="${partJob.icon || "occ/parttime.png"}"><div class="t"><b>${partJob.t}</b><span>${FL_I18N.L("JOBS_AND_YEAR", { EMP: partJob.emp, USD: usd(partJob.pay) })}</span></div>${DOTS}</div>`
       : "") +
-    (job || partJob ? '<div class="sec">Find a Job</div>' : school ? '<div class="sec">All</div>' : "") +
+    (job || partJob ? `<div class="sec">${FL_I18N.L("JOBS_AND_FIND_A_JOB")}</div>` : school ? `<div class="sec">${FL_I18N.L("JOBS_AND_ALL")}</div>` : "") +
     OCC.filter(
       (item) =>
         (mods.painting || item[4] !== "painting") &&
@@ -54,7 +54,7 @@ function openOccupation() {
     )
       .map((item) =>
         isOldEra() && item[4] === "fulltime"
-          ? ["occ/jobs.png", "1800s Jobs", "Find honest work in town", CHEV, "old"]
+          ? ["occ/jobs.png", "1800s Jobs", L("JOBS_AND_FIND_HONEST_WORK_IN_TOWN"), CHEV, "old"]
           : item,
       )
       .map(
@@ -70,26 +70,26 @@ function openOccupation() {
         }
         if (row.dataset.go === "partjob") {
           return jCard({
-            tag: "Part-Time Job",
+            tag: L("JOBS_AND_PART_TIME_JOB"),
             iconSrc: partJob.icon || "occ/parttime.png",
             title: partJob.t,
             close: true,
             rows: [
-              ["Employer", partJob.emp],
-              ["Salary", `${usd(partJob.pay)}/year`],
-              ["Years Worked", partJob.payYears || 0],
+              [FL_I18N.L("JOBS_AND_EMPLOYER"), partJob.emp],
+              [FL_I18N.L("JOBS_AND_SALARY_2"), `${usd(partJob.pay)}/year`],
+              [L("JOBS_AND_YEARS_WORKED"), partJob.payYears || 0],
             ],
             choices: [
               [
-                "Quit",
+                FL_I18N.L("MILEV_PARARESCUE_QUIT"),
                 () =>
                   iosConfirm(
-                    "Confirm",
-                    `Are you sure you want to quit your part-time job as ${/^[aeiou]/i.test(partJob.t) ? "an" : "a"} ${partJob.t}?`,
+                    FL_I18N.L("JOBS_AND_CONFIRM"),
+                    L("JOBS_AND_ARE_YOU_SURE_YOU_WANT", { VALUE: /^[aeiou]/i.test(partJob.t) ? "an" : "a", T: partJob.t }),
                     () => {
                       state.partJob = null;
                       say(
-                        `I quit my part-time job as ${/^[aeiou]/i.test(partJob.t) ? "an" : "a"} ${partJob.t}.`,
+                        L("JOBS_AND_I_QUIT_MY_PART_TIME", { VALUE: /^[aeiou]/i.test(partJob.t) ? "an" : "a", T: partJob.t }),
                       );
                       openOccupation();
                     },
@@ -145,33 +145,33 @@ function openOccupation() {
 // =================================================================================================
 const ROLE_TYPES = {
   fast: [
-    ["Cashier", 1],
-    ["Crew Member (Cook)", 1.04],
-    ["Drive-Thru Operator", 1.02],
-    ["Janitor", 0.97],
-    ["Shift Manager", 1.25],
-    ["General Manager", 1.9, true],
+    [FL_I18N.L("JOBS_CASHIER"), 1],
+    [L("JOBS_AND_CREW_MEMBER_COOK"), 1.04],
+    [L("JOBS_AND_DRIVE_THRU_OPERATOR"), 1.02],
+    [FL_I18N.L("JOBS_JANITOR"), 0.97],
+    [L("JOBS_AND_SHIFT_MANAGER"), 1.25],
+    [L("JOBS_GENERAL_MANAGER"), 1.9, true],
   ],
   coffee: [
-    ["Barista", 1],
-    ["Shift Supervisor", 1.22],
-    ["Janitor", 0.97],
-    ["Store Manager", 2, true],
+    [FL_I18N.L("JOBS_BARISTA"), 1],
+    [L("JOBS_AND_SHIFT_SUPERVISOR"), 1.22],
+    [FL_I18N.L("JOBS_JANITOR"), 0.97],
+    [L("JOBS_AND_STORE_MANAGER"), 2, true],
   ],
   pizza: [
-    ["Pizza Maker", 1],
-    ["Delivery Driver", 1.08],
-    ["Cashier", 0.98],
-    ["Shift Manager", 1.25],
-    ["General Manager", 1.9, true],
+    [L("JOBS_PIZZA_MAKER"), 1],
+    [L("JOBS_AND_DELIVERY_DRIVER"), 1.08],
+    [FL_I18N.L("JOBS_CASHIER"), 0.98],
+    [L("JOBS_AND_SHIFT_MANAGER"), 1.25],
+    [L("JOBS_GENERAL_MANAGER"), 1.9, true],
   ],
   casual: [
-    ["Host", 0.95],
-    ["Server", 1],
-    ["Line Cook", 1.15],
-    ["Dishwasher", 0.97],
-    ["Bartender", 1.1],
-    ["Kitchen Manager", 2.1, true],
+    [FL_I18N.L("JOBS_HOST"), 0.95],
+    [FL_I18N.L("JOBS_SERVER"), 1],
+    [L("JOBS_LINE_COOK"), 1.15],
+    [FL_I18N.L("JOBS_DISHWASHER"), 0.97],
+    [FL_I18N.L("JOBS_BARTENDER"), 1.1],
+    [L("JOBS_AND_KITCHEN_MANAGER"), 2.1, true],
   ],
 };
 const restaurantRoles = ([name, pay, kind, rate]) =>
@@ -184,7 +184,7 @@ const restaurantRoles = ([name, pay, kind, rate]) =>
             emp: name,
             e: pay,
             pay: Math.round((rate * scale * 2080) / 100) * 100,
-            edu: "High School",
+            edu: L("JOBS_HIGH_SCHOOL"),
             group: kind === "fast" ? "fast" : null,
           }
         : {
@@ -194,7 +194,7 @@ const restaurantRoles = ([name, pay, kind, rate]) =>
             e: pay,
             pay: Math.round(rate * scale * 4) / 4,
             hourly: true,
-            edu: "None",
+            edu: FL_I18N.L("JOBS_NONE"),
             group: kind === "fast" ? "fast" : null,
           },
     ),
@@ -202,7 +202,7 @@ const restaurantRoles = ([name, pay, kind, rate]) =>
     /General Manager|Store Manager|Kitchen Manager/,
   );
 function openRestaurants() {
-  sTitle.textContent = "RESTAURANTS";
+  sTitle.textContent = FL_I18N.L("JOBS_AND_RESTAURANTS");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openOccupation;
@@ -210,7 +210,7 @@ function openRestaurants() {
   sList.innerHTML = sorted
     .map(
       (restaurant, index) =>
-        `<div class="row" data-r="${index}"><img src="emoji/${restaurant[1]}.png" loading="lazy"><div class="t"><b>${restaurant[0]}</b><span class="sal">Crew from ${hrLabel(restaurant[3])}/hr</span></div>${CHEV}</div>`,
+        `<div class="row" data-r="${index}"><img src="emoji/${restaurant[1]}.png" loading="lazy"><div class="t"><b>${restaurant[0]}</b><span class="sal">${FL_I18N.L("JOBS_AND_CREW_FROM_HR", { HR_LABEL: hrLabel(restaurant[3]) })}</span></div>${CHEV}</div>`,
     )
     .join("");
   sList.scrollTop = 0;
@@ -257,7 +257,7 @@ const employerRoles = (employer) =>
             logo: employer.logo,
             pay: pay,
             minAge: minAge,
-            edu: employer.needUni ? "University" : "High School",
+            edu: employer.needUni ? FL_I18N.L("JOBS_UNIVERSITY") : L("JOBS_HIGH_SCHOOL"),
             needUni: !!employer.needUni,
             group: EMP_GROUP[employer.name],
           }
@@ -269,7 +269,7 @@ const employerRoles = (employer) =>
             pay: pay,
             minAge: minAge,
             hourly: true,
-            edu: "None",
+            edu: FL_I18N.L("JOBS_NONE"),
             group: EMP_GROUP[employer.name],
           },
     ),
@@ -277,7 +277,7 @@ const employerRoles = (employer) =>
     /Area Manager|Store Manager/,
   );
 function openEmployers() {
-  sTitle.textContent = "BIG EMPLOYERS";
+  sTitle.textContent = L("JOBS_AND_BIG_EMPLOYERS");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openOccupation;
@@ -358,39 +358,39 @@ let jobIndex = [];
 // =================================================================================================
 // Special career packs: [key, title, blurb, test(job) for eligibility, optional flag].
 const SPECIAL_PACKS = [
-  ["actor", "Actor", "Become a famous TV or movie star!", (job) => /Television|Film Studio/.test(job.c)],
-  ["astronaut", "Astronaut", "Explore the cosmos!", (job) => job.c === "Space Agency"],
-  ["business", "Business", "Start up, acquire, or lead a company!", (job) => job.c === "Own Business"],
-  ["dealer", "Dealer", "Join a drug cartel!", (job) => job.c === "Cartel", true],
-  ["fighter", "Fighter", "Fight your way to a world title!", (job) => job.fighter, true],
-  ["mafia", "Mafia", "Join an organized crime syndicate!", (job) => job.c === "Mafia"],
-  ["model", "Model", "Become a famous supermodel!", (job) => job.c === "Modeling Agency"],
-  ["producer", "Music Producer", "Become a famous music producer!", (job) => /Music Producer/.test(job.t)],
+  ["actor", FL_I18N.L("JOBS_ACTOR"), L("JOBS_AND_BECOME_A_FAMOUS_TV_OR"), (job) => /Television|Film Studio/.test(job.c)],
+  ["astronaut", FL_I18N.L("JOBS_ASTRONAUT"), L("JOBS_AND_EXPLORE_THE_COSMOS"), (job) => job.c === "Space Agency"],
+  ["business", FL_I18N.L("KID_EVENTS_BUSINESS"), L("JOBS_AND_START_UP_ACQUIRE_OR_LEAD"), (job) => job.c === "Own Business"],
+  ["dealer", FL_I18N.L("JOBS_AND_DEALER"), L("JOBS_AND_JOIN_A_DRUG_CARTEL"), (job) => job.c === "Cartel", true],
+  ["fighter", FL_I18N.L("JOBS_AND_FIGHTER"), L("JOBS_AND_FIGHT_YOUR_WAY_TO_A"), (job) => job.fighter, true],
+  ["mafia", FL_I18N.L("JOBS_MAFIA"), L("JOBS_AND_JOIN_AN_ORGANIZED_CRIME_SYNDICATE"), (job) => job.c === "Mafia"],
+  ["model", FL_I18N.L("JOBS_MODEL"), L("JOBS_AND_BECOME_A_FAMOUS_SUPERMODEL"), (job) => job.c === "Modeling Agency"],
+  ["producer", L("JOBS_MUSIC_PRODUCER"), L("JOBS_AND_BECOME_A_FAMOUS_MUSIC_PRODUCER"), (job) => /Music Producer/.test(job.t)],
   [
     "musician",
-    "Musician",
-    "Join a band or go for a solo career!",
+    FL_I18N.L("JOBS_MUSICIAN"),
+    L("JOBS_AND_JOIN_A_BAND_OR_GO"),
     (job) => job.c === "Record Label" && !/Music Producer/.test(job.t),
   ],
   [
     "politician",
-    "Politician",
-    "Run for a political office!",
+    FL_I18N.L("JOBS_POLITICIAN"),
+    L("JOBS_AND_RUN_FOR_A_POLITICAL_OFFICE"),
     (job) => job.c === "Government" || job.t === "President",
   ],
-  ["pope", "Pope", "Lead the Catholic Church!", null, true],
-  ["athlete", "Pro Athlete", "Become a professional athlete!", (job) => job.c === "Pro Sports"],
-  ["hustler", "Street Hustler", "Hit the streets and get your hustle on!", (job) => job.c === "Streets"],
+  ["pope", FL_I18N.L("JOBS_AND_POPE"), L("JOBS_AND_LEAD_THE_CATHOLIC_CHURCH"), null, true],
+  ["athlete", L("JOBS_AND_PRO_ATHLETE"), L("JOBS_AND_BECOME_A_PROFESSIONAL_ATHLETE"), (job) => job.c === "Pro Sports"],
+  ["hustler", L("JOBS_STREET_HUSTLER"), L("JOBS_AND_HIT_THE_STREETS_AND_GET"), (job) => job.c === "Streets"],
 ];
 const SPECIAL_LOCKED = true;
 function openSpecialCareers() {
-  sTitle.textContent = "SPECIAL CAREERS";
+  sTitle.textContent = L("AVATAR_AND_SPECIAL_CAREERS_2");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openOccupation;
   const packs = SPECIAL_PACKS.filter((pack) => pack[0] !== "pope" || (window.PAPAL && PAPAL.ON()));
   sList.innerHTML =
-    '<div class="sec">Your Job Packs</div>' +
+    `<div class="sec">${FL_I18N.L("JOBS_AND_YOUR_JOB_PACKS")}</div>` +
     packs
       .map(
         ([key, name, desc, , locked]) =>
@@ -404,8 +404,8 @@ function openSpecialCareers() {
       (button) =>
         (button.onclick = () =>
           notice(
-            "Error",
-            `The ${button.querySelector("b").textContent} job pack is not available right now.`,
+            FL_I18N.L("JOBS_AND_ERROR"),
+            L("JOBS_AND_THE_JOB_PACK_IS_NOT", { TEXT_CONTENT: button.querySelector("b").textContent }),
             null,
             true,
           )),
@@ -421,7 +421,7 @@ function openJobs(tab) {
   const section =
     tab === "parttime" && isOldEra()
       ? {
-          title: "PART-TIME WORK",
+          title: L("JOBS_AND_PART_TIME_WORK"),
           secs: [
             {
               items: OLD_PART.filter((part) => state.birthYear + state.age >= part.from),
@@ -503,108 +503,108 @@ function fitJobTitles() {
 // Job titles grouped into promotion ladders, lowest rung first (see setLadder).
 const MANUAL_LADDERS = [
   [
-    "Engineer I",
-    "Engineer II",
-    "Engineer III",
-    "Assistant Engineering Manager",
-    "Engineering Manager",
-    "Director of Engineering",
-    "Vice President of Engineering",
+    L("JOBS_ENGINEER_I"),
+    L("JOBS_ENGINEER_II"),
+    L("JOBS_ENGINEER_III"),
+    L("JOBS_ASSISTANT_ENGINEERING_MANAGER"),
+    L("JOBS_ENGINEERING_MANAGER"),
+    L("JOBS_DIRECTOR_OF_ENGINEERING"),
+    L("JOBS_VICE_PRESIDENT_OF_ENGINEERING"),
   ],
   [
-    "Assistant Vice President",
-    "Vice President",
-    "First Vice President",
-    "Senior Vice President",
-    "Executive Vice President",
-    "Managing Director",
-    "President",
-    "Chief Executive Officer (CEO)",
+    L("JOBS_ASSISTANT_VICE_PRESIDENT"),
+    L("JOBS_VICE_PRESIDENT"),
+    L("JOBS_FIRST_VICE_PRESIDENT"),
+    L("JOBS_SENIOR_VICE_PRESIDENT"),
+    L("JOBS_EXECUTIVE_VICE_PRESIDENT"),
+    L("JOBS_MANAGING_DIRECTOR"),
+    FL_I18N.L("JOBS_PRESIDENT"),
+    L("JOBS_CHIEF_EXECUTIVE_OFFICER_CEO"),
   ],
-  ["Foot Model", "Hand Model", "Catalog Model", "Lingerie Model", "Runway Model", "Superstar Model"],
-  ["Pilot Trainee", "Co-Pilot", "Pilot", "Chief Pilot"],
-  ["Associate Nurse", "Clinical Nurse", "Advanced Clinician", "Clinical Nurse Specialist"],
+  [L("JOBS_FOOT_MODEL"), L("JOBS_HAND_MODEL"), L("JOBS_CATALOG_MODEL"), L("JOBS_LINGERIE_MODEL"), L("JOBS_RUNWAY_MODEL"), L("JOBS_SUPERSTAR_MODEL")],
+  [L("JOBS_PILOT_TRAINEE"), "Co-Pilot", FL_I18N.L("JOBS_PILOT"), L("JOBS_CHIEF_PILOT")],
+  [L("JOBS_ASSOCIATE_NURSE"), L("JOBS_CLINICAL_NURSE"), L("JOBS_ADVANCED_CLINICIAN"), L("JOBS_CLINICAL_NURSE_SPECIALIST")],
   [
-    "Magistrate",
-    "Magistrate Court Judge",
-    "District Court Judge",
-    "Associate Chief Justice",
-    "Chief Justice",
-  ],
-  [
-    "Teacher",
-    "Tech Teacher",
-    "Head Tech Teacher",
-    "Assistant Principal",
-    "Principal",
-    "Assistant Superintendent",
-    "Superintendent",
-    "School President",
-  ],
-  ["Law Clerk", "Junior Associate", "Associate", "Junior Partner", "Partner"],
-  ["Legal Secretary", "Legal Records Manager", "Paralegal"],
-  [
-    "Busser",
-    "Food Runner",
-    "Host",
-    "Server",
-    "Head Waiter",
-    "Expeditor",
-    "Assistant Manager",
-    "General Manager",
-  ],
-  ["Introductory Sommelier", "Certified Sommelier", "Advanced Sommelier", "Master Sommelier"],
-  [
-    "Dishwasher",
-    "Line Cook",
-    "Short Order Cook",
-    "Apprentice Chef",
-    "Chef Tournant",
-    "Chef Garde Manger",
-    "Junior Sous Chef",
-    "Saucier",
-    "Sous Chef",
-    "Chef de Cuisine",
-    "Executive Chef",
+    FL_I18N.L("JOBS_MAGISTRATE"),
+    L("JOBS_MAGISTRATE_COURT_JUDGE"),
+    L("JOBS_DISTRICT_COURT_JUDGE"),
+    L("JOBS_ASSOCIATE_CHIEF_JUSTICE"),
+    L("JOBS_CHIEF_JUSTICE"),
   ],
   [
-    "Cadet (Police)",
-    "Patrolman",
-    "Trooper",
-    "Corporal",
-    "Sergeant",
-    "Inspector",
-    "Lieutenant",
-    "Chief of Police",
+    FL_I18N.L("JOBS_TEACHER"),
+    L("JOBS_TECH_TEACHER"),
+    L("JOBS_HEAD_TECH_TEACHER"),
+    L("JOBS_ASSISTANT_PRINCIPAL"),
+    FL_I18N.L("JOBS_PRINCIPAL"),
+    L("JOBS_ASSISTANT_SUPERINTENDENT"),
+    FL_I18N.L("JOBS_SUPERINTENDENT"),
+    L("JOBS_SCHOOL_PRESIDENT"),
   ],
-  ["Crime Scene Technician", "Forensic Investigator", "Jr. Detective", "Detective"],
+  [L("JOBS_LAW_CLERK"), L("JOBS_JUNIOR_ASSOCIATE"), FL_I18N.L("JOBS_ASSOCIATE"), L("JOBS_JUNIOR_PARTNER"), FL_I18N.L("JOBS_PARTNER")],
+  [L("JOBS_LEGAL_SECRETARY"), L("JOBS_LEGAL_RECORDS_MANAGER"), FL_I18N.L("JOBS_PARALEGAL")],
   [
-    "Probationary Firefighter",
-    "Firefighter",
-    "Fire Equipment Operator",
-    "Lieutenant (Fire Department)",
-    "Captain (Fire Department)",
-    "Battalion Chief",
-    "Assistant Chief",
-    "Fire Chief",
+    FL_I18N.L("JOBS_BUSSER"),
+    L("JOBS_FOOD_RUNNER"),
+    FL_I18N.L("JOBS_HOST"),
+    FL_I18N.L("JOBS_SERVER"),
+    L("JOBS_HEAD_WAITER"),
+    FL_I18N.L("JOBS_EXPEDITOR"),
+    L("JOBS_ASSISTANT_MANAGER"),
+    L("JOBS_GENERAL_MANAGER"),
   ],
-  ["Mortician", "Funeral Director"],
-  ["Background Vocalist", "Lounge Singer", "Singer", "Lead Singer"],
-  ["Exhibit Associate", "Assistant Curator", "Curator"],
-  ["Travel Associate", "Agency Operator", "Regional Manager"],
-  ["Library Clerk", "Library Aide", "Librarian", "Sr. Librarian"],
+  [L("JOBS_INTRODUCTORY_SOMMELIER"), L("JOBS_CERTIFIED_SOMMELIER"), L("JOBS_ADVANCED_SOMMELIER"), L("JOBS_MASTER_SOMMELIER")],
   [
-    "Greenhorn (Fishery)",
-    "Deck Hand (Fishery)",
-    "Deck Boss (Fishery)",
-    "Engineer (Fishery)",
-    "Captain (Fishery)",
+    FL_I18N.L("JOBS_DISHWASHER"),
+    L("JOBS_LINE_COOK"),
+    L("JOBS_SHORT_ORDER_COOK"),
+    L("JOBS_APPRENTICE_CHEF"),
+    L("JOBS_CHEF_TOURNANT"),
+    L("JOBS_CHEF_GARDE_MANGER"),
+    L("JOBS_JUNIOR_SOUS_CHEF"),
+    FL_I18N.L("JOBS_SAUCIER"),
+    L("JOBS_SOUS_CHEF"),
+    L("JOBS_CHEF_DE_CUISINE"),
+    L("JOBS_EXECUTIVE_CHEF"),
   ],
   [
-    "Crew Member (Fast Food)",
-    "Shift Manager (Fast Food)",
-    "Restaurant Manager (Fast Food)",
-    "General Manager (Fast Food)",
+    L("JOBS_CADET_POLICE"),
+    FL_I18N.L("JOBS_PATROLMAN"),
+    FL_I18N.L("JOBS_TROOPER"),
+    FL_I18N.L("JOBS_CORPORAL"),
+    FL_I18N.L("JOBS_SERGEANT"),
+    FL_I18N.L("JOBS_INSPECTOR"),
+    FL_I18N.L("JOBS_LIEUTENANT"),
+    L("JOBS_CHIEF_OF_POLICE"),
+  ],
+  [L("JOBS_CRIME_SCENE_TECHNICIAN"), L("JOBS_FORENSIC_INVESTIGATOR"), L("JOBS_JR_DETECTIVE"), FL_I18N.L("JOBS_DETECTIVE")],
+  [
+    L("JOBS_PROBATIONARY_FIREFIGHTER"),
+    FL_I18N.L("JOBS_FIREFIGHTER"),
+    L("JOBS_FIRE_EQUIPMENT_OPERATOR"),
+    L("JOBS_LIEUTENANT_FIRE_DEPARTMENT"),
+    L("JOBS_CAPTAIN_FIRE_DEPARTMENT"),
+    L("JOBS_BATTALION_CHIEF"),
+    L("JOBS_ASSISTANT_CHIEF"),
+    L("JOBS_FIRE_CHIEF"),
+  ],
+  [FL_I18N.L("JOBS_MORTICIAN"), L("JOBS_FUNERAL_DIRECTOR")],
+  [L("JOBS_BACKGROUND_VOCALIST"), L("JOBS_LOUNGE_SINGER"), FL_I18N.L("JOBS_SINGER"), L("JOBS_LEAD_SINGER")],
+  [L("JOBS_EXHIBIT_ASSOCIATE"), L("JOBS_ASSISTANT_CURATOR"), FL_I18N.L("JOBS_CURATOR")],
+  [L("JOBS_TRAVEL_ASSOCIATE"), L("JOBS_AGENCY_OPERATOR"), L("JOBS_REGIONAL_MANAGER")],
+  [L("JOBS_LIBRARY_CLERK"), L("JOBS_LIBRARY_AIDE"), FL_I18N.L("JOBS_LIBRARIAN"), L("JOBS_SR_LIBRARIAN")],
+  [
+    L("JOBS_GREENHORN_FISHERY"),
+    L("JOBS_DECK_HAND_FISHERY"),
+    L("JOBS_DECK_BOSS_FISHERY"),
+    L("JOBS_ENGINEER_FISHERY"),
+    L("JOBS_CAPTAIN_FISHERY"),
+  ],
+  [
+    L("JOBS_CREW_MEMBER_FAST_FOOD"),
+    L("JOBS_SHIFT_MANAGER_FAST_FOOD"),
+    L("JOBS_RESTAURANT_MANAGER_FAST_FOOD"),
+    L("JOBS_GENERAL_MANAGER_FAST_FOOD"),
   ],
 ];
 function setLadder(ladder) {
@@ -684,17 +684,17 @@ function openJob(job, kind) {
   jmIc.src = jobIcon(job);
   jmTitle.textContent = title;
   jmTable.innerHTML = [
-    ["Title", title],
-    ["Employer", employerLabel],
-    ["Salary", payLabel(job, kind)],
-    ["Education", job.edu],
+    [FL_I18N.L("JOBS_AND_TITLE"), title],
+    [FL_I18N.L("JOBS_AND_EMPLOYER"), employerLabel],
+    [FL_I18N.L("JOBS_AND_SALARY_2"), payLabel(job, kind)],
+    [FL_I18N.L("SPEND_EVENTS_EDUCATION"), job.edu],
     ...(job.ladder && job.ladder.length > 1
-      ? [["Career", `Rank ${job.rank + 1} of ${job.ladder.length}`]]
+      ? [[FL_I18N.L("JOBS_AND_CAREER_2"), L("JOBS_AND_RANK_OF", { VALUE: job.rank + 1, LENGTH: job.ladder.length })]]
       : []),
   ]
     .map(([label, value]) => `<tr><td><b>${label}:</b> ${value}</td></tr>`)
     .join("");
-  jmApply.textContent = "Apply for this position";
+  jmApply.textContent = L("JOBS_AND_APPLY_FOR_THIS_POSITION");
   jmApply.onclick = () => {
     jmWrap.classList.remove("open");
     const minAge = job.minAge
@@ -707,18 +707,18 @@ function openJob(job, kind) {
             ? 16
             : 18;
     if (state.age < minAge) {
-      return notice("Too Young", `You must be at least ${minAge} to apply for this.`, null, true);
+      return notice(L("JOBS_AND_TOO_YOUNG"), L("JOBS_AND_YOU_MUST_BE_AT_LEAST", { MIN_AGE: minAge }), null, true);
     }
     if (job.old && job.req) {
       const reason = oldReqWhy(job);
       if (reason) {
-        return notice("Not qualified", reason, null, true);
+        return notice(L("JOBS_AND_NOT_QUALIFIED"), reason, null, true);
       }
     }
     if (!perkHire() && job.needUni && !degrees().some((entry) => entry.prog === "uni")) {
       return notice(
-        "Degree required",
-        `${employerLabel} only hires people with a university degree.`,
+        L("JOBS_AND_DEGREE_REQUIRED"),
+        L("JOBS_AND_ONLY_HIRES_PEOPLE_WITH_A", { EMPLOYER_LABEL: employerLabel }),
         null,
         true,
       );
@@ -731,11 +731,11 @@ function openJob(job, kind) {
       renderStats();
       log.lastElementChild.insertAdjacentHTML(
         "beforeend",
-        `<p>I worked a ${hours}-hour gig as a ${title.toLowerCase()} and earned ${usd(earned)}.</p>`,
+        `<p>${FL_I18N.L("JOBS_AND_I_WORKED_A_HOUR_GIG", { HOURS: hours, TO_LOWER_CASE: title.toLowerCase(), USD: usd(earned) })}</p>`,
       );
       return notice(
-        "Gig Complete",
-        `You worked ${hours} hours as a ${title.toLowerCase()} and earned ${usd(earned)}.`,
+        L("JOBS_AND_GIG_COMPLETE"),
+        L("JOBS_AND_YOU_WORKED_HOURS_AS_A", { HOURS: hours, TO_LOWER_CASE: title.toLowerCase(), USD: usd(earned) }),
         null,
         true,
       );
@@ -745,8 +745,8 @@ function openJob(job, kind) {
         state.stats.Happiness - hit(kind === "parttime" ? "partTimeRejection" : "fullTimeRejection"),
       );
       renderStats();
-      say(`${employerLabel} decided not to hire me.`);
-      return notice("Rejected", `${employerLabel} decided not to hire you.`, null, true);
+      say(L("JOBS_AND_DECIDED_NOT_TO_HIRE_ME", { EMPLOYER_LABEL: employerLabel }));
+      return notice(FL_I18N.L("LIFE_EVENTS_REJECTED"), L("JOBS_AND_DECIDED_NOT_TO_HIRE_YOU", { EMPLOYER_LABEL: employerLabel }), null, true);
     }
     hireJob(job, kind, employerLabel);
   };
@@ -756,80 +756,80 @@ function openJob(job, kind) {
 // 9. FELON CHECKS
 // =================================================================================================
 const FELON_FRIENDLY = new Set([
-  "Restaurant",
-  "Fast Food",
-  "Construction",
-  "Logging Company",
-  "Fishery",
-  "Farm",
-  "Moving Company",
-  "Cleaning Service",
-  "Auto Shop",
-  "Butcher Shop",
-  "Small Business",
-  "Mafia",
-  "Cartel",
-  "Streets",
-  "Circus",
-  "Adult Entertainment",
-  "Strip Club",
-  "Nightclub",
-  "Freelance",
-  "Own Business",
-  "Distillery",
-  "Pizzeria",
-  "Sandwich Shop",
-  "Donut Shop",
-  "Coffee Shop",
-  "Ice Cream Shop",
-  "Bait Shop",
-  "Hotel",
-  "Record Label",
-  "Entertainment",
-  "Pro Sports",
-  "Television",
-  "Film Studio",
-  "Studio",
-  "Car Wash",
-  "Swimming Pool",
-  "Arcade",
-  "Bowling Alley",
-  "Amusement Park",
-  "Water Park",
-  "Movie Theater",
-  "Deodorant Lab",
-  "Salon",
-  "Gym",
-  "Modeling Agency",
+  FL_I18N.L("JOBS_RESTAURANT"),
+  L("JOBS_FAST_FOOD"),
+  FL_I18N.L("JOBS_CONSTRUCTION"),
+  L("JOBS_LOGGING_COMPANY"),
+  FL_I18N.L("JOBS_FISHERY"),
+  FL_I18N.L("JOBS_FARM"),
+  L("JOBS_MOVING_COMPANY"),
+  L("JOBS_CLEANING_SERVICE"),
+  L("JOBS_AUTO_SHOP"),
+  L("JOBS_AND_BUTCHER_SHOP"),
+  L("JOBS_SMALL_BUSINESS"),
+  FL_I18N.L("JOBS_MAFIA"),
+  FL_I18N.L("JOBS_CARTEL"),
+  FL_I18N.L("JOBS_STREETS"),
+  FL_I18N.L("JOBS_CIRCUS"),
+  L("JOBS_ADULT_ENTERTAINMENT"),
+  L("JOBS_STRIP_CLUB"),
+  FL_I18N.L("JOBS_NIGHTCLUB"),
+  FL_I18N.L("JOBS_FREELANCE"),
+  L("JOBS_OWN_BUSINESS"),
+  FL_I18N.L("JOBS_DISTILLERY"),
+  FL_I18N.L("JOBS_PIZZERIA"),
+  L("JOBS_SANDWICH_SHOP"),
+  L("JOBS_DONUT_SHOP"),
+  L("JOBS_COFFEE_SHOP"),
+  L("JOBS_ICE_CREAM_SHOP"),
+  L("JOBS_BAIT_SHOP"),
+  FL_I18N.L("JOBS_HOTEL"),
+  L("JOBS_RECORD_LABEL"),
+  FL_I18N.L("JOBS_ENTERTAINMENT"),
+  L("JOBS_PRO_SPORTS"),
+  FL_I18N.L("JOBS_TELEVISION"),
+  L("JOBS_FILM_STUDIO"),
+  FL_I18N.L("JOBS_STUDIO"),
+  L("JOBS_CAR_WASH"),
+  L("JOBS_SWIMMING_POOL"),
+  FL_I18N.L("JOBS_ARCADE"),
+  L("JOBS_BOWLING_ALLEY"),
+  L("JOBS_AMUSEMENT_PARK"),
+  L("JOBS_WATER_PARK"),
+  L("JOBS_MOVIE_THEATER"),
+  L("JOBS_DEODORANT_LAB"),
+  FL_I18N.L("JOBS_SALON"),
+  FL_I18N.L("JOBS_GYM"),
+  L("JOBS_MODELING_AGENCY"),
 ]);
 const FELON_BANNED = {
-  Army: "The military does not accept recruits with a felony conviction.",
+  Army: L("JOBS_AND_THE_MILITARY_DOES_NOT_ACCEPT"),
   Navy: 0,
   "Air Force": 0,
   Marines: 0,
   "Coast Guard": 0,
   Military: 0,
-  "Police Department": "Law enforcement agencies do not hire convicted felons.",
+  "Police Department": L("JOBS_AND_LAW_ENFORCEMENT_AGENCIES_DO_NOT"),
   Investigations: 0,
-  "Fire Department": "Fire departments require a clean criminal record.",
-  "Security Company": "Security guards need a state license, which felons cannot get.",
-  Casino: "Casino jobs need a gaming license, which felons cannot get.",
-  Government: "Government jobs require a background check that felons cannot pass.",
+  "Fire Department": L("JOBS_AND_FIRE_DEPARTMENTS_REQUIRE_A_CLEAN"),
+  "Security Company": L("JOBS_AND_SECURITY_GUARDS_NEED_A_STATE"),
+  Casino: L("JOBS_AND_CASINO_JOBS_NEED_A_GAMING"),
+  Government: L("JOBS_AND_GOVERNMENT_JOBS_REQUIRE_A_BACKGROUND"),
   "Space Agency": 0,
   "Postal Service": 0,
   Municipal: 0,
-  School: "Schools do not hire felons to work with children.",
+  School: L("JOBS_AND_SCHOOLS_DO_NOT_HIRE_FELONS"),
   "School District": 0,
   University: 0,
   "University District": 0,
 };
 const FELON_LICENSED = {
-  "Law School": "Felons cannot get a license to practice law.",
-  "Medical School": "The medical board will not license a felon.",
-  "Nursing School": "The nursing board will not license a felon.",
-  "Pharmacy School": "The pharmacy board will not license a felon.",
-  "Dental School": "The dental board will not license a felon.",
-  "Veterinary School": "The veterinary board will not license a felon.",
+  "Law School": L("JOBS_AND_FELONS_CANNOT_GET_A_LICENSE"),
+  "Medical School": L("JOBS_AND_THE_MEDICAL_BOARD_WILL_NOT"),
+  "Nursing School": L("JOBS_AND_THE_NURSING_BOARD_WILL_NOT"),
+  "Pharmacy School": L("JOBS_AND_THE_PHARMACY_BOARD_WILL_NOT"),
+  "Dental School": L("JOBS_AND_THE_DENTAL_BOARD_WILL_NOT"),
+  "Veterinary School": L("JOBS_AND_THE_VETERINARY_BOARD_WILL_NOT"),
 };
 const THEFT_CRIME = /robbery|burglary|embezzle|shoplift|hacking|grand theft/i;
 const VIOLENT_CRIME = /murder|killing|riot/i;
@@ -844,18 +844,18 @@ function felonCheck(job, employer) {
     FELON_BANNED[code] ||
     FELON_BANNED[
       {
-        Navy: "Army",
-        "Air Force": "Army",
-        Marines: "Army",
-        "Coast Guard": "Army",
-        Military: "Army",
-        Investigations: "Police Department",
-        "Space Agency": "Government",
-        "Postal Service": "Government",
-        Municipal: "Government",
-        "School District": "School",
-        University: "School",
-        "University District": "School",
+        Navy: FL_I18N.L("JOBS_ARMY"),
+        "Air Force": FL_I18N.L("JOBS_ARMY"),
+        Marines: FL_I18N.L("JOBS_ARMY"),
+        "Coast Guard": FL_I18N.L("JOBS_ARMY"),
+        Military: FL_I18N.L("JOBS_ARMY"),
+        Investigations: L("JOBS_POLICE_DEPARTMENT"),
+        "Space Agency": FL_I18N.L("JOBS_GOVERNMENT"),
+        "Postal Service": FL_I18N.L("JOBS_GOVERNMENT"),
+        Municipal: FL_I18N.L("JOBS_GOVERNMENT"),
+        "School District": FL_I18N.L("JOBS_SCHOOL"),
+        University: FL_I18N.L("JOBS_SCHOOL"),
+        "University District": FL_I18N.L("JOBS_SCHOOL"),
       }[code]
     ] ||
     null;
@@ -868,7 +868,7 @@ function felonCheck(job, employer) {
     (!state.licenses || !state.licenses.cdl)
   ) {
     banned =
-      "This job needs a commercial driver's license (CDL). Get one at the License Office in Activities.";
+      L("JOBS_AND_THIS_JOB_NEEDS_A_COMMERCIAL");
   }
   if (
     !banned &&
@@ -876,13 +876,13 @@ function felonCheck(job, employer) {
       job.t,
     )
   ) {
-    banned = "They do not hire felons to work with children.";
+    banned = L("JOBS_AND_THEY_DO_NOT_HIRE_FELONS");
   }
   if (!banned && /Bank|Insurance Agency/.test(code) && THEFT_CRIME.test(felony.crime)) {
-    banned = "Federal law (FDIC Section 19) bars people convicted of dishonesty crimes from working there.";
+    banned = L("JOBS_AND_FEDERAL_LAW_FDIC_SECTION_19");
   }
   if (!banned && /Trucking Company|Transit Authority|Airline/.test(code) && years < 7) {
-    banned = `Their insurance won't cover anyone with a felony in the last 7 years. (Yours was ${yrs(years)} ago.)`;
+    banned = L("JOBS_AND_THEIR_INSURANCE_WON_T_COVER", { YRS: yrs(years) });
   }
   if (
     !banned &&
@@ -890,14 +890,14 @@ function felonCheck(job, employer) {
     (/Retail|Retailer|Mall|Jeweler|Jewelry Store|Car Dealer/.test(code) ||
       /bookkeeper|accountant|cashier|teller|valet|collections/i.test(job.t))
   ) {
-    banned = `They won't trust someone convicted of ${felony.crime} around cash and merchandise.`;
+    banned = L("JOBS_AND_THEY_WON_T_TRUST_SOMEONE", { CRIME: felony.crime });
   }
   if (
     !banned &&
     VIOLENT_CRIME.test(felony.crime) &&
     /Hospital|Clinic|Mental Health Center|Veterinary Clinic|Dental Office|Pharmacy/.test(code)
   ) {
-    banned = "They do not hire people convicted of violent crimes to work with patients.";
+    banned = L("JOBS_AND_THEY_DO_NOT_HIRE_PEOPLE");
   }
   if (banned) {
     return {
@@ -912,126 +912,126 @@ function felonCheck(job, employer) {
   }
 }
 function felonReject(name, why) {
-  say(`I was rejected by ${name} because of my criminal record.`);
+  say(L("JOBS_AND_I_WAS_REJECTED_BY_BECAUSE", { NAME: name }));
   screen.classList.remove("open");
   if (why.why) {
     return notice(
-      "Rejected",
-      `${name} doesn't hire felons.`,
+      FL_I18N.L("LIFE_EVENTS_REJECTED"),
+      L("JOBS_AND_DOESN_T_HIRE_FELONS", { NAME: name }),
       null,
       true,
-      `<table class="nt"><tr><td><b>Reason:</b> ${why.why}</td></tr><tr><td><b>Conviction:</b> ${capFirst(state.felony.crime)}</td></tr></table>`,
+      `<table class="nt"><tr><td><b>${FL_I18N.L("JOBS_AND_REASON")}</b> ${why.why}</td></tr><tr><td><b>${FL_I18N.L("JOBS_AND_CONVICTION")}</b> ${capFirst(state.felony.crime)}</td></tr></table>`,
     );
   }
   notice(
-    "Rejected",
-    `${name} ran a background check and decided not to hire you because of your felony conviction.`,
+    FL_I18N.L("LIFE_EVENTS_REJECTED"),
+    L("JOBS_AND_RAN_A_BACKGROUND_CHECK_AND", { NAME: name }),
     null,
     true,
-    `<table class="nt"><tr><td><b>Conviction:</b> ${capFirst(state.felony.crime)}</td></tr></table>`,
+    `<table class="nt"><tr><td><b>${FL_I18N.L("JOBS_AND_CONVICTION")}</b> ${capFirst(state.felony.crime)}</td></tr></table>`,
   );
 }
 // =================================================================================================
 // 10. GANG TATTOO CHECKS
 // =================================================================================================
 const INK_BANNED = {
-  Army: "The military disqualifies recruits with gang-related tattoos, and face tattoos break uniform regulations.",
+  Army: L("JOBS_AND_THE_MILITARY_DISQUALIFIES_RECRUITS_WITH"),
   Navy: 0,
   "Air Force": 0,
   Marines: 0,
   "Coast Guard": 0,
   Military: 0,
   "Police Department":
-    "Police departments disqualify applicants with gang-related tattoos, no matter where they are.",
+    L("JOBS_AND_POLICE_DEPARTMENTS_DISQUALIFY_APPLICANTS_WITH"),
   Investigations: 0,
   "Fire Department":
-    "Fire departments follow the same tattoo rules as the police, and gang tattoos are disqualifying.",
-  Government: "Government jobs require a background check, and gang tattoos flag you as a gang member.",
+    L("JOBS_AND_FIRE_DEPARTMENTS_FOLLOW_THE_SAME"),
+  Government: L("JOBS_AND_GOVERNMENT_JOBS_REQUIRE_A_BACKGROUND_2"),
   "Space Agency": 0,
   "Postal Service": 0,
   Municipal: 0,
   "Law Firm":
-    "Courts and law firms will not put someone with gang tattoos on their face in front of a judge or client.",
-  School: "Schools will not hire someone with gang tattoos to work around children.",
+    L("JOBS_AND_COURTS_AND_LAW_FIRMS_WILL"),
+  School: L("JOBS_AND_SCHOOLS_WILL_NOT_HIRE_SOMEONE"),
   "School District": 0,
   University: 0,
   "University District": 0,
-  Airline: "Airlines ban visible face tattoos for crew, even where other tattoos are allowed.",
-  Bank: "Banks will not trust someone with gang tattoos with customers' money.",
+  Airline: L("JOBS_AND_AIRLINES_BAN_VISIBLE_FACE_TATTOOS"),
+  Bank: L("JOBS_AND_BANKS_WILL_NOT_TRUST_SOMEONE"),
   "Investment Bank": 0,
   "Insurance Agency": 0,
-  Casino: "Casino jobs need a gaming license, and suspected gang ties get it denied.",
-  Hospital: "Hospitals will not hire someone with gang tattoos on their face to work with patients.",
+  Casino: L("JOBS_AND_CASINO_JOBS_NEED_A_GAMING_2"),
+  Hospital: L("JOBS_AND_HOSPITALS_WILL_NOT_HIRE_SOMEONE"),
   Clinic: 0,
   "Medical Office": 0,
   "Mental Health Center": 0,
   "Dental Office": 0,
   Pharmacy: 0,
   "Veterinary Clinic": 0,
-  Church: "The church will not ordain someone with gang tattoos on their face.",
+  Church: L("JOBS_AND_THE_CHURCH_WILL_NOT_ORDAIN"),
   Convent: 0,
   Monastery: 0,
 };
 const INK_SAME_AS = {
-  Navy: "Army",
-  "Air Force": "Army",
-  Marines: "Army",
-  "Coast Guard": "Army",
-  Military: "Army",
-  Investigations: "Police Department",
-  "Space Agency": "Government",
-  "Postal Service": "Government",
-  Municipal: "Government",
-  "School District": "School",
-  University: "School",
-  "University District": "School",
-  "Investment Bank": "Bank",
-  "Insurance Agency": "Bank",
-  Clinic: "Hospital",
-  "Medical Office": "Hospital",
-  "Mental Health Center": "Hospital",
-  "Dental Office": "Hospital",
-  Pharmacy: "Hospital",
-  "Veterinary Clinic": "Hospital",
-  Convent: "Church",
-  Monastery: "Church",
+  Navy: FL_I18N.L("JOBS_ARMY"),
+  "Air Force": FL_I18N.L("JOBS_ARMY"),
+  Marines: FL_I18N.L("JOBS_ARMY"),
+  "Coast Guard": FL_I18N.L("JOBS_ARMY"),
+  Military: FL_I18N.L("JOBS_ARMY"),
+  Investigations: L("JOBS_POLICE_DEPARTMENT"),
+  "Space Agency": FL_I18N.L("JOBS_GOVERNMENT"),
+  "Postal Service": FL_I18N.L("JOBS_GOVERNMENT"),
+  Municipal: FL_I18N.L("JOBS_GOVERNMENT"),
+  "School District": FL_I18N.L("JOBS_SCHOOL"),
+  University: FL_I18N.L("JOBS_SCHOOL"),
+  "University District": FL_I18N.L("JOBS_SCHOOL"),
+  "Investment Bank": FL_I18N.L("JOBS_BANK"),
+  "Insurance Agency": FL_I18N.L("JOBS_BANK"),
+  Clinic: FL_I18N.L("JOBS_HOSPITAL"),
+  "Medical Office": FL_I18N.L("JOBS_HOSPITAL"),
+  "Mental Health Center": FL_I18N.L("JOBS_HOSPITAL"),
+  "Dental Office": FL_I18N.L("JOBS_HOSPITAL"),
+  Pharmacy: FL_I18N.L("JOBS_HOSPITAL"),
+  "Veterinary Clinic": FL_I18N.L("JOBS_HOSPITAL"),
+  Convent: FL_I18N.L("JOBS_CHURCH"),
+  Monastery: FL_I18N.L("JOBS_CHURCH"),
 };
 const INK_FRIENDLY = new Set([
-  "Cartel",
-  "Mafia",
-  "Streets",
-  "Construction",
-  "Logging Company",
-  "Fishery",
-  "Farm",
-  "Moving Company",
-  "Cleaning Service",
-  "Auto Shop",
-  "Car Dealer",
-  "Small Business",
-  "Own Business",
-  "Distillery",
-  "Record Label",
-  "Pro Sports",
-  "Nightclub",
-  "Strip Club",
-  "Adult Entertainment",
-  "Adult Film Studio",
-  "Circus",
-  "Entertainment",
-  "Car Wash",
-  "Bait Shop",
-  "Airport",
-  "Trucking Company",
-  "Ride Sharing App",
-  "Swimming Pool",
-  "Arcade",
-  "Design Studio",
-  "Animation Studio",
-  "Deodorant Lab",
-  "Salon",
-  "Gym",
-  "Butcher Shop",
+  FL_I18N.L("JOBS_CARTEL"),
+  FL_I18N.L("JOBS_MAFIA"),
+  FL_I18N.L("JOBS_STREETS"),
+  FL_I18N.L("JOBS_CONSTRUCTION"),
+  L("JOBS_LOGGING_COMPANY"),
+  FL_I18N.L("JOBS_FISHERY"),
+  FL_I18N.L("JOBS_FARM"),
+  L("JOBS_MOVING_COMPANY"),
+  L("JOBS_CLEANING_SERVICE"),
+  L("JOBS_AUTO_SHOP"),
+  L("JOBS_CAR_DEALER"),
+  L("JOBS_SMALL_BUSINESS"),
+  L("JOBS_OWN_BUSINESS"),
+  FL_I18N.L("JOBS_DISTILLERY"),
+  L("JOBS_RECORD_LABEL"),
+  L("JOBS_PRO_SPORTS"),
+  FL_I18N.L("JOBS_NIGHTCLUB"),
+  L("JOBS_STRIP_CLUB"),
+  L("JOBS_ADULT_ENTERTAINMENT"),
+  L("JOBS_ADULT_FILM_STUDIO"),
+  FL_I18N.L("JOBS_CIRCUS"),
+  FL_I18N.L("JOBS_ENTERTAINMENT"),
+  L("JOBS_CAR_WASH"),
+  L("JOBS_BAIT_SHOP"),
+  FL_I18N.L("JOBS_AIRPORT"),
+  L("JOBS_TRUCKING_COMPANY"),
+  L("JOBS_RIDE_SHARING_APP"),
+  L("JOBS_SWIMMING_POOL"),
+  FL_I18N.L("JOBS_ARCADE"),
+  L("JOBS_DESIGN_STUDIO"),
+  L("JOBS_ANIMATION_STUDIO"),
+  L("JOBS_DEODORANT_LAB"),
+  FL_I18N.L("JOBS_SALON"),
+  FL_I18N.L("JOBS_GYM"),
+  L("JOBS_AND_BUTCHER_SHOP"),
 ]);
 function gangInkCheck(job) {
   if (!myTats(state.look)) {
@@ -1045,10 +1045,10 @@ function gangInkCheck(job) {
       job.t,
     )
   ) {
-    banned = "Parents will not trust someone with gang tattoos on their face around their kids.";
+    banned = L("JOBS_AND_PARENTS_WILL_NOT_TRUST_SOMEONE");
   }
   if (!banned && /judge|justice|magistrate|politician|mayor|governor|prime minister|lobbyist/i.test(job.t)) {
-    banned = "Nobody will trust someone with gang tattoos on their face with public office.";
+    banned = L("JOBS_AND_NOBODY_WILL_TRUST_SOMEONE_WITH");
   }
   if (banned) {
     return {
@@ -1070,20 +1070,20 @@ function gangInkCheck(job) {
   }
 }
 function gangInkReject(name, why) {
-  say(`I was rejected by ${name} because of my gang tattoos.`);
+  say(L("JOBS_AND_I_WAS_REJECTED_BY_BECAUSE_2", { NAME: name }));
   screen.classList.remove("open");
   if (why.why) {
     return notice(
-      "Rejected",
-      `${name} won't hire someone with gang tattoos on their face.`,
+      FL_I18N.L("LIFE_EVENTS_REJECTED"),
+      L("JOBS_AND_WON_T_HIRE_SOMEONE_WITH", { NAME: name }),
       null,
       true,
-      `<table class="nt"><tr><td><b>Reason:</b> ${why.why}</td></tr></table>`,
+      `<table class="nt"><tr><td><b>${FL_I18N.L("JOBS_AND_REASON")}</b> ${why.why}</td></tr></table>`,
     );
   }
   notice(
-    "Rejected",
-    `The hiring manager at ${name} took one look at the gang tattoos on your face and ended the interview.`,
+    FL_I18N.L("LIFE_EVENTS_REJECTED"),
+    L("JOBS_AND_THE_HIRING_MANAGER_AT_TOOK", { NAME: name }),
     null,
     true,
   );
@@ -1095,23 +1095,23 @@ function hireJob(job, kind, employer) {
   const { t: title, pay: pay } = job;
   employer = employer || employerFor(job);
   if (state.homeless && !chance(0.3)) {
-    say(`${employer} wouldn't hire me because I'm homeless.`);
+    say(L("JOBS_AND_WOULDN_T_HIRE_ME_BECAUSE", { EMPLOYER: employer }));
     return notice(
-      "Rejected",
-      `${employer} decided not to hire you.`,
+      FL_I18N.L("LIFE_EVENTS_REJECTED"),
+      L("JOBS_AND_DECIDED_NOT_TO_HIRE_YOU_2", { EMPLOYER: employer }),
       null,
       true,
-      '<table class="nt"><tr><td><b>Reason:</b> No permanent address</td></tr></table>',
+      `<table class="nt"><tr><td><b>${FL_I18N.L("JOBS_AND_REASON")}</b> ${FL_I18N.L("JOBS_AND_NO_PERMANENT_ADDRESS")}</td></tr></table>`,
     );
   }
   if (window.DRUG_USE && DRUG_USE.rejects()) {
-    say(`${employer} wouldn't hire me because of my drug use.`);
+    say(L("JOBS_AND_WOULDN_T_HIRE_ME_BECAUSE_2", { EMPLOYER: employer }));
     return notice(
-      "Rejected",
-      `${employer} decided not to hire you.`,
+      FL_I18N.L("LIFE_EVENTS_REJECTED"),
+      L("JOBS_AND_DECIDED_NOT_TO_HIRE_YOU_2", { EMPLOYER: employer }),
       null,
       true,
-      `<table class="nt"><tr><td><b>Reason:</b> ${pickR(["Failed the drug test", "The interviewer noticed you were high", "Your references mentioned your drug use"])}</td></tr></table>`,
+      `<table class="nt"><tr><td><b>${FL_I18N.L("JOBS_AND_REASON")}</b> ${pickR([L("JOBS_AND_FAILED_THE_DRUG_TEST"), L("JOBS_AND_THE_INTERVIEWER_NOTICED_YOU_WERE"), L("JOBS_AND_YOUR_REFERENCES_MENTIONED_YOUR_DRUG")])}</td></tr></table>`,
     );
   }
   {
@@ -1134,7 +1134,7 @@ function hireJob(job, kind, employer) {
     const oldPart = state.partJob;
     const curJob = state.job;
     if (oldPart) {
-      say(`I quit my part-time job as ${article(oldPart.t)} ${oldPart.t}.`);
+      say(L("JOBS_AND_I_QUIT_MY_PART_TIME_2", { ARTICLE: article(oldPart.t), T: oldPart.t }));
     }
     state.partJob = {
       t: title,
@@ -1146,12 +1146,12 @@ function hireJob(job, kind, employer) {
       startMonths: rint(1, 12),
     };
     say(
-      `I got a part-time job as ${article(title)} ${title} at ${employer}${curJob ? `, on top of my job as ${article(curJob.t)} ${curJob.t}` : ""}.`,
+      L("JOBS_AND_I_GOT_A_PART_TIME", { ARTICLE: article(title), TITLE: title, EMPLOYER: employer, VALUE: curJob ? L("JOBS_AND_ON_TOP_OF_MY_JOB", { ARTICLE: article(curJob.t), T: curJob.t }) : "" }),
     );
     screen.classList.remove("open");
     return notice(
-      "Side hustle",
-      `You got a part-time job as ${article(title)} ${title} at ${employer}!${curJob ? `<br><br>You're keeping your job as ${article(curJob.t)} ${curJob.t}.` : ""}${oldPart ? `<br><br>You quit your old part-time job as ${article(oldPart.t)} ${oldPart.t}.` : ""}`,
+      L("JOBS_AND_SIDE_HUSTLE"),
+      L("JOBS_AND_YOU_GOT_A_PART_TIME", { ARTICLE: article(title), TITLE: title, EMPLOYER: employer, VALUE: curJob ? `<br><br>${FL_I18N.L("JOBS_AND_YOU_RE_KEEPING_YOUR_JOB", { ARTICLE: article(curJob.t), T: curJob.t })}` : "", VALUE_2: oldPart ? `<br><br>${FL_I18N.L("JOBS_AND_YOU_QUIT_YOUR_OLD_PART", { ARTICLE: article(oldPart.t), T: oldPart.t })}` : "" }),
       null,
       true,
     );
@@ -1188,7 +1188,7 @@ function hireJob(job, kind, employer) {
   };
   renderAvatar();
   loadJobEvents(state.job);
-  log.lastElementChild.insertAdjacentHTML("beforeend", `<p>I got a job as a ${title} at ${employer}.</p>`);
+  log.lastElementChild.insertAdjacentHTML("beforeend", `<p>${FL_I18N.L("JOBS_AND_I_GOT_A_JOB_AS", { TITLE: title, EMPLOYER: employer })}</p>`);
   screen.classList.remove("open");
   const career =
     job.career ||
@@ -1198,11 +1198,11 @@ function hireJob(job, kind, employer) {
   if (kind === "military") {
     const done = () =>
       notice(
-        "Welcome aboard",
-        `Welcome to the ${job.c}!`,
+        L("JOBS_AND_WELCOME_ABOARD"),
+        L("JOBS_AND_WELCOME_TO_THE", { C: job.c }),
         openMos,
         true,
-        `<table class="nt"><tr><td><b>Country:</b> ${(COUNTRIES[state.country] || ["Unknown"])[0]}</td></tr><tr><td><b>Status:</b> ${milOfficer(state.job) ? "Officer" : "Enlisted"}</td></tr><tr><td><b>Rank:</b> ${title}</td></tr><tr><td><b>Salary:</b> ${usd(wageAmt)}</td></tr></table>`,
+        `<table class="nt"><tr><td><b>${FL_I18N.L("JOBS_AND_COUNTRY")}</b> ${(COUNTRIES[state.country] || [FL_I18N.L("JOBS_AND_UNKNOWN")])[0]}</td></tr><tr><td><b>${FL_I18N.L("JOBS_AND_STATUS")}</b> ${milOfficer(state.job) ? FL_I18N.L("JOBS_AND_OFFICER") : FL_I18N.L("JOBS_AND_ENLISTED")}</td></tr><tr><td><b>${FL_I18N.L("JOBS_AND_RANK")}</b> ${title}</td></tr><tr><td><b>${FL_I18N.L("JOBS_AND_SALARY")}</b> ${usd(wageAmt)}</td></tr></table>`,
       );
     if (window.BOOTCAMP) {
       return BOOTCAMP.start({
@@ -1214,11 +1214,11 @@ function hireJob(job, kind, employer) {
     }
   }
   notice(
-    "When can you start?",
-    `Welcome to ${employer}!`,
+    L("JOBS_AND_WHEN_CAN_YOU_START"),
+    L("JOBS_AND_WELCOME_TO", { EMPLOYER: employer }),
     openMos,
     true,
-    `<table class="nt"><tr><td><b>Title:</b> ${title}</td></tr><tr><td><b>Career:</b> ${career}</td></tr><tr><td><b>Employer:</b> ${employer}</td></tr><tr><td><b>Salary:</b> ${usd(wageAmt)}</td></tr></table>`,
+    `<table class="nt"><tr><td><b>${FL_I18N.L("RENTALS_TITLE")}</b> ${title}</td></tr><tr><td><b>${FL_I18N.L("JOBS_AND_CAREER")}</b> ${career}</td></tr><tr><td><b>${FL_I18N.L("JOBS_AND_EMPLOYER_2")}</b> ${employer}</td></tr><tr><td><b>${FL_I18N.L("JOBS_AND_SALARY")}</b> ${usd(wageAmt)}</td></tr></table>`,
   );
 }
 // =================================================================================================
@@ -1228,9 +1228,9 @@ const GIG_CLIENTS = [
   "cyclist",
   "accountant",
   "retiree",
-  "single mom",
+  L("JOBS_AND_SINGLE_MOM"),
   "nurse",
-  "college student",
+  L("JOBS_AND_COLLEGE_STUDENT"),
   "landlord",
   "chef",
   "businessman",
@@ -1239,7 +1239,7 @@ const GIG_CLIENTS = [
   "florist",
   "firefighter",
   "dentist",
-  "yoga instructor",
+  L("JOBS_AND_YOGA_INSTRUCTOR"),
   "lawyer",
   "plumber",
   "grandmother",
@@ -1262,7 +1262,7 @@ function gigCard(job) {
   const rule = GIG_RULES[job.t] || job.gig || {};
   const minAge = rule.min || 12;
   if (state.age < minAge) {
-    return show("Too Young", `You must be at least ${minAge} to work as a ${job.t.toLowerCase()}.`);
+    return show(L("JOBS_AND_TOO_YOUNG"), L("JOBS_AND_YOU_MUST_BE_AT_LEAST_2", { MIN_AGE: minAge, TO_LOWER_CASE: job.t.toLowerCase() }));
   }
   const hourly = wageHr(job.pay);
   const multipliers = [
@@ -1289,7 +1289,14 @@ function gigCard(job) {
     ),
   ];
   const money = (amount) => cur() + (amount % 1 ? amount.toFixed(2) : amount.toLocaleString("en-US"));
-  ev.innerHTML = `\n      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="jm-tag" style="margin-top:12px">Job</div>\n      <h4><img src="${jobIcon(job)}" alt=""><span>${job.t}</span></h4>\n      <div class="lead">Offer your services as a ${job.t.toLowerCase()} today!</div>\n      <label class="hr-lab">Pick your rate:</label>\n      <div class="hr-sel"><select id="gigRate">${multipliers.map((rate) => `<option value="${rate}">${money(rate)}/hour</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="gigGo">Post an ad</button>`;
+  ev.innerHTML = `
+      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("GAME_HTML_JOB")}</div>
+      <h4><img src="${jobIcon(job)}" alt=""><span>${job.t}</span></h4>
+      <div class="lead">${FL_I18N.L("JOBS_AND_OFFER_YOUR_SERVICES_AS_A", { TO_LOWER_CASE: job.t.toLowerCase() })}</div>
+      <label class="hr-lab">${FL_I18N.L("JOBS_AND_PICK_YOUR_RATE")}</label>
+      <div class="hr-sel"><select id="gigRate">${multipliers.map((rate) => `<option value="${rate}">${money(rate)}/hour</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="gigGo">${FL_I18N.L("JOBS_AND_POST_AN_AD")}</button>`;
   ev.style.overflow = "visible";
   const close = () => {
     evWrap.classList.remove("open");
@@ -1312,10 +1319,10 @@ function gigCard(job) {
     });
     if (use.n >= use.cap) {
       const jobName = job.t.toLowerCase();
-      say(`I couldn't find any more clients for ${jobName} work this year.`);
+      say(L("JOBS_AND_I_COULDN_T_FIND_ANY", { JOB_NAME: jobName }));
       return notice(
-        "All booked out",
-        `You've done ${use.n} ${jobName} gigs this year and nobody else needs one. Try again next year.`,
+        L("JOBS_AND_ALL_BOOKED_OUT"),
+        L("JOBS_AND_YOU_VE_DONE_GIGS_THIS", { N: use.n, JOB_NAME: jobName }),
         null,
         true,
       );
@@ -1341,13 +1348,13 @@ function gigCard(job) {
     const lower = job.t.toLowerCase();
     if (state.felony) {
       if (/Babysitter|Tutor|Caretaker/.test(job.t) || rule.bg) {
-        say(`I posted an ad offering my services as a ${lower}, but nobody wanted to hire a felon.`);
+        say(L("JOBS_AND_I_POSTED_AN_AD_OFFERING", { LOWER: lower }));
         return notice(
-          "No takers",
-          `Nobody wants to hire a felon as a ${lower}.`,
+          L("JOBS_AND_NO_TAKERS"),
+          L("JOBS_AND_NOBODY_WANTS_TO_HIRE_A", { LOWER: lower }),
           null,
           false,
-          `<table class="nt"><tr><td><b>Reason:</b> ${job.t === "House Sitter" ? "Homeowners run background checks before handing over their keys." : `Families run background checks before letting anyone near their ${job.t === "Caretaker" ? "loved ones" : "kids"}.`}</td></tr></table>`,
+          `<table class="nt"><tr><td><b>${FL_I18N.L("JOBS_AND_REASON")}</b> ${job.t === "House Sitter" ? L("JOBS_AND_HOMEOWNERS_RUN_BACKGROUND_CHECKS_BEFORE") : L("JOBS_AND_FAMILIES_RUN_BACKGROUND_CHECKS_BEFORE", { VALUE: job.t === "Caretaker" ? L("JOBS_AND_LOVED_ONES") : "kids" })}</td></tr></table>`,
         );
       }
       if (/Pet Sitter|Dog Walker/.test(job.t)) {
@@ -1356,22 +1363,22 @@ function gigCard(job) {
     }
     if (!chance(odds)) {
       if (tooYoung) {
-        say(`I posted an ad offering my services as a ${lower}, but nobody wanted to hire someone so young.`);
+        say(L("JOBS_AND_I_POSTED_AN_AD_OFFERING_2", { LOWER: lower }));
         return notice(
-          "No takers",
-          `Nobody wanted to hire a ${state.age}-year-old ${lower}. People usually want someone with more experience.`,
+          L("JOBS_AND_NO_TAKERS"),
+          L("JOBS_AND_NOBODY_WANTED_TO_HIRE_A", { AGE: state.age, LOWER: lower }),
         );
       } else {
         say(
-          `I posted an ad offering my services as a ${lower} for ${money(chosen)}/hour, but nobody hired me.`,
+          L("JOBS_AND_I_POSTED_AN_AD_OFFERING_3", { LOWER: lower, MONEY: money(chosen) }),
         );
         return notice(
-          "No takers",
+          L("JOBS_AND_NO_TAKERS"),
           chosen > hourly * 1.4
-            ? `Nobody wanted to pay ${money(chosen)}/hour for a ${lower}. Try a lower rate.`
+            ? L("JOBS_AND_NOBODY_WANTED_TO_PAY_HOUR", { MONEY: money(chosen), LOWER: lower })
             : !homeGig && state.age < 18
-              ? `People want someone older or more experienced for ${lower} work.`
-              : `Nobody responded to your ad for a ${lower}.`,
+              ? L("JOBS_AND_PEOPLE_WANT_SOMEONE_OLDER_OR", { LOWER: lower })
+              : L("JOBS_AND_NOBODY_RESPONDED_TO_YOUR_AD", { LOWER: lower }),
         );
       }
     }
@@ -1383,13 +1390,13 @@ function gigCard(job) {
     const clientName = uname(chance(0.5) ? "m" : "f");
     state.money += pay;
     renderStats();
-    say(`A ${client} named ${clientName} hired me as a ${lower} for ${base} hours. I earned ${usd(pay)}.`);
+    say(L("JOBS_AND_A_NAMED_HIRED_ME_AS", { CLIENT: client, CLIENT_NAME: clientName, LOWER: lower, BASE: base, USD: usd(pay) }));
     notice(
-      "Racks on racks",
-      `A ${client} named ${clientName} hired you as a ${lower} for ${base} hours.`,
+      L("JOBS_AND_RACKS_ON_RACKS"),
+      L("JOBS_AND_A_NAMED_HIRED_YOU_AS", { CLIENT: client, CLIENT_NAME: clientName, LOWER: lower, BASE: base }),
       null,
       false,
-      `<table class="nt"><tr><td><b>Earnings:</b> ${usd(pay)}</td></tr><tr><td><b>Hours:</b> ${base}</td></tr><tr><td><b>Hourly Rate:</b> ${money(chosen)}</td></tr></table>`,
+      `<table class="nt"><tr><td><b>${FL_I18N.L("JOBS_AND_EARNINGS")}</b> ${usd(pay)}</td></tr><tr><td><b>${FL_I18N.L("JOBS_AND_HOURS")}</b> ${base}</td></tr><tr><td><b>${FL_I18N.L("JOBS_AND_HOURLY_RATE")}</b> ${money(chosen)}</td></tr></table>`,
     );
   };
   evWrap.classList.add("open");
@@ -1398,34 +1405,34 @@ function gigCard(job) {
 // 13. REFERRALS
 // =================================================================================================
 const REF_ADJ = [
-  "Handy",
-  "Golden",
-  "Sunny",
-  "Rapid",
-  "Royal",
-  "Green",
-  "Silver",
-  "Happy",
-  "Lucky",
-  "Blue",
-  "Prime",
-  "Maple",
-  "River",
-  "Summit",
+  FL_I18N.L("JOBS_AND_HANDY"),
+  FL_I18N.L("JOBS_AND_GOLDEN"),
+  FL_I18N.L("JOBS_AND_SUNNY"),
+  FL_I18N.L("JOBS_AND_RAPID"),
+  FL_I18N.L("AVATAR_AND_ROYAL"),
+  FL_I18N.L("JOBS_AND_GREEN"),
+  FL_I18N.L("AVATAR_AND_SILVER"),
+  FL_I18N.L("JOBS_AND_HAPPY"),
+  FL_I18N.L("KID_EVENTS_LUCKY"),
+  FL_I18N.L("JOBS_AND_BLUE"),
+  FL_I18N.L("JOBS_AND_PRIME"),
+  FL_I18N.L("JOBS_AND_MAPLE"),
+  FL_I18N.L("JOBS_AND_RIVER"),
+  FL_I18N.L("AVATAR_AND_SUMMIT"),
 ];
 const REF_NOUN = [
-  "Pastures",
-  "Works",
-  "Industries",
-  "Enterprises",
-  "Solutions",
-  "Supply",
-  "Partners",
-  "Farms",
-  "Group",
+  FL_I18N.L("JOBS_AND_PASTURES"),
+  FL_I18N.L("JOBS_AND_WORKS"),
+  FL_I18N.L("JOBS_AND_INDUSTRIES"),
+  FL_I18N.L("JOBS_AND_ENTERPRISES"),
+  FL_I18N.L("JOBS_AND_SOLUTIONS"),
+  FL_I18N.L("JOBS_AND_SUPPLY"),
+  FL_I18N.L("JOBS_AND_PARTNERS"),
+  FL_I18N.L("JOBS_AND_FARMS"),
+  FL_I18N.L("JOBS_AND_GROUP"),
   "Co.",
-  "Services",
-  "Outfitters",
+  FL_I18N.L("JOBS_AND_SERVICES"),
+  FL_I18N.L("JOBS_AND_OUTFITTERS"),
 ];
 function jobReferralRoll() {
   if (
@@ -1493,28 +1500,28 @@ function jobReferralRoll() {
           age: ref.age,
         },
         iconSrc: jobIcon(refJob),
-        title: "Job Referral",
-        desc: `Your ${role} has a friend who works at ${friendEmployer} and can get you a job there as ${/^[AEIOU]/.test(refJob.t) ? "an" : "a"} ${refJob.t}.`,
+        title: L("JOBS_AND_JOB_REFERRAL"),
+        desc: L("JOBS_AND_YOUR_HAS_A_FRIEND_WHO", { ROLE: role, FRIEND_EMPLOYER: friendEmployer, VALUE: /^[AEIOU]/.test(refJob.t) ? "an" : "a", T: refJob.t }),
         table: [
-          ["Title", refJob.t],
-          ["Career", careerTitle],
-          ["Employer", friendEmployer],
-          ["Salary", usd(wage(refJob.pay))],
+          [FL_I18N.L("JOBS_AND_TITLE"), refJob.t],
+          [FL_I18N.L("JOBS_AND_CAREER_2"), careerTitle],
+          [FL_I18N.L("JOBS_AND_EMPLOYER"), friendEmployer],
+          [FL_I18N.L("JOBS_AND_SALARY_2"), usd(wage(refJob.pay))],
         ],
         choices: [
           [
-            "Take the job",
+            L("FAMILY_EVENTS_TAKE_THE_JOB"),
             () => {
               ref.p.rel = clamp(ref.p.rel + rint(2, 5));
               setTimeout(() => hireJob(refJob, "fulltime", friendEmployer), 0);
-              return `My ${role} got me a job as ${/^[AEIOU]/.test(refJob.t) ? "an" : "a"} ${refJob.t} at ${friendEmployer}.`;
+              return L("JOBS_AND_MY_GOT_ME_A_JOB", { ROLE: role, VALUE: /^[AEIOU]/.test(refJob.t) ? "an" : "a", T: refJob.t, FRIEND_EMPLOYER: friendEmployer });
             },
           ],
           [
-            "That's not for me",
+            L("JOBS_AND_THAT_S_NOT_FOR_ME"),
             () => {
               ref.p.rel = clamp(ref.p.rel - rint(0, 2));
-              return `I turned down my ${role}'s offer to get me a job at ${friendEmployer}.`;
+              return L("JOBS_AND_I_TURNED_DOWN_MY_S", { ROLE: role, FRIEND_EMPLOYER: friendEmployer });
             },
           ],
         ],
@@ -1528,65 +1535,65 @@ function jobReferralRoll() {
 // =================================================================================================
 function openRecruiter() {
   if (state.age < 18) {
-    return show("Too Young", "You must be at least 18 to use a job recruiter.");
+    return show(L("JOBS_AND_TOO_YOUNG"), L("JOBS_AND_YOU_MUST_BE_AT_LEAST_3"));
   }
   const fee = Math.max(5, wage(1200));
   tagCard({
-    tag: "Job",
+    tag: FL_I18N.L("GAME_HTML_JOB"),
     iconSrc: "occ/recruiter.png",
-    title: "Job Recruiter",
+    title: L("AVATAR_AND_JOB_RECRUITER"),
     surprise: false,
-    lead: "Let the job recruiter find the best possible full-time position for your skill set today!",
-    rows: [["Cost", usd(fee)]],
+    lead: L("JOBS_AND_LET_THE_JOB_RECRUITER_FIND"),
+    rows: [[FL_I18N.L("JOBS_AND_COST"), usd(fee)]],
     choices: [
       [
-        "Let's try it",
+        L("JOBS_AND_LET_S_TRY_IT"),
         () => {
           if (state.money < fee) {
             return notice(
-              "Not enough",
-              `You need ${usd(fee)} to hire a job recruiter.<br><br>You are ${usd(fee - state.money)} short.`,
+              L("JOBS_AND_NOT_ENOUGH"),
+              `${FL_I18N.L("JOBS_AND_YOU_NEED_TO_HIRE_A", { USD: usd(fee) })}<br><br>${FL_I18N.L("JOBS_AND_YOU_ARE_SHORT", { USD: usd(fee - state.money) })}`,
             );
           }
           state.money -= fee;
           renderStats();
-          say(`I paid a job recruiter ${usd(fee)}.`);
+          say(L("JOBS_AND_I_PAID_A_JOB_RECRUITER", { USD: usd(fee) }));
           const job = {
             ...pickR(JOB_DATA.fulltime.filter(eraJobOk)),
           };
           job.pay = Math.round(job.pay * (0.9 + Math.random() * 0.25));
-          const employer = `The ${any(LAST)} Group`;
+          const employer = L("JOBS_AND_THE_GROUP", { ANY: any(LAST) });
           setTimeout(
             () =>
               openEvent({
-                kind: "Job",
+                kind: FL_I18N.L("GAME_HTML_JOB"),
                 make: () => ({
                   plain: true,
                   iconSrc: jobIcon(job),
-                  title: "Job Recruiter",
-                  desc: `The job recruiter has identified the position of ${job.t} at ${employer} as a good fit for your skill set and has already arranged an interview for you.`,
+                  title: L("AVATAR_AND_JOB_RECRUITER"),
+                  desc: L("JOBS_AND_THE_JOB_RECRUITER_HAS_IDENTIFIED", { T: job.t, EMPLOYER: employer }),
                   table: [
-                    ["Title", job.t],
-                    ["Employer", employer],
-                    ["Salary", usd(wage(job.pay))],
+                    [FL_I18N.L("JOBS_AND_TITLE"), job.t],
+                    [FL_I18N.L("JOBS_AND_EMPLOYER"), employer],
+                    [FL_I18N.L("JOBS_AND_SALARY_2"), usd(wage(job.pay))],
                   ],
                   choices: [
                     [
-                      "Attend the interview",
+                      L("JOBS_AND_ATTEND_THE_INTERVIEW"),
                       () => {
                         if (chance(0.8)) {
                           setTimeout(() => hireJob(job, "fulltime", employer), 0);
-                          return `I attended a job interview for ${job.t} at ${employer}.`;
+                          return L("JOBS_AND_I_ATTENDED_A_JOB_INTERVIEW", { T: job.t, EMPLOYER: employer });
                         }
                         setTimeout(
                           () =>
-                            notice("Rejected", `${employer} decided not to hire you after the interview.`),
+                            notice(FL_I18N.L("LIFE_EVENTS_REJECTED"), L("JOBS_AND_DECIDED_NOT_TO_HIRE_YOU_3", { EMPLOYER: employer })),
                           0,
                         );
-                        return `I attended a job interview for ${job.t} at ${employer}, but they didn't hire me.`;
+                        return L("JOBS_AND_I_ATTENDED_A_JOB_INTERVIEW_2", { T: job.t, EMPLOYER: employer });
                       },
                     ],
-                    ["Turn it down", () => `I turned down the interview for ${job.t} at ${employer}.`],
+                    [L("MILEV_RAIDERS_TURN_IT_DOWN"), () => L("JOBS_AND_I_TURNED_DOWN_THE_INTERVIEW", { T: job.t, EMPLOYER: employer })],
                   ],
                 }),
               }),
@@ -1604,131 +1611,131 @@ function openRecruiter() {
 const MIL_RANKS = {
   Army: [
     [
-      "Private",
-      "Private Second Class",
-      "Private First Class",
-      "Specialist",
-      "Sergeant",
-      "Staff Sergeant",
-      "Sergeant First Class",
-      "Master Sergeant",
-      "Sergeant Major",
+      FL_I18N.L("JOBS_PRIVATE"),
+      L("JOBS_PRIVATE_SECOND_CLASS"),
+      L("JOBS_PRIVATE_FIRST_CLASS"),
+      FL_I18N.L("JOBS_SPECIALIST"),
+      FL_I18N.L("JOBS_SERGEANT"),
+      L("JOBS_STAFF_SERGEANT"),
+      L("JOBS_SERGEANT_FIRST_CLASS"),
+      L("JOBS_MASTER_SERGEANT"),
+      L("JOBS_SERGEANT_MAJOR"),
     ],
     [
-      "Second Lieutenant",
-      "First Lieutenant",
-      "Captain",
-      "Major",
-      "Lieutenant Colonel",
-      "Colonel",
-      "Brigadier General",
-      "Major General",
-      "General",
+      L("JOBS_SECOND_LIEUTENANT"),
+      L("JOBS_FIRST_LIEUTENANT"),
+      FL_I18N.L("JOBS_CAPTAIN"),
+      FL_I18N.L("JOBS_MAJOR"),
+      L("JOBS_LIEUTENANT_COLONEL"),
+      FL_I18N.L("JOBS_COLONEL"),
+      L("JOBS_BRIGADIER_GENERAL"),
+      L("JOBS_MAJOR_GENERAL"),
+      FL_I18N.L("JOBS_GENERAL"),
     ],
   ],
   "Air Force": [
     [
-      "Airman Basic",
-      "Airman",
-      "Airman First Class",
-      "Senior Airman",
-      "Staff Sergeant",
-      "Technical Sergeant",
-      "Master Sergeant",
-      "Senior Master Sergeant",
-      "Chief Master Sergeant",
+      L("JOBS_AIRMAN_BASIC"),
+      FL_I18N.L("JOBS_AIRMAN"),
+      L("JOBS_AIRMAN_FIRST_CLASS"),
+      L("JOBS_SENIOR_AIRMAN"),
+      L("JOBS_STAFF_SERGEANT"),
+      L("JOBS_TECHNICAL_SERGEANT"),
+      L("JOBS_MASTER_SERGEANT"),
+      L("JOBS_SENIOR_MASTER_SERGEANT"),
+      L("JOBS_CHIEF_MASTER_SERGEANT"),
     ],
     [
-      "Second Lieutenant",
-      "First Lieutenant",
-      "Captain",
-      "Major",
-      "Lieutenant Colonel",
-      "Colonel",
-      "Brigadier General",
-      "Major General",
-      "General",
+      L("JOBS_SECOND_LIEUTENANT"),
+      L("JOBS_FIRST_LIEUTENANT"),
+      FL_I18N.L("JOBS_CAPTAIN"),
+      FL_I18N.L("JOBS_MAJOR"),
+      L("JOBS_LIEUTENANT_COLONEL"),
+      FL_I18N.L("JOBS_COLONEL"),
+      L("JOBS_BRIGADIER_GENERAL"),
+      L("JOBS_MAJOR_GENERAL"),
+      FL_I18N.L("JOBS_GENERAL"),
     ],
   ],
   Navy: [
     [
-      "Seaman Recruit",
-      "Seaman Apprentice",
-      "Seaman",
-      "Petty Officer Third Class",
-      "Petty Officer Second Class",
-      "Petty Officer First Class",
-      "Chief Petty Officer",
-      "Senior Chief Petty Officer",
-      "Master Chief Petty Officer",
+      L("JOBS_SEAMAN_RECRUIT"),
+      L("JOBS_SEAMAN_APPRENTICE"),
+      FL_I18N.L("JOBS_SEAMAN"),
+      L("JOBS_PETTY_OFFICER_THIRD_CLASS"),
+      L("JOBS_PETTY_OFFICER_SECOND_CLASS"),
+      L("JOBS_PETTY_OFFICER_FIRST_CLASS"),
+      L("JOBS_CHIEF_PETTY_OFFICER"),
+      L("JOBS_SENIOR_CHIEF_PETTY_OFFICER"),
+      L("JOBS_MASTER_CHIEF_PETTY_OFFICER"),
     ],
     [
-      "Ensign",
-      "Lieutenant Junior Grade",
-      "Lieutenant",
-      "Lieutenant Commander",
-      "Commander",
-      "Captain",
-      "Rear Admiral",
-      "Vice Admiral",
-      "Admiral",
+      FL_I18N.L("JOBS_ENSIGN"),
+      L("JOBS_LIEUTENANT_JUNIOR_GRADE"),
+      FL_I18N.L("JOBS_LIEUTENANT"),
+      L("JOBS_LIEUTENANT_COMMANDER"),
+      FL_I18N.L("JOBS_COMMANDER"),
+      FL_I18N.L("JOBS_CAPTAIN"),
+      L("JOBS_REAR_ADMIRAL"),
+      L("JOBS_VICE_ADMIRAL"),
+      FL_I18N.L("JOBS_ADMIRAL"),
     ],
   ],
   Marines: [
     [
-      "Private",
-      "Private First Class",
-      "Lance Corporal",
-      "Corporal",
-      "Sergeant",
-      "Staff Sergeant",
-      "Gunnery Sergeant",
-      "Master Sergeant",
-      "Sergeant Major",
+      FL_I18N.L("JOBS_PRIVATE"),
+      L("JOBS_PRIVATE_FIRST_CLASS"),
+      L("JOBS_LANCE_CORPORAL"),
+      FL_I18N.L("JOBS_CORPORAL"),
+      FL_I18N.L("JOBS_SERGEANT"),
+      L("JOBS_STAFF_SERGEANT"),
+      L("JOBS_GUNNERY_SERGEANT"),
+      L("JOBS_MASTER_SERGEANT"),
+      L("JOBS_SERGEANT_MAJOR"),
     ],
     [
-      "Second Lieutenant",
-      "First Lieutenant",
-      "Captain",
-      "Major",
-      "Lieutenant Colonel",
-      "Colonel",
-      "Brigadier General",
-      "Major General",
-      "General",
+      L("JOBS_SECOND_LIEUTENANT"),
+      L("JOBS_FIRST_LIEUTENANT"),
+      FL_I18N.L("JOBS_CAPTAIN"),
+      FL_I18N.L("JOBS_MAJOR"),
+      L("JOBS_LIEUTENANT_COLONEL"),
+      FL_I18N.L("JOBS_COLONEL"),
+      L("JOBS_BRIGADIER_GENERAL"),
+      L("JOBS_MAJOR_GENERAL"),
+      FL_I18N.L("JOBS_GENERAL"),
     ],
   ],
   "Coast Guard": [
     [
-      "Seaman Recruit",
-      "Seaman Apprentice",
-      "Seaman",
-      "Petty Officer Third Class",
-      "Petty Officer Second Class",
-      "Petty Officer First Class",
-      "Chief Petty Officer",
-      "Senior Chief Petty Officer",
-      "Master Chief Petty Officer",
+      L("JOBS_SEAMAN_RECRUIT"),
+      L("JOBS_SEAMAN_APPRENTICE"),
+      FL_I18N.L("JOBS_SEAMAN"),
+      L("JOBS_PETTY_OFFICER_THIRD_CLASS"),
+      L("JOBS_PETTY_OFFICER_SECOND_CLASS"),
+      L("JOBS_PETTY_OFFICER_FIRST_CLASS"),
+      L("JOBS_CHIEF_PETTY_OFFICER"),
+      L("JOBS_SENIOR_CHIEF_PETTY_OFFICER"),
+      L("JOBS_MASTER_CHIEF_PETTY_OFFICER"),
     ],
     [
-      "Ensign",
-      "Lieutenant Junior Grade",
-      "Lieutenant",
-      "Lieutenant Commander",
-      "Commander",
-      "Captain",
-      "Rear Admiral",
-      "Vice Admiral",
-      "Admiral",
+      FL_I18N.L("JOBS_ENSIGN"),
+      L("JOBS_LIEUTENANT_JUNIOR_GRADE"),
+      FL_I18N.L("JOBS_LIEUTENANT"),
+      L("JOBS_LIEUTENANT_COMMANDER"),
+      FL_I18N.L("JOBS_COMMANDER"),
+      FL_I18N.L("JOBS_CAPTAIN"),
+      L("JOBS_REAR_ADMIRAL"),
+      L("JOBS_VICE_ADMIRAL"),
+      FL_I18N.L("JOBS_ADMIRAL"),
     ],
   ],
 };
 const MIL_BRANCHES = [
-  ["Army", "shield", "Defend the land"],
-  ["Air Force", "airplane", "Defend the air"],
-  ["Navy", "anchor", "Defend the sea"],
-  ["Marines", "crossed-swords", "Attack the beach"],
-  ["Coast Guard", "boat", "Defend the homeland"],
+  [FL_I18N.L("JOBS_ARMY"), "shield", L("JOBS_AND_DEFEND_THE_LAND")],
+  [L("JOBS_AIR_FORCE"), "airplane", L("JOBS_AND_DEFEND_THE_AIR")],
+  [FL_I18N.L("JOBS_NAVY"), "anchor", L("JOBS_AND_DEFEND_THE_SEA")],
+  [FL_I18N.L("JOBS_MARINES"), "crossed-swords", L("JOBS_AND_ATTACK_THE_BEACH")],
+  [L("JOBS_COAST_GUARD"), "boat", L("JOBS_AND_DEFEND_THE_HOMELAND")],
 ];
 const MIL_LOGO = {
   Army: "logo-army",
@@ -1757,7 +1764,7 @@ let milLadder = (branch, college) => {
     c: branch,
     emp: `U.S. ${branch}`,
     s: info,
-    edu: college ? "University" : "High School",
+    edu: college ? FL_I18N.L("JOBS_UNIVERSITY") : L("JOBS_HIGH_SCHOOL"),
     pay: Math.round(((college ? 35200 : 22000) * (college ? 1.28 : 1.1) ** index) / 100) * 100,
   }));
   steps.forEach((step, rank) => {
@@ -1774,19 +1781,19 @@ const CSA_CITIES =
 const civilWar = () => yearNow() >= 1861 && yearNow() <= 1865;
 const inConfederacy = () => state.country === "us" && civilWar() && CSA_CITIES.test(state.city || "");
 const OFFICER_1861 = [
-  ["Second Lieutenant", 105],
-  ["First Lieutenant", 108],
-  ["Captain", 118],
-  ["Major", 169],
-  ["Lieutenant Colonel", 181],
-  ["Colonel", 212],
+  [L("JOBS_SECOND_LIEUTENANT"), 105],
+  [L("JOBS_FIRST_LIEUTENANT"), 108],
+  [FL_I18N.L("JOBS_CAPTAIN"), 118],
+  [FL_I18N.L("JOBS_MAJOR"), 169],
+  [L("JOBS_LIEUTENANT_COLONEL"), 181],
+  [FL_I18N.L("JOBS_COLONEL"), 212],
 ];
 const ENLISTED_1861 = [
-  ["Private", 13],
-  ["Corporal", 14],
-  ["Sergeant", 17],
-  ["First Sergeant", 20],
-  ["Sergeant Major", 21],
+  [FL_I18N.L("JOBS_PRIVATE"), 13],
+  [FL_I18N.L("JOBS_CORPORAL"), 14],
+  [FL_I18N.L("JOBS_SERGEANT"), 17],
+  [L("MILEV_RANGERS_FIRST_SERGEANT"), 20],
+  [L("JOBS_SERGEANT_MAJOR"), 21],
 ];
 function mil1800Branches() {
   const year = yearNow();
@@ -1795,49 +1802,49 @@ function mil1800Branches() {
     return [
       {
         k: "csa",
-        name: "Confederate States Army",
+        name: L("JOBS_AND_CONFEDERATE_STATES_ARMY"),
         ico: "freelife/apple/2694-fe0f.png",
-        desc: "Serve in the Confederate army",
+        desc: L("JOBS_AND_SERVE_IN_THE_CONFEDERATE_ARMY"),
         min: year >= 1864 ? 17 : 18,
         max: year >= 1864 ? 50 : 35,
         term: 3,
-        assign: ["Infantry", "Cavalry", "Artillery"],
+        assign: [FL_I18N.L("JOBS_AND_INFANTRY"), FL_I18N.L("JOBS_AND_CAVALRY"), FL_I18N.L("JOBS_AND_ARTILLERY")],
         en: [
-          ["Private", year >= 1864 ? 18 : 11],
-          ["Corporal", 13],
-          ["Sergeant", 17],
-          ["First Sergeant", 20],
-          ["Sergeant Major", 21],
+          [FL_I18N.L("JOBS_PRIVATE"), year >= 1864 ? 18 : 11],
+          [FL_I18N.L("JOBS_CORPORAL"), 13],
+          [FL_I18N.L("JOBS_SERGEANT"), 17],
+          [L("MILEV_RANGERS_FIRST_SERGEANT"), 20],
+          [L("JOBS_SERGEANT_MAJOR"), 21],
         ],
         off: [
-          ["Second Lieutenant", 80],
-          ["First Lieutenant", 90],
-          ["Captain", 130],
-          ["Major", 150],
-          ["Lieutenant Colonel", 170],
-          ["Colonel", 195],
+          [L("JOBS_SECOND_LIEUTENANT"), 80],
+          [L("JOBS_FIRST_LIEUTENANT"), 90],
+          [FL_I18N.L("JOBS_CAPTAIN"), 130],
+          [FL_I18N.L("JOBS_MAJOR"), 150],
+          [L("JOBS_LIEUTENANT_COLONEL"), 170],
+          [FL_I18N.L("JOBS_COLONEL"), 195],
         ],
       },
       {
         k: "csn",
-        name: "Confederate States Navy",
+        name: L("JOBS_AND_CONFEDERATE_STATES_NAVY"),
         ico: "emoji/2693.png",
-        desc: "Run the Union blockade at sea",
+        desc: L("JOBS_AND_RUN_THE_UNION_BLOCKADE_AT"),
         min: 18,
         max: 45,
         term: 3,
-        assign: ["Deck"],
+        assign: [FL_I18N.L("JOBS_AND_DECK")],
         en: [
-          ["Landsman", 12],
-          ["Ordinary Seaman", 14],
-          ["Seaman", 18],
-          ["Boatswain's Mate", 25],
+          [FL_I18N.L("JOBS_AND_LANDSMAN"), 12],
+          [L("JOBS_AND_ORDINARY_SEAMAN"), 14],
+          [FL_I18N.L("JOBS_SEAMAN"), 18],
+          [L("JOBS_AND_BOATSWAIN_S_MATE"), 25],
         ],
         off: [
-          ["Midshipman", 40],
-          ["Lieutenant", 125],
-          ["Commander", 175],
-          ["Captain", 290],
+          [FL_I18N.L("JOBS_AND_MIDSHIPMAN"), 40],
+          [FL_I18N.L("JOBS_LIEUTENANT"), 125],
+          [FL_I18N.L("JOBS_COMMANDER"), 175],
+          [FL_I18N.L("JOBS_CAPTAIN"), 290],
         ],
       },
     ];
@@ -1845,99 +1852,99 @@ function mil1800Branches() {
   return [
     {
       k: "army",
-      name: civil ? "Union Army" : "United States Army",
+      name: civil ? L("JOBS_AND_UNION_ARMY") : L("JOBS_AND_UNITED_STATES_ARMY"),
       ico: year < 1880 ? "mil1800/army-1778.png" : "mil1800/army-seal.png",
       min: 18,
       max: civil ? 45 : 35,
       term: civil ? 3 : 5,
       desc: civil
-        ? "Join a volunteer regiment and fight for the Union"
+        ? L("JOBS_AND_JOIN_A_VOLUNTEER_REGIMENT_AND")
         : year >= 1866
-          ? "Garrison the western frontier"
-          : "Defend the nation",
-      assign: ["Infantry", year < 1855 ? "Dragoons" : "Cavalry", "Artillery"],
+          ? L("JOBS_AND_GARRISON_THE_WESTERN_FRONTIER")
+          : L("JOBS_AND_DEFEND_THE_NATION"),
+      assign: [FL_I18N.L("JOBS_AND_INFANTRY"), year < 1855 ? FL_I18N.L("JOBS_AND_DRAGOONS") : FL_I18N.L("JOBS_AND_CAVALRY"), FL_I18N.L("JOBS_AND_ARTILLERY")],
       en: ENLISTED_1861,
       off: OFFICER_1861,
     },
     {
       k: "navy",
-      name: "United States Navy",
+      name: L("JOBS_AND_UNITED_STATES_NAVY"),
       ico: "mil1800/navy-1879.png",
       min: 18,
       max: 35,
       boy: year >= 1875,
       term: 3,
-      desc: year >= 1870 ? "Serve aboard steam and sail warships" : "Sail aboard the nation's warships",
-      assign: year >= 1870 ? ["Deck", "Engine room"] : ["Deck"],
+      desc: year >= 1870 ? L("JOBS_AND_SERVE_ABOARD_STEAM_AND_SAIL") : L("JOBS_AND_SAIL_ABOARD_THE_NATION_S"),
+      assign: year >= 1870 ? [FL_I18N.L("JOBS_AND_DECK"), L("JOBS_AND_ENGINE_ROOM")] : [FL_I18N.L("JOBS_AND_DECK")],
       en: [
-        ["Landsman", 12],
-        ["Ordinary Seaman", 14],
-        ["Seaman", 18],
-        ["Boatswain's Mate", 25],
-        [year >= 1893 ? "Chief Boatswain's Mate" : "Master-at-Arms", year >= 1893 ? 40 : 30],
+        [FL_I18N.L("JOBS_AND_LANDSMAN"), 12],
+        [L("JOBS_AND_ORDINARY_SEAMAN"), 14],
+        [FL_I18N.L("JOBS_SEAMAN"), 18],
+        [L("JOBS_AND_BOATSWAIN_S_MATE"), 25],
+        [year >= 1893 ? L("JOBS_AND_CHIEF_BOATSWAIN_S_MATE") : "Master-at-Arms", year >= 1893 ? 40 : 30],
       ],
       eng: [
-        ["Coal Heaver", 22],
-        ["Fireman Second Class", 30],
-        ["Fireman First Class", 35],
-        ["Water Tender", 38],
-        ["Machinist", 70],
+        [L("JOBS_AND_COAL_HEAVER"), 22],
+        [L("JOBS_AND_FIREMAN_SECOND_CLASS"), 30],
+        [L("JOBS_AND_FIREMAN_FIRST_CLASS"), 35],
+        [L("JOBS_AND_WATER_TENDER"), 38],
+        [FL_I18N.L("JOBS_AND_MACHINIST"), 70],
       ],
       off: [
-        ["Midshipman", 40],
-        year >= 1862 ? ["Ensign", 100] : ["Passed Midshipman", 62],
-        ["Lieutenant", 150],
-        ...(year >= 1862 ? [["Lieutenant Commander", 200]] : []),
-        ["Commander", 230],
-        ["Captain", 290],
+        [FL_I18N.L("JOBS_AND_MIDSHIPMAN"), 40],
+        year >= 1862 ? [FL_I18N.L("JOBS_ENSIGN"), 100] : [L("JOBS_AND_PASSED_MIDSHIPMAN"), 62],
+        [FL_I18N.L("JOBS_LIEUTENANT"), 150],
+        ...(year >= 1862 ? [[L("JOBS_LIEUTENANT_COMMANDER"), 200]] : []),
+        [FL_I18N.L("JOBS_COMMANDER"), 230],
+        [FL_I18N.L("JOBS_CAPTAIN"), 290],
       ],
     },
     {
       k: "marines",
-      name: "United States Marine Corps",
+      name: L("JOBS_AND_UNITED_STATES_MARINE_CORPS"),
       ico: year >= 1868 ? "mil1800/marines-1868.png?v=2" : "mil1800/marines-early.png",
-      desc: "Serve ashore and afloat",
+      desc: L("JOBS_AND_SERVE_ASHORE_AND_AFLOAT"),
       min: 18,
       max: 35,
       term: 4,
-      assign: ["Ship's detachment", "Navy yard guard"],
+      assign: [L("JOBS_AND_SHIP_S_DETACHMENT"), L("JOBS_AND_NAVY_YARD_GUARD")],
       en: ENLISTED_1861,
       off: OFFICER_1861,
     },
     {
       k: "revenue",
-      name: year >= 1894 ? "Revenue Cutter Service" : "Revenue Marine",
+      name: year >= 1894 ? L("JOBS_AND_REVENUE_CUTTER_SERVICE") : L("JOBS_AND_REVENUE_MARINE"),
       ico: year < 1867 ? "mil1800/revenue-1799.png" : "mil1800/revenue-1867.png",
-      desc: "Chase smugglers and enforce customs laws at sea",
+      desc: L("JOBS_AND_CHASE_SMUGGLERS_AND_ENFORCE_CUSTOMS"),
       min: 18,
       max: 40,
       term: 3,
-      assign: ["Cutter crew"],
+      assign: [L("JOBS_AND_CUTTER_CREW")],
       en: [
-        ["Ordinary Seaman", 16],
-        ["Seaman", 20],
-        ["Coxswain", 25],
-        ["Boatswain's Mate", 30],
+        [L("JOBS_AND_ORDINARY_SEAMAN"), 16],
+        [FL_I18N.L("JOBS_SEAMAN"), 20],
+        [FL_I18N.L("JOBS_AND_COXSWAIN"), 25],
+        [L("JOBS_AND_BOATSWAIN_S_MATE"), 30],
       ],
       off: [
-        ["Third Lieutenant", 60],
-        ["Second Lieutenant", 70],
-        ["First Lieutenant", 85],
-        ["Captain", 135],
+        [L("JOBS_AND_THIRD_LIEUTENANT"), 60],
+        [L("JOBS_SECOND_LIEUTENANT"), 70],
+        [L("JOBS_FIRST_LIEUTENANT"), 85],
+        [FL_I18N.L("JOBS_CAPTAIN"), 135],
       ],
     },
   ];
 }
 function mil1800Ladder(branch, officer, engine, navy) {
   const steps = (
-    officer ? branch.off : engine ? branch.eng : navy ? [["Apprentice Boy", 9], ...branch.en] : branch.en
+    officer ? branch.off : engine ? branch.eng : navy ? [[L("JOBS_AND_APPRENTICE_BOY"), 9], ...branch.en] : branch.en
   ).map(([title, pay]) => ({
     t: title,
     c: branch.name,
     emp: branch.name,
     pay: pay * 12,
     monthly: pay,
-    edu: officer ? "Commission" : "None",
+    edu: officer ? FL_I18N.L("JOBS_AND_COMMISSION") : FL_I18N.L("JOBS_NONE"),
     old: true,
     img: branch.ico,
     mil1800: branch.k,
@@ -1951,40 +1958,40 @@ function mil1800Ladder(branch, officer, engine, navy) {
 const ordinalN = (num) =>
   num + (num % 100 >= 11 && num % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][num % 10] || "th");
 function mil1800Unit(branch, kind) {
-  const company = `Company ${"ABCDEFGHIK"[rint(0, 9)]}`;
+  const company = FL_I18N.L("JOBS_AND_COMPANY", { VALUE: FL_I18N.L("JOBS_AND_ABCDEFGHIK")[rint(0, 9)] });
   const regiment = ordinalN(rint(1, 40));
   const ship = pickR([
-    "Constitution",
-    "Hartford",
-    "Kearsarge",
-    "Brooklyn",
-    "Lancaster",
-    "Monongahela",
-    "Olympia",
-    "Raleigh",
-    "Wabash",
-    "Susquehanna",
+    FL_I18N.L("JOBS_AND_CONSTITUTION"),
+    FL_I18N.L("JOBS_AND_HARTFORD"),
+    FL_I18N.L("JOBS_AND_KEARSARGE"),
+    FL_I18N.L("JOBS_AND_BROOKLYN"),
+    FL_I18N.L("JOBS_AND_LANCASTER"),
+    FL_I18N.L("JOBS_AND_MONONGAHELA"),
+    FL_I18N.L("JOBS_AND_OLYMPIA"),
+    FL_I18N.L("JOBS_AND_RALEIGH"),
+    FL_I18N.L("JOBS_AND_WABASH"),
+    FL_I18N.L("JOBS_AND_SUSQUEHANNA"),
   ]);
   if (branch.k === "army") {
     if (civilWar()) {
-      return `${company}, ${regiment} Volunteer ${kind}`;
+      return FL_I18N.L("JOBS_AND_VOLUNTEER", { COMPANY: company, REGIMENT: regiment, KIND: kind });
     } else {
       return `${company}, ${regiment} U.S. ${kind}`;
     }
   } else if (branch.k === "csa") {
-    return `${company}, ${regiment} Confederate ${kind}`;
+    return FL_I18N.L("JOBS_AND_CONFEDERATE", { COMPANY: company, REGIMENT: regiment, KIND: kind });
   } else if (branch.k === "navy") {
-    return `USS ${ship}`;
+    return FL_I18N.L("JOBS_AND_USS", { SHIP: ship });
   } else if (branch.k === "csn") {
-    return `CSS ${pickR(["Alabama", "Virginia", "Shenandoah", "Florida", "Tennessee"])}`;
+    return FL_I18N.L("JOBS_AND_CSS", { PICK_R: pickR([FL_I18N.L("JOBS_AND_ALABAMA"), FL_I18N.L("JOBS_AND_VIRGINIA"), FL_I18N.L("JOBS_AND_SHENANDOAH"), FL_I18N.L("JOBS_AND_FLORIDA"), FL_I18N.L("JOBS_AND_TENNESSEE")]) });
   } else if (branch.k === "marines") {
     if (kind === "Navy yard guard") {
-      return `Marine Barracks, ${pickR(["Brooklyn", "Philadelphia", "Boston", "Norfolk", "Washington"])} Navy Yard`;
+      return L("JOBS_AND_MARINE_BARRACKS_NAVY_YARD", { PICK_R: pickR([FL_I18N.L("JOBS_AND_BROOKLYN"), FL_I18N.L("JOBS_AND_PHILADELPHIA"), FL_I18N.L("JOBS_AND_BOSTON"), FL_I18N.L("JOBS_AND_NORFOLK"), FL_I18N.L("JOBS_AND_WASHINGTON")]) });
     } else {
-      return `Marine Detachment, USS ${ship}`;
+      return L("JOBS_AND_MARINE_DETACHMENT_USS", { SHIP: ship });
     }
   } else {
-    return `Revenue Cutter ${pickR(["Harriet Lane", "Gallatin", "Hudson", "McCulloch", "Manning", "Bear", "Rush", "Corwin"])}`;
+    return L("JOBS_AND_REVENUE_CUTTER", { PICK_R: pickR([L("JOBS_AND_HARRIET_LANE"), FL_I18N.L("JOBS_AND_GALLATIN"), FL_I18N.L("JOBS_AND_HUDSON"), "McCulloch", FL_I18N.L("JOBS_AND_MANNING"), FL_I18N.L("JOBS_AND_BEAR"), FL_I18N.L("JOBS_AND_RUSH"), FL_I18N.L("JOBS_AND_CORWIN")]) });
   }
 }
 function mil1800Join(branch, officer, unit, navy, drafted) {
@@ -2002,23 +2009,23 @@ function mil1800Join(branch, officer, unit, navy, drafted) {
       };
       state.respect = clamp((state.respect ?? 40) + 3);
       say(
-        `I ${drafted ? "was drafted into" : "swore the oath and joined"} the ${branch.name} as ${/^[AEIOU]/.test(step.t) ? "an" : "a"} ${step.t} for ${usd(step.monthly)} a month. My enlistment runs ${branch.term} years.`,
+        L("JOBS_AND_I_THE_AS_FOR_A", { VALUE: drafted ? L("JOBS_AND_WAS_DRAFTED_INTO") : L("JOBS_AND_SWORE_THE_OATH_AND_JOINED"), NAME: branch.name, VALUE_2: /^[AEIOU]/.test(step.t) ? "an" : "a", T: step.t, USD: usd(step.monthly), TERM: branch.term }),
       );
     }
   };
   if (state.job && !state.job.mil1800 && !drafted) {
     return iosConfirm(
-      "Confirm",
-      `Joining the ${branch.name} means leaving your job as ${state.job.t}. Continue?`,
+      FL_I18N.L("JOBS_AND_CONFIRM"),
+      L("JOBS_AND_JOINING_THE_MEANS_LEAVING_YOUR", { NAME: branch.name, T: state.job.t }),
       () => {
-        say(`I quit my job as ${state.job.t}.`);
+        say(L("JOBS_AND_I_QUIT_MY_JOB_AS", { T: state.job.t }));
         state.job = null;
         finish();
       },
     );
   }
   if (state.job && drafted) {
-    say(`I had to leave my job as ${state.job.t}.`);
+    say(L("JOBS_AND_I_HAD_TO_LEAVE_MY", { T: state.job.t }));
     state.job = null;
   }
   finish();
@@ -2027,14 +2034,14 @@ function mil1800Recruit(branch) {
   const city = state.city || (COUNTRIES[state.country] || [, "town"])[1];
   const go = (officer) => {
     if (PG() !== "m") {
-      return notice("Turned away", `The ${branch.name} only enlists men in ${yearNow()}.`, null, true);
+      return notice(L("JOBS_AND_TURNED_AWAY"), L("JOBS_AND_THE_ONLY_ENLISTS_MEN_IN", { NAME: branch.name, YEAR_NOW: yearNow() }), null, true);
     }
     let navy = false;
     if (state.age < branch.min) {
       if (!branch.boy || !!officer || !(state.age >= 14)) {
         return notice(
-          "Too young",
-          `The ${branch.name} won't take recruits younger than ${branch.min}.`,
+          L("JOBS_AND_TOO_YOUNG_2"),
+          L("JOBS_AND_THE_WON_T_TAKE_RECRUITS", { NAME: branch.name, MIN: branch.min }),
           null,
           true,
         );
@@ -2042,95 +2049,95 @@ function mil1800Recruit(branch) {
       navy = true;
     }
     if (state.age > branch.max) {
-      return notice("Too old", `The ${branch.name} doesn't enlist men older than ${branch.max}.`, null, true);
+      return notice(L("JOBS_AND_TOO_OLD"), L("JOBS_AND_THE_DOESN_T_ENLIST_MEN", { NAME: branch.name, MAX: branch.max }), null, true);
     }
     if (officer && !hasUni() && (!((state.respect ?? 0) >= 65) || state.famClass !== "rich")) {
       return notice(
-        "No commission",
-        `Commissions go to ${/navy|csn/.test(branch.k) ? "Naval Academy" : "West Point"} graduates, university men, or gentlemen with powerful friends. You need a university degree or high standing.`,
+        L("JOBS_AND_NO_COMMISSION"),
+        L("JOBS_AND_COMMISSIONS_GO_TO_GRADUATES_UNIVERSITY", { VALUE: /navy|csn/.test(branch.k) ? L("JOBS_AND_NAVAL_ACADEMY") : L("JOBS_AND_WEST_POINT") }),
         null,
         true,
       );
     }
-    say(`I went to a recruiting office in ${city} to join the ${branch.name}.`);
+    say(L("JOBS_AND_I_WENT_TO_A_RECRUITING", { CITY: city, NAME: branch.name }));
     if (state.stats.Health < 40 || (state.stats.Health < 60 && chance(0.4))) {
-      say("The army surgeon examined me and found me unfit for service.");
+      say(L("JOBS_AND_THE_ARMY_SURGEON_EXAMINED_ME"));
       return notice(
-        "Failed the physical",
-        "The surgeon examined you and found you unfit for service.",
+        L("JOBS_AND_FAILED_THE_PHYSICAL"),
+        L("JOBS_AND_THE_SURGEON_EXAMINED_YOU_AND"),
         null,
         true,
-        `<table class="nt"><tr><td><b>Health:</b> ${state.stats.Health}%</td></tr></table>`,
+        `<table class="nt"><tr><td><b>${FL_I18N.L("JOBS_AND_HEALTH")}</b> ${state.stats.Health}%</td></tr></table>`,
       );
     }
     if (state.felony || (state.record || 0) > 1) {
-      say(`The ${branch.name} turned me away because of my criminal record.`);
+      say(L("JOBS_AND_THE_TURNED_ME_AWAY_BECAUSE", { NAME: branch.name }));
       return notice(
-        "Rejected",
-        "The recruiting officer refused to enlist a man with a criminal record.",
+        FL_I18N.L("LIFE_EVENTS_REJECTED"),
+        L("JOBS_AND_THE_RECRUITING_OFFICER_REFUSED_TO"),
         null,
         true,
       );
     }
     if ((state.respect ?? 40) < 15 && chance(0.5)) {
-      say("The recruiter had heard about my reputation and turned me away.");
+      say(L("JOBS_AND_THE_RECRUITER_HAD_HEARD_ABOUT"));
       return notice(
-        "Rejected",
-        "The recruiter had heard about your reputation and sent you away.",
+        FL_I18N.L("LIFE_EVENTS_REJECTED"),
+        L("JOBS_AND_THE_RECRUITER_HAD_HEARD_ABOUT_2"),
         null,
         true,
       );
     }
     jCard({
-      tag: "Military",
+      tag: FL_I18N.L("AVATAR_AND_MILITARY"),
       iconSrc: branch.ico,
-      title: officer ? "Commission Granted" : "Fit for Service",
+      title: officer ? L("JOBS_AND_COMMISSION_GRANTED") : L("JOBS_AND_FIT_FOR_SERVICE"),
       close: true,
       lead: officer
-        ? `Your commission in the ${branch.name} has been approved. Raise your right hand and swear the officer's oath.`
-        : `You passed the physical examination${navy ? " and will train as a naval apprentice" : ""}. Raise your right hand and swear the oath of enlistment. You'll serve for ${branch.term} years.`,
+        ? L("JOBS_AND_YOUR_COMMISSION_IN_THE_HAS", { NAME: branch.name })
+        : L("JOBS_AND_YOU_PASSED_THE_PHYSICAL_EXAMINATION", { VALUE: navy ? FL_I18N.L("JOBS_AND_AND_WILL_TRAIN_AS_A") : "", TERM: branch.term }),
       choices: [
         [
-          "Take the oath",
+          L("JOBS_AND_TAKE_THE_OATH"),
           () =>
             branch.assign.length > 1 && !officer
               ? jCard({
-                  tag: "Military",
+                  tag: FL_I18N.L("AVATAR_AND_MILITARY"),
                   iconSrc: branch.ico,
-                  title: "Assignment",
-                  lead: "Where would you like to serve?",
+                  title: FL_I18N.L("JOBS_AND_ASSIGNMENT"),
+                  lead: L("JOBS_AND_WHERE_WOULD_YOU_LIKE_TO"),
                   choices: branch.assign.map((unit) => [
-                    navy && unit === "Engine room" ? `${unit} (when older)` : unit,
-                    () => mil1800Join(branch, officer, navy && unit === "Engine room" ? "Deck" : unit, navy),
+                    navy && unit === "Engine room" ? L("JOBS_AND_WHEN_OLDER", { UNIT: unit }) : unit,
+                    () => mil1800Join(branch, officer, navy && unit === "Engine room" ? FL_I18N.L("JOBS_AND_DECK") : unit, navy),
                   ]),
                 })
               : mil1800Join(branch, officer, branch.assign[0], navy),
         ],
-        ["Walk away", () => say("I walked out of the recruiting office before taking the oath.")],
+        [L("MILEV_GREENBERETS_WALK_AWAY"), () => say(L("JOBS_AND_I_WALKED_OUT_OF_THE"))],
       ],
     });
   };
   jCard({
-    tag: "Military",
+    tag: FL_I18N.L("AVATAR_AND_MILITARY"),
     iconSrc: branch.ico,
     title: branch.name,
     close: true,
-    lead: `You visit a recruiting office in ${city} to enlist in the ${branch.name}. The recruiting sergeant asks whether you are prepared to undergo a physical examination.<br><br>What will you do?`,
+    lead: `${FL_I18N.L("JOBS_AND_YOU_VISIT_A_RECRUITING_OFFICE", { CITY: city, NAME: branch.name })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
-      ["Take the examination", () => go(false)],
+      [L("JOBS_AND_TAKE_THE_EXAMINATION"), () => go(false)],
       [
-        "Ask about military pay",
+        L("JOBS_AND_ASK_ABOUT_MILITARY_PAY"),
         () =>
           notice(
-            `${branch.name} Pay`,
-            "Monthly pay, plus food, clothing and lodging. Equipment and other deductions come out of your wages.",
+            FL_I18N.L("JOBS_AND_PAY", { NAME: branch.name }),
+            L("JOBS_AND_MONTHLY_PAY_PLUS_FOOD_CLOTHING"),
             () => mil1800Recruit(branch),
             true,
-            `<table class="nt">${[...branch.en, ...(branch.eng || []).slice(0, 2), ...branch.off.slice(0, 3)].map(([label, pay]) => `<tr><td><b>${label}:</b> ${usd(pay)} a month</td></tr>`).join("")}</table>`,
+            `<table class="nt">${[...branch.en, ...(branch.eng || []).slice(0, 2), ...branch.off.slice(0, 3)].map(([label, pay]) => `<tr><td><b>${label}:</b> ${FL_I18N.L("JOBS_AND_A_MONTH", { USD: usd(pay) })}</td></tr>`).join("")}</table>`,
           ),
       ],
-      ["Apply for a commission", () => go(true)],
-      ["Change my mind", () => say(`I changed my mind about joining the ${branch.name}.`), "gray"],
+      [L("JOBS_AND_APPLY_FOR_A_COMMISSION"), () => go(true)],
+      [L("JOBS_AND_CHANGE_MY_MIND"), () => say(L("JOBS_AND_I_CHANGED_MY_MIND_ABOUT", { NAME: branch.name })), "gray"],
     ],
   });
 }

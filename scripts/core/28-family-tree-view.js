@@ -168,7 +168,7 @@ function ftInheritAll(me, kin) {
       }
       if (rel.prof && rel.prof.milJob) {
         if (rel.prof.job === rel.prof.milJob) {
-          rel.prof.job = age >= 65 ? "Retired" : jobFor(age);
+          rel.prof.job = age >= 65 ? FL_I18N.L("FAMILY_EVENTS_RETIRED") : jobFor(age);
         }
         delete rel.prof.milJob;
       }
@@ -343,8 +343,8 @@ ftTree.addEventListener("mousemove", (ev) => {
   const isTrait = tip.startsWith('<div class="ft-tr"');
   ftTipShow(
     isTrait
-      ? `<div class="tt-tag">Passed Down</div><div class="tt-rows">${tip}</div>`
-      : `<div class="tt-tag">This Generation</div><div class="none" style="font-style:normal;color:#333;padding-top:8px">${tip}</div>`,
+      ? `<div class="tt-tag">${FL_I18N.L("FAMILY_TREE_PASSED_DOWN")}</div><div class="tt-rows">${tip}</div>`
+      : `<div class="tt-tag">${FL_I18N.L("FAMILY_TREE_THIS_GENERATION")}</div><div class="none" style="font-style:normal;color:#333;padding-top:8px">${tip}</div>`,
     ...ftTipAt(ev),
     tip,
   );
@@ -357,22 +357,20 @@ ftTree.addEventListener("mouseout", (ev) => {
 ftScroll.addEventListener("scroll", ftTipHide);
 const ftParNames = (person) =>
   person.par.length
-    ? "Inherited from " + person.par.map((who) => (who === state ? "you" : who.first)).join(" & ")
-    : "No family history: it started with them";
+    ? FL_I18N.L("FAMILY_TREE_INHERITED_FROM_3") + person.par.map((who) => (who === state ? "you" : who.first)).join(" & ")
+    : L("FAMILY_TREE_NO_FAMILY_HISTORY_IT_STARTED");
 function ftCardTip(person) {
   const conds = ftConds(person.src);
-  return `<div class="tt-tag">${conds.length ? "Hereditary Traits" : "Family Tree"}</div><div class="tt-head${person.dead ? " dead" : ""}"><span class="tt-face"></span><div><h5>${person.first} ${person.last}</h5><div class="sub">${person.title}${person.dead ? ` · died at ${person.age}` : ` · age ${person.age}`}</div></div></div><div class="tt-rows">${
-    conds.length
+  return `<div class="tt-tag">${conds.length ? L("FAMILY_TREE_HEREDITARY_TRAITS") : L("LIFE_AND_FAMILY_TREE")}</div><div class="tt-head${person.dead ? " dead" : ""}"><span class="tt-face"></span><div><h5>${person.first} ${person.last}</h5><div class="sub">${person.title}${person.dead ? FL_I18N.L("FAMILY_TREE_DIED_AT_2", { AGE: person.age }) : ` · age ${person.age}`}</div></div></div><div class="tt-rows">${conds.length
       ? conds
           .map((cond) => {
             const info = FT_COND[cond.id];
             const isActive = ftActive(person, cond);
             const hooked = ftForm(person.src, cond);
-            return `<div class="ft-tr" style="--cc:${info.col}">${ftTraitPic(person, cond, 30)}<div><b>${info.name}</b>${isActive ? "" : "<em>carrier</em>"}${hooked ? `<small>Hooked on ${hooked[0]}</small>` : ""}<small class="from">${isActive ? ftParNames(cond) : `${ftParNames(cond)} · usually shows by age ${info.onset}`}</small><small>${info.desc}</small></div></div>`;
+            return `<div class="ft-tr" style="--cc:${info.col}">${ftTraitPic(person, cond, 30)}<div><b>${info.name}</b>${isActive ? "" : "<em>carrier</em>"}${hooked ? `<small>${FL_I18N.L("FAMILY_TREE_HOOKED_ON", { HOOKED: hooked[0] })}</small>` : ""}<small class="from">${isActive ? ftParNames(cond) : L("FAMILY_TREE_USUALLY_SHOWS_BY_AGE", { FT_PAR_NAMES: ftParNames(cond), ONSET: info.onset })}</small><small>${info.desc}</small></div></div>`;
           })
           .join("")
-      : `<div class="none">${ftSpr("happy", 22)} No hereditary conditions</div>`
-  }</div><div class="tt-foot">Click for their full profile</div>`;
+      : `<div class="none">${FL_I18N.L("FAMILY_TREE_NO_HEREDITARY_CONDITIONS", { FT_SPR: ftSpr("happy", 22) })}</div>`}</div><div class="tt-foot">${FL_I18N.L("FAMILY_TREE_CLICK_FOR_THEIR_FULL_PROFILE")}</div>`;
 }
 const ftTipFace = (person) => {
   if (person.cave) {
@@ -472,67 +470,67 @@ const ftOrd = (num) =>
     3: "rd",
   }[num] || "th");
 const GT = (gen) =>
-  ["", "", "Grand", "Great-Grand", "Great-Great-Grand", "Great-Great-Great-Grand"][gen] ||
-  `${ftOrd(gen - 2)} Great-Grand`;
+  ["", "", FL_I18N.L("FAMILY_TREE_GRAND"), "Great-Grand", "Great-Great-Grand", "Great-Great-Great-Grand"][gen] ||
+  L("FAMILY_TREE_GREAT_GRAND", { FT_ORD: ftOrd(gen - 2) });
 const FT_ART = {
-  cave: ["eras/s-cave.png?v=5", "Stone Age scene", "#c8bcac"],
-  c1700: ["eras/s-victorian.png?v=5", "Gas-lit city scene", "#aeabb1"],
-  c1800: ["eras/s-western.png?v=5", "Frontier town scene", "#abafb2"],
-  c1850: ["eras/s-victorian.png?v=5", "Gas-lit city scene", "#aeabb1"],
-  c1900: ["eras/s-ww2.png?v=5", "War-torn town scene", "#7f8080"],
-  c1950: ["eras/s-suburb.png?v=5", "Post-war suburb scene", "#a5aea5"],
-  c1970: ["eras/s-seventies.png?v=5", "1970s city scene", "#b3ac9a"],
-  c2000: ["eras/s-modern.png?v=5", "Modern city scene", "#7fb0cb"],
+  cave: ["eras/s-cave.png?v=5", L("FAMILY_TREE_STONE_AGE_SCENE"), "#c8bcac"],
+  c1700: ["eras/s-victorian.png?v=5", L("FAMILY_TREE_GAS_LIT_CITY_SCENE"), "#aeabb1"],
+  c1800: ["eras/s-western.png?v=5", L("FAMILY_TREE_FRONTIER_TOWN_SCENE"), "#abafb2"],
+  c1850: ["eras/s-victorian.png?v=5", L("FAMILY_TREE_GAS_LIT_CITY_SCENE"), "#aeabb1"],
+  c1900: ["eras/s-ww2.png?v=5", L("FAMILY_TREE_WAR_TORN_TOWN_SCENE"), "#7f8080"],
+  c1950: ["eras/s-suburb.png?v=5", L("FAMILY_TREE_POST_WAR_SUBURB_SCENE"), "#a5aea5"],
+  c1970: ["eras/s-seventies.png?v=5", L("FAMILY_TREE_1970S_CITY_SCENE"), "#b3ac9a"],
+  c2000: ["eras/s-modern.png?v=5", L("FAMILY_TREE_MODERN_CITY_SCENE"), "#7fb0cb"],
 };
 const FT_ERAS = [
   {
     to: -3000,
-    name: "Stone Age · Ice Age hunter-gatherers",
+    name: L("FAMILY_TREE_STONE_AGE_ICE_AGE_HUNTER"),
     col: "#4a3f33",
     art: FT_ART.cave,
     old: 1,
   },
   {
     to: 1800,
-    name: "1700s · Age of Enlightenment",
+    name: L("FAMILY_TREE_1700S_AGE_OF_ENLIGHTENMENT"),
     col: "#6e5f48",
     art: FT_ART.c1700,
     old: 1,
   },
   {
     to: 1850,
-    name: "Early 1800s · Romantic Era",
+    name: L("FAMILY_TREE_EARLY_1800S_ROMANTIC_ERA"),
     col: "#3f3d27",
     art: FT_ART.c1800,
     old: 1,
   },
   {
     to: 1900,
-    name: "Late 1800s · Victorian Era",
+    name: L("FAMILY_TREE_LATE_1800S_VICTORIAN_ERA"),
     col: "#3a2a22",
     art: FT_ART.c1850,
   },
   {
     to: 1946,
-    name: "Early 1900s · Jazz Age & World Wars",
+    name: L("FAMILY_TREE_EARLY_1900S_JAZZ_AGE_WORLD"),
     col: "#3b352f",
     art: FT_ART.c1900,
   },
   {
     to: 1965,
-    name: "Mid-Century · Post-War America",
+    name: L("FAMILY_TREE_MID_CENTURY_POST_WAR_AMERICA"),
     col: "#5e5b57",
     art: FT_ART.c1950,
   },
   {
     to: 1997,
-    name: "1970s–90s · Disco to Dial-Up",
+    name: L("FAMILY_TREE_1970S_90S_DISCO_TO_DIAL"),
     col: "#2e1e18",
     art: FT_ART.c1970,
   },
   {
     to: 9999,
-    name: "Modern Day",
+    name: L("FAMILY_TREE_MODERN_DAY"),
     col: "#2a2f4a",
     art: FT_ART.c2000,
   },
@@ -624,7 +622,7 @@ function ftCard(person) {
   el.append(tag);
   el.insertAdjacentHTML(
     "beforeend",
-    `<b>${person.first} ${person.last}</b><span class="rl">${person.cardTitle || person.title}</span>${person.cave ? `<span class="ag">c. ${ftY(person.born)}</span>` : `<span class="ag"><img src="flags/${person.country}.png" alt="">${person.dead ? `${person.born}–${person.died}` : `Age ${person.age}`}</span>`}<span class="ft-pill">${person.dead ? '<img src="emoji/2620-fe0f.png" alt="" style="width:11px;height:11px;filter:brightness(3)">' + (person.cave ? `Died at ${person.age}` : "Deceased") : "♥ Alive"}</span>`,
+    `<b>${person.first} ${person.last}</b><span class="rl">${person.cardTitle || person.title}</span>${person.cave ? `<span class="ag">c. ${ftY(person.born)}</span>` : `<span class="ag"><img src="flags/${person.country}.png" alt="">${person.dead ? `${person.born}–${person.died}` : FL_I18N.L("MENUS_AND_AGE", { AGE: person.age })}</span>`}<span class="ft-pill">${person.dead ? '<img src="emoji/2620-fe0f.png" alt="" style="width:11px;height:11px;filter:brightness(3)">' + (person.cave ? L("FAMILY_TREE_DIED_AT", { AGE: person.age }) : FL_I18N.L("FAMILY_TREE_DECEASED")) : "♥ Alive"}</span>`,
   );
   if (conds.length) {
     conds.forEach((item) => el.classList.add("has-" + item.id));
@@ -661,7 +659,7 @@ function ftCard(person) {
     setHover(false);
   };
   const tagHtml = person.royal
-    ? `<span class="ft-tag royal"><img src="royal/crown.png" alt="">${person.royal.founder ? "FOUNDER" : person.royal.heir ? "HEIR" : "ROYAL"}</span>`
+    ? `<span class="ft-tag royal"><img src="royal/crown.png" alt="">${person.royal.founder ? FL_I18N.L("FAMILY_TREE_FOUNDER") : person.royal.heir ? FL_I18N.L("FAMILY_TREE_HEIR") : FL_I18N.L("FAMILY_TREE_ROYAL")}</span>`
     : "";
   if (person.royal && !person.famous) {
     el.insertAdjacentHTML("beforeend", tagHtml);
@@ -705,12 +703,12 @@ function ftRenderTree() {
   const family = state.family.filter((person) => relAge(person) >= 0 || person.dead);
   const dad = state.parents.find((parent) => parent.role === "Father");
   const mom = state.parents.find((parent) => parent.role === "Mother");
-  const sideName = (person) => (person === setup.gp[0] || person === setup.gp[1] ? "Paternal" : "Maternal");
+  const sideName = (person) => (person === setup.gp[0] || person === setup.gp[1] ? FL_I18N.L("FAMILY_TREE_PATERNAL") : FL_I18N.L("FAMILY_TREE_MATERNAL"));
   const pairOf = (gen) =>
     [setup.p[gen - 3], setup.m[gen - 3]].map((pair, isMom) =>
       pair.map((person) =>
         ftNode(person, `${GT(gen)}${person.g === "m" ? "father" : "mother"}`, {
-          side: isMom ? "Maternal" : "Paternal",
+          side: isMom ? FL_I18N.L("FAMILY_TREE_MATERNAL") : FL_I18N.L("FAMILY_TREE_PATERNAL"),
           gen: gen,
           cardTitle: `${gen > 3 ? ftOrd(gen - 2) + " " : ""}Great-<br>Grand${person.g === "m" ? "father" : "mother"}`,
         }),
@@ -719,31 +717,31 @@ function ftRenderTree() {
   const rows = [];
   const childK = 2 + setup.p.length;
   const labels = setup.cave;
-  const childWord = (person) => (person.g === "m" ? "Son" : "Daughter");
+  const childWord = (person) => (person.g === "m" ? FL_I18N.L("HOUSING_CARS_SON") : FL_I18N.L("HOUSING_CARS_DAUGHTER"));
   const ancestor = (person, label, alt) =>
     ftNode(person, `${label} · ${labels.clan}`, {
       cardTitle: alt || label,
     });
-  const clanElder = ancestor(labels.elder, "Clan Elder");
-  const forefather = ancestor(labels.dad, "Ancient Forefather", "Ancient<br>Forefather");
-  const foremother = ancestor(labels.mom, "Ancient Foremother", "Ancient<br>Foremother");
+  const clanElder = ancestor(labels.elder, L("FAMILY_TREE_CLAN_ELDER"));
+  const forefather = ancestor(labels.dad, L("FAMILY_TREE_ANCIENT_FOREFATHER"), `${FL_I18N.L("FAMILY_TREE_ANCIENT")}<br>${FL_I18N.L("FAMILY_TREE_FOREFATHER")}`);
+  const foremother = ancestor(labels.mom, L("FAMILY_TREE_ANCIENT_FOREMOTHER"), `${FL_I18N.L("FAMILY_TREE_ANCIENT")}<br>${FL_I18N.L("FAMILY_TREE_FOREMOTHER")}`);
   const kidNodes = labels.kids.map((kid) =>
     ancestor(
       kid,
-      kid.heir ? "Ancient Ancestor" : `Their ${childWord(kid)}`,
-      kid.heir ? "Ancient<br>Ancestor" : `Their ${childWord(kid)}`,
+      kid.heir ? L("FAMILY_TREE_ANCIENT_ANCESTOR") : FL_I18N.L("FAMILY_TREE_THEIR", { CHILD_WORD: childWord(kid) }),
+      kid.heir ? `${FL_I18N.L("FAMILY_TREE_ANCIENT")}<br>${FL_I18N.L("FAMILY_TREE_ANCESTOR")}` : FL_I18N.L("FAMILY_TREE_THEIR", { CHILD_WORD: childWord(kid) }),
     ),
   );
   rows.push({
     k: 99,
-    label: "Stone Age Ancestors",
+    label: L("FAMILY_TREE_STONE_AGE_ANCESTORS"),
     groups: [[[clanElder]], [[forefather, foremother], true], [kidNodes]],
   });
   for (let level = childK; level >= 3; level--) {
     const [left, right] = pairOf(level);
     rows.push({
       k: level,
-      label: `${GT(level)}parents`,
+      label: FL_I18N.L("FAMILY_TREE_PARENTS", { GT: GT(level) }),
       groups: [
         [left, true],
         [right, true],
@@ -751,14 +749,14 @@ function ftRenderTree() {
     });
   }
   const gpNodes = setup.gp.map((person) =>
-    ftNode(person, person.g === "m" ? "Grandfather" : "Grandmother", {
+    ftNode(person, person.g === "m" ? FL_I18N.L("FAMILY_TREE_GRANDFATHER") : FL_I18N.L("FAMILY_TREE_GRANDMOTHER"), {
       side: sideName(person),
       gen: 2,
     }),
   );
   rows.push({
     k: 2,
-    label: "Grandparents",
+    label: FL_I18N.L("RELATIONSHIPS_AND_GRANDPARENTS"),
     groups: [
       [gpNodes.slice(0, 2), true],
       [gpNodes.slice(2), true],
@@ -767,27 +765,27 @@ function ftRenderTree() {
   const auntsUncles = family.filter((rel) => rel.kind === "auntuncle");
   auntsUncles.forEach((rel, index) => (rel.ftSide ??= index % 2 ? "M" : "P"));
   const auntNode = (person) =>
-    ftNode(person, person.g === "m" ? "Uncle" : "Aunt", {
-      side: person.ftSide === "P" ? "Paternal" : "Maternal",
+    ftNode(person, person.g === "m" ? FL_I18N.L("FAMILY_TREE_UNCLE") : FL_I18N.L("FAMILY_TREE_AUNT"), {
+      side: person.ftSide === "P" ? FL_I18N.L("FAMILY_TREE_PATERNAL") : FL_I18N.L("FAMILY_TREE_MATERNAL"),
     });
   const paternalAunts = auntsUncles.filter((rel) => rel.ftSide === "P").map(auntNode);
   const maternalAunts = auntsUncles.filter((rel) => rel.ftSide === "M").map(auntNode);
   mom.maiden ??= setup.matLast;
-  const father = ftNode(dad, "Father");
-  const mother = ftNode(mom, "Mother");
+  const father = ftNode(dad, FL_I18N.L("KID_SOCIAL_FATHER"));
+  const mother = ftNode(mom, FL_I18N.L("KID_SOCIAL_MOTHER"));
   rows.push({
     k: 1,
-    label: "Parents, Aunts & Uncles",
+    label: L("FAMILY_TREE_PARENTS_AUNTS_UNCLES"),
     groups: [[paternalAunts], [[father, mother], true], [maternalAunts]],
   });
   const sibs = family.filter((rel) => rel.kind === "sibling").sort((x, y) => y.ageOffset - x.ageOffset);
   const sibNode = (person) => ftNode(person, relTitle(person));
-  const you = ftNode(state, "You");
+  const you = ftNode(state, FL_I18N.L("JOBS_AND_YOU"));
   const spouse =
     (state.spouse && !state.spouse.dead && state.spouse.look ? state.spouse : null) ||
     state.lovers.find((person) => person.main && !person.dead);
   const spouseNode = spouse
-    ? ftNode(spouse, state.spouse === spouse ? (spouse.g === "f" ? "Wife" : "Husband") : loverTitle(spouse))
+    ? ftNode(spouse, state.spouse === spouse ? (spouse.g === "f" ? FL_I18N.L("RELATIONSHIPS_AND_WIFE") : FL_I18N.L("RELATIONSHIPS_AND_HUSBAND")) : loverTitle(spouse))
     : null;
   const sibsOlder = sibs.filter((rel) => rel.ageOffset > 0).map(sibNode);
   const sibsYounger = sibs.filter((rel) => rel.ageOffset <= 0).map(sibNode);
@@ -800,14 +798,14 @@ function ftRenderTree() {
     }
   });
   const cousinNode = (rel) =>
-    ftNode(rel, "Cousin", {
-      side: rel.ftPar && rel.ftPar.ftSide === "M" ? "Maternal" : "Paternal",
+    ftNode(rel, FL_I18N.L("FAMILY_TREE_COUSIN"), {
+      side: rel.ftPar && rel.ftPar.ftSide === "M" ? FL_I18N.L("FAMILY_TREE_MATERNAL") : FL_I18N.L("FAMILY_TREE_PATERNAL"),
     });
   const cousinsPat = cousins.filter((rel) => !rel.ftPar || rel.ftPar.ftSide === "P").map(cousinNode);
   const cousinsMat = cousins.filter((rel) => rel.ftPar && rel.ftPar.ftSide === "M").map(cousinNode);
   rows.push({
     k: 0,
-    label: "Your Generation",
+    label: L("FAMILY_TREE_YOUR_GENERATION"),
     groups: [
       [cousinsPat],
       [[...sibsOlder, you]],
@@ -831,16 +829,16 @@ function ftRenderTree() {
   });
   const kids = family
     .filter((rel) => rel.kind === "child" && !rel.adoptedOut)
-    .map((person) => ftNode(person, person.g === "m" ? "Son" : "Daughter"));
+    .map((person) => ftNode(person, person.g === "m" ? FL_I18N.L("HOUSING_CARS_SON") : FL_I18N.L("HOUSING_CARS_DAUGHTER")));
   const kidRows = [
     ...kids,
-    ...nibs.map((person) => ftNode(person, person.g === "m" ? "Nephew" : "Niece")),
+    ...nibs.map((person) => ftNode(person, person.g === "m" ? FL_I18N.L("FAMILY_TREE_NEPHEW") : FL_I18N.L("FAMILY_TREE_NIECE"))),
     ...cousinKids.map((person) => ftNode(person, relTitle(person))),
   ];
   if (kidRows.length) {
     rows.push({
       k: -1,
-      label: "Next Generation",
+      label: L("FAMILY_TREE_NEXT_GENERATION"),
       groups: [[kidRows]],
     });
   }
@@ -873,7 +871,7 @@ function ftRenderTree() {
     eraEl._famous = persons.some((person) => person.famous);
     eraEl.classList.toggle("fame", eraEl._famous);
     const condIds = [...new Set(persons.flatMap((person) => ftConds(person.src).map((cond) => cond.id)))];
-    eraEl.innerHTML = `<div class="ft-label">${row.label}<i>${yearText}</i></div><div class="ft-era">${eraEl._famous ? "★ Famous Generation · " : ""}${eraEl._era.name}${condIds.map((condId) => `<span class="ft-gc" data-tip="<b>${FT_COND[condId].name}</b> shows up in this generation">${ftIco(condId)}</span>`).join("")}</div>`;
+    eraEl.innerHTML = `<div class="ft-label">${row.label}<i>${yearText}</i></div><div class="ft-era">${eraEl._famous ? FL_I18N.L("FAMILY_TREE_FAMOUS_GENERATION") : ""}${eraEl._era.name}${condIds.map((condId) => `<span class="ft-gc" data-tip="<b>${FT_COND[condId].name}</b> ${FL_I18N.L("FAMILY_TREE_SHOWS_UP_IN_THIS_GENERATION", { FT_ICO: ftIco(condId) })}</span>`).join("")}</div>`;
     const keyRow = document.createElement("div");
     keyRow.className = "ft-row";
     row.groups.forEach(([members, isCouple], wide) => {
@@ -899,7 +897,7 @@ function ftRenderTree() {
       [heirNode],
       [ancestors[0], ancestors[3]],
       true,
-      `≈ ${spanYears.toLocaleString("en-US")} generations later`,
+      L("FAMILY_TREE_GENERATIONS_LATER", { TO_LOCALE_STRING: spanYears.toLocaleString("en-US") }),
     ],
   );
   for (let level = childK; level >= 3; level--) {
@@ -940,7 +938,7 @@ function ftRenderTree() {
   const living = nodes.filter((person) => !person.dead).length;
   document.getElementById("ftLegRoyal").style.display = nodes.some((person) => person.royal) ? "" : "none";
   document.getElementById("ftSub").innerHTML =
-    `<img src="emoji/1f333.png" alt=""><span><b>${nodes.length}</b> family members · <b>${living}</b> living · the <b>${SURNAME}</b> bloodline</span>`;
+    `<img src="emoji/1f333.png" alt=""><span><b>${nodes.length}</b> ${FL_I18N.L("FAMILY_TREE_FAMILY_MEMBERS")} <b>${living}</b> ${FL_I18N.L("FAMILY_TREE_LIVING_THE")} <b>${SURNAME}</b> bloodline</span>`;
   const condRows = FT_CONDS.map((cond) => [
     cond,
     nodes.filter((node) => ftConds(node.src).some((item) => item.id === cond.id)).length,
@@ -948,7 +946,7 @@ function ftRenderTree() {
   const traitsEl = document.getElementById("ftTraits");
   delete ftTree.dataset.hl;
   traitsEl.innerHTML =
-    '<button class="key" title="What do the icons mean?">?</button><button class="glb" id="ftGlobeTraits" title="Where each trait came from"><img src="emoji/1f30e.png" alt="">Map</button><span class="lbl">Traits</span><button class="on" data-hl="">All</button>' +
+    `<button class="key" title="What do the icons mean?">?</button><button class="glb" id="ftGlobeTraits" title="Where each trait came from"><img src="emoji/1f30e.png" alt="">${FL_I18N.L("FAMILY_TREE_MAP")}</button><span class="lbl">${FL_I18N.L("GAME_HTML_TRAITS")}</span><button class="on" data-hl="">${FL_I18N.L("JOBS_AND_ALL")}</button>` +
     condRows
       .map(
         ([cond, index]) =>
@@ -960,7 +958,7 @@ function ftRenderTree() {
     .map((cond) => `<span>${ftIco(cond.id)}${cond.name}</span>`)
     .join(
       "",
-    )}</div><div class="k-row"><span>${ftIco("depression")} has it</span><span>${ftIco("depression", "carrier")} carries the genes, hasn't shown yet</span><span><i class="k-line"></i> colored line = passed from parent to child</span><span>Tap a trait above to see only its family line · hover anything for details</span></div>`;
+    )}</div><div class="k-row"><span>${FL_I18N.L("FAMILY_TREE_HAS_IT_2", { FT_ICO: ftIco("depression") })}</span><span>${FL_I18N.L("FAMILY_TREE_CARRIES_THE_GENES_HASN_T", { FT_ICO: ftIco("depression", "carrier") })}</span><span><i class="k-line"></i> colored line = passed from parent to child</span><span>${FL_I18N.L("FAMILY_TREE_TAP_A_TRAIT_ABOVE_TO")}</span></div>`;
   traitsEl.querySelector(".key").onclick = () => {
     play("choice");
     keyEl.classList.toggle("open");
@@ -1725,12 +1723,10 @@ function ftDraw() {
       const rowHtml = pathConds[idx]
         .map(
           (cond) =>
-            `<div class="ft-tr">${ftDotHTML(cond.id)}<div><b>${FT_COND[cond.id].name}</b><small>passed down from ${
-              cond.par
+            `<div class="ft-tr">${ftDotHTML(cond.id)}<div><b>${FT_COND[cond.id].name}</b><small>${FL_I18N.L("FAMILY_TREE_PASSED_DOWN_FROM_TO", { JOIN: cond.par
                 .filter((id) => srcIds.includes(id))
                 .map((person) => person.first)
-                .join(" & ") || pairNames
-            } to ${groupB[idx].first}</small></div></div>`,
+                .join(" & ") || pairNames, FIRST: groupB[idx].first })}</small></div></div>`,
         )
         .join("");
       svg.insertAdjacentHTML(
@@ -1784,48 +1780,48 @@ function ftFacts(person) {
   const spouseName = person.src.spouseOf ? `${person.src.spouseOf.first} ${person.src.spouseOf.last}` : null;
   const cave = person.cave;
   const rows = [
-    ["Relation", person.title + (person.side ? ` (${person.side.toLowerCase()} side)` : "")],
+    [FL_I18N.L("LIFE_AND_RELATION"), person.title + (person.side ? ` (${person.side.toLowerCase()} side)` : "")],
     person.royal
-      ? ["Royal title", person.royal.title + (person.royal.founder ? " · founder of the dynasty" : "")]
+      ? [L("FAMILY_TREE_ROYAL_TITLE"), person.royal.title + (person.royal.founder ? FL_I18N.L("FAMILY_TREE_FOUNDER_OF_THE_DYNASTY") : "")]
       : null,
-    person.royal ? ["Fortune", ftWorth(person)] : null,
-    ["Born", cave ? `c. ${ftY(person.born)}` : `${info.month} ${info.day}, ${person.born}`],
-    ["Birthplace", cave ? info.city[0].toUpperCase() + info.city.slice(1) : flag + place],
+    person.royal ? [FL_I18N.L("FAMILY_TREE_FORTUNE"), ftWorth(person)] : null,
+    [FL_I18N.L("MINING_AND_BORN"), cave ? `c. ${ftY(person.born)}` : `${info.month} ${info.day}, ${person.born}`],
+    [FL_I18N.L("FAMILY_TREE_BIRTHPLACE"), cave ? info.city[0].toUpperCase() + info.city.slice(1) : flag + place],
     person.dead
-      ? ["Died", `${cave ? "c. " + ftY(person.died) : person.died} at age ${person.age}`]
-      : ["Age", `${person.age} years old`],
-    person.dead ? ["Cause of death", info.cause[0].toUpperCase() + info.cause.slice(1)] : null,
-    ["Occupation", info.job],
-    famous ? ["Known for", `${famous.t} (${famous.year})`] : null,
-    person.src.maiden && person.g === "f" ? ["Maiden name", person.src.maiden] : null,
-    spouseName ? ["Spouse", spouseName] : null,
-    ["Children", info.kids],
-    ["Height", info.height],
+      ? [FL_I18N.L("FAMILY_TREE_DIED"), L("FAMILY_TREE_AT_AGE", { VALUE: cave ? "c. " + ftY(person.died) : person.died, AGE: person.age })]
+      : [FL_I18N.L("GAME_HTML_AGE"), L("FAMILY_TREE_YEARS_OLD", { AGE: person.age })],
+    person.dead ? [L("FAMILY_TREE_CAUSE_OF_DEATH"), info.cause[0].toUpperCase() + info.cause.slice(1)] : null,
+    [FL_I18N.L("GAME_HTML_OCCUPATION"), info.job],
+    famous ? [L("MINING_AND_KNOWN_FOR"), `${famous.t} (${famous.year})`] : null,
+    person.src.maiden && person.g === "f" ? [L("FAMILY_TREE_MAIDEN_NAME"), person.src.maiden] : null,
+    spouseName ? [FL_I18N.L("FAMILY_TREE_SPOUSE"), spouseName] : null,
+    [FL_I18N.L("RELATIONSHIPS_AND_CHILDREN"), info.kids],
+    [FL_I18N.L("FAMILY_TREE_HEIGHT"), info.height],
     person.src.movedTo
-      ? ["Emigrated", `${ftCountryName(person.country)} → ${ftCountryName(person.src.movedTo)}`]
+      ? [FL_I18N.L("FAMILY_TREE_EMIGRATED"), `${ftCountryName(person.country)} → ${ftCountryName(person.src.movedTo)}`]
       : null,
     mil
       ? [
-          "Military",
-          `${mil.rank}, ${mil.branch} · ${mil.active ? `Active duty (${mil.y}–present)` : `${mil.war ? ftCap(mil.war.replace(/^the /, "")) : "Peacetime"} (${mil.y}${mil.years > 1 ? "–" + (mil.y + mil.years - 1) : ""})`}`,
+          FL_I18N.L("AVATAR_AND_MILITARY"),
+          `${mil.rank}, ${mil.branch} · ${mil.active ? L("FAMILY_TREE_ACTIVE_DUTY_PRESENT", { Y: mil.y }) : `${mil.war ? ftCap(mil.war.replace(/^the /, "")) : FL_I18N.L("FAMILY_TREE_PEACETIME")} (${mil.y}${mil.years > 1 ? "–" + (mil.y + mil.years - 1) : ""})`}`,
         ]
       : null,
-    mil && mil.hero ? ["Honors", `War hero, awarded ${mil.hero}`] : null,
+    mil && mil.hero ? [FL_I18N.L("FAMILY_TREE_HONORS"), L("FAMILY_TREE_WAR_HERO_AWARDED", { HERO: mil.hero })] : null,
     mil && mil.scar
-      ? ["Battle scar", mil.war ? `From ${mil.war.replace(/^the /, "")}` : "From a training accident"]
+      ? [L("FAMILY_TREE_BATTLE_SCAR"), mil.war ? FL_I18N.L("FAMILY_TREE_FROM", { REPLACE: mil.war.replace(/^the /, "") }) : L("FAMILY_TREE_FROM_A_TRAINING_ACCIDENT")]
       : null,
   ].filter(Boolean);
   const caveInfo = cave && state.ft.cave;
   const caveLine = cave
-    ? `${person.first} of the ${caveInfo.clan} was born around ${ftY(person.born)} in ${info.city}, during the last Ice Age, when woolly mammoths and cave lions still roamed. ${person.age < 14 ? `Like many children of the Stone Age, ${pron.he} never grew up: ${pron.he} died of ${info.cause} at just ${person.age === 0 ? "a few months" : person.age}${person.age === 1 ? " year" : person.age ? " years" : ""} old.` : `${pron.He} spent ${pron.his} life as ${ftAn(info.job.toLowerCase())} and was remembered as ${info.traits[0].toLowerCase()} and ${info.traits[1].toLowerCase()}. ${pron.He} died of ${info.cause} at ${person.age}.`}${person.src.heir ? ` ${pron.He} survived the Ice Age to have children of ${pron.his} own, and every ${SURNAME} alive today descends from ${pron.him}.` : ""}`
+    ? L("FAMILY_TREE_OF_THE_WAS_BORN_AROUND", { FIRST: person.first, CLAN: caveInfo.clan, FT_Y: ftY(person.born), CITY: info.city, VALUE: person.age < 14 ? L("FAMILY_TREE_LIKE_MANY_CHILDREN_OF_THE", { HE: pron.he, HE_2: pron.he, CAUSE: info.cause, VALUE: person.age === 0 ? L("FAMILY_TREE_A_FEW_MONTHS") : person.age, VALUE_2: person.age === 1 ? " year" : person.age ? " years" : "" }) : L("FAMILY_TREE_SPENT_LIFE_AS_AND_WAS", { HE: pron.He, HIS: pron.his, FT_AN: ftAn(info.job.toLowerCase()), TO_LOWER_CASE: info.traits[0].toLowerCase(), TO_LOWER_CASE_2: info.traits[1].toLowerCase(), HE_2: pron.He, CAUSE: info.cause, AGE: person.age }), VALUE_2: person.src.heir ? FL_I18N.L("FAMILY_TREE_SURVIVED_THE_ICE_AGE_TO", { HE: pron.He, HIS: pron.his, SURNAME: SURNAME, HIM: pron.him }) : "" })
     : person.you
-      ? "This is you! " +
+      ? FL_I18N.L("FAMILY_TREE_THIS_IS_YOU") +
         (state.age < 18
-          ? "Your story is just getting started."
-          : "The latest chapter of the " + SURNAME + " story is still being written.")
+          ? L("FAMILY_TREE_YOUR_STORY_IS_JUST_GETTING")
+          : FL_I18N.L("FAMILY_TREE_THE_LATEST_CHAPTER_OF_THE") + SURNAME + FL_I18N.L("FAMILY_TREE_STORY_IS_STILL_BEING_WRITTEN"))
       : person.src.past
         ? ftPastBio(person, pron, info)
-        : `${person.first} was born in ${info.city} in ${person.born}. ${person.age >= 18 ? `${pron.He} worked as ${ftAn(info.job.replace("Retired ", "").toLowerCase())}${spouseName ? ` and married ${spouseName}` : ""}${info.kids ? `, raising ${info.kids} ${info.kids === 1 ? "child" : "children"}` : ""}. ` : ""}The family remembers ${pron.him} as ${info.traits[0].toLowerCase()} and ${info.traits[1].toLowerCase()}. ${person.dead ? `${pron.He} passed away in ${person.died} from ${info.cause}, aged ${person.age}.` : person.src.movedTo ? "" : `${pron.He} is still alive today at ${person.age}.`}${person.src.movedTo ? ` ${pron.He} left ${ftCountryName(person.country)} for a new life in ${ftCountryName(person.src.movedTo)}.` : ""}`;
+        : L("FAMILY_TREE_WAS_BORN_IN_IN_THE", { FIRST: person.first, CITY: info.city, BORN: person.born, VALUE: person.age >= 18 ? FL_I18N.L("FAMILY_TREE_WORKED_AS", { HE: pron.He, FT_AN: ftAn(info.job.replace("Retired ", "").toLowerCase()), VALUE: spouseName ? FL_I18N.L("FAMILY_TREE_AND_MARRIED", { SPOUSE_NAME: spouseName }) : "", VALUE_2: info.kids ? `, raising ${info.kids} ${info.kids === 1 ? "child" : "children"}` : "" }) : "", HIM: pron.him, TO_LOWER_CASE: info.traits[0].toLowerCase(), TO_LOWER_CASE_2: info.traits[1].toLowerCase(), VALUE_2: person.dead ? L("FAMILY_TREE_PASSED_AWAY_IN_FROM_AGED", { HE: pron.He, DIED: person.died, CAUSE: info.cause, AGE: person.age }) : person.src.movedTo ? "" : L("FAMILY_TREE_IS_STILL_ALIVE_TODAY_AT", { HE: pron.He, AGE: person.age }), VALUE_3: person.src.movedTo ? FL_I18N.L("FAMILY_TREE_LEFT_FOR_A_NEW_LIFE", { HE: pron.He, FT_COUNTRY_NAME: ftCountryName(person.country), FT_COUNTRY_NAME_2: ftCountryName(person.src.movedTo) }) : "" });
   const pack = person.src.pack;
   const packText = (idx) => ftPackText(person.src, idx);
   const bio =
@@ -1842,8 +1838,8 @@ function ftFacts(person) {
     rows.splice(
       rows.findIndex((row) => row[0] === "Occupation") + 1,
       0,
-      ...(famous ? [] : [["Known for", `${ftCap(pack[11])} (${pack[10]})`]]),
-      ["Fame", FT_FAME_LVL[pack[9]]],
+      ...(famous ? [] : [[L("MINING_AND_KNOWN_FOR"), `${ftCap(pack[11])} (${pack[10]})`]]),
+      [FL_I18N.L("SETUP_AND_FAME"), FT_FAME_LVL[pack[9]]],
     );
   }
   return {
@@ -1860,11 +1856,11 @@ function ftPastBio(person, pron, info) {
   const past = person.src.past;
   const jobLine =
     past.job === "Retired"
-      ? ` ${pron.He} retired after a long career.`
+      ? FL_I18N.L("FAMILY_TREE_RETIRED_AFTER_A_LONG_CAREER", { HE: pron.He })
       : past.job && !/^(Student|Unemployed)$/.test(past.job)
-        ? ` ${pron.He} worked as ${ftAn(past.job.replace(/^Retired /, "").toLowerCase())}.`
+        ? FL_I18N.L("FAMILY_TREE_WORKED_AS_2", { HE: pron.He, FT_AN: ftAn(past.job.replace(/^Retired /, "").toLowerCase()) })
         : "";
-  return `${person.first} was born in ${past.city || info.city} in ${past.born}.${jobLine}${past.spouse ? ` ${pron.He} married ${past.spouse}.` : ""}${past.kids ? ` ${pron.He} raised ${past.kids} ${past.kids === 1 ? "child" : "children"}.` : ""}${past.story && past.story.length ? " " + past.story.map((text, idx) => ((sentence) => (/[.!?]$/.test(sentence) ? sentence : sentence + "."))(idx === 2 ? text : text.replace(new RegExp("^" + person.first.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b"), pron.He))).join(" ") : ""}${past.famous ? ` ${pron.He} was famous in ${pron.his} day.` : ""}${past.record ? ` ${pron.He} had ${past.record} run-in${past.record > 1 ? "s" : ""} with the law.` : ""}${person.dead ? ` ${pron.He} passed away in ${person.died} from ${past.cause || info.cause}, aged ${person.age}${past.worth > 0 ? `, leaving behind ${usd(past.worth)}` : ""}.` : ` ${pron.He} is still alive today at ${person.age}.`}`;
+  return L("FAMILY_TREE_WAS_BORN_IN_IN", { FIRST: person.first, CITY: past.city || info.city, BORN: past.born, JOB_LINE: jobLine, VALUE: past.spouse ? FL_I18N.L("FAMILY_TREE_MARRIED", { HE: pron.He, SPOUSE: past.spouse }) : "", VALUE_2: past.kids ? FL_I18N.L("FAMILY_TREE_RAISED", { HE: pron.He, KIDS: past.kids, VALUE: past.kids === 1 ? "child" : "children" }) : "", VALUE_3: past.story && past.story.length ? " " + past.story.map((text, idx) => ((sentence) => (/[.!?]$/.test(sentence) ? sentence : sentence + "."))(idx === 2 ? text : text.replace(new RegExp("^" + person.first.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b"), pron.He))).join(" ") : "", VALUE_4: past.famous ? FL_I18N.L("FAMILY_TREE_WAS_FAMOUS_IN_DAY", { HE: pron.He, HIS: pron.his }) : "", VALUE_5: past.record ? FL_I18N.L("FAMILY_TREE_HAD_RUN_IN_WITH_THE", { HE: pron.He, RECORD: past.record, VALUE: past.record > 1 ? "s" : "" }) : "", VALUE_6: person.dead ? FL_I18N.L("FAMILY_TREE_PASSED_AWAY_IN_FROM_AGED_2", { HE: pron.He, DIED: person.died, CAUSE: past.cause || info.cause, AGE: person.age, L: past.worth > 0 ? L("FAMILY_TREE_LEAVING_BEHIND", { USD: usd(past.worth) }) : "" }) : FL_I18N.L("FAMILY_TREE_IS_STILL_ALIVE_TODAY_AT_2", { HE: pron.He, AGE: person.age }) });
 }
 function ftDetail(person) {
   const {
@@ -1877,20 +1873,21 @@ function ftDetail(person) {
     spouse: factsBox,
   } = ftFacts(person);
   const famousHtml = fame
-    ? `<div class="ft-fame"><div class="bar-tag">★ Famous Ancestor</div><h4><img src="emoji/${fame.ico}.png" alt="">${fame.t}</h4><div class="hl">${fame.hl}</div>\n      <div class="fbar">Fame<div><u style="width:${fame.stars * 20}%">${fame.stars * 20}%</u></div></div>${fame.story.map((para) => `<p>${para}</p>`).join("")}\n      <ul>${fame.feats.map((item) => `<li>${item}</li>`).join("")}</ul><div class="lg">${fame.legacy}</div></div>`
+    ? `<div class="ft-fame"><div class="bar-tag">${FL_I18N.L("FAMILY_TREE_FAMOUS_ANCESTOR_2")}</div><h4><img src="emoji/${fame.ico}.png" alt="">${fame.t}</h4><div class="hl">${fame.hl}</div>
+      <div class="fbar">${FL_I18N.L("SETUP_AND_FAME")}<div><u style="width:${fame.stars * 20}%">${fame.stars * 20}%</u></div></div>${fame.story.map((para) => `<p>${para}</p>`).join("")}
+      <ul>${fame.feats.map((item) => `<li>${item}</li>`).join("")}</ul><div class="lg">${fame.legacy}</div></div>`
     : "";
   const conds = ftConds(person.src);
   const endYear = ftYears(person.src)[1];
   const caveText = isCave
-    ? "The clan's shaman believed it was the work of spirits."
+    ? L("FAMILY_TREE_THE_CLAN_S_SHAMAN_BELIEVED")
     : endYear < 1900
-      ? 'Back then people called it "%s", and there was no real treatment.'
+      ? L("FAMILY_TREE_BACK_THEN_PEOPLE_CALLED_IT")
       : endYear < 1960
-        ? 'Doctors of the time called it "%s" and had little to offer.'
-        : "It was diagnosed, and treatment helped.";
+        ? L("FAMILY_TREE_DOCTORS_OF_THE_TIME_CALLED")
+        : L("FAMILY_TREE_IT_WAS_DIAGNOSED_AND_TREATMENT");
   const hereditary = !isCave && ftYears(person.src)[1] >= 1960;
-  const traitsHtml = `${
-    '<div class="ft-h">Hereditary Traits &amp; Health</div>' +
+  const traitsHtml = `${`<div class="ft-h">${FL_I18N.L("FAMILY_TREE_HEREDITARY_TRAITS")} &amp; ${FL_I18N.L("KID_EVENTS_HEALTH")}</div>` +
     (conds.length
       ? conds
           .map((cond) => {
@@ -1903,9 +1900,9 @@ function ftDetail(person) {
               .join(" &amp; ");
             const general = cond.par.length
               ? cond.general
-                ? `Inherited a general addiction risk from ${inheritedFrom}`
-                : `Inherited from ${inheritedFrom}`
-              : "No known family history: it started with them";
+                ? L("FAMILY_TREE_INHERITED_A_GENERAL_ADDICTION_RISK", { INHERITED_FROM: inheritedFrom })
+                : L("FAMILY_TREE_INHERITED_FROM", { INHERITED_FROM: inheritedFrom })
+              : L("FAMILY_TREE_NO_KNOWN_FAMILY_HISTORY_IT");
             if (info.grp === "gene") {
               return ftGeneCond(person, cond, info, pron, general, endYear);
             }
@@ -1913,13 +1910,20 @@ function ftDetail(person) {
               has && hereditary && info.treat.length
                 ? `<div class="ft-treat">${info.treat.map((treatId) => `<span>${ftSpr(FT_TREAT[treatId][1], 22)}${FT_TREAT[treatId][0]}</span>`).join("")}</div>`
                 : "";
-            return `<div class="ft-cond" style="--cc:${info.col}"><div class="h">${ftTraitPic(person, cond, 34)}<div class="hn">${info.name}${has ? "" : " <em>carrier</em>"}${hooked ? `<small>Hooked on ${hooked[0]}</small>` : ""}</div><span class="ft-herit">~${info.h}% genetic</span></div><p>${info.desc}</p><p class="m"><img src="emoji/1f9ec.png" alt="" style="width:14px;height:14px;vertical-align:-2px;margin-right:3px">${general}</p>${has ? `<p>${person.you ? "You" : pron.He} ${info.life[cond.li]}. ${caveText.replace("%s", info.old)}</p>${treatHtml}` : `<p>${person.you ? "You carry" : `${pron.He} carries`} the genes for it, but it usually shows up around age ${info.onset}${person.dead ? ` and ${pron.he} died before then` : ". It may never show up at all"}.</p>`}</div>`;
+            return `<div class="ft-cond" style="--cc:${info.col}"><div class="h">${ftTraitPic(person, cond, 34)}<div class="hn">${info.name}${has ? "" : " <em>carrier</em>"}${hooked ? `<small>${FL_I18N.L("FAMILY_TREE_HOOKED_ON", { HOOKED: hooked[0] })}</small>` : ""}</div><span class="ft-herit">~${info.h}% genetic</span></div><p>${info.desc}</p><p class="m"><img src="emoji/1f9ec.png" alt="" style="width:14px;height:14px;vertical-align:-2px;margin-right:3px">${general}</p>${has ? `<p>${person.you ? FL_I18N.L("JOBS_AND_YOU") : pron.He} ${info.life[cond.li]}. ${caveText.replace("%s", info.old)}</p>${treatHtml}` : `<p>${FL_I18N.L("FAMILY_TREE_THE_GENES_FOR_IT_BUT_2", { L: person.you ? L("FAMILY_TREE_YOU_CARRY") : `${pron.He} carries`, ONSET: info.onset, VALUE: person.dead ? FL_I18N.L("FAMILY_TREE_AND_DIED_BEFORE_THEN", { HE: pron.he }) : L("FAMILY_TREE_IT_MAY_NEVER_SHOW_UP") })}</p>`}</div>`;
           })
           .join("")
-      : `<div class="ft-bio ft-none">${ftSpr("happy", 30)}<span>No hereditary conditions. ${person.you ? "You" : pron.He} got lucky in the family lottery!</span></div>`)
-  }<button class="ft-tlink" id="ftAllTraits">See every inheritable trait &amp; ${person.you ? "your" : pron.his} genetic risk ›</button>`;
+      : `<div class="ft-bio ft-none">${ftSpr("happy", 30)}<span>${FL_I18N.L("FAMILY_TREE_NO_HEREDITARY_CONDITIONS_GOT_LUCKY", { VALUE: person.you ? "You" : pron.He })}</span></div>`)}<button class="ft-tlink" id="ftAllTraits">${FL_I18N.L("FAMILY_TREE_SEE_EVERY_INHERITABLE_TRAIT")} &amp; ${FL_I18N.L("FAMILY_TREE_GENETIC_RISK_2", { VALUE: person.you ? "your" : pron.his })}</button>`;
   ftDlg.className = "ft-dlg" + (fame ? " famous" : "");
-  ftDlg.innerHTML = `<div class="ft-top ${person.g}${person.dead ? " dead" : ""}${fame ? " famous" : ""}"><div class="ft-x" id="ftX"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div id="ftFace"></div><h3 class="ft-name" id="ftName" title="See all inheritable traits">${person.first} ${person.last}<span class="chev">›</span></h3><div class="r">${person.title}</div>\n      <div class="yrs">${isCave ? `c. ${(-person.born).toLocaleString("en-US")} – ${ftY(person.died)}` : person.dead ? `${person.born} – ${person.died}` : `${person.born} – Present`}</div></div>\n      <div class="ft-body">${famousHtml}<table><tbody>${factRows.map(([label, value]) => `<tr><td>${label}</td><td>${value}</td></tr>`).join("")}</tbody></table>\n      ${traitsHtml}\n      ${person.you ? "" : `<div class="ft-h">Personality</div><div class="ft-chips">${facts.traits.map((text) => `<span>${text}</span>`).join("")}</div>`}\n      <div class="ft-h">Life Story</div><div class="ft-bio">${topCls}</div>\n      ${person.you ? "" : `<div class="ft-h">Fun Fact</div><div class="ft-bio">${facts.fact}</div>`}\n      ${person.rel == null || person.dead || person.you ? "" : `<div class="ft-h">Relationship</div><div class="ft-bar"><u style="width:${Math.max(2, person.rel)}%"></u></div>`}</div>`;
+  ftDlg.innerHTML = `<div class="ft-top ${person.g}${person.dead ? " dead" : ""}${fame ? " famous" : ""}"><div class="ft-x" id="ftX"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div id="ftFace"></div><h3 class="ft-name" id="ftName" title="See all inheritable traits">${person.first} ${person.last}<span class="chev">›</span></h3><div class="r">${person.title}</div>
+      <div class="yrs">${isCave ? `c. ${(-person.born).toLocaleString("en-US")} – ${ftY(person.died)}` : person.dead ? `${person.born} – ${person.died}` : FL_I18N.L("FAMILY_TREE_PRESENT", { BORN: person.born })}</div></div>
+      <div class="ft-body">${famousHtml}<table><tbody>${factRows.map(([label, value]) => `<tr><td>${label}</td><td>${value}</td></tr>`).join("")}</tbody></table>
+      ${traitsHtml}
+      ${person.you ? "" : `<div class="ft-h">${FL_I18N.L("FAMILY_TREE_PERSONALITY")}</div><div class="ft-chips">${facts.traits.map((text) => `<span>${text}</span>`).join("")}</div>`}
+      <div class="ft-h">${FL_I18N.L("FAMILY_TREE_LIFE_STORY")}</div><div class="ft-bio">${topCls}</div>
+      ${person.you ? "" : `<div class="ft-h">${FL_I18N.L("FAMILY_TREE_FUN_FACT")}</div><div class="ft-bio">${facts.fact}</div>`}
+      ${person.rel == null || person.dead || person.you ? "" : `<div class="ft-h">${FL_I18N.L("WAR_AND_RELATIONSHIP")}</div><div class="ft-bar"><u style="width:${Math.max(2, person.rel)}%"></u></div>`}</div>`;
   document
     .getElementById("ftFace")
     .append(
@@ -1951,15 +1955,15 @@ window.addEventListener("resize", () => {
 // =================================================================================================
 const ftGeneHow = (person, info, year) =>
   person.cave
-    ? "The clan saw it as a sign from the spirits."
+    ? L("FAMILY_TREE_THE_CLAN_SAW_IT_AS")
     : year < 1900
-      ? `Back then people called it "${info.old}", and nobody knew it came from genes.`
+      ? L("FAMILY_TREE_BACK_THEN_PEOPLE_CALLED_IT_2", { OLD: info.old })
       : year < 1990
-        ? `Doctors of the time called it "${info.old}" and couldn't explain it.`
-        : "A DNA test confirmed it.";
+        ? L("FAMILY_TREE_DOCTORS_OF_THE_TIME_CALLED_2", { OLD: info.old })
+        : L("FAMILY_TREE_A_DNA_TEST_CONFIRMED_IT");
 function ftGeneCond(person, entry, info, pron, markup, hooked) {
   entry.li ??= rint(0, info.life.length - 1);
-  return `<div class="ft-cond" style="--cc:${info.col}"><div class="h">${ftTraitPic(person, entry, 34)}<div class="hn">${info.name}<small>Born with it</small></div><span class="ft-herit">~${info.h}% genetic</span></div><p>${info.desc}</p><p class="m"><img src="emoji/1f9ec.png" alt="" style="width:14px;height:14px;vertical-align:-2px;margin-right:3px">${markup}</p><p>${person.you ? "You" : pron.He} ${info.life[entry.li]}. ${ftGeneHow(person, info, hooked)}</p></div>`;
+  return `<div class="ft-cond" style="--cc:${info.col}"><div class="h">${ftTraitPic(person, entry, 34)}<div class="hn">${info.name}<small>${FL_I18N.L("FAMILY_TREE_BORN_WITH_IT")}</small></div><span class="ft-herit">~${info.h}% genetic</span></div><p>${info.desc}</p><p class="m"><img src="emoji/1f9ec.png" alt="" style="width:14px;height:14px;vertical-align:-2px;margin-right:3px">${markup}</p><p>${person.you ? FL_I18N.L("JOBS_AND_YOU") : pron.He} ${info.life[entry.li]}. ${ftGeneHow(person, info, hooked)}</p></div>`;
 }
 function ftTraitPic(person, cond, size) {
   const info = FT_COND[cond.id];
@@ -1996,28 +2000,28 @@ function ftTraitsView(person) {
     const active = hit && ftActive(person, hit);
     const formHit = ftForm(src, info);
     const pct = Math.round(Math.min(0.95, risk[info.id] ?? info.base) * 100);
-    const status = hit ? (active ? "Has it" : "Carrier") : "Not affected";
+    const status = hit ? (active ? L("FAMILY_TREE_HAS_IT") : FL_I18N.L("FAMILY_TREE_CARRIER")) : L("FAMILY_TREE_NOT_AFFECTED");
     return `<div class="ft-trow${hit ? " got" : ""}" style="--cc:${info.col}">${ftTraitPic(
       person,
       hit || {
         id: info.id,
       },
       38,
-    )}<div class="t"><b>${info.name}</b><small>${formHit ? `In ${pron.his} time: ${formHit[0]}` : info.desc}</small><div class="rbar"><u style="width:${Math.max(3, pct)}%"></u></div><small class="rl">${person.you ? "Your" : pron.His} genetic risk: <b>${pct}%</b> · ~${info.h}% heritable</small></div><span class="st">${status}</span></div>`;
+    )}<div class="t"><b>${info.name}</b><small>${formHit ? L("FAMILY_TREE_IN_TIME", { HIS: pron.his, FORM_HIT: formHit[0] }) : info.desc}</small><div class="rbar"><u style="width:${Math.max(3, pct)}%"></u></div><small class="rl">${FL_I18N.L("FAMILY_TREE_GENETIC_RISK_3", { VALUE: person.you ? "Your" : pron.His })} <b>${pct}%</b> · ~${info.h}% heritable</small></div><span class="st">${status}</span></div>`;
   };
   const section = (title, rows) =>
     rows.length ? `<div class="ft-h">${title}</div>${rows.map(row).join("")}` : "";
   ftDlg.querySelector(".ft-body").innerHTML =
-    `<button class="ft-back" id="ftBackProfile">‹ Back to profile</button><div class="ft-tv-head"><b>${person.you ? "Your" : `${person.first}'s`} inheritable traits</b><span>Only traits that run in families and existed during ${person.you ? "your" : pron.his} lifetime${person.cave ? " (the Ice Age)" : ` (born ${years})`}.</span></div>${section(
-      "Birth Traits",
+    `<button class="ft-back" id="ftBackProfile">${FL_I18N.L("FAMILY_TREE_BACK_TO_PROFILE")}</button><div class="ft-tv-head"><b>${FL_I18N.L("FAMILY_TREE_INHERITABLE_TRAITS", { VALUE: person.you ? "Your" : `${person.first}'s` })}</b><span>${FL_I18N.L("FAMILY_TREE_ONLY_TRAITS_THAT_RUN_IN", { VALUE: person.you ? "your" : pron.his, VALUE_2: person.cave ? FL_I18N.L("FAMILY_TREE_THE_ICE_AGE") : ` (born ${years})` })}</span></div>${section(
+      L("MENUS_AND_BIRTH_TRAITS"),
       allowed.filter((item) => item.grp === "gene"),
     )}${section(
-      "Mental Health",
+      L("SETUP_AND_MENTAL_HEALTH"),
       allowed.filter((item) => item.grp === "mind"),
     )}${section(
-      "Addictions",
+      FL_I18N.L("FAMILY_TREE_ADDICTIONS"),
       allowed.filter((item) => item.grp === "add"),
-    )}${blocked.length ? `<div class="ft-later"><b>Didn't exist yet in ${person.you ? "your" : pron.his} time:</b> ${blocked.map((item) => item.name).join(", ")}</div>` : ""}<div class="ft-later"><b>Heritability</b> = how much of the difference between people comes from genes, from twin and family studies. <b>Genetic risk</b> = ${person.you ? "your" : pron.his} odds based on which parents had it.</div>`;
+    )}${blocked.length ? `<div class="ft-later"><b>${FL_I18N.L("FAMILY_TREE_DIDN_T_EXIST_YET_IN", { VALUE: person.you ? "your" : pron.his })}</b> ${blocked.map((item) => item.name).join(", ")}</div>` : ""}<div class="ft-later"><b>${FL_I18N.L("FAMILY_TREE_HERITABILITY")}</b> = how much of the difference between people comes from genes, from twin and family studies. <b>${FL_I18N.L("FAMILY_TREE_GENETIC_RISK_4")}</b> = ${person.you ? "your" : pron.his} odds based on which parents had it.</div>`;
   document.getElementById("ftBackProfile").onclick = () => {
     play("choice");
     ftDetail(person);
@@ -2074,14 +2078,14 @@ function ftLateAncestors() {
     if (person.anc) {
       late.push([
         person,
-        person.g === "m" ? "Grandfather" : "Grandmother",
-        gen < 2 ? "Paternal" : "Maternal",
+        person.g === "m" ? FL_I18N.L("FAMILY_TREE_GRANDFATHER") : FL_I18N.L("FAMILY_TREE_GRANDMOTHER"),
+        gen < 2 ? FL_I18N.L("FAMILY_TREE_PATERNAL") : FL_I18N.L("FAMILY_TREE_MATERNAL"),
       ]);
     }
   });
   [
-    [setup.p, "Paternal"],
-    [setup.m, "Maternal"],
+    [setup.p, FL_I18N.L("FAMILY_TREE_PATERNAL")],
+    [setup.m, FL_I18N.L("FAMILY_TREE_MATERNAL")],
   ].forEach(([person, gen2]) =>
     person.forEach((kid, depth) =>
       kid.forEach((who) =>
@@ -2094,15 +2098,15 @@ function ftLateAncestors() {
     ),
   );
   late.push(
-    [cave.elder, "Clan Elder"],
-    [cave.dad, "Ancient Forefather"],
-    [cave.mom, "Ancient Foremother"],
+    [cave.elder, L("FAMILY_TREE_CLAN_ELDER")],
+    [cave.dad, L("FAMILY_TREE_ANCIENT_FOREFATHER")],
+    [cave.mom, L("FAMILY_TREE_ANCIENT_FOREMOTHER")],
     ...cave.kids.map((person) => {
       return [
         person,
         person.heir
-          ? "Ancient Ancestor"
-          : "Their " + ((label = person), label.g === "m" ? "Son" : "Daughter"),
+          ? L("FAMILY_TREE_ANCIENT_ANCESTOR")
+          : FL_I18N.L("FAMILY_TREE_THEIR_2") + ((label = person), label.g === "m" ? FL_I18N.L("HOUSING_CARS_SON") : FL_I18N.L("HOUSING_CARS_DAUGHTER")),
       ];
       var label;
     }),
@@ -2132,7 +2136,7 @@ function ftLateRows() {
     return "";
   }
   return (
-    '<div class="sec">Late Relationships</div>' +
+    `<div class="sec">${FL_I18N.L("FAMILY_TREE_LATE_RELATIONSHIPS")}</div>` +
     list
       .map(
         (item, index) =>
@@ -2141,11 +2145,11 @@ function ftLateRows() {
           ) => {
             const years = ftNow() - person.died;
             if (years <= 0) {
-              return "Died this year";
+              return L("FAMILY_TREE_DIED_THIS_YEAR");
             } else if (years === 1) {
-              return "Died 1 year ago";
+              return L("FAMILY_TREE_DIED_1_YEAR_AGO");
             } else {
-              return `Died ${person.cave ? "about " : ""}${years.toLocaleString("en-US")} years ago`;
+              return L("FAMILY_TREE_DIED_YEARS_AGO", { VALUE: person.cave ? "about " : "", TO_LOCALE_STRING: years.toLocaleString("en-US") });
             }
           })(item)}</span></div>${DOTS}</div>`,
       )
@@ -2234,7 +2238,7 @@ function ftRoyalCard(person) {
       ].filter((member) => member && member.royal)
     : [];
   const founder = ancestry.find((member) => member.royal.founder);
-  const founderName = founder ? `${founder.first} ${founder.last || SURNAME}` : "your ancestors";
+  const founderName = founder ? `${founder.first} ${founder.last || SURNAME}` : L("FAMILY_TREE_YOUR_ANCESTORS");
   const founded = founder && (founder.royal.founded ?? (dynasty && dynasty.founded));
   const items =
     ancestry
@@ -2244,17 +2248,17 @@ function ftRoyalCard(person) {
       )
       .join("") +
     (state.royal && !state.royal.abdicated
-      ? `<li${person.you ? ' class="me"' : ""}><b>${dynasty ? dynasty.nth + "." : ""}</b> ${state.first} ${SURNAME} <em>(you, the heir)</em></li>`
+      ? `<li${person.you ? ' class="me"' : ""}><b>${dynasty ? dynasty.nth + "." : ""}</b> ${state.first} ${SURNAME} <em>${FL_I18N.L("FAMILY_TREE_YOU_THE_HEIR")}</em></li>`
       : "");
   const head = royal.founder
-    ? `${person.first} founded the royal line in ${founded || "the old days"}, becoming the very first ${royWord(royal.rank, "m")} of ${royal.place}. Every ${SURNAME} royal since descends from ${pron.him}.`
+    ? L("FAMILY_TREE_FOUNDED_THE_ROYAL_LINE_IN", { FIRST: person.first, FOUNDED: founded || L("FAMILY_TREE_THE_OLD_DAYS"), ROY_WORD: royWord(royal.rank, "m"), PLACE: royal.place, SURNAME: SURNAME, HIM: pron.him })
     : royal.consort
-      ? `${person.first} married into the royal family and reigned beside ${pron.his} spouse as ${royal.title.replace(" (consort)", "")}.`
+      ? L("FAMILY_TREE_MARRIED_INTO_THE_ROYAL_FAMILY", { FIRST: person.first, HIS: pron.his, REPLACE: royal.title.replace(" (consort)", "") })
       : royal.heir
-        ? `You are next in the line that began with ${founderName}. One day the title passes to you.`
-        : `${person.first} inherited the title from ${pron.his} parent and passed it down to the next generation.`;
+        ? L("FAMILY_TREE_YOU_ARE_NEXT_IN_THE", { FOUNDER_NAME: founderName })
+        : L("FAMILY_TREE_INHERITED_THE_TITLE_FROM_PARENT", { FIRST: person.first, HIS: pron.his });
   jCard({
-    tag: "Royalty",
+    tag: FL_I18N.L("TIMBER_METALS_ROYALTY"),
     person: {
       name: `${person.first} ${person.last}`.trim(),
       look: person.look,
@@ -2263,19 +2267,19 @@ function ftRoyalCard(person) {
       mood: "happy",
     },
     iconSrc: royal.rank === "monarch" ? "royal/monarch.png" : "royal/crown.png",
-    title: "Royal History",
+    title: L("FAMILY_TREE_ROYAL_HISTORY"),
     close: true,
     lead: `${head}<ol class="ft-line">${items}</ol>`,
     rows: [
-      ["Title", royal.title],
-      ["Fortune", ftWorth(person)],
+      [FL_I18N.L("JOBS_AND_TITLE"), royal.title],
+      [FL_I18N.L("FAMILY_TREE_FORTUNE"), ftWorth(person)],
       royal.nth && !royal.consort
         ? [
-            "In the line",
+            L("FAMILY_TREE_IN_THE_LINE"),
             `${royal.nth} of ${ancestry.length + (state.royal && !state.royal.abdicated ? 1 : 0)}`,
           ]
         : null,
-      founder ? ["Dynasty founded", `${founded} by ${founderName}`] : null,
+      founder ? [L("FAMILY_TREE_DYNASTY_FOUNDED"), `${founded} by ${founderName}`] : null,
     ].filter(Boolean),
   });
 }
@@ -2290,12 +2294,11 @@ function ftPerson(person, opts = ftScreenClose) {
     : null;
   ftScreen(
     person.title.split(" · ")[0].toUpperCase(),
-    `<div class="row sm${famous ? " ft-famous" : person.royal ? " ft-royal" : ""}" data-k="prof"><i class="ftface"></i><div class="t"><b>${fullName} <em>(${person.dead ? `Died at ${person.age}` : `Age ${person.age}`})</em>${famous ? '<img src="emoji/2b50.png" alt="">' : person.royal ? '<img src="royal/crown.png" alt="">' : ""}</b>${person.rel == null || person.dead ? ftSub(subtitle || person.title) : relBar(person.rel)}</div>${DOTS}</div><div class="sec">Family History</div>${ftRow('data-k="prof"', '<img src="act/profile.png">', "Profile", ftSub(`View ${person.you ? "your" : facts.his} profile`))}${ftRow('data-k="story"', '<img src="emoji/1f4d6.png">', "Life Story", ftSub(person.dead ? `How ${facts.he} lived and died` : `${person.you ? "Your" : facts.His} story so far`))}${famous ? ftRow('data-k="fame"', '<img src="emoji/2b50.png">', "Famous History", ftSub(famous.t)) : ""}${person.royal ? ftRow('data-k="royal"', '<img src="royal/crown.png">', "Royal History", ftSub(person.royal.title)) : ""}${person.src.localFame ? ftRow('data-k="local"', `<img src="emoji/${FT_FAME_ICO[person.src.localFame.cat] || "1f3c5"}.png">`, "Local Legend", ftSub(`${FT_FAME_LVL[person.src.localFame.level]} · ${ftCap(person.src.localFame.reason)}`)) : ""}${person.src.mil ? ftRow('data-k="mil"', `<img src="mil/${person.src.mil.hero ? "medal-silverstar" : "x-combat-helmet"}.png">`, person.src.mil.hero ? "War Hero" : "Military Service", ftSub(person.src.mil.active ? `Active duty · ${person.src.mil.rank}, ${person.src.mil.branch}` : person.src.mil.war ? `${person.src.mil.hero ? "Decorated in" : "Veteran of"} ${person.src.mil.war.replace(/^the /, "")}` : `${person.src.mil.branch} veteran (peacetime)`)) : ""}${
-      person.src.pack && person.src.pack[20].length
-        ? '<div class="sec">Family Archive</div>' +
+    `<div class="row sm${famous ? " ft-famous" : person.royal ? " ft-royal" : ""}" data-k="prof"><i class="ftface"></i><div class="t"><b>${fullName} <em>(${person.dead ? L("FAMILY_TREE_DIED_AT", { AGE: person.age }) : FL_I18N.L("MENUS_AND_AGE", { AGE: person.age })})</em>${famous ? '<img src="emoji/2b50.png" alt="">' : person.royal ? '<img src="royal/crown.png" alt="">' : ""}</b>${person.rel == null || person.dead ? ftSub(subtitle || person.title) : relBar(person.rel)}</div>${DOTS}</div><div class="sec">${FL_I18N.L("FAMILY_TREE_FAMILY_HISTORY")}</div>${ftRow('data-k="prof"', '<img src="act/profile.png">', FL_I18N.L("WAR_AND_PROFILE"), ftSub(L("FAMILY_TREE_VIEW_PROFILE", { VALUE: person.you ? "your" : facts.his })))}${ftRow('data-k="story"', '<img src="emoji/1f4d6.png">', L("FAMILY_TREE_LIFE_STORY"), ftSub(person.dead ? L("FAMILY_TREE_HOW_LIVED_AND_DIED", { HE: facts.he }) : L("FAMILY_TREE_STORY_SO_FAR", { VALUE: person.you ? FL_I18N.L("FAMILY_TREE_YOUR") : facts.His })))}${famous ? ftRow('data-k="fame"', '<img src="emoji/2b50.png">', L("FAMILY_TREE_FAMOUS_HISTORY"), ftSub(famous.t)) : ""}${person.royal ? ftRow('data-k="royal"', '<img src="royal/crown.png">', L("FAMILY_TREE_ROYAL_HISTORY"), ftSub(person.royal.title)) : ""}${person.src.localFame ? ftRow('data-k="local"', `<img src="emoji/${FT_FAME_ICO[person.src.localFame.cat] || "1f3c5"}.png">`, L("FAMILY_TREE_LOCAL_LEGEND"), ftSub(`${FT_FAME_LVL[person.src.localFame.level]} · ${ftCap(person.src.localFame.reason)}`)) : ""}${person.src.mil ? ftRow('data-k="mil"', `<img src="mil/${person.src.mil.hero ? "medal-silverstar" : "x-combat-helmet"}.png">`, person.src.mil.hero ? L("FAMILY_TREE_WAR_HERO") : L("FAMILY_TREE_MILITARY_SERVICE"), ftSub(person.src.mil.active ? L("FAMILY_TREE_ACTIVE_DUTY", { RANK: person.src.mil.rank, BRANCH: person.src.mil.branch }) : person.src.mil.war ? `${person.src.mil.hero ? L("FAMILY_TREE_DECORATED_IN") : L("FAMILY_TREE_VETERAN_OF")} ${person.src.mil.war.replace(/^the /, "")}` : L("FAMILY_TREE_VETERAN_PEACETIME", { BRANCH: person.src.mil.branch }))) : ""}${person.src.pack && person.src.pack[20].length
+        ? `<div class="sec">${FL_I18N.L("FAMILY_TREE_FAMILY_ARCHIVE")}</div>` +
           person.src.pack[20]
             .map((pair, dlg) => {
-              const [iconPath, label] = FT_ARCHIVE[pair[0]] || ["1f4dc", "Record"];
+              const [iconPath, label] = FT_ARCHIVE[pair[0]] || ["1f4dc", FL_I18N.L("FAMILY_TREE_RECORD")];
               return ftRow(
                 `data-dlg="${dlg}"`,
                 `<img src="${iconPath.includes("/") ? iconPath : `emoji/${iconPath}.png`}">`,
@@ -2304,9 +2307,7 @@ function ftPerson(person, opts = ftScreenClose) {
               );
             })
             .join("")
-        : ""
-    }<div class="sec">Hereditary Traits</div>${
-      conds.length
+        : ""}<div class="sec">${FL_I18N.L("FAMILY_TREE_HEREDITARY_TRAITS")}</div>${conds.length
         ? conds
             .map((cond) => {
               const info = FT_COND[cond.id];
@@ -2317,11 +2318,11 @@ function ftPerson(person, opts = ftScreenClose) {
                 .join(" & ");
               const line = active
                 ? hooked
-                  ? `Hooked on ${hooked[0]}`
+                  ? L("FAMILY_TREE_HOOKED_ON", { HOOKED: hooked[0] })
                   : cond.par.length
-                    ? `Inherited from ${fromNames}`
-                    : "No family history"
-                : `Carrier · usually shows by age ${info.onset}`;
+                    ? L("FAMILY_TREE_INHERITED_FROM_2", { FROM_NAMES: fromNames })
+                    : L("FAMILY_TREE_NO_FAMILY_HISTORY")
+                : L("FAMILY_TREE_CARRIER_USUALLY_SHOWS_BY_AGE", { ONSET: info.onset });
               return ftRow(
                 `data-tr="${cond.id}"`,
                 ftTraitPic(person, cond, 34),
@@ -2333,11 +2334,10 @@ function ftPerson(person, opts = ftScreenClose) {
         : ftRow(
             "",
             ftSpr("happy", 34),
-            "No Hereditary Traits",
-            ftSub(`${person.you ? "You" : facts.He} got lucky in the family lottery`),
+            L("FAMILY_TREE_NO_HEREDITARY_TRAITS"),
+            ftSub(L("FAMILY_TREE_GOT_LUCKY_IN_THE_FAMILY", { VALUE: person.you ? FL_I18N.L("JOBS_AND_YOU") : facts.He })),
             "",
-          )
-    }${ftRow('data-k="all"', ftSpr("brain", 34), "All Inheritable Traits", ftSub(`Genetic risk for everything in ${person.you ? "your" : facts.his} era`))}`,
+          )}${ftRow('data-k="all"', ftSpr("brain", 34), L("FAMILY_TREE_ALL_INHERITABLE_TRAITS"), ftSub(L("FAMILY_TREE_GENETIC_RISK_FOR_EVERYTHING_IN", { VALUE: person.you ? "your" : facts.his })))}`,
     opts,
   );
   sList.querySelector("i.ftface").replaceWith(ftFaceEl(person, "face"));
@@ -2396,8 +2396,8 @@ function ftProfileCard(person) {
   ftEvCard(
     person,
     '<img src="act/profile.png">',
-    "Profile",
-    `<table class="prof"><tbody>${facts.map(([label, value]) => `<tr><td><b>${label}:</b> ${value}</td></tr>`).join("")}<tr><td><b>Hereditary Traits:</b> ${conds.length ? conds.map((cond) => FT_COND[cond.id].name).join(", ") : "None"}</td></tr></tbody></table><div class="ev-bars">${person.rel == null || person.you ? "" : ftBar("Relationship", person.rel)}${ftBar("Smarts", src.ftStats.smarts)}${ftBar("Looks", src.ftStats.looks)}${ftBar("Religiousness", src.ftStats.relig)}${ftBar("Generosity", src.ftStats.gen)}</div>`,
+    FL_I18N.L("WAR_AND_PROFILE"),
+    `<table class="prof"><tbody>${facts.map(([label, value]) => `<tr><td><b>${label}:</b> ${value}</td></tr>`).join("")}<tr><td><b>${FL_I18N.L("FAMILY_TREE_HEREDITARY_TRAITS_2")}</b> ${conds.length ? conds.map((cond) => FT_COND[cond.id].name).join(", ") : FL_I18N.L("JOBS_NONE")}</td></tr></tbody></table><div class="ev-bars">${person.rel == null || person.you ? "" : ftBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), person.rel)}${ftBar(FL_I18N.L("LIFE_EVENTS_SMARTS"), src.ftStats.smarts)}${ftBar(FL_I18N.L("LIFE_EVENTS_LOOKS"), src.ftStats.looks)}${ftBar(FL_I18N.L("HOUSING_CARS_RELIGIOUSNESS"), src.ftStats.relig)}${ftBar(FL_I18N.L("HOUSING_CARS_GENEROSITY"), src.ftStats.gen)}</div>`,
   );
 }
 function ftStoryCard(person) {
@@ -2405,8 +2405,8 @@ function ftStoryCard(person) {
   ftEvCard(
     person,
     '<img src="emoji/1f4d6.png">',
-    "Life Story",
-    `<div class="lead" style="text-align:left">${html}</div>${person.you ? "" : `<table class="prof"><tbody><tr><td><b>Personality:</b> ${facts.traits.join(", ")}</td></tr><tr><td><b>Fun Fact:</b> ${facts.fact}</td></tr></tbody></table>`}`,
+    L("FAMILY_TREE_LIFE_STORY"),
+    `<div class="lead" style="text-align:left">${html}</div>${person.you ? "" : `<table class="prof"><tbody><tr><td><b>${FL_I18N.L("FAMILY_TREE_PERSONALITY_2")}</b> ${facts.traits.join(", ")}</td></tr><tr><td><b>${FL_I18N.L("FAMILY_TREE_FUN_FACT_2")}</b> ${facts.fact}</td></tr></tbody></table>`}`,
   );
 }
 function ftFameCard(person) {
@@ -2415,7 +2415,7 @@ function ftFameCard(person) {
     person,
     `<img src="emoji/${fame.ico}.png">`,
     fame.t,
-    `<div class="ft-fame" style="margin-bottom:6px"><div class="bar-tag">★ Famous Ancestor</div><div class="hl">${fame.hl}</div><div class="fbar">Fame<div><u style="width:${fame.stars * 20}%">${fame.stars * 20}%</u></div></div>${fame.story.map((para) => `<p>${para}</p>`).join("")}<ul>${fame.feats.map((item) => `<li>${item}</li>`).join("")}</ul><div class="lg">${fame.legacy}</div></div>`,
+    `<div class="ft-fame" style="margin-bottom:6px"><div class="bar-tag">${FL_I18N.L("FAMILY_TREE_FAMOUS_ANCESTOR_2")}</div><div class="hl">${fame.hl}</div><div class="fbar">${FL_I18N.L("SETUP_AND_FAME")}<div><u style="width:${fame.stars * 20}%">${fame.stars * 20}%</u></div></div>${fame.story.map((para) => `<p>${para}</p>`).join("")}<ul>${fame.feats.map((item) => `<li>${item}</li>`).join("")}</ul><div class="lg">${fame.legacy}</div></div>`,
   );
 }
 function ftMilCard(person) {
@@ -2424,8 +2424,8 @@ function ftMilCard(person) {
   ftEvCard(
     person,
     `<img src="mil/${mil.hero ? "medal-silverstar" : "x-combat-helmet"}.png">`,
-    mil.hero ? "War Hero" : "Military Service",
-    `<table class="prof"><tbody><tr><td><b>Branch:</b> ${mil.branch}</td></tr><tr><td><b>Rank:</b> ${mil.rank}</td></tr><tr><td><b>${mil.active ? "Serving:</b> Active duty since " + mil.y : `Served:</b> ${mil.y}${mil.years > 1 ? "–" + (mil.y + mil.years - 1) : ""}${mil.war ? ` in ${mil.war}` : " (peacetime)"}`}</td></tr>${mil.hero ? `<tr><td><b>Honors:</b> ${ftCap(mil.hero)}</td></tr>` : ""}${mil.scar ? `<tr><td><b>${mil.active ? "Scar:</b> From a training accident" : "Battle Scar:</b> " + (mil.war ? "Yes, carried for life" : "From a training accident")}</td></tr>` : ""}${person.famous && person.famous.milHero ? "<tr><td><b>Fame:</b> A famous war hero</td></tr>" : ""}</tbody></table><div class="lead" style="margin-top:-8px">${ftMilLine(person, pron).trim()}</div>`,
+    mil.hero ? L("FAMILY_TREE_WAR_HERO") : L("FAMILY_TREE_MILITARY_SERVICE"),
+    `<table class="prof"><tbody><tr><td><b>${FL_I18N.L("MY_JOB_BRANCH")}</b> ${mil.branch}</td></tr><tr><td><b>${FL_I18N.L("JOBS_AND_RANK")}</b> ${mil.rank}</td></tr><tr><td><b>${mil.active ? `${FL_I18N.L("FAMILY_TREE_SERVING")}</b> ${FL_I18N.L("FAMILY_TREE_ACTIVE_DUTY_SINCE")} ` + mil.y : `${FL_I18N.L("FAMILY_TREE_SERVED")}</b> ${mil.y}${mil.years > 1 ? "–" + (mil.y + mil.years - 1) : ""}${mil.war ? ` in ${mil.war}` : " (peacetime)"}`}</td></tr>${mil.hero ? `<tr><td><b>${FL_I18N.L("FAMILY_TREE_HONORS_2")}</b> ${ftCap(mil.hero)}</td></tr>` : ""}${mil.scar ? `<tr><td><b>${mil.active ? `${FL_I18N.L("FAMILY_TREE_SCAR")}</b> ${FL_I18N.L("FAMILY_TREE_FROM_A_TRAINING_ACCIDENT")}` : `${FL_I18N.L("FAMILY_TREE_BATTLE_SCAR_2")}</b> ` + (mil.war ? L("FAMILY_TREE_YES_CARRIED_FOR_LIFE") : L("FAMILY_TREE_FROM_A_TRAINING_ACCIDENT"))}</td></tr>` : ""}${person.famous && person.famous.milHero ? `<tr><td><b>${FL_I18N.L("FAMILY_TREE_FAME")}</b> ${FL_I18N.L("FAMILY_TREE_A_FAMOUS_WAR_HERO")}</td></tr>` : ""}</tbody></table><div class="lead" style="margin-top:-8px">${ftMilLine(person, pron).trim()}</div>`,
   );
 }
 function ftTraitCard(person, condId) {
@@ -2443,27 +2443,27 @@ function ftTraitCard(person, condId) {
   const inheritText = entry
     ? entry.par.length
       ? entry.general
-        ? `A general addiction risk from ${parentNames}`
+        ? L("FAMILY_TREE_A_GENERAL_ADDICTION_RISK_FROM", { PARENT_NAMES: parentNames })
         : parentNames
-      : "No family history: it started with them"
-    : "Not inherited";
+      : L("FAMILY_TREE_NO_FAMILY_HISTORY_IT_STARTED")
+    : L("FAMILY_TREE_NOT_INHERITED");
   const endYear = ftYears(person.src)[1];
   const caveText = person.cave
-    ? "The clan's shaman believed it was the work of spirits."
+    ? L("FAMILY_TREE_THE_CLAN_S_SHAMAN_BELIEVED")
     : endYear < 1900
-      ? `Back then people called it "${info.old}", and there was no real treatment.`
+      ? L("FAMILY_TREE_BACK_THEN_PEOPLE_CALLED_IT_3", { OLD: info.old })
       : endYear < 1960
-        ? `Doctors of the time called it "${info.old}" and had little to offer.`
-        : "It was diagnosed, and treatment helped.";
+        ? L("FAMILY_TREE_DOCTORS_OF_THE_TIME_CALLED_3", { OLD: info.old })
+        : L("FAMILY_TREE_IT_WAS_DIAGNOSED_AND_TREATMENT");
   if (entry) {
     entry.li ??= rint(0, info.life.length - 1);
   }
   const isGene = info.grp === "gene";
   const showUp = hooked
-    ? `${person.you ? "You" : pron.He} ${info.life[entry.li]}. ${isGene ? ftGeneHow(person, info, endYear) : caveText}`
+    ? `${person.you ? FL_I18N.L("JOBS_AND_YOU") : pron.He} ${info.life[entry.li]}. ${isGene ? ftGeneHow(person, info, endYear) : caveText}`
     : entry
-      ? `${person.you ? "You carry" : `${pron.He} carries`} the genes for it, but it usually shows up around age ${info.onset}${person.dead ? ` and ${pron.he} died before then` : ". It may never show up at all"}.`
-      : `${person.you ? "You don't" : `${pron.He} doesn't`} have it${pct >= 20 ? `, even with a ${pct}% genetic risk` : ""}.`;
+      ? L("FAMILY_TREE_THE_GENES_FOR_IT_BUT", { VALUE: person.you ? L("FAMILY_TREE_YOU_CARRY") : FL_I18N.L("FAMILY_TREE_CARRIES", { HE: pron.He }), ONSET: info.onset, VALUE_2: person.dead ? FL_I18N.L("FAMILY_TREE_AND_DIED_BEFORE_THEN", { HE: pron.he }) : L("FAMILY_TREE_IT_MAY_NEVER_SHOW_UP") })
+      : L("FAMILY_TREE_HAVE_IT", { VALUE: person.you ? L("FAMILY_TREE_YOU_DON_T") : FL_I18N.L("FAMILY_TREE_DOESN_T", { HE: pron.He }), VALUE_2: pct >= 20 ? L("FAMILY_TREE_EVEN_WITH_A_GENETIC_RISK", { PCT: pct }) : "" });
   const treatLine =
     hooked && !person.cave && endYear >= 1960 && info.treat.length
       ? `<div class="ft-treat" style="justify-content:center;margin:-6px 0 14px">${info.treat.map((treatId) => `<span>${ftSpr(FT_TREAT[treatId][1], 22)}${FT_TREAT[treatId][0]}</span>`).join("")}</div>`
@@ -2478,7 +2478,7 @@ function ftTraitCard(person, condId) {
       26,
     ),
     info.name,
-    `<div class="lead">${info.desc}</div><table class="prof"><tbody><tr><td><b>Status:</b> ${hooked ? "Has it" : entry ? "Carrier (not shown yet)" : "Not affected"}</td></tr><tr><td><b>Inherited From:</b> ${inheritText}</td></tr>${form ? `<tr><td><b>In ${person.you ? "Your" : pron.His} Era:</b> ${form[0]}</td></tr>` : ""}<tr><td><b>Old Name:</b> ${info.old}</td></tr><tr><td><b>${isGene ? "Shows Up:</b> From birth" : `Usually Shows By:</b> Age ${info.onset}`}</td></tr></tbody></table><div class="lead" style="margin-top:-8px">${showUp}</div>${treatLine}<div class="ev-bars">${ftBar("Genetic Risk", pct, info.col)}${ftBar("Heritability", info.h, "#8a94a6")}</div>`,
+    `<div class="lead">${info.desc}</div><table class="prof"><tbody><tr><td><b>${FL_I18N.L("JOBS_AND_STATUS")}</b> ${hooked ? L("FAMILY_TREE_HAS_IT") : entry ? L("FAMILY_TREE_CARRIER_NOT_SHOWN_YET") : L("FAMILY_TREE_NOT_AFFECTED")}</td></tr><tr><td><b>${FL_I18N.L("FAMILY_TREE_INHERITED_FROM_4")}</b> ${inheritText}</td></tr>${form ? `<tr><td><b>${FL_I18N.L("FAMILY_TREE_IN_ERA", { VALUE: person.you ? "Your" : pron.His })}</b> ${form[0]}</td></tr>` : ""}<tr><td><b>${FL_I18N.L("FAMILY_TREE_OLD_NAME")}</b> ${info.old}</td></tr><tr><td><b>${isGene ? `${FL_I18N.L("FAMILY_TREE_SHOWS_UP")}</b> ${FL_I18N.L("FAMILY_TREE_FROM_BIRTH")}` : `${FL_I18N.L("FAMILY_TREE_USUALLY_SHOWS_BY")}</b> ${FL_I18N.L("FAMILY_TREE_AGE", { ONSET: info.onset })}`}</td></tr></tbody></table><div class="lead" style="margin-top:-8px">${showUp}</div>${treatLine}<div class="ev-bars">${ftBar(L("FAMILY_TREE_GENETIC_RISK"), pct, info.col)}${ftBar(FL_I18N.L("FAMILY_TREE_HERITABILITY"), info.h, "#8a94a6")}</div>`,
   );
 }
 function ftAllTraits(person, opts = ftScreenClose) {
@@ -2497,28 +2497,24 @@ function ftAllTraits(person, opts = ftScreenClose) {
         id: cond.id,
       },
       34,
-    )}<div class="t"><b>${cond.name}</b><div class="rel">Genetic Risk <i><u style="width:${Math.max(2, pct)}%;background:${cond.col}"></u></i></div></div><span class="ft-st${hit ? " on" : ""}" style="--cc:${cond.col}">${status ? "Has it" : hit ? "Carrier" : pct + "%"}</span></div>`;
+    )}<div class="t"><b>${cond.name}</b><div class="rel">${FL_I18N.L("FAMILY_TREE_GENETIC_RISK")} <i><u style="width:${Math.max(2, pct)}%;background:${cond.col}"></u></i></div></div><span class="ft-st${hit ? " on" : ""}" style="--cc:${cond.col}">${status ? L("FAMILY_TREE_HAS_IT") : hit ? FL_I18N.L("FAMILY_TREE_CARRIER") : pct + "%"}</span></div>`;
   };
   ftScreen(
-    "ALL TRAITS",
-    `${
-      allowed.some((item) => item.grp === "gene")
-        ? `<div class="sec">Birth Traits</div>${allowed
+    L("FAMILY_TREE_ALL_TRAITS"),
+    `${allowed.some((item) => item.grp === "gene")
+        ? `<div class="sec">${FL_I18N.L("MENUS_AND_BIRTH_TRAITS")}</div>${allowed
             .filter((item) => item.grp === "gene")
             .map(row)
             .join("")}`
-        : ""
-    }<div class="sec">Mental Health</div>${allowed
+        : ""}<div class="sec">${FL_I18N.L("SETUP_AND_MENTAL_HEALTH")}</div>${allowed
       .filter((item) => item.grp === "mind")
       .map(row)
-      .join("")}${
-      allowed.some((item) => item.grp === "add")
-        ? `<div class="sec">Addictions</div>${allowed
+      .join("")}${allowed.some((item) => item.grp === "add")
+        ? `<div class="sec">${FL_I18N.L("FAMILY_TREE_ADDICTIONS")}</div>${allowed
             .filter((item) => item.grp === "add")
             .map(row)
             .join("")}`
-        : ""
-    }${blocked.length ? '<div class="sec">Didn\'t Exist Yet</div>' + blocked.map((info) => `<div class="row sm dis">${info.img ? ftGenePic(info, 34) : info.spr ? ftSpr(info.spr, 34) : ftIco(info.id, "lg")}<div class="t"><b>${info.name}</b>${ftSub(info.from > 0 ? `From ${info.from}` : `From ${(-info.from).toLocaleString("en-US")} BC`)}</div></div>`).join("") : ""}`,
+        : ""}${blocked.length ? `<div class="sec">${FL_I18N.L("FAMILY_TREE_DIDN_T_EXIST_YET")}</div>` + blocked.map((info) => `<div class="row sm dis">${info.img ? ftGenePic(info, 34) : info.spr ? ftSpr(info.spr, 34) : ftIco(info.id, "lg")}<div class="t"><b>${info.name}</b>${ftSub(info.from > 0 ? FL_I18N.L("FAMILY_TREE_FROM_2", { FROM: info.from }) : L("FAMILY_TREE_FROM_BC", { TO_LOCALE_STRING: (-info.from).toLocaleString("en-US") }))}</div></div>`).join("") : ""}`,
     () => ftPerson(person, opts),
   );
   sList
@@ -2566,21 +2562,21 @@ function causeOfDeath(age, health) {
   }
   if (health < 20) {
     if ((state.ills || []).some((ill) => seriousIll(ill))) {
-      return "complications from a long illness";
+      return L("FAMILY_TREE_COMPLICATIONS_FROM_A_LONG_ILLNESS");
     } else {
-      return any(["organ failure", "pneumonia", "a heart attack"]);
+      return any([L("FAMILY_TREE_ORGAN_FAILURE"), "pneumonia", L("DANGER_EVENTS_A_HEART_ATTACK")]);
     }
   }
   const serious = (state.ills || []).filter((ill) => ill.known && seriousIll(ill));
   if (serious.length && chance(0.6)) {
-    return `complications from ${illWord(any(serious).name)}`;
+    return L("FAMILY_TREE_COMPLICATIONS_FROM", { ILL_WORD: illWord(any(serious).name) });
   } else if (age >= 80 && chance(0.7)) {
-    return "old age";
+    return L("22B_NIGHTLIFE_OLD_AGE");
   } else {
     return any(
       age >= 70
-        ? ["a heart attack", "a stroke", "pneumonia", "heart failure", "old age"]
-        : ["a heart attack", "a stroke", "an aneurysm", "pneumonia"],
+        ? [L("DANGER_EVENTS_A_HEART_ATTACK"), "a stroke", "pneumonia", L("22B_NIGHTLIFE_HEART_FAILURE"), L("22B_NIGHTLIFE_OLD_AGE")]
+        : [L("DANGER_EVENTS_A_HEART_ATTACK"), "a stroke", L("LIFE_AND_AN_ANEURYSM"), "pneumonia"],
     );
   }
 }

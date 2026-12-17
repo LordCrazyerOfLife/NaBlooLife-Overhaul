@@ -26,10 +26,10 @@
   const pimg = (it) => `jewelry/${it.img}.png`;
 
   const SLOTS = [
-    { id: "neck", title: "Neck", sub: "Chains, necklaces and pendants", icon: "jewelry/chains.png" },
-    { id: "wrist", title: "Wrist", sub: "Watches and bracelets", icon: "emoji/231a.png" },
-    { id: "mouth", title: "Grillz", sub: "For your teeth", icon: "jewelry/diamond.png" },
-    { id: "ears", title: "Ears", sub: "Earrings", icon: "jewelry/diamond.png" },
+    { id: "neck", title: FL_I18N.L("ACCESSORIES_PLUS_NECK"), sub: L("ACCESSORIES_PLUS_CHAINS_NECKLACES_AND_PENDANTS"), icon: "jewelry/chains.png" },
+    { id: "wrist", title: FL_I18N.L("ACCESSORIES_PLUS_WRIST"), sub: L("ACCESSORIES_PLUS_WATCHES_AND_BRACELETS"), icon: "emoji/231a.png" },
+    { id: "mouth", title: FL_I18N.L("ACCESSORIES_PLUS_GRILLZ"), sub: L("ACCESSORIES_PLUS_FOR_YOUR_TEETH"), icon: "jewelry/diamond.png" },
+    { id: "ears", title: FL_I18N.L("ACCESSORIES_PLUS_EARS"), sub: FL_I18N.L("ACCESSORIES_PLUS_EARRINGS"), icon: "jewelry/diamond.png" },
   ];
 
   const row = (data, icon, t, s, locked) =>
@@ -76,10 +76,10 @@
     mirrorRaf = requestAnimationFrame(tick);
   }
   const ACC_ROWS = [
-    ["eyewear", "Eyewear", "emoji/1f576-fe0f.png", 0],
-    ["scar", "Scars", "emoji/1fa79.png", 1],
-    ["patch", "Eye Patch", "emoji/2620-fe0f.png", 2],
-    ["headwear", "Headwear", "emoji/1f9e2.png", 3],
+    ["eyewear", FL_I18N.L("SALON_SURGERY_EYEWEAR"), "emoji/1f576-fe0f.png", 0],
+    ["scar", FL_I18N.L("SALON_SURGERY_SCARS"), "emoji/1fa79.png", 1],
+    ["patch", L("SALON_SURGERY_EYE_PATCH"), "emoji/2620-fe0f.png", 2],
+    ["headwear", FL_I18N.L("SALON_SURGERY_HEADWEAR"), "emoji/1f9e2.png", 3],
   ];
   const accName = (cat) => {
     try {
@@ -94,22 +94,22 @@
     const nm = [state.first, state.last].filter(Boolean).join(" ");
     const eqNow = jw() ? jw().equipped() : {};
     let h = previewHtml();
-    h += `<div class="row sm" style="cursor:default"><div class="t"><b style="font-weight:600">${esc(nm || "You")}</b><span>Age ${state.age} · your full look, live</span></div></div>`;
-    h += `<div class="sec">Accessories</div>`;
+    h += `<div class="row sm" style="cursor:default"><div class="t"><b style="font-weight:600">${esc(nm || FL_I18N.L("JOBS_AND_YOU"))}</b><span>${FL_I18N.L("ACCESSORIES_PLUS_AGE_YOUR_FULL_LOOK_LIVE", { AGE: state.age })}</span></div></div>`;
+    h += `<div class="sec">${FL_I18N.L("WEB_AND_ACCESSORIES")}</div>`;
     ACC_ROWS.forEach(([cat, label, icon, idx]) => {
       const n = accName(cat);
-      h += row(`data-mr="acc${idx}"`, icon, label, n ? `Wearing: ${esc(n)}` : "Nothing · tap to choose");
+      h += row(`data-mr="acc${idx}"`, icon, label, n ? FL_I18N.L("ACCESSORIES_PLUS_WEARING", { ESC: esc(n) }) : L("ACCESSORIES_PLUS_NOTHING_TAP_TO_CHOOSE"));
     });
     if (jw()) {
-      h += `<div class="sec">Jewelry</div>`;
+      h += `<div class="sec">${FL_I18N.L("JEWELRY_JEWELRY_2")}</div>`;
       SLOTS.forEach((sl) => {
         const it = eqNow[sl.id];
-        h += row(`data-mr="slot:${sl.id}"`, it ? pimg(it) : sl.icon, sl.title, it ? esc(it.name) : "Nothing · tap to choose");
+        h += row(`data-mr="slot:${sl.id}"`, it ? pimg(it) : sl.icon, sl.title, it ? esc(it.name) : L("ACCESSORIES_PLUS_NOTHING_TAP_TO_CHOOSE"));
       });
     }
-    h += `<div class="sec">Hair</div>`;
-    h += row(`data-mr="barber"`, "salon/barber.png", (typeof PG === "function" ? PG() : "m") === "f" ? "Hair Stylist" : "Barber", "Change your hairstyle");
-    openScreen("MIRROR", () => openAccessories(), h);
+    h += `<div class="sec">${FL_I18N.L("HAIR_AND_HAIR")}</div>`;
+    h += row(`data-mr="barber"`, "salon/barber.png", (typeof PG === "function" ? PG() : "m") === "f" ? L("AVATAR_AND_HAIR_STYLIST") : FL_I18N.L("22B_NIGHTLIFE_BARBER"), L("ACCESSORIES_PLUS_CHANGE_YOUR_HAIRSTYLE"));
+    openScreen(FL_I18N.L("ACCESSORIES_PLUS_MIRROR"), () => openAccessories(), h);
     startMirror();
     sList.querySelectorAll("[data-mr]").forEach((el) => {
       el.onclick = () => {
@@ -139,15 +139,15 @@
     const all = owned();
     const eqNow = jw().equipped();
     const nWorn = Object.keys(eqNow).length;
-    let h = previewHtml() + `<div class="sec">Wearing now</div>`;
+    let h = previewHtml() + `<div class="sec">${FL_I18N.L("ACCESSORIES_PLUS_WEARING_NOW")}</div>`;
     SLOTS.forEach((s) => {
       const it = eqNow[s.id];
       const n = piecesFor(s.id).length;
-      h += row(`data-js="${s.id}"`, it ? pimg(it) : s.icon, `${s.title}: ${it ? esc(it.name) : "nothing"}`, n ? `${n} piece${n === 1 ? "" : "s"} to choose from · tap to change` : "You own nothing for this yet");
+      h += row(`data-js="${s.id}"`, it ? pimg(it) : s.icon, `${s.title}: ${it ? esc(it.name) : "nothing"}`, n ? L("ACCESSORIES_PLUS_PIECE_TO_CHOOSE_FROM_TAP", { N: n, VALUE: n === 1 ? "" : "s" }) : L("ACCESSORIES_PLUS_YOU_OWN_NOTHING_FOR_THIS"));
     });
-    if (nWorn) h += row(`data-js="off"`, "cars/ui-sign-litter.png", "Take off everything", "Remove all your jewelry");
-    if (!all.length) h += `<div class="mm-foot" style="padding:10px 14px;text-align:left">You do not own any jewelry yet. Buy some in Shopping and it will show up here.</div>`;
-    openScreen("JEWELRY", () => openAccessories(), h);
+    if (nWorn) h += row(`data-js="off"`, "cars/ui-sign-litter.png", L("ACCESSORIES_PLUS_TAKE_OFF_EVERYTHING"), L("ACCESSORIES_PLUS_REMOVE_ALL_YOUR_JEWELRY"));
+    if (!all.length) h += `<div class="mm-foot" style="padding:10px 14px;text-align:left">${FL_I18N.L("ACCESSORIES_PLUS_YOU_DO_NOT_OWN_ANY")}</div>`;
+    openScreen(FL_I18N.L("JEWELRY_JEWELRY"), () => openAccessories(), h);
     startMirror();
     sList.querySelectorAll("[data-js]").forEach((el) => {
       el.onclick = () => {
@@ -172,13 +172,13 @@
       .sort((a, b) => Number(jw().worn(b)) - Number(jw().worn(a)));
     const cur = wornIn(slot);
     let h = previewHtml() + `<div class="sec">${S.title}</div>`;
-    if (cur) h += row(`data-sl="off"`, "cars/ui-sign-litter.png", "Take it off", `Stop wearing ${esc(cur.name)}`);
-    h += `<div class="sec">Your ${S.title.toLowerCase()} pieces (${list.length})</div>`;
-    if (!list.length) h += `<div class="row" style="cursor:default"><img src="${S.icon}" alt="" style="object-fit:contain"><div class="t"><b>Nothing yet</b><span>You do not own anything for this slot</span></div></div>`;
+    if (cur) h += row(`data-sl="off"`, "cars/ui-sign-litter.png", L("ACCESSORIES_PLUS_TAKE_IT_OFF"), L("ACCESSORIES_PLUS_STOP_WEARING", { ESC: esc(cur.name) }));
+    h += `<div class="sec">${FL_I18N.L("ACCESSORIES_PLUS_YOUR_PIECES", { TO_LOWER_CASE: S.title.toLowerCase(), LENGTH: list.length })}</div>`;
+    if (!list.length) h += `<div class="row" style="cursor:default"><img src="${S.icon}" alt="" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("MINING_AND_NOTHING_YET")}</b><span>${FL_I18N.L("ACCESSORIES_PLUS_YOU_DO_NOT_OWN_ANYTHING")}</span></div></div>`;
     list.forEach((it, i) => {
       const on = jw().worn(it);
       const bits = [it.metal, it.gem ? `${it.gem} ${it.ct ? it.ct + "ct" : ""}`.trim() : "", it.claim ? usdf(it.claim) : ""].filter(Boolean).map(esc).join(" · ");
-      h += row(`data-sl="${i}"`, pimg(it), `${esc(it.name)}${on ? " (wearing)" : ""}`, bits || "Tap to wear it");
+      h += row(`data-sl="${i}"`, pimg(it), `${esc(it.name)}${on ? " (wearing)" : ""}`, bits || L("ACCESSORIES_PLUS_TAP_TO_WEAR_IT"));
     });
     openScreen(S.title.toUpperCase(), openJewelry, h);
     startMirror();
@@ -197,9 +197,9 @@
 
   // ------------------------------------------------------------------ barbershop
   const BARBER = [
-    { key: "barber", icon: "salon/barber.png", min: 14, title: () => ((typeof PG === "function" ? PG() : "m") === "f" ? "Hair Stylist" : "Barber"), sub: "Change your hairstyle" },
-    { key: "dye", icon: "salon/dye.png", min: 18, title: () => "Dye Job", sub: "Change your hair color" },
-    { key: "shave", icon: "salon/shave.png", min: 16, title: () => "Shave", sub: "Change your facial hair" },
+    { key: "barber", icon: "salon/barber.png", min: 14, title: () => ((typeof PG === "function" ? PG() : "m") === "f" ? L("AVATAR_AND_HAIR_STYLIST") : FL_I18N.L("22B_NIGHTLIFE_BARBER")), sub: L("ACCESSORIES_PLUS_CHANGE_YOUR_HAIRSTYLE") },
+    { key: "dye", icon: "salon/dye.png", min: 18, title: () => L("22B_NIGHTLIFE_DYE_JOB"), sub: L("ACCESSORIES_PLUS_CHANGE_YOUR_HAIR_COLOR") },
+    { key: "shave", icon: "salon/shave.png", min: 16, title: () => FL_I18N.L("22B_NIGHTLIFE_SHAVE"), sub: L("ACCESSORIES_PLUS_CHANGE_YOUR_FACIAL_HAIR") },
   ];
   const priceOf = (k) => {
     try {
@@ -210,21 +210,21 @@
   };
 
   function addSections() {
-    sList.insertAdjacentHTML("afterbegin", `<div class="sec">Mirror</div>` + row(`data-ap="mirror"`, "emoji/1f464.png", "Mirror", "See your whole face with everything you wear"));
+    sList.insertAdjacentHTML("afterbegin", `<div class="sec">${FL_I18N.L("ACCESSORIES_PLUS_MIRROR_2")}</div>` + row(`data-ap="mirror"`, "emoji/1f464.png", FL_I18N.L("ACCESSORIES_PLUS_MIRROR_2"), L("ACCESSORIES_PLUS_SEE_YOUR_WHOLE_FACE_WITH")));
     let h = "";
     if (jw()) {
       const eqNow = jw().equipped();
       const worn = Object.values(eqNow).map((it) => esc(it.name));
-      h += `<div class="sec">Jewelry</div>`;
-      h += row(`data-ap="jewelry"`, "emoji/1f48d.png", "Jewelry", worn.length ? `Wearing: ${worn.slice(0, 3).join(", ")}${worn.length > 3 ? ` +${worn.length - 3}` : ""}` : owned().length ? "Pick what to wear" : "Neck, wrist, grillz and ears");
+      h += `<div class="sec">${FL_I18N.L("JEWELRY_JEWELRY_2")}</div>`;
+      h += row(`data-ap="jewelry"`, "emoji/1f48d.png", FL_I18N.L("JEWELRY_JEWELRY_2"), worn.length ? FL_I18N.L("ACCESSORIES_PLUS_WEARING_2", { JOIN: worn.slice(0, 3).join(", "), VALUE: worn.length > 3 ? ` +${worn.length - 3}` : "" }) : owned().length ? L("ACCESSORIES_PLUS_PICK_WHAT_TO_WEAR") : L("ACCESSORIES_PLUS_NECK_WRIST_GRILLZ_AND_EARS"));
     }
-    h += `<div class="sec">Barbershop</div>`;
+    h += `<div class="sec">${FL_I18N.L("ACCESSORIES_PLUS_BARBERSHOP")}</div>`;
     BARBER.forEach((b) => {
       const locked = state.age < b.min;
       const pr = priceOf(b.key);
-      h += row(`data-ap="${b.key}"`, b.icon, b.title(), locked ? `Unlocks at age ${b.min}` : `${b.sub}${pr ? ` · ${pr}` : ""}`, locked);
+      h += row(`data-ap="${b.key}"`, b.icon, b.title(), locked ? L("ACCESSORIES_PLUS_UNLOCKS_AT_AGE", { MIN: b.min }) : `${b.sub}${pr ? ` · ${pr}` : ""}`, locked);
     });
-    h += row(`data-ap="salon"`, "salon/massage.png", "Salon & Spa", "Nails, massage, tanning and more");
+    h += row(`data-ap="salon"`, "salon/massage.png", L("TIMBER_METALS_SALON_SPA"), L("ACCESSORIES_PLUS_NAILS_MASSAGE_TANNING_AND_MORE"));
     sList.insertAdjacentHTML("beforeend", h);
     sList.querySelectorAll("[data-ap]").forEach((el) => {
       if (el.classList.contains("dis")) return;

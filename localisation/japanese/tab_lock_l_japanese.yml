@@ -1,0 +1,4 @@
+﻿l_japanese:
+ TAB_LOCK_ALREADY_OPEN:0 "すでに開いている"
+ TAB_LOCK_NABLOOLIFE_IS_ALREADY_OPEN_IN:0 "NaBlooLifeは別のタブで既に開いています。ここでプレイすると、もう一方のタブは保存して一時停止され、人生が上書きされなくなります。"
+ TAB_LOCK_PLAY_HERE:0 "ここでプレイ"

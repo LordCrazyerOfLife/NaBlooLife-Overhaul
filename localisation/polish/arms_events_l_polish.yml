@@ -1,0 +1,12 @@
+﻿l_polish:
+ ARMS_EVENTS_POLICE_HEAT:0 "Presja policji"
+ ARMS_EVENTS_THE_POLICE_CONFISCATED_MY_GUN:0 "Policja skonfiskowała moją broń."
+ ARMS_EVENTS_YOU_DON_T_HAVE_ENOUGH:0 "Nie masz na to wystarczająco pieniędzy."
+ ARMS_EVENTS_YOU_WON:0 "Wygrałeś"
+ ARMS_EVENTS_YOU_LOST:0 "Przegrałeś"
+ ARMS_EVENTS_I_GOT_HURT_IN_A:0 "Doznałem kontuzji podczas polowania."
+ ARMS_EVENTS_HUNTING_ACCIDENT:0 "Wypadek na polowaniu"
+ ARMS_EVENTS_IT_WAS_A_POLICE_STING:0 "To była policyjna prowokacja."
+ ARMS_EVENTS_ATTEMPTED_PURCHASE_OF_AN_ILLEGAL:0 "próba kupna nielegalnej broni palnej"
+ ARMS_EVENTS_DONATE_IT:0 "Przekaż it"
+ ARMS_EVENTS_HAGGLE:0 "Targuj się"

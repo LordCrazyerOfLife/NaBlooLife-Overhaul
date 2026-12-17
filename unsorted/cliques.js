@@ -13,217 +13,217 @@
     l = [
       [
         "artsy",
-        "Artsy Kids",
-        "An artsy clique",
-        "You must have an artistic flair to join this creative clique.",
+        L("HEALTH_AND_ARTSY_KIDS"),
+        L("CLIQUES_AN_ARTSY_CLIQUE"),
+        L("CLIQUES_YOU_MUST_HAVE_AN_ARTISTIC"),
         45,
         () =>
           "art" === n() || (mods.painting && (state.paintings || []).length)
             ? null
-            : "The Artsy Kids asked what you've ever created. You didn't have an answer.",
+            : L("CLIQUES_THE_ARTSY_KIDS_ASKED_WHAT"),
       ],
       [
         "band",
-        "Band Geeks",
-        "A geeky clique",
-        "You must play an instrument to join this geeky clique.",
+        L("HEALTH_AND_BAND_GEEKS"),
+        L("CLIQUES_A_GEEKY_CLIQUE"),
+        L("CLIQUES_YOU_MUST_PLAY_AN_INSTRUMENT"),
         30,
         () =>
           Object.values((state.mb && state.mb.instr) || {}).some((e) => e >= 15)
             ? null
-            : "The Band Geeks asked why you'd want to join if you don't play an instrument.",
+            : L("CLIQUES_THE_BAND_GEEKS_ASKED_WHY"),
       ],
       [
         "brainy",
-        "Brainy Kids",
-        "A high functioning clique",
-        "You must have high smarts and grades to join this special clique.",
+        L("CLIQUES_BRAINY_KIDS"),
+        L("CLIQUES_A_HIGH_FUNCTIONING_CLIQUE"),
+        L("CLIQUES_YOU_MUST_HAVE_HIGH_SMARTS"),
         12,
         () =>
           s(state).Smarts < 85
-            ? "The Brainy Kids told you to study harder before asking again."
+            ? L("CLIQUES_THE_BRAINY_KIDS_TOLD_YOU")
             : i() < 80
-              ? "The leader refused because your academic performance was embarrassing."
+              ? L("CLIQUES_THE_LEADER_REFUSED_BECAUSE_YOUR")
               : null,
       ],
       [
         "drama",
-        "Drama Kids",
-        "A thespian clique",
-        "You must love the stage to join this thespian clique.",
+        L("CLIQUES_DRAMA_KIDS"),
+        L("CLIQUES_A_THESPIAN_CLIQUE"),
+        L("CLIQUES_YOU_MUST_LOVE_THE_STAGE"),
         60,
         () =>
           "drama" === n() || "dance" === n()
             ? null
-            : "The Drama Kids said they only hang out with people who perform.",
+            : L("CLIQUES_THE_DRAMA_KIDS_SAID_THEY"),
       ],
       [
         "gamers",
-        "Gamers",
-        "A gamer clique",
-        "You must live and breathe video games to join this gamer clique.",
+        FL_I18N.L("HEALTH_AND_GAMERS"),
+        L("CLIQUES_A_GAMER_CLIQUE"),
+        L("CLIQUES_YOU_MUST_LIVE_AND_BREATHE"),
         30,
         () =>
           "cs" === n() || (state.mb && state.mb.did && state.mb.did.games)
             ? null
-            : "The Gamers quizzed you on video games and you failed miserably.",
+            : L("CLIQUES_THE_GAMERS_QUIZZED_YOU_ON"),
       ],
       [
         "goths",
-        "Goths",
-        "A gothic clique",
-        "You must embrace the darkness to join this gothic clique.",
+        FL_I18N.L("HEALTH_AND_GOTHS"),
+        L("CLIQUES_A_GOTHIC_CLIQUE"),
+        L("CLIQUES_YOU_MUST_EMBRACE_THE_DARKNESS"),
         22,
         () =>
           s(state).Happiness > 35
-            ? "The Goths told you that your cheerful personality didn't fit their image."
+            ? L("CLIQUES_THE_GOTHS_TOLD_YOU_THAT")
             : a() > 35
-              ? "The Goths said you were way too mainstream for them."
+              ? L("CLIQUES_THE_GOTHS_SAID_YOU_WERE")
               : null,
       ],
       [
         "hipsters",
-        "Hipsters",
-        "A hipster clique",
-        "You must be into things before they were cool to join this hipster clique.",
+        FL_I18N.L("CLIQUES_HIPSTERS"),
+        L("CLIQUES_A_HIPSTER_CLIQUE"),
+        L("CLIQUES_YOU_MUST_BE_INTO_THINGS"),
         55,
         () =>
           a() < 35
-            ? "The leader said nobody at school even knows who you are."
+            ? L("CLIQUES_THE_LEADER_SAID_NOBODY_AT")
             : a() >= 85
-              ? "The Hipsters said you seemed too mainstream."
+              ? L("CLIQUES_THE_HIPSTERS_SAID_YOU_SEEMED")
               : null,
       ],
       [
         "jocks",
-        "Jocks",
-        "An athletic clique",
-        "You must be a star athlete to join this athletic clique.",
+        FL_I18N.L("HEALTH_AND_JOCKS"),
+        L("CLIQUES_AN_ATHLETIC_CLIQUE"),
+        L("CLIQUES_YOU_MUST_BE_A_STAR"),
         88,
         () =>
           "m" !== PG()
-            ? "The Jocks told you their clique is for guys only."
+            ? L("CLIQUES_THE_JOCKS_TOLD_YOU_THEIR")
             : "team" !== (n() && (clubBy(n()) || [])[3]) || athleticism() < 70
-              ? "The Jocks laughed when they learned you don't play any sports."
+              ? L("CLIQUES_THE_JOCKS_LAUGHED_WHEN_THEY")
               : null,
       ],
       [
         "loners",
-        "Loners",
-        "An undesirable clique",
-        "You must be a true lone wolf to join this undesirable clique.",
+        FL_I18N.L("HEALTH_AND_LONERS"),
+        L("CLIQUES_AN_UNDESIRABLE_CLIQUE"),
+        L("CLIQUES_YOU_MUST_BE_A_TRUE"),
         5,
         () =>
           a() > 20 || s(state).Happiness > 40
-            ? "The Loners told you that you wouldn't fit in with them."
+            ? L("CLIQUES_THE_LONERS_TOLD_YOU_THAT")
             : null,
       ],
       [
         "meangirls",
-        "Mean Girls",
-        "An elite female clique",
-        "You must engage in gossip and crave popularity to join this elite clique.",
+        L("HEALTH_AND_MEAN_GIRLS"),
+        L("CLIQUES_AN_ELITE_FEMALE_CLIQUE"),
+        L("CLIQUES_YOU_MUST_ENGAGE_IN_GOSSIP"),
         93,
         () =>
           "f" !== PG()
-            ? "The Mean Girls rolled their eyes. Their clique is for girls only."
+            ? L("CLIQUES_THE_MEAN_GIRLS_ROLLED_THEIR")
             : a() < 85
-              ? "Their leader laughed at you and said that you weren't nearly popular enough to hang around with them."
+              ? L("CLIQUES_THEIR_LEADER_LAUGHED_AT_YOU")
               : s(state).Looks < 75
-                ? "The Mean Girls looked you up and down and said you weren't pretty enough."
+                ? L("CLIQUES_THE_MEAN_GIRLS_LOOKED_YOU")
                 : null,
       ],
       [
         "nerds",
-        "Nerds",
-        "An intellectual clique",
-        "You must love learning to join this intellectual clique.",
+        FL_I18N.L("HEALTH_AND_NERDS"),
+        L("CLIQUES_AN_INTELLECTUAL_CLIQUE"),
+        L("CLIQUES_YOU_MUST_LOVE_LEARNING_TO"),
         20,
         () =>
           a() > 60
-            ? "The Nerds said you were too cool to hang out with them."
+            ? L("CLIQUES_THE_NERDS_SAID_YOU_WERE")
             : ["cs", "astronomy", "tutoring", "language"].includes(n()) || s(state).Smarts >= 70
               ? null
-              : "The Nerds told you to study harder before asking again.",
+              : L("CLIQUES_THE_NERDS_TOLD_YOU_TO"),
       ],
       [
         "normals",
-        "Normals",
-        "A non-clique clique",
-        "You must be totally average to join this non-clique clique.",
+        FL_I18N.L("CLIQUES_NORMALS"),
+        L("CLIQUES_A_NON_CLIQUE_CLIQUE"),
+        L("CLIQUES_YOU_MUST_BE_TOTALLY_AVERAGE"),
         50,
         () =>
           a() < 25
-            ? "The leader said they don't want to be associated with someone everyone avoids."
+            ? L("CLIQUES_THE_LEADER_SAID_THEY_DON")
             : a() > 75
-              ? "The Normals said you're way too popular to be normal."
+              ? L("CLIQUES_THE_NORMALS_SAID_YOU_RE")
               : null,
       ],
       [
         "popular",
-        "Popular Kids",
-        "A popular clique",
-        "You must be one of the most popular kids in school to join this popular clique.",
+        L("HEALTH_AND_POPULAR_KIDS"),
+        L("CLIQUES_A_POPULAR_CLIQUE"),
+        L("CLIQUES_YOU_MUST_BE_ONE_OF"),
         96,
         () =>
           a() < 85
-            ? "Their leader laughed at you and said that you weren't nearly popular enough to hang around with them."
+            ? L("CLIQUES_THEIR_LEADER_LAUGHED_AT_YOU")
             : null,
       ],
       [
         "skaters",
-        "Skaters",
-        "A skateboarding clique",
-        "You must shred on a skateboard to join this skateboarding clique.",
+        FL_I18N.L("HEALTH_AND_SKATERS"),
+        L("CLIQUES_A_SKATEBOARDING_CLIQUE"),
+        L("CLIQUES_YOU_MUST_SHRED_ON_A"),
         55,
-        () => ("skate" === n() ? null : "The Skaters laughed when you couldn't even ollie."),
+        () => ("skate" === n() ? null : L("CLIQUES_THE_SKATERS_LAUGHED_WHEN_YOU")),
       ],
       [
         "floaters",
-        "Social Floaters",
-        "A chameleon clique",
-        "You must demonstrate an uncanny ability to slip in with different groups to join this clique.",
+        L("CLIQUES_SOCIAL_FLOATERS"),
+        L("CLIQUES_A_CHAMELEON_CLIQUE"),
+        L("CLIQUES_YOU_MUST_DEMONSTRATE_AN_UNCANNY"),
         80,
-        () => (a() < 65 ? "The leader said nobody at school even knows who you are." : null),
+        () => (a() < 65 ? L("CLIQUES_THE_LEADER_SAID_NOBODY_AT") : null),
       ],
       [
         "talented",
-        "Talented Kids",
-        "A multi-talented clique",
-        "You must excel in class and in activities to join this multi-talented clique.",
+        L("CLIQUES_TALENTED_KIDS"),
+        L("CLIQUES_A_MULTI_TALENTED_CLIQUE"),
+        L("CLIQUES_YOU_MUST_EXCEL_IN_CLASS"),
         75,
         () =>
           i() < 75
-            ? "The leader refused because your academic performance was embarrassing."
+            ? L("CLIQUES_THE_LEADER_REFUSED_BECAUSE_YOUR")
             : n()
               ? null
-              : "The Talented Kids asked what activities you do. You didn't have any.",
+              : L("CLIQUES_THE_TALENTED_KIDS_ASKED_WHAT"),
       ],
       [
         "troublemakers",
-        "Troublemakers",
-        "An instigator clique",
-        "You must have a rebellious streak to join this instigator clique.",
+        FL_I18N.L("CLIQUES_TROUBLEMAKERS"),
+        L("CLIQUES_AN_INSTIGATOR_CLIQUE"),
+        L("CLIQUES_YOU_MUST_HAVE_A_REBELLIOUS"),
         50,
         () =>
           Math.min(100, 25 * (t().trouble || 0) + 20 * (state.record || 0) + 10 * (t().skipped || 0)) < 65
-            ? "The Troublemakers called you a goody two-shoes and walked off."
+            ? L("CLIQUES_THE_TROUBLEMAKERS_CALLED_YOU_A")
             : null,
       ],
       [
         "weebs",
-        "Weebs",
-        "A weeb clique",
-        "You must be obsessed with anime to join this weeb clique.",
+        FL_I18N.L("CLIQUES_WEEBS"),
+        L("CLIQUES_A_WEEB_CLIQUE"),
+        L("CLIQUES_YOU_MUST_BE_OBSESSED_WITH"),
         15,
-        () => ("language" === n() ? null : "The Weebs asked you to name your favorite anime. You froze."),
+        () => ("language" === n() ? null : L("CLIQUES_THE_WEEBS_ASKED_YOU_TO")),
       ],
     ],
     r = (e) => l.find((t) => t[0] === e),
     u = () => t() && t().clique && r(t().clique.id);
   function c() {
     if (!o()) return openSchool();
-    (sTitle.textContent = "CLIQUES"),
+    (sTitle.textContent = FL_I18N.L("CLIQUES_CLIQUES")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = openSchool),
@@ -246,48 +246,48 @@
   function d(o) {
     const [a, i, , n, l] = o;
     jCard({
-      tag: "Education",
+      tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
       iconSrc: e(a),
       title: i,
       close: !0,
-      lead: `Interact with the ${i.toLowerCase()} at your ${t().level.toLowerCase().replace("high school", "secondary school").replace("middle school", "middle school")} today!<br><br>${n}`,
-      bars: [["Popularity", l]],
+      lead: `${FL_I18N.L("CLIQUES_INTERACT_WITH_THE_AT_YOUR", { TO_LOWER_CASE: i.toLowerCase(), REPLACE: t().level.toLowerCase().replace("high school", "secondary school").replace("middle school", "middle school") })}<br><br>${n}`,
+      bars: [[FL_I18N.L("WAR_AND_POPULARITY"), l]],
       choices: [
-        ["Ask for permission to join them", () => y(o, "ask")],
-        ["Start hanging out with them", () => y(o, "hang")],
+        [L("CLIQUES_ASK_FOR_PERMISSION_TO_JOIN"), () => y(o, "ask")],
+        [L("CLIQUES_START_HANGING_OUT_WITH_THEM"), () => y(o, "hang")],
         [
-          "Compliment their leader",
+          L("CLIQUES_COMPLIMENT_THEIR_LEADER"),
           () =>
             (function (e) {
               const t = e[5]();
               if (!/only/.test(t || "") && chance(t ? 0.15 : 0.45))
                 return m(
                   e,
-                  "Invited!",
-                  `You complimented the leader of the ${e[1]}. They appreciated it so much that they invited you to join!`,
+                  FL_I18N.L("CLIQUES_INVITED"),
+                  L("CLIQUES_YOU_COMPLIMENTED_THE_LEADER_OF", { E: e[1] }),
                 );
               screen.classList.remove("open"),
-                say(`I complimented the leader of the ${e[1]}, but they ignored me.`),
+                say(L("CLIQUES_I_COMPLIMENTED_THE_LEADER_OF", { E: e[1] })),
                 notice(
-                  "Ignored",
-                  `You complimented the leader of the ${e[1]}, but they ignored the compliment.`,
+                  FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+                  L("CLIQUES_YOU_COMPLIMENTED_THE_LEADER_OF_2", { E: e[1] }),
                   null,
                   !0,
                 );
             })(o),
         ],
         [
-          "Insult their leader",
+          L("CLIQUES_INSULT_THEIR_LEADER"),
           () =>
             (function (e) {
               screen.classList.remove("open");
               const o = Math.random();
               if (o < 0.35)
                 return (
-                  say(`I insulted the leader of the ${e[1]}. They ignored me.`),
+                  say(L("CLIQUES_I_INSULTED_THE_LEADER_OF", { E: e[1] })),
                   notice(
-                    "Ignored",
-                    `You insulted the leader of the ${e[1]}, but they didn't even look up.`,
+                    FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+                    L("CLIQUES_YOU_INSULTED_THE_LEADER_OF", { E: e[1] }),
                     null,
                     !0,
                   )
@@ -297,10 +297,10 @@
                 return (
                   (s(state).Happiness = clamp(s(state).Happiness - t)),
                   renderStats(),
-                  say(`I insulted the leader of the ${e[1]}, and they roasted me in front of everyone.`),
+                  say(L("CLIQUES_I_INSULTED_THE_LEADER_OF_2", { E: e[1] })),
                   notice(
-                    "Burned",
-                    `You insulted the leader of the ${e[1]}, and they insulted you right back in front of the whole cafeteria.`,
+                    FL_I18N.L("CLIQUES_BURNED"),
+                    L("CLIQUES_YOU_INSULTED_THE_LEADER_OF_2", { E: e[1] }),
                     null,
                     !0,
                   )
@@ -310,10 +310,10 @@
               (s(state).Health = clamp(s(state).Health - a)), u() === e && (t().clique = null);
               hurt(),
                 renderStats(),
-                say(`I insulted the leader of the ${e[1]}, and the whole clique jumped me.`),
+                say(L("CLIQUES_I_INSULTED_THE_LEADER_OF_3", { E: e[1] })),
                 notice(
-                  "Jumped",
-                  `You insulted the leader of the ${e[1]}, and the whole clique ganged up on you after school.`,
+                  FL_I18N.L("CRIME_AND_JUMPED"),
+                  L("CLIQUES_YOU_INSULTED_THE_LEADER_OF_3", { E: e[1] }),
                   null,
                   !0,
                 );
@@ -327,22 +327,22 @@
     if (!o) return c();
     const a = Math.max(0, state.age - t().clique.since);
     jCard({
-      tag: "School",
+      tag: FL_I18N.L("JOBS_SCHOOL"),
       iconSrc: e(o[0]),
       title: o[1],
       close: !0,
       rows: [
-        ["Clique", o[1]],
-        ["Years in Clique", a],
+        [FL_I18N.L("HEALTH_AND_CLIQUE"), o[1]],
+        [L("CLIQUES_YEARS_IN_CLIQUE"), a],
       ],
       choices: [
         [
-          "Leave the clique",
+          L("CLIQUES_LEAVE_THE_CLIQUE"),
           () => {
             (t().clique = null),
-              say(`I left the ${o[1]}.`),
+              say(L("CLIQUES_I_LEFT_THE", { O: o[1] })),
               screen.classList.remove("open"),
-              notice("Going solo", `You left the ${o[1]}.`, null, !0);
+              notice(L("CLIQUES_GOING_SOLO"), L("CLIQUES_YOU_LEFT_THE", { O: o[1] }), null, !0);
           },
         ],
       ],
@@ -350,10 +350,10 @@
   }
   function m(e, o, i) {
     const s = u();
-    s && s !== e && say(`I left the ${s[1]}.`),
+    s && s !== e && say(L("CLIQUES_I_LEFT_THE_2", { S: s[1] })),
       (t().clique = { id: e[0], since: state.age }),
       (t().popularity = clamp(a() + Math.round((e[4] - 50) / 10))),
-      say(`I joined the ${e[1]}.`),
+      say(L("CLIQUES_I_JOINED_THE", { E: e[1] })),
       renderStats(),
       screen.classList.remove("open"),
       notice(o, i, null, !0);
@@ -365,13 +365,13 @@
       return "ask" === o
         ? m(
             e,
-            "Accepted!",
-            `You asked the leader of the ${e[1]} if you could join their clique.<br><br>The leader welcomed you into the group and told you that you could start hanging out with them!`,
+            FL_I18N.L("SCHOOL_AND_ACCEPTED"),
+            `${FL_I18N.L("CLIQUES_YOU_ASKED_THE_LEADER_OF", { E: e[1] })}<br><br>${FL_I18N.L("CLIQUES_THE_LEADER_WELCOMED_YOU_INTO")}`,
           )
         : m(
             e,
-            "By Association!",
-            `You started hanging out with the ${e[1]} during lunch and joined their clique!`,
+            L("CLIQUES_BY_ASSOCIATION"),
+            L("CLIQUES_YOU_STARTED_HANGING_OUT_WITH", { E: e[1] }),
           );
     !(function (e, o, i) {
       const n = (t().cqNo ||= {})[e[0]] === state.age;
@@ -383,11 +383,11 @@
         renderStats(),
         screen.classList.remove("open"),
         say(
-          `I ${"hang" === i ? "tried to hang out with" : "asked to join"} the ${e[1]}, but they rejected me.`,
+          L("CLIQUES_I_THE_BUT_THEY_REJECTED", { VALUE: "hang" === i ? L("CLIQUES_TRIED_TO_HANG_OUT_WITH") : L("CLIQUES_ASKED_TO_JOIN"), E: e[1] }),
         ),
         notice(
-          "Rejected!",
-          `${"hang" === i ? `You tried to start hanging out with the ${e[1]}.` : `You asked the ${e[1]} if you could join them.`}<br><br>${n ? "The leader reminded you that you'd already been rejected." : o}`,
+          L("CLIQUES_REJECTED"),
+          `${"hang" === i ? L("CLIQUES_YOU_TRIED_TO_START_HANGING", { E: e[1] }) : L("CLIQUES_YOU_ASKED_THE_IF_YOU", { E: e[1] })}<br><br>${n ? L("CLIQUES_THE_LEADER_REMINDED_YOU_THAT") : o}`,
           null,
           !0,
         );
@@ -395,9 +395,9 @@
       e,
       i ||
         pickR([
-          "The leader said they aren't taking new members right now.",
-          "The group refused because you'd been causing problems with their members.",
-          "The leader refused because of a previous argument between you.",
+          L("CLIQUES_THE_LEADER_SAID_THEY_AREN"),
+          L("CLIQUES_THE_GROUP_REFUSED_BECAUSE_YOU"),
+          L("CLIQUES_THE_LEADER_REFUSED_BECAUSE_OF"),
         ]),
       o,
     );
@@ -410,7 +410,7 @@
     a &&
       a.insertAdjacentHTML(
         "afterend",
-        `<div class="row" data-s="cliques"><img src="${e("nerds")}" style="object-fit:contain"><div class="t"><b>Cliques</b><span>Join a school clique</span></div>${CHEV}</div>`,
+        `<div class="row" data-s="cliques"><img src="${e("nerds")}" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("CLIQUES_CLIQUES_2")}</b><span>${FL_I18N.L("CLIQUES_JOIN_A_SCHOOL_CLIQUE")}</span></div>${CHEV}</div>`,
       );
     const i = u(),
       s = sList.querySelector('[data-s="myclub"]') || sList.querySelector('[data-s="info"]');
@@ -418,7 +418,7 @@
       s &&
       s.insertAdjacentHTML(
         "afterend",
-        `<div class="row" data-s="myclique"><img src="${e(i[0])}" style="object-fit:contain"><div class="t"><b>${i[1]}</b><span>View your clique</span></div>${DOTS}</div>`,
+        `<div class="row" data-s="myclique"><img src="${e(i[0])}" style="object-fit:contain"><div class="t"><b>${i[1]}</b><span>${FL_I18N.L("CLIQUES_VIEW_YOUR_CLIQUE")}</span></div>${DOTS}</div>`,
       );
     const n = (e, t) => {
       const o = sList.querySelector(`[data-s="${e}"]`);

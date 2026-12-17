@@ -72,7 +72,7 @@
           // definition, and exempt from the rationing/informant risk below the
           // same way a head of state's own household would be in practice.
           state.nk = {
-            songbun: "Core",
+            songbun: FL_I18N.L("SPIRITS_AND_CORE"),
             loyalty: 95,
             heir: true,
             rank: "heir",
@@ -87,13 +87,13 @@
             const R = ROY_RANKS.earl;
             state.royal = {
               rank: "earl",
-              title: "Child of the Leader",
+              title: L("MENUS_AND_CHILD_OF_THE_LEADER"),
               nkTitle: !0, // ours, not a real monarchy — see relName patch below
-              place: "Pyongyang",
-              estate: "the State Residence",
+              place: FL_I18N.L("NK_PYONGYANG"),
+              estate: L("NK_THE_STATE_RESIDENCE"),
               respect: rnd(60, 80),
-              honorific: "Your excellency",
-              acquired: "Birth",
+              honorific: L("ROYALTY_AND_YOUR_EXCELLENCY"),
+              acquired: FL_I18N.L("ROYALTY_AND_BIRTH"),
               years: 0,
               salary: Math.round(R.pay * (0.9 + 0.2 * Math.random())),
               activeAt: -1,
@@ -130,7 +130,7 @@
                 if (!p || p.royal) return;
                 const oldJob = p.job;
                 p.royal = { rank, title, nkTitle: !0 };
-                p.job = "Royalty";
+                p.job = FL_I18N.L("TIMBER_METALS_ROYALTY");
                 if (p.look) {
                   try {
                     p.look.crown = ROY_RANKS[rank].crown["f" === p.gender ? 1 : 0];
@@ -150,13 +150,13 @@
               };
               const father = state.parents.find((p) => "Father" === p.role) || state.parents[0];
               const mother = state.parents.find((p) => "Mother" === p.role) || state.parents[1];
-              giveRoyal(father, leaderIsFather ? "monarch" : "duke", leaderIsFather ? "Supreme Leader" : "Spouse of the Leader");
-              giveRoyal(mother, leaderIsFather ? "duke" : "monarch", leaderIsFather ? "Spouse of the Leader" : "Supreme Leader");
+              giveRoyal(father, leaderIsFather ? "monarch" : "duke", leaderIsFather ? L("NK_SUPREME_LEADER") : L("NK_SPOUSE_OF_THE_LEADER"));
+              giveRoyal(mother, leaderIsFather ? "duke" : "monarch", leaderIsFather ? L("NK_SPOUSE_OF_THE_LEADER") : L("NK_SUPREME_LEADER"));
             }
           }
           notice(
-            "Child of the Leader",
-            "You were born into the ruling family at the top of North Korea's political system. The Party treats your household as untouchable, and leadership may one day pass to you.",
+            L("MENUS_AND_CHILD_OF_THE_LEADER"),
+            L("NK_YOU_WERE_BORN_INTO_THE"),
             null,
             !0,
           );
@@ -165,7 +165,7 @@
           // classification (core / wavering / hostile), used only as flavor and
           // as a light modifier on a few odds below.
           const roll = Math.random();
-          const songbun = roll < 0.15 ? "Core" : roll < 0.7 ? "Wavering" : "Hostile";
+          const songbun = roll < 0.15 ? FL_I18N.L("SPIRITS_AND_CORE") : roll < 0.7 ? FL_I18N.L("NK_WAVERING") : FL_I18N.L("BLACKMARKET_HOSTILE");
           const startLoyalty = songbun === "Core" ? rnd(55, 75) : songbun === "Wavering" ? rnd(35, 55) : rnd(15, 35);
           state.nk = {
             songbun,
@@ -177,12 +177,12 @@
             caughtOnce: false,
           };
           notice(
-            `Songbun: ${songbun}`,
+            FL_I18N.L("NK_SONGBUN", { SONGBUN: songbun }),
             songbun === "Core"
-              ? "Your family's background is politically trusted. Doors open a little easier for you, and people assume your loyalty before you've shown it."
+              ? L("NK_YOUR_FAMILY_S_BACKGROUND_IS")
               : songbun === "Wavering"
-                ? "Your family's background is politically unremarkable &mdash; neither trusted nor suspect. You get by, as long as you don't draw attention."
-                : "Your family's background is politically suspect, for reasons that may go back generations and have nothing to do with anything you've done. People watch you a little more closely for it.",
+                ? `${FL_I18N.L("NK_YOUR_FAMILY_S_BACKGROUND_IS_3")} &mdash; ${FL_I18N.L("NK_NEITHER_TRUSTED_NOR_SUSPECT_YOU")}`
+                : L("NK_YOUR_FAMILY_S_BACKGROUND_IS_2"),
             null,
             !0,
           );
@@ -220,39 +220,39 @@
         state.stats.Health = clamp(state.stats.Health - hit);
         state.stats.Happiness = clamp(state.stats.Happiness - Math.ceil(hit / 2));
         renderStats();
-        say("Rations were short again this year.");
+        say(L("NK_RATIONS_WERE_SHORT_AGAIN_THIS"));
       }
 
       // -- mandatory weekly ideology sessions apply once you're old enough to work
       if (age >= 14 && m.lastSession !== age && chance(0.22)) {
         m.lastSession = age;
         jCard({
-          tag: "Weekly Session",
+          tag: L("NK_WEEKLY_SESSION"),
           iconSrc: "emoji/1f4e3.png",
-          title: "Self-Criticism Session",
-          lead: "Once a week, your work unit gathers to criticize their own shortcomings and each other's, then reaffirm loyalty to the Party. It's your turn to speak.",
+          title: L("NK_SELF_CRITICISM_SESSION"),
+          lead: L("NK_ONCE_A_WEEK_YOUR_WORK"),
           choices: [
             [
-              "Throw yourself into it",
+              L("NK_THROW_YOURSELF_INTO_IT"),
               () => {
                 adjustLoyalty(rnd(4, 8));
                 state.stats.Happiness = clamp(state.stats.Happiness - rnd(2, 5));
                 renderStats();
-                say("I gave an enthusiastic self-criticism at the weekly session.");
+                say(L("NK_I_GAVE_AN_ENTHUSIASTIC_SELF"));
               },
             ],
             [
-              "Go through the motions",
+              L("NK_GO_THROUGH_THE_MOTIONS"),
               () => {
                 adjustLoyalty(rnd(0, 2));
-                say("I said what was expected of me at the weekly session, nothing more.");
+                say(L("NK_I_SAID_WHAT_WAS_EXPECTED"));
               },
             ],
             [
-              "Stay quiet and hope it passes",
+              L("NK_STAY_QUIET_AND_HOPE_IT"),
               () => {
                 adjustLoyalty(-rnd(3, 7));
-                say("I kept my head down at the weekly session instead of speaking up.");
+                say(L("NK_I_KEPT_MY_HEAD_DOWN"));
               },
             ],
           ],
@@ -265,27 +265,27 @@
       const riskChance = Math.max(0.005, base - m.loyalty / 2500);
       if (age >= 12 && chance(riskChance)) {
         jCard({
-          tag: "State Security",
+          tag: L("NK_STATE_SECURITY"),
           iconSrc: "emoji/1f575-fe0f.png",
-          title: "A Report Has Been Filed",
-          lead: "A neighbor reported something you said or did as disloyal. Two officers from State Security want to talk to you about it.",
+          title: L("NK_A_REPORT_HAS_BEEN_FILED"),
+          lead: L("NK_A_NEIGHBOR_REPORTED_SOMETHING_YOU"),
           choices: [
             [
-              "Deny everything",
+              L("PARENT_EVENTS_DENY_EVERYTHING"),
               () => {
                 if (chance(0.35 + m.loyalty / 300)) {
-                  say("I talked my way out of the report from State Security.");
+                  say(L("NK_I_TALKED_MY_WAY_OUT"));
                   adjustLoyalty(-rnd(2, 5));
                 } else sendToCamp(m, "anti-state agitation");
               },
             ],
             [
-              "Confess and beg forgiveness",
+              L("NK_CONFESS_AND_BEG_FORGIVENESS"),
               () => {
                 if (chance(0.55 + m.loyalty / 250)) {
                   adjustLoyalty(rnd(3, 6));
                   state.stats.Happiness = clamp(state.stats.Happiness - rnd(5, 10));
-                  say("I confessed and was let off with a warning, for now.");
+                  say(L("NK_I_CONFESSED_AND_WAS_LET"));
                   renderStats();
                 } else sendToCamp(m, "anti-state agitation");
               },
@@ -300,11 +300,11 @@
       m.caughtOnce = true;
       adjustLoyalty(-rnd(10, 20));
       const years = rnd(3, 15);
-      say(`I was sent to a political prison camp for ${crime}.`);
+      say(L("NK_I_WAS_SENT_TO_A", { CRIME: crime }));
       goToPrison({
         crime,
-        name: "a remote political prison camp",
-        sec: "Maximum",
+        name: L("NK_A_REMOTE_POLITICAL_PRISON_CAMP"),
+        sec: FL_I18N.L("CRIME_AND_MAXIMUM"),
         years,
         served: 0,
         juv: state.age < 18,
@@ -321,36 +321,36 @@
       if (!chance(0.02)) return;
 
       jCard({
-        tag: "A Way Out",
+        tag: L("NK_A_WAY_OUT"),
         iconSrc: "emoji/1f512.png",
-        title: "The Border",
-        lead: "You've heard of a route across the river into China, used by a handful of people from your town. Guards patrol it, and getting caught means a camp sentence, maybe worse. Getting through means never coming back.",
+        title: L("NK_THE_BORDER"),
+        lead: L("NK_YOU_VE_HEARD_OF_A"),
         choices: [
           [
-            "Attempt the crossing",
+            L("NK_ATTEMPT_THE_CROSSING"),
             () => {
               const oddsOfSuccess = 0.08 + (100 - m.loyalty) / 1500; // lower loyalty/suspicion, marginally easier to slip away unmissed
               if (chance(oddsOfSuccess)) {
                 m.defected = true;
-                say("I made it across the border. I'm not going back.");
+                say(L("NK_I_MADE_IT_ACROSS_THE"));
                 notice(
-                  "Out",
-                  "You crossed into China and, eventually, out of North Korea for good. You'll spend years rebuilding a life from nothing, but you're out.",
+                  FL_I18N.L("MAFIA_OUT"),
+                  L("NK_YOU_CROSSED_INTO_CHINA_AND"),
                   null,
                   !0,
                 );
                 state.stats.Happiness = clamp(state.stats.Happiness + rnd(10, 20));
                 renderStats();
               } else {
-                sendToCamp(m, "attempting to flee the country");
+                sendToCamp(m, L("NK_ATTEMPTING_TO_FLEE_THE_COUNTRY"));
               }
             },
             "tred",
           ],
           [
-            "Not worth the risk",
+            L("NK_NOT_WORTH_THE_RISK"),
             () => {
-              say("I thought about the border crossing, but I couldn't bring myself to try it.");
+              say(L("NK_I_THOUGHT_ABOUT_THE_BORDER"));
             },
           ],
         ],
@@ -375,21 +375,21 @@
 
       if (m.rank === "heir" && chance(0.05)) {
         jCard({
-          tag: "Succession",
+          tag: FL_I18N.L("NK_SUCCESSION"),
           iconSrc: "emoji/1f4dc.png",
-          title: "Appointed Chairman",
-          lead: "The Party has appointed you Chairman of the State Affairs Commission &mdash; the country's top state body. It's widely seen as the step before full leadership.",
+          title: L("NK_APPOINTED_CHAIRMAN"),
+          lead: `${FL_I18N.L("NK_THE_PARTY_HAS_APPOINTED_YOU")} &mdash; ${FL_I18N.L("NK_THE_COUNTRY_S_TOP_STATE")}`,
           choices: [
             [
-              "Accept the appointment",
+              L("CHURCH_ACCEPT_THE_APPOINTMENT"),
               () => {
                 m.rank = "chairman";
                 if (state.royal) {
                   const R = ROY_RANKS.duke;
                   state.royal.rank = "duke";
-                  state.royal.title = "Chairman";
-                  state.royal.honorific = "Your grace";
-                  state.royal.acquired = "Appointment";
+                  state.royal.title = FL_I18N.L("MAFIA_CHAIRMAN");
+                  state.royal.honorific = L("ROYALTY_AND_YOUR_GRACE");
+                  state.royal.acquired = FL_I18N.L("NK_APPOINTMENT");
                   state.royal.years = 0;
                   state.royal.salary = Math.round(R.pay * (0.9 + 0.2 * Math.random()));
                 }
@@ -397,10 +397,10 @@
                 state.stats.Happiness = clamp(state.stats.Happiness + rnd(3, 10));
                 renderStats();
                 typeof renderAvatar === "function" && renderAvatar();
-                say("I was appointed Chairman of the State Affairs Commission.");
+                say(L("NK_I_WAS_APPOINTED_CHAIRMAN_OF"));
                 notice(
-                  "Chairman",
-                  "You now sit at the head of the country's top state body, one rung below the Supreme Leader. Officials who barely acknowledged you before now wait on your word.",
+                  FL_I18N.L("MAFIA_CHAIRMAN"),
+                  L("NK_YOU_NOW_SIT_AT_THE"),
                   null,
                   !0,
                 );
@@ -413,21 +413,21 @@
 
       if (m.rank === "chairman" && chance(0.06)) {
         jCard({
-          tag: "Succession",
+          tag: FL_I18N.L("NK_SUCCESSION"),
           iconSrc: "emoji/1f451.png",
-          title: "A New Leader",
-          lead: "The Party has announced that supreme leadership is passing to you. State media is already rehearsing the broadcast.",
+          title: L("NK_A_NEW_LEADER"),
+          lead: L("NK_THE_PARTY_HAS_ANNOUNCED_THAT"),
           choices: [
             [
-              "Accept the leadership",
+              L("NK_ACCEPT_THE_LEADERSHIP"),
               () => {
                 m.rank = "leader";
                 if (state.royal) {
                   const R = ROY_RANKS.monarch;
                   state.royal.rank = "monarch";
-                  state.royal.title = "Supreme Leader";
-                  state.royal.honorific = "Your majesty";
-                  state.royal.acquired = "Succession";
+                  state.royal.title = L("NK_SUPREME_LEADER");
+                  state.royal.honorific = L("ROYALTY_AND_YOUR_MAJESTY");
+                  state.royal.acquired = FL_I18N.L("NK_SUCCESSION");
                   state.royal.years = 0;
                   state.royal.salary = R.pay;
                 }
@@ -435,10 +435,10 @@
                 state.stats.Happiness = clamp(state.stats.Happiness + rnd(5, 15));
                 renderStats();
                 typeof renderAvatar === "function" && renderAvatar();
-                say("I became the Supreme Leader of North Korea.");
+                say(L("NK_I_BECAME_THE_SUPREME_LEADER"));
                 notice(
-                  "Supreme Leader",
-                  "Portraits of you now hang in every home and office in the country. Every decision &mdash; the economy, the military, who gets fed first &mdash; is yours to make, and yours to answer for.",
+                  L("NK_SUPREME_LEADER"),
+                  `${FL_I18N.L("NK_PORTRAITS_OF_YOU_NOW_HANG")} &mdash; ${FL_I18N.L("NK_THE_ECONOMY_THE_MILITARY_WHO")} &mdash; ${FL_I18N.L("NK_IS_YOURS_TO_MAKE_AND")}`,
                   null,
                   !0,
                 );

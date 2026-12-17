@@ -1,0 +1,12 @@
+﻿l_russian:
+ WARD_CALL_HOME:0 "Уравнять Дом"
+ WARD_CALL_YOUR:0 "Уравнять your $BY$"
+ WARD_TAKE_THEM:0 "Принять их"
+ WARD_CALL_THE_NURSE:0 "Уравнять the nurse"
+ WARD_ASK_THEM_TO_STOP:0 "Попросить их прекратить"
+ WARD_NEW_ARRIVAL:0 "Новое поступление"
+ WARD_KEEP_IT_PRIVATE:0 "Держи при себе"
+ WARD_CALL_MY_THERAPIST_OR_SOMEONE:0 "Уравнять my therapist or someone I trust"
+ WARD_NO_ONE:0 "Никто"
+ WARD_PATIENT:0 "пациент"
+ WARD_WEEKS:0 "$S$ нед."

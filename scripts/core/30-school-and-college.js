@@ -53,51 +53,51 @@ function meritScholarship(record) {
   if (record.grades >= 70 && chance(odds)) {
     state.scholarship = true;
     academic.meritScholarship = true;
-    say("I earned an academic scholarship for university!");
+    say(L("SCHOOL_AND_I_EARNED_AN_ACADEMIC_SCHOLARSHIP"));
     queuePopup(() =>
       eduCard({
         icon: "1f393",
-        title: "Scholarship",
-        lead: "Your grades and hard work earned you an academic scholarship! It will cover your university tuition.",
+        title: FL_I18N.L("SCHOOL_AND_SCHOLARSHIP"),
+        lead: L("SCHOOL_AND_YOUR_GRADES_AND_HARD_WORK"),
         rows: [
-          ["Final Grades", `${record.grades}%`],
-          ["Extracurricular Years", academic.clubYears],
-          ["Years Studying Harder", academic.studyYears],
+          [L("SCHOOL_AND_FINAL_GRADES"), `${record.grades}%`],
+          [L("SCHOOL_AND_EXTRACURRICULAR_YEARS"), academic.clubYears],
+          [L("SCHOOL_AND_YEARS_STUDYING_HARDER"), academic.studyYears],
         ],
       }),
     );
   }
 }
 const UNI_WORDS = [
-  "State University",
-  "University",
-  "College",
-  "Institute of Technology",
-  "Polytechnic University",
+  L("SCHOOL_AND_STATE_UNIVERSITY"),
+  FL_I18N.L("JOBS_UNIVERSITY"),
+  FL_I18N.L("SPEND_EVENTS_COLLEGE"),
+  L("SCHOOL_AND_INSTITUTE_OF_TECHNOLOGY"),
+  L("SCHOOL_AND_POLYTECHNIC_UNIVERSITY"),
 ];
 const MAJORS = [
-  "Biology",
-  "Business",
-  "Chemistry",
-  "Computer Science",
-  "Economics",
-  "Engineering",
-  "English",
-  "History",
-  "Mathematics",
-  "Nursing",
-  "Philosophy",
-  "Physics",
-  "Political Science",
-  "Psychology",
-  "Sociology",
-  "Graphic Design",
-  "Journalism",
-  "Music",
-  "Theater",
-  "Criminal Justice",
-  "Religious Studies",
-  "Theology",
+  FL_I18N.L("SCHOOL_AND_BIOLOGY"),
+  FL_I18N.L("KID_EVENTS_BUSINESS"),
+  FL_I18N.L("AVATAR_AND_CHEMISTRY"),
+  L("SCHOOL_AND_COMPUTER_SCIENCE"),
+  FL_I18N.L("SCHOOL_AND_ECONOMICS"),
+  FL_I18N.L("AVATAR_AND_ENGINEERING"),
+  FL_I18N.L("WEB_AND_ENGLISH"),
+  FL_I18N.L("AVATAR_AND_HISTORY"),
+  FL_I18N.L("AVATAR_AND_MATHEMATICS"),
+  FL_I18N.L("SCHOOL_AND_NURSING"),
+  FL_I18N.L("AVATAR_AND_PHILOSOPHY"),
+  FL_I18N.L("SCHOOL_AND_PHYSICS"),
+  L("SCHOOL_AND_POLITICAL_SCIENCE"),
+  FL_I18N.L("SCHOOL_AND_PSYCHOLOGY"),
+  FL_I18N.L("SCHOOL_AND_SOCIOLOGY"),
+  L("SCHOOL_AND_GRAPHIC_DESIGN"),
+  FL_I18N.L("SCHOOL_AND_JOURNALISM"),
+  FL_I18N.L("KID_EVENTS_MUSIC"),
+  FL_I18N.L("KID_EVENTS_THEATER"),
+  L("SCHOOL_AND_CRIMINAL_JUSTICE"),
+  L("SCHOOL_AND_RELIGIOUS_STUDIES"),
+  FL_I18N.L("AVATAR_AND_THEOLOGY"),
 ];
 function graduationCard() {
   if (state.dead || state.prison || state.uni) {
@@ -106,16 +106,16 @@ function graduationCard() {
   const options = [];
   if (!state.goldenDiploma) {
     options.push([
-      "Golden diploma",
+      L("SCHOOL_AND_GOLDEN_DIPLOMA"),
       () => {
         state.goldenDiploma = true;
         state.stats.Smarts = 100;
         renderStats();
         play("achievement");
-        say("I received a golden diploma!");
+        say(L("SCHOOL_AND_I_RECEIVED_A_GOLDEN_DIPLOMA"));
         notice(
-          "Golden diploma",
-          "You received a golden diploma! Your Smarts are now maxed out.",
+          L("SCHOOL_AND_GOLDEN_DIPLOMA"),
+          L("SCHOOL_AND_YOU_RECEIVED_A_GOLDEN_DIPLOMA"),
           () => whenClear(graduationCard),
           true,
           '<img src="school/golden-diploma.png" alt="" style="width:64px;height:64px;margin-top:14px">',
@@ -125,31 +125,31 @@ function graduationCard() {
     ]);
   }
   options.push(
-    ["Apply to university", applyUniversity],
+    [L("SCHOOL_AND_APPLY_TO_UNIVERSITY"), applyUniversity],
     [
-      "Look for a job",
+      L("SCHOOL_AND_LOOK_FOR_A_JOB"),
       () => {
-        say("I decided to look for a job.");
+        say(L("SCHOOL_AND_I_DECIDED_TO_LOOK_FOR"));
         screen.classList.add("open");
         openOccupation();
       },
     ],
     [
-      "Take some time off",
+      L("SCHOOL_AND_TAKE_SOME_TIME_OFF"),
       () => {
         state.stats.Happiness = clamp(state.stats.Happiness + rint(3, 8));
         renderStats();
-        say("I decided to take some time off after high school.");
-        notice("Time off", "You decided to take some time off to figure out what to do next.", null, true);
+        say(L("SCHOOL_AND_I_DECIDED_TO_TAKE_SOME"));
+        notice(L("SCHOOL_AND_TIME_OFF"), L("SCHOOL_AND_YOU_DECIDED_TO_TAKE_SOME"), null, true);
       },
     ],
   );
   jCard({
-    tag: "Education",
+    tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
     iconSrc: "school/grad-cap.png",
-    title: "Graduation",
+    title: FL_I18N.L("DEATH_AND_GRADUATION"),
     surprise: true,
-    lead: "You graduated from high school.<br><br>What will you do now?",
+    lead: `${FL_I18N.L("SCHOOL_AND_YOU_GRADUATED_FROM_HIGH_SCHOOL")}<br><br>${FL_I18N.L("SCHOOL_AND_WHAT_WILL_YOU_DO_NOW")}`,
     choices: options,
   });
 }
@@ -160,12 +160,12 @@ function applyUniversityOld() {
   const schoolName = `${chance(0.5) ? any(SCHOOL_WORDS) : any(LAST)} ${any(UNI_WORDS)}`;
   const major = any(MAJORS);
   const odds = Math.max(0.15, Math.min(0.97, (state.stats.Smarts + (state.goldenDiploma ? 60 : 0)) / 110));
-  say(`I applied to ${schoolName}.`);
+  say(L("SCHOOL_AND_I_APPLIED_TO", { SCHOOL_NAME: schoolName }));
   if (!chance(odds)) {
-    say(`I was rejected by ${schoolName}.`);
+    say(L("SCHOOL_AND_I_WAS_REJECTED_BY", { SCHOOL_NAME: schoolName }));
     return notice(
-      "Rejected",
-      `Your application to ${schoolName} was rejected.`,
+      FL_I18N.L("LIFE_EVENTS_REJECTED"),
+      L("SCHOOL_AND_YOUR_APPLICATION_TO_WAS_REJECTED", { SCHOOL_NAME: schoolName }),
       () => whenClear(graduationCard),
       true,
     );
@@ -173,46 +173,46 @@ function applyUniversityOld() {
   const cost = rint(15, 45) * 1000;
   const relatives = aliveParents().filter((parent) => parent.rel >= 40);
   jCard({
-    tag: "Education",
+    tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
     iconSrc: "school/grad-cap.png",
-    title: "Accepted!",
-    lead: `You were accepted to ${schoolName}!<br><br>How will you pay for your education?`,
+    title: FL_I18N.L("SCHOOL_AND_ACCEPTED"),
+    lead: `${FL_I18N.L("SCHOOL_AND_YOU_WERE_ACCEPTED_TO", { SCHOOL_NAME: schoolName })}<br><br>${FL_I18N.L("SCHOOL_AND_HOW_WILL_YOU_PAY_FOR_2")}`,
     rows: [
-      ["University", schoolName],
-      ["Major", major],
-      ["Tuition", `${usd(cost)}/yr`],
+      [FL_I18N.L("JOBS_UNIVERSITY"), schoolName],
+      [FL_I18N.L("JOBS_MAJOR"), major],
+      [FL_I18N.L("SCHOOL_AND_TUITION"), `${usd(cost)}/yr`],
     ],
     choices: [
       [
-        "Ask my parents to pay",
+        L("SCHOOL_AND_ASK_MY_PARENTS_TO_PAY"),
         () => {
           if (relatives.length && chance(0.65)) {
-            say(`My parents agreed to pay for my education at ${schoolName}.`);
-            return enroll(schoolName, major, "Your parents agreed to pay your tuition!");
+            say(L("SCHOOL_AND_MY_PARENTS_AGREED_TO_PAY", { SCHOOL_NAME: schoolName }));
+            return enroll(schoolName, major, L("SCHOOL_AND_YOUR_PARENTS_AGREED_TO_PAY"));
           }
-          say("My parents refused to pay for my education.");
+          say(L("SCHOOL_AND_MY_PARENTS_REFUSED_TO_PAY"));
           notice(
-            "No way",
-            "Your parents refused to pay for your education.",
+            L("KID_EVENTS_NO_WAY"),
+            L("SCHOOL_AND_YOUR_PARENTS_REFUSED_TO_PAY"),
             () => applyUniversity.pay(schoolName, major, cost),
             true,
           );
         },
       ],
       [
-        "Take out student loans",
+        L("SCHOOL_AND_TAKE_OUT_STUDENT_LOANS"),
         () => {
-          say(`I took out ${usd(cost * 4)} in student loans.`);
-          enroll(schoolName, major, `You took out ${usd(cost * 4)} in student loans.`);
+          say(L("SCHOOL_AND_I_TOOK_OUT_IN_STUDENT", { USD: usd(cost * 4) }));
+          enroll(schoolName, major, L("SCHOOL_AND_YOU_TOOK_OUT_IN_STUDENT", { USD: usd(cost * 4) }));
         },
       ],
       [
-        "Pay for it myself",
+        L("SCHOOL_AND_PAY_FOR_IT_MYSELF"),
         () => {
           if (state.money < cost * 4) {
             return notice(
-              "Flat broke",
-              "You don't have enough money to pay for university yourself.",
+              L("HOUSING_CARS_FLAT_BROKE"),
+              L("SCHOOL_AND_YOU_DON_T_HAVE_ENOUGH"),
               () => applyUniversity.pay(schoolName, major, cost),
               true,
               brokeRows(cost * 4),
@@ -221,7 +221,7 @@ function applyUniversityOld() {
           state.money -= cost * 4;
           renderStats();
           chaChing();
-          enroll(schoolName, major, `You paid ${usd(cost * 4)} for university yourself.`);
+          enroll(schoolName, major, L("SCHOOL_AND_YOU_PAID_FOR_UNIVERSITY_YOURSELF", { USD: usd(cost * 4) }));
         },
       ],
     ],
@@ -233,29 +233,29 @@ function enroll(school, major, intro) {
     major: major,
     start: state.age,
   };
-  say(`I started studying ${major} at ${school}.`);
+  say(L("SCHOOL_AND_I_STARTED_STUDYING_AT", { MAJOR: major, SCHOOL: school }));
   renderAvatar();
-  notice("University", `${intro}<br><br>You are now studying ${major} at ${school}.`, null, true);
+  notice(FL_I18N.L("JOBS_UNIVERSITY"), `${intro}<br><br>${FL_I18N.L("SCHOOL_AND_YOU_ARE_NOW_STUDYING_AT", { MAJOR: major, SCHOOL: school })}`, null, true);
 }
 applyUniversity.pay = (school, major, cost) =>
   jCard({
-    tag: "Education",
+    tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
     iconSrc: "school/grad-cap.png",
-    title: "Tuition",
-    lead: `How will you pay for ${school}?`,
-    rows: [["Tuition", `${usd(cost)}/yr`]],
+    title: FL_I18N.L("SCHOOL_AND_TUITION"),
+    lead: L("SCHOOL_AND_HOW_WILL_YOU_PAY_FOR", { SCHOOL: school }),
+    rows: [[FL_I18N.L("SCHOOL_AND_TUITION"), `${usd(cost)}/yr`]],
     choices: [
       [
-        "Take out student loans",
+        L("SCHOOL_AND_TAKE_OUT_STUDENT_LOANS"),
         () => {
-          say(`I took out ${usd(cost * 4)} in student loans.`);
-          enroll(school, major, `You took out ${usd(cost * 4)} in student loans.`);
+          say(L("SCHOOL_AND_I_TOOK_OUT_IN_STUDENT", { USD: usd(cost * 4) }));
+          enroll(school, major, L("SCHOOL_AND_YOU_TOOK_OUT_IN_STUDENT", { USD: usd(cost * 4) }));
         },
       ],
       [
-        "Never mind",
+        L("SOCIAL_ACCOUNTS_NEVER_MIND"),
         () => {
-          say(`I decided not to go to ${school}.`);
+          say(L("SCHOOL_AND_I_DECIDED_NOT_TO_GO", { SCHOOL: school }));
         },
       ],
     ],
@@ -266,145 +266,145 @@ applyUniversity.pay = (school, major, cost) =>
 // =================================================================================================
 const EDU_PROGS = {
   cc: {
-    name: "Community College",
+    name: L("SCHOOL_AND_COMMUNITY_COLLEGE"),
     ico: "college",
-    sub: "Take some local classes",
+    sub: L("SCHOOL_AND_TAKE_SOME_LOCAL_CLASSES"),
     years: 2,
     cost: 0,
-    verb: "Enroll in community college today!",
+    verb: L("SCHOOL_AND_ENROLL_IN_COMMUNITY_COLLEGE_TODAY"),
   },
   uni: {
-    name: "University",
+    name: FL_I18N.L("JOBS_UNIVERSITY"),
     ico: "university",
-    sub: "Get a college degree",
+    sub: L("SCHOOL_AND_GET_A_COLLEGE_DEGREE"),
     years: 4,
     major: true,
-    verb: "Apply to university today!",
+    verb: L("SCHOOL_AND_APPLY_TO_UNIVERSITY_TODAY"),
     tuition: [15, 45],
   },
   grad: {
-    name: "Graduate School",
+    name: L("JOBS_GRADUATE_SCHOOL"),
     ico: "grad-cap",
-    sub: "Continue your university focus",
+    sub: L("SCHOOL_AND_CONTINUE_YOUR_UNIVERSITY_FOCUS"),
     years: 2,
     needsUni: true,
-    verb: "Apply to graduate school today!",
+    verb: L("SCHOOL_AND_APPLY_TO_GRADUATE_SCHOOL_TODAY"),
     tuition: [20, 50],
-    degree: "Master's Degree",
+    degree: L("SCHOOL_AND_MASTER_S_DEGREE"),
   },
   business: {
-    name: "Business School",
+    name: L("SCHOOL_AND_BUSINESS_SCHOOL"),
     ico: "business",
-    sub: "Study to be a business leader",
+    sub: L("SCHOOL_AND_STUDY_TO_BE_A_BUSINESS"),
     years: 2,
     needsUni: true,
-    verb: "Apply to business school today!",
+    verb: L("SCHOOL_AND_APPLY_TO_BUSINESS_SCHOOL_TODAY"),
     tuition: [40, 75],
     degree: "MBA",
   },
   dental: {
-    name: "Dental School",
+    name: L("JOBS_DENTAL_SCHOOL"),
     ico: "dental",
-    sub: "Study to be a dentist",
+    sub: L("SCHOOL_AND_STUDY_TO_BE_A_DENTIST"),
     years: 4,
     needsUni: true,
-    verb: "Apply to dental school today!",
+    verb: L("SCHOOL_AND_APPLY_TO_DENTAL_SCHOOL_TODAY"),
     tuition: [45, 80],
-    degree: "Dental Degree",
+    degree: L("SCHOOL_AND_DENTAL_DEGREE"),
   },
   law: {
-    name: "Law School",
+    name: L("JOBS_LAW_SCHOOL"),
     ico: "law",
-    sub: "Study to be a lawyer",
+    sub: L("SCHOOL_AND_STUDY_TO_BE_A_LAWYER"),
     years: 3,
     needsUni: true,
-    verb: "Apply to law school today!",
+    verb: L("SCHOOL_AND_APPLY_TO_LAW_SCHOOL_TODAY"),
     tuition: [40, 70],
-    degree: "Law Degree",
+    degree: L("SCHOOL_AND_LAW_DEGREE"),
   },
   medical: {
-    name: "Medical School",
+    name: L("JOBS_MEDICAL_SCHOOL"),
     ico: "medical",
-    sub: "Study to be a doctor",
+    sub: L("SCHOOL_AND_STUDY_TO_BE_A_DOCTOR"),
     years: 4,
     needsUni: true,
-    verb: "Apply to medical school today!",
+    verb: L("SCHOOL_AND_APPLY_TO_MEDICAL_SCHOOL_TODAY"),
     tuition: [50, 90],
-    degree: "Medical Degree",
+    degree: L("SCHOOL_AND_MEDICAL_DEGREE"),
   },
   nursing: {
-    name: "Nursing School",
+    name: L("JOBS_NURSING_SCHOOL"),
     ico: "nursing",
-    sub: "Study to be a nurse",
+    sub: L("SCHOOL_AND_STUDY_TO_BE_A_NURSE"),
     years: 2,
     needsUni: true,
-    verb: "Apply to nursing school today!",
+    verb: L("SCHOOL_AND_APPLY_TO_NURSING_SCHOOL_TODAY"),
     tuition: [20, 40],
-    degree: "Nursing Degree",
+    degree: L("SCHOOL_AND_NURSING_DEGREE"),
   },
   pharmacy: {
-    name: "Pharmacy School",
+    name: L("JOBS_PHARMACY_SCHOOL"),
     ico: "pharmacy",
-    sub: "Study to be a pharmacist",
+    sub: L("SCHOOL_AND_STUDY_TO_BE_A_PHARMACIST"),
     years: 4,
     needsUni: true,
-    verb: "Apply to pharmacy school today!",
+    verb: L("SCHOOL_AND_APPLY_TO_PHARMACY_SCHOOL_TODAY"),
     tuition: [35, 60],
-    degree: "Pharmacy Degree",
+    degree: L("SCHOOL_AND_PHARMACY_DEGREE"),
   },
   vet: {
-    name: "Veterinary School",
+    name: L("JOBS_VETERINARY_SCHOOL"),
     ico: "vet",
-    sub: "Study to be a veterinarian",
+    sub: L("SCHOOL_AND_STUDY_TO_BE_A_VETERINARIAN"),
     years: 4,
     needsUni: true,
-    verb: "Apply to veterinary school today!",
+    verb: L("SCHOOL_AND_APPLY_TO_VETERINARY_SCHOOL_TODAY"),
     tuition: [35, 65],
-    degree: "Veterinary Degree",
+    degree: L("SCHOOL_AND_VETERINARY_DEGREE"),
   },
   normal: {
-    name: "Teacher Training",
+    name: L("SCHOOL_AND_TEACHER_TRAINING"),
     ico: "college",
-    sub: "Train to be a schoolteacher",
+    sub: L("SCHOOL_AND_TRAIN_TO_BE_A_SCHOOLTEACHER"),
     years: 2,
     era: true,
-    verb: "Train to be a teacher!",
-    degree: "Teaching Certificate",
+    verb: L("SCHOOL_AND_TRAIN_TO_BE_A_TEACHER"),
+    degree: L("SCHOOL_AND_TEACHING_CERTIFICATE"),
   },
 };
 const UNI_MAJORS = [
-  "Finance",
-  "Accounting",
-  "Marketing",
-  "Mathematics",
-  "Communications",
-  "Information Systems",
-  "Nursing",
-  "Graphic Design",
-  "Psychology",
-  "Biology",
-  "Chemistry",
-  "Computer Science",
-  "Criminal Justice",
-  "Economics",
-  "Education",
-  "Engineering",
-  "English",
-  "Film",
-  "History",
-  "Journalism",
-  "Music",
-  "Philosophy",
-  "Physics",
-  "Political Science",
-  "Sociology",
-  "Theater",
-  "Dance",
-  "Art",
-  "Architecture",
-  "Business",
-  "Religious Studies",
-  "Theology",
+  FL_I18N.L("RELATIONSHIPS_AND_FINANCE"),
+  FL_I18N.L("HOUSING_CARS_ACCOUNTING"),
+  FL_I18N.L("SCHOOL_AND_MARKETING"),
+  FL_I18N.L("AVATAR_AND_MATHEMATICS"),
+  FL_I18N.L("SCHOOL_AND_COMMUNICATIONS"),
+  L("SCHOOL_AND_INFORMATION_SYSTEMS"),
+  FL_I18N.L("SCHOOL_AND_NURSING"),
+  L("SCHOOL_AND_GRAPHIC_DESIGN"),
+  FL_I18N.L("SCHOOL_AND_PSYCHOLOGY"),
+  FL_I18N.L("SCHOOL_AND_BIOLOGY"),
+  FL_I18N.L("AVATAR_AND_CHEMISTRY"),
+  L("SCHOOL_AND_COMPUTER_SCIENCE"),
+  L("SCHOOL_AND_CRIMINAL_JUSTICE"),
+  FL_I18N.L("SCHOOL_AND_ECONOMICS"),
+  FL_I18N.L("SPEND_EVENTS_EDUCATION"),
+  FL_I18N.L("AVATAR_AND_ENGINEERING"),
+  FL_I18N.L("WEB_AND_ENGLISH"),
+  FL_I18N.L("SCHOOL_AND_FILM"),
+  FL_I18N.L("AVATAR_AND_HISTORY"),
+  FL_I18N.L("SCHOOL_AND_JOURNALISM"),
+  FL_I18N.L("KID_EVENTS_MUSIC"),
+  FL_I18N.L("AVATAR_AND_PHILOSOPHY"),
+  FL_I18N.L("SCHOOL_AND_PHYSICS"),
+  L("SCHOOL_AND_POLITICAL_SCIENCE"),
+  FL_I18N.L("SCHOOL_AND_SOCIOLOGY"),
+  FL_I18N.L("KID_EVENTS_THEATER"),
+  FL_I18N.L("KID_EVENTS_DANCE"),
+  FL_I18N.L("KID_EVENTS_ART"),
+  FL_I18N.L("AVATAR_AND_ARCHITECTURE"),
+  FL_I18N.L("KID_EVENTS_BUSINESS"),
+  L("SCHOOL_AND_RELIGIOUS_STUDIES"),
+  FL_I18N.L("AVATAR_AND_THEOLOGY"),
 ];
 const degrees = () =>
   (state.degrees ||= state.degree
@@ -417,12 +417,12 @@ const degrees = () =>
     : []);
 const hasUni = () => degrees().some((deg) => deg.prog === "uni") || !!state.degree;
 const COLLEGE_WORDS = [
-  "Community College",
-  "State University",
-  "University",
-  "College",
-  "Institute of Technology",
-  "Polytechnic University",
+  L("SCHOOL_AND_COMMUNITY_COLLEGE"),
+  L("SCHOOL_AND_STATE_UNIVERSITY"),
+  FL_I18N.L("JOBS_UNIVERSITY"),
+  FL_I18N.L("SPEND_EVENTS_COLLEGE"),
+  L("SCHOOL_AND_INSTITUTE_OF_TECHNOLOGY"),
+  L("SCHOOL_AND_POLYTECHNIC_UNIVERSITY"),
 ];
 function newCollege(prog, major, name) {
   const program = EDU_PROGS[prog];
@@ -433,7 +433,7 @@ function newCollege(prog, major, name) {
       ...person,
       role: role,
       rel: rint(40, 90),
-      title: `${role === "Dean" || chance(0.5) ? "Dr." : "Professor"} ${person.last}`,
+      title: `${role === "Dean" || chance(0.5) ? "Dr." : FL_I18N.L("JOBS_PROFESSOR")} ${person.last}`,
     };
   };
   const record = {
@@ -443,11 +443,11 @@ function newCollege(prog, major, name) {
     name:
       name ||
       (prog === "cc"
-        ? `${place} Community College`
+        ? L("SCHOOL_AND_COMMUNITY_COLLEGE_2", { PLACE: place })
         : prog === "uni"
           ? `${place} ${any(COLLEGE_WORDS.slice(1))}`
           : `${place} ${program.name}`),
-    type: "Public",
+    type: FL_I18N.L("DEATH_AND_PUBLIC"),
     level: program.name,
     start: state.age,
     years: program.years,
@@ -458,10 +458,10 @@ function newCollege(prog, major, name) {
     studied: 0,
     skipped: 0,
     faculty: [
-      makeStaff("Professor"),
-      makeStaff("Professor"),
-      makeStaff("Teaching Assistant"),
-      makeStaff("Dean"),
+      makeStaff(FL_I18N.L("JOBS_PROFESSOR")),
+      makeStaff(FL_I18N.L("JOBS_PROFESSOR")),
+      makeStaff(L("SCHOOL_AND_TEACHING_ASSISTANT")),
+      makeStaff(FL_I18N.L("SCHOOL_AND_DEAN")),
     ],
     classmates: Array.from(
       {
@@ -481,66 +481,66 @@ function newCollege(prog, major, name) {
 }
 const cantEnroll = (prog) =>
   state.school && state.school.college
-    ? `You're already enrolled in ${state.school.level.toLowerCase()}.`
+    ? L("SCHOOL_AND_YOU_RE_ALREADY_ENROLLED_IN", { TO_LOWER_CASE: state.school.level.toLowerCase() })
     : state.school || state.age < 17
-      ? "You need to finish high school first."
+      ? L("SCHOOL_AND_YOU_NEED_TO_FINISH_HIGH")
       : state.graduated || state.goldenDiploma
         ? prog.needsUni && !hasUni()
-          ? "You need a university degree first."
+          ? L("SCHOOL_AND_YOU_NEED_A_UNIVERSITY_DEGREE")
           : ""
-        : "You need a high school diploma to do that.";
+        : L("SCHOOL_AND_YOU_NEED_A_HIGH_SCHOOL");
 
 // =================================================================================================
 // 3. EDUCATION IN THE 1800s
 // =================================================================================================
 const UNIS_1800 = {
   us: [
-    ["Harvard University", 1800, 90, 200, null, 72],
-    ["Yale College", 1800, 45, 150, null, 70],
-    ["Princeton (College of New Jersey)", 1800, 40, 120, null, 66],
-    ["University of Pennsylvania", 1800, 50, 150, null, 62],
-    ["University of Virginia", 1825, 75, 140, null, 58],
-    ["New York University", 1832, 50, 130, null, 52],
-    ["Oberlin College", 1833, 20, 90, 1837, 42],
-    ["University of Michigan", 1837, 10, 75, 1870, 48],
-    ["Massachusetts Institute of Technology", 1865, 100, 200, 1870, 68],
-    ["Cornell University", 1868, 30, 150, 1872, 56],
-    ["Johns Hopkins University", 1876, 75, 200, null, 72],
-    ["Stanford University", 1891, 0, 0, 1891, 58],
+    [L("SCHOOL_AND_HARVARD_UNIVERSITY"), 1800, 90, 200, null, 72],
+    [L("SCHOOL_AND_YALE_COLLEGE"), 1800, 45, 150, null, 70],
+    [L("SCHOOL_AND_PRINCETON_COLLEGE_OF_NEW_JERSEY"), 1800, 40, 120, null, 66],
+    [L("SCHOOL_AND_UNIVERSITY_OF_PENNSYLVANIA"), 1800, 50, 150, null, 62],
+    [L("SCHOOL_AND_UNIVERSITY_OF_VIRGINIA"), 1825, 75, 140, null, 58],
+    [L("SCHOOL_AND_NEW_YORK_UNIVERSITY"), 1832, 50, 130, null, 52],
+    [L("SCHOOL_AND_OBERLIN_COLLEGE"), 1833, 20, 90, 1837, 42],
+    [L("SCHOOL_AND_UNIVERSITY_OF_MICHIGAN"), 1837, 10, 75, 1870, 48],
+    [L("SCHOOL_AND_MASSACHUSETTS_INSTITUTE_OF_TECHNOLOGY"), 1865, 100, 200, 1870, 68],
+    [L("SCHOOL_AND_CORNELL_UNIVERSITY"), 1868, 30, 150, 1872, 56],
+    [L("SCHOOL_AND_JOHNS_HOPKINS_UNIVERSITY"), 1876, 75, 200, null, 72],
+    [L("SCHOOL_AND_STANFORD_UNIVERSITY"), 1891, 0, 0, 1891, 58],
   ],
   gb: [
-    ["University of Oxford", 1800, 80, 250, 1920, 74],
-    ["University of Cambridge", 1800, 80, 250, 1948, 74],
-    ["University of Edinburgh", 1800, 10, 40, 1892, 58],
-    ["University of Glasgow", 1800, 4, 20, 1892, 48],
-    ["University of St Andrews", 1800, 5, 30, 1892, 50],
-    ["University College London", 1828, 15, 50, 1878, 54],
-    ["King's College London", 1831, 20, 60, 1878, 54],
-    ["Durham University", 1832, 30, 90, 1895, 52],
+    [L("SCHOOL_AND_UNIVERSITY_OF_OXFORD"), 1800, 80, 250, 1920, 74],
+    [L("SCHOOL_AND_UNIVERSITY_OF_CAMBRIDGE"), 1800, 80, 250, 1948, 74],
+    [L("SCHOOL_AND_UNIVERSITY_OF_EDINBURGH"), 1800, 10, 40, 1892, 58],
+    [L("SCHOOL_AND_UNIVERSITY_OF_GLASGOW"), 1800, 4, 20, 1892, 48],
+    [L("SCHOOL_AND_UNIVERSITY_OF_ST_ANDREWS"), 1800, 5, 30, 1892, 50],
+    [L("SCHOOL_AND_UNIVERSITY_COLLEGE_LONDON"), 1828, 15, 50, 1878, 54],
+    [L("SCHOOL_AND_KING_S_COLLEGE_LONDON"), 1831, 20, 60, 1878, 54],
+    [L("SCHOOL_AND_DURHAM_UNIVERSITY"), 1832, 30, 90, 1895, 52],
   ],
-  ie: [["Trinity College Dublin", 1800, 20, 80, 1904, 62]],
+  ie: [[L("SCHOOL_AND_TRINITY_COLLEGE_DUBLIN"), 1800, 20, 80, 1904, 62]],
 };
 const UNI_NO_DEGREE = {
   "University of Oxford": 1920,
   "University of Cambridge": 1948,
 };
 const SUBJECTS_1800 = [
-  ["Medicine", 4, 1.3, 1800, "Physician, Surgeon"],
-  ["Law", 3, 1.1, 1800, "Lawyer"],
-  ["Theology", 4, 0.7, 1800, "Clergyman, Priest"],
-  ["Engineering", 4, 1.15, 1824, "Civil Engineer, Surveyor"],
-  ["Natural Philosophy", 4, 1, 1800, "Scientist, Lecturer"],
-  ["Mathematics", 4, 0.9, 1800, "Surveyor, Lecturer"],
-  ["Literature", 4, 0.8, 1800, "Tutor, Lecturer, Schoolteacher"],
-  ["Philosophy", 4, 0.9, 1800, "Professor, Lecturer"],
-  ["History", 4, 0.85, 1800, "Historian, Schoolteacher"],
-  ["Agriculture", 3, 0.65, 1855, "Agricultural Specialist"],
-  ["Chemistry", 4, 1.1, 1800, "Chemist, Pharmacist, Scientist"],
-  ["Architecture", 4, 1, 1865, "Architect"],
-  ["Dentistry", 3, 1, 1840, "Dentist"],
-  ["Pharmacy", 3, 0.75, 1821, "Pharmacist"],
-  ["Classical Studies", 4, 0.8, 1800, "Tutor, Professor"],
-  ["Veterinary Medicine", 4, 0.9, 1800, "Veterinary Surgeon"],
+  [FL_I18N.L("AVATAR_AND_MEDICINE"), 4, 1.3, 1800, L("SCHOOL_AND_PHYSICIAN_SURGEON")],
+  [FL_I18N.L("AVATAR_AND_LAW"), 3, 1.1, 1800, FL_I18N.L("JOBS_LAWYER")],
+  [FL_I18N.L("AVATAR_AND_THEOLOGY"), 4, 0.7, 1800, L("SCHOOL_AND_CLERGYMAN_PRIEST")],
+  [FL_I18N.L("AVATAR_AND_ENGINEERING"), 4, 1.15, 1824, L("SCHOOL_AND_CIVIL_ENGINEER_SURVEYOR")],
+  [L("AVATAR_AND_NATURAL_PHILOSOPHY"), 4, 1, 1800, L("SCHOOL_AND_SCIENTIST_LECTURER")],
+  [FL_I18N.L("AVATAR_AND_MATHEMATICS"), 4, 0.9, 1800, L("SCHOOL_AND_SURVEYOR_LECTURER")],
+  [FL_I18N.L("AVATAR_AND_LITERATURE"), 4, 0.8, 1800, L("SCHOOL_AND_TUTOR_LECTURER_SCHOOLTEACHER")],
+  [FL_I18N.L("AVATAR_AND_PHILOSOPHY"), 4, 0.9, 1800, L("SCHOOL_AND_PROFESSOR_LECTURER")],
+  [FL_I18N.L("AVATAR_AND_HISTORY"), 4, 0.85, 1800, L("SCHOOL_AND_HISTORIAN_SCHOOLTEACHER")],
+  [FL_I18N.L("AVATAR_AND_AGRICULTURE"), 3, 0.65, 1855, L("AVATAR_AND_AGRICULTURAL_SPECIALIST")],
+  [FL_I18N.L("AVATAR_AND_CHEMISTRY"), 4, 1.1, 1800, L("SCHOOL_AND_CHEMIST_PHARMACIST_SCIENTIST")],
+  [FL_I18N.L("AVATAR_AND_ARCHITECTURE"), 4, 1, 1865, FL_I18N.L("JOBS_ARCHITECT")],
+  [FL_I18N.L("AVATAR_AND_DENTISTRY"), 3, 1, 1840, FL_I18N.L("JOBS_DENTIST")],
+  [FL_I18N.L("JOBS_PHARMACY"), 3, 0.75, 1821, FL_I18N.L("JOBS_PHARMACIST")],
+  [L("AVATAR_AND_CLASSICAL_STUDIES"), 4, 0.8, 1800, L("SCHOOL_AND_TUTOR_PROFESSOR")],
+  [L("AVATAR_AND_VETERINARY_MEDICINE"), 4, 0.9, 1800, L("AVATAR_AND_VETERINARY_SURGEON")],
 ].map(([name, years, key, from, jobs]) => ({
   name: name,
   years: years,
@@ -549,13 +549,13 @@ const SUBJECTS_1800 = [
   jobs: jobs,
 }));
 const APPRENTICESHIPS = [
-  ["Blacksmith", "emoji/1f528.png", 12, 16, 4, "Forge"],
-  ["Carpenter", "job-emoji/hammer.png", 12, 16, 4, "Workshop"],
-  ["Tailor", "emoji/2702-fe0f.png", 12, 16, 4, "Tailoring Shop"],
-  ["Cobbler", "emoji/1f9f5.png", 12, 16, 3, "Boot Shop"],
-  ["Printer", "emoji/1f4f0.png", 13, 17, 5, "Print Works"],
-  ["Baker", "job-emoji/croissant.png", 12, 16, 3, "Bakery"],
-  ["Midwife", "freelife/apple/1f469-200d-2695-fe0f.png", 16, 30, 2, "Parish", "f"],
+  [FL_I18N.L("JOBS_BLACKSMITH"), "emoji/1f528.png", 12, 16, 4, FL_I18N.L("SCHOOL_AND_FORGE")],
+  [FL_I18N.L("JOBS_CARPENTER"), "job-emoji/hammer.png", 12, 16, 4, FL_I18N.L("BUSINESSES_AND_WORKSHOP")],
+  [FL_I18N.L("JOBS_TAILOR"), "emoji/2702-fe0f.png", 12, 16, 4, L("SCHOOL_AND_TAILORING_SHOP")],
+  [FL_I18N.L("AVATAR_AND_COBBLER"), "emoji/1f9f5.png", 12, 16, 3, L("SCHOOL_AND_BOOT_SHOP")],
+  [FL_I18N.L("AVATAR_AND_PRINTER"), "emoji/1f4f0.png", 13, 17, 5, L("AVATAR_AND_PRINT_WORKS")],
+  [FL_I18N.L("JOBS_BAKER"), "job-emoji/croissant.png", 12, 16, 3, FL_I18N.L("HOUSING_CARS_BAKERY")],
+  [FL_I18N.L("JOBS_MIDWIFE"), "freelife/apple/1f469-200d-2695-fe0f.png", 16, 30, 2, FL_I18N.L("AVATAR_AND_PARISH"), "f"],
 ].map(([tier, icon, low, high, years, shop, gender]) => ({
   t: tier,
   ico: icon,
@@ -570,7 +570,7 @@ function unisHere() {
   const year = yearNow();
   return (
     UNIS_1800[state.country] || [
-      [`University of ${(COUNTRIES[state.country] || [, "the Capital"])[1]}`, 1800, 10, 40, 1880, 52],
+      [L("SCHOOL_AND_UNIVERSITY_OF", { COUNTRIES: (COUNTRIES[state.country] || [, L("SCHOOL_AND_THE_CAPITAL")])[1] }), 1800, 10, 40, 1880, 52],
     ]
   )
     .filter((opened) => year >= opened[1])
@@ -590,65 +590,65 @@ const uniBlock = (uni) =>
   PG() !== "f"
     ? ""
     : UNI_NO_DEGREE[uni.name] && yearNow() < UNI_NO_DEGREE[uni.name]
-      ? `${uni.name.replace(/^University of /, "")} won't award degrees to women until ${UNI_NO_DEGREE[uni.name]}.`
+      ? L("SCHOOL_AND_WON_T_AWARD_DEGREES_TO", { REPLACE: uni.name.replace(/^University of /, ""), UNI_NO_DEGREE: UNI_NO_DEGREE[uni.name] })
       : !uni.women || yearNow() < uni.women
         ? uni.women
-          ? `${uni.name} doesn't admit women until ${uni.women}.`
-          : `${uni.name} doesn't admit women.`
+          ? L("SCHOOL_AND_DOESN_T_ADMIT_WOMEN_UNTIL", { NAME: uni.name, WOMEN: uni.women })
+          : L("SCHOOL_AND_DOESN_T_ADMIT_WOMEN", { NAME: uni.name })
         : "";
 function oldReqWhy(job) {
   const req = job.req;
   if (req) {
     if (req.deg && !hasSubject(req.deg)) {
-      return `To work as ${/^[AEIOU]/.test(job.t) ? "an" : "a"} ${job.t.toLowerCase()} you need a university degree in ${req.deg.length > 2 ? "an academic subject" : req.deg.join(" or ")}. Apply through Occupation → Education.`;
+      return L("SCHOOL_AND_TO_WORK_AS_YOU_NEED", { VALUE: /^[AEIOU]/.test(job.t) ? "an" : "a", TO_LOWER_CASE: job.t.toLowerCase(), VALUE_2: req.deg.length > 2 ? L("SCHOOL_AND_AN_ACADEMIC_SUBJECT") : req.deg.join(" or ") });
     } else if (!req.teach || degrees().some((deg) => deg.prog === "normal") || hasUni()) {
       if (req.horse && !hasHorse(req.horse)) {
         if (req.horse === "ride") {
-          return `You can't work as ${/^[AEIOU]/.test(job.t) ? "an" : "a"} ${job.t.toLowerCase()} without a riding horse. Buy one at the horse market.`;
+          return L("SCHOOL_AND_YOU_CAN_T_WORK_AS", { VALUE: /^[AEIOU]/.test(job.t) ? "an" : "a", TO_LOWER_CASE: job.t.toLowerCase() });
         } else {
-          return "You can't farm without a workhorse to pull the plow. Buy a draft horse, mustang or Morgan at the horse market.";
+          return L("SCHOOL_AND_YOU_CAN_T_FARM_WITHOUT");
         }
       } else if (req.pick && !hasPick()) {
-        return "No mining company hires a miner who turns up without a pickaxe. Buy one under Activities → Mining & Prospecting.";
+        return L("SCHOOL_AND_NO_MINING_COMPANY_HIRES_A");
       } else if (req.appr && !trained(req.appr)) {
-        return `Nobody hires ${/^[AEIOU]/.test(req.appr) ? "an" : "a"} ${req.appr.toLowerCase()} who hasn't served an apprenticeship. Find a master under Occupation → Education.`;
+        return L("SCHOOL_AND_NOBODY_HIRES_WHO_HASN_T", { VALUE: /^[AEIOU]/.test(req.appr) ? "an" : "a", TO_LOWER_CASE: req.appr.toLowerCase() });
       } else {
         return "";
       }
     } else {
-      return "Schools only hire teachers who finished teacher training or hold a university degree. Look under Occupation → Education.";
+      return L("SCHOOL_AND_SCHOOLS_ONLY_HIRE_TEACHERS_WHO");
     }
   } else {
     return "";
   }
 }
 function openEducation1800() {
-  sTitle.textContent = "EDUCATION";
+  sTitle.textContent = FL_I18N.L("SCHOOL_AND_EDUCATION");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openOccupation;
   const unis = unisHere();
-  const country = (COUNTRIES[state.country] || ["your country"])[0];
+  const country = (COUNTRIES[state.country] || [L("WAR_AND_YOUR_COUNTRY")])[0];
   const appr = state.appr;
   const degreesHeld = [
     ...degrees()
       .filter((deg) => deg.prog === "uni")
-      .map((deg) => `${deg.major} degree`),
-    ...(degrees().some((deg) => deg.prog === "normal") ? ["Teaching certificate"] : []),
-    ...(state.trained || []).map((trade) => `${trade} apprenticeship`),
+      .map((deg) => FL_I18N.L("SCHOOL_AND_DEGREE", { MAJOR: deg.major })),
+    ...(degrees().some((deg) => deg.prog === "normal") ? [L("SCHOOL_AND_TEACHING_CERTIFICATE_2")] : []),
+    ...(state.trained || []).map((trade) => FL_I18N.L("SCHOOL_AND_APPRENTICESHIP", { TRADE: trade })),
   ];
-  sList.innerHTML = `${degreesHeld.length ? `<div class="sec">Your Qualifications</div><div class="row"><img src="emoji/1f393.png" alt=""><div class="t"><b>${degreesHeld.join(", ")}</b><span>Completed</span></div></div>` : ""}<div class="sec">Universities in ${country} · ${yearNow()}</div>${unis
+  sList.innerHTML = `${degreesHeld.length ? `<div class="sec">${FL_I18N.L("SCHOOL_AND_YOUR_QUALIFICATIONS")}</div><div class="row"><img src="emoji/1f393.png" alt=""><div class="t"><b>${degreesHeld.join(", ")}</b><span>${FL_I18N.L("SCHOOL_AND_COMPLETED")}</span></div></div>` : ""}<div class="sec">${FL_I18N.L("SCHOOL_AND_UNIVERSITIES_IN", { COUNTRY: country, YEAR_NOW: yearNow() })}</div>${unis
     .map((uni, index) => {
       const block = uniBlock(uni);
-      return `<div class="row${block ? " dis" : ""}" data-uni="${index}"><img src="edu/university.png" alt=""><div class="t"><b>${uni.name}</b><span>${block || `${uni.cost ? `From ${usd(uni.cost)} a year` : "No tuition"} · since ${Math.max(uni.from, 1800) === 1800 ? "before 1800" : uni.from}`}</span></div>${block ? "" : DOTS}</div>`;
+      return `<div class="row${block ? " dis" : ""}" data-uni="${index}"><img src="edu/university.png" alt=""><div class="t"><b>${uni.name}</b><span>${block || FL_I18N.L("SCHOOL_AND_SINCE", { L: uni.cost ? L("SCHOOL_AND_FROM_A_YEAR", { USD: usd(uni.cost) }) : L("SCHOOL_AND_NO_TUITION"), VALUE: Math.max(uni.from, 1800) === 1800 ? "before 1800" : uni.from })}</span></div>${block ? "" : DOTS}</div>`;
     })
     .join(
       "",
-    )}<div class="sec">Teacher Training</div><div class="row" data-normal="1"><img src="edu/college.png" alt=""><div class="t"><b>${state.country === "us" ? "Normal School" : "Teacher Training College"}</b><span>${yearNow() < 1839 ? "Opens in 1839" : `2 years · ${usd(teachCost())} a year · qualifies you to teach`}</span></div>${yearNow() < 1839 ? "" : DOTS}</div><div class="sec">Apprenticeships</div>${APPRENTICESHIPS.map(
+    )}<div class="sec">${FL_I18N.L("SCHOOL_AND_TEACHER_TRAINING")}</div><div class="row" data-normal="1"><img src="edu/college.png" alt=""><div class="t"><b>${state.country === "us" ? L("LIFE_AND_NORMAL_SCHOOL") : L("SCHOOL_AND_TEACHER_TRAINING_COLLEGE")}</b><span>${yearNow() < 1839 ? L("SCHOOL_AND_OPENS_IN_1839") : L("SCHOOL_AND_2_YEARS_A_YEAR_QUALIFIES", { USD: usd(teachCost()) })}</span></div>${yearNow() < 1839 ? "" : DOTS}</div><div class="sec">${FL_I18N.L("SCHOOL_AND_APPRENTICESHIPS")}</div>${APPRENTICESHIPS.map(
     (trade, index) => {
       const done = trained(trade.t);
       const busy = appr && appr.trade === trade.t;
-      return `<div class="row${done ? " dis" : ""}" data-appr="${index}"><img src="${trade.ico}" alt=""><div class="t"><b>${trade.t}</b><span>${done ? "Completed" : busy ? `In progress · ${trade.years - (state.age - appr.start)} year${trade.years - (state.age - appr.start) == 1 ? "" : "s"} left` : `Ages ${trade.lo}–${trade.hi}${trade.g === "f" ? ", women only" : ""} · ${trade.years} years`}</span></div>${done || busy ? "" : DOTS}</div>`;
+      return `<div class="row${done ? " dis" : ""}" data-appr="${index}"><img src="${trade.ico}" alt=""><div class="t"><b>${trade.t}</b><span>${done ? FL_I18N.L("SCHOOL_AND_COMPLETED") : busy ? L("SCHOOL_AND_IN_PROGRESS_YEAR_LEFT", { VALUE: trade.years - (state.age - appr.start), VALUE_2: trade.years - (state.age - appr.start) == 1 ? "" : "s" }) : L("SCHOOL_AND_AGES_YEARS", { LO: trade.lo, HI: trade.hi, VALUE: trade.g === "f" ? L("SCHOOL_AND_WOMEN_ONLY") : "", YEARS: trade.years })}</span></div>${done || busy ? "" : DOTS}</div>`;
     },
   ).join("")}`;
   sList.scrollTop = 0;
@@ -683,9 +683,9 @@ function openEducation1800() {
 const teachCost = () => (state.country === "us" ? 5 : 2);
 const eduBusy = () =>
   state.school && state.school.college
-    ? `You're already studying at ${state.school.name}.`
+    ? L("SCHOOL_AND_YOU_RE_ALREADY_STUDYING_AT", { NAME: state.school.name })
     : state.appr
-      ? `You're in the middle of a ${state.appr.trade.toLowerCase()} apprenticeship.`
+      ? L("SCHOOL_AND_YOU_RE_IN_THE_MIDDLE", { TO_LOWER_CASE: state.appr.trade.toLowerCase() })
       : "";
 function uniApply1800(uni) {
   const busy = eduBusy();
@@ -693,28 +693,28 @@ function uniApply1800(uni) {
     return notice(uni.name, busy, null, true);
   }
   if (state.age < 15) {
-    return notice(uni.name, "You must be at least 15 to apply to university.", null, true);
+    return notice(uni.name, L("SCHOOL_AND_YOU_MUST_BE_AT_LEAST"), null, true);
   }
   const subjects = subjectsNow();
   eduSelectCard({
     ico: "edu/university.png",
     title: uni.name,
-    lead: `Apply to ${uni.name}! Fees depend on the subject.`,
+    lead: L("SCHOOL_AND_APPLY_TO_FEES_DEPEND_ON", { NAME: uni.name }),
     selects: [
       [
-        "Pick your subject:",
+        L("SCHOOL_AND_PICK_YOUR_SUBJECT"),
         subjects.map(
           (subjectItem) =>
-            `${subjectItem.name} · ${subjectItem.years} yrs · ${uni.cost ? `${usd(subjectCost(uni, subjectItem))}/yr` : "free"} → ${subjectItem.jobs}`,
+            FL_I18N.L("SCHOOL_AND_YRS", { NAME: subjectItem.name, YEARS: subjectItem.years, VALUE: uni.cost ? `${usd(subjectCost(uni, subjectItem))}/yr` : "free", JOBS: subjectItem.jobs }),
         ),
       ],
     ],
-    btn: "Apply",
+    btn: FL_I18N.L("CRIME_AND_APPLY"),
     go: (index) => {
       const subject = subjects[index];
       const cost = subjectCost(uni, subject);
       const famClass = state.famClass || "poor";
-      say(`I applied to ${uni.name} to study ${subject.name}.`);
+      say(L("SCHOOL_AND_I_APPLIED_TO_TO_STUDY", { NAME: uni.name, NAME_2: subject.name }));
       const odds = Math.max(
         0.05,
         Math.min(
@@ -726,10 +726,10 @@ function uniApply1800(uni) {
         ),
       );
       if (!chance(odds)) {
-        say(`I was rejected by ${uni.name}.`);
+        say(L("SCHOOL_AND_I_WAS_REJECTED_BY_2", { NAME: uni.name }));
         return notice(
-          "Rejected",
-          `${uni.name} rejected your application to study ${subject.name}.${state.stats.Smarts < uni.prestige ? "<br><br>The examiners thought you weren't learned enough." : ""}`,
+          FL_I18N.L("LIFE_EVENTS_REJECTED"),
+          L("SCHOOL_AND_REJECTED_YOUR_APPLICATION_TO_STUDY", { NAME: uni.name, NAME_2: subject.name, VALUE: state.stats.Smarts < uni.prestige ? `<br><br>${FL_I18N.L("SCHOOL_AND_THE_EXAMINERS_THOUGHT_YOU_WEREN")}` : "" }),
           null,
           true,
         );
@@ -740,8 +740,8 @@ function uniApply1800(uni) {
         major: subject.name,
         years: subject.years,
         cost: cost,
-        title: "Accepted!",
-        lead: `${uni.name} accepted you to study ${subject.name}!`,
+        title: FL_I18N.L("SCHOOL_AND_ACCEPTED"),
+        lead: L("SCHOOL_AND_ACCEPTED_YOU_TO_STUDY", { NAME: uni.name, NAME_2: subject.name }),
       });
     },
   });
@@ -749,29 +749,29 @@ function uniApply1800(uni) {
 function teacherTraining() {
   const busy = eduBusy();
   if (busy) {
-    return notice("Teacher Training", busy, null, true);
+    return notice(L("SCHOOL_AND_TEACHER_TRAINING"), busy, null, true);
   }
   if (yearNow() < 1839) {
     return notice(
-      "Teacher Training",
-      "There are no teacher-training schools yet. The first opens in 1839.",
+      L("SCHOOL_AND_TEACHER_TRAINING"),
+      L("SCHOOL_AND_THERE_ARE_NO_TEACHER_TRAINING"),
       null,
       true,
     );
   }
   if (state.age < 15) {
-    return notice("Teacher Training", "You must be at least 15 to train as a teacher.", null, true);
+    return notice(L("SCHOOL_AND_TEACHER_TRAINING"), L("SCHOOL_AND_YOU_MUST_BE_AT_LEAST_2"), null, true);
   }
   const label =
-    state.country === "us" ? `${any(LAST)} State Normal School` : `${any(LAST)} Teacher Training College`;
+    state.country === "us" ? L("SCHOOL_AND_STATE_NORMAL_SCHOOL", { ANY: any(LAST) }) : L("SCHOOL_AND_TEACHER_TRAINING_COLLEGE_2", { ANY: any(LAST) });
   payFor1800({
     name: label,
     prog: "normal",
     major: null,
     years: 2,
     cost: teachCost(),
-    title: "Teacher Training",
-    lead: `${label} has a place for you. Two years of training will qualify you to teach.`,
+    title: L("SCHOOL_AND_TEACHER_TRAINING"),
+    lead: L("SCHOOL_AND_HAS_A_PLACE_FOR_YOU", { LABEL: label }),
   });
 }
 
@@ -792,7 +792,7 @@ function payFor1800({
   );
   const payWith = (payer, message) => {
     if (state.school && !state.school.college) {
-      say(`I left ${state.school.name} early to go to ${name}.`);
+      say(L("SCHOOL_AND_I_LEFT_EARLY_TO_GO", { NAME: state.school.name, NAME_2: name }));
     }
     enrollCollege(kind, major, message, name);
     const school = state.school;
@@ -802,25 +802,25 @@ function payFor1800({
       school.payer = payer;
       school.era1800 = true;
       if (kind === "normal") {
-        school.level = "Teacher Training";
+        school.level = L("SCHOOL_AND_TEACHER_TRAINING");
       }
     }
   };
   const choices = [];
   if (!fee) {
-    choices.push(["Enroll (no tuition)", () => payWith("free", `${name} charges no tuition.`)]);
+    choices.push([L("SCHOOL_AND_ENROLL_NO_TUITION"), () => payWith("free", L("SCHOOL_AND_CHARGES_NO_TUITION", { NAME: name }))]);
   }
   if (fee && state.stats.Smarts >= 85) {
     choices.push([
-      "Apply for a scholarship",
+      L("SCHOOL_AND_APPLY_FOR_A_SCHOLARSHIP"),
       () => {
         if (chance(0.45)) {
-          say(`I won a scholarship to ${name}.`);
-          return payWith("free", "You won a scholarship! Your fees are paid.");
+          say(L("SCHOOL_AND_I_WON_A_SCHOLARSHIP_TO", { NAME: name }));
+          return payWith("free", L("SCHOOL_AND_YOU_WON_A_SCHOLARSHIP_YOUR"));
         }
         return notice(
-          "No scholarship",
-          "The scholarship went to someone else.",
+          L("SCHOOL_AND_NO_SCHOLARSHIP"),
+          L("SCHOOL_AND_THE_SCHOLARSHIP_WENT_TO_SOMEONE"),
           () =>
             payFor1800({
               name: name,
@@ -838,26 +838,26 @@ function payFor1800({
   }
   if (fee && major === "Theology" && (state.respect ?? 0) >= 55) {
     choices.push([
-      "Ask the church to sponsor me",
+      L("SCHOOL_AND_ASK_THE_CHURCH_TO_SPONSOR"),
       () => {
-        say(`The church agreed to sponsor my studies at ${name}.`);
-        payWith("free", "The church will pay your fees in return for your service.");
+        say(L("SCHOOL_AND_THE_CHURCH_AGREED_TO_SPONSOR", { NAME: name }));
+        payWith("free", L("SCHOOL_AND_THE_CHURCH_WILL_PAY_YOUR"));
       },
     ]);
   }
   if (fee && payers.length) {
     choices.push([
-      "Ask my family to pay",
+      L("SCHOOL_AND_ASK_MY_FAMILY_TO_PAY"),
       () => {
         const richest = payers.sort((rel, other) => other.prof.money - rel.prof.money)[0];
         if (chance(state.famClass === "rich" ? 0.9 : 0.55)) {
           richest.prof.money -= fee;
-          say(`My family agreed to pay for my studies at ${name}.`);
-          payWith("family", "Your family agreed to pay your fees each year.");
+          say(L("SCHOOL_AND_MY_FAMILY_AGREED_TO_PAY", { NAME: name }));
+          payWith("family", L("SCHOOL_AND_YOUR_FAMILY_AGREED_TO_PAY"));
         } else {
           notice(
-            "No",
-            "Your family refused to pay.",
+            L("WAR_AND_NO"),
+            L("SCHOOL_AND_YOUR_FAMILY_REFUSED_TO_PAY"),
             () =>
               payFor1800({
                 name: name,
@@ -876,33 +876,33 @@ function payFor1800({
   }
   if (fee) {
     choices.push([
-      `Pay it myself (${usd(fee)} a year)`,
+      L("SCHOOL_AND_PAY_IT_MYSELF_A_YEAR", { USD: usd(fee) }),
       () => {
         if (state.money < fee) {
           return notice(
-            "Not enough money",
-            `The first year costs ${usd(fee)}. You have ${usd(state.money)}.`,
+            L("MY_JOB_NOT_ENOUGH_MONEY"),
+            L("SCHOOL_AND_THE_FIRST_YEAR_COSTS_YOU", { USD: usd(fee), USD_2: usd(state.money) }),
             null,
             true,
           );
         }
         state.money -= fee;
         renderStats();
-        payWith("self", `You paid the first year's fees of ${usd(fee)}. You'll pay each year after.`);
+        payWith("self", L("SCHOOL_AND_YOU_PAID_THE_FIRST_YEAR", { USD: usd(fee) }));
       },
     ]);
   }
-  choices.push(["Never mind", () => say(`I decided not to go to ${name}.`), "gray"]);
+  choices.push([L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => say(L("SCHOOL_AND_I_DECIDED_NOT_TO_GO_2", { NAME: name })), "gray"]);
   jCard({
-    tag: "Education",
+    tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
     iconSrc: kind === "normal" ? "edu/college.png" : "edu/university.png",
     title: title,
     lead: lead,
     rows: [
-      ["School", name],
-      ...(major ? [["Subject", major]] : []),
-      ["Length", `${years} years`],
-      ["Fees", fee ? `${usd(fee)} a year` : "None"],
+      [FL_I18N.L("JOBS_SCHOOL"), name],
+      ...(major ? [[FL_I18N.L("SCHOOL_AND_SUBJECT"), major]] : []),
+      [FL_I18N.L("DEATH_AND_LENGTH"), FL_I18N.L("SCHOOL_AND_YEARS", { YEARS: years })],
+      [FL_I18N.L("SCHOOL_AND_FEES"), fee ? FL_I18N.L("AVATAR_AND_A_YEAR", { USD: usd(fee) }) : FL_I18N.L("JOBS_NONE")],
     ],
     choices: choices,
   });
@@ -915,7 +915,7 @@ function apprenticeCard(trade) {
   if (trained(trade.t)) {
     return notice(
       trade.t,
-      `You've already finished your ${trade.t.toLowerCase()} apprenticeship.`,
+      L("SCHOOL_AND_YOU_VE_ALREADY_FINISHED_YOUR", { TO_LOWER_CASE: trade.t.toLowerCase() }),
       null,
       true,
     );
@@ -923,21 +923,21 @@ function apprenticeCard(trade) {
   if (state.appr) {
     return notice(
       trade.t,
-      `You're already apprenticed as ${/^[AEIOU]/.test(state.appr.trade) ? "an" : "a"} ${state.appr.trade.toLowerCase()}.`,
+      L("SCHOOL_AND_YOU_RE_ALREADY_APPRENTICED_AS", { VALUE: /^[AEIOU]/.test(state.appr.trade) ? "an" : "a", TO_LOWER_CASE: state.appr.trade.toLowerCase() }),
       null,
       true,
     );
   }
   if (state.school && state.school.college) {
-    return notice(trade.t, `You're studying at ${state.school.name}.`, null, true);
+    return notice(trade.t, L("SCHOOL_AND_YOU_RE_STUDYING_AT", { NAME: state.school.name }), null, true);
   }
   if (trade.g && PG() !== trade.g) {
-    return notice(trade.t, "Only women are taken on as apprentice midwives.", null, true);
+    return notice(trade.t, L("SCHOOL_AND_ONLY_WOMEN_ARE_TAKEN_ON"), null, true);
   }
   if (state.age < trade.lo || state.age > trade.hi) {
     return notice(
       trade.t,
-      `Masters only take on ${trade.t.toLowerCase()} apprentices aged ${trade.lo} to ${trade.hi}.`,
+      L("SCHOOL_AND_MASTERS_ONLY_TAKE_ON_APPRENTICES", { TO_LOWER_CASE: trade.t.toLowerCase(), LO: trade.lo, HI: trade.hi }),
       null,
       true,
     );
@@ -947,21 +947,21 @@ function apprenticeCard(trade) {
   const desc = trade.t === "Midwife" ? `under ${master}` : `at ${master.split(" ").pop()}'s ${trade.shop}`;
   const enrollNow = () => {
     if (state.school && !state.school.college) {
-      say("I left school to become an apprentice.");
+      say(L("SCHOOL_AND_I_LEFT_SCHOOL_TO_BECOME"));
       state.school = null;
       renderJobLine();
       updateDockTab();
     }
     hireJob(
       {
-        t: `Apprentice ${trade.t}`,
-        c: "Trade",
+        t: FL_I18N.L("SCHOOL_AND_APPRENTICE", { T: trade.t }),
+        c: FL_I18N.L("KID_EVENTS_TRADE"),
         pay: 20,
         old: true,
         img: trade.ico,
       },
       "apprentice",
-      trade.t === "Midwife" ? `${master} (Midwife)` : `${master.split(" ").pop()}'s ${trade.shop}`,
+      trade.t === "Midwife" ? FL_I18N.L("SCHOOL_AND_MIDWIFE", { MASTER: master }) : `${master.split(" ").pop()}'s ${trade.shop}`,
     );
     if (state.job && state.job.t === `Apprentice ${trade.t}`) {
       state.appr = {
@@ -970,7 +970,7 @@ function apprenticeCard(trade) {
         years: trade.years,
         master: master,
       };
-      say(`I became an apprentice ${trade.t.toLowerCase()} ${desc}.`);
+      say(L("SCHOOL_AND_I_BECAME_AN_APPRENTICE", { TO_LOWER_CASE: trade.t.toLowerCase(), DESC: desc }));
     }
   };
   const confirmPay = () => {
@@ -982,36 +982,36 @@ function apprenticeCard(trade) {
     const payer = aliveParents().find((rel) => profileOf(rel, rel.ageAtBirth + state.age).money >= cost);
     if (payer) {
       payer.prof.money = cents(payer.prof.money - cost);
-      say(`My ${payer.role.toLowerCase()} paid the premium for my apprenticeship.`);
+      say(L("SCHOOL_AND_MY_PAID_THE_PREMIUM_FOR", { TO_LOWER_CASE: payer.role.toLowerCase() }));
       return enrollNow();
     } else if (chance(0.5)) {
-      say(`${master} waived the premium for my apprenticeship.`);
+      say(L("SCHOOL_AND_WAIVED_THE_PREMIUM_FOR_MY", { MASTER: master }));
       return enrollNow();
     } else {
-      notice("Turned away", `${master} won't take you on without the ${usd(cost)} premium.`, null, true);
+      notice(L("JOBS_AND_TURNED_AWAY"), L("SCHOOL_AND_WON_T_TAKE_YOU_ON", { MASTER: master, USD: usd(cost) }), null, true);
       return;
     }
   };
   jCard({
-    tag: "Apprenticeship",
+    tag: FL_I18N.L("SCHOOL_AND_APPRENTICESHIP_2"),
     iconSrc: trade.ico,
-    title: `Apprentice ${trade.t}`,
+    title: FL_I18N.L("SCHOOL_AND_APPRENTICE", { T: trade.t }),
     close: true,
-    lead: `${master} will take you on as an apprentice ${trade.t.toLowerCase()}. You'll learn the trade over ${trade.years} years for room, board and a tiny wage.`,
+    lead: L("SCHOOL_AND_WILL_TAKE_YOU_ON_AS", { MASTER: master, TO_LOWER_CASE: trade.t.toLowerCase(), YEARS: trade.years }),
     rows: [
-      ["Master", master],
-      ["Length", `${trade.years} years`],
-      ["Premium", usd(cost)],
-      ["Wage", `${usd(eraCash(20))} a year`],
+      [FL_I18N.L("SCHOOL_AND_MASTER"), master],
+      [FL_I18N.L("DEATH_AND_LENGTH"), FL_I18N.L("SCHOOL_AND_YEARS", { YEARS: trade.years })],
+      [FL_I18N.L("ACCOUNT_MARKET_PREMIUM"), usd(cost)],
+      [FL_I18N.L("SCHOOL_AND_WAGE"), FL_I18N.L("AVATAR_AND_A_YEAR", { USD: usd(eraCash(20)) })],
     ],
     choices: [
       [
-        "Become an apprentice",
+        L("SCHOOL_AND_BECOME_AN_APPRENTICE"),
         () =>
           state.job && !state.job.appr
             ? iosConfirm(
-                "Confirm",
-                `Becoming an apprentice means leaving your job as ${state.job.t}. Continue?`,
+                FL_I18N.L("JOBS_AND_CONFIRM"),
+                L("SCHOOL_AND_BECOMING_AN_APPRENTICE_MEANS_LEAVING", { T: state.job.t }),
                 confirmPay,
               )
             : confirmPay(),
@@ -1027,7 +1027,7 @@ function openEducation() {
   if (isOldEra()) {
     return openEducation1800();
   }
-  sTitle.textContent = "EDUCATION";
+  sTitle.textContent = FL_I18N.L("SCHOOL_AND_EDUCATION");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openOccupation;
@@ -1036,18 +1036,18 @@ function openEducation() {
     kind === "cc" || kind === "uni" ? hasDegree : degrees().some((deg) => deg.prog === kind);
   const card = (key, icon, title, text) =>
     visible(key)
-      ? `<div class="row dis" data-ed="${key}"><img src="${icon}"><div class="t"><b>${title}</b><span>Already graduated</span></div></div>`
+      ? `<div class="row dis" data-ed="${key}"><img src="${icon}"><div class="t"><b>${title}</b><span>${FL_I18N.L("SCHOOL_AND_ALREADY_GRADUATED")}</span></div></div>`
       : `<div class="row" data-ed="${key}"><img src="${icon}"><div class="t"><b>${title}</b><span>${text}</span></div>${DOTS}</div>`;
   const programs = Object.keys(EDU_PROGS);
   sList.innerHTML =
     (window.POOR ? POOR.gedRow() : "") +
-    card("cc", "edu/college.png", "Community College", EDU_PROGS.cc.sub) +
-    card("uni", "edu/university.png", "University", EDU_PROGS.uni.sub) +
+    card("cc", "edu/college.png", L("SCHOOL_AND_COMMUNITY_COLLEGE"), EDU_PROGS.cc.sub) +
+    card("uni", "edu/university.png", FL_I18N.L("JOBS_UNIVERSITY"), EDU_PROGS.uni.sub) +
     card(
       "golden",
       "school/golden-diploma.png",
-      "Golden Diploma",
-      "Become an overnight expert in the field of your dreams!",
+      L("PERK_DIPLOMA"),
+      L("SCHOOL_AND_BECOME_AN_OVERNIGHT_EXPERT_IN"),
     ) +
     programs
       .slice(2)
@@ -1070,8 +1070,8 @@ function openEducation() {
           return notice(
             EDU_PROGS[kind].name,
             kind === "cc" || kind === "uni"
-              ? "You've already been to college."
-              : `You already graduated from ${EDU_PROGS[kind].name.toLowerCase()}.`,
+              ? L("SCHOOL_AND_YOU_VE_ALREADY_BEEN_TO")
+              : L("SCHOOL_AND_YOU_ALREADY_GRADUATED_FROM", { TO_LOWER_CASE: EDU_PROGS[kind].name.toLowerCase() }),
             null,
             true,
           );
@@ -1093,7 +1093,10 @@ function openEducation() {
 }
 function eduSelectCard({ ico: heading, title: sub, lead: id, selects: rows, btn: note, go: parts }) {
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="edX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">Education</div>\n      <h4><img src="${heading}" alt=""><span>${sub}</span></h4><div class="lead">${id}</div>\n      ${rows.map(([label, opts], selectId) => `<label class="hr-lab">${label}</label><div class="hr-sel"><select data-sel="${selectId}">${opts.map((optLabel, optValue) => `<option value="${optValue}">${optLabel}</option>`).join("")}</select></div>`).join("")}\n      <button class="jm-apply ev-btn" id="edGo">${note}</button></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="edX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SPEND_EVENTS_EDUCATION")}</div>
+      <h4><img src="${heading}" alt=""><span>${sub}</span></h4><div class="lead">${id}</div>
+      ${rows.map(([label, opts], selectId) => `<label class="hr-lab">${label}</label><div class="hr-sel"><select data-sel="${selectId}">${opts.map((optLabel, optValue) => `<option value="${optValue}">${optLabel}</option>`).join("")}</select></div>`).join("")}
+      <button class="jm-apply ev-btn" id="edGo">${note}</button></div>`;
   ev.style.overflow = "visible";
   const close = () => {
     evWrap.classList.remove("open");
@@ -1113,27 +1116,27 @@ function eduSelectCard({ ico: heading, title: sub, lead: id, selects: rows, btn:
 function enrollCollege(prog, major, note, cost) {
   const school = newCollege(prog, major, cost);
   state.school = school;
-  say(`I enrolled at ${school.name}${major ? ` to study ${major}` : ""}.`);
+  say(L("SCHOOL_AND_I_ENROLLED_AT", { NAME: school.name, VALUE: major ? FL_I18N.L("SCHOOL_AND_TO_STUDY", { MAJOR: major }) : "" }));
   renderJobLine();
   updateDockTab();
   renderAvatar();
   screen.classList.remove("open");
   notice(
-    "Scholar",
-    `${note ? note + "<br><br>" : ""}You are now enrolled in ${prog === "uni" ? `university, studying ${major}` : school.level.toLowerCase()}.`,
+    FL_I18N.L("SCHOOL_AND_SCHOLAR"),
+    L("SCHOOL_AND_YOU_ARE_NOW_ENROLLED_IN", { VALUE: note ? note + "<br><br>" : "", VALUE_2: prog === "uni" ? L("SCHOOL_AND_UNIVERSITY_STUDYING", { MAJOR: major }) : school.level.toLowerCase() }),
     null,
     true,
   );
 }
 function ccCard() {
   jCard({
-    tag: "Education",
+    tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
     iconSrc: "edu/college.png",
-    title: "Community College",
-    lead: "Enroll in community college today!",
+    title: L("SCHOOL_AND_COMMUNITY_COLLEGE"),
+    lead: L("SCHOOL_AND_ENROLL_IN_COMMUNITY_COLLEGE_TODAY"),
     close: true,
-    rows: [["Cost", usd(0)]],
-    choices: [["Sign me up", () => enrollCollege("cc")]],
+    rows: [[FL_I18N.L("JOBS_AND_COST"), usd(0)]],
+    choices: [[L("KID_EVENTS_SIGN_ME_UP"), () => enrollCollege("cc")]],
   });
 }
 
@@ -1162,18 +1165,18 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     } else if (state.money >= school.fee) {
       if (school.payer === "family") {
         school.payer = "self";
-        say("My family could no longer pay my fees, so I started paying them myself.");
+        say(L("SCHOOL_AND_MY_FAMILY_COULD_NO_LONGER"));
       }
       state.money -= school.fee;
     } else {
-      say(`I couldn't pay my fees and had to leave ${school.name}.`);
+      say(L("SCHOOL_AND_I_COULDN_T_PAY_MY", { NAME: school.name }));
       state.school = null;
       renderJobLine();
       updateDockTab();
       queuePopup(() =>
         notice(
-          "Left school",
-          `You couldn't afford the ${usd(school.fee)} fees, so you had to leave ${school.name}.`,
+          L("SCHOOL_AND_LEFT_SCHOOL"),
+          L("SCHOOL_AND_YOU_COULDN_T_AFFORD_THE", { USD: usd(school.fee), NAME: school.name }),
           null,
           true,
         ),
@@ -1195,19 +1198,19 @@ document.getElementById("ageBtn").addEventListener("click", () => {
           job.ladder = [oldJob];
           job.appr = false;
         }
-        say(`I finished my apprenticeship and became a ${appr.trade.toLowerCase()}!`);
+        say(L("SCHOOL_AND_I_FINISHED_MY_APPRENTICESHIP_AND", { TO_LOWER_CASE: appr.trade.toLowerCase() }));
         state.respect = clamp((state.respect ?? 40) + 4);
         queuePopup(() =>
           notice(
-            "Apprenticeship complete",
-            `You served your time under ${appr.master} and are now a qualified ${appr.trade.toLowerCase()}.${oldJob ? ` Your wage is now ${usd(eraCash(oldJob.pay))} a year.` : ""}`,
+            L("SCHOOL_AND_APPRENTICESHIP_COMPLETE"),
+            L("SCHOOL_AND_YOU_SERVED_YOUR_TIME_UNDER", { MASTER: appr.master, TO_LOWER_CASE: appr.trade.toLowerCase(), VALUE: oldJob ? FL_I18N.L("SCHOOL_AND_YOUR_WAGE_IS_NOW_A", { USD: usd(eraCash(oldJob.pay)) }) : "" }),
             null,
             true,
           ),
         );
       }
     } else {
-      say(`I gave up my ${appr.trade.toLowerCase()} apprenticeship.`);
+      say(L("SCHOOL_AND_I_GAVE_UP_MY_APPRENTICESHIP", { TO_LOWER_CASE: appr.trade.toLowerCase() }));
       state.appr = null;
     }
   }
@@ -1246,43 +1249,43 @@ function payFor(
   const choices = [];
   if (prog === "uni" && state.scholarship) {
     choices.push([
-      "Use my scholarship",
+      L("SCHOOL_AND_USE_MY_SCHOLARSHIP"),
       () => {
         state.scholarship = false;
-        say(`My scholarship paid for my education at ${note}.`);
-        enrollCollege(prog, major, "Your scholarship covers your tuition!", note);
+        say(L("SCHOOL_AND_MY_SCHOLARSHIP_PAID_FOR_MY", { NOTE: note }));
+        enrollCollege(prog, major, L("SCHOOL_AND_YOUR_SCHOLARSHIP_COVERS_YOUR_TUITION"), note);
       },
     ]);
   }
   if (payers.length && state.age < 26 && !paid.gone.includes("parents")) {
     choices.push([
-      "Ask my parents to pay",
+      L("SCHOOL_AND_ASK_MY_PARENTS_TO_PAY"),
       () => {
         if (chance(0.6)) {
-          say(`My parents agreed to pay for my education at ${note}.`);
-          return enrollCollege(prog, major, "Your parents agreed to pay your tuition!", note);
+          say(L("SCHOOL_AND_MY_PARENTS_AGREED_TO_PAY_2", { NOTE: note }));
+          return enrollCollege(prog, major, L("SCHOOL_AND_YOUR_PARENTS_AGREED_TO_PAY"), note);
         }
-        say("My parents refused to pay for my education.");
-        notice("No way", "Your parents refused to pay for your education.", pay("parents"), true);
+        say(L("SCHOOL_AND_MY_PARENTS_REFUSED_TO_PAY"));
+        notice(L("KID_EVENTS_NO_WAY"), L("SCHOOL_AND_YOUR_PARENTS_REFUSED_TO_PAY"), pay("parents"), true);
       },
     ]);
   }
   choices.push([
-    "Take out student loans",
+    L("SCHOOL_AND_TAKE_OUT_STUDENT_LOANS"),
     () => {
       state.studentLoans = (state.studentLoans || 0) + yearCost;
-      say(`I took out ${usd(yearCost)} in student loans.`);
-      enrollCollege(prog, major, `You took out ${usd(yearCost)} in student loans.`, note);
+      say(L("SCHOOL_AND_I_TOOK_OUT_IN_STUDENT", { USD: usd(yearCost) }));
+      enrollCollege(prog, major, L("SCHOOL_AND_YOU_TOOK_OUT_IN_STUDENT", { USD: usd(yearCost) }), note);
     },
   ]);
   if (!paid.gone.includes("self")) {
     choices.push([
-      "Pay for it myself",
+      L("SCHOOL_AND_PAY_FOR_IT_MYSELF"),
       () => {
         if (state.money < yearCost) {
           return notice(
-            "Flat broke",
-            `You can't afford ${program.name.toLowerCase()}.`,
+            L("HOUSING_CARS_FLAT_BROKE"),
+            L("HEALTH_AND_YOU_CAN_T_AFFORD", { TO_LOWER_CASE: program.name.toLowerCase() }),
             pay("self"),
             true,
             brokeRows(yearCost),
@@ -1293,19 +1296,19 @@ function payFor(
         enrollCollege(
           prog,
           major,
-          `You paid ${usd(yearCost)} for ${program.name.toLowerCase()} yourself.`,
+          L("SCHOOL_AND_YOU_PAID_FOR_YOURSELF", { USD: usd(yearCost), TO_LOWER_CASE: program.name.toLowerCase() }),
           note,
         );
       },
     ]);
   }
-  choices.push(["Never mind", () => say(`I decided not to go to ${note}.`)]);
+  choices.push([L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => say(L("SCHOOL_AND_I_DECIDED_NOT_TO_GO_3", { NOTE: note }))]);
   jCard({
-    tag: "Education",
+    tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
     iconSrc: `edu/${program.ico}.png`,
-    title: "Accepted!",
-    lead: `You were accepted to ${note}!<br><br>How will you pay for your education?`,
-    rows: [[program.name, note], ...(major ? [["Major", major]] : []), ["Tuition", `${usd(tuition)}/yr`]],
+    title: FL_I18N.L("SCHOOL_AND_ACCEPTED"),
+    lead: `${FL_I18N.L("SCHOOL_AND_YOU_WERE_ACCEPTED_TO_2", { NOTE: note })}<br><br>${FL_I18N.L("SCHOOL_AND_HOW_WILL_YOU_PAY_FOR_2")}`,
+    rows: [[program.name, note], ...(major ? [[FL_I18N.L("JOBS_MAJOR"), major]] : []), [FL_I18N.L("SCHOOL_AND_TUITION"), `${usd(tuition)}/yr`]],
     choices: choices,
   });
 }
@@ -1320,23 +1323,23 @@ function uniCard() {
   }
   const blocked = cantEnroll(EDU_PROGS.uni);
   if (blocked) {
-    return notice("University", blocked, null, true);
+    return notice(FL_I18N.L("JOBS_UNIVERSITY"), blocked, null, true);
   }
   eduSelectCard({
     ico: "edu/university.png",
-    title: "University",
-    lead: "Apply to university today!",
-    selects: [["Pick your major:", UNI_MAJORS]],
-    btn: "Apply to university",
+    title: FL_I18N.L("JOBS_UNIVERSITY"),
+    lead: L("SCHOOL_AND_APPLY_TO_UNIVERSITY_TODAY"),
+    selects: [[L("SCHOOL_AND_PICK_YOUR_MAJOR"), UNI_MAJORS]],
+    btn: L("SCHOOL_AND_APPLY_TO_UNIVERSITY"),
     go: (key) => {
       const major = UNI_MAJORS[key];
       const school = newCollege("uni", major).name;
-      say(`I applied to ${school} to study ${major}.`);
+      say(L("SCHOOL_AND_I_APPLIED_TO_TO_STUDY_2", { SCHOOL: school, MAJOR: major }));
       if (!accepted(25, state.hsGrades)) {
-        say(`I was rejected by ${school}.`);
+        say(L("SCHOOL_AND_I_WAS_REJECTED_BY_3", { SCHOOL: school }));
         return notice(
-          "Rejected",
-          `Your application to ${school} was rejected.${state.hsGrades != null && state.hsGrades < 40 ? "<br><br>Your high school grades were too low." : ""}`,
+          FL_I18N.L("LIFE_EVENTS_REJECTED"),
+          L("SCHOOL_AND_YOUR_APPLICATION_TO_WAS_REJECTED_2", { SCHOOL: school, VALUE: state.hsGrades != null && state.hsGrades < 40 ? `<br><br>${FL_I18N.L("SCHOOL_AND_YOUR_HIGH_SCHOOL_GRADES_WERE")}` : "" }),
           null,
           true,
         );
@@ -1350,18 +1353,18 @@ function gradCard(prog) {
   const uniDeg = degrees().find((deg) => deg.prog === "uni");
   const major = prog === "grad" ? (uniDeg ? uniDeg.major : state.degree) : null;
   jCard({
-    tag: "Education",
+    tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
     iconSrc: `edu/${info.ico}.png`,
     title: info.name,
     close: true,
-    lead: prog === "grad" && major ? `Apply to graduate school to continue studying ${major}!` : info.verb,
-    rows: [["Length", `${info.years} years`]],
+    lead: prog === "grad" && major ? L("SCHOOL_AND_APPLY_TO_GRADUATE_SCHOOL_TO", { MAJOR: major }) : info.verb,
+    rows: [[FL_I18N.L("DEATH_AND_LENGTH"), FL_I18N.L("SCHOOL_AND_YEARS", { YEARS: info.years })]],
     choices: [
       [
-        `Apply to ${info.name.toLowerCase()}`,
+        L("SCHOOL_AND_APPLY_TO", { TO_LOWER_CASE: info.name.toLowerCase() }),
         () => {
           const name = newCollege(prog, major).name;
-          say(`I applied to ${name}.`);
+          say(L("SCHOOL_AND_I_APPLIED_TO_2", { NAME: name }));
           if (
             !accepted(
               {
@@ -1375,8 +1378,8 @@ function gradCard(prog) {
               state.collegeGrades,
             )
           ) {
-            say(`I was rejected by ${name}.`);
-            return notice("Rejected", `Your application to ${name} was rejected.`, null, true);
+            say(L("SCHOOL_AND_I_WAS_REJECTED_BY_2", { NAME: name }));
+            return notice(FL_I18N.L("LIFE_EVENTS_REJECTED"), L("SCHOOL_AND_YOUR_APPLICATION_TO_WAS_REJECTED_3", { NAME: name }), null, true);
           }
           payFor(prog, major, name);
         },
@@ -1388,13 +1391,13 @@ function goldenDiplomaCard() {
   const progs = Object.keys(EDU_PROGS).filter((key) => !EDU_PROGS[key].era);
   eduSelectCard({
     ico: "school/golden-diploma.png",
-    title: "Golden Diploma",
-    lead: "Become an overnight expert in the field of your dreams!",
+    title: L("PERK_DIPLOMA"),
+    lead: L("SCHOOL_AND_BECOME_AN_OVERNIGHT_EXPERT_IN"),
     selects: [
-      ["Pick your degree:", progs.map((key) => EDU_PROGS[key].name)],
-      ["Pick your major:", UNI_MAJORS],
+      [L("SCHOOL_AND_PICK_YOUR_DEGREE"), progs.map((key) => EDU_PROGS[key].name)],
+      [L("SCHOOL_AND_PICK_YOUR_MAJOR"), UNI_MAJORS],
     ],
-    btn: "Get my diploma",
+    btn: L("SCHOOL_AND_GET_MY_DIPLOMA"),
     go: (prog, major) => {
       const kind = progs[prog];
       const degree = kind === "uni" || kind === "grad" ? UNI_MAJORS[major] : null;
@@ -1411,12 +1414,12 @@ function goldenDiplomaCard() {
       renderStats();
       play("achievement");
       const desc = degree
-        ? `${EDU_PROGS[kind].name.toLowerCase()} degree in ${degree}`
+        ? L("SCHOOL_AND_DEGREE_IN", { TO_LOWER_CASE: EDU_PROGS[kind].name.toLowerCase(), DEGREE: degree })
         : (EDU_PROGS[kind].degree || EDU_PROGS[kind].name).toLowerCase();
-      say(`I received a golden diploma: a ${desc}!`);
+      say(L("SCHOOL_AND_I_RECEIVED_A_GOLDEN_DIPLOMA_2", { DESC: desc }));
       notice(
-        "Golden diploma",
-        `You received a golden diploma! You now have a ${desc}.`,
+        L("SCHOOL_AND_GOLDEN_DIPLOMA"),
+        L("SCHOOL_AND_YOU_RECEIVED_A_GOLDEN_DIPLOMA_2", { DESC: desc }),
         null,
         true,
         '<img src="school/golden-diploma.png" alt="" style="width:64px;height:64px;margin-top:14px">',
@@ -1434,40 +1437,40 @@ function openCollege() {
     return openOccupation();
   }
   syncProfile();
-  sTitle.textContent = "SCHOOL";
+  sTitle.textContent = FL_I18N.L("DEATH_AND_SCHOOL");
   sSub.style.display = "none";
   sBack.innerHTML = X_ICON;
   sBack.onclick = () => screen.classList.remove("open");
   const row = (id, icon, titleText, sub, extra) =>
     `<div class="row" data-cs="${id}"><img src="${icon}"><div class="t"><b>${titleText}</b>${sub}</div>${extra}</div>`;
-  const stressBar = `<div class="rel">Stress <i><u style="width:${Math.max(school.stress, 2)}%;background:${school.stress > 60 ? "#b3261e" : school.stress > 40 ? "#f5841f" : "#2fa03b"}"></u></i></div>`;
+  const stressBar = `<div class="rel">${FL_I18N.L("JOBS_AND_STRESS")} <i><u style="width:${Math.max(school.stress, 2)}%;background:${school.stress > 60 ? "#b3261e" : school.stress > 40 ? "#f5841f" : "#2fa03b"}"></u></i></div>`;
   sList.innerHTML =
-    row("info", `edu/${EDU_PROGS[school.prog].ico}.png`, school.level, sBar("Grades", school.grades), DOTS) +
+    row("info", `edu/${EDU_PROGS[school.prog].ico}.png`, school.level, sBar(FL_I18N.L("JOBS_AND_GRADES"), school.grades), DOTS) +
     (school.club
       ? row(
           "myclub",
           `xc/${clubBy(school.club.id)[2]}.png`,
           clubBy(school.club.id)[1],
-          "<span>View your extracurricular activity</span>",
+          `<span>${FL_I18N.L("DEATH_AND_VIEW_YOUR_EXTRACURRICULAR_ACTIVITY")}</span>`,
           DOTS,
         )
       : "") +
-    row("schedule", "edu/schedule.png", "Schedule", stressBar, DOTS) +
+    row("schedule", "edu/schedule.png", FL_I18N.L("JOBS_AND_SCHEDULE"), stressBar, DOTS) +
     row(
       "golden",
       "school/golden-diploma.png",
-      "Golden Diploma",
-      "<span>Become an overnight expert in the field of your dreams!</span>",
+      L("PERK_DIPLOMA"),
+      `<span>${FL_I18N.L("SCHOOL_AND_BECOME_AN_OVERNIGHT_EXPERT_IN")}</span>`,
       DOTS,
     ) +
-    '<div class="sec">Activities</div>' +
-    row("clubs", "xc/soccer.png", "Activities", "<span>Join an extracurricular activity</span>", CHEV) +
-    row("class", "edu/pencil.png", "Class", sBar("Popularity", school.popularity), CHEV) +
-    row("drop", "edu/drop.png", "Drop Out", `<span>Drop out of ${school.level.toLowerCase()}</span>`, DOTS) +
-    row("faculty", "edu/faculty.png", "Faculty", "<span>Interact with your teachers</span>", CHEV) +
-    row("nurse", "school/woman-doctor.png", "Nurse", "<span>Visit the school nurse</span>", DOTS) +
-    row("skip", "edu/skip.png", "Skip School", "<span>Skip class and do something else</span>", DOTS) +
-    row("study", "edu/study.png", "Study Harder", "<span>Put in some extra effort</span>", DOTS);
+    `<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
+    row("clubs", "xc/soccer.png", FL_I18N.L("GAME_HTML_ACTIVITIES"), `<span>${FL_I18N.L("DEATH_AND_JOIN_AN_EXTRACURRICULAR_ACTIVITY")}</span>`, CHEV) +
+    row("class", "edu/pencil.png", FL_I18N.L("KID_EVENTS_CLASS"), sBar(FL_I18N.L("WAR_AND_POPULARITY"), school.popularity), CHEV) +
+    row("drop", "edu/drop.png", L("DEATH_AND_DROP_OUT"), `<span>${FL_I18N.L("DEATH_AND_DROP_OUT_OF", { TO_LOWER_CASE: school.level.toLowerCase() })}</span>`, DOTS) +
+    row("faculty", "edu/faculty.png", FL_I18N.L("DEATH_AND_FACULTY"), `<span>${FL_I18N.L("DEATH_AND_INTERACT_WITH_YOUR_TEACHERS")}</span>`, CHEV) +
+    row("nurse", "school/woman-doctor.png", FL_I18N.L("JOBS_NURSE"), `<span>${FL_I18N.L("DEATH_AND_VISIT_THE_SCHOOL_NURSE")}</span>`, DOTS) +
+    row("skip", "edu/skip.png", L("DEATH_AND_SKIP_SCHOOL"), `<span>${FL_I18N.L("DEATH_AND_SKIP_CLASS_AND_DO_SOMETHING")}</span>`, DOTS) +
+    row("study", "edu/study.png", L("DEATH_AND_STUDY_HARDER"), `<span>${FL_I18N.L("WAR_AND_PUT_IN_SOME_EXTRA_EFFORT")}</span>`, DOTS);
   sList
     .querySelectorAll("[data-cs]")
     .forEach((rowEl) => (rowEl.onclick = () => collegeAction(rowEl.dataset.cs)));
@@ -1513,25 +1516,25 @@ function collegeAction(action) {
         school.stress = clamp(school.stress + rint(3, 8));
         state.stats.Smarts = clamp(state.stats.Smarts + rint(1, 3));
         renderStats();
-        say(`I began studying harder for ${level}.`);
+        say(L("SCHOOL_AND_I_BEGAN_STUDYING_HARDER_FOR", { LEVEL: level }));
       }
       screen.classList.remove("open");
-      notice("Nose in the books", `You began studying harder for ${level}.`, null, true);
+      notice(L("DEATH_AND_NOSE_IN_THE_BOOKS"), L("SCHOOL_AND_YOU_BEGAN_STUDYING_HARDER_FOR", { LEVEL: level }), null, true);
       return;
     }
     if (action === "skip") {
       return skipSchool();
     } else if (action === "drop") {
       return iosConfirm(
-        "Confirm",
-        `Are you sure you want to drop out of ${school.level.toLowerCase()}?`,
+        FL_I18N.L("JOBS_AND_CONFIRM"),
+        L("SCHOOL_AND_ARE_YOU_SURE_YOU_WANT", { TO_LOWER_CASE: school.level.toLowerCase() }),
         () => {
-          say(`I dropped out of ${school.name}.`);
+          say(L("SCHOOL_AND_I_DROPPED_OUT_OF", { NAME: school.name }));
           state.school = null;
           renderJobLine();
           updateDockTab();
           renderAvatar();
-          notice("Dropped out", `You dropped out of ${school.name}.`, null, true);
+          notice(L("SCHOOL_AND_DROPPED_OUT"), L("DEATH_AND_YOU_DROPPED_OUT_OF", { NAME: school.name }), null, true);
           openOccupation();
         },
       );
@@ -1543,34 +1546,34 @@ function collegeAction(action) {
 function scheduleCard() {
   const school = state.school;
   jCard({
-    tag: "Education",
+    tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
     iconSrc: "edu/schedule.png",
-    title: "Schedule",
+    title: FL_I18N.L("JOBS_AND_SCHEDULE"),
     close: true,
-    lead: "Pick your class schedule.",
-    rows: [["Current", school.schedule]],
-    bars: [["Stress", school.stress, school.stress > 60 ? "#b3261e" : "#2fa03b"]],
+    lead: L("SCHOOL_AND_PICK_YOUR_CLASS_SCHEDULE"),
+    rows: [[FL_I18N.L("SCHOOL_AND_CURRENT"), school.schedule]],
+    bars: [[FL_I18N.L("JOBS_AND_STRESS"), school.stress, school.stress > 60 ? "#b3261e" : "#2fa03b"]],
     choices: [
       [
-        "Full-time student",
+        L("SCHOOL_AND_FULL_TIME_STUDENT"),
         () => {
           if (school.schedule === "Part-Time") {
             school.years = Math.max(state.age - school.start + 1, Math.round(school.years / 1.5));
           }
           school.schedule = "Full-Time";
-          say("I switched to a full-time class schedule.");
+          say(L("SCHOOL_AND_I_SWITCHED_TO_A_FULL"));
           openCollege();
         },
       ],
       [
-        "Part-time student",
+        L("SCHOOL_AND_PART_TIME_STUDENT"),
         () => {
           if (school.schedule === "Full-Time") {
             school.years = Math.round(school.years * 1.5);
           }
           school.schedule = "Part-Time";
           school.stress = clamp(school.stress - 15);
-          say("I switched to a part-time class schedule.");
+          say(L("SCHOOL_AND_I_SWITCHED_TO_A_PART"));
           openCollege();
         },
       ],
@@ -1597,7 +1600,7 @@ function collegeYear(school) {
   }
   const prog = EDU_PROGS[school.prog];
   if (school.grades < 15 && chance(0.5)) {
-    say(`I failed my final year at ${school.name} and had to repeat it.`);
+    say(L("SCHOOL_AND_I_FAILED_MY_FINAL_YEAR", { NAME: school.name }));
     school.years++;
     return;
   }
@@ -1616,22 +1619,22 @@ function collegeYear(school) {
   renderStats();
   renderJobLine();
   const degreeText = school.major
-    ? `a degree in ${school.major}`
+    ? L("SCHOOL_AND_A_DEGREE_IN", { MAJOR: school.major })
     : prog.degree
       ? `a ${prog.degree.replace(/ Degree$/, " degree")}`
-      : "an associate's degree";
-  say(`I graduated from ${school.name} with ${degreeText}!`);
+      : L("SCHOOL_AND_AN_ASSOCIATE_S_DEGREE");
+  say(L("SCHOOL_AND_I_GRADUATED_FROM_WITH", { NAME: school.name, DEGREE_TEXT: degreeText }));
   setTimeout(
     () =>
       whenClear(() =>
         jCard({
-          tag: "Education",
+          tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
           iconSrc: "edu/grad-cap.png",
-          title: "Graduation",
-          lead: `You graduated from ${school.name} with ${degreeText}!`,
+          title: FL_I18N.L("DEATH_AND_GRADUATION"),
+          lead: L("SCHOOL_AND_YOU_GRADUATED_FROM_WITH", { NAME: school.name, DEGREE_TEXT: degreeText }),
           rows: [
-            ["School", school.name],
-            ...(school.major ? [["Major", school.major]] : []),
+            [FL_I18N.L("JOBS_SCHOOL"), school.name],
+            ...(school.major ? [[FL_I18N.L("JOBS_MAJOR"), school.major]] : []),
             ["GPA", (1.6 + school.grades / 40).toFixed(2)],
           ],
           ok: () => {},
@@ -1648,53 +1651,53 @@ SND.casinoLose = new Audio("sounds/a16_sndCasinoLose1.wav");
 // 10. HORSE RACES
 // =================================================================================================
 const TRACKS = [
-  "Dilligent Downs",
-  "Churchill Meadows",
-  "Saratoga Park",
-  "Belmont Fields",
-  "Pimlico Run",
-  "Santa Anita Oaks",
-  "Keeneland Green",
-  "Del Mar Downs",
-  "Aqueduct Acres",
-  "Gulfstream Park",
-  "Ascot Heath",
-  "Epsom Ridge",
-  "Longchamp Lane",
-  "Flemington Flats",
-  "Royal Randwick",
+  L("SCHOOL_AND_DILLIGENT_DOWNS"),
+  L("SCHOOL_AND_CHURCHILL_MEADOWS"),
+  L("SCHOOL_AND_SARATOGA_PARK"),
+  L("SCHOOL_AND_BELMONT_FIELDS"),
+  L("SCHOOL_AND_PIMLICO_RUN"),
+  L("SCHOOL_AND_SANTA_ANITA_OAKS"),
+  L("SCHOOL_AND_KEENELAND_GREEN"),
+  L("SCHOOL_AND_DEL_MAR_DOWNS"),
+  L("SCHOOL_AND_AQUEDUCT_ACRES"),
+  L("SCHOOL_AND_GULFSTREAM_PARK"),
+  L("SCHOOL_AND_ASCOT_HEATH"),
+  L("SCHOOL_AND_EPSOM_RIDGE"),
+  L("SCHOOL_AND_LONGCHAMP_LANE"),
+  L("SCHOOL_AND_FLEMINGTON_FLATS"),
+  L("SCHOOL_AND_ROYAL_RANDWICK"),
 ];
 const HORSE_NAMES = [
-  "Red Rum",
-  "Old Sol",
-  "Atlas",
-  "Phony Pony",
-  "Dasher",
-  "Seabiscuit",
-  "Thunder Hoof",
-  "Lucky Strike",
-  "Midnight Run",
-  "Gallop Poll",
-  "Hay Girl",
-  "Neigh Sayer",
-  "Sir Trots-a-Lot",
-  "Mane Event",
-  "Usain Colt",
-  "Pony Soprano",
-  "Secretariat Jr.",
-  "Black Beauty",
-  "Whinny the Pooh",
-  "Hoof Hearted",
-  "Nacho Horse",
-  "Furious Fred",
-  "Silver Bullet",
-  "Lightning Bolt",
-  "Buttercup",
-  "Big Brown",
-  "Rocket Man",
-  "Clip Clop",
-  "Stable Genius",
-  "Spirit",
+  L("SCHOOL_AND_RED_RUM"),
+  L("SCHOOL_AND_OLD_SOL"),
+  FL_I18N.L("ACCOUNT_MARKET_ATLAS"),
+  L("SCHOOL_AND_PHONY_PONY"),
+  FL_I18N.L("SCHOOL_AND_DASHER"),
+  FL_I18N.L("SCHOOL_AND_SEABISCUIT"),
+  L("SCHOOL_AND_THUNDER_HOOF"),
+  L("SCHOOL_AND_LUCKY_STRIKE"),
+  L("SCHOOL_AND_MIDNIGHT_RUN"),
+  L("SCHOOL_AND_GALLOP_POLL"),
+  L("SCHOOL_AND_HAY_GIRL"),
+  L("SCHOOL_AND_NEIGH_SAYER"),
+  L("SCHOOL_AND_SIR_TROTS_A_LOT"),
+  L("SCHOOL_AND_MANE_EVENT"),
+  L("SCHOOL_AND_USAIN_COLT"),
+  L("SCHOOL_AND_PONY_SOPRANO"),
+  L("SCHOOL_AND_SECRETARIAT_JR"),
+  L("SCHOOL_AND_BLACK_BEAUTY"),
+  L("SCHOOL_AND_WHINNY_THE_POOH"),
+  L("SCHOOL_AND_HOOF_HEARTED"),
+  L("SCHOOL_AND_NACHO_HORSE"),
+  L("SCHOOL_AND_FURIOUS_FRED"),
+  L("SCHOOL_AND_SILVER_BULLET"),
+  L("SCHOOL_AND_LIGHTNING_BOLT"),
+  FL_I18N.L("SCHOOL_AND_BUTTERCUP"),
+  L("SCHOOL_AND_BIG_BROWN"),
+  L("SCHOOL_AND_ROCKET_MAN"),
+  L("SCHOOL_AND_CLIP_CLOP"),
+  L("SCHOOL_AND_STABLE_GENIUS"),
+  FL_I18N.L("SCHOOL_AND_SPIRIT"),
 ];
 const LANE_COLORS = ["#e60000", "#f0711f", "#038a1c", "#0b46ff", "#6c0a8d"];
 const LANE_Y = [0.17, 0.35, 0.53, 0.705, 0.88];
@@ -1707,20 +1710,26 @@ const closeCard = () => {
 };
 function openHorseRaces() {
   if (state.age < 18) {
-    return show("Horse Races", "You must be 18 to go to the horse races.");
+    return show(L("TIMBER_METALS_HORSE_RACES"), L("SCHOOL_AND_YOU_MUST_BE_18_TO"));
   }
   const track = any(TRACKS);
-  ev.innerHTML = `\n      <div class="jm-x" id="propX" style="left:-14px;top:-14px">${HX}</div>\n      <div class="jm-tag" style="margin-top:12px">Leisure</div>\n      <h4><img src="horse/jockey.png"><span>${track}</span></h4>\n      <div class="lead">Go to the horse races today!</div>\n      <table class="hr-one"><tbody><tr><td><b>Admission:</b> $10</td></tr></tbody></table>\n      <button class="jm-apply ev-btn" id="hrGo">Let's go!</button>`;
+  ev.innerHTML = `
+      <div class="jm-x" id="propX" style="left:-14px;top:-14px">${HX}</div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("TIMBER_METALS_LEISURE")}</div>
+      <h4><img src="horse/jockey.png"><span>${track}</span></h4>
+      <div class="lead">${FL_I18N.L("SCHOOL_AND_GO_TO_THE_HORSE_RACES")}</div>
+      <table class="hr-one"><tbody><tr><td><b>${FL_I18N.L("TIMBER_METALS_ADMISSION")}</b> $10</td></tr></tbody></table>
+      <button class="jm-apply ev-btn" id="hrGo">${FL_I18N.L("LIFE_AND_LET_S_GO")}</button>`;
   ev.style.overflow = "visible";
   document.getElementById("propX").onclick = closeCard;
   document.getElementById("hrGo").onclick = () => {
     if (state.money < 10) {
       closeCard();
-      return notice("Not enough money", "You can't afford the $10 admission.");
+      return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("SCHOOL_AND_YOU_CAN_T_AFFORD_THE"));
     }
     state.money -= 10;
     renderStats();
-    say(`I went to the horse races at ${track}.`);
+    say(L("SCHOOL_AND_I_WENT_TO_THE_HORSE", { TRACK: track }));
     horseBets(track);
   };
   evWrap.classList.add("open");
@@ -1730,7 +1739,18 @@ function horseBets(track) {
   const bets = [
     10, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000,
   ].filter((bet) => bet <= state.money);
-  ev.innerHTML = `\n      <div class="jm-x" id="propX" style="left:-14px;top:-14px">${HX}</div>\n      <div class="jm-tag" style="margin-top:12px">Track</div>\n      <h4><img src="horse/face-horse.png"><span>${track}</span></h4>\n      <div class="lead">Place your bets!</div>\n      <table class="hr-one"><tbody><tr><td><b>Bank Balance:</b> ${usd(state.money)}</td></tr></tbody></table>\n      <label class="hr-lab">Pick your horse:</label>\n      <div class="hr-sel"><select id="hrHorse">${horses.map((label, value) => `<option value="${value}">${label}</option>`).join("")}</select></div>\n      ${bets.length ? `<label class="hr-lab">Bet amount:</label>\n      <div class="hr-sel"><select id="hrAmt">${bets.map((amount) => `<option value="${amount}">${usd(amount)}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="hrBet">Place bet</button>` : ""}\n      <button class="jm-apply ev-btn" id="hrWatch">I just want to watch</button>`;
+  ev.innerHTML = `
+      <div class="jm-x" id="propX" style="left:-14px;top:-14px">${HX}</div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SCHOOL_AND_TRACK")}</div>
+      <h4><img src="horse/face-horse.png"><span>${track}</span></h4>
+      <div class="lead">${FL_I18N.L("TIMBER_METALS_PLACE_YOUR_BETS")}</div>
+      <table class="hr-one"><tbody><tr><td><b>${FL_I18N.L("RELATIONSHIPS_AND_BANK_BALANCE")}</b> ${usd(state.money)}</td></tr></tbody></table>
+      <label class="hr-lab">${FL_I18N.L("SCHOOL_AND_PICK_YOUR_HORSE")}</label>
+      <div class="hr-sel"><select id="hrHorse">${horses.map((label, value) => `<option value="${value}">${label}</option>`).join("")}</select></div>
+      ${bets.length ? `<label class="hr-lab">${FL_I18N.L("SCHOOL_AND_BET_AMOUNT")}</label>
+      <div class="hr-sel"><select id="hrAmt">${bets.map((amount) => `<option value="${amount}">${usd(amount)}</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="hrBet">${FL_I18N.L("SCHOOL_AND_PLACE_BET")}</button>` : ""}
+      <button class="jm-apply ev-btn" id="hrWatch">${FL_I18N.L("SCHOOL_AND_I_JUST_WANT_TO_WATCH")}</button>`;
   document.getElementById("propX").onclick = closeCard;
   const betBtn = document.getElementById("hrBet");
   if (betBtn) {
@@ -1746,7 +1766,13 @@ function horseBets(track) {
 }
 function horseRace(track, horses, pick, bet) {
   ev.style.overflow = "";
-  ev.innerHTML = `\n      <div class="jm-tag" style="margin-top:12px">Track</div>\n      <h4><img src="horse/face-horse.png"><span>${track}</span></h4>\n      <div class="hr-track">${horses.map((horse, lane) => `<i class="hr-trail" style="top:${LANE_Y[lane] * 100}%;background:${LANE_COLORS[lane]}"></i><img class="hr-horse" src="horse/racehorse${lane + 1}.png" style="top:${LANE_Y[lane] * 100}%;animation-delay:-${(lane * 0.07).toFixed(2)}s">`).join("")}</div>\n      <div class="hr-list">${horses.map((horse, lane) => `<div class="hr-item">${lane === pick ? '<img class="hr-cash" src="horse/dollar-bill.png">' : ""}<span class="hr-bar" style="background:${LANE_COLORS[lane]}">${horse}</span><span class="hr-place" data-p="${lane}"></span></div>`).join("")}</div>\n      <div class="hr-msg" id="hrMsg">${pick >= 0 ? `You have ${usd(bet)}<br>riding on ${horses[pick]} to win.` : "You're just here to watch."}</div>\n      <button class="jm-apply ev-btn hr-green" id="hrStart">Start the race!</button>`;
+  ev.innerHTML = `
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SCHOOL_AND_TRACK")}</div>
+      <h4><img src="horse/face-horse.png"><span>${track}</span></h4>
+      <div class="hr-track">${horses.map((horse, lane) => `<i class="hr-trail" style="top:${LANE_Y[lane] * 100}%;background:${LANE_COLORS[lane]}"></i><img class="hr-horse" src="horse/racehorse${lane + 1}.png" style="top:${LANE_Y[lane] * 100}%;animation-delay:-${(lane * 0.07).toFixed(2)}s">`).join("")}</div>
+      <div class="hr-list">${horses.map((horse, lane) => `<div class="hr-item">${lane === pick ? '<img class="hr-cash" src="horse/dollar-bill.png">' : ""}<span class="hr-bar" style="background:${LANE_COLORS[lane]}">${horse}</span><span class="hr-place" data-p="${lane}"></span></div>`).join("")}</div>
+      <div class="hr-msg" id="hrMsg">${pick >= 0 ? `${FL_I18N.L("SCHOOL_AND_YOU_HAVE", { USD: usd(bet) })}<br>${FL_I18N.L("SCHOOL_AND_RIDING_ON_TO_WIN", { HORSES: horses[pick] })}` : L("SCHOOL_AND_YOU_RE_JUST_HERE_TO")}</div>
+      <button class="jm-apply ev-btn hr-green" id="hrStart">${FL_I18N.L("SCHOOL_AND_START_THE_RACE")}</button>`;
   if (pick >= 0) {
     state.money -= bet;
     renderStats();
@@ -1829,10 +1855,10 @@ function horseRace(track, horses, pick, bet) {
         msg.className = "hr-result";
         msg.innerHTML =
           pick < 0
-            ? `<img src="horse/trophy.png"><span>${winner} Won!</span>`
+            ? `<img src="horse/trophy.png"><span>${FL_I18N.L("SCHOOL_AND_WON", { WINNER: winner })}</span>`
             : won
-              ? '<img src="emoji/1f911.png"><span>You Won!</span>'
-              : '<img src="emoji/1f631.png"><span>You Lost!</span>';
+              ? `<img src="emoji/1f911.png"><span>${FL_I18N.L("SPIRITS_AND_YOU_WON")}</span>`
+              : `<img src="emoji/1f631.png"><span>${FL_I18N.L("SPIRITS_AND_YOU_LOST")}</span>`;
         if (pick >= 0) {
           (won ? SND.casinoWin : SND.casinoLose).currentTime = 0;
           (won ? SND.casinoWin : SND.casinoLose).play().catch(() => {});
@@ -1844,29 +1870,29 @@ function horseRace(track, horses, pick, bet) {
           state.stats.Happiness = clamp(state.stats.Happiness + (won ? rint(6, 12) : -rint(3, 8)));
           say(
             won
-              ? `I bet ${usd(bet)} on ${horses[pick]} and won ${usd(payout)}!`
-              : `I bet ${usd(bet)} on ${horses[pick]} and lost.`,
+              ? L("SCHOOL_AND_I_BET_ON_AND_WON", { USD: usd(bet), HORSES: horses[pick], USD_2: usd(payout) })
+              : L("SCHOOL_AND_I_BET_ON_AND_LOST", { USD: usd(bet), HORSES: horses[pick] }),
           );
         } else {
-          say(`I watched ${winner} win the race.`);
+          say(L("SCHOOL_AND_I_WATCHED_WIN_THE_RACE", { WINNER: winner }));
         }
         renderStats();
         ev.insertAdjacentHTML(
           "beforeend",
-          '<button class="jm-apply ev-btn hr-green" id="hrDone">Continue</button>',
+          `<button class="jm-apply ev-btn hr-green" id="hrDone">${FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE")}</button>`,
         );
         document.getElementById("hrDone").onclick = () => {
           closeCard();
           if (!(pick < 0)) {
             if (won) {
               notice(
-                "Winner winner!",
-                `${winner} won the race!<br><br>You won ${usd(payout)} by betting on ${horses[pick]}.`,
+                L("SCHOOL_AND_WINNER_WINNER"),
+                `${FL_I18N.L("SCHOOL_AND_WON_THE_RACE", { WINNER: winner })}<br><br>${FL_I18N.L("SCHOOL_AND_YOU_WON_BY_BETTING_ON", { USD: usd(payout), HORSES: horses[pick] })}`,
               );
             } else {
               notice(
-                any(["Damn horse", "Glue factory", "So close", "Should have known"]),
-                `${winner} won the race!<br><br>You lost ${usd(bet)} by betting on ${horses[pick]}.`,
+                any([L("SCHOOL_AND_DAMN_HORSE"), L("SCHOOL_AND_GLUE_FACTORY"), L("LIFE_AND_SO_CLOSE"), L("SCHOOL_AND_SHOULD_HAVE_KNOWN")]),
+                `${FL_I18N.L("SCHOOL_AND_WON_THE_RACE", { WINNER: winner })}<br><br>${FL_I18N.L("SCHOOL_AND_YOU_LOST_BY_BETTING_ON", { USD: usd(bet), HORSES: horses[pick] })}`,
               );
             }
           }

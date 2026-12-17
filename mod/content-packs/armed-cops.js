@@ -45,7 +45,7 @@ que el usuario diga "es mio" no cuenta.
     s.notoriety = clampN(s.notoriety, 0, 100);
     // level always mirrors the current notoriety (including the serial killer's share)
     s.level = levelFor(Math.round(clampN(Math.max(s.notoriety, serialNoto() * 0.5), 0, 100)));
-    s.crime = typeof s.crime === "string" ? s.crime : "resisting arrest";
+    s.crime = typeof s.crime === "string" ? s.crime : L("POLICE_EVENTS_RESISTING_ARREST");
     s.look = typeof s.look === "string" ? s.look : "";
     s.name = typeof s.name === "string" ? s.name : "";
     s.country = typeof s.country === "string" ? s.country : "";
@@ -59,7 +59,7 @@ que el usuario diga "es mio" no cuenta.
   const serialNoto = () => (state.serial && typeof state.serial.notice === "number" ? state.serial.notice : 0);
   const noto = () => Math.round(clampN(Math.max(S().notoriety, serialNoto() * 0.5), 0, 100));
   const levelFor = (n) => (n < 12 ? 0 : n < 30 ? 1 : n < 50 ? 2 : n < 72 ? 3 : n < 90 ? 4 : 5);
-  const LEVEL_TXT = ["Clear", "Wanted", "Wanted", "Most Wanted", "Most Wanted", "FBI Most Wanted"];
+  const LEVEL_TXT = [FL_I18N.L("ERA_ACTIVITIES_CLEAR"), FL_I18N.L("DRUGS_WANTED"), FL_I18N.L("DRUGS_WANTED"), L("ARMED_COPS_MOST_WANTED"), L("ARMED_COPS_MOST_WANTED"), L("ARTTHEFT_FBI_MOST_WANTED")];
   const levelTxt = (l) => T(LEVEL_TXT[clampN(l, 0, 5)]);
 
   // ------------------------------------------------------------------ what are you carrying?
@@ -167,14 +167,14 @@ que el usuario diga "es mio" no cuenta.
       try {
         if (typeof say === "function")
           say(
-            `I shot my way out of ${n} police officers. ${kills ? `${kills} went down.` : "I got away clean."}`,
+            L("ARMED_COPS_I_SHOT_MY_WAY_OUT", { N: n, VALUE: kills ? L("ARMED_COPS_WENT_DOWN", { KILLS: kills }) : L("ARMED_COPS_I_GOT_AWAY_CLEAN") }),
           );
       } catch {}
       renderSafe();
       try {
         notice(
-          T("Got away"),
-          `You put ${n} officers on the back foot and disappeared before backup arrived.<br><br>Notoriety <b>${noto()}%</b> · ${levelTxt(s.level)}.`,
+          T(L("MARKET_HORSES_GOT_AWAY")),
+          `${FL_I18N.L("ARMED_COPS_YOU_PUT_OFFICERS_ON_THE", { N: n })}<br><br>${FL_I18N.L("CRIME_AND_NOTORIETY")} <b>${noto()}%</b> · ${levelTxt(s.level)}.`,
           null,
           true,
         );
@@ -188,7 +188,7 @@ que el usuario diga "es mio" no cuenta.
     if (!s.look) remember();
     if (state.stats) state.stats.Health = clampN(state.stats.Health - rint(10, 24), 0, 100);
     try {
-      if (typeof say === "function") say(`I tried to shoot my way out of ${n} police officers and got shot instead.`);
+      if (typeof say === "function") say(L("ARMED_COPS_I_TRIED_TO_SHOOT_MY", { N: n }));
     } catch {}
     renderSafe();
     let charge = crime || s.crime;
@@ -204,8 +204,8 @@ que el usuario diga "es mio" no cuenta.
     } catch {}
     try {
       notice(
-        T("Shot and arrested"),
-        `You are hit and disarmed. The officers drag you to the car.<br><br>Notoriety <b>${noto()}%</b> · ${levelTxt(s.level)}.`,
+        T(L("ARMED_COPS_SHOT_AND_ARRESTED")),
+        `${FL_I18N.L("ARMED_COPS_YOU_ARE_HIT_AND_DISARMED")}<br><br>${FL_I18N.L("CRIME_AND_NOTORIETY")} <b>${noto()}%</b> · ${levelTxt(s.level)}.`,
         () => origArrest(charge, yrs),
         true,
       );
@@ -223,29 +223,29 @@ que el usuario diga "es mio" no cuenta.
     const p = winChance(w, n);
     jCard({
       iconSrc: "prison/police.png",
-      title: T("Armed and cornered"),
+      title: T(L("ARMED_COPS_ARMED_AND_CORNERED")),
       surprise: true,
       lead:
-        `You are carrying a <b>${w.name}</b> and ${n} officer${n > 1 ? "s are" : " is"} moving in on you.` +
-        (s.level ? `<br><br>You are <b>${levelTxt(s.level)}</b>. They know exactly who you are.` : "") +
-        "<br><br>What do you do?",
+        `${FL_I18N.L("ARMED_COPS_YOU_ARE_CARRYING_A")} <b>${w.name}</b> ${FL_I18N.L("ARMED_COPS_AND_OFFICER_MOVING_IN_ON", { N: n, VALUE: n > 1 ? "s are" : " is" })}` +
+        (s.level ? `<br><br>${FL_I18N.L("FUTBOL_YOU_ARE")} <b>${levelTxt(s.level)}</b>${FL_I18N.L("ARMED_COPS_THEY_KNOW_EXACTLY_WHO_YOU")}` : "") +
+        `<br><br>${FL_I18N.L("FUTBOL_WHAT_DO_YOU_DO")}`,
       rows: [
-        [T("Weapon"), w.name],
-        [T("Firepower"), `${Math.round(w.power * 100)}%`],
-        [T("Officers"), String(n)],
-        [T("Notoriety"), `${noto()}%`],
-        [T("Chance to get away"), `${Math.round(p * 100)}%`],
+        [T(FL_I18N.L("ARMED_COPS_WEAPON")), w.name],
+        [T(FL_I18N.L("ARMED_COPS_FIREPOWER")), `${Math.round(w.power * 100)}%`],
+        [T(FL_I18N.L("ARMED_COPS_OFFICERS")), String(n)],
+        [T(FL_I18N.L("CRIME_AND_NOTORIETY")), `${noto()}%`],
+        [T(L("ARMED_COPS_CHANCE_TO_GET_AWAY")), `${Math.round(p * 100)}%`],
       ],
       choices: [
-        [T("Shoot your way out"), () => resolve(w, n, p, crime, range)],
+        [T(L("DRUGS_SHOOT_YOUR_WAY_OUT")), () => resolve(w, n, p, crime, range)],
         [
-          T("Drop the gun and surrender"),
+          T(L("ARMED_COPS_DROP_THE_GUN_AND_SURRENDER")),
           () => {
             try {
               if (w.src === "arms" && window.FL_ARMS && typeof FL_ARMS.stow === "function") FL_ARMS.stow();
             } catch {}
             try {
-              if (typeof say === "function") say("I put the gun down and let them arrest me.");
+              if (typeof say === "function") say(L("ARMED_COPS_I_PUT_THE_GUN_DOWN"));
             } catch {}
             origArrest(crime, range);
           },
@@ -262,55 +262,55 @@ que el usuario diga "es mio" no cuenta.
     const n = copCount();
     jCard({
       iconSrc: "prison/police.png",
-      title: T("They spotted you"),
+      title: T(L("ARMED_COPS_THEY_SPOTTED_YOU")),
       surprise: true,
       lead:
-        `A patrol car slows beside you. The officer looks at your face, then at the screen on the dash. He knows who you are.` +
-        `<br><br>You are <b>${levelTxt(s.level)}</b> and there are ${n} of them.`,
+        L("ARMED_COPS_A_PATROL_CAR_SLOWS_BESIDE") +
+        `<br><br>${FL_I18N.L("FUTBOL_YOU_ARE")} <b>${levelTxt(s.level)}</b> ${FL_I18N.L("ARMED_COPS_AND_THERE_ARE_OF_THEM", { N: n })}`,
       rows: [
-        [T("Wanted"), levelTxt(s.level)],
-        [T("Notoriety"), `${noto()}%`],
-        [T("Officers"), String(n)],
+        [T(FL_I18N.L("DRUGS_WANTED")), levelTxt(s.level)],
+        [T(FL_I18N.L("CRIME_AND_NOTORIETY")), `${noto()}%`],
+        [T(FL_I18N.L("ARMED_COPS_OFFICERS")), String(n)],
       ],
       choices: [
         [
-          T("Play it cool"),
+          T(L("WORK_EVENTS_PLAY_IT_COOL")),
           () => {
             const out = clampN(0.55 - noto() / 160 - s.level * 0.06, 0.08, 0.8);
             if (rnd() < out) {
               s.stops++;
               try {
-                if (typeof say === "function") say("I talked my way out of a police stop.");
+                if (typeof say === "function") say(L("ARMED_COPS_I_TALKED_MY_WAY_OUT"));
               } catch {}
-              notice(T("Not today"), "You keep your voice flat and your hands visible. The officer lets you walk.", null, true);
+              notice(T(L("LIFE_AND_NOT_TODAY")), L("ARMED_COPS_YOU_KEEP_YOUR_VOICE_FLAT"), null, true);
             } else {
               s.stops++;
               try {
-                if (typeof say === "function") say("The police stopped me and recognized me.");
+                if (typeof say === "function") say(L("ARMED_COPS_THE_POLICE_STOPPED_ME_AND"));
               } catch {}
               origArrest(s.crime, chargeRange(s.crime));
             }
           },
         ],
         [
-          T("Run"),
+          T(FL_I18N.L("SCHOOL_EVENTS_RUN")),
           () => {
             s.stops++;
             if (rnd() < clampN(0.5 - s.level * 0.06, 0.1, 0.7)) {
               try {
-                if (typeof say === "function") say("I ran from a police stop and got away.");
+                if (typeof say === "function") say(L("ARMED_COPS_I_RAN_FROM_A_POLICE"));
               } catch {}
-              notice(T("Got away"), "You cut through a parking lot and lose the car.", null, true);
+              notice(T(L("MARKET_HORSES_GOT_AWAY")), L("ARMED_COPS_YOU_CUT_THROUGH_A_PARKING"), null, true);
             } else {
               try {
-                if (typeof say === "function") say("I ran from a police stop and they caught me.");
+                if (typeof say === "function") say(L("ARMED_COPS_I_RAN_FROM_A_POLICE_2"));
               } catch {}
               origArrest(s.crime, chargeRange(s.crime));
             }
           },
         ],
-        [T("Fight them"), () => fightCard(s.crime, chargeRange(s.crime))],
-        [T("Surrender"), () => origArrest(s.crime, chargeRange(s.crime))],
+        [T(L("SERIAL_KILLER_FIGHT_THEM")), () => fightCard(s.crime, chargeRange(s.crime))],
+        [T(FL_I18N.L("TIMBER_METALS_SURRENDER")), () => origArrest(s.crime, chargeRange(s.crime))],
       ],
     });
   }
@@ -330,8 +330,8 @@ que el usuario diga "es mio" no cuenta.
       if (typeof say === "function") {
         say(
           renamed
-            ? "I changed my identity and the police lost my trail for now."
-            : "I changed my look and the police stopped recognizing me.",
+            ? L("ARMED_COPS_I_CHANGED_MY_IDENTITY_AND")
+            : L("ARMED_COPS_I_CHANGED_MY_LOOK_AND"),
         );
       }
       s.look = looking;
@@ -342,7 +342,7 @@ que el usuario diga "es mio" no cuenta.
     // Slow cooldown, plus the public gets bored.
     s.notoriety = clampN(s.notoriety - (s.notoriety > 50 ? 3 : 5), 0, 100);
     s.level = levelFor(noto());
-    if (s.level < before && typeof say === "function") say("The heat around me died down a little.");
+    if (s.level < before && typeof say === "function") say(L("ARMED_COPS_THE_HEAT_AROUND_ME_DIED"));
     renderSafe();
 
     if (!state.prison && s.level >= 1 && rnd() < 0.1 + s.level * 0.04) ambush();

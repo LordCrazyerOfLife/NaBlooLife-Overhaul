@@ -4,232 +4,232 @@
     [
       "p",
       "k",
-      "Grounded",
+      FL_I18N.L("KID_SOCIAL_GROUNDED"),
       "1f6ab",
       '{n} grounded you for a month for "your attitude."',
       [
         [
-          "Accept it",
+          L("MILEV_GENERAL_ACCEPT_IT"),
           [1, 3],
           -2,
           "You served your sentence quietly. {He} seemed a little less tense by the end.",
         ],
         [
-          "Sneak out anyway",
+          L("KID_SOCIAL_SNEAK_OUT_ANYWAY"),
           [-10, -6],
           3,
           "You snuck out. {He} caught you coming back in through the window.",
         ],
-        ["Argue about it", [-8, -4], -3, "The argument made it two months."],
+        [L("MILEV_GENERAL_ARGUE_ABOUT_IT"), [-8, -4], -3, L("FAMILY_DRAMA_THE_ARGUMENT_MADE_IT_TWO")],
       ],
     ],
     [
       "p",
       "k",
-      "Report Card",
+      L("KID_EVENTS_REPORT_CARD"),
       "1f4dd",
       '{n} saw your report card and yelled, "Is this really the best you can do?"',
       [
-        ["Promise to try harder", [2, 4], -2, "{He} said {he}'ll believe it when {he} sees it."],
+        [L("FAMILY_DRAMA_PROMISE_TO_TRY_HARDER"), [2, 4], -2, "{He} said {he}'ll believe it when {he} sees it."],
         [
           "Say {he} never helps you",
           [-9, -5],
           -1,
           "{He} slammed the report card on the table and left the room.",
         ],
-        ["Shrug", [-6, -3], 0, "Your shrug made {him} even angrier."],
+        [FL_I18N.L("MILEV_RAIDERS_SHRUG"), [-6, -3], 0, "Your shrug made {him} even angrier."],
       ],
     ],
     [
       "p",
       "k",
-      "Phone Taken",
+      L("SCHOOL_EVENTS_PHONE_TAKEN"),
       "1f4f1",
       "{n} took your phone away and read all your messages.",
       [
-        ["Ask for it back politely", [1, 4], -2, "{He} gave it back a week later, with a lecture."],
+        [L("FAMILY_DRAMA_ASK_FOR_IT_BACK_POLITELY"), [1, 4], -2, "{He} gave it back a week later, with a lecture."],
         ["Scream at {him}", [-10, -6], -3, "{He} kept the phone for a month."],
-        ["Steal it back at night", [-7, -3], 4, "You got it back. {He} noticed in the morning."],
+        [L("FAMILY_DRAMA_STEAL_IT_BACK_AT_NIGHT"), [-7, -3], 4, "You got it back. {He} noticed in the morning."],
       ],
     ],
     [
       "p",
       "k",
-      "Why Can't You Be...",
+      L("FAMILY_DRAMA_WHY_CAN_T_YOU_BE"),
       "1f644",
       "{n} asked why you can't be more like your cousin.",
       [
-        ["Laugh it off", [0, 2], -1, "You laughed. {He} didn't."],
-        ['Say "Maybe they should be your kid then"', [-9, -5], 2, "{He} was speechless. Then {he} wasn't."],
-        ["Go cry in your room", [0, 1], -6, "You cried into your pillow for an hour.", { mh: -3 }],
+        [L("MILEV_GENERAL_LAUGH_IT_OFF"), [0, 2], -1, "You laughed. {He} didn't."],
+        [L("FAMILY_DRAMA_SAY_MAYBE_THEY_SHOULD_BE"), [-9, -5], 2, "{He} was speechless. Then {he} wasn't."],
+        [L("FAMILY_DRAMA_GO_CRY_IN_YOUR_ROOM"), [0, 1], -6, L("FAMILY_DRAMA_YOU_CRIED_INTO_YOUR_PILLOW"), { mh: -3 }],
       ],
     ],
     [
       "p",
       "k",
-      "Forgotten Birthday",
+      L("FAMILY_DRAMA_FORGOTTEN_BIRTHDAY"),
       "1f382",
       "{n} forgot your birthday this year.",
       [
         ["Remind {him}", [1, 4], -2, "{He} looked embarrassed and bought you a gas station cake."],
-        ["Pretend you don't care", [-2, 0], -5, "You pretended. It still hurt.", { mh: -2 }],
+        [L("FAMILY_DRAMA_PRETEND_YOU_DON_T_CARE"), [-2, 0], -5, L("FAMILY_DRAMA_YOU_PRETENDED_IT_STILL_HURT"), { mh: -2 }],
         ["Guilt-trip {him}", [-6, -2], 1, "{He} felt bad, then got defensive."],
       ],
     ],
     [
       "p",
       "k",
-      "Locked Out",
+      L("FAMILY_DRAMA_LOCKED_OUT"),
       "1f6aa",
       'You came home late and {n} had locked the door. "You\'re late."',
       [
-        ["Apologize through the door", [1, 3], -2, "{He} let you in after twenty minutes."],
-        ["Sleep at a friend's house", [-8, -4], 1, "{He} was furious you didn't come home."],
-        ["Bang on the door", [-7, -3], -2, "The neighbors came out to watch."],
+        [L("FAMILY_DRAMA_APOLOGIZE_THROUGH_THE_DOOR"), [1, 3], -2, "{He} let you in after twenty minutes."],
+        [L("FAMILY_DRAMA_SLEEP_AT_A_FRIEND_S"), [-8, -4], 1, "{He} was furious you didn't come home."],
+        [L("WALMART_ROLE_BANG_ON_THE_DOOR"), [-7, -3], -2, L("FAMILY_DRAMA_THE_NEIGHBORS_CAME_OUT_TO")],
       ],
     ],
     [
       "p",
       "k",
-      "Overheard",
+      FL_I18N.L("FAMILY_DRAMA_OVERHEARD"),
       "1f440",
       'You overheard {n} telling a neighbor you\'re "a real handful."',
       [
         ["Confront {him}", [-6, -2], -1, "{He} said you weren't supposed to hear that."],
-        ["Ignore it", [-1, 0], -4, "You pretended you never heard it."],
+        [L("MILEV_GENERAL_IGNORE_IT"), [-1, 0], -4, L("FAMILY_DRAMA_YOU_PRETENDED_YOU_NEVER_HEARD")],
         ["Be extra good to prove {him} wrong", [3, 6], -1, "{He} noticed. {He} even said thanks."],
       ],
     ],
     [
       "p",
       "k",
-      "Silent Dinner",
+      L("FAMILY_DRAMA_SILENT_DINNER"),
       "1f37d-fe0f",
       "Dinner with {n} was completely silent again.",
       [
-        ["Break the silence", [2, 5], 1, "You asked about {his} day. {He} actually answered."],
-        ["Eat in your room", [-5, -2], -1, "{He} didn't try to stop you."],
-        ["Ask what's wrong", [1, 4], 0, '{He} said "nothing." Something was wrong.'],
+        [L("FAMILY_DRAMA_BREAK_THE_SILENCE"), [2, 5], 1, "You asked about {his} day. {He} actually answered."],
+        [L("FAMILY_DRAMA_EAT_IN_YOUR_ROOM"), [-5, -2], -1, "{He} didn't try to stop you."],
+        [L("LIFE_EVENTS_ASK_WHAT_S_WRONG"), [1, 4], 0, '{He} said "nothing." Something was wrong.'],
       ],
     ],
     [
       "p",
       "k",
-      "Chore List",
+      L("FAMILY_DRAMA_CHORE_LIST"),
       "1f9f9",
       "{n} dumped a list of twenty chores on your bed.",
       [
-        ["Do them all", [3, 6], -3, "It took all weekend, but {he} was impressed."],
-        ["Do half", [-2, 1], -1, "{He} pointed out every one you skipped."],
-        ["Refuse", [-9, -5], 1, "{He} added ten more to the list."],
+        [L("FAMILY_DRAMA_DO_THEM_ALL"), [3, 6], -3, "It took all weekend, but {he} was impressed."],
+        [L("FAMILY_DRAMA_DO_HALF"), [-2, 1], -1, "{He} pointed out every one you skipped."],
+        [FL_I18N.L("MILEV_GENERAL_REFUSE"), [-9, -5], 1, "{He} added ten more to the list."],
       ],
     ],
     [
       "p",
       "k",
-      "Allowance Cut",
+      L("FAMILY_DRAMA_ALLOWANCE_CUT"),
       "1f4b8",
       "{n} cut off your allowance.",
       [
-        ["Ask why", [0, 3], -2, "{He} said money is for kids who show respect."],
-        ["Sell your old toys", [-2, 0], 1, "You sold your old toys online.", { gain: 40 }],
-        ["Accept it", [0, 1], -3, "Broke and annoyed."],
+        [L("FAMILY_DRAMA_ASK_WHY"), [0, 3], -2, "{He} said money is for kids who show respect."],
+        [L("FAMILY_DRAMA_SELL_YOUR_OLD_TOYS"), [-2, 0], 1, L("FAMILY_DRAMA_YOU_SOLD_YOUR_OLD_TOYS"), { gain: 40 }],
+        [L("MILEV_GENERAL_ACCEPT_IT"), [0, 1], -3, L("FAMILY_DRAMA_BROKE_AND_ANNOYED")],
       ],
     ],
     [
       "p",
       "k",
-      "In Front of Friends",
+      L("FAMILY_DRAMA_IN_FRONT_OF_FRIENDS"),
       "1f633",
       "{n} yelled at you in front of all your friends.",
       [
-        ["Laugh it off", [-1, 1], -3, "Your friends laughed too. Not with you."],
-        ["Yell back", [-10, -6], 1, "Your friends left quickly."],
-        ["Walk away", [-3, -1], -4, "You walked off, face burning.", { mh: -2 }],
+        [L("MILEV_GENERAL_LAUGH_IT_OFF"), [-1, 1], -3, L("FAMILY_DRAMA_YOUR_FRIENDS_LAUGHED_TOO_NOT")],
+        [L("WORK_EVENTS_YELL_BACK"), [-10, -6], 1, L("FAMILY_DRAMA_YOUR_FRIENDS_LEFT_QUICKLY")],
+        [L("MILEV_GREENBERETS_WALK_AWAY"), [-3, -1], -4, L("FAMILY_DRAMA_YOU_WALKED_OFF_FACE_BURNING"), { mh: -2 }],
       ],
     ],
     [
       "p",
       "k",
-      "Room Search",
+      L("FAMILY_DRAMA_ROOM_SEARCH"),
       "1f440",
       "{n} searched your room while you were at school.",
       [
-        ["Demand privacy", [-6, -2], 1, "{He} said privacy is for people who pay rent."],
-        ["Say nothing", [-1, 0], -3, "You quietly put everything back."],
-        ["Find a better hiding spot", [-2, 0], 2, "Behind the loose wall panel. {He}'ll never find it."],
+        [L("FAMILY_DRAMA_DEMAND_PRIVACY"), [-6, -2], 1, "{He} said privacy is for people who pay rent."],
+        [L("MILEV_RANGERS_SAY_NOTHING"), [-1, 0], -3, L("FAMILY_DRAMA_YOU_QUIETLY_PUT_EVERYTHING_BACK")],
+        [L("FAMILY_DRAMA_FIND_A_BETTER_HIDING_SPOT"), [-2, 0], 2, "Behind the loose wall panel. {He}'ll never find it."],
       ],
     ],
     [
       "p",
       "k",
-      "Thrown Out",
+      L("FAMILY_DRAMA_THROWN_OUT"),
       "1f5d1-fe0f",
       "{n} threw out your childhood collection while cleaning.",
       [
-        ["Cry about it", [0, 2], -6, '{He} said it was "just junk."', { mh: -2 }],
-        ["Dig it out of the trash", [-2, 0], 2, "You rescued most of it."],
-        ["Stop speaking to {him}", [-9, -5], -2, "The silent treatment lasted a week."],
+        [L("PRISON_EVENTS_CRY_ABOUT_IT"), [0, 2], -6, '{He} said it was "just junk."', { mh: -2 }],
+        [L("FAMILY_DRAMA_DIG_IT_OUT_OF_THE"), [-2, 0], 2, L("FAMILY_DRAMA_YOU_RESCUED_MOST_OF_IT")],
+        ["Stop speaking to {him}", [-9, -5], -2, L("FAMILY_DRAMA_THE_SILENT_TREATMENT_LASTED_A")],
       ],
     ],
     [
       "p",
       "d",
-      "Not Invited",
+      L("FAMILY_DRAMA_NOT_INVITED"),
       "1f383",
       "{n} didn't invite you to the family holiday dinner.",
       [
-        ["Show up anyway", [-4, 6], -1, "It was awkward, but you got pie."],
-        ["Spend it alone", [-2, 0], -7, "You ate takeout by yourself.", { mh: -3 }],
-        ["Send a card", [2, 5], -2, '{He} texted back "thanks."'],
+        [L("FAMILY_DRAMA_SHOW_UP_ANYWAY"), [-4, 6], -1, L("FAMILY_DRAMA_IT_WAS_AWKWARD_BUT_YOU")],
+        [L("FAMILY_DRAMA_SPEND_IT_ALONE"), [-2, 0], -7, L("FAMILY_DRAMA_YOU_ATE_TAKEOUT_BY_YOURSELF"), { mh: -3 }],
+        [L("FAMILY_EVENTS_SEND_A_CARD"), [2, 5], -2, '{He} texted back "thanks."'],
       ],
     ],
     [
       "p",
       "d",
-      "Disappointed",
+      FL_I18N.L("FAMILY_DRAMA_DISAPPOINTED"),
       "1f4de",
       "{n} called just to say how disappointed {he} is in your life choices.",
       [
-        ["Hang up", [-8, -4], 1, "Click."],
-        ["Listen quietly", [1, 3], -5, 'Forty minutes. You said "mm-hm" a lot.', { mh: -2 }],
-        ["Defend yourself", [-5, 2], 0, "You made your case. {He} wasn't convinced."],
+        [L("SALON_SURGERY_HANG_UP"), [-8, -4], 1, FL_I18N.L("FAMILY_DRAMA_CLICK")],
+        [L("PARENT_EVENTS_LISTEN_QUIETLY"), [1, 3], -5, L("FAMILY_DRAMA_FORTY_MINUTES_YOU_SAID_MM"), { mh: -2 }],
+        [L("CRIME_AND_DEFEND_YOURSELF"), [-5, 2], 0, "You made your case. {He} wasn't convinced."],
       ],
     ],
     [
       "p",
       "d",
-      "The Will",
+      L("FAMILY_EVENTS_THE_WILL"),
       "1f4dc",
       "{n} hinted {he}'s cutting you out of the will.",
       [
-        ["Apologize for the past", [3, 7], -2, '{He} said {he}\'d "think about it."'],
+        [L("FAMILY_DRAMA_APOLOGIZE_FOR_THE_PAST"), [3, 7], -2, '{He} said {he}\'d "think about it."'],
         ["Say you don't want {his} money", [-6, -2], 2, "{He} said good, because you're not getting any."],
-        ["Threaten to get a lawyer", [-12, -8], -1, "That made it official."],
+        [L("FAMILY_DRAMA_THREATEN_TO_GET_A_LAWYER"), [-12, -8], -1, L("FAMILY_DRAMA_THAT_MADE_IT_OFFICIAL")],
       ],
     ],
     [
       "p",
       "d",
-      "Old Debt",
+      L("FAMILY_DRAMA_OLD_DEBT"),
       "1f4b5",
       "{n} wants back the money {he} lent you years ago.",
       [
         ["Pay {him} back", [4, 8], -2, "You paid {him} back. {He} seemed surprised.", { cost: 500 }],
-        ["Say you forgot", [-6, -3], 0, "{He} had a list of dates and amounts."],
-        ["Refuse", [-11, -7], 1, "{He} called you a freeloader."],
+        [L("FAMILY_DRAMA_SAY_YOU_FORGOT"), [-6, -3], 0, "{He} had a list of dates and amounts."],
+        [FL_I18N.L("MILEV_GENERAL_REFUSE"), [-11, -7], 1, "{He} called you a freeloader."],
       ],
     ],
     [
       "p",
       "d",
-      "Your Taste",
+      L("FAMILY_DRAMA_YOUR_TASTE"),
       "1f644",
       '{n} said your taste in people is "tragic."',
       [
-        ["Defend your friends", [-4, -1], 1, "{He} rolled {his} eyes."],
-        ["Joke that you got it from {him}", [-6, 1], 3, "Half of a laugh. Half of a glare."],
-        ["End the call", [-6, -3], -1, "You hung up mid-sentence."],
+        [L("FAMILY_DRAMA_DEFEND_YOUR_FRIENDS"), [-4, -1], 1, "{He} rolled {his} eyes."],
+        ["Joke that you got it from {him}", [-6, 1], 3, L("FAMILY_DRAMA_HALF_OF_A_LAUGH_HALF")],
+        [L("FAMILY_DRAMA_END_THE_CALL"), [-6, -3], -1, L("FAMILY_DRAMA_YOU_HUNG_UP_MID_SENTENCE")],
       ],
     ],
     [
@@ -239,342 +239,342 @@
       "1f4f1",
       '{n} posted about "ungrateful children who never call" online.',
       [
-        ["Comment on the post", [-9, -5], 1, "The comment section became a family war."],
-        ["Block {him}", [-7, -4], 2, "Out of sight, out of mind. Mostly."],
+        [L("FAMILY_DRAMA_COMMENT_ON_THE_POST"), [-9, -5], 1, L("FAMILY_DRAMA_THE_COMMENT_SECTION_BECAME_A")],
+        ["Block {him}", [-7, -4], 2, L("FAMILY_DRAMA_OUT_OF_SIGHT_OUT_OF")],
         ["Actually call {him}", [3, 7], -1, "{He} acted like {he} hadn't posted anything."],
       ],
     ],
     [
       "p",
       "d",
-      "Ancient History",
+      L("FAMILY_DRAMA_ANCIENT_HISTORY"),
       "1f570-fe0f",
       "{n} brought up a fight you two had ten years ago.",
       [
-        ["Apologize again", [2, 4], -2, "{He} accepted. For now."],
-        ["Bring up {his} mistakes", [-10, -6], 0, "You both had a long list."],
-        ["Leave", [-5, -2], -1, "You grabbed your coat."],
+        [L("FAMILY_DRAMA_APOLOGIZE_AGAIN"), [2, 4], -2, "{He} accepted. For now."],
+        ["Bring up {his} mistakes", [-10, -6], 0, L("FAMILY_DRAMA_YOU_BOTH_HAD_A_LONG")],
+        [FL_I18N.L("MILEV_SEALS_LEAVE"), [-5, -2], -1, L("FAMILY_DRAMA_YOU_GRABBED_YOUR_COAT")],
       ],
     ],
     [
       "p",
       "d",
-      "Family Therapy",
+      L("FAMILY_DRAMA_FAMILY_THERAPY"),
       "1f6cb-fe0f",
       "{n} says you two should see a family therapist.",
       [
         [
-          "Agree to go",
+          L("FAMILY_DRAMA_AGREE_TO_GO"),
           [8, 14],
           2,
-          "It was hard, but you both said things you needed to say.",
+          L("FAMILY_DRAMA_IT_WAS_HARD_BUT_YOU"),
           { cost: 200, mh: 4 },
         ],
-        ["Refuse", [-5, -2], 0, "{He} said that's exactly the problem."],
+        [FL_I18N.L("MILEV_GENERAL_REFUSE"), [-5, -2], 0, "{He} said that's exactly the problem."],
         ["Say {he}'s the one who needs it", [-9, -5], 1, "{He} went alone."],
       ],
     ],
     [
       "p",
       "d",
-      "Surprise Visit",
+      L("PARENT_EVENTS_SURPRISE_VISIT"),
       "1f3e0",
       '{n} showed up at your place unannounced to "see how you live."',
       [
         ["Let {him} in", [2, 5], -3, "{He} ran a finger along every shelf."],
-        ["Close the door", [-10, -6], 1, "{He} stood outside for a while, then left."],
-        ["Give a sarcastic tour", [-4, 1], 3, '"And here is the kitchen, where I eat my sad meals."'],
+        [L("FAMILY_DRAMA_CLOSE_THE_DOOR"), [-10, -6], 1, "{He} stood outside for a while, then left."],
+        [L("FAMILY_DRAMA_GIVE_A_SARCASTIC_TOUR"), [-4, 1], 3, L("FAMILY_DRAMA_AND_HERE_IS_THE_KITCHEN")],
       ],
     ],
     [
       "p",
       "d",
-      "Won't Be There",
+      L("FAMILY_DRAMA_WON_T_BE_THERE"),
       "1f494",
       "{n} said {he} won't show up to your next big moment.",
       [
         ["Beg {him} to come", [1, 4], -4, '{He} said {he}\'d "see."', { mh: -2 }],
-        ["Say fine", [-4, -1], -3, "You said fine. It wasn't fine."],
+        [L("FAMILY_DRAMA_SAY_FINE"), [-4, -1], -3, L("FAMILY_DRAMA_YOU_SAID_FINE_IT_WASN")],
         ["Say {he}'ll regret it", [-8, -4], 0, "{He} said {he} doubts it."],
       ],
     ],
     [
       "p",
       "d",
-      "A Letter",
+      L("FAMILY_DRAMA_A_LETTER"),
       "1f48c",
       "{n} sent you a handwritten letter apologizing for the past.",
       [
         ["Forgive {him}", [12, 20], 6, "You called {him}. You both cried a little.", { mh: 5 }],
-        ["Read it, don't reply", [1, 4], 0, "You kept the letter in a drawer."],
-        ["Tear it up", [-10, -6], -2, "The pieces sat in the trash for days."],
+        [L("FAMILY_DRAMA_READ_IT_DON_T_REPLY"), [1, 4], 0, L("FAMILY_DRAMA_YOU_KEPT_THE_LETTER_IN")],
+        [L("FAMILY_DRAMA_TEAR_IT_UP"), [-10, -6], -2, L("FAMILY_DRAMA_THE_PIECES_SAT_IN_THE")],
       ],
     ],
     [
       "p",
       "d",
-      "Hospital",
+      FL_I18N.L("JOBS_HOSPITAL"),
       "1f3e5",
       "{n} is in the hospital and asked for you.",
       [
         ["Go see {him}", [10, 18], -2, "You sat by the bed for hours. {He} held your hand.", { mh: 3 }],
-        ["Send flowers", [1, 4], -2, "{He} got the flowers.", { cost: 40 }],
-        ["Don't go", [-10, -6], -5, "You didn't go. It stayed with you.", { mh: -4 }],
+        [L("FAMILY_EVENTS_SEND_FLOWERS"), [1, 4], -2, "{He} got the flowers.", { cost: 40 }],
+        [L("KID_EVENTS_DON_T_GO"), [-10, -6], -5, L("FAMILY_DRAMA_YOU_DIDN_T_GO_IT"), { mh: -4 }],
       ],
     ],
     [
       "p",
       "d",
-      "Embarrassing",
+      FL_I18N.L("FAMILY_DRAMA_EMBARRASSING"),
       "1f62c",
       '{n} told a relative your life is "embarrassing."',
       [
         ["Confront {him}", [-6, -2], 1, '{He} said {he} was "just being honest."'],
-        ["Brush it off", [-1, 0], -3, "It stung more than you let on."],
-        ["Work harder to prove {him} wrong", [0, 2], 2, "Fuel for the fire."],
+        [L("MILEV_PARARESCUE_BRUSH_IT_OFF"), [-1, 0], -3, L("FAMILY_DRAMA_IT_STUNG_MORE_THAN_YOU")],
+        ["Work harder to prove {him} wrong", [0, 2], 2, L("FAMILY_DRAMA_FUEL_FOR_THE_FIRE")],
       ],
     ],
     [
       "p",
       "d",
-      "Your Old Room",
+      L("FAMILY_DRAMA_YOUR_OLD_ROOM"),
       "1f415",
       "{n} turned your old bedroom into a room for the dog.",
       [
-        ["Laugh", [1, 3], 2, "The dog does look happy in there."],
-        ["Complain", [-5, -2], -1, "{He} said the dog visits more than you do."],
-        ["Ask for your old stuff", [0, 2], 0, "Three boxes. Most of it was water damaged."],
+        [FL_I18N.L("KID_SOCIAL_LAUGH"), [1, 3], 2, L("FAMILY_DRAMA_THE_DOG_DOES_LOOK_HAPPY")],
+        [FL_I18N.L("MILEV_RAIDERS_COMPLAIN"), [-5, -2], -1, "{He} said the dog visits more than you do."],
+        [L("FAMILY_DRAMA_ASK_FOR_YOUR_OLD_STUFF"), [0, 2], 0, L("FAMILY_DRAMA_THREE_BOXES_MOST_OF_IT")],
       ],
     ],
     [
       "p",
       "d",
-      "Moving Away",
+      L("FAMILY_EVENTS_MOVING_AWAY"),
       "1f69a",
       "{n} is moving to another city and didn't tell you. You found out from a cousin.",
       [
-        ["Ask why", [1, 4], -2, "{He} said {he} didn't think you'd care."],
+        [L("FAMILY_DRAMA_ASK_WHY"), [1, 4], -2, "{He} said {he} didn't think you'd care."],
         ["Wish {him} well", [3, 6], -2, "{He} seemed surprised you called."],
-        ["Say nothing", [-4, -1], -5, "You found out the new address the same way.", { mh: -2 }],
+        [L("MILEV_RANGERS_SAY_NOTHING"), [-4, -1], -5, L("FAMILY_DRAMA_YOU_FOUND_OUT_THE_NEW"), { mh: -2 }],
       ],
     ],
     [
       "s",
       "k",
-      "Diary",
+      FL_I18N.L("MONEY_AND_DIARY"),
       "1f4d4",
       "Your {r}, {n}, read your diary out loud at dinner.",
       [
-        ["Laugh along", [0, 2], -4, "You laughed, dying inside.", { mh: -2 }],
-        ["Plot revenge", [-8, -4], 3, "Revenge will be sweet."],
-        ["Tell your parents", [-5, -2], 1, "{n} got grounded and called you a snitch."],
+        [L("PARENT_EVENTS_LAUGH_ALONG"), [0, 2], -4, L("FAMILY_DRAMA_YOU_LAUGHED_DYING_INSIDE"), { mh: -2 }],
+        [L("FAMILY_DRAMA_PLOT_REVENGE"), [-8, -4], 3, L("FAMILY_DRAMA_REVENGE_WILL_BE_SWEET")],
+        [L("FAMILY_DRAMA_TELL_YOUR_PARENTS"), [-5, -2], 1, "{n} got grounded and called you a snitch."],
       ],
     ],
     [
       "s",
       "k",
-      "Framed",
+      FL_I18N.L("FAMILY_DRAMA_FRAMED"),
       "1f3fa",
       "{n} broke a vase and blamed it on you.",
       [
-        ["Take the blame", [2, 5], -4, "{n} owes you one. {He} won't remember."],
-        ["Tell the truth", [-6, -2], 1, "Nobody believed you at first."],
-        ["Break something of {his}", [-12, -7], 2, "An eye for an eye."],
+        [L("MILEV_GENERAL_TAKE_THE_BLAME"), [2, 5], -4, "{n} owes you one. {He} won't remember."],
+        [L("MILEV_GENERAL_TELL_THE_TRUTH"), [-6, -2], 1, L("FAMILY_DRAMA_NOBODY_BELIEVED_YOU_AT_FIRST")],
+        ["Break something of {his}", [-12, -7], 2, L("FAMILY_DRAMA_AN_EYE_FOR_AN_EYE")],
       ],
     ],
     [
       "s",
       "",
-      "Borrowed Clothes",
+      L("FAMILY_EVENTS_BORROWED_CLOTHES"),
       "1f455",
       '{n} keeps "borrowing" your clothes and ruining them.',
       [
-        ["Lock your closet", [-4, -1], 1, "{n} picked the lock in a day."],
+        [L("FAMILY_DRAMA_LOCK_YOUR_CLOSET"), [-4, -1], 1, "{n} picked the lock in a day."],
         ["Make {him} pay for them", [-5, -2], 1, "{He} paid you back, grumbling.", { gain: 30 }],
-        ["Let it go", [1, 3], -3, "Another stained shirt."],
+        [L("MILEV_GENERAL_LET_IT_GO"), [1, 3], -3, L("FAMILY_DRAMA_ANOTHER_STAINED_SHIRT")],
       ],
     ],
     [
       "s",
       "",
-      "The Favorite",
+      L("FAMILY_DRAMA_THE_FAVORITE"),
       "1f451",
       "{n} bragged that {he}'s your parents' favorite.",
       [
-        ["Agree", [0, 2], -5, "{He} didn't expect that.", { mh: -2 }],
-        ["Argue", [-6, -3], 0, "You both asked your parents. They refused to answer."],
-        ["Shrug it off", [0, 1], -1, '"Good for you."'],
+        [FL_I18N.L("MILEV_DELTA_AGREE"), [0, 2], -5, "{He} didn't expect that.", { mh: -2 }],
+        [FL_I18N.L("PARENT_EVENTS_ARGUE"), [-6, -3], 0, L("FAMILY_DRAMA_YOU_BOTH_ASKED_YOUR_PARENTS")],
+        [L("FAMILY_EVENTS_SHRUG_IT_OFF"), [0, 1], -1, L("FAMILY_DRAMA_GOOD_FOR_YOU")],
       ],
     ],
     [
       "s",
       "k",
-      "Rage Quit",
+      L("FAMILY_DRAMA_RAGE_QUIT"),
       "1f3ae",
       "{n} unplugged the console in the middle of your game.",
       [
         ["Chase {him}", [-6, -2], 2, "You chased {him} around the whole house."],
-        ["Ignore {him}", [0, 2], -3, "Your save file is gone."],
-        ["Unplug {his} stuff", [-8, -4], 3, "Two can play that game."],
+        ["Ignore {him}", [0, 2], -3, L("FAMILY_DRAMA_YOUR_SAVE_FILE_IS_GONE")],
+        ["Unplug {his} stuff", [-8, -4], 3, L("FAMILY_DRAMA_TWO_CAN_PLAY_THAT_GAME")],
       ],
     ],
     [
       "s",
       "d",
-      "Another Loan",
+      L("FAMILY_DRAMA_ANOTHER_LOAN"),
       "1f4b8",
       "{n} asked to borrow money again. {He} never paid you back last time.",
       [
-        ["Lend it", [4, 8], -2, "{He} promised it's different this time.", { cost: 300 }],
-        ["Refuse", [-7, -3], 1, "{He} called you selfish."],
-        ["Give a lecture about money", [-10, -5], 0, "{He} hung up halfway through."],
+        [L("FAMILY_EVENTS_LEND_IT"), [4, 8], -2, "{He} promised it's different this time.", { cost: 300 }],
+        [FL_I18N.L("MILEV_GENERAL_REFUSE"), [-7, -3], 1, "{He} called you selfish."],
+        [L("FAMILY_DRAMA_GIVE_A_LECTURE_ABOUT_MONEY"), [-10, -5], 0, "{He} hung up halfway through."],
       ],
     ],
     [
       "s",
       "",
-      "Secret Spilled",
+      L("FAMILY_DRAMA_SECRET_SPILLED"),
       "1f92b",
       "{n} told the whole family your secret.",
       [
         ["Confront {him}", [-6, -2], 0, '{He} said it "slipped out."'],
-        ["Silent treatment", [-5, -3], -2, "A month of nothing."],
-        ["Spill {his} secret too", [-14, -8], 3, "Now everyone is mad at everyone."],
+        [L("FAMILY_DRAMA_SILENT_TREATMENT"), [-5, -3], -2, L("FAMILY_DRAMA_A_MONTH_OF_NOTHING")],
+        ["Spill {his} secret too", [-14, -8], 3, L("FAMILY_DRAMA_NOW_EVERYONE_IS_MAD_AT")],
       ],
     ],
     [
       "s",
       "d",
-      "No Invite",
+      L("FAMILY_DRAMA_NO_INVITE"),
       "1f492",
       "{n} didn't invite you to {his} wedding.",
       [
-        ["Crash it", [-14, -8], 3, "You made an entrance. Security made an exit for you."],
+        [L("FAMILY_DRAMA_CRASH_IT"), [-14, -8], 3, L("FAMILY_DRAMA_YOU_MADE_AN_ENTRANCE_SECURITY")],
         [
-          "Send a gift anyway",
+          L("FAMILY_DRAMA_SEND_A_GIFT_ANYWAY"),
           [5, 9],
           -3,
           "{He} sent a thank-you card. A little guilty, maybe.",
           { cost: 80 },
         ],
-        ["Ignore it", [-3, -1], -4, "You saw the photos online.", { mh: -2 }],
+        [L("MILEV_GENERAL_IGNORE_IT"), [-3, -1], -4, L("FAMILY_DRAMA_YOU_SAW_THE_PHOTOS_ONLINE"), { mh: -2 }],
       ],
     ],
     [
       "s",
       "d",
-      "I Miss Us",
+      L("FAMILY_DRAMA_I_MISS_US"),
       "1f4ac",
       '{n} texted out of nowhere: "I miss us. Can we talk?"',
       [
-        ["Meet up", [12, 20], 6, "Coffee turned into three hours. Like old times.", { mh: 4 }],
-        ["Reply coldly", [-2, 2], -1, '"k."'],
-        ["Leave it on read", [-6, -3], -3, 'It said "Seen." {He} didn\'t text again.'],
+        [L("FAMILY_DRAMA_MEET_UP"), [12, 20], 6, L("FAMILY_DRAMA_COFFEE_TURNED_INTO_THREE_HOURS"), { mh: 4 }],
+        [L("FAMILY_DRAMA_REPLY_COLDLY"), [-2, 2], -1, '"k."'],
+        [L("FAMILY_DRAMA_LEAVE_IT_ON_READ"), [-6, -3], -3, 'It said "Seen." {He} didn\'t text again.'],
       ],
     ],
     [
       "s",
       "d",
-      "Salary Talk",
+      L("FAMILY_DRAMA_SALARY_TALK"),
       "1f4b0",
       "{n} keeps comparing paychecks at every family event.",
       [
-        ["Brag back", [-5, -2], 2, "Who won? Nobody."],
-        ["Change the subject", [0, 2], -1, "You asked about {his} dog. Crisis averted."],
-        ["Leave early", [-4, -1], 0, "You went home before dessert."],
+        [L("FAMILY_DRAMA_BRAG_BACK"), [-5, -2], 2, L("FAMILY_DRAMA_WHO_WON_NOBODY")],
+        [L("MILEV_DELTA_CHANGE_THE_SUBJECT"), [0, 2], -1, "You asked about {his} dog. Crisis averted."],
+        [L("FAMILY_DRAMA_LEAVE_EARLY"), [-4, -1], 0, L("FAMILY_DRAMA_YOU_WENT_HOME_BEFORE_DESSERT")],
       ],
     ],
     [
       "s",
       "k",
-      "Shoved",
+      FL_I18N.L("SCHOOL_EVENTS_SHOVED"),
       "270b",
       "{n} shoved you during an argument.",
       [
-        ["Shove back", [-8, -4], 1, "It turned into a full wrestling match."],
-        ["Tell your parents", [-5, -2], 0, "{n} got in big trouble."],
-        ["Walk away", [0, 2], -3, "You were the bigger person."],
+        [L("FAMILY_DRAMA_SHOVE_BACK"), [-8, -4], 1, L("FAMILY_DRAMA_IT_TURNED_INTO_A_FULL")],
+        [L("FAMILY_DRAMA_TELL_YOUR_PARENTS"), [-5, -2], 0, "{n} got in big trouble."],
+        [L("MILEV_GREENBERETS_WALK_AWAY"), [0, 2], -3, L("FAMILY_DRAMA_YOU_WERE_THE_BIGGER_PERSON")],
       ],
     ],
     [
       "a",
       "",
-      "Kicked From the Chat",
+      L("FAMILY_DRAMA_KICKED_FROM_THE_CHAT"),
       "1f4f1",
       "You got removed from the family group chat. {n} did it.",
       [
-        ["Ask why", [0, 3], -2, '{n} said it was "an accident."'],
-        ["Start your own chat", [-5, -2], 2, "Your chat has two members. Including you."],
-        ["Pretend you don't care", [-2, 0], -3, "You checked your phone a lot anyway."],
+        [L("FAMILY_DRAMA_ASK_WHY"), [0, 3], -2, '{n} said it was "an accident."'],
+        [L("FAMILY_DRAMA_START_YOUR_OWN_CHAT"), [-5, -2], 2, L("FAMILY_DRAMA_YOUR_CHAT_HAS_TWO_MEMBERS")],
+        [L("FAMILY_DRAMA_PRETEND_YOU_DON_T_CARE"), [-2, 0], -3, L("FAMILY_DRAMA_YOU_CHECKED_YOUR_PHONE_A")],
       ],
     ],
     [
       "a",
       "",
-      "Holiday Blowup",
+      L("FAMILY_DRAMA_HOLIDAY_BLOWUP"),
       "1f92c",
       "Holiday dinner turned into a screaming match with {n}.",
       [
-        ["Apologize", [3, 6], -2, "The rest of dinner was quiet."],
-        ["Keep yelling", [-12, -7], -1, "Someone cried. The turkey went cold."],
-        ["Leave early", [-5, -2], -3, "You ate drive-thru on the way home."],
+        [FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"), [3, 6], -2, L("FAMILY_DRAMA_THE_REST_OF_DINNER_WAS")],
+        [L("FAMILY_DRAMA_KEEP_YELLING"), [-12, -7], -1, L("FAMILY_DRAMA_SOMEONE_CRIED_THE_TURKEY_WENT")],
+        [L("FAMILY_DRAMA_LEAVE_EARLY"), [-5, -2], -3, L("FAMILY_DRAMA_YOU_ATE_DRIVE_THRU_ON")],
       ],
     ],
     [
       "a",
       "",
-      "Going Nowhere",
+      L("FAMILY_DRAMA_GOING_NOWHERE"),
       "1f5e3-fe0f",
       '{n} told everyone you\'re "going nowhere in life."',
       [
-        ["Prove {him} wrong", [0, 2], 3, "Motivation unlocked."],
-        ["Fire back", [-8, -4], 1, "You had some things to say about {him} too."],
-        ["Ignore it", [-1, 0], -4, "You heard it from three different relatives.", { mh: -2 }],
+        ["Prove {him} wrong", [0, 2], 3, L("FAMILY_DRAMA_MOTIVATION_UNLOCKED")],
+        [L("MILEV_SEALS_FIRE_BACK"), [-8, -4], 1, "You had some things to say about {him} too."],
+        [L("MILEV_GENERAL_IGNORE_IT"), [-1, 0], -4, L("FAMILY_DRAMA_YOU_HEARD_IT_FROM_THREE"), { mh: -2 }],
       ],
     ],
     [
       "a",
       "",
-      "Cropped Out",
+      L("FAMILY_DRAMA_CROPPED_OUT"),
       "1f5bc-fe0f",
       "{n} cropped you out of the family photo.",
       [
-        ["Laugh", [0, 2], 0, "Your elbow is still in the corner."],
-        ["Ask why", [-2, 2], -2, '{He} said the photo "looked better that way."'],
-        ["Crop {him} out of yours", [-6, -3], 3, "Petty, but satisfying."],
+        [FL_I18N.L("KID_SOCIAL_LAUGH"), [0, 2], 0, L("FAMILY_DRAMA_YOUR_ELBOW_IS_STILL_IN")],
+        [L("FAMILY_DRAMA_ASK_WHY"), [-2, 2], -2, '{He} said the photo "looked better that way."'],
+        ["Crop {him} out of yours", [-6, -3], 3, L("FAMILY_DRAMA_PETTY_BUT_SATISFYING")],
       ],
     ],
     [
       "a",
       "",
-      "Clearing the Air",
+      L("FAMILY_DRAMA_CLEARING_THE_AIR"),
       "1f37d-fe0f",
       '{n} invited you to lunch to "clear the air."',
       [
-        ["Go and listen", [10, 16], 4, "You both said sorry. It felt lighter.", { mh: 3 }],
+        [L("FAMILY_DRAMA_GO_AND_LISTEN"), [10, 16], 4, L("FAMILY_DRAMA_YOU_BOTH_SAID_SORRY_IT"), { mh: 3 }],
         [
-          "Go and bring up everything",
+          L("FAMILY_DRAMA_GO_AND_BRING_UP_EVERYTHING"),
           [-8, 6],
           -1,
-          "Three hours of airing grievances. Nothing was settled, but something changed.",
+          L("FAMILY_DRAMA_THREE_HOURS_OF_AIRING_GRIEVANCES"),
         ],
-        ["Decline", [-6, -3], -1, '{He} said "Fine. I tried."'],
+        [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), [-6, -3], -1, '{He} said "Fine. I tried."'],
       ],
     ],
     [
       "a",
       "",
-      "The Cold Shoulder",
+      L("FAMILY_DRAMA_THE_COLD_SHOULDER"),
       "1f976",
       "{n} walked right past you at a family gathering without saying a word.",
       [
-        ["Say hi anyway", [2, 5], -1, "{He} nodded. It's a start."],
-        ["Do the same", [-4, -2], -1, "Two can play the ignoring game."],
+        [L("FAMILY_DRAMA_SAY_HI_ANYWAY"), [2, 5], -1, "{He} nodded. It's a start."],
+        [L("FAMILY_DRAMA_DO_THE_SAME"), [-4, -2], -1, L("FAMILY_DRAMA_TWO_CAN_PLAY_THE_IGNORING")],
         [
           "Ask {him} what your problem is",
           [-6, 4],
           -1,
-          "It turned into the first real talk you've had in years.",
+          L("FAMILY_DRAMA_IT_TURNED_INTO_THE_FIRST"),
         ],
       ],
     ],
@@ -587,8 +587,8 @@
         he: o ? "she" : "he",
         him: o ? "her" : "him",
         his: o ? "her" : "his",
-        He: o ? "She" : "He",
-        His: o ? "Her" : "His",
+        He: o ? FL_I18N.L("LIFE_EVENTS_SHE") : "He",
+        His: o ? FL_I18N.L("WAR_AND_HER") : FL_I18N.L("WAR_AND_HIS"),
       };
     return e.replace(/\{(\w+)\}/g, (e, t) => a[t] ?? e);
   }
@@ -617,7 +617,7 @@
           role: "f" === e.g ? "sister" : "brother",
           name: `${e.first} ${e.last || SURNAME}`,
           age: Math.max(1, state.age + (e.ageOffset || 0)),
-          tag: "f" === e.g ? "Sister" : "Brother",
+          tag: "f" === e.g ? FL_I18N.L("LIFE_AND_SISTER") : FL_I18N.L("LIFE_AND_BROTHER"),
         })),
     ];
     if (!a.length) return;
@@ -643,8 +643,8 @@
             iconSrc: `emoji/${n}.png`,
             title: a,
             surprise: !0,
-            lead: `${t(i, e)}<br><br>What will you do?`,
-            bars: [["Relationship", e.p.rel ?? 60]],
+            lead: `${t(i, e)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+            bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), e.p.rel ?? 60]],
             choices: r.map(([o, [n, r], s, d, l = {}]) => [
               t(o, e),
               () => {
@@ -654,18 +654,18 @@
                 let h = "";
                 if (l.cost) {
                   const e = localPrice(l.cost);
-                  state.money >= e && ((state.money -= e), (h = `<br><br>It cost you ${usd(e)}.`));
+                  state.money >= e && ((state.money -= e), (h = `<br><br>${FL_I18N.L("LIFE_STAGES_IT_COST_YOU", { USD: usd(e) })}`));
                 }
                 if (l.gain) {
                   const e = localPrice(l.gain);
-                  (state.money += e), (h = `<br><br>You got ${usd(e)}.`);
+                  (state.money += e), (h = `<br><br>${FL_I18N.L("LIFE_STAGES_YOU_GOT", { USD: usd(e) })}`);
                 }
                 renderStats(),
                   say(
-                    `${t(i, e)
+                    L("FAMILY_DRAMA_I_CHOSE_TO", { REPLACE: t(i, e)
                       .replace(/^Your \w+, (\w+),/, "$1")
                       .replace(/\byour\b/gi, "my")
-                      .replace(/\byou\b/g, "me")} I chose to ${t(o, e).toLowerCase()}.`,
+                      .replace(/\byou\b/g, "me"), TO_LOWER_CASE: t(o, e).toLowerCase() }),
                   ),
                   setTimeout(
                     () =>
@@ -674,7 +674,7 @@
                         t(d, e) + h,
                         null,
                         !0,
-                        `<div class="ev-bars nb"><b>Relationship</b><i><u style="width:${Math.max(1, e.p.rel)}%;background:${barCol(e.p.rel)}"></u></i></div>`,
+                        `<div class="ev-bars nb"><b>${FL_I18N.L("WAR_AND_RELATIONSHIP")}</b><i><u style="width:${Math.max(1, e.p.rel)}%;background:${barCol(e.p.rel)}"></u></i></div>`,
                       ),
                     60,
                   );
@@ -825,13 +825,13 @@
       ],
     ],
     n = [
-      "You hugged for a long time. Neither of you said much.",
+      L("FAMILY_DRAMA_YOU_HUGGED_FOR_A_LONG"),
       "{He} cried. You did too.",
-      "It felt like putting down something heavy.",
-      "You talked until the restaurant closed.",
+      L("FAMILY_DRAMA_IT_FELT_LIKE_PUTTING_DOWN"),
+      L("FAMILY_DRAMA_YOU_TALKED_UNTIL_THE_RESTAURANT"),
     ],
     i = [
-      "You agreed to a coffee next month. It's a start.",
+      L("FAMILY_DRAMA_YOU_AGREED_TO_A_COFFEE"),
       "{He} said {he} understood, and {he}'d wait.",
       "You said you'd think about it. {He} said thank you.",
     ],
@@ -918,7 +918,7 @@
               t(a, e) + n,
               null,
               !0,
-              `<div class="ev-bars nb"><b>Relationship</b><i><u style="width:${Math.max(1, e.p.rel)}%;background:${barCol(e.p.rel)}"></u></i></div>`,
+              `<div class="ev-bars nb"><b>${FL_I18N.L("WAR_AND_RELATIONSHIP")}</b><i><u style="width:${Math.max(1, e.p.rel)}%;background:${barCol(e.p.rel)}"></u></i></div>`,
             ),
           60,
         ),
@@ -930,38 +930,38 @@
       tag: e.tag,
       person: { name: e.name, look: e.p.look, g: e.g, age: e.age, mood: "happy" },
       iconSrc: "emoji/1f4b8.png",
-      title: "Money Request",
+      title: L("FAMILY_DRAMA_MONEY_REQUEST"),
       surprise: !0,
-      lead: `${t(a, e)}<br><br>What will you do?`,
-      rows: [["Asking for", usd(r)]],
-      bars: [["Relationship", e.p.rel ?? 50]],
+      lead: `${t(a, e)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+      rows: [[L("FAMILY_DRAMA_ASKING_FOR"), usd(r)]],
+      bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), e.p.rel ?? 50]],
       choices: [
         [
-          `Give ${usd(r)}`,
+          FL_I18N.L("FAMILY_DRAMA_GIVE", { USD: usd(r) }),
           () => {
             y(r),
               (e.p.rel = clamp((e.p.rel ?? 50) + rint(10, 20))),
-              say(`My ${e.role} asked me for ${usd(r)}. I gave it to ${e.him}.`),
-              d("Generous", pickR(l));
+              say(L("FAMILY_DRAMA_MY_ASKED_ME_FOR_I", { ROLE: e.role, USD: usd(r), HIM: e.him })),
+              d(FL_I18N.L("RELATIONSHIPS_AND_GENEROUS"), pickR(l));
           },
         ],
         [
-          `Give ${usd(s)} instead`,
+          L("FAMILY_DRAMA_GIVE_INSTEAD", { USD: usd(s) }),
           () => {
             y(s),
               (e.p.rel = clamp((e.p.rel ?? 50) + rint(-3, 5))),
-              say(`My ${e.role} asked me for ${usd(r)}. I gave ${e.him} ${usd(s)}.`),
-              d("Meet in the middle", pickR(u));
+              say(L("FAMILY_DRAMA_MY_ASKED_ME_FOR_I_2", { ROLE: e.role, USD: usd(r), HIM: e.him, USD_2: usd(s) })),
+              d(L("FAMILY_DRAMA_MEET_IN_THE_MIDDLE"), pickR(u));
           },
         ],
         [
-          "Say no",
+          L("KID_EVENTS_SAY_NO_2"),
           () => {
             (e.p.rel = clamp((e.p.rel ?? 50) - rint(12, 25))),
               (state.stats.Happiness = clamp(state.stats.Happiness - rint(1, 4))),
               renderStats(),
-              say(`My ${e.role} asked me for ${usd(r)}. I said no.`),
-              d("Declined", pickR(h));
+              say(L("FAMILY_DRAMA_MY_ASKED_ME_FOR_I_3", { ROLE: e.role, USD: usd(r) })),
+              d(FL_I18N.L("CHURCH_DECLINED"), pickR(h));
           },
         ],
       ],
@@ -989,7 +989,7 @@
             role: "f" === e.g ? "sister" : "brother",
             name: `${e.first} ${e.last || SURNAME}`,
             age: Math.max(1, state.age + (e.ageOffset || 0)),
-            tag: "f" === e.g ? "Sister" : "Brother",
+            tag: "f" === e.g ? FL_I18N.L("LIFE_AND_SISTER") : FL_I18N.L("LIFE_AND_BROTHER"),
           })),
       ].map((e) => Object.assign(e, { he: "f" === e.g ? "she" : "he", him: "f" === e.g ? "her" : "him" })),
     m = [
@@ -1076,15 +1076,15 @@
       ],
     ],
     p = [
-      "You went. It was hard, but you left feeling a little lighter.",
-      "You cried in the session. It helped more than you expected.",
-      "The therapist was kind. You booked another appointment in your head.",
+      L("FAMILY_DRAMA_YOU_WENT_IT_WAS_HARD"),
+      L("FAMILY_DRAMA_YOU_CRIED_IN_THE_SESSION"),
+      L("FAMILY_DRAMA_THE_THERAPIST_WAS_KIND_YOU"),
       "{n} waited in the car the whole time.",
     ],
     g = [
-      "You talked for hours. You didn't fix everything, but you felt less alone.",
+      L("FAMILY_DRAMA_YOU_TALKED_FOR_HOURS_YOU"),
       "{n} mostly listened. That was what you needed.",
-      "You ended up laughing about something stupid. It felt good.",
+      L("FAMILY_DRAMA_YOU_ENDED_UP_LAUGHING_ABOUT"),
     ],
     f = [
       '{n} said, "Okay. The offer stands, any time."',
@@ -1133,7 +1133,7 @@
                     t(a, e),
                     null,
                     !0,
-                    `<div class="ev-bars nb"><b>Mental Health</b><i><u style="width:${Math.max(1, s.mh)}%;background:${barCol(s.mh)}"></u></i><b>Insanity</b><i><u style="width:${Math.max(1, s.ins)}%;background:#8e44ad"></u></i></div>`,
+                    `<div class="ev-bars nb"><b>${FL_I18N.L("SETUP_AND_MENTAL_HEALTH")}</b><i><u style="width:${Math.max(1, s.mh)}%;background:${barCol(s.mh)}"></u></i><b>${FL_I18N.L("SETUP_AND_INSANITY")}</b><i><u style="width:${Math.max(1, s.ins)}%;background:#8e44ad"></u></i></div>`,
                   ),
                 60,
               );
@@ -1141,12 +1141,12 @@
             tag: e.tag,
             person: { name: e.name, look: e.p.look, g: e.g, age: e.age, mood: "sad" },
             iconSrc: "emoji/1f6cb-fe0f.png",
-            title: "Worried About You",
+            title: L("FAMILY_DRAMA_WORRIED_ABOUT_YOU"),
             surprise: !0,
-            lead: `${t(r, e)}<br><br>What will you do?`,
+            lead: `${t(r, e)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
             choices: [
               [
-                "Go to therapy",
+                L("FAMILY_DRAMA_GO_TO_THERAPY"),
                 () => {
                   const t = (s.thY === state.age && s.thN) || 0,
                     o = (0.35 + rint(55, 90) / 100) / (1 + 0.6 * t);
@@ -1158,27 +1158,27 @@
                     (state.stats.Happiness = clamp(state.stats.Happiness + rint(2, 5))),
                     (e.p.rel = clamp((e.p.rel ?? 60) + rint(3, 7))),
                     renderStats(),
-                    say(`My ${e.role} was worried about me and paid for me to see a therapist.`),
-                    d("Therapy", pickR(p));
+                    say(L("FAMILY_DRAMA_MY_WAS_WORRIED_ABOUT_ME", { ROLE: e.role })),
+                    d(FL_I18N.L("ACCOUNT_MARKET_THERAPY"), pickR(p));
                 },
               ],
               [
-                `Just talk to ${e.him}`,
+                L("FAMILY_DRAMA_JUST_TALK_TO", { HIM: e.him }),
                 () => {
                   (s.mh = clamp(s.mh + rint(1, 4))),
                     (e.p.rel = clamp((e.p.rel ?? 60) + rint(2, 5))),
                     (state.stats.Happiness = clamp(state.stats.Happiness + rint(1, 3))),
                     renderStats(),
-                    say(`My ${e.role} was worried about me. We talked for a long time.`),
-                    d("Heart to heart", pickR(g));
+                    say(L("FAMILY_DRAMA_MY_WAS_WORRIED_ABOUT_ME_2", { ROLE: e.role })),
+                    d(L("MAFIA_HEART_TO_HEART"), pickR(g));
                 },
               ],
               [
-                "I'm fine",
+                L("FAMILY_DRAMA_I_M_FINE"),
                 () => {
                   (e.p.rel = clamp((e.p.rel ?? 60) - rint(0, 2))),
-                    say(`My ${e.role} was worried about me. I said I was fine.`),
-                    d("I'm fine", pickR(f));
+                    say(L("FAMILY_DRAMA_MY_WAS_WORRIED_ABOUT_ME_3", { ROLE: e.role })),
+                    d(L("FAMILY_DRAMA_I_M_FINE"), pickR(f));
                 },
               ],
             ],
@@ -1222,19 +1222,19 @@
                     renderStats(),
                     say(
                       a
-                        ? `My ${e.role} found out I put ${$(o)} into crypto and called me a failure.`
-                        : `My ${e.role} said buying crypto was a waste of money.`,
+                        ? L("FAMILY_DRAMA_MY_FOUND_OUT_I_PUT", { ROLE: e.role, VALUE: $(o) })
+                        : L("FAMILY_DRAMA_MY_SAID_BUYING_CRYPTO_WAS", { ROLE: e.role }),
                     ),
                     a && n && ("sell" !== t || chance(0.5)))
                   )
                     return (
                       (state.homeless = { since: state.age }),
-                      say("My parents kicked me out for wasting my money on crypto. I'm homeless now."),
+                      say(L("FAMILY_DRAMA_MY_PARENTS_KICKED_ME_OUT")),
                       setTimeout(
                         () =>
                           notice(
-                            "Kicked Out",
-                            `${e.p.first} kicked you out of the house for "wasting your life savings on an internet scam."<br><br>You're homeless until you can buy a place of your own.`,
+                            L("ACCOUNT_MARKET_KICKED_OUT"),
+                            `${FL_I18N.L("FAMILY_DRAMA_KICKED_YOU_OUT_OF_THE", { FIRST: e.p.first })}<br><br>${FL_I18N.L("FAMILY_DRAMA_YOU_RE_HOMELESS_UNTIL_YOU")}`,
                             null,
                             !0,
                           ),
@@ -1244,12 +1244,12 @@
                   setTimeout(
                     () =>
                       notice(
-                        a ? "Disowned" : "Disappointed",
+                        a ? FL_I18N.L("FAMILY_DRAMA_DISOWNED") : FL_I18N.L("FAMILY_DRAMA_DISAPPOINTED"),
                         "defend" === t
-                          ? `You tried to explain the blockchain. ${e.p.first} stopped listening.`
+                          ? L("FAMILY_DRAMA_YOU_TRIED_TO_EXPLAIN_THE", { FIRST: e.p.first })
                           : "sell" === t
-                            ? `${e.p.first} said ${e.he}'ll believe it when ${e.he} sees it.`
-                            : `${e.p.first} stopped speaking to you.`,
+                            ? L("FAMILY_DRAMA_SAID_LL_BELIEVE_IT_WHEN", { FIRST: e.p.first, HE: e.he, HE_2: e.he })
+                            : L("FAMILY_DRAMA_STOPPED_SPEAKING_TO_YOU", { FIRST: e.p.first }),
                         null,
                         !0,
                       ),
@@ -1260,25 +1260,25 @@
                   tag: e.tag,
                   person: { name: e.name, look: e.p.look, g: e.g, age: e.age, mood: "angry" },
                   iconSrc: "emoji/1f621.png",
-                  title: a ? "Internet Scam" : "Waste of Money",
+                  title: a ? L("FAMILY_DRAMA_INTERNET_SCAM") : L("FAMILY_DRAMA_WASTE_OF_MONEY"),
                   surprise: !0,
-                  lead: `${i}<br><br>What will you do?`,
-                  bars: [["Relationship", e.p.rel ?? 50]],
+                  lead: `${i}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+                  bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), e.p.rel ?? 50]],
                   choices: [
                     [
-                      "Defend crypto",
+                      L("FAMILY_DRAMA_DEFEND_CRYPTO"),
                       () => {
                         (e.p.rel = clamp((e.p.rel ?? 50) - (a ? rint(20, 35) : rint(5, 12)))), r("defend");
                       },
                     ],
                     [
-                      "Say you'll sell it",
+                      L("FAMILY_DRAMA_SAY_YOU_LL_SELL_IT"),
                       () => {
                         (e.p.rel = clamp((e.p.rel ?? 50) - (a ? rint(12, 22) : rint(0, 4)))), r("sell");
                       },
                     ],
                     [
-                      "Ignore them",
+                      L("KID_EVENTS_IGNORE_THEM"),
                       () => {
                         (e.p.rel = clamp((e.p.rel ?? 50) - (a ? rint(18, 30) : rint(3, 8)))), r("ignore");
                       },
@@ -1302,16 +1302,16 @@
                 if (
                   (say(
                     s
-                      ? `My ${n}, ${e.first}, left me after I put ${$(o)} into crypto.`
-                      : `My ${n}, ${e.first}, was upset that I bought crypto.`,
+                      ? L("FAMILY_DRAMA_MY_LEFT_ME_AFTER_I", { N: n, FIRST: e.first, VALUE: $(o) })
+                      : L("FAMILY_DRAMA_MY_WAS_UPSET_THAT_I", { N: n, FIRST: e.first }),
                   ),
                   s)
                 )
                   return state.spouse === e && window.MARRIAGE && MARRIAGE.theyDivorce
                     ? queueRoll(() =>
                         notice(
-                          "Crypto Fight",
-                          `${r}<br><br>${e.first} wants a divorce.`,
+                          L("FAMILY_DRAMA_CRYPTO_FIGHT"),
+                          `${r}<br><br>${FL_I18N.L("FAMILY_DRAMA_WANTS_A_DIVORCE", { FIRST: e.first })}`,
                           () => MARRIAGE.theyDivorce(e),
                           !0,
                         ),
@@ -1319,9 +1319,9 @@
                     : (toEx(e),
                       fx({ Happiness: -rint(8, 15) }, ""),
                       queueRoll(() =>
-                        notice("Dumped", `${r}<br><br>${e.first} broke up with you.`, null, !0),
+                        notice(FL_I18N.L("FERTILITY_AND_DUMPED"), `${r}<br><br>${FL_I18N.L("RELATIONSHIPS_AND_BROKE_UP_WITH_YOU_2", { FIRST: e.first })}`, null, !0),
                       ));
-                queueRoll(() => notice("Crypto Fight", r, null, !0));
+                queueRoll(() => notice(L("FAMILY_DRAMA_CRYPTO_FIGHT"), r, null, !0));
               })(o, a, n),
               (i = !0)),
             i)
@@ -1343,25 +1343,25 @@
                       tag: e.tag,
                       person: { name: e.name, look: e.p.look, g: e.g, age: e.age, mood: "sad" },
                       iconSrc: "emoji/1f48c.png",
-                      title: "I Was Wrong",
+                      title: L("FAMILY_DRAMA_I_WAS_WRONG"),
                       surprise: !0,
-                      lead: `${o}<br><br>What will you do?`,
-                      bars: [["Relationship", e.p.rel ?? 30]],
+                      lead: `${o}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+                      bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), e.p.rel ?? 30]],
                       choices: [
                         [
-                          "Go to the family event",
+                          L("FAMILY_DRAMA_GO_TO_THE_FAMILY_EVENT"),
                           () => {
                             (e.p.rel = clamp((e.p.rel ?? 30) + rint(20, 35))),
                               (state.stats.Happiness = clamp(state.stats.Happiness + rint(4, 9))),
                               renderStats(),
                               say(
-                                `My ${e.role} apologized for calling crypto a scam. I went to the family get-together.`,
+                                L("FAMILY_DRAMA_MY_APOLOGIZED_FOR_CALLING_CRYPTO", { ROLE: e.role }),
                               ),
                               setTimeout(
                                 () =>
                                   notice(
-                                    "Family Again",
-                                    `Everyone wanted to hear about Bitcoin. ${e.p.first} hugged you twice.`,
+                                    L("FAMILY_DRAMA_FAMILY_AGAIN"),
+                                    L("FAMILY_DRAMA_EVERYONE_WANTED_TO_HEAR_ABOUT", { FIRST: e.p.first }),
                                     null,
                                     !0,
                                   ),
@@ -1370,18 +1370,18 @@
                           },
                         ],
                         [
-                          "Accept, but keep your distance",
+                          L("FAMILY_DRAMA_ACCEPT_BUT_KEEP_YOUR_DISTANCE"),
                           () => {
                             (e.p.rel = clamp((e.p.rel ?? 30) + rint(6, 12))),
                               renderStats(),
                               say(
-                                `My ${e.role} apologized about crypto. I accepted, but I'm keeping my distance.`,
+                                L("FAMILY_DRAMA_MY_APOLOGIZED_ABOUT_CRYPTO_I", { ROLE: e.role }),
                               ),
                               setTimeout(
                                 () =>
                                   notice(
-                                    "Polite",
-                                    `You thanked ${e.p.first} for the apology. That's all for now.`,
+                                    FL_I18N.L("FAMILY_DRAMA_POLITE"),
+                                    L("FAMILY_DRAMA_YOU_THANKED_FOR_THE_APOLOGY", { FIRST: e.p.first }),
                                     null,
                                     !0,
                                   ),
@@ -1390,18 +1390,18 @@
                           },
                         ],
                         [
-                          "Ignore them",
+                          L("KID_EVENTS_IGNORE_THEM"),
                           () => {
                             (e.p.rel = clamp((e.p.rel ?? 30) - rint(3, 8))),
                               renderStats(),
                               say(
-                                `My ${e.role} tried to apologize about crypto now that I'm rich. I ignored ${e.him}.`,
+                                L("FAMILY_DRAMA_MY_TRIED_TO_APOLOGIZE_ABOUT", { ROLE: e.role, HIM: e.him }),
                               ),
                               setTimeout(
                                 () =>
                                   notice(
-                                    "Too late",
-                                    `${e.p.first} kept calling for a while. Then stopped.`,
+                                    L("FAMILY_DRAMA_TOO_LATE"),
+                                    L("FAMILY_DRAMA_KEPT_CALLING_FOR_A_WHILE", { FIRST: e.p.first }),
                                     null,
                                     !0,
                                   ),
@@ -1464,7 +1464,7 @@
                   t(a, e),
                   null,
                   !0,
-                  `<div class="ev-bars nb"><b>Relationship</b><i><u style="width:${Math.max(1, e.p.rel)}%;background:${barCol(e.p.rel)}"></u></i></div>`,
+                  `<div class="ev-bars nb"><b>${FL_I18N.L("WAR_AND_RELATIONSHIP")}</b><i><u style="width:${Math.max(1, e.p.rel)}%;background:${barCol(e.p.rel)}"></u></i></div>`,
                 ),
               60,
             );
@@ -1472,39 +1472,39 @@
             tag: e.tag,
             person: { name: e.name, look: e.p.look, g: e.g, age: e.age, mood: "sad" },
             iconSrc: "emoji/1f48c.png",
-            title: "Reaching Out",
+            title: L("FAMILY_DRAMA_REACHING_OUT"),
             surprise: !0,
-            lead: `${t(u, e)}<br><br>What will you do?`,
-            bars: [["Relationship", e.p.rel ?? 30]],
+            lead: `${t(u, e)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+            bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), e.p.rel ?? 30]],
             choices: [
               [
-                "Forgive them",
+                L("DEATH_AND_FORGIVE_THEM"),
                 () => {
                   (e.p.rel = clamp((e.p.rel ?? 30) + rint(25, 40))),
                     (state.stats.Happiness = clamp(state.stats.Happiness + rint(5, 10))),
                     mindBump(0, rint(3, 6)),
                     renderStats(),
-                    say(`My ${e.role} reached out and said ${e.he} was wrong. I forgave ${e.him}.`),
-                    y("Forgiven", pickR(n));
+                    say(L("FAMILY_DRAMA_MY_REACHED_OUT_AND_SAID", { ROLE: e.role, HE: e.he, HIM: e.him })),
+                    y(FL_I18N.L("FAMILY_DRAMA_FORGIVEN"), pickR(n));
                 },
               ],
               [
-                "Take it slow",
+                L("FAMILY_DRAMA_TAKE_IT_SLOW"),
                 () => {
                   (e.p.rel = clamp((e.p.rel ?? 30) + rint(8, 15))),
                     renderStats(),
-                    say(`My ${e.role} reached out to apologize. I told ${e.him} we'd take it slow.`),
-                    y("One step at a time", pickR(i));
+                    say(L("FAMILY_DRAMA_MY_REACHED_OUT_TO_APOLOGIZE", { ROLE: e.role, HIM: e.him })),
+                    y(L("MILEV_RAIDERS_ONE_STEP_AT_A_TIME"), pickR(i));
                 },
               ],
               [
-                "Not interested",
+                L("KID_EVENTS_NOT_INTERESTED"),
                 () => {
                   (e.p.rel = clamp((e.p.rel ?? 30) - rint(3, 8))),
                     (state.stats.Happiness = clamp(state.stats.Happiness - rint(0, 3))),
                     renderStats(),
-                    say(`My ${e.role} tried to reconnect. I wasn't interested.`),
-                    y("Too late", pickR(r));
+                    say(L("FAMILY_DRAMA_MY_TRIED_TO_RECONNECT_I", { ROLE: e.role })),
+                    y(L("FAMILY_DRAMA_TOO_LATE"), pickR(r));
                 },
               ],
             ],

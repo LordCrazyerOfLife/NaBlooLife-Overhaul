@@ -22,13 +22,13 @@
       "{p} caught {n} looking through the mail for bank statements.",
     ],
     o = [
-      ["Christmas dinner", 4],
-      ["Thanksgiving", 2],
-      ["a family barbecue", 2],
-      ["Easter brunch", 1],
-      ["a family reunion", 1],
+      [FL_I18N.L("LOVE_LIFE_CHRISTMAS_DINNER"), 4],
+      [FL_I18N.L("LOVE_LIFE_THANKSGIVING"), 2],
+      [FL_I18N.L("LOVE_LIFE_A_FAMILY_BARBECUE"), 2],
+      [FL_I18N.L("LOVE_LIFE_EASTER_BRUNCH"), 1],
+      [FL_I18N.L("LOVE_LIFE_A_FAMILY_REUNION"), 1],
       ["{his} grandma's birthday party", 1],
-      ["a New Year's Eve party", 1],
+      [FL_I18N.L("LOVE_LIFE_A_NEW_YEAR_S_EVE"), 1],
       ["{his} cousin's wedding", 1],
     ],
     a = [
@@ -67,7 +67,7 @@
     ],
     h = (e) => {
       const t = "f" === e.g || "f" === e.gender;
-      return { he: t ? "she" : "he", him: t ? "her" : "him", his: t ? "her" : "his", He: t ? "She" : "He" };
+      return { he: t ? "she" : "he", him: t ? "her" : "him", his: t ? "her" : "his", He: t ? FL_I18N.L("LIFE_EVENTS_SHE") : "He" };
     },
     d = (e, t) => e.replace(/\{(\w+)\}/g, (e, n) => t[n] ?? e),
     u = (e, t) => {
@@ -84,7 +84,7 @@
       person: t,
       iconSrc: `emoji/${n}.png`,
       title: o,
-      lead: `${a}<br><br>What will you do?`,
+      lead: `${a}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       bars: [[loverTitle(i), i.rel], ...(s ? [[s.role, s.rel]] : [])],
       choices: r.map(([e, t]) => [
         e,
@@ -120,7 +120,7 @@
       );
     t.ev = n;
     const s = e.rel >= 65 ? 0 : e.rel >= 35 ? 1 : 2,
-      l = e.married ? "In-Laws" : `${e.first}'s Family`,
+      l = e.married ? "In-Laws" : FL_I18N.L("LOVE_LIFE_S_FAMILY", { FIRST: e.first }),
       y = d(u([a, r, i][s], "fam" + s), t),
       p = {
         name: `${e.first} ${e.last}`,
@@ -130,16 +130,16 @@
         mood: 2 === s ? "sad" : "happy",
       };
     say(
-      `I went to ${n} with my ${loverTitle(e).toLowerCase()}'s family. ${["They treated me like family.", "It was awkward.", "They were cold to me."][s]}`,
+      FL_I18N.L("LOVE_LIFE_I_WENT_TO_WITH_MY", { N: n, TO_LOWER_CASE: loverTitle(e).toLowerCase(), VALUE: [FL_I18N.L("LOVE_LIFE_THEY_TREATED_ME_LIKE_FAMILY"), FL_I18N.L("LOVE_LIFE_IT_WAS_AWKWARD"), FL_I18N.L("LOVE_LIFE_THEY_WERE_COLD_TO_ME")][s] }),
     );
     const c = [
       [
         [
-          "Help out in the kitchen",
+          FL_I18N.L("LOVE_LIFE_HELP_OUT_IN_THE_KITCHEN"),
           () => ((e.rel += rint(3, 6)), d("{n}'s family kept saying how helpful you were.", t)),
         ],
         [
-          "Bring everyone a gift",
+          FL_I18N.L("LOVE_LIFE_BRING_EVERYONE_A_GIFT"),
           () => {
             const n = Math.min(state.money, localPrice(rint(100, 300)));
             return (
@@ -147,24 +147,24 @@
               (e.rel += rint(5, 9)),
               d(
                 "Everyone loved the gifts. {n} squeezed your hand all night." +
-                  (n ? `<br><br>It cost you ${usd(n)}.` : ""),
+                  (n ? `<br><br>${FL_I18N.L("LIFE_STAGES_IT_COST_YOU", { USD: usd(n) })}` : ""),
                 t,
               )
             );
           },
         ],
         [
-          "Just enjoy it",
+          FL_I18N.L("LOVE_LIFE_JUST_ENJOY_IT"),
           () => (
             (state.stats.Happiness = clamp(state.stats.Happiness + rint(3, 6))),
             (e.rel += rint(1, 3)),
-            "You had a genuinely great time."
+            FL_I18N.L("LOVE_LIFE_YOU_HAD_A_GENUINELY_GREAT")
           ),
         ],
       ],
       [
         [
-          "Win them over with charm",
+          FL_I18N.L("LOVE_LIFE_WIN_THEM_OVER_WITH_CHARM"),
           () => {
             const n = chance(0.5);
             return (
@@ -172,7 +172,7 @@
               d(
                 n
                   ? "By dessert, {n}'s dad was laughing at your jokes."
-                  : "Your joke landed badly. Someone coughed.",
+                  : FL_I18N.L("LOVE_LIFE_YOUR_JOKE_LANDED_BADLY_SOMEONE"),
                 t,
               )
             );
@@ -182,11 +182,11 @@
           d("Stick close to {n}", t),
           () => ((e.rel += rint(1, 4)), d("{n} kept you company the whole time.", t)),
         ],
-        ["Leave early", () => ((e.rel -= rint(2, 6)), d("{n} was annoyed you left early.", t))],
+        [FL_I18N.L("FAMILY_DRAMA_LEAVE_EARLY"), () => ((e.rel -= rint(2, 6)), d("{n} was annoyed you left early.", t))],
       ],
       [
         [
-          "Kill them with kindness",
+          FL_I18N.L("LOVE_LIFE_KILL_THEM_WITH_KINDNESS"),
           () => {
             const n = chance(0.4);
             return (
@@ -194,14 +194,14 @@
               d(
                 n
                   ? "It worked. {n}'s mom actually hugged you goodbye."
-                  : "They didn't notice. Or pretended not to.",
+                  : FL_I18N.L("LOVE_LIFE_THEY_DIDN_T_NOTICE_OR"),
                 t,
               )
             );
           },
         ],
         [
-          "Confront them",
+          FL_I18N.L("SALON_SURGERY_CONFRONT_THEM"),
           () => {
             const n = rint(-10, 3);
             return (
@@ -214,7 +214,7 @@
           },
         ],
         [
-          "Leave and go home",
+          FL_I18N.L("LOVE_LIFE_LEAVE_AND_GO_HOME"),
           () => (
             (e.rel -= rint(3, 8)),
             (state.stats.Happiness = clamp(state.stats.Happiness - 3)),
@@ -228,7 +228,7 @@
         tag: l,
         who: p,
         icon: 0 === s ? "1f3e1" : 1 === s ? "1f62c" : "1f976",
-        title: 0 === s ? "Welcome Home" : 1 === s ? "Awkward" : "Cold Shoulder",
+        title: 0 === s ? FL_I18N.L("LOVE_LIFE_WELCOME_HOME") : 1 === s ? FL_I18N.L("WAR_AND_AWKWARD") : FL_I18N.L("LOVE_LIFE_COLD_SHOULDER"),
         lead: y,
         L: e,
         choices: c,
@@ -289,13 +289,13 @@
                 g = d(u(s ? e : l ? n : t, s ? "like" : l ? "gold" : "hate"), y);
               return (
                 say(
-                  `My ${r.role.toLowerCase()}, ${r.first}, told me what ${h(r).he} thinks of my ${loverTitle(o).toLowerCase()}, ${o.first}.`,
+                  FL_I18N.L("LOVE_LIFE_MY_TOLD_ME_WHAT_THINKS", { TO_LOWER_CASE: r.role.toLowerCase(), FIRST: r.first, HE: h(r).he, TO_LOWER_CASE_2: loverTitle(o).toLowerCase(), FIRST_2: o.first }),
                 ),
                 m({
                   tag: c,
                   who: p,
                   icon: s ? "1f970" : l ? "1f4b0" : "1f620",
-                  title: s ? "Seal of Approval" : "Not a Fan",
+                  title: s ? FL_I18N.L("LOVE_LIFE_SEAL_OF_APPROVAL") : FL_I18N.L("LOVE_LIFE_NOT_A_FAN"),
                   lead: g,
                   L: o,
                   P: r,
@@ -317,7 +317,7 @@
                           ),
                         ],
                         [
-                          "Say it's not that serious",
+                          FL_I18N.L("LOVE_LIFE_SAY_IT_S_NOT_THAT"),
                           () => (
                             (r.rel += rint(-1, 1)),
                             (o.rel -= rint(0, 2)),

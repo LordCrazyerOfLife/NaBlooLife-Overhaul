@@ -1,0 +1,3 @@
+﻿l_simp_chinese:
+ MAIL_SCAMS_PAYMENT_FAILED:0 "付款失败"
+ MAIL_SCAMS_I_SOLD_MY_BANNED_ACCOUNT_2:0 "我把被禁的$S$账号@$I$以$USD$的价格卖给了$WHO$。"

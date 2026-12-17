@@ -1,0 +1,4 @@
+﻿l_simp_chinese:
+ DRUG_USE_GO_TO_REHAB:0 "去戒毒所"
+ DRUG_USE_YOU_CAN_T_AFFORD:0 "你买不起$A$。"
+ DRUG_USE_REHAB:0 "戒毒所"

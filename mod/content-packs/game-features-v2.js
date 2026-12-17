@@ -126,23 +126,23 @@ que el usuario diga "es mio" no cuenta.
   // Rates must match currency-fx.js: that file is what `usd()` uses to show every price in the
   // player's own currency, so an outdated number here would contradict the shop screens.
   const EXCHANGE_TABLE = {
-    us: { rate: 1.0, code: "USD", name: "US Dollar", sym: "$" },
-    do: { rate: 59.0, code: "DOP", name: "Dominican Peso", sym: "RD$" },
-    mx: { rate: 18.5, code: "MXN", name: "Mexican Peso", sym: "MX$" },
-    co: { rate: 4000.0, code: "COP", name: "Colombian Peso", sym: "COL$" },
-    ar: { rate: 1000.0, code: "ARS", name: "Argentine Peso", sym: "AR$" },
-    br: { rate: 5.4, code: "BRL", name: "Brazilian Real", sym: "R$" },
-    es: { rate: 0.92, code: "EUR", name: "Euro", sym: "€" },
-    fr: { rate: 0.92, code: "EUR", name: "Euro", sym: "€" },
-    de: { rate: 0.92, code: "EUR", name: "Euro", sym: "€" },
-    it: { rate: 0.92, code: "EUR", name: "Euro", sym: "€" },
-    gb: { rate: 0.79, code: "GBP", name: "British Pound", sym: "£" },
-    ca: { rate: 1.37, code: "CAD", name: "Canadian Dollar", sym: "C$" },
-    au: { rate: 1.52, code: "AUD", name: "Australian Dollar", sym: "A$" },
-    jp: { rate: 156.0, code: "JPY", name: "Japanese Yen", sym: "¥" },
-    cn: { rate: 7.24, code: "CNY", name: "Chinese Yuan", sym: "¥" },
-    in: { rate: 84.0, code: "INR", name: "Indian Rupee", sym: "₹" },
-    ch: { rate: 0.91, code: "CHF", name: "Swiss Franc", sym: "CHF" },
+    us: { rate: 1.0, code: "USD", name: L("GAME_FEATURES_US_DOLLAR"), sym: "$" },
+    do: { rate: 59.0, code: "DOP", name: L("GAME_FEATURES_DOMINICAN_PESO"), sym: "RD$" },
+    mx: { rate: 18.5, code: "MXN", name: L("GAME_FEATURES_MEXICAN_PESO"), sym: "MX$" },
+    co: { rate: 4000.0, code: "COP", name: L("GAME_FEATURES_COLOMBIAN_PESO"), sym: "COL$" },
+    ar: { rate: 1000.0, code: "ARS", name: L("GAME_FEATURES_ARGENTINE_PESO"), sym: "AR$" },
+    br: { rate: 5.4, code: "BRL", name: L("GAME_FEATURES_BRAZILIAN_REAL"), sym: "R$" },
+    es: { rate: 0.92, code: "EUR", name: FL_I18N.L("GAME_FEATURES_EURO"), sym: "€" },
+    fr: { rate: 0.92, code: "EUR", name: FL_I18N.L("GAME_FEATURES_EURO"), sym: "€" },
+    de: { rate: 0.92, code: "EUR", name: FL_I18N.L("GAME_FEATURES_EURO"), sym: "€" },
+    it: { rate: 0.92, code: "EUR", name: FL_I18N.L("GAME_FEATURES_EURO"), sym: "€" },
+    gb: { rate: 0.79, code: "GBP", name: L("GAME_FEATURES_BRITISH_POUND"), sym: "£" },
+    ca: { rate: 1.37, code: "CAD", name: L("GAME_FEATURES_CANADIAN_DOLLAR"), sym: "C$" },
+    au: { rate: 1.52, code: "AUD", name: L("GAME_FEATURES_AUSTRALIAN_DOLLAR"), sym: "A$" },
+    jp: { rate: 156.0, code: "JPY", name: L("GAME_FEATURES_JAPANESE_YEN"), sym: "¥" },
+    cn: { rate: 7.24, code: "CNY", name: L("GAME_FEATURES_CHINESE_YUAN"), sym: "¥" },
+    in: { rate: 84.0, code: "INR", name: L("GAME_FEATURES_INDIAN_RUPEE"), sym: "₹" },
+    ch: { rate: 0.91, code: "CHF", name: L("GAME_FEATURES_SWISS_FRANC"), sym: "CHF" },
   };
 
   window.FL_CURRENCY = {
@@ -155,7 +155,7 @@ que el usuario diga "es mio" no cuenta.
       return {
         rate,
         code: window.FL_FX ? window.FL_FX.code(c) : "USD",
-        name: "Local Currency",
+        name: L("GAME_FEATURES_LOCAL_CURRENCY"),
         sym,
       };
     },
@@ -176,10 +176,10 @@ que el usuario diga "es mio" no cuenta.
       });
 
       jCard({
-        tag: "Finances",
+        tag: FL_I18N.L("GAME_FEATURES_FINANCES"),
         iconSrc: "emoji/1f4b0.png",
-        title: "Currency Exchange Rates",
-        lead: `Current local currency: <b>${curInfo.name} (${curInfo.code} ${curInfo.sym})</b>.<br>Exchange rates reflect global financial markets.`,
+        title: L("GAME_FEATURES_CURRENCY_EXCHANGE_RATES"),
+        lead: `${FL_I18N.L("GAME_FEATURES_CURRENT_LOCAL_CURRENCY")} <b>${curInfo.name} (${curInfo.code} ${curInfo.sym})</b>.<br>${FL_I18N.L("GAME_FEATURES_EXCHANGE_RATES_REFLECT_GLOBAL_FINANCIAL")}`,
         rows,
         ok: () => (typeof openActivities === "function" ? openActivities() : screen.classList.remove("open")),
       });
@@ -194,7 +194,7 @@ que el usuario diga "es mio" no cuenta.
   const relBarHtml = (v) =>
     typeof relBar === "function"
       ? relBar(v)
-      : `<div class="rel">Relationship <i><u style="width:${Math.max(Number(v) || 0, 2)}%"></u></i></div>`;
+      : `<div class="rel">${FL_I18N.L("WAR_AND_RELATIONSHIP")} <i><u style="width:${Math.max(Number(v) || 0, 2)}%"></u></i></div>`;
 
   window.FL_OPEN_EX = (exIndex) => {
     const ex = state.exes && state.exes[exIndex];
@@ -214,12 +214,12 @@ que el usuario diga "es mio" no cuenta.
 
     sList.innerHTML =
       `<div class="row sm" data-prof="1"><i class="exf"></i><div class="t"><b>${ex.first} ${ex.last} <em>(${title}, Age ${loverAgeVal})</em></b>${relBarHtml(ex.rel || 0)}</div>${DOTS}</div>` +
-      '<div class="sec">Activities</div>' +
-      actRow("call", "rel/talk.png", "Phone Call", `Call ${himHer} for a chat`) +
-      actRow("gift", "rel/gift.png", "Send Gift", `Send ${himHer} a thoughtful present`) +
-      actRow("ask_gift", "rel/askmoney.png", "Ask for a Gift", `Ask ${himHer} for something in return`) +
-      actRow("hookup", "love/date.png", "Booty Call", `Call ${himHer} over for an intimate encounter`) +
-      actRow("reconcile", "stat-emoji/heart-red.png", "Rekindle Romance", `Ask ${himHer} to get back together`);
+      `<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
+      actRow("call", "rel/talk.png", L("PARENT_EVENTS_PHONE_CALL"), L("GAME_FEATURES_CALL_FOR_A_CHAT", { HIM_HER: himHer })) +
+      actRow("gift", "rel/gift.png", L("GAME_FEATURES_SEND_GIFT"), L("GAME_FEATURES_SEND_A_THOUGHTFUL_PRESENT", { HIM_HER: himHer })) +
+      actRow("ask_gift", "rel/askmoney.png", L("GAME_FEATURES_ASK_FOR_A_GIFT"), L("GAME_FEATURES_ASK_FOR_SOMETHING_IN_RETURN", { HIM_HER: himHer })) +
+      actRow("hookup", "love/date.png", L("GAME_FEATURES_BOOTY_CALL"), L("GAME_FEATURES_CALL_OVER_FOR_AN_INTIMATE", { HIM_HER: himHer })) +
+      actRow("reconcile", "stat-emoji/heart-red.png", L("GAME_FEATURES_REKINDLE_ROMANCE"), L("GAME_FEATURES_ASK_TO_GET_BACK_TOGETHER", { HIM_HER: himHer }));
 
     const faceEl = sList.querySelector("i.exf");
     if (faceEl && typeof npcFace === "function") {
@@ -242,39 +242,39 @@ que el usuario diga "es mio" no cuenta.
       const good = Math.random() < 0.6 + (ex.rel / 250);
       if (good) {
         ex.rel = Math.min(100, ex.rel + 8);
-        say(`I had a late-night call with my ex, ${ex.first}. We talked about old memories.`);
-        notice("Nice conversation", `You called ${ex.first}. You had a surprisingly warm chat reminiscing about old times.`, () => window.FL_OPEN_EX(exIndex), true);
+        say(L("GAME_FEATURES_I_HAD_A_LATE_NIGHT", { FIRST: ex.first }));
+        notice(L("GAME_FEATURES_NICE_CONVERSATION"), L("GAME_FEATURES_YOU_CALLED_YOU_HAD_A", { FIRST: ex.first }), () => window.FL_OPEN_EX(exIndex), true);
       } else {
         ex.rel = Math.max(0, ex.rel - 6);
-        say(`I called ${ex.first}, but we ended up arguing about why we broke up.`);
-        notice("Awkward call", `${ex.first} answered coldly. You ended up arguing about past mistakes and hung up frustrated.`, () => window.FL_OPEN_EX(exIndex), true);
+        say(L("GAME_FEATURES_I_CALLED_BUT_WE_ENDED", { FIRST: ex.first }));
+        notice(L("GAME_FEATURES_AWKWARD_CALL"), L("GAME_FEATURES_ANSWERED_COLDLY_YOU_ENDED_UP", { FIRST: ex.first }), () => window.FL_OPEN_EX(exIndex), true);
       }
     } else if (act === "gift") {
       const cost = Math.min(state.money || 0, 250);
       state.money = Math.max(0, (state.money || 0) - cost);
       ex.rel = Math.min(100, ex.rel + 15);
       renderStats();
-      say(`I sent my ex, ${ex.first}, a lovely gift.`);
-      notice("Gift Delivered", `${ex.first} received your gift with a touched smile and texted you a thank-you message!`, () => window.FL_OPEN_EX(exIndex), true);
+      say(L("GAME_FEATURES_I_SENT_MY_EX_A", { FIRST: ex.first }));
+      notice(L("GAME_FEATURES_GIFT_DELIVERED"), L("GAME_FEATURES_RECEIVED_YOUR_GIFT_WITH_A", { FIRST: ex.first }), () => window.FL_OPEN_EX(exIndex), true);
     } else if (act === "ask_gift") {
       if (ex.rel >= 50) {
         const received = Math.round(150 + Math.random() * 400);
         state.money = (Number(state.money) || 0) + received;
         renderStats();
-        say(`My ex, ${ex.first}, mailed me a surprise gift worth ${usd(received)}.`);
-        notice("Gift Received", `${ex.first} remembered your favorite things and sent you a generous gift worth ${usd(received)}!`, () => window.FL_OPEN_EX(exIndex), true);
+        say(L("GAME_FEATURES_MY_EX_MAILED_ME_A", { FIRST: ex.first, USD: usd(received) }));
+        notice(L("GAME_FEATURES_GIFT_RECEIVED"), L("GAME_FEATURES_REMEMBERED_YOUR_FAVORITE_THINGS_AND", { FIRST: ex.first, USD: usd(received) }), () => window.FL_OPEN_EX(exIndex), true);
       } else {
-        notice("Refused", `${ex.first} laughed and said: 'We are broken up, remember? Buy it yourself.'`, () => window.FL_OPEN_EX(exIndex), true);
+        notice(FL_I18N.L("ACCOUNT_SECURITY_REFUSED"), L("GAME_FEATURES_LAUGHED_AND_SAID_WE_ARE", { FIRST: ex.first }), () => window.FL_OPEN_EX(exIndex), true);
       }
     } else if (act === "hookup") {
       // Booty Call with consequences!
       if (ex.rel < 25 && Math.random() < 0.6) {
-        notice("Turned Down", `${ex.first} told you: 'I'm not doing this with you again. Goodbye.' and declined your invitation.`, () => window.FL_OPEN_EX(exIndex), true);
+        notice(L("CRYPTO_RICH_TURNED_DOWN"), L("GAME_FEATURES_TOLD_YOU_I_M_NOT", { FIRST: ex.first }), () => window.FL_OPEN_EX(exIndex), true);
         return;
       }
       ex.rel = Math.min(100, ex.rel + 12);
       state.stats.Happiness = Math.min(100, (state.stats.Happiness || 70) + 15);
-      say(`I hooked up with my ex, ${ex.first} ${ex.last}.`);
+      say(L("GAME_FEATURES_I_HOOKED_UP_WITH_MY", { FIRST: ex.first, LAST: ex.last }));
 
       // Consequence 1: Current partner finds out!
       const hasPartner = (state.lovers && state.lovers.length > 0) || (state.spouse && !state.spouse.dead);
@@ -282,27 +282,27 @@ que el usuario diga "es mio" no cuenta.
         const partner = state.spouse || state.lovers[0];
         partner.rel = Math.max(0, (partner.rel || 50) - 45);
         state.stats.Happiness = Math.max(0, (state.stats.Happiness || 70) - 25);
-        notice("CAUGHT RED-HANDED!", `Your current partner, ${partner.first}, found out you hooked up with your ex ${ex.first}! A massive fight erupted.`, () => window.FL_OPEN_EX(exIndex), true);
+        notice(L("GAME_FEATURES_CAUGHT_RED_HANDED"), L("GAME_FEATURES_YOUR_CURRENT_PARTNER_FOUND_OUT", { FIRST: partner.first, FIRST_2: ex.first }), () => window.FL_OPEN_EX(exIndex), true);
         return;
       }
 
       // Consequence 2: Pregnancy risk
       if ((ex.g === "f" || (typeof PG === "function" && PG() === "f")) && Math.random() < 0.18) {
-        say(`My ex, ${ex.first}, called to say she is pregnant after our hookup!`);
-        notice("Baby on the Way", `A few weeks after hooking up with ${ex.first}, you learned a pregnancy resulted from the encounter!`, () => window.FL_OPEN_EX(exIndex), true);
+        say(L("GAME_FEATURES_MY_EX_CALLED_TO_SAY", { FIRST: ex.first }));
+        notice(L("GAME_FEATURES_BABY_ON_THE_WAY"), L("GAME_FEATURES_A_FEW_WEEKS_AFTER_HOOKING", { FIRST: ex.first }), () => window.FL_OPEN_EX(exIndex), true);
         return;
       }
 
-      notice("Passionate Night", `You and ${ex.first} spent the night together. It felt familiar and exciting, leaving both of you wondering what this means.`, () => window.FL_OPEN_EX(exIndex), true);
+      notice(L("GAME_FEATURES_PASSIONATE_NIGHT"), L("GAME_FEATURES_YOU_AND_SPENT_THE_NIGHT", { FIRST: ex.first }), () => window.FL_OPEN_EX(exIndex), true);
     } else if (act === "reconcile") {
       if (ex.rel >= 70) {
         state.exes.splice(exIndex, 1);
         state.lovers ||= [];
         state.lovers.push(ex);
-        say(`I got back together with my ex, ${ex.first} ${ex.last}!`);
-        notice("Rekindled!", `You and ${ex.first} confessed your lingering feelings and officially got back together!`, () => (typeof openRelationships === "function" ? openRelationships() : screen.classList.remove("open")), true);
+        say(L("GAME_FEATURES_I_GOT_BACK_TOGETHER_WITH", { FIRST: ex.first, LAST: ex.last }));
+        notice(FL_I18N.L("GAME_FEATURES_REKINDLED"), L("GAME_FEATURES_YOU_AND_CONFESSED_YOUR_LINGERING", { FIRST: ex.first }), () => (typeof openRelationships === "function" ? openRelationships() : screen.classList.remove("open")), true);
       } else {
-        notice("Not ready", `${ex.first} told you: 'We had good times, but I'm not ready to jump back into a relationship with you right now.'`, () => window.FL_OPEN_EX(exIndex), true);
+        notice(L("RELATIONSHIPS_AND_NOT_READY"), L("GAME_FEATURES_TOLD_YOU_WE_HAD_GOOD", { FIRST: ex.first }), () => window.FL_OPEN_EX(exIndex), true);
       }
     }
   }
@@ -313,14 +313,14 @@ que el usuario diga "es mio" no cuenta.
   window.FL_MAKE_FRIENDS = {
     _request(kind) {
       const atSchool = kind === "school";
-      if (atSchool && !state.school) return notice("No School", "You are not enrolled in school.", null, true);
-      if (!atSchool && !state.job) return notice("Unemployed", "You don't have a job right now.", null, true);
+      if (atSchool && !state.school) return notice(L("POOR_FAMILY_NO_SCHOOL"), L("GAME_FEATURES_YOU_ARE_NOT_ENROLLED_IN"), null, true);
+      if (!atSchool && !state.job) return notice(FL_I18N.L("FAMILY_EVENTS_UNEMPLOYED"), L("GAME_FEATURES_YOU_DON_T_HAVE_A"), null, true);
       const gender = Math.random() < 0.5 ? "m" : "f";
       const friendAge = atSchool
         ? state.age + Math.floor(Math.random() * 3) - 1
         : Math.max(18, state.age + Math.floor(Math.random() * 12) - 4);
-      const first = typeof uname === "function" ? uname(gender) : (gender === "m" ? (atSchool ? "Lucas" : "Carlos") : (atSchool ? "Emma" : "Sophia"));
-      const last = typeof ulast === "function" ? ulast() : (atSchool ? "Martinez" : "Gomez");
+      const first = typeof uname === "function" ? uname(gender) : (gender === "m" ? (atSchool ? FL_I18N.L("FUTBOL_LUCAS") : FL_I18N.L("CHURCH_CARLOS")) : (atSchool ? FL_I18N.L("BUSINESSES_AND_EMMA") : FL_I18N.L("GAME_FEATURES_SOPHIA")));
+      const last = typeof ulast === "function" ? ulast() : (atSchool ? FL_I18N.L("GAME_FEATURES_MARTINEZ") : FL_I18N.L("GAME_FEATURES_GOMEZ"));
       const newFriend = {
         first,
         last,
@@ -330,37 +330,37 @@ que el usuario diga "es mio" no cuenta.
         ageAtBirth: friendAge - state.age,
         look: window.FL_GET_LOCAL_LOOK ? window.FL_GET_LOCAL_LOOK(gender, friendAge) : {},
         rel: (atSchool ? 60 : 65) + Math.floor(Math.random() * 25),
-        role: "Friend",
+        role: FL_I18N.L("KID_EVENTS_FRIEND"),
       };
       jCard({
-        tag: atSchool ? "School" : "Work",
+        tag: atSchool ? FL_I18N.L("JOBS_SCHOOL") : FL_I18N.L("WAR_AND_WORK"),
         iconSrc: "emoji/1f91d.png",
-        title: "Friend request",
-        lead: `<b>${first} ${last}</b> ${atSchool ? "from your class" : "from work"} came up to you and asked:<br><br><i>"Hey, do you want to be friends?"</i>`,
+        title: L("GAME_FEATURES_FRIEND_REQUEST"),
+        lead: `<b>${first} ${last}</b> ${FL_I18N.L("GAME_FEATURES_CAME_UP_TO_YOU_AND", { L: atSchool ? L("GAME_FEATURES_FROM_YOUR_CLASS") : L("GAME_FEATURES_FROM_WORK") })}<br><br><i>${FL_I18N.L("GAME_FEATURES_HEY_DO_YOU_WANT_TO")}</i>`,
         rows: [
-          ["Age", String(friendAge)],
-          ["Starting relationship", `${newFriend.rel}%`],
+          [FL_I18N.L("GAME_HTML_AGE"), String(friendAge)],
+          [L("GAME_FEATURES_STARTING_RELATIONSHIP"), `${newFriend.rel}%`],
         ],
         choices: [
           [
-            "Accept",
+            FL_I18N.L("MILEV_RANGERS_ACCEPT"),
             () => {
               state.friends ||= [];
               state.friends.push(newFriend);
-              say(`I became friends with ${first} ${last}${atSchool ? " at school" : " from work"}.`);
+              say(L("GAME_FEATURES_I_BECAME_FRIENDS_WITH", { FIRST: first, LAST: last, VALUE: atSchool ? FL_I18N.L("GAME_FEATURES_AT_SCHOOL") : FL_I18N.L("GAME_FEATURES_FROM_WORK_2") }));
               notice(
-                "New Friend!",
-                `You accepted <b>${first} ${last}</b>'s friend request. You two are officially friends now!`,
+                L("GAME_FEATURES_NEW_FRIEND"),
+                `${FL_I18N.L("GAME_FEATURES_YOU_ACCEPTED")} <b>${first} ${last}</b>${FL_I18N.L("GAME_FEATURES_S_FRIEND_REQUEST_YOU_TWO")}`,
                 null,
                 true
               );
             },
           ],
           [
-            "Decline",
+            FL_I18N.L("MILEV_GREENBERETS_DECLINE"),
             () => {
-              say(`I turned down ${first} ${last}'s offer to be friends.`);
-              notice("Maybe next time", `You politely declined <b>${first} ${last}</b>'s friend request.`, null, true);
+              say(L("GAME_FEATURES_I_TURNED_DOWN_S_OFFER", { FIRST: first, LAST: last }));
+              notice(L("WAR_AND_MAYBE_NEXT_TIME"), `${FL_I18N.L("GAME_FEATURES_YOU_POLITELY_DECLINED")} <b>${first} ${last}</b>${FL_I18N.L("GAME_FEATURES_S_FRIEND_REQUEST")}`, null, true);
             },
           ],
         ],
@@ -381,21 +381,21 @@ que el usuario diga "es mio" no cuenta.
   // =========================================================================
   window.FL_SEND_GMAIL = (person) => {
     if (!person) return;
-    const name = person.first || person.name || "Family Member";
+    const name = person.first || person.name || L("GAME_FEATURES_FAMILY_MEMBER");
     const role = (person.role || "relative").toLowerCase();
 
     const topics = [
-      ["checkin", "Check in and ask how they're doing"],
-      ["advice", "Ask for wise life and financial advice"],
-      ["goodnews", "Share exciting news about your life"],
-      ["meme", "Send a funny internet meme"],
+      ["checkin", L("GAME_FEATURES_CHECK_IN_AND_ASK_HOW")],
+      ["advice", L("GAME_FEATURES_ASK_FOR_WISE_LIFE_AND")],
+      ["goodnews", L("GAME_FEATURES_SHARE_EXCITING_NEWS_ABOUT_YOUR")],
+      ["meme", L("GAME_FEATURES_SEND_A_FUNNY_INTERNET_MEME")],
     ];
 
     jCard({
-      tag: "Gmail",
+      tag: FL_I18N.L("RELATIONSHIPS_AND_GMAIL"),
       iconSrc: "emoji/1f4e7.png",
-      title: `Email to ${name}`,
-      lead: `Compose an email to your ${role}, <b>${name}</b>.<br><br>Choose your topic:`,
+      title: L("GAME_FEATURES_EMAIL_TO", { NAME: name }),
+      lead: `${FL_I18N.L("GAME_FEATURES_COMPOSE_AN_EMAIL_TO_YOUR", { ROLE: role })} <b>${name}</b>.<br><br>${FL_I18N.L("GAME_FEATURES_CHOOSE_YOUR_TOPIC")}`,
       choices: topics.map(([k, label]) => [
         label,
         () => {
@@ -404,17 +404,17 @@ que el usuario diga "es mio" no cuenta.
 
           let reply = "";
           if (k === "checkin") {
-            reply = `"${person.first} replied: 'Thank you so much for checking on me! Everything is good here. Take care of yourself, sweetie!'"`;
+            reply = L("GAME_FEATURES_REPLIED_THANK_YOU_SO_MUCH", { FIRST: person.first });
           } else if (k === "advice") {
-            reply = `"${person.first} replied: 'Always save before you spend, and never forget where you came from. Proud of you!'"`;
+            reply = L("GAME_FEATURES_REPLIED_ALWAYS_SAVE_BEFORE_YOU", { FIRST: person.first });
           } else if (k === "goodnews") {
-            reply = `"${person.first} replied: 'Congratulations! That is wonderful news, I always knew you had greatness in you!'"`;
+            reply = L("GAME_FEATURES_REPLIED_CONGRATULATIONS_THAT_IS_WONDERFUL", { FIRST: person.first });
           } else {
-            reply = `"${person.first} replied: 'Hahaha! That made me laugh out loud. Sending you big hugs!'"`;
+            reply = L("GAME_FEATURES_REPLIED_HAHAHA_THAT_MADE_ME", { FIRST: person.first });
           }
 
-          say(`I sent an email to my ${role}, ${name}, and got a sweet reply back.`);
-          notice("Inbox (1 New Message)", `<b>From:</b> ${name} &lt;${name.toLowerCase()}@gmail.com&gt;<br><br>${reply}`, null, true);
+          say(L("GAME_FEATURES_I_SENT_AN_EMAIL_TO", { ROLE: role, NAME: name }));
+          notice(L("GAME_FEATURES_INBOX_1_NEW_MESSAGE"), `<b>${FL_I18N.L("BANKING_AND_FROM")}</b> ${name} &lt;${name.toLowerCase()}@gmail.com&gt;<br><br>${reply}`, null, true);
         }
       ]),
     });
@@ -427,19 +427,19 @@ que el usuario diga "es mio" no cuenta.
     openMenu() {
       const fame = (state.art && state.art.fame) || 0;
       if (fame < 10) {
-        return notice("Not Famous Enough", "You need to become more famous before agents and producers book you for public gigs.", null, true);
+        return notice(L("GAME_FEATURES_NOT_FAMOUS_ENOUGH"), L("GAME_FEATURES_YOU_NEED_TO_BECOME_MORE"), null, true);
       }
 
       jCard({
-        tag: "Celebrity Life",
+        tag: L("TIMBER_METALS_CELEBRITY_LIFE"),
         iconSrc: "stat-emoji/star.png",
-        title: "Celebrity Activities",
-        lead: `Current Fame: <b>${fame}%</b>.<br>Leverage your celebrity status for massive deals and publicity!`,
+        title: L("GAME_FEATURES_CELEBRITY_ACTIVITIES"),
+        lead: `${FL_I18N.L("GAME_FEATURES_CURRENT_FAME")} <b>${fame}%</b>.<br>${FL_I18N.L("GAME_FEATURES_LEVERAGE_YOUR_CELEBRITY_STATUS_FOR")}`,
         choices: [
-          ["Write a Book / Memoir", () => this.writeBook()],
-          ["Talk Show TV Interview", () => this.giveInterview()],
-          ["Film a Brand Commercial", () => this.filmCommercial()],
-          ["Magazine Cover Photoshoot", () => this.photoshoot()],
+          [L("GAME_FEATURES_WRITE_A_BOOK_MEMOIR"), () => this.writeBook()],
+          [L("GAME_FEATURES_TALK_SHOW_TV_INTERVIEW"), () => this.giveInterview()],
+          [L("GAME_FEATURES_FILM_A_BRAND_COMMERCIAL"), () => this.filmCommercial()],
+          [L("GAME_FEATURES_MAGAZINE_COVER_PHOTOSHOOT"), () => this.photoshoot()],
         ]
       });
     },
@@ -452,23 +452,23 @@ que el usuario diga "es mio" no cuenta.
       const fame = Math.max(0, Math.min(100, Number(state.art.fame) || 0));
       if (state.art.bookAge === state.age) {
         return notice(
-          "Already published",
-          "You already published a book this year. Publishers want a fresh manuscript, not last year's leftovers.",
+          L("GAME_FEATURES_ALREADY_PUBLISHED"),
+          L("GAME_FEATURES_YOU_ALREADY_PUBLISHED_A_BOOK"),
           null,
           true
         );
       }
       const genres = [
-        ["Novel", "Write a novel", "a novel"],
-        ["Memoir", "Write a memoir", "my memoir"],
-        ["Self-help", "Write a self-help book", "a self-help book"],
-        ["Children's book", "Write a children's book", "a children's book"],
+        [FL_I18N.L("GAME_FEATURES_NOVEL"), L("GAME_FEATURES_WRITE_A_NOVEL"), "a novel"],
+        [FL_I18N.L("SERIAL_KILLER_MEMOIR"), L("GAME_FEATURES_WRITE_A_MEMOIR"), L("GAME_FEATURES_MY_MEMOIR")],
+        ["Self-help", L("GAME_FEATURES_WRITE_A_SELF_HELP_BOOK"), L("CRIME_AND_A_SELF_HELP_BOOK")],
+        [L("GAME_FEATURES_CHILDREN_S_BOOK"), L("GAME_FEATURES_WRITE_A_CHILDREN_S_BOOK"), L("GAME_FEATURES_A_CHILDREN_S_BOOK")],
       ];
       jCard({
-        tag: "Writing",
+        tag: FL_I18N.L("CHURCH_WRITING"),
         iconSrc: "emoji/1f4d6.png",
-        title: "Write a Book",
-        lead: `You sit down with an idea for a book.<br><br>Your fame is <b>${fame}%</b>, so publishers will size the advance accordingly. What will you write?`,
+        title: L("TIMBER_METALS_WRITE_A_BOOK"),
+        lead: `${FL_I18N.L("GAME_FEATURES_YOU_SIT_DOWN_WITH_AN")}<br><br>${FL_I18N.L("GAME_FEATURES_YOUR_FAME_IS")} <b>${fame}%</b>${FL_I18N.L("GAME_FEATURES_SO_PUBLISHERS_WILL_SIZE_THE")}`,
         choices: genres.map(([, label, what]) => [
           label,
           () => {
@@ -483,12 +483,10 @@ que el usuario diga "es mio" no cuenta.
             state.money = (Number(state.money) || 0) + total;
             state.art.fame = Math.min(100, fame + (bestseller ? 4 : 2));
             renderStats();
-            say(`I wrote and published ${what} and earned ${usd(total)}.`);
+            say(L("GAME_FEATURES_I_WROTE_AND_PUBLISHED_AND", { WHAT: what, USD: usd(total) }));
             notice(
-              bestseller ? "Bestseller!" : "Published",
-              `Your book was published and earned you ${usd(total)} in royalties${
-                bestseller ? ". It hit the bestseller lists!" : "."
-              }`,
+              bestseller ? FL_I18N.L("GAME_FEATURES_BESTSELLER") : FL_I18N.L("ROYALTY_AND_PUBLISHED"),
+              L("GAME_FEATURES_YOUR_BOOK_WAS_PUBLISHED_AND", { USD: usd(total), VALUE: bestseller ? L("GAME_FEATURES_IT_HIT_THE_BESTSELLER_LISTS") : "." }),
               null,
               true
             );
@@ -502,8 +500,8 @@ que el usuario diga "es mio" no cuenta.
       state.art.fame = Math.min(100, fame + 5);
       state.stats.Happiness = Math.min(100, (state.stats.Happiness || 70) + 10);
       renderStats();
-      say("I gave a live interview on a primetime national talk show.");
-      notice("Prime Time Interview", "You appeared on a major late-night television talk show. The audience gave you a standing ovation and clips trended all over social media!", null, true);
+      say(L("GAME_FEATURES_I_GAVE_A_LIVE_INTERVIEW"));
+      notice(L("GAME_FEATURES_PRIME_TIME_INTERVIEW"), L("GAME_FEATURES_YOU_APPEARED_ON_A_MAJOR"), null, true);
     },
 
     filmCommercial() {
@@ -511,8 +509,8 @@ que el usuario diga "es mio" no cuenta.
       const payout = Math.round(100000 + (fame * 25000));
       state.money = (Number(state.money) || 0) + payout;
       renderStats();
-      say(`I starred in an international brand commercial and was paid ${usd(payout)}.`);
-      notice("Commercial Hit", `You filmed a commercial for a luxury designer brand. It aired worldwide during major sporting events, netting you ${usd(payout)}!`, null, true);
+      say(L("GAME_FEATURES_I_STARRED_IN_AN_INTERNATIONAL", { USD: usd(payout) }));
+      notice(L("GAME_FEATURES_COMMERCIAL_HIT"), L("GAME_FEATURES_YOU_FILMED_A_COMMERCIAL_FOR", { USD: usd(payout) }), null, true);
     },
 
     photoshoot() {
@@ -521,8 +519,8 @@ que el usuario diga "es mio" no cuenta.
       state.money = (Number(state.money) || 0) + payout;
       state.art.fame = Math.min(100, fame + 4);
       renderStats();
-      say(`I posed for the front cover of a famous fashion magazine for ${usd(payout)}.`);
-      notice("Magazine Cover", `You graced the glossy cover of an iconic magazine! You looked stunning and collected ${usd(payout)}.`, null, true);
+      say(L("GAME_FEATURES_I_POSED_FOR_THE_FRONT", { USD: usd(payout) }));
+      notice(L("GAME_FEATURES_MAGAZINE_COVER"), L("GAME_FEATURES_YOU_GRACED_THE_GLOSSY_COVER", { USD: usd(payout) }), null, true);
     }
   };
 
@@ -538,13 +536,13 @@ que el usuario diga "es mio" no cuenta.
   };
 
   window.FL_SHOOT_DEFENSE = (attackerDesc, callback) => {
-    say(`I drew my firearm and fired at the ${attackerDesc || "attacker"} in self-defense!`);
+    say(L("GAME_FEATURES_I_DREW_MY_FIREARM_AND", { ATTACKER_DESC: attackerDesc || "attacker" }));
     if (typeof playSnd === "function") playSnd("buzzer");
     state.stats.Happiness = Math.min(100, (state.stats.Happiness || 70) + 10);
     renderStats();
     notice(
-      "Armed Self-Defense",
-      `You drew your weapon swiftly! The ${attackerDesc || "attacker"} was stunned and fled the scene in panic before they could harm you. You defended yourself successfully!`,
+      L("GAME_FEATURES_ARMED_SELF_DEFENSE"),
+      L("GAME_FEATURES_YOU_DREW_YOUR_WEAPON_SWIFTLY", { ATTACKER_DESC: attackerDesc || "attacker" }),
       callback || null,
       true
     );
@@ -592,20 +590,20 @@ que el usuario diga "es mio" no cuenta.
 
     if (curYear <= 2022 && !state._pandemicNotified) {
       state._pandemicNotified = true;
-      say("A global pandemic (COVID-19) struck the world. Stay-at-home orders and lockdowns were enacted.");
+      say(L("GAME_FEATURES_A_GLOBAL_PANDEMIC_COVID_19"));
       notice(
-        "Global Pandemic (2020)",
-        "<b>COVID-19 Health Alert:</b> A novel pandemic has swept across the globe. Lockdowns are active. Schools have transitioned to virtual classes, jobs have shifted to working from home, and large gatherings are prohibited.",
+        L("GAME_FEATURES_GLOBAL_PANDEMIC_2020"),
+        `<b>${FL_I18N.L("GAME_FEATURES_COVID_19_HEALTH_ALERT")}</b> ${FL_I18N.L("GAME_FEATURES_A_NOVEL_PANDEMIC_HAS_SWEPT")}`,
         null,
         true
       );
     } else if (curYear === 2021) {
-      if (state.school) say("I attended virtual online classes from home during the pandemic.");
-      else if (state.job) say("I worked remotely from home on my computer during the ongoing pandemic.");
+      if (state.school) say(L("GAME_FEATURES_I_ATTENDED_VIRTUAL_ONLINE_CLASSES"));
+      else if (state.job) say(L("GAME_FEATURES_I_WORKED_REMOTELY_FROM_HOME"));
     } else if (curYear > 2022 && state._pandemicNotified && !state._pandemicEnded) {
       state._pandemicEnded = true;
-      say("The global pandemic health emergency officially concluded, and everyday life returned to normal.");
-      notice("Pandemic Ended", "Health authorities announced the end of the global pandemic emergency. Lockdowns have been lifted and public venues are open again!", null, true);
+      say(L("GAME_FEATURES_THE_GLOBAL_PANDEMIC_HEALTH_EMERGENCY"));
+      notice(L("GAME_FEATURES_PANDEMIC_ENDED"), L("GAME_FEATURES_HEALTH_AUTHORITIES_ANNOUNCED_THE_END"), null, true);
     }
   };
 
@@ -619,7 +617,7 @@ que el usuario diga "es mio" no cuenta.
   const visitCities = (code) => {
     if (typeof CITIES !== "undefined" && Array.isArray(CITIES[code]) && CITIES[code].length) return CITIES[code];
     const c = typeof COUNTRIES !== "undefined" && COUNTRIES[code] ? COUNTRIES[code] : null;
-    return c && c[1] ? [c[1]] : ["Capital"];
+    return c && c[1] ? [c[1]] : [FL_I18N.L("VAMPIRE_CAPITAL")];
   };
 
   window.FL_VISIT_COUNTRY = {
@@ -650,8 +648,8 @@ que el usuario diga "es mio" no cuenta.
       if (typeof state === "undefined" || state.dead) return;
       if (typeof window.FL_PANDEMIC !== "undefined" && FL_PANDEMIC.active()) {
         return notice(
-          "Borders closed",
-          "Travel is restricted while the pandemic lockdowns are in effect. Try again once the emergency ends.",
+          L("GAME_FEATURES_BORDERS_CLOSED"),
+          L("GAME_FEATURES_TRAVEL_IS_RESTRICTED_WHILE_THE"),
           null,
           true
         );
@@ -659,19 +657,19 @@ que el usuario diga "es mio" no cuenta.
       const cur = this.current();
       if (cur) {
         return jCard({
-          tag: "Travel",
+          tag: FL_I18N.L("SPEND_EVENTS_TRAVEL"),
           iconSrc: `flags/${cur.code}.png`,
-          title: "Your Trip",
-          lead: `You are visiting <b>${cur.city}, ${visitCountryName(cur.code)}</b>.<br><br>Your home and residence are still in ${visitCountryName(
+          title: L("GAME_FEATURES_YOUR_TRIP"),
+          lead: `${FL_I18N.L("GAME_FEATURES_YOU_ARE_VISITING")} <b>${cur.city}, ${visitCountryName(cur.code)}</b>.<br><br>${FL_I18N.L("GAME_FEATURES_YOUR_HOME_AND_RESIDENCE_ARE", { VISIT_COUNTRY_NAME: visitCountryName(
             cur.from
-          )}.`,
+          ) })}`,
           rows: [
-            ["Trip length", `${cur.weeks || 1} week${Number(cur.weeks) === 1 ? "" : "s"}`],
-            ["Returning at age", String(cur.endAge)],
+            [L("GAME_FEATURES_TRIP_LENGTH"), FL_I18N.L("GAME_FEATURES_WEEK", { WEEKS: cur.weeks || 1, VALUE: Number(cur.weeks) === 1 ? "" : "s" })],
+            [L("GAME_FEATURES_RETURNING_AT_AGE"), String(cur.endAge)],
           ],
           choices: [
-            ["Return home early", () => this.returnHome(true)],
-            ["Stay until the trip ends", () => screen.classList.remove("open")],
+            [L("GAME_FEATURES_RETURN_HOME_EARLY"), () => this.returnHome(true)],
+            [L("GAME_FEATURES_STAY_UNTIL_THE_TRIP_ENDS"), () => screen.classList.remove("open")],
           ],
         });
       }
@@ -680,23 +678,23 @@ que el usuario diga "es mio" no cuenta.
       const codes = Object.keys(COUNTRIES)
         .filter((c) => c !== here)
         .sort((a, b) => COUNTRIES[a][0].localeCompare(COUNTRIES[b][0]));
-      sTitle.textContent = "VISIT A COUNTRY";
+      sTitle.textContent = L("GAME_FEATURES_VISIT_A_COUNTRY");
       if (typeof sSub !== "undefined" && sSub && sSub.style) sSub.style.display = "none";
       sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;";
       sBack.onclick = () => (typeof openActivities === "function" ? openActivities() : screen.classList.remove("open"));
       sList.innerHTML =
-        `<div class="sec">Home</div><div class="row dis"><img src="flags/${here}.png" alt=""><div class="t"><b>${visitCountryName(
+        `<div class="sec">${FL_I18N.L("SPEND_EVENTS_HOME")}</div><div class="row dis"><img src="flags/${here}.png" alt=""><div class="t"><b>${visitCountryName(
           here
-        )}</b><span>You live here. Visits never change your residence.</span></div></div>` +
-        `<div class="sec">Destinations</div>` +
+        )}</b><span>${FL_I18N.L("GAME_FEATURES_YOU_LIVE_HERE_VISITS_NEVER")}</span></div></div>` +
+        `<div class="sec">${FL_I18N.L("GAME_FEATURES_DESTINATIONS")}</div>` +
         codes
           .map(
             (c) =>
               `<div class="row" data-visit="${c}"><img src="flags/${c}.png" alt=""><div class="t"><b>${visitCountryName(
                 c
-              )}</b><span>Trip from ${usd(this.cost(c, 1))} · you stay a resident of ${visitCountryName(
+              )}</b><span>${FL_I18N.L("GAME_FEATURES_TRIP_FROM_YOU_STAY_A", { USD: usd(this.cost(c, 1)), VISIT_COUNTRY_NAME: visitCountryName(
                 here
-              )}</span></div>${typeof DOTS !== "undefined" ? DOTS : ""}</div>`
+              ) })}</span></div>${typeof DOTS !== "undefined" ? DOTS : ""}</div>`
           )
           .join("");
       sList.querySelectorAll("[data-visit]").forEach((el) => {
@@ -708,10 +706,10 @@ que el usuario diga "es mio" no cuenta.
     pickCity(code) {
       const cities = visitCities(code).slice(0, 8);
       jCard({
-        tag: "Travel",
+        tag: FL_I18N.L("SPEND_EVENTS_TRAVEL"),
         iconSrc: `flags/${code}.png`,
-        title: `Where in ${visitCountryName(code)}?`,
-        lead: "Pick the city you want to stay in:",
+        title: L("GAME_FEATURES_WHERE_IN", { VISIT_COUNTRY_NAME: visitCountryName(code) }),
+        lead: L("GAME_FEATURES_PICK_THE_CITY_YOU_WANT"),
         choices: cities.map((city) => [city, () => this.pickDuration(code, city)]),
       });
     },
@@ -719,8 +717,8 @@ que el usuario diga "es mio" no cuenta.
       const leave = this.leaveWeeks();
       if (state.job && leave < 1) {
         return notice(
-          "Leave denied",
-          `Your job won't approve any time off right now. You can't leave the country without losing the job.`,
+          L("GAME_FEATURES_LEAVE_DENIED"),
+          L("GAME_FEATURES_YOUR_JOB_WON_T_APPROVE"),
           null,
           true
         );
@@ -729,43 +727,41 @@ que el usuario diga "es mio" no cuenta.
       for (const weeks of [1, 2, 4, 6, 8]) {
         if (weeks > leave) break;
         options.push([
-          `${weeks} week${weeks === 1 ? "" : "s"} — ${usd(this.cost(code, weeks))}`,
+          FL_I18N.L("GAME_FEATURES_WEEK_2", { WEEKS: weeks, VALUE: weeks === 1 ? "" : "s", USD: usd(this.cost(code, weeks)) }),
           () => this.travel(code, city, weeks),
         ]);
       }
-      if (!options.length) options.push([`${leave} week${leave === 1 ? "" : "s"} — ${usd(this.cost(code, leave))}`, () => this.travel(code, city, leave)]);
+      if (!options.length) options.push([FL_I18N.L("GAME_FEATURES_WEEK_3", { LEAVE: leave, VALUE: leave === 1 ? "" : "s", USD: usd(this.cost(code, leave)) }), () => this.travel(code, city, leave)]);
       jCard({
-        tag: "Travel",
+        tag: FL_I18N.L("SPEND_EVENTS_TRAVEL"),
         iconSrc: `flags/${code}.png`,
-        title: `Trip to ${city}`,
-        lead: `How long will you stay in <b>${city}, ${visitCountryName(
+        title: L("GAME_FEATURES_TRIP_TO", { CITY: city }),
+        lead: `${FL_I18N.L("GAME_FEATURES_HOW_LONG_WILL_YOU_STAY")} <b>${city}, ${visitCountryName(
           code
-        )}</b>?<br><br>${
-          state.job
-            ? `Your job approved <b>${leave} week${leave === 1 ? "" : "s"}</b> of leave, so that is the longest you can be away.`
-            : `You don't have a job, so nobody is holding your calendar.`
-        }<br><br>You remain a resident of ${visitCountryName(state.country)}.`,
+        )}</b>?<br><br>${state.job
+            ? `${FL_I18N.L("GAME_FEATURES_YOUR_JOB_APPROVED")} <b>${FL_I18N.L("GAME_FEATURES_WEEK_4", { LEAVE: leave, VALUE: leave === 1 ? "" : "s" })}</b> ${FL_I18N.L("GAME_FEATURES_OF_LEAVE_SO_THAT_IS")}`
+            : L("GAME_FEATURES_YOU_DON_T_HAVE_A_2")}<br><br>${FL_I18N.L("GAME_FEATURES_YOU_REMAIN_A_RESIDENT_OF", { VISIT_COUNTRY_NAME: visitCountryName(state.country) })}`,
         choices: options,
       });
     },
     travel(code, city, weeks) {
       if (typeof state === "undefined" || state.dead || !COUNTRIES[code]) return;
-      if (state.prison) return notice("Not now", "You can't travel while you're in prison.", null, true);
-      if (this.current()) return notice("Already abroad", "Finish your current trip before booking another one.", null, true);
+      if (state.prison) return notice(L("SPEND_EVENTS_NOT_NOW"), L("GAME_FEATURES_YOU_CAN_T_TRAVEL_WHILE"), null, true);
+      if (this.current()) return notice(L("GAME_FEATURES_ALREADY_ABROAD"), L("GAME_FEATURES_FINISH_YOUR_CURRENT_TRIP_BEFORE"), null, true);
       if (typeof window.FL_PANDEMIC !== "undefined" && FL_PANDEMIC.active())
-        return notice("Borders closed", "Travel is restricted while the pandemic lockdowns are in effect.", null, true);
+        return notice(L("GAME_FEATURES_BORDERS_CLOSED"), L("GAME_FEATURES_TRAVEL_IS_RESTRICTED_WHILE_THE_2"), null, true);
       const leave = this.leaveWeeks();
       weeks = Math.max(1, Math.floor(Number(weeks) || 1));
       if (state.job && weeks > leave)
         return notice(
-          "Leave denied",
-          `Your job only approved ${leave} week${leave === 1 ? "" : "s"} of leave. You can't stay away for ${weeks}.`,
+          L("GAME_FEATURES_LEAVE_DENIED"),
+          L("GAME_FEATURES_YOUR_JOB_ONLY_APPROVED_WEEK", { LEAVE: leave, VALUE: leave === 1 ? "" : "s", WEEKS: weeks }),
           null,
           true
         );
       const price = this.cost(code, weeks);
       if ((Number(state.money) || 0) < price)
-        return notice("Can't afford it", `You need ${usd(price)} for this trip.`, null, true);
+        return notice(L("ACCOUNT_MARKET_CAN_T_AFFORD_IT"), L("GAME_FEATURES_YOU_NEED_FOR_THIS_TRIP", { USD: usd(price) }), null, true);
       state.money = Math.max(0, (Number(state.money) || 0) - price);
       state.visit = {
         code,
@@ -778,17 +774,17 @@ que el usuario diga "es mio" no cuenta.
       state.stats.Happiness = Math.min(100, (Number(state.stats.Happiness) || 60) + 8);
       renderStats();
       say(
-        `I flew to ${city}, ${visitCountryName(code)} for a temporary stay. My home is still ${visitCountryName(
+        L("GAME_FEATURES_I_FLEW_TO_FOR_A", { CITY: city, VISIT_COUNTRY_NAME: visitCountryName(code), VISIT_COUNTRY_NAME_2: visitCountryName(
           state.visit.from
-        )}.`
+        ) })
       );
       notice(
-        "Trip booked",
-        `You are now visiting <b>${city}, ${visitCountryName(
+        L("GAME_FEATURES_TRIP_BOOKED"),
+        `${FL_I18N.L("GAME_FEATURES_YOU_ARE_NOW_VISITING")} <b>${city}, ${visitCountryName(
           code
-        )}</b>.<br><br>You keep your home, job and residence in ${visitCountryName(
+        )}</b>.<br><br>${FL_I18N.L("GAME_FEATURES_YOU_KEEP_YOUR_HOME_JOB", { VISIT_COUNTRY_NAME: visitCountryName(
           state.visit.from
-        )}. You'll return automatically after ${weeks} week${weeks === 1 ? "" : "s"}.`,
+        ), WEEKS: weeks, VALUE: weeks === 1 ? "" : "s" })}`,
         null,
         true
       );
@@ -802,12 +798,12 @@ que el usuario diga "es mio" no cuenta.
       const home = visitCountryName(v.from || state.country);
       say(
         early
-          ? `I cut my trip to ${visitCountryName(v.code)} short and went back home to ${home}.`
-          : `My trip to ${v.city}, ${visitCountryName(v.code)} ended, and I returned home to ${home}.`
+          ? L("GAME_FEATURES_I_CUT_MY_TRIP_TO", { VISIT_COUNTRY_NAME: visitCountryName(v.code), HOME: home })
+          : L("GAME_FEATURES_MY_TRIP_TO_ENDED_AND", { CITY: v.city, VISIT_COUNTRY_NAME: visitCountryName(v.code), HOME: home })
       );
       notice(
-        "Back home",
-        `You are back in ${home}. Your residence never changed while you were away.`,
+        L("GAME_FEATURES_BACK_HOME"),
+        L("GAME_FEATURES_YOU_ARE_BACK_IN_YOUR", { HOME: home }),
         null,
         true
       );

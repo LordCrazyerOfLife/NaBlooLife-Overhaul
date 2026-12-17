@@ -1,0 +1,4 @@
+﻿l_korean:
+ TAB_LOCK_ALREADY_OPEN:0 "이미 열려 있음"
+ TAB_LOCK_NABLOOLIFE_IS_ALREADY_OPEN_IN:0 "NaBlooLife가 다른 탭에서 이미 열려 있어요. 여기서 플레이하면 다른 탭은 저장되고 일시정지되어서 인생이 덮어써지지 않아요."
+ TAB_LOCK_PLAY_HERE:0 "여기서 플레이"

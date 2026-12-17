@@ -4,15 +4,15 @@
   window.PETPLUS = !0;
   const t = (e) => Math.max(0, Math.min(100, Math.round(e)));
   [
-    ["Thoroughbred", "horse1", "abcdefghi"],
-    ["Arabian Horse", "horse2", "abcdefg"],
-    ["Quarter Horse", "horse3", "abcdefghi"],
-    ["Appaloosa", "horse4", "abcdefghi"],
-    ["Clydesdale", "horse5", "abcdefghi"],
-  ].forEach(([e, t, a]) => PETS.push({ n: e, sp: "Horse", s: t, v: a, w: "h", life: 28 })),
+    [FL_I18N.L("MARKET_HORSES_THOROUGHBRED"), "horse1", "abcdefghi"],
+    [FL_I18N.L("PETS_PLUS_ARABIAN_HORSE"), "horse2", "abcdefg"],
+    [FL_I18N.L("PETS_PLUS_QUARTER_HORSE"), "horse3", "abcdefghi"],
+    [FL_I18N.L("MARKET_HORSES_APPALOOSA"), "horse4", "abcdefghi"],
+    [FL_I18N.L("PETS_PLUS_CLYDESDALE"), "horse5", "abcdefghi"],
+  ].forEach(([e, t, a]) => PETS.push({ n: e, sp: FL_I18N.L("FERTILITY_AND_HORSE"), s: t, v: a, w: "h", life: 28 })),
     PETS.push(
-      { n: "Llama", sp: "Llama", s: "llama1", v: "abcdefg", w: "h", life: 20 },
-      { n: "Alpaca", sp: "Llama", s: "llama2", v: "abcdefg", w: "h", life: 20 },
+      { n: FL_I18N.L("PETS_PLUS_LLAMA"), sp: FL_I18N.L("PETS_PLUS_LLAMA"), s: "llama1", v: "abcdefg", w: "h", life: 20 },
+      { n: FL_I18N.L("PETS_PLUS_ALPACA"), sp: FL_I18N.L("PETS_PLUS_LLAMA"), s: "llama2", v: "abcdefg", w: "h", life: 20 },
     );
   const a = {
       Dog: "dog",
@@ -85,55 +85,55 @@
     l = (e) => (c[i(e)] || 0) + (/Wolf|Komodo|Python|Gorilla|Chimpanzee|Coyote/.test(e.breed) ? 30 : 0),
     m = (e) => ({ Dog: "dog", Cat: "cat", Horse: "horse" })[e.species] || e.breed.toLowerCase(),
     d = {
-      dog: "Dog",
-      cat: "Cat",
-      bird: "Bird",
-      fish: "Fish",
-      rodent: "Small",
-      rabbit: "Small",
-      reptile: "Reptile",
-      horse: "Horse",
-      llama: "Horse",
+      dog: FL_I18N.L("PETS_DOG"),
+      cat: FL_I18N.L("PETS_CAT"),
+      bird: FL_I18N.L("PETS_BIRD"),
+      fish: FL_I18N.L("PETS_FISH"),
+      rodent: FL_I18N.L("PETS_PLUS_SMALL"),
+      rabbit: FL_I18N.L("PETS_PLUS_SMALL"),
+      reptile: FL_I18N.L("PETS_PLUS_REPTILE"),
+      horse: FL_I18N.L("FERTILITY_AND_HORSE"),
+      llama: FL_I18N.L("FERTILITY_AND_HORSE"),
     },
     h = {
-      dog: ["a bone", "a peanut butter biscuit", "a piece of chicken", "a chew stick"],
-      cat: ["some catnip", "a spoonful of tuna", "a salmon treat", "a freeze-dried chicken bite"],
-      bird: ["a millet spray", "a slice of apple", "some sunflower seeds"],
-      fish: ["some bloodworms", "a pinch of brine shrimp"],
-      rodent: ["a sliver of carrot", "a timothy hay cube", "a few seeds"],
-      rabbit: ["a carrot top", "a sprig of parsley", "a handful of fresh hay"],
-      horse: ["an apple", "a carrot", "a sugar cube"],
-      llama: ["a handful of alfalfa", "a slice of apple"],
-      bigcat: ["a slab of steak", "a whole chicken"],
-      primate: ["a banana", "some grapes"],
-      exotic: ["a bowl of mealworms", "some fresh leaves"],
-      reptile: ["a cricket", "a frozen mouse", "a strawberry"],
+      dog: ["a bone", FL_I18N.L("22B_NIGHTLIFE_A_PEANUT_BUTTER_BISCUIT"), FL_I18N.L("PETS_PLUS_A_PIECE_OF_CHICKEN"), FL_I18N.L("PETS_PLUS_A_CHEW_STICK")],
+      cat: [FL_I18N.L("22B_NIGHTLIFE_SOME_CATNIP"), FL_I18N.L("PETS_PLUS_A_SPOONFUL_OF_TUNA"), FL_I18N.L("PETS_PLUS_A_SALMON_TREAT"), FL_I18N.L("PETS_PLUS_A_FREEZE_DRIED_CHICKEN_BITE")],
+      bird: [FL_I18N.L("22B_NIGHTLIFE_A_MILLET_SPRAY"), FL_I18N.L("22B_NIGHTLIFE_A_SLICE_OF_APPLE"), FL_I18N.L("PETS_PLUS_SOME_SUNFLOWER_SEEDS")],
+      fish: [FL_I18N.L("PETS_PLUS_SOME_BLOODWORMS"), FL_I18N.L("PETS_PLUS_A_PINCH_OF_BRINE_SHRIMP")],
+      rodent: [FL_I18N.L("PETS_PLUS_A_SLIVER_OF_CARROT"), FL_I18N.L("PETS_PLUS_A_TIMOTHY_HAY_CUBE"), FL_I18N.L("PETS_PLUS_A_FEW_SEEDS")],
+      rabbit: [FL_I18N.L("PETS_PLUS_A_CARROT_TOP"), FL_I18N.L("PETS_PLUS_A_SPRIG_OF_PARSLEY"), FL_I18N.L("PETS_PLUS_A_HANDFUL_OF_FRESH_HAY")],
+      horse: [FL_I18N.L("PETS_PLUS_AN_APPLE"), "a carrot", FL_I18N.L("PETS_PLUS_A_SUGAR_CUBE")],
+      llama: [FL_I18N.L("PETS_PLUS_A_HANDFUL_OF_ALFALFA"), FL_I18N.L("22B_NIGHTLIFE_A_SLICE_OF_APPLE")],
+      bigcat: [FL_I18N.L("22B_NIGHTLIFE_A_SLAB_OF_STEAK"), FL_I18N.L("22B_NIGHTLIFE_A_WHOLE_CHICKEN")],
+      primate: ["a banana", FL_I18N.L("22B_NIGHTLIFE_SOME_GRAPES")],
+      exotic: [FL_I18N.L("PETS_PLUS_A_BOWL_OF_MEALWORMS"), FL_I18N.L("PETS_PLUS_SOME_FRESH_LEAVES")],
+      reptile: ["a cricket", FL_I18N.L("22B_NIGHTLIFE_A_FROZEN_MOUSE"), "a strawberry"],
     },
-    p = (e) => ["Dog", "Llama"].includes(e.species),
+    p = (e) => [FL_I18N.L("PETS_DOG"), FL_I18N.L("PETS_PLUS_LLAMA")].includes(e.species),
     u = (e) => !["fish", "horse", "llama"].includes(i(e)),
     g = [
-      "Affectionate",
-      "Aggressive",
-      "Anxious",
-      "Energetic",
-      "Lazy",
-      "Intelligent",
-      "Territorial",
-      "Loyal",
-      "Independent",
-      "Playful",
-      "Timid",
-      "Mischievous",
-      "Stubborn",
-      "Sociable",
-      "Fearful",
+      FL_I18N.L("PETS_PLUS_AFFECTIONATE"),
+      FL_I18N.L("INVEST_AGGRESSIVE"),
+      FL_I18N.L("PETS_PLUS_ANXIOUS"),
+      FL_I18N.L("PETS_PLUS_ENERGETIC"),
+      FL_I18N.L("CEMETERY_LAZY"),
+      FL_I18N.L("PETS_PLUS_INTELLIGENT"),
+      FL_I18N.L("PETS_PLUS_TERRITORIAL"),
+      FL_I18N.L("CRIME_AND_LOYAL"),
+      FL_I18N.L("PETS_PLUS_INDEPENDENT"),
+      FL_I18N.L("PETS_PLUS_PLAYFUL"),
+      FL_I18N.L("PETS_PLUS_TIMID"),
+      FL_I18N.L("FAMILY_TREE_MISCHIEVOUS"),
+      FL_I18N.L("LIFE_AND_STUBBORN"),
+      FL_I18N.L("PETS_PLUS_SOCIABLE"),
+      FL_I18N.L("PETS_PLUS_FEARFUL"),
     ],
     y = (e, t) => (e.traits || []).includes(t),
     f = [...s, "bird", "reptile", "fish"],
     b = [
       [
         "leukemia",
-        "Leukemia",
+        FL_I18N.L("PETS_PLUS_LEUKEMIA"),
         s,
         "cancer",
         3,
@@ -141,7 +141,7 @@
       ],
       [
         "cancer",
-        "Cancer",
+        FL_I18N.L("PETS_PLUS_CANCER"),
         [...s, "bird", "reptile"],
         "cancer",
         3,
@@ -149,7 +149,7 @@
       ],
       [
         "heartworm",
-        "Heartworm Disease",
+        FL_I18N.L("PETS_PLUS_HEARTWORM_DISEASE"),
         ["dog", "cat", "bigcat"],
         "parasite",
         3,
@@ -165,7 +165,7 @@
       ],
       [
         "kidneyfail",
-        "Kidney Failure",
+        FL_I18N.L("PETS_PLUS_KIDNEY_FAILURE"),
         [...s, "bird", "reptile"],
         "organ",
         3,
@@ -173,7 +173,7 @@
       ],
       [
         "rabies",
-        "Rabies",
+        FL_I18N.L("PETS_PLUS_RABIES"),
         ["dog", "cat", "bigcat", "primate", "exotic", "horse", "llama"],
         "incurable",
         4,
@@ -183,7 +183,7 @@
     $ = [
       [
         "parvo",
-        "Canine Parvovirus",
+        FL_I18N.L("PETS_PLUS_CANINE_PARVOVIRUS"),
         ["dog"],
         "infection",
         3,
@@ -191,7 +191,7 @@
       ],
       [
         "distemper",
-        "Canine Distemper",
+        FL_I18N.L("PETS_PLUS_CANINE_DISTEMPER"),
         ["dog"],
         "infection",
         3,
@@ -199,7 +199,7 @@
       ],
       [
         "kennelcough",
-        "Kennel Cough",
+        FL_I18N.L("PETS_PLUS_KENNEL_COUGH"),
         ["dog"],
         "infection",
         1,
@@ -207,7 +207,7 @@
       ],
       [
         "canineflu",
-        "Canine Influenza",
+        FL_I18N.L("PETS_PLUS_CANINE_INFLUENZA"),
         ["dog"],
         "infection",
         1,
@@ -215,16 +215,16 @@
       ],
       [
         "arthritis",
-        "Arthritis",
+        FL_I18N.L("HEALTH_AND_ARTHRITIS"),
         ["dog", "cat", "horse", "llama", "rabbit", "primate"],
         "chronic",
         1,
         { sym: ["limp", "stairs"], age: 0.55, w: 1.6 },
       ],
-      ["hipdys", "Hip Dysplasia", ["dog"], "chronic", 2, { sym: ["limp", "stairs"], only: (e) => o(e) >= 3 }],
+      ["hipdys", FL_I18N.L("PETS_PLUS_HIP_DYSPLASIA"), ["dog"], "chronic", 2, { sym: ["limp", "stairs"], only: (e) => o(e) >= 3 }],
       [
         "elbowdys",
-        "Elbow Dysplasia",
+        FL_I18N.L("PETS_PLUS_ELBOW_DYSPLASIA"),
         ["dog"],
         "chronic",
         1,
@@ -232,7 +232,7 @@
       ],
       [
         "kidneydis",
-        "Kidney Disease",
+        FL_I18N.L("PETS_PLUS_KIDNEY_DISEASE"),
         ["dog", "cat", "rabbit", "reptile", "horse", "exotic", "primate"],
         "chronic",
         2,
@@ -240,7 +240,7 @@
       ],
       [
         "liver",
-        "Liver Disease",
+        FL_I18N.L("PETS_PLUS_LIVER_DISEASE"),
         ["dog", "cat", "bird"],
         "organ",
         2,
@@ -248,7 +248,7 @@
       ],
       [
         "heartdis",
-        "Heart Disease",
+        FL_I18N.L("PETS_PLUS_HEART_DISEASE"),
         ["dog", "cat", "primate", "exotic"],
         "chronic",
         2,
@@ -256,7 +256,7 @@
       ],
       [
         "chf",
-        "Congestive Heart Failure",
+        FL_I18N.L("PETS_PLUS_CONGESTIVE_HEART_FAILURE"),
         ["dog", "cat", "primate"],
         "organ",
         3,
@@ -264,7 +264,7 @@
       ],
       [
         "diabetes",
-        "Diabetes Mellitus",
+        FL_I18N.L("PETS_PLUS_DIABETES_MELLITUS"),
         ["dog", "cat"],
         "chronic",
         2,
@@ -272,7 +272,7 @@
       ],
       [
         "diabetesHam",
-        "Diabetes Mellitus",
+        FL_I18N.L("PETS_PLUS_DIABETES_MELLITUS"),
         ["rodent"],
         "chronic",
         2,
@@ -280,7 +280,7 @@
       ],
       [
         "earinf",
-        "Ear Infection",
+        FL_I18N.L("HEALTH_AND_EAR_INFECTION"),
         ["dog", "cat"],
         "infection",
         1,
@@ -288,7 +288,7 @@
       ],
       [
         "dental",
-        "Dental Disease",
+        FL_I18N.L("PETS_PLUS_DENTAL_DISEASE"),
         ["dog", "cat", "horse", "llama", "primate", "exotic"],
         "condition",
         1,
@@ -296,7 +296,7 @@
       ],
       [
         "mange",
-        "Mange",
+        FL_I18N.L("PETS_PLUS_MANGE"),
         ["dog", "bigcat", "exotic"],
         "parasite",
         1,
@@ -304,15 +304,15 @@
       ],
       [
         "ringworm",
-        "Ringworm",
+        FL_I18N.L("HEALTH_AND_RINGWORM"),
         ["dog", "cat", "rodent", "rabbit", "horse"],
         "infection",
         1,
-        { sym: ["itch"], contagious: !0, zoon: "Ringworm", recover: 0.3, cure: 0.85 },
+        { sym: ["itch"], contagious: !0, zoon: FL_I18N.L("HEALTH_AND_RINGWORM"), recover: 0.3, cure: 0.85 },
       ],
       [
         "fleas",
-        "Flea Infestation",
+        FL_I18N.L("PETS_PLUS_FLEA_INFESTATION"),
         ["dog", "cat", "rabbit", "rodent"],
         "parasite",
         1,
@@ -320,7 +320,7 @@
       ],
       [
         "ticks",
-        "Tick Infestation",
+        FL_I18N.L("PETS_PLUS_TICK_INFESTATION"),
         ["dog", "cat", "horse"],
         "parasite",
         1,
@@ -328,7 +328,7 @@
       ],
       [
         "lyme",
-        "Lyme Disease",
+        FL_I18N.L("PETS_PLUS_LYME_DISEASE"),
         ["dog", "horse"],
         "infection",
         2,
@@ -336,15 +336,15 @@
       ],
       [
         "lepto",
-        "Leptospirosis",
+        FL_I18N.L("PETS_PLUS_LEPTOSPIROSIS"),
         ["dog", "rodent", "horse", "exotic"],
         "infection",
         3,
-        { sym: ["vomit", "thirst", "lethargy"], cure: 0.6, fatal: !0, zoon: "Leptospirosis", w: 0.5 },
+        { sym: ["vomit", "thirst", "lethargy"], cure: 0.6, fatal: !0, zoon: FL_I18N.L("PETS_PLUS_LEPTOSPIROSIS"), w: 0.5 },
       ],
       [
         "pancreatitis",
-        "Pancreatitis",
+        FL_I18N.L("PETS_PLUS_PANCREATITIS"),
         ["dog", "cat"],
         "organ",
         2,
@@ -352,7 +352,7 @@
       ],
       [
         "bloat",
-        "Gastric Dilatation-Volvulus (Bloat)",
+        FL_I18N.L("PETS_PLUS_GASTRIC_DILATATION_VOLVULUS_BLOAT"),
         ["dog"],
         "emergency",
         4,
@@ -360,7 +360,7 @@
       ],
       [
         "uti",
-        "Urinary Tract Infection",
+        FL_I18N.L("PETS_PLUS_URINARY_TRACT_INFECTION"),
         ["dog", "cat"],
         "infection",
         1,
@@ -368,7 +368,7 @@
       ],
       [
         "pneumonia",
-        "Pneumonia",
+        FL_I18N.L("HEALTH_AND_PNEUMONIA"),
         [...s, "bird", "reptile"],
         "infection",
         2,
@@ -376,16 +376,16 @@
       ],
       [
         "cataracts",
-        "Cataracts",
+        FL_I18N.L("HEALTH_AND_CATARACTS"),
         ["dog", "cat", "horse"],
         "chronic",
         1,
         { sym: ["eyes"], age: 0.6, cure: 0.6, nonfatal: !0 },
       ],
-      ["epilepsy", "Epilepsy", ["dog", "cat"], "chronic", 2, { sym: ["seizure"], w: 0.5 }],
+      ["epilepsy", FL_I18N.L("PETS_PLUS_EPILEPSY"), ["dog", "cat"], "chronic", 2, { sym: ["seizure"], w: 0.5 }],
       [
         "lymphoma",
-        "Lymphoma",
+        FL_I18N.L("PETS_PLUS_LYMPHOMA"),
         ["dog", "cat", "bigcat"],
         "cancer",
         3,
@@ -393,7 +393,7 @@
       ],
       [
         "bonecancer",
-        "Bone Cancer",
+        FL_I18N.L("PETS_PLUS_BONE_CANCER"),
         ["dog"],
         "cancer",
         4,
@@ -401,7 +401,7 @@
       ],
       [
         "skincancer",
-        "Skin Cancer",
+        FL_I18N.L("PETS_PLUS_SKIN_CANCER"),
         ["dog", "cat", "horse"],
         "cancer",
         2,
@@ -409,7 +409,7 @@
       ],
       [
         "obesity",
-        "Obesity",
+        FL_I18N.L("PETS_PLUS_OBESITY"),
         ["dog", "cat", "rabbit", "rodent", "reptile"],
         "condition",
         1,
@@ -417,7 +417,7 @@
       ],
       [
         "heatstroke",
-        "Heatstroke",
+        FL_I18N.L("PETS_PLUS_HEATSTROKE"),
         ["dog", "rabbit", "rodent"],
         "emergency",
         3,
@@ -425,7 +425,7 @@
       ],
       [
         "dehydration",
-        "Dehydration",
+        FL_I18N.L("HEALTH_AND_DEHYDRATION"),
         f.filter((e) => "fish" !== e),
         "emergency",
         2,
@@ -433,7 +433,7 @@
       ],
       [
         "felv",
-        "Feline Leukemia Virus (FeLV)",
+        FL_I18N.L("PETS_PLUS_FELINE_LEUKEMIA_VIRUS_FELV"),
         ["cat"],
         "incurable",
         3,
@@ -448,7 +448,7 @@
       ],
       [
         "fip",
-        "Feline Infectious Peritonitis (FIP)",
+        FL_I18N.L("PETS_PLUS_FELINE_INFECTIOUS_PERITONITIS_FIP"),
         ["cat"],
         "incurable",
         4,
@@ -456,7 +456,7 @@
       ],
       [
         "panleuk",
-        "Feline Panleukopenia",
+        FL_I18N.L("PETS_PLUS_FELINE_PANLEUKOPENIA"),
         ["cat"],
         "infection",
         3,
@@ -464,16 +464,16 @@
       ],
       [
         "uri",
-        "Upper Respiratory Infection",
+        FL_I18N.L("PETS_PLUS_UPPER_RESPIRATORY_INFECTION"),
         ["cat"],
         "infection",
         1,
         { sym: ["sneeze", "eyes"], contagious: !0, recover: 0.4, cure: 0.9, w: 1.5 },
       ],
-      ["hyperthyroid", "Hyperthyroidism", ["cat"], "chronic", 2, { sym: ["weight", "thirst"], age: 0.6 }],
+      ["hyperthyroid", FL_I18N.L("PETS_PLUS_HYPERTHYROIDISM"), ["cat"], "chronic", 2, { sym: ["weight", "thirst"], age: 0.6 }],
       [
         "hcm",
-        "Hypertrophic Cardiomyopathy",
+        FL_I18N.L("PETS_PLUS_HYPERTROPHIC_CARDIOMYOPATHY"),
         ["cat", "bigcat"],
         "chronic",
         3,
@@ -481,16 +481,16 @@
       ],
       [
         "blockage",
-        "Urinary Obstruction",
+        FL_I18N.L("PETS_PLUS_URINARY_OBSTRUCTION"),
         ["cat"],
         "emergency",
         4,
         { sym: ["urine"], male: !0, cure: 0.7, w: 0.5 },
       ],
-      ["gingivitis", "Gingivitis", ["cat"], "condition", 1, { sym: ["breath"], cure: 0.85, recover: 0.15 }],
+      ["gingivitis", FL_I18N.L("HEALTH_AND_GINGIVITIS"), ["cat"], "condition", 1, { sym: ["breath"], cure: 0.85, recover: 0.15 }],
       [
         "earmites",
-        "Ear Mites",
+        FL_I18N.L("PETS_PLUS_EAR_MITES"),
         ["cat", "rabbit", "rodent"],
         "parasite",
         1,
@@ -498,16 +498,16 @@
       ],
       [
         "toxo",
-        "Toxoplasmosis",
+        FL_I18N.L("PETS_PLUS_TOXOPLASMOSIS"),
         ["cat"],
         "infection",
         1,
-        { sym: ["lethargy"], zoon: "Toxoplasmosis", recover: 0.4, cure: 0.8, w: 0.5 },
+        { sym: ["lethargy"], zoon: FL_I18N.L("PETS_PLUS_TOXOPLASMOSIS"), recover: 0.4, cure: 0.8, w: 0.5 },
       ],
-      ["asthma", "Asthma", ["cat"], "chronic", 2, { sym: ["cough", "breathing"] }],
+      ["asthma", FL_I18N.L("HEALTH_AND_ASTHMA"), ["cat"], "chronic", 2, { sym: ["cough", "breathing"] }],
       [
         "mammary",
-        "Mammary Cancer",
+        FL_I18N.L("PETS_PLUS_MAMMARY_CANCER"),
         ["cat", "dog", "rodent"],
         "cancer",
         3,
@@ -515,7 +515,7 @@
       ],
       [
         "gistasis",
-        "Gastrointestinal Stasis",
+        FL_I18N.L("PETS_PLUS_GASTROINTESTINAL_STASIS"),
         ["rabbit", "rodent"],
         "emergency",
         3,
@@ -523,7 +523,7 @@
       ],
       [
         "myxo",
-        "Myxomatosis",
+        FL_I18N.L("PETS_PLUS_MYXOMATOSIS"),
         ["rabbit"],
         "incurable",
         4,
@@ -531,7 +531,7 @@
       ],
       [
         "rhd",
-        "Rabbit Hemorrhagic Disease",
+        FL_I18N.L("PETS_PLUS_RABBIT_HEMORRHAGIC_DISEASE"),
         ["rabbit"],
         "incurable",
         4,
@@ -539,7 +539,7 @@
       ],
       [
         "dentalover",
-        "Dental Overgrowth",
+        FL_I18N.L("PETS_PLUS_DENTAL_OVERGROWTH"),
         ["rabbit", "rodent"],
         "condition",
         2,
@@ -547,7 +547,7 @@
       ],
       [
         "respinf",
-        "Respiratory Infection",
+        FL_I18N.L("PETS_PLUS_RESPIRATORY_INFECTION"),
         ["rabbit", "rodent", "bird", "reptile", "horse"],
         "infection",
         2,
@@ -555,7 +555,7 @@
       ],
       [
         "pasteurella",
-        "Pasteurellosis",
+        FL_I18N.L("PETS_PLUS_PASTEURELLOSIS"),
         ["rabbit"],
         "infection",
         2,
@@ -563,7 +563,7 @@
       ],
       [
         "parasites",
-        "Parasite Infestation",
+        FL_I18N.L("PETS_PLUS_PARASITE_INFESTATION"),
         ["rabbit", "rodent", "bird", "reptile", "horse", "llama", "primate", "exotic", "bigcat"],
         "parasite",
         1,
@@ -571,16 +571,16 @@
       ],
       [
         "wettail",
-        "Wet Tail",
+        FL_I18N.L("PETS_PLUS_WET_TAIL"),
         ["rodent"],
         "emergency",
         3,
         { sym: ["diarrhea", "lethargy"], only: (e) => "Hamster" === e.breed, young: 0.5, cure: 0.5 },
       ],
-      ["tumors", "Tumors", ["rodent", "rabbit"], "cancer", 2, { sym: ["lump"], age: 0.4, cure: 0.5, w: 1.2 }],
+      ["tumors", FL_I18N.L("PETS_PLUS_TUMORS"), ["rodent", "rabbit"], "cancer", 2, { sym: ["lump"], age: 0.4, cure: 0.5, w: 1.2 }],
       [
         "nutrition",
-        "Nutritional Deficiency",
+        FL_I18N.L("PETS_PLUS_NUTRITIONAL_DEFICIENCY"),
         ["rodent", "rabbit", "bird", "reptile", "fish", "exotic", "primate"],
         "condition",
         1,
@@ -588,7 +588,7 @@
       ],
       [
         "avianpox",
-        "Avian Pox",
+        FL_I18N.L("PETS_PLUS_AVIAN_POX"),
         ["bird"],
         "infection",
         2,
@@ -596,7 +596,7 @@
       ],
       [
         "avianflu",
-        "Avian Influenza",
+        FL_I18N.L("PETS_PLUS_AVIAN_INFLUENZA"),
         ["bird"],
         "infection",
         4,
@@ -604,15 +604,15 @@
       ],
       [
         "psittacosis",
-        "Psittacosis",
+        FL_I18N.L("PETS_PLUS_PSITTACOSIS"),
         ["bird"],
         "infection",
         2,
-        { sym: ["sneeze", "lethargy"], zoon: "Psittacosis", cure: 0.75 },
+        { sym: ["sneeze", "lethargy"], zoon: FL_I18N.L("PETS_PLUS_PSITTACOSIS"), cure: 0.75 },
       ],
       [
         "pbfd",
-        "Psittacine Beak and Feather Disease",
+        FL_I18N.L("PETS_PLUS_PSITTACINE_BEAK_AND_FEATHER_DISEASE"),
         ["bird"],
         "incurable",
         3,
@@ -626,7 +626,7 @@
       ],
       [
         "aspergillosis",
-        "Aspergillosis",
+        FL_I18N.L("PETS_PLUS_ASPERGILLOSIS"),
         ["bird"],
         "infection",
         3,
@@ -634,7 +634,7 @@
       ],
       [
         "eggbind",
-        "Egg Binding",
+        FL_I18N.L("PETS_PLUS_EGG_BINDING"),
         ["bird", "reptile"],
         "emergency",
         3,
@@ -642,7 +642,7 @@
       ],
       [
         "plucking",
-        "Feather Plucking",
+        FL_I18N.L("PETS_PLUS_FEATHER_PLUCKING"),
         ["bird"],
         "behavior",
         1,
@@ -650,7 +650,7 @@
       ],
       [
         "vita",
-        "Vitamin A Deficiency",
+        FL_I18N.L("PETS_PLUS_VITAMIN_A_DEFICIENCY"),
         ["bird", "reptile"],
         "condition",
         1,
@@ -658,17 +658,17 @@
       ],
       [
         "metal",
-        "Metal Poisoning",
+        FL_I18N.L("PETS_PLUS_METAL_POISONING"),
         ["bird"],
         "emergency",
         3,
         { sym: ["unsteady", "vomit", "perch"], cure: 0.6, w: 0.4 },
       ],
-      ["mbd", "Metabolic Bone Disease", ["reptile"], "chronic", 2, { sym: ["weak", "limp"], fatal: !0 }],
-      ["mouthrot", "Mouth Rot", ["reptile"], "infection", 2, { sym: ["appetite"], cure: 0.8 }],
+      ["mbd", FL_I18N.L("PETS_PLUS_METABOLIC_BONE_DISEASE"), ["reptile"], "chronic", 2, { sym: ["weak", "limp"], fatal: !0 }],
+      ["mouthrot", FL_I18N.L("PETS_PLUS_MOUTH_ROT"), ["reptile"], "infection", 2, { sym: ["appetite"], cure: 0.8 }],
       [
         "ibd",
-        "Inclusion Body Disease",
+        FL_I18N.L("PETS_PLUS_INCLUSION_BODY_DISEASE"),
         ["reptile"],
         "incurable",
         4,
@@ -676,7 +676,7 @@
       ],
       [
         "scalerot",
-        "Scale Rot",
+        FL_I18N.L("PETS_PLUS_SCALE_ROT"),
         ["reptile"],
         "infection",
         2,
@@ -684,7 +684,7 @@
       ],
       [
         "shellrot",
-        "Shell Rot",
+        FL_I18N.L("PETS_PLUS_SHELL_ROT"),
         ["reptile"],
         "infection",
         2,
@@ -692,7 +692,7 @@
       ],
       [
         "shedding",
-        "Shedding Problems",
+        FL_I18N.L("PETS_PLUS_SHEDDING_PROBLEMS"),
         ["reptile"],
         "condition",
         1,
@@ -700,7 +700,7 @@
       ],
       [
         "fungal",
-        "Fungal Infection",
+        FL_I18N.L("PETS_PLUS_FUNGAL_INFECTION"),
         ["reptile", "primate", "exotic", "bigcat"],
         "infection",
         2,
@@ -708,26 +708,26 @@
       ],
       [
         "ich",
-        "Ich",
+        FL_I18N.L("PETS_PLUS_ICH"),
         ["fish"],
         "parasite",
         2,
         { sym: ["fins"], contagious: !0, cure: 0.8, fatal: !0, w: 1.4 },
       ],
-      ["finrot", "Fin Rot", ["fish"], "infection", 1, { sym: ["fins"], recover: 0.2, cure: 0.85 }],
+      ["finrot", FL_I18N.L("PETS_PLUS_FIN_ROT"), ["fish"], "infection", 1, { sym: ["fins"], recover: 0.2, cure: 0.85 }],
       [
         "swimbladder",
-        "Swim Bladder Disorder",
+        FL_I18N.L("PETS_PLUS_SWIM_BLADDER_DISORDER"),
         ["fish"],
         "condition",
         1,
         { sym: ["float"], recover: 0.3, cure: 0.7 },
       ],
-      ["dropsy", "Dropsy", ["fish"], "organ", 4, { sym: ["swelling"], cure: 0.15, fatal: !0, w: 0.5 }],
-      ["fishfungus", "Fungal Infection", ["fish"], "infection", 1, { sym: ["fins"], cure: 0.8 }],
+      ["dropsy", FL_I18N.L("PETS_PLUS_DROPSY"), ["fish"], "organ", 4, { sym: ["swelling"], cure: 0.15, fatal: !0, w: 0.5 }],
+      ["fishfungus", FL_I18N.L("PETS_PLUS_FUNGAL_INFECTION"), ["fish"], "infection", 1, { sym: ["fins"], cure: 0.8 }],
       [
         "fishbact",
-        "Bacterial Infection",
+        FL_I18N.L("PETS_PLUS_BACTERIAL_INFECTION"),
         ["fish"],
         "infection",
         2,
@@ -735,26 +735,26 @@
       ],
       [
         "ammonia",
-        "Ammonia Poisoning",
+        FL_I18N.L("PETS_PLUS_AMMONIA_POISONING"),
         ["fish"],
         "emergency",
         3,
         { sym: ["breathing", "lethargy"], cure: 0.7 },
       ],
-      ["gill", "Gill Disease", ["fish"], "infection", 2, { sym: ["breathing"], cure: 0.7, fatal: !0 }],
-      ["fishpara", "Parasitic Infestation", ["fish"], "parasite", 1, { sym: ["fins", "weight"], cure: 0.85 }],
+      ["gill", FL_I18N.L("PETS_PLUS_GILL_DISEASE"), ["fish"], "infection", 2, { sym: ["breathing"], cure: 0.7, fatal: !0 }],
+      ["fishpara", FL_I18N.L("PETS_PLUS_PARASITIC_INFESTATION"), ["fish"], "parasite", 1, { sym: ["fins", "weight"], cure: 0.85 }],
       [
         "colic",
-        "Colic",
+        FL_I18N.L("MARKET_HORSES_COLIC"),
         ["horse", "llama"],
         "emergency",
         4,
         { sym: ["appetite", "swelling"], cure: 0.6, w: 0.8 },
       ],
-      ["laminitis", "Laminitis", ["horse"], "chronic", 3, { sym: ["hoof", "limp"], fatal: !0 }],
+      ["laminitis", FL_I18N.L("PETS_PLUS_LAMINITIS"), ["horse"], "chronic", 3, { sym: ["hoof", "limp"], fatal: !0 }],
       [
         "eqflu",
-        "Equine Influenza",
+        FL_I18N.L("PETS_PLUS_EQUINE_INFLUENZA"),
         ["horse"],
         "infection",
         2,
@@ -762,7 +762,7 @@
       ],
       [
         "strangles",
-        "Strangles",
+        FL_I18N.L("MARKET_HORSES_STRANGLES"),
         ["horse"],
         "infection",
         2,
@@ -770,7 +770,7 @@
       ],
       [
         "eia",
-        "Equine Infectious Anemia",
+        FL_I18N.L("PETS_PLUS_EQUINE_INFECTIOUS_ANEMIA"),
         ["horse"],
         "incurable",
         3,
@@ -778,16 +778,16 @@
       ],
       [
         "lameness",
-        "Lameness",
+        FL_I18N.L("PETS_PLUS_LAMENESS"),
         ["horse", "llama"],
         "condition",
         2,
         { sym: ["limp"], recover: 0.3, cure: 0.7 },
       ],
-      ["hoofinf", "Hoof Infection", ["horse"], "infection", 1, { sym: ["hoof"], cure: 0.9 }],
+      ["hoofinf", FL_I18N.L("PETS_PLUS_HOOF_INFECTION"), ["horse"], "infection", 1, { sym: ["hoof"], cure: 0.9 }],
       [
         "ems",
-        "Equine Metabolic Syndrome",
+        FL_I18N.L("PETS_PLUS_EQUINE_METABOLIC_SYNDROME"),
         ["horse"],
         "chronic",
         2,
@@ -795,7 +795,7 @@
       ],
       [
         "cushings",
-        "Equine Cushing's Disease (PPID)",
+        FL_I18N.L("PETS_PLUS_EQUINE_CUSHING_S_DISEASE_PPID"),
         ["horse"],
         "chronic",
         2,
@@ -803,7 +803,7 @@
       ],
       [
         "skininf",
-        "Skin Infection",
+        FL_I18N.L("PETS_PLUS_SKIN_INFECTION"),
         ["horse", "llama"],
         "infection",
         1,
@@ -811,15 +811,15 @@
       ],
       [
         "tb",
-        "Tuberculosis",
+        FL_I18N.L("SERIAL_KILLER_TUBERCULOSIS"),
         ["primate", "bigcat", "exotic"],
         "infection",
         3,
-        { sym: ["cough", "weight"], zoon: "Tuberculosis", cure: 0.45, fatal: !0, w: 0.5 },
+        { sym: ["cough", "weight"], zoon: FL_I18N.L("SERIAL_KILLER_TUBERCULOSIS"), cure: 0.45, fatal: !0, w: 0.5 },
       ],
       [
         "malnutrition",
-        "Malnutrition",
+        FL_I18N.L("PETS_PLUS_MALNUTRITION"),
         ["primate", "bigcat", "exotic", "reptile"],
         "condition",
         2,
@@ -827,11 +827,11 @@
       ],
       [
         "herpesb",
-        "Herpes B Virus",
+        FL_I18N.L("PETS_PLUS_HERPES_B_VIRUS"),
         ["primate"],
         "incurable",
         2,
-        { sym: ["lethargy"], only: (e) => "Macaque" === e.breed, chronic: !0, zoon: "Herpes B", w: 0.5 },
+        { sym: ["lethargy"], only: (e) => "Macaque" === e.breed, chronic: !0, zoon: FL_I18N.L("PETS_PLUS_HERPES_B"), w: 0.5 },
       ],
     ],
     w = {};
@@ -847,30 +847,30 @@
       cure: r.cure ?? ("incurable" === i ? 0 : 0.7),
     };
   const v = [
-      ["Avian Pox", ["bird"]],
-      ["Bird Flu", ["bird"]],
-      ["Canine Influenza", ["canid"]],
-      ["Chronic Halitosis", ["mammal"]],
-      ["Depression", ["primate", "mammal"]],
-      ["Foot Rot", ["ungulate"]],
-      ["Fungal Disease", ["reptile", "amphibian", "mammal"]],
-      ["Heartworms", ["canid", "felid"]],
-      ["Herpes B Virus", ["primate"]],
-      ["Inclusion Body Disease", ["reptile"]],
-      ["Leptospirosis", ["mammal"]],
-      ["Malaria", ["bird", "primate"]],
-      ["Mouth Rot", ["reptile"]],
-      ["Parasites", ["any"]],
-      ["Parasitic Flukes", ["ungulate", "fish"]],
-      ["Parasitic Infection", ["any"]],
-      ["Parrot Fever", ["bird"]],
-      ["Pneumonia", ["mammal", "bird", "reptile"]],
-      ["Salmonellosis", ["reptile", "bird"]],
-      ["Swine Flu", ["ungulate"]],
-      ["Trichomoniasis", ["bird", "ungulate"]],
-      ["Tuberculosis", ["mammal", "primate"]],
-      ["West Nile Virus", ["bird", "ungulate"]],
-      ["Hantavirus", ["rodent"], { reported: !0, unverified: !0 }],
+      [FL_I18N.L("PETS_PLUS_AVIAN_POX"), ["bird"]],
+      [FL_I18N.L("PETS_PLUS_BIRD_FLU"), ["bird"]],
+      [FL_I18N.L("PETS_PLUS_CANINE_INFLUENZA"), ["canid"]],
+      [FL_I18N.L("PETS_PLUS_CHRONIC_HALITOSIS"), ["mammal"]],
+      [FL_I18N.L("HEALTH_AND_DEPRESSION"), ["primate", "mammal"]],
+      [FL_I18N.L("PETS_PLUS_FOOT_ROT"), ["ungulate"]],
+      [FL_I18N.L("PETS_PLUS_FUNGAL_DISEASE"), ["reptile", "amphibian", "mammal"]],
+      [FL_I18N.L("PETS_PLUS_HEARTWORMS"), ["canid", "felid"]],
+      [FL_I18N.L("PETS_PLUS_HERPES_B_VIRUS"), ["primate"]],
+      [FL_I18N.L("PETS_PLUS_INCLUSION_BODY_DISEASE"), ["reptile"]],
+      [FL_I18N.L("PETS_PLUS_LEPTOSPIROSIS"), ["mammal"]],
+      [FL_I18N.L("PETS_PLUS_MALARIA"), ["bird", "primate"]],
+      [FL_I18N.L("PETS_PLUS_MOUTH_ROT"), ["reptile"]],
+      [FL_I18N.L("PETS_PLUS_PARASITES"), ["any"]],
+      [FL_I18N.L("PETS_PLUS_PARASITIC_FLUKES"), ["ungulate", "fish"]],
+      [FL_I18N.L("PETS_PLUS_PARASITIC_INFECTION"), ["any"]],
+      [FL_I18N.L("PETS_PLUS_PARROT_FEVER"), ["bird"]],
+      [FL_I18N.L("HEALTH_AND_PNEUMONIA"), ["mammal", "bird", "reptile"]],
+      [FL_I18N.L("PETS_PLUS_SALMONELLOSIS"), ["reptile", "bird"]],
+      [FL_I18N.L("PETS_PLUS_SWINE_FLU"), ["ungulate"]],
+      [FL_I18N.L("PETS_PLUS_TRICHOMONIASIS"), ["bird", "ungulate"]],
+      [FL_I18N.L("SERIAL_KILLER_TUBERCULOSIS"), ["mammal", "primate"]],
+      [FL_I18N.L("PETS_PLUS_WEST_NILE_VIRUS"), ["bird", "ungulate"]],
+      [FL_I18N.L("PETS_PLUS_HANTAVIRUS"), ["rodent"], { reported: !0, unverified: !0 }],
     ].map(([e, t, a]) => ({ name: e, types: t, ...(a || {}) })),
     k = (e) => {
       const t = i(e),
@@ -888,22 +888,22 @@
       );
     },
     M = [
-      [15, "Incubating"],
-      [35, "Mild"],
-      [60, "Moderate"],
-      [85, "Severe"],
-      [101, "Critical"],
+      [15, FL_I18N.L("PETS_PLUS_INCUBATING")],
+      [35, FL_I18N.L("DRUG_USE_MILD")],
+      [60, FL_I18N.L("MY_JOB_MODERATE")],
+      [85, FL_I18N.L("PETS_PLUS_SEVERE")],
+      [101, FL_I18N.L("PETS_PLUS_CRITICAL")],
     ],
-    S = (e) => (e.recovering ? "Recovering" : e.remission ? "Remission" : M.find(([t]) => e.prog < t)[1]),
+    S = (e) => (e.recovering ? FL_I18N.L("PETS_PLUS_RECOVERING") : e.remission ? FL_I18N.L("PETS_PLUS_REMISSION") : M.find(([t]) => e.prog < t)[1]),
     P = (e) => {
       const t = w[e.id],
         a = S(e);
       return "Recovering" === a || "Remission" === a
         ? a
         : ("incurable" === t.kind && t.fatal && e.prog >= 60) || ("cancer" === t.kind && e.prog >= 85)
-          ? "Terminal"
+          ? FL_I18N.L("PETS_PLUS_TERMINAL")
           : ("chronic" === t.kind || t.chronic) && e.managedTo >= state.age
-            ? "Chronic (managed)"
+            ? FL_I18N.L("PETS_PLUS_CHRONIC_MANAGED")
             : a;
     },
     C = {
@@ -947,7 +947,7 @@
       const t = [...g],
         a = [];
       for (
-        ("bigcat" === i(e) || l(e) >= 40) && a.push(pickR(["Aggressive", "Territorial"]));
+        ("bigcat" === i(e) || l(e) >= 40) && a.push(pickR([FL_I18N.L("INVEST_AGGRESSIVE"), FL_I18N.L("PETS_PLUS_TERRITORIAL")]));
         a.length < 2;
 
       ) {
@@ -957,7 +957,7 @@
       e.traits = a;
     }
     return (
-      (e.aggr ??= t(0.5 * e.crazy + l(e) + (y(e, "Aggressive") ? 25 : 0) + rint(0, 20))),
+      (e.aggr ??= t(0.5 * e.crazy + l(e) + (y(e, FL_I18N.L("INVEST_AGGRESSIVE")) ? 25 : 0) + rint(0, 20))),
       (e.diseases ||= []),
       (e.medHist ||= []),
       (e.vet ||= []),
@@ -980,8 +980,8 @@
     D = () => (state.petsGone ||= []),
     N = (e) =>
       "m" === e.g
-        ? { he: "he", him: "him", his: "his", He: "He", His: "His", himself: "himself" }
-        : { he: "she", him: "her", his: "her", He: "She", His: "Her", himself: "herself" };
+        ? { he: "he", him: "him", his: "his", He: "He", His: FL_I18N.L("WAR_AND_HIS"), himself: "himself" }
+        : { he: "she", him: "her", his: "her", He: FL_I18N.L("LIFE_EVENTS_SHE"), His: FL_I18N.L("WAR_AND_HER"), himself: "herself" };
   function z(e, t, a = {}) {
     const i = N(t),
       s = {
@@ -1089,8 +1089,8 @@
     const t = (state.ills ||= []);
     return (
       t.some((e) => "Rabies" === e.name) ||
-        (t.push({ name: "Rabies", drain: rint(15, 25), known: !1 }), (state.rabiesFrom = e.name)),
-      say(`I was bitten by my rabid ${m(e)}, ${e.name}.`),
+        (t.push({ name: FL_I18N.L("PETS_PLUS_RABIES"), drain: rint(15, 25), known: !1 }), (state.rabiesFrom = e.name)),
+      say(FL_I18N.L("PETS_PLUS_I_WAS_BITTEN_BY_MY", { M: m(e), NAME: e.name })),
       ""
     );
   }
@@ -1101,7 +1101,7 @@
         const t = (state.ills ||= []);
         t.some((e) => e.name === i.zoon) ||
           (t.push({ name: i.zoon, drain: rint(1, 5), known: !1 }),
-          say(`I caught ${i.zoon.toLowerCase()} from my ${m(e)}, ${e.name}.`));
+          say(FL_I18N.L("PETS_PLUS_I_CAUGHT_FROM_MY", { TO_LOWER_CASE: i.zoon.toLowerCase(), M: m(e), NAME: e.name })));
       }
     }
   };
@@ -1137,31 +1137,31 @@
           r = e.ageAtDeath ?? e.age,
           n =
             "old" === t
-              ? `${i.He} died peacefully of old age.`
+              ? FL_I18N.L("PETS_PLUS_DIED_PEACEFULLY_OF_OLD_AGE", { HE: i.He })
               : "euthanasia" === t
-                ? `${i.He} was put to sleep because of ${a.replace(/ \(euthanized\)$/, "").toLowerCase()}.`
-                : `${i.He} died from ${i.his} untreated ${String(a).toLowerCase()}.`;
+                ? FL_I18N.L("PETS_PLUS_WAS_PUT_TO_SLEEP_BECAUSE", { HE: i.He, TO_LOWER_CASE: a.replace(/ \(euthanized\)$/, "").toLowerCase() })
+                : FL_I18N.L("PETS_PLUS_DIED_FROM_UNTREATED", { HE: i.He, HIS: i.his, TO_LOWER_CASE: String(a).toLowerCase() });
         openEvent({
-          kind: "Pet",
+          kind: FL_I18N.L("KID_EVENTS_PET"),
           make: () => ({
             who: e.name,
             avSrc: petSprite(e),
             icon: "2620-fe0f",
-            title: "Death",
+            title: FL_I18N.L("CRIME_AND_DEATH"),
             feedback: !0,
-            desc: `Your ${s}, ${e.name}, died at the age of ${r}.<br><br>${n}`,
+            desc: `${FL_I18N.L("PETS_PLUS_YOUR_DIED_AT_THE_AGE", { S: s, NAME: e.name, R: r })}<br><br>${n}`,
             choices: [
               [
-                `Mourn ${i.his} death`,
+                FL_I18N.L("PETS_PLUS_MOURN_DEATH", { HIS: i.his }),
                 () => (
                   (state.stats.Happiness = clamp(state.stats.Happiness - rint(1, 4))),
                   renderStats(),
-                  `I mourned the death of my ${s}, ${e.name}.`
+                  FL_I18N.L("PETS_PLUS_I_MOURNED_THE_DEATH_OF", { S: s, NAME: e.name })
                 ),
               ],
               [
-                `Have ${i.him} taxidermied`,
-                () => ((e.taxidermied = !0), `I had my ${s}, ${e.name}, taxidermied.`),
+                FL_I18N.L("LIFE_AND_HAVE_TAXIDERMIED", { HIM: i.him }),
+                () => ((e.taxidermied = !0), FL_I18N.L("PETS_PLUS_I_HAD_MY_TAXIDERMIED", { S: s, NAME: e.name })),
               ],
             ],
           }),
@@ -1187,9 +1187,9 @@
     if ((a.age++, "family" === a.owner && 18 === state.age))
       return (
         state.pets.splice(state.pets.indexOf(a), 1),
-        (a.status = "with family"),
+        (a.status = FL_I18N.L("PETS_PLUS_WITH_FAMILY")),
         D().push(a),
-        void say(`I left our family ${m(a)}, ${a.name}, with my parents when I moved out.`)
+        void say(FL_I18N.L("PETS_PLUS_I_LEFT_OUR_FAMILY_WITH", { M: m(a), NAME: a.name }))
       );
     const s = a.age / a.lifeSpan;
     let r = [];
@@ -1294,7 +1294,7 @@
       : a.diseases.length || (a.health = t(a.health + rint(0, 5))),
       (a.happy = t(a.happy - rint(0, 6))),
       (a.rel = t(a.rel - rint(0, 4))),
-      y(a, "Energetic") && a.walkedAt !== state.age - 1 && p(a) && (a.happy = t(a.happy - rint(1, 4)));
+      y(a, FL_I18N.L("PETS_PLUS_ENERGETIC")) && a.walkedAt !== state.age - 1 && p(a) && (a.happy = t(a.happy - rint(1, 4)));
     const n = s < 0.85 ? 0 : s < 1 ? 0.05 + 0.6 * (s - 0.85) : Math.min(0.9, 0.25 + 1.1 * (s - 1));
     n && r.push([n, "old", null]);
     const o = a.diseases.find((e) => w[e.id] && null == e.treatedAt && e.managedTo < state.age - 1);
@@ -1306,7 +1306,7 @@
       const e = r.reduce((e, [t]) => e + t, 0);
       let t = Math.random() * e;
       const [, i, s] = r.find(([e]) => (t -= e) <= 0) || r[0];
-      _(a, i, "old" === i ? "old age" : s);
+      _(a, i, "old" === i ? FL_I18N.L("22B_NIGHTLIFE_OLD_AGE") : s);
     } else;
   }
   function Z() {
@@ -1314,7 +1314,7 @@
     let t = 1;
     if (e.length >= 2 && t && chance(0.12)) {
       const a = e
-          .filter((e) => u(e) && (e.aggr >= 55 || l(e) >= 40 || (y(e, "Territorial") && chance(0.4))))
+          .filter((e) => u(e) && (e.aggr >= 55 || l(e) >= 40 || (y(e, FL_I18N.L("PETS_PLUS_TERRITORIAL")) && chance(0.4))))
           .sort((e, t) => t.aggr - e.aggr)[0],
         i = a && pickR(e.filter((e) => e !== a && u(e) && "home" === e.status));
       a && i && chance(0.35 + a.aggr / 300) && (t--, queuePopup(() => te(a, i)));
@@ -1323,7 +1323,7 @@
       (e) =>
         ((e) => e.rel < 50 && state.age - (e.lastMisbehave ?? -99) >= 3)(e) &&
         chance(
-          0.1 + (50 - e.rel) / 250 + e.crazy / 900 + (y(e, "Mischievous") ? 0.05 : 0) + 0.03 * (e.habit || 0),
+          0.1 + (50 - e.rel) / 250 + e.crazy / 900 + (y(e, FL_I18N.L("FAMILY_TREE_MISCHIEVOUS")) ? 0.05 : 0) + 0.03 * (e.habit || 0),
         ),
     );
     if (a.length && t) {
@@ -1362,7 +1362,7 @@
       l && (l.p.rel = clamp((l.p.rel ?? 50) - rint(1, 5))),
       a.behavior.push({ age: state.age, t: c.t.slice(0, 40) }),
       c.escape || say(E(d.replace(new RegExp(`^${a.name}`), `My ${m(a)}, ${a.name},`))),
-      c.escape ? ae(a, d) : ee(a, d + "", "Misbehaving");
+      c.escape ? ae(a, d) : ee(a, d + "", FL_I18N.L("PETS_PLUS_MISBEHAVING"));
   }
   ageBtnEl.addEventListener("click", () => {
     if (state.dead) return;
@@ -1401,7 +1401,7 @@
         ? say(e)
         : (say(e.sym),
           mods.petSymptomPopups &&
-            queuePopup(() => notice("Something's wrong", e.sym.replace(/^My /, "Your "))));
+            queuePopup(() => notice(FL_I18N.L("HEALTH_AND_SOMETHING_S_WRONG"), e.sym.replace(/^My /, "Your "))));
     }),
       t && (state.money = Math.max(0, state.money - t)),
       state.dead || state.prison || Z(),
@@ -1424,56 +1424,56 @@
     Y(e, {
       icon: s ? "lifeev/pet-killer.png" : "pets/ui-treat.png",
       title: i,
-      lead: `${a}<br><br>What will you do?`,
+      lead: `${a}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       buttons: [
         ...(s
           ? [
               [
-                "Get rid of the pet",
+                FL_I18N.L("PETS_PLUS_GET_RID_OF_THE_PET"),
                 () => {
                   const t = state.pets.indexOf(e);
                   t >= 0 && state.pets.splice(t, 1),
-                    (e.status = "given away"),
+                    (e.status = FL_I18N.L("PETS_PLUS_GIVEN_AWAY")),
                     (e.goneAt = state.age),
                     D().push(e),
-                    say(`I got rid of my ${m(e)}, ${e.name}.`),
-                    q("Rehomed", `You found ${e.name} a new home far away from your other animals.`);
+                    say(FL_I18N.L("PETS_PLUS_I_GOT_RID_OF_MY", { M: m(e), NAME: e.name })),
+                    q(FL_I18N.L("PETS_PLUS_REHOMED"), FL_I18N.L("PETS_PLUS_YOU_FOUND_A_NEW_HOME", { NAME: e.name }));
                 },
               ],
             ]
           : []),
         [
-          "Ignore it",
+          FL_I18N.L("MILEV_GENERAL_IGNORE_IT"),
           () => {
             (e.habit = (e.habit || 0) + (chance(0.5) ? 1 : 0)),
-              say(`I ignored my ${m(e)}'s bad behavior.`),
-              q("Whatever", `You ignored it. ${r.He} will probably do it again.`);
+              say(FL_I18N.L("PETS_PLUS_I_IGNORED_MY_S_BAD", { M: m(e) })),
+              q(FL_I18N.L("LIFE_AND_WHATEVER"), FL_I18N.L("PETS_PLUS_YOU_IGNORED_IT_WILL_PROBABLY", { HE: r.He }));
           },
         ],
         [
-          `Yell at ${r.him}`,
+          FL_I18N.L("LIFE_AND_YELL_AT", { HIM: r.him }),
           () => {
             if (((e.rel = t(e.rel - rint(3, 10))), (e.aggr > 60 || e.crazy > 75) && chance(0.4)))
               return (
                 j(rint(3, 12)),
                 V(e),
-                say(`I yelled at my ${m(e)}, ${e.name}, who attacked me.`),
-                q("Bad idea", `${e.name} didn't take kindly to being yelled at and attacked you!`)
+                say(FL_I18N.L("PETS_PLUS_I_YELLED_AT_MY_WHO", { M: m(e), NAME: e.name })),
+                q(FL_I18N.L("CRIME_AND_BAD_IDEA"), FL_I18N.L("PETS_PLUS_DIDN_T_TAKE_KINDLY_TO", { NAME: e.name }))
               );
-            say(`I yelled at my ${m(e)}, ${e.name}.`),
-              q("Scolded", `${e.name} slunk away with ${r.his} tail between ${r.his} legs.`);
+            say(FL_I18N.L("PETS_PLUS_I_YELLED_AT_MY", { M: m(e), NAME: e.name })),
+              q(FL_I18N.L("PETS_PLUS_SCOLDED"), FL_I18N.L("PETS_PLUS_SLUNK_AWAY_WITH_TAIL_BETWEEN", { NAME: e.name, HIS: r.his, HIS_2: r.his }));
           },
         ],
         [
-          `Train ${r.him}`,
+          FL_I18N.L("PETS_PLUS_TRAIN", { HIM: r.him }),
           () => {
             const a =
               0.2 +
               e.smarts / 220 +
               e.rel / 320 -
               e.crazy / 260 +
-              (y(e, "Intelligent") ? 0.15 : 0) -
-              (y(e, "Stubborn") ? 0.15 : 0) -
+              (y(e, FL_I18N.L("PETS_PLUS_INTELLIGENT")) ? 0.15 : 0) -
+              (y(e, FL_I18N.L("LIFE_AND_STUBBORN")) ? 0.15 : 0) -
               l(e) / 300;
             if (chance(Math.max(0.05, Math.min(0.92, a))))
               return (
@@ -1481,29 +1481,29 @@
                 (e.aggr = t(e.aggr - rint(3, 10))),
                 (e.habit = 0),
                 G(e, rint(2, 6), 0),
-                say(`I trained my ${m(e)}, ${e.name}, to behave.`),
+                say(FL_I18N.L("PETS_PLUS_I_TRAINED_MY_TO_BEHAVE", { M: m(e), NAME: e.name })),
                 q(
-                  "Good boy".replace("boy", "m" === e.g ? "boy" : "girl"),
-                  `Your training worked: ${e.name} seems to have learned ${r.his} lesson.`,
-                  O("Craziness", e.crazy, 1),
+                  FL_I18N.L("PETS_PLUS_GOOD_BOY").replace("boy", "m" === e.g ? "boy" : "girl"),
+                  FL_I18N.L("PETS_PLUS_YOUR_TRAINING_WORKED_SEEMS_TO", { NAME: e.name, HIS: r.his }),
+                  O(FL_I18N.L("RELATIONSHIPS_AND_CRAZINESS"), e.crazy, 1),
                 )
               );
             (e.crazy = t(e.crazy + rint(0, 3))),
               (e.rel = t(e.rel - rint(0, 3))),
-              say(`I tried to train my ${m(e)}, ${e.name}, but it didn't work.`),
-              q("Untrainable", `${e.name} ignored every single command.`, O("Craziness", e.crazy, 1));
+              say(FL_I18N.L("PETS_PLUS_I_TRIED_TO_TRAIN_MY", { M: m(e), NAME: e.name })),
+              q(FL_I18N.L("PETS_PLUS_UNTRAINABLE"), FL_I18N.L("PETS_PLUS_IGNORED_EVERY_SINGLE_COMMAND", { NAME: e.name }), O(FL_I18N.L("RELATIONSHIPS_AND_CRAZINESS"), e.crazy, 1));
           },
         ],
         [
-          `Reward ${r.him}`,
+          FL_I18N.L("LIFE_AND_REWARD", { HIM: r.him }),
           () => {
             G(e, rint(2, 6), rint(4, 9)),
               (e.habit = (e.habit || 0) + 2),
               (e.crazy = t(e.crazy + rint(1, 4))),
-              say(`I rewarded my ${m(e)}, ${e.name}, for misbehaving.`),
+              say(FL_I18N.L("PETS_PLUS_I_REWARDED_MY_FOR_MISBEHAVING", { M: m(e), NAME: e.name })),
               q(
-                "Positive reinforcement?",
-                `${e.name} loved the reward. ${r.He} will definitely do it again.`,
+                FL_I18N.L("PETS_PLUS_POSITIVE_REINFORCEMENT"),
+                FL_I18N.L("PETS_PLUS_LOVED_THE_REWARD_WILL_DEFINITELY", { NAME: e.name, HE: r.He }),
               );
           },
         ],
@@ -1515,20 +1515,20 @@
     const i = o(e) - o(a),
       s = Math.random() < (i >= 2 ? 0.85 : i >= 0 ? 0.75 : 0.45);
     return s && (a.health <= 35 || chance(i >= 2 ? 0.3 : i >= 1 ? 0.1 : 0.02))
-      ? (_(a, "killed", `Killed by ${e.name}`, { quiet: !0 }),
-        say(`My ${m(e)}, ${e.name}, killed my ${m(a)}, ${a.name}.`),
-        ee(e, `Your ${m(e)}, ${e.name}, attacked and killed your ${m(a)}, ${a.name}!`, "Pet Killer", !0))
+      ? (_(a, "killed", FL_I18N.L("PETS_PLUS_KILLED_BY", { NAME: e.name }), { quiet: !0 }),
+        say(FL_I18N.L("PETS_PLUS_MY_KILLED_MY", { M: m(e), NAME: e.name, M_2: m(a), NAME_2: a.name })),
+        ee(e, FL_I18N.L("PETS_PLUS_YOUR_ATTACKED_AND_KILLED_YOUR", { M: m(e), NAME: e.name, M_2: m(a), NAME_2: a.name }), FL_I18N.L("PETS_PLUS_PET_KILLER"), !0))
       : s
         ? ((a.health = t(a.health - rint(15, 35))),
           a.injuries.push({ age: state.age, by: e.name }),
           (a.rel = t(a.rel - 2)),
-          say(`My ${m(e)}, ${e.name}, attacked my ${m(a)}, ${a.name}, and injured ${N(a).him}.`),
-          ee(e, `${e.name} attacked ${a.name} and left ${N(a).him} injured.`, "Pet Fight"))
-        : (say(`My ${m(e)}, ${e.name}, and my ${m(a)}, ${a.name}, got into a scuffle.`),
+          say(FL_I18N.L("PETS_PLUS_MY_ATTACKED_MY_AND_INJURED", { M: m(e), NAME: e.name, M_2: m(a), NAME_2: a.name, HIM: N(a).him })),
+          ee(e, FL_I18N.L("PETS_PLUS_ATTACKED_AND_LEFT_INJURED", { NAME: e.name, NAME_2: a.name, HIM: N(a).him }), FL_I18N.L("PETS_PLUS_PET_FIGHT")))
+        : (say(FL_I18N.L("PETS_PLUS_MY_AND_MY_GOT_INTO", { M: m(e), NAME: e.name, M_2: m(a), NAME_2: a.name })),
           void ee(
             e,
-            `${e.name} and ${a.name} got into a noisy fight. Luckily, nobody was badly hurt.`,
-            "Pet Fight",
+            FL_I18N.L("PETS_PLUS_AND_GOT_INTO_A_NOISY", { NAME: e.name, NAME_2: a.name }),
+            FL_I18N.L("PETS_PLUS_PET_FIGHT"),
           ));
   }
   function ae(e, t) {
@@ -1537,8 +1537,8 @@
       (e.status = "missing"),
       (e.missingSince = state.age),
       A().push(e),
-      say(`My ${m(e)}, ${e.name}, ran away.`),
-      q("Missing", `${t}<br><br>${e.name} is missing!`);
+      say(FL_I18N.L("PETS_PLUS_MY_RAN_AWAY", { M: m(e), NAME: e.name })),
+      q(FL_I18N.L("SERIAL_KILLER_MISSING"), `${t}<br><br>${FL_I18N.L("PETS_PLUS_IS_MISSING", { NAME: e.name })}`);
   }
   function ie(e) {
     const a = state.age - e.missingSince,
@@ -1549,15 +1549,15 @@
           state.pets.push(e),
           (e.health = t(e.health - rint(0, 15))),
           say(a),
-          queuePopup(() => notice("Welcome home", a.replace(/^My /, "Your ").replace(/\bme\b/g, "you")));
+          queuePopup(() => notice(FL_I18N.L("PETS_PLUS_WELCOME_HOME"), a.replace(/^My /, "Your ").replace(/\bme\b/g, "you")));
       };
     if (i < 0.25)
-      return s(`My ${m(e)}, ${e.name}, came home on ${N(e).his} own after ${a} year${1 === a ? "" : "s"}.`);
-    if (i < 0.4) return s(`A stranger found my ${m(e)}, ${e.name}, and brought ${N(e).him} back to me.`);
+      return s(FL_I18N.L("PETS_PLUS_MY_CAME_HOME_ON_OWN", { M: m(e), NAME: e.name, HIS: N(e).his, A: a, VALUE: 1 === a ? "" : "s" }));
+    if (i < 0.4) return s(FL_I18N.L("PETS_PLUS_A_STRANGER_FOUND_MY_AND", { M: m(e), NAME: e.name, HIM: N(e).him }));
     if (i < 0.5) {
       const t = state.age >= 18 ? localPrice(rint(50, 200)) : 0;
       return (
-        (state.money = Math.max(0, state.money - t)), s(`Animal control returned my ${m(e)}, ${e.name}.`)
+        (state.money = Math.max(0, state.money - t)), s(FL_I18N.L("PETS_PLUS_ANIMAL_CONTROL_RETURNED_MY", { M: m(e), NAME: e.name }))
       );
     }
     a >= 5 &&
@@ -1565,32 +1565,32 @@
       (e.status = "lost"),
       (e.goneAt = state.age),
       D().push(e),
-      say(`I gave up hope of ever finding my ${m(e)}, ${e.name}.`));
+      say(FL_I18N.L("PETS_PLUS_I_GAVE_UP_HOPE_OF", { M: m(e), NAME: e.name })));
   }
   function se(a) {
     const i = uname(chance(0.5) ? "m" : "f");
     Y(a, {
       icon: "pets/ui-release.png",
-      title: "Found",
+      title: FL_I18N.L("MINING_AND_FOUND"),
       lead: z(pickR(e.family.returned), a, { familyMemberName: i }),
       buttons: [
         [
-          `Take ${N(a).him} back`,
+          FL_I18N.L("PETS_PLUS_TAKE_BACK", { HIM: N(a).him }),
           () => {
             D().splice(D().indexOf(a), 1),
               (a.status = "home"),
               (a.rel = t(a.rel + 10)),
               state.pets.push(a),
-              say(`A stranger returned my ${m(a)}, ${a.name}, whom I had released.`),
-              q("Reunited", `${a.name} is home again.`);
+              say(FL_I18N.L("PETS_PLUS_A_STRANGER_RETURNED_MY_WHOM", { M: m(a), NAME: a.name })),
+              q(FL_I18N.L("RELATIONSHIPS_AND_REUNITED"), FL_I18N.L("PETS_PLUS_IS_HOME_AGAIN", { NAME: a.name }));
           },
         ],
         [
-          `Let ${i} keep ${N(a).him}`,
+          FL_I18N.L("PETS_PLUS_LET_KEEP", { I: i, HIM: N(a).him }),
           () => {
-            (a.status = "adopted by a stranger"),
-              say(`I let a stranger keep my old ${m(a)}, ${a.name}.`),
-              q("New home", `${i} will take good care of ${a.name}.`);
+            (a.status = FL_I18N.L("PETS_PLUS_ADOPTED_BY_A_STRANGER")),
+              say(FL_I18N.L("PETS_PLUS_I_LET_A_STRANGER_KEEP", { M: m(a), NAME: a.name })),
+              q(FL_I18N.L("PETS_PLUS_NEW_HOME"), FL_I18N.L("PETS_PLUS_WILL_TAKE_GOOD_CARE_OF", { I: i, NAME: a.name }));
           },
         ],
       ],
@@ -1629,7 +1629,7 @@
         );
         (t.owner = "family"), (t.acquired = state.age), (t.rel = rint(50, 75)), state.pets.push(t);
         const a = z(pickR(e.family.familyPet), t, { familyMemberName: "Mother" === c.role ? "mom" : "dad" });
-        say(E(a.replace(/^Your /, "My "))), notice("New family pet", a);
+        say(E(a.replace(/^Your /, "My "))), notice(FL_I18N.L("PETS_PLUS_NEW_FAMILY_PET"), a);
       }),
       state.age >= 5 &&
         state.age <= 14 &&
@@ -1637,33 +1637,33 @@
         !n.some((e) => "player" === e.owner) &&
         h("beg", 0, () => {
           jCard({
-            tag: "Pets",
+            tag: FL_I18N.L("RELATIONSHIPS_AND_PETS"),
             iconSrc: "pets/ui-shelter.png",
-            title: "Pet Please",
-            lead: `${pickR(e.family.beg).replace("{familyMemberName}", "Mother" === c.role ? "mom" : "dad")}<br><br>Who will you ask?`,
+            title: FL_I18N.L("PETS_PLUS_PET_PLEASE"),
+            lead: `${pickR(e.family.beg).replace("{familyMemberName}", "Mother" === c.role ? "mom" : "dad")}<br><br>${FL_I18N.L("PETS_PLUS_WHO_WILL_YOU_ASK")}`,
             choices: [
               ...[s, r].filter(Boolean).map((t) => [
-                "Ask my " + ("Mother" === t.role ? "mom" : "dad"),
+                FL_I18N.L("PETS_PLUS_ASK_MY") + ("Mother" === t.role ? "mom" : "dad"),
                 () => {
                   const a = "Mother" === t.role ? "mom" : "dad",
                     i = profileOf(t, t.ageAtBirth + state.age);
                   if (chance(0.2 + t.rel / 250 + Math.min(0.2, moneyPct(i.money) / 400))) {
                     const t = re(
-                      petPool("ds").filter((e) => !["Fish"].includes(e.sp)),
+                      petPool("ds").filter((e) => ![FL_I18N.L("PETS_FISH")].includes(e.sp)),
                       "store",
                     );
                     (t.acquired = state.age), state.pets.push(t);
                     const i = z(pickR(e.family.yes), t, { familyMemberName: a });
                     return (
-                      say(E(i.replace(/^Your /, "My "))), notice("Best day ever", i, () => petNameCard(t), !0)
+                      say(E(i.replace(/^Your /, "My "))), notice(FL_I18N.L("PETS_PLUS_BEST_DAY_EVER"), i, () => petNameCard(t), !0)
                     );
                   }
                   (t.rel = clamp(t.rel - rint(0, 3))),
-                    say(`My ${a} said no to getting me a pet.`),
-                    notice("No pets", pickR(e.family.no).replace("{familyMemberName}", a), null, !0);
+                    say(FL_I18N.L("PETS_PLUS_MY_SAID_NO_TO_GETTING", { A: a })),
+                    notice(FL_I18N.L("PETS_PLUS_NO_PETS"), pickR(e.family.no).replace("{familyMemberName}", a), null, !0);
                 },
               ]),
-              ["Never mind", () => {}],
+              [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => {}],
             ],
           });
         });
@@ -1679,7 +1679,7 @@
             .replace(/that you own/, "that I own")
             .replace(/with you/, "with me"),
         ),
-          notice("Not under my roof", t);
+          notice(FL_I18N.L("PETS_PLUS_NOT_UNDER_MY_ROOF"), t);
       });
     const g = (state.lovers || []).find((e) => e.main);
     g &&
@@ -1691,7 +1691,7 @@
           petCount: n.length,
           he3: "f" === g.g ? "she" : "he",
         });
-        say(E(t.replace(/^Your /, "My "))), notice("Too many pets", t);
+        say(E(t.replace(/^Your /, "My "))), notice(FL_I18N.L("PETS_PLUS_TOO_MANY_PETS"), t);
       });
     const y = n.find((e) => l(e) >= 40);
     g &&
@@ -1701,7 +1701,7 @@
         const t = z(pickR(e.family.scared), y, {
           familyMemberName: `${loverTitle(g).toLowerCase()}, ${g.first},`,
         });
-        say(E(t.replace(/^Your /, "My "))), notice("Scaredy cat", t);
+        say(E(t.replace(/^Your /, "My "))), notice(FL_I18N.L("PETS_PLUS_SCAREDY_CAT"), t);
       });
     const f = a.find((e) => /brother|sister/.test(e.role) && !/^(ex-|step)/.test(e.role)),
       b = n.find((e) => ["dog", "cat"].includes(i(e)));
@@ -1710,7 +1710,7 @@
       h("sibling", 6, () => {
         b.rel = t(b.rel + 2);
         const a = z(pickR(e.family.sibling), b, { familyMemberName: `${f.role}, ${f.name},` });
-        say(E(a.replace(/^Your /, "My "))), notice("Best friends", a);
+        say(E(a.replace(/^Your /, "My "))), notice(FL_I18N.L("PETS_PLUS_BEST_FRIENDS"), a);
       });
     const $ =
       state.age >= 25 &&
@@ -1724,42 +1724,42 @@
           { familyMemberName: `${relLabel($)}, ${$.first},` },
         );
         jCard({
-          tag: "Pets",
+          tag: FL_I18N.L("RELATIONSHIPS_AND_PETS"),
           iconSrc: "pets/ui-dog.png",
-          title: "Puppy Please",
-          lead: `${t}<br><br>What will you do?`,
+          title: FL_I18N.L("PETS_PLUS_PUPPY_PLEASE"),
+          lead: `${t}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
           choices: [
             [
-              "Get a puppy",
+              FL_I18N.L("PETS_PLUS_GET_A_PUPPY"),
               () => {
                 const e = re(
                   petPool("d").filter((e) => "Dog" === e.sp),
                   "shelter",
                 );
                 if (((e.age = 0), (e.price = localPrice(rint(80, 300))), state.money < e.price))
-                  return notice("Not enough", "You can't afford a puppy right now.", null, !0);
+                  return notice(FL_I18N.L("JOBS_AND_NOT_ENOUGH"), FL_I18N.L("PETS_PLUS_YOU_CAN_T_AFFORD_A"), null, !0);
                 (state.money -= e.price),
                   (e.acquired = state.age),
                   state.pets.push(e),
                   ($.rel = clamp($.rel + rint(8, 15))),
                   renderStats(),
-                  say(`I got my ${relLabel($)}, ${$.first}, a puppy named ${e.name}.`),
+                  say(FL_I18N.L("PETS_PLUS_I_GOT_MY_A_PUPPY", { REL_LABEL: relLabel($), FIRST: $.first, NAME: e.name })),
                   notice(
-                    "Puppy love",
-                    `${$.first} is over the moon about ${e.name}!`,
+                    FL_I18N.L("PETS_PLUS_PUPPY_LOVE"),
+                    FL_I18N.L("PETS_PLUS_IS_OVER_THE_MOON_ABOUT", { FIRST: $.first, NAME: e.name }),
                     () => petNameCard(e),
                     !0,
                   );
               },
             ],
             [
-              "Say no",
+              FL_I18N.L("KID_EVENTS_SAY_NO_2"),
               () => {
                 ($.rel = clamp($.rel - rint(3, 8))),
-                  say(`I told my ${relLabel($)}, ${$.first}, that we can't get a puppy.`),
+                  say(FL_I18N.L("PETS_PLUS_I_TOLD_MY_THAT_WE", { REL_LABEL: relLabel($), FIRST: $.first })),
                   notice(
-                    "Heartbroken",
-                    `${$.first} sulked in ${"f" === $.g ? "her" : "his"} room all day.`,
+                    FL_I18N.L("SERIAL_CLUES_HEARTBROKEN"),
+                    FL_I18N.L("PETS_PLUS_SULKED_IN_ROOM_ALL_DAY", { FIRST: $.first, VALUE: "f" === $.g ? "her" : "his" }),
                     null,
                     !0,
                   );
@@ -1776,7 +1776,7 @@
       h("neglect", 5, () => {
         (v.happy = t(v.happy - rint(5, 15))), (v.health = t(v.health - rint(0, 6)));
         const a = z(pickR(e.family.neglect), v, { familyMemberName: `${k.role}, ${k.name},` });
-        say(E(a.replace(/^Your /, "My "))), notice("Hungry", a);
+        say(E(a.replace(/^Your /, "My "))), notice(FL_I18N.L("CRIME_AND_HUNGRY"), a);
       });
     const M = n.find(
         (e) =>
@@ -1789,7 +1789,7 @@
         o.push(() => {
           (M.lastMisbehave = state.age), (S.p.rel = clamp((S.p.rel ?? 50) - rint(4, 10)));
           const t = z(pickR(e.family.bitFam), M, { familyMemberName: `${S.role}, ${S.name}` });
-          say(`My ${m(M)}, ${M.name}, bit my ${S.role}, ${S.name}.`), ee(M, t, "Biting");
+          say(FL_I18N.L("PETS_PLUS_MY_BIT_MY", { M: m(M), NAME: M.name, ROLE: S.role, NAME_2: S.name })), ee(M, t, FL_I18N.L("PETS_PLUS_BITING"));
         }),
       state.age >= 6 &&
         state.age - (state.lastStray ?? -99) >= 10 &&
@@ -1804,12 +1804,12 @@
           const a = z(pickR(e.family.stray), t);
           Y(t, {
             icon: "pets/ui-shelter.png",
-            title: "Stray",
-            lead: `${a}<br><br>What will you do?`,
+            title: FL_I18N.L("PETS_PLUS_STRAY"),
+            lead: `${a}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
             bars: petBars(t),
             buttons: [
               [
-                `Take ${N(t).him} in`,
+                FL_I18N.L("PETS_PLUS_TAKE_IN", { HIM: N(t).him }),
                 () => {
                   (state.age < 15 && !state.parents.some((e) => !e.dead)) ||
                     ((t.acquired = state.age),
@@ -1818,28 +1818,28 @@
                     state.age < 15 && (t.owner = "family"),
                     state.pets.push(t),
                     say(
-                      `I took in a stray ${m(t)}${state.age < 15 ? " and my parents let me keep it" : ""}.`,
+                      FL_I18N.L("PETS_PLUS_I_TOOK_IN_A_STRAY", { M: m(t), VALUE: state.age < 15 ? " and my parents let me keep it" : "" }),
                     ),
                     notice(
-                      "New friend",
-                      `You took the stray ${m(t)} home.`,
+                      FL_I18N.L("ACTING_NEW_FRIEND"),
+                      FL_I18N.L("PETS_PLUS_YOU_TOOK_THE_STRAY_HOME", { M: m(t) }),
                       () => "player" === t.owner && petNameCard(t),
                       !0,
                     ));
                 },
               ],
               [
-                "Take it to the shelter",
+                FL_I18N.L("PETS_PLUS_TAKE_IT_TO_THE_SHELTER"),
                 () => {
-                  say(`I took a stray ${m(t)} to the animal shelter.`),
-                    notice("Good deed", `You dropped the stray ${m(t)} off at the animal shelter.`, null, !0);
+                  say(FL_I18N.L("PETS_PLUS_I_TOOK_A_STRAY_TO", { M: m(t) })),
+                    notice(FL_I18N.L("CRIME_AND_GOOD_DEED"), FL_I18N.L("PETS_PLUS_YOU_DROPPED_THE_STRAY_OFF", { M: m(t) }), null, !0);
                 },
               ],
               [
-                "Shoo it away",
+                FL_I18N.L("WORK_EVENTS_SHOO_IT_AWAY"),
                 () => {
-                  say(`I shooed away a stray ${m(t)}.`),
-                    notice("Shoo", `The stray ${m(t)} slunk away.`, null, !0);
+                  say(FL_I18N.L("PETS_PLUS_I_SHOOED_AWAY_A_STRAY", { M: m(t) })),
+                    notice(FL_I18N.L("PETS_PLUS_SHOO"), FL_I18N.L("PETS_PLUS_THE_STRAY_SLUNK_AWAY", { M: m(t) }), null, !0);
                 },
               ],
             ],
@@ -1851,19 +1851,19 @@
   function oe(a) {
     const i = R(a),
       s = "family" === a.owner && state.age < 18,
-      r = `${pickR(["Swank", "Happy Paws", "Sunny Side", "Furry Friends", "Pine Hill", "Oak Tree"])} Veterinary Clinic`;
+      r = FL_I18N.L("22B_NIGHTLIFE_VETERINARY_CLINIC", { PICK_R: pickR(["Swank", FL_I18N.L("22B_NIGHTLIFE_HAPPY_PAWS"), FL_I18N.L("22B_NIGHTLIFE_SUNNY_SIDE"), FL_I18N.L("22B_NIGHTLIFE_FURRY_FRIENDS"), FL_I18N.L("22B_NIGHTLIFE_PINE_HILL"), FL_I18N.L("22B_NIGHTLIFE_OAK_TREE")]) });
     Y(a, {
-      tag: "Veterinarian",
+      tag: FL_I18N.L("JOBS_VETERINARIAN"),
       icon: "pets/ui-vet.png",
       title: r,
-      lead: `Take your ${m(a)}, ${a.name}, to the local vet today!`,
-      rows: [["Consultation Fee", usd(i)]],
+      lead: FL_I18N.L("PETS_PLUS_TAKE_YOUR_TO_THE_LOCAL", { M: m(a), NAME: a.name }),
+      rows: [[FL_I18N.L("HEALTH_AND_CONSULTATION_FEE"), usd(i)]],
       buttons: [
         [
-          `Take ${N(a).him} to the vet`,
+          FL_I18N.L("PETS_PLUS_TAKE_TO_THE_VET", { HIM: N(a).him }),
           () => {
             if (!s) {
-              if (state.money < i) return q("Not enough", `You need ${usd(i)} to take ${a.name} to the vet.`);
+              if (state.money < i) return q(FL_I18N.L("JOBS_AND_NOT_ENOUGH"), FL_I18N.L("22B_NIGHTLIFE_YOU_NEED_TO_TAKE_TO", { USD: usd(i), NAME: a.name }));
               (state.money -= i), (a.spent += i);
             }
             a.vet.push({ age: state.age, fee: i }), screen.classList.remove("open"), renderStats();
@@ -1877,10 +1877,10 @@
             if (!r.length && !n.length)
               return (
                 (a.health = t(a.health + rint(0, 4))),
-                say(`I took my ${m(a)}, ${a.name}, to the vet for a checkup.`),
-                notice("Clean bill of health", B(e.vet.healthy, a), null, !0)
+                say(FL_I18N.L("PETS_PLUS_I_TOOK_MY_TO_THE", { M: m(a), NAME: a.name })),
+                notice(FL_I18N.L("22B_NIGHTLIFE_CLEAN_BILL_OF_HEALTH"), B(e.vet.healthy, a), null, !0)
               );
-            say(`I took my ${m(a)}, ${a.name}, to the vet.`);
+            say(FL_I18N.L("PETS_PLUS_I_TOOK_MY_TO_THE_2", { M: m(a), NAME: a.name }));
             const o = [
               ...r.map((e) => () => ce(a, e, o)),
               ...(n.length ? [() => notice("Hmm…", B(e.vet.unknown, a), c, !0)] : []),
@@ -1905,29 +1905,29 @@
       d = () => i.next(),
       h = B(e.vet.diagnosed, t, { diseaseName: o, he2: n }),
       p = [
-        ["Diagnosis", s.name],
-        ["Stage", P(a)],
-        ["Treatment Cost", c ? "Paid by your parents" : usd(l)],
+        [FL_I18N.L("HEALTH_AND_DIAGNOSIS"), s.name],
+        [FL_I18N.L("PETS_PLUS_STAGE"), P(a)],
+        [FL_I18N.L("PETS_PLUS_TREATMENT_COST"), c ? FL_I18N.L("PETS_PLUS_PAID_BY_YOUR_PARENTS") : usd(l)],
       ],
       u = () =>
         Y(t, {
           icon: "pets/ui-vet.png",
-          title: "Euthanasia",
+          title: FL_I18N.L("PETS_PLUS_EUTHANASIA"),
           lead: B(e.vet.euthanasia, t),
           buttons: [
             [
-              "Agree",
+              FL_I18N.L("MILEV_DELTA_AGREE"),
               () => {
-                _(t, "euthanasia", `${s.name} (euthanized)`), renderStats();
+                _(t, "euthanasia", FL_I18N.L("PETS_PLUS_EUTHANIZED", { NAME: s.name })), renderStats();
               },
             ],
             [
-              "Refuse",
+              FL_I18N.L("MILEV_GENERAL_REFUSE"),
               () => {
-                say(`I refused to have my ${m(t)}, ${t.name}, put down.`),
+                say(FL_I18N.L("PETS_PLUS_I_REFUSED_TO_HAVE_MY", { M: m(t), NAME: t.name })),
                   notice(
-                    "Not giving up",
-                    `You took ${t.name} home. You'll care for ${r.him} as long as you can.`,
+                    FL_I18N.L("PETS_PLUS_NOT_GIVING_UP"),
+                    FL_I18N.L("PETS_PLUS_YOU_TOOK_HOME_YOU_LL", { NAME: t.name, HIM: r.him }),
                     d,
                     !0,
                   );
@@ -1938,44 +1938,44 @@
     if (s.rabies)
       return Y(t, {
         icon: "pets/ui-vet.png",
-        title: "Rabies",
-        lead: `${h}<br><br>There is no treatment for symptomatic rabies.`,
+        title: FL_I18N.L("PETS_PLUS_RABIES"),
+        lead: `${h}<br><br>${FL_I18N.L("PETS_PLUS_THERE_IS_NO_TREATMENT_FOR")}`,
         rows: p.slice(0, 2),
-        buttons: [["Hear the vet out", u]],
+        buttons: [[FL_I18N.L("PETS_PLUS_HEAR_THE_VET_OUT"), u]],
       });
     if ("Terminal" === P(a) || (s.fatal && "Critical" === S(a) && s.cure < 0.25))
       return Y(t, {
         icon: "pets/ui-vet.png",
-        title: "Terminal",
+        title: FL_I18N.L("PETS_PLUS_TERMINAL"),
         lead: `${h}<br><br>${B(e.vet.terminal, t, { diseaseName: o })}`,
         rows: p.slice(0, 2),
         buttons: [
           [
-            "Continue caring for my pet",
+            FL_I18N.L("PETS_PLUS_CONTINUE_CARING_FOR_MY_PET"),
             () => {
               (a.managedTo = state.age),
                 (a.treatedAt = state.age),
-                say(`I chose to keep caring for my ${m(t)}, ${t.name}, through ${r.his} ${o}.`),
-                notice("Comfort care", `${t.name} will get the best care you can give ${r.him}.`, d, !0);
+                say(FL_I18N.L("PETS_PLUS_I_CHOSE_TO_KEEP_CARING", { M: m(t), NAME: t.name, HIS: r.his, O: o })),
+                notice(FL_I18N.L("PETS_PLUS_COMFORT_CARE"), FL_I18N.L("PETS_PLUS_WILL_GET_THE_BEST_CARE", { NAME: t.name, HIM: r.him }), d, !0);
             },
           ],
-          ["Consider euthanasia", u],
+          [FL_I18N.L("PETS_PLUS_CONSIDER_EUTHANASIA"), u],
         ],
       });
-    const g = "chronic" === s.kind || "incurable" === s.kind ? "Manage it" : `Treat ${r.him}`;
+    const g = "chronic" === s.kind || "incurable" === s.kind ? FL_I18N.L("PETS_PLUS_MANAGE_IT") : FL_I18N.L("PETS_PLUS_TREAT", { HIM: r.him });
     Y(t, {
       icon: "pets/ui-vet.png",
-      title: "Diagnosis",
+      title: FL_I18N.L("HEALTH_AND_DIAGNOSIS"),
       lead: h,
       rows: p,
       buttons: [
         [`${g}${c ? "" : ` (${usd(l)})`}`, () => le(t, a, l, c, d)],
         [
-          "Do nothing",
+          FL_I18N.L("KID_EVENTS_DO_NOTHING"),
           () => {
             (a.declined = state.age),
-              say(`I decided not to treat my ${m(t)}, ${t.name}'s ${o}.`),
-              notice("No treatment", `You took ${t.name} home without treatment.`, d, !0);
+              say(FL_I18N.L("PETS_PLUS_I_DECIDED_NOT_TO_TREAT", { M: m(t), NAME: t.name, O: o })),
+              notice(FL_I18N.L("PETS_PLUS_NO_TREATMENT"), FL_I18N.L("PETS_PLUS_YOU_TOOK_HOME_WITHOUT_TREATMENT", { NAME: t.name }), d, !0);
           },
         ],
       ],
@@ -1987,8 +1987,8 @@
       l = o.name.toLowerCase().replace(/fiv|felv|fip|ppid/gi, (e) => e.toUpperCase());
     if (i.treatedAt === state.age)
       return notice(
-        "Already treated",
-        `${a.name} is still on ${c.his} treatment from earlier this year. The vet wants to wait and see.`,
+        FL_I18N.L("PETS_PLUS_ALREADY_TREATED"),
+        FL_I18N.L("PETS_PLUS_IS_STILL_ON_TREATMENT_FROM", { NAME: a.name, HIS: c.his }),
         n,
         !0,
       );
@@ -1996,8 +1996,8 @@
       if (state.money < s)
         return (
           (i.declined = state.age),
-          say(`I couldn't afford treatment for my ${m(a)}, ${a.name}.`),
-          notice("Flat broke", B(e.vet.broke, a, { treatmentCost: usd(s), diseaseName: l }), n, !0)
+          say(FL_I18N.L("PETS_PLUS_I_COULDN_T_AFFORD_TREATMENT", { M: m(a), NAME: a.name })),
+          notice(FL_I18N.L("HOUSING_CARS_FLAT_BROKE"), B(e.vet.broke, a, { treatmentCost: usd(s), diseaseName: l }), n, !0)
         );
       (state.money -= s), (a.spent += s), renderStats();
     }
@@ -2014,11 +2014,11 @@
         ? ((i.managedTo = state.age + 1),
           (i.prog = Math.max(15, i.prog - rint(5, 15))),
           (a.health = t(a.health + rint(4, 10))),
-          g(`My ${m(a)}, ${a.name}, started long-term treatment for ${l}.`, "managed"),
-          notice("Under control", B(e.vet.managed, a, { diseaseName: l }), n, !0))
-        : (g(`Treatment for my ${m(a)}, ${a.name}'s ${l} didn't help.`, "failed"),
+          g(FL_I18N.L("PETS_PLUS_MY_STARTED_LONG_TERM_TREATMENT", { M: m(a), NAME: a.name, L: l }), "managed"),
+          notice(FL_I18N.L("PETS_PLUS_UNDER_CONTROL"), B(e.vet.managed, a, { diseaseName: l }), n, !0))
+        : (g(FL_I18N.L("PETS_PLUS_TREATMENT_FOR_MY_S_DIDN", { M: m(a), NAME: a.name, L: l }), "failed"),
           notice(
-            "No improvement",
+            FL_I18N.L("HEALTH_AND_NO_IMPROVEMENT"),
             B(e.vet.fail, a, { diseaseName: l, he2: chance(0.5) ? "he" : "she" }),
             n,
             !0,
@@ -2028,32 +2028,32 @@
           ? ((i.remission = !0),
             (i.prog = 20),
             (a.health = t(a.health + rint(8, 18))),
-            g(`My ${m(a)}, ${a.name}'s ${l} went into remission after treatment.`, "remission"),
+            g(FL_I18N.L("PETS_PLUS_MY_S_WENT_INTO_REMISSION", { M: m(a), NAME: a.name, L: l }), "remission"),
             notice(
-              "Remission",
+              FL_I18N.L("PETS_PLUS_REMISSION"),
               B(e.progress.remission, a, { diseaseName: l }).replace(/^My /, "Your "),
               n,
               !0,
             ))
           : u
             ? ((i.prog = Math.max(20, i.prog - rint(10, 25))),
-              g(`Treatment slowed my ${m(a)}, ${a.name}'s ${l}.`, "partial"),
-              notice("Some progress", B(e.vet.partial, a, { diseaseName: l }), n, !0))
-            : (g(`Treatment for my ${m(a)}, ${a.name}'s ${l} failed.`, "failed"),
-              notice("Treatment failed", B(e.vet.fail, a, { diseaseName: l, he2: "they" }), n, !0))
+              g(FL_I18N.L("PETS_PLUS_TREATMENT_SLOWED_MY_S", { M: m(a), NAME: a.name, L: l }), "partial"),
+              notice(FL_I18N.L("PETS_PLUS_SOME_PROGRESS"), B(e.vet.partial, a, { diseaseName: l }), n, !0))
+            : (g(FL_I18N.L("PETS_PLUS_TREATMENT_FOR_MY_S_FAILED", { M: m(a), NAME: a.name, L: l }), "failed"),
+              notice(FL_I18N.L("HEALTH_AND_TREATMENT_FAILED"), B(e.vet.fail, a, { diseaseName: l, he2: "they" }), n, !0))
         : p
           ? ((i.recovering = !0),
             (a.health = t(a.health + rint(8, 20))),
-            g(`The vet treated my ${m(a)}, ${a.name}'s ${l}.`, "cured"),
-            notice("On the mend", B(e.vet.success, a, { diseaseName: l }), n, !0))
+            g(FL_I18N.L("PETS_PLUS_THE_VET_TREATED_MY_S", { M: m(a), NAME: a.name, L: l }), "cured"),
+            notice(FL_I18N.L("22B_NIGHTLIFE_ON_THE_MEND"), B(e.vet.success, a, { diseaseName: l }), n, !0))
           : u
             ? ((i.prog = Math.max(10, i.prog - rint(15, 30))),
               (a.health = t(a.health + rint(2, 8))),
-              g(`Treatment improved my ${m(a)}, ${a.name}'s ${l}.`, "partial"),
-              notice("Improving", B(e.vet.partial, a, { diseaseName: l }), n, !0))
-            : (g(`Treatment for my ${m(a)}, ${a.name}'s ${l} didn't work.`, "failed"),
+              g(FL_I18N.L("PETS_PLUS_TREATMENT_IMPROVED_MY_S", { M: m(a), NAME: a.name, L: l }), "partial"),
+              notice(FL_I18N.L("PETS_PLUS_IMPROVING"), B(e.vet.partial, a, { diseaseName: l }), n, !0))
+            : (g(FL_I18N.L("PETS_PLUS_TREATMENT_FOR_MY_S_DIDN_2", { M: m(a), NAME: a.name, L: l }), "failed"),
               void notice(
-                "Still sick",
+                FL_I18N.L("PETS_PLUS_STILL_SICK"),
                 B(e.vet.fail, a, { diseaseName: l, he2: chance(0.5) ? "he" : "she" }),
                 n,
                 !0,
@@ -2065,7 +2065,7 @@
     const a = N(t),
       i = "family" === t.owner;
     (sTitle.textContent = (
-      "Dog" === t.species || "Cat" === t.species ? t.species : "Horse" === t.species ? "Horse" : "Pet"
+      "Dog" === t.species || "Cat" === t.species ? t.species : "Horse" === t.species ? FL_I18N.L("FERTILITY_AND_HORSE") : FL_I18N.L("KID_EVENTS_PET")
     ).toUpperCase()),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
@@ -2073,24 +2073,24 @@
     const s = (e, t, a, i, s = !0) =>
       `<div class="row sm${s ? "" : " dis"}"${s ? ` data-pa="${e}"` : ""}><img src="${t.includes("/") ? t : `pets/ui-${t}.png`}"><div class="t"><b>${a}</b><span>${i}</span></div>${s ? DOTS : ""}</div>`;
     (sList.innerHTML =
-      `<div class="row sm" data-pa="prof"><img src="${petSprite(t)}"><div class="t"><b>${t.name} <em>(Age ${t.age}${i ? ", Family Pet" : ""})</em></b>${relBar(t.rel)}</div>${DOTS}</div><div class="sec">Activities</div>` +
-      (((e) => ["Dog", "Cat", "Big Cat", "Primate", "Horse", "Zebra", "Llama"].includes(e.species))(t)
-        ? s("bathe", "bathe", "Bathe", `Give ${a.him} a bath`)
+      `<div class="row sm" data-pa="prof"><img src="${petSprite(t)}"><div class="t"><b>${t.name} <em>(Age ${t.age}${i ? FL_I18N.L("PETS_PLUS_FAMILY_PET") : ""})</em></b>${relBar(t.rel)}</div>${DOTS}</div><div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
+      (((e) => [FL_I18N.L("PETS_DOG"), FL_I18N.L("PETS_CAT"), FL_I18N.L("PETS_BIG_CAT"), FL_I18N.L("PETS_PRIMATE"), FL_I18N.L("FERTILITY_AND_HORSE"), FL_I18N.L("PETS_ZEBRA"), FL_I18N.L("PETS_PLUS_LLAMA")].includes(e.species))(t)
+        ? s("bathe", "bathe", FL_I18N.L("22B_NIGHTLIFE_BATHE"), FL_I18N.L("PETS_PLUS_GIVE_A_BATH", { HIM: a.him }))
         : "") +
-      s("records", "emoji/1f4cb.png", "Medical Records", `${t.name}'s health history`) +
-      s("release", "release", "Release", `Release ${a.him} into the wild`, !i) +
-      (i ? "" : s("rename", "name", "Rename", `Give ${a.him} a new name`)) +
+      s("records", "emoji/1f4cb.png", FL_I18N.L("PETS_PLUS_MEDICAL_RECORDS"), FL_I18N.L("PETS_PLUS_S_HEALTH_HISTORY", { NAME: t.name })) +
+      s("release", "release", FL_I18N.L("22B_NIGHTLIFE_RELEASE"), FL_I18N.L("PETS_PLUS_RELEASE_INTO_THE_WILD", { HIM: a.him }), !i) +
+      (i ? "" : s("rename", "name", FL_I18N.L("COUNTERFEIT_RENAME"), FL_I18N.L("PETS_PLUS_GIVE_A_NEW_NAME", { HIM: a.him }))) +
       ("shelter" !== t.from || i
         ? ""
-        : s("return", "shelter", "Return to Shelter", `Take ${a.him} back to the shelter`)) +
-      (((e) => ["Horse", "Zebra", "Llama"].includes(e.species) && state.age >= 6)(t)
-        ? s("ride", "emoji/1f3c7.png", "Ride", `Go for a ride on ${a.him}`)
+        : s("return", "shelter", FL_I18N.L("PETS_PLUS_RETURN_TO_SHELTER"), FL_I18N.L("PETS_PLUS_TAKE_BACK_TO_THE_SHELTER", { HIM: a.him }))) +
+      (((e) => [FL_I18N.L("FERTILITY_AND_HORSE"), FL_I18N.L("PETS_ZEBRA"), FL_I18N.L("PETS_PLUS_LLAMA")].includes(e.species) && state.age >= 6)(t)
+        ? s("ride", "emoji/1f3c7.png", FL_I18N.L("BIKES_RIDE"), FL_I18N.L("PETS_PLUS_GO_FOR_A_RIDE_ON", { HIM: a.him }))
         : "") +
-      s("sell", "sell", "Sell", i ? "Family pets can't be sold" : `Sell ${a.him}`, !i) +
-      s("time", "time", "Spend Time", `Spend time with ${a.him}`) +
-      s("treat", "treat", "Treat", `Give ${a.him} a treat`) +
-      s("vet", "vet", "Veterinarian", `Take ${a.him} to the vet`) +
-      (p(t) ? s("walk", "walk", "Walk", `Take ${a.him} on a walk`) : "")),
+      s("sell", "sell", FL_I18N.L("HOUSING_CARS_SELL"), i ? FL_I18N.L("PETS_PLUS_FAMILY_PETS_CAN_T_BE") : FL_I18N.L("PETS_PLUS_SELL", { HIM: a.him }), !i) +
+      s("time", "time", FL_I18N.L("WAR_AND_SPEND_TIME"), FL_I18N.L("PETS_PLUS_SPEND_TIME_WITH", { HIM: a.him })) +
+      s("treat", "treat", FL_I18N.L("22B_NIGHTLIFE_TREAT"), FL_I18N.L("PETS_PLUS_GIVE_A_TREAT", { HIM: a.him })) +
+      s("vet", "vet", FL_I18N.L("JOBS_VETERINARIAN"), FL_I18N.L("PETS_PLUS_TAKE_TO_THE_VET", { HIM: a.him })) +
+      (p(t) ? s("walk", "walk", FL_I18N.L("22B_NIGHTLIFE_WALK"), FL_I18N.L("PETS_PLUS_TAKE_ON_A_WALK", { HIM: a.him })) : "")),
       (sList.scrollTop = 0),
       sList.querySelectorAll("[data-pa]").forEach(
         (e) =>
@@ -2107,23 +2107,23 @@
       records(e) {
         const t = e.diseases
             .filter((e) => e.known || e.suspected)
-            .map((e) => [e.suspected && !e.known ? "Unknown illness" : w[e.id].name, P(e)]),
+            .map((e) => [e.suspected && !e.known ? FL_I18N.L("PETS_PLUS_UNKNOWN_ILLNESS") : w[e.id].name, P(e)]),
           a = e.medHist
             .filter((e) => e.end)
             .map((e) => [
               w[e.id] ? w[e.id].name : e.id,
-              "recovered" === e.end ? `Recovered (age ${e.to})` : e.end,
+              "recovered" === e.end ? FL_I18N.L("PETS_PLUS_RECOVERED_AGE", { TO: e.to }) : e.end,
             ]);
         Y(e, {
           icon: "emoji/1f4cb.png",
-          title: "Medical Records",
-          lead: t.length ? "" : `${e.name} has no known health conditions.`,
+          title: FL_I18N.L("PETS_PLUS_MEDICAL_RECORDS"),
+          lead: t.length ? "" : FL_I18N.L("PETS_PLUS_HAS_NO_KNOWN_HEALTH_CONDITIONS", { NAME: e.name }),
           rows: [
             ...t,
             ...a.slice(-4),
-            ["Vet Visits", e.vet.length],
-            ["Medical Expenses", usd(e.spent)],
-            ["Injuries", e.injuries.length],
+            [FL_I18N.L("PETS_PLUS_VET_VISITS"), e.vet.length],
+            [FL_I18N.L("PETS_PLUS_MEDICAL_EXPENSES"), usd(e.spent)],
+            [FL_I18N.L("CRIME_AND_INJURIES"), e.injuries.length],
           ],
           ok: !0,
         });
@@ -2138,8 +2138,8 @@
             0.3 * a.rel +
             0.2 * a.happy -
             0.6 * a.crazy -
-            (y(a, "Anxious") || y(a, "Fearful") ? 20 : 0) +
-            (y(a, "Affectionate") ? 10 : 0) -
+            (y(a, FL_I18N.L("PETS_PLUS_ANXIOUS")) || y(a, FL_I18N.L("PETS_PLUS_FEARFUL")) ? 20 : 0) +
+            (y(a, FL_I18N.L("PETS_PLUS_AFFECTIONATE")) ? 10 : 0) -
             (me(a) ? 10 : 0) -
             l(a) / 3 +
             rint(-20, 20);
@@ -2158,12 +2158,12 @@
                   V(a),
                   W(a, 0.15)),
           say(
-            `I gave my ${m(a)}, ${a.name}, a bath.${"bite" === r ? ` ${i.He} attacked me.` : "escape" === r ? ` ${i.He} escaped halfway through.` : ""}`,
+            FL_I18N.L("PETS_PLUS_I_GAVE_MY_A_BATH", { M: m(a), NAME: a.name, VALUE: "bite" === r ? ` ${i.He} attacked me.` : "escape" === r ? ` ${i.He} escaped halfway through.` : "" }),
           ),
           q(
-            "bite" === r ? "Ouch!" : "good" === r ? "That's better" : "Bath time",
+            "bite" === r ? FL_I18N.L("22B_NIGHTLIFE_OUCH") : "good" === r ? FL_I18N.L("22B_NIGHTLIFE_THAT_S_BETTER") : FL_I18N.L("PETS_PLUS_BATH_TIME"),
             n,
-            O(`${i.His} Appreciation`, t(s)),
+            O(FL_I18N.L("LIFE_AND_APPRECIATION", { HIS: i.His }), t(s)),
           );
       },
       walk(a) {
@@ -2177,26 +2177,26 @@
             "a squirrel",
             "a pigeon",
             "a cat",
-            "a golden retriever",
+            FL_I18N.L("VAMPIRE_A_GOLDEN_RETRIEVER"),
             "a rabbit",
             "a duck",
             "a poodle",
             "a goose",
           ]),
           c = pickR([
-            "an old tennis ball",
-            "a dead bird",
-            "a chicken bone",
-            "a lost wallet",
-            "a rusty key",
+            FL_I18N.L("PETS_PLUS_AN_OLD_TENNIS_BALL"),
+            FL_I18N.L("PETS_PLUS_A_DEAD_BIRD"),
+            FL_I18N.L("PETS_PLUS_A_CHICKEN_BONE"),
+            FL_I18N.L("PETS_PLUS_A_LOST_WALLET"),
+            FL_I18N.L("PETS_PLUS_A_RUSTY_KEY"),
             "a frisbee",
-            "a single shoe",
+            FL_I18N.L("PETS_PLUS_A_SINGLE_SHOE"),
           ]),
           l = Math.random(),
           d =
             (s || r || me(a)) && l < 0.45
               ? "tired"
-              : y(a, "Lazy") && l < 0.2
+              : y(a, FL_I18N.L("CEMETERY_LAZY")) && l < 0.2
                 ? "refuse"
                 : a.aggr > 60 && l < 0.12
                   ? "attack"
@@ -2213,14 +2213,14 @@
                             : "good",
           h = B(e.walk[d], a, { place: n, animal: o, object: c });
         if (((a.walkedAt = state.age), "escape" === d))
-          return say(`My ${m(a)}, ${a.name}, escaped during a walk.`), ae(a, h);
+          return say(FL_I18N.L("PETS_PLUS_MY_ESCAPED_DURING_A_WALK", { M: m(a), NAME: a.name })), ae(a, h);
         if ("attack" === d) {
           G(a, 0, rint(0, 3));
           const e = localPrice(rint(100, 600));
           return (
             (state.money = Math.max(0, state.money - e)),
-            say(`My ${m(a)}, ${a.name}, attacked another animal during our walk.`),
-            ee(a, h, "Attack")
+            say(FL_I18N.L("PETS_PLUS_MY_ATTACKED_ANOTHER_ANIMAL_DURING", { M: m(a), NAME: a.name })),
+            ee(a, h, FL_I18N.L("CRIME_AND_ATTACK_2"))
           );
         }
         "good" === d || "meet" === d || "find" === d
@@ -2230,13 +2230,13 @@
           : "tired" === d
             ? (G(a, rint(1, 3), -rint(0, 3)), (a.health = t(a.health - rint(0, 3))))
             : G(a, rint(0, 3), rint(0, 4)),
-          say(`I took my ${m(a)}, ${a.name}, for a walk through ${n}.`);
+          say(FL_I18N.L("PETS_PLUS_I_TOOK_MY_FOR_A", { M: m(a), NAME: a.name, N: n }));
         const p = rint(40, 100),
           u = "tired" === d ? rint(10, 45) : rint(55, 100);
         q(
-          "good" === d ? "We both needed it" : "tired" === d ? "Slowing down" : "Walkies",
+          "good" === d ? FL_I18N.L("22B_NIGHTLIFE_WE_BOTH_NEEDED_IT") : "tired" === d ? FL_I18N.L("PETS_PLUS_SLOWING_DOWN") : FL_I18N.L("PETS_PLUS_WALKIES"),
           h,
-          `<div class="ev-bars nb"><b>Your Enjoyment</b><i><u style="width:${p}%;background:${barCol(p)}"></u></i><b>${i.His} Enjoyment</b><i><u style="width:${u}%;background:${barCol(u)}"></u></i></div>`,
+          `<div class="ev-bars nb"><b>${FL_I18N.L("RELATIONSHIPS_AND_YOUR_ENJOYMENT")}</b><i><u style="width:${p}%;background:${barCol(p)}"></u></i><b>${FL_I18N.L("PETS_PLUS_ENJOYMENT", { HIS: i.His })}</b><i><u style="width:${u}%;background:${barCol(u)}"></u></i></div>`,
         );
       },
       ride(t) {
@@ -2245,9 +2245,9 @@
             0.3 * t.rel -
             0.5 * t.crazy -
             (me(t) ? 20 : 0) +
-            (y(t, "Stubborn") ? -15 : 0) +
+            (y(t, FL_I18N.L("LIFE_AND_STUBBORN")) ? -15 : 0) +
             rint(-25, 25),
-          i = pickR(["the countryside", "a forest trail", "the beach", "the ranch", "a mountain path"]),
+          i = pickR([FL_I18N.L("PETS_PLUS_THE_COUNTRYSIDE"), FL_I18N.L("PETS_PLUS_A_FOREST_TRAIL"), FL_I18N.L("RELATIONSHIPS_AND_THE_BEACH"), FL_I18N.L("PETS_PLUS_THE_RANCH"), FL_I18N.L("PETS_PLUS_A_MOUNTAIN_PATH")]),
           s = a > 45 ? "good" : a > 20 ? "refuse" : "fall",
           r = B(e.ride[s], t, { place: i });
         "good" === s
@@ -2256,9 +2256,9 @@
             ? G(t, -rint(0, 3), 0)
             : (j(rint(5, 18)), G(t, -rint(2, 5), 0)),
           say(
-            `I went for a ride on my ${m(t)}, ${t.name}.${"fall" === s ? ` ${N(t).He} threw me off.` : ""}`,
+            FL_I18N.L("PETS_PLUS_I_WENT_FOR_A_RIDE", { M: m(t), NAME: t.name, VALUE: "fall" === s ? ` ${N(t).He} threw me off.` : "" }),
           ),
-          q("good" === s ? "Giddy up" : "fall" === s ? "Thrown off" : "Not today", r);
+          q("good" === s ? FL_I18N.L("PETS_PLUS_GIDDY_UP") : "fall" === s ? FL_I18N.L("PETS_PLUS_THROWN_OFF") : FL_I18N.L("LIFE_AND_NOT_TODAY"), r);
       },
       time(t) {
         const a = Math.random(),
@@ -2273,33 +2273,33 @@
               : null,
           r = s
             ? null
-            : (y(t, "Independent") && a < 0.25) || a < 0.08
+            : (y(t, FL_I18N.L("PETS_PLUS_INDEPENDENT")) && a < 0.25) || a < 0.08
               ? "ignore"
-              : (t.age / t.lifeSpan > 0.8 || y(t, "Lazy")) && a < 0.3
+              : (t.age / t.lifeSpan > 0.8 || y(t, FL_I18N.L("CEMETERY_LAZY"))) && a < 0.3
                 ? "sleep"
-                : (t.aggr > 65 || y(t, "Aggressive")) && a < 0.3
+                : (t.aggr > 65 || y(t, FL_I18N.L("INVEST_AGGRESSIVE"))) && a < 0.3
                   ? "agitated"
                   : null,
           n = s
-            ? `You spent time with ${t.name}, but something seems off.<br><br>${s}`
-            : B(r ? e.time[r] : e.time[d[i(t)] || "Exotic"], t);
+            ? `${FL_I18N.L("PETS_PLUS_YOU_SPENT_TIME_WITH_BUT", { NAME: t.name })}<br><br>${s}`
+            : B(r ? e.time[r] : e.time[d[i(t)] || FL_I18N.L("PETS_PLUS_EXOTIC")], t);
         "ignore" === r
           ? G(t, rint(0, 2), 0)
           : "agitated" === r
             ? (G(t, -rint(1, 4), -rint(0, 3)), chance(0.3) && (j(rint(1, 6)), V(t)))
             : (G(t, rint(5, 12), rint(4, 10)), fx({ Happiness: 3 }, "")),
           u(t) && W(t, 0.06),
-          say(`I spent time with my ${m(t)}, ${t.name}.`),
+          say(FL_I18N.L("PETS_PLUS_I_SPENT_TIME_WITH_MY", { M: m(t), NAME: t.name })),
           q(petRelTitle(t), n);
       },
       treat(t) {
         const a = N(t),
           s = ((e) =>
             "Snake" === e.species
-              ? "a frozen mouse"
+              ? FL_I18N.L("22B_NIGHTLIFE_A_FROZEN_MOUSE")
               : "Turtle" === e.species
                 ? "a strawberry"
-                : pickR(h[i(e)] || ["a tasty snack"]))(t),
+                : pickR(h[i(e)] || [FL_I18N.L("22B_NIGHTLIFE_A_TASTY_SNACK")]))(t),
           r = t.diseases.some((e) => w[e.id].sym.includes("appetite") && "Incubating" !== S(e)),
           n = Math.random(),
           o = r ? "sick" : n < 0.6 - t.crazy / 400 ? "good" : n < 0.85 ? "neutral" : "bad",
@@ -2310,38 +2310,38 @@
           : "neutral" === o
             ? G(t, rint(1, 4), rint(1, 3))
             : "bad" === o && (G(t, rint(-2, 2), 0), /nipped|growled/.test(c) && j(rint(0, 2))),
-          say(`I gave my ${m(t)}, ${t.name}, ${s}.`),
-          q("Just for you", c, O(`${a.His} Appreciation`, l));
+          say(FL_I18N.L("PETS_PLUS_I_GAVE_MY", { M: m(t), NAME: t.name, S: s })),
+          q(FL_I18N.L("22B_NIGHTLIFE_JUST_FOR_YOU"), c, O(FL_I18N.L("LIFE_AND_APPRECIATION", { HIS: a.His }), l));
       },
       vet: (e) => oe(e),
       release: (e) =>
         iosConfirm(
-          "Confirm",
-          `Are you sure you want to release your ${m(e)}, ${e.name}, into the wild?`,
+          FL_I18N.L("JOBS_AND_CONFIRM"),
+          FL_I18N.L("PETS_PLUS_ARE_YOU_SURE_YOU_WANT", { M: m(e), NAME: e.name }),
           () => {
             const t = state.pets.indexOf(e);
             t >= 0 && state.pets.splice(t, 1),
               (e.status = "released"),
               (e.goneAt = state.age),
               D().push(e),
-              say(`I released my ${m(e)}, ${e.name}, into the wild.`),
-              q("Be free", `You released ${e.name} into the wild.`);
+              say(FL_I18N.L("PETS_PLUS_I_RELEASED_MY_INTO_THE", { M: m(e), NAME: e.name })),
+              q(FL_I18N.L("PETS_PLUS_BE_FREE"), FL_I18N.L("PETS_PLUS_YOU_RELEASED_INTO_THE_WILD", { NAME: e.name }));
           },
         ),
       return: (e) =>
-        iosConfirm("Confirm", `Are you sure you want to return ${e.name} to the animal shelter?`, () => {
+        iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), FL_I18N.L("PETS_PLUS_ARE_YOU_SURE_YOU_WANT_2", { NAME: e.name }), () => {
           const t = state.pets.indexOf(e);
           t >= 0 && state.pets.splice(t, 1),
             (e.status = "returned"),
             (e.goneAt = state.age),
             D().push(e),
             (state.shelterReturned = state.age),
-            say(`I returned my ${m(e)}, ${e.name}, to the animal shelter.`),
-            q("Goodbye", `You returned ${e.name} to the animal shelter.`);
+            say(FL_I18N.L("PETS_PLUS_I_RETURNED_MY_TO_THE", { M: m(e), NAME: e.name })),
+            q(FL_I18N.L("RELATIONSHIPS_AND_GOODBYE"), FL_I18N.L("PETS_PLUS_YOU_RETURNED_TO_THE_ANIMAL", { NAME: e.name }));
         }),
       sell(e) {
         if ("family" === e.owner)
-          return q("Not yours", `${e.name} belongs to the whole family. You can't sell ${N(e).him}.`);
+          return q(FL_I18N.L("PETS_PLUS_NOT_YOURS"), FL_I18N.L("PETS_PLUS_BELONGS_TO_THE_WHOLE_FAMILY", { NAME: e.name, HIM: N(e).him }));
         const t = N(e),
           a = e.age / e.lifeSpan,
           i = e.diseases.some((e) => e.known && !e.recovering),
@@ -2359,7 +2359,7 @@
             "skater",
             "nurse",
             "retiree",
-            "college student",
+            FL_I18N.L("JOBS_AND_COLLEGE_STUDENT"),
             "chef",
             "farmer",
             "teacher",
@@ -2368,11 +2368,11 @@
           n = uname(chance(0.5) ? "m" : "f");
         Y(e, {
           icon: "pets/ui-offer.png",
-          title: "Offer",
-          lead: `A ${r} named ${n} responds to your ad and offers to give you ${usd(s)} for your ${m(e)}, ${e.name}.<br><br>What will you do?`,
+          title: FL_I18N.L("WAR_AND_OFFER"),
+          lead: `${FL_I18N.L("PETS_PLUS_A_NAMED_RESPONDS_TO_YOUR", { R: r, N: n, USD: usd(s), M: m(e), NAME: e.name })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
           buttons: [
             [
-              `Sell ${t.him}`,
+              FL_I18N.L("PETS_PLUS_SELL", { HIM: t.him }),
               () => {
                 const t = state.pets.indexOf(e);
                 t >= 0 && state.pets.splice(t, 1),
@@ -2380,11 +2380,11 @@
                   (e.goneAt = state.age),
                   D().push(e),
                   (state.money += s),
-                  say(`I sold my ${m(e)}, ${e.name}, to a ${r} named ${n} for ${usd(s)}.`),
-                  q("Sold", `You sold ${e.name} to a ${r} named ${n} for ${usd(s)}.`);
+                  say(FL_I18N.L("PETS_PLUS_I_SOLD_MY_TO_A", { M: m(e), NAME: e.name, R: r, N: n, USD: usd(s) })),
+                  q(FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"), FL_I18N.L("PETS_PLUS_YOU_SOLD_TO_A_NAMED", { NAME: e.name, R: r, N: n, USD: usd(s) }));
               },
             ],
-            ["Never mind", () => say(`I decided not to sell my ${m(e)}, ${e.name}.`)],
+            [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => say(FL_I18N.L("PETS_PLUS_I_DECIDED_NOT_TO_SELL", { M: m(e), NAME: e.name }))],
           ],
         });
       },
@@ -2394,17 +2394,18 @@
     const t = e.diseases.filter((e) => e.known).map((e) => `${w[e.id].name} (${P(e)})`);
     petCard(
       petHead(e) +
-        `<h4><img src="act/profile.png"><span>Profile</span></h4>\n      <table><tbody>${[
-          ["Name", e.name],
-          ["Species", e.species],
-          ["Type", e.breed],
-          ["Gender", "m" === e.g ? "Male" : "Female"],
-          ["Age", e.age ? `${e.age} Year${e.age > 1 ? "s" : ""}` : petAgeLabel(e)],
-          ["Owner", "family" === e.owner ? "Family pet" : "You"],
-          ["Status", "Lives with you"],
-          ["Personality", e.traits.join(", ")],
-          ["Conditions", t.length ? t.join(", ") : "None known"],
-          ["Monthly Expense", usd(e.expense)],
+        `<h4><img src="act/profile.png"><span>${FL_I18N.L("WAR_AND_PROFILE")}</span></h4>
+      <table><tbody>${[
+          [FL_I18N.L("WAR_AND_NAME"), e.name],
+          [FL_I18N.L("MENUS_AND_SPECIES"), e.species],
+          [FL_I18N.L("MINING_AND_TYPE"), e.breed],
+          [FL_I18N.L("WAR_AND_GENDER_2"), "m" === e.g ? FL_I18N.L("WAR_AND_MALE") : FL_I18N.L("WAR_AND_FEMALE")],
+          [FL_I18N.L("GAME_HTML_AGE"), e.age ? FL_I18N.L("HOUSING_CARS_YEAR", { AGE: e.age, VALUE: e.age > 1 ? "s" : "" }) : petAgeLabel(e)],
+          [FL_I18N.L("ACCOUNT_SECURITY_OWNER"), "family" === e.owner ? FL_I18N.L("PETS_PLUS_FAMILY_PET_2") : FL_I18N.L("JOBS_AND_YOU")],
+          [FL_I18N.L("MONEY_AND_STATUS_2"), FL_I18N.L("RELATIONSHIPS_AND_LIVES_WITH_YOU")],
+          [FL_I18N.L("FAMILY_TREE_PERSONALITY"), e.traits.join(", ")],
+          [FL_I18N.L("ACCOUNT_MARKET_CONDITIONS"), t.length ? t.join(", ") : FL_I18N.L("PETS_PLUS_NONE_KNOWN")],
+          [FL_I18N.L("HOUSING_CARS_MONTHLY_EXPENSE"), usd(e.expense)],
         ]
           .map(([e, t]) => `<tr><td style="text-align:center;padding-left:0"><b>${e}:</b> ${t}</td></tr>`)
           .join("")}</tbody></table>${petBars(e, !0)}`,
@@ -2414,8 +2415,8 @@
   petBuyCard = function (e, t, a) {
     return "shelter" === t && null != state.shelterReturned
       ? notice(
-          "Rejected",
-          "The animal shelter has you on file for returning an animal. They refuse to let you adopt again.",
+          FL_I18N.L("LIFE_EVENTS_REJECTED"),
+          FL_I18N.L("PETS_PLUS_THE_ANIMAL_SHELTER_HAS_YOU"),
           null,
           !0,
         )
@@ -2428,19 +2429,19 @@
     if (!e) return;
     if (!(state.props || []).some((e) => /\bfarm\b/i.test(e.name || "")))
       return (
-        (e.querySelector("span").textContent = "You need a farm house"),
+        (e.querySelector("span").textContent = FL_I18N.L("PETS_PLUS_YOU_NEED_A_FARM_HOUSE")),
         void (e.onclick = (e) => {
           e.stopImmediatePropagation(),
-            notice("Horse Ranch", "You need a farm house to keep a horse. Buy a farm first!", null, !0);
+            notice(FL_I18N.L("22B_NIGHTLIFE_HORSE_RANCH"), FL_I18N.L("PETS_PLUS_YOU_NEED_A_FARM_HOUSE_2"), null, !0);
         })
       );
     e.classList.remove("dis"),
-      (e.querySelector("span").textContent = "Buy a horse or a llama"),
+      (e.querySelector("span").textContent = FL_I18N.L("PETS_PLUS_BUY_A_HORSE_OR_A")),
       e.insertAdjacentHTML("beforeend", CHEV),
       (e.onclick = (e) => {
         e.stopImmediatePropagation(),
           (function () {
-            (sTitle.textContent = "HORSE RANCH"), (sBack.innerHTML = BACK_ICON), (sBack.onclick = openPets);
+            (sTitle.textContent = FL_I18N.L("PETS_PLUS_HORSE_RANCH")), (sBack.innerHTML = BACK_ICON), (sBack.onclick = openPets);
             const e =
               state.ranchStock && state.ranchStock.age === state.age
                 ? state.ranchStock.list
@@ -2457,7 +2458,7 @@
                     }),
                   }).list;
             (sList.innerHTML =
-              '<div class="sec">For Sale</div>' +
+              `<div class="sec">${FL_I18N.L("ROYALTY_AND_FOR_SALE")}</div>` +
               e
                 .map(
                   (e, t) =>
@@ -2475,13 +2476,13 @@
       A()
         .map(
           (e) =>
-            `<div class="row sm locked dis"><img src="${petSprite(e)}" style="opacity:.5"><div class="t"><b>${e.name} <em>(${e.breed}, missing)</em></b><span>Missing for ${Math.max(0, state.age - e.missingSince)} year${state.age - e.missingSince == 1 ? "" : "s"}</span></div></div>`,
+            `<div class="row sm locked dis"><img src="${petSprite(e)}" style="opacity:.5"><div class="t"><b>${e.name} <em>(${e.breed}, missing)</em></b><span>${FL_I18N.L("PETS_PLUS_MISSING_FOR_YEAR", { MAX: Math.max(0, state.age - e.missingSince), VALUE: state.age - e.missingSince == 1 ? "" : "s" })}</span></div></div>`,
         )
         .join("") +
       L()
         .map((e) => {
           const t = state.age - e.diedAt;
-          return `<div class="row sm locked dead"><img src="ui/skull-and-bones.png" alt=""><div class="t"><b>${e.name} <em>(${e.breed})</em></b><span>Died ${0 === t ? "this year" : 1 === t ? "1 year ago" : `${t} years ago`}</span></div></div>`;
+          return `<div class="row sm locked dead"><img src="ui/skull-and-bones.png" alt=""><div class="t"><b>${e.name} <em>(${e.breed})</em></b><span>${FL_I18N.L("WAR_AND_DIED", { L: 0 === t ? FL_I18N.L("WAR_AND_THIS_YEAR") : 1 === t ? FL_I18N.L("WAR_AND_1_YEAR_AGO") : FL_I18N.L("PETS_PLUS_YEARS_AGO", { T: t }) })}</span></div></div>`;
         })
         .join("")),
     (window.PET_MED = {

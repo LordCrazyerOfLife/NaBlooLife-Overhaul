@@ -113,7 +113,7 @@
   // ------------------------------------------------------------------ the cards
   const card = (o) => {
     try {
-      jCard({ tag: "Gift", ...o });
+      jCard({ tag: FL_I18N.L("WAR_AND_GIFT"), ...o });
     } catch (e) {
       warn("card", e);
     }
@@ -146,18 +146,18 @@
     const first = String((info_ && info_.name) || person.first || "them").split(" ")[0];
     const role = String((info_ && info_.role) || "relative").toLowerCase();
     const rows = [
-      ["Item", it.name],
-      ["Value", usdf(it.value)],
+      [FL_I18N.L("FAMILY_GIFTS_ITEM"), it.name],
+      [FL_I18N.L("HOUSING_CARS_VALUE"), usdf(it.value)],
     ];
-    if (it.debt) rows.push([it.kind === "house" ? "Mortgage" : "Loan", usdf(it.debt)]);
+    if (it.debt) rows.push([it.kind === "house" ? FL_I18N.L("FAMILY_GIFTS_MORTGAGE") : FL_I18N.L("TIMBER_METALS_LOAN"), usdf(it.debt)]);
     card({
       iconSrc: it.img,
-      title: "Give it away?",
-      lead: "It leaves your assets for good. Think about it.",
+      title: L("FAMILY_GIFTS_GIVE_IT_AWAY"),
+      lead: L("FAMILY_GIFTS_IT_LEAVES_YOUR_ASSETS_FOR"),
       rows,
       choices: [
         [
-          "Give it",
+          L("FAMILY_GIFTS_GIVE_IT"),
           () => {
             const exp = it.kind === "jew" && it.ref.fake && rnd() < (it.ref.known ? 0.5 : 0.25);
             giveAway(it);
@@ -169,14 +169,14 @@
               renderStats();
             } catch {}
             try {
-              say(`I gave my ${it.name} to my ${role}, ${first}.${exp ? " They realized it was fake." : ""}`);
+              say(L("FAMILY_GIFTS_I_GAVE_MY_TO_MY", { NAME: it.name, ROLE: role, FIRST: first, VALUE: exp ? FL_I18N.L("FAMILY_GIFTS_THEY_REALIZED_IT_WAS_FAKE") : "" }));
             } catch {}
-            const extra = it.debt ? `<br><br>The ${it.kind === "house" ? "mortgage" : "loan"} goes with it.` : "";
-            if (exp) info("Busted", `You gave ${first} your ${it.name}, and they realized it was fake!${extra}`);
-            else info("Generous", `You gave your ${it.name} to ${first}. They loved it!${extra}`);
+            const extra = it.debt ? `<br><br>${FL_I18N.L("FAMILY_GIFTS_THE_GOES_WITH_IT", { VALUE: it.kind === "house" ? "mortgage" : "loan" })}` : "";
+            if (exp) info(FL_I18N.L("WAR_AND_BUSTED"), FL_I18N.L("FAMILY_GIFTS_YOU_GAVE_YOUR_AND_THEY", { FIRST: first, NAME: it.name, EXTRA: extra }));
+            else info(FL_I18N.L("RELATIONSHIPS_AND_GENEROUS"), FL_I18N.L("FAMILY_GIFTS_YOU_GAVE_YOUR_TO_THEY", { NAME: it.name, FIRST: first, EXTRA: extra }));
           },
         ],
-        ["Never mind", () => {}, "gray"],
+        [L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => {}, "gray"],
       ],
     });
   }
@@ -185,11 +185,11 @@
     const list = all[kind].slice(0, 8);
     card({
       iconSrc: list[0] ? list[0].img : "rel/gift.png",
-      title: kind === "jew" ? "Jewelry" : kind === "car" ? "Cars" : "Houses",
-      lead: "What do you want to give?",
+      title: kind === "jew" ? FL_I18N.L("JEWELRY_JEWELRY_2") : kind === "car" ? FL_I18N.L("MENUS_AND_CARS") : FL_I18N.L("HOUSING_CARS_HOUSES"),
+      lead: L("FAMILY_GIFTS_WHAT_DO_YOU_WANT_TO"),
       choices: [
         ...list.map((it) => [`${it.name} (${usdf(it.value)})`, () => confirmGift(it, person, back, orig, info_)]),
-        ["Back", () => chooseKind(person, back, orig, info_), "gray"],
+        [FL_I18N.L("WAR_AND_BACK"), () => chooseKind(person, back, orig, info_), "gray"],
       ],
     });
   }
@@ -197,22 +197,22 @@
   function chooseKind(person, back, orig, info_) {
     const all = items();
     const choices = [];
-    if (all.jew.length) choices.push([`Jewelry (${all.jew.length})`, () => pickItem("jew", all, person, back, orig, info_)]);
-    if (all.car.length) choices.push([`Cars (${all.car.length})`, () => pickItem("car", all, person, back, orig, info_)]);
-    if (all.house.length) choices.push([`Houses (${all.house.length})`, () => pickItem("house", all, person, back, orig, info_)]);
-    choices.push(["Back", () => start(person, back, orig, info_), "gray"]);
-    card({ iconSrc: "rel/gift.png", title: "Give something you own", lead: "Pick the kind of gift.", choices });
+    if (all.jew.length) choices.push([FL_I18N.L("FAMILY_GIFTS_JEWELRY", { LENGTH: all.jew.length }), () => pickItem("jew", all, person, back, orig, info_)]);
+    if (all.car.length) choices.push([FL_I18N.L("FAMILY_GIFTS_CARS", { LENGTH: all.car.length }), () => pickItem("car", all, person, back, orig, info_)]);
+    if (all.house.length) choices.push([FL_I18N.L("FAMILY_GIFTS_HOUSES", { LENGTH: all.house.length }), () => pickItem("house", all, person, back, orig, info_)]);
+    choices.push([FL_I18N.L("WAR_AND_BACK"), () => start(person, back, orig, info_), "gray"]);
+    card({ iconSrc: "rel/gift.png", title: L("FAMILY_GIFTS_GIVE_SOMETHING_YOU_OWN"), lead: L("FAMILY_GIFTS_PICK_THE_KIND_OF_GIFT"), choices });
   }
 
   function start(person, back, orig, info_) {
     card({
       iconSrc: "rel/gift.png",
-      title: "Gift",
-      lead: "What kind of gift?",
+      title: FL_I18N.L("WAR_AND_GIFT"),
+      lead: L("FAMILY_GIFTS_WHAT_KIND_OF_GIFT"),
       choices: [
-        ["Buy a gift", () => orig(person, "gift", back, info_)],
-        ["Give something I own", () => chooseKind(person, back, orig, info_)],
-        ["Never mind", () => {}, "gray"],
+        [L("FAMILY_GIFTS_BUY_A_GIFT"), () => orig(person, "gift", back, info_)],
+        [L("FAMILY_GIFTS_GIVE_SOMETHING_I_OWN"), () => chooseKind(person, back, orig, info_)],
+        [L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => {}, "gray"],
       ],
     });
   }

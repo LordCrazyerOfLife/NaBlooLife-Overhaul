@@ -35,14 +35,14 @@
       const j = pack.findIndex((p) => p[0] === curX);
       cur = j >= 0 ? 1 + base.length + j : 0;
     } else if (null != state.mod.style) cur = 1 + (state.mod.style % base.length);
-    const g2 = g === "f" ? "hair salon" : "barber";
+    const g2 = g === "f" ? L("SALON_SURGERY_HAIR_SALON") : "barber";
     return {
       ...opts,
       count: total,
       start: cur,
       nameFor: (t) => {
         const e = entry(t);
-        const label = e.k === "none" ? "Your normal hair" : e.k === "base" ? `Hairstyle ${e.i + 1}` : e.name;
+        const label = e.k === "none" ? L("SALON_SURGERY_YOUR_NORMAL_HAIR") : e.k === "base" ? FL_I18N.L("BARBER_ALL_HAIRSTYLE", { VALUE: e.i + 1 }) : e.name;
         return `${label} (${t + 1} of ${total})`;
       },
       faceFor: (t, a, o) => {
@@ -61,8 +61,8 @@
           state.mod.xHair = null;
         } else state.mod.xHair = e.id;
         renderAvatar();
-        say(`I got a new haircut at the ${g2}.`);
-        notice("Fresh cut", `You got a new haircut at the ${g2}.`, null, true);
+        say(L("BARBER_ALL_I_GOT_A_NEW_HAIRCUT", { G2: g2 }));
+        notice(L("SALON_SURGERY_FRESH_CUT"), L("BARBER_ALL_YOU_GOT_A_NEW_HAIRCUT", { G2: g2 }), null, true);
       },
     };
   }
@@ -76,7 +76,7 @@
         try {
           return orig(unified(opts));
         } catch (e) {
-          warn("unified list", e);
+          warn(FL_I18N.L("BARBER_ALL_UNIFIED_LIST"), e);
         }
       }
       return orig(opts);

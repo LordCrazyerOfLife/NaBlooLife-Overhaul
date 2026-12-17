@@ -1,14 +1,14 @@
 /*! Copyright (c) 2026 Free Life. All rights reserved. Unauthorized copying, re-hosting or redistribution of this code is prohibited. */
 (() => {
   const e = [
-      "Unemployed",
-      "Janitor",
-      "Cashier",
-      "Day Laborer",
-      "Dishwasher",
-      "Gas Station Attendant",
-      "Cleaner",
-      "Fast Food Worker",
+      FL_I18N.L("FAMILY_EVENTS_UNEMPLOYED"),
+      FL_I18N.L("JOBS_JANITOR"),
+      FL_I18N.L("JOBS_CASHIER"),
+      L("POOR_FAMILY_DAY_LABORER"),
+      FL_I18N.L("JOBS_DISHWASHER"),
+      L("AVATAR_AND_GAS_STATION_ATTENDANT"),
+      FL_I18N.L("POOR_FAMILY_CLEANER"),
+      L("JOBS_FAST_FOOD_WORKER"),
     ],
     o = () => (state.parents || []).filter((e) => !e.dead),
     t = (e) => e.jail && e.jail.until > state.age;
@@ -38,8 +38,8 @@
         const s = profileOf(t, t.ageAtBirth);
         var n, i;
         (s.money = localPrice(o ? rint(0, 150) : rint(100, 1500))),
-          (s.job = "cartel" === a ? "Cartel Member" : pickR(e)),
-          (s.edu = chance(0.6) ? "None" : "High School"),
+          (s.job = "cartel" === a ? L("POOR_FAMILY_CARTEL_MEMBER") : pickR(e)),
+          (s.edu = chance(0.6) ? FL_I18N.L("JOBS_NONE") : L("JOBS_HIGH_SCHOOL")),
           "addict" === a &&
             ((n = t.look),
             (i = o || chance(0.4)),
@@ -66,83 +66,83 @@
       d(h[1], n ? "addict" : i ? "cartel" : null),
       say(
         o
-          ? "My family is very poor. Some nights there's nothing to eat."
-          : "My family doesn't have much money.",
+          ? L("POOR_FAMILY_MY_FAMILY_IS_VERY_POOR")
+          : L("POOR_FAMILY_MY_FAMILY_DOESN_T_HAVE"),
       ),
       r.addicts.length &&
         say(
-          `My ${r.addicts.map((e) => e.toLowerCase()).join(" and ")} ${r.addicts.length > 1 ? "are" : "is"} addicted to drugs.`,
+          L("POOR_FAMILY_MY_ADDICTED_TO_DRUGS", { JOIN: r.addicts.map((e) => e.toLowerCase()).join(" and "), VALUE: r.addicts.length > 1 ? "are" : "is" }),
         ),
-      r.cartel && say(`My ${r.cartel.toLowerCase()} works for a cartel.`),
+      r.cartel && say(L("POOR_FAMILY_MY_WORKS_FOR_A_CARTEL", { TO_LOWER_CASE: r.cartel.toLowerCase() })),
       "function" == typeof renderAvatar && renderAvatar();
   }
   setTimeout(a, 900);
   const s = [
-      ["food", 3, "There was nothing in the fridge but a bottle of ketchup and half an onion."],
-      ["food", 3, "Dinner tonight was plain rice. Again. Third night this week."],
-      ["food", 5, "You saw your mom skip dinner so you and your siblings could eat."],
-      ["food", 5, "The food bank ran out before your family got to the front of the line."],
-      ["food", 6, "Your stomach growled so loud in class that the other kids laughed."],
-      ["food", 6, "Your school lunch is the only real meal you get most days."],
-      ["food", 7, "Your parents' food stamps ran out a week before the end of the month."],
-      ["food", 8, "A classmate threw away half a sandwich. You thought about taking it out of the trash."],
-      ["food", 8, "Your dad brought home expired bread from the bakery dumpster."],
-      ["food", 9, "You split one packet of instant noodles three ways with your siblings."],
-      ["food", 10, "The corner store owner caught you looking at the candy you can't afford."],
-      ["food", 12, "You pretended you weren't hungry when your friend's family offered you dinner."],
-      ["home", 3, "The heat got shut off. You could see your breath inside the house."],
-      ["home", 3, "The roof is leaking and there are buckets all over the living room."],
-      ["home", 4, "You share one mattress with two siblings."],
-      ["home", 5, "The landlord banged on the door yelling about late rent."],
-      ["home", 5, "The power was cut off, so the family ate dinner by candlelight. It wasn't romantic."],
-      ["home", 6, "You found an eviction notice taped to the front door."],
-      ["home", 7, "Mice got into the cereal again."],
-      ["home", 8, "The water got shut off. You washed up with bottled water from the neighbor."],
-      ["home", 10, "You heard your parents whispering about having to move into a motel."],
-      ["home", 12, "You moved for the third time this year. You stopped unpacking."],
-      ["school", 5, "Everyone else had new school supplies. You had one pencil and a used notebook."],
-      ["school", 6, "Your class went on a field trip. You stayed behind because you couldn't pay the fee."],
-      ["school", 7, "You couldn't do your homework because the lights were off at home."],
-      ["school", 8, "Kids at school made fun of your worn-out shoes."],
-      ["school", 9, "The school sent home a notice about unpaid lunch money."],
-      ["school", 10, "You missed school for a week to babysit your siblings while your parents worked."],
-      ["school", 12, "You fell asleep in class because the apartment was too cold to sleep in."],
-      ["school", 14, "Your teacher noticed you wear the same clothes every day and pulled you aside."],
-      ["clothes", 4, "Your only coat has a hole in the elbow and a broken zipper."],
-      ["clothes", 6, "Your shoes are two sizes too small and they hurt every time you walk."],
+      ["food", 3, L("POOR_FAMILY_THERE_WAS_NOTHING_IN_THE")],
+      ["food", 3, L("POOR_FAMILY_DINNER_TONIGHT_WAS_PLAIN_RICE")],
+      ["food", 5, L("POOR_FAMILY_YOU_SAW_YOUR_MOM_SKIP")],
+      ["food", 5, L("POOR_FAMILY_THE_FOOD_BANK_RAN_OUT")],
+      ["food", 6, L("POOR_FAMILY_YOUR_STOMACH_GROWLED_SO_LOUD")],
+      ["food", 6, L("POOR_FAMILY_YOUR_SCHOOL_LUNCH_IS_THE")],
+      ["food", 7, L("POOR_FAMILY_YOUR_PARENTS_FOOD_STAMPS_RAN")],
+      ["food", 8, L("POOR_FAMILY_A_CLASSMATE_THREW_AWAY_HALF")],
+      ["food", 8, L("POOR_FAMILY_YOUR_DAD_BROUGHT_HOME_EXPIRED")],
+      ["food", 9, L("POOR_FAMILY_YOU_SPLIT_ONE_PACKET_OF")],
+      ["food", 10, L("POOR_FAMILY_THE_CORNER_STORE_OWNER_CAUGHT")],
+      ["food", 12, L("POOR_FAMILY_YOU_PRETENDED_YOU_WEREN_T")],
+      ["home", 3, L("POOR_FAMILY_THE_HEAT_GOT_SHUT_OFF")],
+      ["home", 3, L("POOR_FAMILY_THE_ROOF_IS_LEAKING_AND")],
+      ["home", 4, L("POOR_FAMILY_YOU_SHARE_ONE_MATTRESS_WITH")],
+      ["home", 5, L("POOR_FAMILY_THE_LANDLORD_BANGED_ON_THE")],
+      ["home", 5, L("POOR_FAMILY_THE_POWER_WAS_CUT_OFF")],
+      ["home", 6, L("POOR_FAMILY_YOU_FOUND_AN_EVICTION_NOTICE")],
+      ["home", 7, L("POOR_FAMILY_MICE_GOT_INTO_THE_CEREAL")],
+      ["home", 8, L("POOR_FAMILY_THE_WATER_GOT_SHUT_OFF")],
+      ["home", 10, L("POOR_FAMILY_YOU_HEARD_YOUR_PARENTS_WHISPERING")],
+      ["home", 12, L("POOR_FAMILY_YOU_MOVED_FOR_THE_THIRD")],
+      ["school", 5, L("POOR_FAMILY_EVERYONE_ELSE_HAD_NEW_SCHOOL")],
+      ["school", 6, L("POOR_FAMILY_YOUR_CLASS_WENT_ON_A")],
+      ["school", 7, L("POOR_FAMILY_YOU_COULDN_T_DO_YOUR")],
+      ["school", 8, L("POOR_FAMILY_KIDS_AT_SCHOOL_MADE_FUN")],
+      ["school", 9, L("POOR_FAMILY_THE_SCHOOL_SENT_HOME_A")],
+      ["school", 10, L("POOR_FAMILY_YOU_MISSED_SCHOOL_FOR_A")],
+      ["school", 12, L("POOR_FAMILY_YOU_FELL_ASLEEP_IN_CLASS")],
+      ["school", 14, L("POOR_FAMILY_YOUR_TEACHER_NOTICED_YOU_WEAR")],
+      ["clothes", 4, L("POOR_FAMILY_YOUR_ONLY_COAT_HAS_A")],
+      ["clothes", 6, L("POOR_FAMILY_YOUR_SHOES_ARE_TWO_SIZES")],
       [
         "clothes",
         8,
-        "You got your older cousin's hand-me-downs. They're girls' clothes and you're not thrilled.",
+        L("POOR_FAMILY_YOU_GOT_YOUR_OLDER_COUSIN"),
       ],
       [
         "clothes",
         9,
-        "Picture day came, and you wore a stained shirt because it was the cleanest one you had.",
+        L("POOR_FAMILY_PICTURE_DAY_CAME_AND_YOU"),
       ],
-      ["clothes", 11, "Kids at school laughed because your jeans have holes, and not the fashionable kind."],
-      ["clothes", 13, "You taped the sole of your shoe back on with duct tape."],
-      ["money", 5, "Your parents counted coins on the kitchen table to see if they could buy milk."],
-      ["money", 6, "Your birthday came and went with no presents. Your mom cried about it."],
-      ["money", 7, "Your dad took out a payday loan and now he can't pay it back."],
-      ["money", 8, "Your parents sold the TV to pay the electric bill."],
-      ["money", 9, "You found your mom's piggy bank emptied out. She said she needed it for rent."],
-      ["money", 10, "A debt collector called the house five times today."],
-      ["money", 11, "You heard your parents arguing about whether to pay for rent or groceries."],
-      ["money", 13, "Your friends went to the movies. You said you were busy because you had no money."],
-      ["family", 3, "Your parents had a screaming fight about money."],
-      ["family", 5, "Your mom works two jobs. You barely see her anymore."],
-      ["family", 6, "Your dad came home without a job again."],
-      ["family", 7, "Your parents pawned your grandma's ring to keep the lights on."],
-      ["family", 8, "You heard your mom crying in the bathroom when she thought you were asleep."],
-      ["family", 9, "A social worker came to check on your family."],
-      ["family", 10, "Your dad said he's too proud to ask for help. Your mom said pride doesn't feed kids."],
-      ["family", 12, "Your parents asked you to start bringing home money from odd jobs."],
-      ["family", 14, "Your mom asked to borrow the money you saved from babysitting."],
+      ["clothes", 11, L("POOR_FAMILY_KIDS_AT_SCHOOL_LAUGHED_BECAUSE")],
+      ["clothes", 13, L("POOR_FAMILY_YOU_TAPED_THE_SOLE_OF")],
+      ["money", 5, L("POOR_FAMILY_YOUR_PARENTS_COUNTED_COINS_ON")],
+      ["money", 6, L("POOR_FAMILY_YOUR_BIRTHDAY_CAME_AND_WENT")],
+      ["money", 7, L("POOR_FAMILY_YOUR_DAD_TOOK_OUT_A")],
+      ["money", 8, L("POOR_FAMILY_YOUR_PARENTS_SOLD_THE_TV")],
+      ["money", 9, L("POOR_FAMILY_YOU_FOUND_YOUR_MOM_S")],
+      ["money", 10, L("POOR_FAMILY_A_DEBT_COLLECTOR_CALLED_THE")],
+      ["money", 11, L("POOR_FAMILY_YOU_HEARD_YOUR_PARENTS_ARGUING")],
+      ["money", 13, L("POOR_FAMILY_YOUR_FRIENDS_WENT_TO_THE")],
+      ["family", 3, L("POOR_FAMILY_YOUR_PARENTS_HAD_A_SCREAMING")],
+      ["family", 5, L("POOR_FAMILY_YOUR_MOM_WORKS_TWO_JOBS")],
+      ["family", 6, L("POOR_FAMILY_YOUR_DAD_CAME_HOME_WITHOUT")],
+      ["family", 7, L("POOR_FAMILY_YOUR_PARENTS_PAWNED_YOUR_GRANDMA")],
+      ["family", 8, L("POOR_FAMILY_YOU_HEARD_YOUR_MOM_CRYING")],
+      ["family", 9, L("POOR_FAMILY_A_SOCIAL_WORKER_CAME_TO")],
+      ["family", 10, L("POOR_FAMILY_YOUR_DAD_SAID_HE_S")],
+      ["family", 12, L("POOR_FAMILY_YOUR_PARENTS_ASKED_YOU_TO")],
+      ["family", 14, L("POOR_FAMILY_YOUR_MOM_ASKED_TO_BORROW")],
       [
         "family",
         15,
-        "You realized you've been taking care of your younger siblings more than your parents have.",
+        L("POOR_FAMILY_YOU_REALIZED_YOU_VE_BEEN"),
       ],
     ],
     r = {
@@ -154,43 +154,43 @@
       family: "1f622",
     },
     n = {
-      food: "Hungry",
-      home: "Rough Home",
-      school: "School Struggles",
-      clothes: "Worn Out",
-      money: "Broke",
-      family: "Hard Times",
+      food: FL_I18N.L("CRIME_AND_HUNGRY"),
+      home: L("POOR_FAMILY_ROUGH_HOME"),
+      school: L("POOR_FAMILY_SCHOOL_STRUGGLES"),
+      clothes: L("POOR_FAMILY_WORN_OUT"),
+      money: FL_I18N.L("CRIME_AND_BROKE"),
+      family: L("POOR_FAMILY_HARD_TIMES"),
     },
     i = {
       food: [
-        ["Go to bed hungry", -4, -2, 0, 0],
-        ["Share what little there is", -1, -1, 0, 3],
-        ["Steal some food", 2, 1, 0, 0, "steal"],
+        [L("POOR_FAMILY_GO_TO_BED_HUNGRY"), -4, -2, 0, 0],
+        [L("POOR_FAMILY_SHARE_WHAT_LITTLE_THERE_IS"), -1, -1, 0, 3],
+        [L("POOR_FAMILY_STEAL_SOME_FOOD"), 2, 1, 0, 0, "steal"],
       ],
       home: [
-        ["Huddle under blankets", -2, -2, 0, 1],
-        ["Help fix things up", 0, 0, 1, 3],
-        ["Complain about it", -1, 0, 0, -3],
+        [L("POOR_FAMILY_HUDDLE_UNDER_BLANKETS"), -2, -2, 0, 1],
+        [L("POOR_FAMILY_HELP_FIX_THINGS_UP"), 0, 0, 1, 3],
+        [L("COWORKER_EVENTS_COMPLAIN_ABOUT_IT"), -1, 0, 0, -3],
       ],
       school: [
-        ["Make do", -2, 0, 0, 0],
-        ["Ask a teacher for help", 1, 0, 2, 0],
-        ["Skip school from embarrassment", -1, 0, -2, 0],
+        [L("LIFE_AND_MAKE_DO"), -2, 0, 0, 0],
+        [L("POOR_FAMILY_ASK_A_TEACHER_FOR_HELP"), 1, 0, 2, 0],
+        [L("POOR_FAMILY_SKIP_SCHOOL_FROM_EMBARRASSMENT"), -1, 0, -2, 0],
       ],
       clothes: [
-        ["Wear them anyway", -3, 0, 0, 0],
-        ["Fix them yourself", 0, 0, 1, 1],
-        ["Get mad at your parents", -1, 0, 0, -4],
+        [L("POOR_FAMILY_WEAR_THEM_ANYWAY"), -3, 0, 0, 0],
+        [L("POOR_FAMILY_FIX_THEM_YOURSELF"), 0, 0, 1, 1],
+        [L("POOR_FAMILY_GET_MAD_AT_YOUR_PARENTS"), -1, 0, 0, -4],
       ],
       money: [
-        ["Give them your savings", -1, 0, 0, 5, "give"],
-        ["Do odd jobs for cash", -1, -1, 0, 2, "earn"],
-        ["Stay out of it", -2, 0, 0, 0],
+        [L("POOR_FAMILY_GIVE_THEM_YOUR_SAVINGS"), -1, 0, 0, 5, "give"],
+        [L("POOR_FAMILY_DO_ODD_JOBS_FOR_CASH"), -1, -1, 0, 2, "earn"],
+        [L("MILEV_GENERAL_STAY_OUT_OF_IT"), -2, 0, 0, 0],
       ],
       family: [
-        ["Comfort them", -1, 0, 0, 4],
-        ["Hide in your room", -3, 0, 0, 0],
-        ["Yell at them to stop", -2, 0, 0, -4],
+        [L("POOR_FAMILY_COMFORT_THEM"), -1, 0, 0, 4],
+        [L("POOR_FAMILY_HIDE_IN_YOUR_ROOM"), -3, 0, 0, 0],
+        [L("POOR_FAMILY_YELL_AT_THEM_TO_STOP"), -2, 0, 0, -4],
       ],
     },
     l = () => (state.poorSeen ||= []);
@@ -202,11 +202,11 @@
     l().push(h);
     const c = o().filter((e) => !t(e));
     jCard({
-      tag: "Poverty",
+      tag: FL_I18N.L("POOR_FAMILY_POVERTY"),
       iconSrc: `emoji/${r[d]}.png`,
       title: n[d],
       surprise: !0,
-      lead: `${h}<br><br>What will you do?`,
+      lead: `${h}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: i[d].map(([e, o, t, a, s, r]) => [
         e,
         () => {
@@ -221,19 +221,19 @@
           if (
             ("steal" === r && chance(0.25)
               ? ((n.Happiness = clamp(n.Happiness - 4)),
-                (i = "The store owner caught you and chased you out. You didn't get anything."))
-              : "steal" === r && (i = "You got away with a loaf of bread and some peanut butter."),
+                (i = L("POOR_FAMILY_THE_STORE_OWNER_CAUGHT_YOU")))
+              : "steal" === r && (i = L("POOR_FAMILY_YOU_GOT_AWAY_WITH_A")),
             "give" === r)
           ) {
             const e = Math.min(state.money, localPrice(rint(10, 80)));
             (state.money -= e),
               (i = e
-                ? `You handed over ${usd(e)}.`
-                : "You didn't have anything to give, but they appreciated the thought.");
+                ? L("MAFIA_YOU_HANDED_OVER", { USD: usd(e) })
+                : L("POOR_FAMILY_YOU_DIDN_T_HAVE_ANYTHING"));
           }
           if ("earn" === r) {
             const e = localPrice(rint(5, 40));
-            (state.money += e), (i = `You mowed lawns and made ${usd(e)}.`);
+            (state.money += e), (i = L("POOR_FAMILY_YOU_MOWED_LAWNS_AND_MADE", { USD: usd(e) }));
           }
           mindBump(o < -2 ? 1 : 0, o < -2 ? -2 : 0),
             renderStats(),
@@ -259,7 +259,7 @@
     const a = "cartel" === t ? rint(6, 20) : rint(1, 4);
     e.jail = { until: state.age + a, why: t, years: a };
     const s = e.role.toLowerCase(),
-      r = "cartel" === t ? "cartel activity" : "drug possession";
+      r = "cartel" === t ? L("POOR_FAMILY_CARTEL_ACTIVITY") : L("SPIRITS_AND_DRUG_POSSESSION");
     [...o(), ...(state.family || []).filter((e) => "sibling" === e.kind && !e.dead)].forEach((o) => {
       o !== e && (o.rel = clamp((o.rel ?? 60) - rint(5, 12)));
     }),
@@ -267,17 +267,17 @@
       (state.stats.Happiness = clamp(state.stats.Happiness - rint(8, 15))),
       mindBump(rint(2, 5), -rint(5, 10)),
       renderStats(),
-      say(`My ${s} was arrested for ${r} and sentenced to ${a} year${a > 1 ? "s" : ""} in prison.`),
+      say(L("POOR_FAMILY_MY_WAS_ARRESTED_FOR_AND", { S: s, R: r, A: a, VALUE: a > 1 ? "s" : "" })),
       queueRoll(() =>
         jCard({
           tag: e.role,
           person: h(e),
           iconSrc: "prison/police.png",
-          title: "Arrested",
-          lead: `The police came to the house and arrested your ${s}, ${e.first}, for ${r}.<br><br>${"f" === e.gender ? "She" : "He"} was sentenced to ${a} year${a > 1 ? "s" : ""} in prison.`,
+          title: FL_I18N.L("POOR_FAMILY_ARRESTED"),
+          lead: `${FL_I18N.L("POOR_FAMILY_THE_POLICE_CAME_TO_THE", { S: s, FIRST: e.first, R: r })}<br><br>${FL_I18N.L("POOR_FAMILY_WAS_SENTENCED_TO_YEAR_IN", { VALUE: "f" === e.gender ? "She" : "He", A: a, VALUE_2: a > 1 ? "s" : "" })}`,
           rows: [
-            ["Crime", r[0].toUpperCase() + r.slice(1)],
-            ["Sentence", `${a} year${a > 1 ? "s" : ""}`],
+            [FL_I18N.L("SETUP_AND_CRIME"), r[0].toUpperCase() + r.slice(1)],
+            [FL_I18N.L("CRIME_AND_SENTENCE"), FL_I18N.L("POOR_FAMILY_YEAR", { A: a, VALUE: a > 1 ? "s" : "" })],
           ],
           ok: () => {},
         }),
@@ -286,14 +286,14 @@
   function u(e) {
     const o = e.role.toLowerCase();
     delete e.jail,
-      say(`My ${o} got out of prison.`),
+      say(L("POOR_FAMILY_MY_GOT_OUT_OF_PRISON", { O: o })),
       queueRoll(() =>
         jCard({
           tag: e.role,
           person: { ...h(e), mood: "happy" },
           iconSrc: "emoji/1f6aa.png",
-          title: "Released",
-          lead: `Your ${o}, ${e.first}, was released from prison and came home.`,
+          title: FL_I18N.L("CRIME_AND_RELEASED"),
+          lead: L("POOR_FAMILY_YOUR_WAS_RELEASED_FROM_PRISON", { O: o, FIRST: e.first }),
           ok: () => {},
         }),
       );
@@ -317,11 +317,11 @@
         queueRoll(d),
       e.noSchool &&
         5 === state.age &&
-        (say("My family can't afford to send me to school."),
+        (say(L("POOR_FAMILY_MY_FAMILY_CAN_T_AFFORD")),
         queueRoll(() =>
           notice(
-            "No School",
-            "Your family can't afford school supplies, uniforms or the bus. You won't be going to school.<br><br>When you're 16 you can earn a GED (School → Education).",
+            L("POOR_FAMILY_NO_SCHOOL"),
+            `${FL_I18N.L("POOR_FAMILY_YOUR_FAMILY_CAN_T_AFFORD")}<br><br>${FL_I18N.L("POOR_FAMILY_WHEN_YOU_RE_16_YOU")}`,
             null,
             !0,
           ),
@@ -331,28 +331,28 @@
   window.POOR = {
     gedRow: () =>
       !state.graduated && !state.school && state.age >= 16
-        ? `<div class="row" data-ed="ged"><img src="emoji/1f34e.png"><div class="t"><b>GED</b><span>Get your high school equivalency${state.gedTries ? ` · tried ${state.gedTries} time${state.gedTries > 1 ? "s" : ""}` : ""}</span></div>${DOTS}</div>`
+        ? `<div class="row" data-ed="ged"><img src="emoji/1f34e.png"><div class="t"><b>GED</b><span>${FL_I18N.L("POOR_FAMILY_GET_YOUR_HIGH_SCHOOL_EQUIVALENCY", { VALUE: state.gedTries ? FL_I18N.L("POOR_FAMILY_TRIED_TIME", { GED_TRIES: state.gedTries, VALUE: state.gedTries > 1 ? "s" : "" }) : "" })}</span></div>${DOTS}</div>`
         : "",
     gedCard: function () {
       const e = localPrice(100),
         o = Math.max(0.08, Math.min(0.92, 0.05 + 0.009 * state.stats.Smarts));
       jCard({
-        tag: "Education",
+        tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
         iconSrc: "emoji/1f34e.png",
         title: "GED",
         close: !0,
-        lead: "Take the GED test. Pass all four subjects and you get the same diploma as a high school graduate.",
+        lead: L("POOR_FAMILY_TAKE_THE_GED_TEST_PASS"),
         rows: [
-          ["Cost", usd(e)],
-          ["Your Smarts", `${state.stats.Smarts}%`],
-          ...(state.gedTries ? [["Attempts", state.gedTries]] : []),
+          [FL_I18N.L("JOBS_AND_COST"), usd(e)],
+          [L("POOR_FAMILY_YOUR_SMARTS"), `${state.stats.Smarts}%`],
+          ...(state.gedTries ? [[FL_I18N.L("POOR_FAMILY_ATTEMPTS"), state.gedTries]] : []),
         ],
         choices: [
           [
-            "Take the test",
+            L("HOUSING_CARS_TAKE_THE_TEST"),
             () => {
               if (state.money < e)
-                return notice("Not enough money", `The GED test costs ${usd(e)}.`, null, !0);
+                return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("POOR_FAMILY_THE_GED_TEST_COSTS", { USD: usd(e) }), null, !0);
               if (
                 ((state.money -= e),
                 (state.gedTries = (state.gedTries || 0) + 1),
@@ -366,21 +366,21 @@
                   (state.stats.Happiness = clamp(state.stats.Happiness + rint(8, 14))),
                   renderStats(),
                   say(
-                    `I passed the GED${state.gedTries > 1 ? ` on my ${state.gedTries}${["th", "st", "nd", "rd"][state.gedTries % 10 > 3 || [11, 12, 13].includes(state.gedTries % 100) ? 0 : state.gedTries % 10]} try` : ""}!`,
+                    L("POOR_FAMILY_I_PASSED_THE_GED", { VALUE: state.gedTries > 1 ? FL_I18N.L("POOR_FAMILY_ON_MY_TRY", { GED_TRIES: state.gedTries, VALUE: ["th", "st", "nd", "rd"][state.gedTries % 10 > 3 || [11, 12, 13].includes(state.gedTries % 100) ? 0 : state.gedTries % 10] }) : "" }),
                   ),
                   notice(
-                    "Passed!",
-                    "You passed the GED! You now have the same diploma as a high school graduate.",
+                    FL_I18N.L("POOR_FAMILY_PASSED"),
+                    L("POOR_FAMILY_YOU_PASSED_THE_GED_YOU"),
                     null,
                     !0,
                   )
                 );
               (state.stats.Happiness = clamp(state.stats.Happiness - rint(2, 5))), renderStats();
-              const t = pickR(["math", "science", "reading", "social studies"]);
-              say(`I failed the ${t} part of the GED.`),
+              const t = pickR(["math", "science", "reading", L("POOR_FAMILY_SOCIAL_STUDIES")]);
+              say(L("POOR_FAMILY_I_FAILED_THE_PART_OF", { T: t })),
                 notice(
-                  "Failed",
-                  `You failed the ${t} section of the GED.<br><br>You can try again whenever you're ready.`,
+                  FL_I18N.L("HOUSING_CARS_FAILED"),
+                  `${FL_I18N.L("POOR_FAMILY_YOU_FAILED_THE_SECTION_OF", { T: t })}<br><br>${FL_I18N.L("POOR_FAMILY_YOU_CAN_TRY_AGAIN_WHENEVER")}`,
                   null,
                   !0,
                 );

@@ -13,7 +13,7 @@
   "use strict";
   if (window.FL_BARS) return;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const FONT = '"Avenir Next","Mulish","Nunito",system-ui,sans-serif';
+  const FONT = L("UI_BARS_AVENIR_NEXT_MULISH_NUNITO_SYSTEM");
   const clsOf = (v) => (v < 13 ? "crit" : v < 31 ? "low" : "");
   const MAP = { "#b3261e": "crit", "#f5841f": "low", "#2fa03b": "", "#2d7dd2": "", "#3d7ea6": "", "#6b2f8f": "insane" };
 

@@ -1,0 +1,11 @@
+﻿l_italian:
+ STOCKS1900_SOAP_SELLS_IN_GOOD_TIMES:0 "Il sapone si vende nella buona e nella cattiva sorte"
+ STOCKS1900_COMPUTERS_ARE_THE_FUTURE:0 "I computer sono il futuro"
+ STOCKS1900_TRANSISTORS_AND_THE_FIRST_CHIPS:0 "Transistors e first chips"
+ STOCKS1900_DISNEYLAND_AND_THE_NIFTY_FIFTY:0 "Disneyland e Nifty Fifty"
+ STOCKS1900_THE_PANIC_OF_1907:0 "Il panico del 1907"
+ STOCKS1900_YOU_CAN_T_AFFORD_THAT:0 "Non puoi permetterti that much $Y$."
+ STOCKS1900_I_BOUGHT_OF_FOR:0 "Ho comprato $I$ of $Y$ per $USD$."
+ STOCKS1900_SELL_FOR:0 "Vendere $VALUE$ $G$$VALUE_2$ per $USD$?"
+ STOCKS1900_I_SOLD_OF_FOR:0 "Ho venduto $I$ of $Y$ per $USD$."
+ STOCKS1900_YOU_SOLD_OF:0 "Hai venduto $I$ of $Y$."

@@ -21,7 +21,7 @@
     else if (exit) quietly(() => exit.call(document));
   });
   const label = () => {
-    button.querySelector("b").textContent = active() ? "EXIT FULL" : "FULL SCREEN";
+    button.querySelector("b").textContent = active() ? L("FULLSCREEN_EXIT_FULL") : L("FULLSCREEN_FULL_SCREEN");
   };
   ["fullscreenchange", "webkitfullscreenchange"].forEach((t) => document.addEventListener(t, label));
   label();

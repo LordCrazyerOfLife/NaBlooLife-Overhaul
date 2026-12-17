@@ -25,42 +25,42 @@
 // 1. CLUBS
 // =================================================================================================
 const CLUB_NAMES = [
-  "Acoustic",
-  "Black Rock Lounge",
-  "The Diversity",
-  "Club Neon",
-  "Velvet Room",
-  "Pulse",
-  "The Warehouse",
-  "Echo",
-  "Skyline",
-  "Bassment",
-  "Glow",
-  "Club Vortex",
-  "Afterlife",
-  "Sapphire",
+  FL_I18N.L("22B_NIGHTLIFE_ACOUSTIC"),
+  L("22B_NIGHTLIFE_BLACK_ROCK_LOUNGE"),
+  L("22B_NIGHTLIFE_THE_DIVERSITY"),
+  L("22B_NIGHTLIFE_CLUB_NEON"),
+  L("22B_NIGHTLIFE_VELVET_ROOM"),
+  FL_I18N.L("AVATAR_AND_PULSE"),
+  L("22B_NIGHTLIFE_THE_WAREHOUSE"),
+  FL_I18N.L("ACCOUNT_MARKET_ECHO"),
+  FL_I18N.L("22B_NIGHTLIFE_SKYLINE"),
+  FL_I18N.L("22B_NIGHTLIFE_BASSMENT"),
+  FL_I18N.L("22B_NIGHTLIFE_GLOW"),
+  L("22B_NIGHTLIFE_CLUB_VORTEX"),
+  FL_I18N.L("22B_NIGHTLIFE_AFTERLIFE"),
+  FL_I18N.L("AVATAR_AND_SAPPHIRE"),
 ];
 const CLUB_NIGHTS = [
-  () => `You drank ${rint(3, 9)} shots of tequila and danced on a table.`,
-  () => `You drank ${rint(4, 12)} beers and lost your voice singing along.`,
-  () => `You downed ${rint(3, 7)} vodka sodas and made a dozen new best friends.`,
-  () => "You split a bottle of champagne at the bar and stayed until closing.",
-  () => "A stranger handed you a pill of ecstasy and you danced all night.",
-  () => "Someone in the bathroom offered you cocaine and you took a bump.",
-  () => "You took some molly with a group you met on the dance floor.",
-  () => "You smoked a joint out back with the bouncer.",
-  () => "You ate a few magic mushrooms and the lights started talking to you.",
-  () => "You mixed Jägerbombs all night and barely remember getting home.",
+  () => L("22B_NIGHTLIFE_YOU_DRANK_SHOTS_OF_TEQUILA", { RINT: rint(3, 9) }),
+  () => L("22B_NIGHTLIFE_YOU_DRANK_BEERS_AND_LOST", { RINT: rint(4, 12) }),
+  () => L("22B_NIGHTLIFE_YOU_DOWNED_VODKA_SODAS_AND", { RINT: rint(3, 7) }),
+  () => L("22B_NIGHTLIFE_YOU_SPLIT_A_BOTTLE_OF"),
+  () => L("22B_NIGHTLIFE_A_STRANGER_HANDED_YOU_A"),
+  () => L("22B_NIGHTLIFE_SOMEONE_IN_THE_BATHROOM_OFFERED"),
+  () => L("22B_NIGHTLIFE_YOU_TOOK_SOME_MOLLY_WITH"),
+  () => L("22B_NIGHTLIFE_YOU_SMOKED_A_JOINT_OUT"),
+  () => L("22B_NIGHTLIFE_YOU_ATE_A_FEW_MAGIC"),
+  () => L("22B_NIGHTLIFE_YOU_MIXED_JA_GERBOMBS_ALL"),
 ];
 function openNightlife() {
   if (state.age < 18) {
-    return notice("Too Young", "You must be at least 18 to go clubbing.", null, true);
+    return notice(L("JOBS_AND_TOO_YOUNG"), L("22B_NIGHTLIFE_YOU_MUST_BE_AT_LEAST"), null, true);
   }
   jCard({
-    tag: "Leisure",
+    tag: FL_I18N.L("TIMBER_METALS_LEISURE"),
     iconSrc: "night/club.png",
-    title: "Clubbing",
-    lead: "Which local nightclub will you go to?",
+    title: FL_I18N.L("22B_NIGHTLIFE_CLUBBING"),
+    lead: L("22B_NIGHTLIFE_WHICH_LOCAL_NIGHTCLUB_WILL_YOU"),
     close: true,
     choices: (state.clubList ||= [...CLUB_NAMES]
       .sort(() => Math.random() - 0.5)
@@ -83,10 +83,10 @@ function goClub(club) {
     },
     "",
   );
-  say(`I went clubbing at ${club}.`);
+  say(L("22B_NIGHTLIFE_I_WENT_CLUBBING_AT", { CLUB: club }));
   notice(
-    any(["Cheers!", "Party animal", "Turn up"]),
-    `You went clubbing at ${club}.`,
+    any([FL_I18N.L("22B_NIGHTLIFE_CHEERS"), L("22B_NIGHTLIFE_PARTY_ANIMAL"), L("22B_NIGHTLIFE_TURN_UP")]),
+    L("22B_NIGHTLIFE_YOU_WENT_CLUBBING_AT", { CLUB: club }),
     () => {
       if (state.clubNights <= 4 && chance(0.5)) {
         const lover = makeLover({
@@ -104,7 +104,7 @@ function goClub(club) {
       }
     },
     true,
-    `<div class="ev-bars nb"><b>Enjoyment</b><i><u style="width:${enjoyment}%;background:${barCol(enjoyment)}"></u></i></div>`,
+    `<div class="ev-bars nb"><b>${FL_I18N.L("22B_NIGHTLIFE_ENJOYMENT")}</b><i><u style="width:${enjoyment}%;background:${barCol(enjoyment)}"></u></i></div>`,
   );
 }
 
@@ -112,165 +112,165 @@ function goClub(club) {
 // 2. DRINKS, DRUGS AND THE VICE CARD
 // =================================================================================================
 const DRINKS = [
-  ["Gin and Tonic", "drink1"],
-  ["Vodka Soda", "drink2"],
-  ["Scotch", "drink3"],
-  ["Sake", "drink4"],
-  ["Old Fashioned", "drink5"],
-  ["Red Wine", "drink6"],
-  ["Cognac", "drink7"],
-  ["Beer", "drink8"],
-  ["Whiskey", "drink9"],
-  ["Bourbon", "drink10"],
-  ["Brandy", "drink11"],
-  ["Mimosa", "drink12"],
-  ["Blue Lagoon", "drink13"],
-  ["Lager", "drink14"],
-  ["Negroni", "drink15"],
-  ["Margarita", "drink16"],
-  ["Irish Coffee", "drink17"],
-  ["Vodka Tonic", "drink18"],
-  ["Rum and Coke", "drink19"],
-  ["Martini", "drink20"],
-  ["Sangria", "drink21"],
-  ["Mojito", "drink22"],
-  ["Gimlet", "drink23"],
+  [L("22B_NIGHTLIFE_GIN_AND_TONIC"), "drink1"],
+  [L("22B_NIGHTLIFE_VODKA_SODA"), "drink2"],
+  [FL_I18N.L("22B_NIGHTLIFE_SCOTCH"), "drink3"],
+  [FL_I18N.L("22B_NIGHTLIFE_SAKE"), "drink4"],
+  [L("22B_NIGHTLIFE_OLD_FASHIONED"), "drink5"],
+  [L("22B_NIGHTLIFE_RED_WINE"), "drink6"],
+  [FL_I18N.L("22B_NIGHTLIFE_COGNAC"), "drink7"],
+  [FL_I18N.L("22B_NIGHTLIFE_BEER"), "drink8"],
+  [FL_I18N.L("ACCOUNT_MARKET_WHISKEY"), "drink9"],
+  [FL_I18N.L("22B_NIGHTLIFE_BOURBON"), "drink10"],
+  [FL_I18N.L("22B_NIGHTLIFE_BRANDY"), "drink11"],
+  [FL_I18N.L("22B_NIGHTLIFE_MIMOSA"), "drink12"],
+  [L("22B_NIGHTLIFE_BLUE_LAGOON"), "drink13"],
+  [FL_I18N.L("22B_NIGHTLIFE_LAGER"), "drink14"],
+  [FL_I18N.L("22B_NIGHTLIFE_NEGRONI"), "drink15"],
+  [FL_I18N.L("22B_NIGHTLIFE_MARGARITA"), "drink16"],
+  [L("22B_NIGHTLIFE_IRISH_COFFEE"), "drink17"],
+  [L("22B_NIGHTLIFE_VODKA_TONIC"), "drink18"],
+  [L("22B_NIGHTLIFE_RUM_AND_COKE"), "drink19"],
+  [FL_I18N.L("22B_NIGHTLIFE_MARTINI"), "drink20"],
+  [FL_I18N.L("22B_NIGHTLIFE_SANGRIA"), "drink21"],
+  [FL_I18N.L("22B_NIGHTLIFE_MOJITO"), "drink22"],
+  [FL_I18N.L("22B_NIGHTLIFE_GIMLET"), "drink23"],
   ["Jägerbomb", "drink24"],
-  ["Whiskey Smash", "drink25"],
-  ["Moscow Mule", "drink26"],
-  ["Cosmopolitan", "drink27"],
-  ["Manhattan", "drink28"],
-  ["Piña Colada", "drink29"],
-  ["Bloody Mary", "drink30"],
-  ["Appletini", "drink31"],
-  ["Limoncello", "drink32"],
-  ["Tequila Sunrise", "drink33"],
-  ["Mai Tai", "drink34"],
-  ["Aperol Spritz", "drink35"],
-  ["Strawberry Daiquiri", "drink36"],
-  ["Sea Breeze", "drink37"],
-  ["Hurricane", "drink38"],
-  ["White Russian", "drink39"],
-  ["Long Island Iced Tea", "drink"],
+  [L("22B_NIGHTLIFE_WHISKEY_SMASH"), "drink25"],
+  [L("22B_NIGHTLIFE_MOSCOW_MULE"), "drink26"],
+  [FL_I18N.L("22B_NIGHTLIFE_COSMOPOLITAN"), "drink27"],
+  [FL_I18N.L("22B_NIGHTLIFE_MANHATTAN"), "drink28"],
+  [L("22B_NIGHTLIFE_PIN_A_COLADA"), "drink29"],
+  [L("22B_NIGHTLIFE_BLOODY_MARY"), "drink30"],
+  [FL_I18N.L("22B_NIGHTLIFE_APPLETINI"), "drink31"],
+  [FL_I18N.L("22B_NIGHTLIFE_LIMONCELLO"), "drink32"],
+  [L("22B_NIGHTLIFE_TEQUILA_SUNRISE"), "drink33"],
+  [L("22B_NIGHTLIFE_MAI_TAI"), "drink34"],
+  [L("22B_NIGHTLIFE_APEROL_SPRITZ"), "drink35"],
+  [L("22B_NIGHTLIFE_STRAWBERRY_DAIQUIRI"), "drink36"],
+  [L("22B_NIGHTLIFE_SEA_BREEZE"), "drink37"],
+  [FL_I18N.L("22B_NIGHTLIFE_HURRICANE"), "drink38"],
+  [L("22B_NIGHTLIFE_WHITE_RUSSIAN"), "drink39"],
+  [L("22B_NIGHTLIFE_LONG_ISLAND_ICED_TEA"), "drink"],
 ];
 const DRUGS = [
-  ["Weed", "vice/weed", "marijuana", [1, 4], 0],
-  ["Ecstasy", "night/pill", "ecstasy", [4, 10], 0.02],
-  ["Molly", "night/pill", "ecstasy", [4, 10], 0.02],
-  ["Fentanyl", "night/syringe", "fentanyl", [12, 25], 0.18],
-  ["Heroin", "night/syringe", "heroin", [10, 20], 0.1],
-  ["Meth", "night/syringe", "meth", [8, 18], 0.05],
-  ["Magic Mushrooms", "night/mushroom", "mushrooms", [2, 6], 0.005],
-  ["Xanax", "night/pill", "Xanax", [3, 9], 0.04],
-  ["Oxy", "night/pill", "painkillers", [6, 14], 0.06],
-  ["Pills", "night/pill", "pills", [4, 10], 0.04],
-  ["Sleeping Pills", "night/pill", "sleeping pills", [3, 8], 0.03],
-  ["Cigarette", "vice/cigarette", "nicotine", [1, 3], 0],
+  [FL_I18N.L("22B_NIGHTLIFE_WEED"), "vice/weed", "marijuana", [1, 4], 0],
+  [FL_I18N.L("22B_NIGHTLIFE_ECSTASY"), "night/pill", "ecstasy", [4, 10], 0.02],
+  [FL_I18N.L("MARKET_HORSES_MOLLY"), "night/pill", "ecstasy", [4, 10], 0.02],
+  [FL_I18N.L("22B_NIGHTLIFE_FENTANYL"), "night/syringe", "fentanyl", [12, 25], 0.18],
+  [FL_I18N.L("22B_NIGHTLIFE_HEROIN"), "night/syringe", "heroin", [10, 20], 0.1],
+  [FL_I18N.L("22B_NIGHTLIFE_METH"), "night/syringe", "meth", [8, 18], 0.05],
+  [L("22B_NIGHTLIFE_MAGIC_MUSHROOMS"), "night/mushroom", "mushrooms", [2, 6], 0.005],
+  [FL_I18N.L("22B_NIGHTLIFE_XANAX"), "night/pill", FL_I18N.L("22B_NIGHTLIFE_XANAX"), [3, 9], 0.04],
+  [FL_I18N.L("22B_NIGHTLIFE_OXY"), "night/pill", "painkillers", [6, 14], 0.06],
+  [FL_I18N.L("22B_NIGHTLIFE_PILLS"), "night/pill", "pills", [4, 10], 0.04],
+  [L("22B_NIGHTLIFE_SLEEPING_PILLS"), "night/pill", L("22B_NIGHTLIFE_SLEEPING_PILLS_2"), [3, 8], 0.03],
+  [FL_I18N.L("22B_NIGHTLIFE_CIGARETTE"), "vice/cigarette", "nicotine", [1, 3], 0],
 ];
 const DRINK_SCENES = [
   [
     "Some ballers invite you to drink some {d}s while you are at the club.",
-    "Are you feeling it?",
-    "Let's ball!",
-    "I'm no baller",
+    L("22B_NIGHTLIFE_ARE_YOU_FEELING_IT"),
+    L("22B_NIGHTLIFE_LET_S_BALL"),
+    L("22B_NIGHTLIFE_I_M_NO_BALLER"),
   ],
   [
     "While relaxing at a private table in the club, someone randomly orders your group a round of {d}s.",
-    "Will you drink it?",
-    "Bottoms up!",
-    "Seems shady",
+    L("22B_NIGHTLIFE_WILL_YOU_DRINK_IT"),
+    L("22B_NIGHTLIFE_BOTTOMS_UP"),
+    L("22B_NIGHTLIFE_SEEMS_SHADY"),
   ],
   [
     "A cocktail waitress at the club is pouring shots of {d} using a funnel.",
-    "Will you take a funnel shot?",
-    "Pour it down!",
-    "That's too crazy for me",
+    L("22B_NIGHTLIFE_WILL_YOU_TAKE_A_FUNNEL"),
+    L("22B_NIGHTLIFE_POUR_IT_DOWN"),
+    L("22B_NIGHTLIFE_THAT_S_TOO_CRAZY_FOR"),
   ],
   [
     "While watching a wet T-shirt contest at the nightclub, your friend brings you a {d}.",
-    "Will you drink it?",
-    "Don't mind if I do",
-    "I'm busy",
+    L("22B_NIGHTLIFE_WILL_YOU_DRINK_IT"),
+    L("22B_NIGHTLIFE_DON_T_MIND_IF_I"),
+    L("22B_NIGHTLIFE_I_M_BUSY"),
   ],
   [
     "The DJ shouts out your name and sends a {d} over to you.",
-    "Will you drink it?",
-    "Cheers to that!",
-    "Pass",
+    L("22B_NIGHTLIFE_WILL_YOU_DRINK_IT"),
+    L("22B_NIGHTLIFE_CHEERS_TO_THAT"),
+    FL_I18N.L("MILEV_GREENBERETS_PASS"),
   ],
   [
     "A stranger at the bar bets you can't finish a {d} in one gulp.",
-    "Will you take the bet?",
-    "Watch me",
-    "I'm good",
+    L("22B_NIGHTLIFE_WILL_YOU_TAKE_THE_BET"),
+    L("22B_NIGHTLIFE_WATCH_ME"),
+    L("22B_NIGHTLIFE_I_M_GOOD"),
   ],
 ];
 const DRUG_SCENES = [
-  ["While at the club, the bouncer offers you {d}.", "What will you do?", "Sure thing beefy", "No way buffy"],
-  ["Someone in the bathroom line offers you some {d}.", "What will you do?", "I'm in", "Hard pass"],
+  ["While at the club, the bouncer offers you {d}.", L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO"), L("22B_NIGHTLIFE_SURE_THING_BEEFY"), L("22B_NIGHTLIFE_NO_WAY_BUFFY")],
+  ["Someone in the bathroom line offers you some {d}.", L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO"), L("22B_NIGHTLIFE_I_M_IN"), L("22B_NIGHTLIFE_HARD_PASS")],
   [
     "A guy in sunglasses on the dancefloor slips you some {d}.",
-    "Will you take it?",
-    "Why not",
-    "Absolutely not",
+    L("22B_NIGHTLIFE_WILL_YOU_TAKE_IT"),
+    L("22B_NIGHTLIFE_WHY_NOT"),
+    L("22B_NIGHTLIFE_ABSOLUTELY_NOT"),
   ],
   [
     "Your friend pulls you aside and says they scored some {d}.",
-    "Will you try it?",
-    "Let's do it",
-    "I'll sit this one out",
+    L("22B_NIGHTLIFE_WILL_YOU_TRY_IT"),
+    L("22B_NIGHTLIFE_LET_S_DO_IT"),
+    L("22B_NIGHTLIFE_I_LL_SIT_THIS_ONE"),
   ],
 ];
 const DRINK_SCENES_OUT = [
   [
     "While at an airport bar, a good looking bartender offers you a {d}.",
-    "Will you take it?",
-    "I'll sip on that!",
-    "Just a water please",
+    L("22B_NIGHTLIFE_WILL_YOU_TAKE_IT"),
+    L("22B_NIGHTLIFE_I_LL_SIP_ON_THAT"),
+    L("22B_NIGHTLIFE_JUST_A_WATER_PLEASE"),
   ],
   [
     "Your neighbor invites you over for a {d} on their porch.",
-    "Will you have one?",
-    "Pour me one",
-    "I'll pass",
+    L("22B_NIGHTLIFE_WILL_YOU_HAVE_ONE"),
+    L("22B_NIGHTLIFE_POUR_ME_ONE"),
+    L("22B_NIGHTLIFE_I_LL_PASS"),
   ],
   [
     "At a wedding reception, one of the groomsmen hands you a {d}.",
-    "Will you drink it?",
-    "Cheers to the couple!",
-    "Not tonight",
+    L("22B_NIGHTLIFE_WILL_YOU_DRINK_IT"),
+    L("22B_NIGHTLIFE_CHEERS_TO_THE_COUPLE"),
+    L("22B_NIGHTLIFE_NOT_TONIGHT"),
   ],
   [
     "A coworker pours you a {d} at the office holiday party.",
-    "Will you drink it?",
-    "Bottoms up!",
-    "I'm driving",
+    L("22B_NIGHTLIFE_WILL_YOU_DRINK_IT"),
+    L("22B_NIGHTLIFE_BOTTOMS_UP"),
+    L("22B_NIGHTLIFE_I_M_DRIVING"),
   ],
   [
     "On a long flight, the flight attendant offers you a complimentary {d}.",
-    "Will you take it?",
-    "Don't mind if I do",
-    "Just pretzels, thanks",
+    L("22B_NIGHTLIFE_WILL_YOU_TAKE_IT"),
+    L("22B_NIGHTLIFE_DON_T_MIND_IF_I"),
+    L("22B_NIGHTLIFE_JUST_PRETZELS_THANKS"),
   ],
 ];
 const DRUG_SCENES_OUT = [
   [
     "At a music festival, a stranger in a flower crown offers you some {d}.",
-    "What will you do?",
-    "Peace and love!",
-    "No thanks",
+    L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO"),
+    L("22B_NIGHTLIFE_PEACE_AND_LOVE"),
+    L("KID_EVENTS_NO_THANKS"),
   ],
   [
     "Your cousin pulls you aside at a family barbecue and offers you some {d}.",
-    "Will you take it?",
-    "Why not",
-    "Grandma's watching",
+    L("22B_NIGHTLIFE_WILL_YOU_TAKE_IT"),
+    L("22B_NIGHTLIFE_WHY_NOT"),
+    L("22B_NIGHTLIFE_GRANDMA_S_WATCHING"),
   ],
   [
     "A guy at the bus stop offers to sell you some {d} for cheap.",
-    "Will you take it?",
-    "I'll take it",
-    "Keep walking",
+    L("22B_NIGHTLIFE_WILL_YOU_TAKE_IT"),
+    L("22B_NIGHTLIFE_I_LL_TAKE_IT"),
+    L("MILEV_GREENBERETS_KEEP_WALKING"),
   ],
 ];
 const addictions = () => (state.addictions ||= []);
@@ -289,74 +289,74 @@ const DRUG_FROM = {
   Cigarette: 1880,
 };
 const OLD_DRUGS = [
-  ["Laudanum", "vice/sizzurp", "laudanum", [3, 8], 0.02, 1800, 1930],
-  ["Opium", "night/pill", "opium", [4, 10], 0.03, 1800, 1925],
-  ["Morphine", "night/syringe", "morphine", [6, 14], 0.05, 1855, 1960],
-  ["Cocaine", "night/pill", "cocaine", [5, 12], 0.04, 1860, 9999],
-  ["Hashish", "vice/weed", "hashish", [1, 4], 0, 1800, 1930],
-  ["Chloral Hydrate", "night/pill", "chloral", [3, 8], 0.04, 1869, 1950],
-  ["Ether", "vice/sizzurp", "ether", [2, 6], 0.01, 1842, 1920],
-  ["Snuff", "vice/cigarette", "nicotine", [1, 2], 0, 1800, 1910],
+  [FL_I18N.L("22B_NIGHTLIFE_LAUDANUM"), "vice/sizzurp", "laudanum", [3, 8], 0.02, 1800, 1930],
+  [FL_I18N.L("22B_NIGHTLIFE_OPIUM"), "night/pill", "opium", [4, 10], 0.03, 1800, 1925],
+  [FL_I18N.L("22B_NIGHTLIFE_MORPHINE"), "night/syringe", "morphine", [6, 14], 0.05, 1855, 1960],
+  [FL_I18N.L("22B_NIGHTLIFE_COCAINE"), "night/pill", "cocaine", [5, 12], 0.04, 1860, 9999],
+  [FL_I18N.L("22B_NIGHTLIFE_HASHISH"), "vice/weed", "hashish", [1, 4], 0, 1800, 1930],
+  [L("22B_NIGHTLIFE_CHLORAL_HYDRATE"), "night/pill", "chloral", [3, 8], 0.04, 1869, 1950],
+  [FL_I18N.L("22B_NIGHTLIFE_ETHER"), "vice/sizzurp", "ether", [2, 6], 0.01, 1842, 1920],
+  [FL_I18N.L("22B_NIGHTLIFE_SNUFF"), "vice/cigarette", "nicotine", [1, 2], 0, 1800, 1910],
 ];
 const OLD_DRINKS = [
-  ["Ale", "drink8"],
-  ["Whiskey", "drink9"],
-  ["Rum", "drink19"],
-  ["Gin", "drink1"],
-  ["Brandy", "drink11"],
-  ["Port Wine", "drink6"],
-  ["Bourbon", "drink10"],
-  ["Scotch", "drink3"],
-  ["Cognac", "drink7"],
-  ["Lager", "drink14"],
-  ["Hard Cider", "drink8"],
-  ["Moonshine", "drink9"],
+  [FL_I18N.L("ACCOUNT_MARKET_ALE"), "drink8"],
+  [FL_I18N.L("ACCOUNT_MARKET_WHISKEY"), "drink9"],
+  [FL_I18N.L("22B_NIGHTLIFE_RUM"), "drink19"],
+  [FL_I18N.L("22B_NIGHTLIFE_GIN"), "drink1"],
+  [FL_I18N.L("22B_NIGHTLIFE_BRANDY"), "drink11"],
+  [L("22B_NIGHTLIFE_PORT_WINE"), "drink6"],
+  [FL_I18N.L("22B_NIGHTLIFE_BOURBON"), "drink10"],
+  [FL_I18N.L("22B_NIGHTLIFE_SCOTCH"), "drink3"],
+  [FL_I18N.L("22B_NIGHTLIFE_COGNAC"), "drink7"],
+  [FL_I18N.L("22B_NIGHTLIFE_LAGER"), "drink14"],
+  [L("22B_NIGHTLIFE_HARD_CIDER"), "drink8"],
+  [FL_I18N.L("22B_NIGHTLIFE_MOONSHINE"), "drink9"],
 ];
 const OLD_DRUG_SCENES = [
   [
     "A traveling medicine man swears his bottle of {d} cures whatever ails you.",
-    "Will you try it?",
-    "Hand it over",
-    "No thank you",
+    L("22B_NIGHTLIFE_WILL_YOU_TRY_IT"),
+    L("KID_SOCIAL_HAND_IT_OVER"),
+    L("22B_NIGHTLIFE_NO_THANK_YOU"),
   ],
   [
     "In a smoky den down by the docks, a man offers you some {d}.",
-    "What will you do?",
-    "Just this once",
-    "Walk out",
+    L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO"),
+    L("22B_NIGHTLIFE_JUST_THIS_ONCE"),
+    L("MILEV_GREENBERETS_WALK_OUT"),
   ],
   [
     "The apothecary slips you some {d} to calm your nerves.",
-    "Will you take it?",
-    "For my nerves",
-    "I'll manage",
+    L("22B_NIGHTLIFE_WILL_YOU_TAKE_IT"),
+    L("22B_NIGHTLIFE_FOR_MY_NERVES"),
+    L("22B_NIGHTLIFE_I_LL_MANAGE"),
   ],
   [
     "A sailor at the tavern offers you some {d} he brought back from abroad.",
-    "Will you try it?",
-    "Why not",
-    "Not for me",
+    L("22B_NIGHTLIFE_WILL_YOU_TRY_IT"),
+    L("22B_NIGHTLIFE_WHY_NOT"),
+    L("22B_NIGHTLIFE_NOT_FOR_ME"),
   ],
 ];
 const OLD_DRINK_SCENES = [
-  ["A cowhand at the saloon buys you a {d}.", "Will you drink it?", "Much obliged", "I'll pass"],
+  ["A cowhand at the saloon buys you a {d}.", L("22B_NIGHTLIFE_WILL_YOU_DRINK_IT"), L("22B_NIGHTLIFE_MUCH_OBLIGED"), L("22B_NIGHTLIFE_I_LL_PASS")],
   [
     "At a barn dance, your neighbor passes you a jug of {d}.",
-    "Will you take a swig?",
-    "Bottoms up",
-    "Not tonight",
+    L("22B_NIGHTLIFE_WILL_YOU_TAKE_A_SWIG"),
+    L("22B_NIGHTLIFE_BOTTOMS_UP_2"),
+    L("22B_NIGHTLIFE_NOT_TONIGHT"),
   ],
   [
     "At a wedding feast, the bride's father pours you a {d}.",
-    "Will you drink it?",
-    "To the happy couple!",
-    "Just water",
+    L("22B_NIGHTLIFE_WILL_YOU_DRINK_IT"),
+    L("22B_NIGHTLIFE_TO_THE_HAPPY_COUPLE"),
+    L("22B_NIGHTLIFE_JUST_WATER"),
   ],
   [
     "A stranger at the tavern bets you can't down a {d} in one go.",
-    "Will you take the bet?",
-    "Watch me",
-    "I'm no fool",
+    L("22B_NIGHTLIFE_WILL_YOU_TAKE_THE_BET"),
+    L("22B_NIGHTLIFE_WATCH_ME"),
+    L("22B_NIGHTLIFE_I_M_NO_FOOL"),
   ],
 ];
 const viceYear = () => state.birthYear + state.age;
@@ -388,7 +388,7 @@ function viceCard(outside) {
     : [(drinkEntry = any(oldEra ? OLD_DRINKS : DRINKS))[0], drinkEntry[1], "alcohol", [1, 5], 0.006];
   var drinkEntry;
   const coughSyrup = isDrug && !oldEra && viceYear() >= 1990 && chance(0.12);
-  const title = coughSyrup ? "Cough Syrup" : viceName;
+  const title = coughSyrup ? L("22B_NIGHTLIFE_COUGH_SYRUP") : viceName;
   const shownName = coughSyrup ? "sizzurp" : viceName.toLowerCase().replace("lsd", "LSD");
   const [scene, aftermath, takeLabel, declineLabel] = any(
     oldEra
@@ -403,9 +403,9 @@ function viceCard(outside) {
           ? DRINK_SCENES_OUT
           : DRINK_SCENES,
   );
-  const clubNote = outside || oldEra ? "" : " at the club";
+  const clubNote = outside || oldEra ? "" : FL_I18N.L("22B_NIGHTLIFE_AT_THE_CLUB");
   jCard({
-    tag: "Vice",
+    tag: FL_I18N.L("22B_NIGHTLIFE_VICE"),
     iconSrc: coughSyrup ? "vice/sizzurp.png" : isDrug ? `${imageName}.png` : `vice/${imageName}.png`,
     title: title,
     lead: `${scene.replace("{d}", shownName)}<br><br>${aftermath}`,
@@ -425,32 +425,32 @@ function viceCard(outside) {
             `I ${isDrug || coughSyrup ? "took" : "drank"} ${isDrug && !coughSyrup ? "some " : "a "}${shownName}${clubNote}.`,
           );
           if (chance(coughSyrup ? 0.03 : overdoseChance)) {
-            say(`I overdosed on ${shownName}.`);
+            say(L("22B_NIGHTLIFE_I_OVERDOSED_ON", { SHOWN_NAME: shownName }));
             return notice(
-              "Overdose",
-              `You overdosed on ${shownName}.`,
-              () => die(`an overdose of ${shownName}`),
+              FL_I18N.L("22B_NIGHTLIFE_OVERDOSE"),
+              L("22B_NIGHTLIFE_YOU_OVERDOSED_ON", { SHOWN_NAME: shownName }),
+              () => die(L("22B_NIGHTLIFE_AN_OVERDOSE_OF", { SHOWN_NAME: shownName })),
               true,
             );
           }
           if (!isDrug && !coughSyrup) {
             drankAlcohol();
           }
-          const addiction = coughSyrup ? "cough syrup" : category;
+          const addiction = coughSyrup ? L("22B_NIGHTLIFE_COUGH_SYRUP_2") : category;
           const hooked = !addictions().includes(addiction) && chance(category === "alcohol" ? 0.03 : 0.3);
           notice(
-            any(["Cheers!", "Party animal", "Lit"]),
-            `You ${isDrug || coughSyrup ? "took" : "drank"} ${isDrug && !coughSyrup ? "some " : "a "}${shownName}.`,
+            any([FL_I18N.L("22B_NIGHTLIFE_CHEERS"), L("22B_NIGHTLIFE_PARTY_ANIMAL"), FL_I18N.L("22B_NIGHTLIFE_LIT")]),
+            FL_I18N.L("22B_NIGHTLIFE_YOU", { VALUE: isDrug || coughSyrup ? "took" : "drank", VALUE_2: isDrug && !coughSyrup ? "some " : "a ", SHOWN_NAME: shownName }),
             hooked
               ? () => {
                   addictions().push(addiction);
-                  say(`I became addicted to ${addiction}.`);
+                  say(L("22B_NIGHTLIFE_I_BECAME_ADDICTED_TO", { ADDICTION: addiction }));
                   queuePopup(() =>
                     illnessCard(
                       "vice/brain.png",
                       addiction[0].toUpperCase() + addiction.slice(1),
-                      `You are now addicted to ${addiction}.`,
-                      "Addiction",
+                      L("22B_NIGHTLIFE_YOU_ARE_NOW_ADDICTED_TO", { ADDICTION: addiction }),
+                      FL_I18N.L("22B_NIGHTLIFE_ADDICTION"),
                     ),
                   );
                 }
@@ -462,7 +462,7 @@ function viceCard(outside) {
       [
         declineLabel,
         () => {
-          say(`I turned down ${isDrug && !coughSyrup ? "some " : "a "}${shownName}${clubNote}.`);
+          say(L("22B_NIGHTLIFE_I_TURNED_DOWN", { VALUE: isDrug && !coughSyrup ? "some " : "a ", SHOWN_NAME: shownName, CLUB_NOTE: clubNote }));
         },
       ],
     ],
@@ -479,9 +479,9 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     if (drinks >= 3 && chance(0.4)) {
       say(
         pickR([
-          "Drinking took the edge off my worries this year.",
-          "A few drinks helped me forget my troubles this year.",
-          "The bottle kept my nerves steady this year.",
+          L("22B_NIGHTLIFE_DRINKING_TOOK_THE_EDGE_OFF"),
+          L("22B_NIGHTLIFE_A_FEW_DRINKS_HELPED_ME"),
+          L("22B_NIGHTLIFE_THE_BOTTLE_KEPT_MY_NERVES"),
         ]),
       );
     }
@@ -491,13 +491,13 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     const risk = state.risk && state.risk.addiction ? 1 + state.risk.addiction : 1;
     if (chance(Math.min(0.65, ((drinks - 2) * 0.04 + booze.streak * 0.08) * risk))) {
       addictions().push("alcohol");
-      say("I became addicted to alcohol from drinking so heavily, year after year.");
+      say(L("22B_NIGHTLIFE_I_BECAME_ADDICTED_TO_ALCOHOL"));
       queuePopup(() =>
         illnessCard(
           "vice/brain.png",
-          "Alcohol",
-          "Years of heavy drinking have caught up with you. You are now addicted to alcohol.",
-          "Addiction",
+          FL_I18N.L("22B_NIGHTLIFE_ALCOHOL"),
+          L("22B_NIGHTLIFE_YEARS_OF_HEAVY_DRINKING_HAVE"),
+          FL_I18N.L("22B_NIGHTLIFE_ADDICTION"),
         ),
       );
     }
@@ -514,10 +514,10 @@ document.getElementById("ageBtn").addEventListener("click", () => {
 // 3. REHAB AND ADDICTION
 // =================================================================================================
 const REHAB = [
-  ["State-funded program", 0, 0.3, "a state-funded rehab program"],
-  ["Outpatient clinic", [2000, 6000], 0.5, "an outpatient clinic"],
-  ["Residential rehab", [15000, 30000], 0.72, "a residential rehab center"],
-  ["Luxury rehab resort", [60000, 120000], 0.9, "a luxury rehab resort"],
+  [L("22B_NIGHTLIFE_STATE_FUNDED_PROGRAM"), 0, 0.3, L("22B_NIGHTLIFE_A_STATE_FUNDED_REHAB_PROGRAM")],
+  [L("22B_NIGHTLIFE_OUTPATIENT_CLINIC"), [2000, 6000], 0.5, L("22B_NIGHTLIFE_AN_OUTPATIENT_CLINIC")],
+  [L("22B_NIGHTLIFE_RESIDENTIAL_REHAB"), [15000, 30000], 0.72, L("22B_NIGHTLIFE_A_RESIDENTIAL_REHAB_CENTER")],
+  [L("22B_NIGHTLIFE_LUXURY_REHAB_RESORT"), [60000, 120000], 0.9, L("22B_NIGHTLIFE_A_LUXURY_REHAB_RESORT")],
 ];
 function openRehab() {
   if (window.DRUG_USE) {
@@ -525,7 +525,7 @@ function openRehab() {
   }
   const list = addictions();
   if (!list.length) {
-    return notice("Rehab", "You aren't addicted to anything right now.", null, true);
+    return notice(FL_I18N.L("TIMBER_METALS_REHAB"), L("22B_NIGHTLIFE_YOU_AREN_T_ADDICTED_TO"), null, true);
   }
   const costs = REHAB.map(([, range]) =>
     range
@@ -535,7 +535,12 @@ function openRehab() {
       : 0,
   );
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="rhX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">Rehab</div>\n      <h4><img src="vice/brain.png" alt=""><span>Rehab</span></h4>\n      <div class="lead">Get help beating one of your addictions. Better programs cost more but work more often.</div>\n      <label class="hr-lab">Pick your addiction:</label><div class="hr-sel"><select id="rhAdd">${list.map((addiction, index) => `<option value="${index}">${capFirst(addiction)}</option>`).join("")}</select></div>\n      <label class="hr-lab">Pick your program:</label><div class="hr-sel"><select id="rhProg">${REHAB.map(([place], index) => `<option value="${index}">${place} (${costs[index] ? usd(costs[index]) : "Free"})</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="rhGo">Check in</button></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="rhX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("TIMBER_METALS_REHAB")}</div>
+      <h4><img src="vice/brain.png" alt=""><span>${FL_I18N.L("TIMBER_METALS_REHAB")}</span></h4>
+      <div class="lead">${FL_I18N.L("22B_NIGHTLIFE_GET_HELP_BEATING_ONE_OF")}</div>
+      <label class="hr-lab">${FL_I18N.L("22B_NIGHTLIFE_PICK_YOUR_ADDICTION")}</label><div class="hr-sel"><select id="rhAdd">${list.map((addiction, index) => `<option value="${index}">${capFirst(addiction)}</option>`).join("")}</select></div>
+      <label class="hr-lab">${FL_I18N.L("22B_NIGHTLIFE_PICK_YOUR_PROGRAM")}</label><div class="hr-sel"><select id="rhProg">${REHAB.map(([place], index) => `<option value="${index}">${place} (${costs[index] ? usd(costs[index]) : FL_I18N.L("ACCOUNT_MARKET_FREE")})</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="rhGo">${FL_I18N.L("22B_NIGHTLIFE_CHECK_IN")}</button></div>`;
   ev.style.overflow = "visible";
   const close = () => {
     evWrap.classList.remove("open");
@@ -548,7 +553,7 @@ function openRehab() {
     const [, , odds, place] = REHAB[index];
     const cost = costs[index];
     if (state.money < cost) {
-      return notice("Flat broke", `You can't afford ${place}.`, null, false, brokeRows(cost));
+      return notice(L("HOUSING_CARS_FLAT_BROKE"), L("22B_NIGHTLIFE_YOU_CAN_T_AFFORD", { PLACE: place }), null, false, brokeRows(cost));
     } else {
       close();
       screen.classList.remove("open");
@@ -564,22 +569,22 @@ function openRehab() {
               Health: +rint(4, 10),
               Happiness: +rint(6, 12),
             },
-            `I completed ${place} and beat my ${addiction} addiction!`,
+            L("22B_NIGHTLIFE_I_COMPLETED_AND_BEAT_MY", { PLACE: place, ADDICTION: addiction }),
           ),
         );
-        return notice("Clean", `You completed ${place} and beat your ${addiction} addiction!`, null, true);
+        return notice(FL_I18N.L("22B_NIGHTLIFE_CLEAN"), L("22B_NIGHTLIFE_YOU_COMPLETED_AND_BEAT_YOUR", { PLACE: place, ADDICTION: addiction }), null, true);
       } else {
         say(
           fx(
             {
               Happiness: -rint(1, 4),
             },
-            `I went to ${place} for my ${addiction} addiction, but I relapsed.`,
+            L("22B_NIGHTLIFE_I_WENT_TO_FOR_MY", { PLACE: place, ADDICTION: addiction }),
           ),
         );
         notice(
-          "Relapse",
-          `You went to ${place} for your ${addiction} addiction, but you relapsed.<br><br>Don't give up. You can try again.`,
+          FL_I18N.L("22B_NIGHTLIFE_RELAPSE"),
+          `${FL_I18N.L("22B_NIGHTLIFE_YOU_WENT_TO_FOR_YOUR", { PLACE: place, ADDICTION: addiction })}<br><br>${FL_I18N.L("22B_NIGHTLIFE_DON_T_GIVE_UP_YOU")}`,
           null,
           true,
         );
@@ -604,15 +609,15 @@ document.getElementById("ageBtn").addEventListener("click", () => {
   const quit = addictions().find(() => chance(0.04));
   if (quit) {
     addictions().splice(addictions().indexOf(quit), 1);
-    say(`I managed to quit ${quit} on my own.`);
+    say(L("22B_NIGHTLIFE_I_MANAGED_TO_QUIT_ON", { QUIT: quit }));
   }
   renderStats();
   const deadly = addictions().find((item) =>
     ["fentanyl", "heroin", "meth", "cocaine", "painkillers"].includes(item),
   );
   if (deadly && chance(0.04)) {
-    say(`I overdosed on ${deadly}.`);
-    setTimeout(() => die(`an overdose of ${deadly}`), 500);
+    say(L("22B_NIGHTLIFE_I_OVERDOSED_ON_2", { DEADLY: deadly }));
+    setTimeout(() => die(L("22B_NIGHTLIFE_AN_OVERDOSE_OF_2", { DEADLY: deadly })), 500);
   }
 });
 
@@ -620,70 +625,74 @@ document.getElementById("ageBtn").addEventListener("click", () => {
 // 4. CLUB ARGUMENTS AND FIGHTS
 // =================================================================================================
 const CLUB_FIGHT_MOVES = [
-  "Roundhouse Kick",
-  "Uppercut",
-  "Punch",
-  "Slap",
-  "Headbutt",
-  "Elbow Strike",
-  "Body Slam",
-  "Haymaker",
-  "Karate Chop",
-  "Knee Strike",
+  L("22B_NIGHTLIFE_ROUNDHOUSE_KICK"),
+  FL_I18N.L("22B_NIGHTLIFE_UPPERCUT"),
+  FL_I18N.L("22B_NIGHTLIFE_PUNCH"),
+  FL_I18N.L("22B_NIGHTLIFE_SLAP"),
+  FL_I18N.L("22B_NIGHTLIFE_HEADBUTT"),
+  L("22B_NIGHTLIFE_ELBOW_STRIKE"),
+  L("22B_NIGHTLIFE_BODY_SLAM"),
+  FL_I18N.L("22B_NIGHTLIFE_HAYMAKER"),
+  L("22B_NIGHTLIFE_KARATE_CHOP"),
+  L("22B_NIGHTLIFE_KNEE_STRIKE"),
 ];
 function clubArgument() {
   const gender = chance(0.75) ? "m" : "f";
   const them = gender === "f" ? "her" : "him";
-  const subject = gender === "f" ? "She" : "He";
-  const possessive = gender === "f" ? "Her" : "His";
+  const subject = gender === "f" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
+  const possessive = gender === "f" ? FL_I18N.L("WAR_AND_HER") : FL_I18N.L("WAR_AND_HIS");
   jCard({
-    tag: "Conflict",
+    tag: FL_I18N.L("WAR_AND_CONFLICT"),
     iconSrc: "emoji/1f92c.png",
-    title: "Argument",
+    title: FL_I18N.L("FIGHT_EVENTS_ARGUMENT"),
     surprise: true,
-    lead: `Someone on the dancefloor started arguing with you because you bumped into ${them}.`,
+    lead: L("22B_NIGHTLIFE_SOMEONE_ON_THE_DANCEFLOOR_STARTED", { THEM: them }),
     choices: [
       [
-        `Walk away from ${them}`,
+        L("22B_NIGHTLIFE_WALK_AWAY_FROM", { THEM: them }),
         () => {
-          say("I walked away from an argument at the club.");
+          say(L("22B_NIGHTLIFE_I_WALKED_AWAY_FROM_AN"));
         },
       ],
       [
-        `Attack ${them}`,
+        FL_I18N.L("22B_NIGHTLIFE_ATTACK", { THEM: them }),
         () =>
           setTimeout(() => {
             ev.classList.remove("death18");
-            ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">Conflict</div><h4><img src="kid/fist.png" alt=""><span>Attack</span></h4>\n            <div class="lead">How will you attack ${them}?</div>\n            <label class="hr-lab">Pick your move:</label><div class="hr-sel"><select id="cfMove">${CLUB_FIGHT_MOVES.map((move) => `<option>${move}</option>`).join("")}</select></div>\n            <label class="hr-lab">Pick your target:</label><div class="hr-sel"><select id="cfTarget">${ATTACK_TARGETS.map((part) => `<option value="${part}">${possessive} ${part}</option>`).join("")}</select></div>\n            <button class="jm-apply ev-btn" id="cfGo">Attack ${them}</button></div>`;
+            ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("WAR_AND_CONFLICT")}</div><h4><img src="kid/fist.png" alt=""><span>${FL_I18N.L("CRIME_AND_ATTACK_2")}</span></h4>
+            <div class="lead">${FL_I18N.L("22B_NIGHTLIFE_HOW_WILL_YOU_ATTACK", { THEM: them })}</div>
+            <label class="hr-lab">${FL_I18N.L("CRIME_AND_PICK_YOUR_MOVE")}</label><div class="hr-sel"><select id="cfMove">${CLUB_FIGHT_MOVES.map((move) => `<option>${move}</option>`).join("")}</select></div>
+            <label class="hr-lab">${FL_I18N.L("CRIME_AND_PICK_YOUR_TARGET")}</label><div class="hr-sel"><select id="cfTarget">${ATTACK_TARGETS.map((part) => `<option value="${part}">${possessive} ${part}</option>`).join("")}</select></div>
+            <button class="jm-apply ev-btn" id="cfGo">${FL_I18N.L("22B_NIGHTLIFE_ATTACK", { THEM: them })}</button></div>`;
             evWrap.classList.add("open");
             document.getElementById("cfGo").onclick = () => {
               const attack = document.getElementById("cfMove").value.toLowerCase();
               const target = document.getElementById("cfTarget").value;
               const damage = rint(20, 100);
               evWrap.classList.remove("open");
-              say("I attacked someone who argued with me at the club.");
+              say(L("22B_NIGHTLIFE_I_ATTACKED_SOMEONE_WHO_ARGUED"));
               notice(
-                "Take that",
-                `You delivered a${/^[aeiou]/.test(attack) ? "n" : ""} ${attack} to ${gender === "f" ? "her" : "his"} ${target}!`,
+                L("CRIME_AND_TAKE_THAT"),
+                L("22B_NIGHTLIFE_YOU_DELIVERED_A_TO", { VALUE: /^[aeiou]/.test(attack) ? "n" : "", ATTACK: attack, VALUE_2: gender === "f" ? "her" : "his", TARGET: target }),
                 () => {
                   if (chance(0.4)) {
-                    say(`${subject} called the cops on me.`);
+                    say(L("22B_NIGHTLIFE_CALLED_THE_COPS_ON_ME", { SUBJECT: subject }));
                     notice(
-                      "What a snitch",
-                      `${subject} called the cops on you!`,
+                      L("RELATIONSHIPS_AND_WHAT_A_SNITCH"),
+                      L("22B_NIGHTLIFE_CALLED_THE_COPS_ON_YOU", { SUBJECT: subject }),
                       () => arrest("assault"),
                       true,
                     );
                   }
                 },
                 true,
-                `<div class="ev-bars nb"><b>Damage</b><i><u style="width:${damage}%;background:#b3261e"></u></i></div>`,
+                `<div class="ev-bars nb"><b>${FL_I18N.L("ERA_ACTIVITIES_DAMAGE")}</b><i><u style="width:${damage}%;background:#b3261e"></u></i></div>`,
               );
             };
           }, 80),
       ],
       [
-        `Argue back to ${them}`,
+        L("22B_NIGHTLIFE_ARGUE_BACK_TO", { THEM: them }),
         () => {
           if (chance(0.3)) {
             hurt();
@@ -693,18 +702,18 @@ function clubArgument() {
               },
               "",
             );
-            say(`I argued with someone at the club and ${gender === "f" ? "she" : "he"} punched me.`);
+            say(L("22B_NIGHTLIFE_I_ARGUED_WITH_SOMEONE_AT", { VALUE: gender === "f" ? "she" : "he" }));
             return notice(
-              "Ouch!",
-              `You argued back and ${gender === "f" ? "she" : "he"} punched you in the face!`,
+              L("22B_NIGHTLIFE_OUCH"),
+              L("22B_NIGHTLIFE_YOU_ARGUED_BACK_AND_PUNCHED", { VALUE: gender === "f" ? "she" : "he" }),
               null,
               true,
             );
           }
-          say("I argued with someone at the club.");
+          say(L("22B_NIGHTLIFE_I_ARGUED_WITH_SOMEONE_AT_2"));
           notice(
-            "Heated",
-            "You and the stranger shouted at each other until the bouncer split you up.",
+            FL_I18N.L("22B_NIGHTLIFE_HEATED"),
+            L("22B_NIGHTLIFE_YOU_AND_THE_STRANGER_SHOUTED"),
             null,
             true,
           );
@@ -723,81 +732,81 @@ const hit = (kind) => {
 // =================================================================================================
 state.pets = [];
 const PET_NAMES = [
-  "Ryleigh",
-  "Panther",
-  "Zelda",
-  "Moneypenny",
-  "Dot",
-  "Giovanni",
-  "Fender",
-  "Amaya",
-  "Sheila",
-  "Odin",
-  "Slim",
-  "Juju",
-  "Christian",
-  "Speck",
-  "Oro",
-  "Federico",
-  "Monte",
-  "Felix",
-  "Biscuit",
-  "Luna",
-  "Max",
-  "Bella",
-  "Charlie",
-  "Coco",
-  "Rocky",
-  "Daisy",
-  "Milo",
-  "Nala",
-  "Simba",
-  "Oreo",
-  "Pepper",
-  "Ziggy",
-  "Bruno",
-  "Mochi",
-  "Peanut",
-  "Shadow",
-  "Ginger",
-  "Buster",
-  "Rosie",
-  "Loki",
-  "Tank",
-  "Pickles",
-  "Waffles",
-  "Noodle",
-  "Gizmo",
-  "Pumpkin",
-  "Snickers",
-  "Duke",
-  "Sasha",
-  "Ace",
-  "Bandit",
-  "Cleo",
-  "Kiwi",
-  "Sunny",
-  "Pip",
-  "Hazel",
-  "Rex",
-  "Zeus",
-  "Apollo",
-  "Mittens",
-  "Smokey",
-  "Toffee",
-  "Bubbles",
-  "Nemo",
-  "Scales",
-  "Sir Hiss",
-  "Chewie",
-  "Kong",
+  FL_I18N.L("22B_NIGHTLIFE_RYLEIGH"),
+  FL_I18N.L("22B_NIGHTLIFE_PANTHER"),
+  FL_I18N.L("22B_NIGHTLIFE_ZELDA"),
+  FL_I18N.L("22B_NIGHTLIFE_MONEYPENNY"),
+  FL_I18N.L("22B_NIGHTLIFE_DOT"),
+  FL_I18N.L("22B_NIGHTLIFE_GIOVANNI"),
+  FL_I18N.L("22B_NIGHTLIFE_FENDER"),
+  FL_I18N.L("22B_NIGHTLIFE_AMAYA"),
+  FL_I18N.L("22B_NIGHTLIFE_SHEILA"),
+  FL_I18N.L("22B_NIGHTLIFE_ODIN"),
+  FL_I18N.L("CRIME_AND_SLIM"),
+  FL_I18N.L("22B_NIGHTLIFE_JUJU"),
+  FL_I18N.L("22B_NIGHTLIFE_CHRISTIAN"),
+  FL_I18N.L("22B_NIGHTLIFE_SPECK"),
+  FL_I18N.L("22B_NIGHTLIFE_ORO"),
+  FL_I18N.L("22B_NIGHTLIFE_FEDERICO"),
+  FL_I18N.L("22B_NIGHTLIFE_MONTE"),
+  FL_I18N.L("22B_NIGHTLIFE_FELIX"),
+  FL_I18N.L("CRIME_AND_BISCUIT"),
+  FL_I18N.L("22B_NIGHTLIFE_LUNA"),
+  FL_I18N.L("CRIME_AND_MAX"),
+  FL_I18N.L("22B_NIGHTLIFE_BELLA"),
+  FL_I18N.L("22B_NIGHTLIFE_CHARLIE"),
+  FL_I18N.L("ACCOUNT_MARKET_COCO"),
+  FL_I18N.L("22B_NIGHTLIFE_ROCKY"),
+  FL_I18N.L("MARKET_HORSES_DAISY"),
+  FL_I18N.L("22B_NIGHTLIFE_MILO"),
+  FL_I18N.L("22B_NIGHTLIFE_NALA"),
+  FL_I18N.L("22B_NIGHTLIFE_SIMBA"),
+  FL_I18N.L("22B_NIGHTLIFE_OREO"),
+  FL_I18N.L("MARKET_HORSES_PEPPER"),
+  FL_I18N.L("22B_NIGHTLIFE_ZIGGY"),
+  FL_I18N.L("22B_NIGHTLIFE_BRUNO"),
+  FL_I18N.L("22B_NIGHTLIFE_MOCHI"),
+  FL_I18N.L("22B_NIGHTLIFE_PEANUT"),
+  FL_I18N.L("MARKET_HORSES_SHADOW"),
+  FL_I18N.L("MARKET_HORSES_GINGER"),
+  FL_I18N.L("22B_NIGHTLIFE_BUSTER"),
+  FL_I18N.L("22B_NIGHTLIFE_ROSIE"),
+  FL_I18N.L("ACCOUNT_MARKET_LOKI"),
+  FL_I18N.L("CRIME_AND_TANK"),
+  FL_I18N.L("22B_NIGHTLIFE_PICKLES"),
+  FL_I18N.L("22B_NIGHTLIFE_WAFFLES"),
+  FL_I18N.L("22B_NIGHTLIFE_NOODLE"),
+  FL_I18N.L("22B_NIGHTLIFE_GIZMO"),
+  FL_I18N.L("22B_NIGHTLIFE_PUMPKIN"),
+  FL_I18N.L("22B_NIGHTLIFE_SNICKERS"),
+  FL_I18N.L("SETUP_AND_DUKE"),
+  FL_I18N.L("22B_NIGHTLIFE_SASHA"),
+  FL_I18N.L("22B_NIGHTLIFE_ACE"),
+  FL_I18N.L("22B_NIGHTLIFE_BANDIT"),
+  FL_I18N.L("22B_NIGHTLIFE_CLEO"),
+  FL_I18N.L("ACCOUNT_MARKET_KIWI"),
+  FL_I18N.L("JOBS_AND_SUNNY"),
+  FL_I18N.L("22B_NIGHTLIFE_PIP"),
+  FL_I18N.L("HAIR_AND_HAZEL"),
+  FL_I18N.L("22B_NIGHTLIFE_REX"),
+  FL_I18N.L("22B_NIGHTLIFE_ZEUS"),
+  FL_I18N.L("ACCOUNT_MARKET_APOLLO"),
+  FL_I18N.L("22B_NIGHTLIFE_MITTENS"),
+  FL_I18N.L("22B_NIGHTLIFE_SMOKEY"),
+  FL_I18N.L("22B_NIGHTLIFE_TOFFEE"),
+  FL_I18N.L("22B_NIGHTLIFE_BUBBLES"),
+  FL_I18N.L("22B_NIGHTLIFE_NEMO"),
+  FL_I18N.L("22B_NIGHTLIFE_SCALES"),
+  L("22B_NIGHTLIFE_SIR_HISS"),
+  FL_I18N.L("22B_NIGHTLIFE_CHEWIE"),
+  FL_I18N.L("22B_NIGHTLIFE_KONG"),
 ];
 const PET_COLORS = {
-  Dog: ["Brown", "Black", "White", "Tan", "Golden", "Gray", "Brindle", "Spotted", "Red", "Cream"],
-  Cat: ["Orange", "Black", "White", "Gray", "Calico", "Cream", "Brown", "Tabby"],
-  Bird: ["Green", "Yellow", "Blue", "Red", "White", "Gray"],
-  Fish: ["Orange", "Red", "Blue", "Purple", "Gold"],
-  Snake: ["Brown", "Orange", "Green", "Yellow", "Black", "Striped"],
+  Dog: [FL_I18N.L("BUSINESSES_AND_BROWN"), FL_I18N.L("AVATAR_AND_BLACK"), FL_I18N.L("AVATAR_AND_WHITE"), FL_I18N.L("HAIR_AND_TAN"), FL_I18N.L("JOBS_AND_GOLDEN"), FL_I18N.L("AVATAR_AND_GRAY"), FL_I18N.L("22B_NIGHTLIFE_BRINDLE"), FL_I18N.L("22B_NIGHTLIFE_SPOTTED"), FL_I18N.L("MARKET_HORSES_RED"), FL_I18N.L("22B_NIGHTLIFE_CREAM")],
+  Cat: [FL_I18N.L("HAIR_AND_ORANGE"), FL_I18N.L("AVATAR_AND_BLACK"), FL_I18N.L("AVATAR_AND_WHITE"), FL_I18N.L("AVATAR_AND_GRAY"), FL_I18N.L("22B_NIGHTLIFE_CALICO"), FL_I18N.L("22B_NIGHTLIFE_CREAM"), FL_I18N.L("BUSINESSES_AND_BROWN"), FL_I18N.L("22B_NIGHTLIFE_TABBY")],
+  Bird: [FL_I18N.L("JOBS_AND_GREEN"), FL_I18N.L("HAIR_AND_YELLOW"), FL_I18N.L("JOBS_AND_BLUE"), FL_I18N.L("MARKET_HORSES_RED"), FL_I18N.L("AVATAR_AND_WHITE"), FL_I18N.L("AVATAR_AND_GRAY")],
+  Fish: [FL_I18N.L("HAIR_AND_ORANGE"), FL_I18N.L("MARKET_HORSES_RED"), FL_I18N.L("JOBS_AND_BLUE"), FL_I18N.L("HAIR_AND_PURPLE"), FL_I18N.L("ACCOUNT_MARKET_GOLD")],
+  Snake: [FL_I18N.L("BUSINESSES_AND_BROWN"), FL_I18N.L("HAIR_AND_ORANGE"), FL_I18N.L("JOBS_AND_GREEN"), FL_I18N.L("HAIR_AND_YELLOW"), FL_I18N.L("AVATAR_AND_BLACK"), FL_I18N.L("22B_NIGHTLIFE_STRIPED")],
 };
 const petSprite = (pet) => `pets/${pet.sprite}.png`;
 const petWord = (pet) => {
@@ -811,14 +820,14 @@ const petWord = (pet) => {
 };
 const petAgeLabel = (pet) =>
   pet.age > 0
-    ? `${pet.age}-Year Old ${pet.species}`
+    ? L("22B_NIGHTLIFE_YEAR_OLD", { AGE: pet.age, SPECIES: pet.species })
     : pet.species === "Dog"
-      ? "Puppy"
+      ? FL_I18N.L("22B_NIGHTLIFE_PUPPY")
       : pet.species === "Cat"
-        ? "Kitten"
-        : `Baby ${pet.species}`;
+        ? FL_I18N.L("22B_NIGHTLIFE_KITTEN")
+        : FL_I18N.L("22B_NIGHTLIFE_BABY", { SPECIES: pet.species });
 const pHim = (pet) => (pet.g === "m" ? "him" : "her");
-const pHe = (pet) => (pet.g === "m" ? "He" : "She");
+const pHe = (pet) => (pet.g === "m" ? "He" : FL_I18N.L("LIFE_EVENTS_SHE"));
 function makePet(template, source) {
   let pet = template;
   if (template.n === "Mutt") {
@@ -872,7 +881,7 @@ function makePet(template, source) {
     g: gender,
     age: age,
     life: template.life,
-    color: pickR(PET_COLORS[template.sp] || ["Brown", "Gray", "Black", "White"]),
+    color: pickR(PET_COLORS[template.sp] || [FL_I18N.L("BUSINESSES_AND_BROWN"), FL_I18N.L("AVATAR_AND_GRAY"), FL_I18N.L("AVATAR_AND_BLACK"), FL_I18N.L("AVATAR_AND_WHITE")]),
     price: price,
     expense: Math.max(15, Math.min(3000, Math.round(price * (0.08 + Math.random() * 0.05)))),
     health: rint(50, 100),
@@ -920,29 +929,29 @@ function openPets() {
     cats: catBreeds(),
     exotic: makePet(pickR(petPool("x")), "exotic"),
   };
-  sTitle.textContent = "PETS";
+  sTitle.textContent = FL_I18N.L("22B_NIGHTLIFE_PETS");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
   const petRow = (key, img, title, detail, marker, disabled) =>
     `<div class="row${disabled ? " dis" : ""}" data-pt="${key}"><img src="pets/${img}.png"><div class="t"><b>${title}</b><span>${detail}</span></div>${disabled ? "" : marker}</div>`;
   sList.innerHTML =
-    petRow("shelter", "ui-shelter", "Animal Shelter", "Rescue an animal in need", CHEV) +
-    petRow("cats", "ui-cat", "Cat Breeders", "Buy a pure bred cat", CHEV) +
-    petRow("dogs", "ui-dog", "Dog Breeders", "Buy a pure bred dog", CHEV) +
-    petRow("exotic", "ui-exotic", "Exotic Pet Dealer", "Look for an exotic pet", DOTS, state.age < 18) +
+    petRow("shelter", "ui-shelter", L("HOUSING_CARS_ANIMAL_SHELTER"), L("22B_NIGHTLIFE_RESCUE_AN_ANIMAL_IN_NEED"), CHEV) +
+    petRow("cats", "ui-cat", L("22B_NIGHTLIFE_CAT_BREEDERS"), L("22B_NIGHTLIFE_BUY_A_PURE_BRED_CAT"), CHEV) +
+    petRow("dogs", "ui-dog", L("22B_NIGHTLIFE_DOG_BREEDERS"), L("22B_NIGHTLIFE_BUY_A_PURE_BRED_DOG"), CHEV) +
+    petRow("exotic", "ui-exotic", L("22B_NIGHTLIFE_EXOTIC_PET_DEALER"), L("22B_NIGHTLIFE_LOOK_FOR_AN_EXOTIC_PET"), DOTS, state.age < 18) +
     (mods.exoticMarket
       ? petRow(
           "market",
           "ui-exoticpet",
-          "Exotic Animal Market",
-          "Every exotic animal at real-world prices",
+          L("22B_NIGHTLIFE_EXOTIC_ANIMAL_MARKET"),
+          L("22B_NIGHTLIFE_EVERY_EXOTIC_ANIMAL_AT_REAL"),
           CHEV,
           state.age < 18,
         )
       : "") +
-    petRow("horse", "ui-horse", "Horse Ranch", "Buy a horse", "", true) +
-    petRow("store", "ui-store", "Pet Store", "Visit the pet store", CHEV);
+    petRow("horse", "ui-horse", L("22B_NIGHTLIFE_HORSE_RANCH"), L("22B_NIGHTLIFE_BUY_A_HORSE"), "", true) +
+    petRow("store", "ui-store", L("22B_NIGHTLIFE_PET_STORE"), L("22B_NIGHTLIFE_VISIT_THE_PET_STORE"), CHEV);
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-pt]").forEach(
     (row) =>
@@ -952,8 +961,8 @@ function openPets() {
           if (kind === "market") {
             if (state.age < 18) {
               return notice(
-                "Exotic Animal Market",
-                "You must be at least 18 to buy an exotic pet.",
+                L("22B_NIGHTLIFE_EXOTIC_ANIMAL_MARKET"),
+                L("22B_NIGHTLIFE_YOU_MUST_BE_AT_LEAST_2"),
                 null,
                 true,
               );
@@ -961,22 +970,22 @@ function openPets() {
               return openExoticMarket();
             }
           } else if (kind === "shelter") {
-            return petListing("ANIMAL SHELTER", state.petShop.shelter, "shelter");
+            return petListing(L("22B_NIGHTLIFE_ANIMAL_SHELTER"), state.petShop.shelter, "shelter");
           } else if (kind === "store") {
-            return petListing("PET STORE", state.petShop.store, "store");
+            return petListing(L("22B_NIGHTLIFE_PET_STORE_2"), state.petShop.store, "store");
           } else if (kind === "cats") {
-            return breedList("CAT BREEDERS", state.petShop.cats, "This Year's Breeds");
+            return breedList(L("22B_NIGHTLIFE_CAT_BREEDERS_2"), state.petShop.cats, L("22B_NIGHTLIFE_THIS_YEAR_S_BREEDS"));
           } else if (kind === "dogs") {
-            return breedList("DOG BREEDERS", state.petShop.dogs, "This Year's Breeds");
+            return breedList(L("22B_NIGHTLIFE_DOG_BREEDERS_2"), state.petShop.dogs, L("22B_NIGHTLIFE_THIS_YEAR_S_BREEDS"));
           } else if (kind === "exotic") {
             if (state.age < 18) {
-              return notice("Exotic Pet Dealer", "You must be at least 18 to buy an exotic pet.", null, true);
+              return notice(L("22B_NIGHTLIFE_EXOTIC_PET_DEALER"), L("22B_NIGHTLIFE_YOU_MUST_BE_AT_LEAST_2"), null, true);
             } else if (state.petShop.exotic) {
               return petBuyCard(state.petShop.exotic, "exotic");
             } else {
               return notice(
-                "Exotic Pet Dealer",
-                "The exotic pet dealer doesn't have any more animals this year. Check back next year!",
+                L("22B_NIGHTLIFE_EXOTIC_PET_DEALER"),
+                L("22B_NIGHTLIFE_THE_EXOTIC_PET_DEALER_DOESN"),
                 null,
                 true,
               );
@@ -1023,14 +1032,14 @@ const EXOTIC_REAL_PRICES = {
   "Burmese Python": 250,
 };
 function openExoticMarket() {
-  sTitle.textContent = "EXOTIC MARKET";
+  sTitle.textContent = L("22B_NIGHTLIFE_EXOTIC_MARKET");
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openPets;
   const exotics = petPool("x")
     .map((pet) => [pet, EXOTIC_REAL_PRICES[pet.n] || 5000])
     .sort((first, second) => second[1] - first[1]);
   sList.innerHTML =
-    '<div class="sec">Real-World Prices</div>' +
+    `<div class="sec">${FL_I18N.L("22B_NIGHTLIFE_REAL_WORLD_PRICES")}</div>` +
     exotics
       .map(
         ([pet, price], index) =>
@@ -1086,14 +1095,14 @@ function breedList(title, pets, heading) {
 // 7. PET CARDS AND BUYING
 // =================================================================================================
 const petHead = (pet) =>
-  `<div class="ev-tag" style="margin-top:12px"><img class="ev-av" src="${petSprite(pet)}" style="object-fit:contain"><span class="who">${pet.name}</span><span class="kind">${pet.species === "Dog" || pet.species === "Cat" ? pet.species : "Pet"}</span></div>`;
+  `<div class="ev-tag" style="margin-top:12px"><img class="ev-av" src="${petSprite(pet)}" style="object-fit:contain"><span class="who">${pet.name}</span><span class="kind">${pet.species === "Dog" || pet.species === "Cat" ? pet.species : FL_I18N.L("KID_EVENTS_PET")}</span></div>`;
 const petBars = (pet, withRelationship) =>
-  `<div class="ev-bars">${(withRelationship ? [["Relationship", pet.rel]] : [])
+  `<div class="ev-bars">${(withRelationship ? [[FL_I18N.L("WAR_AND_RELATIONSHIP"), pet.rel]] : [])
     .concat([
-      ["Health", pet.health],
-      ["Happiness", pet.happy],
-      ["Smarts", pet.smarts],
-      ["Craziness", pet.crazy, "o"],
+      [FL_I18N.L("KID_EVENTS_HEALTH"), pet.health],
+      [FL_I18N.L("LIFE_EVENTS_HAPPINESS"), pet.happy],
+      [FL_I18N.L("LIFE_EVENTS_SMARTS"), pet.smarts],
+      [FL_I18N.L("RELATIONSHIPS_AND_CRAZINESS"), pet.crazy, "o"],
     ])
     .map(
       ([label, value, flip]) =>
@@ -1115,11 +1124,11 @@ function petCard(html) {
 }
 function petBuyCard(pet, source, list) {
   const sourceName = {
-    shelter: "animal shelter",
-    store: "pet store",
+    shelter: L("22B_NIGHTLIFE_ANIMAL_SHELTER_2"),
+    store: L("22B_NIGHTLIFE_PET_STORE_3"),
     breeder: "breeder",
-    exotic: "exotic pet dealer",
-    market: "exotic animal market",
+    exotic: L("22B_NIGHTLIFE_EXOTIC_PET_DEALER_2"),
+    market: L("22B_NIGHTLIFE_EXOTIC_ANIMAL_MARKET_2"),
   }[source];
   const sourceImg =
     source === "exotic" || source === "market"
@@ -1130,19 +1139,21 @@ function petBuyCard(pet, source, list) {
           ? "pets/ui-store.png"
           : `pets/ui-${pet.species === "Cat" ? "cat" : "dog"}.png`;
   const sourceTitle = {
-    shelter: "Adoption",
-    store: "Pet Store",
-    breeder: "Breeder",
-    exotic: "Exotic Pet",
-    market: "Exotic Pet",
+    shelter: FL_I18N.L("TIMBER_METALS_ADOPTION"),
+    store: L("22B_NIGHTLIFE_PET_STORE"),
+    breeder: FL_I18N.L("22B_NIGHTLIFE_BREEDER"),
+    exotic: L("22B_NIGHTLIFE_EXOTIC_PET"),
+    market: L("22B_NIGHTLIFE_EXOTIC_PET"),
   }[source];
   const card = petCard(
-    `${petHead(pet)}<h4><img src="${sourceImg}"><span>${sourceTitle}</span></h4>\n      <div class="lead">The ${sourceName} has ${/^[aeiou]/i.test(petWord(pet)) ? "an" : "a"} ${petWord(pet)} named ${pet.name} available for ${usd(pet.price)}.</div>\n      <table><tbody>${[
-      ["Age", pet.age ? `${pet.age} Year${pet.age > 1 ? "s" : ""}` : petAgeLabel(pet)],
-      ["Gender", pet.g === "m" ? "Male" : "Female"],
-      ["Color", pet.color],
-      ["Price", usd(pet.price)],
-      ["Monthly Expense", usd(pet.expense)],
+    `${petHead(pet)}<h4><img src="${sourceImg}"><span>${sourceTitle}</span></h4>
+      <div class="lead">${FL_I18N.L("22B_NIGHTLIFE_THE_HAS_NAMED_AVAILABLE_FOR", { SOURCE_NAME: sourceName, VALUE: /^[aeiou]/i.test(petWord(pet)) ? "an" : "a", PET_WORD: petWord(pet), NAME: pet.name, USD: usd(pet.price) })}</div>
+      <table><tbody>${[
+      [FL_I18N.L("GAME_HTML_AGE"), pet.age ? FL_I18N.L("HOUSING_CARS_YEAR", { AGE: pet.age, VALUE: pet.age > 1 ? "s" : "" }) : petAgeLabel(pet)],
+      [FL_I18N.L("WAR_AND_GENDER_2"), pet.g === "m" ? FL_I18N.L("WAR_AND_MALE") : FL_I18N.L("WAR_AND_FEMALE")],
+      [FL_I18N.L("22B_NIGHTLIFE_COLOR"), pet.color],
+      [FL_I18N.L("HOUSING_CARS_PRICE"), usd(pet.price)],
+      [L("HOUSING_CARS_MONTHLY_EXPENSE"), usd(pet.expense)],
     ]
       .map(
         ([label, value]) =>
@@ -1150,16 +1161,17 @@ function petBuyCard(pet, source, list) {
       )
       .join(
         "",
-      )}</tbody></table>\n      ${petBars(pet)}<button class="jm-apply ev-btn" id="petBuy">${source === "shelter" ? "Adopt" : "Buy"} ${pHim(pet)}</button>`,
+      )}</tbody></table>
+      ${petBars(pet)}<button class="jm-apply ev-btn" id="petBuy">${source === "shelter" ? FL_I18N.L("22B_NIGHTLIFE_ADOPT") : FL_I18N.L("22B_NIGHTLIFE_BUY")} ${pHim(pet)}</button>`,
   );
   document.getElementById("petBuy").onclick = () => {
     card();
     if (state.age < 15) {
-      return notice("Too Young", "You must be at least 15 to get a pet of your own.", null, true);
+      return notice(L("JOBS_AND_TOO_YOUNG"), L("22B_NIGHTLIFE_YOU_MUST_BE_AT_LEAST_3"), null, true);
     } else if (pet.exotic && state.age < 18) {
-      return notice("Too Young", "You must be at least 18 to buy an exotic pet.", null, true);
+      return notice(L("JOBS_AND_TOO_YOUNG"), L("22B_NIGHTLIFE_YOU_MUST_BE_AT_LEAST_2"), null, true);
     } else if (state.money < pet.price) {
-      return notice("Not enough", `You need ${usd(pet.price)} to get ${pet.name}.`, null, true);
+      return notice(L("JOBS_AND_NOT_ENOUGH"), L("22B_NIGHTLIFE_YOU_NEED_TO_GET", { USD: usd(pet.price), NAME: pet.name }), null, true);
     } else {
       state.money -= pet.price;
       renderStats();
@@ -1173,11 +1185,11 @@ function petBuyCard(pet, source, list) {
       pet.rel = rint(15, 35);
       state.pets.push(pet);
       say(
-        `I ${source === "shelter" ? "adopted" : "bought"} ${/^[aeiou]/i.test(petWord(pet)) ? "an" : "a"} ${petWord(pet)} named ${pet.name} from the ${sourceName}. ${pHe(pet)} cost ${usd(pet.price)}.`,
+        L("22B_NIGHTLIFE_I_NAMED_FROM_THE_COST", { VALUE: source === "shelter" ? "adopted" : "bought", VALUE_2: /^[aeiou]/i.test(petWord(pet)) ? "an" : "a", PET_WORD: petWord(pet), NAME: pet.name, SOURCE_NAME: sourceName, P_HE: pHe(pet), USD: usd(pet.price) }),
       );
       notice(
-        "True love",
-        `You are now the owner of ${/^[aeiou]/i.test(petWord(pet)) ? "an" : "a"} ${petWord(pet)} named ${pet.name}.`,
+        L("22B_NIGHTLIFE_TRUE_LOVE"),
+        L("22B_NIGHTLIFE_YOU_ARE_NOW_THE_OWNER", { VALUE: /^[aeiou]/i.test(petWord(pet)) ? "an" : "a", PET_WORD: petWord(pet), NAME: pet.name }),
         () => petNameCard(pet),
         true,
       );
@@ -1187,7 +1199,12 @@ function petBuyCard(pet, source, list) {
 }
 function petNameCard(pet) {
   const close = petCard(
-    `${petHead(pet)}<h4><img src="pets/ui-name.png"><span>Name</span></h4>\n      <div class="lead">You're thinking about changing your new ${pet.g === "m" ? "male" : "female"} ${petWord(pet)}'s name.<br><br>What will you do?</div>\n      <table><tbody><tr><td style="text-align:center;padding-left:0"><b>Current Name:</b> ${pet.name}</td></tr><tr><td style="text-align:center;padding-left:0"><b>New Name:</b> <span id="petNew">?</span></td></tr></tbody></table>\n      <label class="hr-lab">Name:</label><input class="pet-name-in" id="petIn" maxlength="20" value="${pet.name}">\n      <a class="pet-rand" id="petRand">Pick Random</a>\n      <button class="jm-apply ev-btn" id="petGo">Select name</button>`,
+    `${petHead(pet)}<h4><img src="pets/ui-name.png"><span>${FL_I18N.L("WAR_AND_NAME")}</span></h4>
+      <div class="lead">${FL_I18N.L("22B_NIGHTLIFE_YOU_RE_THINKING_ABOUT_CHANGING", { VALUE: pet.g === "m" ? "male" : "female", PET_WORD: petWord(pet) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}</div>
+      <table><tbody><tr><td style="text-align:center;padding-left:0"><b>${FL_I18N.L("22B_NIGHTLIFE_CURRENT_NAME")}</b> ${pet.name}</td></tr><tr><td style="text-align:center;padding-left:0"><b>${FL_I18N.L("22B_NIGHTLIFE_NEW_NAME")}</b> <span id="petNew">?</span></td></tr></tbody></table>
+      <label class="hr-lab">${FL_I18N.L("RELATIONSHIPS_AND_NAME")}</label><input class="pet-name-in" id="petIn" maxlength="20" value="${pet.name}">
+      <a class="pet-rand" id="petRand">${FL_I18N.L("RELATIONSHIPS_AND_PICK_RANDOM")}</a>
+      <button class="jm-apply ev-btn" id="petGo">${FL_I18N.L("RELATIONSHIPS_AND_SELECT_NAME")}</button>`,
   );
   const input = document.getElementById("petIn");
   const preview = document.getElementById("petNew");
@@ -1200,7 +1217,7 @@ function petNameCard(pet) {
     const newName = input.value.trim();
     close();
     if (newName && newName !== pet.name) {
-      say(`I renamed my ${petWord(pet)} from ${pet.name} to ${newName}.`);
+      say(L("22B_NIGHTLIFE_I_RENAMED_MY_FROM_TO", { PET_WORD: petWord(pet), NAME: pet.name, NEW_NAME: newName }));
       pet.name = newName;
     }
   };
@@ -1210,36 +1227,36 @@ function petNameCard(pet) {
 // 8. OWNING A PET
 // =================================================================================================
 const PET_TREATS = {
-  Dog: ["a bone", "some bacon", "a chew toy", "a peanut butter biscuit"],
-  Cat: ["some catnip", "a can of tuna", "a toy mouse", "some salmon"],
-  Bird: ["some seeds", "a slice of apple", "a millet spray"],
-  Fish: ["some fish flakes", "a bloodworm"],
-  Snake: ["a frozen mouse", "a juicy rat"],
-  "Big Cat": ["a slab of steak", "a whole chicken"],
-  Primate: ["a banana", "some grapes"],
+  Dog: ["a bone", L("22B_NIGHTLIFE_SOME_BACON"), L("22B_NIGHTLIFE_A_CHEW_TOY"), L("22B_NIGHTLIFE_A_PEANUT_BUTTER_BISCUIT")],
+  Cat: [L("22B_NIGHTLIFE_SOME_CATNIP"), L("22B_NIGHTLIFE_A_CAN_OF_TUNA"), L("22B_NIGHTLIFE_A_TOY_MOUSE"), L("22B_NIGHTLIFE_SOME_SALMON")],
+  Bird: [L("22B_NIGHTLIFE_SOME_SEEDS"), L("22B_NIGHTLIFE_A_SLICE_OF_APPLE"), L("22B_NIGHTLIFE_A_MILLET_SPRAY")],
+  Fish: [L("22B_NIGHTLIFE_SOME_FISH_FLAKES"), "a bloodworm"],
+  Snake: [L("22B_NIGHTLIFE_A_FROZEN_MOUSE"), L("22B_NIGHTLIFE_A_JUICY_RAT")],
+  "Big Cat": [L("22B_NIGHTLIFE_A_SLAB_OF_STEAK"), L("22B_NIGHTLIFE_A_WHOLE_CHICKEN")],
+  Primate: ["a banana", L("22B_NIGHTLIFE_SOME_GRAPES")],
 };
 const PET_PASTIMES = {
-  Dog: ["played catch with", "played tug-of-war with", "cuddled on the couch with", "taught a new trick to"],
-  Cat: ["played with a laser pointer with", "brushed", "cuddled with", "watched birds out the window with"],
-  Bird: ["taught a new word to", "let out of the cage to fly around"],
-  Fish: ["watched", "cleaned the tank for"],
+  Dog: [L("22B_NIGHTLIFE_PLAYED_CATCH_WITH"), L("22B_NIGHTLIFE_PLAYED_TUG_OF_WAR_WITH"), L("22B_NIGHTLIFE_CUDDLED_ON_THE_COUCH_WITH"), L("22B_NIGHTLIFE_TAUGHT_A_NEW_TRICK_TO")],
+  Cat: [L("22B_NIGHTLIFE_PLAYED_WITH_A_LASER_POINTER"), "brushed", L("22B_NIGHTLIFE_CUDDLED_WITH"), L("22B_NIGHTLIFE_WATCHED_BIRDS_OUT_THE_WINDOW")],
+  Bird: [L("22B_NIGHTLIFE_TAUGHT_A_NEW_WORD_TO"), L("22B_NIGHTLIFE_LET_OUT_OF_THE_CAGE")],
+  Fish: ["watched", L("22B_NIGHTLIFE_CLEANED_THE_TANK_FOR")],
 };
 const WALK_PLACES = [
-  "memory lane",
-  "the park",
-  "the neighborhood",
-  "the beach",
-  "a hiking trail",
-  "the dog park",
+  L("22B_NIGHTLIFE_MEMORY_LANE"),
+  L("22B_NIGHTLIFE_THE_PARK"),
+  L("22B_NIGHTLIFE_THE_NEIGHBORHOOD"),
+  L("RELATIONSHIPS_AND_THE_BEACH"),
+  L("22B_NIGHTLIFE_A_HIKING_TRAIL"),
+  L("22B_NIGHTLIFE_THE_DOG_PARK"),
   "downtown",
 ];
-const petRelTitle = (pet) => pickR([" doesn't judge me", "Best buds", "Quality time", "Good times"]);
+const petRelTitle = (pet) => pickR([FL_I18N.L("22B_NIGHTLIFE_DOESN_T_JUDGE_ME"), L("22B_NIGHTLIFE_BEST_BUDS"), L("RELATIONSHIPS_AND_QUALITY_TIME"), L("22B_NIGHTLIFE_GOOD_TIMES")]);
 function openPet(index) {
   const pet = state.pets[index];
   if (!pet) {
     return openRelationships();
   }
-  sTitle.textContent = (pet.species === "Dog" || pet.species === "Cat" ? pet.species : "Pet").toUpperCase();
+  sTitle.textContent = (pet.species === "Dog" || pet.species === "Cat" ? pet.species : FL_I18N.L("KID_EVENTS_PET")).toUpperCase();
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openRelationships;
@@ -1247,23 +1264,23 @@ function openPet(index) {
     `<div class="row sm" data-pa="${key}"><img src="pets/ui-${icon}.png"><div class="t"><b>${title}</b><span>${detail}</span></div>${DOTS}</div>`;
   const isDog = pet.species === "Dog";
   const canBathe = [
-    "Dog",
-    "Cat",
-    "Rabbit",
-    "Hamster",
-    "Gerbil",
-    "Guinea Pig",
-    "Rat",
-    "Primate",
-    "Big Cat",
+    FL_I18N.L("PETS_DOG"),
+    FL_I18N.L("PETS_CAT"),
+    FL_I18N.L("PETS_RABBIT"),
+    FL_I18N.L("PETS_HAMSTER"),
+    FL_I18N.L("PETS_GERBIL"),
+    L("PETS_GUINEA_PIG"),
+    FL_I18N.L("PETS_RAT"),
+    FL_I18N.L("PETS_PRIMATE"),
+    L("PETS_BIG_CAT"),
   ].includes(pet.species);
-  sList.innerHTML = `<div class="row sm" data-pa="prof"><img src="${petSprite(pet)}"><div class="t"><b>${pet.name} <em>(Age ${pet.age})</em></b>${relBar(pet.rel)}</div>${DOTS}</div><div class="sec">Activities</div>${canBathe ? actionRow("bathe", "bathe", "Bathe", `Give ${pHim(pet)} a bath`) : ""}${actionRow("release", "release", "Release", `Release ${pHim(pet)} into the wild`)}${actionRow("sell", "sell", "Sell", `Sell ${pHim(pet)}`)}${actionRow("time", "time", "Spend Time", `Spend time with ${pHim(pet)}`)}${actionRow("treat", "treat", "Treat", `Give ${pHim(pet)} a treat`)}${actionRow("vet", "vet", "Veterinarian", `Take ${pHim(pet)} to the vet`)}${isDog ? actionRow("walk", "walk", "Walk", `Take ${pHim(pet)} on a walk`) : ""}`;
+  sList.innerHTML = `<div class="row sm" data-pa="prof"><img src="${petSprite(pet)}"><div class="t"><b>${pet.name} <em>(Age ${pet.age})</em></b>${relBar(pet.rel)}</div>${DOTS}</div><div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>${canBathe ? actionRow("bathe", "bathe", FL_I18N.L("22B_NIGHTLIFE_BATHE"), L("22B_NIGHTLIFE_GIVE_A_BATH", { P_HIM: pHim(pet) })) : ""}${actionRow("release", "release", FL_I18N.L("22B_NIGHTLIFE_RELEASE"), L("22B_NIGHTLIFE_RELEASE_INTO_THE_WILD", { P_HIM: pHim(pet) }))}${actionRow("sell", "sell", FL_I18N.L("HOUSING_CARS_SELL"), FL_I18N.L("22B_NIGHTLIFE_SELL", { P_HIM: pHim(pet) }))}${actionRow("time", "time", L("WAR_AND_SPEND_TIME"), L("22B_NIGHTLIFE_SPEND_TIME_WITH", { P_HIM: pHim(pet) }))}${actionRow("treat", "treat", FL_I18N.L("22B_NIGHTLIFE_TREAT"), L("22B_NIGHTLIFE_GIVE_A_TREAT", { P_HIM: pHim(pet) }))}${actionRow("vet", "vet", FL_I18N.L("JOBS_VETERINARIAN"), L("22B_NIGHTLIFE_TAKE_TO_THE_VET", { P_HIM: pHim(pet) }))}${isDog ? actionRow("walk", "walk", FL_I18N.L("22B_NIGHTLIFE_WALK"), L("22B_NIGHTLIFE_TAKE_ON_A_WALK", { P_HIM: pHim(pet) })) : ""}`;
   sList.scrollTop = 0;
   const petRef = `your ${petWord(pet)}, ${pet.name}`;
   petWord(pet);
   pet.name;
   const appreciationBar = (value) =>
-    `<div class="ev-bars nb"><b>${pet.g === "m" ? "His" : "Her"} Appreciation</b><i><u style="width:${value}%;background:${barCol(value)}"></u></i></div>`;
+    `<div class="ev-bars nb"><b>${FL_I18N.L("22B_NIGHTLIFE_APPRECIATION", { VALUE: pet.g === "m" ? FL_I18N.L("WAR_AND_HIS") : FL_I18N.L("WAR_AND_HER") })}</b><i><u style="width:${value}%;background:${barCol(value)}"></u></i></div>`;
   const changeMood = (relDelta, happyDelta) => {
     pet.rel = clamp(pet.rel + relDelta);
     pet.happy = clamp(pet.happy + happyDelta);
@@ -1279,18 +1296,18 @@ function openPet(index) {
         if (action === "bathe") {
           const bathScore = clamp(Math.round(80 - pet.crazy * 0.6 + rint(-20, 20)));
           changeMood(bathScore > 40 ? rint(3, 8) : rint(-3, 2), rint(2, 6));
-          say(`I gave ${petRef} a bath.`);
-          notice("That's better", `You gave ${petRef}, a bath.`, backToPet, true, appreciationBar(bathScore));
+          say(L("22B_NIGHTLIFE_I_GAVE_A_BATH", { PET_REF: petRef }));
+          notice(L("22B_NIGHTLIFE_THAT_S_BETTER"), L("22B_NIGHTLIFE_YOU_GAVE_A_BATH", { PET_REF: petRef }), backToPet, true, appreciationBar(bathScore));
           return;
         }
         if (action === "treat") {
-          const treat = pickR(PET_TREATS[pet.species] || ["a tasty snack"]);
+          const treat = pickR(PET_TREATS[pet.species] || [L("22B_NIGHTLIFE_A_TASTY_SNACK")]);
           const treatScore = clamp(rint(55, 100));
           changeMood(rint(5, 10), rint(4, 9));
-          say(`I gave ${petRef}, ${treat}.`);
+          say(FL_I18N.L("22B_NIGHTLIFE_I_GAVE", { PET_REF: petRef, TREAT: treat }));
           notice(
-            "Just for you",
-            `You gave ${petRef}, ${treat}.`,
+            L("22B_NIGHTLIFE_JUST_FOR_YOU"),
+            L("22B_NIGHTLIFE_YOU_GAVE", { PET_REF: petRef, TREAT: treat }),
             backToPet,
             true,
             appreciationBar(treatScore),
@@ -1298,7 +1315,7 @@ function openPet(index) {
           return;
         }
         if (action === "time") {
-          const pastime = pickR(PET_PASTIMES[pet.species] || ["spent some quality time with"]);
+          const pastime = pickR(PET_PASTIMES[pet.species] || [L("22B_NIGHTLIFE_SPENT_SOME_QUALITY_TIME_WITH")]);
           changeMood(rint(5, 12), rint(5, 10));
           fx(
             {
@@ -1307,7 +1324,7 @@ function openPet(index) {
             "",
           );
           say(`I ${pastime} ${petRef}.`);
-          notice(petRelTitle(pet), `You ${pastime} ${petRef}.`, backToPet, true);
+          notice(petRelTitle(pet), FL_I18N.L("22B_NIGHTLIFE_YOU_2", { PASTIME: pastime, PET_REF: petRef }), backToPet, true);
           return;
         }
         if (action === "walk") {
@@ -1322,28 +1339,30 @@ function openPet(index) {
             },
             "",
           );
-          say(`I took ${petRef}, on a walk through ${pickR(WALK_PLACES)}.`);
+          say(L("22B_NIGHTLIFE_I_TOOK_ON_A_WALK", { PET_REF: petRef, PICK_R: pickR(WALK_PLACES) }));
           notice(
-            "We both needed it",
-            `You took ${petRef}, on a walk through ${pickR(WALK_PLACES)}.`,
+            L("22B_NIGHTLIFE_WE_BOTH_NEEDED_IT"),
+            L("22B_NIGHTLIFE_YOU_TOOK_ON_A_WALK", { PET_REF: petRef, PICK_R: pickR(WALK_PLACES) }),
             backToPet,
             true,
-            `<div class="ev-bars nb"><b>Your Enjoyment</b><i><u style="width:${enjoyment}%;background:${barCol(enjoyment)}"></u></i><b>${pet.g === "m" ? "His" : "Her"} Enjoyment</b><i><u style="width:${delight}%;background:${barCol(delight)}"></u></i></div>`,
+            `<div class="ev-bars nb"><b>${FL_I18N.L("RELATIONSHIPS_AND_YOUR_ENJOYMENT")}</b><i><u style="width:${enjoyment}%;background:${barCol(enjoyment)}"></u></i><b>${FL_I18N.L("22B_NIGHTLIFE_ENJOYMENT_2", { VALUE: pet.g === "m" ? FL_I18N.L("WAR_AND_HIS") : FL_I18N.L("WAR_AND_HER") })}</b><i><u style="width:${delight}%;background:${barCol(delight)}"></u></i></div>`,
           );
           return;
         }
         if (action !== "vet") {
           if (action === "release") {
-            return iosConfirm("Confirm", `Are you sure you want to release ${petRef}, into the wild?`, () => {
+            return iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("22B_NIGHTLIFE_ARE_YOU_SURE_YOU_WANT", { PET_REF: petRef }), () => {
               state.pets.splice(state.pets.indexOf(pet), 1);
-              say(`I released ${petRef}, into the wild.`);
+              say(L("22B_NIGHTLIFE_I_RELEASED_INTO_THE_WILD", { PET_REF: petRef }));
               openRelationships();
             });
           }
           if (action !== "sell");
           else {
             const dismiss = petCard(
-              `${petHead(pet)}<h4><img src="pets/ui-sell.png"><span>Sell</span></h4>\n          <div class="lead">You're thinking about ways that you could sell ${petRef}.<br><br>What will you do?</div>\n          <button class="jm-apply ev-btn" data-s="ad">Post an ad online</button><button class="jm-apply ev-btn" data-s="shelter">Just take ${pHim(pet)} to the shelter</button>`,
+              `${petHead(pet)}<h4><img src="pets/ui-sell.png"><span>${FL_I18N.L("HOUSING_CARS_SELL")}</span></h4>
+          <div class="lead">${FL_I18N.L("22B_NIGHTLIFE_YOU_RE_THINKING_ABOUT_WAYS", { PET_REF: petRef })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}</div>
+          <button class="jm-apply ev-btn" data-s="ad">${FL_I18N.L("HOUSING_CARS_POST_AN_AD_ONLINE")}</button><button class="jm-apply ev-btn" data-s="shelter">${FL_I18N.L("22B_NIGHTLIFE_JUST_TAKE_TO_THE_SHELTER", { P_HIM: pHim(pet) })}</button>`,
             );
             ev.querySelectorAll("[data-s]").forEach(
               (sellButton) =>
@@ -1351,8 +1370,8 @@ function openPet(index) {
                   dismiss();
                   if (sellButton.dataset.s === "shelter") {
                     state.pets.splice(state.pets.indexOf(pet), 1);
-                    say(`I took ${petRef}, to the animal shelter.`);
-                    notice("Goodbye", `You dropped ${petRef}, off at the animal shelter.`, null, true);
+                    say(L("22B_NIGHTLIFE_I_TOOK_TO_THE_ANIMAL", { PET_REF: petRef }));
+                    notice(FL_I18N.L("RELATIONSHIPS_AND_GOODBYE"), L("22B_NIGHTLIFE_YOU_DROPPED_OFF_AT_THE", { PET_REF: petRef }), null, true);
                     return openRelationships();
                   }
                   const offer = Math.max(5, Math.round(pet.price * (0.1 + Math.random() * 0.5)));
@@ -1360,7 +1379,7 @@ function openPet(index) {
                     "skater",
                     "nurse",
                     "retiree",
-                    "college student",
+                    L("JOBS_AND_COLLEGE_STUDENT"),
                     "chef",
                     "farmer",
                     "teacher",
@@ -1369,20 +1388,23 @@ function openPet(index) {
                   const buyer = uname(chance(0.5) ? "m" : "f");
                   setTimeout(() => {
                     const offerCard = petCard(
-                      `${petHead(pet)}<h4><img src="pets/ui-offer.png"><span>Offer</span></h4>\n            <div class="lead">A ${job} named ${buyer} responds to your ad and offers to give you ${usd(offer)} for ${petRef}.<br><br>What will you do?</div>\n            <button class="jm-apply ev-btn" data-o="1">Sell ${pHim(pet)}</button><button class="jm-apply ev-btn" data-o="0">Never mind</button>\n            <div class="ev-surprise"><img src="emoji/1f3b2.png"><span>Surprise me!</span></div>`,
+                      `${petHead(pet)}<h4><img src="pets/ui-offer.png"><span>${FL_I18N.L("WAR_AND_OFFER")}</span></h4>
+            <div class="lead">${FL_I18N.L("22B_NIGHTLIFE_A_NAMED_RESPONDS_TO_YOUR", { JOB: job, BUYER: buyer, USD: usd(offer), PET_REF: petRef })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}</div>
+            <button class="jm-apply ev-btn" data-o="1">${FL_I18N.L("22B_NIGHTLIFE_SELL", { P_HIM: pHim(pet) })}</button><button class="jm-apply ev-btn" data-o="0">${FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND")}</button>
+            <div class="ev-surprise"><img src="emoji/1f3b2.png"><span>${FL_I18N.L("RELATIONSHIPS_AND_SURPRISE_ME")}</span></div>`,
                     );
                     const answer = (accepted) => {
                       offerCard();
                       if (!accepted) {
-                        return say(`I decided not to sell ${petRef}.`);
+                        return say(L("22B_NIGHTLIFE_I_DECIDED_NOT_TO_SELL", { PET_REF: petRef }));
                       }
                       state.pets.splice(state.pets.indexOf(pet), 1);
                       state.money += offer;
                       renderStats();
-                      say(`I sold ${petRef}, to a ${job} named ${buyer} for ${usd(offer)}.`);
+                      say(L("22B_NIGHTLIFE_I_SOLD_TO_A_NAMED", { PET_REF: petRef, JOB: job, BUYER: buyer, USD: usd(offer) }));
                       notice(
-                        "Sold",
-                        `You sold ${petRef}, to a ${job} named ${buyer} for ${usd(offer)}.`,
+                        FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"),
+                        L("22B_NIGHTLIFE_YOU_SOLD_TO_A_NAMED", { PET_REF: petRef, JOB: job, BUYER: buyer, USD: usd(offer) }),
                         null,
                         true,
                       );
@@ -1399,14 +1421,16 @@ function openPet(index) {
         } else {
           const vetFee = pet.exotic ? rint(400, 2000) : rint(80, 200);
           const vetCard = petCard(
-            `<div class="jm-tag" style="margin-top:12px">Veterinarian</div><h4><img src="pets/ui-vet.png"><span>${`${pickR(["Swank", "Happy Paws", "Sunny Side", "Furry Friends", "Pine Hill", "Oak Tree"])} Veterinary Clinic`}</span></h4>\n          <div class="lead">Take ${petRef}, to the local vet today!</div><table><tbody><tr><td style="text-align:center;padding-left:0"><b>Consultation Fee:</b> ${usd(vetFee)}</td></tr></tbody></table>\n          <button class="jm-apply ev-btn" id="petVet">Take ${pHim(pet)} to the vet</button>`,
+            `<div class="jm-tag" style="margin-top:12px">${FL_I18N.L("JOBS_VETERINARIAN")}</div><h4><img src="pets/ui-vet.png"><span>${L("22B_NIGHTLIFE_VETERINARY_CLINIC", { PICK_R: pickR([FL_I18N.L("22B_NIGHTLIFE_SWANK"), L("22B_NIGHTLIFE_HAPPY_PAWS"), L("22B_NIGHTLIFE_SUNNY_SIDE"), L("22B_NIGHTLIFE_FURRY_FRIENDS"), L("22B_NIGHTLIFE_PINE_HILL"), L("22B_NIGHTLIFE_OAK_TREE")]) })}</span></h4>
+          <div class="lead">${FL_I18N.L("22B_NIGHTLIFE_TAKE_TO_THE_LOCAL_VET", { PET_REF: petRef })}</div><table><tbody><tr><td style="text-align:center;padding-left:0"><b>${FL_I18N.L("22B_NIGHTLIFE_CONSULTATION_FEE")}</b> ${usd(vetFee)}</td></tr></tbody></table>
+          <button class="jm-apply ev-btn" id="petVet">${FL_I18N.L("22B_NIGHTLIFE_TAKE_TO_THE_VET", { P_HIM: pHim(pet) })}</button>`,
           );
           document.getElementById("petVet").onclick = () => {
             vetCard();
             if (state.money < vetFee) {
               return notice(
-                "Not enough",
-                `You need ${usd(vetFee)} to take ${pet.name} to the vet.`,
+                L("JOBS_AND_NOT_ENOUGH"),
+                L("22B_NIGHTLIFE_YOU_NEED_TO_TAKE_TO", { USD: usd(vetFee), NAME: pet.name }),
                 null,
                 true,
               );
@@ -1416,12 +1440,12 @@ function openPet(index) {
             const sick = pet.health < 50;
             pet.health = clamp(pet.health + rint(15, 35));
             changeMood(rint(-2, 3), rint(0, 4));
-            say(`I took ${petRef}, to the vet.`);
+            say(L("22B_NIGHTLIFE_I_TOOK_TO_THE_VET", { PET_REF: petRef }));
             notice(
-              sick ? "On the mend" : "Clean bill of health",
+              sick ? L("22B_NIGHTLIFE_ON_THE_MEND") : L("22B_NIGHTLIFE_CLEAN_BILL_OF_HEALTH"),
               sick
-                ? `The vet treated ${petRef}. ${pHe(pet)} should feel better soon.`
-                : `The vet says ${petRef}, is perfectly healthy!`,
+                ? L("22B_NIGHTLIFE_THE_VET_TREATED_SHOULD_FEEL", { PET_REF: petRef, P_HE: pHe(pet) })
+                : L("22B_NIGHTLIFE_THE_VET_SAYS_IS_PERFECTLY", { PET_REF: petRef }),
               backToPet,
               true,
             );
@@ -1436,12 +1460,13 @@ function openPet(index) {
 // =================================================================================================
 function petProfile(pet) {
   petCard(
-    `${petHead(pet)}<h4><img src="act/profile.png"><span>Profile</span></h4>\n      <table><tbody>${[
-      ["Type", pet.breed],
-      ["Age", pet.age ? `${pet.age} Year${pet.age > 1 ? "s" : ""}` : petAgeLabel(pet)],
-      ["Gender", pet.g === "m" ? "Male" : "Female"],
-      ["Color", pet.color],
-      ["Monthly Expense", usd(pet.expense)],
+    `${petHead(pet)}<h4><img src="act/profile.png"><span>${FL_I18N.L("WAR_AND_PROFILE")}</span></h4>
+      <table><tbody>${[
+      [FL_I18N.L("MINING_AND_TYPE"), pet.breed],
+      [FL_I18N.L("GAME_HTML_AGE"), pet.age ? FL_I18N.L("HOUSING_CARS_YEAR", { AGE: pet.age, VALUE: pet.age > 1 ? "s" : "" }) : petAgeLabel(pet)],
+      [FL_I18N.L("WAR_AND_GENDER_2"), pet.g === "m" ? FL_I18N.L("WAR_AND_MALE") : FL_I18N.L("WAR_AND_FEMALE")],
+      [FL_I18N.L("22B_NIGHTLIFE_COLOR"), pet.color],
+      [L("HOUSING_CARS_MONTHLY_EXPENSE"), usd(pet.expense)],
     ]
       .map(
         ([label, value]) =>
@@ -1453,7 +1478,7 @@ function petProfile(pet) {
 function iosConfirm(title, message, onYes) {
   const dialog = document.createElement("div");
   dialog.className = "ios-wrap";
-  dialog.innerHTML = `<div class="ios-box"><h4>${title}</h4><p>${message}</p><button data-y="1">Yes</button><button data-y="0"><b>Cancel</b></button></div>`;
+  dialog.innerHTML = `<div class="ios-box"><h4>${title}</h4><p>${message}</p><button data-y="1">${FL_I18N.L("WAR_AND_YES")}</button><button data-y="0"><b>${FL_I18N.L("MILEV_RANGERS_CANCEL")}</b></button></div>`;
   dialog.querySelectorAll("button").forEach(
     (button) =>
       (button.onclick = () => {
@@ -1499,13 +1524,13 @@ document.getElementById("ageBtn").addEventListener("click", () => {
         "",
       );
       say(
-        `My ${petWord(pet)}, ${pet.name}, died of ${pet.age >= pet.life * 0.8 ? "old age" : pickR(["an illness", "a sudden illness", "heart failure"])}.`,
+        L("22B_NIGHTLIFE_MY_DIED_OF", { PET_WORD: petWord(pet), NAME: pet.name, VALUE: pet.age >= pet.life * 0.8 ? L("22B_NIGHTLIFE_OLD_AGE") : pickR([L("22B_NIGHTLIFE_AN_ILLNESS"), L("22B_NIGHTLIFE_A_SUDDEN_ILLNESS"), L("22B_NIGHTLIFE_HEART_FAILURE")]) }),
       );
       setTimeout(
         () =>
           notice(
-            "Rest in peace",
-            `Your ${petWord(pet)}, ${pet.name}, has passed away at the age of ${pet.age}.`,
+            L("22B_NIGHTLIFE_REST_IN_PEACE"),
+            L("22B_NIGHTLIFE_YOUR_HAS_PASSED_AWAY_AT", { PET_WORD: petWord(pet), NAME: pet.name, AGE: pet.age }),
           ),
         600,
       );
@@ -1519,30 +1544,30 @@ document.getElementById("ageBtn").addEventListener("click", () => {
 // 11. SALON
 // =================================================================================================
 const SALON = [
-  ["barber", "Barber", "Customize your hairstyle"],
-  ["dye", "Dye Job", "Customize your hair color"],
-  ["massage", "Massage", "Get a massage"],
-  ["nails", "Nail Salon", "Get your nails done"],
-  ["shave", "Shave", "Customize your facial hair"],
-  ["tanning", "Tanning Salon", "Work on your tan"],
-  ["waxing", "Waxing Salon", "Get waxed"],
+  ["barber", FL_I18N.L("22B_NIGHTLIFE_BARBER"), L("22B_NIGHTLIFE_CUSTOMIZE_YOUR_HAIRSTYLE")],
+  ["dye", L("22B_NIGHTLIFE_DYE_JOB"), L("22B_NIGHTLIFE_CUSTOMIZE_YOUR_HAIR_COLOR")],
+  ["massage", FL_I18N.L("22B_NIGHTLIFE_MASSAGE"), L("22B_NIGHTLIFE_GET_A_MASSAGE")],
+  ["nails", L("22B_NIGHTLIFE_NAIL_SALON"), L("22B_NIGHTLIFE_GET_YOUR_NAILS_DONE")],
+  ["shave", FL_I18N.L("22B_NIGHTLIFE_SHAVE"), L("22B_NIGHTLIFE_CUSTOMIZE_YOUR_FACIAL_HAIR")],
+  ["tanning", L("22B_NIGHTLIFE_TANNING_SALON"), L("22B_NIGHTLIFE_WORK_ON_YOUR_TAN")],
+  ["waxing", L("22B_NIGHTLIFE_WAXING_SALON"), L("22B_NIGHTLIFE_GET_WAXED")],
 ];
 const SALON_COLORS = [
-  ["Black", "#1c1a1a"],
-  ["Dark Brown", "#3b2416"],
-  ["Brown", "#6b4226"],
-  ["Auburn", "#8c3b1c"],
-  ["Ginger", "#c4602a"],
-  ["Strawberry Blonde", "#d99a6c"],
-  ["Blonde", "#e2c27a"],
-  ["Platinum", "#ece4cf"],
-  ["Gray", "#9a9a9a"],
-  ["White", "#f2f2f2"],
-  ["Red", "#e3262b"],
-  ["Pink", "#ff5fae"],
-  ["Purple", "#8c4fd6"],
-  ["Blue", "#2f6fe0"],
-  ["Teal", "#1fc2c2"],
-  ["Green", "#33c45a"],
-  ["Orange", "#ff8a1f"],
+  [FL_I18N.L("AVATAR_AND_BLACK"), "#1c1a1a"],
+  [L("HAIR_AND_DARK_BROWN"), "#3b2416"],
+  [FL_I18N.L("BUSINESSES_AND_BROWN"), "#6b4226"],
+  [FL_I18N.L("HAIR_AND_AUBURN"), "#8c3b1c"],
+  [FL_I18N.L("MARKET_HORSES_GINGER"), "#c4602a"],
+  [L("22B_NIGHTLIFE_STRAWBERRY_BLONDE"), "#d99a6c"],
+  [FL_I18N.L("22B_NIGHTLIFE_BLONDE"), "#e2c27a"],
+  [FL_I18N.L("ACCOUNT_MARKET_PLATINUM"), "#ece4cf"],
+  [FL_I18N.L("AVATAR_AND_GRAY"), "#9a9a9a"],
+  [FL_I18N.L("AVATAR_AND_WHITE"), "#f2f2f2"],
+  [FL_I18N.L("MARKET_HORSES_RED"), "#e3262b"],
+  [FL_I18N.L("HAIR_AND_PINK"), "#ff5fae"],
+  [FL_I18N.L("HAIR_AND_PURPLE"), "#8c4fd6"],
+  [FL_I18N.L("JOBS_AND_BLUE"), "#2f6fe0"],
+  [FL_I18N.L("HAIR_AND_TEAL"), "#1fc2c2"],
+  [FL_I18N.L("JOBS_AND_GREEN"), "#33c45a"],
+  [FL_I18N.L("HAIR_AND_ORANGE"), "#ff8a1f"],
 ];

@@ -68,26 +68,21 @@ reutilizacion total o parcial sin permiso escrito del autor.
   const money = (n) =>
     typeof usd === "function" ? usd(Math.max(0, Math.round(n))) : "$" + Math.max(0, Math.round(n)).toLocaleString("en-US");
 
-  // Every perk with a real effect, in the order Settings shows them.
-  const DEFS = [
-    ["resume", "Golden Resume", "Any job hires you, no interview."],
-    ["diploma", "Golden Diploma", "Counts as any degree or major for a job."],
-    ["pacifier", "Golden Pacifier", "Pick your next baby's sex in VIP Everything."],
-    ["potion", "Promiscuity Potion", "You never catch a disease."],
-    ["wrench", "Golden Wrench", "Cars never break down or lose condition."],
-    ["blade", "Assassin's Blade", "Murders always succeed and you are never caught."],
-    ["piggy", "Golden Piggy Bank", "2% interest on your cash every year ($500 to $25,000)."],
-    ["neko", "Golden Neko Statue", "$25,000 every birthday."],
-    ["aura", "Aura Ring", "+4 Looks every year, up to 100."],
-    ["bracelet", "Friendship Bracelet", "+4 relationship with every living relative, every year."],
-    ["pixie", "Dab of Pixie Dust", "One free vacation windfall every year."],
-  ];
+  // Text lives under keys in localisation/english/perks_l_english.yml (translations in the other language folders).
+  const L = (key, vars) => (window.FL_I18N && FL_I18N.L ? FL_I18N.L(key, vars) : key);
+  const PERK_VARS = { piggy: () => ({ MIN: money(500), MAX: money(25000) }), neko: () => ({ AMOUNT: money(25000) }) };
+  // Every perk with a real effect, in the order Settings shows them: [id, name, description], read when shown.
+  const IDS = ["resume", "diploma", "pacifier", "potion", "wrench", "blade", "piggy", "neko", "aura", "bracelet", "pixie"];
+  const def = (id) => [id, L(`PERK_${id.toUpperCase()}`), L(`PERK_${id.toUpperCase()}_DESC`, PERK_VARS[id] && PERK_VARS[id]())];
+
 
   window.FL_PERKS = {
     owns,
     owned,
     isOff,
-    defs: DEFS,
+    get defs() {
+      return IDS.map(def);
+    },
     babySex: () => (state && state.perkBabySex) || null,
     setBabySex: (s) => {
       state.perkBabySex = s === "m" || s === "f" ? s : null;
@@ -117,7 +112,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
         : typeof openMainMenu === "function"
           ? openMainMenu()
           : null;
-    sTitle.textContent = "PERKS";
+    sTitle.textContent = L("PERKS_TITLE").toUpperCase();
     sSub.style.display = "none";
     sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;";
     sBack.onclick = back;
@@ -127,15 +122,15 @@ reutilizacion total o parcial sin permiso escrito del autor.
       return (
         `<div class="row set-row" data-perk="${id}"${have ? "" : ' style="opacity:.5"'}>` +
         `<img src="mkt/${id}.png" alt=""><div class="t"><b>${name}</b>` +
-        `<span>${have ? desc : "Not owned &middot; " + desc}</span></div>` +
+        `<span>${have ? desc : L("PERK_NOT_OWNED_ROW", { DESC: desc })}</span></div>` +
         `<div class="set-box${on ? " on" : ""}"><svg viewBox="0 0 24 24">` +
         `<path d="M5 12.5l4.5 4.5L19 7" stroke="#e2401f" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>`
       );
     };
     sList.innerHTML =
-      `<div class="sec">Perks</div>` +
-      DEFS.map(row).join("") +
-      `<div class="mm-foot" style="padding:10px 14px;text-align:left">These work like options, not mods: the perk stays yours and only its effect pauses. Turn it back on whenever you want.</div>`;
+      `<div class="sec">${L("PERKS_TITLE")}</div>` +
+      IDS.map(def).map(row).join("") +
+      `<div class="mm-foot" style="padding:10px 14px;text-align:left">${L("PERKS_FOOTNOTE")}</div>`;
     sList.querySelectorAll("[data-perk]").forEach((el) => {
       el.onclick = () => toggle(el.dataset.perk);
     });
@@ -146,7 +141,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
   function toggle(id) {
     if (!owned(id)) {
       if (typeof notice === "function")
-        notice("Not owned", "You don't own that perk yet.", null, true);
+        notice(L("PERK_NOT_OWNED"), L("PERK_NOT_OWNED_TEXT"), null, true);
       return;
     }
     const off = readOff();
@@ -156,10 +151,8 @@ reutilizacion total o parcial sin permiso escrito del autor.
     open();
     if (typeof notice === "function")
       notice(
-        wasOn ? "Perk paused" : "Perk active",
-        wasOn
-          ? "Its effect stops now. You still own it, and nothing was refunded."
-          : "Its effect is back.",
+        L(wasOn ? "PERK_PAUSED" : "PERK_ACTIVE"),
+        L(wasOn ? "PERK_PAUSED_TEXT" : "PERK_ACTIVE_TEXT"),
         null,
         true,
       );
@@ -173,12 +166,12 @@ reutilizacion total o parcial sin permiso escrito del autor.
       const rate = 0.02;
       const gain = clamp(Math.round((Number(state.money) || 0) * rate), 500, 25000);
       state.money = (Number(state.money) || 0) + gain;
-      sayIt(`My Golden Piggy Bank paid me ${money(gain)} in interest.`);
+      sayIt(L("PERK_PIGGY_LOG", { AMOUNT: money(gain) }));
       changed = true;
     }
     if (owns("neko")) {
       state.money = (Number(state.money) || 0) + 25000;
-      sayIt("My Golden Neko Statue made it rain $25,000.");
+      sayIt(L("PERK_NEKO_LOG", { AMOUNT: money(25000) }));
       changed = true;
     }
     if (owns("aura")) {
@@ -193,13 +186,13 @@ reutilizacion total o parcial sin permiso escrito del autor.
         p.rel = clamp((Number(p.rel) || 0) + 4, 0, 100);
         n++;
       }
-      if (n) sayIt("My Friendship Bracelet kept everyone close this year.");
+      if (n) sayIt(L("PERK_BRACELET_LOG"));
       changed = true;
     }
     if (owns("pixie")) {
       const gain = 2500 + Math.floor(Math.random() * 7500);
       state.money = (Number(state.money) || 0) + gain;
-      sayIt(`A dab of pixie dust turned into a ${money(gain)} trip of a lifetime.`);
+      sayIt(L("PERK_PIXIE_LOG", { AMOUNT: money(gain) }));
       changed = true;
     }
     if (owns("wrench") && Array.isArray(state.cars)) {

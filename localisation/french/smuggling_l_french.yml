@@ -1,0 +1,9 @@
+﻿l_french:
+ SMUGGLING_ARMS_TRAFFICKING:0 "trafic d'armes"
+ SMUGGLING_LANDING_ON_THE_BEACH:0 "Débarquement sur la plage"
+ SMUGGLING_YOU_NEED_UP_FRONT_FOR:0 "Il te faut $O$ up front pour le goods and the trip. You have $O_2$."
+ SMUGGLING_YOU_DON_T_HAVE_THE:0 "Tu n'as pas the cash for the bribe."
+ SMUGGLING_BUY_IT:0 "Acheter ($O$)"
+ SMUGGLING_I_GOT_INTO_SMUGGLING_PEOPLE:0 "I got into smuggling. People call me « $E$. »"
+ SMUGGLING_YOU_OWN_THIS:0 "Tu possèdes ça."
+ SMUGGLING_DELIVERED:0 "Livrée"

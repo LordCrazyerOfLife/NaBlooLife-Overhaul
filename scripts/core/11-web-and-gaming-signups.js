@@ -26,7 +26,7 @@
 function yt2006Signup(key, addr, callback, mode = "up") {
   const emails = (state.emails || []).filter((email) => !email.hacked);
   const year = socYear();
-  sTitle.textContent = "YOUTUBE";
+  sTitle.textContent = FL_I18N.L("WEB_AND_YOUTUBE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
@@ -37,37 +37,57 @@ function yt2006Signup(key, addr, callback, mode = "up") {
     .map(([code, [name]]) => [code, name])
     .sort((left, right) => left[1].localeCompare(right[1]));
   const countryOpts =
-    '<option value="">---</option><option value="us">United States</option>' +
+    `<option value="">---</option><option value="us">${FL_I18N.L("MY_JOB_UNITED_STATES")}</option>` +
     countries
       .filter(([code]) => code !== "us")
       .map(([code, label]) => `<option value="${code}">${escAttr(label)}</option>`)
       .join("");
   const selectBox = (id, options) =>
     `<select id="${id}"><option value="">---</option>${options.map(([value, text]) => `<option value="${value}">${text}</option>`).join("")}</select>`;
-  const tabs = ["Home", "Videos", "Channels", "Groups", "Members", "Upload"]
+  const tabs = [FL_I18N.L("SPEND_EVENTS_HOME"), FL_I18N.L("WEB_AND_VIDEOS"), FL_I18N.L("WEB_AND_CHANNELS"), FL_I18N.L("WEB_AND_GROUPS"), FL_I18N.L("WEB_AND_MEMBERS"), FL_I18N.L("WEB_AND_UPLOAD")]
     .map((label, index) => `<a${index === 0 ? ' class="on"' : ""}>${label}</a>`)
     .join("");
   const accountMenu = [
-    "My Videos",
-    "My Favorites",
-    "My Messages",
-    "My Subscriptions",
-    "My Playlists",
-    "My Groups",
-    "My Profile",
+    L("WEB_AND_MY_VIDEOS"),
+    L("WEB_AND_MY_FAVORITES"),
+    L("WEB_AND_MY_MESSAGES"),
+    L("WEB_AND_MY_SUBSCRIPTIONS"),
+    L("WEB_AND_MY_PLAYLISTS"),
+    L("WEB_AND_MY_GROUPS"),
+    L("WEB_AND_MY_PROFILE"),
   ]
     .map((label) => `<a>${label}</a>`)
     .join("<i>|</i>");
   const leftSide =
-    '<div class="y6side"><h2 style="color:#03c;font-size:12px">Log In</h2><div style="margin-bottom:6px">Already a Member? Log in here.</div>\n        <div class="y6err" id="y6le"></div>\n        <table><tr><td class="y6l">User Name :</td><td><input type="text" id="y6lu" maxlength="20" autocomplete="off" spellcheck="false"></td></tr>\n        <tr><td class="y6l">Password :</td><td><input type="password" id="y6lp" maxlength="128" autocomplete="off"></td></tr>\n        <tr><td></td><td><button id="y6lb">Log In</button></td></tr>\n        <tr><td></td><td class="y6s" style="padding-top:4px"><b>Forgot:</b> <a id="y6fu">username</a> | <a id="y6fp">password</a></td></tr></table></div>';
+    `<div class="y6side"><h2 style="color:#03c;font-size:12px">${FL_I18N.L("WEB_AND_LOG_IN")}</h2><div style="margin-bottom:6px">${FL_I18N.L("WEB_AND_ALREADY_A_MEMBER_LOG_IN")}</div>
+        <div class="y6err" id="y6le"></div>
+        <table><tr><td class="y6l">${FL_I18N.L("WEB_AND_USER_NAME")}</td><td><input type="text" id="y6lu" maxlength="20" autocomplete="off" spellcheck="false"></td></tr>
+        <tr><td class="y6l">${FL_I18N.L("WEB_AND_PASSWORD")}</td><td><input type="password" id="y6lp" maxlength="128" autocomplete="off"></td></tr>
+        <tr><td></td><td><button id="y6lb">${FL_I18N.L("WEB_AND_LOG_IN")}</button></td></tr>
+        <tr><td></td><td class="y6s" style="padding-top:4px"><b>${FL_I18N.L("WEB_AND_FORGOT")}</b> <a id="y6fu">username</a> | <a id="y6fp">password</a></td></tr></table></div>`;
   const rightSide =
-    '<div class="y6side"><h2>What is YouTube?</h2><div>YouTube is a way to get your videos to the people who matter to you. With YouTube you can:</div>\n        <ul><li>Upload, tag and share your videos worldwide</li><li>Browse thousands of original videos uploaded by community members</li><li>Find, join and create video groups to connect with people with similar interests</li>\n        <li>Customize your experience with playlists and subscriptions</li><li>Integrate YouTube with your website using video embeds or APIs</li></ul>\n        <div>To learn more about our service, please see our <a>Help</a> section.</div></div>';
-  sList.innerHTML = `${YT06_CSS}<div class="yt06"><div class="y6hd"><img class="y6logo" id="y6home" src="social/youtube/2006-logo_sm.gif" alt="YouTube"><img class="y6tag" src="social/youtube/2006-tagline-20pt.gif" alt="Broadcast Yourself">\n        <div class="y6ut"><a id="y6su">Sign Up</a> | <a id="y6li">Log In</a> | <a>Help</a></div></div>\n      <div class="y6sr"><input type="text" maxlength="128"><button>Search</button></div>\n      <div class="y6tabs">${tabs}</div><div class="y6sub">${accountMenu}</div>${
-    mode === "in"
-      ? `<h1>Log In</h1>${leftSide}${rightSide}`
-      : `<h1>Join YouTube</h1><div class="lightFocusBox"><div class="y6bh">Sign Up</div>\n        <div class="y6lead">Joining YouTube is free and easy. Just fill out the account information below.</div><div class="y6req">(All fields required)</div>\n        <div class="y6err" id="y6e"></div>\n        <table><tr><td class="y6l">Email Address:</td><td><select id="y6m" style="width:100%;max-width:184px">${emailOpts}</select></td></tr>\n        <tr><td class="y6l">User Name:</td><td><input type="text" id="y6u" maxlength="20" autocomplete="off" spellcheck="false"></td></tr>\n        <tr><td class="y6l">Password:</td><td><input type="password" id="y6p" maxlength="128" autocomplete="off"></td></tr>\n        <tr><td class="y6l">Confirm Password:</td><td><input type="password" id="y6p2" maxlength="128" autocomplete="off"></td></tr>\n        <tr><td class="y6l">Country:</td><td><select id="y6c" style="width:100%;max-width:184px">${countryOpts}</select></td></tr>\n        <tr><td class="y6l">Postal Code:</td><td><input type="text" id="y6z" maxlength="10" autocomplete="off" style="max-width:90px"><div class="y6s">Required for US, UK &amp; Canada Only</div></td></tr>\n        <tr><td class="y6l">Gender:</td><td class="y6g"><label><input type="radio" name="y6g" value="m">Male</label><label><input type="radio" name="y6g" value="f">Female</label></td></tr>\n        <tr><td class="y6l">Date of Birth:</td><td>${selectBox(
+    `<div class="y6side"><h2>${FL_I18N.L("WEB_AND_WHAT_IS_YOUTUBE")}</h2><div>${FL_I18N.L("WEB_AND_YOUTUBE_IS_A_WAY_TO")}</div>
+        <ul><li>${FL_I18N.L("WEB_AND_UPLOAD_TAG_AND_SHARE_YOUR")}</li><li>${FL_I18N.L("WEB_AND_BROWSE_THOUSANDS_OF_ORIGINAL_VIDEOS")}</li><li>${FL_I18N.L("WEB_AND_FIND_JOIN_AND_CREATE_VIDEO")}</li>
+        <li>${FL_I18N.L("WEB_AND_CUSTOMIZE_YOUR_EXPERIENCE_WITH_PLAYLISTS")}</li><li>${FL_I18N.L("WEB_AND_INTEGRATE_YOUTUBE_WITH_YOUR_WEBSITE")}</li></ul>
+        <div>${FL_I18N.L("WEB_AND_TO_LEARN_MORE_ABOUT_OUR")} <a>${FL_I18N.L("COWORKER_EVENTS_HELP")}</a> section.</div></div>`;
+  sList.innerHTML = `${YT06_CSS}<div class="yt06"><div class="y6hd"><img class="y6logo" id="y6home" src="social/youtube/2006-logo_sm.gif" alt="YouTube"><img class="y6tag" src="social/youtube/2006-tagline-20pt.gif" alt="Broadcast Yourself">
+        <div class="y6ut"><a id="y6su">${FL_I18N.L("WEB_AND_SIGN_UP")}</a> | <a id="y6li">${FL_I18N.L("WEB_AND_LOG_IN")}</a> | <a>${FL_I18N.L("COWORKER_EVENTS_HELP")}</a></div></div>
+      <div class="y6sr"><input type="text" maxlength="128"><button>${FL_I18N.L("SOCIAL_ACCOUNTS_SEARCH")}</button></div>
+      <div class="y6tabs">${tabs}</div><div class="y6sub">${accountMenu}</div>${mode === "in"
+      ? `<h1>${FL_I18N.L("WEB_AND_LOG_IN")}</h1>${leftSide}${rightSide}`
+      : `<h1>${FL_I18N.L("WEB_AND_JOIN_YOUTUBE")}</h1><div class="lightFocusBox"><div class="y6bh">${FL_I18N.L("WEB_AND_SIGN_UP")}</div>
+        <div class="y6lead">${FL_I18N.L("WEB_AND_JOINING_YOUTUBE_IS_FREE_AND")}</div><div class="y6req">${FL_I18N.L("WEB_AND_ALL_FIELDS_REQUIRED")}</div>
+        <div class="y6err" id="y6e"></div>
+        <table><tr><td class="y6l">${FL_I18N.L("WEB_AND_EMAIL_ADDRESS")}</td><td><select id="y6m" style="width:100%;max-width:184px">${emailOpts}</select></td></tr>
+        <tr><td class="y6l">${FL_I18N.L("WEB_AND_USER_NAME_2")}</td><td><input type="text" id="y6u" maxlength="20" autocomplete="off" spellcheck="false"></td></tr>
+        <tr><td class="y6l">${FL_I18N.L("BANKING_AND_PASSWORD")}</td><td><input type="password" id="y6p" maxlength="128" autocomplete="off"></td></tr>
+        <tr><td class="y6l">${FL_I18N.L("WEB_AND_CONFIRM_PASSWORD_2")}</td><td><input type="password" id="y6p2" maxlength="128" autocomplete="off"></td></tr>
+        <tr><td class="y6l">${FL_I18N.L("JOBS_AND_COUNTRY")}</td><td><select id="y6c" style="width:100%;max-width:184px">${countryOpts}</select></td></tr>
+        <tr><td class="y6l">${FL_I18N.L("WEB_AND_POSTAL_CODE")}</td><td><input type="text" id="y6z" maxlength="10" autocomplete="off" style="max-width:90px"><div class="y6s">${FL_I18N.L("WEB_AND_REQUIRED_FOR_US_UK")} &amp; ${FL_I18N.L("WEB_AND_CANADA_ONLY")}</div></td></tr>
+        <tr><td class="y6l">${FL_I18N.L("WAR_AND_GENDER")}</td><td class="y6g"><label><input type="radio" name="y6g" value="m">${FL_I18N.L("WAR_AND_MALE")}</label><label><input type="radio" name="y6g" value="f">${FL_I18N.L("WAR_AND_FEMALE")}</label></td></tr>
+        <tr><td class="y6l">${FL_I18N.L("WEB_AND_DATE_OF_BIRTH")}</td><td>${selectBox(
           "y6bm",
-          ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map(
+          [FL_I18N.L("WEB_AND_JAN"), FL_I18N.L("WEB_AND_FEB"), FL_I18N.L("WEB_AND_MAR"), FL_I18N.L("WEB_AND_APR"), FL_I18N.L("SOCIAL_ACCOUNTS_MAY"), FL_I18N.L("WEB_AND_JUN"), FL_I18N.L("WEB_AND_JUL"), FL_I18N.L("WEB_AND_AUG"), FL_I18N.L("WEB_AND_SEP"), FL_I18N.L("WEB_AND_OCT"), FL_I18N.L("WEB_AND_NOV"), FL_I18N.L("WEB_AND_DEC")].map(
             (label, index) => [index + 1, label],
           ),
         )} ${selectBox(
@@ -86,8 +106,11 @@ function yt2006Signup(key, addr, callback, mode = "up") {
             },
             (label, index) => [year - index, year - index],
           ),
-        )}</td></tr>\n        <tr><td></td><td style="padding-top:8px"><label class="y6ck"><input type="checkbox" checked>Sign me up for "The Weekly Tube" email</label></td></tr>\n        <tr><td></td><td class="y6s" style="padding-top:6px">- I certify I am over 13 years old.<br>- I agree to the <a>terms of use</a> and <a>privacy policy</a>.</td></tr>\n        <tr><td></td><td style="padding-top:10px"><button id="y6go">Sign Up</button></td></tr></table></div>${leftSide}${rightSide}`
-  }<div class="y6ft"><a>Our Blog</a> | <a>Explore YouTube</a> | <a>About Us</a> | <a>Help</a> | <a>Safety Tips</a> | <a>Developers</a> | <a>Terms of Use</a> | <a>Privacy Policy</a> | <a>Copyright Notices</a></div>\n      <div class="y6cp">Copyright &copy; ${year} YouTube, Inc.&trade; <img src="social/youtube/2006-rss.gif" alt="RSS"></div></div>`;
+        )}</td></tr>
+        <tr><td></td><td style="padding-top:8px"><label class="y6ck"><input type="checkbox" checked>${FL_I18N.L("WEB_AND_SIGN_ME_UP_FOR_THE")}</label></td></tr>
+        <tr><td></td><td class="y6s" style="padding-top:6px">${FL_I18N.L("WEB_AND_I_CERTIFY_I_AM_OVER")}<br>${FL_I18N.L("WEB_AND_I_AGREE_TO_THE")} <a>${FL_I18N.L("WEB_AND_TERMS_OF_USE_2")}</a> and <a>${FL_I18N.L("WEB_AND_PRIVACY_POLICY_2")}</a>.</td></tr>
+        <tr><td></td><td style="padding-top:10px"><button id="y6go">${FL_I18N.L("WEB_AND_SIGN_UP")}</button></td></tr></table></div>${leftSide}${rightSide}`}<div class="y6ft"><a>${FL_I18N.L("WEB_AND_OUR_BLOG")}</a> | <a>${FL_I18N.L("WEB_AND_EXPLORE_YOUTUBE")}</a> | <a>${FL_I18N.L("WEB_AND_ABOUT_US")}</a> | <a>${FL_I18N.L("COWORKER_EVENTS_HELP")}</a> | <a>${FL_I18N.L("WEB_AND_SAFETY_TIPS")}</a> | <a>${FL_I18N.L("SOCIAL_ACCOUNTS_DEVELOPERS")}</a> | <a>${FL_I18N.L("WEB_AND_TERMS_OF_USE")}</a> | <a>${FL_I18N.L("WEB_AND_PRIVACY_POLICY")}</a> | <a>${FL_I18N.L("WEB_AND_COPYRIGHT_NOTICES")}</a></div>
+      <div class="y6cp">${FL_I18N.L("WEB_AND_COPYRIGHT")} &copy; ${FL_I18N.L("WEB_AND_YOUTUBE_INC", { YEAR: year })}&trade; <img src="social/youtube/2006-rss.gif" alt="RSS"></div></div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   const showPage = (nextMode) => {
@@ -104,14 +127,14 @@ function yt2006Signup(key, addr, callback, mode = "up") {
   pwAutofill(byId("y6lp"), [byId("y6lp")], 128);
   byId("y6fu").onclick = byId("y6fp").onclick = () => {
     play("choice");
-    showLoginMsg("We sent the details to the email address on your account.");
+    showLoginMsg(L("WEB_AND_WE_SENT_THE_DETAILS_TO"));
   };
   byId("y6lb").onclick = () => {
     play("choice");
     const user = String(byId("y6lu").value || "").trim();
     const pw = byId("y6lp").value;
     if (!user || !pw) {
-      return showLoginMsg("Please enter your user name and password.");
+      return showLoginMsg(L("WEB_AND_PLEASE_ENTER_YOUR_USER_NAME"));
     }
     const found = Object.keys(state.social).find(
       (candidate) =>
@@ -121,13 +144,13 @@ function yt2006Signup(key, addr, callback, mode = "up") {
     );
     if (found && pwOf(found) === pw) {
       if (state.social[found].banned) {
-        return showLoginMsg("This account has been suspended.");
+        return showLoginMsg(L("WEB_AND_THIS_ACCOUNT_HAS_BEEN_SUSPENDED"));
       } else {
         openSocialAccount(found);
         return;
       }
     } else {
-      return showLoginMsg("Invalid username or password.");
+      return showLoginMsg(L("WEB_AND_INVALID_USERNAME_OR_PASSWORD"));
     }
   };
   if (mode === "in") {
@@ -142,7 +165,7 @@ function yt2006Signup(key, addr, callback, mode = "up") {
     sList.scrollTop = 0;
   };
   if (!emails.length) {
-    showEmailMsg("You need an email address first.");
+    showEmailMsg(L("SOCIAL_ACCOUNTS_YOU_NEED_AN_EMAIL_ADDRESS"));
   }
   pwAutofill(byId("y6p"), [byId("y6p"), byId("y6p2")], 128);
   byId("y6go").onclick = () => {
@@ -156,19 +179,19 @@ function yt2006Signup(key, addr, callback, mode = "up") {
     const day = +byId("y6bd").value;
     const birthYear = +byId("y6by").value;
     if (!email) {
-      return showEmailMsg("You need an email address first.");
+      return showEmailMsg(L("SOCIAL_ACCOUNTS_YOU_NEED_AN_EMAIL_ADDRESS"));
     }
     if (!handle) {
-      return showEmailMsg("Please enter a user name.");
+      return showEmailMsg(L("WEB_AND_PLEASE_ENTER_A_USER_NAME"));
     }
     if (!/^[A-Za-z0-9]+$/.test(handle)) {
-      return showEmailMsg("User Name can only contain letters A-Z or numbers 0-9.");
+      return showEmailMsg(L("WEB_AND_USER_NAME_CAN_ONLY_CONTAIN"));
     }
     if (handle.length < 3) {
-      return showEmailMsg("User Name must be at least 3 characters long.");
+      return showEmailMsg(L("WEB_AND_USER_NAME_MUST_BE_AT"));
     }
     if (isBadName(handle)) {
-      return showEmailMsg("That user name is not allowed.");
+      return showEmailMsg(L("WEB_AND_THAT_USER_NAME_IS_NOT"));
     }
     const owner = npcOwner("youtube", handle);
     const taken = Object.keys(state.social).some(
@@ -178,28 +201,28 @@ function yt2006Signup(key, addr, callback, mode = "up") {
         String(state.social[other].handle || "").toLowerCase() === handle.toLowerCase(),
     );
     if ((owner && !owner.sold) || taken) {
-      return showEmailMsg(`The user name "${escAttr(handle)}" is already taken. Please choose another.`);
+      return showEmailMsg(L("WEB_AND_THE_USER_NAME_IS_ALREADY", { ESC_ATTR: escAttr(handle) }));
     }
     if (pw.length < 6) {
-      return showEmailMsg("Your password must be at least 6 characters long.");
+      return showEmailMsg(L("WEB_AND_YOUR_PASSWORD_MUST_BE_AT"));
     }
     if (pw !== byId("y6p2").value) {
-      return showEmailMsg("The passwords you entered do not match.");
+      return showEmailMsg(L("WEB_AND_THE_PASSWORDS_YOU_ENTERED_DO"));
     }
     if (!field.value) {
-      return showEmailMsg("Please select a country.");
+      return showEmailMsg(L("WEB_AND_PLEASE_SELECT_A_COUNTRY"));
     }
     if (["us", "gb", "ca"].includes(field.value) && !String(byId("y6z").value || "").trim()) {
-      return showEmailMsg("Please enter your postal code.");
+      return showEmailMsg(L("WEB_AND_PLEASE_ENTER_YOUR_POSTAL_CODE"));
     }
     if (!radio) {
-      return showEmailMsg("Please select your gender.");
+      return showEmailMsg(L("WEB_AND_PLEASE_SELECT_YOUR_GENDER"));
     }
     if (!month || !day || !birthYear || new Date(birthYear, month - 1, day).getMonth() !== month - 1) {
-      return showEmailMsg("Please enter a valid date of birth.");
+      return showEmailMsg(L("WEB_AND_PLEASE_ENTER_A_VALID_DATE"));
     }
     if (year - birthYear < 13) {
-      return showEmailMsg("You must be over 13 years old to sign up for YouTube.");
+      return showEmailMsg(L("WEB_AND_YOU_MUST_BE_OVER_13"));
     }
     socialSignup(key, email, handle);
     const account = state.social[key];
@@ -255,7 +278,7 @@ function yt08Captcha(canvas) {
 function yt2008Signup(key, addr, callback) {
   const emails = (state.emails || []).filter((email) => !email.hacked);
   const year = socYear();
-  sTitle.textContent = "YOUTUBE";
+  sTitle.textContent = FL_I18N.L("WEB_AND_YOUTUBE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
@@ -271,26 +294,43 @@ function yt2008Signup(key, addr, callback) {
   const selectBox = (id, options) =>
     `<select id="${id}"><option value="0">---</option>${options.map(([value, text]) => `<option value="${value}">${text}</option>`).join("")}</select>`;
   const button = (id, text) => `<a class="y8btn" id="${id}"><i></i><b>${text}</b><i></i></a>`;
-  const tabs = ["Home", "Videos", "Channels", "Community"]
+  const tabs = [FL_I18N.L("SPEND_EVENTS_HOME"), FL_I18N.L("WEB_AND_VIDEOS"), FL_I18N.L("WEB_AND_CHANNELS"), FL_I18N.L("WEB_AND_COMMUNITY")]
     .map((label, active) => `<div class="y8tab${active ? "" : " on"}"><i></i><a>${label}</a><i></i></div>`)
     .join("");
   const accountMenu = (title, links) =>
     `<div><b>${title}</b>${links.map((link) => `<a>${link}</a>`).join("")}</div>`;
-  sList.innerHTML = `${YT08_CSS}<div class="yt08"><div class="y8mh"><div class="y8logo" id="y8home"></div>\n        <div class="y8ui"><div class="y8ul"><span><b><a id="y8su">Sign Up</a></b></span><span><a>QuickList</a> (0)</span><span><a>Help</a></span><span><a id="y8si">Sign In</a></span></div>\n        <div class="y8lg"><a>Worldwide</a> &nbsp;|&nbsp; <a>English</a></div></div></div>\n      <div class="y8tabs">${tabs}</div>\n      <div class="y8bar"><i></i><div class="y8sb"><input type="text" maxlength="128"><select><option>Videos</option><option>Channels</option></select><button class="y8sbt">Search</button>\n        <a class="y8up"><i></i><b>Upload</b><i></i></a></div><i></i></div>\n      <h1>Create your YouTube Account</h1>\n      <div class="y8main">\n        <div class="y8t">Create Your YouTube Account</div>\n        <div class="y8of"><div class="y8if"><div class="errorBox" id="y8e"></div><table>\n          <tr><td class="y8l">Email Address:</td><td><select id="y8m" style="width:100%;max-width:200px">${emailOpts}</select></td></tr>\n          <tr><td class="y8l">Password:</td><td><input type="password" id="y8p" maxlength="20" autocomplete="off"><div class="y8inf" style="color:#03c">Password strength: <span id="y8ps"></span></div><div class="y8pw"><b id="y8pb"></b></div></td></tr>\n          <tr><td class="y8l">Re-type Password:</td><td><input type="password" id="y8p2" maxlength="20" autocomplete="off"></td></tr>\n          <tr><td class="y8l" style="padding-top:18px">Username:</td><td style="padding-top:14px"><input type="text" id="y8u" maxlength="20" autocomplete="off" spellcheck="false"><div id="y8uc"></div>\n            <div class="y8inf">Your username can only contain letters A-Z or numbers 0-9</div><a class="y8ca" id="y8chk">Check Availability</a></td></tr>\n          <tr><td class="y8l" style="padding-top:18px">Location:</td><td style="padding-top:14px"><select id="y8c" style="width:100%;max-width:200px">${countryOpts}</select></td></tr>\n          <tr id="y8zr"><td class="y8l">Postal Code:</td><td><input type="text" id="y8z" maxlength="11" autocomplete="off" style="max-width:100px"></td></tr>\n          <tr><td class="y8l">Date of Birth:</td><td>${selectBox(
+  sList.innerHTML = `${YT08_CSS}<div class="yt08"><div class="y8mh"><div class="y8logo" id="y8home"></div>
+        <div class="y8ui"><div class="y8ul"><span><b><a id="y8su">${FL_I18N.L("WEB_AND_SIGN_UP")}</a></b></span><span><a>QuickList</a> (0)</span><span><a>${FL_I18N.L("COWORKER_EVENTS_HELP")}</a></span><span><a id="y8si">${FL_I18N.L("WEB_AND_SIGN_IN")}</a></span></div>
+        <div class="y8lg"><a>${FL_I18N.L("WEB_AND_WORLDWIDE")}</a> &nbsp;|&nbsp; <a>${FL_I18N.L("WEB_AND_ENGLISH")}</a></div></div></div>
+      <div class="y8tabs">${tabs}</div>
+      <div class="y8bar"><i></i><div class="y8sb"><input type="text" maxlength="128"><select><option>${FL_I18N.L("WEB_AND_VIDEOS")}</option><option>${FL_I18N.L("WEB_AND_CHANNELS")}</option></select><button class="y8sbt">${FL_I18N.L("SOCIAL_ACCOUNTS_SEARCH")}</button>
+        <a class="y8up"><i></i><b>${FL_I18N.L("WEB_AND_UPLOAD")}</b><i></i></a></div><i></i></div>
+      <h1>${FL_I18N.L("WEB_AND_CREATE_YOUR_YOUTUBE_ACCOUNT")}</h1>
+      <div class="y8main">
+        <div class="y8t">${FL_I18N.L("WEB_AND_CREATE_YOUR_YOUTUBE_ACCOUNT_2")}</div>
+        <div class="y8of"><div class="y8if"><div class="errorBox" id="y8e"></div><table>
+          <tr><td class="y8l">${FL_I18N.L("WEB_AND_EMAIL_ADDRESS")}</td><td><select id="y8m" style="width:100%;max-width:200px">${emailOpts}</select></td></tr>
+          <tr><td class="y8l">${FL_I18N.L("BANKING_AND_PASSWORD")}</td><td><input type="password" id="y8p" maxlength="20" autocomplete="off"><div class="y8inf" style="color:#03c">${FL_I18N.L("WEB_AND_PASSWORD_STRENGTH")} <span id="y8ps"></span></div><div class="y8pw"><b id="y8pb"></b></div></td></tr>
+          <tr><td class="y8l">${FL_I18N.L("WEB_AND_RE_TYPE_PASSWORD")}</td><td><input type="password" id="y8p2" maxlength="20" autocomplete="off"></td></tr>
+          <tr><td class="y8l" style="padding-top:18px">${FL_I18N.L("WEB_AND_USERNAME")}</td><td style="padding-top:14px"><input type="text" id="y8u" maxlength="20" autocomplete="off" spellcheck="false"><div id="y8uc"></div>
+            <div class="y8inf">${FL_I18N.L("WEB_AND_YOUR_USERNAME_CAN_ONLY_CONTAIN")}</div><a class="y8ca" id="y8chk">${FL_I18N.L("WEB_AND_CHECK_AVAILABILITY")}</a></td></tr>
+          <tr><td class="y8l" style="padding-top:18px">${FL_I18N.L("WEB_AND_LOCATION")}</td><td style="padding-top:14px"><select id="y8c" style="width:100%;max-width:200px">${countryOpts}</select></td></tr>
+          <tr id="y8zr"><td class="y8l">${FL_I18N.L("WEB_AND_POSTAL_CODE")}</td><td><input type="text" id="y8z" maxlength="11" autocomplete="off" style="max-width:100px"></td></tr>
+          <tr><td class="y8l">${FL_I18N.L("WEB_AND_DATE_OF_BIRTH")}</td><td>${selectBox(
     "y8bm",
     [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July",
-      "August",
-      "September",
-      "October",
-      "November",
-      "December",
+      FL_I18N.L("SOCIAL_ACCOUNTS_JANUARY"),
+      FL_I18N.L("SOCIAL_ACCOUNTS_FEBRUARY"),
+      FL_I18N.L("SOCIAL_ACCOUNTS_MARCH"),
+      FL_I18N.L("SOCIAL_ACCOUNTS_APRIL"),
+      FL_I18N.L("SOCIAL_ACCOUNTS_MAY"),
+      FL_I18N.L("SOCIAL_ACCOUNTS_JUNE"),
+      FL_I18N.L("SOCIAL_ACCOUNTS_JULY"),
+      FL_I18N.L("SOCIAL_ACCOUNTS_AUGUST"),
+      FL_I18N.L("SOCIAL_ACCOUNTS_SEPTEMBER"),
+      FL_I18N.L("SOCIAL_ACCOUNTS_OCTOBER"),
+      FL_I18N.L("SOCIAL_ACCOUNTS_NOVEMBER"),
+      FL_I18N.L("SOCIAL_ACCOUNTS_DECEMBER"),
     ].map((label, index) => [index + 1, label]),
   )} ${selectBox(
     "y8bd",
@@ -308,7 +348,27 @@ function yt2008Signup(key, addr, callback) {
       },
       (label, index) => [year - index, year - index],
     ),
-  )}</td></tr>\n          <tr><td class="y8l">Gender:</td><td style="padding-top:6px"><label><input type="radio" name="y8g" value="m">Male</label> &nbsp; <label><input type="radio" name="y8g" value="f">Female</label></td></tr>\n          <tr><td></td><td style="padding-top:12px"><div class="y8cap"><canvas id="y8cv"></canvas><a class="y8inf" id="y8new">New image</a></div></td></tr>\n          <tr><td class="y8l">Word Verification:</td><td><input type="text" id="y8w" maxlength="10" autocomplete="off" spellcheck="false"><div class="y8inf">Enter the text in the image</div></td></tr>\n          <tr><td></td><td><label class="y8ck"><input type="checkbox" checked><span>&nbsp;Let others find my channel on YouTube if they have my email address</span></label></td></tr>\n          <tr><td class="y8l">Terms of Use,<br>Privacy Policy:</td><td><label class="y8ck"><input type="checkbox" id="y8t"><span style="padding-top:2px">I agree to the <a>Terms of Use</a> and <a>Privacy Policy</a>.</span></label>\n            <p class="y8warn">Uploading materials that you do not own is a copyright violation and against the law. If you upload material you do not own, your account will be deleted.</p></td></tr>\n          <tr><td></td><td style="padding:8px 4px 10px">${button("y8go", "Create my account")}</td></tr></table></div></div>\n        <div class="y8txt"><div class="y8t">Join the largest worldwide video-sharing community!</div><div>Sign up now to get full access with your YouTube account:</div>\n          <ul><li>Comment, rate, and make video responses to your favorite videos</li><li>Upload and share your videos with millions of other users</li><li>Save your favorite videos to watch and share later</li><li>Enter your videos into contests for fame and prizes</li></ul></div>\n        <p style="margin:0 0 6px"><strong>Already have an account?</strong></p>\n        <div class="y8of" id="y8lf"><div class="y8if"><div style="text-align:center;padding:4px 0"><img src="social/youtube/2008-logo-grey.png" alt="" style="width:73px;height:29px"></div><div class="errorBox" id="y8le"></div><table>\n          <tr><td class="y8l">Username:</td><td><input type="text" id="y8lu" maxlength="20" autocomplete="off" spellcheck="false"></td></tr>\n          <tr><td class="y8l">Password:</td><td><input type="password" id="y8lp" maxlength="128" autocomplete="off"></td></tr>\n          <tr><td></td><td>${button("y8lb", "Sign In")}</td></tr>\n          <tr><td colspan="2"><div class="y8sl"><a id="y8fu">Forgot Username</a>&nbsp;|&nbsp;<a id="y8fp">Forgot Password</a>&nbsp;|&nbsp;<a>Help</a></div></td></tr></table></div></div>\n        <div class="y8of"><div class="y8if" style="background:#fff;text-align:center;padding:8px 4px"><img src="social/youtube/2008-google.png" alt="Google" style="width:80px;height:31px">\n          <div class="y8sl" style="margin-top:4px;font-size:12px"><a id="y8gg"><strong>Sign in with your Google Account</strong>!</a></div></div></div></div>\n      <div class="y8ft"><div class="y8fs"><input type="text" maxlength="128"><select><option>Videos</option><option>Channels</option></select><button>Search</button></div>\n        <div class="y8fl">${accountMenu("Your Account", ["Videos", "Favorites", "Playlists", "Inbox", "Subscriptions", "more..."])}${accountMenu("Help &amp; Info", ["Help Resources", "Safety Tips", "Developer APIs", "Advertising", "Copyright Notices", "Community Guidelines"])}${accountMenu("YouTube", ["Company Info", "TestTube", "Terms of Use", "Privacy Policy", "Press", "Contact", "Blog", "Jobs"])}</div>\n        <div class="y8cp">&copy; ${year} YouTube, LLC</div></div></div>`;
+  )}</td></tr>
+          <tr><td class="y8l">${FL_I18N.L("WAR_AND_GENDER")}</td><td style="padding-top:6px"><label><input type="radio" name="y8g" value="m">${FL_I18N.L("WAR_AND_MALE")}</label> &nbsp; <label><input type="radio" name="y8g" value="f">${FL_I18N.L("WAR_AND_FEMALE")}</label></td></tr>
+          <tr><td></td><td style="padding-top:12px"><div class="y8cap"><canvas id="y8cv"></canvas><a class="y8inf" id="y8new">${FL_I18N.L("WEB_AND_NEW_IMAGE")}</a></div></td></tr>
+          <tr><td class="y8l">${FL_I18N.L("WEB_AND_WORD_VERIFICATION")}</td><td><input type="text" id="y8w" maxlength="10" autocomplete="off" spellcheck="false"><div class="y8inf">${FL_I18N.L("WEB_AND_ENTER_THE_TEXT_IN_THE")}</div></td></tr>
+          <tr><td></td><td><label class="y8ck"><input type="checkbox" checked><span>&nbsp;${FL_I18N.L("WEB_AND_LET_OTHERS_FIND_MY_CHANNEL")}</span></label></td></tr>
+          <tr><td class="y8l">${FL_I18N.L("WEB_AND_TERMS_OF_USE_3")}<br>${FL_I18N.L("WEB_AND_PRIVACY_POLICY_3")}</td><td><label class="y8ck"><input type="checkbox" id="y8t"><span style="padding-top:2px">${FL_I18N.L("WEB_AND_I_AGREE_TO_THE_2")} <a>${FL_I18N.L("WEB_AND_TERMS_OF_USE")}</a> and <a>${FL_I18N.L("WEB_AND_PRIVACY_POLICY")}</a>.</span></label>
+            <p class="y8warn">${FL_I18N.L("WEB_AND_UPLOADING_MATERIALS_THAT_YOU_DO")}</p></td></tr>
+          <tr><td></td><td style="padding:8px 4px 10px">${button("y8go", L("WEB_AND_CREATE_MY_ACCOUNT"))}</td></tr></table></div></div>
+        <div class="y8txt"><div class="y8t">${FL_I18N.L("WEB_AND_JOIN_THE_LARGEST_WORLDWIDE_VIDEO")}</div><div>${FL_I18N.L("WEB_AND_SIGN_UP_NOW_TO_GET")}</div>
+          <ul><li>${FL_I18N.L("WEB_AND_COMMENT_RATE_AND_MAKE_VIDEO")}</li><li>${FL_I18N.L("WEB_AND_UPLOAD_AND_SHARE_YOUR_VIDEOS")}</li><li>${FL_I18N.L("WEB_AND_SAVE_YOUR_FAVORITE_VIDEOS_TO")}</li><li>${FL_I18N.L("WEB_AND_ENTER_YOUR_VIDEOS_INTO_CONTESTS")}</li></ul></div>
+        <p style="margin:0 0 6px"><strong>${FL_I18N.L("SOCIAL_ACCOUNTS_ALREADY_HAVE_AN_ACCOUNT")}</strong></p>
+        <div class="y8of" id="y8lf"><div class="y8if"><div style="text-align:center;padding:4px 0"><img src="social/youtube/2008-logo-grey.png" alt="" style="width:73px;height:29px"></div><div class="errorBox" id="y8le"></div><table>
+          <tr><td class="y8l">${FL_I18N.L("WEB_AND_USERNAME")}</td><td><input type="text" id="y8lu" maxlength="20" autocomplete="off" spellcheck="false"></td></tr>
+          <tr><td class="y8l">${FL_I18N.L("BANKING_AND_PASSWORD")}</td><td><input type="password" id="y8lp" maxlength="128" autocomplete="off"></td></tr>
+          <tr><td></td><td>${button("y8lb", L("WEB_AND_SIGN_IN"))}</td></tr>
+          <tr><td colspan="2"><div class="y8sl"><a id="y8fu">${FL_I18N.L("WEB_AND_FORGOT_USERNAME")}</a>&nbsp;|&nbsp;<a id="y8fp">${FL_I18N.L("WEB_AND_FORGOT_PASSWORD")}</a>&nbsp;|&nbsp;<a>${FL_I18N.L("COWORKER_EVENTS_HELP")}</a></div></td></tr></table></div></div>
+        <div class="y8of"><div class="y8if" style="background:#fff;text-align:center;padding:8px 4px"><img src="social/youtube/2008-google.png" alt="Google" style="width:80px;height:31px">
+          <div class="y8sl" style="margin-top:4px;font-size:12px"><a id="y8gg"><strong>${FL_I18N.L("WEB_AND_SIGN_IN_WITH_YOUR_GOOGLE")}</strong>!</a></div></div></div></div>
+      <div class="y8ft"><div class="y8fs"><input type="text" maxlength="128"><select><option>${FL_I18N.L("WEB_AND_VIDEOS")}</option><option>${FL_I18N.L("WEB_AND_CHANNELS")}</option></select><button>${FL_I18N.L("SOCIAL_ACCOUNTS_SEARCH")}</button></div>
+        <div class="y8fl">${accountMenu(L("WEB_AND_YOUR_ACCOUNT"), [FL_I18N.L("WEB_AND_VIDEOS"), FL_I18N.L("WEB_AND_FAVORITES"), FL_I18N.L("WEB_AND_PLAYLISTS"), FL_I18N.L("WEB_AND_INBOX"), FL_I18N.L("SPEND_EVENTS_SUBSCRIPTIONS"), "more..."])}${accountMenu(`${FL_I18N.L("COWORKER_EVENTS_HELP")} &amp; ${FL_I18N.L("WEB_AND_INFO")}`, [L("WEB_AND_HELP_RESOURCES"), L("WEB_AND_SAFETY_TIPS"), L("WEB_AND_DEVELOPER_APIS"), FL_I18N.L("HOUSING_CARS_ADVERTISING"), L("WEB_AND_COPYRIGHT_NOTICES"), L("WEB_AND_COMMUNITY_GUIDELINES")])}${accountMenu("YouTube", [L("WEB_AND_COMPANY_INFO"), "TestTube", L("WEB_AND_TERMS_OF_USE"), L("WEB_AND_PRIVACY_POLICY"), FL_I18N.L("WEB_AND_PRESS"), FL_I18N.L("SOCIAL_ACCOUNTS_CONTACT"), FL_I18N.L("SOCIAL_ACCOUNTS_BLOG"), FL_I18N.L("AVATAR_AND_JOBS")])}</div>
+        <div class="y8cp">&copy; ${FL_I18N.L("WEB_AND_YOUTUBE_LLC", { YEAR: year })}</div></div></div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   let captchaText = yt08Captcha(byId("y8cv"));
@@ -338,10 +398,10 @@ function yt2008Signup(key, addr, callback) {
   const pwInput = byId("y8p");
   const strengths = [
     ["", 0, ""],
-    ["Weak", 25, "red"],
-    ["Fair", 50, "yellow"],
-    ["Good", 75, "#6699CC"],
-    ["Strong", 100, "green"],
+    [FL_I18N.L("WEB_AND_WEAK"), 25, "red"],
+    [FL_I18N.L("WEB_AND_FAIR"), 50, "yellow"],
+    [FL_I18N.L("WEB_AND_GOOD"), 75, "#6699CC"],
+    [FL_I18N.L("WEB_AND_STRONG"), 100, "green"],
   ];
   pwInput.oninput = () => {
     const [value, percent, color] =
@@ -394,12 +454,12 @@ function yt2008Signup(key, addr, callback) {
     play("choice");
     const user = String(byId("y8u").value || "").trim();
     if (!user || !/^[A-Za-z0-9]+$/.test(user)) {
-      return showCheck(false, "Your username can only contain letters A-Z or numbers 0-9");
+      return showCheck(false, L("WEB_AND_YOUR_USERNAME_CAN_ONLY_CONTAIN"));
     }
     if (nameTaken(user)) {
-      showCheck(false, `The username ${escAttr(user)} is not available.`);
+      showCheck(false, L("WEB_AND_THE_USERNAME_IS_NOT_AVAILABLE", { ESC_ATTR: escAttr(user) }));
     } else {
-      showCheck(true, "Username available!");
+      showCheck(true, L("WEB_AND_USERNAME_AVAILABLE"));
     }
   };
   const showEmailErr = (message) => {
@@ -414,15 +474,15 @@ function yt2008Signup(key, addr, callback) {
     loginBox.classList.add("on");
   };
   if (!emails.length) {
-    showEmailErr("You need an email address first.");
+    showEmailErr(L("SOCIAL_ACCOUNTS_YOU_NEED_AN_EMAIL_ADDRESS"));
   }
   byId("y8fu").onclick = byId("y8fp").onclick = () => {
     play("choice");
-    showLoginMsg("We sent the details to the email address on your account.");
+    showLoginMsg(L("WEB_AND_WE_SENT_THE_DETAILS_TO"));
   };
   byId("y8gg").onclick = () => {
     play("choice");
-    showLoginMsg("You can link a Google Account after you sign in.");
+    showLoginMsg(L("WEB_AND_YOU_CAN_LINK_A_GOOGLE"));
   };
   byId("y8lb").onclick = () => {
     play("choice");
@@ -430,7 +490,7 @@ function yt2008Signup(key, addr, callback) {
     const user = String(byId("y8lu").value || "").trim();
     const pw = byId("y8lp").value;
     if (!user || !pw) {
-      return showLoginMsg("Please enter your username and password.");
+      return showLoginMsg(L("WEB_AND_PLEASE_ENTER_YOUR_USERNAME_AND"));
     }
     const found = Object.keys(state.social).find(
       (other) =>
@@ -440,13 +500,13 @@ function yt2008Signup(key, addr, callback) {
     );
     if (found && pwOf(found) === pw) {
       if (state.social[found].banned) {
-        return showLoginMsg("This account has been suspended.");
+        return showLoginMsg(L("WEB_AND_THIS_ACCOUNT_HAS_BEEN_SUSPENDED"));
       } else {
         openSocialAccount(found);
         return;
       }
     } else {
-      return showLoginMsg("Invalid username or password.");
+      return showLoginMsg(L("WEB_AND_INVALID_USERNAME_OR_PASSWORD"));
     }
   };
   byId("y8go").onclick = () => {
@@ -464,41 +524,41 @@ function yt2008Signup(key, addr, callback) {
       byId("y8w").value = "";
     };
     if (!email) {
-      return showEmailErr("You need an email address first.");
+      return showEmailErr(L("SOCIAL_ACCOUNTS_YOU_NEED_AN_EMAIL_ADDRESS"));
     }
     if (pw.length < 6) {
-      return showEmailErr("Your password must be at least 6 characters long.");
+      return showEmailErr(L("WEB_AND_YOUR_PASSWORD_MUST_BE_AT"));
     }
     if (pw !== byId("y8p2").value) {
-      return showEmailErr("The passwords you entered do not match.");
+      return showEmailErr(L("WEB_AND_THE_PASSWORDS_YOU_ENTERED_DO"));
     }
     if (!handle) {
-      return showEmailErr("Please enter a username.");
+      return showEmailErr(L("WEB_AND_PLEASE_ENTER_A_USERNAME"));
     }
     if (!/^[A-Za-z0-9]+$/.test(handle)) {
-      return showEmailErr("Your username can only contain letters A-Z or numbers 0-9.");
+      return showEmailErr(L("WEB_AND_YOUR_USERNAME_CAN_ONLY_CONTAIN_2"));
     }
     if (handle.length < 3) {
-      return showEmailErr("Your username must be at least 3 characters long.");
+      return showEmailErr(L("WEB_AND_YOUR_USERNAME_MUST_BE_AT"));
     }
     if (isBadName(handle)) {
-      return showEmailErr("That username is not allowed.");
+      return showEmailErr(L("WEB_AND_THAT_USERNAME_IS_NOT_ALLOWED"));
     }
     if (nameTaken(handle)) {
-      showCheck(false, `The username ${escAttr(handle)} is not available.`);
-      return showEmailErr(`The username ${escAttr(handle)} is not available.`);
+      showCheck(false, L("WEB_AND_THE_USERNAME_IS_NOT_AVAILABLE", { ESC_ATTR: escAttr(handle) }));
+      return showEmailErr(L("WEB_AND_THE_USERNAME_IS_NOT_AVAILABLE", { ESC_ATTR: escAttr(handle) }));
     }
     if (!country.value) {
-      return showEmailErr("Please select your location.");
+      return showEmailErr(L("WEB_AND_PLEASE_SELECT_YOUR_LOCATION"));
     }
     if (zipRow.style.display !== "none" && !String(byId("y8z").value || "").trim()) {
-      return showEmailErr("Please enter a valid postal code.");
+      return showEmailErr(L("WEB_AND_PLEASE_ENTER_A_VALID_POSTAL"));
     }
     if (!month || !day || !birthYear || new Date(birthYear, month - 1, day).getMonth() !== month - 1) {
-      return showEmailErr("Please enter a valid date of birth.");
+      return showEmailErr(L("WEB_AND_PLEASE_ENTER_A_VALID_DATE"));
     }
     if (!radio) {
-      return showEmailErr("Please select your gender.");
+      return showEmailErr(L("WEB_AND_PLEASE_SELECT_YOUR_GENDER"));
     }
     if (
       String(byId("y8w").value || "")
@@ -506,16 +566,16 @@ function yt2008Signup(key, addr, callback) {
         .toLowerCase() !== captchaText
     ) {
       retry();
-      return showEmailErr("The characters you entered didn't match the word verification. Please try again.");
+      return showEmailErr(L("WEB_AND_THE_CHARACTERS_YOU_ENTERED_DIDN"));
     }
     if (!byId("y8t").checked) {
       return showEmailErr(
-        "Sorry, you need to agree to the Terms of Use and Privacy Policy to create an account",
+        L("WEB_AND_SORRY_YOU_NEED_TO_AGREE"),
       );
     }
     if (year - birthYear < 13) {
       retry();
-      return showEmailErr("Sorry, you are not eligible to register for YouTube.");
+      return showEmailErr(L("WEB_AND_SORRY_YOU_ARE_NOT_ELIGIBLE"));
     }
     socialSignup(key, email, handle);
     const account = state.social[key];
@@ -537,57 +597,62 @@ function yt2008Signup(key, addr, callback) {
 const YT17_S = "url(social/youtube/2017-sprite.png) no-repeat";
 const YT17_VIDS = [
   [
-    "Trevor Noah Compares South Africa's Leaders To America's",
-    "The Late Show with Stephen Colbert",
+    L("WEB_AND_TREVOR_NOAH_COMPARES_SOUTH_AFRICA"),
+    L("WEB_AND_THE_LATE_SHOW_WITH_STEPHEN"),
     "639,787 views",
-    "16 hours ago",
+    L("WEB_AND_16_HOURS_AGO"),
     "10:43",
   ],
-  ["This Beach Hut has a HIDDEN SECRET", "colinfurze", "855,498 views", "9 hours ago", "3:41"],
+  [L("WEB_AND_THIS_BEACH_HUT_HAS_A"), "colinfurze", "855,498 views", L("WEB_AND_9_HOURS_AGO"), "3:41"],
   [
-    "Christian Guardino: Humble 16-Year-Old Is Awarded the Golden Buzzer - America's Got Talent 2017",
-    "America's Got Talent",
+    L("WEB_AND_CHRISTIAN_GUARDINO_HUMBLE_16_YEAR"),
+    L("WEB_AND_AMERICA_S_GOT_TALENT"),
     "4,287,859 views",
-    "1 day ago",
+    L("WEB_AND_1_DAY_AGO"),
     "4:40",
   ],
-  ["NICEST Car Horn Ever- DIY", "Mark Rober", "2,335,118 views", "1 day ago", "5:51"],
+  [L("WEB_AND_NICEST_CAR_HORN_EVER_DIY"), L("WEB_AND_MARK_ROBER"), "2,335,118 views", L("WEB_AND_1_DAY_AGO"), "5:51"],
   [
-    "Daddy's Home 2 - Official Trailer - Paramount Pictures",
-    "Paramount Pictures",
+    L("WEB_AND_DADDY_S_HOME_2_OFFICIAL"),
+    L("WEB_AND_PARAMOUNT_PICTURES"),
     "115,051 views",
-    "8 hours ago",
+    L("WEB_AND_8_HOURS_AGO"),
     "2:07",
   ],
   [
-    "Miley Cyrus Busks in NYC Subway in Disguise",
-    "The Tonight Show Starring Jimmy Fallon",
+    L("WEB_AND_MILEY_CYRUS_BUSKS_IN_NYC"),
+    L("WEB_AND_THE_TONIGHT_SHOW_STARRING_JIMMY"),
     "1,339,120 views",
-    "20 hours ago",
+    L("WEB_AND_20_HOURS_AGO"),
     "3:44",
   ],
   [
-    "KYLIE COSMETICS: THE VACATION COLLECTION | Review & Swatches",
+    L("WEB_AND_KYLIE_COSMETICS_THE_VACATION_COLLECTION"),
     "jeffreestar",
     "960,322 views",
-    "7 hours ago",
+    L("WEB_AND_7_HOURS_AGO"),
     "18:30",
   ],
   [
-    "Dodgeball is Back and Ben Stiller Wants YOU to Join Him // Omaze",
-    "Omaze",
+    L("WEB_AND_DODGEBALL_IS_BACK_AND_BEN"),
+    FL_I18N.L("WEB_AND_OMAZE"),
     "1,373,179 views",
-    "1 day ago",
+    L("WEB_AND_1_DAY_AGO"),
     "4:14",
   ],
 ];
 const YT17_CSS = `<style>\n    .yt17{background:#f1f1f1;color:#000;font:13px Roboto,Arial,sans-serif;min-height:100%}\n    .yt17 .q7mh{background:#fff;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;gap:10px;padding:7px 10px 8px;height:34px}\n    .yt17 .q7gd{flex:none;width:16px;height:16px;background:${YT17_S} -322px -168px;opacity:.6}\n    .yt17 .q7logo{flex:none;width:73px;height:30px;background:${YT17_S} -178px -227px;cursor:pointer}\n    .yt17 .q7sr{flex:1;min-width:0;display:flex;height:29px}\n    .yt17 .q7sr input{flex:1;min-width:0;border:1px solid #ccc;border-right:none;box-shadow:inset 0 1px 2px #eee;font:16px Roboto,Arial,sans-serif;padding:2px 6px;outline:none}\n    .yt17 .q7sr input:focus{border-color:#1c62b9}\n    .yt17 .q7sb{flex:none;width:40px;border:1px solid #d3d3d3;border-radius:0 2px 2px 0;background:#f8f8f8;display:grid;place-items:center;cursor:pointer}\n    .yt17 .q7sb i{width:15px;height:15px;background:${YT17_S} -694px -43px;opacity:.6}\n    .yt17 .q7si{flex:none;background:#167ac6;border:1px solid #167ac6;color:#fff;border-radius:2px;font:500 11px Roboto,Arial,sans-serif;height:28px;padding:0 10px;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.05)}\n    .yt17 .q7si:active{background:#126db3}\n    .yt17 .q7ab{background:#fff;border-bottom:1px solid #e8e8e8;display:flex;justify-content:center;gap:24px;height:40px;box-shadow:0 1px 2px rgba(0,0,0,.1)}\n    .yt17 .q7ab a{font-size:13px;line-height:40px;color:#666;cursor:pointer;border-bottom:3px solid transparent;box-sizing:border-box}\n    .yt17 .q7ab a.on{color:#333;border-bottom-color:#e62117;font-weight:500}\n    .yt17 .q7pr{background:#fff;margin:10px 0 0;padding:15px 18px;box-shadow:0 1px 2px rgba(0,0,0,.1);display:flex;align-items:center;gap:12px}\n    .yt17 .q7pr p{margin:0;flex:1;color:#767676;font-size:13px;line-height:17px}\n    .yt17 .q7sh{background:#fff;margin:10px 0 0;padding:15px 18px 6px;box-shadow:0 1px 2px rgba(0,0,0,.1)}\n    .yt17 h2{font:500 15px/19.5px Roboto,Arial,sans-serif;color:#333;margin:0 0 10px}\n    .yt17 .q7gr{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}\n    .yt17 .q7v .q7th{position:relative;padding-bottom:56.25%;background:#000 center/cover no-repeat}\n    .yt17 .q7v .q7du{position:absolute;right:2px;bottom:2px;background:rgba(0,0,0,.8);color:#fff;font:500 11px Roboto,Arial,sans-serif;padding:0 4px;height:14px;line-height:14px;opacity:.75}\n    .yt17 .q7v b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:500 13px/16.9px Roboto,Arial,sans-serif;color:#167ac6;margin:6px 0 2px;cursor:pointer}\n    .yt17 .q7v span{display:block;font-size:11px;line-height:14.3px;color:#767676}\n    .yt17 .q7ft{padding:20px 14px 30px;text-align:center;font-size:11px;color:#767676}\n    .yt17 .q7ft a{margin:0 6px;color:#333;cursor:pointer}\n    .gg17{background:#fff;color:#404040;font:14px Arial,sans-serif;min-height:100%;padding:0 0 30px;text-align:center}\n    .gg17 .g7logo{display:block;width:112px;height:36px;margin:0 auto;padding:20px 0 15px;cursor:pointer}\n    .gg17 h1{font:300 22px 'Open Sans',Arial,sans-serif;color:#555;margin:0 0 6px}\n    .gg17 h2{font:400 16px Arial,sans-serif;color:#555;margin:0 0 15px}\n    .gg17 .g7card{background:#f7f7f7;padding:20px 25px 20px;margin:0 auto 20px;width:304px;max-width:calc(100% - 32px);box-sizing:border-box;border-radius:2px;box-shadow:0 2px 2px rgba(0,0,0,.3);text-align:left}\n    .gg17 .g7av{display:block;width:72px;height:72px;margin:0 auto 10px;border-radius:50%}\n    .gg17 .g7nm{text-align:center;font-weight:700;font-size:16px;color:#404040;margin:0}\n    .gg17 .g7em{text-align:center;font-size:14px;color:#666;margin:2px 0 4px;word-break:break-all}\n    .gg17 .g7card input[type=email],.gg17 .g7card input[type=text],.gg17 .g7card input[type=password]{display:block;width:100%;height:44px;box-sizing:border-box;margin:16px 0 0;padding:0 8px;font:16px Arial,sans-serif;color:#404040;\n      background:#fff;border:1px solid #d9d9d9;border-top-color:#c0c0c0;border-radius:1px;outline:none}\n    .gg17 .g7card input:hover{border-color:#b9b9b9 #a0a0a0 #b9b9b9 #b9b9b9}\n    .gg17 .g7card input:focus{border-color:#4d90fe;box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}\n    .gg17 .g7card input.g7bad{border-color:#dd4b39}\n    .gg17 .g7err{color:#dd4b39;font-size:13px;line-height:17px;margin:6px 0 0;min-height:0}\n    .gg17 .g7btn{display:block;width:100%;height:36px;margin:16px 0 10px;border:1px solid #3079ed;border-radius:3px;background:linear-gradient(#4d90fe,#4787ed);color:#fff;font:700 13px Arial,sans-serif;cursor:pointer;text-shadow:0 1px rgba(0,0,0,.1)}\n    .gg17 .g7btn:hover{border-color:#2f5bb7;background:linear-gradient(#4d90fe,#357ae8);box-shadow:0 1px 1px rgba(0,0,0,.1)}\n    .gg17 .g7btn:active{box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}\n    .gg17 .g7row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#666}\n    .gg17 a{color:#427fed;cursor:pointer;text-decoration:none}\n    .gg17 a:hover{text-decoration:underline}\n    .gg17 .g7ca{font-size:14px;margin:0 0 30px}\n    .gg17 .g7tag{font-size:14px;color:#555;margin:0 0 10px}\n    .gg17 .g7strip{width:230px;height:17px;margin:0 auto;background:url(social/youtube/2017-logostrip.png) 0 0/230px 17px no-repeat}\n    .gg17 .g7ft{margin-top:34px;font-size:13px;color:#737373}\n    .gg17 .g7ft a{color:#737373;margin:0 8px}\n    .gs17{background:#fff;color:#333;font:13px Arial,sans-serif;min-height:100%;text-align:left}\n    .gs17 .s7hd{display:flex;align-items:center;justify-content:space-between;background:#f1f1f1;border-bottom:1px solid #e5e5e5;padding:9px 16px;height:36px}\n    .gs17 .s7hd img{width:112px;height:36px;cursor:pointer}\n    .gs17 .s7si{background:linear-gradient(#4d90fe,#4787ed);border:1px solid #3079ed;border-radius:2px;color:#fff;font:700 11px Arial,sans-serif;height:29px;padding:0 12px;cursor:pointer}\n    .gs17 .s7mn{padding:18px 16px 40px;max-width:420px;margin:0 auto}\n    .gs17 h1{font:400 18px/24px Arial,sans-serif;color:#555;margin:0 0 16px}\n    .gs17 .s7f{margin:0 0 16px}\n    .gs17 .s7f>strong,.gs17 .s7f>label>strong{display:block;font:700 13px Arial,sans-serif;color:#222;margin:0 0 6px}\n    .gs17 .s7two{display:flex;gap:10px}\n    .gs17 .s7two>*{flex:1;min-width:0}\n    .gs17 input[type=text],.gs17 input[type=password],.gs17 input[type=tel]{display:block;width:100%;height:37px;box-sizing:border-box;padding:0 8px;font:15px Arial,sans-serif;color:#000;background:#fff;\n      border:1px solid #d9d9d9;border-top-color:#c0c0c0;border-radius:1px;outline:none}\n    .gs17 input:hover{border-color:#b9b9b9 #a0a0a0 #b9b9b9 #b9b9b9;box-shadow:inset 0 1px 2px rgba(0,0,0,.1)}\n    .gs17 input:focus{border-color:#4d90fe;box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}\n    .gs17 .s7bad input,.gs17 .s7bad select,.gs17 input.s7bad{border-color:#dd4b39!important}\n    .gs17 .s7gm{position:relative}\n    .gs17 .s7gm input{padding-right:84px}\n    .gs17 .s7gm span{position:absolute;right:8px;top:12px;font-size:13px;color:#999;pointer-events:none}\n    .gs17 select{display:block;width:100%;height:37px;box-sizing:border-box;border:1px solid #dcdcdc;border-radius:2px;padding:0 24px 0 8px;font:700 11px Arial,sans-serif;color:#444;\n      -webkit-appearance:none;appearance:none;background:url(social/youtube/2017-select-arrow.png) right 10px center no-repeat,linear-gradient(#f5f5f5,#f1f1f1);cursor:pointer;outline:none}\n    .gs17 select:hover{border-color:#c6c6c6;box-shadow:0 1px 1px rgba(0,0,0,.1)}\n    .gs17 select:focus{border-color:#4d90fe}\n    .gs17 .s7bday{display:flex;gap:10px}\n    .gs17 .s7bday select{flex:1.4}\n    .gs17 .s7bday input{flex:1}\n    .gs17 .s7link{display:inline-block;margin-top:8px;color:#15c;cursor:pointer;font-size:13px}\n    .gs17 .s7err{color:#dd4b39;font-size:13px;line-height:17px;margin:6px 0 0}\n    .gs17 .s7err:empty{display:none}\n    .gs17 .s7tos{display:flex;gap:8px;align-items:flex-start;line-height:17px;margin:4px 0 0}\n    .gs17 .s7tos input{margin:1px 0 0;flex:none;width:15px;height:15px}\n    .gs17 .s7tos a{color:#15c}\n    .gs17 .s7go{display:block;width:100%;height:37px;margin:20px 0 0;border:1px solid #3079ed;border-radius:2px;background:linear-gradient(#4d90fe,#4787ed);color:#fff;font:700 11px Arial,sans-serif;cursor:pointer}\n    .gs17 .s7go:hover{border-color:#2f5bb7;background:linear-gradient(#4d90fe,#357ae8)}\n    .gs17 .s7lm{margin-top:14px;color:#999;font-size:13px;line-height:17px}\n    .gs17 .s7lm a{color:#15c}\n    .gs17 .s7sd{text-align:center;border-top:1px solid #e5e5e5;margin-top:28px;padding-top:24px}\n    .gs17 .s7sd h2{font:300 20px/24px 'Open Sans',Arial,sans-serif;color:#737373;margin:0 0 15px}\n    .gs17 .s7sd p{color:#999;font-size:13px;line-height:17px;margin:0 0 14px}\n    .gs17 .s7ft{border-top:1px solid #e5e5e5;padding:16px;font-size:13px;color:#666;text-align:center}\n    .gs17 .s7ft a{color:#666;margin:0 8px}\n  </style>`;
 function yt2017Home(key, addr, callback) {
-  sTitle.textContent = "YOUTUBE";
+  sTitle.textContent = FL_I18N.L("WEB_AND_YOUTUBE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
-  sList.innerHTML = `${YT17_CSS}<div class="yt17"><div class="q7mh"><i class="q7gd"></i><div class="q7logo" id="q7home"></div>\n        <div class="q7sr"><input type="text" placeholder="Search" maxlength="128"><span class="q7sb"><i></i></span></div><button class="q7si" id="q7si">SIGN IN</button></div>\n      <div class="q7ab"><a class="on">Home</a><a>Trending</a></div>\n      <div class="q7pr"><p>Sign in now to see your channels and recommendations!</p><button class="q7si" id="q7si2">SIGN IN</button></div>\n      <div class="q7sh"><h2>Trending</h2><div class="q7gr">${YT17_VIDS.map(([label, title, kind, icon, note], index) => `<div class="q7v"><div class="q7th" style="background-image:url(social/youtube/2017-t${index + 1}.jpg)"><span class="q7du">${note}</span></div>\n        <b title="${escAttr(label)}">${escAttr(label)}</b><span>${escAttr(title)}</span><span>${kind} &middot; ${icon}</span></div>`).join("")}</div></div>\n      <div class="q7ft"><a>About</a><a>Press</a><a>Copyright</a><a>Creators</a><a>Advertise</a><a>Developers</a><a>+YouTube</a><div style="margin-top:10px"><a>Terms</a><a>Privacy</a><a>Policy &amp; Safety</a><a>Send feedback</a></div></div></div>`;
+  sList.innerHTML = `${YT17_CSS}<div class="yt17"><div class="q7mh"><i class="q7gd"></i><div class="q7logo" id="q7home"></div>
+        <div class="q7sr"><input type="text" placeholder="Search" maxlength="128"><span class="q7sb"><i></i></span></div><button class="q7si" id="q7si">${FL_I18N.L("WEB_AND_SIGN_IN_2")}</button></div>
+      <div class="q7ab"><a class="on">${FL_I18N.L("SPEND_EVENTS_HOME")}</a><a>${FL_I18N.L("WEB_AND_TRENDING")}</a></div>
+      <div class="q7pr"><p>${FL_I18N.L("WEB_AND_SIGN_IN_NOW_TO_SEE")}</p><button class="q7si" id="q7si2">${FL_I18N.L("WEB_AND_SIGN_IN_2")}</button></div>
+      <div class="q7sh"><h2>${FL_I18N.L("WEB_AND_TRENDING")}</h2><div class="q7gr">${YT17_VIDS.map(([label, title, kind, icon, note], index) => `<div class="q7v"><div class="q7th" style="background-image:url(social/youtube/2017-t${index + 1}.jpg)"><span class="q7du">${note}</span></div>\n        <b title="${escAttr(label)}">${escAttr(label)}</b><span>${escAttr(title)}</span><span>${kind} &middot; ${icon}</span></div>`).join("")}</div></div>
+      <div class="q7ft"><a>${FL_I18N.L("SOCIAL_ACCOUNTS_ABOUT")}</a><a>${FL_I18N.L("WEB_AND_PRESS")}</a><a>${FL_I18N.L("WEB_AND_COPYRIGHT")}</a><a>${FL_I18N.L("WEB_AND_CREATORS")}</a><a>${FL_I18N.L("WEB_AND_ADVERTISE")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_DEVELOPERS")}</a><a>+YouTube</a><div style="margin-top:10px"><a>${FL_I18N.L("SOCIAL_ACCOUNTS_TERMS")}</a><a>${FL_I18N.L("NAME_FAMILY_PRIVACY")}</a><a>${FL_I18N.L("WEB_AND_POLICY")} &amp; ${FL_I18N.L("SOCIAL_ACCOUNTS_SAFETY")}</a><a>${FL_I18N.L("WEB_AND_SEND_FEEDBACK")}</a></div></div></div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   const onLogin = () => {
@@ -610,7 +675,7 @@ const ytGKey = (email) =>
       String(state.social[socKey].email || "").toLowerCase() === email,
   );
 function gg2017Login(key, addr, callback, email) {
-  sTitle.textContent = "YOUTUBE";
+  sTitle.textContent = FL_I18N.L("WEB_AND_YOUTUBE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => (email ? gg2017Login(key, addr, callback) : yt2017Home(key, addr, callback));
@@ -620,7 +685,13 @@ function gg2017Login(key, addr, callback, email) {
     .filter((mail) => !mail.hacked)
     .map((mail) => `<option value="${escAttr(mail.addr)}">`)
     .join("");
-  sList.innerHTML = `${YT17_CSS + '<div class="gg17"><img class="g7logo" id="g7home" src="social/youtube/2017-google-logo.png" alt="Google"><h1>One account. All of Google.</h1><h2>Sign in to continue to YouTube</h2>\n      <div class="g7card"><img class="g7av" src="social/youtube/2017-avatar.png" alt="">' + (email ? `<p class="g7nm">${escAttr(handleText)}</p><p class="g7em">${escAttr(email)}</p>\n          <input type="password" id="g7p" placeholder="Password" maxlength="128" autocomplete="off"><div class="g7err" id="g7e"></div>\n          <button class="g7btn" id="g7go">Sign in</button><div class="g7row"><label><input type="checkbox" checked style="vertical-align:-2px"> Stay signed in</label><a id="g7fg">Forgot password?</a></div>` : `<input type="email" id="g7m" placeholder="Email or phone" maxlength="128" autocomplete="off" spellcheck="false" list="g7ml" value="${escAttr(addr || "")}"><datalist id="g7ml">${emailOpts}</datalist><div class="g7err" id="g7e"></div>\n          <button class="g7btn" id="g7go">Next</button><div style="text-align:right"><a id="g7fg">Find my account</a></div>`)}</div><div class="g7ca">${email ? '<a id="g7sw">Sign in with a different account</a>' : '<a id="g7ca">Create account</a>'}</div>\n      <div class="g7tag">One Google Account for everything Google</div><div class="g7strip"></div>\n      <div class="g7ft"><a>About Google</a><a>Privacy</a><a>Terms</a><a>Help</a></div></div>`;
+  sList.innerHTML = `${YT17_CSS + `<div class="gg17"><img class="g7logo" id="g7home" src="social/youtube/2017-google-logo.png" alt="Google"><h1>${FL_I18N.L("WEB_AND_ONE_ACCOUNT_ALL_OF_GOOGLE")}</h1><h2>${FL_I18N.L("WEB_AND_SIGN_IN_TO_CONTINUE_TO")}</h2>
+      <div class="g7card"><img class="g7av" src="social/youtube/2017-avatar.png" alt="">` + (email ? `<p class="g7nm">${escAttr(handleText)}</p><p class="g7em">${escAttr(email)}</p>
+          <input type="password" id="g7p" placeholder="Password" maxlength="128" autocomplete="off"><div class="g7err" id="g7e"></div>
+          <button class="g7btn" id="g7go">${FL_I18N.L("WEB_AND_SIGN_IN_3")}</button><div class="g7row"><label><input type="checkbox" checked style="vertical-align:-2px"> ${FL_I18N.L("WEB_AND_STAY_SIGNED_IN")}</label><a id="g7fg">${FL_I18N.L("WEB_AND_FORGOT_PASSWORD_2")}</a></div>` : `<input type="email" id="g7m" placeholder="Email or phone" maxlength="128" autocomplete="off" spellcheck="false" list="g7ml" value="${escAttr(addr || "")}"><datalist id="g7ml">${emailOpts}</datalist><div class="g7err" id="g7e"></div>
+          <button class="g7btn" id="g7go">${FL_I18N.L("MONEY_AND_NEXT")}</button><div style="text-align:right"><a id="g7fg">${FL_I18N.L("WEB_AND_FIND_MY_ACCOUNT")}</a></div>`)}</div><div class="g7ca">${email ? `<a id="g7sw">${FL_I18N.L("WEB_AND_SIGN_IN_WITH_A_DIFFERENT")}</a>` : `<a id="g7ca">${FL_I18N.L("WEB_AND_CREATE_ACCOUNT")}</a>`}</div>
+      <div class="g7tag">${FL_I18N.L("WEB_AND_ONE_GOOGLE_ACCOUNT_FOR_EVERYTHING")}</div><div class="g7strip"></div>
+      <div class="g7ft"><a>${FL_I18N.L("WEB_AND_ABOUT_GOOGLE")}</a><a>${FL_I18N.L("NAME_FAMILY_PRIVACY")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_TERMS")}</a><a>${FL_I18N.L("COWORKER_EVENTS_HELP")}</a></div></div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   const emailErr = byId("g7e");
@@ -640,7 +711,7 @@ function gg2017Login(key, addr, callback, email) {
     };
     byId("g7fg").onclick = () => {
       play("choice");
-      showEmailErr(emailField, "Enter the email address on your account and we'll help you get back in.");
+      showEmailErr(emailField, L("WEB_AND_ENTER_THE_EMAIL_ADDRESS_ON"));
     };
     byId("g7go").onclick = () => {
       play("choice");
@@ -654,10 +725,10 @@ function gg2017Login(key, addr, callback, email) {
           gg2017Login(key, addr, callback, mail);
           return;
         } else {
-          return showEmailErr(emailField, "Sorry, Google doesn't recognize that email.");
+          return showEmailErr(emailField, L("WEB_AND_SORRY_GOOGLE_DOESN_T_RECOGNIZE"));
         }
       } else {
-        return showEmailErr(emailField, "Enter your email.");
+        return showEmailErr(emailField, L("WEB_AND_ENTER_YOUR_EMAIL"));
       }
     };
     return screen.classList.add("open");
@@ -670,7 +741,7 @@ function gg2017Login(key, addr, callback, email) {
   };
   byId("g7fg").onclick = () => {
     play("choice");
-    showEmailErr(pwField, "We sent a recovery link to your phone and email.");
+    showEmailErr(pwField, L("WEB_AND_WE_SENT_A_RECOVERY_LINK"));
   };
   byId("g7go").onclick = () => {
     play("choice");
@@ -678,15 +749,15 @@ function gg2017Login(key, addr, callback, email) {
     emailErr.textContent = "";
     if (pwField.value) {
       if (pwOf(socKey) !== pwField.value) {
-        return showEmailErr(pwField, "The email and password you entered don't match.");
+        return showEmailErr(pwField, L("WEB_AND_THE_EMAIL_AND_PASSWORD_YOU"));
       } else if (state.social[socKey].banned) {
-        return showEmailErr(pwField, "This account has been disabled.");
+        return showEmailErr(pwField, L("SOCIAL_ACCOUNTS_THIS_ACCOUNT_HAS_BEEN_DISABLED"));
       } else {
         openSocialAccount(socKey);
         return;
       }
     } else {
-      return showEmailErr(pwField, "Enter your password.");
+      return showEmailErr(pwField, L("WEB_AND_ENTER_YOUR_PASSWORD"));
     }
   };
   screen.classList.add("open");
@@ -694,7 +765,7 @@ function gg2017Login(key, addr, callback, email) {
 function gs2017Signup(key, addr, callback, isNew = false) {
   const emails = (state.emails || []).filter((email) => !email.hacked);
   const year = socYear();
-  sTitle.textContent = "YOUTUBE";
+  sTitle.textContent = FL_I18N.L("WEB_AND_YOUTUBE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => gg2017Login(key, addr, callback);
@@ -711,57 +782,63 @@ function gs2017Signup(key, addr, callback, isNew = false) {
     `<div class="s7f" id="${id}F"><strong>${label}</strong>${hint}<div class="s7err" id="${id}E"></div></div>`;
   sList.innerHTML =
     YT17_CSS +
-    '<div class="gs17"><div class="s7hd"><img id="s7home" src="social/youtube/2017-google-logo.png" alt="Google"><button class="s7si" id="s7si">Sign in</button></div>\n      <div class="s7mn"><h1>Create your Google Account</h1>' +
+    `<div class="gs17"><div class="s7hd"><img id="s7home" src="social/youtube/2017-google-logo.png" alt="Google"><button class="s7si" id="s7si">${FL_I18N.L("WEB_AND_SIGN_IN_3")}</button></div>
+      <div class="s7mn"><h1>${FL_I18N.L("WEB_AND_CREATE_YOUR_GOOGLE_ACCOUNT")}</h1>` +
     field(
       "s7n",
-      "Name",
+      FL_I18N.L("WAR_AND_NAME"),
       '<div class="s7two"><input type="text" id="s7fn" placeholder="First" maxlength="40" autocomplete="off"><input type="text" id="s7ln" placeholder="Last" maxlength="40" autocomplete="off"></div>',
     ) +
     (isNew
       ? field(
           "s7u",
-          "Your current email address",
-          `<select id="s7cm" style="font:13px Arial,sans-serif;color:#000">${emailOpts}</select><a class="s7link" id="s7sw">I prefer to create a new Gmail address instead</a>`,
+          L("WEB_AND_YOUR_CURRENT_EMAIL_ADDRESS"),
+          `<select id="s7cm" style="font:13px Arial,sans-serif;color:#000">${emailOpts}</select><a class="s7link" id="s7sw">${FL_I18N.L("WEB_AND_I_PREFER_TO_CREATE_A")}</a>`,
         )
       : field(
           "s7u",
-          "Choose your username",
-          '<div class="s7gm"><input type="text" id="s7gu" maxlength="30" autocomplete="off" spellcheck="false"><span>@gmail.com</span></div><a class="s7link" id="s7sw">I prefer to use my current email address</a>',
+          L("WEB_AND_CHOOSE_YOUR_USERNAME"),
+          `<div class="s7gm"><input type="text" id="s7gu" maxlength="30" autocomplete="off" spellcheck="false"><span>@gmail.com</span></div><a class="s7link" id="s7sw">${FL_I18N.L("WEB_AND_I_PREFER_TO_USE_MY")}</a>`,
         )) +
     field(
       "s7p",
-      "Create a password",
+      L("WEB_AND_CREATE_A_PASSWORD"),
       '<input type="password" id="s7p1" maxlength="100" autocomplete="off">',
     ) +
     field(
       "s7p2",
-      "Confirm your password",
+      L("WEB_AND_CONFIRM_YOUR_PASSWORD"),
       '<input type="password" id="s7p2i" maxlength="100" autocomplete="off">',
     ) +
     field(
       "s7b",
-      "Birthday",
-      `<div class="s7bday"><select id="s7bm"><option value="">Month</option>${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].map((label, index) => `<option value="${index + 1}">${label}</option>`).join("")}</select>\n        <input type="text" id="s7bd" placeholder="Day" maxlength="2" inputmode="numeric"><input type="text" id="s7by" placeholder="Year" maxlength="4" inputmode="numeric"></div>`,
+      FL_I18N.L("KID_EVENTS_BIRTHDAY"),
+      `<div class="s7bday"><select id="s7bm"><option value="">${FL_I18N.L("WEB_AND_MONTH")}</option>${[FL_I18N.L("SOCIAL_ACCOUNTS_JANUARY"), FL_I18N.L("SOCIAL_ACCOUNTS_FEBRUARY"), FL_I18N.L("SOCIAL_ACCOUNTS_MARCH"), FL_I18N.L("SOCIAL_ACCOUNTS_APRIL"), FL_I18N.L("SOCIAL_ACCOUNTS_MAY"), FL_I18N.L("SOCIAL_ACCOUNTS_JUNE"), FL_I18N.L("SOCIAL_ACCOUNTS_JULY"), FL_I18N.L("SOCIAL_ACCOUNTS_AUGUST"), FL_I18N.L("SOCIAL_ACCOUNTS_SEPTEMBER"), FL_I18N.L("SOCIAL_ACCOUNTS_OCTOBER"), FL_I18N.L("SOCIAL_ACCOUNTS_NOVEMBER"), FL_I18N.L("SOCIAL_ACCOUNTS_DECEMBER")].map((label, index) => `<option value="${index + 1}">${label}</option>`).join("")}</select>
+        <input type="text" id="s7bd" placeholder="Day" maxlength="2" inputmode="numeric"><input type="text" id="s7by" placeholder="Year" maxlength="4" inputmode="numeric"></div>`,
     ) +
     field(
       "s7g",
-      "Gender",
-      '<select id="s7gs"><option value="">I am...</option><option value="f">Female</option><option value="m">Male</option><option value="o">Other</option><option value="n">Rather not say</option></select>',
+      FL_I18N.L("WAR_AND_GENDER_2"),
+      `<select id="s7gs"><option value="">${FL_I18N.L("WEB_AND_I_AM")}</option><option value="f">${FL_I18N.L("WAR_AND_FEMALE")}</option><option value="m">${FL_I18N.L("WAR_AND_MALE")}</option><option value="o">${FL_I18N.L("WEB_AND_OTHER")}</option><option value="n">${FL_I18N.L("WEB_AND_RATHER_NOT_SAY")}</option></select>`,
     ) +
-    field("s7ph", "Mobile phone", '<input type="tel" id="s7pn" maxlength="20" autocomplete="off">') +
+    field("s7ph", L("WEB_AND_MOBILE_PHONE"), '<input type="tel" id="s7pn" maxlength="20" autocomplete="off">') +
     (isNew
       ? ""
       : field(
           "s7re",
-          "Your current email address",
+          L("WEB_AND_YOUR_CURRENT_EMAIL_ADDRESS"),
           `<select id="s7rm" style="font:13px Arial,sans-serif;color:#000"><option value=""></option>${emailOpts}</select>`,
         )) +
     field(
       "s7l",
-      "Location",
+      FL_I18N.L("WEB_AND_LOCATION_2"),
       `<select id="s7lc" style="font:13px Arial,sans-serif;color:#000">${countries.map(([code, label]) => `<option value="${code}"${code === state.country ? " selected" : ""}>${escAttr(label)}</option>`).join("")}</select>`,
     ) +
-    '<div class="s7f" id="s7tF"><label class="s7tos"><input type="checkbox" id="s7t"><span>I agree to the Google <a>Terms of Service</a> and <a>Privacy Policy</a></span></label><div class="s7err" id="s7tE"></div></div>\n      <button class="s7go" id="s7go">Next step</button><div class="s7lm"><a>Learn more</a> about why we ask for this information.</div>\n      <div class="s7sd"><h2>One account is all you need</h2><p>One free account gets you into everything Google.</p><div class="g7strip" style="width:230px;height:17px;margin:0 auto 22px;background:url(social/youtube/2017-logostrip.png) 0 0/230px 17px no-repeat"></div>\n        <h2>Take it all with you</h2><p>Switch between devices, and pick up wherever you left off.</p></div></div>\n      <div class="s7ft"><a>Google</a><a>Privacy &amp; Terms</a><a>Help</a></div></div>';
+    `<div class="s7f" id="s7tF"><label class="s7tos"><input type="checkbox" id="s7t"><span>${FL_I18N.L("WEB_AND_I_AGREE_TO_THE_GOOGLE")} <a>${FL_I18N.L("AUTH_TERMS_OF_SERVICE")}</a> and <a>${FL_I18N.L("WEB_AND_PRIVACY_POLICY")}</a></span></label><div class="s7err" id="s7tE"></div></div>
+      <button class="s7go" id="s7go">${FL_I18N.L("WEB_AND_NEXT_STEP")}</button><div class="s7lm"><a>${FL_I18N.L("WEB_AND_LEARN_MORE_2")}</a> ${FL_I18N.L("WEB_AND_ABOUT_WHY_WE_ASK_FOR")}</div>
+      <div class="s7sd"><h2>${FL_I18N.L("WEB_AND_ONE_ACCOUNT_IS_ALL_YOU")}</h2><p>${FL_I18N.L("WEB_AND_ONE_FREE_ACCOUNT_GETS_YOU")}</p><div class="g7strip" style="width:230px;height:17px;margin:0 auto 22px;background:url(social/youtube/2017-logostrip.png) 0 0/230px 17px no-repeat"></div>
+        <h2>${FL_I18N.L("WEB_AND_TAKE_IT_ALL_WITH_YOU")}</h2><p>${FL_I18N.L("WEB_AND_SWITCH_BETWEEN_DEVICES_AND_PICK")}</p></div></div>
+      <div class="s7ft"><a>${FL_I18N.L("EMAIL_POOL_GOOGLE")}</a><a>${FL_I18N.L("NAME_FAMILY_PRIVACY")} &amp; ${FL_I18N.L("SOCIAL_ACCOUNTS_TERMS")}</a><a>${FL_I18N.L("COWORKER_EVENTS_HELP")}</a></div></div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   let firstBad = null;
@@ -785,7 +862,7 @@ function gs2017Signup(key, addr, callback, isNew = false) {
   };
   pwAutofill(byId("s7p1"), [byId("s7p1"), byId("s7p2i")], 100);
   if (isNew && !emails.length) {
-    markBad("s7u", "You need an email address first.");
+    markBad("s7u", L("SOCIAL_ACCOUNTS_YOU_NEED_AN_EMAIL_ADDRESS"));
   }
   byId("s7go").onclick = () => {
     play("choice");
@@ -812,44 +889,44 @@ function gs2017Signup(key, addr, callback, isNew = false) {
     const email = `${user}@gmail.com`;
     if (first && last) {
       if (isBadName(first) || isBadName(last)) {
-        markBad("s7n", "Are you sure you entered your name correctly?");
+        markBad("s7n", L("WEB_AND_ARE_YOU_SURE_YOU_ENTERED"));
       }
     } else {
-      markBad("s7n", "You can't leave this empty.");
+      markBad("s7n", L("WEB_AND_YOU_CAN_T_LEAVE_THIS"));
     }
     if (isNew) {
       if (!byId("s7cm").value) {
-        markBad("s7u", "You need an email address first.");
+        markBad("s7u", L("SOCIAL_ACCOUNTS_YOU_NEED_AN_EMAIL_ADDRESS"));
       }
     } else if (user) {
       if (/^[a-z0-9.]+$/.test(user)) {
         if (user.length < 6 || user.length > 30) {
-          markBad("s7u", "Please use between 6 and 30 characters.");
+          markBad("s7u", L("WEB_AND_PLEASE_USE_BETWEEN_6_AND"));
         } else if (isBadName(user)) {
-          markBad("s7u", "That username isn't allowed. Try another?");
+          markBad("s7u", L("WEB_AND_THAT_USERNAME_ISN_T_ALLOWED"));
         } else if (
           (state.emails || []).some((mailAddr) => mailAddr.addr === email) ||
           emailClaimed("gmail", user, "gmail.com")
         ) {
-          markBad("s7u", "Someone already has that username. Try another?");
+          markBad("s7u", L("WEB_AND_SOMEONE_ALREADY_HAS_THAT_USERNAME"));
         }
       } else {
-        markBad("s7u", "Please use only letters (a-z), numbers, and periods.");
+        markBad("s7u", L("WEB_AND_PLEASE_USE_ONLY_LETTERS_A"));
       }
     } else {
-      markBad("s7u", "You can't leave this empty.");
+      markBad("s7u", L("WEB_AND_YOU_CAN_T_LEAVE_THIS"));
     }
     if (pw) {
       if (pw.length < 8) {
-        markBad("s7p", "Short passwords are easy to guess. Try one with at least 8 characters.");
+        markBad("s7p", L("WEB_AND_SHORT_PASSWORDS_ARE_EASY_TO"));
       }
     } else {
-      markBad("s7p", "You can't leave this empty.");
+      markBad("s7p", L("WEB_AND_YOU_CAN_T_LEAVE_THIS"));
     }
     if (pw && !byId("s7p2i").value) {
-      markBad("s7p2", "You can't leave this empty.");
+      markBad("s7p2", L("WEB_AND_YOU_CAN_T_LEAVE_THIS"));
     } else if (pw && pw !== byId("s7p2i").value) {
-      markBad("s7p2", "These passwords don't match. Try again?");
+      markBad("s7p2", L("WEB_AND_THESE_PASSWORDS_DON_T_MATCH"));
     }
     if (month && day && birthYear) {
       if (
@@ -857,16 +934,16 @@ function gs2017Signup(key, addr, callback, isNew = false) {
         new Date(birthYear, month - 1, day).getMonth() !== month - 1 ||
         birthYear > year
       ) {
-        markBad("s7b", "Hmm, the date doesn't look right. Be sure to use a four-digit number for year.");
+        markBad("s7b", L("WEB_AND_HMM_THE_DATE_DOESN_T"));
       }
     } else {
-      markBad("s7b", "You can't leave this empty.");
+      markBad("s7b", L("WEB_AND_YOU_CAN_T_LEAVE_THIS"));
     }
     if (!gender) {
-      markBad("s7g", "You can't leave this empty.");
+      markBad("s7g", L("WEB_AND_YOU_CAN_T_LEAVE_THIS"));
     }
     if (!byId("s7t").checked) {
-      markBad("s7t", "In order to proceed, you must agree to the Google Terms of Service.");
+      markBad("s7t", L("WEB_AND_IN_ORDER_TO_PROCEED_YOU"));
     }
     if (firstBad) {
       return firstBad.scrollIntoView({
@@ -875,7 +952,7 @@ function gs2017Signup(key, addr, callback, isNew = false) {
     }
     if (year - birthYear < 13) {
       return (
-        markBad("s7b", "Sorry, you don't meet the age requirements for a Google Account.") &&
+        markBad("s7b", L("WEB_AND_SORRY_YOU_DON_T_MEET")) &&
         firstBad.scrollIntoView({
           block: "center",
         })
@@ -891,8 +968,8 @@ function gs2017Signup(key, addr, callback, isNew = false) {
         pw: pw,
         pwY: year,
       });
-      mailTo(email, "Gmail", "Welcome to Gmail", `Your new address ${email} is ready to use.`);
-      say(`I made a new email address: ${email}.`);
+      mailTo(email, FL_I18N.L("RELATIONSHIPS_AND_GMAIL"), L("WEB_AND_WELCOME_TO_GMAIL"), L("WEB_AND_YOUR_NEW_ADDRESS_IS_READY", { EMAIL: email }));
+      say(L("WEB_AND_I_MADE_A_NEW_EMAIL", { EMAIL: email }));
     }
     const handle = cleanHandle(`${first}${last}`) || "user";
     const owner = npcOwner("youtube", handle);
@@ -924,13 +1001,18 @@ function gs2017Signup(key, addr, callback, isNew = false) {
 const XB11_CSS =
   "<style>\n    .xb11{background:#f7f7f7;color:#434347;font:12px 'Segoe UI',Arial,sans-serif;min-height:100%;padding-bottom:14px}\n    .xb11 *{font-family:'Segoe UI',Arial,sans-serif}\n    .xb11 .y1tp{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;background:linear-gradient(#fff,#f1f1f1);border-bottom:1px solid #e3e3e3}\n    .xb11 .y1tp span{color:#848589;font-size:11px;white-space:nowrap}\n    .xb11 .y1sr{display:flex;align-items:center;gap:3px;min-width:0}\n    .xb11 .y1sr select{height:20px;font-size:10px;color:#848589;border:1px solid #ccc;background:#fff;max-width:88px}\n    .xb11 .y1sr input{height:20px;width:84px;border:1px solid #ccc;font-size:11px;padding:0 4px;box-sizing:border-box;color:#333;background:#fff;min-width:0}\n    .xb11 .y1sr i{display:block;width:26px;height:22px;background:url(social/xbox/2011-icons.png) -6px -26px no-repeat}\n    .xb11 .y1hd{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 10px;background:#fff}\n    .xb11 .y1hd img{width:110px;height:auto}\n    .xb11 .y1jn{display:flex;align-items:center;gap:6px}\n    .xb11 .y1jn div{text-align:right}\n    .xb11 .y1jn b{display:flex;align-items:center;justify-content:flex-end;gap:5px;color:#848589;font-size:13px}\n    .xb11 .y1jn b i{display:inline-block;width:84px;height:14px;background:url(social/xbox/2011-xbl.png) right center/contain no-repeat}\n    .xb11 .y1jn a{color:#77bb44;font-weight:700;font-size:11px;cursor:pointer}\n    .xb11 .y1jn span{color:#bdbec1;font-size:11px;margin:0 4px}\n    .xb11 .y1jn img{width:50px;height:50px}\n    .xb11 .y1nv{display:flex;flex-wrap:wrap;background:#77bb44}\n    .xb11 .y1nv a{flex:1 1 auto;color:#fff;font:400 11px Arial,sans-serif;text-align:center;padding:5px 4px;cursor:pointer;white-space:nowrap}\n    .xb11 .y1nv a.y1kn{background:#5b2d8e;flex-basis:100%}\n    .xb11 .y1hero{position:relative;background:#222}\n    .xb11 .y1hero img{display:block;width:100%;height:auto}\n    .xb11 .y1hero h3{position:absolute;left:3%;top:6%;margin:0;font:300 15px/1.15 'Segoe UI Light','Segoe UI',Arial,sans-serif;max-width:40%}\n    .xb11 .y1bar{display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.76);padding:6px 8px}\n    .xb11 .y1bar a{color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer}\n    .xb11 .y1bar a i{display:inline-block;width:19px;height:19px;background:url(social/xbox/2011-arrowR.png) 0 0 no-repeat;transform:scale(.8)}\n    .xb11 .y1pg{display:flex;gap:4px}\n    .xb11 .y1pg b{width:19px;height:19px;border-radius:50%;border:1px solid #fff;color:#fff;font-size:10px;display:grid;place-items:center;cursor:pointer}\n    .xb11 .y1pg b.y1on{background:#fff;color:#000}\n    .xb11 .y1ts{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;padding:12px 8px 4px}\n    .xb11 .y1t img{display:block;width:100%;height:94px;object-fit:cover;object-position:center top}\n    .xb11 .y1t h4{font:400 15px 'Segoe UI',Arial,sans-serif;color:#434347;margin:8px 0 4px}\n    .xb11 .y1t p{font-size:10.5px;color:#434347;margin:0 0 6px;line-height:1.35}\n    .xb11 .y1t a{color:#77bb44;font:700 11px Arial,sans-serif;cursor:pointer}\n    .xb11 .y1t{border-bottom:2px solid #d4d4d4;padding-bottom:8px}\n    .xb11 .y1fl{display:flex;flex-wrap:wrap;gap:4px 0;padding:12px 8px 0;border-top:1px solid #d4d4d4;margin-top:12px}\n    .xb11 .y1fl a{color:#848589;font-size:11px;padding:0 8px;border-left:1px solid #d4d4d4;cursor:pointer}\n    .xb11 .y1fl a:first-child{border-left:0;padding-left:0}\n    .xb11 .y1lg{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:12px 8px 0;margin-top:12px;border-top:1px solid #e3e3e3}\n    .xb11 .y1lg .y1fl{border:0;margin:0;padding:0}\n    .xb11 .y1lg .y1fl a{font-size:10px}\n    .xb11 .y1ms{text-align:right;font-size:9px;color:#848589;white-space:nowrap}\n    .xb11 .y1ms i{display:block;width:99px;height:18px;background:url(social/xbox/2011-ms.png) no-repeat;margin-left:auto}\n    .xb11 .y1pn{background:#fff;border:1px solid #ddd;margin:12px 8px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}\n    .xb11 .y1ph{padding:12px 14px 4px;font:300 22px 'Segoe UI Light','Segoe UI',Arial,sans-serif;color:#434347}\n    .xb11 .y1pb{padding:4px 14px 16px}\n    .xb11 .y1pb label{display:block;font-size:12px;color:#434347;margin:10px 0 3px}\n    .xb11 .y1pb input,.xb11 .y1pb select{width:100%;height:26px;border:1px solid #bbb;font-size:12px;padding:0 5px;box-sizing:border-box;color:#000;background:#fff}\n    .xb11 .y1hint{color:#848589;font-size:11px;margin-top:3px}\n    .xb11 .y1btn{margin-top:12px;font:700 12px 'Segoe UI',Arial,sans-serif;padding:6px 16px;background:#77bb44;border:0;color:#fff;cursor:pointer}\n    .xb11 .y1btn.y1gry{background:#848589}\n    .xb11 .y1w{color:#d23;font-size:11px;min-height:15px;margin-top:6px}\n    .xb11 .y1ln{color:#77bb44;font-weight:700;cursor:pointer}\n  </style>";
 const XB11_HERO = [
-  ["h1", "Introducing<br>Call of Duty ELITE<br>Watch the debut<br>trailer now", "#434347"],
-  ["h2", "Watch the new<br>Campaign Trailer!", "#fff"],
-  ["h3", "The countdown to the<br>future of entertainment<br>starts now.", "#fff"],
-  ["h4", "Must Have Games<br>for Xbox LIVE on<br>Windows Phone", "#434347"],
+  ["h1", `${FL_I18N.L("WEB_AND_INTRODUCING")}<br>${FL_I18N.L("WEB_AND_CALL_OF_DUTY_ELITE")}<br>${FL_I18N.L("WEB_AND_WATCH_THE_DEBUT")}<br>${FL_I18N.L("WEB_AND_TRAILER_NOW")}`, "#434347"],
+  ["h2", `${FL_I18N.L("WEB_AND_WATCH_THE_NEW")}<br>${FL_I18N.L("WEB_AND_CAMPAIGN_TRAILER")}`, "#fff"],
+  ["h3", `${FL_I18N.L("WEB_AND_THE_COUNTDOWN_TO_THE")}<br>${FL_I18N.L("WEB_AND_FUTURE_OF_ENTERTAINMENT")}<br>${FL_I18N.L("WEB_AND_STARTS_NOW")}`, "#fff"],
+  ["h4", `${FL_I18N.L("WEB_AND_MUST_HAVE_GAMES")}<br>${FL_I18N.L("WEB_AND_FOR_XBOX_LIVE_ON")}<br>${FL_I18N.L("WEB_AND_WINDOWS_PHONE")}`, "#434347"],
 ];
 function xbox2011Shell(body) {
-  return `${XB11_CSS}<div class="xb11"><div class="y1tp"><span>United States &nbsp;•&nbsp; Support</span><div class="y1sr"><select><option>Search Site</option><option>Search Games + Marketplace</option><option>Search Support</option><option>Search Forums</option></select><input><i></i></div></div>\n      <div class="y1hd"><img src="social/xbox/2011-logo.png" alt="Xbox"><div class="y1jn"><div><b>Free. <i></i></b><a id="y1jo">Join Now</a><span>|</span><a id="y1si">Sign In</a></div><img src="social/xbox/2011-head.png" alt=""></div></div>\n      <div class="y1nv"><a>Xbox 360 + Accessories</a><a>Xbox LIVE</a><a>Games + Marketplace</a><a>Community</a><a>My Xbox</a><a class="y1kn">KINECT</a></div>\n      ${body}\n      <div class="y1fl"><a>Support</a><a>Press</a><a>For Developers</a><a>Games for Windows</a><a>Jobs</a><a>Feedback</a></div>\n      <div class="y1lg"><div class="y1fl"><a>Privacy Statement</a><a>Xbox.com Terms of Use</a><a>Code of Conduct</a><a>About Our Ads</a></div><div class="y1ms"><i></i>&copy; 2011 Microsoft</div></div></div>`;
+  return `${XB11_CSS}<div class="xb11"><div class="y1tp"><span>${FL_I18N.L("MY_JOB_UNITED_STATES")} &nbsp;•&nbsp; ${FL_I18N.L("SOCIAL_ACCOUNTS_SUPPORT")}</span><div class="y1sr"><select><option>${FL_I18N.L("WEB_AND_SEARCH_SITE")}</option><option>${FL_I18N.L("WEB_AND_SEARCH_GAMES_MARKETPLACE")}</option><option>${FL_I18N.L("WEB_AND_SEARCH_SUPPORT")}</option><option>${FL_I18N.L("WEB_AND_SEARCH_FORUMS")}</option></select><input><i></i></div></div>
+      <div class="y1hd"><img src="social/xbox/2011-logo.png" alt="Xbox"><div class="y1jn"><div><b>${FL_I18N.L("WEB_AND_FREE")} <i></i></b><a id="y1jo">${FL_I18N.L("WEB_AND_JOIN_NOW")}</a><span>|</span><a id="y1si">${FL_I18N.L("WEB_AND_SIGN_IN")}</a></div><img src="social/xbox/2011-head.png" alt=""></div></div>
+      <div class="y1nv"><a>${FL_I18N.L("WEB_AND_XBOX_360_ACCESSORIES")}</a><a>${FL_I18N.L("WEB_AND_XBOX_LIVE_2")}</a><a>${FL_I18N.L("WEB_AND_GAMES_MARKETPLACE")}</a><a>${FL_I18N.L("WEB_AND_COMMUNITY")}</a><a>${FL_I18N.L("WEB_AND_MY_XBOX")}</a><a class="y1kn">${FL_I18N.L("WEB_AND_KINECT")}</a></div>
+      ${body}
+      <div class="y1fl"><a>${FL_I18N.L("SOCIAL_ACCOUNTS_SUPPORT")}</a><a>${FL_I18N.L("WEB_AND_PRESS")}</a><a>${FL_I18N.L("WEB_AND_FOR_DEVELOPERS")}</a><a>${FL_I18N.L("WEB_AND_GAMES_FOR_WINDOWS")}</a><a>${FL_I18N.L("AVATAR_AND_JOBS")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_FEEDBACK")}</a></div>
+      <div class="y1lg"><div class="y1fl"><a>${FL_I18N.L("WEB_AND_PRIVACY_STATEMENT")}</a><a>${FL_I18N.L("WEB_AND_XBOX_COM_TERMS_OF_USE")}</a><a>${FL_I18N.L("WEB_AND_CODE_OF_CONDUCT")}</a><a>${FL_I18N.L("WEB_AND_ABOUT_OUR_ADS")}</a></div><div class="y1ms"><i></i>&copy; 2011 Microsoft</div></div></div>`;
 }
 function xbox2011Wire(key, addr, callback) {
   const byId = (id) => document.getElementById(id);
@@ -944,26 +1026,28 @@ function xbox2011Wire(key, addr, callback) {
   };
 }
 function xbox2011Home(key, addr, callback) {
-  sTitle.textContent = "XBOX LIVE";
+  sTitle.textContent = L("WEB_AND_XBOX_LIVE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
   sList.innerHTML = xbox2011Shell(
-    `<div class="y1hero"><img id="y1img" src="social/xbox/2011-h1.jpg" alt=""><h3 id="y1ttl"></h3>\n        <div class="y1bar"><a>Learn more <i></i></a><div class="y1pg">${XB11_HERO.map((item, index) => `<b data-h="${index}">${index + 1}</b>`).join("")}</div></div></div>\n      <div class="y1ts">${[
-      ["t1", "Xbox @ E3", "Follow all of the coverage from the biggest event in gaming!", "Learn More"],
+    `<div class="y1hero"><img id="y1img" src="social/xbox/2011-h1.jpg" alt=""><h3 id="y1ttl"></h3>
+        <div class="y1bar"><a>${FL_I18N.L("WEB_AND_LEARN_MORE_2")} <i></i></a><div class="y1pg">${XB11_HERO.map((item, index) => `<b data-h="${index}">${index + 1}</b>`).join("")}</div></div></div>
+      <div class="y1ts">${[
+      ["t1", L("WEB_AND_XBOX_E3"), L("WEB_AND_FOLLOW_ALL_OF_THE_COVERAGE"), L("WEB_AND_LEARN_MORE")],
       [
         "t2",
-        "ESPN on Xbox LIVE",
-        "Take your love of sports to the next level and enjoy over 3,500 live, global events.",
-        "Learn more",
+        L("WEB_AND_ESPN_ON_XBOX_LIVE"),
+        L("WEB_AND_TAKE_YOUR_LOVE_OF_SPORTS"),
+        L("WEB_AND_LEARN_MORE_2"),
       ],
       [
         "t3",
-        "Homefront Map Pack",
-        "The Fire Sale Map Pack includes two all new multiplayer maps.",
-        "Learn more",
+        L("WEB_AND_HOMEFRONT_MAP_PACK"),
+        L("WEB_AND_THE_FIRE_SALE_MAP_PACK"),
+        L("WEB_AND_LEARN_MORE_2"),
       ],
-      ["t4", "Kinect", "No gadgets, no gizmos, just you. You are the controller.", "Learn More"],
+      ["t4", FL_I18N.L("WEB_AND_KINECT_2"), L("WEB_AND_NO_GADGETS_NO_GIZMOS_JUST"), L("WEB_AND_LEARN_MORE")],
     ]
       .map(
         ([tileKey, index, title, color]) =>
@@ -1003,7 +1087,7 @@ function xbox2011Home(key, addr, callback) {
 }
 function xbox2011LiveId(key, addr, callback, mode) {
   const emails = (state.emails || []).filter((email) => !email.hacked);
-  sTitle.textContent = "XBOX LIVE";
+  sTitle.textContent = L("WEB_AND_XBOX_LIVE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => xbox2011Home(key, addr, callback);
@@ -1012,15 +1096,24 @@ function xbox2011LiveId(key, addr, callback, mode) {
     .join("");
   sList.innerHTML = xbox2011Shell(
     mode === "in"
-      ? `<div class="y1pn"><div class="y1ph">Sign in</div><div class="y1pb">Use your Windows Live ID to sign in to Xbox.com.\n          <label>Windows Live ID</label><select id="y1e">${emailOpts}</select>\n          <label>Password</label><input type="password" id="y1p" autocomplete="off">\n          <button class="y1btn" id="y1in">Sign in</button><div class="y1w" id="y1w"></div>\n          <div style="margin-top:6px">Don't have a Windows Live ID? <a class="y1ln" id="y1up">Sign up</a></div></div></div>`
-      : `<div class="y1pn"><div class="y1ph">Join Xbox LIVE. Free.</div><div class="y1pb">Create your free Xbox LIVE profile with a Windows Live ID.\n          <label>Windows Live ID (e-mail address)</label><select id="y1e">${emailOpts}</select>\n          <label>Create a password</label><input type="password" id="y1p" autocomplete="off"><div class="y1hint">6-character minimum; case sensitive</div>\n          <label>Retype password</label><input type="password" id="y1c" autocomplete="off">\n          <button class="y1btn" id="y1go">Next</button><div class="y1w" id="y1w"></div>\n          <div style="margin-top:6px">Already have a Windows Live ID? <a class="y1ln" id="y1bk">Sign in</a></div></div></div>`,
+      ? `<div class="y1pn"><div class="y1ph">${FL_I18N.L("WEB_AND_SIGN_IN_3")}</div><div class="y1pb">${FL_I18N.L("WEB_AND_USE_YOUR_WINDOWS_LIVE_ID")}
+          <label>${FL_I18N.L("WEB_AND_WINDOWS_LIVE_ID")}</label><select id="y1e">${emailOpts}</select>
+          <label>${FL_I18N.L("BANKING_AND_PASSWORD_2")}</label><input type="password" id="y1p" autocomplete="off">
+          <button class="y1btn" id="y1in">${FL_I18N.L("WEB_AND_SIGN_IN_3")}</button><div class="y1w" id="y1w"></div>
+          <div style="margin-top:6px">${FL_I18N.L("WEB_AND_DON_T_HAVE_A_WINDOWS")} <a class="y1ln" id="y1up">${FL_I18N.L("WORK_EVENTS_SIGN_UP")}</a></div></div></div>`
+      : `<div class="y1pn"><div class="y1ph">${FL_I18N.L("WEB_AND_JOIN_XBOX_LIVE_FREE")}</div><div class="y1pb">${FL_I18N.L("WEB_AND_CREATE_YOUR_FREE_XBOX_LIVE")}
+          <label>${FL_I18N.L("WEB_AND_WINDOWS_LIVE_ID_E_MAIL")}</label><select id="y1e">${emailOpts}</select>
+          <label>${FL_I18N.L("WEB_AND_CREATE_A_PASSWORD")}</label><input type="password" id="y1p" autocomplete="off"><div class="y1hint">6-character minimum; case sensitive</div>
+          <label>${FL_I18N.L("WEB_AND_RETYPE_PASSWORD")}</label><input type="password" id="y1c" autocomplete="off">
+          <button class="y1btn" id="y1go">${FL_I18N.L("MONEY_AND_NEXT")}</button><div class="y1w" id="y1w"></div>
+          <div style="margin-top:6px">${FL_I18N.L("WEB_AND_ALREADY_HAVE_A_WINDOWS_LIVE")} <a class="y1ln" id="y1bk">${FL_I18N.L("WEB_AND_SIGN_IN_3")}</a></div></div></div>`,
   );
   sList.scrollTop = 0;
   xbox2011Wire(key, addr, callback);
   const byId = (id) => document.getElementById(id);
   const msgBox = byId("y1w");
   if (!emails.length) {
-    msgBox.textContent = "You need an e-mail address to get a Windows Live ID.";
+    msgBox.textContent = L("WEB_AND_YOU_NEED_AN_E_MAIL");
   }
   if (mode === "in") {
     pwAutofill(byId("y1p"), [byId("y1p")], 16);
@@ -1041,12 +1134,12 @@ function xbox2011LiveId(key, addr, callback, mode) {
       );
       if (found && pwOf(found) === pw) {
         if (state.social[found].banned) {
-          msgBox.textContent = "This Xbox LIVE account has been suspended.";
+          msgBox.textContent = L("WEB_AND_THIS_XBOX_LIVE_ACCOUNT_HAS");
         } else {
           openSocialAccount(found);
         }
       } else {
-        msgBox.textContent = "The Windows Live ID or password you entered is incorrect.";
+        msgBox.textContent = L("WEB_AND_THE_WINDOWS_LIVE_ID_OR");
       }
     };
     return screen.classList.add("open");
@@ -1063,28 +1156,32 @@ function xbox2011LiveId(key, addr, callback, mode) {
     const pw = byId("y1p").value;
     if (email) {
       if (pw.length < 6 || /\s/.test(pw)) {
-        msgBox.textContent = "Type a password that is at least 6 characters long with no spaces.";
+        msgBox.textContent = L("WEB_AND_TYPE_A_PASSWORD_THAT_IS");
       } else if (pw === byId("y1c").value) {
         xbox2011Gamertag(key, email, pw, addr, callback);
       } else {
-        msgBox.textContent = "These passwords don't match.";
+        msgBox.textContent = L("WEB_AND_THESE_PASSWORDS_DON_T_MATCH_2");
       }
     } else {
-      msgBox.textContent = "You need an e-mail address to get a Windows Live ID.";
+      msgBox.textContent = L("WEB_AND_YOU_NEED_AN_E_MAIL");
     }
   };
   screen.classList.add("open");
 }
 function xbox2011Gamertag(key, addr, pw, mode, callback) {
-  sTitle.textContent = "XBOX LIVE";
+  sTitle.textContent = L("WEB_AND_XBOX_LIVE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => xbox2011LiveId(key, mode, callback, "up");
-  const nameText = (cleanHandle(document.getElementById("pname").textContent.replace(/\s+/g, "")) || "Player")
+  const nameText = (cleanHandle(document.getElementById("pname").textContent.replace(/\s+/g, "")) || FL_I18N.L("WEB_AND_PLAYER"))
     .replace(/[^A-Za-z0-9]/g, "")
     .slice(0, 15);
   sList.innerHTML = xbox2011Shell(
-    `<div class="y1pn"><div class="y1ph">Choose your gamertag</div><div class="y1pb">Your gamertag is your identity on Xbox LIVE. Friends will see it on your gamercard, in games and on the leaderboards.\n        <label>Gamertag</label><input id="y1g" maxlength="15" autocomplete="off" spellcheck="false" value="${escAttr(nameText)}">\n        <div class="y1hint">Up to 15 characters: letters, numbers and spaces, starting with a letter.</div>\n        <button class="y1btn y1gry" id="y1ck">Check availability</button> <button class="y1btn" id="y1ok">I accept</button>\n        <div class="y1hint" style="margin-top:8px">By clicking I accept, you agree to the Xbox LIVE Terms of Use and the Microsoft Online Privacy Statement.</div><div class="y1w" id="y1w"></div></div></div>`,
+    `<div class="y1pn"><div class="y1ph">${FL_I18N.L("WEB_AND_CHOOSE_YOUR_GAMERTAG")}</div><div class="y1pb">${FL_I18N.L("WEB_AND_YOUR_GAMERTAG_IS_YOUR_IDENTITY")}
+        <label>${FL_I18N.L("WEB_AND_GAMERTAG")}</label><input id="y1g" maxlength="15" autocomplete="off" spellcheck="false" value="${escAttr(nameText)}">
+        <div class="y1hint">${FL_I18N.L("WEB_AND_UP_TO_15_CHARACTERS_LETTERS")}</div>
+        <button class="y1btn y1gry" id="y1ck">${FL_I18N.L("WEB_AND_CHECK_AVAILABILITY_2")}</button> <button class="y1btn" id="y1ok">${FL_I18N.L("WEB_AND_I_ACCEPT")}</button>
+        <div class="y1hint" style="margin-top:8px">${FL_I18N.L("WEB_AND_BY_CLICKING_I_ACCEPT_YOU")}</div><div class="y1w" id="y1w"></div></div></div>`,
   );
   sList.scrollTop = 0;
   xbox2011Wire(key, mode, callback);
@@ -1096,13 +1193,13 @@ function xbox2011Gamertag(key, addr, pw, mode, callback) {
       .replace(/\s+/g, " ");
     const handle = gamertag.toLowerCase();
     if (!gamertag) {
-      return "Please enter a gamertag.";
+      return L("WEB_AND_PLEASE_ENTER_A_GAMERTAG");
     }
     if (!/^[A-Za-z][A-Za-z0-9 ]{0,14}$/.test(gamertag)) {
-      return "Gamertags can use only letters, numbers and spaces, and must start with a letter.";
+      return L("WEB_AND_GAMERTAGS_CAN_USE_ONLY_LETTERS");
     }
     if (isBadName(gamertag)) {
-      return "That gamertag isn't allowed. Please choose another.";
+      return L("WEB_AND_THAT_GAMERTAG_ISN_T_ALLOWED");
     }
     const owner = npcOwner("xboxlive", handle.replace(/ /g, ""));
     if (
@@ -1112,7 +1209,7 @@ function xbox2011Gamertag(key, addr, pw, mode, callback) {
           socBase(other) === "xboxlive" && String(state.social[other].handle || "").toLowerCase() === handle,
       )
     ) {
-      return `Sorry, ${escAttr(gamertag)} is not available.`;
+      return L("WEB_AND_SORRY_IS_NOT_AVAILABLE", { ESC_ATTR: escAttr(gamertag) });
     } else {
       return "";
     }
@@ -1121,7 +1218,7 @@ function xbox2011Gamertag(key, addr, pw, mode, callback) {
     play("choice");
     const err = check();
     box.style.color = err ? "#d23" : "#77bb44";
-    box.innerHTML = err || `${escAttr(byId("y1g").value.trim())} is available!`;
+    box.innerHTML = err || L("WEB_AND_IS_AVAILABLE", { ESC_ATTR: escAttr(byId("y1g").value.trim()) });
   };
   byId("y1ok").onclick = () => {
     play("choice");
@@ -1154,7 +1251,13 @@ function xbox2011Gamertag(key, addr, pw, mode, callback) {
 const XB09_CSS =
   "<style>\n    .xb09{background:linear-gradient(#d6d6d6,#e4e4e4 300px,#dcdcdc);color:#333;font:12px 'Segoe UI',Tahoma,Arial,sans-serif;min-height:100%;padding-bottom:14px}\n    .xb09 *{font-family:'Segoe UI',Tahoma,Arial,sans-serif}\n    .xb09 .x9tp{background:linear-gradient(#7a7a7a,#5c5c5c);box-shadow:0 2px 3px rgba(0,0,0,.25);height:24px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;border-radius:0 0 12px 12px;margin:0 4px}\n    .xb09 .x9tp span{color:#ddd;font-size:10px;display:flex;align-items:center;gap:6px}\n    .xb09 .x9tp i{display:inline-block;width:11px;height:12px;background:url(social/xbox/2009-globe.png) no-repeat}\n    .xb09 .x9tp em{font-style:normal;color:#9c3}\n    .xb09 .x9tp a{color:#9c3;font-size:10px;cursor:pointer;margin-left:8px}\n    .xb09 .x9br{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 6px;gap:8px}\n    .xb09 .x9br img.x9lg{width:96px;height:auto}\n    .xb09 .x9gc{display:flex;align-items:center;gap:6px;cursor:pointer}\n    .xb09 .x9gc b{color:#5a9d0a;font-size:11px;line-height:1.2;text-align:right}\n    .xb09 .x9gc i{display:block;width:34px;height:34px;background:url(social/xbox/2009-signout.png) 0 0 no-repeat;border:1px solid #fff}\n    .xb09 .x9sr{display:flex;align-items:center;margin:0 10px 8px;height:22px;background:#fff;border:1px solid #bbb}\n    .xb09 .x9sr input{flex:1;height:20px;border:0;font-size:11px;padding:0 6px;color:#333;background:#fff;min-width:0}\n    .xb09 .x9sr span{width:21px;height:16px;background:url(social/xbox/2009-sbtn.png) no-repeat;margin-right:2px}\n    .xb09 .x9sr span+span{background-image:url(social/xbox/2009-mybtn.png)}\n    .xb09 .x9nv{background:linear-gradient(#cfcfcf,#bdbdbd);display:flex;flex-wrap:wrap;justify-content:space-around;padding:4px 2px;box-shadow:0 3px 4px rgba(0,0,0,.12)}\n    .xb09 .x9nv a{color:#333;font-weight:700;font-size:11px;padding:2px 4px;cursor:pointer}\n    .xb09 .x9bd{background:#f4f4f4;margin:12px 8px 0;border-radius:6px;padding:8px;box-shadow:0 1px 3px rgba(0,0,0,.12)}\n    .xb09 .x9hero{display:block;width:100%;height:auto;border-radius:4px 4px 0 0}\n    .xb09 .x9sub{display:flex}\n    .xb09 .x9sub img{width:50%;height:auto;display:block}\n    .xb09 .x9sub img:last-child{border-radius:0 0 4px 0}.xb09 .x9sub img:first-child{border-radius:0 0 0 4px}\n    .xb09 .x9mo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}\n    .xb09 .x9mc{background:#fff;border:1px solid #ddd;border-radius:5px;padding:3px;box-shadow:0 1px 2px rgba(0,0,0,.08)}\n    .xb09 .x9mc img{display:block;width:100%;height:auto}\n    .xb09 .x9cs{display:block;width:120px;margin:10px auto 0}\n    .xb09 .x9fl{text-align:center;margin:14px 6px 6px;font-size:11px;line-height:1.7}\n    .xb09 .x9fl a{color:#5a9d0a;cursor:pointer}\n    .xb09 .x9fl img{vertical-align:middle}\n    .xb09 .x9lg2{display:flex;align-items:center;gap:10px;justify-content:center;border-top:1px solid #bbb;margin:6px 12px 0;padding-top:8px}\n    .xb09 .x9lg2 b{color:#888;font:italic 700 15px Arial,sans-serif}\n    .xb09 .x9lg2 div{font-size:10px;color:#666;line-height:1.6}\n    .xb09 .x9pn{background:#fff;border:1px solid #c6c6c6;border-radius:6px;margin:12px 8px 0;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12)}\n    .xb09 .x9ph{background:linear-gradient(#7dbf2a,#5a9d0a);color:#fff;font-weight:700;font-size:14px;padding:8px 12px}\n    .xb09 .x9ph.x9wl{background:linear-gradient(#3e7cc5,#1f5aa6)}\n    .xb09 .x9pb{padding:10px 12px 14px}\n    .xb09 .x9pb label{display:block;font-weight:700;font-size:12px;margin:10px 0 3px;color:#333}\n    .xb09 .x9pb input,.xb09 .x9pb select{width:100%;height:24px;border:1px solid #abadb3;font-size:12px;padding:0 4px;box-sizing:border-box;color:#000;background:#fff}\n    .xb09 .x9hint{color:#777;font-size:11px;margin-top:3px}\n    .xb09 .x9btn{margin-top:12px;font-size:12px;padding:4px 14px;background:linear-gradient(#fdfdfd,#e2e2e2);border:1px solid #8e8f8f;border-radius:3px;color:#000;cursor:pointer}\n    .xb09 .x9btn.x9go{background:linear-gradient(#8fcc3a,#5a9d0a);border-color:#4a8a06;color:#fff;font-weight:700}\n    .xb09 .x9w{color:#c00;font-size:11px;min-height:15px;margin-top:6px}\n    .xb09 .x9ln{color:#1f5aa6;text-decoration:underline;cursor:pointer}\n  </style>";
 function xbox2009Shell(body) {
-  return `${XB09_CSS}<div class="xb09"><div class="x9tp"><span>United States <i></i><em>International</em></span><span><a>Marketplace</a><a>Forums</a><a id="x9si">Sign in</a></span></div>\n      <div class="x9br"><img class="x9lg" src="social/xbox/2009-logo.png" alt="Xbox.com"><div class="x9gc" id="x9jn"><b>Join Xbox LIVE - Free</b><i></i></div></div>\n      <div class="x9sr"><input placeholder="Search Xbox.com"><span></span><span></span></div>\n      <div class="x9nv"><a>Xbox 360</a><a>Games</a><a>Accessories</a><a>Xbox LIVE</a><a>Support</a><a>Community</a></div>\n      ${body}\n      <div class="x9fl"><a>Microsoft Game Studios</a> | <a>Jobs</a> | <a>Forums</a> | <a>Sitemap</a> | <a>Español</a> | <a>Newsletter</a> | <a>Mobile</a> | <a>Feedback</a> | <a>Advertise</a> | <img src="social/xbox/2009-rss.jpg" alt="RSS"></div>\n      <div class="x9lg2"><b>Microsoft</b><div>&copy;2009 Microsoft Corporation. All Rights Reserved<br>Privacy Statement | Xbox.com Terms of Use | Code of Conduct</div></div></div>`;
+  return `${XB09_CSS}<div class="xb09"><div class="x9tp"><span>${FL_I18N.L("MY_JOB_UNITED_STATES")} <i></i><em>${FL_I18N.L("WEB_AND_INTERNATIONAL")}</em></span><span><a>${FL_I18N.L("WEB_AND_MARKETPLACE")}</a><a>${FL_I18N.L("WEB_AND_FORUMS")}</a><a id="x9si">${FL_I18N.L("WEB_AND_SIGN_IN_3")}</a></span></div>
+      <div class="x9br"><img class="x9lg" src="social/xbox/2009-logo.png" alt="Xbox.com"><div class="x9gc" id="x9jn"><b>${FL_I18N.L("WEB_AND_JOIN_XBOX_LIVE_FREE_2")}</b><i></i></div></div>
+      <div class="x9sr"><input placeholder="Search Xbox.com"><span></span><span></span></div>
+      <div class="x9nv"><a>${FL_I18N.L("WEB_AND_XBOX_360")}</a><a>${FL_I18N.L("WEB_AND_GAMES")}</a><a>${FL_I18N.L("WEB_AND_ACCESSORIES")}</a><a>${FL_I18N.L("WEB_AND_XBOX_LIVE_2")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_SUPPORT")}</a><a>${FL_I18N.L("WEB_AND_COMMUNITY")}</a></div>
+      ${body}
+      <div class="x9fl"><a>${FL_I18N.L("WEB_AND_MICROSOFT_GAME_STUDIOS")}</a> | <a>${FL_I18N.L("AVATAR_AND_JOBS")}</a> | <a>${FL_I18N.L("WEB_AND_FORUMS")}</a> | <a>${FL_I18N.L("WEB_AND_SITEMAP")}</a> | <a>Español</a> | <a>${FL_I18N.L("EMAIL_POOL_NEWSLETTER")}</a> | <a>${FL_I18N.L("WEB_AND_MOBILE")}</a> | <a>${FL_I18N.L("SOCIAL_ACCOUNTS_FEEDBACK")}</a> | <a>${FL_I18N.L("WEB_AND_ADVERTISE")}</a> | <img src="social/xbox/2009-rss.jpg" alt="RSS"></div>
+      <div class="x9lg2"><b>${FL_I18N.L("WEB_AND_MICROSOFT")}</b><div>&copy;${FL_I18N.L("WEB_AND_2009_MICROSOFT_CORPORATION_ALL_RIGHTS")}<br>${FL_I18N.L("WEB_AND_PRIVACY_STATEMENT_XBOX_COM_TERMS")}</div></div></div>`;
 }
 function xbox2009Wire(key, addr, callback) {
   const byId = (id) => document.getElementById(id);
@@ -1168,7 +1271,7 @@ function xbox2009Wire(key, addr, callback) {
   };
 }
 function xbox2009Home(key, addr, callback) {
-  sTitle.textContent = "XBOX LIVE";
+  sTitle.textContent = L("WEB_AND_XBOX_LIVE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
@@ -1181,7 +1284,7 @@ function xbox2009Home(key, addr, callback) {
 }
 function xbox2009LiveId(key, addr, callback, mode) {
   const emails = (state.emails || []).filter((email) => !email.hacked);
-  sTitle.textContent = "XBOX LIVE";
+  sTitle.textContent = L("WEB_AND_XBOX_LIVE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => xbox2009Home(key, addr, callback);
@@ -1190,15 +1293,25 @@ function xbox2009LiveId(key, addr, callback, mode) {
     .join("");
   sList.innerHTML = xbox2009Shell(
     mode === "in"
-      ? `<div class="x9pn"><div class="x9ph x9wl">Sign in with your Windows Live ID</div><div class="x9pb">\n          <label>Windows Live ID</label><select id="x9e">${emailOpts}</select>\n          <label>Password</label><input type="password" id="x9p" autocomplete="off">\n          <button class="x9btn" id="x9in">Sign in</button><div class="x9w" id="x9w"></div>\n          <div style="margin-top:6px">Don't have a Windows Live ID? <a class="x9ln" id="x9up">Sign up</a></div></div></div>`
-      : `<div class="x9pn"><div class="x9ph x9wl">Join Xbox LIVE - Free</div><div class="x9pb">\n          Sign up for a free Xbox LIVE Silver membership with your Windows Live ID.\n          <label>Windows Live ID (e-mail address)</label><select id="x9e">${emailOpts}</select>\n          <label>Create a password</label><input type="password" id="x9p" autocomplete="off"><div class="x9hint">Six-character minimum; case sensitive</div>\n          <label>Retype password</label><input type="password" id="x9c" autocomplete="off">\n          <button class="x9btn x9go" id="x9go">Continue</button><div class="x9w" id="x9w"></div>\n          <div style="margin-top:6px">Already have a Windows Live ID? <a class="x9ln" id="x9bk">Sign in</a></div></div></div>`,
+      ? `<div class="x9pn"><div class="x9ph x9wl">${FL_I18N.L("WEB_AND_SIGN_IN_WITH_YOUR_WINDOWS")}</div><div class="x9pb">
+          <label>${FL_I18N.L("WEB_AND_WINDOWS_LIVE_ID")}</label><select id="x9e">${emailOpts}</select>
+          <label>${FL_I18N.L("BANKING_AND_PASSWORD_2")}</label><input type="password" id="x9p" autocomplete="off">
+          <button class="x9btn" id="x9in">${FL_I18N.L("WEB_AND_SIGN_IN_3")}</button><div class="x9w" id="x9w"></div>
+          <div style="margin-top:6px">${FL_I18N.L("WEB_AND_DON_T_HAVE_A_WINDOWS")} <a class="x9ln" id="x9up">${FL_I18N.L("WORK_EVENTS_SIGN_UP")}</a></div></div></div>`
+      : `<div class="x9pn"><div class="x9ph x9wl">${FL_I18N.L("WEB_AND_JOIN_XBOX_LIVE_FREE_2")}</div><div class="x9pb">
+          ${FL_I18N.L("WEB_AND_SIGN_UP_FOR_A_FREE")}
+          <label>${FL_I18N.L("WEB_AND_WINDOWS_LIVE_ID_E_MAIL")}</label><select id="x9e">${emailOpts}</select>
+          <label>${FL_I18N.L("WEB_AND_CREATE_A_PASSWORD")}</label><input type="password" id="x9p" autocomplete="off"><div class="x9hint">Six-character minimum; case sensitive</div>
+          <label>${FL_I18N.L("WEB_AND_RETYPE_PASSWORD")}</label><input type="password" id="x9c" autocomplete="off">
+          <button class="x9btn x9go" id="x9go">${FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE")}</button><div class="x9w" id="x9w"></div>
+          <div style="margin-top:6px">${FL_I18N.L("WEB_AND_ALREADY_HAVE_A_WINDOWS_LIVE")} <a class="x9ln" id="x9bk">${FL_I18N.L("WEB_AND_SIGN_IN_3")}</a></div></div></div>`,
   );
   sList.scrollTop = 0;
   xbox2009Wire(key, addr, callback);
   const byId = (id) => document.getElementById(id);
   const msgBox = byId("x9w");
   if (!emails.length) {
-    msgBox.textContent = "You need an e-mail address to get a Windows Live ID.";
+    msgBox.textContent = L("WEB_AND_YOU_NEED_AN_E_MAIL");
   }
   if (mode === "in") {
     pwAutofill(byId("x9p"), [byId("x9p")], 16);
@@ -1219,12 +1332,12 @@ function xbox2009LiveId(key, addr, callback, mode) {
       );
       if (found && pwOf(found) === pw) {
         if (state.social[found].banned) {
-          msgBox.textContent = "This Xbox LIVE account has been suspended.";
+          msgBox.textContent = L("WEB_AND_THIS_XBOX_LIVE_ACCOUNT_HAS");
         } else {
           openSocialAccount(found);
         }
       } else {
-        msgBox.textContent = "The e-mail address or password is incorrect.";
+        msgBox.textContent = L("WEB_AND_THE_E_MAIL_ADDRESS_OR");
       }
     };
     return screen.classList.add("open");
@@ -1241,28 +1354,33 @@ function xbox2009LiveId(key, addr, callback, mode) {
     const pw = byId("x9p").value;
     if (email) {
       if (pw.length < 6 || /\s/.test(pw)) {
-        msgBox.textContent = "Type a password that is at least six characters long with no spaces.";
+        msgBox.textContent = L("WEB_AND_TYPE_A_PASSWORD_THAT_IS_2");
       } else if (pw === byId("x9c").value) {
         xbox2009Gamertag(key, email, pw, addr, callback);
       } else {
-        msgBox.textContent = "The passwords don't match.";
+        msgBox.textContent = L("WEB_AND_THE_PASSWORDS_DON_T_MATCH");
       }
     } else {
-      msgBox.textContent = "You need an e-mail address to get a Windows Live ID.";
+      msgBox.textContent = L("WEB_AND_YOU_NEED_AN_E_MAIL");
     }
   };
   screen.classList.add("open");
 }
 function xbox2009Gamertag(key, addr, pw, mode, callback) {
-  sTitle.textContent = "XBOX LIVE";
+  sTitle.textContent = L("WEB_AND_XBOX_LIVE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => xbox2009LiveId(key, mode, callback, "up");
-  const nameText = (cleanHandle(document.getElementById("pname").textContent.replace(/\s+/g, "")) || "Player")
+  const nameText = (cleanHandle(document.getElementById("pname").textContent.replace(/\s+/g, "")) || FL_I18N.L("WEB_AND_PLAYER"))
     .replace(/[^A-Za-z0-9]/g, "")
     .slice(0, 15);
   sList.innerHTML = xbox2009Shell(
-    `<div class="x9pn"><div class="x9ph">Choose your gamertag</div><div class="x9pb">\n        Your gamertag is your Xbox LIVE identity. It shows up on your gamercard and everywhere you play.\n        <label>Gamertag</label><input id="x9g" maxlength="15" autocomplete="off" spellcheck="false" value="${escAttr(nameText)}">\n        <div class="x9hint">Up to 15 characters: letters, numbers and spaces, starting with a letter.</div>\n        <button class="x9btn" id="x9ck">Check availability</button> <button class="x9btn x9go" id="x9ok">I accept</button>\n        <div class="x9hint" style="margin-top:8px">By clicking I accept, you agree to the Xbox LIVE Terms of Use and the Privacy Statement.</div><div class="x9w" id="x9w"></div></div></div>`,
+    `<div class="x9pn"><div class="x9ph">${FL_I18N.L("WEB_AND_CHOOSE_YOUR_GAMERTAG")}</div><div class="x9pb">
+        ${FL_I18N.L("WEB_AND_YOUR_GAMERTAG_IS_YOUR_XBOX")}
+        <label>${FL_I18N.L("WEB_AND_GAMERTAG")}</label><input id="x9g" maxlength="15" autocomplete="off" spellcheck="false" value="${escAttr(nameText)}">
+        <div class="x9hint">${FL_I18N.L("WEB_AND_UP_TO_15_CHARACTERS_LETTERS")}</div>
+        <button class="x9btn" id="x9ck">${FL_I18N.L("WEB_AND_CHECK_AVAILABILITY_2")}</button> <button class="x9btn x9go" id="x9ok">${FL_I18N.L("WEB_AND_I_ACCEPT")}</button>
+        <div class="x9hint" style="margin-top:8px">${FL_I18N.L("WEB_AND_BY_CLICKING_I_ACCEPT_YOU_2")}</div><div class="x9w" id="x9w"></div></div></div>`,
   );
   sList.scrollTop = 0;
   xbox2009Wire(key, mode, callback);
@@ -1274,13 +1392,13 @@ function xbox2009Gamertag(key, addr, pw, mode, callback) {
       .replace(/\s+/g, " ");
     const handle = gamertag.toLowerCase();
     if (!gamertag) {
-      return "Please enter a gamertag.";
+      return L("WEB_AND_PLEASE_ENTER_A_GAMERTAG");
     }
     if (!/^[A-Za-z][A-Za-z0-9 ]{0,14}$/.test(gamertag)) {
-      return "Gamertags can use only letters, numbers and spaces, and must start with a letter.";
+      return L("WEB_AND_GAMERTAGS_CAN_USE_ONLY_LETTERS");
     }
     if (isBadName(gamertag)) {
-      return "That gamertag isn't allowed. Please choose another.";
+      return L("WEB_AND_THAT_GAMERTAG_ISN_T_ALLOWED");
     }
     const owner = npcOwner("xboxlive", handle.replace(/ /g, ""));
     if (
@@ -1290,7 +1408,7 @@ function xbox2009Gamertag(key, addr, pw, mode, callback) {
           socBase(other) === "xboxlive" && String(state.social[other].handle || "").toLowerCase() === handle,
       )
     ) {
-      return `Sorry, ${escAttr(gamertag)} is not available.`;
+      return L("WEB_AND_SORRY_IS_NOT_AVAILABLE", { ESC_ATTR: escAttr(gamertag) });
     } else {
       return "";
     }
@@ -1299,7 +1417,7 @@ function xbox2009Gamertag(key, addr, pw, mode, callback) {
     play("choice");
     const err = check();
     box.style.color = err ? "#c00" : "#5a9d0a";
-    box.innerHTML = err || `${escAttr(byId("x9g").value.trim())} is available!`;
+    box.innerHTML = err || L("WEB_AND_IS_AVAILABLE", { ESC_ATTR: escAttr(byId("x9g").value.trim()) });
   };
   byId("x9ok").onclick = () => {
     play("choice");
@@ -1333,20 +1451,26 @@ const XB03_CSS =
   '<style>\n    .xb03{background:#fff;color:#000;font:11px Verdana,Arial,Helvetica,sans-serif;min-height:100%;padding-bottom:12px}\n    .xb03 *{font-family:Verdana,Arial,Helvetica,sans-serif}\n    .xb03 .x3tp{display:flex;align-items:center;justify-content:flex-end;gap:5px;padding:6px 6px 4px;flex-wrap:wrap}\n    .xb03 .x3tp input{width:92px;height:17px;border:1px solid #7f9db9;font-size:11px;padding:0 3px;box-sizing:border-box;color:#000;background:#fff}\n    .xb03 .x3tp span{font-size:11px;color:#000;display:flex;align-items:center;gap:3px}\n    .xb03 .x3tp img{display:block}\n    .xb03 .x3tp .x3si{cursor:pointer}\n    .xb03 .x3hd{position:relative;width:100%;aspect-ratio:770/160;background:url(social/xbox/2003-header.png) center/100% 100% no-repeat}\n    .xb03 .x3dt{position:absolute;left:9%;top:47%;font-size:9px;color:#000}\n    .xb03 .x3nv{display:flex;flex-wrap:wrap;justify-content:center;background:#040404;border-radius:0 0 10px 10px;margin:-2px 6px 0;padding:3px 4px}\n    .xb03 .x3nv a{color:#fff;font-size:10px;padding:4px 6px;border-left:1px solid #555;cursor:pointer}\n    .xb03 .x3nv a:first-child{border-left:0;background:#99bb78;color:#000}\n    .xb03 .x3gl{background:#c0d5aa;margin:8px 6px 0;padding:6px}\n    .xb03 .x3g{display:flex;gap:6px;align-items:center;margin:4px 0 8px}\n    .xb03 .x3g img{width:70px;height:70px;flex:none}\n    .xb03 .x3g b{color:#4b8b17;font-style:italic}\n    .xb03 .x3rc{margin:8px 6px 0;text-align:center}\n    .xb03 .x3rc img{display:block;margin:0 auto 6px;max-width:100%}\n    .xb03 .x3lv{list-style:none;padding:0;margin:6px 0 10px;text-align:left;display:inline-block}\n    .xb03 .x3lv li{color:#3d7d14;font-style:italic;margin:5px 0;padding-left:12px;position:relative}\n    .xb03 .x3lv li::before{content:"";position:absolute;left:0;top:4px;width:5px;height:5px;background:#6aa632}\n    .xb03 .x3cap{color:#3d7d14;font-style:italic;font-size:11px}\n    .xb03 .x3ft{display:block;width:100%;height:auto;margin-top:12px}\n    .xb03 .x3fl{text-align:center;color:#555;margin:8px 4px 6px}\n    .xb03 .x3fl a{color:#555;text-decoration:none;cursor:pointer}\n    .xb03 .x3cp{text-align:center;color:#555;font-size:9px;line-height:1.5;margin:0 8px}\n    .xb03 .x3cp b{font-weight:700}\n    .xb03 .x3pp{border:1px solid #4b6fae;margin:10px 8px 0;background:#fff}\n    .xb03 .x3pph{background:#1d4fa0;color:#fff;font-weight:700;font-size:12px;padding:6px 8px}\n    .xb03 .x3ppb{padding:10px 10px 12px}\n    .xb03 .x3ppb label{display:block;font-weight:700;margin:8px 0 3px}\n    .xb03 .x3ppb input,.xb03 .x3ppb select{width:100%;height:20px;border:1px solid #7f9db9;font-size:11px;padding:0 3px;box-sizing:border-box;color:#000;background:#fff}\n    .xb03 .x3ppb .x3hint{color:#555;font-size:10px;margin-top:3px}\n    .xb03 .x3btn{margin-top:12px;font-size:11px;padding:3px 12px;background:#ece9d8;border:1px solid #707070;border-radius:3px;color:#000;cursor:pointer}\n    .xb03 .x3w{color:#c00;font-size:11px;min-height:14px;margin-top:6px}\n    .xb03 .x3ln{color:#00c;text-decoration:underline;cursor:pointer}\n    .xb03 .x3gt{border:1px solid #6aa632;margin:10px 8px 0;background:#f2f7ec}\n    .xb03 .x3gth{background:#040404;color:#9fd36d;font-weight:700;font-size:12px;padding:6px 8px}\n  </style>';
 function xbox2003Shell(body) {
   const year = socYear();
-  return `${XB03_CSS}<div class="xb03"><div class="x3tp"><input placeholder="Search"><span><img src="social/xbox/2003-country.png" alt="">International</span><span><img src="social/xbox/2003-account.png" alt="">My Account</span><img class="x3si" id="x3si" src="social/xbox/2003-signin.png" alt="Sign in with your .NET Passport" title="Sign in with your .NET Passport"></div>\n      <div class="x3hd"><div class="x3dt">${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][(year * 7) % 12]} ${String(((year * 13) % 28) + 1).padStart(2, "0")} | United States</div></div>\n      <div class="x3nv"><a>Home</a><a>Product Catalog</a><a>Games</a><a>Xbox Live</a><a>News and Events</a><a>Community</a><a>Discover Xbox</a><a>Support</a></div>\n      ${body}\n      <img class="x3ft" src="social/xbox/2003-footer.jpg" alt="">\n      <div class="x3fl"><a>Microsoft Game Studios</a> | <a>Xbox Jobs</a> | <a>Xbox Gear Store</a> | <a>Xbox Forums</a></div>\n      <div class="x3cp">&copy;${Math.min(year, 2003)} Microsoft Corporation. All Rights Reserved. Xbox, Xbox Live, the Live Logo, and the Xbox logos are registered trademarks or trademarks of Microsoft Corp. <b>TRUSTe Approved Privacy Statement</b> | <b>Terms of Use</b> | <b>Code of Conduct</b></div></div>`;
+  return `${XB03_CSS}<div class="xb03"><div class="x3tp"><input placeholder="Search"><span><img src="social/xbox/2003-country.png" alt="">${FL_I18N.L("WEB_AND_INTERNATIONAL")}</span><span><img src="social/xbox/2003-account.png" alt="">${FL_I18N.L("WEB_AND_MY_ACCOUNT")}</span><img class="x3si" id="x3si" src="social/xbox/2003-signin.png" alt="Sign in with your .NET Passport" title="Sign in with your .NET Passport"></div>
+      <div class="x3hd"><div class="x3dt">${FL_I18N.L("WEB_AND_UNITED_STATES", { VALUE: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][(year * 7) % 12], PAD_START: String(((year * 13) % 28) + 1).padStart(2, "0") })}</div></div>
+      <div class="x3nv"><a>${FL_I18N.L("SPEND_EVENTS_HOME")}</a><a>${FL_I18N.L("WEB_AND_PRODUCT_CATALOG")}</a><a>${FL_I18N.L("WEB_AND_GAMES")}</a><a>${FL_I18N.L("MONEY_AND_XBOX_LIVE")}</a><a>${FL_I18N.L("WEB_AND_NEWS_AND_EVENTS")}</a><a>${FL_I18N.L("WEB_AND_COMMUNITY")}</a><a>${FL_I18N.L("WEB_AND_DISCOVER_XBOX")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_SUPPORT")}</a></div>
+      ${body}
+      <img class="x3ft" src="social/xbox/2003-footer.jpg" alt="">
+      <div class="x3fl"><a>${FL_I18N.L("WEB_AND_MICROSOFT_GAME_STUDIOS")}</a> | <a>${FL_I18N.L("WEB_AND_XBOX_JOBS")}</a> | <a>${FL_I18N.L("WEB_AND_XBOX_GEAR_STORE")}</a> | <a>${FL_I18N.L("WEB_AND_XBOX_FORUMS")}</a></div>
+      <div class="x3cp">&copy;${FL_I18N.L("WEB_AND_MICROSOFT_CORPORATION_ALL_RIGHTS_RESERVED", { MIN: Math.min(year, 2003) })} <b>${FL_I18N.L("WEB_AND_TRUSTE_APPROVED_PRIVACY_STATEMENT")}</b> | <b>${FL_I18N.L("WEB_AND_TERMS_OF_USE")}</b> | <b>${FL_I18N.L("WEB_AND_CODE_OF_CONDUCT")}</b></div></div>`;
 }
 function xbox2003Home(key, addr, callback) {
-  sTitle.textContent = "XBOX LIVE";
+  sTitle.textContent = L("WEB_AND_XBOX_LIVE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
   sList.innerHTML = xbox2003Shell(
     `<div class="x3gl">${[
-      ["g1", "Counter-Strike™ for the Xbox:", "The popular FPS goes online and takes off the safety."],
-      ["g2", "Ninja Gaiden®:", "Use your wits, your deadly sword, and your ninja skills to seek revenge."],
-      ["g3", "Crimson Skies™: High Road to Revenge:", "Pilot warplanes and rescue dames in distress."],
-      ["g4", "Need for Speed™ Underground:", "Trick-out your car and hit the streets!"],
-      ["g5", "Top Spin™:", "Take your game from the playgrounds to the global courts of Xbox <i>Live</i>."],
+      ["g1", L("WEB_AND_COUNTER_STRIKETM_FOR_THE_XBOX"), L("WEB_AND_THE_POPULAR_FPS_GOES_ONLINE")],
+      ["g2", L("WEB_AND_NINJA_GAIDEN"), L("WEB_AND_USE_YOUR_WITS_YOUR_DEADLY")],
+      ["g3", L("WEB_AND_CRIMSON_SKIESTM_HIGH_ROAD_TO"), L("WEB_AND_PILOT_WARPLANES_AND_RESCUE_DAMES")],
+      ["g4", L("WEB_AND_NEED_FOR_SPEEDTM_UNDERGROUND"), L("WEB_AND_TRICK_OUT_YOUR_CAR_AND")],
+      ["g5", L("WEB_AND_TOP_SPINTM"), `${FL_I18N.L("WEB_AND_TAKE_YOUR_GAME_FROM_THE")} <i>${FL_I18N.L("MONEY_AND_LIVE")}</i>.`],
     ]
       .map(
         ([hero, index, caption]) =>
@@ -1354,7 +1478,10 @@ function xbox2003Home(key, addr, callback) {
       )
       .join(
         "",
-      )}</div>\n      <div class="x3rc"><img src="social/xbox/2003-plat.jpg" alt="Platinum Hits"><img src="social/xbox/2003-hdrlive.png" alt="Xbox Live"><img src="social/xbox/2003-live70.jpg" alt="More than 70 Xbox Live games">\n        <ul class="x3lv"><li>Magic The Gathering</li><li>Content Download: GRIT</li><li>Play the Band: O.A.R.</li></ul>\n        <img src="social/xbox/2003-hdrwm.png" alt="Windows Media"><img src="social/xbox/2003-r6.jpg" alt=""><div class="x3cap">Tom Clancy's Rainbow Six® 3<br>Celebrity Event</div></div>`,
+      )}</div>
+      <div class="x3rc"><img src="social/xbox/2003-plat.jpg" alt="Platinum Hits"><img src="social/xbox/2003-hdrlive.png" alt="Xbox Live"><img src="social/xbox/2003-live70.jpg" alt="More than 70 Xbox Live games">
+        <ul class="x3lv"><li>${FL_I18N.L("WEB_AND_MAGIC_THE_GATHERING")}</li><li>${FL_I18N.L("WEB_AND_CONTENT_DOWNLOAD_GRIT")}</li><li>${FL_I18N.L("WEB_AND_PLAY_THE_BAND_O_A")}</li></ul>
+        <img src="social/xbox/2003-hdrwm.png" alt="Windows Media"><img src="social/xbox/2003-r6.jpg" alt=""><div class="x3cap">${FL_I18N.L("WEB_AND_TOM_CLANCY_S_RAINBOW_SIX")}<br>${FL_I18N.L("WEB_AND_CELEBRITY_EVENT")}</div></div>`,
   );
   sList.scrollTop = 0;
   document.getElementById("x3si").onclick = () => {
@@ -1365,7 +1492,7 @@ function xbox2003Home(key, addr, callback) {
 }
 function xbox2003Passport(key, addr, callback, mode = "in") {
   const emails = (state.emails || []).filter((email) => !email.hacked);
-  sTitle.textContent = "XBOX LIVE";
+  sTitle.textContent = L("WEB_AND_XBOX_LIVE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => xbox2003Home(key, addr, callback);
@@ -1374,8 +1501,17 @@ function xbox2003Passport(key, addr, callback, mode = "in") {
     .join("");
   sList.innerHTML = xbox2003Shell(
     mode === "in"
-      ? `<div class="x3pp"><div class="x3pph">.NET Passport Sign-in</div><div class="x3ppb">\n          <label>E-mail address</label><select id="x3e">${emailOpts}</select>\n          <label>Password</label><input type="password" id="x3p" autocomplete="off">\n          <button class="x3btn" id="x3in">Sign In</button><div class="x3w" id="x3w"></div>\n          <div style="margin-top:8px">Don't have a .NET Passport? <a class="x3ln" id="x3up">Sign Up</a></div></div></div>`
-      : `<div class="x3pp"><div class="x3pph">Get a .NET Passport</div><div class="x3ppb">\n          <label>E-mail address</label><select id="x3e">${emailOpts}</select><div class="x3hint">This will be your .NET Passport sign-in name.</div>\n          <label>Password</label><input type="password" id="x3p" autocomplete="off"><div class="x3hint">Six-character minimum; no spaces.</div>\n          <label>Retype password</label><input type="password" id="x3c" autocomplete="off">\n          <button class="x3btn" id="x3go">Continue</button><div class="x3w" id="x3w"></div>\n          <div style="margin-top:8px">Already have a .NET Passport? <a class="x3ln" id="x3bk">Sign In</a></div></div></div>`,
+      ? `<div class="x3pp"><div class="x3pph">${FL_I18N.L("WEB_AND_NET_PASSPORT_SIGN_IN")}</div><div class="x3ppb">
+          <label>${FL_I18N.L("WEB_AND_E_MAIL_ADDRESS")}</label><select id="x3e">${emailOpts}</select>
+          <label>${FL_I18N.L("BANKING_AND_PASSWORD_2")}</label><input type="password" id="x3p" autocomplete="off">
+          <button class="x3btn" id="x3in">${FL_I18N.L("WEB_AND_SIGN_IN")}</button><div class="x3w" id="x3w"></div>
+          <div style="margin-top:8px">${FL_I18N.L("WEB_AND_DON_T_HAVE_A_NET")} <a class="x3ln" id="x3up">${FL_I18N.L("WEB_AND_SIGN_UP")}</a></div></div></div>`
+      : `<div class="x3pp"><div class="x3pph">${FL_I18N.L("WEB_AND_GET_A_NET_PASSPORT")}</div><div class="x3ppb">
+          <label>${FL_I18N.L("WEB_AND_E_MAIL_ADDRESS")}</label><select id="x3e">${emailOpts}</select><div class="x3hint">${FL_I18N.L("WEB_AND_THIS_WILL_BE_YOUR_NET")}</div>
+          <label>${FL_I18N.L("BANKING_AND_PASSWORD_2")}</label><input type="password" id="x3p" autocomplete="off"><div class="x3hint">Six-character minimum; no spaces.</div>
+          <label>${FL_I18N.L("WEB_AND_RETYPE_PASSWORD")}</label><input type="password" id="x3c" autocomplete="off">
+          <button class="x3btn" id="x3go">${FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE")}</button><div class="x3w" id="x3w"></div>
+          <div style="margin-top:8px">${FL_I18N.L("WEB_AND_ALREADY_HAVE_A_NET_PASSPORT")} <a class="x3ln" id="x3bk">${FL_I18N.L("WEB_AND_SIGN_IN")}</a></div></div></div>`,
   );
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
@@ -1385,7 +1521,7 @@ function xbox2003Passport(key, addr, callback, mode = "in") {
     xbox2003Passport(key, addr, callback, "in");
   };
   if (!emails.length) {
-    msgBox.textContent = "You need an e-mail address to get a .NET Passport.";
+    msgBox.textContent = L("WEB_AND_YOU_NEED_AN_E_MAIL_2");
   }
   if (mode === "in") {
     pwAutofill(byId("x3p"), [byId("x3p")], 16);
@@ -1406,12 +1542,12 @@ function xbox2003Passport(key, addr, callback, mode = "in") {
       );
       if (found && pwOf(found) === pw) {
         if (state.social[found].banned) {
-          msgBox.textContent = "This Xbox Live account has been suspended.";
+          msgBox.textContent = L("WEB_AND_THIS_XBOX_LIVE_ACCOUNT_HAS_2");
         } else {
           openSocialAccount(found);
         }
       } else {
-        msgBox.textContent = "The e-mail address or password is incorrect. Please try again.";
+        msgBox.textContent = L("WEB_AND_THE_E_MAIL_ADDRESS_OR_2");
       }
     };
   } else {
@@ -1427,29 +1563,33 @@ function xbox2003Passport(key, addr, callback, mode = "in") {
       const pw = byId("x3p").value;
       if (email) {
         if (pw.length < 6 || /\s/.test(pw)) {
-          msgBox.textContent = "Your password must be at least six characters with no spaces.";
+          msgBox.textContent = L("WEB_AND_YOUR_PASSWORD_MUST_BE_AT_2");
         } else if (pw === byId("x3c").value) {
           xbox2003Gamertag(key, email, pw, addr, callback);
         } else {
-          msgBox.textContent = "The passwords you typed do not match.";
+          msgBox.textContent = L("WEB_AND_THE_PASSWORDS_YOU_TYPED_DO");
         }
       } else {
-        msgBox.textContent = "You need an e-mail address to get a .NET Passport.";
+        msgBox.textContent = L("WEB_AND_YOU_NEED_AN_E_MAIL_2");
       }
     };
   }
   screen.classList.add("open");
 }
 function xbox2003Gamertag(key, addr, pw, mode, callback) {
-  sTitle.textContent = "XBOX LIVE";
+  sTitle.textContent = L("WEB_AND_XBOX_LIVE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => xbox2003Passport(key, mode, callback, "up");
-  const nameText = (cleanHandle(document.getElementById("pname").textContent.replace(/\s+/g, "")) || "Player")
+  const nameText = (cleanHandle(document.getElementById("pname").textContent.replace(/\s+/g, "")) || FL_I18N.L("WEB_AND_PLAYER"))
     .replace(/[^A-Za-z0-9]/g, "")
     .slice(0, 15);
   sList.innerHTML = xbox2003Shell(
-    `<div class="x3gt"><div class="x3gth">Choose Your Gamertag</div><div class="x3ppb">\n        Your gamertag is your name on Xbox <i>Live</i>. Everyone you play with will see it, so choose carefully.\n        <label>Gamertag</label><input id="x3g" maxlength="15" autocomplete="off" spellcheck="false" value="${escAttr(nameText)}">\n        <div class="x3hint">Up to 15 characters. Use letters, numbers and spaces, and start with a letter.</div>\n        <button class="x3btn" id="x3ck">Check Availability</button> <button class="x3btn" id="x3ok">Create Gamertag</button><div class="x3w" id="x3w"></div></div></div>`,
+    `<div class="x3gt"><div class="x3gth">${FL_I18N.L("WEB_AND_CHOOSE_YOUR_GAMERTAG_2")}</div><div class="x3ppb">
+        ${FL_I18N.L("WEB_AND_YOUR_GAMERTAG_IS_YOUR_NAME")} <i>${FL_I18N.L("MONEY_AND_LIVE")}</i>${FL_I18N.L("WEB_AND_EVERYONE_YOU_PLAY_WITH_WILL")}
+        <label>${FL_I18N.L("WEB_AND_GAMERTAG")}</label><input id="x3g" maxlength="15" autocomplete="off" spellcheck="false" value="${escAttr(nameText)}">
+        <div class="x3hint">${FL_I18N.L("WEB_AND_UP_TO_15_CHARACTERS_USE")}</div>
+        <button class="x3btn" id="x3ck">${FL_I18N.L("WEB_AND_CHECK_AVAILABILITY")}</button> <button class="x3btn" id="x3ok">${FL_I18N.L("WEB_AND_CREATE_GAMERTAG")}</button><div class="x3w" id="x3w"></div></div></div>`,
   );
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
@@ -1464,13 +1604,13 @@ function xbox2003Gamertag(key, addr, pw, mode, callback) {
       .replace(/\s+/g, " ");
     const handle = gamertag.toLowerCase();
     if (!gamertag) {
-      return "Please enter a gamertag.";
+      return L("WEB_AND_PLEASE_ENTER_A_GAMERTAG");
     }
     if (!/^[A-Za-z][A-Za-z0-9 ]{0,14}$/.test(gamertag)) {
-      return "Gamertags can use only letters, numbers and spaces, and must start with a letter.";
+      return L("WEB_AND_GAMERTAGS_CAN_USE_ONLY_LETTERS");
     }
     if (isBadName(gamertag)) {
-      return "That gamertag is not allowed. Please choose another.";
+      return L("WEB_AND_THAT_GAMERTAG_IS_NOT_ALLOWED");
     }
     const owner = npcOwner("xboxlive", handle.replace(/ /g, ""));
     if (
@@ -1480,7 +1620,7 @@ function xbox2003Gamertag(key, addr, pw, mode, callback) {
           socBase(other) === "xboxlive" && String(state.social[other].handle || "").toLowerCase() === handle,
       )
     ) {
-      return `Sorry, ${escAttr(gamertag)} is already taken.`;
+      return L("WEB_AND_SORRY_IS_ALREADY_TAKEN", { ESC_ATTR: escAttr(gamertag) });
     } else {
       return "";
     }
@@ -1489,7 +1629,7 @@ function xbox2003Gamertag(key, addr, pw, mode, callback) {
     play("choice");
     const err = check();
     box.style.color = err ? "#c00" : "#3d7d14";
-    box.innerHTML = err || `${escAttr(byId("x3g").value.trim())} is available!`;
+    box.innerHTML = err || L("WEB_AND_IS_AVAILABLE", { ESC_ATTR: escAttr(byId("x3g").value.trim()) });
   };
   byId("x3ok").onclick = () => {
     play("choice");
@@ -1559,16 +1699,22 @@ const RBX20_CSS =
 function rbxSignup2020(addr) {
   const emails = (state.emails || []).filter((email) => !email.hacked);
   const year = socYear();
-  sTitle.textContent = "ROBLOX";
+  sTitle.textContent = FL_I18N.L("WEB_AND_ROBLOX");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
-  sList.innerHTML = `${RBX20_CSS}<div class="rb20"><div class="q20top"><button class="q20lgb" id="q20tg">Log In</button></div>\n      <span class="q20logo" title="Roblox"></span>\n      <div class="q20pn q20lp" id="q20lp"><h3>Login to Roblox</h3>\n        <input class="q20in" id="q20lu" placeholder="Username/Email/Phone" autocomplete="off" spellcheck="false"><input class="q20in" id="q20lpw" type="password" placeholder="Password" autocomplete="off">\n        <div class="q20v" id="q20le"></div><button class="q20lb" id="q20li">Log In</button><a class="q20fp" id="q20fg">Forgot Password or Username?</a></div>\n      <div class="q20pn" id="q20sp"><h3>Sign up and start having fun!</h3>\n        <label class="q20l">Birthday</label><div class="q20bd" id="q20bdb"><select class="q20mo" id="q20m"><option value="0">Month</option>${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].map((label, index) => `<option value="${index + 1}">${label}</option>`).join("")}</select><select class="q20dy" id="q20d"><option value="0">Day</option>${Array.from(
+  sList.innerHTML = `${RBX20_CSS}<div class="rb20"><div class="q20top"><button class="q20lgb" id="q20tg">${FL_I18N.L("WEB_AND_LOG_IN")}</button></div>
+      <span class="q20logo" title="Roblox"></span>
+      <div class="q20pn q20lp" id="q20lp"><h3>${FL_I18N.L("WEB_AND_LOGIN_TO_ROBLOX")}</h3>
+        <input class="q20in" id="q20lu" placeholder="Username/Email/Phone" autocomplete="off" spellcheck="false"><input class="q20in" id="q20lpw" type="password" placeholder="Password" autocomplete="off">
+        <div class="q20v" id="q20le"></div><button class="q20lb" id="q20li">${FL_I18N.L("WEB_AND_LOG_IN")}</button><a class="q20fp" id="q20fg">${FL_I18N.L("WEB_AND_FORGOT_PASSWORD_OR_USERNAME")}</a></div>
+      <div class="q20pn" id="q20sp"><h3>${FL_I18N.L("WEB_AND_SIGN_UP_AND_START_HAVING")}</h3>
+        <label class="q20l">${FL_I18N.L("KID_EVENTS_BIRTHDAY")}</label><div class="q20bd" id="q20bdb"><select class="q20mo" id="q20m"><option value="0">${FL_I18N.L("WEB_AND_MONTH")}</option>${[FL_I18N.L("SOCIAL_ACCOUNTS_JANUARY"), FL_I18N.L("SOCIAL_ACCOUNTS_FEBRUARY"), FL_I18N.L("SOCIAL_ACCOUNTS_MARCH"), FL_I18N.L("SOCIAL_ACCOUNTS_APRIL"), FL_I18N.L("SOCIAL_ACCOUNTS_MAY"), FL_I18N.L("SOCIAL_ACCOUNTS_JUNE"), FL_I18N.L("SOCIAL_ACCOUNTS_JULY"), FL_I18N.L("SOCIAL_ACCOUNTS_AUGUST"), FL_I18N.L("SOCIAL_ACCOUNTS_SEPTEMBER"), FL_I18N.L("SOCIAL_ACCOUNTS_OCTOBER"), FL_I18N.L("SOCIAL_ACCOUNTS_NOVEMBER"), FL_I18N.L("SOCIAL_ACCOUNTS_DECEMBER")].map((label, index) => `<option value="${index + 1}">${label}</option>`).join("")}</select><select class="q20dy" id="q20d"><option value="0">${FL_I18N.L("WEB_AND_DAY")}</option>${Array.from(
     {
       length: 31,
     },
     (label, index) => `<option>${index + 1}</option>`,
-  ).join("")}</select><select class="q20yr" id="q20y"><option value="0">Year</option>${Array.from(
+  ).join("")}</select><select class="q20yr" id="q20y"><option value="0">${FL_I18N.L("WEB_AND_YEAR")}</option>${Array.from(
     {
       length: 100,
     },
@@ -1577,7 +1723,16 @@ function rbxSignup2020(addr) {
     .map((label) => `<option>${label}</option>`)
     .join(
       "",
-    )}</select></div>\n        <div class="q20v" id="q20vb"></div>\n        <input class="q20in" id="q20n" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Username"><div class="q20hint">Don't use your real name</div><div class="q20v" id="q20vn"></div>\n        <input class="q20in" id="q20a" type="password" maxlength="200" autocomplete="off" placeholder="Password"><div class="q20v" id="q20va"></div>\n        <label class="q20l">Gender</label><div class="q20gb" id="q20gb"><div class="q20g q20f" id="q20gf"><i></i></div><div class="q20g q20m" id="q20gm"><i></i></div></div>\n        <div class="q20leg">By clicking Sign Up, you are agreeing to the <a>Terms of Use</a> including the arbitration clause and you are acknowledging the <a>Privacy Policy</a></div>\n        <button class="q20su" id="q20go">Sign Up</button></div>\n      <div class="q20dv"><h2>Roblox on your device</h2><div class="q20st"><img src="social/roblox/2020-apple.svg" alt=""><img src="social/roblox/2020-google.svg" alt=""><img src="social/roblox/2020-amazon.png" alt=""><img class="q20bx" src="social/roblox/2020-xbox.png" alt=""><img src="social/roblox/2020-microsoft.svg" alt=""></div></div>\n      <div class="q20ft"><div class="q20fl"><a>About Us</a><a>Jobs</a><a>Blog</a><a>Parents</a><a>Gift Cards</a><a>Help</a><a>Terms</a><a class="q20pv">Privacy</a></div>\n        <p>&copy;${socYear()} Roblox Corporation. Roblox, the Roblox logo and Powering Imagination are among our registered and unregistered trademarks in the U.S. and other countries.</p></div></div>`;
+    )}</select></div>
+        <div class="q20v" id="q20vb"></div>
+        <input class="q20in" id="q20n" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Username"><div class="q20hint">${FL_I18N.L("WEB_AND_DON_T_USE_YOUR_REAL")}</div><div class="q20v" id="q20vn"></div>
+        <input class="q20in" id="q20a" type="password" maxlength="200" autocomplete="off" placeholder="Password"><div class="q20v" id="q20va"></div>
+        <label class="q20l">${FL_I18N.L("WAR_AND_GENDER_2")}</label><div class="q20gb" id="q20gb"><div class="q20g q20f" id="q20gf"><i></i></div><div class="q20g q20m" id="q20gm"><i></i></div></div>
+        <div class="q20leg">${FL_I18N.L("WEB_AND_BY_CLICKING_SIGN_UP_YOU")} <a>${FL_I18N.L("WEB_AND_TERMS_OF_USE")}</a> ${FL_I18N.L("WEB_AND_INCLUDING_THE_ARBITRATION_CLAUSE_AND")} <a>${FL_I18N.L("WEB_AND_PRIVACY_POLICY")}</a></div>
+        <button class="q20su" id="q20go">${FL_I18N.L("WEB_AND_SIGN_UP")}</button></div>
+      <div class="q20dv"><h2>${FL_I18N.L("WEB_AND_ROBLOX_ON_YOUR_DEVICE")}</h2><div class="q20st"><img src="social/roblox/2020-apple.svg" alt=""><img src="social/roblox/2020-google.svg" alt=""><img src="social/roblox/2020-amazon.png" alt=""><img class="q20bx" src="social/roblox/2020-xbox.png" alt=""><img src="social/roblox/2020-microsoft.svg" alt=""></div></div>
+      <div class="q20ft"><div class="q20fl"><a>${FL_I18N.L("WEB_AND_ABOUT_US")}</a><a>${FL_I18N.L("AVATAR_AND_JOBS")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_BLOG")}</a><a>${FL_I18N.L("RELATIONSHIPS_AND_PARENTS")}</a><a>${FL_I18N.L("WEB_AND_GIFT_CARDS")}</a><a>${FL_I18N.L("COWORKER_EVENTS_HELP")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_TERMS")}</a><a class="q20pv">${FL_I18N.L("NAME_FAMILY_PRIVACY")}</a></div>
+        <p>&copy;${FL_I18N.L("WEB_AND_ROBLOX_CORPORATION_ROBLOX_THE_ROBLOX", { SOC_YEAR: socYear() })}</p></div></div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   let step = 0;
@@ -1586,12 +1741,12 @@ function rbxSignup2020(addr) {
     const open = !byId("q20lp").classList.contains("q20open");
     byId("q20lp").classList.toggle("q20open", open);
     byId("q20sp").style.display = open ? "none" : "";
-    byId("q20tg").textContent = open ? "Sign Up" : "Log In";
+    byId("q20tg").textContent = open ? L("WEB_AND_SIGN_UP") : L("WEB_AND_LOG_IN");
   };
   pwAutofill(byId("q20lpw"), [byId("q20lpw")], 200);
   byId("q20fg").onclick = () => {
     play("choice");
-    byId("q20le").textContent = "Check your email to reset your password.";
+    byId("q20le").textContent = L("WEB_AND_CHECK_YOUR_EMAIL_TO_RESET");
   };
   byId("q20li").onclick = () => {
     play("choice");
@@ -1602,7 +1757,7 @@ function rbxSignup2020(addr) {
       .toLowerCase();
     const pw = byId("q20lpw").value;
     if (!user || !pw) {
-      loginErr.textContent = "Username and Password are required.";
+      loginErr.textContent = L("WEB_AND_USERNAME_AND_PASSWORD_ARE_REQUIRED");
       return;
     }
     const found = Object.keys(state.social).find(
@@ -1614,12 +1769,12 @@ function rbxSignup2020(addr) {
     );
     if (found && pwOf(found) === pw) {
       if (state.social[found].banned) {
-        loginErr.textContent = "Account has been locked.";
+        loginErr.textContent = L("WEB_AND_ACCOUNT_HAS_BEEN_LOCKED");
       } else {
         openSocialAccount(found);
       }
     } else {
-      loginErr.textContent = "Incorrect username or password.";
+      loginErr.textContent = L("WEB_AND_INCORRECT_USERNAME_OR_PASSWORD");
     }
   };
   const setHint = (row, hintId, text) => {
@@ -1633,20 +1788,20 @@ function rbxSignup2020(addr) {
     setHint(
       "q20bdb",
       "q20vb",
-      +byId("q20m").value && +byId("q20d").value && +byId("q20y").value ? "" : "Invalid birthday.",
+      +byId("q20m").value && +byId("q20d").value && +byId("q20y").value ? "" : L("WEB_AND_INVALID_BIRTHDAY"),
     );
   const checkName = () => {
     const name = String(byId("q20n").value || "");
     const hint =
       name.length < 3 || name.length > 20
-        ? "Usernames can be 3 to 20 characters long."
+        ? L("WEB_AND_USERNAMES_CAN_BE_3_TO")
         : /^[A-Za-z0-9_]+$/.test(name)
           ? /^_|_$/.test(name)
             ? "Username can't start or end with _."
             : (name.match(/_/g) || []).length > 1
               ? "Usernames can have at most one _."
               : isBadName(name)
-                ? "Username not appropriate for Roblox."
+                ? L("WEB_AND_USERNAME_NOT_APPROPRIATE_FOR_ROBLOX")
                 : ((candidate) => {
                       const owner = npcOwner("roblox", candidate);
                       return (
@@ -1659,7 +1814,7 @@ function rbxSignup2020(addr) {
                       );
                     })(name.toLowerCase())
                   ? ""
-                  : "This username is already in use."
+                  : L("WEB_AND_THIS_USERNAME_IS_ALREADY_IN")
           : "Only a-z, A-Z, 0-9, and _ are allowed.";
     return setHint("q20n", "q20vn", hint);
   };
@@ -1667,11 +1822,11 @@ function rbxSignup2020(addr) {
     const pw = byId("q20a").value;
     const hint =
       pw.length < 8
-        ? "Password must be at least 8 characters."
+        ? L("WEB_AND_PASSWORD_MUST_BE_AT_LEAST")
         : pw.toLowerCase() === String(byId("q20n").value || "").toLowerCase()
-          ? "Password shouldn't match username."
+          ? L("WEB_AND_PASSWORD_SHOULDN_T_MATCH_USERNAME")
           : /^(.)\1+$|^(password|12345678|abcdefgh|qwertyui)/i.test(pw)
-            ? "Please create a more complex password."
+            ? L("WEB_AND_PLEASE_CREATE_A_MORE_COMPLEX")
             : "";
     return setHint("q20a", "q20va", hint);
   };
@@ -1719,16 +1874,22 @@ const RBX18_CSS =
 function rbxSignup2018(addr) {
   const emails = (state.emails || []).filter((email) => !email.hacked);
   const year = socYear();
-  sTitle.textContent = "ROBLOX";
+  sTitle.textContent = FL_I18N.L("WEB_AND_ROBLOX");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
-  sList.innerHTML = `${RBX18_CSS}<div class="rb18"><div class="q18hero">\n      <div class="q18nav"><img src="social/roblox/2018-logo.png" alt="Roblox Logo"><button class="q18tg" id="q18tg">Log In</button></div>\n      <div class="q18lf" id="q18lf"><input class="q18fc" id="q18lu" placeholder="Username" autocomplete="off" spellcheck="false"><input class="q18fc" id="q18lp" type="password" placeholder="Password" autocomplete="off">\n        <button class="q18lb" id="q18li">Log In</button><div class="q18le" id="q18le"></div><a class="q18fp" id="q18fg">Forgot Username/Password?</a></div>\n      <span class="q18tag" title="Roblox"></span>\n      <div class="q18box"><h3>Sign up and start having fun!</h3>\n        <div class="q18fc q18fake" id="q18bdb"><label>Birthday</label><div class="q18bd"><select id="q18m"><option value="0">Month</option>${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].map((label, index) => `<option value="${index + 1}">${label}</option>`).join("")}</select><select class="q18dd" id="q18d"><option value="0">Day</option>${Array.from(
+  sList.innerHTML = `${RBX18_CSS}<div class="rb18"><div class="q18hero">
+      <div class="q18nav"><img src="social/roblox/2018-logo.png" alt="Roblox Logo"><button class="q18tg" id="q18tg">${FL_I18N.L("WEB_AND_LOG_IN")}</button></div>
+      <div class="q18lf" id="q18lf"><input class="q18fc" id="q18lu" placeholder="Username" autocomplete="off" spellcheck="false"><input class="q18fc" id="q18lp" type="password" placeholder="Password" autocomplete="off">
+        <button class="q18lb" id="q18li">${FL_I18N.L("WEB_AND_LOG_IN")}</button><div class="q18le" id="q18le"></div><a class="q18fp" id="q18fg">${FL_I18N.L("WEB_AND_FORGOT_USERNAME_PASSWORD")}</a></div>
+      <span class="q18tag" title="Roblox"></span>
+      <div class="q18box"><h3>${FL_I18N.L("WEB_AND_SIGN_UP_AND_START_HAVING")}</h3>
+        <div class="q18fc q18fake" id="q18bdb"><label>${FL_I18N.L("KID_EVENTS_BIRTHDAY")}</label><div class="q18bd"><select id="q18m"><option value="0">${FL_I18N.L("WEB_AND_MONTH")}</option>${[FL_I18N.L("SOCIAL_ACCOUNTS_JANUARY"), FL_I18N.L("SOCIAL_ACCOUNTS_FEBRUARY"), FL_I18N.L("SOCIAL_ACCOUNTS_MARCH"), FL_I18N.L("SOCIAL_ACCOUNTS_APRIL"), FL_I18N.L("SOCIAL_ACCOUNTS_MAY"), FL_I18N.L("SOCIAL_ACCOUNTS_JUNE"), FL_I18N.L("SOCIAL_ACCOUNTS_JULY"), FL_I18N.L("SOCIAL_ACCOUNTS_AUGUST"), FL_I18N.L("SOCIAL_ACCOUNTS_SEPTEMBER"), FL_I18N.L("SOCIAL_ACCOUNTS_OCTOBER"), FL_I18N.L("SOCIAL_ACCOUNTS_NOVEMBER"), FL_I18N.L("SOCIAL_ACCOUNTS_DECEMBER")].map((label, index) => `<option value="${index + 1}">${label}</option>`).join("")}</select><select class="q18dd" id="q18d"><option value="0">${FL_I18N.L("WEB_AND_DAY")}</option>${Array.from(
     {
       length: 31,
     },
     (label, index) => `<option>${index + 1}</option>`,
-  ).join("")}</select><select id="q18y"><option value="0">Year</option>${Array.from(
+  ).join("")}</select><select id="q18y"><option value="0">${FL_I18N.L("WEB_AND_YEAR")}</option>${Array.from(
     {
       length: 100,
     },
@@ -1737,7 +1898,21 @@ function rbxSignup2018(addr) {
     .map((label) => `<option>${label}</option>`)
     .join(
       "",
-    )}</select></div></div>\n        <p class="q18v" id="q18vb"></p>\n        <input class="q18fc" id="q18n" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Username (don't use your real name)"><p class="q18v" id="q18vn"></p>\n        <input class="q18fc" id="q18a" type="password" maxlength="200" autocomplete="off" placeholder="Password (minimum length 8)"><p class="q18v" id="q18va"></p>\n        <input class="q18fc" id="q18c" type="password" maxlength="200" autocomplete="off" placeholder="Confirm Password"><p class="q18v" id="q18vc"></p>\n        <div class="q18fc q18fake q18gd" id="q18gb"><label>Gender</label><div class="q18gc q18f" id="q18gf"><i></i></div><div class="q18gc q18m" id="q18gm"><i></i></div></div>\n        <p class="q18v" id="q18vg"></p>\n        <div class="q18legal"><input type="checkbox" id="q18tos"><label for="q18tos">By clicking <b>Sign Up</b>, you are agreeing to the <a>Terms of Use</a> and <a>Privacy Policy</a></label></div>\n        <p class="q18v" id="q18vt"></p>\n        <button class="q18su" id="q18go">Sign Up</button></div></div>\n      <div class="q18sec"><h1>WHAT IS ROBLOX?</h1><p>Roblox is the best place to Imagine with Friends. With the largest user-generated online gaming platform, and over 15 million games created by users, Roblox is the #1 gaming site for kids and teens (comScore). Every day, virtual explorers come to Roblox to create adventures, play games, role play, and learn with their friends in a family-friendly, immersive, 3D environment.</p></div>\n      <div class="q18sec"><h2>ROBLOX ON YOUR DEVICE</h2><p>You can access Roblox on PC, Mac, iOS, Android, Amazon Devices, and Xbox One. Roblox adventures are accessible from any device, so players can imagine with their friends regardless of where they are.</p>\n        <img class="q18dev" src="social/roblox/2018-devices.png" alt=""><div class="q18st">${["apple", "google", "amazon", "xbox", "windows"].map((avatar) => `<img src="social/roblox/2018-${avatar}.png" alt="">`).join("")}</div></div>\n      <div class="q18ft"><div class="q18fl"><a>About Us</a><a>Jobs</a><a>Blog</a><a>Parents</a><a>Help</a><a>Terms</a><a class="q18pv">Privacy</a></div>\n        <p>&copy;2017 Roblox Corporation. Roblox, the Roblox logo, Robux, Bloxy, and Powering Imagination are among our registered and unregistered trademarks in the U.S. and other countries.</p></div></div>`;
+    )}</select></div></div>
+        <p class="q18v" id="q18vb"></p>
+        <input class="q18fc" id="q18n" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Username (don't use your real name)"><p class="q18v" id="q18vn"></p>
+        <input class="q18fc" id="q18a" type="password" maxlength="200" autocomplete="off" placeholder="Password (minimum length 8)"><p class="q18v" id="q18va"></p>
+        <input class="q18fc" id="q18c" type="password" maxlength="200" autocomplete="off" placeholder="Confirm Password"><p class="q18v" id="q18vc"></p>
+        <div class="q18fc q18fake q18gd" id="q18gb"><label>${FL_I18N.L("WAR_AND_GENDER_2")}</label><div class="q18gc q18f" id="q18gf"><i></i></div><div class="q18gc q18m" id="q18gm"><i></i></div></div>
+        <p class="q18v" id="q18vg"></p>
+        <div class="q18legal"><input type="checkbox" id="q18tos"><label for="q18tos">${FL_I18N.L("WEB_AND_BY_CLICKING")} <b>${FL_I18N.L("WEB_AND_SIGN_UP")}</b>${FL_I18N.L("WEB_AND_YOU_ARE_AGREEING_TO_THE")} <a>${FL_I18N.L("WEB_AND_TERMS_OF_USE")}</a> and <a>${FL_I18N.L("WEB_AND_PRIVACY_POLICY")}</a></label></div>
+        <p class="q18v" id="q18vt"></p>
+        <button class="q18su" id="q18go">${FL_I18N.L("WEB_AND_SIGN_UP")}</button></div></div>
+      <div class="q18sec"><h1>${FL_I18N.L("WEB_AND_WHAT_IS_ROBLOX")}</h1><p>${FL_I18N.L("WEB_AND_ROBLOX_IS_THE_BEST_PLACE")}</p></div>
+      <div class="q18sec"><h2>${FL_I18N.L("WEB_AND_ROBLOX_ON_YOUR_DEVICE_2")}</h2><p>${FL_I18N.L("WEB_AND_YOU_CAN_ACCESS_ROBLOX_ON")}</p>
+        <img class="q18dev" src="social/roblox/2018-devices.png" alt=""><div class="q18st">${["apple", "google", "amazon", "xbox", "windows"].map((avatar) => `<img src="social/roblox/2018-${avatar}.png" alt="">`).join("")}</div></div>
+      <div class="q18ft"><div class="q18fl"><a>${FL_I18N.L("WEB_AND_ABOUT_US")}</a><a>${FL_I18N.L("AVATAR_AND_JOBS")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_BLOG")}</a><a>${FL_I18N.L("RELATIONSHIPS_AND_PARENTS")}</a><a>${FL_I18N.L("COWORKER_EVENTS_HELP")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_TERMS")}</a><a class="q18pv">${FL_I18N.L("NAME_FAMILY_PRIVACY")}</a></div>
+        <p>&copy;${FL_I18N.L("WEB_AND_2017_ROBLOX_CORPORATION_ROBLOX_THE")}</p></div></div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   let gender = 0;
@@ -1748,7 +1923,7 @@ function rbxSignup2018(addr) {
   pwAutofill(byId("q18lp"), [byId("q18lp")], 200);
   byId("q18fg").onclick = () => {
     play("choice");
-    byId("q18le").textContent = "Check your email to recover your username or password.";
+    byId("q18le").textContent = L("WEB_AND_CHECK_YOUR_EMAIL_TO_RECOVER");
   };
   byId("q18li").onclick = () => {
     play("choice");
@@ -1759,7 +1934,7 @@ function rbxSignup2018(addr) {
       .toLowerCase();
     const pw = byId("q18lp").value;
     if (!user || !pw) {
-      loginErr.textContent = "Username and Password are required.";
+      loginErr.textContent = L("WEB_AND_USERNAME_AND_PASSWORD_ARE_REQUIRED");
       return;
     }
     const found = Object.keys(state.social).find(
@@ -1770,12 +1945,12 @@ function rbxSignup2018(addr) {
     );
     if (found && pwOf(found) === pw) {
       if (state.social[found].banned) {
-        loginErr.textContent = "This account has been banned.";
+        loginErr.textContent = L("WEB_AND_THIS_ACCOUNT_HAS_BEEN_BANNED");
       } else {
         openSocialAccount(found);
       }
     } else {
-      loginErr.textContent = "Incorrect username or password.";
+      loginErr.textContent = L("WEB_AND_INCORRECT_USERNAME_OR_PASSWORD");
     }
   };
   const setHint = (id, hintId, text) => {
@@ -1790,20 +1965,20 @@ function rbxSignup2018(addr) {
     setHint(
       "q18bdb",
       "q18vb",
-      +byId("q18m").value && +byId("q18d").value && +byId("q18y").value ? "" : "Invalid birthday",
+      +byId("q18m").value && +byId("q18d").value && +byId("q18y").value ? "" : L("WEB_AND_INVALID_BIRTHDAY_2"),
     );
   const checkName = () => {
     const name = String(byId("q18n").value || "");
     const hint =
       name.length < 3 || name.length > 20
-        ? "Usernames can be 3 to 20 characters long."
+        ? L("WEB_AND_USERNAMES_CAN_BE_3_TO")
         : /^[A-Za-z0-9_]+$/.test(name)
           ? /^_|_$/.test(name)
             ? "Username can't start or end with _."
             : (name.match(/_/g) || []).length > 1
               ? "Usernames can have at most one _."
               : isBadName(name)
-                ? "Username not appropriate for Roblox."
+                ? L("WEB_AND_USERNAME_NOT_APPROPRIATE_FOR_ROBLOX")
                 : ((candidate) => {
                       const owner = npcOwner("roblox", candidate);
                       return (
@@ -1816,7 +1991,7 @@ function rbxSignup2018(addr) {
                       );
                     })(name.toLowerCase())
                   ? ""
-                  : "This username is already in use."
+                  : L("WEB_AND_THIS_USERNAME_IS_ALREADY_IN")
           : "Only a-z, A-Z, 0-9, and _ are allowed.";
     return setHint("q18n", "q18vn", hint);
   };
@@ -1824,11 +1999,11 @@ function rbxSignup2018(addr) {
     const pw = byId("q18a").value;
     const hint =
       pw.length < 8
-        ? "Passwords must be at least 8 characters long."
+        ? L("WEB_AND_PASSWORDS_MUST_BE_AT_LEAST")
         : pw.toLowerCase() === String(byId("q18n").value || "").toLowerCase()
-          ? "Password shouldn't match username."
+          ? L("WEB_AND_PASSWORD_SHOULDN_T_MATCH_USERNAME")
           : /^(.)\1+$|^(password|12345678|abcdefgh|qwertyui)/i.test(pw)
-            ? "Please create a more complex password."
+            ? L("WEB_AND_PLEASE_CREATE_A_MORE_COMPLEX")
             : "";
     return setHint("q18a", "q18va", hint);
   };
@@ -1836,9 +2011,9 @@ function rbxSignup2018(addr) {
     setHint(
       "q18c",
       "q18vc",
-      byId("q18c").value && byId("q18c").value === byId("q18a").value ? "" : "Passwords do not match",
+      byId("q18c").value && byId("q18c").value === byId("q18a").value ? "" : L("WEB_AND_PASSWORDS_DO_NOT_MATCH"),
     );
-  const checkGender = () => setHint("q18gb", "q18vg", gender ? "" : "Gender is required");
+  const checkGender = () => setHint("q18gb", "q18vg", gender ? "" : L("WEB_AND_GENDER_IS_REQUIRED"));
   ["q18m", "q18d", "q18y"].forEach((id) => (byId(id).onchange = updateDay));
   byId("q18n").onblur = checkName;
   byId("q18a").onblur = checkEmail;
@@ -1861,7 +2036,7 @@ function rbxSignup2018(addr) {
     play("choice");
     const valid = [updateDay(), checkName(), checkEmail(), checkExtra(), checkGender()].every(Boolean);
     const agreed = byId("q18tos").checked;
-    byId("q18vt").textContent = agreed ? "" : "Please agree to our Terms of Use and Privacy Policy";
+    byId("q18vt").textContent = agreed ? "" : L("WEB_AND_PLEASE_AGREE_TO_OUR_TERMS");
     if (!valid || !agreed) {
       return;
     }
@@ -1886,14 +2061,22 @@ function rbxSignup2018(addr) {
 const RBX17_CSS =
   "<style>\n    @font-face{font-family:'SSP14';font-weight:400;src:url(social/roblox/ssp400.woff) format('woff')}\n    @font-face{font-family:'SSP14';font-weight:600;src:url(social/roblox/ssp600.woff) format('woff')}\n    @font-face{font-family:'SSP14';font-weight:700;src:url(social/roblox/ssp700.woff) format('woff')}\n    .rb17{background:#fff;color:#343434;font-family:'SSP14','Source Sans Pro',Arial,Helvetica,sans-serif;font-size:14px;line-height:1.428;min-height:100%}\n    .rb17 .q17hd{background:#0074bd;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 8px}\n    .rb17 .q17hd i{display:block;width:118px;height:30px;background:url(social/roblox/2017-logo.svg) 0 0/118px 30px no-repeat}\n    .rb17 .q17hd span{color:#fff;font-size:16px;padding:6px 9px;cursor:pointer}\n    .rb17 .q17bd{padding:10px 14px 0}\n    .rb17 h1{font-size:30px;font-weight:700;color:#363636;letter-spacing:-2px;margin:4px 0 12px;line-height:1.1}\n    .rb17 .q17tb td{padding:0 0 14px}\n    .rb17 .q17lbl{font-size:14px;font-weight:600;color:#343434;padding-right:5px !important;white-space:nowrap}\n    .rb17 .q17in{width:100%;height:21px;border:1px solid #a7a7a7;padding:0 3px;font:12px Arial,sans-serif;color:#000;background:#fff;box-sizing:border-box}\n    .rb17 .q17row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}\n    .rb17 .q17fp{font-size:12px;color:#095fb5;cursor:pointer;line-height:34px}\n    .rb17 .q17bm{display:inline-block;height:34px;padding:1px 13px 3px;min-width:62px;font:400 20px/1.3em 'SSP14','Source Sans Pro',Arial,sans-serif;color:#fff;border:1px solid;cursor:pointer;background-repeat:repeat-x;background-position:left -96px;box-sizing:border-box}\n    .rb17 .q17blue{border-color:#0852b7;background-color:#0852b7;background-image:url(social/roblox/2017-blue.png)}\n    .rb17 .q17gray{border-color:#565656;background-color:#565656;background-image:url(social/roblox/2017-gray.png)}\n    .rb17 .q17green{border-color:#007001;background-color:#007001;background-image:url(social/roblox/2014-green.png)}\n    .rb17 .q17bs{display:inline-block;height:20px;padding:1px 7px 0;min-width:40px;font:400 14px/18px 'SSP14','Source Sans Pro',Arial,sans-serif;color:#fff;border:1px solid #0852b7;background:#0852b7 url(social/roblox/2017-blue.png) left -160px repeat-x;cursor:pointer;box-sizing:border-box;vertical-align:middle}\n    .rb17 .q17fb{display:inline-block;margin:6px 0 4px;height:25px;padding:7px 8px 0;background:url(social/roblox/2017-fbmid.png) left top repeat-x;color:#fff;font-size:12px;line-height:14px;cursor:pointer;box-sizing:border-box;border-radius:2px}\n    .rb17 .q17w{color:#d86868;font-size:12px;min-height:16px}\n    .rb17 .q17div{border-bottom:1px solid #ccc;padding-bottom:12px}\n    .rb17 .q17su{text-align:center;padding:12px 0 14px;border-bottom:1px solid #ccc}\n    .rb17 .q17su p{font-size:12px;margin:0 0 5px}\n    .rb17 .q17su h2,.rb17 .q17ga h2{font-size:22px;font-weight:400;letter-spacing:-1px;color:#343434;margin:0 0 8px;line-height:1.2}\n    .rb17 .q17ga{padding:14px 0 6px}\n    .rb17 .q17ga p{font-size:16px;margin:0;line-height:1.6}\n    .rb17 .q17fl{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;padding:14px 10px 4px;border-top:1px solid #e3e3e3;margin-top:14px}\n    .rb17 .q17fl a{color:#b8b8b8;font-size:18px;font-weight:400;cursor:pointer}\n    .rb17 .q17fl a.q17pv{color:#00a2ff}\n    .rb17 .q17cp{text-align:center;font-size:10px;color:#b8b8b8;padding:6px 0 16px}\n    .rb17 select{height:24px;border:1px solid #a7a7a7;font:13px Arial,sans-serif;color:#000;background:#fff;margin-right:4px}\n    .rb17 .q17gd{display:flex;gap:14px;font-size:14px}\n    .rb17 .q17ds{font-size:12px;color:#757575;margin:2px 0 10px}\n    .rb17 .q17fh{font-size:14px;font-weight:600;margin:0 0 3px}\n  </style>";
 function rbxFoot17() {
-  return '<div class="q17fl"><a>About Us</a><a>Jobs</a><a>Blog</a><a>Parents</a><a>Help</a><a>Terms</a><a class="q17pv">Privacy</a></div><div class="q17cp">&copy;2016 ROBLOX Corporation</div>';
+  return `<div class="q17fl"><a>${FL_I18N.L("WEB_AND_ABOUT_US")}</a><a>${FL_I18N.L("AVATAR_AND_JOBS")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_BLOG")}</a><a>${FL_I18N.L("RELATIONSHIPS_AND_PARENTS")}</a><a>${FL_I18N.L("COWORKER_EVENTS_HELP")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_TERMS")}</a><a class="q17pv">${FL_I18N.L("NAME_FAMILY_PRIVACY")}</a></div><div class="q17cp">&copy;${FL_I18N.L("WEB_AND_2016_ROBLOX_CORPORATION")}</div>`;
 }
 function rbxLogin2017(addr) {
-  sTitle.textContent = "ROBLOX";
+  sTitle.textContent = FL_I18N.L("WEB_AND_ROBLOX");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
-  sList.innerHTML = `${RBX17_CSS}<div class="rb17"><div class="q17hd"><i></i><div><span id="q17hl">Log In</span><span id="q17hs">Sign Up</span></div></div><div class="q17bd">\n      <h1>Login to ROBLOX</h1>\n      <div class="q17div"><table class="q17tb" style="width:100%;border-collapse:collapse"><tr><td class="q17lbl">Username:</td><td><input class="q17in" id="q17u" autocomplete="off" spellcheck="false"></td></tr>\n        <tr><td class="q17lbl">Password:</td><td><input class="q17in" id="q17p" type="password" autocomplete="off"></td></tr></table>\n        <div class="q17w" id="q17w"></div>\n        <div class="q17row"><a class="q17fp" id="q17fg">Forgot your password?</a><div><a class="q17bm q17blue" id="q17in">Sign In</a> <a class="q17bm q17gray" id="q17cx">Cancel</a></div></div>\n        <a class="q17fb" id="q17fb">Sign In with Facebook</a></div>\n      <div class="q17su"><p>Not a member?</p><h2>Sign Up to Build &amp; Make Friends</h2><a class="q17bm q17green" id="q17go">Sign Up</a></div>\n      <div class="q17ga"><h2>You don't need an account to play ROBLOX</h2><p>You can start playing right now, in guest mode! <a class="q17bs" id="q17gs">Play as Guest</a></p></div></div>${rbxFoot17()}</div>`;
+  sList.innerHTML = `${RBX17_CSS}<div class="rb17"><div class="q17hd"><i></i><div><span id="q17hl">${FL_I18N.L("WEB_AND_LOG_IN")}</span><span id="q17hs">${FL_I18N.L("WEB_AND_SIGN_UP")}</span></div></div><div class="q17bd">
+      <h1>${FL_I18N.L("WEB_AND_LOGIN_TO_ROBLOX_2")}</h1>
+      <div class="q17div"><table class="q17tb" style="width:100%;border-collapse:collapse"><tr><td class="q17lbl">${FL_I18N.L("WEB_AND_USERNAME")}</td><td><input class="q17in" id="q17u" autocomplete="off" spellcheck="false"></td></tr>
+        <tr><td class="q17lbl">${FL_I18N.L("BANKING_AND_PASSWORD")}</td><td><input class="q17in" id="q17p" type="password" autocomplete="off"></td></tr></table>
+        <div class="q17w" id="q17w"></div>
+        <div class="q17row"><a class="q17fp" id="q17fg">${FL_I18N.L("SOCIAL_ACCOUNTS_FORGOT_YOUR_PASSWORD")}</a><div><a class="q17bm q17blue" id="q17in">${FL_I18N.L("WEB_AND_SIGN_IN")}</a> <a class="q17bm q17gray" id="q17cx">${FL_I18N.L("MILEV_RANGERS_CANCEL")}</a></div></div>
+        <a class="q17fb" id="q17fb">${FL_I18N.L("WEB_AND_SIGN_IN_WITH_FACEBOOK")}</a></div>
+      <div class="q17su"><p>${FL_I18N.L("WEB_AND_NOT_A_MEMBER")}</p><h2>${FL_I18N.L("WEB_AND_SIGN_UP_TO_BUILD")} &amp; ${FL_I18N.L("JOBS_AND_MAKE_FRIENDS")}</h2><a class="q17bm q17green" id="q17go">${FL_I18N.L("WEB_AND_SIGN_UP")}</a></div>
+      <div class="q17ga"><h2>${FL_I18N.L("WEB_AND_YOU_DON_T_NEED_AN")}</h2><p>${FL_I18N.L("WEB_AND_YOU_CAN_START_PLAYING_RIGHT")} <a class="q17bs" id="q17gs">${FL_I18N.L("WEB_AND_PLAY_AS_GUEST")}</a></p></div></div>${rbxFoot17()}</div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   const msgBox = byId("q17w");
@@ -1906,11 +2089,11 @@ function rbxLogin2017(addr) {
       .toLowerCase();
     const pw = byId("q17p").value;
     if (!user) {
-      msgBox.textContent = "You must enter a username.";
+      msgBox.textContent = L("WEB_AND_YOU_MUST_ENTER_A_USERNAME");
       return;
     }
     if (!pw) {
-      msgBox.textContent = "You must enter a password.";
+      msgBox.textContent = L("WEB_AND_YOU_MUST_ENTER_A_PASSWORD");
       return;
     }
     const found = Object.keys(state.social).find(
@@ -1921,12 +2104,12 @@ function rbxLogin2017(addr) {
     );
     if (found && pwOf(found) === pw) {
       if (state.social[found].banned) {
-        msgBox.textContent = "This account has been banned.";
+        msgBox.textContent = L("WEB_AND_THIS_ACCOUNT_HAS_BEEN_BANNED");
       } else {
         openSocialAccount(found);
       }
     } else {
-      msgBox.textContent = "Your username or password is incorrect. Please check them and try again.";
+      msgBox.textContent = L("WEB_AND_YOUR_USERNAME_OR_PASSWORD_IS");
     }
   };
   byId("q17cx").onclick = () => {
@@ -1935,7 +2118,7 @@ function rbxLogin2017(addr) {
   };
   byId("q17fg").onclick = () => {
     play("choice");
-    msgBox.textContent = "Check your email for a link to reset your password.";
+    msgBox.textContent = L("WEB_AND_CHECK_YOUR_EMAIL_FOR_A");
   };
   byId("q17go").onclick = byId("q17hs").onclick = () => {
     play("choice");
@@ -1947,7 +2130,7 @@ function rbxLogin2017(addr) {
   };
   byId("q17gs").onclick = () => {
     play("choice");
-    say("I played ROBLOX as a guest.");
+    say(L("WEB_AND_I_PLAYED_ROBLOX_AS_A"));
     fx(
       {
         Happiness: rint(1, 4),
@@ -1955,8 +2138,8 @@ function rbxLogin2017(addr) {
       "",
     );
     notice(
-      "Guest Mode",
-      "You played a few ROBLOX games as a guest. Nothing you do is saved without an account.",
+      L("WEB_AND_GUEST_MODE"),
+      L("WEB_AND_YOU_PLAYED_A_FEW_ROBLOX"),
       null,
       true,
     );
@@ -1970,7 +2153,7 @@ function rbxLogin2017(addr) {
         socBase(other) === "facebook" && !state.social[other].stranger && !state.social[other].banned,
     );
     if (!found) {
-      msgBox.textContent = "You need a Facebook account to sign in with Facebook.";
+      msgBox.textContent = L("WEB_AND_YOU_NEED_A_FACEBOOK_ACCOUNT");
       return;
     }
     const oldAccount = state.social[found];
@@ -2013,16 +2196,18 @@ function rbxLogin2017(addr) {
 function rbxSignup2017(addr) {
   const emails = (state.emails || []).filter((email) => !email.hacked);
   const year = socYear();
-  sTitle.textContent = "ROBLOX";
+  sTitle.textContent = FL_I18N.L("WEB_AND_ROBLOX");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => rbxLogin2017(addr);
-  sList.innerHTML = `${RBX17_CSS}<div class="rb17"><div class="q17hd"><i></i><div><span id="q17hl">Log In</span><span>Sign Up</span></div></div><div class="q17bd">\n      <h1>Sign Up to Build &amp; Make Friends</h1>\n      <div class="q17fh">Birthday</div><div><select id="q17m"><option value="0">Month</option>${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].map((label, index) => `<option value="${index + 1}">${label}</option>`).join("")}</select><select id="q17d"><option value="0">Day</option>${Array.from(
+  sList.innerHTML = `${RBX17_CSS}<div class="rb17"><div class="q17hd"><i></i><div><span id="q17hl">${FL_I18N.L("WEB_AND_LOG_IN")}</span><span>${FL_I18N.L("WEB_AND_SIGN_UP")}</span></div></div><div class="q17bd">
+      <h1>${FL_I18N.L("WEB_AND_SIGN_UP_TO_BUILD")} &amp; ${FL_I18N.L("JOBS_AND_MAKE_FRIENDS")}</h1>
+      <div class="q17fh">${FL_I18N.L("KID_EVENTS_BIRTHDAY")}</div><div><select id="q17m"><option value="0">${FL_I18N.L("WEB_AND_MONTH")}</option>${[FL_I18N.L("SOCIAL_ACCOUNTS_JANUARY"), FL_I18N.L("SOCIAL_ACCOUNTS_FEBRUARY"), FL_I18N.L("SOCIAL_ACCOUNTS_MARCH"), FL_I18N.L("SOCIAL_ACCOUNTS_APRIL"), FL_I18N.L("SOCIAL_ACCOUNTS_MAY"), FL_I18N.L("SOCIAL_ACCOUNTS_JUNE"), FL_I18N.L("SOCIAL_ACCOUNTS_JULY"), FL_I18N.L("SOCIAL_ACCOUNTS_AUGUST"), FL_I18N.L("SOCIAL_ACCOUNTS_SEPTEMBER"), FL_I18N.L("SOCIAL_ACCOUNTS_OCTOBER"), FL_I18N.L("SOCIAL_ACCOUNTS_NOVEMBER"), FL_I18N.L("SOCIAL_ACCOUNTS_DECEMBER")].map((label, index) => `<option value="${index + 1}">${label}</option>`).join("")}</select><select id="q17d"><option value="0">${FL_I18N.L("WEB_AND_DAY")}</option>${Array.from(
     {
       length: 31,
     },
     (label, index) => `<option>${index + 1}</option>`,
-  ).join("")}</select><select id="q17y"><option value="0">Year</option>${Array.from(
+  ).join("")}</select><select id="q17y"><option value="0">${FL_I18N.L("WEB_AND_YEAR")}</option>${Array.from(
     {
       length: 100,
     },
@@ -2031,7 +2216,13 @@ function rbxSignup2017(addr) {
     .map((label) => `<option>${label}</option>`)
     .join(
       "",
-    )}</select></div>\n      <div class="q17ds">Enter your birthday for a personalized experience.</div>\n      <div class="q17fh">Username</div><input class="q17in" id="q17n" maxlength="20" autocomplete="off" spellcheck="false"><div class="q17ds">3-20 alphanumeric characters, no spaces</div>\n      <div class="q17fh">Password</div><input class="q17in" id="q17a" type="password" maxlength="20" autocomplete="off"><div class="q17ds">8-20 characters, minimum of 4 letters &amp; 1 number</div>\n      <div class="q17fh">Gender</div><div class="q17gd"><label><input type="radio" name="q17gen" value="m"> Male</label><label><input type="radio" name="q17gen" value="f"> Female</label></div>\n      <div class="q17w" id="q17sw" style="margin-top:8px"></div>\n      <a class="q17bm q17green" id="q17mk" style="width:100%;text-align:center;margin-top:4px">Sign Up</a></div>${rbxFoot17()}</div>`;
+    )}</select></div>
+      <div class="q17ds">${FL_I18N.L("WEB_AND_ENTER_YOUR_BIRTHDAY_FOR_A")}</div>
+      <div class="q17fh">${FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME")}</div><input class="q17in" id="q17n" maxlength="20" autocomplete="off" spellcheck="false"><div class="q17ds">${FL_I18N.L("WEB_AND_3_20_ALPHANUMERIC_CHARACTERS_NO")}</div>
+      <div class="q17fh">${FL_I18N.L("BANKING_AND_PASSWORD_2")}</div><input class="q17in" id="q17a" type="password" maxlength="20" autocomplete="off"><div class="q17ds">${FL_I18N.L("WEB_AND_8_20_CHARACTERS_MINIMUM_OF")} &amp; 1 number</div>
+      <div class="q17fh">${FL_I18N.L("WAR_AND_GENDER_2")}</div><div class="q17gd"><label><input type="radio" name="q17gen" value="m"> ${FL_I18N.L("WAR_AND_MALE")}</label><label><input type="radio" name="q17gen" value="f"> ${FL_I18N.L("WAR_AND_FEMALE")}</label></div>
+      <div class="q17w" id="q17sw" style="margin-top:8px"></div>
+      <a class="q17bm q17green" id="q17mk" style="width:100%;text-align:center;margin-top:4px">${FL_I18N.L("WEB_AND_SIGN_UP")}</a></div>${rbxFoot17()}</div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   const msgBox = byId("q17sw");
@@ -2049,15 +2240,15 @@ function rbxSignup2017(addr) {
     const digits = (pw.match(/[0-9]/g) || []).length;
     const lower = user.toLowerCase();
     if (!+byId("q17m").value || !+byId("q17d").value || !+byId("q17y").value) {
-      msgBox.textContent = "Birthday is required.";
+      msgBox.textContent = L("WEB_AND_BIRTHDAY_IS_REQUIRED");
       return;
     }
     if (!/^[A-Za-z0-9]{3,20}$/.test(user)) {
-      msgBox.textContent = "Usernames can be 3 to 20 characters long and only letters and numbers.";
+      msgBox.textContent = L("WEB_AND_USERNAMES_CAN_BE_3_TO_2");
       return;
     }
     if (isBadName(user)) {
-      msgBox.textContent = "Username not appropriate for ROBLOX.";
+      msgBox.textContent = L("WEB_AND_USERNAME_NOT_APPROPRIATE_FOR_ROBLOX_2");
       return;
     }
     const found = npcOwner("roblox", lower);
@@ -2068,19 +2259,19 @@ function rbxSignup2017(addr) {
           socBase(other) === "roblox" && String(state.social[other].handle || "").toLowerCase() === lower,
       )
     ) {
-      msgBox.textContent = "This username is already in use.";
+      msgBox.textContent = L("WEB_AND_THIS_USERNAME_IS_ALREADY_IN");
       return;
     }
     if (pw.length < 8 || pw.length > 20 || letters < 4 || digits < 1 || /\s/.test(pw)) {
-      msgBox.textContent = "Passwords must be 8-20 characters with at least 4 letters and 1 number.";
+      msgBox.textContent = L("WEB_AND_PASSWORDS_MUST_BE_8_20");
       return;
     }
     if (pw.toLowerCase() === lower) {
-      msgBox.textContent = "Password shouldn't match username.";
+      msgBox.textContent = L("WEB_AND_PASSWORD_SHOULDN_T_MATCH_USERNAME");
       return;
     }
     if (!document.querySelector('input[name="q17gen"]:checked')) {
-      msgBox.textContent = "Gender is required.";
+      msgBox.textContent = L("WEB_AND_GENDER_IS_REQUIRED_2");
       return;
     }
     const mailAddr = addr || (emails[0] && emails[0].addr);
@@ -2106,16 +2297,16 @@ function rbxSignup2014(addr, mode = "signup") {
   const year = socYear();
   state.birthYear;
   const field = (label, text) => `<div class="q14lb"><span>${text}</span><em id="${label}"></em></div>`;
-  sTitle.textContent = "ROBLOX";
+  sTitle.textContent = FL_I18N.L("WEB_AND_ROBLOX");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
-  const birthdayRow = `<div class="q14row">${field("k14b", "Birthday")}<select id="k14m"><option value="0">Month</option>${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].map((label, index) => `<option value="${index + 1}">${label}</option>`).join("")}</select><select id="k14d"><option value="0">Day</option>${Array.from(
+  const birthdayRow = `<div class="q14row">${field("k14b", FL_I18N.L("KID_EVENTS_BIRTHDAY"))}<select id="k14m"><option value="0">${FL_I18N.L("WEB_AND_MONTH")}</option>${[FL_I18N.L("SOCIAL_ACCOUNTS_JANUARY"), FL_I18N.L("SOCIAL_ACCOUNTS_FEBRUARY"), FL_I18N.L("SOCIAL_ACCOUNTS_MARCH"), FL_I18N.L("SOCIAL_ACCOUNTS_APRIL"), FL_I18N.L("SOCIAL_ACCOUNTS_MAY"), FL_I18N.L("SOCIAL_ACCOUNTS_JUNE"), FL_I18N.L("SOCIAL_ACCOUNTS_JULY"), FL_I18N.L("SOCIAL_ACCOUNTS_AUGUST"), FL_I18N.L("SOCIAL_ACCOUNTS_SEPTEMBER"), FL_I18N.L("SOCIAL_ACCOUNTS_OCTOBER"), FL_I18N.L("SOCIAL_ACCOUNTS_NOVEMBER"), FL_I18N.L("SOCIAL_ACCOUNTS_DECEMBER")].map((label, index) => `<option value="${index + 1}">${label}</option>`).join("")}</select><select id="k14d"><option value="0">${FL_I18N.L("WEB_AND_DAY")}</option>${Array.from(
     {
       length: 31,
     },
     (label, index) => `<option>${index + 1}</option>`,
-  ).join("")}</select><select id="k14y"><option value="0">Year</option>${Array.from(
+  ).join("")}</select><select id="k14y"><option value="0">${FL_I18N.L("WEB_AND_YEAR")}</option>${Array.from(
     {
       length: 100,
     },
@@ -2124,9 +2315,24 @@ function rbxSignup2014(addr, mode = "signup") {
     .map((label) => `<option>${label}</option>`)
     .join(
       "",
-    )}</select>\n        <div class="q14ds">Enter your birthday for a personalized experience.<br>It will not be given to any third party.</div></div>\n      <div class="q14row">${field("k14g", "Gender")}<div class="q14gd"><label><input type="radio" name="k14gen" value="m">Male</label><label><input type="radio" name="k14gen" value="f">Female</label></div></div>\n      <div class="q14row">${field("k14u", "Username")}<input class="q14in" id="k14n" maxlength="20" autocomplete="off" spellcheck="false"><div class="q14ds">3-20 alphanumeric characters, no spaces</div></div>\n      <div class="q14row">${field("k14p", "Password")}<input class="q14in" id="k14a" type="password" maxlength="20" autocomplete="off"><div class="q14ds">6-20 characters, minimum of 4 letters &amp; 2 numbers</div></div>\n      <div class="q14row">${field("k14c", "Confirm Password")}<input class="q14in" id="k14cf" type="password" maxlength="20" autocomplete="off"></div>\n      <button class="q14btn" id="k14go">Sign Up</button>`;
-  const genderRow = `<div class="q14row">${field("k14le", "")}<input class="q14in" id="k14lu" placeholder="Username" autocomplete="off" spellcheck="false"></div>\n      <div class="q14row"><input class="q14in" id="k14lp" type="password" placeholder="Password" autocomplete="off"></div>\n      <button class="q14btn" id="k14li">Login</button>\n      <div class="q14lf"><a id="k14fg">Forgot your username/password?</a><br>Don't have an account? <a id="k14ts">Sign up</a></div>`;
-  sList.innerHTML = `${RBX14_CSS}<div class="rb14"><img class="q14lg" src="social/roblox/2014-logo.png" alt="ROBLOX">\n      <div class="q14t1">Join millions of builders</div><div class="q14t2">and explore their creations</div>\n      <img class="q14im" src="social/roblox/2014-shot.jpg" alt=""><div class="q14sl">What will you build?</div>\n      <div class="q14bx"><div class="q14tb"><span class="q14tab${mode === "signup" ? " q14on" : ""}" id="k14t1">Sign up</span> <span class="q14tab">|</span> <span class="q14tab${mode === "login" ? " q14on" : ""}" id="k14t2">Login</span></div>\n        ${mode === "signup" ? birthdayRow : genderRow}</div>\n      <div class="q14ft"><p><a>Jobs</a> &nbsp;|&nbsp; <a>Blog</a> &nbsp;|&nbsp; <a>Privacy Policy</a> &nbsp;|&nbsp; <a>Parents</a> &nbsp;|&nbsp; <a>Help</a></p>\n        <div class="q14lgl">ROBLOX, "Online Building Toy", characters, logos, names, and all related indicia are trademarks of <a>ROBLOX Corporation</a>, &copy;2014. Patents pending. ROBLOX is not sponsored, authorized or endorsed by any producer of plastic building bricks, including The LEGO Group, MEGA Brands, and K'Nex, and no resemblance to the products of these companies is intended. Use of this site signifies your acceptance of the <a>Terms and Conditions</a>.</div></div></div>`;
+    )}</select>
+        <div class="q14ds">${FL_I18N.L("WEB_AND_ENTER_YOUR_BIRTHDAY_FOR_A")}<br>${FL_I18N.L("WEB_AND_IT_WILL_NOT_BE_GIVEN")}</div></div>
+      <div class="q14row">${field("k14g", FL_I18N.L("WAR_AND_GENDER_2"))}<div class="q14gd"><label><input type="radio" name="k14gen" value="m">${FL_I18N.L("WAR_AND_MALE")}</label><label><input type="radio" name="k14gen" value="f">${FL_I18N.L("WAR_AND_FEMALE")}</label></div></div>
+      <div class="q14row">${field("k14u", FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME"))}<input class="q14in" id="k14n" maxlength="20" autocomplete="off" spellcheck="false"><div class="q14ds">${FL_I18N.L("WEB_AND_3_20_ALPHANUMERIC_CHARACTERS_NO")}</div></div>
+      <div class="q14row">${field("k14p", FL_I18N.L("BANKING_AND_PASSWORD_2"))}<input class="q14in" id="k14a" type="password" maxlength="20" autocomplete="off"><div class="q14ds">${FL_I18N.L("WEB_AND_6_20_CHARACTERS_MINIMUM_OF")} &amp; 2 numbers</div></div>
+      <div class="q14row">${field("k14c", L("WEB_AND_CONFIRM_PASSWORD"))}<input class="q14in" id="k14cf" type="password" maxlength="20" autocomplete="off"></div>
+      <button class="q14btn" id="k14go">${FL_I18N.L("WEB_AND_SIGN_UP")}</button>`;
+  const genderRow = `<div class="q14row">${field("k14le", "")}<input class="q14in" id="k14lu" placeholder="Username" autocomplete="off" spellcheck="false"></div>
+      <div class="q14row"><input class="q14in" id="k14lp" type="password" placeholder="Password" autocomplete="off"></div>
+      <button class="q14btn" id="k14li">${FL_I18N.L("SOCIAL_ACCOUNTS_LOGIN")}</button>
+      <div class="q14lf"><a id="k14fg">${FL_I18N.L("WEB_AND_FORGOT_YOUR_USERNAME_PASSWORD")}</a><br>${FL_I18N.L("WEB_AND_DON_T_HAVE_AN_ACCOUNT")} <a id="k14ts">${FL_I18N.L("WORK_EVENTS_SIGN_UP")}</a></div>`;
+  sList.innerHTML = `${RBX14_CSS}<div class="rb14"><img class="q14lg" src="social/roblox/2014-logo.png" alt="ROBLOX">
+      <div class="q14t1">${FL_I18N.L("WEB_AND_JOIN_MILLIONS_OF_BUILDERS")}</div><div class="q14t2">${FL_I18N.L("WEB_AND_AND_EXPLORE_THEIR_CREATIONS")}</div>
+      <img class="q14im" src="social/roblox/2014-shot.jpg" alt=""><div class="q14sl">${FL_I18N.L("WEB_AND_WHAT_WILL_YOU_BUILD")}</div>
+      <div class="q14bx"><div class="q14tb"><span class="q14tab${mode === "signup" ? " q14on" : ""}" id="k14t1">${FL_I18N.L("WORK_EVENTS_SIGN_UP")}</span> <span class="q14tab">|</span> <span class="q14tab${mode === "login" ? " q14on" : ""}" id="k14t2">${FL_I18N.L("SOCIAL_ACCOUNTS_LOGIN")}</span></div>
+        ${mode === "signup" ? birthdayRow : genderRow}</div>
+      <div class="q14ft"><p><a>${FL_I18N.L("AVATAR_AND_JOBS")}</a> &nbsp;|&nbsp; <a>${FL_I18N.L("SOCIAL_ACCOUNTS_BLOG")}</a> &nbsp;|&nbsp; <a>${FL_I18N.L("WEB_AND_PRIVACY_POLICY")}</a> &nbsp;|&nbsp; <a>${FL_I18N.L("RELATIONSHIPS_AND_PARENTS")}</a> &nbsp;|&nbsp; <a>${FL_I18N.L("COWORKER_EVENTS_HELP")}</a></p>
+        <div class="q14lgl">${FL_I18N.L("WEB_AND_ROBLOX_ONLINE_BUILDING_TOY_CHARACTERS")} <a>${FL_I18N.L("WEB_AND_ROBLOX_CORPORATION")}</a>, &copy;${FL_I18N.L("WEB_AND_2014_PATENTS_PENDING_ROBLOX_IS")} <a>${FL_I18N.L("WEB_AND_TERMS_AND_CONDITIONS")}</a>.</div></div></div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   byId("k14t1").onclick = () => {
@@ -2155,7 +2361,7 @@ function rbxSignup2014(addr, mode = "signup") {
     };
     byId("k14fg").onclick = () => {
       play("choice");
-      setMsg("k14le", "Check your email to reset your password.", true);
+      setMsg("k14le", L("WEB_AND_CHECK_YOUR_EMAIL_TO_RESET"), true);
     };
     byId("k14li").onclick = () => {
       play("choice");
@@ -2164,7 +2370,7 @@ function rbxSignup2014(addr, mode = "signup") {
         .toLowerCase();
       const pw = byId("k14lp").value;
       if (!user || !pw) {
-        setMsg("k14le", "Please enter your username and password.");
+        setMsg("k14le", L("WEB_AND_PLEASE_ENTER_YOUR_USERNAME_AND"));
         return;
       }
       const found = Object.keys(state.social).find(
@@ -2175,12 +2381,12 @@ function rbxSignup2014(addr, mode = "signup") {
       );
       if (found && pwOf(found) === pw) {
         if (state.social[found].banned) {
-          setMsg("k14le", "This account has been banned.");
+          setMsg("k14le", L("WEB_AND_THIS_ACCOUNT_HAS_BEEN_BANNED"));
         } else {
           openSocialAccount(found);
         }
       } else {
-        setMsg("k14le", "Incorrect username or password.");
+        setMsg("k14le", L("WEB_AND_INCORRECT_USERNAME_OR_PASSWORD"));
       }
     };
     return screen.classList.add("open");
@@ -2189,16 +2395,16 @@ function rbxSignup2014(addr, mode = "signup") {
   const checkBirthday = () =>
     +byId("k14m").value && +byId("k14d").value && +byId("k14y").value
       ? !setMsg("k14b", "OK", true)
-      : setMsg("k14b", "Birthday is required.");
+      : setMsg("k14b", L("WEB_AND_BIRTHDAY_IS_REQUIRED"));
   const checkGender = () =>
     document.querySelector('input[name="k14gen"]:checked')
       ? !setMsg("k14g", "OK", true)
-      : setMsg("k14g", "Gender is required.");
+      : setMsg("k14g", L("WEB_AND_GENDER_IS_REQUIRED_2"));
   const checkName = () => {
     const name = String(byId("k14n").value || "");
     if (/^[A-Za-z0-9]{3,20}$/.test(name)) {
       if (isBadName(name)) {
-        return !setMsg("k14u", "Username not appropriate.") && false;
+        return !setMsg("k14u", L("WEB_AND_USERNAME_NOT_APPROPRIATE")) && false;
       } else if (
         ((candidate) => {
           const owner = npcOwner("roblox", candidate);
@@ -2214,10 +2420,10 @@ function rbxSignup2014(addr, mode = "signup") {
       ) {
         return !setMsg("k14u", "OK", true);
       } else {
-        return !setMsg("k14u", "Already taken.") && false;
+        return !setMsg("k14u", L("WEB_AND_ALREADY_TAKEN")) && false;
       }
     } else {
-      return !setMsg("k14u", "Invalid username.") && false;
+      return !setMsg("k14u", L("WEB_AND_INVALID_USERNAME")) && false;
     }
   };
   const checkPw = () => {
@@ -2225,21 +2431,21 @@ function rbxSignup2014(addr, mode = "signup") {
     const letters = (pw.match(/[A-Za-z]/g) || []).length;
     const digits = (pw.match(/[0-9]/g) || []).length;
     if (pw.length < 6 || pw.length > 20 || letters < 4 || digits < 2 || /\s/.test(pw)) {
-      return !setMsg("k14p", "Invalid password.") && false;
+      return !setMsg("k14p", L("WEB_AND_INVALID_PASSWORD")) && false;
     }
     if (pw.toLowerCase() === String(byId("k14n").value || "").toLowerCase()) {
-      return !setMsg("k14p", "Can't match username.") && false;
+      return !setMsg("k14p", L("WEB_AND_CAN_T_MATCH_USERNAME")) && false;
     }
     const reuse = pwReuse(pw);
     return (
-      !setMsg("k14p", reuse ? `Used on ${reuse} other account${reuse > 1 ? "s" : ""}` : "OK", !reuse) ||
+      !setMsg("k14p", reuse ? L("WEB_AND_USED_ON_OTHER_ACCOUNT", { REUSE: reuse, VALUE: reuse > 1 ? "s" : "" }) : "OK", !reuse) ||
       !!reuse
     );
   };
   const checkConfirm = () =>
     byId("k14cf").value && byId("k14cf").value === byId("k14a").value
       ? !setMsg("k14c", "OK", true)
-      : setMsg("k14c", "Passwords don't match.");
+      : setMsg("k14c", L("WEB_AND_PASSWORDS_DON_T_MATCH"));
   ["k14m", "k14d", "k14y"].forEach((id) => (byId(id).onchange = checkBirthday));
   document.querySelectorAll('input[name="k14gen"]').forEach((btn) => (btn.onclick = checkGender));
   byId("k14n").onblur = checkName;
@@ -2271,15 +2477,23 @@ function rbxSignup2014(addr, mode = "signup") {
 const RBX13_CSS =
   "<style>\n    .rb13{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;min-height:100%;padding:0 0 14px}\n    .rb13 .q13hd{background:#114081;height:38px;display:flex;align-items:center;padding-left:8px}\n    .rb13 .q13hd i{display:block;width:123px;height:38px;background:url(social/roblox/2013-logo.png) 0 0 no-repeat}\n    .rb13 .q13bx{background:#e1e1e1;border:1px solid #bcbcbc;margin:18px auto 0;width:88%;max-width:300px;padding:0 10px 12px;text-align:center;box-sizing:border-box}\n    .rb13 .q13h{font:700 16px Arial,sans-serif;text-transform:uppercase;padding:8px 0 5px}\n    .rb13 .q13r{display:flex;align-items:center;justify-content:center;gap:4px;margin:0 0 10px}\n    .rb13 .q13r label{font:700 11px Arial,sans-serif;color:#000;min-width:62px;text-align:left}\n    .rb13 .q13r input,.rb13 .q13r select{width:60%;height:20px;border:1px solid #bcbcbc;font:12px Arial,sans-serif;padding:0 3px;box-sizing:border-box;background:#fff;color:#000}\n    .rb13 .q13r select.q13s{width:auto;flex:1}\n    .rb13 a.q13l{display:block;font-size:11px;color:#0055b3;text-decoration:none;margin:-6px 0 0 50px;text-align:left;cursor:pointer}\n    .rb13 .q13si{display:block;box-sizing:content-box;margin:9px auto 0;width:88px;height:18px;padding:6px 0;background:url(social/roblox/2013-silver.png) 0 0 repeat-x;border:1px solid #bcbcbc;font:700 16px Arial,sans-serif;color:#000;cursor:pointer;line-height:18px}\n    .rb13 .q13si:active{background-position:0 -30px}\n    .rb13 .q13sep{border-top:1px solid #bdbdbd;margin-top:10px;padding-top:6px}\n    .rb13 .q13fb{display:block;width:170px;height:25px;margin:5px auto;background:url(social/roblox/2013-fb.png) 0 0 no-repeat;cursor:pointer}\n    .rb13 .q13fb:active{background-position:0 -25px}\n    .rb13 .q13nm{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;margin-top:8px}\n    .rb13 .q13su{display:block;width:102px;height:34px;background:url(social/roblox/2013-signup.png) 0 0 no-repeat;cursor:pointer;border:0}\n    .rb13 .q13su:active{background-position:0 -34px}\n    .rb13 .q13pn{display:block;width:215px;height:214px;margin:18px auto 0;background:url(social/roblox/2013-playnow.png) 0 0 no-repeat;cursor:pointer;transform:scale(.72);transform-origin:top center;margin-bottom:-60px}\n    .rb13 .q13pn:active{background-position:0 -214px}\n    .rb13 .q13w{font-size:11px;color:#c00;min-height:13px;margin:4px 0 0}\n    .rb13 .q13gd{display:flex;gap:8px;justify-content:center;margin:0 0 10px}\n    .rb13 .q13gd b{font:700 12px Arial,sans-serif;border:1px solid #bcbcbc;background:#fff;padding:4px 14px;cursor:pointer}\n    .rb13 .q13gd b.q13on{background:#114081;color:#fff;border-color:#114081}\n    .rb13 .q13hr{border-top:1px solid #bdbdbd;margin:16px 12px 0}\n    .rb13 .q13ft{font-size:10px;text-align:center;line-height:1.45;margin:8px 12px 0;color:#000}\n    .rb13 .q13ft b a{color:#0055b3;text-decoration:none}\n  </style>";
 function rbxFoot13() {
-  return '<div class="q13hr"></div><div class="q13ft"><b><a>Privacy Policy</a></b> &nbsp;|&nbsp; <a style="color:#0055b3">Parents</a> &nbsp;|&nbsp; <a style="color:#0055b3">Help</a><br>\n    ROBLOX, "Online Building Toy", characters, logos, names, and all related indicia are trademarks of ROBLOX Corporation, &copy;2013. Patents pending. ROBLOX is not sponsored, authorized or endorsed by any producer of plastic building bricks, including The LEGO Group, MEGA Brands, and K\'Nex, and no resemblance to the products of these companies is intended. Use of this site signifies your acceptance of the Terms and Conditions.</div>';
+  return `<div class="q13hr"></div><div class="q13ft"><b><a>${FL_I18N.L("WEB_AND_PRIVACY_POLICY")}</a></b> &nbsp;|&nbsp; <a style="color:#0055b3">${FL_I18N.L("RELATIONSHIPS_AND_PARENTS")}</a> &nbsp;|&nbsp; <a style="color:#0055b3">${FL_I18N.L("COWORKER_EVENTS_HELP")}</a><br>
+    ${FL_I18N.L("WEB_AND_ROBLOX_ONLINE_BUILDING_TOY_CHARACTERS_2")} &copy;${FL_I18N.L("WEB_AND_2013_PATENTS_PENDING_ROBLOX_IS")}</div>`;
 }
 function rbxLogin2013(addr) {
   const emails = (state.emails || []).filter((email) => !email.hacked);
-  sTitle.textContent = "ROBLOX";
+  sTitle.textContent = FL_I18N.L("WEB_AND_ROBLOX");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
-  sList.innerHTML = `${RBX13_CSS}<div class="rb13"><div class="q13hd"><i></i></div>\n      <div class="q13bx"><div class="q13h">Member Login</div>\n        <div class="q13r"><label>Username:</label><input id="r13u" maxlength="20" autocomplete="off" spellcheck="false"></div>\n        <div class="q13r"><label>Password:</label><input id="r13p" type="password" maxlength="20" autocomplete="off"></div>\n        <a class="q13l" id="r13f">Forget your password?</a>\n        <button class="q13si" id="r13in">Sign In</button><div class="q13w" id="r13w"></div>\n        <div class="q13sep"><i class="q13fb" id="r13fb"></i><div class="q13nm"><span>Not a member?</span><button class="q13su" id="r13su" aria-label="Sign Up"></button></div></div></div>\n      <i class="q13pn" id="r13pn"></i>${rbxFoot13()}</div>`;
+  sList.innerHTML = `${RBX13_CSS}<div class="rb13"><div class="q13hd"><i></i></div>
+      <div class="q13bx"><div class="q13h">${FL_I18N.L("WEB_AND_MEMBER_LOGIN")}</div>
+        <div class="q13r"><label>${FL_I18N.L("WEB_AND_USERNAME")}</label><input id="r13u" maxlength="20" autocomplete="off" spellcheck="false"></div>
+        <div class="q13r"><label>${FL_I18N.L("BANKING_AND_PASSWORD")}</label><input id="r13p" type="password" maxlength="20" autocomplete="off"></div>
+        <a class="q13l" id="r13f">${FL_I18N.L("WEB_AND_FORGET_YOUR_PASSWORD")}</a>
+        <button class="q13si" id="r13in">${FL_I18N.L("WEB_AND_SIGN_IN")}</button><div class="q13w" id="r13w"></div>
+        <div class="q13sep"><i class="q13fb" id="r13fb"></i><div class="q13nm"><span>${FL_I18N.L("WEB_AND_NOT_A_MEMBER")}</span><button class="q13su" id="r13su" aria-label="Sign Up"></button></div></div></div>
+      <i class="q13pn" id="r13pn"></i>${rbxFoot13()}</div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   const msgBox = byId("r13w");
@@ -2292,7 +2506,7 @@ function rbxLogin2013(addr) {
       .toLowerCase();
     const pw = byId("r13p").value;
     if (!user || !pw) {
-      msgBox.textContent = "Please enter your username and password.";
+      msgBox.textContent = L("WEB_AND_PLEASE_ENTER_YOUR_USERNAME_AND");
       return;
     }
     const found = Object.keys(state.social).find(
@@ -2303,17 +2517,17 @@ function rbxLogin2013(addr) {
     );
     if (found && pwOf(found) === pw) {
       if (state.social[found].banned) {
-        msgBox.textContent = "This account has been banned.";
+        msgBox.textContent = L("WEB_AND_THIS_ACCOUNT_HAS_BEEN_BANNED");
       } else {
         openSocialAccount(found);
       }
     } else {
-      msgBox.textContent = "Invalid username or password.";
+      msgBox.textContent = L("WEB_AND_INVALID_USERNAME_OR_PASSWORD");
     }
   };
   byId("r13f").onclick = () => {
     play("choice");
-    msgBox.textContent = "A password reset link was sent to your email.";
+    msgBox.textContent = L("WEB_AND_A_PASSWORD_RESET_LINK_WAS");
   };
   byId("r13su").onclick = byId("r13pn").onclick = () => {
     play("choice");
@@ -2327,7 +2541,7 @@ function rbxLogin2013(addr) {
         socBase(other) === "facebook" && !state.social[other].stranger && !state.social[other].banned,
     );
     if (!found) {
-      msgBox.textContent = "You need a Facebook account to log in with Facebook.";
+      msgBox.textContent = L("WEB_AND_YOU_NEED_A_FACEBOOK_ACCOUNT_2");
       return;
     }
     const oldAccount = state.social[found];
@@ -2372,11 +2586,13 @@ function rbxSignup2013(addr) {
   const year = socYear();
   const birthYear = state.birthYear;
   const handle = cleanHandle(document.getElementById("pname").textContent.replace(/\s+/g, "")) || "user";
-  sTitle.textContent = "ROBLOX";
+  sTitle.textContent = FL_I18N.L("WEB_AND_ROBLOX");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => rbxLogin2013(addr);
-  sList.innerHTML = `${RBX13_CSS}<div class="rb13"><div class="q13hd"><i></i></div>\n      <div class="q13bx"><div class="q13h">Sign Up and Play</div>\n        <div class="q13r"><label>Birthday:</label><select class="q13s" id="r13m">${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].map((label, value) => `<option value="${value}">${label}</option>`).join("")}</select><select class="q13s" id="r13d">${Array.from(
+  sList.innerHTML = `${RBX13_CSS}<div class="rb13"><div class="q13hd"><i></i></div>
+      <div class="q13bx"><div class="q13h">${FL_I18N.L("WEB_AND_SIGN_UP_AND_PLAY")}</div>
+        <div class="q13r"><label>${FL_I18N.L("WEB_AND_BIRTHDAY")}</label><select class="q13s" id="r13m">${[FL_I18N.L("SOCIAL_ACCOUNTS_JANUARY"), FL_I18N.L("SOCIAL_ACCOUNTS_FEBRUARY"), FL_I18N.L("SOCIAL_ACCOUNTS_MARCH"), FL_I18N.L("SOCIAL_ACCOUNTS_APRIL"), FL_I18N.L("SOCIAL_ACCOUNTS_MAY"), FL_I18N.L("SOCIAL_ACCOUNTS_JUNE"), FL_I18N.L("SOCIAL_ACCOUNTS_JULY"), FL_I18N.L("SOCIAL_ACCOUNTS_AUGUST"), FL_I18N.L("SOCIAL_ACCOUNTS_SEPTEMBER"), FL_I18N.L("SOCIAL_ACCOUNTS_OCTOBER"), FL_I18N.L("SOCIAL_ACCOUNTS_NOVEMBER"), FL_I18N.L("SOCIAL_ACCOUNTS_DECEMBER")].map((label, value) => `<option value="${value}">${label}</option>`).join("")}</select><select class="q13s" id="r13d">${Array.from(
     {
       length: 31,
     },
@@ -2390,7 +2606,14 @@ function rbxSignup2013(addr) {
     .map((value) => `<option${value === birthYear ? " selected" : ""}>${value}</option>`)
     .join(
       "",
-    )}</select></div>\n        <div class="q13gd"><b id="r13gm" class="${PG() === "m" ? "q13on" : ""}">Boy</b><b id="r13gf" class="${PG() === "f" ? "q13on" : ""}">Girl</b></div>\n        <div class="q13r"><label>Username:</label><input id="r13n" maxlength="20" autocomplete="off" spellcheck="false" value="${escAttr(handle.slice(0, 20))}"></div>\n        <div class="q13r"><label>Password:</label><input id="r13a" type="password" maxlength="20" autocomplete="off"></div>\n        <div class="q13r"><label>Confirm:</label><input id="r13c" type="password" maxlength="20" autocomplete="off"></div>\n        <div class="q13r"><label>E-mail:</label><select id="r13e">${emails.map((mailAddr) => `<option${mailAddr.addr === addr ? " selected" : ""}>${escAttr(mailAddr.addr)}</option>`).join("")}</select></div>\n        <div class="q13w" id="r13sw"></div>\n        <i class="q13su" id="r13go" style="margin:6px auto 0"></i></div>${rbxFoot13()}</div>`;
+    )}</select></div>
+        <div class="q13gd"><b id="r13gm" class="${PG() === "m" ? "q13on" : ""}">${FL_I18N.L("RELATIONSHIPS_AND_BOY")}</b><b id="r13gf" class="${PG() === "f" ? "q13on" : ""}">${FL_I18N.L("RELATIONSHIPS_AND_GIRL")}</b></div>
+        <div class="q13r"><label>${FL_I18N.L("WEB_AND_USERNAME")}</label><input id="r13n" maxlength="20" autocomplete="off" spellcheck="false" value="${escAttr(handle.slice(0, 20))}"></div>
+        <div class="q13r"><label>${FL_I18N.L("BANKING_AND_PASSWORD")}</label><input id="r13a" type="password" maxlength="20" autocomplete="off"></div>
+        <div class="q13r"><label>${FL_I18N.L("WEB_AND_CONFIRM")}</label><input id="r13c" type="password" maxlength="20" autocomplete="off"></div>
+        <div class="q13r"><label>E-mail:</label><select id="r13e">${emails.map((mailAddr) => `<option${mailAddr.addr === addr ? " selected" : ""}>${escAttr(mailAddr.addr)}</option>`).join("")}</select></div>
+        <div class="q13w" id="r13sw"></div>
+        <i class="q13su" id="r13go" style="margin:6px auto 0"></i></div>${rbxFoot13()}</div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   const msgBox = byId("r13sw");
@@ -2409,7 +2632,7 @@ function rbxSignup2013(addr) {
     const pw = byId("r13a").value;
     const reuseMsg = pw && pwReuse(pw);
     msgBox.textContent = reuseMsg
-      ? `You already use this password on ${reuseMsg} other account${reuseMsg > 1 ? "s" : ""}.`
+      ? L("WEB_AND_YOU_ALREADY_USE_THIS_PASSWORD", { REUSE_MSG: reuseMsg, VALUE: reuseMsg > 1 ? "s" : "" })
       : "";
   };
   byId("r13go").onclick = () => {
@@ -2423,11 +2646,11 @@ function rbxSignup2013(addr) {
     const confirm = byId("r13c").value;
     const email = byId("r13e").value;
     if (name.length < 3) {
-      msgBox.textContent = "Username must be 3-20 characters.";
+      msgBox.textContent = L("WEB_AND_USERNAME_MUST_BE_3_20");
       return;
     }
     if (isBadName(byId("r13n").value) || isBadName(name)) {
-      msgBox.textContent = "That username is not appropriate for ROBLOX.";
+      msgBox.textContent = L("WEB_AND_THAT_USERNAME_IS_NOT_APPROPRIATE");
       return;
     }
     const found = npcOwner("roblox", name);
@@ -2438,19 +2661,19 @@ function rbxSignup2013(addr) {
           socBase(other) === "roblox" && String(state.social[other].handle || "").toLowerCase() === name,
       )
     ) {
-      msgBox.textContent = "This username is already in use.";
+      msgBox.textContent = L("WEB_AND_THIS_USERNAME_IS_ALREADY_IN");
       return;
     }
     if (pw.length < 4 || /\s/.test(pw)) {
-      msgBox.textContent = "Password must be at least 4 characters with no spaces.";
+      msgBox.textContent = L("WEB_AND_PASSWORD_MUST_BE_AT_LEAST_2");
       return;
     }
     if (pw !== confirm) {
-      msgBox.textContent = "Passwords do not match.";
+      msgBox.textContent = L("WEB_AND_PASSWORDS_DO_NOT_MATCH_2");
       return;
     }
     if (!email) {
-      msgBox.textContent = "You need an e-mail address to sign up.";
+      msgBox.textContent = L("WEB_AND_YOU_NEED_AN_E_MAIL_3");
       return;
     }
     const key = rbxNewKey();
@@ -2471,11 +2694,25 @@ function rbxSignup2013(addr) {
 const RBX06H_CSS =
   "<style>\n    .rh06{background:#fff;color:#000;font:12px Verdana,Arial,Helvetica,sans-serif;min-height:100%;padding:0 6px 12px}\n    .rh06 *{font-family:Verdana,Arial,Helvetica,sans-serif}\n    .rh06 .r6hd{border:1px solid #000;border-bottom:0;background:#4682b4;padding:8px;display:flex;justify-content:space-between;align-items:flex-end}\n    .rh06 .r6hd a{font-size:12px;font-weight:700;color:#fff;text-decoration:none;cursor:pointer}\n    .rh06 .r6mn{border:1px solid #000;background:#b0c4de;text-align:center;padding:0 4px;line-height:2em}\n    .rh06 .r6mn a{color:#fff;font-size:15px;text-decoration:none;cursor:pointer}\n    .rh06 .r6mn span{color:#fff;font-size:15px}\n    .rh06 .r6t{font-size:18px;margin:14px 0 10px;text-align:center}\n    .rh06 p{font-size:12px;text-align:center;margin:0 0 12px;line-height:1.3}\n    .rh06 a.r6lk{color:#00e;text-decoration:underline;cursor:pointer}\n    .rh06 .r6lg{border:1px solid #4682b4;padding:8px 6px;margin:6px 8px 14px}\n    .rh06 .r6lg table{width:100%;border-collapse:separate;border-spacing:4px}\n    .rh06 .r6lg td{font-size:12px;vertical-align:middle}\n    .rh06 .r6lg input[type=text],.rh06 .r6lg input[type=password]{width:100%;height:20px;border:1px solid #7f9db9;font:12px Verdana,sans-serif;padding:1px 3px;box-sizing:border-box;background:#fff;color:#000}\n    .rh06 .r6bt{text-align:center;margin:12px 0 10px}\n    .rh06 .r6bt button{font:12px Verdana,sans-serif;color:#000;background:#ece9d8;border:1px solid #707070;border-radius:3px;padding:3px 8px;margin:0 2px;cursor:pointer}\n    .rh06 .r6w{color:#c00;font-size:11px;text-align:center;min-height:13px}\n    .rh06 .r6rs{text-align:center}\n    .rh06 .r6bx{background:#b0c4de;padding:8px;margin:0 0 12px}\n    .rh06 .r6bx .r6t{margin:4px 0 10px}\n    .rh06 .r6pp{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 4px;text-align:center;margin-bottom:12px}\n    .rh06 .r6pp a{color:#00e;text-decoration:none;font-size:12px;cursor:pointer}\n    .rh06 .r6ra{text-align:right}\n    .rh06 .r6cp{text-align:center;margin:0 0 14px}\n    .rh06 .r6cp img{width:88%;max-width:300px;height:auto;border:0}\n    .rh06 .r6rv{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;justify-items:center;margin-bottom:10px}\n    .rh06 .r6rv img{width:120px;height:70px;border:0}\n    .rh06 hr{margin:12px 0 6px}\n    .rh06 .r6lgl{font-size:9px;text-align:center;line-height:1.5}\n    .rh06 .r6lgl a{font-size:9px;color:#00e;text-decoration:underline;cursor:pointer}\n  </style>";
 function rbxHome2006(key) {
-  sTitle.textContent = "ROBLOX";
+  sTitle.textContent = FL_I18N.L("WEB_AND_ROBLOX");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
-  sList.innerHTML = `${RBX06H_CSS}<div class="rh06"><div class="r6hd"><a>ROBLOX.com (Alpha-test)</a><a id="r6hs">Sign Up</a></div>\n      <div class="r6mn"><a>Home</a><span>&nbsp;|&nbsp;</span><a>Browse</a><span>&nbsp;|&nbsp;</span><a>Multiplayer</a><span>&nbsp;|&nbsp;</span><a>Forum</a><span>&nbsp;|&nbsp;</span><a>Info</a></div>\n      <div class="r6t">Welcome to ROBLOX!</div>\n      <p>To get started, simply choose a character and visit somebody's Place. When you visit your own place, changes that you make are permanent. Changes to someone elses place are not permanent.</p>\n      <p>Consult the <a class="r6lk">developer section</a> in the coming days to learn how to create complex Places, how to create and publish Things, and how to work offline.</p>\n      <p>Please enter feedback and bugs in the <a class="r6lk">forums</a>. Thank you from the ROBLOX team.</p>\n      <div class="r6lg"><table><tr><td>Username or E-mail:</td><td><input type="text" id="r6u" autocomplete="off" spellcheck="false"></td></tr>\n        <tr><td>Password:</td><td><input type="password" id="r6p" autocomplete="off"></td></tr></table>\n        <div class="r6bt"><button id="r6in">Log In</button> <button id="r6su">Sign Up!</button></div><div class="r6w" id="r6w"></div>\n        <div class="r6rs"><a class="r6lk" id="r6rs">Reset password</a></div></div>\n      <div class="r6bx"><div class="r6t">Newest&nbsp;People</div><div class="r6pp">${["robbie", "robish", "calebmei", "lurcher", "lassabe", "mitiguy", "pcgt", "samsmart25", "MattDusek"].map((label) => `<a>${label}</a>`).join("")}</div><div class="r6ra"><a class="r6lk">Browse All People</a></div></div>\n      <div class="r6t">Cool Place</div><div class="r6cp"><img src="social/roblox/2006-place.jpg" alt="Flayra's Place" title="Flayra's Place"></div>\n      <div class="r6bx"><div class="r6t">Recently Visited Places</div><div class="r6rv">${["robbie's Place", "lurcher's Place", "pcgt's Place", "robish's Place"].map((label) => `<img src="social/roblox/2006-place.jpg" alt="${label}" title="${label}">`).join("")}</div><div class="r6ra"><a class="r6lk">Browse All Places</a></div></div>\n      <hr><div class="r6lgl">ROBLOX, "Online Building Toy", characters, logos, names and all related indicia are trademarks of <a>ROBLOX Corporation</a>, 2006 . Patents pending.<br>\n        <a>Privacy Policy</a>&nbsp;| <a>Contact Us</a>&nbsp;| <a>About Us</a><br>Use of this site signifies your acceptance of the <a>Terms and Conditions</a></div></div>`;
+  sList.innerHTML = `${RBX06H_CSS}<div class="rh06"><div class="r6hd"><a>${FL_I18N.L("WEB_AND_ROBLOX_COM_ALPHA_TEST")}</a><a id="r6hs">${FL_I18N.L("WEB_AND_SIGN_UP")}</a></div>
+      <div class="r6mn"><a>${FL_I18N.L("SPEND_EVENTS_HOME")}</a><span>&nbsp;|&nbsp;</span><a>${FL_I18N.L("WEB_AND_BROWSE")}</a><span>&nbsp;|&nbsp;</span><a>${FL_I18N.L("WEB_AND_MULTIPLAYER")}</a><span>&nbsp;|&nbsp;</span><a>${FL_I18N.L("WEB_AND_FORUM")}</a><span>&nbsp;|&nbsp;</span><a>${FL_I18N.L("WEB_AND_INFO")}</a></div>
+      <div class="r6t">${FL_I18N.L("EMAIL_POOL_WELCOME_TO_ROBLOX")}</div>
+      <p>${FL_I18N.L("WEB_AND_TO_GET_STARTED_SIMPLY_CHOOSE")}</p>
+      <p>${FL_I18N.L("WEB_AND_CONSULT_THE")} <a class="r6lk">${FL_I18N.L("WEB_AND_DEVELOPER_SECTION")}</a> ${FL_I18N.L("WEB_AND_IN_THE_COMING_DAYS_TO")}</p>
+      <p>${FL_I18N.L("WEB_AND_PLEASE_ENTER_FEEDBACK_AND_BUGS")} <a class="r6lk">forums</a>${FL_I18N.L("WEB_AND_THANK_YOU_FROM_THE_ROBLOX")}</p>
+      <div class="r6lg"><table><tr><td>${FL_I18N.L("WEB_AND_USERNAME_OR_E_MAIL")}</td><td><input type="text" id="r6u" autocomplete="off" spellcheck="false"></td></tr>
+        <tr><td>${FL_I18N.L("BANKING_AND_PASSWORD")}</td><td><input type="password" id="r6p" autocomplete="off"></td></tr></table>
+        <div class="r6bt"><button id="r6in">${FL_I18N.L("WEB_AND_LOG_IN")}</button> <button id="r6su">${FL_I18N.L("WEB_AND_SIGN_UP_2")}</button></div><div class="r6w" id="r6w"></div>
+        <div class="r6rs"><a class="r6lk" id="r6rs">${FL_I18N.L("WEB_AND_RESET_PASSWORD")}</a></div></div>
+      <div class="r6bx"><div class="r6t">${FL_I18N.L("WEB_AND_NEWEST")}&nbsp;${FL_I18N.L("WEB_AND_PEOPLE")}</div><div class="r6pp">${["robbie", "robish", "calebmei", "lurcher", "lassabe", "mitiguy", "pcgt", "samsmart25", "MattDusek"].map((label) => `<a>${label}</a>`).join("")}</div><div class="r6ra"><a class="r6lk">${FL_I18N.L("WEB_AND_BROWSE_ALL_PEOPLE")}</a></div></div>
+      <div class="r6t">${FL_I18N.L("WEB_AND_COOL_PLACE")}</div><div class="r6cp"><img src="social/roblox/2006-place.jpg" alt="Flayra's Place" title="Flayra's Place"></div>
+      <div class="r6bx"><div class="r6t">${FL_I18N.L("WEB_AND_RECENTLY_VISITED_PLACES")}</div><div class="r6rv">${[L("WEB_AND_ROBBIE_S_PLACE"), L("WEB_AND_LURCHER_S_PLACE"), L("WEB_AND_PCGT_S_PLACE"), L("WEB_AND_ROBISH_S_PLACE")].map((label) => `<img src="social/roblox/2006-place.jpg" alt="${label}" title="${label}">`).join("")}</div><div class="r6ra"><a class="r6lk">${FL_I18N.L("WEB_AND_BROWSE_ALL_PLACES")}</a></div></div>
+      <hr><div class="r6lgl">${FL_I18N.L("WEB_AND_ROBLOX_ONLINE_BUILDING_TOY_CHARACTERS_3")} <a>${FL_I18N.L("WEB_AND_ROBLOX_CORPORATION")}</a>${FL_I18N.L("WEB_AND_2006_PATENTS_PENDING")}<br>
+        <a>${FL_I18N.L("WEB_AND_PRIVACY_POLICY")}</a>&nbsp;| <a>${FL_I18N.L("WEB_AND_CONTACT_US")}</a>&nbsp;| <a>${FL_I18N.L("WEB_AND_ABOUT_US")}</a><br>${FL_I18N.L("WEB_AND_USE_OF_THIS_SITE_SIGNIFIES")} <a>${FL_I18N.L("WEB_AND_TERMS_AND_CONDITIONS")}</a></div></div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   const msgBox = byId("r6w");
@@ -2488,7 +2725,7 @@ function rbxHome2006(key) {
       .toLowerCase();
     const pw = byId("r6p").value;
     if (!user || !pw) {
-      msgBox.textContent = "Please enter your username and password.";
+      msgBox.textContent = L("WEB_AND_PLEASE_ENTER_YOUR_USERNAME_AND");
       return;
     }
     const found = Object.keys(state.social).find(
@@ -2500,12 +2737,12 @@ function rbxHome2006(key) {
     );
     if (found && pwOf(found) === pw) {
       if (state.social[found].banned) {
-        msgBox.textContent = "This account has been banned.";
+        msgBox.textContent = L("WEB_AND_THIS_ACCOUNT_HAS_BEEN_BANNED");
       } else {
         openSocialAccount(found);
       }
     } else {
-      msgBox.textContent = "Your login attempt was not successful. Please try again.";
+      msgBox.textContent = L("WEB_AND_YOUR_LOGIN_ATTEMPT_WAS_NOT");
     }
   };
   byId("r6su").onclick = byId("r6hs").onclick = () => {
@@ -2516,19 +2753,34 @@ function rbxHome2006(key) {
     play("choice");
     const email = String(byId("r6u").value || "").trim();
     msgBox.textContent = email
-      ? `An email with instructions has been sent to ${email}`
-      : "Enter your username or e-mail first.";
+      ? L("WEB_AND_AN_EMAIL_WITH_INSTRUCTIONS_HAS", { EMAIL: email })
+      : L("WEB_AND_ENTER_YOUR_USERNAME_OR_E");
   };
   screen.classList.add("open");
 }
 function rbxSignup2006(addr, mode) {
   const emails = (state.emails || []).filter((email) => !email.hacked);
-  sTitle.textContent = "ROBLOX";
+  sTitle.textContent = FL_I18N.L("WEB_AND_ROBLOX");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => rbxHome2006(addr);
   const handle = cleanHandle(document.getElementById("pname").textContent.replace(/\s+/g, "")) || "user";
-  sList.innerHTML = `${RBX06_CSS}<div class="rb06"><img class="bn" src="social/roblox/signup2006-banner.png" alt="ROBLOX"><div class="pg">\n      <h3>Download and Play - Step 1 of 2</h3>\n      <h4>Choose a name for you ROBLOX character</h4>\n      <div class="f">Character name: <input id="r6n" maxlength="20" autocomplete="off" spellcheck="false" value="${escAttr(handle.slice(0, 20))}"></div>\n      <div class="hint">Use 2-20 characters: A-Z, a-z, 0-9</div><div class="warn" id="r6nw"></div>\n      <h4>Choose your ROBLOX password</h4>\n      <div class="f">Password: <input id="r6p" type="password" maxlength="10" autocomplete="off"></div>\n      <div class="f">Confirm password: <input id="r6c" type="password" maxlength="10" autocomplete="off"></div>\n      <div class="hint">4-10 characters, no spaces</div><div class="warn" id="r6pw"></div>\n      <h4>E-mail Address</h4>\n      <div class="f"><select id="r6e">${emails.map((mailAddr) => `<option${mailAddr.addr === addr ? " selected" : ""}>${escAttr(mailAddr.addr)}</option>`).join("")}</select></div>\n      <div class="hint">This will allow you to recover a lost password</div>\n      <button class="reg" id="r6go">Register</button></div>\n      <div class="side"><b>Already Registerd?</b>If you have already registered your character but you still need to download the installer, go directly to <a>download</a>.<br><br>\n        ROBLOX will not share your email address with 3rd parties. See our <a>Privacy Policy</a> for details.</div>\n      <div class="ft">ROBLOX, "Online Building Toy", characters, logos, names, and all related indicia are trademarks of ROBLOX Corporation, 2006. Patents pending.</div></div>`;
+  sList.innerHTML = `${RBX06_CSS}<div class="rb06"><img class="bn" src="social/roblox/signup2006-banner.png" alt="ROBLOX"><div class="pg">
+      <h3>${FL_I18N.L("WEB_AND_DOWNLOAD_AND_PLAY_STEP_1")}</h3>
+      <h4>${FL_I18N.L("WEB_AND_CHOOSE_A_NAME_FOR_YOU")}</h4>
+      <div class="f">${FL_I18N.L("WEB_AND_CHARACTER_NAME")} <input id="r6n" maxlength="20" autocomplete="off" spellcheck="false" value="${escAttr(handle.slice(0, 20))}"></div>
+      <div class="hint">${FL_I18N.L("WEB_AND_USE_2_20_CHARACTERS_A")}</div><div class="warn" id="r6nw"></div>
+      <h4>${FL_I18N.L("WEB_AND_CHOOSE_YOUR_ROBLOX_PASSWORD")}</h4>
+      <div class="f">${FL_I18N.L("BANKING_AND_PASSWORD")} <input id="r6p" type="password" maxlength="10" autocomplete="off"></div>
+      <div class="f">${FL_I18N.L("WEB_AND_CONFIRM_PASSWORD_3")} <input id="r6c" type="password" maxlength="10" autocomplete="off"></div>
+      <div class="hint">${FL_I18N.L("WEB_AND_4_10_CHARACTERS_NO_SPACES")}</div><div class="warn" id="r6pw"></div>
+      <h4>${FL_I18N.L("WEB_AND_E_MAIL_ADDRESS_2")}</h4>
+      <div class="f"><select id="r6e">${emails.map((mailAddr) => `<option${mailAddr.addr === addr ? " selected" : ""}>${escAttr(mailAddr.addr)}</option>`).join("")}</select></div>
+      <div class="hint">${FL_I18N.L("WEB_AND_THIS_WILL_ALLOW_YOU_TO")}</div>
+      <button class="reg" id="r6go">${FL_I18N.L("SOCIAL_ACCOUNTS_REGISTER")}</button></div>
+      <div class="side"><b>${FL_I18N.L("WEB_AND_ALREADY_REGISTERD")}</b>${FL_I18N.L("WEB_AND_IF_YOU_HAVE_ALREADY_REGISTERED")} <a>download</a>.<br><br>
+        ${FL_I18N.L("WEB_AND_ROBLOX_WILL_NOT_SHARE_YOUR")} <a>${FL_I18N.L("WEB_AND_PRIVACY_POLICY")}</a> ${FL_I18N.L("WEB_AND_FOR_DETAILS")}</div>
+      <div class="ft">${FL_I18N.L("WEB_AND_ROBLOX_ONLINE_BUILDING_TOY_CHARACTERS_4")}</div></div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   const nameMsg = byId("r6nw");
@@ -2537,7 +2789,7 @@ function rbxSignup2006(addr, mode) {
     const pw = byId("r6p").value;
     const reuseMsg = pw && pwReuse(pw);
     pwMsg.textContent = reuseMsg
-      ? `You already use this password on ${reuseMsg} other account${reuseMsg > 1 ? "s" : ""}.`
+      ? L("WEB_AND_YOU_ALREADY_USE_THIS_PASSWORD", { REUSE_MSG: reuseMsg, VALUE: reuseMsg > 1 ? "s" : "" })
       : "";
   };
   pwAutofill(byId("r6p"), [byId("r6p"), byId("r6c")], 10);
@@ -2553,13 +2805,13 @@ function rbxSignup2006(addr, mode) {
     const confirm = byId("r6c").value;
     const email = byId("r6e").value;
     if (isBadName(byId("r6n").value) || isBadName(chosenName)) {
-      byId("r6nw").textContent = "That name is not allowed.";
+      byId("r6nw").textContent = L("WEB_AND_THAT_NAME_IS_NOT_ALLOWED");
       return;
     }
     nameMsg.textContent = "";
     pwMsg.textContent = "";
     if (chosenName.length < 2) {
-      nameMsg.textContent = "Character name must be at least 2 characters.";
+      nameMsg.textContent = L("WEB_AND_CHARACTER_NAME_MUST_BE_AT");
       return;
     }
     const found = npcOwner("roblox", chosenName);
@@ -2571,15 +2823,15 @@ function rbxSignup2006(addr, mode) {
           String(state.social[other].handle || "").toLowerCase() === chosenName,
       )
     ) {
-      nameMsg.textContent = "That name is already taken.";
+      nameMsg.textContent = L("WEB_AND_THAT_NAME_IS_ALREADY_TAKEN");
       return;
     }
     if (pw.length < 4 || /\s/.test(pw)) {
-      pwMsg.textContent = "Password must be 4-10 characters with no spaces.";
+      pwMsg.textContent = L("WEB_AND_PASSWORD_MUST_BE_4_10");
       return;
     }
     if (pw !== confirm) {
-      pwMsg.textContent = "Passwords do not match.";
+      pwMsg.textContent = L("WEB_AND_PASSWORDS_DO_NOT_MATCH_2");
       return;
     }
     const key = rbxNewKey();
@@ -2602,12 +2854,22 @@ const RBX10_CSS =
 function rbxSignup2010(addr, mode) {
   const emails = (state.emails || []).filter((email) => !email.hacked);
   const year = socYear();
-  sTitle.textContent = "ROBLOX";
+  sTitle.textContent = FL_I18N.L("WEB_AND_ROBLOX");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
   const handle = cleanHandle(document.getElementById("pname").textContent.replace(/\s+/g, "")) || "user";
-  sList.innerHTML = `${RBX10_CSS}<div class="rb10"><img class="bn" src="social/roblox/signup2010-banner.png" alt="ROBLOX"><div class="pn"><div class="in">\n      <div class="rg"><h3>Register</h3>\n        <label>Username:</label><input id="r10n" maxlength="20" autocomplete="off" spellcheck="false" value="${escAttr(handle.slice(0, 20))}">\n        <label>Password:</label><input id="r10p" type="password" maxlength="20" autocomplete="off">\n        <label>E-mail:</label><select id="r10e">${emails.map((mailAddr) => `<option${mailAddr.addr === addr ? " selected" : ""}>${escAttr(mailAddr.addr)}</option>`).join("")}</select>\n        <div class="warn" id="r10w"></div>\n        <button class="bt" id="r10go">Register</button>\n        <img class="fb" id="r10fb" src="social/roblox/fb-signin.png" alt="Sign in with Facebook"></div>\n      <div class="pl"><div>Play<br>Now</div></div></div></div>\n      <div class="ft"><b>Privacy Policy | Parents | Help</b><br>ROBLOX, "Online Building Toy", characters, logos, names, and all related indicia are trademarks of ROBLOX Corporation, &copy;${year}. Patents pending.<br>\n        Use of this site signifies your acceptance of the Terms and Conditions.</div></div>`;
+  sList.innerHTML = `${RBX10_CSS}<div class="rb10"><img class="bn" src="social/roblox/signup2010-banner.png" alt="ROBLOX"><div class="pn"><div class="in">
+      <div class="rg"><h3>${FL_I18N.L("SOCIAL_ACCOUNTS_REGISTER")}</h3>
+        <label>${FL_I18N.L("WEB_AND_USERNAME")}</label><input id="r10n" maxlength="20" autocomplete="off" spellcheck="false" value="${escAttr(handle.slice(0, 20))}">
+        <label>${FL_I18N.L("BANKING_AND_PASSWORD")}</label><input id="r10p" type="password" maxlength="20" autocomplete="off">
+        <label>E-mail:</label><select id="r10e">${emails.map((mailAddr) => `<option${mailAddr.addr === addr ? " selected" : ""}>${escAttr(mailAddr.addr)}</option>`).join("")}</select>
+        <div class="warn" id="r10w"></div>
+        <button class="bt" id="r10go">${FL_I18N.L("SOCIAL_ACCOUNTS_REGISTER")}</button>
+        <img class="fb" id="r10fb" src="social/roblox/fb-signin.png" alt="Sign in with Facebook"></div>
+      <div class="pl"><div>${FL_I18N.L("KID_EVENTS_PLAY")}<br>${FL_I18N.L("WEB_AND_NOW")}</div></div></div></div>
+      <div class="ft"><b>${FL_I18N.L("WEB_AND_PRIVACY_POLICY_PARENTS_HELP")}</b><br>${FL_I18N.L("WEB_AND_ROBLOX_ONLINE_BUILDING_TOY_CHARACTERS_2")} &copy;${FL_I18N.L("WEB_AND_PATENTS_PENDING", { YEAR: year })}<br>
+        ${FL_I18N.L("WEB_AND_USE_OF_THIS_SITE_SIGNIFIES_2")}</div></div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   const msgBox = byId("r10w");
@@ -2647,17 +2909,17 @@ function rbxSignup2010(addr, mode) {
     const pw = byId("r10p").value;
     const email = byId("r10e").value;
     if (chosenName.length < 3) {
-      msgBox.textContent = "Username must be at least 3 characters.";
+      msgBox.textContent = L("WEB_AND_USERNAME_MUST_BE_AT_LEAST");
     } else if (isBadName(byId("r10n").value) || isBadName(chosenName)) {
-      msgBox.textContent = "That username is not allowed.";
+      msgBox.textContent = L("WEB_AND_THAT_USERNAME_IS_NOT_ALLOWED");
     } else if (findOwner(chosenName)) {
       if (pw.length < 4) {
-        msgBox.textContent = "Password must be at least 4 characters.";
+        msgBox.textContent = L("WEB_AND_PASSWORD_MUST_BE_AT_LEAST_3");
       } else {
         signupWith(chosenName, email, pw);
       }
     } else {
-      msgBox.textContent = "That username is already taken.";
+      msgBox.textContent = L("WEB_AND_THAT_USERNAME_IS_ALREADY_TAKEN");
     }
   };
   byId("r10fb").onclick = () => {
@@ -2668,7 +2930,7 @@ function rbxSignup2010(addr, mode) {
         socBase(other) === "facebook" && !state.social[other].stranger && !state.social[other].banned,
     );
     if (!found) {
-      msgBox.textContent = "You need a Facebook account to sign in with Facebook.";
+      msgBox.textContent = L("WEB_AND_YOU_NEED_A_FACEBOOK_ACCOUNT");
       return;
     }
     const email = state.social[found].email || addr || (emails[0] && emails[0].addr);
@@ -2691,7 +2953,13 @@ function handleCard(key, message, prefill, callback) {
   const base = socBase(key);
   const minLen = SOC_MINLEN[base] || 1;
   setTimeout(() => {
-    ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">Social</div>\n        <h4><img src="${socIcon(base)}" alt=""><span>Username</span></h4>\n        <div class="lead">Pick a username for your new ${message} account (${minLen}-15 letters, numbers, dots or underscores).</div>\n        <label class="hr-lab">Username:</label><div class="hr-sel txt" style="display:flex;align-items:center"><input id="socName" maxlength="15" autocomplete="off" spellcheck="false"\n          style="flex:1;min-width:0;height:40px;border:none;background:transparent;font:inherit;font-size:17px;padding:0 4px 0 10px" value="${escAttr(prefill)}">\n          <button id="socRand" aria-label="Random username" style="flex:none;width:32px;height:32px;margin-right:6px;border:none;padding:0;cursor:pointer;background:url(newlife/randomize.png) center/contain no-repeat"></button></div>\n        <button class="jm-apply ev-btn" id="socGo">Use this username</button>`;
+    ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("MONEY_AND_SOCIAL")}</div>
+        <h4><img src="${socIcon(base)}" alt=""><span>${FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME")}</span></h4>
+        <div class="lead">${FL_I18N.L("WEB_AND_PICK_A_USERNAME_FOR_YOUR", { MESSAGE: message, MIN_LEN: minLen })}</div>
+        <label class="hr-lab">${FL_I18N.L("WEB_AND_USERNAME")}</label><div class="hr-sel txt" style="display:flex;align-items:center"><input id="socName" maxlength="15" autocomplete="off" spellcheck="false"
+          style="flex:1;min-width:0;height:40px;border:none;background:transparent;font:inherit;font-size:17px;padding:0 4px 0 10px" value="${escAttr(prefill)}">
+          <button id="socRand" aria-label="Random username" style="flex:none;width:32px;height:32px;margin-right:6px;border:none;padding:0;cursor:pointer;background:url(newlife/randomize.png) center/contain no-repeat"></button></div>
+        <button class="jm-apply ev-btn" id="socGo">${FL_I18N.L("WEB_AND_USE_THIS_USERNAME")}</button>`;
     ev.style.overflow = "visible";
     const close = () => {
       evWrap.classList.remove("open");
@@ -2727,12 +2995,12 @@ function handleCard(key, message, prefill, callback) {
       close();
       const retry = () => handleCard(key, message, handle || prefill, callback);
       if (isBadName(nameInput.value) || isBadName(handle)) {
-        return notice("Not allowed", `${message} doesn't allow that username.`, retry, true);
+        return notice(L("BANKING_AND_NOT_ALLOWED"), L("WEB_AND_DOESN_T_ALLOW_THAT_USERNAME", { MESSAGE: message }), retry, true);
       }
       if (handle.length < minLen) {
         return notice(
-          "Too short",
-          `${message} usernames need at least ${minLen} character${minLen > 1 ? "s" : ""}.`,
+          L("BANKING_AND_TOO_SHORT"),
+          L("WEB_AND_USERNAMES_NEED_AT_LEAST_CHARACTER", { MESSAGE: message, MIN_LEN: minLen, VALUE: minLen > 1 ? "s" : "" }),
           retry,
           true,
         );
@@ -2743,7 +3011,7 @@ function handleCard(key, message, prefill, callback) {
           socBase(other) === base && String(state.social[other].handle || "").toLowerCase() === handle,
       );
       if ((owner && !owner.sold) || taken) {
-        return notice("Taken", `Someone already has @${handle} on ${message}.`, retry, true);
+        return notice(FL_I18N.L("BANKING_AND_TAKEN"), L("WEB_AND_SOMEONE_ALREADY_HAS_ON", { HANDLE: handle, MESSAGE: message }), retry, true);
       }
       callback(handle);
     };

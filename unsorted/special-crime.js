@@ -11,38 +11,38 @@
           const e = state.cash || 0;
           if (e < localPrice(500))
             return notice(
-              "Money Laundering",
-              "You need a pile of cash to launder. You barely have enough for lunch.",
+              L("CRIME_AND_MONEY_LAUNDERING"),
+              L("SPECIAL_CRIME_YOU_NEED_A_PILE_OF"),
               null,
               !0,
             );
           const t = [
-            ["Run it through a car wash", 0.1, 0.12],
-            ["Cash out casino chips", 0.15, 0.18],
-            ["Set up a shell company", 0.2, 0.07],
-            ["Buy and flip real estate", 0.12, 0.1],
-            ...(state.birthYear + state.age >= 2013 ? [["Use a crypto mixer", 0.08, 0.15]] : []),
+            [L("SPECIAL_CRIME_RUN_IT_THROUGH_A_CAR"), 0.1, 0.12],
+            [L("SPECIAL_CRIME_CASH_OUT_CASINO_CHIPS"), 0.15, 0.18],
+            [L("SPECIAL_CRIME_SET_UP_A_SHELL_COMPANY"), 0.2, 0.07],
+            [L("SPECIAL_CRIME_BUY_AND_FLIP_REAL_ESTATE"), 0.12, 0.1],
+            ...(state.birthYear + state.age >= 2013 ? [[L("SPECIAL_CRIME_USE_A_CRYPTO_MIXER"), 0.08, 0.15]] : []),
           ];
           jCard({
-            tag: "Crime",
+            tag: FL_I18N.L("SETUP_AND_CRIME"),
             iconSrc: "crime/launder.png",
-            title: "Money Laundering",
+            title: L("CRIME_AND_MONEY_LAUNDERING"),
             close: !0,
-            lead: `You have ${usd(e)} in cash that you can't explain.<br><br>How do you want to clean it?`,
-            rows: [["Dirty Cash", usd(e)]],
+            lead: `${FL_I18N.L("SPECIAL_CRIME_YOU_HAVE_IN_CASH_THAT", { USD: usd(e) })}<br><br>${FL_I18N.L("SPECIAL_CRIME_HOW_DO_YOU_WANT_TO")}`,
+            rows: [[L("SPECIAL_CRIME_DIRTY_CASH"), usd(e)]],
             choices: t.map(([t, a, n]) => [
-              `${t} (${Math.round(100 * a)}% cut)`,
+              FL_I18N.L("SPECIAL_CRIME_CUT", { T: t, ROUND: Math.round(100 * a) }),
               () => {
                 if (chance(n + Math.min(0.15, (e / localPrice(5e6)) * 0.1)))
                   return (
                     (state.cash = 0),
                     renderStats(),
-                    say(`I tried to launder ${usd(e)} but the feds seized it.`),
+                    say(L("SPECIAL_CRIME_I_TRIED_TO_LAUNDER_BUT", { USD: usd(e) })),
                     notice(
-                      "Busted",
-                      `Investigators traced the money. They seized all ${usd(e)}.`,
+                      FL_I18N.L("WAR_AND_BUSTED"),
+                      L("SPECIAL_CRIME_INVESTIGATORS_TRACED_THE_MONEY_THEY", { USD: usd(e) }),
                       () => {
-                        (state.record = (state.record || 0) + 1), arrest("money laundering");
+                        (state.record = (state.record || 0) + 1), arrest(L("SPECIAL_CRIME_MONEY_LAUNDERING"));
                       },
                       !0,
                     )
@@ -52,10 +52,10 @@
                   (state.money += s),
                   renderStats(),
                   "function" == typeof chaChing && chaChing(),
-                  say(`I laundered ${usd(e)} and ended up with ${usd(s)} in clean money.`),
+                  say(L("SPECIAL_CRIME_I_LAUNDERED_AND_ENDED_UP", { USD: usd(e), USD_2: usd(s) })),
                   notice(
-                    "Squeaky clean",
-                    `You ${t.toLowerCase()} and got ${usd(s)} of clean money into your bank account.`,
+                    L("SPECIAL_CRIME_SQUEAKY_CLEAN"),
+                    L("SPECIAL_CRIME_YOU_AND_GOT_OF_CLEAN", { TO_LOWER_CASE: t.toLowerCase(), USD: usd(s) }),
                     null,
                     !0,
                   );
@@ -73,7 +73,7 @@
     return (
       sList.insertAdjacentHTML(
         "beforeend",
-        '<div class="sec">Criminal Careers</div>' +
+        `<div class="sec">${FL_I18N.L("SPECIAL_CRIME_CRIMINAL_CAREERS")}</div>` +
           a
             .map(([e, t, a, n, s]) => {
               const o = state.age < s;
@@ -86,7 +86,7 @@
           (e.onclick = () => {
             const t = CRIMES.find((t) => t[0] === e.dataset.spc);
             if (state.age < t[4])
-              return notice(t[2], `You're too young to ${t[3][0].toLowerCase() + t[3].slice(1)}.`);
+              return notice(t[2], L("CRIME_AND_YOU_RE_TOO_YOUNG_TO", { VALUE: t[3][0].toLowerCase() + t[3].slice(1) }));
             play("choice"),
               crimeEvent(t),
               "SPECIAL CAREERS" !== sTitle.textContent && (sBack.onclick = () => window.openSpecialCareers());
@@ -103,8 +103,8 @@
             for (; t && t.nextElementSibling; ) t.nextElementSibling.remove();
             e.onclick = () =>
               notice(
-                "Not available",
-                `${e.querySelector("b").textContent} isn't available in the 1800s.`,
+                L("CRIME_AND_NOT_AVAILABLE"),
+                L("SPECIAL_CRIME_ISN_T_AVAILABLE_IN_THE", { TEXT_CONTENT: e.querySelector("b").textContent }),
                 null,
                 !0,
               );

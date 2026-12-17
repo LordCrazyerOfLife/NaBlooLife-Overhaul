@@ -28,7 +28,7 @@
  * Only Surrogate works now. The other options show "coming soon".
  */
 function openFertility() {
-  sTitle.textContent = "FERTILITY";
+  sTitle.textContent = FL_I18N.L("FERTILITY_AND_FERTILITY");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
@@ -39,16 +39,16 @@ function openFertility() {
   sList.innerHTML =
     row(
       "donate",
-      isFemale ? "Donate Eggs" : "Donate Sperm",
-      `Give your ${isFemale ? "eggs" : "sperm"} to someone in need`,
+      isFemale ? L("FERTILITY_AND_DONATE_EGGS") : L("FERTILITY_AND_DONATE_SPERM"),
+      L("FERTILITY_AND_GIVE_YOUR_TO_SOMEONE_IN", { VALUE: isFemale ? "eggs" : "sperm" }),
     ) +
-    row("ivf", "IVF", "Get in-vitro fertilization") +
+    row("ivf", "IVF", L("FERTILITY_AND_GET_IN_VITRO_FERTILIZATION")) +
     row(
       "surrogate",
-      isFemale ? "Sperm Donor" : "Surrogate",
-      isFemale ? "Find a sperm donor" : "Hire a surrogate",
+      isFemale ? L("FERTILITY_AND_SPERM_DONOR") : FL_I18N.L("RELATIONSHIPS_AND_SURROGATE"),
+      isFemale ? L("FERTILITY_AND_FIND_A_SPERM_DONOR") : L("FERTILITY_AND_HIRE_A_SURROGATE"),
     ) +
-    row("sterilize", isFemale ? "Tubal Ligation" : "Vasectomy", "Get sterilized");
+    row("sterilize", isFemale ? L("FERTILITY_AND_TUBAL_LIGATION") : FL_I18N.L("FERTILITY_AND_VASECTOMY"), L("FERTILITY_AND_GET_STERILIZED"));
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-fe]").forEach(
     (el) =>
@@ -73,7 +73,7 @@ function openFertility() {
 function openSurrogates() {
   syncProfile();
   const isFemale = BIO() === "f";
-  sTitle.textContent = isFemale ? "SPERM DONORS" : "SURROGATES";
+  sTitle.textContent = isFemale ? L("FERTILITY_AND_SPERM_DONORS") : FL_I18N.L("FERTILITY_AND_SURROGATES");
   sSub.style.display = "none";
   sBack.innerHTML = X_ICON;
   sBack.onclick = () => screen.classList.remove("open");
@@ -118,27 +118,27 @@ function openSurrogates() {
 const sgFace = (lover, target) =>
   target.querySelector("img").replaceWith(npcFace(lover.look, lover.g, loverAge(lover), "happy", "sg-face"));
 /** The role word for this person: "sperm donor" or "surrogate". */
-const sgRole = (lover) => (lover.g === "m" ? "sperm donor" : "surrogate");
+const sgRole = (lover) => (lover.g === "m" ? L("FERTILITY_AND_SPERM_DONOR_2") : "surrogate");
 /** Card for one candidate, with a Select button that opens the donor screen. */
 function surrogateCard(lover) {
   jCard({
-    tag: "Fertility",
+    tag: FL_I18N.L("RELATIONSHIPS_AND_FERTILITY"),
     iconSrc: "emoji/1f469.png",
     title: `${lover.first} ${lover.last}`,
     close: true,
-    lead: `Approach ${lover.first} ${lover.last} to be your ${sgRole(lover)} today!`,
+    lead: L("FERTILITY_AND_APPROACH_TO_BE_YOUR_TODAY", { FIRST: lover.first, LAST: lover.last, SG_ROLE: sgRole(lover) }),
     rows: [
-      ["Cost", usd(lover.cost)],
-      ["Age", loverAge(lover)],
-      ["Education", lover.edu],
-      ["Occupation", lover.job],
+      [FL_I18N.L("JOBS_AND_COST"), usd(lover.cost)],
+      [FL_I18N.L("GAME_HTML_AGE"), loverAge(lover)],
+      [FL_I18N.L("SPEND_EVENTS_EDUCATION"), lover.edu],
+      [FL_I18N.L("GAME_HTML_OCCUPATION"), lover.job],
     ],
     bars: [
-      ["Looks", lover.looks],
-      ["Smarts", lover.smarts],
-      ["Craziness", lover.crazy, barCol(100 - lover.crazy)],
+      [FL_I18N.L("LIFE_EVENTS_LOOKS"), lover.looks],
+      [FL_I18N.L("LIFE_EVENTS_SMARTS"), lover.smarts],
+      [FL_I18N.L("RELATIONSHIPS_AND_CRAZINESS"), lover.crazy, barCol(100 - lover.crazy)],
     ],
-    choices: [[`Select ${herOf(lover)}`, () => setTimeout(() => surrogateDonors(lover), 80)]],
+    choices: [[FL_I18N.L("FERTILITY_AND_SELECT", { HER_OF: herOf(lover) }), () => setTimeout(() => surrogateDonors(lover), 80)]],
   });
   sgFace(lover, ev.querySelector("h4"));
 }
@@ -167,8 +167,8 @@ function surrogateDonors(lover) {
     : [...(BIO() === "m" ? [me] : []), ...(partner && partner.g === "m" ? [partner] : [])];
   if (!spermChoices.length) {
     spermChoices.push({
-      first: "Anonymous",
-      last: "Donor",
+      first: FL_I18N.L("FERTILITY_AND_ANONYMOUS"),
+      last: FL_I18N.L("FERTILITY_AND_DONOR"),
       g: "m",
       anon: true,
     });
@@ -177,11 +177,18 @@ function surrogateDonors(lover) {
     list
       .map(
         (person, index) =>
-          `<option value="${index}">${person.first} ${person.last} (${((who) => (who.you ? "You" : who === lover ? capWords(roleName) : who.anon ? "Anonymous" : loverTitle(who)))(person)})</option>`,
+          `<option value="${index}">${person.first} ${person.last} (${((who) => (who.you ? FL_I18N.L("JOBS_AND_YOU") : who === lover ? capWords(roleName) : who.anon ? FL_I18N.L("FERTILITY_AND_ANONYMOUS") : loverTitle(who)))(person)})</option>`,
       )
       .join("");
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="sgX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">Fertility</div>\n      <h4><img src="emoji/1f469.png" alt=""><span>${lover.first} ${lover.last}</span></h4>\n      <div class="lead">Ask ${lover.first} ${lover.last} to be your ${roleName} today!</div>\n      <table class="jc"><tbody><tr><td><b>Cost:</b> ${usd(lover.cost)}</td></tr></tbody></table>\n      <label class="hr-lab">Pick your egg donor:</label><div class="hr-sel"><select id="sgEgg">${optionsOf(eggChoices)}</select></div>\n      <label class="hr-lab">Pick your sperm donor:</label><div class="hr-sel"><select id="sgSperm">${optionsOf(spermChoices)}</select></div>\n      <button class="jm-apply ev-btn" data-c="1">Ask ${herWord}</button><button class="jm-apply ev-btn" data-c="0">Actually, never mind</button>\n      <div class="ev-surprise"><img src="emoji/1f3b2.png"><span>Surprise me!</span></div></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="sgX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("RELATIONSHIPS_AND_FERTILITY")}</div>
+      <h4><img src="emoji/1f469.png" alt=""><span>${lover.first} ${lover.last}</span></h4>
+      <div class="lead">${FL_I18N.L("FERTILITY_AND_ASK_TO_BE_YOUR_TODAY", { FIRST: lover.first, LAST: lover.last, ROLE_NAME: roleName })}</div>
+      <table class="jc"><tbody><tr><td><b>${FL_I18N.L("RELATIONSHIPS_AND_COST")}</b> ${usd(lover.cost)}</td></tr></tbody></table>
+      <label class="hr-lab">${FL_I18N.L("FERTILITY_AND_PICK_YOUR_EGG_DONOR")}</label><div class="hr-sel"><select id="sgEgg">${optionsOf(eggChoices)}</select></div>
+      <label class="hr-lab">${FL_I18N.L("FERTILITY_AND_PICK_YOUR_SPERM_DONOR")}</label><div class="hr-sel"><select id="sgSperm">${optionsOf(spermChoices)}</select></div>
+      <button class="jm-apply ev-btn" data-c="1">${FL_I18N.L("FERTILITY_AND_ASK", { HER_WORD: herWord })}</button><button class="jm-apply ev-btn" data-c="0">${FL_I18N.L("RELATIONSHIPS_AND_ACTUALLY_NEVER_MIND")}</button>
+      <div class="ev-surprise"><img src="emoji/1f3b2.png"><span>${FL_I18N.L("RELATIONSHIPS_AND_SURPRISE_ME")}</span></div></div>`;
   sgFace(lover, ev.querySelector("h4"));
   ev.style.overflow = "visible";
   const hideCard = () => {
@@ -201,8 +208,8 @@ function surrogateDonors(lover) {
     }
     if (state.money < lover.cost) {
       return notice(
-        "Flat broke",
-        `You can't afford to hire ${lover.first} as your ${roleName}.`,
+        L("HOUSING_CARS_FLAT_BROKE"),
+        L("FERTILITY_AND_YOU_CAN_T_AFFORD_TO", { FIRST: lover.first, ROLE_NAME: roleName }),
         null,
         false,
         brokeRows(lover.cost),
@@ -214,7 +221,7 @@ function surrogateDonors(lover) {
       return proceed();
     }
     const relation = loverTitle(partner).toLowerCase();
-    const pronoun = partner.g === "f" ? "She" : "He";
+    const pronoun = partner.g === "f" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
     const objectPronoun = partner.g === "f" ? "her" : "him";
     setTimeout(
       () =>
@@ -227,31 +234,31 @@ function surrogateDonors(lover) {
             age: loverAge(partner),
           },
           iconSrc: "fertility/surrogate.png",
-          title: "Surrogate",
-          lead: `Your ${relation}, ${partner.first}, is not interested in using a ${roleName}.<br><br>What will you do?`,
+          title: FL_I18N.L("RELATIONSHIPS_AND_SURROGATE"),
+          lead: `${FL_I18N.L("FERTILITY_AND_YOUR_IS_NOT_INTERESTED_IN", { RELATION: relation, FIRST: partner.first, ROLE_NAME: roleName })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
           surprise: true,
           choices: [
             [
-              `Argue with ${objectPronoun}`,
+              L("FERTILITY_AND_ARGUE_WITH", { OBJECT_PRONOUN: objectPronoun }),
               () => {
                 partner.rel = clamp(partner.rel - rint(5, 12));
                 if (chance(0.4)) {
                   say(
-                    `I argued with my ${relation}, ${partner.first}, about using a ${roleName}. ${pronoun} eventually came around.`,
+                    L("FERTILITY_AND_I_ARGUED_WITH_MY_ABOUT", { RELATION: relation, FIRST: partner.first, ROLE_NAME: roleName, PRONOUN: pronoun }),
                   );
                   return proceed();
                 }
-                say(`I argued with my ${relation}, ${partner.first}, about using a ${roleName}.`);
+                say(L("FERTILITY_AND_I_ARGUED_WITH_MY_ABOUT_2", { RELATION: relation, FIRST: partner.first, ROLE_NAME: roleName }));
                 notice(
-                  "Shut down",
-                  `You argued with ${partner.first}, but ${pronoun.toLowerCase()} still doesn't want a ${roleName}.`,
+                  L("MONEY_AND_SHUT_DOWN"),
+                  L("FERTILITY_AND_YOU_ARGUED_WITH_BUT_STILL", { FIRST: partner.first, TO_LOWER_CASE: pronoun.toLowerCase(), ROLE_NAME: roleName }),
                   null,
                   true,
                 );
               },
             ],
             [
-              "Proceed anyway",
+              L("FERTILITY_AND_PROCEED_ANYWAY"),
               () => {
                 partner.rel = clamp(partner.rel - rint(10, 20));
                 partner.sgGrudge = true;
@@ -259,10 +266,10 @@ function surrogateDonors(lover) {
               },
             ],
             [
-              "Never mind then",
+              L("RELATIONSHIPS_AND_NEVER_MIND_THEN"),
               () =>
                 say(
-                  `I decided not to use a ${roleName} because my ${relation}, ${partner.first}, wasn't interested.`,
+                  L("FERTILITY_AND_I_DECIDED_NOT_TO_USE", { ROLE_NAME: roleName, RELATION: relation, FIRST: partner.first }),
                 ),
             ],
           ],
@@ -277,21 +284,21 @@ function surrogateDonors(lover) {
 /** Refusal texts by reason. {She}, {she} and {her} are filled in with the candidate's pronouns. */
 const SG_NO = {
   health: [
-    ["Not a chance", "{She}'s worried you won't live long enough to raise a child."],
-    ["Bad omen", "{She} thinks you look way too sickly to be a parent."],
+    [L("FERTILITY_AND_NOT_A_CHANCE"), "{She}'s worried you won't live long enough to raise a child."],
+    [L("FERTILITY_AND_BAD_OMEN"), "{She} thinks you look way too sickly to be a parent."],
   ],
   age: [
-    ["Too old", "{She} thinks you're too old to be starting a family."],
-    ["No way", "{She} says you'd be mistaken for the kid's great-grandparent."],
+    [L("JOBS_AND_TOO_OLD"), "{She} thinks you're too old to be starting a family."],
+    [L("KID_EVENTS_NO_WAY"), "{She} says you'd be mistaken for the kid's great-grandparent."],
   ],
   looks: [
     ["{She} was weird anyways", "{She} thinks you're a little too creepy to be parenting a child."],
-    ["Rude", "{She} took one look at you and laughed."],
+    [FL_I18N.L("FERTILITY_AND_RUDE"), "{She} took one look at you and laughed."],
   ],
   any: [
-    ["No money for you then", "{She} doesn't like your attitude."],
+    [L("FERTILITY_AND_NO_MONEY_FOR_YOU_THEN"), "{She} doesn't like your attitude."],
     ["Changed {her} mind", "{She} decided {she} isn't ready to help you have a child."],
-    ["Not happening", "{She} got a bad vibe from you."],
+    [L("RELATIONSHIPS_AND_NOT_HAPPENING"), "{She} got a bad vibe from you."],
   ],
 };
 /**
@@ -328,10 +335,10 @@ function askSurrogate(lover, eggDonor, spermDonor) {
         .replace(/\{she\}/g, pronouns.he)
         .replace(/\{her\}/g, pronouns.his);
     const [title, body] = pickR(SG_NO[reason]).map(fill);
-    say(`I asked ${fullName} to be my ${sgRole(lover)}, but ${pronouns.he} refused.`);
+    say(L("FERTILITY_AND_I_ASKED_TO_BE_MY", { FULL_NAME: fullName, SG_ROLE: sgRole(lover), HE: pronouns.he }));
     return setTimeout(
       () =>
-        notice(title, `${fullName} has refused to be your ${sgRole(lover)}.<br><br>${body}`, sgGrudge, true),
+        notice(title, `${FL_I18N.L("FERTILITY_AND_HAS_REFUSED_TO_BE_YOUR", { FULL_NAME: fullName, SG_ROLE: sgRole(lover) })}<br><br>${body}`, sgGrudge, true),
       80,
     );
   }
@@ -341,7 +348,7 @@ function askSurrogate(lover, eggDonor, spermDonor) {
     (state.babies ||= []).push({
       due: state.age + 1,
       keep: true,
-      role: "sperm donor",
+      role: L("FERTILITY_AND_SPERM_DONOR_2"),
       other: {
         first: lover.first,
         last: lover.last,
@@ -349,7 +356,7 @@ function askSurrogate(lover, eggDonor, spermDonor) {
         look: lover.look,
       },
     });
-    say(`I paid ${fullName} ${usd(lover.cost)} to be my sperm donor. I'm now pregnant!`);
+    say(L("FERTILITY_AND_I_PAID_TO_BE_MY", { FULL_NAME: fullName, USD: usd(lover.cost) }));
     fx(
       {
         Happiness: +rint(4, 9),
@@ -359,8 +366,8 @@ function askSurrogate(lover, eggDonor, spermDonor) {
     return setTimeout(
       () =>
         notice(
-          "Pregnant!",
-          `${fullName} agreed to be your sperm donor.<br><br>You are now pregnant!`,
+          FL_I18N.L("FERTILITY_AND_PREGNANT"),
+          `${FL_I18N.L("FERTILITY_AND_AGREED_TO_BE_YOUR_SPERM", { FULL_NAME: fullName })}<br><br>${FL_I18N.L("FERTILITY_AND_YOU_ARE_NOW_PREGNANT")}`,
           sgGrudge,
           true,
         ),
@@ -385,7 +392,7 @@ function askSurrogate(lover, eggDonor, spermDonor) {
       look: otherParent.look,
     },
   });
-  say(`I paid ${fullName} ${usd(lover.cost)} to be my surrogate. She's now pregnant with my baby!`);
+  say(L("FERTILITY_AND_I_PAID_TO_BE_MY_2", { FULL_NAME: fullName, USD: usd(lover.cost) }));
   fx(
     {
       Happiness: +rint(4, 9),
@@ -395,8 +402,8 @@ function askSurrogate(lover, eggDonor, spermDonor) {
   setTimeout(
     () =>
       notice(
-        "Pregnant!",
-        `${fullName} agreed to be your surrogate and is now pregnant with your baby!`,
+        FL_I18N.L("FERTILITY_AND_PREGNANT"),
+        L("FERTILITY_AND_AGREED_TO_BE_YOUR_SURROGATE", { FULL_NAME: fullName }),
         sgGrudge,
         true,
       ),
@@ -416,7 +423,7 @@ function sgGrudge() {
   const relation = loverTitle(lover).toLowerCase();
   const objectPronoun = lover.g === "f" ? "her" : "him";
   const possessive = lover.g === "f" ? "her" : "his";
-  const pronoun = lover.g === "f" ? "She" : "He";
+  const pronoun = lover.g === "f" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
   queuePopup(() =>
     jCard({
       tag: loverTitle(lover),
@@ -428,31 +435,31 @@ function sgGrudge() {
         mood: "angry",
       },
       iconSrc: "emoji/1f92c.png",
-      title: "Argument",
-      lead: `Your ${relation}, ${lover.first}, is arguing with you because you went to a fertility clinic against ${possessive} wishes.<br><br>What will you do?`,
+      title: FL_I18N.L("FIGHT_EVENTS_ARGUMENT"),
+      lead: `${FL_I18N.L("FERTILITY_AND_YOUR_IS_ARGUING_WITH_YOU", { RELATION: relation, FIRST: lover.first, POSSESSIVE: possessive })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       surprise: true,
       choices: [
         [
-          `Apologize to ${objectPronoun}`,
+          L("FERTILITY_AND_APOLOGIZE_TO", { OBJECT_PRONOUN: objectPronoun }),
           () => {
             lover.rel = clamp(lover.rel + rint(3, 8));
             say(
-              `I apologized to my ${relation}, ${lover.first}, for going to a fertility clinic against ${possessive} wishes.`,
+              L("FERTILITY_AND_I_APOLOGIZED_TO_MY_FOR", { RELATION: relation, FIRST: lover.first, POSSESSIVE: possessive }),
             );
           },
         ],
         [
-          `Argue back to ${objectPronoun}`,
+          L("FERTILITY_AND_ARGUE_BACK_TO", { OBJECT_PRONOUN: objectPronoun }),
           () => {
             lover.rel = clamp(lover.rel - rint(8, 15));
             if (lover.rel < 20 && chance(0.5)) {
               toEx(lover);
               say(
-                `My ${relation}, ${lover.first}, broke up with me after we argued about the fertility clinic.`,
+                L("FERTILITY_AND_MY_BROKE_UP_WITH_ME", { RELATION: relation, FIRST: lover.first }),
               );
-              return notice("Dumped", `${pronoun} broke up with you!`, null, true);
+              return notice(FL_I18N.L("FERTILITY_AND_DUMPED"), L("FERTILITY_AND_BROKE_UP_WITH_YOU", { PRONOUN: pronoun }), null, true);
             }
-            say(`I argued with my ${relation}, ${lover.first}, about the fertility clinic.`);
+            say(L("FERTILITY_AND_I_ARGUED_WITH_MY_ABOUT_3", { RELATION: relation, FIRST: lover.first }));
           },
         ],
       ],
@@ -464,7 +471,7 @@ function sgGrudge() {
 // =================================================================================================
 /** Name of the Modded menu entry: "Modded Hair", "Modded Skin & Eyes", or "Modded Looks" for both. */
 const modLooksName = () =>
-  mods.modHair && mods.modSkin ? "Modded Looks" : mods.modSkin ? "Modded Skin & Eyes" : "Modded Hair";
+  mods.modHair && mods.modSkin ? L("FERTILITY_AND_MODDED_LOOKS") : mods.modSkin ? L("FERTILITY_AND_MODDED_SKIN_EYES") : L("FERTILITY_AND_MODDED_HAIR");
 // =================================================================================================
 // 4. PAINTING AND SELLING ART
 // =================================================================================================
@@ -487,24 +494,24 @@ const ART_MEDIUMS = {
 /** Title words for paintings: for each subject, [first words, second words]. */
 const ART_WORDS = {
   Landscape: [
-    ["Sunset", "Morning", "Silent", "Golden", "Misty", "Distant", "Autumn", "Frozen"],
-    ["Hills", "Harbor", "Valley", "Meadow", "Shore", "Forest", "Lake", "Fields"],
+    [FL_I18N.L("AVATAR_AND_SUNSET"), FL_I18N.L("MONEY_AND_MORNING"), FL_I18N.L("FERTILITY_AND_SILENT"), FL_I18N.L("JOBS_AND_GOLDEN"), FL_I18N.L("FERTILITY_AND_MISTY"), FL_I18N.L("FERTILITY_AND_DISTANT"), FL_I18N.L("FERTILITY_AND_AUTUMN"), FL_I18N.L("AVATAR_AND_FROZEN")],
+    [FL_I18N.L("FERTILITY_AND_HILLS"), FL_I18N.L("AVATAR_AND_HARBOR"), FL_I18N.L("FERTILITY_AND_VALLEY"), FL_I18N.L("FERTILITY_AND_MEADOW"), FL_I18N.L("FERTILITY_AND_SHORE"), FL_I18N.L("AVATAR_AND_FOREST"), FL_I18N.L("FERTILITY_AND_LAKE"), FL_I18N.L("FERTILITY_AND_FIELDS")],
   ],
   Portrait: [
-    ["Lady", "Old Man", "Stranger", "Dancer", "Sailor", "Girl", "Boy", "Widow"],
-    ["in Blue", "with a Hat", "at the Window", "Smiling", "in Red", "Dreaming", "with Pearls", "Alone"],
+    [FL_I18N.L("MARKET_HORSES_LADY"), L("FERTILITY_AND_OLD_MAN"), FL_I18N.L("FERTILITY_AND_STRANGER"), FL_I18N.L("JOBS_DANCER"), FL_I18N.L("AVATAR_AND_SAILOR"), FL_I18N.L("RELATIONSHIPS_AND_GIRL"), FL_I18N.L("RELATIONSHIPS_AND_BOY"), FL_I18N.L("FERTILITY_AND_WIDOW")],
+    [L("FERTILITY_AND_IN_BLUE"), L("FERTILITY_AND_WITH_A_HAT"), L("FERTILITY_AND_AT_THE_WINDOW"), FL_I18N.L("FERTILITY_AND_SMILING"), L("FERTILITY_AND_IN_RED"), FL_I18N.L("FERTILITY_AND_DREAMING"), L("FERTILITY_AND_WITH_PEARLS"), FL_I18N.L("FERTILITY_AND_ALONE")],
   ],
   "Still Life": [
-    ["Bowl of", "Vase of", "Plate of", "Basket of", "Jar of", "Table of"],
-    ["Lemons", "Sunflowers", "Pears", "Roses", "Apples", "Shells", "Candles", "Grapes"],
+    [L("FERTILITY_AND_BOWL_OF"), L("FERTILITY_AND_VASE_OF"), L("FERTILITY_AND_PLATE_OF"), L("FERTILITY_AND_BASKET_OF"), L("FERTILITY_AND_JAR_OF"), L("FERTILITY_AND_TABLE_OF")],
+    [FL_I18N.L("FERTILITY_AND_LEMONS"), FL_I18N.L("FERTILITY_AND_SUNFLOWERS"), FL_I18N.L("FERTILITY_AND_PEARS"), FL_I18N.L("FERTILITY_AND_ROSES"), FL_I18N.L("ACCOUNT_MARKET_APPLES"), FL_I18N.L("FERTILITY_AND_SHELLS"), FL_I18N.L("FERTILITY_AND_CANDLES"), FL_I18N.L("FERTILITY_AND_GRAPES")],
   ],
   Abstract: [
-    ["Fractured", "Electric", "Silent", "Infinite", "Broken", "Liquid", "Neon", "Burning"],
-    ["Thoughts", "Noise", "Geometry", "Echoes", "Memory", "Chaos", "Rhythm", "Static"],
+    [FL_I18N.L("FERTILITY_AND_FRACTURED"), FL_I18N.L("HOUSING_CARS_ELECTRIC"), FL_I18N.L("FERTILITY_AND_SILENT"), FL_I18N.L("FERTILITY_AND_INFINITE"), FL_I18N.L("FERTILITY_AND_BROKEN"), FL_I18N.L("FERTILITY_AND_LIQUID"), FL_I18N.L("FERTILITY_AND_NEON"), FL_I18N.L("FERTILITY_AND_BURNING")],
+    [FL_I18N.L("FERTILITY_AND_THOUGHTS"), FL_I18N.L("FERTILITY_AND_NOISE"), FL_I18N.L("FERTILITY_AND_GEOMETRY"), FL_I18N.L("FERTILITY_AND_ECHOES"), FL_I18N.L("FERTILITY_AND_MEMORY"), FL_I18N.L("FERTILITY_AND_CHAOS"), FL_I18N.L("FERTILITY_AND_RHYTHM"), FL_I18N.L("FERTILITY_AND_STATIC")],
   ],
   Animal: [
-    ["Sleeping", "Wild", "Lonely", "Proud", "Curious", "Old", "Little", "Midnight"],
-    ["Fox", "Dog", "Wolf", "Horse", "Cat", "Owl", "Stag", "Rabbit"],
+    [FL_I18N.L("FERTILITY_AND_SLEEPING"), FL_I18N.L("FERTILITY_AND_WILD"), FL_I18N.L("FERTILITY_AND_LONELY"), FL_I18N.L("FERTILITY_AND_PROUD"), FL_I18N.L("FERTILITY_AND_CURIOUS"), FL_I18N.L("FERTILITY_AND_OLD"), FL_I18N.L("FERTILITY_AND_LITTLE"), FL_I18N.L("AVATAR_AND_MIDNIGHT")],
+    [FL_I18N.L("FERTILITY_AND_FOX"), FL_I18N.L("PETS_DOG"), FL_I18N.L("PETS_WOLF"), FL_I18N.L("FERTILITY_AND_HORSE"), FL_I18N.L("PETS_CAT"), FL_I18N.L("FERTILITY_AND_OWL"), FL_I18N.L("FERTILITY_AND_STAG"), FL_I18N.L("PETS_RABBIT")],
   ],
 };
 /**
@@ -531,9 +538,9 @@ function addFans(amount) {
     art.fameOn = true;
     art.fame = Math.max(art.fame, 5);
     renderStats();
-    say("People are starting to recognize me for my paintings.");
+    say(L("FERTILITY_AND_PEOPLE_ARE_STARTING_TO_RECOGNIZE"));
     setTimeout(
-      () => notice("Fame unlocked!", "So many people love your paintings that you are becoming famous!"),
+      () => notice(L("FERTILITY_AND_FAME_UNLOCKED"), L("FERTILITY_AND_SO_MANY_PEOPLE_LOVE_YOUR")),
       0,
     );
   }
@@ -543,11 +550,11 @@ function addFans(amount) {
  * The first choice (market value) is the easiest to sell.
  */
 const PRICE_TIERS = [
-  [1, 0, "Market value"],
+  [1, 0, L("FERTILITY_AND_MARKET_VALUE")],
   [1.25, 25, "+25%"],
   [1.5, 100, "+50%"],
-  [2, 300, "Double"],
-  [3, 1000, "Triple"],
+  [2, 300, FL_I18N.L("FERTILITY_AND_DOUBLE")],
+  [3, 1000, FL_I18N.L("FERTILITY_AND_TRIPLE")],
 ];
 // Your paintings: { title, subject, medium, quality, made, sprite }.
 state.paintings = [];
@@ -566,7 +573,7 @@ const artValue = (painting) => {
 };
 /** Quality label: Low, Medium, High, or Masterpiece (95 and up). */
 const artStars = (quality) =>
-  quality >= 95 ? "Masterpiece" : quality >= 70 ? "High" : quality >= 40 ? "Medium" : "Low";
+  quality >= 95 ? FL_I18N.L("SOCIAL_ACCOUNTS_MASTERPIECE") : quality >= 70 ? FL_I18N.L("MY_JOB_HIGH") : quality >= 40 ? FL_I18N.L("FERTILITY_AND_MEDIUM") : FL_I18N.L("MY_JOB_LOW");
 const artImg = (painting) => `art/art-${painting.sprite}.png`;
 // Where the Back button of the Painting screen goes. Set when openPainting is called with a function.
 let paintBack = null;
@@ -580,14 +587,14 @@ function openPainting(back) {
   }
   const art = state.art;
   const madeThisYear = art.made[state.age] || 0;
-  sTitle.textContent = "PAINTING";
+  sTitle.textContent = FL_I18N.L("FERTILITY_AND_PAINTING");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = paintBack || openOccupation;
   // Activity row helper. A disabled row is greyed out and has no arrow.
   const row = (id, icon, label, value, tail = DOTS, disabled) =>
     `<div class="row${disabled ? " dis" : ""}" data-pa="${id}"><img src="${icon}"><div class="t"><b>${label}</b><span>${value}</span></div>${disabled ? "" : tail}</div>`;
-  sList.innerHTML = `<div class="row"><img src="art/ui-palette.png"><div class="t"><b>${art.fame >= 60 ? "Famous Painter" : art.fameOn ? "Known Painter" : "Painter"} <em>(${art.fans.toLocaleString("en-US")} fans)</em></b>${sBar("Painting Skill", art.skill)}${art.fameOn ? sBar("Fame", art.fame) : sBar(`Fans (${Math.min(art.fans, FAME_AT)}/${FAME_AT} to Fame)`, Math.min(100, art.fans))}</div></div><div class="sec">Activities</div>${row("paint", "art/ui-palette.png", "Paint", `Create a new painting (${madeThisYear}/3 this year)`, DOTS, madeThisYear >= 3)}${row("class", "emoji/1f9d1-200d-1f3eb.png", "Art Class", art.classAge === state.age ? "Already took one this year" : `Improve your technique (${usd(150)})`, DOTS, art.classAge === state.age)}${row("show", "art/art-411.png", "Exhibition", art.showAge === state.age ? "Already held one this year" : "Show your paintings at a gallery", DOTS, art.showAge === state.age)}${state.paintings.length ? '<div class="sec">Your Paintings</div>' + state.paintings.map((painting, index) => `<div class="row" data-art="${index}"><img src="${artImg(painting)}"><div class="t"><b>"${painting.title}" <em>(${painting.medium} ${painting.subject})</em></b><span class="sal">${usd(artValue(painting))}</span></div>${CHEV}</div>`).join("") : ""}`;
+  sList.innerHTML = `<div class="row"><img src="art/ui-palette.png"><div class="t"><b>${art.fame >= 60 ? L("FERTILITY_AND_FAMOUS_PAINTER") : art.fameOn ? L("FERTILITY_AND_KNOWN_PAINTER") : FL_I18N.L("JOBS_PAINTER")} <em>(${art.fans.toLocaleString("en-US")} fans)</em></b>${sBar(L("FERTILITY_AND_PAINTING_SKILL"), art.skill)}${art.fameOn ? sBar(FL_I18N.L("SETUP_AND_FAME"), art.fame) : sBar(L("FERTILITY_AND_FANS_TO_FAME", { MIN: Math.min(art.fans, FAME_AT), FAME_AT: FAME_AT }), Math.min(100, art.fans))}</div></div><div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>${row("paint", "art/ui-palette.png", FL_I18N.L("FERTILITY_AND_PAINT"), L("FERTILITY_AND_CREATE_A_NEW_PAINTING_3", { MADE_THIS_YEAR: madeThisYear }), DOTS, madeThisYear >= 3)}${row("class", "emoji/1f9d1-200d-1f3eb.png", L("SCHOOL_EVENTS_ART_CLASS"), art.classAge === state.age ? L("FERTILITY_AND_ALREADY_TOOK_ONE_THIS_YEAR") : L("FERTILITY_AND_IMPROVE_YOUR_TECHNIQUE", { USD: usd(150) }), DOTS, art.classAge === state.age)}${row("show", "art/art-411.png", FL_I18N.L("FERTILITY_AND_EXHIBITION"), art.showAge === state.age ? L("FERTILITY_AND_ALREADY_HELD_ONE_THIS_YEAR") : L("FERTILITY_AND_SHOW_YOUR_PAINTINGS_AT_A"), DOTS, art.showAge === state.age)}${state.paintings.length ? `<div class="sec">${FL_I18N.L("FERTILITY_AND_YOUR_PAINTINGS")}</div>` + state.paintings.map((painting, index) => `<div class="row" data-art="${index}"><img src="${artImg(painting)}"><div class="t"><b>"${painting.title}" <em>(${painting.medium} ${painting.subject})</em></b><span class="sal">${usd(artValue(painting))}</span></div>${CHEV}</div>`).join("") : ""}`;
   sList.scrollTop = 0;
   sList
     .querySelectorAll("[data-art]")
@@ -606,7 +613,7 @@ function openPainting(back) {
         if (action === "class") {
           const isKid = state.age < 18;
           if (!isKid && state.money < 150) {
-            return notice("Not enough", `You need ${usd(150)} for an art class.`);
+            return notice(L("JOBS_AND_NOT_ENOUGH"), L("FERTILITY_AND_YOU_NEED_FOR_AN_ART", { USD: usd(150) }));
           }
           if (!isKid) {
             state.money -= 150;
@@ -615,31 +622,31 @@ function openPainting(back) {
           art.skill = clamp(art.skill + gain);
           art.classAge = state.age;
           renderStats();
-          say(`I took an art class${isKid ? " (my parents paid for it)" : ""}.`);
+          say(L("FERTILITY_AND_I_TOOK_AN_ART_CLASS", { VALUE: isKid ? FL_I18N.L("FERTILITY_AND_MY_PARENTS_PAID_FOR_IT") : "" }));
           notice(
-            "Art Class",
-            `You took an art class and learned new techniques.<br><br>Painting skill +${gain}`,
+            L("SCHOOL_EVENTS_ART_CLASS"),
+            `${FL_I18N.L("FERTILITY_AND_YOU_TOOK_AN_ART_CLASS")}<br><br>${FL_I18N.L("FERTILITY_AND_PAINTING_SKILL_2", { GAIN: gain })}`,
           );
           return openPainting();
         }
         if (action === "show") {
           const paintings = state.paintings;
           if (!paintings.length) {
-            return notice("Exhibition", "You need at least one painting to hold an exhibition.");
+            return notice(FL_I18N.L("FERTILITY_AND_EXHIBITION"), L("FERTILITY_AND_YOU_NEED_AT_LEAST_ONE"));
           }
           const avgQuality =
             paintings.reduce((sum, painting) => sum + painting.quality, 0) / paintings.length;
           const fansGained = avgQuality < 30 ? rint(0, 5) : Math.round(avgQuality / 2 + rint(5, 30));
-          const galleryName = `${pickR(["The Velvet", "Blue Door", "Northside", "Gilded Frame", "Little Brick", "Modern Muse"])} Gallery`;
+          const galleryName = FL_I18N.L("FERTILITY_AND_GALLERY", { PICK_R: pickR([L("FERTILITY_AND_THE_VELVET"), L("FERTILITY_AND_BLUE_DOOR"), FL_I18N.L("FERTILITY_AND_NORTHSIDE"), L("FERTILITY_AND_GILDED_FRAME"), L("FERTILITY_AND_LITTLE_BRICK"), L("FERTILITY_AND_MODERN_MUSE")]) });
           const fameGained = art.fameOn && avgQuality >= 30 ? rint(1, 4) : 0;
           art.showAge = state.age;
           art.fame = clamp(art.fame + fameGained);
           state.stats.Happiness = clamp(state.stats.Happiness + (avgQuality >= 30 ? 6 : -3));
           renderStats();
-          say(`I held an art exhibition at ${galleryName}.`);
+          say(L("FERTILITY_AND_I_HELD_AN_ART_EXHIBITION", { GALLERY_NAME: galleryName }));
           notice(
-            "Exhibition",
-            `${avgQuality < 30 ? `Critics hated your exhibition at ${galleryName}.` : `Your exhibition at ${galleryName} drew a big crowd!`}<br><br>+${fansGained} fans${fameGained ? ` · Fame +${fameGained}` : ""}`,
+            FL_I18N.L("FERTILITY_AND_EXHIBITION"),
+            `${avgQuality < 30 ? L("FERTILITY_AND_CRITICS_HATED_YOUR_EXHIBITION_AT", { GALLERY_NAME: galleryName }) : L("FERTILITY_AND_YOUR_EXHIBITION_AT_DREW_A", { GALLERY_NAME: galleryName })}<br><br>+${fansGained} fans${fameGained ? ` · Fame +${fameGained}` : ""}`,
           );
           addFans(fansGained);
           return openPainting();
@@ -649,20 +656,29 @@ function openPainting(back) {
 }
 /** The Paint card: pick a subject and a medium, then start. Adults pay for the medium. */
 function paintCard() {
-  ev.innerHTML = `\n      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="jm-tag" style="margin-top:12px">Art</div>\n      <h4><img src="art/ui-palette.png" alt=""><span>Paint</span></h4>\n      <div class="lead">What do you want to paint?</div>\n      <label class="hr-lab">Pick your subject:</label>\n      <div class="hr-sel"><select id="pSubj">${Object.keys(
+  ev.innerHTML = `
+      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("KID_EVENTS_ART")}</div>
+      <h4><img src="art/ui-palette.png" alt=""><span>${FL_I18N.L("FERTILITY_AND_PAINT")}</span></h4>
+      <div class="lead">${FL_I18N.L("FERTILITY_AND_WHAT_DO_YOU_WANT_TO")}</div>
+      <label class="hr-lab">${FL_I18N.L("SCHOOL_AND_PICK_YOUR_SUBJECT")}</label>
+      <div class="hr-sel"><select id="pSubj">${Object.keys(
     ART_SUBJECTS,
   )
     .map((name) => `<option>${name}</option>`)
     .join(
       "",
-    )}</select></div>\n      <label class="hr-lab">Pick your medium:</label>\n      <div class="hr-sel"><select id="pMed">${Object.entries(
+    )}</select></div>
+      <label class="hr-lab">${FL_I18N.L("FERTILITY_AND_PICK_YOUR_MEDIUM")}</label>
+      <div class="hr-sel"><select id="pMed">${Object.entries(
     ART_MEDIUMS,
   )
     .map(
       ([mediumName, [cost]]) =>
         `<option value="${mediumName}">${mediumName}${state.age >= 18 ? ` (${usd(cost)})` : ""}</option>`,
     )
-    .join("")}</select></div>\n      <button class="jm-apply ev-btn" id="pGo">Start painting</button>`;
+    .join("")}</select></div>
+      <button class="jm-apply ev-btn" id="pGo">${FL_I18N.L("SPECIAL_LIFE_START_PAINTING")}</button>`;
   ev.style.overflow = "visible";
   const hide = () => {
     evWrap.classList.remove("open");
@@ -675,7 +691,7 @@ function paintCard() {
     const medCost = state.age >= 18 ? ART_MEDIUMS[medium][0] : 0;
     hide();
     if (state.money < medCost) {
-      return notice("Not enough", `You need ${usd(medCost)} for ${medium.toLowerCase()} supplies.`);
+      return notice(L("JOBS_AND_NOT_ENOUGH"), L("FERTILITY_AND_YOU_NEED_FOR_SUPPLIES", { USD: usd(medCost), TO_LOWER_CASE: medium.toLowerCase() }));
     }
     state.money -= medCost;
     const art = state.art;
@@ -695,10 +711,10 @@ function paintCard() {
     state.paintings.push(painting);
     renderStats();
     const desc = `${/^[aeiou]/i.test(medium) ? "an" : "a"} ${medium.toLowerCase()} ${subject.toLowerCase()}`;
-    say(`I painted "${title}", ${desc}.`);
+    say(FL_I18N.L("FERTILITY_AND_I_PAINTED", { TITLE: title, DESC: desc }));
     notice(
-      quality >= 95 ? "Masterpiece!" : "New Painting",
-      `You painted "${title}", ${desc}.<br><br>Quality: ${artStars(quality)}<br>Worth about ${usd(artValue(painting))}`,
+      quality >= 95 ? FL_I18N.L("FERTILITY_AND_MASTERPIECE") : L("FERTILITY_AND_NEW_PAINTING"),
+      `${FL_I18N.L("FERTILITY_AND_YOU_PAINTED", { TITLE: title, DESC: desc })}<br><br>${FL_I18N.L("FERTILITY_AND_QUALITY_2", { ART_STARS: artStars(quality) })}<br>${FL_I18N.L("SERIAL_KILLER_WORTH_ABOUT", { USD: usd(artValue(painting)) })}`,
     );
     openPainting();
   };
@@ -711,7 +727,23 @@ function paintCard() {
 function artCard(painting, after) {
   const value = artValue(painting);
   const ageYears = state.age - painting.made;
-  ev.innerHTML = `\n      <div class="jm-x" id="propX"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="jm-tag">Art</div>\n      <h4><img src="${artImg(painting)}" alt=""><span>"${painting.title}"</span></h4>\n      <div class="lead">Your ${painting.medium.toLowerCase()} ${painting.subject.toLowerCase()} painting.</div>\n      <table><tbody>\n        <tr><td><b>Value:</b> ${usd(value)}</td></tr>\n        <tr><td><b>Quality:</b> ${artStars(painting.quality)}</td></tr>\n        <tr><td><b>Subject:</b> ${painting.subject}</td></tr>\n        <tr><td><b>Medium:</b> ${painting.medium}</td></tr>\n        <tr><td><b>Painted:</b> ${ageYears === 0 ? "This year" : `${ageYears} year${ageYears > 1 ? "s" : ""} ago`}</td></tr>\n        <tr><td><b>Your Fans:</b> ${state.art.fans.toLocaleString("en-US")}${state.art.fameOn ? ` · Fame ${state.art.fame}%` : ""}</td></tr>\n      </tbody></table>\n      <div class="ev-bars"><b>Quality</b><i><u style="width:${Math.max(2, painting.quality)}%;background:${barCol(painting.quality)}"></u></i></div>\n      <label class="hr-lab">Pick your list price:</label>\n      <div class="hr-sel"><select id="artPrice">${PRICE_TIERS.map(([multiplier], tier) => `<option value="${tier}">${usd(Math.round((value * multiplier) / 10) * 10)}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" data-p="sell">${painting.triedAge === state.age ? "No buyers until next year" : "Sell it"}</button>`;
+  ev.innerHTML = `
+      <div class="jm-x" id="propX"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div class="jm-tag">${FL_I18N.L("KID_EVENTS_ART")}</div>
+      <h4><img src="${artImg(painting)}" alt=""><span>"${painting.title}"</span></h4>
+      <div class="lead">${FL_I18N.L("FERTILITY_AND_YOUR_PAINTING", { TO_LOWER_CASE: painting.medium.toLowerCase(), TO_LOWER_CASE_2: painting.subject.toLowerCase() })}</div>
+      <table><tbody>
+        <tr><td><b>${FL_I18N.L("FERTILITY_AND_VALUE")}</b> ${usd(value)}</td></tr>
+        <tr><td><b>${FL_I18N.L("FERTILITY_AND_QUALITY")}</b> ${artStars(painting.quality)}</td></tr>
+        <tr><td><b>${FL_I18N.L("FERTILITY_AND_SUBJECT")}</b> ${painting.subject}</td></tr>
+        <tr><td><b>${FL_I18N.L("FERTILITY_AND_MEDIUM_2")}</b> ${painting.medium}</td></tr>
+        <tr><td><b>${FL_I18N.L("FERTILITY_AND_PAINTED")}</b> ${ageYears === 0 ? L("MY_JOB_THIS_YEAR") : L("FERTILITY_AND_YEAR_AGO", { AGE_YEARS: ageYears, VALUE: ageYears > 1 ? "s" : "" })}</td></tr>
+        <tr><td><b>${FL_I18N.L("FERTILITY_AND_YOUR_FANS")}</b> ${state.art.fans.toLocaleString("en-US")}${state.art.fameOn ? ` · Fame ${state.art.fame}%` : ""}</td></tr>
+      </tbody></table>
+      <div class="ev-bars"><b>${FL_I18N.L("HOUSING_CARS_QUALITY")}</b><i><u style="width:${Math.max(2, painting.quality)}%;background:${barCol(painting.quality)}"></u></i></div>
+      <label class="hr-lab">${FL_I18N.L("WAR_AND_PICK_YOUR_LIST_PRICE")}</label>
+      <div class="hr-sel"><select id="artPrice">${PRICE_TIERS.map(([multiplier], tier) => `<option value="${tier}">${usd(Math.round((value * multiplier) / 10) * 10)}</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" data-p="sell">${painting.triedAge === state.age ? L("FERTILITY_AND_NO_BUYERS_UNTIL_NEXT_YEAR") : L("MILEV_RAIDERS_SELL_IT")}</button>`;
   const closeCard = () => evWrap.classList.remove("open");
   document.getElementById("propX").onclick = closeCard;
   ev.querySelector('[data-p="sell"]').onclick = () => {
@@ -725,11 +757,11 @@ function artCard(painting, after) {
     if (!chance(sellChance)) {
       painting.triedAge = state.age;
       say(
-        `I tried to sell my painting "${painting.title}" for ${usd(Math.round((value * priceMult) / 10) * 10)}, but nobody bought it.`,
+        L("FERTILITY_AND_I_TRIED_TO_SELL_MY", { TITLE: painting.title, USD: usd(Math.round((value * priceMult) / 10) * 10) }),
       );
       notice(
-        "No buyers",
-        `Nobody was willing to pay ${usd(Math.round((value * priceMult) / 10) * 10)} for "${painting.title}".<br><br>Try again next year. It'll be worth more by then.`,
+        L("FERTILITY_AND_NO_BUYERS"),
+        `${FL_I18N.L("FERTILITY_AND_NOBODY_WAS_WILLING_TO_PAY", { USD: usd(Math.round((value * priceMult) / 10) * 10), TITLE: painting.title })}<br><br>${FL_I18N.L("FERTILITY_AND_TRY_AGAIN_NEXT_YEAR_IT")}`,
       );
       if (after) {
         after();
@@ -744,10 +776,10 @@ function artCard(painting, after) {
     state.art.fame = clamp(state.art.fame + fameGain);
     state.paintings.splice(state.paintings.indexOf(painting), 1);
     renderStats();
-    say(`I sold my painting "${painting.title}" for ${usd(price)}.`);
+    say(L("FERTILITY_AND_I_SOLD_MY_PAINTING_FOR", { TITLE: painting.title, USD: usd(price) }));
     notice(
-      "Sold!",
-      `A collector bought your painting "${painting.title}" for ${usd(price)}!<br><br>+${fans} fans${fameGain ? ` · Fame +${fameGain}` : ""}`,
+      L("ACCOUNT_SECURITY_SOLD"),
+      `${FL_I18N.L("FERTILITY_AND_A_COLLECTOR_BOUGHT_YOUR_PAINTING", { TITLE: painting.title, USD: usd(price) })}<br><br>+${fans} fans${fameGain ? ` · Fame +${fameGain}` : ""}`,
     );
     addFans(fans);
     if (after) {
@@ -783,19 +815,19 @@ document.getElementById("ageBtn").addEventListener("click", () => {
 // Used by many files: keep these top-level names as they are.
 /** Numbers 0 to 12 as words ("Two"). The index is the number. */
 const NUM_WORDS = [
-  "No",
-  "One",
-  "Two",
-  "Three",
-  "Four",
-  "Five",
-  "Six",
-  "Seven",
-  "Eight",
-  "Nine",
-  "Ten",
-  "Eleven",
-  "Twelve",
+  L("WAR_AND_NO"),
+  FL_I18N.L("FERTILITY_AND_ONE"),
+  FL_I18N.L("FERTILITY_AND_TWO"),
+  FL_I18N.L("FERTILITY_AND_THREE"),
+  FL_I18N.L("FERTILITY_AND_FOUR"),
+  FL_I18N.L("FERTILITY_AND_FIVE"),
+  FL_I18N.L("FERTILITY_AND_SIX"),
+  FL_I18N.L("FERTILITY_AND_SEVEN"),
+  FL_I18N.L("FERTILITY_AND_EIGHT"),
+  FL_I18N.L("FERTILITY_AND_NINE"),
+  FL_I18N.L("FERTILITY_AND_TEN"),
+  FL_I18N.L("FERTILITY_AND_ELEVEN"),
+  FL_I18N.L("CARS_TWELVE"),
 ];
 /** Ordinal number: 1 gives "1st", 12 gives "12th", 23 gives "23rd". */
 const ordN = (num) =>
@@ -803,7 +835,7 @@ const ordN = (num) =>
 /** Capitalizes the first letter of a text. */
 const capFirst = (text) => text[0].toUpperCase() + text.slice(1);
 /** A count with "year" or "years": 1 year, 2 years. */
-const yrs = (count) => `${count} year${count === 1 ? "" : "s"}`;
+const yrs = (count) => FL_I18N.L("FERTILITY_AND_YEAR", { COUNT: count, VALUE: count === 1 ? "" : "s" });
 /** The red X icon used to close popup cards. */
 const X_RED =
   '<svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg>';
@@ -819,7 +851,7 @@ const whenClear = (action) =>
  */
 
 function jCard({
-  tag = "Justice",
+  tag = FL_I18N.L("FERTILITY_AND_JUSTICE"),
   brick: brick,
   green: green,
   person: person,
@@ -846,7 +878,7 @@ function jCard({
   const tagHtml = person
     ? `<div class="ev-tag${brick ? " brick" : ""}" style="margin-top:12px"><img class="ev-av" src="emoji/1f464.png"><span class="who">${person.name}</span><span class="kind">${tag}</span></div>`
     : `<div class="jm-tag${brick ? " brick" : ""}" style="margin-top:12px">${tag}</div>`;
-  ev.innerHTML = `<div class="jcw"${green ? " data-green" : ""}>${close ? `<div class="jm-x" id="jcX" style="left:-14px;top:-14px">${X_RED}</div>` : ""}${tagHtml}\n      <h4><img src="${iconSrc}" alt=""><span>${title}</span></h4>\n      ${lead ? `<div class="lead">${lead}</div>` : ""}\n      ${rows.length ? `<table class="jc"><tbody>${rows.map(([label, value]) => `<tr><td><b>${label}:</b> ${value}</td></tr>`).join("")}</tbody></table>` : ""}\n      ${barsTitle ? `<div class="ev-bars-h">${barsTitle}</div>` : ""}\n      ${bars.length ? `<div class="ev-bars${bars.some((bar) => bar[3]) ? " pct" : ""}">${bars.map(([label, amount, color, note]) => `<b>${label}</b><i><u style="width:${Math.max(amount, 3)}%;background:${color || barCol(amount)}"></u></i>${note ? `<em>${note}</em>` : ""}`).join("")}</div>` : ""}\n      ${choices.map((choice, index) => `<button class="jm-apply ev-btn${choice[2] === "gold" ? " gd" : choice[2] === "green" ? " hr-green" : choice[2] === "dark" ? " dk" : choice[2] === "gray" ? " gy" : choice[2] === "tgreen" ? " tg" : choice[2] === "tyellow" ? " ty" : choice[2] === "tred" ? " tr" : ""}" data-c="${index}">${choice[0]}</button>`).join("")}\n      ${ok ? '<button class="jm-apply ev-btn hr-green" data-c="ok">OK</button>' : ""}\n      ${surprise ? '<div class="ev-surprise"><img src="emoji/1f3b2.png"><span>Surprise me!</span></div>' : ""}</div>`;
+  ev.innerHTML = `<div class="jcw"${green ? " data-green" : ""}>${close ? `<div class="jm-x" id="jcX" style="left:-14px;top:-14px">${X_RED}</div>` : ""}${tagHtml}\n      <h4><img src="${iconSrc}" alt=""><span>${title}</span></h4>\n      ${lead ? `<div class="lead">${lead}</div>` : ""}\n      ${rows.length ? `<table class="jc"><tbody>${rows.map(([label, value]) => `<tr><td><b>${label}:</b> ${value}</td></tr>`).join("")}</tbody></table>` : ""}\n      ${barsTitle ? `<div class="ev-bars-h">${barsTitle}</div>` : ""}\n      ${bars.length ? `<div class="ev-bars${bars.some((bar) => bar[3]) ? " pct" : ""}">${bars.map(([label, amount, color, note]) => `<b>${label}</b><i><u style="width:${Math.max(amount, 3)}%;background:${color || barCol(amount)}"></u></i>${note ? `<em>${note}</em>` : ""}`).join("")}</div>` : ""}\n      ${choices.map((choice, index) => `<button class="jm-apply ev-btn${choice[2] === "gold" ? " gd" : choice[2] === "green" ? " hr-green" : choice[2] === "dark" ? " dk" : choice[2] === "gray" ? " gy" : choice[2] === "tgreen" ? " tg" : choice[2] === "tyellow" ? " ty" : choice[2] === "tred" ? " tr" : ""}" data-c="${index}">${choice[0]}</button>`).join("")}\n      ${ok ? '<button class="jm-apply ev-btn hr-green" data-c="ok">OK</button>' : ""}\n      ${surprise ? `<div class="ev-surprise"><img src="emoji/1f3b2.png"><span>${FL_I18N.L("RELATIONSHIPS_AND_SURPRISE_ME")}</span></div>` : ""}</div>`;
   if (person) {
     ev.querySelector(".ev-av").replaceWith(
       npcFace(person.look, person.g, person.age, person.mood || "happy", "ev-av"),

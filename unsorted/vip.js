@@ -66,71 +66,71 @@
 
   const GROUPS = [
     {
-      title: "Core & VIP Items",
+      title: L("VIP_CORE_VIP_ITEMS"),
       ids: [
-        ["bitizen", "Bitizenship", "Premium features and extra content"],
-        ["godmode", "God Mode", "Customize characters and start royal lives"],
-        ["pacifier", "Golden Pacifier", "Extra control over your children"],
-        ["hollywood", "Hollywood Star", "Instant fame in entertainment careers"],
-        ["passport", "Golden Passport", "Choose any country when emigrating"],
-        ["timemachine", "Time Machine", "Travel back to earlier years"],
-        ["jailcard", "Get Out of Jail Free Card", "Walk out of prison"],
-        ["blade", "Assassin's Blade", "A special item from the shop"],
-        ["potion", "Promiscuity Potion", "Protection from in-game diseases"],
+        ["bitizen", FL_I18N.L("MENUS_AND_BITIZENSHIP"), L("VIP_PREMIUM_FEATURES_AND_EXTRA_CONTENT")],
+        ["godmode", L("MENUS_AND_GOD_MODE"), L("VIP_CUSTOMIZE_CHARACTERS_AND_START_ROYAL")],
+        ["pacifier", L("PERK_PACIFIER"), L("VIP_EXTRA_CONTROL_OVER_YOUR_CHILDREN")],
+        ["hollywood", L("MENUS_AND_HOLLYWOOD_STAR"), L("VIP_INSTANT_FAME_IN_ENTERTAINMENT_CAREERS")],
+        ["passport", L("TIMBER_METALS_GOLDEN_PASSPORT"), L("VIP_CHOOSE_ANY_COUNTRY_WHEN_EMIGRATING")],
+        ["timemachine", L("TIMBER_METALS_TIME_MACHINE"), L("VIP_TRAVEL_BACK_TO_EARLIER_YEARS")],
+        ["jailcard", L("VIP_GET_OUT_OF_JAIL_FREE"), L("VIP_WALK_OUT_OF_PRISON")],
+        ["blade", L("PERK_BLADE"), L("VIP_A_SPECIAL_ITEM_FROM_THE")],
+        ["potion", L("PERK_POTION"), L("VIP_PROTECTION_FROM_IN_GAME_DISEASES")],
       ],
     },
     {
-      title: "Careers & Job Packs",
+      title: L("VIP_CAREERS_JOB_PACKS"),
       ids: [
-        ["boss", "Boss Mode", "All current and future Job Packs"],
-        ["actor", "Actor", "Become a TV or movie star"],
-        ["astronaut", "Astronaut", "Explore the cosmos"],
-        ["business", "Business", "Start, acquire or lead a company"],
-        ["dealer", "Dealer", "Join a drug cartel"],
-        ["mafia", "Mafia", "Join an organized crime syndicate"],
-        ["model", "Model", "Become a famous supermodel"],
-        ["producer", "Music Producer", "Produce music and build an empire"],
-        ["musician", "Musician", "Join a band or go solo"],
-        ["politician", "Politician", "Run for political office"],
-        ["athlete", "Pro Athlete", "Become a professional athlete"],
-        ["hustler", "Street Hustler", "Hit the streets and hustle"],
-        ["fighter", "Ultimate Fighter", "Fight your way to the top"],
-        ["vampire", "Vampire Mode", "Live a very long, very pale life"],
-        ["director", "Movie Director", "Become a famous director"],
+        ["boss", L("MENUS_AND_BOSS_MODE"), L("VIP_ALL_CURRENT_AND_FUTURE_JOB")],
+        ["actor", FL_I18N.L("JOBS_ACTOR"), L("VIP_BECOME_A_TV_OR_MOVIE")],
+        ["astronaut", FL_I18N.L("JOBS_ASTRONAUT"), L("VIP_EXPLORE_THE_COSMOS")],
+        ["business", FL_I18N.L("KID_EVENTS_BUSINESS"), L("VIP_START_ACQUIRE_OR_LEAD_A")],
+        ["dealer", FL_I18N.L("JOBS_AND_DEALER"), L("VIP_JOIN_A_DRUG_CARTEL")],
+        ["mafia", FL_I18N.L("JOBS_MAFIA"), L("VIP_JOIN_AN_ORGANIZED_CRIME_SYNDICATE")],
+        ["model", FL_I18N.L("JOBS_MODEL"), L("VIP_BECOME_A_FAMOUS_SUPERMODEL")],
+        ["producer", L("JOBS_MUSIC_PRODUCER"), L("VIP_PRODUCE_MUSIC_AND_BUILD_AN")],
+        ["musician", FL_I18N.L("JOBS_MUSICIAN"), L("VIP_JOIN_A_BAND_OR_GO")],
+        ["politician", FL_I18N.L("JOBS_POLITICIAN"), L("VIP_RUN_FOR_POLITICAL_OFFICE")],
+        ["athlete", L("JOBS_AND_PRO_ATHLETE"), L("VIP_BECOME_A_PROFESSIONAL_ATHLETE")],
+        ["hustler", L("JOBS_STREET_HUSTLER"), L("VIP_HIT_THE_STREETS_AND_HUSTLE")],
+        ["fighter", L("VIP_ULTIMATE_FIGHTER"), L("VIP_FIGHT_YOUR_WAY_TO_THE")],
+        ["vampire", L("MENUS_AND_VAMPIRE_MODE"), L("VIP_LIVE_A_VERY_LONG_VERY")],
+        ["director", L("MENUS_AND_MOVIE_DIRECTOR"), L("VIP_BECOME_A_FAMOUS_DIRECTOR")],
       ],
     },
     {
-      title: "Expansions & Bundles",
+      title: L("VIP_EXPANSIONS_BUNDLES"),
       ids: [
-        ["luxury", "Luxury Lifestyle", "The VIP lifestyle perks"],
-        ["outdoor", "Outdoor Lifestyle", "Spend time with nature"],
-        ["investor", "Investor Expansion", "Stocks, bonds, crypto and more"],
-        ["cult", "CULT Expansion", "Start a commune and lead followers"],
-        ["landlord", "Landlord Expansion", "Tenants, exclusive homes and more"],
-        ["casino", "Casino Expansion", "Start your own casino"],
-        ["racing", "Racing Expansion", "Street races, F1 races and more"],
-        ["agent", "Secret Agent Expansion", "Start a spy agency"],
-        ["blackmarket", "Black Market Expansion", "Museums and contraband"],
-        ["zoo", "Zoo Expansion", "Open your own zoo"],
-        ["fame", "Fame & Fortune", "A life of pure luxury"],
-        ["crimepays", "Crime Pays", "Become a wealthy crime lord"],
-        ["party", "Party Animal", "Take a walk on the wild side"],
+        ["luxury", L("MENUS_AND_LUXURY_LIFESTYLE"), L("VIP_THE_VIP_LIFESTYLE_PERKS")],
+        ["outdoor", L("MENUS_AND_OUTDOOR_LIFESTYLE"), L("VIP_SPEND_TIME_WITH_NATURE")],
+        ["investor", L("VIP_INVESTOR_EXPANSION"), L("VIP_STOCKS_BONDS_CRYPTO_AND_MORE")],
+        ["cult", L("VIP_CULT_EXPANSION"), L("VIP_START_A_COMMUNE_AND_LEAD")],
+        ["landlord", L("VIP_LANDLORD_EXPANSION"), L("VIP_TENANTS_EXCLUSIVE_HOMES_AND_MORE")],
+        ["casino", L("VIP_CASINO_EXPANSION"), L("VIP_START_YOUR_OWN_CASINO")],
+        ["racing", L("VIP_RACING_EXPANSION"), L("VIP_STREET_RACES_F1_RACES_AND")],
+        ["agent", L("VIP_SECRET_AGENT_EXPANSION"), L("VIP_START_A_SPY_AGENCY")],
+        ["blackmarket", L("VIP_BLACK_MARKET_EXPANSION"), L("VIP_MUSEUMS_AND_CONTRABAND")],
+        ["zoo", L("VIP_ZOO_EXPANSION"), L("VIP_OPEN_YOUR_OWN_ZOO")],
+        ["fame", L("VIP_FAME_FORTUNE"), L("VIP_A_LIFE_OF_PURE_LUXURY")],
+        ["crimepays", L("VIP_CRIME_PAYS"), L("VIP_BECOME_A_WEALTHY_CRIME_LORD")],
+        ["party", L("VIP_PARTY_ANIMAL"), L("VIP_TAKE_A_WALK_ON_THE")],
       ],
     },
     {
-      title: "Extra Items",
+      title: L("VIP_EXTRA_ITEMS"),
       ids: [
-        ["resume", "Golden Resume", "Get that dream job"],
-        ["diploma", "Golden Diploma", "Become an overnight expert"],
-        ["bracelet", "Friendship Bracelet", "Become everyone's favorite person"],
-        ["aura", "Aura Ring", "Generate swag without trying"],
-        ["pixie", "Dab of Pixie Dust", "Take the trip of a lifetime"],
-        ["neko", "Golden Neko Statue", "Make it rain"],
-        ["piggy", "Golden Piggy Bank", "Get rich quick"],
-        ["wrench", "Golden Wrench", "Auto-maintain every vehicle"],
-        ["streak", "Streak Savers (x5)", "Keep your streak alive"],
-        ["vault", "Challenge Vault", "Access past challenges"],
-        ["superstar", "Superstar", "Unlock an exclusive theme"],
+        ["resume", L("PERK_RESUME"), L("VIP_GET_THAT_DREAM_JOB")],
+        ["diploma", L("PERK_DIPLOMA"), L("VIP_BECOME_AN_OVERNIGHT_EXPERT")],
+        ["bracelet", L("PERK_BRACELET"), L("VIP_BECOME_EVERYONE_S_FAVORITE_PERSON")],
+        ["aura", L("PERK_AURA"), L("VIP_GENERATE_SWAG_WITHOUT_TRYING")],
+        ["pixie", L("PERK_PIXIE"), L("VIP_TAKE_THE_TRIP_OF_A")],
+        ["neko", L("PERK_NEKO"), L("VIP_MAKE_IT_RAIN")],
+        ["piggy", L("PERK_PIGGY"), L("VIP_GET_RICH_QUICK")],
+        ["wrench", L("PERK_WRENCH"), L("VIP_AUTO_MAINTAIN_EVERY_VEHICLE")],
+        ["streak", L("MENUS_AND_STREAK_SAVERS_X5"), L("VIP_KEEP_YOUR_STREAK_ALIVE")],
+        ["vault", L("MENUS_AND_CHALLENGE_VAULT"), L("VIP_ACCESS_PAST_CHALLENGES")],
+        ["superstar", FL_I18N.L("MENUS_AND_SUPERSTAR"), L("VIP_UNLOCK_AN_EXCLUSIVE_THEME")],
       ],
     },
   ];
@@ -140,32 +140,32 @@
   const ISLANDS = {
     logo: "islands/island-01-modern-villa.png",
     private: [
-      ISLAND("island-01-modern-villa", "Modern Villa Island", "A glass-and-pool villa with its own dock"),
-      ISLAND("island-02-spanish-villa", "Spanish Villa Island", "Terracotta roofs on a rocky hill"),
-      ISLAND("island-03-tiki-huts", "Tiki Huts Island", "Stilt huts, loungers and a beach umbrella"),
-      ISLAND("island-04-manor-house", "Manor Island", "A grand manor with gardens and a gazebo"),
-      ISLAND("island-05-farm-water-tower", "Farm Island", "Cottages, crops and a water tower"),
-      ISLAND("island-06-jungle-cabin", "Jungle Cabin Island", "One cabin hidden under the palms"),
-      ISLAND("island-07-lighthouse", "Lighthouse Island", "A working lighthouse and keeper's home"),
-      ISLAND("island-08-pool-house", "Pool House Island", "A flat-roof house with a big pool"),
-      ISLAND("island-09-windmill-farm", "Windmill Island", "A windmill, farm and vegetable fields"),
-      ISLAND("island-10-cliff-house", "Cliff House Island", "A modern house carved into the rock"),
-      ISLAND("island-11-village-shop", "Village Island", "A tiny town with a shop and water tower"),
-      ISLAND("island-12-golf-course", "Golf Island", "Your own private golf course"),
+      ISLAND("island-01-modern-villa", L("ELITE_LIFE_MODERN_VILLA_ISLAND"), L("VIP_A_GLASS_AND_POOL_VILLA")),
+      ISLAND("island-02-spanish-villa", L("ELITE_LIFE_SPANISH_VILLA_ISLAND"), L("VIP_TERRACOTTA_ROOFS_ON_A_ROCKY")),
+      ISLAND("island-03-tiki-huts", L("ELITE_LIFE_TIKI_HUTS_ISLAND"), L("VIP_STILT_HUTS_LOUNGERS_AND_A")),
+      ISLAND("island-04-manor-house", L("ELITE_LIFE_MANOR_ISLAND"), L("VIP_A_GRAND_MANOR_WITH_GARDENS")),
+      ISLAND("island-05-farm-water-tower", L("ELITE_LIFE_FARM_ISLAND"), L("VIP_COTTAGES_CROPS_AND_A_WATER")),
+      ISLAND("island-06-jungle-cabin", L("ELITE_LIFE_JUNGLE_CABIN_ISLAND"), L("VIP_ONE_CABIN_HIDDEN_UNDER_THE")),
+      ISLAND("island-07-lighthouse", L("ELITE_LIFE_LIGHTHOUSE_ISLAND"), L("VIP_A_WORKING_LIGHTHOUSE_AND_KEEPER")),
+      ISLAND("island-08-pool-house", L("ELITE_LIFE_POOL_HOUSE_ISLAND"), L("VIP_A_FLAT_ROOF_HOUSE_WITH")),
+      ISLAND("island-09-windmill-farm", L("ELITE_LIFE_WINDMILL_ISLAND"), L("VIP_A_WINDMILL_FARM_AND_VEGETABLE")),
+      ISLAND("island-10-cliff-house", L("ELITE_LIFE_CLIFF_HOUSE_ISLAND"), L("VIP_A_MODERN_HOUSE_CARVED_INTO")),
+      ISLAND("island-11-village-shop", L("ELITE_LIFE_VILLAGE_ISLAND"), L("VIP_A_TINY_TOWN_WITH_A")),
+      ISLAND("island-12-golf-course", L("ELITE_LIFE_GOLF_ISLAND"), L("VIP_YOUR_OWN_PRIVATE_GOLF_COURSE")),
     ],
     wild: [
-      ISLAND("wild-01-lagoon-hill", "Lagoon Hill", "An untouched island with a hidden lagoon"),
-      ISLAND("wild-02-rocky-peak", "Rocky Peak", "A steep rocky peak above the beach"),
-      ISLAND("wild-03-meadow", "Meadow Isle", "Green meadows and a quiet shore"),
-      ISLAND("wild-04-yacht-villa", "Yacht Villa", "A villa on the rocks with a yacht moored"),
-      ISLAND("wild-05-cave-island", "Cave Island", "Sea caves under a tall cliff"),
-      ISLAND("wild-06-flat-meadow", "Flat Meadow", "A low, wide island ready to build on"),
-      ISLAND("wild-07-lighthouse", "Lighthouse Isle", "A lighthouse on a wild rocky shore"),
-      ISLAND("wild-08-lagoon-cave", "Lagoon Cave", "A turquoise pool inside a rock arch"),
-      ISLAND("wild-09-stilt-hut", "Stilt Hut", "A lone hut on stilts by the water"),
-      ISLAND("wild-10-white-villa", "White Villa", "A white villa with a pool on the shore"),
-      ISLAND("wild-11-palm-meadow", "Palm Meadow", "Palm trees and open grass"),
-      ISLAND("wild-12-arch-cave", "Arch Cave", "A natural stone arch over the sand"),
+      ISLAND("wild-01-lagoon-hill", L("ELITE_LIFE_LAGOON_HILL"), L("VIP_AN_UNTOUCHED_ISLAND_WITH_A")),
+      ISLAND("wild-02-rocky-peak", L("ELITE_LIFE_ROCKY_PEAK"), L("VIP_A_STEEP_ROCKY_PEAK_ABOVE")),
+      ISLAND("wild-03-meadow", L("ELITE_LIFE_MEADOW_ISLE"), L("VIP_GREEN_MEADOWS_AND_A_QUIET")),
+      ISLAND("wild-04-yacht-villa", L("ELITE_LIFE_YACHT_VILLA"), L("VIP_A_VILLA_ON_THE_ROCKS")),
+      ISLAND("wild-05-cave-island", L("ELITE_LIFE_CAVE_ISLAND"), L("VIP_SEA_CAVES_UNDER_A_TALL")),
+      ISLAND("wild-06-flat-meadow", L("ELITE_LIFE_FLAT_MEADOW"), L("VIP_A_LOW_WIDE_ISLAND_READY")),
+      ISLAND("wild-07-lighthouse", L("ELITE_LIFE_LIGHTHOUSE_ISLE"), L("VIP_A_LIGHTHOUSE_ON_A_WILD")),
+      ISLAND("wild-08-lagoon-cave", L("ELITE_LIFE_LAGOON_CAVE"), L("VIP_A_TURQUOISE_POOL_INSIDE_A")),
+      ISLAND("wild-09-stilt-hut", L("ELITE_LIFE_STILT_HUT"), L("VIP_A_LONE_HUT_ON_STILTS")),
+      ISLAND("wild-10-white-villa", L("ELITE_LIFE_WHITE_VILLA"), L("VIP_A_WHITE_VILLA_WITH_A")),
+      ISLAND("wild-11-palm-meadow", L("ELITE_LIFE_PALM_MEADOW"), L("VIP_PALM_TREES_AND_OPEN_GRASS")),
+      ISLAND("wild-12-arch-cave", L("ELITE_LIFE_ARCH_CAVE"), L("VIP_A_NATURAL_STONE_ARCH_OVER")),
     ],
   };
 
@@ -245,10 +245,10 @@
     else remove();
     if (typeof notice === "function")
       notice(
-        on ? "VIP Everything enabled" : "VIP Everything disabled",
+        on ? L("VIP_VIP_EVERYTHING_ENABLED") : L("VIP_VIP_EVERYTHING_DISABLED"),
         on
-          ? "Every premium pack, career and item is now unlocked."
-          : "The packs added by this mod were locked again. Anything you already owned is still yours.",
+          ? L("VIP_EVERY_PREMIUM_PACK_CAREER_AND")
+          : L("VIP_THE_PACKS_ADDED_BY_THIS"),
         () => openVip(),
         true,
       );
@@ -256,7 +256,7 @@
 
   function openVip(opts) {
     if (typeof play === "function") play("choice");
-    sTitle.textContent = "VIP EVERYTHING";
+    sTitle.textContent = L("VIP_VIP_EVERYTHING");
     sSub.style.display = "none";
     sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;";
     sBack.onclick = () => openMainMenu();
@@ -268,24 +268,24 @@
     // Islands are on sale in Shopping (Archipelago Estates): these rows open that showroom
     const soonRow = (name, desc, img) =>
       `<div class="row" data-vipisland="1"><img src="${img}" alt="" style="object-fit:contain"><div class="t"><b>${name}</b><span>${desc}</span></div>` +
-      `<div class="mkt-price">SHOP</div></div>`;
+      `<div class="mkt-price">${FL_I18N.L("VIP_SHOP")}</div></div>`;
     const islands =
-      `<div class="sec" id="vipIslandsSec">Islands · Now in Shopping</div>` +
-      soonRow("Archipelago Estates", "Buy a private or wild island in Shopping", ISLANDS.logo) +
-      `<div class="sec">Private Islands</div>` +
+      `<div class="sec" id="vipIslandsSec">${FL_I18N.L("VIP_ISLANDS_NOW_IN_SHOPPING")}</div>` +
+      soonRow(L("ELITE_LIFE_ARCHIPELAGO_ESTATES"), L("VIP_BUY_A_PRIVATE_OR_WILD"), ISLANDS.logo) +
+      `<div class="sec">${FL_I18N.L("VIP_PRIVATE_ISLANDS")}</div>` +
       ISLANDS.private.map(([, name, desc, img]) => soonRow(name, desc, img)).join("") +
-      `<div class="sec">Wild Islands</div>` +
+      `<div class="sec">${FL_I18N.L("VIP_WILD_ISLANDS")}</div>` +
       ISLANDS.wild.map(([, name, desc, img]) => soonRow(name, desc, img)).join("");
     // [Perks pack] Golden Pacifier: pick the sex of your next baby
     const P = window.FL_PERKS && packOn("perks") ? window.FL_PERKS : null;
-    const baby = P && P.owns("pacifier") ? (P.babySex() === "m" ? "Boy" : P.babySex() === "f" ? "Girl" : "Surprise me") : null;
+    const baby = P && P.owns("pacifier") ? (P.babySex() === "m" ? FL_I18N.L("RELATIONSHIPS_AND_BOY") : P.babySex() === "f" ? FL_I18N.L("RELATIONSHIPS_AND_GIRL") : L("VIP_SURPRISE_ME")) : null;
     const perkWish = baby
-      ? `<div class="sec">Perks</div><div class="row" id="perkBaby"><img src="mkt/pacifier.png" alt=""><div class="t"><b>Golden Pacifier</b><span>Next baby: ${baby}. Tap to change.</span></div></div>`
+      ? `<div class="sec">${FL_I18N.L("PERKS_TITLE")}</div><div class="row" id="perkBaby"><img src="mkt/pacifier.png" alt=""><div class="t"><b>${FL_I18N.L("PERK_PACIFIER")}</b><span>${FL_I18N.L("VIP_NEXT_BABY_TAP_TO_CHANGE", { BABY: baby })}</span></div></div>`
       : "";
     sList.innerHTML =
-      `<div class="sec">${on ? "All VIP unlocked" : "VIP locked"}</div>` +
+      `<div class="sec">${on ? L("VIP_ALL_VIP_UNLOCKED") : L("VIP_VIP_LOCKED")}</div>` +
       `<div class="row" id="vipToggle" style="background:${on ? "#eef8e8" : "#fbe6e6"}"><img src="mkt/bitizen.png" alt="">` +
-      `<div class="t"><b>VIP Everything</b><span>${on ? "Every premium pack is active. Tap to lock it again." : "Tap to unlock every premium pack, career and item."}</span></div>` +
+      `<div class="t"><b>${FL_I18N.L("VIP_VIP_EVERYTHING_2")}</b><span>${on ? L("VIP_EVERY_PREMIUM_PACK_IS_ACTIVE") : L("VIP_TAP_TO_UNLOCK_EVERY_PREMIUM")}</span></div>` +
       `<img class="ck" src="${check}" alt=""></div>` +
       GROUPS.map(
         (group) =>
@@ -294,7 +294,7 @@
       ).join("") +
       islands +
       perkWish +
-      `<div class="mm-foot" style="padding:10px 14px;text-align:left">VIP Everything is a mod. The switch works immediately and the setting is saved in this browser.</div>`;
+      `<div class="mm-foot" style="padding:10px 14px;text-align:left">${FL_I18N.L("VIP_VIP_EVERYTHING_IS_A_MOD")}</div>`;
     const toggle = document.getElementById("vipToggle");
     if (toggle) toggle.onclick = () => setVip(!isOn());
     const babyRow = document.getElementById("perkBaby");
@@ -319,23 +319,23 @@
   }
 
   const PREMIUM = [
-    ["bitizen", "Bitizenship", "Premium features and extra content"],
-    ["godmode", "God Mode", "Customize characters and start royal lives"],
-    ["investor", "Investor Expansion Pack", "Stocks, bonds, crypto and more"],
-    ["cult", "CULT Expansion Pack", "Start a commune and lead followers"],
-    ["hollywood", "Hollywood Star", "Skyrocket your way to stardom"],
-    ["actor", "Actor", "Become a famous TV or movie star"],
-    ["astronaut", "Astronaut", "Explore the cosmos"],
-    ["business", "Business", "Start, acquire or lead a company"],
-    ["dealer", "Dealer", "Join a drug cartel"],
-    ["mafia", "Mafia", "Join an organized crime syndicate"],
-    ["model", "Model", "Become a famous supermodel"],
-    ["producer", "Music Producer", "Become a famous music producer"],
-    ["musician", "Musician", "Join a band or go solo"],
-    ["politician", "Politician", "Run for political office"],
-    ["athlete", "Pro Athlete", "Become a professional athlete"],
-    ["hustler", "Street Hustler", "Hit the streets and hustle"],
-    ["timemachine", "Unlimited Time Machine", "Go back in time as much as you want"],
+    ["bitizen", FL_I18N.L("MENUS_AND_BITIZENSHIP"), L("VIP_PREMIUM_FEATURES_AND_EXTRA_CONTENT")],
+    ["godmode", L("MENUS_AND_GOD_MODE"), L("VIP_CUSTOMIZE_CHARACTERS_AND_START_ROYAL")],
+    ["investor", L("MENUS_AND_INVESTOR_EXPANSION_PACK"), L("VIP_STOCKS_BONDS_CRYPTO_AND_MORE")],
+    ["cult", L("MENUS_AND_CULT_EXPANSION_PACK"), L("VIP_START_A_COMMUNE_AND_LEAD")],
+    ["hollywood", L("MENUS_AND_HOLLYWOOD_STAR"), L("VIP_SKYROCKET_YOUR_WAY_TO_STARDOM")],
+    ["actor", FL_I18N.L("JOBS_ACTOR"), L("VIP_BECOME_A_FAMOUS_TV_OR")],
+    ["astronaut", FL_I18N.L("JOBS_ASTRONAUT"), L("VIP_EXPLORE_THE_COSMOS")],
+    ["business", FL_I18N.L("KID_EVENTS_BUSINESS"), L("VIP_START_ACQUIRE_OR_LEAD_A")],
+    ["dealer", FL_I18N.L("JOBS_AND_DEALER"), L("VIP_JOIN_A_DRUG_CARTEL")],
+    ["mafia", FL_I18N.L("JOBS_MAFIA"), L("VIP_JOIN_AN_ORGANIZED_CRIME_SYNDICATE")],
+    ["model", FL_I18N.L("JOBS_MODEL"), L("VIP_BECOME_A_FAMOUS_SUPERMODEL")],
+    ["producer", L("JOBS_MUSIC_PRODUCER"), L("VIP_BECOME_A_FAMOUS_MUSIC_PRODUCER")],
+    ["musician", FL_I18N.L("JOBS_MUSICIAN"), L("VIP_JOIN_A_BAND_OR_GO")],
+    ["politician", FL_I18N.L("JOBS_POLITICIAN"), L("VIP_RUN_FOR_POLITICAL_OFFICE")],
+    ["athlete", L("JOBS_AND_PRO_ATHLETE"), L("VIP_BECOME_A_PROFESSIONAL_ATHLETE")],
+    ["hustler", L("JOBS_STREET_HUSTLER"), L("VIP_HIT_THE_STREETS_AND_HUSTLE")],
+    ["timemachine", L("MENUS_AND_UNLIMITED_TIME_MACHINE"), L("VIP_GO_BACK_IN_TIME_AS")],
   ];
 
   // Con VIP apagado, el Marketplace base oculta estos packs porque no están
@@ -348,11 +348,11 @@
       const owned = readOwned();
       sList.insertAdjacentHTML(
         "afterbegin",
-        '<div class="sec" id="vipPremiumPacks">Premium Packs</div>' +
+        `<div class="sec" id="vipPremiumPacks">${FL_I18N.L("VIP_PREMIUM_PACKS")}</div>` +
           PREMIUM.map(
             ([id, name, desc]) =>
-              `<div class="row" data-vipbuy="${id}"><img src="mkt/${id}.png" alt=""><div class="t"><b>${name}</b><span>${owned.includes(id) ? "Owned" : desc}</span></div>` +
-              `${owned.includes(id) ? '<img class="mkt-owned" src="mkt/owned.png" alt="Owned">' : '<div class="mkt-price">FREE ZOMG!</div>'}</div>`,
+              `<div class="row" data-vipbuy="${id}"><img src="mkt/${id}.png" alt=""><div class="t"><b>${name}</b><span>${owned.includes(id) ? FL_I18N.L("ERA_ACTIVITIES_OWNED") : desc}</span></div>` +
+              `${owned.includes(id) ? '<img class="mkt-owned" src="mkt/owned.png" alt="Owned">' : `<div class="mkt-price">${FL_I18N.L("VIP_FREE_ZOMG")}</div>`}</div>`,
           ).join(""),
       );
       sList.querySelectorAll("[data-vipbuy]").forEach((row) => {
@@ -360,11 +360,11 @@
           const id = row.dataset.vipbuy;
           const current = readOwned();
           if (current.includes(id))
-            return notice("Already owned", `You already own ${id}.`, null, true);
+            return notice(L("VIP_ALREADY_OWNED"), L("VIP_YOU_ALREADY_OWN", { ID: id }), null, true);
           writeOwned([...current, id]);
           new Audio("sounds/a16_sndLuxuryPurchaseAsset.wav").play().catch(() => {});
           openMarketplace();
-          notice("Thank you!", "That pack is now yours. Enjoy!", null, true);
+          notice(L("FAMILY_TREE_THANK_YOU"), L("VIP_THAT_PACK_IS_NOW_YOURS"), null, true);
         };
       });
     } catch (e) {
@@ -381,8 +381,8 @@
         const on = isOn();
         sList.insertAdjacentHTML(
           "afterbegin",
-          `<div class="sec">Account</div><div class="row" id="vipRow"><img src="mkt/bitizen.png" alt="">` +
-            `<div class="t"><b>VIP Everything</b><span>${on ? "All premium packs unlocked" : "Premium packs locked · tap to unlock"}</span></div>` +
+          `<div class="sec">${FL_I18N.L("MONEY_AND_ACCOUNT_3")}</div><div class="row" id="vipRow"><img src="mkt/bitizen.png" alt="">` +
+            `<div class="t"><b>${FL_I18N.L("VIP_VIP_EVERYTHING_2")}</b><span>${on ? L("VIP_ALL_PREMIUM_PACKS_UNLOCKED") : L("VIP_PREMIUM_PACKS_LOCKED_TAP_TO")}</span></div>` +
             `${typeof CHEV !== "undefined" ? CHEV : ""}</div>`,
         );
         const row = document.getElementById("vipRow");
@@ -392,7 +392,7 @@
           row.insertAdjacentHTML(
             "afterend",
             `<div class="row" id="vipIslandsRow"><img src="${ISLANDS.logo}" alt="" style="object-fit:contain">` +
-              `<div class="t"><b>Islands</b><span>Buy your own island in Shopping</span></div>` +
+              `<div class="t"><b>${FL_I18N.L("VIP_ISLANDS")}</b><span>${FL_I18N.L("VIP_BUY_YOUR_OWN_ISLAND_IN")}</span></div>` +
               `${typeof CHEV !== "undefined" ? CHEV : ""}</div>`,
           );
         const isl = document.getElementById("vipIslandsRow");

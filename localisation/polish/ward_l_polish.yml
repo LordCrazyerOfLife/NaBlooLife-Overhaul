@@ -1,0 +1,12 @@
+﻿l_polish:
+ WARD_CALL_HOME:0 "Sprawdź Dom"
+ WARD_CALL_YOUR:0 "Sprawdź your $BY$"
+ WARD_TAKE_THEM:0 "Weź je"
+ WARD_CALL_THE_NURSE:0 "Sprawdź the nurse"
+ WARD_ASK_THEM_TO_STOP:0 "Poproś ich, żeby przestali"
+ WARD_NEW_ARRIVAL:0 "Nowy przybysz"
+ WARD_KEEP_IT_PRIVATE:0 "Zachowaj to dla siebie"
+ WARD_CALL_MY_THERAPIST_OR_SOMEONE:0 "Sprawdź my therapist or someone I trust"
+ WARD_NO_ONE:0 "Nikt"
+ WARD_PATIENT:0 "pacjent"
+ WARD_WEEKS:0 "$S$ tyg."

@@ -46,7 +46,13 @@ function askPw(siteKey, siteName, done) {
 // Passwords are 6 to 24 characters long (the input stops at 24; shorter ones are refused).
 function pwCard(siteName, save, curPw, siteKey) {
   setTimeout(() => {
-    ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">Social</div>\n        <h4><img src="emoji/1f512.png" alt=""><span>Password</span></h4>\n        <div class="lead">${curPw ? `Change the password for your ${siteName} account.` : `Pick a password for your ${siteName} account.`}<br><br>Using the same password everywhere is easy to remember, until one of those sites gets hacked.</div>\n        <label class="hr-lab">Password:</label><div class="hr-sel txt"><input id="pwIn" maxlength="24" autocomplete="off" spellcheck="false"\n          style="width:100%;height:40px;border:none;background:transparent;font:inherit;font-size:17px;padding:0 10px" value="${escAttr(curPw || usualPw())}"></div>\n        <div class="lead" id="pwHint" style="font-size:14px;margin:10px 0 18px"></div>\n        <button class="jm-apply ev-btn" id="pwGen">Make a strong password</button><button class="jm-apply ev-btn" id="socGo">Use this password</button>`;
+    ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("MONEY_AND_SOCIAL")}</div>
+        <h4><img src="emoji/1f512.png" alt=""><span>${FL_I18N.L("BANKING_AND_PASSWORD_2")}</span></h4>
+        <div class="lead">${curPw ? L("ACCOUNT_SECURITY_CHANGE_THE_PASSWORD_FOR_YOUR", { SITE_NAME: siteName }) : L("ACCOUNT_SECURITY_PICK_A_PASSWORD_FOR_YOUR", { SITE_NAME: siteName })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_USING_THE_SAME_PASSWORD_EVERYWHERE")}</div>
+        <label class="hr-lab">${FL_I18N.L("BANKING_AND_PASSWORD")}</label><div class="hr-sel txt"><input id="pwIn" maxlength="24" autocomplete="off" spellcheck="false"
+          style="width:100%;height:40px;border:none;background:transparent;font:inherit;font-size:17px;padding:0 10px" value="${escAttr(curPw || usualPw())}"></div>
+        <div class="lead" id="pwHint" style="font-size:14px;margin:10px 0 18px"></div>
+        <button class="jm-apply ev-btn" id="pwGen">${FL_I18N.L("BANKING_AND_MAKE_A_STRONG_PASSWORD")}</button><button class="jm-apply ev-btn" id="socGo">${FL_I18N.L("ACCOUNT_SECURITY_USE_THIS_PASSWORD")}</button>`;
     ev.style.overflow = "visible";
     const closeCard = () => {
       evWrap.classList.remove("open");
@@ -57,8 +63,8 @@ function pwCard(siteName, save, curPw, siteKey) {
     const update = () => {
       const reused = pwReuse(input.value, siteKey);
       hint.textContent = reused
-        ? `You already use this password on ${reused} other account${reused > 1 ? "s" : ""}.`
-        : "You don't use this password anywhere else.";
+        ? L("BANKING_AND_YOU_ALREADY_USE_THIS_PASSWORD", { REUSED: reused, VALUE: reused > 1 ? "s" : "" })
+        : L("BANKING_AND_YOU_DON_T_USE_THIS");
     };
     input.oninput = update;
     update();
@@ -72,7 +78,7 @@ function pwCard(siteName, save, curPw, siteKey) {
       const typed = input.value.trim();
       closeCard();
       if (typed.length < 6) {
-        return notice("Too short", "Passwords need at least 6 characters.", null, true);
+        return notice(L("BANKING_AND_TOO_SHORT"), L("BANKING_AND_PASSWORDS_NEED_AT_LEAST_6"), null, true);
       }
       save(typed);
     };
@@ -88,80 +94,80 @@ const BREACHES = [
     2007,
     2018,
     1,
-    "an old 2007 backup of our database, including usernames, email addresses and scrambled passwords, was stolen",
+    L("ACCOUNT_SECURITY_AN_OLD_2007_BACKUP_OF"),
   ],
   [
     "myspace",
     2008,
     2016,
     1,
-    "usernames, email addresses and passwords from accounts made before June 2013 were stolen and put up for sale online",
+    L("ACCOUNT_SECURITY_USERNAMES_EMAIL_ADDRESSES_AND_PASSWORDS"),
   ],
   [
     "psn",
     2011,
     2011,
     1,
-    "an attacker broke into the PlayStation Network and took account details, including names, email addresses, birthdates and passwords. PSN was taken offline for 23 days",
+    L("ACCOUNT_SECURITY_AN_ATTACKER_BROKE_INTO_THE"),
   ],
   [
     "steam",
     2011,
     2011,
     1,
-    "intruders got into a Steam database containing usernames, scrambled passwords and email addresses",
+    L("ACCOUNT_SECURITY_INTRUDERS_GOT_INTO_A_STEAM"),
   ],
-  ["linkedin", 2012, 2012, 1, "millions of LinkedIn passwords were stolen and posted online"],
+  ["linkedin", 2012, 2012, 1, L("ACCOUNT_SECURITY_MILLIONS_OF_LINKEDIN_PASSWORDS_WERE")],
   [
     "leagueoflegends",
     2012,
     2012,
     1,
-    "attackers took usernames, email addresses and scrambled passwords from some of our servers",
+    L("ACCOUNT_SECURITY_ATTACKERS_TOOK_USERNAMES_EMAIL_ADDRESSES"),
   ],
   [
     "battlenet",
     2012,
     2012,
     1,
-    "attackers got into our network and took email addresses, security answers and scrambled passwords",
+    L("ACCOUNT_SECURITY_ATTACKERS_GOT_INTO_OUR_NETWORK"),
   ],
-  ["tumblr", 2013, 2016, 1, "a set of email addresses and scrambled passwords from early 2013 was stolen"],
-  ["neopets", 2013, 2016, 1, "usernames, email addresses and passwords from Neopets accounts were stolen"],
+  ["tumblr", 2013, 2016, 1, L("ACCOUNT_SECURITY_A_SET_OF_EMAIL_ADDRESSES")],
+  ["neopets", 2013, 2016, 1, L("ACCOUNT_SECURITY_USERNAMES_EMAIL_ADDRESSES_AND_PASSWORDS_2")],
   [
     "twitter",
     2018,
     2018,
     0,
-    "a bug stored passwords unmasked in an internal log. We fixed it and found no sign anyone misused them, but we recommend changing your password",
+    L("ACCOUNT_SECURITY_A_BUG_STORED_PASSWORDS_UNMASKED"),
   ],
   [
     "instagram",
     2019,
     2019,
     0,
-    "some passwords were stored in a readable format on our internal systems. Nobody outside the company saw them, but we recommend changing your password",
+    L("ACCOUNT_SECURITY_SOME_PASSWORDS_WERE_STORED_IN"),
   ],
   [
     "webkinz",
     2019,
     2019,
     1,
-    "the Webkinz World forums were hacked and usernames and scrambled passwords were taken",
+    L("ACCOUNT_SECURITY_THE_WEBKINZ_WORLD_FORUMS_WERE"),
   ],
   [
     "animaljam",
     2020,
     2020,
     1,
-    "a database with usernames, email addresses and scrambled passwords was stolen from a third-party service we use",
+    L("ACCOUNT_SECURITY_A_DATABASE_WITH_USERNAMES_EMAIL"),
   ],
   [
     "neopets",
     2022,
     2022,
     1,
-    "a database with account details, including passwords, was stolen and offered for sale",
+    L("ACCOUNT_SECURITY_A_DATABASE_WITH_ACCOUNT_DETAILS"),
   ],
 ];
 function breachYear() {
@@ -207,13 +213,13 @@ function breachYear() {
           acct.email,
           siteName,
           pwYear === leakYear
-            ? `Important: ${siteName} security incident`
-            : `Important information about your ${siteName} account`,
-          `${pwYear === leakYear ? "We recently discovered that" : `We recently learned that in ${pwYear},`} ${note}.${samePw ? " As a precaution, we've reset your password. You'll need to make a new one next time you sign in." : ""}${active ? " If you used the same password on any other site, change it there right away." : ""}`,
+            ? L("ACCOUNT_SECURITY_IMPORTANT_SECURITY_INCIDENT", { SITE_NAME: siteName })
+            : L("ACCOUNT_SECURITY_IMPORTANT_INFORMATION_ABOUT_YOUR_ACCOUNT", { SITE_NAME: siteName }),
+          `${pwYear === leakYear ? L("ACCOUNT_SECURITY_WE_RECENTLY_DISCOVERED_THAT") : L("ACCOUNT_SECURITY_WE_RECENTLY_LEARNED_THAT_IN", { PW_YEAR: pwYear })} ${note}.${samePw ? FL_I18N.L("ACCOUNT_SECURITY_AS_A_PRECAUTION_WE_VE") : ""}${active ? FL_I18N.L("ACCOUNT_SECURITY_IF_YOU_USED_THE_SAME") : ""}`,
         );
       }
       say(
-        `${siteName} told me my account data was ${active ? "stolen" : "exposed"} in a ${pwYear === leakYear ? "" : `${pwYear} `}data breach.`,
+        L("ACCOUNT_SECURITY_TOLD_ME_MY_ACCOUNT_DATA", { SITE_NAME: siteName, VALUE: active ? "stolen" : "exposed", VALUE_2: pwYear === leakYear ? "" : `${pwYear} ` }),
       );
       if (!found && year - leakYear <= 1) {
         found = {
@@ -238,14 +244,14 @@ function breachCard({ k: siteKey, n: siteName, by: year, leaks: leaks, pw: pw })
     const names = [...new Set(otherSites.map((key) => socOf(key)[1]))].slice(0, 3);
     const total = otherSites.length + mailAccts.length;
     return jCard({
-      tag: "Social",
+      tag: FL_I18N.L("MONEY_AND_SOCIAL"),
       iconSrc: socIcon(socBase(siteKey)),
-      title: "Data breach",
+      title: L("ACCOUNT_SECURITY_DATA_BREACH"),
       surprise: false,
-      lead: `${siteName} was hacked${year < socYear() - 1 ? ` back in ${year}` : ""} and your password leaked.<br><br>You use the same password on ${mailAccts.map((acct) => acct.addr).join(", ")}${names.length ? ` and ${names.join(", ")}` : ""}. Hackers try leaked passwords everywhere, and whoever gets into your email can get into everything linked to it.`,
+      lead: `${FL_I18N.L("ACCOUNT_SECURITY_WAS_HACKED_AND_YOUR_PASSWORD", { SITE_NAME: siteName, VALUE: year < socYear() - 1 ? FL_I18N.L("ACCOUNT_SECURITY_BACK_IN", { YEAR: year }) : "" })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_YOU_USE_THE_SAME_PASSWORD", { JOIN: mailAccts.map((acct) => acct.addr).join(", "), VALUE: names.length ? ` and ${names.join(", ")}` : "" })}`,
       choices: [
         [
-          "Change it everywhere",
+          L("ACCOUNT_SECURITY_CHANGE_IT_EVERYWHERE"),
           () => {
             otherSites.forEach((site) => setPw(site, uniquePw()));
             if (bankPwOf() === pw) {
@@ -256,20 +262,20 @@ function breachCard({ k: siteKey, n: siteName, by: year, leaks: leaks, pw: pw })
               acct.pw = uniquePw();
               acct.pwY = socYear();
             });
-            say(`My ${siteName} password leaked, so I changed it everywhere I used it, including my email.`);
+            say(L("ACCOUNT_SECURITY_MY_PASSWORD_LEAKED_SO_I", { SITE_NAME: siteName }));
             notice(
-              "Locked down",
-              `You changed your password on ${total} account${total > 1 ? "s" : ""}.`,
+              L("ACCOUNT_SECURITY_LOCKED_DOWN"),
+              L("ACCOUNT_SECURITY_YOU_CHANGED_YOUR_PASSWORD_ON", { TOTAL: total, VALUE: total > 1 ? "s" : "" }),
               null,
               true,
             );
           },
         ],
         [
-          "Ignore it",
+          L("MILEV_GENERAL_IGNORE_IT"),
           () => {
             say(
-              `My ${siteName} password leaked in a data breach. I didn't change it anywhere, not even on my email.`,
+              L("ACCOUNT_SECURITY_MY_PASSWORD_LEAKED_IN_A", { SITE_NAME: siteName }),
             );
           },
         ],
@@ -278,40 +284,40 @@ function breachCard({ k: siteKey, n: siteName, by: year, leaks: leaks, pw: pw })
   }
   if (!otherSites.length) {
     return notice(
-      "Data breach",
-      `${siteName} was ${leaks ? "hacked" : "caught storing passwords badly"}${year < socYear() - 1 ? ` back in ${year}` : ""}, and your account was affected.${leaks ? " Your password there was reset, and you don't use it anywhere else, so you're safe." : " Changing your password is a good idea."}`,
+      L("ACCOUNT_SECURITY_DATA_BREACH"),
+      L("ACCOUNT_SECURITY_WAS_AND_YOUR_ACCOUNT_WAS", { SITE_NAME: siteName, VALUE: leaks ? "hacked" : L("ACCOUNT_SECURITY_CAUGHT_STORING_PASSWORDS_BADLY"), VALUE_2: year < socYear() - 1 ? FL_I18N.L("ACCOUNT_SECURITY_BACK_IN", { YEAR: year }) : "", VALUE_3: leaks ? FL_I18N.L("ACCOUNT_SECURITY_YOUR_PASSWORD_THERE_WAS_RESET") : FL_I18N.L("ACCOUNT_SECURITY_CHANGING_YOUR_PASSWORD_IS_A") }),
       null,
       true,
     );
   }
   jCard({
-    tag: "Social",
+    tag: FL_I18N.L("MONEY_AND_SOCIAL"),
     iconSrc: socIcon(socBase(siteKey)),
-    title: "Data breach",
+    title: L("ACCOUNT_SECURITY_DATA_BREACH"),
     surprise: false,
-    lead: `${siteName} was hacked${year < socYear() - 1 ? ` back in ${year}` : ""} and your password leaked.<br><br>You use the same password on ${otherSites.length} other account${otherSites.length > 1 ? "s" : ""} (${[...new Set(otherSites.map((key) => socOf(key)[1]))].slice(0, 4).join(", ")}). Hackers try leaked passwords everywhere.`,
+    lead: `${FL_I18N.L("ACCOUNT_SECURITY_WAS_HACKED_AND_YOUR_PASSWORD", { SITE_NAME: siteName, VALUE: year < socYear() - 1 ? FL_I18N.L("ACCOUNT_SECURITY_BACK_IN", { YEAR: year }) : "" })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_YOU_USE_THE_SAME_PASSWORD_2", { LENGTH: otherSites.length, VALUE: otherSites.length > 1 ? "s" : "", JOIN: [...new Set(otherSites.map((key) => socOf(key)[1]))].slice(0, 4).join(", ") })}`,
     choices: [
       [
-        "Change it everywhere",
+        L("ACCOUNT_SECURITY_CHANGE_IT_EVERYWHERE"),
         () => {
           otherSites.forEach((site) => setPw(site, uniquePw()));
           if (bankPwOf() === pw) {
             state.bankPw = uniquePw();
             state.bankPwY = socYear();
           }
-          say(`My ${siteName} password leaked, so I changed it everywhere I used it.`);
+          say(L("ACCOUNT_SECURITY_MY_PASSWORD_LEAKED_SO_I_2", { SITE_NAME: siteName }));
           notice(
-            "Locked down",
-            `You changed your password on ${otherSites.length} account${otherSites.length > 1 ? "s" : ""}.`,
+            L("ACCOUNT_SECURITY_LOCKED_DOWN"),
+            L("ACCOUNT_SECURITY_YOU_CHANGED_YOUR_PASSWORD_ON_2", { LENGTH: otherSites.length, VALUE: otherSites.length > 1 ? "s" : "" }),
             null,
             true,
           );
         },
       ],
       [
-        "Ignore it",
+        L("MILEV_GENERAL_IGNORE_IT"),
         () => {
-          say(`My ${siteName} password leaked in a data breach. I didn't change it anywhere.`);
+          say(L("ACCOUNT_SECURITY_MY_PASSWORD_LEAKED_IN_A_2", { SITE_NAME: siteName }));
         },
       ],
     ],
@@ -359,20 +365,20 @@ function stuffCard(siteKey, value, leak) {
   const base = socBase(siteKey);
   const [, siteName, info] = socOf(siteKey);
   const place = pickR([
-    "Russia",
-    "Brazil",
-    "Vietnam",
-    "Nigeria",
-    "Romania",
-    "Indonesia",
-    "an unknown device",
+    FL_I18N.L("MY_JOB_RUSSIA"),
+    FL_I18N.L("RELATIONSHIPS_AND_BRAZIL"),
+    FL_I18N.L("MY_JOB_VIETNAM"),
+    FL_I18N.L("BANKING_AND_NIGERIA"),
+    FL_I18N.L("BANKING_AND_ROMANIA"),
+    FL_I18N.L("ACCOUNT_SECURITY_INDONESIA"),
+    L("BANKING_AND_AN_UNKNOWN_DEVICE"),
   ]);
   setPw(siteKey, uniquePw());
   if (notSocial(siteKey)) {
-    say(`Someone got into my ${siteName} account with a password that leaked in the ${leak.site} breach.`);
+    say(L("ACCOUNT_SECURITY_SOMEONE_GOT_INTO_MY_ACCOUNT", { SITE_NAME: siteName, SITE: leak.site }));
     return notice(
-      "Account hacked",
-      `Someone in ${place} logged into your ${siteName} account using the password you also used on ${leak.site}, which leaked in its ${leak.y} breach. You reset your password and kicked them out.`,
+      L("ACCOUNT_SECURITY_ACCOUNT_HACKED"),
+      L("ACCOUNT_SECURITY_SOMEONE_IN_LOGGED_INTO_YOUR", { PLACE: place, SITE_NAME: siteName, SITE: leak.site, Y: leak.y }),
       null,
       true,
     );
@@ -380,38 +386,38 @@ function stuffCard(siteKey, value, leak) {
   if (value >= 1000) {
     const handle = loseHandle(siteKey);
     return jCard({
-      tag: "Social",
+      tag: FL_I18N.L("MONEY_AND_SOCIAL"),
       iconSrc: socIcon(base),
-      title: "Account stolen",
+      title: L("ACCOUNT_SECURITY_ACCOUNT_STOLEN"),
       surprise: true,
-      lead: `Hackers logged into your ${siteName} account @${handle} using the same password you used on ${leak.site}, which leaked in its ${leak.y} data breach. They moved @${handle} to their own account and left you with @${acct.handle}.<br><br>What will you do?`,
+      lead: `${FL_I18N.L("ACCOUNT_SECURITY_HACKERS_LOGGED_INTO_YOUR_ACCOUNT", { SITE_NAME: siteName, HANDLE: handle, SITE: leak.site, Y: leak.y, HANDLE_2: handle, HANDLE_3: acct.handle })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          `Report it to ${siteName}`,
+          L("ACCOUNT_SECURITY_REPORT_IT_TO", { SITE_NAME: siteName }),
           () => {
             if (chance(0.25)) {
               acct.handle = handle;
-              say(`${siteName} gave me back @${handle} after hackers stole it with a leaked password.`);
+              say(L("ACCOUNT_SECURITY_GAVE_ME_BACK_AFTER_HACKERS", { SITE_NAME: siteName, HANDLE: handle }));
               return notice(
-                "Recovered",
-                `${siteName} support restored @${handle} to your account.`,
+                FL_I18N.L("ACCOUNT_SECURITY_RECOVERED"),
+                L("ACCOUNT_SECURITY_SUPPORT_RESTORED_TO_YOUR_ACCOUNT", { SITE_NAME: siteName, HANDLE: handle }),
                 null,
                 true,
               );
             }
             say(
-              `Hackers stole my ${siteName} username @${handle} with a password leaked in the ${leak.site} breach. Support couldn't help.`,
+              L("ACCOUNT_SECURITY_HACKERS_STOLE_MY_USERNAME_WITH", { SITE_NAME: siteName, HANDLE: handle, SITE: leak.site }),
             );
-            notice("No luck", `${siteName} support couldn't do anything. @${handle} is gone.`, null, true);
+            notice(L("RELATIONSHIPS_AND_NO_LUCK"), L("ACCOUNT_SECURITY_SUPPORT_COULDN_T_DO_ANYTHING", { SITE_NAME: siteName, HANDLE: handle }), null, true);
           },
         ],
         [
-          "Let it go",
+          L("MILEV_GENERAL_LET_IT_GO"),
           () => {
             say(
-              `Hackers stole my ${siteName} username @${handle} with a password leaked in the ${leak.site} breach.`,
+              L("ACCOUNT_SECURITY_HACKERS_STOLE_MY_USERNAME_WITH_2", { SITE_NAME: siteName, HANDLE: handle, SITE: leak.site }),
             );
-            notice("Gone", `@${handle} is gone.`, null, true);
+            notice(FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), L("ACCOUNT_SECURITY_IS_GONE", { HANDLE: handle }), null, true);
           },
         ],
       ],
@@ -419,11 +425,11 @@ function stuffCard(siteKey, value, leak) {
   }
   const mischief = hackMischief(siteKey, 0.05, 0.2);
   say(
-    `Hackers got into my ${siteName} account with a password leaked in the ${leak.site} breach and ${mischief.log}.`,
+    L("ACCOUNT_SECURITY_HACKERS_GOT_INTO_MY_ACCOUNT", { SITE_NAME: siteName, SITE: leak.site, LOG: mischief.log }),
   );
   notice(
-    "Account hacked",
-    `Someone in ${place} logged into your ${siteName} account using the password you also used on ${leak.site}, which leaked in its ${leak.y} breach. They ${mischief.text} before you got back in.<br><br>You reset your password.${mischief.after}`,
+    L("ACCOUNT_SECURITY_ACCOUNT_HACKED"),
+    `${FL_I18N.L("ACCOUNT_SECURITY_SOMEONE_IN_LOGGED_INTO_YOUR_2", { PLACE: place, SITE_NAME: siteName, SITE: leak.site, Y: leak.y, TEXT: mischief.text })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_YOU_RESET_YOUR_PASSWORD", { AFTER: mischief.after })}`,
     null,
     true,
   );
@@ -436,25 +442,25 @@ function hackMischief(siteKey, minPct = 0.03, maxPct = 0.15) {
   const year = socYear();
   const lost = Math.round((acct.subs || 0) * (minPct + Math.random() * (maxPct - minPct)));
   const lostText = lost
-    ? `<br><br>You lost ${fmtN(lost)} ${lost === 1 ? label.replace(/s$/, "") : label}.`
+    ? `<br><br>${FL_I18N.L("ACCOUNT_SECURITY_YOU_LOST", { FMT_N: fmtN(lost), REPLACE: lost === 1 ? label.replace(/s$/, "") : label })}`
     : "";
   const insult = pickR([
-    "you all suck lol",
-    "this game is trash and so r u",
-    "hacked lmao get rekt",
-    "L + ratio + you got hacked",
+    L("ACCOUNT_SECURITY_YOU_ALL_SUCK_LOL"),
+    L("ACCOUNT_SECURITY_THIS_GAME_IS_TRASH_AND"),
+    L("ACCOUNT_SECURITY_HACKED_LMAO_GET_REKT"),
+    L("ACCOUNT_SECURITY_L_RATIO_YOU_GOT_HACKED"),
   ]);
   const actions = gaming
     ? [
         () => {
-          acct.about = base === "roblox" && year >= 2009 ? rbxFilter(`${insult} shit`) : `${insult} shit`;
+          acct.about = base === "roblox" && year >= 2009 ? rbxFilter(FL_I18N.L("ACCOUNT_SECURITY_SHIT", { INSULT: insult })) : FL_I18N.L("ACCOUNT_SECURITY_SHIT", { INSULT: insult });
           return {
-            text: "changed your About Me to swear words",
-            log: "changed my about me to swear words",
+            text: L("ACCOUNT_SECURITY_CHANGED_YOUR_ABOUT_ME_TO"),
+            log: L("ACCOUNT_SECURITY_CHANGED_MY_ABOUT_ME_TO"),
             after:
               base === "roblox" && year >= 2009
-                ? "<br><br>Roblox's filter turned most of it into ####, but you should fix it."
-                : "<br><br>Change it before a moderator sees it.",
+                ? `<br><br>${FL_I18N.L("ACCOUNT_SECURITY_ROBLOX_S_FILTER_TURNED_MOST")}`
+                : `<br><br>${FL_I18N.L("ACCOUNT_SECURITY_CHANGE_IT_BEFORE_A_MODERATOR")}`,
           };
         },
         ...(base === "roblox" && (rbxOf(siteKey).robux || 0) > 0
@@ -464,8 +470,8 @@ function hackMischief(siteKey, minPct = 0.03, maxPct = 0.15) {
                 const robux = robloxAcct.robux;
                 robloxAcct.robux = 0;
                 return {
-                  text: `spent all your Robux (R$ ${fmtN(robux)}) on junk`,
-                  log: "spent all my Robux",
+                  text: L("ACCOUNT_SECURITY_SPENT_ALL_YOUR_ROBUX_R", { FMT_N: fmtN(robux) }),
+                  log: L("ACCOUNT_SECURITY_SPENT_ALL_MY_ROBUX"),
                   after: "",
                 };
               },
@@ -476,8 +482,8 @@ function hackMischief(siteKey, minPct = 0.03, maxPct = 0.15) {
               () => {
                 const robloxAcct = rbxOf(siteKey).inv.pop();
                 return {
-                  text: `traded away your ${robloxAcct.name || "item"} to their own account`,
-                  log: `traded away my ${robloxAcct.name || "item"}`,
+                  text: L("ACCOUNT_SECURITY_TRADED_AWAY_YOUR_TO_THEIR", { NAME: robloxAcct.name || "item" }),
+                  log: L("ACCOUNT_SECURITY_TRADED_AWAY_MY", { NAME: robloxAcct.name || "item" }),
                   after: "",
                 };
               },
@@ -486,14 +492,14 @@ function hackMischief(siteKey, minPct = 0.03, maxPct = 0.15) {
         () => {
           run();
           return {
-            text: "sent rude messages to everyone on your friends list",
-            log: "sent rude messages to my friends",
+            text: L("ACCOUNT_SECURITY_SENT_RUDE_MESSAGES_TO_EVERYONE"),
+            log: L("ACCOUNT_SECURITY_SENT_RUDE_MESSAGES_TO_MY"),
             after: lostText,
           };
         },
         () => ({
-          text: "changed your avatar to something ridiculous and wore it around every game",
-          log: "messed with my avatar",
+          text: L("ACCOUNT_SECURITY_CHANGED_YOUR_AVATAR_TO_SOMETHING"),
+          log: L("ACCOUNT_SECURITY_MESSED_WITH_MY_AVATAR"),
           after: "",
         }),
       ]
@@ -501,32 +507,32 @@ function hackMischief(siteKey, minPct = 0.03, maxPct = 0.15) {
         () => {
           run();
           return {
-            text: "posted a bunch of embarrassing stuff from your account",
-            log: "posted embarrassing stuff from my account",
+            text: L("ACCOUNT_SECURITY_POSTED_A_BUNCH_OF_EMBARRASSING"),
+            log: L("ACCOUNT_SECURITY_POSTED_EMBARRASSING_STUFF_FROM_MY"),
             after: lostText,
           };
         },
         () => {
           run();
           return {
-            text: `messaged all your ${label} weird links`,
-            log: `messaged my ${label} weird links`,
+            text: L("ACCOUNT_SECURITY_MESSAGED_ALL_YOUR_WEIRD_LINKS", { LABEL: label }),
+            log: L("ACCOUNT_SECURITY_MESSAGED_MY_WEIRD_LINKS", { LABEL: label }),
             after: lostText,
           };
         },
         () => {
-          acct.about = `${insult} shit`;
+          acct.about = FL_I18N.L("ACCOUNT_SECURITY_SHIT", { INSULT: insult });
           return {
-            text: "changed your bio to swear words",
-            log: "changed my bio to swear words",
-            after: "<br><br>Change it back before people screenshot it.",
+            text: L("ACCOUNT_SECURITY_CHANGED_YOUR_BIO_TO_SWEAR"),
+            log: L("ACCOUNT_SECURITY_CHANGED_MY_BIO_TO_SWEAR"),
+            after: `<br><br>${FL_I18N.L("ACCOUNT_SECURITY_CHANGE_IT_BACK_BEFORE_PEOPLE")}`,
           };
         },
         () => {
           run();
           return {
-            text: "started fights in the comments of famous people's posts as you",
-            log: "started fights in comments as me",
+            text: L("ACCOUNT_SECURITY_STARTED_FIGHTS_IN_THE_COMMENTS"),
+            log: L("ACCOUNT_SECURITY_STARTED_FIGHTS_IN_COMMENTS_AS"),
             after: lostText,
           };
         },
@@ -603,16 +609,16 @@ function hackedAcct(siteKey, value) {
       mailTo(
         acct.email,
         siteName,
-        "New sign-in to your account",
-        `Someone signed in to your ${siteName} account from a new device. We've signed everyone out and reset your password.`,
+        L("ACCOUNT_SECURITY_NEW_SIGN_IN_TO_YOUR"),
+        L("ACCOUNT_SECURITY_SOMEONE_SIGNED_IN_TO_YOUR", { SITE_NAME: siteName }),
         null,
         true,
       );
     }
-    say(`Someone guessed my ${siteName} password and was watching on my account.`);
+    say(L("ACCOUNT_SECURITY_SOMEONE_GUESSED_MY_PASSWORD_AND", { SITE_NAME: siteName }));
     return notice(
-      "Account hacked",
-      `Someone guessed your ${siteName} password and was watching on your account. ${siteName} signed them out and reset your password.`,
+      L("ACCOUNT_SECURITY_ACCOUNT_HACKED"),
+      L("ACCOUNT_SECURITY_SOMEONE_GUESSED_YOUR_PASSWORD_AND", { SITE_NAME: siteName, SITE_NAME_2: siteName }),
       null,
       true,
     );
@@ -623,16 +629,16 @@ function hackedAcct(siteKey, value) {
       mailTo(
         acct.email,
         siteName,
-        "New sign-in to your account",
-        `There was a sign-in to @${showHandle(siteKey)} from a new device. If this wasn't you, change your password.`,
+        L("ACCOUNT_SECURITY_NEW_SIGN_IN_TO_YOUR"),
+        L("ACCOUNT_SECURITY_THERE_WAS_A_SIGN_IN", { SHOW_HANDLE: showHandle(siteKey) }),
         null,
         true,
       );
     }
-    say(`Someone got into my ${siteName} account, but I caught it and kicked them out.`);
+    say(L("ACCOUNT_SECURITY_SOMEONE_GOT_INTO_MY_ACCOUNT_2", { SITE_NAME: siteName }));
     return notice(
-      "Hacker kicked out",
-      `Someone guessed your ${siteName} password and logged in, but you got the sign-in alert, changed your password and kicked them out before they did anything.`,
+      L("ACCOUNT_SECURITY_HACKER_KICKED_OUT"),
+      L("ACCOUNT_SECURITY_SOMEONE_GUESSED_YOUR_PASSWORD_AND_2", { SITE_NAME: siteName }),
       null,
       true,
     );
@@ -640,10 +646,10 @@ function hackedAcct(siteKey, value) {
   if (outcome === "spam") {
     setPw(siteKey, uniquePw());
     const mischief = hackMischief(siteKey);
-    say(`Hackers got into my ${siteName} account and ${mischief.log} before I got it back.`);
+    say(L("ACCOUNT_SECURITY_HACKERS_GOT_INTO_MY_ACCOUNT_2", { SITE_NAME: siteName, LOG: mischief.log }));
     return notice(
-      "Account hacked",
-      `Someone guessed your ${siteName} password and ${mischief.text} before you got back in and changed your password.${mischief.after}`,
+      L("ACCOUNT_SECURITY_ACCOUNT_HACKED"),
+      L("ACCOUNT_SECURITY_SOMEONE_GUESSED_YOUR_PASSWORD_AND_3", { SITE_NAME: siteName, TEXT: mischief.text, AFTER: mischief.after }),
       null,
       true,
     );
@@ -666,25 +672,25 @@ function hackedAcct(siteKey, value) {
       acct.email,
       siteName,
       outcome === "changed"
-        ? "Your account information was changed"
-        : "We locked your account to keep it safe",
+        ? L("ACCOUNT_SECURITY_YOUR_ACCOUNT_INFORMATION_WAS_CHANGED")
+        : L("ACCOUNT_SECURITY_WE_LOCKED_YOUR_ACCOUNT_TO"),
       outcome === "changed"
-        ? `The email address on your ${siteName} account was changed to ${mail}.${handle ? ` Your username was also changed from @${handle}.` : ""} If you didn't make this change, your account may have been compromised. Submit an appeal to recover it.`
-        : `We noticed sign-ins to your ${siteName} account that look like someone guessing your password, so we've deactivated it for your safety. Submit an appeal to get it back.`,
+        ? L("ACCOUNT_SECURITY_THE_EMAIL_ADDRESS_ON_YOUR", { SITE_NAME: siteName, MAIL: mail, VALUE: handle ? FL_I18N.L("ACCOUNT_SECURITY_YOUR_USERNAME_WAS_ALSO_CHANGED", { HANDLE: handle }) : "" })
+        : L("ACCOUNT_SECURITY_WE_NOTICED_SIGN_INS_TO", { SITE_NAME: siteName }),
       null,
       true,
     );
   }
   say(
     outcome === "changed"
-      ? `Someone guessed my ${siteName} password and changed the account's email to ${mail}.`
-      : `${siteName} locked my account after someone kept guessing my password.`,
+      ? L("ACCOUNT_SECURITY_SOMEONE_GUESSED_MY_PASSWORD_AND_2", { SITE_NAME: siteName, MAIL: mail })
+      : L("ACCOUNT_SECURITY_LOCKED_MY_ACCOUNT_AFTER_SOMEONE", { SITE_NAME: siteName }),
   );
   notice(
-    outcome === "changed" ? "Account hijacked" : "Account locked",
+    outcome === "changed" ? L("ACCOUNT_SECURITY_ACCOUNT_HIJACKED") : L("MONEY_AND_ACCOUNT_LOCKED"),
     outcome === "changed"
-      ? `Someone guessed your ${siteName} password and changed the account's email to ${mail}.${handle ? ` They also took @${handle}.` : ""}<br><br>The account is disabled until you appeal. Check your email.`
-      : `${siteName} deactivated your account for your safety after someone tried to guess your password.<br><br>Appeal to get it back. Check your email.`,
+      ? `${FL_I18N.L("ACCOUNT_SECURITY_SOMEONE_GUESSED_YOUR_PASSWORD_AND_4", { SITE_NAME: siteName, MAIL: mail, VALUE: handle ? FL_I18N.L("ACCOUNT_SECURITY_THEY_ALSO_TOOK", { HANDLE: handle }) : "" })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_THE_ACCOUNT_IS_DISABLED_UNTIL")}`
+      : `${FL_I18N.L("ACCOUNT_SECURITY_DEACTIVATED_YOUR_ACCOUNT_FOR_YOUR_2", { SITE_NAME: siteName })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_APPEAL_TO_GET_IT_BACK")}`,
     null,
     true,
   );
@@ -729,7 +735,7 @@ function waitBoost(acct, fast) {
   const why = acct.hackWhy || acct.banWhy || "bots";
   return (BAN_WAIT_MAX[why] ?? 0.3) * (0.25 + Math.min(1, (wait - 5) / 14) * 0.75) * (fast ? 0.3 : 1);
 }
-const waitNote = (acct) => (banWait(acct) >= 5 ? ` after waiting ${banWait(acct)} years` : "");
+const waitNote = (acct) => (banWait(acct) >= 5 ? FL_I18N.L("ACCOUNT_SECURITY_AFTER_WAITING_YEARS", { BAN_WAIT: banWait(acct) }) : "");
 const showAcct = (siteKey) => {
   if (state.social[siteKey] && !state.dead) {
     screen.classList.add("open");
@@ -741,19 +747,19 @@ function hackAppealCard(siteKey, extra) {
   const [, siteName] = socOf(siteKey);
   socSelCard({
     icon: socIcon(socBase(siteKey)),
-    title: "Appeal",
+    title: FL_I18N.L("SOCIAL_ACCOUNTS_APPEAL"),
     lead:
       acct.hackWhy === "changed"
-        ? `Someone changed the email on your ${siteName} account to ${acct.hackMail}. Prove the account is yours to get it back.`
-        : `${siteName} deactivated your account for your safety. Prove the account is yours to get it back.`,
-    label: "Pick your appeal:",
-    opts: ["Send proof of ID", "Answer my security questions", "Send an angry message"],
-    btn: "Submit appeal",
+        ? L("ACCOUNT_SECURITY_SOMEONE_CHANGED_THE_EMAIL_ON", { SITE_NAME: siteName, HACK_MAIL: acct.hackMail })
+        : L("ACCOUNT_SECURITY_DEACTIVATED_YOUR_ACCOUNT_FOR_YOUR", { SITE_NAME: siteName }),
+    label: L("SOCIAL_ACCOUNTS_PICK_YOUR_APPEAL"),
+    opts: [L("ACCOUNT_SECURITY_SEND_PROOF_OF_ID"), L("ACCOUNT_SECURITY_ANSWER_MY_SECURITY_QUESTIONS"), L("ACCOUNT_SECURITY_SEND_AN_ANGRY_MESSAGE")],
+    btn: L("SOCIAL_ACCOUNTS_SUBMIT_APPEAL"),
     onGo: (choice) => {
       if (state.age < acct.appealAt) {
         return notice(
-          "Too soon",
-          `${siteName} won't look at another appeal yet. You can try again at age ${acct.appealAt}.`,
+          L("SOCIAL_ACCOUNTS_TOO_SOON"),
+          L("ACCOUNT_SECURITY_WON_T_LOOK_AT_ANOTHER", { SITE_NAME: siteName, APPEAL_AT: acct.appealAt }),
           null,
           true,
         );
@@ -771,20 +777,20 @@ function hackAppealCard(siteKey, extra) {
         }
         restoreAcct(siteKey);
         setPw(siteKey, uniquePw());
-        say(`${siteName} gave my account back after I appealed${note}${handle ? `, with @${handle}` : ""}.`);
+        say(L("ACCOUNT_SECURITY_GAVE_MY_ACCOUNT_BACK_AFTER", { SITE_NAME: siteName, NOTE: note, VALUE: handle ? `, with @${handle}` : "" }));
         if (acct.email) {
           mailTo(
             acct.email,
             siteName,
-            "Your account has been restored",
-            `Your ${siteName} account is yours again. We've set a new password for you.${handle ? ` Your username @${handle} was restored.` : ""}`,
+            L("ACCOUNT_SECURITY_YOUR_ACCOUNT_HAS_BEEN_RESTORED"),
+            L("ACCOUNT_SECURITY_YOUR_ACCOUNT_IS_YOURS_AGAIN", { SITE_NAME: siteName, VALUE: handle ? FL_I18N.L("ACCOUNT_SECURITY_YOUR_USERNAME_WAS_RESTORED", { HANDLE: handle }) : "" }),
             null,
             true,
           );
         }
         notice(
-          "Recovered",
-          `${siteName} restored your account${handle ? ` and gave you back @${handle}` : ""}. You have a new, strong password.`,
+          FL_I18N.L("ACCOUNT_SECURITY_RECOVERED"),
+          L("ACCOUNT_SECURITY_RESTORED_YOUR_ACCOUNT_YOU_HAVE", { SITE_NAME: siteName, VALUE: handle ? FL_I18N.L("ACCOUNT_SECURITY_AND_GAVE_YOU_BACK", { HANDLE: handle }) : "" }),
           () => showAcct(siteKey),
           true,
         );
@@ -792,10 +798,10 @@ function hackAppealCard(siteKey, extra) {
       }
       const pick = rint(1, 2);
       acct.appealAt = state.age + pick;
-      say(`${siteName} denied my appeal to get my hacked account back.`);
+      say(L("ACCOUNT_SECURITY_DENIED_MY_APPEAL_TO_GET", { SITE_NAME: siteName }));
       notice(
-        "Appeal denied",
-        `${siteName} couldn't confirm the account is yours. You can try again in ${pick} year${pick > 1 ? "s" : ""}.`,
+        L("SOCIAL_ACCOUNTS_APPEAL_DENIED"),
+        L("ACCOUNT_SECURITY_COULDN_T_CONFIRM_THE_ACCOUNT", { SITE_NAME: siteName, PICK: pick, VALUE: pick > 1 ? "s" : "" }),
         null,
         true,
       );
@@ -840,7 +846,7 @@ function emailHackedCard(mail, leak, hacker) {
   }
   const where =
     (hacker && hacker.hacked && hacker.hacked.where) ||
-    pickR(["Russia", "Brazil", "Vietnam", "Nigeria", "Romania", "Indonesia", "an unknown device"]);
+    pickR([FL_I18N.L("MY_JOB_RUSSIA"), FL_I18N.L("RELATIONSHIPS_AND_BRAZIL"), FL_I18N.L("MY_JOB_VIETNAM"), FL_I18N.L("BANKING_AND_NIGERIA"), FL_I18N.L("BANKING_AND_ROMANIA"), FL_I18N.L("ACCOUNT_SECURITY_INDONESIA"), L("BANKING_AND_AN_UNKNOWN_DEVICE")]);
   const skill = hacker
     ? Math.max(2, (hacker.hacked && hacker.hacked.skill) || 2)
     : chance(0.5)
@@ -873,19 +879,19 @@ function emailHackedCard(mail, leak, hacker) {
   mail.pwY = socYear();
   say(
     hacker
-      ? `Hackers who got into my backup email ${hacker.addr} used it to reset the password on my main email ${mail.addr}.`
+      ? L("ACCOUNT_SECURITY_HACKERS_WHO_GOT_INTO_MY", { ADDR: hacker.addr, ADDR_2: mail.addr })
       : leak
-        ? `Someone got into my email ${mail.addr} with a password that leaked in the ${leak.site} breach and changed the password.`
-        : `Someone guessed the password to my email ${mail.addr} and changed it. I can't log in anymore.`,
+        ? L("ACCOUNT_SECURITY_SOMEONE_GOT_INTO_MY_EMAIL", { ADDR: mail.addr, SITE: leak.site })
+        : L("ACCOUNT_SECURITY_SOMEONE_GUESSED_THE_PASSWORD_TO", { ADDR: mail.addr }),
   );
   notice(
-    "Email hacked",
+    L("ACCOUNT_SECURITY_EMAIL_HACKED"),
     (hacker
-      ? `The hackers who took over ${hacker.addr} saw it was the backup for ${mail.addr}. They sent a password reset link to it and took over ${mail.addr} too.`
+      ? L("ACCOUNT_SECURITY_THE_HACKERS_WHO_TOOK_OVER", { ADDR: hacker.addr, ADDR_2: mail.addr, ADDR_3: mail.addr })
       : leak
-        ? `Someone in ${where} signed in to ${mail.addr} using the password you also used on ${leak.site}, which leaked in its ${leak.y} breach.`
-        : `Someone in ${where} guessed the password to ${mail.addr}.`) +
-      " They changed the password, so you can't log in anymore.<br><br>Try recovering it in the Email section of Assets.",
+        ? L("ACCOUNT_SECURITY_SOMEONE_IN_SIGNED_IN_TO", { WHERE: where, ADDR: mail.addr, SITE: leak.site, Y: leak.y })
+        : L("ACCOUNT_SECURITY_SOMEONE_IN_GUESSED_THE_PASSWORD", { WHERE: where, ADDR: mail.addr })) +
+      ` ${FL_I18N.L("ACCOUNT_SECURITY_THEY_CHANGED_THE_PASSWORD_SO")}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_TRY_RECOVERING_IT_IN_THE")}`,
     null,
     true,
   );
@@ -950,13 +956,13 @@ function bankHackedCard(leak) {
   if (state.money > 0) {
     txNote = {
       memo: "transfer",
-      type: "Outgoing Wire",
-      desc: `WIRE TRANSFER TO EXT ACCT ${acctNo}`,
+      type: L("ACCOUNT_SECURITY_OUTGOING_WIRE"),
+      desc: L("ACCOUNT_SECURITY_WIRE_TRANSFER_TO_EXT_ACCT", { ACCT_NO: acctNo }),
     };
     state.money = 0;
   }
   funded.forEach((acct) => {
-    sideTx(acct.num, -acct.bal, "Outgoing Wire", `WIRE TRANSFER TO EXT ACCT ${acctNo}`);
+    sideTx(acct.num, -acct.bal, L("ACCOUNT_SECURITY_OUTGOING_WIRE"), L("ACCOUNT_SECURITY_WIRE_TRANSFER_TO_EXT_ACCT", { ACCT_NO: acctNo }));
     acct.bal = 0;
   });
   state.bankPw = uniquePw();
@@ -974,19 +980,19 @@ function bankHackedCard(leak) {
   renderStats();
   bankMailTo(
     bank,
-    "Unusual activity on your account",
-    `We detected transfers of ${usd(total)} out of your accounts to an outside account ending in ${acctNo.slice(4)}. We've locked online banking and reset your password. If you didn't make these transfers, file a dispute right away.`,
+    L("ACCOUNT_SECURITY_UNUSUAL_ACTIVITY_ON_YOUR_ACCOUNT"),
+    L("ACCOUNT_SECURITY_WE_DETECTED_TRANSFERS_OF_OUT", { USD: usd(total), SLICE: acctNo.slice(4) }),
     bankAddr(),
     true,
   );
   say(
     leak
-      ? `Hackers broke into my ${bank} account with a password that leaked in the ${leak.site} breach and stole ${usd(total)}.`
-      : `Hackers guessed my ${bank} password and stole ${usd(total)} from my accounts.`,
+      ? L("ACCOUNT_SECURITY_HACKERS_BROKE_INTO_MY_ACCOUNT", { BANK: bank, SITE: leak.site, USD: usd(total) })
+      : L("ACCOUNT_SECURITY_HACKERS_GUESSED_MY_PASSWORD_AND", { BANK: bank, USD: usd(total) }),
   );
   notice(
-    "Bank account hacked",
-    `${leak ? `Someone logged into your ${bank} account using the password you also used on ${leak.site}, which leaked in its ${leak.y} breach.` : `Someone guessed your ${bank} online banking password.`} They wired out all of your money: ${usd(total)}.<br><br>You can dispute the transfers with your bank (Assets → Bank).`,
+    L("ACCOUNT_SECURITY_BANK_ACCOUNT_HACKED"),
+    `${FL_I18N.L("ACCOUNT_SECURITY_THEY_WIRED_OUT_ALL_OF", { L: leak ? L("ACCOUNT_SECURITY_SOMEONE_LOGGED_INTO_YOUR_ACCOUNT", { BANK: bank, SITE: leak.site, Y: leak.y }) : L("ACCOUNT_SECURITY_SOMEONE_GUESSED_YOUR_ONLINE_BANKING", { BANK: bank }), USD: usd(total) })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_YOU_CAN_DISPUTE_THE_TRANSFERS")}`,
     null,
     true,
   );
@@ -996,20 +1002,20 @@ function bankHackedCard(leak) {
   }
 }
 const BANK_FIGHT = [
-  "You used the same password for everything, didn't you? Our whole savings is GONE!",
-  "How could you let someone empty OUR bank account?!",
-  "That was our money. Our rent, our groceries, everything!",
-  "I told you to change that password years ago!",
-  "We share that account! You don't get to be careless with it!",
-  "Do you even know how long it took us to save that?",
-  "I can't believe I trusted you with our finances.",
-  "What are we supposed to do now? Live on nothing?",
-  "Your password was probably 'password123', wasn't it?",
-  "Don't you dare tell me this isn't your fault!",
-  "I'm so angry I can't even look at you right now.",
-  "Every cent we had is gone because of you!",
-  "Our kids could have gone to college with that money!",
-  "I am never letting you near our money again.",
+  L("ACCOUNT_SECURITY_YOU_USED_THE_SAME_PASSWORD"),
+  L("ACCOUNT_SECURITY_HOW_COULD_YOU_LET_SOMEONE"),
+  L("ACCOUNT_SECURITY_THAT_WAS_OUR_MONEY_OUR"),
+  L("ACCOUNT_SECURITY_I_TOLD_YOU_TO_CHANGE"),
+  L("ACCOUNT_SECURITY_WE_SHARE_THAT_ACCOUNT_YOU"),
+  L("ACCOUNT_SECURITY_DO_YOU_EVEN_KNOW_HOW"),
+  L("ACCOUNT_SECURITY_I_CAN_T_BELIEVE_I"),
+  L("ACCOUNT_SECURITY_WHAT_ARE_WE_SUPPOSED_TO"),
+  L("ACCOUNT_SECURITY_YOUR_PASSWORD_WAS_PROBABLY_PASSWORD123"),
+  L("ACCOUNT_SECURITY_DON_T_YOU_DARE_TELL"),
+  L("ACCOUNT_SECURITY_I_M_SO_ANGRY_I"),
+  L("ACCOUNT_SECURITY_EVERY_CENT_WE_HAD_IS"),
+  L("ACCOUNT_SECURITY_OUR_KIDS_COULD_HAVE_GONE"),
+  L("ACCOUNT_SECURITY_I_AM_NEVER_LETTING_YOU"),
 ];
 function spouseBankFight(lover, amount) {
   if (lover.dead || !lover.married) {
@@ -1017,7 +1023,7 @@ function spouseBankFight(lover, amount) {
   }
   const title = loverTitle(lover);
   const female = lover.g === "f";
-  const pronoun = female ? "She" : "He";
+  const pronoun = female ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
   const objPronoun = female ? "her" : "him";
   const options = [...BANK_FIGHT]
     .sort(() => Math.random() - 0.5)
@@ -1026,11 +1032,11 @@ function spouseBankFight(lover, amount) {
     .join("<br><br>");
   const answer = (done) => {
     lover.rel = 0;
-    say(`My ${title}, ${lover.first}, was furious that our joint bank account got hacked. ${done}`);
+    say(L("ACCOUNT_SECURITY_MY_WAS_FURIOUS_THAT_OUR", { TITLE: title, FIRST: lover.first, DONE: done }));
     renderStats();
     notice(
-      "Relationship ruined",
-      `${lover.first} is livid. Your relationship has hit rock bottom.`,
+      L("ACCOUNT_SECURITY_RELATIONSHIP_RUINED"),
+      L("ACCOUNT_SECURITY_IS_LIVID_YOUR_RELATIONSHIP_HAS", { FIRST: lover.first }),
       null,
       true,
     );
@@ -1045,15 +1051,15 @@ function spouseBankFight(lover, amount) {
       mood: "angry",
     },
     iconSrc: "emoji/1f92c.png",
-    title: "Argument",
-    lead: `Your ${title}, ${lover.first}, found out hackers emptied your joint account (${usd(amount)}).<br><br>${options}<br><br>What will you do?`,
+    title: FL_I18N.L("FIGHT_EVENTS_ARGUMENT"),
+    lead: `${FL_I18N.L("ACCOUNT_SECURITY_YOUR_FOUND_OUT_HACKERS_EMPTIED", { TITLE: title, FIRST: lover.first, USD: usd(amount) })}<br><br>${options}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     surprise: true,
-    bars: [["Relationship", lover.rel]],
+    bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), lover.rel]],
     choices: [
-      [`Apologize to ${objPronoun}`, () => answer("I apologized, but it didn't help.")],
-      ["Blame the hackers", () => answer(`${pronoun} said it was still my fault.`)],
-      ["Argue back", () => answer("We had a huge fight about it.")],
-      ["Promise to get it back", () => answer(`${pronoun} didn't believe me.`)],
+      [L("ACCOUNT_SECURITY_APOLOGIZE_TO", { OBJ_PRONOUN: objPronoun }), () => answer(L("ACCOUNT_SECURITY_I_APOLOGIZED_BUT_IT_DIDN"))],
+      [L("ACCOUNT_SECURITY_BLAME_THE_HACKERS"), () => answer(L("ACCOUNT_SECURITY_SAID_IT_WAS_STILL_MY", { PRONOUN: pronoun }))],
+      [L("MILEV_PARARESCUE_ARGUE_BACK"), () => answer(L("ACCOUNT_SECURITY_WE_HAD_A_HUGE_FIGHT"))],
+      [L("ACCOUNT_SECURITY_PROMISE_TO_GET_IT_BACK"), () => answer(L("ACCOUNT_SECURITY_DIDN_T_BELIEVE_ME", { PRONOUN: pronoun }))],
     ],
   });
 }
@@ -1068,25 +1074,25 @@ function bankAppealCard() {
   }
   if (state.age < claim.appealAt) {
     return notice(
-      "Under review",
-      `${bank} is still looking at your last dispute. Try again next year.`,
+      L("ACCOUNT_SECURITY_UNDER_REVIEW"),
+      L("ACCOUNT_SECURITY_IS_STILL_LOOKING_AT_YOUR", { BANK: bank }),
       null,
       true,
     );
   }
   const choices = [
-    ["File a fraud claim online", 0.5],
-    ["Call the fraud department", 0.4],
-    ["Go to a branch in person", 0.6],
+    [L("ACCOUNT_SECURITY_FILE_A_FRAUD_CLAIM_ONLINE"), 0.5],
+    [L("ACCOUNT_SECURITY_CALL_THE_FRAUD_DEPARTMENT"), 0.4],
+    [L("ACCOUNT_SECURITY_GO_TO_A_BRANCH_IN"), 0.6],
   ];
   socSelCard({
     icon: "emoji/1f3e6.png",
-    title: "Dispute Transfers",
-    tag: "Bank",
-    lead: `Hackers wired ${usd(claim.amt)} out of your ${bank} accounts. Ask the bank to give it back.`,
-    label: "How:",
+    title: L("ACCOUNT_SECURITY_DISPUTE_TRANSFERS"),
+    tag: FL_I18N.L("JOBS_BANK"),
+    lead: L("ACCOUNT_SECURITY_HACKERS_WIRED_OUT_OF_YOUR", { USD: usd(claim.amt), BANK: bank }),
+    label: FL_I18N.L("ACCOUNT_SECURITY_HOW"),
     opts: choices.map((opt) => opt[0]),
-    btn: "Dispute",
+    btn: FL_I18N.L("ACCOUNT_SECURITY_DISPUTE"),
     onGo: (index) => {
       claim.tries++;
       claim.appealAt = state.age + 1;
@@ -1095,31 +1101,31 @@ function bankAppealCard() {
         if (chance(0.6)) {
           txNote = {
             memo: "refund",
-            type: "Fraud Credit",
-            desc: "FRAUD CLAIM CREDIT",
+            type: L("ACCOUNT_SECURITY_FRAUD_CREDIT"),
+            desc: L("ACCOUNT_SECURITY_FRAUD_CLAIM_CREDIT"),
           };
           state.money += claim.amt;
           renderStats();
           bankSound();
           bankMailTo(
             bank,
-            "Your dispute was resolved",
-            `We've finished investigating and credited ${usd(claim.amt)} back to your checking account.`,
+            L("ACCOUNT_SECURITY_YOUR_DISPUTE_WAS_RESOLVED"),
+            L("ACCOUNT_SECURITY_WE_VE_FINISHED_INVESTIGATING_AND", { USD: usd(claim.amt) }),
             bankAddr(),
             true,
           );
-          say(`${bank} investigated and gave me back the ${usd(claim.amt)} hackers stole.`);
+          say(L("ACCOUNT_SECURITY_INVESTIGATED_AND_GAVE_ME_BACK", { BANK: bank, USD: usd(claim.amt) }));
           return notice(
-            "Money returned",
-            `${bank} investigated and returned all ${usd(claim.amt)} to your checking account.`,
+            L("ACCOUNT_SECURITY_MONEY_RETURNED"),
+            L("ACCOUNT_SECURITY_INVESTIGATED_AND_RETURNED_ALL_TO", { BANK: bank, USD: usd(claim.amt) }),
             openBank,
             true,
           );
         } else {
-          say(`${bank} investigated the stolen ${usd(claim.amt)} but refused to refund it.`);
+          say(L("ACCOUNT_SECURITY_INVESTIGATED_THE_STOLEN_BUT_REFUSED", { BANK: bank, USD: usd(claim.amt) }));
           notice(
-            "Claim denied",
-            `${bank} investigated, but because your correct password was used, they ruled the transfers authorized. The money is gone.`,
+            L("ACCOUNT_SECURITY_CLAIM_DENIED"),
+            L("ACCOUNT_SECURITY_INVESTIGATED_BUT_BECAUSE_YOUR_CORRECT", { BANK: bank }),
             openBank,
             true,
           );
@@ -1129,10 +1135,10 @@ function bankAppealCard() {
         if (claim.tries >= 3) {
           claim.done = true;
         }
-        say(`${bank} wouldn't look into the money stolen from my account.`);
+        say(L("ACCOUNT_SECURITY_WOULDN_T_LOOK_INTO_THE", { BANK: bank }));
         return notice(
-          "Not reviewed",
-          `${bank} declined to investigate.${claim.done ? " Your case is closed." : " You can try again next year."}`,
+          L("ACCOUNT_SECURITY_NOT_REVIEWED"),
+          L("ACCOUNT_SECURITY_DECLINED_TO_INVESTIGATE", { BANK: bank, VALUE: claim.done ? FL_I18N.L("ACCOUNT_SECURITY_YOUR_CASE_IS_CLOSED") : FL_I18N.L("ACCOUNT_SECURITY_YOU_CAN_TRY_AGAIN_NEXT") }),
           openBank,
           true,
         );
@@ -1141,7 +1147,13 @@ function bankAppealCard() {
   });
 }
 function emailLoginCard(mail, prov) {
-  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">Email</div>\n      <h4><img src="${socIcon(prov)}" alt=""><span>Sign in</span></h4>\n      <div class="lead">${mail.addr}</div>\n      <label class="hr-lab">Password:</label><div class="hr-sel txt"><input id="pwIn" type="password" maxlength="24" autocomplete="off" spellcheck="false"\n        style="width:100%;height:40px;border:none;background:transparent;font:inherit;font-size:17px;padding:0 10px"></div>\n      <div class="lead" id="pwHint" style="font-size:14px;margin:10px 0 18px;color:#e2401f"></div>\n      <button class="jm-apply ev-btn" id="emForgot">Forgot password?</button><button class="jm-apply ev-btn" id="socGo">Sign in</button>`;
+  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("BANKING_AND_EMAIL_2")}</div>
+      <h4><img src="${socIcon(prov)}" alt=""><span>${FL_I18N.L("WEB_AND_SIGN_IN_3")}</span></h4>
+      <div class="lead">${mail.addr}</div>
+      <label class="hr-lab">${FL_I18N.L("BANKING_AND_PASSWORD")}</label><div class="hr-sel txt"><input id="pwIn" type="password" maxlength="24" autocomplete="off" spellcheck="false"
+        style="width:100%;height:40px;border:none;background:transparent;font:inherit;font-size:17px;padding:0 10px"></div>
+      <div class="lead" id="pwHint" style="font-size:14px;margin:10px 0 18px;color:#e2401f"></div>
+      <button class="jm-apply ev-btn" id="emForgot">${FL_I18N.L("WEB_AND_FORGOT_PASSWORD_2")}</button><button class="jm-apply ev-btn" id="socGo">${FL_I18N.L("WEB_AND_SIGN_IN_3")}</button>`;
   ev.style.overflow = "visible";
   const closeCard = () => {
     evWrap.classList.remove("open");
@@ -1152,8 +1164,8 @@ function emailLoginCard(mail, prov) {
   document.getElementById("socGo").onclick = () => {
     play("choice");
     hint.textContent = document.getElementById("pwIn").value
-      ? "Wrong password. Try again or click Forgot password?"
-      : "Enter your password.";
+      ? L("ACCOUNT_SECURITY_WRONG_PASSWORD_TRY_AGAIN_OR")
+      : L("WEB_AND_ENTER_YOUR_PASSWORD");
   };
   document.getElementById("emForgot").onclick = () => {
     closeCard();
@@ -1169,31 +1181,31 @@ function emailRecoverCard(mail, prov) {
   const factor = 1 - ((hacked.skill || 1) - 1) * 0.12;
   const backupMail = had.backup && (state.emails || []).find((other) => other.addr === had.backup);
   const options = [
-    ...(had.phone ? [["Send a code to my phone", changed.has("phone") ? 0.05 : 0.78]] : []),
-    ...(had.q ? [["Answer my security question", changed.has("q") ? 0.1 : 0.82]] : []),
+    ...(had.phone ? [[L("ACCOUNT_SECURITY_SEND_A_CODE_TO_MY"), changed.has("phone") ? 0.05 : 0.78]] : []),
+    ...(had.q ? [[L("ACCOUNT_SECURITY_ANSWER_MY_SECURITY_QUESTION"), changed.has("q") ? 0.1 : 0.82]] : []),
     ...(had.backup
       ? [
           [
-            "Send a link to my backup email",
+            L("ACCOUNT_SECURITY_SEND_A_LINK_TO_MY"),
             changed.has("backup") || !backupMail || backupMail.hacked ? 0.05 : 0.72,
           ],
         ]
       : []),
-    ["Fill out the recovery form", had.phone || had.q || had.backup ? 0.2 : 0.3],
+    [L("ACCOUNT_SECURITY_FILL_OUT_THE_RECOVERY_FORM"), had.phone || had.q || had.backup ? 0.2 : 0.3],
   ].map(([label, base]) => [label, base * factor]);
   socSelCard({
     icon: socIcon(prov),
-    tag: "Email",
-    title: "Account recovery",
-    lead: `Someone changed the password on ${mail.addr}. Prove the address is yours to get it back.${options.length === 1 ? "<br><br>You never set up a recovery phone, security question or backup email, so the recovery form is all you have." : ""}`,
-    label: "Recover with:",
+    tag: FL_I18N.L("BANKING_AND_EMAIL_2"),
+    title: L("ACCOUNT_SECURITY_ACCOUNT_RECOVERY"),
+    lead: L("ACCOUNT_SECURITY_SOMEONE_CHANGED_THE_PASSWORD_ON", { ADDR: mail.addr, VALUE: options.length === 1 ? `<br><br>${FL_I18N.L("ACCOUNT_SECURITY_YOU_NEVER_SET_UP_A")}` : "" }),
+    label: L("ACCOUNT_SECURITY_RECOVER_WITH"),
     opts: options.map((label) => label[0]),
-    btn: "Recover account",
+    btn: L("ACCOUNT_SECURITY_RECOVER_ACCOUNT"),
     onGo: (index) => {
       if (state.age < hacked.recAt) {
         return notice(
-          "Too soon",
-          `${providerName} won't take another recovery request yet. You can try again at age ${hacked.recAt}.`,
+          L("SOCIAL_ACCOUNTS_TOO_SOON"),
+          L("ACCOUNT_SECURITY_WON_T_TAKE_ANOTHER_RECOVERY", { PROVIDER_NAME: providerName, REC_AT: hacked.recAt }),
           null,
           true,
         );
@@ -1218,15 +1230,15 @@ function emailRecoverCard(mail, prov) {
             mailTo(
               mail.addr,
               providerName,
-              "Your account has been recovered",
-              `You're signed back in to ${mail.addr}. Check your security settings, and if you used your old password anywhere else, change it there too.`,
+              L("ACCOUNT_SECURITY_YOUR_ACCOUNT_HAS_BEEN_RECOVERED"),
+              L("ACCOUNT_SECURITY_YOU_RE_SIGNED_BACK_IN", { ADDR: mail.addr }),
               null,
               true,
             );
-            say(`I got my hacked email ${mail.addr} back.`);
+            say(L("ACCOUNT_SECURITY_I_GOT_MY_HACKED_EMAIL", { ADDR: mail.addr }));
             notice(
-              "Recovered",
-              `${mail.addr} is yours again with a new password.${changed.size ? "<br><br>The hacker changed your recovery info. Check your inbox to see what they did, then set it up again in Security." : "<br><br>Check your inbox to see what happened."}`,
+              FL_I18N.L("ACCOUNT_SECURITY_RECOVERED"),
+              L("ACCOUNT_SECURITY_IS_YOURS_AGAIN_WITH_A", { ADDR: mail.addr, VALUE: changed.size ? `<br><br>${FL_I18N.L("ACCOUNT_SECURITY_THE_HACKER_CHANGED_YOUR_RECOVERY")}` : `<br><br>${FL_I18N.L("ACCOUNT_SECURITY_CHECK_YOUR_INBOX_TO_SEE")}` }),
               () => openEmailProvider(prov),
               true,
             );
@@ -1237,10 +1249,10 @@ function emailRecoverCard(mail, prov) {
         return;
       }
       hacked.recAt = state.age + 1;
-      say(`I couldn't get my hacked email ${mail.addr} back.`);
+      say(L("ACCOUNT_SECURITY_I_COULDN_T_GET_MY", { ADDR: mail.addr }));
       return notice(
-        "Recovery failed",
-        `${options[index][0].startsWith("Send a code") && changed.has("phone") ? "The code went to a phone number that isn't yours anymore. " : options[index][0].startsWith("Answer") && changed.has("q") ? "Your answer didn't match. Someone changed the question. " : options[index][0].startsWith("Send a link") && (changed.has("backup") || !backupMail || backupMail.hacked) ? "The link went to an address you can't get into. " : ""}${providerName} couldn't confirm ${mail.addr} is yours. You can try again next year.`,
+        L("ACCOUNT_SECURITY_RECOVERY_FAILED"),
+        L("ACCOUNT_SECURITY_COULDN_T_CONFIRM_IS_YOURS", { VALUE: options[index][0].startsWith("Send a code") && changed.has("phone") ? FL_I18N.L("ACCOUNT_SECURITY_THE_CODE_WENT_TO_A") : options[index][0].startsWith("Answer") && changed.has("q") ? FL_I18N.L("ACCOUNT_SECURITY_YOUR_ANSWER_DIDN_T_MATCH") : options[index][0].startsWith("Send a link") && (changed.has("backup") || !backupMail || backupMail.hacked) ? FL_I18N.L("ACCOUNT_SECURITY_THE_LINK_WENT_TO_AN") : "", PROVIDER_NAME: providerName, ADDR: mail.addr }),
         null,
         true,
       );
@@ -1252,38 +1264,38 @@ function hackerTrailMail(mail, sender, hacked) {
   const phone = `(${rint(201, 989)}) ${rint(200, 999)}-${String(rint(0, 9999)).padStart(4, "0")}`;
   const alerts = [
     [
-      "New sign-in to your account",
-      `Someone signed in to ${mail.addr} from ${hacked.where || "an unknown device"}. If this wasn't you, your account may be compromised.`,
+      L("ACCOUNT_SECURITY_NEW_SIGN_IN_TO_YOUR"),
+      L("ACCOUNT_SECURITY_SOMEONE_SIGNED_IN_TO_FROM", { ADDR: mail.addr, WHERE: hacked.where || L("BANKING_AND_AN_UNKNOWN_DEVICE") }),
     ],
     [
-      "Your password was changed",
-      `The password for ${mail.addr} was just changed. If you didn't do this, recover your account right away.`,
+      L("ACCOUNT_SECURITY_YOUR_PASSWORD_WAS_CHANGED"),
+      L("ACCOUNT_SECURITY_THE_PASSWORD_FOR_WAS_JUST", { ADDR: mail.addr }),
     ],
   ];
   const changed = hacked.changed || [];
   if (changed.includes("phone")) {
     alerts.push([
-      "Your recovery phone number was changed",
-      `The recovery phone on ${mail.addr} was changed to ${maskPhone(phone)}.`,
+      L("ACCOUNT_SECURITY_YOUR_RECOVERY_PHONE_NUMBER_WAS"),
+      L("ACCOUNT_SECURITY_THE_RECOVERY_PHONE_ON_WAS", { ADDR: mail.addr, MASK_PHONE: maskPhone(phone) }),
     ]);
   }
   if (changed.includes("backup")) {
     alerts.push([
-      "Your backup email was changed",
-      `The backup email for ${mail.addr} was changed to ${subject}.`,
+      L("ACCOUNT_SECURITY_YOUR_BACKUP_EMAIL_WAS_CHANGED"),
+      L("ACCOUNT_SECURITY_THE_BACKUP_EMAIL_FOR_WAS", { ADDR: mail.addr, SUBJECT: subject }),
     ]);
   }
   if (changed.includes("q")) {
     alerts.push([
-      "Your security question was changed",
-      `The security question and answer on ${mail.addr} were changed.`,
+      L("ACCOUNT_SECURITY_YOUR_SECURITY_QUESTION_WAS_CHANGED"),
+      L("ACCOUNT_SECURITY_THE_SECURITY_QUESTION_AND_ANSWER", { ADDR: mail.addr }),
     ]);
   }
   const forwards = [
-    ["Mail forwarding turned on", `All new mail to ${mail.addr} is now being forwarded to ${subject}.`],
-    ["Your contacts were exported", `Your contact list was downloaded from ${mail.addr}.`],
-    ["Messages deleted", `${rint(20, 300)} messages were moved to the trash from ${mail.addr}.`],
-    ["New recovery phone added", `A recovery phone ending in ${phone.slice(-4)} was added to ${mail.addr}.`],
+    [L("ACCOUNT_SECURITY_MAIL_FORWARDING_TURNED_ON"), L("ACCOUNT_SECURITY_ALL_NEW_MAIL_TO_IS", { ADDR: mail.addr, SUBJECT: subject })],
+    [L("ACCOUNT_SECURITY_YOUR_CONTACTS_WERE_EXPORTED"), L("ACCOUNT_SECURITY_YOUR_CONTACT_LIST_WAS_DOWNLOADED", { ADDR: mail.addr })],
+    [L("ACCOUNT_SECURITY_MESSAGES_DELETED"), L("ACCOUNT_SECURITY_MESSAGES_WERE_MOVED_TO_THE", { RINT: rint(20, 300), ADDR: mail.addr })],
+    [L("ACCOUNT_SECURITY_NEW_RECOVERY_PHONE_ADDED"), L("ACCOUNT_SECURITY_A_RECOVERY_PHONE_ENDING_IN", { SLICE: phone.slice(-4), ADDR: mail.addr })],
   ];
   while (alerts.length < 4) {
     alerts.push(forwards.splice(rint(0, forwards.length - 1), 1)[0]);
@@ -1323,7 +1335,12 @@ function aboutCard(siteKey, done) {
   const [, siteName] = socOf(siteKey);
   const acct = state.social[siteKey];
   const isRoblox = socBase(siteKey) === "roblox";
-  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">Social</div>\n      <h4><img src="${socIcon(socBase(siteKey))}" alt=""><span>About Me</span></h4>\n      <div class="lead">What should your ${siteName} About Me say?</div>\n      <label class="hr-lab">About me:</label><div class="hr-sel txt"><input id="abIn" maxlength="120" autocomplete="off" spellcheck="false"\n        style="width:100%;height:40px;border:none;background:transparent;font:inherit;font-size:16px;padding:0 10px" value="${escAttr(acct.about || "")}" placeholder="Say something about yourself"></div>\n      <button class="jm-apply ev-btn" id="socGo">Save</button>`;
+  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("MONEY_AND_SOCIAL")}</div>
+      <h4><img src="${socIcon(socBase(siteKey))}" alt=""><span>${FL_I18N.L("SOCIAL_ACCOUNTS_ABOUT_ME")}</span></h4>
+      <div class="lead">${FL_I18N.L("ACCOUNT_SECURITY_WHAT_SHOULD_YOUR_ABOUT_ME", { SITE_NAME: siteName })}</div>
+      <label class="hr-lab">${FL_I18N.L("ACCOUNT_SECURITY_ABOUT_ME")}</label><div class="hr-sel txt"><input id="abIn" maxlength="120" autocomplete="off" spellcheck="false"
+        style="width:100%;height:40px;border:none;background:transparent;font:inherit;font-size:16px;padding:0 10px" value="${escAttr(acct.about || "")}" placeholder="Say something about yourself"></div>
+      <button class="jm-apply ev-btn" id="socGo">${FL_I18N.L("BANKING_AND_SAVE")}</button>`;
   ev.style.overflow = "visible";
   const closeCard = () => {
     evWrap.classList.remove("open");
@@ -1339,8 +1356,8 @@ function aboutCard(siteKey, done) {
     acct.about = filtered ? rbxFilter(about) : about;
     say(
       about
-        ? `I updated my ${siteName} about me${filtered ? ", but the filter turned part of it into ####" : ""}.`
-        : `I cleared my ${siteName} about me.`,
+        ? L("ACCOUNT_SECURITY_I_UPDATED_MY_ABOUT_ME", { SITE_NAME: siteName, VALUE: filtered ? L("ACCOUNT_SECURITY_BUT_THE_FILTER_TURNED_PART") : "" })
+        : L("ACCOUNT_SECURITY_I_CLEARED_MY_ABOUT_ME", { SITE_NAME: siteName }),
     );
     if (isRoblox && hasBadWord && year < 2009 && chance(0.4)) {
       acct.banned = true;
@@ -1352,25 +1369,25 @@ function aboutCard(siteKey, done) {
         mailTo(
           acct.email,
           siteName,
-          "Your account has been suspended",
-          `Your account @${acct.lostHandle} was suspended for inappropriate content in your About Me. You may appeal after a review period.`,
+          L("ACCOUNT_SECURITY_YOUR_ACCOUNT_HAS_BEEN_SUSPENDED"),
+          L("ACCOUNT_SECURITY_YOUR_ACCOUNT_WAS_SUSPENDED_FOR", { LOST_HANDLE: acct.lostHandle }),
         );
       }
-      say(`${siteName} suspended my account for what I wrote in my about me.`);
+      say(L("ACCOUNT_SECURITY_SUSPENDED_MY_ACCOUNT_FOR_WHAT", { SITE_NAME: siteName }));
       return notice(
-        "Account suspended",
-        `A ${siteName} moderator saw your About Me and suspended @${acct.lostHandle} for inappropriate content.<br><br>You can appeal at age ${acct.appealAt}.`,
+        L("ACCOUNT_SECURITY_ACCOUNT_SUSPENDED"),
+        `${FL_I18N.L("ACCOUNT_SECURITY_A_MODERATOR_SAW_YOUR_ABOUT", { SITE_NAME: siteName, LOST_HANDLE: acct.lostHandle })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_YOU_CAN_APPEAL_AT_AGE", { APPEAL_AT: acct.appealAt })}`,
         done,
         true,
       );
     }
     notice(
-      "About Me",
+      L("SOCIAL_ACCOUNTS_ABOUT_ME"),
       filtered
-        ? `Saved, but ${siteName}'s filter tagged it:<br><br>"${escAttr(acct.about)}"`
+        ? `${FL_I18N.L("ACCOUNT_SECURITY_SAVED_BUT_S_FILTER_TAGGED", { SITE_NAME: siteName })}<br><br>"${escAttr(acct.about)}"`
         : about
-          ? `Your About Me now says:<br><br>"${escAttr(acct.about)}"`
-          : "Your About Me is empty now.",
+          ? `${FL_I18N.L("ACCOUNT_SECURITY_YOUR_ABOUT_ME_NOW_SAYS")}<br><br>"${escAttr(acct.about)}"`
+          : L("ACCOUNT_SECURITY_YOUR_ABOUT_ME_IS_EMPTY"),
       done,
       true,
     );
@@ -1383,7 +1400,13 @@ function renameCard(siteKey, done) {
   const acct = state.social[siteKey];
   const minLen = SOC_MINLEN[socBase(siteKey)] || 1;
   const showFee = socBase(siteKey) === "roblox" && rbxUI();
-  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">Social</div>\n      <h4><img src="${socIcon(socBase(siteKey))}" alt=""><span>Username</span></h4>\n      <div class="lead">Your ${siteName} username is @${showHandle(siteKey)}.<br><br>Pick a new one (${minLen}-15 letters, numbers, dots or underscores).${showFee ? `<br><br>A username change costs R$ ${fmtN(RBX_RENAME)}. You have R$ ${fmtN(rbxOf(siteKey).robux)}.` : ""}</div>\n      <label class="hr-lab">New username:</label><div class="hr-sel txt" style="display:flex;align-items:center"><input id="socName" maxlength="15" autocomplete="off" spellcheck="false"\n        style="flex:1;min-width:0;height:40px;border:none;background:transparent;font:inherit;font-size:17px;padding:0 4px 0 10px" value="${handleOf(siteKey)}">\n        <button id="socRand" aria-label="Random username" style="flex:none;width:32px;height:32px;margin-right:6px;border:none;padding:0;cursor:pointer;background:url(newlife/randomize.png) center/contain no-repeat"></button></div>\n      <button class="jm-apply ev-btn" id="socGo">Change username</button>`;
+  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("MONEY_AND_SOCIAL")}</div>
+      <h4><img src="${socIcon(socBase(siteKey))}" alt=""><span>${FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME")}</span></h4>
+      <div class="lead">${FL_I18N.L("ACCOUNT_SECURITY_YOUR_USERNAME_IS", { SITE_NAME: siteName, SHOW_HANDLE: showHandle(siteKey) })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_PICK_A_NEW_ONE_15", { MIN_LEN: minLen, VALUE: showFee ? `<br><br>${FL_I18N.L("ACCOUNT_SECURITY_A_USERNAME_CHANGE_COSTS_R", { FMT_N: fmtN(RBX_RENAME), FMT_N_2: fmtN(rbxOf(siteKey).robux) })}` : "" })}</div>
+      <label class="hr-lab">${FL_I18N.L("ACCOUNT_SECURITY_NEW_USERNAME")}</label><div class="hr-sel txt" style="display:flex;align-items:center"><input id="socName" maxlength="15" autocomplete="off" spellcheck="false"
+        style="flex:1;min-width:0;height:40px;border:none;background:transparent;font:inherit;font-size:17px;padding:0 4px 0 10px" value="${handleOf(siteKey)}">
+        <button id="socRand" aria-label="Random username" style="flex:none;width:32px;height:32px;margin-right:6px;border:none;padding:0;cursor:pointer;background:url(newlife/randomize.png) center/contain no-repeat"></button></div>
+      <button class="jm-apply ev-btn" id="socGo">${FL_I18N.L("ACCOUNT_SECURITY_CHANGE_USERNAME")}</button>`;
   ev.style.overflow = "visible";
   const closeCard = () => {
     evWrap.classList.remove("open");
@@ -1419,12 +1442,12 @@ function renameCard(siteKey, done) {
     const cleaned = cleanFor(siteKey, newName);
     closeCard();
     if (isBadName(newName) || isBadName(cleaned)) {
-      return notice("Not allowed", `${siteName} doesn't allow that username.`, null, true);
+      return notice(L("BANKING_AND_NOT_ALLOWED"), L("ACCOUNT_SECURITY_DOESN_T_ALLOW_THAT_USERNAME", { SITE_NAME: siteName }), null, true);
     }
     if (cleaned.length < minLen) {
       return notice(
-        "Too short",
-        `${siteName} usernames need at least ${minLen} character${minLen > 1 ? "s" : ""}.`,
+        L("BANKING_AND_TOO_SHORT"),
+        L("ACCOUNT_SECURITY_USERNAMES_NEED_AT_LEAST_CHARACTER", { SITE_NAME: siteName, MIN_LEN: minLen, VALUE: minLen > 1 ? "s" : "" }),
         null,
         true,
       );
@@ -1434,16 +1457,16 @@ function renameCard(siteKey, done) {
     }
     if (showFee && rbxOf(siteKey).robux < RBX_RENAME) {
       return notice(
-        "Not enough Robux",
-        `Changing your ${siteName} username costs R$ ${fmtN(RBX_RENAME)}. You only have R$ ${fmtN(rbxOf(siteKey).robux)}.`,
+        L("ACCOUNT_SECURITY_NOT_ENOUGH_ROBUX"),
+        L("ACCOUNT_SECURITY_CHANGING_YOUR_USERNAME_COSTS_R", { SITE_NAME: siteName, FMT_N: fmtN(RBX_RENAME), FMT_N_2: fmtN(rbxOf(siteKey).robux) }),
         null,
         true,
       );
     }
     const owner = dcTagged(siteKey) ? null : npcOwner(socBase(siteKey), cleaned);
     if (owner && !owner.sold) {
-      say(`I tried to change my ${siteName} username to @${cleaned}, but it was taken.`);
-      return notice("Taken", `Someone already has @${cleaned} on ${siteName}.`, null, true);
+      say(L("ACCOUNT_SECURITY_I_TRIED_TO_CHANGE_MY", { SITE_NAME: siteName, CLEANED: cleaned }));
+      return notice(FL_I18N.L("BANKING_AND_TAKEN"), L("ACCOUNT_SECURITY_SOMEONE_ALREADY_HAS_ON", { CLEANED: cleaned, SITE_NAME: siteName }), null, true);
     }
     const oldHandle = acct.handle;
     acct.handle = cleaned;
@@ -1451,11 +1474,11 @@ function renameCard(siteKey, done) {
       rbxOf(siteKey).robux -= RBX_RENAME;
     }
     say(
-      `I changed my ${siteName} username from @${oldHandle} to @${cleaned}${showFee ? ` for R$ ${fmtN(RBX_RENAME)}` : ""}.`,
+      L("ACCOUNT_SECURITY_I_CHANGED_MY_USERNAME_FROM", { SITE_NAME: siteName, OLD_HANDLE: oldHandle, CLEANED: cleaned, VALUE: showFee ? ` for R$ ${fmtN(RBX_RENAME)}` : "" }),
     );
     notice(
-      "New name",
-      `You're now @${cleaned} on ${siteName}.${showFee ? ` That cost R$ ${fmtN(RBX_RENAME)}.` : ""}`,
+      L("ACCOUNT_SECURITY_NEW_NAME"),
+      L("ACCOUNT_SECURITY_YOU_RE_NOW_ON", { CLEANED: cleaned, SITE_NAME: siteName, VALUE: showFee ? FL_I18N.L("ACCOUNT_SECURITY_THAT_COST_R", { FMT_N: fmtN(RBX_RENAME) }) : "" }),
       done,
       true,
     );
@@ -1614,11 +1637,11 @@ function nameFamilyCard(siteKey, family, [texts, title, line]) {
     {
       buyer: [
         [
-          "Say it's not for sale",
+          L("ACCOUNT_SECURITY_SAY_IT_S_NOT_FOR"),
           () =>
             tell(
               "I told {rel} {name} that @{h} is not for sale.",
-              "Not for sale",
+              L("ACCOUNT_SECURITY_NOT_FOR_SALE"),
               "You told {name} that @{h} isn't for sale.",
               {
                 r: 2,
@@ -1626,7 +1649,7 @@ function nameFamilyCard(siteKey, family, [texts, title, line]) {
             ),
         ],
         [
-          "Hear their offer",
+          L("ACCOUNT_SECURITY_HEAR_THEIR_OFFER"),
           () => {
             say(fill("{Rel} {name} passed along an offer for @{h}."));
             offerCard(siteKey);
@@ -1637,7 +1660,7 @@ function nameFamilyCard(siteKey, family, [texts, title, line]) {
           () =>
             tell(
               "I told {rel} {name} to ignore people asking about @{h}.",
-              "Ignored",
+              FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
               "{name} will ignore them from now on.",
             ),
         ],
@@ -1648,7 +1671,7 @@ function nameFamilyCard(siteKey, family, [texts, title, line]) {
           () =>
             tell(
               "I helped {rel} {name} block the people asking about @{h}.",
-              "Blocked",
+              FL_I18N.L("ACCOUNT_SECURITY_BLOCKED"),
               "You helped {name} block them. It got quieter.",
               {
                 r: 3,
@@ -1656,12 +1679,12 @@ function nameFamilyCard(siteKey, family, [texts, title, line]) {
             ),
         ],
         [
-          "Report them",
+          L("ACCOUNT_SECURITY_REPORT_THEM"),
           () =>
             tell(
               "I reported the people bothering {rel} {name} about @{h}.",
-              "Reported",
-              "You reported the accounts. Some of them got taken down.",
+              FL_I18N.L("WAR_AND_REPORTED"),
+              L("ACCOUNT_SECURITY_YOU_REPORTED_THE_ACCOUNTS_SOME"),
               {
                 r: 2,
               },
@@ -1672,7 +1695,7 @@ function nameFamilyCard(siteKey, family, [texts, title, line]) {
           () =>
             tell(
               "I apologized to {rel} {name} for all the messages about @{h}.",
-              "Sorry",
+              FL_I18N.L("ACCOUNT_SECURITY_SORRY"),
               "{name} appreciated the apology.",
               {
                 r: 4,
@@ -1685,15 +1708,15 @@ function nameFamilyCard(siteKey, family, [texts, title, line]) {
         [
           "Thank {name}",
           () =>
-            tell("I thanked {rel} {name} for being so proud of @{h}.", "Family pride", "{name} beamed.", {
+            tell("I thanked {rel} {name} for being so proud of @{h}.", L("ACCOUNT_SECURITY_FAMILY_PRIDE"), "{name} beamed.", {
               r: 4,
               h: 3,
             }),
         ],
         [
-          "Brag a little too",
+          L("ACCOUNT_SECURITY_BRAG_A_LITTLE_TOO"),
           () =>
-            tell("I bragged about @{h} with {rel} {name}.", "Show-off", "You both had a good laugh.", {
+            tell("I bragged about @{h} with {rel} {name}.", "Show-off", L("ACCOUNT_SECURITY_YOU_BOTH_HAD_A_GOOD"), {
               r: 2,
               h: 4,
             }),
@@ -1703,7 +1726,7 @@ function nameFamilyCard(siteKey, family, [texts, title, line]) {
           () =>
             tell(
               "I asked {rel} {name} to stop bragging about @{h}.",
-              "Toned down",
+              L("ACCOUNT_SECURITY_TONED_DOWN"),
               "{name} looked a little hurt.",
               {
                 r: -3,
@@ -1715,18 +1738,18 @@ function nameFamilyCard(siteKey, family, [texts, title, line]) {
         [
           "Reassure {name}",
           () =>
-            tell("I reassured {rel} {name} that @{h} is safe.", "All good", "{name} feels better now.", {
+            tell("I reassured {rel} {name} that @{h} is safe.", L("ACCOUNT_SECURITY_ALL_GOOD"), "{name} feels better now.", {
               r: 3,
             }),
         ],
         [
-          "Lock the account down",
+          L("ACCOUNT_SECURITY_LOCK_THE_ACCOUNT_DOWN"),
           () => {
             acct.twofa = true;
             tell(
               "I turned on two-factor login for @{h} after {rel} {name} worried about it.",
-              "Locked down",
-              "Your account is much harder to break into now.",
+              L("ACCOUNT_SECURITY_LOCKED_DOWN"),
+              L("ACCOUNT_SECURITY_YOUR_ACCOUNT_IS_MUCH_HARDER"),
               {
                 r: 2,
               },
@@ -1734,11 +1757,11 @@ function nameFamilyCard(siteKey, family, [texts, title, line]) {
           },
         ],
         [
-          "Brush it off",
+          L("MILEV_PARARESCUE_BRUSH_IT_OFF"),
           () =>
             tell(
               "I brushed off {rel} {name}'s worries about @{h}.",
-              "Brushed off",
+              L("ACCOUNT_SECURITY_BRUSHED_OFF"),
               "{name} still looks worried.",
               {
                 r: -2,
@@ -1748,25 +1771,25 @@ function nameFamilyCard(siteKey, family, [texts, title, line]) {
       ],
       sell: [
         [
-          "Think about selling",
+          L("ACCOUNT_SECURITY_THINK_ABOUT_SELLING"),
           () => {
             say(fill("{Rel} {name} talked me into hearing offers for @{h}."));
             offerCard(siteKey);
           },
         ],
         [
-          "Say you're keeping it",
+          L("ACCOUNT_SECURITY_SAY_YOU_RE_KEEPING_IT"),
           () =>
-            tell("I told {rel} {name} I'm keeping @{h}.", "Keeping it", "{name} sighed but understood.", {
+            tell("I told {rel} {name} I'm keeping @{h}.", L("ACCOUNT_SECURITY_KEEPING_IT"), "{name} sighed but understood.", {
               r: -2,
             }),
         ],
         [
-          "Explain what it's worth",
+          L("ACCOUNT_SECURITY_EXPLAIN_WHAT_IT_S_WORTH"),
           () =>
             tell(
               "I explained to {rel} {name} why @{h} is worth keeping.",
-              "Long game",
+              L("ACCOUNT_SECURITY_LONG_GAME"),
               "{name} came around to your side.",
               {
                 r: 2,
@@ -1779,30 +1802,30 @@ function nameFamilyCard(siteKey, family, [texts, title, line]) {
           "Help {name} out",
           () => {
             acct.subs += rint(5, 60);
-            tell("I helped {rel} {name} out with @{h}.", "Family first", "{name} was thrilled.", {
+            tell("I helped {rel} {name} out with @{h}.", L("ACCOUNT_SECURITY_FAMILY_FIRST"), "{name} was thrilled.", {
               r: 5,
               h: 2,
             });
           },
         ],
         [
-          "Say no",
+          L("KID_EVENTS_SAY_NO_2"),
           () =>
-            tell("I told {rel} {name} no about @{h}.", "No", "{name} was disappointed.", {
+            tell("I told {rel} {name} no about @{h}.", L("WAR_AND_NO"), "{name} was disappointed.", {
               r: -4,
             }),
         ],
       ],
       press: [
         [
-          "Do the interview",
+          L("ACCOUNT_SECURITY_DO_THE_INTERVIEW"),
           () => {
             const amount = rint(200, 4000);
             acct.subs += amount;
             tell(
               `I did an interview about @{h} and gained ${fmtN(amount)} followers.`,
-              "In the news",
-              `The story ran and you gained ${fmtN(amount)} followers.`,
+              L("ACCOUNT_SECURITY_IN_THE_NEWS"),
+              L("ACCOUNT_SECURITY_THE_STORY_RAN_AND_YOU", { FMT_N: fmtN(amount) }),
               {
                 h: 4,
               },
@@ -1810,16 +1833,16 @@ function nameFamilyCard(siteKey, family, [texts, title, line]) {
           },
         ],
         [
-          "Decline",
-          () => tell("I declined an interview about @{h}.", "No comment", "You kept a low profile."),
+          FL_I18N.L("MILEV_GREENBERETS_DECLINE"),
+          () => tell("I declined an interview about @{h}.", L("MILEV_PARARESCUE_NO_COMMENT"), L("ACCOUNT_SECURITY_YOU_KEPT_A_LOW_PROFILE")),
         ],
       ],
     }[texts] || [];
   jCard({
-    tag: "Family",
+    tag: FL_I18N.L("KID_EVENTS_FAMILY"),
     iconSrc: `${socIcon(socBase(siteKey))}`,
     title: title,
-    lead: `${fill(line)}<br><br>What will you do?`,
+    lead: `${fill(line)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     surprise: true,
     choices: scripts.map(([piece, weight]) => [fill(piece), weight]),
   });
@@ -2017,45 +2040,45 @@ function policyBanYear() {
     }
     const intro =
       why === "inactive"
-        ? `Your account @${handle} has been suspended for inactivity. Rare usernames on inactive accounts may be released to other users.`
+        ? L("ACCOUNT_SECURITY_YOUR_ACCOUNT_HAS_BEEN_SUSPENDED_2", { HANDLE: handle })
         : why === "edgy"
-          ? `Your account @${handle} has been suspended. Usernames that reference violence, death or self-harm are no longer allowed under our updated community guidelines.`
+          ? L("ACCOUNT_SECURITY_YOUR_ACCOUNT_HAS_BEEN_SUSPENDED_3", { HANDLE: handle })
           : why === "evasion"
-            ? `Your account @${handle} has been deactivated for ban evasion. It is linked to ${acct.email}, which was used by a previously suspended account.`
+            ? L("ACCOUNT_SECURITY_YOUR_ACCOUNT_HAS_BEEN_DEACTIVATED", { HANDLE: handle, EMAIL: acct.email })
             : why === "trademark"
-              ? `Your account @${handle} has been suspended for violating our trademark policy. The username @${handle} has been reassigned to ${label}'s official account.`
+              ? L("ACCOUNT_SECURITY_YOUR_ACCOUNT_HAS_BEEN_SUSPENDED_4", { HANDLE: handle, HANDLE_2: handle, LABEL: label })
               : why === "about"
-                ? `Your account @${handle} has been suspended for inappropriate content in your About Me.`
+                ? L("ACCOUNT_SECURITY_YOUR_ACCOUNT_HAS_BEEN_SUSPENDED_5", { HANDLE: handle })
                 : why === "oldname"
-                  ? `Your account @${handle} has been suspended because usernames with spaces or periods are no longer allowed.`
-                  : `Your account @${handle} has been suspended because its username violates our community guidelines.`;
+                  ? L("ACCOUNT_SECURITY_YOUR_ACCOUNT_HAS_BEEN_SUSPENDED_6", { HANDLE: handle })
+                  : L("ACCOUNT_SECURITY_YOUR_ACCOUNT_HAS_BEEN_SUSPENDED_7", { HANDLE: handle });
     if (acct.email) {
       mailTo(
         acct.email,
         siteName,
-        "Your account has been suspended",
-        `${intro} You may submit an appeal after a review period.`,
+        L("ACCOUNT_SECURITY_YOUR_ACCOUNT_HAS_BEEN_SUSPENDED"),
+        L("ACCOUNT_SECURITY_YOU_MAY_SUBMIT_AN_APPEAL", { INTRO: intro }),
       );
     }
     say(
       why === "inactive"
-        ? `${siteName} suspended my rare username @${handle} because I hadn't used it in ${acct.idle} years.`
+        ? L("ACCOUNT_SECURITY_SUSPENDED_MY_RARE_USERNAME_BECAUSE", { SITE_NAME: siteName, HANDLE: handle, IDLE: acct.idle })
         : why === "edgy"
-          ? `${siteName} suspended my account @${handle} for having an edgy username.`
+          ? L("ACCOUNT_SECURITY_SUSPENDED_MY_ACCOUNT_FOR_HAVING", { SITE_NAME: siteName, HANDLE: handle })
           : why === "evasion"
-            ? `${siteName} deactivated my account @${handle} for ban evasion because my email had a banned account before.`
+            ? L("ACCOUNT_SECURITY_DEACTIVATED_MY_ACCOUNT_FOR_BAN", { SITE_NAME: siteName, HANDLE: handle })
             : why === "about"
-              ? `${siteName} suspended my account @${handle} for what my About Me said.`
+              ? L("ACCOUNT_SECURITY_SUSPENDED_MY_ACCOUNT_FOR_WHAT_2", { SITE_NAME: siteName, HANDLE: handle })
               : why === "oldname"
-                ? `Roblox suspended my account @${handle} because old usernames with spaces or periods aren't allowed anymore.`
+                ? L("ACCOUNT_SECURITY_ROBLOX_SUSPENDED_MY_ACCOUNT_BECAUSE", { HANDLE: handle })
                 : why === "trademark"
-                  ? `${siteName} suspended my account @${handle} and gave the name to ${label}.`
-                  : `${siteName} suspended my account @${handle} for an offensive username.`,
+                  ? L("ACCOUNT_SECURITY_SUSPENDED_MY_ACCOUNT_AND_GAVE", { SITE_NAME: siteName, HANDLE: handle, LABEL: label })
+                  : L("ACCOUNT_SECURITY_SUSPENDED_MY_ACCOUNT_FOR_AN", { SITE_NAME: siteName, HANDLE: handle }),
     );
     queueRoll(() =>
       notice(
-        "Account suspended",
-        `${intro}${acct.email ? `<br><br>They emailed ${acct.email} with the details.` : ""}<br><br>You can appeal at age ${acct.appealAt}.`,
+        L("ACCOUNT_SECURITY_ACCOUNT_SUSPENDED"),
+        `${intro}${acct.email ? `<br><br>${FL_I18N.L("ACCOUNT_SECURITY_THEY_EMAILED_WITH_THE_DETAILS", { EMAIL: acct.email })}` : ""}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_YOU_CAN_APPEAL_AT_AGE", { APPEAL_AT: acct.appealAt })}`,
         null,
         true,
       ),
@@ -2070,29 +2093,29 @@ function policyAppealCard(siteKey, done) {
   const [, siteName] = socOf(siteKey);
   socSelCard({
     icon: socIcon(socBase(siteKey)),
-    title: "Appeal",
+    title: FL_I18N.L("SOCIAL_ACCOUNTS_APPEAL"),
     lead:
       acct.banWhy === "trademark"
-        ? `${siteName} suspended you and gave @${acct.lostHandle} to a company. Appeal the suspension?`
+        ? L("ACCOUNT_SECURITY_SUSPENDED_YOU_AND_GAVE_TO", { SITE_NAME: siteName, LOST_HANDLE: acct.lostHandle })
         : acct.banWhy === "about"
-          ? `${siteName} suspended @${acct.lostHandle} over what your About Me said. Appeal?`
+          ? L("ACCOUNT_SECURITY_SUSPENDED_OVER_WHAT_YOUR_ABOUT", { SITE_NAME: siteName, LOST_HANDLE: acct.lostHandle })
           : acct.banWhy === "oldname"
-            ? `${siteName} suspended @${acct.lostHandle} because old names with spaces or periods aren't allowed anymore. Appeal to keep it?`
+            ? L("ACCOUNT_SECURITY_SUSPENDED_BECAUSE_OLD_NAMES_WITH", { SITE_NAME: siteName, LOST_HANDLE: acct.lostHandle })
             : acct.banWhy === "inactive"
-              ? `${siteName} suspended @${acct.lostHandle} for being inactive. Appeal before they release the name?`
+              ? L("ACCOUNT_SECURITY_SUSPENDED_FOR_BEING_INACTIVE_APPEAL", { SITE_NAME: siteName, LOST_HANDLE: acct.lostHandle })
               : acct.banWhy === "edgy"
-                ? `${siteName} suspended @${acct.lostHandle} because edgy usernames aren't allowed anymore. Appeal?`
+                ? L("ACCOUNT_SECURITY_SUSPENDED_BECAUSE_EDGY_USERNAMES_AREN", { SITE_NAME: siteName, LOST_HANDLE: acct.lostHandle })
                 : acct.banWhy === "evasion"
-                  ? `${siteName} deactivated @${acct.lostHandle} for ban evasion because your email was tied to a banned account. Appeal?`
-                  : `${siteName} suspended you over your username @${acct.lostHandle}. Appeal?`,
-    label: "Pick your appeal:",
-    opts: ["Explain I had it first", "Promise to change the name", "Write a long, angry email"],
-    btn: "Submit appeal",
+                  ? L("ACCOUNT_SECURITY_DEACTIVATED_FOR_BAN_EVASION_BECAUSE", { SITE_NAME: siteName, LOST_HANDLE: acct.lostHandle })
+                  : L("ACCOUNT_SECURITY_SUSPENDED_YOU_OVER_YOUR_USERNAME", { SITE_NAME: siteName, LOST_HANDLE: acct.lostHandle }),
+    label: L("SOCIAL_ACCOUNTS_PICK_YOUR_APPEAL"),
+    opts: [L("ACCOUNT_SECURITY_EXPLAIN_I_HAD_IT_FIRST"), L("ACCOUNT_SECURITY_PROMISE_TO_CHANGE_THE_NAME"), L("ACCOUNT_SECURITY_WRITE_A_LONG_ANGRY_EMAIL")],
+    btn: L("SOCIAL_ACCOUNTS_SUBMIT_APPEAL"),
     onGo: (choice) => {
       if (state.age < acct.appealAt) {
         return notice(
-          "Under review",
-          `${siteName} is still reviewing your case. You can appeal again at age ${acct.appealAt}.`,
+          L("ACCOUNT_SECURITY_UNDER_REVIEW"),
+          L("ACCOUNT_SECURITY_IS_STILL_REVIEWING_YOUR_CASE", { SITE_NAME: siteName, APPEAL_AT: acct.appealAt }),
           null,
           true,
         );
@@ -2136,14 +2159,14 @@ function policyAppealCard(siteKey, done) {
           mailTo(
             acct.email,
             siteName,
-            "Your appeal was approved",
-            `Your account is active again${restored ? ` and @${acct.handle} is yours again` : ""}.`,
+            L("ACCOUNT_SECURITY_YOUR_APPEAL_WAS_APPROVED"),
+            L("ACCOUNT_SECURITY_YOUR_ACCOUNT_IS_ACTIVE_AGAIN", { VALUE: restored ? FL_I18N.L("ACCOUNT_SECURITY_AND_IS_YOURS_AGAIN", { HANDLE: acct.handle }) : "" }),
           );
         }
-        say(`${siteName} restored my account after my appeal${note}.`);
+        say(L("ACCOUNT_SECURITY_RESTORED_MY_ACCOUNT_AFTER_MY", { SITE_NAME: siteName, NOTE: note }));
         notice(
-          "Appeal approved",
-          `${siteName} restored your account${restored ? ` and gave you back @${acct.handle}!` : `. It's now @${showHandle(siteKey)}.`}`,
+          L("ACCOUNT_SECURITY_APPEAL_APPROVED"),
+          L("ACCOUNT_SECURITY_RESTORED_YOUR_ACCOUNT", { SITE_NAME: siteName, VALUE: restored ? FL_I18N.L("ACCOUNT_SECURITY_AND_GAVE_YOU_BACK_2", { HANDLE: acct.handle }) : L("ACCOUNT_SECURITY_IT_S_NOW", { SHOW_HANDLE: showHandle(siteKey) }) }),
           () => showAcct(siteKey),
           true,
         );
@@ -2154,14 +2177,14 @@ function policyAppealCard(siteKey, done) {
         mailTo(
           acct.email,
           siteName,
-          "Your appeal was denied",
-          "After review, the suspension will remain in place.",
+          L("ACCOUNT_SECURITY_YOUR_APPEAL_WAS_DENIED"),
+          L("ACCOUNT_SECURITY_AFTER_REVIEW_THE_SUSPENSION_WILL"),
         );
       }
-      say(`${siteName} denied my appeal.`);
+      say(L("ACCOUNT_SECURITY_DENIED_MY_APPEAL", { SITE_NAME: siteName }));
       notice(
-        "Appeal denied",
-        `${siteName} denied your appeal. You can try again at age ${acct.appealAt}.`,
+        L("SOCIAL_ACCOUNTS_APPEAL_DENIED"),
+        L("ACCOUNT_SECURITY_DENIED_YOUR_APPEAL_YOU_CAN", { SITE_NAME: siteName, APPEAL_AT: acct.appealAt }),
         null,
         true,
       );
@@ -2194,10 +2217,10 @@ function offerCard(siteKey, famous) {
     Math.round(localPrice(price * (famous ? 0.8 + Math.random() * 1.7 : 0.35 + Math.random())) / 100) * 100,
   );
   const from = famous
-    ? `${famous.name}'s management team`
+    ? L("ACCOUNT_SECURITY_S_MANAGEMENT_TEAM", { NAME: famous.name })
     : brand
-      ? `A lawyer for ${handle[0].toUpperCase() + handle.slice(1)}`
-      : pickR(["Someone", "A stranger", "An anonymous buyer", "A username collector"]);
+      ? L("ACCOUNT_SECURITY_A_LAWYER_FOR", { VALUE: handle[0].toUpperCase() + handle.slice(1) })
+      : pickR([FL_I18N.L("ACCOUNT_SECURITY_SOMEONE"), L("ACCOUNT_SECURITY_A_STRANGER"), L("ACCOUNT_SECURITY_AN_ANONYMOUS_BUYER"), L("ACCOUNT_SECURITY_A_USERNAME_COLLECTOR")]);
   (acct.offers ||= []).push({
     y: socYear(),
     amt: amount,
@@ -2205,14 +2228,14 @@ function offerCard(siteKey, famous) {
   });
   acct.offers = acct.offers.slice(-5);
   jCard({
-    tag: "Social",
+    tag: FL_I18N.L("MONEY_AND_SOCIAL"),
     iconSrc: `${socIcon(socBase(siteKey))}`,
-    title: "Username Offer",
+    title: L("ACCOUNT_SECURITY_USERNAME_OFFER"),
     surprise: true,
-    lead: `${from} contacted you from your phone number asking to buy your ${siteName} username @${handle}.${famous ? ` You claimed it before ${famous.name} got famous, and they want it.` : ""}<br><br>They made an offer of ${usd(amount)}.`,
+    lead: `${FL_I18N.L("ACCOUNT_SECURITY_CONTACTED_YOU_FROM_YOUR_PHONE", { FROM: from, SITE_NAME: siteName, HANDLE: handle, VALUE: famous ? FL_I18N.L("ACCOUNT_SECURITY_YOU_CLAIMED_IT_BEFORE_GOT", { NAME: famous.name }) : "" })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_THEY_MADE_AN_OFFER_OF", { USD: usd(amount) })}`,
     choices: [
       [
-        `Sell it (${usd(amount)})`,
+        L("ACCOUNT_SECURITY_SELL_IT", { USD: usd(amount) }),
         () => {
           saleTransfer(
             siteKey,
@@ -2221,17 +2244,17 @@ function offerCard(siteKey, famous) {
           state.money += amount;
           const soldHandle = loseHandle(siteKey);
           renderStats();
-          say(`I sold my ${siteName} username @${soldHandle} for ${usd(amount)}.`);
+          say(L("ACCOUNT_SECURITY_I_SOLD_MY_USERNAME_FOR", { SITE_NAME: siteName, SOLD_HANDLE: soldHandle, USD: usd(amount) }));
           notice(
-            "Sold",
-            `You sold @${soldHandle} for ${usd(amount)}. Your account is now @${acct.handle}.`,
+            FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"),
+            L("ACCOUNT_SECURITY_YOU_SOLD_FOR_YOUR_ACCOUNT", { SOLD_HANDLE: soldHandle, USD: usd(amount), HANDLE: acct.handle }),
             null,
             true,
           );
         },
       ],
       [
-        "Ask for more",
+        L("FAMILY_EVENTS_ASK_FOR_MORE"),
         () => {
           const take = Math.round((amount * (1.3 + Math.random() * 0.5)) / 100) * 100;
           if (chance(0.45)) {
@@ -2242,23 +2265,23 @@ function offerCard(siteKey, famous) {
             state.money += take;
             const soldHandle = loseHandle(siteKey);
             renderStats();
-            say(`I haggled and sold my ${siteName} username @${soldHandle} for ${usd(take)}.`);
+            say(L("ACCOUNT_SECURITY_I_HAGGLED_AND_SOLD_MY", { SITE_NAME: siteName, SOLD_HANDLE: soldHandle, USD: usd(take) }));
             return notice(
-              "Deal",
-              `They agreed to ${usd(take)} for @${soldHandle}. Your account is now @${acct.handle}.`,
+              FL_I18N.L("WAR_AND_DEAL"),
+              L("ACCOUNT_SECURITY_THEY_AGREED_TO_FOR_YOUR", { USD: usd(take), SOLD_HANDLE: soldHandle, HANDLE: acct.handle }),
               null,
               true,
             );
           }
-          say(`I asked for more money for my ${siteName} username @${handle}, and the buyer walked away.`);
-          notice("Walked away", "The buyer wouldn't go higher and stopped replying.", null, true);
+          say(L("ACCOUNT_SECURITY_I_ASKED_FOR_MORE_MONEY", { SITE_NAME: siteName, HANDLE: handle }));
+          notice(L("ACCOUNT_SECURITY_WALKED_AWAY"), L("ACCOUNT_SECURITY_THE_BUYER_WOULDN_T_GO"), null, true);
         },
       ],
       [
-        "Not for sale",
+        L("ACCOUNT_SECURITY_NOT_FOR_SALE"),
         () => {
-          say(`Someone offered me ${usd(amount)} for my ${siteName} username @${handle}. I said no.`);
-          notice("Not for sale", `You told them @${handle} isn't for sale.`, null, true);
+          say(L("ACCOUNT_SECURITY_SOMEONE_OFFERED_ME_FOR_MY", { USD: usd(amount), SITE_NAME: siteName, HANDLE: handle }));
+          notice(L("ACCOUNT_SECURITY_NOT_FOR_SALE"), L("ACCOUNT_SECURITY_YOU_TOLD_THEM_ISN_T", { HANDLE: handle }), null, true);
         },
       ],
     ],
@@ -2291,18 +2314,18 @@ const ARTIST_PAY = {
   4: [2000, 25000, 500],
 };
 const LABELS = [
-  "Interscope Records",
-  "Def Jam Recordings",
-  "Atlantic Records",
-  "Columbia Records",
-  "Republic Records",
-  "Capitol Records",
-  "RCA Records",
-  "Island Records",
-  "Epic Records",
-  "Warner Records",
-  "Universal Music Group",
-  "Sony Music",
+  L("ACCOUNT_SECURITY_INTERSCOPE_RECORDS"),
+  L("ACCOUNT_SECURITY_DEF_JAM_RECORDINGS"),
+  L("ACCOUNT_SECURITY_ATLANTIC_RECORDS"),
+  L("ACCOUNT_SECURITY_COLUMBIA_RECORDS"),
+  L("ACCOUNT_SECURITY_REPUBLIC_RECORDS"),
+  L("ACCOUNT_SECURITY_CAPITOL_RECORDS"),
+  L("ACCOUNT_SECURITY_RCA_RECORDS"),
+  L("ACCOUNT_SECURITY_ISLAND_RECORDS"),
+  L("ACCOUNT_SECURITY_EPIC_RECORDS"),
+  L("ACCOUNT_SECURITY_WARNER_RECORDS"),
+  L("ACCOUNT_SECURITY_UNIVERSAL_MUSIC_GROUP"),
+  L("ACCOUNT_SECURITY_SONY_MUSIC"),
 ];
 // =================================================================================================
 // 13. ARTISTS AND RECORD LABELS
@@ -2364,7 +2387,7 @@ function nameHandles() {
       word,
       `real${word}`,
       `the${word}`,
-      `${word}official`,
+      FL_I18N.L("ACCOUNT_SECURITY_OFFICIAL", { WORD: word }),
       `official${word}`,
       `its${word}`,
       `iam${word}`,
@@ -2444,7 +2467,7 @@ function fameSocialYear() {
     acct.subs += gain;
     acct.fameFans = (acct.fameFans || 0) + gain;
     say(
-      `Fans found my ${socOf(who)[1]} account @${showHandle(who)} because it uses my name. I gained ${fmtN(gain)} ${socOf(who)[2]}.`,
+      L("ACCOUNT_SECURITY_FANS_FOUND_MY_ACCOUNT_BECAUSE", { SOC_OF: socOf(who)[1], SHOW_HANDLE: showHandle(who), FMT_N: fmtN(gain), SOC_OF_2: socOf(who)[2] }),
     );
     return;
   }
@@ -2473,38 +2496,38 @@ function fansFoundCard(siteKey, level) {
   acct.subs += gain;
   acct.fameFans = (acct.fameFans || 0) + gain;
   say(
-    `My fans found my ${siteName} account @${showHandle(siteKey)}. I gained ${fmtN(gain)} ${info} overnight.`,
+    L("ACCOUNT_SECURITY_MY_FANS_FOUND_MY_ACCOUNT", { SITE_NAME: siteName, SHOW_HANDLE: showHandle(siteKey), FMT_N: fmtN(gain), INFO: info }),
   );
   jCard({
-    tag: "Fame",
+    tag: FL_I18N.L("SETUP_AND_FAME"),
     iconSrc: socIcon(socBase(siteKey)),
-    title: "Account Found",
+    title: L("ACCOUNT_SECURITY_ACCOUNT_FOUND"),
     surprise: false,
-    lead: `Your fans found your ${siteName} account @${showHandle(siteKey)}!<br><br>Screenshots of it are everywhere, and you gained ${fmtN(gain)} ${info} overnight.`,
+    lead: `${FL_I18N.L("ACCOUNT_SECURITY_YOUR_FANS_FOUND_YOUR_ACCOUNT", { SITE_NAME: siteName, SHOW_HANDLE: showHandle(siteKey) })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_SCREENSHOTS_OF_IT_ARE_EVERYWHERE", { FMT_N: fmtN(gain), INFO: info })}`,
     choices: [
       [
-        "Embrace it",
+        L("MILEV_PARARESCUE_EMBRACE_IT"),
         () => {
           state.stats.Happiness = clamp(state.stats.Happiness + rint(2, 6));
           renderStats();
           notice(
-            "Embraced",
-            `You posted a hello to your new fans on @${showHandle(siteKey)}. They loved it.`,
+            FL_I18N.L("ACCOUNT_SECURITY_EMBRACED"),
+            L("ACCOUNT_SECURITY_YOU_POSTED_A_HELLO_TO", { SHOW_HANDLE: showHandle(siteKey) }),
             null,
             true,
           );
         },
       ],
       [
-        "Make it private",
+        L("ACCOUNT_SECURITY_MAKE_IT_PRIVATE"),
         () => {
           const cut = Math.round(gain * (0.3 + Math.random() * 0.3));
           acct.subs = Math.max(0, acct.subs - cut);
           acct.fansFound = "private";
-          say(`I made my ${siteName} account private after fans found it.`);
+          say(L("ACCOUNT_SECURITY_I_MADE_MY_ACCOUNT_PRIVATE", { SITE_NAME: siteName }));
           notice(
-            "Private",
-            `You locked @${showHandle(siteKey)} down. ${fmtN(cut)} ${info} lost interest.`,
+            FL_I18N.L("JOBS_PRIVATE"),
+            L("ACCOUNT_SECURITY_YOU_LOCKED_DOWN_LOST_INTEREST", { SHOW_HANDLE: showHandle(siteKey), FMT_N: fmtN(cut), INFO: info }),
             null,
             true,
           );
@@ -2526,7 +2549,7 @@ function artistOfferCard(siteKey, handle, artist, better) {
   const cash = Math.round(localPrice((lo + Math.random() * (hi - lo)) * (better ? 1.4 : 1)) / price) * price;
   const hasLabel = artist.tier <= 3 ? chance(0.65) : chance(0.3);
   const labelName = hasLabel ? (artist.label ||= pickR(LABELS)) : null;
-  const intro = hasLabel ? `${labelName}, ${artist.name}'s record label,` : `${artist.name} personally`;
+  const intro = hasLabel ? L("ACCOUNT_SECURITY_S_RECORD_LABEL", { LABEL_NAME: labelName, NAME: artist.name }) : FL_I18N.L("ACCOUNT_SECURITY_PERSONALLY", { NAME: artist.name });
   const pay = (amount) => {
     saleTransfer(siteKey, labelName || artist.name);
     state.money += amount;
@@ -2547,48 +2570,48 @@ function artistOfferCard(siteKey, handle, artist, better) {
       mailTo(
         acct.email,
         labelName || artist.name,
-        `Payment for @${soldHandle}`,
-        `Thanks for the transfer of @${soldHandle}. ${usd(amount)} has been sent to you.`,
+        L("ACCOUNT_SECURITY_PAYMENT_FOR", { SOLD_HANDLE: soldHandle }),
+        L("ACCOUNT_SECURITY_THANKS_FOR_THE_TRANSFER_OF", { SOLD_HANDLE: soldHandle, USD: usd(amount) }),
         null,
         true,
       );
     }
     say(
-      `I sold my ${siteName} username @${soldHandle} to ${artist.name}${labelName ? `'s label, ${labelName},` : ""} for ${usd(amount)}.`,
+      L("ACCOUNT_SECURITY_I_SOLD_MY_USERNAME_TO", { SITE_NAME: siteName, SOLD_HANDLE: soldHandle, NAME: artist.name, VALUE: labelName ? `'s label, ${labelName},` : "", USD: usd(amount) }),
     );
     notice(
-      "Sold",
-      `You sold @${soldHandle} to ${artist.name} for ${usd(amount)}. Your account is now @${acct.handle}.`,
+      FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"),
+      L("ACCOUNT_SECURITY_YOU_SOLD_TO_FOR_YOUR", { SOLD_HANDLE: soldHandle, NAME: artist.name, USD: usd(amount), HANDLE: acct.handle }),
       null,
       true,
     );
   };
   jCard({
-    tag: "Social",
+    tag: FL_I18N.L("MONEY_AND_SOCIAL"),
     iconSrc: socIcon(socBase(siteKey)),
-    title: better ? "A Better Offer" : "Artist Offer",
+    title: better ? L("ACCOUNT_SECURITY_A_BETTER_OFFER") : L("ACCOUNT_SECURITY_ARTIST_OFFER"),
     surprise: true,
-    lead: `${intro} reached out about your ${siteName} username @${handle}.${better ? " They came back after you turned them down." : ` ${artist.name} just blew up, and they want their name.`}<br><br>They're offering ${usd(cash)}.`,
+    lead: `${FL_I18N.L("ACCOUNT_SECURITY_REACHED_OUT_ABOUT_YOUR_USERNAME", { INTRO: intro, SITE_NAME: siteName, HANDLE: handle, VALUE: better ? FL_I18N.L("ACCOUNT_SECURITY_THEY_CAME_BACK_AFTER_YOU") : FL_I18N.L("ACCOUNT_SECURITY_JUST_BLEW_UP_AND_THEY", { NAME: artist.name }) })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_THEY_RE_OFFERING", { USD: usd(cash) })}`,
     choices: [
-      [`Sell it (${usd(cash)})`, () => pay(cash)],
+      [L("ACCOUNT_SECURITY_SELL_IT", { USD: usd(cash) }), () => pay(cash)],
       [
-        "Ask for more",
+        L("FAMILY_EVENTS_ASK_FOR_MORE"),
         () => {
           const amt = Math.round((cash * (1.25 + Math.random() * 0.5)) / price) * price;
           if (chance(artist.tier <= 2 ? 0.5 : 0.4)) {
             return pay(amt);
           }
-          say(`I asked ${artist.name}'s team for more money for @${handle}, and they walked away.`);
-          notice("Walked away", `${artist.name}'s team wouldn't go higher.`, null, true);
+          say(L("ACCOUNT_SECURITY_I_ASKED_S_TEAM_FOR", { NAME: artist.name, HANDLE: handle }));
+          notice(L("ACCOUNT_SECURITY_WALKED_AWAY"), L("ACCOUNT_SECURITY_S_TEAM_WOULDN_T_GO", { NAME: artist.name }), null, true);
         },
       ],
       [
-        "Not for sale",
+        L("ACCOUNT_SECURITY_NOT_FOR_SALE"),
         () => {
           say(
-            `${artist.name}${labelName ? "'s label" : ""} offered me ${usd(cash)} for my ${siteName} username @${handle}. I said no.`,
+            L("ACCOUNT_SECURITY_OFFERED_ME_FOR_MY_USERNAME", { NAME: artist.name, VALUE: labelName ? "'s label" : "", USD: usd(cash), SITE_NAME: siteName, HANDLE: handle }),
           );
-          notice("Not for sale", `You told ${artist.name}'s team @${handle} isn't for sale.`, null, true);
+          notice(L("ACCOUNT_SECURITY_NOT_FOR_SALE"), L("ACCOUNT_SECURITY_YOU_TOLD_S_TEAM_ISN", { NAME: artist.name, HANDLE: handle }), null, true);
         },
       ],
     ],
@@ -2598,9 +2621,9 @@ function artistOfferCard(siteKey, handle, artist, better) {
 // 16. BUYERS AND SALES
 // =================================================================================================
 const BUYER_WORD = {
-  person: "A random person",
-  collector: "A username collector",
-  reseller: "A username reseller",
+  person: L("ACCOUNT_SECURITY_A_RANDOM_PERSON"),
+  collector: L("ACCOUNT_SECURITY_A_USERNAME_COLLECTOR"),
+  reseller: L("ACCOUNT_SECURITY_A_USERNAME_RESELLER"),
 };
 function buyerMailCard(mail, thread, done) {
   const buy = thread.buy;
@@ -2611,51 +2634,51 @@ function buyerMailCard(mail, thread, done) {
     handleOf(buy.k).toLowerCase() !== String(buy.h).toLowerCase()
   ) {
     buy.done = true;
-    return notice(thread.subj, `You don't have @${buy.h} anymore, so there's nothing to sell.`, done, true);
+    return notice(thread.subj, L("ACCOUNT_SECURITY_YOU_DON_T_HAVE_ANYMORE", { H: buy.h }), done, true);
   }
   const [, siteName] = socOf(buy.k);
   const shut = () => done && done();
   const sold = (price) => {
     buy.done = true;
     notice(
-      "Deal",
-      `${buy.who} agreed to buy @${buy.h} for ${usd(price)}. You transferred the username to them.`,
+      FL_I18N.L("WAR_AND_DEAL"),
+      L("ACCOUNT_SECURITY_AGREED_TO_BUY_FOR_YOU", { WHO: buy.who, H: buy.h, USD: usd(price) }),
       () => buyerPays(mail, buy, price, done),
       true,
     );
   };
   if (window.mailThread) {
     return jCard({
-      tag: "Email",
+      tag: FL_I18N.L("BANKING_AND_EMAIL_2"),
       iconSrc: socIcon(socBase(buy.k)),
-      title: "Username Offer",
+      title: L("ACCOUNT_SECURITY_USERNAME_OFFER"),
       close: shut,
-      lead: `<b>From:</b> ${thread.from}<br>${BUYER_WORD[buy.kind] || "Someone"} wants to buy your ${siteName} username @${buy.h}.<br><br>They're offering ${usd(buy.amt)}. You'll have to work out a deal with them over email.${acct.banned ? `<br><br>Your @${buy.h} account is banned. They don't seem to know that yet.` : ""}`,
+      lead: `<b>${FL_I18N.L("BANKING_AND_FROM")}</b> ${thread.from}<br>${FL_I18N.L("ACCOUNT_SECURITY_WANTS_TO_BUY_YOUR_USERNAME", { BUYER_WORD: BUYER_WORD[buy.kind] || "Someone", SITE_NAME: siteName, H: buy.h })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_THEY_RE_OFFERING_YOU_LL", { USD: usd(buy.amt), VALUE: acct.banned ? `<br><br>${FL_I18N.L("ACCOUNT_SECURITY_YOUR_ACCOUNT_IS_BANNED_THEY", { H: buy.h })}` : "" })}`,
       choices: [
-        ["Reply to negotiate", () => setTimeout(() => mailThread(mail, thread, done), 60)],
+        [L("ACCOUNT_SECURITY_REPLY_TO_NEGOTIATE"), () => setTimeout(() => mailThread(mail, thread, done), 60)],
         [
-          "Not for sale",
+          L("ACCOUNT_SECURITY_NOT_FOR_SALE"),
           () => {
             buy.done = true;
             say(
-              `${buy.who} emailed me offering ${usd(buy.amt)} for my ${siteName} username @${buy.h}. I said no.`,
+              L("ACCOUNT_SECURITY_EMAILED_ME_OFFERING_FOR_MY", { WHO: buy.who, USD: usd(buy.amt), SITE_NAME: siteName, H: buy.h }),
             );
-            notice("Not for sale", `You told ${buy.who} that @${buy.h} isn't for sale.`, done, true);
+            notice(L("ACCOUNT_SECURITY_NOT_FOR_SALE"), L("ACCOUNT_SECURITY_YOU_TOLD_THAT_ISN_T", { WHO: buy.who, H: buy.h }), done, true);
           },
         ],
       ],
     });
   }
   jCard({
-    tag: "Email",
+    tag: FL_I18N.L("BANKING_AND_EMAIL_2"),
     iconSrc: socIcon(socBase(buy.k)),
-    title: "Username Offer",
+    title: L("ACCOUNT_SECURITY_USERNAME_OFFER"),
     close: shut,
-    lead: `<b>From:</b> ${thread.from}<br>${BUYER_WORD[buy.kind] || "Someone"} wants to buy your ${siteName} username @${buy.h}.<br><br>They're offering ${usd(buy.amt)}.`,
+    lead: `<b>${FL_I18N.L("BANKING_AND_FROM")}</b> ${thread.from}<br>${FL_I18N.L("ACCOUNT_SECURITY_WANTS_TO_BUY_YOUR_USERNAME", { BUYER_WORD: BUYER_WORD[buy.kind] || "Someone", SITE_NAME: siteName, H: buy.h })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_THEY_RE_OFFERING", { USD: usd(buy.amt) })}`,
     choices: [
-      [`Sell it (${usd(buy.amt)})`, () => sold(buy.amt)],
+      [L("ACCOUNT_SECURITY_SELL_IT", { USD: usd(buy.amt) }), () => sold(buy.amt)],
       [
-        "Ask for more",
+        L("FAMILY_EVENTS_ASK_FOR_MORE"),
         () => {
           const offer = Math.round((buy.amt * (1.3 + Math.random() * 0.4)) / 50) * 50;
           if (chance(buy.kind === "collector" ? 0.5 : buy.kind === "reseller" ? 0.25 : 0.4)) {
@@ -2663,19 +2686,19 @@ function buyerMailCard(mail, thread, done) {
           }
           buy.done = true;
           say(
-            `I asked ${buy.who} for more money for my ${siteName} username @${buy.h}, and they stopped replying.`,
+            L("ACCOUNT_SECURITY_I_ASKED_FOR_MORE_MONEY_2", { WHO: buy.who, SITE_NAME: siteName, H: buy.h }),
           );
-          notice("No reply", `${buy.who} wouldn't go higher and stopped replying.`, done, true);
+          notice(L("ACCOUNT_SECURITY_NO_REPLY"), L("ACCOUNT_SECURITY_WOULDN_T_GO_HIGHER_AND", { WHO: buy.who }), done, true);
         },
       ],
       [
-        "Not for sale",
+        L("ACCOUNT_SECURITY_NOT_FOR_SALE"),
         () => {
           buy.done = true;
           say(
-            `${buy.who} emailed me offering ${usd(buy.amt)} for my ${siteName} username @${buy.h}. I said no.`,
+            L("ACCOUNT_SECURITY_EMAILED_ME_OFFERING_FOR_MY", { WHO: buy.who, USD: usd(buy.amt), SITE_NAME: siteName, H: buy.h }),
           );
-          notice("Not for sale", `You told ${buy.who} that @${buy.h} isn't for sale.`, done, true);
+          notice(L("ACCOUNT_SECURITY_NOT_FOR_SALE"), L("ACCOUNT_SECURITY_YOU_TOLD_THAT_ISN_T", { WHO: buy.who, H: buy.h }), done, true);
         },
       ],
     ],
@@ -2706,11 +2729,11 @@ function buyerPays(mail, buy, amount, done) {
     )
   ) {
     say(
-      `I sold my ${siteName} username @${handle} to ${buy.who} for ${usd(amount)}, but they never paid. I got scammed.`,
+      L("ACCOUNT_SECURITY_I_SOLD_MY_USERNAME_TO_2", { SITE_NAME: siteName, HANDLE: handle, WHO: buy.who, USD: usd(amount) }),
     );
     return notice(
-      "Scammed",
-      `You gave @${handle} to ${buy.who}, but the payment never came. They blocked you everywhere.<br><br>Your account is now @${acct.handle}.`,
+      FL_I18N.L("SOCIAL_ACCOUNTS_SCAMMED"),
+      `${FL_I18N.L("ACCOUNT_SECURITY_YOU_GAVE_TO_BUT_THE", { HANDLE: handle, WHO: buy.who })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_YOUR_ACCOUNT_IS_NOW", { HANDLE: acct.handle })}`,
       done,
       true,
     );
@@ -2720,9 +2743,9 @@ function buyerPays(mail, buy, amount, done) {
   if (sent) {
     mailTo(
       mail.addr,
-      `${coin.name} Wallet`,
-      `🪙 You received ${coinAmt(coin, amount)}`,
-      `${buy.who} sent you ${coinAmt(coin, amount)} (${usd(amount)}) for @${handle}. It's in your crypto (Assets → Investments).`,
+      FL_I18N.L("ACCOUNT_SECURITY_WALLET", { NAME: coin.name }),
+      L("ACCOUNT_SECURITY_YOU_RECEIVED", { COIN_AMT: coinAmt(coin, amount) }),
+      L("ACCOUNT_SECURITY_SENT_YOU_FOR_IT_S", { WHO: buy.who, COIN_AMT: coinAmt(coin, amount), USD: usd(amount), HANDLE: handle }),
       null,
       true,
     );
@@ -2734,19 +2757,19 @@ function buyerPays(mail, buy, amount, done) {
   mailTo(
     mail.addr,
     buy.who,
-    `Re: Interested in @${handle}`,
-    "Got the name, thanks! " +
-      (sent ? `Sent you ${coinAmt(coin, amount)}.` : `I sent ${usd(amount)} to your bank account.`),
+    L("ACCOUNT_SECURITY_RE_INTERESTED_IN", { HANDLE: handle }),
+    FL_I18N.L("ACCOUNT_SECURITY_GOT_THE_NAME_THANKS") +
+      (sent ? L("ACCOUNT_SECURITY_SENT_YOU", { COIN_AMT: coinAmt(coin, amount) }) : L("ACCOUNT_SECURITY_I_SENT_TO_YOUR_BANK", { USD: usd(amount) })),
     null,
     true,
   );
   crimeSnd("ChaChing");
   say(
-    `I sold my ${siteName} username @${handle} to ${buy.who} for ${usd(amount)}${sent ? ` in ${coin.tick}` : ""}.`,
+    L("ACCOUNT_SECURITY_I_SOLD_MY_USERNAME_TO_3", { SITE_NAME: siteName, HANDLE: handle, WHO: buy.who, USD: usd(amount), VALUE: sent ? ` in ${coin.tick}` : "" }),
   );
   notice(
-    "Paid",
-    `${buy.who} paid you ${sent ? `${coinAmt(coin, amount)} (${usd(amount)}). It's in your crypto now.` : `${usd(amount)} by bank transfer.`} Check your email.<br><br>Your account is now @${acct.handle}.`,
+    FL_I18N.L("ACCOUNT_SECURITY_PAID"),
+    `${FL_I18N.L("ACCOUNT_SECURITY_PAID_YOU_CHECK_YOUR_EMAIL", { WHO: buy.who, L: sent ? L("ACCOUNT_SECURITY_IT_S_IN_YOUR_CRYPTO", { COIN_AMT: coinAmt(coin, amount), USD: usd(amount) }) : L("ACCOUNT_SECURITY_BY_BANK_TRANSFER", { USD: usd(amount) }) })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_YOUR_ACCOUNT_IS_NOW", { HANDLE: acct.handle })}`,
     done,
     true,
   );
@@ -2761,64 +2784,64 @@ function hackCard(siteKey) {
   if (chance(acct.twofa ? 0.08 : 0.4)) {
     const lost = loseHandle(siteKey);
     jCard({
-      tag: "Social",
+      tag: FL_I18N.L("MONEY_AND_SOCIAL"),
       iconSrc: `${socIcon(socBase(siteKey))}`,
-      title: "Hacked",
+      title: FL_I18N.L("ACCOUNT_SECURITY_HACKED"),
       surprise: true,
-      lead: `Someone hacked into your ${siteName} account and swapped your username. They took @${lost} for themselves and left you with @${acct.handle}.<br><br>What will you do?`,
+      lead: `${FL_I18N.L("ACCOUNT_SECURITY_SOMEONE_HACKED_INTO_YOUR_ACCOUNT", { SITE_NAME: siteName, LOST: lost, HANDLE: acct.handle })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          `Report it to ${siteName}`,
+          L("ACCOUNT_SECURITY_REPORT_IT_TO", { SITE_NAME: siteName }),
           () => {
             if (chance(0.3)) {
               acct.handle = lost;
-              say(`${siteName} gave me back my username @${lost} after I was hacked.`);
+              say(L("ACCOUNT_SECURITY_GAVE_ME_BACK_MY_USERNAME", { SITE_NAME: siteName, LOST: lost }));
               return notice(
-                "Recovered",
-                `${siteName} support restored @${lost} to your account.`,
+                FL_I18N.L("ACCOUNT_SECURITY_RECOVERED"),
+                L("ACCOUNT_SECURITY_SUPPORT_RESTORED_TO_YOUR_ACCOUNT_2", { SITE_NAME: siteName, LOST: lost }),
                 null,
                 true,
               );
             }
-            say(`My ${siteName} account was hacked and @${lost} was stolen. Support couldn't help.`);
+            say(L("ACCOUNT_SECURITY_MY_ACCOUNT_WAS_HACKED_AND", { SITE_NAME: siteName, LOST: lost }));
             notice(
-              "No luck",
-              `${siteName} support said they couldn't do anything. @${lost} is gone.`,
+              L("RELATIONSHIPS_AND_NO_LUCK"),
+              L("ACCOUNT_SECURITY_SUPPORT_SAID_THEY_COULDN_T", { SITE_NAME: siteName, LOST: lost }),
               null,
               true,
             );
           },
         ],
         [
-          "Let it go",
+          L("MILEV_GENERAL_LET_IT_GO"),
           () => {
-            say(`My ${siteName} account was hacked and someone stole my username @${lost}.`);
-            notice("Gone", `@${lost} is gone.`, null, true);
+            say(L("ACCOUNT_SECURITY_MY_ACCOUNT_WAS_HACKED_AND_2", { SITE_NAME: siteName, LOST: lost }));
+            notice(FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), L("ACCOUNT_SECURITY_IS_GONE_2", { LOST: lost }), null, true);
           },
         ],
       ],
     });
   } else {
     jCard({
-      tag: "Social",
+      tag: FL_I18N.L("MONEY_AND_SOCIAL"),
       iconSrc: `${socIcon(socBase(siteKey))}`,
-      title: "Login Alert",
+      title: L("ACCOUNT_SECURITY_LOGIN_ALERT"),
       surprise: true,
-      lead: `Someone tried to log into your ${siteName} account (@${handle}) from a device you don't recognize. They didn't get in.<br><br>What will you do?`,
+      lead: `${FL_I18N.L("ACCOUNT_SECURITY_SOMEONE_TRIED_TO_LOG_INTO", { SITE_NAME: siteName, HANDLE: handle })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          acct.twofa ? "Change your password" : "Turn on two-factor login",
+          acct.twofa ? L("SOCIAL_ACCOUNTS_CHANGE_YOUR_PASSWORD") : L("ACCOUNT_SECURITY_TURN_ON_TWO_FACTOR_LOGIN"),
           () => {
             acct.twofa = true;
-            say(`Someone tried to hack my ${siteName} account, so I locked it down.`);
-            notice("Locked down", `Your ${siteName} account is much harder to break into now.`, null, true);
+            say(L("ACCOUNT_SECURITY_SOMEONE_TRIED_TO_HACK_MY", { SITE_NAME: siteName }));
+            notice(L("ACCOUNT_SECURITY_LOCKED_DOWN"), L("ACCOUNT_SECURITY_YOUR_ACCOUNT_IS_MUCH_HARDER_2", { SITE_NAME: siteName }), null, true);
           },
         ],
         [
-          "Ignore it",
+          L("MILEV_GENERAL_IGNORE_IT"),
           () => {
-            say(`Someone tried to hack my ${siteName} account.`);
-            notice("Ignored", "You ignored the alert.", null, true);
+            say(L("ACCOUNT_SECURITY_SOMEONE_TRIED_TO_HACK_MY_2", { SITE_NAME: siteName }));
+            notice(FL_I18N.L("ACCOUNT_SECURITY_IGNORED"), L("ACCOUNT_SECURITY_YOU_IGNORED_THE_ALERT"), null, true);
           },
         ],
       ],
@@ -2829,26 +2852,26 @@ function swatCard(siteKey) {
   const [, siteName] = socOf(siteKey);
   const acct = state.social[siteKey];
   const handle = acct.handle;
-  crimeSnd("Cops");
+  crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS"));
   jCard({
-    tag: "Police",
+    tag: FL_I18N.L("ACCOUNT_SECURITY_POLICE"),
     iconSrc: "emoji/1f6a8.png",
-    title: "Swatted",
+    title: FL_I18N.L("ACCOUNT_SECURITY_SWATTED"),
     surprise: true,
-    lead: `A SWAT team kicked in your door with guns drawn after someone made a fake 911 call about your home. Once the police left, you got a message: "Give us @${handle} on ${siteName} or we do it again."<br><br>What will you do?`,
+    lead: `${FL_I18N.L("ACCOUNT_SECURITY_A_SWAT_TEAM_KICKED_IN", { HANDLE: handle, SITE_NAME: siteName })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
       [
-        `Give up @${handle}`,
+        L("ACCOUNT_SECURITY_GIVE_UP", { HANDLE: handle }),
         () => {
           const lost = loseHandle(siteKey);
           state.stats.Happiness = clamp(state.stats.Happiness - rint(5, 12));
           renderStats();
-          say(`I was swatted by hackers who wanted my ${siteName} username. I gave them @${lost}.`);
-          notice("Gave it up", `You handed over @${lost}. Your account is now @${acct.handle}.`, null, true);
+          say(L("ACCOUNT_SECURITY_I_WAS_SWATTED_BY_HACKERS", { SITE_NAME: siteName, LOST: lost }));
+          notice(L("ACCOUNT_SECURITY_GAVE_IT_UP"), L("ACCOUNT_SECURITY_YOU_HANDED_OVER_YOUR_ACCOUNT", { LOST: lost, HANDLE: acct.handle }), null, true);
         },
       ],
       [
-        "Refuse",
+        FL_I18N.L("MILEV_GENERAL_REFUSE"),
         () => {
           const hit = chance(0.2) ? rint(10, 30) : rint(0, 6);
           state.stats.Health = clamp(state.stats.Health - hit);
@@ -2856,11 +2879,11 @@ function swatCard(siteKey) {
           acct.swats = (acct.swats || 0) + 1;
           renderStats();
           say(
-            `I was swatted by hackers who wanted my ${siteName} username @${handle}, but I refused to give it up.`,
+            L("ACCOUNT_SECURITY_I_WAS_SWATTED_BY_HACKERS_2", { SITE_NAME: siteName, HANDLE: handle }),
           );
           notice(
-            "Refused",
-            `You kept @${handle}.${hit >= 10 ? " You got hurt in the raid." : ""} The hackers might try again.`,
+            FL_I18N.L("ACCOUNT_SECURITY_REFUSED"),
+            L("ACCOUNT_SECURITY_YOU_KEPT_THE_HACKERS_MIGHT", { HANDLE: handle, VALUE: hit >= 10 ? FL_I18N.L("ACCOUNT_SECURITY_YOU_GOT_HURT_IN_THE") : "" }),
             null,
             true,
           );
@@ -2960,8 +2983,8 @@ function friendRequest(siteKey, handle) {
   const npc = npcOwner(base, handle);
   if (npc.reqYear === socYear()) {
     return notice(
-      "Pending",
-      `Your friend request to @${handle} is still pending. Nobody has replied.`,
+      FL_I18N.L("MONEY_AND_PENDING"),
+      L("ACCOUNT_SECURITY_YOUR_FRIEND_REQUEST_TO_IS", { HANDLE: handle }),
       null,
       true,
     );
@@ -2969,27 +2992,27 @@ function friendRequest(siteKey, handle) {
     npc.reqYear = socYear();
     if (chance(Math.max(0.04, 0.2 - (socYear() - npc.lastOn) * 0.01))) {
       npc.revealed = true;
-      say(`${npc.name} accepted my friend request on ${siteName}. They own @${handle}.`);
+      say(L("ACCOUNT_SECURITY_ACCEPTED_MY_FRIEND_REQUEST_ON", { NAME: npc.name, SITE_NAME: siteName, HANDLE: handle }));
       jCard({
-        tag: "Social",
+        tag: FL_I18N.L("MONEY_AND_SOCIAL"),
         iconSrc: `${socIcon(base)}`,
-        title: "Request accepted",
+        title: L("ACCOUNT_SECURITY_REQUEST_ACCEPTED"),
         surprise: true,
-        lead: `${npc.name} logged back into ${siteName} for the first time since ${npc.lastOn} and accepted your friend request. They own @${handle}.<br><br>What will you do?`,
+        lead: `${FL_I18N.L("ACCOUNT_SECURITY_LOGGED_BACK_INTO_FOR_THE", { NAME: npc.name, SITE_NAME: siteName, LAST_ON: npc.lastOn, HANDLE: handle })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
-          ["Offer to buy the account", () => setTimeout(() => buyOfferCard(siteKey, handle), 50)],
+          [L("ACCOUNT_SECURITY_OFFER_TO_BUY_THE_ACCOUNT"), () => setTimeout(() => buyOfferCard(siteKey, handle), 50)],
           [
-            "Just say hi",
-            () => notice("Friends", `You and ${npc.name} are friends on ${siteName} now.`, null, true),
+            L("ACCOUNT_SECURITY_JUST_SAY_HI"),
+            () => notice(FL_I18N.L("KID_EVENTS_FRIENDS"), L("ACCOUNT_SECURITY_YOU_AND_ARE_FRIENDS_ON", { NAME: npc.name, SITE_NAME: siteName }), null, true),
           ],
         ],
       });
       return;
     } else {
-      say(`I sent a friend request to @${handle} on ${siteName} hoping to buy the name, but nobody replied.`);
+      say(L("ACCOUNT_SECURITY_I_SENT_A_FRIEND_REQUEST", { HANDLE: handle, SITE_NAME: siteName }));
       return notice(
-        "No reply",
-        `You sent @${handle} a friend request. The account hasn't been online since ${npc.lastOn}, and nobody replied.`,
+        L("ACCOUNT_SECURITY_NO_REPLY"),
+        L("ACCOUNT_SECURITY_YOU_SENT_A_FRIEND_REQUEST", { HANDLE: handle, LAST_ON: npc.lastOn }),
         null,
         true,
       );
@@ -3002,7 +3025,11 @@ function friendRequest(siteKey, handle) {
 function searchCard(siteKey) {
   const base = socBase(siteKey);
   const [, siteName] = socOf(siteKey);
-  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">Social</div>\n      <h4><img src="${socIcon(base)}" alt=""><span>Search ${siteName}</span></h4><div class="lead">Look up any ${siteName} username.</div>\n      <label class="hr-lab">Username:</label><div class="hr-sel txt"><input id="socFind" maxlength="15" autocomplete="off" spellcheck="false"\n        style="width:100%;height:40px;border:none;background:transparent;font:inherit;font-size:17px;padding:0 10px" placeholder="username"></div>\n      <button class="jm-apply ev-btn" id="socGo">Search</button>`;
+  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("MONEY_AND_SOCIAL")}</div>
+      <h4><img src="${socIcon(base)}" alt=""><span>${FL_I18N.L("ACCOUNT_SECURITY_SEARCH", { SITE_NAME: siteName })}</span></h4><div class="lead">${FL_I18N.L("ACCOUNT_SECURITY_LOOK_UP_ANY_USERNAME", { SITE_NAME: siteName })}</div>
+      <label class="hr-lab">${FL_I18N.L("WEB_AND_USERNAME")}</label><div class="hr-sel txt"><input id="socFind" maxlength="15" autocomplete="off" spellcheck="false"
+        style="width:100%;height:40px;border:none;background:transparent;font:inherit;font-size:17px;padding:0 10px" placeholder="username"></div>
+      <button class="jm-apply ev-btn" id="socGo">${FL_I18N.L("SOCIAL_ACCOUNTS_SEARCH")}</button>`;
   ev.style.overflow = "visible";
   const closeCard = () => {
     evWrap.classList.remove("open");
@@ -3020,7 +3047,7 @@ function searchCard(siteKey) {
         () =>
           notice(
             "Name#1234",
-            `Discord names aren't unique yet. Lots of people are ${handle}#something. Unique usernames arrive in 2023.`,
+            L("ACCOUNT_SECURITY_DISCORD_NAMES_AREN_T_UNIQUE", { HANDLE: handle }),
             null,
             true,
           ),
@@ -3034,7 +3061,7 @@ function searchCard(siteKey) {
       )
     ) {
       return setTimeout(
-        () => notice("That's you", `@${handle} is one of your own ${siteName} accounts.`, null, true),
+        () => notice(L("ACCOUNT_SECURITY_THAT_S_YOU"), L("ACCOUNT_SECURITY_IS_ONE_OF_YOUR_OWN", { HANDLE: handle, SITE_NAME: siteName }), null, true),
         50,
       );
     }
@@ -3043,8 +3070,8 @@ function searchCard(siteKey) {
       return setTimeout(
         () =>
           notice(
-            "Available",
-            `Nobody on ${siteName} has @${handle}. Change one of your usernames to claim it.`,
+            FL_I18N.L("MONEY_AND_AVAILABLE"),
+            L("ACCOUNT_SECURITY_NOBODY_ON_HAS_CHANGE_ONE", { SITE_NAME: siteName, HANDLE: handle }),
             null,
             true,
           ),
@@ -3065,55 +3092,55 @@ function ownerCard(siteKey, handle) {
   const valueText =
     valueNum >= 1000
       ? `${valueWord(valueNum)[0].toUpperCase() + valueWord(valueNum).slice(1)} (~${usd(localPrice(valueNum))})`
-      : "Common";
+      : FL_I18N.L("ACCOUNT_SECURITY_COMMON");
   if (rbxInactive(base, npc)) {
     return jCard({
-      tag: "Social",
+      tag: FL_I18N.L("MONEY_AND_SOCIAL"),
       iconSrc: `${socIcon(base)}`,
       title: `@${handle}`,
       close: true,
-      lead: `@${handle} has been on ${siteName} since ${npc.since}. Its owner hasn't been online since ${npc.lastOn}.`,
+      lead: L("ACCOUNT_SECURITY_HAS_BEEN_ON_SINCE_ITS", { HANDLE: handle, SITE_NAME: siteName, SINCE: npc.since, LAST_ON: npc.lastOn }),
       rows: [
-        ["Owner", "Hidden"],
-        ["Joined", npc.since],
-        ["Last online", npc.lastOn],
+        [FL_I18N.L("ACCOUNT_SECURITY_OWNER"), FL_I18N.L("ACCOUNT_SECURITY_HIDDEN")],
+        [FL_I18N.L("ACCOUNT_SECURITY_JOINED"), npc.since],
+        [L("ACCOUNT_SECURITY_LAST_ONLINE"), npc.lastOn],
         [capName, fmtN(npc.subs)],
-        ["Username", valueText],
+        [FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME"), valueText],
       ],
       choices: [
-        ["Send a friend request", () => setTimeout(() => friendRequest(siteKey, handle), 50)],
+        [L("ACCOUNT_SECURITY_SEND_A_FRIEND_REQUEST"), () => setTimeout(() => friendRequest(siteKey, handle), 50)],
         [
-          `Follow @${handle}`,
+          FL_I18N.L("ACCOUNT_SECURITY_FOLLOW", { HANDLE: handle }),
           () => {
-            say(`I followed @${handle} on ${siteName}.`);
-            notice("Following", `You followed @${handle}.`, null, true);
+            say(L("ACCOUNT_SECURITY_I_FOLLOWED_ON", { HANDLE: handle, SITE_NAME: siteName }));
+            notice(FL_I18N.L("ACCOUNT_SECURITY_FOLLOWING"), L("ACCOUNT_SECURITY_YOU_FOLLOWED", { HANDLE: handle }), null, true);
           },
         ],
       ],
     });
   } else if (npc.found || npc.revealed || npc.celeb) {
     jCard({
-      tag: "Social",
+      tag: FL_I18N.L("MONEY_AND_SOCIAL"),
       iconSrc: `${socIcon(base)}`,
       title: `@${handle}`,
       close: true,
-      lead: `${npc.name} has had @${handle} on ${siteName} since ${npc.since}.${npc.email ? `<br><br>Their email: ${npc.email}` : ""}`,
+      lead: L("ACCOUNT_SECURITY_HAS_HAD_ON_SINCE", { NAME: npc.name, HANDLE: handle, SITE_NAME: siteName, SINCE: npc.since, VALUE: npc.email ? `<br><br>${FL_I18N.L("ACCOUNT_SECURITY_THEIR_EMAIL", { EMAIL: npc.email })}` : "" }),
       rows: [
-        ["Owner", npc.name],
+        [FL_I18N.L("ACCOUNT_SECURITY_OWNER"), npc.name],
         [siteWord[0].toUpperCase() + siteWord.slice(1), fmtN(npc.subs)],
-        ["Posts", fmtN(npc.posts)],
-        ["Username", valueText],
+        [FL_I18N.L("ACCOUNT_SECURITY_POSTS"), fmtN(npc.posts)],
+        [FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME"), valueText],
       ],
       choices: [
         [
-          npc.email ? "Email them an offer" : "Offer to buy the account",
+          npc.email ? L("ACCOUNT_SECURITY_EMAIL_THEM_AN_OFFER") : L("ACCOUNT_SECURITY_OFFER_TO_BUY_THE_ACCOUNT"),
           () => setTimeout(() => buyOfferCard(siteKey, handle), 50),
         ],
         [
-          `Follow @${handle}`,
+          FL_I18N.L("ACCOUNT_SECURITY_FOLLOW", { HANDLE: handle }),
           () => {
-            say(`I followed @${handle} on ${siteName}.`);
-            notice("Following", `You followed ${npc.name} (@${handle}).`, null, true);
+            say(L("ACCOUNT_SECURITY_I_FOLLOWED_ON", { HANDLE: handle, SITE_NAME: siteName }));
+            notice(FL_I18N.L("ACCOUNT_SECURITY_FOLLOWING"), L("ACCOUNT_SECURITY_YOU_FOLLOWED_2", { NAME: npc.name, HANDLE: handle }), null, true);
           },
         ],
       ],
@@ -3121,24 +3148,24 @@ function ownerCard(siteKey, handle) {
     return;
   } else {
     return jCard({
-      tag: "Social",
+      tag: FL_I18N.L("MONEY_AND_SOCIAL"),
       iconSrc: `${socIcon(base)}`,
       title: `@${handle}`,
       close: true,
-      lead: `@${handle} has been on ${siteName} since ${npc.since}. You don't know who owns it.`,
+      lead: L("ACCOUNT_SECURITY_HAS_BEEN_ON_SINCE_YOU", { HANDLE: handle, SITE_NAME: siteName, SINCE: npc.since }),
       rows: [
-        ["Owner", "Unknown"],
+        [FL_I18N.L("ACCOUNT_SECURITY_OWNER"), FL_I18N.L("JOBS_AND_UNKNOWN")],
         [capName, fmtN(npc.subs)],
-        ["Posts", fmtN(npc.posts)],
-        ["Username", valueText],
+        [FL_I18N.L("ACCOUNT_SECURITY_POSTS"), fmtN(npc.posts)],
+        [FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME"), valueText],
       ],
       choices: [
-        ["Try to find information", () => setTimeout(() => digOwner(siteKey, handle), 50)],
+        [L("ACCOUNT_SECURITY_TRY_TO_FIND_INFORMATION"), () => setTimeout(() => digOwner(siteKey, handle), 50)],
         [
-          `Follow @${handle}`,
+          FL_I18N.L("ACCOUNT_SECURITY_FOLLOW", { HANDLE: handle }),
           () => {
-            say(`I followed @${handle} on ${siteName}.`);
-            notice("Following", `You followed @${handle}.`, null, true);
+            say(L("ACCOUNT_SECURITY_I_FOLLOWED_ON", { HANDLE: handle, SITE_NAME: siteName }));
+            notice(FL_I18N.L("ACCOUNT_SECURITY_FOLLOWING"), L("ACCOUNT_SECURITY_YOU_FOLLOWED", { HANDLE: handle }), null, true);
           },
         ],
       ],
@@ -3154,8 +3181,8 @@ function digOwner(siteKey, handle) {
   }
   if (npc.digY === socYear()) {
     return notice(
-      "Nothing new",
-      `You already dug into @${handle} this year. Try again next year.`,
+      L("ACCOUNT_SECURITY_NOTHING_NEW"),
+      L("ACCOUNT_SECURITY_YOU_ALREADY_DUG_INTO_THIS", { HANDLE: handle }),
       null,
       true,
     );
@@ -3169,10 +3196,10 @@ function digOwner(siteKey, handle) {
       (npc.posts > 100 ? 0.1 : 0),
   );
   if (!chance(odds)) {
-    say(`I tried to find out who owns @${handle} on ${siteName}, but came up empty.`);
+    say(L("ACCOUNT_SECURITY_I_TRIED_TO_FIND_OUT", { HANDLE: handle, SITE_NAME: siteName }));
     return notice(
-      "Dead end",
-      `You searched old posts and linked sites but couldn't find anything about whoever owns @${handle}. Try again next year.`,
+      L("ACCOUNT_SECURITY_DEAD_END"),
+      L("ACCOUNT_SECURITY_YOU_SEARCHED_OLD_POSTS_AND", { HANDLE: handle }),
       null,
       true,
     );
@@ -3180,16 +3207,16 @@ function digOwner(siteKey, handle) {
   npc.found = true;
   npc.email = personAddr(npc.name, "rand");
   const clue = pickR([
-    "an old forum signature",
-    "a linked YouTube channel",
-    "a reused username on another site",
-    "a leaked database from an old breach",
-    "a tagged photo",
+    L("ACCOUNT_SECURITY_AN_OLD_FORUM_SIGNATURE"),
+    L("ACCOUNT_SECURITY_A_LINKED_YOUTUBE_CHANNEL"),
+    L("ACCOUNT_SECURITY_A_REUSED_USERNAME_ON_ANOTHER"),
+    L("ACCOUNT_SECURITY_A_LEAKED_DATABASE_FROM_AN"),
+    L("ACCOUNT_SECURITY_A_TAGGED_PHOTO"),
   ]);
-  say(`I found out ${npc.name} owns @${handle} on ${siteName}, and got their email.`);
+  say(L("ACCOUNT_SECURITY_I_FOUND_OUT_OWNS_ON", { NAME: npc.name, HANDLE: handle, SITE_NAME: siteName }));
   notice(
-    "Found them",
-    `Through ${clue}, you found out @${handle} belongs to ${npc.name}.<br><br>Their email: ${npc.email}`,
+    L("ACCOUNT_SECURITY_FOUND_THEM"),
+    `${FL_I18N.L("ACCOUNT_SECURITY_THROUGH_YOU_FOUND_OUT_BELONGS", { CLUE: clue, HANDLE: handle, NAME: npc.name })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_THEIR_EMAIL", { EMAIL: npc.email })}`,
     () => ownerCard(siteKey, handle),
     true,
   );
@@ -3208,28 +3235,28 @@ function buyOfferCard(siteKey, handle) {
   const npc = npcOwner(base, handle);
   if (npc.celeb) {
     return notice(
-      "Not for sale",
-      `@${handle} belongs to ${npc.name}. Their team won't even reply.`,
+      L("ACCOUNT_SECURITY_NOT_FOR_SALE"),
+      L("ACCOUNT_SECURITY_BELONGS_TO_THEIR_TEAM_WON", { HANDLE: handle, NAME: npc.name }),
       null,
       true,
     );
   }
   if (npc.blocked) {
-    return notice("Blocked", `${npc.name} blocked you after you kept asking about @${handle}.`, null, true);
+    return notice(FL_I18N.L("ACCOUNT_SECURITY_BLOCKED"), L("ACCOUNT_SECURITY_BLOCKED_YOU_AFTER_YOU_KEPT", { NAME: npc.name, HANDLE: handle }), null, true);
   }
   const asking = Math.max(localPrice(100), localPrice(nameValue(handle, base) + npc.subs * 0.4));
   const mults = [0.25, 0.5, 0.75, 1, 1.5, 2, 3];
   socSelCard({
     icon: `${socIcon(base)}`,
-    title: "Buy Account",
-    lead: `Make ${npc.name} an offer for their ${siteName} account @${handle}.`,
-    label: "Pick your offer:",
+    title: L("ACCOUNT_SECURITY_BUY_ACCOUNT"),
+    lead: L("ACCOUNT_SECURITY_MAKE_AN_OFFER_FOR_THEIR", { NAME: npc.name, SITE_NAME: siteName, HANDLE: handle }),
+    label: L("ACCOUNT_SECURITY_PICK_YOUR_OFFER"),
     opts: mults.map((mult) => usd(Math.round((asking * mult) / 50) * 50)),
-    btn: "Send offer",
+    btn: L("ACCOUNT_SECURITY_SEND_OFFER"),
     onGo: (index) => {
       const price = Math.round((asking * mults[index]) / 50) * 50;
       if (state.money < price) {
-        return notice("Not enough", `You don't have ${usd(price)}.`, null, true);
+        return notice(L("JOBS_AND_NOT_ENOUGH"), L("MY_JOB_YOU_DON_T_HAVE", { USD: usd(price) }), null, true);
       }
       haggle(siteKey, handle, price);
     },
@@ -3251,40 +3278,40 @@ function haggle(siteKey, handle, offer) {
   if (npc.email) {
     if (chance(0.3 + Math.min(0.25, (npc.mood - 1) * 0.1))) {
       say(
-        `I emailed ${npc.name} an offer of ${usd(offer)} for @${handle} on ${siteName}. They never replied.`,
+        L("ACCOUNT_SECURITY_I_EMAILED_AN_OFFER_OF", { NAME: npc.name, USD: usd(offer), HANDLE: handle, SITE_NAME: siteName }),
       );
-      return notice("No reply", `${npc.name} never answered your email about @${handle}.`, null, true);
+      return notice(L("ACCOUNT_SECURITY_NO_REPLY"), L("ACCOUNT_SECURITY_NEVER_ANSWERED_YOUR_EMAIL_ABOUT", { NAME: npc.name, HANDLE: handle }), null, true);
     }
     if (ratio < 1 && ratio >= 0.25 && chance(0.12)) {
-      reply(`Re: @${handle}`, `Honestly I could use the money right now. ${usd(offer)} works, deal.`);
+      reply(`Re: @${handle}`, L("ACCOUNT_SECURITY_HONESTLY_I_COULD_USE_THE", { USD: usd(offer) }));
       return buyAccount(siteKey, handle, offer);
     }
     if (chance(0.25)) {
       const counter = Math.round((ask * (1.6 + Math.random() * 1.6)) / 50) * 50;
       reply(
         `Re: @${handle}`,
-        `@${handle} is worth way more than that. I'd let it go for ${usd(counter)}, not a cent less.`,
+        L("ACCOUNT_SECURITY_IS_WORTH_WAY_MORE_THAN", { HANDLE: handle, USD: usd(counter) }),
       );
       return jCard({
-        tag: "Social",
+        tag: FL_I18N.L("MONEY_AND_SOCIAL"),
         iconSrc: `${socIcon(base)}`,
-        title: "Reply",
+        title: FL_I18N.L("ACCOUNT_SECURITY_REPLY"),
         surprise: true,
-        lead: `${npc.name} emailed back: "@${handle} is worth way more than that. I'd let it go for ${usd(counter)}, not a cent less."<br><br>That's far more than it's worth this year. What will you do?`,
+        lead: `${FL_I18N.L("ACCOUNT_SECURITY_EMAILED_BACK_IS_WORTH_WAY", { NAME: npc.name, HANDLE: handle, USD: usd(counter) })}<br><br>${FL_I18N.L("ACCOUNT_SECURITY_THAT_S_FAR_MORE_THAN")}`,
         choices: [
           [
-            `Pay ${usd(counter)}`,
+            FL_I18N.L("ACCOUNT_SECURITY_PAY", { USD: usd(counter) }),
             () => {
               if (state.money < counter) {
-                return notice("Not enough", `You don't have ${usd(counter)}.`, null, true);
+                return notice(L("JOBS_AND_NOT_ENOUGH"), L("MY_JOB_YOU_DON_T_HAVE", { USD: usd(counter) }), null, true);
               }
               buyAccount(siteKey, handle, counter);
             },
           ],
           [
-            "Ignore them",
+            L("KID_EVENTS_IGNORE_THEM"),
             () => {
-              say(`${npc.name} wanted ${usd(counter)} for @${handle} on ${siteName}. I ignored them.`);
+              say(L("ACCOUNT_SECURITY_WANTED_FOR_ON_I_IGNORED", { NAME: npc.name, USD: usd(counter), HANDLE: handle, SITE_NAME: siteName }));
             },
           ],
         ],
@@ -3294,11 +3321,11 @@ function haggle(siteKey, handle, offer) {
   if (ratio < 0.6 && (npc.mood >= 3 || chance(0.35))) {
     npc.blocked = npc.mood >= 3;
     say(
-      `I offered ${npc.name} ${usd(offer)} for @${handle} on ${siteName}. They told me to stop contacting them.`,
+      L("ACCOUNT_SECURITY_I_OFFERED_FOR_ON_THEY", { NAME: npc.name, USD: usd(offer), HANDLE: handle, SITE_NAME: siteName }),
     );
     return notice(
-      "Stop messaging me",
-      `${npc.name} isn't selling @${handle} and told you to stop contacting them.${npc.blocked ? " They blocked you." : ""}`,
+      L("ACCOUNT_SECURITY_STOP_MESSAGING_ME"),
+      L("ACCOUNT_SECURITY_ISN_T_SELLING_AND_TOLD", { NAME: npc.name, HANDLE: handle, VALUE: npc.blocked ? FL_I18N.L("ACCOUNT_SECURITY_THEY_BLOCKED_YOU") : "" }),
       null,
       true,
     );
@@ -3309,33 +3336,33 @@ function haggle(siteKey, handle, offer) {
   if (ratio >= 0.35 && chance(0.65)) {
     const fairPrice = Math.round((ask * (1 + Math.random() * 0.6)) / 50) * 50;
     return jCard({
-      tag: "Social",
+      tag: FL_I18N.L("MONEY_AND_SOCIAL"),
       iconSrc: `${socIcon(base)}`,
-      title: "Counteroffer",
+      title: FL_I18N.L("ACCOUNT_SECURITY_COUNTEROFFER"),
       surprise: true,
-      lead: `${npc.name} won't take ${usd(offer)} for @${handle}, but says they'd let it go for ${usd(fairPrice)}.<br><br>What will you do?`,
+      lead: `${FL_I18N.L("ACCOUNT_SECURITY_WON_T_TAKE_FOR_BUT", { NAME: npc.name, USD: usd(offer), HANDLE: handle, USD_2: usd(fairPrice) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          `Pay ${usd(fairPrice)}`,
+          FL_I18N.L("ACCOUNT_SECURITY_PAY", { USD: usd(fairPrice) }),
           () => {
             if (state.money < fairPrice) {
-              return notice("Not enough", `You don't have ${usd(fairPrice)}.`, null, true);
+              return notice(L("JOBS_AND_NOT_ENOUGH"), L("MY_JOB_YOU_DON_T_HAVE", { USD: usd(fairPrice) }), null, true);
             }
             buyAccount(siteKey, handle, fairPrice);
           },
         ],
         [
-          "Walk away",
+          L("MILEV_GREENBERETS_WALK_AWAY"),
           () => {
-            say(`${npc.name} wanted ${usd(fairPrice)} for @${handle} on ${siteName}. I walked away.`);
-            notice("Walked away", "You passed on their counteroffer.", null, true);
+            say(L("ACCOUNT_SECURITY_WANTED_FOR_ON_I_WALKED", { NAME: npc.name, USD: usd(fairPrice), HANDLE: handle, SITE_NAME: siteName }));
+            notice(L("ACCOUNT_SECURITY_WALKED_AWAY"), L("ACCOUNT_SECURITY_YOU_PASSED_ON_THEIR_COUNTEROFFER"), null, true);
           },
         ],
       ],
     });
   }
-  say(`I offered ${npc.name} ${usd(offer)} for @${handle} on ${siteName}, but they said no.`);
-  notice("No deal", `${npc.name} doesn't want to sell @${handle}.`, null, true);
+  say(L("ACCOUNT_SECURITY_I_OFFERED_FOR_ON_BUT", { NAME: npc.name, USD: usd(offer), HANDLE: handle, SITE_NAME: siteName }));
+  notice(L("KID_SOCIAL_NO_DEAL"), L("ACCOUNT_SECURITY_DOESN_T_WANT_TO_SELL", { NAME: npc.name, HANDLE: handle }), null, true);
 }
 function buyAccount(siteKey, handle, price) {
   const base = socBase(siteKey);
@@ -3373,12 +3400,12 @@ function buyAccount(siteKey, handle, price) {
   };
   npc.sold = true;
   socialStarCheck();
-  say(`I bought the ${siteName} account @${handle} from ${npc.name} for ${usd(price)}.`);
+  say(L("ACCOUNT_SECURITY_I_BOUGHT_THE_ACCOUNT_FROM", { SITE_NAME: siteName, HANDLE: handle, NAME: npc.name, USD: usd(price) }));
   openSocialAccount(storeKey);
   screen.classList.add("open");
   notice(
-    "Sold!",
-    `${npc.name} sold you @${handle} for ${usd(price)}. It's in your accounts now, with its ${fmtN(npc.subs)} ${label}.`,
+    L("ACCOUNT_SECURITY_SOLD"),
+    L("ACCOUNT_SECURITY_SOLD_YOU_FOR_IT_S", { NAME: npc.name, HANDLE: handle, USD: usd(price), FMT_N: fmtN(npc.subs), LABEL: label }),
     null,
     true,
   );
@@ -3386,7 +3413,7 @@ function buyAccount(siteKey, handle, price) {
 // =================================================================================================
 // 21. THE ACCOUNT MARKET
 // =================================================================================================
-const MARKET_COINS = ["CRNG", "CTETA"];
+const MARKET_COINS = [FL_I18N.L("ACCOUNT_SECURITY_CRNG"), FL_I18N.L("ACCOUNT_SECURITY_CTETA")];
 // Market inflation: 0 before the market opens, 1 by 2020, then up 25% a year (capped at 3).
 const MARKET_OPENS = 2013;
 const marketInflation = (year) =>
@@ -3422,7 +3449,7 @@ function marketQuality(base) {
   }
 }
 const qualityWord = (score) =>
-  score >= 0.85 ? "Great year" : score >= 0.6 ? "Good year" : score >= 0.35 ? "Average year" : "Slow year";
+  score >= 0.85 ? L("ACCOUNT_SECURITY_GREAT_YEAR") : score >= 0.6 ? L("ACCOUNT_SECURITY_GOOD_YEAR") : score >= 0.35 ? L("ACCOUNT_SECURITY_AVERAGE_YEAR") : L("ACCOUNT_SECURITY_SLOW_YEAR");
 function marketListings() {
   const year = socYear();
   const market = state.nameMarket;

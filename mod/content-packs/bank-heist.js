@@ -175,57 +175,57 @@ que el usuario diga "es mio" no cuenta.
   const TIERS = [
     {
       id: "community",
-      label: "Community bank",
+      label: L("BANK_HEIST_COMMUNITY_BANK"),
       guards: 3,
       cams: 2,
       eta: 46,
       lo: 1e6,
       hi: 9e6,
-      sec: "Low",
+      sec: FL_I18N.L("MY_JOB_LOW"),
     },
     {
       id: "national",
-      label: "National bank",
+      label: L("BANKING_AND_NATIONAL_BANK"),
       guards: 5,
       cams: 4,
       eta: 38,
       lo: 4e6,
       hi: 32e6,
-      sec: "Medium",
+      sec: FL_I18N.L("FERTILITY_AND_MEDIUM"),
     },
     {
       id: "trust",
-      label: "Private bank",
+      label: L("BANK_HEIST_PRIVATE_BANK"),
       guards: 7,
       cams: 6,
       eta: 31,
       lo: 12e6,
       hi: 100e6,
-      sec: "High",
+      sec: FL_I18N.L("MY_JOB_HIGH"),
     },
   ];
 
   const NAMES = [
-    (e) => `${e} Community Bank`,
-    () => `${city()} Credit Union`,
-    (e) => `${e} Savings & Loan`,
-    () => `First National Bank of ${city()}`,
-    (e) => `${e} Trust`,
-    () => `Bank of ${country()}`,
-    (e) => `${e} Federal Credit Union`,
-    (e) => `${e} & Sons Private Bank`,
+    (e) => L("BANK_HEIST_COMMUNITY_BANK_2", { E: e }),
+    () => L("BANK_HEIST_CREDIT_UNION", { CITY: city() }),
+    (e) => L("BANK_HEIST_SAVINGS_LOAN", { E: e }),
+    () => L("BANK_HEIST_FIRST_NATIONAL_BANK_OF", { CITY: city() }),
+    (e) => FL_I18N.L("BANK_HEIST_TRUST", { E: e }),
+    () => L("BANK_HEIST_BANK_OF", { COUNTRY: country() }),
+    (e) => L("BANK_HEIST_FEDERAL_CREDIT_UNION", { E: e }),
+    (e) => L("BANK_HEIST_SONS_PRIVATE_BANK", { E: e }),
   ];
 
   function playerName() {
     const last = typeof SURNAME !== "undefined" ? SURNAME : state.last || "";
-    return `${state.first || ""} ${last}`.trim() || "You";
+    return `${state.first || ""} ${last}`.trim() || FL_I18N.L("JOBS_AND_YOU");
   }
 
   function city() {
-    return state.city || (COUNTRIES[state.country] || [])[1] || "Springfield";
+    return state.city || (COUNTRIES[state.country] || [])[1] || FL_I18N.L("BANK_HEIST_SPRINGFIELD");
   }
   function country() {
-    return (COUNTRIES[state.country] || [])[0] || "the United States";
+    return (COUNTRIES[state.country] || [])[0] || L("BANK_HEIST_THE_UNITED_STATES");
   }
 
   // A vault between one and a hundred million, but not evenly: squaring the
@@ -285,50 +285,50 @@ que el usuario diga "es mio" no cuenta.
 
   const ROLES = {
     hacker: {
-      n: "Hacker",
+      n: FL_I18N.L("EMAIL_POOL_HACKER"),
       abil: "hack",
-      desc: "Kills the cameras for 8 seconds.",
-      passive: "Cameras spot you 25% slower.",
+      desc: L("BANK_HEIST_KILLS_THE_CAMERAS_FOR_8"),
+      passive: L("BANK_HEIST_CAMERAS_SPOT_YOU_25_SLOWER"),
     },
     muscle: {
-      n: "Muscle",
+      n: FL_I18N.L("BANK_HEIST_MUSCLE"),
       abil: "knock",
-      desc: "Knocks out the closest guard, silently.",
-      passive: "Tougher crew, +5% escape.",
+      desc: L("BANK_HEIST_KNOCKS_OUT_THE_CLOSEST_GUARD"),
+      passive: L("BANK_HEIST_TOUGHER_CREW_5_ESCAPE"),
     },
     sniper: {
-      n: "Sniper",
+      n: FL_I18N.L("MILEV_RAIDERS_SNIPER"),
       abil: "shot",
-      desc: "Takes one guard out from a distance.",
-      passive: "Overwatch, +5% escape.",
+      desc: L("BANK_HEIST_TAKES_ONE_GUARD_OUT_FROM"),
+      passive: L("BANK_HEIST_OVERWATCH_5_ESCAPE"),
     },
     insider: {
-      n: "Inside man",
+      n: L("BANK_HEIST_INSIDE_MAN"),
       abil: "disarm",
-      desc: "Knows the bank, so you see every guard from the start.",
-      passive: "Kills the silent vault alarm that threatens a clean job.",
+      desc: L("BANK_HEIST_KNOWS_THE_BANK_SO_YOU"),
+      passive: L("BANK_HEIST_KILLS_THE_SILENT_VAULT_ALARM"),
     },
     driver: {
-      n: "Driver",
+      n: FL_I18N.L("JOBS_DRIVER"),
       abil: "car",
-      desc: "Waits with the engine running.",
-      passive: "Can bring the car to the door early for an easier exit.",
+      desc: L("BANK_HEIST_WAITS_WITH_THE_ENGINE_RUNNING"),
+      passive: L("BANK_HEIST_CAN_BRING_THE_CAR_TO"),
     },
     negotiator: {
-      n: "Negotiator",
+      n: FL_I18N.L("BANK_HEIST_NEGOTIATOR"),
       abil: "talk",
-      desc: "Talks to the police for you.",
-      passive: "Talks a hunting guard down and clears the heat on you.",
+      desc: L("BANK_HEIST_TALKS_TO_THE_POLICE_FOR"),
+      passive: L("BANK_HEIST_TALKS_A_HUNTING_GUARD_DOWN"),
     },
   };
 
   const ABIL_LABEL = {
-    hack: "Hack cameras",
-    knock: "Knock out guard",
-    shot: "Sniper shot",
-    disarm: "Kill the silent alarm",
-    car: "Call the getaway car",
-    talk: "Talk the guard down",
+    hack: L("BANK_HEIST_HACK_CAMERAS"),
+    knock: L("BANK_HEIST_KNOCK_OUT_GUARD"),
+    shot: L("BANK_HEIST_SNIPER_SHOT"),
+    disarm: L("BANK_HEIST_KILL_THE_SILENT_ALARM"),
+    car: L("BANK_HEIST_CALL_THE_GETAWAY_CAR"),
+    talk: L("BANK_HEIST_TALK_THE_GUARD_DOWN"),
   };
 
   const CREW_MAX = 4,
@@ -365,7 +365,7 @@ que el usuario diga "es mio" no cuenta.
   }
 
   function loyaltyWord(n) {
-    return n >= 80 ? "Loyal" : n >= 60 ? "Steady" : n >= 45 ? "Shaky" : "Treacherous";
+    return n >= 80 ? FL_I18N.L("CRIME_AND_LOYAL") : n >= 60 ? FL_I18N.L("BANK_HEIST_STEADY") : n >= 45 ? FL_I18N.L("BANK_HEIST_SHAKY") : FL_I18N.L("BANK_HEIST_TREACHEROUS");
   }
 
   function loyaltyColor(n) {
@@ -375,52 +375,52 @@ que el usuario diga "es mio" no cuenta.
   // ---------------------------------------------------------------- gear
   const GEAR = {
     mask: {
-      n: "Ski masks",
+      n: L("BANK_HEIST_SKI_MASKS"),
       cost: 12000,
       once: true,
-      desc: "Nobody sees your face on the news.",
+      desc: L("BANK_HEIST_NOBODY_SEES_YOUR_FACE_ON"),
     },
     gloves: {
-      n: "Gloves",
+      n: FL_I18N.L("BANK_HEIST_GLOVES"),
       cost: 7000,
       once: true,
-      desc: "No fingerprints. Less heat after every job.",
+      desc: L("BANK_HEIST_NO_FINGERPRINTS_LESS_HEAT_AFTER"),
     },
     gun: {
-      n: "Pistol",
+      n: FL_I18N.L("CRIME_AND_PISTOL"),
       cost: 18000,
       once: true,
-      desc: "Take hostages and win the shootout when the police react.",
+      desc: L("BANK_HEIST_TAKE_HOSTAGES_AND_WIN_THE"),
     },
     drill: {
-      n: "Diamond drill",
+      n: L("BANK_HEIST_DIAMOND_DRILL"),
       cost: 55000,
       once: true,
-      desc: "The vault opens 30% faster.",
+      desc: L("BANK_HEIST_THE_VAULT_OPENS_30_FASTER"),
     },
     vest: {
-      n: "Kevlar vests",
+      n: L("BANK_HEIST_KEVLAR_VESTS"),
       cost: 40000,
       once: true,
-      desc: "Less chance of getting hurt in the escape.",
+      desc: L("BANK_HEIST_LESS_CHANCE_OF_GETTING_HURT"),
     },
   };
 
   const SUPPORT = {
     intel: {
-      n: "Guard schedules",
+      n: L("BANK_HEIST_GUARD_SCHEDULES"),
       cost: 30000,
-      desc: "Shows every guard on the floor from the first second.",
+      desc: L("BANK_HEIST_SHOWS_EVERY_GUARD_ON_THE"),
     },
     lights: {
-      n: "Power cut kit",
+      n: L("BANK_HEIST_POWER_CUT_KIT"),
       cost: 26000,
-      desc: "One blackout: no camera or guard sees anything for 10 seconds.",
+      desc: L("BANK_HEIST_ONE_BLACKOUT_NO_CAMERA_OR"),
     },
     sniper: {
-      n: "Sniper support",
+      n: L("BANK_HEIST_SNIPER_SUPPORT"),
       cost: 65000,
-      desc: "One silenced shot that drops a guard without an alarm.",
+      desc: L("BANK_HEIST_ONE_SILENCED_SHOT_THAT_DROPS"),
     },
   };
 
@@ -433,7 +433,7 @@ que el usuario diga "es mio" no cuenta.
       it = GEAR[key];
     if (!it || s.gear[key]) return false;
     if (state.money < it.cost) {
-      notice("No money", `You need ${money(it.cost)} for ${it.n}.`, null, true);
+      notice(L("MONEY_AND_NO_MONEY"), L("BANK_HEIST_YOU_NEED_FOR", { MONEY: money(it.cost), N: it.n }), null, true);
       return false;
     }
     state.money -= it.cost;
@@ -452,28 +452,28 @@ que el usuario diga "es mio" no cuenta.
     // until the standoff is over.
     if (siege && !siege.over) return standoffCard(siege);
     if (state.age < 16)
-      return notice("Bank Robbery", "You're too young to rob a bank.", null, true);
+      return notice(L("CRIME_AND_BANK_ROBBERY"), L("BANK_HEIST_YOU_RE_TOO_YOUNG_TO"), null, true);
     const s = BH();
     jCard({
-      tag: "Crime",
+      tag: FL_I18N.L("SETUP_AND_CRIME"),
       iconSrc: "crime/bank.png",
-      title: "Bank Robbery",
+      title: L("CRIME_AND_BANK_ROBBERY"),
       close: true,
-      lead: "A bank is a building full of cameras, guards and other people's money.<br><br>Pick a target, hire a crew, gear up and walk out with the vault. Or don't walk out at all.",
+      lead: `${FL_I18N.L("BANK_HEIST_A_BANK_IS_A_BUILDING")}<br><br>${FL_I18N.L("BANK_HEIST_PICK_A_TARGET_HIRE_A")}`,
       rows: [
-        ["Cash", money(state.money)],
-        ["Crew", `${s.crew.length}/${CREW_MAX} hired`],
-        ["Owned gear", Object.keys(GEAR).filter((k) => s.gear[k]).map((k) => GEAR[k].n).join(", ") || "None"],
-        ["Heat", `${Math.round(s.heat)}%${s.heat > 60 ? " (police know you)" : ""}`],
-        ...(s.wanted ? [["Most wanted", `#${s.wanted.rank} · ${money(s.wanted.reward)} reward`]] : []),
-        ["Banks robbed", s.jobs],
-        ["Busted", s.busts],
+        [FL_I18N.L("GAME_HTML_CASH"), money(state.money)],
+        [FL_I18N.L("DRUGS_CREW"), FL_I18N.L("BANK_HEIST_HIRED", { LENGTH: s.crew.length, CREW_MAX: CREW_MAX })],
+        [L("BANK_HEIST_OWNED_GEAR"), Object.keys(GEAR).filter((k) => s.gear[k]).map((k) => GEAR[k].n).join(", ") || FL_I18N.L("JOBS_NONE")],
+        [FL_I18N.L("ARTTHEFT_HEAT"), `${Math.round(s.heat)}%${s.heat > 60 ? FL_I18N.L("BANK_HEIST_POLICE_KNOW_YOU") : ""}`],
+        ...(s.wanted ? [[L("BANK_HEIST_MOST_WANTED"), `#${s.wanted.rank} · ${money(s.wanted.reward)} reward`]] : []),
+        [L("BANK_HEIST_BANKS_ROBBED"), s.jobs],
+        [FL_I18N.L("WAR_AND_BUSTED"), s.busts],
       ],
       choices: [
-        ["Plan a job", () => pickBank()],
-        [`Recruit crew (${s.crew.length}/${CREW_MAX})`, () => recruitCard()],
-        ["Gear shop", () => shopCard()],
-        ["Your crew", () => crewCard()],
+        [L("BANK_HEIST_PLAN_A_JOB"), () => pickBank()],
+        [L("BANK_HEIST_RECRUIT_CREW", { LENGTH: s.crew.length, CREW_MAX: CREW_MAX }), () => recruitCard()],
+        [L("BANK_HEIST_GEAR_SHOP"), () => shopCard()],
+        [L("BANK_HEIST_YOUR_CREW"), () => crewCard()],
       ],
     });
   }
@@ -482,22 +482,22 @@ que el usuario diga "es mio" no cuenta.
     const s = BH(),
       cands = crewCandidates();
     jCard({
-      tag: "Crew",
+      tag: FL_I18N.L("DRUGS_CREW"),
       iconSrc: "crime/bank.png",
-      title: "Recruiting",
+      title: FL_I18N.L("BANK_HEIST_RECRUITING"),
       close: open,
       lead:
         s.crew.length >= CREW_MAX
-          ? "Your crew is full. Fire somebody before hiring."
-          : "Skill makes them useful. Loyalty decides whether they sell you out.",
-      rows: [["Crew", `${s.crew.length}/${CREW_MAX}`]],
+          ? L("BANK_HEIST_YOUR_CREW_IS_FULL_FIRE")
+          : L("BANK_HEIST_SKILL_MAKES_THEM_USEFUL_LOYALTY"),
+      rows: [[FL_I18N.L("DRUGS_CREW"), `${s.crew.length}/${CREW_MAX}`]],
       choices: [
         ...cands.map((c) => [
           `${c.name} — ${ROLES[c.role].n} ${"★".repeat(c.skill)}${"☆".repeat(5 - c.skill)} · ${loyaltyWord(c.loyalty)} · ${money(c.fee)}`,
           () => hire(c),
           s.crew.length >= CREW_MAX || state.money < c.fee ? "gray" : "",
         ]),
-        ["Back", () => open()],
+        [FL_I18N.L("WAR_AND_BACK"), () => open()],
       ],
     });
   }
@@ -505,26 +505,26 @@ que el usuario diga "es mio" no cuenta.
   function hire(c) {
     const s = BH();
     if (s.crew.length >= CREW_MAX)
-      return notice("Crew full", "Four is already a crowd. Fire somebody first.", recruitCard, true);
+      return notice(L("SIM_SWAPPING_CREW_FULL"), L("BANK_HEIST_FOUR_IS_ALREADY_A_CROWD"), recruitCard, true);
     if (state.money < c.fee)
-      return notice("No money", `${c.name} wants ${money(c.fee)} up front.`, recruitCard, true);
+      return notice(L("MONEY_AND_NO_MONEY"), L("BANK_HEIST_WANTS_UP_FRONT", { NAME: c.name, MONEY: money(c.fee) }), recruitCard, true);
     state.money -= c.fee;
     s.crew.push({ ...c, hiredAt: state.age });
     s.cands.list = s.cands.list.filter((x) => x.id !== c.id);
     renderStats();
-    say(`I hired ${c.name}, a ${ROLES[c.role].n.toLowerCase()}, for ${money(c.fee)}.`);
-    notice("Crew hired", `${c.name} joined the crew.`, recruitCard, true);
+    say(L("BANK_HEIST_I_HIRED_A_FOR", { NAME: c.name, TO_LOWER_CASE: ROLES[c.role].n.toLowerCase(), MONEY: money(c.fee) }));
+    notice(L("BANK_HEIST_CREW_HIRED"), L("BANK_HEIST_JOINED_THE_CREW", { NAME: c.name }), recruitCard, true);
   }
 
   function shopCard() {
     const s = BH();
     jCard({
-      tag: "Gear",
+      tag: FL_I18N.L("ERA_ACTIVITIES_GEAR"),
       iconSrc: "crime/bank.png",
-      title: "Gear shop",
+      title: L("BANK_HEIST_GEAR_SHOP"),
       close: open,
-      lead: "One-time purchases. They stay with you for every job.",
-      rows: [["Cash", money(state.money)]],
+      lead: L("BANK_HEIST_ONE_TIME_PURCHASES_THEY_STAY"),
+      rows: [[FL_I18N.L("GAME_HTML_CASH"), money(state.money)]],
       choices: [
         ...Object.entries(GEAR).map(([k, it]) => [
           `${ico(k)}${it.n} — ${s.gear[k] ? "owned" : money(it.cost)}`,
@@ -533,7 +533,7 @@ que el usuario diga "es mio" no cuenta.
           },
           s.gear[k] || state.money < it.cost ? "gray" : "",
         ]),
-        ["Back", () => open()],
+        [FL_I18N.L("WAR_AND_BACK"), () => open()],
       ],
     });
   }
@@ -541,28 +541,28 @@ que el usuario diga "es mio" no cuenta.
   function crewCard() {
     const s = BH();
     jCard({
-      tag: "Crew",
+      tag: FL_I18N.L("DRUGS_CREW"),
       iconSrc: "crime/bank.png",
-      title: "Your crew",
+      title: L("BANK_HEIST_YOUR_CREW"),
       close: open,
       lead: s.crew.length
-        ? "Every member takes a 12% cut of the vault and has one ability you can use once per job."
-        : "You have no crew. You can still rob a bank alone.",
+        ? L("BANK_HEIST_EVERY_MEMBER_TAKES_A_12")
+        : L("BANK_HEIST_YOU_HAVE_NO_CREW_YOU"),
       rows: s.crew.map((m) => [
         `${m.name} — ${ROLES[m.role].n}`,
         `${"★".repeat(m.skill)} ${loyaltyWord(m.loyalty)} (${m.loyalty}%) · ${ROLES[m.role].desc}`,
       ]),
       choices: [
         ...s.crew.map((m) => [
-          `Fire ${m.name}`,
+          FL_I18N.L("BANK_HEIST_FIRE", { NAME: m.name }),
           () => {
             s.crew = s.crew.filter((x) => x.id !== m.id);
-            say(`I fired ${m.name} from the crew.`);
+            say(L("BANK_HEIST_I_FIRED_FROM_THE_CREW", { NAME: m.name }));
             crewCard();
           },
           "gray",
         ]),
-        ["Back", () => open()],
+        [FL_I18N.L("WAR_AND_BACK"), () => open()],
       ],
     });
   }
@@ -571,18 +571,18 @@ que el usuario diga "es mio" no cuenta.
     const s = BH(),
       list = banks();
     jCard({
-      tag: "Target",
+      tag: FL_I18N.L("MAFIA_TARGET"),
       iconSrc: "crime/bank.png",
-      title: "Pick a bank",
+      title: L("BANK_HEIST_PICK_A_BANK"),
       close: open,
-      lead: "Bigger banks mean more money, more guards and faster police.",
-      rows: [["Heat", `${Math.round(s.heat)}%`]],
+      lead: L("BANK_HEIST_BIGGER_BANKS_MEAN_MORE_MONEY"),
+      rows: [[FL_I18N.L("ARTTHEFT_HEAT"), `${Math.round(s.heat)}%`]],
       choices: [
-        ...list.map((b) =>           [`${b.name} — ${b.tierLabel}${s.hits[b.name] === state.age ? " (hit this year)" : ""}`,
+        ...list.map((b) =>           [`${b.name} — ${b.tierLabel}${s.hits[b.name] === state.age ? FL_I18N.L("BANK_HEIST_HIT_THIS_YEAR") : ""}`,
           () => startPlan(b),
           s.hits[b.name] === state.age ? "gray" : "",
         ]),
-        ["Back", () => open()],
+        [FL_I18N.L("WAR_AND_BACK"), () => open()],
       ],
     });
   }
@@ -590,17 +590,17 @@ que el usuario diga "es mio" no cuenta.
   let plan = null;
 
   function entryLabel() {
-    if (!plan) return "Front door";
+    if (!plan) return L("BANK_HEIST_FRONT_DOOR");
     return plan.entry === "roof"
-      ? "Rooftop skylight"
+      ? L("BANK_HEIST_ROOFTOP_SKYLIGHT")
       : plan.entry === "tunnels"
-        ? "Service tunnels"
-        : "Front door";
+        ? L("BANK_HEIST_SERVICE_TUNNELS")
+        : L("BANK_HEIST_FRONT_DOOR");
   }
 
   function startPlan(bank) {
     if (BH().hits[bank.name] === state.age)
-      return notice("Too hot", `${bank.name} has replaced every camera since your last visit.`, pickBank, true);
+      return notice(L("BANK_HEIST_TOO_HOT"), L("BANK_HEIST_HAS_REPLACED_EVERY_CAMERA_SINCE", { NAME: bank.name }), pickBank, true);
     plan = { bank, entry: "front", crew: [], support: {} };
     planCard();
   }
@@ -610,25 +610,25 @@ que el usuario diga "es mio" no cuenta.
     const b = plan.bank,
       picked = plan.crew.length;
     jCard({
-      tag: "Planning",
+      tag: FL_I18N.L("BANK_HEIST_PLANNING"),
       iconSrc: "crime/bank.png",
       title: b.name,
       close: pickBank,
-      lead: `${b.tierLabel} · ${b.sec} security<br><br>The vault holds about <b>${money(b.vault)}</b>.`,
+      lead: `${FL_I18N.L("BANK_HEIST_SECURITY", { TIER_LABEL: b.tierLabel, SEC: b.sec })}<br><br>${FL_I18N.L("BANK_HEIST_THE_VAULT_HOLDS_ABOUT")} <b>${money(b.vault)}</b>.`,
       rows: [
-        ["Entry", entryLabel()],
-        ["Guards", `${b.guards} on site`],
-        ["Cameras", b.cams],
-        ["Police response", `${b.eta}s after the alarm`],
-        ["Crew", `${picked}/${CREW_BRING} coming`],
-        ["Support", Object.keys(plan.support).filter((k) => plan.support[k]).map((k) => SUPPORT[k].n).join(", ") || "None"],
+        [FL_I18N.L("BANK_HEIST_ENTRY"), entryLabel()],
+        [FL_I18N.L("BANK_HEIST_GUARDS"), L("BANK_HEIST_ON_SITE", { GUARDS: b.guards })],
+        [FL_I18N.L("SERIAL_KILLER_CAMERAS"), b.cams],
+        [L("BANK_HEIST_POLICE_RESPONSE"), L("BANK_HEIST_S_AFTER_THE_ALARM", { ETA: b.eta })],
+        [FL_I18N.L("DRUGS_CREW"), FL_I18N.L("BANK_HEIST_COMING", { PICKED: picked, CREW_BRING: CREW_BRING })],
+        [FL_I18N.L("SOCIAL_ACCOUNTS_SUPPORT"), Object.keys(plan.support).filter((k) => plan.support[k]).map((k) => SUPPORT[k].n).join(", ") || FL_I18N.L("JOBS_NONE")],
       ],
       choices: [
-        ["Change entry", () => cycleEntry()],
-        ["Choose crew", () => crewPickCard()],
-        ["Buy support", () => supportCard()],
-        ["Rob it", () => startJob()],
-        ["Back", () => pickBank()],
+        [L("BANK_HEIST_CHANGE_ENTRY"), () => cycleEntry()],
+        [L("BANK_HEIST_CHOOSE_CREW"), () => crewPickCard()],
+        [L("BANK_HEIST_BUY_SUPPORT"), () => supportCard()],
+        [L("CRIME_AND_ROB_IT"), () => startJob()],
+        [FL_I18N.L("WAR_AND_BACK"), () => pickBank()],
       ],
     });
   }
@@ -643,12 +643,12 @@ que el usuario diga "es mio" no cuenta.
     if (!plan) return pickBank();
     const s = BH();
     jCard({
-      tag: "Crew",
+      tag: FL_I18N.L("DRUGS_CREW"),
       iconSrc: "crime/bank.png",
-      title: "Who's coming?",
+      title: L("BANK_HEIST_WHO_S_COMING"),
       close: planCard,
-      lead: "Bring up to three. Everyone you bring carries an extra bag and takes 12% of the vault.",
-      rows: [["Coming", `${plan.crew.length}/${CREW_BRING}`]],
+      lead: L("BANK_HEIST_BRING_UP_TO_THREE_EVERYONE"),
+      rows: [[FL_I18N.L("BANK_HEIST_COMING_2"), `${plan.crew.length}/${CREW_BRING}`]],
       choices: [
         ...s.crew.map((m) => {
           const on = plan.crew.includes(m.id);
@@ -657,13 +657,13 @@ que el usuario diga "es mio" no cuenta.
             () => {
               if (on) plan.crew = plan.crew.filter((x) => x !== m.id);
               else if (plan.crew.length >= CREW_BRING)
-                return notice("Crew is full", "You can only bring three people.", crewPickCard, true);
+                return notice(L("BANK_HEIST_CREW_IS_FULL"), L("BANK_HEIST_YOU_CAN_ONLY_BRING_THREE"), crewPickCard, true);
               else plan.crew.push(m.id);
               crewPickCard();
             },
           ];
         }),
-        ["Back", () => planCard()],
+        [FL_I18N.L("WAR_AND_BACK"), () => planCard()],
       ],
     });
   }
@@ -671,12 +671,12 @@ que el usuario diga "es mio" no cuenta.
   function supportCard() {
     if (!plan) return pickBank();
     jCard({
-      tag: "Support",
+      tag: FL_I18N.L("SOCIAL_ACCOUNTS_SUPPORT"),
       iconSrc: "crime/bank.png",
-      title: "Support",
+      title: FL_I18N.L("SOCIAL_ACCOUNTS_SUPPORT"),
       close: planCard,
-      lead: "One job only. The money is gone whether you make it out or not.",
-      rows: [["Cash", money(state.money)]],
+      lead: L("BANK_HEIST_ONE_JOB_ONLY_THE_MONEY"),
+      rows: [[FL_I18N.L("GAME_HTML_CASH"), money(state.money)]],
       choices: [
         ...Object.entries(SUPPORT).map(([k, it]) => {
           const has = !!plan.support[k];
@@ -685,7 +685,7 @@ que el usuario diga "es mio" no cuenta.
             () => {
               if (has) return supportCard();
               if (state.money < it.cost)
-                return notice("No money", `You need ${money(it.cost)} for ${it.n}.`, supportCard, true);
+                return notice(L("MONEY_AND_NO_MONEY"), L("BANK_HEIST_YOU_NEED_FOR", { MONEY: money(it.cost), N: it.n }), supportCard, true);
               state.money -= it.cost;
               plan.support[k] = true;
               renderStats();
@@ -694,7 +694,7 @@ que el usuario diga "es mio" no cuenta.
             has ? "gray" : state.money < it.cost ? "gray" : "",
           ];
         }),
-        ["Back", () => planCard()],
+        [FL_I18N.L("WAR_AND_BACK"), () => planCard()],
       ],
     });
   }
@@ -767,34 +767,34 @@ que el usuario diga "es mio" no cuenta.
       cams = bank.cams;
     const cash = Math.max(2, Math.round(bank.vault * 0.05));
 
-    const hall = mk("hall", "hall", "Main Hall", {
+    const hall = mk("hall", "hall", L("ARTTHEFT_MAIN_HALL"), {
       legal: true,
       block: ["1,2", "2,2", "3,2", "5,2", "6,2", "7,2", "2,5", "6,5"],
       doors: { up: "teller", left: "restroom", right: "office" },
-      exits: { down: "front door" },
+      exits: { down: L("BANK_HEIST_FRONT_DOOR_2") },
       npcs: [civilian(2, 6), civilian(6, 6), civilian(4, 5), civilian(2, 1), civilian(6, 1)],
       guards: [guard(6, 3)],
       cams: [cam(8, 1, { base: Math.PI, amp: 0.7 }), cam(0, 7, { base: -Math.PI / 2, amp: 0.8 })],
       loot: [
-        { x: 2, y: 1, value: cash, label: "teller drawer", taken: false },
-        { x: 6, y: 1, value: Math.round(cash * 0.8), label: "teller drawer", taken: false },
+        { x: 2, y: 1, value: cash, label: L("BANK_HEIST_TELLER_DRAWER"), taken: false },
+        { x: 6, y: 1, value: Math.round(cash * 0.8), label: L("BANK_HEIST_TELLER_DRAWER"), taken: false },
       ],
     });
 
-    const teller = mk("teller", "teller", "Teller Line", {
+    const teller = mk("teller", "teller", L("BANK_HEIST_TELLER_LINE"), {
       block: ["1,3", "2,3", "3,3", "5,3", "6,3", "7,3"],
       doors: { down: "hall", up: "vault" },
       npcs: [civilian(2, 2), civilian(6, 2), civilian(4, 6)],
       guards: [guard(4, 5)],
       cams: [cam(8, 1, { base: Math.PI / 2, amp: 0.9 })],
       loot: [
-        { x: 2, y: 2, value: cash, label: "cash drawer", taken: false },
-        { x: 6, y: 2, value: cash, label: "cash drawer", taken: false },
-        { x: 4, y: 2, value: Math.round(cash * 1.4), label: "head teller's drawer", taken: false },
+        { x: 2, y: 2, value: cash, label: L("BANK_HEIST_CASH_DRAWER"), taken: false },
+        { x: 6, y: 2, value: cash, label: L("BANK_HEIST_CASH_DRAWER"), taken: false },
+        { x: 4, y: 2, value: Math.round(cash * 1.4), label: L("BANK_HEIST_HEAD_TELLER_S_DRAWER"), taken: false },
       ],
     });
 
-    const vault = mk("vault", "vault", "Vault Room", {
+    const vault = mk("vault", "vault", L("ARTTHEFT_VAULT_ROOM"), {
       block: ["2,2", "6,6"],
       doors: { down: "teller" },
       guards: [guard(4, 4, { amp: 0.5, sp: 0.35 })],
@@ -803,7 +803,7 @@ que el usuario diga "es mio" no cuenta.
       vault: "up",
     });
 
-    const inner = mk("inner", "inner", "The Vault", {
+    const inner = mk("inner", "inner", L("ARTTHEFT_THE_VAULT"), {
       block: [],
       doors: { down: "vault" },
       loot: [],
@@ -820,13 +820,13 @@ que el usuario diga "es mio" no cuenta.
     // The inner vault isn't all paper: gold, jewelry and bonds sit on the same
     // shelf, and each pile is picked up (and weighed) on its own.
     const INNER_KINDS = [
-      ["cash", "cash pallet"],
-      ["gold", "gold bars"],
-      ["jewels", "jewelry trays"],
-      ["cash", "cash pallet"],
-      ["bonds", "bearer bonds"],
-      ["gold", "gold bars"],
-      ["boxes", "safety deposit boxes"],
+      ["cash", L("BANK_HEIST_CASH_PALLET")],
+      ["gold", L("BANK_HEIST_GOLD_BARS")],
+      ["jewels", L("BANK_HEIST_JEWELRY_TRAYS")],
+      ["cash", L("BANK_HEIST_CASH_PALLET")],
+      ["bonds", L("BANK_HEIST_BEARER_BONDS")],
+      ["gold", L("BANK_HEIST_GOLD_BARS")],
+      ["boxes", L("BANK_HEIST_SAFETY_DEPOSIT_BOXES")],
     ];
     const weights = slots.map(() => 0.6 + Math.pow(Math.random(), 2) * 2.4);
     const total = weights.reduce((a, b) => a + b, 0);
@@ -838,39 +838,39 @@ que el usuario diga "es mio" no cuenta.
       inner.loot.push({ x, y, value: v, kind, label, taken: false });
     });
 
-    const restroom = mk("restroom", "restroom", "Restrooms", {
+    const restroom = mk("restroom", "restroom", FL_I18N.L("BANK_HEIST_RESTROOMS"), {
       legal: true,
       block: ["2,1", "2,2", "4,1", "4,2", "6,1", "6,2", "7,7"],
       doors: { right: "hall" },
-      exits: { left: "restroom window" },
+      exits: { left: L("BANK_HEIST_RESTROOM_WINDOW") },
       portals: {
-        "1,2": { to: "tunnels", at: [7, 6], msg: "You squeeze into the service tunnels." },
+        "1,2": { to: "tunnels", at: [7, 6], msg: L("BANK_HEIST_YOU_SQUEEZE_INTO_THE_SERVICE") },
       },
       npcs: [civilian(7, 5)],
     });
 
-    const office = mk("office", "office", "Offices", {
+    const office = mk("office", "office", FL_I18N.L("BANK_HEIST_OFFICES"), {
       block: ["2,2", "2,3", "6,2", "6,3", "1,7", "2,7"],
       doors: { left: "hall", up: "roof" },
       npcs: [civilian(3, 5)],
       guards: [guard(6, 5)],
       cams: [cam(0, 1, { base: 0, amp: 0.8 })],
-      loot: [{ x: 7, y: 7, value: Math.round(cash * 2.5), label: "office safe", taken: false }],
+      loot: [{ x: 7, y: 7, value: Math.round(cash * 2.5), label: L("BANK_HEIST_OFFICE_SAFE"), taken: false }],
     });
 
-    const roof = mk("roof", "roof", "Rooftop", {
+    const roof = mk("roof", "roof", FL_I18N.L("BANK_HEIST_ROOFTOP"), {
       block: ["2,2", "3,2", "2,3", "6,6", "6,7", "4,4"],
       doors: { down: "office" },
       exits: { right: "zipline" },
       guards: bank.tier === "trust" ? [guard(4, 6)] : [],
     });
 
-    const tunnels = mk("tunnels", "tunnels", "Service Tunnels", {
+    const tunnels = mk("tunnels", "tunnels", L("BANK_HEIST_SERVICE_TUNNELS_2"), {
       block: ["2,1", "2,2", "2,3", "4,5", "4,6", "6,1", "6,2", "6,3", "1,6", "2,6"],
       exits: { down: "manhole" },
       portals: {
-        "7,6": { to: "restroom", at: [1, 3], msg: "You shove the vent cover open and climb into the restroom." },
-        "2,7": { to: "vault", at: [7, 7], msg: "You climb the ladder and come up inside the vault room." },
+        "7,6": { to: "restroom", at: [1, 3], msg: L("BANK_HEIST_YOU_SHOVE_THE_VENT_COVER") },
+        "2,7": { to: "vault", at: [7, 7], msg: L("BANK_HEIST_YOU_CLIMB_THE_LADDER_AND") },
       },
     });
 
@@ -1028,83 +1028,83 @@ que el usuario diga "es mio" no cuenta.
   // bigger bag, a van outside.
   const PRE_EVENTS = [
     {
-      t: "A Guard Calls In Sick",
-      lead: "The man who watches the vault door tonight just phoned in with a fever. The shift board has a gap in it.",
+      t: L("BANK_HEIST_A_GUARD_CALLS_IN_SICK"),
+      lead: L("BANK_HEIST_THE_MAN_WHO_WATCHES_THE"),
       opts: [
-        { l: "Go tonight, while the post is empty", e: (p) => ((p.guardOff = 1), "One less guard on the floor tonight.") },
-        { l: "Wait and watch the replacement", e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.05), "You spend the night timing the stand-in. His rounds are lazy.") },
+        { l: L("BANK_HEIST_GO_TONIGHT_WHILE_THE_POST"), e: (p) => ((p.guardOff = 1), L("BANK_HEIST_ONE_LESS_GUARD_ON_THE")) },
+        { l: L("BANK_HEIST_WAIT_AND_WATCH_THE_REPLACEMENT"), e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.05), L("BANK_HEIST_YOU_SPEND_THE_NIGHT_TIMING")) },
       ],
     },
     {
-      t: "A Van With No Plates",
-      lead: "A kid from the block offers you a van with the plates already swapped. He wants to be paid either way.",
+      t: L("BANK_HEIST_A_VAN_WITH_NO_PLATES"),
+      lead: L("BANK_HEIST_A_KID_FROM_THE_BLOCK"),
       opts: [
-        { l: "Take the van", e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.07), (p.heat = (p.heat || 0) + 6), "The van is parked around the corner with the keys in it.") },
-        { l: "Walk away", e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.02), "You keep your hands clean and your route simple.") },
+        { l: L("BANK_HEIST_TAKE_THE_VAN"), e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.07), (p.heat = (p.heat || 0) + 6), L("BANK_HEIST_THE_VAN_IS_PARKED_AROUND")) },
+        { l: L("MILEV_GREENBERETS_WALK_AWAY"), e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.02), L("BANK_HEIST_YOU_KEEP_YOUR_HANDS_CLEAN")) },
       ],
     },
     {
-      t: "The Tipster In The Alley",
-      lead: "A man who used to lay the bank's floors says he knows where every camera cable runs.",
+      t: L("BANK_HEIST_THE_TIPSTER_IN_THE_ALLEY"),
+      lead: L("BANK_HEIST_A_MAN_WHO_USED_TO"),
       opts: [
-        { l: "Buy him a drink and listen", e: (p) => ((p.intel = true), (p.heat = (p.heat || 0) + 4), "He draws the cable runs on a napkin.") },
-        { l: "Tell him to forget your face", e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.03), "You leave him in the alley with nothing.") },
+        { l: L("BANK_HEIST_BUY_HIM_A_DRINK_AND"), e: (p) => ((p.intel = true), (p.heat = (p.heat || 0) + 4), L("BANK_HEIST_HE_DRAWS_THE_CABLE_RUNS")) },
+        { l: L("BANK_HEIST_TELL_HIM_TO_FORGET_YOUR"), e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.03), L("BANK_HEIST_YOU_LEAVE_HIM_IN_THE")) },
       ],
     },
     {
-      t: "Rain All Week",
-      lead: "The forecast is a wall of storms. Wet streets, slow cruisers, nobody standing outside on a corner.",
+      t: L("BANK_HEIST_RAIN_ALL_WEEK"),
+      lead: L("BANK_HEIST_THE_FORECAST_IS_A_WALL"),
       opts: [
-        { l: "Use the weather", e: (p) => ((p.eta = (p.eta || 0) + 7), "Police response will be slow in this weather.") },
-        { l: "Rehearse the escape instead", e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.04), "You walk the route twice in the rain.") },
+        { l: L("BANK_HEIST_USE_THE_WEATHER"), e: (p) => ((p.eta = (p.eta || 0) + 7), L("BANK_HEIST_POLICE_RESPONSE_WILL_BE_SLOW")) },
+        { l: L("BANK_HEIST_REHEARSE_THE_ESCAPE_INSTEAD"), e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.04), L("BANK_HEIST_YOU_WALK_THE_ROUTE_TWICE")) },
       ],
     },
     {
-      t: "The Fire Drill",
-      lead: "The building runs a fire drill at ten. For nine minutes the lobby is a yard full of staff smoking.",
+      t: L("BANK_HEIST_THE_FIRE_DRILL"),
+      lead: L("BANK_HEIST_THE_BUILDING_RUNS_A_FIRE"),
       opts: [
-        { l: "Slip in during the drill", e: (p) => ((p.guardOff = 1), (p.heat = (p.heat || 0) + 5), "Half the floor is outside when you walk in.") },
-        { l: "Count the doors they leave open", e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.05), "You memorize every unlocked door in the building.") },
+        { l: L("BANK_HEIST_SLIP_IN_DURING_THE_DRILL"), e: (p) => ((p.guardOff = 1), (p.heat = (p.heat || 0) + 5), L("BANK_HEIST_HALF_THE_FLOOR_IS_OUTSIDE")) },
+        { l: L("BANK_HEIST_COUNT_THE_DOORS_THEY_LEAVE"), e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.05), L("BANK_HEIST_YOU_MEMORIZE_EVERY_UNLOCKED_DOOR")) },
       ],
     },
     {
-      t: "A Bigger Bag",
-      lead: "The crew's duffels are too small for a vault this size, and the one guy who sells the big ones asks questions.",
+      t: L("BANK_HEIST_A_BIGGER_BAG"),
+      lead: L("BANK_HEIST_THE_CREW_S_DUFFELS_ARE"),
       opts: [
-        { l: "Buy the big bags anyway", e: (p) => ((p.bagBonus = 2), (p.heat = (p.heat || 0) + 6), "Two more bags, and a man who knows your face.") },
-        { l: "Stick with what you have", e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.03), "Light bags, quick feet.") },
+        { l: L("BANK_HEIST_BUY_THE_BIG_BAGS_ANYWAY"), e: (p) => ((p.bagBonus = 2), (p.heat = (p.heat || 0) + 6), L("BANK_HEIST_TWO_MORE_BAGS_AND_A")) },
+        { l: L("BANK_HEIST_STICK_WITH_WHAT_YOU_HAVE"), e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.03), L("BANK_HEIST_LIGHT_BAGS_QUICK_FEET")) },
       ],
     },
     {
-      t: "The Manager Stays Late",
-      lead: "The branch manager is working late again, alone, with the keys to the inner vault on his belt.",
+      t: L("BANK_HEIST_THE_MANAGER_STAYS_LATE"),
+      lead: L("BANK_HEIST_THE_BRANCH_MANAGER_IS_WORKING"),
       opts: [
-        { l: "Take him on the way in", e: (p) => ((p.hostageBonus = 1), (p.heat = (p.heat || 0) + 8), "You start the job with the manager already under control.") },
-        { l: "Wait him out", e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.02), "He leaves at eleven. You go in at midnight.") },
+        { l: L("BANK_HEIST_TAKE_HIM_ON_THE_WAY"), e: (p) => ((p.hostageBonus = 1), (p.heat = (p.heat || 0) + 8), L("BANK_HEIST_YOU_START_THE_JOB_WITH")) },
+        { l: L("BANK_HEIST_WAIT_HIM_OUT"), e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.02), L("BANK_HEIST_HE_LEAVES_AT_ELEVEN_YOU")) },
       ],
     },
     {
-      t: "The Drill Bit Snaps",
-      lead: "The bit in the drill kit is worn smooth. A new one costs money, a borrowed one costs a favour.",
+      t: L("BANK_HEIST_THE_DRILL_BIT_SNAPS"),
+      lead: L("BANK_HEIST_THE_BIT_IN_THE_DRILL"),
       opts: [
-        { l: "Borrow one from the crew", e: (p) => ((p.heat = (p.heat || 0) + 5), (p.escBonus = (p.escBonus || 0) + 0.04), "Somebody's cousin comes through with a bit and a story.") },
-        { l: "Go in without it", e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.01), "You'll drill slower and hope nobody notices.") },
+        { l: L("BANK_HEIST_BORROW_ONE_FROM_THE_CREW"), e: (p) => ((p.heat = (p.heat || 0) + 5), (p.escBonus = (p.escBonus || 0) + 0.04), L("BANK_HEIST_SOMEBODY_S_COUSIN_COMES_THROUGH")) },
+        { l: L("BANK_HEIST_GO_IN_WITHOUT_IT"), e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.01), L("BANK_HEIST_YOU_LL_DRILL_SLOWER_AND")) },
       ],
     },
     {
-      t: "A Cop At The Counter",
-      lead: "A patrol officer is standing at the counter of the bank you're watching, chatting with the teller like he does it every day.",
+      t: L("BANK_HEIST_A_COP_AT_THE_COUNTER"),
+      lead: L("BANK_HEIST_A_PATROL_OFFICER_IS_STANDING"),
       opts: [
-        { l: "Sit down and listen", e: (p) => ((p.heat = (p.heat || 0) - 8), (p.escBonus = (p.escBonus || 0) + 0.03), "You learn their patrol window and the sergeant's name.") },
-        { l: "Leave before he turns around", e: (p) => ((p.heat = (p.heat || 0) - 4), "You walk out with your face still a stranger.") },
+        { l: L("BANK_HEIST_SIT_DOWN_AND_LISTEN"), e: (p) => ((p.heat = (p.heat || 0) - 8), (p.escBonus = (p.escBonus || 0) + 0.03), L("BANK_HEIST_YOU_LEARN_THEIR_PATROL_WINDOW")) },
+        { l: L("BANK_HEIST_LEAVE_BEFORE_HE_TURNS_AROUND"), e: (p) => ((p.heat = (p.heat || 0) - 4), L("BANK_HEIST_YOU_WALK_OUT_WITH_YOUR")) },
       ],
     },
     {
-      t: "The Ex-Con With A Map",
-      lead: "An old armoured-car man says he has the original blueprints of the building, water stains included.",
+      t: L("BANK_HEIST_THE_EX_CON_WITH_A"),
+      lead: L("BANK_HEIST_AN_OLD_ARMOURED_CAR_MAN"),
       opts: [
-        { l: "Pay him in cash and take the map", e: (p) => ((p.intel = true), (p.heat = (p.heat || 0) + 6), "The blueprints show a service shaft nobody has used in years.") },
-        { l: "Send him away", e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.01), "You trust your own eyes more than his paper.") },
+        { l: L("BANK_HEIST_PAY_HIM_IN_CASH_AND"), e: (p) => ((p.intel = true), (p.heat = (p.heat || 0) + 6), L("BANK_HEIST_THE_BLUEPRINTS_SHOW_A_SERVICE")) },
+        { l: L("LIFE1900_SEND_HIM_AWAY"), e: (p) => ((p.escBonus = (p.escBonus || 0) + 0.01), L("BANK_HEIST_YOU_TRUST_YOUR_OWN_EYES")) },
       ],
     },
   ];
@@ -1114,83 +1114,83 @@ que el usuario diga "es mio" no cuenta.
   // bank around you.
   const MID_EVENTS = [
     {
-      t: "The Silent Alarm Trips",
-      lead: "A red light starts blinking under the counter. Somebody hit a hold-up button on the way down.",
+      t: L("BANK_HEIST_THE_SILENT_ALARM_TRIPS"),
+      lead: L("BANK_HEIST_A_RED_LIGHT_STARTS_BLINKING"),
       opts: [
-        { l: "Rip the panel out of the counter", e: (g) => ((g.det = Math.min(1, g.det + 0.1)), "The panel comes out in your hands. The light dies.") },
-        { l: "Ignore it and keep working", e: (g) => (!g.alarm && (g.silentAt = performance.now() / 1000 + 10), "You watch the light and drill faster.") },
+        { l: L("BANK_HEIST_RIP_THE_PANEL_OUT_OF"), e: (g) => ((g.det = Math.min(1, g.det + 0.1)), L("BANK_HEIST_THE_PANEL_COMES_OUT_IN")) },
+        { l: L("BANK_HEIST_IGNORE_IT_AND_KEEP_WORKING"), e: (g) => (!g.alarm && (g.silentAt = performance.now() / 1000 + 10), L("BANK_HEIST_YOU_WATCH_THE_LIGHT_AND")) },
       ],
     },
     {
-      t: "A Teller Runs For The Door",
-      lead: "One of the tellers broke loose and is halfway to the side door, screaming for the street.",
+      t: L("BANK_HEIST_A_TELLER_RUNS_FOR_THE"),
+      lead: L("BANK_HEIST_ONE_OF_THE_TELLERS_BROKE"),
       opts: [
-        { l: "Grab her and add her to the count", e: (g) => ((g.hostages = (g.hostages || 0) + 1), g.alarm || raiseAlarm(g, "hostage"), "You catch her at the door. Now everybody has seen your hands.") },
-        { l: "Let her go", e: (g) => ((g.policeAt = g.policeAt ? Math.max(0, g.policeAt - 6) : g.policeAt), "She's out the door and on the phone. The cruisers come faster.") },
+        { l: L("BANK_HEIST_GRAB_HER_AND_ADD_HER"), e: (g) => ((g.hostages = (g.hostages || 0) + 1), g.alarm || raiseAlarm(g, "hostage"), L("BANK_HEIST_YOU_CATCH_HER_AT_THE")) },
+        { l: L("BANK_HEIST_LET_HER_GO"), e: (g) => ((g.policeAt = g.policeAt ? Math.max(0, g.policeAt - 6) : g.policeAt), L("BANK_HEIST_SHE_S_OUT_THE_DOOR")) },
       ],
     },
     {
-      t: "A Radio Crackles In The Hall",
-      lead: "A guard's radio goes off two rooms away. Whoever is on the other end is asking him to check something.",
+      t: L("BANK_HEIST_A_RADIO_CRACKLES_IN_THE"),
+      lead: L("BANK_HEIST_A_GUARD_S_RADIO_GOES"),
       opts: [
-        { l: "Freeze and let him walk past", e: (g) => ((g.det = Math.max(0, g.det - 0.15)), "He walks by the doorway without turning his head.") },
-        { l: "Get out of that room now", e: (g) => ((g.heat = (g.heat || 0) + 5), "You move fast and make noise doing it.") },
+        { l: L("BANK_HEIST_FREEZE_AND_LET_HIM_WALK"), e: (g) => ((g.det = Math.max(0, g.det - 0.15)), L("BANK_HEIST_HE_WALKS_BY_THE_DOORWAY")) },
+        { l: L("BANK_HEIST_GET_OUT_OF_THAT_ROOM"), e: (g) => ((g.heat = (g.heat || 0) + 5), L("BANK_HEIST_YOU_MOVE_FAST_AND_MAKE")) },
       ],
     },
     {
-      t: "The Lobby Phone Rings",
-      lead: "The phone on the teller counter is ringing. It's the branch line, and only one person calls it.",
+      t: L("BANK_HEIST_THE_LOBBY_PHONE_RINGS"),
+      lead: L("BANK_HEIST_THE_PHONE_ON_THE_TELLER"),
       opts: [
-        { l: "Answer it and play the teller", e: (g) => ((g.heat = Math.max(0, (g.heat || 0) - 4)), (g.det = Math.min(1, g.det + 0.1)), "You tell him everything's fine in a voice that isn't yours.") },
-        { l: "Let it ring", e: (g) => ((g.det = Math.min(1, g.det + 0.2)), "It rings eleven times. Somebody on the other end starts to worry.") },
+        { l: L("BANK_HEIST_ANSWER_IT_AND_PLAY_THE"), e: (g) => ((g.heat = Math.max(0, (g.heat || 0) - 4)), (g.det = Math.min(1, g.det + 0.1)), L("BANK_HEIST_YOU_TELL_HIM_EVERYTHING_S")) },
+        { l: L("WALMART_ROLE_LET_IT_RING"), e: (g) => ((g.det = Math.min(1, g.det + 0.2)), L("BANK_HEIST_IT_RINGS_ELEVEN_TIMES_SOMEBODY")) },
       ],
     },
     {
-      t: "Someone Films You",
-      lead: "A customer on the floor has his phone up, pointing it right at the vault door.",
+      t: L("BANK_HEIST_SOMEONE_FILMS_YOU"),
+      lead: L("BANK_HEIST_A_CUSTOMER_ON_THE_FLOOR"),
       opts: [
-        { l: "Take the phone", e: (g) => ((g.heat = (g.heat || 0) + 8), (g.det = Math.max(0, g.det - 0.2)), "The phone goes in your pocket. He doesn't argue.") },
-        { l: "Let him keep filming", e: (g) => ((g.heat = (g.heat || 0) + 3), "That video is going to be on every screen by morning.") },
+        { l: L("BANK_HEIST_TAKE_THE_PHONE"), e: (g) => ((g.heat = (g.heat || 0) + 8), (g.det = Math.max(0, g.det - 0.2)), L("BANK_HEIST_THE_PHONE_GOES_IN_YOUR")) },
+        { l: L("BANK_HEIST_LET_HIM_KEEP_FILMING"), e: (g) => ((g.heat = (g.heat || 0) + 3), L("BANK_HEIST_THAT_VIDEO_IS_GOING_TO")) },
       ],
     },
     {
-      t: "The Cart Is Already Loaded",
-      lead: "A money cart sits by the lift with the straps still on it, ready for the armoured pickup.",
+      t: L("BANK_HEIST_THE_CART_IS_ALREADY_LOADED"),
+      lead: L("BANK_HEIST_A_MONEY_CART_SITS_BY"),
       opts: [
-        { l: "Take the whole cart", e: (g) => ((g.loot += Math.round((g.bank.vault || 0) * 0.01)), (g.heat = (g.heat || 0) + 3), "You wheel the cart into the vault room and empty it into the bags.") },
-        { l: "Leave it, it's bait", e: () => "You step around the cart. It stays where it is." },
+        { l: L("BANK_HEIST_TAKE_THE_WHOLE_CART"), e: (g) => ((g.loot += Math.round((g.bank.vault || 0) * 0.01)), (g.heat = (g.heat || 0) + 3), L("BANK_HEIST_YOU_WHEEL_THE_CART_INTO")) },
+        { l: L("BANK_HEIST_LEAVE_IT_IT_S_BAIT"), e: () => L("BANK_HEIST_YOU_STEP_AROUND_THE_CART") },
       ],
     },
     {
-      t: "The Crew Starts Arguing",
-      lead: "Two of yours are hissing at each other about the split, in a bank, with the alarm one mistake away.",
+      t: L("BANK_HEIST_THE_CREW_STARTS_ARGUING"),
+      lead: L("BANK_HEIST_TWO_OF_YOURS_ARE_HISSING"),
       opts: [
-        { l: "Promise them a bigger cut", e: (g) => (BH().crew.forEach((m) => (m.loyalty = Math.min(100, m.loyalty + 6))), "Everybody calms down. Everybody remembers what you promised.") },
-        { l: "Shut it down", e: (g) => (BH().crew.forEach((m) => (m.loyalty = Math.max(0, m.loyalty - 5))), (g.det = Math.min(1, g.det + 0.1)), "They go quiet. The kind of quiet that costs you later.") },
+        { l: L("BANK_HEIST_PROMISE_THEM_A_BIGGER_CUT"), e: (g) => (BH().crew.forEach((m) => (m.loyalty = Math.min(100, m.loyalty + 6))), L("BANK_HEIST_EVERYBODY_CALMS_DOWN_EVERYBODY_REMEMBERS")) },
+        { l: L("MILEV_GENERAL_SHUT_IT_DOWN"), e: (g) => (BH().crew.forEach((m) => (m.loyalty = Math.max(0, m.loyalty - 5))), (g.det = Math.min(1, g.det + 0.1)), L("BANK_HEIST_THEY_GO_QUIET_THE_KIND")) },
       ],
     },
     {
-      t: "A Maintenance Man Comes Up",
-      lead: "A man in overalls climbs out of the service tunnel with a toolbox and a set of master keys.",
+      t: L("BANK_HEIST_A_MAINTENANCE_MAN_COMES_UP"),
+      lead: L("BANK_HEIST_A_MAN_IN_OVERALLS_CLIMBS"),
       opts: [
-        { l: "Take his keys", e: (g) => ((g.drillNeed = Math.max(2, (g.drillNeed || 8) * 0.55)), "The master keys open the vault housing in half the time.") },
-        { l: "Let him run", e: (g) => (g.alarm || raiseAlarm(g, "witness"), "He's up the ladder and gone, and he's already calling it in.") },
+        { l: L("MILEV_RANGERS_TAKE_HIS_KEYS"), e: (g) => ((g.drillNeed = Math.max(2, (g.drillNeed || 8) * 0.55)), L("BANK_HEIST_THE_MASTER_KEYS_OPEN_THE")) },
+        { l: L("BANK_HEIST_LET_HIM_RUN"), e: (g) => (g.alarm || raiseAlarm(g, "witness"), L("BANK_HEIST_HE_S_UP_THE_LADDER")) },
       ],
     },
     {
-      t: "The Lights Flicker",
-      lead: "The ceiling lights stutter and half the floor goes dim. Somewhere a breaker is deciding.",
+      t: L("BANK_HEIST_THE_LIGHTS_FLICKER"),
+      lead: L("BANK_HEIST_THE_CEILING_LIGHTS_STUTTER_AND"),
       opts: [
-        { l: "Kill the rest of them yourself", e: (g) => ((g.blackoutUntil = performance.now() / 1000 + 10), "You find the panel and drop the floor into the dark.") },
-        { l: "Leave the lights on", e: () => "You keep your eyes on the cameras and keep moving." },
+        { l: L("BANK_HEIST_KILL_THE_REST_OF_THEM"), e: (g) => ((g.blackoutUntil = performance.now() / 1000 + 10), L("BANK_HEIST_YOU_FIND_THE_PANEL_AND")) },
+        { l: L("BANK_HEIST_LEAVE_THE_LIGHTS_ON"), e: () => L("BANK_HEIST_YOU_KEEP_YOUR_EYES_ON") },
       ],
     },
     {
-      t: "A Cruiser Rolls Past",
-      lead: "Through the front glass, a police car slows down outside, then keeps rolling.",
+      t: L("BANK_HEIST_A_CRUISER_ROLLS_PAST"),
+      lead: L("BANK_HEIST_THROUGH_THE_FRONT_GLASS_A"),
       opts: [
-        { l: "Wait it out behind the counter", e: (g) => ((g.policeAt = g.policeAt ? g.policeAt + 12 : g.policeAt), "It disappears up the street. You breathe.") },
-        { l: "Use the time to move", e: (g) => ((g.policeAt = g.policeAt ? Math.max(0, g.policeAt - 5) : g.policeAt), "You move while he's looking the other way.") },
+        { l: L("BANK_HEIST_WAIT_IT_OUT_BEHIND_THE"), e: (g) => ((g.policeAt = g.policeAt ? g.policeAt + 12 : g.policeAt), L("BANK_HEIST_IT_DISAPPEARS_UP_THE_STREET")) },
+        { l: L("BANK_HEIST_USE_THE_TIME_TO_MOVE"), e: (g) => ((g.policeAt = g.policeAt ? Math.max(0, g.policeAt - 5) : g.policeAt), L("BANK_HEIST_YOU_MOVE_WHILE_HE_S")) },
       ],
     },
   ];
@@ -1198,35 +1198,35 @@ que el usuario diga "es mio" no cuenta.
   // Ten things that happen after the job, when the money is already in the
   // trunk: the parts of a robbery that nobody plans for.
   const POST_EVENTS = [
-    { t: "The Stash Vanishes", e: (g, st) => (st && st.stash ? ((st.stash = Math.round(st.stash * 0.5)), "Somebody found the bag you hid behind the wall.") : "You drive past the stash spot and everything is exactly where you left it.") },
-    { t: "A Detective Comes By", e: () => ((BH().heat = Math.min(100, BH().heat + 6)), "A detective asked the neighbours about you and left a card.") },
-    { t: "Your Face Goes Online", e: () => (BH().wanted ? ((BH().wanted.reward = Math.round(BH().wanted.reward * 1.3)), "The bank doubled the reward the same afternoon.") : "Nobody has a photo of you, so the story dies in a day.") },
-    { t: "The Crew Wants A Bonus", e: () => (BH().crew.forEach((m) => (m.loyalty = Math.max(0, m.loyalty - 8))), "Two of them asked for more money. You said no. They remember.") },
-    { t: "A Lawyer Calls", e: () => ((BH().heat = Math.max(0, BH().heat - 6)), "A lawyer took your call and made a few things go away.") },
-    { t: "The Reward Goes Up", e: () => (BH().wanted ? ((BH().wanted.reward = Math.round(BH().wanted.reward * 1.25)), "The reward went up again. Somebody wants you badly.") : "No reward, no poster, no name. A clean job.") },
-    { t: "A Neighbour Talks", e: () => ((BH().heat = Math.min(100, BH().heat + 4)), "The woman downstairs told a reporter you were home all night.") },
-    { t: "They Ran The Wrong Photo", e: () => ((BH().heat = Math.max(0, BH().heat - 4)), "The news ran a photo of the wrong man and the country laughed at it.") },
-    { t: "One Of Them Skips Town", e: () => {
+    { t: L("BANK_HEIST_THE_STASH_VANISHES"), e: (g, st) => (st && st.stash ? ((st.stash = Math.round(st.stash * 0.5)), L("BANK_HEIST_SOMEBODY_FOUND_THE_BAG_YOU")) : L("BANK_HEIST_YOU_DRIVE_PAST_THE_STASH")) },
+    { t: L("BANK_HEIST_A_DETECTIVE_COMES_BY"), e: () => ((BH().heat = Math.min(100, BH().heat + 6)), L("BANK_HEIST_A_DETECTIVE_ASKED_THE_NEIGHBOURS")) },
+    { t: L("BANK_HEIST_YOUR_FACE_GOES_ONLINE"), e: () => (BH().wanted ? ((BH().wanted.reward = Math.round(BH().wanted.reward * 1.3)), L("BANK_HEIST_THE_BANK_DOUBLED_THE_REWARD")) : L("BANK_HEIST_NOBODY_HAS_A_PHOTO_OF")) },
+    { t: L("BANK_HEIST_THE_CREW_WANTS_A_BONUS"), e: () => (BH().crew.forEach((m) => (m.loyalty = Math.max(0, m.loyalty - 8))), L("BANK_HEIST_TWO_OF_THEM_ASKED_FOR")) },
+    { t: L("BANK_HEIST_A_LAWYER_CALLS"), e: () => ((BH().heat = Math.max(0, BH().heat - 6)), L("BANK_HEIST_A_LAWYER_TOOK_YOUR_CALL")) },
+    { t: L("BANK_HEIST_THE_REWARD_GOES_UP"), e: () => (BH().wanted ? ((BH().wanted.reward = Math.round(BH().wanted.reward * 1.25)), L("BANK_HEIST_THE_REWARD_WENT_UP_AGAIN")) : L("BANK_HEIST_NO_REWARD_NO_POSTER_NO")) },
+    { t: L("BANK_HEIST_A_NEIGHBOUR_TALKS"), e: () => ((BH().heat = Math.min(100, BH().heat + 4)), L("BANK_HEIST_THE_WOMAN_DOWNSTAIRS_TOLD_A")) },
+    { t: L("BANK_HEIST_THEY_RAN_THE_WRONG_PHOTO"), e: () => ((BH().heat = Math.max(0, BH().heat - 4)), L("BANK_HEIST_THE_NEWS_RAN_A_PHOTO")) },
+    { t: L("BANK_HEIST_ONE_OF_THEM_SKIPS_TOWN"), e: () => {
       const s = BH();
-      if (!s.crew.length) return "Nobody left to run.";
+      if (!s.crew.length) return L("BANK_HEIST_NOBODY_LEFT_TO_RUN");
       const m = s.crew[0];
       s.crew = s.crew.filter((x) => x.id !== m.id);
-      return `${m.name.split(" ")[0]} took his cut and left the city.`;
+      return L("BANK_HEIST_TOOK_HIS_CUT_AND_LEFT", { SPLIT: m.name.split(" ")[0] });
     } },
-    { t: "The Fence Pays Up Front", e: () => ((state.money += Math.round(localPrice(50000))), "The fence paid half up front for the gold, no questions.") },
+    { t: L("BANK_HEIST_THE_FENCE_PAYS_UP_FRONT"), e: () => ((state.money += Math.round(localPrice(50000))), L("BANK_HEIST_THE_FENCE_PAID_HALF_UP")) },
   ];
 
   function preEventCard(p, next) {
     const ev = pickR(PRE_EVENTS);
     jCard({
-      tag: "Before the Job",
+      tag: L("BANK_HEIST_BEFORE_THE_JOB"),
       iconSrc: "crime/bank.png",
       title: ev.t,
       lead: ev.lead,
       close: planCard,
       rows: [
-        ["Bank", p.bank.name],
-        ["Heat", `${Math.round(BH().heat)}%`],
+        [FL_I18N.L("JOBS_BANK"), p.bank.name],
+        [FL_I18N.L("ARTTHEFT_HEAT"), `${Math.round(BH().heat)}%`],
       ],
       choices: ev.opts.map((o) => [
         o.l,
@@ -1253,14 +1253,14 @@ que el usuario diga "es mio" no cuenta.
     const ev = pickR(MID_EVENTS);
     pauseRun(g);
     jCard({
-      tag: "Inside the Bank",
+      tag: L("BANK_HEIST_INSIDE_THE_BANK"),
       iconSrc: "crime/bank.png",
       title: ev.t,
       lead: ev.lead,
       rows: [
-        ["Room", g.area ? g.area.name : ""],
-        ["Alarm", g.alarm ? "Screaming" : "Quiet"],
-        ["Loot", money(g.loot)],
+        [FL_I18N.L("BANK_HEIST_ROOM"), g.area ? g.area.name : ""],
+        [FL_I18N.L("BANK_HEIST_ALARM"), g.alarm ? FL_I18N.L("BANK_HEIST_SCREAMING") : FL_I18N.L("CRIME_AND_QUIET")],
+        [FL_I18N.L("BANK_HEIST_LOOT"), money(g.loot)],
       ],
       choices: ev.opts.map((o) => [
         o.l,
@@ -1297,7 +1297,7 @@ que el usuario diga "es mio" no cuenta.
         say(line);
       } catch {}
     }
-    return line ? [["Aftermath", `${ev.t}: ${line}`]] : [];
+    return line ? [[FL_I18N.L("BANK_HEIST_AFTERMATH"), `${ev.t}: ${line}`]] : [];
   }
 
   // ---------------------------------------------------------------- heist run
@@ -1311,7 +1311,7 @@ que el usuario diga "es mio" no cuenta.
     const s = BH(),
       bank = plan.bank;
     if (s.hits[bank.name] === state.age)
-      return notice("Too hot", "That bank is closed to you until next year.", pickBank, true);
+      return notice(L("BANK_HEIST_TOO_HOT"), L("BANK_HEIST_THAT_BANK_IS_CLOSED_TO"), pickBank, true);
     const crew = plan.crew.map(crewMember).filter(Boolean);
     const gear = {
       mask: ownsGear("mask"),
@@ -1397,7 +1397,7 @@ que el usuario diga "es mio" no cuenta.
   };
 
   function heistMarkup() {
-    return `<div class="jcw at-heist"><div class="jm-tag" style="margin-top:12px">Bank Heist</div>
+    return `<div class="jcw at-heist"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("BANK_HEIST_BANK_HEIST")}</div>
       <div class="at-hud"><b id="bhTime">0:00</b><span id="bhRoom"></span><span id="bhGot"></span></div>
       <div class="at-play"><canvas class="at-board" width="${SIZE * TILE}" height="${SIZE * TILE}"></canvas></div>
       <div class="bh-det"><i id="bhDet"></i></div>
@@ -1406,8 +1406,8 @@ que el usuario diga "es mio" no cuenta.
       <div class="esc-pad" style="background-image:url(prison/esc/${document.querySelector(".phone.dark") ? "pad-dm" : "pad"}.png)">
         <img data-d="up" src="prison/esc/btn-up.png" alt="Up"><img data-d="left" src="prison/esc/btn-left.png" alt="Left">
         <img data-d="right" src="prison/esc/btn-right.png" alt="Right"><img data-d="down" src="prison/esc/btn-down.png" alt="Down"></div>
-      <div class="esc-give" id="bhAbort">Abort the job</div>
-      <div class="esc-give" id="bhHold">Dig in and hold</div></div>`;
+      <div class="esc-give" id="bhAbort">${FL_I18N.L("BANK_HEIST_ABORT_THE_JOB")}</div>
+      <div class="esc-give" id="bhHold">${FL_I18N.L("WW_DIG_IN_AND_HOLD")}</div></div>`;
   }
 
   // Rebuild the board and its buttons. Used both when the job starts and when a
@@ -1443,7 +1443,7 @@ que el usuario diga "es mio" no cuenta.
     });
     ev.querySelector("#bhAbort").onclick = () => {
       const go = () => endHeist(g, "fled");
-      if (window.iosConfirm) iosConfirm("Abort", "Drop everything and run for it?", go);
+      if (window.iosConfirm) iosConfirm(FL_I18N.L("MILEV_RANGERS_ABORT"), L("ARTTHEFT_DROP_EVERYTHING_AND_RUN_FOR"), go);
       else go();
     };
     ev.querySelector("#bhHold").onclick = () => barricade(g);
@@ -1475,12 +1475,12 @@ que el usuario diga "es mio" no cuenta.
   function entryMsg(g) {
     let m =
       g.area.kind === "roof"
-        ? "You come over the parapet onto the roof. The skylight leads down into the offices."
+        ? L("BANK_HEIST_YOU_COME_OVER_THE_PARAPET")
         : g.area.kind === "tunnels"
-          ? "You crawl out of the storm drain into the service tunnels. Find the grate up into the vault."
-          : "You walk in like a customer. Cameras are watching, so keep your head down.";
-    if ((g.heat || 0) >= 60) m += " Your face is on a wall in the security office: every camera turns faster tonight.";
-    else if ((g.heat || 0) >= 35) m += " You're known in this town. Security is watching a little closer.";
+          ? L("BANK_HEIST_YOU_CRAWL_OUT_OF_THE")
+          : L("BANK_HEIST_YOU_WALK_IN_LIKE_A");
+    if ((g.heat || 0) >= 60) m += FL_I18N.L("BANK_HEIST_YOUR_FACE_IS_ON_A");
+    else if ((g.heat || 0) >= 35) m += FL_I18N.L("BANK_HEIST_YOU_RE_KNOWN_IN_THIS");
     return m;
   }
 
@@ -1513,7 +1513,7 @@ que el usuario diga "es mio" no cuenta.
     if (g.trail.length > 10) g.trail.length = 10;
     pickup(g);
     const npc = adjacentNpc(g);
-    if (npc) msg(g, "Press “Grab hostage” to take them with you.");
+    if (npc) msg(g, L("BANK_HEIST_PRESS_GRAB_HOSTAGE_TO_TAKE"));
     drawActions(g);
   }
 
@@ -1530,7 +1530,7 @@ que el usuario diga "es mio" no cuenta.
     a.seen = false;
     g.trail = [];
     pickup(g);
-    msg(g, `You're in the ${a.name}.`);
+    msg(g, L("BANK_HEIST_YOU_RE_IN_THE", { NAME: a.name }));
     drawActions(g);
   }
 
@@ -1540,7 +1540,7 @@ que el usuario diga "es mio" no cuenta.
     // job for nothing. With no loot and no alarm, leaving is a misclick, not an
     // escape — nudge them toward the vault. (To bail on purpose, use "Abort".)
     if (g.loot === 0 && !g.alarm) {
-      msg(g, `The ${label} is right there, but you came for the vault. Get the cash first.`);
+      msg(g, L("BANK_HEIST_THE_IS_RIGHT_THERE_BUT", { LABEL: label }));
       return;
     }
     // The hole you drilled comes out in the alley — the cops are out front, so
@@ -1550,7 +1550,7 @@ que el usuario diga "es mio" no cuenta.
     // Either the police are already here, or you have to beat them to the door.
     if (!drilled && g.alarm) {
       if (g.policeAt && performance.now() / 1000 >= g.policeAt - 0.5) {
-        msg(g, "Police outside. You'll have to fight your way out.");
+        msg(g, L("BANK_HEIST_POLICE_OUTSIDE_YOU_LL_HAVE"));
         return policeChoice(g, label);
       }
       return dashOut(g, label);
@@ -1602,28 +1602,28 @@ que el usuario diga "es mio" no cuenta.
       Math.min(0.92, 0.74 + (g.gear.driver ? 0.08 : 0) + (g.gear.vest ? 0.04 : 0) - heat / 400),
     );
     jCard({
-      tag: "Escape",
+      tag: FL_I18N.L("CRIME_AND_ESCAPE"),
       iconSrc: "crime/bank.png",
-      title: `Out the ${label}?`,
-      lead: "The alarm is up, but the street is still empty. In less than a minute this door belongs to the police.",
+      title: L("BANK_HEIST_OUT_THE", { LABEL: label }),
+      lead: L("BANK_HEIST_THE_ALARM_IS_UP_BUT"),
       rows: [
-        ["Loot", money(g.loot)],
-        ["Heat", `${Math.round(heat)}%`],
-        ["Clean exit", `${Math.round(odds * 100)}%`],
+        [FL_I18N.L("BANK_HEIST_LOOT"), money(g.loot)],
+        [FL_I18N.L("ARTTHEFT_HEAT"), `${Math.round(heat)}%`],
+        [L("BANK_HEIST_CLEAN_EXIT"), `${Math.round(odds * 100)}%`],
       ],
       choices: [
         [
-          `Sprint for the ${label}`,
+          L("BANK_HEIST_SPRINT_FOR_THE", { LABEL: label }),
           () => {
             if (Math.random() < odds) {
               g.exitUsed = label;
               return endHeist(g, "escaped");
             }
-            msg(g, "You bolt for the door as the first cruiser hits the curb.");
+            msg(g, L("BANK_HEIST_YOU_BOLT_FOR_THE_DOOR"));
             policeChoice(g, label);
           },
         ],
-        ["Stay inside", () => resumeRun(g, "You stay inside. The clock is still running.")],
+        [L("MILEV_GENERAL_STAY_INSIDE"), () => resumeRun(g, L("BANK_HEIST_YOU_STAY_INSIDE_THE_CLOCK"))],
       ],
     });
   }
@@ -1638,17 +1638,17 @@ que el usuario diga "es mio" no cuenta.
   function takeHostage(g) {
     if (g.status !== "play") return;
     const npc = adjacentNpc(g);
-    if (!npc) return msg(g, "There's nobody within arm's reach.");
+    if (!npc) return msg(g, L("BANK_HEIST_THERE_S_NOBODY_WITHIN_ARM"));
     npc.hostage = true;
     g.hostages = (g.hostages || 0) + 1;
     try {
-      crimeSnd("Gunshot");
+      crimeSnd(FL_I18N.L("WAR_AND_GUNSHOT"));
     } catch {}
     // A hostage is the loudest thing you can do in a bank: someone screams,
     // the guards hit the alarm and the first cruisers are rolling before you
     // reach the door. That reaction is not decoration — it starts a shootout.
     if (!g.alarm) raiseAlarm(g, "hostage");
-    msg(g, "You grab them by the collar. They're a hostage now — and the whole room saw it.");
+    msg(g, L("BANK_HEIST_YOU_GRAB_THEM_BY_THE"));
     const now = performance.now() / 1000;
     g.policeAt = Math.min(g.policeAt || now + 8, now + 8);
     drawActions(g);
@@ -1661,16 +1661,16 @@ que el usuario diga "es mio" no cuenta.
   function hostageBackfire(g) {
     pauseRun(g);
     jCard({
-      tag: "Hostage",
+      tag: FL_I18N.L("JEWEL_ROBBERY_HOSTAGE"),
       iconSrc: "crime/bank.png",
-      title: "He Fights Back",
-      lead: `You put your hands on a stranger with no weapon to back it up. They scream, twist out of your grip and the guards pile on you.<br><br>The police walk in without firing a shot.`,
+      title: L("BANK_HEIST_HE_FIGHTS_BACK"),
+      lead: `${FL_I18N.L("BANK_HEIST_YOU_PUT_YOUR_HANDS_ON")}<br><br>${FL_I18N.L("BANK_HEIST_THE_POLICE_WALK_IN_WITHOUT")}`,
       rows: [
-        ["Weapon", "None"],
-        ["Hostages", g.hostages],
-        ["Result", "Arrested"],
+        [FL_I18N.L("ARMED_COPS_WEAPON"), FL_I18N.L("JOBS_NONE")],
+        [FL_I18N.L("BANK_HEIST_HOSTAGES"), g.hostages],
+        [FL_I18N.L("BASKETBALL_RESULT"), FL_I18N.L("POOR_FAMILY_ARRESTED")],
       ],
-      choices: [["Continue", () => finishCaught(g, "grabbed a hostage with no gun")]],
+      choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => finishCaught(g, L("BANK_HEIST_GRABBED_A_HOSTAGE_WITH_NO"))]],
     });
   }
 
@@ -1693,11 +1693,11 @@ que el usuario diga "es mio" no cuenta.
     for (let i = 1; i <= 3 && hits < 2; i++) {
       if (Math.random() < odds) {
         dropped++;
-        rounds.push(`Exchange ${i}: you put an officer down.`);
-      } else rounds.push(`Exchange ${i}: your shots go wide.`);
+        rounds.push(L("BANK_HEIST_EXCHANGE_YOU_PUT_AN_OFFICER", { I: i }));
+      } else rounds.push(L("BANK_HEIST_EXCHANGE_YOUR_SHOTS_GO_WIDE", { I: i }));
       if (Math.random() < 0.34 - (g.gear.vest ? 0.12 : 0) - backing * 0.04) {
         hits++;
-        rounds.push(`A round catches you — ${hits === 1 ? "shoulder" : "chest"}.`);
+        rounds.push(L("BANK_HEIST_A_ROUND_CATCHES_YOU", { VALUE: hits === 1 ? "shoulder" : "chest" }));
       }
     }
     const won = hits < 2 && dropped > 0;
@@ -1714,38 +1714,38 @@ que el usuario diga "es mio" no cuenta.
       g.policeAt = 0;
     }
     try {
-      crimeSnd("Gunshot");
+      crimeSnd(FL_I18N.L("WAR_AND_GUNSHOT"));
     } catch {}
     jCard({
-      tag: "Shootout",
+      tag: FL_I18N.L("ARMS_EVENTS_SHOOTOUT"),
       iconSrc: "crime/bank.png",
-      title: won ? "You Shoot Your Way Out" : "Outgunned",
+      title: won ? L("BANK_HEIST_YOU_SHOOT_YOUR_WAY_OUT") : FL_I18N.L("BANK_HEIST_OUTGUNNED"),
       lead: `${rounds.join("<br>")}<br><br>${
         won
           ? g.hostages
-            ? "The uniforms in the room are down. Nobody else is coming through that door for now — this is your chance to barricade the bank and dig in."
-            : "The uniforms in the room are down. Nobody else is coming through that door for now, but with no hostages there is nothing to negotiate with — get back up and keep moving."
-          : "You go down between the teller counters. The last thing you hear is the hostage screaming."
+            ? L("BANK_HEIST_THE_UNIFORMS_IN_THE_ROOM")
+            : L("BANK_HEIST_THE_UNIFORMS_IN_THE_ROOM_2")
+          : L("BANK_HEIST_YOU_GO_DOWN_BETWEEN_THE")
       }`,
       rows: [
-        ["Your odds", `${Math.round(odds * 100)}%`],
-        ["Officers down", dropped],
-        ["Rounds you took", hits],
-        ["Hostages", g.hostages],
+        [L("BANK_HEIST_YOUR_ODDS"), `${Math.round(odds * 100)}%`],
+        [L("BANK_HEIST_OFFICERS_DOWN"), dropped],
+        [L("BANK_HEIST_ROUNDS_YOU_TOOK"), hits],
+        [FL_I18N.L("BANK_HEIST_HOSTAGES"), g.hostages],
       ],
       choices: won
         ? [
-            ...(g.hostages > 0 ? [["Barricade the bank", () => barricade(g)]] : []),
+            ...(g.hostages > 0 ? [[L("BANK_HEIST_BARRICADE_THE_BANK"), () => barricade(g)]] : []),
             [
-              "Get back up",
+              L("BANK_HEIST_GET_BACK_UP"),
               () => {
                 BH().heat = Math.min(100, BH().heat + 12);
-                say("I got into a shootout with the police inside the bank and came out of it standing.");
-                resumeRun(g, "The room is quiet. The officers in here are down, and for now nobody else is coming in.");
+                say(L("BANK_HEIST_I_GOT_INTO_A_SHOOTOUT"));
+                resumeRun(g, L("BANK_HEIST_THE_ROOM_IS_QUIET_THE"));
               },
             ],
           ]
-        : [["Continue", () => finishCaught(g, "shootout")]],
+        : [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => finishCaught(g, "shootout")]],
     });
   }
 
@@ -1756,7 +1756,7 @@ que el usuario diga "es mio" no cuenta.
       // bagCap is how many stacks you can carry, not a money amount. Count
       // items grabbed, not the cash value, or one fat stack fills the bag.
       if (g.bag >= g.bagCap) {
-        msg(g, "Your bag is full. Get out before it's too late.");
+        msg(g, L("BANK_HEIST_YOUR_BAG_IS_FULL_GET"));
         return;
       }
       l.taken = true;
@@ -1765,7 +1765,7 @@ que el usuario diga "es mio" no cuenta.
       try {
         chaChing();
       } catch {}
-      msg(g, `You grab the ${l.label} (${money(l.value)}).`);
+      msg(g, L("BANK_HEIST_YOU_GRAB_THE", { LABEL: l.label, MONEY: money(l.value) }));
     }
   }
 
@@ -1806,8 +1806,8 @@ que el usuario diga "es mio" no cuenta.
     // rolling toward you.
     g.policeAt = g.alarmAt + Math.max(12, (g.bank.eta + (g.etaBonus || 0)) * (1 - (g.heat || 0) / 320));
     spawnPolice(g);
-    crimeSnd("Cops");
-    msg(g, why === "silent" ? "A silent alarm trips. Police are on the way." : "Alarm! Police are coming.");
+    crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS"));
+    msg(g, why === "silent" ? L("BANK_HEIST_A_SILENT_ALARM_TRIPS_POLICE") : L("BANK_HEIST_ALARM_POLICE_ARE_COMING"));
   }
 
   function tick(g) {
@@ -1823,7 +1823,7 @@ que el usuario diga "es mio" no cuenta.
 
     if (g.blackoutUntil && t > g.blackoutUntil) {
       g.blackoutUntil = 0;
-      msg(g, "The lights come back on.");
+      msg(g, L("BANK_HEIST_THE_LIGHTS_COME_BACK_ON"));
     }
     if (g.silentAt && !g.alarm && t >= g.silentAt) {
       g.silentAt = 0;
@@ -1836,7 +1836,7 @@ que el usuario diga "es mio" no cuenta.
       drillFx(g, true);
       g.drill += dt;
       if (g.drill >= g.drillNeed) openVault(g);
-      else msg(g, `Drilling the vault… ${Math.round((100 * g.drill) / g.drillNeed)}%`);
+      else msg(g, L("BANK_HEIST_DRILLING_THE_VAULT", { ROUND: Math.round((100 * g.drill) / g.drillNeed) }));
     } else drillFx(g, false);
 
     // Lasers.
@@ -1844,7 +1844,7 @@ que el usuario diga "es mio" no cuenta.
       for (const l of a.lasers) {
         if (laserHits(l, g.p, t)) {
           raiseAlarm(g, "laser");
-          msg(g, "You set off a laser. The alarm is screaming.");
+          msg(g, L("BANK_HEIST_YOU_SET_OFF_A_LASER"));
         }
       }
     }
@@ -1863,7 +1863,7 @@ que el usuario diga "es mio" no cuenta.
       g.status = "surrounded";
       clearInterval(g.timer);
       document.removeEventListener("keydown", g.onKey);
-      return policeChoice(g, "front door");
+      return policeChoice(g, L("BANK_HEIST_FRONT_DOOR_2"));
     }
     draw(g);
     updateHud(g, t);
@@ -1954,7 +1954,7 @@ que el usuario diga "es mio" no cuenta.
         q.lost = t;
         g.det = Math.min(1, g.det + 0.5);
         g.seen = "guard";
-        msg(g, "A guard spots you up close!");
+        msg(g, L("BANK_HEIST_A_GUARD_SPOTS_YOU_UP"));
       }
     }
   }
@@ -2007,7 +2007,7 @@ que el usuario diga "es mio" no cuenta.
     ].forEach(([x, y], i) =>
       g.police.push({ area: "hall", x, y, next: performance.now() / 1000 + 1.2 + i * 0.2 }),
     );
-    msg(g, "Police are coming in through the front door!");
+    msg(g, L("BANK_HEIST_POLICE_ARE_COMING_IN_THROUGH"));
   }
 
   function reachableTiles(a) {
@@ -2066,7 +2066,7 @@ que el usuario diga "es mio" no cuenta.
     g.silentAt = performance.now() / 1000 + secs;
     msg(
       g,
-      `The vault door swings open — and a silent alarm arms itself. ${secs}s before it calls the police. Grab the cash and get out.`,
+      L("BANK_HEIST_THE_VAULT_DOOR_SWINGS_OPEN", { SECS: secs }),
     );
     try {
       new Audio("sounds/vault-open.mp3").play().catch(() => {});
@@ -2080,7 +2080,7 @@ que el usuario diga "es mio" no cuenta.
     const host = !!adjacentNpc(g);
     const btns = [];
     if (g.status === "play") {
-      btns.push(`<button class="bh-btn${host ? "" : " dis"}" data-a="hostage">Grab hostage</button>`);
+      btns.push(`<button class="bh-btn${host ? "" : " dis"}" data-a="hostage">${FL_I18N.L("BANK_HEIST_GRAB_HOSTAGE")}</button>`);
       for (const m of g.team) {
         const R = ROLES[m.role];
         if (!R.abil) continue;
@@ -2089,20 +2089,20 @@ que el usuario diga "es mio" no cuenta.
           `<button class="bh-btn${m.used ? " dis" : ""}" data-a="crew" data-id="${m.id}">${label} · ${m.name.split(" ")[0]}</button>`,
         );
       }
-      if (g.gear.intel) btns.push(`<button class="bh-btn dis">Guard intel on</button>`);
+      if (g.gear.intel) btns.push(`<button class="bh-btn dis">${FL_I18N.L("BANK_HEIST_GUARD_INTEL_ON")}</button>`);
       if (g.lights > 0)
-        btns.push(`<button class="bh-btn" data-a="lights">Cut the power (${g.lights})</button>`);
+        btns.push(`<button class="bh-btn" data-a="lights">${FL_I18N.L("BANK_HEIST_CUT_THE_POWER", { LIGHTS: g.lights })}</button>`);
       if (g.shots > 0)
-        btns.push(`<button class="bh-btn" data-a="shot">Sniper support (${g.shots})</button>`);
+        btns.push(`<button class="bh-btn" data-a="shot">${FL_I18N.L("BANK_HEIST_SNIPER_SUPPORT_2", { SHOTS: g.shots })}</button>`);
       // Shoot a cop: only with a gun, and only when police are actually in the
       // room with you.
       const copHere = g.police.some((c) => !c.down && c.area === g.area.id);
       if (g.gear.gun && copHere)
-        btns.push(`<button class="bh-btn" data-a="shoot" style="background:#8a2a2a">🔫 Shoot the cop</button>`);
+        btns.push(`<button class="bh-btn" data-a="shoot" style="background:#8a2a2a">${FL_I18N.L("BANK_HEIST_SHOOT_THE_COP")}</button>`);
       // Drill an escape hole: only with a drill, standing in the restroom, and
       // only once.
       if (g.gear.drill && g.area.kind === "restroom" && !g.area.exits.down)
-        btns.push(`<button class="bh-btn" data-a="drillhole">🛠️ Drill a hole</button>`);
+        btns.push(`<button class="bh-btn" data-a="drillhole">${FL_I18N.L("BANK_HEIST_DRILL_A_HOLE")}</button>`);
     }
     g.dom.acts.innerHTML = btns.join("");
     g.dom.acts.querySelectorAll("[data-a]").forEach((b) => {
@@ -2129,7 +2129,7 @@ que el usuario diga "es mio" no cuenta.
     switch (m.role) {
       case "hacker":
         g.blackoutUntil = performance.now() / 1000 + 8;
-        msg(g, "Your hacker loops the camera feed. Eight seconds of blind security.");
+        msg(g, L("BANK_HEIST_YOUR_HACKER_LOOPS_THE_CAMERA"));
         return true;
       case "muscle":
         return knock(g);
@@ -2146,29 +2146,29 @@ que el usuario diga "es mio" no cuenta.
   }
 
   function killSilentAlarm(g) {
-    if (g.alarm) return msg(g, "Too late — the alarm is already screaming."), false;
-    if (!g.silentAt) return msg(g, "The vault alarm isn't armed yet."), false;
+    if (g.alarm) return msg(g, L("BANK_HEIST_TOO_LATE_THE_ALARM_IS")), false;
+    if (!g.silentAt) return msg(g, L("BANK_HEIST_THE_VAULT_ALARM_ISN_T")), false;
     g.silentAt = 0;
-    msg(g, "Your inside man clips the silent alarm before it calls anyone. The clock is gone.");
+    msg(g, L("BANK_HEIST_YOUR_INSIDE_MAN_CLIPS_THE"));
     return true;
   }
 
   function callCar(g) {
-    if (g.carReady) return msg(g, "The car is already waiting."), false;
+    if (g.carReady) return msg(g, L("BANK_HEIST_THE_CAR_IS_ALREADY_WAITING")), false;
     g.carReady = true;
-    msg(g, "Your driver pulls up at the side door. The way out just got shorter.");
+    msg(g, L("BANK_HEIST_YOUR_DRIVER_PULLS_UP_AT"));
     return true;
   }
 
   function talkDown(g) {
     const q = (g.area.guards || []).find((x) => !x.down && x.hunt);
-    if (!q) return msg(g, "Nobody is on your tail right now."), false;
+    if (!q) return msg(g, L("BANK_HEIST_NOBODY_IS_ON_YOUR_TAIL")), false;
     q.hunt = false;
     q.tx = q.x;
     q.ty = q.y;
     g.det = 0;
     g.seen = null;
-    msg(g, "Your negotiator talks the guard down. He lowers his gun and looks the other way.");
+    msg(g, L("BANK_HEIST_YOUR_NEGOTIATOR_TALKS_THE_GUARD"));
     return true;
   }
 
@@ -2176,13 +2176,13 @@ que el usuario diga "es mio" no cuenta.
     if (g.lights <= 0) return;
     g.lights--;
     g.blackoutUntil = performance.now() / 1000 + 10;
-    msg(g, "The lights die. Security is blind for ten seconds.");
+    msg(g, L("BANK_HEIST_THE_LIGHTS_DIE_SECURITY_IS"));
     drawActions(g);
   }
 
   function shootCop(g) {
     if (g.status !== "play") return;
-    if (!g.gear.gun) return msg(g, "You have no gun to shoot with.");
+    if (!g.gear.gun) return msg(g, L("BANK_HEIST_YOU_HAVE_NO_GUN_TO"));
     const a = g.area,
       cop = (g.police || [])
         .filter((c) => !c.down && c.area === a.id)
@@ -2190,34 +2190,34 @@ que el usuario diga "es mio" no cuenta.
           (x, y) =>
             Math.abs(x.x - g.p.x) + Math.abs(x.y - g.p.y) - (Math.abs(y.x - g.p.x) + Math.abs(y.y - g.p.y)),
         )[0];
-    if (!cop) return msg(g, "No cops in your line of fire here.");
+    if (!cop) return msg(g, L("BANK_HEIST_NO_COPS_IN_YOUR_LINE"));
     cop.down = true;
     g.kills++;
     try {
-      crimeSnd("Gunshot");
+      crimeSnd(FL_I18N.L("WAR_AND_GUNSHOT"));
     } catch {}
     // Return fire: the more cops still standing, the likelier one tags you.
     const left = g.police.filter((c) => !c.down).length;
     if (Math.random() < 0.12 + left * 0.06) {
-      msg(g, "A cop returns fire and tags you!");
+      msg(g, L("BANK_HEIST_A_COP_RETURNS_FIRE_AND"));
       return endHeist(g, "caught");
     }
-    msg(g, "One cop down. The rest close in, angrier.");
+    msg(g, L("BANK_HEIST_ONE_COP_DOWN_THE_REST"));
     drawActions(g);
   }
 
   function drillHole(g) {
     if (g.status !== "play") return;
-    if (g.area.kind !== "restroom") return msg(g, "You can only drill a hole in the restroom.");
-    if (!g.gear.drill) return msg(g, "You need a drill to open a hole.");
-    if (g.area.exits.down) return msg(g, "There is already a hole open here.");
-    g.area.exits.down = "hole in the wall";
+    if (g.area.kind !== "restroom") return msg(g, L("BANK_HEIST_YOU_CAN_ONLY_DRILL_A"));
+    if (!g.gear.drill) return msg(g, L("BANK_HEIST_YOU_NEED_A_DRILL_TO"));
+    if (g.area.exits.down) return msg(g, L("BANK_HEIST_THERE_IS_ALREADY_A_HOLE"));
+    g.area.exits.down = L("BANK_HEIST_HOLE_IN_THE_WALL");
     g.area.bg = null; // redraw so the new doorway shows
     g.drilledHole = true;
     try {
-      crimeSnd("Gunshot");
+      crimeSnd(FL_I18N.L("WAR_AND_GUNSHOT"));
     } catch {}
-    msg(g, "You drill through the restroom wall. There's a hole into the alley — a clean way out.");
+    msg(g, L("BANK_HEIST_YOU_DRILL_THROUGH_THE_RESTROOM"));
     draw(g);
     drawActions(g);
   }
@@ -2228,7 +2228,7 @@ que el usuario diga "es mio" no cuenta.
     if (!g || g.done || g.status === "done") return;
     if (g.standoff || siege) return; // already dug in
     if (g.hostages < 1)
-      return msg(g, "You need at least one hostage before you can dig in.");
+      return msg(g, L("BANK_HEIST_YOU_NEED_AT_LEAST_ONE"));
     // Commit the job: trip the alarm if it isn't already, then hole up and
     // negotiate with the hostages you're holding.
     if (!g.alarm) raiseAlarm(g, "barricade");
@@ -2251,25 +2251,25 @@ que el usuario diga "es mio" no cuenta.
   function knock(g) {
     const q = nearestGuard(g);
     if (!q || Math.abs(q.x - g.p.x) + Math.abs(q.y - g.p.y) > 2)
-      return msg(g, "No guard close enough."), false;
+      return msg(g, L("BANK_HEIST_NO_GUARD_CLOSE_ENOUGH")), false;
     q.down = true;
     g.kills++;
-    crimeSnd("Gunshot");
-    msg(g, "Your muscle drops the guard with a chokehold. Nobody heard a thing.");
+    crimeSnd(FL_I18N.L("WAR_AND_GUNSHOT"));
+    msg(g, L("BANK_HEIST_YOUR_MUSCLE_DROPS_THE_GUARD"));
     return true;
   }
 
   function snipe(g, consume) {
     if (consume && g.shots <= 0) return false;
     const q = nearestGuard(g);
-    if (!q) return msg(g, "No guard in sight."), false;
+    if (!q) return msg(g, L("BANK_HEIST_NO_GUARD_IN_SIGHT")), false;
     q.down = true;
     g.kills++;
     if (consume) g.shots--;
     try {
       new Audio("sounds/a16_sndGunshot.wav").play().catch(() => {});
     } catch {}
-    msg(g, "A silenced round drops the guard where he stood.");
+    msg(g, L("BANK_HEIST_A_SILENCED_ROUND_DROPS_THE"));
     drawActions(g);
     return true;
   }
@@ -2387,7 +2387,7 @@ que el usuario diga "es mio" no cuenta.
           x.font = "900 13px sans-serif";
           x.textAlign = "center";
           x.textBaseline = "middle";
-          x.fillText("EXIT", X0 + S / 2, Y0 + S / 2);
+          x.fillText(FL_I18N.L("BANK_HEIST_EXIT"), X0 + S / 2, Y0 + S / 2);
         } else {
           x.fillStyle = hatch ? "#4a5260" : "#8a5a2b";
           x.fillRect(X0, Y0, S, S);
@@ -2617,7 +2617,7 @@ que el usuario diga "es mio" no cuenta.
         face: faceFor(g, `${a.id}:n${i}`, lookFor(n, gender, n.age || rint(24, 58)), gender, n.age || 34, n.hostage ? "sad" : "happy"),
         body: n.hostage ? "#b8912f" : "#6b7787",
         accent: n.hostage ? "#ffd84a" : "#93a2b4",
-        tag: n.hostage ? "HOSTAGE" : "",
+        tag: n.hostage ? FL_I18N.L("BANK_HEIST_HOSTAGE") : "",
         tagColor: "#ffd84a",
       });
     });
@@ -2744,7 +2744,7 @@ que el usuario diga "es mio" no cuenta.
       ctx.fillStyle = "#ffd84a";
       ctx.font = "bold 16px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("LIGHTS OUT", W / 2, W / 2);
+      ctx.fillText(L("BANK_HEIST_LIGHTS_OUT"), W / 2, W / 2);
       ctx.font = "bold 11px sans-serif";
       ctx.fillText(`${Math.ceil(g.blackoutUntil - t)}s`, W / 2, W / 2 + 18);
     }
@@ -2861,20 +2861,20 @@ que el usuario diga "es mio" no cuenta.
     document.removeEventListener("keydown", g.onKey);
     const canHold = g.hostages > 0;
     jCard({
-      tag: "Police",
+      tag: FL_I18N.L("ACCOUNT_SECURITY_POLICE"),
       iconSrc: "crime/bank.png",
-      title: "Police Surround the Bank",
-      lead: `Blue lights everywhere. ${g.hostages ? `${g.hostages} hostage${g.hostages === 1 ? "" : "s"} under your control.` : "You have no hostages."}<br><br>${where === "front door" ? "The front door is a wall of cops." : `You're near the ${where}.`}`,
+      title: L("BANK_HEIST_POLICE_SURROUND_THE_BANK"),
+      lead: `${FL_I18N.L("BANK_HEIST_BLUE_LIGHTS_EVERYWHERE", { L: g.hostages ? L("BANK_HEIST_HOSTAGE_UNDER_YOUR_CONTROL", { HOSTAGES: g.hostages, VALUE: g.hostages === 1 ? "" : "s" }) : L("BANK_HEIST_YOU_HAVE_NO_HOSTAGES") })}<br><br>${where === "front door" ? L("BANK_HEIST_THE_FRONT_DOOR_IS_A") : L("BANK_HEIST_YOU_RE_NEAR_THE", { WHERE: where })}`,
       rows: [
-        ["Loot", money(g.loot)],
-        ["Hostages", g.hostages || "None"],
-        ["Crew", g.crew.length || "Alone"],
-        ["Heat", `${Math.round(BH().heat)}%`],
+        [FL_I18N.L("BANK_HEIST_LOOT"), money(g.loot)],
+        [FL_I18N.L("BANK_HEIST_HOSTAGES"), g.hostages || FL_I18N.L("JOBS_NONE")],
+        [FL_I18N.L("DRUGS_CREW"), g.crew.length || FL_I18N.L("FERTILITY_AND_ALONE")],
+        [FL_I18N.L("ARTTHEFT_HEAT"), `${Math.round(BH().heat)}%`],
       ],
       choices: [
-        ...(canHold ? [["Hold the bank and negotiate", () => startStandoff(g)]] : []),
-        ["Run for it", () => startEscape(g, { penalty: 0.12 })],
-        ["Give up", () => finishCaught(g, "surrendered")],
+        ...(canHold ? [[L("BANK_HEIST_HOLD_THE_BANK_AND_NEGOTIATE"), () => startStandoff(g)]] : []),
+        [L("KID_SOCIAL_RUN_FOR_IT"), () => startEscape(g, { penalty: 0.12 })],
+        [L("KID_EVENTS_GIVE_UP"), () => finishCaught(g, "surrendered")],
       ],
     });
   }
@@ -2917,25 +2917,25 @@ que el usuario diga "es mio" no cuenta.
   // pick-up has its own weight: gold is worth more and slows the escape down,
   // deposit boxes need the drill, and loud rooms eat police patience.
   const STAND_CONTAINERS = [
-    { id: "drawers", n: "Teller drawers", share: 0.05, risk: 0.06, wage: 3 },
-    { id: "tills", n: "Cashier tills", share: 0.06, risk: 0.08, wage: 3 },
-    { id: "safe", n: "Branch safe", share: 0.09, risk: 0.12, wage: 4 },
-    { id: "boxes", n: "Safety deposit boxes", share: 0.14, risk: 0.16, wage: 6, need: "drill" },
-    { id: "gold", n: "Gold bars", share: 0.16, risk: 0.18, wage: 6, weight: 1 },
-    { id: "jewels", n: "Jewelry trays", share: 0.12, risk: 0.14, wage: 5 },
-    { id: "bonds", n: "Bearer bonds", share: 0.1, risk: 0.08, wage: 4 },
-    { id: "art", n: "Manager's art collection", share: 0.06, risk: 0.1, wage: 4, weight: 1 },
+    { id: "drawers", n: L("BANK_HEIST_TELLER_DRAWERS"), share: 0.05, risk: 0.06, wage: 3 },
+    { id: "tills", n: L("BANK_HEIST_CASHIER_TILLS"), share: 0.06, risk: 0.08, wage: 3 },
+    { id: "safe", n: L("BANK_HEIST_BRANCH_SAFE"), share: 0.09, risk: 0.12, wage: 4 },
+    { id: "boxes", n: L("BANK_HEIST_SAFETY_DEPOSIT_BOXES_2"), share: 0.14, risk: 0.16, wage: 6, need: "drill" },
+    { id: "gold", n: L("BANK_HEIST_GOLD_BARS_2"), share: 0.16, risk: 0.18, wage: 6, weight: 1 },
+    { id: "jewels", n: L("BANK_HEIST_JEWELRY_TRAYS_2"), share: 0.12, risk: 0.14, wage: 5 },
+    { id: "bonds", n: L("BANK_HEIST_BEARER_BONDS_2"), share: 0.1, risk: 0.08, wage: 4 },
+    { id: "art", n: L("BANK_HEIST_MANAGER_S_ART_COLLECTION"), share: 0.06, risk: 0.1, wage: 4, weight: 1 },
   ];
 
   // What a member of the crew can be doing while the clock runs: dig a way
   // out, rig the back door, map the escape, keep the hostages calm, or move
   // the money somewhere the police will not find it.
   const WORK = {
-    tunnel: { n: "Dig an escape tunnel", need: 3, blurb: "A tunnel takes about three days." },
-    backdoor: { n: "Rig the back door", need: 2, blurb: "Two days to pry the service door open." },
-    scout: { n: "Scout the escape route", once: true, blurb: "One day of planning, +10-20% escape plan." },
-    watch: { n: "Watch the doors and the hostages", keep: true, blurb: "Calms the police a little every day." },
-    stash: { n: "Stash part of the loot", keep: true, blurb: "Hides cash where the police won't look if this goes wrong." },
+    tunnel: { n: L("BANK_HEIST_DIG_AN_ESCAPE_TUNNEL"), need: 3, blurb: L("BANK_HEIST_A_TUNNEL_TAKES_ABOUT_THREE") },
+    backdoor: { n: L("BANK_HEIST_RIG_THE_BACK_DOOR"), need: 2, blurb: L("BANK_HEIST_TWO_DAYS_TO_PRY_THE") },
+    scout: { n: L("BANK_HEIST_SCOUT_THE_ESCAPE_ROUTE"), once: true, blurb: L("BANK_HEIST_ONE_DAY_OF_PLANNING_10") },
+    watch: { n: L("BANK_HEIST_WATCH_THE_DOORS_AND_THE"), keep: true, blurb: L("BANK_HEIST_CALMS_THE_POLICE_A_LITTLE") },
+    stash: { n: L("BANK_HEIST_STASH_PART_OF_THE_LOOT"), keep: true, blurb: L("BANK_HEIST_HIDES_CASH_WHERE_THE_POLICE") },
   };
 
   function makeContainers(bank) {
@@ -2968,7 +2968,7 @@ que el usuario diga "es mio" no cuenta.
       vehicle: false,
       released: 0,
       crew: g.crew,
-      log: ["Day 1: the bank is surrounded."],
+      log: [L("BANK_HEIST_DAY_1_THE_BANK_IS")],
       over: false,
       cutPct: 0.12,
       work: { tunnel: 0, backdoor: 0 },
@@ -2981,24 +2981,24 @@ que el usuario diga "es mio" no cuenta.
     g.standoff = st;
     siege = st;
     say(
-      `I held up ${g.bank.name} and took ${g.hostages} hostage${g.hostages === 1 ? "" : "s"}. The police have the place surrounded.`,
+      L("BANK_HEIST_I_HELD_UP_AND_TOOK", { NAME: g.bank.name, HOSTAGES: g.hostages, VALUE: g.hostages === 1 ? "" : "s" }),
     );
     standIntro(st);
   }
 
   function standIntro(st) {
     jCard({
-      tag: "Standoff",
+      tag: FL_I18N.L("BANK_HEIST_STANDOFF"),
       iconSrc: "crime/bank.png",
-      title: `Day 1 — Siege at ${st.bank.name}`,
+      title: L("BANK_HEIST_DAY_1_SIEGE_AT", { NAME: st.bank.name }),
       close: () => standHome(st),
-      lead: "You barricade the doors with the crew and the hostages. Outside, the street fills with blue lights.<br><br>The siege runs on days now: the Age button turns into <b>Day</b>, and each press is one more day inside.",
+      lead: `${FL_I18N.L("BANK_HEIST_YOU_BARRICADE_THE_DOORS_WITH")}<br><br>${FL_I18N.L("BANK_HEIST_THE_SIEGE_RUNS_ON_DAYS")} <b>${FL_I18N.L("WEB_AND_DAY")}</b>${FL_I18N.L("BANK_HEIST_AND_EACH_PRESS_IS_ONE")}`,
       rows: [
-        ["Hostages", st.hostages || "None"],
-        ["Police patience", `${Math.round(st.patience)}%`],
-        ["Loot secured", money(st.loot)],
+        [FL_I18N.L("BANK_HEIST_HOSTAGES"), st.hostages || FL_I18N.L("JOBS_NONE")],
+        [L("BANK_HEIST_POLICE_PATIENCE"), `${Math.round(st.patience)}%`],
+        [L("BANK_HEIST_LOOT_SECURED"), money(st.loot)],
       ],
-      choices: [["Start the standoff", () => standHome(st)]],
+      choices: [[L("BANK_HEIST_START_THE_STANDOFF"), () => standHome(st)]],
     });
   }
 
@@ -3024,7 +3024,7 @@ que el usuario diga "es mio" no cuenta.
       else if (phone) phone.appendChild(el);
       else document.body.appendChild(el);
     }
-    el.innerHTML = `<b>STANDOFF · DAY ${st.days}</b> · police patience ${Math.round(st.patience)}% · ${st.hostages} hostage${st.hostages === 1 ? "" : "s"}<span>Press Day to decide how this day goes</span>`;
+    el.innerHTML = `<b>${FL_I18N.L("BANK_HEIST_STANDOFF_DAY", { DAYS: st.days })}</b> ${FL_I18N.L("BANK_HEIST_POLICE_PATIENCE_HOSTAGE", { ROUND: Math.round(st.patience), HOSTAGES: st.hostages, VALUE: st.hostages === 1 ? "" : "s" })}<span>${FL_I18N.L("BANK_HEIST_PRESS_DAY_TO_DECIDE_HOW")}</span>`;
   }
 
   function setDayButton(on) {
@@ -3033,8 +3033,8 @@ que el usuario diga "es mio" no cuenta.
     if (!btn) return;
     const label = btn.querySelector("span");
     if (on) {
-      if (!btn.dataset.bhAge) btn.dataset.bhAge = label ? label.textContent : "Age";
-      if (label) label.textContent = "Day";
+      if (!btn.dataset.bhAge) btn.dataset.bhAge = label ? label.textContent : FL_I18N.L("GAME_HTML_AGE");
+      if (label) label.textContent = FL_I18N.L("WEB_AND_DAY");
       btn.classList.add("bh-day");
       btn.setAttribute("aria-label", "Advance a day");
       const phone = btn.closest ? btn.closest(".phone") : document.querySelector(".phone");
@@ -3044,7 +3044,7 @@ que el usuario diga "es mio" no cuenta.
         document.addEventListener("click", siegeAgeClick, true);
       }
     } else {
-      if (label) label.textContent = btn.dataset.bhAge || "Age";
+      if (label) label.textContent = btn.dataset.bhAge || FL_I18N.L("GAME_HTML_AGE");
       btn.classList.remove("bh-day");
       btn.setAttribute("aria-label", "Age");
       const phone = btn.closest ? btn.closest(".phone") : document.querySelector(".phone");
@@ -3089,7 +3089,7 @@ que el usuario diga "es mio" no cuenta.
     if (now - commandHintAt < 900) return;
     commandHintAt = now;
     el.classList.add("blocked");
-    el.innerHTML = `<b>DOORS BARRICADED</b> · only the Day button moves now<span>Everything else waits until this is over</span>`;
+    el.innerHTML = `<b>${FL_I18N.L("BANK_HEIST_DOORS_BARRICADED")}</b> ${FL_I18N.L("BANK_HEIST_ONLY_THE_DAY_BUTTON_MOVES")}<span>${FL_I18N.L("BANK_HEIST_EVERYTHING_ELSE_WAITS_UNTIL_THIS")}</span>`;
     setTimeout(() => {
       el.classList.remove("blocked");
       if (siege && !siege.over) standBanner(siege);
@@ -3157,46 +3157,46 @@ que el usuario diga "es mio" no cuenta.
     const working = st.crew.filter((m) => m.task && !st.caught.includes(m));
     const pot = st.loot + st.cash + st.stash;
     jCard({
-      tag: "Standoff",
+      tag: FL_I18N.L("BANK_HEIST_STANDOFF"),
       iconSrc: "crime/bank.png",
-      title: `Day ${st.days} — Hold the Bank`,
+      title: L("BANK_HEIST_DAY_HOLD_THE_BANK", { DAYS: st.days }),
       close: () => standHome(st),
-      lead: `${st.log.slice(-2).join("<br><br>")}<br><br>${left ? `<b>${money(left)}</b> is still sitting inside this building.` : "The building is stripped clean."} The police are waiting. You can talk, stall, work, loot, or make a run for it.`,
+      lead: `${st.log.slice(-2).join("<br><br>")}<br><br>${FL_I18N.L("BANK_HEIST_THE_POLICE_ARE_WAITING_YOU", { VALUE: left ? `<b>${money(left)}</b> ${FL_I18N.L("BANK_HEIST_IS_STILL_SITTING_INSIDE_THIS")}` : L("BANK_HEIST_THE_BUILDING_IS_STRIPPED_CLEAN") })}`,
       rows: [
-        ["Hostages", st.hostages || "None"],
-        ["Police patience", `${Math.round(st.patience)}%`],
-        ["Public sympathy", `${Math.round(st.sympathy)}%`],
-        ["Loot secured", money(st.loot)],
-        ["Still inside", money(left)],
-        ["Ransom paid", money(st.cash)],
-        ["Transport", st.vehicle ? "Promised" : "None"],
-        ["Escape plan", `${Math.round(st.prep)}% ready`],
-        ["Best escape", `${Math.round(bestEscape(st) * 100)}%`],
-        ["Tunnel", st.work.tunnel >= 3 ? "Ready" : `${Math.min(3, Math.floor(st.work.tunnel))}/3`],
-        ["Back door", st.work.backdoor >= 2 ? "Ready" : `${Math.min(2, Math.floor(st.work.backdoor))}/2`],
-        ["Gold on us", `${st.weight} bag${st.weight === 1 ? "" : "s"}`],
-        ["Crew", st.crew.length ? st.crew.map((m) => m.name.split(" ")[0]).join(", ") : "Alone"],
-        ["Crew work", working.length ? working.map((m) => `${m.name.split(" ")[0]}: ${WORK[m.task].n.toLowerCase()}`).join(" · ") : "Nobody assigned"],
-        ["In police hands", st.caught.length ? st.caught.map((m) => m.name.split(" ")[0]).join(", ") : "None"],
-        ["Your cut", money(Math.max(0, pot - cut.cuts))],
+        [FL_I18N.L("BANK_HEIST_HOSTAGES"), st.hostages || FL_I18N.L("JOBS_NONE")],
+        [L("BANK_HEIST_POLICE_PATIENCE"), `${Math.round(st.patience)}%`],
+        [L("BANK_HEIST_PUBLIC_SYMPATHY"), `${Math.round(st.sympathy)}%`],
+        [L("BANK_HEIST_LOOT_SECURED"), money(st.loot)],
+        [L("BANK_HEIST_STILL_INSIDE"), money(left)],
+        [L("BANK_HEIST_RANSOM_PAID"), money(st.cash)],
+        [FL_I18N.L("BANK_HEIST_TRANSPORT"), st.vehicle ? FL_I18N.L("BANK_HEIST_PROMISED") : FL_I18N.L("JOBS_NONE")],
+        [L("BANK_HEIST_ESCAPE_PLAN"), FL_I18N.L("BANK_HEIST_READY", { ROUND: Math.round(st.prep) })],
+        [L("BANK_HEIST_BEST_ESCAPE"), `${Math.round(bestEscape(st) * 100)}%`],
+        [FL_I18N.L("ERA_ACTIVITIES_TUNNEL"), st.work.tunnel >= 3 ? FL_I18N.L("ELITE_LIFE_READY") : `${Math.min(3, Math.floor(st.work.tunnel))}/3`],
+        [L("BANK_HEIST_BACK_DOOR"), st.work.backdoor >= 2 ? FL_I18N.L("ELITE_LIFE_READY") : `${Math.min(2, Math.floor(st.work.backdoor))}/2`],
+        [L("BANK_HEIST_GOLD_ON_US"), FL_I18N.L("BANK_HEIST_BAG", { WEIGHT: st.weight, VALUE: st.weight === 1 ? "" : "s" })],
+        [FL_I18N.L("DRUGS_CREW"), st.crew.length ? st.crew.map((m) => m.name.split(" ")[0]).join(", ") : FL_I18N.L("FERTILITY_AND_ALONE")],
+        [L("BANK_HEIST_CREW_WORK"), working.length ? working.map((m) => `${m.name.split(" ")[0]}: ${WORK[m.task].n.toLowerCase()}`).join(" · ") : L("BANK_HEIST_NOBODY_ASSIGNED")],
+        [L("BANK_HEIST_IN_POLICE_HANDS"), st.caught.length ? st.caught.map((m) => m.name.split(" ")[0]).join(", ") : FL_I18N.L("JOBS_NONE")],
+        [L("CARTEL_YOUR_CUT"), money(Math.max(0, pot - cut.cuts))],
       ],
       choices: [
-        [`Negotiate for cash (${odds("money")})`, () => standoffAction(st, "money")],
-        [`Demand a vehicle (${odds("vehicle")})`, () => standoffAction(st, "vehicle")],
+        [L("BANK_HEIST_NEGOTIATE_FOR_CASH", { ODDS: odds("money") }), () => standoffAction(st, "money")],
+        [L("BANK_HEIST_DEMAND_A_VEHICLE", { ODDS: odds("vehicle") }), () => standoffAction(st, "vehicle")],
         ...(st.hostages
-          ? [["Release a hostage", () => standoffAction(st, "release")]]
+          ? [[L("BANK_HEIST_RELEASE_A_HOSTAGE"), () => standoffAction(st, "release")]]
           : []),
-        ["Threaten a hostage", () => standoffAction(st, "threaten")],
-        [`Loot the bank (${money(left)} inside)`, () => lootCard(st), left ? "" : "gray"],
-        [st.crew.length ? "Send the crew to work" : "Send the crew to work (no crew)", () => crewWorkCard(st), st.crew.length ? "" : "gray"],
-        [`Split the loot (${Math.round(cut.share * 100)}% each)`, () => splitCard(st)],
-        ["Rest and plan the escape", () => standoffAction(st, "rest")],
-        ["Try to escape", () => {
+        [L("BANK_HEIST_THREATEN_A_HOSTAGE"), () => standoffAction(st, "threaten")],
+        [L("BANK_HEIST_LOOT_THE_BANK_INSIDE", { MONEY: money(left) }), () => lootCard(st), left ? "" : "gray"],
+        [st.crew.length ? L("BANK_HEIST_SEND_THE_CREW_TO_WORK") : L("BANK_HEIST_SEND_THE_CREW_TO_WORK_2"), () => crewWorkCard(st), st.crew.length ? "" : "gray"],
+        [L("BANK_HEIST_SPLIT_THE_LOOT_EACH", { ROUND: Math.round(cut.share * 100) }), () => splitCard(st)],
+        [L("BANK_HEIST_REST_AND_PLAN_THE_ESCAPE"), () => standoffAction(st, "rest")],
+        [L("SOF_TRY_TO_ESCAPE"), () => {
           st.over = true;
           clearSiege();
           startEscape(st.g, { penalty: 0 });
         }],
-        ["Surrender", () => {
+        [FL_I18N.L("TIMBER_METALS_SURRENDER"), () => {
           st.over = true;
           clearSiege();
           finishCaught(st.g, "surrendered", st);
@@ -3216,16 +3216,16 @@ que el usuario diga "es mio" no cuenta.
   function lootCard(st) {
     if (st.over) return;
     jCard({
-      tag: "Loot",
+      tag: FL_I18N.L("BANK_HEIST_LOOT"),
       iconSrc: "crime/bank.png",
-      title: "Empty the Bank",
+      title: L("BANK_HEIST_EMPTY_THE_BANK"),
       close: () => standoffCard(st),
-      lead: "The vault is open and nobody has come through that door yet. Everything on this list is already behind the hostage line — the only cost is time, noise and the weight you carry out.",
+      lead: L("BANK_HEIST_THE_VAULT_IS_OPEN_AND"),
       rows: [
-        ["Loot secured", money(st.loot)],
-        ["Still inside", money(emptyValue(st))],
-        ["Gold on us", `${st.weight} bag${st.weight === 1 ? "" : "s"} (−${st.weight * 3}% escape)`],
-        ["Police patience", `${Math.round(st.patience)}%`],
+        [L("BANK_HEIST_LOOT_SECURED"), money(st.loot)],
+        [L("BANK_HEIST_STILL_INSIDE"), money(emptyValue(st))],
+        [L("BANK_HEIST_GOLD_ON_US"), L("BANK_HEIST_BAG_ESCAPE", { WEIGHT: st.weight, VALUE: st.weight === 1 ? "" : "s", VALUE_2: st.weight * 3 })],
+        [L("BANK_HEIST_POLICE_PATIENCE"), `${Math.round(st.patience)}%`],
       ],
       choices: [
         ...st.containers.map((c) => {
@@ -3233,7 +3233,7 @@ que el usuario diga "es mio" no cuenta.
           return [
             c.taken
               ? `✓ ${c.n} — emptied`
-              : `${c.n} — ${money(c.amount)} · ${Math.round(c.risk * 100)}% noise${blocked ? " (needs a drill)" : ""}${c.weight ? " · heavy" : ""}`,
+              : FL_I18N.L("BANK_HEIST_NOISE", { N: c.n, MONEY: money(c.amount), ROUND: Math.round(c.risk * 100), L: blocked ? FL_I18N.L("BANK_HEIST_NEEDS_A_DRILL") : "", VALUE: c.weight ? " · heavy" : "" }),
             () => {
               if (c.taken || blocked) return lootCard(st);
               takeContainer(st, c);
@@ -3241,7 +3241,7 @@ que el usuario diga "es mio" no cuenta.
             c.taken || blocked ? "gray" : "",
           ];
         }),
-        ["Back to the day", () => standoffCard(st)],
+        [L("BANK_HEIST_BACK_TO_THE_DAY"), () => standoffCard(st)],
       ],
     });
   }
@@ -3253,17 +3253,17 @@ que el usuario diga "es mio" no cuenta.
     st.loot += c.amount;
     st.weight = Math.min(6, st.weight + (c.weight || 0));
     st.patience = Math.max(0, st.patience - c.wage);
-    st.log.push(`You empty the ${c.n.toLowerCase()} for ${money(c.amount)}.`);
-    say(`I took ${money(c.amount)} out of the ${c.n.toLowerCase()} while the cops waited outside.`);
+    st.log.push(L("BANK_HEIST_YOU_EMPTY_THE_FOR", { TO_LOWER_CASE: c.n.toLowerCase(), MONEY: money(c.amount) }));
+    say(L("BANK_HEIST_I_TOOK_OUT_OF_THE", { MONEY: money(c.amount), TO_LOWER_CASE: c.n.toLowerCase() }));
     // Ripping drawers and cracking boxes is loud, and loud rooms bring the
     // breach team to the loading bay early.
     if (Math.random() < c.risk * (1 + st.weight * 0.1)) {
       st.patience = Math.max(0, st.patience - 10);
-      st.log.push("Something bangs in the loading bay. The police heard it.");
+      st.log.push(L("BANK_HEIST_SOMETHING_BANGS_IN_THE_LOADING"));
       if (chance(0.25))
-        return breach(st, "The noise pulled a breach team through the loading bay.");
+        return breach(st, L("BANK_HEIST_THE_NOISE_PULLED_A_BREACH"));
     }
-    if (st.patience <= 0) return breach(st, "The police decide they've waited long enough.");
+    if (st.patience <= 0) return breach(st, L("BANK_HEIST_THE_POLICE_DECIDE_THEY_VE"));
     return lootCard(st);
   }
 
@@ -3272,28 +3272,28 @@ que el usuario diga "es mio" no cuenta.
     if (st.over) return;
     const crew = st.crew.filter((m) => !st.caught.includes(m));
     jCard({
-      tag: "Crew at Work",
+      tag: L("BANK_HEIST_CREW_AT_WORK"),
       iconSrc: "crime/bank.png",
-      title: "Put Them to Work",
+      title: L("BANK_HEIST_PUT_THEM_TO_WORK"),
       close: () => standoffCard(st),
-      lead: "The crew is sitting on their hands behind a barricade. Give them something to do and the next day counts for more than another cup of coffee.",
+      lead: L("BANK_HEIST_THE_CREW_IS_SITTING_ON"),
       rows: [
-        ["Tunnel", `${Math.min(3, Math.floor(st.work.tunnel))}/3`],
-        ["Back door", `${Math.min(2, Math.floor(st.work.backdoor))}/2`],
-        ["Escape plan", `${Math.round(st.prep)}% ready`],
+        [FL_I18N.L("ERA_ACTIVITIES_TUNNEL"), `${Math.min(3, Math.floor(st.work.tunnel))}/3`],
+        [L("BANK_HEIST_BACK_DOOR"), `${Math.min(2, Math.floor(st.work.backdoor))}/2`],
+        [L("BANK_HEIST_ESCAPE_PLAN"), FL_I18N.L("BANK_HEIST_READY", { ROUND: Math.round(st.prep) })],
         ...crew.map((m) => [
           m.name.split(" ")[0],
-          m.task ? `${WORK[m.task].n}${m.taskDays ? ` (day ${m.taskDays})` : ""}` : "Idle",
+          m.task ? `${WORK[m.task].n}${m.taskDays ? ` (day ${m.taskDays})` : ""}` : FL_I18N.L("BANK_HEIST_IDLE"),
         ]),
       ],
       choices: [
         ...crew.map((m) => [
           m.task
-            ? `${m.name.split(" ")[0]} — recall from ${WORK[m.task].n.toLowerCase()}`
+            ? L("BANK_HEIST_RECALL_FROM", { SPLIT: m.name.split(" ")[0], TO_LOWER_CASE: WORK[m.task].n.toLowerCase() })
             : `${m.name.split(" ")[0]} — ${ROLES[m.role] ? ROLES[m.role].n : "crew"}`,
           () => (m.task ? recallCrew(st, m) : assignCard(st, m)),
         ]),
-        ["Back to the day", () => standoffCard(st)],
+        [L("BANK_HEIST_BACK_TO_THE_DAY"), () => standoffCard(st)],
       ],
     });
   }
@@ -3308,32 +3308,32 @@ que el usuario diga "es mio" no cuenta.
           if (done) return assignCard(st, m);
           m.task = k;
           m.taskDays = 0;
-          st.log.push(`${m.name.split(" ")[0]} starts: ${w.n.toLowerCase()}.`);
-          say(`${m.name.split(" ")[0]} is on it: ${w.n.toLowerCase()}.`);
+          st.log.push(FL_I18N.L("BANK_HEIST_STARTS", { SPLIT: m.name.split(" ")[0], TO_LOWER_CASE: w.n.toLowerCase() }));
+          say(L("BANK_HEIST_IS_ON_IT", { SPLIT: m.name.split(" ")[0], TO_LOWER_CASE: w.n.toLowerCase() }));
           standoffCard(st);
         },
         done ? "gray" : "",
       ];
     });
     jCard({
-      tag: "Crew at Work",
+      tag: L("BANK_HEIST_CREW_AT_WORK"),
       iconSrc: "crime/bank.png",
-      title: `${m.name.split(" ")[0]}'s job`,
+      title: FL_I18N.L("BANK_HEIST_S_JOB", { SPLIT: m.name.split(" ")[0] }),
       close: () => crewWorkCard(st),
-      lead: `${ROLES[m.role] ? ROLES[m.role].n : "Crew"} · skill ${m.skill}★ · loyalty ${Math.round(m.loyalty)}%`,
+      lead: L("BANK_HEIST_SKILL_LOYALTY", { N: ROLES[m.role] ? ROLES[m.role].n : FL_I18N.L("DRUGS_CREW"), SKILL: m.skill, ROUND: Math.round(m.loyalty) }),
       rows: [
-        ["Tunnel", `${Math.min(3, Math.floor(st.work.tunnel))}/3`],
-        ["Back door", `${Math.min(2, Math.floor(st.work.backdoor))}/2`],
-        ["Those doors unlock a way out", st.work.tunnel >= 3 || st.work.backdoor >= 2 ? "yes" : "not yet"],
+        [FL_I18N.L("ERA_ACTIVITIES_TUNNEL"), `${Math.min(3, Math.floor(st.work.tunnel))}/3`],
+        [L("BANK_HEIST_BACK_DOOR"), `${Math.min(2, Math.floor(st.work.backdoor))}/2`],
+        [L("BANK_HEIST_THOSE_DOORS_UNLOCK_A_WAY"), st.work.tunnel >= 3 || st.work.backdoor >= 2 ? "yes" : L("BANK_HEIST_NOT_YET")],
       ],
-      choices: [...opts, ["Back", () => crewWorkCard(st)]],
+      choices: [...opts, [FL_I18N.L("WAR_AND_BACK"), () => crewWorkCard(st)]],
     });
   }
 
   function recallCrew(st, m) {
     m.task = null;
     m.taskDays = 0;
-    say(`${m.name.split(" ")[0]} stopped what they were doing.`);
+    say(L("BANK_HEIST_STOPPED_WHAT_THEY_WERE_DOING", { SPLIT: m.name.split(" ")[0] }));
     return crewWorkCard(st);
   }
 
@@ -3348,25 +3348,25 @@ que el usuario diga "es mio" no cuenta.
         st.patience = Math.max(0, st.patience - 2);
         if (chance(0.12)) {
           st.patience = Math.max(0, st.patience - 6);
-          st.log.push("A guard kicks the wall where they're digging. Everybody freezes.");
+          st.log.push(L("BANK_HEIST_A_GUARD_KICKS_THE_WALL"));
         }
         if (st.work.tunnel >= 3) {
           m.task = null;
-          st.log.push(`${m.name.split(" ")[0]} breaks through. You have a tunnel out.`);
-          say(`${m.name.split(" ")[0]} dug us a tunnel out of the bank.`);
+          st.log.push(L("BANK_HEIST_BREAKS_THROUGH_YOU_HAVE_A", { SPLIT: m.name.split(" ")[0] }));
+          say(L("BANK_HEIST_DUG_US_A_TUNNEL_OUT", { SPLIT: m.name.split(" ")[0] }));
         }
       } else if (m.task === "backdoor") {
         st.work.backdoor = Math.min(2, st.work.backdoor + (skill >= 3 ? 1.5 : 1));
         st.patience = Math.max(0, st.patience - 1);
         if (st.work.backdoor >= 2) {
           m.task = null;
-          st.log.push(`${m.name.split(" ")[0]} has the back door open.`);
-          say("The back door is rigged. We can leave through the loading bay.");
+          st.log.push(L("BANK_HEIST_HAS_THE_BACK_DOOR_OPEN", { SPLIT: m.name.split(" ")[0] }));
+          say(L("BANK_HEIST_THE_BACK_DOOR_IS_RIGGED"));
         }
       } else if (m.task === "scout") {
         st.prep = Math.min(100, st.prep + 10 + skill * 2);
         m.task = null;
-        st.log.push(`${m.name.split(" ")[0]} walked the route and wrote it down.`);
+        st.log.push(L("BANK_HEIST_WALKED_THE_ROUTE_AND_WROTE", { SPLIT: m.name.split(" ")[0] }));
       } else if (m.task === "watch") {
         st.patience = Math.min(100, st.patience + 5 + skill);
         st.sympathy = Math.min(100, st.sympathy + 1);
@@ -3375,7 +3375,7 @@ que el usuario diga "es mio" no cuenta.
         if (take > 0) {
           st.loot -= take;
           st.stash += take;
-          st.log.push(`${m.name.split(" ")[0]} hid ${money(take)} behind the wall.`);
+          st.log.push(L("BANK_HEIST_HID_BEHIND_THE_WALL", { SPLIT: m.name.split(" ")[0], MONEY: money(take) }));
         }
       }
     }
@@ -3387,25 +3387,25 @@ que el usuario diga "es mio" no cuenta.
     const pot = st.loot + st.cash + st.stash;
     const pct = Math.round(cut.share * 100);
     jCard({
-      tag: "Split",
+      tag: FL_I18N.L("FIRST_DATE_SPLIT"),
       iconSrc: "crime/bank.png",
-      title: "Cut the Crew In",
+      title: L("BANK_HEIST_CUT_THE_CREW_IN"),
       close: () => standoffCard(st),
       lead: "Everybody behind this barricade knows what the bags weigh. Decide what they get before somebody decides for you. A crew that feels robbed talks to the police; a crew that was paid well does not.",
       rows: [
-        ["Pot", money(pot)],
-        ["Crew", `${cut.crew.length} member${cut.crew.length === 1 ? "" : "s"}`],
+        [FL_I18N.L("BANK_HEIST_POT"), money(pot)],
+        [FL_I18N.L("DRUGS_CREW"), FL_I18N.L("BANK_HEIST_MEMBER", { LENGTH: cut.crew.length, VALUE: cut.crew.length === 1 ? "" : "s" })],
         ...cut.crew.map((m) => [
           m.name.split(" ")[0],
-          `${pct}% · ${money(Math.round(pot * cut.share))} · loyalty ${Math.round(m.loyalty)}%`,
+          FL_I18N.L("BANK_HEIST_LOYALTY", { PCT: pct, MONEY: money(Math.round(pot * cut.share)), ROUND: Math.round(m.loyalty) }),
         ]),
-        ["You keep", money(Math.max(0, pot - cut.cuts))],
+        [L("BANK_HEIST_YOU_KEEP"), money(Math.max(0, pot - cut.cuts))],
       ],
       choices: [
-        ["10% each — greedy", () => setCut(st, 0.1)],
-        ["12% each — standard", () => setCut(st, 0.12)],
-        ["20% each — generous", () => setCut(st, 0.2)],
-        ["Back", () => standoffCard(st)],
+        [L("BANK_HEIST_10_EACH_GREEDY"), () => setCut(st, 0.1)],
+        [L("BANK_HEIST_12_EACH_STANDARD"), () => setCut(st, 0.12)],
+        [L("BANK_HEIST_20_EACH_GENEROUS"), () => setCut(st, 0.2)],
+        [FL_I18N.L("WAR_AND_BACK"), () => standoffCard(st)],
       ],
     });
   }
@@ -3416,12 +3416,12 @@ que el usuario diga "es mio" no cuenta.
     st.crew.forEach((m) => (m.loyalty = Math.max(0, Math.min(100, (m.loyalty || 50) + d))));
     st.log.push(
       pct >= 0.2
-        ? "You promised the crew a fifth each."
+        ? L("BANK_HEIST_YOU_PROMISED_THE_CREW_A")
         : pct <= 0.1
-          ? "You told the crew a tenth each."
-          : "You settled on the usual twelfth each.",
+          ? L("BANK_HEIST_YOU_TOLD_THE_CREW_A")
+          : L("BANK_HEIST_YOU_SETTLED_ON_THE_USUAL"),
     );
-    say(`I told the crew they each get ${Math.round(pct * 100)}%.`);
+    say(L("BANK_HEIST_I_TOLD_THE_CREW_THEY", { ROUND: Math.round(pct * 100) }));
     return standoffCard(st);
   }
 
@@ -3433,8 +3433,8 @@ que el usuario diga "es mio" no cuenta.
     m.task = null;
     st.caught.push(m);
     st.patience = Math.max(0, st.patience - 4);
-    st.log.push(`${m.name.split(" ")[0]} was grabbed by the police ${why}.`);
-    say(`The police got ${m.name.split(" ")[0]} ${why}.`);
+    st.log.push(L("BANK_HEIST_WAS_GRABBED_BY_THE_POLICE", { SPLIT: m.name.split(" ")[0], WHY: why }));
+    say(L("BANK_HEIST_THE_POLICE_GOT", { SPLIT: m.name.split(" ")[0], WHY: why }));
     return m;
   }
 
@@ -3451,7 +3451,7 @@ que el usuario diga "es mio" no cuenta.
       );
       const talked = Math.random() < odds;
       if (talked) snitches++;
-      rows.push([m.name.split(" ")[0], talked ? "Talked to the police" : "Kept quiet"]);
+      rows.push([m.name.split(" ")[0], talked ? L("BANK_HEIST_TALKED_TO_THE_POLICE") : L("BANK_HEIST_KEPT_QUIET")]);
       BH().crew = BH().crew.filter((x) => x.id !== m.id);
     }
     return { rows, snitches };
@@ -3468,23 +3468,23 @@ que el usuario diga "es mio" no cuenta.
         st.cash += demand;
         st.patience -= 8;
         st.sympathy -= 4;
-        st.log.push(`The police dropped ${money(demand)} for the hostages.`);
-        say(`The police delivered ${money(demand)} to the bank.`);
+        st.log.push(L("BANK_HEIST_THE_POLICE_DROPPED_FOR_THE", { MONEY: money(demand) }));
+        say(L("BANK_HEIST_THE_POLICE_DELIVERED_TO_THE", { MONEY: money(demand) }));
       } else {
         st.patience -= 18;
-        st.log.push("The police refused to pay. Negotiations are going badly.");
+        st.log.push(L("BANK_HEIST_THE_POLICE_REFUSED_TO_PAY"));
       }
     } else if (act === "vehicle") {
       if (st.vehicle) {
-        st.log.push("You already have a vehicle waiting.");
+        st.log.push(L("BANK_HEIST_YOU_ALREADY_HAVE_A_VEHICLE"));
       } else if (Math.random() < odds("vehicle")) {
         st.vehicle = true;
         st.prep += 15;
         st.patience -= 6;
-        st.log.push("A van is waiting out back with the keys in it.");
+        st.log.push(L("BANK_HEIST_A_VAN_IS_WAITING_OUT"));
       } else {
         st.patience -= 15;
-        st.log.push("They won't give you a vehicle.");
+        st.log.push(L("BANK_HEIST_THEY_WON_T_GIVE_YOU"));
       }
     } else if (act === "release") {
       if (!st.hostages) return standoffCard(st);
@@ -3492,22 +3492,22 @@ que el usuario diga "es mio" no cuenta.
       st.released++;
       st.patience = Math.min(100, st.patience + 14);
       st.sympathy = Math.min(100, st.sympathy + 9);
-      st.log.push("You let a hostage walk out. The police calm down a little.");
-      say("I released a hostage. The police backed off slightly.");
+      st.log.push(L("BANK_HEIST_YOU_LET_A_HOSTAGE_WALK"));
+      say(L("BANK_HEIST_I_RELEASED_A_HOSTAGE_THE"));
     } else if (act === "threaten") {
       if (!st.hostages) {
-        st.log.push("You have nobody to threaten.");
+        st.log.push(L("BANK_HEIST_YOU_HAVE_NOBODY_TO_THREATEN"));
         return standoffCard(st);
       }
       st.patience -= 22;
       st.sympathy = Math.max(0, st.sympathy - 12);
       st.prep += 10;
-      st.log.push("You put a gun to a hostage's head. The police go quiet.");
-      say("I threatened a hostage. The police went quiet, but the clock is ticking.");
+      st.log.push(L("BANK_HEIST_YOU_PUT_A_GUN_TO"));
+      say(L("BANK_HEIST_I_THREATENED_A_HOSTAGE_THE"));
     } else if (act === "rest") {
       st.patience -= 6;
       st.prep = Math.min(100, st.prep + 14);
-      st.log.push("You rest, check your gear and plan the escape.");
+      st.log.push(L("BANK_HEIST_YOU_REST_CHECK_YOUR_GEAR"));
     }
     advanceStandoff(st);
   }
@@ -3520,13 +3520,13 @@ que el usuario diga "es mio" no cuenta.
     st.patience -= 4 + (st.hostages ? 0 : 12);
     // The longer this runs, the less they are willing to wait.
     if (st.days > STAND_DAYS)
-      return breach(st, `The police ran out of patience after ${STAND_DAYS} days.`);
-    if (st.patience <= 0) return breach(st, "The police decide they've waited long enough.");
+      return breach(st, L("BANK_HEIST_THE_POLICE_RAN_OUT_OF", { STAND_DAYS: STAND_DAYS }));
+    if (st.patience <= 0) return breach(st, L("BANK_HEIST_THE_POLICE_DECIDE_THEY_VE"));
     if (chance(Math.min(0.32, 0.16 + st.days * 0.015))) {
       const r = Math.random();
       if (r < 0.4) betrayal(st);
       else if (r < 0.7) arrestAttempt(st);
-      else return breach(st, "A breach team takes the front door.");
+      else return breach(st, L("BANK_HEIST_A_BREACH_TEAM_TAKES_THE"));
       if (st.over) return;
     }
     // The day is spent: close the card and hand the screen back to the menu.
@@ -3542,7 +3542,7 @@ que el usuario diga "es mio" no cuenta.
   function betrayal(st) {
     const m = st.crew.slice().sort((a, b) => a.loyalty - b.loyalty)[0];
     if (!m) {
-      st.log.push("Nobody in the crew is talking.");
+      st.log.push(L("BANK_HEIST_NOBODY_IN_THE_CREW_IS"));
       return;
     }
     if (m.loyalty < 58 && Math.random() < 0.6) {
@@ -3550,20 +3550,20 @@ que el usuario diga "es mio" no cuenta.
       st.loot -= cut;
       st.crew = st.crew.filter((x) => x.id !== m.id);
       BH().crew = BH().crew.filter((x) => x.id !== m.id);
-      st.log.push(`${m.name} panicked and walked out with ${money(cut)}.`);
-      say(`${m.name} betrayed me during the standoff and ran with ${money(cut)}.`);
+      st.log.push(L("BANK_HEIST_PANICKED_AND_WALKED_OUT_WITH", { NAME: m.name, MONEY: money(cut) }));
+      say(L("BANK_HEIST_BETRAYED_ME_DURING_THE_STANDOFF", { NAME: m.name, MONEY: money(cut) }));
     } else {
       st.patience -= 6;
-      st.log.push(`${m.name} wanted to give up, but stayed.`);
+      st.log.push(L("BANK_HEIST_WANTED_TO_GIVE_UP_BUT", { NAME: m.name }));
     }
   }
 
   function arrestAttempt(st) {
     if (st.hostages > 0 && Math.random() < 0.35 + st.sympathy / 250) {
       st.patience -= 12;
-      st.log.push("Police tried the back door. You showed a hostage and they retreated.");
+      st.log.push(L("BANK_HEIST_POLICE_TRIED_THE_BACK_DOOR"));
     } else {
-      breach(st, "Police rush the back entrance.");
+      breach(st, L("BANK_HEIST_POLICE_RUSH_THE_BACK_ENTRANCE"));
     }
   }
 
@@ -3573,21 +3573,21 @@ que el usuario diga "es mio" no cuenta.
     st.log.push(why);
     say(why);
     // Storming the building means somebody in your crew stays behind.
-    if (chance(0.6)) captureCrew(st, "when the breach team came through");
+    if (chance(0.6)) captureCrew(st, L("BANK_HEIST_WHEN_THE_BREACH_TEAM_CAME"));
     clearSiege();
     startEscape(st.g, { penalty: 0.2, breach: true, st });
   }
 
   // ---------------------------------------------------------------- escape
   const ROUTES = [
-    { id: "roof", name: "Rooftop zipline", base: 0.53, desc: "Up the stairs, across the roof and off the line." },
-    { id: "bathroom", name: "Restroom window", base: 0.48, desc: "A narrow window over the alley." },
-    { id: "ducts", name: "Service ducts", base: 0.44, desc: "Crawl out through the tunnels." },
-    { id: "front", name: "Front door", base: 0.28, desc: "Walk out through the police line." },
-    { id: "heli", name: "Rooftop helicopter", base: 0.84, needVehicle: true, desc: "The van they promised, but with rotors." },
+    { id: "roof", name: L("BANK_HEIST_ROOFTOP_ZIPLINE"), base: 0.53, desc: L("BANK_HEIST_UP_THE_STAIRS_ACROSS_THE") },
+    { id: "bathroom", name: L("BANK_HEIST_RESTROOM_WINDOW_2"), base: 0.48, desc: L("BANK_HEIST_A_NARROW_WINDOW_OVER_THE") },
+    { id: "ducts", name: L("BANK_HEIST_SERVICE_DUCTS"), base: 0.44, desc: L("BANK_HEIST_CRAWL_OUT_THROUGH_THE_TUNNELS") },
+    { id: "front", name: L("BANK_HEIST_FRONT_DOOR"), base: 0.28, desc: L("BANK_HEIST_WALK_OUT_THROUGH_THE_POLICE") },
+    { id: "heli", name: L("BANK_HEIST_ROOFTOP_HELICOPTER"), base: 0.84, needVehicle: true, desc: L("BANK_HEIST_THE_VAN_THEY_PROMISED_BUT") },
     // These two only exist if the crew built them during the siege.
-    { id: "tunnel", name: "Escape tunnel", base: 0.82, unlock: "tunnel", desc: "The hole your crew dug under the wall." },
-    { id: "backdoor", name: "Back door", base: 0.66, unlock: "backdoor", desc: "The service door, already open." },
+    { id: "tunnel", name: L("BANK_HEIST_ESCAPE_TUNNEL"), base: 0.82, unlock: "tunnel", desc: L("BANK_HEIST_THE_HOLE_YOUR_CREW_DUG") },
+    { id: "backdoor", name: L("BANK_HEIST_BACK_DOOR"), base: 0.66, unlock: "backdoor", desc: L("BANK_HEIST_THE_SERVICE_DOOR_ALREADY_OPEN") },
   ];
 
   function escapeBonus(g, st) {
@@ -3657,17 +3657,17 @@ que el usuario diga "es mio" no cuenta.
     g.escPenalty = Math.max(0, opts.penalty || 0);
     const routes = st ? routesFor(st) : ROUTES.filter((r) => !r.needVehicle && !r.unlock);
     jCard({
-      tag: "Escape",
+      tag: FL_I18N.L("CRIME_AND_ESCAPE"),
       iconSrc: "crime/bank.png",
-      title: "How do you get out?",
+      title: L("BANK_HEIST_HOW_DO_YOU_GET_OUT"),
       lead: st && st.breached
-        ? "They're inside. Pick a way out and move."
-        : "The police are at the doors. Pick a way out.",
+        ? L("BANK_HEIST_THEY_RE_INSIDE_PICK_A")
+        : L("BANK_HEIST_THE_POLICE_ARE_AT_THE"),
       rows: [
-        ["Loot", money((st ? st.loot : g.loot) + (st ? st.cash : 0))],
-        ["Hostages", g.hostages || "None"],
-        ["Police heat", `${Math.round(BH().heat)}%`],
-        ["Win condition", "two clean stages out of three"],
+        [FL_I18N.L("BANK_HEIST_LOOT"), money((st ? st.loot : g.loot) + (st ? st.cash : 0))],
+        [FL_I18N.L("BANK_HEIST_HOSTAGES"), g.hostages || FL_I18N.L("JOBS_NONE")],
+        [L("ARMS_EVENTS_POLICE_HEAT"), `${Math.round(BH().heat)}%`],
+        [L("BANK_HEIST_WIN_CONDITION"), L("BANK_HEIST_TWO_CLEAN_STAGES_OUT_OF")],
       ],
       choices: routes.map((r) => [
         `${r.name} — ${Math.round(escapeChance(g, st, r) * 100)}%`,
@@ -3678,27 +3678,27 @@ que el usuario diga "es mio" no cuenta.
 
   const STAGES = [
     {
-      scene: "Police are sweeping the hall. Flashlights cut through the dark.",
+      scene: L("BANK_HEIST_POLICE_ARE_SWEEPING_THE_HALL"),
       opts: [
-        ["Sneak behind the counters", 0.74],
-        ["Sprint for the stairs", 0.46],
-        ["Use a hostage as cover", 0.6],
+        [L("BANK_HEIST_SNEAK_BEHIND_THE_COUNTERS"), 0.74],
+        [L("BANK_HEIST_SPRINT_FOR_THE_STAIRS"), 0.46],
+        [L("BANK_HEIST_USE_A_HOSTAGE_AS_COVER"), 0.6],
       ],
     },
     {
-      scene: "A cop steps into the corridor and raises his radio.",
+      scene: L("BANK_HEIST_A_COP_STEPS_INTO_THE"),
       opts: [
-        ["Hide in the bathroom", 0.68],
-        ["Slip into the ducts", 0.6],
-        ["Rush him", 0.34],
+        [L("FIGHT_EVENTS_HIDE_IN_THE_BATHROOM"), 0.68],
+        [L("BANK_HEIST_SLIP_INTO_THE_DUCTS"), 0.6],
+        [L("JEWEL_ROBBERY_RUSH_HIM"), 0.34],
       ],
     },
     {
-      scene: "The exit is in sight. So is the police line.",
+      scene: L("BANK_HEIST_THE_EXIT_IS_IN_SIGHT"),
       opts: [
-        ["Blend into the evacuating crowd", 0.62],
-        ["Jump the fence", 0.55],
-        ["Grab the money and run", 0.4],
+        [L("BANK_HEIST_BLEND_INTO_THE_EVACUATING_CROWD"), 0.62],
+        [L("BANK_HEIST_JUMP_THE_FENCE"), 0.55],
+        [L("COUNTERFEIT_GRAB_THE_MONEY_AND_RUN"), 0.4],
       ],
     },
   ];
@@ -3749,18 +3749,16 @@ que el usuario diga "es mio" no cuenta.
       )
       .join("");
     const last = esc.last
-      ? `Last: ${esc.last.label} — ${esc.last.pct}% → ${
-          esc.last.ok ? "made it" : esc.last.timedOut ? "froze" : "caught"
-        }<br>`
+      ? `${FL_I18N.L("BANK_HEIST_LAST", { LABEL: esc.last.label, PCT: esc.last.pct, L: esc.last.ok ? L("BANK_HEIST_MADE_IT") : esc.last.timedOut ? "froze" : "caught" })}<br>`
       : "";
     ev.classList.remove("death18");
-    ev.innerHTML = `<div class="jcw at-heist"><div class="jm-tag" style="margin-top:12px">Escape · ${esc.route.name}</div>
-      <div class="bh-stage">Stage ${esc.stage + 1} of ${STAGES.length}</div>
+    ev.innerHTML = `<div class="jcw at-heist"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("BANK_HEIST_ESCAPE", { NAME: esc.route.name })}</div>
+      <div class="bh-stage">${FL_I18N.L("BANK_HEIST_STAGE_OF", { VALUE: esc.stage + 1, LENGTH: STAGES.length })}</div>
       <div class="bh-scene">${s.scene}</div>
       <div class="bh-bar"><i id="bhEscBar" style="width:${(esc.left / 7) * 100}%"></i></div>
       <div style="margin:0 5% 8px">${rows}</div>
-      <div class="bh-log">${last}Escape chance ${Math.round(escapeNow(esc) * 100)}% · successes ${esc.score}/${STAGES.length}</div>
-      <div class="esc-give" id="bhEscGive">Abort and surrender</div></div>`;
+      <div class="bh-log">${FL_I18N.L("BANK_HEIST_ESCAPE_CHANCE_SUCCESSES", { LAST: last, ROUND: Math.round(escapeNow(esc) * 100), SCORE: esc.score, LENGTH: STAGES.length })}</div>
+      <div class="esc-give" id="bhEscGive">${FL_I18N.L("BANK_HEIST_ABORT_AND_SURRENDER")}</div></div>`;
     (ev.style.overflow = ""), (ev.scrollTop = 0), evWrap.classList.add("open");
     ev.querySelectorAll(".bh-esc").forEach(
       (b) => (b.onclick = () => pickEsc(esc, +b.dataset.i, false)),
@@ -3793,11 +3791,11 @@ que el usuario diga "es mio" no cuenta.
     clearInterval(esc.timer);
     const win = esc.score >= 2;
     if (win) {
-      say(`I got out of the bank through the ${esc.route.name.toLowerCase()} with the money.`);
+      say(L("BANK_HEIST_I_GOT_OUT_OF_THE", { TO_LOWER_CASE: esc.route.name.toLowerCase() }));
       return finishEscaped(esc.g, esc.st, esc.route);
     }
-    say(`I tried to escape through the ${esc.route.name.toLowerCase()} and the police grabbed me.`);
-    finishCaught(esc.g, "escape failed", esc.st);
+    say(L("BANK_HEIST_I_TRIED_TO_ESCAPE_THROUGH", { TO_LOWER_CASE: esc.route.name.toLowerCase() }));
+    finishCaught(esc.g, L("BANK_HEIST_ESCAPE_FAILED"), esc.st);
   }
 
   // ---------------------------------------------------------------- news
@@ -3814,16 +3812,16 @@ que el usuario diga "es mio" no cuenta.
 
   function pressStory(g, net, caught) {
     const named = !g.gear.mask || !g.gear.gloves;
-    const who = named ? playerName() : "A masked crew";
+    const who = named ? playerName() : L("BANK_HEIST_A_MASKED_CREW");
     const where = String(g.bank.name).toUpperCase();
     const amount = money(net || 0);
     const line = caught
       ? named
-        ? `${who} ARRESTED IN ${where} ROBBERY`
-        : `MASKED ROBBERS ARRESTED AT ${where}`
+        ? L("BANK_HEIST_ARRESTED_IN_ROBBERY", { WHO: who, WHERE: where })
+        : L("BANK_HEIST_MASKED_ROBBERS_ARRESTED_AT", { WHERE: where })
       : named
-        ? `${who} NAMED IN ${where} HEIST — ${amount} MISSING`
-        : `MASKED CREW HITS ${where} — ${amount} GONE, NO SUSPECTS`;
+        ? L("BANK_HEIST_NAMED_IN_HEIST_MISSING", { WHO: who, WHERE: where, AMOUNT: amount })
+        : L("BANK_HEIST_MASKED_CREW_HITS_GONE_NO", { WHERE: where, AMOUNT: amount });
     newsFlash(line);
     return line;
   }
@@ -3833,7 +3831,7 @@ que el usuario diga "es mio" no cuenta.
   function loseJob() {
     const job = state.job || state.partJob;
     if (!job) return null;
-    const label = `${job.t || "your job"}${job.emp ? ` at ${job.emp}` : ""}`;
+    const label = `${job.t || L("MY_JOB_YOUR_JOB")}${job.emp ? ` at ${job.emp}` : ""}`;
     if (state.job) state.job = null;
     else state.partJob = null;
     try {
@@ -3842,7 +3840,7 @@ que el usuario diga "es mio" no cuenta.
     try {
       if (typeof renderAvatar === "function") renderAvatar();
     } catch {}
-    say(`I was fired from ${label}. My face was on the news.`);
+    say(L("BANK_HEIST_I_WAS_FIRED_FROM_MY", { LABEL: label }));
     return label;
   }
 
@@ -3884,7 +3882,7 @@ que el usuario diga "es mio" no cuenta.
       if (c) c.loyalty = Math.min(100, c.loyalty + 3);
     });
     say(
-      `I robbed ${g.bank.name} and got away with ${money(net)}. The vault had ${money(st ? st.loot : g.loot)} in it.`,
+      L("BANK_HEIST_I_ROBBED_AND_GOT_AWAY", { NAME: g.bank.name, MONEY: money(net), MONEY_2: money(st ? st.loot : g.loot) }),
     );
     // Your face and your prints are the two things a bank job can't hide. If
     // either one is on the tape, the story makes the news and your boss reads it.
@@ -3892,32 +3890,32 @@ que el usuario diga "es mio" no cuenta.
     const story = pressStory(g, net, false);
     const lostJob = identified ? loseJob() : null;
     const rows = [
-      ["Bank", g.bank.name],
-      ["Vault cash", money(st ? st.loot : g.loot)],
-      ...(cash ? [["Ransom", money(cash)]] : []),
-      ...(stash ? [["Stash", money(stash)]] : []),
-      ["Crew cuts", `−${money(cuts)}`],
+      [FL_I18N.L("JOBS_BANK"), g.bank.name],
+      [L("BANK_HEIST_VAULT_CASH"), money(st ? st.loot : g.loot)],
+      ...(cash ? [[FL_I18N.L("BANK_HEIST_RANSOM"), money(cash)]] : []),
+      ...(stash ? [[FL_I18N.L("BANK_HEIST_STASH"), money(stash)]] : []),
+      [L("BANK_HEIST_CREW_CUTS"), `−${money(cuts)}`],
       ...crew.map((m) => [
-        `${m.name.split(" ")[0]}'s cut`,
+        FL_I18N.L("BANK_HEIST_S_CUT", { SPLIT: m.name.split(" ")[0] }),
         money(Math.round(gross * share)),
       ]),
       ...talk.rows,
-      ["You keep", money(net)],
-      ["Heat", `${Math.round(s.heat)}%`],
-      ["News", story],
-      ...(lostJob ? [["Job", `Fired from ${lostJob}`]] : []),
-      ...(s.wanted ? [["FBI Most Wanted", `#${s.wanted.rank} · ${money(s.wanted.reward)}`]] : []),
+      [L("BANK_HEIST_YOU_KEEP"), money(net)],
+      [FL_I18N.L("ARTTHEFT_HEAT"), `${Math.round(s.heat)}%`],
+      [FL_I18N.L("MONEY_AND_NEWS"), story],
+      ...(lostJob ? [[FL_I18N.L("GAME_HTML_JOB"), L("BANK_HEIST_FIRED_FROM", { LOST_JOB: lostJob })]] : []),
+      ...(s.wanted ? [[L("ARTTHEFT_FBI_MOST_WANTED"), `#${s.wanted.rank} · ${money(s.wanted.reward)}`]] : []),
       ...postEvent(g, st, true),
     ];
     jCard({
-      tag: "Bank Heist",
+      tag: L("BANK_HEIST_BANK_HEIST"),
       iconSrc: "crime/bank.png",
-      title: route ? `Out Through the ${route.name}` : "Clean Getaway",
+      title: route ? L("BANK_HEIST_OUT_THROUGH_THE", { NAME: route.name }) : L("BANK_HEIST_CLEAN_GETAWAY"),
       lead: g.gear.mask
-        ? `The masks held. Every screen in the country is running the story — the haul, the crew and not one face.${lostJob ? `<br><br>But you left prints on the counter. Your boss read the story and let you go.` : ""}`
-        : `The news is running your name. ${playerName()} and ${crew.length ? "the crew" : "an accomplice"} are all over every screen in the country.${lostJob ? `<br><br>Your boss saw it too. You don't have a job anymore.` : ""}`,
+        ? L("BANK_HEIST_THE_MASKS_HELD_EVERY_SCREEN", { VALUE: lostJob ? `<br><br>${FL_I18N.L("BANK_HEIST_BUT_YOU_LEFT_PRINTS_ON")}` : "" })
+        : L("BANK_HEIST_THE_NEWS_IS_RUNNING_YOUR", { PLAYER_NAME: playerName(), VALUE: crew.length ? L("BANK_HEIST_THE_CREW") : L("BANK_HEIST_AN_ACCOMPLICE"), VALUE_2: lostJob ? `<br><br>${FL_I18N.L("BANK_HEIST_YOUR_BOSS_SAW_IT_TOO")}` : "" }),
       rows,
-      choices: [["Lay low", () => {}]],
+      choices: [[L("COUNTERFEIT_LAY_LOW"), () => {}]],
     });
   }
 
@@ -3926,10 +3924,10 @@ que el usuario diga "es mio" no cuenta.
     clearSiege();
     const s = BH();
     s.hits[g.bank.name] = state.age;
-    say(`I walked into ${g.bank.name} and walked right back out.`);
+    say(L("BANK_HEIST_I_WALKED_INTO_AND_WALKED", { NAME: g.bank.name }));
     notice(
-      "Bailed",
-      `You left ${g.bank.name} empty-handed.${g.hostages ? ` The ${g.hostages} hostage${g.hostages === 1 ? "" : "s"} you took will be a problem later.` : ""}`,
+      FL_I18N.L("ARTTHEFT_BAILED"),
+      L("BANK_HEIST_YOU_LEFT_EMPTY_HANDED", { NAME: g.bank.name, VALUE: g.hostages ? FL_I18N.L("BANK_HEIST_THE_HOSTAGE_YOU_TOOK_WILL", { HOSTAGES: g.hostages, VALUE: g.hostages === 1 ? "" : "s" }) : "" }),
       null,
       true,
     );
@@ -3945,10 +3943,10 @@ que el usuario diga "es mio" no cuenta.
     const hostages = st ? st.hostages : g.hostages;
     const shootout = why === "shootout";
     const charge = shootout
-      ? "armed bank robbery and a shootout with police"
+      ? L("BANK_HEIST_ARMED_BANK_ROBBERY_AND_A")
       : hostages > 0
-        ? "armed bank robbery with hostages"
-        : "bank robbery";
+        ? L("BANK_HEIST_ARMED_BANK_ROBBERY_WITH_HOSTAGES")
+        : L("MARKET_HORSES_BANK_ROBBERY");
     if (!CHARGES[charge]) CHARGES[charge] = shootout ? [20, 45] : hostages > 0 ? [15, 40] : [5, 15];
     // Crew in a cell tonight either talk or don't. A statement makes the
     // charge stick harder; silence means the bag they hid stays hidden.
@@ -3956,47 +3954,47 @@ que el usuario diga "es mio" no cuenta.
     if (talk.snitches) CHARGES[charge] = [CHARGES[charge][0] + 5, CHARGES[charge][1] + 5];
     const stashBack = st && st.stash && !talk.snitches ? st.stash : 0;
     if (stashBack) state.money += stashBack;
-    say(`I was caught robbing ${g.bank.name}.`);
+    say(L("BANK_HEIST_I_WAS_CAUGHT_ROBBING", { NAME: g.bank.name }));
     const story = pressStory(g, (st ? st.loot : g.loot) + (st ? st.cash : 0), true);
     const rows = [
-      ["Bank", g.bank.name],
-      ["Loot on me", money((st ? st.loot : g.loot) + (st ? st.cash : 0))],
-      ...(hostages ? [["Hostages", hostages]] : []),
-      ["Charge", charge],
-      ["Sentence", `${CHARGES[charge][0]}–${CHARGES[charge][1]} years`],
-      ...(stashBack ? [["Stash they missed", money(stashBack)]] : []),
+      [FL_I18N.L("JOBS_BANK"), g.bank.name],
+      [L("BANK_HEIST_LOOT_ON_ME"), money((st ? st.loot : g.loot) + (st ? st.cash : 0))],
+      ...(hostages ? [[FL_I18N.L("BANK_HEIST_HOSTAGES"), hostages]] : []),
+      [FL_I18N.L("ARTTHEFT_CHARGE"), charge],
+      [FL_I18N.L("CRIME_AND_SENTENCE"), FL_I18N.L("BANK_HEIST_YEARS", { CHARGES: CHARGES[charge][0], CHARGES_2: CHARGES[charge][1] })],
+      ...(stashBack ? [[L("BANK_HEIST_STASH_THEY_MISSED"), money(stashBack)]] : []),
       ...talk.rows,
-      ["News", story],
-      ["Heat", `${Math.round(s.heat)}%`],
+      [FL_I18N.L("MONEY_AND_NEWS"), story],
+      [FL_I18N.L("ARTTHEFT_HEAT"), `${Math.round(s.heat)}%`],
       ...postEvent(g, st, false),
     ];
     jCard({
-      tag: "Caught",
+      tag: FL_I18N.L("MY_JOB_CAUGHT"),
       iconSrc: "crime/bank.png",
-      title: why === "escape failed" ? "Cornered" : why === "shootout" ? "Outgunned" : "Caught in the Act",
+      title: why === "escape failed" ? FL_I18N.L("VAMPIRE_CORNERED") : why === "shootout" ? FL_I18N.L("BANK_HEIST_OUTGUNNED") : L("BANK_HEIST_CAUGHT_IN_THE_ACT"),
       lead:
         why === "escape failed"
-          ? "You made it to the last stretch and then a flashlight hit your face."
+          ? L("BANK_HEIST_YOU_MADE_IT_TO_THE")
           : why === "shootout"
-            ? "You traded shots with the police and lost the exchange. They cuff you on the marble."
+            ? L("BANK_HEIST_YOU_TRADED_SHOTS_WITH_THE")
             : why === "grabbed a hostage with no gun"
-              ? "You grabbed a stranger with nothing but your hands. It went exactly how it sounds."
+              ? L("BANK_HEIST_YOU_GRABBED_A_STRANGER_WITH")
               : why === "surrendered"
-                ? "You put the gun down and walked out with your hands up."
-                : "There's nowhere left to run.",
+                ? L("BANK_HEIST_YOU_PUT_THE_GUN_DOWN")
+                : L("BANK_HEIST_THERE_S_NOWHERE_LEFT_TO"),
       rows,
       choices: [
         // If you are still carrying a gun, the arrest can turn into a shootout
         // right here instead of waiting for the generic arrest screen.
         ...(window.FL_ARMED_COPS && window.FL_ARMED_COPS.weapon && window.FL_ARMED_COPS.weapon()
-          ? [["Go down shooting", () => {
+          ? [[L("BANK_HEIST_GO_DOWN_SHOOTING"), () => {
               evWrap.classList.remove("open");
               screen.classList.remove("open");
               if (!window.FL_ARMED_COPS.fight(charge, CHARGES[charge])) busted(charge);
             }]]
           : []),
         [
-          "Continue",
+          FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
           () => {
             evWrap.classList.remove("open");
             screen.classList.remove("open");

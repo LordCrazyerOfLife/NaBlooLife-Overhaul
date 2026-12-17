@@ -58,10 +58,10 @@
     const nm = String(it.name || "jewelry").toLowerCase();
     if (worn(it)) {
       delete eq()[slot];
-      if (typeof say === "function") say(`I took off my ${nm}.`);
+      if (typeof say === "function") say(FL_I18N.L("JEWELRY_WEAR_I_TOOK_OFF_MY", { NM: nm }));
     } else {
       eq()[slot] = it.id;
-      if (typeof say === "function") say(`I put on my ${nm}.`);
+      if (typeof say === "function") say(FL_I18N.L("JEWELRY_WEAR_I_PUT_ON_MY", { NM: nm }));
     }
     refresh();
   }

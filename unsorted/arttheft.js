@@ -27,53 +27,53 @@
       Animal: [413, 420, 422],
     },
     f = [
-      "Moonlit",
-      "Golden",
-      "Silent",
-      "Crimson",
-      "Forgotten",
-      "Blue",
-      "Weeping",
-      "Midnight",
-      "Gilded",
-      "Burning",
-      "Distant",
-      "Sleeping",
-      "Wandering",
-      "Velvet",
-      "Shattered",
-      "Last",
+      FL_I18N.L("ARTTHEFT_MOONLIT"),
+      FL_I18N.L("JOBS_AND_GOLDEN"),
+      FL_I18N.L("FERTILITY_AND_SILENT"),
+      FL_I18N.L("FAMILY_TREE_CRIMSON"),
+      FL_I18N.L("LIFE_EVENTS_FORGOTTEN"),
+      FL_I18N.L("JOBS_AND_BLUE"),
+      FL_I18N.L("ARTTHEFT_WEEPING"),
+      FL_I18N.L("AVATAR_AND_MIDNIGHT"),
+      FL_I18N.L("ARTTHEFT_GILDED"),
+      FL_I18N.L("FERTILITY_AND_BURNING"),
+      FL_I18N.L("FERTILITY_AND_DISTANT"),
+      FL_I18N.L("FERTILITY_AND_SLEEPING"),
+      FL_I18N.L("FAMILY_TREE_WANDERING"),
+      FL_I18N.L("FAMILY_TREE_VELVET"),
+      FL_I18N.L("ARTTHEFT_SHATTERED"),
+      FL_I18N.L("FAMILY_TREE_LAST"),
     ],
     h = {
-      Landscape: ["Orchard", "Harbor", "Meadow", "Tide", "Valley", "Cathedral", "Lighthouse"],
-      Portrait: ["Duchess", "Dreamer", "Widow", "Fisherman", "Sailor", "Dancer", "Stranger"],
-      "Still Life": ["Pears", "Lanterns", "Lilies", "Feast", "Vase", "Candle"],
-      Abstract: ["Reverie", "Waltz", "Hour", "Echo", "Fracture", "Silence"],
-      Animal: ["Sparrow", "Stag", "Fox", "Hound", "Heron"],
+      Landscape: [FL_I18N.L("FAMILY_TREE_ORCHARD"), FL_I18N.L("AVATAR_AND_HARBOR"), FL_I18N.L("FERTILITY_AND_MEADOW"), FL_I18N.L("FAMILY_TREE_TIDE"), FL_I18N.L("FERTILITY_AND_VALLEY"), FL_I18N.L("ARTTHEFT_CATHEDRAL"), FL_I18N.L("FAMILY_TREE_LIGHTHOUSE")],
+      Portrait: [FL_I18N.L("SETUP_AND_DUCHESS"), FL_I18N.L("ARTTHEFT_DREAMER"), FL_I18N.L("FERTILITY_AND_WIDOW"), FL_I18N.L("JOBS_FISHERMAN"), FL_I18N.L("AVATAR_AND_SAILOR"), FL_I18N.L("JOBS_DANCER"), FL_I18N.L("FERTILITY_AND_STRANGER")],
+      "Still Life": [FL_I18N.L("FERTILITY_AND_PEARS"), FL_I18N.L("ARTTHEFT_LANTERNS"), FL_I18N.L("ARTTHEFT_LILIES"), FL_I18N.L("ARTTHEFT_FEAST"), FL_I18N.L("ARTTHEFT_VASE"), FL_I18N.L("ARTTHEFT_CANDLE")],
+      Abstract: [FL_I18N.L("ARTTHEFT_REVERIE"), FL_I18N.L("ARTTHEFT_WALTZ"), FL_I18N.L("ARTTHEFT_HOUR"), FL_I18N.L("ACCOUNT_MARKET_ECHO"), FL_I18N.L("ARTTHEFT_FRACTURE"), FL_I18N.L("ARTTHEFT_SILENCE")],
+      Animal: [FL_I18N.L("ARTTHEFT_SPARROW"), FL_I18N.L("FERTILITY_AND_STAG"), FL_I18N.L("FERTILITY_AND_FOX"), FL_I18N.L("ARTTHEFT_HOUND"), FL_I18N.L("ARTTHEFT_HERON")],
     },
     u = [
-      "Emilia Vale",
-      "Hugo Marchetti",
-      "Ines Doubrava",
-      "Aurelio Fenn",
-      "Clara Voss",
-      "Matthias Kreel",
-      "Lucien Beaumont",
-      "Sofia Arandel",
-      "Pieter van Hollis",
-      "Yuki Saraki",
-      "Odile Marchand",
-      "Teodor Lisk",
-      "Rosa Altamira",
-      "Felix Graumann",
-      "Anouk Devries",
-      "Giulia Sartori",
+      FL_I18N.L("ARTTHEFT_EMILIA_VALE"),
+      FL_I18N.L("ARTTHEFT_HUGO_MARCHETTI"),
+      FL_I18N.L("ARTTHEFT_INES_DOUBRAVA"),
+      FL_I18N.L("ARTTHEFT_AURELIO_FENN"),
+      FL_I18N.L("ARTTHEFT_CLARA_VOSS"),
+      FL_I18N.L("ARTTHEFT_MATTHIAS_KREEL"),
+      FL_I18N.L("ARTTHEFT_LUCIEN_BEAUMONT"),
+      FL_I18N.L("ARTTHEFT_SOFIA_ARANDEL"),
+      FL_I18N.L("ARTTHEFT_PIETER_VAN_HOLLIS"),
+      FL_I18N.L("ARTTHEFT_YUKI_SARAKI"),
+      FL_I18N.L("ARTTHEFT_ODILE_MARCHAND"),
+      FL_I18N.L("ARTTHEFT_TEODOR_LISK"),
+      FL_I18N.L("ARTTHEFT_ROSA_ALTAMIRA"),
+      FL_I18N.L("ARTTHEFT_FELIX_GRAUMANN"),
+      FL_I18N.L("ARTTHEFT_ANOUK_DEVRIES"),
+      FL_I18N.L("ARTTHEFT_GIULIA_SARTORI"),
     ],
     m = [
-      ["Legendary", 0.015, 15e6, 12e7],
-      ["Rare", 0.07, 1e6, 8e6],
-      ["Uncommon", 0.28, 15e4, 9e5],
-      ["Common", 1, 2e4, 15e4],
+      [FL_I18N.L("MUSICIAN_LEGENDARY"), 0.015, 15e6, 12e7],
+      [FL_I18N.L("BUSINESSES_AND_RARE"), 0.07, 1e6, 8e6],
+      [FL_I18N.L("ARTTHEFT_UNCOMMON"), 0.28, 15e4, 9e5],
+      [FL_I18N.L("ACCOUNT_SECURITY_COMMON"), 1, 2e4, 15e4],
     ],
     p = (e) => e && "Legendary" === e.rarity,
     y = '<img class="rt-sash" src="ui/sash-famous.png" alt="Famous">';
@@ -108,19 +108,19 @@
     $ = (e) => {
       const t = e.filter(w).length,
         a = e.length - t,
-        o = (e, t) => `${e} stolen ${t}${1 === e ? "" : "s"}`;
+        o = (e, t) => FL_I18N.L("ARTTHEFT_STOLEN", { E: e, T: t, VALUE: 1 === e ? "" : "s" });
       return [a ? o(a, "painting") : "", t ? o(t, "diamond") : ""].filter(Boolean).join(" and ");
     },
     k = [
-      "Round Brilliant",
-      "Princess Cut",
-      "Emerald Cut",
+      FL_I18N.L("ARTTHEFT_ROUND_BRILLIANT"),
+      FL_I18N.L("ARTTHEFT_PRINCESS_CUT"),
+      FL_I18N.L("ARTTHEFT_EMERALD_CUT"),
       "Pear-Shaped",
-      "Cushion Cut",
-      "Marquise",
-      "Oval",
+      FL_I18N.L("ARTTHEFT_CUSHION_CUT"),
+      FL_I18N.L("ARTTHEFT_MARQUISE"),
+      FL_I18N.L("ARTTHEFT_OVAL"),
       "Heart-Shaped",
-      "Asscher Cut",
+      FL_I18N.L("ARTTHEFT_ASSCHER_CUT"),
     ];
   function M(t) {
     const a = Math.max(1, Math.round(1.3 * Math.sqrt(t / 1e5))),
@@ -129,10 +129,10 @@
       id: ++e().uid,
       kind: "diamond",
       img: b,
-      title: `${a}-Carat ${o} Diamond`,
+      title: FL_I18N.L("ARTTHEFT_CARAT_DIAMOND", { A: a, O: o }),
       cut: o,
       carats: a,
-      rarity: t >= 5e7 ? "Legendary" : t >= 1e7 ? "Rare" : t >= 2e6 ? "Uncommon" : "Common",
+      rarity: t >= 5e7 ? FL_I18N.L("MUSICIAN_LEGENDARY") : t >= 1e7 ? FL_I18N.L("BUSINESSES_AND_RARE") : t >= 2e6 ? FL_I18N.L("ARTTHEFT_UNCOMMON") : FL_I18N.L("ACCOUNT_SECURITY_COMMON"),
       value: t,
     };
   }
@@ -169,35 +169,35 @@
         time: C[e].time,
         value: n.reduce((e, t) => e + t.value, 0),
       }),
-      l = Array.from({ length: T[2].ps }, (e, t) => g(2, t < rint(2, 3) ? "Legendary" : "Rare")),
+      l = Array.from({ length: T[2].ps }, (e, t) => g(2, t < rint(2, 3) ? FL_I18N.L("MUSICIAN_LEGENDARY") : FL_I18N.L("BUSINESSES_AND_RARE"))),
       r = n(
         2,
-        `The ${o()} Collection`,
+        FL_I18N.L("ARTTHEFT_THE_COLLECTION", { O: o() }),
         "jobev/museum-main-wing.png",
-        "A billionaire's private museum, packed with priceless pieces.",
+        FL_I18N.L("ARTTHEFT_A_BILLIONAIRE_S_PRIVATE_MUSEUM"),
         l,
       ),
-      i = Array.from({ length: T[1].ps }, () => g(1, chance(0.5) ? "Rare" : "Uncommon")),
+      i = Array.from({ length: T[1].ps }, () => g(1, chance(0.5) ? FL_I18N.L("BUSINESSES_AND_RARE") : FL_I18N.L("ARTTHEFT_UNCOMMON"))),
       s = r.value / 2 / i.reduce((e, t) => e + t.value, 0);
     i.forEach((e) => {
       (e.value = 1e3 * Math.round((e.value * s) / 1e3)),
         (e.rarity =
-          e.value >= localPrice(1e6) ? "Rare" : e.value >= localPrice(15e4) ? "Uncommon" : "Common");
+          e.value >= localPrice(1e6) ? FL_I18N.L("BUSINESSES_AND_RARE") : e.value >= localPrice(15e4) ? FL_I18N.L("ARTTHEFT_UNCOMMON") : FL_I18N.L("ACCOUNT_SECURITY_COMMON"));
     });
     const c = n(
         1,
-        `${a} Museum of Fine Art`,
+        FL_I18N.L("ARTTHEFT_MUSEUM_OF_FINE_ART", { A: a }),
         "jobev/museum-east-wing.png",
-        "A busy museum with whole wings full of old masters.",
+        FL_I18N.L("ARTTHEFT_A_BUSY_MUSEUM_WITH_WHOLE"),
         i,
       ),
       d = [
         n(
           0,
-          `The ${o()} Gallery`,
+          FL_I18N.L("ARTTHEFT_THE_GALLERY", { O: o() }),
           "jobev/secret-agent-art-gallery.png",
-          "A small private gallery tucked away in the arts district.",
-          Array.from({ length: T[0].ps }, () => g(0, chance(0.6) ? "Common" : "Uncommon")),
+          FL_I18N.L("ARTTHEFT_A_SMALL_PRIVATE_GALLERY_TUCKED"),
+          Array.from({ length: T[0].ps }, () => g(0, chance(0.6) ? FL_I18N.L("ACCOUNT_SECURITY_COMMON") : FL_I18N.L("ARTTHEFT_UNCOMMON"))),
         ),
         c,
         r,
@@ -205,57 +205,57 @@
     return (t.venues = { age: state.age, list: d }), d;
   }
   const A = [
-      "You imagine your name in tomorrow's headlines. Is a painting worth your freedom?",
-      "Your hands are shaking. You haven't even reached the parking lot yet.",
-      "A security guard waves at you on his smoke break. He looks like he has kids.",
-      "You remember your mother dragging you to this museum as a kid.",
-      'The getaway driver texts: "u sure about this?"',
-      'A street magician outside says "the eye sees everything." Creepy.',
-      'Your horoscope this morning said "avoid risky ventures."',
-      "You realize you never practiced rolling under a laser.",
-      'You see a poster for the museum\'s new "Security Upgrades" exhibit. Hmm.',
-      "A pigeon stares at you like it knows exactly what you're planning.",
+      FL_I18N.L("ARTTHEFT_YOU_IMAGINE_YOUR_NAME_IN"),
+      FL_I18N.L("ARTTHEFT_YOUR_HANDS_ARE_SHAKING_YOU"),
+      FL_I18N.L("ARTTHEFT_A_SECURITY_GUARD_WAVES_AT"),
+      FL_I18N.L("ARTTHEFT_YOU_REMEMBER_YOUR_MOTHER_DRAGGING"),
+      FL_I18N.L("ARTTHEFT_THE_GETAWAY_DRIVER_TEXTS_U"),
+      FL_I18N.L("ARTTHEFT_A_STREET_MAGICIAN_OUTSIDE_SAYS"),
+      FL_I18N.L("ARTTHEFT_YOUR_HOROSCOPE_THIS_MORNING_SAID"),
+      FL_I18N.L("ARTTHEFT_YOU_REALIZE_YOU_NEVER_PRACTICED"),
+      FL_I18N.L("ARTTHEFT_YOU_SEE_A_POSTER_FOR"),
+      FL_I18N.L("ARTTHEFT_A_PIGEON_STARES_AT_YOU"),
     ],
     I = [
-      "You spent a week pretending to sketch in the gallery, memorizing the guards' rounds.",
-      "You bought a museum membership just to learn the floor plan.",
-      "A janitor told you the lasers switch on in a pattern. You wrote it down.",
-      'You found the blueprints on a forum for "urban explorers."',
+      FL_I18N.L("ARTTHEFT_YOU_SPENT_A_WEEK_PRETENDING"),
+      FL_I18N.L("ARTTHEFT_YOU_BOUGHT_A_MUSEUM_MEMBERSHIP"),
+      FL_I18N.L("ARTTHEFT_A_JANITOR_TOLD_YOU_THE"),
+      FL_I18N.L("ARTTHEFT_YOU_FOUND_THE_BLUEPRINTS_ON"),
     ],
     j = [
-      'The news is calling it "the heist of the decade."',
-      "Police are baffled. The only clue is a single glove.",
-      "The museum director cried on live TV.",
-      "Online sleuths are already arguing about who did it.",
+      FL_I18N.L("ARTTHEFT_THE_NEWS_IS_CALLING_IT"),
+      FL_I18N.L("ARTTHEFT_POLICE_ARE_BAFFLED_THE_ONLY"),
+      FL_I18N.L("ARTTHEFT_THE_MUSEUM_DIRECTOR_CRIED_ON"),
+      FL_I18N.L("ARTTHEFT_ONLINE_SLEUTHS_ARE_ALREADY_ARGUING"),
     ],
     P = [
-      "You bought a postcard of the painting instead. Much cheaper.",
-      'You bought a tote bag that says "I ❤ Art." No felonies today.',
-      "You bought a tiny replica statue and felt weirdly proud.",
+      FL_I18N.L("ARTTHEFT_YOU_BOUGHT_A_POSTCARD_OF"),
+      FL_I18N.L("ARTTHEFT_YOU_BOUGHT_A_TOTE_BAG"),
+      FL_I18N.L("ARTTHEFT_YOU_BOUGHT_A_TINY_REPLICA"),
     ];
   function L() {
-    if (state.age < 18) return notice("Art Theft", "You're too young to pull off an art heist.", null, !0);
+    if (state.age < 18) return notice(FL_I18N.L("CRIME_AND_ART_THEFT"), FL_I18N.L("ARTTHEFT_YOU_RE_TOO_YOUNG_TO"), null, !0);
     const t = e();
     jCard({
-      tag: "Crime",
+      tag: FL_I18N.L("SETUP_AND_CRIME"),
       iconSrc: a,
-      title: "Art Theft",
+      title: FL_I18N.L("CRIME_AND_ART_THEFT"),
       close: !0,
-      lead: "A masterpiece. A life-changing choice.",
+      lead: FL_I18N.L("ARTTHEFT_A_MASTERPIECE_A_LIFE_CHANGING"),
       rows: [
-        ["Heists pulled", t.heists],
-        ["Paintings in your stash", t.stash.filter((e) => !w(e)).length],
-        ...(t.earned ? [["Earned on the black market", l(t.earned)]] : []),
-        ...(t.wanted ? [["FBI Most Wanted", `#${t.wanted.rank}`]] : []),
+        [FL_I18N.L("ARTTHEFT_HEISTS_PULLED"), t.heists],
+        [FL_I18N.L("ARTTHEFT_PAINTINGS_IN_YOUR_STASH"), t.stash.filter((e) => !w(e)).length],
+        ...(t.earned ? [[FL_I18N.L("ARTTHEFT_EARNED_ON_THE_BLACK_MARKET"), l(t.earned)]] : []),
+        ...(t.wanted ? [[FL_I18N.L("ARTTHEFT_FBI_MOST_WANTED"), `#${t.wanted.rank}`]] : []),
       ],
       bars: [
-        ["Crime Skill", c(), "#2fa03b"],
-        ["Notoriety", t.notoriety, r],
+        [FL_I18N.L("ARTTHEFT_CRIME_SKILL"), c(), "#2fa03b"],
+        [FL_I18N.L("CRIME_AND_NOTORIETY"), t.notoriety, r],
       ],
       choices: [
-        ["Case a museum", () => O()],
-        [`Your stolen art (${t.stash.filter((e) => !w(e)).length})`, () => Ye()],
-        ...(t.wanted ? [["Your wanted poster", () => Le(!1, L)]] : []),
+        [FL_I18N.L("ARTTHEFT_CASE_A_MUSEUM"), () => O()],
+        [FL_I18N.L("ARTTHEFT_YOUR_STOLEN_ART", { LENGTH: t.stash.filter((e) => !w(e)).length }), () => Ye()],
+        ...(t.wanted ? [[FL_I18N.L("ARTTHEFT_YOUR_WANTED_POSTER"), () => Le(!1, L)]] : []),
       ],
     });
   }
@@ -263,46 +263,49 @@
     const e = E().filter((e) => !e.robbed);
     if (!e.length)
       return notice(
-        "Art Theft",
-        "Every museum in town is on high alert after your heists. Try again next year.",
+        FL_I18N.L("CRIME_AND_ART_THEFT"),
+        FL_I18N.L("ARTTHEFT_EVERY_MUSEUM_IN_TOWN_IS"),
         L,
         !0,
       );
     jCard({
-      tag: "Art Theft",
+      tag: FL_I18N.L("CRIME_AND_ART_THEFT"),
       iconSrc: "jobev/Museum.png",
-      title: "Choose a Target",
+      title: FL_I18N.L("ARTTHEFT_CHOOSE_A_TARGET"),
       close: L,
-      lead: "Which collection catches your eye this year?",
+      lead: FL_I18N.L("ARTTHEFT_WHICH_COLLECTION_CATCHES_YOUR_EYE"),
       choices: e.map((e) => [e.name, () => B(e), C[e.sec].col]),
     });
   }
   function B(a) {
     const o = a.ps.slice().sort((e, t) => t.value - e.value)[0];
     jCard({
-      tag: "Art Theft",
+      tag: FL_I18N.L("CRIME_AND_ART_THEFT"),
       iconSrc: a.img,
-      title: "Risk Overview",
+      title: FL_I18N.L("ARTTHEFT_RISK_OVERVIEW"),
       close: () => O(),
       lead: `${a.name}<br><br>${a.blurb}<br><br><i>${any(I)}</i>`,
       rows: [
-        ["Paintings on display", a.ps.length],
-        ["Estimated haul", l(a.value)],
-        ["Star piece", `"${o.title}" (${o.rarity})`],
-        ["Time inside", a.time ? `${a.time} seconds` : "No time limit"],
-        ["Potential consequence", "Criminal charges"],
+        [FL_I18N.L("ARTTHEFT_PAINTINGS_ON_DISPLAY"), a.ps.length],
+        [FL_I18N.L("ARTTHEFT_ESTIMATED_HAUL"), l(a.value)],
+        [FL_I18N.L("ARTTHEFT_STAR_PIECE"), `"${o.title}" (${o.rarity})`],
+        [FL_I18N.L("ARTTHEFT_TIME_INSIDE"), a.time ? FL_I18N.L("ARTTHEFT_SECONDS", { TIME: a.time }) : FL_I18N.L("ARTTHEFT_NO_TIME_LIMIT")],
+        [FL_I18N.L("ARTTHEFT_POTENTIAL_CONSEQUENCE"), FL_I18N.L("ARTTHEFT_CRIMINAL_CHARGES")],
       ],
       bars: [
-        ["Crime Skill", c(), "#2fa03b"],
-        ["Notoriety", e().notoriety, r],
+        [FL_I18N.L("ARTTHEFT_CRIME_SKILL"), c(), "#2fa03b"],
+        [FL_I18N.L("CRIME_AND_NOTORIETY"), e().notoriety, r],
       ],
       choices: [
         [
-          "See the collection",
+          FL_I18N.L("ARTTHEFT_SEE_THE_COLLECTION"),
           () =>
             (function (e) {
               ev.classList.remove("death18"),
-                (ev.innerHTML = `<div class="jcw at"><div class="jm-x" id="atX" style="left:-14px;top:-14px">${X_RED}</div><div class="jm-tag" style="margin-top:12px">Art Theft</div>\n      <h4><img src="art/ui-palette.png" alt=""><span>The Collection</span></h4><div class="lead">${e.name}</div>\n      <div class="at-grid">${e.ps.map((e) => `<div class="at-card"><i class="at-frame"><img src="${t(e.sprite)}" alt=""></i><b>${e.title}</b><span>${e.artist}, ${e.year}</span>\n        <em class="at-r at-${e.rarity.toLowerCase()}">${e.rarity}</em><span class="at-v">${l(e.value)}</span></div>`).join("")}</div>\n      <button class="jm-apply ev-btn" id="atGo">Back</button></div>`),
+                (ev.innerHTML = `<div class="jcw at"><div class="jm-x" id="atX" style="left:-14px;top:-14px">${X_RED}</div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("CRIME_AND_ART_THEFT")}</div>
+      <h4><img src="art/ui-palette.png" alt=""><span>${FL_I18N.L("ARTTHEFT_THE_COLLECTION_2")}</span></h4><div class="lead">${e.name}</div>
+      <div class="at-grid">${e.ps.map((e) => `<div class="at-card"><i class="at-frame"><img src="${t(e.sprite)}" alt=""></i><b>${e.title}</b><span>${e.artist}, ${e.year}</span>\n        <em class="at-r at-${e.rarity.toLowerCase()}">${e.rarity}</em><span class="at-v">${l(e.value)}</span></div>`).join("")}</div>
+      <button class="jm-apply ev-btn" id="atGo">${FL_I18N.L("WAR_AND_BACK")}</button></div>`),
                 (ev.style.overflow = "visible");
               const a = () => {
                 evWrap.classList.remove("open"), (ev.style.overflow = "");
@@ -322,20 +325,20 @@
             })(a),
         ],
         [
-          "Break in tonight",
+          FL_I18N.L("ARTTHEFT_BREAK_IN_TONIGHT"),
           () =>
             chance(0.55)
               ? (function (e) {
                   jCard({
-                    tag: "Art Theft",
+                    tag: FL_I18N.L("CRIME_AND_ART_THEFT"),
                     iconSrc: "emoji/1f914.png",
-                    title: "A Second Thought",
+                    title: FL_I18N.L("ARTTHEFT_A_SECOND_THOUGHT"),
                     lead: any(A),
                     choices: [
-                      ["Take the risk", () => Ae(e)],
-                      ["Walk away", () => W(e)],
+                      [FL_I18N.L("ARTTHEFT_TAKE_THE_RISK"), () => Ae(e)],
+                      [FL_I18N.L("MILEV_GREENBERETS_WALK_AWAY"), () => W(e)],
                       [
-                        "Visit the gift shop instead",
+                        FL_I18N.L("ARTTHEFT_VISIT_THE_GIFT_SHOP_INSTEAD"),
                         () => {
                           const e = localPrice(rint(8, 40));
                           (state.money = Math.max(0, state.money - e)),
@@ -343,7 +346,7 @@
                             renderStats();
                           const t = any(P);
                           say(t.replace(/^You /, "I ")),
-                            notice("Gift Shop", `${t}<br><br>It cost ${l(e)}.`, null, !0);
+                            notice(FL_I18N.L("ARTTHEFT_GIFT_SHOP"), `${t}<br><br>${FL_I18N.L("ARTTHEFT_IT_COST", { L: l(e) })}`, null, !0);
                         },
                       ],
                     ],
@@ -351,24 +354,24 @@
                 })(a)
               : Ae(a),
         ],
-        ["Walk away", () => W(a)],
+        [FL_I18N.L("MILEV_GREENBERETS_WALK_AWAY"), () => W(a)],
       ],
     });
   }
   function W(e) {
     fx({ Happiness: +rint(1, 4) }, ""),
-      say(`I thought about robbing ${e.name}, but I left the art where it belonged.`),
+      say(FL_I18N.L("ARTTHEFT_I_THOUGHT_ABOUT_ROBBING_BUT", { NAME: e.name })),
       jCard({
-        tag: "Art Theft",
+        tag: FL_I18N.L("CRIME_AND_ART_THEFT"),
         iconSrc: "emoji/1f9d1.png",
-        title: "A Change of Heart",
-        lead: "You left the art where it belonged and went home.",
+        title: FL_I18N.L("ARTTHEFT_A_CHANGE_OF_HEART"),
+        lead: FL_I18N.L("ARTTHEFT_YOU_LEFT_THE_ART_WHERE"),
         rows: [
-          ["Artwork taken", "None"],
-          ["Money lost", l(0)],
-          ["Freedom", "Priceless"],
+          [FL_I18N.L("ARTTHEFT_ARTWORK_TAKEN"), FL_I18N.L("JOBS_NONE")],
+          [FL_I18N.L("ARTTHEFT_MONEY_LOST"), l(0)],
+          [FL_I18N.L("ARTTHEFT_FREEDOM"), FL_I18N.L("ARTTHEFT_PRICELESS")],
         ],
-        bars: [["Happiness", state.stats.Happiness]],
+        bars: [[FL_I18N.L("LIFE_EVENTS_HAPPINESS"), state.stats.Happiness]],
         ok: () => {},
       });
   }
@@ -389,17 +392,17 @@
       [5, 2],
     ],
     z = [
-      "Main Hall",
-      "East Wing",
-      "West Wing",
-      "North Gallery",
-      "Sculpture Hall",
-      "Portrait Gallery",
-      "Modern Wing",
-      "The Vault",
-      "Restoration Lab",
-      "Renaissance Room",
-      "Archive",
+      FL_I18N.L("ARTTHEFT_MAIN_HALL"),
+      FL_I18N.L("ARTTHEFT_EAST_WING"),
+      FL_I18N.L("ARTTHEFT_WEST_WING"),
+      FL_I18N.L("ARTTHEFT_NORTH_GALLERY"),
+      FL_I18N.L("ARTTHEFT_SCULPTURE_HALL"),
+      FL_I18N.L("ARTTHEFT_PORTRAIT_GALLERY"),
+      FL_I18N.L("ARTTHEFT_MODERN_WING"),
+      FL_I18N.L("ARTTHEFT_THE_VAULT"),
+      FL_I18N.L("ARTTHEFT_RESTORATION_LAB"),
+      FL_I18N.L("ARTTHEFT_RENAISSANCE_ROOM"),
+      FL_I18N.L("ARTTHEFT_ARCHIVE"),
     ];
   function J(e) {
     const t = [2, 3, 5, 6].sort(() => Math.random() - 0.5),
@@ -489,7 +492,7 @@
     const l = z.slice().sort(() => Math.random() - 0.5);
     n.forEach((e, o) => {
       (e.id = a(e.c, e.r)),
-        (e.name = e.lobby ? "Lobby" : l[o]),
+        (e.name = e.lobby ? FL_I18N.L("ARTTHEFT_LOBBY") : l[o]),
         (e.pillars = e.lobby ? [] : U.filter(() => chance(0.3))),
         (e.ps = []),
         (e.lasers = J(e.lobby ? 1 : rint(...t.lasers))),
@@ -576,16 +579,16 @@
     );
   }
   const oe = [
-      "Showroom",
-      "Bridal Suite",
-      "Watch Gallery",
-      "Appraisal Room",
-      "Security Office",
-      "Workshop",
-      "Manager's Office",
-      "Stock Room",
-      "Diamond Lounge",
-      "Back Office",
+      FL_I18N.L("ARTTHEFT_SHOWROOM"),
+      FL_I18N.L("ARTTHEFT_BRIDAL_SUITE"),
+      FL_I18N.L("ARTTHEFT_WATCH_GALLERY"),
+      FL_I18N.L("ARTTHEFT_APPRAISAL_ROOM"),
+      FL_I18N.L("ARTTHEFT_SECURITY_OFFICE"),
+      FL_I18N.L("BUSINESSES_AND_WORKSHOP"),
+      FL_I18N.L("ARTTHEFT_MANAGER_S_OFFICE"),
+      FL_I18N.L("ARTTHEFT_STOCK_ROOM"),
+      FL_I18N.L("ARTTHEFT_DIAMOND_LOUNGE"),
+      FL_I18N.L("ARTTHEFT_BACK_OFFICE"),
     ],
     ne = "prison/officer-m.png",
     le = 4.6 * G,
@@ -646,7 +649,7 @@
       .filter((e) => e !== c && e !== l && Object.keys(D).some((t) => !e.doors[t]))
       .sort((e, t) => d[t.id] - d[e.id])[0];
     o.forEach((e, t) => {
-      (e.name = e === l ? "Teller Office" : e === c ? "Vault Room" : n[t]),
+      (e.name = e === l ? FL_I18N.L("ARTTHEFT_TELLER_OFFICE") : e === c ? FL_I18N.L("ARTTHEFT_VAULT_ROOM") : n[t]),
         (e.ps = []),
         (e.cams = []),
         (e.guards = []),
@@ -767,7 +770,7 @@
         kind: "lobby",
         lobby: !0,
         public: !0,
-        name: "Bank Lobby",
+        name: FL_I18N.L("ARTTHEFT_BANK_LOBBY"),
         doors: { up: l.id, left: "restroom" },
         pillars: [],
         guards: [],
@@ -797,7 +800,7 @@
       id: "restroom",
       kind: "restroom",
       public: !0,
-      name: "Restroom",
+      name: FL_I18N.L("ARTTHEFT_RESTROOM"),
       doors: { right: "lobby" },
       pillars: [],
       cams: [],
@@ -886,7 +889,7 @@
     const I = {
       id: "vents",
       kind: "vents",
-      name: "Air Ducts",
+      name: FL_I18N.L("ARTTHEFT_AIR_DUCTS"),
       doors: {},
       pillars: [],
       cams: [],
@@ -910,16 +913,16 @@
     let c = Math.abs(Math.atan2(i - l, r - n) - Q(e, o)) % (2 * Math.PI);
     return c > Math.PI && (c = 2 * Math.PI - c), c <= ee + Math.atan((0.35 * G) / Math.max(s, 1));
   }
-  const pe = ["East Hallway", "West Hallway", "Staff Corridor", "Office Hallway", "Back Hallway"],
+  const pe = [FL_I18N.L("ARTTHEFT_EAST_HALLWAY"), FL_I18N.L("ARTTHEFT_WEST_HALLWAY"), FL_I18N.L("ARTTHEFT_STAFF_CORRIDOR"), FL_I18N.L("ARTTHEFT_OFFICE_HALLWAY"), FL_I18N.L("ARTTHEFT_BACK_HALLWAY")],
     ye = [
-      "Accounts Office",
-      "HR Office",
-      "Supply Closet",
-      "Records Office",
-      "Copy Room",
-      "Break Room",
-      "Payroll Office",
-      "IT Office",
+      FL_I18N.L("ARTTHEFT_ACCOUNTS_OFFICE"),
+      FL_I18N.L("ARTTHEFT_HR_OFFICE"),
+      FL_I18N.L("ARTTHEFT_SUPPLY_CLOSET"),
+      FL_I18N.L("ARTTHEFT_RECORDS_OFFICE"),
+      FL_I18N.L("ARTTHEFT_COPY_ROOM"),
+      FL_I18N.L("ARTTHEFT_BREAK_ROOM"),
+      FL_I18N.L("ARTTHEFT_PAYROLL_OFFICE"),
+      FL_I18N.L("ARTTHEFT_IT_OFFICE"),
     ];
   let ge = 0;
   const be = {},
@@ -1096,9 +1099,9 @@
       R = 0,
       C = 0,
       E = r
-        ? "Act natural. Slip into the restroom on the left."
-        : (d ? "No clock here, so take your time." : `Grab what you can in ${c} seconds.`) +
-          " Sneak behind walls and stay out of the cameras and guards!",
+        ? FL_I18N.L("ARTTHEFT_ACT_NATURAL_SLIP_INTO_THE")
+        : (d ? FL_I18N.L("ARTTHEFT_NO_CLOCK_HERE_SO_TAKE") : FL_I18N.L("ARTTHEFT_GRAB_WHAT_YOU_CAN_IN", { C: c })) +
+          FL_I18N.L("ARTTHEFT_SNEAK_BEHIND_WALLS_AND_STAY"),
       A = !1,
       I = 0,
       j = 3,
@@ -1198,7 +1201,14 @@
       Ye = new Set([m.id]),
       Fe = [];
     ev.classList.remove("death18"),
-      (ev.innerHTML = `<div class="jcw at-heist"><div class="jm-tag" style="margin-top:12px">${r ? "Jewel Heist" : "Art Theft"}</div>\n      <div class="at-hud"><b id="atTime">${r || d ? "" : c + "s"}</b><span id="atRoom"></span><span id="atGot"></span></div>\n      <div class="at-play"><canvas class="at-board" width="${H * G}" height="${H * G}"></canvas></div>\n      <div class="at-msg" id="atMsg"></div>\n      <div class="esc-pad" style="background-image:url(prison/esc/${phoneEl.classList.contains("dark") ? "pad-dm" : "pad"}.png)">\n        <img data-d="up" src="prison/esc/btn-up.png" alt="Up"><img data-d="left" src="prison/esc/btn-left.png" alt="Left">\n        <img data-d="right" src="prison/esc/btn-right.png" alt="Right"><img data-d="down" src="prison/esc/btn-down.png" alt="Down"></div>\n      <div class="esc-give" id="atAbort">Abort the heist</div></div>`),
+      (ev.innerHTML = `<div class="jcw at-heist"><div class="jm-tag" style="margin-top:12px">${r ? FL_I18N.L("CRIME_AND_JEWEL_HEIST") : FL_I18N.L("CRIME_AND_ART_THEFT")}</div>
+      <div class="at-hud"><b id="atTime">${r || d ? "" : c + "s"}</b><span id="atRoom"></span><span id="atGot"></span></div>
+      <div class="at-play"><canvas class="at-board" width="${H * G}" height="${H * G}"></canvas></div>
+      <div class="at-msg" id="atMsg"></div>
+      <div class="esc-pad" style="background-image:url(prison/esc/${phoneEl.classList.contains("dark") ? "pad-dm" : "pad"}.png)">
+        <img data-d="up" src="prison/esc/btn-up.png" alt="Up"><img data-d="left" src="prison/esc/btn-left.png" alt="Left">
+        <img data-d="right" src="prison/esc/btn-right.png" alt="Right"><img data-d="down" src="prison/esc/btn-down.png" alt="Down"></div>
+      <div class="esc-give" id="atAbort">${FL_I18N.L("ARTTHEFT_ABORT_THE_HEIST")}</div></div>`),
       (ev.style.overflow = "");
     const De = ev.querySelector(".at-board"),
       Ne = De.getContext("2d"),
@@ -1378,19 +1388,19 @@
           S
             ? void (Fe.length < f.cops + 1 && o(1, 2))
             : ((S = !0),
-              st("Cops"),
+              st(FL_I18N.L("ACCOUNT_SECURITY_COPS")),
               xe(),
               Ce(),
               we(),
               o(f.cops, 4),
               Ge(y.x * G + G / 2, y.y * G + G / 2, 26, ["#ff2a2a", "#ff7b7b", "#ffffff"], 9),
               void (E =
-                (t && t.guard ? "A guard saw you! " : a ? "A camera spotted you! " : "") +
-                "The police are on their way and they're coming in!"))
+                (t && t.guard ? FL_I18N.L("ARTTHEFT_A_GUARD_SAW_YOU") : a ? FL_I18N.L("ARTTHEFT_A_CAMERA_SPOTTED_YOU") : "") +
+                FL_I18N.L("ARTTHEFT_THE_POLICE_ARE_ON_THEIR")))
         );
       if (S) return (je = 4), void (Fe.length < f.cops + 2 && o(1, 0.8));
       (S = !0),
-        st("Cops"),
+        st(FL_I18N.L("ACCOUNT_SECURITY_COPS")),
         xe(),
         Ce(),
         we(),
@@ -1400,7 +1410,7 @@
       const n = h.list.find((e) => e.exit),
         l = chance(0.7);
       l && Fe.push({ room: n.id, x: V[n.exit][0], y: V[n.exit][1], wait: Qe() + 1.8 }),
-        (E = `${a ? "A camera spotted you! " : ""}ALARM! ${l ? "Police are coming in the front AND the back exit. Dodge them!" : "Police are storming the front door. Find another way out!"}`);
+        (E = FL_I18N.L("ARTTHEFT_ALARM", { L: a ? FL_I18N.L("ARTTHEFT_A_CAMERA_SPOTTED_YOU") : "", L_2: l ? FL_I18N.L("ARTTHEFT_POLICE_ARE_COMING_IN_THE") : FL_I18N.L("ARTTHEFT_POLICE_ARE_STORMING_THE_FRONT") }));
     }
     function mt(e, t, a) {
       (m = h.rooms[e]),
@@ -1413,11 +1423,11 @@
         dt("door-open.mp3", 0.45),
         (E =
           m.exit && !r
-            ? "There's a back exit in here!"
+            ? FL_I18N.L("ARTTHEFT_THERE_S_A_BACK_EXIT")
             : m.vault && !O
-              ? "The vault! Stand in front of it to drill it open."
+              ? FL_I18N.L("ARTTHEFT_THE_VAULT_STAND_IN_FRONT")
               : "restroom" === m.kind
-                ? "Lock yourself in a stall."
+                ? FL_I18N.L("ARTTHEFT_LOCK_YOURSELF_IN_A_STALL")
                 : "");
     }
     let pt = [],
@@ -1432,7 +1442,7 @@
       if (n) return n.office ? mt(n.to, "down") : mt(n.to, N[n.side]);
       if (o)
         return r && m.lobby && "up" === o && !K
-          ? ((E = "STAFF ONLY. The door is locked. Try the restroom..."), void (je = 2))
+          ? ((E = FL_I18N.L("ARTTHEFT_STAFF_ONLY_THE_DOOR_IS")), void (je = 2))
           : m.doors[o]
             ? (st(M++ % 2 ? "Footstep2" : "Footstep1"),
               "office" === m.kind ? mt(m.doors[o], null, m.back) : mt(m.doors[o], N[o]))
@@ -1441,7 +1451,7 @@
               : r
                 ? Ht(m.lobby && S ? "outside" : u.length ? "escaped" : "empty")
                 : m.lobby && "down" === o && S
-                  ? void (E = "The police are coming through the front! Find the back exit!")
+                  ? void (E = FL_I18N.L("ARTTHEFT_THE_POLICE_ARE_COMING_THROUGH"))
                   : !A && Fe.some((e) => e.room === m.id && e.x === t && e.y === a)
                     ? Ht("caught")
                     : Ht(u.length ? "escaped" : "empty");
@@ -1471,16 +1481,16 @@
               dt("drop-thud.mp3"),
               (je = 7),
               (E = m.vault
-                ? "The vault! Stand in front of it to drill it open."
-                : "You dropped out of the ceiling. Find the vault room without being seen.");
+                ? FL_I18N.L("ARTTHEFT_THE_VAULT_STAND_IN_FRONT")
+                : FL_I18N.L("ARTTHEFT_YOU_DROPPED_OUT_OF_THE"));
           })(e);
         const o = Object.keys(m.grates).find((e) => {
           const [o, n] = e.split(",").map(Number);
           return Math.abs(o - t) + Math.abs(n - a) === 1;
         });
         E = o
-          ? `Light below... a grate over the ${h.rooms[m.grates[o]].name}.`
-          : "Crawl through the ducts and find a grate to drop through.";
+          ? FL_I18N.L("ARTTHEFT_LIGHT_BELOW_A_GRATE_OVER", { NAME: h.rooms[m.grates[o]].name })
+          : FL_I18N.L("ARTTHEFT_CRAWL_THROUGH_THE_DUCTS_AND");
       }
       if ("restroom" === m.kind) {
         const e = m.stalls.find(([e]) => e === t && (1 === a || 2 === a));
@@ -1491,7 +1501,7 @@
             return (
               (m.opened[a] = !1),
               (y = { x: t, y: 3 }),
-              void (E = "Occupied! They didn't notice you. Try another stall.")
+              void (E = FL_I18N.L("ARTTHEFT_OCCUPIED_THEY_DIDN_T_NOTICE"))
             );
           if (o && m.occ[a])
             return (
@@ -1501,7 +1511,7 @@
               dt(i.female ? "scream-f.mp3" : "scream-m.mp3", 1),
               (je = 9),
               (k = 0.45),
-              (E = "Someone is in there! They're screaming for security!"),
+              (E = FL_I18N.L("ARTTHEFT_SOMEONE_IS_IN_THERE_THEY")),
               (pt = [0, 1].map((e) => ({ x: V.right[0], y: V.right[1], next: Qe() + 0.4 + 0.3 * e }))),
               void (Qe() > C && (setTimeout(() => st("StopMan"), 500), (C = Qe() + 3)))
             );
@@ -1509,7 +1519,7 @@
             dt("stall-door.mp3"),
             Me && setTimeout(() => Me.latch(), 600),
             (je = Math.max(je, 2)),
-            (E = "You locked the stall. Drilling through the ceiling vent...");
+            (E = FL_I18N.L("ARTTHEFT_YOU_LOCKED_THE_STALL_DRILLING"));
         } else e || (me = null);
       }
       var i;
@@ -1517,7 +1527,7 @@
       if (
         (s || Ge(y.x * G + G / 2, y.y * G + G - 8, 3, ["rgba(120,100,80,.6)", "rgba(160,140,120,.5)"], 2), s)
       ) {
-        (s.taken = !0), u.push(s.p), chaChing(), (E = `You grabbed "${s.p.title}" (${l(s.p.value)})!`);
+        (s.taken = !0), u.push(s.p), chaChing(), (E = FL_I18N.L("ARTTHEFT_YOU_GRABBED", { TITLE: s.p.title, L: l(s.p.value) }));
         const e = t * G + G / 2,
           o = a * G + G / 2,
           n = p(s.p);
@@ -2496,12 +2506,12 @@
             (function () {
               if (r) {
                 if (!S) {
-                  (S = !0), st("Cops"), xe(), Ce(), we(), (je = 8), (k = 0.5);
+                  (S = !0), st(FL_I18N.L("ACCOUNT_SECURITY_COPS")), xe(), Ce(), we(), (je = 8), (k = 0.5);
                   for (let e = f.cops; e > 0; e--)
                     Fe.push({ room: h.lobby.id, x: V.down[0], y: V.down[1], wait: Qe() + 2 + 0.4 * e });
                 }
-                W || (W = Qe()), (E = "TEST: alarm on, police coming in, gas flooding the store.");
-              } else ut(), (E = "TEST: alarm on, police coming in.");
+                W || (W = Qe()), (E = FL_I18N.L("ARTTHEFT_TEST_ALARM_ON_POLICE_COMING"));
+              } else ut(), (E = FL_I18N.L("ARTTHEFT_TEST_ALARM_ON_POLICE_COMING_2"));
             })())
           )
         );
@@ -2520,8 +2530,8 @@
               e.hunt = !1;
             }),
             (E = A
-              ? "GHOST MODE: security can't see or catch you (the gas can still hurt you)."
-              : "Ghost mode off."))
+              ? FL_I18N.L("ARTTHEFT_GHOST_MODE_SECURITY_CAN_T")
+              : FL_I18N.L("ARTTHEFT_GHOST_MODE_OFF")))
           )
         );
       }
@@ -2551,7 +2561,7 @@
           gt(Math.abs(t) > Math.abs(a) ? (t > 0 ? "right" : "left") : a > 0 ? "down" : "up");
       }),
       (document.getElementById("atAbort").onclick = () =>
-        iosConfirm("Abort", "Drop everything and run for it?", () =>
+        iosConfirm(FL_I18N.L("MILEV_RANGERS_ABORT"), FL_I18N.L("ARTTHEFT_DROP_EVERYTHING_AND_RUN_FOR"), () =>
           Ht((S || u.length) && chance(0.5) ? "caught" : "fled"),
         ));
     const It = (function () {
@@ -2599,7 +2609,7 @@
                     r: -1,
                     inner: !0,
                     kind: "inner",
-                    name: "The Vault",
+                    name: FL_I18N.L("ARTTHEFT_THE_VAULT"),
                     doors: { [l]: m.id },
                     pillars: [],
                     cams: [],
@@ -2617,9 +2627,9 @@
                   Ot.off(),
                   (Ot = Te(de + fe)),
                   S
-                    ? (E = "The vault is open! Grab the diamonds and get out before the police get here!")
+                    ? (E = FL_I18N.L("ARTTHEFT_THE_VAULT_IS_OPEN_GRAB"))
                     : ((W = e + de),
-                      (E = `The vault is open! Security gas floods the building in ${de} seconds. Grab what you can!`));
+                      (E = FL_I18N.L("ARTTHEFT_THE_VAULT_IS_OPEN_SECURITY", { DE: de })));
               })(e));
         const a = "restroom" === m.kind && !!me;
         a &&
@@ -2634,7 +2644,7 @@
             (He.length = 0),
             Ye.add("vents"),
             Pt.set(m),
-            (E = "You're in the air ducts. Crawl to a grate and drop into the back rooms."))),
+            (E = FL_I18N.L("ARTTHEFT_YOU_RE_IN_THE_AIR")))),
           Me.drill(B || a ? 0.2 : 0),
           m.cams.forEach((e) => {
             if (!e.track) return;
@@ -2645,7 +2655,7 @@
           S &&
             W &&
             e < W &&
-            ((W = 0), (E = "You were spotted! The gas is off, but the police are on their way!")),
+            ((W = 0), (E = FL_I18N.L("ARTTHEFT_YOU_WERE_SPOTTED_THE_GAS"))),
           W &&
             e >= W &&
             (U ||
@@ -2654,7 +2664,7 @@
               (k = 0.4),
               xe(),
               Ce(),
-              (E = `Security gas! Everyone else got out. You have about ${fe - 1} seconds!`),
+              (E = FL_I18N.L("ARTTHEFT_SECURITY_GAS_EVERYONE_ELSE_GOT", { VALUE: fe - 1 })),
               Object.values(h.rooms).forEach((e) => {
                 (e.guards = []), e.worker && (e.worker = null), e.npcs && (e.npcs = []);
               }),
@@ -2767,7 +2777,7 @@
             .slice(0, 2)
             .forEach(bt),
           ut({ worker: !0 }),
-          (E = "A worker saw you and screamed! The guards are coming!");
+          (E = FL_I18N.L("ARTTHEFT_A_WORKER_SAW_YOU_AND"));
       }
       if (e > R && it(y.x, y.y, e)) (R = e + 0.9), ut();
       else if (S) {
@@ -2819,7 +2829,7 @@
         a &&
           ((k = 0.8),
           (je = 8),
-          st("Cops"),
+          st(FL_I18N.L("ACCOUNT_SECURITY_COPS")),
           Ge(y.x * G + G / 2, y.y * G + G / 2, 40, ["#ff2a2a", "#ff7b7b", "#ffffff"], 11)),
         l)
       ) {
@@ -2845,32 +2855,32 @@
           outside: () => Oe(n, u, "outside"),
           smoke: () =>
             (function (e) {
-              say(`I collapsed in the security gas inside ${e.name}.`),
-                die("smoke inhalation during a jewel heist");
+              say(FL_I18N.L("ARTTHEFT_I_COLLAPSED_IN_THE_SECURITY", { NAME: e.name })),
+                die(FL_I18N.L("ARTTHEFT_SMOKE_INHALATION_DURING_A_JEWEL"));
             })(n),
           privacy: () =>
             (function (e) {
               say(
-                `I barged into an occupied bathroom stall at ${e.name}. Security threw me out and called the police.`,
+                FL_I18N.L("ARTTHEFT_I_BARGED_INTO_AN_OCCUPIED", { NAME: e.name }),
               ),
                 Ke(e.name),
-                say(`${e.name} banned me for life.`),
+                say(FL_I18N.L("ARTTHEFT_BANNED_ME_FOR_LIFE", { NAME: e.name })),
                 jCard({
-                  tag: "Jewel Heist",
+                  tag: FL_I18N.L("CRIME_AND_JEWEL_HEIST"),
                   iconSrc: o,
-                  title: "Kicked Out!",
-                  lead: `You yanked open a bathroom stall at ${e.name}, and someone was in there. They screamed the place down, security dragged you out by your collar, and the police were waiting outside.<br><br>You're being charged with privacy violations, and ${e.name} has banned you for life.`,
+                  title: FL_I18N.L("ARTTHEFT_KICKED_OUT"),
+                  lead: `${FL_I18N.L("ARTTHEFT_YOU_YANKED_OPEN_A_BATHROOM", { NAME: e.name })}<br><br>${FL_I18N.L("ARTTHEFT_YOU_RE_BEING_CHARGED_WITH", { NAME: e.name })}`,
                   rows: [
-                    ["Diamonds stolen", "None"],
-                    ["Charge", "Privacy violations"],
-                    ["Banned from", e.name],
-                    ["Case status", "Going to court"],
+                    [FL_I18N.L("ARTTHEFT_DIAMONDS_STOLEN"), FL_I18N.L("JOBS_NONE")],
+                    [FL_I18N.L("ARTTHEFT_CHARGE"), FL_I18N.L("ARTTHEFT_PRIVACY_VIOLATIONS")],
+                    [FL_I18N.L("ARTTHEFT_BANNED_FROM"), e.name],
+                    [FL_I18N.L("ARTTHEFT_CASE_STATUS"), FL_I18N.L("ARTTHEFT_GOING_TO_COURT")],
                   ],
                   choices: [
                     [
-                      "Continue",
+                      FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
                       () => {
-                        screen.classList.remove("open"), busted("privacy violations");
+                        screen.classList.remove("open"), busted(FL_I18N.L("ARTTHEFT_PRIVACY_VIOLATIONS_2"));
                       },
                     ],
                   ],
@@ -2914,8 +2924,8 @@
             (o.notoriety = clamp(o.notoriety + 25)),
             say(
               n
-                ? `Security footage from ${t.name} moved me up to #${o.wanted.rank} on the FBI's Ten Most Wanted list.`
-                : `Security footage from ${t.name} put me on the FBI's Ten Most Wanted list at #${o.wanted.rank}.`,
+                ? FL_I18N.L("ARTTHEFT_SECURITY_FOOTAGE_FROM_MOVED_ME", { NAME: t.name, RANK: o.wanted.rank })
+                : FL_I18N.L("ARTTHEFT_SECURITY_FOOTAGE_FROM_PUT_ME", { NAME: t.name, RANK: o.wanted.rank }),
             ),
             !0
           );
@@ -2932,7 +2942,7 @@
               sketch: Pe(),
             }),
             (t.notoriety = clamp(t.notoriety + 20)),
-            say(`The FBI added me to its Ten Most Wanted list at #${t.wanted.rank}.`),
+            say(FL_I18N.L("ARTTHEFT_THE_FBI_ADDED_ME_TO", { RANK: t.wanted.rank })),
             !0)
           );
         })();
@@ -2940,30 +2950,36 @@
       (t.robbed = !0),
       say(
         c
-          ? `I cracked the vault at ${t.name} and escaped with ${o.length} ${S(o)} worth ${l(s)}.`
-          : `I broke into ${t.name} and stole ${o.length} painting${o.length > 1 ? "s" : ""} worth an estimated ${l(s)}.`,
+          ? FL_I18N.L("ARTTHEFT_I_CRACKED_THE_VAULT_AT", { NAME: t.name, LENGTH: o.length, S: S(o), L: l(s) })
+          : FL_I18N.L("ARTTHEFT_I_BROKE_INTO_AND_STOLE", { NAME: t.name, LENGTH: o.length, VALUE: o.length > 1 ? "s" : "", L: l(s) }),
       );
     const f = o.slice().sort((e, t) => t.value - e.value)[0],
       h = p(f);
-    h && say(`The theft of "${f.title}" became world news.`);
+    h && say(FL_I18N.L("ARTTHEFT_THE_THEFT_OF_BECAME_WORLD", { TITLE: f.title }));
     const u = c
         ? h
-          ? "The Score of the Century"
-          : "The Vault Job"
+          ? FL_I18N.L("ARTTHEFT_THE_SCORE_OF_THE_CENTURY")
+          : FL_I18N.L("ARTTHEFT_THE_VAULT_JOB")
         : h
-          ? "The Heist of the Century"
+          ? FL_I18N.L("ARTTHEFT_THE_HEIST_OF_THE_CENTURY")
           : o.length > 3
-            ? "A Daring Heist"
-            : "A Stolen Masterpiece",
+            ? FL_I18N.L("ARTTHEFT_A_DARING_HEIST")
+            : FL_I18N.L("ARTTHEFT_A_STOLEN_MASTERPIECE"),
       m = c
         ? h
-          ? `The "${f.title}" alone is worth ${l(f.value)}. Every news channel is calling it the biggest jewel heist in history.`
-          : "The store won't even know the vault is empty until morning."
+          ? FL_I18N.L("ARTTHEFT_THE_ALONE_IS_WORTH_EVERY", { TITLE: f.title, L: l(f.value) })
+          : FL_I18N.L("ARTTHEFT_THE_STORE_WON_T_EVEN")
         : h
-          ? `Stealing "${f.title}" made headlines around the world, and every news channel is talking about the missing masterpiece.`
+          ? FL_I18N.L("ARTTHEFT_STEALING_MADE_HEADLINES_AROUND_THE", { TITLE: f.title })
           : any(j);
     ev.classList.remove("death18"),
-      (ev.innerHTML = `<div class="jcw at${h ? " rt-fame-card" : ""}">${h ? y : ""}<div class="jm-tag" style="margin-top:12px">${c ? "Jewel Heist" : "Art Theft"}</div><h4><img src="${c ? "crime/jewel.png" : a}" alt=""><span>${u}</span></h4>\n      <div class="lead">${o.length} ${S(o)} ${o.length > 1 ? "are" : "is"} now in your possession. ${m}${n ? "<br><br>You tripped the alarm, so the police are looking hard for whoever did this." : ""}</div>\n      <div class="at-big"><i class="at-frame${w(f) ? " gem" : ""}"><img src="${v(f)}" alt=""></i><b>"${f.title}"</b><span>${w(f) ? `${f.cut} • ${f.rarity}` : `${f.artist}, ${f.year} • ${f.rarity}`}</span></div>\n      <div class="at-strip">${o.map((e) => `<i class="at-frame sm${w(e) ? " gem" : ""}"><img src="${v(e)}" alt=""></i>`).join("")}</div>\n      <table class="jc"><tbody><tr><td><b>${c ? "Diamonds" : "Paintings"} stolen:</b> ${o.length}</td></tr><tr><td><b>Estimated value:</b> ${l(s)}</td></tr><tr><td><b>Status:</b> Hidden in your stash</td></tr></tbody></table>\n      <div class="ev-bars nb"><b>Notoriety</b><i><u style="width:${Math.max(3, i.notoriety)}%;background:${r}"></u></i></div>\n      <button class="jm-apply ev-btn" id="atStash">${c ? "View your diamonds" : "View your stolen art"}</button><button class="jm-apply ev-btn" id="atOk">Continue</button></div>`),
+      (ev.innerHTML = `<div class="jcw at${h ? " rt-fame-card" : ""}">${h ? y : ""}<div class="jm-tag" style="margin-top:12px">${c ? FL_I18N.L("CRIME_AND_JEWEL_HEIST") : FL_I18N.L("CRIME_AND_ART_THEFT")}</div><h4><img src="${c ? "crime/jewel.png" : a}" alt=""><span>${u}</span></h4>
+      <div class="lead">${FL_I18N.L("ARTTHEFT_NOW_IN_YOUR_POSSESSION", { LENGTH: o.length, S: S(o), VALUE: o.length > 1 ? "are" : "is", M: m, VALUE_2: n ? `<br><br>${FL_I18N.L("ARTTHEFT_YOU_TRIPPED_THE_ALARM_SO")}` : "" })}</div>
+      <div class="at-big"><i class="at-frame${w(f) ? " gem" : ""}"><img src="${v(f)}" alt=""></i><b>"${f.title}"</b><span>${w(f) ? `${f.cut} • ${f.rarity}` : `${f.artist}, ${f.year} • ${f.rarity}`}</span></div>
+      <div class="at-strip">${o.map((e) => `<i class="at-frame sm${w(e) ? " gem" : ""}"><img src="${v(e)}" alt=""></i>`).join("")}</div>
+      <table class="jc"><tbody><tr><td><b>${FL_I18N.L("ARTTHEFT_STOLEN_2", { VALUE: c ? FL_I18N.L("MUSICIAN_DIAMONDS") : FL_I18N.L("ARTTHEFT_PAINTINGS") })}</b> ${o.length}</td></tr><tr><td><b>${FL_I18N.L("ARTTHEFT_ESTIMATED_VALUE_2")}</b> ${l(s)}</td></tr><tr><td><b>${FL_I18N.L("JOBS_AND_STATUS")}</b> ${FL_I18N.L("ARTTHEFT_HIDDEN_IN_YOUR_STASH")}</td></tr></tbody></table>
+      <div class="ev-bars nb"><b>${FL_I18N.L("CRIME_AND_NOTORIETY")}</b><i><u style="width:${Math.max(3, i.notoriety)}%;background:${r}"></u></i></div>
+      <button class="jm-apply ev-btn" id="atStash">${c ? FL_I18N.L("ARTTHEFT_VIEW_YOUR_DIAMONDS") : FL_I18N.L("ARTTHEFT_VIEW_YOUR_STOLEN_ART")}</button><button class="jm-apply ev-btn" id="atOk">${FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE")}</button></div>`),
       (ev.style.overflow = "");
     const g = c ? () => window.openAssets() : Ye;
     (document.getElementById("atStash").onclick = () => {
@@ -3037,28 +3053,34 @@
       n = o.wanted,
       i = !!n.store,
       s = i
-        ? `Security cameras at ${n.store} caught your face during the heist. The FBI pulled the footage, released a sketch of you and ${n.up ? `moved you up to #${n.rank} on` : "added you to"} its Ten Most Wanted list.`
-        : `You've stolen ${o.stolen} paintings, and security cameras caught your face. The FBI has released a sketch of you and added you to its Ten Most Wanted list.`,
+        ? FL_I18N.L("ARTTHEFT_SECURITY_CAMERAS_AT_CAUGHT_YOUR", { STORE: n.store, VALUE: n.up ? FL_I18N.L("ARTTHEFT_MOVED_YOU_UP_TO_ON", { RANK: n.rank }) : FL_I18N.L("ARTTHEFT_ADDED_YOU_TO") })
+        : FL_I18N.L("ARTTHEFT_YOU_VE_STOLEN_PAINTINGS_AND", { STOLEN: o.stolen }),
       c = i
-        ? `Armed robbery: ${n.store}, ${n.haul} diamond${1 === n.haul ? "" : "s"}`
-        : `Grand theft of fine art: ${o.stolen} paintings`,
+        ? FL_I18N.L("ARTTHEFT_ARMED_ROBBERY_DIAMOND", { STORE: n.store, HAUL: n.haul, VALUE: 1 === n.haul ? "" : "s" })
+        : FL_I18N.L("ARTTHEFT_GRAND_THEFT_OF_FINE_ART", { STOLEN: o.stolen }),
       d = i
         ? [
-            ["Ranking", `#${n.rank} of 10`],
-            ["Wanted for", `Robbing ${n.store}`],
-            ["Diamonds taken", `${n.haul} (${l(n.value)})`],
-            ["Evidence", "Security camera footage"],
+            [FL_I18N.L("ARTTHEFT_RANKING"), `#${n.rank} of 10`],
+            [FL_I18N.L("ARTTHEFT_WANTED_FOR"), FL_I18N.L("ARTTHEFT_ROBBING", { STORE: n.store })],
+            [FL_I18N.L("ARTTHEFT_DIAMONDS_TAKEN"), `${n.haul} (${l(n.value)})`],
+            [FL_I18N.L("MAFIA_EVIDENCE"), FL_I18N.L("ARTTHEFT_SECURITY_CAMERA_FOOTAGE")],
           ]
         : [
-            ["Ranking", `#${n.rank} of 10`],
-            ["Paintings stolen", o.stolen],
-            ["Seen on camera", `${o.camSeen} time${o.camSeen > 1 ? "s" : ""}`],
+            [FL_I18N.L("ARTTHEFT_RANKING"), `#${n.rank} of 10`],
+            [FL_I18N.L("ARTTHEFT_PAINTINGS_STOLEN"), o.stolen],
+            [FL_I18N.L("ARTTHEFT_SEEN_ON_CAMERA"), FL_I18N.L("ARTTHEFT_TIME", { CAM_SEEN: o.camSeen, VALUE: o.camSeen > 1 ? "s" : "" })],
           ];
     ev.classList.remove("death18"),
-      (ev.innerHTML = `<div class="jcw at"><div class="jm-tag" style="margin-top:12px">FBI</div><h4><img src="${je}" alt=""><span>${t ? "You're on the FBI's Most Wanted List!" : "FBI Ten Most Wanted"}</span></h4>\n      <div class="lead">${t ? s : "Your sketch is on the FBI's website, in post offices and on the evening news."}</div>\n      <div class="at-wanted"><div class="aw-h">WANTED</div><div class="aw-s">BY THE FBI</div><img src="${n.sketch}" alt="Sketch"><div class="aw-r">#${n.rank} MOST WANTED</div>\n        <div class="aw-c">${c}</div><div class="aw-rw">REWARD: ${l(n.reward)}</div></div>\n      <table class="jc"><tbody>${d.map(([e, t]) => `<tr><td><b>${e}:</b> ${t}</td></tr>`).join("")}</tbody></table>\n      <div class="ev-bars nb"><b>Notoriety</b><i><u style="width:${Math.max(3, o.notoriety)}%;background:${r}"></u></i></div>\n      <button class="jm-apply ev-btn" id="atWantedOk">Continue</button></div>`),
+      (ev.innerHTML = `<div class="jcw at"><div class="jm-tag" style="margin-top:12px">FBI</div><h4><img src="${je}" alt=""><span>${t ? FL_I18N.L("ARTTHEFT_YOU_RE_ON_THE_FBI") : FL_I18N.L("ARTTHEFT_FBI_TEN_MOST_WANTED")}</span></h4>
+      <div class="lead">${t ? s : FL_I18N.L("ARTTHEFT_YOUR_SKETCH_IS_ON_THE")}</div>
+      <div class="at-wanted"><div class="aw-h">${FL_I18N.L("MARKET_HORSES_WANTED")}</div><div class="aw-s">${FL_I18N.L("ARTTHEFT_BY_THE_FBI")}</div><img src="${n.sketch}" alt="Sketch"><div class="aw-r">${FL_I18N.L("ARTTHEFT_MOST_WANTED", { RANK: n.rank })}</div>
+        <div class="aw-c">${c}</div><div class="aw-rw">${FL_I18N.L("ARTTHEFT_REWARD", { L: l(n.reward) })}</div></div>
+      <table class="jc"><tbody>${d.map(([e, t]) => `<tr><td><b>${e}:</b> ${t}</td></tr>`).join("")}</tbody></table>
+      <div class="ev-bars nb"><b>${FL_I18N.L("CRIME_AND_NOTORIETY")}</b><i><u style="width:${Math.max(3, o.notoriety)}%;background:${r}"></u></i></div>
+      <button class="jm-apply ev-btn" id="atWantedOk">${FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE")}</button></div>`),
       (ev.style.overflow = ""),
       (ev.scrollTop = 0),
-      t && crimeSnd("Cops"),
+      t && crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")),
       (document.getElementById("atWantedOk").onclick = () => {
         play("choice"), evWrap.classList.remove("open"), a && a();
       }),
@@ -3069,31 +3091,31 @@
       s = !!t.bank;
     i.caught++,
       (i.notoriety = clamp(i.notoriety + 10)),
-      say(s ? `I was arrested robbing ${t.name}.` : `I was caught trying to steal art from ${t.name}.`),
-      s && (Ke(t.name), say(`${t.name} banned me for life.`));
+      say(s ? FL_I18N.L("ARTTHEFT_I_WAS_ARRESTED_ROBBING", { NAME: t.name }) : FL_I18N.L("ARTTHEFT_I_WAS_CAUGHT_TRYING_TO", { NAME: t.name })),
+      s && (Ke(t.name), say(FL_I18N.L("ARTTHEFT_BANNED_ME_FOR_LIFE", { NAME: t.name })));
     const c = s ? "diamonds" : "art",
       d =
         ("outside" === n
-          ? `You walked out of ${t.name} straight into a wall of police cars. Officers had every exit covered and were waiting for you.`
+          ? FL_I18N.L("ARTTHEFT_YOU_WALKED_OUT_OF_STRAIGHT", { NAME: t.name })
           : "time" === n
-            ? `You took too long inside ${t.name}. The police stormed the building and dragged you out with the ${c} still in your hands.`
-            : `The police cornered you inside ${t.name}. You have been arrested on suspicion of ${s ? "armed robbery" : "art theft"}.`) +
-        (s ? `<br><br>${t.name} has banned you for life. You'll never get through their door again.` : "");
+            ? FL_I18N.L("ARTTHEFT_YOU_TOOK_TOO_LONG_INSIDE", { NAME: t.name, C: c })
+            : FL_I18N.L("ARTTHEFT_THE_POLICE_CORNERED_YOU_INSIDE", { NAME: t.name, VALUE: s ? FL_I18N.L("CRIME_AND_ARMED_ROBBERY") : FL_I18N.L("ARTTHEFT_ART_THEFT") })) +
+        (s ? `<br><br>${FL_I18N.L("ARTTHEFT_HAS_BANNED_YOU_FOR_LIFE", { NAME: t.name })}` : "");
     jCard({
-      tag: s ? "Jewel Heist" : "Art Theft",
+      tag: s ? FL_I18N.L("CRIME_AND_JEWEL_HEIST") : FL_I18N.L("CRIME_AND_ART_THEFT"),
       iconSrc: o,
-      title: "outside" === n ? "Surrounded!" : "time" === n ? "Out of Time!" : "Caught in the Act!",
+      title: "outside" === n ? FL_I18N.L("ARTTHEFT_SURROUNDED") : "time" === n ? FL_I18N.L("ARTTHEFT_OUT_OF_TIME") : FL_I18N.L("ARTTHEFT_CAUGHT_IN_THE_ACT"),
       lead: d,
       rows: [
-        [s ? "Diamonds recovered" : "Artwork recovered", a.length ? `Yes (${a.length})` : "Nothing taken"],
-        ["Charge", s ? "Jewel heist" : "Art theft"],
-        ...(s ? [["Banned from", t.name]] : []),
-        ["Case status", "Pending"],
+        [s ? FL_I18N.L("ARTTHEFT_DIAMONDS_RECOVERED") : FL_I18N.L("ARTTHEFT_ARTWORK_RECOVERED"), a.length ? FL_I18N.L("ARTTHEFT_YES", { LENGTH: a.length }) : FL_I18N.L("ARTTHEFT_NOTHING_TAKEN")],
+        [FL_I18N.L("ARTTHEFT_CHARGE"), s ? FL_I18N.L("ARTTHEFT_JEWEL_HEIST") : FL_I18N.L("ARTTHEFT_ART_THEFT_2")],
+        ...(s ? [[FL_I18N.L("ARTTHEFT_BANNED_FROM"), t.name]] : []),
+        [FL_I18N.L("ARTTHEFT_CASE_STATUS"), FL_I18N.L("MONEY_AND_PENDING")],
       ],
-      bars: [["Notoriety", i.notoriety, r]],
+      bars: [[FL_I18N.L("CRIME_AND_NOTORIETY"), i.notoriety, r]],
       choices: [
         [
-          "Continue",
+          FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
           () => {
             screen.classList.remove("open"),
               (function (t, a) {
@@ -3107,43 +3129,48 @@
                   h = a.reduce((e, t) => e + t.value, 0),
                   u = t.bank
                     ? a.length
-                      ? `robbing ${t.name} of ${l(h)} in diamonds`
-                      : `attempting to rob ${t.name}`
+                      ? FL_I18N.L("ARTTHEFT_ROBBING_OF_IN_DIAMONDS", { NAME: t.name, L: l(h) })
+                      : FL_I18N.L("ARTTHEFT_ATTEMPTING_TO_ROB", { NAME: t.name })
                     : i.length
-                      ? `stealing art worth ${l(s)}`
-                      : "attempted art theft",
-                  m = `${u}${r.length ? ` and possessing ${$(r)}` : ""}`;
+                      ? FL_I18N.L("ARTTHEFT_STEALING_ART_WORTH", { L: l(s) })
+                      : FL_I18N.L("ARTTHEFT_ATTEMPTED_ART_THEFT"),
+                  m = `${u}${r.length ? FL_I18N.L("ARTTHEFT_AND_POSSESSING", { VALUE: $(r) }) : ""}`;
                 (CHARGES[m] = [Math.max(d, t.bank ? 5 : 1), Math.max(f, t.bank ? 15 : 4)]),
                   say(
                     r.length
-                      ? `The police raided my home and seized ${$(r)} worth ${l(r.reduce((e, t) => e + t.value, 0))}.`
-                      : "The police raided my home but found nothing else.",
+                      ? FL_I18N.L("ARTTHEFT_THE_POLICE_RAIDED_MY_HOME", { VALUE: $(r), L: l(r.reduce((e, t) => e + t.value, 0)) })
+                      : FL_I18N.L("ARTTHEFT_THE_POLICE_RAIDED_MY_HOME_2"),
                   );
                 const p = () => {
                   play("choice"), evWrap.classList.remove("open"), screen.classList.remove("open"), busted(m);
                 };
                 ev.classList.remove("death18"),
-                  (ev.innerHTML = `<div class="jcw at"><div class="jm-tag" style="margin-top:12px">Police Raid</div><h4><img src="${o}" alt=""><span>Your Home Was Raided</span></h4>\n      <div class="lead">${any(Be)}<br><br>${r.length ? `They found ${$(r)} hidden in your home and confiscated all of ${r.length > 1 ? "them" : "it"}. That's going on your charges too.` : "They searched every room but didn't find anything else."}</div>\n      ${r.length ? `<div class="at-strip">${r.map((e) => `<i class="at-frame sm${w(e) ? " gem" : ""}"><img src="${v(e)}" alt=""></i>`).join("")}</div>` : ""}\n      <table class="jc"><tbody>${(function (
+                  (ev.innerHTML = `<div class="jcw at"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SERIAL_KILLER_POLICE_RAID")}</div><h4><img src="${o}" alt=""><span>${FL_I18N.L("ARTTHEFT_YOUR_HOME_WAS_RAIDED")}</span></h4>
+      <div class="lead">${any(Be)}<br><br>${r.length ? FL_I18N.L("ARTTHEFT_THEY_FOUND_HIDDEN_IN_YOUR", { VALUE: $(r), VALUE_2: r.length > 1 ? "them" : "it" }) : FL_I18N.L("ARTTHEFT_THEY_SEARCHED_EVERY_ROOM_BUT")}</div>
+      ${r.length ? `<div class="at-strip">${r.map((e) => `<i class="at-frame sm${w(e) ? " gem" : ""}"><img src="${v(e)}" alt=""></i>`).join("")}</div>` : ""}
+      <table class="jc"><tbody>${(function (
                     e,
                     t,
                   ) {
                     const a = (e) => `"${e.title}" (${l(e.value)})`,
                       o = [];
-                    e.length && o.push(["Recovered at the scene", e.map(a).join(", ")]);
+                    e.length && o.push([FL_I18N.L("ARTTHEFT_RECOVERED_AT_THE_SCENE"), e.map(a).join(", ")]);
                     const n = t.filter((e) => !w(e)),
                       r = t.filter(w);
-                    n.length && o.push([`Paintings confiscated (${n.length})`, n.map(a).join(", ")]);
-                    r.length && o.push([`Diamonds confiscated (${r.length})`, r.map(a).join(", ")]);
-                    o.length || o.push(["Confiscated", "Nothing"]);
+                    n.length && o.push([FL_I18N.L("ARTTHEFT_PAINTINGS_CONFISCATED", { LENGTH: n.length }), n.map(a).join(", ")]);
+                    r.length && o.push([FL_I18N.L("ARTTHEFT_DIAMONDS_CONFISCATED", { LENGTH: r.length }), r.map(a).join(", ")]);
+                    o.length || o.push([FL_I18N.L("CRIME_AND_CONFISCATED"), FL_I18N.L("ACCOUNT_MARKET_NOTHING")]);
                     return o.map(([e, t]) => `<tr><td><b>${e}:</b> ${t}</td></tr>`).join("");
                   })(
                     a,
                     r,
-                  )}<tr><td><b>Total value:</b> ${l(s)}</td></tr>\n        <tr><td><b>Charges:</b> ${m[0].toUpperCase() + m.slice(1)}</td></tr><tr><td><b>Possible sentence:</b> ${CHARGES[m][0]}-${CHARGES[m][1]} years</td></tr></tbody></table>\n      <button class="jm-apply ev-btn" id="atRaidOk">Continue</button></div>`),
+                  )}<tr><td><b>${FL_I18N.L("ARTTHEFT_TOTAL_VALUE")}</b> ${l(s)}</td></tr>
+        <tr><td><b>${FL_I18N.L("ARTTHEFT_CHARGES")}</b> ${m[0].toUpperCase() + m.slice(1)}</td></tr><tr><td><b>${FL_I18N.L("ARTTHEFT_POSSIBLE_SENTENCE")}</b> ${FL_I18N.L("ARTTHEFT_YEARS", { CHARGES: CHARGES[m][0], CHARGES_2: CHARGES[m][1] })}</td></tr></tbody></table>
+      <button class="jm-apply ev-btn" id="atRaidOk">${FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE")}</button></div>`),
                   (ev.style.overflow = ""),
                   (ev.scrollTop = 0),
                   (document.getElementById("atRaidOk").onclick = p),
-                  crimeSnd("Cops"),
+                  crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")),
                   evWrap.classList.add("open");
               })(t, a);
           },
@@ -3152,48 +3179,48 @@
     });
   }
   const Be = [
-    "Officers kicked in your front door at dawn with a search warrant.",
-    "A SWAT team swarmed your home while the neighbors watched from their lawns.",
-    "Detectives tore your place apart looking for more stolen art.",
-    "Police dogs sniffed out a hidden room behind your closet.",
+    FL_I18N.L("ARTTHEFT_OFFICERS_KICKED_IN_YOUR_FRONT"),
+    FL_I18N.L("ARTTHEFT_A_SWAT_TEAM_SWARMED_YOUR"),
+    FL_I18N.L("ARTTHEFT_DETECTIVES_TORE_YOUR_PLACE_APART"),
+    FL_I18N.L("ARTTHEFT_POLICE_DOGS_SNIFFED_OUT_A"),
   ];
   function We(e, t) {
-    say(`I bailed on robbing ${e.name} and ran.`),
+    say(FL_I18N.L("ARTTHEFT_I_BAILED_ON_ROBBING_AND", { NAME: e.name })),
       notice(
-        t ? "Empty Handed" : "Bailed",
+        t ? FL_I18N.L("ARTTHEFT_EMPTY_HANDED") : FL_I18N.L("ARTTHEFT_BAILED"),
         t
-          ? `You slipped back out of ${e.name} without grabbing a single ${e.bank ? "diamond" : "painting"}.`
-          : `You dropped everything and slipped out of ${e.name} before anyone saw you.`,
+          ? FL_I18N.L("ARTTHEFT_YOU_SLIPPED_BACK_OUT_OF", { NAME: e.name, VALUE: e.bank ? "diamond" : "painting" })
+          : FL_I18N.L("ARTTHEFT_YOU_DROPPED_EVERYTHING_AND_SLIPPED", { NAME: e.name }),
         null,
         !0,
       );
   }
   const He = (e) => (e > 60 ? "#d32f2f" : e > 30 ? "#f5841f" : "#2fa03b"),
     Ge = (e) =>
-      `<div class="rel">Heat <i><u style="width:${Math.max(2, e)}%;background:${He(e)}"></u></i></div>`;
+      `<div class="rel">${FL_I18N.L("ARTTHEFT_HEAT")} <i><u style="width:${Math.max(2, e)}%;background:${He(e)}"></u></i></div>`;
   function Ye() {
     const t = e(),
       o = t.stash.map((e, t) => [e, t]).filter(([e]) => !w(e)),
       r = t.stash.filter(w).length;
-    (sTitle.textContent = "STOLEN ART"),
+    (sTitle.textContent = FL_I18N.L("ARTTHEFT_STOLEN_ART")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => {
         screen.classList.remove("open"), L();
       }),
       (sList.innerHTML =
-        '<div class="sec">Your Stolen Art</div>' +
+        `<div class="sec">${FL_I18N.L("ARTTHEFT_YOUR_STOLEN_ART_2")}</div>` +
         (o.length
           ? o
               .map(
                 ([e, t]) =>
-                  `<div class="row${p(e) ? " rt-fame" : ""}" data-st="${t}"><img src="${v(e)}" style="object-fit:contain"><div class="t"><b>${e.title} <em>(${e.rarity})</em></b>${Ge(e.heat)}<span>${l(e.value)} estimated</span></div>${DOTS}</div>`,
+                  `<div class="row${p(e) ? " rt-fame" : ""}" data-st="${t}"><img src="${v(e)}" style="object-fit:contain"><div class="t"><b>${e.title} <em>(${e.rarity})</em></b>${Ge(e.heat)}<span>${FL_I18N.L("ARTTHEFT_ESTIMATED", { L: l(e.value) })}</span></div>${DOTS}</div>`,
               )
               .join("")
-          : `<div class="row dis"><img src="${a}"><div class="t"><b>No stolen art</b><span>Pull off a heist to fill your stash</span></div></div>`) +
-        `<div class="sec">Black Market</div><div class="row dis"><img src="${n}"><div class="t"><b>Fences pay more once a painting cools off</b><span>Heat drops every year you keep it hidden</span></div></div>` +
+          : `<div class="row dis"><img src="${a}"><div class="t"><b>${FL_I18N.L("ARTTHEFT_NO_STOLEN_ART")}</b><span>${FL_I18N.L("ARTTHEFT_PULL_OFF_A_HEIST_TO")}</span></div></div>`) +
+        `<div class="sec">${FL_I18N.L("ARTTHEFT_BLACK_MARKET")}</div><div class="row dis"><img src="${n}"><div class="t"><b>${FL_I18N.L("ARTTHEFT_FENCES_PAY_MORE_ONCE_A")}</b><span>${FL_I18N.L("ARTTHEFT_HEAT_DROPS_EVERY_YEAR_YOU")}</span></div></div>` +
         (r
-          ? `<div class="row dis"><img src="${b}" style="object-fit:contain"><div class="t"><b>Your ${r} stolen diamond${1 === r ? " is" : "s are"} in Assets</b><span>Sell ${1 === r ? "it" : "them"} on the dark web from there</span></div></div>`
+          ? `<div class="row dis"><img src="${b}" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("ARTTHEFT_YOUR_STOLEN_DIAMOND_IN_ASSETS", { R: r, VALUE: 1 === r ? " is" : "s are" })}</b><span>${FL_I18N.L("ARTTHEFT_SELL_ON_THE_DARK_WEB_2", { VALUE: 1 === r ? "it" : "them" })}</span></div></div>`
           : "")),
       sList.querySelectorAll("[data-st]").forEach(
         (e) =>
@@ -3206,29 +3233,33 @@
   }
   function Fe(t, a) {
     ev.classList.remove("death18"),
-      (ev.innerHTML = `<div class="jcw at${p(t) ? " rt-fame-card" : ""}">${p(t) ? y : ""}<div class="jm-x" id="atX" style="left:-14px;top:-14px">${X_RED}</div><div class="jm-tag" style="margin-top:12px">${w(t) ? "Stolen Diamond" : "Stolen Art"}</div>\n      <div class="at-big"><i class="at-frame${w(t) ? " gem" : ""}"><img src="${v(t)}" alt=""></i><b>"${t.title}"</b></div>\n      <table class="jc"><tbody>${(w(
+      (ev.innerHTML = `<div class="jcw at${p(t) ? " rt-fame-card" : ""}">${p(t) ? y : ""}<div class="jm-x" id="atX" style="left:-14px;top:-14px">${X_RED}</div><div class="jm-tag" style="margin-top:12px">${w(t) ? FL_I18N.L("ARTTHEFT_STOLEN_DIAMOND") : FL_I18N.L("ARTTHEFT_STOLEN_ART_2")}</div>
+      <div class="at-big"><i class="at-frame${w(t) ? " gem" : ""}"><img src="${v(t)}" alt=""></i><b>"${t.title}"</b></div>
+      <table class="jc"><tbody>${(w(
         t,
       )
         ? [
-            ["Cut", t.cut],
-            ["Carats", t.carats],
-            ["Rarity", t.rarity],
-            ["Estimated value", l(t.value)],
-            ["Stolen from", t.from],
+            [FL_I18N.L("TIMBER_METALS_CUT"), t.cut],
+            [FL_I18N.L("JEWELRY_CARATS"), t.carats],
+            [FL_I18N.L("ACCOUNT_MARKET_RARITY"), t.rarity],
+            [FL_I18N.L("ARTTHEFT_ESTIMATED_VALUE"), l(t.value)],
+            [FL_I18N.L("ARTTHEFT_STOLEN_FROM"), t.from],
           ]
         : [
-            ["Artist", t.artist],
-            ["Year", t.year],
-            ["Style", t.style],
-            ["Rarity", t.rarity],
-            ["Estimated value", l(t.value)],
-            ["Stolen from", t.from],
+            [FL_I18N.L("ARTTHEFT_ARTIST"), t.artist],
+            [FL_I18N.L("WEB_AND_YEAR"), t.year],
+            [FL_I18N.L("MENUS_AND_STYLE"), t.style],
+            [FL_I18N.L("ACCOUNT_MARKET_RARITY"), t.rarity],
+            [FL_I18N.L("ARTTHEFT_ESTIMATED_VALUE"), l(t.value)],
+            [FL_I18N.L("ARTTHEFT_STOLEN_FROM"), t.from],
           ]
       )
         .map(([e, t]) => `<tr><td><b>${e}:</b> ${t}</td></tr>`)
         .join(
           "",
-        )}</tbody></table>\n      <div class="ev-bars nb"><b>Heat</b><i><u style="width:${Math.max(3, t.heat)}%;background:${He(t.heat)}"></u></i></div>\n      <button class="jm-apply ev-btn" id="atSell">${w(t) ? "Sell on the dark web" : "Sell on the black market"}</button><button class="jm-apply ev-btn" id="atKeep">Keep it hidden</button></div>`),
+        )}</tbody></table>
+      <div class="ev-bars nb"><b>${FL_I18N.L("ARTTHEFT_HEAT")}</b><i><u style="width:${Math.max(3, t.heat)}%;background:${He(t.heat)}"></u></i></div>
+      <button class="jm-apply ev-btn" id="atSell">${w(t) ? FL_I18N.L("ARTTHEFT_SELL_ON_THE_DARK_WEB") : FL_I18N.L("ARTTHEFT_SELL_ON_THE_BLACK_MARKET")}</button><button class="jm-apply ev-btn" id="atKeep">${FL_I18N.L("MILEV_GENERAL_KEEP_IT_HIDDEN")}</button></div>`),
       (ev.style.overflow = "visible");
     const o = () => {
       evWrap.classList.remove("open"), (ev.style.overflow = "");
@@ -3254,15 +3285,15 @@
                       Math.round((t.value * (e.cut[0] + Math.random() * (e.cut[1] - e.cut[0])) * s) / 100),
                   }));
                 jCard({
-                  tag: i ? "Dark Web" : "Black Market",
+                  tag: i ? FL_I18N.L("ARTTHEFT_DARK_WEB") : FL_I18N.L("ARTTHEFT_BLACK_MARKET"),
                   iconSrc: i ? "emoji/1f4bb.png" : n,
-                  title: i ? "Dark Web" : "Black Market",
+                  title: i ? FL_I18N.L("ARTTHEFT_DARK_WEB") : FL_I18N.L("ARTTHEFT_BLACK_MARKET"),
                   close: () => (a || Ye)(),
-                  lead: `Who will you sell "${t.title}" to?${t.heat > 60 ? `<br><br>This ${i ? "diamond" : "painting"} is still hot. Every cop in the country is looking for it.` : ""}`,
+                  lead: FL_I18N.L("ARTTHEFT_WHO_WILL_YOU_SELL_TO", { TITLE: t.title, VALUE: t.heat > 60 ? `<br><br>This ${i ? "diamond" : "painting"} is still hot. Every cop in the country is looking for it.` : "" }),
                   rows: d.map((e) => [e.n, l(e.offer)]),
                   bars: [
-                    ["Heat", t.heat, He(t.heat)],
-                    ["Notoriety", o.notoriety, r],
+                    [FL_I18N.L("ARTTHEFT_HEAT"), t.heat, He(t.heat)],
+                    [FL_I18N.L("CRIME_AND_NOTORIETY"), o.notoriety, r],
                   ],
                   choices: d.map((o) => [
                     `${o.n} (${l(o.offer)})`,
@@ -3283,18 +3314,18 @@
                           const a = e.filter((e) => "diamond" === e.kind).length,
                             o = e.length - a,
                             l = [];
-                          a && l.push(`${a} ${1 === a ? "count" : "counts"} of trafficking stolen diamonds`),
-                            o && l.push(`${o} ${1 === o ? "count" : "counts"} of trafficking stolen art`);
+                          a && l.push(FL_I18N.L("ARTTHEFT_OF_TRAFFICKING_STOLEN_DIAMONDS", { A: a, VALUE: 1 === a ? "count" : "counts" })),
+                            o && l.push(FL_I18N.L("ARTTHEFT_OF_TRAFFICKING_STOLEN_ART", { O: o, VALUE: 1 === o ? "count" : "counts" }));
                           const i = l.join(" and ");
                           return (
                             (CHARGES[i] = [Math.min(60, 2 * a + o), Math.min(99, 5 * a + 3 * o)]),
                             (n.notoriety = clamp(n.notoriety + 10)),
                             say(
-                              `I was arrested trying to sell a stolen ${s}, "${t.title}". The police found ${e.length} stolen ${S(e)} in my home.`,
+                              FL_I18N.L("ARTTHEFT_I_WAS_ARRESTED_TRYING_TO", { S: s, TITLE: t.title, LENGTH: e.length, S_2: S(e) }),
                             ),
                             notice(
-                              "Sting Operation!",
-                              `${any(r ? qe : Ve)}<br><br>The police searched your home and found ${a ? `${a} stolen diamond${1 === a ? "" : "s"}` : ""}${a && o ? " and " : ""}${o ? `${o} stolen painting${1 === o ? "" : "s"}` : ""}. Every one is another count.<br><br>Charges: ${i}.`,
+                              FL_I18N.L("ARTTHEFT_STING_OPERATION"),
+                              `${any(r ? qe : Ve)}<br><br>${FL_I18N.L("ARTTHEFT_THE_POLICE_SEARCHED_YOUR_HOME", { L: a ? FL_I18N.L("ARTTHEFT_STOLEN_DIAMOND_2", { A: a, VALUE: 1 === a ? "" : "s" }) : "", VALUE: a && o ? " and " : "", L_2: o ? FL_I18N.L("ARTTHEFT_STOLEN_PAINTING", { O: o, VALUE: 1 === o ? "" : "s" }) : "" })}<br><br>${FL_I18N.L("ARTTHEFT_CHARGES_2", { I: i })}`,
                               () => {
                                 screen.classList.remove("open"), busted(i);
                               },
@@ -3305,10 +3336,10 @@
                         if (chance(a.rob))
                           return (
                             d(),
-                            say(`I was ripped off trying to sell a stolen ${s}, "${t.title}".`),
+                            say(FL_I18N.L("ARTTHEFT_I_WAS_RIPPED_OFF_TRYING", { S: s, TITLE: t.title })),
                             notice(
-                              "Ripped Off",
-                              `${any(r ? ze : Ue)}<br><br>"${t.title}" is gone and you got nothing.`,
+                              FL_I18N.L("ARTTHEFT_RIPPED_OFF"),
+                              `${any(r ? ze : Ue)}<br><br>${FL_I18N.L("ARTTHEFT_IS_GONE_AND_YOU_GOT", { TITLE: t.title })}`,
                               () => c(),
                               !0,
                             )
@@ -3316,15 +3347,15 @@
                         d(),
                           n.sold++,
                           (n.earned += a.offer),
-                          (window.FL_LAUNDER && FL_LAUNDER.dirty(a.offer, "selling stolen art", "art")) || (state.money += a.offer),
+                          (window.FL_LAUNDER && FL_LAUNDER.dirty(a.offer, FL_I18N.L("ARTTHEFT_SELLING_STOLEN_ART"), "art")) || (state.money += a.offer),
                           renderStats(),
                           chaChing(),
                           say(
-                            `I sold a stolen ${s}, "${t.title}", ${r ? "on the dark web" : "on the black market"} for ${l(a.offer)}.`,
+                            FL_I18N.L("ARTTHEFT_I_SOLD_A_STOLEN_FOR", { S: s, TITLE: t.title, VALUE: r ? FL_I18N.L("ARTTHEFT_ON_THE_DARK_WEB") : FL_I18N.L("ARTTHEFT_ON_THE_BLACK_MARKET"), L: l(a.offer) }),
                           ),
                           notice(
-                            "Sold!",
-                            `${a.n} paid ${l(a.offer)} for "${t.title}".<br><br>${a.d}`,
+                            FL_I18N.L("ACCOUNT_SECURITY_SOLD"),
+                            `${FL_I18N.L("ARTTHEFT_PAID_FOR", { N: a.n, L: l(a.offer), TITLE: t.title })}<br><br>${a.d}`,
                             () => c(),
                             !0,
                           );
@@ -3339,22 +3370,22 @@
   }
   const De = [
       {
-        n: "Viktor the Fence",
-        d: "An old-school fence. Pays little, never asks questions.",
+        n: FL_I18N.L("ARTTHEFT_VIKTOR_THE_FENCE"),
+        d: FL_I18N.L("ARTTHEFT_AN_OLD_SCHOOL_FENCE_PAYS"),
         cut: [0.3, 0.42],
         sting: 0.05,
         rob: 0.04,
       },
       {
-        n: "An anonymous online buyer",
-        d: "Pays well in crypto. Could be anyone. Could be the FBI.",
+        n: FL_I18N.L("ARTTHEFT_AN_ANONYMOUS_ONLINE_BUYER"),
+        d: FL_I18N.L("ARTTHEFT_PAYS_WELL_IN_CRYPTO_COULD"),
         cut: [0.48, 0.6],
         sting: 0.16,
         rob: 0.08,
       },
       {
-        n: "A reclusive billionaire collector",
-        d: "Pays a fortune for important pieces, but only meets in person.",
+        n: FL_I18N.L("ARTTHEFT_A_RECLUSIVE_BILLIONAIRE_COLLECTOR"),
+        d: FL_I18N.L("ARTTHEFT_PAYS_A_FORTUNE_FOR_IMPORTANT"),
         cut: [0.65, 0.85],
         sting: 0.22,
         rob: 0.03,
@@ -3363,22 +3394,22 @@
     ],
     Ne = [
       {
-        n: "A darknet diamond broker",
-        d: "Buys loose stones for Monero, no questions asked. Lowballs everyone.",
+        n: FL_I18N.L("ARTTHEFT_A_DARKNET_DIAMOND_BROKER"),
+        d: FL_I18N.L("ARTTHEFT_BUYS_LOOSE_STONES_FOR_MONERO"),
         cut: [0.3, 0.42],
         sting: 0.06,
         rob: 0.05,
       },
       {
-        n: "An anonymous crypto buyer",
-        d: "Pays well in Bitcoin. Could be anyone. Could be the FBI.",
+        n: FL_I18N.L("ARTTHEFT_AN_ANONYMOUS_CRYPTO_BUYER"),
+        d: FL_I18N.L("ARTTHEFT_PAYS_WELL_IN_BITCOIN_COULD"),
         cut: [0.48, 0.6],
         sting: 0.16,
         rob: 0.08,
       },
       {
-        n: "A cartel-backed jeweler",
-        d: "Recuts stones so nobody can trace them, and pays a fortune for it.",
+        n: FL_I18N.L("ARTTHEFT_A_CARTEL_BACKED_JEWELER"),
+        d: FL_I18N.L("ARTTHEFT_RECUTS_STONES_SO_NOBODY_CAN"),
         cut: [0.65, 0.85],
         sting: 0.22,
         rob: 0.03,
@@ -3386,24 +3417,24 @@
       },
     ],
     Ve = [
-      'The "buyer" flashed a badge. It was an FBI sting.',
-      "Interpol agents stormed the warehouse the second you unwrapped the canvas.",
-      "The collector's butler was an undercover detective.",
+      FL_I18N.L("ARTTHEFT_THE_BUYER_FLASHED_A_BADGE"),
+      FL_I18N.L("ARTTHEFT_INTERPOL_AGENTS_STORMED_THE_WAREHOUSE"),
+      FL_I18N.L("ARTTHEFT_THE_COLLECTOR_S_BUTLER_WAS"),
     ],
     qe = [
-      'The "buyer" on the dark web was an FBI agent the whole time.',
-      "The drop point was surrounded by undercover cops before you even parked.",
-      "The crypto wallet you were paid into belonged to the Secret Service.",
+      FL_I18N.L("ARTTHEFT_THE_BUYER_ON_THE_DARK"),
+      FL_I18N.L("ARTTHEFT_THE_DROP_POINT_WAS_SURROUNDED"),
+      FL_I18N.L("ARTTHEFT_THE_CRYPTO_WALLET_YOU_WERE"),
     ],
     Ue = [
-      "The buyer took the painting at gunpoint and drove off.",
-      "The crypto payment never arrived, and neither did the painting.",
-      "You were handed a suitcase full of newspaper.",
+      FL_I18N.L("ARTTHEFT_THE_BUYER_TOOK_THE_PAINTING"),
+      FL_I18N.L("ARTTHEFT_THE_CRYPTO_PAYMENT_NEVER_ARRIVED"),
+      FL_I18N.L("ARTTHEFT_YOU_WERE_HANDED_A_SUITCASE"),
     ],
     ze = [
-      "The buyer took the diamond at gunpoint and vanished.",
-      "The crypto payment never arrived, and neither did your diamond.",
-      'The "escrow" site went offline the second you shipped it.',
+      FL_I18N.L("ARTTHEFT_THE_BUYER_TOOK_THE_DIAMOND"),
+      FL_I18N.L("ARTTHEFT_THE_CRYPTO_PAYMENT_NEVER_ARRIVED_2"),
+      FL_I18N.L("ARTTHEFT_THE_ESCROW_SITE_WENT_OFFLINE"),
     ];
   const Je = window.openAssets;
   (window.openAssets = function () {
@@ -3412,11 +3443,12 @@
     if (!e.length) return;
     const t = [...sList.querySelectorAll(".sec")].find((e) => "Misc." === e.textContent.trim()),
       a =
-        '<div class="sec">Stolen Diamonds</div>' +
+        `<div class="sec">${FL_I18N.L("ARTTHEFT_STOLEN_DIAMONDS")}</div>` +
         e
           .map(
             (e) =>
-              `<div class="row${p(e) ? " rt-fame" : ""}" data-sgem="${state.artTheft.stash.indexOf(e)}"><img src="${v(e)}" style="object-fit:contain">\n      <div class="t"><b>${e.title} <em>(${e.rarity})</em></b>${Ge(e.heat)}<span>${l(e.value)} estimated</span></div>${DOTS}</div>`,
+              `<div class="row${p(e) ? " rt-fame" : ""}" data-sgem="${state.artTheft.stash.indexOf(e)}"><img src="${v(e)}" style="object-fit:contain">
+      <div class="t"><b>${e.title} <em>(${e.rarity})</em></b>${Ge(e.heat)}<span>${FL_I18N.L("ARTTHEFT_ESTIMATED", { L: l(e.value) })}</span></div>${DOTS}</div>`,
           )
           .join("");
     t ? t.insertAdjacentHTML("beforebegin", a) : sList.insertAdjacentHTML("beforeend", a),
@@ -3455,48 +3487,48 @@
       wantedCard: Le,
       jewelHeist: function e() {
         if (state.age < 16)
-          return notice("Jewel Heist", "You're too young to pull off a jewel heist.", null, !0);
+          return notice(FL_I18N.L("CRIME_AND_JEWEL_HEIST"), FL_I18N.L("ARTTHEFT_YOU_RE_TOO_YOUNG_TO_2"), null, !0);
         const t = (function () {
             const e = Xe();
             if (e.stores) return e.stores;
             const t = state.city || COUNTRIES[state.country][1],
               a = () => any(LAST);
             return (e.stores = [
-              `${a()} & Sons Jewelers`,
-              `${t} Diamond Exchange`,
-              `Maison ${a()}`,
-              `The ${a()} Diamond Vault`,
+              FL_I18N.L("ARTTHEFT_SONS_JEWELERS", { A: a() }),
+              FL_I18N.L("ARTTHEFT_DIAMOND_EXCHANGE", { T: t }),
+              FL_I18N.L("ARTTHEFT_MAISON", { A: a() }),
+              FL_I18N.L("ARTTHEFT_THE_DIAMOND_VAULT", { A: a() }),
             ]);
           })(),
           a = Xe().banned;
         if (t.every((e) => a.includes(e)))
           return notice(
-            "Banned",
-            "Every jewelry store in town has your photo behind the counter. You're banned from all of them.",
+            FL_I18N.L("RENTALS_BANNED_2"),
+            FL_I18N.L("ARTTHEFT_EVERY_JEWELRY_STORE_IN_TOWN"),
             null,
             !0,
           );
         jCard({
-          tag: "Crime",
+          tag: FL_I18N.L("SETUP_AND_CRIME"),
           iconSrc: "crime/jewel.png",
-          title: "Jewel Heist",
+          title: FL_I18N.L("CRIME_AND_JEWEL_HEIST"),
           close: !0,
-          lead: "Walk in like a customer, lock yourself in a restroom stall and drill up into the air ducts. Find your way to the vault without the guards seeing you.<br><br>Five seconds after the vault opens, security gas floods the building and you have only seconds to get out. Get spotted and it's the police instead.<br><br>Which store will you hit?",
+          lead: `${FL_I18N.L("ARTTHEFT_WALK_IN_LIKE_A_CUSTOMER")}<br><br>${FL_I18N.L("ARTTHEFT_FIVE_SECONDS_AFTER_THE_VAULT")}<br><br>${FL_I18N.L("ARTTHEFT_WHICH_STORE_WILL_YOU_HIT")}`,
           rows: [
-            ["Way in", "Restroom ceiling vent"],
-            ["Gas", `${de}s after the vault opens`],
-            ["Vault haul", "$100M to $500M"],
-            ["Caught on camera", "FBI Most Wanted if you get out"],
-            ...(a.length ? [["Banned from", a.join(", ")]] : []),
+            [FL_I18N.L("ARTTHEFT_WAY_IN"), FL_I18N.L("ARTTHEFT_RESTROOM_CEILING_VENT")],
+            [FL_I18N.L("ARTTHEFT_GAS"), FL_I18N.L("ARTTHEFT_S_AFTER_THE_VAULT_OPENS", { DE: de })],
+            [FL_I18N.L("ARTTHEFT_VAULT_HAUL"), "$100M to $500M"],
+            [FL_I18N.L("ARTTHEFT_CAUGHT_ON_CAMERA"), FL_I18N.L("ARTTHEFT_FBI_MOST_WANTED_IF_YOU")],
+            ...(a.length ? [[FL_I18N.L("ARTTHEFT_BANNED_FROM"), a.join(", ")]] : []),
           ],
           choices: t.map((t) =>
             a.includes(t)
               ? [
-                  `${t} (banned)`,
+                  FL_I18N.L("ARTTHEFT_BANNED", { T: t }),
                   () =>
                     notice(
-                      "Banned",
-                      `${t} banned you after you got caught there. Security would recognize you the second you walked in.`,
+                      FL_I18N.L("RENTALS_BANNED_2"),
+                      FL_I18N.L("ARTTHEFT_BANNED_YOU_AFTER_YOU_GOT", { T: t }),
                       e,
                       !0,
                     ),

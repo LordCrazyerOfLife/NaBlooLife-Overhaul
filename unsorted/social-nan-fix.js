@@ -34,7 +34,7 @@
     } catch (e) {
       console.warn("[social-nan-fix]", e);
     }
-    if (fixed) console.warn("[social-nan-fix] repaired " + fixed + " bad social number(s)");
+    if (fixed) console.warn(L("SOCIAL_NAN_SOCIAL_NAN_FIX_REPAIRED") + fixed + " bad social number(s)");
     return fixed;
   }
 

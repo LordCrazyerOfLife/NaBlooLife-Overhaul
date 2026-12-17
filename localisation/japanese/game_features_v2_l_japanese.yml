@@ -1,0 +1,11 @@
+﻿l_japanese:
+ GAME_FEATURES_LOCAL_CURRENCY:0 "現地通貨"
+ GAME_FEATURES_CURRENCY_EXCHANGE_RATES:0 "為替レート"
+ GAME_FEATURES_CALL_FOR_A_CHAT:0 "$HIM_HER$ for a chatをコール"
+ GAME_FEATURES_CALL_OVER_FOR_AN_INTIMATE:0 "$HIM_HER$ over for an intimate encounterをコール"
+ GAME_FEATURES_YOU_DON_T_HAVE_A:0 "A job right nowがない。"
+ GAME_FEATURES_NEW_FRIEND:0 "新しい友達!"
+ GAME_FEATURES_NOT_FAMOUS_ENOUGH:0 "まだ有名じゃない"
+ GAME_FEATURES_YOU_NEED_TO_BECOME_MORE:0 "エージェントやプロデューサーに公の仕事をブッキングしてもらうには、もっと有名になる必要があります。"
+ GAME_FEATURES_VISIT_A_COUNTRY:0 "国を訪れる"
+ GAME_FEATURES_YOU_DON_T_HAVE_A_2:0 "A job, so nobody is holding your calendarがない。"

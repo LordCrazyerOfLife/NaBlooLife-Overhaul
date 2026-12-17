@@ -1,0 +1,6 @@
+﻿l_japanese:
+ MAIL_REPLY_WIRE_FRAUD:0 "電信詐欺"
+ MAIL_REPLY_MAKING_THREATS:0 "脅迫"
+ MAIL_REPLY_POLICE_REPORT:0 "警察への届け出"
+ MAIL_REPLY_YOU_DON_T_HAVE_ANYONE:0 "Anyone old enough to email right now. People need to be at least 10がない。"
+ MAIL_REPLY_TO:0 "移籍先:"

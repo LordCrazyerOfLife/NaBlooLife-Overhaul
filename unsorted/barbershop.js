@@ -46,7 +46,7 @@
       opts.onPick = (h) => {
         if (h === start) return; // same look as before: no charge, no change
         if ((Number(state.money) || 0) < cost) {
-          return notice("Not enough money", `This costs ${money(cost)} and you don't have it.`, null, true);
+          return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("BARBERSHOP_THIS_COSTS_AND_YOU_DON", { MONEY: money(cost) }), null, true);
         }
         state.money -= cost;
         try {
@@ -54,7 +54,7 @@
         } catch {}
         origPick(h);
         try {
-          say(`It cost me ${money(cost)}.`);
+          say(L("BARBERSHOP_IT_COST_ME", { MONEY: money(cost) }));
         } catch {}
       };
       const r = origPreview(opts);
@@ -64,7 +64,7 @@
         if (btn && !document.getElementById("flBarberPrice")) {
           const d = document.createElement("div");
           d.id = "flBarberPrice";
-          d.textContent = `Cost: ${money(cost)}`;
+          d.textContent = FL_I18N.L("BARBERSHOP_COST", { MONEY: money(cost) });
           d.style.cssText = "text-align:center;font-weight:800;margin:6px 0 2px;opacity:.85";
           btn.parentNode.insertBefore(d, btn);
         }

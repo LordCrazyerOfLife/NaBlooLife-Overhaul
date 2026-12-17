@@ -28,16 +28,16 @@ function bankEmailCard() {
   const bankMail = bankEmail();
   const bank = bankFor();
   if (!emails.length) {
-    return notice("No email", "You need an email address first. Make one in Assets → Email.", openBank, true);
+    return notice(L("BANKING_AND_NO_EMAIL"), L("BANKING_AND_YOU_NEED_AN_EMAIL_ADDRESS"), openBank, true);
   }
   socSelCard({
     icon: "emoji/1f4e7.png",
-    title: "Account Email",
-    tag: "Bank",
-    lead: `Which email should ${bank} use for alerts, receipts and password resets?${bankMail ? `<br><br>Right now it's ${bankMail.addr}.` : ""}`,
-    label: "Email:",
-    opts: emails.map((mail) => `${mail.addr}${mail.hacked ? " (locked out)" : ""}`),
-    btn: "Save",
+    title: L("BANKING_AND_ACCOUNT_EMAIL"),
+    tag: FL_I18N.L("JOBS_BANK"),
+    lead: L("BANKING_AND_WHICH_EMAIL_SHOULD_USE_FOR", { BANK: bank, VALUE: bankMail ? `<br><br>${FL_I18N.L("BANKING_AND_RIGHT_NOW_IT_S", { ADDR: bankMail.addr })}` : "" }),
+    label: L("BANKING_AND_EMAIL"),
+    opts: emails.map((mail) => `${mail.addr}${mail.hacked ? FL_I18N.L("BANKING_AND_LOCKED_OUT") : ""}`),
+    btn: FL_I18N.L("BANKING_AND_SAVE"),
     onGo: (index) => {
       const pick = emails[index];
       if (bankMail && pick.addr === bankMail.addr) {
@@ -47,8 +47,8 @@ function bankEmailCard() {
         mailTo(
           bankMail.addr,
           bank,
-          "Your email address was changed",
-          `The email on your account ending in ${state.bankAcct || "0000"} was changed to ${pick.addr}. If you didn't do this, call us right away.`,
+          L("BANKING_AND_YOUR_EMAIL_ADDRESS_WAS_CHANGED"),
+          L("BANKING_AND_THE_EMAIL_ON_YOUR_ACCOUNT", { BANK_ACCT: state.bankAcct || "0000", ADDR: pick.addr }),
           bankAddr(),
           true,
         );
@@ -56,15 +56,15 @@ function bankEmailCard() {
       state.bankEmail = pick.addr;
       bankMailTo(
         bank,
-        "Email address updated",
-        `This is now the email for your ${bank} account ending in ${state.bankAcct || "0000"}.`,
+        L("BANKING_AND_EMAIL_ADDRESS_UPDATED"),
+        L("BANKING_AND_THIS_IS_NOW_THE_EMAIL", { BANK: bank, BANK_ACCT: state.bankAcct || "0000" }),
         bankAddr(),
         true,
       );
-      say(`I changed the email on my ${bank} account to ${pick.addr}.`);
+      say(L("BANKING_AND_I_CHANGED_THE_EMAIL_ON", { BANK: bank, ADDR: pick.addr }));
       notice(
-        "Email updated",
-        `${bank} will now email ${pick.addr}.${pick.hacked ? "<br><br>Careful: you're locked out of that address." : ""}`,
+        L("BANKING_AND_EMAIL_UPDATED"),
+        L("BANKING_AND_WILL_NOW_EMAIL", { BANK: bank, ADDR: pick.addr, VALUE: pick.hacked ? `<br><br>${FL_I18N.L("BANKING_AND_CAREFUL_YOU_RE_LOCKED_OUT")}` : "" }),
         openBank,
         true,
       );
@@ -84,7 +84,7 @@ function openBank() {
   const year = socYear();
   const bank = bankFor();
   const banks = BANKS.filter((row) => row[1] <= year && (!row[2] || year <= row[2]));
-  sTitle.textContent = "BANK";
+  sTitle.textContent = FL_I18N.L("MONEY_AND_BANK");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openAssets;
@@ -102,15 +102,20 @@ function openBank() {
     hys: "#2ea043",
   };
   const card = (acct, type) =>
-    `<div class="bkc" data-acct="${acct}" style="border-left-color:${colors[type]}"><b>${acctLabel(acct)}</b><span>Available Balance</span><em>${usd(acctBal(acct))}</em>${usedIds.has(acct) ? "<i>Transactions Pending</i>" : ""}</div>`;
+    `<div class="bkc" data-acct="${acct}" style="border-left-color:${colors[type]}"><b>${acctLabel(acct)}</b><span>${FL_I18N.L("BANKING_AND_AVAILABLE_BALANCE")}</span><em>${usd(acctBal(acct))}</em>${usedIds.has(acct) ? `<i>${FL_I18N.L("BANKING_AND_TRANSACTIONS_PENDING")}</i>` : ""}</div>`;
   var acctMail;
   var uses;
   var last;
-  sList.innerHTML = `<style>#screen .bkg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px}\n        #screen .bkc{background:#fff;color:#1d2433;border-left:6px solid;border-radius:4px;padding:9px 10px;cursor:pointer;min-width:0;box-shadow:0 1px 2px rgba(0,0,0,.25)}\n        #screen .bkc b{display:block;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n        #screen .bkc span{display:block;font-size:10.5px;color:#555;margin-top:6px}#screen .bkc em{display:block;font-style:normal;font-weight:700;font-size:15px;text-align:right;margin-top:-2px}\n        #screen .bkc i{display:block;font-style:normal;font-size:10.5px;color:#c62828;margin-top:2px}\n        .phone.dark #screen .bkc{background:#1f2b40;color:#e8eef6;box-shadow:0 0 0 1px #2c3b55}.phone.dark #screen .bkc span{color:#93a4bb}.phone.dark #screen .bkc i{color:#ff7a6b}</style><div class="row">${bankLogo(bankFile(bank))}<div class="t"><b>${bank}</b><span>${state.bankOpen === "custodial" ? "Custodial account · opened by your parents" : `${1 + accts().length} account${accts().length ? "s" : ""} · tap an account for its activity`}</span></div></div>${state.bankOpen === "custodial" ? (state.age < 13 ? '<div class="row dis"><img src="emoji/1f46a.png"><div class="t"><b>Managed by your parents</b><span>You can withdraw, deposit and open your own account at 13</span></div></div>' : `<div class="row sm" id="bkOwn"><img src="emoji/1f4dd.png"><div class="t"><b>Open Your Own Account</b><span>Apply at any bank to take over your money</span></div>${CHEV}</div>`) : ""}<div class="bkg">${card("chk", "chk")}${accts()
+  sList.innerHTML = `<style>#screen .bkg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px}
+        #screen .bkc{background:#fff;color:#1d2433;border-left:6px solid;border-radius:4px;padding:9px 10px;cursor:pointer;min-width:0;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+        #screen .bkc b{display:block;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        #screen .bkc span{display:block;font-size:10.5px;color:#555;margin-top:6px}#screen .bkc em{display:block;font-style:normal;font-weight:700;font-size:15px;text-align:right;margin-top:-2px}
+        #screen .bkc i{display:block;font-style:normal;font-size:10.5px;color:#c62828;margin-top:2px}
+        .phone.dark #screen .bkc{background:#1f2b40;color:#e8eef6;box-shadow:0 0 0 1px #2c3b55}.phone.dark #screen .bkc span{color:#93a4bb}.phone.dark #screen .bkc i{color:#ff7a6b}</style><div class="row">${bankLogo(bankFile(bank))}<div class="t"><b>${bank}</b><span>${state.bankOpen === "custodial" ? L("BANKING_AND_CUSTODIAL_ACCOUNT_OPENED_BY_YOUR") : L("BANKING_AND_ACCOUNT_TAP_AN_ACCOUNT_FOR", { VALUE: 1 + accts().length, VALUE_2: accts().length ? "s" : "" })}</span></div></div>${state.bankOpen === "custodial" ? (state.age < 13 ? `<div class="row dis"><img src="emoji/1f46a.png"><div class="t"><b>${FL_I18N.L("BANKING_AND_MANAGED_BY_YOUR_PARENTS")}</b><span>${FL_I18N.L("BANKING_AND_YOU_CAN_WITHDRAW_DEPOSIT_AND")}</span></div></div>` : `<div class="row sm" id="bkOwn"><img src="emoji/1f4dd.png"><div class="t"><b>${FL_I18N.L("BANKING_AND_OPEN_YOUR_OWN_ACCOUNT")}</b><span>${FL_I18N.L("BANKING_AND_APPLY_AT_ANY_BANK_TO")}</span></div>${CHEV}</div>`) : ""}<div class="bkg">${card("chk", "chk")}${accts()
     .map((acct) => card(acct.num, acct.type))
     .join(
       "",
-    )}</div>${activityRow(txs, "bkAct")}<div class="row sm" id="bkXfer"><img src="emoji/1f501.png"><div class="t"><b>Transfer Money</b><span>Between your checking and savings</span></div>${DOTS}</div><div class="row sm" id="bkNew"><img src="emoji/1f4dd.png"><div class="t"><b>Open an Account</b><span>Savings, money market and more</span></div>${DOTS}</div><div class="row sm" id="bkOut"><img src="emoji/1f4b5.png"><div class="t"><b>Withdraw Cash</b><span>Cash on hand: ${usd(state.cash || 0)}</span></div>${DOTS}</div><div class="row sm" id="bkIn"><img src="emoji/1f3e6.png"><div class="t"><b>Deposit Cash</b><span>Put your cash back in checking</span></div>${DOTS}</div><div class="row sm" id="bkTax"><img src="emoji/1f9fe.png"><div class="t"><b>Taxes</b><span>${(last = state.taxHistory || []).length ? `${usd(last.reduce((sum, item) => sum + (item.tax || 0), 0))} paid in all · ${usd(last[last.length - 1].tax || 0)} last year` : "No taxes paid yet"}</span></div>${DOTS}</div><div class="row sm" id="bkPw"><img src="emoji/1f512.png"><div class="t"><b>Password</b><span>${((uses = pwReuse(bankPwOf(), "bank")), uses ? `Used on ${uses} other account${uses > 1 ? "s" : ""}` : "Change your online banking password")}</span></div>${DOTS}</div><div class="row sm" id="bkMail"><img src="emoji/1f4e7.png"><div class="t"><b>Account Email</b><span>${((acctMail = bankEmail()), acctMail ? `${acctMail.addr}${acctMail.hacked ? " · locked out" : ""}` : "No email on file")}</span></div>${DOTS}</div>${state.bankHack && !state.bankHack.done ? `<div class="row sm" id="bkDispute"><img src="emoji/26a0-fe0f.png"><div class="t"><b style="color:#e2401f">Dispute Stolen Money</b><span>${usd(state.bankHack.amt)} wired out by hackers</span></div>${DOTS}</div>` : ""}<div class="sec">Banks</div>${banks.map((pair) => `<div class="row${pair[0] === bank ? " dis" : ""}" data-bank="${pair[0]}">${bankLogo(pair[3])}<div class="t"><b>${pair[0]}${pair[0] === bank ? " <em>(Your bank)</em>" : ""}</b><span>${pair[0] === bank ? "Your paychecks go here" : "Move your money here"}</span></div>${pair[0] === bank ? "" : DOTS}</div>`).join("")}`;
+    )}</div>${activityRow(txs, "bkAct")}<div class="row sm" id="bkXfer"><img src="emoji/1f501.png"><div class="t"><b>${FL_I18N.L("MONEY_AND_TRANSFER_MONEY")}</b><span>${FL_I18N.L("BANKING_AND_BETWEEN_YOUR_CHECKING_AND_SAVINGS")}</span></div>${DOTS}</div><div class="row sm" id="bkNew"><img src="emoji/1f4dd.png"><div class="t"><b>${FL_I18N.L("MONEY_AND_OPEN_AN_ACCOUNT")}</b><span>${FL_I18N.L("BANKING_AND_SAVINGS_MONEY_MARKET_AND_MORE")}</span></div>${DOTS}</div><div class="row sm" id="bkOut"><img src="emoji/1f4b5.png"><div class="t"><b>${FL_I18N.L("MONEY_AND_WITHDRAW_CASH")}</b><span>${FL_I18N.L("BANKING_AND_CASH_ON_HAND", { USD: usd(state.cash || 0) })}</span></div>${DOTS}</div><div class="row sm" id="bkIn"><img src="emoji/1f3e6.png"><div class="t"><b>${FL_I18N.L("MONEY_AND_DEPOSIT_CASH")}</b><span>${FL_I18N.L("BANKING_AND_PUT_YOUR_CASH_BACK_IN")}</span></div>${DOTS}</div><div class="row sm" id="bkTax"><img src="emoji/1f9fe.png"><div class="t"><b>${FL_I18N.L("SPEND_EVENTS_TAXES")}</b><span>${(last = state.taxHistory || []).length ? L("BANKING_AND_PAID_IN_ALL_LAST_YEAR", { USD: usd(last.reduce((sum, item) => sum + (item.tax || 0), 0)), USD_2: usd(last[last.length - 1].tax || 0) }) : L("BANKING_AND_NO_TAXES_PAID_YET")}</span></div>${DOTS}</div><div class="row sm" id="bkPw"><img src="emoji/1f512.png"><div class="t"><b>${FL_I18N.L("BANKING_AND_PASSWORD_2")}</b><span>${(uses = pwReuse(bankPwOf(), "bank")), uses ? L("BANKING_AND_USED_ON_OTHER_ACCOUNT", { USES: uses, VALUE: uses > 1 ? "s" : "" }) : L("BANKING_AND_CHANGE_YOUR_ONLINE_BANKING_PASSWORD")}</span></div>${DOTS}</div><div class="row sm" id="bkMail"><img src="emoji/1f4e7.png"><div class="t"><b>${FL_I18N.L("BANKING_AND_ACCOUNT_EMAIL")}</b><span>${(acctMail = bankEmail()), acctMail ? `${acctMail.addr}${acctMail.hacked ? FL_I18N.L("BANKING_AND_LOCKED_OUT_2") : ""}` : L("BANKING_AND_NO_EMAIL_ON_FILE")}</span></div>${DOTS}</div>${state.bankHack && !state.bankHack.done ? `<div class="row sm" id="bkDispute"><img src="emoji/26a0-fe0f.png"><div class="t"><b style="color:#e2401f">${FL_I18N.L("BANKING_AND_DISPUTE_STOLEN_MONEY")}</b><span>${FL_I18N.L("BANKING_AND_WIRED_OUT_BY_HACKERS", { USD: usd(state.bankHack.amt) })}</span></div>${DOTS}</div>` : ""}<div class="sec">${FL_I18N.L("BANKING_AND_BANKS")}</div>${banks.map((pair) => `<div class="row${pair[0] === bank ? " dis" : ""}" data-bank="${pair[0]}">${bankLogo(pair[3])}<div class="t"><b>${pair[0]}${pair[0] === bank ? ` <em>${FL_I18N.L("BANKING_AND_YOUR_BANK")}</em>` : ""}</b><span>${pair[0] === bank ? L("BANKING_AND_YOUR_PAYCHECKS_GO_HERE") : L("BANKING_AND_MOVE_YOUR_MONEY_HERE")}</span></div>${pair[0] === bank ? "" : DOTS}</div>`).join("")}`;
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-acct]").forEach(
     (el) =>
@@ -128,7 +133,7 @@ function openBank() {
   );
   document.getElementById("bkAct").onclick = () => {
     play("choice");
-    activityCard(txs, `${bank} Activity`);
+    activityCard(txs, FL_I18N.L("BANKING_AND_ACTIVITY", { BANK: bank }));
   };
   document.getElementById("bkXfer").onclick = () => {
     play("choice");
@@ -141,8 +146,8 @@ function openBank() {
       (pw) => {
         state.bankPw = pw;
         state.bankPwY = socYear();
-        say(`I changed my ${bank} password.`);
-        notice("Password changed", `Your ${bank} online banking password is updated.`, openBank, true);
+        say(L("BANKING_AND_I_CHANGED_MY_PASSWORD", { BANK: bank }));
+        notice(L("BANKING_AND_PASSWORD_CHANGED"), L("BANKING_AND_YOUR_ONLINE_BANKING_PASSWORD_IS", { BANK: bank }), openBank, true);
       },
       bankPwOf(),
       "bank",
@@ -189,27 +194,27 @@ function openBank() {
         if (bankName !== bank) {
           play("choice");
           if (state.age < 13) {
-            return notice("Too young", "Your parents handle your money until you're 13.", null, true);
+            return notice(L("JOBS_AND_TOO_YOUNG_2"), L("MONEY_AND_YOUR_PARENTS_HANDLE_YOUR_MONEY"), null, true);
           }
           socSelCard({
             icon: "emoji/1f3e6.png",
             title: bankName,
-            tag: "Bank",
-            lead: `Close your ${bank} accounts and move everything to ${bankName}? Your paychecks will go to ${bankName} from now on.`,
-            btn: `Switch to ${bankName}`,
+            tag: FL_I18N.L("JOBS_BANK"),
+            lead: L("BANKING_AND_CLOSE_YOUR_ACCOUNTS_AND_MOVE", { BANK: bank, BANK_NAME: bankName, BANK_NAME_2: bankName }),
+            btn: L("BANKING_AND_SWITCH_TO", { BANK_NAME: bankName }),
             onGo: () => {
               const from = bank;
               state.bank = bankName;
               state.bankAcct = String(rint(1000, 9999));
               bankMailTo(
                 bankName,
-                `Welcome to ${bankName}`,
-                `Your new checking account ending in ${state.bankAcct} is open. We moved over your balance of ${usd(state.money)} from ${from}.`,
+                L("MONEY_AND_WELCOME_TO_2", { BANK_NAME: bankName }),
+                L("BANKING_AND_YOUR_NEW_CHECKING_ACCOUNT_ENDING", { BANK_ACCT: state.bankAcct, USD: usd(state.money), FROM: from }),
                 bankAddr(),
                 true,
               );
-              say(`I moved my money from ${from} to ${bankName}.`);
-              notice("New bank", `Your money is now at ${bankName}.`, openBank, true);
+              say(L("BANKING_AND_I_MOVED_MY_MONEY_FROM", { FROM: from, BANK_NAME: bankName }));
+              notice(L("BANKING_AND_NEW_BANK"), L("BANKING_AND_YOUR_MONEY_IS_NOW_AT", { BANK_NAME: bankName }), openBank, true);
             },
           });
         }
@@ -224,29 +229,29 @@ function openBank() {
 const BANKS_1800 = () =>
   (state.country === "us"
     ? [
-        ["Bank of North America", 1781, 0, "commercial", 1.5],
-        ["Bank of New York", 1784, 0, "commercial", 1.5],
-        ["Bank of the United States", 1791, 1811, "national", 2],
-        ["Second Bank of the United States", 1816, 1836, "national", 2],
-        ["Philadelphia Saving Fund Society", 1816, 0, "savings", 4.5],
-        ["Bank for Savings in New York", 1819, 0, "savings", 5],
-        ["Merchants Bank", 1803, 0, "commercial", 1.5],
-        ["Wells, Fargo & Company", 1852, 0, "express", 1],
-        ["Boston Five Cents Savings Bank", 1854, 0, "savings", 4],
-        ["First National Bank", 1863, 0, "national", 2],
-        ["Freedman's Savings Bank", 1865, 1874, "savings", 5],
-        ["Chase National Bank", 1877, 0, "national", 2],
+        [L("BANKING_AND_BANK_OF_NORTH_AMERICA"), 1781, 0, "commercial", 1.5],
+        [L("BANKING_AND_BANK_OF_NEW_YORK"), 1784, 0, "commercial", 1.5],
+        [L("BANKING_AND_BANK_OF_THE_UNITED_STATES"), 1791, 1811, "national", 2],
+        [L("BANKING_AND_SECOND_BANK_OF_THE_UNITED"), 1816, 1836, "national", 2],
+        [L("BANKING_AND_PHILADELPHIA_SAVING_FUND_SOCIETY"), 1816, 0, "savings", 4.5],
+        [L("BANKING_AND_BANK_FOR_SAVINGS_IN_NEW"), 1819, 0, "savings", 5],
+        [L("BANKING_AND_MERCHANTS_BANK"), 1803, 0, "commercial", 1.5],
+        [L("BANKING_AND_WELLS_FARGO_COMPANY"), 1852, 0, "express", 1],
+        [L("BANKING_AND_BOSTON_FIVE_CENTS_SAVINGS_BANK"), 1854, 0, "savings", 4],
+        [L("BANKING_AND_FIRST_NATIONAL_BANK"), 1863, 0, "national", 2],
+        [L("BANKING_AND_FREEDMAN_S_SAVINGS_BANK"), 1865, 1874, "savings", 5],
+        [L("BANKING_AND_CHASE_NATIONAL_BANK"), 1877, 0, "national", 2],
       ]
     : [
-        ["Bank of England", 1694, 0, "central", 0],
-        ["Coutts & Co", 1692, 0, "private", 1],
-        ["Barings Bank", 1762, 0, "merchant", 1.5],
-        ["Lloyds Bank", 1765, 0, "commercial", 1.5],
-        ["Trustee Savings Bank", 1810, 0, "savings", 3],
-        ["National Provincial Bank", 1833, 0, "commercial", 1.5],
-        ["Midland Bank", 1836, 0, "commercial", 1.5],
-        ["Overend, Gurney & Co", 1800, 1866, "discount", 3],
-        ["Post Office Savings Bank", 1861, 0, "savings", 2.5],
+        [L("BANKING_AND_BANK_OF_ENGLAND"), 1694, 0, "central", 0],
+        [L("BANKING_AND_COUTTS_CO"), 1692, 0, "private", 1],
+        [L("BANKING_AND_BARINGS_BANK"), 1762, 0, "merchant", 1.5],
+        [L("BANKING_AND_LLOYDS_BANK"), 1765, 0, "commercial", 1.5],
+        [L("BANKING_AND_TRUSTEE_SAVINGS_BANK"), 1810, 0, "savings", 3],
+        [L("BANKING_AND_NATIONAL_PROVINCIAL_BANK"), 1833, 0, "commercial", 1.5],
+        [L("BANKING_AND_MIDLAND_BANK"), 1836, 0, "commercial", 1.5],
+        [L("BANKING_AND_OVEREND_GURNEY_CO"), 1800, 1866, "discount", 3],
+        [L("BANKING_AND_POST_OFFICE_SAVINGS_BANK"), 1861, 0, "savings", 2.5],
       ]
   ).map(([name, from, to, kind, rate]) => ({
     name: name,
@@ -256,14 +261,14 @@ const BANKS_1800 = () =>
     rate: rate,
   }));
 const BANK_KIND = {
-  commercial: "Commercial bank",
-  national: "National bank",
-  savings: "Savings bank",
-  express: "Express company and bank",
-  central: "The nation's central bank",
-  private: "Private bank for the wealthy",
-  merchant: "Merchant bank",
-  discount: "Discount house",
+  commercial: L("BANKING_AND_COMMERCIAL_BANK"),
+  national: L("BANKING_AND_NATIONAL_BANK"),
+  savings: L("BANKING_AND_SAVINGS_BANK"),
+  express: L("BANKING_AND_EXPRESS_COMPANY_AND_BANK"),
+  central: L("BANKING_AND_THE_NATION_S_CENTRAL_BANK"),
+  private: L("BANKING_AND_PRIVATE_BANK_FOR_THE_WEALTHY"),
+  merchant: L("BANKING_AND_MERCHANT_BANK"),
+  discount: L("BANKING_AND_DISCOUNT_HOUSE"),
 };
 const BANK_RISK = {
   commercial: 0.3,
@@ -278,20 +283,20 @@ const BANK_RISK = {
 const BANK_PANICS = () =>
   state.country === "us"
     ? {
-        1819: "the Panic of 1819",
-        1837: "the Panic of 1837",
-        1857: "the Panic of 1857",
-        1873: "the Panic of 1873",
-        1884: "the Panic of 1884",
-        1893: "the Panic of 1893",
+        1819: L("BANKING_AND_THE_PANIC_OF_1819"),
+        1837: L("BANKING_AND_THE_PANIC_OF_1837"),
+        1857: L("BANKING_AND_THE_PANIC_OF_1857"),
+        1873: L("BANKING_AND_THE_PANIC_OF_1873"),
+        1884: L("BANKING_AND_THE_PANIC_OF_1884"),
+        1893: L("BANKING_AND_THE_PANIC_OF_1893"),
       }
     : {
-        1825: "the Panic of 1825",
-        1847: "the Panic of 1847",
-        1857: "the Panic of 1857",
-        1866: "the collapse of Overend, Gurney",
-        1878: "the City of Glasgow Bank failure",
-        1890: "the Baring crisis",
+        1825: L("BANKING_AND_THE_PANIC_OF_1825"),
+        1847: L("BANKING_AND_THE_PANIC_OF_1847"),
+        1857: L("BANKING_AND_THE_PANIC_OF_1857"),
+        1866: L("BANKING_AND_THE_COLLAPSE_OF_OVEREND_GURNEY"),
+        1878: L("BANKING_AND_THE_CITY_OF_GLASGOW_BANK"),
+        1890: L("BANKING_AND_THE_BARING_CRISIS"),
       };
 const yearOld = () => state.birthYear + state.age;
 const banksOpen1800 = () =>
@@ -316,15 +321,15 @@ function openBank1800() {
   const age = yearOld();
   const loan = state.bankLoan1800;
   const young = state.age < 13;
-  sTitle.textContent = "BANK";
+  sTitle.textContent = FL_I18N.L("MONEY_AND_BANK");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openAssets;
   const txs = (state.bankTx || []).filter((tx) => tx.amt);
-  sList.innerHTML = `<div class="row"><img src="emoji/1f3e6.png" alt=""><div class="t"><b>${bank.name}</b><span>${BANK_KIND[bank.kind]} · founded ${bank.from}</span></div></div><div class="row" id="bk8Book"><img src="emoji/1f4d4.png" alt=""><div class="t"><b>Passbook Savings · ${usd(state.money)}</b><span>${bank.rate ? `Pays ${bank.rate}% interest a year` : "Pays no interest on deposits"} · ${txs.length} entr${txs.length === 1 ? "y" : "ies"} in the passbook</span></div>${CHEV}</div>${young ? '<div class="row dis"><img src="emoji/1f46a.png" alt=""><div class="t"><b>Kept by your parents</b><span>Your parents hold your passbook until you\'re 13</span></div></div>' : `<div class="sec">The Teller's Window · open Monday to Saturday, 10 to 3</div><div class="row sm" id="bk8In"><img src="emoji/1fa99.png" alt=""><div class="t"><b>Deposit Cash</b><span>Hand coins and notes to the teller to be written in your passbook</span></div>${DOTS}</div><div class="row sm" id="bk8Out"><img src="emoji/1f4b5.png" alt=""><div class="t"><b>Withdraw Cash</b><span>Draw money from your passbook in person</span></div>${DOTS}</div><div class="row sm dis"><img src="emoji/1f3e0.png" alt=""><div class="t"><b>Cash Kept at Home · ${usd(state.cash || 0)}</b><span>Hidden under the floorboards. Thieves and fires can take it</span></div></div><div class="sec">The Banker's Office</div><div class="row sm" id="bk8Loan"><img src="emoji/1f4dc.png" alt=""><div class="t"><b>${loan ? `Loan · ${usd(loan.left)} owed` : "Ask the Banker for a Loan"}</b><span>${loan ? `${usd(loan.pay)} due each year · ${loan.yrs} year${loan.yrs === 1 ? "" : "s"} left` : "Borrow against your wages or your property"}</span></div>${DOTS}</div>`}<div class="row sm dis"><img src="emoji/26a0-fe0f.png" alt=""><div class="t"><b>No one guarantees your deposits</b><span>If ${bank.name} fails in a panic, your savings can be lost</span></div></div><div class="sec">Banks in ${age}</div>${banksOpen1800()
+  sList.innerHTML = `<div class="row"><img src="emoji/1f3e6.png" alt=""><div class="t"><b>${bank.name}</b><span>${FL_I18N.L("BANKING_AND_FOUNDED", { BANK_KIND: BANK_KIND[bank.kind], FROM: bank.from })}</span></div></div><div class="row" id="bk8Book"><img src="emoji/1f4d4.png" alt=""><div class="t"><b>${FL_I18N.L("BANKING_AND_PASSBOOK_SAVINGS", { USD: usd(state.money) })}</b><span>${FL_I18N.L("BANKING_AND_ENTR_IN_THE_PASSBOOK", { L: bank.rate ? L("BANKING_AND_PAYS_INTEREST_A_YEAR", { RATE: bank.rate }) : L("BANKING_AND_PAYS_NO_INTEREST_ON_DEPOSITS"), LENGTH: txs.length, VALUE: txs.length === 1 ? "y" : "ies" })}</span></div>${CHEV}</div>${young ? `<div class="row dis"><img src="emoji/1f46a.png" alt=""><div class="t"><b>${FL_I18N.L("BANKING_AND_KEPT_BY_YOUR_PARENTS")}</b><span>${FL_I18N.L("BANKING_AND_YOUR_PARENTS_HOLD_YOUR_PASSBOOK")}</span></div></div>` : `<div class="sec">${FL_I18N.L("BANKING_AND_THE_TELLER_S_WINDOW_OPEN")}</div><div class="row sm" id="bk8In"><img src="emoji/1fa99.png" alt=""><div class="t"><b>${FL_I18N.L("MONEY_AND_DEPOSIT_CASH")}</b><span>${FL_I18N.L("BANKING_AND_HAND_COINS_AND_NOTES_TO")}</span></div>${DOTS}</div><div class="row sm" id="bk8Out"><img src="emoji/1f4b5.png" alt=""><div class="t"><b>${FL_I18N.L("MONEY_AND_WITHDRAW_CASH")}</b><span>${FL_I18N.L("BANKING_AND_DRAW_MONEY_FROM_YOUR_PASSBOOK")}</span></div>${DOTS}</div><div class="row sm dis"><img src="emoji/1f3e0.png" alt=""><div class="t"><b>${FL_I18N.L("BANKING_AND_CASH_KEPT_AT_HOME", { USD: usd(state.cash || 0) })}</b><span>${FL_I18N.L("BANKING_AND_HIDDEN_UNDER_THE_FLOORBOARDS_THIEVES")}</span></div></div><div class="sec">${FL_I18N.L("BANKING_AND_THE_BANKER_S_OFFICE")}</div><div class="row sm" id="bk8Loan"><img src="emoji/1f4dc.png" alt=""><div class="t"><b>${loan ? L("BANKING_AND_LOAN_OWED", { USD: usd(loan.left) }) : L("BANKING_AND_ASK_THE_BANKER_FOR_A")}</b><span>${loan ? L("BANKING_AND_DUE_EACH_YEAR_YEAR_LEFT", { USD: usd(loan.pay), YRS: loan.yrs, VALUE: loan.yrs === 1 ? "" : "s" }) : L("BANKING_AND_BORROW_AGAINST_YOUR_WAGES_OR")}</span></div>${DOTS}</div>`}<div class="row sm dis"><img src="emoji/26a0-fe0f.png" alt=""><div class="t"><b>${FL_I18N.L("BANKING_AND_NO_ONE_GUARANTEES_YOUR_DEPOSITS")}</b><span>${FL_I18N.L("BANKING_AND_IF_FAILS_IN_A_PANIC", { NAME: bank.name })}</span></div></div><div class="sec">${FL_I18N.L("BANKING_AND_BANKS_IN", { AGE: age })}</div>${banksOpen1800()
     .map(
       (row) =>
-        `<div class="row${row.name === bank.name ? " dis" : ""}" data-b8="${row.name}"><img src="emoji/1f3e6.png" alt=""><div class="t"><b>${row.name}${row.name === bank.name ? " <em>(Your bank)</em>" : ""}</b><span>${BANK_KIND[row.kind]} · ${row.rate ? `${row.rate}% interest` : "no interest"}${bankMin1800(row) ? ` · only takes clients with ${usd(bankMin1800(row))} or more` : ""}</span></div>${row.name === bank.name ? "" : DOTS}</div>`,
+        `<div class="row${row.name === bank.name ? " dis" : ""}" data-b8="${row.name}"><img src="emoji/1f3e6.png" alt=""><div class="t"><b>${row.name}${row.name === bank.name ? ` <em>${FL_I18N.L("BANKING_AND_YOUR_BANK")}</em>` : ""}</b><span>${BANK_KIND[row.kind]} · ${row.rate ? FL_I18N.L("BANKING_AND_INTEREST", { RATE: row.rate }) : L("BANKING_AND_NO_INTEREST")}${bankMin1800(row) ? FL_I18N.L("BANKING_AND_ONLY_TAKES_CLIENTS_WITH_OR", { USD: usd(bankMin1800(row)) }) : ""}</span></div>${row.name === bank.name ? "" : DOTS}</div>`,
     )
     .join("")}`;
   sList.scrollTop = 0;
@@ -352,40 +357,40 @@ function openBank1800() {
           play("choice");
           if (young) {
             return notice(
-              "Too young",
-              "Your parents decide where your savings are kept until you're 13.",
+              L("JOBS_AND_TOO_YOUNG_2"),
+              L("BANKING_AND_YOUR_PARENTS_DECIDE_WHERE_YOUR"),
               null,
               true,
             );
           } else if (state.money < bankMin1800(target)) {
             return notice(
-              "Turned away",
-              `${target.name} only takes clients with at least ${usd(bankMin1800(target))} to deposit.`,
+              L("JOBS_AND_TURNED_AWAY"),
+              L("BANKING_AND_ONLY_TAKES_CLIENTS_WITH_AT", { NAME: target.name, USD: usd(bankMin1800(target)) }),
               null,
               true,
             );
           } else {
             jCard({
-              tag: "Bank",
+              tag: FL_I18N.L("JOBS_BANK"),
               iconSrc: "emoji/1f3e6.png",
               title: target.name,
               close: true,
-              lead: `Close your passbook at ${bank.name}, carry your ${usd(state.money)} across town and open a new one at ${target.name}?`,
+              lead: L("BANKING_AND_CLOSE_YOUR_PASSBOOK_AT_CARRY", { NAME: bank.name, USD: usd(state.money), NAME_2: target.name }),
               rows: [
-                ["Kind", BANK_KIND[target.kind]],
-                ["Founded", target.from],
-                ["Interest", target.rate ? `${target.rate}% a year` : "None"],
+                [FL_I18N.L("BANKING_AND_KIND"), BANK_KIND[target.kind]],
+                [FL_I18N.L("BANKING_AND_FOUNDED_2"), target.from],
+                [FL_I18N.L("MONEY_AND_INTEREST"), target.rate ? FL_I18N.L("BANKING_AND_A_YEAR", { RATE: target.rate }) : FL_I18N.L("JOBS_NONE")],
               ],
               choices: [
                 [
-                  `Move to ${target.name}`,
+                  L("BANKING_AND_MOVE_TO", { NAME: target.name }),
                   () => {
                     const name = bank.name;
                     state.bank = target.name;
-                    say(`I closed my passbook at ${name} and moved my savings to ${target.name}.`);
+                    say(L("BANKING_AND_I_CLOSED_MY_PASSBOOK_AT", { NAME: name, NAME_2: target.name }));
                     notice(
-                      "New passbook",
-                      `Your savings are now kept at ${target.name}.`,
+                      L("BANKING_AND_NEW_PASSBOOK"),
+                      L("BANKING_AND_YOUR_SAVINGS_ARE_NOW_KEPT", { NAME: target.name }),
                       openBank1800,
                       true,
                     );
@@ -405,21 +410,21 @@ function passbookCard(bank, txs) {
     .slice(-14)
     .reverse()
     .map((tx) => [
-      `${tx.y} · ${tx.amt > 0 ? "Deposit" : "Withdrawal"}`,
+      `${tx.y} · ${tx.amt > 0 ? FL_I18N.L("MONEY_AND_DEPOSIT_2") : FL_I18N.L("BANKING_AND_WITHDRAWAL")}`,
       `${tx.amt > 0 ? "" : "−"}${usd(Math.abs(tx.amt))}`,
     ]);
   jCard({
     tag: bank.name,
     iconSrc: "emoji/1f4d4.png",
-    title: "Your Passbook",
+    title: L("BANKING_AND_YOUR_PASSBOOK"),
     close: true,
     lead:
-      "The clerk writes every deposit and withdrawal in your passbook by hand. " +
-      (bank.rate ? "Interest is added once a year." : ""),
+      FL_I18N.L("BANKING_AND_THE_CLERK_WRITES_EVERY_DEPOSIT") +
+      (bank.rate ? L("BANKING_AND_INTEREST_IS_ADDED_ONCE_A") : ""),
     rows: [
-      ["Balance", usd(state.money)],
-      ...(state.bankInt1800 ? [["Interest last year", usd(state.bankInt1800)]] : []),
-      ...(rows.length ? rows : [["Entries", "None yet"]]),
+      [FL_I18N.L("MONEY_AND_BALANCE_2"), usd(state.money)],
+      ...(state.bankInt1800 ? [[L("BANKING_AND_INTEREST_LAST_YEAR"), usd(state.bankInt1800)]] : []),
+      ...(rows.length ? rows : [[FL_I18N.L("BANKING_AND_ENTRIES"), L("BANKING_AND_NONE_YET")]]),
     ],
     ok: () => {},
   });
@@ -430,15 +435,15 @@ function passbookCard(bank, txs) {
 
 function askLoan1800() {
   if (state.age < 21) {
-    return notice("Too young", "The banker won't lend money to anyone under 21.", null, true);
+    return notice(L("JOBS_AND_TOO_YOUNG_2"), L("BANKING_AND_THE_BANKER_WON_T_LEND"), null, true);
   }
   const oldProps = (state.props || []).filter((prop) => prop.old);
   const hasJob = state.job && state.job.pay > 0;
   const bank = myBank1800();
   if (!hasJob && !oldProps.length) {
     return notice(
-      "Loan refused",
-      `The banker at ${bank.name} looks you up and down. "No wages and no property? I'm afraid not."`,
+      L("BANKING_AND_LOAN_REFUSED"),
+      L("BANKING_AND_THE_BANKER_AT_LOOKS_YOU", { NAME: bank.name }),
       null,
       true,
     );
@@ -452,20 +457,20 @@ function askLoan1800() {
     .map((share) => cents(base * share))
     .filter((amt, index, list) => amt >= 0.5 && list.indexOf(amt) === index);
   if (!amounts.length) {
-    return notice("Loan refused", "The banker says your security is too small to lend against.", null, true);
+    return notice(L("BANKING_AND_LOAN_REFUSED"), L("BANKING_AND_THE_BANKER_SAYS_YOUR_SECURITY"), null, true);
   }
   jCard({
     tag: bank.name,
     iconSrc: "emoji/1f4dc.png",
-    title: "A Loan from the Banker",
+    title: L("BANKING_AND_A_LOAN_FROM_THE_BANKER"),
     close: true,
-    lead: `The banker will lend against your ${oldProps.length ? "property" : "wages"} at ${rate}% a year, repaid over five years. ${oldProps.length ? "Miss your payments and the bank takes your house." : "Miss your payments and the bank takes you to court."}`,
+    lead: L("BANKING_AND_THE_BANKER_WILL_LEND_AGAINST", { VALUE: oldProps.length ? "property" : "wages", RATE: rate, VALUE_2: oldProps.length ? L("BANKING_AND_MISS_YOUR_PAYMENTS_AND_THE") : L("BANKING_AND_MISS_YOUR_PAYMENTS_AND_THE_2") }),
     rows: [
-      ["Interest", `${rate}% a year`],
-      ["Term", "5 years"],
+      [FL_I18N.L("MONEY_AND_INTEREST"), FL_I18N.L("BANKING_AND_A_YEAR", { RATE: rate })],
+      [FL_I18N.L("BANKING_AND_TERM"), "5 years"],
     ],
     choices: amounts.map((amt) => [
-      `Borrow ${usd(amt)}`,
+      FL_I18N.L("BANKING_AND_BORROW", { USD: usd(amt) }),
       () => {
         const owed = cents(amt * (1 + (rate / 100) * 5));
         const yearly = cents(owed / 5);
@@ -479,10 +484,10 @@ function askLoan1800() {
         };
         state.money = cents(state.money + amt);
         renderStats();
-        say(`I borrowed ${usd(amt)} from ${bank.name}.`);
+        say(L("BANKING_AND_I_BORROWED_FROM", { USD: usd(amt), NAME: bank.name }));
         notice(
-          "Loan granted",
-          `${bank.name} lent you ${usd(amt)}. You'll repay ${usd(yearly)} a year for five years.`,
+          L("BANKING_AND_LOAN_GRANTED"),
+          L("BANKING_AND_LENT_YOU_YOU_LL_REPAY", { NAME: bank.name, USD: usd(amt), USD_2: usd(yearly) }),
           openBank1800,
           true,
         );
@@ -495,27 +500,27 @@ function loanCard1800() {
   jCard({
     tag: loan.bank,
     iconSrc: "emoji/1f4dc.png",
-    title: "Your Loan",
+    title: L("BANKING_AND_YOUR_LOAN"),
     close: true,
-    lead: `You borrowed ${usd(loan.amt)} from ${loan.bank}.`,
+    lead: L("BANKING_AND_YOU_BORROWED_FROM", { USD: usd(loan.amt), BANK: loan.bank }),
     rows: [
-      ["Still Owed", usd(loan.left)],
-      ["Yearly Payment", usd(loan.pay)],
-      ["Years Left", loan.yrs],
-      ["Savings", usd(state.money)],
+      [L("BANKING_AND_STILL_OWED"), usd(loan.left)],
+      [L("BANKING_AND_YEARLY_PAYMENT"), usd(loan.pay)],
+      [L("BANKING_AND_YEARS_LEFT"), loan.yrs],
+      [FL_I18N.L("SETUP_AND_SAVINGS"), usd(state.money)],
     ],
     choices: [
       [
-        `Pay it all off (${usd(loan.left)})`,
+        L("BANKING_AND_PAY_IT_ALL_OFF", { USD: usd(loan.left) }),
         () => {
           if (state.money < loan.left) {
-            return notice("Not enough money", `You need ${usd(loan.left)} to clear the loan.`, null, true);
+            return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("BANKING_AND_YOU_NEED_TO_CLEAR_THE", { USD: usd(loan.left) }), null, true);
           }
           state.money = cents(state.money - loan.left);
           state.bankLoan1800 = null;
           renderStats();
-          say(`I paid off my loan from ${loan.bank}.`);
-          notice("Paid off", 'The banker stamps your loan paper "paid in full".', openBank1800, true);
+          say(L("BANKING_AND_I_PAID_OFF_MY_LOAN", { BANK: loan.bank }));
+          notice(L("HOUSING_CARS_PAID_OFF"), L("BANKING_AND_THE_BANKER_STAMPS_YOUR_LOAN"), openBank1800, true);
         },
       ],
     ],
@@ -528,20 +533,20 @@ function loanCard1800() {
 function openPayApps() {
   const year = socYear();
   const paid = (state.payApps ||= {});
-  sTitle.textContent = "PAYMENT APPS";
+  sTitle.textContent = L("BANKING_AND_PAYMENT_APPS");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openAssets;
   const makeRow = (app) => {
     const link = paid[app.id];
     const ready = year >= app.y;
-    return `<div class="row${ready ? "" : " dis"}" ${ready ? `data-app="${app.id}"` : ""}>${bankLogo(app.logo, "1f4b3")}<div class="t"><b>${appName(app)}</b>${ready ? `<span>${link ? `Linked to ${bankFor()} · since ${link.since}` : "Link it to your bank"}</span>` : ""}</div>${ready ? (link ? CHEV : DOTS) : ""}</div>`;
+    return `<div class="row${ready ? "" : " dis"}" ${ready ? `data-app="${app.id}"` : ""}>${bankLogo(app.logo, "1f4b3")}<div class="t"><b>${appName(app)}</b>${ready ? `<span>${link ? L("BANKING_AND_LINKED_TO_SINCE", { BANK_FOR: bankFor(), SINCE: link.since }) : L("BANKING_AND_LINK_IT_TO_YOUR_BANK")}</span>` : ""}</div>${ready ? (link ? CHEV : DOTS) : ""}</div>`;
   };
   const linked = PAY_APPS.filter((app) => paid[app.id]);
   const unlinked = PAY_APPS.filter((app) => !paid[app.id]);
   sList.innerHTML =
-    (linked.length ? '<div class="sec">Your Apps</div>' + linked.map(makeRow).join("") : "") +
-    '<div class="sec">Available</div>' +
+    (linked.length ? `<div class="sec">${FL_I18N.L("BANKING_AND_YOUR_APPS")}</div>` + linked.map(makeRow).join("") : "") +
+    `<div class="sec">${FL_I18N.L("MONEY_AND_AVAILABLE")}</div>` +
     unlinked.map(makeRow).join("");
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-app]").forEach(
@@ -552,14 +557,14 @@ function openPayApps() {
         if (paid[payApp.id]) {
           return openPayApp(payApp);
         } else if (state.age < payApp.age) {
-          return notice("Too young", `You need to be ${payApp.age} to use ${appName(payApp)}.`, null, true);
+          return notice(L("JOBS_AND_TOO_YOUNG_2"), L("BANKING_AND_YOU_NEED_TO_BE_TO", { AGE: payApp.age, APP_NAME: appName(payApp) }), null, true);
         } else if (bankOpen()) {
           socSelCard({
             icon: "emoji/1f4b3.png",
             title: appName(payApp),
-            tag: "Payment Apps",
-            lead: `Sign up for ${appName(payApp)} and link it to your ${bankFor()} account?`,
-            btn: "Link my bank",
+            tag: L("BANKING_AND_PAYMENT_APPS_2"),
+            lead: L("BANKING_AND_SIGN_UP_FOR_AND_LINK", { APP_NAME: appName(payApp), BANK_FOR: bankFor() }),
+            btn: L("BANKING_AND_LINK_MY_BANK"),
             onGo: () => {
               paid[payApp.id] = {
                 since: year,
@@ -568,16 +573,16 @@ function openPayApps() {
                 mailTo(
                   state.emails[0].addr,
                   appName(payApp),
-                  `Welcome to ${appName(payApp)}`,
-                  `Your ${bankFor()} account is linked. You're ready to pay.`,
+                  L("BANKING_AND_WELCOME_TO", { APP_NAME: appName(payApp) }),
+                  L("BANKING_AND_YOUR_ACCOUNT_IS_LINKED_YOU", { BANK_FOR: bankFor() }),
                   null,
                   true,
                 );
               }
-              say(`I signed up for ${appName(payApp)}.`);
+              say(L("BANKING_AND_I_SIGNED_UP_FOR", { APP_NAME: appName(payApp) }));
               notice(
-                "Linked",
-                `${appName(payApp)} is linked to your ${bankFor()} account.`,
+                FL_I18N.L("BANKING_AND_LINKED"),
+                L("BANKING_AND_IS_LINKED_TO_YOUR_ACCOUNT", { APP_NAME: appName(payApp), BANK_FOR: bankFor() }),
                 openPayApps,
                 true,
               );
@@ -586,8 +591,8 @@ function openPayApps() {
           return;
         } else {
           return notice(
-            "No bank account",
-            `${appName(payApp)} needs a bank account to link to. Apply for one in Assets → Bank.`,
+            L("MONEY_AND_NO_BANK_ACCOUNT"),
+            L("BANKING_AND_NEEDS_A_BANK_ACCOUNT_TO", { APP_NAME: appName(payApp) }),
             null,
             true,
           );
@@ -602,17 +607,17 @@ function openPayApp(app) {
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openPayApps;
   const txs = (state.bankTx || []).filter((tx) => tx.app === app.id);
-  sList.innerHTML = `<div class="row">${bankLogo(app.logo, "1f4b3")}<div class="t"><b>${appName(app)}</b><span>Linked to ${bankFor()} · since ${state.payApps[app.id].since}</span></div></div>${activityRow(txs, "appAct")}<div class="sec">Account</div><div class="row sm" id="appUnlink"><img src="${socIcon("delete")}"><div class="t"><b>Delete</b><span>Unlink and delete your ${appName(app)} account</span></div>${DOTS}</div>`;
+  sList.innerHTML = `<div class="row">${bankLogo(app.logo, "1f4b3")}<div class="t"><b>${appName(app)}</b><span>${FL_I18N.L("BANKING_AND_LINKED_TO_SINCE", { BANK_FOR: bankFor(), SINCE: state.payApps[app.id].since })}</span></div></div>${activityRow(txs, "appAct")}<div class="sec">${FL_I18N.L("MONEY_AND_ACCOUNT_3")}</div><div class="row sm" id="appUnlink"><img src="${socIcon("delete")}"><div class="t"><b>${FL_I18N.L("BANKING_AND_DELETE")}</b><span>${FL_I18N.L("BANKING_AND_UNLINK_AND_DELETE_YOUR_ACCOUNT", { APP_NAME: appName(app) })}</span></div>${DOTS}</div>`;
   sList.scrollTop = 0;
   document.getElementById("appAct").onclick = () => {
     play("choice");
-    activityCard(txs, `${appName(app)} Activity`);
+    activityCard(txs, FL_I18N.L("BANKING_AND_ACTIVITY_2", { APP_NAME: appName(app) }));
   };
   document.getElementById("appUnlink").onclick = () => {
     play("choice");
     delete state.payApps[app.id];
-    say(`I deleted my ${appName(app)} account.`);
-    notice("Deleted", `You deleted your ${appName(app)} account.`, openPayApps, true);
+    say(L("BANKING_AND_I_DELETED_MY_ACCOUNT", { APP_NAME: appName(app) }));
+    notice(FL_I18N.L("BANKING_AND_DELETED"), L("BANKING_AND_YOU_DELETED_YOUR_ACCOUNT", { APP_NAME: appName(app) }), openPayApps, true);
   };
   screen.classList.add("open");
 }
@@ -761,7 +766,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     if (interest >= 0.01) {
       state.money = cents(state.money + interest);
       if (state.age >= 13) {
-        say(`My savings at ${bank.name} earned ${usd(interest)} in interest.`);
+        say(L("BANKING_AND_MY_SAVINGS_AT_EARNED_IN", { NAME: bank.name, USD: usd(interest) }));
       }
     }
   }
@@ -770,8 +775,8 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     state.cash = cents(state.cash - stolen);
     say(
       chance(0.5)
-        ? `A thief broke in and stole ${usd(stolen)} I had hidden at home.`
-        : `A fire at home burned ${usd(stolen)} of the cash I kept hidden there.`,
+        ? L("BANKING_AND_A_THIEF_BROKE_IN_AND", { USD: usd(stolen) })
+        : L("BANKING_AND_A_FIRE_AT_HOME_BURNED", { USD: usd(stolen) }),
     );
   }
   const loan = state.bankLoan1800;
@@ -783,7 +788,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
       loan.missed = 0;
       if (loan.yrs <= 0 || loan.left <= 0) {
         state.bankLoan1800 = null;
-        say(`I made the last payment on my loan from ${loan.bank}.`);
+        say(L("BANKING_AND_I_MADE_THE_LAST_PAYMENT", { BANK: loan.bank }));
       }
     } else if (++loan.missed >= 2) {
       const oldProp = (state.props || []).find((prop) => prop.old);
@@ -791,11 +796,11 @@ document.getElementById("ageBtn").addEventListener("click", () => {
       state.respect = clamp((state.respect ?? 40) - 6);
       if (oldProp) {
         state.props.splice(state.props.indexOf(oldProp), 1);
-        say(`${loan.bank} foreclosed on my ${oldProp.name.toLowerCase()} because I couldn't repay my loan.`);
+        say(L("BANKING_AND_FORECLOSED_ON_MY_BECAUSE_I", { BANK: loan.bank, TO_LOWER_CASE: oldProp.name.toLowerCase() }));
         queuePopup(() =>
           notice(
-            "Foreclosed",
-            `${loan.bank} took your ${oldProp.name.toLowerCase()} at ${oldProp.addr} to cover your unpaid loan.`,
+            FL_I18N.L("BANKING_AND_FORECLOSED"),
+            L("BANKING_AND_TOOK_YOUR_AT_TO_COVER", { BANK: loan.bank, TO_LOWER_CASE: oldProp.name.toLowerCase(), ADDR: oldProp.addr }),
             null,
             true,
           ),
@@ -803,18 +808,18 @@ document.getElementById("ageBtn").addEventListener("click", () => {
       } else {
         const money = state.money;
         state.money = 0;
-        say(`${loan.bank} took me to court over my unpaid loan and seized my savings.`);
+        say(L("BANKING_AND_TOOK_ME_TO_COURT_OVER", { BANK: loan.bank }));
         queuePopup(() =>
           notice(
-            "Taken to court",
-            `The court ordered your savings of ${usd(money)} paid to ${loan.bank}, and the debt was written off.`,
+            L("BANKING_AND_TAKEN_TO_COURT"),
+            L("BANKING_AND_THE_COURT_ORDERED_YOUR_SAVINGS", { USD: usd(money), BANK: loan.bank }),
             null,
             true,
           ),
         );
       }
     } else {
-      say(`I couldn't make my loan payment to ${loan.bank} this year.`);
+      say(L("BANKING_AND_I_COULDN_T_MAKE_MY", { BANK: loan.bank }));
     }
   }
   const found = BANKS_1800().find((row) => row.name === state.bank && row.to && age >= row.to);
@@ -828,15 +833,15 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     const myBank = myBank1800();
     say(
       loss
-        ? `${bankName} collapsed and I lost ${usd(lost)} of my savings.`
-        : `${bankName} closed its doors and my savings were moved to ${myBank.name}.`,
+        ? L("BANKING_AND_COLLAPSED_AND_I_LOST_OF", { BANK_NAME: bankName, USD: usd(lost) })
+        : L("BANKING_AND_CLOSED_ITS_DOORS_AND_MY", { BANK_NAME: bankName, NAME: myBank.name }),
     );
     queuePopup(() =>
       notice(
-        loss ? "Bank failed" : "Bank closed",
+        loss ? L("BANKING_AND_BANK_FAILED") : L("BANKING_AND_BANK_CLOSED"),
         loss
-          ? `${bankName} has failed! You lost ${usd(lost)} of your savings. What was left went to ${myBank.name}.`
-          : `${bankName} has closed. Your passbook savings were moved to ${myBank.name}.`,
+          ? L("BANKING_AND_HAS_FAILED_YOU_LOST_OF", { BANK_NAME: bankName, USD: usd(lost), NAME: myBank.name })
+          : L("BANKING_AND_HAS_CLOSED_YOUR_PASSBOOK_SAVINGS", { BANK_NAME: bankName, NAME: myBank.name }),
         null,
         true,
       ),
@@ -849,13 +854,13 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     const cur = myBank1800();
     queuePopup(() =>
       jCard({
-        tag: "Bank Panic",
+        tag: L("BANKING_AND_BANK_PANIC"),
         iconSrc: "emoji/1f3e6.png",
-        title: "Run on the Bank!",
-        lead: `It's ${panic}. Crowds are lining up outside ${cur.name} to pull their money out, and rumors say the bank is about to fail. You have ${usd(state.money)} in your passbook.`,
+        title: L("BANKING_AND_RUN_ON_THE_BANK"),
+        lead: L("BANKING_AND_IT_S_CROWDS_ARE_LINING", { PANIC: panic, NAME: cur.name, USD: usd(state.money) }),
         choices: [
           [
-            "Join the line and withdraw it all",
+            L("BANKING_AND_JOIN_THE_LINE_AND_WITHDRAW"),
             () => {
               const wipedOut = chance(0.6);
               const taken = wipedOut ? state.money : cents(state.money * (0.3 + Math.random() * 0.4));
@@ -865,27 +870,27 @@ document.getElementById("ageBtn").addEventListener("click", () => {
               renderStats();
               say(
                 wipedOut
-                  ? `I stood in line during ${panic} and got all ${usd(taken)} of my savings out of ${cur.name}.`
-                  : `I only got ${usd(taken)} out of ${cur.name} before it shut its doors during ${panic}. I lost ${usd(left)}.`,
+                  ? L("BANKING_AND_I_STOOD_IN_LINE_DURING", { PANIC: panic, USD: usd(taken), NAME: cur.name })
+                  : L("BANKING_AND_I_ONLY_GOT_OUT_OF", { USD: usd(taken), NAME: cur.name, PANIC: panic, USD_2: usd(left) }),
               );
               notice(
-                wipedOut ? "Got it out" : "Doors closed",
+                wipedOut ? L("BANKING_AND_GOT_IT_OUT") : L("BANKING_AND_DOORS_CLOSED"),
                 wipedOut
-                  ? `You pushed to the front and the teller counted out all ${usd(taken)}. It's hidden at home now.`
-                  : `The bank ran out of coin and shut its doors with you still in line. You got ${usd(taken)} and lost the rest.`,
+                  ? L("BANKING_AND_YOU_PUSHED_TO_THE_FRONT", { USD: usd(taken) })
+                  : L("BANKING_AND_THE_BANK_RAN_OUT_OF", { USD: usd(taken) }),
                 null,
                 true,
               );
             },
           ],
           [
-            "Trust the bank",
+            L("BANKING_AND_TRUST_THE_BANK"),
             () => {
               if (!chance(BANK_RISK[cur.kind] || 0.2)) {
-                say(`I trusted ${cur.name} during ${panic}, and it survived.`);
+                say(L("BANKING_AND_I_TRUSTED_DURING_AND_IT", { NAME: cur.name, PANIC: panic }));
                 return notice(
-                  "It held",
-                  `${cur.name} weathered the panic. Your savings are safe.`,
+                  L("BANKING_AND_IT_HELD"),
+                  L("BANKING_AND_WEATHERED_THE_PANIC_YOUR_SAVINGS", { NAME: cur.name }),
                   null,
                   true,
                 );
@@ -894,10 +899,10 @@ document.getElementById("ageBtn").addEventListener("click", () => {
               state.money = cents(state.money - cut);
               renderStats();
               state.stats.Happiness = clamp(state.stats.Happiness - 10);
-              say(`${cur.name} failed during ${panic} and I lost ${usd(cut)} of my savings.`);
+              say(L("BANKING_AND_FAILED_DURING_AND_I_LOST", { NAME: cur.name, PANIC: panic, USD: usd(cut) }));
               notice(
-                "The bank failed",
-                `${cur.name} suspended payments and never fully reopened. You lost ${usd(cut)}.`,
+                L("BANKING_AND_THE_BANK_FAILED"),
+                L("BANKING_AND_SUSPENDED_PAYMENTS_AND_NEVER_FULLY", { NAME: cur.name, USD: usd(cut) }),
                 null,
                 true,
               );
@@ -975,7 +980,7 @@ function scamYear() {
       (big ? Math.round(Math.log10(worth / localPrice(10000) + 1) * 10) : 0) +
       (state.cryptoEarly ? rint(2, 6) : 0),
   );
-  const coins = ["Bitcoin", "Ethereum", "BTC", "ETH", "Solana", "Dogecoin"];
+  const coins = [FL_I18N.L("BANKING_AND_BITCOIN"), FL_I18N.L("BANKING_AND_ETHEREUM"), "BTC", "ETH", FL_I18N.L("BANKING_AND_SOLANA"), FL_I18N.L("BANKING_AND_DOGECOIN")];
   for (let k = 0; k < count; k++) {
     const [template, coin, label] = pickR(scams);
     const body = template.replace(/\{name\}/g, () => uname(chance(0.5) ? "m" : "f"));
@@ -1035,7 +1040,7 @@ function emailYear() {
   const job = state.job;
   const mine = state.emails[0];
   if (work && job && mine && !state.prison) {
-    const jobTitle = job.emp || job.c || "Work";
+    const jobTitle = job.emp || job.c || FL_I18N.L("WAR_AND_WORK");
     const jobLine = `${job.t} ${job.c || ""}`;
     const domain =
       String(jobTitle)
@@ -1104,7 +1109,7 @@ function emailYear() {
             : kind.kind === "grandparent"
               ? [["grand", `${kind.first} (${relTitle(kind)})`]]
               : kind.kind === "child" && relAge(kind) >= 8
-                ? [["child", `${kind.first} (${kind.g === "m" ? "Son" : "Daughter"})`]]
+                ? [["child", `${kind.first} (${kind.g === "m" ? FL_I18N.L("HOUSING_CARS_SON") : FL_I18N.L("HOUSING_CARS_DAUGHTER")})`]]
                 : [],
         ),
       ...(state.lovers || [])
@@ -1180,7 +1185,7 @@ function emailYear() {
             ? personAddr(
                 (hire = aliveParents().find((role2) => role2.role === "Mother"))
                   ? `${hire.first} (${hire.role})`
-                  : "Mom",
+                  : FL_I18N.L("EMAIL_POOL_MOM"),
                 "parent",
               )
             : undefined;
@@ -1198,12 +1203,12 @@ function emailYear() {
           mailRec.addr,
           svcName,
           pickR([
-            `You have new ${svcLabel}`,
-            `@${shown}, see what you missed`,
-            `${svcName}: your weekly recap`,
-            "New activity on your account",
+            L("BANKING_AND_YOU_HAVE_NEW", { SVC_LABEL: svcLabel }),
+            L("BANKING_AND_SEE_WHAT_YOU_MISSED", { SHOWN: shown }),
+            L("BANKING_AND_YOUR_WEEKLY_RECAP", { SVC_NAME: svcName }),
+            L("BANKING_AND_NEW_ACTIVITY_ON_YOUR_ACCOUNT"),
           ]),
-          `${fmtN(rint(2, 200))} new notifications on @${shown}.`,
+          L("BANKING_AND_NEW_NOTIFICATIONS_ON", { FMT_N: fmtN(rint(2, 200)), SHOWN: shown }),
         );
       }
       const value = nameValue(handleOf(socKey), socKey);
@@ -1216,8 +1221,8 @@ function emailYear() {
         mailTo(
           mailRec.addr,
           svcName,
-          "Unusual sign-in attempt",
-          `Someone tried to sign in to @${shown} from ${pickR(["Russia", "Brazil", "Vietnam", "Nigeria", "an unknown device", "a VPN", "Romania", "India"])}. We blocked it. If this wasn't you, no action is needed.`,
+          L("BANKING_AND_UNUSUAL_SIGN_IN_ATTEMPT"),
+          L("BANKING_AND_SOMEONE_TRIED_TO_SIGN_IN", { SHOWN: shown, PICK_R: pickR([FL_I18N.L("MY_JOB_RUSSIA"), FL_I18N.L("RELATIONSHIPS_AND_BRAZIL"), FL_I18N.L("MY_JOB_VIETNAM"), FL_I18N.L("BANKING_AND_NIGERIA"), L("BANKING_AND_AN_UNKNOWN_DEVICE"), "a VPN", FL_I18N.L("BANKING_AND_ROMANIA"), FL_I18N.L("MY_JOB_INDIA")]) }),
         );
       }
       for (let resales = rint(0, Math.ceil(tier / 2)); resales > 0; resales--) {
@@ -1245,20 +1250,20 @@ function emailYear() {
           ) * 50;
         const fromName =
           seller === "collector"
-            ? `${plain} (Username Collector)`
+            ? L("BANKING_AND_USERNAME_COLLECTOR", { PLAIN: plain })
             : seller === "reseller"
-              ? `${vaultName} (Username Reseller)`
+              ? L("BANKING_AND_USERNAME_RESELLER", { VAULT_NAME: vaultName })
               : plain;
         const bodyText =
           seller === "collector"
-            ? `Hello, I collect rare usernames and @${shown} on ${svcName} would be a great fit for my collection. I can offer ${usd(price)}. Payment sent as soon as the name is transferred.`
+            ? L("BANKING_AND_HELLO_I_COLLECT_RARE_USERNAMES", { SHOWN: shown, SVC_NAME: svcName, USD: usd(price) })
             : seller === "reseller"
-              ? `Hi, we buy and resell usernames. We'd like to make a quick offer of ${usd(price)} for your ${svcName} username @${shown}. Fast payment, no hassle.`
-              : `Hi! I'm interested in buying your ${svcName} username @${shown}. Would you take ${usd(price)}? Let me know.`;
+              ? L("BANKING_AND_HI_WE_BUY_AND_RESELL", { USD: usd(price), SVC_NAME: svcName, SHOWN: shown })
+              : L("BANKING_AND_HI_I_M_INTERESTED_IN", { SVC_NAME: svcName, SHOWN: shown, USD: usd(price) });
         const buyMail = mailTo(
           mailRec.addr,
           fromName,
-          `Interested in @${shown}`,
+          L("BANKING_AND_INTERESTED_IN", { SHOWN: shown }),
           bodyText,
           seller === "reseller" ? `deals@${vaultName.toLowerCase()}.com` : personAddr(plain, "rand"),
         );
@@ -1293,18 +1298,18 @@ function linkEmail(key2, addr2) {
   mailTo(
     addr2,
     label2,
-    `Verify your ${label2} account`,
-    `Welcome to ${label2}! Your account @${showHandle(key2)} is now verified and connected to ${addr2}.`,
+    L("BANKING_AND_VERIFY_YOUR_ACCOUNT", { LABEL2: label2 }),
+    L("BANKING_AND_WELCOME_TO_YOUR_ACCOUNT_IS", { LABEL2: label2, SHOW_HANDLE: showHandle(key2), ADDR2: addr2 }),
   );
 }
 function pickEmail(index, done) {
   const usable = (state.emails || []).filter((mail) => !mail.hacked);
   if (!usable.length) {
     return notice(
-      "Email needed",
+      L("BANKING_AND_EMAIL_NEEDED"),
       (state.emails || []).length
-        ? `You're locked out of your email, so you can't sign up for ${index}. Recover it or make a new address in the Email section of Assets.`
-        : `You need an email address to sign up for ${index}. Make one in the Email section of Assets.`,
+        ? L("BANKING_AND_YOU_RE_LOCKED_OUT_OF", { INDEX: index })
+        : L("BANKING_AND_YOU_NEED_AN_EMAIL_ADDRESS_2", { INDEX: index }),
       null,
       true,
     );
@@ -1313,12 +1318,12 @@ function pickEmail(index, done) {
     () =>
       socSelCard({
         icon: socIcon(usable[0].prov),
-        title: "Pick an Email",
-        tag: "Social",
-        lead: `Which email should your ${index} account use?`,
-        label: "Email:",
+        title: L("BANKING_AND_PICK_AN_EMAIL"),
+        tag: FL_I18N.L("MONEY_AND_SOCIAL"),
+        lead: L("BANKING_AND_WHICH_EMAIL_SHOULD_YOUR_ACCOUNT", { INDEX: index }),
+        label: L("BANKING_AND_EMAIL"),
         opts: usable.map((m) => m.addr),
-        btn: "Use this email",
+        btn: L("BANKING_AND_USE_THIS_EMAIL"),
         onGo: (choice) => done(usable[choice].addr),
       }),
     60,
@@ -1327,7 +1332,7 @@ function pickEmail(index, done) {
 function emailRows() {
   const year = socYear();
   return (
-    '<div class="sec">Email</div>' +
+    `<div class="sec">${FL_I18N.L("BANKING_AND_EMAIL_2")}</div>` +
     Object.entries(EMAIL_PROV)
       .map(([prov, svc2]) => {
         const provMails = (state.emails || []).filter((mail2) => mail2.prov === prov);
@@ -1338,7 +1343,7 @@ function emailRows() {
         if (year < svc2.year) {
           return `<div class="row dis"><img src="${socIcon(prov)}"><div class="t"><b>${svc2.name}</b></div></div>`;
         } else {
-          return `<div class="row" data-soc="${prov}"><img src="${socIcon(prov)}"><div class="t"><b>${provName(prov)}${unreadCount ? ` <em>(${unreadCount} new)</em>` : ""}</b><span>${provMails.length ? `${provMails.length} address${provMails.length > 1 ? "es" : ""}` : "Make an email address"}</span></div>${CHEV}</div>`;
+          return `<div class="row" data-soc="${prov}"><img src="${socIcon(prov)}"><div class="t"><b>${provName(prov)}${unreadCount ? ` <em>(${unreadCount} new)</em>` : ""}</b><span>${provMails.length ? FL_I18N.L("BANKING_AND_ADDRESS", { LENGTH: provMails.length, VALUE: provMails.length > 1 ? "es" : "" }) : L("BANKING_AND_MAKE_AN_EMAIL_ADDRESS")}</span></div>${CHEV}</div>`;
         }
       })
       .join("")
@@ -1350,13 +1355,13 @@ function emailAssetRow() {
     (sum2, mail4) => sum2 + (mail4.inbox || []).filter((item4) => item4.unread).length,
     0,
   );
-  return `<div class="row" id="assetEmail"><img src="${socIcon("gmail")}"><div class="t"><b>Email${unreadTotal ? ` <em>(${unreadTotal} new)</em>` : ""}</b><span>${mails.length ? `${mails.length} address${mails.length > 1 ? "es" : ""}` : "Make an email address"}</span></div>${CHEV}</div>`;
+  return `<div class="row" id="assetEmail"><img src="${socIcon("gmail")}"><div class="t"><b>Email${unreadTotal ? ` <em>(${unreadTotal} new)</em>` : ""}</b><span>${mails.length ? FL_I18N.L("BANKING_AND_ADDRESS", { LENGTH: mails.length, VALUE: mails.length > 1 ? "es" : "" }) : L("BANKING_AND_MAKE_AN_EMAIL_ADDRESS")}</span></div>${CHEV}</div>`;
 }
 function openEmail() {
   if (isOldEra()) {
     return oldEraNo("email");
   }
-  sTitle.textContent = "EMAIL";
+  sTitle.textContent = FL_I18N.L("BANKING_AND_EMAIL_3");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openAssets;
@@ -1380,11 +1385,11 @@ function openEmailProvider(prov3) {
   sList.innerHTML = `${provMails2
     .map((mail6, index2) => {
       const unread = (mail6.inbox || []).filter((item5) => item5.unread).length;
-      return `<div class="row" data-em="${index2}"><img src="${socIcon(prov3)}"><div class="t"><b>${mail6.addr}</b><span>${mail6.hacked ? '<img src="emoji/1f512.png" alt="" style="width:15px;height:15px;vertical-align:-2px;margin-right:4px">Can\'t sign in: password changed' : `${(mail6.inbox || []).length} emails${unread ? ` · ${unread} new` : ""}`}</span></div>${CHEV}</div>`;
+      return `<div class="row" data-em="${index2}"><img src="${socIcon(prov3)}"><div class="t"><b>${mail6.addr}</b><span>${mail6.hacked ? `<img src="emoji/1f512.png" alt="" style="width:15px;height:15px;vertical-align:-2px;margin-right:4px">${FL_I18N.L("BANKING_AND_CAN_T_SIGN_IN_PASSWORD")}` : FL_I18N.L("BANKING_AND_EMAILS", { LENGTH: (mail6.inbox || []).length, VALUE: unread ? ` · ${unread} new` : "" })}</span></div>${CHEV}</div>`;
     })
     .join(
       "",
-    )}<div class="row" id="emNew"><img src="${socIcon(prov3)}"><div class="t"><b>New Address</b><span>Claim a ${provName(prov3)} address</span></div>${DOTS}</div>`;
+    )}<div class="row" id="emNew"><img src="${socIcon(prov3)}"><div class="t"><b>${FL_I18N.L("BANKING_AND_NEW_ADDRESS")}</b><span>${FL_I18N.L("BANKING_AND_CLAIM_A_ADDRESS", { PROV_NAME: provName(prov3) })}</span></div>${DOTS}</div>`;
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-em]").forEach(
     (el2) =>
@@ -1440,7 +1445,15 @@ function newEmailCard(prov5) {
   const info = EMAIL_PROV[prov5];
   const domain3 = emailDomain(prov5);
   const min = info.min;
-  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">Email</div>\n      <h4><img src="${socIcon(prov5)}" alt=""><span>New ${provName(prov5)} Address</span></h4>\n      <div class="lead">Pick your address (${min}-15 letters, numbers, dots or underscores).</div>\n      <label class="hr-lab">Address:</label><div class="hr-sel txt" style="display:flex;align-items:center"><input id="emName" maxlength="15" autocomplete="off" spellcheck="false"\n        style="flex:1;min-width:0;height:40px;border:none;background:transparent;font:inherit;font-size:17px;padding:0 4px 0 10px" placeholder="name"><span style="padding-right:10px;color:#666">@${domain3}</span></div>\n      <label class="hr-lab" style="margin-top:12px">Password:</label><div class="hr-sel txt"><input id="pwIn" maxlength="24" autocomplete="off" spellcheck="false"\n        style="width:100%;height:40px;border:none;background:transparent;font:inherit;font-size:17px;padding:0 10px" value="${escAttr(usualPw())}"></div>\n      <div class="lead" id="pwHint" style="font-size:14px;margin:10px 0 18px"></div>\n      <button class="jm-apply ev-btn" id="pwGen">Make a strong password</button><button class="jm-apply ev-btn" id="socGo">Claim address</button>`;
+  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("BANKING_AND_EMAIL_2")}</div>
+      <h4><img src="${socIcon(prov5)}" alt=""><span>${FL_I18N.L("BANKING_AND_NEW_ADDRESS_2", { PROV_NAME: provName(prov5) })}</span></h4>
+      <div class="lead">${FL_I18N.L("BANKING_AND_PICK_YOUR_ADDRESS_15_LETTERS", { MIN: min })}</div>
+      <label class="hr-lab">${FL_I18N.L("HOUSING_CARS_ADDRESS")}</label><div class="hr-sel txt" style="display:flex;align-items:center"><input id="emName" maxlength="15" autocomplete="off" spellcheck="false"
+        style="flex:1;min-width:0;height:40px;border:none;background:transparent;font:inherit;font-size:17px;padding:0 4px 0 10px" placeholder="name"><span style="padding-right:10px;color:#666">@${domain3}</span></div>
+      <label class="hr-lab" style="margin-top:12px">${FL_I18N.L("BANKING_AND_PASSWORD")}</label><div class="hr-sel txt"><input id="pwIn" maxlength="24" autocomplete="off" spellcheck="false"
+        style="width:100%;height:40px;border:none;background:transparent;font:inherit;font-size:17px;padding:0 10px" value="${escAttr(usualPw())}"></div>
+      <div class="lead" id="pwHint" style="font-size:14px;margin:10px 0 18px"></div>
+      <button class="jm-apply ev-btn" id="pwGen">${FL_I18N.L("BANKING_AND_MAKE_A_STRONG_PASSWORD")}</button><button class="jm-apply ev-btn" id="socGo">${FL_I18N.L("BANKING_AND_CLAIM_ADDRESS")}</button>`;
   ev.style.overflow = "visible";
   const close = () => {
     evWrap.classList.remove("open");
@@ -1451,8 +1464,8 @@ function newEmailCard(prov5) {
   const checkPw = () => {
     const reused = pwReuse(pwInput.value);
     pwHint.textContent = reused
-      ? `You already use this password on ${reused} other account${reused > 1 ? "s" : ""}.`
-      : "You don't use this password anywhere else.";
+      ? L("BANKING_AND_YOU_ALREADY_USE_THIS_PASSWORD", { REUSED: reused, VALUE: reused > 1 ? "s" : "" })
+      : L("BANKING_AND_YOU_DON_T_USE_THIS");
   };
   pwInput.oninput = checkPw;
   checkPw();
@@ -1468,18 +1481,18 @@ function newEmailCard(prov5) {
     const pw2 = pwInput.value.trim();
     close();
     if (isBadName(typed) || isBadName(handle3)) {
-      return notice("Not allowed", "That address isn't allowed. Pick one without bad words.", null, true);
+      return notice(L("BANKING_AND_NOT_ALLOWED"), L("BANKING_AND_THAT_ADDRESS_ISN_T_ALLOWED"), null, true);
     }
     if (handle3.length < min) {
-      return notice("Too short", `${provName(prov5)} addresses need at least ${min} characters.`, null, true);
+      return notice(L("BANKING_AND_TOO_SHORT"), L("BANKING_AND_ADDRESSES_NEED_AT_LEAST_CHARACTERS", { PROV_NAME: provName(prov5), MIN: min }), null, true);
     }
     if (pw2.length < 6) {
-      return notice("Too short", "Passwords need at least 6 characters.", null, true);
+      return notice(L("BANKING_AND_TOO_SHORT"), L("BANKING_AND_PASSWORDS_NEED_AT_LEAST_6"), null, true);
     }
     const addr3 = `${handle3}@${domain3}`;
     if (emailClaimed(prov5, handle3, domain3) || (state.emails || []).some((mail8) => mail8.addr === addr3)) {
-      say(`I tried to make the email ${addr3}, but it was taken.`);
-      return notice("Taken", `${addr3} is already taken.`, null, true);
+      say(L("BANKING_AND_I_TRIED_TO_MAKE_THE", { ADDR3: addr3 }));
+      return notice(FL_I18N.L("BANKING_AND_TAKEN"), L("BANKING_AND_IS_ALREADY_TAKEN", { ADDR3: addr3 }), null, true);
     }
     (state.emails ||= []).push({
       prov: prov5,
@@ -1492,12 +1505,12 @@ function newEmailCard(prov5) {
     mailTo(
       addr3,
       provName(prov5),
-      `Welcome to ${provName(prov5)}`,
-      `Your new address ${addr3} is ready to use.`,
+      L("BANKING_AND_WELCOME_TO_2", { PROV_NAME: provName(prov5) }),
+      L("BANKING_AND_YOUR_NEW_ADDRESS_IS_READY", { ADDR3: addr3 }),
     );
-    say(`I made a new email address: ${addr3}.`);
+    say(L("BANKING_AND_I_MADE_A_NEW_EMAIL", { ADDR3: addr3 }));
     openEmailProvider(prov5);
-    notice("New email", `${addr3} is yours.`, null, true);
+    notice(L("BANKING_AND_NEW_EMAIL"), L("BANKING_AND_IS_YOURS", { ADDR3: addr3 }), null, true);
   };
   evWrap.classList.add("open");
 }
@@ -1597,7 +1610,7 @@ function emojify(text2, year3 = socYear()) {
 // =================================================================================================
 
 function openInbox(mail9, back) {
-  sTitle.textContent = "INBOX";
+  sTitle.textContent = FL_I18N.L("BANKING_AND_INBOX");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => openEmailProvider(back);
@@ -1608,19 +1621,19 @@ function openInbox(mail9, back) {
   const linked2 = mail9.linked || [];
   const secHtml =
     socials.length + linked2.length
-      ? `<div class="row sm" id="emLinked"><img src="emoji/1f465.png"><div class="t"><b>Linked Accounts <em>(${socials.length + linked2.length})</em></b><span>${socials.length} yours · ${linked2.length} from strangers</span></div>${DOTS}</div>`
+      ? `<div class="row sm" id="emLinked"><img src="emoji/1f465.png"><div class="t"><b>${FL_I18N.L("BANKING_AND_LINKED_ACCOUNTS")} <em>(${socials.length + linked2.length})</em></b><span>${FL_I18N.L("BANKING_AND_YOURS_FROM_STRANGERS", { LENGTH: socials.length, LENGTH_2: linked2.length })}</span></div>${DOTS}</div>`
       : "";
-  const pwRow = `<div class="row sm" id="emPw"><img src="emoji/1f512.png"><div class="t"><b>Password</b><span>Change the password for this address</span></div>${DOTS}</div>`;
+  const pwRow = `<div class="row sm" id="emPw"><img src="emoji/1f512.png"><div class="t"><b>${FL_I18N.L("BANKING_AND_PASSWORD_2")}</b><span>${FL_I18N.L("BANKING_AND_CHANGE_THE_PASSWORD_FOR_THIS")}</span></div>${DOTS}</div>`;
   const secParts = [
     mail9.sec && mail9.sec.q && "question",
     mail9.phone && "phone",
-    mail9.backup && "backup email",
+    mail9.backup && L("BANKING_AND_BACKUP_EMAIL"),
   ].filter(Boolean);
-  const secRow = `<div class="row sm" id="emSec"><img src="emoji/1f6e1-fe0f.png" onerror="this.onerror=null;this.src='emoji/1f512.png'"><div class="t"><b>Security</b><span>${secParts.length ? `Recovery: ${secParts.join(", ")}` : "Add recovery options (question, phone, backup email)"}</span></div>${CHEV}</div>`;
+  const secRow = `<div class="row sm" id="emSec"><img src="emoji/1f6e1-fe0f.png" onerror="this.onerror=null;this.src='emoji/1f512.png'"><div class="t"><b>${FL_I18N.L("BANKING_AND_SECURITY")}</b><span>${secParts.length ? FL_I18N.L("BANKING_AND_RECOVERY", { JOIN: secParts.join(", ") }) : L("BANKING_AND_ADD_RECOVERY_OPTIONS_QUESTION_PHONE")}</span></div>${CHEV}</div>`;
   const compose = window.mailCompose
-    ? `<div class="row sm" id="emNew"><img src="emoji/270f-fe0f.png" onerror="this.onerror=null;this.src='emoji/1f4e7.png'"><div class="t"><b>New Email</b><span>Write to family, friends or your partner</span></div>${CHEV}</div>`
+    ? `<div class="row sm" id="emNew"><img src="emoji/270f-fe0f.png" onerror="this.onerror=null;this.src='emoji/1f4e7.png'"><div class="t"><b>${FL_I18N.L("MAIL_REPLY_NEW_EMAIL_2")}</b><span>${FL_I18N.L("BANKING_AND_WRITE_TO_FAMILY_FRIENDS_OR")}</span></div>${CHEV}</div>`
     : "";
-  sList.innerHTML = `<div class="sec">${mail9.addr}</div>${compose}${pwRow}${secRow}${secHtml}${inbox.length ? inbox.map((msg, index3) => `<div class="row sm" data-mail="${index3}"><img src="${mailIcon(msg, back)}"><div class="t"><b>${msg.unread ? "● " : ""}${emojify(msg.subj, Math.floor((msg.t || 0) / 400) || socYear())}</b><span>${msg.from}${msg.fa ? ` &lt;${msg.fa}&gt;` : ""} · ${msg.date}</span></div>${DOTS}</div>`).join("") : `<div class="row dis"><img src="${socIcon(back)}"><div class="t"><b>No emails</b><span>Your inbox is empty</span></div></div>`}`;
+  sList.innerHTML = `<div class="sec">${mail9.addr}</div>${compose}${pwRow}${secRow}${secHtml}${inbox.length ? inbox.map((msg, index3) => `<div class="row sm" data-mail="${index3}"><img src="${mailIcon(msg, back)}"><div class="t"><b>${msg.unread ? "● " : ""}${emojify(msg.subj, Math.floor((msg.t || 0) / 400) || socYear())}</b><span>${msg.from}${msg.fa ? ` &lt;${msg.fa}&gt;` : ""} · ${msg.date}</span></div>${DOTS}</div>`).join("") : `<div class="row dis"><img src="${socIcon(back)}"><div class="t"><b>${FL_I18N.L("BANKING_AND_NO_EMAILS")}</b><span>${FL_I18N.L("BANKING_AND_YOUR_INBOX_IS_EMPTY")}</span></div></div>`}`;
   sList.scrollTop = 0;
   inbox.forEach((item6) => {
     item6.unread = false;
@@ -1633,8 +1646,8 @@ function openInbox(mail9, back) {
         emailPwOf(mail9);
         mail9.pw = value2;
         mail9.pwY = socYear();
-        say(`I changed the password on ${mail9.addr}.`);
-        notice("Password changed", `${mail9.addr} has a new password.`, () => openInbox(mail9, back), true);
+        say(L("BANKING_AND_I_CHANGED_THE_PASSWORD_ON", { ADDR: mail9.addr }));
+        notice(L("BANKING_AND_PASSWORD_CHANGED"), L("BANKING_AND_HAS_A_NEW_PASSWORD", { ADDR: mail9.addr }), () => openInbox(mail9, back), true);
       },
       emailPwOf(mail9),
       mail9,
@@ -1668,8 +1681,8 @@ function openInbox(mail9, back) {
           ),
       ].join("");
       notice(
-        "Linked Accounts",
-        `Accounts using ${mail9.addr}.${linked2.length ? " Strangers keep putting your address in when they sign up for things." : ""}<table class="nt">${usingLines}</table>`,
+        L("BANKING_AND_LINKED_ACCOUNTS"),
+        `${FL_I18N.L("BANKING_AND_ACCOUNTS_USING", { ADDR: mail9.addr, VALUE: linked2.length ? FL_I18N.L("BANKING_AND_STRANGERS_KEEP_PUTTING_YOUR_ADDRESS") : "" })}<table class="nt">${usingLines}</table>`,
         () => openInbox(mail9, back),
         true,
       );
@@ -1692,8 +1705,8 @@ function openInbox(mail9, back) {
         }
         const year4 = Math.floor((chosen.t || 0) / 400) || socYear();
         notice(
-          `<img class="nt-ico" src="${mailIcon(chosen, back)}" alt="">${chosen.subj.replace(EMOJI_RX, "").trim() || "Email"}`,
-          `<b>From:</b> ${chosen.from}${chosen.fa ? `<br>&lt;${chosen.fa}&gt;` : ""}<br><b>To:</b> ${mail9.addr}<br><b>Date:</b> ${chosen.date}<br><br>${isRbxBcMail(chosen) ? rbxBcMailBody() : emojify(chosen.body, year4)}`,
+          `<img class="nt-ico" src="${mailIcon(chosen, back)}" alt="">${chosen.subj.replace(EMOJI_RX, "").trim() || FL_I18N.L("BANKING_AND_EMAIL_2")}`,
+          `<b>${FL_I18N.L("BANKING_AND_FROM")}</b> ${chosen.from}${chosen.fa ? `<br>&lt;${chosen.fa}&gt;` : ""}<br><b>${FL_I18N.L("MAIL_REPLY_TO")}</b> ${mail9.addr}<br><b>${FL_I18N.L("BANKING_AND_DATE")}</b> ${chosen.date}<br><br>${isRbxBcMail(chosen) ? rbxBcMailBody() : emojify(chosen.body, year4)}`,
           () => openInbox(mail9, back),
           true,
         );
@@ -1715,12 +1728,12 @@ const emailLockedFor = (key4) => {
 // =================================================================================================
 
 const SEC_QS = [
-  "What was the name of your first pet?",
-  "What city were you born in?",
-  "What is your mother's maiden name?",
-  "What was your first school called?",
-  "What is your favorite food?",
-  "What was your childhood nickname?",
+  L("BANKING_AND_WHAT_WAS_THE_NAME_OF"),
+  L("BANKING_AND_WHAT_CITY_WERE_YOU_BORN"),
+  L("BANKING_AND_WHAT_IS_YOUR_MOTHER_S"),
+  L("BANKING_AND_WHAT_WAS_YOUR_FIRST_SCHOOL"),
+  L("BANKING_AND_WHAT_IS_YOUR_FAVORITE_FOOD"),
+  L("BANKING_AND_WHAT_WAS_YOUR_CHILDHOOD_NICKNAME"),
 ];
 const myPhone = () =>
   (state.phoneNum ||= `(${rint(201, 989)}) ${rint(200, 999)}-${String(rint(0, 9999)).padStart(4, "0")}`);
@@ -1728,26 +1741,29 @@ const maskPhone = (phone) => `(•••) •••-${String(phone).slice(-4)}`;
 function emailSecurity(mail11, back2) {
   const provLabel = provName(back2);
   const again = () => emailSecurity(mail11, back2);
-  sTitle.textContent = "SECURITY";
+  sTitle.textContent = FL_I18N.L("BANKING_AND_SECURITY_2");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => openInbox(mail11, back2);
   const others = (state.emails || []).filter((other) => other !== mail11);
-  sList.innerHTML = `<div class="sec">${mail11.addr}</div><div class="row sm" id="secQ"><img src="emoji/2753.png" onerror="this.onerror=null;this.src='emoji/1f512.png'"><div class="t"><b>Security Question</b><span>${mail11.sec && mail11.sec.q ? escAttr(mail11.sec.q) : "Not set"}</span></div>${DOTS}</div><div class="row sm" id="secP"><img src="emoji/1f4f1.png" onerror="this.onerror=null;this.src='emoji/1f512.png'"><div class="t"><b>Recovery Phone</b><span>${mail11.phone ? maskPhone(mail11.phone) : "Not set"}</span></div>${DOTS}</div><div class="row sm" id="secB"><img src="emoji/1f4e7.png" onerror="this.onerror=null;this.src='emoji/1f512.png'"><div class="t"><b>Backup Email</b><span>${mail11.backup ? escAttr(mail11.backup) : "Not set"}</span></div>${DOTS}</div><div class="row dis"><img src="emoji/1f4a1.png" onerror="this.onerror=null;this.src='emoji/1f512.png'"><div class="t"><b>Tip</b><span>Each one gives you a better chance of getting back in if ${provLabel} is ever hacked</span></div></div>`;
+  sList.innerHTML = `<div class="sec">${mail11.addr}</div><div class="row sm" id="secQ"><img src="emoji/2753.png" onerror="this.onerror=null;this.src='emoji/1f512.png'"><div class="t"><b>${FL_I18N.L("BANKING_AND_SECURITY_QUESTION")}</b><span>${mail11.sec && mail11.sec.q ? escAttr(mail11.sec.q) : L("BANKING_AND_NOT_SET")}</span></div>${DOTS}</div><div class="row sm" id="secP"><img src="emoji/1f4f1.png" onerror="this.onerror=null;this.src='emoji/1f512.png'"><div class="t"><b>${FL_I18N.L("BANKING_AND_RECOVERY_PHONE")}</b><span>${mail11.phone ? maskPhone(mail11.phone) : L("BANKING_AND_NOT_SET")}</span></div>${DOTS}</div><div class="row sm" id="secB"><img src="emoji/1f4e7.png" onerror="this.onerror=null;this.src='emoji/1f512.png'"><div class="t"><b>${FL_I18N.L("BANKING_AND_BACKUP_EMAIL_2")}</b><span>${mail11.backup ? escAttr(mail11.backup) : L("BANKING_AND_NOT_SET")}</span></div>${DOTS}</div><div class="row dis"><img src="emoji/1f4a1.png" onerror="this.onerror=null;this.src='emoji/1f512.png'"><div class="t"><b>${FL_I18N.L("BANKING_AND_TIP")}</b><span>${FL_I18N.L("BANKING_AND_EACH_ONE_GIVES_YOU_A", { PROV_LABEL: provLabel })}</span></div></div>`;
   sList.scrollTop = 0;
   document.getElementById("secQ").onclick = () => {
     play("choice");
     socSelCard({
       icon: socIcon(back2),
-      tag: "Security",
-      title: "Security Question",
-      lead: "Pick a question only you know the answer to.",
-      label: "Question:",
+      tag: FL_I18N.L("BANKING_AND_SECURITY"),
+      title: L("BANKING_AND_SECURITY_QUESTION"),
+      lead: L("BANKING_AND_PICK_A_QUESTION_ONLY_YOU"),
+      label: FL_I18N.L("BANKING_AND_QUESTION"),
       opts: SEC_QS,
-      btn: "Next",
+      btn: FL_I18N.L("MONEY_AND_NEXT"),
       onGo: (index4) =>
         setTimeout(() => {
-          ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">Security</div>\n          <h4><img src="${socIcon(back2)}" alt=""><span>Your Answer</span></h4><div class="lead">${escAttr(SEC_QS[index4])}</div>\n          <label class="hr-lab">Answer:</label><div class="hr-sel txt"><input id="secA" maxlength="40" autocomplete="off" spellcheck="false" style="width:100%;height:40px;border:none;background:transparent;font:inherit;font-size:16px;padding:0 10px"></div>\n          <button class="jm-apply ev-btn" id="socGo">Save</button>`;
+          ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("BANKING_AND_SECURITY")}</div>
+          <h4><img src="${socIcon(back2)}" alt=""><span>${FL_I18N.L("BANKING_AND_YOUR_ANSWER")}</span></h4><div class="lead">${escAttr(SEC_QS[index4])}</div>
+          <label class="hr-lab">${FL_I18N.L("BANKING_AND_ANSWER")}</label><div class="hr-sel txt"><input id="secA" maxlength="40" autocomplete="off" spellcheck="false" style="width:100%;height:40px;border:none;background:transparent;font:inherit;font-size:16px;padding:0 10px"></div>
+          <button class="jm-apply ev-btn" id="socGo">${FL_I18N.L("BANKING_AND_SAVE")}</button>`;
           ev.style.overflow = "visible";
           const closeCard = () => {
             evWrap.classList.remove("open");
@@ -1758,14 +1774,14 @@ function emailSecurity(mail11, back2) {
             const answer = document.getElementById("secA").value.trim();
             closeCard();
             if (!answer) {
-              return notice("No answer", "Type an answer first.", again, true);
+              return notice(L("BANKING_AND_NO_ANSWER"), L("BANKING_AND_TYPE_AN_ANSWER_FIRST"), again, true);
             }
             mail11.sec = {
               q: SEC_QS[index4],
               a: answer,
             };
-            say(`I set a security question on ${mail11.addr}.`);
-            notice("Saved", "Your security question is set.", again, true);
+            say(L("BANKING_AND_I_SET_A_SECURITY_QUESTION", { ADDR: mail11.addr }));
+            notice(FL_I18N.L("BANKING_AND_SAVED"), L("BANKING_AND_YOUR_SECURITY_QUESTION_IS_SET"), again, true);
           };
           evWrap.classList.add("open");
         }, 60),
@@ -1775,31 +1791,31 @@ function emailSecurity(mail11, back2) {
     play("choice");
     if (state.age < 10 || socYear() < 1998) {
       return notice(
-        "No phone",
-        socYear() < 1998 ? "Hardly anyone has a cell phone yet." : "You don't have a phone of your own yet.",
+        L("BANKING_AND_NO_PHONE"),
+        socYear() < 1998 ? L("BANKING_AND_HARDLY_ANYONE_HAS_A_CELL") : L("BANKING_AND_YOU_DON_T_HAVE_A"),
         again,
         true,
       );
     }
     socSelCard({
       icon: socIcon(back2),
-      tag: "Security",
-      title: "Recovery Phone",
+      tag: FL_I18N.L("BANKING_AND_SECURITY"),
+      title: L("BANKING_AND_RECOVERY_PHONE"),
       lead: mail11.phone
-        ? `Your recovery phone is ${maskPhone(mail11.phone)}.`
-        : `Add your phone number (${myPhone()}) so ${provLabel} can text you a code if you get locked out.`,
-      label: "Phone:",
-      opts: mail11.phone ? ["Keep it", "Remove it"] : [`Add ${myPhone()}`, "Not now"],
-      btn: "Save",
+        ? L("BANKING_AND_YOUR_RECOVERY_PHONE_IS", { MASK_PHONE: maskPhone(mail11.phone) })
+        : L("BANKING_AND_ADD_YOUR_PHONE_NUMBER_SO", { MY_PHONE: myPhone(), PROV_LABEL: provLabel }),
+      label: FL_I18N.L("BANKING_AND_PHONE"),
+      opts: mail11.phone ? [L("FAMILY_EVENTS_KEEP_IT"), L("SCHOOL_EVENTS_REMOVE_IT")] : [FL_I18N.L("BANKING_AND_ADD", { MY_PHONE: myPhone() }), L("SPEND_EVENTS_NOT_NOW")],
+      btn: FL_I18N.L("BANKING_AND_SAVE"),
       onGo: (step) => {
         if (mail11.phone || step !== 0) {
           if (mail11.phone && step === 1) {
             mail11.phone = null;
-            say(`I removed my phone number from ${mail11.addr}.`);
+            say(L("BANKING_AND_I_REMOVED_MY_PHONE_NUMBER", { ADDR: mail11.addr }));
           }
         } else {
           mail11.phone = myPhone();
-          say(`I added my phone number to ${mail11.addr}.`);
+          say(L("BANKING_AND_I_ADDED_MY_PHONE_NUMBER", { ADDR: mail11.addr }));
         }
         again();
       },
@@ -1809,26 +1825,26 @@ function emailSecurity(mail11, back2) {
     play("choice");
     if (!others.length) {
       return notice(
-        "No other address",
-        "Make another email address first, then you can use it as a backup.",
+        L("BANKING_AND_NO_OTHER_ADDRESS"),
+        L("BANKING_AND_MAKE_ANOTHER_EMAIL_ADDRESS_FIRST"),
         again,
         true,
       );
     }
     socSelCard({
       icon: socIcon(back2),
-      tag: "Security",
-      title: "Backup Email",
-      lead: `A second address ${provLabel} can send a recovery link to.`,
-      label: "Backup:",
-      opts: [...others.map((mail12) => mail12.addr), "None"],
-      btn: "Save",
+      tag: FL_I18N.L("BANKING_AND_SECURITY"),
+      title: L("BANKING_AND_BACKUP_EMAIL_2"),
+      lead: L("BANKING_AND_A_SECOND_ADDRESS_CAN_SEND", { PROV_LABEL: provLabel }),
+      label: FL_I18N.L("BANKING_AND_BACKUP"),
+      opts: [...others.map((mail12) => mail12.addr), FL_I18N.L("JOBS_NONE")],
+      btn: FL_I18N.L("BANKING_AND_SAVE"),
       onGo: (pos) => {
         mail11.backup = pos < others.length ? others[pos].addr : null;
         say(
           mail11.backup
-            ? `I set ${mail11.backup} as the backup for ${mail11.addr}.`
-            : `I removed the backup email from ${mail11.addr}.`,
+            ? L("BANKING_AND_I_SET_AS_THE_BACKUP", { BACKUP: mail11.backup, ADDR: mail11.addr })
+            : L("BANKING_AND_I_REMOVED_THE_BACKUP_EMAIL", { ADDR: mail11.addr }),
         );
         again();
       },
@@ -1886,11 +1902,11 @@ function socialExtraAccount(key5, addr4, pw3, handle4) {
   state.social[newKey].pw = pw3 || usualPw();
   state.social[newKey].pwY = socYear();
   linkEmail(newKey, addr4);
-  say(`I made another ${label3} account, @${state.social[newKey].handle}.`);
+  say(L("BANKING_AND_I_MADE_ANOTHER_ACCOUNT", { LABEL3: label3, HANDLE: state.social[newKey].handle }));
   openSocialAccount(newKey);
   notice(
-    "New account",
-    `You made a new ${label3} account, @${state.social[newKey].handle}. Change its username any time.`,
+    L("BANKING_AND_NEW_ACCOUNT"),
+    L("BANKING_AND_YOU_MADE_A_NEW_ACCOUNT", { LABEL3: label3, HANDLE: state.social[newKey].handle }),
     null,
     true,
   );

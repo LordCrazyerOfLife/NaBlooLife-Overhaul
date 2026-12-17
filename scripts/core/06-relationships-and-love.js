@@ -88,21 +88,21 @@ const mortgageMonthly = (price) => {
 
 /** Groups of relatives on the Relationships screen: [family kinds in the group, heading]. In this order. */
 const RELATIVE_SECTIONS = [
-  [["stepparent", "exstepparent"], "Stepparents"],
-  [["sibling"], "Siblings"],
+  [["stepparent", "exstepparent"], FL_I18N.L("RELATIONSHIPS_AND_STEPPARENTS")],
+  [["sibling"], FL_I18N.L("KID_EVENTS_SIBLINGS")],
   [["halfsibling"], "Half-Siblings"],
-  [["stepsibling", "exstepsibling"], "Stepsiblings"],
-  [["nibling"], "Nieces & Nephews"],
-  [["grandparent"], "Grandparents"],
-  [["auntuncle"], "Aunts & Uncles"],
-  [["cousin", "cousinkid"], "Cousins"],
-  [["child"], "Children"],
+  [["stepsibling", "exstepsibling"], FL_I18N.L("RELATIONSHIPS_AND_STEPSIBLINGS")],
+  [["nibling"], L("RELATIONSHIPS_AND_NIECES_NEPHEWS")],
+  [["grandparent"], FL_I18N.L("RELATIONSHIPS_AND_GRANDPARENTS")],
+  [["auntuncle"], L("RELATIONSHIPS_AND_AUNTS_UNCLES")],
+  [["cousin", "cousinkid"], FL_I18N.L("RELATIONSHIPS_AND_COUSINS")],
+  [["child"], FL_I18N.L("RELATIONSHIPS_AND_CHILDREN")],
 ];
 
 /** Opens Relationships: parents, relatives, lovers, pets, friends, and "Spend Time With All". */
 function openRelationships() {
   syncProfile();
-  sTitle.textContent = "RELATIONSHIPS";
+  sTitle.textContent = FL_I18N.L("RELATIONSHIPS_AND_RELATIONSHIPS");
   sSub.style.display = "none";
   sBack.innerHTML = X_ICON;
   sBack.onclick = () => screen.classList.remove("open");
@@ -112,15 +112,16 @@ function openRelationships() {
   // the old (non-"flui") layout shows a locked "Commune" row at the top
   const specialSection = document.querySelector(".phone").classList.contains("flui")
     ? ""
-    : '<div class="sec">Special</div>\n       <div class="row sm dis"><img src="emoji/1f56f-fe0f.png"><div class="t"><b>Commune</b><span>Start a cult</span></div></div>';
+    : `<div class="sec">${FL_I18N.L("RELATIONSHIPS_AND_SPECIAL")}</div>
+       <div class="row sm dis"><img src="emoji/1f56f-fe0f.png"><div class="t"><b>${FL_I18N.L("RELATIONSHIPS_AND_COMMUNE")}</b><span>${FL_I18N.L("RELATIONSHIPS_AND_START_A_CULT")}</span></div></div>`;
 
   const parentRow = (parent, index) => {
     if (parent.dead) return deadRow(`${parent.first} ${SURNAME}`, parent.role, parent);
     const hasCustody = state.pm && state.pm.custody === parent.role && state.age < 18;
     const inPrison = parent.jail && parent.jail.until > state.age;
-    return `<div class="row sm${famousClass(parent)}" data-p="${index}"><i class="face" data-face="${index}"></i><div class="t"><b>${relName(parent, SURNAME)} <em>(${parent.role}${hasCustody ? ", Custody" : ""}${inPrison ? ", In prison" : ""})</em>${ftStar(parent)}</b>${relBar(parent.rel)}</div>${CHEV}</div>`;
+    return `<div class="row sm${famousClass(parent)}" data-p="${index}"><i class="face" data-face="${index}"></i><div class="t"><b>${relName(parent, SURNAME)} <em>(${parent.role}${hasCustody ? ", Custody" : ""}${inPrison ? L("RELATIONSHIPS_AND_IN_PRISON") : ""})</em>${ftStar(parent)}</b>${relBar(parent.rel)}</div>${CHEV}</div>`;
   };
-  const parentsSection = '<div class="sec">Parents</div>' + state.parents.map(parentRow).join("");
+  const parentsSection = `<div class="sec">${FL_I18N.L("RELATIONSHIPS_AND_PARENTS")}</div>` + state.parents.map(parentRow).join("");
 
   const relativeRow = (relative) => {
     const index = state.family.indexOf(relative);
@@ -138,10 +139,10 @@ function openRelationships() {
     const index = state.lovers.indexOf(lover);
     return `<div class="row sm" data-lover="${index}"><i class="lvf" data-lvi="${index}"></i><div class="t"><b>${lover.first} ${lover.last} <em>(${loverTitle(lover)})</em></b>${relBar(lover.rel)}</div>${CHEV}</div>`;
   };
-  const exesRow = `<div class="row" data-exes="1"><img src="love/exes.png"><div class="t"><b>Exes</b><span>View your exes</span></div>${CHEV}</div>`;
+  const exesRow = `<div class="row" data-exes="1"><img src="love/exes.png"><div class="t"><b>${FL_I18N.L("RELATIONSHIPS_AND_EXES")}</b><span>${FL_I18N.L("RELATIONSHIPS_AND_VIEW_YOUR_EXES")}</span></div>${CHEV}</div>`;
   const loveSection =
     state.lovers.length || state.exes.length
-      ? '<div class="sec">Love</div>' +
+      ? `<div class="sec">${FL_I18N.L("RELATIONSHIPS_AND_LOVE")}</div>` +
         [...state.lovers]
           .sort((a, b) => b.main - a.main)
           .map(loverRow)
@@ -152,17 +153,17 @@ function openRelationships() {
   // pets-plus.js can add extra rows to the Pets section
   const extraPetRows = window.petExtraRows ? window.petExtraRows() : "";
   const petRow = (pet, index) =>
-    `<div class="row sm" data-pet="${index}"><img src="${petSprite(pet)}"><div class="t"><b>${pet.name} <em>(${"family" === pet.owner ? "Family " : ""}${pet.breed})</em></b>${relBar(pet.rel)}</div>${CHEV}</div>`;
+    `<div class="row sm" data-pet="${index}"><img src="${petSprite(pet)}"><div class="t"><b>${pet.name} <em>(${"family" === pet.owner ? FL_I18N.L("RELATIONSHIPS_AND_FAMILY") : ""}${pet.breed})</em></b>${relBar(pet.rel)}</div>${CHEV}</div>`;
   const petsSection =
-    state.pets.length || extraPetRows ? '<div class="sec">Pets</div>' + state.pets.map(petRow).join("") + extraPetRows : "";
+    state.pets.length || extraPetRows ? `<div class="sec">${FL_I18N.L("RELATIONSHIPS_AND_PETS")}</div>` + state.pets.map(petRow).join("") + extraPetRows : "";
 
   const friendRow = (friend, index) =>
-    `<div class="row sm" data-fr="${index}"><i class="ffc" data-ff="${index}"></i><div class="t"><b>${friend.first} ${friend.last} <em>(${friend.best ? "Best Friend" : "Friend"}${friend.away ? ", moved away" : ""})</em></b>${relBar(friend.rel)}</div>${CHEV}</div>`;
-  const friendsSection = state.friends.length ? '<div class="sec">Friends</div>' + state.friends.map(friendRow).join("") : "";
+    `<div class="row sm" data-fr="${index}"><i class="ffc" data-ff="${index}"></i><div class="t"><b>${friend.first} ${friend.last} <em>(${friend.best ? L("RELATIONSHIPS_AND_BEST_FRIEND") : FL_I18N.L("KID_EVENTS_FRIEND")}${friend.away ? L("RELATIONSHIPS_AND_MOVED_AWAY") : ""})</em></b>${relBar(friend.rel)}</div>${CHEV}</div>`;
+  const friendsSection = state.friends.length ? `<div class="sec">${FL_I18N.L("KID_EVENTS_FRIENDS")}</div>` + state.friends.map(friendRow).join("") : "";
 
   const spendAllButton =
     state.age >= 13
-      ? '<div class="shopbtn" id="spendAll"><img src="emoji/1f570-fe0f.png" alt="" style="width:44px;height:44px"><span>Spend Time With All...</span></div>'
+      ? `<div class="shopbtn" id="spendAll"><img src="emoji/1f570-fe0f.png" alt="" style="width:44px;height:44px"><span>${FL_I18N.L("RELATIONSHIPS_AND_SPEND_TIME_WITH_ALL")}</span></div>`
       : "";
 
   sList.innerHTML =
@@ -263,26 +264,26 @@ function spendTimeWithAll() {
     ...state.family
       .filter((relative) => !relative.dead && famOn(relative) && relAge(relative) >= 0 && !livesAbroad(relative))
       .map((relative) => [relative, `your ${relTitle(relative).toLowerCase()}, ${relative.first}`]),
-    ...state.friends.filter((friend) => !livesAbroad(friend)).map((friend) => [friend, `your friend, ${friend.first}`]),
+    ...state.friends.filter((friend) => !livesAbroad(friend)).map((friend) => [friend, L("RELATIONSHIPS_AND_YOUR_FRIEND", { FIRST: friend.first })]),
   ];
 
   jCard({
-    tag: "Family",
+    tag: FL_I18N.L("KID_EVENTS_FAMILY"),
     iconSrc: "emoji/1f570-fe0f.png",
-    title: "Spend Time",
-    lead: "Spend time with each of your relationships!",
-    rows: [["Relationships", everyone.length]],
+    title: L("WAR_AND_SPEND_TIME"),
+    lead: L("RELATIONSHIPS_AND_SPEND_TIME_WITH_EACH_OF"),
+    rows: [[FL_I18N.L("GAME_HTML_RELATIONSHIPS"), everyone.length]],
     close: true,
     choices: [
       [
-        "Spend time with them",
+        L("RELATIONSHIPS_AND_SPEND_TIME_WITH_THEM"),
         () => {
           screen.classList.remove("open");
           if (!everyone.length) {
-            return notice("Nobody around", "You don't have anyone to spend time with right now.", null, true);
+            return notice(L("RELATIONSHIPS_AND_NOBODY_AROUND"), L("RELATIONSHIPS_AND_YOU_DON_T_HAVE_ANYONE"), null, true);
           }
           if (state.spentAllAt === state.age) {
-            return notice("Already done", "You already spent time with everyone this year.", null, true);
+            return notice(L("RELATIONSHIPS_AND_ALREADY_DONE"), L("RELATIONSHIPS_AND_YOU_ALREADY_SPENT_TIME_WITH"), null, true);
           }
           state.spentAllAt = state.age;
 
@@ -315,13 +316,13 @@ function spendTimeWithAll() {
 
           const capitalized = (text) => text.charAt(0).toUpperCase() + text.slice(1);
           const inDiary = (list) => joinPeople(list).replace(/\byour\b/g, "my");
-          if (came.length) say(`I spent time with ${inDiary(came)}.`);
-          if (refused.length) say(`${capitalized(inDiary(refused))} refused to spend time with me.`);
+          if (came.length) say(L("RELATIONSHIPS_AND_I_SPENT_TIME_WITH", { IN_DIARY: inDiary(came) }));
+          if (refused.length) say(L("RELATIONSHIPS_AND_REFUSED_TO_SPEND_TIME_WITH", { CAPITALIZED: capitalized(inDiary(refused)) }));
           notice(
-            came.length ? "Time well spent" : "Nobody showed up",
-            (came.length ? `You spent time with ${joinPeople(came)}.` : "") +
+            came.length ? L("RELATIONSHIPS_AND_TIME_WELL_SPENT") : L("RELATIONSHIPS_AND_NOBODY_SHOWED_UP"),
+            (came.length ? L("RELATIONSHIPS_AND_YOU_SPENT_TIME_WITH", { JOIN_PEOPLE: joinPeople(came) }) : "") +
               (refused.length
-                ? `${came.length ? "<br><br>" : ""}${capitalized(joinPeople(refused))} refused to spend time with you.`
+                ? L("RELATIONSHIPS_AND_REFUSED_TO_SPEND_TIME_WITH_2", { VALUE: came.length ? "<br><br>" : "", CAPITALIZED: capitalized(joinPeople(refused)) })
                 : ""),
             null,
             true,
@@ -402,7 +403,9 @@ function fillParentFaces() {
 
 /** The top of a person screen: their profile row, the Edit row and the "Activities" heading. */
 const profileAndEditRows = (faceHtml, name, age, rel, herHim) =>
-  `<div class="row sm" data-prof="1">${faceHtml}<div class="t"><b>${name} <em>(Age ${age})</em></b>${relBar(rel)}</div>${DOTS}</div>\n       <div class="row sm" data-a="edit"><img src="rel/edit.png"><div class="t"><b>Edit</b><span>Edit ${herHim}</span></div>${GOD_SEAL}</div>\n       <div class="sec">Activities</div>`;
+  `<div class="row sm" data-prof="1">${faceHtml}<div class="t"><b>${name} <em>(Age ${age})</em></b>${relBar(rel)}</div>${DOTS}</div>
+       <div class="row sm" data-a="edit"><img src="rel/edit.png"><div class="t"><b>${FL_I18N.L("WAR_AND_EDIT")}</b><span>${FL_I18N.L("RELATIONSHIPS_AND_EDIT", { HER_HIM: herHim })}</span></div>${GOD_SEAL}</div>
+       <div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>`;
 
 // =====================================================================================================
 // 7. RELATIVE SCREEN
@@ -422,9 +425,9 @@ function openRelative(index) {
   const bothAdults = state.age >= 18 && age >= 18;
   const stepSiblingActions = isStepSibling
     ? [
-        ["cut", "love/exes.png", "Cut Ties", `Stop having anything to do with ${herHim}`],
-        ...(state.age >= 12 && canDate(age) ? [["askout", "occ/cw-askout.png", "Ask Out", `Ask ${herHim} out`]] : []),
-        ...(bothAdults ? [["hookup", "occ/cw-hookup.png", "Hook Up", `Hook up with ${herHim}`]] : []),
+        ["cut", "love/exes.png", L("RELATIONSHIPS_AND_CUT_TIES"), L("RELATIONSHIPS_AND_STOP_HAVING_ANYTHING_TO_DO", { HER_HIM: herHim })],
+        ...(state.age >= 12 && canDate(age) ? [["askout", "occ/cw-askout.png", L("WAR_AND_ASK_OUT"), L("RELATIONSHIPS_AND_ASK_OUT", { HER_HIM: herHim })]] : []),
+        ...(bothAdults ? [["hookup", "occ/cw-hookup.png", L("WAR_AND_HOOK_UP"), L("RELATIONSHIPS_AND_HOOK_UP_WITH", { HER_HIM: herHim })]] : []),
       ]
     : [];
 
@@ -445,9 +448,9 @@ function openRelative(index) {
     hookup: () => hookUpWith(relative, fullName, label, age),
     askout: () => askOutStepSibling(relative, label, fullName, sheHe, age),
     cut: () =>
-      iosConfirm("Confirm", `Are you sure you want to cut ties with ${relative.first}?`, () => {
+      iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("RELATIONSHIPS_AND_ARE_YOU_SURE_YOU_WANT", { FIRST: relative.first }), () => {
         state.family.splice(state.family.indexOf(relative), 1);
-        say(`I cut ties with my ${label}, ${relative.first}.`);
+        say(L("RELATIONSHIPS_AND_I_CUT_TIES_WITH_MY", { LABEL: label, FIRST: relative.first }));
         openRelationships();
       }),
   });
@@ -455,7 +458,7 @@ function openRelative(index) {
 
 /** Ask a step-sibling out. If they say yes they stop being family and become your lover. */
 function askOutStepSibling(relative, label, fullName, sheHe, age) {
-  relative.sexuality ??= chance(0.85) ? "Straight" : pickR(["Gay", "Bisexual"]);
+  relative.sexuality ??= chance(0.85) ? FL_I18N.L("WAR_AND_STRAIGHT") : pickR([FL_I18N.L("WAR_AND_GAY"), FL_I18N.L("WAR_AND_BISEXUAL")]);
   const couldBeInterested =
     "Straight" === relative.sexuality ? relative.g !== PG() : "Gay" !== relative.sexuality || relative.g === PG();
   screen.classList.remove("open");
@@ -474,10 +477,10 @@ function askOutStepSibling(relative, label, fullName, sheHe, age) {
     const brokeUpText = addLover(lover);
     state.stats.Happiness = clamp(state.stats.Happiness + rint(5, 10));
     renderStats();
-    say(`I asked out my ${label}, ${fullName}, and ${sheHe} said yes!`);
+    say(L("RELATIONSHIPS_AND_I_ASKED_OUT_MY_AND", { LABEL: label, FULL_NAME: fullName, SHE_HE: sheHe }));
     return notice(
-      "Love is in the air",
-      `You asked out your ${label}, ${fullName}, and ${sheHe} said yes! You are now dating.${brokeUpText}`,
+      L("RELATIONSHIPS_AND_LOVE_IS_IN_THE_AIR"),
+      L("RELATIONSHIPS_AND_YOU_ASKED_OUT_YOUR_AND", { LABEL: label, FULL_NAME: fullName, SHE_HE: sheHe, BROKE_UP_TEXT: brokeUpText }),
       null,
       true,
     );
@@ -485,8 +488,8 @@ function askOutStepSibling(relative, label, fullName, sheHe, age) {
 
   relative.rel = clamp(relative.rel - rint(6, 14));
   renderStats();
-  say(`I asked out my ${label}, ${fullName}, but ${sheHe} said no.`);
-  notice("Awkward", `${fullName} said no. Family dinners are going to be weird for a while.`, null, true);
+  say(L("RELATIONSHIPS_AND_I_ASKED_OUT_MY_BUT", { LABEL: label, FULL_NAME: fullName, SHE_HE: sheHe }));
+  notice(FL_I18N.L("WAR_AND_AWKWARD"), L("RELATIONSHIPS_AND_SAID_NO_FAMILY_DINNERS_ARE", { FULL_NAME: fullName }), null, true);
 }
 
 // =====================================================================================================
@@ -502,7 +505,7 @@ function askOutStepSibling(relative, label, fullName, sheHe, age) {
 function openChild(index) {
   const child = state.family[index];
   const herHim = "m" === child.g ? "him" : "her";
-  const SheHe = "m" === child.g ? "He" : "She";
+  const SheHe = "m" === child.g ? "He" : FL_I18N.L("LIFE_EVENTS_SHE");
   const label = relLabel(child); // "son" / "daughter"
   const age = relAge(child);
 
@@ -525,26 +528,26 @@ function openChild(index) {
       actionRow.classList.add("dis");
       actionRow.querySelector(".dots")?.remove();
     });
-    activities = scratch.innerHTML + row("reconnect", "night/reconnect.png", "Reconnect", `Try to reconnect with ${herHim}`, true);
+    activities = scratch.innerHTML + row("reconnect", "night/reconnect.png", FL_I18N.L("FAMILY_EVENTS_RECONNECT"), L("RELATIONSHIPS_AND_TRY_TO_RECONNECT_WITH", { HER_HIM: herHim }), true);
   } else {
     activities =
       (age < 18
-        ? row("abandon", "night/abandon.png", "Abandon", `Abandon ${herHim}`, true) +
-          row("adoptout", "night/adoptout.png", "Adopt Out", `Put ${herHim} up for adoption`, true)
+        ? row("abandon", "night/abandon.png", FL_I18N.L("RELATIONSHIPS_AND_ABANDON"), FL_I18N.L("RELATIONSHIPS_AND_ABANDON_2", { HER_HIM: herHim }), true) +
+          row("adoptout", "night/adoptout.png", L("RELATIONSHIPS_AND_ADOPT_OUT"), L("RELATIONSHIPS_AND_PUT_UP_FOR_ADOPTION", { HER_HIM: herHim }), true)
         : "") +
-      row("doctor", "night/doctor.png", "Doctor", `Take ${herHim} to the doctor`, true) +
+      row("doctor", "night/doctor.png", FL_I18N.L("AVATAR_AND_DOCTOR"), L("RELATIONSHIPS_AND_TAKE_TO_THE_DOCTOR", { HER_HIM: herHim }), true) +
       (age >= 4
         ? relActRows(herHim)
-        : row("recruit", "rel/recruit.png", "Recruit", `Recruit ${herHim} for your cult`, false) +
-          row("spy", "rel/spy.png", "Spy", `Spy on ${herHim}`, false));
+        : row("recruit", "rel/recruit.png", FL_I18N.L("RELATIONSHIPS_AND_RECRUIT"), L("RELATIONSHIPS_AND_RECRUIT_FOR_YOUR_CULT", { HER_HIM: herHim }), false) +
+          row("spy", "rel/spy.png", FL_I18N.L("RELATIONSHIPS_AND_SPY"), L("RELATIONSHIPS_AND_SPY_ON", { HER_HIM: herHim }), false));
   }
 
   sList.innerHTML =
     `<div class="row sm" data-prof="1"><i class="fmc" data-fm="${index}"></i><div class="t"><b>${child.first} ${child.last} <em>(Age ${age})</em></b>${relBar(child.rel)}</div>${DOTS}</div>` +
-    row("edit", "rel/edit.png", "Edit", `Edit ${herHim}`, true, GOD_SEAL) +
-    '<div class="sec">Activities</div>' +
+    row("edit", "rel/edit.png", FL_I18N.L("WAR_AND_EDIT"), FL_I18N.L("RELATIONSHIPS_AND_EDIT", { HER_HIM: herHim }), true, GOD_SEAL) +
+    `<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
     activities +
-    (age < 4 && !child.abandoned ? row("switch", "night/switch.png", "Switch Lives", `Play as ${herHim}`, true) : "");
+    (age < 4 && !child.abandoned ? row("switch", "night/switch.png", L("RELATIONSHIPS_AND_SWITCH_LIVES"), L("RELATIONSHIPS_AND_PLAY_AS", { HER_HIM: herHim }), true) : "");
   fillFamilyFaces();
   sList.querySelector("[data-prof]").onclick = () => profileCard(child, age, `${child.first} ${child.last}`, relTitle(child));
 
@@ -558,28 +561,28 @@ function openChild(index) {
     edit: () => godEdit(child, { role: label, age: age, g: child.g }, reopen),
     switch: () => confirmSwitch(child, age),
     abandon: () =>
-      iosConfirm("Confirm", `Are you sure you want to abandon your ${label}, ${child.first}?`, () => {
+      iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("RELATIONSHIPS_AND_ARE_YOU_SURE_YOU_WANT_2", { LABEL: label, FIRST: child.first }), () => {
         child.abandoned = true;
         child.rel = 0;
-        say(`I abandoned my ${label}, ${child.first}.`);
-        closeAndNotify("Adios", `You abandoned your ${label}, ${child.first}.`);
+        say(L("RELATIONSHIPS_AND_I_ABANDONED_MY", { LABEL: label, FIRST: child.first }));
+        closeAndNotify(FL_I18N.L("RELATIONSHIPS_AND_ADIOS"), L("RELATIONSHIPS_AND_YOU_ABANDONED_YOUR", { LABEL: label, FIRST: child.first }));
       }),
     adoptout: () =>
-      iosConfirm("Confirm", `Are you sure you want to put your ${label}, ${child.first}, up for adoption?`, () => {
+      iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("RELATIONSHIPS_AND_ARE_YOU_SURE_YOU_WANT_3", { LABEL: label, FIRST: child.first }), () => {
         child.adoptedOut = true;
         state.family.splice(state.family.indexOf(child), 1);
-        say(`I put my ${label}, ${child.first}, up for adoption.`);
-        closeAndNotify("Goodbye", `You put your ${label}, ${child.first}, up for adoption.`);
+        say(L("RELATIONSHIPS_AND_I_PUT_MY_UP_FOR", { LABEL: label, FIRST: child.first }));
+        closeAndNotify(FL_I18N.L("RELATIONSHIPS_AND_GOODBYE"), L("RELATIONSHIPS_AND_YOU_PUT_YOUR_UP_FOR", { LABEL: label, FIRST: child.first }));
       }),
     doctor: () => {
       const earInfection = chance(0.15);
       if (earInfection) state.stats.Happiness = clamp(state.stats.Happiness - 2);
-      say(`I took my ${label}, ${child.first}, to the doctor.`);
+      say(L("RELATIONSHIPS_AND_I_TOOK_MY_TO_THE", { LABEL: label, FIRST: child.first }));
       closeAndNotify(
-        "Checkup",
+        FL_I18N.L("RELATIONSHIPS_AND_CHECKUP"),
         earInfection
-          ? `The doctor found a mild ear infection and prescribed ${child.first} some antibiotics.`
-          : `The doctor says your ${label}, ${child.first}, is perfectly healthy!`,
+          ? L("RELATIONSHIPS_AND_THE_DOCTOR_FOUND_A_MILD", { FIRST: child.first })
+          : L("RELATIONSHIPS_AND_THE_DOCTOR_SAYS_YOUR_IS", { LABEL: label, FIRST: child.first }),
       );
     },
     // older children are a bit more willing to forgive (30% to 60%)
@@ -587,14 +590,14 @@ function openChild(index) {
       if (chance(0.3 + Math.min(0.3, age / 60))) {
         child.abandoned = false;
         child.rel = rint(15, 35);
-        say(`I reconnected with my ${label}, ${child.first}.`);
+        say(L("RELATIONSHIPS_AND_I_RECONNECTED_WITH_MY", { LABEL: label, FIRST: child.first }));
         return closeAndNotify(
-          "Reunited",
-          `You reconnected with your ${label}, ${child.first}. ${SheHe}'s willing to give you another chance.`,
+          FL_I18N.L("RELATIONSHIPS_AND_REUNITED"),
+          L("RELATIONSHIPS_AND_YOU_RECONNECTED_WITH_YOUR_S", { LABEL: label, FIRST: child.first, SHE_HE: SheHe }),
         );
       }
-      say(`I tried to reconnect with my ${label}, ${child.first}, but ${chHe(child)} wants nothing to do with me.`);
-      closeAndNotify("Rejected", `Your ${label}, ${child.first}, wants nothing to do with you.`);
+      say(L("RELATIONSHIPS_AND_I_TRIED_TO_RECONNECT_WITH", { LABEL: label, FIRST: child.first, CH_HE: chHe(child) }));
+      closeAndNotify(FL_I18N.L("LIFE_EVENTS_REJECTED"), L("RELATIONSHIPS_AND_YOUR_WANTS_NOTHING_TO_DO", { LABEL: label, FIRST: child.first }));
     },
   };
 
@@ -640,28 +643,28 @@ function openFriend(index) {
   const fullName = `${friend.first} ${friend.last}`;
   const reopen = () => openFriend(index);
 
-  sTitle.textContent = "FRIEND";
+  sTitle.textContent = FL_I18N.L("RELATIONSHIPS_AND_FRIEND");
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openRelationships;
   const bothAdults = state.age >= 18 && age >= 18;
   sList.innerHTML =
     profileAndEditRows(`<i class="ffc" data-ff="${index}"></i>`, fullName, age, friend.rel, herHim) +
     relActRows(herHim, [
-      ["end", "love/exes.png", "End Friendship", `Stop being friends with ${herHim}`],
-      ...(state.age >= 12 && canDate(age) ? [["askout", "occ/cw-askout.png", "Ask Out", `Ask ${herHim} out`]] : []),
-      ...(bothAdults ? [["hookup", "occ/cw-hookup.png", "Hook Up", `Hook up with ${herHim}`]] : []),
+      ["end", "love/exes.png", L("RELATIONSHIPS_AND_END_FRIENDSHIP"), L("RELATIONSHIPS_AND_STOP_BEING_FRIENDS_WITH", { HER_HIM: herHim })],
+      ...(state.age >= 12 && canDate(age) ? [["askout", "occ/cw-askout.png", L("WAR_AND_ASK_OUT"), L("RELATIONSHIPS_AND_ASK_OUT", { HER_HIM: herHim })]] : []),
+      ...(bothAdults ? [["hookup", "occ/cw-hookup.png", L("WAR_AND_HOOK_UP"), L("RELATIONSHIPS_AND_HOOK_UP_WITH", { HER_HIM: herHim })]] : []),
     ]);
   fillFriendFaces();
-  sList.querySelector("[data-prof]").onclick = () => profileCard(friend, friendAge(friend), fullName, "Friend");
+  sList.querySelector("[data-prof]").onclick = () => profileCard(friend, friendAge(friend), fullName, FL_I18N.L("KID_EVENTS_FRIEND"));
 
-  bindRelActs(friend, { role: "Friend", name: fullName, g: friend.g, age: friendAge(friend) }, reopen, {
-    edit: () => godEdit(friend, { role: "Friend", age: friendAge(friend), g: friend.g }, reopen),
+  bindRelActs(friend, { role: FL_I18N.L("KID_EVENTS_FRIEND"), name: fullName, g: friend.g, age: friendAge(friend) }, reopen, {
+    edit: () => godEdit(friend, { role: FL_I18N.L("KID_EVENTS_FRIEND"), age: friendAge(friend), g: friend.g }, reopen),
     hookup: () => hookUpWith(friend, fullName, "friend", friendAge(friend)),
     askout: () => askOutFriend(friend),
     end: () =>
-      iosConfirm("Confirm", `Are you sure you want to end your friendship with ${friend.first}?`, () => {
+      iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("RELATIONSHIPS_AND_ARE_YOU_SURE_YOU_WANT_4", { FIRST: friend.first }), () => {
         state.friends.splice(state.friends.indexOf(friend), 1);
-        say(`I ended my friendship with ${friend.first}.`);
+        say(L("RELATIONSHIPS_AND_I_ENDED_MY_FRIENDSHIP_WITH", { FIRST: friend.first }));
         openRelationships();
       }),
   });
@@ -682,18 +685,18 @@ function openFriend(index) {
 function relActRows(herHim, extraActions = []) {
   // [id, icon, title, subtitle, enabled]
   const standard = [
-    ["askmoney", "rel/askmoney.png", "Ask for Money", `Ask ${herHim} for money`, 1],
-    ["compliment", "rel/compliment.png", "Compliment", `Pay ${herHim} a compliment`, 1],
-    ["talk", "rel/talk.png", "Conversation", `Have a conversation with ${herHim}`, 1],
-    ["deal", "rel/deal.png", "Deal", `Sell something to ${herHim}`, 1],
-    ["gift", "rel/gift.png", "Gift", `Give ${herHim} a gift`, 1],
-    ["givemoney", "rel/givemoney.png", "Give Money", `Give ${herHim} some money`, 1],
-    ["insult", "rel/insult.png", "Insult", `Insult ${herHim}`, 1],
-    ["movie", "rel/movie.png", "Movie Theater", `Go to the movies with ${herHim}`, 1],
-    ["recruit", "rel/recruit.png", "Recruit", `Recruit ${herHim} for your cult`, 0],
-    ["time", "rel/time.png", "Spend Time", `Spend time with ${herHim}`, 1],
-    ["spy", "rel/spy.png", "Spy", `Spy on ${herHim}`, 0],
-    ["switch", "night/switch.png", "Switch Lives", `Play as ${herHim}`, 1],
+    ["askmoney", "rel/askmoney.png", L("RELATIONSHIPS_AND_ASK_FOR_MONEY"), L("RELATIONSHIPS_AND_ASK_FOR_MONEY_2", { HER_HIM: herHim }), 1],
+    ["compliment", "rel/compliment.png", FL_I18N.L("COWORKER_EVENTS_COMPLIMENT"), L("RELATIONSHIPS_AND_PAY_A_COMPLIMENT", { HER_HIM: herHim }), 1],
+    ["talk", "rel/talk.png", FL_I18N.L("WAR_AND_CONVERSATION"), L("RELATIONSHIPS_AND_HAVE_A_CONVERSATION_WITH", { HER_HIM: herHim }), 1],
+    ["deal", "rel/deal.png", FL_I18N.L("WAR_AND_DEAL"), L("RELATIONSHIPS_AND_SELL_SOMETHING_TO", { HER_HIM: herHim }), 1],
+    ["gift", "rel/gift.png", FL_I18N.L("WAR_AND_GIFT"), L("RELATIONSHIPS_AND_GIVE_A_GIFT", { HER_HIM: herHim }), 1],
+    ["givemoney", "rel/givemoney.png", L("RELATIONSHIPS_AND_GIVE_MONEY"), L("RELATIONSHIPS_AND_GIVE_SOME_MONEY", { HER_HIM: herHim }), 1],
+    ["insult", "rel/insult.png", FL_I18N.L("WAR_AND_INSULT"), FL_I18N.L("RELATIONSHIPS_AND_INSULT", { HER_HIM: herHim }), 1],
+    ["movie", "rel/movie.png", L("JOBS_MOVIE_THEATER"), L("RELATIONSHIPS_AND_GO_TO_THE_MOVIES_WITH", { HER_HIM: herHim }), 1],
+    ["recruit", "rel/recruit.png", FL_I18N.L("RELATIONSHIPS_AND_RECRUIT"), L("RELATIONSHIPS_AND_RECRUIT_FOR_YOUR_CULT", { HER_HIM: herHim }), 0],
+    ["time", "rel/time.png", L("WAR_AND_SPEND_TIME"), L("RELATIONSHIPS_AND_SPEND_TIME_WITH", { HER_HIM: herHim }), 1],
+    ["spy", "rel/spy.png", FL_I18N.L("RELATIONSHIPS_AND_SPY"), L("RELATIONSHIPS_AND_SPY_ON", { HER_HIM: herHim }), 0],
+    ["switch", "night/switch.png", L("RELATIONSHIPS_AND_SWITCH_LIVES"), L("RELATIONSHIPS_AND_PLAY_AS", { HER_HIM: herHim }), 1],
   ];
   return [...standard, ...extraActions.map((action) => [...action, 1])]
     .sort((a, b) => a[2].localeCompare(b[2]))
@@ -740,22 +743,22 @@ function openParent(index) {
   const row = (icon, title, subtitle, enabled, actionId) =>
     `<div class="row sm ${enabled ? "" : "dis"}" ${actionId ? `data-a="${actionId}"` : ""}><img src="rel/${icon}.png"><div class="t"><b>${title}</b><span>${subtitle}</span></div>${enabled ? DOTS : ""}</div>`;
   const gmailRow =
-    window.FL_SEND_GMAIL && packOn("game-features-v2") ? row("gmail", "Gmail", `Send an email to ${herHim}`, true, "gmail") : "";
+    window.FL_SEND_GMAIL && packOn("game-features-v2") ? row("gmail", FL_I18N.L("RELATIONSHIPS_AND_GMAIL"), L("RELATIONSHIPS_AND_SEND_AN_EMAIL_TO", { HER_HIM: herHim }), true, "gmail") : "";
 
   sList.innerHTML =
     profileAndEditRows(`<i class="face" data-face="${index}"></i>`, relName(parent, SURNAME), age, parent.rel, herHim) +
-    row("askmoney", "Ask for Money", `Ask ${herHim} for money`, true, "askmoney") +
-    row("compliment", "Compliment", `Pay ${herHim} a compliment`, true, "compliment") +
-    row("talk", "Conversation", `Have a conversation with ${herHim}`, true, "talk") +
-    row("deal", "Deal", `Sell something to ${herHim}`, true, "deal") +
-    row("gift", "Gift", `Give ${herHim} a gift`, true, "gift") +
-    row("givemoney", "Give Money", `Give ${herHim} some money`, true, "givemoney") +
+    row("askmoney", L("RELATIONSHIPS_AND_ASK_FOR_MONEY"), L("RELATIONSHIPS_AND_ASK_FOR_MONEY_2", { HER_HIM: herHim }), true, "askmoney") +
+    row("compliment", FL_I18N.L("COWORKER_EVENTS_COMPLIMENT"), L("RELATIONSHIPS_AND_PAY_A_COMPLIMENT", { HER_HIM: herHim }), true, "compliment") +
+    row("talk", FL_I18N.L("WAR_AND_CONVERSATION"), L("RELATIONSHIPS_AND_HAVE_A_CONVERSATION_WITH", { HER_HIM: herHim }), true, "talk") +
+    row("deal", FL_I18N.L("WAR_AND_DEAL"), L("RELATIONSHIPS_AND_SELL_SOMETHING_TO", { HER_HIM: herHim }), true, "deal") +
+    row("gift", FL_I18N.L("WAR_AND_GIFT"), L("RELATIONSHIPS_AND_GIVE_A_GIFT", { HER_HIM: herHim }), true, "gift") +
+    row("givemoney", L("RELATIONSHIPS_AND_GIVE_MONEY"), L("RELATIONSHIPS_AND_GIVE_SOME_MONEY", { HER_HIM: herHim }), true, "givemoney") +
     gmailRow +
-    row("insult", "Insult", `Insult ${herHim}`, true, "insult") +
-    row("movie", "Movie Theater", `Go to the movies with ${herHim}`, true, "movie") +
-    row("recruit", "Recruit", `Recruit ${herHim} for your cult`, false) +
-    row("time", "Spend Time", `Spend time with ${herHim}`, true, "time") +
-    row("spy", "Spy", `Spy on ${herHim}`, false) +
+    row("insult", FL_I18N.L("WAR_AND_INSULT"), FL_I18N.L("RELATIONSHIPS_AND_INSULT", { HER_HIM: herHim }), true, "insult") +
+    row("movie", L("JOBS_MOVIE_THEATER"), L("RELATIONSHIPS_AND_GO_TO_THE_MOVIES_WITH", { HER_HIM: herHim }), true, "movie") +
+    row("recruit", FL_I18N.L("RELATIONSHIPS_AND_RECRUIT"), L("RELATIONSHIPS_AND_RECRUIT_FOR_YOUR_CULT", { HER_HIM: herHim }), false) +
+    row("time", L("WAR_AND_SPEND_TIME"), L("RELATIONSHIPS_AND_SPEND_TIME_WITH", { HER_HIM: herHim }), true, "time") +
+    row("spy", FL_I18N.L("RELATIONSHIPS_AND_SPY"), L("RELATIONSHIPS_AND_SPY_ON", { HER_HIM: herHim }), false) +
     (parent.dead ? "" : switchRow(herHim));
   fillParentFaces();
   sList.querySelector("[data-prof]").onclick = () => profileCard(parent, age, relName(parent, SURNAME), parent.role);
@@ -778,80 +781,80 @@ function openParent(index) {
 
 /** Things you can try to sell to someone with "Deal". */
 const DEAL_ITEMS = [
-  "A Homemade Flamethrower",
-  "A Portable Speaker",
-  "A Stolen Library Book",
-  "A Jar Of Nutmeg",
-  "A Reusable Water Bottle",
-  "Some Used Gym Socks",
-  "A Signed Baseball",
-  "A Lava Lamp",
-  "A Broken Toaster",
-  "A Pet Rock",
-  "A Vintage Lunchbox",
-  "A Knockoff Rolex",
-  "A Bag Of Marbles",
-  "A Haunted Doll",
+  L("RELATIONSHIPS_AND_A_HOMEMADE_FLAMETHROWER"),
+  L("RELATIONSHIPS_AND_A_PORTABLE_SPEAKER"),
+  L("RELATIONSHIPS_AND_A_STOLEN_LIBRARY_BOOK"),
+  L("RELATIONSHIPS_AND_A_JAR_OF_NUTMEG"),
+  L("RELATIONSHIPS_AND_A_REUSABLE_WATER_BOTTLE"),
+  L("RELATIONSHIPS_AND_SOME_USED_GYM_SOCKS"),
+  L("RELATIONSHIPS_AND_A_SIGNED_BASEBALL"),
+  L("RELATIONSHIPS_AND_A_LAVA_LAMP"),
+  L("RELATIONSHIPS_AND_A_BROKEN_TOASTER"),
+  L("RELATIONSHIPS_AND_A_PET_ROCK"),
+  L("RELATIONSHIPS_AND_A_VINTAGE_LUNCHBOX"),
+  L("RELATIONSHIPS_AND_A_KNOCKOFF_ROLEX"),
+  L("RELATIONSHIPS_AND_A_BAG_OF_MARBLES"),
+  L("RELATIONSHIPS_AND_A_HAUNTED_DOLL"),
 ];
 
 /** Gifts: [name, price]. Pricier gifts are appreciated more. */
 const GIFT_ITEMS = [
-  ["Can opener", 5],
-  ["Poker set", 36],
-  ["Box of mismatched socks", 3],
-  ["Vase of orchids", 45],
-  ["Bouquet of tulips", 36],
-  ["Scented candles", 15],
-  ["Coffee mug", 8],
-  ["Box of chocolates", 20],
-  ["Bottle of wine", 30],
-  ["Silk tie", 40],
-  ["Leather wallet", 60],
-  ["Gold watch", 450],
+  [L("RELATIONSHIPS_AND_CAN_OPENER"), 5],
+  [L("RELATIONSHIPS_AND_POKER_SET"), 36],
+  [L("RELATIONSHIPS_AND_BOX_OF_MISMATCHED_SOCKS"), 3],
+  [L("RELATIONSHIPS_AND_VASE_OF_ORCHIDS"), 45],
+  [L("RELATIONSHIPS_AND_BOUQUET_OF_TULIPS"), 36],
+  [L("RELATIONSHIPS_AND_SCENTED_CANDLES"), 15],
+  [L("RELATIONSHIPS_AND_COFFEE_MUG"), 8],
+  [L("RELATIONSHIPS_AND_BOX_OF_CHOCOLATES"), 20],
+  [L("RELATIONSHIPS_AND_BOTTLE_OF_WINE"), 30],
+  [L("RELATIONSHIPS_AND_SILK_TIE"), 40],
+  [L("RELATIONSHIPS_AND_LEATHER_WALLET"), 60],
+  [L("RELATIONSHIPS_AND_GOLD_WATCH"), 450],
 ];
 
 /** What's playing at the movie theater: [title, genre]. */
 const MOVIES = [
-  ["My Budding Flower", "Indie"],
-  ["Explosion Street 4", "Action"],
-  ["The Last Laugh", "Comedy"],
-  ["Whispers in the Attic", "Horror"],
-  ["Love in Lisbon", "Romance"],
-  ["Galaxy Raiders", "Sci-Fi"],
-  ["The Quiet Orchard", "Drama"],
-  ["Pocket Dragons", "Animation"],
-  ["Case Closed", "Thriller"],
+  [L("RELATIONSHIPS_AND_MY_BUDDING_FLOWER"), FL_I18N.L("RELATIONSHIPS_AND_INDIE")],
+  [L("RELATIONSHIPS_AND_EXPLOSION_STREET_4"), FL_I18N.L("RELATIONSHIPS_AND_ACTION")],
+  [L("RELATIONSHIPS_AND_THE_LAST_LAUGH"), FL_I18N.L("RELATIONSHIPS_AND_COMEDY")],
+  [L("RELATIONSHIPS_AND_WHISPERS_IN_THE_ATTIC"), FL_I18N.L("RELATIONSHIPS_AND_HORROR")],
+  [L("RELATIONSHIPS_AND_LOVE_IN_LISBON"), FL_I18N.L("RELATIONSHIPS_AND_ROMANCE")],
+  [L("RELATIONSHIPS_AND_GALAXY_RAIDERS"), "Sci-Fi"],
+  [L("RELATIONSHIPS_AND_THE_QUIET_ORCHARD"), FL_I18N.L("RELATIONSHIPS_AND_DRAMA")],
+  [L("RELATIONSHIPS_AND_POCKET_DRAGONS"), FL_I18N.L("RELATIONSHIPS_AND_ANIMATION")],
+  [L("RELATIONSHIPS_AND_CASE_CLOSED"), FL_I18N.L("RELATIONSHIPS_AND_THRILLER")],
 ];
 
 /** What a Conversation can be about. */
 const TALK_TOPICS = [
-  "the secret ribbons on NaBlooLife",
-  "the weather",
+  L("RELATIONSHIPS_AND_THE_SECRET_RIBBONS_ON_NABLOOLIFE"),
+  L("RELATIONSHIPS_AND_THE_WEATHER"),
   "politics",
-  "your future",
-  "the good old days",
+  L("RELATIONSHIPS_AND_YOUR_FUTURE"),
+  L("RELATIONSHIPS_AND_THE_GOOD_OLD_DAYS"),
   "sports",
-  "their work",
-  "a TV show",
-  "family drama",
-  "the news",
+  L("RELATIONSHIPS_AND_THEIR_WORK"),
+  L("RELATIONSHIPS_AND_A_TV_SHOW"),
+  L("RELATIONSHIPS_AND_FAMILY_DRAMA"),
+  L("RELATIONSHIPS_AND_THE_NEWS"),
 ];
 
 /** "You called your father ___!" */
 const INSULTS = ["a chump", "a loser", "a buffoon", "a dingbat", "a nincompoop", "a dork", "lazy", "ugly", "stupid"];
 
 /** "You called your father ___." */
-const COMPLIMENTS = ["money", "smart", "beautiful", "hilarious", "a great cook", "kind", "stylish", "wise"];
+const COMPLIMENTS = ["money", "smart", "beautiful", "hilarious", L("RELATIONSHIPS_AND_A_GREAT_COOK"), "kind", "stylish", "wise"];
 
 /** Spend Time activities: [to ask them, what you did]. */
 const PARK_PLACES = [
-  ["go to the park", "went to the park"],
-  ["go for a walk", "went for a walk"],
-  ["get ice cream", "got ice cream"],
-  ["go fishing", "went fishing"],
-  ["go bowling", "went bowling"],
-  ["play mini golf", "played mini golf"],
-  ["go to the beach", "went to the beach"],
+  [L("RELATIONSHIPS_AND_GO_TO_THE_PARK"), L("RELATIONSHIPS_AND_WENT_TO_THE_PARK")],
+  [L("RELATIONSHIPS_AND_GO_FOR_A_WALK"), L("RELATIONSHIPS_AND_WENT_FOR_A_WALK")],
+  [L("RELATIONSHIPS_AND_GET_ICE_CREAM"), L("RELATIONSHIPS_AND_GOT_ICE_CREAM")],
+  [L("RELATIONSHIPS_AND_GO_FISHING"), L("RELATIONSHIPS_AND_WENT_FISHING")],
+  [L("RELATIONSHIPS_AND_GO_BOWLING"), L("RELATIONSHIPS_AND_WENT_BOWLING")],
+  [L("RELATIONSHIPS_AND_PLAY_MINI_GOLF"), L("RELATIONSHIPS_AND_PLAYED_MINI_GOLF")],
+  [L("RELATIONSHIPS_AND_GO_TO_THE_BEACH"), L("RELATIONSHIPS_AND_WENT_TO_THE_BEACH")],
 ];
 
 /** The cash register sound. */
@@ -895,8 +898,8 @@ function parentAction(person, action, reopenScreen, info) {
     const countryName = (COUNTRIES[person.livesIn] || [person.livesIn])[0];
     screen.classList.remove("open");
     return notice(
-      "Too far away",
-      `Your ${info.role.toLowerCase()} lives in ${countryName}. You'll have to travel there to ${"movie" === action ? "go to the movies with" : "spend time with"} ${"f" === info.g ? "her" : "him"}.`,
+      L("RELATIONSHIPS_AND_TOO_FAR_AWAY"),
+      L("RELATIONSHIPS_AND_YOUR_LIVES_IN_YOU_LL", { TO_LOWER_CASE: info.role.toLowerCase(), COUNTRY_NAME: countryName, VALUE: "movie" === action ? L("RELATIONSHIPS_AND_GO_TO_THE_MOVIES_WITH_2") : L("RELATIONSHIPS_AND_SPEND_TIME_WITH_2"), VALUE_2: "f" === info.g ? "her" : "him" }),
       null,
       true,
     );
@@ -910,7 +913,7 @@ function parentAction(person, action, reopenScreen, info) {
     role: info.role.toLowerCase(), // "father", "sister", "friend", ...
     her: "f" === info.g ? "her" : "him",
     she: "f" === info.g ? "she" : "he",
-    Her: "f" === info.g ? "Her" : "His",
+    Her: "f" === info.g ? FL_I18N.L("WAR_AND_HER") : FL_I18N.L("WAR_AND_HIS"),
     age: info.age,
     // their money and personality (generosity is profile.gen)
     profile: profileOf(person, info.age),
@@ -970,7 +973,7 @@ function actionCard(ctx, bodyHtml) {
  * like you, and drops with every ask this year. From the 5th ask in a year they get annoyed.
  */
 function askForMoney({ person, role, her, she, profile }) {
-  iosConfirm("Confirm", `Are you sure you want to ask your ${role} for money?`, () => {
+  iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("RELATIONSHIPS_AND_ARE_YOU_SURE_YOU_WANT_5", { ROLE: role }), () => {
     // asks this year before this one (the counter resets every year)
     person.moneyAsks = person.moneyAsks && person.moneyAsks.age === state.age ? person.moneyAsks : { age: state.age, n: 0 };
     const earlierAsks = person.moneyAsks.n++;
@@ -980,10 +983,10 @@ function askForMoney({ person, role, her, she, profile }) {
 
     if (earlierAsks >= 4 && !chance(0.08)) {
       person.rel = clamp(person.rel - rint(5, 10));
-      say(`My ${role} told me to stop treating ${her} like an ATM.`);
+      say(L("RELATIONSHIPS_AND_MY_TOLD_ME_TO_STOP", { ROLE: role, HER: her }));
       return actionNotice(
-        "Stop Begging!",
-        `Your ${role} is getting annoyed by how frequently you ask ${her} for money!<br><br>${She} told you to stop treating ${her} like an ATM.`,
+        L("RELATIONSHIPS_AND_STOP_BEGGING"),
+        `${FL_I18N.L("RELATIONSHIPS_AND_YOUR_IS_GETTING_ANNOYED_BY", { ROLE: role, HER: her })}<br><br>${FL_I18N.L("RELATIONSHIPS_AND_TOLD_YOU_TO_STOP_TREATING", { SHE: She, HER: her })}`,
         null,
         true,
       );
@@ -999,15 +1002,15 @@ function askForMoney({ person, role, her, she, profile }) {
       const excuse =
         pickR(
           [
-            profile.money < 1e3 && ` ${She} said ${she} can't afford it right now.`,
-            state.age >= 18 && ` ${She} told you to go find a job.`,
-            person.rel < 30 && ` ${She}'s still upset with you.`,
-            earlierAsks > 0 && ` ${She} said ${she} already gave you money recently.`,
+            profile.money < 1e3 && FL_I18N.L("RELATIONSHIPS_AND_SAID_CAN_T_AFFORD_IT", { SHE: She, SHE_2: she }),
+            state.age >= 18 && FL_I18N.L("RELATIONSHIPS_AND_TOLD_YOU_TO_GO_FIND", { SHE: She }),
+            person.rel < 30 && FL_I18N.L("RELATIONSHIPS_AND_S_STILL_UPSET_WITH_YOU", { SHE: She }),
+            earlierAsks > 0 && FL_I18N.L("RELATIONSHIPS_AND_SAID_ALREADY_GAVE_YOU_MONEY", { SHE: She, SHE_2: she }),
             "",
           ].filter((reason) => false !== reason),
         ) || "";
-      say(`I asked my ${role} for money, but ${she} refused.`);
-      return actionNotice("No Money!", `You asked your ${role} for some money, but ${she} refused to give you anything.${excuse}`, null, true);
+      say(L("RELATIONSHIPS_AND_I_ASKED_MY_FOR_MONEY", { ROLE: role, SHE: she }));
+      return actionNotice(L("RELATIONSHIPS_AND_NO_MONEY"), L("RELATIONSHIPS_AND_YOU_ASKED_YOUR_FOR_SOME", { ROLE: role, SHE: she, EXCUSE: excuse }), null, true);
     }
 
     // how much: usually between smallest and biggest (generous people give more), 6% of the time a jackpot
@@ -1023,8 +1026,8 @@ function askForMoney({ person, role, her, she, profile }) {
     profile.money -= amount;
     state.money += amount;
     chaChing();
-    say(`My ${role} gave me ${usd(amount)}.`);
-    actionNotice("Money!", `You asked your ${role} for some money and ${she} gave you ${usd(amount)}!`, null, true);
+    say(L("RELATIONSHIPS_AND_MY_GAVE_ME", { ROLE: role, USD: usd(amount) }));
+    actionNotice(L("RELATIONSHIPS_AND_MONEY"), L("RELATIONSHIPS_AND_YOU_ASKED_YOUR_FOR_SOME_2", { ROLE: role, SHE: she, USD: usd(amount) }), null, true);
   });
 }
 
@@ -1033,29 +1036,29 @@ function complimentPerson({ person, role, Her }) {
   const compliment = pickR(COMPLIMENTS);
   const appreciation = clamp(rint(25, 95));
   person.rel = clamp(person.rel + relGain(person, 3, 7));
-  say(`I called my ${role} ${compliment}.`);
-  return actionNotice("Big fan", `You called your ${role} ${compliment}.`, null, true, actionBar(`${Her} Appreciation`, appreciation));
+  say(L("RELATIONSHIPS_AND_I_CALLED_MY", { ROLE: role, COMPLIMENT: compliment }));
+  return actionNotice(L("RELATIONSHIPS_AND_BIG_FAN"), L("RELATIONSHIPS_AND_YOU_CALLED_YOUR", { ROLE: role, COMPLIMENT: compliment }), null, true, actionBar(FL_I18N.L("RELATIONSHIPS_AND_APPRECIATION", { HER: Her }), appreciation));
 }
 
 /** Conversation: they may refuse. If you mostly agree (over 35) the relationship goes up. */
 function talkToPerson({ person, role, she }) {
   if (refusesToHangOut(person)) {
-    say(`I tried to talk to my ${role}, but ${she} ignored me.`);
-    return actionNotice("Denied", `Your ${role} didn't want to talk to you.`, null, true);
+    say(L("RELATIONSHIPS_AND_I_TRIED_TO_TALK_TO", { ROLE: role, SHE: she }));
+    return actionNotice(FL_I18N.L("RELATIONSHIPS_AND_DENIED"), L("RELATIONSHIPS_AND_YOUR_DIDN_T_WANT_TO", { ROLE: role }), null, true);
   }
   const agreement = clamp(rint(20, 100));
   person.rel = clamp(person.rel + (agreement > 35 ? relGain(person, 4, 9) : rint(-2, 1)));
   const topic = pickR(TALK_TOPICS);
-  say(`My ${role} and I had a chat about ${topic}.`);
-  return actionNotice("Let's talk", `You and your ${role} had a chat about ${topic}.`, null, true, actionBar("Agreement", agreement));
+  say(L("RELATIONSHIPS_AND_MY_AND_I_HAD_A", { ROLE: role, TOPIC: topic }));
+  return actionNotice(L("RELATIONSHIPS_AND_LET_S_TALK"), L("RELATIONSHIPS_AND_YOU_AND_YOUR_HAD_A", { ROLE: role, TOPIC: topic }), null, true, actionBar(FL_I18N.L("RELATIONSHIPS_AND_AGREEMENT"), agreement));
 }
 
 /** Spend Time: they may refuse. Also helps a depressed player feel better. */
 function spendTimeWithPerson({ person, role, she, Her }) {
   if (refusesToHangOut(person)) {
     const askedTo = pickR(PARK_PLACES)[0];
-    say(`I asked my ${role} to ${askedTo}, but ${she} refused.`);
-    return actionNotice("Denied", `You asked your ${role} to ${askedTo} but ${she} refused.`, null, true);
+    say(L("RELATIONSHIPS_AND_I_ASKED_MY_TO_BUT", { ROLE: role, ASKED_TO: askedTo, SHE: she }));
+    return actionNotice(FL_I18N.L("RELATIONSHIPS_AND_DENIED"), L("RELATIONSHIPS_AND_YOU_ASKED_YOUR_TO_BUT", { ROLE: role, ASKED_TO: askedTo, SHE: she }), null, true);
   }
   const [, whatWeDid] = pickR(PARK_PLACES);
   const myEnjoyment = rint(30, 100);
@@ -1065,37 +1068,37 @@ function spendTimeWithPerson({ person, role, she, Her }) {
   const depression = depressedFamilyTime();
   const stillDown = "still down" === depression;
   fx({ Happiness: stillDown ? 0 : depression ? +rint(6, 12) : +rint(1, 4) }, "");
-  say(`My ${role} and I ${whatWeDid}.${stillDown ? " I still felt down afterwards." : depression ? " It really lifted my spirits." : ""}`);
+  say(L("RELATIONSHIPS_AND_MY_AND_I", { ROLE: role, WHAT_WE_DID: whatWeDid, VALUE: stillDown ? FL_I18N.L("RELATIONSHIPS_AND_I_STILL_FELT_DOWN_AFTERWARDS") : depression ? FL_I18N.L("RELATIONSHIPS_AND_IT_REALLY_LIFTED_MY_SPIRITS") : "" }));
   return actionNotice(
-    "Quality time",
-    `You and your ${role} ${whatWeDid}.${stillDown ? " It was nice, but you're still feeling down." : depression ? " It really lifted your spirits." : ""}`,
+    L("RELATIONSHIPS_AND_QUALITY_TIME"),
+    L("RELATIONSHIPS_AND_YOU_AND_YOUR", { ROLE: role, WHAT_WE_DID: whatWeDid, VALUE: stillDown ? FL_I18N.L("RELATIONSHIPS_AND_IT_WAS_NICE_BUT_YOU") : depression ? FL_I18N.L("RELATIONSHIPS_AND_IT_REALLY_LIFTED_YOUR_SPIRITS") : "" }),
     null,
     true,
     actionBars([
-      ["Your Enjoyment", stillDown ? Math.min(myEnjoyment, 25) : myEnjoyment],
-      [`${Her} Enjoyment`, theirEnjoyment],
+      [L("RELATIONSHIPS_AND_YOUR_ENJOYMENT"), stillDown ? Math.min(myEnjoyment, 25) : myEnjoyment],
+      [FL_I18N.L("RELATIONSHIPS_AND_ENJOYMENT", { HER: Her }), theirEnjoyment],
     ]),
   );
 }
 
 /** Insult: the relationship drops, and 5% of the time it turns into a fight they may report to the police. */
 function insultPerson({ person, info, role, her }) {
-  return iosConfirm("Confirm", `Are you sure you want to insult your ${role}?`, () => {
+  return iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("RELATIONSHIPS_AND_ARE_YOU_SURE_YOU_WANT_6", { ROLE: role }), () => {
     const insult = pickR(INSULTS);
     person.rel = clamp(person.rel - rint(5, 12));
-    say(`I called my ${role} ${insult}.`);
-    actionNotice("Stay classy", `You called your ${role} ${insult}!`, null, true);
+    say(L("RELATIONSHIPS_AND_I_CALLED_MY_2", { ROLE: role, INSULT: insult }));
+    actionNotice(L("RELATIONSHIPS_AND_STAY_CLASSY"), L("RELATIONSHIPS_AND_YOU_CALLED_YOUR_2", { ROLE: role, INSULT: insult }), null, true);
     if (chance(0.05)) {
       const hit = any(KID_HITS); // "slapped", "punched", ...
-      say(`Things got heated and I ${hit} my ${role}.`);
+      say(L("RELATIONSHIPS_AND_THINGS_GOT_HEATED_AND_I", { HIT: hit, ROLE: role }));
       return queuePopup(() =>
         notice(
-          "Things got heated",
-          `After you called your ${role} ${insult}, things got heated and you ${hit} ${her}!`,
+          L("RELATIONSHIPS_AND_THINGS_GOT_HEATED"),
+          L("RELATIONSHIPS_AND_AFTER_YOU_CALLED_YOUR_THINGS", { ROLE: role, INSULT: insult, HIT: hit, HER: her }),
           () => {
             if (!chance(0.6)) return info.onInsult && info.onInsult();
-            say(`My ${role} called the cops on me.`);
-            notice("What a snitch", `Your ${role} called the cops on you!`, () => arrest("assault"), true);
+            say(L("RELATIONSHIPS_AND_MY_CALLED_THE_COPS_ON", { ROLE: role }));
+            notice(L("RELATIONSHIPS_AND_WHAT_A_SNITCH"), L("RELATIONSHIPS_AND_YOUR_CALLED_THE_COPS_ON", { ROLE: role }), () => arrest("assault"), true);
           },
           true,
         ),
@@ -1111,23 +1114,25 @@ function sellSomethingTo(ctx) {
   const { person, role, her, she, profile } = ctx;
   const close = actionCard(
     ctx,
-    `<h4><img src="rel/deal.png"><span>Deal</span></h4><div class="lead">Sell your ${role} something today!</div>\n        <label class="hr-lab">Pick an item:</label><div class="hr-sel"><select id="dealSel">${DEAL_ITEMS.map((item, i) => `<option value="${i}">${item}</option>`).join("")}</select></div>\n        <button class="jm-apply ev-btn" id="dealGo">Make ${her} an offer</button>`,
+    `<h4><img src="rel/deal.png"><span>${FL_I18N.L("WAR_AND_DEAL")}</span></h4><div class="lead">${FL_I18N.L("RELATIONSHIPS_AND_SELL_YOUR_SOMETHING_TODAY", { ROLE: role })}</div>
+        <label class="hr-lab">${FL_I18N.L("RELATIONSHIPS_AND_PICK_AN_ITEM")}</label><div class="hr-sel"><select id="dealSel">${DEAL_ITEMS.map((item, i) => `<option value="${i}">${item}</option>`).join("")}</select></div>
+        <button class="jm-apply ev-btn" id="dealGo">${FL_I18N.L("RELATIONSHIPS_AND_MAKE_AN_OFFER", { HER: her })}</button>`,
   );
   document.getElementById("dealGo").onclick = () => {
     const item = DEAL_ITEMS[+document.getElementById("dealSel").value];
-    iosConfirm("Confirm", `Are you sure you want to try to sell something to your ${role}?`, () => {
+    iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("RELATIONSHIPS_AND_ARE_YOU_SURE_YOU_WANT_7", { ROLE: role }), () => {
       close();
       if (person.rel < 25 && chance(0.6)) {
-        say(`I tried to sell ${item.toLowerCase()} to my ${role}, but ${she} wasn't interested.`);
-        return actionNotice("No sale", `Your ${role} wasn't interested in buying ${item.toLowerCase()}.`, null, true);
+        say(L("RELATIONSHIPS_AND_I_TRIED_TO_SELL_TO", { TO_LOWER_CASE: item.toLowerCase(), ROLE: role, SHE: she }));
+        return actionNotice(L("RELATIONSHIPS_AND_NO_SALE"), L("RELATIONSHIPS_AND_YOUR_WASN_T_INTERESTED_IN", { ROLE: role, TO_LOWER_CASE: item.toLowerCase() }), null, true);
       }
       const price = rint(5, 120);
       const dealing = clamp(Math.round(price / 1.4));
       state.money += price;
       profile.money = Math.max(0, profile.money - price);
       chaChing();
-      say(`I sold ${item.toLowerCase()} to my ${role} for ${usd(price)}.`);
-      actionNotice("The family discount", `You sold ${item.toLowerCase()} to your ${role} for ${usd(price)}.`, null, true, actionBar("Dealing", dealing));
+      say(L("RELATIONSHIPS_AND_I_SOLD_TO_MY_FOR", { TO_LOWER_CASE: item.toLowerCase(), ROLE: role, USD: usd(price) }));
+      actionNotice(L("RELATIONSHIPS_AND_THE_FAMILY_DISCOUNT"), L("RELATIONSHIPS_AND_YOU_SOLD_TO_YOUR_FOR", { TO_LOWER_CASE: item.toLowerCase(), ROLE: role, USD: usd(price) }), null, true, actionBar(FL_I18N.L("SETUP_AND_DEALING"), dealing));
     });
   };
 }
@@ -1137,17 +1142,19 @@ function giveGiftTo(ctx) {
   const { person, role, her, Her } = ctx;
   const close = actionCard(
     ctx,
-    `<h4><img src="rel/gift.png"><span>Gift</span></h4><div class="lead">Give your ${role} a gift today!</div>\n        <label class="hr-lab">Pick your gift:</label><div class="hr-sel"><select id="giftSel">${GIFT_ITEMS.map(([name, price], i) => `<option value="${i}">${name} (${usd(price)})</option>`).join("")}</select></div>\n        <button class="jm-apply ev-btn" id="giftGo">Give it to ${her}</button>`,
+    `<h4><img src="rel/gift.png"><span>${FL_I18N.L("WAR_AND_GIFT")}</span></h4><div class="lead">${FL_I18N.L("RELATIONSHIPS_AND_GIVE_YOUR_A_GIFT_TODAY", { ROLE: role })}</div>
+        <label class="hr-lab">${FL_I18N.L("RELATIONSHIPS_AND_PICK_YOUR_GIFT")}</label><div class="hr-sel"><select id="giftSel">${GIFT_ITEMS.map(([name, price], i) => `<option value="${i}">${name} (${usd(price)})</option>`).join("")}</select></div>
+        <button class="jm-apply ev-btn" id="giftGo">${FL_I18N.L("RELATIONSHIPS_AND_GIVE_IT_TO", { HER: her })}</button>`,
   );
   document.getElementById("giftGo").onclick = () => {
     const [gift, price] = GIFT_ITEMS[+document.getElementById("giftSel").value];
     close();
-    if (state.money < price) return actionNotice("Not enough", `You need ${usd(price)} for that gift.`, null, true);
+    if (state.money < price) return actionNotice(L("JOBS_AND_NOT_ENOUGH"), L("RELATIONSHIPS_AND_YOU_NEED_FOR_THAT_GIFT", { USD: usd(price) }), null, true);
     state.money -= price;
     const appreciation = clamp(Math.round(10 + 4 * Math.sqrt(price) + rint(-10, 20)));
     person.rel = clamp(person.rel + Math.max(2, Math.round(appreciation / 6)));
-    say(`I gave my ${role} a ${gift.toLowerCase()}.`);
-    actionNotice("Should I gift wrap it?", `You gave your ${role} a ${gift.toLowerCase()}.`, null, true, actionBar(`${Her} Appreciation`, appreciation));
+    say(L("RELATIONSHIPS_AND_I_GAVE_MY_A", { ROLE: role, TO_LOWER_CASE: gift.toLowerCase() }));
+    actionNotice(L("RELATIONSHIPS_AND_SHOULD_I_GIFT_WRAP_IT"), L("RELATIONSHIPS_AND_YOU_GAVE_YOUR_A", { ROLE: role, TO_LOWER_CASE: gift.toLowerCase() }), null, true, actionBar(FL_I18N.L("RELATIONSHIPS_AND_APPRECIATION", { HER: Her }), appreciation));
   };
 }
 
@@ -1155,10 +1162,14 @@ function giveGiftTo(ctx) {
 function giveMoneyTo(ctx) {
   const { person, role, her, Her, profile } = ctx;
   const maxAmount = Math.max(1, mods.unlimitedGive ? state.money : Math.min(state.money, 1e4));
-  if (state.money < 1) return actionNotice("Not enough", "You don't have any money to give.", null, true);
+  if (state.money < 1) return actionNotice(L("JOBS_AND_NOT_ENOUGH"), L("RELATIONSHIPS_AND_YOU_DON_T_HAVE_ANY"), null, true);
   const close = actionCard(
     ctx,
-    `<h4><img src="rel/givemoney.png"><span>Give Money</span></h4><div class="lead">Give your ${role} some money today!</div>\n        <table><tbody><tr><td style="text-align:center;padding-left:0"><b>Bank Balance:</b> ${usd(state.money)}</td></tr></tbody></table>\n        <div class="gm-row"><span class="hr-lab" style="margin:0">Amount</span><b id="gmAmt">${usd(maxAmount)}</b></div>\n        <input type="range" class="gm-range" id="gmRange" min="1" max="${maxAmount}" value="${maxAmount}">\n        <button class="jm-apply ev-btn" id="gmGo">Give it to ${her}</button>`,
+    `<h4><img src="rel/givemoney.png"><span>${FL_I18N.L("RELATIONSHIPS_AND_GIVE_MONEY")}</span></h4><div class="lead">${FL_I18N.L("RELATIONSHIPS_AND_GIVE_YOUR_SOME_MONEY_TODAY", { ROLE: role })}</div>
+        <table><tbody><tr><td style="text-align:center;padding-left:0"><b>${FL_I18N.L("RELATIONSHIPS_AND_BANK_BALANCE")}</b> ${usd(state.money)}</td></tr></tbody></table>
+        <div class="gm-row"><span class="hr-lab" style="margin:0">${FL_I18N.L("RELATIONSHIPS_AND_AMOUNT")}</span><b id="gmAmt">${usd(maxAmount)}</b></div>
+        <input type="range" class="gm-range" id="gmRange" min="1" max="${maxAmount}" value="${maxAmount}">
+        <button class="jm-apply ev-btn" id="gmGo">${FL_I18N.L("RELATIONSHIPS_AND_GIVE_IT_TO", { HER: her })}</button>`,
   );
   const slider = document.getElementById("gmRange");
   slider.oninput = () => (document.getElementById("gmAmt").textContent = usd(+slider.value));
@@ -1169,8 +1180,8 @@ function giveMoneyTo(ctx) {
     profile.money += amount;
     const appreciation = clamp(Math.round(15 + 0.8 * Math.sqrt(amount)));
     person.rel = clamp(person.rel + Math.max(2, Math.round(appreciation / 6)));
-    say(`I gave my ${role} ${usd(amount)}.`);
-    actionNotice("Generous", `You gave your ${role} ${usd(amount)}.`, null, true, actionBar(`${Her} Appreciation`, appreciation));
+    say(L("RELATIONSHIPS_AND_I_GAVE_MY", { ROLE: role, USD: usd(amount) }));
+    actionNotice(FL_I18N.L("RELATIONSHIPS_AND_GENEROUS"), L("RELATIONSHIPS_AND_YOU_GAVE_YOUR", { ROLE: role, USD: usd(amount) }), null, true, actionBar(FL_I18N.L("RELATIONSHIPS_AND_APPRECIATION", { HER: Her }), appreciation));
   };
 }
 
@@ -1180,31 +1191,33 @@ function goToMoviesWith(ctx) {
   const [movie, genre] = pickR(MOVIES);
   const close = actionCard(
     ctx,
-    `<h4><img src="rel/movie.png"><span>Movie Theater</span></h4><div class="lead">Take your ${role} to the theater today!</div>\n        <table><tbody><tr><td style="text-align:center;padding-left:0"><b>Movie:</b> ${movie}</td></tr><tr><td style="text-align:center;padding-left:0"><b>Genre:</b> ${genre}</td></tr></tbody></table>\n        <button class="jm-apply ev-btn" id="mvGo">Take ${her} to the theater</button>`,
+    `<h4><img src="rel/movie.png"><span>${FL_I18N.L("JOBS_MOVIE_THEATER")}</span></h4><div class="lead">${FL_I18N.L("RELATIONSHIPS_AND_TAKE_YOUR_TO_THE_THEATER", { ROLE: role })}</div>
+        <table><tbody><tr><td style="text-align:center;padding-left:0"><b>${FL_I18N.L("RELATIONSHIPS_AND_MOVIE")}</b> ${movie}</td></tr><tr><td style="text-align:center;padding-left:0"><b>${FL_I18N.L("RELATIONSHIPS_AND_GENRE")}</b> ${genre}</td></tr></tbody></table>
+        <button class="jm-apply ev-btn" id="mvGo">${FL_I18N.L("RELATIONSHIPS_AND_TAKE_TO_THE_THEATER", { HER: her })}</button>`,
   );
   document.getElementById("mvGo").onclick = () => {
     close();
     screen.classList.remove("open");
     if (refusesToHangOut(person)) {
-      say(`I asked my ${role} to see a movie, but ${she} refused.`);
-      return actionNotice("Denied", `You asked your ${role} to see a movie but ${she} refused.`, null, true);
+      say(L("RELATIONSHIPS_AND_I_ASKED_MY_TO_SEE", { ROLE: role, SHE: she }));
+      return actionNotice(FL_I18N.L("RELATIONSHIPS_AND_DENIED"), L("RELATIONSHIPS_AND_YOU_ASKED_YOUR_TO_SEE", { ROLE: role, SHE: she }), null, true);
     }
     const myEnjoyment = rint(10, 100);
     const theirEnjoyment = rint(5, 100);
     person.rel = clamp(person.rel + (theirEnjoyment > 40 ? relGain(person, 5, 12) : rint(1, 4)));
     fx({ Happiness: +rint(2, 6) }, "");
-    say(`I took my ${role} to the theater to see '${movie}'.`);
+    say(L("RELATIONSHIPS_AND_I_TOOK_MY_TO_THE_2", { ROLE: role, MOVIE: movie }));
     actionNotice(
-      "Bravo",
-      `You took your ${role} to the theater to see '${movie}'.`,
+      FL_I18N.L("RELATIONSHIPS_AND_BRAVO"),
+      L("RELATIONSHIPS_AND_YOU_TOOK_YOUR_TO_THE", { ROLE: role, MOVIE: movie }),
       null,
       true,
       actionBars([
-        ["Your Enjoyment", myEnjoyment],
-        [`${Her} Enjoyment`, theirEnjoyment],
+        [L("RELATIONSHIPS_AND_YOUR_ENJOYMENT"), myEnjoyment],
+        [FL_I18N.L("RELATIONSHIPS_AND_ENJOYMENT", { HER: Her }), theirEnjoyment],
       ]),
     );
-    achSeen.has("Moviegoer") || showAchievement("Moviegoer", "Go to a movie");
+    achSeen.has("Moviegoer") || showAchievement(FL_I18N.L("RELATIONSHIPS_AND_MOVIEGOER"), L("RELATIONSHIPS_AND_GO_TO_A_MOVIE"));
   };
 }
 
@@ -1213,48 +1226,48 @@ function goToMoviesWith(ctx) {
 // =====================================================================================================
 
 const LOVE_PLACES = [
-  "at the gym",
-  "at a coffee shop",
-  "at the grocery store",
-  "at a party",
-  "at the park",
-  "on the bus",
-  "at the library",
-  "at a concert",
-  "at the beach",
-  "at a bar",
-  "at the mall",
-  "at work",
-  "at a wedding",
-  "in line at the bank",
+  L("RELATIONSHIPS_AND_AT_THE_GYM"),
+  L("RELATIONSHIPS_AND_AT_A_COFFEE_SHOP"),
+  L("RELATIONSHIPS_AND_AT_THE_GROCERY_STORE"),
+  L("RELATIONSHIPS_AND_AT_A_PARTY"),
+  L("RELATIONSHIPS_AND_AT_THE_PARK"),
+  L("RELATIONSHIPS_AND_ON_THE_BUS"),
+  L("RELATIONSHIPS_AND_AT_THE_LIBRARY"),
+  L("RELATIONSHIPS_AND_AT_A_CONCERT"),
+  L("RELATIONSHIPS_AND_AT_THE_BEACH"),
+  L("RELATIONSHIPS_AND_AT_A_BAR"),
+  L("RELATIONSHIPS_AND_AT_THE_MALL"),
+  L("RELATIONSHIPS_AND_AT_WORK"),
+  L("RELATIONSHIPS_AND_AT_A_WEDDING"),
+  L("RELATIONSHIPS_AND_IN_LINE_AT_THE_BANK"),
 ];
 
 /** Jobs a random celebrity lover can have (used by makeLover with { celeb: true }). */
 const CELEB_JOBS = [
-  "Movie Star",
-  "Pop Star",
-  "Rapper",
-  "Pro Athlete",
-  "Supermodel",
-  "TV Host",
-  "Influencer",
-  "Rock Star",
-  "Comedian",
-  "Reality TV Star",
+  L("RELATIONSHIPS_AND_MOVIE_STAR"),
+  L("RELATIONSHIPS_AND_POP_STAR"),
+  FL_I18N.L("RELATIONSHIPS_AND_RAPPER"),
+  L("JOBS_AND_PRO_ATHLETE"),
+  FL_I18N.L("RELATIONSHIPS_AND_SUPERMODEL"),
+  L("RELATIONSHIPS_AND_TV_HOST"),
+  FL_I18N.L("RELATIONSHIPS_AND_INFLUENCER"),
+  L("RELATIONSHIPS_AND_ROCK_STAR"),
+  FL_I18N.L("RELATIONSHIPS_AND_COMEDIAN"),
+  L("RELATIONSHIPS_AND_REALITY_TV_STAR"),
 ];
 
 /** Countries the player can pick for a mail-order bride. */
 const BRIDE_LANDS = [
-  "Russia",
-  "Ukraine",
-  "the Philippines",
-  "Thailand",
-  "Colombia",
-  "Brazil",
-  "Vietnam",
-  "Moldova",
-  "Peru",
-  "Belarus",
+  FL_I18N.L("MY_JOB_RUSSIA"),
+  FL_I18N.L("MY_JOB_UKRAINE"),
+  L("RELATIONSHIPS_AND_THE_PHILIPPINES"),
+  FL_I18N.L("RELATIONSHIPS_AND_THAILAND"),
+  FL_I18N.L("MY_JOB_COLOMBIA"),
+  FL_I18N.L("RELATIONSHIPS_AND_BRAZIL"),
+  FL_I18N.L("MY_JOB_VIETNAM"),
+  FL_I18N.L("RELATIONSHIPS_AND_MOLDOVA"),
+  FL_I18N.L("RELATIONSHIPS_AND_PERU"),
+  FL_I18N.L("RELATIONSHIPS_AND_BELARUS"),
 ];
 
 /**
@@ -1296,7 +1309,7 @@ const AGE_BANDS = [
 
 /** Net worth filter on the dating app: [label, minimum money]. */
 const WORTH = [
-  ["It doesn't matter", 0],
+  [L("RELATIONSHIPS_AND_IT_DOESN_T_MATTER"), 0],
   ["$12k+", 12e3],
   ["$25k+", 25e3],
   ["$63k+", 63e3],
@@ -1308,12 +1321,12 @@ const WORTH = [
 
 /** Gender choices on the gay dating app: [label shown, body gender used for the face]. null = random. */
 const APP_GENDERS = [
-  ["Male", "m"],
-  ["Female", "f"],
-  ["Genderqueer", null],
+  [FL_I18N.L("WAR_AND_MALE"), "m"],
+  [FL_I18N.L("WAR_AND_FEMALE"), "f"],
+  [FL_I18N.L("RELATIONSHIPS_AND_GENDERQUEER"), null],
   ["Non-Binary", null],
-  ["Transgender Female", "f"],
-  ["Transgender Male", "m"],
+  [L("RELATIONSHIPS_AND_TRANSGENDER_FEMALE"), "f"],
+  [L("RELATIONSHIPS_AND_TRANSGENDER_MALE"), "m"],
 ];
 
 /** What the celebrity dating app costs. */
@@ -1326,36 +1339,36 @@ const CELEB_FEE = 1e5;
  */
 const CELEB_TYPES = [
   [
-    "Athlete",
-    ["Pro Athlete", "Pro Athlete"],
-    "Sport",
-    ["Basketball", "Football", "Soccer", "Baseball", "Hockey", "Tennis", "Golf", "Boxing", "MMA"],
+    FL_I18N.L("RELATIONSHIPS_AND_ATHLETE"),
+    [L("JOBS_AND_PRO_ATHLETE"), L("JOBS_AND_PRO_ATHLETE")],
+    FL_I18N.L("RELATIONSHIPS_AND_SPORT"),
+    [FL_I18N.L("RELATIONSHIPS_AND_BASKETBALL"), FL_I18N.L("RELATIONSHIPS_AND_FOOTBALL"), FL_I18N.L("RELATIONSHIPS_AND_SOCCER"), FL_I18N.L("RELATIONSHIPS_AND_BASEBALL"), FL_I18N.L("RELATIONSHIPS_AND_HOCKEY"), FL_I18N.L("RELATIONSHIPS_AND_TENNIS"), FL_I18N.L("RELATIONSHIPS_AND_GOLF"), FL_I18N.L("RELATIONSHIPS_AND_BOXING"), "MMA"],
     [2e6, 5e8],
   ],
   [
-    "Actor",
-    ["Famous Actor", "Famous Actress"],
-    "Genre",
-    ["Action", "Comedy", "Drama", "Horror", "Musical", "Romance", "Sci-Fi", "Thriller", "Western", "Fantasy"],
+    FL_I18N.L("JOBS_ACTOR"),
+    [L("RELATIONSHIPS_AND_FAMOUS_ACTOR"), L("RELATIONSHIPS_AND_FAMOUS_ACTRESS")],
+    FL_I18N.L("RELATIONSHIPS_AND_GENRE_2"),
+    [FL_I18N.L("RELATIONSHIPS_AND_ACTION"), FL_I18N.L("RELATIONSHIPS_AND_COMEDY"), FL_I18N.L("RELATIONSHIPS_AND_DRAMA"), FL_I18N.L("RELATIONSHIPS_AND_HORROR"), FL_I18N.L("RELATIONSHIPS_AND_MUSICAL"), FL_I18N.L("RELATIONSHIPS_AND_ROMANCE"), "Sci-Fi", FL_I18N.L("RELATIONSHIPS_AND_THRILLER"), FL_I18N.L("RELATIONSHIPS_AND_WESTERN"), FL_I18N.L("RELATIONSHIPS_AND_FANTASY")],
     [1e6, 2e9],
   ],
   [
-    "Musician",
-    ["Famous Musician", "Famous Musician"],
-    "Genre",
-    ["Pop", "Rock", "Hip Hop", "Country", "R&B", "Jazz", "EDM", "Classical", "Latin", "K-Pop"],
+    FL_I18N.L("JOBS_MUSICIAN"),
+    [L("RELATIONSHIPS_AND_FAMOUS_MUSICIAN"), L("RELATIONSHIPS_AND_FAMOUS_MUSICIAN")],
+    FL_I18N.L("RELATIONSHIPS_AND_GENRE_2"),
+    [FL_I18N.L("RELATIONSHIPS_AND_POP"), FL_I18N.L("RELATIONSHIPS_AND_ROCK"), L("RELATIONSHIPS_AND_HIP_HOP"), FL_I18N.L("RELATIONSHIPS_AND_COUNTRY"), "R&B", FL_I18N.L("RELATIONSHIPS_AND_JAZZ"), "EDM", FL_I18N.L("RELATIONSHIPS_AND_CLASSICAL"), FL_I18N.L("RELATIONSHIPS_AND_LATIN"), "K-Pop"],
     [1e6, 4e9],
   ],
-  ["Model", ["Supermodel", "Supermodel"], "Specialty", ["Runway", "Fashion", "Swimsuit", "Fitness", "Commercial"], [1e5, 1e8]],
+  [FL_I18N.L("JOBS_MODEL"), [FL_I18N.L("RELATIONSHIPS_AND_SUPERMODEL"), FL_I18N.L("RELATIONSHIPS_AND_SUPERMODEL")], FL_I18N.L("RELATIONSHIPS_AND_SPECIALTY"), [FL_I18N.L("RELATIONSHIPS_AND_RUNWAY"), FL_I18N.L("SPEND_EVENTS_FASHION"), FL_I18N.L("RELATIONSHIPS_AND_SWIMSUIT"), FL_I18N.L("RELATIONSHIPS_AND_FITNESS"), FL_I18N.L("RELATIONSHIPS_AND_COMMERCIAL")], [1e5, 1e8]],
   [
-    "Influencer",
-    ["Famous Influencer", "Famous Influencer"],
-    "Niche",
-    ["Beauty", "Gaming", "Lifestyle", "Fitness", "Comedy", "Travel", "Food"],
+    FL_I18N.L("RELATIONSHIPS_AND_INFLUENCER"),
+    [L("RELATIONSHIPS_AND_FAMOUS_INFLUENCER"), L("RELATIONSHIPS_AND_FAMOUS_INFLUENCER")],
+    FL_I18N.L("RELATIONSHIPS_AND_NICHE"),
+    [FL_I18N.L("SPEND_EVENTS_BEAUTY"), FL_I18N.L("KID_EVENTS_GAMING"), FL_I18N.L("RELATIONSHIPS_AND_LIFESTYLE"), FL_I18N.L("RELATIONSHIPS_AND_FITNESS"), FL_I18N.L("RELATIONSHIPS_AND_COMEDY"), FL_I18N.L("SPEND_EVENTS_TRAVEL"), FL_I18N.L("SPEND_EVENTS_FOOD")],
     [1e5, 25e7],
   ],
-  ["CEO", ["CEO", "CEO"], "Industry", ["Tech", "Retail", "Energy", "Finance", "Fashion", "Media", "Automotive"], [1e6, 3e9]],
-  ["Royal", ["Prince", "Princess"], "Title", null, [5e6, 5e9]],
+  ["CEO", ["CEO", "CEO"], FL_I18N.L("RELATIONSHIPS_AND_INDUSTRY"), [FL_I18N.L("KID_EVENTS_TECH"), FL_I18N.L("JOBS_RETAIL"), FL_I18N.L("RELATIONSHIPS_AND_ENERGY"), FL_I18N.L("RELATIONSHIPS_AND_FINANCE"), FL_I18N.L("SPEND_EVENTS_FASHION"), FL_I18N.L("RELATIONSHIPS_AND_MEDIA"), FL_I18N.L("RELATIONSHIPS_AND_AUTOMOTIVE")], [1e6, 3e9]],
+  [FL_I18N.L("AVATAR_AND_ROYAL"), [FL_I18N.L("SETUP_AND_PRINCE"), FL_I18N.L("SETUP_AND_PRINCESS")], FL_I18N.L("JOBS_AND_TITLE"), null, [5e6, 5e9]],
 ];
 
 /** Love menu options that are switched off. Tapping one shows "... is not available right now." */
@@ -1363,64 +1376,64 @@ const LOVE_OFF = new Set(["bride"]);
 
 /** Where you can propose: [name, bonus to the chance of a yes, words used in the story]. */
 const PROPOSAL_SETTINGS = [
-  ["Rose Garden", 0.1, "in a rose garden"],
-  ["Fancy Resort", 0.1, "at a fancy resort"],
-  ["Beach at Sunset", 0.1, "on the beach at sunset"],
-  ["Eiffel Tower", 0.12, "at the Eiffel Tower"],
-  ["Ski Lodge", 0.06, "at a ski lodge"],
-  ["Vineyard", 0.08, "at a vineyard"],
-  ["Hot Air Balloon", 0.1, "in a hot air balloon"],
-  ["Haunted Mansion", 0, "in a haunted mansion"],
-  ["Roller Coaster", 0, "on a roller coaster"],
-  ["Cricket Match", -0.02, "at a cricket match"],
-  ["Cattle Farm", -0.04, "on a cattle farm"],
-  ["Hot Tub", -0.06, "in a hot tub"],
-  ["Supermarket", -0.1, "at the supermarket"],
-  ["Swingers Club", -0.15, "at a swingers club"],
-  ["Marijuana Farm", -0.12, "on a marijuana farm"],
-  ["Fast Food Restaurant", -0.1, "at a fast food restaurant"],
-  ["Funeral", -0.25, "at a funeral"],
-  ["Gas Station", -0.12, "at a gas station"],
-  ["Dentist's Office", -0.1, "at the dentist's office"],
-  ["Bowling Alley", -0.04, "at a bowling alley"],
+  [L("RELATIONSHIPS_AND_ROSE_GARDEN"), 0.1, L("RELATIONSHIPS_AND_IN_A_ROSE_GARDEN")],
+  [L("RELATIONSHIPS_AND_FANCY_RESORT"), 0.1, L("RELATIONSHIPS_AND_AT_A_FANCY_RESORT")],
+  [L("RELATIONSHIPS_AND_BEACH_AT_SUNSET"), 0.1, L("RELATIONSHIPS_AND_ON_THE_BEACH_AT_SUNSET")],
+  [L("RELATIONSHIPS_AND_EIFFEL_TOWER"), 0.12, L("RELATIONSHIPS_AND_AT_THE_EIFFEL_TOWER")],
+  [L("RELATIONSHIPS_AND_SKI_LODGE"), 0.06, L("RELATIONSHIPS_AND_AT_A_SKI_LODGE")],
+  [FL_I18N.L("RELATIONSHIPS_AND_VINEYARD"), 0.08, L("RELATIONSHIPS_AND_AT_A_VINEYARD")],
+  [L("RELATIONSHIPS_AND_HOT_AIR_BALLOON"), 0.1, L("RELATIONSHIPS_AND_IN_A_HOT_AIR_BALLOON")],
+  [L("RELATIONSHIPS_AND_HAUNTED_MANSION"), 0, L("RELATIONSHIPS_AND_IN_A_HAUNTED_MANSION")],
+  [L("RELATIONSHIPS_AND_ROLLER_COASTER"), 0, L("RELATIONSHIPS_AND_ON_A_ROLLER_COASTER")],
+  [L("RELATIONSHIPS_AND_CRICKET_MATCH"), -0.02, L("RELATIONSHIPS_AND_AT_A_CRICKET_MATCH")],
+  [L("RELATIONSHIPS_AND_CATTLE_FARM"), -0.04, L("RELATIONSHIPS_AND_ON_A_CATTLE_FARM")],
+  [L("RELATIONSHIPS_AND_HOT_TUB"), -0.06, L("RELATIONSHIPS_AND_IN_A_HOT_TUB")],
+  [FL_I18N.L("RELATIONSHIPS_AND_SUPERMARKET"), -0.1, L("RELATIONSHIPS_AND_AT_THE_SUPERMARKET")],
+  [L("RELATIONSHIPS_AND_SWINGERS_CLUB"), -0.15, L("RELATIONSHIPS_AND_AT_A_SWINGERS_CLUB")],
+  [L("RELATIONSHIPS_AND_MARIJUANA_FARM"), -0.12, L("RELATIONSHIPS_AND_ON_A_MARIJUANA_FARM")],
+  [L("RELATIONSHIPS_AND_FAST_FOOD_RESTAURANT"), -0.1, L("RELATIONSHIPS_AND_AT_A_FAST_FOOD_RESTAURANT")],
+  [FL_I18N.L("RELATIONSHIPS_AND_FUNERAL"), -0.25, L("RELATIONSHIPS_AND_AT_A_FUNERAL")],
+  [L("RELATIONSHIPS_AND_GAS_STATION"), -0.12, L("RELATIONSHIPS_AND_AT_A_GAS_STATION")],
+  [L("RELATIONSHIPS_AND_DENTIST_S_OFFICE"), -0.1, L("RELATIONSHIPS_AND_AT_THE_DENTIST_S_OFFICE")],
+  [L("JOBS_BOWLING_ALLEY"), -0.04, L("RELATIONSHIPS_AND_AT_A_BOWLING_ALLEY")],
 ];
 
 /** Wedding venues: [name, base price before local prices and a ±20% wobble]. */
 const WEDDING_VENUES = [
-  ["Barn", 2500],
-  ["Winery", 9e3],
-  ["Country Club", 16e3],
-  ["Vineyard", 11e3],
-  ["Church", 5e3],
-  ["Beach", 7e3],
-  ["Courthouse", 200],
-  ["Castle", 55e3],
-  ["Backyard", 1200],
-  ["Cruise Ship", 3e4],
-  ["Hotel Ballroom", 2e4],
-  ["Mountaintop", 8e3],
+  [FL_I18N.L("RELATIONSHIPS_AND_BARN"), 2500],
+  [FL_I18N.L("RELATIONSHIPS_AND_WINERY"), 9e3],
+  [L("RELATIONSHIPS_AND_COUNTRY_CLUB"), 16e3],
+  [FL_I18N.L("RELATIONSHIPS_AND_VINEYARD"), 11e3],
+  [FL_I18N.L("JOBS_CHURCH"), 5e3],
+  [FL_I18N.L("RELATIONSHIPS_AND_BEACH"), 7e3],
+  [FL_I18N.L("RELATIONSHIPS_AND_COURTHOUSE"), 200],
+  [FL_I18N.L("RELATIONSHIPS_AND_CASTLE"), 55e3],
+  [FL_I18N.L("KID_EVENTS_BACKYARD"), 1200],
+  [L("RELATIONSHIPS_AND_CRUISE_SHIP"), 3e4],
+  [L("RELATIONSHIPS_AND_HOTEL_BALLROOM"), 2e4],
+  [FL_I18N.L("RELATIONSHIPS_AND_MOUNTAINTOP"), 8e3],
 ];
 
 /** Honeymoon spots: [name, base price]. Only the part before the comma is used in sentences. */
 const HONEYMOON_SPOTS = [
-  ["Mecca, Saudi Arabia", 1300],
-  ["Pyramids of Egypt", 2200],
-  ["Beirut, Lebanon", 1800],
-  ["Middelfart, Denmark", 2400],
-  ["Bermuda", 4500],
-  ["Burning Man Festival, Nevada", 2e3],
-  ["Taj Mahal, India", 2600],
-  ["Sahara Desert", 1700],
-  ["Copenhagen, Denmark", 3200],
-  ["Gobi Desert, China", 2100],
-  ["Paris, France", 5200],
-  ["Bali, Indonesia", 4e3],
-  ["Maldives", 9e3],
-  ["Hawaii", 5500],
-  ["Tokyo, Japan", 6e3],
-  ["Las Vegas, Nevada", 2500],
-  ["Rome, Italy", 4800],
-  ["Cancún, Mexico", 3e3],
+  [L("RELATIONSHIPS_AND_MECCA_SAUDI_ARABIA"), 1300],
+  [L("RELATIONSHIPS_AND_PYRAMIDS_OF_EGYPT"), 2200],
+  [L("RELATIONSHIPS_AND_BEIRUT_LEBANON"), 1800],
+  [L("RELATIONSHIPS_AND_MIDDELFART_DENMARK"), 2400],
+  [FL_I18N.L("RELATIONSHIPS_AND_BERMUDA"), 4500],
+  [L("RELATIONSHIPS_AND_BURNING_MAN_FESTIVAL_NEVADA"), 2e3],
+  [L("RELATIONSHIPS_AND_TAJ_MAHAL_INDIA"), 2600],
+  [L("RELATIONSHIPS_AND_SAHARA_DESERT"), 1700],
+  [L("RELATIONSHIPS_AND_COPENHAGEN_DENMARK"), 3200],
+  [L("RELATIONSHIPS_AND_GOBI_DESERT_CHINA"), 2100],
+  [L("RELATIONSHIPS_AND_PARIS_FRANCE"), 5200],
+  [L("RELATIONSHIPS_AND_BALI_INDONESIA"), 4e3],
+  [FL_I18N.L("RELATIONSHIPS_AND_MALDIVES"), 9e3],
+  [FL_I18N.L("RELATIONSHIPS_AND_HAWAII"), 5500],
+  [L("RELATIONSHIPS_AND_TOKYO_JAPAN"), 6e3],
+  [L("RELATIONSHIPS_AND_LAS_VEGAS_NEVADA"), 2500],
+  [L("RELATIONSHIPS_AND_ROME_ITALY"), 4800],
+  [L("RELATIONSHIPS_AND_CANCU_N_MEXICO"), 3e3],
 ];
 
 const ICON_RING = "emoji/1f48d.png";
@@ -1434,29 +1447,29 @@ const ICON_PREGNANT = "love2/pregnant.png";
 
 /** Things your partner can complain about when they break up with you. */
 const BREAKUP_EXCUSES = (lover) => [
-  "you two have grown apart",
-  "it's time to see other people",
-  "the spark just isn't there anymore",
-  "your habits drive " + herOf(lover) + " crazy",
-  "you use way too many hashtags",
-  "you chew too loudly",
-  "you never laugh at " + ("f" === lover.g ? "her" : "his") + " jokes",
-  "you snore like a chainsaw",
-  "you talk about yourself too much",
-  "you're too clingy",
-  "your taste in music is terrible",
-  "you take too many selfies",
+  L("RELATIONSHIPS_AND_YOU_TWO_HAVE_GROWN_APART"),
+  L("RELATIONSHIPS_AND_IT_S_TIME_TO_SEE"),
+  L("RELATIONSHIPS_AND_THE_SPARK_JUST_ISN_T"),
+  FL_I18N.L("RELATIONSHIPS_AND_YOUR_HABITS_DRIVE") + herOf(lover) + " crazy",
+  L("RELATIONSHIPS_AND_YOU_USE_WAY_TOO_MANY"),
+  L("RELATIONSHIPS_AND_YOU_CHEW_TOO_LOUDLY"),
+  FL_I18N.L("RELATIONSHIPS_AND_YOU_NEVER_LAUGH_AT") + ("f" === lover.g ? "her" : "his") + " jokes",
+  L("RELATIONSHIPS_AND_YOU_SNORE_LIKE_A_CHAINSAW"),
+  L("RELATIONSHIPS_AND_YOU_TALK_ABOUT_YOURSELF_TOO"),
+  L("RELATIONSHIPS_AND_YOU_RE_TOO_CLINGY"),
+  L("RELATIONSHIPS_AND_YOUR_TASTE_IN_MUSIC_IS"),
+  L("RELATIONSHIPS_AND_YOU_TAKE_TOO_MANY_SELFIES"),
 ];
 
 /** Where a date night can happen. */
 const DATE_NIGHT_PLACES = [
-  "a fancy restaurant",
-  "the movies",
-  "a picnic in the park",
-  "a karaoke bar",
-  "the beach",
-  "a bowling alley",
-  "a comedy club",
+  L("RELATIONSHIPS_AND_A_FANCY_RESTAURANT"),
+  L("RELATIONSHIPS_AND_THE_MOVIES"),
+  L("RELATIONSHIPS_AND_A_PICNIC_IN_THE_PARK"),
+  L("RELATIONSHIPS_AND_A_KARAOKE_BAR"),
+  L("RELATIONSHIPS_AND_THE_BEACH"),
+  L("RELATIONSHIPS_AND_A_BOWLING_ALLEY"),
+  L("RELATIONSHIPS_AND_A_COMEDY_CLUB"),
 ];
 
 // --- "When are we getting married?" lines. Each row is [how annoyed (0 calm, 1 impatient, 2 fed up), text].
@@ -1535,19 +1548,19 @@ const NAG_REPLIES_NEVER = [
 const loverAge = (lover) => state.age + lover.ageOffset;
 
 /** "Male" / "Female", or the label they picked on the gay dating app ("Non-Binary", ...). */
-const genderWord = (lover) => ({ m: "Male", f: "Female" })[lover.gLabel] || lover.gLabel;
+const genderWord = (lover) => ({ m: FL_I18N.L("WAR_AND_MALE"), f: FL_I18N.L("WAR_AND_FEMALE") })[lover.gLabel] || lover.gLabel;
 
 /** "her" or "him". Used by other files. */
 const herOf = (person) => ("f" === person.g ? "her" : "him");
 
 /** "She" or "He". Used by other files. */
-const sheOf = (person) => ("f" === person.g ? "She" : "He");
+const sheOf = (person) => ("f" === person.g ? FL_I18N.L("LIFE_EVENTS_SHE") : "He");
 
 /** Every pronoun form for a person, for building sentences. */
 const pronounsOf = (person) =>
   "f" === person.g
-    ? { he: "she", He: "She", him: "her", his: "her", His: "Her" }
-    : { he: "he", He: "He", him: "him", his: "his", His: "His" };
+    ? { he: "she", He: FL_I18N.L("LIFE_EVENTS_SHE"), him: "her", his: "her", His: FL_I18N.L("WAR_AND_HER") }
+    : { he: "he", He: "He", him: "him", his: "his", His: FL_I18N.L("WAR_AND_HIS") };
 
 /**
  * What the player calls this lover: Husband/Wife, Fiancé/Fiancée, Boyfriend/Girlfriend, or Lover
@@ -1555,10 +1568,10 @@ const pronounsOf = (person) =>
  */
 const loverTitle = (lover) => {
   const isMale = "m" === lover.g;
-  if (lover.married) return isMale ? "Husband" : "Wife";
-  if (!lover.main) return "Lover";
+  if (lover.married) return isMale ? FL_I18N.L("RELATIONSHIPS_AND_HUSBAND") : FL_I18N.L("RELATIONSHIPS_AND_WIFE");
+  if (!lover.main) return FL_I18N.L("RELATIONSHIPS_AND_LOVER");
   if (lover.bride) return isMale ? "Fiancé" : "Fiancée";
-  return "f" === lover.g ? "Girlfriend" : "Boyfriend";
+  return "f" === lover.g ? FL_I18N.L("RELATIONSHIPS_AND_GIRLFRIEND") : FL_I18N.L("RELATIONSHIPS_AND_BOYFRIEND");
 };
 
 /** What an ex is called in the Exes list. */
@@ -1588,7 +1601,7 @@ const shortPlaceName = (place) => place.split(",")[0];
 const myTotalNetWorth = () => netWorth() + (window.INVEST && INVEST.worth ? INVEST.worth() : 0);
 
 /** How a ring appears in the ring dropdown: "Fake Diamond Ring (2ct)". */
-const ringLabel = (ring) => `${ring.fake && ring.known ? "Fake " : ""}${ring.name}${ring.ct ? ` (${ring.ct}ct)` : ""}`;
+const ringLabel = (ring) => `${ring.fake && ring.known ? FL_I18N.L("RELATIONSHIPS_AND_FAKE") : ""}${ring.name}${ring.ct ? ` (${ring.ct}ct)` : ""}`;
 
 /** How a ring appears in a sentence: "a 2-carat diamond ring", "an emerald ring". */
 const ringInSentence = (ring) =>
@@ -1647,7 +1660,7 @@ const loveBar = (label, value, inverted) =>
   `<b>${label}</b><i><u style="width:${Math.max(value, 1)}%;background:${barCol(inverted ? 100 - value : value)}"></u></i>`;
 
 /** The gold Fame bar for celebrities. */
-const fameBar = (fame) => `<b>Fame</b><i><u style="width:${Math.max(fame, 1)}%;background:#f4c044"></u></i>`;
+const fameBar = (fame) => `<b>${FL_I18N.L("SETUP_AND_FAME")}</b><i><u style="width:${Math.max(fame, 1)}%;background:#f4c044"></u></i>`;
 
 /** The "Name: ..., Age: ..." table in a love card. */
 const loveRows = (rows) =>
@@ -1656,21 +1669,21 @@ const loveRows = (rows) =>
 /** The centered Name / Gender / Age / Sexuality table on hookup cards. */
 const hookupInfoTable = (lover) =>
   `<table><tbody>${[
-    ["Name", `${lover.first} ${lover.last}`],
-    ["Gender", genderWord(lover)],
-    ["Age", loverAge(lover)],
-    ["Sexuality", lover.sexuality],
+    [FL_I18N.L("WAR_AND_NAME"), `${lover.first} ${lover.last}`],
+    [FL_I18N.L("WAR_AND_GENDER_2"), genderWord(lover)],
+    [FL_I18N.L("GAME_HTML_AGE"), loverAge(lover)],
+    [FL_I18N.L("WAR_AND_SEXUALITY"), lover.sexuality],
   ]
     .map(([label, value]) => `<tr><td style="text-align:center;padding-left:0"><b>${label}:</b> ${value}</td></tr>`)
     .join("")}</tbody></table>`;
 
 /** "Your Enjoyment" / "Her Enjoyment" bars shown after sex. */
 const enjoymentBars = (theirPossessive, mine, theirs) =>
-  `<div class="ev-bars nb"><b>Your Enjoyment</b><i><u style="width:${mine}%;background:${barCol(mine)}"></u></i><b>${theirPossessive} Enjoyment</b><i><u style="width:${theirs}%;background:${barCol(theirs)}"></u></i></div>`;
+  `<div class="ev-bars nb"><b>${FL_I18N.L("RELATIONSHIPS_AND_YOUR_ENJOYMENT")}</b><i><u style="width:${mine}%;background:${barCol(mine)}"></u></i><b>${FL_I18N.L("RELATIONSHIPS_AND_ENJOYMENT_2", { THEIR_POSSESSIVE: theirPossessive })}</b><i><u style="width:${theirs}%;background:${barCol(theirs)}"></u></i></div>`;
 
 /** Plays the hookup sound (female or male voice, matching the player). Used by other files. */
 function hookupSound() {
-  new Audio(sndSrc({ src: `sounds/a16_sndHookup${"f" === PG() ? "Female" : "Male"}.wav` })).play().catch(() => {});
+  new Audio(sndSrc({ src: `sounds/a16_sndHookup${"f" === PG() ? FL_I18N.L("WAR_AND_FEMALE") : FL_I18N.L("WAR_AND_MALE")}.wav` })).play().catch(() => {});
 }
 
 // =====================================================================================================
@@ -1764,12 +1777,12 @@ function makeLover(options = {}) {
   let money = options.celeb ? 1e6 * rint(2, 80) : startMoney(Math.max(age, 18));
   if (options.minWorth && money < options.minWorth) money = Math.round(options.minWorth * (1 + 1.5 * Math.random()));
 
-  const job = options.celeb ? pickR(CELEB_JOBS) : age < 18 ? "Student" : jobFor(age);
+  const job = options.celeb ? pickR(CELEB_JOBS) : age < 18 ? FL_I18N.L("RELATIONSHIPS_AND_STUDENT") : jobFor(age);
   const houseType = pickR(
     money > 15e4 ? HOUSES.filter((h) => h[2] >= 15e4 && h[2] < 2e6) : HOUSES.filter((h) => h[2] < 15e4),
   );
   const house =
-    age < 21 && money < 2e4 ? "Lives with parents" : `${houseType[1]} at ${rint(100, 4999)} ${pickR(HOUSE_STREETS)}`;
+    age < 21 && money < 2e4 ? L("RELATIONSHIPS_AND_LIVES_WITH_PARENTS") : `${houseType[1]} at ${rint(100, 4999)} ${pickR(HOUSE_STREETS)}`;
 
   // the order of these fields matters: each random pick happens in this order
   return {
@@ -1782,7 +1795,7 @@ function makeLover(options = {}) {
     rel: rint(40, 70),
     sexuality:
       options.sexuality ||
-      (gender === PG() ? (chance(0.7) ? "Gay" : "Bisexual") : chance(0.85) ? "Straight" : "Bisexual"),
+      (gender === PG() ? (chance(0.7) ? FL_I18N.L("WAR_AND_GAY") : FL_I18N.L("WAR_AND_BISEXUAL")) : chance(0.85) ? FL_I18N.L("WAR_AND_STRAIGHT") : FL_I18N.L("WAR_AND_BISEXUAL")),
     job: job,
     house: house,
     celeb: !!options.celeb,
@@ -1796,7 +1809,7 @@ function makeLover(options = {}) {
       gen: rint(0, 100),
       edu: eduFor(age),
       job: job,
-      marital: "Single",
+      marital: FL_I18N.L("RELATIONSHIPS_AND_SINGLE"),
     },
   };
 }
@@ -1825,8 +1838,8 @@ function addLover(lover) {
   const dumped = mods.infiniteLovers ? [] : state.lovers.filter((other) => !other.married);
   if (dumped.length) {
     dumped.forEach(toEx);
-    dumped.forEach((other) => say(`I broke up with ${other.first} ${other.last}.`));
-    brokeUpText = `<br><br>You broke up with ${dumped.map((other) => other.first).join(" and ")} to be with ${lover.first}.`;
+    dumped.forEach((other) => say(L("RELATIONSHIPS_AND_I_BROKE_UP_WITH", { FIRST: other.first, LAST: other.last })));
+    brokeUpText = `<br><br>${FL_I18N.L("RELATIONSHIPS_AND_YOU_BROKE_UP_WITH_TO", { JOIN: dumped.map((other) => other.first).join(" and "), FIRST: lover.first })}`;
   }
 
   // a friend you start dating stops being listed as a friend
@@ -1850,7 +1863,7 @@ function addLover(lover) {
 function loveCard(person, bodyHtml) {
   ev.innerHTML =
     `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div>\n` +
-    `<div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${person.first} ${person.last}</span><span class="kind">Love</span></div>` +
+    `<div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${person.first} ${person.last}</span><span class="kind">${FL_I18N.L("RELATIONSHIPS_AND_LOVE")}</span></div>` +
     bodyHtml;
   ev.querySelector(".ev-av").replaceWith(npcFace(person.look, person.g, loverAge(person), "happy", "ev-av"));
   ev.style.overflow = "visible";
@@ -1865,7 +1878,7 @@ function loveCard(person, bodyHtml) {
 
 /** The bars every love card shows: Looks, Smarts, Money, Craziness. */
 const loveStatBars = (lover) =>
-  `${loveBar("Looks", lover.looks)}${loveBar("Smarts", lover.smarts)}${loveBar("Money", moneyPct(lover.money))}${loveBar("Craziness", lover.crazy, "o")}`;
+  `${loveBar(FL_I18N.L("LIFE_EVENTS_LOOKS"), lover.looks)}${loveBar(FL_I18N.L("LIFE_EVENTS_SMARTS"), lover.smarts)}${loveBar(FL_I18N.L("RELATIONSHIPS_AND_MONEY_2"), moneyPct(lover.money))}${loveBar(FL_I18N.L("RELATIONSHIPS_AND_CRAZINESS"), lover.crazy, "o")}`;
 
 /**
  * Shows someone who wants to date the player, with "Start dating" / "Reject" buttons.
@@ -1876,17 +1889,18 @@ function loveInterest(lover, lead) {
   const herHim = herOf(lover);
   const close = loveCard(
     lover,
-    `<h4><img src="love/date.png"><span>Love Interest</span></h4><div class="lead">${lead}</div>\n` +
+    `<h4><img src="love/date.png"><span>${FL_I18N.L("HEALTH_AND_LOVE_INTEREST")}</span></h4><div class="lead">${lead}</div>
+` +
       loveRows([
-        ["Name", `${lover.first} ${lover.last}`],
-        ["Gender", genderWord(lover)],
-        ["Age", loverAge(lover)],
-        ["Sexuality", lover.sexuality],
-        ["Occupation", lover.job],
-        ["House", lover.house],
+        [FL_I18N.L("WAR_AND_NAME"), `${lover.first} ${lover.last}`],
+        [FL_I18N.L("WAR_AND_GENDER_2"), genderWord(lover)],
+        [FL_I18N.L("GAME_HTML_AGE"), loverAge(lover)],
+        [FL_I18N.L("WAR_AND_SEXUALITY"), lover.sexuality],
+        [FL_I18N.L("GAME_HTML_OCCUPATION"), lover.job],
+        [FL_I18N.L("RELATIONSHIPS_AND_HOUSE"), lover.house],
       ]) +
       `\n<div class="ev-bars">${loveStatBars(lover)}</div>\n` +
-      `<button class="jm-apply ev-btn" id="lvYes">Start dating ${herHim}</button><button class="jm-apply ev-btn" id="lvNo">Reject ${herHim}</button>`,
+      `<button class="jm-apply ev-btn" id="lvYes">${FL_I18N.L("RELATIONSHIPS_AND_START_DATING", { HER_HIM: herHim })}</button><button class="jm-apply ev-btn" id="lvNo">${FL_I18N.L("RELATIONSHIPS_AND_REJECT", { HER_HIM: herHim })}</button>`,
   );
 
   document.getElementById("lvYes").onclick = () => {
@@ -1895,8 +1909,8 @@ function loveInterest(lover, lead) {
     const startDating = () => {
       const brokeUpText = addLover(lover);
       fx({ Happiness: +rint(5, 10) }, "");
-      say(`I started dating ${lover.first} ${lover.last}.`);
-      notice("Love is in the air", `You are now dating ${lover.first} ${lover.last}!${brokeUpText}`, null, true);
+      say(L("RELATIONSHIPS_AND_I_STARTED_DATING", { FIRST: lover.first, LAST: lover.last }));
+      notice(L("RELATIONSHIPS_AND_LOVE_IS_IN_THE_AIR"), L("RELATIONSHIPS_AND_YOU_ARE_NOW_DATING", { FIRST: lover.first, LAST: lover.last, BROKE_UP_TEXT: brokeUpText }), null, true);
     };
     // first-date.js adds a first date mini game before the relationship starts
     if (window.firstDate) return firstDate(lover, startDating, null);
@@ -1906,8 +1920,8 @@ function loveInterest(lover, lead) {
   document.getElementById("lvNo").onclick = () => {
     close();
     screen.classList.remove("open");
-    say(`I rejected ${lover.first} ${lover.last}.`);
-    notice("Not my type", `You rejected ${lover.first}.`, null, true);
+    say(FL_I18N.L("RELATIONSHIPS_AND_I_REJECTED", { FIRST: lover.first, LAST: lover.last }));
+    notice(L("RELATIONSHIPS_AND_NOT_MY_TYPE"), L("RELATIONSHIPS_AND_YOU_REJECTED", { FIRST: lover.first }), null, true);
   };
 }
 
@@ -1921,7 +1935,7 @@ const pickDateGender = () => crushGender() || (chance(0.5) ? "m" : "f");
 /** Activities > Love. In the 1800s this shows the old-fashioned version instead. Used by other files. */
 function openLove() {
   if (isOldEra()) return openLove1800();
-  sTitle.textContent = "LOVE";
+  sTitle.textContent = FL_I18N.L("RELATIONSHIPS_AND_LOVE_2");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
@@ -1932,24 +1946,24 @@ function openLove() {
     return `<div class="row${disabled ? " dis" : ""}" data-lv="${id}"><img src="love/${id}.png"><div class="t"><b>${title}</b><span>${subtitle}</span></div>${disabled ? "" : DOTS}</div>`;
   };
   sList.innerHTML =
-    row("celeb", "Celebrity Dating App", "Date the celebrity of your dreams") +
-    row("date", "Date", "Find a date") +
-    row("app", "Dating App", "Find love on the dating app") +
-    row("gay", "Gay Dating App", "Find your ideal LGBTQ lover") +
-    row("hookup", "Hook Up", "Find a one night stand") +
-    row("bride", "Mail-Order Bride", "Order the bride of your dreams", LOVE_OFF.has("bride")) +
-    row("threesome", "Threesome", "Setup a threesome", true);
+    row("celeb", L("RELATIONSHIPS_AND_CELEBRITY_DATING_APP"), L("RELATIONSHIPS_AND_DATE_THE_CELEBRITY_OF_YOUR")) +
+    row("date", FL_I18N.L("RELATIONSHIPS_AND_DATE"), L("RELATIONSHIPS_AND_FIND_A_DATE")) +
+    row("app", L("RELATIONSHIPS_AND_DATING_APP"), L("RELATIONSHIPS_AND_FIND_LOVE_ON_THE_DATING")) +
+    row("gay", L("RELATIONSHIPS_AND_GAY_DATING_APP"), L("RELATIONSHIPS_AND_FIND_YOUR_IDEAL_LGBTQ_LOVER")) +
+    row("hookup", L("WAR_AND_HOOK_UP"), L("RELATIONSHIPS_AND_FIND_A_ONE_NIGHT_STAND")) +
+    row("bride", L("RELATIONSHIPS_AND_MAIL_ORDER_BRIDE"), L("RELATIONSHIPS_AND_ORDER_THE_BRIDE_OF_YOUR"), LOVE_OFF.has("bride")) +
+    row("threesome", FL_I18N.L("RELATIONSHIPS_AND_THREESOME"), L("RELATIONSHIPS_AND_SETUP_A_THREESOME"), true);
   sList.scrollTop = 0;
 
   sList.querySelectorAll("[data-lv]").forEach((rowEl) => {
     rowEl.onclick = () => {
       const choice = rowEl.dataset.lv;
       if (LOVE_OFF.has(choice)) {
-        return notice("Error", `${rowEl.querySelector("b").textContent} is not available right now.`, null, true);
+        return notice(FL_I18N.L("JOBS_AND_ERROR"), L("RELATIONSHIPS_AND_IS_NOT_AVAILABLE_RIGHT_NOW", { TEXT_CONTENT: rowEl.querySelector("b").textContent }), null, true);
       }
       if (rowEl.classList.contains("dis")) return;
       const minAge = "date" !== choice ? 18 : 14;
-      if (state.age < minAge) return notice("Too Young", `You must be at least ${minAge} for that.`, null, true);
+      if (state.age < minAge) return notice(L("JOBS_AND_TOO_YOUNG"), L("RELATIONSHIPS_AND_YOU_MUST_BE_AT_LEAST", { MIN_AGE: minAge }), null, true);
 
       if ("date" === choice) return findADate();
       if ("app" === choice) return openDatingApp();
@@ -1967,11 +1981,11 @@ function findADate() {
   if (chance(romanceOdds(lover, { base: 0.75 }))) {
     const isMinor = loverAge(lover) < 18;
     const who = "f" === lover.g ? (isMinor ? "girl" : "woman") : isMinor ? "boy" : "man";
-    return loveInterest(lover, `A ${who} you met ${pickR(LOVE_PLACES)} has asked you on a date.`);
+    return loveInterest(lover, L("RELATIONSHIPS_AND_A_YOU_MET_HAS_ASKED", { WHO: who, PICK_R: pickR(LOVE_PLACES) }));
   }
   screen.classList.remove("open");
-  say("I went looking for a date, but nobody was interested.");
-  notice("No luck", "You went looking for a date, but nobody was interested.", null, true);
+  say(L("RELATIONSHIPS_AND_I_WENT_LOOKING_FOR_A"));
+  notice(L("RELATIONSHIPS_AND_NO_LUCK"), L("RELATIONSHIPS_AND_YOU_WENT_LOOKING_FOR_A"), null, true);
 }
 
 /**
@@ -1984,16 +1998,19 @@ function appCard({ icon, title, lead, cost, second, onGo }) {
     `<label class="hr-lab">${label}</label><div class="hr-sel"><select id="${id}">${options.map((text, i) => `<option value="${i}"${"20-29" === text ? " selected" : ""}>${text}</option>`).join("")}</select></div>`;
 
   ev.innerHTML =
-    `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">Love</div>\n` +
+    `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("RELATIONSHIPS_AND_LOVE")}</div>
+` +
     `<h4><img src="${icon}"><span>${title}</span></h4><div class="lead">${lead}</div>\n` +
-    `<table><tbody><tr><td style="text-align:center;padding-left:0"><b>Cost:</b> ${usd(cost)}</td></tr></tbody></table>\n` +
+    `<table><tbody><tr><td style="text-align:center;padding-left:0"><b>${FL_I18N.L("RELATIONSHIPS_AND_COST")}</b> ${usd(cost)}</td></tr></tbody></table>
+` +
     dropdown(
       "lvAge",
-      "Pick your desired age:",
+      L("RELATIONSHIPS_AND_PICK_YOUR_DESIRED_AGE"),
       AGE_BANDS.map((band) => band[0]),
     ) +
     (second ? dropdown("lvTwo", second[0], second[1]) : "") +
-    `\n<button class="jm-apply ev-btn" id="lvGo">Let's try it</button>`;
+    `
+<button class="jm-apply ev-btn" id="lvGo">${FL_I18N.L("JOBS_AND_LET_S_TRY_IT")}</button>`;
   ev.style.overflow = "visible";
 
   const close = () => {
@@ -2007,7 +2024,7 @@ function appCard({ icon, title, lead, cost, second, onGo }) {
     close();
     if (state.money < cost) {
       screen.classList.remove("open");
-      return notice("Not enough", `You need ${usd(cost)} to use the ${title.toLowerCase()}.`, null, true);
+      return notice(L("JOBS_AND_NOT_ENOUGH"), L("RELATIONSHIPS_AND_YOU_NEED_TO_USE_THE", { USD: usd(cost), TO_LOWER_CASE: title.toLowerCase() }), null, true);
     }
     state.money -= cost;
     renderStats();
@@ -2020,18 +2037,18 @@ function appCard({ icon, title, lead, cost, second, onGo }) {
 function openDatingApp() {
   appCard({
     icon: "love/app.png",
-    title: "Dating App",
-    lead: "Use the dating app to find the lover of your dreams today!",
+    title: L("RELATIONSHIPS_AND_DATING_APP"),
+    lead: L("RELATIONSHIPS_AND_USE_THE_DATING_APP_TO"),
     cost: 100,
-    second: ["Pick your desired net worth:", WORTH.map((w) => w[0])],
+    second: [L("RELATIONSHIPS_AND_PICK_YOUR_DESIRED_NET_WORTH"), WORTH.map((w) => w[0])],
     onGo: (ages, worthIndex) => {
       const lover = makeLover({ g: pickDateGender(), ages: ages, minWorth: WORTH[worthIndex][1] });
       if (!chance(romanceOdds(lover, { base: 0.85 }))) {
         screen.classList.remove("open");
-        say("I paid for the dating app, but nobody swiped right on me.");
-        return notice("No matches", "Nobody on the dating app swiped right on you.", null, true);
+        say(L("RELATIONSHIPS_AND_I_PAID_FOR_THE_DATING"));
+        return notice(L("RELATIONSHIPS_AND_NO_MATCHES"), L("RELATIONSHIPS_AND_NOBODY_ON_THE_DATING_APP"), null, true);
       }
-      loveInterest(lover, `The dating app matched you with a ${"f" === lover.g ? "woman" : "man"} named ${lover.first} ${lover.last}.`);
+      loveInterest(lover, L("RELATIONSHIPS_AND_THE_DATING_APP_MATCHED_YOU", { VALUE: "f" === lover.g ? "woman" : "man", FIRST: lover.first, LAST: lover.last }));
     },
   });
 }
@@ -2040,24 +2057,24 @@ function openDatingApp() {
 function openGayDatingApp() {
   appCard({
     icon: "love/gay.png",
-    title: "Gay Dating App",
-    lead: "Use the gay dating app to find the lover of your dreams today!",
+    title: L("RELATIONSHIPS_AND_GAY_DATING_APP"),
+    lead: L("RELATIONSHIPS_AND_USE_THE_GAY_DATING_APP"),
     cost: 100,
-    second: ["Pick your desired gender:", APP_GENDERS.map((g) => g[0])],
+    second: [L("RELATIONSHIPS_AND_PICK_YOUR_DESIRED_GENDER"), APP_GENDERS.map((g) => g[0])],
     onGo: (ages, genderIndex) => {
       const [label, bodyGender] = APP_GENDERS[genderIndex];
       const lover = makeLover({
         g: bodyGender || (chance(0.5) ? "m" : "f"),
         label: label,
         ages: ages,
-        sexuality: pickR(["Gay", "Lesbian", "Bisexual", "Pansexual", "Queer"]),
+        sexuality: pickR([FL_I18N.L("WAR_AND_GAY"), FL_I18N.L("RELATIONSHIPS_AND_LESBIAN"), FL_I18N.L("WAR_AND_BISEXUAL"), FL_I18N.L("RELATIONSHIPS_AND_PANSEXUAL"), FL_I18N.L("RELATIONSHIPS_AND_QUEER")]),
       });
       if (!chance(romanceOdds(lover, { base: 0.85 }))) {
         screen.classList.remove("open");
-        say("I paid for the gay dating app, but I got no matches.");
-        return notice("No matches", "Nobody on the gay dating app matched with you.", null, true);
+        say(L("RELATIONSHIPS_AND_I_PAID_FOR_THE_GAY"));
+        return notice(L("RELATIONSHIPS_AND_NO_MATCHES"), L("RELATIONSHIPS_AND_NOBODY_ON_THE_GAY_DATING"), null, true);
       }
-      loveInterest(lover, `The gay dating app matched you with ${lover.first} ${lover.last}.`);
+      loveInterest(lover, L("RELATIONSHIPS_AND_THE_GAY_DATING_APP_MATCHED", { FIRST: lover.first, LAST: lover.last }));
     },
   });
 }
@@ -2067,19 +2084,22 @@ function findAHookup() {
   const stranger = makeLover({ g: pickDateGender(), ages: [18, Math.max(25, state.age + 8)] });
   const close = loveCard(
     stranger,
-    `<h4><img src="love/hookup.png"><span>Hook Up</span></h4>\n` +
-      `<div class="lead">You have an opportunity to have a one night stand with a ${loverAge(stranger) < 30 ? "young " : ""}${"f" === stranger.g ? "woman" : "man"} named ${stranger.first} ${stranger.last}.<br><br>What will you do?</div>\n` +
+    `<h4><img src="love/hookup.png"><span>${FL_I18N.L("WAR_AND_HOOK_UP")}</span></h4>
+` +
+      `<div class="lead">${FL_I18N.L("RELATIONSHIPS_AND_YOU_HAVE_AN_OPPORTUNITY_TO", { VALUE: loverAge(stranger) < 30 ? "young " : "", VALUE_2: "f" === stranger.g ? "woman" : "man", FIRST: stranger.first, LAST: stranger.last })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}</div>
+` +
       hookupInfoTable(stranger) +
-      `\n<div class="ev-bars">${loveBar("Looks", stranger.looks)}</div>\n` +
-      `<button class="jm-apply ev-btn" data-h="1">Get at it</button><button class="jm-apply ev-btn" data-h="0">No, I'm not into that</button>\n` +
-      `<div class="ev-surprise"><img src="emoji/1f3b2.png"><span>Surprise me!</span></div>`,
+      `\n<div class="ev-bars">${loveBar(FL_I18N.L("LIFE_EVENTS_LOOKS"), stranger.looks)}</div>\n` +
+      `<button class="jm-apply ev-btn" data-h="1">${FL_I18N.L("RELATIONSHIPS_AND_GET_AT_IT")}</button><button class="jm-apply ev-btn" data-h="0">${FL_I18N.L("RELATIONSHIPS_AND_NO_I_M_NOT_INTO")}</button>
+` +
+      `<div class="ev-surprise"><img src="emoji/1f3b2.png"><span>${FL_I18N.L("RELATIONSHIPS_AND_SURPRISE_ME")}</span></div>`,
   );
   const answer = (yes) => {
     close();
     if (!yes) {
       screen.classList.remove("open");
-      say(`I turned down a one night stand with ${stranger.first}.`);
-      return notice("Maybe next time", `You turned down ${stranger.first}.`, null, true);
+      say(L("RELATIONSHIPS_AND_I_TURNED_DOWN_A_ONE", { FIRST: stranger.first }));
+      return notice(L("WAR_AND_MAYBE_NEXT_TIME"), L("RELATIONSHIPS_AND_YOU_TURNED_DOWN", { FIRST: stranger.first }), null, true);
     }
     setTimeout(() => safeSexCard(stranger), 80);
   };
@@ -2091,26 +2111,26 @@ function findAHookup() {
 function orderMailOrderBride() {
   const cost = 25e3;
   return socSelCard({
-    tag: "Love",
+    tag: FL_I18N.L("RELATIONSHIPS_AND_LOVE"),
     icon: "love/bride.png",
-    title: "Mail-Order Bride",
-    lead: "Order the bride of your dreams today!",
-    rows: [["Cost", usd(cost)]],
-    label: "Pick her home country:",
+    title: L("RELATIONSHIPS_AND_MAIL_ORDER_BRIDE"),
+    lead: L("RELATIONSHIPS_AND_ORDER_THE_BRIDE_OF_YOUR_2"),
+    rows: [[FL_I18N.L("JOBS_AND_COST"), usd(cost)]],
+    label: L("RELATIONSHIPS_AND_PICK_HER_HOME_COUNTRY"),
     opts: BRIDE_LANDS,
-    btn: "Order her",
+    btn: L("RELATIONSHIPS_AND_ORDER_HER"),
     onGo: (countryIndex) => {
-      if (state.money < cost) return notice("Not enough", `You need ${usd(cost)} to order a bride.`, null, true);
+      if (state.money < cost) return notice(L("JOBS_AND_NOT_ENOUGH"), L("RELATIONSHIPS_AND_YOU_NEED_TO_ORDER_A", { USD: usd(cost) }), null, true);
       state.money -= cost;
       renderStats();
       const bride = makeLover({ g: "f", ages: [20, 35] });
       bride.bride = true;
       bride.rel = rint(20, 50);
       const brokeUpText = addLover(bride);
-      say(`I paid ${usd(cost)} for a mail-order bride named ${bride.first} from ${BRIDE_LANDS[countryIndex]}.`);
+      say(L("RELATIONSHIPS_AND_I_PAID_FOR_A_MAIL", { USD: usd(cost), FIRST: bride.first, BRIDE_LANDS: BRIDE_LANDS[countryIndex] }));
       notice(
-        "Special delivery",
-        `Your mail-order bride, ${bride.first} ${bride.last}, has arrived from ${BRIDE_LANDS[countryIndex]}!${brokeUpText}`,
+        L("RELATIONSHIPS_AND_SPECIAL_DELIVERY"),
+        L("RELATIONSHIPS_AND_YOUR_MAIL_ORDER_BRIDE_HAS", { FIRST: bride.first, LAST: bride.last, BRIDE_LANDS: BRIDE_LANDS[countryIndex], BROKE_UP_TEXT: brokeUpText }),
         null,
         true,
       );
@@ -2120,7 +2140,7 @@ function orderMailOrderBride() {
 
 /** The 1800s Love menu: go courting, a matchmaker, or a lonely hearts notice in the newspaper. */
 function openLove1800() {
-  sTitle.textContent = "LOVE";
+  sTitle.textContent = FL_I18N.L("RELATIONSHIPS_AND_LOVE_2");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
@@ -2132,9 +2152,9 @@ function openLove1800() {
     return `<div class="row${disabled ? " dis" : ""}" data-lv="${id}"><img src="${icon}"><div class="t"><b>${title}</b><span>${subtitle}</span></div>${disabled ? "" : DOTS}</div>`;
   };
   sList.innerHTML =
-    row("court", "love/date.png", "Go Courting", "Call on a sweetheart and walk out together", 14) +
-    row("match", "freelife/apple/1f48c.png", "Visit the Matchmaker", `Pay ${usd(matchmakerCost)} for a respectable introduction`, 16) +
-    row("ad", "emoji/1f4f0.png", "Lonely Hearts Notice", `Place a ${usd(newspaperCost)} notice in the newspaper`, 18);
+    row("court", "love/date.png", L("RELATIONSHIPS_AND_GO_COURTING"), L("RELATIONSHIPS_AND_CALL_ON_A_SWEETHEART_AND"), 14) +
+    row("match", "freelife/apple/1f48c.png", L("RELATIONSHIPS_AND_VISIT_THE_MATCHMAKER"), L("RELATIONSHIPS_AND_PAY_FOR_A_RESPECTABLE_INTRODUCTION", { USD: usd(matchmakerCost) }), 16) +
+    row("ad", "emoji/1f4f0.png", L("RELATIONSHIPS_AND_LONELY_HEARTS_NOTICE"), L("RELATIONSHIPS_AND_PLACE_A_NOTICE_IN_THE", { USD: usd(newspaperCost) }), 18);
   sList.scrollTop = 0;
 
   sList.querySelectorAll("[data-lv]").forEach((rowEl) => {
@@ -2145,7 +2165,7 @@ function openLove1800() {
 
       const usingMatchmaker = "match" === choice;
       const cost = usingMatchmaker ? matchmakerCost : newspaperCost;
-      if (state.money < cost) return notice("Not enough money", `That costs ${usd(cost)}.`, null, true);
+      if (state.money < cost) return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("RELATIONSHIPS_AND_THAT_COSTS", { USD: usd(cost) }), null, true);
       state.money = cents(state.money - cost);
       renderStats();
 
@@ -2153,16 +2173,16 @@ function openLove1800() {
       if (!chance(romanceOdds(lover, { base: usingMatchmaker ? 0.85 : 0.6 }))) {
         screen.classList.remove("open");
         const text = usingMatchmaker
-          ? "The matchmaker could not find anyone willing to meet me."
-          : "Nobody answered my notice in the newspaper.";
+          ? L("RELATIONSHIPS_AND_THE_MATCHMAKER_COULD_NOT_FIND")
+          : L("RELATIONSHIPS_AND_NOBODY_ANSWERED_MY_NOTICE_IN");
         say(text);
-        return notice("No luck", text, null, true);
+        return notice(L("RELATIONSHIPS_AND_NO_LUCK"), text, null, true);
       }
       loveInterest(
         lover,
         usingMatchmaker
-          ? `The matchmaker introduced you to a ${"f" === lover.g ? "young lady" : "gentleman"} named ${lover.first} ${lover.last}.`
-          : `${lover.first} ${lover.last} answered your lonely hearts notice with a letter.`,
+          ? L("RELATIONSHIPS_AND_THE_MATCHMAKER_INTRODUCED_YOU_TO", { VALUE: "f" === lover.g ? L("RELATIONSHIPS_AND_YOUNG_LADY") : "gentleman", FIRST: lover.first, LAST: lover.last })
+          : L("RELATIONSHIPS_AND_ANSWERED_YOUR_LONELY_HEARTS_NOTICE", { FIRST: lover.first, LAST: lover.last }),
       );
     };
   });
@@ -2188,7 +2208,7 @@ const fmtWorth = (amount) =>
 
 /** Love > Celebrity Dating App: pick age, gender and type of celebrity. */
 function celebApp() {
-  if (state.age < 18) return notice("Too Young", "You must be at least 18 to use the celebrity dating app.", null, true);
+  if (state.age < 18) return notice(L("JOBS_AND_TOO_YOUNG"), L("RELATIONSHIPS_AND_YOU_MUST_BE_AT_LEAST_2"), null, true);
 
   // royals only exist in countries with a royal family
   const types = CELEB_TYPES.filter((type) => "Royal" !== type[0] || ROYAL_LANDS.includes(state.country));
@@ -2196,22 +2216,26 @@ function celebApp() {
     `<label class="hr-lab">${label}</label><div class="hr-sel"><select id="${id}">${options.map((text, i) => `<option value="${i}">${text}</option>`).join("")}</select></div>`;
 
   ev.innerHTML =
-    `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">Love</div>\n` +
-    `<h4><img src="love/celeb.png"><span>Celebrity Dating App</span></h4><div class="lead">Use the celebrity dating app to find the celebrity lover of your dreams today!</div>\n` +
-    `<table><tbody><tr><td style="text-align:center;padding-left:0"><b>Cost:</b> ${usd(CELEB_FEE)}</td></tr></tbody></table>\n` +
+    `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("RELATIONSHIPS_AND_LOVE")}</div>
+` +
+    `<h4><img src="love/celeb.png"><span>${FL_I18N.L("RELATIONSHIPS_AND_CELEBRITY_DATING_APP")}</span></h4><div class="lead">${FL_I18N.L("RELATIONSHIPS_AND_USE_THE_CELEBRITY_DATING_APP")}</div>
+` +
+    `<table><tbody><tr><td style="text-align:center;padding-left:0"><b>${FL_I18N.L("RELATIONSHIPS_AND_COST")}</b> ${usd(CELEB_FEE)}</td></tr></tbody></table>
+` +
     dropdown(
       "ceAge",
-      "Pick your desired age:",
+      L("RELATIONSHIPS_AND_PICK_YOUR_DESIRED_AGE"),
       AGE_BANDS.map((band) => band[0]),
     ) +
-    dropdown("ceG", "Pick your desired gender:", ["Male", "Female"]) +
+    dropdown("ceG", L("RELATIONSHIPS_AND_PICK_YOUR_DESIRED_GENDER"), [FL_I18N.L("WAR_AND_MALE"), FL_I18N.L("WAR_AND_FEMALE")]) +
     "\n" +
     dropdown(
       "ceT",
-      "Pick your desired celebrity type:",
+      L("RELATIONSHIPS_AND_PICK_YOUR_DESIRED_CELEBRITY_TYPE"),
       types.map((type) => type[0]),
     ) +
-    `\n<button class="jm-apply ev-btn" id="ceGo">Let's try it</button>`;
+    `
+<button class="jm-apply ev-btn" id="ceGo">${FL_I18N.L("JOBS_AND_LET_S_TRY_IT")}</button>`;
   // start on the opposite gender and on Musician
   document.getElementById("ceG").value = "m" === PG() ? 1 : 0;
   document.getElementById("ceT").value = types.findIndex((type) => "Musician" === type[0]);
@@ -2230,14 +2254,14 @@ function celebApp() {
     close();
     if (state.money < CELEB_FEE) {
       screen.classList.remove("open");
-      return notice("Not enough", `You need ${usd(CELEB_FEE)} to use the celebrity dating app.`, null, true);
+      return notice(L("JOBS_AND_NOT_ENOUGH"), L("RELATIONSHIPS_AND_YOU_NEED_TO_USE_THE_2", { USD: usd(CELEB_FEE) }), null, true);
     }
     state.money -= CELEB_FEE;
     renderStats();
     if (chance(0.1)) {
       screen.classList.remove("open");
-      say(`I paid ${usd(CELEB_FEE)} for the celebrity dating app, but nobody matched with me.`);
-      return notice("No matches", "No celebrities matched with you this time.", null, true);
+      say(L("RELATIONSHIPS_AND_I_PAID_FOR_THE_CELEBRITY", { USD: usd(CELEB_FEE) }));
+      return notice(L("RELATIONSHIPS_AND_NO_MATCHES"), L("RELATIONSHIPS_AND_NO_CELEBRITIES_MATCHED_WITH_YOU"), null, true);
     }
     celebMatch(makeCeleb(type, gender, [ageBand[1], ageBand[2]]));
   };
@@ -2275,17 +2299,19 @@ function celebMatch(celeb) {
     .toLowerCase()}`;
   const close = loveCard(
     celeb,
-    `<h4><img src="love/celeb.png"><span>Match</span></h4>\n` +
-      `<div class="lead">The celebrity dating app has paired you with ${"Royal" === info.type ? `a royal ${jobWords}` : `a famous ${jobWords}`} named ${celeb.first} ${celeb.last}.</div>\n` +
+    `<h4><img src="love/celeb.png"><span>${FL_I18N.L("RELATIONSHIPS_AND_MATCH")}</span></h4>
+` +
+      `<div class="lead">${FL_I18N.L("RELATIONSHIPS_AND_THE_CELEBRITY_DATING_APP_HAS", { VALUE: "Royal" === info.type ? `a royal ${jobWords}` : `a famous ${jobWords}`, FIRST: celeb.first, LAST: celeb.last })}</div>
+` +
       loveRows([
-        ["Age", loverAge(celeb)],
-        ["Gender", genderWord(celeb)],
-        ["Sexuality", celeb.sexuality],
-        ["Occupation", celeb.job],
+        [FL_I18N.L("GAME_HTML_AGE"), loverAge(celeb)],
+        [FL_I18N.L("WAR_AND_GENDER_2"), genderWord(celeb)],
+        [FL_I18N.L("WAR_AND_SEXUALITY"), celeb.sexuality],
+        [FL_I18N.L("GAME_HTML_OCCUPATION"), celeb.job],
         [info.genreLabel, info.genre],
       ]) +
       `\n<div class="ev-bars">${loveStatBars(celeb)}${fameBar(info.fame)}</div>\n` +
-      `<button class="jm-apply ev-btn" id="ceDate">Go on a date</button><button class="jm-apply ev-btn" id="ceAgain">No, try again</button>`,
+      `<button class="jm-apply ev-btn" id="ceDate">${FL_I18N.L("RELATIONSHIPS_AND_GO_ON_A_DATE")}</button><button class="jm-apply ev-btn" id="ceAgain">${FL_I18N.L("RELATIONSHIPS_AND_NO_TRY_AGAIN")}</button>`,
   );
 
   document.getElementById("ceAgain").onclick = () => {
@@ -2303,18 +2329,18 @@ function celebMatch(celeb) {
     if (!chance(Math.max(0.15, Math.min(0.9, odds)))) {
       fx({ Happiness: -rint(2, 6) }, "");
       say(
-        `I went on a date with ${celeb.first} ${celeb.last}, a famous ${jobWords}, but ${sheOf(celeb).toLowerCase()} ghosted me afterwards.`,
+        L("RELATIONSHIPS_AND_I_WENT_ON_A_DATE", { FIRST: celeb.first, LAST: celeb.last, JOB_WORDS: jobWords, TO_LOWER_CASE: sheOf(celeb).toLowerCase() }),
       );
-      return notice("Ghosted", `${celeb.first} ${celeb.last} never called you back after your date.`, null, true);
+      return notice(FL_I18N.L("RELATIONSHIPS_AND_GHOSTED"), L("RELATIONSHIPS_AND_NEVER_CALLED_YOU_BACK_AFTER", { FIRST: celeb.first, LAST: celeb.last }), null, true);
     }
     const brokeUpText = addLover(celeb);
     info.since = state.age;
     fx({ Happiness: +rint(6, 12) }, "");
-    say(`I started dating ${celeb.first} ${celeb.last}, a famous ${jobWords}.`);
+    say(L("RELATIONSHIPS_AND_I_STARTED_DATING_A_FAMOUS", { FIRST: celeb.first, LAST: celeb.last, JOB_WORDS: jobWords }));
     const isRoyal = "Royal" === info.type;
     notice(
-      "No pictures, please",
-      `You are now dating ${celeb.first} ${celeb.last}, a ${isRoyal ? "royal" : "famous"} ${isRoyal ? jobWords : info.type.toLowerCase()}.${brokeUpText}`,
+      L("RELATIONSHIPS_AND_NO_PICTURES_PLEASE"),
+      L("RELATIONSHIPS_AND_YOU_ARE_NOW_DATING_A", { FIRST: celeb.first, LAST: celeb.last, VALUE: isRoyal ? "royal" : "famous", JOB_WORDS: isRoyal ? jobWords : info.type.toLowerCase(), BROKE_UP_TEXT: brokeUpText }),
       null,
       true,
     );
@@ -2327,7 +2353,7 @@ function celebMatch(celeb) {
 
 /** Gives a friend a sexuality if they don't have one yet, and says if they could be into the player. */
 function friendCouldBeInterested(friend) {
-  friend.sexuality ??= chance(0.85) ? "Straight" : pickR(["Gay", "Bisexual"]);
+  friend.sexuality ??= chance(0.85) ? FL_I18N.L("WAR_AND_STRAIGHT") : pickR([FL_I18N.L("WAR_AND_GAY"), FL_I18N.L("WAR_AND_BISEXUAL")]);
   return "Straight" === friend.sexuality ? friend.g !== PG() : "Gay" !== friend.sexuality || friend.g === PG();
 }
 
@@ -2347,8 +2373,8 @@ function hookUpWith(person, name, role, age, onSuccess) {
   if (!(interested && person.rel >= 30 && chance(romanceOdds(person, { base: 0.5, rel: person.rel })))) {
     person.rel = clamp(person.rel - rint(5, 12));
     renderStats();
-    say(`I tried to hook up with my ${role}, ${name}, but ${sheHe} said no.`);
-    return notice("Rejected", `${name} turned you down. Things are a little awkward between you now.`, null, true);
+    say(L("RELATIONSHIPS_AND_I_TRIED_TO_HOOK_UP", { ROLE: role, NAME: name, SHE_HE: sheHe }));
+    return notice(FL_I18N.L("LIFE_EVENTS_REJECTED"), L("RELATIONSHIPS_AND_TURNED_YOU_DOWN_THINGS_ARE", { NAME: name }), null, true);
   }
 
   person.rel = clamp(person.rel + rint(3, 8));
@@ -2373,7 +2399,7 @@ function askOutFriend(friend) {
   const name = `${friend.first} ${friend.last}`;
   const age = friendAge(friend);
   const sheHe = "f" === friend.g ? "she" : "he";
-  const SheHe = "f" === friend.g ? "She" : "He";
+  const SheHe = "f" === friend.g ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
   const interested = friendCouldBeInterested(friend);
   screen.classList.remove("open");
 
@@ -2392,10 +2418,10 @@ function askOutFriend(friend) {
     const brokeUpText = addLover(lover);
     state.stats.Happiness = clamp(state.stats.Happiness + rint(5, 10));
     renderStats();
-    say(`I asked out my friend ${name}, and ${sheHe} said yes!`);
+    say(L("RELATIONSHIPS_AND_I_ASKED_OUT_MY_FRIEND", { NAME: name, SHE_HE: sheHe }));
     return notice(
-      "Love is in the air",
-      `You asked out your friend ${name}, and ${sheHe} said yes! You are now dating.${brokeUpText}`,
+      L("RELATIONSHIPS_AND_LOVE_IS_IN_THE_AIR"),
+      L("RELATIONSHIPS_AND_YOU_ASKED_OUT_YOUR_FRIEND", { NAME: name, SHE_HE: sheHe, BROKE_UP_TEXT: brokeUpText }),
       null,
       true,
     );
@@ -2406,19 +2432,19 @@ function askOutFriend(friend) {
   if (friend.dateNo >= 3) {
     frEnd(friend);
     renderStats();
-    say(`I kept asking my friend ${name} out, so ${sheHe} ended our friendship.`);
+    say(L("RELATIONSHIPS_AND_I_KEPT_ASKING_MY_FRIEND", { NAME: name, SHE_HE: sheHe }));
     return notice(
-      "Unfriended",
-      `You kept asking ${name} out even after ${sheHe} said no. ${SheHe} doesn't want to be friends anymore.`,
+      FL_I18N.L("RELATIONSHIPS_AND_UNFRIENDED"),
+      L("RELATIONSHIPS_AND_YOU_KEPT_ASKING_OUT_EVEN", { NAME: name, SHE_HE: sheHe, SHE_HE_2: SheHe }),
       null,
       true,
     );
   }
   renderStats();
-  say(`I asked out my friend ${name}, but ${sheHe} said no.`);
+  say(L("RELATIONSHIPS_AND_I_ASKED_OUT_MY_FRIEND_2", { NAME: name, SHE_HE: sheHe }));
   notice(
-    "Rejected",
-    2 === friend.dateNo ? `${name} said no again and told you to stop asking.` : `${name} said ${sheHe} only sees you as a friend.`,
+    FL_I18N.L("LIFE_EVENTS_REJECTED"),
+    2 === friend.dateNo ? L("RELATIONSHIPS_AND_SAID_NO_AGAIN_AND_TOLD", { NAME: name }) : L("RELATIONSHIPS_AND_SAID_ONLY_SEES_YOU_AS", { NAME: name, SHE_HE: sheHe }),
     null,
     true,
   );
@@ -2438,7 +2464,7 @@ function hookupCard(stranger, place) {
   const girlGuy = "f" === stranger.g ? "girl" : "guy";
   const atPlace = place ? ` at ${place}` : "";
 
-  let noButton = "No, I'm not into that";
+  let noButton = L("RELATIONSHIPS_AND_NO_I_M_NOT_INTO");
   if (myPartner) {
     const myRole =
       "Lover" === loverTitle(myPartner)
@@ -2450,24 +2476,27 @@ function hookupCard(stranger, place) {
           : state.spouse === myPartner
             ? "wife"
             : "girlfriend";
-    noButton = "No, I'm a faithful " + myRole;
+    noButton = FL_I18N.L("RELATIONSHIPS_AND_NO_I_M_A_FAITHFUL") + myRole;
   }
 
   const close = loveCard(
     stranger,
-    `<h4><img src="night/hookup.png"><span>Hook Up</span></h4>\n` +
-      `<div class="lead">${myPartner ? `Even though you have a ${loverTitle(myPartner).toLowerCase()}, you` : "You"} have an opportunity to have a one night stand with a ${girlGuy} named ${stranger.first} ${stranger.last}${atPlace}.<br><br>What will you do?</div>\n` +
+    `<h4><img src="night/hookup.png"><span>${FL_I18N.L("WAR_AND_HOOK_UP")}</span></h4>
+` +
+      `<div class="lead">${FL_I18N.L("RELATIONSHIPS_AND_HAVE_AN_OPPORTUNITY_TO_HAVE", { L: myPartner ? L("RELATIONSHIPS_AND_EVEN_THOUGH_YOU_HAVE_A", { TO_LOWER_CASE: loverTitle(myPartner).toLowerCase() }) : "You", GIRL_GUY: girlGuy, FIRST: stranger.first, LAST: stranger.last, AT_PLACE: atPlace })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}</div>
+` +
       hookupInfoTable(stranger) +
-      `\n<div class="ev-bars">${loveBar("Looks", stranger.looks)}</div>\n` +
-      `<button class="jm-apply ev-btn" data-h="1">Sleep with ${herHim}</button><button class="jm-apply ev-btn" data-h="0">${noButton}</button>\n` +
-      `<div class="ev-surprise"><img src="emoji/1f3b2.png"><span>Surprise me!</span></div>`,
+      `\n<div class="ev-bars">${loveBar(FL_I18N.L("LIFE_EVENTS_LOOKS"), stranger.looks)}</div>\n` +
+      `<button class="jm-apply ev-btn" data-h="1">${FL_I18N.L("RELATIONSHIPS_AND_SLEEP_WITH", { HER_HIM: herHim })}</button><button class="jm-apply ev-btn" data-h="0">${noButton}</button>
+` +
+      `<div class="ev-surprise"><img src="emoji/1f3b2.png"><span>${FL_I18N.L("RELATIONSHIPS_AND_SURPRISE_ME")}</span></div>`,
   );
   const answer = (yes) => {
     close();
     if (!yes) {
       screen.classList.remove("open");
-      say(`I turned down a one night stand with ${stranger.first}${atPlace}.`);
-      return notice("Maybe next time", `You turned down ${stranger.first}.`, null, true);
+      say(L("RELATIONSHIPS_AND_I_TURNED_DOWN_A_ONE_2", { FIRST: stranger.first, AT_PLACE: atPlace }));
+      return notice(L("WAR_AND_MAYBE_NEXT_TIME"), L("RELATIONSHIPS_AND_YOU_TURNED_DOWN", { FIRST: stranger.first }), null, true);
     }
     setTimeout(() => safeSexCard(stranger, myPartner), 80);
   };
@@ -2478,15 +2507,15 @@ function hookupCard(stranger, place) {
 /** "Use a condom?" before a one night stand. `cheatingOn` is the player's partner, if any. Used by other files. */
 function safeSexCard(stranger, cheatingOn) {
   jCard({
-    tag: "Love",
+    tag: FL_I18N.L("RELATIONSHIPS_AND_LOVE"),
     person: { name: `${stranger.first} ${stranger.last}`, look: stranger.look, g: stranger.g, age: loverAge(stranger), mood: "happy" },
     iconSrc: "night/safesex.png",
-    title: "Safe Sex",
-    lead: `Things are getting hot with ${stranger.first} ${stranger.last} and you're thinking about safe sex.<br><br>What will you do?`,
+    title: L("RELATIONSHIPS_AND_SAFE_SEX"),
+    lead: `${FL_I18N.L("RELATIONSHIPS_AND_THINGS_ARE_GETTING_HOT_WITH", { FIRST: stranger.first, LAST: stranger.last })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     surprise: true,
     choices: [
-      ["Use a condom", () => hookupResult(stranger, true, cheatingOn)],
-      ["Don't use a condom", () => hookupResult(stranger, false, cheatingOn)],
+      [L("RELATIONSHIPS_AND_USE_A_CONDOM"), () => hookupResult(stranger, true, cheatingOn)],
+      [L("RELATIONSHIPS_AND_DON_T_USE_A_CONDOM"), () => hookupResult(stranger, false, cheatingOn)],
     ],
   });
 }
@@ -2494,9 +2523,9 @@ function safeSexCard(stranger, cheatingOn) {
 /** What happens after a one night stand: happiness, STDs, getting caught, and maybe a pregnancy. */
 function hookupResult(stranger, usedCondom, cheatingOn) {
   screen.classList.remove("open");
-  const SheHe = "f" === stranger.g ? "She" : "He";
+  const SheHe = "f" === stranger.g ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
   const sheHe = SheHe.toLowerCase();
-  const HerHis = "f" === stranger.g ? "Her" : "His";
+  const HerHis = "f" === stranger.g ? FL_I18N.L("WAR_AND_HER") : FL_I18N.L("WAR_AND_HIS");
   const myEnjoyment = rint(45, 100);
   const theirEnjoyment = rint(5, 100);
   fx({ Happiness: +rint(4, 9) }, "");
@@ -2504,19 +2533,19 @@ function hookupResult(stranger, usedCondom, cheatingOn) {
   hookupSound();
 
   const morningAfter = any([
-    `${SheHe} tells you ${sheHe} will call you, but never does.`,
-    `${SheHe} snuck out before you woke up.`,
-    `${SheHe} gave you ${"f" === stranger.g ? "her" : "his"} number, but it turned out to be fake.`,
-    `${SheHe} called you a cab and said it was fun.`,
-    `${SheHe} said you should do it again sometime.`,
+    L("RELATIONSHIPS_AND_TELLS_YOU_WILL_CALL_YOU", { SHE_HE: SheHe, SHE_HE_2: sheHe }),
+    L("RELATIONSHIPS_AND_SNUCK_OUT_BEFORE_YOU_WOKE", { SHE_HE: SheHe }),
+    L("RELATIONSHIPS_AND_GAVE_YOU_NUMBER_BUT_IT", { SHE_HE: SheHe, VALUE: "f" === stranger.g ? "her" : "his" }),
+    L("RELATIONSHIPS_AND_CALLED_YOU_A_CAB_AND", { SHE_HE: SheHe }),
+    L("RELATIONSHIPS_AND_SAID_YOU_SHOULD_DO_IT", { SHE_HE: SheHe }),
   ]);
-  say(`I had a one night stand with ${stranger.first} ${stranger.last}${usedCondom ? "" : " and we didn't use protection"}.`);
+  say(L("RELATIONSHIPS_AND_I_HAD_A_ONE_NIGHT", { FIRST: stranger.first, LAST: stranger.last, VALUE: usedCondom ? "" : FL_I18N.L("RELATIONSHIPS_AND_AND_WE_DIDN_T_USE") }));
   catchSTDs(usedCondom);
   // 1 in 4 chance your partner finds out
   if (cheatingOn && chance(0.25)) queuePopup(() => caughtCheating(cheatingOn, stranger));
   notice(
-    "Oh yeah",
-    `You had a one night stand with ${stranger.first} ${stranger.last}.<br><br>${morningAfter}`,
+    L("RELATIONSHIPS_AND_OH_YEAH"),
+    `${FL_I18N.L("RELATIONSHIPS_AND_YOU_HAD_A_ONE_NIGHT", { FIRST: stranger.first, LAST: stranger.last })}<br><br>${morningAfter}`,
     null,
     true,
     enjoymentBars(HerHis, myEnjoyment, theirEnjoyment),
@@ -2558,11 +2587,11 @@ function openLover(index) {
   sBack.onclick = openRelationships;
   sList.innerHTML =
     `<div class="row sm" data-prof="1"><i class="lvc"></i><div class="t"><b>${lover.first} ${lover.last} <em>(Age ${loverAge(lover)})</em></b>${relBar(lover.rel)}</div>${DOTS}</div>` +
-    `<div class="row sm" data-a="edit"><img src="rel/edit.png"><div class="t"><b>Edit</b><span>Edit ${herHim}</span></div>${GOD_SEAL}</div>` +
-    `<div class="sec">Activities</div>` +
+    `<div class="row sm" data-a="edit"><img src="rel/edit.png"><div class="t"><b>${FL_I18N.L("WAR_AND_EDIT")}</b><span>${FL_I18N.L("RELATIONSHIPS_AND_EDIT", { HER_HIM: herHim })}</span></div>${GOD_SEAL}</div>` +
+    `<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
     relActRows(herHim, [
-      ["date", "love/date.png", "Date", `Go on a date with ${herHim}`],
-      ["breakup", "love/exes.png", "Break Up", `Break up with ${herHim}`],
+      ["date", "love/date.png", FL_I18N.L("RELATIONSHIPS_AND_DATE"), L("RELATIONSHIPS_AND_GO_ON_A_DATE_WITH", { HER_HIM: herHim })],
+      ["breakup", "love/exes.png", L("RELATIONSHIPS_AND_BREAK_UP"), L("RELATIONSHIPS_AND_BREAK_UP_WITH", { HER_HIM: herHim })],
     ]);
   sList.querySelector("i.lvc").replaceWith(npcFace(lover.look, lover.g, loverAge(lover), moodOf(lover.rel), "face"));
   sList.scrollTop = 0;
@@ -2573,12 +2602,12 @@ function openLover(index) {
     edit: () => godEdit(lover, { role: title, age: loverAge(lover), g: lover.g }, refresh),
     date: () => goOnDateNight(lover, title),
     breakup: () =>
-      iosConfirm("Confirm", `Are you sure you want to break up with ${lover.first}?`, () => {
+      iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("RELATIONSHIPS_AND_ARE_YOU_SURE_YOU_WANT_8", { FIRST: lover.first }), () => {
         toEx(lover);
         fx({ Happiness: -rint(2, 8) }, "");
-        say(`I broke up with ${lover.first} ${lover.last}.`);
+        say(L("RELATIONSHIPS_AND_I_BROKE_UP_WITH", { FIRST: lover.first, LAST: lover.last }));
         screen.classList.remove("open");
-        notice("Heartbreak", `You broke up with ${lover.first}.`, null, true);
+        notice(FL_I18N.L("RELATIONSHIPS_AND_HEARTBREAK"), L("RELATIONSHIPS_AND_YOU_BROKE_UP_WITH", { FIRST: lover.first }), null, true);
       }),
   });
 
@@ -2591,9 +2620,9 @@ function goOnDateNight(lover, title) {
   lover.rel = clamp(lover.rel + relGain(lover, 8, 16));
   lover.seenAt = state.age;
   fx({ Happiness: +rint(3, 7) }, "");
-  say(`I took my ${title.toLowerCase()}, ${lover.first}, on a date to ${place}.`);
+  say(L("RELATIONSHIPS_AND_I_TOOK_MY_ON_A", { TO_LOWER_CASE: title.toLowerCase(), FIRST: lover.first, PLACE: place }));
   screen.classList.remove("open");
-  notice("Date night", `You took ${lover.first} on a date to ${place}.`, null, true);
+  notice(L("RELATIONSHIPS_AND_DATE_NIGHT"), L("RELATIONSHIPS_AND_YOU_TOOK_ON_A_DATE", { FIRST: lover.first, PLACE: place }), null, true);
 }
 
 /**
@@ -2611,23 +2640,23 @@ function addMarriageActions(lover) {
   if (lover.married) {
     const breakUpRow = sList.querySelector('[data-a="breakup"]');
     if (breakUpRow) breakUpRow.remove();
-    rows.push(["divorce", ICON_BROKEN_HEART, "Divorce", `Divorce ${p.him}`, () => divorceSpouse(lover)]);
+    rows.push(["divorce", ICON_BROKEN_HEART, FL_I18N.L("RELATIONSHIPS_AND_DIVORCE"), FL_I18N.L("RELATIONSHIPS_AND_DIVORCE_2", { HIM: p.him }), () => divorceSpouse(lover)]);
   } else if (lover.bride) {
     rows.push(
-      ["wedding", ICON_WEDDING, "Wedding", "Plan your wedding", () => weddingCard(lover)],
-      ["elope", "love/bride.png", "Elope", `Elope with ${p.him}`, () => elope(lover)],
-      ["calloff", "love/exes.png", "Call Off Engagement", "Call off the engagement", () => callOffEngagement(lover)],
+      ["wedding", ICON_WEDDING, FL_I18N.L("SPEND_EVENTS_WEDDING"), L("RELATIONSHIPS_AND_PLAN_YOUR_WEDDING"), () => weddingCard(lover)],
+      ["elope", "love/bride.png", FL_I18N.L("RELATIONSHIPS_AND_ELOPE"), L("RELATIONSHIPS_AND_ELOPE_WITH", { HIM: p.him }), () => elope(lover)],
+      ["calloff", "love/exes.png", L("RELATIONSHIPS_AND_CALL_OFF_ENGAGEMENT"), L("RELATIONSHIPS_AND_CALL_OFF_THE_ENGAGEMENT"), () => callOffEngagement(lover)],
     );
   } else if (lover.main) {
-    rows.push(["propose", ICON_RING, "Propose", `Propose to ${p.him}`, () => proposeCard(lover)]);
+    rows.push(["propose", ICON_RING, FL_I18N.L("MILEV_RESCUESWIMMERS_PROPOSE"), L("RELATIONSHIPS_AND_PROPOSE_TO", { HIM: p.him }), () => proposeCard(lover)]);
   }
 
   const bothAdults = (lover.main || lover.married) && state.age >= 18 && loverAge(lover) >= 18;
   if (bothAdults && lover.g !== BIO()) {
-    rows.push(["bc", ICON_PILL, "Birth Control", "Discuss birth control", () => birthControlCard(lover)]);
+    rows.push(["bc", ICON_PILL, L("RELATIONSHIPS_AND_BIRTH_CONTROL"), L("RELATIONSHIPS_AND_DISCUSS_BIRTH_CONTROL"), () => birthControlCard(lover)]);
   }
   if (bothAdults) {
-    rows.push(["makelove", ICON_HEART, "Make Love", `Make love to ${p.him}`, () => makeLoveCard(lover)]);
+    rows.push(["makelove", ICON_HEART, L("RELATIONSHIPS_AND_MAKE_LOVE"), L("RELATIONSHIPS_AND_MAKE_LOVE_TO", { HIM: p.him }), () => makeLoveCard(lover)]);
   }
 
   rows.forEach(([id, icon, title, subtitle, action]) => {
@@ -2660,7 +2689,7 @@ function proposeCard(lover) {
   const p = pronounsOf(lover);
   const title = loverTitle(lover).toLowerCase();
   if (state.age < 18 || loverAge(lover) < 18) {
-    return notice("Proposal", "You both need to be at least 18 to get engaged.", null, true);
+    return notice(FL_I18N.L("RELATIONSHIPS_AND_PROPOSAL"), L("RELATIONSHIPS_AND_YOU_BOTH_NEED_TO_BE"), null, true);
   }
   const myRings = (state.jewelry || []).filter((item) => "ring" === (item.noun || "ring"));
   const settings = shuffledCopy(PROPOSAL_SETTINGS).slice(0, 11);
@@ -2669,17 +2698,17 @@ function proposeCard(lover) {
     tag: loverTitle(lover),
     person: cardPerson(lover),
     iconSrc: ICON_RING,
-    title: "Proposal",
+    title: FL_I18N.L("RELATIONSHIPS_AND_PROPOSAL"),
     close: true,
-    lead: `Propose to your ${title}, ${lover.first}, today!`,
+    lead: L("RELATIONSHIPS_AND_PROPOSE_TO_YOUR_TODAY", { TITLE: title, FIRST: lover.first }),
     choices: [
       [
-        `Propose to ${p.him}`,
+        L("RELATIONSHIPS_AND_PROPOSE_TO", { HIM: p.him }),
         // ring dropdown: 0 is "None", so ring n is myRings[n - 1]
         () => answerProposal(lover, myRings[dropdownValue("mgRing") - 1] || null, settings[dropdownValue("mgSet")]),
       ],
       [
-        "Go ring shopping first",
+        L("RELATIONSHIPS_AND_GO_RING_SHOPPING_FIRST"),
         () => {
           screen.classList.add("open");
           JEWELRY.openJeweler(false);
@@ -2688,8 +2717,8 @@ function proposeCard(lover) {
     ],
   });
   addDropdownsToCard([
-    ["mgRing", "Pick your ring:", ["None", ...myRings.map(ringLabel)], 0],
-    ["mgSet", "Pick your setting:", settings.map((s) => s[0]), 0],
+    ["mgRing", L("RELATIONSHIPS_AND_PICK_YOUR_RING"), [FL_I18N.L("JOBS_NONE"), ...myRings.map(ringLabel)], 0],
+    ["mgSet", L("RELATIONSHIPS_AND_PICK_YOUR_SETTING"), settings.map((s) => s[0]), 0],
   ]);
 }
 
@@ -2725,8 +2754,8 @@ function answerProposal(lover, ring, setting) {
   else if (ringValue >= localPrice(1e5)) odds = Math.max(odds, 0.75);
 
   const saidYes = chance(Math.max(0.03, Math.min(0.97, odds)));
-  const how = ring ? `with ${ringInSentence(ring)} ${settingWords}` : `without a ring ${settingWords}`;
-  say(`I proposed to ${lover.first} ${how}.`);
+  const how = ring ? `with ${ringInSentence(ring)} ${settingWords}` : L("RELATIONSHIPS_AND_WITHOUT_A_RING", { SETTING_WORDS: settingWords });
+  say(L("RELATIONSHIPS_AND_I_PROPOSED_TO", { FIRST: lover.first, HOW: how }));
 
   if (saidYes) {
     lover.bride = true;
@@ -2739,11 +2768,11 @@ function answerProposal(lover, ring, setting) {
       if (index >= 0) state.jewelry.splice(index, 1);
       lover.ring = ring;
     }
-    say(`${lover.first} accepted my marriage proposal!`);
+    say(L("RELATIONSHIPS_AND_ACCEPTED_MY_MARRIAGE_PROPOSAL", { FIRST: lover.first }));
     screen.classList.remove("open");
     return notice(
-      `${p.He} said yes`,
-      `You proposed to your ${title}, ${lover.first}, ${how}.<br><br>${p.He} accepted your marriage proposal!`,
+      L("RELATIONSHIPS_AND_SAID_YES", { HE: p.He }),
+      `${FL_I18N.L("RELATIONSHIPS_AND_YOU_PROPOSED_TO_YOUR", { TITLE: title, FIRST: lover.first, HOW: how })}<br><br>${FL_I18N.L("RELATIONSHIPS_AND_ACCEPTED_YOUR_MARRIAGE_PROPOSAL", { HE: p.He })}`,
       null,
       true,
     );
@@ -2752,26 +2781,26 @@ function answerProposal(lover, ring, setting) {
   lover.rejected = (lover.rejected || 0) + 1;
   lover.rel = clamp(lover.rel - rint(5, 15));
   fx({ Happiness: -rint(4, 9) }, "");
-  say(`${lover.first} rejected my marriage proposal!`);
+  say(L("RELATIONSHIPS_AND_REJECTED_MY_MARRIAGE_PROPOSAL", { FIRST: lover.first }));
   const dumpedMe = lover.rel < 20 && chance(0.35);
   if (dumpedMe) {
     toEx(lover);
-    say(`${lover.first} broke up with me.`);
+    say(L("RELATIONSHIPS_AND_BROKE_UP_WITH_ME", { FIRST: lover.first }));
   }
   closeMenuAndNotify(
-    "Ouch",
-    `You proposed to your ${title}, ${lover.first}, ${how}.<br><br>${p.He} rejected your marriage proposal!${spottedFake ? `<br><br>${p.He} could tell the ring was fake.` : ""}${dumpedMe ? `<br><br>${p.He} broke up with you.` : ""}`,
+    FL_I18N.L("RELATIONSHIPS_AND_OUCH"),
+    `${FL_I18N.L("RELATIONSHIPS_AND_YOU_PROPOSED_TO_YOUR", { TITLE: title, FIRST: lover.first, HOW: how })}<br><br>${FL_I18N.L("RELATIONSHIPS_AND_REJECTED_YOUR_MARRIAGE_PROPOSAL", { HE: p.He, VALUE: spottedFake ? `<br><br>${FL_I18N.L("RELATIONSHIPS_AND_COULD_TELL_THE_RING_WAS", { HE: p.He })}` : "", VALUE_2: dumpedMe ? `<br><br>${FL_I18N.L("RELATIONSHIPS_AND_BROKE_UP_WITH_YOU", { HE: p.He })}` : "" })}`,
   );
 }
 
 /** Partner screen > Call Off Engagement. */
 function callOffEngagement(lover) {
-  iosConfirm("Confirm", `Are you sure you want to call off your engagement to ${lover.first}?`, () => {
+  iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("RELATIONSHIPS_AND_ARE_YOU_SURE_YOU_WANT_9", { FIRST: lover.first }), () => {
     lover.bride = false;
     lover.rel = clamp(lover.rel - rint(10, 25));
     fx({ Happiness: -rint(2, 6) }, "");
-    say(`I called off my engagement to ${lover.first}.`);
-    notice("Engagement off", `You called off your engagement to ${lover.first}.`, reopenLoverAfter(lover), true);
+    say(L("RELATIONSHIPS_AND_I_CALLED_OFF_MY_ENGAGEMENT", { FIRST: lover.first }));
+    notice(L("RELATIONSHIPS_AND_ENGAGEMENT_OFF"), L("RELATIONSHIPS_AND_YOU_CALLED_OFF_YOUR_ENGAGEMENT", { FIRST: lover.first }), reopenLoverAfter(lover), true);
   });
 }
 
@@ -2787,7 +2816,7 @@ function weddingOptionsFor(lover) {
   if (lover.wedOpts && lover.wedOpts.age === state.age) return lover.wedOpts;
   const withPrice = ([name, basePrice]) => [name, localPrice(Math.round(basePrice * (0.8 + 0.4 * Math.random())))];
   const venues = shuffledCopy(WEDDING_VENUES).slice(0, 6).map(withPrice);
-  const honeymoons = [["No honeymoon", 0], ...shuffledCopy(HONEYMOON_SPOTS).slice(0, 9).map(withPrice)];
+  const honeymoons = [[L("RELATIONSHIPS_AND_NO_HONEYMOON"), 0], ...shuffledCopy(HONEYMOON_SPOTS).slice(0, 9).map(withPrice)];
   return (lover.wedOpts = { age: state.age, venues: venues, moons: honeymoons });
 }
 
@@ -2799,25 +2828,25 @@ function weddingCard(lover, picked = {}) {
   const title = loverTitle(lover).toLowerCase();
   const options = weddingOptionsFor(lover);
   if (state.age < 18 || loverAge(lover) < 18) {
-    return notice("Wedding", "You both need to be at least 18 to get married.", null, true);
+    return notice(FL_I18N.L("SPEND_EVENTS_WEDDING"), L("RELATIONSHIPS_AND_YOU_BOTH_NEED_TO_BE_2"), null, true);
   }
   jCard({
     tag: loverTitle(lover),
     person: cardPerson(lover),
     iconSrc: ICON_WEDDING,
-    title: "Wedding Planning",
+    title: L("RELATIONSHIPS_AND_WEDDING_PLANNING"),
     close: true,
-    lead: `Plan your wedding to your ${title}, ${lover.first}, today!<br><br>What will you choose?`,
+    lead: `${FL_I18N.L("RELATIONSHIPS_AND_PLAN_YOUR_WEDDING_TO_YOUR", { TITLE: title, FIRST: lover.first })}<br><br>${FL_I18N.L("RELATIONSHIPS_AND_WHAT_WILL_YOU_CHOOSE")}`,
     choices: [
       [
-        "Select plan",
+        L("RELATIONSHIPS_AND_SELECT_PLAN"),
         () => setTimeout(() => confirmWeddingPlan(lover, dropdownValue("mgVenue"), dropdownValue("mgMoon")), 50),
       ],
     ],
   });
   addDropdownsToCard([
-    ["mgVenue", "Pick your venue:", options.venues.map((v) => v[0]), picked.v ?? 0],
-    ["mgMoon", "Pick your honeymoon:", options.moons.map((m) => m[0]), picked.m ?? 1],
+    ["mgVenue", L("RELATIONSHIPS_AND_PICK_YOUR_VENUE"), options.venues.map((v) => v[0]), picked.v ?? 0],
+    ["mgMoon", L("RELATIONSHIPS_AND_PICK_YOUR_HONEYMOON"), options.moons.map((m) => m[0]), picked.m ?? 1],
   ]);
 }
 
@@ -2834,16 +2863,16 @@ function confirmWeddingPlan(lover, venueIndex, honeymoonIndex) {
     tag: loverTitle(lover),
     person: cardPerson(lover),
     iconSrc: ICON_WEDDING,
-    title: "Wedding",
+    title: FL_I18N.L("SPEND_EVENTS_WEDDING"),
     close: true,
-    lead: `You have chosen to marry ${lover.first} ${lover.last} at ${articleFor(venue)} ${venue.toLowerCase()}${honeymoonPrice ? ` and take ${p.him} to ${shortPlaceName(honeymoon)} for your honeymoon` : " and skip the honeymoon"}.`,
-    rows: [["Cost", usd(total)]],
+    lead: L("RELATIONSHIPS_AND_YOU_HAVE_CHOSEN_TO_MARRY", { FIRST: lover.first, LAST: lover.last, ARTICLE_FOR: articleFor(venue), TO_LOWER_CASE: venue.toLowerCase(), VALUE: honeymoonPrice ? FL_I18N.L("RELATIONSHIPS_AND_AND_TAKE_TO_FOR_YOUR", { HIM: p.him, SHORT_PLACE_NAME: shortPlaceName(honeymoon) }) : FL_I18N.L("RELATIONSHIPS_AND_AND_SKIP_THE_HONEYMOON") }),
+    rows: [[FL_I18N.L("JOBS_AND_COST"), usd(total)]],
     choices: [
       [
-        "Do it",
+        L("MILEV_RANGERS_DO_IT"),
         () => {
           if (state.money < total) {
-            return notice("Not enough money", `You can't afford this wedding. It costs ${usd(total)}.`, editPlan, true);
+            return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("RELATIONSHIPS_AND_YOU_CAN_T_AFFORD_THIS", { USD: usd(total) }), editPlan, true);
           }
           setTimeout(
             () =>
@@ -2854,8 +2883,8 @@ function confirmWeddingPlan(lover, venueIndex, honeymoonIndex) {
           );
         },
       ],
-      ["Edit the plan", () => setTimeout(editPlan, 50)],
-      ["Actually, never mind", () => {}],
+      [L("RELATIONSHIPS_AND_EDIT_THE_PLAN"), () => setTimeout(editPlan, 50)],
+      [L("RELATIONSHIPS_AND_ACTUALLY_NEVER_MIND"), () => {}],
     ],
   });
 }
@@ -2864,18 +2893,18 @@ function confirmWeddingPlan(lover, venueIndex, honeymoonIndex) {
 function elope(lover) {
   const p = pronounsOf(lover);
   if (state.age < 18 || loverAge(lover) < 18) {
-    return notice("Elope", "You both need to be at least 18 to get married.", null, true);
+    return notice(FL_I18N.L("RELATIONSHIPS_AND_ELOPE"), L("RELATIONSHIPS_AND_YOU_BOTH_NEED_TO_BE_2"), null, true);
   }
   const odds = Math.max(0.1, Math.min(0.85, 0.3 + lover.rel / 250 - Math.abs((lover.crazy ?? 50) - 50) / 500));
   if (!chance(odds)) {
     lover.rel = clamp(lover.rel - rint(3, 8));
-    say(`I asked ${lover.first} to elope, but ${p.he} wants a real wedding.`);
+    say(L("RELATIONSHIPS_AND_I_ASKED_TO_ELOPE_BUT", { FIRST: lover.first, HE: p.he }));
     return closeMenuAndNotify(
-      "Not like this",
-      `Your ${loverTitle(lover).toLowerCase()}, ${lover.first}, refused to elope with you.<br><br>${p.He} wants a real wedding.`,
+      L("RELATIONSHIPS_AND_NOT_LIKE_THIS"),
+      `${FL_I18N.L("RELATIONSHIPS_AND_YOUR_REFUSED_TO_ELOPE_WITH", { TO_LOWER_CASE: loverTitle(lover).toLowerCase(), FIRST: lover.first })}<br><br>${FL_I18N.L("RELATIONSHIPS_AND_WANTS_A_REAL_WEDDING", { HE: p.He })}`,
     );
   }
-  prenupStep(lover, (signed) => holdWedding(lover, { venue: "Courthouse", moon: null, cost: 0, eloped: true }, signed));
+  prenupStep(lover, (signed) => holdWedding(lover, { venue: FL_I18N.L("RELATIONSHIPS_AND_COURTHOUSE"), moon: null, cost: 0, eloped: true }, signed));
 }
 
 /**
@@ -2889,8 +2918,8 @@ function prenupStep(lover, next) {
   const myWorth = Math.round(myTotalNetWorth());
   const theirWorth = Math.round(lover.money || 0);
   const worthRows = [
-    ["Your Net Worth", usd(myWorth)],
-    [`${p.His} Net Worth`, usd(theirWorth)],
+    [L("RELATIONSHIPS_AND_YOUR_NET_WORTH"), usd(myWorth)],
+    [L("RELATIONSHIPS_AND_NET_WORTH", { HIS: p.His }), usd(theirWorth)],
   ];
 
   if (theirWorth > Math.max(3 * myWorth, localPrice(5e4)) && chance(0.75)) {
@@ -2898,30 +2927,30 @@ function prenupStep(lover, next) {
       tag: loverTitle(lover),
       person: cardPerson(lover),
       iconSrc: ICON_PRENUP,
-      title: "Prenup",
+      title: FL_I18N.L("RELATIONSHIPS_AND_PRENUP"),
       surprise: true,
       rows: worthRows,
-      lead: `Your ${title}, ${lover.first}, wants you to sign a prenuptial agreement before marrying ${p.him}.<br><br>What will you do?`,
+      lead: `${FL_I18N.L("RELATIONSHIPS_AND_YOUR_WANTS_YOU_TO_SIGN", { TITLE: title, FIRST: lover.first, HIM: p.him })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "Sign the prenup",
+          L("RELATIONSHIPS_AND_SIGN_THE_PRENUP"),
           () => {
-            say(`I signed a prenuptial agreement before marrying ${lover.first}.`);
+            say(L("RELATIONSHIPS_AND_I_SIGNED_A_PRENUPTIAL_AGREEMENT", { FIRST: lover.first }));
             next(true);
           },
         ],
         [
-          "Refuse to sign",
+          L("RELATIONSHIPS_AND_REFUSE_TO_SIGN"),
           () => {
             if (chance(0.5)) {
-              say(`I refused to sign ${lover.first}'s prenup, so ${p.he} called off the wedding.`);
+              say(L("RELATIONSHIPS_AND_I_REFUSED_TO_SIGN_S", { FIRST: lover.first, HE: p.he }));
               lover.rel = clamp(lover.rel - rint(8, 15));
               return closeMenuAndNotify(
-                "Wedding off",
-                `You refused to sign the prenup, so your ${title}, ${lover.first}, called off the wedding!`,
+                L("RELATIONSHIPS_AND_WEDDING_OFF"),
+                L("RELATIONSHIPS_AND_YOU_REFUSED_TO_SIGN_THE", { TITLE: title, FIRST: lover.first }),
               );
             }
-            say(`I refused to sign ${lover.first}'s prenup.`);
+            say(L("RELATIONSHIPS_AND_I_REFUSED_TO_SIGN_S_2", { FIRST: lover.first }));
             next(false);
           },
         ],
@@ -2933,13 +2962,13 @@ function prenupStep(lover, next) {
     tag: loverTitle(lover),
     person: cardPerson(lover),
     iconSrc: ICON_PRENUP,
-    title: "Prenup",
+    title: FL_I18N.L("RELATIONSHIPS_AND_PRENUP"),
     surprise: true,
     rows: worthRows,
-    lead: `You're thinking about whether you should make your ${title}, ${lover.first}, sign a prenuptial agreement before marrying ${p.him}.<br><br>What will you do?`,
+    lead: `${FL_I18N.L("RELATIONSHIPS_AND_YOU_RE_THINKING_ABOUT_WHETHER", { TITLE: title, FIRST: lover.first, HIM: p.him })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
       [
-        `Make ${p.him} sign a prenup`,
+        L("RELATIONSHIPS_AND_MAKE_SIGN_A_PRENUP", { HIM: p.him }),
         () => {
           // they refuse more if you're much richer, less if they love you a lot
           const refuseOdds =
@@ -2950,23 +2979,23 @@ function prenupStep(lover, next) {
             ((lover.crazy ?? 50) - 50) / 400;
           if (chance(Math.max(0.05, Math.min(0.8, refuseOdds)))) {
             lover.rel = clamp(lover.rel - rint(5, 12));
-            say(`${lover.first} refused to sign a prenuptial agreement.`);
+            say(L("RELATIONSHIPS_AND_REFUSED_TO_SIGN_A_PRENUPTIAL", { FIRST: lover.first }));
             const calledOff = chance(0.25);
             if (calledOff) {
               lover.bride = false;
-              say(`${lover.first} called off our engagement.`);
+              say(L("RELATIONSHIPS_AND_CALLED_OFF_OUR_ENGAGEMENT", { FIRST: lover.first }));
             }
             return closeMenuAndNotify(
-              "Never mind then",
-              `Your ${title}, ${lover.first}, refused to sign a prenuptial agreement!${calledOff ? `<br><br>${p.He} called off the engagement.` : ""}`,
+              L("RELATIONSHIPS_AND_NEVER_MIND_THEN"),
+              L("RELATIONSHIPS_AND_YOUR_REFUSED_TO_SIGN_A", { TITLE: title, FIRST: lover.first, VALUE: calledOff ? `<br><br>${FL_I18N.L("RELATIONSHIPS_AND_CALLED_OFF_THE_ENGAGEMENT", { HE: p.He })}` : "" }),
             );
           }
           lover.rel = clamp(lover.rel - rint(0, 4));
-          say(`${lover.first} signed a prenuptial agreement.`);
+          say(L("RELATIONSHIPS_AND_SIGNED_A_PRENUPTIAL_AGREEMENT", { FIRST: lover.first }));
           next(true);
         },
       ],
-      ["We don't need a prenup", () => next(false)],
+      [L("RELATIONSHIPS_AND_WE_DON_T_NEED_A"), () => next(false)],
     ],
   });
 }
@@ -2975,7 +3004,7 @@ function prenupStep(lover, next) {
 function holdWedding(lover, plan, prenupSigned) {
   const p = pronounsOf(lover);
   if (plan.cost) {
-    if (state.money < plan.cost) return closeMenuAndNotify("Not enough money", "You can't afford this wedding anymore.");
+    if (state.money < plan.cost) return closeMenuAndNotify(L("MY_JOB_NOT_ENOUGH_MONEY"), L("RELATIONSHIPS_AND_YOU_CAN_T_AFFORD_THIS_2"));
     state.money -= plan.cost;
     renderStats();
   }
@@ -3001,15 +3030,15 @@ function holdWedding(lover, plan, prenupSigned) {
   fx({ Happiness: +rint(8, 15) }, "");
 
   const where = `${articleFor(plan.venue)} ${plan.venue.toLowerCase()}`;
-  say(plan.eloped ? `I eloped with ${lover.first} ${lover.last}.` : `I married ${lover.first} ${lover.last} at ${where}.`);
-  if (plan.moon) say(`We went to ${shortPlaceName(plan.moon)} for our honeymoon.`);
+  say(plan.eloped ? L("RELATIONSHIPS_AND_I_ELOPED_WITH", { FIRST: lover.first, LAST: lover.last }) : L("RELATIONSHIPS_AND_I_MARRIED_AT", { FIRST: lover.first, LAST: lover.last, WHERE: where }));
+  if (plan.moon) say(L("RELATIONSHIPS_AND_WE_WENT_TO_FOR_OUR", { SHORT_PLACE_NAME: shortPlaceName(plan.moon) }));
   screen.classList.remove("open");
   renderStats();
   notice(
-    "Just married",
+    L("RELATIONSHIPS_AND_JUST_MARRIED"),
     plan.eloped
-      ? `You eloped with ${lover.first} ${lover.last}!`
-      : `You married ${lover.first} ${lover.last} at ${where}!${plan.moon ? `<br><br>You took ${p.him} to ${shortPlaceName(plan.moon)} for your honeymoon.` : ""}`,
+      ? L("RELATIONSHIPS_AND_YOU_ELOPED_WITH", { FIRST: lover.first, LAST: lover.last })
+      : L("RELATIONSHIPS_AND_YOU_MARRIED_AT", { FIRST: lover.first, LAST: lover.last, WHERE: where, VALUE: plan.moon ? `<br><br>${FL_I18N.L("RELATIONSHIPS_AND_YOU_TOOK_TO_FOR_YOUR", { HIM: p.him, SHORT_PLACE_NAME: shortPlaceName(plan.moon) })}` : "" }),
     null,
     true,
   );
@@ -3052,12 +3081,12 @@ function poolFinances(spouse) {
     }
   }
 
-  spouse.house = "Lives with you";
+  spouse.house = L("RELATIONSHIPS_AND_LIVES_WITH_YOU");
   brought.total =
     brought.cash +
     brought.props.reduce((sum, home) => sum + homeKit.propValue(home), 0) +
     brought.cars.reduce((sum, car) => sum + homeKit.carValue(car), 0);
-  if (brought.cash) say(`${spouse.first} and I combined our finances.`);
+  if (brought.cash) say(L("RELATIONSHIPS_AND_AND_I_COMBINED_OUR_FINANCES", { FIRST: spouse.first }));
   return brought;
 }
 
@@ -3089,7 +3118,7 @@ function unpoolFinances(spouse) {
   state.money -= cashBack;
   if (cashBack) took.push(usd(cashBack));
   spouse.money = (spouse.money || 0) + cashBack;
-  spouse.house = brought.house || "Lives with parents";
+  spouse.house = brought.house || L("RELATIONSHIPS_AND_LIVES_WITH_PARENTS");
   return { took: took, short: brought.cash - cashBack, cash: cashBack };
 }
 
@@ -3164,32 +3193,32 @@ function settleDivorce(spouse) {
 
 /** The rows under a divorce notice: what they took back, what you paid or got, prenup, properties lost. */
 const divorceSummaryRows = (result, p) => [
-  ...(result.took && result.took.length ? [[`${p.He} Took Back`, result.took.join(", ")]] : []),
-  [result.got ? "You Received" : "You Paid", usd(result.got || result.paid)],
-  ["Prenup", result.prenup ? "Yes" : "No"],
-  ...(result.gave.length ? [[`${p.He} Got`, `Your ${result.gave.join(", ")}`]] : []),
+  ...(result.took && result.took.length ? [[L("RELATIONSHIPS_AND_TOOK_BACK", { HE: p.He }), result.took.join(", ")]] : []),
+  [result.got ? L("RELATIONSHIPS_AND_YOU_RECEIVED") : L("RELATIONSHIPS_AND_YOU_PAID"), usd(result.got || result.paid)],
+  [FL_I18N.L("RELATIONSHIPS_AND_PRENUP"), result.prenup ? FL_I18N.L("WAR_AND_YES") : L("WAR_AND_NO")],
+  ...(result.gave.length ? [[FL_I18N.L("RELATIONSHIPS_AND_GOT", { HE: p.He }), FL_I18N.L("RELATIONSHIPS_AND_YOUR", { JOIN: result.gave.join(", ") })]] : []),
 ];
 
 /** One diary line about the money side of a divorce. */
 const divorceMoneyLine = (spouse, result) =>
   result.got
-    ? `I received ${usd(result.got)} in the divorce settlement.`
+    ? L("RELATIONSHIPS_AND_I_RECEIVED_IN_THE_DIVORCE", { USD: usd(result.got) })
     : result.paid
-      ? `I paid ${spouse.first} ${usd(result.paid)} in the divorce settlement.`
-      : "Neither of us owed the other anything in the divorce.";
+      ? L("RELATIONSHIPS_AND_I_PAID_IN_THE_DIVORCE", { FIRST: spouse.first, USD: usd(result.paid) })
+      : L("RELATIONSHIPS_AND_NEITHER_OF_US_OWED_THE");
 
 /** Partner screen > Divorce (the player asks for it). */
 function divorceSpouse(spouse) {
   const p = pronounsOf(spouse);
   const title = loverTitle(spouse).toLowerCase();
-  iosConfirm("Confirm", `Are you sure you want to divorce ${spouse.first}?`, () => {
+  iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("RELATIONSHIPS_AND_ARE_YOU_SURE_YOU_WANT_10", { FIRST: spouse.first }), () => {
     const result = settleDivorce(spouse);
     if (!result) return;
     fx({ Happiness: -rint(4, 10) }, "");
-    say(`I divorced my ${title}, ${spouse.first}.`);
+    say(L("RELATIONSHIPS_AND_I_DIVORCED_MY", { TITLE: title, FIRST: spouse.first }));
     say(divorceMoneyLine(spouse, result));
     screen.classList.remove("open");
-    notice("Divorced", `You divorced your ${title}, ${spouse.first}.`, null, true, labeledRowsTable(divorceSummaryRows(result, p)));
+    notice(FL_I18N.L("RELATIONSHIPS_AND_DIVORCED"), L("RELATIONSHIPS_AND_YOU_DIVORCED_YOUR", { TITLE: title, FIRST: spouse.first }), null, true, labeledRowsTable(divorceSummaryRows(result, p)));
   });
 }
 
@@ -3209,40 +3238,40 @@ function spouseAsksForDivorce(spouse) {
   const title = loverTitle(spouse).toLowerCase();
   const yearsMarried = state.age - (spouse.marriage ? spouse.marriage.age : state.age);
   const reason = spouse.discoveredCheating
-    ? `${p.He} can't get past your cheating.`
+    ? L("RELATIONSHIPS_AND_CAN_T_GET_PAST_YOUR", { HE: p.He })
     : (spouse.unhappyYears || 0) >= 3
-      ? `${p.He} says ${p.he} hasn't been happy in years.`
+      ? L("RELATIONSHIPS_AND_SAYS_HASN_T_BEEN_HAPPY", { HE: p.He, HE_2: p.he })
       : any([
-          `${p.He} says the marriage has become unbearable.`,
-          `${p.He} says you two have grown apart.`,
-          `${p.He} says ${p.he} needs a fresh start.`,
+          L("RELATIONSHIPS_AND_SAYS_THE_MARRIAGE_HAS_BECOME", { HE: p.He }),
+          L("RELATIONSHIPS_AND_SAYS_YOU_TWO_HAVE_GROWN", { HE: p.He }),
+          L("RELATIONSHIPS_AND_SAYS_NEEDS_A_FRESH_START", { HE: p.He, HE_2: p.he }),
         ]);
   const acceptDivorce = () => {
     const result = settleDivorce(spouse);
     if (!result) return;
     fx({ Happiness: -rint(6, 12) }, "");
-    say(`My ${title}, ${spouse.first}, divorced me.`);
+    say(L("RELATIONSHIPS_AND_MY_DIVORCED_ME", { TITLE: title, FIRST: spouse.first }));
     say(divorceMoneyLine(spouse, result));
-    notice("Divorced", `Your ${title}, ${spouse.first}, divorced you.`, null, true, labeledRowsTable(divorceSummaryRows(result, p)));
+    notice(FL_I18N.L("RELATIONSHIPS_AND_DIVORCED"), L("RELATIONSHIPS_AND_YOUR_DIVORCED_YOU", { TITLE: title, FIRST: spouse.first }), null, true, labeledRowsTable(divorceSummaryRows(result, p)));
   };
 
   jCard({
     tag: loverTitle(spouse),
     person: cardPerson(spouse, "sad"),
     iconSrc: ICON_BROKEN_HEART,
-    title: "Divorce",
+    title: FL_I18N.L("RELATIONSHIPS_AND_DIVORCE"),
     surprise: true,
-    lead: `Your ${title}, ${spouse.first}, has decided to divorce you after ${yearsMarried} year${1 === yearsMarried ? "" : "s"} of marriage.<br><br>${reason}<br><br>What will you do?`,
+    lead: `${FL_I18N.L("RELATIONSHIPS_AND_YOUR_HAS_DECIDED_TO_DIVORCE", { TITLE: title, FIRST: spouse.first, YEARS_MARRIED: yearsMarried, VALUE: 1 === yearsMarried ? "" : "s" })}<br><br>${reason}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
-      ["Accept it", acceptDivorce],
+      [L("MILEV_GENERAL_ACCEPT_IT"), acceptDivorce],
       [
-        `Beg ${p.him} to stay`,
+        L("RELATIONSHIPS_AND_BEG_TO_STAY", { HIM: p.him }),
         () => {
           if (chance(Math.min(0.6, 0.2 + spouse.rel / 250))) {
             spouse.rel = clamp(spouse.rel + rint(5, 12));
             spouse.unhappyYears = 0;
-            say(`I begged ${spouse.first} not to divorce me, and ${p.he} agreed to stay.`);
-            return notice("Second chance", `${spouse.first} agreed to give your marriage another chance.`, null, true);
+            say(L("RELATIONSHIPS_AND_I_BEGGED_NOT_TO_DIVORCE", { FIRST: spouse.first, HE: p.he }));
+            return notice(L("MILEV_RANGERS_SECOND_CHANCE"), L("RELATIONSHIPS_AND_AGREED_TO_GIVE_YOUR_MARRIAGE", { FIRST: spouse.first }), null, true);
           }
           acceptDivorce();
         },
@@ -3264,10 +3293,10 @@ function splitUp(lover, reason, iEndedIt) {
   if (lover.married) {
     const result = settleDivorce(lover);
     if (!result) return;
-    say(iEndedIt ? `I divorced my ${title}, ${lover.first}.` : `My ${title}, ${lover.first}, divorced me.`);
+    say(iEndedIt ? L("RELATIONSHIPS_AND_I_DIVORCED_MY", { TITLE: title, FIRST: lover.first }) : L("RELATIONSHIPS_AND_MY_DIVORCED_ME", { TITLE: title, FIRST: lover.first }));
     return notice(
-      "Divorced",
-      iEndedIt ? `You divorced your ${title}, ${lover.first}.` : `Your ${title}, ${lover.first}, divorced you.${extra}`,
+      FL_I18N.L("RELATIONSHIPS_AND_DIVORCED"),
+      iEndedIt ? L("RELATIONSHIPS_AND_YOU_DIVORCED_YOUR", { TITLE: title, FIRST: lover.first }) : L("RELATIONSHIPS_AND_YOUR_DIVORCED_YOU_2", { TITLE: title, FIRST: lover.first, EXTRA: extra }),
       null,
       true,
       labeledRowsTable(divorceSummaryRows(result, p)),
@@ -3275,10 +3304,10 @@ function splitUp(lover, reason, iEndedIt) {
   }
 
   toEx(lover);
-  say(iEndedIt ? `I broke up with my ${title}, ${lover.first}.` : `My ${title}, ${lover.first}, broke up with me.`);
+  say(iEndedIt ? L("RELATIONSHIPS_AND_I_BROKE_UP_WITH_MY", { TITLE: title, FIRST: lover.first }) : L("RELATIONSHIPS_AND_MY_BROKE_UP_WITH_ME", { TITLE: title, FIRST: lover.first }));
   notice(
-    "Heartbreak",
-    iEndedIt ? `You broke up with your ${title}, ${lover.first}.` : `Your ${title}, ${lover.first}, broke up with you.${extra}`,
+    FL_I18N.L("RELATIONSHIPS_AND_HEARTBREAK"),
+    iEndedIt ? L("RELATIONSHIPS_AND_YOU_BROKE_UP_WITH_YOUR", { TITLE: title, FIRST: lover.first }) : L("RELATIONSHIPS_AND_YOUR_BROKE_UP_WITH_YOU", { TITLE: title, FIRST: lover.first, EXTRA: extra }),
     null,
     true,
   );
@@ -3316,18 +3345,18 @@ function birthControlCard(lover) {
       tag: loverTitle(lover),
       person: cardPerson(lover),
       iconSrc: ICON_PILL,
-      title: "Birth Control",
+      title: L("RELATIONSHIPS_AND_BIRTH_CONTROL"),
       close: backToLover,
-      lead: `You are ${onIt ? "" : "not "}currently on birth control.`,
+      lead: L("RELATIONSHIPS_AND_YOU_ARE_CURRENTLY_ON_BIRTH", { VALUE: onIt ? "" : "not " }),
       choices: [
         [
-          onIt ? "Stop taking birth control" : "Start taking birth control",
+          onIt ? L("RELATIONSHIPS_AND_STOP_TAKING_BIRTH_CONTROL") : L("RELATIONSHIPS_AND_START_TAKING_BIRTH_CONTROL"),
           () => {
             state.bc = !onIt;
-            say(onIt ? "I stopped taking birth control." : "I started taking birth control.");
+            say(onIt ? L("RELATIONSHIPS_AND_I_STOPPED_TAKING_BIRTH_CONTROL") : L("RELATIONSHIPS_AND_I_STARTED_TAKING_BIRTH_CONTROL"));
             notice(
-              "Birth Control",
-              onIt ? "You stopped taking birth control. You're no longer protected." : "You started taking birth control.",
+              L("RELATIONSHIPS_AND_BIRTH_CONTROL"),
+              onIt ? L("RELATIONSHIPS_AND_YOU_STOPPED_TAKING_BIRTH_CONTROL") : L("RELATIONSHIPS_AND_YOU_STARTED_TAKING_BIRTH_CONTROL"),
               backToLover,
               true,
             );
@@ -3338,7 +3367,7 @@ function birthControlCard(lover) {
   }
 
   if ("f" !== lover.g) {
-    return notice("Birth Control", `Neither you nor your ${title}, ${lover.first}, can get pregnant.`, null, true);
+    return notice(L("RELATIONSHIPS_AND_BIRTH_CONTROL"), L("RELATIONSHIPS_AND_NEITHER_YOU_NOR_YOUR_CAN", { TITLE: title, FIRST: lover.first }), null, true);
   }
 
   const sheIsOnIt = partnerOnBirthControl(lover);
@@ -3347,21 +3376,21 @@ function birthControlCard(lover) {
       // way too early in the relationship
       lover.rel = clamp(lover.rel - rint(10, 20));
       say(
-        `I asked my ${title}, ${lover.first}, to stop taking birth control. ${p.He} got mad that I asked so early in our relationship.`,
+        L("RELATIONSHIPS_AND_I_ASKED_MY_TO_STOP", { TITLE: title, FIRST: lover.first, HE: p.He }),
       );
       if (lover.rel < 20 && chance(0.4)) {
         toEx(lover);
-        say(`${lover.first} broke up with me.`);
+        say(L("RELATIONSHIPS_AND_BROKE_UP_WITH_ME", { FIRST: lover.first }));
         return notice(
-          "Way too soon",
-          `${lover.first} was so freaked out that you asked ${p.him} to stop taking birth control this early that ${p.he} broke up with you!`,
+          L("RELATIONSHIPS_AND_WAY_TOO_SOON"),
+          L("RELATIONSHIPS_AND_WAS_SO_FREAKED_OUT_THAT", { FIRST: lover.first, HIM: p.him, HE: p.he }),
           null,
           true,
         );
       }
       return notice(
-        "Way too soon",
-        `${lover.first} got mad that you asked ${p.him} to stop taking birth control so early in your relationship.`,
+        L("RELATIONSHIPS_AND_WAY_TOO_SOON"),
+        L("RELATIONSHIPS_AND_GOT_MAD_THAT_YOU_ASKED", { FIRST: lover.first, HIM: p.him }),
         backToLover,
         true,
       );
@@ -3369,34 +3398,34 @@ function birthControlCard(lover) {
     if (chance(Math.min(0.9, lover.rel / 100 + (lover.married ? 0.3 : 0.1)))) {
       lover.bc = false;
       lover.rel = clamp(lover.rel + rint(1, 4));
-      say(`My ${title}, ${lover.first}, agreed to stop taking birth control.`);
-      return notice("Baby fever", `${lover.first} agreed to stop taking birth control.`, backToLover, true);
+      say(L("RELATIONSHIPS_AND_MY_AGREED_TO_STOP_TAKING", { TITLE: title, FIRST: lover.first }));
+      return notice(L("RELATIONSHIPS_AND_BABY_FEVER"), L("RELATIONSHIPS_AND_AGREED_TO_STOP_TAKING_BIRTH", { FIRST: lover.first }), backToLover, true);
     }
     lover.rel = clamp(lover.rel - rint(3, 8));
-    say(`I asked my ${title}, ${lover.first}, to stop taking birth control, but ${p.he} isn't ready.`);
-    notice("Not ready", `${lover.first} isn't ready to stop taking birth control.`, backToLover, true);
+    say(L("RELATIONSHIPS_AND_I_ASKED_MY_TO_STOP_2", { TITLE: title, FIRST: lover.first, HE: p.he }));
+    notice(L("RELATIONSHIPS_AND_NOT_READY"), L("RELATIONSHIPS_AND_ISN_T_READY_TO_STOP", { FIRST: lover.first }), backToLover, true);
   };
   const askHerToStart = () => {
     if (chance(0.75)) {
       lover.bc = true;
-      say(`My ${title}, ${lover.first}, agreed to go on birth control.`);
-      return notice("Protected", `${lover.first} agreed to go on birth control.`, backToLover, true);
+      say(L("RELATIONSHIPS_AND_MY_AGREED_TO_GO_ON", { TITLE: title, FIRST: lover.first }));
+      return notice(FL_I18N.L("RELATIONSHIPS_AND_PROTECTED"), L("RELATIONSHIPS_AND_AGREED_TO_GO_ON_BIRTH", { FIRST: lover.first }), backToLover, true);
     }
     lover.rel = clamp(lover.rel - rint(2, 6));
-    say(`I asked my ${title}, ${lover.first}, to go on birth control, but ${p.he} refused.`);
-    notice("Not happening", `${lover.first} refused to go on birth control.`, backToLover, true);
+    say(L("RELATIONSHIPS_AND_I_ASKED_MY_TO_GO", { TITLE: title, FIRST: lover.first, HE: p.he }));
+    notice(L("RELATIONSHIPS_AND_NOT_HAPPENING"), L("RELATIONSHIPS_AND_REFUSED_TO_GO_ON_BIRTH", { FIRST: lover.first }), backToLover, true);
   };
 
   jCard({
     tag: loverTitle(lover),
     person: cardPerson(lover),
     iconSrc: ICON_PILL,
-    title: "Birth Control",
+    title: L("RELATIONSHIPS_AND_BIRTH_CONTROL"),
     close: backToLover,
-    lead: `Your ${title}, ${lover.first}, is ${sheIsOnIt ? "" : "not "}currently on birth control.`,
+    lead: L("RELATIONSHIPS_AND_YOUR_IS_CURRENTLY_ON_BIRTH", { TITLE: title, FIRST: lover.first, VALUE: sheIsOnIt ? "" : "not " }),
     choices: [
       [
-        sheIsOnIt ? `Ask ${p.him} to stop taking birth control` : `Ask ${p.him} to go on birth control`,
+        sheIsOnIt ? L("RELATIONSHIPS_AND_ASK_TO_STOP_TAKING_BIRTH", { HIM: p.him }) : L("RELATIONSHIPS_AND_ASK_TO_GO_ON_BIRTH", { HIM: p.him }),
         () => {
           screen.classList.remove("open");
           sheIsOnIt ? askHerToStop() : askHerToStart();
@@ -3429,18 +3458,18 @@ function pregnancyOdds(lover, usedProtection) {
 /** Partner screen > Make Love: asks whether to use protection. */
 function makeLoveCard(lover) {
   const title = loverTitle(lover).toLowerCase();
-  if (state.age < 18 || loverAge(lover) < 18) return notice("Make Love", "You both need to be at least 18.", null, true);
+  if (state.age < 18 || loverAge(lover) < 18) return notice(L("RELATIONSHIPS_AND_MAKE_LOVE"), L("RELATIONSHIPS_AND_YOU_BOTH_NEED_TO_BE_3"), null, true);
   jCard({
     tag: loverTitle(lover),
     person: cardPerson(lover),
     iconSrc: ICON_HEART,
-    title: "Make Love",
+    title: L("RELATIONSHIPS_AND_MAKE_LOVE"),
     surprise: true,
     close: true,
-    lead: `Things are heating up with your ${title}, ${lover.first}.<br><br>Will you use protection?`,
+    lead: `${FL_I18N.L("RELATIONSHIPS_AND_THINGS_ARE_HEATING_UP_WITH", { TITLE: title, FIRST: lover.first })}<br><br>${FL_I18N.L("RELATIONSHIPS_AND_WILL_YOU_USE_PROTECTION")}`,
     choices: [
-      ["Use protection", () => makeLove(lover, true)],
-      ["Don't use protection", () => makeLove(lover, false)],
+      [L("RELATIONSHIPS_AND_USE_PROTECTION"), () => makeLove(lover, true)],
+      [L("RELATIONSHIPS_AND_DON_T_USE_PROTECTION"), () => makeLove(lover, false)],
     ],
   });
 }
@@ -3468,14 +3497,14 @@ function makeLove(lover, usedProtection) {
   screen.classList.remove("open");
   say(
     isFirstTime
-      ? `I lost my virginity to my ${title}, ${lover.first}.`
-      : `I made love to my ${title}, ${lover.first}${usedProtection ? "" : " without protection"}.`,
+      ? L("RELATIONSHIPS_AND_I_LOST_MY_VIRGINITY_TO", { TITLE: title, FIRST: lover.first })
+      : L("RELATIONSHIPS_AND_I_MADE_LOVE_TO_MY", { TITLE: title, FIRST: lover.first, VALUE: usedProtection ? "" : FL_I18N.L("RELATIONSHIPS_AND_WITHOUT_PROTECTION") }),
   );
 
   const gotPregnant = chance(pregnancyOdds(lover, usedProtection));
   notice(
-    isFirstTime ? "Rite of passage" : any(["Steamy", "Hot stuff", "Sparks flew"]),
-    isFirstTime ? `You lost your virginity to your ${title}, ${lover.first}.` : `You made love to your ${title}, ${lover.first}.`,
+    isFirstTime ? L("RELATIONSHIPS_AND_RITE_OF_PASSAGE") : any([FL_I18N.L("RELATIONSHIPS_AND_STEAMY"), L("RELATIONSHIPS_AND_HOT_STUFF"), L("RELATIONSHIPS_AND_SPARKS_FLEW")]),
+    isFirstTime ? L("RELATIONSHIPS_AND_YOU_LOST_YOUR_VIRGINITY_TO", { TITLE: title, FIRST: lover.first }) : L("RELATIONSHIPS_AND_YOU_MADE_LOVE_TO_YOUR", { TITLE: title, FIRST: lover.first }),
     gotPregnant ? () => queuePopup(() => pregnancyCard(lover, { partner: lover })) : reopenLoverAfter(lover),
     true,
     enjoymentBars(p.His, myEnjoyment, theirEnjoyment),
@@ -3514,34 +3543,34 @@ function pregnancyCard(other, options = {}) {
   if (!iAmPregnant) {
     // a male player: his partner is pregnant
     const title = loverTitle(other).toLowerCase();
-    say(`My ${title}, ${other.first}, is pregnant with my baby!`);
+    say(L("RELATIONSHIPS_AND_MY_IS_PREGNANT_WITH_MY", { TITLE: title, FIRST: other.first }));
     return jCard({
-      tag: "Fertility",
+      tag: FL_I18N.L("RELATIONSHIPS_AND_FERTILITY"),
       iconSrc: ICON_PREGNANT,
-      title: "Pregnancy",
+      title: FL_I18N.L("RELATIONSHIPS_AND_PREGNANCY"),
       surprise: true,
-      lead: `Your ${title}, ${other.first}, is pregnant with your baby!<br><br>What will you do?`,
+      lead: `${FL_I18N.L("RELATIONSHIPS_AND_YOUR_IS_PREGNANT_WITH_YOUR", { TITLE: title, FIRST: other.first })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "Keep the baby",
+          L("RELATIONSHIPS_AND_KEEP_THE_BABY"),
           () => {
             expectBaby(true, title);
             other.rel = clamp(other.rel + rint(3, 8));
-            say("We decided to keep the baby.");
+            say(L("RELATIONSHIPS_AND_WE_DECIDED_TO_KEEP_THE"));
           },
         ],
         [
-          "Don't keep the baby",
+          L("RELATIONSHIPS_AND_DON_T_KEEP_THE_BABY"),
           () => {
             // 40% of the time she keeps it anyway, and is much more upset
             const sheAgrees = chance(0.6);
             other.rel = clamp(other.rel - rint(sheAgrees ? 2 : 10, sheAgrees ? 8 : 20));
             if (!sheAgrees) {
               expectBaby(true, title);
-              say(`I asked ${other.first} not to keep the baby, but ${p.he} decided to keep it anyway.`);
-              return notice("Her choice", `${other.first} decided to keep the baby anyway.`, null, true);
+              say(L("RELATIONSHIPS_AND_I_ASKED_NOT_TO_KEEP", { FIRST: other.first, HE: p.he }));
+              return notice(L("RELATIONSHIPS_AND_HER_CHOICE"), L("RELATIONSHIPS_AND_DECIDED_TO_KEEP_THE_BABY", { FIRST: other.first }), null, true);
             }
-            say("We decided not to keep the baby.");
+            say(L("RELATIONSHIPS_AND_WE_DECIDED_NOT_TO_KEEP"));
           },
         ],
       ],
@@ -3554,34 +3583,34 @@ function pregnancyCard(other, options = {}) {
     const partnerPronouns = pronounsOf(partner);
     const partnerTitle = loverTitle(partner).toLowerCase();
     const resemblance = rint(5, 100); // how much the baby looks like the fling: the more, the likelier it's noticed
-    say(`I found out I'm pregnant, but it's not my ${partnerTitle}'s baby.`);
+    say(L("RELATIONSHIPS_AND_I_FOUND_OUT_I_M", { PARTNER_TITLE: partnerTitle }));
     return jCard({
-      tag: "Fertility",
+      tag: FL_I18N.L("RELATIONSHIPS_AND_FERTILITY"),
       iconSrc: ICON_PREGNANT,
-      title: "Pregnancy",
+      title: FL_I18N.L("RELATIONSHIPS_AND_PREGNANCY"),
       surprise: true,
-      bars: [["Fling's similarness", resemblance]],
-      lead: `You are pregnant...but it's not your ${partnerTitle}'s baby!<br><br>What will you do?`,
+      bars: [[L("RELATIONSHIPS_AND_FLING_S_SIMILARNESS"), resemblance]],
+      lead: `${FL_I18N.L("RELATIONSHIPS_AND_YOU_ARE_PREGNANT_BUT_IT", { PARTNER_TITLE: partnerTitle })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "Confess everything",
+          L("RELATIONSHIPS_AND_CONFESS_EVERYTHING"),
           () => {
-            say(`I confessed to my ${partnerTitle}, ${partner.first}, that the baby isn't ${partnerPronouns.his}.`);
+            say(L("RELATIONSHIPS_AND_I_CONFESSED_TO_MY_THAT", { PARTNER_TITLE: partnerTitle, FIRST: partner.first, HIS: partnerPronouns.his }));
             setTimeout(() => partnerHearsConfession(partner, other, expectBaby), 60);
           },
         ],
         [
-          "Don't keep the baby",
+          L("RELATIONSHIPS_AND_DON_T_KEEP_THE_BABY"),
           () => {
-            say("I decided not to keep the baby.");
+            say(L("RELATIONSHIPS_AND_I_DECIDED_NOT_TO_KEEP"));
           },
         ],
         [
-          `${partnerPronouns.He}'ll never find out`,
+          L("RELATIONSHIPS_AND_LL_NEVER_FIND_OUT", { HE: partnerPronouns.He }),
           () => {
             // the partner may find out when the baby is born (see "Every year")
             expectBaby(true, partnerTitle, { secretFrom: partner.first, sim: resemblance });
-            say(`I decided to keep the baby and never tell my ${partnerTitle}.`);
+            say(L("RELATIONSHIPS_AND_I_DECIDED_TO_KEEP_THE", { PARTNER_TITLE: partnerTitle }));
           },
         ],
       ],
@@ -3591,31 +3620,31 @@ function pregnancyCard(other, options = {}) {
   // a female player is pregnant: no partner to hide it from
   say(
     options.partner
-      ? `I found out I'm pregnant with my ${loverTitle(other).toLowerCase()}, ${other.first}'s baby!`
-      : `I found out I'm pregnant with ${other.first}'s baby!`,
+      ? L("RELATIONSHIPS_AND_I_FOUND_OUT_I_M_2", { TO_LOWER_CASE: loverTitle(other).toLowerCase(), FIRST: other.first })
+      : L("RELATIONSHIPS_AND_I_FOUND_OUT_I_M_3", { FIRST: other.first }),
   );
   jCard({
-    tag: "Fertility",
+    tag: FL_I18N.L("RELATIONSHIPS_AND_FERTILITY"),
     iconSrc: ICON_PREGNANT,
-    title: "Pregnancy",
+    title: FL_I18N.L("RELATIONSHIPS_AND_PREGNANCY"),
     surprise: true,
     lead: options.partner
-      ? `You are pregnant with your ${loverTitle(other).toLowerCase()}, ${other.first}'s baby!<br><br>What will you do?`
-      : `You are pregnant with ${other.first}'s baby!<br><br>What will you do?`,
+      ? `${FL_I18N.L("RELATIONSHIPS_AND_YOU_ARE_PREGNANT_WITH_YOUR", { TO_LOWER_CASE: loverTitle(other).toLowerCase(), FIRST: other.first })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`
+      : `${FL_I18N.L("RELATIONSHIPS_AND_YOU_ARE_PREGNANT_WITH_S", { FIRST: other.first })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
       [
-        "Keep the baby",
+        L("RELATIONSHIPS_AND_KEEP_THE_BABY"),
         () => {
           expectBaby(true, options.partner ? loverTitle(other).toLowerCase() : "fling");
-          say("I decided to keep the baby.");
+          say(L("RELATIONSHIPS_AND_I_DECIDED_TO_KEEP_THE_2"));
         },
       ],
-      ["Don't keep the baby", () => say("I decided not to keep the baby.")],
+      [L("RELATIONSHIPS_AND_DON_T_KEEP_THE_BABY"), () => say(L("RELATIONSHIPS_AND_I_DECIDED_NOT_TO_KEEP"))],
       [
-        "Put it up for adoption",
+        L("RELATIONSHIPS_AND_PUT_IT_UP_FOR_ADOPTION"),
         () => {
           expectBaby(false, "fling", { adopt: true });
-          say("I decided to put the baby up for adoption.");
+          say(L("RELATIONSHIPS_AND_I_DECIDED_TO_PUT_THE"));
         },
       ],
     ],
@@ -3638,24 +3667,24 @@ function partnerHearsConfession(partner, fling, expectBaby) {
       tag: loverTitle(partner),
       person: cardPerson(partner, "angry"),
       iconSrc: ICON_ANGRY,
-      title: "Argument",
+      title: FL_I18N.L("FIGHT_EVENTS_ARGUMENT"),
       surprise: true,
-      lead: `Your ${title}, ${partner.first}, is arguing with you because you cheated on ${p.him}.<br><br>${p.He} says that ${p.he} still loves you and wants to raise the baby as ${p.his} own.`,
+      lead: `${FL_I18N.L("RELATIONSHIPS_AND_YOUR_IS_ARGUING_WITH_YOU", { TITLE: title, FIRST: partner.first, HIM: p.him })}<br><br>${FL_I18N.L("RELATIONSHIPS_AND_SAYS_THAT_STILL_LOVES_YOU", { HE: p.He, HE_2: p.he, HIS: p.his })}`,
       choices: [
-        ["Don't keep the baby", () => say("I decided not to keep the baby.")],
+        [L("RELATIONSHIPS_AND_DON_T_KEEP_THE_BABY"), () => say(L("RELATIONSHIPS_AND_I_DECIDED_NOT_TO_KEEP"))],
         [
-          `Thank ${p.him}`,
+          FL_I18N.L("RELATIONSHIPS_AND_THANK", { HIM: p.him }),
           () => {
             expectBaby(true, title, { other: { first: partner.first, last: partner.last, g: partner.g, look: partner.look } });
             partner.rel = rint(5, 15);
-            say(`My ${title}, ${partner.first}, agreed to raise the baby as ${p.his} own.`);
+            say(L("RELATIONSHIPS_AND_MY_AGREED_TO_RAISE_THE", { TITLE: title, FIRST: partner.first, HIS: p.his }));
           },
         ],
       ],
     });
   }
 
-  splitUp(partner, `${p.He} can't forgive you for cheating.`);
+  splitUp(partner, L("RELATIONSHIPS_AND_CAN_T_FORGIVE_YOU_FOR", { HE: p.He }));
   expectBaby(true, "fling", { other: { first: fling.first, last: fling.last, g: fling.g, look: fling.look } });
 }
 
@@ -3671,39 +3700,39 @@ function caughtCheating(lover, withWho) {
   lover.rel = 0;
   lover.discoveredCheating = true;
   lover.unresolvedArgument = true;
-  say(`My ${title}, ${lover.first}, found out I cheated on ${p.him}.`);
+  say(L("RELATIONSHIPS_AND_MY_FOUND_OUT_I_CHEATED", { TITLE: title, FIRST: lover.first, HIM: p.him }));
 
   jCard({
     tag: loverTitle(lover),
     person: cardPerson(lover, "angry"),
     iconSrc: ICON_ANGRY,
-    title: "Argument",
+    title: FL_I18N.L("FIGHT_EVENTS_ARGUMENT"),
     surprise: true,
-    lead: `Your ${title}, ${lover.first}, found out you cheated on ${p.him}${withWho ? ` with ${withWho.first}` : ""}!<br><br>What will you do?`,
+    lead: `${FL_I18N.L("RELATIONSHIPS_AND_YOUR_FOUND_OUT_YOU_CHEATED", { TITLE: title, FIRST: lover.first, HIM: p.him, VALUE: withWho ? ` with ${withWho.first}` : "" })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
       [
-        "Apologize",
+        FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"),
         () => {
-          say(`I apologized to my ${title}, ${lover.first}, for cheating.`);
-          notice("Not enough", `${lover.first} said sorry isn't going to fix this.`, null, true);
+          say(L("RELATIONSHIPS_AND_I_APOLOGIZED_TO_MY_FOR", { TITLE: title, FIRST: lover.first }));
+          notice(L("JOBS_AND_NOT_ENOUGH"), L("RELATIONSHIPS_AND_SAID_SORRY_ISN_T_GOING", { FIRST: lover.first }), null, true);
         },
       ],
       [
-        "Deny it",
+        L("MILEV_RANGERS_DENY_IT"),
         () => {
-          say(`I denied cheating on my ${title}, ${lover.first}.`);
-          notice("Liar", `${lover.first} doesn't believe a word you say.`, null, true);
+          say(L("RELATIONSHIPS_AND_I_DENIED_CHEATING_ON_MY", { TITLE: title, FIRST: lover.first }));
+          notice(FL_I18N.L("RELATIONSHIPS_AND_LIAR"), L("RELATIONSHIPS_AND_DOESN_T_BELIEVE_A_WORD", { FIRST: lover.first }), null, true);
         },
       ],
       [
-        `Blame ${p.him}`,
+        FL_I18N.L("RELATIONSHIPS_AND_BLAME", { HIM: p.him }),
         () => {
-          say(`I blamed my ${title}, ${lover.first}, for my cheating.`);
-          notice("Wow", `${lover.first} can't believe you'd blame ${p.him} for this.`, null, true);
+          say(L("RELATIONSHIPS_AND_I_BLAMED_MY_FOR_MY", { TITLE: title, FIRST: lover.first }));
+          notice(FL_I18N.L("RELATIONSHIPS_AND_WOW"), L("RELATIONSHIPS_AND_CAN_T_BELIEVE_YOU_D", { FIRST: lover.first, HIM: p.him }), null, true);
         },
       ],
       [
-        lover.married ? "Ask for a divorce" : `Break up with ${p.him}`,
+        lover.married ? L("RELATIONSHIPS_AND_ASK_FOR_A_DIVORCE") : L("RELATIONSHIPS_AND_BREAK_UP_WITH_2", { HIM: p.him }),
         () => (lover.married ? divorceSpouse(lover) : splitUp(lover, null, true)),
       ],
     ],
@@ -3718,16 +3747,16 @@ function caughtCheating(lover, withWho) {
 function miscarriageCard(baby) {
   const iWasPregnant = "f" === BIO();
   const otherName = baby.other.first;
-  say(iWasPregnant ? "I suffered a miscarriage and lost the baby." : `My ${baby.role || "partner"}, ${otherName}, suffered a miscarriage.`);
+  say(iWasPregnant ? L("RELATIONSHIPS_AND_I_SUFFERED_A_MISCARRIAGE_AND") : L("RELATIONSHIPS_AND_MY_SUFFERED_A_MISCARRIAGE", { ROLE: baby.role || "partner", OTHER_NAME: otherName }));
   fx({ Happiness: -rint(10, 20) }, "");
   jCard({
-    tag: "Baby",
+    tag: FL_I18N.L("KID_EVENTS_BABY"),
     iconSrc: "love2/miscarriage.png",
-    title: "Miscarriage",
+    title: FL_I18N.L("RELATIONSHIPS_AND_MISCARRIAGE"),
     ok: () => {},
     lead: iWasPregnant
-      ? "You suffered a first-trimester miscarriage and lost the baby!"
-      : `Your ${baby.role || "partner"}, ${otherName}, suffered a first-trimester miscarriage and lost the baby!`,
+      ? L("RELATIONSHIPS_AND_YOU_SUFFERED_A_FIRST_TRIMESTER")
+      : L("RELATIONSHIPS_AND_YOUR_SUFFERED_A_FIRST_TRIMESTER", { ROLE: baby.role || "partner", OTHER_NAME: otherName }),
   });
 }
 
@@ -3781,19 +3810,24 @@ function babyCard(baby) {
   if (skin) look.skin = skin;
 
   const whoGaveBirth = baby.surrogate
-    ? `Your surrogate, ${baby.surrogate.first}, just gave birth to your baby ${girlBoy}!`
+    ? L("RELATIONSHIPS_AND_YOUR_SURROGATE_JUST_GAVE_BIRTH", { FIRST: baby.surrogate.first, GIRL_BOY: girlBoy })
     : iGaveBirth
-      ? `You just gave birth to a baby ${girlBoy}!`
-      : `Your ${baby.role || "fling"}, ${baby.other.first}, just gave birth to a baby ${girlBoy}!`;
+      ? L("RELATIONSHIPS_AND_YOU_JUST_GAVE_BIRTH_TO", { GIRL_BOY: girlBoy })
+      : L("RELATIONSHIPS_AND_YOUR_JUST_GAVE_BIRTH_TO", { ROLE: baby.role || "fling", FIRST: baby.other.first, GIRL_BOY: girlBoy });
 
   ev.classList.remove("death18");
   ev.innerHTML =
-    `<div class="jcw"><div class="ev-tag" style="margin-top:12px"><i class="bav"></i><span class="who"></span><span class="kind">Baby</span></div>\n` +
-    `<h4><img src="night/${"f" === gender ? "girl" : "boy"}.png" alt=""><span>Baby ${"f" === gender ? "Girl" : "Boy"}</span></h4>\n` +
-    `<div class="lead">${whoGaveBirth}<br><br>What will you name ${herHim}?</div>\n` +
-    `<label class="hr-lab">Name:</label><input class="pet-name-in" id="bbName" maxlength="20" value="${uname(gender)}"><div class="bb-rand" id="bbRand">Pick Random</div>\n` +
-    `<label class="hr-lab" style="margin-top:14px">Last Name:</label><div class="hr-sel"><select id="bbLast">${lastNameChoices.map((name) => `<option>${name}</option>`).join("")}</select></div>\n` +
-    `<button class="jm-apply ev-btn" id="bbGo">Select name</button></div>`;
+    `<div class="jcw"><div class="ev-tag" style="margin-top:12px"><i class="bav"></i><span class="who"></span><span class="kind">${FL_I18N.L("KID_EVENTS_BABY")}</span></div>
+` +
+    `<h4><img src="night/${"f" === gender ? "girl" : "boy"}.png" alt=""><span>${FL_I18N.L("RELATIONSHIPS_AND_BABY", { VALUE: "f" === gender ? FL_I18N.L("RELATIONSHIPS_AND_GIRL") : FL_I18N.L("RELATIONSHIPS_AND_BOY") })}</span></h4>
+` +
+    `<div class="lead">${whoGaveBirth}<br><br>${FL_I18N.L("RELATIONSHIPS_AND_WHAT_WILL_YOU_NAME", { HER_HIM: herHim })}</div>
+` +
+    `<label class="hr-lab">${FL_I18N.L("RELATIONSHIPS_AND_NAME")}</label><input class="pet-name-in" id="bbName" maxlength="20" value="${uname(gender)}"><div class="bb-rand" id="bbRand">${FL_I18N.L("RELATIONSHIPS_AND_PICK_RANDOM")}</div>
+` +
+    `<label class="hr-lab" style="margin-top:14px">${FL_I18N.L("RELATIONSHIPS_AND_LAST_NAME")}</label><div class="hr-sel"><select id="bbLast">${lastNameChoices.map((name) => `<option>${name}</option>`).join("")}</select></div>
+` +
+    `<button class="jm-apply ev-btn" id="bbGo">${FL_I18N.L("RELATIONSHIPS_AND_SELECT_NAME")}</button></div>`;
   ev.querySelector(".bav").replaceWith(npcFace(look, gender, 0, "happy", "ev-av"));
 
   document.getElementById("bbRand").onclick = () => {
@@ -3824,7 +3858,7 @@ function babyCard(baby) {
     state.family.push(child);
     play("baby");
     const motherFather = "f" === PG() ? "mother" : "father";
-    say(`I became the ${motherFather} of a baby ${girlBoy} named ${first} ${last}.`);
+    say(L("RELATIONSHIPS_AND_I_BECAME_THE_OF_A", { MOTHER_FATHER: motherFather, GIRL_BOY: girlBoy, FIRST: first, LAST: last }));
 
     // a royal who has a child outside marriage gets criticized
     const royal = state.royal;
@@ -3835,16 +3869,16 @@ function babyCard(baby) {
         : () =>
             queuePopup(() =>
               royalOutrage(
-                `The public is criticizing you for having a child, ${first}, outside of marriage${state.spouse && state.spouse.dead ? " so soon after the death of your spouse" : ""}.`,
+                L("RELATIONSHIPS_AND_THE_PUBLIC_IS_CRITICIZING_YOU", { FIRST: first, VALUE: state.spouse && state.spouse.dead ? FL_I18N.L("RELATIONSHIPS_AND_SO_SOON_AFTER_THE_DEATH") : "" }),
                 "baby",
               ),
             );
     notice(
       `${first} ${last}`,
-      `You are the ${motherFather} of a baby ${girlBoy} named ${first} ${last}.`,
+      L("RELATIONSHIPS_AND_YOU_ARE_THE_OF_A", { MOTHER_FATHER: motherFather, GIRL_BOY: girlBoy, FIRST: first, LAST: last }),
       afterNotice,
       true,
-      `<div class="ev-bars nb"><b>Smarts</b><i><u style="width:${child.smarts}%;background:${barCol(child.smarts)}"></u></i><b>Looks</b><i><u style="width:${child.looks}%;background:${barCol(child.looks)}"></u></i></div>`,
+      `<div class="ev-bars nb"><b>${FL_I18N.L("LIFE_EVENTS_SMARTS")}</b><i><u style="width:${child.smarts}%;background:${barCol(child.smarts)}"></u></i><b>${FL_I18N.L("LIFE_EVENTS_LOOKS")}</b><i><u style="width:${child.looks}%;background:${barCol(child.looks)}"></u></i></div>`,
     );
   };
   evWrap.classList.add("open");
@@ -3855,26 +3889,26 @@ function deliverBaby(baby) {
   if (baby.adopt) {
     return say(
       "f" === BIO()
-        ? "I gave birth and put the baby up for adoption."
-        : `My ${baby.role}, ${baby.other.first}, gave birth, and we put the baby up for adoption.`,
+        ? L("RELATIONSHIPS_AND_I_GAVE_BIRTH_AND_PUT")
+        : L("RELATIONSHIPS_AND_MY_GAVE_BIRTH_AND_WE", { ROLE: baby.role, FIRST: baby.other.first }),
     );
   }
   if (baby.surrogate && chance(0.15)) {
     // the surrogate runs off with the baby
     return queuePopup(() => {
       const surrogate = baby.surrogate;
-      say(`My surrogate, ${surrogate.first} ${surrogate.last}, gave birth and ran off with my baby!`);
+      say(L("RELATIONSHIPS_AND_MY_SURROGATE_GAVE_BIRTH_AND", { FIRST: surrogate.first, LAST: surrogate.last }));
       fx({ Happiness: -rint(15, 25) }, "");
       addSuit({
         name: `${surrogate.first} ${surrogate.last}`,
-        who: "Surrogate",
-        reason: "running off with your baby",
+        who: FL_I18N.L("RELATIONSHIPS_AND_SURROGATE"),
+        reason: L("RELATIONSHIPS_AND_RUNNING_OFF_WITH_YOUR_BABY"),
         strength: 0.62,
         scale: localPrice(1e3 * rint(100, 400)),
       });
       notice(
-        "Gone!",
-        `Your surrogate, ${surrogate.first} ${surrogate.last}, gave birth and ran off with your baby!<br><br>Nobody knows where she went.`,
+        L("RELATIONSHIPS_AND_GONE"),
+        `${FL_I18N.L("RELATIONSHIPS_AND_YOUR_SURROGATE_GAVE_BIRTH_AND", { FIRST: surrogate.first, LAST: surrogate.last })}<br><br>${FL_I18N.L("RELATIONSHIPS_AND_NOBODY_KNOWS_WHERE_SHE_WENT")}`,
         null,
         true,
       );
@@ -3884,7 +3918,7 @@ function deliverBaby(baby) {
     if (chance(0.08)) return queuePopup(() => miscarriageCard(baby));
     return queuePopup(() => babyCard(baby));
   }
-  say(`My fling, ${baby.other.first}, told me ${"f" === baby.other.g ? "she" : "he"} was pregnant, but decided not to keep the baby.`);
+  say(L("RELATIONSHIPS_AND_MY_FLING_TOLD_ME_WAS", { FIRST: baby.other.first, VALUE: "f" === baby.other.g ? "she" : "he" }));
 }
 
 // =====================================================================================================
@@ -3893,7 +3927,7 @@ function deliverBaby(baby) {
 
 /** Relationships > Exes. Used by other files. */
 function openExes() {
-  sTitle.textContent = "EXES";
+  sTitle.textContent = FL_I18N.L("RELATIONSHIPS_AND_EXES_2");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openRelationships;
@@ -3923,16 +3957,17 @@ function celebProfile(celeb, relationshipTitle) {
   const yearsTogether = state.age - (info.since ?? state.age);
   const close = loveCard(
     celeb,
-    `<h4><img src="love/date.png"><span>Profile</span></h4>\n` +
+    `<h4><img src="love/date.png"><span>${FL_I18N.L("WAR_AND_PROFILE")}</span></h4>
+` +
       loveRows([
-        ["Relationship", relationshipTitle],
-        ["Age", loverAge(celeb)],
-        ["Years Together", yearsTogether < 1 ? "&lt;1" : yearsTogether],
-        ["Net Worth", fmtWorth(celeb.money)],
-        ["Occupation", celeb.job],
+        [FL_I18N.L("WAR_AND_RELATIONSHIP"), relationshipTitle],
+        [FL_I18N.L("GAME_HTML_AGE"), loverAge(celeb)],
+        [L("RELATIONSHIPS_AND_YEARS_TOGETHER"), yearsTogether < 1 ? "&lt;1" : yearsTogether],
+        [L("RELATIONSHIPS_AND_NET_WORTH_2"), fmtWorth(celeb.money)],
+        [FL_I18N.L("GAME_HTML_OCCUPATION"), celeb.job],
         [info.genreLabel, info.genre],
       ]) +
-      `\n<div class="ev-bars">${loveBar("Relationship", celeb.rel)}${loveBar("Looks", celeb.looks)}${loveBar("Smarts", celeb.smarts)}${loveBar("Craziness", celeb.crazy, "o")}${fameBar(info.fame)}</div>`,
+      `\n<div class="ev-bars">${loveBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), celeb.rel)}${loveBar(FL_I18N.L("LIFE_EVENTS_LOOKS"), celeb.looks)}${loveBar(FL_I18N.L("LIFE_EVENTS_SMARTS"), celeb.smarts)}${loveBar(FL_I18N.L("RELATIONSHIPS_AND_CRAZINESS"), celeb.crazy, "o")}${fameBar(info.fame)}</div>`,
   );
   ev.querySelector(".ev-tag .kind").textContent = "";
   return close;
@@ -3988,7 +4023,7 @@ function marriageNagCard(lover) {
           fill(text),
           null,
           true,
-          `<div class="ev-bars nb"><b>Relationship</b><i><u style="width:${Math.max(1, lover.rel)}%;background:${barCol(lover.rel)}"></u></i></div>`,
+          `<div class="ev-bars nb"><b>${FL_I18N.L("WAR_AND_RELATIONSHIP")}</b><i><u style="width:${Math.max(1, lover.rel)}%;background:${barCol(lover.rel)}"></u></i></div>`,
         ),
       60,
     );
@@ -4003,13 +4038,13 @@ function marriageNagCard(lover) {
     tag: loverTitle(lover),
     person: cardPerson(lover, annoyance ? "angry" : "happy"),
     iconSrc: engaged ? ICON_WEDDING : ICON_RING,
-    title: engaged ? "When's the Wedding?" : "Marry Me?",
+    title: engaged ? L("RELATIONSHIPS_AND_WHEN_S_THE_WEDDING") : L("RELATIONSHIPS_AND_MARRY_ME"),
     surprise: true,
-    lead: `${fill(line)}<br><br>What will you do?`,
-    bars: [["Relationship", lover.rel]],
+    lead: `${fill(line)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+    bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), lover.rel]],
     choices: [
       [
-        engaged ? "Plan the wedding" : `Propose to ${p.him}`,
+        engaged ? L("RELATIONSHIPS_AND_PLAN_THE_WEDDING") : L("RELATIONSHIPS_AND_PROPOSE_TO", { HIM: p.him }),
         () => {
           lover.nags = 0;
           lover.rel = clamp(lover.rel + rint(2, 5));
@@ -4017,29 +4052,29 @@ function marriageNagCard(lover) {
         },
       ],
       [
-        "Soon, I promise",
+        L("RELATIONSHIPS_AND_SOON_I_PROMISE"),
         () => {
           lover.rel = clamp(lover.rel - rint(0, 2 + 3 * annoyance));
-          say(`My ${title}, ${lover.first}, asked about getting married. I promised it'd be soon.`);
-          reactionNotice("Soon", pickR(NAG_REPLIES_SOON));
+          say(L("RELATIONSHIPS_AND_MY_ASKED_ABOUT_GETTING_MARRIED", { TITLE: title, FIRST: lover.first }));
+          reactionNotice(FL_I18N.L("RELATIONSHIPS_AND_SOON"), pickR(NAG_REPLIES_SOON));
         },
       ],
       [
-        "I'm not ready",
+        L("RELATIONSHIPS_AND_I_M_NOT_READY"),
         () => {
           lover.rel = clamp(lover.rel - rint(4, 8) - 4 * annoyance);
           lover.nags++;
           if (2 === annoyance && chance(0.25 + (100 - lover.rel) / 300)) {
-            return theyLeave(rint(10, 18), `${lover.first} left me because I wouldn't marry ${p.him}.`, "Ultimatum", () =>
-              `${lover.first} said ${p.he} won't wait any longer. ${p.He} broke up with you.`,
+            return theyLeave(rint(10, 18), L("RELATIONSHIPS_AND_LEFT_ME_BECAUSE_I_WOULDN", { FIRST: lover.first, HIM: p.him }), FL_I18N.L("RELATIONSHIPS_AND_ULTIMATUM"), () =>
+              L("RELATIONSHIPS_AND_SAID_WON_T_WAIT_ANY", { FIRST: lover.first, HE: p.he, HE_2: p.He }),
             );
           }
-          say(`My ${title}, ${lover.first}, wanted to get married. I said I'm not ready.`);
-          reactionNotice("Not ready", pickR(NAG_REPLIES_NOT_READY));
+          say(L("RELATIONSHIPS_AND_MY_WANTED_TO_GET_MARRIED", { TITLE: title, FIRST: lover.first }));
+          reactionNotice(L("RELATIONSHIPS_AND_NOT_READY"), pickR(NAG_REPLIES_NOT_READY));
         },
       ],
       [
-        engaged ? "Call off the engagement" : "I never want to get married",
+        engaged ? L("RELATIONSHIPS_AND_CALL_OFF_THE_ENGAGEMENT") : L("RELATIONSHIPS_AND_I_NEVER_WANT_TO_GET"),
         () => {
           lover.rel = clamp(lover.rel - rint(15, 30));
           if (engaged) {
@@ -4047,12 +4082,12 @@ function marriageNagCard(lover) {
             lover.engagedAt = null;
           }
           if (lover.rel < 25 || chance(0.4)) {
-            return theyLeave(rint(8, 15), `I told ${lover.first} I never want to get married. ${p.He} left me.`, "Over", () =>
-              `${fill(pickR(NAG_REPLIES_NEVER))}<br><br>${lover.first} broke up with you.`,
+            return theyLeave(rint(8, 15), L("RELATIONSHIPS_AND_I_TOLD_I_NEVER_WANT", { FIRST: lover.first, HE: p.He }), FL_I18N.L("RELATIONSHIPS_AND_OVER"), () =>
+              `${fill(pickR(NAG_REPLIES_NEVER))}<br><br>${FL_I18N.L("RELATIONSHIPS_AND_BROKE_UP_WITH_YOU_2", { FIRST: lover.first })}`,
             );
           }
-          say(`I told ${lover.first} I never want to get married.`);
-          reactionNotice("Honesty hurts", pickR(NAG_REPLIES_NEVER));
+          say(L("RELATIONSHIPS_AND_I_TOLD_I_NEVER_WANT_2", { FIRST: lover.first }));
+          reactionNotice(L("RELATIONSHIPS_AND_HONESTY_HURTS"), pickR(NAG_REPLIES_NEVER));
         },
       ],
     ],
@@ -4067,10 +4102,10 @@ function marriageNagCard(lover) {
 /** Why your partner is breaking up with you (shown in the breakup event). */
 function breakupReason(lover) {
   const SheHe = sheOf(lover);
-  if (state.prison) return `${SheHe} says ${"f" === lover.g ? "she" : "he"} can't wait around for someone in prison.`;
-  if (lover.discoveredCheating) return `${SheHe} can't get over you cheating.`;
-  if ((lover.neglectYears || 0) >= 2) return `${SheHe} says it's because you never spend time together anymore.`;
-  return `${SheHe} says ${pickR(BREAKUP_EXCUSES(lover))}.`;
+  if (state.prison) return L("RELATIONSHIPS_AND_SAYS_CAN_T_WAIT_AROUND", { SHE_HE: SheHe, VALUE: "f" === lover.g ? "she" : "he" });
+  if (lover.discoveredCheating) return L("RELATIONSHIPS_AND_CAN_T_GET_OVER_YOU", { SHE_HE: SheHe });
+  if ((lover.neglectYears || 0) >= 2) return L("RELATIONSHIPS_AND_SAYS_IT_S_BECAUSE_YOU", { SHE_HE: SheHe });
+  return FL_I18N.L("RELATIONSHIPS_AND_SAYS", { SHE_HE: SheHe, PICK_R: pickR(BREAKUP_EXCUSES(lover)) });
 }
 
 /**
@@ -4100,7 +4135,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     const age = loverAge(lover);
     if (state.age < 18 != age < 18 && Math.abs(age - state.age) > 2) {
       toEx(lover);
-      say(`${lover.first} ${lover.last} and I broke up.`);
+      say(L("RELATIONSHIPS_AND_AND_I_BROKE_UP", { FIRST: lover.first, LAST: lover.last }));
     }
   }
 });
@@ -4124,12 +4159,12 @@ document.getElementById("ageBtn").addEventListener("click", () => {
   state.socialite = true;
   renderStats();
   const mostFamous = celebs.find((celeb) => celeb.celebDate.fame === topFame);
-  say(`I became a famous socialite thanks to my relationship with ${mostFamous.first} ${mostFamous.last}.`);
+  say(L("RELATIONSHIPS_AND_I_BECAME_A_FAMOUS_SOCIALITE", { FIRST: mostFamous.first, LAST: mostFamous.last }));
   setTimeout(
     () =>
       notice(
-        "Famous Socialite",
-        `Being seen with ${mostFamous.first} ${mostFamous.last} has made you famous! You're now a famous socialite.`,
+        L("RELATIONSHIPS_AND_FAMOUS_SOCIALITE"),
+        L("RELATIONSHIPS_AND_BEING_SEEN_WITH_HAS_MADE", { FIRST: mostFamous.first, LAST: mostFamous.last }),
       ),
     600,
   );
@@ -4226,33 +4261,33 @@ function askSpouseAboutHouse(house, buy) {
     queuePopup(() => {
       spouse.rel = clamp(spouse.rel - rint(12, 25));
       spouse.unresolvedArgument = true;
-      say(`My ${title}, ${spouse.first}, screamed at me for buying a house without ${p.his} blessing.`);
+      say(L("RELATIONSHIPS_AND_MY_SCREAMED_AT_ME_FOR", { TITLE: title, FIRST: spouse.first, HIS: p.his }));
       jCard({
         tag: loverTitle(spouse),
         person: cardPerson(spouse, "angry"),
         iconSrc: ICON_ANGRY,
-        title: "Furious",
+        title: FL_I18N.L("RELATIONSHIPS_AND_FURIOUS"),
         surprise: true,
-        lead: `Your ${title}, ${spouse.first}, is screaming at you for buying the ${houseName} at ${house.addr} without asking ${p.him} first!<br><br>What will you do?`,
+        lead: `${FL_I18N.L("RELATIONSHIPS_AND_YOUR_IS_SCREAMING_AT_YOU", { TITLE: title, FIRST: spouse.first, HOUSE_NAME: houseName, ADDR: house.addr, HIM: p.him })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Apologize",
+            FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"),
             () => {
               if (chance(0.5)) {
                 spouse.rel = clamp(spouse.rel + rint(2, 6));
                 spouse.unresolvedArgument = false;
               }
-              say(`I apologized to ${spouse.first}.`);
+              say(L("RELATIONSHIPS_AND_I_APOLOGIZED_TO", { FIRST: spouse.first }));
             },
           ],
           [
-            "Scream back",
+            L("FIGHT_EVENTS_SCREAM_BACK"),
             () => {
               spouse.rel = clamp(spouse.rel - rint(4, 10));
-              say(`I screamed back at ${spouse.first}.`);
+              say(L("RELATIONSHIPS_AND_I_SCREAMED_BACK_AT", { FIRST: spouse.first }));
             },
           ],
-          ["Walk away", () => say(`I walked away from ${spouse.first}.`)],
+          [L("MILEV_GREENBERETS_WALK_AWAY"), () => say(L("RELATIONSHIPS_AND_I_WALKED_AWAY_FROM", { FIRST: spouse.first }))],
         ],
       });
     });
@@ -4261,12 +4296,12 @@ function askSpouseAboutHouse(house, buy) {
     tag: loverTitle(spouse),
     person: cardPerson(spouse),
     iconSrc: `houses/${house.sprite}.png`,
-    title: "New Home",
+    title: L("RELATIONSHIPS_AND_NEW_HOME"),
     close: true,
-    lead: `You're about to buy the ${house.br}br/${house.ba}ba ${houseName} at ${house.addr} for ${usd(house.price)}.<br><br>What will you do?`,
+    lead: `${FL_I18N.L("RELATIONSHIPS_AND_YOU_RE_ABOUT_TO_BUY", { BR: house.br, BA: house.ba, HOUSE_NAME: houseName, ADDR: house.addr, USD: usd(house.price) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
       [
-        `Ask if your ${title} wants the house`,
+        L("RELATIONSHIPS_AND_ASK_IF_YOUR_WANTS_THE", { TITLE: title }),
         () =>
           setTimeout(() => {
             // they like it less if it's run down or haunted
@@ -4276,18 +4311,18 @@ function askSpouseAboutHouse(house, buy) {
                 Math.min(0.9, 0.3 + spouse.rel / 180 - (house.cond < 40 ? 0.15 : 0) - (/haunted/i.test(house.name) ? 0.25 : 0)),
               ),
             );
-            say(`I asked ${spouse.first} if ${p.he} wanted the ${houseName}.`);
+            say(L("RELATIONSHIPS_AND_I_ASKED_IF_WANTED_THE", { FIRST: spouse.first, HE: p.he, HOUSE_NAME: houseName }));
             if (likesIt) {
               return jCard({
                 tag: loverTitle(spouse),
                 person: cardPerson(spouse, "happy"),
                 iconSrc: `houses/${house.sprite}.png`,
-                title: "Dream Home",
+                title: L("RELATIONSHIPS_AND_DREAM_HOME"),
                 close: true,
-                lead: `Your ${title}, ${spouse.first}, loves the ${houseName}!`,
+                lead: L("RELATIONSHIPS_AND_YOUR_LOVES_THE", { TITLE: title, FIRST: spouse.first, HOUSE_NAME: houseName }),
                 choices: [
                   [
-                    "Buy it",
+                    L("MILEV_GREENBERETS_BUY_IT"),
                     () => {
                       spouse.rel = clamp(spouse.rel + rint(2, 5));
                       buy();
@@ -4300,17 +4335,17 @@ function askSpouseAboutHouse(house, buy) {
               tag: loverTitle(spouse),
               person: cardPerson(spouse, "sad"),
               iconSrc: `houses/${house.sprite}.png`,
-              title: "Not for Us",
+              title: L("RELATIONSHIPS_AND_NOT_FOR_US"),
               close: true,
-              lead: `Your ${title}, ${spouse.first}, doesn't want to live in the ${houseName}.<br><br>What will you do?`,
+              lead: `${FL_I18N.L("RELATIONSHIPS_AND_YOUR_DOESN_T_WANT_TO", { TITLE: title, FIRST: spouse.first, HOUSE_NAME: houseName })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
               choices: [
-                [`Respect ${p.his} wishes`, () => say(`I didn't buy the ${houseName} because ${spouse.first} didn't want it.`)],
-                ["Buy it anyway", () => buy(furious)],
+                [L("RELATIONSHIPS_AND_RESPECT_WISHES", { HIS: p.his }), () => say(L("RELATIONSHIPS_AND_I_DIDN_T_BUY_THE", { HOUSE_NAME: houseName, FIRST: spouse.first }))],
+                [L("RELATIONSHIPS_AND_BUY_IT_ANYWAY"), () => buy(furious)],
               ],
             });
           }, 50),
       ],
-      [`Don't ask ${p.him}`, () => buy(furious)],
+      [L("RELATIONSHIPS_AND_DON_T_ASK", { HIM: p.him }), () => buy(furious)],
     ],
   });
 }

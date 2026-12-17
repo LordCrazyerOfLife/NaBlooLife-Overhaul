@@ -165,8 +165,8 @@
     C = [
       {
         k: "homejet",
-        n: "HomeJet 100",
-        type: "Inkjet Printer",
+        n: FL_I18N.L("COUNTERFEIT_HOMEJET_100"),
+        type: FL_I18N.L("COUNTERFEIT_INKJET_PRINTER"),
         shop: "office",
         ink: "cart",
         cost: 150,
@@ -174,12 +174,12 @@
         cap: 40,
         max: 100,
         spr: l("#f2f4f7", "#c5ccd6", "#9aa5b4"),
-        d: "A bargain-bin home printer. Streaky, slow and the ink smears if you look at it wrong.",
+        d: FL_I18N.L("COUNTERFEIT_A_BARGAIN_BIN_HOME_PRINTER"),
       },
       {
         k: "photojet",
-        n: "PhotoJet Pro",
-        type: "Inkjet Printer",
+        n: FL_I18N.L("COUNTERFEIT_PHOTOJET_PRO"),
+        type: FL_I18N.L("COUNTERFEIT_INKJET_PRINTER"),
         shop: "office",
         ink: "cart",
         cost: 400,
@@ -187,12 +187,12 @@
         cap: 40,
         max: 200,
         spr: l("#3d4656", "#252b36", "#5b6578"),
-        d: "A photo printer with six inks. Better colors, still flat paper.",
+        d: FL_I18N.L("COUNTERFEIT_A_PHOTO_PRINTER_WITH_SIX"),
       },
       {
         k: "laserwrite",
-        n: "LaserWrite 500",
-        type: "Laser Printer",
+        n: FL_I18N.L("COUNTERFEIT_LASERWRITE_500"),
+        type: FL_I18N.L("COUNTERFEIT_LASER_PRINTER"),
         shop: "tech",
         ink: "toner",
         cost: 1800,
@@ -200,12 +200,12 @@
         cap: 60,
         max: 500,
         spr: h("#f2f4f7", "#c5ccd6", "#8e98a6"),
-        d: "An office laser printer. Toner fuses into the paper instead of bleeding.",
+        d: FL_I18N.L("COUNTERFEIT_AN_OFFICE_LASER_PRINTER_TONER"),
       },
       {
         k: "colormax",
-        n: "ColorMax 9000",
-        type: "Laser Printer",
+        n: FL_I18N.L("COUNTERFEIT_COLORMAX_9000"),
+        type: FL_I18N.L("COUNTERFEIT_LASER_PRINTER"),
         shop: "tech",
         ink: "toner",
         cost: 3500,
@@ -213,12 +213,12 @@
         cap: 60,
         max: 1e3,
         spr: h("#2f3c52", "#1d2533", "#3d6fd8"),
-        d: "A high-end color laser. Sharp fine lines, but no raised texture.",
+        d: FL_I18N.L("COUNTERFEIT_A_HIGH_END_COLOR_LASER"),
       },
       {
         k: "offused",
-        n: "Used Offset Press",
-        type: "Printing Press",
+        n: FL_I18N.L("COUNTERFEIT_USED_OFFSET_PRESS"),
+        type: FL_I18N.L("COUNTERFEIT_PRINTING_PRESS"),
         shop: "industrial",
         ink: "press",
         cost: 18e3,
@@ -226,12 +226,12 @@
         cap: 85,
         max: 3e3,
         spr: d("#8aa0b8", "#5c6f86", "#6a7b90"),
-        d: "A tired old commercial press from a closed-down print shop. Still gets the job done.",
+        d: FL_I18N.L("COUNTERFEIT_A_TIRED_OLD_COMMERCIAL_PRESS"),
       },
       {
         k: "offset",
-        n: "Offset Printing Press",
-        type: "Printing Press",
+        n: FL_I18N.L("COUNTERFEIT_OFFSET_PRINTING_PRESS"),
+        type: FL_I18N.L("COUNTERFEIT_PRINTING_PRESS"),
         shop: "industrial",
         ink: "press",
         cost: 45e3,
@@ -239,12 +239,12 @@
         cap: 85,
         max: 5e3,
         spr: d("#3d7fd6", "#235aa8", "#1f4f94"),
-        d: "A brand new commercial press. Proper colors and crisp fine lines.",
+        d: FL_I18N.L("COUNTERFEIT_A_BRAND_NEW_COMMERCIAL_PRESS"),
       },
       {
         k: "intaglio",
-        n: "Intaglio Press",
-        type: "Printing Press",
+        n: FL_I18N.L("COUNTERFEIT_INTAGLIO_PRESS"),
+        type: FL_I18N.L("COUNTERFEIT_PRINTING_PRESS"),
         shop: "black",
         ink: "press",
         cost: 35e4,
@@ -252,210 +252,210 @@
         cap: 99,
         max: 2e4,
         spr: f(),
-        d: "The kind of press a real mint uses. Raised ink you can feel with your thumb.",
+        d: FL_I18N.L("COUNTERFEIT_THE_KIND_OF_PRESS_A"),
       },
     ],
     L = [
       {
         k: "cart",
-        n: "Ink Cartridge Pack",
-        type: "Inkjet Ink",
+        n: FL_I18N.L("COUNTERFEIT_INK_CARTRIDGE_PACK"),
+        type: FL_I18N.L("COUNTERFEIT_INKJET_INK"),
         shop: "office",
         ink: "cart",
         units: 150,
         cost: 60,
         spr: p(!1),
-        d: "A black and a color cartridge. Fits inkjet printers.",
+        d: FL_I18N.L("COUNTERFEIT_A_BLACK_AND_A_COLOR"),
       },
       {
         k: "cartxl",
-        n: "XL Ink Cartridges",
-        type: "Inkjet Ink",
+        n: FL_I18N.L("COUNTERFEIT_XL_INK_CARTRIDGES"),
+        type: FL_I18N.L("COUNTERFEIT_INKJET_INK"),
         shop: "office",
         ink: "cart",
         units: 500,
         cost: 170,
         spr: p(!0),
-        d: "Extra-large cartridges that last three times as long. Fits inkjet printers.",
+        d: FL_I18N.L("COUNTERFEIT_EXTRA_LARGE_CARTRIDGES_THAT_LAST"),
       },
       {
         k: "toner",
-        n: "Color Toner Set",
-        type: "Laser Toner",
+        n: FL_I18N.L("COUNTERFEIT_COLOR_TONER_SET"),
+        type: FL_I18N.L("COUNTERFEIT_LASER_TONER"),
         shop: "tech",
         ink: "toner",
         units: 1e3,
         cost: 420,
         spr: u(!1),
-        d: "Cyan, magenta, yellow and black toner. Fits laser printers.",
+        d: FL_I18N.L("COUNTERFEIT_CYAN_MAGENTA_YELLOW_AND_BLACK"),
       },
       {
         k: "tonerhy",
-        n: "High-Yield Toner Set",
-        type: "Laser Toner",
+        n: FL_I18N.L("COUNTERFEIT_HIGH_YIELD_TONER_SET"),
+        type: FL_I18N.L("COUNTERFEIT_LASER_TONER"),
         shop: "tech",
         ink: "toner",
         units: 3e3,
         cost: 1100,
         spr: u(!0),
-        d: "High-yield toner for big runs. Fits laser printers.",
+        d: FL_I18N.L("COUNTERFEIT_HIGH_YIELD_TONER_FOR_BIG"),
       },
       {
         k: "drums",
-        n: "Press Ink Drums",
-        type: "Press Ink",
+        n: FL_I18N.L("COUNTERFEIT_PRESS_INK_DRUMS"),
+        type: FL_I18N.L("COUNTERFEIT_PRESS_INK"),
         shop: "industrial",
         ink: "press",
         units: 1e4,
         cost: 2800,
         spr: y(),
-        d: "Commercial offset ink by the drum. Fits printing presses.",
+        d: FL_I18N.L("COUNTERFEIT_COMMERCIAL_OFFSET_INK_BY_THE"),
       },
       {
         k: "copy",
-        n: "Copy Paper Box",
-        type: "Paper",
+        n: FL_I18N.L("COUNTERFEIT_COPY_PAPER_BOX"),
+        type: FL_I18N.L("MUSICIAN_PAPER"),
         shop: "office",
         paper: "copy",
         units: 2e3,
         cost: 25,
         spr: g(),
-        d: "Ten reams of plain printer paper. Feels like a receipt and fails every pen test.",
+        d: FL_I18N.L("COUNTERFEIT_TEN_REAMS_OF_PLAIN_PRINTER"),
       },
       {
         k: "resume",
-        n: "Cotton Résumé Paper",
-        type: "Paper",
+        n: FL_I18N.L("COUNTERFEIT_COTTON_RE_SUME_PAPER"),
+        type: FL_I18N.L("MUSICIAN_PAPER"),
         shop: "office",
         paper: "cotton",
         units: 200,
         cost: 90,
         spr: m(),
-        d: "Fancy cotton paper for job applications. Close to the feel of real money.",
+        d: FL_I18N.L("COUNTERFEIT_FANCY_COTTON_PAPER_FOR_JOB"),
       },
       {
         k: "cotton",
-        n: "Cotton-Linen Paper Pallet",
-        type: "Paper",
+        n: FL_I18N.L("COUNTERFEIT_COTTON_LINEN_PAPER_PALLET"),
+        type: FL_I18N.L("MUSICIAN_PAPER"),
         shop: "industrial",
         paper: "cotton",
         units: 1e3,
         cost: 350,
         spr: k(),
-        d: "The same 75/25 cotton-linen blend real money is printed on, by the pallet.",
+        d: FL_I18N.L("COUNTERFEIT_THE_SAME_75_25_COTTON"),
       },
       {
         k: "bleach",
-        n: "Bleached $1 Blanks",
-        type: "Paper",
+        n: FL_I18N.L("COUNTERFEIT_BLEACHED_1_BLANKS"),
+        type: FL_I18N.L("MUSICIAN_PAPER"),
         shop: "black",
         paper: "bleach",
         units: 500,
         cost: 650,
         spr: b(),
-        d: "Real $1 bills washed blank with bleach. Real paper, real thread, ready to reprint.",
+        d: FL_I18N.L("COUNTERFEIT_REAL_1_BILLS_WASHED_BLANK"),
       },
     ],
     M = [
       {
         k: "pen",
-        n: "Starch-Free Coating",
-        type: "Security Feature",
+        n: FL_I18N.L("COUNTERFEIT_STARCH_FREE_COATING"),
+        type: FL_I18N.L("COUNTERFEIT_SECURITY_FEATURE"),
         shop: "black",
         cost: 1500,
         q: 0,
         spr: w(),
-        d: "Detector pens react to the starch in normal paper. This coating hides it.",
+        d: FL_I18N.L("COUNTERFEIT_DETECTOR_PENS_REACT_TO_THE"),
       },
       {
         k: "uv",
-        n: "UV-Reactive Ink",
-        type: "Security Feature",
+        n: FL_I18N.L("COUNTERFEIT_UV_REACTIVE_INK"),
+        type: FL_I18N.L("COUNTERFEIT_SECURITY_FEATURE"),
         shop: "black",
         cost: 2500,
         q: 6,
         spr: $(),
-        d: "Makes the security strip glow under a UV light like the real thing.",
+        d: FL_I18N.L("COUNTERFEIT_MAKES_THE_SECURITY_STRIP_GLOW"),
       },
       {
         k: "thread",
-        n: "Security Thread Kit",
-        type: "Security Feature",
+        n: FL_I18N.L("COUNTERFEIT_SECURITY_THREAD_KIT"),
+        type: FL_I18N.L("COUNTERFEIT_SECURITY_FEATURE"),
         shop: "black",
         cost: 6e3,
         q: 8,
         spr: x(),
-        d: "Embeds a plastic strip with tiny printing inside each bill.",
+        d: FL_I18N.L("COUNTERFEIT_EMBEDS_A_PLASTIC_STRIP_WITH"),
       },
       {
         k: "mark",
-        n: "Watermark Molds",
-        type: "Security Feature",
+        n: FL_I18N.L("COUNTERFEIT_WATERMARK_MOLDS"),
+        type: FL_I18N.L("COUNTERFEIT_SECURITY_FEATURE"),
         shop: "black",
         cost: 9e3,
         q: 8,
         spr: v(),
-        d: "Presses a faint portrait into the paper that shows up against the light.",
+        d: FL_I18N.L("COUNTERFEIT_PRESSES_A_FAINT_PORTRAIT_INTO"),
       },
       {
         k: "holo",
-        n: "Holographic Foil Stamper",
-        type: "Security Feature",
+        n: FL_I18N.L("COUNTERFEIT_HOLOGRAPHIC_FOIL_STAMPER"),
+        type: FL_I18N.L("COUNTERFEIT_SECURITY_FEATURE"),
         shop: "black",
         cost: 3e4,
         q: 10,
         spr: S(),
-        d: "Adds the color-shifting ink and foil found on big bills.",
+        d: FL_I18N.L("COUNTERFEIT_ADDS_THE_COLOR_SHIFTING_INK"),
       },
     ],
     T = [
-      { k: "copy", n: "Copy paper", q: -18, d: "Feels like a receipt. Fails a detector pen every time." },
-      { k: "cotton", n: "Cotton paper", q: 0, d: "Close to the cotton-linen blend real money uses." },
+      { k: "copy", n: FL_I18N.L("COUNTERFEIT_COPY_PAPER"), q: -18, d: FL_I18N.L("COUNTERFEIT_FEELS_LIKE_A_RECEIPT_FAILS") },
+      { k: "cotton", n: FL_I18N.L("COUNTERFEIT_COTTON_PAPER"), q: 0, d: FL_I18N.L("COUNTERFEIT_CLOSE_TO_THE_COTTON_LINEN") },
       {
         k: "bleach",
-        n: "Bleached $1 bills",
+        n: FL_I18N.L("COUNTERFEIT_BLEACHED_1_BILLS"),
         q: 14,
         bleach: !0,
-        d: "Washed real bills. Real paper, real thread.",
+        d: FL_I18N.L("COUNTERFEIT_WASHED_REAL_BILLS_REAL_PAPER"),
       },
     ],
-    j = { cart: "inkjet ink", toner: "toner", press: "press ink" },
+    j = { cart: FL_I18N.L("COUNTERFEIT_INKJET_INK_2"), toner: "toner", press: FL_I18N.L("COUNTERFEIT_PRESS_INK_2") },
     P = [
       {
         k: "office",
         ico: e("1f4c7"),
-        n: (e) => `${e} Office Supply`,
-        s: "Inkjet printers, cartridges and paper",
+        n: (e) => FL_I18N.L("COUNTERFEIT_OFFICE_SUPPLY", { E: e }),
+        s: FL_I18N.L("COUNTERFEIT_INKJET_PRINTERS_CARTRIDGES_AND_PAPER"),
       },
-      { k: "tech", ico: e("1f4bb"), n: (e) => `${e} Electronics`, s: "Laser printers and toner" },
+      { k: "tech", ico: e("1f4bb"), n: (e) => FL_I18N.L("COUNTERFEIT_ELECTRONICS", { E: e }), s: FL_I18N.L("COUNTERFEIT_LASER_PRINTERS_AND_TONER") },
       {
         k: "industrial",
         ico: e("2699-fe0f"),
-        n: (e) => `${e} Printing Equipment`,
-        s: "Printing presses, press ink and bulk paper",
+        n: (e) => FL_I18N.L("COUNTERFEIT_PRINTING_EQUIPMENT", { E: e }),
+        s: FL_I18N.L("COUNTERFEIT_PRINTING_PRESSES_PRESS_INK_AND"),
       },
       {
         k: "black",
         ico: e("1f3ad"),
-        n: () => any(["The Back Room", "The Engraver's Den", "Basement Mint", "The Paper Trail"]),
-        s: "Ask no questions. Security features and the good stuff",
+        n: () => any([FL_I18N.L("COUNTERFEIT_THE_BACK_ROOM"), FL_I18N.L("COUNTERFEIT_THE_ENGRAVER_S_DEN"), FL_I18N.L("COUNTERFEIT_BASEMENT_MINT"), FL_I18N.L("COUNTERFEIT_THE_PAPER_TRAIL")]),
+        s: FL_I18N.L("COUNTERFEIT_ASK_NO_QUESTIONS_SECURITY_FEATURES"),
         dark: !0,
       },
     ],
     q = [20, 50, 100],
     B = {
       street: {
-        n: "Street Dealer",
+        n: FL_I18N.L("COUNTERFEIT_STREET_DEALER"),
         ico: e("1f575-fe0f"),
         cut: [0.1, 0.18],
         minQ: 0,
         sting: 0.04,
         cap: 2e4,
         heatPer: 8e3,
-        d: "Takes anything, pays almost nothing.",
+        d: FL_I18N.L("COUNTERFEIT_TAKES_ANYTHING_PAYS_ALMOST_NOTHING"),
       },
       bikers: {
-        n: "Biker Gang",
+        n: FL_I18N.L("COUNTERFEIT_BIKER_GANG"),
         ico: e("1f3cd-fe0f"),
         cut: [0.18, 0.26],
         minQ: 30,
@@ -464,10 +464,10 @@
         heatPer: 2e4,
         find: 0.55,
         cost: 2e3,
-        d: "Moves bills through bars and truck stops.",
+        d: FL_I18N.L("COUNTERFEIT_MOVES_BILLS_THROUGH_BARS_AND"),
       },
       mob: {
-        n: "Mob Fence",
+        n: FL_I18N.L("COUNTERFEIT_MOB_FENCE"),
         ico: e("1f3a9"),
         cut: [0.26, 0.34],
         minQ: 50,
@@ -476,10 +476,10 @@
         heatPer: 6e4,
         find: 0.35,
         cost: 15e3,
-        d: "Wants quality. Pays well for it.",
+        d: FL_I18N.L("COUNTERFEIT_WANTS_QUALITY_PAYS_WELL_FOR"),
       },
       cartel: {
-        n: "Cartel Buyer",
+        n: FL_I18N.L("COUNTERFEIT_CARTEL_BUYER"),
         ico: e("1f4bc"),
         cut: [0.33, 0.42],
         minQ: 88,
@@ -489,13 +489,13 @@
         min: 2e3,
         find: 0.18,
         cost: 6e4,
-        d: "Only buys big batches of near-perfect bills, the kind only an intaglio press makes.",
+        d: FL_I18N.L("COUNTERFEIT_ONLY_BUYS_BIG_BATCHES_OF"),
       },
     },
     I = [
       {
         k: "conv",
-        n: (e) => `${e} Mart`,
+        n: (e) => FL_I18N.L("COUNTERFEIT_MART", { E: e }),
         ico: e("1f3ea"),
         look: 0.2,
         pen: 0.45,
@@ -504,11 +504,11 @@
         max: 50,
         buy: [2, 6],
         keep: 0.92,
-        what: "a pack of gum",
+        what: FL_I18N.L("COUNTERFEIT_A_PACK_OF_GUM"),
       },
       {
         k: "gas",
-        n: (e) => `${e} Gas`,
+        n: (e) => FL_I18N.L("COUNTERFEIT_GAS", { E: e }),
         ico: e("26fd"),
         look: 0.2,
         pen: 0.55,
@@ -521,7 +521,7 @@
       },
       {
         k: "food",
-        n: (e) => `${e}${/s$/.test(e) ? "'" : "'s"} Burgers`,
+        n: (e) => FL_I18N.L("COUNTERFEIT_BURGERS", { E: e, VALUE: /s$/.test(e) ? "'" : "'s" }),
         ico: e("1f354"),
         look: 0.15,
         pen: 0.35,
@@ -534,7 +534,7 @@
       },
       {
         k: "bar",
-        n: (e) => `The ${e} Tavern`,
+        n: (e) => FL_I18N.L("COUNTERFEIT_THE_TAVERN", { E: e }),
         ico: e("1f37a"),
         look: 0.08,
         pen: 0.15,
@@ -543,11 +543,11 @@
         max: 100,
         buy: [6, 14],
         keep: 0.92,
-        what: "a round of drinks",
+        what: FL_I18N.L("COUNTERFEIT_A_ROUND_OF_DRINKS"),
       },
       {
         k: "pharm",
-        n: (e) => `${e} Pharmacy`,
+        n: (e) => FL_I18N.L("COUNTERFEIT_PHARMACY", { E: e }),
         ico: e("1f48a"),
         look: 0.25,
         pen: 0.6,
@@ -556,11 +556,11 @@
         max: 50,
         buy: [5, 12],
         keep: 0.92,
-        what: "some aspirin",
+        what: FL_I18N.L("COUNTERFEIT_SOME_ASPIRIN"),
       },
       {
         k: "super",
-        n: (e) => `${e} Supermarket`,
+        n: (e) => FL_I18N.L("COUNTERFEIT_SUPERMARKET", { E: e }),
         ico: e("1f6d2"),
         look: 0.3,
         pen: 0.7,
@@ -569,11 +569,11 @@
         max: 100,
         buy: [8, 18],
         keep: 0.92,
-        what: "some groceries",
+        what: FL_I18N.L("COUNTERFEIT_SOME_GROCERIES"),
       },
       {
         k: "mall",
-        n: (e) => `${e} Department Store`,
+        n: (e) => FL_I18N.L("COUNTERFEIT_DEPARTMENT_STORE", { E: e }),
         ico: e("1f6cd-fe0f"),
         look: 0.35,
         pen: 0.6,
@@ -587,7 +587,7 @@
       },
       {
         k: "tech",
-        n: (e) => `${e} Electronics`,
+        n: (e) => FL_I18N.L("COUNTERFEIT_ELECTRONICS", { E: e }),
         ico: e("1f4f1"),
         look: 0.4,
         pen: 0.75,
@@ -601,7 +601,7 @@
       },
       {
         k: "casino",
-        n: (e) => `${e} Casino`,
+        n: (e) => FL_I18N.L("COUNTERFEIT_CASINO", { E: e }),
         ico: e("1f3b0"),
         look: 0.5,
         pen: 0.3,
@@ -611,11 +611,11 @@
         buy: [0, 0],
         keep: 0.5,
         chips: !0,
-        what: "casino chips",
+        what: FL_I18N.L("COUNTERFEIT_CASINO_CHIPS"),
       },
       {
         k: "bank",
-        n: (e) => `${e} Savings Bank`,
+        n: (e) => FL_I18N.L("COUNTERFEIT_SAVINGS_BANK", { E: e }),
         ico: e("1f3e6"),
         look: 0.6,
         pen: 0.5,
@@ -656,16 +656,16 @@
     W = () => i().stacks.reduce((e, t) => e + t.n, 0),
     G = (e) =>
       e >= 88
-        ? "Flawless"
+        ? FL_I18N.L("ERA_ACTIVITIES_FLAWLESS")
         : e >= 75
-          ? "Excellent"
+          ? FL_I18N.L("ERA_ACTIVITIES_EXCELLENT")
           : e >= 55
-            ? "Convincing"
+            ? FL_I18N.L("COUNTERFEIT_CONVINCING")
             : e >= 35
-              ? "Passable"
+              ? FL_I18N.L("COUNTERFEIT_PASSABLE")
               : e >= 18
-                ? "Sloppy"
-                : "Obvious fake",
+                ? FL_I18N.L("COUNTERFEIT_SLOPPY")
+                : FL_I18N.L("COUNTERFEIT_OBVIOUS_FAKE"),
     z = (e) => (e >= 55 ? "#2fa03b" : e >= 30 ? "#f5841f" : "#b3261e"),
     U = "#b3261e",
     D = (e) => {
@@ -677,24 +677,24 @@
     `<style>\n    .cf-meta{display:flex;gap:12px;font-size:13px;font-weight:700;color:#2a5ca8;margin-top:2px}.cf-meta em{font-style:normal;color:${U}}\n    .cf-prog{height:12px;margin:12px 4px 4px;border-radius:7px;background:#e3e7ee;overflow:hidden;box-shadow:inset 0 1px 2px #0002}\n    .cf-prog u{display:block;height:100%;width:0;background:linear-gradient(90deg,#2fa03b,#58c35f);transition:width .25s linear}\n    .cf-prog.red u{background:linear-gradient(90deg,#b3261e,#e0483f)}\n    .cf-cap{text-align:center;font-size:13px;font-weight:700;color:#5b6b82;min-height:18px;margin-bottom:6px}\n    .cf-bills{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 0 6px}\n    .cf-bill{width:44px;height:22px;border-radius:3px;background:linear-gradient(135deg,#cfe3c4,#9fc28f);border:1px solid #6d9a5d;font-size:10px;font-weight:800;color:#2f5a25;\n      display:flex;align-items:center;justify-content:center;opacity:.35;transition:transform .2s,opacity .2s}\n    .cf-bill.ok{opacity:1;transform:translateY(-2px)}.cf-bill.bad{opacity:1;background:linear-gradient(135deg,#f3c2bd,#e0857c);border-color:#b3261e;color:#7a1712}\n    .cf-bill.cur{opacity:1;animation:cfPulse .5s ease-in-out infinite alternate}\n    @keyframes cfPulse{to{transform:scale(1.12)}}\n    .ev-btn.cf-hide{display:none}\n    .cf-spr{display:flex;justify-content:center;margin:2px 0 8px}.cf-spr img{width:96px;height:96px;filter:drop-shadow(0 3px 4px #0003)}\n    .row.cf-item{height:auto;min-height:72px;padding-top:7px;padding-bottom:7px;box-sizing:border-box}\n    .row.cf-item img{width:46px;height:46px;object-fit:contain}\n    .row.cf-item .sal{display:block;font-weight:800}\n    .row.cf-item .t b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}\n    .cf-own,.cf-no,.cf-risk{font-weight:800;font-size:inherit;display:inline}.cf-own{color:#2fa03b}.cf-no{color:#b3261e}\n  </style>`,
   );
   const Q = [
-    "The Paper King",
-    "The Printer",
-    "Ben Franklin",
-    "The Artist",
-    "Greenback",
-    "The Forger",
-    "Ink Master",
-    "The Mint",
-    "Copycat",
-    "Mr. Benjamin",
-    "The Engraver",
-    "Funny Money",
+    FL_I18N.L("COUNTERFEIT_THE_PAPER_KING"),
+    FL_I18N.L("COUNTERFEIT_THE_PRINTER"),
+    FL_I18N.L("COUNTERFEIT_BEN_FRANKLIN"),
+    FL_I18N.L("COUNTERFEIT_THE_ARTIST"),
+    FL_I18N.L("COUNTERFEIT_GREENBACK"),
+    FL_I18N.L("COUNTERFEIT_THE_FORGER"),
+    FL_I18N.L("COUNTERFEIT_INK_MASTER"),
+    FL_I18N.L("COUNTERFEIT_THE_MINT"),
+    FL_I18N.L("FAMILY_EVENTS_COPYCAT"),
+    FL_I18N.L("COUNTERFEIT_MR_BENJAMIN"),
+    FL_I18N.L("COUNTERFEIT_THE_ENGRAVER"),
+    FL_I18N.L("COUNTERFEIT_FUNNY_MONEY"),
   ];
   function V() {
     const t = i();
     H();
     "function" == typeof syncProfile && syncProfile(),
-      (sTitle.textContent = "COUNTERFEITING"),
+      (sTitle.textContent = FL_I18N.L("COUNTERFEIT_COUNTERFEITING")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => openCrime());
@@ -702,56 +702,56 @@
         `<div class="row${a ? " dis" : ""}" data-cf="${e}"><img src="${t}"><div class="t"><b>${n}</b><span>${i}</span></div>${a ? "" : DOTS}</div>`,
       o = i().lowYear === state.age;
     (sList.innerHTML =
-      `<div class="sec">Activities</div><div class="row" data-cf="you"><img src="${e("1f451")}"><div class="t"><b>You (${t.alias})</b><div class="cf-meta"><span>Skill ${t.skill}%</span><em>Heat ${t.heat}%</em></div></div>${DOTS}</div>` +
+      `<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div><div class="row" data-cf="you"><img src="${e("1f451")}"><div class="t"><b>${FL_I18N.L("COUNTERFEIT_YOU", { ALIAS: t.alias })}</b><div class="cf-meta"><span>${FL_I18N.L("COUNTERFEIT_SKILL", { SKILL: t.skill })}</span><em>${FL_I18N.L("COUNTERFEIT_HEAT", { HEAT: t.heat })}</em></div></div>${DOTS}</div>` +
       (A()
         ? a(
             "print",
             e("1f4c3"),
-            "Print a batch",
+            FL_I18N.L("COUNTERFEIT_PRINT_A_BATCH"),
             o
-              ? "You're laying low this year"
-              : `${A().n} · ${j[A().ink]} for ${O().toLocaleString()} · paper for ${E().toLocaleString()}`,
+              ? FL_I18N.L("COUNTERFEIT_YOU_RE_LAYING_LOW_THIS")
+              : FL_I18N.L("COUNTERFEIT_FOR_PAPER_FOR", { N: A().n, J: j[A().ink], TO_LOCALE_STRING: O().toLocaleString(), TO_LOCALE_STRING_2: E().toLocaleString() }),
             o,
           )
-        : a("print", e("1f4c3"), "Print a batch", "You need a printer first. Visit a supply shop", !0)) +
-      a("shop", e("1f6d2"), "Supply shops", "Printers, ink, paper and security features") +
+        : a("print", e("1f4c3"), FL_I18N.L("COUNTERFEIT_PRINT_A_BATCH"), FL_I18N.L("COUNTERFEIT_YOU_NEED_A_PRINTER_FIRST"), !0)) +
+      a("shop", e("1f6d2"), FL_I18N.L("COUNTERFEIT_SUPPLY_SHOPS"), FL_I18N.L("COUNTERFEIT_PRINTERS_INK_PAPER_AND_SECURITY")) +
       a(
         "pass",
         e("1f3ea"),
-        "Spend it at a store",
+        FL_I18N.L("COUNTERFEIT_SPEND_IT_AT_A_STORE"),
         o
-          ? "You're laying low this year"
+          ? FL_I18N.L("COUNTERFEIT_YOU_RE_LAYING_LOW_THIS")
           : W()
-            ? "Pick a store and pass bills for real change"
-            : "You have no fake bills",
+            ? FL_I18N.L("COUNTERFEIT_PICK_A_STORE_AND_PASS")
+            : FL_I18N.L("COUNTERFEIT_YOU_HAVE_NO_FAKE_BILLS"),
         o || !W(),
       ) +
       a(
         "move",
         e("1f4e6"),
-        "Move a batch",
-        W() ? "Sell bills wholesale to a contact" : "You have no fake bills",
+        FL_I18N.L("COUNTERFEIT_MOVE_A_BATCH"),
+        W() ? FL_I18N.L("COUNTERFEIT_SELL_BILLS_WHOLESALE_TO_A") : FL_I18N.L("COUNTERFEIT_YOU_HAVE_NO_FAKE_BILLS"),
         !W(),
       ) +
       a(
         "test",
         "jobev/magnifier.png",
-        "Test a bill",
-        W() ? "Run your own pen and UV checks" : "You have no fake bills",
+        FL_I18N.L("COUNTERFEIT_TEST_A_BILL"),
+        W() ? FL_I18N.L("COUNTERFEIT_RUN_YOUR_OWN_PEN_AND") : FL_I18N.L("COUNTERFEIT_YOU_HAVE_NO_FAKE_BILLS"),
         !W(),
       ) +
-      a("contact", e("1f91d"), "Find a contact", "Unlock new buyers") +
-      a("stash", "jobev/vault.png", "Your stash", `Fake cash: ${n(R())}`) +
+      a("contact", e("1f91d"), FL_I18N.L("COUNTERFEIT_FIND_A_CONTACT"), FL_I18N.L("COUNTERFEIT_UNLOCK_NEW_BUYERS")) +
+      a("stash", "jobev/vault.png", FL_I18N.L("COUNTERFEIT_YOUR_STASH"), FL_I18N.L("COUNTERFEIT_FAKE_CASH", { N: n(R()) })) +
       a(
         "low",
         e("1f576-fe0f"),
-        "Lay low",
-        o ? "You're already laying low this year" : "Stop for a year to cool the heat off",
+        FL_I18N.L("COUNTERFEIT_LAY_LOW"),
+        o ? FL_I18N.L("COUNTERFEIT_YOU_RE_ALREADY_LAYING_LOW") : FL_I18N.L("COUNTERFEIT_STOP_FOR_A_YEAR_TO"),
         o,
       ) +
-      a("burn", e("1f525"), "Burn the evidence", W() ? "Destroy your fake bills" : "Nothing to burn", !W()) +
-      a("quit", "jobev/flag-white.png", "Give up", "Shut down your operation") +
-      a("rename", "jobev/disguise-mask.png", "Rename", "Choose your alias")),
+      a("burn", e("1f525"), FL_I18N.L("COUNTERFEIT_BURN_THE_EVIDENCE"), W() ? FL_I18N.L("COUNTERFEIT_DESTROY_YOUR_FAKE_BILLS") : FL_I18N.L("COUNTERFEIT_NOTHING_TO_BURN"), !W()) +
+      a("quit", "jobev/flag-white.png", FL_I18N.L("KID_EVENTS_GIVE_UP"), FL_I18N.L("COUNTERFEIT_SHUT_DOWN_YOUR_OPERATION")) +
+      a("rename", "jobev/disguise-mask.png", FL_I18N.L("COUNTERFEIT_RENAME"), FL_I18N.L("COUNTERFEIT_CHOOSE_YOUR_ALIAS"))),
       (sList.scrollTop = 0);
     const r = {
       you: J,
@@ -776,49 +776,49 @@
       screen.classList.add("open");
   }
   const _ = () => V(),
-    K = (e, n, i = t) => jCard({ tag: "Counterfeiting", iconSrc: i, title: e, lead: n, ok: _ });
+    K = (e, n, i = t) => jCard({ tag: FL_I18N.L("CRIME_AND_COUNTERFEITING"), iconSrc: i, title: e, lead: n, ok: _ });
   function J() {
     const t = i(),
       a = H();
     jCard({
-      tag: "Counterfeiting",
+      tag: FL_I18N.L("CRIME_AND_COUNTERFEITING"),
       iconSrc: e("1f451"),
       title: `"${t.alias}"`,
       close: _,
       rows: [
-        ["Printer", A() ? A().n : "None"],
-        ["Bill quality", A() ? `${G(a)} (${Math.min(99, a)}%)` : "None"],
-        ["Batches printed", t.batches],
-        ["Fake money printed", n(t.printed)],
-        ["Fake money passed", n(t.passed)],
-        ["Real money made", n(t.earned)],
-        ["Stores that banned you", t.banned.length],
+        [FL_I18N.L("AVATAR_AND_PRINTER"), A() ? A().n : FL_I18N.L("JOBS_NONE")],
+        [FL_I18N.L("COUNTERFEIT_BILL_QUALITY"), A() ? `${G(a)} (${Math.min(99, a)}%)` : FL_I18N.L("JOBS_NONE")],
+        [FL_I18N.L("COUNTERFEIT_BATCHES_PRINTED"), t.batches],
+        [FL_I18N.L("COUNTERFEIT_FAKE_MONEY_PRINTED"), n(t.printed)],
+        [FL_I18N.L("COUNTERFEIT_FAKE_MONEY_PASSED"), n(t.passed)],
+        [FL_I18N.L("COUNTERFEIT_REAL_MONEY_MADE"), n(t.earned)],
+        [FL_I18N.L("COUNTERFEIT_STORES_THAT_BANNED_YOU"), t.banned.length],
       ],
       bars: [
-        ["Skill", t.skill],
-        ["Heat", t.heat, U],
+        [FL_I18N.L("SPIRITS_AND_SKILL"), t.skill],
+        [FL_I18N.L("ARTTHEFT_HEAT"), t.heat, U],
       ],
     });
   }
   const X = (t, n) =>
     jCard({
-      tag: "Print a Batch",
+      tag: FL_I18N.L("COUNTERFEIT_PRINT_A_BATCH_2"),
       iconSrc: e("1f6d2"),
-      title: `Out of ${t}`,
+      title: FL_I18N.L("COUNTERFEIT_OUT_OF", { T: t }),
       close: _,
-      lead: `You can't print without ${t}. ${N()[n]} sells what you need.`,
-      choices: [[`Go to ${N()[n]}`, () => he(n)]],
+      lead: FL_I18N.L("COUNTERFEIT_YOU_CAN_T_PRINT_WITHOUT", { T: t, N: N()[n] }),
+      choices: [[FL_I18N.L("COUNTERFEIT_GO_TO", { N: N()[n] }), () => he(n)]],
     });
   function Z() {
     const t = A();
     return O()
       ? E()
         ? void jCard({
-            tag: "Print a Batch",
+            tag: FL_I18N.L("COUNTERFEIT_PRINT_A_BATCH_2"),
             iconSrc: e("1f4b5"),
-            title: "Which bill?",
+            title: FL_I18N.L("COUNTERFEIT_WHICH_BILL"),
             close: _,
-            lead: "Bigger bills are worth more, but cashiers look a lot harder at a $100 than a $20.",
+            lead: FL_I18N.L("COUNTERFEIT_BIGGER_BILLS_ARE_WORTH_MORE"),
             choices: q.map((e) => [
               `$${e} bills`,
               () =>
@@ -826,12 +826,12 @@
                   const t = i(),
                     o = T.filter((e) => t.paper[e.k] > 0);
                   jCard({
-                    tag: "Print a Batch",
+                    tag: FL_I18N.L("COUNTERFEIT_PRINT_A_BATCH_2"),
                     iconSrc: g(),
-                    title: "What paper?",
+                    title: FL_I18N.L("COUNTERFEIT_WHAT_PAPER"),
                     close: _,
                     lead: o.map((e) => `<b>${e.n}:</b> ${e.d}`).join("<br>"),
-                    rows: o.map((e) => [e.n, `enough for ${t.paper[e.k].toLocaleString()} bills`]),
+                    rows: o.map((e) => [e.n, FL_I18N.L("COUNTERFEIT_ENOUGH_FOR_BILLS", { TO_LOCALE_STRING: t.paper[e.k].toLocaleString() })]),
                     choices: o.map((t) => [
                       t.n,
                       () =>
@@ -841,13 +841,13 @@
                             s = Math.min(r.max, O(), o.paper[t.k]),
                             c = [...new Set([50, 200, 1e3, 5e3, 2e4].filter((e) => e < s).concat(s))];
                           jCard({
-                            tag: "Print a Batch",
+                            tag: FL_I18N.L("COUNTERFEIT_PRINT_A_BATCH_2"),
                             iconSrc: r.spr,
-                            title: "How many bills?",
+                            title: FL_I18N.L("COUNTERFEIT_HOW_MANY_BILLS"),
                             close: _,
-                            lead: `Your ${r.n} can run up to ${r.max.toLocaleString()} bills at once. You have ${j[r.ink]} for ${O().toLocaleString()} and ${t.n.toLowerCase()} for ${o.paper[t.k].toLocaleString()}.`,
+                            lead: FL_I18N.L("COUNTERFEIT_YOUR_CAN_RUN_UP_TO", { N: r.n, TO_LOCALE_STRING: r.max.toLocaleString(), J: j[r.ink], TO_LOCALE_STRING_2: O().toLocaleString(), TO_LOWER_CASE: t.n.toLowerCase(), TO_LOCALE_STRING_3: o.paper[t.k].toLocaleString() }),
                             choices: c.map((s) => [
-                              `${s.toLocaleString()} bills (${n(s * e)} fake)`,
+                              FL_I18N.L("COUNTERFEIT_BILLS_FAKE", { TO_LOCALE_STRING: s.toLocaleString(), N: n(s * e) }),
                               () => {
                                 (o.ink[r.ink] -= s),
                                   (o.paper[t.k] -= s),
@@ -858,11 +858,11 @@
                                       l = clamp(0.3 - c / 300 + (r.skill < 20 ? 0.08 : 0), 0.02, 0.35),
                                       h = Math.round(o * l * Math.random());
                                     jCard({
-                                      tag: "Print a Batch",
+                                      tag: FL_I18N.L("COUNTERFEIT_PRINT_A_BATCH_2"),
                                       iconSrc: s.spr,
                                       title: "Printing...",
-                                      lead: `Your ${s.n} is running ${o.toLocaleString()} $${e} bills on ${t.n.toLowerCase()}.`,
-                                      choices: [["Collect the bills", () => {}]],
+                                      lead: FL_I18N.L("COUNTERFEIT_YOUR_IS_RUNNING_BILLS_ON", { N: s.n, TO_LOCALE_STRING: o.toLocaleString(), E: e, TO_LOWER_CASE: t.n.toLowerCase() }),
+                                      choices: [[FL_I18N.L("COUNTERFEIT_COLLECT_THE_BILLS"), () => {}]],
                                     });
                                     const d = ev.querySelector(".jcw"),
                                       f = ev.querySelector('[data-c="0"]');
@@ -870,13 +870,13 @@
                                       (f.onclick = null),
                                       f.insertAdjacentHTML(
                                         "beforebegin",
-                                        '<div class="cf-prog"><u></u></div><div class="cf-cap">Warming up...</div>',
+                                        `<div class="cf-prog"><u></u></div><div class="cf-cap">${FL_I18N.L("COUNTERFEIT_WARMING_UP")}</div>`,
                                       );
                                     const p = d.querySelector(".cf-prog u"),
                                       u = d.querySelector(".cf-cap"),
                                       y = [
                                         [
-                                          "Warming up the press...",
+                                          FL_I18N.L("COUNTERFEIT_WARMING_UP_THE_PRESS"),
                                           () =>
                                             a(
                                               "press" === s.ink ? "press-start.mp3" : "a16_sndBoost.wav",
@@ -886,22 +886,22 @@
                                               2.6,
                                             ),
                                         ],
-                                        ["Printing the fronts...", null],
-                                        ["Printing the backs...", null],
+                                        [FL_I18N.L("COUNTERFEIT_PRINTING_THE_FRONTS"), null],
+                                        [FL_I18N.L("COUNTERFEIT_PRINTING_THE_BACKS"), null],
                                         [
                                           t.bleach
-                                            ? "Drying the bleached bills..."
-                                            : "Adding the security features...",
+                                            ? FL_I18N.L("COUNTERFEIT_DRYING_THE_BLEACHED_BILLS")
+                                            : FL_I18N.L("COUNTERFEIT_ADDING_THE_SECURITY_FEATURES"),
                                           null,
                                         ],
                                         [
-                                          "Cutting the sheets...",
+                                          FL_I18N.L("COUNTERFEIT_CUTTING_THE_SHEETS"),
                                           () => {
                                             a("paper-cut.mp3", 0.9), a("paper-cut.mp3", 0.9, 1.1, 350);
                                           },
                                         ],
                                         [
-                                          "Stacking the bills...",
+                                          FL_I18N.L("COUNTERFEIT_STACKING_THE_BILLS"),
                                           () => a("paper-shuffle.mp3", 0.7, 1, 0, 2.4),
                                         ],
                                       ];
@@ -941,16 +941,16 @@
                                           (r.printed += i * e),
                                           (r.skill = clamp(r.skill + rint(2, 5))),
                                           D(rint(1, 3) + (o >= 5e3 ? 3 : 0)),
-                                          say(`I printed ${i.toLocaleString()} fake $${e} bills.`),
-                                          (u.textContent = "Done!"),
+                                          say(FL_I18N.L("COUNTERFEIT_I_PRINTED_FAKE_BILLS", { TO_LOCALE_STRING: i.toLocaleString(), E: e })),
+                                          (u.textContent = FL_I18N.L("COUNTERFEIT_DONE")),
                                           a("paper-slide.mp3", 0.8),
                                           (d.querySelector(".lead").innerHTML =
-                                            `${i.toLocaleString()} fake $${e} bills (${n(i * e)}) come off the press.` +
+                                            FL_I18N.L("COUNTERFEIT_FAKE_BILLS_COME_OFF_THE", { TO_LOCALE_STRING: i.toLocaleString(), E: e, N: n(i * e) }) +
                                             (h
-                                              ? ` ${h.toLocaleString()} came out smeared or misaligned and go in the trash.`
+                                              ? FL_I18N.L("COUNTERFEIT_CAME_OUT_SMEARED_OR_MISALIGNED", { TO_LOCALE_STRING: h.toLocaleString() })
                                               : "") +
-                                            `<br><br><b>Quality:</b> <span style="color:${z(c)}">${G(c)}</span>`),
-                                          (d.querySelector("h4 span").textContent = "Batch Printed"),
+                                            `<br><br><b>${FL_I18N.L("FERTILITY_AND_QUALITY")}</b> <span style="color:${z(c)}">${G(c)}</span>`),
+                                          (d.querySelector("h4 span").textContent = FL_I18N.L("COUNTERFEIT_BATCH_PRINTED")),
                                           f.classList.remove("cf-hide"),
                                           (f.onclick = () => {
                                             evWrap.classList.remove("open"), _();
@@ -975,15 +975,15 @@
       t = (function () {
         const e = i();
         if (e.stores) return e.stores;
-        const t = state.city || (COUNTRIES[state.country] || [])[1] || "Main Street";
+        const t = state.city || (COUNTRIES[state.country] || [])[1] || FL_I18N.L("HOUSING_CARS_MAIN_STREET");
         return (e.stores = I.map((e) => ({ k: e.k, name: e.n(chance(0.35) ? t : any(LAST)) })));
       })();
     "function" == typeof syncProfile && syncProfile(),
-      (sTitle.textContent = "PICK A STORE"),
+      (sTitle.textContent = FL_I18N.L("COUNTERFEIT_PICK_A_STORE")),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = _);
     (sList.innerHTML =
-      '<div class="sec">Stores this year</div>' +
+      `<div class="sec">${FL_I18N.L("COUNTERFEIT_STORES_THIS_YEAR")}</div>` +
       t
         .map((t, n) => {
           const i = Y(t),
@@ -991,12 +991,12 @@
             [o, r] = ((e) => {
               const t = e.look + e.pen + e.uv + 1.5 * e.mach;
               return t < 0.7
-                ? ["Low risk", "#2fa03b"]
+                ? [FL_I18N.L("COUNTERFEIT_LOW_RISK"), "#2fa03b"]
                 : t < 1.3
-                  ? ["Medium risk", "#f5841f"]
-                  : ["High risk", "#b3261e"];
+                  ? [FL_I18N.L("COUNTERFEIT_MEDIUM_RISK"), "#f5841f"]
+                  : [FL_I18N.L("COUNTERFEIT_HIGH_RISK"), "#b3261e"];
             })(i);
-          return `<div class="row cf-item${a ? " dis" : ""}" data-st="${n}"><img src="${i.ico}"${a ? ' style="filter:grayscale(1);opacity:.5"' : ""}><div class="t"><b>${t.name}</b><span>${a ? "You're banned from here" : `Takes up to $${i.max} · <strong class="cf-risk" style="color:${r}">${o}</strong>${i.refund ? " · buy &amp; return" : i.chips ? " · cash out chips" : i.deposit ? " · deposit" : ""}`}</span></div>${a ? "" : DOTS}</div>`;
+          return `<div class="row cf-item${a ? " dis" : ""}" data-st="${n}"><img src="${i.ico}"${a ? ' style="filter:grayscale(1);opacity:.5"' : ""}><div class="t"><b>${t.name}</b><span>${a ? FL_I18N.L("COUNTERFEIT_YOU_RE_BANNED_FROM_HERE") : `${FL_I18N.L("COUNTERFEIT_TAKES_UP_TO", { MAX: i.max })} <strong class="cf-risk" style="color:${r}">${o}</strong>${i.refund ? " · buy &amp; return" : i.chips ? FL_I18N.L("COUNTERFEIT_CASH_OUT_CHIPS") : i.deposit ? " · deposit" : ""}`}</span></div>${a ? "" : DOTS}</div>`;
         })
         .join("")),
       (sList.scrollTop = 0),
@@ -1013,36 +1013,36 @@
       c = t.stacks.filter((e) => e.denom <= s.max);
     if (!c.length)
       return jCard({
-        tag: "Counterfeiting",
+        tag: FL_I18N.L("CRIME_AND_COUNTERFEITING"),
         iconSrc: s.ico,
         title: e.name,
-        lead: `${e.name} won't take anything bigger than a $${s.max}. You don't have any bills small enough.`,
+        lead: FL_I18N.L("COUNTERFEIT_WON_T_TAKE_ANYTHING_BIGGER", { NAME: e.name, MAX: s.max }),
         ok: ee,
       });
     const l = [
-      s.pen > 0.4 && "detector pens",
-      s.uv > 0.3 && "UV lights",
-      s.mach > 0.3 && "bill scanners",
+      s.pen > 0.4 && FL_I18N.L("COUNTERFEIT_DETECTOR_PENS"),
+      s.uv > 0.3 && FL_I18N.L("COUNTERFEIT_UV_LIGHTS"),
+      s.mach > 0.3 && FL_I18N.L("COUNTERFEIT_BILL_SCANNERS"),
     ].filter(Boolean);
     jCard({
-      tag: "Counterfeiting",
+      tag: FL_I18N.L("CRIME_AND_COUNTERFEITING"),
       iconSrc: s.ico,
       title: e.name,
       close: ee,
       lead:
         (s.refund
-          ? `Buy ${s.what} with fake bills, then return it for a real refund.`
+          ? FL_I18N.L("COUNTERFEIT_BUY_WITH_FAKE_BILLS_THEN", { WHAT: s.what })
           : s.chips
-            ? "Buy chips with fake bills, play a little, and cash out clean money."
+            ? FL_I18N.L("COUNTERFEIT_BUY_CHIPS_WITH_FAKE_BILLS")
             : s.deposit
-              ? "Deposit fake bills straight into your account. Banks check everything."
-              : `Buy ${s.what} with a fake bill and keep the real change.`) +
+              ? FL_I18N.L("COUNTERFEIT_DEPOSIT_FAKE_BILLS_STRAIGHT_INTO")
+              : FL_I18N.L("COUNTERFEIT_BUY_WITH_A_FAKE_BILL", { WHAT: s.what })) +
         (l.length
-          ? `<br><br>Cashiers here use ${l.join(" and ")}.`
-          : "<br><br>The staff here barely look at the money."),
-      rows: c.map((e) => [`$${e.denom} · ${G(e.q)}`, `${e.n.toLocaleString()} bills`]),
+          ? `<br><br>${FL_I18N.L("COUNTERFEIT_CASHIERS_HERE_USE", { JOIN: l.join(" and ") })}`
+          : `<br><br>${FL_I18N.L("COUNTERFEIT_THE_STAFF_HERE_BARELY_LOOK")}`),
+      rows: c.map((e) => [`$${e.denom} · ${G(e.q)}`, FL_I18N.L("COUNTERFEIT_BILLS", { TO_LOCALE_STRING: e.n.toLocaleString() })]),
       choices: c.map((t) => [
-        `Use $${t.denom}s (${G(t.q)})`,
+        FL_I18N.L("COUNTERFEIT_USE_S", { DENOM: t.denom, G: G(t.q) }),
         () =>
           (function (e, t) {
             const s = Y(e),
@@ -1050,15 +1050,15 @@
               l = (c ? [10, 40, 100] : [1, 5, 15]).filter((e) => e <= t.n);
             l.length || l.push(t.n);
             jCard({
-              tag: "Counterfeiting",
+              tag: FL_I18N.L("CRIME_AND_COUNTERFEITING"),
               iconSrc: s.ico,
-              title: "How many bills?",
+              title: FL_I18N.L("COUNTERFEIT_HOW_MANY_BILLS"),
               close: () => te(e),
               lead: c
-                ? "Cashiers only check a few bills in a stack, but the bigger the stack, the more they check."
-                : "You hit the register a few times, at different tills and different shifts.",
+                ? FL_I18N.L("COUNTERFEIT_CASHIERS_ONLY_CHECK_A_FEW")
+                : FL_I18N.L("COUNTERFEIT_YOU_HIT_THE_REGISTER_A"),
               choices: l.map((s) => [
-                `${s} bill${1 === s ? "" : "s"} (${n(s * t.denom)})`,
+                FL_I18N.L("COUNTERFEIT_BILL", { S: s, VALUE: 1 === s ? "" : "s", N: n(s * t.denom) }),
                 () =>
                   (function (e, t, s) {
                     const c = i(),
@@ -1096,15 +1096,15 @@
                           o.play().catch(() => {});
                       })("tension-bass.mp3", 0.35),
                       jCard({
-                        tag: "Counterfeiting",
+                        tag: FL_I18N.L("CRIME_AND_COUNTERFEITING"),
                         iconSrc: l.ico,
                         title: e.name,
                         lead: l.chips
-                          ? "You walk up to the cage with a stack of fake bills."
+                          ? FL_I18N.L("COUNTERFEIT_YOU_WALK_UP_TO_THE")
                           : l.deposit
-                            ? "You fill out a deposit slip and walk up to the teller."
-                            : `You walk in and grab ${l.what}.`,
-                        choices: [["Continue", () => {}]],
+                            ? FL_I18N.L("COUNTERFEIT_YOU_FILL_OUT_A_DEPOSIT")
+                            : FL_I18N.L("COUNTERFEIT_YOU_WALK_IN_AND_GRAB", { WHAT: l.what }),
+                        choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => {}]],
                       });
                     const d = ev.querySelector(".jcw"),
                       f = ev.querySelector('[data-c="0"]');
@@ -1112,7 +1112,7 @@
                       (f.onclick = null),
                       f.insertAdjacentHTML(
                         "beforebegin",
-                        `<div class="cf-bills">${Array.from({ length: Math.min(s, 50) }, () => `<i class="cf-bill">$${t.denom}</i>`).join("")}</div><div class="cf-cap">Waiting in line...</div>`,
+                        `<div class="cf-bills">${Array.from({ length: Math.min(s, 50) }, () => `<i class="cf-bill">$${t.denom}</i>`).join("")}</div><div class="cf-cap">${FL_I18N.L("COUNTERFEIT_WAITING_IN_LINE")}</div>`,
                       );
                     const p = [...d.querySelectorAll(".cf-bill")],
                       u = d.querySelector(".cf-cap");
@@ -1120,10 +1120,10 @@
                       g = 0;
                     const m = s > 40 ? 90 : s > 15 ? 170 : s > 5 ? 420 : 1100,
                       k = [
-                        [l.pen, "The cashier swipes it with a detector pen...", "pen-mark.mp3"],
-                        [l.uv, "The cashier holds it under a UV light...", "lock-beep.mp3"],
-                        [l.mach, "The bill goes through a counterfeit scanner...", "scanner-beep.mp3"],
-                        [1, "The cashier looks the bill over...", "paper-slide.mp3"],
+                        [l.pen, FL_I18N.L("COUNTERFEIT_THE_CASHIER_SWIPES_IT_WITH"), "pen-mark.mp3"],
+                        [l.uv, FL_I18N.L("COUNTERFEIT_THE_CASHIER_HOLDS_IT_UNDER"), "lock-beep.mp3"],
+                        [l.mach, FL_I18N.L("COUNTERFEIT_THE_BILL_GOES_THROUGH_A"), "scanner-beep.mp3"],
+                        [1, FL_I18N.L("COUNTERFEIT_THE_CASHIER_LOOKS_THE_BILL"), "paper-slide.mp3"],
                       ],
                       b = () => {
                         if (!evWrap.classList.contains("open")) return r();
@@ -1131,7 +1131,7 @@
                         const n = p[Math.min(y, p.length - 1)];
                         n.classList.add("cur");
                         const [, o, c] = k.find((e) => Math.random() < e[0]);
-                        (u.textContent = s > 1 ? `Bill ${y + 1} of ${s}: ${o}` : o),
+                        (u.textContent = s > 1 ? FL_I18N.L("COUNTERFEIT_BILL_OF", { VALUE: y + 1, S: s, O: o }) : o),
                           (m >= 400 || y % 5 == 0) &&
                             a(c, 0.6, 1, 150, Math.min(1.2, Math.max(0.4, m / 1e3))),
                           setTimeout(() => {
@@ -1150,21 +1150,21 @@
                                     renderStats());
                                   D(rint(5, 9)), a("a16_sndStopMan.wav", 0.8);
                                   const l = any([
-                                    `"Hold on... this $${t.denom} doesn't look right."`,
-                                    '"The pen mark turned black. Sir, I need to call my manager."',
-                                    '"This bill feels weird. Where\'d you get it?"',
-                                    '"I\'m gonna have to hold on to this one."',
-                                    '"Our scanner rejected this bill. Please wait here."',
+                                    FL_I18N.L("COUNTERFEIT_HOLD_ON_THIS_DOESN_T", { DENOM: t.denom }),
+                                    FL_I18N.L("COUNTERFEIT_THE_PEN_MARK_TURNED_BLACK"),
+                                    FL_I18N.L("COUNTERFEIT_THIS_BILL_FEELS_WEIRD_WHERE"),
+                                    FL_I18N.L("COUNTERFEIT_I_M_GONNA_HAVE_TO"),
+                                    FL_I18N.L("COUNTERFEIT_OUR_SCANNER_REJECTED_THIS_BILL"),
                                   ]);
                                   jCard({
-                                    tag: "Counterfeiting",
+                                    tag: FL_I18N.L("CRIME_AND_COUNTERFEITING"),
                                     iconSrc: c.ico,
-                                    title: "Busted?",
-                                    lead: `${o ? `${o} bill${1 === o ? "" : "s"} got through. ` : ""}Then the cashier stops.<br><br>${l}`,
+                                    title: FL_I18N.L("COUNTERFEIT_BUSTED"),
+                                    lead: `${FL_I18N.L("COUNTERFEIT_THEN_THE_CASHIER_STOPS", { VALUE: o ? FL_I18N.L("COUNTERFEIT_BILL_GOT_THROUGH", { O: o, VALUE: 1 === o ? "" : "s" }) : "" })}<br><br>${l}`,
                                     choices: [
-                                      ["Play dumb", () => ie(e, t, "dumb", n - o)],
-                                      ["Grab the money and run", () => ie(e, t, "run", n - o)],
-                                      ["Wait for the police", () => ie(e, t, "wait", n - o)],
+                                      [FL_I18N.L("PRISON_EVENTS_PLAY_DUMB"), () => ie(e, t, "dumb", n - o)],
+                                      [FL_I18N.L("COUNTERFEIT_GRAB_THE_MONEY_AND_RUN"), () => ie(e, t, "run", n - o)],
+                                      [FL_I18N.L("COUNTERFEIT_WAIT_FOR_THE_POLICE"), () => ie(e, t, "wait", n - o)],
                                     ],
                                   });
                                 })(e, t, s, y, g)
@@ -1195,15 +1195,15 @@
                           (c.earned += g),
                           (c.skill = clamp(c.skill + 1)),
                           D(Math.ceil((s * t.denom) / 2500) + (l.deposit ? 4 : 0)),
-                          (u.textContent = "Nobody noticed a thing."),
+                          (u.textContent = FL_I18N.L("COUNTERFEIT_NOBODY_NOTICED_A_THING")),
                           a("a16_sndChaChing.wav", 0.9, 1, 200),
                           say(
-                            `I passed ${s} fake $${t.denom} bill${1 === s ? "" : "s"} at ${e.name} and walked out with ${n(g)} in real money.`,
+                            FL_I18N.L("COUNTERFEIT_I_PASSED_FAKE_BILL_AT", { S: s, DENOM: t.denom, VALUE: 1 === s ? "" : "s", NAME: e.name, N: n(g) }),
                           ),
-                          (d.querySelector("h4 span").textContent = "Got Away With It"),
+                          (d.querySelector("h4 span").textContent = FL_I18N.L("COUNTERFEIT_GOT_AWAY_WITH_IT")),
                           (d.querySelector(".lead").innerHTML =
-                            `${l.refund ? `You return ${l.what} the next day for a refund in real cash.` : l.chips ? "You play a few hands and cash your chips out clean." : l.deposit ? "The deposit clears." : "You pocket the real change."}<br><br><b>Real money:</b> ${n(g)}`),
-                          (f.textContent = "Leave"),
+                            `${l.refund ? FL_I18N.L("COUNTERFEIT_YOU_RETURN_THE_NEXT_DAY", { WHAT: l.what }) : l.chips ? FL_I18N.L("COUNTERFEIT_YOU_PLAY_A_FEW_HANDS") : l.deposit ? FL_I18N.L("COUNTERFEIT_THE_DEPOSIT_CLEARS") : FL_I18N.L("COUNTERFEIT_YOU_POCKET_THE_REAL_CHANGE")}<br><br><b>${FL_I18N.L("COUNTERFEIT_REAL_MONEY")}</b> ${n(g)}`),
+                          (f.textContent = FL_I18N.L("MILEV_SEALS_LEAVE")),
                           f.classList.remove("cf-hide"),
                           (f.onclick = () => {
                             evWrap.classList.remove("open"), ee();
@@ -1237,41 +1237,41 @@
       return (
         ne(o, 1),
         D("run" === r ? 10 : 4),
-        say(`A cashier at ${t.name} caught me with a fake $${o.denom} bill, but I got away.`),
+        say(FL_I18N.L("COUNTERFEIT_A_CASHIER_AT_CAUGHT_ME", { NAME: t.name, DENOM: o.denom })),
         K(
-          "run" === r ? "Got Away" : "Let Go",
+          "run" === r ? FL_I18N.L("COUNTERFEIT_GOT_AWAY") : FL_I18N.L("BUSINESSES_AND_LET_GO"),
           "run" === r
-            ? `You bolt out the door and don't stop running. ${t.name} has your face on camera now, and you're banned for good.`
+            ? FL_I18N.L("COUNTERFEIT_YOU_BOLT_OUT_THE_DOOR", { NAME: t.name })
             : "wait" === r
-              ? "The manager decides it's not worth the paperwork, keeps the bill and tells you to never come back."
-              : `"I got it from the ATM, I swear!" They keep the bill and ban you from ${t.name} for life.`,
+              ? FL_I18N.L("COUNTERFEIT_THE_MANAGER_DECIDES_IT_S")
+              : FL_I18N.L("COUNTERFEIT_I_GOT_IT_FROM_THE", { NAME: t.name }),
           l.ico,
         )
       );
     a("siren.mp3", 0.35),
-      setTimeout(() => crimeSnd("Cops"), 400),
-      say(`I was caught trying to pass a fake $${o.denom} bill at ${t.name}.`);
+      setTimeout(() => crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")), 400),
+      say(FL_I18N.L("COUNTERFEIT_I_WAS_CAUGHT_TRYING_TO", { DENOM: o.denom, NAME: t.name }));
     const d = Math.min(s, o.n) * o.denom;
     let f = d;
     ne(o, Math.min(s, o.n)), D(20);
     const p = c.heat >= 60 && (c.stacks.length || c.printer);
     p && ((f += R()), (c.stacks = []), (c.printer = null), (c.ink = {}), (c.paper = {}), (c.addons = [])),
       jCard({
-        tag: "Counterfeiting",
+        tag: FL_I18N.L("CRIME_AND_COUNTERFEITING"),
         iconSrc: e("1f46e"),
-        title: "Arrested",
+        title: FL_I18N.L("POOR_FAMILY_ARRESTED"),
         lead:
-          `The police search you and find ${n(d)} in fake bills on you.` +
+          FL_I18N.L("COUNTERFEIT_THE_POLICE_SEARCH_YOU_AND", { N: n(d) }) +
           (p
-            ? " With a warrant, they raid your place too and seize your printer and everything in your stash."
+            ? FL_I18N.L("COUNTERFEIT_WITH_A_WARRANT_THEY_RAID")
             : "") +
-          ` You're banned from ${t.name}.`,
+          FL_I18N.L("COUNTERFEIT_YOU_RE_BANNED_FROM", { NAME: t.name }),
         choices: [
           [
-            "Continue",
+            FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
             () => {
               screen.classList.remove("open"),
-                busted(f > 5e3 ? "counterfeiting" : "passing counterfeit money");
+                busted(f > 5e3 ? "counterfeiting" : FL_I18N.L("COUNTERFEIT_PASSING_COUNTERFEIT_MONEY"));
             },
           ],
         ],
@@ -1280,13 +1280,13 @@
   function ae() {
     const t = i().contacts.map((e) => [e, B[e]]);
     jCard({
-      tag: "Move a Batch",
+      tag: FL_I18N.L("COUNTERFEIT_MOVE_A_BATCH_2"),
       iconSrc: e("1f4e6"),
-      title: "Who's buying?",
+      title: FL_I18N.L("COUNTERFEIT_WHO_S_BUYING"),
       close: _,
       rows: t.map(([e, t]) => [
         t.n,
-        `${Math.round(100 * t.cut[0])}-${Math.round(100 * t.cut[1])}% of face · wants ${n(oe(e))} more this year${t.minQ ? ` · ${G(t.minQ)}+ only` : ""}`,
+        FL_I18N.L("COUNTERFEIT_OF_FACE_WANTS_MORE_THIS", { ROUND: Math.round(100 * t.cut[0]), ROUND_2: Math.round(100 * t.cut[1]), N: n(oe(e)), VALUE: t.minQ ? ` · ${G(t.minQ)}+ only` : "" }),
       ]),
       choices: t.map(([t, o]) => [
         o.n,
@@ -1295,50 +1295,50 @@
             const o = i(),
               r = B[t],
               s = oe(t);
-            if (s < 20) return K(r.n, '"I\'m full up. Come back next year."', r.ico);
+            if (s < 20) return K(r.n, FL_I18N.L("COUNTERFEIT_I_M_FULL_UP_COME"), r.ico);
             const c = o.stacks.filter(
               (e) => e.q >= r.minQ && Math.min(e.n, Math.floor(s / e.denom)) >= (r.min || 1),
             );
             if (!c.length)
               return K(
                 r.n,
-                `${r.n} looks over your bills and shakes their head. "${r.min ? `I only deal in batches of ${r.min.toLocaleString()}+ bills, and they` : "These"} have to be ${G(r.minQ).toLowerCase()} or better."`,
+                FL_I18N.L("COUNTERFEIT_LOOKS_OVER_YOUR_BILLS_AND", { N: r.n, VALUE: r.min ? FL_I18N.L("COUNTERFEIT_I_ONLY_DEAL_IN_BATCHES", { TO_LOCALE_STRING: r.min.toLocaleString() }) : "These", TO_LOWER_CASE: G(r.minQ).toLowerCase() }),
                 r.ico,
               );
             jCard({
-              tag: "Move a Batch",
+              tag: FL_I18N.L("COUNTERFEIT_MOVE_A_BATCH_2"),
               iconSrc: r.ico,
               title: r.n,
               close: ae,
-              lead: `${r.d}<br><br>They'll take up to ${n(s)} in face value this year.`,
+              lead: `${r.d}<br><br>${FL_I18N.L("COUNTERFEIT_THEY_LL_TAKE_UP_TO", { N: n(s) })}`,
               choices: c.map((o) => {
                 const c = Math.min(o.n, Math.floor(s / o.denom)),
                   l = r.cut[0] + (r.cut[1] - r.cut[0]) * Math.min(1, o.q / 90),
                   h = Math.round(c * o.denom * l);
                 return [
-                  `${c.toLocaleString()} × $${o.denom} for ${n(h)}`,
+                  FL_I18N.L("COUNTERFEIT_FOR", { TO_LOCALE_STRING: c.toLocaleString(), DENOM: o.denom, N: n(h) }),
                   () =>
                     (function (t, o, r, s) {
                       const c = i(),
                         l = B[t];
                       if ((a("paper-shuffle.mp3", 0.7, 1, 0, 2.5), chance(l.sting * (1 + c.heat / 50)))) {
-                        a("siren.mp3", 0.35), setTimeout(() => crimeSnd("Cops"), 400);
+                        a("siren.mp3", 0.35), setTimeout(() => crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")), 400);
                         const i = r * o.denom;
                         return (
                           ne(o, r),
                           (c.contacts = c.contacts.filter((e) => e !== t || "street" === t)),
                           D(30),
                           say(
-                            `The ${l.n.toLowerCase()} I was selling fake money to was working with the Secret Service.`,
+                            FL_I18N.L("COUNTERFEIT_THE_I_WAS_SELLING_FAKE", { TO_LOWER_CASE: l.n.toLowerCase() }),
                           ),
                           jCard({
-                            tag: "Move a Batch",
+                            tag: FL_I18N.L("COUNTERFEIT_MOVE_A_BATCH_2"),
                             iconSrc: e("1f46e"),
-                            title: "It's a Sting!",
-                            lead: `The ${l.n.toLowerCase()} was wearing a wire. Secret Service agents swarm the meeting and seize the ${n(i)} in fake bills you brought.`,
+                            title: FL_I18N.L("COUNTERFEIT_IT_S_A_STING"),
+                            lead: FL_I18N.L("COUNTERFEIT_THE_WAS_WEARING_A_WIRE", { TO_LOWER_CASE: l.n.toLowerCase(), N: n(i) }),
                             choices: [
                               [
-                                "Continue",
+                                FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
                                 () => {
                                   screen.classList.remove("open"), busted("counterfeiting");
                                 },
@@ -1356,11 +1356,11 @@
                         D(1 + Math.ceil((r * o.denom) / l.heatPer)),
                         setTimeout(chaChing, 500),
                         say(
-                          `I sold ${r.toLocaleString()} fake $${o.denom} bills to a ${l.n.toLowerCase()} for ${n(s)}.`,
+                          FL_I18N.L("COUNTERFEIT_I_SOLD_FAKE_BILLS_TO", { TO_LOCALE_STRING: r.toLocaleString(), DENOM: o.denom, TO_LOWER_CASE: l.n.toLowerCase(), N: n(s) }),
                         ),
                         K(
-                          "Deal Done",
-                          `The ${l.n.toLowerCase()} counts the stack, nods and hands you ${n(s)} in real cash.`,
+                          FL_I18N.L("COUNTERFEIT_DEAL_DONE"),
+                          FL_I18N.L("COUNTERFEIT_THE_COUNTS_THE_STACK_NODS", { TO_LOWER_CASE: l.n.toLowerCase(), N: n(s) }),
                           l.ico,
                         );
                     })(t, o, c, h),
@@ -1375,40 +1375,40 @@
   function re() {
     const t = i(),
       a = Object.entries(B).filter(([e]) => !t.contacts.includes(e));
-    if (!a.length) return K("Find a Contact", "You already know every buyer worth knowing.", e("1f91d"));
+    if (!a.length) return K(FL_I18N.L("COUNTERFEIT_FIND_A_CONTACT_2"), FL_I18N.L("COUNTERFEIT_YOU_ALREADY_KNOW_EVERY_BUYER"), e("1f91d"));
     jCard({
-      tag: "Find a Contact",
+      tag: FL_I18N.L("COUNTERFEIT_FIND_A_CONTACT_2"),
       iconSrc: e("1f91d"),
-      title: "Who do you want to find?",
+      title: FL_I18N.L("COUNTERFEIT_WHO_DO_YOU_WANT_TO"),
       close: _,
-      lead: "Asking around costs money, and you never know who's an informant.",
-      rows: a.map(([, e]) => [e.n, `${n(e.cost)} to ask around`]),
+      lead: FL_I18N.L("COUNTERFEIT_ASKING_AROUND_COSTS_MONEY_AND"),
+      rows: a.map(([, e]) => [e.n, FL_I18N.L("COUNTERFEIT_TO_ASK_AROUND", { N: n(e.cost) })]),
       choices: a.map(([i, a]) => [
         `${a.n} (${n(a.cost)})`,
         () =>
           state.money < a.cost
             ? K(
-                "Not Enough Money",
-                `Asking around for a ${a.n.toLowerCase()} costs ${n(a.cost)}.`,
+                FL_I18N.L("COUNTERFEIT_NOT_ENOUGH_MONEY"),
+                FL_I18N.L("COUNTERFEIT_ASKING_AROUND_FOR_A_COSTS", { TO_LOWER_CASE: a.n.toLowerCase(), N: n(a.cost) }),
                 e("1f4b8"),
               )
             : ((state.money -= a.cost),
               renderStats(),
               chance(0.12)
                 ? (D(15),
-                  say("Someone I asked about selling fake money tipped off the police."),
+                  say(FL_I18N.L("COUNTERFEIT_SOMEONE_I_ASKED_ABOUT_SELLING")),
                   K(
-                    "Informant",
-                    "Someone you asked around with turned out to be an informant. Your heat just went way up.",
+                    FL_I18N.L("MAFIA_INFORMANT"),
+                    FL_I18N.L("COUNTERFEIT_SOMEONE_YOU_ASKED_AROUND_WITH"),
                     e("1f46e"),
                   ))
                 : chance(a.find)
                   ? (t.contacts.push(i),
-                    say(`I made contact with a ${a.n.toLowerCase()} who buys fake money.`),
-                    void K("New Contact", `You've been introduced to a ${a.n.toLowerCase()}. ${a.d}`, a.ico))
+                    say(FL_I18N.L("COUNTERFEIT_I_MADE_CONTACT_WITH_A", { TO_LOWER_CASE: a.n.toLowerCase() })),
+                    void K(FL_I18N.L("COUNTERFEIT_NEW_CONTACT"), FL_I18N.L("COUNTERFEIT_YOU_VE_BEEN_INTRODUCED_TO", { TO_LOWER_CASE: a.n.toLowerCase(), D: a.d }), a.ico))
                   : K(
-                      "No Luck",
-                      `Nobody would point you to a ${a.n.toLowerCase()}. Your money's gone.`,
+                      FL_I18N.L("COUNTERFEIT_NO_LUCK"),
+                      FL_I18N.L("COUNTERFEIT_NOBODY_WOULD_POINT_YOU_TO", { TO_LOWER_CASE: a.n.toLowerCase() }),
                       a.ico,
                     )),
       ]),
@@ -1417,27 +1417,27 @@
   function se() {
     const e = i();
     jCard({
-      tag: "Test a Bill",
+      tag: FL_I18N.L("COUNTERFEIT_TEST_A_BILL_2"),
       iconSrc: "jobev/magnifier.png",
-      title: "Which stack?",
+      title: FL_I18N.L("COUNTERFEIT_WHICH_STACK"),
       close: _,
       choices: e.stacks.map((e) => [
         `$${e.denom} (${e.n.toLocaleString()} bills)`,
         () => {
           a("pen-mark.mp3", 0.8);
           const t = "bleach" === e.paper,
-            n = F("pen") || t ? "stays yellow (passes)" : "turns black (fails)",
+            n = F("pen") || t ? FL_I18N.L("COUNTERFEIT_STAYS_YELLOW_PASSES") : FL_I18N.L("COUNTERFEIT_TURNS_BLACK_FAILS"),
             i = F("uv")
-              ? "glows the right color (passes)"
+              ? FL_I18N.L("COUNTERFEIT_GLOWS_THE_RIGHT_COLOR_PASSES")
               : t
-                ? "glows faintly (iffy)"
-                : "stays dark (fails)";
-          K("Test Results", "You run the same checks a cashier would.", "jobev/magnifier.png"),
+                ? FL_I18N.L("COUNTERFEIT_GLOWS_FAINTLY_IFFY")
+                : FL_I18N.L("COUNTERFEIT_STAYS_DARK_FAILS");
+          K(FL_I18N.L("COUNTERFEIT_TEST_RESULTS"), FL_I18N.L("COUNTERFEIT_YOU_RUN_THE_SAME_CHECKS"), "jobev/magnifier.png"),
             ev
               .querySelector(".lead")
               .insertAdjacentHTML(
                 "afterend",
-                `<table class="jc"><tbody><tr><td><b>Detector pen:</b> ${n}</td></tr><tr><td><b>UV light:</b> ${i}</td></tr><tr><td><b>Look and feel:</b> <span style="color:${z(e.q)}">${G(e.q)}</span></td></tr><tr><td><b>Bill scanner:</b> ${e.q >= 92 ? "passes" : e.q >= 80 ? "sometimes passes" : "fails"}</td></tr></tbody></table>`,
+                `<table class="jc"><tbody><tr><td><b>${FL_I18N.L("COUNTERFEIT_DETECTOR_PEN")}</b> ${n}</td></tr><tr><td><b>${FL_I18N.L("COUNTERFEIT_UV_LIGHT")}</b> ${i}</td></tr><tr><td><b>${FL_I18N.L("COUNTERFEIT_LOOK_AND_FEEL")}</b> <span style="color:${z(e.q)}">${G(e.q)}</span></td></tr><tr><td><b>${FL_I18N.L("COUNTERFEIT_BILL_SCANNER")}</b> ${e.q >= 92 ? "passes" : e.q >= 80 ? FL_I18N.L("COUNTERFEIT_SOMETIMES_PASSES") : "fails"}</td></tr></tbody></table>`,
               );
         },
       ]),
@@ -1446,15 +1446,15 @@
   function ce() {
     const e = N();
     "function" == typeof syncProfile && syncProfile(),
-      (sTitle.textContent = "SUPPLY SHOPS"),
+      (sTitle.textContent = FL_I18N.L("COUNTERFEIT_SUPPLY_SHOPS_2")),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = _),
       (sList.innerHTML =
-        '<div class="sec">Stores</div>' +
+        `<div class="sec">${FL_I18N.L("COUNTERFEIT_STORES")}</div>` +
         P.filter((e) => !e.dark)
           .map((t) => le(t, e[t.k]))
           .join("") +
-        '<div class="sec">Black Market</div>' +
+        `<div class="sec">${FL_I18N.L("ARTTHEFT_BLACK_MARKET")}</div>` +
         P.filter((e) => e.dark)
           .map((t) => le(t, e[t.k]))
           .join("")),
@@ -1477,10 +1477,10 @@
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = ce);
     const a = [
-        ["Printers", C],
-        ["Ink & Toner", L.filter((e) => e.ink)],
-        ["Paper", L.filter((e) => e.paper)],
-        ["Security Features", M],
+        [FL_I18N.L("COUNTERFEIT_PRINTERS"), C],
+        [FL_I18N.L("COUNTERFEIT_INK_TONER"), L.filter((e) => e.ink)],
+        [FL_I18N.L("MUSICIAN_PAPER"), L.filter((e) => e.paper)],
+        [FL_I18N.L("COUNTERFEIT_SECURITY_FEATURES"), M],
       ]
         .map(([t, n]) => [t, n.filter((t) => t.shop === e)])
         .filter(([, e]) => e.length),
@@ -1499,17 +1499,17 @@
                   n = A();
                 if (e.max)
                   return t.printer === e.k
-                    ? '<strong class="cf-own">You own this</strong>'
-                    : `Quality +${e.q} · up to ${e.max.toLocaleString()} bills a run`;
+                    ? `<strong class="cf-own">${FL_I18N.L("COUNTERFEIT_YOU_OWN_THIS")}</strong>`
+                    : FL_I18N.L("COUNTERFEIT_QUALITY_UP_TO_BILLS_A", { Q: e.q, TO_LOCALE_STRING: e.max.toLocaleString() });
                 if (e.units) {
                   const t = e.paper || (n && n.ink === e.ink);
-                  return `Enough for ${e.units.toLocaleString()} bills${t ? "" : ' · <strong class="cf-no">Wrong printer</strong>'}`;
+                  return FL_I18N.L("COUNTERFEIT_ENOUGH_FOR_BILLS_2", { TO_LOCALE_STRING: e.units.toLocaleString(), VALUE: t ? "" : ' · <strong class="cf-no">Wrong printer</strong>' });
                 }
                 return F(e.k)
-                  ? '<strong class="cf-own">Installed</strong>'
+                  ? `<strong class="cf-own">${FL_I18N.L("COUNTERFEIT_INSTALLED")}</strong>`
                   : e.q
-                    ? `Quality +${e.q}`
-                    : "Beats detector pens";
+                    ? FL_I18N.L("COUNTERFEIT_QUALITY", { Q: e.q })
+                    : FL_I18N.L("COUNTERFEIT_BEATS_DETECTOR_PENS");
               })(e)}</span></div>${DOTS}</div>`;
             })
             .join(""),
@@ -1531,40 +1531,40 @@
       s = M.includes(e),
       c = r ? a.printer === e.k : s && F(e.k),
       l = !e.units || e.paper || (o && o.ink === e.ink),
-      h = [["Price", n(e.cost)]];
+      h = [[FL_I18N.L("HOUSING_CARS_PRICE"), n(e.cost)]];
     r &&
       h.push(
-        ["Bill quality", `+${e.q}`],
-        ["Best it can ever do", G(e.cap)],
-        ["Bills per run", e.max.toLocaleString()],
-        ["Takes", j[e.ink]],
+        [FL_I18N.L("COUNTERFEIT_BILL_QUALITY"), `+${e.q}`],
+        [FL_I18N.L("COUNTERFEIT_BEST_IT_CAN_EVER_DO"), G(e.cap)],
+        [FL_I18N.L("COUNTERFEIT_BILLS_PER_RUN"), e.max.toLocaleString()],
+        [FL_I18N.L("COUNTERFEIT_TAKES"), j[e.ink]],
       ),
       e.units &&
         h.push(
-          ["Good for", `${e.units.toLocaleString()} bills`],
-          ["You have", `${(e.ink ? a.ink[e.ink] : a.paper[e.paper]) || 0} bills' worth`],
+          [FL_I18N.L("MARKET_HORSES_GOOD_FOR"), FL_I18N.L("COUNTERFEIT_BILLS", { TO_LOCALE_STRING: e.units.toLocaleString() })],
+          [FL_I18N.L("COUNTERFEIT_YOU_HAVE"), FL_I18N.L("COUNTERFEIT_BILLS_WORTH", { INK: (e.ink ? a.ink[e.ink] : a.paper[e.paper]) || 0 })],
         ),
       s &&
         h.push(
-          ["Bill quality", e.q ? `+${e.q}` : "No change"],
+          [FL_I18N.L("COUNTERFEIT_BILL_QUALITY"), e.q ? `+${e.q}` : FL_I18N.L("SALON_SURGERY_NO_CHANGE")],
           [
-            "Beats",
+            FL_I18N.L("COUNTERFEIT_BEATS"),
             {
-              pen: "detector pens",
-              uv: "UV lights",
-              thread: "close looks",
-              mark: "holding it up to the light",
-              holo: "close looks at big bills",
+              pen: FL_I18N.L("COUNTERFEIT_DETECTOR_PENS"),
+              uv: FL_I18N.L("COUNTERFEIT_UV_LIGHTS"),
+              thread: FL_I18N.L("COUNTERFEIT_CLOSE_LOOKS"),
+              mark: FL_I18N.L("COUNTERFEIT_HOLDING_IT_UP_TO_THE"),
+              holo: FL_I18N.L("COUNTERFEIT_CLOSE_LOOKS_AT_BIG_BILLS"),
             }[e.k],
           ],
         );
     const d = r && o && !c ? Math.round(0.3 * o.cost) : 0;
-    d && h.push([`Trade in your ${o.n}`, `-${n(d)}`]);
+    d && h.push([FL_I18N.L("COUNTERFEIT_TRADE_IN_YOUR", { N: o.n }), `-${n(d)}`]);
     const f = c
       ? []
       : e.units
-        ? [1, 5, 20].map((i) => [`Buy ${1 === i ? "one" : i} (${n(e.cost * i)})`, () => fe(e, i, t)])
-        : [[`Buy it (${n(e.cost - d)})`, () => fe(e, 1, t, d)]];
+        ? [1, 5, 20].map((i) => [FL_I18N.L("COUNTERFEIT_BUY", { VALUE: 1 === i ? "one" : i, N: n(e.cost * i) }), () => fe(e, i, t)])
+        : [[FL_I18N.L("COUNTERFEIT_BUY_IT", { N: n(e.cost - d) }), () => fe(e, 1, t, d)]];
     jCard({
       tag: N()[t],
       iconSrc: e.spr,
@@ -1572,8 +1572,8 @@
       close: () => he(t),
       lead:
         e.d +
-        (l ? "" : '<br><br><strong class="cf-no">This won\'t fit your printer.</strong>') +
-        (c ? '<br><br><strong class="cf-own">You already own this.</strong>' : ""),
+        (l ? "" : `<br><br><strong class="cf-no">${FL_I18N.L("COUNTERFEIT_THIS_WON_T_FIT_YOUR")}</strong>`) +
+        (c ? `<br><br><strong class="cf-own">${FL_I18N.L("COUNTERFEIT_YOU_ALREADY_OWN_THIS")}</strong>` : ""),
       rows: h,
       choices: f,
     }),
@@ -1589,8 +1589,8 @@
       return jCard({
         tag: N()[r],
         iconSrc: e("1f4b8"),
-        title: "Not Enough Money",
-        lead: `That costs ${n(l)}. You only have ${n(state.money)}.`,
+        title: FL_I18N.L("COUNTERFEIT_NOT_ENOUGH_MONEY"),
+        lead: FL_I18N.L("COUNTERFEIT_THAT_COSTS_YOU_ONLY_HAVE", { N: n(l), N_2: n(state.money) }),
         ok: () => de(t, r),
       });
     (state.money -= l),
@@ -1603,13 +1603,13 @@
           ? ((t.ink ? c.ink : c.paper)[t.ink || t.paper] =
               ((t.ink ? c.ink[t.ink] : c.paper[t.paper]) || 0) + t.units * o)
           : c.addons.push(t.k),
-      say(`I bought ${o > 1 ? `${o} × ` : "a "}${t.n} at ${N()[r]}.`);
+      say(FL_I18N.L("COUNTERFEIT_I_BOUGHT_AT", { VALUE: o > 1 ? `${o} × ` : "a ", N: t.n, N_2: N()[r] }));
     const d = t.max
-      ? `${h ? `You trade in your ${h.n} and haul the ${t.n} home.` : `You haul the ${t.n} home.`} Your bills will now come out ${G(H()).toLowerCase()}.`
+      ? FL_I18N.L("COUNTERFEIT_YOUR_BILLS_WILL_NOW_COME", { VALUE: h ? FL_I18N.L("COUNTERFEIT_YOU_TRADE_IN_YOUR_AND", { N: h.n, N_2: t.n }) : FL_I18N.L("COUNTERFEIT_YOU_HAUL_THE_HOME", { N: t.n }), TO_LOWER_CASE: G(H()).toLowerCase() })
       : t.units
-        ? `You now have ${t.ink ? `${j[t.ink]} for ${c.ink[t.ink].toLocaleString()}` : `${T.find((e) => e.k === t.paper).n.toLowerCase()} for ${c.paper[t.paper].toLocaleString()}`} bills.`
-        : `Installed. Your bills now come out ${G(H()).toLowerCase()}.`;
-    jCard({ tag: N()[r], iconSrc: t.spr, title: "Purchased", lead: d, ok: () => he(r) }),
+        ? FL_I18N.L("COUNTERFEIT_YOU_NOW_HAVE_BILLS", { VALUE: t.ink ? `${j[t.ink]} for ${c.ink[t.ink].toLocaleString()}` : `${T.find((e) => e.k === t.paper).n.toLowerCase()} for ${c.paper[t.paper].toLocaleString()}` })
+        : FL_I18N.L("COUNTERFEIT_INSTALLED_YOUR_BILLS_NOW_COME", { TO_LOWER_CASE: G(H()).toLowerCase() });
+    jCard({ tag: N()[r], iconSrc: t.spr, title: FL_I18N.L("COUNTERFEIT_PURCHASED"), lead: d, ok: () => he(r) }),
       ev
         .querySelector(".jcw h4")
         .insertAdjacentHTML("afterend", `<div class="cf-spr"><img src="${t.spr}" alt=""></div>`);
@@ -1618,28 +1618,28 @@
     const e = i(),
       t = A();
     jCard({
-      tag: "Your Stash",
+      tag: FL_I18N.L("COUNTERFEIT_YOUR_STASH_2"),
       iconSrc: "jobev/vault.png",
-      title: "Your Stash",
+      title: FL_I18N.L("COUNTERFEIT_YOUR_STASH_2"),
       close: _,
       lead: e.stacks.length
-        ? `${W().toLocaleString()} fake bills worth ${n(R())}.`
-        : "No fake bills yet. Time to print.",
+        ? FL_I18N.L("COUNTERFEIT_FAKE_BILLS_WORTH", { TO_LOCALE_STRING: W().toLocaleString(), N: n(R()) })
+        : FL_I18N.L("COUNTERFEIT_NO_FAKE_BILLS_YET_TIME"),
       rows: [
         ...e.stacks.map((e) => [
           `$${e.denom} × ${e.n.toLocaleString()}`,
           `<span style="color:${z(e.q)}">${G(e.q)}</span> · ${T.find((t) => t.k === e.paper).n}`,
         ]),
-        ["Printer", t ? t.n : "None"],
+        [FL_I18N.L("AVATAR_AND_PRINTER"), t ? t.n : FL_I18N.L("JOBS_NONE")],
         ...Object.entries(e.ink)
           .filter(([, e]) => e > 0)
-          .map(([e, t]) => [j[e][0].toUpperCase() + j[e].slice(1), `${t.toLocaleString()} bills' worth`]),
+          .map(([e, t]) => [j[e][0].toUpperCase() + j[e].slice(1), FL_I18N.L("COUNTERFEIT_BILLS_WORTH_2", { TO_LOCALE_STRING: t.toLocaleString() })]),
         ...T.filter((t) => e.paper[t.k] > 0).map((t) => [
           t.n,
-          `${e.paper[t.k].toLocaleString()} bills' worth`,
+          FL_I18N.L("COUNTERFEIT_BILLS_WORTH_2", { TO_LOCALE_STRING: e.paper[t.k].toLocaleString() }),
         ]),
         ...(e.addons.length
-          ? [["Security features", e.addons.map((e) => M.find((t) => t.k === e).n).join(", ")]]
+          ? [[FL_I18N.L("COUNTERFEIT_SECURITY_FEATURES_2"), e.addons.map((e) => M.find((t) => t.k === e).n).join(", ")]]
           : []),
       ],
     });
@@ -1648,46 +1648,46 @@
     const t = i();
     (t.lowYear = state.age),
       (t.heat = Math.max(0, t.heat - rint(10, 20))),
-      say("I decided to lay low and stop counterfeiting for a while."),
+      say(FL_I18N.L("COUNTERFEIT_I_DECIDED_TO_LAY_LOW")),
       K(
-        "Laying Low",
-        "You pack the press away under a tarp and stay off the radar this year. Your heat will cool off faster.",
+        FL_I18N.L("COUNTERFEIT_LAYING_LOW"),
+        FL_I18N.L("COUNTERFEIT_YOU_PACK_THE_PRESS_AWAY"),
         e("1f576-fe0f"),
       );
   }
   function ye() {
     jCard({
-      tag: "Counterfeiting",
+      tag: FL_I18N.L("CRIME_AND_COUNTERFEITING"),
       iconSrc: e("1f525"),
-      title: "Burn the Evidence?",
+      title: FL_I18N.L("COUNTERFEIT_BURN_THE_EVIDENCE_2"),
       close: _,
-      lead: `This destroys all ${W().toLocaleString()} fake bills (${n(R())}).`,
+      lead: FL_I18N.L("COUNTERFEIT_THIS_DESTROYS_ALL_FAKE_BILLS", { TO_LOCALE_STRING: W().toLocaleString(), N: n(R()) }),
       choices: [
         [
-          "Burn it all",
+          FL_I18N.L("COUNTERFEIT_BURN_IT_ALL"),
           () => {
             const t = i();
             (t.stacks = []),
               (t.heat = Math.max(0, t.heat - 10)),
               a("a16_sndFlashlightOn.wav", 0.6),
-              say("I burned all of my counterfeit money."),
-              K("Burned", "You feed every last bill into a barrel fire. No evidence, no case.", e("1f525"));
+              say(FL_I18N.L("COUNTERFEIT_I_BURNED_ALL_OF_MY")),
+              K(FL_I18N.L("CLIQUES_BURNED"), FL_I18N.L("COUNTERFEIT_YOU_FEED_EVERY_LAST_BILL"), e("1f525"));
           },
         ],
-        ["Never mind", _],
+        [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), _],
       ],
     });
   }
   function ge() {
     jCard({
-      tag: "Counterfeiting",
+      tag: FL_I18N.L("CRIME_AND_COUNTERFEITING"),
       iconSrc: "jobev/flag-white.png",
-      title: "Give Up?",
+      title: FL_I18N.L("COUNTERFEIT_GIVE_UP"),
       close: _,
-      lead: "You'll destroy your setup and every fake bill. Your heat won't disappear overnight.",
+      lead: FL_I18N.L("COUNTERFEIT_YOU_LL_DESTROY_YOUR_SETUP"),
       choices: [
         [
-          "Shut it down",
+          FL_I18N.L("MILEV_GENERAL_SHUT_IT_DOWN"),
           () => {
             const e = i(),
               t = e.heat,
@@ -1695,17 +1695,17 @@
               a = e.stores;
             (state.counterfeit = null),
               Object.assign(i(), { heat: t, banned: n, stores: a }),
-              say("I shut down my counterfeiting operation for good."),
+              say(FL_I18N.L("COUNTERFEIT_I_SHUT_DOWN_MY_COUNTERFEITING")),
               screen.classList.remove("open"),
               notice(
-                "Out of the Game",
-                "You smash the printer, burn the plates and walk away from counterfeiting.",
+                FL_I18N.L("COUNTERFEIT_OUT_OF_THE_GAME"),
+                FL_I18N.L("COUNTERFEIT_YOU_SMASH_THE_PRINTER_BURN"),
                 null,
                 !0,
               );
           },
         ],
-        ["Never mind", _],
+        [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), _],
       ],
     });
   }
@@ -1714,11 +1714,11 @@
       .sort(() => Math.random() - 0.5)
       .slice(0, 4);
     jCard({
-      tag: "Counterfeiting",
+      tag: FL_I18N.L("CRIME_AND_COUNTERFEITING"),
       iconSrc: "jobev/disguise-mask.png",
-      title: "Rename",
+      title: FL_I18N.L("COUNTERFEIT_RENAME"),
       close: _,
-      lead: "What should the street call you?",
+      lead: FL_I18N.L("COUNTERFEIT_WHAT_SHOULD_THE_STREET_CALL"),
       choices: e.map((e) => [
         e,
         () => {
@@ -1745,17 +1745,17 @@
             (t.paper = {}),
             (t.addons = []),
             (t.heat = 30),
-            say("The Secret Service raided my counterfeiting operation."),
+            say(FL_I18N.L("COUNTERFEIT_THE_SECRET_SERVICE_RAIDED_MY")),
             a("siren.mp3", 0.35),
-            crimeSnd("Cops"),
+            crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")),
             jCard({
-              tag: "Counterfeiting",
+              tag: FL_I18N.L("CRIME_AND_COUNTERFEITING"),
               iconSrc: e("1f46e"),
-              title: "Secret Service Raid",
-              lead: `Federal agents kick your door in at dawn.${o ? ` They haul away your ${o}` : ""}${i ? `${o ? " and" : " They seize"} ${n(i)} in fake bills` : ""}.`,
+              title: FL_I18N.L("COUNTERFEIT_SECRET_SERVICE_RAID"),
+              lead: FL_I18N.L("COUNTERFEIT_FEDERAL_AGENTS_KICK_YOUR_DOOR", { VALUE: o ? ` They haul away your ${o}` : "", VALUE_2: i ? FL_I18N.L("COUNTERFEIT_IN_FAKE_BILLS", { VALUE: o ? " and" : " They seize", N: n(i) }) : "" }),
               choices: [
                 [
-                  "Continue",
+                  FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
                   () => {
                     screen.classList.remove("open"), busted("counterfeiting");
                   },
@@ -1767,22 +1767,22 @@
     (window.COUNTERFEIT = {
       open: function () {
         if (state.age < 16)
-          return notice("Counterfeiting", "You're too young to start printing money.", null, !0);
+          return notice(FL_I18N.L("CRIME_AND_COUNTERFEITING"), FL_I18N.L("COUNTERFEIT_YOU_RE_TOO_YOUNG_TO"), null, !0);
         if (!i().alias)
           return (function () {
             const e = Q.slice()
               .sort(() => Math.random() - 0.5)
               .slice(0, 3);
             jCard({
-              tag: "Crime",
+              tag: FL_I18N.L("SETUP_AND_CRIME"),
               iconSrc: t,
-              title: "Counterfeiting",
+              title: FL_I18N.L("CRIME_AND_COUNTERFEITING"),
               close: !0,
-              lead: "You've read every article about how fake money gets made. Printing it takes a setup, ink, paper and nerve. Pick the name your operation will go by.",
+              lead: FL_I18N.L("COUNTERFEIT_YOU_VE_READ_EVERY_ARTICLE"),
               choices: e.map((e) => [
                 e,
                 () => {
-                  (i().alias = e), say(`I started a counterfeiting operation. They call me "${e}."`), V();
+                  (i().alias = e), say(FL_I18N.L("COUNTERFEIT_I_STARTED_A_COUNTERFEITING_OPERATION", { E: e })), V();
                 },
               ]),
             });

@@ -28,7 +28,7 @@
 function openMainMenu() {
   syncProfile();
   sProfile.replaceChildren();
-  sTitle.textContent = "MAIN MENU";
+  sTitle.textContent = L("MENUS_AND_MAIN_MENU");
   sSub.style.display = "none";
   sBack.innerHTML = X_ICON;
   sBack.onclick = () => screen.classList.remove("open");
@@ -37,38 +37,38 @@ function openMainMenu() {
   const menuIcon = (name) => `menu/${name}.png`;
   const accCount = Object.values(state.acc).filter(Boolean).length;
   sList.innerHTML =
-    '<div class="sec">Store</div>' +
-    row("market", menuIcon("cart"), "NaBlooLife Marketplace", "Discover new ways to play!", CHEV, "mm-gold") +
-    '<div class="sec">My Lives</div>' +
-    row("newlife", menuIcon("bang"), "New Life", "Save this life and start a new one", DOTS) +
-    row("save", menuIcon("floppy-disk"), "Save Life", "Save this life in this browser", DOTS) +
-    row("lives", menuIcon("users"), "View Past Lives", "Switch between your saved lives") +
-    '<div class="sec">My Stuff</div>' +
-    row("stuff", menuIcon("shopping-bags"), "My Stuff", "Use your account-wide perks", DOTS) +
-    '<div class="sec">Community</div>' +
+    `<div class="sec">${FL_I18N.L("KID_EVENTS_STORE")}</div>` +
+    row("market", menuIcon("cart"), L("MENUS_AND_NABLOOLIFE_MARKETPLACE"), L("MENUS_AND_DISCOVER_NEW_WAYS_TO_PLAY"), CHEV, "mm-gold") +
+    `<div class="sec">${FL_I18N.L("MENUS_AND_MY_LIVES")}</div>` +
+    row("newlife", menuIcon("bang"), L("MENUS_AND_NEW_LIFE"), L("MENUS_AND_SAVE_THIS_LIFE_AND_START"), DOTS) +
+    row("save", menuIcon("floppy-disk"), L("MENUS_AND_SAVE_LIFE"), L("MENUS_AND_SAVE_THIS_LIFE_IN_THIS"), DOTS) +
+    row("lives", menuIcon("users"), L("MENUS_AND_VIEW_PAST_LIVES"), L("MENUS_AND_SWITCH_BETWEEN_YOUR_SAVED_LIVES")) +
+    `<div class="sec">${FL_I18N.L("MENUS_AND_MY_STUFF")}</div>` +
+    row("stuff", menuIcon("shopping-bags"), L("MENUS_AND_MY_STUFF"), L("MENUS_AND_USE_YOUR_ACCOUNT_WIDE_PERKS"), DOTS) +
+    `<div class="sec">${FL_I18N.L("WEB_AND_COMMUNITY")}</div>` +
     row(
       "community",
       "emoji/1f5e3-fe0f.png",
-      "NaBlooLife Community",
-      "See what other NaBlooLife players are doing",
+      L("MENUS_AND_NABLOOLIFE_COMMUNITY"),
+      L("MENUS_AND_SEE_WHAT_OTHER_NABLOOLIFE_PLAYERS"),
     ) +
-    '<div class="sec">Collectibles</div>' +
-    row("acc", menuIcon("hat-womens"), `Accessories <em>(${accCount})</em>`, "Own them all") +
-    row("ach", menuIcon("trophy"), `Achievements <em>(${achSeen.size}/410)</em>`, "Earn them all") +
-    '<div class="sec">Stats</div>' +
-    row("cemetery", menuIcon("skull-and-bones"), "Cemetery", "Compare your past lives") +
-    '<div class="sec">Configure</div>' +
-    row("cities", menuIcon("cityscape"), "Custom Cities", "Add your hometown to the game!") +
-    row("people", menuIcon("hand-writing"), "Custom People", "Make your friends appear in the game!") +
-    row("sports", menuIcon("basketball"), "Edit Sports Teams", "Change team names & more!") +
-    row("fav", menuIcon("heart-yellow"), "Favorite Activities", "Customize your favorites") +
-    row("help", menuIcon("help-center"), "Help", "Seek help and/or contact us", DOTS) +
-    row("jobpacks", menuIcon("top-hat"), "Job Packs", "Collect them all", "", "dis") +
-    row("expansion", "emoji/1f4bc.png", "Expansion Packs", "") +
-    row("settings", menuIcon("gear"), "Settings", "", CHEV, "") +
-    row("themes", menuIcon("moon-crescent"), "Themes", "") +
-    row("redeem", menuIcon("star"), "Redeem Code", "Redeem a gift code", DOTS) +
-    '<div class="mm-foot">NaBlooLife v0.2<br>99% bug-free. The other 1% is a feature.<span class="solo">Made by Nan089111 and ItzBloodie.dev</span></div>';
+    `<div class="sec">${FL_I18N.L("HOUSING_CARS_COLLECTIBLES")}</div>` +
+    row("acc", menuIcon("hat-womens"), `${FL_I18N.L("WEB_AND_ACCESSORIES")} <em>(${accCount})</em>`, L("MENUS_AND_OWN_THEM_ALL")) +
+    row("ach", menuIcon("trophy"), `${FL_I18N.L("MENUS_AND_ACHIEVEMENTS")} <em>(${achSeen.size}/410)</em>`, L("MENUS_AND_EARN_THEM_ALL")) +
+    `<div class="sec">${FL_I18N.L("ERA_ACTIVITIES_STATS")}</div>` +
+    row("cemetery", menuIcon("skull-and-bones"), FL_I18N.L("MENUS_AND_CEMETERY"), L("MENUS_AND_COMPARE_YOUR_PAST_LIVES")) +
+    `<div class="sec">${FL_I18N.L("MENUS_AND_CONFIGURE")}</div>` +
+    row("cities", menuIcon("cityscape"), L("MENUS_AND_CUSTOM_CITIES"), L("MENUS_AND_ADD_YOUR_HOMETOWN_TO_THE")) +
+    row("people", menuIcon("hand-writing"), L("MENUS_AND_CUSTOM_PEOPLE"), L("MENUS_AND_MAKE_YOUR_FRIENDS_APPEAR_IN")) +
+    row("sports", menuIcon("basketball"), L("MENUS_AND_EDIT_SPORTS_TEAMS"), L("MENUS_AND_CHANGE_TEAM_NAMES_MORE")) +
+    row("fav", menuIcon("heart-yellow"), L("MENUS_AND_FAVORITE_ACTIVITIES"), L("MENUS_AND_CUSTOMIZE_YOUR_FAVORITES")) +
+    row("help", menuIcon("help-center"), FL_I18N.L("COWORKER_EVENTS_HELP"), L("MENUS_AND_SEEK_HELP_AND_OR_CONTACT"), DOTS) +
+    row("jobpacks", menuIcon("top-hat"), L("MENUS_AND_JOB_PACKS"), L("MENUS_AND_COLLECT_THEM_ALL"), "", "dis") +
+    row("expansion", "emoji/1f4bc.png", L("MENUS_AND_EXPANSION_PACKS"), "") +
+    row("settings", menuIcon("gear"), FL_I18N.L("MENUS_AND_SETTINGS"), "", CHEV, "") +
+    row("themes", menuIcon("moon-crescent"), FL_I18N.L("MENUS_AND_THEMES"), "") +
+    row("redeem", menuIcon("star"), L("MENUS_AND_REDEEM_CODE"), L("MENUS_AND_REDEEM_A_GIFT_CODE"), DOTS) +
+    `<div class="mm-foot">${FL_I18N.L("MENUS_AND_NABLOOLIFE_V0_2")}<br>${FL_I18N.L("MENUS_AND_99_BUG_FREE_THE_OTHER")}<span class="solo">${FL_I18N.L("MENUS_AND_MADE_BY_NAN089111_AND_ITZBLOODIE")}</span></div>`;
   const phone = document.querySelector(".phone");
   const flat = phone.classList.contains("flui");
   if (flat) {
@@ -99,7 +99,7 @@ function openMainMenu() {
     });
     const redeemText = sList.querySelector('[data-mm="redeem"] .t span');
     if (redeemText) {
-      redeemText.textContent = "Redeem a mod code";
+      redeemText.textContent = L("MENUS_AND_REDEEM_A_MOD_CODE");
     }
   }
   const actions = {
@@ -128,7 +128,7 @@ function openMainMenu() {
       openModSettings();
       sBack.onclick = openMainMenu;
     },
-    jobpacks: () => notice("Error", "Job Packs are not available right now.", null, true),
+    jobpacks: () => notice(FL_I18N.L("JOBS_AND_ERROR"), L("MENUS_AND_JOB_PACKS_ARE_NOT_AVAILABLE"), null, true),
     themes: openThemes,
     expansion: comingSoon,
     lives: openPastLives,
@@ -145,10 +145,10 @@ function openMainMenu() {
     save: () =>
       saveLife().then((success) =>
         success
-          ? notice("Success", "You've successfully saved this life in this browser!", null, true)
+          ? notice(FL_I18N.L("MENUS_AND_SUCCESS"), L("MENUS_AND_YOU_VE_SUCCESSFULLY_SAVED_THIS"), null, true)
           : notice(
-              "Not Saved",
-              "This life couldn't be saved. Your browser may be blocking site storage (private mode) or it's full.",
+              L("MENUS_AND_NOT_SAVED"),
+              L("MENUS_AND_THIS_LIFE_COULDN_T_BE"),
               null,
               true,
             ),
@@ -161,7 +161,7 @@ function openMainMenu() {
       if (!lifeLive || state.dead) {
         return done();
       }
-      iosConfirm("Confirm", "Do you want to save your current life and start a new life?", done);
+      iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("MENUS_AND_DO_YOU_WANT_TO_SAVE"), done);
     },
   };
   sList.querySelectorAll("[data-mm]").forEach(
@@ -182,22 +182,22 @@ function openMainMenu() {
 function openCommunity(back) {
   syncProfile();
   sProfile.replaceChildren();
-  sTitle.textContent = "NABLOOLIFE COMMUNITY";
+  sTitle.textContent = L("MENUS_AND_NABLOOLIFE_COMMUNITY_2");
   sSub.style.display = "none";
   sBack.innerHTML = back ? BACK_ICON : X_ICON;
   sBack.onclick = back || (() => screen.classList.remove("open"));
   const socialRow = (icon, handle, count, label) =>
     `<div class="row cm" data-cm><img src="community/${icon}.png"><div class="t"><b>${handle}${count ? ` <em>(${count})</em>` : ""}</b><span>${label}</span></div>${DOTS}</div>`;
   sList.innerHTML =
-    '<div class="sec">Social Media</div>' +
-    socialRow("social-instagram", "@BitLifeApp", "Instagram", "Enjoy our favorite NaBlooLife memes") +
-    socialRow("social-snapchat", "BitLifeApp", "Snapchat", "Get your NaBlooLife news in a Snap") +
-    socialRow("social-tiktok", "@BitLifeApp", "TikTok", "Follow our official TikTok account") +
-    socialRow("social-twitter", "@BitLifeApp", "Twitter", "Keep up on news from NaBlooLife HQ") +
-    socialRow("social-youtube", "/BitLifeApp", "YouTube", "View our favorite NaBlooLife videos") +
-    socialRow("help-center", "NaBlooLife Support", "", "Visit our help center") +
-    socialRow("help-center", "NaBlooLife Account", "", "Request account deletion") +
-    '<div class="act-surrender cm-tell" data-cm><img src="community/shout.png" alt=""><span>Tell a Friend...</span></div>';
+    `<div class="sec">${FL_I18N.L("PARENT_EVENTS_SOCIAL_MEDIA")}</div>` +
+    socialRow("social-instagram", "@BitLifeApp", FL_I18N.L("EMAIL_POOL_INSTAGRAM"), L("MENUS_AND_ENJOY_OUR_FAVORITE_NABLOOLIFE_MEMES")) +
+    socialRow("social-snapchat", "BitLifeApp", FL_I18N.L("EMAIL_POOL_SNAPCHAT"), L("MENUS_AND_GET_YOUR_NABLOOLIFE_NEWS_IN")) +
+    socialRow("social-tiktok", "@BitLifeApp", "TikTok", L("MENUS_AND_FOLLOW_OUR_OFFICIAL_TIKTOK_ACCOUNT")) +
+    socialRow("social-twitter", "@BitLifeApp", FL_I18N.L("EMAIL_POOL_TWITTER"), L("MENUS_AND_KEEP_UP_ON_NEWS_FROM")) +
+    socialRow("social-youtube", "/BitLifeApp", "YouTube", L("MENUS_AND_VIEW_OUR_FAVORITE_NABLOOLIFE_VIDEOS")) +
+    socialRow("help-center", L("MENUS_AND_NABLOOLIFE_SUPPORT"), "", L("MENUS_AND_VISIT_OUR_HELP_CENTER")) +
+    socialRow("help-center", L("MENUS_AND_NABLOOLIFE_ACCOUNT"), "", L("MENUS_AND_REQUEST_ACCOUNT_DELETION")) +
+    `<div class="act-surrender cm-tell" data-cm><img src="community/shout.png" alt=""><span>${FL_I18N.L("MENUS_AND_TELL_A_FRIEND")}</span></div>`;
   sList.querySelectorAll("[data-cm]").forEach((row) => (row.onclick = () => comingSoon()));
   sList.scrollTop = 0;
   screen.classList.add("open");
@@ -219,10 +219,10 @@ document.getElementById("ageBtn").addEventListener(
 syncHeirBtn();
 setInterval(syncHeirBtn, 60000);
 const LB_SORTS = [
-  ["age", "Age"],
-  ["networth", "Net Worth"],
-  ["children", "Children"],
-  ["lovers", "Lovers"],
+  ["age", FL_I18N.L("GAME_HTML_AGE")],
+  ["networth", L("RELATIONSHIPS_AND_NET_WORTH_2")],
+  ["children", FL_I18N.L("RELATIONSHIPS_AND_CHILDREN")],
+  ["lovers", FL_I18N.L("MENUS_AND_LOVERS")],
 ];
 const lbEsc = (str) =>
   String(str).replace(
@@ -238,12 +238,12 @@ const lbEsc = (str) =>
   );
 const lbScore = (person, col) =>
   col === "age"
-    ? `Age ${person.age}`
+    ? FL_I18N.L("MENUS_AND_AGE", { AGE: person.age })
     : col === "networth"
       ? `${person.net_worth < 0 ? "-" : ""}$${Math.abs(person.net_worth).toLocaleString("en-US")}`
       : col === "children"
-        ? `${person.children} ${person.children === 1 ? "Child" : "Children"}`
-        : `${person.lovers} ${person.lovers === 1 ? "Lover" : "Lovers"}`;
+        ? `${person.children} ${person.children === 1 ? FL_I18N.L("AVATAR_AND_CHILD") : FL_I18N.L("RELATIONSHIPS_AND_CHILDREN")}`
+        : `${person.lovers} ${person.lovers === 1 ? FL_I18N.L("RELATIONSHIPS_AND_LOVER") : FL_I18N.L("MENUS_AND_LOVERS")}`;
 /** Leaderboard column for each sort key. */
 const LB_COL = {
   age: "age",
@@ -304,11 +304,11 @@ async function openLeaderboards(sort = "age", silent = false) {
     loader.remove();
   }
   if (!data) {
-    return notice("Error", "Error", null, true);
+    return notice(FL_I18N.L("JOBS_AND_ERROR"), FL_I18N.L("JOBS_AND_ERROR"), null, true);
   }
   syncProfile();
   sProfile.replaceChildren();
-  sTitle.textContent = "TODAY'S LEADERBOARDS";
+  sTitle.textContent = L("MENUS_AND_TODAY_S_LEADERBOARDS");
   sSub.style.display = "none";
   screen.classList.add("lb");
   sBack.innerHTML = BACK_ICON;
@@ -317,7 +317,7 @@ async function openLeaderboards(sort = "age", silent = false) {
     openMainMenu();
   };
   const key = LB_COL[sort];
-  sList.innerHTML = `<div class="lb-sort"><span>Sort by:</span>${LB_SORTS.map(([lbKey, label]) => `<a data-lb="${lbKey}"${lbKey === sort ? ' class="on"' : ""}>${label}</a>`).join("")}</div><div class="sec">Version 0.2</div>${data.length ? data.map((entry) => `<div class="row lb-row cm"><img src="flags/${lbEsc(entry.country)}.png" alt=""><div class="t"><b>${((row) => 1 + data.filter((item) => item[key] > row[key]).length)(entry)}. ${lbEsc(entry.name)} <em>(${lbScore(entry, sort)})</em></b><span>Played in ${lbEsc(entry.city)}</span></div></div>`).join("") : '<div class="lb-empty">No scores in the last 24 hours yet.</div>'}`;
+  sList.innerHTML = `<div class="lb-sort"><span>${FL_I18N.L("MENUS_AND_SORT_BY")}</span>${LB_SORTS.map(([lbKey, label]) => `<a data-lb="${lbKey}"${lbKey === sort ? ' class="on"' : ""}>${label}</a>`).join("")}</div><div class="sec">${FL_I18N.L("MENUS_AND_VERSION_0_2")}</div>${data.length ? data.map((entry) => `<div class="row lb-row cm"><img src="flags/${lbEsc(entry.country)}.png" alt=""><div class="t"><b>${((row) => 1 + data.filter((item) => item[key] > row[key]).length)(entry)}. ${lbEsc(entry.name)} <em>(${lbScore(entry, sort)})</em></b><span>${FL_I18N.L("MENUS_AND_PLAYED_IN", { LB_ESC: lbEsc(entry.city) })}</span></div></div>`).join("") : `<div class="lb-empty">${FL_I18N.L("MENUS_AND_NO_SCORES_IN_THE_LAST")}</div>`}`;
   sList.querySelectorAll("[data-lb]").forEach(
     (btn) =>
       (btn.onclick = () => {
@@ -341,8 +341,8 @@ new MutationObserver(() => {
 });
 document.getElementById("sHelp").onclick = () =>
   notice(
-    "Today's Leaderboards",
-    "These are the top scores in the world over the last 24 hours.<br><br>Each new score lasts for one day on the leaderboard before falling off!<br><br>Net Worth scores are recorded for the first life in a legacy only!",
+    L("MENUS_AND_TODAY_S_LEADERBOARDS_2"),
+    `${FL_I18N.L("MENUS_AND_THESE_ARE_THE_TOP_SCORES")}<br><br>${FL_I18N.L("MENUS_AND_EACH_NEW_SCORE_LASTS_FOR")}<br><br>${FL_I18N.L("MENUS_AND_NET_WORTH_SCORES_ARE_RECORDED")}`,
     null,
     true,
   );
@@ -361,18 +361,18 @@ for (const J of ["discordLink"]) {
 // =================================================================================================
 function openCustomLife() {
   play("choice");
-  sTitle.textContent = "CUSTOM LIFE";
+  sTitle.textContent = L("MENUS_AND_CUSTOM_LIFE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openMainMenu;
   const chosen = new Set();
   sList.innerHTML =
-    '<div class="sec">Birth Traits</div>' +
+    `<div class="sec">${FL_I18N.L("MENUS_AND_BIRTH_TRAITS")}</div>` +
     BIRTH_TRAITS.map(
       (gene) =>
         `<div class="row cl-row" data-gene="${gene.id}"><img src="${btIcon(gene.id)}"><div class="t"><b>${gene.name}</b><span>${gene.desc}</span></div><img class="ck" src="${modBox(false)}"></div>`,
     ).join("") +
-    '<div class="cl-go"><span>Tick the traits you want to be born with. Leave them all unticked for none.</span><button id="clStart">Start Life</button></div>';
+    `<div class="cl-go"><span>${FL_I18N.L("MENUS_AND_TICK_THE_TRAITS_YOU_WANT")}</span><button id="clStart">${FL_I18N.L("MENUS_AND_START_LIFE")}</button></div>`;
   sList.querySelectorAll("[data-gene]").forEach(
     (card) =>
       (card.onclick = () => {
@@ -458,58 +458,58 @@ function styleRows(style, mark) {
   }
   const bitlifeMode = !!settingsUi.settings.bitlifeMode;
   const themeRow = (styleKey, iconSrc, titleText, sub, locked) =>
-    `<div class="row th" data-style="${styleKey}"><img src="${iconSrc}"><div class="t"><b>${titleText}</b><span>${sub}</span></div>${((checked) => (style === "superstar" ? `<img class="ck" src="gold/tableCheckbox${checked ? "Checked" : "Unchecked"}.png">` : `<img class="ck" src="menu/Checkbox${checked ? "Checked" : "Unchecked"}${mark}.png">`))(locked)}</div>`;
+    `<div class="row th" data-style="${styleKey}"><img src="${iconSrc}"><div class="t"><b>${titleText}</b><span>${sub}</span></div>${((checked) => (style === "superstar" ? `<img class="ck" src="gold/tableCheckbox${checked ? FL_I18N.L("MENUS_AND_CHECKED") : FL_I18N.L("MENUS_AND_UNCHECKED")}.png">` : `<img class="ck" src="menu/Checkbox${checked ? FL_I18N.L("MENUS_AND_CHECKED") : FL_I18N.L("MENUS_AND_UNCHECKED")}${mark}.png">`))(locked)}</div>`;
   const dark = style === "dark";
   return (
-    '<div class="sec">Style</div>' +
+    `<div class="sec">${FL_I18N.L("MENUS_AND_STYLE")}</div>` +
     themeRow(
       "freelife",
       "freelife/penguin1.png",
-      "NaBlooLife Mode",
-      "Snowy blue look and the penguin loading screen",
+      L("MENUS_AND_NABLOOLIFE_MODE"),
+      L("MENUS_AND_SNOWY_BLUE_LOOK_AND_THE"),
       !bitlifeMode && !dark,
     ) +
     themeRow(
       "freelife-dark",
       "freelife/penguin1.png",
-      "NaBlooLife Dark Mode",
-      "The snowy blue look on a dark background",
+      L("MENUS_AND_NABLOOLIFE_DARK_MODE"),
+      L("MENUS_AND_THE_SNOWY_BLUE_LOOK_ON"),
       !bitlifeMode && dark,
     ) +
     themeRow(
       "bitlife",
       "splash/sperm0.png",
-      "Classic Red Mode",
-      "The classic red look and loading screen",
+      L("MENUS_AND_CLASSIC_RED_MODE"),
+      L("MENUS_AND_THE_CLASSIC_RED_LOOK_AND"),
       bitlifeMode,
     )
   );
 }
 function openThemes() {
   play("choice");
-  sTitle.textContent = "THEMES";
+  sTitle.textContent = FL_I18N.L("MENUS_AND_THEMES_2");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openMainMenu;
   const activeTheme = liveTheme();
   const suffix = /dark/.test(activeTheme) ? "-dm" : "";
   const themeRowB = (themeKey, themeIcon, themeName, lockedNote, badge) =>
-    `<div class="row th${themeOK(themeKey) ? "" : " locked"}" data-th="${themeKey}"><img src="menu/${themeIcon}.png"><div class="t"><b>${themeName}</b><span>${themeOK(themeKey) ? lockedNote : "Locked: needs the Unlock All Themes mod"}</span></div>${badge}</div>`;
+    `<div class="row th${themeOK(themeKey) ? "" : " locked"}" data-th="${themeKey}"><img src="menu/${themeIcon}.png"><div class="t"><b>${themeName}</b><span>${themeOK(themeKey) ? lockedNote : L("MENUS_AND_LOCKED_NEEDS_THE_UNLOCK_ALL")}</span></div>${badge}</div>`;
   const checkbox = (isCurrent) =>
     activeTheme === "superstar"
-      ? `<img class="ck" src="gold/tableCheckbox${activeTheme === isCurrent ? "Checked" : "Unchecked"}.png">`
-      : `<img class="ck" src="menu/Checkbox${activeTheme === isCurrent ? "Checked" : "Unchecked"}${suffix}.png">`;
+      ? `<img class="ck" src="gold/tableCheckbox${activeTheme === isCurrent ? FL_I18N.L("MENUS_AND_CHECKED") : FL_I18N.L("MENUS_AND_UNCHECKED")}.png">`
+      : `<img class="ck" src="menu/Checkbox${activeTheme === isCurrent ? FL_I18N.L("MENUS_AND_CHECKED") : FL_I18N.L("MENUS_AND_UNCHECKED")}${suffix}.png">`;
   sList.innerHTML =
-    themeRowB("dark", "moon-crescent", "Dark Mode", "Go dark", checkbox("dark")) +
-    themeRowB("light", "sun", "Light Mode", "Go light", checkbox("light")) +
-    themeRowB("superstar", "star-glowing", "Superstar Mode", "Go superstar", checkbox("superstar")) +
-    themeRowB("halloween", "ghost", "Halloween Mode", "Go spooky", checkbox("halloween")) +
-    themeRowB("halloween-dark", "bat", "Halloween Dark Mode", "Go extra spooky", checkbox("halloween-dark")) +
-    themeRowB("christmas", "xmas-tree", "Christmas Mode", "Go festive", checkbox("christmas")) +
-    themeRowB("christmas-dark", "snowflake", "Christmas Dark Mode", "Go frosty", checkbox("christmas-dark")) +
-    themeRowB("famous", "star-plain", "Famous Mode", "Live like a star", checkbox("famous")) +
-    themeRowB("famous-dark", "star-plain", "Famous Dark Mode", "Star of the night", checkbox("famous-dark")) +
-    themeRowB("rainbow", "../emoji/1f308", "Rainbow Mode", "Go RGB", checkbox("rainbow")) +
+    themeRowB("dark", "moon-crescent", L("MENUS_AND_DARK_MODE"), L("MENUS_AND_GO_DARK"), checkbox("dark")) +
+    themeRowB("light", "sun", L("MENUS_AND_LIGHT_MODE"), L("MENUS_AND_GO_LIGHT"), checkbox("light")) +
+    themeRowB("superstar", "star-glowing", L("MENUS_AND_SUPERSTAR_MODE"), L("MENUS_AND_GO_SUPERSTAR"), checkbox("superstar")) +
+    themeRowB("halloween", "ghost", L("MENUS_AND_HALLOWEEN_MODE"), L("MENUS_AND_GO_SPOOKY"), checkbox("halloween")) +
+    themeRowB("halloween-dark", "bat", L("MENUS_AND_HALLOWEEN_DARK_MODE"), L("MENUS_AND_GO_EXTRA_SPOOKY"), checkbox("halloween-dark")) +
+    themeRowB("christmas", "xmas-tree", L("MENUS_AND_CHRISTMAS_MODE"), L("MENUS_AND_GO_FESTIVE"), checkbox("christmas")) +
+    themeRowB("christmas-dark", "snowflake", L("MENUS_AND_CHRISTMAS_DARK_MODE"), L("MENUS_AND_GO_FROSTY"), checkbox("christmas-dark")) +
+    themeRowB("famous", "star-plain", L("MENUS_AND_FAMOUS_MODE"), L("MENUS_AND_LIVE_LIKE_A_STAR"), checkbox("famous")) +
+    themeRowB("famous-dark", "star-plain", L("MENUS_AND_FAMOUS_DARK_MODE"), L("MENUS_AND_STAR_OF_THE_NIGHT"), checkbox("famous-dark")) +
+    themeRowB("rainbow", "../emoji/1f308", L("MENUS_AND_RAINBOW_MODE"), L("MENUS_AND_GO_RGB"), checkbox("rainbow")) +
     styleRows(activeTheme, suffix);
   sList.querySelectorAll("[data-style]").forEach(
     (row) =>
@@ -540,8 +540,8 @@ function openThemes() {
         const pickedTheme = row.dataset.th;
         if (!themeOK(pickedTheme)) {
           return show(
-            "Theme Locked",
-            "Turn on Unlock All Themes in Settings → Mod Workshop to use this theme.",
+            L("MENUS_AND_THEME_LOCKED"),
+            L("MENUS_AND_TURN_ON_UNLOCK_ALL_THEMES"),
           );
         }
         try {
@@ -576,16 +576,16 @@ document.querySelector(".menu-btn").addEventListener("click", () => {
 // =================================================================================================
 const modBox = (isOn) =>
   phoneEl.classList.contains("gold")
-    ? `gold/tableCheckbox${isOn ? "Checked" : "Unchecked"}.png`
-    : `menu/Checkbox${isOn ? "Checked" : "Unchecked"}${phoneEl.classList.contains("dark") ? "-dm" : ""}.png`;
+    ? `gold/tableCheckbox${isOn ? FL_I18N.L("MENUS_AND_CHECKED") : FL_I18N.L("MENUS_AND_UNCHECKED")}.png`
+    : `menu/Checkbox${isOn ? FL_I18N.L("MENUS_AND_CHECKED") : FL_I18N.L("MENUS_AND_UNCHECKED")}${phoneEl.classList.contains("dark") ? "-dm" : ""}.png`;
 function openExpansions() {
   play("choice");
-  sTitle.textContent = "EXPANSION PACKS";
+  sTitle.textContent = L("MENUS_AND_EXPANSION_PACKS_2");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openMainMenu;
   var modKey;
-  sList.innerHTML = `<div class="sec">Family</div><div class="row" data-mod="${(modKey = "extFamily")}"><img src="${"emoji/1f46a.png"}"><div class="t"><b>${"Extended Family"}</b><span>${"Grandparents, aunts, uncles & cousins + 150 family events"}</span></div><img class="ck" src="${modBox(mods[modKey])}"></div>`;
+  sList.innerHTML = `<div class="sec">${FL_I18N.L("KID_EVENTS_FAMILY")}</div><div class="row" data-mod="${modKey = "extFamily"}"><img src="${"emoji/1f46a.png"}"><div class="t"><b>${L("MENUS_AND_EXTENDED_FAMILY")}</b><span>${L("MENUS_AND_GRANDPARENTS_AUNTS_UNCLES_COUSINS_150")}</span></div><img class="ck" src="${modBox(mods[modKey])}"></div>`;
   sList.querySelectorAll("[data-mod]").forEach(
     (row) =>
       (row.onclick = () => {
@@ -601,266 +601,266 @@ const WS_SHOW_PAPAL = false;
 const WS_SHOW_SOURCE = false;
 function openModSettings() {
   play("choice");
-  sTitle.textContent = "MOD WORKSHOP";
+  sTitle.textContent = L("MENUS_AND_MOD_WORKSHOP");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => (window.SETTINGS_UI ? SETTINGS_UI.openSettings() : openActivities());
   const modRow = (modId, modLabel, modIcon, modNote) =>
     `<div class="row" data-mod="${modId}"><img src="${modLabel}"><div class="t"><b>${modIcon}</b><span>${modNote}</span></div><img class="ck" src="${modBox(mods[modId])}"></div>`;
   sList.innerHTML =
-    '<div class="sec">Mods</div>' +
+    `<div class="sec">${FL_I18N.L("MENUS_AND_MODS")}</div>` +
     modRow(
       "modLoader",
       "ui/gear.png",
-      "Verified Mods &amp; Content Packs",
-      "Loads them and adds their screens to the Main Menu. Changing this takes effect after a reload",
+      `${FL_I18N.L("MODLOADER_VERIFIED_MODS_2")} &amp; ${FL_I18N.L("CONTENT_PACKS_CONTENT_PACKS_2")}`,
+      L("MENUS_AND_LOADS_THEM_AND_ADDS_THEIR"),
     ) +
-    '<div class="sec">Heirlooms</div>' +
+    `<div class="sec">${FL_I18N.L("HOUSING_CARS_HEIRLOOMS")}</div>` +
     modRow(
       "keepHeirloom",
       "heirloom/ui-multiPurposeHeirloomIcon.png",
-      "Keep Heirloom Button",
-      "The Find Heirloom button stays there and never goes away",
+      L("MENUS_AND_KEEP_HEIRLOOM_BUTTON"),
+      L("MENUS_AND_THE_FIND_HEIRLOOM_BUTTON_STAYS"),
     ) +
-    '<div class="sec">Gambling</div>' +
+    `<div class="sec">${FL_I18N.L("SPEND_EVENTS_GAMBLING")}</div>` +
     modRow(
       "goldenNeko",
       "casino/neko.png",
-      "Golden Neko Statue",
-      "Luck at gambling: 20% bigger casino and horse race winnings, and luckier blackjack hits",
+      L("PERK_NEKO"),
+      L("MENUS_AND_LUCK_AT_GAMBLING_20_BIGGER"),
     ) +
-    '<div class="sec">Jobs</div>' +
+    `<div class="sec">${FL_I18N.L("AVATAR_AND_JOBS")}</div>` +
     modRow(
       "expandedJobs",
       "emoji/1f354.png",
-      "Expanded Job Pack",
-      "Restaurant Jobs & Big Employers in Occupation",
+      L("MENUS_AND_EXPANDED_JOB_PACK"),
+      L("MENUS_AND_RESTAURANT_JOBS_BIG_EMPLOYERS_IN"),
     ) +
     modRow(
       "painting",
       "art/ui-palette.png",
-      "Painting",
-      "Paint, exhibit and sell your art from Occupation and School. Win fans and unlock Fame",
+      FL_I18N.L("AVATAR_AND_PAINTING"),
+      L("MENUS_AND_PAINT_EXHIBIT_AND_SELL_YOUR"),
     ) +
     modRow(
       "strictMajors",
       "edu/university.png",
-      "Strict Majors",
+      L("MENUS_AND_STRICT_MAJORS"),
       "Degree jobs only accept their main major (e.g. Accountant = Accounting), not the alternative majors players have reported",
     ) +
     modRow(
       "easyJobs",
       "emoji/1f4bc.png",
-      "Skip Job Requirements",
-      "Apply for any job without the right degree, major, experience or rank (the old behavior)",
+      L("MENUS_AND_SKIP_JOB_REQUIREMENTS"),
+      L("MENUS_AND_APPLY_FOR_ANY_JOB_WITHOUT"),
     ) +
-    '<div class="sec">Cars</div>' +
+    `<div class="sec">${FL_I18N.L("MENUS_AND_CARS")}</div>` +
     modRow(
       "accurateCars",
       "cars/suv-red.png",
-      "Accurate Car Prices",
+      L("MENUS_AND_ACCURATE_CAR_PRICES"),
       "Real-world prices for every car; worn-out cars sell for less",
     ) +
     modRow(
       "extendedCars",
       "cars/tesla-model-s.png",
-      "Extended Cars",
-      "Adds custom cars like the Tesla Model S and Cybertruck to the dealerships",
+      L("MENUS_AND_EXTENDED_CARS"),
+      L("MENUS_AND_ADDS_CUSTOM_CARS_LIKE_THE"),
     ) +
-    '<div class="sec">Life Story</div>' +
+    `<div class="sec">${FL_I18N.L("FAMILY_TREE_LIFE_STORY")}</div>` +
     modRow(
       "showYear",
       "emoji/1f4c5.png",
-      "Show Year",
-      'Show the calendar year next to your age, e.g. "Age: 5 years (2019)"',
+      L("MENUS_AND_SHOW_YEAR"),
+      L("MENUS_AND_SHOW_THE_CALENDAR_YEAR_NEXT"),
     ) +
-    '<div class="sec">Family</div>' +
+    `<div class="sec">${FL_I18N.L("KID_EVENTS_FAMILY")}</div>` +
     modRow(
       "extFamily",
       "emoji/1f46a.png",
-      "Extended Family",
-      "Grandparents, aunts, uncles & cousins + 150 family events",
+      L("MENUS_AND_EXTENDED_FAMILY"),
+      L("MENUS_AND_GRANDPARENTS_AUNTS_UNCLES_COUSINS_150"),
     ) +
     modRow(
       "familyTree",
       "emoji/1f333.png",
-      "Family Tree",
-      "View Family Tree in Assets: your bloodline back 5 generations, with a famous ancestor",
+      L("LIFE_AND_FAMILY_TREE"),
+      L("MENUS_AND_VIEW_FAMILY_TREE_IN_ASSETS"),
     ) +
     modRow(
       "lateAncestors",
       "ui/skull-and-bones.png",
-      "Ancestors",
-      "Show your late great-ancestors from the Family Tree under Late Relationships in Relationships",
+      FL_I18N.L("GAME_HTML_ANCESTORS"),
+      L("MENUS_AND_SHOW_YOUR_LATE_GREAT_ANCESTORS"),
     ) +
     modRow(
       "famousLife",
       "emoji/1f31f.png",
-      "Be Born Into a Famous Life",
-      "Your parents & relatives can be celebrities (even megastars): their fame fills your Fame bar (up to 100%) and brings you followers every year",
+      L("MENUS_AND_BE_BORN_INTO_A_FAMOUS"),
+      L("MENUS_AND_YOUR_PARENTS_RELATIVES_CAN_BE"),
     ) +
     modRow(
       "birthTraits",
       "genes/heterochromia.png",
-      "Birth Traits",
-      "Be born with rare genes like heterochromia, werewolf syndrome or two heads. They run in families, and Custom Life lets you pick them",
+      L("MENUS_AND_BIRTH_TRAITS"),
+      L("MENUS_AND_BE_BORN_WITH_RARE_GENES"),
     ) +
     modRow(
       "showMoney",
       "act/lottery.png",
-      "Show Their Money",
-      "Profiles show exactly how much money each person has",
+      L("MENUS_AND_SHOW_THEIR_MONEY"),
+      L("MENUS_AND_PROFILES_SHOW_EXACTLY_HOW_MUCH"),
     ) +
     modRow(
       "unlimitedGive",
       "rel/givemoney.png",
-      "Unlimited Give Money",
-      "Give Money has no $10,000 cap. Give anyone as much as you have",
+      L("MENUS_AND_UNLIMITED_GIVE_MONEY"),
+      L("MENUS_AND_GIVE_MONEY_HAS_NO_10"),
     ) +
     modRow(
       "infiniteLovers",
       "love/date.png",
-      "Infinite Lovers",
-      "Date as many people as you want at once, with no limit. Your partner never finds out!",
+      L("MENUS_AND_INFINITE_LOVERS"),
+      L("MENUS_AND_DATE_AS_MANY_PEOPLE_AS"),
     ) +
-    '<div class="sec">Military</div>' +
+    `<div class="sec">${FL_I18N.L("AVATAR_AND_MILITARY")}</div>` +
     modRow(
       "militaryExpanded",
       "mil/x-combat-helmet.png",
-      "Military Expanded",
-      "MOS careers (sniper, medic, pilot…), Special Forces selection, wars, real medals and rank insignia",
+      L("MENUS_AND_MILITARY_EXPANDED"),
+      L("MENUS_AND_MOS_CAREERS_SNIPER_MEDIC_PILOT"),
     ) +
     modRow(
       "battleScars",
       "emoji/1fa79.png",
-      "Battle Scars",
-      "With Military Expanded, some Army & Marines soldiers have scars or an eye patch",
+      L("MENUS_AND_BATTLE_SCARS"),
+      L("MENUS_AND_WITH_MILITARY_EXPANDED_SOME_ARMY"),
     ) +
     modRow(
       "warReunion",
       "mil/medal-military.png",
-      "War Reunions",
-      "Veterans get invited to war reunions decades after they served",
+      L("MENUS_AND_WAR_REUNIONS"),
+      L("MENUS_AND_VETERANS_GET_INVITED_TO_WAR"),
     ) +
     modRow(
       "showMedals",
       "mil/medal-first.png",
-      "Medals in Assets",
-      "Show every military medal you have earned in your Assets tab",
+      L("MENUS_AND_MEDALS_IN_ASSETS"),
+      L("MENUS_AND_SHOW_EVERY_MILITARY_MEDAL_YOU"),
     ) +
     (WS_SHOW_PAPAL
-      ? '<div class="sec">Religion</div>' +
+      ? `<div class="sec">${FL_I18N.L("MENUS_AND_RELIGION")}</div>` +
         modRow(
           "papal",
           "church/b-church.png",
-          "Papal Career Expansion",
-          "Follow a career in the Catholic Church, rise through the clergy, become a cardinal, participate in papal conclaves, and potentially become Pope.",
+          L("MENUS_AND_PAPAL_CAREER_EXPANSION"),
+          L("MENUS_AND_FOLLOW_A_CAREER_IN_THE"),
         )
       : "") +
-    '<div class="sec">Crime</div>' +
-    modRow("crimeDrugs", "crime/pill.png", "Sell Drugs", "Adds Sell Drugs to Activities → Crime") +
+    `<div class="sec">${FL_I18N.L("SETUP_AND_CRIME")}</div>` +
+    modRow("crimeDrugs", "crime/pill.png", L("CRIME_AND_SELL_DRUGS"), L("MENUS_AND_ADDS_SELL_DRUGS_TO_ACTIVITIES")) +
     modRow(
       "infiniteGTA",
       "crime/car-front.png",
-      "Unlimited Car Theft",
-      "Steal as many cars as you want each year instead of 4. You can still get caught!",
+      L("MENUS_AND_UNLIMITED_CAR_THEFT"),
+      L("MENUS_AND_STEAL_AS_MANY_CARS_AS"),
     ) +
     modRow(
       "neverCaught",
       "crime/knife.png",
-      "Untouchable",
-      "You never get caught for murder or car theft. The cops never show up.",
+      FL_I18N.L("MENUS_AND_UNTOUCHABLE"),
+      L("MENUS_AND_YOU_NEVER_GET_CAUGHT_FOR"),
     ) +
     modRow(
       "alwaysWinCourt",
       "prison/gavel.png",
-      "Always Win in Court",
-      "Every court case ends in Not Guilty, no matter your lawyer or your plea.",
+      L("MENUS_AND_ALWAYS_WIN_IN_COURT"),
+      L("MENUS_AND_EVERY_COURT_CASE_ENDS_IN"),
     ) +
     modRow(
       "infamousKillers",
       "emoji/1f4f0.png",
-      "Infamous Killers",
-      "Going to prison for murder makes you famous. More kills means more fame: a huge count stays at 100% for years, then slowly fades but never fully goes away",
+      L("MENUS_AND_INFAMOUS_KILLERS"),
+      L("MENUS_AND_GOING_TO_PRISON_FOR_MURDER"),
     ) +
-    '<div class="sec">Mental Health</div>' +
+    `<div class="sec">${FL_I18N.L("SETUP_AND_MENTAL_HEALTH")}</div>` +
     modRow(
       "noMentalHealth",
       "emoji/1f9e0.png",
-      "Disable Mental Health & Insanity",
-      "Turns off the Mental Health and Insanity bars, therapy, conditions, trauma, the psych ward and every Mental Health expansion",
+      L("MENUS_AND_DISABLE_MENTAL_HEALTH_INSANITY"),
+      L("MENUS_AND_TURNS_OFF_THE_MENTAL_HEALTH"),
     ) +
-    '<div class="sec">Pets</div>' +
+    `<div class="sec">${FL_I18N.L("RELATIONSHIPS_AND_PETS")}</div>` +
     modRow(
       "exoticMarket",
       "pets/ui-exoticpet.png",
-      "Exotic Animal Market",
-      "See every exotic animal at once, with real-world prices (Activities → Pets)",
+      L("22B_NIGHTLIFE_EXOTIC_ANIMAL_MARKET"),
+      L("MENUS_AND_SEE_EVERY_EXOTIC_ANIMAL_AT"),
     ) +
     modRow(
       "petDiseases",
       "pets/ui-vet.png",
-      "Expanded Pet Diseases",
-      "Over 100 species-specific illnesses for dogs, cats, small mammals, birds, reptiles, fish, horses and exotics (BitLife's own 6 pet illnesses are always on)",
+      L("MENUS_AND_EXPANDED_PET_DISEASES"),
+      L("MENUS_AND_OVER_100_SPECIES_SPECIFIC_ILLNESSES"),
     ) +
     modRow(
       "petSymptomPopups",
       "emoji/1f4cb.png",
-      "Pet Symptom Alerts",
-      "When a pet shows signs of illness, a popup tells you as well as the life story",
+      L("MENUS_AND_PET_SYMPTOM_ALERTS"),
+      L("MENUS_AND_WHEN_A_PET_SHOWS_SIGNS"),
     ) +
-    '<div class="sec">Looks</div>' +
+    `<div class="sec">${FL_I18N.L("LIFE_EVENTS_LOOKS")}</div>` +
     modRow(
       "modHair",
       "emoji/1f308.png",
-      "Hair Customization",
-      "Any hairstyle & color, plus rainbow and 100+ hair effects",
+      L("MENUS_AND_HAIR_CUSTOMIZATION"),
+      L("MENUS_AND_ANY_HAIRSTYLE_COLOR_PLUS_RAINBOW"),
     ) +
     modRow(
       "hairPack",
       "emoji/1f487.png",
-      "Hair Pack",
-      "61 new hairstyles (hip-hop, long, short, plus afros, twists, locs and braids) in Barber Expanded",
+      L("MENUS_AND_HAIR_PACK"),
+      L("MENUS_AND_61_NEW_HAIRSTYLES_HIP_HOP"),
     ) +
     modRow(
       "gangTats",
       "tattoo/teardrop.png",
-      "Compton Varrio Locos 38St Gang",
-      "Gang face tattoos: forehead lettering, 38th St & Street Gang cheek pieces and teardrops. Pick them in New Life → Appearance or Salon & Spa",
+      L("MENUS_AND_COMPTON_VARRIO_LOCOS_38ST_GANG"),
+      L("MENUS_AND_GANG_FACE_TATTOOS_FOREHEAD_LETTERING"),
     ) +
     modRow(
       "pardinosTats",
       "tattoo/teardrop.png",
-      "Barrio Los Pardinos 13",
-      "Gang face tattoos: BLP Trece, Barrio Pardinos X3 & Got Barrio P forehead pieces, BLSP cheek pieces and teardrops",
+      L("AVATAR_AND_BARRIO_LOS_PARDINOS_13"),
+      L("MENUS_AND_GANG_FACE_TATTOOS_BLP_TRECE"),
     ) +
     modRow(
       "bloodelTats",
       "tattoo/teardrop.png",
-      "Bloodel Street Piru",
-      "Gang face tattoos: Bloodel Street Piru, Everybody Killa Gangstaz, WBLST & SPY BP forehead pieces, BLST Piru & Bloodel Piru cheek pieces and teardrops",
+      L("AVATAR_AND_BLOODEL_STREET_PIRU"),
+      L("MENUS_AND_GANG_FACE_TATTOOS_BLOODEL_STREET"),
     ) +
     modRow(
       "modSkin",
       "emoji/270b.png",
-      "Skin Customization",
-      "Skin & eye color, plus rainbow and other effects",
+      L("MENUS_AND_SKIN_CUSTOMIZATION"),
+      L("MENUS_AND_SKIN_EYE_COLOR_PLUS_RAINBOW"),
     ) +
     modRow(
       "allAccessories",
       "emoji/1f576-fe0f.png",
-      "Unlock All Hats & Sunglasses",
-      "Wear any hat, crown or pair of glasses",
+      L("MENUS_AND_UNLOCK_ALL_HATS_SUNGLASSES"),
+      L("MENUS_AND_WEAR_ANY_HAT_CROWN_OR"),
     ) +
-    '<div class="sec">Themes</div>' +
+    `<div class="sec">${FL_I18N.L("MENUS_AND_THEMES")}</div>` +
     modRow(
       "allThemes",
       "menu/moon-crescent.png",
-      "Unlock All Themes",
-      "Use every theme in Main Menu → Themes: Superstar, Halloween, Christmas, Famous and Rainbow",
+      L("MENUS_AND_UNLOCK_ALL_THEMES"),
+      L("MENUS_AND_USE_EVERY_THEME_IN_MAIN"),
     ) +
     (WS_SHOW_SOURCE
-      ? `<div class="sec">Make Your Own</div><a class="row" id="ghMods" href="${GITHUB_URL}" target="_blank" rel="noopener" style="text-decoration:none;height:auto;min-height:76px;padding-top:12px;padding-bottom:12px"><svg viewBox="0 0 16 16" width="38" height="38" style="flex:none;margin:0 4px"><path fill="#181717" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><div class="t"><b>Make your own mods</b><span>BitLife++ is a fully recoded version, meaning you can download the source code and put it into any AI code editor and get any option you have ever wanted in BitLife. View my source code here!</span></div>${CHEV}</a>`
+      ? `<div class="sec">${FL_I18N.L("MENUS_AND_MAKE_YOUR_OWN")}</div><a class="row" id="ghMods" href="${GITHUB_URL}" target="_blank" rel="noopener" style="text-decoration:none;height:auto;min-height:76px;padding-top:12px;padding-bottom:12px"><svg viewBox="0 0 16 16" width="38" height="38" style="flex:none;margin:0 4px"><path fill="#181717" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><div class="t"><b>${FL_I18N.L("MENUS_AND_MAKE_YOUR_OWN_MODS")}</b><span>${FL_I18N.L("MENUS_AND_BITLIFE_IS_A_FULLY_RECODED")}</span></div>${CHEV}</a>`
       : "");
   sList.querySelectorAll("[data-mod]").forEach(
     (row) =>
@@ -1009,56 +1009,56 @@ ftPop.onclick = (tapEv) => {
 /** Old-fashioned first names, used for people born before 1935. */
 const FT_OLD_NAMES = {
   m: [
-    "Ezekiel",
-    "Bartholomew",
-    "Cornelius",
-    "Silas",
-    "Ambrose",
-    "Thaddeus",
-    "Horace",
-    "Elijah",
-    "Josiah",
-    "Augustus",
-    "Clarence",
-    "Mortimer",
-    "Archibald",
-    "Wilbur",
-    "Otis",
-    "Virgil",
-    "Jedediah",
-    "Leopold",
-    "Rufus",
-    "Edmund",
-    "Harold",
-    "Walter",
-    "Chester",
-    "Ernest",
+    FL_I18N.L("MENUS_AND_EZEKIEL"),
+    FL_I18N.L("MENUS_AND_BARTHOLOMEW"),
+    FL_I18N.L("MENUS_AND_CORNELIUS"),
+    FL_I18N.L("BUSINESSES_AND_SILAS"),
+    FL_I18N.L("MENUS_AND_AMBROSE"),
+    FL_I18N.L("MENUS_AND_THADDEUS"),
+    FL_I18N.L("BUSINESSES_AND_HORACE"),
+    FL_I18N.L("BUSINESSES_AND_ELIJAH"),
+    FL_I18N.L("BUSINESSES_AND_JOSIAH"),
+    FL_I18N.L("MENUS_AND_AUGUSTUS"),
+    FL_I18N.L("MENUS_AND_CLARENCE"),
+    FL_I18N.L("MENUS_AND_MORTIMER"),
+    FL_I18N.L("MENUS_AND_ARCHIBALD"),
+    FL_I18N.L("MENUS_AND_WILBUR"),
+    FL_I18N.L("MENUS_AND_OTIS"),
+    FL_I18N.L("MENUS_AND_VIRGIL"),
+    FL_I18N.L("MENUS_AND_JEDEDIAH"),
+    FL_I18N.L("MENUS_AND_LEOPOLD"),
+    FL_I18N.L("MENUS_AND_RUFUS"),
+    FL_I18N.L("MENUS_AND_EDMUND"),
+    FL_I18N.L("MENUS_AND_HAROLD"),
+    FL_I18N.L("BUSINESSES_AND_WALTER"),
+    FL_I18N.L("MARKET_HORSES_CHESTER"),
+    FL_I18N.L("MENUS_AND_ERNEST"),
   ],
   f: [
-    "Mildred",
-    "Agnes",
-    "Gertrude",
-    "Beatrice",
-    "Eleanor",
-    "Florence",
-    "Harriet",
-    "Josephine",
-    "Clementine",
-    "Edith",
-    "Mabel",
-    "Ida",
-    "Opal",
-    "Winifred",
-    "Cordelia",
-    "Prudence",
-    "Henrietta",
-    "Louisa",
-    "Matilda",
-    "Dorothy",
-    "Violet",
-    "Hazel",
-    "Ethel",
-    "Rosalind",
+    FL_I18N.L("MENUS_AND_MILDRED"),
+    FL_I18N.L("BUSINESSES_AND_AGNES"),
+    FL_I18N.L("MENUS_AND_GERTRUDE"),
+    FL_I18N.L("MENUS_AND_BEATRICE"),
+    FL_I18N.L("MENUS_AND_ELEANOR"),
+    FL_I18N.L("MENUS_AND_FLORENCE"),
+    FL_I18N.L("BUSINESSES_AND_HARRIET"),
+    FL_I18N.L("MENUS_AND_JOSEPHINE"),
+    FL_I18N.L("MENUS_AND_CLEMENTINE"),
+    FL_I18N.L("BUSINESSES_AND_EDITH"),
+    FL_I18N.L("MENUS_AND_MABEL"),
+    FL_I18N.L("BUSINESSES_AND_IDA"),
+    FL_I18N.L("ACCOUNT_MARKET_OPAL"),
+    FL_I18N.L("MENUS_AND_WINIFRED"),
+    FL_I18N.L("MENUS_AND_CORDELIA"),
+    FL_I18N.L("MENUS_AND_PRUDENCE"),
+    FL_I18N.L("MENUS_AND_HENRIETTA"),
+    FL_I18N.L("BUSINESSES_AND_LOUISA"),
+    FL_I18N.L("MENUS_AND_MATILDA"),
+    FL_I18N.L("MENUS_AND_DOROTHY"),
+    FL_I18N.L("HAIR_AND_VIOLET"),
+    FL_I18N.L("HAIR_AND_HAZEL"),
+    FL_I18N.L("MENUS_AND_ETHEL"),
+    FL_I18N.L("MENUS_AND_ROSALIND"),
   ],
 };
 
@@ -1158,7 +1158,7 @@ function ftRoyalDynasty(tree) {
   const place =
     rank === "monarch"
       ? state.country === "gb"
-        ? "England"
+        ? FL_I18N.L("MENUS_AND_ENGLAND")
         : /^(United|Netherlands)/.test(country)
           ? `the ${country}`
           : country
@@ -1185,7 +1185,7 @@ function ftRoyalDynasty(tree) {
         place: place,
         worth: payNow(),
         title: isMarried
-          ? `${royWord(rank, sex)} of ${place} (consort)`
+          ? L("MENUS_AND_OF_CONSORT", { ROY_WORD: royWord(rank, sex), PLACE: place })
           : `${ordinal(nth)} ${royWord(rank, sex)} of ${place}`,
       }),
       anc.look && (anc.look.crown = royCrown(rank, sex)),
@@ -1193,7 +1193,7 @@ function ftRoyalDynasty(tree) {
     ) {
       const stats = profileOf(anc, ftYears(anc)[1] - ftYears(anc)[0]);
       stats.money = Math.max(stats.money, anc.royal.worth);
-      stats.job = "Royalty";
+      stats.job = FL_I18N.L("TIMBER_METALS_ROYALTY");
     }
   };
   for (let idx = pick, gen = 1; idx >= 0; idx--, gen++) {
@@ -1276,52 +1276,52 @@ function ftRoyalSync(tree) {
     if (!subject.anc) {
       const profile = profileOf(subject, endYr - startYr);
       profile.money = Math.max(profile.money, roy.worth);
-      profile.job = "Royalty";
+      profile.job = FL_I18N.L("TIMBER_METALS_ROYALTY");
       const royalRel = royalOf(subject);
       if (royalRel && royalRel.royal) {
         profile.marital = royalRel.dead
-          ? "Widowed"
-          : `Married to ${royWord(royalRel.royal.rank, royalRel.g || royalRel.gender)} ${royalRel.first}`;
+          ? FL_I18N.L("HOUSING_CARS_WIDOWED")
+          : L("MENUS_AND_MARRIED_TO", { ROY_WORD: royWord(royalRel.royal.rank, royalRel.g || royalRel.gender), FIRST: royalRel.first });
       }
     }
     if (!subject.famous) {
       const title = royWord(roy.rank, sexOf);
       const text = roy.consort
-        ? `${roy.rank === "monarch" ? "Queen" : title} consort of ${roy.place}`
+        ? L("MENUS_AND_CONSORT_OF", { VALUE: roy.rank === "monarch" ? FL_I18N.L("SETUP_AND_QUEEN") : title, PLACE: roy.place })
         : roy.title;
       const year = Math.min(endYr - 1, startYr + (roy.consort ? rint(20, 30) : rint(24, 44)));
       const pro = {
-        He: sexOf === "f" ? "She" : "He",
+        He: sexOf === "f" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He",
         his: sexOf === "f" ? "her" : "his",
         him: sexOf === "f" ? "her" : "him",
       };
       subject.famous = {
-        t: roy.consort ? `${roy.rank === "monarch" ? "Queen" : title} Consort` : title,
+        t: roy.consort ? FL_I18N.L("MENUS_AND_CONSORT", { VALUE: roy.rank === "monarch" ? FL_I18N.L("SETUP_AND_QUEEN") : title }) : title,
         ico: "1f451",
         year: year,
         royal: true,
         stars: roy.rank === "monarch" ? 5 : roy.rank === "prince" || roy.rank === "duke" ? 4 : 3,
         hl: roy.founder
-          ? `Founded the royal line as the ${roy.title}`
+          ? L("MENUS_AND_FOUNDED_THE_ROYAL_LINE_AS", { TITLE: roy.title })
           : roy.consort
-            ? `Married into the royal family and became ${text}`
-            : `Reigned as the ${roy.title}`,
+            ? L("MENUS_AND_MARRIED_INTO_THE_ROYAL_FAMILY", { TEXT: text })
+            : L("MENUS_AND_REIGNED_AS_THE", { TITLE: roy.title }),
         story: [
           roy.founder
-            ? `In ${year}, ${subject.first} became the very first ${title} of ${roy.place}, founding the dynasty every ${SURNAME} royal descends from.`
+            ? L("MENUS_AND_IN_BECAME_THE_VERY_FIRST", { YEAR: year, FIRST: subject.first, TITLE: title, PLACE: roy.place, SURNAME: SURNAME })
             : roy.consort
-              ? `${subject.first} married into the royal family and from ${year} reigned beside ${pro.his} spouse as ${text}.`
-              : `${subject.first} inherited the title in ${year} and reigned as the ${roy.title}.`,
-          `${pro.He} was one of the most recognized people in ${roy.rank === "monarch" ? roy.place : "the kingdom"}, with ${pro.his} portrait on ${roy.rank === "monarch" ? "coins, stamps and banknotes" : "the walls of every grand house"}.`,
+              ? L("MENUS_AND_MARRIED_INTO_THE_ROYAL_FAMILY_2", { FIRST: subject.first, YEAR: year, HIS: pro.his, TEXT: text })
+              : L("MENUS_AND_INHERITED_THE_TITLE_IN_AND", { FIRST: subject.first, YEAR: year, TITLE: roy.title }),
+          L("MENUS_AND_WAS_ONE_OF_THE_MOST", { HE: pro.He, PLACE: roy.rank === "monarch" ? roy.place : L("MENUS_AND_THE_KINGDOM"), HIS: pro.his, VALUE: roy.rank === "monarch" ? L("MENUS_AND_COINS_STAMPS_AND_BANKNOTES") : L("MENUS_AND_THE_WALLS_OF_EVERY_GRAND") }),
         ],
         feats: [
           roy.consort
-            ? "Royal wedding watched by " + (roy.rank === "monarch" ? "the whole nation" : "thousands")
-            : `Crowned in ${year}`,
-          `A fortune of ${usd(roy.worth)}`,
-          roy.rank === "monarch" ? "Head of state" : "Member of the nobility",
+            ? FL_I18N.L("MENUS_AND_ROYAL_WEDDING_WATCHED_BY") + (roy.rank === "monarch" ? L("MENUS_AND_THE_WHOLE_NATION") : "thousands")
+            : L("MENUS_AND_CROWNED_IN", { YEAR: year }),
+          L("MENUS_AND_A_FORTUNE_OF", { USD: usd(roy.worth) }),
+          roy.rank === "monarch" ? L("MENUS_AND_HEAD_OF_STATE") : L("MENUS_AND_MEMBER_OF_THE_NOBILITY"),
         ],
-        legacy: `${pro.His} ${roy.consort ? "tiara" : "crown"} is still kept in the family vault.`,
+        legacy: L("MENUS_AND_IS_STILL_KEPT_IN_THE", { HIS: pro.His, VALUE: roy.consort ? "tiara" : "crown" }),
       };
     }
   }
@@ -1373,79 +1373,79 @@ function ftSetup() {
 // 10. CAVE ANCESTORS
 // =================================================================================================
 const FT_CAVE_NAMES = {
-  m: ["Ugo", "Tor", "Grak", "Bru", "Kael", "Rok", "Dag", "Thog", "Oro", "Brak", "Hun", "Zug", "Arn", "Gor"],
+  m: [FL_I18N.L("MENUS_AND_UGO"), FL_I18N.L("MENUS_AND_TOR"), FL_I18N.L("MENUS_AND_GRAK"), FL_I18N.L("MENUS_AND_BRU"), FL_I18N.L("MENUS_AND_KAEL"), FL_I18N.L("MENUS_AND_ROK"), FL_I18N.L("MENUS_AND_DAG"), FL_I18N.L("MENUS_AND_THOG"), FL_I18N.L("22B_NIGHTLIFE_ORO"), FL_I18N.L("MENUS_AND_BRAK"), FL_I18N.L("MENUS_AND_HUN"), FL_I18N.L("MENUS_AND_ZUG"), FL_I18N.L("MENUS_AND_ARN"), FL_I18N.L("MENUS_AND_GOR")],
   f: [
-    "Ayla",
-    "Eki",
-    "Nara",
-    "Sora",
-    "Mira",
-    "Una",
-    "Lia",
-    "Tala",
-    "Ena",
-    "Iska",
-    "Reva",
-    "Oma",
-    "Kira",
-    "Vesa",
+    FL_I18N.L("MENUS_AND_AYLA"),
+    FL_I18N.L("MENUS_AND_EKI"),
+    FL_I18N.L("MENUS_AND_NARA"),
+    FL_I18N.L("MENUS_AND_SORA"),
+    FL_I18N.L("MENUS_AND_MIRA"),
+    FL_I18N.L("MENUS_AND_UNA"),
+    FL_I18N.L("MENUS_AND_LIA"),
+    FL_I18N.L("MENUS_AND_TALA"),
+    FL_I18N.L("MENUS_AND_ENA"),
+    FL_I18N.L("MENUS_AND_ISKA"),
+    FL_I18N.L("MENUS_AND_REVA"),
+    FL_I18N.L("MENUS_AND_OMA"),
+    FL_I18N.L("MENUS_AND_KIRA"),
+    FL_I18N.L("MENUS_AND_VESA"),
   ],
 };
 const FT_CAVE_PLACES = [
-  "the Dordogne Valley (France)",
-  "the Swabian Jura (Germany)",
-  "the Altai Mountains (Siberia)",
-  "the Zagros Mountains (Iran)",
-  "the Great Rift Valley (East Africa)",
-  "the Cantabrian coast (Spain)",
-  "the Carpathian Mountains (Romania)",
+  L("MENUS_AND_THE_DORDOGNE_VALLEY_FRANCE"),
+  L("MENUS_AND_THE_SWABIAN_JURA_GERMANY"),
+  L("MENUS_AND_THE_ALTAI_MOUNTAINS_SIBERIA"),
+  L("MENUS_AND_THE_ZAGROS_MOUNTAINS_IRAN"),
+  L("MENUS_AND_THE_GREAT_RIFT_VALLEY_EAST"),
+  L("MENUS_AND_THE_CANTABRIAN_COAST_SPAIN"),
+  L("MENUS_AND_THE_CARPATHIAN_MOUNTAINS_ROMANIA"),
 ];
 function ftCaveCause(age, sex) {
   return any(
     age < 3
       ? [
-          "a fever in the first winter",
-          "an infection",
-          "the bitter cold of an Ice Age winter",
-          "hunger, in a winter when the reindeer herds never came",
+          L("MENUS_AND_A_FEVER_IN_THE_FIRST"),
+          L("MENUS_AND_AN_INFECTION"),
+          L("MENUS_AND_THE_BITTER_COLD_OF_AN"),
+          L("MENUS_AND_HUNGER_IN_A_WINTER_WHEN"),
         ]
       : age < 14
         ? [
-            "a wolf attack while gathering berries",
-            "falling from the rocks above the cave",
-            "drowning while fishing in the river",
-            "a fever no herb could cure",
-            "eating poisonous mushrooms",
-            "a viper bite",
-            "a hyena attack near the camp",
+            L("MENUS_AND_A_WOLF_ATTACK_WHILE_GATHERING"),
+            L("MENUS_AND_FALLING_FROM_THE_ROCKS_ABOVE"),
+            L("MENUS_AND_DROWNING_WHILE_FISHING_IN_THE"),
+            L("MENUS_AND_A_FEVER_NO_HERB_COULD"),
+            L("MENUS_AND_EATING_POISONOUS_MUSHROOMS"),
+            L("MENUS_AND_A_VIPER_BITE"),
+            L("MENUS_AND_A_HYENA_ATTACK_NEAR_THE"),
           ]
         : age < 40
           ? [
-              "being trampled by a woolly mammoth during a hunt",
-              "a cave bear attack",
-              "a saber-toothed cat ambush",
-              "an infected spear wound",
-              "a fight with a rival clan",
-              "falling through thin ice on the river",
-              "freezing in a blizzard while tracking reindeer",
-              "a rockfall inside the cave",
-              "an infected tooth",
-              "starvation during a harsh winter",
-              "being gored by a woolly rhinoceros",
-              ...(sex === "f" ? ["complications in childbirth", "complications in childbirth"] : []),
+              L("MENUS_AND_BEING_TRAMPLED_BY_A_WOOLLY"),
+              L("MENUS_AND_A_CAVE_BEAR_ATTACK"),
+              L("MENUS_AND_A_SABER_TOOTHED_CAT_AMBUSH"),
+              L("MENUS_AND_AN_INFECTED_SPEAR_WOUND"),
+              L("MENUS_AND_A_FIGHT_WITH_A_RIVAL"),
+              L("MENUS_AND_FALLING_THROUGH_THIN_ICE_ON"),
+              L("MENUS_AND_FREEZING_IN_A_BLIZZARD_WHILE"),
+              L("MENUS_AND_A_ROCKFALL_INSIDE_THE_CAVE"),
+              L("MENUS_AND_AN_INFECTED_TOOTH"),
+              L("MENUS_AND_STARVATION_DURING_A_HARSH_WINTER"),
+              L("MENUS_AND_BEING_GORED_BY_A_WOOLLY"),
+              ...(sex === "f" ? [L("MENUS_AND_COMPLICATIONS_IN_CHILDBIRTH"), L("MENUS_AND_COMPLICATIONS_IN_CHILDBIRTH")] : []),
             ]
           : [
-              "old age (rare for the Stone Age!)",
-              "pneumonia in a long Ice Age winter",
-              "a broken hip that never healed",
-              "a fever in the cold season",
+              L("MENUS_AND_OLD_AGE_RARE_FOR_THE"),
+              L("MENUS_AND_PNEUMONIA_IN_A_LONG_ICE"),
+              L("MENUS_AND_A_BROKEN_HIP_THAT_NEVER"),
+              L("MENUS_AND_A_FEVER_IN_THE_COLD"),
             ],
   );
 }
 function ftCaveClan() {
   const clan =
-    any(["Bear", "River", "Wolf", "Mammoth", "Elk", "Raven", "Flint", "Fire", "Cave Lion", "Reindeer"]) +
-    " Clan";
+    any([FL_I18N.L("JOBS_AND_BEAR"), FL_I18N.L("JOBS_AND_RIVER"), FL_I18N.L("PETS_WOLF"), FL_I18N.L("MENUS_AND_MAMMOTH"), FL_I18N.L("ERA_ACTIVITIES_ELK"), FL_I18N.L("ERA_ACTIVITIES_RAVEN"), FL_I18N.L("SALON_SURGERY_FLINT"), FL_I18N.L("MILEV_RANGERS_FIRE"), L("MENUS_AND_CAVE_LION"), FL_I18N.L("MENUS_AND_REINDEER")]) +
+    FL_I18N.L("MENUS_AND_CLAN");
   const place = any(FT_CAVE_PLACES);
   const taken = new Set();
   const pickPlace = (idx) => {
@@ -1500,7 +1500,7 @@ function ftCaveClan() {
   }
   mom.cause =
     mom.born + mom.life === lastBorn
-      ? `complications giving birth to ${kids[kids.length - 1].first}`
+      ? L("MENUS_AND_COMPLICATIONS_GIVING_BIRTH_TO", { FIRST: kids[kids.length - 1].first })
       : ftCaveCause(mom.life, "f");
   dad.spouseOf = mom;
   mom.spouseOf = dad;
@@ -1562,9 +1562,9 @@ const FT_PACK_CODE = Object.fromEntries(
 const FT_PACK_SLUGS = Object.keys(FT_PACK_CODE);
 const FT_FAME_LVL = {
   "town-famous": "Town-famous",
-  "regionally famous": "Regionally famous",
-  "nationally recognized": "Nationally recognized",
-  "internationally known": "Internationally known",
+  "regionally famous": L("MENUS_AND_REGIONALLY_FAMOUS"),
+  "nationally recognized": L("MENUS_AND_NATIONALLY_RECOGNIZED"),
+  "internationally known": L("MENUS_AND_INTERNATIONALLY_KNOWN"),
 };
 const FT_FAME_ICO = {
   healthcare: "1f489",
@@ -1761,7 +1761,7 @@ function ftPackFame(owner, fameRow) {
     feats: [
       `${ftCap(fameRow[11])} (${fameRow[10]})`,
       `${FT_FAME_LVL[fameRow[9]]} in ${fameRow[8]}`,
-      `Left behind ${fameRow[12]}`,
+      L("MENUS_AND_LEFT_BEHIND", { FAME_ROW: fameRow[12] }),
     ],
     legacy: textOf(fameRow[19]),
   };
@@ -1795,7 +1795,7 @@ const livesDb = () =>
     // [fix] a hung or blocked IndexedDB open used to leave the game hidden forever: give up after 5 s
     const timeout = setTimeout(() => {
       livesDb.p = null;
-      fail(new Error("IndexedDB timeout"));
+      fail(new Error(L("MENUS_AND_INDEXEDDB_TIMEOUT")));
     }, 5000);
     let req;
     try {
@@ -1816,7 +1816,7 @@ const livesDb = () =>
     req.onblocked = () => {
       clearTimeout(timeout);
       livesDb.p = null;
-      return fail(new Error("IndexedDB blocked"));
+      return fail(new Error(L("MENUS_AND_INDEXEDDB_BLOCKED")));
     };
     req.onerror = () => {
       clearTimeout(timeout);
@@ -2070,12 +2070,12 @@ function switchToPerson(rel, age, { died: dead = false } = {}) {
       (who) => who && `${who.first} ${who.last}` === name,
     );
   const myJob = () =>
-    state.job ? state.job.t : state.age >= 65 ? "Retired" : state.age >= 18 ? "Unemployed" : "Student";
+    state.job ? state.job.t : state.age >= 65 ? FL_I18N.L("FAMILY_EVENTS_RETIRED") : state.age >= 18 ? FL_I18N.L("FAMILY_EVENTS_UNEMPLOYED") : FL_I18N.L("RELATIONSHIPS_AND_STUDENT");
   const myProf = () => ({
     job: myJob(),
     money: state.money,
     edu: state.edu,
-    marital: state.spouse ? "Married" : "Single",
+    marital: state.spouse ? FL_I18N.L("HOUSING_CARS_MARRIED") : FL_I18N.L("RELATIONSHIPS_AND_SINGLE"),
   });
   if (age >= 18) {
     relatives.friends = Array.from(
@@ -2121,7 +2121,7 @@ function switchToPerson(rel, age, { died: dead = false } = {}) {
               job: state.job.t,
               money: state.money,
               edu: state.edu,
-              marital: state.spouse ? "Married" : "Single",
+              marital: state.spouse ? FL_I18N.L("HOUSING_CARS_MARRIED") : FL_I18N.L("RELATIONSHIPS_AND_SINGLE"),
             }
           : null,
       },
@@ -2614,40 +2614,40 @@ function switchToPerson(rel, age, { died: dead = false } = {}) {
       }
     }
     relatives.intro = [
-      `My ${parentWord}, ${otherParent}, passed away. I'm carrying on the family story.`,
+      L("MENUS_AND_MY_PASSED_AWAY_I_M", { PARENT_WORD: parentWord, OTHER_PARENT: otherParent }),
       relatives.money
-        ? `I inherited ${usd(relatives.money)} from my ${parentWord}'s will.`
+        ? L("MENUS_AND_I_INHERITED_FROM_MY_S", { USD: usd(relatives.money), PARENT_WORD: parentWord })
         : plan
-          ? `My ${parentWord}'s will left everything to ${plan.label}.`
+          ? L("MENUS_AND_MY_S_WILL_LEFT_EVERYTHING", { PARENT_WORD: parentWord, LABEL: plan.label })
           : state.will
-            ? `My ${parentWord}'s will left me nothing.`
-            : `My ${parentWord} never wrote a will, so I didn't inherit any${relatives.ore || relatives.claims || relatives.homes || relatives.farm || relatives.metals || relatives.biz || relatives.patents ? " money" : "thing"}.`,
+            ? L("MENUS_AND_MY_S_WILL_LEFT_ME", { PARENT_WORD: parentWord })
+            : L("MENUS_AND_MY_NEVER_WROTE_A_WILL", { PARENT_WORD: parentWord, VALUE: relatives.ore || relatives.claims || relatives.homes || relatives.farm || relatives.metals || relatives.biz || relatives.patents ? " money" : "thing" }),
       ...(relatives.ore || relatives.claims
         ? [
-            `The family's ${[relatives.ore ? "ore and minerals" : "", relatives.claims ? "mining claim" + (relatives.claims.length > 1 ? "s" : "") : ""].filter(Boolean).join(" and ")} passed down to me.`,
+            L("MENUS_AND_THE_FAMILY_S_PASSED_DOWN", { JOIN: [relatives.ore ? L("MENUS_AND_ORE_AND_MINERALS") : "", relatives.claims ? L("MENUS_AND_MINING_CLAIM") + (relatives.claims.length > 1 ? "s" : "") : ""].filter(Boolean).join(" and ") }),
           ]
         : []),
-      ...(relatives.farm ? [`I inherited the family farm, ${relatives.farm.name}.`] : []),
-      ...(relatives.metals ? ["I inherited the family's gold and silver."] : []),
+      ...(relatives.farm ? [L("MENUS_AND_I_INHERITED_THE_FAMILY_FARM", { NAME: relatives.farm.name })] : []),
+      ...(relatives.metals ? [L("MENUS_AND_I_INHERITED_THE_FAMILY_S")] : []),
       ...(relatives.biz
         ? [
-            `I inherited the family business${relatives.biz.length > 1 ? "es" : ""}: ${relatives.biz.map((houseName) => houseName.name).join(", ")}.`,
+            L("MENUS_AND_I_INHERITED_THE_FAMILY_BUSINESS", { VALUE: relatives.biz.length > 1 ? "es" : "", JOIN: relatives.biz.map((houseName) => houseName.name).join(", ") }),
           ]
         : []),
       ...(relatives.patents
         ? [
-            `I inherited the family's patent${relatives.patents.length > 1 ? "s" : ""} and the royalties that come with ${relatives.patents.length > 1 ? "them" : "it"}.`,
+            L("MENUS_AND_I_INHERITED_THE_FAMILY_S_2", { VALUE: relatives.patents.length > 1 ? "s" : "", VALUE_2: relatives.patents.length > 1 ? "them" : "it" }),
           ]
         : []),
       ...(relatives.homes
         ? [
-            `I inherited the family ${relatives.homes.length > 1 ? `homes: ${relatives.homes.map((homeName) => `the ${homeName.name.toLowerCase()}`).join(", ")}` : `${relatives.homes[0].name.toLowerCase()} at ${relatives.homes[0].addr}`}.`,
+            L("MENUS_AND_I_INHERITED_THE_FAMILY", { VALUE: relatives.homes.length > 1 ? `homes: ${relatives.homes.map((homeName) => `the ${homeName.name.toLowerCase()}`).join(", ")}` : `${relatives.homes[0].name.toLowerCase()} at ${relatives.homes[0].addr}` }),
           ]
         : []),
     ];
     relatives.notice = [
-      "A new chapter",
-      `You are now ${full}, the ${female === "f" ? "daughter" : "son"} of ${otherParent}.<br><br>${relatives.money ? `Your ${parentWord} left you ${usd(relatives.money)} in the will!` : plan ? `Your ${parentWord}'s will left everything to ${plan.label}.` : state.will ? `Your ${parentWord}'s will left you nothing.` : `Your ${parentWord} didn't write a will, so you didn't inherit anything.`}`,
+      L("MENUS_AND_A_NEW_CHAPTER"),
+      `${FL_I18N.L("MENUS_AND_YOU_ARE_NOW_THE_OF", { FULL: full, VALUE: female === "f" ? "daughter" : "son", OTHER_PARENT: otherParent })}<br><br>${relatives.money ? L("MENUS_AND_YOUR_LEFT_YOU_IN_THE", { PARENT_WORD: parentWord, USD: usd(relatives.money) }) : plan ? L("MENUS_AND_YOUR_S_WILL_LEFT_EVERYTHING", { PARENT_WORD: parentWord, LABEL: plan.label }) : state.will ? L("MENUS_AND_YOUR_S_WILL_LEFT_YOU", { PARENT_WORD: parentWord }) : L("MENUS_AND_YOUR_DIDN_T_WRITE_A", { PARENT_WORD: parentWord })}`,
     ];
   } else {
     const gendered = {
@@ -2658,19 +2658,17 @@ function switchToPerson(rel, age, { died: dead = false } = {}) {
     }[kin];
     relatives.intro = [
       gendered
-        ? `I switched lives from ${otherParent}, my ${
-            {
+        ? L("MENUS_AND_I_SWITCHED_LIVES_FROM_MY", { OTHER_PARENT: otherParent, VALUE: {
               parent: female === "f" ? "daughter" : "son",
               child: gender === "f" ? "mother" : "father",
               sibling: gender === "f" ? "sister" : "brother",
               partner: rel.married ? (gender === "f" ? "wife" : "husband") : "partner",
-            }[kin]
-          }.`
-        : "I'm living a brand new life.",
+            }[kin] })
+        : L("MENUS_AND_I_M_LIVING_A_BRAND"),
     ];
     relatives.notice = [
-      "Switched lives",
-      `You are now ${full}${gendered ? `, ${otherParent}'s ${gendered}` : ""}.<br><br>${otherParent}'s life was saved. You can switch back any time from My Lives.`,
+      L("MENUS_AND_SWITCHED_LIVES"),
+      `${FL_I18N.L("MENUS_AND_YOU_ARE_NOW", { FULL: full, VALUE: gendered ? `, ${otherParent}'s ${gendered}` : "" })}<br><br>${FL_I18N.L("MENUS_AND_S_LIFE_WAS_SAVED_YOU", { OTHER_PARENT: otherParent })}`,
     ];
   }
   const savedLife = {
@@ -2692,12 +2690,12 @@ function switchToPerson(rel, age, { died: dead = false } = {}) {
     era: isOldEra() && relatives.birthYear < 1900 ? "1800s" : null,
     sexuality:
       {
-        Gay: "Gay",
-        Lesbian: "Gay",
-        Bisexual: "Bisexual",
-        Pansexual: "Bisexual",
-        Queer: "Bisexual",
-      }[rel.sexuality] || "Straight",
+        Gay: FL_I18N.L("WAR_AND_GAY"),
+        Lesbian: FL_I18N.L("WAR_AND_GAY"),
+        Bisexual: FL_I18N.L("WAR_AND_BISEXUAL"),
+        Pansexual: FL_I18N.L("WAR_AND_BISEXUAL"),
+        Queer: FL_I18N.L("WAR_AND_BISEXUAL"),
+      }[rel.sexuality] || FL_I18N.L("WAR_AND_STRAIGHT"),
   };
   try {
     localStorage.setItem("bitlifepp-pick", JSON.stringify(savedLife));
@@ -2734,10 +2732,10 @@ function pastLifeOf(diedAt) {
     : lastMatch
       ? lastMatch[1]
       : age >= 65
-        ? "Retired"
+        ? FL_I18N.L("FAMILY_EVENTS_RETIRED")
         : age >= 18
-          ? "Unemployed"
-          : "Student";
+          ? FL_I18N.L("FAMILY_EVENTS_UNEMPLOYED")
+          : FL_I18N.L("RELATIONSHIPS_AND_STUDENT");
   let worth = 0;
   try {
     worth = Math.round(netWorth());
@@ -2775,8 +2773,8 @@ const continueAsHeir = (heir) =>
   });
 const confirmSwitch = (person, rel) =>
   iosConfirm(
-    "Switch Lives",
-    `Leave this life and play as ${person.first} ${person.last || SURNAME} (age ${rel})? This life is saved first.`,
+    L("RELATIONSHIPS_AND_SWITCH_LIVES"),
+    L("MENUS_AND_LEAVE_THIS_LIFE_AND_PLAY", { FIRST: person.first, LAST: person.last || SURNAME, REL: rel }),
     () => {
       evWrap.classList.remove("open");
       screen.classList.remove("open");
@@ -2784,7 +2782,7 @@ const confirmSwitch = (person, rel) =>
     },
   );
 const switchRow = (person) =>
-  `<div class="row sm" data-a="switch"><img src="night/switch.png"><div class="t"><b>Switch Lives</b><span>Play as ${person}</span></div>${DOTS}</div>`;
+  `<div class="row sm" data-a="switch"><img src="night/switch.png"><div class="t"><b>${FL_I18N.L("RELATIONSHIPS_AND_SWITCH_LIVES")}</b><span>${FL_I18N.L("MENUS_AND_PLAY_AS", { PERSON: person })}</span></div>${DOTS}</div>`;
 
 // =================================================================================================
 // 15. NEW LIFE MENU
@@ -2848,19 +2846,19 @@ const NL_HAIR = [
   "#f2f2f2",
 ];
 const NL_ATTRS = [
-  "Discipline",
-  "Fertility",
-  "Happiness",
-  "Health",
-  "Mental Health",
-  "Insanity",
-  "Karma",
-  "Looks",
-  "Sexuality",
-  "Smarts",
-  "Willpower",
+  FL_I18N.L("MENUS_AND_DISCIPLINE"),
+  FL_I18N.L("RELATIONSHIPS_AND_FERTILITY"),
+  FL_I18N.L("LIFE_EVENTS_HAPPINESS"),
+  FL_I18N.L("KID_EVENTS_HEALTH"),
+  L("SETUP_AND_MENTAL_HEALTH"),
+  FL_I18N.L("SETUP_AND_INSANITY"),
+  FL_I18N.L("MENUS_AND_KARMA"),
+  FL_I18N.L("LIFE_EVENTS_LOOKS"),
+  FL_I18N.L("WAR_AND_SEXUALITY"),
+  FL_I18N.L("LIFE_EVENTS_SMARTS"),
+  FL_I18N.L("HOUSING_CARS_WILLPOWER"),
 ];
-const sexualityOf = (roll) => (roll <= 33 ? "Straight" : roll <= 66 ? "Bisexual" : "Gay");
+const sexualityOf = (roll) => (roll <= 33 ? FL_I18N.L("WAR_AND_STRAIGHT") : roll <= 66 ? FL_I18N.L("WAR_AND_BISEXUAL") : FL_I18N.L("WAR_AND_GAY"));
 function openNewLifeMenu({ closable = true, edit = null } = {}) {
   document.getElementById("nlm")?.remove();
   const phoneBox = document.querySelector(".phone");
@@ -3019,6 +3017,7 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
       city: draft.city,
       talent: draft.talent,
       species: draft.species || "human",
+      magic: !!draft.magic, // [Arcana pack] born magical
       nkRuling: draft.country === "kp" && !!draft.nkRuling,
       birthYear: draft.year || null,
       stats: attrs
@@ -3069,7 +3068,7 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
         const ageLine = editing.age;
         const boltIcon = '<img class="nl-ico nl-bolt" src="rel/godmode-bolt.png" alt="">';
         const bar = show(
-          `<button class="nl-back nl-x" data-close>${X_ICON}</button>\n        ${header("God Mode", `Edit your ${esc(editing.role.toLowerCase())}, a ${ageLine}-year old ${editing.g === "f" ? "female" : "male"}.`)}\n        ${pill("name", `<i class="nl-face"></i>${esc(draft.first)}${draft.last ? " " + esc(draft.last) : ""}`, "Name")}\n        ${button('data-go="look"', "yellow", `${boltIcon}Edit ${possessive} appearance`)}\n        ${button('data-go="attrs"', "yellow", `${boltIcon}Edit ${possessive} attributes`)}\n        ${button('data-go="save"', "green nl-save nl-end", "Save")}`,
+          `<button class="nl-back nl-x" data-close>${X_ICON}</button>\n        ${header(L("MENUS_AND_GOD_MODE"), L("MENUS_AND_EDIT_YOUR_A_YEAR_OLD", { ESC: esc(editing.role.toLowerCase()), AGE_LINE: ageLine, VALUE: editing.g === "f" ? "female" : "male" }))}\n        ${pill("name", `<i class="nl-face"></i>${esc(draft.first)}${draft.last ? " " + esc(draft.last) : ""}`, FL_I18N.L("WAR_AND_NAME"))}\n        ${button('data-go="look"', "yellow", L("MENUS_AND_EDIT_APPEARANCE", { BOLT_ICON: boltIcon, POSSESSIVE: possessive }))}\n        ${button('data-go="attrs"', "yellow", L("MENUS_AND_EDIT_ATTRIBUTES", { BOLT_ICON: boltIcon, POSSESSIVE: possessive }))}\n        ${button('data-go="save"', L("MENUS_AND_GREEN_NL_SAVE_NL_END"), FL_I18N.L("BANKING_AND_SAVE"))}`,
           null,
           openNext,
         );
@@ -3108,11 +3107,29 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
     const geneCount = draft.genes.length
       ? draft.genes.length === 1
         ? BT[draft.genes[0]].name
-        : `${draft.genes.length} traits`
-      : "None";
+        : FL_I18N.L("MENUS_AND_TRAITS", { LENGTH: draft.genes.length })
+      : FL_I18N.L("JOBS_NONE");
     show(
-      `${closable ? `<button class="nl-back nl-x" data-close>${X_ICON}</button>` : ""}\n        <button class="nl-reroll" data-reroll aria-label="Random name"></button>\n        ${header("New Life", "Start a new life!", "splash/seedling.png")}\n        ${button('data-go="start"', "green", `Start ${esc(draft.first)}'s life!`)}\n        <button class="nl-btn nl-million" data-go="million">Start with $1,000,000!</button>\n        <button class="nl-btn nl-million nl-famous" data-go="famous"><img src="freelife/apple/2b50.png" alt="">Start famous</button>\n        <hr class="nl-line">\n        ${pill("name", `${esc(draft.first)} ${esc(draft.last)}`, "Name")}\n        ${pill("gender", `<span class="nl-sym">${draft.g === "f" ? "&#9792;" : "&#9794;"}</span>${draft.g === "f" ? "Female" : "Male"}`, "Gender")}\n        ${pill("species", draft.species && draft.species !== "human" ? `${draft.species} Hybrid` : "Human", "Species")}\n        ${pill("country", `${flag(`flags/${draft.country}.png`)}${esc(COUNTRIES[draft.country][0])}`, "Country")}\n        ${pill("city", `${flag(`flags/${draft.country}.png`)}${esc(draft.city)}`, "City")}\n        ${pill("year", `${flag(draft.year && draft.year < 1900 ? "emoji/1f3a9.png" : "emoji/1f4c5.png")}${draft.year || "Random"}`, "Birth Year")}\n        ${ROYAL_LANDS.includes(draft.country) ? `<button class="nl-btn c-purple nl-two" data-go="royal"><b>${flag(draft.royal ? ROY_RANKS[draft.royal].ico : "royal/broom.png")}${draft.royal ? royWord(draft.royal, draft.g) : "Commoner"}<img class="nl-god nl-god-w" src="royal/godmode.png" alt="God Mode"></b><small>Royal Status</small></button>` : ""}
-        ${draft.country === "kp" ? button('data-go="nkfam"', "purple", draft.nkRuling ? "Child of the Leader" : "Ordinary Citizen") : ""}\n        ${mods.birthTraits ? button('data-go="genes"', "yellow", `${flag("emoji/1f9e0.png")}Genetic trait: ${esc(geneCount)}`) : ""}\n        ${button('data-go="talent"', "orange", draft.talent ? `${flag(TALENTS[draft.talent].ico)}${TALENTS[draft.talent].name}` : "Select your special talent")}\n        ${button('data-go="look"', "yellow", `${godTag}Select your appearance`)}\n        ${button('data-go="attrs"', "yellow", `${godTag}Select your attributes`)}`,
+      `${closable ? `<button class="nl-back nl-x" data-close>${X_ICON}</button>` : ""}
+        <button class="nl-reroll" data-reroll aria-label="Random name"></button>
+        ${header(L("MENUS_AND_NEW_LIFE"), L("MENUS_AND_START_A_NEW_LIFE"), "splash/seedling.png")}
+        ${button('data-go="start"', "green", L("MENUS_AND_START_S_LIFE", { ESC: esc(draft.first) }))}
+        <button class="nl-btn nl-million" data-go="million">${FL_I18N.L("MENUS_AND_START_WITH_1_000_000")}</button>
+        <button class="nl-btn nl-million nl-famous" data-go="famous"><img src="freelife/apple/2b50.png" alt="">${FL_I18N.L("MENUS_AND_START_FAMOUS")}</button>
+        <hr class="nl-line">
+        ${pill("name", `${esc(draft.first)} ${esc(draft.last)}`, FL_I18N.L("WAR_AND_NAME"))}
+        ${pill("gender", `<span class="nl-sym">${draft.g === "f" ? "&#9792;" : "&#9794;"}</span>${draft.g === "f" ? FL_I18N.L("WAR_AND_FEMALE") : FL_I18N.L("WAR_AND_MALE")}`, FL_I18N.L("WAR_AND_GENDER_2"))}
+        ${pill("species", draft.species && draft.species !== "human" ? FL_I18N.L("MENUS_AND_HYBRID", { SPECIES: draft.species }) : FL_I18N.L("MENUS_AND_HUMAN"), FL_I18N.L("MENUS_AND_SPECIES"))}
+        ${window.FL_NL_EXTRA ? FL_NL_EXTRA(draft, button) : ""}
+        ${pill("country", `${flag(`flags/${draft.country}.png`)}${esc(COUNTRIES[draft.country][0])}`, FL_I18N.L("RELATIONSHIPS_AND_COUNTRY"))}
+        ${pill("city", `${flag(`flags/${draft.country}.png`)}${esc(draft.city)}`, FL_I18N.L("MENUS_AND_CITY"))}
+        ${pill("year", `${flag(draft.year && draft.year < 1900 ? "emoji/1f3a9.png" : "emoji/1f4c5.png")}${draft.year || FL_I18N.L("MENUS_AND_RANDOM")}`, L("MENUS_AND_BIRTH_YEAR"))}
+        ${ROYAL_LANDS.includes(draft.country) ? `<button class="nl-btn c-purple nl-two" data-go="royal"><b>${flag(draft.royal ? ROY_RANKS[draft.royal].ico : "royal/broom.png")}${draft.royal ? royWord(draft.royal, draft.g) : FL_I18N.L("MENUS_AND_COMMONER")}<img class="nl-god nl-god-w" src="royal/godmode.png" alt="God Mode"></b><small>${FL_I18N.L("MENUS_AND_ROYAL_STATUS")}</small></button>` : ""}
+        ${draft.country === "kp" ? button('data-go="nkfam"', "purple", draft.nkRuling ? L("MENUS_AND_CHILD_OF_THE_LEADER") : L("MENUS_AND_ORDINARY_CITIZEN")) : ""}
+        ${mods.birthTraits ? button('data-go="genes"', "yellow", L("MENUS_AND_GENETIC_TRAIT", { FLAG: flag("emoji/1f9e0.png"), ESC: esc(geneCount) })) : ""}
+        ${button('data-go="talent"', "orange", draft.talent ? `${flag(TALENTS[draft.talent].ico)}${TALENTS[draft.talent].name}` : L("MENUS_AND_SELECT_YOUR_SPECIAL_TALENT"))}
+        ${button('data-go="look"', "yellow", L("MENUS_AND_SELECT_YOUR_APPEARANCE", { GOD_TAG: godTag }))}
+        ${button('data-go="attrs"', "yellow", L("MENUS_AND_SELECT_YOUR_ATTRIBUTES", { GOD_TAG: godTag }))}`,
       null,
       start,
     );
@@ -3135,6 +3152,11 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
       name: nameStep,
       gender: genderStep,
       species: speciesStep,
+      magic: () => {
+        // [Arcana pack] toggles "born magical" (draft.magic); only reachable through the pack's FL_NL_EXTRA button
+        draft.magic = !draft.magic;
+        nextStep();
+      },
       nkfam: NKFAM,
       royal: royalStep,
       year: yearStep,
@@ -3172,7 +3194,9 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
   };
   const yearStep = (wait = 0) => {
     const yearPanel = show(
-      `${backBtn()}<div class="nl-panel">${header("Birth Year", "Pick the year you're born (1800-1899 or 1980-2026)!", "emoji/1f4c5.png")}\n        <div class="nl-form"><label>Birth Year</label><input id="nlYear" type="number" inputmode="numeric" min="1800" max="2026" placeholder="Random" value="${draft.year || ""}"></div></div>\n        ${button('data-y="save"', "green nl-save", "Save")}${button('data-y="random"', "yellow", `${flag("emoji/1f3b2.png")}Random year`)}`,
+      `${backBtn()}<div class="nl-panel">${header(L("MENUS_AND_BIRTH_YEAR"), L("MENUS_AND_PICK_THE_YEAR_YOU_RE"), "emoji/1f4c5.png")}
+        <div class="nl-form"><label>${FL_I18N.L("MENUS_AND_BIRTH_YEAR")}</label><input id="nlYear" type="number" inputmode="numeric" min="1800" max="2026" placeholder="Random" value="${draft.year || ""}"></div></div>
+        ${button('data-y="save"', L("MENUS_AND_GREEN_NL_SAVE"), FL_I18N.L("BANKING_AND_SAVE"))}${button('data-y="random"', "yellow", L("MENUS_AND_RANDOM_YEAR", { FLAG: flag("emoji/1f3b2.png") }))}`,
       nextStep,
       wait,
     );
@@ -3197,7 +3221,7 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
     const genesSet = new Set(draft.genes);
     const genesPanel = (step) => {
       show(
-        `${backBtn()}${header("Genetic Traits", "Pick as many as you want!")}\n        ${button('data-g="random"', "yellow", `${flag("stat-emoji/face-smile.png")}None${genesSet.size ? "" : '<img class="nl-ck" src="emoji/2705.png" alt="">'}`)}${BIRTH_TRAITS.map((gene, idx) => button(`data-g="${gene.id}"`, NL_COLS[(idx + 1) % NL_COLS.length], `${flag(btIcon(gene.id))}${gene.name}${genesSet.has(gene.id) ? '<img class="nl-ck" src="emoji/2705.png" alt="">' : ""}`)).join("")}${button('data-g="save"', "green", "Save")}`,
+        `${backBtn()}${header(L("MENUS_AND_GENETIC_TRAITS"), L("MENUS_AND_PICK_AS_MANY_AS_YOU"))}\n        ${button('data-g="random"', "yellow", `${flag("stat-emoji/face-smile.png")}None${genesSet.size ? "" : '<img class="nl-ck" src="emoji/2705.png" alt="">'}`)}${BIRTH_TRAITS.map((gene, idx) => button(`data-g="${gene.id}"`, NL_COLS[(idx + 1) % NL_COLS.length], `${flag(btIcon(gene.id))}${gene.name}${genesSet.has(gene.id) ? '<img class="nl-ck" src="emoji/2705.png" alt="">' : ""}`)).join("")}${button('data-g="save"', "green", FL_I18N.L("BANKING_AND_SAVE"))}`,
         nextStep,
         step,
       );
@@ -3224,7 +3248,7 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
       COUNTRIES[codeA][0].localeCompare(COUNTRIES[codeB][0]),
     );
     show(
-      `${backBtn()}${header("Country", "Pick your country!")}${codes.map((code, idx) => button(`data-c="${code}"`, NL_COLS[idx % NL_COLS.length], `${flag(`flags/${code}.png`)}${COUNTRIES[code][0]}`)).join("")}`,
+      `${backBtn()}${header(FL_I18N.L("RELATIONSHIPS_AND_COUNTRY"), L("MENUS_AND_PICK_YOUR_COUNTRY"))}${codes.map((code, idx) => button(`data-c="${code}"`, NL_COLS[idx % NL_COLS.length], `${flag(`flags/${code}.png`)}${COUNTRIES[code][0]}`)).join("")}`,
       nextStep,
       pickIdx,
     );
@@ -3249,7 +3273,7 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
       .slice()
       .sort((x, y) => x.localeCompare(y));
     show(
-      `${backBtn()}${header("City", "Pick your place or city!")}${cities.map((label, idx2) => button(`data-i="${idx2}"`, NL_COLS[idx2 % NL_COLS.length], `${flag(`flags/${pickCity}.png`)}${label}`)).join("")}`,
+      `${backBtn()}${header(FL_I18N.L("MENUS_AND_CITY"), L("MENUS_AND_PICK_YOUR_PLACE_OR_CITY"))}${cities.map((label, idx2) => button(`data-i="${idx2}"`, NL_COLS[idx2 % NL_COLS.length], `${flag(`flags/${pickCity}.png`)}${label}`)).join("")}`,
       nextStep,
       wait2,
     );
@@ -3260,7 +3284,7 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
   };
   const royalStep = (pickRoy = 0) => {
     show(
-      `${backBtn()}${header("Royal Status", "Pick your royal status!")}\n        ${button('data-r=""', draft.royal ? "purple" : "yellow", `${flag("royal/broom.png")}Commoner`)}${ROY_PICKABLE.map((key) => button(`data-r="${key}"`, draft.royal === key ? "yellow" : "purple", `${flag(ROY_RANKS[key].ico)}${royWord(key, draft.g)}`)).join("")}`,
+      `${backBtn()}${header(L("MENUS_AND_ROYAL_STATUS"), L("MENUS_AND_PICK_YOUR_ROYAL_STATUS"))}\n        ${button('data-r=""', draft.royal ? "purple" : "yellow", `${flag("royal/broom.png")}Commoner`)}${ROY_PICKABLE.map((key) => button(`data-r="${key}"`, draft.royal === key ? "yellow" : "purple", `${flag(ROY_RANKS[key].ico)}${royWord(key, draft.g)}`)).join("")}`,
       nextStep,
       pickRoy,
     );
@@ -3271,7 +3295,7 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
   };
   const talentStep = (pickTalent = 0) => {
     show(
-      `${backBtn()}${header("Special Talent", "Pick your special talent!")}\n        ${button('data-t=""', "yellow", `${flag("talent/none.png")}None`)}${Object.entries(
+      `${backBtn()}${header(L("MENUS_AND_SPECIAL_TALENT"), L("MENUS_AND_PICK_YOUR_SPECIAL_TALENT"))}\n        ${button('data-t=""', "yellow", `${flag("talent/none.png")}None`)}${Object.entries(
         TALENTS,
       )
         .map(([key2, talent]) => button(`data-t="${key2}"`, "orange", `${flag(talent.ico)}${talent.name}`))
@@ -3293,41 +3317,41 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
     const layer = (gender3b === "f" ? FACE_LAYERS_F : FACE_LAYERS)[layers];
     const parts = editing
       ? [
-          ["eyes", "Eyes"],
-          ["skin", "Skin"],
-          ["brows", "Brows"],
-          ["hair", "Hair"],
-          ["xhair", "New Hairstyles"],
-          ...(layer.glasses && layer.glasses.length ? [["glasses", "Glasses"]] : []),
-          ...(gender3b === "m" && editing.age >= 16 ? [["beard", "Facial Hair"]] : []),
+          ["eyes", FL_I18N.L("HAIR_AND_EYES")],
+          ["skin", FL_I18N.L("MONEY_AND_SKIN")],
+          ["brows", FL_I18N.L("MENUS_AND_BROWS")],
+          ["hair", FL_I18N.L("HAIR_AND_HAIR")],
+          ["xhair", L("MENUS_AND_NEW_HAIRSTYLES")],
+          ...(layer.glasses && layer.glasses.length ? [["glasses", FL_I18N.L("MENUS_AND_GLASSES")]] : []),
+          ...(gender3b === "m" && editing.age >= 16 ? [["beard", L("MENUS_AND_FACIAL_HAIR")]] : []),
           ...(gangTatsOn()
             ? [
-                ["tfh", "Forehead Tattoo"],
-                ["tcl", "Left Cheek"],
-                ["tcr", "Right Cheek"],
-                ["ttd", "Teardrop"],
+                ["tfh", L("AVATAR_AND_FOREHEAD_TATTOO")],
+                ["tcl", L("MENUS_AND_LEFT_CHEEK")],
+                ["tcr", L("MENUS_AND_RIGHT_CHEEK")],
+                ["ttd", FL_I18N.L("MENUS_AND_TEARDROP")],
               ]
             : []),
-          ["tft", "Face Tattoo"],
+          ["tft", L("SALON_SURGERY_FACE_TATTOO")],
         ]
       : [
-          ["eyes", "Eyes"],
-          ["skin", "Skin"],
-          ["brows", "Brows"],
-          ["hair", "Hair"],
-          ["xhair", "New Hairstyles"],
-          ...(gender3b === "m" ? [["beard", "Facial Hair"]] : []),
-          ["scar", "Scars"],
-          ["patch", "Eye Patch"],
+          ["eyes", FL_I18N.L("HAIR_AND_EYES")],
+          ["skin", FL_I18N.L("MONEY_AND_SKIN")],
+          ["brows", FL_I18N.L("MENUS_AND_BROWS")],
+          ["hair", FL_I18N.L("HAIR_AND_HAIR")],
+          ["xhair", L("MENUS_AND_NEW_HAIRSTYLES")],
+          ...(gender3b === "m" ? [["beard", L("MENUS_AND_FACIAL_HAIR")]] : []),
+          ["scar", FL_I18N.L("SALON_SURGERY_SCARS")],
+          ["patch", L("SALON_SURGERY_EYE_PATCH")],
           ...(gangTatsOn()
             ? [
-                ["tfh", "Forehead Tattoo"],
-                ["tcl", "Left Cheek"],
-                ["tcr", "Right Cheek"],
-                ["ttd", "Teardrop"],
+                ["tfh", L("AVATAR_AND_FOREHEAD_TATTOO")],
+                ["tcl", L("MENUS_AND_LEFT_CHEEK")],
+                ["tcr", L("MENUS_AND_RIGHT_CHEEK")],
+                ["ttd", FL_I18N.L("MENUS_AND_TEARDROP")],
               ]
             : []),
-          ["tft", "Face Tattoo"],
+          ["tft", L("SALON_SURGERY_FACE_TATTOO")],
         ];
     const tabs = {
       eyes: {
@@ -3397,9 +3421,9 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
     lookCopy.scar ??= 0;
     lookCopy.patch ??= 0;
     const arrow2b = (dir) =>
-      `<button class="nl-arw" data-step="${dir}" aria-label="${dir > 0 ? "Next" : "Previous"}"><svg viewBox="0 0 30 64"><polygon points="${dir > 0 ? "2,2 28,32 2,62" : "28,2 2,32 28,62"}"/></svg></button>`;
+      `<button class="nl-arw" data-step="${dir}" aria-label="${dir > 0 ? FL_I18N.L("MONEY_AND_NEXT") : FL_I18N.L("MENUS_AND_PREVIOUS")}"><svg viewBox="0 0 30 64"><polygon points="${dir > 0 ? "2,2 28,32 2,62" : "28,2 2,32 28,62"}"/></svg></button>`;
     const panelWrap = show(
-      `${backBtn()}${header("Appearance", editing ? `Edit your ${esc(editing.role.toLowerCase())}'s appearance!` : "Select your appearance!")}<div class="nl-dbl"></div>\n        <div class="nl-stage">${arrow2b(-1)}<div class="nl-look"><canvas width="250" height="250"></canvas></div>${arrow2b(1)}</div>\n        ${button('data-a="save"', "green nl-save", "Save")}\n        <div class="nl-dock"><div class="nl-tabs"></div><div class="nl-sw"></div></div>`,
+      `${backBtn()}${header(FL_I18N.L("TIMBER_METALS_APPEARANCE"), editing ? L("MENUS_AND_EDIT_YOUR_S_APPEARANCE", { ESC: esc(editing.role.toLowerCase()) }) : L("MENUS_AND_SELECT_YOUR_APPEARANCE_2"))}<div class="nl-dbl"></div>\n        <div class="nl-stage">${arrow2b(-1)}<div class="nl-look"><canvas width="250" height="250"></canvas></div>${arrow2b(1)}</div>\n        ${button('data-a="save"', L("MENUS_AND_GREEN_NL_SAVE"), FL_I18N.L("BANKING_AND_SAVE"))}\n        <div class="nl-dock"><div class="nl-tabs"></div><div class="nl-sw"></div></div>`,
       nextStep,
       pickLook,
     );
@@ -3602,7 +3626,7 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
           }),
     };
     const panel = show(
-      `${backBtn()}<div class="nl-panel">${header("Attributes", editing ? `Edit your ${esc(editing.role.toLowerCase())}'s attributes!` : "Select your attributes!")}${attrList.map((attrHtml) => `<div class="nl-attr"><label><img src="${icons[attrHtml] || `newlife/${attrHtml.toLowerCase()}.png`}" alt="">${attrHtml}<b data-v="${attrHtml}">${valueOf(attrHtml, vals[attrHtml])}</b></label><input type="range" min="0" max="100" value="${vals[attrHtml]}" data-s="${attrHtml}"></div>`).join("")}</div>\n        ${button('data-st="save"', "green nl-save", "Save")}`,
+      `${backBtn()}<div class="nl-panel">${header(FL_I18N.L("MENUS_AND_ATTRIBUTES"), editing ? L("MENUS_AND_EDIT_YOUR_S_ATTRIBUTES", { ESC: esc(editing.role.toLowerCase()) }) : L("MENUS_AND_SELECT_YOUR_ATTRIBUTES_2"))}${attrList.map((attrHtml) => `<div class="nl-attr"><label><img src="${icons[attrHtml] || `newlife/${attrHtml.toLowerCase()}.png`}" alt="">${attrHtml}<b data-v="${attrHtml}">${valueOf(attrHtml, vals[attrHtml])}</b></label><input type="range" min="0" max="100" value="${vals[attrHtml]}" data-s="${attrHtml}"></div>`).join("")}</div>\n        ${button('data-st="save"', L("MENUS_AND_GREEN_NL_SAVE"), FL_I18N.L("BANKING_AND_SAVE"))}`,
       nextStep,
       wait3,
     );
@@ -3624,7 +3648,10 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
   };
   const nameStep = (wait4 = 0) => {
     const panel = show(
-      `${backBtn()}<div class="nl-panel">${header("Name", "Select your name!")}\n        <div class="nl-form"><label>First Name</label><input id="nlFirst" maxlength="24" value="${esc(draft.first)}">\n        <label>Last Name</label><input id="nlLast" maxlength="24" value="${esc(draft.last)}"></div></div>\n        ${button('data-n="save"', "green nl-save", "Save")}`,
+      `${backBtn()}<div class="nl-panel">${header(FL_I18N.L("WAR_AND_NAME"), L("MENUS_AND_SELECT_YOUR_NAME"))}
+        <div class="nl-form"><label>${FL_I18N.L("MENUS_AND_FIRST_NAME")}</label><input id="nlFirst" maxlength="24" value="${esc(draft.first)}">
+        <label>${FL_I18N.L("TIMBER_METALS_LAST_NAME")}</label><input id="nlLast" maxlength="24" value="${esc(draft.last)}"></div></div>
+        ${button('data-n="save"', L("MENUS_AND_GREEN_NL_SAVE"), FL_I18N.L("BANKING_AND_SAVE"))}`,
       nextStep,
       wait4,
     );
@@ -3637,7 +3664,7 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
   };
   const genderStep = (wait5 = 0) => {
     show(
-      `${backBtn()}${header("Gender", "Pick your gender!")}\n        ${button('data-gd="m"', "blue", '<span class="nl-sym">&#9794;</span>Male')}${button('data-gd="f"', "pink", '<span class="nl-sym">&#9792;</span>Female')}`,
+      `${backBtn()}${header(FL_I18N.L("WAR_AND_GENDER_2"), L("MENUS_AND_PICK_YOUR_GENDER"))}\n        ${button('data-gd="m"', "blue", `<span class="nl-sym">&#9794;</span>${FL_I18N.L("WAR_AND_MALE")}`)}${button('data-gd="f"', "pink", `<span class="nl-sym">&#9792;</span>${FL_I18N.L("WAR_AND_FEMALE")}`)}`,
       nextStep,
       wait5,
     );
@@ -3656,29 +3683,29 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
   const speciesStep = (wait6 = 0) => {
     const SPECIES_OPTS = [
       "human",
-      "Wolf",
-      "Red Fox",
-      "Fennec Fox",
-      "Lion",
-      "Bengal Tiger",
-      "Jaguar",
-      "Leopard",
-      "Cheetah",
-      "Panda Bear",
-      "Grizzly Bear",
-      "Hyena",
-      "Lynx",
-      "Snow Leopard",
-      "Black Panther",
-      "Rabbit",
-      "Deer",
-      "Owl",
-      "Raven",
-      "Otter",
-      "Komodo Dragon",
+      FL_I18N.L("PETS_WOLF"),
+      L("ERA_ACTIVITIES_RED_FOX"),
+      L("MENUS_AND_FENNEC_FOX"),
+      FL_I18N.L("PETS_LION"),
+      L("PETS_BENGAL_TIGER"),
+      FL_I18N.L("PETS_JAGUAR"),
+      FL_I18N.L("PETS_LEOPARD"),
+      FL_I18N.L("MENUS_AND_CHEETAH"),
+      L("MENUS_AND_PANDA_BEAR"),
+      L("MENUS_AND_GRIZZLY_BEAR"),
+      FL_I18N.L("MENUS_AND_HYENA"),
+      FL_I18N.L("MENUS_AND_LYNX"),
+      L("MENUS_AND_SNOW_LEOPARD"),
+      L("PETS_BLACK_PANTHER"),
+      FL_I18N.L("PETS_RABBIT"),
+      FL_I18N.L("MENUS_AND_DEER"),
+      FL_I18N.L("FERTILITY_AND_OWL"),
+      FL_I18N.L("ERA_ACTIVITIES_RAVEN"),
+      FL_I18N.L("MENUS_AND_OTTER"),
+      L("PETS_KOMODO_DRAGON"),
     ];
     show(
-      `${backBtn()}${header("Species", "Pick your species!")}\n        ${SPECIES_OPTS.map((species) => button(`data-sp="${species}"`, "yellow", species === "human" ? "Human" : `${species} Hybrid`)).join("")}`,
+      `${backBtn()}${header(FL_I18N.L("MENUS_AND_SPECIES"), L("MENUS_AND_PICK_YOUR_SPECIES"))}\n        ${SPECIES_OPTS.map((species) => button(`data-sp="${species}"`, "yellow", species === "human" ? FL_I18N.L("MENUS_AND_HUMAN") : FL_I18N.L("MENUS_AND_HYBRID", { SPECIES: species }))).join("")}`,
       nextStep,
       wait6,
     );
@@ -3689,7 +3716,7 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
   };
   const NKFAM = (wait7 = 0) => {
     show(
-      `${backBtn()}${header("Birth Status", "Were you born into North Korea's ruling family?")}\n        ${button('data-nkf="0"', "blue", "Ordinary Citizen")}${button('data-nkf="1"', "purple", "Child of the Leader")}`,
+      `${backBtn()}${header(L("MENUS_AND_BIRTH_STATUS"), L("MENUS_AND_WERE_YOU_BORN_INTO_NORTH"))}\n        ${button('data-nkf="0"', "blue", L("MENUS_AND_ORDINARY_CITIZEN"))}${button('data-nkf="1"', "purple", L("MENUS_AND_CHILD_OF_THE_LEADER"))}`,
       nextStep,
       wait7,
     );
@@ -3706,213 +3733,213 @@ function openNewLifeMenu({ closable = true, edit = null } = {}) {
 // =================================================================================================
 const MKT = [
   [
-    "Best First Purchase",
+    L("MENUS_AND_BEST_FIRST_PURCHASE"),
     "#f39a12",
     "#fdf6dc",
     [
-      ["boss", "Boss Mode", "Bundle and save! Unlock all 11 Job Packs!", "Best Value"],
-      ["fighter", "Ultimate Fighter Mode", "Get ready to rumble!", "NEW"],
-      ["vampire", "Vampire Mode", "Go for the jugular!", "Popular"],
-      ["director", "Movie Director", "Become a famous movie director!", "NEW"],
+      ["boss", L("MENUS_AND_BOSS_MODE"), L("MENUS_AND_BUNDLE_AND_SAVE_UNLOCK_ALL"), L("MENUS_AND_BEST_VALUE")],
+      ["fighter", L("MENUS_AND_ULTIMATE_FIGHTER_MODE"), L("MENUS_AND_GET_READY_TO_RUMBLE"), "NEW"],
+      ["vampire", L("MENUS_AND_VAMPIRE_MODE"), L("MENUS_AND_GO_FOR_THE_JUGULAR"), FL_I18N.L("MENUS_AND_POPULAR")],
+      ["director", L("MENUS_AND_MOVIE_DIRECTOR"), L("MENUS_AND_BECOME_A_FAMOUS_MOVIE_DIRECTOR"), "NEW"],
     ],
   ],
   [
-    "NaBlooLife Essentials",
+    L("MENUS_AND_NABLOOLIFE_ESSENTIALS"),
     "#5e2b5e",
     "#ebe9fb",
     [
-      ["luxury", "Luxury Lifestyle", "Enjoy the perks of being a VIP", "Popular"],
-      ["outdoor", "Outdoor Lifestyle", "Spend time with Mother Nature"],
+      ["luxury", L("MENUS_AND_LUXURY_LIFESTYLE"), L("MENUS_AND_ENJOY_THE_PERKS_OF_BEING"), FL_I18N.L("MENUS_AND_POPULAR")],
+      ["outdoor", L("MENUS_AND_OUTDOOR_LIFESTYLE"), L("MENUS_AND_SPEND_TIME_WITH_MOTHER_NATURE")],
     ],
   ],
   [
-    "Expansion Packs",
+    L("MENUS_AND_EXPANSION_PACKS"),
     "#203e5e",
     "#e8f1fc",
     [
-      ["landlord", "Landlord Expansion Pack", "Manage tenants, unlock exclusive homes, and more!", "Popular"],
-      ["casino", "Casino Expansion Pack", "Start your own casino!", "Popular"],
-      ["racing", "Racing Expansion Pack", "Compete in street races, F1 races, and more!"],
-      ["agent", "Secret Agent Expansion Pack", "Start a spy agency, take on missions, and more!"],
-      ["blackmarket", "Black Market Expansion Pack", "Open a museum, purchase contraband, and more!"],
-      ["zoo", "Zoo Expansion Pack", "Open your own zoo, collect animals, and more!"],
+      ["landlord", L("MENUS_AND_LANDLORD_EXPANSION_PACK"), L("MENUS_AND_MANAGE_TENANTS_UNLOCK_EXCLUSIVE_HOMES"), FL_I18N.L("MENUS_AND_POPULAR")],
+      ["casino", L("MENUS_AND_CASINO_EXPANSION_PACK"), L("MENUS_AND_START_YOUR_OWN_CASINO"), FL_I18N.L("MENUS_AND_POPULAR")],
+      ["racing", L("MENUS_AND_RACING_EXPANSION_PACK"), L("MENUS_AND_COMPETE_IN_STREET_RACES_F1")],
+      ["agent", L("MENUS_AND_SECRET_AGENT_EXPANSION_PACK"), L("MENUS_AND_START_A_SPY_AGENCY_TAKE")],
+      ["blackmarket", L("MENUS_AND_BLACK_MARKET_EXPANSION_PACK"), L("MENUS_AND_OPEN_A_MUSEUM_PURCHASE_CONTRABAND")],
+      ["zoo", L("MENUS_AND_ZOO_EXPANSION_PACK"), L("MENUS_AND_OPEN_YOUR_OWN_ZOO_COLLECT")],
     ],
   ],
   [
-    "Bundles",
+    FL_I18N.L("MENUS_AND_BUNDLES"),
     "#f39a12",
     "#fdf6dc",
     [
-      ["fame", "Fame & Fortune Bundle", "Live a life of pure luxury!", null, "$22.99"],
-      ["crimepays", "Crime Pays Bundle", "Become NaBlooLife's wealthiest crime lord!", null, "$15.99"],
-      ["party", "Party Animal Bundle", "Take a walk on the WILD side of life!", null, "$27.99"],
+      ["fame", L("MENUS_AND_FAME_FORTUNE_BUNDLE"), L("MENUS_AND_LIVE_A_LIFE_OF_PURE"), null, "$22.99"],
+      ["crimepays", L("MENUS_AND_CRIME_PAYS_BUNDLE"), L("MENUS_AND_BECOME_NABLOOLIFE_S_WEALTHIEST_CRIME"), null, "$15.99"],
+      ["party", L("MENUS_AND_PARTY_ANIMAL_BUNDLE"), L("MENUS_AND_TAKE_A_WALK_ON_THE"), null, "$27.99"],
     ],
   ],
   [
-    "Items",
+    FL_I18N.L("MENUS_AND_ITEMS"),
     "#8b6a2f",
     "#f6edd5",
     [
-      ["resume", "Golden Resume", "Get that dream job!", "Popular"],
-      ["diploma", "Golden Diploma", "Become an overnight expert!", "Popular"],
-      ["pacifier", "Golden Pacifier", "Make your dream babies!"],
-      ["bracelet", "Friendship Bracelet", "Become everyone's favorite person!"],
-      ["blade", "Assassin's Blade", "Get away with murder!"],
-      ["aura", "Aura Ring", "Generate swag without trying!"],
-      ["jailcard", "Get Out Of Jail Free Card", "Get out of jail whenever you want!"],
-      ["pixie", "Dab of Pixie Dust", "Embark on the trip of a lifetime!"],
-      ["neko", "Golden Neko Statue", "Make it rain!"],
-      ["passport", "Golden Passport", "Emigrate to any country of your choice!"],
-      ["piggy", "Golden Piggy Bank", "Get rich quick!"],
-      ["wrench", "Golden Wrench", "Auto-maintain all of your vehicles!"],
-      ["potion", "Promiscuity Potion", "Never catch an STD!"],
+      ["resume", L("PERK_RESUME"), L("MENUS_AND_GET_THAT_DREAM_JOB"), FL_I18N.L("MENUS_AND_POPULAR")],
+      ["diploma", L("PERK_DIPLOMA"), L("MENUS_AND_BECOME_AN_OVERNIGHT_EXPERT"), FL_I18N.L("MENUS_AND_POPULAR")],
+      ["pacifier", L("PERK_PACIFIER"), L("MENUS_AND_MAKE_YOUR_DREAM_BABIES")],
+      ["bracelet", L("PERK_BRACELET"), L("MENUS_AND_BECOME_EVERYONE_S_FAVORITE_PERSON")],
+      ["blade", L("PERK_BLADE"), L("MENUS_AND_GET_AWAY_WITH_MURDER")],
+      ["aura", L("PERK_AURA"), L("MENUS_AND_GENERATE_SWAG_WITHOUT_TRYING")],
+      ["jailcard", L("CRIME_AND_GET_OUT_OF_JAIL_FREE"), L("CRIME_AND_GET_OUT_OF_JAIL_WHENEVER")],
+      ["pixie", L("PERK_PIXIE"), L("MENUS_AND_EMBARK_ON_THE_TRIP_OF")],
+      ["neko", L("PERK_NEKO"), L("MENUS_AND_MAKE_IT_RAIN")],
+      ["passport", L("TIMBER_METALS_GOLDEN_PASSPORT"), L("MENUS_AND_EMIGRATE_TO_ANY_COUNTRY_OF")],
+      ["piggy", L("PERK_PIGGY"), L("MENUS_AND_GET_RICH_QUICK")],
+      ["wrench", L("PERK_WRENCH"), L("MENUS_AND_AUTO_MAINTAIN_ALL_OF_YOUR")],
+      ["potion", L("PERK_POTION"), L("MENUS_AND_NEVER_CATCH_AN_STD")],
     ],
   ],
   [
-    "Miscellaneous",
+    FL_I18N.L("MENUS_AND_MISCELLANEOUS"),
     "#8e2c2c",
     "#fbe6e6",
     [
-      ["streak", "Streak Savers (x5)", "Keep your streak alive!"],
-      ["vault", "Challenge Vault", "Gain access to past challenges!"],
-      ["superstar", "Superstar", "Unlock an exclusive NaBlooLife theme!"],
+      ["streak", L("MENUS_AND_STREAK_SAVERS_X5"), L("MENUS_AND_KEEP_YOUR_STREAK_ALIVE")],
+      ["vault", L("MENUS_AND_CHALLENGE_VAULT"), L("MENUS_AND_GAIN_ACCESS_TO_PAST_CHALLENGES")],
+      ["superstar", FL_I18N.L("MENUS_AND_SUPERSTAR"), L("MENUS_AND_UNLOCK_AN_EXCLUSIVE_NABLOOLIFE_THEME")],
     ],
   ],
 ];
 const MKT_OWNED = [
-  ["bitizen", "Bitizenship", "Get rid of ads, play unlimited generations, and more!"],
-  ["godmode", "God Mode", "Customize new lives, start royal lives, and more!"],
-  ["investor", "Investor Expansion Pack", "Invest in stocks, bonds, crypto, and more!"],
-  ["cult", "CULT Expansion Pack", "Start a commune, lead your followers, and more!"],
-  ["hollywood", "Hollywood Star", "Skyrocket your way to stardom!"],
-  ["actor", "Actor", "Become a famous TV or movie star!"],
-  ["astronaut", "Astronaut", "Explore the cosmos!"],
-  ["business", "Business", "Start up, acquire, or lead a company!"],
-  ["dealer", "Dealer", "Join a drug cartel!"],
-  ["mafia", "Mafia", "Join an organized crime syndicate!"],
-  ["model", "Model", "Become a famous supermodel!"],
-  ["producer", "Music Producer", "Become a famous music producer!"],
-  ["musician", "Musician", "Join a band or go for a solo career!"],
-  ["politician", "Politician", "Run for political office!"],
-  ["athlete", "Pro Athlete", "Become a professional athlete!"],
-  ["hustler", "Street Hustler", "Hit the streets and get your hustle on!"],
-  ["timemachine", "Unlimited Time Machine", "Go back in time as much as you want!"],
+  ["bitizen", FL_I18N.L("MENUS_AND_BITIZENSHIP"), L("MENUS_AND_GET_RID_OF_ADS_PLAY")],
+  ["godmode", L("MENUS_AND_GOD_MODE"), L("MENUS_AND_CUSTOMIZE_NEW_LIVES_START_ROYAL")],
+  ["investor", L("MENUS_AND_INVESTOR_EXPANSION_PACK"), L("MENUS_AND_INVEST_IN_STOCKS_BONDS_CRYPTO")],
+  ["cult", L("MENUS_AND_CULT_EXPANSION_PACK"), L("MENUS_AND_START_A_COMMUNE_LEAD_YOUR")],
+  ["hollywood", L("MENUS_AND_HOLLYWOOD_STAR"), L("MENUS_AND_SKYROCKET_YOUR_WAY_TO_STARDOM")],
+  ["actor", FL_I18N.L("JOBS_ACTOR"), L("JOBS_AND_BECOME_A_FAMOUS_TV_OR")],
+  ["astronaut", FL_I18N.L("JOBS_ASTRONAUT"), L("JOBS_AND_EXPLORE_THE_COSMOS")],
+  ["business", FL_I18N.L("KID_EVENTS_BUSINESS"), L("JOBS_AND_START_UP_ACQUIRE_OR_LEAD")],
+  ["dealer", FL_I18N.L("JOBS_AND_DEALER"), L("JOBS_AND_JOIN_A_DRUG_CARTEL")],
+  ["mafia", FL_I18N.L("JOBS_MAFIA"), L("JOBS_AND_JOIN_AN_ORGANIZED_CRIME_SYNDICATE")],
+  ["model", FL_I18N.L("JOBS_MODEL"), L("JOBS_AND_BECOME_A_FAMOUS_SUPERMODEL")],
+  ["producer", L("JOBS_MUSIC_PRODUCER"), L("JOBS_AND_BECOME_A_FAMOUS_MUSIC_PRODUCER")],
+  ["musician", FL_I18N.L("JOBS_MUSICIAN"), L("JOBS_AND_JOIN_A_BAND_OR_GO")],
+  ["politician", FL_I18N.L("JOBS_POLITICIAN"), L("MENUS_AND_RUN_FOR_POLITICAL_OFFICE")],
+  ["athlete", L("JOBS_AND_PRO_ATHLETE"), L("JOBS_AND_BECOME_A_PROFESSIONAL_ATHLETE")],
+  ["hustler", L("JOBS_STREET_HUSTLER"), L("JOBS_AND_HIT_THE_STREETS_AND_GET")],
+  ["timemachine", L("MENUS_AND_UNLIMITED_TIME_MACHINE"), L("MENUS_AND_GO_BACK_IN_TIME_AS")],
 ];
 SND.boost = new Audio("sounds/a16_sndBoost.wav");
 const LOOKS_BOOSTS = [
   [
-    "A friend who is a plastic surgeon offers you a free calf implant procedure, telling you {he} doesn't know anyone who could use them as much as you.<br><br>You've been feeling insecure about your scrawny calves recently.",
-    "Let's do it!",
-    "No, maybe I'll try cycling",
-    "You accepted a plastic surgeon's offer for free calf implants.",
+    `A friend who is a plastic surgeon offers you a free calf implant procedure, telling you {he} doesn't know anyone who could use them as much as you.<br><br>${FL_I18N.L("MENUS_AND_YOU_VE_BEEN_FEELING_INSECURE")}`,
+    L("MENUS_AND_LET_S_DO_IT"),
+    L("MENUS_AND_NO_MAYBE_I_LL_TRY"),
+    L("MENUS_AND_YOU_ACCEPTED_A_PLASTIC_SURGEON"),
   ],
   [
-    "A celebrity makeup artist spots you at the mall and offers you a free makeover, saying you're a \"fixer-upper.\"<br><br>You've been avoiding mirrors lately.",
-    "Make me over!",
-    "No thanks, I like my face",
-    "You let a celebrity makeup artist give you a free makeover.",
+    `${FL_I18N.L("MENUS_AND_A_CELEBRITY_MAKEUP_ARTIST_SPOTS")}<br><br>${FL_I18N.L("MENUS_AND_YOU_VE_BEEN_AVOIDING_MIRRORS")}`,
+    L("MENUS_AND_MAKE_ME_OVER"),
+    L("MENUS_AND_NO_THANKS_I_LIKE_MY"),
+    L("MENUS_AND_YOU_LET_A_CELEBRITY_MAKEUP"),
   ],
   [
-    "Your dentist offers to whiten and straighten your teeth for free if you'll let {him} use your before and after photos in an ad.<br><br>You've been hiding your smile for months.",
-    "Smile for the camera!",
-    "No, I'll keep my teeth",
-    "You let your dentist fix your teeth in exchange for some before and after photos.",
+    `Your dentist offers to whiten and straighten your teeth for free if you'll let {him} use your before and after photos in an ad.<br><br>${FL_I18N.L("MENUS_AND_YOU_VE_BEEN_HIDING_YOUR")}`,
+    L("MENUS_AND_SMILE_FOR_THE_CAMERA"),
+    L("MENUS_AND_NO_I_LL_KEEP_MY"),
+    L("MENUS_AND_YOU_LET_YOUR_DENTIST_FIX"),
   ],
   [
-    "A personal trainer at your gym says {he} can turn your body around in a month, free of charge, if you follow {his} plan.<br><br>You've been feeling out of shape.",
-    "Sign me up!",
-    "No, the couch is calling",
-    "You took a personal trainer up on a free month of workouts.",
+    `A personal trainer at your gym says {he} can turn your body around in a month, free of charge, if you follow {his} plan.<br><br>${FL_I18N.L("MENUS_AND_YOU_VE_BEEN_FEELING_OUT")}`,
+    L("MENUS_AND_SIGN_ME_UP"),
+    L("MENUS_AND_NO_THE_COUCH_IS_CALLING"),
+    L("MENUS_AND_YOU_TOOK_A_PERSONAL_TRAINER"),
   ],
   [
-    "A dermatologist friend offers you a free laser treatment for your skin, saying {he} has seen worse but not by much.<br><br>Your skin has been bothering you lately.",
-    "Zap away!",
-    "No, lasers scare me",
-    "You got a free laser skin treatment from a dermatologist friend.",
+    `A dermatologist friend offers you a free laser treatment for your skin, saying {he} has seen worse but not by much.<br><br>${FL_I18N.L("MENUS_AND_YOUR_SKIN_HAS_BEEN_BOTHERING")}`,
+    L("MENUS_AND_ZAP_AWAY"),
+    L("MENUS_AND_NO_LASERS_SCARE_ME"),
+    L("MENUS_AND_YOU_GOT_A_FREE_LASER"),
   ],
 ];
 /** Stat boosts you can buy; each one lists its own possible effects. */
 const STAT_BOOSTS = {
   Looks: {
     ico: "mkt/fire.png",
-    titles: ["Much sexier", "Glow up", "Looking good"],
+    titles: [L("MENUS_AND_MUCH_SEXIER"), L("MENUS_AND_GLOW_UP"), L("MENUS_AND_LOOKING_GOOD")],
     list: LOOKS_BOOSTS,
   },
   Health: {
     ico: "stat-emoji/heart-red.png",
-    titles: ["Feeling great", "Healthy as a horse", "New lease on life"],
+    titles: [L("MENUS_AND_FEELING_GREAT"), L("MENUS_AND_HEALTHY_AS_A_HORSE"), L("MENUS_AND_NEW_LEASE_ON_LIFE")],
     list: [
       [
-        "A friend tells you {his} rowing team needs a replacement for the week.<br><br>You've been looking for a way to tone up a bit.",
-        "Where's my paddle?",
-        "I prefer speedboats",
-        "You filled in on your friend's rowing team for the week.",
+        `A friend tells you {his} rowing team needs a replacement for the week.<br><br>${FL_I18N.L("MENUS_AND_YOU_VE_BEEN_LOOKING_FOR")}`,
+        L("MENUS_AND_WHERE_S_MY_PADDLE"),
+        L("MENUS_AND_I_PREFER_SPEEDBOATS"),
+        L("MENUS_AND_YOU_FILLED_IN_ON_YOUR"),
       ],
       [
-        "A nutritionist at the farmers market offers to plan your meals for a month, free of charge.<br><br>You've been eating nothing but junk food lately.",
-        "Feed me kale!",
-        "Pass the fries",
-        "You let a nutritionist plan your meals for a month.",
+        `${FL_I18N.L("MENUS_AND_A_NUTRITIONIST_AT_THE_FARMERS")}<br><br>${FL_I18N.L("MENUS_AND_YOU_VE_BEEN_EATING_NOTHING")}`,
+        L("MENUS_AND_FEED_ME_KALE"),
+        L("MENUS_AND_PASS_THE_FRIES"),
+        L("MENUS_AND_YOU_LET_A_NUTRITIONIST_PLAN"),
       ],
       [
-        "A neighbor invites you to join {his} morning running club.<br><br>You get winded walking up the stairs these days.",
-        "Lace up my sneakers!",
-        "I only run late",
-        "You joined your neighbor's morning running club.",
+        `A neighbor invites you to join {his} morning running club.<br><br>${FL_I18N.L("MENUS_AND_YOU_GET_WINDED_WALKING_UP")}`,
+        L("MENUS_AND_LACE_UP_MY_SNEAKERS"),
+        L("MENUS_AND_I_ONLY_RUN_LATE"),
+        L("MENUS_AND_YOU_JOINED_YOUR_NEIGHBOR_S"),
       ],
       [
-        "A yoga instructor offers you a free month of classes after seeing you hunched over your phone.<br><br>Your back has been killing you.",
-        "Namaste!",
-        "I'm not that flexible",
-        "You took a free month of yoga classes.",
+        `${FL_I18N.L("MENUS_AND_A_YOGA_INSTRUCTOR_OFFERS_YOU")}<br><br>${FL_I18N.L("MENUS_AND_YOUR_BACK_HAS_BEEN_KILLING")}`,
+        FL_I18N.L("MENUS_AND_NAMASTE"),
+        L("MENUS_AND_I_M_NOT_THAT_FLEXIBLE"),
+        L("MENUS_AND_YOU_TOOK_A_FREE_MONTH"),
       ],
     ],
   },
   Happiness: {
     ico: "stat-emoji/face-xd.png",
-    titles: ["Good vibes", "Feeling better", "Turned that frown upside down"],
+    titles: [L("MENUS_AND_GOOD_VIBES"), L("MENUS_AND_FEELING_BETTER"), L("MENUS_AND_TURNED_THAT_FROWN_UPSIDE_DOWN")],
     list: [
       [
-        "A friend invites you to spend the afternoon cuddling puppies at an animal shelter.<br><br>You've been feeling down lately.",
-        "Bring on the puppies!",
-        "I'm more of a cat person",
-        "You spent the afternoon cuddling puppies at an animal shelter.",
+        `${FL_I18N.L("MENUS_AND_A_FRIEND_INVITES_YOU_TO")}<br><br>${FL_I18N.L("MENUS_AND_YOU_VE_BEEN_FEELING_DOWN")}`,
+        L("MENUS_AND_BRING_ON_THE_PUPPIES"),
+        L("MENUS_AND_I_M_MORE_OF_A"),
+        L("MENUS_AND_YOU_SPENT_THE_AFTERNOON_CUDDLING"),
       ],
       [
-        "Your coworker has a spare ticket to a stand-up comedy show tonight.<br><br>You haven't laughed in weeks.",
-        "Make me laugh!",
-        "I'd rather mope",
-        "You went to a stand-up comedy show and laughed until you cried.",
+        `${FL_I18N.L("MENUS_AND_YOUR_COWORKER_HAS_A_SPARE")}<br><br>${FL_I18N.L("MENUS_AND_YOU_HAVEN_T_LAUGHED_IN")}`,
+        L("MENUS_AND_MAKE_ME_LAUGH"),
+        L("MENUS_AND_I_D_RATHER_MOPE"),
+        L("MENUS_AND_YOU_WENT_TO_A_STAND"),
       ],
       [
-        "A spa offers you a free day of pampering as their millionth customer.<br><br>You've been so stressed out.",
-        "Treat yourself!",
-        "Spas are overrated",
-        "You spent a free day being pampered at a spa.",
+        `${FL_I18N.L("MENUS_AND_A_SPA_OFFERS_YOU_A")}<br><br>${FL_I18N.L("MENUS_AND_YOU_VE_BEEN_SO_STRESSED")}`,
+        L("MENUS_AND_TREAT_YOURSELF"),
+        L("MENUS_AND_SPAS_ARE_OVERRATED"),
+        L("MENUS_AND_YOU_SPENT_A_FREE_DAY"),
       ],
     ],
   },
   Smarts: {
     ico: "stat-emoji/brain.png",
-    titles: ["Big brain", "Smarty pants", "Knowledge is power"],
+    titles: [L("MENUS_AND_BIG_BRAIN"), L("MENUS_AND_SMARTY_PANTS"), L("MENUS_AND_KNOWLEDGE_IS_POWER")],
     list: [
       [
-        "A retired professor offers to tutor you for free in exchange for help with {his} garden.<br><br>You've been feeling a little slow lately.",
-        "Teach me everything!",
-        "I hate gardening",
-        "You traded garden work for tutoring from a retired professor.",
+        `A retired professor offers to tutor you for free in exchange for help with {his} garden.<br><br>${FL_I18N.L("MENUS_AND_YOU_VE_BEEN_FEELING_A")}`,
+        L("MENUS_AND_TEACH_ME_EVERYTHING"),
+        L("MENUS_AND_I_HATE_GARDENING"),
+        L("MENUS_AND_YOU_TRADED_GARDEN_WORK_FOR"),
       ],
       [
-        "Your local library is offering a free speed-reading course.<br><br>You haven't finished a book in years.",
-        "Sign me up!",
-        "Books are boring",
-        "You took a free speed-reading course at the library.",
+        `${FL_I18N.L("MENUS_AND_YOUR_LOCAL_LIBRARY_IS_OFFERING")}<br><br>${FL_I18N.L("MENUS_AND_YOU_HAVEN_T_FINISHED_A")}`,
+        L("MENUS_AND_SIGN_ME_UP"),
+        L("MENUS_AND_BOOKS_ARE_BORING"),
+        L("MENUS_AND_YOU_TOOK_A_FREE_SPEED"),
       ],
       [
-        "A chess club invites you to play with them every week.<br><br>You've been looking for a way to sharpen your mind.",
-        "Checkmate!",
-        "Chess is for nerds",
-        "You joined a weekly chess club.",
+        `${FL_I18N.L("MENUS_AND_A_CHESS_CLUB_INVITES_YOU")}<br><br>${FL_I18N.L("MENUS_AND_YOU_VE_BEEN_LOOKING_FOR_2")}`,
+        FL_I18N.L("MENUS_AND_CHECKMATE"),
+        L("MENUS_AND_CHESS_IS_FOR_NERDS"),
+        L("MENUS_AND_YOU_JOINED_A_WEEKLY_CHESS"),
       ],
     ],
   },
@@ -3941,11 +3968,11 @@ function statBoost(stat) {
   const val = state.stats[stat];
   play("boost");
   jCard({
-    tag: "Boost",
+    tag: FL_I18N.L("MENUS_AND_BOOST"),
     iconSrc: boost.ico,
     title: stat,
-    lead: `${fill(s6b)}<br><br>What will you do?`,
-    bars: [[`Your ${stat}`, val, val < 13 ? "#b3261e" : barCol(val)]],
+    lead: `${fill(s6b)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+    bars: [[FL_I18N.L("MENUS_AND_YOUR", { STAT: stat }), val, val < 13 ? "#b3261e" : barCol(val)]],
     choices: [
       [
         r4b,
@@ -3964,7 +3991,7 @@ function statBoost(stat) {
             fill(l2b),
             null,
             true,
-            `<div class="ev-bars nb"><b>Old ${stat}</b><i><u style="width:${Math.max(val, 2)}%;background:${barCol(val)}"></u></i><b>New ${stat}</b><i><u style="width:${state.stats[stat]}%;background:${barCol(state.stats[stat])}"></u></i></div>`,
+            `<div class="ev-bars nb"><b>${FL_I18N.L("MENUS_AND_OLD", { STAT: stat })}</b><i><u style="width:${Math.max(val, 2)}%;background:${barCol(val)}"></u></i><b>${FL_I18N.L("MENUS_AND_NEW", { STAT: stat })}</b><i><u style="width:${state.stats[stat]}%;background:${barCol(state.stats[stat])}"></u></i></div>`,
           );
         },
       ],
@@ -3973,7 +4000,7 @@ function statBoost(stat) {
         () => {
           state.boosts[stat] = state.age;
           renderStats();
-          say(`I passed on a chance to improve my ${stat.toLowerCase()}.`);
+          say(L("MENUS_AND_I_PASSED_ON_A_CHANCE", { TO_LOWER_CASE: stat.toLowerCase() }));
         },
       ],
     ],

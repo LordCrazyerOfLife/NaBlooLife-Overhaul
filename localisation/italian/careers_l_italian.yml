@@ -1,0 +1,13 @@
+﻿l_italian:
+ CAREERS_YEARS_OF_WORK_YOU_HAVE:0 "$EXP$ anni di lavoro (hai $WORK_YEARS$)"
+ CAREERS_YEARS_OF_WORK_YOU_HAVE_2:0 "$FEXP$ anni di $U$ lavoro (hai $FIELD_YEARS$)"
+ CAREERS_PROMOTION_FROM:0 "Promozione da $T$"
+ CAREERS_YOU_MUST_BE_AT_LEAST:0 "Devi avere almeno $E$ per candidarti."
+ CAREERS_THE_EMPLOYER:0 "Il datore di lavoro"
+ CAREERS_DECIDED_NOT_TO_HIRE_YOU:0 "$O$ ha deciso di non assumerti."
+ CAREERS_I_WAS_PASSED_OVER_FOR:0 "Sono stato ignorato per $T$: richiede $NEED$."
+ CAREERS_PROMOTION_BLOCKED:0 "Promozione bloccata"
+ CAREERS_YOU_CAN_T_BE_PROMOTED:0 "Non puoi essere promosso a $T$ senza $NEED$."
+ CAREERS_YEARS_OF_WORK:0 "$EXP$+ anni di lavoro"
+ CAREERS_YEARS_OF_WORK_2:0 "$FEXP$+ anni di $U$ lavoro"
+ CAREERS_PROMOTION_FROM_2:0 "promozione da $T$"

@@ -29,12 +29,12 @@
     a = () => "f" === ("function" == typeof PG ? PG() : state.gender),
     i = (e) =>
       /marine/i.test(e)
-        ? "Drill Instructor"
+        ? L("BOOTCAMP_DRILL_INSTRUCTOR")
         : /navy|coast/i.test(e)
-          ? "Recruit Division Commander"
+          ? L("BOOTCAMP_RECRUIT_DIVISION_COMMANDER")
           : /air|space/i.test(e)
-            ? "Military Training Instructor"
-            : "Drill Sergeant",
+            ? L("BOOTCAMP_MILITARY_TRAINING_INSTRUCTOR")
+            : L("BOOTCAMP_DRILL_SERGEANT"),
     s = (e) => {
       const t = (() => {
         const e = n();
@@ -88,11 +88,11 @@
         o("engine", 0.7),
           l({
             iconSrc: "emoji/1f68c.png",
-            title: "Bus to Basic Training",
-            lead: "It's 3 a.m. A white bus pulls up outside the recruiting station. You climb on with a few dozen other recruits. Nobody talks. The windows are dark and the ride feels like it lasts forever.<br><br>Then the bus stops, the doors hiss open, and someone starts screaming.",
+            title: L("BOOTCAMP_BUS_TO_BASIC_TRAINING"),
+            lead: `${FL_I18N.L("BOOTCAMP_IT_S_3_A_M")}<br><br>${FL_I18N.L("BOOTCAMP_THEN_THE_BUS_STOPS_THE")}`,
             choices: [
               [
-                "Get off the bus",
+                L("BOOTCAMP_GET_OFF_THE_BUS"),
                 () => {
                   o("door"), setTimeout(() => o("bugle", 0.7), 500), n().step++, setTimeout(g, 400);
                 },
@@ -104,38 +104,38 @@
         l({
           person: s("angry"),
           iconSrc: "emoji/1f4e3.png",
-          title: "Welcome to Basic",
-          lead: '"GET OFF MY BUS! MOVE, MOVE, MOVE! Put your feet on the yellow footprints and do NOT look at me, recruit!"<br><br>What will you do?',
+          title: L("BOOTCAMP_WELCOME_TO_BASIC"),
+          lead: `${FL_I18N.L("BOOTCAMP_GET_OFF_MY_BUS_MOVE")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
           choices: [
             [
               `"Yes, ${i(n().branch)}!"`,
               () => {
                 u(1),
-                  say("I stood on the yellow footprints on my first day of basic training."),
+                  say(L("BOOTCAMP_I_STOOD_ON_THE_YELLOW")),
                   m(
-                    "Good start",
-                    `The ${i(n().branch).toLowerCase()} moved on to scream at someone else. That's a win.`,
+                    L("BOOTCAMP_GOOD_START"),
+                    L("BOOTCAMP_THE_MOVED_ON_TO_SCREAM", { TO_LOWER_CASE: i(n().branch).toLowerCase() }),
                   );
               },
             ],
             [
-              "Look him in the eye",
+              L("BOOTCAMP_LOOK_HIM_IN_THE_EYE"),
               () => {
                 u(0.2),
                   h({ Happiness: -3 }),
                   m(
-                    "Big mistake",
-                    '"ARE YOU EYEBALLING ME?!" You spent the next ten minutes doing push-ups on the pavement.',
+                    L("BOOTCAMP_BIG_MISTAKE"),
+                    L("BOOTCAMP_ARE_YOU_EYEBALLING_ME_YOU"),
                   );
               },
             ],
             [
-              "Ask where the bathroom is",
+              L("BOOTCAMP_ASK_WHERE_THE_BATHROOM_IS"),
               () => {
                 u(0.4),
                   m(
-                    "Not now",
-                    '"Did I SAY you could speak?!" Everyone around you is now doing jumping jacks because of you.',
+                    L("SPEND_EVENTS_NOT_NOW"),
+                    L("BOOTCAMP_DID_I_SAY_YOU_COULD"),
                   );
               },
             ],
@@ -147,21 +147,21 @@
         l({
           person: r("sad"),
           iconSrc: "emoji/2702-fe0f.png",
-          title: "The Barber",
+          title: L("BOOTCAMP_THE_BARBER"),
           lead: e
-            ? "They march you into a room with a row of chairs. Your hair has to be cut short to regulation length, or pinned up tight. The barber is already holding the clippers."
-            : "They march you into a room with a row of barber chairs. Each haircut takes about thirty seconds. Whatever hair you came in with is about to be gone.",
+            ? L("BOOTCAMP_THEY_MARCH_YOU_INTO_A")
+            : L("BOOTCAMP_THEY_MARCH_YOU_INTO_A_2"),
           choices: [
             [
-              "Sit in the chair",
+              L("BOOTCAMP_SIT_IN_THE_CHAIR"),
               () => {
                 const t = o("buzz", 0.9);
                 c({
                   icon: "emoji/2702-fe0f.png",
                   ttl: "Bzzzzzzzz...",
                   lead: e
-                    ? "Snip. Snip. Bzzz. Your hair falls to the floor in clumps."
-                    : "The clippers run straight down the middle of your head. Then again. And again.",
+                    ? L("BOOTCAMP_SNIP_SNIP_BZZZ_YOUR_HAIR")
+                    : L("BOOTCAMP_THE_CLIPPERS_RUN_STRAIGHT_DOWN"),
                   body: '<div class="bc-big" id="bcCut">0%</div><div class="bc-timer"><i id="bcCutBar" style="width:0%"></i></div>',
                 });
                 let n = 0;
@@ -183,8 +183,8 @@
                       "function" == typeof renderAvatar && renderAvatar(),
                       say(
                         e
-                          ? "They cut my hair short on my first day of basic training."
-                          : "They shaved my head on my first day of basic training.",
+                          ? L("BOOTCAMP_THEY_CUT_MY_HAIR_SHORT")
+                          : L("BOOTCAMP_THEY_SHAVED_MY_HEAD_ON"),
                       ),
                       d(),
                       setTimeout(
@@ -192,11 +192,11 @@
                           l({
                             person: r("sad"),
                             iconSrc: "emoji/1fa96.png",
-                            title: e ? "Regulation Hair" : "Buzz Cut",
+                            title: e ? L("BOOTCAMP_REGULATION_HAIR") : L("AVATAR_AND_BUZZ_CUT"),
                             lead: e
-                              ? "You barely recognize yourself in the mirror. Short, neat, regulation."
-                              : "You run your hand over your head. It feels like sandpaper. Everyone in your platoon looks exactly the same now.",
-                            choices: [["Fall in", () => b()]],
+                              ? L("BOOTCAMP_YOU_BARELY_RECOGNIZE_YOURSELF_IN")
+                              : L("BOOTCAMP_YOU_RUN_YOUR_HAND_OVER"),
+                            choices: [[L("BOOTCAMP_FALL_IN"), () => b()]],
                           }),
                         250,
                       );
@@ -211,37 +211,37 @@
         l({
           person: s("angry"),
           iconSrc: "emoji/1fa96.png",
-          title: "Issue Day",
-          lead: "You get your uniforms, boots, a duffel bag and a bunk. At 21:00 the lights go out. At 04:30 the lights slam on and someone is banging a trash can lid.<br><br>What will you do?",
+          title: L("BOOTCAMP_ISSUE_DAY"),
+          lead: `${FL_I18N.L("BOOTCAMP_YOU_GET_YOUR_UNIFORMS_BOOTS")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
           choices: [
             [
-              "Jump out of bed instantly",
+              L("BOOTCAMP_JUMP_OUT_OF_BED_INSTANTLY"),
               () => {
                 u(1),
                   m(
-                    "Squared away",
-                    "You were dressed and standing by your bunk before anyone else. Nobody noticed, which is exactly what you want.",
+                    L("BOOTCAMP_SQUARED_AWAY"),
+                    L("BOOTCAMP_YOU_WERE_DRESSED_AND_STANDING"),
                   );
               },
             ],
             [
-              "Hit snooze in your head",
+              L("BOOTCAMP_HIT_SNOOZE_IN_YOUR_HEAD"),
               () => {
                 u(0.2),
                   h({ Happiness: -4 }),
                   m(
-                    "Smoked",
-                    "You were the last one up. Your whole bay did flutter kicks for twenty minutes. They will remember this.",
+                    FL_I18N.L("BOOTCAMP_SMOKED"),
+                    L("BOOTCAMP_YOU_WERE_THE_LAST_ONE"),
                   );
               },
             ],
             [
-              "Help the guy next to you",
+              L("BOOTCAMP_HELP_THE_GUY_NEXT_TO"),
               () => {
                 u(0.8),
                   m(
-                    "Team player",
-                    "You helped your bunkmate find his boots. You were both late, but the drill sergeant saw it.",
+                    L("BOOTCAMP_TEAM_PLAYER"),
+                    L("BOOTCAMP_YOU_HELPED_YOUR_BUNKMATE_FIND"),
                   );
               },
             ],
@@ -252,10 +252,10 @@
         const e = Math.round(18 + (state.stats.Health || 50) / 10);
         c({
           icon: "emoji/1f4aa.png",
-          ttl: "PT Test: Push-ups",
-          lead: `"Push-up position... MOVE!" Tap as fast as you can. You need ${e} push-ups in 10 seconds.`,
+          ttl: L("BOOTCAMP_PT_TEST_PUSH_UPS"),
+          lead: L("BOOTCAMP_PUSH_UP_POSITION_MOVE_TAP", { E: e }),
           body: `<img class="bc-pu" id="bcPu" src="emoji/1f4aa.png" alt=""><div class="bc-big" id="bcN">0 / ${e}</div><div class="bc-timer"><i id="bcT"></i></div>`,
-          btn: "Start",
+          btn: FL_I18N.L("HEALTH_AND_START"),
           onBtn: function () {
             o("bugle", 0.5);
             let t = 0,
@@ -282,12 +282,12 @@
                   d(),
                   u(t / e),
                   h({ Health: t >= e ? 2 : 0 }),
-                  say(`I did ${t} push-ups on my basic training PT test.`),
+                  say(L("BOOTCAMP_I_DID_PUSH_UPS_ON", { T: t })),
                   m(
-                    t >= e ? "Passed" : "Failed",
+                    t >= e ? FL_I18N.L("ACCOUNT_MARKET_PASSED") : FL_I18N.L("HOUSING_CARS_FAILED"),
                     t >= e
-                      ? `${t} push-ups. "That's what I like to see, recruit."`
-                      : `Only ${t}. "My grandmother does more push-ups than you!" You'll be doing extra PT tonight.`,
+                      ? L("BOOTCAMP_PUSH_UPS_THAT_S_WHAT", { T: t })
+                      : L("BOOTCAMP_ONLY_MY_GRANDMOTHER_DOES_MORE", { T: t }),
                   ));
             }, 100);
           },
@@ -310,13 +310,13 @@
         }
         c({
           icon: "emoji/1f3c3.png",
-          ttl: "Morning Run",
-          lead: 'Two miles in formation. Keep pace with the cadence. Tap "Step" when the marker is in the green zone.',
+          ttl: L("BOOTCAMP_MORNING_RUN"),
+          lead: L("BOOTCAMP_TWO_MILES_IN_FORMATION_KEEP"),
           body: '<div class="bc-bar" id="bcBar"><div class="bc-zone" style="left:40%;width:20%"></div><div class="bc-mark" id="bcMk" style="left:0%"></div></div><div class="bc-big" id="bcR">0 / 6</div>',
-          btn: "Start",
+          btn: FL_I18N.L("HEALTH_AND_START"),
           onBtn: function () {
             const a = document.getElementById("bcGo");
-            (a.textContent = "Step"),
+            (a.textContent = FL_I18N.L("BOOTCAMP_STEP")),
               (s = requestAnimationFrame(l)),
               (a.onclick = () => {
                 t++;
@@ -334,12 +334,12 @@
                     d(),
                     u(e / 6),
                     h({ Health: rint(1, 3) }),
-                    say(`I kept pace on ${e} of 6 stretches of the basic training run.`),
+                    say(L("BOOTCAMP_I_KEPT_PACE_ON_OF", { E: e })),
                     m(
-                      e >= 4 ? "Kept pace" : "Fell back",
+                      e >= 4 ? L("BOOTCAMP_KEPT_PACE") : L("BOOTCAMP_FELL_BACK"),
                       e >= 4
-                        ? "You stayed in formation the whole way, singing the cadence with everyone else."
-                        : "You fell out of formation and had to sprint to catch up. The drill sergeant made sure everyone knew.",
+                        ? L("BOOTCAMP_YOU_STAYED_IN_FORMATION_THE")
+                        : L("BOOTCAMP_YOU_FELL_OUT_OF_FORMATION"),
                     ));
               });
           },
@@ -347,38 +347,38 @@
       },
       function () {
         const e = [
-            ["A 6-foot wall", "Climb"],
-            ["A mud pit under barbed wire", "Crawl"],
-            ["A rope over a ditch", "Swing"],
-            ["A narrow balance beam", "Balance"],
-            ["A row of tires", "High-step"],
-            ["Another wall", "Climb"],
+            [L("BOOTCAMP_A_6_FOOT_WALL"), FL_I18N.L("BOOTCAMP_CLIMB")],
+            [L("BOOTCAMP_A_MUD_PIT_UNDER_BARBED"), FL_I18N.L("BOOTCAMP_CRAWL")],
+            [L("BOOTCAMP_A_ROPE_OVER_A_DITCH"), FL_I18N.L("BOOTCAMP_SWING")],
+            [L("BOOTCAMP_A_NARROW_BALANCE_BEAM"), FL_I18N.L("MONEY_AND_BALANCE_2")],
+            [L("BOOTCAMP_A_ROW_OF_TIRES"), "High-step"],
+            [L("BOOTCAMP_ANOTHER_WALL"), FL_I18N.L("BOOTCAMP_CLIMB")],
           ],
-          t = ["Climb", "Crawl", "Swing", "Balance", "High-step"];
+          t = [FL_I18N.L("BOOTCAMP_CLIMB"), FL_I18N.L("BOOTCAMP_CRAWL"), FL_I18N.L("BOOTCAMP_SWING"), FL_I18N.L("MONEY_AND_BALANCE_2"), "High-step"];
         let n = 0,
           a = 0,
           i = null,
           s = 0;
         c({
           icon: "emoji/1f97e.png",
-          ttl: "Obstacle Course",
-          lead: "Get through each obstacle before the timer runs out. Pick the right move fast.",
-          body: '<div class="bc-big">Ready?</div>',
-          btn: "Start",
+          ttl: L("BOOTCAMP_OBSTACLE_COURSE"),
+          lead: L("BOOTCAMP_GET_THROUGH_EACH_OBSTACLE_BEFORE"),
+          body: `<div class="bc-big">${FL_I18N.L("BOOTCAMP_READY")}</div>`,
+          btn: FL_I18N.L("HEALTH_AND_START"),
           onBtn: function r() {
             if (n >= e.length)
               return (
                 d(),
                 u(a / e.length),
                 h({ Health: rint(1, 3) }),
-                say(`I cleared ${a} of ${e.length} obstacles on the basic training obstacle course.`),
+                say(L("BOOTCAMP_I_CLEARED_OF_OBSTACLES_ON", { A: a, LENGTH: e.length })),
                 m(
-                  a >= 5 ? "Course cleared" : a >= 3 ? "Made it through" : "Rough day",
+                  a >= 5 ? L("BOOTCAMP_COURSE_CLEARED") : a >= 3 ? L("BOOTCAMP_MADE_IT_THROUGH") : L("MUSICIAN_ROUGH_DAY"),
                   a >= 5
-                    ? "You flew through the course. Your time is one of the best in the company."
+                    ? L("BOOTCAMP_YOU_FLEW_THROUGH_THE_COURSE")
                     : a >= 3
-                      ? "You got through it, covered in mud."
-                      : "You face-planted more than once. You will be running it again.",
+                      ? L("BOOTCAMP_YOU_GOT_THROUGH_IT_COVERED")
+                      : L("BOOTCAMP_YOU_FACE_PLANTED_MORE_THAN"),
                 )
               );
             const [l, b] = e[n],
@@ -393,7 +393,7 @@
               ].sort(() => Math.random() - 0.5);
             c({
               icon: "emoji/1f97e.png",
-              ttl: `Obstacle ${n + 1} of ${e.length}`,
+              ttl: L("BOOTCAMP_OBSTACLE_OF", { VALUE: n + 1, LENGTH: e.length }),
               lead: `<b>${l}</b>`,
               body: `<div class="bc-timer"><i id="bcT"></i></div><div class="bc-grid">${p.map((e) => `<button class="jm-apply ev-btn" data-o="${e}">${e}</button>`).join("")}</div>`,
             }),
@@ -423,38 +423,38 @@
         l({
           person: s("angry"),
           iconSrc: "emoji/1f4a8.png",
-          title: "Gas Chamber",
-          lead: "You file into a small concrete building wearing a gas mask. The room fills with CS gas. Then they tell you to take your mask off and say your name and social security number.<br><br>What will you do?",
+          title: L("MILEV_GENERAL_GAS_CHAMBER"),
+          lead: `${FL_I18N.L("BOOTCAMP_YOU_FILE_INTO_A_SMALL")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
           choices: [
             [
-              "Stay calm and do it",
+              L("BOOTCAMP_STAY_CALM_AND_DO_IT"),
               () => {
                 u(1),
                   h({ Health: -2 }),
-                  say("I made it through the gas chamber in basic training."),
+                  say(L("BOOTCAMP_I_MADE_IT_THROUGH_THE")),
                   m(
-                    "Survived",
-                    "Your eyes and nose are on fire, but you said every number and walked out calm. Snot everywhere. Totally normal.",
+                    FL_I18N.L("WAR_AND_SURVIVED"),
+                    L("BOOTCAMP_YOUR_EYES_AND_NOSE_ARE"),
                   );
               },
             ],
             [
-              "Panic and run for the door",
+              L("BOOTCAMP_PANIC_AND_RUN_FOR_THE"),
               () => {
                 u(0.15),
                   h({ Health: -3, Happiness: -4 }),
-                  say("I panicked in the gas chamber during basic training."),
-                  m("Panicked", "You bolted for the door and they sent you right back in. Twice.");
+                  say(L("BOOTCAMP_I_PANICKED_IN_THE_GAS")),
+                  m(FL_I18N.L("BOOTCAMP_PANICKED"), L("BOOTCAMP_YOU_BOLTED_FOR_THE_DOOR"));
               },
             ],
             [
-              "Hold your breath and mumble",
+              L("BOOTCAMP_HOLD_YOUR_BREATH_AND_MUMBLE"),
               () => {
                 u(0.5),
                   h({ Health: -2 }),
                   m(
-                    "Close enough",
-                    "You mumbled half your number. The drill sergeant let it slide because he was busy with someone crying.",
+                    L("BOOTCAMP_CLOSE_ENOUGH"),
+                    L("BOOTCAMP_YOU_MUMBLED_HALF_YOUR_NUMBER"),
                   );
               },
             ],
@@ -470,7 +470,7 @@
           s = e;
         function r() {
           const e = document.getElementById("bcH");
-          e && (e.textContent = `Hits: ${n} · Rounds: ${s}`);
+          e && (e.textContent = L("BOOTCAMP_HITS_ROUNDS", { N: n, S: s }));
         }
         function l() {
           const c = document.getElementById("bcF");
@@ -510,25 +510,25 @@
         }
         function b() {
           clearTimeout(i), d(), u(n / e);
-          const t = n >= 9 ? "Expert" : n >= 7 ? "Sharpshooter" : n >= 5 ? "Marksman" : null;
+          const t = n >= 9 ? FL_I18N.L("BOOTCAMP_EXPERT") : n >= 7 ? FL_I18N.L("BOOTCAMP_SHARPSHOOTER") : n >= 5 ? FL_I18N.L("BOOTCAMP_MARKSMAN") : null;
           say(
             t
-              ? `I qualified as a ${t} on the rifle range in basic training.`
-              : "I failed rifle qualification in basic training the first time.",
+              ? L("BOOTCAMP_I_QUALIFIED_AS_A_ON", { T: t })
+              : L("BOOTCAMP_I_FAILED_RIFLE_QUALIFICATION_IN"),
           ),
             m(
-              t ? `${t}!` : "Unqualified",
+              t ? `${t}!` : FL_I18N.L("BOOTCAMP_UNQUALIFIED"),
               t
-                ? `${n} of 10 targets. You earned the ${t} badge.`
-                : `Only ${n} of 10. You'll have to come back and qualify again.`,
+                ? L("BOOTCAMP_OF_10_TARGETS_YOU_EARNED", { N: n, T: t })
+                : L("BOOTCAMP_ONLY_OF_10_YOU_LL", { N: n }),
             );
         }
         c({
           icon: "emoji/1f52b.png",
-          ttl: "Rifle Range",
-          lead: "Qualification day. Targets pop up downrange. Click them before they drop. You have 10 rounds.",
-          body: '<div class="bc-field" id="bcF"></div><div class="bc-big" id="bcH">Hits: 0 · Rounds: 10</div>',
-          btn: "Load magazine",
+          ttl: L("MILEV_GENERAL_RIFLE_RANGE"),
+          lead: L("BOOTCAMP_QUALIFICATION_DAY_TARGETS_POP_UP"),
+          body: `<div class="bc-field" id="bcF"></div><div class="bc-big" id="bcH">${FL_I18N.L("BOOTCAMP_HITS_0_ROUNDS_10")}</div>`,
+          btn: L("BOOTCAMP_LOAD_MAGAZINE"),
           onBtn: function () {
             o("cock", 0.8);
             document.getElementById("bcGo").style.display = "none";
@@ -541,7 +541,7 @@
                 e,
                 ((t.clientX - n.left) / n.width) * 100 + "%",
                 ((t.clientY - n.top) / n.height) * 100 + "%",
-                "MISS",
+                FL_I18N.L("BOOTCAMP_MISS"),
               ),
                 r(),
                 s <= 0 && (clearTimeout(i), setTimeout(b, 500));
@@ -552,11 +552,11 @@
       },
       function () {
         const e = [
-          ["Left, FACE!", "Turn left"],
-          ["Right, FACE!", "Turn right"],
-          ["About, FACE!", "Turn around"],
-          ["Forward, MARCH!", "March"],
-          ["Parade, REST!", "Rest"],
+          [L("BOOTCAMP_LEFT_FACE"), L("BOOTCAMP_TURN_LEFT")],
+          [L("BOOTCAMP_RIGHT_FACE"), L("BOOTCAMP_TURN_RIGHT")],
+          [L("BOOTCAMP_ABOUT_FACE"), L("BOOTCAMP_TURN_AROUND")],
+          [L("BOOTCAMP_FORWARD_MARCH"), FL_I18N.L("SOCIAL_ACCOUNTS_MARCH")],
+          [L("BOOTCAMP_PARADE_REST"), FL_I18N.L("FAMILY_TREE_REST")],
         ];
         let t = 0,
           n = 0,
@@ -564,30 +564,30 @@
           i = 0;
         c({
           icon: "emoji/1f396-fe0f.png",
-          ttl: "Drill and Ceremony",
-          lead: "Marching on the parade field. Do exactly what the command says, fast.",
-          body: '<div class="bc-big">Ready?</div>',
-          btn: "Fall in",
+          ttl: L("BOOTCAMP_DRILL_AND_CEREMONY"),
+          lead: L("BOOTCAMP_MARCHING_ON_THE_PARADE_FIELD"),
+          body: `<div class="bc-big">${FL_I18N.L("BOOTCAMP_READY")}</div>`,
+          btn: L("BOOTCAMP_FALL_IN"),
           onBtn: function s() {
             if (t >= 6)
               return (
                 d(),
                 u(n / 6),
-                say(`I got ${n} of 6 drill commands right on the parade field.`),
+                say(L("BOOTCAMP_I_GOT_OF_6_DRILL", { N: n })),
                 m(
-                  n >= 5 ? "Sharp" : n >= 3 ? "Mostly right" : "Chaos",
+                  n >= 5 ? FL_I18N.L("BOOTCAMP_SHARP") : n >= 3 ? L("BOOTCAMP_MOSTLY_RIGHT") : FL_I18N.L("FERTILITY_AND_CHAOS"),
                   n >= 5
-                    ? "Your platoon looked sharp. The drill sergeant almost smiled."
+                    ? L("BOOTCAMP_YOUR_PLATOON_LOOKED_SHARP_THE")
                     : n >= 3
-                      ? "You turned the wrong way once or twice. Nobody died."
-                      : "You turned right into the recruit next to you. Twice.",
+                      ? L("BOOTCAMP_YOU_TURNED_THE_WRONG_WAY")
+                      : L("BOOTCAMP_YOU_TURNED_RIGHT_INTO_THE"),
                 )
               );
             const [r, l] = pickR(e);
             t++,
               c({
                 icon: "emoji/1f396-fe0f.png",
-                ttl: `Command ${t} of 6`,
+                ttl: L("BOOTCAMP_COMMAND_OF_6", { T: t }),
                 lead: "",
                 body: `<div class="bc-cmd">"${r}"</div><div class="bc-timer"><i id="bcT"></i></div><div class="bc-grid">${e.map((e) => `<button class="jm-apply ev-btn" data-o="${e[1]}">${e[1]}</button>`).join("")}</div>`,
               }),
@@ -613,49 +613,49 @@
       },
       function () {
         const e = /marine/i.test(n().branch)
-          ? "The Crucible"
+          ? L("BOOTCAMP_THE_CRUCIBLE")
           : /navy/i.test(n().branch)
-            ? "Battle Stations"
+            ? L("BOOTCAMP_BATTLE_STATIONS")
             : /air/i.test(n().branch)
-              ? "BEAST Week"
-              : "The Forge";
+              ? L("BOOTCAMP_BEAST_WEEK")
+              : L("BOOTCAMP_THE_FORGE");
         o("charge", 0.6),
           l({
             person: s("angry"),
             iconSrc: "emoji/1f3d5-fe0f.png",
             title: e,
-            lead: `The final test: ${e.toLowerCase().replace(/^the /, "")}. Days of marching, little food, almost no sleep, and missions with your squad. On the second night, the recruit next to you collapses.<br><br>What will you do?`,
+            lead: `${FL_I18N.L("BOOTCAMP_THE_FINAL_TEST_DAYS_OF", { REPLACE: e.toLowerCase().replace(/^the /, "") })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
             choices: [
               [
-                "Carry his gear and keep going",
+                L("BOOTCAMP_CARRY_HIS_GEAR_AND_KEEP"),
                 () => {
                   u(1),
                     h({ Health: -3, Happiness: 3 }),
-                    say(`I carried a squadmate's gear through ${e} in basic training.`),
+                    say(L("BOOTCAMP_I_CARRIED_A_SQUADMATE_S", { E: e })),
                     m(
-                      "Leader",
-                      "You carried two packs to the finish. Your squad finished together. People will remember that.",
+                      FL_I18N.L("MAFIA_LEADER"),
+                      L("BOOTCAMP_YOU_CARRIED_TWO_PACKS_TO"),
                     );
                 },
               ],
               [
-                "Get the drill sergeant",
+                L("BOOTCAMP_GET_THE_DRILL_SERGEANT"),
                 () => {
                   u(0.7),
                     m(
-                      "Smart call",
-                      "He was dehydrated. They got him help, and your squad finished. The drill sergeant nodded at you.",
+                      L("BOOTCAMP_SMART_CALL"),
+                      L("BOOTCAMP_HE_WAS_DEHYDRATED_THEY_GOT"),
                     );
                 },
               ],
               [
-                "Keep walking",
+                L("MILEV_GREENBERETS_KEEP_WALKING"),
                 () => {
                   u(0.3),
                     h({ Happiness: -3 }),
                     m(
-                      "Finished alone",
-                      "You made it to the end. Your squad didn't forget that you left him.",
+                      L("BOOTCAMP_FINISHED_ALONE"),
+                      L("BOOTCAMP_YOU_MADE_IT_TO_THE"),
                     );
                 },
               ],
@@ -671,28 +671,28 @@
           h(
             { Health: rint(3, 8), Happiness: rint(2, 6) },
             a
-              ? "I graduated basic training as the honor graduate of my class."
-              : "I graduated basic training.",
+              ? L("BOOTCAMP_I_GRADUATED_BASIC_TRAINING_AS")
+              : L("BOOTCAMP_I_GRADUATED_BASIC_TRAINING"),
           ),
           (e.done = !0),
           l({
             person: r("happy"),
             iconSrc: "emoji/1f393.png",
-            title: "Graduation Day",
+            title: L("BOOTCAMP_GRADUATION_DAY"),
             lead:
-              "Ten weeks ago you got off a bus. Today you march across the parade field in front of everyone's families." +
+              L("BOOTCAMP_TEN_WEEKS_AGO_YOU_GOT") +
               (a
-                ? "<br><br>You were named <b>honor graduate</b> of your class."
+                ? `<br><br>${FL_I18N.L("BOOTCAMP_YOU_WERE_NAMED")} <b>${FL_I18N.L("BOOTCAMP_HONOR_GRADUATE")}</b> ${FL_I18N.L("BOOTCAMP_OF_YOUR_CLASS")}`
                 : t >= 0.6
-                  ? "<br><br>You finished solidly in the middle of your class."
-                  : "<br><br>You barely made it, but you made it."),
+                  ? `<br><br>${FL_I18N.L("BOOTCAMP_YOU_FINISHED_SOLIDLY_IN_THE")}`
+                  : `<br><br>${FL_I18N.L("BOOTCAMP_YOU_BARELY_MADE_IT_BUT")}`),
             rows: [
-              ["Overall score", `${Math.round(100 * t)}%`],
-              ["Performance", `${state.job ? state.job.perf : "-"}%`],
+              [L("BOOTCAMP_OVERALL_SCORE"), `${Math.round(100 * t)}%`],
+              [FL_I18N.L("JOBS_AND_PERFORMANCE"), `${state.job ? state.job.perf : "-"}%`],
             ],
             choices: [
               [
-                "Report for duty",
+                L("MY_JOB_REPORT_FOR_DUTY"),
                 () => {
                   const t = e.after;
                   (state.bootCamp = null),
@@ -714,9 +714,9 @@
   }
   (window.BOOTCAMP = {
     start({ branch: e, done: t }) {
-      (state.bootCamp = { branch: e || "Army", step: 0, scores: [] }),
+      (state.bootCamp = { branch: e || FL_I18N.L("JOBS_ARMY"), step: 0, scores: [] }),
         Object.defineProperty(state.bootCamp, "after", { value: t, enumerable: !1, writable: !0 }),
-        say(`I enlisted in the ${state.bootCamp.branch} and shipped off to basic training.`),
+        say(L("BOOTCAMP_I_ENLISTED_IN_THE_AND", { BRANCH: state.bootCamp.branch })),
         setTimeout(g, 200);
     },
     active: () => !(!state.bootCamp || state.bootCamp.done),

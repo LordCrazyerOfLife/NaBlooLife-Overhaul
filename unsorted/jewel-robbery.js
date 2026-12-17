@@ -2,18 +2,18 @@
 (() => {
   const e = [
       {
-        t: "Run That Chain",
+        t: L("JEWEL_ROBBERY_RUN_THAT_CHAIN"),
         at: "street",
         gun: 1,
         d: 'A man in a ski mask steps out of an alley, shoves a pistol into your chest and says, "Run that {item}. Now."',
         c: [
           {
-            l: "Hand it over",
+            l: L("KID_SOCIAL_HAND_IT_OVER"),
             give: 1,
             ok: "I handed my {item} to a masked gunman. I was shaking for hours.",
           },
           {
-            l: "Grab the gun",
+            l: L("JEWEL_ROBBERY_GRAB_THE_GUN"),
             p: 0.3,
             h: 1,
             d: 0.15,
@@ -21,7 +21,7 @@
             no: "I went for the gun and it went off. He tore my {item} off my neck while I was on the ground.",
           },
           {
-            l: "Run for it",
+            l: L("KID_SOCIAL_RUN_FOR_IT"),
             p: 0.45,
             h: 1,
             d: 0.1,
@@ -29,7 +29,7 @@
             no: "I ran and he fired. He caught up and ripped my {item} away.",
           },
           {
-            l: "Talk him down",
+            l: L("MILEV_RESCUESWIMMERS_TALK_HIM_DOWN"),
             p: 0.2,
             ok: "I talked to him calmly until he lost his nerve and walked away. I kept my {item}.",
             no: "He didn't want to talk. He pressed the gun harder and took my {item}.",
@@ -37,39 +37,39 @@
         ],
       },
       {
-        t: "Snatch and Grab",
+        t: L("JEWEL_ROBBERY_SNATCH_AND_GRAB"),
         at: "street",
         d: "A guy on a scooter rips your {item} right off you and speeds down the sidewalk.",
         c: [
           {
-            l: "Chase him down",
+            l: L("JEWEL_ROBBERY_CHASE_HIM_DOWN"),
             p: 0.3,
             h: 1,
             ok: "I chased him two blocks, tackled him off the scooter and took my {item} back.",
             no: "I chased him but tripped hard on the curb. He got away with my {item}.",
           },
           {
-            l: "Throw something at him",
+            l: L("JEWEL_ROBBERY_THROW_SOMETHING_AT_HIM"),
             p: 0.2,
             ok: "I hurled my water bottle and knocked him off the scooter. I got my {item} back.",
             no: "My throw missed by a mile. He disappeared with my {item}.",
           },
-          { l: "Let it go", give: 1, ok: "A scooter thief snatched my {item} and I just watched him go." },
+          { l: L("MILEV_GENERAL_LET_IT_GO"), give: 1, ok: "A scooter thief snatched my {item} and I just watched him go." },
         ],
       },
       {
-        t: "Red Light Ambush",
+        t: L("JEWEL_ROBBERY_RED_LIGHT_AMBUSH"),
         at: "car",
         gun: 1,
         d: "Two men surround your car at a red light. One taps a gun against your window and points at your {item}.",
         c: [
           {
-            l: "Roll down the window and hand it over",
+            l: L("JEWEL_ROBBERY_ROLL_DOWN_THE_WINDOW_AND"),
             give: 1,
             ok: "I handed my {item} through the car window to a gunman at a red light.",
           },
           {
-            l: "Floor it through the light",
+            l: L("JEWEL_ROBBERY_FLOOR_IT_THROUGH_THE_LIGHT"),
             p: 0.55,
             h: 1,
             d: 0.1,
@@ -77,7 +77,7 @@
             no: "I floored it and they shot out my back window. I crashed into a pole and they took my {item}.",
           },
           {
-            l: "Ram them",
+            l: L("JEWEL_ROBBERY_RAM_THEM"),
             p: 0.35,
             h: 1,
             d: 0.1,
@@ -87,14 +87,14 @@
         ],
       },
       {
-        t: "Gas Station Stickup",
+        t: L("JEWEL_ROBBERY_GAS_STATION_STICKUP"),
         at: "car",
         gun: 1,
         d: "You're pumping gas when a car pulls up beside you. A man jumps out with a gun and yells for your {item}.",
         c: [
-          { l: "Hand it over", give: 1, ok: "I was robbed of my {item} at a gas station." },
+          { l: L("KID_SOCIAL_HAND_IT_OVER"), give: 1, ok: "I was robbed of my {item} at a gas station." },
           {
-            l: "Spray him with the gas nozzle",
+            l: L("JEWEL_ROBBERY_SPRAY_HIM_WITH_THE_GAS"),
             p: 0.4,
             h: 1,
             d: 0.08,
@@ -102,24 +102,24 @@
             no: "I sprayed him, but his partner hit me from behind. They took my {item}.",
           },
           {
-            l: "Duck behind the pump",
+            l: L("JEWEL_ROBBERY_DUCK_BEHIND_THE_PUMP"),
             p: 0.35,
             h: 1,
             d: 0.1,
-            ok: "I ducked behind the pump and screamed until the clerk hit the alarm. They fled.",
+            ok: L("JEWEL_ROBBERY_I_DUCKED_BEHIND_THE_PUMP"),
             no: "He came around the pump, pistol-whipped me and took my {item}.",
           },
         ],
       },
       {
-        t: "Garage Welcome Party",
+        t: L("JEWEL_ROBBERY_GARAGE_WELCOME_PARTY"),
         at: "car",
         gun: 1,
         d: "You pull into your garage. Before the door closes, two masked men roll under it with guns drawn. They want your {item}.",
         c: [
-          { l: "Give it up", give: 1, ok: "Two masked men followed me into my garage and took my {item}." },
+          { l: L("PRISON_EVENTS_GIVE_IT_UP"), give: 1, ok: "Two masked men followed me into my garage and took my {item}." },
           {
-            l: "Hit the reverse",
+            l: L("JEWEL_ROBBERY_HIT_THE_REVERSE"),
             p: 0.4,
             h: 1,
             d: 0.12,
@@ -127,22 +127,22 @@
             no: "I hit reverse, but one of them fired into the windshield. They took my {item}.",
           },
           {
-            l: "Lean on the horn",
+            l: L("JEWEL_ROBBERY_LEAN_ON_THE_HORN"),
             p: 0.3,
-            ok: "I leaned on the horn until the neighbors came out. They ran.",
+            ok: L("JEWEL_ROBBERY_I_LEANED_ON_THE_HORN"),
             no: "Nobody came. They yanked me out of the car and took my {item}.",
           },
         ],
       },
       {
-        t: "Followed From the Club",
+        t: L("JEWEL_ROBBERY_FOLLOWED_FROM_THE_CLUB"),
         at: "club",
         gun: 1,
         d: "A car has been tailing you since you left the club. At your door, three men jump out and one points a gun at your {item}.",
         c: [
-          { l: "Hand it over", give: 1, ok: "I was followed home from the club and robbed of my {item}." },
+          { l: L("KID_SOCIAL_HAND_IT_OVER"), give: 1, ok: "I was followed home from the club and robbed of my {item}." },
           {
-            l: "Fight back",
+            l: L("KID_EVENTS_FIGHT_BACK"),
             p: 0.2,
             h: 1,
             d: 0.2,
@@ -150,7 +150,7 @@
             no: "I swung, but there were three of them. They beat me and took my {item}.",
           },
           {
-            l: "Run inside and lock the door",
+            l: L("JEWEL_ROBBERY_RUN_INSIDE_AND_LOCK_THE"),
             p: 0.5,
             h: 1,
             d: 0.06,
@@ -160,7 +160,7 @@
         ],
       },
       {
-        t: "Fake Fan",
+        t: L("JEWEL_ROBBERY_FAKE_FAN"),
         at: "street",
         d: "Someone runs up asking for a selfie. While you pose, two of their friends grab you from behind and one pulls a knife. They want your {item}.",
         c: [
@@ -170,7 +170,7 @@
             ok: "A fake fan set me up and their friends took my {item} at knifepoint.",
           },
           {
-            l: "Elbow the guy holding you",
+            l: L("JEWEL_ROBBERY_ELBOW_THE_GUY_HOLDING_YOU"),
             p: 0.35,
             h: 1,
             d: 0.05,
@@ -178,48 +178,48 @@
             no: "I broke free, but the knife caught my arm. They got my {item}.",
           },
           {
-            l: "Scream for help",
+            l: L("JEWEL_ROBBERY_SCREAM_FOR_HELP"),
             p: 0.4,
-            ok: "I screamed and a crowd turned around. They ran off empty-handed.",
+            ok: L("JEWEL_ROBBERY_I_SCREAMED_AND_A_CROWD"),
             no: "I screamed, but they were gone in seconds with my {item}.",
           },
         ],
       },
       {
-        t: "Parking Garage Jump",
+        t: L("JEWEL_ROBBERY_PARKING_GARAGE_JUMP"),
         at: "car",
         d: 'A man steps out from behind a pillar in the parking garage holding a knife. "Nice {item}," he says. "Take it off."',
         c: [
           {
-            l: "Take it off and toss it",
+            l: L("JEWEL_ROBBERY_TAKE_IT_OFF_AND_TOSS"),
             give: 1,
             ok: "A man with a knife took my {item} in a parking garage.",
           },
           {
-            l: "Get in the car and lock it",
+            l: L("JEWEL_ROBBERY_GET_IN_THE_CAR_AND"),
             p: 0.5,
             ok: "I dove into my car, locked the doors and drove off. My {item} is safe.",
             no: "He got to the door before I could lock it and took my {item}.",
           },
           {
-            l: "Fight him",
+            l: L("JEWEL_ROBBERY_FIGHT_HIM"),
             p: 0.3,
             h: 1,
             d: 0.08,
-            ok: "I fought him off with my car keys. He ran.",
+            ok: L("JEWEL_ROBBERY_I_FOUGHT_HIM_OFF_WITH"),
             no: "I fought him, but he cut me and took my {item}.",
           },
         ],
       },
       {
-        t: "Bump and Rob",
+        t: L("JEWEL_ROBBERY_BUMP_AND_ROB"),
         at: "car",
         gun: 1,
         d: "An SUV rear-ends you on a quiet road. When you get out to check the damage, the driver walks up with a gun and points at your {item}.",
         c: [
-          { l: "Hand it over", give: 1, ok: "I was rear-ended on purpose and robbed of my {item}." },
+          { l: L("KID_SOCIAL_HAND_IT_OVER"), give: 1, ok: "I was rear-ended on purpose and robbed of my {item}." },
           {
-            l: "Jump back in and drive",
+            l: L("JEWEL_ROBBERY_JUMP_BACK_IN_AND_DRIVE"),
             p: 0.45,
             h: 1,
             d: 0.12,
@@ -227,50 +227,50 @@
             no: "He shot at me as I got in. I stopped and handed over my {item}.",
           },
           {
-            l: "Pretend to call 911",
+            l: L("JEWEL_ROBBERY_PRETEND_TO_CALL_911"),
             p: 0.25,
-            ok: "I yelled that the cops were already on the way. He bought it and drove off.",
+            ok: L("JEWEL_ROBBERY_I_YELLED_THAT_THE_COPS"),
             no: "He laughed, slapped the phone away and took my {item}.",
           },
         ],
       },
       {
-        t: "Fake Cops",
+        t: L("JEWEL_ROBBERY_FAKE_COPS"),
         at: "car",
         d: 'A car with a flashing dash light pulls you over. Two "officers" with no badge numbers say your {item} matches a stolen item report and they need to take it.',
         c: [
           {
-            l: "Hand it over",
+            l: L("KID_SOCIAL_HAND_IT_OVER"),
             give: 1,
             ok: 'Two fake cops pulled me over and took my {item} as "evidence".',
           },
           {
-            l: "Ask for their badge numbers",
+            l: L("JEWEL_ROBBERY_ASK_FOR_THEIR_BADGE_NUMBERS"),
             p: 0.45,
-            ok: "I asked for badge numbers and called the real police. The fakes drove off fast.",
+            ok: L("JEWEL_ROBBERY_I_ASKED_FOR_BADGE_NUMBERS"),
             no: "They got angry, dragged me out of the car and took my {item}.",
           },
           {
-            l: "Drive to the nearest station",
+            l: L("JEWEL_ROBBERY_DRIVE_TO_THE_NEAREST_STATION"),
             p: 0.55,
-            ok: "I told them I would follow them to the station. They vanished at the next turn.",
+            ok: L("JEWEL_ROBBERY_I_TOLD_THEM_I_WOULD"),
             no: "They boxed me in and took my {item} anyway.",
           },
         ],
       },
       {
-        t: "Rideshare Trap",
+        t: L("JEWEL_ROBBERY_RIDESHARE_TRAP"),
         at: "street",
         gun: 1,
         d: 'Your rideshare driver locks the doors and takes a wrong turn. A man in the back row leans forward with a gun and says, "The {item}. Slowly."',
         c: [
           {
-            l: "Hand it over",
+            l: L("KID_SOCIAL_HAND_IT_OVER"),
             give: 1,
             ok: "My rideshare was a setup. A gunman in the back seat took my {item}.",
           },
           {
-            l: "Grab the wheel",
+            l: L("JEWEL_ROBBERY_GRAB_THE_WHEEL"),
             p: 0.3,
             h: 1,
             d: 0.15,
@@ -278,7 +278,7 @@
             no: "I grabbed the wheel and we crashed. They took my {item} while I was dazed.",
           },
           {
-            l: "Jump out at the next light",
+            l: L("JEWEL_ROBBERY_JUMP_OUT_AT_THE_NEXT"),
             p: 0.4,
             h: 1,
             d: 0.05,
@@ -288,22 +288,22 @@
         ],
       },
       {
-        t: "Leaving the Jeweler",
+        t: L("JEWEL_ROBBERY_LEAVING_THE_JEWELER"),
         at: "street",
         d: "You notice the same two men who were outside the jeweler are still following you, three blocks later. They are closing in on you and your {item}.",
         c: [
           {
-            l: "Duck into a busy restaurant",
+            l: L("JEWEL_ROBBERY_DUCK_INTO_A_BUSY_RESTAURANT"),
             p: 0.7,
             ok: "I ducked into a packed restaurant and waited until they left. My {item} is safe.",
             no: "They waited outside and jumped me when I left. They took my {item}.",
           },
           {
-            l: "Turn and confront them",
+            l: L("JEWEL_ROBBERY_TURN_AND_CONFRONT_THEM"),
             p: 0.3,
             h: 1,
             d: 0.05,
-            ok: "I turned and squared up. They decided I wasn't worth it.",
+            ok: L("JEWEL_ROBBERY_I_TURNED_AND_SQUARED_UP"),
             no: "I confronted them and got knocked down. They took my {item}.",
           },
           {
@@ -314,27 +314,27 @@
         ],
       },
       {
-        t: "ATM Ambush",
+        t: L("JEWEL_ROBBERY_ATM_AMBUSH"),
         at: "street",
         gun: 1,
         d: 'You\'re at an ATM late at night when a gun presses into your back. "Card, cash and that {item}," a voice says.',
         c: [
           {
-            l: "Give him everything",
+            l: L("JEWEL_ROBBERY_GIVE_HIM_EVERYTHING"),
             give: 1,
             cash: 0.02,
             ok: "I was robbed at an ATM. He took my cash and my {item}.",
           },
           {
-            l: "Spin around and fight",
+            l: L("JEWEL_ROBBERY_SPIN_AROUND_AND_FIGHT"),
             p: 0.25,
             h: 1,
             d: 0.2,
-            ok: "I spun and knocked the gun loose. He ran.",
+            ok: L("JEWEL_ROBBERY_I_SPUN_AND_KNOCKED_THE"),
             no: "I spun around and he fired. He took my {item} and ran.",
           },
           {
-            l: "Offer only the cash",
+            l: L("JEWEL_ROBBERY_OFFER_ONLY_THE_CASH"),
             p: 0.35,
             cash: 0.02,
             ok: "I handed over my cash and he ran before noticing my {item}.",
@@ -343,18 +343,18 @@
         ],
       },
       {
-        t: "Dinner Interrupted",
+        t: L("JEWEL_ROBBERY_DINNER_INTERRUPTED"),
         at: "club",
         gun: 1,
         d: "Masked men burst into the restaurant you're eating at. One of them walks straight to your table and points at your {item}.",
         c: [
           {
-            l: "Hand it over",
+            l: L("KID_SOCIAL_HAND_IT_OVER"),
             give: 1,
             ok: "Masked men robbed the restaurant I was eating at and took my {item}.",
           },
           {
-            l: "Flip the table on him",
+            l: L("JEWEL_ROBBERY_FLIP_THE_TABLE_ON_HIM"),
             p: 0.3,
             h: 1,
             d: 0.15,
@@ -362,7 +362,7 @@
             no: "I flipped the table but his partner shot at me. They took my {item}.",
           },
           {
-            l: "Slip it into your food",
+            l: L("JEWEL_ROBBERY_SLIP_IT_INTO_YOUR_FOOD"),
             p: 0.35,
             ok: "I slipped my {item} into my soup and swore I wasn't wearing any. They moved on.",
             no: "He saw me hide it and fished my {item} right out of the bowl.",
@@ -370,40 +370,40 @@
         ],
       },
       {
-        t: "Nightclub Bathroom",
+        t: L("JEWEL_ROBBERY_NIGHTCLUB_BATHROOM"),
         at: "club",
         d: "Two men follow you into the club bathroom and block the door. One flicks open a knife and nods at your {item}.",
         c: [
-          { l: "Give it to them", give: 1, ok: "Two men cornered me in a club bathroom and took my {item}." },
+          { l: L("JEWEL_ROBBERY_GIVE_IT_TO_THEM"), give: 1, ok: "Two men cornered me in a club bathroom and took my {item}." },
           {
-            l: "Fight your way out",
+            l: L("JEWEL_ROBBERY_FIGHT_YOUR_WAY_OUT"),
             p: 0.3,
             h: 1,
             d: 0.08,
-            ok: "I fought my way to the door and got the bouncer. They were thrown out.",
+            ok: L("JEWEL_ROBBERY_I_FOUGHT_MY_WAY_TO"),
             no: "I fought, but the knife caught me. They left with my {item}.",
           },
           {
-            l: "Yell for security",
+            l: L("JEWEL_ROBBERY_YELL_FOR_SECURITY"),
             p: 0.4,
-            ok: "I yelled for security and the bouncers stormed in.",
+            ok: L("JEWEL_ROBBERY_I_YELLED_FOR_SECURITY_AND"),
             no: "The music was too loud. Nobody heard me and they took my {item}.",
           },
         ],
       },
       {
-        t: "Room Service",
+        t: L("JEWEL_ROBBERY_ROOM_SERVICE"),
         at: "home",
         gun: 1,
         d: 'There\'s a knock on your hotel room door. "Room service." When you open it, a man pushes in with a gun and goes straight for your {item}.',
         c: [
           {
-            l: "Hand it over",
+            l: L("KID_SOCIAL_HAND_IT_OVER"),
             give: 1,
             ok: "A fake room service waiter robbed me of my {item} in my hotel room.",
           },
           {
-            l: "Slam the door on his arm",
+            l: L("JEWEL_ROBBERY_SLAM_THE_DOOR_ON_HIS"),
             p: 0.35,
             h: 1,
             d: 0.1,
@@ -411,7 +411,7 @@
             no: "I slammed the door, but he forced it open and took my {item}.",
           },
           {
-            l: "Lock yourself in the bathroom",
+            l: L("JEWEL_ROBBERY_LOCK_YOURSELF_IN_THE_BATHROOM"),
             p: 0.5,
             ok: "I locked myself in the bathroom with my {item} and called the front desk. He fled.",
             no: "He kicked in the bathroom door and took my {item}.",
@@ -419,73 +419,73 @@
         ],
       },
       {
-        t: "Home Invasion",
+        t: L("DANGER_EVENTS_HOME_INVASION"),
         at: "home",
         gun: 1,
         n: 3,
         d: "You wake up to a flashlight in your face. Three masked men are standing over your bed with guns. They want all your jewelry: {item}.",
         c: [
           {
-            l: "Show them where it is",
+            l: L("JEWEL_ROBBERY_SHOW_THEM_WHERE_IT_IS"),
             give: 1,
             ok: "Masked men broke into my home at night and took my {item}.",
           },
           {
-            l: "Grab the gun under your pillow",
+            l: L("JEWEL_ROBBERY_GRAB_THE_GUN_UNDER_YOUR"),
             p: 0.3,
             h: 1,
             d: 0.2,
-            ok: "I pulled out my gun and they scattered out the window. Everything is still here.",
+            ok: L("JEWEL_ROBBERY_I_PULLED_OUT_MY_GUN"),
             no: "I reached for my gun and they opened fire. They left with my {item}.",
           },
           {
-            l: "Hit the panic button",
+            l: L("JEWEL_ROBBERY_HIT_THE_PANIC_BUTTON"),
             p: 0.45,
-            ok: "I hit the panic button. The alarm screamed and they ran.",
+            ok: L("JEWEL_ROBBERY_I_HIT_THE_PANIC_BUTTON"),
             no: "The alarm went off, but they grabbed my {item} on the way out.",
           },
         ],
       },
       {
-        t: "Safe Crackers",
+        t: L("JEWEL_ROBBERY_SAFE_CRACKERS"),
         at: "home",
         n: 3,
         d: "You come home early and hear drilling. Two burglars are cracking your safe, where you keep your {item}.",
         c: [
           {
-            l: "Sneak out and call the police",
+            l: L("JEWEL_ROBBERY_SNEAK_OUT_AND_CALL_THE"),
             p: 0.45,
             ok: "I called the police and they caught two burglars at my safe. My {item} is safe.",
             no: "They heard the sirens and were gone with my {item} before the police arrived.",
           },
           {
-            l: "Charge in yelling",
+            l: L("JEWEL_ROBBERY_CHARGE_IN_YELLING"),
             p: 0.35,
             h: 1,
             d: 0.08,
-            ok: "I charged in yelling and they dropped everything and ran.",
+            ok: L("JEWEL_ROBBERY_I_CHARGED_IN_YELLING_AND"),
             no: "I charged in and one hit me with the drill. They took my {item}.",
           },
           {
-            l: "Hide until they leave",
+            l: L("JEWEL_ROBBERY_HIDE_UNTIL_THEY_LEAVE"),
             give: 1,
             ok: "I hid while burglars cracked my safe and took my {item}.",
           },
         ],
       },
       {
-        t: "Special Delivery",
+        t: L("JEWEL_ROBBERY_SPECIAL_DELIVERY"),
         at: "home",
         gun: 1,
         d: "A delivery driver needs a signature. When you open the door, he pushes inside, pulls a gun and grabs at your {item}.",
         c: [
           {
-            l: "Let him take it",
+            l: L("JEWEL_ROBBERY_LET_HIM_TAKE_IT"),
             give: 1,
             ok: "A fake delivery driver forced his way in and took my {item}.",
           },
           {
-            l: "Shove him back out the door",
+            l: L("JEWEL_ROBBERY_SHOVE_HIM_BACK_OUT_THE"),
             p: 0.35,
             h: 1,
             d: 0.1,
@@ -493,166 +493,166 @@
             no: "I shoved him, but he caught himself and fired. He took my {item}.",
           },
           {
-            l: "Sic your dog on him",
+            l: L("JEWEL_ROBBERY_SIC_YOUR_DOG_ON_HIM"),
             p: 0.5,
-            ok: "My dog went for his leg and he ran screaming.",
+            ok: L("JEWEL_ROBBERY_MY_DOG_WENT_FOR_HIS"),
             no: "My dog just wagged its tail. He took my {item}.",
             pet: 1,
           },
         ],
       },
       {
-        t: "Inside Job",
+        t: L("JEWEL_ROBBERY_INSIDE_JOB"),
         at: "after",
         n: 2,
         d: "You come back from a trip to find your bedroom tossed. Only your {item} is missing. Whoever did it knew exactly where to look.",
         c: [
           {
-            l: "Call the police",
+            l: L("WORK_EVENTS_CALL_THE_POLICE"),
             p: 0.2,
             ok: "The police traced my stolen {item} to a pawn shop and got it back.",
             no: "The police took a report, but my {item} was never found.",
           },
           {
-            l: "Hire a private investigator",
+            l: L("JEWEL_ROBBERY_HIRE_A_PRIVATE_INVESTIGATOR"),
             p: 0.45,
             cost: 0.1,
             ok: "A private investigator found out my housekeeper set it up. I got my {item} back.",
             no: "The private investigator came up empty. My {item} is gone.",
           },
-          { l: "Let it go", give: 1, ok: "Someone I trusted stole my {item}. I never found out who." },
+          { l: L("MILEV_GENERAL_LET_IT_GO"), give: 1, ok: "Someone I trusted stole my {item}. I never found out who." },
         ],
       },
       {
-        t: "Pool Party Thief",
+        t: L("JEWEL_ROBBERY_POOL_PARTY_THIEF"),
         at: "after",
         d: "After your house party, your {item} is gone from the bathroom counter. Somebody at the party took it.",
         c: [
           {
-            l: "Check the security cameras",
+            l: L("JEWEL_ROBBERY_CHECK_THE_SECURITY_CAMERAS"),
             p: 0.5,
             ok: "The cameras caught a guest pocketing my {item}. I got it back.",
             no: "The camera was pointed the wrong way. My {item} is gone.",
           },
           {
-            l: "Call everyone and accuse them",
+            l: L("JEWEL_ROBBERY_CALL_EVERYONE_AND_ACCUSE_THEM"),
             p: 0.25,
             ok: "One guest cracked and returned my {item}.",
             no: "I accused everybody and lost some friends. My {item} never turned up.",
           },
-          { l: "Let it go", give: 1, ok: "A guest at my party stole my {item}." },
+          { l: L("MILEV_GENERAL_LET_IT_GO"), give: 1, ok: "A guest at my party stole my {item}." },
         ],
       },
       {
-        t: "Smash and Grab",
+        t: L("JEWEL_ROBBERY_SMASH_AND_GRAB"),
         at: "home",
         n: 2,
         d: "You hear glass shatter downstairs. Someone threw a brick through your window and is grabbing your {item} from the display case.",
         c: [
           {
-            l: "Go downstairs and fight",
+            l: L("JEWEL_ROBBERY_GO_DOWNSTAIRS_AND_FIGHT"),
             p: 0.35,
             h: 1,
             d: 0.08,
-            ok: "I ran downstairs and chased him out the broken window.",
+            ok: L("JEWEL_ROBBERY_I_RAN_DOWNSTAIRS_AND_CHASED"),
             no: "I ran downstairs and took a fist to the face. He got away with my {item}.",
           },
           {
-            l: "Stay upstairs and call 911",
+            l: L("JEWEL_ROBBERY_STAY_UPSTAIRS_AND_CALL_911"),
             p: 0.3,
             ok: "The police arrived fast and caught him in the yard with my {item}.",
             no: "By the time the police came, he was gone with my {item}.",
           },
-          { l: "Let him take it", give: 1, ok: "A burglar smashed my window and took my {item}." },
+          { l: L("JEWEL_ROBBERY_LET_HIM_TAKE_IT"), give: 1, ok: "A burglar smashed my window and took my {item}." },
         ],
       },
       {
-        t: "Power Cut",
+        t: L("JEWEL_ROBBERY_POWER_CUT"),
         at: "home",
         gun: 1,
         d: 'The power goes out. A moment later, flashlights sweep across your living room and a voice says, "We know about the {item}. Where is it?"',
         c: [
-          { l: "Tell them where it is", give: 1, ok: "Robbers cut my power and took my {item}." },
+          { l: L("JEWEL_ROBBERY_TELL_THEM_WHERE_IT_IS"), give: 1, ok: "Robbers cut my power and took my {item}." },
           {
-            l: "Say you sold it",
+            l: L("JEWEL_ROBBERY_SAY_YOU_SOLD_IT"),
             p: 0.3,
-            ok: "I swore I sold it last month. They tore the place apart, found nothing and left.",
+            ok: L("JEWEL_ROBBERY_I_SWORE_I_SOLD_IT"),
             no: "They didn't believe me and found my {item} in ten minutes.",
           },
           {
-            l: "Fight in the dark",
+            l: L("JEWEL_ROBBERY_FIGHT_IN_THE_DARK"),
             p: 0.3,
             h: 1,
             d: 0.15,
-            ok: "I knew my house in the dark and they didn't. They fled.",
+            ok: L("JEWEL_ROBBERY_I_KNEW_MY_HOUSE_IN"),
             no: "I swung in the dark and got shot at. They left with my {item}.",
           },
         ],
       },
       {
-        t: "Social Media Flex",
+        t: L("JEWEL_ROBBERY_SOCIAL_MEDIA_FLEX"),
         at: "street",
         gun: 1,
         d: "Your last post showed off your {item}. Now a crew that tracked the location in the photo has you cornered outside your building.",
         c: [
           {
-            l: "Hand it over",
+            l: L("KID_SOCIAL_HAND_IT_OVER"),
             give: 1,
             ok: "A crew tracked me down from my social media post and took my {item}.",
           },
           {
-            l: "Run for the lobby",
+            l: L("JEWEL_ROBBERY_RUN_FOR_THE_LOBBY"),
             p: 0.5,
             h: 1,
             d: 0.08,
-            ok: "I sprinted into the lobby and the doorman locked them out.",
+            ok: L("JEWEL_ROBBERY_I_SPRINTED_INTO_THE_LOBBY"),
             no: "They caught me at the door and ripped my {item} away.",
           },
           {
-            l: "Fight back",
+            l: L("KID_EVENTS_FIGHT_BACK"),
             p: 0.25,
             h: 1,
             d: 0.15,
-            ok: "I fought back hard and they took off.",
+            ok: L("JEWEL_ROBBERY_I_FOUGHT_BACK_HARD_AND"),
             no: "There were too many of them. They took my {item}.",
           },
         ],
       },
       {
-        t: "Pickpocket Pro",
+        t: L("JEWEL_ROBBERY_PICKPOCKET_PRO"),
         at: "after",
         d: "At home you realize your {item} is gone. You remember the stranger who bumped into you on the subway.",
         c: [
           {
-            l: "Report it to the transit police",
+            l: L("JEWEL_ROBBERY_REPORT_IT_TO_THE_TRANSIT"),
             p: 0.25,
             ok: "Transit police caught a pickpocket with my {item}.",
             no: "The transit police never found my {item}.",
           },
           {
-            l: "Search pawn shops yourself",
+            l: L("JEWEL_ROBBERY_SEARCH_PAWN_SHOPS_YOURSELF"),
             p: 0.3,
             cost: 0.05,
             ok: "I found my {item} in a pawn shop window and bought it back.",
-            no: "I searched every pawn shop in town and found nothing.",
+            no: L("JEWEL_ROBBERY_I_SEARCHED_EVERY_PAWN_SHOP"),
           },
-          { l: "Let it go", give: 1, ok: "A pickpocket stole my {item} on the subway." },
+          { l: L("MILEV_GENERAL_LET_IT_GO"), give: 1, ok: "A pickpocket stole my {item} on the subway." },
         ],
       },
       {
-        t: "Hostage in the Kitchen",
+        t: L("JEWEL_ROBBERY_HOSTAGE_IN_THE_KITCHEN"),
         at: "hostage",
         gun: 1,
         n: 3,
         d: 'You walk into the kitchen and freeze. A masked man has a gun to {who}\'s head. "All the jewelry," he says. "Or your {rel} dies." He means your {item}.',
         c: [
           {
-            l: "Give him everything",
+            l: L("JEWEL_ROBBERY_GIVE_HIM_EVERYTHING"),
             give: 1,
             ok: "A gunman held my {rel} {who} hostage in our kitchen. I gave him my {item}.",
           },
           {
-            l: "Rush him",
+            l: L("JEWEL_ROBBERY_RUSH_HIM"),
             p: 0.35,
             h: 1,
             k: 0.7,
@@ -670,59 +670,59 @@
         ],
       },
       {
-        t: "Ransom Call",
+        t: L("JEWEL_ROBBERY_RANSOM_CALL"),
         at: "hostage",
         n: 2,
         d: "Your phone rings. A distorted voice says they have {who}. You hear your {rel} crying in the background. The ransom is your {item}, dropped at the train station at midnight.",
         c: [
           {
-            l: "Drop off the jewelry",
+            l: L("JEWEL_ROBBERY_DROP_OFF_THE_JEWELRY"),
             give: 1,
             ok: "Kidnappers took my {rel} {who}. I paid the ransom with my {item} and {he} came home safe.",
           },
           {
-            l: "Refuse to pay",
+            l: L("LIFE_AND_REFUSE_TO_PAY"),
             keep: 1,
             p: 0.25,
             k: 0.8,
             ok: "I refused to pay. Two days later {who} escaped and walked home.",
-            no: "I refused to pay. The kidnappers didn't bluff.",
+            no: L("JEWEL_ROBBERY_I_REFUSED_TO_PAY_THE"),
           },
           {
-            l: "Call the FBI",
+            l: L("JEWEL_ROBBERY_CALL_THE_FBI"),
             keep: 1,
             p: 0.55,
             k: 0.6,
             ok: "The FBI traced the call and rescued {who}. The kidnappers were arrested.",
-            no: "The kidnappers spotted the agents. It went horribly wrong.",
+            no: L("JEWEL_ROBBERY_THE_KIDNAPPERS_SPOTTED_THE_AGENTS"),
           },
           {
-            l: "Track the phone yourself",
+            l: L("JEWEL_ROBBERY_TRACK_THE_PHONE_YOURSELF"),
             p: 0.3,
             h: 1,
             k: 0.7,
             d: 0.1,
             ok: "I tracked the phone to a warehouse and got {who} out myself.",
-            no: "I found the warehouse, but they were waiting for me.",
+            no: L("JEWEL_ROBBERY_I_FOUND_THE_WAREHOUSE_BUT"),
           },
         ],
       },
       {
-        t: "Carjacked With Family",
+        t: L("JEWEL_ROBBERY_CARJACKED_WITH_FAMILY"),
         at: "hostage",
         gun: 1,
         carOnly: 1,
         d: 'Two men yank open your car doors at a stoplight. One holds a gun to {who}\'s head in the passenger seat. "The {item}, now."',
         c: [
-          { l: "Hand it over", give: 1, ok: "Carjackers held a gun to my {rel} {who} and took my {item}." },
+          { l: L("KID_SOCIAL_HAND_IT_OVER"), give: 1, ok: "Carjackers held a gun to my {rel} {who} and took my {item}." },
           {
-            l: "Floor it",
+            l: L("MILEV_DELTA_FLOOR_IT"),
             p: 0.35,
             k: 0.6,
             h: 1,
             d: 0.08,
             ok: "I floored it and threw them off the car. {who} is shaken but safe.",
-            no: "I floored it and he fired into the car.",
+            no: L("JEWEL_ROBBERY_I_FLOORED_IT_AND_HE"),
           },
           {
             l: "Beg them to let {who} go",
@@ -734,7 +734,7 @@
         ],
       },
       {
-        t: "Restaurant Grab",
+        t: L("JEWEL_ROBBERY_RESTAURANT_GRAB"),
         at: "hostage",
         gun: 1,
         d: 'At dinner, a man grabs {who} from the table, puts a gun to {his} neck and backs toward the door. "The {item} or I take {him} with me."',
@@ -745,66 +745,66 @@
             ok: "A man grabbed my {rel} {who} at dinner. I threw him my {item} and he let {him} go.",
           },
           {
-            l: "Lunge at him",
+            l: L("JEWEL_ROBBERY_LUNGE_AT_HIM"),
             p: 0.3,
             k: 0.65,
             h: 1,
             d: 0.1,
             ok: "I lunged at him and the whole restaurant piled on. {who} is safe.",
-            no: "I lunged and he fired before anyone could stop him.",
+            no: L("JEWEL_ROBBERY_I_LUNGED_AND_HE_FIRED"),
           },
           {
-            l: "Stall until the police arrive",
+            l: L("JEWEL_ROBBERY_STALL_UNTIL_THE_POLICE_ARRIVE"),
             keep: 1,
             p: 0.45,
             k: 0.5,
-            ok: "I stalled him until the police burst in and arrested him.",
-            no: "He heard the sirens and panicked.",
+            ok: L("JEWEL_ROBBERY_I_STALLED_HIM_UNTIL_THE"),
+            no: L("JEWEL_ROBBERY_HE_HEARD_THE_SIRENS_AND"),
           },
         ],
       },
       {
-        t: "Video Call",
+        t: L("FAMILY_EVENTS_VIDEO_CALL"),
         at: "hostage",
         n: 2,
         d: 'A video call comes in from an unknown number. {who} is tied to a chair. A man steps into frame: "Leave the {item} in the dumpster behind the mall in one hour."',
         c: [
           {
-            l: "Leave the jewelry",
+            l: L("JEWEL_ROBBERY_LEAVE_THE_JEWELRY"),
             give: 1,
             ok: "Kidnappers held my {rel} {who} on a video call. I left my {item} in a dumpster and {he} was released.",
           },
           {
-            l: "Leave fakes instead",
+            l: L("JEWEL_ROBBERY_LEAVE_FAKES_INSTEAD"),
             keep: 1,
             p: 0.3,
             k: 0.7,
             ok: "I left fake jewelry. By the time they noticed, the police had found {who}.",
-            no: "They checked the jewelry on the spot. They knew it was fake.",
+            no: L("JEWEL_ROBBERY_THEY_CHECKED_THE_JEWELRY_ON"),
           },
           {
-            l: "Call the police",
+            l: L("WORK_EVENTS_CALL_THE_POLICE"),
             p: 0.5,
             keep: 1,
             p: 0.6,
             ok: "The police staked out the dumpster and grabbed the kidnapper. {who} was found safe.",
-            no: "The kidnapper spotted an unmarked car.",
+            no: L("JEWEL_ROBBERY_THE_KIDNAPPER_SPOTTED_AN_UNMARKED"),
           },
         ],
       },
       {
-        t: "Snatched Outside",
+        t: L("JEWEL_ROBBERY_SNATCHED_OUTSIDE"),
         at: "hostage",
         gun: 1,
         d: 'A van screeches up as {who} walks to the car. Two men drag your {rel} inside and one points a gun at you. "Toss the {item} in the van and nobody gets hurt."',
         c: [
           {
-            l: "Toss it in",
+            l: L("JEWEL_ROBBERY_TOSS_IT_IN"),
             give: 1,
             ok: "Men in a van grabbed my {rel} {who}. I gave them my {item} and they pushed {him} out.",
           },
           {
-            l: "Jump into the van",
+            l: L("JEWEL_ROBBERY_JUMP_INTO_THE_VAN"),
             p: 0.3,
             h: 1,
             k: 0.6,
@@ -813,38 +813,38 @@
             no: "I jumped in and they shot at me. They drove off with my {item}.",
           },
           {
-            l: "Get the plate number",
+            l: L("JEWEL_ROBBERY_GET_THE_PLATE_NUMBER"),
             keep: 1,
             p: 0.4,
             k: 0.55,
             ok: "I memorized the plate. The police pulled them over a mile away and freed {who}.",
-            no: "The police found the van too late.",
+            no: L("JEWEL_ROBBERY_THE_POLICE_FOUND_THE_VAN"),
           },
         ],
       },
       {
-        t: "Family Dinner Raid",
+        t: L("JEWEL_ROBBERY_FAMILY_DINNER_RAID"),
         at: "hostage",
         gun: 1,
         n: 3,
         d: 'Masked men kick in the door during family dinner. One drags {who} out of {his} chair and holds a gun to {him}. "Every piece of jewelry in the house," he says. That means your {item}.',
         c: [
           {
-            l: "Give them all of it",
+            l: L("JEWEL_ROBBERY_GIVE_THEM_ALL_OF_IT"),
             give: 1,
             ok: "Masked men held my {rel} {who} at gunpoint during dinner. I gave them my {item}.",
           },
           {
-            l: "Fight back",
+            l: L("KID_EVENTS_FIGHT_BACK"),
             p: 0.3,
             h: 1,
             k: 0.6,
             d: 0.15,
-            ok: "I fought back and the whole family piled on. They fled.",
-            no: "I fought back and shots were fired.",
+            ok: L("JEWEL_ROBBERY_I_FOUGHT_BACK_AND_THE"),
+            no: L("JEWEL_ROBBERY_I_FOUGHT_BACK_AND_SHOTS"),
           },
           {
-            l: "Offer cash instead",
+            l: L("JEWEL_ROBBERY_OFFER_CASH_INSTEAD"),
             p: 0.4,
             k: 0.3,
             cash: 0.1,
@@ -854,27 +854,27 @@
         ],
       },
       {
-        t: "Party Crashers",
+        t: L("JEWEL_ROBBERY_PARTY_CRASHERS"),
         at: "hostage",
         gun: 1,
         d: 'Gunmen crash a party you\'re at. One grabs {who} by the hair and points at you. "We saw the {item} on your page. Hand it over or say goodbye."',
         c: [
           {
-            l: "Hand it over",
+            l: L("KID_SOCIAL_HAND_IT_OVER"),
             give: 1,
             ok: "Gunmen crashed a party and held my {rel} {who} hostage until I gave them my {item}.",
           },
           {
-            l: "Rush him",
+            l: L("JEWEL_ROBBERY_RUSH_HIM"),
             p: 0.3,
             h: 1,
             k: 0.65,
             d: 0.1,
             ok: "I rushed him and guests helped pin him down. {who} is safe.",
-            no: "I rushed him and he fired into the crowd.",
+            no: L("JEWEL_ROBBERY_I_RUSHED_HIM_AND_HE"),
           },
           {
-            l: "Offer yourself instead",
+            l: L("JEWEL_ROBBERY_OFFER_YOURSELF_INSTEAD"),
             p: 0.4,
             h: 1,
             k: 0.3,
@@ -885,63 +885,63 @@
         ],
       },
       {
-        t: "Home Hostage Standoff",
+        t: L("JEWEL_ROBBERY_HOME_HOSTAGE_STANDOFF"),
         at: "hostage",
         gun: 1,
         n: 3,
         d: 'You come home to find the front door open. A man holds {who} at gunpoint in the living room. "Open the safe with your {item} in it or I pull the trigger."',
         c: [
           {
-            l: "Open the safe",
+            l: L("JEWEL_ROBBERY_OPEN_THE_SAFE"),
             give: 1,
             ok: "A gunman held my {rel} {who} hostage in our living room until I opened the safe. He took my {item}.",
           },
           {
-            l: "Pretend to forget the code",
+            l: L("JEWEL_ROBBERY_PRETEND_TO_FORGET_THE_CODE"),
             keep: 1,
             p: 0.3,
             k: 0.6,
-            ok: "I stalled with the wrong code until the police arrived and arrested him.",
-            no: "He lost his patience.",
+            ok: L("JEWEL_ROBBERY_I_STALLED_WITH_THE_WRONG"),
+            no: L("JEWEL_ROBBERY_HE_LOST_HIS_PATIENCE"),
           },
           {
-            l: "Grab a weapon and fight",
+            l: L("JEWEL_ROBBERY_GRAB_A_WEAPON_AND_FIGHT"),
             p: 0.3,
             h: 1,
             k: 0.6,
             d: 0.15,
-            ok: "I grabbed a lamp and knocked him out cold.",
-            no: "He saw me reach for the lamp and fired.",
+            ok: L("JEWEL_ROBBERY_I_GRABBED_A_LAMP_AND"),
+            no: L("JEWEL_ROBBERY_HE_SAW_ME_REACH_FOR"),
           },
         ],
       },
       {
-        t: "Kidnapped Abroad",
+        t: L("JEWEL_ROBBERY_KIDNAPPED_ABROAD"),
         at: "hostage",
         n: 2,
         d: "On vacation, {who} goes missing. A note slipped under your hotel door says your {rel} will be returned in exchange for your {item}.",
         c: [
           {
-            l: "Make the trade",
+            l: L("JEWEL_ROBBERY_MAKE_THE_TRADE"),
             give: 1,
             ok: "My {rel} {who} was kidnapped on vacation. I traded my {item} for {his} life.",
           },
           {
-            l: "Go to the local police",
+            l: L("JEWEL_ROBBERY_GO_TO_THE_LOCAL_POLICE"),
             keep: 1,
             p: 0.35,
             k: 0.6,
             ok: "The local police found {who} in a rented villa and arrested the kidnappers.",
-            no: "The local police were in on it.",
+            no: L("JEWEL_ROBBERY_THE_LOCAL_POLICE_WERE_IN"),
           },
           {
-            l: "Hire a rescue team",
+            l: L("JEWEL_ROBBERY_HIRE_A_RESCUE_TEAM"),
             keep: 1,
             p: 0.6,
             k: 0.5,
             cost: 0.15,
             ok: "A private rescue team got {who} out in the middle of the night.",
-            no: "The rescue went wrong.",
+            no: L("JEWEL_ROBBERY_THE_RESCUE_WENT_WRONG"),
           },
         ],
       },
@@ -1009,16 +1009,16 @@
           .replace(/\{his\}/g, "her" === s ? "her" : "his"),
       y = h.reduce((e, t) => e + t.claim, 0);
     "after" === i.at && h.forEach(JEWELRY.lose),
-      i.gun && crimeSnd("Gunshot"),
+      i.gun && crimeSnd(FL_I18N.L("WAR_AND_GUNSHOT")),
       jCard({
-        tag: "hostage" === i.at ? "Hostage" : "Robbery",
+        tag: "hostage" === i.at ? FL_I18N.L("JEWEL_ROBBERY_HOSTAGE") : FL_I18N.L("JEWEL_ROBBERY_ROBBERY"),
         iconSrc: JEWELRY.itemImg(h[0]),
         title: i.t,
         surprise: !0,
-        lead: `${u(i.d)}<br><br>What will you do?`,
+        lead: `${u(i.d)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         rows: [
-          [h.length > 1 ? "Targets" : "Target", h.map((e) => e.name).join(", ")],
-          ...(r ? [["Hostage", `${r.name} (${r.title})`]] : []),
+          [h.length > 1 ? FL_I18N.L("JEWEL_ROBBERY_TARGETS") : FL_I18N.L("MAFIA_TARGET"), h.map((e) => e.name).join(", ")],
+          ...(r ? [[FL_I18N.L("JEWEL_ROBBERY_HOSTAGE"), `${r.name} (${r.title})`]] : []),
         ],
         choices: i.c
           .filter((e) => !e.pet || (state.pets || []).length)
@@ -1032,16 +1032,16 @@
                 let m = !1;
                 d && (state.money < d ? (m = !0) : ((state.money -= d), renderStats()));
                 const l = !o.give && !m && chance(o.p ?? 1);
-                let u = m ? "I couldn't come up with the money. " + i(o.no) : i(l || o.give ? o.ok : o.no),
+                let u = m ? FL_I18N.L("JEWEL_ROBBERY_I_COULDN_T_COME_UP") + i(o.no) : i(l || o.give ? o.ok : o.no),
                   y = l
                     ? r
-                      ? "Recovered"
-                      : "Close call"
+                      ? FL_I18N.L("ACCOUNT_SECURITY_RECOVERED")
+                      : L("LIFE_AND_CLOSE_CALL")
                     : o.give
                       ? r
-                        ? "Gone"
-                        : "Robbed"
-                      : "It went wrong";
+                        ? FL_I18N.L("SOCIAL_ACCOUNTS_GONE")
+                        : FL_I18N.L("JEWEL_ROBBERY_ROBBED")
+                      : L("JEWEL_ROBBERY_IT_WENT_WRONG");
                 s && ((state.money = Math.max(0, state.money - s)), renderStats());
                 const c = !l && !o.keep;
                 r && l && a.forEach((e) => state.jewelry.push(e));
@@ -1052,10 +1052,10 @@
                 l ||
                   o.give ||
                   m ||
-                  ((e.gun || o.d) && crimeSnd("Gunshot"),
+                  ((e.gun || o.d) && crimeSnd(FL_I18N.L("WAR_AND_GUNSHOT")),
                   n && o.k && chance(o.k)
-                    ? ((p = !0), (u += ` ${n.first} was killed.`))
-                    : n && o.k && (u += ` ${n.first} survived, but barely.`),
+                    ? ((p = !0), (u += FL_I18N.L("JEWEL_ROBBERY_WAS_KILLED", { FIRST: n.first })))
+                    : n && o.k && (u += FL_I18N.L("JEWEL_ROBBERY_SURVIVED_BUT_BARELY", { FIRST: n.first })),
                   o.h &&
                     (hurt(),
                     (state.stats.Health = clamp(state.stats.Health - rint(15, 35))),
@@ -1065,7 +1065,7 @@
                   o.d && chance(o.d) && (g = !0));
                 c &&
                   a.some((e) => e.fake) &&
-                  ((u += " The joke's on them. It was fake."), a.forEach((e) => (e.known = !0)));
+                  ((u += FL_I18N.L("JEWEL_ROBBERY_THE_JOKE_S_ON_THEM")), a.forEach((e) => (e.known = !0)));
                 say(u),
                   renderStats(),
                   p &&
@@ -1095,10 +1095,10 @@
                     })(n));
                 if (g)
                   return setTimeout(
-                    () => die(e.gun ? "a gunshot wound during a robbery" : "injuries from a robbery"),
+                    () => die(e.gun ? L("JEWEL_ROBBERY_A_GUNSHOT_WOUND_DURING_A") : L("JEWEL_ROBBERY_INJURIES_FROM_A_ROBBERY")),
                     500,
                   );
-                notice(p ? "Tragedy" : y, toYou(u), null, !0);
+                notice(p ? FL_I18N.L("JEWEL_ROBBERY_TRAGEDY") : y, toYou(u), null, !0);
               })(i, e, h, r, u, y),
           ]),
       });

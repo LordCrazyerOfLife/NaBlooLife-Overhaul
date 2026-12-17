@@ -23,7 +23,7 @@ que el usuario diga "es mio" no cuenta.
   if (window.FL_TROPHIES) return;
 
   const TRACK_KEY = "freelife-trophies-track";
-  const STATS = ["Happiness", "Health", "Smarts", "Looks"];
+  const STATS = [FL_I18N.L("LIFE_EVENTS_HAPPINESS"), FL_I18N.L("KID_EVENTS_HEALTH"), FL_I18N.L("LIFE_EVENTS_SMARTS"), FL_I18N.L("LIFE_EVENTS_LOOKS")];
 
   const fmt = (v) => {
     if (v >= 1e12) return "$" + +(v / 1e12).toFixed(1) + "T";
@@ -32,7 +32,7 @@ que el usuario diga "es mio" no cuenta.
     if (v >= 1e3) return "$" + +(v / 1e3).toFixed(1) + "K";
     return "$" + v;
   };
-  const yrs = (n) => `${n} year${n === 1 ? "" : "s"}`;
+  const yrs = (n) => FL_I18N.L("MAFIA_YEAR", { N: n, VALUE: n === 1 ? "" : "s" });
   const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
   const len = (x) => (Array.isArray(x) ? x.length : x && typeof x === "object" ? Object.keys(x).length : Number(x) || 0);
 
@@ -127,11 +127,11 @@ que el usuario diga "es mio" no cuenta.
   const EARN = [1e5, 2.5e5, 5e5, 1e6, 2.5e6, 5e6, 1e7, 5e7, 1e8, 1e9];
   const LIVED = range(1, 10).map((i) => i * 100);
   const CAREER = [
-    ["drift", "Started Drift Boy", "Start a Drift Boy career in Occupation, Special Careers."],
-    ["chess", "Started Chess Career", "Start a Chess Career."],
-    ["gang", "Started Gang Bang", "Join a street gang in Gang Bang."],
-    ["nba", "Started NBA Career", "Start an NBA career."],
-    ["zoo", "Started Zookeeper", "Volunteer as a zookeeper."],
+    ["drift", L("TROPHIES_410_STARTED_DRIFT_BOY"), L("TROPHIES_410_START_A_DRIFT_BOY_CAREER")],
+    ["chess", L("TROPHIES_410_STARTED_CHESS_CAREER"), L("TROPHIES_410_START_A_CHESS_CAREER")],
+    ["gang", L("TROPHIES_410_STARTED_GANG_BANG"), L("TROPHIES_410_JOIN_A_STREET_GANG_IN")],
+    ["nba", L("TROPHIES_410_STARTED_NBA_CAREER"), L("TROPHIES_410_START_AN_NBA_CAREER")],
+    ["zoo", L("TROPHIES_410_STARTED_ZOOKEEPER"), L("TROPHIES_410_VOLUNTEER_AS_A_ZOOKEEPER")],
   ];
 
   const FAMILIES = [
@@ -139,8 +139,8 @@ que el usuario diga "es mio" no cuenta.
       n: 30,
       make: () =>
         AGES.map((a) => ({
-          name: `Turn ${a}`,
-          desc: `Reach age ${a}.`,
+          name: FL_I18N.L("TROPHIES_410_TURN", { A: a }),
+          desc: L("TROPHIES_410_REACH_AGE", { A: a }),
           test: (s) => s.age >= a,
         })),
     },
@@ -148,8 +148,8 @@ que el usuario diga "es mio" no cuenta.
       n: 37,
       make: () =>
         MONEY.map((v) => ({
-          name: `Hit ${fmt(v)}`,
-          desc: `Have ${fmt(v)} in cash at once.`,
+          name: FL_I18N.L("TROPHIES_410_HIT", { FMT: fmt(v) }),
+          desc: L("TROPHIES_410_HAVE_IN_CASH_AT_ONCE", { FMT: fmt(v) }),
           test: (s) => s.maxMoney >= v,
         })),
     },
@@ -159,7 +159,7 @@ que el usuario diga "es mio" no cuenta.
         STATS.flatMap((k) =>
           [50, 60, 70, 80, 90, 100].map((v) => ({
             name: `${k} ${v}`,
-            desc: `Get ${k} to ${v} or higher.`,
+            desc: L("TROPHIES_410_GET_TO_OR_HIGHER", { K: k, V: v }),
             test: (s) => s.age >= 18 && (s.stats[k] || 0) >= v,
           })),
         ),
@@ -168,8 +168,8 @@ que el usuario diga "es mio" no cuenta.
       n: 20,
       make: () =>
         range(1, 20).map((n) => ({
-          name: n === 1 ? "Owned 1 Car" : `Owned ${n} Cars`,
-          desc: `Own ${n} car${n === 1 ? "" : "s"} at the same time.`,
+          name: n === 1 ? L("TROPHIES_410_OWNED_1_CAR") : L("TROPHIES_410_OWNED_CARS", { N: n }),
+          desc: L("TROPHIES_410_OWN_CAR_AT_THE_SAME", { N: n, VALUE: n === 1 ? "" : "s" }),
           test: (s) => s.cars >= n,
         })),
     },
@@ -177,8 +177,8 @@ que el usuario diga "es mio" no cuenta.
       n: 10,
       make: () =>
         range(1, 10).map((n) => ({
-          name: `Drift Stable ${n}`,
-          desc: `Own ${n} drift car${n === 1 ? "" : "s"} (JDM Mods shop or Drift Boy).`,
+          name: L("TROPHIES_410_DRIFT_STABLE", { N: n }),
+          desc: L("TROPHIES_410_OWN_DRIFT_CAR_JDM_MODS", { N: n, VALUE: n === 1 ? "" : "s" }),
           test: (s) => s.driftCars >= n,
         })),
     },
@@ -186,8 +186,8 @@ que el usuario diga "es mio" no cuenta.
       n: 15,
       make: () =>
         range(1, 15).map((n) => ({
-          name: `Bolt-On ${n}`,
-          desc: `Install ${n} JDM part${n === 1 ? "" : "s"} on one car.`,
+          name: L("TROPHIES_410_BOLT_ON", { N: n }),
+          desc: L("TROPHIES_410_INSTALL_JDM_PART_ON_ONE", { N: n, VALUE: n === 1 ? "" : "s" }),
           test: (s) => s.maxParts >= n,
         })),
     },
@@ -195,8 +195,8 @@ que el usuario diga "es mio" no cuenta.
       n: 6,
       make: () =>
         range(1, 6).map((n) => ({
-          name: `Mixed Garage ${n}`,
-          desc: `Own cars from ${n} different classes.`,
+          name: L("TROPHIES_410_MIXED_GARAGE", { N: n }),
+          desc: L("TROPHIES_410_OWN_CARS_FROM_DIFFERENT_CLASSES", { N: n }),
           test: (s) => s.carClasses >= n,
         })),
     },
@@ -204,8 +204,8 @@ que el usuario diga "es mio" no cuenta.
       n: 15,
       make: () =>
         range(1, 15).map((n) => ({
-          name: `Luxury Stock ${n}`,
-          desc: `Own ${n} boat${n === 1 ? "" : "s"}, plane${n === 1 ? "" : "s"}, helicopter${n === 1 ? "" : "s"} or bikes from the showrooms.`,
+          name: L("TROPHIES_410_LUXURY_STOCK", { N: n }),
+          desc: L("TROPHIES_410_OWN_BOAT_PLANE_HELICOPTER_OR", { N: n, VALUE: n === 1 ? "" : "s", VALUE_2: n === 1 ? "" : "s", VALUE_3: n === 1 ? "" : "s" }),
           test: (s) => s.elite >= n,
         })),
     },
@@ -213,8 +213,8 @@ que el usuario diga "es mio" no cuenta.
       n: 8,
       make: () =>
         range(1, 8).map((n) => ({
-          name: `Island Owner ${n}`,
-          desc: `Own ${n} island${n === 1 ? "" : "s"} from Archipelago Estates.`,
+          name: L("TROPHIES_410_ISLAND_OWNER", { N: n }),
+          desc: L("TROPHIES_410_OWN_ISLAND_FROM_ARCHIPELAGO_ESTATES", { N: n, VALUE: n === 1 ? "" : "s" }),
           test: (s) => s.islands >= n,
         })),
     },
@@ -222,8 +222,8 @@ que el usuario diga "es mio" no cuenta.
       n: 15,
       make: () =>
         range(1, 15).map((n) => ({
-          name: `Squad ${n}`,
-          desc: `Have ${n} friend${n === 1 ? "" : "s"} at once.`,
+          name: FL_I18N.L("TROPHIES_410_SQUAD", { N: n }),
+          desc: L("TROPHIES_410_HAVE_FRIEND_AT_ONCE", { N: n, VALUE: n === 1 ? "" : "s" }),
           test: (s) => s.friends >= n,
         })),
     },
@@ -231,8 +231,8 @@ que el usuario diga "es mio" no cuenta.
       n: 12,
       make: () =>
         range(1, 12).map((n) => ({
-          name: `Family Tree ${n}`,
-          desc: `Have ${n} living family member${n === 1 ? "" : "s"}.`,
+          name: L("TROPHIES_410_FAMILY_TREE", { N: n }),
+          desc: L("TROPHIES_410_HAVE_LIVING_FAMILY_MEMBER", { N: n, VALUE: n === 1 ? "" : "s" }),
           test: (s) => s.family >= n,
         })),
     },
@@ -240,8 +240,8 @@ que el usuario diga "es mio" no cuenta.
       n: 4,
       make: () =>
         [80, 90, 95, 100].map((v) => ({
-          name: `Bonded Friend ${v}`,
-          desc: `Get a friend's relationship to ${v} or higher.`,
+          name: L("TROPHIES_410_BONDED_FRIEND", { V: v }),
+          desc: L("TROPHIES_410_GET_A_FRIEND_S_RELATIONSHIP", { V: v }),
           test: (s) => s.maxFriendRel >= v,
         })),
     },
@@ -249,8 +249,8 @@ que el usuario diga "es mio" no cuenta.
       n: 3,
       make: () =>
         [80, 90, 100].map((v) => ({
-          name: `Family Bond ${v}`,
-          desc: `Get a family member's relationship to ${v} or higher.`,
+          name: L("TROPHIES_410_FAMILY_BOND", { V: v }),
+          desc: L("TROPHIES_410_GET_A_FAMILY_MEMBER_S", { V: v }),
           test: (s) => s.maxFamRel >= v,
         })),
     },
@@ -258,8 +258,8 @@ que el usuario diga "es mio" no cuenta.
       n: 8,
       make: () =>
         range(1, 8).map((n) => ({
-          name: `Pet Parent ${n}`,
-          desc: `Have ${n} pet${n === 1 ? "" : "s"}.`,
+          name: L("TROPHIES_410_PET_PARENT", { N: n }),
+          desc: L("TROPHIES_410_HAVE_PET", { N: n, VALUE: n === 1 ? "" : "s" }),
           test: (s) => s.pets >= n,
         })),
     },
@@ -267,8 +267,8 @@ que el usuario diga "es mio" no cuenta.
       n: 10,
       make: () =>
         range(1, 10).map((n) => ({
-          name: `Entrepreneur ${n}`,
-          desc: `Run ${n} business${n === 1 ? "" : "es"} at once.`,
+          name: FL_I18N.L("TROPHIES_410_ENTREPRENEUR", { N: n }),
+          desc: L("TROPHIES_410_RUN_BUSINESS_AT_ONCE", { N: n, VALUE: n === 1 ? "" : "es" }),
           test: (s) => s.biz >= n,
         })),
     },
@@ -276,8 +276,8 @@ que el usuario diga "es mio" no cuenta.
       n: 10,
       make: () =>
         range(1, 10).map((n) => ({
-          name: `Property Owner ${n}`,
-          desc: `Own ${n} propert${n === 1 ? "y" : "ies"}.`,
+          name: L("TROPHIES_410_PROPERTY_OWNER", { N: n }),
+          desc: L("TROPHIES_410_OWN_PROPERT", { N: n, VALUE: n === 1 ? "y" : "ies" }),
           test: (s) => s.props >= n,
         })),
     },
@@ -285,8 +285,8 @@ que el usuario diga "es mio" no cuenta.
       n: 8,
       make: () =>
         range(1, 8).map((n) => ({
-          name: `Parent ${n}`,
-          desc: `Have ${n} child${n === 1 ? "" : "ren"}.`,
+          name: FL_I18N.L("TROPHIES_410_PARENT", { N: n }),
+          desc: L("TROPHIES_410_HAVE_CHILD", { N: n, VALUE: n === 1 ? "" : "ren" }),
           test: (s) => s.babies >= n,
         })),
     },
@@ -294,8 +294,8 @@ que el usuario diga "es mio" no cuenta.
       n: 8,
       make: () =>
         range(1, 8).map((n) => ({
-          name: `Heartbreaker ${n}`,
-          desc: `Have ${n} lover${n === 1 ? "" : "s"} at once.`,
+          name: FL_I18N.L("TROPHIES_410_HEARTBREAKER", { N: n }),
+          desc: L("TROPHIES_410_HAVE_LOVER_AT_ONCE", { N: n, VALUE: n === 1 ? "" : "s" }),
           test: (s) => s.lovers >= n,
         })),
     },
@@ -303,8 +303,8 @@ que el usuario diga "es mio" no cuenta.
       n: 10,
       make: () =>
         range(1, 10).map((n) => ({
-          name: `Decorated ${n}`,
-          desc: `Collect ${n} medal${n === 1 ? "" : "s"}.`,
+          name: FL_I18N.L("TROPHIES_410_DECORATED", { N: n }),
+          desc: L("TROPHIES_410_COLLECT_MEDAL", { N: n, VALUE: n === 1 ? "" : "s" }),
           test: (s) => s.medals >= n,
         })),
     },
@@ -312,8 +312,8 @@ que el usuario diga "es mio" no cuenta.
       n: 10,
       make: () =>
         range(1, 10).map((n) => ({
-          name: `Tally ${n}`,
-          desc: `Reach a kill count of ${n}.`,
+          name: FL_I18N.L("TROPHIES_410_TALLY", { N: n }),
+          desc: L("TROPHIES_410_REACH_A_KILL_COUNT_OF", { N: n }),
           test: (s) => s.kills >= n,
         })),
     },
@@ -326,8 +326,8 @@ que el usuario diga "es mio" no cuenta.
       n: 12,
       make: () =>
         range(1, 12).map((n) => ({
-          name: `Zoo Regular ${n}`,
-          desc: `Go on ${n} Zoo Trip${n === 1 ? "" : "s"} in one life.`,
+          name: L("TROPHIES_410_ZOO_REGULAR", { N: n }),
+          desc: L("TROPHIES_410_GO_ON_ZOO_TRIP_IN", { N: n, VALUE: n === 1 ? "" : "s" }),
           test: (s) => s.zooVisits >= n,
         })),
     },
@@ -335,8 +335,8 @@ que el usuario diga "es mio" no cuenta.
       n: 15,
       make: () =>
         range(1, 15).map((n) => ({
-          name: `Zoo Stories ${n}`,
-          desc: `See ${n} different Zoo Trip events.`,
+          name: L("TROPHIES_410_ZOO_STORIES", { N: n }),
+          desc: L("TROPHIES_410_SEE_DIFFERENT_ZOO_TRIP_EVENTS", { N: n }),
           test: (s) => s.zooSeen >= n,
         })),
     },
@@ -344,8 +344,8 @@ que el usuario diga "es mio" no cuenta.
       n: 20,
       make: () =>
         range(1, 20).map((n) => ({
-          name: `Clocked In ${n}`,
-          desc: `Have a job for ${yrs(n)} in total.`,
+          name: L("TROPHIES_410_CLOCKED_IN", { N: n }),
+          desc: L("TROPHIES_410_HAVE_A_JOB_FOR_IN", { YRS: yrs(n) }),
           test: (s) => s.yearsJob >= n,
         })),
     },
@@ -353,8 +353,8 @@ que el usuario diga "es mio" no cuenta.
       n: 5,
       make: () =>
         range(1, 5).map((n) => ({
-          name: `Time Served ${n}`,
-          desc: `Spend ${yrs(n)} in prison in total.`,
+          name: L("TROPHIES_410_TIME_SERVED", { N: n }),
+          desc: L("TROPHIES_410_SPEND_IN_PRISON_IN_TOTAL", { YRS: yrs(n) }),
           test: (s) => s.yearsPrison >= n,
         })),
     },
@@ -362,8 +362,8 @@ que el usuario diga "es mio" no cuenta.
       n: 20,
       make: () =>
         range(1, 20).map((n) => ({
-          name: `Millionaire for ${yrs(n)}`,
-          desc: `Hold at least $1M for ${yrs(n)} in total.`,
+          name: L("TROPHIES_410_MILLIONAIRE_FOR", { YRS: yrs(n) }),
+          desc: L("TROPHIES_410_HOLD_AT_LEAST_1M_FOR", { YRS: yrs(n) }),
           test: (s) => s.yearsRich >= n,
         })),
     },
@@ -371,8 +371,8 @@ que el usuario diga "es mio" no cuenta.
       n: 15,
       make: () =>
         range(1, 15).map((n) => ({
-          name: `Peak Joy ${n}`,
-          desc: `Spend ${yrs(n)} with Happiness at 90 or higher.`,
+          name: L("TROPHIES_410_PEAK_JOY", { N: n }),
+          desc: L("TROPHIES_410_SPEND_WITH_HAPPINESS_AT_90", { YRS: yrs(n) }),
           test: (s) => s.yearsHappy >= n,
         })),
     },
@@ -380,8 +380,8 @@ que el usuario diga "es mio" no cuenta.
       n: 10,
       make: () =>
         EARN.map((v) => ({
-          name: `Earned ${fmt(v)}`,
-          desc: `Earn ${fmt(v)} across all your lives.`,
+          name: FL_I18N.L("TROPHIES_410_EARNED", { FMT: fmt(v) }),
+          desc: L("TROPHIES_410_EARN_ACROSS_ALL_YOUR_LIVES", { FMT: fmt(v) }),
           test: (s) => s.earned >= v,
         })),
     },
@@ -389,8 +389,8 @@ que el usuario diga "es mio" no cuenta.
       n: 28,
       make: () =>
         range(1, 28).map((n) => ({
-          name: `Lives Lived ${n}`,
-          desc: `Start ${n} lives.`,
+          name: L("TROPHIES_410_LIVES_LIVED", { N: n }),
+          desc: L("TROPHIES_410_START_LIVES", { N: n }),
           test: (s) => s.lives >= n,
         })),
     },
@@ -398,8 +398,8 @@ que el usuario diga "es mio" no cuenta.
       n: 10,
       make: () =>
         LIVED.map((v) => ({
-          name: `Lived ${v} Years`,
-          desc: `Live ${v} years across all your lives.`,
+          name: L("TROPHIES_410_LIVED_YEARS", { V: v }),
+          desc: L("TROPHIES_410_LIVE_YEARS_ACROSS_ALL_YOUR", { V: v }),
           test: (s) => s.yearsLived >= v,
         })),
     },
@@ -407,8 +407,8 @@ que el usuario diga "es mio" no cuenta.
       n: 7,
       make: () =>
         [30, 40, 50, 60, 70, 80, 90].map((v) => ({
-          name: `Balanced ${v}`,
-          desc: `Have all four stats at ${v} or higher.`,
+          name: FL_I18N.L("TROPHIES_410_BALANCED", { V: v }),
+          desc: L("TROPHIES_410_HAVE_ALL_FOUR_STATS_AT", { V: v }),
           test: (s) => s.age >= 18 && s.minStat >= v,
         })),
     },
@@ -422,7 +422,7 @@ que el usuario diga "es mio" no cuenta.
     if (items.length !== f.n) throw new Error(`[trophies-410] family size ${items.length} != ${f.n}`);
     for (const it of items) {
       const id = "t410-" + it.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-      if (seen.has(it.name)) throw new Error("[trophies-410] duplicate " + it.name);
+      if (seen.has(it.name)) throw new Error(FL_I18N.L("TROPHIES_410_TROPHIES_410_DUPLICATE") + it.name);
       seen.add(it.name);
       TROPHIES.push({ id, name: it.name, desc: it.desc, test: it.test });
     }
@@ -472,15 +472,15 @@ que el usuario diga "es mio" no cuenta.
       sList.insertAdjacentHTML("beforeend", TROPHIES.slice(shown, next).map(rowOf).join(""));
       shown = next;
       if (shown < TROPHIES.length) {
-        sList.insertAdjacentHTML("beforeend", '<button type="button" class="fl-more" style="display:block;margin:12px auto;padding:10px 18px;border:none;border-radius:10px;background:var(--blue);color:#fff;font-weight:800">Load more (' + (TROPHIES.length - shown) + " left)</button>");
+        sList.insertAdjacentHTML("beforeend", `<button type="button" class="fl-more" style="display:block;margin:12px auto;padding:10px 18px;border:none;border-radius:10px;background:var(--blue);color:#fff;font-weight:800">${FL_I18N.L("TROPHIES_410_LOAD_MORE")}` + (TROPHIES.length - shown) + " left)</button>");
         sList.querySelector(".fl-more").onclick = showMore;
       }
     };
-    sTitle.textContent = "ACHIEVEMENTS";
+    sTitle.textContent = FL_I18N.L("TROPHIES_410_ACHIEVEMENTS");
     if (typeof sSub !== "undefined" && sSub && sSub.style) sSub.style.display = "none";
     sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;";
     sBack.onclick = () => (typeof openMainMenu === "function" ? openMainMenu() : screen.classList.remove("open"));
-    sList.innerHTML = `<div class="sec">${done} / ${TOTAL} unlocked</div>`;
+    sList.innerHTML = `<div class="sec">${FL_I18N.L("TROPHIES_410_UNLOCKED", { DONE: done, TOTAL: TOTAL })}</div>`;
     showMore();
     sList.scrollTop = 0;
     screen.classList.add("open");

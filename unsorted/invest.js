@@ -73,38 +73,38 @@
       advUpCap: 0.25,
     },
     n = [
-      ["bonds", "Bonds", "bonds", "Market Health", "BOND MARKET"],
-      ["crypto", "Crypto", "crypto", "Invest in cryptocurrency", "CRYPTOCURRENCIES"],
-      ["funds", "Funds", "funds", "Shop for attractive funds", "FUNDS"],
-      ["penny", "Penny Stocks", "penny-stocks", "Invest in local companies", "PENNY STOCKS"],
-      ["stocks", "Stocks", "stocks", "Market Health", "STOCKS"],
+      ["bonds", FL_I18N.L("INVEST_BONDS"), "bonds", FL_I18N.L("INVEST_MARKET_HEALTH"), FL_I18N.L("INVEST_BOND_MARKET")],
+      ["crypto", FL_I18N.L("SPEND_EVENTS_CRYPTO"), "crypto", FL_I18N.L("INVEST_INVEST_IN_CRYPTOCURRENCY"), FL_I18N.L("INVEST_CRYPTOCURRENCIES")],
+      ["funds", FL_I18N.L("INVEST_FUNDS"), "funds", FL_I18N.L("INVEST_SHOP_FOR_ATTRACTIVE_FUNDS"), FL_I18N.L("INVEST_FUNDS_2")],
+      ["penny", FL_I18N.L("INVEST_PENNY_STOCKS"), "penny-stocks", FL_I18N.L("INVEST_INVEST_IN_LOCAL_COMPANIES"), FL_I18N.L("INVEST_PENNY_STOCKS_2")],
+      ["stocks", FL_I18N.L("TIMBER_METALS_STOCKS"), "stocks", FL_I18N.L("INVEST_MARKET_HEALTH"), FL_I18N.L("INVEST_STOCKS")],
     ],
     a = Object.fromEntries(n.map(([e, t]) => [e, t])),
     o = Object.fromEntries(n.map((e) => [e[0], e[4]])),
-    s = { stocks: "Stock", penny: "Company", crypto: "Cryptocurrency", funds: "Fund" },
+    s = { stocks: FL_I18N.L("INVEST_STOCK"), penny: FL_I18N.L("SOCIAL_ACCOUNTS_COMPANY"), crypto: FL_I18N.L("INVEST_CRYPTOCURRENCY"), funds: FL_I18N.L("INVEST_FUND") },
     i = {
-      stocks: "Moderate: moves with the market and its sector",
-      penny: "Very high: small local companies can go bust",
-      crypto: "Extreme: booms, crashes and coins that fail outright",
-      funds: "Lower: spread across many companies",
-      bonds: "Low to high, depending on the issuer",
+      stocks: FL_I18N.L("INVEST_MODERATE_MOVES_WITH_THE_MARKET"),
+      penny: FL_I18N.L("INVEST_VERY_HIGH_SMALL_LOCAL_COMPANIES"),
+      crypto: FL_I18N.L("INVEST_EXTREME_BOOMS_CRASHES_AND_COINS"),
+      funds: FL_I18N.L("INVEST_LOWER_SPREAD_ACROSS_MANY_COMPANIES"),
+      bonds: FL_I18N.L("INVEST_LOW_TO_HIGH_DEPENDING_ON"),
     },
     r = {
-      RNG: ["BTC", "Bitcoin"],
-      TETA: ["ETH", "Ethereum"],
-      BALZ: ["SOL", "Solana"],
-      HUMP: ["LTC", "Litecoin"],
-      STFU: ["DOGE", "Dogecoin"],
+      RNG: ["BTC", FL_I18N.L("BANKING_AND_BITCOIN")],
+      TETA: ["ETH", FL_I18N.L("BANKING_AND_ETHEREUM")],
+      BALZ: ["SOL", FL_I18N.L("BANKING_AND_SOLANA")],
+      HUMP: ["LTC", FL_I18N.L("INVEST_LITECOIN")],
+      STFU: [FL_I18N.L("INVEST_DOGE"), FL_I18N.L("BANKING_AND_DOGECOIN")],
       BRUH: ["XRP", "XRP"],
-      TOKE: ["ADA", "Cardano"],
+      TOKE: ["ADA", FL_I18N.L("INVEST_CARDANO")],
       ZERO: ["BNB", "BNB"],
-      BBD: ["DOT", "Polkadot"],
-      BTCH: ["AVAX", "Avalanche"],
-      BUM: ["TRX", "Tron"],
-      BUSN: ["LINK", "Chainlink"],
-      BUST: ["XLM", "Stellar"],
-      CAKE: ["SHIB", "Shiba Inu"],
-      DANK: ["PEPE", "Pepe"],
+      BBD: ["DOT", FL_I18N.L("INVEST_POLKADOT")],
+      BTCH: [FL_I18N.L("INVEST_AVAX"), FL_I18N.L("INVEST_AVALANCHE")],
+      BUM: ["TRX", FL_I18N.L("INVEST_TRON")],
+      BUSN: [FL_I18N.L("INVEST_LINK"), FL_I18N.L("INVEST_CHAINLINK")],
+      BUST: ["XLM", FL_I18N.L("INVEST_STELLAR")],
+      CAKE: [FL_I18N.L("INVEST_SHIB"), FL_I18N.L("PETS_SHIBA_INU")],
+      DANK: [FL_I18N.L("INVEST_PEPE"), FL_I18N.L("INVEST_PEPE_2")],
     },
     c = () => {
       const e = document.querySelector(".phone");
@@ -155,35 +155,35 @@
     f = (e) => (e > 1 ? "mania" : e > 0.25 ? "rally" : e < -0.4 ? "crash" : "normal"),
     y = (e, t) => (Array.isArray(e) ? (e.filter((e) => e[0] <= t).pop() || e[0])[1] : e),
     v = {
-      BRKN: ["F", "Ford Motor", "ford"],
+      BRKN: ["F", FL_I18N.L("INVEST_FORD_MOTOR"), "ford"],
       FIZZ: ["KO", "Coca-Cola", "cocacola"],
-      GLDR: ["DAL", "Delta Air Lines", "delta"],
+      GLDR: ["DAL", FL_I18N.L("INVEST_DELTA_AIR_LINES"), "delta"],
       HMBR: ["MCD", "McDonald's", "mcdonalds"],
       MEGA: [
         "WMT",
         [
           [0, "Wal-Mart"],
-          [2008, "Walmart"],
+          [2008, FL_I18N.L("INVEST_WALMART")],
         ],
         "walmart",
       ],
-      NOVA: ["PFE", "Pfizer", "pfizer"],
+      NOVA: ["PFE", FL_I18N.L("INVEST_PFIZER"), "pfizer"],
       PXL: ["IBM", "IBM", "ibm"],
-      QNTM: ["INTC", "Intel", "intel"],
+      QNTM: [FL_I18N.L("INVEST_INTC"), FL_I18N.L("INVEST_INTEL"), "intel"],
       SOLR: [
         [
           [0, "XON"],
           [1999, "XOM"],
         ],
         [
-          [0, "Exxon"],
+          [0, FL_I18N.L("INVEST_EXXON")],
           [1999, "ExxonMobil"],
         ],
         "exxon",
       ],
-      TRND: ["NKE", "Nike", "nike"],
-      VAPR: ["DIS", "Disney", "disney"],
-      ZOOM: ["CMCSA", "Comcast", "comcast"],
+      TRND: ["NKE", FL_I18N.L("INVEST_NIKE"), "nike"],
+      VAPR: ["DIS", FL_I18N.L("INVEST_DISNEY"), "disney"],
+      ZOOM: [FL_I18N.L("INVEST_CMCSA"), FL_I18N.L("INVEST_COMCAST"), "comcast"],
     },
     g = {
       delta: [2007],
@@ -212,18 +212,18 @@
     },
     $ = [
       ...[
-        ["BRKN", "Brokenhurst Motors"],
-        ["FIZZ", "Fizzco Beverages"],
-        ["GLDR", "Glider Airlines"],
-        ["HMBR", "Hamburger Planet"],
-        ["MEGA", "MegaMart"],
-        ["NOVA", "Nova Biotech"],
-        ["PXL", "Pixelworks Software"],
-        ["QNTM", "Quantum Chips"],
-        ["SOLR", "Solaris Energy"],
-        ["TRND", "Trendy Apparel"],
-        ["VAPR", "Vaporwave Media"],
-        ["ZOOM", "Zoomer Social"],
+        [FL_I18N.L("INVEST_BRKN"), FL_I18N.L("INVEST_BROKENHURST_MOTORS")],
+        [FL_I18N.L("INVEST_FIZZ"), FL_I18N.L("INVEST_FIZZCO_BEVERAGES")],
+        [FL_I18N.L("INVEST_GLDR"), FL_I18N.L("INVEST_GLIDER_AIRLINES")],
+        [FL_I18N.L("INVEST_HMBR"), FL_I18N.L("INVEST_HAMBURGER_PLANET")],
+        [FL_I18N.L("INVEST_MEGA"), "MegaMart"],
+        [FL_I18N.L("INVEST_NOVA"), FL_I18N.L("INVEST_NOVA_BIOTECH")],
+        ["PXL", FL_I18N.L("INVEST_PIXELWORKS_SOFTWARE")],
+        [FL_I18N.L("INVEST_QNTM"), FL_I18N.L("INVEST_QUANTUM_CHIPS")],
+        [FL_I18N.L("INVEST_SOLR"), FL_I18N.L("INVEST_SOLARIS_ENERGY")],
+        [FL_I18N.L("INVEST_TRND"), FL_I18N.L("INVEST_TRENDY_APPAREL")],
+        [FL_I18N.L("INVEST_VAPR"), FL_I18N.L("INVEST_VAPORWAVE_MEDIA")],
+        [FL_I18N.L("INVEST_ZOOM"), FL_I18N.L("INVEST_ZOOMER_SOCIAL")],
       ].map(([e, t]) => ({
         id: e,
         get name() {
@@ -244,40 +244,40 @@
       ...[
         [
           1980,
-          "AAPL",
+          FL_I18N.L("INVEST_AAPL"),
           [
-            [0, "Apple Computer"],
-            [2007, "Apple"],
+            [0, FL_I18N.L("INVEST_APPLE_COMPUTER")],
+            [2007, FL_I18N.L("EMAIL_POOL_APPLE")],
           ],
           "apple",
         ],
-        [1980, "BA", "Boeing", "old-boeing"], /* [mod] 30th real stock */
-        [1981, "HD", "The Home Depot", "homedepot"],
-        [1985, "COST", "Costco", "costco"],
-        [1986, "MSFT", "Microsoft", "microsoft"],
-        [1986, "ORCL", "Oracle", "oracle"],
-        [1990, "CSCO", "Cisco Systems", "cisco"],
-        [1997, "AMZN", "Amazon", "amazon"],
-        [1999, "NVDA", "Nvidia", "nvidia"],
-        [2002, "NFLX", "Netflix", "netflix"],
+        [1980, "BA", FL_I18N.L("INVEST_BOEING"), "old-boeing"], /* [mod] 30th real stock */
+        [1981, "HD", FL_I18N.L("INVEST_THE_HOME_DEPOT"), "homedepot"],
+        [1985, FL_I18N.L("INVEST_COST"), FL_I18N.L("INVEST_COSTCO"), "costco"],
+        [1986, FL_I18N.L("INVEST_MSFT"), FL_I18N.L("WEB_AND_MICROSOFT"), "microsoft"],
+        [1986, FL_I18N.L("INVEST_ORCL"), FL_I18N.L("INVEST_ORACLE"), "oracle"],
+        [1990, FL_I18N.L("INVEST_CSCO"), FL_I18N.L("INVEST_CISCO_SYSTEMS"), "cisco"],
+        [1997, FL_I18N.L("INVEST_AMZN"), FL_I18N.L("EMAIL_POOL_AMAZON"), "amazon"],
+        [1999, FL_I18N.L("INVEST_NVDA"), FL_I18N.L("INVEST_NVIDIA"), "nvidia"],
+        [2002, FL_I18N.L("INVEST_NFLX"), FL_I18N.L("EMAIL_POOL_NETFLIX"), "netflix"],
         [
           2004,
           [
-            [0, "GOOG"],
-            [2015, "GOOGL"],
+            [0, FL_I18N.L("INVEST_GOOG")],
+            [2015, FL_I18N.L("INVEST_GOOGL")],
           ],
           [
-            [0, "Google"],
-            [2015, "Alphabet"],
+            [0, FL_I18N.L("EMAIL_POOL_GOOGLE")],
+            [2015, FL_I18N.L("INVEST_ALPHABET")],
           ],
           "google",
         ],
         [
           2010,
-          "TSLA",
+          FL_I18N.L("INVEST_TSLA"),
           [
-            [0, "Tesla Motors"],
-            [2017, "Tesla"],
+            [0, FL_I18N.L("INVEST_TESLA_MOTORS")],
+            [2017, FL_I18N.L("CARS_TESLA")],
           ],
           "tesla",
         ],
@@ -285,19 +285,19 @@
           2012,
           [
             [0, "FB"],
-            [2022, "META"],
+            [2022, FL_I18N.L("INVEST_META")],
           ],
           [
-            [0, "Facebook"],
-            [2021, "Meta Platforms"],
+            [0, FL_I18N.L("EMAIL_POOL_FACEBOOK")],
+            [2021, FL_I18N.L("INVEST_META_PLATFORMS")],
           ],
           "facebook",
         ],
-        [2018, "SPOT", "Spotify", "spotify"],
-        [2019, "UBER", "Uber", "uber"],
-        [2019, "ZM", "Zoom Video", "zoom"],
-        [2020, "ABNB", "Airbnb", "airbnb"],
-        [2021, "RBLX", "Roblox", "roblox"],
+        [2018, FL_I18N.L("INVEST_SPOT"), FL_I18N.L("EMAIL_POOL_SPOTIFY"), "spotify"],
+        [2019, FL_I18N.L("INVEST_UBER"), FL_I18N.L("EMAIL_POOL_UBER"), "uber"],
+        [2019, "ZM", FL_I18N.L("INVEST_ZOOM_VIDEO"), "zoom"],
+        [2020, FL_I18N.L("INVEST_ABNB"), FL_I18N.L("INVEST_AIRBNB"), "airbnb"],
+        [2021, FL_I18N.L("INVEST_RBLX"), FL_I18N.L("EMAIL_POOL_ROBLOX"), "roblox"],
       ].map(([e, t, n, a]) => ({
         id: "SX" + a,
         ipo: e,
@@ -319,16 +319,16 @@
         base: [10, 420],
       })),
       ...[
-        "Bob's Bait & Tackle",
-        "Sunrise Laundromat",
-        "Main Street Pizza",
-        "Lucky Lotto Kiosk",
-        "Glow Tan Salon",
-        "Corner Comics",
-        "Tiny Tots Daycare",
-        "Hilltop Car Wash",
-        "Swamp Gas Energy",
-        "Mom & Pop Hardware",
+        FL_I18N.L("INVEST_BOB_S_BAIT_TACKLE"),
+        FL_I18N.L("INVEST_SUNRISE_LAUNDROMAT"),
+        FL_I18N.L("INVEST_MAIN_STREET_PIZZA"),
+        FL_I18N.L("INVEST_LUCKY_LOTTO_KIOSK"),
+        FL_I18N.L("INVEST_GLOW_TAN_SALON"),
+        FL_I18N.L("INVEST_CORNER_COMICS"),
+        FL_I18N.L("INVEST_TINY_TOTS_DAYCARE"),
+        FL_I18N.L("INVEST_HILLTOP_CAR_WASH"),
+        FL_I18N.L("INVEST_SWAMP_GAS_ENERGY"),
+        FL_I18N.L("INVEST_MOM_POP_HARDWARE"),
       ].map((e, t) => ({
         id: "P" + t,
         name: e,
@@ -342,15 +342,15 @@
         moon: 0.05,
       })),
       ...[
-        [1980, 2023, "RAD", "Rite Aid", "riteaid"],
+        [1980, 2023, "RAD", FL_I18N.L("INVEST_RITE_AID"), "riteaid"],
         [
           1980,
           0,
           [
             [0, "EK"],
-            [2013, "KODK"],
+            [2013, FL_I18N.L("INVEST_KODK")],
           ],
-          "Eastman Kodak",
+          FL_I18N.L("INVEST_EASTMAN_KODAK"),
           "kodak",
         ],
         [
@@ -358,11 +358,11 @@
           2018,
           [
             [0, "S"],
-            [2005, "SHLD"],
+            [2005, FL_I18N.L("INVEST_SHLD")],
           ],
           [
-            [0, "Sears, Roebuck"],
-            [2005, "Sears Holdings"],
+            [0, FL_I18N.L("INVEST_SEARS_ROEBUCK")],
+            [2005, FL_I18N.L("INVEST_SEARS_HOLDINGS")],
           ],
           "sears",
         ],
@@ -374,50 +374,50 @@
             [2e3, "RSH"],
           ],
           [
-            [0, "Tandy"],
+            [0, FL_I18N.L("INVEST_TANDY")],
             [2e3, "RadioShack"],
           ],
           "radioshack",
         ],
-        [1980, 2020, "PIR", "Pier 1 Imports", "pier1"],
-        [1980, 2005, "TOY", 'Toys "R" Us', "toysrus"],
-        [1994, 0, "NOK", "Nokia", "nokia"],
+        [1980, 2020, "PIR", FL_I18N.L("INVEST_PIER_1_IMPORTS"), "pier1"],
+        [1980, 2005, "TOY", FL_I18N.L("INVEST_TOYS_R_US"), "toysrus"],
+        [1994, 0, "NOK", FL_I18N.L("INVEST_NOKIA"), "nokia"],
         [
           1999,
           0,
           [
-            [0, "RIMM"],
+            [0, FL_I18N.L("INVEST_RIMM")],
             [2013, "BB"],
           ],
           [
-            [0, "Research In Motion"],
+            [0, FL_I18N.L("INVEST_RESEARCH_IN_MOTION")],
             [2013, "BlackBerry"],
           ],
           "blackberry",
         ],
-        [1999, 0, "PLUG", "Plug Power", "plugpower"],
-        [1999, 2010, "BBI", "Blockbuster", "blockbuster"],
+        [1999, 0, FL_I18N.L("INVEST_PLUG"), FL_I18N.L("INVEST_PLUG_POWER"), "plugpower"],
+        [1999, 2010, "BBI", FL_I18N.L("EMAIL_POOL_BLOCKBUSTER"), "blockbuster"],
         [2002, 0, "GME", "GameStop", "gamestop"],
-        [2008, 0, "SIRI", "Sirius XM", "siriusxm"],
-        [2013, 0, "AMC", "AMC Entertainment", "amc"],
-        [2017, 2023, "APRN", "Blue Apron", "blueapron"],
-        [2020, 2025, "NKLA", "Nikola", "nikola"],
+        [2008, 0, FL_I18N.L("INVEST_SIRI"), FL_I18N.L("INVEST_SIRIUS_XM"), "siriusxm"],
+        [2013, 0, "AMC", FL_I18N.L("INVEST_AMC_ENTERTAINMENT"), "amc"],
+        [2017, 2023, FL_I18N.L("INVEST_APRN"), FL_I18N.L("INVEST_BLUE_APRON"), "blueapron"],
+        [2020, 2025, FL_I18N.L("INVEST_NKLA"), FL_I18N.L("INVEST_NIKOLA"), "nikola"],
         /* [mod] 15 more real penny stocks (30 total): fallen giants and famous busts. old-* art comes from the old-era set. */
-        [1980, 2001, "PRD", "Polaroid", "old-polaroid"],
-        [1980, 2003, "BS", "Bethlehem Steel", "old-bethlehem"],
-        [1980, 2001, "LTV", "LTV Corp", "old-ltv"],
-        [1980, 1999, "ZE", "Zenith Electronics", "old-zenith"],
-        [1995, 1999, "NSCP", "Netscape", "old-netscape"],
-        [1980, 0, "XRX", "Xerox", "old-xerox"],
-        [1980, 2020, "AVP", "Avon Products", "old-avon"],
-        [1985, 2001, "ENE", "Enron", "stock-general-pink"],
-        [1989, 2002, "WCOM", "WorldCom", "stock-general-pink"],
-        [1994, 2008, "LEH", "Lehman Brothers", "stock-general-pink"],
-        [1980, 2009, "CC", "Circuit City", "stock-general-pink"],
-        [1995, 2011, "BGP", "Borders Group", "stock-general-pink"],
-        [1999, 2000, "IPET", "Pets.com", "stock-general-pink"],
-        [1999, 2001, "WBVN", "Webvan", "stock-general-pink"],
-        [1992, 2023, "BBBY", "Bed Bath & Beyond", "stock-general-pink"],
+        [1980, 2001, "PRD", FL_I18N.L("INVEST_POLAROID"), "old-polaroid"],
+        [1980, 2003, "BS", FL_I18N.L("INVEST_BETHLEHEM_STEEL"), "old-bethlehem"],
+        [1980, 2001, "LTV", FL_I18N.L("INVEST_LTV_CORP"), "old-ltv"],
+        [1980, 1999, "ZE", FL_I18N.L("INVEST_ZENITH_ELECTRONICS"), "old-zenith"],
+        [1995, 1999, FL_I18N.L("INVEST_NSCP"), FL_I18N.L("EMAIL_POOL_NETSCAPE"), "old-netscape"],
+        [1980, 0, "XRX", FL_I18N.L("INVEST_XEROX"), "old-xerox"],
+        [1980, 2020, "AVP", FL_I18N.L("INVEST_AVON_PRODUCTS"), "old-avon"],
+        [1985, 2001, "ENE", FL_I18N.L("INVEST_ENRON"), "stock-general-pink"],
+        [1989, 2002, FL_I18N.L("INVEST_WCOM"), "WorldCom", "stock-general-pink"],
+        [1994, 2008, "LEH", FL_I18N.L("INVEST_LEHMAN_BROTHERS"), "stock-general-pink"],
+        [1980, 2009, "CC", FL_I18N.L("INVEST_CIRCUIT_CITY"), "stock-general-pink"],
+        [1995, 2011, "BGP", FL_I18N.L("INVEST_BORDERS_GROUP"), "stock-general-pink"],
+        [1999, 2000, FL_I18N.L("INVEST_IPET"), "Pets.com", "stock-general-pink"],
+        [1999, 2001, FL_I18N.L("INVEST_WBVN"), FL_I18N.L("INVEST_WEBVAN"), "stock-general-pink"],
+        [1992, 2023, FL_I18N.L("INVEST_BBBY"), FL_I18N.L("INVEST_BED_BATH_BEYOND"), "stock-general-pink"],
       ].map(([e, t, n, a, o]) => ({
         id: "PX" + o,
         ipo: e,
@@ -443,7 +443,7 @@
       })),
       /* [mod] real coins only: the made-up parody coins are gone. The ids (CRNG, CTETA...) stay so old saves and
          the username market keep working. */
-      ...["RNG", "TETA", "BALZ", "HUMP", "STFU", "BRUH", "TOKE", "ZERO", "BBD", "BTCH", "BUM", "BUSN", "BUST", "CAKE", "DANK"].map((e) => ({
+      ...["RNG", FL_I18N.L("INVEST_TETA"), FL_I18N.L("INVEST_BALZ"), FL_I18N.L("INVEST_HUMP"), FL_I18N.L("INVEST_STFU"), FL_I18N.L("INVEST_BRUH"), FL_I18N.L("INVEST_TOKE"), FL_I18N.L("INVEST_ZERO"), "BBD", FL_I18N.L("INVEST_BTCH"), "BUM", FL_I18N.L("INVEST_BUSN"), FL_I18N.L("INVEST_BUST"), FL_I18N.L("INVEST_CAKE"), FL_I18N.L("INVEST_DANK")].map((e) => ({
         id: "C" + e,
         name: r[e][1],
         tick: r[e][0],
@@ -455,21 +455,21 @@
         base: [5e-4, 900],
       })),
       ...[
-        ["TON", "Toncoin"],
-        ["SUI", "Sui"],
-        ["BCH", "Bitcoin Cash"],
-        ["HBAR", "Hedera"],
-        ["NEAR", "NEAR Protocol"],
-        ["APT", "Aptos"],
-        ["UNI", "Uniswap"],
-        ["ATOM", "Cosmos"],
-        ["XMR", "Monero"],
-        ["ETC", "Ethereum Classic"],
-        ["POL", "Polygon"],
-        ["ARB", "Arbitrum"],
-        ["BONK", "Bonk"],
+        ["TON", FL_I18N.L("INVEST_TONCOIN")],
+        ["SUI", FL_I18N.L("INVEST_SUI")],
+        ["BCH", FL_I18N.L("INVEST_BITCOIN_CASH")],
+        [FL_I18N.L("INVEST_HBAR"), FL_I18N.L("INVEST_HEDERA")],
+        [FL_I18N.L("INVEST_NEAR"), FL_I18N.L("INVEST_NEAR_PROTOCOL")],
+        ["APT", FL_I18N.L("INVEST_APTOS")],
+        ["UNI", FL_I18N.L("INVEST_UNISWAP")],
+        [FL_I18N.L("INVEST_ATOM"), FL_I18N.L("INVEST_COSMOS")],
+        ["XMR", FL_I18N.L("INVEST_MONERO")],
+        ["ETC", FL_I18N.L("INVEST_ETHEREUM_CLASSIC")],
+        ["POL", FL_I18N.L("INVEST_POLYGON")],
+        ["ARB", FL_I18N.L("INVEST_ARBITRUM")],
+        [FL_I18N.L("INVEST_BONK"), FL_I18N.L("INVEST_BONK_2")],
         ["WIF", "dogwifhat"],
-        ["PENGU", "Pudgy Penguins", "pngu"],
+        [FL_I18N.L("INVEST_PENGU"), FL_I18N.L("INVEST_PUDGY_PENGUINS"), "pngu"],
       ].map(([e, t, i]) => ({
         id: "CX" + e,
         name: t,
@@ -483,36 +483,36 @@
       })),
       /* [mod] 30 real funds. The first 14 keep their old ids (saves). ipo = inception year; real = shown in every mode. */
       ...[
-        ["index", "Vanguard 500 Index (VFIAX)", "stock", 0.9, 1976, "index"],
-        ["total-stock", "Vanguard Total Stock Market (VTSAX)", "stock", 1, 1992, "total-stock"],
-        ["total-international", "Vanguard Total International (VTIAX)", "stock", 0.8, 1996, "total-international"],
-        ["emerging-market", "Vanguard Emerging Markets (VEMAX)", "stock", 1.3, 1994, "emerging-market"],
-        ["managed", "Fidelity Contrafund (FCNTX)", "stock", 1.1, 1967, "managed"],
-        ["total-bond", "Vanguard Total Bond Market (VBTLX)", "bond", 1, 1986, "total-bond"],
-        ["sector-technology", "Technology Select Sector SPDR (XLK)", "stock", 1.4, 1998, "sector-technology"],
-        ["sector-healthcare", "Health Care Select Sector SPDR (XLV)", "stock", 0.8, 1998, "sector-healthcare"],
-        ["sector-energy", "Energy Select Sector SPDR (XLE)", "stock", 1.2, 1998, "sector-energy"],
-        ["sector-financials", "Financial Select Sector SPDR (XLF)", "stock", 1.1, 1998, "sector-financials"],
-        ["sector-consumer", "Consumer Staples Select Sector SPDR (XLP)", "stock", 0.9, 1998, "sector-consumer"],
-        ["sector-industrials", "Industrial Select Sector SPDR (XLI)", "stock", 1, 1998, "sector-industrials"],
-        ["sector-materials", "Materials Select Sector SPDR (XLB)", "stock", 1.1, 1998, "sector-materials"],
-        ["sector-communication", "Communication Services Select Sector SPDR (XLC)", "stock", 1, 2018, "sector-communication"],
-        ["spy", "SPDR S&P 500 ETF (SPY)", "stock", 1, 1993, "index"],
-        ["qqq", "Invesco QQQ (QQQ)", "stock", 1.3, 1999, "sector-technology"],
-        ["vti", "Vanguard Total Stock Market ETF (VTI)", "stock", 1, 2001, "total-stock"],
-        ["voo", "Vanguard S&P 500 ETF (VOO)", "stock", 1, 2010, "index"],
-        ["iwm", "iShares Russell 2000 ETF (IWM)", "stock", 1.2, 2000, "general"],
-        ["dia", "SPDR Dow Jones Industrial Average ETF (DIA)", "stock", 0.9, 1998, "index"],
-        ["vug", "Vanguard Growth ETF (VUG)", "stock", 1.2, 2004, "managed"],
-        ["schd", "Schwab U.S. Dividend Equity ETF (SCHD)", "stock", 0.8, 2011, "general"],
-        ["vnq", "Vanguard Real Estate ETF (VNQ)", "stock", 1.1, 2004, "sector-financials"],
-        ["arkk", "ARK Innovation ETF (ARKK)", "stock", 1.8, 2014, "sector-technology"],
-        ["gld", "SPDR Gold Shares (GLD)", "stock", 0.4, 2004, "sector-materials"],
-        ["tlt", "iShares 20+ Year Treasury Bond ETF (TLT)", "bond", 1, 2002, "total-bond"],
-        ["agg", "iShares Core U.S. Aggregate Bond ETF (AGG)", "bond", 1, 2003, "total-bond"],
-        ["eem", "iShares MSCI Emerging Markets ETF (EEM)", "stock", 1.3, 2003, "emerging-market"],
-        ["efa", "iShares MSCI EAFE ETF (EFA)", "stock", 0.9, 2001, "total-international"],
-        ["jepi", "JPMorgan Equity Premium Income ETF (JEPI)", "stock", 0.6, 2020, "general"],
+        ["index", FL_I18N.L("INVEST_VANGUARD_500_INDEX_VFIAX"), "stock", 0.9, 1976, "index"],
+        ["total-stock", FL_I18N.L("INVEST_VANGUARD_TOTAL_STOCK_MARKET_VTSAX"), "stock", 1, 1992, "total-stock"],
+        ["total-international", FL_I18N.L("INVEST_VANGUARD_TOTAL_INTERNATIONAL_VTIAX"), "stock", 0.8, 1996, "total-international"],
+        ["emerging-market", FL_I18N.L("INVEST_VANGUARD_EMERGING_MARKETS_VEMAX"), "stock", 1.3, 1994, "emerging-market"],
+        ["managed", FL_I18N.L("INVEST_FIDELITY_CONTRAFUND_FCNTX"), "stock", 1.1, 1967, "managed"],
+        ["total-bond", FL_I18N.L("INVEST_VANGUARD_TOTAL_BOND_MARKET_VBTLX"), "bond", 1, 1986, "total-bond"],
+        ["sector-technology", FL_I18N.L("INVEST_TECHNOLOGY_SELECT_SECTOR_SPDR_XLK"), "stock", 1.4, 1998, "sector-technology"],
+        ["sector-healthcare", FL_I18N.L("INVEST_HEALTH_CARE_SELECT_SECTOR_SPDR"), "stock", 0.8, 1998, "sector-healthcare"],
+        ["sector-energy", FL_I18N.L("INVEST_ENERGY_SELECT_SECTOR_SPDR_XLE"), "stock", 1.2, 1998, "sector-energy"],
+        ["sector-financials", FL_I18N.L("INVEST_FINANCIAL_SELECT_SECTOR_SPDR_XLF"), "stock", 1.1, 1998, "sector-financials"],
+        ["sector-consumer", FL_I18N.L("INVEST_CONSUMER_STAPLES_SELECT_SECTOR_SPDR"), "stock", 0.9, 1998, "sector-consumer"],
+        ["sector-industrials", FL_I18N.L("INVEST_INDUSTRIAL_SELECT_SECTOR_SPDR_XLI"), "stock", 1, 1998, "sector-industrials"],
+        ["sector-materials", FL_I18N.L("INVEST_MATERIALS_SELECT_SECTOR_SPDR_XLB"), "stock", 1.1, 1998, "sector-materials"],
+        ["sector-communication", FL_I18N.L("INVEST_COMMUNICATION_SERVICES_SELECT_SECTOR_SPDR"), "stock", 1, 2018, "sector-communication"],
+        ["spy", FL_I18N.L("INVEST_SPDR_S_P_500_ETF"), "stock", 1, 1993, "index"],
+        ["qqq", FL_I18N.L("INVEST_INVESCO_QQQ_QQQ"), "stock", 1.3, 1999, "sector-technology"],
+        ["vti", FL_I18N.L("INVEST_VANGUARD_TOTAL_STOCK_MARKET_ETF"), "stock", 1, 2001, "total-stock"],
+        ["voo", FL_I18N.L("INVEST_VANGUARD_S_P_500_ETF"), "stock", 1, 2010, "index"],
+        ["iwm", FL_I18N.L("INVEST_ISHARES_RUSSELL_2000_ETF_IWM"), "stock", 1.2, 2000, "general"],
+        ["dia", FL_I18N.L("INVEST_SPDR_DOW_JONES_INDUSTRIAL_AVERAGE"), "stock", 0.9, 1998, "index"],
+        ["vug", FL_I18N.L("INVEST_VANGUARD_GROWTH_ETF_VUG"), "stock", 1.2, 2004, "managed"],
+        ["schd", FL_I18N.L("INVEST_SCHWAB_U_S_DIVIDEND_EQUITY"), "stock", 0.8, 2011, "general"],
+        ["vnq", FL_I18N.L("INVEST_VANGUARD_REAL_ESTATE_ETF_VNQ"), "stock", 1.1, 2004, "sector-financials"],
+        ["arkk", FL_I18N.L("INVEST_ARK_INNOVATION_ETF_ARKK"), "stock", 1.8, 2014, "sector-technology"],
+        ["gld", FL_I18N.L("INVEST_SPDR_GOLD_SHARES_GLD"), "stock", 0.4, 2004, "sector-materials"],
+        ["tlt", FL_I18N.L("INVEST_ISHARES_20_YEAR_TREASURY_BOND"), "bond", 1, 2002, "total-bond"],
+        ["agg", FL_I18N.L("INVEST_ISHARES_CORE_U_S_AGGREGATE"), "bond", 1, 2003, "total-bond"],
+        ["eem", FL_I18N.L("INVEST_ISHARES_MSCI_EMERGING_MARKETS_ETF"), "stock", 1.3, 2003, "emerging-market"],
+        ["efa", FL_I18N.L("INVEST_ISHARES_MSCI_EAFE_ETF_EFA"), "stock", 0.9, 2001, "total-international"],
+        ["jepi", FL_I18N.L("INVEST_JPMORGAN_EQUITY_PREMIUM_INCOME_ETF"), "stock", 0.6, 2020, "general"],
       ].map(([e, t, n, a, o, i]) => ({
         id: "F" + e,
         name: t,
@@ -529,107 +529,107 @@
     k = Object.fromEntries($.map((e) => [e.id, e])),
     w = [
       ["us", "US"],
-      ["de", "German"],
-      ["fr", "French"],
-      ["gb", "British"],
-      ["jp", "Japanese"],
-      ["cn", "Chinese"],
-      ["ca", "Canadian"],
-      ["au", "Australian"],
-      ["it", "Italian"],
-      ["es", "Spanish"],
-      ["ch", "Swiss"],
-      ["se", "Swedish"],
-      ["no", "Norwegian"],
-      ["dk", "Danish"],
-      ["nl", "Dutch"],
-      ["be", "Belgian"],
-      ["at", "Austrian"],
-      ["ie", "Irish"],
-      ["pt", "Portuguese"],
-      ["gr", "Greek"],
-      ["mc", "Monacan"],
-      ["sk", "Slovak"],
-      ["pl", "Polish"],
-      ["br", "Brazilian"],
-      ["mx", "Mexican"],
-      ["ar", "Argentine"],
-      ["in", "Indian"],
-      ["kr", "South Korean"],
-      ["sg", "Singaporean"],
-      ["nz", "New Zealand"],
-      ["za", "South African"],
-      ["tr", "Turkish"],
-      ["ru", "Russian"],
-      ["eg", "Egyptian"],
-      ["ng", "Nigerian"],
-      ["fi", "Finnish"],
-      ["cz", "Czech"],
-      ["hu", "Hungarian"],
-      ["il", "Israeli"],
-      ["ae", "Emirati"],
-      ["sa", "Saudi"],
+      ["de", FL_I18N.L("INVEST_GERMAN")],
+      ["fr", FL_I18N.L("INVEST_FRENCH")],
+      ["gb", FL_I18N.L("INVEST_BRITISH")],
+      ["jp", FL_I18N.L("INVEST_JAPANESE")],
+      ["cn", FL_I18N.L("INVEST_CHINESE")],
+      ["ca", FL_I18N.L("INVEST_CANADIAN")],
+      ["au", FL_I18N.L("INVEST_AUSTRALIAN")],
+      ["it", FL_I18N.L("INVEST_ITALIAN")],
+      ["es", FL_I18N.L("INVEST_SPANISH")],
+      ["ch", FL_I18N.L("INVEST_SWISS")],
+      ["se", FL_I18N.L("SALON_SURGERY_SWEDISH")],
+      ["no", FL_I18N.L("INVEST_NORWEGIAN")],
+      ["dk", FL_I18N.L("INVEST_DANISH")],
+      ["nl", FL_I18N.L("MARKET_HORSES_DUTCH")],
+      ["be", FL_I18N.L("INVEST_BELGIAN")],
+      ["at", FL_I18N.L("INVEST_AUSTRIAN")],
+      ["ie", FL_I18N.L("INVEST_IRISH")],
+      ["pt", FL_I18N.L("INVEST_PORTUGUESE")],
+      ["gr", FL_I18N.L("INVEST_GREEK")],
+      ["mc", FL_I18N.L("INVEST_MONACAN")],
+      ["sk", FL_I18N.L("INVEST_SLOVAK")],
+      ["pl", FL_I18N.L("INVEST_POLISH")],
+      ["br", FL_I18N.L("INVEST_BRAZILIAN")],
+      ["mx", FL_I18N.L("INVEST_MEXICAN")],
+      ["ar", FL_I18N.L("INVEST_ARGENTINE")],
+      ["in", FL_I18N.L("INVEST_INDIAN")],
+      ["kr", FL_I18N.L("INVEST_SOUTH_KOREAN")],
+      ["sg", FL_I18N.L("INVEST_SINGAPOREAN")],
+      ["nz", FL_I18N.L("INVEST_NEW_ZEALAND")],
+      ["za", FL_I18N.L("INVEST_SOUTH_AFRICAN")],
+      ["tr", FL_I18N.L("INVEST_TURKISH")],
+      ["ru", FL_I18N.L("INVEST_RUSSIAN")],
+      ["eg", FL_I18N.L("INVEST_EGYPTIAN")],
+      ["ng", FL_I18N.L("INVEST_NIGERIAN")],
+      ["fi", FL_I18N.L("INVEST_FINNISH")],
+      ["cz", FL_I18N.L("INVEST_CZECH")],
+      ["hu", FL_I18N.L("INVEST_HUNGARIAN")],
+      ["il", FL_I18N.L("INVEST_ISRAELI")],
+      ["ae", FL_I18N.L("INVEST_EMIRATI")],
+      ["sa", FL_I18N.L("INVEST_SAUDI")],
     ],
     M = [
-      "Holistics",
-      "Mandywriter",
-      "Philadelphia",
-      "Progressive",
-      "Spunky",
-      "Stallion",
-      "Quantum",
-      "Golden",
-      "Bluebird",
-      "Iron",
-      "Velvet",
-      "Rocket",
-      "Silverline",
-      "Happy",
-      "Northern",
-      "Crimson",
-      "Lucky",
-      "Atlas",
-      "Pioneer",
-      "Bright",
-      "Thunder",
-      "Maple",
+      FL_I18N.L("INVEST_HOLISTICS"),
+      FL_I18N.L("INVEST_MANDYWRITER"),
+      FL_I18N.L("JOBS_AND_PHILADELPHIA"),
+      FL_I18N.L("INVEST_PROGRESSIVE"),
+      FL_I18N.L("INVEST_SPUNKY"),
+      FL_I18N.L("INVEST_STALLION"),
+      FL_I18N.L("FAMILY_TREE_QUANTUM"),
+      FL_I18N.L("JOBS_AND_GOLDEN"),
+      FL_I18N.L("INVEST_BLUEBIRD"),
+      FL_I18N.L("MARKET_HORSES_IRON"),
+      FL_I18N.L("FAMILY_TREE_VELVET"),
+      FL_I18N.L("INVEST_ROCKET"),
+      FL_I18N.L("AVATAR_AND_SILVERLINE"),
+      FL_I18N.L("JOBS_AND_HAPPY"),
+      FL_I18N.L("FAMILY_TREE_NORTHERN"),
+      FL_I18N.L("FAMILY_TREE_CRIMSON"),
+      FL_I18N.L("KID_EVENTS_LUCKY"),
+      FL_I18N.L("ACCOUNT_MARKET_ATLAS"),
+      FL_I18N.L("INVEST_PIONEER"),
+      FL_I18N.L("FAMILY_TREE_BRIGHT"),
+      FL_I18N.L("MARKET_HORSES_THUNDER"),
+      FL_I18N.L("JOBS_AND_MAPLE"),
     ],
     x = [
-      "Inc",
-      "Editorial Group",
-      "Bloodworks",
-      "Donuts",
-      "Data",
-      "International",
-      "Logistics",
-      "Pharmaceuticals",
-      "Motors",
-      "Foods",
-      "Holdings",
-      "Mining",
-      "Airlines",
-      "Textiles",
-      "Robotics",
-      "Media",
-      "Energy",
-      "Brewing",
-      "Hotels",
-      "Toys",
+      FL_I18N.L("INVEST_INC"),
+      FL_I18N.L("INVEST_EDITORIAL_GROUP"),
+      FL_I18N.L("INVEST_BLOODWORKS"),
+      FL_I18N.L("INVEST_DONUTS"),
+      FL_I18N.L("INVEST_DATA"),
+      FL_I18N.L("WEB_AND_INTERNATIONAL"),
+      FL_I18N.L("HOUSING_CARS_LOGISTICS"),
+      FL_I18N.L("INVEST_PHARMACEUTICALS"),
+      FL_I18N.L("HOUSING_CARS_MOTORS"),
+      FL_I18N.L("INVEST_FOODS"),
+      FL_I18N.L("AVATAR_AND_HOLDINGS"),
+      FL_I18N.L("MINING_AND_MINING_2"),
+      FL_I18N.L("HOUSING_CARS_AIRLINES"),
+      FL_I18N.L("INVEST_TEXTILES"),
+      FL_I18N.L("INVEST_ROBOTICS"),
+      FL_I18N.L("RELATIONSHIPS_AND_MEDIA"),
+      FL_I18N.L("RELATIONSHIPS_AND_ENERGY"),
+      FL_I18N.L("INVEST_BREWING"),
+      FL_I18N.L("INVEST_HOTELS"),
+      FL_I18N.L("INVEST_TOYS"),
     ],
     S = [
-      "Chicago",
-      "New York",
-      "Los Angeles",
-      "Houston",
-      "Phoenix",
-      "Philadelphia",
-      "San Antonio",
-      "Dallas",
-      "Austin",
-      "Seattle",
-      "Denver",
-      "Boston",
-      "Miami",
+      FL_I18N.L("INVEST_CHICAGO"),
+      FL_I18N.L("MARKET_HORSES_NEW_YORK"),
+      FL_I18N.L("FAMILY_TREE_LOS_ANGELES"),
+      FL_I18N.L("INVEST_HOUSTON"),
+      FL_I18N.L("INVEST_PHOENIX"),
+      FL_I18N.L("JOBS_AND_PHILADELPHIA"),
+      FL_I18N.L("INVEST_SAN_ANTONIO"),
+      FL_I18N.L("INVEST_DALLAS"),
+      FL_I18N.L("INVEST_AUSTIN"),
+      FL_I18N.L("INVEST_SEATTLE"),
+      FL_I18N.L("INVEST_DENVER"),
+      FL_I18N.L("JOBS_AND_BOSTON"),
+      FL_I18N.L("INVEST_MIAMI"),
     ],
     C = (e, ...t) => {
       return (
@@ -863,7 +863,7 @@
       })(o));
   }
   /* [mod] coins that are too big to simply vanish: after the real history ends they crash and recover, never fail */
-  const BIGCAP = new Set(["BTC", "ETH", "BNB", "XRP", "SOL", "ADA", "DOGE", "LTC", "TRX", "LINK", "XLM", "BCH", "DOT", "AVAX", "TON", "XMR", "ETC", "UNI", "ATOM", "HBAR", "NEAR", "SHIB"]);
+  const BIGCAP = new Set(["BTC", "ETH", "BNB", "XRP", "SOL", "ADA", FL_I18N.L("INVEST_DOGE"), "LTC", "TRX", FL_I18N.L("INVEST_LINK"), "XLM", "BCH", "DOT", FL_I18N.L("INVEST_AVAX"), "TON", "XMR", "ETC", "UNI", FL_I18N.L("INVEST_ATOM"), FL_I18N.L("INVEST_HBAR"), FL_I18N.L("INVEST_NEAR"), FL_I18N.L("INVEST_SHIB")]);
   /* [mod] after the real history ends the big coins keep swinging up and down, but inside a believable band around their
      real all-time high: manias fade near 15x the peak and crashes soften near 2% of it. */
   const coinLimits = (sec) => {
@@ -933,7 +933,7 @@
           o.push({
             id: a(),
             kind: "gov",
-            name: `${t} Government Bond`,
+            name: FL_I18N.L("INVEST_GOVERNMENT_BOND", { T: t }),
             term: n,
             cpn: s + 0.0015 * n,
             icon: `bondflag-${e}`,
@@ -951,7 +951,7 @@
           o.push({
             id: a(),
             kind: "local",
-            name: `${e} Municipal Bond`,
+            name: FL_I18N.L("INVEST_MUNICIPAL_BOND", { E: e }),
             term: n,
             cpn: t + 0.002 * n,
             icon: "bond-local",
@@ -967,7 +967,7 @@
       o.push({
         id: a(),
         kind: "corp",
-        name: `${e} Bond`,
+        name: FL_I18N.L("INVEST_BOND", { E: e }),
         term: t,
         cpn: s,
         icon: "bond-corporate",
@@ -1057,8 +1057,8 @@
       return (
         state.age < t &&
         (notice(
-          "Investments",
-          `You must be at least ${t} years old to ${e && "crypto" === e.type ? "buy crypto" : "invest"}.`,
+          FL_I18N.L("INVEST_INVESTMENTS"),
+          FL_I18N.L("INVEST_YOU_MUST_BE_AT_LEAST", { T: t, VALUE: e && "crypto" === e.type ? FL_I18N.L("INVEST_BUY_CRYPTO") : "invest" }),
           null,
           !0,
         ),
@@ -1126,7 +1126,7 @@
             `<line x1="${u(e)}" x2="${u(e)}" y1="134" y2="137.5" stroke="${be().ax}" stroke-width=".7"/>`,
         )
         .join("");
-    return `<div class="inv-ch-h" style="color:#3a8f3f">${t || "5-Year Performance"}</div><div class="inv-chart"><svg viewBox="0 0 270 150">\n      <rect x="20" y="4" width="250" height="130" fill="${r}"/>${m}\n      <polygon points="${u(0)},134 ${h} ${u(e.length - 1)},134" fill="${i}"/><polyline points="${h}" fill="none" stroke="${s}" stroke-width="1.6" stroke-linejoin="round"/>\n      <line x1="20" x2="270" y1="134" y2="134" stroke="${be().ax}" stroke-width=".7"/>${v}</svg></div>`;
+    return `<div class="inv-ch-h" style="color:#3a8f3f">${t || FL_I18N.L("INVEST_5_YEAR_PERFORMANCE")}</div><div class="inv-chart"><svg viewBox="0 0 270 150">\n      <rect x="20" y="4" width="250" height="130" fill="${r}"/>${m}\n      <polygon points="${u(0)},134 ${h} ${u(e.length - 1)},134" fill="${i}"/><polyline points="${h}" fill="none" stroke="${s}" stroke-width="1.6" stroke-linejoin="round"/>\n      <line x1="20" x2="270" y1="134" y2="134" stroke="${be().ax}" stroke-width=".7"/>${v}</svg></div>`;
   }
   let ke = 0;
   function we() {
@@ -1164,7 +1164,7 @@
     const t = z();
     syncProfile(),
       t.realYr !== h() && null != F("stock", h()) && H(t, !1),
-      (sTitle.textContent = "INVESTMENTS"),
+      (sTitle.textContent = FL_I18N.L("INVEST_INVESTMENTS_2")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = openAssets);
@@ -1174,22 +1174,22 @@
       s = t.reports[t.reports.length - 1];
     (sList.innerHTML =
       (t.hold.length || ne()
-        ? `<div class="row" id="invPort"><img src="emoji/1f4bc.png"><div class="t"><b>Portfolio <em data-live="total" data-v="${re()}">(${usd(Math.round(re()))})</em></b><span data-live="day">${jt(t, s ? `Last year ${le(s.ret)}` : "Manage your investment portfolio")}</span></div>${CHEV}</div>`
+        ? `<div class="row" id="invPort"><img src="emoji/1f4bc.png"><div class="t"><b>${FL_I18N.L("INVEST_PORTFOLIO")} <em data-live="total" data-v="${re()}">(${usd(Math.round(re()))})</em></b><span data-live="day">${jt(t, s ? FL_I18N.L("INVEST_LAST_YEAR", { LE: le(s.ret) }) : FL_I18N.L("INVEST_MANAGE_YOUR_INVESTMENT_PORTFOLIO"))}</span></div>${CHEV}</div>`
         : "") +
-      `<div class="row" id="invStats"><img src="${e("investments")}"><div class="t"><b>Stats</b><span>View your lifetime performance</span></div>${DOTS}</div><div class="sec">Tools</div>` +
+      `<div class="row" id="invStats"><img src="${e("investments")}"><div class="t"><b>${FL_I18N.L("ERA_ACTIVITIES_STATS")}</b><span>${FL_I18N.L("INVEST_VIEW_YOUR_LIFETIME_PERFORMANCE")}</span></div>${DOTS}</div><div class="sec">${FL_I18N.L("MINING_AND_TOOLS")}</div>` +
       (o
-        ? `<div class="row" id="invAdv"><i class="ffc-adv"></i><div class="t"><b>${o.p.first} ${o.p.last} <em>(Financial Advisor)</em></b>${ye("Reputation", o.rep, "#2ea043")}</div>${CHEV}</div>`
-        : a("advisor", "advisor", "Financial Advisor", "Hire a financial advisor")) +
-      a("news", "news", "Financial News", "Pick up a newspaper") +
-      a("opinion", "opinion", "Opinion", "See what someone else has to say") +
-      '<div class="sec">Investment Types</div>' +
+        ? `<div class="row" id="invAdv"><i class="ffc-adv"></i><div class="t"><b>${o.p.first} ${o.p.last} <em>${FL_I18N.L("INVEST_FINANCIAL_ADVISOR_2")}</em></b>${ye(FL_I18N.L("CRIME_AND_REPUTATION"), o.rep, "#2ea043")}</div>${CHEV}</div>`
+        : a("advisor", "advisor", FL_I18N.L("JOBS_FINANCIAL_ADVISOR"), FL_I18N.L("INVEST_HIRE_A_FINANCIAL_ADVISOR"))) +
+      a("news", "news", FL_I18N.L("INVEST_FINANCIAL_NEWS"), FL_I18N.L("INVEST_PICK_UP_A_NEWSPAPER")) +
+      a("opinion", "opinion", FL_I18N.L("MONEY_AND_OPINION"), FL_I18N.L("INVEST_SEE_WHAT_SOMEONE_ELSE_HAS")) +
+      `<div class="sec">${FL_I18N.L("INVEST_INVESTMENT_TYPES")}</div>` +
       n
         .map(([n, a, o, s]) => {
           if ("crypto" === n && c() && h() < d.BTC[0])
-            return `<div class="row dis"><img src="${e(o)}" style="filter:grayscale(1)"><div class="t"><b>${a} <em>(Locked)</em></b><span>Not invented yet · Bitcoin arrives in ${d.BTC[0]}</span></div></div>`;
+            return `<div class="row dis"><img src="${e(o)}" style="filter:grayscale(1)"><div class="t"><b>${a} <em>${FL_I18N.L("INVEST_LOCKED")}</em></b><span>${FL_I18N.L("INVEST_NOT_INVENTED_YET_BITCOIN_ARRIVES", { BTC: d.BTC[0] })}</span></div></div>`;
           const i = "bonds" === n ? t.bondHealth : "stocks" === n ? t.stockHealth : null,
             r = t.hold.filter((e) => Z(e) === n).length;
-          return `<div class="row" data-type="${n}"><img class="inv-cyc" data-cyc="${n}" src="${e(o)}"><div class="t"><b>${a}${r ? ` <em>(${r} owned)</em>` : ""}</b>${null != i ? ye("Market Health", i) : `<span>${s}</span>`}</div>${CHEV}</div>`;
+          return `<div class="row" data-type="${n}"><img class="inv-cyc" data-cyc="${n}" src="${e(o)}"><div class="t"><b>${a}${r ? ` <em>(${r} owned)</em>` : ""}</b>${null != i ? ye(FL_I18N.L("INVEST_MARKET_HEALTH"), i) : `<span>${s}</span>`}</div>${CHEV}</div>`;
         })
         .join("")),
       (sList.scrollTop = 0),
@@ -1214,21 +1214,21 @@
               s = t.hold.reduce((e, t) => e + Q(t) - t.cost, 0),
               i = n.reduce((e, t) => e + t.fees, 0) + (t.feeYear || 0);
             jCard({
-              tag: "Investing",
+              tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
               iconSrc: e("investments"),
-              title: "Lifetime Stats",
+              title: FL_I18N.L("INVEST_LIFETIME_STATS"),
               close: !0,
-              lead: "Your performance as an investor.",
+              lead: FL_I18N.L("INVEST_YOUR_PERFORMANCE_AS_AN_INVESTOR"),
               rows: [
-                ["Bank Balance", usd(state.money)],
-                ["Investment Value", usd(Math.round(re()))],
-                ["Last Year", n.length ? le(n[n.length - 1].ret) : "n/a"],
-                ["Realized Profit", pe(t.realized)],
-                ["Unrealized Profit", pe(s)],
-                ["Advisor Fees Paid", usd(Math.round(i))],
-                ["Best Year", a ? `${le(a.ret)} (age ${a.age})` : "n/a"],
-                ["Worst Year", o ? `${le(o.ret)} (age ${o.age})` : "n/a"],
-                ["Years Invested", n.length],
+                [FL_I18N.L("SETUP_AND_BANK_BALANCE"), usd(state.money)],
+                [FL_I18N.L("INVEST_INVESTMENT_VALUE"), usd(Math.round(re()))],
+                [FL_I18N.L("MONEY_AND_LAST_YEAR"), n.length ? le(n[n.length - 1].ret) : "n/a"],
+                [FL_I18N.L("INVEST_REALIZED_PROFIT"), pe(t.realized)],
+                [FL_I18N.L("INVEST_UNREALIZED_PROFIT"), pe(s)],
+                [FL_I18N.L("INVEST_ADVISOR_FEES_PAID"), usd(Math.round(i))],
+                [FL_I18N.L("INVEST_BEST_YEAR"), a ? FL_I18N.L("INVEST_AGE", { LE: le(a.ret), AGE: a.age }) : "n/a"],
+                [FL_I18N.L("INVEST_WORST_YEAR"), o ? FL_I18N.L("INVEST_AGE", { LE: le(o.ret), AGE: o.age }) : "n/a"],
+                [FL_I18N.L("INVEST_YEARS_INVESTED"), n.length],
               ],
             }),
               ev.querySelector(".jcw").classList.add("invc");
@@ -1248,29 +1248,29 @@
       ),
       screen.classList.add("open");
   }
-  const xe = { crypto: "Crypto", stocks: "Stock", penny: "Penny Stock", funds: "Fund", bonds: "Bond" };
+  const xe = { crypto: FL_I18N.L("SPEND_EVENTS_CRYPTO"), stocks: FL_I18N.L("INVEST_STOCK"), penny: FL_I18N.L("INVEST_PENNY_STOCK"), funds: FL_I18N.L("INVEST_FUND"), bonds: FL_I18N.L("INVEST_BOND_2") };
   function Se() {
     const t = z();
     if ((syncProfile(), !t.hold.length && !ne())) return Me();
-    (sTitle.textContent = "PORTFOLIO"),
+    (sTitle.textContent = FL_I18N.L("INVEST_PORTFOLIO_2")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = Me);
     const n = re() || 1;
     (sList.innerHTML =
-      `<div class="row" id="invTotal"><img src="emoji/1f4bc.png"><div class="t"><b>Total Portfolio <em data-live="total" data-v="${re()}">(${usd(Math.round(re()))})</em></b><span data-live="dayp" style="display:block">${jt(t, t.reports.length ? `Last year ${ue(t.reports[t.reports.length - 1].ret)}` : "Every 5 seconds is a trading day · 1 Week skips ahead 7 days")}</span><span style="display:block">This Year <i class="pf" data-live="yr" data-v="${ae(t)}">${pe(ae(t))}</i> · Total Profit <i class="pf" data-live="tp" data-v="${oe(t)}">${pe(oe(t))}</i></span></div>${DOTS}</div><div class="inv-live" data-live="chart" style="padding:6px 12px 2px">${Pt(t)}</div><div class="sec">Assets</div>` +
+      `<div class="row" id="invTotal"><img src="emoji/1f4bc.png"><div class="t"><b>${FL_I18N.L("INVEST_TOTAL_PORTFOLIO")} <em data-live="total" data-v="${re()}">(${usd(Math.round(re()))})</em></b><span data-live="dayp" style="display:block">${jt(t, t.reports.length ? FL_I18N.L("INVEST_LAST_YEAR_2", { UE: ue(t.reports[t.reports.length - 1].ret) }) : FL_I18N.L("INVEST_EVERY_5_SECONDS_IS_A"))}</span><span style="display:block">${FL_I18N.L("TIMBER_METALS_THIS_YEAR")} <i class="pf" data-live="yr" data-v="${ae(t)}">${pe(ae(t))}</i> ${FL_I18N.L("INVEST_TOTAL_PROFIT")} <i class="pf" data-live="tp" data-v="${oe(t)}">${pe(oe(t))}</i></span></div>${DOTS}</div><div class="inv-live" data-live="chart" style="padding:6px 12px 2px">${Pt(t)}</div><div class="sec">${FL_I18N.L("GAME_HTML_ASSETS")}</div>` +
       t.hold
         .map((t, a) => {
           const o = X(t),
             s = Q(t);
-          return `<div class="row inv" data-ph="${a}"><img src="${e(o.icon)}"><div class="t"><b>${o.name} <em>(${xe[Z(t)]})</em>${t.adv ? ' <em class="mg">Managed</em>' : ""}</b><span${t.bond ? "" : ` data-live="h:${t.uid}" data-mode="port" data-v="${s}"`}>${usd(Math.round(s))} · ${Math.round((s / n) * 100)}% · ${pe(s - t.cost)}</span></div>${DOTS}</div>`;
+          return `<div class="row inv" data-ph="${a}"><img src="${e(o.icon)}"><div class="t"><b>${o.name} <em>(${xe[Z(t)]})</em>${t.adv ? ` <em class="mg">${FL_I18N.L("INVEST_MANAGED")}</em>` : ""}</b><span${t.bond ? "" : ` data-live="h:${t.uid}" data-mode="port" data-v="${s}"`}>${usd(Math.round(s))} · ${Math.round((s / n) * 100)}% · ${pe(s - t.cost)}</span></div>${DOTS}</div>`;
         })
         .join("") +
       (ne() >= 1
-        ? `<div class="row inv"><img src="${e("advisor")}"><div class="t"><b>Advisor Cash <em class="mg">Managed</em></b><span>${usd(Math.round(ne()))} · ${Math.round((ne() / n) * 100)}%</span></div></div>`
+        ? `<div class="row inv"><img src="${e("advisor")}"><div class="t"><b>${FL_I18N.L("INVEST_ADVISOR_CASH")} <em class="mg">${FL_I18N.L("INVEST_MANAGED")}</em></b><span>${usd(Math.round(ne()))} · ${Math.round((ne() / n) * 100)}%</span></div></div>`
         : "") +
       (t.hold.length
-        ? '<div class="shopbtn" id="invSellAll"><img src="emoji/1f4b8.png" alt=""><span>Sell Everything...</span></div>'
+        ? `<div class="shopbtn" id="invSellAll"><img src="emoji/1f4b8.png" alt=""><span>${FL_I18N.L("INVEST_SELL_EVERYTHING")}</span></div>`
         : "")),
       (sList.scrollTop = 0),
       (document.getElementById("invTotal").onclick = () => {
@@ -1293,8 +1293,8 @@
             const e = z(),
               t = Math.round(e.hold.reduce((e, t) => e + Q(t), 0));
             iosConfirm(
-              "Sell Everything",
-              `Sell all ${e.hold.length} holding${1 === e.hold.length ? "" : "s"} for about ${usd(t)}?${e.adv ? " Managed holdings are included; your advisor keeps any uninvested cash." : ""}`,
+              FL_I18N.L("ERA_ACTIVITIES_SELL_EVERYTHING"),
+              FL_I18N.L("INVEST_SELL_ALL_HOLDING_FOR_ABOUT", { LENGTH: e.hold.length, VALUE: 1 === e.hold.length ? "" : "s", USD: usd(t), VALUE_2: e.adv ? " Managed holdings are included; your advisor keeps any uninvested cash." : "" }),
               () => {
                 let t = 0,
                   n = 0;
@@ -1310,16 +1310,16 @@
                   (e.flow -= t),
                   (e.realized += n),
                   renderStats(),
-                  say(`I sold my entire investment portfolio for ${usd(t)}.`),
+                  say(FL_I18N.L("INVEST_I_SOLD_MY_ENTIRE_INVESTMENT", { USD: usd(t) })),
                   chaChing();
                 notice(
-                  "Cashed out",
-                  "You sold everything in your portfolio.",
-                  n > 0 ? () => Ge({ name: "your portfolio" }, 0, t, Math.round(n), Se) : Se,
+                  FL_I18N.L("INVEST_CASHED_OUT"),
+                  FL_I18N.L("INVEST_YOU_SOLD_EVERYTHING_IN_YOUR"),
+                  n > 0 ? () => Ge({ name: FL_I18N.L("INVEST_YOUR_PORTFOLIO") }, 0, t, Math.round(n), Se) : Se,
                   !0,
                   Pe([
-                    ["Proceeds", usd(t)],
-                    [n >= 0 ? "Profit" : "Loss", usd(Math.abs(Math.round(n)))],
+                    [FL_I18N.L("INVEST_PROCEEDS"), usd(t)],
+                    [n >= 0 ? FL_I18N.L("INVEST_PROFIT") : FL_I18N.L("INVEST_LOSS"), usd(Math.abs(Math.round(n)))],
                   ]),
                 );
               },
@@ -1346,12 +1346,12 @@
       (e.flow -= t),
       (e.realized += n),
       renderStats(),
-      say(`I sold my entire investment portfolio for ${usd(t)}.`),
-      n > 0 && queuePopup(() => Ge({ name: "your portfolio" }, 0, t, Math.round(n), () => {})),
+      say(FL_I18N.L("INVEST_I_SOLD_MY_ENTIRE_INVESTMENT", { USD: usd(t) })),
+      n > 0 && queuePopup(() => Ge({ name: FL_I18N.L("INVEST_YOUR_PORTFOLIO") }, 0, t, Math.round(n), () => {})),
       { total: t, gain: n }
     );
   }
-  function Ae(e, t = "Your Portfolio") {
+  function Ae(e, t = FL_I18N.L("INVEST_YOUR_PORTFOLIO_2")) {
     e.length < 2 && (e = [e[0] || 0, ...e]);
     const n = 26,
       a = be(),
@@ -1401,13 +1401,13 @@
     if (!o)
       return (
         jCard({
-          tag: "Investing",
+          tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
           iconSrc: e("investments"),
-          title: "Portfolio Report",
-          lead: "Here is a summary of your investment portfolio.",
+          title: FL_I18N.L("INVEST_PORTFOLIO_REPORT"),
+          lead: FL_I18N.L("INVEST_HERE_IS_A_SUMMARY_OF"),
           rows: [
-            ["Portfolio Value", usd(s)],
-            ["Realized Profit", pe(a.realized)],
+            [FL_I18N.L("INVEST_PORTFOLIO_VALUE"), usd(s)],
+            [FL_I18N.L("INVEST_REALIZED_PROFIT"), pe(a.realized)],
           ],
           close: n,
           ok: () => n && n(),
@@ -1417,22 +1417,22 @@
     const r = o.ret >= 0,
       c = `${(100 * Math.abs(o.ret)).toFixed(0)}%`,
       d = t
-        ? `The annual report for your investment portfolio is now available!<br><br>${r ? `Your investment portfolio accrued ${c} in returns after fees.` : `It was a rough year for your portfolio, as its value diminished by ${c}.`}${o.notes.length ? "<br><br>" + o.notes.join("<br>") : ""}`
-        : "Here is a summary of your investment portfolio.",
+        ? `${FL_I18N.L("INVEST_THE_ANNUAL_REPORT_FOR_YOUR")}<br><br>${r ? FL_I18N.L("INVEST_YOUR_INVESTMENT_PORTFOLIO_ACCRUED_IN", { C: c }) : FL_I18N.L("INVEST_IT_WAS_A_ROUGH_YEAR", { C: c })}${o.notes.length ? "<br><br>" + o.notes.join("<br>") : ""}`
+        : FL_I18N.L("INVEST_HERE_IS_A_SUMMARY_OF"),
       l = [
-        ["Opening Value", usd(Math.round(o.open))],
-        ["Deposits / Withdrawals", pe(o.flow)],
-        ["Market Gain", pe(o.gain)],
+        [FL_I18N.L("INVEST_OPENING_VALUE"), usd(Math.round(o.open))],
+        [FL_I18N.L("INVEST_DEPOSITS_WITHDRAWALS"), pe(o.flow)],
+        [FL_I18N.L("INVEST_MARKET_GAIN"), pe(o.gain)],
       ];
-    o.fees && l.push(["Advisor Fees", usd(Math.round(o.fees))]),
-      o.paid && l.push(["Paid Out to You", usd(Math.round(o.paid))]),
-      l.push(["Closing Value", usd(Math.round(o.close))], ["Return (after fees)", ue(o.ret)]),
-      o.best && l.push(["Best Holding", `${o.best.name} ${le(o.best.r)}`]),
-      o.worst && o.worst !== o.best && l.push(["Worst Holding", `${o.worst.name} ${le(o.worst.r)}`]),
+    o.fees && l.push([FL_I18N.L("INVEST_ADVISOR_FEES"), usd(Math.round(o.fees))]),
+      o.paid && l.push([FL_I18N.L("INVEST_PAID_OUT_TO_YOU"), usd(Math.round(o.paid))]),
+      l.push([FL_I18N.L("INVEST_CLOSING_VALUE"), usd(Math.round(o.close))], [FL_I18N.L("INVEST_RETURN_AFTER_FEES"), ue(o.ret)]),
+      o.best && l.push([FL_I18N.L("INVEST_BEST_HOLDING"), `${o.best.name} ${le(o.best.r)}`]),
+      o.worst && o.worst !== o.best && l.push([FL_I18N.L("INVEST_WORST_HOLDING"), `${o.worst.name} ${le(o.worst.r)}`]),
       jCard({
-        tag: "Investing",
+        tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
         iconSrc: e("investments"),
-        title: "Portfolio Report",
+        title: FL_I18N.L("INVEST_PORTFOLIO_REPORT"),
         lead: d,
         rows: l,
         ok: () => {
@@ -1446,7 +1446,7 @@
       .querySelector('[data-c="ok"]')
       .insertAdjacentHTML(
         "beforebegin",
-        (u ? Ae(u, "Your Portfolio · Age " + (o.age - 1)) : Ae(i)) + '<div style="height:16px"></div>',
+        (u ? Ae(u, FL_I18N.L("INVEST_YOUR_PORTFOLIO_AGE") + (o.age - 1)) : Ae(i)) + '<div style="height:16px"></div>',
       ),
       t && play("closingBell");
   }
@@ -1459,7 +1459,7 @@
       (sBack.onclick = Me);
     const s = n.hold.filter((e) => Z(e) === t),
       i = J(t),
-      r = { gov: "Government", local: "Local", corp: "Corporate" },
+      r = { gov: FL_I18N.L("JOBS_GOVERNMENT"), local: FL_I18N.L("INVEST_LOCAL"), corp: FL_I18N.L("JOBS_CORPORATE") },
       d = { crypto: 0, stocks: 0.3, penny: 0.5 }[t],
       l = new Set(
         null != d && c()
@@ -1473,13 +1473,13 @@
     let u = null;
     (sList.innerHTML =
       (s.length
-        ? `<div class="sec">Your ${a[t]}</div>` +
+        ? `<div class="sec">${FL_I18N.L("INVEST_YOUR", { A: a[t] })}</div>` +
           s
             .map((t) => {
               const a = X(t),
                 o = Q(t),
                 s = !t.bond && n.sec[t.id].dead;
-              return `<div class="row inv" data-hold="${n.hold.indexOf(t)}"><img src="${e(a.icon)}"${s ? ' style="filter:grayscale(1)"' : ""}><div class="t"><b>${me(a)}${t.adv ? ' <em class="mg">Managed</em>' : ""}</b><span${s || t.bond ? "" : ` data-live="h:${t.uid}" data-mode="typ" data-v="${o}"`}>${s ? "Failed · worthless" : `${usd(Math.round(o))} · ${ue(t.cost ? o / t.cost - 1 : 0)}`}${t.bond ? ` · matures at age ${t.mat}` : ""}</span></div>${DOTS}</div>`;
+              return `<div class="row inv" data-hold="${n.hold.indexOf(t)}"><img src="${e(a.icon)}"${s ? ' style="filter:grayscale(1)"' : ""}><div class="t"><b>${me(a)}${t.adv ? ` <em class="mg">${FL_I18N.L("INVEST_MANAGED")}</em>` : ""}</b><span${s || t.bond ? "" : ` data-live="h:${t.uid}" data-mode="typ" data-v="${o}"`}>${s ? FL_I18N.L("INVEST_FAILED_WORTHLESS") : `${usd(Math.round(o))} · ${ue(t.cost ? o / t.cost - 1 : 0)}`}${t.bond ? FL_I18N.L("INVEST_MATURES_AT_AGE", { MAT: t.mat }) : ""}</span></div>${DOTS}</div>`;
             })
             .join("")
         : "") +
@@ -1490,12 +1490,12 @@
               ? `<div class="sec">${r[t.kind]}</div>`
               : ""
             : null === u && s.length
-              ? '<div class="sec">Market</div>'
+              ? `<div class="sec">${FL_I18N.L("ACCOUNT_MARKET_MARKET")}</div>`
               : "";
           u = t.kind || "m";
-          const o = !t.kind && n.hold.some((e) => e.id === t.id) ? " <em>(Owned)</em>" : "",
-            i = l.has(t.id) ? ' <em class="fl-top">★ Top Gainer</em>' : "";
-          return `${a}<div class="row inv${l.has(t.id) ? " fl-hot" : ""}" data-sec="${t.id}"><img src="${e(t.icon)}"><div class="t"><b>${me(t)}${o}${i}</b>${((e) => (e.kind ? `<span>${he(e.cpn)} Coupon · ${e.term}-yr term</span>` : "crypto" === e.type ? `<span data-live="p:${e.id}" data-v="${n.sec[e.id].price}">${It(n.sec[e.id])}</span>${ye("Trendiness", G(n.sec[e.id]), fe(G(n.sec[e.id])))}` : `<span data-live="p:${e.id}" data-v="${n.sec[e.id].price}">${It(n.sec[e.id])}</span>`))(t)}</div>${DOTS}</div>`;
+          const o = !t.kind && n.hold.some((e) => e.id === t.id) ? ` <em>${FL_I18N.L("INVEST_OWNED")}</em>` : "",
+            i = l.has(t.id) ? ` <em class="fl-top">${FL_I18N.L("INVEST_TOP_GAINER")}</em>` : "";
+          return `${a}<div class="row inv${l.has(t.id) ? " fl-hot" : ""}" data-sec="${t.id}"><img src="${e(t.icon)}"><div class="t"><b>${me(t)}${o}${i}</b>${((e) => (e.kind ? `<span>${FL_I18N.L("INVEST_COUPON_YR_TERM", { HE: he(e.cpn), TERM: e.term })}</span>` : "crypto" === e.type ? `<span data-live="p:${e.id}" data-v="${n.sec[e.id].price}">${It(n.sec[e.id])}</span>${ye(FL_I18N.L("INVEST_TRENDINESS"), G(n.sec[e.id]), fe(G(n.sec[e.id])))}` : `<span data-live="p:${e.id}" data-v="${n.sec[e.id].price}">${It(n.sec[e.id])}</span>`))(t)}</div>${DOTS}</div>`;
         })
         .join("")),
       (sList.scrollTop = 0),
@@ -1518,7 +1518,7 @@
   function Be(e, { lab: t, max: n, step: a, value: o, fmt: s, preview: i }) {
     e.insertAdjacentHTML(
       "beforebegin",
-      `<div class="inv-sl"><div class="lab">${t}<span id="invQty"></span></div>\n      <input type="range" id="invRange" min="0" max="${n}" step="${a}" value="${o}"${n ? "" : " disabled"}></div>\n      <div class="inv-q"><button data-q=".25">25%</button><button data-q=".5">50%</button><button data-q="1">${t.startsWith("Sell") ? "All" : "Max"}</button></div>\n      <div class="inv-cost" id="invCost"></div>`,
+      `<div class="inv-sl"><div class="lab">${t}<span id="invQty"></span></div>\n      <input type="range" id="invRange" min="0" max="${n}" step="${a}" value="${o}"${n ? "" : " disabled"}></div>\n      <div class="inv-q"><button data-q=".25">25%</button><button data-q=".5">50%</button><button data-q="1">${t.startsWith("Sell") ? FL_I18N.L("JOBS_AND_ALL") : FL_I18N.L("CRIME_AND_MAX")}</button></div>\n      <div class="inv-cost" id="invCost"></div>`,
     );
     const r = document.getElementById("invRange"),
       c = () => {
@@ -1546,12 +1546,12 @@
       a = !!t.kind,
       o = a ? "bonds" : t.type,
       r = a ? null : n.sec[t.id];
-    if (r && r.dead) return notice("Failed", `${t.name} has failed and can no longer be bought.`, Ie(o), !0);
+    if (r && r.dead) return notice(FL_I18N.L("HOUSING_CARS_FAILED"), FL_I18N.L("INVEST_HAS_FAILED_AND_CAN_NO", { NAME: t.name }), Ie(o), !0);
     if ("crypto" === t.type && !m(t))
-      return notice("Not invented yet", `${t.name} doesn't exist until ${p(t)}.`, Ie(o), !0);
+      return notice(FL_I18N.L("AVATAR_AND_NOT_INVENTED_YET"), FL_I18N.L("INVEST_DOESN_T_EXIST_UNTIL", { NAME: t.name, P: p(t) }), Ie(o), !0);
     if (t.ipo && ((!c() && !t.real) || h() < t.ipo))
-      return notice("Not public yet", `${t.name} doesn't go public until ${t.ipo}.`, Ie(o), !0);
-    if (t.end && h() > t.end) return notice("Delisted", `${t.name} isn't traded anymore.`, Ie(o), !0);
+      return notice(FL_I18N.L("INVEST_NOT_PUBLIC_YET"), FL_I18N.L("INVEST_DOESN_T_GO_PUBLIC_UNTIL", { NAME: t.name, IPO: t.ipo }), Ie(o), !0);
+    if (t.end && h() > t.end) return notice(FL_I18N.L("INVEST_DELISTED"), FL_I18N.L("INVEST_ISN_T_TRADED_ANYMORE", { NAME: t.name }), Ie(o), !0);
     const d = a ? N() : r.price,
       l = state.money / d,
       u = a || l >= 10 ? 1 : l >= 1 ? 0.1 : 0.01,
@@ -1559,47 +1559,47 @@
       y = a ? null : _(t.id)[0],
       v = a
         ? [
-            ["Bond", `${t.name} (${t.term}-Yr)`],
-            ["Coupon", `${he(t.cpn)} (${usd(Math.round(D() * t.cpn))} a year per bond)`],
-            ["Term", `${t.term} years, principal back at maturity`],
-            ["Price per Bond", usd(d)],
+            [FL_I18N.L("INVEST_BOND_2"), `${t.name} (${t.term}-Yr)`],
+            [FL_I18N.L("INVEST_COUPON"), FL_I18N.L("INVEST_A_YEAR_PER_BOND", { HE: he(t.cpn), USD: usd(Math.round(D() * t.cpn)) })],
+            [FL_I18N.L("BANKING_AND_TERM"), FL_I18N.L("INVEST_YEARS_PRINCIPAL_BACK_AT_MATURITY", { TERM: t.term })],
+            [FL_I18N.L("INVEST_PRICE_PER_BOND"), usd(d)],
             [
-              "Risk",
-              "corp" === t.kind ? "Higher: companies can default" : "local" === t.kind ? "Low" : "Very low",
+              FL_I18N.L("INVEST_RISK"),
+              "corp" === t.kind ? FL_I18N.L("INVEST_HIGHER_COMPANIES_CAN_DEFAULT") : "local" === t.kind ? FL_I18N.L("MY_JOB_LOW") : FL_I18N.L("MY_JOB_VERY_LOW"),
             ],
           ]
         : [
             [s[t.type], t.tick ? `${t.name} (${t.tick})` : t.name],
-            ["Current Price", de(d)],
-            ["1-Yr Return", le(r.last)],
-            ["Risk", i[t.type]],
+            [FL_I18N.L("INVEST_CURRENT_PRICE"), de(d)],
+            [FL_I18N.L("INVEST_1_YR_RETURN"), le(r.last)],
+            [FL_I18N.L("INVEST_RISK"), i[t.type]],
           ];
     if (y) {
       const e = Q(y);
       v.push(
-        ["You Own", je(y.units, t)],
-        ["Holding Value", usd(Math.round(e))],
-        ["Cost Basis", usd(Math.round(y.cost))],
-        ["Unrealized", pe(e - y.cost)],
+        [FL_I18N.L("TIMBER_METALS_YOU_OWN"), je(y.units, t)],
+        [FL_I18N.L("INVEST_HOLDING_VALUE"), usd(Math.round(e))],
+        [FL_I18N.L("INVEST_COST_BASIS"), usd(Math.round(y.cost))],
+        [FL_I18N.L("INVEST_UNREALIZED"), pe(e - y.cost)],
       );
     }
     const g = a
-      ? [["Safety", Math.round(100 - Math.min(95, 700 * t.def))]]
+      ? [[FL_I18N.L("SOCIAL_ACCOUNTS_SAFETY"), Math.round(100 - Math.min(95, 700 * t.def))]]
       : "crypto" === t.type
-        ? [["Trendiness", G(r), fe(G(r))]]
+        ? [[FL_I18N.L("INVEST_TRENDINESS"), G(r), fe(G(r))]]
         : [];
     let b = () => 0;
     jCard({
-      tag: "Investing",
+      tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
       iconSrc: e(t.icon),
       title: t.name,
       close: Ie(o),
       rows: v,
       bars: g,
-      lead: `Invest in the ${t.name}${a ? "" : "crypto" === t.type ? " cryptocurrency" : "funds" === t.type ? "" : " stock"} today!`,
+      lead: FL_I18N.L("INVEST_INVEST_IN_THE_TODAY", { NAME: t.name, VALUE: a ? "" : "crypto" === t.type ? " cryptocurrency" : "funds" === t.type ? "" : " stock" }),
       choices: [
         [
-          "Buy it",
+          FL_I18N.L("MILEV_GREENBERETS_BUY_IT"),
           () =>
             (function (e, t) {
               if (ve(e)) return;
@@ -1608,43 +1608,43 @@
                 o = a ? "bonds" : e.type,
                 s = a ? N() : n.sec[e.id].price,
                 i = Math.round(t * s);
-              if (!t) return notice("Investing", "You didn't pick how many to buy.", Ie(o), !0);
+              if (!t) return notice(FL_I18N.L("SPEND_EVENTS_INVESTING"), FL_I18N.L("INVEST_YOU_DIDN_T_PICK_HOW"), Ie(o), !0);
               if (i > state.money)
-                return notice("Insufficient funds", `You can't afford that much ${e.name}.`, Ie(o), !0);
+                return notice(FL_I18N.L("INVEST_INSUFFICIENT_FUNDS"), FL_I18N.L("INVEST_YOU_CAN_T_AFFORD_THAT", { NAME: e.name }), Ie(o), !0);
               const r = a
                 ? `${t} ${e.name}${1 === t ? "" : "s"}`
                 : `${(+(+t).toFixed(4)).toLocaleString("en-US")} ${e.tick || e.name}`;
-              iosConfirm("Confirm Purchase", `Buy ${r} for ${usd(i)}?`, () => {
+              iosConfirm(FL_I18N.L("INVEST_CONFIRM_PURCHASE"), FL_I18N.L("INVEST_BUY_FOR", { R: r, USD: usd(i) }), () => {
                 (state.money -= i), (n.flow += i), renderStats();
                 const r = Oe(e, t, i);
                 "crypto" === e.type && Ye("bought", e, t, i, s),
                   play("choice"),
-                  say(`I bought ${je(t, e, !0)} for ${usd(i)}.`),
+                  say(FL_I18N.L("INVEST_I_BOUGHT_FOR", { JE: je(t, e, !0), USD: usd(i) })),
                   notice(
                     Fe[o],
-                    `You bought ${je(t, e, !0)}.`,
+                    FL_I18N.L("INVEST_YOU_BOUGHT", { JE: je(t, e, !0) }),
                     Ie(o),
                     !0,
                     Pe([
                       Re(e),
-                      [a ? "Price per Bond" : "Price", a ? usd(s) : de(s)],
-                      ["Paid", usd(i)],
-                      ["Cash Left", usd(state.money)],
-                      ["Current Holding", `${je(r.units, e)} (${usd(Math.round(Q(r)))})`],
+                      [a ? FL_I18N.L("INVEST_PRICE_PER_BOND") : FL_I18N.L("HOUSING_CARS_PRICE"), a ? usd(s) : de(s)],
+                      [FL_I18N.L("ACCOUNT_SECURITY_PAID"), usd(i)],
+                      [FL_I18N.L("INVEST_CASH_LEFT"), usd(state.money)],
+                      [FL_I18N.L("INVEST_CURRENT_HOLDING"), `${je(r.units, e)} (${usd(Math.round(Q(r)))})`],
                     ]),
                   );
               });
             })(t, b()),
           "dark",
         ],
-        ...(a ? [] : [["Live Chart", () => setTimeout(() => Et(t, () => Ee(t)), 50)]]),
+        ...(a ? [] : [[FL_I18N.L("INVEST_LIVE_CHART"), () => setTimeout(() => Et(t, () => Ee(t)), 50)]]),
         ...("crypto" === t.type
           ? [
-              ["Copy wallet address", () => setTimeout(() => Xt(t, () => Ee(t)), 50)],
-              ["View seed phrase", () => setTimeout(() => Qt(t, () => Ee(t)), 50)],
+              [FL_I18N.L("INVEST_COPY_WALLET_ADDRESS"), () => setTimeout(() => Xt(t, () => Ee(t)), 50)],
+              [FL_I18N.L("INVEST_VIEW_SEED_PHRASE"), () => setTimeout(() => Qt(t, () => Ee(t)), 50)],
             ]
           : []),
-        ["Ask for someone's opinion", () => setTimeout(() => nt(t), 50)],
+        [FL_I18N.L("INVEST_ASK_FOR_SOMEONE_S_OPINION"), () => setTimeout(() => nt(t), 50)],
       ],
     }),
       ev.querySelector(".jcw").classList.add("invc");
@@ -1655,7 +1655,7 @@
         $e(
           r.hist,
           "crypto" === t.type
-            ? `Price since ${Math.max(p(t), Math.min(state.birthYear, h() - 1))}`
+            ? FL_I18N.L("INVEST_PRICE_SINCE", { MAX: Math.max(p(t), Math.min(state.birthYear, h() - 1)) })
             : null,
         ),
       );
@@ -1667,7 +1667,7 @@
       value: f ? Math.max(u, +(Math.floor(f / 2 / u) * u).toFixed(2)) : 0,
       fmt: (e) => (u < 1 ? "" + +e.toFixed(2) : e.toLocaleString("en-US")),
       preview: (e) =>
-        `<b>Cost:</b> ${usd(Math.round(e * d))}<small>${de(d)} each · ${usd(Math.max(0, state.money - Math.round(e * d)))} cash left</small>`,
+        `<b>${FL_I18N.L("RELATIONSHIPS_AND_COST")}</b> ${usd(Math.round(e * d))}<small>${FL_I18N.L("INVEST_EACH_CASH_LEFT", { DE: de(d), USD: usd(Math.max(0, state.money - Math.round(e * d))) })}</small>`,
     });
   }
   const Pe = (e) =>
@@ -1677,17 +1677,17 @@
       return t.kind
         ? `${a} ${t.name}${1 === e ? "" : "s"}`
         : "crypto" === t.type
-          ? `${a} ${t.name} ${n ? "token" : "Token"}${1 === e ? "" : "s"}`
-          : `${a} share${1 === e ? "" : "s"} of ${t.name}`;
+          ? `${a} ${t.name} ${n ? "token" : FL_I18N.L("INVEST_TOKEN")}${1 === e ? "" : "s"}`
+          : FL_I18N.L("INVEST_SHARE_OF", { A: a, VALUE: 1 === e ? "" : "s", NAME: t.name });
     },
     Re = (e) =>
-      e.kind ? ["Bond", `${e.name} (${e.term}-Yr)`] : [s[e.type], e.tick ? `${e.name} (${e.tick})` : e.name],
+      e.kind ? [FL_I18N.L("INVEST_BOND_2"), `${e.name} (${e.term}-Yr)`] : [s[e.type], e.tick ? `${e.name} (${e.tick})` : e.name],
     Fe = {
-      crypto: "Coins > dollars",
-      stocks: "Shareholder",
-      penny: "Small-time investor",
-      funds: "Diversified",
-      bonds: "Safe and sound",
+      crypto: FL_I18N.L("INVEST_COINS_DOLLARS"),
+      stocks: FL_I18N.L("INVEST_SHAREHOLDER"),
+      penny: FL_I18N.L("INVEST_SMALL_TIME_INVESTOR"),
+      funds: FL_I18N.L("INVEST_DIVERSIFIED"),
+      bonds: FL_I18N.L("INVEST_SAFE_AND_SOUND"),
     };
   function Oe(e, t, n, a, o) {
     const s = z();
@@ -1729,12 +1729,12 @@
     const s = state.birthYear + state.age,
       i =
         s < 2012
-          ? "Mt. Gox"
+          ? FL_I18N.L("INVEST_MT_GOX")
           : s < 2014
-            ? ["Mt. Gox", "Coinbase"][Math.floor(2 * Math.random())]
+            ? [FL_I18N.L("INVEST_MT_GOX"), FL_I18N.L("EMAIL_POOL_COINBASE")][Math.floor(2 * Math.random())]
             : s < 2017
-              ? "Coinbase"
-              : ["Coinbase", "Binance", "Kraken"][Math.floor(3 * Math.random())],
+              ? FL_I18N.L("EMAIL_POOL_COINBASE")
+              : [FL_I18N.L("EMAIL_POOL_COINBASE"), FL_I18N.L("INVEST_BINANCE"), FL_I18N.L("EMAIL_POOL_KRAKEN")][Math.floor(3 * Math.random())],
       r = +(+n).toPrecision(5),
       c = t.tick || t.name;
     if ("bought" === e) {
@@ -1744,8 +1744,8 @@
     window.MAIL_MAIN &&
       window.MAIL_MAIN(
         i,
-        `Your ${"bought" === e ? "purchase" : "sale"} receipt: ${r} ${c}`,
-        `You ${e} ${r} ${t.name} (${c}) at ${de(o)} each.<br><b>Total:</b> ${usd(Math.round(a))}<br><b>Order ID:</b> ${Math.random().toString(36).slice(2, 10).toUpperCase()}<br><br>Thank you for trading with ${i}.`,
+        FL_I18N.L("INVEST_YOUR_RECEIPT", { VALUE: "bought" === e ? "purchase" : "sale", R: r, C: c }),
+        `${FL_I18N.L("INVEST_YOU_AT_EACH", { E: e, R: r, NAME: t.name, C: c, DE: de(o) })}<br><b>${FL_I18N.L("INVEST_TOTAL")}</b> ${usd(Math.round(a))}<br><b>${FL_I18N.L("INVEST_ORDER_ID")}</b> ${Math.random().toString(36).slice(2, 10).toUpperCase()}<br><br>${FL_I18N.L("INVEST_THANK_YOU_FOR_TRADING_WITH", { I: i })}`,
         `no-reply@${i.toLowerCase().replace(/[^a-z]/g, "")}.com`,
       );
   }
@@ -1759,56 +1759,56 @@
       i = Q(t),
       r = !t.bond && a.sec[t.id].dead,
       c = { crypto: "cryptocurrency", stocks: "stock", penny: "stock", funds: "fund", bonds: "bond" }[s],
-      d = [["Current Holding", je(t.units, o)], Re(o)];
+      d = [[FL_I18N.L("INVEST_CURRENT_HOLDING"), je(t.units, o)], Re(o)];
     if (t.bond)
       d.push(
-        ["Coupon", `${he(t.cpn)} (${usd(Math.round(t.units * D() * t.cpn))} a year)`],
-        ["Matures", `Age ${t.mat}`],
+        [FL_I18N.L("INVEST_COUPON"), FL_I18N.L("INVEST_A_YEAR", { HE: he(t.cpn), USD: usd(Math.round(t.units * D() * t.cpn)) })],
+        [FL_I18N.L("INVEST_MATURES"), FL_I18N.L("INVEST_AGE_2", { MAT: t.mat })],
       );
     else {
       const e = a.sec[t.id];
       d.push(
-        ["Current Price", `<span data-live="pp:${t.id}" data-v="${e.price}">${de(e.price)}</span>`],
-        ["Today", `<span data-live="pd:${t.id}">${ue(e.prevDay ? e.price / e.prevDay - 1 : 0)}</span>`],
-        ["1-Yr Return", le(e.last)],
+        [FL_I18N.L("INVEST_CURRENT_PRICE"), `<span data-live="pp:${t.id}" data-v="${e.price}">${de(e.price)}</span>`],
+        [FL_I18N.L("INVEST_TODAY"), `<span data-live="pd:${t.id}">${ue(e.prevDay ? e.price / e.prevDay - 1 : 0)}</span>`],
+        [FL_I18N.L("INVEST_1_YR_RETURN"), le(e.last)],
       );
     }
     const l = (e, n) =>
       t.bond || r ? n : `<span data-live="${e}:${t.uid}" data-v="${"hu" === e ? i - t.cost : i}">${n}</span>`;
     d.push(
-      ["Current Value", l("hv", usd(Math.round(i)))],
-      ["Cost Basis", usd(Math.round(t.cost))],
-      ["Unrealized", l("hu", pe(i - t.cost))],
+      [FL_I18N.L("INVEST_CURRENT_VALUE"), l("hv", usd(Math.round(i)))],
+      [FL_I18N.L("INVEST_COST_BASIS"), usd(Math.round(t.cost))],
+      [FL_I18N.L("INVEST_UNREALIZED"), l("hu", pe(i - t.cost))],
     ),
-      t.adv && d.push(["Managed By", `${a.adv ? a.adv.p.first : "your advisor"}`]);
+      t.adv && d.push([FL_I18N.L("INVEST_MANAGED_BY"), `${a.adv ? a.adv.p.first : FL_I18N.L("INVEST_YOUR_ADVISOR")}`]);
     const u = t.bond
-        ? [["Safety", Math.round(100 - Math.min(95, 700 * t.bond.def))]]
+        ? [[FL_I18N.L("SOCIAL_ACCOUNTS_SAFETY"), Math.round(100 - Math.min(95, 700 * t.bond.def))]]
         : "crypto" === s
-          ? [["Trendiness", G(a.sec[t.id]), fe(G(a.sec[t.id]))]]
+          ? [[FL_I18N.L("INVEST_TRENDINESS"), G(a.sec[t.id]), fe(G(a.sec[t.id]))]]
           : [],
       p = t.bond ? a.bonds.find((e) => e.id === t.id) : r ? null : o;
     jCard({
-      tag: "Investing",
+      tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
       iconSrc: e(o.icon),
       title: o.name,
       close: n,
       rows: d,
       bars: u,
-      lead: r ? `${o.name} failed. The coins are worthless.` : "",
+      lead: r ? FL_I18N.L("INVEST_FAILED_THE_COINS_ARE_WORTHLESS", { NAME: o.name }) : "",
       choices: [
-        ...(t.bond || r ? [] : [["Live Chart", () => setTimeout(() => Et(o, () => Ne(t, n)), 50)]]),
-        ...(p && !t.adv ? [[`Buy more of this ${c}`, () => setTimeout(() => Ee(p), 50)]] : []),
+        ...(t.bond || r ? [] : [[FL_I18N.L("INVEST_LIVE_CHART"), () => setTimeout(() => Et(o, () => Ne(t, n)), 50)]]),
+        ...(p && !t.adv ? [[FL_I18N.L("INVEST_BUY_MORE_OF_THIS", { C: c }), () => setTimeout(() => Ee(p), 50)]] : []),
         ...("crypto" !== s || r
           ? []
           : [
-              ["Copy wallet address", () => setTimeout(() => Xt(o, () => Ne(t, n)), 50)],
-              ["View seed phrase", () => setTimeout(() => Qt(o, () => Ne(t, n)), 50)],
+              [FL_I18N.L("INVEST_COPY_WALLET_ADDRESS"), () => setTimeout(() => Xt(o, () => Ne(t, n)), 50)],
+              [FL_I18N.L("INVEST_VIEW_SEED_PHRASE"), () => setTimeout(() => Qt(o, () => Ne(t, n)), 50)],
             ]),
         ...("crypto" !== s || r || t.adv
           ? []
           : [
               [
-                "Swap to another crypto",
+                FL_I18N.L("INVEST_SWAP_TO_ANOTHER_CRYPTO"),
                 () =>
                   setTimeout(
                     () =>
@@ -1821,46 +1821,46 @@
                           );
                         if (!i.length)
                           return notice(
-                            "Swap",
-                            "There are no other cryptocurrencies to swap into right now.",
+                            FL_I18N.L("INVEST_SWAP"),
+                            FL_I18N.L("INVEST_THERE_ARE_NO_OTHER_CRYPTOCURRENCIES"),
                             n,
                             !0,
                           );
                         const r = window.SIMSWAP && SIMSWAP.trail(t.id);
                         let c = () => t.units;
                         jCard({
-                          tag: "Investing",
+                          tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
                           iconSrc: e(o.icon),
-                          title: `Swap ${o.name}`,
+                          title: FL_I18N.L("INVEST_SWAP_2", { NAME: o.name }),
                           close: n,
-                          lead: `Trade some of your ${o.name} for another cryptocurrency.${r ? "<br><br>Moving stolen coins from one cryptocurrency to another makes them harder to trace." : ""}`,
+                          lead: FL_I18N.L("INVEST_TRADE_SOME_OF_YOUR_FOR", { NAME: o.name, VALUE: r ? "<br><br>Moving stolen coins from one cryptocurrency to another makes them harder to trace." : "" }),
                           rows: [
-                            ["Current Holding", `${je(t.units, o)} (${usd(Math.round(Q(t)))})`],
-                            ["Exchange Fee", "0.5%"],
-                            ...(r ? [["Traceability", r]] : []),
+                            [FL_I18N.L("INVEST_CURRENT_HOLDING"), `${je(t.units, o)} (${usd(Math.round(Q(t)))})`],
+                            [FL_I18N.L("INVEST_EXCHANGE_FEE"), "0.5%"],
+                            ...(r ? [[FL_I18N.L("INVEST_TRACEABILITY"), r]] : []),
                           ],
                           choices: [
                             [
-                              "Swap it",
+                              FL_I18N.L("INVEST_SWAP_IT"),
                               () =>
                                 (function (e, t, n, a) {
                                   const o = z(),
                                     s = X(e),
                                     i = k[n];
                                   if (!t)
-                                    return notice("Investing", "You didn't pick how much to swap.", a, !0);
+                                    return notice(FL_I18N.L("SPEND_EVENTS_INVESTING"), FL_I18N.L("INVEST_YOU_DIDN_T_PICK_HOW_2"), a, !0);
                                   if (!i || !o.sec[n] || o.sec[n].dead)
                                     return notice(
-                                      "Swap",
-                                      "That cryptocurrency is not trading right now.",
+                                      FL_I18N.L("INVEST_SWAP"),
+                                      FL_I18N.L("INVEST_THAT_CRYPTOCURRENCY_IS_NOT_TRADING"),
                                       a,
                                       !0,
                                     );
                                   const r = t >= e.units - 0.005,
                                     c = r ? e.units : t;
                                   iosConfirm(
-                                    "Confirm Swap",
-                                    `Swap ${r ? "all of your" : (+(+c).toFixed(4)).toLocaleString("en-US")} ${s.tick || s.name} for ${i.tick || i.name}?`,
+                                    FL_I18N.L("INVEST_CONFIRM_SWAP"),
+                                    FL_I18N.L("INVEST_SWAP_FOR", { VALUE: r ? FL_I18N.L("INVEST_ALL_OF_YOUR") : (+(+c).toFixed(4)).toLocaleString("en-US"), TICK: s.tick || s.name, TICK_2: i.tick || i.name }),
                                     () => {
                                       const t = e.cost * (r ? 1 : c / e.units),
                                         { got: d } = He(e, r ? 1 : c / e.units),
@@ -1870,17 +1870,17 @@
                                       window.SIMSWAP && SIMSWAP.moved(e.id, n, c, u),
                                         renderStats(),
                                         play("choice"),
-                                        say(`I swapped ${je(c, s, !0)} for ${je(u, i, !0)}.`),
+                                        say(FL_I18N.L("INVEST_I_SWAPPED_FOR", { JE: je(c, s, !0), JE_2: je(u, i, !0) })),
                                         notice(
-                                          "Swapped",
-                                          `You swapped ${je(c, s, !0)} for ${je(u, i, !0)}.`,
+                                          FL_I18N.L("INVEST_SWAPPED"),
+                                          FL_I18N.L("INVEST_YOU_SWAPPED_FOR", { JE: je(c, s, !0), JE_2: je(u, i, !0) }),
                                           a,
                                           !0,
                                           Pe([
-                                            ["Swapped Out", `${je(c, s)} (${usd(d)})`],
-                                            ["Exchange Fee", usd(Math.round(d - l))],
-                                            ["Received", `${je(u, i)} (${usd(Math.round(l))})`],
-                                            ["New Holding", `${je(p.units, i)}`],
+                                            [FL_I18N.L("INVEST_SWAPPED_OUT"), `${je(c, s)} (${usd(d)})`],
+                                            [FL_I18N.L("INVEST_EXCHANGE_FEE"), usd(Math.round(d - l))],
+                                            [FL_I18N.L("INVEST_RECEIVED"), `${je(u, i)} (${usd(Math.round(l))})`],
+                                            [FL_I18N.L("INVEST_NEW_HOLDING"), `${je(p.units, i)}`],
                                           ]),
                                         );
                                     },
@@ -1894,13 +1894,13 @@
                         const d = ev.querySelector(".ev-btn");
                         d.insertAdjacentHTML(
                           "beforebegin",
-                          `<label class="hr-lab">Swap into:</label><div class="hr-sel"><select id="swapTo">${i.map((e) => `<option value="${e.id}">${qe(e)}</option>`).join("")}</select></div>`,
+                          `<label class="hr-lab">${FL_I18N.L("INVEST_SWAP_INTO")}</label><div class="hr-sel"><select id="swapTo">${i.map((e) => `<option value="${e.id}">${qe(e)}</option>`).join("")}</select></div>`,
                         );
                         const l = Number.isInteger(+(+t.units).toFixed(6)) ? 1 : 0.01,
                           u = 1 === l ? Math.round(t.units) : +(+t.units).toFixed(2),
                           p = (e) => (l < 1 ? "" + +e.toFixed(2) : e.toLocaleString("en-US"));
                         (c = Be(d, {
-                          lab: `Swap ${o.tick || o.name}`,
+                          lab: FL_I18N.L("INVEST_SWAP_3", { TICK: o.tick || o.name }),
                           max: u,
                           step: l,
                           value: u,
@@ -1908,7 +1908,7 @@
                           preview: (e) => {
                             const t = k[document.getElementById("swapTo").value],
                               n = e * s * 0.995;
-                            return `<b>You get:</b> ${+(n / a.sec[t.id].price).toPrecision(6)} ${t.tick || t.name}<small>Worth ${usd(Math.round(n))} after the fee</small>`;
+                            return `<b>${FL_I18N.L("INVEST_YOU_GET")}</b> ${+(n / a.sec[t.id].price).toPrecision(6)} ${t.tick || t.name}<small>${FL_I18N.L("INVEST_WORTH_AFTER_THE_FEE", { USD: usd(Math.round(n)) })}</small>`;
                           },
                         })),
                           (document.getElementById("swapTo").onchange = () =>
@@ -1918,14 +1918,14 @@
                   ),
               ],
             ]),
-        [r ? "Write it off" : "Sell some of it", () => setTimeout(() => ze(t, n), 50)],
+        [r ? FL_I18N.L("INVEST_WRITE_IT_OFF") : FL_I18N.L("INVEST_SELL_SOME_OF_IT"), () => setTimeout(() => ze(t, n), 50)],
       ],
     });
     const h = "crypto" === s && !r && window.SIMSWAP && SIMSWAP.trail(t.id);
     h &&
       ev
         .querySelector("table")
-        .insertAdjacentHTML("beforeend", `<tr><td><b>Traceability:</b> ${h}</td></tr>`),
+        .insertAdjacentHTML("beforeend", `<tr><td><b>${FL_I18N.L("INVEST_TRACEABILITY_2")}</b> ${h}</td></tr>`),
       ev.querySelector(".jcw").classList.add("invc"),
       t.bond || r || ev.querySelector(".ev-btn").insertAdjacentHTML("beforebegin", $e(a.sec[t.id].hist));
   }
@@ -1933,45 +1933,45 @@
     const a = X(t),
       o = Z(t),
       s = Q(t) / t.units,
-      i = { crypto: "cryptocurrency", bonds: "bonds", funds: "fund shares" }[o] || "shares";
+      i = { crypto: "cryptocurrency", bonds: "bonds", funds: FL_I18N.L("INVEST_FUND_SHARES") }[o] || "shares";
     let r = () => t.units;
     jCard({
-      tag: "Investing",
+      tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
       iconSrc: e(a.icon),
       title: a.name,
       close: n,
-      lead: `Sell some of your ${i} today!${t.adv ? "<br><br>This holding is managed by your advisor. Selling it takes the money out of their account." : ""}`,
+      lead: FL_I18N.L("INVEST_SELL_SOME_OF_YOUR_TODAY", { I: i, VALUE: t.adv ? "<br><br>This holding is managed by your advisor. Selling it takes the money out of their account." : "" }),
       rows: [
-        ["Current Holding", `${je(t.units, a)} (${usd(Math.round(Q(t)))})`],
+        [FL_I18N.L("INVEST_CURRENT_HOLDING"), `${je(t.units, a)} (${usd(Math.round(Q(t)))})`],
         Re(a),
-        ...(t.bond ? [] : [["Current Price", de(z().sec[t.id].price)]]),
+        ...(t.bond ? [] : [[FL_I18N.L("INVEST_CURRENT_PRICE"), de(z().sec[t.id].price)]]),
       ],
       choices: [
         [
-          "Sell it",
+          FL_I18N.L("MILEV_RAIDERS_SELL_IT"),
           () =>
             (function (e, t, n) {
               z();
               const a = X(e);
-              if (!t) return notice("Investing", "You didn't pick how many to sell.", n, !0);
+              if (!t) return notice(FL_I18N.L("SPEND_EVENTS_INVESTING"), FL_I18N.L("INVEST_YOU_DIDN_T_PICK_HOW_3"), n, !0);
               const o = t >= e.units - 0.005,
                 s = o ? e.units : t;
               iosConfirm(
-                "Confirm Sale",
-                `Sell ${o ? "all of your" : (+(+s).toFixed(4)).toLocaleString("en-US")} ${a.tick || a.name}${o ? " holding" : ""} for ${usd(Math.round((Q(e) * s) / e.units))}?`,
+                FL_I18N.L("INVEST_CONFIRM_SALE"),
+                FL_I18N.L("INVEST_SELL_FOR", { VALUE: o ? FL_I18N.L("INVEST_ALL_OF_YOUR") : (+(+s).toFixed(4)).toLocaleString("en-US"), TICK: a.tick || a.name, VALUE_2: o ? " holding" : "", USD: usd(Math.round((Q(e) * s) / e.units)) }),
                 () => We(e, s, o, n),
               );
             })(t, r(), n),
           "dark",
         ],
-        ["Ask for someone's opinion", () => setTimeout(() => nt(a, () => ze(t, n)), 50)],
+        [FL_I18N.L("INVEST_ASK_FOR_SOMEONE_S_OPINION"), () => setTimeout(() => nt(a, () => ze(t, n)), 50)],
       ],
     }),
       ev.querySelector(".jcw").classList.add("invc");
     const c = Number.isInteger(+(+t.units).toFixed(6)) ? 1 : 0.01,
       d = 1 === c ? Math.round(t.units) : +(+t.units).toFixed(2);
     r = Be(ev.querySelector(".ev-btn"), {
-      lab: `Sell ${a.tick || (a.kind ? "bonds" : "shares")}`,
+      lab: FL_I18N.L("INVEST_SELL", { TICK: a.tick || (a.kind ? "bonds" : "shares") }),
       max: d,
       step: c,
       value: d,
@@ -1980,7 +1980,7 @@
         const n = Math.min(1, e / t.units),
           a = Math.round(e * s),
           o = t.cost * n;
-        return `<b>Proceeds:</b> ${usd(a)}<small>Cost basis removed ${usd(Math.round(o))} · ${a - o >= 0 ? "profit" : "loss"} ${usd(Math.abs(Math.round(a - o)))}</small>`;
+        return `<b>${FL_I18N.L("INVEST_PROCEEDS_2")}</b> ${usd(a)}<small>${FL_I18N.L("INVEST_COST_BASIS_REMOVED_2", { USD: usd(Math.round(o)), VALUE: a - o >= 0 ? "profit" : "loss", USD_2: usd(Math.abs(Math.round(a - o))) })}</small>`;
       },
     });
   }
@@ -2000,22 +2000,22 @@
         "crypto" === s.type && window.SIMSWAP && SIMSWAP.cashed(s.id, t, i),
         say(
           n
-            ? `I sold off my entire ${s.name} holding for ${usd(i)}.`
-            : `I sold ${je(t, s, !0)} for ${usd(i)}.`,
+            ? FL_I18N.L("INVEST_I_SOLD_OFF_MY_ENTIRE", { NAME: s.name, USD: usd(i) })
+            : FL_I18N.L("INVEST_I_SOLD_FOR", { JE: je(t, s, !0), USD: usd(i) }),
         );
       const d = s.kind ? "bonds" : "crypto" === s.type ? "tokens" : "shares",
         l = c > 0 ? () => Ge(s, t, i, c, a) : a;
       notice(
-        n ? "I'm out" : "Cashing out",
+        n ? FL_I18N.L("INVEST_I_M_OUT") : FL_I18N.L("INVEST_CASHING_OUT"),
         n
-          ? `You sold all of your ${s.name} ${d}.`
-          : `You sold ${(+(+t).toFixed(4)).toLocaleString("en-US")} of your ${s.name} ${d}.`,
+          ? FL_I18N.L("INVEST_YOU_SOLD_ALL_OF_YOUR", { NAME: s.name, D: d })
+          : FL_I18N.L("INVEST_YOU_SOLD_OF_YOUR", { TO_LOCALE_STRING: (+(+t).toFixed(4)).toLocaleString("en-US"), NAME: s.name, D: d }),
         l,
         !0,
         Pe([
-          ["Sold Amount", `${je(t, s)} (${usd(i)})`],
-          ["Cost Basis Removed", usd(Math.round(i - c))],
-          [c >= 0 ? "Realized Profit" : "Realized Loss", usd(Math.abs(c))],
+          [FL_I18N.L("INVEST_SOLD_AMOUNT"), `${je(t, s)} (${usd(i)})`],
+          [FL_I18N.L("INVEST_COST_BASIS_REMOVED"), usd(Math.round(i - c))],
+          [c >= 0 ? FL_I18N.L("INVEST_REALIZED_PROFIT") : FL_I18N.L("INVEST_REALIZED_LOSS"), usd(Math.abs(c))],
         ]),
       ),
         c > 0 && chaChing();
@@ -2023,37 +2023,37 @@
   }
   const Ue = () => {
     const e = w.find((e) => e[0] === state.country);
-    return e ? `${"us" === e[0] ? "American" : e[1]} government` : "government";
+    return e ? FL_I18N.L("INVEST_GOVERNMENT", { VALUE: "us" === e[0] ? FL_I18N.L("INVEST_AMERICAN") : e[1] }) : "government";
   };
   function Ge(n, a, o, s, i) {
     const r = Math.max(1, Math.round(s * t.taxRate)),
       c = n.kind ? "bond" : "crypto" === n.type ? "crypto" : "investment";
     jCard({
-      tag: "Investing",
+      tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
       iconSrc: e("taxes"),
-      title: "Taxes",
+      title: FL_I18N.L("SPEND_EVENTS_TAXES"),
       surprise: !0,
-      lead: `You made a profit on your recent sale of ${n.name} and owe the ${Ue()} taxes in the amount of ${usd(r)}.<br><br>What will you do?`,
+      lead: `${FL_I18N.L("INVEST_YOU_MADE_A_PROFIT_ON", { NAME: n.name, UE: Ue(), USD: usd(r) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       rows: [
-        ["Sold For", usd(o)],
-        ["Earnings", usd(s)],
-        ["Tax Due", usd(r)],
+        [FL_I18N.L("INVEST_SOLD_FOR"), usd(o)],
+        [FL_I18N.L("INVEST_EARNINGS"), usd(s)],
+        [FL_I18N.L("INVEST_TAX_DUE"), usd(r)],
       ],
       choices: [
         [
-          "Report the sale and pay the tax",
+          FL_I18N.L("INVEST_REPORT_THE_SALE_AND_PAY"),
           () => {
             (state.money = Math.max(0, state.money - r)),
               renderStats(),
-              say(`I reported my ${c} earnings and paid ${usd(r)} in taxes.`),
+              say(FL_I18N.L("INVEST_I_REPORTED_MY_EARNINGS_AND", { C: c, USD: usd(r) })),
               ("crypto" === c && window.SIMSWAP && SIMSWAP.taxed(n.id, a, o)) || (i && i());
           },
         ],
         [
-          "Don't report the sale",
+          FL_I18N.L("INVEST_DON_T_REPORT_THE_SALE"),
           () => {
             (z().evaded ||= []).push({ age: state.age, gain: s, tax: r, name: n.name, kind: c }),
-              say(`I decided not to report my ${c} earnings.`),
+              say(FL_I18N.L("INVEST_I_DECIDED_NOT_TO_REPORT", { C: c })),
               i && i();
           },
         ],
@@ -2097,16 +2097,16 @@
         }),
       o =
         e.stockHealth >= 60
-          ? "Economists predict a strong year for the stock market"
+          ? FL_I18N.L("INVEST_ECONOMISTS_PREDICT_A_STRONG_YEAR")
           : e.stockHealth <= 40
-            ? "Recession fears grip the stock market"
-            : "Stock market expected to hold steady",
+            ? FL_I18N.L("INVEST_RECESSION_FEARS_GRIP_THE_STOCK")
+            : FL_I18N.L("INVEST_STOCK_MARKET_EXPECTED_TO_HOLD"),
       s =
         e.bondHealth >= 60
-          ? "Government bond outlook improves"
+          ? FL_I18N.L("INVEST_GOVERNMENT_BOND_OUTLOOK_IMPROVES")
           : e.bondHealth <= 40
-            ? "Government bond outlook weakens"
-            : "Bond markets quiet";
+            ? FL_I18N.L("INVEST_GOVERNMENT_BOND_OUTLOOK_WEAKENS")
+            : FL_I18N.L("INVEST_BOND_MARKETS_QUIET");
     e.news = {
       year: e.mYear,
       items: [
@@ -2128,17 +2128,17 @@
       }, 50),
     Qe = () => [
       ...aliveParents().map((e) => [e, `your ${e.role.toLowerCase()}, ${e.first}`]),
-      ...(state.friends || []).map((e) => [e, `your friend, ${e.first}`]),
+      ...(state.friends || []).map((e) => [e, FL_I18N.L("RELATIONSHIPS_AND_YOUR_FRIEND", { FIRST: e.first })]),
       ...(state.lovers || [])
         .filter((e) => e.main)
         .map((e) => [e, `your ${loverTitle(e).toLowerCase()}, ${e.first}`]),
     ],
     Je = [
-      "a guy at the gym",
-      "your barber",
-      "a stranger on the bus",
-      "your mail carrier",
-      "a crypto bro at a party",
+      FL_I18N.L("INVEST_A_GUY_AT_THE_GYM"),
+      FL_I18N.L("INVEST_YOUR_BARBER"),
+      FL_I18N.L("INVEST_A_STRANGER_ON_THE_BUS"),
+      FL_I18N.L("INVEST_YOUR_MAIL_CARRIER"),
+      FL_I18N.L("INVEST_A_CRYPTO_BRO_AT_A"),
     ];
   function et(e) {
     const n = z(),
@@ -2156,51 +2156,51 @@
   function tt(e, t) {
     return e.kind
       ? t
-        ? `${e.name.replace(/ Bond$/, "")} bonds are as safe as it gets`
-        : `${e.name.replace(/ Bond$/, "")} is going to default, mark their words`
+        ? FL_I18N.L("INVEST_BONDS_ARE_AS_SAFE_AS", { REPLACE: e.name.replace(/ Bond$/, "") })
+        : FL_I18N.L("INVEST_IS_GOING_TO_DEFAULT_MARK", { REPLACE: e.name.replace(/ Bond$/, "") })
       : t
-        ? `${e.name} is going to the moon`
-        : `${e.name} is about to crash`;
+        ? FL_I18N.L("INVEST_IS_GOING_TO_THE_MOON", { NAME: e.name })
+        : FL_I18N.L("INVEST_IS_ABOUT_TO_CRASH", { NAME: e.name });
   }
   function nt(t, n = () => Ee(t)) {
     const a = et(t);
-    a.logged || ((a.logged = !0), say(`I asked ${a.who.replace(/^your/, "my")} about ${t.name}.`)),
+    a.logged || ((a.logged = !0), say(FL_I18N.L("INVEST_I_ASKED_ABOUT", { REPLACE: a.who.replace(/^your/, "my"), NAME: t.name }))),
       jCard({
-        tag: "Investing",
+        tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
         iconSrc: e("opinion"),
-        title: "Opinion",
-        lead: `You asked ${a.who}${a.who.includes(",") ? "," : ""} about ${t.name}.<br><br>They said ${tt(t, a.says)}.`,
-        bars: [["Confidence", a.conf]],
+        title: FL_I18N.L("MONEY_AND_OPINION"),
+        lead: `${FL_I18N.L("INVEST_YOU_ASKED_ABOUT", { WHO: a.who, VALUE: a.who.includes(",") ? "," : "", NAME: t.name })}<br><br>${FL_I18N.L("INVEST_THEY_SAID", { TT: tt(t, a.says) })}`,
+        bars: [[FL_I18N.L("SALON_SURGERY_CONFIDENCE"), a.conf]],
         choices: [["OK", () => setTimeout(n, 50)]],
       });
   }
   const at = [
-      "Former hedge fund analyst who left Wall Street for a quieter life.",
-      "Built a client list one dentist at a time.",
-      "Swears by low-cost index funds.",
-      "Loves a good turnaround story.",
-      "Claims to have called the last three crashes.",
-      "Night-school MBA, day-one hustle.",
-      "Third-generation money manager.",
-      "Got into finance after winning a stock-picking contest in high school.",
-      "Reads every annual report cover to cover.",
-      "Believes crypto is the future. Mostly.",
+      FL_I18N.L("INVEST_FORMER_HEDGE_FUND_ANALYST_WHO"),
+      FL_I18N.L("INVEST_BUILT_A_CLIENT_LIST_ONE"),
+      FL_I18N.L("INVEST_SWEARS_BY_LOW_COST_INDEX"),
+      FL_I18N.L("INVEST_LOVES_A_GOOD_TURNAROUND_STORY"),
+      FL_I18N.L("INVEST_CLAIMS_TO_HAVE_CALLED_THE"),
+      FL_I18N.L("INVEST_NIGHT_SCHOOL_MBA_DAY_ONE"),
+      FL_I18N.L("INVEST_THIRD_GENERATION_MONEY_MANAGER"),
+      FL_I18N.L("INVEST_GOT_INTO_FINANCE_AFTER_WINNING"),
+      FL_I18N.L("INVEST_READS_EVERY_ANNUAL_REPORT_COVER"),
+      FL_I18N.L("INVEST_BELIEVES_CRYPTO_IS_THE_FUTURE"),
     ],
     ot = [
-      "a retired dentist",
-      "two pro bowlers",
-      "a minor TV chef",
-      "a local car dealer",
-      "a lottery winner",
-      "a famous magician",
-      "three orthodontists",
-      "a reality show runner-up",
-      "a pop star's accountant",
-      "a minor league coach",
-      "a cat food heiress",
-      "a weather anchor",
+      FL_I18N.L("HOUSING_CARS_A_RETIRED_DENTIST"),
+      FL_I18N.L("INVEST_TWO_PRO_BOWLERS"),
+      FL_I18N.L("INVEST_A_MINOR_TV_CHEF"),
+      FL_I18N.L("INVEST_A_LOCAL_CAR_DEALER"),
+      FL_I18N.L("ROYALTY_AND_A_LOTTERY_WINNER"),
+      FL_I18N.L("INVEST_A_FAMOUS_MAGICIAN"),
+      FL_I18N.L("INVEST_THREE_ORTHODONTISTS"),
+      FL_I18N.L("INVEST_A_REALITY_SHOW_RUNNER_UP"),
+      FL_I18N.L("INVEST_A_POP_STAR_S_ACCOUNTANT"),
+      FL_I18N.L("INVEST_A_MINOR_LEAGUE_COACH"),
+      FL_I18N.L("INVEST_A_CAT_FOOD_HEIRESS"),
+      FL_I18N.L("INVEST_A_WEATHER_ANCHOR"),
     ],
-    st = (e) => (e.risk < 0.35 ? "Conservative" : e.risk > 0.68 ? "Aggressive" : "Balanced");
+    st = (e) => (e.risk < 0.35 ? FL_I18N.L("INVEST_CONSERVATIVE") : e.risk > 0.68 ? FL_I18N.L("INVEST_AGGRESSIVE") : FL_I18N.L("INVEST_BALANCED"));
   function it() {
     const e = z();
     if (e.cands && e.cands.age === state.age) return e.cands.list;
@@ -2243,21 +2243,21 @@
     ct = (e, t = te()) => npcFace(t.p.look, t.p.g, rt(t), moodOf(t.p.rel), e),
     dt = (e) => ("f" === e.p.g ? "her" : "him"),
     lt = (e) => ("f" === e.p.g ? "she" : "he"),
-    ut = (e) => `${e.clients[0]}, ${e.clients[1]}, and ${e.clients[2]}`;
+    ut = (e) => FL_I18N.L("INVEST_AND", { CLIENTS: e.clients[0], CLIENTS_2: e.clients[1], CLIENTS_3: e.clients[2] });
   function pt() {
     if (ve()) return;
     if (te()) return St(Me);
     const t = it();
-    (sTitle.textContent = "FINANCIAL ADVISORS"),
+    (sTitle.textContent = FL_I18N.L("INVEST_FINANCIAL_ADVISORS")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = Me),
       (sList.innerHTML =
-        '<div class="sec">Available This Year</div>' +
+        `<div class="sec">${FL_I18N.L("INVEST_AVAILABLE_THIS_YEAR")}</div>` +
         t
           .map(
             (e, t) =>
-              `<div class="row" data-cand="${t}"><i class="cand-f" data-cf="${t}"></i><div class="t"><b>${e.p.first} ${e.p.last} <em>(${e.style})</em></b>${ye("Reputation", e.rep, "#2ea043")}<span>${Math.round(100 * e.fee)}% commission · ${e.exp} yrs experience</span></div>${CHEV}</div>`,
+              `<div class="row" data-cand="${t}"><i class="cand-f" data-cf="${t}"></i><div class="t"><b>${e.p.first} ${e.p.last} <em>(${e.style})</em></b>${ye(FL_I18N.L("CRIME_AND_REPUTATION"), e.rep, "#2ea043")}<span>${FL_I18N.L("INVEST_COMMISSION_YRS_EXPERIENCE", { ROUND: Math.round(100 * e.fee), EXP: e.exp })}</span></div>${CHEV}</div>`,
           )
           .join("")),
       sList.querySelectorAll("i.cand-f").forEach((e) => {
@@ -2271,32 +2271,32 @@
               (function (t) {
                 const n = `${t.p.first} ${t.p.last}`;
                 jCard({
-                  tag: "Advisor",
+                  tag: FL_I18N.L("INVEST_ADVISOR"),
                   person: { name: n, look: t.p.look, g: t.p.g, age: state.age + t.p.ageOffset },
                   iconSrc: e("advisor"),
-                  title: "Candidate",
+                  title: FL_I18N.L("INVEST_CANDIDATE"),
                   close: pt,
                   lead: `"${t.bio}"`,
                   rows: [
-                    ["Age", state.age + t.p.ageOffset],
-                    ["Experience", `${t.exp} years`],
-                    ["Investment Style", t.style],
-                    ["Commission", `${Math.round(100 * t.fee)}% of net realized gains`],
-                    ["Minimum Balance", usd(t.min)],
-                    ["Clients", `${t.clients[0]}, ${t.clients[1]}, and ${t.clients[2]}`],
+                    [FL_I18N.L("GAME_HTML_AGE"), state.age + t.p.ageOffset],
+                    [FL_I18N.L("INVEST_EXPERIENCE"), FL_I18N.L("INVEST_YEARS", { EXP: t.exp })],
+                    [FL_I18N.L("INVEST_INVESTMENT_STYLE"), t.style],
+                    [FL_I18N.L("JOBS_AND_COMMISSION"), FL_I18N.L("INVEST_OF_NET_REALIZED_GAINS", { ROUND: Math.round(100 * t.fee) })],
+                    [FL_I18N.L("INVEST_MINIMUM_BALANCE"), usd(t.min)],
+                    [FL_I18N.L("INVEST_CLIENTS"), FL_I18N.L("INVEST_AND", { CLIENTS: t.clients[0], CLIENTS_2: t.clients[1], CLIENTS_3: t.clients[2] })],
                   ],
-                  bars: [["Reputation", t.rep]],
+                  bars: [[FL_I18N.L("CRIME_AND_REPUTATION"), t.rep]],
                   choices: [
                     [
-                      `Hire ${t.p.first}`,
+                      FL_I18N.L("INVEST_HIRE", { FIRST: t.p.first }),
                       () =>
                         setTimeout(
                           () =>
                             (function (e) {
                               const t = "f" === e.p.g ? "she" : "he";
                               iosConfirm(
-                                "Hire Advisor",
-                                `${e.p.first} charges ${Math.round(100 * e.fee)}% of the net profits ${t} realizes for you, after past losses are made up. ${e.p.first} can only invest money you hand over (minimum ${usd(e.min)}). Automatic contributions start off.`,
+                                FL_I18N.L("INVEST_HIRE_ADVISOR"),
+                                FL_I18N.L("INVEST_CHARGES_OF_THE_NET_PROFITS", { FIRST: e.p.first, ROUND: Math.round(100 * e.fee), T: t, FIRST_2: e.p.first, USD: usd(e.min) }),
                                 () => ht({ c: e, first: !0 }),
                               );
                             })(t),
@@ -2320,27 +2320,27 @@
       s = Math.floor(state.money);
     if (s < o)
       return notice(
-        "Not enough",
+        FL_I18N.L("JOBS_AND_NOT_ENOUGH"),
         t
-          ? `${n.p.first} only takes clients with at least ${usd(o)} to invest.`
-          : "You don't have any money to give.",
+          ? FL_I18N.L("INVEST_ONLY_TAKES_CLIENTS_WITH_AT", { FIRST: n.p.first, USD: usd(o) })
+          : FL_I18N.L("RELATIONSHIPS_AND_YOU_DON_T_HAVE_ANY"),
         t ? pt : null,
         !0,
       );
     let i = () => 0;
     jCard({
-      tag: t ? "Advisor" : "Financial Advisor",
+      tag: t ? FL_I18N.L("INVEST_ADVISOR") : FL_I18N.L("JOBS_FINANCIAL_ADVISOR"),
       person: { name: a, look: n.p.look, g: n.p.g, age: state.age + n.p.ageOffset },
       iconSrc: "emoji/1f91d.png",
-      title: "Financial Advisor",
+      title: FL_I18N.L("JOBS_FINANCIAL_ADVISOR"),
       close: t ? pt : () => St(),
-      lead: `How much money do you want to give your financial advisor, ${n.p.first}, to invest on your behalf?`,
+      lead: FL_I18N.L("INVEST_HOW_MUCH_MONEY_DO_YOU", { FIRST: n.p.first }),
       choices: [
         [
-          "Give it to " + ("f" === n.p.g ? "her" : "him"),
+          FL_I18N.L("INVEST_GIVE_IT_TO") + ("f" === n.p.g ? "her" : "him"),
           () => {
             const a = i();
-            if (a < o) return notice("Too little", `${n.p.first} needs at least ${usd(o)}.`, null, !0);
+            if (a < o) return notice(FL_I18N.L("INVEST_TOO_LITTLE"), FL_I18N.L("INVEST_NEEDS_AT_LEAST", { FIRST: n.p.first, USD: usd(o) }), null, !0);
             t
               ? (function (e, t) {
                   const n = z();
@@ -2360,7 +2360,7 @@
                     }),
                     (n.adv.p.seenAt = state.age),
                     say(
-                      `I hired ${e.p.first} ${e.p.last} as my financial advisor and gave ${"f" === e.p.g ? "her" : "him"} ${usd(t)} to invest.`,
+                      FL_I18N.L("INVEST_I_HIRED_AS_MY_FINANCIAL", { FIRST: e.p.first, LAST: e.p.last, VALUE: "f" === e.p.g ? "her" : "him", USD: usd(t) }),
                     ),
                     mt(t, !0);
                 })(e, a)
@@ -2371,12 +2371,12 @@
       ],
     }),
       (i = Be(ev.querySelector(".ev-btn"), {
-        lab: "Amount",
+        lab: FL_I18N.L("RELATIONSHIPS_AND_AMOUNT"),
         max: s,
         step: 1,
         value: Math.max(o, Math.round(s / 2)),
         fmt: (e) => usd(e),
-        preview: (e) => `<b>To invest:</b> ${usd(e)}<small>${usd(s - e)} stays in your bank account</small>`,
+        preview: (e) => `<b>${FL_I18N.L("INVEST_TO_INVEST")}</b> ${usd(e)}<small>${FL_I18N.L("INVEST_STAYS_IN_YOUR_BANK_ACCOUNT", { USD: usd(s - e) })}</small>`,
       }));
   }
   function mt(e, t) {
@@ -2387,27 +2387,27 @@
       (n.flow += e),
       renderStats(),
       wt(n, a),
-      t || say(`I gave my financial advisor, ${a.p.first}, ${usd(e)} to invest.`),
+      t || say(FL_I18N.L("INVEST_I_GAVE_MY_FINANCIAL_ADVISOR", { FIRST: a.p.first, USD: usd(e) })),
       chaChing(),
-      notice("Invested", `${a.p.first} invested ${usd(e)} on your behalf.`, () => St(), !0, Pe(Mt(n, a)));
+      notice(FL_I18N.L("INVEST_INVESTED"), FL_I18N.L("INVEST_INVESTED_ON_YOUR_BEHALF", { FIRST: a.p.first, USD: usd(e) }), () => St(), !0, Pe(Mt(n, a)));
   }
   function ft() {
     const t = z(),
       n = t.adv,
       a = Math.floor(ce());
     if (a < 1)
-      return notice("Nothing to withdraw", `${n.p.first} isn't managing any money for you.`, () => St(), !0);
+      return notice(FL_I18N.L("INVEST_NOTHING_TO_WITHDRAW"), FL_I18N.L("INVEST_ISN_T_MANAGING_ANY_MONEY", { FIRST: n.p.first }), () => St(), !0);
     let o = () => 0;
     jCard({
-      tag: "Financial Advisor",
+      tag: FL_I18N.L("JOBS_FINANCIAL_ADVISOR"),
       person: { name: `${n.p.first} ${n.p.last}`, look: n.p.look, g: n.p.g, age: rt(n) },
       iconSrc: e("advisor"),
-      title: "Withdraw",
+      title: FL_I18N.L("MILEV_DELTA_WITHDRAW"),
       close: () => St(),
-      lead: `How much do you want ${n.p.first} to send back to you? ${At(lt(n))} will sell holdings evenly to raise it.`,
+      lead: FL_I18N.L("INVEST_HOW_MUCH_DO_YOU_WANT", { FIRST: n.p.first, AT: At(lt(n)) }),
       choices: [
         [
-          "Withdraw it",
+          FL_I18N.L("INVEST_WITHDRAW_IT"),
           () => {
             const e = o();
             e &&
@@ -2427,10 +2427,10 @@
                 (state.money += n),
                   (e.flow -= n),
                   renderStats(),
-                  say(`I withdrew ${usd(n)} from my managed investment account.`),
+                  say(FL_I18N.L("INVEST_I_WITHDREW_FROM_MY_MANAGED", { USD: usd(n) })),
                   notice(
-                    "Withdrawn",
-                    `${t.p.first} sent ${usd(n)} back to your bank account.`,
+                    FL_I18N.L("INVEST_WITHDRAWN"),
+                    FL_I18N.L("INVEST_SENT_BACK_TO_YOUR_BANK", { FIRST: t.p.first, USD: usd(n) }),
                     () => St(),
                     !0,
                   );
@@ -2441,12 +2441,12 @@
       ],
     }),
       (o = Be(ev.querySelector(".ev-btn"), {
-        lab: "Amount",
+        lab: FL_I18N.L("RELATIONSHIPS_AND_AMOUNT"),
         max: a,
         step: 1,
         value: Math.round(a / 2),
         fmt: (e) => usd(e),
-        preview: (e) => `<b>To you:</b> ${usd(e)}<small>${usd(a - e)} stays invested</small>`,
+        preview: (e) => `<b>${FL_I18N.L("INVEST_TO_YOU")}</b> ${usd(e)}<small>${FL_I18N.L("INVEST_STAYS_INVESTED", { USD: usd(a - e) })}</small>`,
       }));
   }
   const yt = { stocks: ["stocks", "penny"], funds: ["funds"], crypto: ["crypto"] },
@@ -2523,7 +2523,7 @@
           c > 0 &&
           o.push(
             l && l.view <= -0.3 && !l.flip
-              ? `pulled out of ${k[s.id].name} ahead of ${e.sec[s.id].next <= -0.99 ? "its collapse" : "a crash"}`
+              ? FL_I18N.L("INVEST_PULLED_OUT_OF_AHEAD_OF", { NAME: k[s.id].name, VALUE: e.sec[s.id].next <= -0.99 ? FL_I18N.L("INVEST_ITS_COLLAPSE") : "a crash" })
               : `sold ${k[s.id].name}`,
           );
       });
@@ -2554,7 +2554,7 @@
         c ||
           o.push(
             n.seen[s] && n.seen[s].view >= 0.5 && !n.seen[s].flip
-              ? `moved money into ${r.name}`
+              ? FL_I18N.L("INVEST_MOVED_MONEY_INTO", { NAME: r.name })
               : `bought ${r.name}`,
           ));
     });
@@ -2564,7 +2564,7 @@
     return (
       n.bonds.forEach((e, a) => {
         const s = Math.floor(c / (n.bonds.length - a) / r);
-        s < 1 || ((t.cash -= s * r), (c -= s * r), Oe(e, s, s * r, !0), o.push(`bought ${e.name}s`));
+        s < 1 || ((t.cash -= s * r), (c -= s * r), Oe(e, s, s * r, !0), o.push(FL_I18N.L("INVEST_BOUGHT_S", { NAME: e.name })));
       }),
       { notes: o, fee: s }
     );
@@ -2577,12 +2577,12 @@
         .filter((e) => e.adv)
         .forEach((e) => {
           const t = Z(e);
-          a["bonds" === t ? "Bonds" : "crypto" === t ? "Crypto" : "funds" === t ? "Funds" : "Stocks"] += Q(e);
+          a["bonds" === t ? FL_I18N.L("INVEST_BONDS") : "crypto" === t ? FL_I18N.L("SPEND_EVENTS_CRYPTO") : "funds" === t ? FL_I18N.L("INVEST_FUNDS") : FL_I18N.L("TIMBER_METALS_STOCKS")] += Q(e);
         }),
       [
-        ["Managed Value", usd(Math.round(n))],
+        [FL_I18N.L("INVEST_MANAGED_VALUE"), usd(Math.round(n))],
         ...Object.entries(a).map(([e, t]) => [e, `${Math.round((t / n) * 100)}%`]),
-        ["Cash", usd(Math.round(t.cash))],
+        [FL_I18N.L("GAME_HTML_CASH"), usd(Math.round(t.cash))],
       ]
     );
   }
@@ -2596,41 +2596,47 @@
       i = rt(a),
       r = () => St();
     syncProfile(),
-      (sTitle.textContent = "ADVISOR"),
+      (sTitle.textContent = FL_I18N.L("INVEST_ADVISOR_2")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = xt || Me);
     const c = (e, t, n, a) =>
       `<div class="row sm" data-a="${e}"><img src="${t}"><div class="t"><b>${n}</b><span>${a}</span></div>${DOTS}</div>`;
     (sList.innerHTML =
-      `<div class="row" data-a="prof"><i class="adv-f"></i><div class="t"><b>${s} <em>(Financial Advisor)</em></b>${ye("Relationship", a.p.rel)}${ye("Reputation", a.rep, "#2ea043")}</div>${DOTS}</div>\n       <div class="sec">Professional</div>` +
-      c("invest", e("investments"), "Invest", `Give ${o} money to invest`) +
-      c("withdraw", "emoji/1f4b8.png", "Withdraw", `Take money out (${usd(Math.round(ce()))} managed)`) +
-      c("perf", "emoji/1f4c8.png", "Discuss Performance", `See how ${"her" === o ? "she" : "he"}'s doing`) +
-      c("risk", "emoji/1f3b2.png", "Risk Preference", `Currently ${a.style}`) +
+      `<div class="row" data-a="prof"><i class="adv-f"></i><div class="t"><b>${s} <em>${FL_I18N.L("INVEST_FINANCIAL_ADVISOR_2")}</em></b>${ye(FL_I18N.L("WAR_AND_RELATIONSHIP"), a.p.rel)}${ye(FL_I18N.L("CRIME_AND_REPUTATION"), a.rep, "#2ea043")}</div>${DOTS}</div>
+       <div class="sec">${FL_I18N.L("INVEST_PROFESSIONAL")}</div>` +
+      c("invest", e("investments"), FL_I18N.L("FAMILY_EVENTS_INVEST"), FL_I18N.L("INVEST_GIVE_MONEY_TO_INVEST", { O: o })) +
+      c("withdraw", "emoji/1f4b8.png", FL_I18N.L("MILEV_DELTA_WITHDRAW"), FL_I18N.L("INVEST_TAKE_MONEY_OUT_MANAGED", { USD: usd(Math.round(ce())) })) +
+      c("perf", "emoji/1f4c8.png", FL_I18N.L("INVEST_DISCUSS_PERFORMANCE"), FL_I18N.L("INVEST_SEE_HOW_S_DOING", { VALUE: "her" === o ? "she" : "he" })) +
+      c("risk", "emoji/1f3b2.png", FL_I18N.L("INVEST_RISK_PREFERENCE"), FL_I18N.L("INVEST_CURRENTLY", { STYLE: a.style })) +
       c(
         "auto",
         "emoji/1f501.png",
-        "Automatic Contributions",
-        a.auto ? `${Math.round(100 * a.auto)}% of your bank balance each year` : "Off",
+        FL_I18N.L("INVEST_AUTOMATIC_CONTRIBUTIONS"),
+        a.auto ? FL_I18N.L("INVEST_OF_YOUR_BANK_BALANCE_EACH", { ROUND: Math.round(100 * a.auto) }) : FL_I18N.L("INVEST_OFF"),
       ) +
-      c("opinion", e("opinion"), "Opinion", `Ask ${o} about an investment`) +
-      c("fire", "love/exes.png", "Fire", `Fire ${o}`) +
-      '<div class="sec">Activities</div>' +
+      c("opinion", e("opinion"), FL_I18N.L("MONEY_AND_OPINION"), FL_I18N.L("INVEST_ASK_ABOUT_AN_INVESTMENT", { O: o })) +
+      c("fire", "love/exes.png", FL_I18N.L("MILEV_RANGERS_FIRE"), FL_I18N.L("INVEST_FIRE", { O: o })) +
+      `<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
       relActRows(
         o,
-        state.age >= 18 && i >= 18 ? [["hookup", "occ/cw-hookup.png", "Hook Up", `Hook up with ${o}`]] : [],
+        state.age >= 18 && i >= 18 ? [["hookup", "occ/cw-hookup.png", FL_I18N.L("WAR_AND_HOOK_UP"), FL_I18N.L("INVEST_HOOK_UP_WITH", { O: o })]] : [],
       )),
       sList.querySelector("i.adv-f").replaceWith(ct("face")),
       (sList.scrollTop = 0);
-    const d = { role: "Financial Advisor", name: s, g: a.p.g, age: i },
+    const d = { role: FL_I18N.L("JOBS_FINANCIAL_ADVISOR"), name: s, g: a.p.g, age: i },
       l = {
         prof: () =>
           (function (e) {
             const t = (e, t) => `<tr><td><b>${e}:</b> ${t}</td></tr>`,
               n = (e, t) =>
                 `<b>${e}</b><i><u style="width:${Math.max(t, 1)}%;background:${barCol(t)}"></u></i>`;
-            (ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div>\n      <div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${e.p.first} ${e.p.last}</span><span class="kind">Advisor</span></div>\n      <h4><img src="act/profile.png"><span>Profile</span></h4>\n      <table class="prof"><tbody>${t("Relationship", "Financial Advisor")}${t("Age", rt(e))}${t("Years of Experience", e.exp + (state.age - e.since))}${t("Years With You", state.age - e.since)}\n        ${t("Commission", `${(100 * e.fee).toFixed(1)}%`)}${t("Investment Style", e.style)}${t("Famous Clients", ut(e))}</tbody></table>\n      <div class="ev-bars">${n("Relationship", e.p.rel)}${n("Reputation", e.rep)}</div>`),
+            (ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px">${CARD_X}</div>
+      <div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${e.p.first} ${e.p.last}</span><span class="kind">${FL_I18N.L("INVEST_ADVISOR")}</span></div>
+      <h4><img src="act/profile.png"><span>${FL_I18N.L("WAR_AND_PROFILE")}</span></h4>
+      <table class="prof"><tbody>${t(FL_I18N.L("WAR_AND_RELATIONSHIP"), FL_I18N.L("JOBS_FINANCIAL_ADVISOR"))}${t(FL_I18N.L("GAME_HTML_AGE"), rt(e))}${t(FL_I18N.L("ACTING_YEARS_OF_EXPERIENCE"), e.exp + (state.age - e.since))}${t(FL_I18N.L("INVEST_YEARS_WITH_YOU"), state.age - e.since)}
+        ${t(FL_I18N.L("JOBS_AND_COMMISSION"), `${(100 * e.fee).toFixed(1)}%`)}${t(FL_I18N.L("INVEST_INVESTMENT_STYLE"), e.style)}${t(FL_I18N.L("ACTING_FAMOUS_CLIENTS"), ut(e))}</tbody></table>
+      <div class="ev-bars">${n(FL_I18N.L("WAR_AND_RELATIONSHIP"), e.p.rel)}${n(FL_I18N.L("CRIME_AND_REPUTATION"), e.rep)}</div>`),
               ev.querySelector(".ev-av").replaceWith(ct("ev-av", e)),
               (ev.style.overflow = "visible"),
               (document.getElementById("propX").onclick = () => {
@@ -2647,7 +2653,7 @@
               a = n[n.length - 1],
               o = e.ledger[e.ledger.length - 1];
             jCard({
-              tag: "Advisor",
+              tag: FL_I18N.L("INVEST_ADVISOR"),
               person: {
                 name: `${e.p.first} ${e.p.last}`,
                 look: e.p.look,
@@ -2656,18 +2662,18 @@
                 mood: moodOf(e.p.rel),
               },
               iconSrc: "emoji/1f4c8.png",
-              title: "Performance",
+              title: FL_I18N.L("JOBS_AND_PERFORMANCE"),
               close: () => St(),
               lead: a
-                ? `"Last year your whole portfolio returned ${le(a.ret)} after my fees."`
-                : '"Give it a year. Markets need time."',
+                ? FL_I18N.L("INVEST_LAST_YEAR_YOUR_WHOLE_PORTFOLIO", { LE: le(a.ret) })
+                : FL_I18N.L("INVEST_GIVE_IT_A_YEAR_MARKETS"),
               rows: [
                 ...Mt(t, e),
-                ["Fees Paid (Total)", usd(Math.round(e.feesPaid))],
-                ["Realized Gains (Last)", o ? pe(o.gains) : "n/a"],
-                ["Losses Carried Forward", usd(Math.round(e.lossCarry))],
-                ["Fee Rate", `${(100 * e.fee).toFixed(1)}% of net realized gains`],
-                ["Fee Charged (Last)", o ? usd(o.fee) : usd(0)],
+                [FL_I18N.L("INVEST_FEES_PAID_TOTAL"), usd(Math.round(e.feesPaid))],
+                [FL_I18N.L("INVEST_REALIZED_GAINS_LAST"), o ? pe(o.gains) : "n/a"],
+                [FL_I18N.L("INVEST_LOSSES_CARRIED_FORWARD"), usd(Math.round(e.lossCarry))],
+                [FL_I18N.L("INVEST_FEE_RATE"), FL_I18N.L("INVEST_OF_NET_REALIZED_GAINS_2", { TO_FIXED: (100 * e.fee).toFixed(1) })],
+                [FL_I18N.L("INVEST_FEE_CHARGED_LAST"), o ? usd(o.fee) : usd(0)],
               ],
             }),
               ev.querySelector(".jcw").classList.add("invc");
@@ -2675,12 +2681,12 @@
         risk: () =>
           (function (e) {
             jCard({
-              tag: "Advisor",
+              tag: FL_I18N.L("INVEST_ADVISOR"),
               person: { name: `${e.p.first} ${e.p.last}`, look: e.p.look, g: e.p.g, age: rt(e) },
               iconSrc: "emoji/1f3b2.png",
-              title: "Risk Preference",
+              title: FL_I18N.L("INVEST_RISK_PREFERENCE"),
               close: () => St(),
-              lead: `How should ${e.p.first} invest your money? Changes take effect right away.`,
+              lead: FL_I18N.L("INVEST_HOW_SHOULD_INVEST_YOUR_MONEY", { FIRST: e.p.first }),
               choices: Object.entries(t.styles).map(([t, n]) => [
                 `${t} (${Math.round(100 * n.stocks)}/${Math.round(100 * n.funds)}/${Math.round(100 * n.bonds)}/${Math.round(100 * n.crypto)})`,
                 () => {
@@ -2688,14 +2694,14 @@
                   e.style = t;
                   const { notes: n } = wt(z(), e);
                   say(
-                    `I asked my financial advisor, ${e.p.first}, to invest more ${t.toLowerCase()}ly.`.replace(
+                    FL_I18N.L("INVEST_I_ASKED_MY_FINANCIAL_ADVISOR", { FIRST: e.p.first, TO_LOWER_CASE: t.toLowerCase() }).replace(
                       "balancedly",
                       "in a balanced way",
                     ),
                   ),
                     notice(
-                      "Risk Preference",
-                      `${e.p.first} switched your account to a ${t.toLowerCase()} mix${n.length ? ` and ${n.slice(0, 3).join(", ")}` : ""}.`,
+                      FL_I18N.L("INVEST_RISK_PREFERENCE"),
+                      FL_I18N.L("INVEST_SWITCHED_YOUR_ACCOUNT_TO_A", { FIRST: e.p.first, TO_LOWER_CASE: t.toLowerCase(), VALUE: n.length ? ` and ${n.slice(0, 3).join(", ")}` : "" }),
                       () => St(),
                       !0,
                       Pe(Mt(z(), e)),
@@ -2707,24 +2713,24 @@
         auto: () =>
           (function (e) {
             jCard({
-              tag: "Advisor",
+              tag: FL_I18N.L("INVEST_ADVISOR"),
               iconSrc: "emoji/1f501.png",
-              title: "Automatic Contributions",
+              title: FL_I18N.L("INVEST_AUTOMATIC_CONTRIBUTIONS"),
               close: () => St(),
-              lead: `Each year, move part of your bank balance to ${e.p.first} automatically. ${At(lt(e))} never touches your bank account otherwise.`,
+              lead: FL_I18N.L("INVEST_EACH_YEAR_MOVE_PART_OF", { FIRST: e.p.first, AT: At(lt(e)) }),
               choices: [
-                [0, "Off"],
-                [0.05, "5% each year"],
-                [0.1, "10% each year"],
-                [0.25, "25% each year"],
+                [0, FL_I18N.L("INVEST_OFF")],
+                [0.05, FL_I18N.L("INVEST_5_EACH_YEAR")],
+                [0.1, FL_I18N.L("INVEST_10_EACH_YEAR")],
+                [0.25, FL_I18N.L("INVEST_25_EACH_YEAR")],
               ].map(([t, n]) => [
                 n,
                 () => {
                   (e.auto = t),
                     say(
                       t
-                        ? `I set up automatic contributions of ${Math.round(100 * t)}% to my financial advisor.`
-                        : "I turned off automatic contributions to my financial advisor.",
+                        ? FL_I18N.L("INVEST_I_SET_UP_AUTOMATIC_CONTRIBUTIONS", { ROUND: Math.round(100 * t) })
+                        : FL_I18N.L("INVEST_I_TURNED_OFF_AUTOMATIC_CONTRIBUTIONS"),
                     ),
                     St();
                 },
@@ -2743,19 +2749,19 @@
                 r = e() < s ? i : !i,
                 c =
                   "crypto" === o.type && e() < 0.35
-                    ? `despite how much ${lt(t)}'s read about crypto, ${lt(t)} still doesn't understand it`
+                    ? FL_I18N.L("INVEST_DESPITE_HOW_MUCH_S_READ", { LT: lt(t), LT_2: lt(t) })
                     : L(
                         e,
                         r
                           ? [
-                              `${o.name} looks undervalued right now`,
-                              `${lt(t)}'d buy ${o.name} if ${lt(t)} were you`,
-                              `${o.name} should have a strong year`,
+                              FL_I18N.L("INVEST_LOOKS_UNDERVALUED_RIGHT_NOW", { NAME: o.name }),
+                              FL_I18N.L("INVEST_D_BUY_IF_WERE_YOU", { LT: lt(t), NAME: o.name, LT_2: lt(t) }),
+                              FL_I18N.L("INVEST_SHOULD_HAVE_A_STRONG_YEAR", { NAME: o.name }),
                             ]
                           : [
-                              `${lt(t)}'d stay away from ${o.name}`,
-                              `${o.name} looks overpriced`,
-                              `${o.name} is due for a pullback`,
+                              FL_I18N.L("INVEST_D_STAY_AWAY_FROM", { LT: lt(t), NAME: o.name }),
+                              FL_I18N.L("INVEST_LOOKS_OVERPRICED", { NAME: o.name }),
+                              FL_I18N.L("INVEST_IS_DUE_FOR_A_PULLBACK", { NAME: o.name }),
                             ],
                       );
               (t.opinion = {
@@ -2764,36 +2770,36 @@
                 line: c,
                 conf: Math.round(clamp(t.rep + B(e, -20, 15))),
               }),
-                say(`I asked my financial advisor, ${t.p.first}, about ${o.name}.`);
+                say(FL_I18N.L("INVEST_I_ASKED_MY_FINANCIAL_ADVISOR_2", { FIRST: t.p.first, NAME: o.name }));
             }
             const a = k[t.opinion.id];
             jCard({
-              tag: "Advisor",
+              tag: FL_I18N.L("INVEST_ADVISOR"),
               person: { name: `${t.p.first} ${t.p.last}`, look: t.p.look, g: t.p.g, age: rt(t) },
               iconSrc: e("opinion"),
-              title: "Opinion",
-              lead: `You asked your financial advisor, ${t.p.first}, ${"f" === t.p.g ? "her" : "his"} opinion about ${"crypto" === a.type ? "buying the " + a.name + " cryptocurrency" : a.name}.<br><br>${At(lt(t))} said ${t.opinion.line}.`,
+              title: FL_I18N.L("MONEY_AND_OPINION"),
+              lead: `${FL_I18N.L("INVEST_YOU_ASKED_YOUR_FINANCIAL_ADVISOR", { FIRST: t.p.first, VALUE: "f" === t.p.g ? "her" : "his", VALUE_2: "crypto" === a.type ? FL_I18N.L("INVEST_BUYING_THE") + a.name + " cryptocurrency" : a.name })}<br><br>${FL_I18N.L("INVEST_SAID", { AT: At(lt(t)), LINE: t.opinion.line })}`,
               ok: () => St(),
             });
           })(a),
         fire: () =>
           (function (e) {
             iosConfirm(
-              "Fire Advisor",
-              `Fire ${e.p.first}? Your managed holdings stay yours and become self-managed. ${usd(Math.round(e.cash))} of uninvested cash returns to your bank account.`,
+              FL_I18N.L("INVEST_FIRE_ADVISOR"),
+              FL_I18N.L("INVEST_FIRE_YOUR_MANAGED_HOLDINGS_STAY", { FIRST: e.p.first, USD: usd(Math.round(e.cash)) }),
               () => {
                 Ct(z(), e),
-                  say(`I fired my financial advisor, ${e.p.first} ${e.p.last}.`),
+                  say(FL_I18N.L("INVEST_I_FIRED_MY_FINANCIAL_ADVISOR", { FIRST: e.p.first, LAST: e.p.last })),
                   notice(
-                    "Fired",
-                    `You fired ${e.p.first}. You now manage those investments yourself.`,
+                    FL_I18N.L("WAR_AND_FIRED"),
+                    FL_I18N.L("INVEST_YOU_FIRED_YOU_NOW_MANAGE", { FIRST: e.p.first }),
                     Me,
                     !0,
                   );
               },
             );
           })(a),
-        hookup: () => hookUpWith(a.p, s, "financial advisor", i),
+        hookup: () => hookUpWith(a.p, s, FL_I18N.L("INVEST_FINANCIAL_ADVISOR"), i),
         switch: () => confirmSwitch(a.p, i),
       };
     sList.querySelectorAll("[data-a]").forEach(
@@ -2835,26 +2841,26 @@
         const t = Math.max(1, Math.round(2 * P())),
           n = z();
         if (!n.news.bought) {
-          if (state.money < t) return notice("Financial News", "You can't afford a newspaper.", null, !0);
+          if (state.money < t) return notice(FL_I18N.L("INVEST_FINANCIAL_NEWS"), FL_I18N.L("INVEST_YOU_CAN_T_AFFORD_A"), null, !0);
           (state.money -= t),
             renderStats(),
             (n.news.bought = !0),
-            say("I picked up a newspaper to read the financial news.");
+            say(FL_I18N.L("INVEST_I_PICKED_UP_A_NEWSPAPER"));
         }
         const a = n.news.items;
         jCard({
-          tag: "Investments",
+          tag: FL_I18N.L("INVEST_INVESTMENTS"),
           iconSrc: e("news"),
-          title: "Financial News",
+          title: FL_I18N.L("INVEST_FINANCIAL_NEWS"),
           close: !0,
-          lead: "Today's financial headlines:",
-          rows: a.map((e, t) => [`Headline ${t + 1}`, e.text]),
+          lead: FL_I18N.L("INVEST_TODAY_S_FINANCIAL_HEADLINES"),
+          rows: a.map((e, t) => [FL_I18N.L("INVEST_HEADLINE", { VALUE: t + 1 }), e.text]),
           choices: [
             ...a
               .filter((e) => k[e.subj])
               .slice(0, 2)
-              .map((e) => [`Look at ${k[e.subj].name}`, _e(k[e.subj])]),
-            ["Done", () => {}],
+              .map((e) => [FL_I18N.L("INVEST_LOOK_AT", { NAME: k[e.subj].name }), _e(k[e.subj])]),
+            [FL_I18N.L("MAFIA_DONE"), () => {}],
           ],
         });
       },
@@ -2864,15 +2870,15 @@
           n = [...J("stocks"), ...J("penny"), ...J("funds"), ...J("crypto")],
           a = L(C(t, t.mYear, "opinion"), n),
           o = et(a);
-        o.logged || ((o.logged = !0), say(`I asked ${o.who.replace(/^your/, "my")} for investment advice.`)),
+        o.logged || ((o.logged = !0), say(FL_I18N.L("INVEST_I_ASKED_FOR_INVESTMENT_ADVICE", { REPLACE: o.who.replace(/^your/, "my") }))),
           jCard({
-            tag: "Investments",
+            tag: FL_I18N.L("INVEST_INVESTMENTS"),
             iconSrc: e("opinion"),
-            title: "Opinion",
+            title: FL_I18N.L("MONEY_AND_OPINION"),
             close: !0,
-            lead: `You asked ${o.who}${o.who.includes(",") ? "," : ""} for investment advice.<br><br>They said ${tt(a, o.says)}.`,
-            bars: [["Confidence", o.conf]],
-            choices: [[`Look at ${a.name}`, _e(a)]],
+            lead: `${FL_I18N.L("INVEST_YOU_ASKED_FOR_INVESTMENT_ADVICE", { WHO: o.who, VALUE: o.who.includes(",") ? "," : "" })}<br><br>${FL_I18N.L("INVEST_THEY_SAID", { TT: tt(a, o.says) })}`,
+            bars: [[FL_I18N.L("SALON_SURGERY_CONFIDENCE"), o.conf]],
+            choices: [[FL_I18N.L("INVEST_LOOK_AT", { NAME: a.name }), _e(a)]],
           });
       },
     },
@@ -2883,45 +2889,45 @@
       '<style id="invLiveCss">\n    .lv-up{animation:lvUp 1.1s ease}.lv-dn{animation:lvDn 1.1s ease}\n    @keyframes lvUp{0%{background:rgba(46,160,67,.35)}100%{background:transparent}}\n    @keyframes lvDn{0%{background:rgba(208,52,44,.35)}100%{background:transparent}}\n    .row .t i.pf{font-style:normal;display:inline;padding:0 2px;border-radius:4px}\n    .inv-live .inv-chart{margin:0}.inv-live .inv-chart svg{max-height:none!important;height:160px;width:100%}</style>',
     );
   const It = (e, t = e.price) =>
-      `${de(t)}${e.prevDay ? ` · today ${ue(t / e.prevDay - 1)}` : ""} · last year ${ue(e.last)}`,
+      FL_I18N.L("INVEST_LAST_YEAR_3", { DE: de(t), VALUE: e.prevDay ? ` · today ${ue(t / e.prevDay - 1)}` : "", UE: ue(e.last) }),
     Bt = (e, t) => {
       const n = (e.px || {})[t] || [];
       return n.length >= 2
         ? Ae(
             n.slice(-120),
             (e.day || 0) >= Lt
-              ? "Market Closed · Age up to keep trading"
-              : `Live Price · Day ${e.day || 0}/365`,
+              ? FL_I18N.L("INVEST_MARKET_CLOSED_AGE_UP_TO")
+              : FL_I18N.L("INVEST_LIVE_PRICE_DAY_365", { DAY: e.day || 0 }),
           )
-        : '<div class="inv-ch-h" style="font-weight:700;opacity:.7">Live price chart starts on the next trading day</div>';
+        : `<div class="inv-ch-h" style="font-weight:700;opacity:.7">${FL_I18N.L("INVEST_LIVE_PRICE_CHART_STARTS_ON")}</div>`;
     };
   function Et(t, n) {
     const a = z(),
       o = a.sec[t.id],
       s = _(t.id)[0] || _(t.id, !0)[0],
       i = [
-        ["Price", `<span data-live="pp:${t.id}" data-v="${o.price}">${de(o.price)}</span>`],
-        ["Today", `<span data-live="pd:${t.id}">${ue(o.prevDay ? o.price / o.prevDay - 1 : 0)}</span>`],
-        ["This Year", `<span data-live="py:${t.id}">${ue(o.anchor ? o.price / o.anchor - 1 : 0)}</span>`],
+        [FL_I18N.L("HOUSING_CARS_PRICE"), `<span data-live="pp:${t.id}" data-v="${o.price}">${de(o.price)}</span>`],
+        [FL_I18N.L("INVEST_TODAY"), `<span data-live="pd:${t.id}">${ue(o.prevDay ? o.price / o.prevDay - 1 : 0)}</span>`],
+        [FL_I18N.L("TIMBER_METALS_THIS_YEAR"), `<span data-live="py:${t.id}">${ue(o.anchor ? o.price / o.anchor - 1 : 0)}</span>`],
       ];
     s &&
       i.push(
-        ["Your Holding", `<span data-live="hv:${s.uid}" data-v="${Q(s)}">${usd(Math.round(Q(s)))}</span>`],
-        ["Unrealized", `<span data-live="hu:${s.uid}" data-v="${Q(s) - s.cost}">${pe(Q(s) - s.cost)}</span>`],
+        [FL_I18N.L("INVEST_YOUR_HOLDING"), `<span data-live="hv:${s.uid}" data-v="${Q(s)}">${usd(Math.round(Q(s)))}</span>`],
+        [FL_I18N.L("INVEST_UNREALIZED"), `<span data-live="hu:${s.uid}" data-v="${Q(s) - s.cost}">${pe(Q(s) - s.cost)}</span>`],
       );
     const r = _(t.id)[0];
     jCard({
-      tag: "Investing",
+      tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
       iconSrc: e(t.icon),
-      title: `${t.name} Live`,
+      title: FL_I18N.L("INVEST_LIVE", { NAME: t.name }),
       close: n,
       rows: i,
-      lead: "Every 5 seconds is a trading day. Press 1 Week to skip ahead 7 days.",
+      lead: FL_I18N.L("INVEST_EVERY_5_SECONDS_IS_A_2"),
       choices: [
         ...(r
           ? [
               [
-                "Sell All Now",
+                FL_I18N.L("INVEST_SELL_ALL_NOW"),
                 () => {
                   play("choice"),
                     setTimeout(
@@ -2936,7 +2942,7 @@
               ],
             ]
           : []),
-        ["Back", () => setTimeout(n, 50)],
+        [FL_I18N.L("WAR_AND_BACK"), () => setTimeout(n, 50)],
       ],
     }),
       ev.querySelector(".jcw").classList.add("invc"),
@@ -2952,15 +2958,15 @@
       return t.length >= 2
         ? Ae(
             t.slice(-120),
-            (e.day || 0) >= Lt ? "Market Closed · Age up to keep trading" : `Live · Day ${e.day || 0}/365`,
+            (e.day || 0) >= Lt ? FL_I18N.L("INVEST_MARKET_CLOSED_AGE_UP_TO") : FL_I18N.L("INVEST_LIVE_DAY_365", { DAY: e.day || 0 }),
           )
-        : '<div class="inv-ch-h" style="font-weight:700;opacity:.7">Live chart starts on the next trading day</div>';
+        : `<div class="inv-ch-h" style="font-weight:700;opacity:.7">${FL_I18N.L("INVEST_LIVE_CHART_STARTS_ON_THE")}</div>`;
     },
     jt = (e, t) =>
       (e.day || 0) >= Lt
-        ? '<b style="color:#f5b041">Market closed · Day 365/365</b> · age up to keep trading'
+        ? `<b style="color:#f5b041">${FL_I18N.L("INVEST_MARKET_CLOSED_DAY_365_365")}</b> ${FL_I18N.L("INVEST_AGE_UP_TO_KEEP_TRADING")}`
         : e.day
-          ? `Day ${e.day}/365 · ${pe(e.dayGain || 0)} on the last trading day`
+          ? FL_I18N.L("INVEST_DAY_365_ON_THE_LAST", { DAY: e.day, PE: pe(e.dayGain || 0) })
           : t;
   function Rt(e, t) {
     if ((e.day || 0) >= Lt) return t ? null : Ot(e);
@@ -3134,7 +3140,7 @@
           t.dead &&
             n.hold
               .filter((t) => t.id === e.id)
-              .forEach(() => i.push(`${e.name} failed. Those coins are now worthless.`));
+              .forEach(() => i.push(FL_I18N.L("INVEST_FAILED_THOSE_COINS_ARE_NOW", { NAME: e.name })));
       });
       C(n, n.mYear, "mkt");
       H(n, !1),
@@ -3148,8 +3154,8 @@
         if (C(n, n.mYear, "def", e.uid)() < e.bond.def)
           return (
             n.hold.splice(n.hold.indexOf(e), 1),
-            i.push(`The ${e.bond.name} defaulted.`),
-            void say(`The ${e.bond.name} defaulted. I lost the ${usd(Math.round(e.cost))} invested.`)
+            i.push(FL_I18N.L("INVEST_THE_DEFAULTED", { NAME: e.bond.name })),
+            void say(FL_I18N.L("INVEST_THE_DEFAULTED_I_LOST_THE", { NAME: e.bond.name, USD: usd(Math.round(e.cost)) }))
           );
         const t = Math.round(e.units * D() * e.cpn),
           a = state.age >= e.mat,
@@ -3157,9 +3163,9 @@
         e.adv && r ? (r.cash += t + o) : ((state.money += t + o), (l += t + o)),
           a &&
             (n.hold.splice(n.hold.indexOf(e), 1),
-            e.adv || say(`My ${e.bond.name} matured, paying back ${usd(o)}.`));
+            e.adv || say(FL_I18N.L("INVEST_MY_MATURED_PAYING_BACK", { NAME: e.bond.name, USD: usd(o) })));
       }),
-        l && say(`My bonds paid me ${usd(l)}.`);
+        l && say(FL_I18N.L("INVEST_MY_BONDS_PAID_ME", { USD: usd(l) }));
       const u = re() + l - a - o + s,
         p = n.hold
           .filter((e) => !e.bond && d[e.uid] > 0)
@@ -3173,27 +3179,27 @@
         e.length && i.push(`${r.p.first} ${e.slice(0, 3).join(", ")}.`),
           e
             .filter((e) => e.startsWith("pulled out"))
-            .forEach((e) => say(`My financial advisor, ${r.p.first}, ${e}.`)),
+            .forEach((e) => say(FL_I18N.L("INVEST_MY_FINANCIAL_ADVISOR", { FIRST: r.p.first, E: e }))),
           r.auto &&
             state.money > 0 &&
             ((f = Math.floor(state.money * r.auto)),
             (state.money -= f),
             (r.cash += f),
             wt(n, r),
-            say(`I automatically sent ${usd(f)} to my financial advisor.`)),
+            say(FL_I18N.L("INVEST_I_AUTOMATICALLY_SENT_TO_MY", { USD: usd(f) }))),
           state.age - (r.p.seenAt ?? r.since) >= 2 && (r.p.rel = clamp(r.p.rel - rint(1, 4))),
           (r.lowYears = ce() < r.min ? r.lowYears + 1 : 0);
         const a = r.p.rel < t.resignRel || r.lowYears >= 2;
         if (a && r.warn) {
           const e = `${r.p.first} ${r.p.last}`;
           Ct(n, r),
-            i.push(`${e} resigned as your advisor. Your holdings are now self-managed.`),
-            say(`My financial advisor, ${e}, quit.`);
+            i.push(FL_I18N.L("INVEST_RESIGNED_AS_YOUR_ADVISOR_YOUR", { E: e })),
+            say(FL_I18N.L("INVEST_MY_FINANCIAL_ADVISOR_QUIT", { E: e }));
         } else
           a
             ? ((r.warn = state.age),
               i.push(
-                `${r.p.first} warned that ${lt(r)} may drop you as a client${r.lowYears >= 2 ? " unless your balance gets back above " + usd(r.min) : ""}.`,
+                FL_I18N.L("INVEST_WARNED_THAT_MAY_DROP_YOU", { FIRST: r.p.first, LT: lt(r), VALUE: r.lowYears >= 2 ? " unless your balance gets back above " + usd(r.min) : "" }),
               ))
             : (r.warn = 0);
       }
@@ -3229,10 +3235,10 @@
           (n.reports = n.reports.slice(-40)),
           say(
             u - y >= 0
-              ? `My investment portfolio returned ${le(w.ret)} last year, a gain of ${usd(Math.round(u - y))}.`
-              : `My investment portfolio lost ${(100 * Math.abs(w.ret)).toFixed(1)}% last year, a loss of ${usd(Math.round(y - u))}.`,
+              ? FL_I18N.L("INVEST_MY_INVESTMENT_PORTFOLIO_RETURNED_LAST", { LE: le(w.ret), USD: usd(Math.round(u - y)) })
+              : FL_I18N.L("INVEST_MY_INVESTMENT_PORTFOLIO_LOST_LAST", { TO_FIXED: (100 * Math.abs(w.ret)).toFixed(1), USD: usd(Math.round(y - u)) }),
           ),
-          h && h.r >= 1 && say(`My ${h.name} investment rose ${Math.round(100 * h.r)}%.`),
+          h && h.r >= 1 && say(FL_I18N.L("INVEST_MY_INVESTMENT_ROSE", { NAME: h.name, ROUND: Math.round(100 * h.r) })),
           (n.hold.length || ne()) &&
             queuePopup(() => {
               state.dead || state.prison || Te(w);
@@ -3243,24 +3249,24 @@
           a = M.reduce((e, t) => e + t.gain, 0),
           o = M[0];
         (n.evaded = []),
-          say(`The government audited my finances and found ${usd(a)} in unreported investment earnings.`),
+          say(FL_I18N.L("INVEST_THE_GOVERNMENT_AUDITED_MY_FINANCES", { USD: usd(a) })),
           queuePopup(() => {
             state.dead ||
               state.prison ||
               jCard({
-                tag: "Investing",
+                tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
                 iconSrc: e("taxes"),
-                title: "Tax Fraud",
-                lead: `The ${Ue()} audited your finances and discovered you never reported the profits from selling your ${o.name}${M.length > 1 ? ` and ${M.length - 1} other investment${M.length > 2 ? "s" : ""}` : ""}!<br><br>You're being charged with tax evasion.`,
+                title: FL_I18N.L("INVEST_TAX_FRAUD"),
+                lead: `${FL_I18N.L("INVEST_THE_AUDITED_YOUR_FINANCES_AND", { UE: Ue(), NAME: o.name, VALUE: M.length > 1 ? FL_I18N.L("INVEST_AND_OTHER_INVESTMENT", { VALUE: M.length - 1, VALUE_2: M.length > 2 ? "s" : "" }) : "" })}<br><br>${FL_I18N.L("INVEST_YOU_RE_BEING_CHARGED_WITH")}`,
                 rows: [
-                  ["Unreported Earnings", usd(a)],
-                  ["Taxes Owed", usd(t)],
+                  [FL_I18N.L("INVEST_UNREPORTED_EARNINGS"), usd(a)],
+                  [FL_I18N.L("INVEST_TAXES_OWED"), usd(t)],
                 ],
                 choices: [
                   [
-                    "Uh oh",
+                    FL_I18N.L("FIRST_DATE_UH_OH"),
                     () => {
-                      (state.money = Math.max(0, state.money - t)), renderStats(), arrest("tax evasion");
+                      (state.money = Math.max(0, state.money - t)), renderStats(), arrest(FL_I18N.L("CRIME_AND_TAX_EVASION"));
                     },
                   ],
                 ],
@@ -3283,7 +3289,7 @@
     const t = Ht.apply(this, arguments);
     if ("ASSETS" !== sTitle.textContent) return t;
     const n = sList.querySelector('[data-soon="Zoo"]'),
-      a = `<div class="row" id="invRow"><img src="${"1800s" === state.era ? "mining/gold-bars.png" : e("investments")}"><div class="t"><b>Investments</b><span>${"1800s" === state.era ? (state.birthYear + state.age >= 1900 ? "Stocks, gold and silver" : "Gold and silver coins and bars") : "Manage your investment portfolio"}</span></div>${CHEV}</div>`;
+      a = `<div class="row" id="invRow"><img src="${"1800s" === state.era ? "mining/gold-bars.png" : e("investments")}"><div class="t"><b>${FL_I18N.L("INVEST_INVESTMENTS")}</b><span>${"1800s" === state.era ? (state.birthYear + state.age >= 1900 ? FL_I18N.L("INVEST_STOCKS_GOLD_AND_SILVER") : FL_I18N.L("INVEST_GOLD_AND_SILVER_COINS_AND")) : FL_I18N.L("INVEST_MANAGE_YOUR_INVESTMENT_PORTFOLIO")}</span></div>${CHEV}</div>`;
     return (
       n ? n.insertAdjacentHTML("afterend", a) : sList.insertAdjacentHTML("afterbegin", a),
       (document.getElementById("invRow").onclick = () => {
@@ -3302,7 +3308,7 @@
     const e = Yt.apply(this, arguments),
       t = state.inv && state.inv.adv;
     if (!t || "RELATIONSHIPS" !== sTitle.textContent) return e;
-    const n = `<div class="sec">Professionals</div><div class="row sm" id="relAdv"><i class="adv-rf"></i><div class="t"><b>${t.p.first} ${t.p.last} <em>(Financial Advisor)</em></b>${ye("Relationship", t.p.rel)}</div>${CHEV}</div>`,
+    const n = `<div class="sec">${FL_I18N.L("INVEST_PROFESSIONALS")}</div><div class="row sm" id="relAdv"><i class="adv-rf"></i><div class="t"><b>${t.p.first} ${t.p.last} <em>${FL_I18N.L("INVEST_FINANCIAL_ADVISOR_2")}</em></b>${ye(FL_I18N.L("WAR_AND_RELATIONSHIP"), t.p.rel)}</div>${CHEV}</div>`,
       a = document.getElementById("spendAll");
     return (
       a ? a.insertAdjacentHTML("beforebegin", n) : sList.insertAdjacentHTML("beforeend", n),
@@ -3369,13 +3375,13 @@
       play("choice"),
       notice(
         `<img class="nt-ico" src="${e(t.icon)}" alt="">${t.name} Wallet`,
-        `Your ${t.name} (${t.tick || t.name}) wallet address was copied:<br><br><b style="word-break:break-all;user-select:all">${a}</b><br><br>Paste it in an email to someone who wants to pay you in ${t.tick || t.name}.`,
+        `${FL_I18N.L("INVEST_YOUR_WALLET_ADDRESS_WAS_COPIED", { NAME: t.name, TICK: t.tick || t.name })}<br><br><b style="word-break:break-all;user-select:all">${a}</b><br><br>${FL_I18N.L("INVEST_PASTE_IT_IN_AN_EMAIL", { TICK: t.tick || t.name })}`,
         n,
         !0,
       );
   }
   const Zt =
-    "abandon ability absorb accident acid acoustic across actor adapt address admit adult advice afraid again agent agree airport alarm album alcohol alien alley almost alpha amazing anchor angle animal ankle answer antenna anxiety apple april arena armor arrow artist ask aspect athlete atom auction august aunt autumn avocado awake badge bamboo banana banner barrel basket battle beach beauty bench berry bicycle bird blanket blossom board bonus border bottle bounce brain brave bread brick bridge broccoli bronze brush bubble buffalo burger butter cabin cactus camera canal candy canvas captain carbon carpet castle catalog cattle ceiling cereal chair chalk champion chaos cherry chicken chimney circle citizen clarify claw clever cliff clock cloud coconut coffee comet copper coral cotton cousin coyote cradle crane crater crystal cupboard curtain cushion dancer dawn debris decade deer dentist desert diamond dinosaur dolphin donkey dragon drama drift eagle earth echo eclipse eight elbow elephant ember empire engine enjoy equal estate evening exile fabric falcon family famous fancy feather fence festival fiber fiction filter finger flame flavor forest fossil fragile frozen galaxy garden garlic gauge genius ghost giant ginger giraffe glacier globe goose gorilla gospel gravity guitar hammer harbor harvest hawk hazard helmet hero hobby honey horizon hover hundred hybrid icon island ivory jacket jaguar jelly jungle kangaroo kettle kitten ladder lantern laptop lava lemon leopard liberty lizard lobster lumber lyrics magnet mammal mango marble meadow melody mercy meteor mirror monkey mosquito motor mountain museum mushroom napkin nectar nephew noodle oak ocean olive orange orbit orchard ostrich oven oyster paddle palace panda panther paper parade parrot peanut pelican pepper piano pigeon pilot planet pony popcorn potato pulse pumpkin puzzle pyramid quantum rabbit raccoon radar rainbow raven razor ribbon rocket rubber saddle salmon satoshi scatter scorpion shadow shrimp silver sketch slogan snake soccer spider spirit squirrel stadium submarine sugar sunset swallow symbol tiger timber tobacco tomato tornado tortoise tractor trumpet tulip tunnel turtle twelve umbrella unicorn uranium valley velvet violin volcano walnut walrus whale whisper wizard wolf yellow zebra".split(
+    FL_I18N.L("INVEST_ABANDON_ABILITY_ABSORB_ACCIDENT_ACID").split(
       " ",
     );
   function _t(e) {
@@ -3393,27 +3399,27 @@
     Vt(a.join(" ")), play("choice");
     const s = `<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0">${a.map((e, t) => `<span style="background:rgba(127,127,127,.15);border-radius:6px;padding:5px 4px;font-size:13px"><small style="opacity:.55">${t + 1}.</small> <b style="user-select:all">${e}</b></span>`).join("")}</div>`;
     jCard({
-      tag: "Investing",
+      tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
       iconSrc: e(t.icon),
-      title: "Seed Phrase",
+      title: FL_I18N.L("INVEST_SEED_PHRASE"),
       close: n,
-      lead: `These 12 words control your ${t.name} wallet. They were copied.${s}${o ? `<b>${o.by} has your seed phrase.</b> Anyone with these words can still move your ${t.tick || t.name}. Make a new wallet to lock them out.` : `Anyone who has these words can take every ${t.tick || t.name} in this wallet and send it to their own address. Never give them to anyone.`}`,
+      lead: FL_I18N.L("INVEST_THESE_12_WORDS_CONTROL_YOUR", { NAME: t.name, S: s, VALUE: o ? `<b>${o.by} has your seed phrase.</b> Anyone with these words can still move your ${t.tick || t.name}. Make a new wallet to lock them out.` : FL_I18N.L("INVEST_ANYONE_WHO_HAS_THESE_WORDS", { TICK: t.tick || t.name }) }),
       choices: [
         ...(o
           ? [
               [
-                "Make a new wallet",
+                FL_I18N.L("INVEST_MAKE_A_NEW_WALLET"),
                 () => {
                   ((state.wallets ||= {})[t.id] = Gt(t.id)),
                     delete state.seeds[t.id],
                     delete state.seedLeak[t.id],
                     _t(t.id),
-                    say(`I made a new ${t.name} wallet so nobody else had my seed phrase.`),
+                    say(FL_I18N.L("INVEST_I_MADE_A_NEW_WALLET", { NAME: t.name })),
                     setTimeout(
                       () =>
                         notice(
-                          "New wallet",
-                          `Your ${t.name} wallet has a new address and a new seed phrase. The old one is useless now.`,
+                          FL_I18N.L("INVEST_NEW_WALLET"),
+                          FL_I18N.L("INVEST_YOUR_WALLET_HAS_A_NEW", { NAME: t.name }),
                           n,
                           !0,
                         ),
@@ -3424,7 +3430,7 @@
               ],
             ]
           : []),
-        ["Done", n],
+        [FL_I18N.L("MAFIA_DONE"), n],
       ],
     });
   }
@@ -3448,9 +3454,9 @@
       o > 0 &&
         window.MAIL_MAIN &&
         window.MAIL_MAIN(
-          `${k[e].name} Wallet`,
-          `Sent ${+o.toPrecision(5)} ${k[e].tick || k[e].name}`,
-          `${+o.toPrecision(5)} ${k[e].tick || k[e].name} was sent from your wallet ${Ut(e)}<br><br><b>To:</b> ${i[e].addr}<br><b>Value:</b> ${usd(Math.round(s))}<br><br>This transaction was signed with your wallet's seed phrase and can't be reversed.`,
+          FL_I18N.L("ACCOUNT_SECURITY_WALLET", { NAME: k[e].name }),
+          FL_I18N.L("INVEST_SENT", { VALUE: +o.toPrecision(5), TICK: k[e].tick || k[e].name }),
+          `${FL_I18N.L("INVEST_WAS_SENT_FROM_YOUR_WALLET", { VALUE: +o.toPrecision(5), TICK: k[e].tick || k[e].name, UT: Ut(e) })}<br><br><b>${FL_I18N.L("MAIL_REPLY_TO")}</b> ${i[e].addr}<br><b>${FL_I18N.L("FERTILITY_AND_VALUE")}</b> ${usd(Math.round(s))}<br><br>${FL_I18N.L("INVEST_THIS_TRANSACTION_WAS_SIGNED_WITH")}`,
           "no-reply@wallet.app",
         ),
       { units: o, value: s, addr: i[e].addr, name: k[e].name, tick: k[e].tick || k[e].name }
@@ -3463,11 +3469,11 @@
         for (const t in e) {
           if (!k[t] || !(en(t) > 0) || Math.random() > 0.7) continue;
           const n = Jt(t, e[t].by);
-          say(`Someone used my old ${n.name} seed phrase to empty my wallet again.`);
+          say(FL_I18N.L("INVEST_SOMEONE_USED_MY_OLD_SEED", { NAME: n.name }));
           const a = () =>
             notice(
-              "Wallet emptied",
-              `Every ${n.tick} in your ${n.name} wallet was sent to <b style="word-break:break-all">${n.addr}</b>.<br><br>${e[t] ? e[t].by : "Someone"} still has your seed phrase. Make a new wallet to stop it.`,
+              FL_I18N.L("MAIL_REPLY_WALLET_EMPTIED"),
+              `${FL_I18N.L("INVEST_EVERY_IN_YOUR_WALLET_WAS", { TICK: n.tick, NAME: n.name })} <b style="word-break:break-all">${n.addr}</b>.<br><br>${FL_I18N.L("INVEST_STILL_HAS_YOUR_SEED_PHRASE", { BY: e[t] ? e[t].by : "Someone" })}`,
               null,
               !0,
             );
@@ -3663,7 +3669,7 @@
           .forEach((e) => {
             d[e.uid] = Q(e);
           });
-      const l = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      const l = [FL_I18N.L("INVEST_MON"), FL_I18N.L("INVEST_TUE"), FL_I18N.L("INVEST_WED"), FL_I18N.L("INVEST_THU"), FL_I18N.L("INVEST_FRI"), FL_I18N.L("INVEST_SAT"), FL_I18N.L("INVEST_SUN")];
       let u = 0,
         p = !1,
         h = null;
@@ -3685,7 +3691,7 @@
             )
             .slice(0, 5);
           return t.length
-            ? `<div class="wk-coins"><div class="wk-h">Crypto this week</div>${t
+            ? `<div class="wk-coins"><div class="wk-h">${FL_I18N.L("INVEST_CRYPTO_THIS_WEEK")}</div>${t
                 .map(({ d: t, s: n }) => {
                   const a = n.price / c[t.id] - 1,
                     o = y[t.id],
@@ -3701,8 +3707,8 @@
           const a = document.getElementById("wkBox");
           if (!a) return;
           const o = p
-            ? `Your Portfolio · Weeks 1-${t}`
-            : `Week ${t} · ${l[Math.min(6, Math.max(0, u - 1))]} · Day ${u}/7`;
+            ? FL_I18N.L("INVEST_YOUR_PORTFOLIO_WEEKS_1", { T: t })
+            : FL_I18N.L("INVEST_WEEK_DAY_7", { T: t, L: l[Math.min(6, Math.max(0, u - 1))], U: u });
           a.innerHTML =
             Ae(m.vals.length > 1 ? m.vals : r, o) +
             v() +
@@ -3711,13 +3717,13 @@
                 t = e - i,
                 a = i > 0 ? t / i : 0,
                 o = [
-                  ["Opening Value", usd(i)],
-                  ["Market Gain", pe(t)],
-                  ["Closing Value", usd(e)],
-                  ["Return", ue(a)],
+                  [FL_I18N.L("INVEST_OPENING_VALUE"), usd(i)],
+                  [FL_I18N.L("INVEST_MARKET_GAIN"), pe(t)],
+                  [FL_I18N.L("INVEST_CLOSING_VALUE"), usd(e)],
+                  [FL_I18N.L("INVEST_RETURN"), ue(a)],
                 ];
               return (
-                n && o.push(["Paycheck (1 week)", usd(n)]),
+                n && o.push([FL_I18N.L("INVEST_PAYCHECK_1_WEEK"), usd(n)]),
                 s.hold
                   .filter((e) => !e.bond && null != d[e.uid])
                   .map((e) => ({ h: e, d: k[e.id], dv: Q(e) - d[e.uid] }))
@@ -3754,17 +3760,17 @@
           (p = !0), clearTimeout(h), Ot(s), g(), play("closingBell");
           const e = Math.round(re()) - i;
           say(
-            `Week ${t}: ${n ? `I got paid ${usd(n)}. ` : ""}My investments ${e >= 0 ? "went up" : "went down"} ${usd(Math.abs(e))} this week.`,
+            FL_I18N.L("INVEST_WEEK_MY_INVESTMENTS_THIS_WEEK", { T: t, VALUE: n ? `I got paid ${usd(n)}. ` : "", VALUE_2: e >= 0 ? FL_I18N.L("INVEST_WENT_UP") : FL_I18N.L("INVEST_WENT_DOWN"), USD: usd(Math.abs(e)) }),
           );
         },
         x = (s.day || 0) >= Lt;
       return (
         jCard({
-          tag: "Investing",
+          tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
           iconSrc: e("investments"),
-          title: `Week ${t} of 52`,
+          title: FL_I18N.L("INVEST_WEEK_OF_52", { T: t }),
           lead: x
-            ? `${a}<br><br>The markets are closed for the rest of the year. Age up to keep trading.`
+            ? `${a}<br><br>${FL_I18N.L("INVEST_THE_MARKETS_ARE_CLOSED_FOR")}`
             : a,
           ok: () => {
             (() => {
@@ -3784,7 +3790,7 @@
           .querySelector('[data-c="ok"]')
           .insertAdjacentHTML("beforebegin", '<div id="wkBox"></div><div style="height:16px"></div>'),
         x
-          ? ((p = !0), g(), n && say(`Week ${t}: I got paid ${usd(n)}.`), !0)
+          ? ((p = !0), g(), n && say(FL_I18N.L("INVEST_WEEK_I_GOT_PAID", { T: t, USD: usd(n) })), !0)
           : (g(), (h = setTimeout(w, 500)), !0)
       );
     },

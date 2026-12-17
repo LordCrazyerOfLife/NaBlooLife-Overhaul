@@ -27,29 +27,27 @@ function openTimber() {
   const axe = bestAxe();
   const tripsLeft = woodTripsLeft();
   const logs = state.logs || [];
-  sTitle.textContent = "WOODCUTTING";
+  sTitle.textContent = FL_I18N.L("TIMBER_METALS_WOODCUTTING");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
-  sList.innerHTML = `${
-    '<div class="sec">Your Tools</div>' +
+  sList.innerHTML = `${`<div class="sec">${FL_I18N.L("TIMBER_METALS_YOUR_TOOLS")}</div>` +
     (axe
       ? `<div class="row"><img src="${axe.ico}" alt=""><div class="t"><b>${axe.name}</b><span>${axe.desc}</span></div></div>`
-      : '<div class="row dis"><img src="timber/axe-felling.png" alt=""><div class="t"><b>No axe</b><span>You can\'t fell a tree without one</span></div></div>') +
+      : `<div class="row dis"><img src="timber/axe-felling.png" alt=""><div class="t"><b>${FL_I18N.L("TIMBER_METALS_NO_AXE")}</b><span>${FL_I18N.L("TIMBER_METALS_YOU_CAN_T_FELL_A")}</span></div></div>`) +
     WOOD_TOOLS.filter((tool) => !tool.axe && hasWT(tool.id))
       .map(
         (tool) =>
           `<div class="row"><img src="${tool.ico}" alt=""><div class="t"><b>${tool.name}</b><span>${tool.desc}</span></div></div>`,
       )
-      .join("")
-  }<div class="row" data-w="shop"><img src="timber/barrel.png" alt=""><div class="t"><b>Hardware Store</b><span>Axes, saws, mauls, rope and log carts</span></div>${CHEV}</div><div class="sec">Go Cutting · ${tripsLeft > 0 ? `${tripsLeft} trip${tripsLeft === 1 ? "" : "s"} left this year` : "no trips left this year"} · you can haul ${haulCap().toLocaleString()} board feet</div>${WOODS()
+      .join("")}<div class="row" data-w="shop"><img src="timber/barrel.png" alt=""><div class="t"><b>${FL_I18N.L("TIMBER_METALS_HARDWARE_STORE_2")}</b><span>${FL_I18N.L("TIMBER_METALS_AXES_SAWS_MAULS_ROPE_AND")}</span></div>${CHEV}</div><div class="sec">${FL_I18N.L("TIMBER_METALS_GO_CUTTING_YOU_CAN_HAUL", { L: tripsLeft > 0 ? L("MINING_AND_TRIP_LEFT_THIS_YEAR", { TRIPS_LEFT: tripsLeft, VALUE: tripsLeft === 1 ? "" : "s" }) : L("ERA_ACTIVITIES_NO_TRIPS_LEFT_THIS_YEAR"), TO_LOCALE_STRING: haulCap().toLocaleString() })}</div>${WOODS()
     .map(
       (wood) =>
         `<div class="row" data-wood="${wood.k}"><img src="${TREES[wood.mix[0][0]].img}" alt=""><div class="t"><b>${wood.name}${wood.far ? " <em>(far)</em>" : ""}</b><span>${[...new Set(wood.mix.map(([treeId]) => TREES[treeId].name))].join(", ")}</span></div>${DOTS}</div>`,
     )
     .join(
       "",
-    )}${logs.length ? `<div class="sec">Your Timber</div><div class="row" data-w="assets"><img src="timber/pile.png" alt=""><div class="t"><b>${logs.length} load${logs.length === 1 ? "" : "s"} in your Assets</b><span>Sell to the sawmill, furniture maker, shipyard or firewood dealer</span></div>${CHEV}</div>` : ""}`;
+    )}${logs.length ? `<div class="sec">${FL_I18N.L("TIMBER_METALS_YOUR_TIMBER")}</div><div class="row" data-w="assets"><img src="timber/pile.png" alt=""><div class="t"><b>${FL_I18N.L("TIMBER_METALS_LOAD_IN_YOUR_ASSETS", { LENGTH: logs.length, VALUE: logs.length === 1 ? "" : "s" })}</b><span>${FL_I18N.L("TIMBER_METALS_SELL_TO_THE_SAWMILL_FURNITURE")}</span></div>${CHEV}</div>` : ""}`;
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-w]").forEach(
     (row) =>
@@ -72,7 +70,7 @@ function openTimber() {
   screen.classList.add("open");
 }
 function openWoodShop() {
-  sTitle.textContent = "HARDWARE STORE";
+  sTitle.textContent = L("TIMBER_METALS_HARDWARE_STORE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openTimber;
@@ -91,41 +89,41 @@ function openWoodShop() {
         play("choice");
         const cash = woodCash(tool.price);
         jCard({
-          tag: "Hardware Store",
+          tag: L("TIMBER_METALS_HARDWARE_STORE_2"),
           iconSrc: tool.ico,
           title: tool.name,
           close: true,
           lead: `${tool.desc}.`,
           rows: [
-            ["Price", usd(cash)],
+            [FL_I18N.L("HOUSING_CARS_PRICE"), usd(cash)],
             ...(tool.power
               ? [
                   [
-                    "Chopping Power",
-                    ["Basic", "Good", "Excellent"][WOOD_TOOLS.filter((axe) => axe.axe).indexOf(tool)],
+                    L("TIMBER_METALS_CHOPPING_POWER"),
+                    [FL_I18N.L("MINING_AND_BASIC"), FL_I18N.L("WEB_AND_GOOD"), FL_I18N.L("ERA_ACTIVITIES_EXCELLENT")][WOOD_TOOLS.filter((axe) => axe.axe).indexOf(tool)],
                   ],
                 ]
               : []),
-            ["Bank Balance", usd(state.money)],
+            [L("SETUP_AND_BANK_BALANCE"), usd(state.money)],
           ],
           choices: [
             [
-              "Buy it",
+              L("MILEV_GREENBERETS_BUY_IT"),
               () => {
                 if (state.age < 12) {
-                  return notice("Too young", "The storekeeper won't sell an axe to a child.", null, true);
+                  return notice(L("JOBS_AND_TOO_YOUNG_2"), L("TIMBER_METALS_THE_STOREKEEPER_WON_T_SELL"), null, true);
                 }
                 if (state.money < cash) {
-                  return notice("Not enough money", `That costs ${usd(cash)}.`, null, true);
+                  return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("RELATIONSHIPS_AND_THAT_COSTS", { USD: usd(cash) }), null, true);
                 }
                 state.money = cents(state.money - cash);
                 woodSt().tools.push(tool.id);
                 renderStats();
                 play("coins");
-                say(`I bought ${/^[AEIOU]/.test(tool.name) ? "an" : "a"} ${tool.name.toLowerCase()}.`);
+                say(FL_I18N.L("TIMBER_METALS_I_BOUGHT", { VALUE: /^[AEIOU]/.test(tool.name) ? "an" : "a", TO_LOWER_CASE: tool.name.toLowerCase() }));
                 notice(
-                  "Bought",
-                  `You bought ${/^[AEIOU]/.test(tool.name) ? "an" : "a"} ${tool.name} for ${usd(cash)}.`,
+                  FL_I18N.L("MARKET_HORSES_BOUGHT"),
+                  L("MINING_AND_YOU_BOUGHT_FOR", { VALUE: /^[AEIOU]/.test(tool.name) ? "an" : "a", NAME: tool.name, USD: usd(cash) }),
                   openWoodShop,
                   true,
                 );
@@ -142,23 +140,23 @@ function goWoods(wood) {
   const woodStat = woodSt();
   const axe = bestAxe();
   if (state.age < 12) {
-    return notice("Too young", "You are too young to go cutting trees alone.", null, true);
+    return notice(L("JOBS_AND_TOO_YOUNG_2"), L("TIMBER_METALS_YOU_ARE_TOO_YOUNG_TO"), null, true);
   }
   if (!axe) {
-    return notice("No axe", "You need an axe to fell trees. Buy one at the hardware store.", null, true);
+    return notice(L("TIMBER_METALS_NO_AXE"), L("TIMBER_METALS_YOU_NEED_AN_AXE_TO"), null, true);
   }
   if (woodTripsLeft() <= 0) {
     return notice(
-      "No more trips",
-      "You have cut all the timber you can this year. Try again next year.",
+      L("MINING_AND_NO_MORE_TRIPS"),
+      L("TIMBER_METALS_YOU_HAVE_CUT_ALL_THE"),
       null,
       true,
     );
   }
   if (wood.far && !hasHorse("ride")) {
     return notice(
-      "Too far to walk",
-      `${wood.name} is days away. You need a riding horse to get there.`,
+      L("ERA_ACTIVITIES_TOO_FAR_TO_WALK"),
+      L("MINING_AND_IS_DAYS_AWAY_YOU_NEED", { NAME: wood.name }),
       null,
       true,
     );
@@ -179,8 +177,8 @@ function goWoods(wood) {
       ? run.haul
           .map((log) =>
             log.kind === "firewood"
-              ? `${log.cords} cord${log.cords === 1 ? "" : "s"} of firewood`
-              : `${log.bf.toLocaleString()} board feet of ${TREES[log.sp].name.toLowerCase()}`,
+              ? L("TIMBER_METALS_CORD_OF_FIREWOOD", { CORDS: log.cords, VALUE: log.cords === 1 ? "" : "s" })
+              : L("TIMBER_METALS_BOARD_FEET_OF", { TO_LOCALE_STRING: log.bf.toLocaleString(), TO_LOWER_CASE: TREES[log.sp].name.toLowerCase() }),
           )
           .join(", ")
       : "nothing";
@@ -190,13 +188,13 @@ function goWoods(wood) {
     woodStat.skill = Math.min(100, woodStat.skill + 2 + run.haul.length);
     say(
       run.haul.length
-        ? `I came home from the ${wood.name.toLowerCase()} with ${haulText()}.`
-        : `I came home from the ${wood.name.toLowerCase()} empty-handed.`,
+        ? L("TIMBER_METALS_I_CAME_HOME_FROM_THE", { TO_LOWER_CASE: wood.name.toLowerCase(), HAUL_TEXT: haulText() })
+        : L("TIMBER_METALS_I_CAME_HOME_FROM_THE_2", { TO_LOWER_CASE: wood.name.toLowerCase() }),
     );
     renderStats();
     notice(
       wood.name,
-      `${text ? text + "<br><br>" : ""}${run.haul.length ? `You hauled home ${haulText()}. It's in your Assets.` : "You came home with nothing."}`,
+      `${text ? text + "<br><br>" : ""}${run.haul.length ? L("TIMBER_METALS_YOU_HAULED_HOME_IT_S", { HAUL_TEXT: haulText() }) : L("TIMBER_METALS_YOU_CAME_HOME_WITH_NOTHING")}`,
       openTimber,
       true,
     );
@@ -215,7 +213,7 @@ function goWoods(wood) {
       return;
     }
     if (run.stamina <= 0) {
-      return note("Your arms are spent. You can't swing another blow today.");
+      return note(L("TIMBER_METALS_YOUR_ARMS_ARE_SPENT_YOU"));
     }
     const treeKey = eraRoll(wood.mix.map(([treeId, weight]) => [weight, treeId]))[1];
     const tree = TREES[treeKey];
@@ -236,21 +234,21 @@ function goWoods(wood) {
       title: tree.name,
       lead: `<img class="mine-scene" src="${tree.img}" alt="">${text ? text + " " : ""}You find ${/^[AEIOU]/.test(tree.name) ? "an" : "a"} ${tree.name.toLowerCase()}, ${dia} inches across and about ${len + rint(15, 30)} feet tall.`,
       rows: [
-        ["Timber", treeKey === "dead" ? "Firewood only" : `about ${feet.toLocaleString()} board feet`],
-        ["Worth", `about ${usd(price)}`],
-        ["Your Strength", `${Math.max(0, run.stamina)} swings left`],
-        ["Hauled", `${run.bf.toLocaleString()} of ${cap.toLocaleString()} board feet`],
+        [FL_I18N.L("TIMBER_METALS_TIMBER"), treeKey === "dead" ? L("TIMBER_METALS_FIREWOOD_ONLY") : L("TIMBER_METALS_ABOUT_BOARD_FEET", { TO_LOCALE_STRING: feet.toLocaleString() })],
+        [FL_I18N.L("TIMBER_METALS_WORTH"), `about ${usd(price)}`],
+        [L("TIMBER_METALS_YOUR_STRENGTH"), L("TIMBER_METALS_SWINGS_LEFT", { MAX: Math.max(0, run.stamina) })],
+        [FL_I18N.L("TIMBER_METALS_HAULED"), L("TIMBER_METALS_OF_BOARD_FEET", { TO_LOCALE_STRING: run.bf.toLocaleString(), TO_LOCALE_STRING_2: cap.toLocaleString() })],
       ],
       choices: [
-        ["Fell this tree", () => addLog(log)],
+        [L("TIMBER_METALS_FELL_THIS_TREE"), () => addLog(log)],
         [
-          "Look for another tree",
+          L("TIMBER_METALS_LOOK_FOR_ANOTHER_TREE"),
           () => {
             run.stamina -= 3;
-            finish("You move on through the woods.");
+            finish(L("TIMBER_METALS_YOU_MOVE_ON_THROUGH_THE"));
           },
         ],
-        ["Head home", () => note("")],
+        [L("TIMBER_METALS_HEAD_HOME"), () => note("")],
       ],
     });
   };
@@ -259,49 +257,49 @@ function goWoods(wood) {
     const hp = log.hp;
     const strike = (text) =>
       jCard({
-        tag: "Felling",
+        tag: FL_I18N.L("TIMBER_METALS_FELLING"),
         iconSrc: tree.img,
         title: tree.name,
-        lead: `<img class="mine-scene" src="${tree.img}" alt="">${text || `Chips fly as you work into the ${log.dia}-inch trunk.`}`,
+        lead: `<img class="mine-scene" src="${tree.img}" alt="">${text || L("TIMBER_METALS_CHIPS_FLY_AS_YOU_WORK", { DIA: log.dia })}`,
         bars: [
-          ["Cut through", Math.round((1 - Math.max(0, log.hp) / hp) * 100), "#c0632b"],
-          ["Strength", Math.max(0, Math.min(100, run.stamina)), "#4caf50"],
+          [L("TIMBER_METALS_CUT_THROUGH"), Math.round((1 - Math.max(0, log.hp) / hp) * 100), "#c0632b"],
+          [FL_I18N.L("TIMBER_METALS_STRENGTH"), Math.max(0, Math.min(100, run.stamina)), "#4caf50"],
         ],
         choices: [
-          ["Swing your axe", () => swing(false)],
-          ...(hasWT("saw") ? [["Saw with the crosscut", () => swing(true)]] : []),
-          ["Give up on this tree", () => finish("You leave the half-cut tree standing."), "gray"],
+          [L("TIMBER_METALS_SWING_YOUR_AXE"), () => swing(false)],
+          ...(hasWT("saw") ? [[L("TIMBER_METALS_SAW_WITH_THE_CROSSCUT"), () => swing(true)]] : []),
+          [L("TIMBER_METALS_GIVE_UP_ON_THIS_TREE"), () => finish(L("TIMBER_METALS_YOU_LEAVE_THE_HALF_CUT")), "gray"],
         ],
       });
     const swing = (saw) => {
       if (run.stamina <= 0) {
-        return note("You were too worn out to finish the tree.");
+        return note(L("TIMBER_METALS_YOU_WERE_TOO_WORN_OUT"));
       }
       play(saw ? "sawStroke" : "axeChop");
       run.stamina -= saw ? 3 : 1;
       if (!saw && chance(0.006)) {
-        if (takeHit(6, 18, "an axe accident in the woods")) {
+        if (takeHit(6, 18, L("TIMBER_METALS_AN_AXE_ACCIDENT_IN_THE"))) {
           return;
         }
-        return strike("Your axe glances off a knot and bites into your leg!");
+        return strike(L("TIMBER_METALS_YOUR_AXE_GLANCES_OFF_A"));
       }
       if (chance(0.003)) {
-        if (takeHit(8, 24, "a falling branch in the woods")) {
+        if (takeHit(8, 24, L("TIMBER_METALS_A_FALLING_BRANCH_IN_THE"))) {
           return;
         }
-        return strike("A dead branch breaks loose high above and comes crashing down on you!");
+        return strike(L("TIMBER_METALS_A_DEAD_BRANCH_BREAKS_LOOSE"));
       }
       log.hp -= (saw ? 4.5 : bestAxe().power) * (0.8 + Math.random() * 0.6) * (1 + woodStat.skill / 200);
       if (log.hp > 0) {
         return strike(
           pickR([
-            "Thunk!",
-            "Chop!",
-            "Whack!",
-            "The blade bites deep.",
-            "Wood chips fly.",
-            "The trunk shudders.",
-          ]) + (log.hp < hp * 0.25 ? " It's starting to creak." : ""),
+            FL_I18N.L("TIMBER_METALS_THUNK"),
+            FL_I18N.L("TIMBER_METALS_CHOP"),
+            FL_I18N.L("TIMBER_METALS_WHACK"),
+            L("TIMBER_METALS_THE_BLADE_BITES_DEEP"),
+            L("TIMBER_METALS_WOOD_CHIPS_FLY"),
+            L("TIMBER_METALS_THE_TRUNK_SHUDDERS"),
+          ]) + (log.hp < hp * 0.25 ? FL_I18N.L("TIMBER_METALS_IT_S_STARTING_TO_CREAK") : ""),
         );
       }
       evWrap.classList.remove("open");
@@ -310,7 +308,7 @@ function goWoods(wood) {
       setTimeout(() => {
         if (twist) {
           const big = log.dia >= 30;
-          if (takeHit(big ? 25 : 10, big ? 70 : 30, "being crushed by a falling tree")) {
+          if (takeHit(big ? 25 : 10, big ? 70 : 30, L("TIMBER_METALS_BEING_CRUSHED_BY_A_FALLING"))) {
             return;
           }
           woodStat.skill = Math.min(100, woodStat.skill + 1);
@@ -318,11 +316,11 @@ function goWoods(wood) {
         cutUp(
           log,
           twist
-            ? "The trunk twisted as it fell and came down the wrong way, clipping you as you dove clear!"
+            ? L("TIMBER_METALS_THE_TRUNK_TWISTED_AS_IT")
             : pickR([
-                "TIMBER! The tree crashes to the ground.",
-                "With a long groan, the tree topples and hits the ground with a thud.",
-                "Timber! The tree comes down right where you wanted it.",
+                L("TIMBER_METALS_TIMBER_THE_TREE_CRASHES_TO"),
+                L("TIMBER_METALS_WITH_A_LONG_GROAN_THE"),
+                L("TIMBER_METALS_TIMBER_THE_TREE_COMES_DOWN"),
               ]),
         );
       }, 900);
@@ -345,20 +343,20 @@ function goWoods(wood) {
     if (log.sp !== "dead") {
       choices.push([
         room >= log.bf
-          ? `Drag the logs out (${log.bf.toLocaleString()} board feet)`
+          ? L("TIMBER_METALS_DRAG_THE_LOGS_OUT_BOARD", { TO_LOCALE_STRING: log.bf.toLocaleString() })
           : room > 50
-            ? `Drag out what you can (${room.toLocaleString()} board feet)`
-            : "Too much to haul already",
+            ? L("TIMBER_METALS_DRAG_OUT_WHAT_YOU_CAN", { TO_LOCALE_STRING: room.toLocaleString() })
+            : L("TIMBER_METALS_TOO_MUCH_TO_HAUL_ALREADY"),
         () => {
           if (room <= 50) {
             return cutUp(
               log,
-              "You can't haul any more. " +
+              FL_I18N.L("TIMBER_METALS_YOU_CAN_T_HAUL_ANY_2") +
                 (hasHorse()
                   ? hasWT("cart")
                     ? ""
-                    : "A log cart would help."
-                  : "A horse would let you haul far more."),
+                    : L("TIMBER_METALS_A_LOG_CART_WOULD_HELP")
+                  : L("TIMBER_METALS_A_HORSE_WOULD_LET_YOU")),
             );
           }
           const take = Math.min(log.bf, room);
@@ -371,22 +369,22 @@ function goWoods(wood) {
             hewn: false,
           });
           run.bf += take;
-          finish(`You drag ${take.toLocaleString()} board feet of ${tree.name.toLowerCase()} to the trail.`);
+          finish(L("TIMBER_METALS_YOU_DRAG_BOARD_FEET_OF", { TO_LOCALE_STRING: take.toLocaleString(), TO_LOWER_CASE: tree.name.toLowerCase() }));
         },
       ]);
     }
     if (hasWT("bucksaw")) {
       choices.push([
-        "Cut it into firewood",
+        L("TIMBER_METALS_CUT_IT_INTO_FIREWOOD"),
         () => {
           if (run.stamina < 4) {
-            return cutUp(log, "You are too tired to saw it into firewood.");
+            return cutUp(log, L("TIMBER_METALS_YOU_ARE_TOO_TIRED_TO"));
           }
           run.stamina -= Math.min(12, 3 + Math.round(log.bf / 400));
           play("sawStroke");
           const cords = Math.max(0.25, Math.round((Math.min(log.bf, room) / bfPerCord) * 4) / 4);
           if (room < 50) {
-            return cutUp(log, "You can't haul any more.");
+            return cutUp(log, L("TIMBER_METALS_YOU_CAN_T_HAUL_ANY"));
           }
           run.haul.push({
             kind: "firewood",
@@ -395,12 +393,12 @@ function goWoods(wood) {
             at: state.birthYear + state.age,
           });
           run.bf += Math.round(cords * bfPerCord);
-          finish(`You saw and split it into ${cords} cord${cords === 1 ? "" : "s"} of firewood.`);
+          finish(L("TIMBER_METALS_YOU_SAW_AND_SPLIT_IT", { CORDS: cords, VALUE: cords === 1 ? "" : "s" }));
         },
       ]);
     } else if (log.sp === "dead") {
       choices.push([
-        "Break it up for firewood",
+        L("TIMBER_METALS_BREAK_IT_UP_FOR_FIREWOOD"),
         () => {
           const cordsCut = Math.max(0.25, Math.round((Math.min(log.bf, room) / 500 / 2) * 4) / 4);
           run.stamina -= 5;
@@ -412,31 +410,31 @@ function goWoods(wood) {
           });
           run.bf += cordsCut * 500;
           finish(
-            `Without a saw you could only break off ${cordsCut} cord${cordsCut === 1 ? "" : "s"} of firewood.`,
+            L("TIMBER_METALS_WITHOUT_A_SAW_YOU_COULD", { CORDS_CUT: cordsCut, VALUE: cordsCut === 1 ? "" : "s" }),
           );
         },
       ]);
     }
-    choices.push(["Leave it and move on", () => finish("You leave the fallen tree where it lies."), "gray"]);
+    choices.push([L("TIMBER_METALS_LEAVE_IT_AND_MOVE_ON"), () => finish(L("TIMBER_METALS_YOU_LEAVE_THE_FALLEN_TREE")), "gray"]);
     jCard({
-      tag: "Timber!",
+      tag: FL_I18N.L("TIMBER_METALS_TIMBER_2"),
       iconSrc: `timber/${stump}.png`,
-      title: `${tree.name} Down`,
+      title: FL_I18N.L("TIMBER_METALS_DOWN", { NAME: tree.name }),
       lead: `<img class="mine-scene" src="timber/${stump}.png" alt="">${text}`,
       rows: [
         [
-          "Timber",
-          log.sp === "dead" ? "Rotten wood, firewood only" : `${log.bf.toLocaleString()} board feet`,
+          FL_I18N.L("TIMBER_METALS_TIMBER"),
+          log.sp === "dead" ? L("TIMBER_METALS_ROTTEN_WOOD_FIREWOOD_ONLY") : L("TIMBER_METALS_BOARD_FEET", { TO_LOCALE_STRING: log.bf.toLocaleString() }),
         ],
-        ["Room to Haul", `${Math.max(0, room).toLocaleString()} board feet`],
+        [L("TIMBER_METALS_ROOM_TO_HAUL"), L("TIMBER_METALS_BOARD_FEET", { TO_LOCALE_STRING: Math.max(0, room).toLocaleString() })],
       ],
       choices: choices,
     });
   };
   finish(
     wood.far
-      ? `You ride into the ${wood.name}.`
-      : `You head into the ${wood.name.toLowerCase()} with your ${axe.name.toLowerCase()}.`,
+      ? L("TIMBER_METALS_YOU_RIDE_INTO_THE", { NAME: wood.name })
+      : L("TIMBER_METALS_YOU_HEAD_INTO_THE_WITH", { TO_LOWER_CASE: wood.name.toLowerCase(), TO_LOWER_CASE_2: axe.name.toLowerCase() }),
   );
 }
 function logRows() {
@@ -448,7 +446,7 @@ function logRows() {
       .map((log, index) => {
         const tree = TREES[log.sp];
         const age = state.birthYear + state.age - log.at;
-        return `<div class="row" data-log="${index}"><img src="${log.kind === "firewood" ? "timber/firewood.png" : log.hewn ? "timber/planks.png" : tree.log}" alt=""><div class="t"><b>${log.kind === "firewood" ? `Firewood <em>(${log.cords} cord${log.cords === 1 ? "" : "s"})</em>` : `${log.hewn ? "Hewn " : ""}${tree.name} Logs <em>(${log.bf.toLocaleString()} bd ft)</em>`}</b><span>${age >= 2 && log.kind !== "firewood" ? '<span style="color:#c62828">Starting to rot</span> · ' : ""}worth up to ${usd(Math.max(...LOG_BUYERS(log).map(([, buyer]) => buyerPay(log, buyer))))}</span></div>${DOTS}</div>`;
+        return `<div class="row" data-log="${index}"><img src="${log.kind === "firewood" ? "timber/firewood.png" : log.hewn ? "timber/planks.png" : tree.log}" alt=""><div class="t"><b>${log.kind === "firewood" ? `${FL_I18N.L("TIMBER_METALS_FIREWOOD")} <em>(${log.cords} cord${log.cords === 1 ? "" : "s"})</em>` : `${FL_I18N.L("TIMBER_METALS_LOGS", { VALUE: log.hewn ? FL_I18N.L("TIMBER_METALS_HEWN") : "", NAME: tree.name })} <em>${FL_I18N.L("TIMBER_METALS_BD_FT", { TO_LOCALE_STRING: log.bf.toLocaleString() })}</em>`}</b><span>${FL_I18N.L("TIMBER_METALS_WORTH_UP_TO", { VALUE: age >= 2 && log.kind !== "firewood" ? `<span style="color:#c62828">${FL_I18N.L("TIMBER_METALS_STARTING_TO_ROT")}</span> · ` : "", USD: usd(Math.max(...LOG_BUYERS(log).map(([, buyer]) => buyerPay(log, buyer)))) })}</span></div>${DOTS}</div>`;
       })
       .join("")}`;
   } else {
@@ -467,12 +465,12 @@ function logCard(index) {
   };
   const desc =
     log.kind === "firewood"
-      ? `${log.cords} cord${log.cords === 1 ? "" : "s"} of firewood`
-      : `${log.bf.toLocaleString()} board feet of ${log.hewn ? "hewn " : ""}${tree.name.toLowerCase()}`;
+      ? L("TIMBER_METALS_CORD_OF_FIREWOOD", { CORDS: log.cords, VALUE: log.cords === 1 ? "" : "s" })
+      : L("TIMBER_METALS_BOARD_FEET_OF_2", { TO_LOCALE_STRING: log.bf.toLocaleString(), VALUE: log.hewn ? "hewn " : "", TO_LOWER_CASE: tree.name.toLowerCase() });
   const options = LOG_BUYERS(log).map(([buyerName, buyer]) => {
     const pay = buyerPay(log, buyer);
     return [
-      `Sell to the ${buyerName.toLowerCase()} (${usd(pay)})`,
+      L("TIMBER_METALS_SELL_TO_THE", { TO_LOWER_CASE: buyerName.toLowerCase(), USD: usd(pay) }),
       () => {
         state.logs.splice(index, 1);
         state.money = cents(state.money + pay);
@@ -480,57 +478,57 @@ function logCard(index) {
         if (/Shipyard|Furniture|Wagon/.test(buyerName)) {
           state.respect = clamp((state.respect ?? 40) + 1);
         }
-        say(`I sold ${desc} to the ${buyerName.toLowerCase()} for ${usd(pay)}.`);
+        say(L("TIMBER_METALS_I_SOLD_TO_THE_FOR", { DESC: desc, TO_LOWER_CASE: buyerName.toLowerCase(), USD: usd(pay) }));
         refresh();
       },
     ];
   });
   if (log.kind === "log" && !log.hewn && hasWT("broad")) {
     options.unshift([
-      "Hew it into square timber",
+      L("TIMBER_METALS_HEW_IT_INTO_SQUARE_TIMBER"),
       () => {
         log.hewn = true;
         play("axeChop");
         state.stats.Health = clamp(state.stats.Health - 2);
-        say(`I hewed ${desc} into square timber with my broad axe.`);
+        say(L("TIMBER_METALS_I_HEWED_INTO_SQUARE_TIMBER", { DESC: desc }));
         logCard(index);
       },
     ]);
   }
   if (log.kind === "firewood") {
     options.push([
-      "Burn it to keep warm this winter",
+      L("TIMBER_METALS_BURN_IT_TO_KEEP_WARM"),
       () => {
         state.logs.splice(index, 1);
         state.stats.Health = clamp(state.stats.Health + 3);
         state.stats.Happiness = clamp(state.stats.Happiness + 3);
-        say(`I burned ${desc} to keep my home warm.`);
+        say(L("TIMBER_METALS_I_BURNED_TO_KEEP_MY", { DESC: desc }));
         refresh();
       },
     ]);
   }
   options.push([
-    "Throw it away",
+    L("ERA_ACTIVITIES_THROW_IT_AWAY"),
     () => {
       state.logs.splice(index, 1);
-      say(`I got rid of ${desc}.`);
+      say(L("TIMBER_METALS_I_GOT_RID_OF", { DESC: desc }));
       refresh();
     },
     "gray",
   ]);
   jCard({
-    tag: "Timber",
+    tag: FL_I18N.L("TIMBER_METALS_TIMBER"),
     iconSrc: log.kind === "firewood" ? "timber/firewood.png" : tree.log,
-    title: log.kind === "firewood" ? "Firewood" : `${tree.name} Logs`,
+    title: log.kind === "firewood" ? FL_I18N.L("TIMBER_METALS_FIREWOOD") : FL_I18N.L("TIMBER_METALS_LOGS_2", { NAME: tree.name }),
     close: true,
     lead:
       log.kind === "firewood"
-        ? "Seasoned firewood keeps for years."
-        : "Sell your logs before they rot. Logs left lying more than two years start to go bad.",
+        ? L("TIMBER_METALS_SEASONED_FIREWOOD_KEEPS_FOR_YEARS")
+        : L("TIMBER_METALS_SELL_YOUR_LOGS_BEFORE_THEY"),
     rows: [
-      ["Amount", log.kind === "firewood" ? `${log.cords} cords` : `${log.bf.toLocaleString()} board feet`],
-      ...(log.dia ? [["Trunk", `${log.dia} inches across`]] : []),
-      ["Cut", log.at],
+      [FL_I18N.L("RELATIONSHIPS_AND_AMOUNT"), log.kind === "firewood" ? FL_I18N.L("TIMBER_METALS_CORDS", { CORDS: log.cords }) : L("TIMBER_METALS_BOARD_FEET", { TO_LOCALE_STRING: log.bf.toLocaleString() })],
+      ...(log.dia ? [[FL_I18N.L("TIMBER_METALS_TRUNK"), L("TIMBER_METALS_INCHES_ACROSS", { DIA: log.dia })]] : []),
+      [FL_I18N.L("TIMBER_METALS_CUT"), log.at],
     ],
     choices: options,
   });
@@ -555,8 +553,8 @@ document.getElementById("ageBtn").addEventListener("click", () => {
   });
   if (count) {
     say(
-      (count === 1 ? "A load of my timber" : `${count} loads of my timber`) +
-        " rotted away before I could sell it.",
+      (count === 1 ? L("TIMBER_METALS_A_LOAD_OF_MY_TIMBER") : L("TIMBER_METALS_LOADS_OF_MY_TIMBER", { COUNT: count })) +
+        FL_I18N.L("TIMBER_METALS_ROTTED_AWAY_BEFORE_I_COULD"),
     );
   }
 });
@@ -611,7 +609,7 @@ const metalChart = (metal, year) =>
   window.INVEST && INVEST.chart
     ? INVEST.chart(
         metalHist(metal, year),
-        (metal === "gold" ? "Gold" : "Silver") + " · 5-Year Price per Ounce",
+        (metal === "gold" ? FL_I18N.L("ACCOUNT_MARKET_GOLD") : FL_I18N.L("AVATAR_AND_SILVER")) + FL_I18N.L("TIMBER_METALS_5_YEAR_PRICE_PER_OUNCE"),
       )
     : "";
 const metalCash = (amount) =>
@@ -619,24 +617,24 @@ const metalCash = (amount) =>
 const METALS = () =>
   (state.country === "us"
     ? [
-        ["gdollar", "Gold Dollar", "gold", 0.04837, "coin", 1849, 1889],
-        ["qeagle", "Quarter Eagle ($2.50 gold piece)", "gold", 0.12094, "coin", 1800, 1929],
-        ["heagle", "Half Eagle ($5 gold piece)", "gold", 0.24187, "coin", 1800, 1929],
-        ["eagle", "Eagle ($10 gold piece)", "gold", 0.48375, "coin", 1800, 1933],
-        ["deagle", "Double Eagle ($20 gold piece)", "gold", 0.9675, "coin", 1850, 1933],
-        ["sdollar", "Silver Dollar", "silver", 0.77344, "coin", 1800, 1935],
+        ["gdollar", L("TIMBER_METALS_GOLD_DOLLAR"), "gold", 0.04837, "coin", 1849, 1889],
+        ["qeagle", L("TIMBER_METALS_QUARTER_EAGLE_2_50_GOLD"), "gold", 0.12094, "coin", 1800, 1929],
+        ["heagle", L("TIMBER_METALS_HALF_EAGLE_5_GOLD_PIECE"), "gold", 0.24187, "coin", 1800, 1929],
+        ["eagle", L("TIMBER_METALS_EAGLE_10_GOLD_PIECE"), "gold", 0.48375, "coin", 1800, 1933],
+        ["deagle", L("TIMBER_METALS_DOUBLE_EAGLE_20_GOLD_PIECE"), "gold", 0.9675, "coin", 1850, 1933],
+        ["sdollar", L("TIMBER_METALS_SILVER_DOLLAR"), "silver", 0.77344, "coin", 1800, 1935],
       ]
     : [
-        ["sov", "Gold Sovereign", "gold", 0.2354, "coin", 1817, 9999],
-        ["halfsov", "Half Sovereign", "gold", 0.1177, "coin", 1817, 9999],
-        ["guinea", "Gold Guinea", "gold", 0.2462, "coin", 1800, 1816],
-        ["crown", "Silver Crown", "silver", 0.8406, "coin", 1800, 9999],
+        ["sov", L("TIMBER_METALS_GOLD_SOVEREIGN"), "gold", 0.2354, "coin", 1817, 9999],
+        ["halfsov", L("TIMBER_METALS_HALF_SOVEREIGN"), "gold", 0.1177, "coin", 1817, 9999],
+        ["guinea", L("TIMBER_METALS_GOLD_GUINEA"), "gold", 0.2462, "coin", 1800, 1816],
+        ["crown", L("TIMBER_METALS_SILVER_CROWN"), "silver", 0.8406, "coin", 1800, 9999],
       ]
   )
     .concat([
-      ["gbar", "Gold Bar (10 oz)", "gold", 10, "bar", 1800, 9999],
-      ["sbar", "Silver Bar (10 oz)", "silver", 10, "bar", 1800, 9999],
-      ["sbar100", "Silver Bar (100 oz)", "silver", 100, "bar", 1800, 9999],
+      ["gbar", L("TIMBER_METALS_GOLD_BAR_10_OZ"), "gold", 10, "bar", 1800, 9999],
+      ["sbar", L("TIMBER_METALS_SILVER_BAR_10_OZ"), "silver", 10, "bar", 1800, 9999],
+      ["sbar100", L("TIMBER_METALS_SILVER_BAR_100_OZ"), "silver", 100, "bar", 1800, 9999],
     ])
     .map(([id, name, m, oz, kind, from, to]) => ({
       id: id,
@@ -686,7 +684,7 @@ const metalsWorth = () =>
 function openMetals(back) {
   const year = state.birthYear + state.age;
   const held = (state.metals ||= []);
-  sTitle.textContent = "PRECIOUS METALS";
+  sTitle.textContent = L("TIMBER_METALS_PRECIOUS_METALS");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = back || openAssets;
@@ -696,23 +694,21 @@ function openMetals(back) {
     const now = metalUsd(metal, year);
     const lastYear = metalUsd(metal, year - 1);
     const fiveAgo = metalUsd(metal, year - 5);
-    return `${usd(cents(metalCash(now)))} an ounce · ${changeHtml(now / lastYear - 1)} this year · ${changeHtml(now / fiveAgo - 1)} in 5 years`;
+    return L("TIMBER_METALS_AN_OUNCE_THIS_YEAR_IN", { USD: usd(cents(metalCash(now))), CHANGE_HTML: changeHtml(now / lastYear - 1), CHANGE_HTML_2: changeHtml(now / fiveAgo - 1) });
   };
   const buyList = METALS().filter(
     (metal) => year >= metal.from && year <= metal.to && (metal.m !== "gold" || !goldBanned(year)),
   );
-  sList.innerHTML = `${year >= 1900 && window.OLD_STOCKS ? `<div class="sec">Stocks</div><div class="row" data-ostk="1"><img src="freelife/apple/1f4c8.png" alt=""><div class="t"><b>Stock Exchange</b><span>${OLD_STOCKS.worth() ? `Your shares are worth ${usd(cents(OLD_STOCKS.worth()))}` : `Buy shares in ${OLD_STOCKS.listed(year).length} listed companies`}</span></div>${CHEV}</div>` : ""}<div class="sec">Prices in ${year}${paperK(year) > 1 ? " · paid in paper money" : ""}</div><div class="row" data-mchart="gold"><img src="mining/gold-bar.png" alt=""><div class="t"><b>Gold</b><span>${priceOf("gold")}</span></div>${CHEV}</div><div class="row" data-mchart="silver"><img src="mining/silver-bar.png" alt=""><div class="t"><b>Silver</b><span>${priceOf("silver")}</span></div>${CHEV}</div><div style="padding:4px 10px 8px">${metalChart("gold", year)}</div>${goldBanned(year) ? '<div class="row"><img src="emoji/1f4dc.png" alt=""><div class="t"><b>Owning gold is against the law</b><span>The government banned private gold in 1933. Dealers won\'t sell it, and only shady buyers will take yours, at a discount.</span></div></div>' : ""}${paperK(year) > 1 ? `<div class="row"><img src="emoji/1f4dc.png" alt=""><div class="t"><b>The war has paper money falling</b><span>Gold costs ${Math.round((paperK(year) - 1) * 100)}% more in paper dollars than its face value</span></div></div>` : ""}${
-    held.length
-      ? `<div class="sec">Your Vault · worth ${usd(metalsWorth())}</div>${held
+  sList.innerHTML = `${year >= 1900 && window.OLD_STOCKS ? `<div class="sec">${FL_I18N.L("TIMBER_METALS_STOCKS")}</div><div class="row" data-ostk="1"><img src="freelife/apple/1f4c8.png" alt=""><div class="t"><b>${FL_I18N.L("TIMBER_METALS_STOCK_EXCHANGE")}</b><span>${OLD_STOCKS.worth() ? L("TIMBER_METALS_YOUR_SHARES_ARE_WORTH", { USD: usd(cents(OLD_STOCKS.worth())) }) : L("TIMBER_METALS_BUY_SHARES_IN_LISTED_COMPANIES", { LENGTH: OLD_STOCKS.listed(year).length })}</span></div>${CHEV}</div>` : ""}<div class="sec">${FL_I18N.L("TIMBER_METALS_PRICES_IN", { YEAR: year, VALUE: paperK(year) > 1 ? FL_I18N.L("TIMBER_METALS_PAID_IN_PAPER_MONEY") : "" })}</div><div class="row" data-mchart="gold"><img src="mining/gold-bar.png" alt=""><div class="t"><b>${FL_I18N.L("ACCOUNT_MARKET_GOLD")}</b><span>${priceOf("gold")}</span></div>${CHEV}</div><div class="row" data-mchart="silver"><img src="mining/silver-bar.png" alt=""><div class="t"><b>${FL_I18N.L("AVATAR_AND_SILVER")}</b><span>${priceOf("silver")}</span></div>${CHEV}</div><div style="padding:4px 10px 8px">${metalChart("gold", year)}</div>${goldBanned(year) ? `<div class="row"><img src="emoji/1f4dc.png" alt=""><div class="t"><b>${FL_I18N.L("TIMBER_METALS_OWNING_GOLD_IS_AGAINST_THE")}</b><span>${FL_I18N.L("TIMBER_METALS_THE_GOVERNMENT_BANNED_PRIVATE_GOLD")}</span></div></div>` : ""}${paperK(year) > 1 ? `<div class="row"><img src="emoji/1f4dc.png" alt=""><div class="t"><b>${FL_I18N.L("TIMBER_METALS_THE_WAR_HAS_PAPER_MONEY")}</b><span>${FL_I18N.L("TIMBER_METALS_GOLD_COSTS_MORE_IN_PAPER", { ROUND: Math.round((paperK(year) - 1) * 100) })}</span></div></div>` : ""}${held.length
+      ? `<div class="sec">${FL_I18N.L("TIMBER_METALS_YOUR_VAULT_WORTH", { USD: usd(metalsWorth()) })}</div>${held
           .map((entry, index) => {
             const item = metalItem(entry.id);
             const value = metalSell(item, year) * entry.n;
             const cost = entry.paid || metalBuy(item, entry.at) * entry.n;
-            return `<div class="row" data-mh="${index}"><img src="${item.ico}" alt=""><div class="t"><b>${item.name} <em>(×${entry.n})</em></b><span>Worth ${usd(cents(value))} · ${changeHtml(value / cost - 1)} since you bought in ${entry.at}</span></div>${DOTS}</div>`;
+            return `<div class="row" data-mh="${index}"><img src="${item.ico}" alt=""><div class="t"><b>${item.name} <em>(×${entry.n})</em></b><span>${FL_I18N.L("TIMBER_METALS_WORTH_SINCE_YOU_BOUGHT_IN", { USD: usd(cents(value)), CHANGE_HTML: changeHtml(value / cost - 1), AT: entry.at })}</span></div>${DOTS}</div>`;
           })
           .join("")}`
-      : ""
-  }<div class="sec">Buy from the Bullion Dealer</div>${buyList.map((item) => `<div class="row" data-mb="${item.id}"><img src="${item.ico}" alt=""><div class="t"><b>${item.name}</b><span>${usd(metalBuy(item, year))} · ${item.oz < 1 ? `${item.oz.toFixed(3)} oz of ${item.m}` : `${item.oz} oz of ${item.m}`}</span></div>${DOTS}</div>`).join("")}`;
+      : ""}<div class="sec">${FL_I18N.L("TIMBER_METALS_BUY_FROM_THE_BULLION_DEALER")}</div>${buyList.map((item) => `<div class="row" data-mb="${item.id}"><img src="${item.ico}" alt=""><div class="t"><b>${item.name}</b><span>${usd(metalBuy(item, year))} · ${item.oz < 1 ? L("TIMBER_METALS_OZ_OF", { TO_FIXED: item.oz.toFixed(3), M: item.m }) : L("TIMBER_METALS_OZ_OF_2", { OZ: item.oz, M: item.m })}</span></div>${DOTS}</div>`).join("")}`;
   sList.scrollTop = 0;
   const sellAllBtn = sList.querySelector("[data-ostk]");
   if (sellAllBtn) {
@@ -729,10 +725,10 @@ function openMetals(back) {
         const price = metalBuy(item, year);
         const buy = (count) => {
           if (state.age < 16) {
-            return notice("Too young", "The bullion dealer won't sell to a child.", null, true);
+            return notice(L("JOBS_AND_TOO_YOUNG_2"), L("TIMBER_METALS_THE_BULLION_DEALER_WON_T"), null, true);
           }
           if (state.money < price * count) {
-            return notice("Not enough money", `That costs ${usd(cents(price * count))}.`, null, true);
+            return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("RELATIONSHIPS_AND_THAT_COSTS", { USD: usd(cents(price * count)) }), null, true);
           }
           state.money = cents(state.money - price * count);
           const found = held.find((entry) => entry.id === item.id && entry.at === year);
@@ -751,30 +747,30 @@ function openMetals(back) {
           renderStats();
           play("coins");
           say(
-            `I bought ${count === 1 ? `a ${item.name.toLowerCase()}` : `${count} × ${item.name.toLowerCase()}`} for ${usd(cents(price * count))}.`,
+            L("TIMBER_METALS_I_BOUGHT_FOR", { VALUE: count === 1 ? `a ${item.name.toLowerCase()}` : `${count} × ${item.name.toLowerCase()}`, USD: usd(cents(price * count)) }),
           );
           openMetals(back);
         };
         jCard({
-          tag: "Bullion Dealer",
+          tag: L("TIMBER_METALS_BULLION_DEALER"),
           iconSrc: item.ico,
           title: item.name,
           close: true,
           lead:
-            (item.kind === "coin" ? "Coins" : "Bars") +
-            " hold their value when banks fail. You can keep them, sell them, or leave them to your children.",
+            (item.kind === "coin" ? FL_I18N.L("TIMBER_METALS_COINS") : FL_I18N.L("TIMBER_METALS_BARS")) +
+            FL_I18N.L("TIMBER_METALS_HOLD_THEIR_VALUE_WHEN_BANKS"),
           rows: [
-            ["Price", usd(price)],
+            [FL_I18N.L("HOUSING_CARS_PRICE"), usd(price)],
             [
               `${item.m[0].toUpperCase() + item.m.slice(1)}`,
               `${item.oz < 1 ? item.oz.toFixed(3) : item.oz} oz`,
             ],
-            ["Bank Balance", usd(state.money)],
+            [L("SETUP_AND_BANK_BALANCE"), usd(state.money)],
           ],
           choices: [
-            ["Buy 1", () => buy(1)],
-            ["Buy 5", () => buy(5)],
-            ["Buy 20", () => buy(20)],
+            [L("MARKET_HORSES_BUY_1"), () => buy(1)],
+            [L("MARKET_HORSES_BUY_5"), () => buy(5)],
+            [L("TIMBER_METALS_BUY_20"), () => buy(20)],
           ],
         });
         const evButton = ev.querySelector(".ev-btn");
@@ -792,16 +788,16 @@ function openMetals(back) {
         const high = Math.max(...metalHist(metal, year));
         const low = Math.min(...metalHist(metal, year));
         jCard({
-          tag: "Precious Metals",
+          tag: L("TIMBER_METALS_PRECIOUS_METALS_2"),
           iconSrc: `mining/${metal}-bar.png`,
-          title: metal === "gold" ? "Gold" : "Silver",
+          title: metal === "gold" ? FL_I18N.L("ACCOUNT_MARKET_GOLD") : FL_I18N.L("AVATAR_AND_SILVER"),
           close: true,
-          lead: `What an ounce of ${metal} has sold for over the last five years.`,
+          lead: L("TIMBER_METALS_WHAT_AN_OUNCE_OF_HAS", { METAL: metal }),
           rows: [
-            ["Price Now", `${usd(cents(metalCash(now)))} an ounce`],
-            ["This Year", changeHtml(now / metalUsd(metal, year - 1) - 1)],
-            ["5-Year High", usd(cents(high))],
-            ["5-Year Low", usd(cents(low))],
+            [L("TIMBER_METALS_PRICE_NOW"), L("TIMBER_METALS_AN_OUNCE", { USD: usd(cents(metalCash(now))) })],
+            [L("TIMBER_METALS_THIS_YEAR"), changeHtml(now / metalUsd(metal, year - 1) - 1)],
+            [L("TIMBER_METALS_5_YEAR_HIGH"), usd(cents(high))],
+            [L("TIMBER_METALS_5_YEAR_LOW"), usd(cents(low))],
           ],
           ok: () => {},
         });
@@ -828,37 +824,37 @@ function openMetals(back) {
           renderStats();
           play("coins");
           say(
-            `I sold ${count === 1 ? `a ${item.name.toLowerCase()}` : `${count} × ${item.name.toLowerCase()}`} for ${usd(cents(unitValue * count))}.`,
+            L("TIMBER_METALS_I_SOLD_FOR", { VALUE: count === 1 ? `a ${item.name.toLowerCase()}` : `${count} × ${item.name.toLowerCase()}`, USD: usd(cents(unitValue * count)) }),
           );
           openMetals(back);
         };
         const cost = entry.paid || metalBuy(item, entry.at) * entry.n;
         const value = unitValue * entry.n;
         jCard({
-          tag: "Your Vault",
+          tag: L("TIMBER_METALS_YOUR_VAULT"),
           iconSrc: item.ico,
           title: item.name,
           close: true,
-          lead: `You bought these in ${entry.at}.`,
+          lead: L("TIMBER_METALS_YOU_BOUGHT_THESE_IN", { AT: entry.at }),
           rows: [
-            ["You Own", entry.n],
-            ["Sells For", `${usd(unitValue)} each`],
-            ["You Paid", usd(cents(cost))],
-            ["Worth Now", usd(cents(value))],
+            [L("TIMBER_METALS_YOU_OWN"), entry.n],
+            [L("MINING_AND_SELLS_FOR"), FL_I18N.L("TIMBER_METALS_EACH", { USD: usd(unitValue) })],
+            [L("RELATIONSHIPS_AND_YOU_PAID"), usd(cents(cost))],
+            [L("TIMBER_METALS_WORTH_NOW"), usd(cents(value))],
             [
-              "Gain or Loss",
+              L("TIMBER_METALS_GAIN_OR_LOSS"),
               `${value >= cost ? "+" : "−"}${usd(cents(Math.abs(value - cost)))} (${changeHtml(value / cost - 1)})`,
             ],
           ],
           choices: [
             [
-              "Sell 1",
+              L("TIMBER_METALS_SELL_1"),
               () => {
                 entry.paid = cents((cost * (entry.n - 1)) / entry.n);
                 sell(1);
               },
             ],
-            ...(entry.n > 1 ? [[`Sell all ${entry.n}`, () => sell(entry.n)]] : []),
+            ...(entry.n > 1 ? [[L("TIMBER_METALS_SELL_ALL", { N: entry.n }), () => sell(entry.n)]] : []),
           ],
         });
         const evButton = ev.querySelector(".ev-btn");
@@ -882,32 +878,32 @@ function goldLaw(year) {
     const payout = cents(metalCash(ounces * 20.67));
     queuePopup(() =>
       jCard({
-        tag: "Executive Order 6102",
+        tag: L("TIMBER_METALS_EXECUTIVE_ORDER_6102"),
         iconSrc: "mining/gold-bars.png",
-        title: "Turn In Your Gold",
-        lead: "President Roosevelt has ordered every American to turn in their gold coins and bars to the Federal Reserve at $20.67 an ounce. Hoarding gold is now a crime punishable by prison.<br><br>Rumor says the government will raise the price of gold to $35 right after.",
+        title: L("TIMBER_METALS_TURN_IN_YOUR_GOLD"),
+        lead: `${FL_I18N.L("TIMBER_METALS_PRESIDENT_ROOSEVELT_HAS_ORDERED_EVERY")}<br><br>${FL_I18N.L("TIMBER_METALS_RUMOR_SAYS_THE_GOVERNMENT_WILL")}`,
         rows: [
-          ["Your Gold", Math.round(ounces * 100) / 100 + " oz"],
-          ["The Government Pays", usd(payout)],
+          [L("TIMBER_METALS_YOUR_GOLD"), Math.round(ounces * 100) / 100 + " oz"],
+          [L("TIMBER_METALS_THE_GOVERNMENT_PAYS"), usd(payout)],
         ],
         choices: [
           [
-            "Turn it in",
+            L("MILEV_GREENBERETS_TURN_IT_IN"),
             () => {
               gold.forEach((entry) => held.splice(held.indexOf(entry), 1));
               state.money = cents(state.money + payout);
               state.metalsLast = metalsWorth();
               renderStats();
               play("coins");
-              say(`I turned in my gold to the government for ${usd(payout)} under Executive Order 6102.`);
+              say(L("TIMBER_METALS_I_TURNED_IN_MY_GOLD", { USD: usd(payout) }));
             },
           ],
           [
-            "Hide it under the floorboards",
+            L("TIMBER_METALS_HIDE_IT_UNDER_THE_FLOORBOARDS"),
             () => {
               law.hid = true;
               state.respect = clamp((state.respect ?? 40) - 2);
-              say("I hid my gold under the floorboards instead of turning it in.");
+              say(L("TIMBER_METALS_I_HID_MY_GOLD_UNDER"));
             },
           ],
         ],
@@ -922,14 +918,14 @@ function goldLaw(year) {
     state.metalsLast = metalsWorth();
     renderStats();
     say(
-      `Treasury agents found the gold I had hidden. They seized it all${fine ? ` and fined me ${usd(fine)}` : ""}.`,
+      L("TIMBER_METALS_TREASURY_AGENTS_FOUND_THE_GOLD", { VALUE: fine ? FL_I18N.L("TIMBER_METALS_AND_FINED_ME", { USD: usd(fine) }) : "" }),
     );
     queuePopup(() =>
       jCard({
-        tag: "Treasury Agents",
+        tag: L("TIMBER_METALS_TREASURY_AGENTS"),
         iconSrc: "mining/gold-bars.png",
-        title: "Gold Seized",
-        lead: `Treasury agents searched your home and found the gold you hid. They seized every ounce${fine ? ` and fined you ${usd(fine)}` : ""}.`,
+        title: L("TIMBER_METALS_GOLD_SEIZED"),
+        lead: L("TIMBER_METALS_TREASURY_AGENTS_SEARCHED_YOUR_HOME", { VALUE: fine ? FL_I18N.L("TIMBER_METALS_AND_FINED_YOU", { USD: usd(fine) }) : "" }),
         ok: () => {},
       }),
     );
@@ -942,13 +938,13 @@ function goldLaw(year) {
     !law.free &&
     ((law.free = true),
     (law.hid = false),
-    say("Owning gold became legal again, and I dug my hidden gold out from under the floorboards."),
+    say(L("TIMBER_METALS_OWNING_GOLD_BECAME_LEGAL_AGAIN")),
     queuePopup(() =>
       jCard({
-        tag: "Precious Metals",
+        tag: L("TIMBER_METALS_PRECIOUS_METALS_2"),
         iconSrc: "mining/gold-bars.png",
-        title: "Gold Is Legal Again",
-        lead: "President Ford signed the law making it legal for Americans to own gold again. You pulled your hidden gold out from under the floorboards. It's worth far more than when you hid it.",
+        title: L("TIMBER_METALS_GOLD_IS_LEGAL_AGAIN"),
+        lead: L("TIMBER_METALS_PRESIDENT_FORD_SIGNED_THE_LAW"),
         ok: () => {},
       }),
     ),
@@ -959,7 +955,7 @@ function metalRows() {
   if (!(state.metals || []).length || isOldEra()) {
     return "";
   } else {
-    return `<div class="sec">Precious Metals</div><div class="row" data-metals="1"><img src="mining/gold-bars.png" alt=""><div class="t"><b>Your Vault</b><span>Gold and silver worth ${usd(metalsWorth())}</span></div>${CHEV}</div>`;
+    return `<div class="sec">${FL_I18N.L("TIMBER_METALS_PRECIOUS_METALS_2")}</div><div class="row" data-metals="1"><img src="mining/gold-bars.png" alt=""><div class="t"><b>${FL_I18N.L("TIMBER_METALS_YOUR_VAULT")}</b><span>${FL_I18N.L("TIMBER_METALS_GOLD_AND_SILVER_WORTH", { USD: usd(metalsWorth()) })}</span></div>${CHEV}</div>`;
   }
 }
 
@@ -1079,7 +1075,7 @@ function eraRecolor() {
           ? selector.replace(/^html/, "html.era1800")
           : /^:root\b/.test(selector)
             ? selector.replace(/^:root/, ":root.era1800")
-            : `html.era1800 ${selector}`,
+            : L("TIMBER_METALS_HTML_ERA1800", { SELECTOR: selector }),
       )
       .join(",");
   };
@@ -1140,26 +1136,26 @@ document.getElementById("ageBtn").addEventListener("click", () => {
   const silverPct = metalUsd("silver", year) / metalUsd("silver", year - 1) - 1;
   const worthPct = lastWorth ? worth / lastWorth - 1 : 0;
   say(
-    `My gold and silver ${worth >= lastWorth ? "gained" : "lost"} ${usd(cents(Math.abs(worth - lastWorth)))} in value this year.`,
+    L("TIMBER_METALS_MY_GOLD_AND_SILVER_IN", { VALUE: worth >= lastWorth ? "gained" : "lost", USD: usd(cents(Math.abs(worth - lastWorth))) }),
   );
   setTimeout(
     () =>
       queuePopup(() => {
         jCard({
-          tag: "Precious Metals",
+          tag: L("TIMBER_METALS_PRECIOUS_METALS_2"),
           iconSrc: "mining/gold-bars.png",
-          title: `Gold & Silver in ${year}`,
+          title: L("TIMBER_METALS_GOLD_SILVER_IN", { YEAR: year }),
           lead:
             worth >= lastWorth
-              ? "Your vault of gold and silver gained value this year."
-              : "Your vault of gold and silver lost value this year.",
+              ? L("TIMBER_METALS_YOUR_VAULT_OF_GOLD_AND")
+              : L("TIMBER_METALS_YOUR_VAULT_OF_GOLD_AND_2"),
           rows: [
-            ["Gold", `${usd(cents(metalCash(metalUsd("gold", year))))} an ounce · ${changeHtml(goldPct)}`],
+            [FL_I18N.L("ACCOUNT_MARKET_GOLD"), L("TIMBER_METALS_AN_OUNCE_2", { USD: usd(cents(metalCash(metalUsd("gold", year)))), CHANGE_HTML: changeHtml(goldPct) })],
             [
-              "Silver",
-              `${usd(cents(metalCash(metalUsd("silver", year))))} an ounce · ${changeHtml(silverPct)}`,
+              FL_I18N.L("AVATAR_AND_SILVER"),
+              L("TIMBER_METALS_AN_OUNCE_2", { USD: usd(cents(metalCash(metalUsd("silver", year)))), CHANGE_HTML: changeHtml(silverPct) }),
             ],
-            ["Your Vault", `${usd(worth)} · ${changeHtml(worthPct)}`],
+            [L("TIMBER_METALS_YOUR_VAULT"), `${usd(worth)} · ${changeHtml(worthPct)}`],
           ],
           ok: () => {},
         });
@@ -1275,7 +1271,7 @@ function eraTheme() {
 // =================================================================================================
 function openActivities() {
   syncProfile();
-  sTitle.textContent = "ACTIVITIES";
+  sTitle.textContent = FL_I18N.L("TIMBER_METALS_ACTIVITIES");
   sSub.style.display = "none";
   sBack.innerHTML = X_ICON;
   sBack.onclick = () => screen.classList.remove("open");
@@ -1314,47 +1310,47 @@ function openActivities() {
     therapy: 6,
   };
   const groups = [
-    ["accessories", "Accessories", "Accessorize yourself"],
-    ["adoption", "Adoption", "Adopt a child (21+)", 1],
-    ["fame_acts", "Celebrity Life", "Write books, give interviews, film commercials", 1],
-    ["crime", "Crime", "Commit a crime"],
-    ["currency", "Currency Exchange", "Check exchange rates and foreign currencies", 1],
-    ["doctor", "Doctor", "Visit the doctor"],
-    ["emigrate", "Emigrate", "Move to another country", 1],
-    ["fertility", "Fertility", "Visit a fertility clinic"],
-    ["fight", "Fight Betting", "Bet on an Ultimate Fighting League match", 1],
-    ["gamble", "Gamble", "Visit a local casino"],
-    ["horse", "Horse Races", "Go to the horse track", 1],
-    ["hunting", "Hunting & Fishing", "Hunt game, fish, and sell what you catch"],
-    ["identity", "Identity", "Define your identity"],
-    ["lawsuit", "Lawsuit", "Sue someone", 1],
-    ["licenses", "Licenses", "Manage your licenses"],
-    ["loan", "Loan", "Borrow money", 1],
-    ["lottery", "Lottery", "Play the lottery", 1],
-    ["love", "Love", "Find someone to love"],
-    ["mindbody", "Mind & Body", "Work on self-improvement"],
-    ["movies", "Movie Theater", "Go to the movies"],
-    ["nightlife", "Nightlife", "Go clubbing", 1],
-    ["pets", "Pets", "Get a pet", 1],
-    ["surgery", "Plastic Surgery", "Go under the knife"],
-    ["pray", "Pray", "Pray to the NaBlooLife devs", 1],
-    ["rehab", "Rehab", "Battle your addictions"],
-    ["salon", "Salon & Spa", "Take time for yourself"],
-    ["shopping", "Shopping", "Go shopping", 1],
-    ["social", "Social Media", "Manage your online identity"],
-    ["sweepstakes", "Sweepstakes", "Enter the sweepstakes", 1],
-    ["therapy", "Therapy", "Work on your mental health", 1],
-    ["timemachine", "Time Machine", "Travel back in time", 1],
-    ["vacation", "Vacation", "Go on a vacation"],
-    ["visitcountry", "Visit a Country", "Travel abroad for a while and experience local life", 1],
-    ["will", "Will & Testament", "Manage your legacy", 1],
-    ["writebook", "Write a Book", "Write and publish a book", 1],
-    ["zoo", "Zoo Trip", "Go to the zoo", 1],
+    ["accessories", FL_I18N.L("WEB_AND_ACCESSORIES"), L("TIMBER_METALS_ACCESSORIZE_YOURSELF")],
+    ["adoption", FL_I18N.L("TIMBER_METALS_ADOPTION"), L("TIMBER_METALS_ADOPT_A_CHILD_21"), 1],
+    ["fame_acts", L("TIMBER_METALS_CELEBRITY_LIFE"), L("TIMBER_METALS_WRITE_BOOKS_GIVE_INTERVIEWS_FILM"), 1],
+    ["crime", FL_I18N.L("SETUP_AND_CRIME"), L("TIMBER_METALS_COMMIT_A_CRIME")],
+    ["currency", L("TIMBER_METALS_CURRENCY_EXCHANGE"), L("TIMBER_METALS_CHECK_EXCHANGE_RATES_AND_FOREIGN"), 1],
+    ["doctor", FL_I18N.L("AVATAR_AND_DOCTOR"), L("TIMBER_METALS_VISIT_THE_DOCTOR")],
+    ["emigrate", FL_I18N.L("TIMBER_METALS_EMIGRATE"), L("TIMBER_METALS_MOVE_TO_ANOTHER_COUNTRY"), 1],
+    ["fertility", FL_I18N.L("RELATIONSHIPS_AND_FERTILITY"), L("TIMBER_METALS_VISIT_A_FERTILITY_CLINIC")],
+    ["fight", L("TIMBER_METALS_FIGHT_BETTING"), L("TIMBER_METALS_BET_ON_AN_ULTIMATE_FIGHTING"), 1],
+    ["gamble", FL_I18N.L("TIMBER_METALS_GAMBLE"), L("TIMBER_METALS_VISIT_A_LOCAL_CASINO")],
+    ["horse", L("TIMBER_METALS_HORSE_RACES"), L("TIMBER_METALS_GO_TO_THE_HORSE_TRACK"), 1],
+    ["hunting", L("MARKET_HORSES_HUNTING_FISHING"), L("MARKET_HORSES_HUNT_GAME_FISH_AND_SELL")],
+    ["identity", FL_I18N.L("TIMBER_METALS_IDENTITY"), L("TIMBER_METALS_DEFINE_YOUR_IDENTITY")],
+    ["lawsuit", FL_I18N.L("TIMBER_METALS_LAWSUIT"), L("TIMBER_METALS_SUE_SOMEONE"), 1],
+    ["licenses", FL_I18N.L("SOCIAL_ACCOUNTS_LICENSES"), L("TIMBER_METALS_MANAGE_YOUR_LICENSES")],
+    ["loan", FL_I18N.L("TIMBER_METALS_LOAN"), L("TIMBER_METALS_BORROW_MONEY"), 1],
+    ["lottery", FL_I18N.L("SPEND_EVENTS_LOTTERY"), L("TIMBER_METALS_PLAY_THE_LOTTERY"), 1],
+    ["love", FL_I18N.L("RELATIONSHIPS_AND_LOVE"), L("TIMBER_METALS_FIND_SOMEONE_TO_LOVE")],
+    ["mindbody", L("TIMBER_METALS_MIND_BODY"), L("TIMBER_METALS_WORK_ON_SELF_IMPROVEMENT")],
+    ["movies", L("JOBS_MOVIE_THEATER"), L("TIMBER_METALS_GO_TO_THE_MOVIES")],
+    ["nightlife", FL_I18N.L("TIMBER_METALS_NIGHTLIFE"), L("TIMBER_METALS_GO_CLUBBING"), 1],
+    ["pets", FL_I18N.L("RELATIONSHIPS_AND_PETS"), L("TIMBER_METALS_GET_A_PET"), 1],
+    ["surgery", L("TIMBER_METALS_PLASTIC_SURGERY"), L("TIMBER_METALS_GO_UNDER_THE_KNIFE")],
+    ["pray", FL_I18N.L("GAME_HTML_PRAY"), L("TIMBER_METALS_PRAY_TO_THE_NABLOOLIFE_DEVS"), 1],
+    ["rehab", FL_I18N.L("TIMBER_METALS_REHAB"), L("TIMBER_METALS_BATTLE_YOUR_ADDICTIONS")],
+    ["salon", L("TIMBER_METALS_SALON_SPA"), L("TIMBER_METALS_TAKE_TIME_FOR_YOURSELF")],
+    ["shopping", FL_I18N.L("SPEND_EVENTS_SHOPPING"), L("PARENT_EVENTS_GO_SHOPPING"), 1],
+    ["social", L("PARENT_EVENTS_SOCIAL_MEDIA"), L("TIMBER_METALS_MANAGE_YOUR_ONLINE_IDENTITY")],
+    ["sweepstakes", FL_I18N.L("TIMBER_METALS_SWEEPSTAKES"), L("TIMBER_METALS_ENTER_THE_SWEEPSTAKES"), 1],
+    ["therapy", FL_I18N.L("ACCOUNT_MARKET_THERAPY"), L("TIMBER_METALS_WORK_ON_YOUR_MENTAL_HEALTH"), 1],
+    ["timemachine", L("TIMBER_METALS_TIME_MACHINE"), L("TIMBER_METALS_TRAVEL_BACK_IN_TIME"), 1],
+    ["vacation", FL_I18N.L("TIMBER_METALS_VACATION"), L("TIMBER_METALS_GO_ON_A_VACATION")],
+    ["visitcountry", L("TIMBER_METALS_VISIT_A_COUNTRY"), L("TIMBER_METALS_TRAVEL_ABROAD_FOR_A_WHILE"), 1],
+    ["will", L("HOUSING_CARS_WILL_TESTAMENT"), L("TIMBER_METALS_MANAGE_YOUR_LEGACY"), 1],
+    ["writebook", L("TIMBER_METALS_WRITE_A_BOOK"), L("TIMBER_METALS_WRITE_AND_PUBLISH_A_BOOK"), 1],
+    ["zoo", L("KID_EVENTS_ZOO_TRIP"), L("PARENT_EVENTS_GO_TO_THE_ZOO"), 1],
   ];
   const royal = state.royal && !state.royal.abdicated;
   sList.innerHTML =
     (royal
-      ? `<div class="sec">Special</div><div class="row" id="actRoyal"><img src="royal/crown.png"><div class="t"><b>Royalty</b><span>Manage your royal life</span></div>${CHEV}</div>`
+      ? `<div class="sec">${FL_I18N.L("RELATIONSHIPS_AND_SPECIAL")}</div><div class="row" id="actRoyal"><img src="royal/crown.png"><div class="t"><b>${FL_I18N.L("TIMBER_METALS_ROYALTY")}</b><span>${FL_I18N.L("TIMBER_METALS_MANAGE_YOUR_ROYAL_LIFE")}</span></div>${CHEV}</div>`
       : "") +
     (isOldEra()
       ? '<div class="sec">1800s Activities</div>' +
@@ -1363,7 +1359,7 @@ function openActivities() {
           return `<div class="row${locked ? " dis" : ""}" data-era="${act.k}"><img src="${act.ico}"><div class="t"><b>${act.t}</b><span>${act.s}</span></div>${locked ? "" : DOTS}</div>`;
         }).join("")
       : "") +
-    '<div class="sec">All</div>' +
+    `<div class="sec">${FL_I18N.L("JOBS_AND_ALL")}</div>` +
     groups
       .filter(
         (group) =>
@@ -1386,7 +1382,7 @@ function openActivities() {
           !!packOn("game-features-v2") &&
           typeof FL_PANDEMIC.locked == "function" &&
           !!FL_PANDEMIC.locked(key);
-        return `<div class="row${(note = note || _pl || state.age < (counts[key] || 0)) ? " dis" : ""}" data-act="${key}"><img src="${key === "therapy" ? "emoji/1f6cb-fe0f" : key === "hunting" ? "2018/emoji/1f98c" : key === "writebook" ? "emoji/1f4d6" : key === "visitcountry" ? "act/passport" : key === "fame_acts" ? "stat-emoji/star" : key === "currency" ? "emoji/1f4b0" : `act/${key === "emigrate" ? "passport" : key}`}.png"><div class="t"><b>${label}</b><span>${_pl ? " 🦠 Closed during the pandemic" : closedNow}</span></div>${note ? "" : hasSub ? DOTS : CHEV}</div>`;
+        return `<div class="row${(note = note || _pl || state.age < (counts[key] || 0)) ? " dis" : ""}" data-act="${key}"><img src="${key === "therapy" ? "emoji/1f6cb-fe0f" : key === "hunting" ? "2018/emoji/1f98c" : key === "writebook" ? "emoji/1f4d6" : key === "visitcountry" ? "act/passport" : key === "fame_acts" ? "stat-emoji/star" : key === "currency" ? "emoji/1f4b0" : `act/${key === "emigrate" ? "passport" : key}`}.png"><div class="t"><b>${label}</b><span>${_pl ? FL_I18N.L("TIMBER_METALS_CLOSED_DURING_THE_PANDEMIC") : closedNow}</span></div>${note ? "" : hasSub ? DOTS : CHEV}</div>`;
       })
       .join("") +
     '<div class="act-surrender" id="actSurrender"><img src="act/surrender.png" alt=""><span>Surrender...</span></div>';
@@ -1495,12 +1491,13 @@ function openActivities() {
   document.getElementById("actSurrender").onclick = () => {
     const fullName = `${state.first} ${SURNAME}`;
     const card = idCard(
-      `<h4><img src="act/surrender.png" alt=""><span>Surrender</span></h4><div class="lead">Don't give up on ${fullName}!</div>\n        <button class="jm-apply ev-btn dk" id="srStay">Continue this life</button><button class="jm-apply ev-btn" id="srGo">Surrender</button>`,
+      `<h4><img src="act/surrender.png" alt=""><span>${FL_I18N.L("TIMBER_METALS_SURRENDER")}</span></h4><div class="lead">${FL_I18N.L("TIMBER_METALS_DON_T_GIVE_UP_ON", { FULL_NAME: fullName })}</div>
+        <button class="jm-apply ev-btn dk" id="srStay">${FL_I18N.L("TIMBER_METALS_CONTINUE_THIS_LIFE")}</button><button class="jm-apply ev-btn" id="srGo">${FL_I18N.L("TIMBER_METALS_SURRENDER")}</button>`,
       true,
     );
     document.getElementById("srStay").onclick = card;
     document.getElementById("srGo").onclick = () =>
-      iosConfirm("Confirm", `Are you sure you want to surrender the life of ${fullName}?`, () => {
+      iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("TIMBER_METALS_ARE_YOU_SURE_YOU_WANT", { FULL_NAME: fullName }), () => {
         card();
         screen.classList.remove("open");
         die("surrender");
@@ -1537,7 +1534,14 @@ function openEmigrate() {
   const legalCost = localPrice(2500);
   const illegalCost = localPrice(800);
   const goldCost = localPrice(150000);
-  panel.innerHTML = `<button class="nl-back nl-x" data-close>${X_ICON}</button>\n      <div class="nl-head"><h2><img class="nl-ico" src="act/emigrate.png" alt="">Emigrate</h2><p>Leave legally, illegally, or with a golden passport.</p></div>\n      <div class="lead" id="emgInfo" style="font-size:12px;min-height:48px"></div>\n      <div class="sec">Route</div>\n      <button class="nl-btn c-green" data-mode="legal">Legal route — ${usd(legalCost)}</button>\n      <button class="nl-btn c-orange" data-mode="illegal">Illegal route — ${usd(illegalCost)}</button>\n      <button class="nl-btn c-yellow" data-mode="golden">${hasGold() ? "Golden Passport — ready" : `Buy Golden Passport — ${usd(goldCost)}`}</button>\n      <div class="sec">Destination</div>${others.map((code, index) => `<button class="nl-btn c-${NL_COLS[index % NL_COLS.length]}" data-c="${code}"><img class="nl-ico" src="flags/${code}.png" alt="">${COUNTRIES[code][0]}</button>`).join("")}`;
+  panel.innerHTML = `<button class="nl-back nl-x" data-close>${X_ICON}</button>
+      <div class="nl-head"><h2><img class="nl-ico" src="act/emigrate.png" alt="">${FL_I18N.L("TIMBER_METALS_EMIGRATE")}</h2><p>${FL_I18N.L("TIMBER_METALS_LEAVE_LEGALLY_ILLEGALLY_OR_WITH")}</p></div>
+      <div class="lead" id="emgInfo" style="font-size:12px;min-height:48px"></div>
+      <div class="sec">${FL_I18N.L("TIMBER_METALS_ROUTE")}</div>
+      <button class="nl-btn c-green" data-mode="legal">${FL_I18N.L("TIMBER_METALS_LEGAL_ROUTE", { USD: usd(legalCost) })}</button>
+      <button class="nl-btn c-orange" data-mode="illegal">${FL_I18N.L("TIMBER_METALS_ILLEGAL_ROUTE", { USD: usd(illegalCost) })}</button>
+      <button class="nl-btn c-yellow" data-mode="golden">${hasGold() ? L("TIMBER_METALS_GOLDEN_PASSPORT_READY") : L("TIMBER_METALS_BUY_GOLDEN_PASSPORT", { USD: usd(goldCost) })}</button>
+      <div class="sec">${FL_I18N.L("TIMBER_METALS_DESTINATION")}</div>${others.map((code, index) => `<button class="nl-btn c-${NL_COLS[index % NL_COLS.length]}" data-c="${code}"><img class="nl-ico" src="flags/${code}.png" alt="">${COUNTRIES[code][0]}</button>`).join("")}`;
   overlay.append(panel);
   panel.querySelector("[data-close]").onclick = () => {
     play("dismiss");
@@ -1548,12 +1552,12 @@ function openEmigrate() {
     if (infoEl) {
       infoEl.innerHTML =
         mode === "legal"
-          ? `Legal route: pay ${usd(legalCost)} and apply. About 75% of applications are approved. If denied, the fee is not refunded.`
+          ? L("TIMBER_METALS_LEGAL_ROUTE_PAY_AND_APPLY", { USD: usd(legalCost) })
           : mode === "illegal"
-            ? `Illegal route: pay ${usd(illegalCost)} and sneak in. About 55% succeed. If caught, you are fined and get a criminal record.`
+            ? L("TIMBER_METALS_ILLEGAL_ROUTE_PAY_AND_SNEAK", { USD: usd(illegalCost) })
             : hasGold()
-              ? "Golden Passport: guaranteed entry to any country, no questions asked."
-              : `Buy a Golden Passport for ${usd(goldCost)} and emigrate anywhere with guaranteed entry.`;
+              ? L("TIMBER_METALS_GOLDEN_PASSPORT_GUARANTEED_ENTRY_TO")
+              : L("TIMBER_METALS_BUY_A_GOLDEN_PASSPORT_FOR", { USD: usd(goldCost) });
     }
   };
   const update = () => {
@@ -1571,8 +1575,8 @@ function openEmigrate() {
         if (picked === "golden" && !hasGold()) {
           if (state.money < goldCost) {
             return notice(
-              "Flat broke",
-              `You can't afford a Golden Passport.`,
+              L("HOUSING_CARS_FLAT_BROKE"),
+              L("TIMBER_METALS_YOU_CAN_T_AFFORD_A"),
               null,
               false,
               brokeRows(goldCost),
@@ -1582,14 +1586,14 @@ function openEmigrate() {
           state.goldenPassport = true;
           renderStats();
           play("choice");
-          say("I bought a Golden Passport.");
+          say(L("TIMBER_METALS_I_BOUGHT_A_GOLDEN_PASSPORT"));
           notice(
-            "Golden Passport",
-            "You now have a Golden Passport. You can emigrate to any country with guaranteed entry.",
+            L("TIMBER_METALS_GOLDEN_PASSPORT"),
+            L("TIMBER_METALS_YOU_NOW_HAVE_A_GOLDEN"),
             null,
             true,
           );
-          button.textContent = "Golden Passport — ready";
+          button.textContent = L("TIMBER_METALS_GOLDEN_PASSPORT_READY");
         }
         mode = picked;
         play("choice");
@@ -1607,8 +1611,8 @@ function openEmigrate() {
         if (mode === "legal") {
           if (state.money < legalCost) {
             return notice(
-              "Flat broke",
-              `You can't afford the legal emigration fee.`,
+              L("HOUSING_CARS_FLAT_BROKE"),
+              L("TIMBER_METALS_YOU_CAN_T_AFFORD_THE"),
               null,
               false,
               brokeRows(legalCost),
@@ -1619,10 +1623,10 @@ function openEmigrate() {
           if (!chance(0.75)) {
             close();
             screen.classList.remove("open");
-            say(`My application to emigrate to ${COUNTRIES[key][0]} was denied.`);
+            say(L("TIMBER_METALS_MY_APPLICATION_TO_EMIGRATE_TO", { COUNTRIES: COUNTRIES[key][0] }));
             notice(
-              "Application denied",
-              `Your legal emigration application to ${COUNTRIES[key][0]} was denied. The fee was not refunded.`,
+              L("MONEY_AND_APPLICATION_DENIED"),
+              L("TIMBER_METALS_YOUR_LEGAL_EMIGRATION_APPLICATION_TO", { COUNTRIES: COUNTRIES[key][0] }),
               null,
               true,
             );
@@ -1631,8 +1635,8 @@ function openEmigrate() {
         } else if (mode === "illegal") {
           if (state.money < illegalCost) {
             return notice(
-              "Flat broke",
-              `You can't afford the illegal route.`,
+              L("HOUSING_CARS_FLAT_BROKE"),
+              L("TIMBER_METALS_YOU_CAN_T_AFFORD_THE_2"),
               null,
               false,
               brokeRows(illegalCost),
@@ -1647,17 +1651,17 @@ function openEmigrate() {
             renderStats();
             close();
             screen.classList.remove("open");
-            say(`I was caught trying to enter ${COUNTRIES[key][0]} illegally and fined ${usd(fine)}.`);
+            say(L("TIMBER_METALS_I_WAS_CAUGHT_TRYING_TO", { COUNTRIES: COUNTRIES[key][0], USD: usd(fine) }));
             notice(
-              "Caught at the border",
-              `You were caught trying to enter ${COUNTRIES[key][0]} illegally. You were fined ${usd(fine)} and now have a criminal record.`,
+              L("TIMBER_METALS_CAUGHT_AT_THE_BORDER"),
+              L("TIMBER_METALS_YOU_WERE_CAUGHT_TRYING_TO", { COUNTRIES: COUNTRIES[key][0], USD: usd(fine) }),
               null,
               false,
             );
             return typeof saveLife == "function" && saveLife();
           }
         } else if (!hasGold()) {
-          return notice("Golden Passport required", "Buy a Golden Passport to use this route.", null, true);
+          return notice(L("TIMBER_METALS_GOLDEN_PASSPORT_REQUIRED"), L("TIMBER_METALS_BUY_A_GOLDEN_PASSPORT_TO"), null, true);
         }
         leaveCountry(keepHousehold);
         state.country = key;
@@ -1672,11 +1676,11 @@ function openEmigrate() {
         flag.src = `flags/${key}.png`;
         flag.alt = COUNTRIES[key][0];
         say(
-          `I emigrated to ${state.city}, ${COUNTRIES[key][0]} ${mode === "golden" ? "using my golden passport" : mode === "legal" ? "through the legal route" : "illegally"}.`,
+          L("TIMBER_METALS_I_EMIGRATED_TO", { CITY: state.city, COUNTRIES: COUNTRIES[key][0], VALUE: mode === "golden" ? L("TIMBER_METALS_USING_MY_GOLDEN_PASSPORT") : mode === "legal" ? L("TIMBER_METALS_THROUGH_THE_LEGAL_ROUTE") : "illegally" }),
         );
         if (state.job) {
           say(
-            `I lost my job as ${/^[aeiou]/i.test(state.job.t) ? "an" : "a"} ${state.job.t} when I moved away.`,
+            L("TIMBER_METALS_I_LOST_MY_JOB_AS", { VALUE: /^[aeiou]/i.test(state.job.t) ? "an" : "a", T: state.job.t }),
           );
           if (state.job.music && state.music) {
             Object.assign(state.music, {
@@ -1732,52 +1736,52 @@ new MutationObserver((mutation) => {
 const THEATER = {
   comedy: {
     ico: "emoji/1f602.png",
-    stat: "Happiness",
+    stat: FL_I18N.L("LIFE_EVENTS_HAPPINESS"),
     lineup: [2, 4],
     titles: [
-      "Peter Poonhound",
-      "Dude, Where's My Kidney?",
-      "Grandma Got Tased",
-      "The Hangunder",
-      "Mall Cop 3: Escalation",
-      "Step Brothers-in-Law",
-      "Superfad",
-      "Napoleon Dynamo",
-      "Bridesmaids Gone Wild",
-      "Meet the Fockingtons",
-      "Zoolanderer",
-      "Hot Tub Time Machine 4",
-      "Anchorman: The Legend Continues Again",
-      "Dumb and Dumbest",
-      "The 41-Year-Old Virgin",
-      "Nacho Libre 2: Extra Cheese",
-      "Office Space Invaders",
-      "Talladega Knights",
-      "Borat Jr.",
-      "Weekend at Bernie's Cousin's",
+      L("TIMBER_METALS_PETER_POONHOUND"),
+      L("TIMBER_METALS_DUDE_WHERE_S_MY_KIDNEY"),
+      L("TIMBER_METALS_GRANDMA_GOT_TASED"),
+      L("TIMBER_METALS_THE_HANGUNDER"),
+      L("TIMBER_METALS_MALL_COP_3_ESCALATION"),
+      L("TIMBER_METALS_STEP_BROTHERS_IN_LAW"),
+      FL_I18N.L("TIMBER_METALS_SUPERFAD"),
+      L("TIMBER_METALS_NAPOLEON_DYNAMO"),
+      L("TIMBER_METALS_BRIDESMAIDS_GONE_WILD"),
+      L("TIMBER_METALS_MEET_THE_FOCKINGTONS"),
+      FL_I18N.L("TIMBER_METALS_ZOOLANDERER"),
+      L("TIMBER_METALS_HOT_TUB_TIME_MACHINE_4"),
+      L("TIMBER_METALS_ANCHORMAN_THE_LEGEND_CONTINUES_AGAIN"),
+      L("TIMBER_METALS_DUMB_AND_DUMBEST"),
+      L("TIMBER_METALS_THE_41_YEAR_OLD_VIRGIN"),
+      L("TIMBER_METALS_NACHO_LIBRE_2_EXTRA_CHEESE"),
+      L("TIMBER_METALS_OFFICE_SPACE_INVADERS"),
+      L("TIMBER_METALS_TALLADEGA_KNIGHTS"),
+      L("TIMBER_METALS_BORAT_JR"),
+      L("TIMBER_METALS_WEEKEND_AT_BERNIE_S_COUSIN"),
     ],
   },
   documentary: {
     ico: "emoji/1f9e0.png",
-    stat: "Smarts",
+    stat: FL_I18N.L("LIFE_EVENTS_SMARTS"),
     lineup: [0, 2],
     titles: [
-      "Planet Dirt",
-      "The Secret Life of Pigeons",
-      "Blackfishing",
-      "March of the Accountants",
-      "Free Solo Cup",
-      "Supersize Meal",
-      "Making a Murderer's Sandwich",
-      "Tiger Prince",
-      "Inside the Mind of a Toaster",
-      "Cosmos: Beyond Uranus",
-      "My Octopus Landlord",
-      "The Last Blockbuster Video",
-      "Fyre and Ice",
-      "Searching for Sugar Daddy",
-      "Jiro Dreams of Pizza",
-      "Bowling for Columbus",
+      L("TIMBER_METALS_PLANET_DIRT"),
+      L("TIMBER_METALS_THE_SECRET_LIFE_OF_PIGEONS"),
+      FL_I18N.L("TIMBER_METALS_BLACKFISHING"),
+      L("TIMBER_METALS_MARCH_OF_THE_ACCOUNTANTS"),
+      L("TIMBER_METALS_FREE_SOLO_CUP"),
+      L("TIMBER_METALS_SUPERSIZE_MEAL"),
+      L("TIMBER_METALS_MAKING_A_MURDERER_S_SANDWICH"),
+      L("TIMBER_METALS_TIGER_PRINCE"),
+      L("TIMBER_METALS_INSIDE_THE_MIND_OF_A"),
+      L("TIMBER_METALS_COSMOS_BEYOND_URANUS"),
+      L("TIMBER_METALS_MY_OCTOPUS_LANDLORD"),
+      L("TIMBER_METALS_THE_LAST_BLOCKBUSTER_VIDEO"),
+      L("TIMBER_METALS_FYRE_AND_ICE"),
+      L("TIMBER_METALS_SEARCHING_FOR_SUGAR_DADDY"),
+      L("TIMBER_METALS_JIRO_DREAMS_OF_PIZZA"),
+      L("TIMBER_METALS_BOWLING_FOR_COLUMBUS"),
     ],
   },
 };
@@ -1796,13 +1800,13 @@ const movieYear = () => {
   });
 };
 function openMovies() {
-  sTitle.textContent = "MOVIE THEATER";
+  sTitle.textContent = L("TIMBER_METALS_MOVIE_THEATER");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
   sList.innerHTML = [
-    ["comedy", "Comedy", "Go see a comedy"],
-    ["documentary", "Documentary", "Go see a documentary"],
+    ["comedy", FL_I18N.L("RELATIONSHIPS_AND_COMEDY"), L("TIMBER_METALS_GO_SEE_A_COMEDY")],
+    ["documentary", FL_I18N.L("NAME_FAMILY_DOCUMENTARY"), L("TIMBER_METALS_GO_SEE_A_DOCUMENTARY")],
   ]
     .map(
       ([key, movie, entry]) =>
@@ -1820,22 +1824,22 @@ function movieCard(key) {
   const titles = movieYear().lineup[key];
   const title = key[0].toUpperCase() + key.slice(1);
   if (!titles.length) {
-    return notice("No luck", `You are unable to find an interesting new ${key} to go see.`, null, true);
+    return notice(L("RELATIONSHIPS_AND_NO_LUCK"), L("TIMBER_METALS_YOU_ARE_UNABLE_TO_FIND", { KEY: key }), null, true);
   }
   const film = titles[0];
   jCard({
-    tag: "Entertainment",
+    tag: FL_I18N.L("JOBS_ENTERTAINMENT"),
     iconSrc: theater.ico,
     title: title,
     close: true,
-    lead: `Boost your ${theater.stat.toLowerCase()} by going to see ${key === "comedy" ? "a comedy" : "a documentary"} today!`,
+    lead: L("TIMBER_METALS_BOOST_YOUR_BY_GOING_TO", { TO_LOWER_CASE: theater.stat.toLowerCase(), VALUE: key === "comedy" ? "a comedy" : "a documentary" }),
     rows: [
-      ["Movie", film],
-      ["Genre", title],
+      [FL_I18N.L("TIMBER_METALS_MOVIE"), film],
+      [FL_I18N.L("RELATIONSHIPS_AND_GENRE_2"), title],
     ],
     choices: [
       [
-        "Go see it",
+        L("TIMBER_METALS_GO_SEE_IT"),
         () => {
           titles.shift();
           screen.classList.remove("open");
@@ -1846,7 +1850,7 @@ function movieCard(key) {
             state.stats.Happiness = clamp(state.stats.Happiness + (score >= 60 ? 1 : 0));
           }
           renderStats();
-          say(`I went to the theater to see '${film}'.`);
+          say(L("TIMBER_METALS_I_WENT_TO_THE_THEATER", { FILM: film }));
           notice(
             score >= 85
               ? "5 stars"
@@ -1857,10 +1861,10 @@ function movieCard(key) {
                   : score >= 25
                     ? "2 stars"
                     : "1 star",
-            `You went to the theater to see '${film}'.`,
+            L("TIMBER_METALS_YOU_WENT_TO_THE_THEATER", { FILM: film }),
             null,
             true,
-            `<div class="ev-bars nb"><b>Your Enjoyment</b><i><u style="width:${score}%;background:${barCol(score)}"></u></i></div>`,
+            `<div class="ev-bars nb"><b>${FL_I18N.L("RELATIONSHIPS_AND_YOUR_ENJOYMENT")}</b><i><u style="width:${score}%;background:${barCol(score)}"></u></i></div>`,
           );
         },
       ],
@@ -1873,16 +1877,16 @@ function movieCard(key) {
 // =================================================================================================
 function openIdentity() {
   syncProfile();
-  sTitle.textContent = "IDENTITY";
+  sTitle.textContent = FL_I18N.L("TIMBER_METALS_IDENTITY_2");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
   const row = (id, label, desc) =>
     `<div class="row" data-id="${id}"><img src="identity/${id}.png"><div class="t"><b>${label}</b><span>${desc}</span></div>${DOTS}</div>`;
   sList.innerHTML =
-    row("gender", "Gender", "Identify your gender") +
-    row("name", "Name Change", "Change your name") +
-    row("sexuality", "Sexuality", "Declare your sexuality");
+    row("gender", FL_I18N.L("WAR_AND_GENDER_2"), L("TIMBER_METALS_IDENTIFY_YOUR_GENDER")) +
+    row("name", L("TIMBER_METALS_NAME_CHANGE"), L("TIMBER_METALS_CHANGE_YOUR_NAME")) +
+    row("sexuality", FL_I18N.L("WAR_AND_SEXUALITY"), L("TIMBER_METALS_DECLARE_YOUR_SEXUALITY"));
   sList.scrollTop = 0;
   const cards = {
     gender: genderCard,
@@ -1898,7 +1902,7 @@ const ID_X =
   '<svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg>';
 const idCard = (html, tag) => {
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="idX" style="left:-14px;top:-14px">${ID_X}</div>${tag ? `<div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${state.first} ${SURNAME}</span><span class="kind">You</span></div>` : '<div class="jm-tag" style="margin-top:12px">Identity</div>'}${html}</div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="idX" style="left:-14px;top:-14px">${ID_X}</div>${tag ? `<div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${state.first} ${SURNAME}</span><span class="kind">${FL_I18N.L("JOBS_AND_YOU")}</span></div>` : `<div class="jm-tag" style="margin-top:12px">${FL_I18N.L("TIMBER_METALS_IDENTITY")}</div>`}${html}</div>`;
   if (tag) {
     ev.querySelector("canvas.ev-av")
       .getContext("2d")
@@ -1920,33 +1924,37 @@ const birthGender = () => state.birthGender || PG();
 const genderLean = () => {
   return (state.genderLean ??=
     (roll = Math.random()) < 0.9
-      ? "Cisgender"
+      ? FL_I18N.L("TIMBER_METALS_CISGENDER")
       : roll < 0.94
         ? "Non-Binary"
         : roll < 0.97
-          ? "Genderqueer"
-          : "Transgender");
+          ? FL_I18N.L("RELATIONSHIPS_AND_GENDERQUEER")
+          : FL_I18N.L("TIMBER_METALS_TRANSGENDER"));
   var roll;
 };
-const genderIdOf = () => state.genderId || "Cisgender";
+const genderIdOf = () => state.genderId || FL_I18N.L("TIMBER_METALS_CISGENDER");
 function genderCard() {
   const birth = birthGender();
-  const trans = "Transgender " + (birth === "m" ? "Female" : "Male");
-  const options = ["Cisgender", "Genderqueer", "Non-Binary", trans];
+  const trans = FL_I18N.L("TIMBER_METALS_TRANSGENDER_2") + (birth === "m" ? FL_I18N.L("WAR_AND_FEMALE") : FL_I18N.L("WAR_AND_MALE"));
+  const options = [FL_I18N.L("TIMBER_METALS_CISGENDER"), FL_I18N.L("RELATIONSHIPS_AND_GENDERQUEER"), "Non-Binary", trans];
   const current = genderLean() === "Transgender" ? trans : genderLean();
   const genderId = genderIdOf();
   const card = idCard(
-    `<h4><img src="identity/gender.png" alt=""><span>Gender</span></h4>\n      <div class="lead">You are feeling ${current.replace(/ (Fe)?male$/, "").toLowerCase()} tendencies.<br><br>How do you identify?</div>\n      <table class="jc"><tbody><tr><td><b>Birth Gender:</b> ${birth === "f" ? "Female" : "Male"}</td></tr></tbody></table>\n      <label class="hr-lab">Pick your gender identity:</label><div class="hr-sel"><select id="idGender">${options.map((value) => `<option${value === (genderId.startsWith("Transgender") ? trans : genderId) ? " selected" : ""}>${value}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn dk" id="idYes">That feels right</button><button class="jm-apply ev-btn" id="idNo">I'm not sure</button>`,
+    `<h4><img src="identity/gender.png" alt=""><span>${FL_I18N.L("WAR_AND_GENDER_2")}</span></h4>
+      <div class="lead">${FL_I18N.L("TIMBER_METALS_YOU_ARE_FEELING_TENDENCIES", { TO_LOWER_CASE: current.replace(/ (Fe)?male$/, "").toLowerCase() })}<br><br>${FL_I18N.L("TIMBER_METALS_HOW_DO_YOU_IDENTIFY")}</div>
+      <table class="jc"><tbody><tr><td><b>${FL_I18N.L("TIMBER_METALS_BIRTH_GENDER")}</b> ${birth === "f" ? FL_I18N.L("WAR_AND_FEMALE") : FL_I18N.L("WAR_AND_MALE")}</td></tr></tbody></table>
+      <label class="hr-lab">${FL_I18N.L("TIMBER_METALS_PICK_YOUR_GENDER_IDENTITY")}</label><div class="hr-sel"><select id="idGender">${options.map((value) => `<option${value === (genderId.startsWith("Transgender") ? trans : genderId) ? " selected" : ""}>${value}</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn dk" id="idYes">${FL_I18N.L("TIMBER_METALS_THAT_FEELS_RIGHT")}</button><button class="jm-apply ev-btn" id="idNo">${FL_I18N.L("TIMBER_METALS_I_M_NOT_SURE")}</button>`,
   );
   document.getElementById("idNo").onclick = () => {
     card();
-    say("I'm still figuring out my gender identity.");
+    say(L("TIMBER_METALS_I_M_STILL_FIGURING_OUT"));
   };
   document.getElementById("idYes").onclick = () => {
     const chosen = document.getElementById("idGender").value;
     card();
     if (chosen === genderId || (chosen === trans && genderId.startsWith("Transgender"))) {
-      return notice("Gender", `You already identify as ${chosen.toLowerCase()}.`, null, true);
+      return notice(FL_I18N.L("WAR_AND_GENDER_2"), L("TIMBER_METALS_YOU_ALREADY_IDENTIFY_AS", { TO_LOWER_CASE: chosen.toLowerCase() }), null, true);
     }
     const wasTrans = genderId.startsWith("Transgender");
     const same = chosen === trans;
@@ -1963,10 +1971,10 @@ function genderCard() {
       },
       "",
     );
-    say(`I came out as ${chosen.toLowerCase()}.`);
+    say(L("TIMBER_METALS_I_CAME_OUT_AS", { TO_LOWER_CASE: chosen.toLowerCase() }));
     notice(
-      chosen === current ? "Feels right" : "Hmm",
-      `You now identify as ${chosen.toLowerCase()}.${chosen === current ? "" : "<br><br>It doesn't feel quite right."}`,
+      chosen === current ? L("TIMBER_METALS_FEELS_RIGHT") : FL_I18N.L("TIMBER_METALS_HMM"),
+      L("TIMBER_METALS_YOU_NOW_IDENTIFY_AS", { TO_LOWER_CASE: chosen.toLowerCase(), VALUE: chosen === current ? "" : `<br><br>${FL_I18N.L("TIMBER_METALS_IT_DOESN_T_FEEL_QUITE")}` }),
       null,
       true,
     );
@@ -1974,12 +1982,17 @@ function genderCard() {
 }
 function nameChangeCard() {
   if (state.age < 18) {
-    return notice("Name Change", "You must be 18 to legally change your name.", null, true);
+    return notice(L("TIMBER_METALS_NAME_CHANGE"), L("TIMBER_METALS_YOU_MUST_BE_18_TO"), null, true);
   }
   const price = localPrice(200);
   const pg = PG();
   const card = idCard(
-    `<h4><img src="identity/name.png" alt=""><span>Name Change</span></h4>\n      <div class="lead">File a request to legally change your name today!</div>\n      <table class="jc"><tbody><tr><td><b>Cost:</b> ${usd(price)}</td></tr></tbody></table>\n      <label class="hr-lab">First Name:</label><input class="pet-name-in" id="idFirst" maxlength="20" value="${uname(pg)}"><div class="bb-rand" id="idFirstR">Pick Random</div>\n      <label class="hr-lab" style="margin-top:14px">Last Name:</label><input class="pet-name-in" id="idLast" maxlength="20" value="${ulast()}"><div class="bb-rand" id="idLastR">Pick Random</div>\n      <button class="jm-apply ev-btn" id="idFile" style="margin-top:22px">File a request</button>`,
+    `<h4><img src="identity/name.png" alt=""><span>${FL_I18N.L("TIMBER_METALS_NAME_CHANGE")}</span></h4>
+      <div class="lead">${FL_I18N.L("TIMBER_METALS_FILE_A_REQUEST_TO_LEGALLY")}</div>
+      <table class="jc"><tbody><tr><td><b>${FL_I18N.L("RELATIONSHIPS_AND_COST")}</b> ${usd(price)}</td></tr></tbody></table>
+      <label class="hr-lab">${FL_I18N.L("TIMBER_METALS_FIRST_NAME")}</label><input class="pet-name-in" id="idFirst" maxlength="20" value="${uname(pg)}"><div class="bb-rand" id="idFirstR">${FL_I18N.L("RELATIONSHIPS_AND_PICK_RANDOM")}</div>
+      <label class="hr-lab" style="margin-top:14px">${FL_I18N.L("RELATIONSHIPS_AND_LAST_NAME")}</label><input class="pet-name-in" id="idLast" maxlength="20" value="${ulast()}"><div class="bb-rand" id="idLastR">${FL_I18N.L("RELATIONSHIPS_AND_PICK_RANDOM")}</div>
+      <button class="jm-apply ev-btn" id="idFile" style="margin-top:22px">${FL_I18N.L("TIMBER_METALS_FILE_A_REQUEST")}</button>`,
     true,
   );
   document.getElementById("idFirstR").onclick = () => {
@@ -2001,12 +2014,12 @@ function nameChangeCard() {
     }
     card();
     if (first === state.first && last === SURNAME) {
-      return notice("Name Change", "That's already your name!", null, true);
+      return notice(L("TIMBER_METALS_NAME_CHANGE"), L("TIMBER_METALS_THAT_S_ALREADY_YOUR_NAME"), null, true);
     }
     if (state.money < price) {
       return notice(
-        "Flat broke",
-        "You can't afford to file a name change request.",
+        L("HOUSING_CARS_FLAT_BROKE"),
+        L("TIMBER_METALS_YOU_CAN_T_AFFORD_TO"),
         null,
         false,
         brokeRows(price),
@@ -2019,10 +2032,10 @@ function nameChangeCard() {
     state.first = first;
     SURNAME = last;
     document.getElementById("pname").textContent = `${first} ${last}`;
-    say(`I legally changed my name from ${oldName} to ${first} ${last}.`);
+    say(L("TIMBER_METALS_I_LEGALLY_CHANGED_MY_NAME", { OLD_NAME: oldName, FIRST: first, LAST: last }));
     notice(
-      "New me",
-      `Your request was approved!<br><br>You are now legally known as ${first} ${last}.`,
+      L("TIMBER_METALS_NEW_ME"),
+      `${FL_I18N.L("TIMBER_METALS_YOUR_REQUEST_WAS_APPROVED")}<br><br>${FL_I18N.L("TIMBER_METALS_YOU_ARE_NOW_LEGALLY_KNOWN", { FIRST: first, LAST: last })}`,
       null,
       true,
     );
@@ -2039,21 +2052,23 @@ const sexLean = () =>
           : rint(21, 60));
 function sexualityCard() {
   if (state.age < 13) {
-    return notice("Sexuality", "You're too young to know your sexuality yet.", null, true);
+    return notice(FL_I18N.L("WAR_AND_SEXUALITY"), L("TIMBER_METALS_YOU_RE_TOO_YOUNG_TO"), null, true);
   }
   const lean = sexLean();
-  const label = lean <= 33 ? "Straight" : lean <= 66 ? "Bisexual" : "Gay";
+  const label = lean <= 33 ? FL_I18N.L("WAR_AND_STRAIGHT") : lean <= 66 ? FL_I18N.L("WAR_AND_BISEXUAL") : FL_I18N.L("WAR_AND_GAY");
   const card = idCard(
-    `<h4><img src="identity/sexuality.png" alt=""><span>Sexuality</span></h4>\n      <div class="lead">You are feeling ${lean <= 15 ? "very strong heterosexual" : lean <= 33 ? "heterosexual" : lean <= 66 ? "bisexual" : lean <= 85 ? "homosexual" : "very strong homosexual"} tendencies.<br><br>What are you?</div>\n      ${["Straight", "Bisexual", "Gay"].map((option) => `<button class="jm-apply ev-btn${option === label ? " dk" : ""}" data-s="${option}">I'm ${option.toLowerCase()}</button>`).join("")}`,
+    `<h4><img src="identity/sexuality.png" alt=""><span>${FL_I18N.L("WAR_AND_SEXUALITY")}</span></h4>
+      <div class="lead">${FL_I18N.L("TIMBER_METALS_YOU_ARE_FEELING_TENDENCIES_2", { L: lean <= 15 ? L("TIMBER_METALS_VERY_STRONG_HETEROSEXUAL") : lean <= 33 ? "heterosexual" : lean <= 66 ? "bisexual" : lean <= 85 ? "homosexual" : L("TIMBER_METALS_VERY_STRONG_HOMOSEXUAL") })}<br><br>${FL_I18N.L("TIMBER_METALS_WHAT_ARE_YOU")}</div>
+      ${[FL_I18N.L("WAR_AND_STRAIGHT"), FL_I18N.L("WAR_AND_BISEXUAL"), FL_I18N.L("WAR_AND_GAY")].map((option) => `<button class="jm-apply ev-btn${option === label ? " dk" : ""}" data-s="${option}">${FL_I18N.L("TIMBER_METALS_I_M", { TO_LOWER_CASE: option.toLowerCase() })}</button>`).join("")}`,
   );
   ev.querySelectorAll("[data-s]").forEach(
     (button) =>
       (button.onclick = () => {
         const picked = button.dataset.s;
-        const current = state.sexuality || "Straight";
+        const current = state.sexuality || FL_I18N.L("WAR_AND_STRAIGHT");
         card();
         if (picked === current) {
-          return notice("Sexuality", `You already identify as ${picked.toLowerCase()}.`, null, true);
+          return notice(FL_I18N.L("WAR_AND_SEXUALITY"), L("TIMBER_METALS_YOU_ALREADY_IDENTIFY_AS", { TO_LOWER_CASE: picked.toLowerCase() }), null, true);
         }
         state.sexuality = picked;
         fx(
@@ -2062,10 +2077,10 @@ function sexualityCard() {
           },
           "",
         );
-        say(`I came out as ${picked.toLowerCase()}.`);
+        say(L("TIMBER_METALS_I_CAME_OUT_AS", { TO_LOWER_CASE: picked.toLowerCase() }));
         notice(
-          picked === label ? "Out and proud" : "Hmm",
-          `You now identify as ${picked.toLowerCase()}.${picked === label ? "" : "<br><br>It doesn't feel quite right."}`,
+          picked === label ? L("TIMBER_METALS_OUT_AND_PROUD") : FL_I18N.L("TIMBER_METALS_HMM"),
+          L("TIMBER_METALS_YOU_NOW_IDENTIFY_AS", { TO_LOWER_CASE: picked.toLowerCase(), VALUE: picked === label ? "" : `<br><br>${FL_I18N.L("TIMBER_METALS_IT_DOESN_T_FEEL_QUITE")}` }),
           null,
           true,
         );
@@ -2114,22 +2129,22 @@ const nice = (value) => {
   return Math.max(100, Math.round(value / unit) * unit);
 };
 const SUIT_FIRMS = [
-  "Buckley & Associates",
-  "Hayes & Associates",
-  "Chislehurst & Associates",
-  "Goldberg Law Group",
-  "Pierce & Pierce",
-  "Whitmore Legal",
-  "Sterling & Sons",
-  "Dewey Cheatham & Howe",
-  "Ramirez Law Offices",
-  "Kowalski & Partners",
-  "Abernathy & Lowe",
-  "Blackwood Legal",
+  L("TIMBER_METALS_BUCKLEY_ASSOCIATES"),
+  L("TIMBER_METALS_HAYES_ASSOCIATES"),
+  L("TIMBER_METALS_CHISLEHURST_ASSOCIATES"),
+  L("TIMBER_METALS_GOLDBERG_LAW_GROUP"),
+  L("TIMBER_METALS_PIERCE_PIERCE"),
+  L("TIMBER_METALS_WHITMORE_LEGAL"),
+  L("TIMBER_METALS_STERLING_SONS"),
+  L("TIMBER_METALS_DEWEY_CHEATHAM_HOWE"),
+  L("TIMBER_METALS_RAMIREZ_LAW_OFFICES"),
+  L("TIMBER_METALS_KOWALSKI_PARTNERS"),
+  L("TIMBER_METALS_ABERNATHY_LOWE"),
+  L("TIMBER_METALS_BLACKWOOD_LEGAL"),
 ];
 const SUIT_WIN = [
-  ["When there's a will...", "Justice!", "Cha-ching", "Case closed"],
-  ["Don't catch me in the streets", "Objection!", "Not guilty", "Overruled"],
+  [L("TIMBER_METALS_WHEN_THERE_S_A_WILL"), FL_I18N.L("TIMBER_METALS_JUSTICE"), "Cha-ching", L("TIMBER_METALS_CASE_CLOSED")],
+  [L("TIMBER_METALS_DON_T_CATCH_ME_IN"), FL_I18N.L("TIMBER_METALS_OBJECTION"), L("TIMBER_METALS_NOT_GUILTY"), FL_I18N.L("TIMBER_METALS_OVERRULED")],
 ];
 const SUIT_REACT = [
   "{n} burst into tears as the verdict was read.",
@@ -2143,14 +2158,18 @@ function openLawsuit() {
   const suits = openSuits();
   if (!suits.length) {
     return notice(
-      "Lawsuit",
-      "You don't have anyone to sue right now.<br><br>When someone wrongs you, you'll have a few years to file a lawsuit against them.",
+      FL_I18N.L("TIMBER_METALS_LAWSUIT"),
+      `${FL_I18N.L("TIMBER_METALS_YOU_DON_T_HAVE_ANYONE")}<br><br>${FL_I18N.L("TIMBER_METALS_WHEN_SOMEONE_WRONGS_YOU_YOU")}`,
       null,
       true,
     );
   }
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="lsX" style="left:-14px;top:-14px">${ID_X}</div><div class="jm-tag" style="margin-top:12px">Legal</div>\n      <h4><img src="act/lawsuit.png" alt=""><span>Lawsuit</span></h4>\n      <div class="lead">File a lawsuit against someone today!</div>\n      <label class="hr-lab">Pick your target:</label><div class="hr-sel"><select id="lsWho">${suits.map((suit, index) => `<option value="${index}">${suit.name} (${suit.who})</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="lsGo">Find a law firm</button></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="lsX" style="left:-14px;top:-14px">${ID_X}</div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("HOUSING_CARS_LEGAL")}</div>
+      <h4><img src="act/lawsuit.png" alt=""><span>${FL_I18N.L("TIMBER_METALS_LAWSUIT")}</span></h4>
+      <div class="lead">${FL_I18N.L("TIMBER_METALS_FILE_A_LAWSUIT_AGAINST_SOMEONE")}</div>
+      <label class="hr-lab">${FL_I18N.L("CRIME_AND_PICK_YOUR_TARGET")}</label><div class="hr-sel"><select id="lsWho">${suits.map((suit, index) => `<option value="${index}">${suit.name} (${suit.who})</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="lsGo">${FL_I18N.L("TIMBER_METALS_FIND_A_LAW_FIRM")}</button></div>`;
   ev.style.overflow = "visible";
   document.getElementById("lsX").onclick = () => {
     play("dismiss");
@@ -2170,7 +2189,12 @@ function lawFirmCard(suit) {
     [0.6, 0.8],
     [1.1, 1.3],
   ].map(([lo, hi]) => localPrice(nice(prices[1] * (lo + Math.random() * (hi - lo)))));
-  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="lsX" style="left:-14px;top:-14px">${ID_X}</div><div class="jm-tag" style="margin-top:12px">Legal</div>\n      <h4><img src="act/lawsuit.png" alt=""><span>Law Firm</span></h4>\n      <div class="lead">Which local law firm will you hire to sue ${suit.name} for ${suit.reason}?</div>\n      <table class="jc"><tbody>${firms.map((label, index) => `<tr><td><b>${label}:</b> ${usd(ranges[index])}</td></tr>`).join("")}</tbody></table>\n      <label class="hr-lab">Pick your damages:</label><div class="hr-sel"><select id="lsDmg">${prices.map((price, index) => `<option value="${index}"${index === 1 ? " selected" : ""}>${usd(price)}</option>`).join("")}</select></div>\n      ${firms.map((firm, idx) => `<button class="jm-apply ev-btn" data-f="${idx}">${firm}</button>`).join("")}</div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="lsX" style="left:-14px;top:-14px">${ID_X}</div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("HOUSING_CARS_LEGAL")}</div>
+      <h4><img src="act/lawsuit.png" alt=""><span>${FL_I18N.L("JOBS_LAW_FIRM")}</span></h4>
+      <div class="lead">${FL_I18N.L("TIMBER_METALS_WHICH_LOCAL_LAW_FIRM_WILL", { NAME: suit.name, REASON: suit.reason })}</div>
+      <table class="jc"><tbody>${firms.map((label, index) => `<tr><td><b>${label}:</b> ${usd(ranges[index])}</td></tr>`).join("")}</tbody></table>
+      <label class="hr-lab">${FL_I18N.L("TIMBER_METALS_PICK_YOUR_DAMAGES")}</label><div class="hr-sel"><select id="lsDmg">${prices.map((price, index) => `<option value="${index}"${index === 1 ? " selected" : ""}>${usd(price)}</option>`).join("")}</select></div>
+      ${firms.map((firm, idx) => `<button class="jm-apply ev-btn" data-f="${idx}">${firm}</button>`).join("")}</div>`;
   const close = () => {
     evWrap.classList.remove("open");
     ev.style.overflow = "";
@@ -2189,8 +2213,8 @@ function lawFirmCard(suit) {
         close();
         if (state.money < fee) {
           return notice(
-            "Flat broke",
-            `You can't afford to hire ${firms[firm]}.`,
+            L("HOUSING_CARS_FLAT_BROKE"),
+            L("TIMBER_METALS_YOU_CAN_T_AFFORD_TO_2", { FIRMS: firms[firm] }),
             null,
             false,
             brokeRows(fee),
@@ -2211,30 +2235,30 @@ function lawFirmCard(suit) {
           ),
         );
         const who = `${/^(your|my) /i.test(suit.who) ? "" : "your "}${suit.who.toLowerCase()}, ${suit.name}`;
-        say(`I hired ${firms[firm]} for ${usd(fee)} to sue ${suit.name} for ${suit.reason}.`);
+        say(L("TIMBER_METALS_I_HIRED_FOR_TO_SUE", { FIRMS: firms[firm], USD: usd(fee), NAME: suit.name, REASON: suit.reason }));
         if (!chance(odds)) {
-          say(`I lost my lawsuit against ${suit.name}.`);
+          say(L("TIMBER_METALS_I_LOST_MY_LAWSUIT_AGAINST", { NAME: suit.name }));
           return notice(
             pickR(SUIT_WIN[1]),
-            `You lost your lawsuit against ${who}, for ${suit.reason}.`,
+            L("TIMBER_METALS_YOU_LOST_YOUR_LAWSUIT_AGAINST", { WHO: who, REASON: suit.reason }),
             null,
             true,
-            `<table class="nt"><tr><td><b>Legal Fees:</b> ${usd(fee)}</td></tr></table>`,
+            `<table class="nt"><tr><td><b>${FL_I18N.L("TIMBER_METALS_LEGAL_FEES")}</b> ${usd(fee)}</td></tr></table>`,
           );
         }
         state.money += cut;
         renderStats();
         new Audio("sounds/a16_sndCasinoWin1.wav").play().catch(() => {});
-        say(`I won my lawsuit against ${suit.name} and was awarded ${usd(cut)}.`);
+        say(L("TIMBER_METALS_I_WON_MY_LAWSUIT_AGAINST", { NAME: suit.name, USD: usd(cut) }));
         const plaintiff = suit.org
-          ? `${suit.name} ${pickR(["announced it would appeal the verdict.", "refused to comment.", "blamed the ruling on a rogue manager."])}`
+          ? `${suit.name} ${pickR([L("TIMBER_METALS_ANNOUNCED_IT_WOULD_APPEAL_THE"), L("TIMBER_METALS_REFUSED_TO_COMMENT"), L("TIMBER_METALS_BLAMED_THE_RULING_ON_A")])}`
           : pickR(SUIT_REACT).replace("{n}", `Your ${suit.who.toLowerCase()}, ${suit.name},`);
         notice(
           pickR(SUIT_WIN[0]),
-          `You won your lawsuit against ${who}, for ${suit.reason}!<br><br>${plaintiff}`,
+          `${FL_I18N.L("TIMBER_METALS_YOU_WON_YOUR_LAWSUIT_AGAINST", { WHO: who, REASON: suit.reason })}<br><br>${plaintiff}`,
           null,
           true,
-          `<table class="nt"><tr><td><b>Legal Fees:</b> ${usd(fee)}</td></tr><tr><td><b>Payout:</b> ${usd(cut)}</td></tr></table>`,
+          `<table class="nt"><tr><td><b>${FL_I18N.L("TIMBER_METALS_LEGAL_FEES")}</b> ${usd(fee)}</td></tr><tr><td><b>${FL_I18N.L("TIMBER_METALS_PAYOUT")}</b> ${usd(cut)}</td></tr></table>`,
         );
       }),
   );
@@ -2263,7 +2287,12 @@ function openLottery() {
   }
   const bought = () => state.lottoBought || 0;
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="ltX" style="left:-14px;top:-14px">${ID_X}</div><div class="jm-tag" style="margin-top:12px">Leisure</div>\n      <h4><img src="emoji/1f4b0.png" alt=""><span>Lottery</span></h4>\n      <div class="lead">Buy a lottery ticket today! The jackpot is life-changing, but the odds are tiny.</div>\n      <table class="jc"><tbody><tr><td><b>Ticket Cost:</b> ${usd(price)}</td></tr><tr><td><b>Jackpot:</b> ${usd(pot)}</td></tr><tr><td><b>Tickets this year:</b> ${bought()} / 1000</td></tr></tbody></table>\n      <div class="lead" style="font-size:12px">Odds: 1 ticket = 0.5%, 10+ tickets = 1%. Maximum 1,000 tickets per year.</div>\n      <button class="jm-apply ev-btn" data-n="1">Buy 1 ticket</button><button class="jm-apply ev-btn" data-n="10">Buy 10 tickets</button><button class="jm-apply ev-btn" data-n="50">Buy 50 tickets</button><button class="jm-apply ev-btn" data-n="100">Buy 100 tickets</button></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="ltX" style="left:-14px;top:-14px">${ID_X}</div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("TIMBER_METALS_LEISURE")}</div>
+      <h4><img src="emoji/1f4b0.png" alt=""><span>${FL_I18N.L("SPEND_EVENTS_LOTTERY")}</span></h4>
+      <div class="lead">${FL_I18N.L("TIMBER_METALS_BUY_A_LOTTERY_TICKET_TODAY")}</div>
+      <table class="jc"><tbody><tr><td><b>${FL_I18N.L("TIMBER_METALS_TICKET_COST")}</b> ${usd(price)}</td></tr><tr><td><b>${FL_I18N.L("TIMBER_METALS_JACKPOT")}</b> ${usd(pot)}</td></tr><tr><td><b>${FL_I18N.L("TIMBER_METALS_TICKETS_THIS_YEAR")}</b> ${bought()} / 1000</td></tr></tbody></table>
+      <div class="lead" style="font-size:12px">Odds: 1 ticket = 0.5%, 10+ tickets = 1%. Maximum 1,000 tickets per year.</div>
+      <button class="jm-apply ev-btn" data-n="1">${FL_I18N.L("TIMBER_METALS_BUY_1_TICKET")}</button><button class="jm-apply ev-btn" data-n="10">${FL_I18N.L("TIMBER_METALS_BUY_10_TICKETS")}</button><button class="jm-apply ev-btn" data-n="50">${FL_I18N.L("TIMBER_METALS_BUY_50_TICKETS")}</button><button class="jm-apply ev-btn" data-n="100">${FL_I18N.L("TIMBER_METALS_BUY_100_TICKETS")}</button></div>`;
   ev.style.overflow = "visible";
   const close = () => {
     evWrap.classList.remove("open");
@@ -2282,8 +2311,8 @@ function openLottery() {
         if (count > remaining) {
           close();
           return notice(
-            "Annual limit",
-            `You can only buy ${remaining} more ticket${remaining === 1 ? "" : "s"} this year.`,
+            L("TIMBER_METALS_ANNUAL_LIMIT"),
+            L("TIMBER_METALS_YOU_CAN_ONLY_BUY_MORE", { REMAINING: remaining, VALUE: remaining === 1 ? "" : "s" }),
             null,
             true,
           );
@@ -2291,8 +2320,8 @@ function openLottery() {
         close();
         if (state.money < cost) {
           return notice(
-            "Flat broke",
-            `You can't afford ${count === 1 ? "a lottery ticket" : `${count} lottery tickets`}.`,
+            L("HOUSING_CARS_FLAT_BROKE"),
+            L("TIMBER_METALS_YOU_CAN_T_AFFORD", { VALUE: count === 1 ? L("TIMBER_METALS_A_LOTTERY_TICKET") : L("TIMBER_METALS_LOTTERY_TICKETS", { COUNT: count }) }),
             null,
             false,
             brokeRows(cost),
@@ -2302,18 +2331,18 @@ function openLottery() {
           state.lottoBought = bought() + count;
           renderStats();
           screen.classList.remove("open");
-          say(count === 1 ? "I bought a lottery ticket." : `I bought ${count} lottery tickets.`);
+          say(count === 1 ? L("TIMBER_METALS_I_BOUGHT_A_LOTTERY_TICKET") : L("TIMBER_METALS_I_BOUGHT_LOTTERY_TICKETS", { COUNT: count }));
           if (chance(count >= 10 ? LOTTO_TEN : LOTTO_ONE)) {
             state.money += pot;
             state.lotto = null;
             state.lottoWins = (state.lottoWins || 0) + 1;
             renderStats();
             new Audio("sounds/a16_sndCasinoWin1.wav").play().catch(() => {});
-            say(`I won the ${usd(pot)} lottery jackpot!`);
-            notice("Oh my god", `You won the ${usd(pot)} lottery jackpot!`, null, true);
+            say(L("TIMBER_METALS_I_WON_THE_LOTTERY_JACKPOT", { USD: usd(pot) }));
+            notice(L("TIMBER_METALS_OH_MY_GOD"), L("TIMBER_METALS_YOU_WON_THE_LOTTERY_JACKPOT", { USD: usd(pot) }), null, true);
             return;
           } else {
-            return notice("Jackpot...not!", "You did not win the lottery jackpot.", null, true);
+            return notice("Jackpot...not!", L("TIMBER_METALS_YOU_DID_NOT_WIN_THE"), null, true);
           }
         }
       }),
@@ -2326,7 +2355,7 @@ function openLottery() {
 // =================================================================================================
 function openAdoption() {
   if (state.age < 21) {
-    return notice("Too young", "You must be at least 21 years old to adopt a child.", null, true);
+    return notice(L("JOBS_AND_TOO_YOUNG_2"), L("TIMBER_METALS_YOU_MUST_BE_AT_LEAST"), null, true);
   }
   const costOf = (age) => localPrice(12000 + age * 800);
   let gender = PG() === "f" ? "f" : "m";
@@ -2344,15 +2373,25 @@ function openAdoption() {
   };
   const draw = () => {
     ev.classList.remove("death18");
-    ev.innerHTML = `<div class="jcw"><div class="jm-x" id="adX" style="left:-14px;top:-14px">${ID_X}</div><div class="jm-tag" style="margin-top:12px">Family</div>\n      <h4><img src="act/adoption.png" alt=""><span>Adoption</span></h4>\n      <div class="lead">Choose a child to welcome into your family. You can adopt at any age from 0 to 18.</div>\n      <table class="jc"><tbody><tr><td><b>Adoption Cost:</b> ${usd(costOf(age))}</td></tr><tr><td><b>Your Age:</b> ${state.age}</td></tr></tbody></table>\n      <label class="hr-lab">Age</label><div class="hr-sel"><select id="adAge">${Array.from(
+    ev.innerHTML = `<div class="jcw"><div class="jm-x" id="adX" style="left:-14px;top:-14px">${ID_X}</div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("KID_EVENTS_FAMILY")}</div>
+      <h4><img src="act/adoption.png" alt=""><span>${FL_I18N.L("TIMBER_METALS_ADOPTION")}</span></h4>
+      <div class="lead">${FL_I18N.L("TIMBER_METALS_CHOOSE_A_CHILD_TO_WELCOME")}</div>
+      <table class="jc"><tbody><tr><td><b>${FL_I18N.L("TIMBER_METALS_ADOPTION_COST")}</b> ${usd(costOf(age))}</td></tr><tr><td><b>${FL_I18N.L("TIMBER_METALS_YOUR_AGE")}</b> ${state.age}</td></tr></tbody></table>
+      <label class="hr-lab">${FL_I18N.L("GAME_HTML_AGE")}</label><div class="hr-sel"><select id="adAge">${Array.from(
       {
         length: 19,
       },
       (_, ageOpt) =>
-        `<option value="${ageOpt}"${ageOpt === age ? " selected" : ""}>${ageOpt} year${ageOpt === 1 ? "" : "s"} old (${ageOpt < 3 ? "Baby" : ageOpt < 13 ? "Child" : ageOpt < 18 ? "Teen" : "Adult"})</option>`,
+        `<option value="${ageOpt}"${ageOpt === age ? " selected" : ""}>${FL_I18N.L("TIMBER_METALS_YEAR_OLD", { AGE_OPT: ageOpt, VALUE: ageOpt === 1 ? "" : "s", VALUE_2: ageOpt < 3 ? "Baby" : ageOpt < 13 ? "Child" : ageOpt < 18 ? "Teen" : "Adult" })}</option>`,
     ).join(
       "",
-    )}</select></div>\n      <label class="hr-lab">Gender</label><div class="hr-sel"><select id="adGender"><option value="f"${gender === "f" ? " selected" : ""}>Girl</option><option value="m"${gender === "m" ? " selected" : ""}>Boy</option></select></div>\n      <label class="hr-lab">Name</label><input class="pet-name-in" id="adName" maxlength="20" value="${name}"><div class="bb-rand" id="adRand">Pick Random</div>\n      <label class="hr-lab">Last Name</label><div class="hr-sel"><select id="adLast"><option>${SURNAME}</option><option>${ulast()}</option><option>${ulast()}</option></select></div>\n      <label class="hr-lab" style="margin-top:14px">Appearance</label><div class="bb-rand" id="adLook">New looks</div>\n      <div class="adopt-faces" style="display:flex;gap:8px;justify-content:center;margin:6px 0 12px">${picks.map((pick, key) => `<div class="adopt-face" data-k="${key}" style="cursor:pointer;padding:4px;border:2px solid ${key === selected ? "#4da3ff" : "transparent"};border-radius:12px;background:${key === selected ? "rgba(77,163,255,.18)" : "transparent"}"></div>`).join("")}</div>\n      <button class="jm-apply ev-btn" id="adGo">Adopt ${name}</button></div>`;
+    )}</select></div>
+      <label class="hr-lab">${FL_I18N.L("WAR_AND_GENDER_2")}</label><div class="hr-sel"><select id="adGender"><option value="f"${gender === "f" ? " selected" : ""}>${FL_I18N.L("RELATIONSHIPS_AND_GIRL")}</option><option value="m"${gender === "m" ? " selected" : ""}>${FL_I18N.L("RELATIONSHIPS_AND_BOY")}</option></select></div>
+      <label class="hr-lab">${FL_I18N.L("WAR_AND_NAME")}</label><input class="pet-name-in" id="adName" maxlength="20" value="${name}"><div class="bb-rand" id="adRand">${FL_I18N.L("RELATIONSHIPS_AND_PICK_RANDOM")}</div>
+      <label class="hr-lab">${FL_I18N.L("TIMBER_METALS_LAST_NAME")}</label><div class="hr-sel"><select id="adLast"><option>${SURNAME}</option><option>${ulast()}</option><option>${ulast()}</option></select></div>
+      <label class="hr-lab" style="margin-top:14px">${FL_I18N.L("TIMBER_METALS_APPEARANCE")}</label><div class="bb-rand" id="adLook">${FL_I18N.L("TIMBER_METALS_NEW_LOOKS")}</div>
+      <div class="adopt-faces" style="display:flex;gap:8px;justify-content:center;margin:6px 0 12px">${picks.map((pick, key) => `<div class="adopt-face" data-k="${key}" style="cursor:pointer;padding:4px;border:2px solid ${key === selected ? "#4da3ff" : "transparent"};border-radius:12px;background:${key === selected ? "rgba(77,163,255,.18)" : "transparent"}"></div>`).join("")}</div>
+      <button class="jm-apply ev-btn" id="adGo">${FL_I18N.L("TIMBER_METALS_ADOPT", { NAME: name })}</button></div>`;
     ev.querySelectorAll(".adopt-face").forEach((face, index) => {
       face.replaceWith(npcFace(picks[index], gender, age, "happy", "ev-av"));
       if (face.dataset) {
@@ -2404,8 +2443,8 @@ function openAdoption() {
       const cost = costOf(age);
       if (state.money < cost) {
         return notice(
-          "Flat broke",
-          `You can't afford the ${usd(cost)} adoption fee.`,
+          L("HOUSING_CARS_FLAT_BROKE"),
+          L("TIMBER_METALS_YOU_CAN_T_AFFORD_THE_3", { USD: usd(cost) }),
           null,
           false,
           brokeRows(cost),
@@ -2422,7 +2461,7 @@ function openAdoption() {
           ...picks[selected],
         },
         rel: rint(70, 100),
-        otherParent: state.spouse ? `${state.spouse.first} ${state.spouse.last}` : "Adoption agency",
+        otherParent: state.spouse ? `${state.spouse.first} ${state.spouse.last}` : L("TIMBER_METALS_ADOPTION_AGENCY"),
         smarts: rint(20, 100),
         looks: rint(20, 100),
         adopted: true,
@@ -2434,10 +2473,10 @@ function openAdoption() {
       renderStats();
       close();
       screen.classList.remove("open");
-      say(`I adopted a ${age}-year-old ${gender === "f" ? "girl" : "boy"} named ${first} ${last}.`);
+      say(L("TIMBER_METALS_I_ADOPTED_A_YEAR_OLD", { AGE: age, VALUE: gender === "f" ? "girl" : "boy", FIRST: first, LAST: last }));
       notice(
-        "A new family member",
-        `You adopted ${first} ${last}, age ${age}. ${first} is now part of your family.`,
+        L("TIMBER_METALS_A_NEW_FAMILY_MEMBER"),
+        L("TIMBER_METALS_YOU_ADOPTED_AGE_IS_NOW", { FIRST: first, LAST: last, AGE: age, FIRST_2: first }),
         null,
         true,
       );
@@ -2469,7 +2508,11 @@ function openFightBetting() {
     return [fighter, info];
   });
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="ufX" style="left:-14px;top:-14px">${UF_X}</div><div class="jm-tag" style="margin-top:12px">Leisure</div>\n      <h4><img src="fight/icon.png" alt=""><span>Fight Betting</span></h4>\n      <div class="lead">Go to an Ultimate Fighting League fight and bet on the outcome today!</div>\n      <table class="jc"><tbody><tr><td><b>Admission:</b> ${usd(price)}</td></tr></tbody></table>\n      ${fighters.map(([fighter, index], label) => `<button class="jm-apply ev-btn" data-b="${label}">${fighter.last} v. ${index.last}</button>`).join("")}</div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="ufX" style="left:-14px;top:-14px">${UF_X}</div><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("TIMBER_METALS_LEISURE")}</div>
+      <h4><img src="fight/icon.png" alt=""><span>${FL_I18N.L("TIMBER_METALS_FIGHT_BETTING")}</span></h4>
+      <div class="lead">${FL_I18N.L("TIMBER_METALS_GO_TO_AN_ULTIMATE_FIGHTING")}</div>
+      <table class="jc"><tbody><tr><td><b>${FL_I18N.L("TIMBER_METALS_ADMISSION")}</b> ${usd(price)}</td></tr></tbody></table>
+      ${fighters.map(([fighter, index], label) => `<button class="jm-apply ev-btn" data-b="${label}">${fighter.last} v. ${index.last}</button>`).join("")}</div>`;
   ev.style.overflow = "visible";
   const close = () => {
     evWrap.classList.remove("open");
@@ -2485,13 +2528,13 @@ function openFightBetting() {
         const pair = fighters[+button.dataset.b];
         if (state.money < price) {
           close();
-          return notice("Flat broke", "You can't afford the admission.", null, false, brokeRows(price));
+          return notice(L("HOUSING_CARS_FLAT_BROKE"), L("TIMBER_METALS_YOU_CAN_T_AFFORD_THE_4"), null, false, brokeRows(price));
         }
         state.money -= price;
         renderStats();
         screen.classList.remove("open");
         say(
-          `I went to an Ultimate Fighting League match between ${pair[0].first} ${pair[0].last} and ${pair[1].first} ${pair[1].last}.`,
+          L("TIMBER_METALS_I_WENT_TO_AN_ULTIMATE", { FIRST: pair[0].first, LAST: pair[0].last, FIRST_2: pair[1].first, LAST_2: pair[1].last }),
         );
         fightBetCard(pair);
       }),
@@ -2502,7 +2545,15 @@ function fightBetCard(pair) {
   const [left, right] = pair;
   const maxBet = Math.max(1, Math.min(state.money, 1000000));
   ev.style.overflow = "";
-  ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">Fight</div>\n      <h4><img src="fight/icon.png" alt=""><span>${left.last} vs ${right.last}</span></h4>\n      <div class="lead">This Ultimate Fighting League match is between ${left.last} and ${right.last}.<br><br>Place your bets!</div>\n      <table class="jc"><tbody><tr><td><b>Bank Balance:</b> ${usd(state.money)}</td></tr><tr><td><b>${left.last}'s Odds:</b> ${left.odds}:1</td></tr><tr><td><b>${right.last}'s Odds:</b> ${right.odds}:1</td></tr></tbody></table>\n      <label class="hr-lab">Pick your fighter:</label><div class="hr-sel"><select id="ufPick"><option value="0">${left.last}</option><option value="1">${right.last}</option></select></div>\n      ${state.money >= 1 ? `<div class="gm-row"><span class="hr-lab" style="margin:0">Bet</span><b id="ufAmt">${usd(1)}</b></div>\n      <input type="range" class="gm-range" id="ufRange" min="1" max="${maxBet}" value="1">\n      <button class="jm-apply ev-btn" id="ufBet">Place a bet!</button>` : ""}\n      <button class="jm-apply ev-btn" id="ufWatch">I'll just watch</button></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("TIMBER_METALS_FIGHT")}</div>
+      <h4><img src="fight/icon.png" alt=""><span>${left.last} vs ${right.last}</span></h4>
+      <div class="lead">${FL_I18N.L("TIMBER_METALS_THIS_ULTIMATE_FIGHTING_LEAGUE_MATCH", { LAST: left.last, LAST_2: right.last })}<br><br>${FL_I18N.L("TIMBER_METALS_PLACE_YOUR_BETS")}</div>
+      <table class="jc"><tbody><tr><td><b>${FL_I18N.L("RELATIONSHIPS_AND_BANK_BALANCE")}</b> ${usd(state.money)}</td></tr><tr><td><b>${FL_I18N.L("TIMBER_METALS_S_ODDS", { LAST: left.last })}</b> ${left.odds}:1</td></tr><tr><td><b>${FL_I18N.L("TIMBER_METALS_S_ODDS", { LAST: right.last })}</b> ${right.odds}:1</td></tr></tbody></table>
+      <label class="hr-lab">${FL_I18N.L("TIMBER_METALS_PICK_YOUR_FIGHTER")}</label><div class="hr-sel"><select id="ufPick"><option value="0">${left.last}</option><option value="1">${right.last}</option></select></div>
+      ${state.money >= 1 ? `<div class="gm-row"><span class="hr-lab" style="margin:0">${FL_I18N.L("SCHOOL_EVENTS_BET")}</span><b id="ufAmt">${usd(1)}</b></div>
+      <input type="range" class="gm-range" id="ufRange" min="1" max="${maxBet}" value="1">
+      <button class="jm-apply ev-btn" id="ufBet">${FL_I18N.L("TIMBER_METALS_PLACE_A_BET")}</button>` : ""}
+      <button class="jm-apply ev-btn" id="ufWatch">${FL_I18N.L("TIMBER_METALS_I_LL_JUST_WATCH")}</button></div>`;
   const range = document.getElementById("ufRange");
   if (range) {
     const sliderBet = () =>
@@ -2514,7 +2565,7 @@ function fightBetCard(pair) {
       state.money -= bet;
       renderStats();
       UFM("PlaceFightBet");
-      say(`I bet ${usd(bet)} that ${pair[pick].first} ${pair[pick].last} would win.`);
+      say(L("TIMBER_METALS_I_BET_THAT_WOULD_WIN", { USD: usd(bet), FIRST: pair[pick].first, LAST: pair[pick].last }));
       fightNight(pair, pick, bet);
     };
   }
@@ -2528,7 +2579,13 @@ function fightNight(pair, pick, bet) {
   const loser = 1 - winner;
   ev.style.overflow = "";
   ev.style.overflowX = "hidden";
-  ev.innerHTML = `<div class="uf-flash"></div><div class="jcw"><div class="jm-tag" style="margin-top:12px">Fight Night</div>\n      <h4><img src="fight/icon.png" alt=""><span>${left.last} vs ${right.last}</span></h4>\n      <table class="jc" style="margin-bottom:6px"><tbody>${pick >= 0 ? `<tr><td><b>Your Fighter:</b> ${fighters[pick].last}</td></tr><tr><td><b>Your Bet:</b> ${usd(bet)}</td></tr>` : "<tr><td>You're just here to watch.</td></tr>"}</tbody></table>\n      <div class="uf-ring">${fighters.map((fighter, index) => `<div class="uf-f" data-f="${index}"><div class="uf-body"><i></i>\n        <img class="uf-g l" src="fight/glove-${index ? "blue" : "red"}-left.png" alt=""><img class="uf-g r" src="fight/glove-${index ? "blue" : "red"}-right.png" alt=""></div></div>`).join("")}</div>\n      <div class="uf-hp">${fighters.map((fighter) => `<div>${fighter.last}<div class="uf-bar"><u></u></div></div>`).join("")}</div>\n      <div class="uf-win" id="ufWin"></div>\n      <button class="jm-apply ev-btn" id="ufGo">Let's get it on!</button></div>`;
+  ev.innerHTML = `<div class="uf-flash"></div><div class="jcw"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("FIGHTER_FIGHT_NIGHT")}</div>
+      <h4><img src="fight/icon.png" alt=""><span>${left.last} vs ${right.last}</span></h4>
+      <table class="jc" style="margin-bottom:6px"><tbody>${pick >= 0 ? `<tr><td><b>${FL_I18N.L("TIMBER_METALS_YOUR_FIGHTER")}</b> ${fighters[pick].last}</td></tr><tr><td><b>${FL_I18N.L("TIMBER_METALS_YOUR_BET")}</b> ${usd(bet)}</td></tr>` : `<tr><td>${FL_I18N.L("SCHOOL_AND_YOU_RE_JUST_HERE_TO")}</td></tr>`}</tbody></table>
+      <div class="uf-ring">${fighters.map((fighter, index) => `<div class="uf-f" data-f="${index}"><div class="uf-body"><i></i>\n        <img class="uf-g l" src="fight/glove-${index ? "blue" : "red"}-left.png" alt=""><img class="uf-g r" src="fight/glove-${index ? "blue" : "red"}-right.png" alt=""></div></div>`).join("")}</div>
+      <div class="uf-hp">${fighters.map((fighter) => `<div>${fighter.last}<div class="uf-bar"><u></u></div></div>`).join("")}</div>
+      <div class="uf-win" id="ufWin"></div>
+      <button class="jm-apply ev-btn" id="ufGo">${FL_I18N.L("FIGHTER_LET_S_GET_IT_ON")}</button></div>`;
   const flash = ev.querySelector(".uf-flash");
   const faces = [...ev.querySelectorAll(".uf-f")];
   const bars = [...ev.querySelectorAll(".uf-bar u")];
@@ -2615,14 +2672,14 @@ function fightNight(pair, pick, bet) {
           bars[idx].style.width = hpLeft + "%";
           bars[idx].style.background = hpLeft > 50 ? "#2fa03b" : hpLeft > 25 ? "#f5841f" : "#d0312d";
         })(victim);
-        UFM(any(["Hit", "Hit_2", "Hit_3", "Hit_4", "HitDouble"]));
+        UFM(any([FL_I18N.L("TIMBER_METALS_HIT"), "Hit_2", "Hit_3", "Hit_4", "HitDouble"]));
         flash.classList.remove("on");
         flash.offsetWidth;
         flash.classList.add("on");
         [defender.x, defender.y] = place(defender.x + (dxs / len) * 0.05, defender.y + (dyh / len) * 0.05);
         if (defender.hp <= 0) {
           done = true;
-          UFM(any(["Knockout", "Knockout_2", "Knockout_3"]));
+          UFM(any([FL_I18N.L("TIMBER_METALS_KNOCKOUT"), "Knockout_2", "Knockout_3"]));
           const dir = dxs >= 0 ? 1 : -1;
           hit = {
             t: 0,
@@ -2662,7 +2719,7 @@ function fightNight(pair, pick, bet) {
             const won = pick === winner;
             document.getElementById("ufWin").textContent = winName;
             setTimeout(() => {
-              document.getElementById("ufWin").textContent = `${winName} won!`;
+              document.getElementById("ufWin").textContent = FL_I18N.L("TIMBER_METALS_WON", { WIN_NAME: winName });
               UFM("BettingFightEnds");
             }, 900);
             setTimeout(() => {
@@ -2671,27 +2728,27 @@ function fightNight(pair, pick, bet) {
               ev.style.overflowX = "";
               const winnings = bet * fighters[pick < 0 ? 0 : pick].odds;
               if (pick < 0) {
-                say(`${winName} won the Ultimate Fighting League match.`);
-                return notice("Ding DING", `${winName} won the match!`, null, true);
+                say(L("TIMBER_METALS_WON_THE_ULTIMATE_FIGHTING_LEAGUE", { WIN_NAME: winName }));
+                return notice(L("TIMBER_METALS_DING_DING"), L("TIMBER_METALS_WON_THE_MATCH", { WIN_NAME: winName }), null, true);
               }
               if (won) {
                 state.money += bet + winnings;
                 renderStats();
                 new Audio("sounds/a16_sndCasinoWin1.wav").play().catch(() => {});
-                say(`I won ${usd(winnings)} after betting that ${winName} would win.`);
+                say(L("TIMBER_METALS_I_WON_AFTER_BETTING_THAT", { USD: usd(winnings), WIN_NAME: winName }));
                 return notice(
-                  "Ding DING",
-                  `${winName} won the match!<br><br>You won ${usd(winnings)} by betting that ${winName} would win.`,
+                  L("TIMBER_METALS_DING_DING"),
+                  `${FL_I18N.L("TIMBER_METALS_WON_THE_MATCH", { WIN_NAME: winName })}<br><br>${FL_I18N.L("TIMBER_METALS_YOU_WON_BY_BETTING_THAT", { USD: usd(winnings), WIN_NAME: winName })}`,
                   null,
                   true,
                 );
               }
               const picked = fighters[pick];
               const pickedName = `${picked.first} ${picked.last}`;
-              say(`I lost ${usd(bet)} after betting that ${pickedName} would win.`);
+              say(L("TIMBER_METALS_I_LOST_AFTER_BETTING_THAT", { USD: usd(bet), PICKED_NAME: pickedName }));
               notice(
-                "Ding DING",
-                `${winName} won the match!<br><br>You lost ${usd(bet)} by betting that ${pickedName} would win.`,
+                L("TIMBER_METALS_DING_DING"),
+                `${FL_I18N.L("TIMBER_METALS_WON_THE_MATCH", { WIN_NAME: winName })}<br><br>${FL_I18N.L("TIMBER_METALS_YOU_LOST_BY_BETTING_THAT", { USD: usd(bet), PICKED_NAME: pickedName })}`,
                 null,
                 true,
               );

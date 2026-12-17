@@ -1,0 +1,6 @@
+﻿l_french:
+ SPECIAL_LIFE_CHOOSE_A_CAR:0 "Choisir une voiture"
+ SPECIAL_LIFE_NO_CARS:0 "Aucune voiture"
+ SPECIAL_LIFE_YOU_NEED_FOR_THE:0 "Il te faut $MONEY$ pour le $CAR_NAME$."
+ SPECIAL_LIFE_AGE_16:0 "Âge 16+"
+ SPECIAL_LIFE_POLICE_HEAT:0 "Pression policière"

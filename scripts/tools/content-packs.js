@@ -65,12 +65,37 @@
   }
   // [disabled] packs that never load, even if they're put back in mod-registry.js or a saved setting says on
   const FORCED_OFF = new Set(["trophies-410"]);
+  // A pack file can switch itself off with a line of its own:   obd = false
+  // (also "var/let/const obd = false;", trailing // comment allowed). The loader reads the file's text first and skips
+  // the pack when it finds that line. If the file can't be fetched (offline, file://) the pack loads as normal.
+  const OBD_OFF = /^\s*(?:var\s+|let\s+|const\s+)?obd\s*=\s*false\s*;?\s*(?:\/\/.*)?$/m;
+  const obdCache = new Map();
+  function obdOff(m) {
+    if (!obdCache.has(m.src))
+      obdCache.set(
+        m.src,
+        fetch(m.src)
+          .then((r) => (r.ok ? r.text() : ""))
+          .then((t) => OBD_OFF.test(t))
+          .catch(() => false),
+      );
+    return obdCache.get(m.src);
+  }
+  const wanted = (m) => !!(m && m.src && !FORCED_OFF.has(m.id) && isOn(m));
+  const injectPack = (m) => [...(m.deps || []), m.src].forEach((s) => inject(s, m.id));
   function loadOne(m) {
-    if (!m || !m.src || FORCED_OFF.has(m.id) || !isOn(m)) return false;
-    [...(m.deps || []), m.src].forEach((s) => inject(s, m.id));
+    if (!wanted(m)) return false;
+    obdOff(m).then((off) => {
+      if (off) console.log(`[content-packs] "${m.id}" skipped: its file says obd = false`);
+      else injectPack(m);
+    });
     return true;
   }
-  const loadAll = () => MODS.forEach(loadOne);
+  // all packs: check every file first, then add the scripts in list order (so load order never changes)
+  const loadAll = () => {
+    const list = MODS.filter(wanted);
+    Promise.all(list.map(obdOff)).then((offs) => list.forEach((m, i) => !offs[i] && injectPack(m)));
+  };
   // switch a mod on or off now, without a reload
   function toggle(m, on) {
     setOn(m, on);
@@ -92,17 +117,17 @@
   function openModLoader() {
     typeof play === "function" && play("choice");
     sList.innerHTML = "";
-    (sTitle.textContent = "CONTENT PACKS"), (sSub.style.display = "none");
+    (sTitle.textContent = L("CONTENT_PACKS_CONTENT_PACKS")), (sSub.style.display = "none");
     (sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;"),
       (sBack.onclick = () => (typeof openMainMenu === "function" ? openMainMenu() : screen.classList.remove("open")));
 
     const row = (attr, m, on) =>
       `<div class="row" ${attr}><img src="${m.icon || "ui/gear.png"}" style="object-fit:contain"><div class="t"><b>${m.name || m.src}</b>` +
-      `<span>${on ? "Enabled" : "Disabled"}${m.desc ? ` · ${m.desc}` : ""}</span></div>` +
+      `<span>${on ? FL_I18N.L("MODS_ENABLED") : FL_I18N.L("SOCIAL_ACCOUNTS_DISABLED")}${m.desc ? ` · ${m.desc}` : ""}</span></div>` +
       `<img class="ck" src="${modBox(on)}"></div>`;
     sList.innerHTML =
-      '<div class="mm-foot" style="padding:8px 14px; text-align:left">Switch mods on or off. It takes effect straight away.</div>' +
-      '<div class="sec">Content Packs</div>' +
+      `<div class="mm-foot" style="padding:8px 14px; text-align:left">${FL_I18N.L("MODLOADER_SWITCH_MODS_ON_OR_OFF")}</div>` +
+      `<div class="sec">${FL_I18N.L("CONTENT_PACKS_CONTENT_PACKS_2")}</div>` +
       MODS.map((m) => row(`data-cp="${m.id}" data-mlr="1"`, m, isOn(m))).join("");
     const click = (el, fn) =>
       (el.onclick = () => {
@@ -117,13 +142,13 @@
         toggle(m, nowOn);
         el.querySelector(".ck").src = modBox(nowOn);
         const sub = el.querySelector(".t span");
-        if (sub) sub.textContent = `${nowOn ? "Enabled" : "Disabled"}${m.desc ? ` · ${m.desc}` : ""}`;
+        if (sub) sub.textContent = `${nowOn ? FL_I18N.L("MODS_ENABLED") : FL_I18N.L("SOCIAL_ACCOUNTS_DISABLED")}${m.desc ? ` · ${m.desc}` : ""}`;
         typeof notice === "function" &&
           notice(
-            nowOn ? "Mod Enabled" : "Mod Disabled",
+            nowOn ? L("MODS_MOD_ENABLED") : L("MODS_MOD_DISABLED"),
             nowOn
-              ? `${m.name || m.src} is on.`
-              : `${m.name || m.src} is off. Changes it already made to your life, save or things on screen may stay until you reload.`,
+              ? L("MODLOADER_IS_ON", { NAME: m.name || m.src })
+              : L("MODLOADER_IS_OFF_CHANGES_IT_ALREADY", { NAME: m.name || m.src }),
             null,
             !0,
           );
@@ -141,7 +166,7 @@
     openMainMenu = function () {
       const r = orig.apply(this, arguments);
       try {
-        MOD_SWITCH.menuRow("cpRow", 2, "Content Packs", "Careers, events and extra content", openModLoader);
+        MOD_SWITCH.menuRow("cpRow", 2, L("CONTENT_PACKS_CONTENT_PACKS_2"), L("CONTENT_PACKS_CAREERS_EVENTS_AND_EXTRA_CONTENT"), openModLoader);
       } catch (e) {
         console.warn("[content-packs] menu", e);
       }

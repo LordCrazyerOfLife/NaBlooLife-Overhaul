@@ -33,34 +33,34 @@
   const r50 = (n) => Math.max(50, Math.round(n / 50) * 50);
 
   // ------------------------------------------------------------------ data
-  const FIRST = ["Marcus", "Elena", "Tyrone", "Priya", "Jake", "Sofia", "Dmitri", "Aaliyah", "Carlos", "Mei", "Brandon", "Fatima", "Liam", "Nia", "Hector", "Grace", "Omar", "Chloe", "Wei", "Jasmine", "Tomas", "Ingrid", "Andre", "Yuki", "Rosa", "Kofi", "Hannah", "Luca", "Imani", "Sam"];
-  const LAST = ["Alvarez", "Nguyen", "Brooks", "Patel", "Kowalski", "Okafor", "Reyes", "Sullivan", "Tanaka", "Moreau", "Dubois", "Haddad", "Whitaker", "Castillo", "Lindqvist", "Foster", "Bianchi", "Mensah", "Park", "Rivera", "Novak", "Hughes", "Santos", "Adeyemi"];
+  const FIRST = [FL_I18N.L("SIM_SWAPPING_MARCUS"), FL_I18N.L("MAFIA_ELENA"), FL_I18N.L("LANDLORD_TYRONE"), FL_I18N.L("LANDLORD_PRIYA"), FL_I18N.L("FIGHTER_JAKE"), FL_I18N.L("MAFIA_SOFIA"), FL_I18N.L("MAFIA_DMITRI"), FL_I18N.L("LANDLORD_AALIYAH"), FL_I18N.L("CHURCH_CARLOS"), FL_I18N.L("MAFIA_MEI"), FL_I18N.L("LANDLORD_BRANDON"), FL_I18N.L("LANDLORD_FATIMA"), FL_I18N.L("MAFIA_LIAM"), FL_I18N.L("LANDLORD_NIA"), FL_I18N.L("MAFIA_HECTOR"), FL_I18N.L("LANDLORD_GRACE"), FL_I18N.L("LANDLORD_OMAR"), FL_I18N.L("LANDLORD_CHLOE"), FL_I18N.L("MAFIA_WEI"), FL_I18N.L("LANDLORD_JASMINE"), FL_I18N.L("LANDLORD_TOMAS"), FL_I18N.L("LANDLORD_INGRID"), FL_I18N.L("LANDLORD_ANDRE"), FL_I18N.L("MAFIA_YUKI"), FL_I18N.L("MAFIA_ROSA"), FL_I18N.L("LANDLORD_KOFI"), FL_I18N.L("BUSINESSES_AND_HANNAH"), FL_I18N.L("LANDLORD_LUCA"), FL_I18N.L("LANDLORD_IMANI"), FL_I18N.L("ADOPTION_SAM")];
+  const LAST = [FL_I18N.L("LANDLORD_ALVAREZ"), FL_I18N.L("HEALTH_AND_NGUYEN"), FL_I18N.L("HEALTH_AND_BROOKS"), FL_I18N.L("HEALTH_AND_PATEL"), FL_I18N.L("HEALTH_AND_KOWALSKI"), FL_I18N.L("HEALTH_AND_OKAFOR"), FL_I18N.L("CHURCH_REYES"), FL_I18N.L("BUSINESSES_AND_SULLIVAN"), FL_I18N.L("CHURCH_TANAKA"), FL_I18N.L("HEALTH_AND_MOREAU"), FL_I18N.L("LANDLORD_DUBOIS"), FL_I18N.L("CHURCH_HADDAD"), FL_I18N.L("LANDLORD_WHITAKER"), FL_I18N.L("CHURCH_CASTILLO"), FL_I18N.L("HEALTH_AND_LINDQVIST"), FL_I18N.L("LANDLORD_FOSTER"), FL_I18N.L("CHURCH_BIANCHI"), FL_I18N.L("LANDLORD_MENSAH"), FL_I18N.L("KID_EVENTS_PARK"), FL_I18N.L("SIM_SWAPPING_RIVERA"), FL_I18N.L("LANDLORD_NOVAK"), FL_I18N.L("BUSINESSES_AND_HUGHES"), FL_I18N.L("CHURCH_SANTOS"), FL_I18N.L("CHURCH_ADEYEMI")];
   const KINDS = [
-    { k: "young professional", rely: 72, tidy: 65, w: 3, claim: "Works in tech" },
-    { k: "family with kids", rely: 68, tidy: 55, w: 3, claim: "Two incomes" },
-    { k: "college student", rely: 48, tidy: 42, w: 2, claim: "Parents co-sign" },
-    { k: "retiree", rely: 86, tidy: 82, w: 1.5, claim: "Pension and savings" },
-    { k: "couple", rely: 72, tidy: 70, w: 2.5, claim: "Both employed" },
-    { k: "group of roommates", rely: 52, tidy: 46, w: 2, claim: "Splitting the rent" },
-    { k: "remote worker", rely: 76, tidy: 72, w: 2, claim: "Fully remote job" },
-    { k: "shady tenant", rely: 28, tidy: 28, w: 0.7, claim: "Self-employed, cash only", disguise: true },
+    { k: FL_I18N.L("LANDLORD_YOUNG_PROFESSIONAL"), rely: 72, tidy: 65, w: 3, claim: FL_I18N.L("LANDLORD_WORKS_IN_TECH") },
+    { k: FL_I18N.L("LANDLORD_FAMILY_WITH_KIDS"), rely: 68, tidy: 55, w: 3, claim: FL_I18N.L("LANDLORD_TWO_INCOMES") },
+    { k: FL_I18N.L("JOBS_AND_COLLEGE_STUDENT"), rely: 48, tidy: 42, w: 2, claim: FL_I18N.L("LANDLORD_PARENTS_CO_SIGN") },
+    { k: "retiree", rely: 86, tidy: 82, w: 1.5, claim: FL_I18N.L("LANDLORD_PENSION_AND_SAVINGS") },
+    { k: "couple", rely: 72, tidy: 70, w: 2.5, claim: FL_I18N.L("LANDLORD_BOTH_EMPLOYED") },
+    { k: FL_I18N.L("LANDLORD_GROUP_OF_ROOMMATES"), rely: 52, tidy: 46, w: 2, claim: FL_I18N.L("LANDLORD_SPLITTING_THE_RENT") },
+    { k: FL_I18N.L("LANDLORD_REMOTE_WORKER"), rely: 76, tidy: 72, w: 2, claim: FL_I18N.L("LANDLORD_FULLY_REMOTE_JOB") },
+    { k: FL_I18N.L("LANDLORD_SHADY_TENANT"), rely: 28, tidy: 28, w: 0.7, claim: FL_I18N.L("LANDLORD_SELF_EMPLOYED_CASH_ONLY"), disguise: true },
   ];
   // [name, base cost, severity 1-3]
   const ISSUES = [
-    ["Leaky roof", 4500, 3],
-    ["Broken water heater", 1400, 2],
-    ["Clogged plumbing", 600, 1],
-    ["Broken air conditioning", 3200, 2],
-    ["Mold in the bathroom", 2200, 3],
-    ["Pest infestation", 700, 2],
-    ["Faulty wiring", 2800, 3],
-    ["Dead appliance", 800, 1],
-    ["Cracked windows", 900, 1],
-    ["Foundation crack", 7500, 3],
-    ["Broken garage door", 1200, 1],
-    ["Sewer backup", 3500, 3],
-    ["Heater failure", 2600, 2],
-    ["Rotting deck", 3000, 2],
+    [FL_I18N.L("LANDLORD_LEAKY_ROOF"), 4500, 3],
+    [FL_I18N.L("LANDLORD_BROKEN_WATER_HEATER"), 1400, 2],
+    [FL_I18N.L("LANDLORD_CLOGGED_PLUMBING"), 600, 1],
+    [FL_I18N.L("LANDLORD_BROKEN_AIR_CONDITIONING"), 3200, 2],
+    [FL_I18N.L("LANDLORD_MOLD_IN_THE_BATHROOM"), 2200, 3],
+    [FL_I18N.L("LANDLORD_PEST_INFESTATION"), 700, 2],
+    [FL_I18N.L("LANDLORD_FAULTY_WIRING"), 2800, 3],
+    [FL_I18N.L("LANDLORD_DEAD_APPLIANCE"), 800, 1],
+    [FL_I18N.L("LANDLORD_CRACKED_WINDOWS"), 900, 1],
+    [FL_I18N.L("LANDLORD_FOUNDATION_CRACK"), 7500, 3],
+    [FL_I18N.L("LANDLORD_BROKEN_GARAGE_DOOR"), 1200, 1],
+    [FL_I18N.L("LANDLORD_SEWER_BACKUP"), 3500, 3],
+    [FL_I18N.L("LANDLORD_HEATER_FAILURE"), 2600, 2],
+    [FL_I18N.L("LANDLORD_ROTTING_DECK"), 3000, 2],
   ];
 
   // ------------------------------------------------------------------ state
@@ -171,8 +171,8 @@
       income: Math.round(rentOf(p) * (1.8 + (rely / 100) * 2.6 + rnd() * 0.5)),
     };
   }
-  const credit = (r) => (r >= 78 ? "Excellent" : r >= 62 ? "Good" : r >= 45 ? "Fair" : "Poor");
-  const satLabel = (s) => (s >= 75 ? "Happy" : s >= 55 ? "Content" : s >= 35 ? "Annoyed" : "Furious");
+  const credit = (r) => (r >= 78 ? FL_I18N.L("ERA_ACTIVITIES_EXCELLENT") : r >= 62 ? FL_I18N.L("WEB_AND_GOOD") : r >= 45 ? FL_I18N.L("WEB_AND_FAIR") : FL_I18N.L("ERA_ACTIVITIES_POOR"));
+  const satLabel = (s) => (s >= 75 ? FL_I18N.L("JOBS_AND_HAPPY") : s >= 55 ? FL_I18N.L("FIGHTER_CONTENT") : s >= 35 ? FL_I18N.L("LANDLORD_ANNOYED") : FL_I18N.L("RELATIONSHIPS_AND_FURIOUS"));
   const tdesc = (t) => `${esc(t.name)} (${esc(t.kind === "shady tenant" ? "self-employed" : t.kind)})`;
 
   // ------------------------------------------------------------------ UI helpers
@@ -191,21 +191,21 @@
   };
   const card = (o) => {
     try {
-      jCard({ tag: "Landlord", ...o });
+      jCard({ tag: FL_I18N.L("HOUSING_CARS_LANDLORD"), ...o });
     } catch (e) {
       warn("card", e);
     }
   };
-  const pcard = (p, o) => card({ iconSrc: imgOf(p), ...o, rows: [["Property", addr(p)], ...(o.rows || [])] });
-  const noFunds = (p, back) => note("Not enough money", "You cannot cover that right now.", back);
+  const pcard = (p, o) => card({ iconSrc: imgOf(p), ...o, rows: [[FL_I18N.L("HOUSING_CARS_PROPERTY"), addr(p)], ...(o.rows || [])] });
+  const noFunds = (p, back) => note(FL_I18N.L("MY_JOB_NOT_ENOUGH_MONEY"), FL_I18N.L("LANDLORD_YOU_CANNOT_COVER_THAT_RIGHT"), back);
 
   // ------------------------------------------------------------------ screens
   function status(p) {
     const L = LL(p);
     const iss = L.issues.filter((i) => !i.hidden).length;
     const tail = iss ? ` · ${iss} issue${iss > 1 ? "s" : ""}` : "";
-    if (L.mode !== "rent") return `Not renting${tail}`;
-    if (!L.tenant) return `Listed at ${usdf(rentOf(p))}/mo · vacant${tail}`;
+    if (L.mode !== "rent") return FL_I18N.L("LANDLORD_NOT_RENTING", { TAIL: tail });
+    if (!L.tenant) return FL_I18N.L("LANDLORD_LISTED_AT_MO_VACANT", { USDF: usdf(rentOf(p)), TAIL: tail });
     return `${esc(L.tenant.name)} · ${usdf(rentOf(p))}/mo · ${satLabel(L.tenant.sat)}${tail}`;
   }
 
@@ -215,13 +215,13 @@
     const renting = ps.filter((p) => LL(p).mode === "rent");
     const occ = renting.filter((p) => LL(p).tenant);
     const monthly = occ.reduce((s, p) => s + rentOf(p), 0);
-    let h = `<div class="sec">Portfolio</div>`;
-    h += `<div class="row sm" style="cursor:default"><div class="t"><b style="font-weight:600">${ps.length} propert${ps.length === 1 ? "y" : "ies"} · ${renting.length} listed · ${occ.length} occupied</b><span>Rent coming in: ${usdf(monthly)}/mo · ${usdf(monthly * 12)}/yr · earned so far ${usdf(G().total)}</span></div></div>`;
-    h += `<div class="sec">Your properties</div>`;
-    if (!ps.length) h += `<div class="row" style="cursor:default"><div class="t"><b>No properties</b><span>Buy a house first.</span></div></div>`;
+    let h = `<div class="sec">${FL_I18N.L("INVEST_PORTFOLIO")}</div>`;
+    h += `<div class="row sm" style="cursor:default"><div class="t"><b style="font-weight:600">${FL_I18N.L("LANDLORD_PROPERT_LISTED_OCCUPIED", { LENGTH: ps.length, VALUE: ps.length === 1 ? "y" : "ies", LENGTH_2: renting.length, LENGTH_3: occ.length })}</b><span>${FL_I18N.L("LANDLORD_RENT_COMING_IN_MO_YR", { USDF: usdf(monthly), USDF_2: usdf(monthly * 12), USDF_3: usdf(G().total) })}</span></div></div>`;
+    h += `<div class="sec">${FL_I18N.L("LANDLORD_YOUR_PROPERTIES")}</div>`;
+    if (!ps.length) h += `<div class="row" style="cursor:default"><div class="t"><b>${FL_I18N.L("ROYALTY_AND_NO_PROPERTIES")}</b><span>${FL_I18N.L("LANDLORD_BUY_A_HOUSE_FIRST")}</span></div></div>`;
     ps.forEach((p, i) => (h += row(`data-ll="${i}"`, imgOf(p), esc(typeof propLabel === "function" ? propLabel(p) : p.name), status(p))));
-    h += `<div class="mm-foot" style="padding:10px 14px;text-align:left">Each year you decide to rent a house or not. Tenants pay monthly, break things, complain and sometimes stop paying. Keep the house in shape and the rent fair.</div>`;
-    openScreen("LANDLORD", () => (typeof openAssets === "function" ? openAssets() : screen.classList.remove("open")), h);
+    h += `<div class="mm-foot" style="padding:10px 14px;text-align:left">${FL_I18N.L("LANDLORD_EACH_YEAR_YOU_DECIDE_TO")}</div>`;
+    openScreen(FL_I18N.L("LANDLORD_LANDLORD"), () => (typeof openAssets === "function" ? openAssets() : screen.classList.remove("open")), h);
     sList.querySelectorAll("[data-ll]").forEach((el) => (el.onclick = () => openProp(ps[+el.dataset.ll])));
   }
 
@@ -231,28 +231,28 @@
     const t = L.tenant;
     const vis = L.issues.filter((i) => !i.hidden);
     let h = `<div class="sec">${nm(p)} · ${addr(p)}</div>`;
-    h += `<div class="row sm" style="cursor:default"><div class="t"><b style="font-weight:600">Value ${usdf(value(p))} · Condition ${Math.round(p.cond)}%</b><span>Market rent ${usdf(market(p))}/mo · ${p.br}br/${p.ba}ba</span></div></div>`;
-    h += `<div class="sec">Renting</div>`;
-    h += row(`data-a="mode"`, "", L.mode === "rent" ? "Renting: ON" : "Renting: OFF", L.mode === "rent" ? "Tap to stop renting it out" : "Tap to put it up for rent");
-    h += row(`data-a="rent"`, "", `Rent: ${usdf(rentOf(p))}/mo`, `Market ${usdf(market(p))} · ${Math.round((rentOf(p) / market(p)) * 100)}% of market`);
-    h += row(`data-a="tenant"`, "", t ? `Tenant: ${esc(t.name)}` : "Tenant: none", t ? `${esc(t.kind)} · ${satLabel(t.sat)} · lease ${t.lease}y left` : L.mode === "rent" ? "Looking for tenants at the next Age up" : "Not rented");
-    h += `<div class="sec">Upkeep</div>`;
-    h += row(`data-a="repairs"`, "", `Repairs${vis.length ? ` (${vis.length})` : ""}`, vis.length ? vis.map((i) => esc(i.name)).join(", ") : "Nothing broken that you know of");
-    h += row(`data-a="reno"`, "", "Renovate", "Raise condition and what it can rent for");
-    h += row(`data-a="mgr"`, "", L.mgr ? "Property manager: hired" : "Property manager: none", L.mgr ? "Takes 10% of rent, screens tenants, fixes small things" : "Hire one to skip the hassle");
-    h += row(`data-a="ins"`, "", L.ins ? "Landlord insurance: on" : "Landlord insurance: off", L.ins ? `${usdf(Math.round(value(p) * 0.0035))}/yr, covers 75% of damage` : `${usdf(Math.round(value(p) * 0.0035))}/yr, covers 75% of damage`);
-    openScreen("LANDLORD", openMain, h);
+    h += `<div class="row sm" style="cursor:default"><div class="t"><b style="font-weight:600">${FL_I18N.L("LANDLORD_VALUE_CONDITION", { USDF: usdf(value(p)), ROUND: Math.round(p.cond) })}</b><span>${FL_I18N.L("LANDLORD_MARKET_RENT_MO_BR_BA", { USDF: usdf(market(p)), BR: p.br, BA: p.ba })}</span></div></div>`;
+    h += `<div class="sec">${FL_I18N.L("LANDLORD_RENTING")}</div>`;
+    h += row(`data-a="mode"`, "", L.mode === "rent" ? FL_I18N.L("LANDLORD_RENTING_ON") : FL_I18N.L("LANDLORD_RENTING_OFF"), L.mode === "rent" ? FL_I18N.L("LANDLORD_TAP_TO_STOP_RENTING_IT") : FL_I18N.L("LANDLORD_TAP_TO_PUT_IT_UP"));
+    h += row(`data-a="rent"`, "", FL_I18N.L("LANDLORD_RENT_MO", { USDF: usdf(rentOf(p)) }), FL_I18N.L("LANDLORD_MARKET_OF_MARKET", { USDF: usdf(market(p)), ROUND: Math.round((rentOf(p) / market(p)) * 100) }));
+    h += row(`data-a="tenant"`, "", t ? FL_I18N.L("LANDLORD_TENANT", { ESC: esc(t.name) }) : FL_I18N.L("LANDLORD_TENANT_NONE"), t ? FL_I18N.L("LANDLORD_LEASE_Y_LEFT", { ESC: esc(t.kind), SAT_LABEL: satLabel(t.sat), LEASE: t.lease }) : L.mode === "rent" ? FL_I18N.L("LANDLORD_LOOKING_FOR_TENANTS_AT_THE") : FL_I18N.L("LANDLORD_NOT_RENTED"));
+    h += `<div class="sec">${FL_I18N.L("MARKET_HORSES_UPKEEP")}</div>`;
+    h += row(`data-a="repairs"`, "", `Repairs${vis.length ? ` (${vis.length})` : ""}`, vis.length ? vis.map((i) => esc(i.name)).join(", ") : FL_I18N.L("LANDLORD_NOTHING_BROKEN_THAT_YOU_KNOW"));
+    h += row(`data-a="reno"`, "", FL_I18N.L("ROYALTY_AND_RENOVATE"), FL_I18N.L("LANDLORD_RAISE_CONDITION_AND_WHAT_IT"));
+    h += row(`data-a="mgr"`, "", L.mgr ? FL_I18N.L("LANDLORD_PROPERTY_MANAGER_HIRED") : FL_I18N.L("LANDLORD_PROPERTY_MANAGER_NONE"), L.mgr ? FL_I18N.L("LANDLORD_TAKES_10_OF_RENT_SCREENS") : FL_I18N.L("LANDLORD_HIRE_ONE_TO_SKIP_THE"));
+    h += row(`data-a="ins"`, "", L.ins ? FL_I18N.L("LANDLORD_LANDLORD_INSURANCE_ON") : FL_I18N.L("LANDLORD_LANDLORD_INSURANCE_OFF"), L.ins ? FL_I18N.L("LANDLORD_YR_COVERS_75_OF_DAMAGE", { USDF: usdf(Math.round(value(p) * 0.0035)) }) : FL_I18N.L("LANDLORD_YR_COVERS_75_OF_DAMAGE", { USDF: usdf(Math.round(value(p) * 0.0035)) }));
+    openScreen(FL_I18N.L("LANDLORD_LANDLORD"), openMain, h);
     sList.querySelectorAll("[data-a]").forEach((el) => {
       el.onclick = () => {
         const a = el.dataset.a;
         if (a === "mode") toggleMode(p);
         else if (a === "rent") rentCard(p);
-        else if (a === "tenant") (L.tenant ? tenantCard(p) : note("No tenant", L.mode === "rent" ? "Applicants show up at the next Age up." : "Turn renting on first.", () => openProp(p)));
+        else if (a === "tenant") (L.tenant ? tenantCard(p) : note(FL_I18N.L("LANDLORD_NO_TENANT"), L.mode === "rent" ? FL_I18N.L("LANDLORD_APPLICANTS_SHOW_UP_AT_THE") : FL_I18N.L("LANDLORD_TURN_RENTING_ON_FIRST"), () => openProp(p)));
         else if (a === "repairs") openRepairs(p);
         else if (a === "reno") renoCard(p);
         else if (a === "mgr") {
           L.mgr = !L.mgr;
-          logLine(L.mgr ? `I hired a property manager for my ${p.name.toLowerCase()}.` : `I fired the property manager at my ${p.name.toLowerCase()}.`);
+          logLine(L.mgr ? FL_I18N.L("LANDLORD_I_HIRED_A_PROPERTY_MANAGER", { TO_LOWER_CASE: p.name.toLowerCase() }) : FL_I18N.L("LANDLORD_I_FIRED_THE_PROPERTY_MANAGER", { TO_LOWER_CASE: p.name.toLowerCase() }));
           openProp(p);
         } else if (a === "ins") {
           L.ins = !L.ins;
@@ -268,23 +268,23 @@
       const stop = () => {
         L.mode = "off";
         if (L.tenant) {
-          logLine(`I gave ${L.tenant.name} notice and stopped renting my ${p.name.toLowerCase()}.`);
+          logLine(FL_I18N.L("LANDLORD_I_GAVE_NOTICE_AND_STOPPED", { NAME: L.tenant.name, TO_LOWER_CASE: p.name.toLowerCase() }));
           L.tenant = null;
         }
         openProp(p);
       };
       if (L.tenant)
         return pcard(p, {
-          title: "Stop renting?",
-          lead: `${tdesc(L.tenant)} lives here. They get a notice and move out.`,
-          choices: [["Give notice", stop], ["Keep renting", () => openProp(p), "gray"]],
+          title: FL_I18N.L("LANDLORD_STOP_RENTING"),
+          lead: FL_I18N.L("LANDLORD_LIVES_HERE_THEY_GET_A", { TDESC: tdesc(L.tenant) }),
+          choices: [[FL_I18N.L("LANDLORD_GIVE_NOTICE"), stop], [FL_I18N.L("LANDLORD_KEEP_RENTING"), () => openProp(p), "gray"]],
         });
       return stop();
     }
     L.mode = "rent";
     L.rent ||= market(p);
     L.vacYears = 0;
-    logLine(`I put my ${p.name.toLowerCase()} up for rent.`);
+    logLine(FL_I18N.L("LANDLORD_I_PUT_MY_UP_FOR", { TO_LOWER_CASE: p.name.toLowerCase() }));
     openProp(p);
   }
 
@@ -305,27 +305,27 @@
           const nme = L.tenant.name;
           L.tenant = null;
           L.rent = nr;
-          logLine(`${nme} moved out after I raised the rent on my ${p.name.toLowerCase()}.`);
-          return note("They left", `${nme} refused the new rent and moved out.`, () => openProp(p));
+          logLine(FL_I18N.L("LANDLORD_MOVED_OUT_AFTER_I_RAISED", { NME: nme, TO_LOWER_CASE: p.name.toLowerCase() }));
+          return note(FL_I18N.L("LANDLORD_THEY_LEFT"), FL_I18N.L("LANDLORD_REFUSED_THE_NEW_RENT_AND", { NME: nme }), () => openProp(p));
         }
       }
       L.rent = nr;
       openProp(p);
     };
     pcard(p, {
-      title: "Set the rent",
-      lead: "Rent above the market makes tenants unhappy and hard to find. Below it, they stay and applicants line up.",
+      title: FL_I18N.L("LANDLORD_SET_THE_RENT"),
+      lead: FL_I18N.L("LANDLORD_RENT_ABOVE_THE_MARKET_MAKES"),
       rows: [
-        ["Current", `${usdf(cur)}/mo`],
-        ["Market", `${usdf(m)}/mo`],
+        [FL_I18N.L("SCHOOL_AND_CURRENT"), `${usdf(cur)}/mo`],
+        [FL_I18N.L("ACCOUNT_MARKET_MARKET"), `${usdf(m)}/mo`],
       ],
       choices: [
-        ["Market rate", set(m)],
-        ["Raise 10%", up(1.1)],
-        ["Raise 25%", up(1.25)],
-        ["Lower 10%", set(cur * 0.9)],
-        ["Lower 25%", set(cur * 0.75)],
-        ["Back", () => openProp(p), "gray"],
+        [FL_I18N.L("LANDLORD_MARKET_RATE"), set(m)],
+        [FL_I18N.L("LANDLORD_RAISE_10"), up(1.1)],
+        [FL_I18N.L("LANDLORD_RAISE_25"), up(1.25)],
+        [FL_I18N.L("LANDLORD_LOWER_10"), set(cur * 0.9)],
+        [FL_I18N.L("LANDLORD_LOWER_25"), set(cur * 0.75)],
+        [FL_I18N.L("WAR_AND_BACK"), () => openProp(p), "gray"],
       ],
     });
   }
@@ -340,19 +340,19 @@
       const L = LL(p);
       if (L.tenant) L.tenant.sat = cl(L.tenant.sat + (gain > 12 ? 10 : 5));
       logLine(`I ${label} my ${p.name.toLowerCase()}.`);
-      note("Done", `The work is finished. The place looks much better (+${gain} condition).`, () => openProp(p));
+      note(FL_I18N.L("MAFIA_DONE"), FL_I18N.L("LANDLORD_THE_WORK_IS_FINISHED_THE", { GAIN: gain }), () => openProp(p));
     };
     pcard(p, {
-      title: "Renovate",
-      lead: "Better condition means a higher value, higher rent and happier tenants.",
+      title: FL_I18N.L("ROYALTY_AND_RENOVATE"),
+      lead: FL_I18N.L("LANDLORD_BETTER_CONDITION_MEANS_A_HIGHER"),
       rows: [
-        ["Condition", `${Math.round(p.cond)}%`],
-        ["Bank", usdf(bank())],
+        [FL_I18N.L("HOUSING_CARS_CONDITION"), `${Math.round(p.cond)}%`],
+        [FL_I18N.L("JOBS_BANK"), usdf(bank())],
       ],
       choices: [
-        [`Cosmetic refresh (${usdf(small)})`, go(small, 8, "repainted and refreshed")],
-        [`Major renovation (${usdf(big)})`, go(big, 20, "renovated")],
-        ["Back", () => openProp(p), "gray"],
+        [FL_I18N.L("LANDLORD_COSMETIC_REFRESH", { USDF: usdf(small) }), go(small, 8, FL_I18N.L("LANDLORD_REPAINTED_AND_REFRESHED"))],
+        [FL_I18N.L("LANDLORD_MAJOR_RENOVATION", { USDF: usdf(big) }), go(big, 20, "renovated")],
+        [FL_I18N.L("WAR_AND_BACK"), () => openProp(p), "gray"],
       ],
     });
   }
@@ -366,10 +366,10 @@
   function openRepairs(p) {
     const L = LL(p);
     const vis = L.issues.filter((i) => !i.hidden);
-    let h = `<div class="sec">Repairs</div>`;
-    if (!vis.length) h += `<div class="row" style="cursor:default"><div class="t"><b>All good</b><span>Nothing broken that you know of. An inspection might find hidden problems.</span></div></div>`;
-    vis.forEach((i, k) => (h += row(`data-r="${k}"`, "", esc(i.name), `${usdf(i.cost)} · ${["", "minor", "serious", "dangerous"][i.sev]}${i.age ? ` · ${i.age}y unfixed` : ""}`)));
-    openScreen("REPAIRS", () => openProp(p), h);
+    let h = `<div class="sec">${FL_I18N.L("LANDLORD_REPAIRS")}</div>`;
+    if (!vis.length) h += `<div class="row" style="cursor:default"><div class="t"><b>${FL_I18N.L("ACCOUNT_SECURITY_ALL_GOOD")}</b><span>${FL_I18N.L("LANDLORD_NOTHING_BROKEN_THAT_YOU_KNOW_2")}</span></div></div>`;
+    vis.forEach((i, k) => (h += row(`data-r="${k}"`, "", esc(i.name), `${usdf(i.cost)} · ${["", "minor", "serious", "dangerous"][i.sev]}${i.age ? FL_I18N.L("LANDLORD_Y_UNFIXED", { AGE: i.age }) : ""}`)));
+    openScreen(FL_I18N.L("LANDLORD_REPAIRS_2"), () => openProp(p), h);
     sList.querySelectorAll("[data-r]").forEach((el) => (el.onclick = () => repairCard(p, vis[+el.dataset.r])));
   }
 
@@ -384,45 +384,45 @@
     if (how === "pro") {
       if (!spend(i.cost)) return noFunds(p, () => openRepairs(p));
       done();
-      logLine(`I paid a contractor to fix the ${i.name.toLowerCase()} at my ${p.name.toLowerCase()}.`);
-      return note("Fixed", `A contractor fixed the ${i.name.toLowerCase()} properly.`, () => openRepairs(p));
+      logLine(FL_I18N.L("LANDLORD_I_PAID_A_CONTRACTOR_TO", { TO_LOWER_CASE: i.name.toLowerCase(), TO_LOWER_CASE_2: p.name.toLowerCase() }));
+      return note(FL_I18N.L("SALON_SURGERY_FIXED"), FL_I18N.L("LANDLORD_A_CONTRACTOR_FIXED_THE_PROPERLY", { TO_LOWER_CASE: i.name.toLowerCase() }), () => openRepairs(p));
     }
     if (how === "cheap") {
       const c = Math.round(i.cost * 0.6);
       if (!spend(c)) return noFunds(p, () => openRepairs(p));
       if (rnd() < 0.7) {
         done();
-        return note("Fixed", "The handyman got it done for less.", () => openRepairs(p));
+        return note(FL_I18N.L("SALON_SURGERY_FIXED"), FL_I18N.L("LANDLORD_THE_HANDYMAN_GOT_IT_DONE"), () => openRepairs(p));
       }
       i.cost = Math.round(i.cost * 1.3);
-      return note("Botched", "The handyman made it worse. It will cost more to fix now.", () => openRepairs(p));
+      return note(FL_I18N.L("CRIME_AND_BOTCHED"), FL_I18N.L("LANDLORD_THE_HANDYMAN_MADE_IT_WORSE"), () => openRepairs(p));
     }
     // diy
     if (rnd() < 0.5) {
       done();
-      return note("You did it", "A weekend, some swearing and a video tutorial. It works.", () => openRepairs(p));
+      return note(FL_I18N.L("LANDLORD_YOU_DID_IT"), FL_I18N.L("LANDLORD_A_WEEKEND_SOME_SWEARING_AND"), () => openRepairs(p));
     }
     const c = Math.round(i.cost * 0.25);
     spend(Math.min(c, bank()));
     i.cost = Math.round(i.cost * 1.15);
-    note("It got worse", "You bought the wrong parts and made a mess. Call someone.", () => openRepairs(p));
+    note(FL_I18N.L("LANDLORD_IT_GOT_WORSE"), FL_I18N.L("LANDLORD_YOU_BOUGHT_THE_WRONG_PARTS"), () => openRepairs(p));
   }
 
   function repairCard(p, i) {
     if (!i) return openRepairs(p);
     pcard(p, {
       title: i.name,
-      lead: i.sev === 3 ? "This one is dangerous. Leaving it can end in a lawsuit." : i.sev === 2 ? "This will keep getting worse until it is fixed." : "Small, but tenants notice.",
+      lead: i.sev === 3 ? FL_I18N.L("LANDLORD_THIS_ONE_IS_DANGEROUS_LEAVING") : i.sev === 2 ? FL_I18N.L("LANDLORD_THIS_WILL_KEEP_GETTING_WORSE") : FL_I18N.L("LANDLORD_SMALL_BUT_TENANTS_NOTICE"),
       rows: [
-        ["Contractor", usdf(i.cost)],
-        ["Cheap handyman", `${usdf(Math.round(i.cost * 0.6))} (70% works)`],
-        ["Do it yourself", "Free (50% works)"],
+        [FL_I18N.L("LANDLORD_CONTRACTOR"), usdf(i.cost)],
+        [FL_I18N.L("LANDLORD_CHEAP_HANDYMAN"), FL_I18N.L("LANDLORD_70_WORKS", { USDF: usdf(Math.round(i.cost * 0.6)) })],
+        [FL_I18N.L("MILEV_GENERAL_DO_IT_YOURSELF"), FL_I18N.L("LANDLORD_FREE_50_WORKS")],
       ],
       choices: [
-        [`Hire a contractor`, () => fixIssue(p, i, "pro")],
-        ["Cheap handyman", () => fixIssue(p, i, "cheap")],
-        ["Do it yourself", () => fixIssue(p, i, "diy")],
-        ["Back", () => openRepairs(p), "gray"],
+        [FL_I18N.L("LANDLORD_HIRE_A_CONTRACTOR"), () => fixIssue(p, i, "pro")],
+        [FL_I18N.L("LANDLORD_CHEAP_HANDYMAN"), () => fixIssue(p, i, "cheap")],
+        [FL_I18N.L("MILEV_GENERAL_DO_IT_YOURSELF"), () => fixIssue(p, i, "diy")],
+        [FL_I18N.L("WAR_AND_BACK"), () => openRepairs(p), "gray"],
       ],
     });
   }
@@ -434,71 +434,71 @@
     if (!t) return openProp(p);
     pcard(p, {
       title: t.name,
-      lead: `A ${esc(t.kind === "shady tenant" ? "self-employed" : t.kind)} living here since age ${t.since}.${t.pet ? " Has a pet." : ""}`,
+      lead: FL_I18N.L("LANDLORD_A_LIVING_HERE_SINCE_AGE", { ESC: esc(t.kind === "shady tenant" ? "self-employed" : t.kind), SINCE: t.since, VALUE: t.pet ? " Has a pet." : "" }),
       rows: [
-        ["Mood", satLabel(t.sat)],
-        ["Rent", `${usdf(rentOf(p))}/mo`],
-        ["Lease", `${t.lease} year${t.lease === 1 ? "" : "s"} left`],
-        ["Pays", credit(t.rely) + " history"],
+        [FL_I18N.L("LANDLORD_MOOD"), satLabel(t.sat)],
+        [FL_I18N.L("SPEND_EVENTS_RENT"), `${usdf(rentOf(p))}/mo`],
+        [FL_I18N.L("LANDLORD_LEASE"), FL_I18N.L("LANDLORD_YEAR_LEFT", { LEASE: t.lease, VALUE: t.lease === 1 ? "" : "s" })],
+        [FL_I18N.L("CARTEL_PAYS"), credit(t.rely) + " history"],
       ],
       choices: [
-        ["Chat with them", () => chat(p)],
-        ["Inspect the property", () => inspect(p)],
-        ["Evict", () => evictCard(p)],
-        ["Cash for keys", () => keysCard(p)],
-        ["Back", () => openProp(p), "gray"],
+        [FL_I18N.L("LANDLORD_CHAT_WITH_THEM"), () => chat(p)],
+        [FL_I18N.L("LANDLORD_INSPECT_THE_PROPERTY"), () => inspect(p)],
+        [FL_I18N.L("LANDLORD_EVICT"), () => evictCard(p)],
+        [FL_I18N.L("LANDLORD_CASH_FOR_KEYS"), () => keysCard(p)],
+        [FL_I18N.L("WAR_AND_BACK"), () => openProp(p), "gray"],
       ],
     });
   }
 
   const CHATS = [
-    "They show you the plants they put on the balcony.",
-    "They ask if the neighbors' dog is going to keep barking all night.",
-    "They tell you about their new job and thank you for being fair.",
-    "They mention the kitchen faucet drips a little, nothing urgent.",
-    "They talk about the neighborhood. You learn where the good tacos are.",
-    "They complain about parking, then laugh about it.",
-    "They invite you for coffee. It is the best coffee you have had this month.",
+    FL_I18N.L("LANDLORD_THEY_SHOW_YOU_THE_PLANTS"),
+    FL_I18N.L("LANDLORD_THEY_ASK_IF_THE_NEIGHBORS"),
+    FL_I18N.L("LANDLORD_THEY_TELL_YOU_ABOUT_THEIR"),
+    FL_I18N.L("LANDLORD_THEY_MENTION_THE_KITCHEN_FAUCET"),
+    FL_I18N.L("LANDLORD_THEY_TALK_ABOUT_THE_NEIGHBORHOOD"),
+    FL_I18N.L("LANDLORD_THEY_COMPLAIN_ABOUT_PARKING_THEN"),
+    FL_I18N.L("LANDLORD_THEY_INVITE_YOU_FOR_COFFEE"),
   ];
   function chat(p) {
     const t = LL(p).tenant;
     if (!t) return openProp(p);
-    if (t.chat === state.age) return note("Already talked", "You already caught up with them this year.", () => tenantCard(p));
+    if (t.chat === state.age) return note(FL_I18N.L("LANDLORD_ALREADY_TALKED"), FL_I18N.L("LANDLORD_YOU_ALREADY_CAUGHT_UP_WITH"), () => tenantCard(p));
     t.chat = state.age;
     t.sat = cl(t.sat + ri(4, 9));
     t.rely = cl(t.rely + 2);
     if (rnd() < 0.25) {
       const i = newIssue(p, false);
       i.cost = Math.round(i.cost * 0.4);
-      i.name = "Small " + i.name.toLowerCase();
+      i.name = FL_I18N.L("LANDLORD_SMALL") + i.name.toLowerCase();
       i.sev = 1;
       LL(p).issues.push(i);
-      return note("Heads up", `${t.name} mentions a ${i.name.toLowerCase()}. It is on your repair list now.`, () => tenantCard(p));
+      return note(FL_I18N.L("LANDLORD_HEADS_UP"), FL_I18N.L("LANDLORD_MENTIONS_A_IT_IS_ON", { NAME: t.name, TO_LOWER_CASE: i.name.toLowerCase() }), () => tenantCard(p));
     }
     mood(2);
-    note("Good chat", pick(CHATS), () => tenantCard(p));
+    note(FL_I18N.L("LIFE_AND_GOOD_CHAT"), pick(CHATS), () => tenantCard(p));
   }
 
   function inspect(p) {
     const L = LL(p);
     const t = L.tenant;
-    if (L.inspected === state.age) return note("Already inspected", "You checked this year already.", () => (t ? tenantCard(p) : openProp(p)));
+    if (L.inspected === state.age) return note(FL_I18N.L("LANDLORD_ALREADY_INSPECTED"), FL_I18N.L("LANDLORD_YOU_CHECKED_THIS_YEAR_ALREADY"), () => (t ? tenantCard(p) : openProp(p)));
     L.inspected = state.age;
     const found = L.issues.filter((i) => i.hidden);
     found.forEach((i) => (i.hidden = false));
-    let msg = found.length ? `You found: ${found.map((i) => i.name.toLowerCase()).join(", ")}. They are on your repair list now.` : "Everything looks fine.";
+    let msg = found.length ? FL_I18N.L("LANDLORD_YOU_FOUND_THEY_ARE_ON", { JOIN: found.map((i) => i.name.toLowerCase()).join(", ") }) : FL_I18N.L("LANDLORD_EVERYTHING_LOOKS_FINE");
     if (t) {
       t.sat = cl(t.sat - 3);
       if (t.pet === false && rnd() < 0.12 && t.rely < 70) {
         t.pet = true;
-        msg += " There is a cat living here that was not in the lease.";
+        msg += FL_I18N.L("LANDLORD_THERE_IS_A_CAT_LIVING");
       }
       if (t.tidy < 38 && rnd() < 0.5) {
-        msg += " It is messy, and you can smell it.";
+        msg += FL_I18N.L("LANDLORD_IT_IS_MESSY_AND_YOU");
         t.sat = cl(t.sat - 2);
       }
     }
-    note("Inspection", msg, () => (t ? tenantCard(p) : openProp(p)));
+    note(FL_I18N.L("LANDLORD_INSPECTION"), msg, () => (t ? tenantCard(p) : openProp(p)));
   }
 
   function evictCard(p) {
@@ -507,29 +507,29 @@
     if (!t) return openProp(p);
     const fee = r50(rentOf(p) * 2.2 + 500);
     pcard(p, {
-      title: "Evict " + t.name,
-      lead: "Lawyers, a court date and a lot of paperwork. It is not guaranteed.",
+      title: FL_I18N.L("LANDLORD_EVICT_2") + t.name,
+      lead: FL_I18N.L("LANDLORD_LAWYERS_A_COURT_DATE_AND"),
       rows: [
-        ["Legal fees", usdf(fee)],
-        ["Bank", usdf(bank())],
+        [FL_I18N.L("LANDLORD_LEGAL_FEES"), usdf(fee)],
+        [FL_I18N.L("JOBS_BANK"), usdf(bank())],
       ],
       choices: [
         [
-          "File the eviction",
+          FL_I18N.L("LANDLORD_FILE_THE_EVICTION"),
           () => {
             if (!spend(fee)) return noFunds(p, () => tenantCard(p));
             if (rnd() < (t.rely < 40 ? 0.9 : 0.78)) {
               L.tenant = null;
               L.lost += ri(1, 2);
-              logLine(`I evicted ${t.name} from my ${p.name.toLowerCase()}.`);
-              note("Evicted", "The court sided with you. They are gone by the end of the month.", () => openProp(p));
+              logLine(FL_I18N.L("LANDLORD_I_EVICTED_FROM_MY", { NAME: t.name, TO_LOWER_CASE: p.name.toLowerCase() }));
+              note(FL_I18N.L("LANDLORD_EVICTED"), FL_I18N.L("LANDLORD_THE_COURT_SIDED_WITH_YOU"), () => openProp(p));
             } else {
               t.sat = cl(t.sat - 25);
-              note("Case lost", "The judge sided with the tenant. You pay the fees and they stay.", () => tenantCard(p));
+              note(FL_I18N.L("LANDLORD_CASE_LOST"), FL_I18N.L("LANDLORD_THE_JUDGE_SIDED_WITH_THE"), () => tenantCard(p));
             }
           },
         ],
-        ["Never mind", () => tenantCard(p), "gray"],
+        [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => tenantCard(p), "gray"],
       ],
     });
   }
@@ -540,21 +540,21 @@
     if (!t) return openProp(p);
     const c = r50(rentOf(p) * 2);
     pcard(p, {
-      title: "Cash for keys",
-      lead: "Pay them to leave quietly. No court, no drama.",
-      rows: [["Offer", usdf(c)]],
+      title: FL_I18N.L("LANDLORD_CASH_FOR_KEYS"),
+      lead: FL_I18N.L("LANDLORD_PAY_THEM_TO_LEAVE_QUIETLY"),
+      rows: [[FL_I18N.L("WAR_AND_OFFER"), usdf(c)]],
       choices: [
         [
-          "Make the offer",
+          FL_I18N.L("DRUGS_MAKE_THE_OFFER"),
           () => {
             if (!spend(c)) return noFunds(p, () => tenantCard(p));
             L.tenant = null;
             L.lost += 1;
-            logLine(`I paid ${t.name} to move out of my ${p.name.toLowerCase()}.`);
-            note("Keys returned", "They take the money and are out in a week.", () => openProp(p));
+            logLine(FL_I18N.L("LANDLORD_I_PAID_TO_MOVE_OUT", { NAME: t.name, TO_LOWER_CASE: p.name.toLowerCase() }));
+            note(FL_I18N.L("LANDLORD_KEYS_RETURNED"), FL_I18N.L("LANDLORD_THEY_TAKE_THE_MONEY_AND"), () => openProp(p));
           },
         ],
-        ["Never mind", () => tenantCard(p), "gray"],
+        [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => tenantCard(p), "gray"],
       ],
     });
   }
@@ -569,7 +569,7 @@
     const next = () => {
       if (k >= list.length) {
         L.vacYears++;
-        logLine(`I could not find a tenant for my ${p.name.toLowerCase()} this year.`);
+        logLine(FL_I18N.L("LANDLORD_I_COULD_NOT_FIND_A", { TO_LOWER_CASE: p.name.toLowerCase() }));
         return done(false);
       }
       show(list[k++]);
@@ -578,18 +578,18 @@
       let checked = L.mgr;
       const draw = () =>
         pcard(p, {
-          title: "Applicant",
+          title: FL_I18N.L("LANDLORD_APPLICANT"),
           lead: `${esc(t.name)}, ${esc(t.kind === "shady tenant" ? "self-employed" : t.kind)}. "${esc(t.claim)}."`,
           rows: [
-            ["Monthly income", usdf(t.income)],
-            ["Rent", `${usdf(rentOf(p))}/mo`],
-            ["Credit", checked ? credit(t.rely) : "Not checked"],
+            [FL_I18N.L("LANDLORD_MONTHLY_INCOME"), usdf(t.income)],
+            [FL_I18N.L("SPEND_EVENTS_RENT"), `${usdf(rentOf(p))}/mo`],
+            [FL_I18N.L("LANDLORD_CREDIT"), checked ? credit(t.rely) : FL_I18N.L("LANDLORD_NOT_CHECKED")],
           ],
           choices: [
-            ["Accept", () => accept(t)],
-            ...(checked ? [] : [["Background check ($60)", () => (spend(60) ? ((checked = true), draw()) : noFunds(p, draw))]]),
-            ["Reject", next, "gray"],
-            ["Reject all", () => {
+            [FL_I18N.L("MILEV_RANGERS_ACCEPT"), () => accept(t)],
+            ...(checked ? [] : [[FL_I18N.L("LANDLORD_BACKGROUND_CHECK_60"), () => (spend(60) ? ((checked = true), draw()) : noFunds(p, draw))]]),
+            [FL_I18N.L("LIFE_AND_REJECT"), next, "gray"],
+            [FL_I18N.L("LANDLORD_REJECT_ALL"), () => {
               L.vacYears++;
               done(false);
             }, "gray"],
@@ -607,8 +607,8 @@
       earn(pay);
       L.earned += pay;
       G().total += pay;
-      logLine(`${t.name} moved into my ${p.name.toLowerCase()}. Rent ${usdf(rentOf(p))}/mo.`);
-      note("New tenant", `${t.name} signs a ${t.lease}-year lease. Rent this year: ${usdf(pay)}${gap ? ` (${gap} month${gap > 1 ? "s" : ""} empty first)` : ""}.`, () => done(true));
+      logLine(FL_I18N.L("LANDLORD_MOVED_INTO_MY_RENT_MO", { NAME: t.name, TO_LOWER_CASE: p.name.toLowerCase(), USDF: usdf(rentOf(p)) }));
+      note(FL_I18N.L("LANDLORD_NEW_TENANT"), FL_I18N.L("LANDLORD_SIGNS_A_YEAR_LEASE_RENT", { NAME: t.name, LEASE: t.lease, USDF: usdf(pay), VALUE: gap ? ` (${gap} month${gap > 1 ? "s" : ""} empty first)` : "" }), () => done(true));
     };
     next();
   }
@@ -623,14 +623,14 @@
       run: (p, t) => {
         const r = rentOf(p);
         pcard(p, {
-          title: "Rent is late",
-          lead: `${esc(t.name)} says they lost their hours at work and cannot pay this month.`,
-          rows: [["Rent", `${usdf(r)}/mo`]],
+          title: FL_I18N.L("LANDLORD_RENT_IS_LATE"),
+          lead: FL_I18N.L("LANDLORD_SAYS_THEY_LOST_THEIR_HOURS", { ESC: esc(t.name) }),
+          rows: [[FL_I18N.L("SPEND_EVENTS_RENT"), `${usdf(r)}/mo`]],
           choices: [
-            ["Give a grace period", () => (t.sat = cl(t.sat + 6), t.rely = cl(t.rely + 3), rnd() < 0.6 ? note("They paid", "They catch up the next month and thank you.") : (rentLoss(p, 1), note("No luck", "They could not make it up. You lose a month.")))],
-            ["Payment plan", () => (rentLoss(p, 0.5), t.sat = cl(t.sat + 2), note("Agreed", "You lose half a month, but they stay."))],
-            ["Threaten them", () => (t.sat = cl(t.sat - 10), rnd() < 0.7 ? note("They pay", "They scrape it together and glare at you from then on.") : (rentLoss(p, 1), note("Nothing", "They have nothing to give. You lose a month.")))],
-            ["Start an eviction", () => evictCard(p), "gray"],
+            [FL_I18N.L("LANDLORD_GIVE_A_GRACE_PERIOD"), () => (t.sat = cl(t.sat + 6), t.rely = cl(t.rely + 3), rnd() < 0.6 ? note(FL_I18N.L("LANDLORD_THEY_PAID"), FL_I18N.L("LANDLORD_THEY_CATCH_UP_THE_NEXT")) : (rentLoss(p, 1), note(FL_I18N.L("RELATIONSHIPS_AND_NO_LUCK"), FL_I18N.L("LANDLORD_THEY_COULD_NOT_MAKE_IT"))))],
+            [FL_I18N.L("LANDLORD_PAYMENT_PLAN"), () => (rentLoss(p, 0.5), t.sat = cl(t.sat + 2), note(FL_I18N.L("LANDLORD_AGREED"), FL_I18N.L("LANDLORD_YOU_LOSE_HALF_A_MONTH")))],
+            [FL_I18N.L("DRUGS_THREATEN_THEM"), () => (t.sat = cl(t.sat - 10), rnd() < 0.7 ? note(FL_I18N.L("LANDLORD_THEY_PAY"), FL_I18N.L("LANDLORD_THEY_SCRAPE_IT_TOGETHER_AND")) : (rentLoss(p, 1), note(FL_I18N.L("ACCOUNT_MARKET_NOTHING"), FL_I18N.L("LANDLORD_THEY_HAVE_NOTHING_TO_GIVE"))))],
+            [FL_I18N.L("LANDLORD_START_AN_EVICTION"), () => evictCard(p), "gray"],
           ],
         });
       },
@@ -641,13 +641,13 @@
       run: (p, t) => {
         const c = dmg(p, r50(1500 * scale(p)));
         pcard(p, {
-          title: "Wild party",
-          lead: "Neighbors send photos. The tenant had a party and the living room paid for it.",
-          rows: [["Repair cost", usdf(c)]],
+          title: FL_I18N.L("LANDLORD_WILD_PARTY"),
+          lead: FL_I18N.L("LANDLORD_NEIGHBORS_SEND_PHOTOS_THE_TENANT"),
+          rows: [[FL_I18N.L("LANDLORD_REPAIR_COST"), usdf(c)]],
           choices: [
-            ["Bill the tenant", () => (t.sat = cl(t.sat - 12), rnd() < 0.55 ? (earn(c * 0.6), note("They pay up", `They hand over ${usdf(c * 0.6)} toward the damage.`)) : note("They refuse", "They say it was already like that."))],
-            ["Pay and move on", () => (spend(Math.min(c, bank())), p.cond = cl(p.cond - 3), t.sat = cl(t.sat + 3), note("Fixed", "You swallow it and fix the walls."))],
-            ["Warn them", () => (t.sat = cl(t.sat - 4), p.cond = cl(p.cond - 4), note("Warned", "They promise it will not happen again."))],
+            [FL_I18N.L("LANDLORD_BILL_THE_TENANT"), () => (t.sat = cl(t.sat - 12), rnd() < 0.55 ? (earn(c * 0.6), note(FL_I18N.L("LANDLORD_THEY_PAY_UP"), FL_I18N.L("LANDLORD_THEY_HAND_OVER_TOWARD_THE", { USDF: usdf(c * 0.6) }))) : note(FL_I18N.L("LANDLORD_THEY_REFUSE"), FL_I18N.L("LANDLORD_THEY_SAY_IT_WAS_ALREADY")))],
+            [FL_I18N.L("LANDLORD_PAY_AND_MOVE_ON"), () => (spend(Math.min(c, bank())), p.cond = cl(p.cond - 3), t.sat = cl(t.sat + 3), note(FL_I18N.L("SALON_SURGERY_FIXED"), FL_I18N.L("LANDLORD_YOU_SWALLOW_IT_AND_FIX")))],
+            [FL_I18N.L("LANDLORD_WARN_THEM"), () => (t.sat = cl(t.sat - 4), p.cond = cl(p.cond - 4), note(FL_I18N.L("MAFIA_WARNED"), FL_I18N.L("LANDLORD_THEY_PROMISE_IT_WILL_NOT")))],
           ],
         });
       },
@@ -657,12 +657,12 @@
       w: (p, t) => (t.tidy < 55 || t.kind === "college student" || t.kind === "group of roommates" ? 1.3 : 0.5),
       run: (p, t) =>
         pcard(p, {
-          title: "Noise complaints",
-          lead: "The neighbors say loud music keeps them awake. They are threatening to call the city.",
+          title: FL_I18N.L("LANDLORD_NOISE_COMPLAINTS"),
+          lead: FL_I18N.L("LANDLORD_THE_NEIGHBORS_SAY_LOUD_MUSIC"),
           choices: [
-            ["Warn the tenant", () => (t.sat = cl(t.sat - 5), note("Quiet for a while", "It is quiet for a few weeks."))],
-            ["Ignore it", () => (rnd() < 0.5 ? (spend(Math.min(bank(), r50(500 * scale(p)))), note("City fine", "The city fines you for repeated complaints.")) : note("It blows over", "Nothing happens."))],
-            ["Threaten a fine", () => (t.sat = cl(t.sat - 10), t.rely = cl(t.rely + 2), note("Message received", "The tenant quiets down, annoyed."))],
+            [FL_I18N.L("LANDLORD_WARN_THE_TENANT"), () => (t.sat = cl(t.sat - 5), note(FL_I18N.L("LANDLORD_QUIET_FOR_A_WHILE"), FL_I18N.L("LANDLORD_IT_IS_QUIET_FOR_A")))],
+            [FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), () => (rnd() < 0.5 ? (spend(Math.min(bank(), r50(500 * scale(p)))), note(FL_I18N.L("LANDLORD_CITY_FINE"), FL_I18N.L("LANDLORD_THE_CITY_FINES_YOU_FOR"))) : note(FL_I18N.L("LANDLORD_IT_BLOWS_OVER"), FL_I18N.L("MILEV_RANGERS_NOTHING_HAPPENS")))],
+            [FL_I18N.L("LANDLORD_THREATEN_A_FINE"), () => (t.sat = cl(t.sat - 10), t.rely = cl(t.rely + 2), note(FL_I18N.L("LANDLORD_MESSAGE_RECEIVED"), FL_I18N.L("LANDLORD_THE_TENANT_QUIETS_DOWN_ANNOYED")))],
           ],
         }),
     },
@@ -671,12 +671,12 @@
       w: (p, t) => (t.pet ? 0 : 1),
       run: (p, t) =>
         pcard(p, {
-          title: "Can I get a pet?",
-          lead: `${esc(t.name)} wants to adopt a dog.`,
-          rows: [["Pet fee", "$40/mo"]],
+          title: FL_I18N.L("LANDLORD_CAN_I_GET_A_PET"),
+          lead: FL_I18N.L("LANDLORD_WANTS_TO_ADOPT_A_DOG", { ESC: esc(t.name) }),
+          rows: [[FL_I18N.L("RENTALS_PET_FEE"), "$40/mo"]],
           choices: [
-            ["Allow it (+$40/mo)", () => (t.pet = true, LL(p).rent = rentOf(p) + 40, t.sat = cl(t.sat + 8), rnd() < 0.25 && (p.cond = cl(p.cond - 3)), note("Approved", "The dog is a good boy. The carpet is not so lucky."))],
-            ["Say no", () => (t.sat = cl(t.sat - 6), note("Denied", "They are not happy but accept it."))],
+            [FL_I18N.L("LANDLORD_ALLOW_IT_40_MO"), () => (t.pet = true, LL(p).rent = rentOf(p) + 40, t.sat = cl(t.sat + 8), rnd() < 0.25 && (p.cond = cl(p.cond - 3)), note(FL_I18N.L("LANDLORD_APPROVED"), FL_I18N.L("LANDLORD_THE_DOG_IS_A_GOOD")))],
+            [FL_I18N.L("KID_EVENTS_SAY_NO_2"), () => (t.sat = cl(t.sat - 6), note(FL_I18N.L("RELATIONSHIPS_AND_DENIED"), FL_I18N.L("LANDLORD_THEY_ARE_NOT_HAPPY_BUT")))],
           ],
         }),
     },
@@ -686,13 +686,13 @@
       run: (p, t) => {
         const c = r50(1800 * scale(p));
         pcard(p, {
-          title: "Request: repaint",
-          lead: `${esc(t.name)} asks to repaint and replace the old kitchen fixtures. It would make the place nicer.`,
-          rows: [["Cost", usdf(c)]],
+          title: FL_I18N.L("LANDLORD_REQUEST_REPAINT"),
+          lead: FL_I18N.L("LANDLORD_ASKS_TO_REPAINT_AND_REPLACE", { ESC: esc(t.name) }),
+          rows: [[FL_I18N.L("JOBS_AND_COST"), usdf(c)]],
           choices: [
-            ["Pay for it", () => (spend(c) ? (p.cond = cl(p.cond + 6), t.sat = cl(t.sat + 10), note("Nice", "The place looks better.")) : noFunds(p))],
-            ["Let them do it", () => (t.sat = cl(t.sat + 5), rnd() < 0.4 ? (p.cond = cl(p.cond - 2), note("Questionable", "The color is... a choice.")) : (p.cond = cl(p.cond + 2), note("Not bad", "They did a decent job for free.")))],
-            ["Refuse", () => (t.sat = cl(t.sat - 5), note("Refused", "They shrug."))],
+            [FL_I18N.L("LANDLORD_PAY_FOR_IT"), () => (spend(c) ? (p.cond = cl(p.cond + 6), t.sat = cl(t.sat + 10), note(FL_I18N.L("FIRST_DATE_NICE"), FL_I18N.L("LANDLORD_THE_PLACE_LOOKS_BETTER"))) : noFunds(p))],
+            [FL_I18N.L("LANDLORD_LET_THEM_DO_IT"), () => (t.sat = cl(t.sat + 5), rnd() < 0.4 ? (p.cond = cl(p.cond - 2), note(FL_I18N.L("LANDLORD_QUESTIONABLE"), FL_I18N.L("LANDLORD_THE_COLOR_IS_A_CHOICE"))) : (p.cond = cl(p.cond + 2), note(FL_I18N.L("ACCOUNT_MARKET_NOT_BAD"), FL_I18N.L("LANDLORD_THEY_DID_A_DECENT_JOB"))))],
+            [FL_I18N.L("MILEV_GENERAL_REFUSE"), () => (t.sat = cl(t.sat - 5), note(FL_I18N.L("ACCOUNT_SECURITY_REFUSED"), FL_I18N.L("LANDLORD_THEY_SHRUG")))],
           ],
         });
       },
@@ -702,12 +702,12 @@
       w: (p, t) => (t.lease > 1 ? 0.8 : 0.3),
       run: (p, t) =>
         pcard(p, {
-          title: "Job transfer",
-          lead: `${esc(t.name)} got a job in another city and wants out of the lease early.`,
+          title: FL_I18N.L("LANDLORD_JOB_TRANSFER"),
+          lead: FL_I18N.L("LANDLORD_GOT_A_JOB_IN_ANOTHER", { ESC: esc(t.name) }),
           choices: [
-            ["Let them go", () => (LL(p).tenant = null, rentLoss(p, ri(1, 3)), logLine(`${t.name} moved out of my ${p.name.toLowerCase()} early.`), note("Gone", "They leave the place clean and the keys on the counter."))],
-            ["Charge a break fee", () => (earn(rentOf(p) * 2), LL(p).tenant = null, rentLoss(p, ri(1, 3)), note("Fee paid", `They pay ${usdf(rentOf(p) * 2)} and leave.`))],
-            ["Hold them to the lease", () => (t.sat = cl(t.sat - 25), note("Stuck", "They stay, unhappy."))],
+            [FL_I18N.L("CARTEL_LET_THEM_GO"), () => (LL(p).tenant = null, rentLoss(p, ri(1, 3)), logLine(FL_I18N.L("LANDLORD_MOVED_OUT_OF_MY_EARLY", { NAME: t.name, TO_LOWER_CASE: p.name.toLowerCase() })), note(FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), FL_I18N.L("LANDLORD_THEY_LEAVE_THE_PLACE_CLEAN")))],
+            [FL_I18N.L("LANDLORD_CHARGE_A_BREAK_FEE"), () => (earn(rentOf(p) * 2), LL(p).tenant = null, rentLoss(p, ri(1, 3)), note(FL_I18N.L("LANDLORD_FEE_PAID"), FL_I18N.L("LANDLORD_THEY_PAY_AND_LEAVE", { USDF: usdf(rentOf(p) * 2) })))],
+            [FL_I18N.L("LANDLORD_HOLD_THEM_TO_THE_LEASE"), () => (t.sat = cl(t.sat - 25), note(FL_I18N.L("LANDLORD_STUCK"), FL_I18N.L("LANDLORD_THEY_STAY_UNHAPPY")))],
           ],
         }),
     },
@@ -717,12 +717,12 @@
       run: (p, t) => {
         const r = rentOf(p);
         pcard(p, {
-          title: "Pay the year up front?",
-          lead: `${esc(t.name)} got a bonus. They offer next year's rent in one payment if you take 5% off.`,
-          rows: [["Lump sum", usdf(r * 12 * 0.95)]],
+          title: FL_I18N.L("LANDLORD_PAY_THE_YEAR_UP_FRONT"),
+          lead: FL_I18N.L("LANDLORD_GOT_A_BONUS_THEY_OFFER", { ESC: esc(t.name) }),
+          rows: [[FL_I18N.L("LANDLORD_LUMP_SUM"), usdf(r * 12 * 0.95)]],
           choices: [
-            ["Accept", () => (earn(r * 12 * 0.95), LL(p).prepaid = state.age, G().total += r * 12 * 0.95, t.sat = cl(t.sat + 5), note("Cash in hand", `You get ${usdf(r * 12 * 0.95)} now.`))],
-            ["No thanks", () => note("Fine", "They shrug and keep paying monthly.")],
+            [FL_I18N.L("MILEV_RANGERS_ACCEPT"), () => (earn(r * 12 * 0.95), LL(p).prepaid = state.age, G().total += r * 12 * 0.95, t.sat = cl(t.sat + 5), note(FL_I18N.L("LANDLORD_CASH_IN_HAND"), FL_I18N.L("LANDLORD_YOU_GET_NOW", { USDF: usdf(r * 12 * 0.95) })))],
+            [FL_I18N.L("KID_EVENTS_NO_THANKS"), () => note(FL_I18N.L("ERA_ACTIVITIES_FINE"), FL_I18N.L("LANDLORD_THEY_SHRUG_AND_KEEP_PAYING"))],
           ],
         });
       },
@@ -734,11 +734,11 @@
         const c = dmg(p, r50(2500 * scale(p)));
         pcard(p, {
           title: "Break-in",
-          lead: "The back door was forced. Things are missing and the lock is wrecked.",
-          rows: [["Cost", usdf(c)]],
+          lead: FL_I18N.L("LANDLORD_THE_BACK_DOOR_WAS_FORCED"),
+          rows: [[FL_I18N.L("JOBS_AND_COST"), usdf(c)]],
           choices: [
-            ["Fix and replace everything", () => (spend(Math.min(c, bank())), t && (t.sat = cl(t.sat - 5)), p.cond = cl(p.cond - 2), note("Fixed", "New locks, new door. The tenant feels uneasy."))],
-            ["Cheap lock", () => (spend(Math.min(bank(), Math.round(c * 0.3))), t && (t.sat = cl(t.sat - 12)), note("Barely fixed", "It will do. The tenant is not impressed."))],
+            [FL_I18N.L("LANDLORD_FIX_AND_REPLACE_EVERYTHING"), () => (spend(Math.min(c, bank())), t && (t.sat = cl(t.sat - 5)), p.cond = cl(p.cond - 2), note(FL_I18N.L("SALON_SURGERY_FIXED"), FL_I18N.L("LANDLORD_NEW_LOCKS_NEW_DOOR_THE")))],
+            [FL_I18N.L("LANDLORD_CHEAP_LOCK"), () => (spend(Math.min(bank(), Math.round(c * 0.3))), t && (t.sat = cl(t.sat - 12)), note(FL_I18N.L("LANDLORD_BARELY_FIXED"), FL_I18N.L("LANDLORD_IT_WILL_DO_THE_TENANT")))],
           ],
         });
       },
@@ -749,12 +749,12 @@
       run: (p, t) => {
         const c = dmg(p, r50(4000 * scale(p)));
         pcard(p, {
-          title: "Burst pipe",
-          lead: "A pipe burst overnight. Water is everywhere, floors and walls included.",
-          rows: [["Cost", usdf(c)]],
+          title: FL_I18N.L("LANDLORD_BURST_PIPE"),
+          lead: FL_I18N.L("LANDLORD_A_PIPE_BURST_OVERNIGHT_WATER"),
+          rows: [[FL_I18N.L("JOBS_AND_COST"), usdf(c)]],
           choices: [
-            ["Emergency repair", () => (spend(Math.min(c, bank())), p.cond = cl(p.cond - 6), t && (t.sat = cl(t.sat - 4)), note("Handled", "A plumber fixes it fast. Everything is drying out."))],
-            ["Wait for the plumber", () => (spend(Math.min(bank(), Math.round(c * 0.6))), p.cond = cl(p.cond - 14), t && (t.sat = cl(t.sat - 14)), LL(p).issues.push({ name: "Mold in the bathroom", cost: r50(2200 * scale(p)), sev: 3, age: 0 }), note("Worse", "It gets worse before it gets fixed, and mold starts to grow."))],
+            [FL_I18N.L("LANDLORD_EMERGENCY_REPAIR"), () => (spend(Math.min(c, bank())), p.cond = cl(p.cond - 6), t && (t.sat = cl(t.sat - 4)), note(FL_I18N.L("LANDLORD_HANDLED"), FL_I18N.L("LANDLORD_A_PLUMBER_FIXES_IT_FAST")))],
+            [FL_I18N.L("LANDLORD_WAIT_FOR_THE_PLUMBER"), () => (spend(Math.min(bank(), Math.round(c * 0.6))), p.cond = cl(p.cond - 14), t && (t.sat = cl(t.sat - 14)), LL(p).issues.push({ name: FL_I18N.L("LANDLORD_MOLD_IN_THE_BATHROOM"), cost: r50(2200 * scale(p)), sev: 3, age: 0 }), note(FL_I18N.L("LANDLORD_WORSE"), FL_I18N.L("LANDLORD_IT_GETS_WORSE_BEFORE_IT")))],
           ],
         });
       },
@@ -765,18 +765,18 @@
       run: (p, t) => {
         const c = dmg(p, r50(18000 * scale(p)));
         pcard(p, {
-          title: "Fire!",
-          lead: "A kitchen fire. Nobody is hurt, but the damage is serious.",
-          rows: [["Damage", usdf(c)]],
+          title: FL_I18N.L("BUSINESSES_AND_FIRE"),
+          lead: FL_I18N.L("LANDLORD_A_KITCHEN_FIRE_NOBODY_IS"),
+          rows: [[FL_I18N.L("ERA_ACTIVITIES_DAMAGE"), usdf(c)]],
           choices: [
-            ["Rebuild", () => {
-              if (!spend(c)) return note("Not enough money", "You cannot cover the repair. It stays damaged.", () => (p.cond = cl(p.cond - 30)));
+            [FL_I18N.L("LANDLORD_REBUILD"), () => {
+              if (!spend(c)) return note(FL_I18N.L("MY_JOB_NOT_ENOUGH_MONEY"), FL_I18N.L("LANDLORD_YOU_CANNOT_COVER_THE_REPAIR"), () => (p.cond = cl(p.cond - 30)));
               p.cond = cl(p.cond - 10);
               if (t && LL(p).tenant) {
                 LL(p).tenant = null;
                 rentLoss(p, ri(3, 6));
               }
-              note("Rebuilt", LL(p).ins ? "Insurance picked up most of it. The tenant moved out." : "It costs you dearly. The tenant moved out.");
+              note(FL_I18N.L("BUSINESSES_AND_REBUILT"), LL(p).ins ? FL_I18N.L("LANDLORD_INSURANCE_PICKED_UP_MOST_OF") : FL_I18N.L("LANDLORD_IT_COSTS_YOU_DEARLY_THE"));
             }],
           ],
         });
@@ -787,12 +787,12 @@
       w: (p, t) => (t.shady ? 3 : t.rely < 35 ? 0.5 : 0),
       run: (p, t) =>
         pcard(p, {
-          title: "Something is off",
-          lead: "Weird smells, visitors at night, blacked-out windows. Your tenant is running something illegal in there.",
+          title: FL_I18N.L("LANDLORD_SOMETHING_IS_OFF"),
+          lead: FL_I18N.L("LANDLORD_WEIRD_SMELLS_VISITORS_AT_NIGHT"),
           choices: [
-            ["Call the police", () => (LL(p).tenant = null, p.cond = cl(p.cond - 8), heat(-3), rentLoss(p, 2), logLine(`I reported my tenant at my ${p.name.toLowerCase()}.`), note("Raid", "The police shut it down. The place smells like a chemistry lab."))],
-            ["Look the other way", () => (earn(rentOf(p) * 3), heat(8), rnd() < 0.3 ? (note("Raided", "A raid hits the house, and the police ask questions about you."), typeof arrest === "function" && rnd() < 0.4 && arrest("renting to a criminal operation", [1, 2])) : note("Bonus", `They slide you ${usdf(rentOf(p) * 3)} extra to keep quiet.`))],
-            ["Evict them", () => evictCard(p), "gray"],
+            [FL_I18N.L("WORK_EVENTS_CALL_THE_POLICE"), () => (LL(p).tenant = null, p.cond = cl(p.cond - 8), heat(-3), rentLoss(p, 2), logLine(FL_I18N.L("LANDLORD_I_REPORTED_MY_TENANT_AT", { TO_LOWER_CASE: p.name.toLowerCase() })), note(FL_I18N.L("CARTEL_RAID"), FL_I18N.L("LANDLORD_THE_POLICE_SHUT_IT_DOWN")))],
+            [FL_I18N.L("LANDLORD_LOOK_THE_OTHER_WAY"), () => (earn(rentOf(p) * 3), heat(8), rnd() < 0.3 ? (note(FL_I18N.L("CARTEL_RAIDED"), FL_I18N.L("LANDLORD_A_RAID_HITS_THE_HOUSE")), typeof arrest === "function" && rnd() < 0.4 && arrest(FL_I18N.L("LANDLORD_RENTING_TO_A_CRIMINAL_OPERATION"), [1, 2])) : note(FL_I18N.L("BUSINESSES_AND_BONUS"), FL_I18N.L("LANDLORD_THEY_SLIDE_YOU_EXTRA_TO", { USDF: usdf(rentOf(p) * 3) })))],
+            [FL_I18N.L("LANDLORD_EVICT_THEM"), () => evictCard(p), "gray"],
           ],
         }),
     },
@@ -802,13 +802,13 @@
       run: (p, t) => {
         const c = r50(3000 * scale(p));
         pcard(p, {
-          title: "Neighbor dispute",
-          lead: `A neighbor says ${esc(t.name)} damaged their fence and wants money. They are threatening to sue you as the owner.`,
-          rows: [["Settlement", usdf(c)]],
+          title: FL_I18N.L("LANDLORD_NEIGHBOR_DISPUTE"),
+          lead: FL_I18N.L("LANDLORD_A_NEIGHBOR_SAYS_DAMAGED_THEIR", { ESC: esc(t.name) }),
+          rows: [[FL_I18N.L("LANDLORD_SETTLEMENT"), usdf(c)]],
           choices: [
-            ["Settle", () => (spend(Math.min(c, bank())), note("Settled", "It ends with a handshake."))],
-            ["Fight it", () => (rnd() < 0.5 ? note("You win", "The judge dismisses it.") : (spend(Math.min(bank(), c + 2000)), note("You lose", "You pay the neighbor and the legal fees.")))],
-            ["Make the tenant pay", () => (t.sat = cl(t.sat - 12), rnd() < 0.5 ? (note("They pay", "The tenant covers it, furious.")) : (spend(Math.min(bank(), c)), note("They refuse", "You end up paying anyway.")))],
+            [FL_I18N.L("LANDLORD_SETTLE"), () => (spend(Math.min(c, bank())), note(FL_I18N.L("SERIAL_KILLER_SETTLED"), FL_I18N.L("LANDLORD_IT_ENDS_WITH_A_HANDSHAKE")))],
+            [FL_I18N.L("MILEV_PARARESCUE_FIGHT_IT"), () => (rnd() < 0.5 ? note(FL_I18N.L("CRIME_EXTRA_YOU_WIN"), FL_I18N.L("LANDLORD_THE_JUDGE_DISMISSES_IT")) : (spend(Math.min(bank(), c + 2000)), note(FL_I18N.L("CRIME_EXTRA_YOU_LOSE"), FL_I18N.L("LANDLORD_YOU_PAY_THE_NEIGHBOR_AND"))))],
+            [FL_I18N.L("LANDLORD_MAKE_THE_TENANT_PAY"), () => (t.sat = cl(t.sat - 12), rnd() < 0.5 ? (note(FL_I18N.L("LANDLORD_THEY_PAY"), FL_I18N.L("LANDLORD_THE_TENANT_COVERS_IT_FURIOUS"))) : (spend(Math.min(bank(), c)), note(FL_I18N.L("LANDLORD_THEY_REFUSE"), FL_I18N.L("LANDLORD_YOU_END_UP_PAYING_ANYWAY"))))],
           ],
         });
       },
@@ -819,12 +819,12 @@
       run: (p, t) => {
         const c = r50(1200 * scale(p));
         pcard(p, {
-          title: "City code violation",
-          lead: "An inspector flagged the exterior of the property. Fix it or pay a fine.",
-          rows: [["Fix cost", usdf(c)], ["Fine", usdf(c * 2)]],
+          title: FL_I18N.L("LANDLORD_CITY_CODE_VIOLATION"),
+          lead: FL_I18N.L("LANDLORD_AN_INSPECTOR_FLAGGED_THE_EXTERIOR"),
+          rows: [[FL_I18N.L("LANDLORD_FIX_COST"), usdf(c)], [FL_I18N.L("ERA_ACTIVITIES_FINE"), usdf(c * 2)]],
           choices: [
-            ["Fix it", () => (spend(Math.min(c, bank())), p.cond = cl(p.cond + 4), note("Compliant", "The inspector signs off."))],
-            ["Pay the fine", () => (spend(Math.min(bank(), c * 2)), p.cond = cl(p.cond - 2), note("Fined", "The issue is still there. Next year they will be back."))],
+            [FL_I18N.L("LANDLORD_FIX_IT"), () => (spend(Math.min(c, bank())), p.cond = cl(p.cond + 4), note(FL_I18N.L("LANDLORD_COMPLIANT"), FL_I18N.L("LANDLORD_THE_INSPECTOR_SIGNS_OFF")))],
+            [FL_I18N.L("LANDLORD_PAY_THE_FINE"), () => (spend(Math.min(bank(), c * 2)), p.cond = cl(p.cond - 2), note(FL_I18N.L("BASKETBALL_FINED"), FL_I18N.L("LANDLORD_THE_ISSUE_IS_STILL_THERE")))],
           ],
         });
       },
@@ -834,11 +834,11 @@
       w: (p, t) => (t.kind === "couple" || t.kind === "young professional" ? 0.8 : 0.2),
       run: (p, t) =>
         pcard(p, {
-          title: "A new baby",
-          lead: `${esc(t.name)} is having a baby and the apartment will be tight. They ask if the rent can stay the same.`,
+          title: FL_I18N.L("LANDLORD_A_NEW_BABY"),
+          lead: FL_I18N.L("LANDLORD_IS_HAVING_A_BABY_AND", { ESC: esc(t.name) }),
           choices: [
-            ["Keep the rent", () => (t.sat = cl(t.sat + 12), t.lease = Math.max(t.lease, 2), note("Nice gesture", "They sign for another year or two."))],
-            ["Raise 5% for the extra person", () => (LL(p).rent = r10(rentOf(p) * 1.05), t.sat = cl(t.sat - 8), note("Fair enough", "They pay it, a bit hurt."))],
+            [FL_I18N.L("LANDLORD_KEEP_THE_RENT"), () => (t.sat = cl(t.sat + 12), t.lease = Math.max(t.lease, 2), note(FL_I18N.L("LANDLORD_NICE_GESTURE"), FL_I18N.L("LANDLORD_THEY_SIGN_FOR_ANOTHER_YEAR")))],
+            [FL_I18N.L("LANDLORD_RAISE_5_FOR_THE_EXTRA"), () => (LL(p).rent = r10(rentOf(p) * 1.05), t.sat = cl(t.sat - 8), note(FL_I18N.L("LANDLORD_FAIR_ENOUGH"), FL_I18N.L("LANDLORD_THEY_PAY_IT_A_BIT")))],
           ],
         }),
     },
@@ -849,11 +849,11 @@
         rentLoss(p, 2);
         LL(p).tenant = null;
         p.cond = cl(p.cond - ri(3, 9));
-        logLine(`${t.name} skipped out on my ${p.name.toLowerCase()} owing rent.`);
+        logLine(FL_I18N.L("LANDLORD_SKIPPED_OUT_ON_MY_OWING", { NAME: t.name, TO_LOWER_CASE: p.name.toLowerCase() }));
         pcard(p, {
-          title: "They skipped",
-          lead: `${esc(t.name)} vanished overnight. The keys are on the counter and two months of rent are missing.`,
-          choices: [["Ugh", () => openProp(p)]],
+          title: FL_I18N.L("LANDLORD_THEY_SKIPPED"),
+          lead: FL_I18N.L("LANDLORD_VANISHED_OVERNIGHT_THE_KEYS_ARE", { ESC: esc(t.name) }),
+          choices: [[FL_I18N.L("DRUGS_UGH"), () => openProp(p)]],
         });
       },
     },
@@ -863,12 +863,12 @@
       run: (p, t) => {
         const c = r50(9000 * scale(p));
         pcard(p, {
-          title: "Habitability lawsuit",
-          lead: `${esc(t.name)} sued because you never fixed a dangerous problem.`,
-          rows: [["Judgment", usdf(c)]],
+          title: FL_I18N.L("LANDLORD_HABITABILITY_LAWSUIT"),
+          lead: FL_I18N.L("LANDLORD_SUED_BECAUSE_YOU_NEVER_FIXED", { ESC: esc(t.name) }),
+          rows: [[FL_I18N.L("LANDLORD_JUDGMENT"), usdf(c)]],
           choices: [
-            ["Settle and fix it", () => (spend(Math.min(c * 0.6, bank())), LL(p).issues.forEach((i) => i.sev === 3 && (i.age = 0)), t.sat = cl(t.sat + 6), note("Settled", "You pay and promise to fix the issues."))],
-            ["Fight it", () => (rnd() < 0.3 ? note("Won", "The judge rules for you.") : (spend(Math.min(c * 1.3, bank())), t.sat = cl(t.sat - 15), note("Lost", "The judge was not kind.")))],
+            [FL_I18N.L("LANDLORD_SETTLE_AND_FIX_IT"), () => (spend(Math.min(c * 0.6, bank())), LL(p).issues.forEach((i) => i.sev === 3 && (i.age = 0)), t.sat = cl(t.sat + 6), note(FL_I18N.L("SERIAL_KILLER_SETTLED"), FL_I18N.L("LANDLORD_YOU_PAY_AND_PROMISE_TO")))],
+            [FL_I18N.L("MILEV_PARARESCUE_FIGHT_IT"), () => (rnd() < 0.3 ? note(FL_I18N.L("SERIAL_KILLER_WON"), FL_I18N.L("LANDLORD_THE_JUDGE_RULES_FOR_YOU")) : (spend(Math.min(c * 1.3, bank())), t.sat = cl(t.sat - 15), note(FL_I18N.L("MINING_AND_LOST"), FL_I18N.L("LANDLORD_THE_JUDGE_WAS_NOT_KIND"))))],
           ],
         });
       },
@@ -880,26 +880,26 @@
         const o = props().filter((x) => x !== p && LL(x).mode === "rent" && !LL(x).tenant)[0];
         if (!o) {
           t.sat = cl(t.sat + 4);
-          return note("Great tenant", `${t.name} tells everybody what a good landlord you are.`);
+          return note(FL_I18N.L("LANDLORD_GREAT_TENANT"), FL_I18N.L("LANDLORD_TELLS_EVERYBODY_WHAT_A_GOOD", { NAME: t.name }));
         }
         const nt = makeTenant(o, true);
         nt.rely = cl(nt.rely + 15);
         pcard(o, {
-          title: "A friend of the tenant",
-          lead: `${esc(t.name)} recommended you to ${esc(nt.name)}, who needs a place. ${esc(nt.name)} wants this one.`,
-          rows: [["Rent", `${usdf(rentOf(o))}/mo`]],
+          title: FL_I18N.L("LANDLORD_A_FRIEND_OF_THE_TENANT"),
+          lead: FL_I18N.L("LANDLORD_RECOMMENDED_YOU_TO_WHO_NEEDS", { ESC: esc(t.name), ESC_2: esc(nt.name), ESC_3: esc(nt.name) }),
+          rows: [[FL_I18N.L("SPEND_EVENTS_RENT"), `${usdf(rentOf(o))}/mo`]],
           choices: [
-            ["Accept", () => {
+            [FL_I18N.L("MILEV_RANGERS_ACCEPT"), () => {
               const L2 = LL(o);
               L2.tenant = nt;
               const pay = rentOf(o) * 10 * (L2.mgr ? 0.9 : 1);
               earn(pay);
               L2.earned += pay;
               G().total += pay;
-              logLine(`${nt.name} moved into my ${o.name.toLowerCase()}.`);
-              note("New tenant", `${nt.name} moves in right away. Rent so far: ${usdf(pay)}.`);
+              logLine(FL_I18N.L("LANDLORD_MOVED_INTO_MY", { NAME: nt.name, TO_LOWER_CASE: o.name.toLowerCase() }));
+              note(FL_I18N.L("LANDLORD_NEW_TENANT"), FL_I18N.L("LANDLORD_MOVES_IN_RIGHT_AWAY_RENT", { NAME: nt.name, USDF: usdf(pay) }));
             }],
-            ["Pass", () => {}, "gray"],
+            [FL_I18N.L("MILEV_GREENBERETS_PASS"), () => {}, "gray"],
           ],
         });
       },
@@ -910,12 +910,12 @@
       run: (p) => {
         const c = r50(value(p) * 0.004);
         pcard(p, {
-          title: "Property tax reassessed",
-          lead: "The county reassessed the property. The tax bill went up.",
-          rows: [["Extra tax", usdf(c)]],
+          title: FL_I18N.L("LANDLORD_PROPERTY_TAX_REASSESSED"),
+          lead: FL_I18N.L("LANDLORD_THE_COUNTY_REASSESSED_THE_PROPERTY"),
+          rows: [[FL_I18N.L("LANDLORD_EXTRA_TAX"), usdf(c)]],
           choices: [
-            ["Pay it", () => (spend(Math.min(c, bank())), note("Paid", "Part of owning property."))],
-            ["Appeal ($300)", () => (spend(Math.min(300, bank())), rnd() < 0.45 ? note("Appeal won", "The county reduces the bill.") : (spend(Math.min(c, bank())), note("Appeal lost", "You pay the bill and the fee.")))],
+            [FL_I18N.L("WORK_EVENTS_PAY_IT"), () => (spend(Math.min(c, bank())), note(FL_I18N.L("ACCOUNT_SECURITY_PAID"), FL_I18N.L("LANDLORD_PART_OF_OWNING_PROPERTY")))],
+            [FL_I18N.L("LANDLORD_APPEAL_300"), () => (spend(Math.min(300, bank())), rnd() < 0.45 ? note(FL_I18N.L("LANDLORD_APPEAL_WON"), FL_I18N.L("LANDLORD_THE_COUNTY_REDUCES_THE_BILL")) : (spend(Math.min(c, bank())), note(FL_I18N.L("LANDLORD_APPEAL_LOST"), FL_I18N.L("LANDLORD_YOU_PAY_THE_BILL_AND"))))],
           ],
         });
       },
@@ -927,12 +927,12 @@
       run: (p) => {
         const c = r50(3500 * scale(p));
         pcard(p, {
-          title: "Squatters",
-          lead: "Somebody broke in and moved into your empty property. They say they have the right to stay.",
-          rows: [["Lawyer", usdf(c)]],
+          title: FL_I18N.L("LANDLORD_SQUATTERS"),
+          lead: FL_I18N.L("LANDLORD_SOMEBODY_BROKE_IN_AND_MOVED"),
+          rows: [[FL_I18N.L("JOBS_LAWYER"), usdf(c)]],
           choices: [
-            ["Hire a lawyer", () => (spend(Math.min(c, bank())) && (p.cond = cl(p.cond - 7)), note("Cleared", "It takes months, but they are out. The house is a wreck."))],
-            ["Pay them to leave", () => (spend(Math.min(bank(), Math.round(c * 0.4))), p.cond = cl(p.cond - 4), note("Gone", "A grudging deal. They are out by Friday."))],
+            [FL_I18N.L("LANDLORD_HIRE_A_LAWYER"), () => (spend(Math.min(c, bank())) && (p.cond = cl(p.cond - 7)), note(FL_I18N.L("MINING_AND_CLEARED"), FL_I18N.L("LANDLORD_IT_TAKES_MONTHS_BUT_THEY")))],
+            [FL_I18N.L("LANDLORD_PAY_THEM_TO_LEAVE"), () => (spend(Math.min(bank(), Math.round(c * 0.4))), p.cond = cl(p.cond - 4), note(FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), FL_I18N.L("LANDLORD_A_GRUDGING_DEAL_THEY_ARE")))],
           ],
         });
       },
@@ -944,10 +944,10 @@
       run: (p) => {
         const c = dmg(p, r50(1800 * scale(p)));
         pcard(p, {
-          title: "Vacant property vandalized",
-          lead: "Windows broken and graffiti on the walls. An empty house attracts trouble.",
-          rows: [["Cost", usdf(c)]],
-          choices: [["Clean it up", () => (spend(Math.min(c, bank())), p.cond = cl(p.cond - 4), note("Cleaned", "Boarded up and repainted."))]],
+          title: FL_I18N.L("LANDLORD_VACANT_PROPERTY_VANDALIZED"),
+          lead: FL_I18N.L("LANDLORD_WINDOWS_BROKEN_AND_GRAFFITI_ON"),
+          rows: [[FL_I18N.L("JOBS_AND_COST"), usdf(c)]],
+          choices: [[FL_I18N.L("WORK_EVENTS_CLEAN_IT_UP"), () => (spend(Math.min(c, bank())), p.cond = cl(p.cond - 4), note(FL_I18N.L("LANDLORD_CLEANED"), FL_I18N.L("LANDLORD_BOARDED_UP_AND_REPAINTED")))]],
         });
       },
     },
@@ -1058,7 +1058,7 @@
     const wantsOut = (t.sat < 25 && rnd() < 0.7) || (t.sat < 45 && rnd() < 0.18) || (t.lease <= 0 && t.sat < 55 && rnd() < 0.5);
     if (wantsOut) {
       L.tenant = null;
-      logLine(`${t.name} moved out of my ${p.name.toLowerCase()}.`);
+      logLine(FL_I18N.L("LANDLORD_MOVED_OUT_OF_MY", { NAME: t.name, TO_LOWER_CASE: p.name.toLowerCase() }));
       if (t.tidy < 40) {
         const i = newIssue(p, false);
         i.name = "Move-out damage";
@@ -1066,7 +1066,7 @@
         i.cost = r50(1500 * scale(p));
         L.issues.push(i);
       }
-      later(() => note("Tenant left", `${t.name} moved out${t.sat < 40 ? " unhappy" : ""}${t.tidy < 40 ? " and left a mess" : ""}. Next year you can list it again.`));
+      later(() => note(FL_I18N.L("LANDLORD_TENANT_LEFT"), FL_I18N.L("LANDLORD_MOVED_OUT_NEXT_YEAR_YOU", { NAME: t.name, VALUE: t.sat < 40 ? " unhappy" : "", VALUE_2: t.tidy < 40 ? " and left a mess" : "" })));
       L.vacYears = 1;
       return;
     }
@@ -1077,13 +1077,13 @@
       } else
         later(() =>
           pcard(p, {
-            title: "Lease renewal",
-            lead: `${esc(t.name)}'s lease is up. ${t.sat >= 65 ? "They would like to stay." : "They are on the fence."}`,
-            rows: [["Rent", `${usdf(rentOf(p))}/mo`], ["Mood", satLabel(t.sat)]],
+            title: FL_I18N.L("LANDLORD_LEASE_RENEWAL"),
+            lead: FL_I18N.L("LANDLORD_S_LEASE_IS_UP", { ESC: esc(t.name), VALUE: t.sat >= 65 ? FL_I18N.L("LANDLORD_THEY_WOULD_LIKE_TO_STAY") : FL_I18N.L("LANDLORD_THEY_ARE_ON_THE_FENCE") }),
+            rows: [[FL_I18N.L("SPEND_EVENTS_RENT"), `${usdf(rentOf(p))}/mo`], [FL_I18N.L("LANDLORD_MOOD"), satLabel(t.sat)]],
             choices: [
-              ["Renew, same rent", () => ((t.lease = ri(1, 3)), (t.sat = cl(t.sat + 4)), note("Renewed", "They sign again."))],
-              ["Renew, +5% rent", () => ((L.rent = r10(rentOf(p) * 1.05)), (t.lease = ri(1, 3)), (t.sat = cl(t.sat - 8)), rnd() < 0.2 ? ((L.tenant = null), note("They left", "They refuse the increase and move out.")) : note("Renewed", "They sign, with a sigh."))],
-              ["Do not renew", () => ((L.tenant = null), logLine(`I did not renew ${t.name}'s lease.`), note("Ended", "They have 60 days to move out."))],
+              [FL_I18N.L("LANDLORD_RENEW_SAME_RENT"), () => ((t.lease = ri(1, 3)), (t.sat = cl(t.sat + 4)), note(FL_I18N.L("LANDLORD_RENEWED"), FL_I18N.L("LANDLORD_THEY_SIGN_AGAIN")))],
+              [FL_I18N.L("LANDLORD_RENEW_5_RENT"), () => ((L.rent = r10(rentOf(p) * 1.05)), (t.lease = ri(1, 3)), (t.sat = cl(t.sat - 8)), rnd() < 0.2 ? ((L.tenant = null), note(FL_I18N.L("LANDLORD_THEY_LEFT"), FL_I18N.L("LANDLORD_THEY_REFUSE_THE_INCREASE_AND"))) : note(FL_I18N.L("LANDLORD_RENEWED"), FL_I18N.L("LANDLORD_THEY_SIGN_WITH_A_SIGH")))],
+              [FL_I18N.L("LANDLORD_DO_NOT_RENEW"), () => ((L.tenant = null), logLine(FL_I18N.L("LANDLORD_I_DID_NOT_RENEW_S", { NAME: t.name })), note(FL_I18N.L("LANDLORD_ENDED"), FL_I18N.L("LANDLORD_THEY_HAVE_60_DAYS_TO")))],
             ],
           }),
         );
@@ -1100,7 +1100,7 @@
           out.mgr.push(i.name);
         } else L.issues.push(i);
       } else L.issues.push(i);
-      if (!hidden && L.issues.includes(i)) later(() => pcard(p, { title: "Maintenance request", lead: `${esc(t.name)} reports: ${esc(i.name.toLowerCase())}.`, rows: [["Estimated cost", usdf(i.cost)]], choices: [["Handle it", () => repairCard(p, i)], ["Later", () => {}, "gray"]] }));
+      if (!hidden && L.issues.includes(i)) later(() => pcard(p, { title: FL_I18N.L("LANDLORD_MAINTENANCE_REQUEST"), lead: FL_I18N.L("LANDLORD_REPORTS", { ESC: esc(t.name), ESC_2: esc(i.name.toLowerCase()) }), rows: [[FL_I18N.L("LANDLORD_ESTIMATED_COST"), usdf(i.cost)]], choices: [[FL_I18N.L("LANDLORD_HANDLE_IT"), () => repairCard(p, i)], [FL_I18N.L("LANDLORD_LATER"), () => {}, "gray"]] }));
     }
     // events
     const evChance = L.mgr ? 0.35 : 0.55;
@@ -1124,8 +1124,8 @@
       }
     }
     if (out.income || out.cost) {
-      logLine(`Rent collected this year: ${usdf(out.income)}${out.cost ? ` (insurance and small fixes ${usdf(out.cost)})` : ""}.`);
-      later(() => note("Rental income", `${usdf(out.income)} came in from your tenants this year.${out.cost ? ` Insurance and small repairs cost ${usdf(out.cost)}.` : ""}${out.mgr.length ? ` Your manager handled: ${out.mgr.join(", ").toLowerCase()}.` : ""}`));
+      logLine(FL_I18N.L("LANDLORD_RENT_COLLECTED_THIS_YEAR", { USDF: usdf(out.income), VALUE: out.cost ? ` (insurance and small fixes ${usdf(out.cost)})` : "" }));
+      later(() => note(FL_I18N.L("RENTALS_RENTAL_INCOME"), FL_I18N.L("LANDLORD_CAME_IN_FROM_YOUR_TENANTS", { USDF: usdf(out.income), VALUE: out.cost ? ` Insurance and small repairs cost ${usdf(out.cost)}.` : "", VALUE_2: out.mgr.length ? ` Your manager handled: ${out.mgr.join(", ").toLowerCase()}.` : "" })));
     }
   }
 
@@ -1141,7 +1141,7 @@
           const ps = props();
           const occ = ps.filter((p) => LL(p).tenant).length;
           const sp = row.querySelector("span");
-          if (sp && ps.length) sp.textContent = occ ? `${occ} tenant${occ === 1 ? "" : "s"} · ${usdf(ps.reduce((s, p) => s + (LL(p).tenant ? rentOf(p) : 0), 0))}/mo` : "Rent out your houses, manage tenants and repairs";
+          if (sp && ps.length) sp.textContent = occ ? FL_I18N.L("LANDLORD_TENANT_MO", { OCC: occ, VALUE: occ === 1 ? "" : "s", USDF: usdf(ps.reduce((s, p) => s + (LL(p).tenant ? rentOf(p) : 0), 0)) }) : FL_I18N.L("LANDLORD_RENT_OUT_YOUR_HOUSES_MANAGE");
           row.removeAttribute("data-soon");
           row.onclick = () => {
             try {

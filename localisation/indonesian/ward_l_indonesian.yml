@@ -1,0 +1,12 @@
+﻿l_indonesian:
+ WARD_CALL_HOME:0 "Ikuti Rumah"
+ WARD_CALL_YOUR:0 "Ikuti your $BY$"
+ WARD_TAKE_THEM:0 "Minum saja"
+ WARD_CALL_THE_NURSE:0 "Ikuti the nurse"
+ WARD_ASK_THEM_TO_STOP:0 "Minta mereka berhenti"
+ WARD_NEW_ARRIVAL:0 "Kedatangan baru"
+ WARD_KEEP_IT_PRIVATE:0 "Simpan sendiri"
+ WARD_CALL_MY_THERAPIST_OR_SOMEONE:0 "Ikuti my therapist or someone I trust"
+ WARD_NO_ONE:0 "Tidak ada"
+ WARD_PATIENT:0 "pasien"
+ WARD_WEEKS:0 "$S$ minggu"

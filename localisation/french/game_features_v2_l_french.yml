@@ -1,0 +1,11 @@
+﻿l_french:
+ GAME_FEATURES_LOCAL_CURRENCY:0 "Monnaie locale"
+ GAME_FEATURES_CURRENCY_EXCHANGE_RATES:0 "Taux de change"
+ GAME_FEATURES_CALL_FOR_A_CHAT:0 "Suivre $HIM_HER$ for a chat"
+ GAME_FEATURES_CALL_OVER_FOR_AN_INTIMATE:0 "Suivre $HIM_HER$ over for an intimate encounter"
+ GAME_FEATURES_YOU_DON_T_HAVE_A:0 "Tu n'as pas a job right now."
+ GAME_FEATURES_NEW_FRIEND:0 "Nouvel ami!"
+ GAME_FEATURES_NOT_FAMOUS_ENOUGH:0 "Pas assez célèbre"
+ GAME_FEATURES_YOU_NEED_TO_BECOME_MORE:0 "Vous devez devenir plus célèbre avant que les agents et les producteurs ne vous réservent pour des concerts publics."
+ GAME_FEATURES_VISIT_A_COUNTRY:0 "Visiter un pays"
+ GAME_FEATURES_YOU_DON_T_HAVE_A_2:0 "Tu n'as pas a job, so nobody is holding your calendar."

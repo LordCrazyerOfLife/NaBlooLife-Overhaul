@@ -43,7 +43,7 @@
       [
         "UP",
         "UP",
-        "Union Pacific",
+        FL_I18N.L("STOCKS1900_UNION_PACIFIC"),
         "unionpacific",
         1900,
         0,
@@ -51,7 +51,7 @@
         47,
         1,
         { 1901: 0.6, 1906: 0.3, 1907: -0.35 },
-        "Railroads are the stock market",
+        FL_I18N.L("STOCKS1900_RAILROADS_ARE_THE_STOCK_MARKET"),
         [[1900, 1910]],
       ],
       [
@@ -61,8 +61,8 @@
           [1968, "PC"],
         ],
         [
-          [0, "Pennsylvania Railroad"],
-          [1968, "Penn Central"],
+          [0, FL_I18N.L("STOCKS1900_PENNSYLVANIA_RAILROAD")],
+          [1968, FL_I18N.L("STOCKS1900_PENN_CENTRAL")],
         ],
         "pennrr",
         1900,
@@ -71,13 +71,13 @@
         66,
         0.8,
         { 1969: -0.4, 1970: -0.85 },
-        "The Standard Railroad of the World",
+        FL_I18N.L("STOCKS1900_THE_STANDARD_RAILROAD_OF_THE"),
         [[1900, 1910]],
       ],
       [
         "NYC",
         "NYC",
-        "New York Central",
+        FL_I18N.L("STOCKS1900_NEW_YORK_CENTRAL"),
         "nycentral",
         1900,
         1968,
@@ -85,7 +85,7 @@
         135,
         0.9,
         {},
-        "The Vanderbilt railroad",
+        FL_I18N.L("STOCKS1900_THE_VANDERBILT_RAILROAD"),
         [[1900, 1910]],
       ],
       [
@@ -96,9 +96,9 @@
           [2001, "X"],
         ],
         [
-          [0, "U.S. Steel"],
+          [0, FL_I18N.L("STOCKS1900_U_S_STEEL")],
           [1986, "USX"],
-          [2001, "U.S. Steel"],
+          [2001, FL_I18N.L("STOCKS1900_U_S_STEEL")],
         ],
         "ussteel",
         1901,
@@ -107,13 +107,13 @@
         43,
         1.3,
         { 1907: -0.5, 1915: 0.9, 1929: -0.2, 1931: -0.6 },
-        "The first billion-dollar company",
+        FL_I18N.L("STOCKS1900_THE_FIRST_BILLION_DOLLAR_COMPANY"),
         [[1901, 1910]],
       ],
       [
         "SO",
         "SO",
-        "Standard Oil",
+        FL_I18N.L("STOCKS1900_STANDARD_OIL"),
         "standardoil",
         1900,
         1911,
@@ -121,13 +121,13 @@
         700,
         0.6,
         { 1906: 0.1 },
-        "Rockefeller's oil empire",
+        FL_I18N.L("STOCKS1900_ROCKEFELLER_S_OIL_EMPIRE"),
         [[1900, 1911]],
       ],
       [
         "AMC",
         "AMC",
-        "Amalgamated Copper",
+        FL_I18N.L("STOCKS1900_AMALGAMATED_COPPER"),
         "amalgamated",
         1900,
         1915,
@@ -135,7 +135,7 @@
         90,
         1.6,
         { 1901: 0.3, 1903: -0.4, 1907: -0.5 },
-        "Copper wires the electric age",
+        FL_I18N.L("STOCKS1900_COPPER_WIRES_THE_ELECTRIC_AGE"),
         [[1900, 1907]],
       ],
       [
@@ -149,7 +149,7 @@
         160,
         0.5,
         {},
-        "The telephone monopoly that never cut its dividend",
+        FL_I18N.L("STOCKS1900_THE_TELEPHONE_MONOPOLY_THAT_NEVER"),
         [
           [1900, 1910],
           [1930, 1939],
@@ -158,7 +158,7 @@
       [
         "GE",
         "GE",
-        "General Electric",
+        FL_I18N.L("STOCKS1900_GENERAL_ELECTRIC"),
         "ge",
         1900,
         0,
@@ -166,7 +166,7 @@
         150,
         1.1,
         { 1928: 0.5 },
-        "Edison's electric company",
+        FL_I18N.L("STOCKS1900_EDISON_S_ELECTRIC_COMPANY"),
         [
           [1900, 1910],
           [1920, 1929],
@@ -180,8 +180,8 @@
           [1999, "XOM"],
         ],
         [
-          [0, "Standard Oil of New Jersey"],
-          [1972, "Exxon"],
+          [0, FL_I18N.L("STOCKS1900_STANDARD_OIL_OF_NEW_JERSEY")],
+          [1972, FL_I18N.L("INVEST_EXXON")],
           [1999, "ExxonMobil"],
         ],
         [
@@ -195,7 +195,7 @@
         400,
         0.9,
         { 1973: 0.15, 1974: -0.2, 1979: 0.3, 1980: 0.4 },
-        "The biggest piece of the Standard Oil break-up",
+        FL_I18N.L("STOCKS1900_THE_BIGGEST_PIECE_OF_THE"),
         [
           [1911, 1919],
           [1973, 1981],
@@ -208,9 +208,9 @@
           [1966, "MOB"],
         ],
         [
-          [0, "Standard Oil of New York"],
+          [0, FL_I18N.L("STOCKS1900_STANDARD_OIL_OF_NEW_YORK")],
           [1931, "Socony-Vacuum"],
-          [1966, "Mobil"],
+          [1966, FL_I18N.L("STOCKS1900_MOBIL")],
         ],
         "mobil",
         1911,
@@ -219,7 +219,7 @@
         250,
         0.9,
         {},
-        "Born from the Standard Oil break-up",
+        FL_I18N.L("STOCKS1900_BORN_FROM_THE_STANDARD_OIL"),
         [[1911, 1919]],
       ],
       [
@@ -229,8 +229,8 @@
           [1984, "CHV"],
         ],
         [
-          [0, "Standard Oil of California"],
-          [1984, "Chevron"],
+          [0, FL_I18N.L("STOCKS1900_STANDARD_OIL_OF_CALIFORNIA")],
+          [1984, FL_I18N.L("STOCKS1900_CHEVRON")],
         ],
         "chevron",
         1911,
@@ -239,7 +239,7 @@
         200,
         0.9,
         { 1973: 0.2, 1979: 0.3 },
-        "Born from the Standard Oil break-up",
+        FL_I18N.L("STOCKS1900_BORN_FROM_THE_STANDARD_OIL"),
         [[1911, 1919]],
       ],
       [
@@ -249,8 +249,8 @@
           [1985, "AN"],
         ],
         [
-          [0, "Standard Oil of Indiana"],
-          [1985, "Amoco"],
+          [0, FL_I18N.L("STOCKS1900_STANDARD_OIL_OF_INDIANA")],
+          [1985, FL_I18N.L("STOCKS1900_AMOCO")],
         ],
         "amoco",
         1911,
@@ -259,13 +259,13 @@
         200,
         0.9,
         {},
-        "Born from the Standard Oil break-up",
+        FL_I18N.L("STOCKS1900_BORN_FROM_THE_STANDARD_OIL"),
         [[1911, 1919]],
       ],
       [
         "GM",
         "GM",
-        "General Motors",
+        FL_I18N.L("STOCKS1900_GENERAL_MOTORS"),
         "gm",
         1911,
         2009,
@@ -273,7 +273,7 @@
         40,
         1.5,
         { 1915: 3.5, 1916: 0.4, 1920: -0.65, 1928: 0.6, 1929: -0.45, 1930: -0.4, 1931: -0.5, 2008: -0.85 },
-        "Everyone wants a motor car",
+        FL_I18N.L("STOCKS1900_EVERYONE_WANTS_A_MOTOR_CAR"),
         [
           [1911, 1929],
           [1940, 1945],
@@ -282,7 +282,7 @@
       [
         "GT",
         "GT",
-        "Goodyear",
+        FL_I18N.L("STOCKS1900_GOODYEAR"),
         "goodyear",
         1912,
         0,
@@ -290,15 +290,15 @@
         60,
         1.3,
         { 1920: -0.7 },
-        "Tires for the motor age",
+        FL_I18N.L("STOCKS1900_TIRES_FOR_THE_MOTOR_AGE"),
         [[1912, 1919]],
       ],
       [
         "UR",
         "UR",
         [
-          [0, "U.S. Rubber"],
-          [1967, "Uniroyal"],
+          [0, FL_I18N.L("STOCKS1900_U_S_RUBBER")],
+          [1967, FL_I18N.L("STOCKS1900_UNIROYAL")],
         ],
         "usrubber",
         1900,
@@ -307,13 +307,13 @@
         30,
         1.3,
         { 1915: 0.8 },
-        "Tires and rubber boots",
+        FL_I18N.L("STOCKS1900_TIRES_AND_RUBBER_BOOTS"),
         [[1911, 1919]],
       ],
       [
         "BS",
         "BS",
-        "Bethlehem Steel",
+        FL_I18N.L("INVEST_BETHLEHEM_STEEL"),
         "bethlehem",
         1905,
         2001,
@@ -321,7 +321,7 @@
         20,
         1.3,
         { 1915: 11, 1916: -0.2, 1917: -0.4 },
-        'A WWI "war baby" making shells and armor',
+        FL_I18N.L("STOCKS1900_A_WWI_WAR_BABY_MAKING"),
         [
           [1914, 1918],
           [1940, 1945],
@@ -338,13 +338,13 @@
         120,
         1,
         { 1915: 2.4, 1916: 0.4 },
-        "Gunpowder for the Great War",
+        FL_I18N.L("STOCKS1900_GUNPOWDER_FOR_THE_GREAT_WAR"),
         [[1914, 1918]],
       ],
       [
         "RCA",
         "RCA",
-        "Radio Corporation of America",
+        FL_I18N.L("STOCKS1900_RADIO_CORPORATION_OF_AMERICA"),
         "rca",
         1920,
         1986,
@@ -365,7 +365,7 @@
           1954: 0.5,
           1955: 0.3,
         },
-        "Radio is the hottest thing in America",
+        FL_I18N.L("STOCKS1900_RADIO_IS_THE_HOTTEST_THING"),
         [
           [1924, 1929],
           [1950, 1959],
@@ -374,7 +374,7 @@
       [
         "S",
         "S",
-        "Sears, Roebuck",
+        FL_I18N.L("INVEST_SEARS_ROEBUCK"),
         "sears",
         1906,
         2018,
@@ -382,13 +382,13 @@
         97,
         1.1,
         { 1928: 0.4, 1929: -0.3, 2017: -0.7 },
-        "Mail-order shopping for every farm",
+        FL_I18N.L("STOCKS1900_MAIL_ORDER_SHOPPING_FOR_EVERY"),
         [[1920, 1929]],
       ],
       [
         "MW",
         "MW",
-        "Montgomery Ward",
+        FL_I18N.L("STOCKS1900_MONTGOMERY_WARD"),
         "montgomeryward",
         1913,
         1976,
@@ -396,13 +396,13 @@
         30,
         1.4,
         { 1920: -0.6, 1926: 0.4, 1927: 0.6, 1928: 1.2, 1929: -0.6, 1930: -0.5, 1931: -0.5 },
-        "Mail-order shopping rival to Sears",
+        FL_I18N.L("STOCKS1900_MAIL_ORDER_SHOPPING_RIVAL_TO"),
         [[1925, 1929]],
       ],
       [
         "IUI",
         "IUI",
-        "Insull Utility Investments",
+        FL_I18N.L("STOCKS1900_INSULL_UTILITY_INVESTMENTS"),
         "insull",
         1928,
         1932,
@@ -410,13 +410,13 @@
         30,
         1,
         { 1929: 0.6, 1930: -0.55, 1931: -0.8, 1932: -0.97 },
-        "Samuel Insull's electric utility empire",
+        FL_I18N.L("STOCKS1900_SAMUEL_INSULL_S_ELECTRIC_UTILITY"),
         [[1928, 1929]],
       ],
       [
         "WRA",
         "WRA",
-        "Wright Aeronautical",
+        FL_I18N.L("STOCKS1900_WRIGHT_AERONAUTICAL"),
         "wright",
         1920,
         1929,
@@ -424,13 +424,13 @@
         10,
         1.4,
         { 1927: 2.5, 1928: 1 },
-        "Built the engine on Lindbergh's Spirit of St. Louis",
+        FL_I18N.L("STOCKS1900_BUILT_THE_ENGINE_ON_LINDBERGH"),
         [[1927, 1929]],
       ],
       [
-        "GSTC",
-        "GSTC",
-        "Goldman Sachs Trading Corp.",
+        FL_I18N.L("STOCKS1900_GSTC"),
+        FL_I18N.L("STOCKS1900_GSTC"),
+        FL_I18N.L("STOCKS1900_GOLDMAN_SACHS_TRADING_CORP"),
         "goldmansachs",
         1928,
         1933,
@@ -438,13 +438,13 @@
         104,
         1,
         { 1929: -0.6, 1930: -0.7, 1931: -0.8, 1932: -0.5 },
-        "An investment trust bought on borrowed money",
+        FL_I18N.L("STOCKS1900_AN_INVESTMENT_TRUST_BOUGHT_ON"),
         [[1928, 1929]],
       ],
       [
         "PG",
         "PG",
-        "Procter & Gamble",
+        FL_I18N.L("STOCKS1900_PROCTER_GAMBLE"),
         "pg",
         1900,
         0,
@@ -452,7 +452,7 @@
         60,
         0.6,
         {},
-        "Soap sells in good times and bad",
+        FL_I18N.L("STOCKS1900_SOAP_SELLS_IN_GOOD_TIMES"),
         [[1930, 1939]],
       ],
       [
@@ -466,7 +466,7 @@
         40,
         0.7,
         { 1920: -0.5, 1921: 0.2, 1972: 0.3, 1973: -0.2, 1974: -0.4 },
-        "A nickel treat even in the Depression",
+        FL_I18N.L("STOCKS1900_A_NICKEL_TREAT_EVEN_IN"),
         [
           [1930, 1939],
           [1970, 1973],
@@ -475,7 +475,7 @@
       [
         "HM",
         "HM",
-        "Homestake Mining",
+        FL_I18N.L("STOCKS1900_HOMESTAKE_MINING"),
         "homestake",
         1900,
         2001,
@@ -493,7 +493,7 @@
           1980: 0.3,
           1981: -0.4,
         },
-        "Gold rises when everything else falls",
+        FL_I18N.L("STOCKS1900_GOLD_RISES_WHEN_EVERYTHING_ELSE"),
         [
           [1930, 1936],
           [1974, 1980],
@@ -502,7 +502,7 @@
       [
         "ND",
         "DR",
-        "National Distillers",
+        FL_I18N.L("STOCKS1900_NATIONAL_DISTILLERS"),
         "distillers",
         1924,
         1989,
@@ -510,13 +510,13 @@
         20,
         1,
         { 1932: 0.9, 1933: 1.2, 1934: -0.3 },
-        "Ready for the end of Prohibition",
+        FL_I18N.L("STOCKS1900_READY_FOR_THE_END_OF"),
         [[1932, 1934]],
       ],
       [
         "SH",
         "SH",
-        "Schenley Distillers",
+        FL_I18N.L("STOCKS1900_SCHENLEY_DISTILLERS"),
         "schenley",
         1933,
         1971,
@@ -524,15 +524,15 @@
         15,
         1.1,
         { 1933: 1.5 },
-        "Whiskey is legal again",
+        FL_I18N.L("STOCKS1900_WHISKEY_IS_LEGAL_AGAIN"),
         [[1933, 1937]],
       ],
       [
         "BA",
         "BA",
         [
-          [0, "Boeing Airplane"],
-          [1961, "Boeing"],
+          [0, FL_I18N.L("STOCKS1900_BOEING_AIRPLANE")],
+          [1961, FL_I18N.L("INVEST_BOEING")],
         ],
         "boeing",
         1934,
@@ -541,7 +541,7 @@
         8,
         1.4,
         { 1939: 0.6, 1940: 0.3, 1945: -0.2, 1958: 0.3 },
-        "Bombers for the war, jets for the peace",
+        FL_I18N.L("STOCKS1900_BOMBERS_FOR_THE_WAR_JETS"),
         [
           [1939, 1945],
           [1958, 1959],
@@ -554,8 +554,8 @@
           [1995, "LMT"],
         ],
         [
-          [0, "Lockheed"],
-          [1995, "Lockheed Martin"],
+          [0, FL_I18N.L("STOCKS1900_LOCKHEED")],
+          [1995, FL_I18N.L("STOCKS1900_LOCKHEED_MARTIN")],
         ],
         "lockheed",
         1934,
@@ -564,7 +564,7 @@
         3,
         1.5,
         { 1939: 1, 1940: 0.5, 1970: -0.7, 1971: -0.2 },
-        "Warplanes roll off the line",
+        FL_I18N.L("STOCKS1900_WARPLANES_ROLL_OFF_THE_LINE"),
         [[1939, 1945]],
       ],
       [
@@ -574,8 +574,8 @@
           [1967, "MD"],
         ],
         [
-          [0, "Douglas Aircraft"],
-          [1967, "McDonnell Douglas"],
+          [0, FL_I18N.L("STOCKS1900_DOUGLAS_AIRCRAFT")],
+          [1967, FL_I18N.L("STOCKS1900_MCDONNELL_DOUGLAS")],
         ],
         "douglas",
         1928,
@@ -584,13 +584,13 @@
         20,
         1.4,
         { 1939: 0.6, 1940: 0.4, 1966: -0.4 },
-        "Builder of the DC-3 and wartime transports",
+        FL_I18N.L("STOCKS1900_BUILDER_OF_THE_DC_3"),
         [[1939, 1945]],
       ],
       [
         "C",
         "C",
-        "Chrysler",
+        FL_I18N.L("CARS_CHRYSLER"),
         "chrysler",
         1925,
         1998,
@@ -598,13 +598,13 @@
         50,
         1.5,
         { 1928: 0.5, 1929: -0.6, 1979: -0.5, 1980: -0.3, 1982: 1.5, 1983: 1 },
-        "Car factories turned into tank factories",
+        FL_I18N.L("STOCKS1900_CAR_FACTORIES_TURNED_INTO_TANK"),
         [[1940, 1945]],
       ],
       [
         "ZE",
         "ZE",
-        "Zenith Radio",
+        FL_I18N.L("STOCKS1900_ZENITH_RADIO"),
         "zenith",
         1923,
         1999,
@@ -612,13 +612,13 @@
         10,
         1.4,
         { 1950: 0.6, 1954: 0.6, 1955: 0.4, 1958: 0.5, 1959: 0.6, 1970: -0.4 },
-        "A television in every living room",
+        FL_I18N.L("STOCKS1900_A_TELEVISION_IN_EVERY_LIVING"),
         [[1950, 1959]],
       ],
       [
         "MOT",
         "MOT",
-        "Motorola",
+        FL_I18N.L("EMAIL_POOL_MOTOROLA"),
         "motorola",
         1943,
         0,
@@ -626,7 +626,7 @@
         10,
         1.4,
         { 1954: 0.5, 1959: 0.9, 1999: 0.6, 2e3: -0.6, 2001: -0.3 },
-        "TVs, car radios and transistors",
+        FL_I18N.L("STOCKS1900_TVS_CAR_RADIOS_AND_TRANSISTORS"),
         [[1950, 1965]],
       ],
       [
@@ -640,7 +640,7 @@
         50,
         1.2,
         { 1950: 0.3, 1954: 0.6, 1955: 0.5, 1958: 0.6, 1959: 0.3, 1973: -0.2, 1974: -0.35, 1993: -0.15 },
-        "Computers are the future",
+        FL_I18N.L("STOCKS1900_COMPUTERS_ARE_THE_FUTURE"),
         [
           [1955, 1972],
           [1980, 1985],
@@ -649,7 +649,7 @@
       [
         "TXN",
         "TXN",
-        "Texas Instruments",
+        FL_I18N.L("STOCKS1900_TEXAS_INSTRUMENTS"),
         "ti",
         1953,
         0,
@@ -657,13 +657,13 @@
         5,
         1.6,
         { 1955: 1, 1958: 0.9, 1959: 1.4, 1960: 0.2, 1962: -0.5 },
-        "Transistors and the first chips",
+        FL_I18N.L("STOCKS1900_TRANSISTORS_AND_THE_FIRST_CHIPS"),
         [[1955, 1961]],
       ],
       [
         "PRD",
         "PRD",
-        "Polaroid",
+        FL_I18N.L("INVEST_POLAROID"),
         "polaroid",
         1937,
         2001,
@@ -671,7 +671,7 @@
         10,
         1.4,
         { 1957: 0.5, 1958: 0.6, 1959: 0.6, 1960: 0.3, 1972: 0.3, 1973: -0.55, 1974: -0.65 },
-        "Instant pictures in sixty seconds",
+        FL_I18N.L("STOCKS1900_INSTANT_PICTURES_IN_SIXTY_SECONDS"),
         [[1955, 1972]],
       ],
       [
@@ -681,9 +681,9 @@
           [1961, "XRX"],
         ],
         [
-          [0, "Haloid"],
-          [1958, "Haloid Xerox"],
-          [1961, "Xerox"],
+          [0, FL_I18N.L("STOCKS1900_HALOID")],
+          [1958, FL_I18N.L("STOCKS1900_HALOID_XEROX")],
+          [1961, FL_I18N.L("INVEST_XEROX")],
         ],
         "xerox",
         1936,
@@ -692,13 +692,13 @@
         5,
         1.4,
         { 1959: 1.5, 1960: 0.6, 1961: 1.2, 1963: 0.6, 1964: 0.4, 1973: -0.3, 1974: -0.6 },
-        "The copying machine changes every office",
+        FL_I18N.L("STOCKS1900_THE_COPYING_MACHINE_CHANGES_EVERY"),
         [[1959, 1972]],
       ],
       [
         "F",
         "F",
-        "Ford Motor",
+        FL_I18N.L("INVEST_FORD_MOTOR"),
         "ford",
         1956,
         0,
@@ -706,7 +706,7 @@
         64.5,
         1.3,
         { 2008: -0.6, 2009: 3 },
-        "The biggest IPO in history",
+        FL_I18N.L("STOCKS1900_THE_BIGGEST_IPO_IN_HISTORY"),
         [[1956, 1957]],
       ],
       [
@@ -720,7 +720,7 @@
         20,
         1.3,
         { 1965: 0.4, 1966: 0.2, 1967: 0.6, 1969: -0.3, 1973: -0.4, 1974: -0.5 },
-        "A conglomerate that buys everything",
+        FL_I18N.L("STOCKS1900_A_CONGLOMERATE_THAT_BUYS_EVERYTHING"),
         [[1963, 1969]],
       ],
       [
@@ -734,13 +734,13 @@
         20,
         1.5,
         { 1965: 0.8, 1966: 0.6, 1967: 1, 1968: 0.1, 1969: -0.65, 1970: -0.7 },
-        "The hottest Go-Go conglomerate",
+        FL_I18N.L("STOCKS1900_THE_HOTTEST_GO_GO_CONGLOMERATE"),
         [[1963, 1968]],
       ],
       [
         "LIT",
         "LIT",
-        "Litton Industries",
+        FL_I18N.L("STOCKS1900_LITTON_INDUSTRIES"),
         "litton",
         1953,
         2001,
@@ -748,7 +748,7 @@
         5,
         1.4,
         { 1958: 0.8, 1960: 0.5, 1962: 0.4, 1965: 0.6, 1966: 0.3, 1968: -0.4, 1969: -0.4 },
-        "Defense electronics conglomerate",
+        FL_I18N.L("STOCKS1900_DEFENSE_ELECTRONICS_CONGLOMERATE"),
         [[1958, 1967]],
       ],
       [
@@ -759,7 +759,7 @@
         ],
         [
           [0, "Gulf+Western"],
-          [1989, "Paramount Communications"],
+          [1989, FL_I18N.L("STOCKS1900_PARAMOUNT_COMMUNICATIONS")],
         ],
         "gulfwestern",
         1958,
@@ -768,7 +768,7 @@
         5,
         1.4,
         { 1964: 0.6, 1965: 0.8, 1966: 0.6, 1967: 0.6, 1969: -0.5, 1970: -0.3 },
-        "Owns everything from zinc to Paramount Pictures",
+        FL_I18N.L("STOCKS1900_OWNS_EVERYTHING_FROM_ZINC_TO"),
         [[1964, 1968]],
       ],
       [
@@ -782,13 +782,13 @@
         22.5,
         1.2,
         { 1966: 0.6, 1967: 0.4, 1969: 0.6, 1971: 0.5, 1973: -0.3, 1974: -0.45 },
-        "Hamburgers across America",
+        FL_I18N.L("STOCKS1900_HAMBURGERS_ACROSS_AMERICA"),
         [[1966, 1973]],
       ],
       [
         "AVP",
         "AVP",
-        "Avon Products",
+        FL_I18N.L("INVEST_AVON_PRODUCTS"),
         "avon",
         1946,
         0,
@@ -796,13 +796,13 @@
         10,
         1.1,
         { 1972: 0.3, 1973: -0.5, 1974: -0.65 },
-        'One of the "Nifty Fifty"',
+        FL_I18N.L("STOCKS1900_ONE_OF_THE_NIFTY_FIFTY"),
         [[1965, 1972]],
       ],
       [
         "DIS",
         "DIS",
-        "Walt Disney Productions",
+        FL_I18N.L("STOCKS1900_WALT_DISNEY_PRODUCTIONS"),
         "disney",
         1957,
         0,
@@ -810,13 +810,13 @@
         14,
         1.3,
         { 1971: 0.6, 1972: 0.3, 1973: -0.4, 1974: -0.55 },
-        "Disneyland and the Nifty Fifty",
+        FL_I18N.L("STOCKS1900_DISNEYLAND_AND_THE_NIFTY_FIFTY"),
         [[1970, 1972]],
       ],
       [
         "SLB",
         "SLB",
-        "Schlumberger",
+        FL_I18N.L("STOCKS1900_SCHLUMBERGER"),
         "schlumberger",
         1962,
         0,
@@ -824,7 +824,7 @@
         30,
         1.1,
         { 1973: 0.5, 1974: 0.15, 1976: 0.4, 1979: 0.9, 1980: 0.5, 1981: -0.3, 1982: -0.35 },
-        "Oil services in the energy crisis",
+        FL_I18N.L("STOCKS1900_OIL_SERVICES_IN_THE_ENERGY"),
         [[1973, 1981]],
       ],
       [
@@ -832,7 +832,7 @@
         "WMT",
         [
           [0, "Wal-Mart"],
-          [2008, "Walmart"],
+          [2008, FL_I18N.L("INVEST_WALMART")],
         ],
         [
           [0, "walmart"],
@@ -844,13 +844,13 @@
         16.5,
         1.1,
         { 1975: 0.5, 1976: 0.4, 1980: 0.6, 1982: 0.6, 1983: 0.5, 1985: 0.4, 1986: 0.3 },
-        "Discount stores spreading across the South",
+        FL_I18N.L("STOCKS1900_DISCOUNT_STORES_SPREADING_ACROSS_THE"),
         [[1980, 1992]],
       ],
       [
-        "INTC",
-        "INTC",
-        "Intel",
+        FL_I18N.L("INVEST_INTC"),
+        FL_I18N.L("INVEST_INTC"),
+        FL_I18N.L("INVEST_INTEL"),
         [
           [0, "intel"],
           [2006, "intel-2006"],
@@ -861,15 +861,15 @@
         23.5,
         1.5,
         { 1995: 0.8, 1996: 1.3, 1998: 0.7, 1999: 0.4, 2e3: -0.27, 2001: -0.2, 2002: -0.5 },
-        "Microchips inside every PC",
+        FL_I18N.L("STOCKS1900_MICROCHIPS_INSIDE_EVERY_PC"),
         [[1995, 1999]],
       ],
       [
-        "AAPL",
-        "AAPL",
+        FL_I18N.L("INVEST_AAPL"),
+        FL_I18N.L("INVEST_AAPL"),
         [
-          [0, "Apple Computer"],
-          [2007, "Apple"],
+          [0, FL_I18N.L("INVEST_APPLE_COMPUTER")],
+          [2007, FL_I18N.L("EMAIL_POOL_APPLE")],
         ],
         [
           [0, "apple"],
@@ -891,7 +891,7 @@
           1999: 1.5,
           2e3: -0.7,
         },
-        "Personal computers for everyone",
+        FL_I18N.L("STOCKS1900_PERSONAL_COMPUTERS_FOR_EVERYONE"),
         [
           [1980, 1983],
           [1998, 1999],
@@ -900,7 +900,7 @@
       [
         "DNA",
         "DNA",
-        "Genentech",
+        FL_I18N.L("STOCKS1900_GENENTECH"),
         "genentech",
         1980,
         2009,
@@ -908,13 +908,13 @@
         35,
         1.4,
         { 1981: -0.2, 1983: 0.3, 1986: 1.2, 1987: -0.3, 1988: -0.4 },
-        "The first big biotech company",
+        FL_I18N.L("STOCKS1900_THE_FIRST_BIG_BIOTECH_COMPANY"),
         [[1980, 1983]],
       ],
       [
-        "MSFT",
-        "MSFT",
-        "Microsoft",
+        FL_I18N.L("INVEST_MSFT"),
+        FL_I18N.L("INVEST_MSFT"),
+        FL_I18N.L("WEB_AND_MICROSOFT"),
         [
           [0, "microsoft"],
           [2012, "microsoft-2012"],
@@ -925,13 +925,13 @@
         21,
         1.4,
         { 1990: 0.7, 1991: 1.2, 1995: 0.4, 1996: 0.9, 1997: 0.6, 1998: 1.1, 1999: 0.7, 2e3: -0.6 },
-        "Windows on every desk",
+        FL_I18N.L("STOCKS1900_WINDOWS_ON_EVERY_DESK"),
         [[1990, 1999]],
       ],
       [
-        "DELL",
-        "DELL",
-        "Dell Computer",
+        FL_I18N.L("STOCKS1900_DELL"),
+        FL_I18N.L("STOCKS1900_DELL"),
+        FL_I18N.L("STOCKS1900_DELL_COMPUTER"),
         "dell",
         1988,
         2013,
@@ -939,13 +939,13 @@
         8.5,
         1.5,
         { 1995: 0.6, 1996: 2, 1997: 2.2, 1998: 2.5, 1999: 0.4, 2e3: -0.65 },
-        "PCs sold by phone and online",
+        FL_I18N.L("STOCKS1900_PCS_SOLD_BY_PHONE_AND"),
         [[1995, 1999]],
       ],
       [
-        "CSCO",
-        "CSCO",
-        "Cisco Systems",
+        FL_I18N.L("INVEST_CSCO"),
+        FL_I18N.L("INVEST_CSCO"),
+        FL_I18N.L("INVEST_CISCO_SYSTEMS"),
         [
           [0, "cisco"],
           [2016, "cisco-2016"],
@@ -956,13 +956,13 @@
         18,
         1.6,
         { 1995: 0.9, 1996: 0.7, 1997: 0.3, 1998: 1.5, 1999: 1.3, 2e3: -0.3, 2001: -0.5, 2002: -0.3 },
-        "The plumbing of the internet",
+        FL_I18N.L("STOCKS1900_THE_PLUMBING_OF_THE_INTERNET"),
         [[1995, 2e3]],
       ],
       [
-        "QCOM",
-        "QCOM",
-        "Qualcomm",
+        FL_I18N.L("STOCKS1900_QCOM"),
+        FL_I18N.L("STOCKS1900_QCOM"),
+        FL_I18N.L("STOCKS1900_QUALCOMM"),
         "qualcomm",
         1991,
         0,
@@ -970,18 +970,18 @@
         16,
         1.5,
         { 1999: 26, 2e3: -0.5, 2001: -0.4 },
-        "Chips for the mobile phone boom",
+        FL_I18N.L("STOCKS1900_CHIPS_FOR_THE_MOBILE_PHONE"),
         [[1999, 1999]],
       ],
       [
         "AOL",
         [
-          [0, "AMER"],
+          [0, FL_I18N.L("STOCKS1900_AMER")],
           [1996, "AOL"],
         ],
         [
-          [0, "America Online"],
-          [2001, "AOL Time Warner"],
+          [0, FL_I18N.L("STOCKS1900_AMERICA_ONLINE")],
+          [2001, FL_I18N.L("STOCKS1900_AOL_TIME_WARNER")],
         ],
         "aol",
         1992,
@@ -1001,13 +1001,13 @@
           2001: -0.1,
           2002: -0.6,
         },
-        '"You\'ve got mail!"',
+        FL_I18N.L("STOCKS1900_YOU_VE_GOT_MAIL"),
         [[1995, 1999]],
       ],
       [
-        "NSCP",
-        "NSCP",
-        "Netscape",
+        FL_I18N.L("INVEST_NSCP"),
+        FL_I18N.L("INVEST_NSCP"),
+        FL_I18N.L("EMAIL_POOL_NETSCAPE"),
         "netscape",
         1995,
         1999,
@@ -1015,13 +1015,13 @@
         58,
         1.5,
         { 1996: -0.1, 1997: -0.6, 1998: 1.5 },
-        "The browser that started the dot-com boom",
+        FL_I18N.L("STOCKS1900_THE_BROWSER_THAT_STARTED_THE"),
         [[1995, 1996]],
       ],
       [
-        "YHOO",
-        "YHOO",
-        "Yahoo!",
+        FL_I18N.L("STOCKS1900_YHOO"),
+        FL_I18N.L("STOCKS1900_YHOO"),
+        FL_I18N.L("STOCKS1900_YAHOO"),
         "yahoo",
         1996,
         2017,
@@ -1029,12 +1029,12 @@
         13,
         1.6,
         { 1997: 4, 1998: 5.8, 1999: 1, 2e3: -0.86, 2001: -0.4 },
-        "The front page of the web",
+        FL_I18N.L("STOCKS1900_THE_FRONT_PAGE_OF_THE"),
         [[1997, 1999]],
       ],
       [
-        "AMZN",
-        "AMZN",
+        FL_I18N.L("INVEST_AMZN"),
+        FL_I18N.L("INVEST_AMZN"),
         "Amazon.com",
         "amazon",
         1997,
@@ -1043,7 +1043,7 @@
         18,
         1.6,
         { 1997: 2.3, 1998: 9.7, 1999: 0.4, 2e3: -0.8, 2001: -0.3, 2002: 0.75 },
-        "An online bookstore",
+        FL_I18N.L("STOCKS1900_AN_ONLINE_BOOKSTORE"),
         [[1998, 1999]],
       ],
     ].map(([e, t, o, s, n, a, r, i, l, c, d, h]) => ({
@@ -1163,7 +1163,7 @@
     L = (e) =>
       `<table class="inv-nt">${e.map(([e, t]) => `<tr><td><b>${e}:</b> ${t}</td></tr>`).join("")}</table>`,
     I = (e) =>
-      `${e >= 100 ? Math.round(e).toLocaleString("en-US") : +(+e).toFixed(2)} share${Math.abs(e - 1) < 1e-9 ? "" : "s"}`,
+      FL_I18N.L("STOCKS1900_SHARE", { TO_LOCALE_STRING: e >= 100 ? Math.round(e).toLocaleString("en-US") : +(+e).toFixed(2), VALUE: Math.abs(e - 1) < 1e-9 ? "" : "s" }),
     P = (e, t = u(), o = 1) => {
       const s = d(e, Math.max(e.from, t - o));
       return s ? d(e, t) / s - 1 : 0;
@@ -1177,7 +1177,7 @@
               for (let n = Math.max(e.from, t - 10); n <= t; n++) o.push(d(e, n) / s);
               return o.length > 1 ? o : [o[0], o[0]];
             })(e, t).map(eraCash),
-            `${g(e, t)} · ${Math.max(1, Math.min(10, t - e.from))}-Year Price`,
+            FL_I18N.L("STOCKS1900_YEAR_PRICE", { G: g(e, t), MAX: Math.max(1, Math.min(10, t - e.from)) }),
           )}</div>`
         : "",
     B = () => M() - (S().open || 0) - (S().flow || 0),
@@ -1196,32 +1196,32 @@
     E = "emoji/1f4bc.png",
     j = {
       1907: [
-        "The Panic of 1907",
-        "Bank runs swept New York and the market lost a third of its value. J.P. Morgan locked the bankers in his library until they agreed to a rescue.",
+        FL_I18N.L("STOCKS1900_THE_PANIC_OF_1907"),
+        FL_I18N.L("STOCKS1900_BANK_RUNS_SWEPT_NEW_YORK"),
       ],
       1929: [
-        "Black Tuesday",
-        "The stock market crashed in October. Fortunes made on borrowed money vanished in days, and it was only the beginning.",
+        FL_I18N.L("STOCKS1900_BLACK_TUESDAY"),
+        FL_I18N.L("STOCKS1900_THE_STOCK_MARKET_CRASHED_IN"),
       ],
       1932: [
-        "The Bottom",
-        "Stocks have lost nearly 90% of their value since 1929. Many investors have been wiped out completely.",
+        FL_I18N.L("STOCKS1900_THE_BOTTOM"),
+        FL_I18N.L("STOCKS1900_STOCKS_HAVE_LOST_NEARLY_90"),
       ],
       1937: [
-        "The 1937 Slump",
-        "Just as the country was recovering, the market fell by a third in a single year.",
+        FL_I18N.L("STOCKS1900_THE_1937_SLUMP"),
+        FL_I18N.L("STOCKS1900_JUST_AS_THE_COUNTRY_WAS"),
       ],
       1974: [
-        "The Bear Market",
-        'Oil shocks and inflation crushed stocks. The "Nifty Fifty" darlings lost more than half their value.',
+        FL_I18N.L("STOCKS1900_THE_BEAR_MARKET"),
+        FL_I18N.L("STOCKS1900_OIL_SHOCKS_AND_INFLATION_CRUSHED"),
       ],
       1987: [
-        "Black Monday",
-        "On October 19, the market fell 22.6% in a single day, the worst day in its history.",
+        FL_I18N.L("STOCKS1900_BLACK_MONDAY"),
+        FL_I18N.L("STOCKS1900_ON_OCTOBER_19_THE_MARKET"),
       ],
       2e3: [
-        "The Dot-Com Crash",
-        "The internet bubble burst. Companies with no profits lost almost everything.",
+        FL_I18N.L("STOCKS1900_THE_DOT_COM_CRASH"),
+        FL_I18N.L("STOCKS1900_THE_INTERNET_BUBBLE_BURST_COMPANIES"),
       ],
     };
   function N() {
@@ -1244,8 +1244,8 @@
         const n = (o[e.key] ||= { sh: 0, cost: 0 });
         (n.sh += c / t),
           (n.cost = cents(n.cost + i.cost)),
-          say(`My ${h} shares became ${y(e, l.to)} shares.`),
-          s.push(`${h} merged into ${y(e, l.to)}. Your shares were swapped.`);
+          say(FL_I18N.L("STOCKS1900_MY_SHARES_BECAME_SHARES", { H: h, Y: y(e, l.to) })),
+          s.push(FL_I18N.L("STOCKS1900_MERGED_INTO_YOUR_SHARES_WERE", { H: h, Y: y(e, l.to) }));
       } else
         delete o[a],
           "bust" !== l.end
@@ -1253,11 +1253,11 @@
               (t.flow = cents(t.flow - c)),
               (t.realized = cents(t.realized + c - i.cost)),
               (n.v += c),
-              say(`${h} was bought out and I was paid ${usd(cents(c))} for my shares.`),
-              s.push(`${h} was bought out. You were paid ${usd(cents(c))}.`))
+              say(FL_I18N.L("STOCKS1900_WAS_BOUGHT_OUT_AND_I", { H: h, USD: usd(cents(c)) })),
+              s.push(FL_I18N.L("STOCKS1900_WAS_BOUGHT_OUT_YOU_WERE", { H: h, USD: usd(cents(c)) })))
             : ((t.realized = cents(t.realized - i.cost)),
-              say(`${h} went bankrupt and my shares became worthless.`),
-              s.push(`${h} went bankrupt. Your shares are worthless.`));
+              say(FL_I18N.L("STOCKS1900_WENT_BANKRUPT_AND_MY_SHARES", { H: h })),
+              s.push(FL_I18N.L("STOCKS1900_WENT_BANKRUPT_YOUR_SHARES_ARE", { H: h })));
     }
     if (!a) return (t.open = M()), void (t.flow = 0);
     const i = M(),
@@ -1288,12 +1288,12 @@
       (t.open = i),
       (t.flow = 0),
       Math.abs(h) >= 0.01 &&
-        say(`My stocks ${h >= 0 ? "gained" : "lost"} ${usd(cents(Math.abs(h)))} this year.`),
+        say(FL_I18N.L("STOCKS1900_MY_STOCKS_THIS_YEAR", { VALUE: h >= 0 ? "gained" : "lost", USD: usd(cents(Math.abs(h))) })),
       j[e])
     ) {
       const [t, o] = j[e];
       queuePopup(() =>
-        jCard({ tag: "Stock Market", iconSrc: "freelife/apple/1f4c9.png", title: t, lead: o, ok: () => {} }),
+        jCard({ tag: FL_I18N.L("STOCKS1900_STOCK_MARKET"), iconSrc: "freelife/apple/1f4c9.png", title: t, lead: o, ok: () => {} }),
       );
     }
     queuePopup(() => Y(g));
@@ -1305,13 +1305,13 @@
     if (!s)
       return (
         jCard({
-          tag: "Investing",
+          tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
           iconSrc: E,
-          title: "Portfolio Report",
-          lead: "Here is a summary of your stock portfolio.",
+          title: FL_I18N.L("INVEST_PORTFOLIO_REPORT"),
+          lead: FL_I18N.L("STOCKS1900_HERE_IS_A_SUMMARY_OF"),
           rows: [
-            ["Portfolio Value", usd(cents(n))],
-            ["Realized Profit", A(o.realized)],
+            [FL_I18N.L("INVEST_PORTFOLIO_VALUE"), usd(cents(n))],
+            [FL_I18N.L("INVEST_REALIZED_PROFIT"), A(o.realized)],
           ],
           close: t,
           ok: () => t && t(),
@@ -1321,21 +1321,21 @@
     const a = s.ret >= 0,
       r = `${(100 * Math.abs(s.ret)).toFixed(0)}%`,
       i = e
-        ? `The annual report for your stock portfolio is now available!<br><br>${a ? `Your stocks returned ${r} this year.` : `It was a rough year for your stocks, as their value fell by ${r}.`}${s.notes.length ? "<br><br>" + s.notes.join("<br>") : ""}`
-        : "Here is a summary of your stock portfolio.",
+        ? `${FL_I18N.L("STOCKS1900_THE_ANNUAL_REPORT_FOR_YOUR")}<br><br>${a ? FL_I18N.L("STOCKS1900_YOUR_STOCKS_RETURNED_THIS_YEAR", { R: r }) : FL_I18N.L("STOCKS1900_IT_WAS_A_ROUGH_YEAR", { R: r })}${s.notes.length ? "<br><br>" + s.notes.join("<br>") : ""}`
+        : FL_I18N.L("STOCKS1900_HERE_IS_A_SUMMARY_OF"),
       l = [
-        ["Opening Value", usd(cents(s.open))],
-        ["Bought / Sold", A(s.flow)],
-        ["Market Gain", A(s.gain)],
+        [FL_I18N.L("INVEST_OPENING_VALUE"), usd(cents(s.open))],
+        [FL_I18N.L("STOCKS1900_BOUGHT_SOLD"), A(s.flow)],
+        [FL_I18N.L("INVEST_MARKET_GAIN"), A(s.gain)],
       ];
-    s.paid && l.push(["Paid Out to You", usd(cents(s.paid))]),
-      l.push(["Closing Value", usd(cents(s.close))], ["Return", O(s.ret)]),
-      s.best && l.push(["Best Holding", `${s.best.name} ${T(s.best.r)}`]),
-      s.worst && s.worst.name !== s.best.name && l.push(["Worst Holding", `${s.worst.name} ${T(s.worst.r)}`]),
+    s.paid && l.push([FL_I18N.L("INVEST_PAID_OUT_TO_YOU"), usd(cents(s.paid))]),
+      l.push([FL_I18N.L("INVEST_CLOSING_VALUE"), usd(cents(s.close))], [FL_I18N.L("INVEST_RETURN"), O(s.ret)]),
+      s.best && l.push([FL_I18N.L("INVEST_BEST_HOLDING"), `${s.best.name} ${T(s.best.r)}`]),
+      s.worst && s.worst.name !== s.best.name && l.push([FL_I18N.L("INVEST_WORST_HOLDING"), `${s.worst.name} ${T(s.worst.r)}`]),
       jCard({
-        tag: "Investing",
+        tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
         iconSrc: E,
-        title: "Portfolio Report",
+        title: FL_I18N.L("INVEST_PORTFOLIO_REPORT"),
         lead: i,
         rows: l,
         ok: () => {
@@ -1346,7 +1346,7 @@
       ev.querySelector(".jcw").classList.add("invc", "invr");
     const c = ev.querySelector('[data-c="ok"]') || ev.querySelector(".ev-btn");
     c &&
-      c.insertAdjacentHTML("beforebegin", D(`Your Stocks · ${s.year}`) + '<div style="height:16px"></div>'),
+      c.insertAdjacentHTML("beforebegin", D(FL_I18N.L("STOCKS1900_YOUR_STOCKS", { YEAR: s.year })) + '<div style="height:16px"></div>'),
       e && play("closingBell");
   }
   document.getElementById("ageBtn").addEventListener("click", () => setTimeout(N, 120));
@@ -1359,24 +1359,24 @@
       a = m(o),
       i = s.reports[s.reports.length - 1],
       l = () => G(e);
-    (sTitle.textContent = "STOCK EXCHANGE"),
+    (sTitle.textContent = FL_I18N.L("STOCKS1900_STOCK_EXCHANGE")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = e || openAssets);
     const c = Object.keys(n).filter((e) => r[e]),
       d = (e, t) => {
-        const s = n[e.key] ? " <em>(Owned)</em>" : "";
-        return `<div class="row inv" ${t}>${H(e, o)}<div class="t"><b>${y(e, o)} <em>(${g(e, o)})</em>${s}</b><span>${usd(cents(p(e, o)))} · ${O(P(e, o))} this year</span></div>${DOTS}</div>`;
+        const s = n[e.key] ? ` <em>${FL_I18N.L("INVEST_OWNED")}</em>` : "";
+        return `<div class="row inv" ${t}>${H(e, o)}<div class="t"><b>${y(e, o)} <em>(${g(e, o)})</em>${s}</b><span>${FL_I18N.L("STOCKS1900_THIS_YEAR", { USD: usd(cents(p(e, o))), O: O(P(e, o)) })}</span></div>${DOTS}</div>`;
       };
     var h;
     (sList.innerHTML =
       (c.length || s.reports.length
-        ? `<div class="row" id="osPort"><img src="${E}"><div class="t"><b>Portfolio <em>(${usd(cents(M()))})</em></b><span>${i ? `Last year ${O(i.ret)} · ` : ""}This year ${A(B())}</span></div>${CHEV}</div>`
+        ? `<div class="row" id="osPort"><img src="${E}"><div class="t"><b>${FL_I18N.L("INVEST_PORTFOLIO")} <em>(${usd(cents(M()))})</em></b><span>${FL_I18N.L("STOCKS1900_THIS_YEAR_2", { VALUE: i ? FL_I18N.L("STOCKS1900_LAST_YEAR_2", { O: O(i.ret) }) : "", A: A(B()) })}</span></div>${CHEV}</div>`
         : "") +
-      `<div class="row" id="osStats"><img src="emoji/1f4ca.png"><div class="t"><b>Stats</b><span>View your lifetime performance</span></div>${DOTS}</div>` +
-      `<div class="sec">The Market in ${o} · ${((h = t(o)), `<span style="color:${h >= 0 ? "#2e9a45" : "#c62828"};font-weight:800">${h >= 0 ? "▲" : "▼"} ${Math.abs(100 * h).toFixed(1)}%</span>`)} this year</div>` +
+      `<div class="row" id="osStats"><img src="emoji/1f4ca.png"><div class="t"><b>${FL_I18N.L("ERA_ACTIVITIES_STATS")}</b><span>${FL_I18N.L("INVEST_VIEW_YOUR_LIFETIME_PERFORMANCE")}</span></div>${DOTS}</div>` +
+      `<div class="sec">${FL_I18N.L("STOCKS1900_THE_MARKET_IN_THIS_YEAR", { O: o, VALUE: ((h = t(o)), `<span style="color:${h >= 0 ? "#2e9a45" : "#c62828"};font-weight:800">${h >= 0 ? "▲" : "▼"} ${Math.abs(100 * h).toFixed(1)}%</span>`) })}</div>` +
       (c.length
-        ? '<div class="sec">Your Stocks</div>' +
+        ? `<div class="sec">${FL_I18N.L("STOCKS1900_YOUR_STOCKS_2")}</div>` +
           c
             .map((e) => {
               const t = r[e],
@@ -1386,12 +1386,12 @@
             })
             .join("")
         : "") +
-      '<div class="sec">Popular Right Now</div>' +
+      `<div class="sec">${FL_I18N.L("STOCKS1900_POPULAR_RIGHT_NOW")}</div>` +
       a
         .filter((e) => $(e, o))
         .map((e) => d(e, `data-os="${e.key}"`))
         .join("") +
-      '<div class="sec">All Listed Companies</div>' +
+      `<div class="sec">${FL_I18N.L("STOCKS1900_ALL_LISTED_COMPANIES")}</div>` +
       a
         .filter((e) => !$(e, o))
         .map((e) => d(e, `data-os="${e.key}"`))
@@ -1411,21 +1411,21 @@
               n = o.length ? o.reduce((e, t) => (t.ret < e.ret ? t : e)) : null,
               a = Object.entries(k()).reduce((e, [t, o]) => e + w(t) - o.cost, 0);
             jCard({
-              tag: "Investing",
+              tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
               iconSrc: E,
-              title: "Lifetime Stats",
+              title: FL_I18N.L("INVEST_LIFETIME_STATS"),
               close: e,
-              lead: "Your performance as an investor.",
+              lead: FL_I18N.L("INVEST_YOUR_PERFORMANCE_AS_AN_INVESTOR"),
               rows: [
-                ["Bank Balance", usd(state.money)],
-                ["Stocks Value", usd(cents(M()))],
-                ["Last Year", o.length ? T(o[o.length - 1].ret) : "n/a"],
-                ["Realized Profit", A(t.realized)],
-                ["Unrealized Profit", A(a)],
-                ["Total Profit", A(R())],
-                ["Best Year", s ? `${T(s.ret)} (${s.year})` : "n/a"],
-                ["Worst Year", n ? `${T(n.ret)} (${n.year})` : "n/a"],
-                ["Years Invested", o.length],
+                [FL_I18N.L("SETUP_AND_BANK_BALANCE"), usd(state.money)],
+                [FL_I18N.L("STOCKS1900_STOCKS_VALUE"), usd(cents(M()))],
+                [FL_I18N.L("MONEY_AND_LAST_YEAR"), o.length ? T(o[o.length - 1].ret) : "n/a"],
+                [FL_I18N.L("INVEST_REALIZED_PROFIT"), A(t.realized)],
+                [FL_I18N.L("INVEST_UNREALIZED_PROFIT"), A(a)],
+                [FL_I18N.L("STOCKS1900_TOTAL_PROFIT"), A(R())],
+                [FL_I18N.L("INVEST_BEST_YEAR"), s ? `${T(s.ret)} (${s.year})` : "n/a"],
+                [FL_I18N.L("INVEST_WORST_YEAR"), n ? `${T(n.ret)} (${n.year})` : "n/a"],
+                [FL_I18N.L("INVEST_YEARS_INVESTED"), o.length],
               ],
             }),
               ev.querySelector(".jcw").classList.add("invc");
@@ -1453,24 +1453,24 @@
       a = () => W(e),
       i = () => G(e);
     if (!n.length && !o.reports.length) return i();
-    (sTitle.textContent = "PORTFOLIO"),
+    (sTitle.textContent = FL_I18N.L("INVEST_PORTFOLIO_2")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = i);
     const l = M() || 1,
       c = o.reports[o.reports.length - 1];
     (sList.innerHTML =
-      `<div class="row" id="osTotal"><img src="${E}"><div class="t"><b>Total Portfolio <em>(${usd(cents(M()))})</em></b><span style="display:block">${c ? `Last year ${O(c.ret)}` : "Your yearly report arrives every birthday"}</span><span style="display:block">This Year ${A(B())} · Total Profit ${A(R())}</span></div>${DOTS}</div><div style="padding:6px 12px 2px">${D("Your Stocks")}</div><div class="sec">Assets</div>` +
+      `<div class="row" id="osTotal"><img src="${E}"><div class="t"><b>${FL_I18N.L("INVEST_TOTAL_PORTFOLIO")} <em>(${usd(cents(M()))})</em></b><span style="display:block">${c ? FL_I18N.L("STOCKS1900_LAST_YEAR", { O: O(c.ret) }) : FL_I18N.L("STOCKS1900_YOUR_YEARLY_REPORT_ARRIVES_EVERY")}</span><span style="display:block">${FL_I18N.L("STOCKS1900_THIS_YEAR_TOTAL_PROFIT", { A: A(B()), A_2: A(R()) })}</span></div>${DOTS}</div><div style="padding:6px 12px 2px">${D(FL_I18N.L("STOCKS1900_YOUR_STOCKS_2"))}</div><div class="sec">${FL_I18N.L("GAME_HTML_ASSETS")}</div>` +
       n
         .map((e) => {
           const o = r[e],
             n = s[e],
             a = w(e);
-          return `<div class="row inv" data-oh="${e}">${H(o, t)}<div class="t"><b>${y(o, t)} <em>(Stock)</em></b><span>${usd(cents(a))} · ${Math.round((a / l) * 100)}% · ${A(a - n.cost)}</span></div>${DOTS}</div>`;
+          return `<div class="row inv" data-oh="${e}">${H(o, t)}<div class="t"><b>${y(o, t)} <em>${FL_I18N.L("STOCKS1900_STOCK")}</em></b><span>${usd(cents(a))} · ${Math.round((a / l) * 100)}% · ${A(a - n.cost)}</span></div>${DOTS}</div>`;
         })
         .join("") +
       (n.length
-        ? '<div class="shopbtn" id="osSellAll"><img src="emoji/1f4b8.png" alt=""><span>Sell Everything...</span></div>'
+        ? `<div class="shopbtn" id="osSellAll"><img src="emoji/1f4b8.png" alt=""><span>${FL_I18N.L("INVEST_SELL_EVERYTHING")}</span></div>`
         : "")),
       (sList.scrollTop = 0),
       (document.getElementById("osTotal").onclick = () => {
@@ -1488,8 +1488,8 @@
         play("choice");
         const e = cents(M());
         iosConfirm(
-          "Sell Everything",
-          `Sell all ${n.length} stock${1 === n.length ? "" : "s"} for about ${usd(e)}?`,
+          FL_I18N.L("ERA_ACTIVITIES_SELL_EVERYTHING"),
+          FL_I18N.L("STOCKS1900_SELL_ALL_STOCK_FOR_ABOUT", { LENGTH: n.length, VALUE: 1 === n.length ? "" : "s", USD: usd(e) }),
           () => {
             let e = 0,
               t = 0;
@@ -1503,16 +1503,16 @@
               (o.flow = cents(o.flow - e)),
               (o.realized = cents(o.realized + t)),
               renderStats(),
-              say(`I sold all of my stocks for ${usd(e)}.`),
+              say(FL_I18N.L("STOCKS1900_I_SOLD_ALL_OF_MY", { USD: usd(e) })),
               play("coins"),
               notice(
-                "Cashed out",
-                "You sold everything in your portfolio.",
+                FL_I18N.L("INVEST_CASHED_OUT"),
+                FL_I18N.L("INVEST_YOU_SOLD_EVERYTHING_IN_YOUR"),
                 a,
                 !0,
                 L([
-                  ["Proceeds", usd(e)],
-                  [t >= 0 ? "Profit" : "Loss", usd(Math.abs(t))],
+                  [FL_I18N.L("INVEST_PROCEEDS"), usd(e)],
+                  [t >= 0 ? FL_I18N.L("INVEST_PROFIT") : FL_I18N.L("INVEST_LOSS"), usd(Math.abs(t))],
                 ]),
               );
           },
@@ -1523,7 +1523,7 @@
   function q(e, { lab: t, max: o, step: s, value: n, fmt: a, preview: r }) {
     e.insertAdjacentHTML(
       "beforebegin",
-      `<div class="inv-sl"><div class="lab">${t}<span id="invQty"></span></div>\n      <input type="range" id="invRange" min="0" max="${o}" step="${s}" value="${n}"${o ? "" : " disabled"}></div>\n      <div class="inv-q"><button data-q=".25">25%</button><button data-q=".5">50%</button><button data-q="1">${t.startsWith("Sell") ? "All" : "Max"}</button></div>\n      <div class="inv-cost" id="invCost"></div>`,
+      `<div class="inv-sl"><div class="lab">${t}<span id="invQty"></span></div>\n      <input type="range" id="invRange" min="0" max="${o}" step="${s}" value="${n}"${o ? "" : " disabled"}></div>\n      <div class="inv-q"><button data-q=".25">25%</button><button data-q=".5">50%</button><button data-q="1">${t.startsWith("Sell") ? FL_I18N.L("JOBS_AND_ALL") : FL_I18N.L("CRIME_AND_MAX")}</button></div>\n      <div class="inv-cost" id="invCost"></div>`,
     );
     const i = document.getElementById("invRange"),
       l = () => {
@@ -1549,57 +1549,57 @@
   function z(e, t) {
     const o = u();
     if (!(o >= e.from && (!e.to || o <= e.to)))
-      return notice("Delisted", `${y(e, o)} isn't traded anymore.`, t, !0);
+      return notice(FL_I18N.L("INVEST_DELISTED"), FL_I18N.L("STOCKS1900_ISN_T_TRADED_ANYMORE", { Y: y(e, o) }), t, !0);
     const s = p(e, o),
       n = state.money / s,
       a = n >= 10 ? 1 : n >= 1 ? 0.1 : 0.01,
       r = Math.max(0, +(Math.floor(n / a + 1e-9) * a).toFixed(2)),
       i = k()[e.key],
       l = [
-        ["Stock", `${y(e, o)} (${g(e, o)})`],
-        ["Current Price", usd(cents(s))],
-        ["1-Yr Return", T(P(e, o))],
-        [`Since ${Math.max(e.from, o - 10)}`, T(P(e, o, 10))],
+        [FL_I18N.L("INVEST_STOCK"), `${y(e, o)} (${g(e, o)})`],
+        [FL_I18N.L("INVEST_CURRENT_PRICE"), usd(cents(s))],
+        [FL_I18N.L("INVEST_1_YR_RETURN"), T(P(e, o))],
+        [FL_I18N.L("STOCKS1900_SINCE", { MAX: Math.max(e.from, o - 10) }), T(P(e, o, 10))],
         [
-          "Risk",
+          FL_I18N.L("INVEST_RISK"),
           e.beta >= 1.4
-            ? "High: big swings with the market"
+            ? FL_I18N.L("STOCKS1900_HIGH_BIG_SWINGS_WITH_THE")
             : e.beta >= 1
-              ? "Moderate: moves with the market"
-              : "Lower: steadier than the market",
+              ? FL_I18N.L("STOCKS1900_MODERATE_MOVES_WITH_THE_MARKET")
+              : FL_I18N.L("STOCKS1900_LOWER_STEADIER_THAN_THE_MARKET"),
         ],
       ];
     if (i) {
       const t = w(e.key);
       l.push(
-        ["You Own", I(C(e.key))],
-        ["Holding Value", usd(cents(t))],
-        ["Cost Basis", usd(cents(i.cost))],
-        ["Unrealized", A(t - i.cost)],
+        [FL_I18N.L("TIMBER_METALS_YOU_OWN"), I(C(e.key))],
+        [FL_I18N.L("INVEST_HOLDING_VALUE"), usd(cents(t))],
+        [FL_I18N.L("INVEST_COST_BASIS"), usd(cents(i.cost))],
+        [FL_I18N.L("INVEST_UNREALIZED"), A(t - i.cost)],
       );
     }
     let c = () => 0;
     jCard({
-      tag: "Investing",
+      tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
       iconSrc: v(e, o),
       title: y(e, o),
       close: t,
       rows: l,
-      lead: `${e.why}.${$(e, o) ? " Everyone is talking about this stock." : ""}`,
+      lead: `${e.why}.${$(e, o) ? FL_I18N.L("STOCKS1900_EVERYONE_IS_TALKING_ABOUT_THIS") : ""}`,
       choices: [
         [
-          "Buy it",
+          FL_I18N.L("MILEV_GREENBERETS_BUY_IT"),
           () =>
             (function (e, t, o) {
-              if (state.age < 16) return notice("Too young", "You must be at least 16 to buy stocks.", o, !0);
+              if (state.age < 16) return notice(FL_I18N.L("JOBS_AND_TOO_YOUNG_2"), FL_I18N.L("STOCKS1900_YOU_MUST_BE_AT_LEAST"), o, !0);
               const s = u(),
                 n = p(e, s),
                 a = cents(t * n),
                 r = S();
-              if (!t) return notice("Investing", "You didn't pick how many to buy.", o, !0);
+              if (!t) return notice(FL_I18N.L("SPEND_EVENTS_INVESTING"), FL_I18N.L("INVEST_YOU_DIDN_T_PICK_HOW"), o, !0);
               if (a > state.money)
-                return notice("Insufficient funds", `You can't afford that much ${y(e, s)}.`, o, !0);
-              iosConfirm("Confirm Purchase", `Buy ${I(t)} of ${g(e, s)} for ${usd(a)}?`, () => {
+                return notice(FL_I18N.L("INVEST_INSUFFICIENT_FUNDS"), FL_I18N.L("STOCKS1900_YOU_CAN_T_AFFORD_THAT", { Y: y(e, s) }), o, !0);
+              iosConfirm(FL_I18N.L("INVEST_CONFIRM_PURCHASE"), FL_I18N.L("STOCKS1900_BUY_OF_FOR", { I: I(t), G: g(e, s), USD: usd(a) }), () => {
                 Object.keys(r.hold).length || r.reports.length || (r.open = 0),
                   (state.money = cents(state.money - a)),
                   (r.flow = cents(r.flow + a)),
@@ -1608,18 +1608,18 @@
                 (i.sh += a / f(e, s)),
                   (i.cost = cents(i.cost + a)),
                   play("coins"),
-                  say(`I bought ${I(t)} of ${y(e, s)} for ${usd(a)}.`),
+                  say(FL_I18N.L("STOCKS1900_I_BOUGHT_OF_FOR", { I: I(t), Y: y(e, s), USD: usd(a) })),
                   notice(
-                    "Shareholder",
-                    `You bought ${I(t)} of ${y(e, s)}.`,
+                    FL_I18N.L("INVEST_SHAREHOLDER"),
+                    FL_I18N.L("STOCKS1900_YOU_BOUGHT_OF", { I: I(t), Y: y(e, s) }),
                     o,
                     !0,
                     L([
-                      ["Stock", `${y(e, s)} (${g(e, s)})`],
-                      ["Price", usd(cents(n))],
-                      ["Paid", usd(a)],
-                      ["Cash Left", usd(state.money)],
-                      ["Current Holding", `${I(C(e.key))} (${usd(cents(w(e.key)))})`],
+                      [FL_I18N.L("INVEST_STOCK"), `${y(e, s)} (${g(e, s)})`],
+                      [FL_I18N.L("HOUSING_CARS_PRICE"), usd(cents(n))],
+                      [FL_I18N.L("ACCOUNT_SECURITY_PAID"), usd(a)],
+                      [FL_I18N.L("INVEST_CASH_LEFT"), usd(state.money)],
+                      [FL_I18N.L("INVEST_CURRENT_HOLDING"), `${I(C(e.key))} (${usd(cents(w(e.key)))})`],
                     ]),
                   );
               });
@@ -1638,7 +1638,7 @@
         value: r ? Math.max(a, +(Math.floor(r / 2 / a) * a).toFixed(2)) : 0,
         fmt: (e) => (a < 1 ? "" + +e.toFixed(2) : e.toLocaleString("en-US")),
         preview: (e) =>
-          `<b>Cost:</b> ${usd(cents(e * s))}<small>${usd(cents(s))} each · ${usd(cents(Math.max(0, state.money - e * s)))} cash left</small>`,
+          `<b>${FL_I18N.L("RELATIONSHIPS_AND_COST")}</b> ${usd(cents(e * s))}<small>${FL_I18N.L("STOCKS1900_EACH_CASH_LEFT", { USD: usd(cents(s)), USD_2: usd(cents(Math.max(0, state.money - e * s))) })}</small>`,
       }));
   }
   function V(e, t) {
@@ -1649,25 +1649,25 @@
     const a = w(e),
       i = () => V(e, t),
       l = [
-        ["Current Holding", I(C(e))],
-        ["Stock", `${y(o, n)} (${g(o, n)})`],
-        ["Current Price", usd(cents(p(o, n)))],
-        ["1-Yr Return", T(P(o, n))],
-        ["Current Value", usd(cents(a))],
-        ["Cost Basis", usd(cents(s.cost))],
-        ["Unrealized", A(a - s.cost)],
+        [FL_I18N.L("INVEST_CURRENT_HOLDING"), I(C(e))],
+        [FL_I18N.L("INVEST_STOCK"), `${y(o, n)} (${g(o, n)})`],
+        [FL_I18N.L("INVEST_CURRENT_PRICE"), usd(cents(p(o, n)))],
+        [FL_I18N.L("INVEST_1_YR_RETURN"), T(P(o, n))],
+        [FL_I18N.L("INVEST_CURRENT_VALUE"), usd(cents(a))],
+        [FL_I18N.L("INVEST_COST_BASIS"), usd(cents(s.cost))],
+        [FL_I18N.L("INVEST_UNREALIZED"), A(a - s.cost)],
       ];
     jCard({
-      tag: "Investing",
+      tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
       iconSrc: v(o, n),
       title: y(o, n),
       close: t,
       rows: l,
       lead: "",
       choices: [
-        ...(n <= (o.to || 9999) ? [["Buy more of this stock", () => setTimeout(() => z(o, i), 50)]] : []),
+        ...(n <= (o.to || 9999) ? [[FL_I18N.L("STOCKS1900_BUY_MORE_OF_THIS_STOCK"), () => setTimeout(() => z(o, i), 50)]] : []),
         [
-          "Sell some of it",
+          FL_I18N.L("INVEST_SELL_SOME_OF_IT"),
           () =>
             setTimeout(
               () =>
@@ -1679,32 +1679,32 @@
                     i = w(e) / a;
                   let l = () => a;
                   jCard({
-                    tag: "Investing",
+                    tag: FL_I18N.L("SPEND_EVENTS_INVESTING"),
                     iconSrc: v(o, n),
                     title: y(o, n),
                     close: t,
-                    lead: "Sell some of your shares today!",
+                    lead: FL_I18N.L("STOCKS1900_SELL_SOME_OF_YOUR_SHARES"),
                     rows: [
-                      ["Current Holding", `${I(a)} (${usd(cents(w(e)))})`],
-                      ["Stock", `${y(o, n)} (${g(o, n)})`],
-                      ["Current Price", usd(cents(p(o, n)))],
+                      [FL_I18N.L("INVEST_CURRENT_HOLDING"), `${I(a)} (${usd(cents(w(e)))})`],
+                      [FL_I18N.L("INVEST_STOCK"), `${y(o, n)} (${g(o, n)})`],
+                      [FL_I18N.L("INVEST_CURRENT_PRICE"), usd(cents(p(o, n)))],
                     ],
                     choices: [
                       [
-                        "Sell it",
+                        FL_I18N.L("MILEV_RAIDERS_SELL_IT"),
                         () =>
                           (function (e, t, o) {
                             const s = r[e],
                               n = k()[e],
                               a = u(),
                               i = C(e);
-                            if (!t) return notice("Investing", "You didn't pick how many to sell.", o, !0);
+                            if (!t) return notice(FL_I18N.L("SPEND_EVENTS_INVESTING"), FL_I18N.L("INVEST_YOU_DIDN_T_PICK_HOW_3"), o, !0);
                             const l = t >= i - 0.005,
                               c = l ? 1 : t / i,
                               d = cents(w(e) * c);
                             iosConfirm(
-                              "Confirm Sale",
-                              `Sell ${l ? "all of your" : I(t) + " of"} ${g(s, a)}${l ? " shares" : ""} for ${usd(d)}?`,
+                              FL_I18N.L("INVEST_CONFIRM_SALE"),
+                              FL_I18N.L("STOCKS1900_SELL_FOR", { VALUE: l ? FL_I18N.L("INVEST_ALL_OF_YOUR") : I(t) + " of", G: g(s, a), VALUE_2: l ? " shares" : "", USD: usd(d) }),
                               () => {
                                 const r = S(),
                                   h = cents(n.cost * c),
@@ -1717,20 +1717,20 @@
                                   play("coins"),
                                   say(
                                     l
-                                      ? `I sold all of my ${y(s, a)} stock for ${usd(d)}.`
-                                      : `I sold ${I(t)} of ${y(s, a)} for ${usd(d)}.`,
+                                      ? FL_I18N.L("STOCKS1900_I_SOLD_ALL_OF_MY_2", { Y: y(s, a), USD: usd(d) })
+                                      : FL_I18N.L("STOCKS1900_I_SOLD_OF_FOR", { I: I(t), Y: y(s, a), USD: usd(d) }),
                                   ),
                                   notice(
-                                    l ? "I'm out" : "Cashing out",
+                                    l ? FL_I18N.L("INVEST_I_M_OUT") : FL_I18N.L("INVEST_CASHING_OUT"),
                                     l
-                                      ? `You sold all of your ${y(s, a)} shares.`
-                                      : `You sold ${I(t)} of ${y(s, a)}.`,
+                                      ? FL_I18N.L("STOCKS1900_YOU_SOLD_ALL_OF_YOUR", { Y: y(s, a) })
+                                      : FL_I18N.L("STOCKS1900_YOU_SOLD_OF", { I: I(t), Y: y(s, a) }),
                                     o,
                                     !0,
                                     L([
-                                      ["Sold Amount", `${I(l ? i : t)} (${usd(d)})`],
-                                      ["Cost Basis Removed", usd(h)],
-                                      [u >= 0 ? "Realized Profit" : "Realized Loss", usd(Math.abs(u))],
+                                      [FL_I18N.L("INVEST_SOLD_AMOUNT"), `${I(l ? i : t)} (${usd(d)})`],
+                                      [FL_I18N.L("INVEST_COST_BASIS_REMOVED"), usd(h)],
+                                      [u >= 0 ? FL_I18N.L("INVEST_REALIZED_PROFIT") : FL_I18N.L("INVEST_REALIZED_LOSS"), usd(Math.abs(u))],
                                     ]),
                                   );
                               },
@@ -1744,7 +1744,7 @@
                   const c = Number.isInteger(+(+a).toFixed(6)) ? 1 : 0.01,
                     d = 1 === c ? Math.round(a) : +(+a).toFixed(2);
                   l = q(ev.querySelector(".ev-btn"), {
-                    lab: `Sell ${g(o, n)}`,
+                    lab: FL_I18N.L("STOCKS1900_SELL", { G: g(o, n) }),
                     max: d,
                     step: c,
                     value: d,
@@ -1753,7 +1753,7 @@
                       const t = Math.min(1, e / a),
                         o = e * i,
                         n = s.cost * t;
-                      return `<b>Proceeds:</b> ${usd(cents(o))}<small>Cost basis removed ${usd(cents(n))} · ${o - n >= 0 ? "profit" : "loss"} ${usd(cents(Math.abs(o - n)))}</small>`;
+                      return `<b>${FL_I18N.L("INVEST_PROCEEDS_2")}</b> ${usd(cents(o))}<small>${FL_I18N.L("INVEST_COST_BASIS_REMOVED_2", { USD: usd(cents(n)), VALUE: o - n >= 0 ? "profit" : "loss", USD_2: usd(cents(Math.abs(o - n))) })}</small>`;
                     },
                   });
                 })(e, t),

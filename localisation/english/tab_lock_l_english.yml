@@ -1,0 +1,7 @@
+﻿l_english:
+ TAB_LOCK_SAVING_YOUR_LIFE:0 "Saving your life..."
+ TAB_LOCK_PLAYING_IN_ANOTHER_TAB:0 "Playing in another tab"
+ TAB_LOCK_YOU_OPENED_NABLOOLIFE_IN_ANOTHER:0 "You opened NaBlooLife in another tab, so this one was paused and your life was saved."
+ TAB_LOCK_ALREADY_OPEN:0 "Already open"
+ TAB_LOCK_NABLOOLIFE_IS_ALREADY_OPEN_IN:0 "NaBlooLife is already open in another tab. Playing here will save and pause the other tab so your life doesn't get overwritten."
+ TAB_LOCK_PLAY_HERE:0 "Play here"

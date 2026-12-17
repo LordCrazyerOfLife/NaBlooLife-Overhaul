@@ -27,7 +27,7 @@
 // =================================================================================================
 
 function openTaverns() {
-  sTitle.textContent = "TAVERNS";
+  sTitle.textContent = FL_I18N.L("ERA_ACTIVITIES_TAVERNS");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
@@ -35,17 +35,17 @@ function openTaverns() {
   const taverns = [
     {
       id: "home",
-      name: state.country === "us" ? "The Village Saloon" : "The Village Tavern",
-      town: "Just down the road",
+      name: state.country === "us" ? L("ERA_ACTIVITIES_THE_VILLAGE_SALOON") : L("ERA_ACTIVITIES_THE_VILLAGE_TAVERN"),
+      town: L("ERA_ACTIVITIES_JUST_DOWN_THE_ROAD"),
       kind: "home",
     },
     ...TAVERNS().filter((tavern) => tavern.town !== state.city),
   ];
-  sList.innerHTML = `<div class="sec">${hasHorse("ride") ? "Riding your own horse" : "By foot or stagecoach"}</div>${taverns
+  sList.innerHTML = `<div class="sec">${hasHorse("ride") ? L("ERA_ACTIVITIES_RIDING_YOUR_OWN_HORSE") : L("ERA_ACTIVITIES_BY_FOOT_OR_STAGECOACH")}</div>${taverns
     .map((tavern) => {
       const visited = done[`tav_${tavern.id}`] === state.age;
       const fare = tavernFare(tavern);
-      return `<div class="row${visited ? " dis" : ""}" data-tav="${tavern.id}"><img src="emoji/1f37a.png" alt=""><div class="t"><b>${tavern.name}</b><span>${tavern.town}${tavern.id === "home" ? "" : " · " + (visited ? "visited this year" : `trip costs ${usd(eraCash(fare))}`)}${tavern.id === "home" && visited ? " · visited this year" : ""}</span></div>${visited ? "" : DOTS}</div>`;
+      return `<div class="row${visited ? " dis" : ""}" data-tav="${tavern.id}"><img src="emoji/1f37a.png" alt=""><div class="t"><b>${tavern.name}</b><span>${tavern.town}${tavern.id === "home" ? "" : " · " + (visited ? L("ERA_ACTIVITIES_VISITED_THIS_YEAR") : L("ERA_ACTIVITIES_TRIP_COSTS", { USD: usd(eraCash(fare)) }))}${tavern.id === "home" && visited ? FL_I18N.L("ERA_ACTIVITIES_VISITED_THIS_YEAR_2") : ""}</span></div>${visited ? "" : DOTS}</div>`;
     })
     .join("")}`;
   sList.scrollTop = 0;
@@ -63,11 +63,11 @@ function openTaverns() {
 function visitTavern(tavern) {
   const done = (state.eraDone ||= {});
   const fare = tavernFare(tavern);
-  const place = tavern.id === "home" ? "the tavern" : tavern.name;
+  const place = tavern.id === "home" ? L("ERA_ACTIVITIES_THE_TAVERN") : tavern.name;
   if (fare && state.money < eraCash(fare) + eraCash(0.05)) {
     return notice(
-      "Not enough money",
-      `The trip to ${tavern.town} costs ${usd(eraCash(fare))}, plus money for drinks.`,
+      L("MY_JOB_NOT_ENOUGH_MONEY"),
+      L("ERA_ACTIVITIES_THE_TRIP_TO_COSTS_PLUS", { TOWN: tavern.town, USD: usd(eraCash(fare)) }),
       null,
       true,
     );
@@ -80,18 +80,18 @@ function visitTavern(tavern) {
     if (hasHorse("ride")) {
       play("gallop");
     }
-    say(`I ${hasHorse("ride") ? "rode" : "took the stagecoach"} to ${tavern.town} to visit ${tavern.name}.`);
+    say(L("ERA_ACTIVITIES_I_TO_TO_VISIT", { VALUE: hasHorse("ride") ? "rode" : L("ERA_ACTIVITIES_TOOK_THE_STAGECOACH"), TOWN: tavern.town, NAME: tavern.name }));
   }
   play("tavern");
   const region = tavern.reg && MINE_REGIONS().find((item) => item.k === tavern.reg);
   const faro = tavern.kind === "west" || (tavern.kind === "mining" && state.country === "us");
   const menu = [
     [
-      "Have a pint",
+      L("ERA_ACTIVITIES_HAVE_A_PINT"),
       [
         [
           1,
-          `I had a pint of ale at ${place}.`,
+          L("ERA_ACTIVITIES_I_HAD_A_PINT_OF", { PLACE: place }),
           {
             Happiness: 5,
             Health: -1,
@@ -101,11 +101,11 @@ function visitTavern(tavern) {
       ],
     ],
     [
-      "Buy a round for everyone",
+      L("ERA_ACTIVITIES_BUY_A_ROUND_FOR_EVERYONE"),
       [
         [
           1,
-          `I bought a round for everyone at ${place}. They cheered my name!`,
+          L("ERA_ACTIVITIES_I_BOUGHT_A_ROUND_FOR", { PLACE: place }),
           {
             Happiness: 8,
             Respect: 3,
@@ -115,11 +115,11 @@ function visitTavern(tavern) {
       ],
     ],
     [
-      faro ? "Play faro" : "Play cards",
+      faro ? L("ERA_ACTIVITIES_PLAY_FARO") : L("ERA_ACTIVITIES_PLAY_CARDS"),
       [
         [
           1,
-          `I won a game of ${faro ? "faro" : "cards"} at ${place}.`,
+          L("ERA_ACTIVITIES_I_WON_A_GAME_OF", { VALUE: faro ? "faro" : "cards", PLACE: place }),
           {
             Happiness: 5,
             money: faro ? 1 : 0.5,
@@ -127,7 +127,7 @@ function visitTavern(tavern) {
         ],
         [
           faro ? 2 : 1,
-          `I lost a game of ${faro ? "faro" : "cards"} at ${place}.`,
+          L("ERA_ACTIVITIES_I_LOST_A_GAME_OF", { VALUE: faro ? "faro" : "cards", PLACE: place }),
           {
             Happiness: -3,
             money: faro ? -1 : -0.5,
@@ -136,11 +136,11 @@ function visitTavern(tavern) {
       ],
     ],
     [
-      "Start a brawl",
+      L("ERA_ACTIVITIES_START_A_BRAWL"),
       [
         [
           1,
-          `I started a brawl at ${place} and won!`,
+          L("ERA_ACTIVITIES_I_STARTED_A_BRAWL_AT", { PLACE: place }),
           {
             Happiness: 6,
             Health: -3,
@@ -149,7 +149,7 @@ function visitTavern(tavern) {
         ],
         [
           1,
-          `I started a brawl at ${place} and got knocked out cold.`,
+          L("ERA_ACTIVITIES_I_STARTED_A_BRAWL_AT_2", { PLACE: place }),
           {
             Happiness: -6,
             Health: -12,
@@ -160,13 +160,13 @@ function visitTavern(tavern) {
     ],
   ];
   const flavor = {
-    home: "The tavern is warm, loud and smells of ale. What will you do?",
-    city: `${tavern.name} in ${tavern.town} is packed with merchants, sailors and gentlemen. What will you do?`,
-    west: `Spurs jingle and a piano plays as you push through the swinging doors of ${tavern.name}. What will you do?`,
-    mining: `${tavern.name} in ${tavern.town} is full of dusty miners swapping stories about rich strikes. What will you do?`,
+    home: L("ERA_ACTIVITIES_THE_TAVERN_IS_WARM_LOUD"),
+    city: L("ERA_ACTIVITIES_IN_IS_PACKED_WITH_MERCHANTS", { NAME: tavern.name, TOWN: tavern.town }),
+    west: L("ERA_ACTIVITIES_SPURS_JINGLE_AND_A_PIANO", { NAME: tavern.name }),
+    mining: L("ERA_ACTIVITIES_IN_IS_FULL_OF_DUSTY", { NAME: tavern.name, TOWN: tavern.town }),
   }[tavern.kind];
   jCard({
-    tag: tavern.id === "home" ? "Tavern" : tavern.town,
+    tag: tavern.id === "home" ? FL_I18N.L("ERA_ACTIVITIES_TAVERN") : tavern.town,
     iconSrc: "emoji/1f37a.png",
     title: tavern.name,
     lead: flavor,
@@ -184,13 +184,13 @@ function visitTavern(tavern) {
       ...(region
         ? [
             [
-              "Buy a miner a drink for a tip",
+              L("ERA_ACTIVITIES_BUY_A_MINER_A_DRINK"),
               () => {
                 const mine = mineSt();
                 if (!chance(0.45) || mine.caves.length >= 6) {
                   return eraResult(tavern.name, "emoji/1f37a.png", [
                     1,
-                    `I bought an old miner a drink at ${place}, but his stories didn't lead anywhere.`,
+                    L("ERA_ACTIVITIES_I_BOUGHT_AN_OLD_MINER", { PLACE: place }),
                     {
                       Happiness: 2,
                       money: -0.1,
@@ -201,7 +201,7 @@ function visitTavern(tavern) {
                 mine.caves.push(cave);
                 eraResult(tavern.name, "emoji/1f37a.png", [
                   1,
-                  `I bought an old miner a drink at ${place} and he told me where to find ${cave.name} in the ${region.name}. I marked it on my map.`,
+                  L("ERA_ACTIVITIES_I_BOUGHT_AN_OLD_MINER_2", { PLACE: place, NAME: cave.name, NAME_2: region.name }),
                   {
                     Happiness: 4,
                     money: -0.1,
@@ -222,27 +222,27 @@ function eraExtra() {
   const job = state.job;
   const done = (state.eraDone ||= {});
   if (!job) {
-    return notice("No job", "You need a job before you can work extra hours.", null, true);
+    return notice(L("ERA_ACTIVITIES_NO_JOB"), L("ERA_ACTIVITIES_YOU_NEED_A_JOB_BEFORE"), null, true);
   }
   if (done.extra === state.age) {
-    return notice("Not again", "You already worked extra hours this year.", null, true);
+    return notice(L("MARKET_HORSES_NOT_AGAIN"), L("ERA_ACTIVITIES_YOU_ALREADY_WORKED_EXTRA_HOURS"), null, true);
   }
   const low = cents(Math.max(0.01, job.pay * 0.06));
   const high = cents(Math.max(0.02, job.pay * 0.15));
   jCard({
-    tag: "Activity",
+    tag: FL_I18N.L("MONEY_AND_ACTIVITY"),
     iconSrc: "emoji/1f528.png",
-    title: "Work Extra Hours",
-    lead: `Your employer at ${job.emp} could use extra hands. How hard will you work?`,
+    title: L("MARKET_HORSES_WORK_EXTRA_HOURS"),
+    lead: L("ERA_ACTIVITIES_YOUR_EMPLOYER_AT_COULD_USE", { EMP: job.emp }),
     close: true,
     choices: [
       [
-        "Stay a few extra hours",
+        L("ERA_ACTIVITIES_STAY_A_FEW_EXTRA_HOURS"),
         () => {
           done.extra = state.age;
-          eraResult("Work Extra Hours", "", [
+          eraResult(L("MARKET_HORSES_WORK_EXTRA_HOURS"), "", [
             1,
-            `I worked a few extra hours as ${/^[aeiou]/i.test(job.t) ? "an" : "a"} ${job.t.toLowerCase()} and earned ${usd(low)}.`,
+            L("ERA_ACTIVITIES_I_WORKED_A_FEW_EXTRA", { VALUE: /^[aeiou]/i.test(job.t) ? "an" : "a", TO_LOWER_CASE: job.t.toLowerCase(), USD: usd(low) }),
             {
               cash: low,
               Health: -2,
@@ -252,12 +252,12 @@ function eraExtra() {
         },
       ],
       [
-        "Work through the night",
+        L("ERA_ACTIVITIES_WORK_THROUGH_THE_NIGHT"),
         () => {
           done.extra = state.age;
-          eraResult("Work Extra Hours", "", [
+          eraResult(L("MARKET_HORSES_WORK_EXTRA_HOURS"), "", [
             1,
-            `I worked through the night and earned ${usd(high)}. I'm exhausted.`,
+            L("ERA_ACTIVITIES_I_WORKED_THROUGH_THE_NIGHT", { USD: usd(high) }),
             {
               cash: high,
               Health: -6,
@@ -272,7 +272,7 @@ function eraExtra() {
 function eraLetter() {
   const done = (state.eraDone ||= {});
   if (done.letter === state.age) {
-    return notice("Not again", "You already wrote a letter this year.", null, true);
+    return notice(L("MARKET_HORSES_NOT_AGAIN"), L("ERA_ACTIVITIES_YOU_ALREADY_WROTE_A_LETTER"), null, true);
   }
   const people = [
     ...state.parents
@@ -287,13 +287,13 @@ function eraLetter() {
       .map((person) => [person, `${person.first} ${person.last || ""}`.trim()]),
   ].slice(0, 5);
   if (!people.length) {
-    return notice("Nobody to write to", "You have no one to write a letter to.", null, true);
+    return notice(L("ERA_ACTIVITIES_NOBODY_TO_WRITE_TO"), L("ERA_ACTIVITIES_YOU_HAVE_NO_ONE_TO"), null, true);
   }
   jCard({
-    tag: "Activity",
+    tag: FL_I18N.L("MONEY_AND_ACTIVITY"),
     iconSrc: "freelife/apple/2709-fe0f.png",
-    title: "Write a Letter",
-    lead: `Who will you write to? Postage costs ${usd(eraCash(0.03))}.`,
+    title: L("MARKET_HORSES_WRITE_A_LETTER"),
+    lead: L("ERA_ACTIVITIES_WHO_WILL_YOU_WRITE_TO", { USD: usd(eraCash(0.03)) }),
     close: true,
     choices: people.map(([who, label]) => [
       label,
@@ -301,9 +301,9 @@ function eraLetter() {
         done.letter = state.age;
         const delta = rint(4, 10);
         who.rel = clamp((who.rel ?? 60) + delta);
-        eraResult("Write a Letter", "", [
+        eraResult(L("MARKET_HORSES_WRITE_A_LETTER"), "", [
           1,
-          `I wrote a heartfelt letter to ${label.replace(/ \(.*\)$/, "")}.`,
+          L("ERA_ACTIVITIES_I_WROTE_A_HEARTFELT_LETTER", { REPLACE: label.replace(/ \(.*\)$/, "") }),
           {
             Happiness: 4,
             Respect: 1,
@@ -321,24 +321,24 @@ function eraLetter() {
 function eraSociety() {
   const done = (state.eraDone ||= {});
   if (done.society === state.age) {
-    return notice("Not again", "You already went to a society meeting this year.", null, true);
+    return notice(L("MARKET_HORSES_NOT_AGAIN"), L("ERA_ACTIVITIES_YOU_ALREADY_WENT_TO_A"), null, true);
   }
-  const clubName = PG() === "f" ? "Ladies' Club" : "Gentlemen's Club";
+  const clubName = PG() === "f" ? L("ERA_ACTIVITIES_LADIES_CLUB") : L("ERA_ACTIVITIES_GENTLEMEN_S_CLUB");
   if (state.society) {
     return jCard({
-      tag: "Activity",
+      tag: FL_I18N.L("MONEY_AND_ACTIVITY"),
       iconSrc: "emoji/1f3a9.png",
       title: state.society,
-      lead: `You're a member of the ${state.society}.`,
+      lead: L("ERA_ACTIVITIES_YOU_RE_A_MEMBER_OF", { SOCIETY: state.society }),
       close: true,
       choices: [
         [
-          "Attend a meeting",
+          L("ERA_ACTIVITIES_ATTEND_A_MEETING"),
           () => {
             done.society = state.age;
             eraResult(state.society, "", [
               1,
-              `I attended a meeting of the ${state.society}.`,
+              L("ERA_ACTIVITIES_I_ATTENDED_A_MEETING_OF", { SOCIETY: state.society }),
               {
                 Happiness: 4,
                 Smarts: 2,
@@ -348,9 +348,9 @@ function eraSociety() {
           },
         ],
         [
-          "Resign my membership",
+          L("ERA_ACTIVITIES_RESIGN_MY_MEMBERSHIP"),
           () => {
-            say(`I resigned from the ${state.society}.`);
+            say(L("ERA_ACTIVITIES_I_RESIGNED_FROM_THE", { SOCIETY: state.society }));
             state.society = null;
           },
           "gray",
@@ -360,13 +360,13 @@ function eraSociety() {
   }
   const club = (name, cost, effects) => () => {
     if (state.money < eraCash(cost)) {
-      return notice("Not enough money", `The ${name} charges ${usd(eraCash(cost))} to join.`, null, true);
+      return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("ERA_ACTIVITIES_THE_CHARGES_TO_JOIN", { NAME: name, USD: usd(eraCash(cost)) }), null, true);
     }
     done.society = state.age;
     state.society = name;
-    eraResult("Join a Society", "", [
+    eraResult(L("MARKET_HORSES_JOIN_A_SOCIETY"), "", [
       1,
-      `I joined the ${name}.`,
+      L("ERA_ACTIVITIES_I_JOINED_THE", { NAME: name }),
       {
         ...effects,
         money: -cost,
@@ -374,15 +374,15 @@ function eraSociety() {
     ]);
   };
   jCard({
-    tag: "Activity",
+    tag: FL_I18N.L("MONEY_AND_ACTIVITY"),
     iconSrc: "emoji/1f3a9.png",
-    title: "Join a Society",
-    lead: "Which society will you join?",
+    title: L("MARKET_HORSES_JOIN_A_SOCIETY"),
+    lead: L("ERA_ACTIVITIES_WHICH_SOCIETY_WILL_YOU_JOIN"),
     close: true,
     choices: [
       [
-        `Literary Society (${usd(eraCash(5))})`,
-        club("Literary Society", 5, {
+        L("ERA_ACTIVITIES_LITERARY_SOCIETY", { USD: usd(eraCash(5)) }),
+        club(L("ERA_ACTIVITIES_LITERARY_SOCIETY_2"), 5, {
           Smarts: 5,
           Respect: 4,
         }),
@@ -396,8 +396,8 @@ function eraSociety() {
         }),
       ],
       [
-        `Temperance Society (${usd(eraCash(1))})`,
-        club("Temperance Society", 1, {
+        L("ERA_ACTIVITIES_TEMPERANCE_SOCIETY", { USD: usd(eraCash(1)) }),
+        club(L("ERA_ACTIVITIES_TEMPERANCE_SOCIETY_2"), 1, {
           Health: 4,
           Respect: 3,
         }),
@@ -412,7 +412,7 @@ function eraSociety() {
 function eraCourt() {
   const done = (state.eraDone ||= {});
   if (done.court === state.age) {
-    return notice("Not again", "You already went courting this year.", null, true);
+    return notice(L("MARKET_HORSES_NOT_AGAIN"), L("ERA_ACTIVITIES_YOU_ALREADY_WENT_COURTING_THIS"), null, true);
   }
   const lover = makeLover({
     g:
@@ -427,24 +427,24 @@ function eraCourt() {
   profileOf(lover, age);
   lover.job = lover.prof.job;
   lover.money = lover.prof.money;
-  lover.house = "Lives with family";
+  lover.house = L("ERA_ACTIVITIES_LIVES_WITH_FAMILY");
   const odds = 0.35 + state.stats.Looks / 250 + (state.money > 50 ? 0.1 : 0);
   const ask = (bonus, verb) => () => {
     done.court = state.age;
     if (chance(odds + bonus)) {
       addLover(lover);
-      eraResult("Court Someone", "", [
+      eraResult(L("MARKET_HORSES_COURT_SOMEONE"), "", [
         1,
-        `I ${verb} and ${lover.first} ${lover.last} agreed to let me court ${herOf(lover)}.`,
+        L("ERA_ACTIVITIES_I_AND_AGREED_TO_LET", { VERB: verb, FIRST: lover.first, LAST: lover.last, HER_OF: herOf(lover) }),
         {
           Happiness: 10,
           Respect: 2,
         },
       ]);
     } else {
-      eraResult("Court Someone", "", [
+      eraResult(L("MARKET_HORSES_COURT_SOMEONE"), "", [
         1,
-        `I ${verb}, but ${lover.first} ${lover.last} turned me down.`,
+        L("ERA_ACTIVITIES_I_BUT_TURNED_ME_DOWN", { VERB: verb, FIRST: lover.first, LAST: lover.last }),
         {
           Happiness: -6,
         },
@@ -452,33 +452,33 @@ function eraCourt() {
     }
   };
   jCard({
-    tag: "Courtship",
+    tag: FL_I18N.L("ERA_ACTIVITIES_COURTSHIP"),
     iconSrc: "emoji/2764-fe0f.png",
-    title: "Court Someone",
+    title: L("MARKET_HORSES_COURT_SOMEONE"),
     person: {
       name: `${lover.first} ${lover.last}`,
       look: lover.look,
       g: lover.g,
       age: age,
     },
-    lead: `You've caught the eye of ${lover.first} ${lover.last}, a ${age}-year-old ${/^(None|Student|Unemployed|Retired)$/.test(lover.job) ? "local" : lover.job.toLowerCase()}. How will you win ${herOf(lover)} over?`,
+    lead: L("ERA_ACTIVITIES_YOU_VE_CAUGHT_THE_EYE", { FIRST: lover.first, LAST: lover.last, AGE: age, VALUE: /^(None|Student|Unemployed|Retired)$/.test(lover.job) ? "local" : lover.job.toLowerCase(), HER_OF: herOf(lover) }),
     close: true,
     choices: [
       ...(hasHorse()
         ? [
             [
-              "Take them for a carriage ride",
-              ask(0.12, `took ${lover.first} for a carriage ride behind ${state.horses[0].name}`),
+              L("ERA_ACTIVITIES_TAKE_THEM_FOR_A_CARRIAGE"),
+              ask(0.12, L("ERA_ACTIVITIES_TOOK_FOR_A_CARRIAGE_RIDE", { FIRST: lover.first, NAME: state.horses[0].name })),
             ],
           ]
         : []),
-      ["Send flowers", ask(0, `sent flowers to ${lover.first}`)],
-      ["Take a stroll in the park", ask(0.05, `took ${lover.first} for a stroll in the park`)],
+      [L("FAMILY_EVENTS_SEND_FLOWERS"), ask(0, L("ERA_ACTIVITIES_SENT_FLOWERS_TO", { FIRST: lover.first }))],
+      [L("ERA_ACTIVITIES_TAKE_A_STROLL_IN_THE"), ask(0.05, L("ERA_ACTIVITIES_TOOK_FOR_A_STROLL_IN", { FIRST: lover.first }))],
       [
-        "Ask the family for permission",
+        L("ERA_ACTIVITIES_ASK_THE_FAMILY_FOR_PERMISSION"),
         ask(
           chance(0.5) ? 0.15 : -0.2,
-          `asked ${lover.first}'s family for permission to court ${herOf(lover)}`,
+          L("ERA_ACTIVITIES_ASKED_S_FAMILY_FOR_PERMISSION", { FIRST: lover.first, HER_OF: herOf(lover) }),
         ),
       ],
     ],
@@ -490,7 +490,7 @@ function eraCourt() {
 const HUNT_GUNS = [
   {
     id: "rifle",
-    name: "Bolt-Action Rifle",
+    name: L("ERA_ACTIVITIES_BOLT_ACTION_RIFLE"),
     cls: "rifle",
     ico: "hunt/rifle.png?v=2",
     price: [20, 200],
@@ -498,11 +498,11 @@ const HUNT_GUNS = [
     dmg: 70,
     range: 70,
     cap: 5,
-    desc: "A reliable rifle for deer, elk, boar, bear and wolves",
+    desc: L("ERA_ACTIVITIES_A_RELIABLE_RIFLE_FOR_DEER"),
   },
   {
     id: "lever",
-    name: "Lever-Action Rifle",
+    name: L("ERA_ACTIVITIES_LEVER_ACTION_RIFLE"),
     cls: "rifle",
     ico: "hunt/lever.png",
     price: [40, 250],
@@ -510,11 +510,11 @@ const HUNT_GUNS = [
     dmg: 55,
     range: 55,
     cap: 10,
-    desc: "A classic frontier rifle that holds plenty of rounds",
+    desc: L("ERA_ACTIVITIES_A_CLASSIC_FRONTIER_RIFLE_THAT"),
   },
   {
     id: "scoped",
-    name: "Scoped Rifle",
+    name: L("ERA_ACTIVITIES_SCOPED_RIFLE"),
     cls: "rifle",
     ico: "hunt/scoped.png",
     price: [100, 450],
@@ -522,11 +522,11 @@ const HUNT_GUNS = [
     dmg: 72,
     range: 95,
     cap: 5,
-    desc: "A telescopic sight for long-range shots",
+    desc: L("ERA_ACTIVITIES_A_TELESCOPIC_SIGHT_FOR_LONG"),
   },
   {
     id: "shotgun",
-    name: "Double-Barrel Shotgun",
+    name: L("ERA_ACTIVITIES_DOUBLE_BARREL_SHOTGUN"),
     cls: "shotgun",
     ico: "hunt/shotgun.png?v=2",
     price: [15, 200],
@@ -534,11 +534,11 @@ const HUNT_GUNS = [
     dmg: 50,
     range: 25,
     cap: 2,
-    desc: "For ducks, geese, turkeys, pheasants, rabbits and squirrels",
+    desc: L("ERA_ACTIVITIES_FOR_DUCKS_GEESE_TURKEYS_PHEASANTS"),
   },
   {
     id: "golden",
-    name: "Golden Rifle",
+    name: L("ERA_ACTIVITIES_GOLDEN_RIFLE"),
     cls: "rifle",
     ico: "hunt/golden.png",
     price: [500, 5000],
@@ -547,20 +547,20 @@ const HUNT_GUNS = [
     range: 95,
     cap: 5,
     respect: 5,
-    desc: "An engraved, gold-plated rifle with a gold scope",
+    desc: L("ERA_ACTIVITIES_AN_ENGRAVED_GOLD_PLATED_RIFLE"),
   },
 ];
 const gunBars = (gun) => [
-  ["Accuracy", gun.acc, "#f4c044", `${gun.acc}`],
-  ["Damage", gun.dmg, "#e8572a", `${gun.dmg}`],
-  ["Range", gun.range, "#4caf50", `${gun.range}`],
-  ["Capacity", gun.cap * 10, "#9b7bd4", `${gun.cap}`],
+  [FL_I18N.L("ERA_ACTIVITIES_ACCURACY"), gun.acc, "#f4c044", `${gun.acc}`],
+  [FL_I18N.L("ERA_ACTIVITIES_DAMAGE"), gun.dmg, "#e8572a", `${gun.dmg}`],
+  [FL_I18N.L("ERA_ACTIVITIES_RANGE"), gun.range, "#4caf50", `${gun.range}`],
+  [FL_I18N.L("ERA_ACTIVITIES_CAPACITY"), gun.cap * 10, "#9b7bd4", `${gun.cap}`],
 ];
 const gunRange = (gun) => Math.round(gun.range * 2.6);
 const AMMO = [
   {
     id: "pouch",
-    name: "Cartridge Pouch",
+    name: L("ERA_ACTIVITIES_CARTRIDGE_POUCH"),
     cls: "rifle",
     n: 10,
     ico: "hunt/ammo-pouch.png",
@@ -568,7 +568,7 @@ const AMMO = [
   },
   {
     id: "crate",
-    name: "Crate of Rifle Cartridges",
+    name: L("ERA_ACTIVITIES_CRATE_OF_RIFLE_CARTRIDGES"),
     cls: "rifle",
     n: 50,
     ico: "hunt/ammo-crate.png",
@@ -576,7 +576,7 @@ const AMMO = [
   },
   {
     id: "military",
-    name: "Military Ammo Crate",
+    name: L("ERA_ACTIVITIES_MILITARY_AMMO_CRATE"),
     cls: "rifle",
     n: 200,
     ico: "hunt/ammo-military.png",
@@ -584,7 +584,7 @@ const AMMO = [
   },
   {
     id: "shells",
-    name: "Box of Shotgun Shells",
+    name: L("ERA_ACTIVITIES_BOX_OF_SHOTGUN_SHELLS"),
     cls: "shotgun",
     n: 25,
     ico: "hunt/ammo-shells.png",
@@ -592,7 +592,7 @@ const AMMO = [
   },
   {
     id: "case",
-    name: "Case of Shotgun Shells",
+    name: L("ERA_ACTIVITIES_CASE_OF_SHOTGUN_SHELLS"),
     cls: "shotgun",
     n: 100,
     ico: "hunt/ammo-case.png",
@@ -600,8 +600,8 @@ const AMMO = [
   },
 ];
 const AMMO_NAME = {
-  rifle: "rifle cartridges",
-  shotgun: "shotgun shells",
+  rifle: L("ERA_ACTIVITIES_RIFLE_CARTRIDGES"),
+  shotgun: L("ERA_ACTIVITIES_SHOTGUN_SHELLS"),
 };
 const AMMO_ICO = {
   rifle: "hunt/ammo-crate.png",
@@ -614,23 +614,23 @@ const gunOf = (id) => HUNT_GUNS.find((gun) => gun.id === id);
 // diff and danger say how hard and how risky the hunt is.
 const GAME = Object.fromEntries(
   [
-    ["rabbit", "Rabbit", "2018/emoji/1f407.png", "any", 2, 4, 4, 3, 0, 0.2, 0],
-    ["squirrel", "Squirrel", "2018/emoji/1f43f.png", "shotgun", 1, 2, 3, 2, 0, 0.3, 0],
-    ["pheasant", "Pheasant", "2018/emoji/1f413.png", "shotgun", 2, 3, 8, 5, 0, 0.35, 0],
-    ["duck", "Mallard Duck", "emoji/1f986.png", "shotgun", 2, 3, 7, 4, 0, 0.35, 0],
-    ["goose", "Canada Goose", "emoji/1f426.png", "shotgun", 7, 12, 6, 8, 0, 0.4, 0],
-    ["turkey", "Wild Turkey", "emoji/1f983.png", "shotgun", 12, 24, 5, 10, 60, 0.45, 0],
-    ["fox", "Red Fox", "2018/emoji/1f98a.png", "rifle", 8, 15, 0, 60, 150, 0.5, 0],
-    ["coyote", "Coyote", "2018/emoji/1f43a.png", "rifle", 25, 40, 0, 45, 100, 0.5, 0],
-    ["deer", "Whitetail Deer", "2018/emoji/1f98c.png", "rifle", 100, 220, 8, 40, 350, 0.45, 0],
-    ["boar", "Wild Boar", "2018/emoji/1f417.png", "rifle", 100, 250, 7, 25, 250, 0.55, 0.12],
-    ["elk", "Elk", "2018/emoji/1f98c.png", "rifle", 400, 700, 9, 80, 3000, 0.6, 0.03],
-    ["bear", "Black Bear", "emoji/1f43b.png", "rifle", 200, 500, 3, 400, 1200, 0.65, 0.25],
-    ["wolf", "Gray Wolf", "2018/emoji/1f43a.png", "rifle", 60, 110, 0, 250, 500, 0.65, 0.1],
-    ["trout", "Rainbow Trout", "emoji/1f41f.png", "rod", 1, 6, 9, 0, 60, 0.3, 0],
-    ["bass", "Largemouth Bass", "emoji/1f420.png", "rod", 1, 8, 7, 0, 80, 0.35, 0],
-    ["catfish", "Catfish", "emoji/1f41f.png", "rod", 2, 30, 5, 0, 120, 0.4, 0],
-    ["salmon", "Salmon", "emoji/1f41f.png", "rod", 4, 30, 10, 0, 150, 0.45, 0],
+    ["rabbit", FL_I18N.L("PETS_RABBIT"), "2018/emoji/1f407.png", "any", 2, 4, 4, 3, 0, 0.2, 0],
+    ["squirrel", FL_I18N.L("ERA_ACTIVITIES_SQUIRREL"), "2018/emoji/1f43f.png", "shotgun", 1, 2, 3, 2, 0, 0.3, 0],
+    ["pheasant", FL_I18N.L("ERA_ACTIVITIES_PHEASANT"), "2018/emoji/1f413.png", "shotgun", 2, 3, 8, 5, 0, 0.35, 0],
+    ["duck", L("ERA_ACTIVITIES_MALLARD_DUCK"), "emoji/1f986.png", "shotgun", 2, 3, 7, 4, 0, 0.35, 0],
+    ["goose", L("ERA_ACTIVITIES_CANADA_GOOSE"), "emoji/1f426.png", "shotgun", 7, 12, 6, 8, 0, 0.4, 0],
+    ["turkey", L("ERA_ACTIVITIES_WILD_TURKEY"), "emoji/1f983.png", "shotgun", 12, 24, 5, 10, 60, 0.45, 0],
+    ["fox", L("ERA_ACTIVITIES_RED_FOX"), "2018/emoji/1f98a.png", "rifle", 8, 15, 0, 60, 150, 0.5, 0],
+    ["coyote", FL_I18N.L("PETS_COYOTE"), "2018/emoji/1f43a.png", "rifle", 25, 40, 0, 45, 100, 0.5, 0],
+    ["deer", L("ERA_ACTIVITIES_WHITETAIL_DEER"), "2018/emoji/1f98c.png", "rifle", 100, 220, 8, 40, 350, 0.45, 0],
+    ["boar", L("ERA_ACTIVITIES_WILD_BOAR"), "2018/emoji/1f417.png", "rifle", 100, 250, 7, 25, 250, 0.55, 0.12],
+    ["elk", FL_I18N.L("ERA_ACTIVITIES_ELK"), "2018/emoji/1f98c.png", "rifle", 400, 700, 9, 80, 3000, 0.6, 0.03],
+    ["bear", L("ERA_ACTIVITIES_BLACK_BEAR"), "emoji/1f43b.png", "rifle", 200, 500, 3, 400, 1200, 0.65, 0.25],
+    ["wolf", L("ERA_ACTIVITIES_GRAY_WOLF"), "2018/emoji/1f43a.png", "rifle", 60, 110, 0, 250, 500, 0.65, 0.1],
+    ["trout", L("ERA_ACTIVITIES_RAINBOW_TROUT"), "emoji/1f41f.png", "rod", 1, 6, 9, 0, 60, 0.3, 0],
+    ["bass", L("ERA_ACTIVITIES_LARGEMOUTH_BASS"), "emoji/1f420.png", "rod", 1, 8, 7, 0, 80, 0.35, 0],
+    ["catfish", FL_I18N.L("ERA_ACTIVITIES_CATFISH"), "emoji/1f41f.png", "rod", 2, 30, 5, 0, 120, 0.4, 0],
+    ["salmon", FL_I18N.L("ERA_ACTIVITIES_SALMON"), "emoji/1f41f.png", "rod", 4, 30, 10, 0, 150, 0.45, 0],
   ].map(([id, name, icon, gun, lo, hi, meat, pelt, trophy, diff, danger]) => [
     id,
     {
@@ -651,7 +651,7 @@ const GAME = Object.fromEntries(
 const HUNT_SPOTS = [
   {
     k: "woods",
-    name: "Woodland",
+    name: FL_I18N.L("ERA_ACTIVITIES_WOODLAND"),
     ico: "2018/emoji/1f332.png",
     min: 12,
     pools: {
@@ -671,7 +671,7 @@ const HUNT_SPOTS = [
   },
   {
     k: "fields",
-    name: "Open Fields",
+    name: L("ERA_ACTIVITIES_OPEN_FIELDS"),
     ico: "emoji/1f3de-fe0f.png",
     min: 12,
     pools: {
@@ -690,7 +690,7 @@ const HUNT_SPOTS = [
   },
   {
     k: "marsh",
-    name: "Marshland",
+    name: FL_I18N.L("ERA_ACTIVITIES_MARSHLAND"),
     ico: "emoji/1f986.png",
     min: 12,
     pools: {
@@ -706,7 +706,7 @@ const HUNT_SPOTS = [
   },
   {
     k: "mountains",
-    name: "Mountains",
+    name: FL_I18N.L("ERA_ACTIVITIES_MOUNTAINS"),
     ico: "emoji/1f3d4-fe0f.png",
     min: 18,
     pools: {
@@ -721,7 +721,7 @@ const HUNT_SPOTS = [
   },
   {
     k: "river",
-    name: "River Fishing",
+    name: L("ERA_ACTIVITIES_RIVER_FISHING"),
     ico: "emoji/1f3a3.png",
     min: 6,
     pools: {
@@ -736,7 +736,7 @@ const HUNT_SPOTS = [
 ];
 // A kill's grade (0 = Poor up to 4 = Trophy) and the value multiplier for each grade.
 
-const HUNT_GRADE = ["Poor", "Fair", "Good", "Excellent", "Trophy"];
+const HUNT_GRADE = [FL_I18N.L("ERA_ACTIVITIES_POOR"), FL_I18N.L("WEB_AND_FAIR"), FL_I18N.L("WEB_AND_GOOD"), FL_I18N.L("ERA_ACTIVITIES_EXCELLENT"), FL_I18N.L("ERA_ACTIVITIES_TROPHY")];
 const HUNT_MULT = [0.35, 0.65, 1, 1.3, 1.6];
 const HUNT_TRIPS = 4;
 const gunPrice = (gun) => (isOldEra() ? eraCash(gun.price[0]) : localPrice(gun.price[1]));
@@ -770,27 +770,27 @@ const killVals = (kill) => {
 const HUNT_BUYERS = () => [
   {
     k: "market",
-    name: isOldEra() ? "Village Market" : "Farmers' Market",
+    name: isOldEra() ? L("ERA_ACTIVITIES_VILLAGE_MARKET") : L("ERA_ACTIVITIES_FARMERS_MARKET"),
     val: (kill) => kill.meat * 0.7 + kill.pelt * 0.5,
-    note: "Buys the whole animal at a low price",
+    note: L("ERA_ACTIVITIES_BUYS_THE_WHOLE_ANIMAL_AT"),
   },
   {
     k: "butcher",
-    name: isOldEra() ? "Butcher" : "Wild Game Processor",
+    name: isOldEra() ? FL_I18N.L("JOBS_BUTCHER") : L("ERA_ACTIVITIES_WILD_GAME_PROCESSOR"),
     val: (kill, grade) => (grade.grade >= 1 ? kill.meat * 1.05 : 0),
-    note: "Pays well for meat, but not for shot-up animals",
+    note: L("ERA_ACTIVITIES_PAYS_WELL_FOR_MEAT_BUT"),
   },
   {
     k: "fur",
-    name: isOldEra() ? "Fur Trader" : "Fur Buyer",
+    name: isOldEra() ? L("ERA_ACTIVITIES_FUR_TRADER") : L("ERA_ACTIVITIES_FUR_BUYER"),
     val: (kill) => kill.pelt * (isOldEra() ? 3 : 1.25),
-    note: "Only buys the hide or feathers",
+    note: L("ERA_ACTIVITIES_ONLY_BUYS_THE_HIDE_OR"),
   },
   {
     k: "taxi",
-    name: "Taxidermist",
+    name: FL_I18N.L("ERA_ACTIVITIES_TAXIDERMIST"),
     val: (kill) => (kill.trophy ? kill.trophy + kill.pelt : 0),
-    note: "Pays big for trophy-grade animals",
+    note: L("ERA_ACTIVITIES_PAYS_BIG_FOR_TROPHY_GRADE"),
   },
 ];
 // =================================================================================================
@@ -798,7 +798,7 @@ const HUNT_BUYERS = () => [
 // =================================================================================================
 
 function openHunting() {
-  sTitle.textContent = "HUNTING";
+  sTitle.textContent = FL_I18N.L("ERA_ACTIVITIES_HUNTING");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
@@ -811,20 +811,18 @@ function openHunting() {
         });
   const left = HUNT_TRIPS - huntYear.n;
   const licensed = isOldEra() || state.huntLicense === state.age;
-  sList.innerHTML = `${
-    '<div class="sec">Gear</div>' +
+  sList.innerHTML = `${`<div class="sec">${FL_I18N.L("ERA_ACTIVITIES_GEAR")}</div>` +
     HUNT_GUNS.filter((item) => hasGun(item.id))
       .map((gun) => {
         const rounds = ammoOf(gun.cls);
-        return `<div class="row"><img src="${gun.ico}" alt=""><div class="t"><b>${gun.name}</b><span>${rounds ? `${rounds} ${AMMO_NAME[gun.cls]} left` : `Out of ${AMMO_NAME[gun.cls]}`}</span></div></div>`;
+        return `<div class="row"><img src="${gun.ico}" alt=""><div class="t"><b>${gun.name}</b><span>${rounds ? FL_I18N.L("ERA_ACTIVITIES_LEFT", { ROUNDS: rounds, AMMO_NAME: AMMO_NAME[gun.cls] }) : L("ERA_ACTIVITIES_OUT_OF", { AMMO_NAME: AMMO_NAME[gun.cls] })}</span></div></div>`;
       })
-      .join("")
-  }<div class="row" data-h="shop"><img src="hunt/ammo-crate.png" alt=""><div class="t"><b>${isOldEra() ? "Gunsmith" : "Gun Shop"}</b><span>Buy guns and boxes of ammunition</span></div>${CHEV}</div>${isOldEra() ? "" : `<div class="row" data-h="license"><img src="emoji/1f4dc.png" alt=""><div class="t"><b>Hunting License</b><span>${licensed ? "Valid for this year" : `Not licensed · ${usd(licenseCost())} for this year`}</span></div>${licensed ? "" : DOTS}</div>`}<div class="sec">Go Out · ${left > 0 ? `${left} trip${left === 1 ? "" : "s"} left this year` : "no trips left this year"}</div>${HUNT_SPOTS.map(
+      .join("")}<div class="row" data-h="shop"><img src="hunt/ammo-crate.png" alt=""><div class="t"><b>${isOldEra() ? FL_I18N.L("ERA_ACTIVITIES_GUNSMITH") : L("ERA_ACTIVITIES_GUN_SHOP")}</b><span>${FL_I18N.L("ERA_ACTIVITIES_BUY_GUNS_AND_BOXES_OF")}</span></div>${CHEV}</div>${isOldEra() ? "" : `<div class="row" data-h="license"><img src="emoji/1f4dc.png" alt=""><div class="t"><b>${FL_I18N.L("ERA_ACTIVITIES_HUNTING_LICENSE")}</b><span>${licensed ? L("ERA_ACTIVITIES_VALID_FOR_THIS_YEAR") : L("ERA_ACTIVITIES_NOT_LICENSED_FOR_THIS_YEAR", { USD: usd(licenseCost()) })}</span></div>${licensed ? "" : DOTS}</div>`}<div class="sec">${FL_I18N.L("ERA_ACTIVITIES_GO_OUT", { L: left > 0 ? L("ERA_ACTIVITIES_TRIP_LEFT_THIS_YEAR", { LEFT: left, VALUE: left === 1 ? "" : "s" }) : L("ERA_ACTIVITIES_NO_TRIPS_LEFT_THIS_YEAR") })}</div>${HUNT_SPOTS.map(
     (kind) => {
       const tooYoung = state.age < kind.min;
       return `<div class="row${tooYoung ? " dis" : ""}" data-spot="${kind.k}"><img src="${kind.ico}" alt=""><div class="t"><b>${kind.name}</b><span>${
         tooYoung
-          ? `Age ${kind.min}+`
+          ? FL_I18N.L("ERA_ACTIVITIES_AGE", { MIN: kind.min })
           : ((tier) =>
               [
                 ...new Set(
@@ -837,7 +835,7 @@ function openHunting() {
     },
   ).join(
     "",
-  )}<div class="sec">Selling</div><div class="row" data-h="sell"><img src="emoji/1f969.png" alt=""><div class="t"><b>Sell Your Catch</b><span>${(state.kills || []).length ? `${state.kills.length} in your Assets · ${state.kills.filter((kill) => kill.rotten).length ? "some have gone bad" : "sell before they go bad"}` : "Nothing to sell yet"}</span></div>${CHEV}</div>`;
+  )}<div class="sec">${FL_I18N.L("ACCOUNT_MARKET_SELLING")}</div><div class="row" data-h="sell"><img src="emoji/1f969.png" alt=""><div class="t"><b>${FL_I18N.L("ERA_ACTIVITIES_SELL_YOUR_CATCH_2")}</b><span>${(state.kills || []).length ? L("ERA_ACTIVITIES_IN_YOUR_ASSETS", { LENGTH: state.kills.length, VALUE: state.kills.filter((kill) => kill.rotten).length ? L("ERA_ACTIVITIES_SOME_HAVE_GONE_BAD") : L("ERA_ACTIVITIES_SELL_BEFORE_THEY_GO_BAD") }) : L("ERA_ACTIVITIES_NOTHING_TO_SELL_YET")}</span></div>${CHEV}</div>`;
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-h]").forEach(
     (el) =>
@@ -867,26 +865,26 @@ function openHunting() {
 function buyLicense() {
   const cost = licenseCost();
   jCard({
-    tag: "Hunting",
+    tag: FL_I18N.L("ERA_ACTIVITIES_HUNTING_2"),
     iconSrc: "emoji/1f4dc.png",
-    title: "Hunting License",
-    lead: "A hunting license lets you hunt legally for the rest of this year.",
+    title: L("ERA_ACTIVITIES_HUNTING_LICENSE"),
+    lead: L("ERA_ACTIVITIES_A_HUNTING_LICENSE_LETS_YOU"),
     close: true,
     rows: [
-      ["Cost", usd(cost)],
-      ["Bank Balance", usd(state.money)],
+      [FL_I18N.L("JOBS_AND_COST"), usd(cost)],
+      [L("SETUP_AND_BANK_BALANCE"), usd(state.money)],
     ],
     choices: [
       [
-        "Buy a license",
+        L("ERA_ACTIVITIES_BUY_A_LICENSE"),
         () => {
           if (state.money < cost) {
-            return notice("Not enough money", `A hunting license costs ${usd(cost)}.`, null, true);
+            return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("ERA_ACTIVITIES_A_HUNTING_LICENSE_COSTS", { USD: usd(cost) }), null, true);
           }
           state.money -= cost;
           state.huntLicense = state.age;
           renderStats();
-          say("I bought a hunting license.");
+          say(L("ERA_ACTIVITIES_I_BOUGHT_A_HUNTING_LICENSE"));
           openHunting();
         },
       ],
@@ -898,29 +896,29 @@ function buyLicense() {
 // =================================================================================================
 
 function openGunShop() {
-  sTitle.textContent = isOldEra() ? "GUNSMITH" : "GUN SHOP";
+  sTitle.textContent = isOldEra() ? FL_I18N.L("ERA_ACTIVITIES_GUNSMITH_2") : L("ERA_ACTIVITIES_GUN_SHOP_2");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openHunting;
   const minAge = isOldEra() ? 14 : 18;
-  sList.innerHTML = `${'<div class="sec">Guns</div>' + HUNT_GUNS.map((gun, index) => `<div class="row" data-gun="${index}"><img src="${gun.ico}" alt=""><div class="t"><b>${gun.name}</b><span>${hasGun(gun.id) ? "Owned" : usd(gunPrice(gun))} · ${gun.desc}</span></div>${hasGun(gun.id) ? "" : DOTS}</div>`).join("")}<div class="sec">Ammunition · ${ammoOf("rifle")} cartridges · ${ammoOf("shotgun")} shells</div>${AMMO.map((ammo, index) => `<div class="row" data-ammo="${index}"><img src="${ammo.ico}" alt=""><div class="t"><b>${ammo.name}</b><span>${usd(gunPrice(ammo))} · ${ammo.n} ${AMMO_NAME[ammo.cls]}</span></div>${DOTS}</div>`).join("")}`;
+  sList.innerHTML = `${`<div class="sec">${FL_I18N.L("ERA_ACTIVITIES_GUNS")}</div>` + HUNT_GUNS.map((gun, index) => `<div class="row" data-gun="${index}"><img src="${gun.ico}" alt=""><div class="t"><b>${gun.name}</b><span>${hasGun(gun.id) ? FL_I18N.L("ERA_ACTIVITIES_OWNED") : usd(gunPrice(gun))} · ${gun.desc}</span></div>${hasGun(gun.id) ? "" : DOTS}</div>`).join("")}<div class="sec">${FL_I18N.L("ERA_ACTIVITIES_AMMUNITION_CARTRIDGES_SHELLS", { AMMO_OF: ammoOf("rifle"), AMMO_OF_2: ammoOf("shotgun") })}</div>${AMMO.map((ammo, index) => `<div class="row" data-ammo="${index}"><img src="${ammo.ico}" alt=""><div class="t"><b>${ammo.name}</b><span>${usd(gunPrice(ammo))} · ${ammo.n} ${AMMO_NAME[ammo.cls]}</span></div>${DOTS}</div>`).join("")}`;
   sList.scrollTop = 0;
   const check = (cost) => {
     if (state.age < minAge) {
-      notice("Too young", `You must be at least ${minAge} to buy guns or ammunition.`, null, true);
+      notice(L("JOBS_AND_TOO_YOUNG_2"), L("ERA_ACTIVITIES_YOU_MUST_BE_AT_LEAST", { MIN_AGE: minAge }), null, true);
       return false;
     }
     if (!isOldEra() && state.felony) {
       notice(
-        "Rejected",
-        "The background check flagged your felony conviction. The shop won't sell to you.",
+        FL_I18N.L("LIFE_EVENTS_REJECTED"),
+        L("ERA_ACTIVITIES_THE_BACKGROUND_CHECK_FLAGGED_YOUR"),
         null,
         true,
       );
       return false;
     }
     return (
-      !(state.money < cost) || (notice("Not enough money", `That costs ${usd(cost)}.`, null, true), false)
+      !(state.money < cost) || (notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("RELATIONSHIPS_AND_THAT_COSTS", { USD: usd(cost) }), null, true), false)
     );
   };
   sList.querySelectorAll("[data-gun]").forEach(
@@ -930,22 +928,22 @@ function openGunShop() {
         const price = gunPrice(gun);
         if (!hasGun(gun.id)) {
           jCard({
-            tag: "Gun Shop",
+            tag: L("ERA_ACTIVITIES_GUN_SHOP"),
             iconSrc: gun.ico,
             title: gun.name,
-            lead: `${gun.desc}. You'll need ${AMMO_NAME[gun.cls]} to use it.`,
+            lead: L("ERA_ACTIVITIES_YOU_LL_NEED_TO_USE", { DESC: gun.desc, AMMO_NAME: AMMO_NAME[gun.cls] }),
             close: true,
-            barsTitle: "Stats",
+            barsTitle: FL_I18N.L("ERA_ACTIVITIES_STATS"),
             bars: gunBars(gun),
             rows: [
-              ["Price", usd(price)],
-              ["Holds", `${gun.cap} ${gun.cls === "rifle" ? "rounds" : "shells"}`],
-              ["Effective Range", `${gunRange(gun)} yards`],
-              ["Bank Balance", usd(state.money)],
+              [FL_I18N.L("HOUSING_CARS_PRICE"), usd(price)],
+              [FL_I18N.L("ERA_ACTIVITIES_HOLDS"), `${gun.cap} ${gun.cls === "rifle" ? "rounds" : "shells"}`],
+              [L("ERA_ACTIVITIES_EFFECTIVE_RANGE"), FL_I18N.L("ERA_ACTIVITIES_YARDS", { GUN_RANGE: gunRange(gun) })],
+              [L("SETUP_AND_BANK_BALANCE"), usd(state.money)],
             ],
             choices: [
               [
-                "Buy it",
+                L("MILEV_GREENBERETS_BUY_IT"),
                 () => {
                   if (check(price)) {
                     state.money = cents(state.money - price);
@@ -955,10 +953,10 @@ function openGunShop() {
                       state.respect = clamp((state.respect ?? 40) + gun.respect);
                     }
                     renderStats();
-                    say(`I bought a ${gun.name.toLowerCase()}.`);
+                    say(FL_I18N.L("ERA_ACTIVITIES_I_BOUGHT_A", { TO_LOWER_CASE: gun.name.toLowerCase() }));
                     notice(
-                      "New gun",
-                      `You bought a ${gun.name.toLowerCase()} for ${usd(price)}.${ammoOf(gun.cls) ? "" : ` Don't forget to buy ${AMMO_NAME[gun.cls]}.`}`,
+                      L("ERA_ACTIVITIES_NEW_GUN"),
+                      L("ERA_ACTIVITIES_YOU_BOUGHT_A_FOR", { TO_LOWER_CASE: gun.name.toLowerCase(), USD: usd(price), VALUE: ammoOf(gun.cls) ? "" : FL_I18N.L("ERA_ACTIVITIES_DON_T_FORGET_TO_BUY", { AMMO_NAME: AMMO_NAME[gun.cls] }) }),
                       openGunShop,
                       true,
                     );
@@ -982,30 +980,30 @@ function openGunShop() {
             (state.ammo ||= {})[ammo.cls] = ammoOf(ammo.cls) + ammo.n * count;
             renderStats();
             say(
-              `I bought ${count === 1 ? `a ${ammo.name.toLowerCase()}` : `${count} × ${ammo.name.toLowerCase()}`}.`,
+              FL_I18N.L("ERA_ACTIVITIES_I_BOUGHT", { VALUE: count === 1 ? `a ${ammo.name.toLowerCase()}` : `${count} × ${ammo.name.toLowerCase()}` }),
             );
             notice(
-              "Ammunition",
-              `You now have ${ammoOf(ammo.cls)} ${AMMO_NAME[ammo.cls]}.`,
+              FL_I18N.L("ERA_ACTIVITIES_AMMUNITION"),
+              L("ERA_ACTIVITIES_YOU_NOW_HAVE", { AMMO_OF: ammoOf(ammo.cls), AMMO_NAME: AMMO_NAME[ammo.cls] }),
               openGunShop,
               true,
             );
           }
         };
         jCard({
-          tag: "Gun Shop",
+          tag: L("ERA_ACTIVITIES_GUN_SHOP"),
           iconSrc: ammo.ico,
           title: ammo.name,
-          lead: `${ammo.n} ${AMMO_NAME[ammo.cls]}. Every shot you take uses one.`,
+          lead: L("ERA_ACTIVITIES_EVERY_SHOT_YOU_TAKE_USES", { N: ammo.n, AMMO_NAME: AMMO_NAME[ammo.cls] }),
           close: true,
           rows: [
-            ["Price", usd(price)],
-            ["You Have", `${ammoOf(ammo.cls)} ${AMMO_NAME[ammo.cls]}`],
-            ["Bank Balance", usd(state.money)],
+            [FL_I18N.L("HOUSING_CARS_PRICE"), usd(price)],
+            [L("ERA_ACTIVITIES_YOU_HAVE"), `${ammoOf(ammo.cls)} ${AMMO_NAME[ammo.cls]}`],
+            [L("SETUP_AND_BANK_BALANCE"), usd(state.money)],
           ],
           choices: [
-            ["Buy 1", () => buy(1)],
-            ["Buy 5", () => buy(5)],
+            [L("MARKET_HORSES_BUY_1"), () => buy(1)],
+            [L("MARKET_HORSES_BUY_5"), () => buy(5)],
           ],
         });
       }),
@@ -1027,20 +1025,20 @@ function goHunt(kind) {
     ).n >= HUNT_TRIPS
   ) {
     return notice(
-      "Season over",
-      `You've already been out ${HUNT_TRIPS} times this year. Try again next year.`,
+      L("ERA_ACTIVITIES_SEASON_OVER"),
+      L("ERA_ACTIVITIES_YOU_VE_ALREADY_BEEN_OUT", { HUNT_TRIPS: HUNT_TRIPS }),
       null,
       true,
     );
   }
   const rod = !!kind.pools.rod;
   const guns = HUNT_GUNS.filter((gun) => hasGun(gun.id) && kind.pools[gun.cls]);
-  const shop = isOldEra() ? "gunsmith" : "gun shop";
+  const shop = isOldEra() ? "gunsmith" : L("ERA_ACTIVITIES_GUN_SHOP_3");
   const choices = rod ? ["rod"] : guns.filter((gun) => ammoOf(gun.cls) > 0).map((gun) => gun.id);
   if (isOldEra() && kind.k === "mountains" && !hasHorse("ride")) {
     return notice(
-      "Too far to walk",
-      "The mountains are days away. You need a riding horse to hunt there.",
+      L("ERA_ACTIVITIES_TOO_FAR_TO_WALK"),
+      L("ERA_ACTIVITIES_THE_MOUNTAINS_ARE_DAYS_AWAY"),
       null,
       true,
     );
@@ -1051,31 +1049,31 @@ function goHunt(kind) {
         return;
       } else {
         return jCard({
-          tag: "Hunting",
+          tag: FL_I18N.L("ERA_ACTIVITIES_HUNTING_2"),
           iconSrc: "emoji/1f4dc.png",
-          title: "No License",
+          title: L("ERA_ACTIVITIES_NO_LICENSE"),
           close: true,
-          lead: "You need a hunting license for this year before you can hunt. Hunting without one is poaching.",
+          lead: L("ERA_ACTIVITIES_YOU_NEED_A_HUNTING_LICENSE"),
           choices: [
-            ["Buy a license", buyLicense],
-            ["Poach anyway", () => startHunt(kind, choices, true), "gray"],
+            [L("ERA_ACTIVITIES_BUY_A_LICENSE"), buyLicense],
+            [L("ERA_ACTIVITIES_POACH_ANYWAY"), () => startHunt(kind, choices, true), "gray"],
           ],
         });
       }
     } else {
       return jCard({
-        tag: "Hunting",
+        tag: FL_I18N.L("ERA_ACTIVITIES_HUNTING_2"),
         iconSrc: AMMO_ICO[guns[0].cls],
-        title: "Out of Ammo",
+        title: L("ERA_ACTIVITIES_OUT_OF_AMMO"),
         close: true,
-        lead: `You don't have any ${[...new Set(guns.map((gun) => AMMO_NAME[gun.cls]))].join(" or ")}. Buy a box at the ${shop} before you go out.`,
-        choices: [[`Go to the ${shop}`, openGunShop]],
+        lead: L("ERA_ACTIVITIES_YOU_DON_T_HAVE_ANY", { JOIN: [...new Set(guns.map((gun) => AMMO_NAME[gun.cls]))].join(" or "), SHOP: shop }),
+        choices: [[L("ERA_ACTIVITIES_GO_TO_THE", { SHOP: shop }), openGunShop]],
       });
     }
   } else {
     return notice(
-      "No gun",
-      `You need a gun to hunt in the ${kind.name.toLowerCase()}. Guns start at ${usd(Math.min(...HUNT_GUNS.map(gunPrice)))} at the ${shop}.`,
+      L("ERA_ACTIVITIES_NO_GUN"),
+      L("ERA_ACTIVITIES_YOU_NEED_A_GUN_TO", { TO_LOWER_CASE: kind.name.toLowerCase(), USD: usd(Math.min(...HUNT_GUNS.map(gunPrice))), SHOP: shop }),
       null,
       true,
     );
@@ -1092,7 +1090,7 @@ function startHunt(kind, guns, rain) {
     if (chance(0.02)) {
       return eraResult(kind.name, kind.ico, [
         1,
-        `I slipped on a muddy bank in the ${where} and hurt myself.`,
+        L("ERA_ACTIVITIES_I_SLIPPED_ON_A_MUDDY", { WHERE: where }),
         {
           Health: -8,
           Happiness: -4,
@@ -1104,8 +1102,8 @@ function startHunt(kind, guns, rain) {
       return eraResult(kind.name, kind.ico, [
         1,
         rod
-          ? "I fished all day at the river without a single bite."
-          : `I spent all day in the ${where} and never got a clean look at anything.`,
+          ? L("ERA_ACTIVITIES_I_FISHED_ALL_DAY_AT")
+          : L("ERA_ACTIVITIES_I_SPENT_ALL_DAY_IN", { WHERE: where }),
         {
           Happiness: -1,
         },
@@ -1122,8 +1120,8 @@ function startHunt(kind, guns, rain) {
         return eraResult(kind.name, animal.ico, [
           1,
           rod
-            ? `${article[0].toUpperCase() + article.slice(1)} ${label} slipped the hook while I played it.`
-            : `I waited for a better shot, but the ${label} caught my scent and ran off.`,
+            ? L("ERA_ACTIVITIES_SLIPPED_THE_HOOK_WHILE_I", { VALUE: article[0].toUpperCase() + article.slice(1), LABEL: label })
+            : L("ERA_ACTIVITIES_I_WAITED_FOR_A_BETTER", { LABEL: label }),
           {
             Happiness: -2,
           },
@@ -1154,7 +1152,7 @@ function startHunt(kind, guns, rain) {
         if (animal.danger && chance(animal.danger * 1.5)) {
           return eraResult(kind.name, animal.ico, [
             1,
-            `My ${gun.name.toLowerCase()} only wounded the ${label}, and it charged at me! I was badly hurt.`,
+            L("ERA_ACTIVITIES_MY_ONLY_WOUNDED_THE_AND", { TO_LOWER_CASE: gun.name.toLowerCase(), LABEL: label }),
             {
               Health: -rint(15, 40),
               Happiness: -10,
@@ -1164,7 +1162,7 @@ function startHunt(kind, guns, rain) {
         } else {
           return eraResult(kind.name, animal.ico, [
             1,
-            `I hit ${article} ${label}, but my ${gun.name.toLowerCase()} didn't have the stopping power and it got away wounded.`,
+            L("ERA_ACTIVITIES_I_HIT_BUT_MY_DIDN", { ARTICLE: article, LABEL: label, TO_LOWER_CASE: gun.name.toLowerCase() }),
             {
               Happiness: -3,
               Respect: -1,
@@ -1204,14 +1202,14 @@ function startHunt(kind, guns, rain) {
         }
         return eraResult(kind.name, animal.ico, [
           1,
-          `I ${rod ? "caught" : "shot"} ${article} ${animal.name.toLowerCase()} weighing ${lbs} lb. It's ${HUNT_GRADE[grade].toLowerCase()} quality.${gains.money ? ` A game warden caught me poaching and fined me ${usd(-gains.money)}.` : ""}`,
+          L("ERA_ACTIVITIES_I_WEIGHING_LB_IT_S", { VALUE: rod ? "caught" : "shot", ARTICLE: article, TO_LOWER_CASE: animal.name.toLowerCase(), LBS: lbs, TO_LOWER_CASE_2: HUNT_GRADE[grade].toLowerCase(), VALUE_2: gains.money ? FL_I18N.L("ERA_ACTIVITIES_A_GAME_WARDEN_CAUGHT_ME", { USD: usd(-gains.money) }) : "" }),
           gains,
         ]);
       }
       if (!rod && animal.danger && chance(animal.danger)) {
         return eraResult(kind.name, animal.ico, [
           1,
-          `I missed, and the ${label} charged at me! I was badly hurt.`,
+          L("ERA_ACTIVITIES_I_MISSED_AND_THE_CHARGED", { LABEL: label }),
           {
             Health: -rint(15, 40),
             Happiness: -10,
@@ -1222,24 +1220,24 @@ function startHunt(kind, guns, rain) {
       const unit = gun && gun.cls === "rifle" ? "round" : "shell";
       if (ammoLeft > 0 && chance(0.6)) {
         return jCard({
-          tag: "Hunting",
+          tag: FL_I18N.L("ERA_ACTIVITIES_HUNTING_2"),
           iconSrc: animal.ico,
-          title: "Missed!",
-          lead: `You missed! The ${label} is running. You have ${ammoLeft} more ${unit}${ammoLeft === 1 ? "" : "s"} loaded in your ${gun.name.toLowerCase()}.`,
+          title: L("ERA_ACTIVITIES_MISSED"),
+          lead: L("ERA_ACTIVITIES_YOU_MISSED_THE_IS_RUNNING", { LABEL: label, AMMO_LEFT: ammoLeft, UNIT: unit, VALUE: ammoLeft === 1 ? "" : "s", TO_LOWER_CASE: gun.name.toLowerCase() }),
           choices: [
             [
-              "Fire again",
+              L("ERA_ACTIVITIES_FIRE_AGAIN"),
               () => {
                 play("gunCock");
                 setTimeout(() => tryShot(false, tries + 1), 350);
               },
             ],
             [
-              "Let it go",
+              L("MILEV_GENERAL_LET_IT_GO"),
               () =>
                 eraResult(kind.name, animal.ico, [
                   1,
-                  `I missed ${article} ${label} and let it run off.`,
+                  L("ERA_ACTIVITIES_I_MISSED_AND_LET_IT", { ARTICLE: article, LABEL: label }),
                   {
                     Happiness: -2,
                   },
@@ -1250,7 +1248,7 @@ function startHunt(kind, guns, rain) {
       } else if (!rod && tries === 1 && chance(0.35)) {
         return eraResult(kind.name, animal.ico, [
           1,
-          `I wounded ${article} ${animal.name.toLowerCase()}, but it got away.`,
+          L("ERA_ACTIVITIES_I_WOUNDED_BUT_IT_GOT", { ARTICLE: article, TO_LOWER_CASE: animal.name.toLowerCase() }),
           {
             Happiness: -3,
             Respect: -1,
@@ -1260,8 +1258,8 @@ function startHunt(kind, guns, rain) {
         eraResult(kind.name, animal.ico, [
           1,
           rod
-            ? `I hooked ${article} ${animal.name.toLowerCase()}, but it broke the line.`
-            : `I took a shot at ${article} ${animal.name.toLowerCase()} and missed.`,
+            ? L("ERA_ACTIVITIES_I_HOOKED_BUT_IT_BROKE", { ARTICLE: article, TO_LOWER_CASE: animal.name.toLowerCase() })
+            : L("ERA_ACTIVITIES_I_TOOK_A_SHOT_AT", { ARTICLE: article, TO_LOWER_CASE: animal.name.toLowerCase() }),
           {
             Happiness: -2,
           },
@@ -1279,30 +1277,30 @@ function startHunt(kind, guns, rain) {
             : "choice",
     );
     jCard({
-      tag: rod ? "Fishing" : "Hunting",
+      tag: rod ? FL_I18N.L("ERA_ACTIVITIES_FISHING") : FL_I18N.L("ERA_ACTIVITIES_HUNTING_2"),
       iconSrc: animal.ico,
-      title: rod ? "Fish On!" : `${animal.name} Spotted`,
+      title: rod ? L("ERA_ACTIVITIES_FISH_ON") : FL_I18N.L("ERA_ACTIVITIES_SPOTTED", { NAME: animal.name }),
       lead: rod
-        ? `Something big is pulling on your line. It feels like ${article} ${animal.name.toLowerCase()}!`
-        : `You spot ${article} ${label} about ${dist} yards away. It looks like it weighs around ${Math.round(lbs / 10) * 10 || lbs} lb.${dist > gunRange(gun) ? ` That's past the ${gunRange(gun)}-yard range of your ${gun.name.toLowerCase()}.` : ""}`,
+        ? L("ERA_ACTIVITIES_SOMETHING_BIG_IS_PULLING_ON", { ARTICLE: article, TO_LOWER_CASE: animal.name.toLowerCase() })
+        : L("ERA_ACTIVITIES_YOU_SPOT_ABOUT_YARDS_AWAY", { ARTICLE: article, LABEL: label, DIST: dist, VALUE: Math.round(lbs / 10) * 10 || lbs, VALUE_2: dist > gunRange(gun) ? FL_I18N.L("ERA_ACTIVITIES_THAT_S_PAST_THE_YARD", { GUN_RANGE: gunRange(gun), TO_LOWER_CASE: gun.name.toLowerCase() }) : "" }),
       choices: rod
         ? [
-            ["Reel it in hard", () => tryShot(false)],
-            ["Play it slowly", () => tryShot(true)],
+            [L("ERA_ACTIVITIES_REEL_IT_IN_HARD"), () => tryShot(false)],
+            [L("ERA_ACTIVITIES_PLAY_IT_SLOWLY"), () => tryShot(true)],
             [
-              "Cut the line",
-              () => eraResult(kind.name, animal.ico, [1, "I cut the line and let it go.", {}]),
+              L("ERA_ACTIVITIES_CUT_THE_LINE"),
+              () => eraResult(kind.name, animal.ico, [1, L("ERA_ACTIVITIES_I_CUT_THE_LINE_AND"), {}]),
             ],
           ]
         : [
-            ["Take the shot", () => tryShot(false)],
-            ["Wait for a better shot", () => tryShot(true)],
+            [L("MILEV_GREENBERETS_TAKE_THE_SHOT"), () => tryShot(false)],
+            [L("ERA_ACTIVITIES_WAIT_FOR_A_BETTER_SHOT"), () => tryShot(true)],
             [
-              "Let it go",
+              L("MILEV_GENERAL_LET_IT_GO"),
               () =>
                 eraResult(kind.name, animal.ico, [
                   1,
-                  `I lowered my ${gun.name.toLowerCase()} and let the ${animal.name.toLowerCase()} go.`,
+                  L("ERA_ACTIVITIES_I_LOWERED_MY_AND_LET", { TO_LOWER_CASE: gun.name.toLowerCase(), TO_LOWER_CASE_2: animal.name.toLowerCase() }),
                   {},
                 ]),
             ],
@@ -1311,10 +1309,10 @@ function startHunt(kind, guns, rain) {
   };
   if (guns.length > 1) {
     return jCard({
-      tag: "Hunting",
+      tag: FL_I18N.L("ERA_ACTIVITIES_HUNTING_2"),
       iconSrc: kind.ico,
       title: kind.name,
-      lead: "Which gun will you take?",
+      lead: L("ERA_ACTIVITIES_WHICH_GUN_WILL_YOU_TAKE"),
       close: true,
       choices: guns.map((gunId) => {
         const gun = gunOf(gunId);
@@ -1335,7 +1333,7 @@ function killRows() {
   const kills = state.kills || [];
   if (kills.length || (state.guns || []).length || ammoOf("rifle") || ammoOf("shotgun")) {
     return (
-      '<div class="sec">Hunting</div>' +
+      `<div class="sec">${FL_I18N.L("ERA_ACTIVITIES_HUNTING_2")}</div>` +
       (state.guns || [])
         .map((kill) => {
           const gun = gunOf(kill);
@@ -1350,7 +1348,7 @@ function killRows() {
         .filter((cls) => ammoOf(cls))
         .map(
           (cls) =>
-            `<div class="row"><img src="${AMMO_ICO[cls]}" alt=""><div class="t"><b>${AMMO_NAME[cls][0].toUpperCase() + AMMO_NAME[cls].slice(1)} <em>(×${ammoOf(cls)})</em></b><span>Used up one per shot</span></div></div>`,
+            `<div class="row"><img src="${AMMO_ICO[cls]}" alt=""><div class="t"><b>${AMMO_NAME[cls][0].toUpperCase() + AMMO_NAME[cls].slice(1)} <em>(×${ammoOf(cls)})</em></b><span>${FL_I18N.L("ERA_ACTIVITIES_USED_UP_ONE_PER_SHOT")}</span></div></div>`,
         )
         .join("") +
       kills
@@ -1358,7 +1356,7 @@ function killRows() {
           const game = GAME[kill.sp];
           const vals = killVals(kill);
           const worth = Math.max(...HUNT_BUYERS().map((buyer) => huntCash(buyer.val(vals, kill))));
-          return `<div class="row" data-kill="${index}"><img src="${game.ico}" alt=""><div class="t"><b>${game.name} <em>(${kill.lbs} lb)</em></b><span>${killStatus(kill)} · ${worth ? `worth up to ${usd(worth)}` : "worthless now"}</span></div>${DOTS}</div>`;
+          return `<div class="row" data-kill="${index}"><img src="${game.ico}" alt=""><div class="t"><b>${game.name} <em>(${kill.lbs} lb)</em></b><span>${killStatus(kill)} · ${worth ? L("ERA_ACTIVITIES_WORTH_UP_TO", { USD: usd(worth) }) : L("ERA_ACTIVITIES_WORTHLESS_NOW")}</span></div>${DOTS}</div>`;
         })
         .join("")
     );
@@ -1378,17 +1376,17 @@ document.getElementById("ageBtn").addEventListener("click", () => {
   );
   if (spoiled) {
     say(
-      `${spoiled === 1 ? "Something I caught" : `${spoiled} things I caught`} went bad because I didn't sell ${spoiled === 1 ? "it" : "them"} in time.`,
+      L("ERA_ACTIVITIES_WENT_BAD_BECAUSE_I_DIDN", { VALUE: spoiled === 1 ? L("ERA_ACTIVITIES_SOMETHING_I_CAUGHT") : L("ERA_ACTIVITIES_THINGS_I_CAUGHT", { SPOILED: spoiled }), VALUE_2: spoiled === 1 ? "it" : "them" }),
     );
   }
   if (thrown) {
     say(
-      `I threw out ${thrown === 1 ? "a rotten catch" : `${thrown} rotten catches`} that had been lying around for over a year.`,
+      L("ERA_ACTIVITIES_I_THREW_OUT_THAT_HAD", { VALUE: thrown === 1 ? L("ERA_ACTIVITIES_A_ROTTEN_CATCH") : L("ERA_ACTIVITIES_ROTTEN_CATCHES", { THROWN: thrown }) }),
     );
   }
 });
 const killStatus = (kill) =>
-  kill.rotten ? '<span style="color:#c62828">Gone bad</span>' : `${HUNT_GRADE[kill.grade]} quality · fresh`;
+  kill.rotten ? `<span style="color:#c62828">${FL_I18N.L("ERA_ACTIVITIES_GONE_BAD")}</span>` : L("ERA_ACTIVITIES_QUALITY_FRESH", { HUNT_GRADE: HUNT_GRADE[kill.grade] });
 const killBest = (kill) => {
   const vals = killVals(kill);
   return (
@@ -1405,7 +1403,7 @@ const sellRespect = (kill, kind) =>
 // =================================================================================================
 
 function openGameSeller(back) {
-  sTitle.textContent = "SELL YOUR CATCH";
+  sTitle.textContent = L("ERA_ACTIVITIES_SELL_YOUR_CATCH");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = back || openHunting;
@@ -1414,22 +1412,20 @@ function openGameSeller(back) {
   const kills = state.kills || [];
   const offers = kills.map((kill, index) => [kill, index, killBest(kill)]).filter(([, , price]) => price);
   const total = cents(offers.reduce((sum, [, , offer]) => sum + offer[1], 0));
-  sList.innerHTML = `<div class="row dis"><img src="emoji/1f4c8.png" alt=""><div class="t"><b>Game prices in ${year}</b><span>Up ${(change * 100).toFixed(1)}% on last year · sell before your catch goes bad at the end of the year</span></div></div><div class="sec">Buyers</div>${HUNT_BUYERS()
+  sList.innerHTML = `<div class="row dis"><img src="emoji/1f4c8.png" alt=""><div class="t"><b>${FL_I18N.L("ERA_ACTIVITIES_GAME_PRICES_IN", { YEAR: year })}</b><span>${FL_I18N.L("ERA_ACTIVITIES_UP_ON_LAST_YEAR_SELL", { TO_FIXED: (change * 100).toFixed(1) })}</span></div></div><div class="sec">${FL_I18N.L("ERA_ACTIVITIES_BUYERS")}</div>${HUNT_BUYERS()
     .map(
       (line) =>
         `<div class="row dis"><img src="emoji/1f6d2.png" alt=""><div class="t"><b>${line.name}</b><span>${line.note}</span></div></div>`,
     )
-    .join("")}<div class="sec">Your Catch</div>${
-    kills.length
+    .join("")}<div class="sec">${FL_I18N.L("ERA_ACTIVITIES_YOUR_CATCH")}</div>${kills.length
       ? kills
           .map((kill, index) => {
             const game = GAME[kill.sp];
             const best = killBest(kill);
-            return `<div class="row" data-sell="${index}"><img src="${game.ico}" alt=""><div class="t"><b>${game.name} <em>(${kill.lbs} lb)</em></b><span>${killStatus(kill)} · ${best ? `best offer ${usd(best[1])} from the ${best[0].name.toLowerCase()}` : "nobody will buy it"}</span></div>${DOTS}</div>`;
+            return `<div class="row" data-sell="${index}"><img src="${game.ico}" alt=""><div class="t"><b>${game.name} <em>(${kill.lbs} lb)</em></b><span>${killStatus(kill)} · ${best ? L("ERA_ACTIVITIES_BEST_OFFER_FROM_THE", { USD: usd(best[1]), TO_LOWER_CASE: best[0].name.toLowerCase() }) : L("ERA_ACTIVITIES_NOBODY_WILL_BUY_IT")}</span></div>${DOTS}</div>`;
           })
           .join("")
-      : '<div class="row dis"><div class="t"><b>Nothing to sell</b><span>Go hunting or fishing first</span></div></div>'
-  }${offers.length > 1 ? `<div class="row" id="sellAll"><img src="emoji/1f4b0.png" alt=""><div class="t"><b>Sell Everything · ${usd(total)}</b><span>Each piece goes to whoever pays the most</span></div>${DOTS}</div>` : ""}`;
+      : `<div class="row dis"><div class="t"><b>${FL_I18N.L("ACCOUNT_MARKET_NOTHING_TO_SELL")}</b><span>${FL_I18N.L("ERA_ACTIVITIES_GO_HUNTING_OR_FISHING_FIRST")}</span></div></div>`}${offers.length > 1 ? `<div class="row" id="sellAll"><img src="emoji/1f4b0.png" alt=""><div class="t"><b>${FL_I18N.L("ERA_ACTIVITIES_SELL_EVERYTHING_2", { USD: usd(total) })}</b><span>${FL_I18N.L("ERA_ACTIVITIES_EACH_PIECE_GOES_TO_WHOEVER")}</span></div>${DOTS}</div>` : ""}`;
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-sell]").forEach(
     (el) =>
@@ -1442,7 +1438,7 @@ function openGameSeller(back) {
   if (sellAll) {
     sellAll.onclick = () => {
       play("choice");
-      iosConfirm("Sell Everything", `Sell ${offers.length} pieces of game for ${usd(total)}?`, () => {
+      iosConfirm(L("ERA_ACTIVITIES_SELL_EVERYTHING"), L("ERA_ACTIVITIES_SELL_PIECES_OF_GAME_FOR", { LENGTH: offers.length, USD: usd(total) }), () => {
         let count = 0;
         for (const [kill, , [buyer]] of offers) {
           count += sellRespect(kill, buyer);
@@ -1452,10 +1448,10 @@ function openGameSeller(back) {
         state.respect = clamp((state.respect ?? 40) + Math.min(10, count));
         renderStats();
         play("coins");
-        say(`I sold ${offers.length} pieces of game for ${usd(total)}.`);
+        say(L("ERA_ACTIVITIES_I_SOLD_PIECES_OF_GAME", { LENGTH: offers.length, USD: usd(total) }));
         notice(
-          "Sold",
-          `You sold everything to the best buyers for ${usd(total)}. Folks in town are talking about what a fine hunter you are.`,
+          FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"),
+          L("ERA_ACTIVITIES_YOU_SOLD_EVERYTHING_TO_THE", { USD: usd(total) }),
           () => openGameSeller(back),
           true,
         );
@@ -1481,47 +1477,47 @@ function killCard(index, back) {
     (back || openAssets)();
   };
   jCard({
-    tag: "Hunting",
+    tag: FL_I18N.L("ERA_ACTIVITIES_HUNTING_2"),
     iconSrc: game.ico,
     title: game.name,
     close: true,
     lead: kill.rotten
-      ? "This has gone bad. The meat is rotten and only the hide, feathers or trophy might still be worth something."
-      : "Sell it before you age up, or it will go bad.",
+      ? L("ERA_ACTIVITIES_THIS_HAS_GONE_BAD_THE")
+      : L("ERA_ACTIVITIES_SELL_IT_BEFORE_YOU_AGE"),
     rows: [
-      ["Weight", `${kill.lbs} lb`],
-      ["Quality", HUNT_GRADE[kill.grade]],
-      ["Condition", kill.rotten ? "Gone bad" : "Fresh"],
+      [FL_I18N.L("ERA_ACTIVITIES_WEIGHT"), `${kill.lbs} lb`],
+      [FL_I18N.L("HOUSING_CARS_QUALITY"), HUNT_GRADE[kill.grade]],
+      [FL_I18N.L("HOUSING_CARS_CONDITION"), kill.rotten ? L("ERA_ACTIVITIES_GONE_BAD") : FL_I18N.L("ERA_ACTIVITIES_FRESH")],
       ...prices.map(([buyer, cash]) => [buyer.name, usd(cash)]),
     ],
     choices: [
       ...prices.map(([buyer, cash]) => [
-        `Sell to the ${buyer.name.toLowerCase().replace(/^the /, "")}`,
+        L("ERA_ACTIVITIES_SELL_TO_THE", { REPLACE: buyer.name.toLowerCase().replace(/^the /, "") }),
         () => {
           state.money = cents(state.money + cash);
           state.respect = clamp((state.respect ?? 40) + sellRespect(kill, buyer));
           play("coins");
-          say(`I sold ${label} to the ${buyer.name.toLowerCase()} for ${usd(cash)}.`);
+          say(L("ERA_ACTIVITIES_I_SOLD_TO_THE_FOR", { LABEL: label, TO_LOWER_CASE: buyer.name.toLowerCase(), USD: usd(cash) }));
           drop();
         },
       ]),
       ...(!kill.rotten && game.meat
         ? [
             [
-              "Cook it at home",
+              L("ERA_ACTIVITIES_COOK_IT_AT_HOME"),
               () => {
                 state.stats.Happiness = clamp(state.stats.Happiness + 6);
                 state.stats.Health = clamp(state.stats.Health + 3);
-                say(`I cooked ${label} at home.`);
+                say(L("ERA_ACTIVITIES_I_COOKED_AT_HOME", { LABEL: label }));
                 drop();
               },
             ],
           ]
         : []),
       [
-        "Throw it away",
+        L("ERA_ACTIVITIES_THROW_IT_AWAY"),
         () => {
-          say(`I threw away ${label}.`);
+          say(L("ERA_ACTIVITIES_I_THREW_AWAY", { LABEL: label }));
           drop();
         },
         "gray",
@@ -1812,91 +1808,91 @@ const MINERALS = Object.fromEntries(
   [
     [
       "gold",
-      "Gold-Bearing Quartz",
+      L("ERA_ACTIVITIES_GOLD_BEARING_QUARTZ"),
       "gold",
       "metal",
       "oz",
       [0.005, 0.2],
       [4, 30],
       "gold-bar",
-      "Gold Bar",
+      L("ERA_ACTIVITIES_GOLD_BAR"),
       0.03,
     ],
     [
       "placer",
-      "Gold Dust & Nuggets",
+      L("ERA_ACTIVITIES_GOLD_DUST_NUGGETS"),
       "gold-rich",
       "placer",
       "oz",
       null,
       [0.05, 2],
       "gold-bars",
-      "Gold Bar",
+      L("ERA_ACTIVITIES_GOLD_BAR"),
       0,
     ],
-    ["silver", "Silver Ore", "silver", "metal", "oz", [0.3, 6], [5, 40], "silver-bar", "Silver Bar", 0.03],
+    ["silver", L("ERA_ACTIVITIES_SILVER_ORE"), "silver", "metal", "oz", [0.3, 6], [5, 40], "silver-bar", L("ERA_ACTIVITIES_SILVER_BAR"), 0.03],
     [
       "copper",
-      "Copper Ore",
+      L("ERA_ACTIVITIES_COPPER_ORE"),
       "copper",
       "metal",
       "lb",
       [0.02, 0.25],
       [10, 60],
       "copper-bar",
-      "Copper Ingot",
+      L("ERA_ACTIVITIES_COPPER_INGOT"),
       0.012,
     ],
     [
       "lead",
-      "Galena (Lead Ore)",
+      L("ERA_ACTIVITIES_GALENA_LEAD_ORE"),
       "lead",
       "metal",
       "lb",
       [0.3, 0.8],
       [10, 60],
       "iron-bars",
-      "Lead Pig",
+      L("ERA_ACTIVITIES_LEAD_PIG"),
       0.006,
     ],
     [
       "zinc",
-      "Zinc Blende",
+      L("ERA_ACTIVITIES_ZINC_BLENDE"),
       "copper-rich",
       "metal",
       "lb",
       [0.1, 0.5],
       [10, 50],
       "tin-bars",
-      "Zinc Slab",
+      L("ERA_ACTIVITIES_ZINC_SLAB"),
       0.008,
     ],
     [
       "tin",
-      "Tin Ore (Cassiterite)",
+      L("ERA_ACTIVITIES_TIN_ORE_CASSITERITE"),
       "graphite",
       "metal",
       "lb",
       [0.02, 0.1],
       [8, 40],
       "tin-bar",
-      "Tin Ingot",
+      L("ERA_ACTIVITIES_TIN_INGOT"),
       0.012,
     ],
-    ["iron", "Iron Ore", "iron", "metal", "ton", [0.25, 0.6], [30, 120], "iron-bar", "Pig Iron", 0.002],
-    ["coal", "Coal", "coal", "bulk", "ton", null, [40, 150]],
-    ["graphite", "Graphite", "zinc", "bulk", "lb", null, [5, 30]],
-    ["sulfur", "Sulfur", "sulfur", "bulk", "lb", null, [5, 30]],
-    ["quartz", "Quartz Crystal", "quartz", "bulk", "lb", null, [3, 20]],
-    ["limestone", "Limestone", "limestone", "bulk", "ton", null, [50, 150]],
-    ["marble", "Marble", "marble", "bulk", "lb", null, [50, 200]],
-    ["obsidian", "Obsidian", "obsidian", "bulk", "lb", null, [3, 20]],
-    ["diamond", "Rough Diamond", "diamond", "gem", "ct", null, [0.5, 8]],
-    ["ruby", "Ruby", "ruby", "gem", "ct", null, [0.5, 10]],
-    ["sapphire", "Sapphire", "sapphire", "gem", "ct", null, [0.5, 12]],
-    ["emerald", "Emerald", "emerald", "gem", "ct", null, [0.5, 10]],
-    ["amethyst", "Amethyst", "amethyst", "gem", "ct", null, [2, 40]],
-    ["turquoise", "Turquoise", "turquoise", "gem", "ct", null, [5, 80]],
+    ["iron", L("ERA_ACTIVITIES_IRON_ORE"), "iron", "metal", "ton", [0.25, 0.6], [30, 120], "iron-bar", L("ERA_ACTIVITIES_PIG_IRON"), 0.002],
+    ["coal", FL_I18N.L("ERA_ACTIVITIES_COAL"), "coal", "bulk", "ton", null, [40, 150]],
+    ["graphite", FL_I18N.L("ERA_ACTIVITIES_GRAPHITE"), "zinc", "bulk", "lb", null, [5, 30]],
+    ["sulfur", FL_I18N.L("ERA_ACTIVITIES_SULFUR"), "sulfur", "bulk", "lb", null, [5, 30]],
+    ["quartz", L("ERA_ACTIVITIES_QUARTZ_CRYSTAL"), "quartz", "bulk", "lb", null, [3, 20]],
+    ["limestone", FL_I18N.L("ERA_ACTIVITIES_LIMESTONE"), "limestone", "bulk", "ton", null, [50, 150]],
+    ["marble", FL_I18N.L("ERA_ACTIVITIES_MARBLE"), "marble", "bulk", "lb", null, [50, 200]],
+    ["obsidian", FL_I18N.L("ERA_ACTIVITIES_OBSIDIAN"), "obsidian", "bulk", "lb", null, [3, 20]],
+    ["diamond", L("ERA_ACTIVITIES_ROUGH_DIAMOND"), "diamond", "gem", "ct", null, [0.5, 8]],
+    ["ruby", FL_I18N.L("AVATAR_AND_RUBY"), "ruby", "gem", "ct", null, [0.5, 10]],
+    ["sapphire", FL_I18N.L("AVATAR_AND_SAPPHIRE"), "sapphire", "gem", "ct", null, [0.5, 12]],
+    ["emerald", FL_I18N.L("AVATAR_AND_EMERALD"), "emerald", "gem", "ct", null, [0.5, 10]],
+    ["amethyst", FL_I18N.L("AVATAR_AND_AMETHYST"), "amethyst", "gem", "ct", null, [2, 40]],
+    ["turquoise", FL_I18N.L("ERA_ACTIVITIES_TURQUOISE"), "turquoise", "gem", "ct", null, [5, 80]],
   ].map(([id, name, icon, cls, unit, content, amt, sprite, barName, fee]) => [
     id,
     {
@@ -1913,8 +1909,8 @@ const MINERALS = Object.fromEntries(
     },
   ]),
 );
-const ORE_GRADE = ["Poor", "Low Grade", "Average", "Rich", "Bonanza"];
-const GEM_GRADE = ["Cloudy", "Fair", "Fine", "Clear", "Flawless"];
+const ORE_GRADE = [FL_I18N.L("ERA_ACTIVITIES_POOR"), L("ERA_ACTIVITIES_LOW_GRADE"), FL_I18N.L("ERA_ACTIVITIES_AVERAGE"), FL_I18N.L("ERA_ACTIVITIES_RICH"), FL_I18N.L("ERA_ACTIVITIES_BONANZA")];
+const GEM_GRADE = [FL_I18N.L("ERA_ACTIVITIES_CLOUDY"), FL_I18N.L("WEB_AND_FAIR"), FL_I18N.L("ERA_ACTIVITIES_FINE"), FL_I18N.L("ERA_ACTIVITIES_CLEAR"), FL_I18N.L("ERA_ACTIVITIES_FLAWLESS")];
 const GEM_MULT = [0.25, 0.6, 1, 1.8, 3.5];
 const BULK_MULT = [0.5, 0.75, 1, 1.15, 1.3];
 const GRADE_FRAC = [0.05, 0.25, 0.45, 0.7, 1];
@@ -1923,7 +1919,7 @@ const MINE_REGIONS = () =>
     ? [
         {
           k: "pa",
-          name: "Pennsylvania Coalfields",
+          name: L("ERA_ACTIVITIES_PENNSYLVANIA_COALFIELDS"),
           from: 1800,
           far: false,
           kinds: ["drift", "shaft"],
@@ -1936,7 +1932,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "adk",
-          name: "Adirondack Iron Hills",
+          name: L("ERA_ACTIVITIES_ADIRONDACK_IRON_HILLS"),
           from: 1800,
           far: false,
           kinds: ["drift", "cave"],
@@ -1949,7 +1945,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "mo",
-          name: "Missouri Lead Belt",
+          name: L("ERA_ACTIVITIES_MISSOURI_LEAD_BELT"),
           from: 1800,
           far: false,
           kinds: ["cave", "drift"],
@@ -1962,7 +1958,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "vt",
-          name: "Vermont Marble Quarries",
+          name: L("ERA_ACTIVITIES_VERMONT_MARBLE_QUARRIES"),
           from: 1800,
           far: false,
           kinds: ["cave"],
@@ -1975,7 +1971,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "nc",
-          name: "North Carolina Gem Hills",
+          name: L("ERA_ACTIVITIES_NORTH_CAROLINA_GEM_HILLS"),
           from: 1800,
           far: false,
           kinds: ["cave", "placer"],
@@ -1992,7 +1988,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "mi",
-          name: "Lake Superior Copper Country",
+          name: L("ERA_ACTIVITIES_LAKE_SUPERIOR_COPPER_COUNTRY"),
           from: 1845,
           far: true,
           kinds: ["shaft", "drift"],
@@ -2005,7 +2001,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "ca",
-          name: "California Goldfields",
+          name: L("ERA_ACTIVITIES_CALIFORNIA_GOLDFIELDS"),
           from: 1848,
           far: true,
           kinds: ["placer", "drift", "cave"],
@@ -2019,7 +2015,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "nv",
-          name: "Comstock Lode, Nevada",
+          name: L("ERA_ACTIVITIES_COMSTOCK_LODE_NEVADA"),
           from: 1859,
           far: true,
           kinds: ["shaft", "drift"],
@@ -2034,7 +2030,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "az",
-          name: "Arizona Copper Hills",
+          name: L("ERA_ACTIVITIES_ARIZONA_COPPER_HILLS"),
           from: 1870,
           far: true,
           kinds: ["drift", "cave"],
@@ -2048,7 +2044,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "or",
-          name: "Oregon Obsidian Cliffs",
+          name: L("ERA_ACTIVITIES_OREGON_OBSIDIAN_CLIFFS"),
           from: 1850,
           far: true,
           kinds: ["cave"],
@@ -2061,7 +2057,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "sd",
-          name: "Black Hills, Dakota",
+          name: L("ERA_ACTIVITIES_BLACK_HILLS_DAKOTA"),
           from: 1874,
           far: true,
           kinds: ["placer", "shaft"],
@@ -2074,7 +2070,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "co",
-          name: "Leadville, Colorado",
+          name: L("ERA_ACTIVITIES_LEADVILLE_COLORADO"),
           from: 1877,
           far: true,
           kinds: ["shaft", "drift"],
@@ -2091,7 +2087,7 @@ const MINE_REGIONS = () =>
     : [
         {
           k: "wal",
-          name: "South Wales Coalfield",
+          name: L("ERA_ACTIVITIES_SOUTH_WALES_COALFIELD"),
           from: 1800,
           far: false,
           kinds: ["drift", "shaft"],
@@ -2104,7 +2100,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "cor",
-          name: "Cornish Tin Mines",
+          name: L("ERA_ACTIVITIES_CORNISH_TIN_MINES"),
           from: 1800,
           far: false,
           kinds: ["shaft", "drift"],
@@ -2117,7 +2113,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "der",
-          name: "Derbyshire Caverns",
+          name: L("ERA_ACTIVITIES_DERBYSHIRE_CAVERNS"),
           from: 1800,
           far: false,
           kinds: ["cave"],
@@ -2131,7 +2127,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "cum",
-          name: "Borrowdale Graphite, Cumberland",
+          name: L("ERA_ACTIVITIES_BORROWDALE_GRAPHITE_CUMBERLAND"),
           from: 1800,
           far: false,
           kinds: ["drift", "cave"],
@@ -2144,7 +2140,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "dol",
-          name: "Dolgellau Gold Belt, Wales",
+          name: L("ERA_ACTIVITIES_DOLGELLAU_GOLD_BELT_WALES"),
           from: 1844,
           far: true,
           kinds: ["drift", "placer"],
@@ -2158,7 +2154,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "kil",
-          name: "Kildonan Burn, Scotland",
+          name: L("ERA_ACTIVITIES_KILDONAN_BURN_SCOTLAND"),
           from: 1869,
           far: true,
           kinds: ["placer"],
@@ -2170,7 +2166,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "wic",
-          name: "Wicklow Mountains, Ireland",
+          name: L("ERA_ACTIVITIES_WICKLOW_MOUNTAINS_IRELAND"),
           from: 1800,
           far: true,
           kinds: ["placer", "drift"],
@@ -2184,7 +2180,7 @@ const MINE_REGIONS = () =>
         },
         {
           k: "dur",
-          name: "Durham Coalfield",
+          name: L("ERA_ACTIVITIES_DURHAM_COALFIELD"),
           from: 1800,
           far: true,
           kinds: ["shaft"],
@@ -2204,10 +2200,10 @@ const CAVE_IMG = {
   placer: [2, 5, 8],
 };
 const CAVE_KIND = {
-  cave: "Natural Cave",
-  drift: "Drift Mine",
-  shaft: "Mine Shaft",
-  placer: "Creek Diggings",
+  cave: L("ERA_ACTIVITIES_NATURAL_CAVE"),
+  drift: L("ERA_ACTIVITIES_DRIFT_MINE"),
+  shaft: L("ERA_ACTIVITIES_MINE_SHAFT"),
+  placer: L("ERA_ACTIVITIES_CREEK_DIGGINGS"),
 };
 // =================================================================================================
 // 13. MINE TOOLS, SUPPLIES AND TRIPS
@@ -2216,114 +2212,114 @@ const CAVE_KIND = {
 const MINE_TOOLS = [
   {
     id: "pick1",
-    name: "Iron Pickaxe",
+    name: L("ERA_ACTIVITIES_IRON_PICKAXE"),
     ico: "mining/pick1.png",
     price: 1.25,
     dur: 20,
     power: 1,
     pick: true,
-    desc: "A plain iron pick. Wears out quickly in hard rock",
+    desc: L("ERA_ACTIVITIES_A_PLAIN_IRON_PICK_WEARS"),
   },
   {
     id: "pick2",
-    name: "Steel Pickaxe",
+    name: L("ERA_ACTIVITIES_STEEL_PICKAXE"),
     ico: "mining/pick2.png",
     price: 2.5,
     dur: 40,
     power: 1.3,
     pick: true,
-    desc: "Tempered steel bites deeper and lasts longer",
+    desc: L("ERA_ACTIVITIES_TEMPERED_STEEL_BITES_DEEPER_AND"),
   },
   {
     id: "pick3",
-    name: "Prospector's Pick",
+    name: L("ERA_ACTIVITIES_PROSPECTOR_S_PICK"),
     ico: "mining/pick3.png",
     price: 5,
     dur: 60,
     power: 1.6,
     pick: true,
-    desc: "A balanced pick that finds more gems and rich ore",
+    desc: L("ERA_ACTIVITIES_A_BALANCED_PICK_THAT_FINDS"),
   },
   {
     id: "shovel",
-    name: "Shovel & Gold Pan",
+    name: L("ERA_ACTIVITIES_SHOVEL_GOLD_PAN"),
     ico: "mining/shovel.png",
     price: 1,
-    desc: "Needed to work creek gravel for gold dust",
+    desc: L("ERA_ACTIVITIES_NEEDED_TO_WORK_CREEK_GRAVEL"),
   },
   {
     id: "drill",
-    name: "Hammer & Hand Drill",
+    name: L("ERA_ACTIVITIES_HAMMER_HAND_DRILL"),
     ico: "mining/drill.png",
     price: 2,
-    desc: "Drill holes for blasting charges and break hard rock",
+    desc: L("ERA_ACTIVITIES_DRILL_HOLES_FOR_BLASTING_CHARGES"),
   },
   {
     id: "rope",
-    name: "Mining Rope",
+    name: L("ERA_ACTIVITIES_MINING_ROPE"),
     ico: "mining/rope.png",
     price: 0.75,
-    desc: "Needed to climb deeper than the second level",
+    desc: L("ERA_ACTIVITIES_NEEDED_TO_CLIMB_DEEPER_THAN"),
   },
   {
     id: "lantern",
-    name: "Miner's Lantern",
+    name: L("ERA_ACTIVITIES_MINER_S_LANTERN"),
     ico: "mining/lantern.png",
     price: 1.25,
     light: true,
-    desc: "An oil lantern. No more buying candles",
+    desc: L("ERA_ACTIVITIES_AN_OIL_LANTERN_NO_MORE"),
   },
   {
     id: "davy",
-    name: "Davy Safety Lamp",
+    name: L("ERA_ACTIVITIES_DAVY_SAFETY_LAMP"),
     ico: "mining/lantern2.png",
     price: 3,
     from: 1816,
     light: true,
-    desc: "Its gauze keeps firedamp from exploding in coal mines",
+    desc: L("ERA_ACTIVITIES_ITS_GAUZE_KEEPS_FIREDAMP_FROM"),
   },
   {
     id: "barrow",
-    name: "Wheelbarrow",
+    name: FL_I18N.L("ERA_ACTIVITIES_WHEELBARROW"),
     ico: "mining/barrow.png",
     price: 3,
     carry: 250,
-    desc: "Carry up to 250 lb of ore out of the mine",
+    desc: L("ERA_ACTIVITIES_CARRY_UP_TO_250_LB"),
   },
   {
     id: "cart",
-    name: "Ore Cart",
+    name: L("ERA_ACTIVITIES_ORE_CART"),
     ico: "mining/cart.png",
     price: 20,
     carry: 800,
-    desc: "Carry up to 800 lb of ore out of the mine",
+    desc: L("ERA_ACTIVITIES_CARRY_UP_TO_800_LB"),
   },
 ];
 const MINE_SUPPLY = () => [
   {
     id: "candles",
-    name: "Box of Candles",
+    name: L("ERA_ACTIVITIES_BOX_OF_CANDLES"),
     ico: "mining/candle.png",
     price: 0.2,
     n: 12,
-    desc: "One candle lights one trip underground",
+    desc: L("ERA_ACTIVITIES_ONE_CANDLE_LIGHTS_ONE_TRIP"),
   },
   yearNow() >= 1867
     ? {
         id: "charges",
-        name: "Box of Dynamite",
+        name: L("ERA_ACTIVITIES_BOX_OF_DYNAMITE"),
         ico: "mining/dynamite.png",
         price: 3,
         n: 10,
-        desc: "10 sticks. Needs a hammer and drill",
+        desc: L("ERA_ACTIVITIES_10_STICKS_NEEDS_A_HAMMER"),
       }
     : {
         id: "charges",
-        name: "Keg of Black Powder",
+        name: L("ERA_ACTIVITIES_KEG_OF_BLACK_POWDER"),
         ico: "mining/dynamite.png",
         price: 1.5,
         n: 10,
-        desc: "10 blasting charges. Needs a hammer and drill",
+        desc: L("ERA_ACTIVITIES_10_BLASTING_CHARGES_NEEDS_A"),
       },
 ];
 const MINE_TRIPS = 6;
@@ -2350,7 +2346,7 @@ const hasPick = () => !!bestPick();
 const mineCarry = () =>
   Math.max(100, ...MINE_TOOLS.filter((tool) => tool.carry && hasMTool(tool.id)).map((tool) => tool.carry));
 const chargeName = (count) =>
-  `${yearNow() >= 1867 ? "stick" : "charge"}${count === 1 ? "" : "s"} of ${yearNow() >= 1867 ? "dynamite" : "black powder"}`;
+  `${yearNow() >= 1867 ? "stick" : "charge"}${count === 1 ? "" : "s"} of ${yearNow() >= 1867 ? "dynamite" : L("ERA_ACTIVITIES_BLACK_POWDER")}`;
 const isMinerJob = () => isOldEra() && state.job && /^(Cave|Coal) Miner$/.test(state.job.t);
 const mineTripsLeft = () => {
   const mine = mineSt();
@@ -2403,7 +2399,7 @@ const oreName = (ore) => {
   if (ore.bar) {
     return mineral.barName;
   } else if (mineral.cls === "gem" && ore.cut) {
-    return `Cut ${mineral.name.replace(/^Rough /, "")}`;
+    return FL_I18N.L("ERA_ACTIVITIES_CUT", { REPLACE: mineral.name.replace(/^Rough /, "") });
   } else {
     return mineral.name;
   }
@@ -2430,13 +2426,13 @@ const oreQual = (ore) => {
   if (mineral.cls === "gem") {
     return `${GEM_GRADE[ore.g]}${ore.cut ? ", cut" : ", uncut"}`;
   } else if (ore.bar) {
-    return "Refined";
+    return FL_I18N.L("ERA_ACTIVITIES_REFINED");
   } else if (mineral.cls === "placer") {
-    return "Raw gold dust";
+    return L("ERA_ACTIVITIES_RAW_GOLD_DUST");
   } else if (mineral.cls !== "metal" || ore.assayed) {
     return ORE_GRADE[ore.g];
   } else {
-    return "Not assayed";
+    return L("ERA_ACTIVITIES_NOT_ASSAYED");
   }
 };
 // =================================================================================================
@@ -2448,55 +2444,55 @@ const ORE_BUYERS = (ore) => {
   const us = state.country === "us";
   if (mineral.cls === "gem") {
     return [
-      ["Jeweler", ore.cut ? 0.85 : 0.55],
-      ...(state.age >= 18 ? [["Gem Dealer", ore.cut ? 0.95 : 0.7]] : []),
-      ["Pawnbroker", 0.35],
+      [FL_I18N.L("JOBS_JEWELER"), ore.cut ? 0.85 : 0.55],
+      ...(state.age >= 18 ? [[L("ERA_ACTIVITIES_GEM_DEALER"), ore.cut ? 0.95 : 0.7]] : []),
+      [FL_I18N.L("ERA_ACTIVITIES_PAWNBROKER"), 0.35],
     ];
   }
   if (mineral.cls === "placer" && !ore.bar) {
     return [
-      ["General Store", 0.78],
-      ["Assay Office", 0.92],
+      [L("AVATAR_AND_GENERAL_STORE"), 0.78],
+      [L("ERA_ACTIVITIES_ASSAY_OFFICE"), 0.92],
     ];
   }
   if (ore.bar) {
     if (/gold|silver|placer/.test(ore.m)) {
       return [
-        [us ? "U.S. Mint" : "Bank of England", 0.98],
-        ["Metal Merchant", 0.9],
+        [us ? L("ERA_ACTIVITIES_U_S_MINT") : L("BANKING_AND_BANK_OF_ENGLAND"), 0.98],
+        [L("ERA_ACTIVITIES_METAL_MERCHANT"), 0.9],
       ];
     } else {
       return [
-        ["Foundry", 0.92],
-        ["Metal Merchant", 0.85],
+        [FL_I18N.L("ERA_ACTIVITIES_FOUNDRY"), 0.92],
+        [L("ERA_ACTIVITIES_METAL_MERCHANT"), 0.85],
       ];
     }
   }
   if (mineral.cls === "metal") {
     if (ore.assayed) {
       return [
-        ["Mining Company", 0.6],
-        ["Ore Buyer", 0.45],
+        [L("ERA_ACTIVITIES_MINING_COMPANY"), 0.6],
+        [L("ERA_ACTIVITIES_ORE_BUYER"), 0.45],
       ];
     } else {
-      return [["Ore Buyer", 0.35]];
+      return [[L("ERA_ACTIVITIES_ORE_BUYER"), 0.35]];
     }
   }
   return [
     [
       {
-        coal: "Coal Yard",
-        iron: "Ironworks",
-        graphite: "Pencil Maker",
-        sulfur: "Chemist",
-        quartz: "Curiosity Shop",
-        limestone: "Lime Kiln",
-        marble: "Stonemason",
-        obsidian: "Curiosity Shop",
-      }[ore.m] || "Merchant",
+        coal: L("ERA_ACTIVITIES_COAL_YARD"),
+        iron: FL_I18N.L("ERA_ACTIVITIES_IRONWORKS"),
+        graphite: L("ERA_ACTIVITIES_PENCIL_MAKER"),
+        sulfur: FL_I18N.L("AVATAR_AND_CHEMIST"),
+        quartz: L("ERA_ACTIVITIES_CURIOSITY_SHOP"),
+        limestone: L("ERA_ACTIVITIES_LIME_KILN"),
+        marble: FL_I18N.L("ERA_ACTIVITIES_STONEMASON"),
+        obsidian: L("ERA_ACTIVITIES_CURIOSITY_SHOP"),
+      }[ore.m] || FL_I18N.L("AVATAR_AND_MERCHANT"),
       0.85,
     ],
-    ["Village Market", 0.5],
+    [L("ERA_ACTIVITIES_VILLAGE_MARKET"), 0.5],
   ];
 };
 const oreSale = (ore, amount) => oreCash(oreTrue(ore) * amount * oreGrowth(ore));
@@ -2552,15 +2548,15 @@ const newCave = (region) => {
   const kind = pickR(region.kinds);
   const names =
     kind === "placer"
-      ? ["Creek", "Gulch", "Bar", "Run", "Bend"]
+      ? [FL_I18N.L("KID_EVENTS_CREEK"), FL_I18N.L("ERA_ACTIVITIES_GULCH"), FL_I18N.L("FIGHT_EVENTS_BAR"), FL_I18N.L("SCHOOL_EVENTS_RUN"), FL_I18N.L("ERA_ACTIVITIES_BEND")]
       : kind === "cave"
-        ? ["Cave", "Cavern", "Hollow", "Hole"]
+        ? [FL_I18N.L("ERA_ACTIVITIES_CAVE"), FL_I18N.L("ERA_ACTIVITIES_CAVERN"), FL_I18N.L("ERA_ACTIVITIES_HOLLOW"), FL_I18N.L("ERA_ACTIVITIES_HOLE")]
         : kind === "shaft"
-          ? ["Shaft", "Mine", "Diggings"]
-          : ["Drift", "Tunnel", "Mine", "Adit"];
+          ? [FL_I18N.L("ERA_ACTIVITIES_SHAFT"), FL_I18N.L("ERA_ACTIVITIES_MINE"), FL_I18N.L("ERA_ACTIVITIES_DIGGINGS")]
+          : [FL_I18N.L("ERA_ACTIVITIES_DRIFT"), FL_I18N.L("ERA_ACTIVITIES_TUNNEL"), FL_I18N.L("ERA_ACTIVITIES_MINE"), FL_I18N.L("ERA_ACTIVITIES_ADIT")];
   return {
     id: rint(1, 1000000000),
-    name: `${pickR(["Lost Man's", "Rattlesnake", "Widow's", "Hidden", "Devil's", "Eagle", "Lucky", "Black", "Bonanza", "Old Man's", "Hangman", "Whiskey", "Bear", "Thunder", "Raven", "Moonlight", "Copperhead", "Dead Mule"])} ${pickR(names)}`,
+    name: `${pickR([L("ERA_ACTIVITIES_LOST_MAN_S"), FL_I18N.L("ERA_ACTIVITIES_RATTLESNAKE"), "Widow's", FL_I18N.L("ACCOUNT_SECURITY_HIDDEN"), "Devil's", FL_I18N.L("ERA_ACTIVITIES_EAGLE"), FL_I18N.L("KID_EVENTS_LUCKY"), FL_I18N.L("AVATAR_AND_BLACK"), FL_I18N.L("ERA_ACTIVITIES_BONANZA"), L("ERA_ACTIVITIES_OLD_MAN_S"), FL_I18N.L("ERA_ACTIVITIES_HANGMAN"), FL_I18N.L("ACCOUNT_MARKET_WHISKEY"), FL_I18N.L("JOBS_AND_BEAR"), FL_I18N.L("MARKET_HORSES_THUNDER"), FL_I18N.L("ERA_ACTIVITIES_RAVEN"), FL_I18N.L("ERA_ACTIVITIES_MOONLIGHT"), FL_I18N.L("ERA_ACTIVITIES_COPPERHEAD"), L("ERA_ACTIVITIES_DEAD_MULE")])} ${pickR(names)}`,
     reg: region.k,
     kind: kind,
     img: `mining/cave${pickR(CAVE_IMG[kind])}.png`,

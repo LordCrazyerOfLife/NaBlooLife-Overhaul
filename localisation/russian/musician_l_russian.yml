@@ -1,0 +1,13 @@
+﻿l_russian:
+ MUSICIAN_YOUR_SKILL:0 "Твой навык"
+ MUSICIAN_NO_RESPONSE:0 "Без ответа"
+ MUSICIAN_TAKE_A_BREAK:0 "Взять паузу"
+ MUSICIAN_POPULARITY:0 "Популярность:"
+ MUSICIAN_FOLLOWERS:0 "Подписчики:"
+ MUSICIAN_ROLE:0 "Роль"
+ MUSICIAN_LEGENDARY:0 "Легендарный"
+ MUSICIAN_AGE:0 "Возраст $VALUE$"
+ MUSICIAN_WEEKS:0 "$O$ нед."
+ MUSICIAN_WEEKS_2:0 "$T$ нед."
+ MUSICIAN_YEARS:0 "$U$ г."
+ MUSICIAN_YEARS_2:0 "$TERM$ г."

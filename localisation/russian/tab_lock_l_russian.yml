@@ -1,0 +1,4 @@
+﻿l_russian:
+ TAB_LOCK_ALREADY_OPEN:0 "Уже открыто"
+ TAB_LOCK_NABLOOLIFE_IS_ALREADY_OPEN_IN:0 "NaBlooLife уже открыта в другой вкладке. Если играть здесь, другая вкладка сохранится и остановится, чтобы твоя жизнь не перезаписалась."
+ TAB_LOCK_PLAY_HERE:0 "Играть здесь"

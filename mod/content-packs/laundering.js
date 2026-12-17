@@ -63,7 +63,7 @@ que el usuario diga "es mio" no cuenta.
   };
   const card = (o) => {
     try {
-      jCard({ tag: "Money Laundering", ...o });
+      jCard({ tag: L("CRIME_AND_MONEY_LAUNDERING"), ...o });
     } catch (e) {
       warn("card", e);
     }
@@ -119,12 +119,12 @@ que el usuario diga "es mio" no cuenta.
 
   // ------------------------------------------------------------------ crimes that leave a trail
   const SOURCES = {
-    robbery: { label: "robbery proceeds", crime: "robbery", years: [2, 8], det: "robbery" },
-    simswap: { label: "SIM swapping", crime: "money laundering", years: [2, 6], det: "fraud" },
-    blackmarket: { label: "selling stolen goods", crime: "possession of stolen property", years: [1, 4], det: "property" },
-    art: { label: "selling stolen art", crime: "possession of stolen property", years: [1, 4], det: "property" },
-    cartel: { label: "cartel business", crime: "drug trafficking", years: [4, 15], det: "narcotics" },
-    other: { label: "unexplained cash", crime: "money laundering", years: [1, 4], det: "fraud" },
+    robbery: { label: L("LAUNDERING_ROBBERY_PROCEEDS"), crime: "robbery", years: [2, 8], det: "robbery" },
+    simswap: { label: L("SIM_SWAPPING_SIM_SWAPPING_2"), crime: L("SPECIAL_CRIME_MONEY_LAUNDERING"), years: [2, 6], det: "fraud" },
+    blackmarket: { label: L("BLACKMARKET_SELLING_STOLEN_GOODS"), crime: L("BLACKMARKET_POSSESSION_OF_STOLEN_PROPERTY"), years: [1, 4], det: "property" },
+    art: { label: L("ARTTHEFT_SELLING_STOLEN_ART"), crime: L("BLACKMARKET_POSSESSION_OF_STOLEN_PROPERTY"), years: [1, 4], det: "property" },
+    cartel: { label: L("CARTEL_CARTEL_BUSINESS"), crime: L("CRIME_AND_DRUG_TRAFFICKING"), years: [4, 15], det: "narcotics" },
+    other: { label: L("LAUNDERING_UNEXPLAINED_CASH"), crime: L("SPECIAL_CRIME_MONEY_LAUNDERING"), years: [1, 4], det: "fraud" },
   };
   const srcOf = (tag) => SOURCES[tag] || SOURCES.other;
 
@@ -160,7 +160,7 @@ que el usuario diga "es mio" no cuenta.
     l.seen = true;
     addCase(amount, source, tag || "other");
     log(
-      `I put ${usdf(amount)} of dirty money from ${source || "the street"} aside. It has to be laundered (Crime, Money Laundering) before I can spend it.`,
+      FL_I18N.L("LAUNDERING_I_PUT_OF_DIRTY_MONEY", { USDF: usdf(amount), SOURCE: source || L("LAUNDERING_THE_STREET") }),
     );
     refresh();
     save();
@@ -191,91 +191,91 @@ que el usuario diga "es mio" no cuenta.
   const FRONTS = [
     {
       id: "wash",
-      name: "Car Wash",
+      name: L("JOBS_CAR_WASH"),
       icon: "emoji/1f697.png",
       fee: 0.18,
       risk: 0.03,
       cap: 30000,
       price: 150000,
-      why: "Cash business, lots of soap, very few actual customers.",
+      why: L("LAUNDERING_CASH_BUSINESS_LOTS_OF_SOAP"),
     },
     {
       id: "laundro",
-      name: "Laundromat",
+      name: FL_I18N.L("MAFIA_LAUNDROMAT"),
       icon: "emoji/1f9fa.png",
       fee: 0.15,
       risk: 0.04,
       cap: 120000,
       price: 250000,
-      why: "Coin machines and no receipts. The classic for a reason.",
+      why: L("LAUNDERING_COIN_MACHINES_AND_NO_RECEIPTS"),
     },
     {
       id: "bar",
-      name: "Neighborhood Bar",
+      name: L("LAUNDERING_NEIGHBORHOOD_BAR"),
       icon: "emoji/1f37a.png",
       fee: 0.22,
       risk: 0.05,
       cap: 600000,
       price: 500000,
-      why: "Nobody can prove how many drinks you actually sold.",
+      why: L("LAUNDERING_NOBODY_CAN_PROVE_HOW_MANY"),
     },
     {
       id: "build",
-      name: "Construction Firm",
+      name: L("LAUNDERING_CONSTRUCTION_FIRM"),
       icon: "emoji/1f3e2.png",
       fee: 0.27,
       risk: 0.06,
       cap: 5000000,
       price: 2500000,
-      why: "Subcontractors, materials and invoices that never quite match.",
+      why: L("LAUNDERING_SUBCONTRACTORS_MATERIALS_AND_INVOICES_THAT"),
     },
     {
       id: "casino",
-      name: "Casino Chips",
+      name: L("LAUNDERING_CASINO_CHIPS"),
       icon: "emoji/1f3b0.png",
       fee: 0.35,
       risk: 0.08,
       cap: 40000000,
       price: 15000000,
-      why: "Walk in with cash, walk out with a winning ticket.",
+      why: L("LAUNDERING_WALK_IN_WITH_CASH_WALK"),
     },
     {
       id: "offshore",
-      name: "Offshore Shell Company",
+      name: L("LAUNDERING_OFFSHORE_SHELL_COMPANY"),
       icon: "emoji/1f3e6.png",
       fee: 0.45,
       risk: 0.02,
       cap: 0,
       price: 1000000,
-      why: "Slow, expensive, and the paper trail ends on an island.",
+      why: L("LAUNDERING_SLOW_EXPENSIVE_AND_THE_PAPER"),
     },
     {
       id: "mixer",
-      name: "Crypto Mixer",
+      name: L("LAUNDERING_CRYPTO_MIXER"),
       icon: "crime/laptop.png",
       fee: 0.12,
       risk: 0.18,
       cap: 0,
       price: 75000,
-      why: "Fast and cheap, but one bad exit wallet and the coins are gone.",
+      why: L("LAUNDERING_FAST_AND_CHEAP_BUT_ONE"),
     },
   ];
 
   const CAREERS = [
     {
       id: "film",
-      name: "Your Film Studio",
+      name: L("LAUNDERING_YOUR_FILM_STUDIO"),
       icon: "director/clap.png",
       fee: 0.12,
       risk: 0.02,
       cap: () =>
         state.dir && state.dir.active ? Math.round(Math.pow(Math.max(20, Number(state.dir.rep) || 30), 2.3) * 400) : 0,
       have: () => !!(state.dir && state.dir.active),
-      why: "Film budgets are enormous and nobody can prove what a shoot really cost.",
+      why: L("LAUNDERING_FILM_BUDGETS_ARE_ENORMOUS_AND"),
     },
     {
       id: "music",
-      name: "Your Record Label",
+      name: L("LAUNDERING_YOUR_RECORD_LABEL"),
       icon: "emoji/1f3b5.png",
       fee: 0.15,
       risk: 0.03,
@@ -284,11 +284,11 @@ que el usuario diga "es mio" no cuenta.
         return n ? n * 400000 + 150000 : 0;
       },
       have: () => !!((state.music && state.music.releases) || []).length,
-      why: "Advance payments, royalties and tour cash are impossible to audit line by line.",
+      why: L("LAUNDERING_ADVANCE_PAYMENTS_ROYALTIES_AND_TOUR"),
     },
     {
       id: "sport",
-      name: "Your Pro Contract",
+      name: L("LAUNDERING_YOUR_PRO_CONTRACT"),
       icon: "bball/ball.png",
       fee: 0.18,
       risk: 0.03,
@@ -297,7 +297,7 @@ que el usuario diga "es mio" no cuenta.
         return s > 0 ? Math.round(s * 4) : 0;
       },
       have: () => (Number(state.job && state.job.salary) || 0) > 0 && !!(state.nba || state.futbol),
-      why: "Signing bonuses and endorsements, all paid in a currency nobody questions.",
+      why: L("LAUNDERING_SIGNING_BONUSES_AND_ENDORSEMENTS_ALL"),
     },
   ];
 
@@ -326,16 +326,16 @@ que el usuario diga "es mio" no cuenta.
 
   // ------------------------------------------------------------------ screens
   function openLaunder() {
-    if (!enabled()) return note("Not right now", "You cannot launder money right now.", null);
+    if (!enabled()) return note(L("WARD_NOT_RIGHT_NOW"), L("LAUNDERING_YOU_CANNOT_LAUNDER_MONEY_RIGHT"), null);
     const l = S();
     l.seen = true;
     let h =
-      `<div class="sec">Dirty Money</div>` +
-      `<div class="row dis"><img src="emoji/1f4b8.png" alt=""><div class="t"><b>${usdf(l.dirty)} waiting to be washed</b><span>Dirty money cannot be spent, banked or invested until you launder it.</span></div></div>`;
+      `<div class="sec">${FL_I18N.L("LAUNDERING_DIRTY_MONEY")}</div>` +
+      `<div class="row dis"><img src="emoji/1f4b8.png" alt=""><div class="t"><b>${FL_I18N.L("LAUNDERING_WAITING_TO_BE_WASHED", { USDF: usdf(l.dirty) })}</b><span>${FL_I18N.L("LAUNDERING_DIRTY_MONEY_CANNOT_BE_SPENT")}</span></div></div>`;
     if (l.cleaned) {
-      h += `<div class="row dis"><img src="emoji/1f4b5.png" alt=""><div class="t"><b>${usdf(l.cleaned)} laundered so far</b><span>${usdf(l.fees || 0)} paid in cuts${l.audits ? ` · ${l.audits} audit${l.audits === 1 ? "" : "s"}` : ""}</span></div></div>`;
+      h += `<div class="row dis"><img src="emoji/1f4b5.png" alt=""><div class="t"><b>${FL_I18N.L("LAUNDERING_LAUNDERED_SO_FAR", { USDF: usdf(l.cleaned) })}</b><span>${FL_I18N.L("LAUNDERING_PAID_IN_CUTS", { USDF: usdf(l.fees || 0), VALUE: l.audits ? ` · ${l.audits} audit${l.audits === 1 ? "" : "s"}` : "" })}</span></div></div>`;
     }
-    h += `<div class="sec">Business fronts</div>`;
+    h += `<div class="sec">${FL_I18N.L("LAUNDERING_BUSINESS_FRONTS")}</div>`;
     l.owned ||= {};
     for (const f of FRONTS) {
       const isOwned = !f.price || l.owned[f.id];
@@ -344,14 +344,14 @@ que el usuario diga "es mio" no cuenta.
       h += row(
         `data-fl="b:${f.id}"`,
         f.icon,
-        isOwned ? f.name : `${f.name} (Not owned · ${usdf(f.price)})`,
+        isOwned ? f.name : L("LAUNDERING_NOT_OWNED", { NAME: f.name, USDF: usdf(f.price) }),
         isOwned
-          ? `${pct(f.fee)} cut · ${cap ? `${usdf(left)} left this year` : "no yearly limit"} · ${pct(riskOf(f, Math.min(l.dirty, left || l.dirty)))} audit risk`
-          : `Buy business for ${usdf(f.price)} to launder money through it`,
+          ? L("LAUNDERING_CUT_AUDIT_RISK", { PCT: pct(f.fee), VALUE: cap ? L("LAUNDERING_LEFT_THIS_YEAR", { USDF: usdf(left) }) : L("LAUNDERING_NO_YEARLY_LIMIT"), PCT_2: pct(riskOf(f, Math.min(l.dirty, left || l.dirty))) })
+          : L("LAUNDERING_BUY_BUSINESS_FOR_TO_LAUNDER", { USDF: usdf(f.price) }),
       );
     }
     const careers = CAREERS.filter((c) => c.have());
-    h += `<div class="sec">Your careers as covers</div>`;
+    h += `<div class="sec">${FL_I18N.L("LAUNDERING_YOUR_CAREERS_AS_COVERS")}</div>`;
     h += careers.length
       ? careers
           .map((f) => {
@@ -361,24 +361,24 @@ que el usuario diga "es mio" no cuenta.
               `data-fl="c:${f.id}"`,
               f.icon,
               f.name,
-              `${pct(f.fee)} cut · up to ${usdf(cap)} a year · only ${pct(f.risk)} base risk`,
+              L("LAUNDERING_CUT_UP_TO_A_YEAR", { PCT: pct(f.fee), USDF: usdf(cap), PCT_2: pct(f.risk) }),
             );
           })
           .join("")
-      : `<div class="row dis"><div class="t"><b>No cover yet</b><span>Run a film studio, a music career or a pro contract and you can wash money through it, with a smaller cut and far more capacity.</span></div></div>`;
+      : `<div class="row dis"><div class="t"><b>${FL_I18N.L("LAUNDERING_NO_COVER_YET")}</b><span>${FL_I18N.L("LAUNDERING_RUN_A_FILM_STUDIO_A")}</span></div></div>`;
     const open = l.cases.filter((c) => !c.closed);
-    h += `<div class="sec">Past Crimes</div>`;
+    h += `<div class="sec">${FL_I18N.L("LAUNDERING_PAST_CRIMES")}</div>`;
     h += open.length
       ? open
           .slice(-4)
           .reverse()
           .map((c) => {
             const a = state.age - c.age;
-            return `<div class="row dis"><img src="emoji/1f575-fe0f.png" alt=""><div class="t"><b>${esc(srcOf(c.tag).label)}</b><span>${usdf(c.amount)} · ${a <= 0 ? "this year" : a === 1 ? "1 year ago" : `${a} years ago`} · still unexplained</span></div></div>`;
+            return `<div class="row dis"><img src="emoji/1f575-fe0f.png" alt=""><div class="t"><b>${esc(srcOf(c.tag).label)}</b><span>${FL_I18N.L("LAUNDERING_STILL_UNEXPLAINED", { USDF: usdf(c.amount), L: a <= 0 ? L("WAR_AND_THIS_YEAR") : a === 1 ? L("WAR_AND_1_YEAR_AGO") : L("LAUNDERING_YEARS_AGO", { A: a }) })}</span></div></div>`;
           })
           .join("")
-      : `<div class="row dis"><div class="t"><b>Nothing open</b><span>Every dollar you took has an explanation. For now.</span></div></div>`;
-    openScreen("MONEY LAUNDERING", () => (typeof openCrime === "function" ? openCrime() : screen.classList.remove("open")), h);
+      : `<div class="row dis"><div class="t"><b>${FL_I18N.L("LAUNDERING_NOTHING_OPEN")}</b><span>${FL_I18N.L("LAUNDERING_EVERY_DOLLAR_YOU_TOOK_HAS")}</span></div></div>`;
+    openScreen(L("LAUNDERING_MONEY_LAUNDERING"), () => (typeof openCrime === "function" ? openCrime() : screen.classList.remove("open")), h);
     sList.querySelectorAll("[data-fl]").forEach((el) => {
       el.onclick = () => {
         const [kind, id] = String(el.dataset.fl).split(":");
@@ -395,24 +395,24 @@ que el usuario diga "es mio" no cuenta.
 
     if (!isOwned) {
       const rows = [
-        ["Purchase Price", usdf(f.price)],
-        ["Status", "Not Owned"],
-        ["Laundering Cut", pct(f.fee)],
-        ["Yearly Capacity", f.cap ? usdf(f.cap) : "No limit"],
+        [L("INSTRUMENTS_PURCHASE_PRICE"), usdf(f.price)],
+        [FL_I18N.L("MONEY_AND_STATUS_2"), L("LAUNDERING_NOT_OWNED_2")],
+        [L("LAUNDERING_LAUNDERING_CUT"), pct(f.fee)],
+        [L("LAUNDERING_YEARLY_CAPACITY"), f.cap ? usdf(f.cap) : L("LAUNDERING_NO_LIMIT")],
       ];
       const choices = [
-        [`Buy ${f.name} (${usdf(f.price)})`, () => {
+        [FL_I18N.L("LAUNDERING_BUY", { NAME: f.name, USDF: usdf(f.price) }), () => {
           if ((Number(state.money) || 0) < f.price) {
-            return note("Not enough money", `You need ${usdf(f.price)} to purchase this business front.`, openLaunder);
+            return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("LAUNDERING_YOU_NEED_TO_PURCHASE_THIS", { USDF: usdf(f.price) }), openLaunder);
           }
           state.money -= f.price;
           l.owned[f.id] = true;
           refresh();
           save();
-          log(`I purchased ${f.name} for ${usdf(f.price)} to use as a business front.`);
-          note("Business Acquired", `You are now the owner of ${f.name}! You can now use it to launder dirty money.`, openLaunder);
+          log(FL_I18N.L("LAUNDERING_I_PURCHASED_FOR_TO_USE", { NAME: f.name, USDF: usdf(f.price) }));
+          note(L("LAUNDERING_BUSINESS_ACQUIRED"), L("LAUNDERING_YOU_ARE_NOW_THE_OWNER", { NAME: f.name }), openLaunder);
         }],
-        ["Back", openLaunder]
+        [FL_I18N.L("WAR_AND_BACK"), openLaunder]
       ];
       return card({ iconSrc: f.icon, title: f.name, lead: f.why, rows, choices });
     }
@@ -421,19 +421,19 @@ que el usuario diga "es mio" no cuenta.
     const left = cap ? Math.max(0, cap - used(f).used) : l.dirty;
     const max = Math.min(Math.floor(l.dirty), Math.floor(left));
     const rows = [
-      ["Dirty cash", usdf(l.dirty)],
-      ["Cut", pct(f.fee)],
-      ["Capacity this year", cap ? usdf(cap) : "No limit"],
-      ["Left this year", cap ? usdf(left) : "No limit"],
-      ["Chance of an audit", pct(riskOf(f, Math.max(1, max)))],
+      [L("LAUNDERING_DIRTY_CASH"), usdf(l.dirty)],
+      [FL_I18N.L("TIMBER_METALS_CUT"), pct(f.fee)],
+      [L("LAUNDERING_CAPACITY_THIS_YEAR"), cap ? usdf(cap) : L("LAUNDERING_NO_LIMIT")],
+      [L("LAUNDERING_LEFT_THIS_YEAR_2"), cap ? usdf(left) : L("LAUNDERING_NO_LIMIT")],
+      [L("LAUNDERING_CHANCE_OF_AN_AUDIT"), pct(riskOf(f, Math.max(1, max)))],
     ];
     const choices = [];
     if (max >= 1) {
-      choices.push([`Launder ${usdf(max)}`, () => run(f, max)]);
+      choices.push([FL_I18N.L("LAUNDERING_LAUNDER", { USDF: usdf(max) }), () => run(f, max)]);
       const half = Math.floor(max / 2);
-      if (half >= 1 && half < max) choices.push([`Launder ${usdf(half)}`, () => run(f, half)]);
+      if (half >= 1 && half < max) choices.push([FL_I18N.L("LAUNDERING_LAUNDER", { USDF: usdf(half) }), () => run(f, half)]);
     }
-    choices.push(["Back", openLaunder]);
+    choices.push([FL_I18N.L("WAR_AND_BACK"), openLaunder]);
     card({ iconSrc: f.icon, title: f.name, lead: f.why, rows, choices });
   }
 
@@ -444,7 +444,7 @@ que el usuario diga "es mio" no cuenta.
     const left = cap ? Math.max(0, cap - st.used) : l.dirty;
     amount = Math.round(Math.min(amount, l.dirty, left));
     if (!(amount >= 1)) {
-      return note("Nothing to declare", `${f.name} cannot take any more money right now.`, openLaunder);
+      return note(L("LAUNDERING_NOTHING_TO_DECLARE"), L("LAUNDERING_CANNOT_TAKE_ANY_MORE_MONEY", { NAME: f.name }), openLaunder);
     }
     l.dirty -= amount;
     st.used += amount;
@@ -458,17 +458,17 @@ que el usuario diga "es mio" no cuenta.
     l.fees = (l.fees || 0) + fee;
     refresh();
     save();
-    log(`I laundered ${usdf(amount)} through ${f.name} and banked ${usdf(clean)} in clean money.`);
+    log(FL_I18N.L("LAUNDERING_I_LAUNDERED_THROUGH_AND_BANKED", { USDF: usdf(amount), NAME: f.name, USDF_2: usdf(clean) }));
     card({
       iconSrc: f.icon,
-      title: "Clean money",
-      lead: `${f.name} books the money as ordinary income. It comes out the other side looking like a very good year.`,
+      title: L("LAUNDERING_CLEAN_MONEY"),
+      lead: L("LAUNDERING_BOOKS_THE_MONEY_AS_ORDINARY", { NAME: f.name }),
       rows: [
-        ["Laundered", usdf(amount)],
-        ["Cut", usdf(fee)],
-        ["Banked", usdf(clean)],
+        [FL_I18N.L("LAUNDERING_LAUNDERED"), usdf(amount)],
+        [FL_I18N.L("TIMBER_METALS_CUT"), usdf(fee)],
+        [FL_I18N.L("LAUNDERING_BANKED"), usdf(clean)],
       ],
-      choices: [["Continue", openLaunder]],
+      choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), openLaunder]],
     });
   }
 
@@ -480,21 +480,21 @@ que el usuario diga "es mio" no cuenta.
     refresh();
     save();
     log(
-      `BREAKING NEWS: authorities seized ${usdf(amount)} from ${f.name} and named me in a money laundering investigation.`,
+      FL_I18N.L("LAUNDERING_BREAKING_NEWS_AUTHORITIES_SEIZED_FROM", { USDF: usdf(amount), NAME: f.name }),
     );
     card({
       iconSrc: "emoji/1f6a8.png",
-      title: "Breaking News: Money Seized",
-      lead: `Auditors went through ${f.name}'s books and found ${usdf(amount)} they could not explain.<br><br>The seizure is all over the news, with your name and face attached to it. The police are waiting outside to take you in.`,
+      title: L("LAUNDERING_BREAKING_NEWS_MONEY_SEIZED"),
+      lead: `${FL_I18N.L("LAUNDERING_AUDITORS_WENT_THROUGH_S_BOOKS", { NAME: f.name, USDF: usdf(amount) })}<br><br>${FL_I18N.L("LAUNDERING_THE_SEIZURE_IS_ALL_OVER")}`,
       rows: [
-        ["Seized", usdf(amount)],
-        ["Clean money", usdf(0)],
-        ["Charge", "Money laundering"],
+        [FL_I18N.L("LAUNDERING_SEIZED"), usdf(amount)],
+        [L("LAUNDERING_CLEAN_MONEY"), usdf(0)],
+        [FL_I18N.L("ARTTHEFT_CHARGE"), L("LAUNDERING_MONEY_LAUNDERING_2")],
       ],
       choices: [
         [
-          "Face the music",
-          () => setTimeout(() => typeof arrest === "function" && arrest("money laundering", [1, 4]), 30),
+          L("LAUNDERING_FACE_THE_MUSIC"),
+          () => setTimeout(() => typeof arrest === "function" && arrest(L("SPECIAL_CRIME_MONEY_LAUNDERING"), [1, 4]), 30),
         ],
       ],
     });
@@ -508,10 +508,10 @@ que el usuario diga "es mio" no cuenta.
     save();
     card({
       iconSrc: "emoji/1f4bc.png",
-      title: "Case closed",
+      title: L("TIMBER_METALS_CASE_CLOSED"),
       lead: why,
-      rows: [["Charge", "None"], ["Case", `${srcOf(c.tag).label} · ${usdf(c.amount)}`]],
-      choices: [["Back", openLaunder]],
+      rows: [[FL_I18N.L("ARTTHEFT_CHARGE"), FL_I18N.L("JOBS_NONE")], [FL_I18N.L("LAUNDERING_CASE"), `${srcOf(c.tag).label} · ${usdf(c.amount)}`]],
+      choices: [[FL_I18N.L("WAR_AND_BACK"), openLaunder]],
     });
   }
 
@@ -522,19 +522,19 @@ que el usuario diga "es mio" no cuenta.
     S().convictions = (S().convictions || 0) + 1;
     refresh();
     save();
-    log(`Investigators tied me to ${what.crime} from ${state.age - c.age} years ago.`);
+    log(FL_I18N.L("LAUNDERING_INVESTIGATORS_TIED_ME_TO_FROM", { CRIME: what.crime, VALUE: state.age - c.age }));
     card({
       iconSrc: "emoji/1f6a8.png",
-      title: "Incriminated",
-      lead: `${why}<br><br>They have enough to charge you with ${what.crime}.`,
+      title: FL_I18N.L("LAUNDERING_INCRIMINATED"),
+      lead: `${why}<br><br>${FL_I18N.L("LAUNDERING_THEY_HAVE_ENOUGH_TO_CHARGE", { CRIME: what.crime })}`,
       rows: [
-        ["Charge", what.crime],
-        ["Case", `${what.label} · ${usdf(c.amount)}`],
-        ["From", `${state.age - c.age <= 0 ? "this year" : `${state.age - c.age} year${state.age - c.age === 1 ? "" : "s"} ago`}`],
+        [FL_I18N.L("ARTTHEFT_CHARGE"), what.crime],
+        [FL_I18N.L("LAUNDERING_CASE"), `${what.label} · ${usdf(c.amount)}`],
+        [FL_I18N.L("SERIAL_KILLER_FROM"), `${state.age - c.age <= 0 ? L("WAR_AND_THIS_YEAR") : L("SERIAL_KILLER_YEAR_AGO", { VALUE: state.age - c.age, VALUE_2: state.age - c.age === 1 ? "" : "s" })}`],
       ],
       choices: [
         [
-          "Continue",
+          FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
           () => setTimeout(() => typeof arrest === "function" && arrest(what.crime, what.years), 30),
         ],
       ],
@@ -551,49 +551,47 @@ que el usuario diga "es mio" no cuenta.
     c.probed++;
     card({
       iconSrc: "emoji/1f575-fe0f.png",
-      title: "Cold case reopened",
-      lead: `A ${what.det} detective pulled an old file: ${usdf(c.amount)} from ${what.label} ${
-        years <= 0 ? "this year" : years === 1 ? "last year" : `${years} years ago`
-      } that was never explained.<br><br>They want to talk to you.`,
+      title: L("LAUNDERING_COLD_CASE_REOPENED"),
+      lead: `${FL_I18N.L("LAUNDERING_A_DETECTIVE_PULLED_AN_OLD", { DET: what.det, USDF: usdf(c.amount), LABEL: what.label, L: years <= 0 ? L("WAR_AND_THIS_YEAR") : years === 1 ? L("SIM_SWAPPING_LAST_YEAR") : L("LAUNDERING_YEARS_AGO_2", { YEARS: years }) })}<br><br>${FL_I18N.L("LAUNDERING_THEY_WANT_TO_TALK_TO")}`,
       rows: [
-        ["Case", `${what.label} · ${usdf(c.amount)}`],
-        ["Age of the case", years <= 0 ? "Brand new" : `${years} year${years === 1 ? "" : "s"}`],
-        ["Charge they are building", what.crime],
-        ["Lawyer's fee", usdf(lawyer)],
+        [FL_I18N.L("LAUNDERING_CASE"), `${what.label} · ${usdf(c.amount)}`],
+        [L("LAUNDERING_AGE_OF_THE_CASE"), years <= 0 ? L("HOUSING_CARS_BRAND_NEW_2") : FL_I18N.L("LAUNDERING_YEAR", { YEARS: years, VALUE: years === 1 ? "" : "s" })],
+        [L("LAUNDERING_CHARGE_THEY_ARE_BUILDING"), what.crime],
+        [L("LAUNDERING_LAWYER_S_FEE"), usdf(lawyer)],
       ],
-      bars: [["Evidence", ev]],
+      bars: [[FL_I18N.L("MAFIA_EVIDENCE"), ev]],
       choices: [
-        ["Hire a lawyer", () => defend(c, lawyer, ev)],
-        ["Bribe the detective", () => bribeIt(c, bribe, ev)],
-        ["Say nothing and wait", () => lieLow(c, ev), "gray"],
+        [L("LANDLORD_HIRE_A_LAWYER"), () => defend(c, lawyer, ev)],
+        [L("LAUNDERING_BRIBE_THE_DETECTIVE"), () => bribeIt(c, bribe, ev)],
+        [L("LAUNDERING_SAY_NOTHING_AND_WAIT"), () => lieLow(c, ev), "gray"],
       ],
     });
   }
 
   function defend(c, cost, ev) {
-    if (!spend(cost)) return note("No clean money", "The lawyer wants to be paid up front.", () => caseCard(c));
-    log(`I paid ${usdf(cost)} to a lawyer to deal with a case from ${state.age - c.age} years ago.`);
+    if (!spend(cost)) return note(L("LAUNDERING_NO_CLEAN_MONEY"), L("LAUNDERING_THE_LAWYER_WANTS_TO_BE"), () => caseCard(c));
+    log(FL_I18N.L("LAUNDERING_I_PAID_TO_A_LAWYER", { USDF: usdf(cost), VALUE: state.age - c.age }));
     const ok = rnd() < clamp(0.9 - ev / 160, 0.15, 0.85);
-    if (ok) return closeCase(c, "Your lawyer finds a hole in the file and gets the case thrown out. The money paid for silence, not justice.");
-    incriminate(c, `Your lawyer tried to explain the money, but the ${srcOf(c.tag).det} records say otherwise.`);
+    if (ok) return closeCase(c, L("LAUNDERING_YOUR_LAWYER_FINDS_A_HOLE"));
+    incriminate(c, L("LAUNDERING_YOUR_LAWYER_TRIED_TO_EXPLAIN", { DET: srcOf(c.tag).det }));
   }
 
   function bribeIt(c, cost, ev) {
-    if (!spend(cost)) return note("No clean money", "You cannot cover that bribe right now.", () => caseCard(c));
-    log(`I paid ${usdf(cost)} to a detective to make an old case go away.`);
+    if (!spend(cost)) return note(L("LAUNDERING_NO_CLEAN_MONEY"), L("LAUNDERING_YOU_CANNOT_COVER_THAT_BRIBE"), () => caseCard(c));
+    log(FL_I18N.L("LAUNDERING_I_PAID_TO_A_DETECTIVE", { USDF: usdf(cost) }));
     const ok = rnd() < clamp(0.6 - ev / 250, 0.1, 0.7);
     if (ok) {
       heat(6);
-      return closeCase(c, "The detective takes the envelope, files the case in a drawer and forgets it exists.");
+      return closeCase(c, L("LAUNDERING_THE_DETECTIVE_TAKES_THE_ENVELOPE"));
     }
     heat(15);
-    incriminate(c, "The detective took your money, wrote it down, and handed the whole thing to the prosecutor.");
+    incriminate(c, L("LAUNDERING_THE_DETECTIVE_TOOK_YOUR_MONEY"));
   }
 
   function lieLow(c, ev) {
     const ok = rnd() < clamp(0.55 - ev / 200, 0.05, 0.5);
-    if (ok) return closeCase(c, "You keep your mouth shut. Without a witness, the case runs out of steam.");
-    incriminate(c, "You refused to answer questions, so they built the case without you.");
+    if (ok) return closeCase(c, L("LAUNDERING_YOU_KEEP_YOUR_MOUTH_SHUT"));
+    incriminate(c, L("LAUNDERING_YOU_REFUSED_TO_ANSWER_QUESTIONS"));
   }
 
   function tick() {
@@ -637,7 +635,7 @@ que el usuario diga "es mio" no cuenta.
           const moved = Math.round(value * Math.min(1, sold / units));
           if (moved > 0) {
             // the game banks the proceeds a few lines later in the same tick
-            Promise.resolve().then(() => take(moved, "SIM swapping", "simswap"));
+            Promise.resolve().then(() => take(moved, L("SIM_SWAPPING_SIM_SWAPPING_2"), "simswap"));
           }
         }
         return r;
@@ -657,7 +655,7 @@ que el usuario diga "es mio" no cuenta.
   const guarded = new WeakSet();
   const guard = { what: "", at: 0 };
   const armDirty = (what) => {
-    guard.what = what || "street crime";
+    guard.what = what || L("LAUNDERING_STREET_CRIME");
     guard.at = Date.now();
   };
   const disarmDirty = () => {
@@ -695,7 +693,7 @@ que el usuario diga "es mio" no cuenta.
       guarded.add(state);
       return true;
     } catch (e) {
-      warn("guard install", e);
+      warn(FL_I18N.L("LAUNDERING_GUARD_INSTALL"), e);
       return false;
     }
   }

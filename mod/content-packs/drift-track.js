@@ -57,11 +57,11 @@ que el usuario diga "es mio" no cuenta.
   // ------------------------------------------------------------------ tracks
   const LAYOUTS = {
     port: {
-      id: "port", n: "Abandoned Port Lot", W: 560, H: 800, hw: 25, street: true, fee: 0, seed: 7,
+      id: "port", n: FL_I18N.L("DRIFT_TRACK_ABANDONED_PORT_LOT"), W: 560, H: 800, hw: 25, street: true, fee: 0, seed: 7,
       pts: [[100, 730], [420, 730], [490, 670], [430, 610], [220, 600], [160, 540], [220, 480], [420, 470], [480, 410], [420, 350], [230, 340], [170, 290], [210, 230], [380, 200], [440, 140], [380, 80], [180, 80], [80, 150], [60, 300], [65, 500], [60, 650]],
     },
     circuit: {
-      id: "circuit", n: "Local Circuit", W: 560, H: 800, hw: 22, street: false, fee: 150, seed: 11,
+      id: "circuit", n: FL_I18N.L("DRIFT_TRACK_LOCAL_CIRCUIT"), W: 560, H: 800, hw: 22, street: false, fee: 150, seed: 11,
       pts: [[120, 700], [300, 720], [440, 690], [500, 600], [470, 500], [380, 460], [330, 390], [380, 310], [470, 260], [490, 160], [420, 90], [300, 90], [220, 150], [240, 250], [190, 330], [110, 380], [80, 480], [70, 600]],
     },
   };
@@ -494,7 +494,7 @@ que el usuario diga "es mio" no cuenta.
       const sg = Math.sign(c.slip);
       if (S.lastSign && sg !== S.lastSign && S.dtime > 0.4) {
         S.mult = Math.min(8, S.mult + 1);
-        S.toast("Transition!");
+        S.toast(FL_I18N.L("DRIFT_TRACK_TRANSITION"));
         S.au("combo");
       }
       S.lastSign = sg;
@@ -515,10 +515,10 @@ que el usuario diga "es mio" no cuenta.
       S.idle += dt;
       if (S.idle > 0.8) bank(S);
     }
-    if (Math.abs(c.slip) > 2 && S.chain > 0) lose(S, "Spin out");
+    if (Math.abs(c.slip) > 2 && S.chain > 0) lose(S, FL_I18N.L("DRIFT_TRACK_SPIN_OUT"));
     if (S.off) {
       S.offT += dt;
-      if (S.offT > 0.35 && S.chain > 0) lose(S, "Off track");
+      if (S.offT > 0.35 && S.chain > 0) lose(S, FL_I18N.L("DRIFT_TRACK_OFF_TRACK"));
     } else S.offT = 0;
   }
   function collide(S) {
@@ -561,7 +561,7 @@ que el usuario diga "es mio" no cuenta.
       S.shake = Math.min(4, 1 + vn / 25);
       S.au("crash", Math.min(1, vn / 90));
       for (let k = 0; k < 8; k++) S.parts.push({ x: c.x + nx * 4, y: c.y + ny * 4, vx: (rnd() - 0.5) * 60 + nx * 30, vy: (rnd() - 0.5) * 60 + ny * 30, life: 0.3, max: 0.3, spark: true });
-      lose(S, "Wall!");
+      lose(S, FL_I18N.L("DRIFT_TRACK_WALL"));
     }
     return vn;
   }
@@ -590,7 +590,7 @@ que el usuario diga "es mio" no cuenta.
     if (S.half && S.idx > T.N * 0.85 && i < T.N * 0.15) {
       S.laps++;
       S.half = false;
-      S.toast("Lap " + S.laps);
+      S.toast(FL_I18N.L("DRIFT_TRACK_LAP") + S.laps);
     }
     S.idx = i;
     // co-driver calls the next sharp bend before you get to it
@@ -603,7 +603,7 @@ que el usuario diga "es mio" no cuenta.
           if (Math.abs(v) > Math.abs(best)) best = v;
         }
         if (Math.abs(best) > 0.04) {
-          S.toast((Math.abs(best) > 0.07 ? "Hard " : "") + (best > 0 ? "right" : "left") + " · " + S.d.co.name.split(" ")[0]);
+          S.toast((Math.abs(best) > 0.07 ? FL_I18N.L("DRIFT_TRACK_HARD") : "") + (best > 0 ? "right" : "left") + " · " + S.d.co.name.split(" ")[0]);
           S.coCd = 2.2;
         }
       }
@@ -613,9 +613,9 @@ que el usuario diga "es mio" no cuenta.
   }
 
   // ------------------------------------------------------------------ events (decisions with real consequences)
-  const FIRST = ["Kenji", "Daichi", "Ryo", "Haruto", "Sota", "Kaito", "Yuma", "Ren", "Shin", "Naoki", "Hiro", "Akira"];
-  const LAST = ["Tanaka", "Sato", "Mori", "Kondo", "Ishii", "Fujita", "Okada", "Kimura", "Aoki", "Matsuda", "Endo", "Ota"];
-  const NICK = ["Ghost", "Smoke", "Viper", "Midnight", "Tofu", "Raijin", "Oni", "Fox", "Shadow", "Storm"];
+  const FIRST = [FL_I18N.L("MAFIA_KENJI"), FL_I18N.L("DRIFT_TRACK_DAICHI"), FL_I18N.L("MAFIA_RYO"), FL_I18N.L("MAFIA_HARUTO"), FL_I18N.L("DRIFT_TRACK_SOTA"), FL_I18N.L("DRIFT_TRACK_KAITO"), FL_I18N.L("DRIFT_TRACK_YUMA"), FL_I18N.L("DRIFT_TRACK_REN"), FL_I18N.L("DRIFT_TRACK_SHIN"), FL_I18N.L("DRIFT_TRACK_NAOKI"), FL_I18N.L("DRIFT_TRACK_HIRO"), FL_I18N.L("DRIFT_TRACK_AKIRA")];
+  const LAST = [FL_I18N.L("CHURCH_TANAKA"), FL_I18N.L("HEALTH_AND_SATO"), FL_I18N.L("MAFIA_MORI"), FL_I18N.L("DRIFT_TRACK_KONDO"), FL_I18N.L("DRIFT_TRACK_ISHII"), FL_I18N.L("MAFIA_FUJITA"), FL_I18N.L("MAFIA_OKADA"), FL_I18N.L("DRIFT_TRACK_KIMURA"), FL_I18N.L("DRIFT_TRACK_AOKI"), FL_I18N.L("MAFIA_MATSUDA"), FL_I18N.L("MAFIA_ENDO"), FL_I18N.L("DRIFT_TRACK_OTA")];
+  const NICK = [FL_I18N.L("CARS_GHOST"), FL_I18N.L("DRIFT_TRACK_SMOKE"), FL_I18N.L("CARS_VIPER"), FL_I18N.L("AVATAR_AND_MIDNIGHT"), FL_I18N.L("DRIFT_TRACK_TOFU"), FL_I18N.L("DRIFT_TRACK_RAIJIN"), FL_I18N.L("DRIFT_TRACK_ONI"), FL_I18N.L("FERTILITY_AND_FOX"), FL_I18N.L("MARKET_HORSES_SHADOW"), FL_I18N.L("DRIFT_TRACK_STORM")];
   const CLOTH = ["#b3261e", "#27c3d1", "#e2a31f", "#d9dbde", "#4c7a3a", "#7a4aa0", "#2f5fb3", "#c46a2b", "#1d1f23"];
   const SKIN = ["#e0b48c", "#b07a52", "#7a4e2e", "#f0c8a0"];
   const money = (n) => (typeof G.usd === "function" ? G.usd(n) : "$" + Math.round(n).toLocaleString("en-US"));
@@ -675,8 +675,8 @@ que el usuario diga "es mio" no cuenta.
         const f = { fol: Math.round(this.pts / 18), heat: S2.lay.street ? 8 : 3, rep: this.pts > 4000 ? 3 : this.pts > 1000 ? 2 : 0 };
         if (tips >= 20) {
           f.money = tips;
-          S2.rows.push(["Tips from the crowd", money(price(tips))]);
-        } else S2.rows.push(["Party crowd", "Not impressed"]);
+          S2.rows.push([FL_I18N.L("DRIFT_TRACK_TIPS_FROM_THE_CROWD"), money(price(tips))]);
+        } else S2.rows.push([FL_I18N.L("DRIFT_TRACK_PARTY_CROWD"), FL_I18N.L("DRIFT_TRACK_NOT_IMPRESSED")]);
         addF(S2, f);
       },
     };
@@ -703,7 +703,7 @@ que el usuario diga "es mio" no cuenta.
           S2.busted = true;
           const fine = ri(600, 1400), tow = 400;
           addF(S2, { money: -(fine + tow), heat: 15, rep: -2, cond: -5, hap: -4 });
-          S2.rows.push(["Fine", "-" + money(price(fine))], ["Tow and impound", "-" + money(price(tow))]);
+          S2.rows.push([FL_I18N.L("ERA_ACTIVITIES_FINE"), "-" + money(price(fine))], [FL_I18N.L("DRIFT_TRACK_TOW_AND_IMPOUND"), "-" + money(price(tow))]);
           if ((d.heat || 0) + 15 >= 70 && rnd() < 0.45) S2.arrest = true;
           S2.au("crash", 0.5);
           S2.end && S2.end("busted");
@@ -712,8 +712,8 @@ que el usuario diga "es mio" no cuenta.
         if (this.t >= 15) {
           this.gone = true;
           addF(S2, { rep: 4, heat: 10, fol: 200 });
-          S2.rows.push(["Police chase", "Escaped"]);
-          S2.toast("You lost them!");
+          S2.rows.push([FL_I18N.L("DRIFT_TRACK_POLICE_CHASE"), FL_I18N.L("MARKET_HORSES_ESCAPED")]);
+          S2.toast(FL_I18N.L("DRIFT_TRACK_YOU_LOST_THEM"));
           S2.au("bank");
         }
       },
@@ -724,7 +724,7 @@ que el usuario diga "es mio" no cuenta.
       end(S2) {
         if (!this.gone) {
           addF(S2, { rep: 3, heat: 10, fol: 150 });
-          S2.rows.push(["Police chase", "Escaped"]);
+          S2.rows.push([FL_I18N.L("DRIFT_TRACK_POLICE_CHASE"), FL_I18N.L("MARKET_HORSES_ESCAPED")]);
         }
       },
     };
@@ -758,13 +758,13 @@ que el usuario diga "es mio" no cuenta.
       finish(S2) {
         if (this.res) return;
         const win = this.close >= 5;
-        this.res = win ? "Won" : "Lost";
-        S2.toast(win ? "Tandem won!" : "Tandem lost");
+        this.res = win ? FL_I18N.L("SERIAL_KILLER_WON") : FL_I18N.L("MINING_AND_LOST");
+        S2.toast(win ? FL_I18N.L("DRIFT_TRACK_TANDEM_WON") : FL_I18N.L("DRIFT_TRACK_TANDEM_LOST"));
         S2.au(win ? "bank" : "lose");
         const f = win ? { rep: 3, fol: 200 } : { rep: -1 };
         if (this.stake) f.money = win ? this.stake : -this.stake;
         addF(S2, f);
-        S2.rows.push(["Tandem vs " + this.name, this.res]);
+        S2.rows.push([FL_I18N.L("DRIFT_TRACK_TANDEM_VS") + this.name, this.res]);
       },
       draw(ctx, S2, ox, oy) {
         if (this.res || !S2.spr) return;
@@ -874,21 +874,21 @@ que el usuario diga "es mio" no cuenta.
         if (this.res) return;
         const f = {};
         if (this.fail) {
-          this.res = "Viral crash clip";
+          this.res = FL_I18N.L("DRIFT_TRACK_VIRAL_CRASH_CLIP");
           Object.assign(f, { fol: 250, rep: -2 });
         } else if (this.bestAng >= 40) {
-          this.res = "Perfect clip";
+          this.res = FL_I18N.L("DRIFT_TRACK_PERFECT_CLIP");
           Object.assign(f, { fol: 500 + Math.round(this.bestAng * 12), rep: 2 });
         } else if (this.bestAng >= 18) {
-          this.res = "Decent clip";
+          this.res = FL_I18N.L("DRIFT_TRACK_DECENT_CLIP");
           f.fol = 200;
         } else {
-          this.res = "Boring clip";
+          this.res = FL_I18N.L("DRIFT_TRACK_BORING_CLIP");
           f.fol = 20;
         }
         if (this.pay) f.money = this.pay;
         addF(S2, f);
-        S2.rows.push(["Streamer", this.res]);
+        S2.rows.push([FL_I18N.L("DIRECTOR_DATA_STREAMER"), this.res]);
         S2.toast(this.res);
       },
       draw(ctx, S2, ox, oy) {
@@ -919,7 +919,7 @@ que el usuario diga "es mio" no cuenta.
       },
       end(S2) {
         if (!this.res && this.was) this.finish(S2);
-        else if (!this.res) S2.rows.push(["Streamer", "Missed the corner"]);
+        else if (!this.res) S2.rows.push([FL_I18N.L("DIRECTOR_DATA_STREAMER"), FL_I18N.L("DRIFT_TRACK_MISSED_THE_CORNER")]);
       },
     };
     S.acts.push(a);
@@ -982,7 +982,7 @@ que el usuario diga "es mio" no cuenta.
             c.vx = S2.car.vx * 0.7;
             c.vy = S2.car.vy * 0.7;
             this.hitN++;
-            lose(S2, "Cone hit");
+            lose(S2, FL_I18N.L("DRIFT_TRACK_CONE_HIT"));
           } else if (!c.pass && dd < 16 && S2.drifting) {
             c.pass = true;
             this.passed++;
@@ -1004,7 +1004,7 @@ que el usuario diga "es mio" no cuenta.
         }
       },
       end(S2) {
-        S2.rows.push(["Gymkhana", this.passed + "/6"]);
+        S2.rows.push([FL_I18N.L("DRIFT_TRACK_GYMKHANA"), this.passed + "/6"]);
         addF(S2, this.passed >= 4 ? { ctl: 2, fol: 120 } : this.passed >= 2 ? { ctl: 1 } : {});
       },
     };
@@ -1019,123 +1019,123 @@ que el usuario diga "es mio" no cuenta.
   // [id, weight(S, d), run(S, d, ask, done)]
   const EVENTS = [
     { id: "party", icon: E("1f389"), w: (S) => (S.lay.street ? 3 : 1.4), run(S, d, ask, done) {
-      ask("Underground party", "A warehouse door rolls up and half the city walks out. A crowd lines the next corners with their phones up.", [
-        ["Put on a show", () => {
-          if (!spawnCrowd(S)) S.rows.push(["Party crowd", "Not impressed"]);
-          else S.toast("Drift in front of the crowd!");
+      ask(FL_I18N.L("DRIFT_TRACK_UNDERGROUND_PARTY"), FL_I18N.L("DRIFT_TRACK_A_WAREHOUSE_DOOR_ROLLS_UP"), [
+        [FL_I18N.L("DRIFT_TRACK_PUT_ON_A_SHOW"), () => {
+          if (!spawnCrowd(S)) S.rows.push([FL_I18N.L("DRIFT_TRACK_PARTY_CROWD"), FL_I18N.L("DRIFT_TRACK_NOT_IMPRESSED")]);
+          else S.toast(FL_I18N.L("DRIFT_TRACK_DRIFT_IN_FRONT_OF_THE"));
           done();
         }],
-        ["Keep it low-key", () => {
+        [FL_I18N.L("MILEV_GENERAL_KEEP_IT_LOW_KEY"), () => {
           addF(S, { heat: -3 });
-          S.rows.push(["Party", "Skipped"]);
+          S.rows.push([FL_I18N.L("KID_EVENTS_PARTY"), FL_I18N.L("DRIFT_TRACK_SKIPPED")]);
           done();
         }],
-      ], [["Bonus", "x2 points near the crowd"]], this.icon);
+      ], [[FL_I18N.L("BUSINESSES_AND_BONUS"), FL_I18N.L("DRIFT_TRACK_X2_POINTS_NEAR_THE_CROWD")]], this.icon);
     } },
     { id: "police", icon: E("1f6a8"), w: (S, d) => (S.lay.street ? 2.5 + (d.heat || 0) / 30 : (d.heat || 0) > 25 ? 1.2 : 0), run(S, d, ask, done) {
-      ask("Blue lights", "A patrol car rolls in with its lights off. Then the lights come on.", [
-        ["Floor it", () => {
+      ask(FL_I18N.L("DRIFT_TRACK_BLUE_LIGHTS"), FL_I18N.L("DRIFT_TRACK_A_PATROL_CAR_ROLLS_IN"), [
+        [FL_I18N.L("MILEV_DELTA_FLOOR_IT"), () => {
           spawnPolice(S);
-          S.toast("Lose them!");
+          S.toast(FL_I18N.L("DRIFT_TRACK_LOSE_THEM"));
           done();
         }],
-        ["Pull over", () => {
+        [FL_I18N.L("DRIFT_TRACK_PULL_OVER"), () => {
           const fine = ri(250, 700);
           addF(S, { money: -fine, heat: -12 });
-          S.rows.push(["Ticket", "-" + money(price(fine))]);
+          S.rows.push([FL_I18N.L("SPEND_EVENTS_TICKET"), "-" + money(price(fine))]);
           done();
         }],
-      ], [["Police heat", Math.round(d.heat || 0) + "%"]], this.icon);
+      ], [[FL_I18N.L("ARMS_EVENTS_POLICE_HEAT"), Math.round(d.heat || 0) + "%"]], this.icon);
     } },
     { id: "rival", icon: E("1f3c1"), w: () => 2, run(S, d, ask, done) {
       const name = `${pick(FIRST)} ${pick(LAST)}`, nick = pick(NICK), stake = 300 * (1 + (d.stage || 0));
-      ask("Tandem challenge", "A rival pulls up next to you and points at the track: he leads, you chase. Stay close and sideways.", [
-        [`Chase him · bet ${money(price(stake))}`, () => {
+      ask(FL_I18N.L("DRIFT_TRACK_TANDEM_CHALLENGE"), FL_I18N.L("DRIFT_TRACK_A_RIVAL_PULLS_UP_NEXT"), [
+        [FL_I18N.L("DRIFT_TRACK_CHASE_HIM_BET", { MONEY: money(price(stake)) }), () => {
           spawnRival(S, name, stake);
           done();
         }],
-        ["Chase him for respect", () => {
+        [FL_I18N.L("DRIFT_TRACK_CHASE_HIM_FOR_RESPECT"), () => {
           spawnRival(S, name, 0);
           done();
         }],
-        ["Ignore him", () => {
+        [FL_I18N.L("CHURCH_IGNORE_HIM"), () => {
           addF(S, { rep: -1 });
           done();
         }],
-      ], [["Rival", `${name} "${nick}"`]], this.icon);
+      ], [[FL_I18N.L("DRIFT_TRACK_RIVAL"), `${name} "${nick}"`]], this.icon);
     } },
     { id: "photo", icon: E("1f4f7"), w: () => 1.6, run(S, d, ask, done) {
-      ask("Streamer on the fence", "A streamer with a huge live audience set up on the outside of the next corner. He wants a clip.", [
-        ["Give him a show", () => {
+      ask(FL_I18N.L("DRIFT_TRACK_STREAMER_ON_THE_FENCE"), FL_I18N.L("DRIFT_TRACK_A_STREAMER_WITH_A_HUGE"), [
+        [FL_I18N.L("DRIFT_TRACK_GIVE_HIM_A_SHOW"), () => {
           spawnPhoto(S, 0);
           done();
         }],
-        ["Ask him to pay first", () => {
+        [FL_I18N.L("DRIFT_TRACK_ASK_HIM_TO_PAY_FIRST"), () => {
           if (rnd() < 0.5) {
             spawnPhoto(S, 250);
-            S.toast("He pays. Now deliver");
+            S.toast(FL_I18N.L("DRIFT_TRACK_HE_PAYS_NOW_DELIVER"));
           } else {
-            S.rows.push(["Streamer", "Walked off"]);
-            S.toast("He laughs and walks off");
+            S.rows.push([FL_I18N.L("DIRECTOR_DATA_STREAMER"), FL_I18N.L("DRIFT_TRACK_WALKED_OFF")]);
+            S.toast(FL_I18N.L("DRIFT_TRACK_HE_LAUGHS_AND_WALKS_OFF"));
           }
           done();
         }],
-        ["Wave him off", done],
+        [FL_I18N.L("DRIFT_TRACK_WAVE_HIM_OFF"), done],
       ], [], this.icon);
     } },
     { id: "oil", icon: E("1f9ef"), w: () => 1.5, run(S, d, ask, done) {
-      ask("Oil on the track", "A leaking truck left black puddles across the racing line ahead.", [
-        ["Use it for angle", () => {
+      ask(FL_I18N.L("DRIFT_TRACK_OIL_ON_THE_TRACK"), FL_I18N.L("DRIFT_TRACK_A_LEAKING_TRUCK_LEFT_BLACK"), [
+        [FL_I18N.L("DRIFT_TRACK_USE_IT_FOR_ANGLE"), () => {
           spawnOil(S);
           done();
         }],
-        ["Throw sand on it", () => {
+        [FL_I18N.L("DRIFT_TRACK_THROW_SAND_ON_IT"), () => {
           S.t = Math.min(S.dur - 3, S.t + 6);
           addF(S, { ctl: 1 });
-          S.rows.push(["Oil", "Cleaned up"]);
+          S.rows.push([FL_I18N.L("DRIFT_TRACK_OIL"), FL_I18N.L("DRIFT_TRACK_CLEANED_UP")]);
           S.toast("-6 s");
           done();
         }],
-      ], [["Bonus", "x1.5 points while sliding on oil"]], this.icon);
+      ], [[FL_I18N.L("BUSINESSES_AND_BONUS"), FL_I18N.L("DRIFT_TRACK_X1_5_POINTS_WHILE_SLIDING")]], this.icon);
     } },
     { id: "cones", icon: E("1f6a7"), w: (S) => (S.lay.street ? 1.6 : 1.2), run(S, d, ask, done) {
-      ask("Gymkhana", "Some kids set up a line of cones and dare you to thread it sideways.", [
-        ["Run the gymkhana", () => {
+      ask(FL_I18N.L("DRIFT_TRACK_GYMKHANA"), FL_I18N.L("DRIFT_TRACK_SOME_KIDS_SET_UP_A"), [
+        [FL_I18N.L("DRIFT_TRACK_RUN_THE_GYMKHANA"), () => {
           spawnCones(S);
           done();
         }],
-        ["Drive around them", () => {
-          S.rows.push(["Gymkhana", "Skipped"]);
+        [FL_I18N.L("DRIFT_TRACK_DRIVE_AROUND_THEM"), () => {
+          S.rows.push([FL_I18N.L("DRIFT_TRACK_GYMKHANA"), FL_I18N.L("DRIFT_TRACK_SKIPPED")]);
           done();
         }],
       ], [], this.icon);
     } },
     { id: "bet", icon: E("1f4b5"), w: () => 1.4, run(S, d, ask, done) {
       const target = 2500 + 1500 * (d.stage || 0) + ri(0, 3) * 500, stake = 200 * (1 + (d.stage || 0));
-      ask("A side bet", "A guy with a fat wallet bets you cannot hold one big combo before time runs out.", [
-        [`Take the bet · ${money(price(stake))}`, () => {
+      ask(FL_I18N.L("DRIFT_TRACK_A_SIDE_BET"), FL_I18N.L("DRIFT_TRACK_A_GUY_WITH_A_FAT"), [
+        [FL_I18N.L("DRIFT_TRACK_TAKE_THE_BET", { MONEY: money(price(stake)) }), () => {
           S.acts.push({
             id: "bet", won: false, keep: true,
             upd(S2) {
               if (!this.won && S2.chain >= target) {
                 this.won = true;
-                S2.toast("Bet won!");
+                S2.toast(FL_I18N.L("DRIFT_TRACK_BET_WON"));
                 S2.au("bank");
               }
             },
             end(S2) {
               addF(S2, this.won ? { money: stake, rep: 1 } : { money: -stake });
-              S2.rows.push(["Side bet", this.won ? "Won" : "Lost"]);
+              S2.rows.push([FL_I18N.L("DRIFT_TRACK_SIDE_BET"), this.won ? FL_I18N.L("SERIAL_KILLER_WON") : FL_I18N.L("MINING_AND_LOST")]);
             },
           });
           done();
         }],
-        ["No bet", done],
-      ], [["Target combo", fmt(target)], ["Stake", money(price(stake))]], this.icon);
+        [FL_I18N.L("DRIFT_TRACK_NO_BET"), done],
+      ], [[FL_I18N.L("DRIFT_TRACK_TARGET_COMBO"), fmt(target)], [FL_I18N.L("DRIFT_TRACK_STAKE"), money(price(stake))]], this.icon);
     } },
     { id: "mech", icon: E("1f527"), w: (S) => (S.cond < 60 ? 3 : 1), run(S, d, ask, done) {
-      ask("Engine trouble", "The temperature needle climbs and something under the hood starts ticking.", [
-        ["Push on", () => {
+      ask(FL_I18N.L("DRIFT_TRACK_ENGINE_TROUBLE"), FL_I18N.L("DRIFT_TRACK_THE_TEMPERATURE_NEEDLE_CLIMBS_AND"), [
+        [FL_I18N.L("MILEV_RAIDERS_PUSH_ON"), () => {
           S.powerMul *= 0.78;
           S.acts.push({
             id: "mech", keep: true, cd: 0,
@@ -1149,37 +1149,37 @@ que el usuario diga "es mio" no cuenta.
             end(S2) {
               const blown = rnd() < 0.4 + (S2.cond < 50 ? 0.2 : 0);
               addF(S2, blown ? { cond: -12, hap: -2 } : { cond: -4 });
-              S2.rows.push(["Engine", blown ? "Overheated" : "Survived"]);
+              S2.rows.push([FL_I18N.L("DRIFT_TRACK_ENGINE"), blown ? FL_I18N.L("DRIFT_TRACK_OVERHEATED") : FL_I18N.L("WAR_AND_SURVIVED")]);
             },
           });
           done();
         }],
-        [`Pit and cool it down · ${money(price(120))}`, () => {
+        [FL_I18N.L("DRIFT_TRACK_PIT_AND_COOL_IT_DOWN", { MONEY: money(price(120)) }), () => {
           S.t = Math.min(S.dur - 3, S.t + 8);
           addF(S, { money: -120, cond: 3 });
-          S.rows.push(["Engine", "Fixed in the pits"]);
+          S.rows.push([FL_I18N.L("DRIFT_TRACK_ENGINE"), FL_I18N.L("DRIFT_TRACK_FIXED_IN_THE_PITS")]);
           S.toast("-8 s");
           done();
         }],
-      ], [["Car condition", Math.round(S.cond) + "%"]], this.icon);
+      ], [[FL_I18N.L("DRIFT_TRACK_CAR_CONDITION"), Math.round(S.cond) + "%"]], this.icon);
     } },
     { id: "rain", icon: E("1f327-fe0f"), w: () => 1, run(S, d, ask, done) {
-      ask("Rain", "Fat drops start hitting the windshield. The track turns to glass.", [
-        ["Keep sliding", () => {
+      ask(FL_I18N.L("MUSICIAN_RAIN"), FL_I18N.L("DRIFT_TRACK_FAT_DROPS_START_HITTING_THE"), [
+        [FL_I18N.L("DRIFT_TRACK_KEEP_SLIDING"), () => {
           S.rain = true;
           S.gripMul *= 0.72;
           S.ptsMul *= 1.35;
           addF(S, { ctl: 1 });
-          S.rows.push(["Rain", "Drove through it"]);
+          S.rows.push([FL_I18N.L("MUSICIAN_RAIN"), FL_I18N.L("DRIFT_TRACK_DROVE_THROUGH_IT")]);
           done();
         }],
-        ["Wait under a roof", () => {
+        [FL_I18N.L("DRIFT_TRACK_WAIT_UNDER_A_ROOF"), () => {
           S.t = Math.min(S.dur - 3, S.t + 7);
-          S.rows.push(["Rain", "Waited"]);
+          S.rows.push([FL_I18N.L("MUSICIAN_RAIN"), FL_I18N.L("DRIFT_TRACK_WAITED")]);
           S.toast("-7 s");
           done();
         }],
-      ], [["Bonus", "x1.35 points, less grip"]], this.icon);
+      ], [[FL_I18N.L("BUSINESSES_AND_BONUS"), FL_I18N.L("DRIFT_TRACK_X1_35_POINTS_LESS_GRIP")]], this.icon);
     } },
   ];
   function pickEvent(S) {
@@ -1209,12 +1209,12 @@ que el usuario diga "es mio" no cuenta.
     const f = { ...base };
     for (const k in S.f) f[k] = (f[k] || 0) + S.f[k];
     if (S.mode === "vs" && S.opps.length) {
-      const field = [{ n: "You", s: sc, me: true }].concat(S.opps.map((o) => ({ n: o.name, s: Math.round(o.score) }))).sort((a, b) => b.s - a.s);
+      const field = [{ n: FL_I18N.L("JOBS_AND_YOU"), s: sc, me: true }].concat(S.opps.map((o) => ({ n: o.name, s: Math.round(o.score) }))).sort((a, b) => b.s - a.s);
       const pos = field.findIndex((x) => x.me) + 1;
       f.rep = (f.rep || 0) + OPP_PRIZE[Math.min(pos, 4) - 1];
       f.fol = (f.fol || 0) + [300, 150, 50, 0][Math.min(pos, 4) - 1];
       if (pos === 1) f.money = (f.money || 0) + price(S.lay.street ? 400 : 1200);
-      S.rows.push(["Position", pos + " of " + field.length]);
+      S.rows.push([FL_I18N.L("BASKETBALL_POSITION"), pos + " of " + field.length]);
       field.forEach((x, i) => S.rows.push([(i + 1) + ". " + x.n, fmt(x.s)]));
     }
     for (const k in f) if (!f[k]) delete f[k];
@@ -1222,23 +1222,23 @@ que el usuario diga "es mio" no cuenta.
     const newBest = sc > prev && sc > 0;
     let title, lead;
     if (S.busted) {
-      title = "Busted";
-      lead = "The patrol boxes you in at the gate. The session ends on the hood of a police car.";
+      title = FL_I18N.L("WAR_AND_BUSTED");
+      lead = FL_I18N.L("DRIFT_TRACK_THE_PATROL_BOXES_YOU_IN");
     } else if (sc >= 30000) {
-      title = "Legendary session";
-      lead = "Smoke hangs over the whole place. People will talk about this one.";
+      title = FL_I18N.L("DRIFT_TRACK_LEGENDARY_SESSION");
+      lead = FL_I18N.L("DRIFT_TRACK_SMOKE_HANGS_OVER_THE_WHOLE");
     } else if (sc >= 12000) {
-      title = "Strong session";
-      lead = "Long slides, clean transitions. The car and your hands are talking.";
+      title = FL_I18N.L("DRIFT_TRACK_STRONG_SESSION");
+      lead = FL_I18N.L("DRIFT_TRACK_LONG_SLIDES_CLEAN_TRANSITIONS_THE");
     } else if (sc >= 4000) {
-      title = "Not bad";
-      lead = "Some good slides between the mistakes. More seat time.";
+      title = FL_I18N.L("ACCOUNT_MARKET_NOT_BAD");
+      lead = FL_I18N.L("DRIFT_TRACK_SOME_GOOD_SLIDES_BETWEEN_THE");
     } else {
-      title = "Rough session";
-      lead = "The car spent more time straight than sideways. Everybody starts somewhere.";
+      title = FL_I18N.L("DRIFT_TRACK_ROUGH_SESSION");
+      lead = FL_I18N.L("DRIFT_TRACK_THE_CAR_SPENT_MORE_TIME");
     }
-    const rows = [["Score", fmt(sc)], ["Best combo", fmt(S.best)], ["Max angle", Math.round(S.maxAng) + "°"], ["Laps", String(S.laps)], ["Wall hits", String(S.hits)]];
-    if (newBest) rows.push(["Personal best", "New!"]);
+    const rows = [[FL_I18N.L("PENALTY_SCORE"), fmt(sc)], [FL_I18N.L("DRIFT_TRACK_BEST_COMBO"), fmt(S.best)], [FL_I18N.L("DRIFT_TRACK_MAX_ANGLE"), Math.round(S.maxAng) + "°"], [FL_I18N.L("DRIFT_TRACK_LAPS"), String(S.laps)], [FL_I18N.L("DRIFT_TRACK_WALL_HITS"), String(S.hits)]];
+    if (newBest) rows.push([FL_I18N.L("DRIFT_TRACK_PERSONAL_BEST"), FL_I18N.L("DRIFT_TRACK_NEW")]);
     return { f, rows: rows.concat(S.rows), title, lead, newBest };
   }
 
@@ -1575,26 +1575,26 @@ que el usuario diga "es mio" no cuenta.
     if (!F || !F.D) return;
     const d = F.D();
     if (!d.active) return F.open();
-    if (state.prison) return F.card("Behind bars", "No tracks in here. Only the yard.");
-    if (state.age < 16) return F.card("Drive the track", "You are too young for this.");
+    if (state.prison) return F.card(FL_I18N.L("VAMPIRE_BEHIND_BARS"), FL_I18N.L("DRIFT_TRACK_NO_TRACKS_IN_HERE_ONLY"));
+    if (state.age < 16) return F.card(FL_I18N.L("DRIFT_TRACK_DRIVE_THE_TRACK"), FL_I18N.L("DRIFT_TRACK_YOU_ARE_TOO_YOUNG_FOR"));
     const c = F.car();
     if (!c) return F.needCar();
     if (d.yr.acts >= F.MAX_ACTS) return F.tired();
     const fee = price(LAYOUTS.circuit.fee);
     const pickTrack = (mode) =>
-      F.ask("Drive the track", mode === "vs" ? "Three other drivers share the track. The best total score at the end of the session wins." : "You drive this one yourself. Slide for points, chain combos and deal with whatever the night throws at you.", [
-        [`${LAYOUTS.port.n} · free`, () => start("port", mode)],
+      F.ask(FL_I18N.L("DRIFT_TRACK_DRIVE_THE_TRACK"), mode === "vs" ? FL_I18N.L("DRIFT_TRACK_THREE_OTHER_DRIVERS_SHARE_THE") : FL_I18N.L("DRIFT_TRACK_YOU_DRIVE_THIS_ONE_YOURSELF"), [
+        [FL_I18N.L("DRIFT_TRACK_FREE", { N: LAYOUTS.port.n }), () => start("port", mode)],
         [`${LAYOUTS.circuit.n} · ${money(fee)}`, () => {
-          if ((state.money || 0) < fee) return F.card("Not enough money", `A session at the circuit costs ${money(fee)}.`, [], open);
+          if ((state.money || 0) < fee) return F.card(FL_I18N.L("MY_JOB_NOT_ENOUGH_MONEY"), FL_I18N.L("DRIFT_TRACK_A_SESSION_AT_THE_CIRCUIT", { MONEY: money(fee) }), [], open);
           start("circuit", mode);
         }],
-        ["Back", () => open(), "gray"],
-      ], [["Car", F.carName(c)], ["Mode", mode === "vs" ? "With opponents" : "Solo"], ["Best score", fmt(d.trackBest || 0)], ["Controls", "Arrows/WASD + Space, or the buttons"]], ICON);
-    F.ask("Drive the track", "Practice alone, or put your car against three other drivers.", [
-      ["Solo", () => pickTrack("solo")],
-      ["With opponents", () => pickTrack("vs")],
-      ["Back", () => F.open(), "gray"],
-    ], [["Car", F.carName(c)], ["Best score", fmt(d.trackBest || 0)]], ICON);
+        [FL_I18N.L("WAR_AND_BACK"), () => open(), "gray"],
+      ], [[FL_I18N.L("SPEND_EVENTS_CAR"), F.carName(c)], [FL_I18N.L("DRIFT_TRACK_MODE"), mode === "vs" ? FL_I18N.L("DRIFT_TRACK_WITH_OPPONENTS") : FL_I18N.L("DRIFT_TRACK_SOLO")], [FL_I18N.L("DRIFT_TRACK_BEST_SCORE"), fmt(d.trackBest || 0)], [FL_I18N.L("DRIFT_TRACK_CONTROLS"), FL_I18N.L("DRIFT_TRACK_ARROWS_WASD_SPACE_OR_THE")]], ICON);
+    F.ask(FL_I18N.L("DRIFT_TRACK_DRIVE_THE_TRACK"), FL_I18N.L("DRIFT_TRACK_PRACTICE_ALONE_OR_PUT_YOUR"), [
+      [FL_I18N.L("DRIFT_TRACK_SOLO"), () => pickTrack("solo")],
+      [FL_I18N.L("DRIFT_TRACK_WITH_OPPONENTS"), () => pickTrack("vs")],
+      [FL_I18N.L("WAR_AND_BACK"), () => F.open(), "gray"],
+    ], [[FL_I18N.L("SPEND_EVENTS_CAR"), F.carName(c)], [FL_I18N.L("DRIFT_TRACK_BEST_SCORE"), fmt(d.trackBest || 0)]], ICON);
   }
 
   function start(layId, mode, duel) {
@@ -1626,12 +1626,12 @@ que el usuario diga "es mio" no cuenta.
     el.className = "dtk no-swipe";
     el.innerHTML =
       `<div class="dtk-top"><button class="dtk-b" data-k="pause" aria-label="Pause">${PAUSE}</button><h2>${esc(duel ? duel.opp.name + " · beat " + fmt(duel.target) : L.n)}</h2><button class="dtk-b" data-k="quit" aria-label="Quit">${QUIT}</button></div>` +
-      `<div class="dtk-hud"><div><small>Score</small><b data-h="s">0</b></div><div class="c"><small>Combo</small><b data-h="c">0</b></div><div><small>Time</small><b data-h="t">${RUN}</b></div>${S.mode === "vs" ? `<div><small>Position</small><b data-h="p">1/${S.opps.length + 1}</b></div>` : ""}</div>` +
+      `<div class="dtk-hud"><div><small>${FL_I18N.L("PENALTY_SCORE")}</small><b data-h="s">0</b></div><div class="c"><small>${FL_I18N.L("DRIFT_TRACK_COMBO")}</small><b data-h="c">0</b></div><div><small>${FL_I18N.L("DRIFT_TRACK_TIME")}</small><b data-h="t">${RUN}</b></div>${S.mode === "vs" ? `<div><small>${FL_I18N.L("BASKETBALL_POSITION")}</small><b data-h="p">1/${S.opps.length + 1}</b></div>` : ""}</div>` +
       `<div class="dtk-view"><canvas></canvas><div class="dtk-toast"></div></div>` +
       (touch
         ? `<div class="dtk-pad"><div class="dtk-g"><button class="dtk-p" data-k="l" aria-label="Left">${ARROW_L}</button><button class="dtk-p" data-k="r" aria-label="Right">${ARROW_R}</button></div>` +
           `<div class="dtk-g"><button class="dtk-p brk" data-k="d" aria-label="Brake"><img src="drifttrack/brake.png" alt=""></button><button class="dtk-p hb" data-k="hb" aria-label="E-brake"><img src="drifttrack/ebrake.png" alt=""></button><button class="dtk-p gas" data-k="u" aria-label="Gas"><img src="drifttrack/gas.png" alt=""></button></div></div>`
-        : `<div class="dtk-keys">W / ↑ gas · S / ↓ brake · A D / ← → steer · Space e-brake · Esc pause</div>`);
+        : `<div class="dtk-keys">${FL_I18N.L("DRIFT_TRACK_W_GAS_S_BRAKE_A")}</div>`);
     host.appendChild(el);
     S.el = el;
     S.view = el.querySelector(".dtk-view");
@@ -1736,10 +1736,10 @@ que el usuario diga "es mio" no cuenta.
       S.paused = false;
       S.lastT = 0;
     };
-    F.ask(quit ? "End the run?" : "Paused", quit ? "The session still counts as one of this year's activities." : "", [
-      ["Resume", resume],
-      ["End the run", () => finish("quit")],
-    ], [["Score", fmt(S.score + S.chain)], ["Time left", Math.max(0, Math.ceil(S.dur - S.t)) + " s"]], ICON);
+    F.ask(quit ? FL_I18N.L("DRIFT_TRACK_END_THE_RUN") : FL_I18N.L("DRIFT_TRACK_PAUSED"), quit ? FL_I18N.L("DRIFT_TRACK_THE_SESSION_STILL_COUNTS_AS") : "", [
+      [FL_I18N.L("DRIFT_TRACK_RESUME"), resume],
+      [FL_I18N.L("DRIFT_TRACK_END_THE_RUN_2"), () => finish("quit")],
+    ], [[FL_I18N.L("PENALTY_SCORE"), fmt(S.score + S.chain)], [FL_I18N.L("DRIFT_TRACK_TIME_LEFT"), Math.max(0, Math.ceil(S.dur - S.t)) + " s"]], ICON);
   }
   function fireEvent() {
     const e = pickEvent(S);
@@ -1827,20 +1827,20 @@ que el usuario diga "es mio" no cuenta.
       bank(S);
       const du = S.duel, mine = Math.round(S.score), win = why === "time" && mine >= du.target;
       close();
-      return du.done({ win, crash: false, margin: win ? 0.5 : -0.5, omt: true, rows: [["Your score", fmt(mine)], [du.opp.name, fmt(du.target)]] });
+      return du.done({ win, crash: false, margin: win ? 0.5 : -0.5, omt: true, rows: [[FL_I18N.L("DRIFT_TRACK_YOUR_SCORE"), fmt(mine)], [du.opp.name, fmt(du.target)]] });
     }
     const r = results(S);
     d.trackRuns = (d.trackRuns || 0) + 1;
     if (r.newBest) d.trackBest = S.score;
     if (G.FL_SND && G.FL_SND.result) G.FL_SND.result(!S.busted && S.score >= 4000);
     const rows = r.rows.concat(F.fx(d, r.f));
-    if (typeof say === "function") say(S.busted ? "The police stopped my drift session." : "I put on a drift session at the track.");
+    if (typeof say === "function") say(S.busted ? FL_I18N.L("DRIFT_TRACK_THE_POLICE_STOPPED_MY_DRIFT") : FL_I18N.L("DRIFT_TRACK_I_PUT_ON_A_DRIFT"));
     const jail = S.arrest;
     AU.update(S, true);
     F.card(r.title, r.lead, rows, () => {
       close();
       F.checkStage(d, () => {});
-      if (jail && typeof arrest === "function") arrest("reckless driving", [1, 2]);
+      if (jail && typeof arrest === "function") arrest(FL_I18N.L("POLICE_EVENTS_RECKLESS_DRIVING"), [1, 2]);
       else F.open();
     }, ICON);
   }

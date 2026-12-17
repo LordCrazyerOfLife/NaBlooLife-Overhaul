@@ -41,169 +41,169 @@ que el usuario diga "es mio" no cuenta.
 
   // Solo TikTok e Instagram: cada una tiene sus propios comentarios (PX), nombres de usuario (uname) y decisiones (eventos con plat:[...])
   const PLATFORMS = [
-    { id: "tiktok", name: "TikTok", accent: "#fe2c55", bg: "linear-gradient(160deg,#0b1f2a 0%,#3a0f2a 55%,#050507 100%)", giftName: "Rose", giftIcon: "🌹", viewerMult: 1.25, toxicity: 0.65, likeLabel: "Likes" },
-    { id: "instagram", name: "Instagram", accent: "#e1306c", bg: "linear-gradient(160deg,#3b1a57 0%,#7a2a4a 50%,#1a0d0a 100%)", giftName: "Badge", giftIcon: "⭐", viewerMult: 0.9, toxicity: 0.4, likeLabel: "Likes" },
+    { id: "tiktok", name: "TikTok", accent: "#fe2c55", bg: "linear-gradient(160deg,#0b1f2a 0%,#3a0f2a 55%,#050507 100%)", giftName: FL_I18N.L("AVATAR_AND_ROSE"), giftIcon: "🌹", viewerMult: 1.25, toxicity: 0.65, likeLabel: FL_I18N.L("GOLIVE_LIKES") },
+    { id: "instagram", name: FL_I18N.L("EMAIL_POOL_INSTAGRAM"), accent: "#e1306c", bg: "linear-gradient(160deg,#3b1a57 0%,#7a2a4a 50%,#1a0d0a 100%)", giftName: FL_I18N.L("GOLIVE_BADGE"), giftIcon: "⭐", viewerMult: 0.9, toxicity: 0.4, likeLabel: FL_I18N.L("GOLIVE_LIKES") },
   ];
 
   // ---------- tonos de respuesta (efectos base) ----------
   // h hype, v viewers (fracción), g regalos (mult), r rep, t heat, l relación, rt prob. retaliación, bn prob. baneo, k prob. backfire
   // fl = enseñas el arma, sl = se te escapa dónde estás, c = reacciones del chat
   const TONES = {
-    clap: { h: 9, v: 0.08, g: 0.9, r: 3, t: 5, l: -8, rt: 0.08, bn: 0.06, k: 0.12, c: ["hype", "hype", "rival"], res: T("Chat went wild. They felt that.", "El chat se volvió loco. Eso les dolió.", "O chat pirou. Isso doeu neles.") },
-    mock: { h: 12, v: 0.1, g: 1, r: 3, t: 6, l: -13, rt: 0.12, bn: 0.1, k: 0.15, c: ["hype", "hype", "troll"], res: T("Chat is crying laughing. They won't forget this.", "El chat se muere de risa. No se van a olvidar de esto.", "O chat tá morrendo de rir. Eles não vão esquecer isso.") },
-    name: { h: 14, v: 0.14, g: 1.1, r: 4, t: 9, l: -22, rt: 0.25, bn: 0.14, k: 0.25, c: ["hype", "rival", "rival"], res: T("You said the name out loud. Chat lost it.", "Dijiste el nombre en voz alta. El chat explotó.", "Você falou o nome em voz alta. O chat enlouqueceu.") },
-    laugh: { h: 3, v: 0.02, g: 0.4, r: 1, t: 1, l: -3, rt: 0.01, bn: 0, k: 0.05, c: ["hype", "troll"], res: T("You played it cool. Chat moves on.", "Te lo tomaste con calma. El chat sigue.", "Você levou na boa. O chat segue em frente.") },
-    flash: { h: 16, v: 0.18, g: 1.2, r: 4, t: 16, l: -15, rt: 0.3, bn: 0.2, k: 0.2, fl: 1, c: ["hype", "hype", "rival"], res: T("The strap hit the camera. Chat exploded.", "El fierro salió en cámara. El chat explotó.", "A arma apareceu na câmera. O chat explodiu.") },
-    shout: { h: 6, v: 0.05, g: 1.5, r: 2, t: 0, l: 0, rt: 0, bn: 0, k: 0.04, c: ["fan", "fan", "hype"], res: T("The fan went crazy. Gifts incoming.", "El fan se volvió loco. Vienen regalos.", "O fã ficou louco. Vêm presentes.") },
-    calm: { h: -4, v: -0.03, g: 0.3, r: -1, t: -3, l: 3, rt: -0.03, bn: -0.03, k: 0, c: ["og", "troll"], res: T("You cooled it down. Some of chat is bored.", "Bajaste la temperatura. Parte del chat se aburre.", "Você esfriou a coisa. Parte do chat se entediou.") },
-    ignore: { h: -6, v: -0.04, g: 0, r: -2, t: 0, l: 0, rt: 0, bn: 0, k: 0, c: ["hater", "troll"], res: T("You left it on read. Chat noticed.", "Lo dejaste en visto. El chat lo notó.", "Você deixou no vácuo. O chat notou.") },
-    slip: { h: 10, v: 0.1, g: 1, r: 3, t: 10, l: -10, rt: 0.2, bn: 0.05, k: 0.1, sl: 1, c: ["hype", "rival", "rival"], res: T("You gave away more than you meant to.", "Soltaste más de lo que querías.", "Você falou mais do que devia.") },
-    block: { h: 15, v: 0.15, g: 1.2, r: 4, t: 12, l: -20, rt: 0.2, bn: 0.08, k: 0.2, c: ["hype", "rival", "hype"], res: T("You put their block on blast.", "Pusiste su cuadra en evidencia.", "Você expôs a quebrada deles.") },
-    diss: { h: 18, v: 0.16, g: 1.3, r: 5, t: 7, l: -18, rt: 0.15, bn: 0.1, k: 0.22, c: ["hype", "hype", "fan"], res: T("You dropped bars. Chat is screaming.", "Soltaste rimas. El chat grita.", "Você soltou as rimas. O chat tá gritando.") },
-    dissr: { h: 24, v: 0.22, g: 1.6, r: 7, t: 6, l: -20, rt: 0.14, bn: 0.08, k: 0.08, c: ["hype", "hype", "fan"], res: T("Your rapper took the mic. Chat is going crazy.", "Tu rapero agarró el mic. El chat está loco.", "Seu rapper pegou o mic. O chat tá enlouquecendo.") },
-    deal: { h: 2, v: 0, g: 2.2, r: -1, t: 4, l: 0, rt: 0, bn: 0.04, k: 0.1, c: ["hater", "hype"], res: T("You took the bag. Chat has questions.", "Agarraste la bolsa. El chat tiene preguntas.", "Você pegou a grana. O chat tem perguntas.") },
-    ride: { h: 14, v: 0.2, g: 1.2, r: 3, t: 8, l: -10, rt: 0.1, bn: 0.1, k: 0.15, c: ["hype", "hype", "fan"], res: T("You rode the wave. Everybody is watching.", "Surfeaste la ola. Todos te están viendo.", "Você pegou a onda. Todo mundo tá vendo.") },
-    backfire: { h: -8, v: -0.05, g: 0.2, r: -4, t: 3, l: 0, rt: 0.08, bn: 0.05, c: ["hater", "troll", "rival"], res: T("That backfired. Chat is clowning you.", "Te salió mal. El chat se burla de ti.", "Deu ruim. O chat tá zoando você.") }
+    clap: { h: 9, v: 0.08, g: 0.9, r: 3, t: 5, l: -8, rt: 0.08, bn: 0.06, k: 0.12, c: ["hype", "hype", "rival"], res: T(L("GOLIVE_CHAT_WENT_WILD_THEY_FELT"), L("GOLIVE_EL_CHAT_SE_VOLVIO_LOCO"), L("GOLIVE_O_CHAT_PIROU_ISSO_DOEU")) },
+    mock: { h: 12, v: 0.1, g: 1, r: 3, t: 6, l: -13, rt: 0.12, bn: 0.1, k: 0.15, c: ["hype", "hype", "troll"], res: T(L("GOLIVE_CHAT_IS_CRYING_LAUGHING_THEY"), L("GOLIVE_EL_CHAT_SE_MUERE_DE"), L("GOLIVE_O_CHAT_TA_MORRENDO_DE")) },
+    name: { h: 14, v: 0.14, g: 1.1, r: 4, t: 9, l: -22, rt: 0.25, bn: 0.14, k: 0.25, c: ["hype", "rival", "rival"], res: T(L("GOLIVE_YOU_SAID_THE_NAME_OUT"), L("GOLIVE_DIJISTE_EL_NOMBRE_EN_VOZ"), L("GOLIVE_VOCE_FALOU_O_NOME_EM")) },
+    laugh: { h: 3, v: 0.02, g: 0.4, r: 1, t: 1, l: -3, rt: 0.01, bn: 0, k: 0.05, c: ["hype", "troll"], res: T(L("GOLIVE_YOU_PLAYED_IT_COOL_CHAT"), L("GOLIVE_TE_LO_TOMASTE_CON_CALMA"), L("GOLIVE_VOCE_LEVOU_NA_BOA_O")) },
+    flash: { h: 16, v: 0.18, g: 1.2, r: 4, t: 16, l: -15, rt: 0.3, bn: 0.2, k: 0.2, fl: 1, c: ["hype", "hype", "rival"], res: T(L("GOLIVE_THE_STRAP_HIT_THE_CAMERA"), L("GOLIVE_EL_FIERRO_SALIO_EN_CA"), L("GOLIVE_A_ARMA_APARECEU_NA_CA")) },
+    shout: { h: 6, v: 0.05, g: 1.5, r: 2, t: 0, l: 0, rt: 0, bn: 0, k: 0.04, c: ["fan", "fan", "hype"], res: T(L("GOLIVE_THE_FAN_WENT_CRAZY_GIFTS"), L("GOLIVE_EL_FAN_SE_VOLVIO_LOCO"), L("GOLIVE_O_FA_FICOU_LOUCO_VE")) },
+    calm: { h: -4, v: -0.03, g: 0.3, r: -1, t: -3, l: 3, rt: -0.03, bn: -0.03, k: 0, c: ["og", "troll"], res: T(L("GOLIVE_YOU_COOLED_IT_DOWN_SOME"), L("GOLIVE_BAJASTE_LA_TEMPERATURA_PARTE_DEL"), L("GOLIVE_VOCE_ESFRIOU_A_COISA_PARTE")) },
+    ignore: { h: -6, v: -0.04, g: 0, r: -2, t: 0, l: 0, rt: 0, bn: 0, k: 0, c: ["hater", "troll"], res: T(L("GOLIVE_YOU_LEFT_IT_ON_READ"), L("GOLIVE_LO_DEJASTE_EN_VISTO_EL"), L("GOLIVE_VOCE_DEIXOU_NO_VA_CUO")) },
+    slip: { h: 10, v: 0.1, g: 1, r: 3, t: 10, l: -10, rt: 0.2, bn: 0.05, k: 0.1, sl: 1, c: ["hype", "rival", "rival"], res: T(L("GOLIVE_YOU_GAVE_AWAY_MORE_THAN"), L("GOLIVE_SOLTASTE_MA_S_DE_LO"), L("GOLIVE_VOCE_FALOU_MAIS_DO_QUE")) },
+    block: { h: 15, v: 0.15, g: 1.2, r: 4, t: 12, l: -20, rt: 0.2, bn: 0.08, k: 0.2, c: ["hype", "rival", "hype"], res: T(L("GOLIVE_YOU_PUT_THEIR_BLOCK_ON"), L("GOLIVE_PUSISTE_SU_CUADRA_EN_EVIDENCIA"), L("GOLIVE_VOCE_EXPO_S_A_QUEBRADA")) },
+    diss: { h: 18, v: 0.16, g: 1.3, r: 5, t: 7, l: -18, rt: 0.15, bn: 0.1, k: 0.22, c: ["hype", "hype", "fan"], res: T(L("GOLIVE_YOU_DROPPED_BARS_CHAT_IS"), L("GOLIVE_SOLTASTE_RIMAS_EL_CHAT_GRITA"), L("GOLIVE_VOCE_SOLTOU_AS_RIMAS_O")) },
+    dissr: { h: 24, v: 0.22, g: 1.6, r: 7, t: 6, l: -20, rt: 0.14, bn: 0.08, k: 0.08, c: ["hype", "hype", "fan"], res: T(L("GOLIVE_YOUR_RAPPER_TOOK_THE_MIC"), L("GOLIVE_TU_RAPERO_AGARRO_EL_MIC"), L("GOLIVE_SEU_RAPPER_PEGOU_O_MIC")) },
+    deal: { h: 2, v: 0, g: 2.2, r: -1, t: 4, l: 0, rt: 0, bn: 0.04, k: 0.1, c: ["hater", "hype"], res: T(L("GOLIVE_YOU_TOOK_THE_BAG_CHAT"), L("GOLIVE_AGARRASTE_LA_BOLSA_EL_CHAT"), L("GOLIVE_VOCE_PEGOU_A_GRANA_O")) },
+    ride: { h: 14, v: 0.2, g: 1.2, r: 3, t: 8, l: -10, rt: 0.1, bn: 0.1, k: 0.15, c: ["hype", "hype", "fan"], res: T(L("GOLIVE_YOU_RODE_THE_WAVE_EVERYBODY"), L("GOLIVE_SURFEASTE_LA_OLA_TODOS_TE"), L("GOLIVE_VOCE_PEGOU_A_ONDA_TODO")) },
+    backfire: { h: -8, v: -0.05, g: 0.2, r: -4, t: 3, l: 0, rt: 0.08, bn: 0.05, c: ["hater", "troll", "rival"], res: T(L("GOLIVE_THAT_BACKFIRED_CHAT_IS_CLOWNING"), L("GOLIVE_TE_SALIO_MAL_EL_CHAT"), L("GOLIVE_DEU_RUIM_O_CHAT_TA")) }
   };
 
   const O = (tone, label, x, need) => ({ tone, label, x: x || null, need: need || null });
-  const FLASH = (label) => O("flash", label || T("Flash the strap", "Enseñar el fierro", "Mostrar a arma"), null, "gun");
+  const FLASH = (label) => O("flash", label || T(L("GOLIVE_FLASH_THE_STRAP"), L("GOLIVE_ENSEN_AR_EL_FIERRO"), L("GOLIVE_MOSTRAR_A_ARMA")), null, "gun");
 
   // ---------- eventos ----------
   // user "@" fijo; user "rival" = usuario con la tag de la pandilla rival. when(S) opcional, w = peso, troll = se pondera con la toxicidad
   const EVENTS = [
     { id: "dead_block", user: "@cold_ty99", w: 1.2, troll: 1,
-      msg: T("Your block is DEAD bro, nobody even pulls up there 😭", "Tu cuadra está MUERTA, nadie sale por ahí 😭", "Sua quebrada tá MORTA, ninguém aparece lá 😭"),
-      opts: [O("clap", T("Clap back", "Responder fuerte", "Responder na lata")), O("mock", T("Mock their block", "Burlarte de su cuadra", "Zoar a quebrada deles")), O("laugh", T("Laugh it off", "Reírte", "Rir e deixar pra lá"))] },
+      msg: T(L("GOLIVE_YOUR_BLOCK_IS_DEAD_BRO"), L("GOLIVE_TU_CUADRA_ESTA_MUERTA_NADIE"), L("GOLIVE_SUA_QUEBRADA_TA_MORTA_NINGUE")),
+      opts: [O("clap", T(L("COWORKER_EVENTS_CLAP_BACK"), L("GOLIVE_RESPONDER_FUERTE"), L("GOLIVE_RESPONDER_NA_LATA"))), O("mock", T(L("GOLIVE_MOCK_THEIR_BLOCK"), L("GOLIVE_BURLARTE_DE_SU_CUADRA"), L("GOLIVE_ZOAR_A_QUEBRADA_DELES"))), O("laugh", T(L("MILEV_GENERAL_LAUGH_IT_OFF"), "Reírte", L("GOLIVE_RIR_E_DEIXAR_PRA_LA")))] },
     { id: "name_someone", user: "@sweetjazz_", w: 1,
       msg: T("Name somebody from {t}!! Say a name 👀", "Nombra a alguien de {t}!! Di un nombre 👀", "Fala o nome de alguém do {t}!! Diz um nome 👀"),
-      opts: [O("name", T("Read their name out loud", "Leer su nombre en voz alta", "Ler o nome deles em voz alta")), O("shout", T("Shout out a fan", "Saludar a un fan", "Dar salve pra um fã")), O("laugh", T("Laugh it off", "Reírte", "Rir e deixar pra lá")), O("calm", T("Take it down a notch", "Bajarle dos rayitas", "Baixar a bola"))] },
+      opts: [O("name", T(L("GOLIVE_READ_THEIR_NAME_OUT_LOUD"), L("GOLIVE_LEER_SU_NOMBRE_EN_VOZ"), L("GOLIVE_LER_O_NOME_DELES_EM"))), O("shout", T(L("GOLIVE_SHOUT_OUT_A_FAN"), L("GOLIVE_SALUDAR_A_UN_FAN"), L("GOLIVE_DAR_SALVE_PRA_UM_FA"))), O("laugh", T(L("MILEV_GENERAL_LAUGH_IT_OFF"), "Reírte", L("GOLIVE_RIR_E_DEIXAR_PRA_LA"))), O("calm", T(L("GOLIVE_TAKE_IT_DOWN_A_NOTCH"), L("GOLIVE_BAJARLE_DOS_RAYITAS"), L("GOLIVE_BAIXAR_A_BOLA")))] },
     { id: "rival_enters", user: "rival", w: 1.4,
-      msg: T("You talk a lot for somebody behind a phone. We see you.", "Hablas mucho pa estar detrás de un cel. Te vemos.", "Você fala muito pra quem tá atrás de um celular. A gente tá te vendo."),
-      opts: [O("clap", T("Clap back", "Responder fuerte", "Responder na lata")), O("mock", T("Mock their block", "Burlarte de su cuadra", "Zoar a quebrada deles")), FLASH(), O("calm", T("Take it down a notch", "Bajarle dos rayitas", "Baixar a bola"))] },
+      msg: T(L("GOLIVE_YOU_TALK_A_LOT_FOR"), L("GOLIVE_HABLAS_MUCHO_PA_ESTAR_DETRA"), L("GOLIVE_VOCE_FALA_MUITO_PRA_QUEM")),
+      opts: [O("clap", T(L("COWORKER_EVENTS_CLAP_BACK"), L("GOLIVE_RESPONDER_FUERTE"), L("GOLIVE_RESPONDER_NA_LATA"))), O("mock", T(L("GOLIVE_MOCK_THEIR_BLOCK"), L("GOLIVE_BURLARTE_DE_SU_CUADRA"), L("GOLIVE_ZOAR_A_QUEBRADA_DELES"))), FLASH(), O("calm", T(L("GOLIVE_TAKE_IT_DOWN_A_NOTCH"), L("GOLIVE_BAJARLE_DOS_RAYITAS"), L("GOLIVE_BAIXAR_A_BOLA")))] },
     { id: "rival_freestyle", user: "rival", w: 1,
-      msg: T("(drops a freestyle in chat) live on the phone, hiding at home...", "(suelta un freestyle en el chat) en vivo por el cel, escondido en casa...", "(solta um freestyle no chat) ao vivo no celular, escondido em casa..."),
-      opts: [O("diss", T("Freestyle back", "Responder con freestyle", "Responder no freestyle")), O("dissr", T("Hand the mic to your rapper", "Pasarle el mic a tu rapero", "Passar o mic pro seu rapper"), null, "rapper"), O("laugh", T("Laugh it off", "Reírte", "Rir e deixar pra lá")), O("calm", T("Mute him", "Mutearlo", "Mutar ele"))] },
+      msg: T(L("GOLIVE_DROPS_A_FREESTYLE_IN_CHAT"), L("GOLIVE_SUELTA_UN_FREESTYLE_EN_EL"), L("GOLIVE_SOLTA_UM_FREESTYLE_NO_CHAT")),
+      opts: [O("diss", T(L("GOLIVE_FREESTYLE_BACK"), L("GOLIVE_RESPONDER_CON_FREESTYLE"), L("GOLIVE_RESPONDER_NO_FREESTYLE"))), O("dissr", T(L("GOLIVE_HAND_THE_MIC_TO_YOUR"), L("GOLIVE_PASARLE_EL_MIC_A_TU"), L("GOLIVE_PASSAR_O_MIC_PRO_SEU")), null, "rapper"), O("laugh", T(L("MILEV_GENERAL_LAUGH_IT_OFF"), "Reírte", L("GOLIVE_RIR_E_DEIXAR_PRA_LA"))), O("calm", T(L("GOLIVE_MUTE_HIM"), FL_I18N.L("GOLIVE_MUTEARLO"), L("GOLIVE_MUTAR_ELE")))] },
     { id: "mom_troll", user: "@mamas_fav", w: 1, troll: 1,
-      msg: T("Does your mom know you're live? 😂", "Tu mamá sabe que estás en vivo? 😂", "Sua mãe sabe que você tá ao vivo? 😂"),
-      opts: [O("laugh", T("Laugh it off", "Reírte", "Rir e deixar pra lá")), O("clap", T("Clap back", "Responder fuerte", "Responder na lata")), O("calm", T("Take it down a notch", "Bajarle dos rayitas", "Baixar a bola"))] },
+      msg: T(L("GOLIVE_DOES_YOUR_MOM_KNOW_YOU"), L("GOLIVE_TU_MAMA_SABE_QUE_ESTA"), L("GOLIVE_SUA_MA_E_SABE_QUE")),
+      opts: [O("laugh", T(L("MILEV_GENERAL_LAUGH_IT_OFF"), "Reírte", L("GOLIVE_RIR_E_DEIXAR_PRA_LA"))), O("clap", T(L("COWORKER_EVENTS_CLAP_BACK"), L("GOLIVE_RESPONDER_FUERTE"), L("GOLIVE_RESPONDER_NA_LATA"))), O("calm", T(L("GOLIVE_TAKE_IT_DOWN_A_NOTCH"), L("GOLIVE_BAJARLE_DOS_RAYITAS"), L("GOLIVE_BAIXAR_A_BOLA")))] },
     { id: "snitch", user: "@real_watcher", w: 0.9, troll: 1,
-      msg: T("Ain't you the one who was talking to the cops? 👀 snitch", "No eres el que hablaba con la policía? 👀 soplón", "Não é você que tava falando com a polícia? 👀 X-9"),
-      opts: [O("clap", T("Deny it loud", "Negarlo a gritos", "Negar na hora")), O("calm", T("Explain calmly", "Explicarlo con calma", "Explicar com calma")), O("name", T("Call out who started it", "Decir quién empezó el rumor", "Falar quem começou o boato")), O("laugh", T("Laugh it off", "Reírte", "Rir e deixar pra lá"))] },
+      msg: T(L("GOLIVE_AIN_T_YOU_THE_ONE"), L("GOLIVE_NO_ERES_EL_QUE_HABLABA"), L("GOLIVE_NA_O_E_VOCE_QUE")),
+      opts: [O("clap", T(L("GOLIVE_DENY_IT_LOUD"), L("GOLIVE_NEGARLO_A_GRITOS"), L("GOLIVE_NEGAR_NA_HORA"))), O("calm", T(L("GOLIVE_EXPLAIN_CALMLY"), L("GOLIVE_EXPLICARLO_CON_CALMA"), L("GOLIVE_EXPLICAR_COM_CALMA"))), O("name", T(L("GOLIVE_CALL_OUT_WHO_STARTED_IT"), L("GOLIVE_DECIR_QUIE_N_EMPEZO_EL"), L("GOLIVE_FALAR_QUEM_COMEC_OU_O"))), O("laugh", T(L("MILEV_GENERAL_LAUGH_IT_OFF"), "Reírte", L("GOLIVE_RIR_E_DEIXAR_PRA_LA")))] },
     { id: "where_at", user: "@city_help_1", w: 1,
-      msg: T("yo where you at rn? that street looks familiar, which block?", "yo dónde estás ahorita? esa calle me suena, qué cuadra?", "ei onde você tá agora? essa rua me parece conhecida, qual quebrada?"),
-      opts: [O("slip", T("Tell them", "Decírselo", "Contar pra eles")), O("laugh", T("Keep it vague", "Responder vago", "Ficar vago")), O("calm", T("Don't say a thing", "No decir nada", "Não dizer nada")), O("clap", T("Ask who is asking", "Preguntar quién pregunta", "Perguntar quem tá perguntando"))] },
+      msg: T(L("GOLIVE_YO_WHERE_YOU_AT_RN"), L("GOLIVE_YO_DO_NDE_ESTA_S"), L("GOLIVE_EI_ONDE_VOCE_TA_AGORA")),
+      opts: [O("slip", T(L("GOLIVE_TELL_THEM"), "Decírselo", L("GOLIVE_CONTAR_PRA_ELES"))), O("laugh", T(L("GOLIVE_KEEP_IT_VAGUE"), L("GOLIVE_RESPONDER_VAGO"), L("GOLIVE_FICAR_VAGO"))), O("calm", T(L("GOLIVE_DON_T_SAY_A_THING"), L("ARMS_EVENTS_NO_DECIR_NADA"), L("GOLIVE_NA_O_DIZER_NADA"))), O("clap", T(L("GOLIVE_ASK_WHO_IS_ASKING"), L("GOLIVE_PREGUNTAR_QUIE_N_PREGUNTA"), L("GOLIVE_PERGUNTAR_QUEM_TA_PERGUNTANDO")))] },
     { id: "sponsor_dm", user: "@promo_desk", w: 0.8,
-      msg: T("DM: we got a deal for you. Cash for a shoutout. Wanna talk?", "DM: tenemos un trato pa ti. Plata por un saludo. Hablamos?", "DM: temos uma proposta pra você. Grana por um salve. Bora conversar?"),
-      opts: [O("deal", T("Take the deal", "Aceptar el trato", "Aceitar a proposta")), O("deal", T("Ask for more cash", "Pedir más plata", "Pedir mais grana"), { g: 3, k: 0.35, r: -2 }), O("calm", T("Decline politely", "Decir que no con respeto", "Recusar com educação"))] },
+      msg: T(L("GOLIVE_DM_WE_GOT_A_DEAL"), L("GOLIVE_DM_TENEMOS_UN_TRATO_PA"), L("GOLIVE_DM_TEMOS_UMA_PROPOSTA_PRA")),
+      opts: [O("deal", T(L("ACTING_TAKE_THE_DEAL"), L("GOLIVE_ACEPTAR_EL_TRATO"), L("GOLIVE_ACEITAR_A_PROPOSTA"))), O("deal", T(L("GOLIVE_ASK_FOR_MORE_CASH"), L("GOLIVE_PEDIR_MA_S_PLATA"), L("GOLIVE_PEDIR_MAIS_GRANA")), { g: 3, k: 0.35, r: -2 }), O("calm", T(L("MILEV_DELTA_DECLINE_POLITELY"), L("GOLIVE_DECIR_QUE_NO_CON_RESPETO"), L("GOLIVE_RECUSAR_COM_EDUCAC_A_O")))] },
     { id: "big_gift", user: "@whale_king", w: 0.9,
       msg: T("sent {gift} ×50 — shoutout me bro 🙏", "mandó {gift} ×50 — salúdame bro 🙏", "mandou {gift} ×50 — me dá um salve mano 🙏"),
-      opts: [O("shout", T("Shout out a fan", "Saludar a un fan", "Dar salve pra um fã"), { g: 2.2 }), O("calm", T("Thank him quick", "Agradecerle rápido", "Agradecer rápido")), O("block", T("Make it a shoutout for your block", "Saludar a tu cuadra", "Mandar salve pra sua quebrada"), { l: -6, t: 6 })] },
+      opts: [O("shout", T(L("GOLIVE_SHOUT_OUT_A_FAN"), L("GOLIVE_SALUDAR_A_UN_FAN"), L("GOLIVE_DAR_SALVE_PRA_UM_FA")), { g: 2.2 }), O("calm", T(L("GOLIVE_THANK_HIM_QUICK"), L("GOLIVE_AGRADECERLE_RA_PIDO"), L("GOLIVE_AGRADECER_RA_PIDO"))), O("block", T(L("GOLIVE_MAKE_IT_A_SHOUTOUT_FOR"), L("GOLIVE_SALUDAR_A_TU_CUADRA"), L("GOLIVE_MANDAR_SALVE_PRA_SUA_QUEBRADA")), { l: -6, t: 6 })] },
     { id: "mod_warn", user: "@live_mod", w: 0.8,
-      msg: T("Mod notice: keep it clean or this live gets cut.", "Aviso del mod: ponte limpio o se corta la live.", "Aviso do mod: pega leve ou a live é cortada."),
-      opts: [O("calm", T("Take it down a notch", "Bajarle dos rayitas", "Baixar a bola"), { bn: -0.08, h: -2 }), O("clap", T("Ignore the warning", "Ignorar el aviso", "Ignorar o aviso"), { bn: 0.28, h: 10, t: 4 }), O("laugh", T("Joke about the mods", "Bromear con los mods", "Zoar os mods"), { bn: 0.12 })] },
+      msg: T(L("GOLIVE_MOD_NOTICE_KEEP_IT_CLEAN"), L("GOLIVE_AVISO_DEL_MOD_PONTE_LIMPIO"), L("GOLIVE_AVISO_DO_MOD_PEGA_LEVE")),
+      opts: [O("calm", T(L("GOLIVE_TAKE_IT_DOWN_A_NOTCH"), L("GOLIVE_BAJARLE_DOS_RAYITAS"), L("GOLIVE_BAIXAR_A_BOLA")), { bn: -0.08, h: -2 }), O("clap", T(L("DEATH_AND_IGNORE_THE_WARNING"), L("GOLIVE_IGNORAR_EL_AVISO"), L("GOLIVE_IGNORAR_O_AVISO")), { bn: 0.28, h: 10, t: 4 }), O("laugh", T(L("GOLIVE_JOKE_ABOUT_THE_MODS"), L("GOLIVE_BROMEAR_CON_LOS_MODS"), L("GOLIVE_ZOAR_OS_MODS")), { bn: 0.12 })] },
     { id: "toy_gun", user: "@airsoft_andy", w: 1, troll: 1, when: (s) => !!s.gun,
       msg: T("that {g} is a toy lol 😂 BB gun!", "ese {g} es de juguete jaja 😂 de balines!", "essa {g} é de brinquedo kkk 😂 airsoft!"),
-      opts: [FLASH(), O("mock", T("Mock his take", "Burlarte de su opinión", "Zoar a opinião dele")), O("laugh", T("Laugh it off", "Reírte", "Rir e deixar pra lá")), O("calm", T("Take it down a notch", "Bajarle dos rayitas", "Baixar a bola"))] },
+      opts: [FLASH(), O("mock", T(L("GOLIVE_MOCK_HIS_TAKE"), L("GOLIVE_BURLARTE_DE_SU_OPINIO_N"), L("GOLIVE_ZOAR_A_OPINIA_O_DELE"))), O("laugh", T(L("MILEV_GENERAL_LAUGH_IT_OFF"), "Reírte", L("GOLIVE_RIR_E_DEIXAR_PRA_LA"))), O("calm", T(L("GOLIVE_TAKE_IT_DOWN_A_NOTCH"), L("GOLIVE_BAJARLE_DOS_RAYITAS"), L("GOLIVE_BAIXAR_A_BOLA")))] },
     { id: "diss_challenge", user: "@bars_or_bust", w: 1,
       msg: T("Drop a diss on {t} right now. Freestyle. Chat is waiting 🎤", "Suelta un diss a {t} ahora. Freestyle. El chat espera 🎤", "Solta um diss no {t} agora. Freestyle. O chat tá esperando 🎤"),
-      opts: [O("diss", T("Freestyle a diss", "Tirar un diss de freestyle", "Soltar um diss de freestyle")), O("dissr", T("Put your rapper on it", "Ponerle a tu rapero", "Colocar seu rapper nessa"), null, "rapper"), O("laugh", T("Pass on it", "Pasar", "Passar"))] },
+      opts: [O("diss", T(L("GOLIVE_FREESTYLE_A_DISS"), L("GOLIVE_TIRAR_UN_DISS_DE_FREESTYLE"), L("GOLIVE_SOLTAR_UM_DISS_DE_FREESTYLE"))), O("dissr", T(L("GOLIVE_PUT_YOUR_RAPPER_ON_IT"), L("GOLIVE_PONERLE_A_TU_RAPERO"), L("GOLIVE_COLOCAR_SEU_RAPPER_NESSA")), null, "rapper"), O("laugh", T(L("GOLIVE_PASS_ON_IT"), FL_I18N.L("ARMS_EVENTS_PASAR"), FL_I18N.L("GOLIVE_PASSAR")))] },
     { id: "block_photo", user: "@pic_drop", w: 1,
-      msg: T("(posts a photo of a block) is this yours? 👀", "(sube una foto de una cuadra) esta es la tuya? 👀", "(posta uma foto de uma quebrada) essa é a sua? 👀"),
-      opts: [O("slip", T("Confirm it's your block", "Confirmar que es tu cuadra", "Confirmar que é sua quebrada")), O("laugh", T("Say it's not you", "Decir que no eres tú", "Dizer que não é você")), O("block", T("Counter with their block", "Contestar con su cuadra", "Rebater com a quebrada deles")), O("calm", T("Take it down a notch", "Bajarle dos rayitas", "Baixar a bola"))] },
+      msg: T(L("GOLIVE_POSTS_A_PHOTO_OF_A"), L("GOLIVE_SUBE_UNA_FOTO_DE_UNA"), L("GOLIVE_POSTA_UMA_FOTO_DE_UMA")),
+      opts: [O("slip", T(L("GOLIVE_CONFIRM_IT_S_YOUR_BLOCK"), L("GOLIVE_CONFIRMAR_QUE_ES_TU_CUADRA"), L("GOLIVE_CONFIRMAR_QUE_E_SUA_QUEBRADA"))), O("laugh", T(L("GOLIVE_SAY_IT_S_NOT_YOU"), L("GOLIVE_DECIR_QUE_NO_ERES_TU"), L("GOLIVE_DIZER_QUE_NA_O_E"))), O("block", T(L("GOLIVE_COUNTER_WITH_THEIR_BLOCK"), L("GOLIVE_CONTESTAR_CON_SU_CUADRA"), L("GOLIVE_REBATER_COM_A_QUEBRADA_DELES"))), O("calm", T(L("GOLIVE_TAKE_IT_DOWN_A_NOTCH"), L("GOLIVE_BAJARLE_DOS_RAYITAS"), L("GOLIVE_BAIXAR_A_BOLA")))] },
     { id: "pull_up", user: "rival", w: 1.2,
-      msg: T("Pull up then. Send the address. We'll be waiting 🚗", "Pues cae. Manda la dirección. Te esperamos 🚗", "Então aparece. Manda o endereço. A gente espera 🚗"),
-      opts: [O("clap", T("Dare them to pull up", "Retarlos a que caigan", "Desafiar eles a aparecer"), { rt: 0.3 }), O("slip", T("Drop a hint where you are", "Soltar una pista de dónde estás", "Soltar uma pista de onde você tá")), FLASH(), O("calm", T("Take it down a notch", "Bajarle dos rayitas", "Baixar a bola"))] },
+      msg: T(L("GOLIVE_PULL_UP_THEN_SEND_THE"), L("GOLIVE_PUES_CAE_MANDA_LA_DIRECCIO"), L("GOLIVE_ENTA_O_APARECE_MANDA_O")),
+      opts: [O("clap", T(L("GOLIVE_DARE_THEM_TO_PULL_UP"), L("GOLIVE_RETARLOS_A_QUE_CAIGAN"), L("GOLIVE_DESAFIAR_ELES_A_APARECER")), { rt: 0.3 }), O("slip", T(L("GOLIVE_DROP_A_HINT_WHERE_YOU"), L("GOLIVE_SOLTAR_UNA_PISTA_DE_DO"), L("GOLIVE_SOLTAR_UMA_PISTA_DE_ONDE"))), FLASH(), O("calm", T(L("GOLIVE_TAKE_IT_DOWN_A_NOTCH"), L("GOLIVE_BAJARLE_DOS_RAYITAS"), L("GOLIVE_BAIXAR_A_BOLA")))] },
     { id: "og_calm", user: "@og_big_will", w: 0.7,
-      msg: T("Lil bro, you're saying too much on a live. Calm it.", "Hermanito, estás hablando de más en una live. Cálmate.", "Mano, você tá falando demais numa live. Se acalma."),
-      opts: [O("calm", T("Take it down a notch", "Bajarle dos rayitas", "Baixar a bola"), { r: 2 }), O("clap", T("Respect the OG, keep going", "Respetar al OG y seguir", "Respeitar o OG e continuar"), { r: 1, l: -4 }), O("mock", T("Tell him to stay out of it", "Decirle que no se meta", "Mandar ele não se meter"), { r: -3, h: 8 })] },
+      msg: T(L("GOLIVE_LIL_BRO_YOU_RE_SAYING"), L("GOLIVE_HERMANITO_ESTA_S_HABLANDO_DE"), L("GOLIVE_MANO_VOCE_TA_FALANDO_DEMAIS")),
+      opts: [O("calm", T(L("GOLIVE_TAKE_IT_DOWN_A_NOTCH"), L("GOLIVE_BAJARLE_DOS_RAYITAS"), L("GOLIVE_BAIXAR_A_BOLA")), { r: 2 }), O("clap", T(L("GOLIVE_RESPECT_THE_OG_KEEP_GOING"), L("GOLIVE_RESPETAR_AL_OG_Y_SEGUIR"), L("GOLIVE_RESPEITAR_O_OG_E_CONTINUAR")), { r: 1, l: -4 }), O("mock", T(L("GOLIVE_TELL_HIM_TO_STAY_OUT"), L("ARMS_EVENTS_DECIRLE_QUE_NO_SE_META"), L("GOLIVE_MANDAR_ELE_NA_O_SE")), { r: -3, h: 8 })] },
     { id: "rival_live", user: "@live_alert", w: 1,
       msg: T("{t} just went live and they're talking about you 👀", "{t} acaba de salir en vivo y hablan de ti 👀", "O {t} acabou de entrar ao vivo e tão falando de você 👀"),
-      opts: [O("mock", T("Mock their live", "Burlarte de su live", "Zoar a live deles")), O("name", T("Read their name out loud", "Leer su nombre en voz alta", "Ler o nome deles em voz alta")), O("shout", T("Tell chat to leave it", "Decirle al chat que lo deje", "Mandar o chat deixar quieto"), { l: 0, r: 1 })] },
+      opts: [O("mock", T(L("GOLIVE_MOCK_THEIR_LIVE"), L("GOLIVE_BURLARTE_DE_SU_LIVE"), L("GOLIVE_ZOAR_A_LIVE_DELES"))), O("name", T(L("GOLIVE_READ_THEIR_NAME_OUT_LOUD"), L("GOLIVE_LEER_SU_NOMBRE_EN_VOZ"), L("GOLIVE_LER_O_NOME_DELES_EM"))), O("shout", T(L("GOLIVE_TELL_CHAT_TO_LEAVE_IT"), L("GOLIVE_DECIRLE_AL_CHAT_QUE_LO"), L("GOLIVE_MANDAR_O_CHAT_DEIXAR_QUIETO")), { l: 0, r: 1 })] },
     { id: "viral_surge", user: "@clipfarm", w: 1.5, when: (s) => s.peakV >= 300,
-      msg: T("Chat is going crazy!! You're trending rn 🔥🔥", "El chat está loco!! Estás en tendencia 🔥🔥", "O chat tá louco!! Você tá nos assuntos do momento 🔥🔥"),
-      opts: [O("ride", T("Ride the wave", "Surfear la ola", "Aproveitar a onda")), O("shout", T("Shout out a fan", "Saludar a un fan", "Dar salve pra um fã")), O("calm", T("Stay on topic", "Seguir en lo tuyo", "Manter o assunto"))] },
+      msg: T(L("GOLIVE_CHAT_IS_GOING_CRAZY_YOU"), L("GOLIVE_EL_CHAT_ESTA_LOCO_ESTA"), L("GOLIVE_O_CHAT_TA_LOUCO_VOCE")),
+      opts: [O("ride", T(L("BIZEMPIRE_RIDE_THE_WAVE"), L("GOLIVE_SURFEAR_LA_OLA"), L("GOLIVE_APROVEITAR_A_ONDA"))), O("shout", T(L("GOLIVE_SHOUT_OUT_A_FAN"), L("GOLIVE_SALUDAR_A_UN_FAN"), L("GOLIVE_DAR_SALVE_PRA_UM_FA"))), O("calm", T(L("GOLIVE_STAY_ON_TOPIC"), L("GOLIVE_SEGUIR_EN_LO_TUYO"), L("GOLIVE_MANTER_O_ASSUNTO")))] },
     { id: "rapper_cameo", user: "@real_ones", w: 1.6, when: (s) => s.hasRapper,
-      msg: T("yo where's your rapper? run it up 🎤", "yo dónde está tu rapero? que suelte algo 🎤", "ei cadê seu rapper? manda ver 🎤"),
-      opts: [O("dissr", T("Bring your rapper on", "Traer a tu rapero", "Chamar seu rapper")), O("shout", T("Plug his next song", "Promocionar su próxima canción", "Divulgar a próxima música dele"), { g: 1.8 }), O("calm", T("Say he's busy", "Decir que está ocupado", "Dizer que ele tá ocupado"))] },
+      msg: T(L("GOLIVE_YO_WHERE_S_YOUR_RAPPER"), L("GOLIVE_YO_DO_NDE_ESTA_TU"), L("GOLIVE_EI_CADE_SEU_RAPPER_MANDA")),
+      opts: [O("dissr", T(L("GOLIVE_BRING_YOUR_RAPPER_ON"), L("GOLIVE_TRAER_A_TU_RAPERO"), L("GOLIVE_CHAMAR_SEU_RAPPER"))), O("shout", T(L("GOLIVE_PLUG_HIS_NEXT_SONG"), L("GOLIVE_PROMOCIONAR_SU_PRO_XIMA_CANCIO"), L("GOLIVE_DIVULGAR_A_PRO_XIMA_MU")), { g: 1.8 }), O("calm", T(L("GOLIVE_SAY_HE_S_BUSY"), L("GOLIVE_DECIR_QUE_ESTA_OCUPADO"), L("GOLIVE_DIZER_QUE_ELE_TA_OCUPADO")))] },
     { id: "clip_it", user: "@clipper_mo", w: 1,
-      msg: T("I'm clipping this. Say something crazy 😈", "Estoy clipeando esto. Di algo loco 😈", "Tô clipando isso. Fala algo maluco 😈"),
-      opts: [O("name", T("Read their name out loud", "Leer su nombre en voz alta", "Ler o nome deles em voz alta")), O("clap", T("Clap back", "Responder fuerte", "Responder na lata")), O("laugh", T("Laugh it off", "Reírte", "Rir e deixar pra lá")), O("calm", T("Take it down a notch", "Bajarle dos rayitas", "Baixar a bola"))] },
+      msg: T(L("GOLIVE_I_M_CLIPPING_THIS_SAY"), L("GOLIVE_ESTOY_CLIPEANDO_ESTO_DI_ALGO"), L("GOLIVE_TO_CLIPANDO_ISSO_FALA_ALGO")),
+      opts: [O("name", T(L("GOLIVE_READ_THEIR_NAME_OUT_LOUD"), L("GOLIVE_LEER_SU_NOMBRE_EN_VOZ"), L("GOLIVE_LER_O_NOME_DELES_EM"))), O("clap", T(L("COWORKER_EVENTS_CLAP_BACK"), L("GOLIVE_RESPONDER_FUERTE"), L("GOLIVE_RESPONDER_NA_LATA"))), O("laugh", T(L("MILEV_GENERAL_LAUGH_IT_OFF"), "Reírte", L("GOLIVE_RIR_E_DEIXAR_PRA_LA"))), O("calm", T(L("GOLIVE_TAKE_IT_DOWN_A_NOTCH"), L("GOLIVE_BAJARLE_DOS_RAYITAS"), L("GOLIVE_BAIXAR_A_BOLA")))] },
     { id: "ex_homie", user: "@used_to_ride", w: 0.9,
       msg: T("You used to chill with {t} before. Switched up huh?", "Antes andabas con {t}. Cambiaste, no?", "Você andava com o {t} antes. Mudou, hein?"),
-      opts: [O("clap", T("Clap back", "Responder fuerte", "Responder na lata")), O("name", T("Read their name out loud", "Leer su nombre en voz alta", "Ler o nome deles em voz alta")), O("calm", T("Take it down a notch", "Bajarle dos rayitas", "Baixar a bola")), O("laugh", T("Laugh it off", "Reírte", "Rir e deixar pra lá"))] },
+      opts: [O("clap", T(L("COWORKER_EVENTS_CLAP_BACK"), L("GOLIVE_RESPONDER_FUERTE"), L("GOLIVE_RESPONDER_NA_LATA"))), O("name", T(L("GOLIVE_READ_THEIR_NAME_OUT_LOUD"), L("GOLIVE_LEER_SU_NOMBRE_EN_VOZ"), L("GOLIVE_LER_O_NOME_DELES_EM"))), O("calm", T(L("GOLIVE_TAKE_IT_DOWN_A_NOTCH"), L("GOLIVE_BAJARLE_DOS_RAYITAS"), L("GOLIVE_BAIXAR_A_BOLA"))), O("laugh", T(L("MILEV_GENERAL_LAUGH_IT_OFF"), "Reírte", L("GOLIVE_RIR_E_DEIXAR_PRA_LA")))] },
 
     // ----- solo TikTok -----
     { id: "tt_stitch", plat: ["tiktok"], user: "@stitch_king", w: 1.3,
-      msg: T("Stitch their last video and roast it live 😈 chat wants a stitch", "Hazle stitch a su último video y quémalo en vivo 😈 el chat quiere un stitch", "Dá stitch no último vídeo deles e queima ao vivo 😈 o chat quer um stitch"),
-      opts: [O("mock", T("Stitch it and roast it", "Hacer stitch y quemarlos", "Dar stitch e queimar")), O("name", T("Stitch and read their name", "Stitch y leer su nombre", "Stitch e ler o nome deles")), O("laugh", T("Skip it", "Saltarlo", "Pular"))] },
+      msg: T(L("GOLIVE_STITCH_THEIR_LAST_VIDEO_AND"), L("GOLIVE_HAZLE_STITCH_A_SU_U"), L("GOLIVE_DA_STITCH_NO_U_LTIMO")),
+      opts: [O("mock", T(L("GOLIVE_STITCH_IT_AND_ROAST_IT"), L("GOLIVE_HACER_STITCH_Y_QUEMARLOS"), L("GOLIVE_DAR_STITCH_E_QUEIMAR"))), O("name", T(L("GOLIVE_STITCH_AND_READ_THEIR_NAME"), L("GOLIVE_STITCH_Y_LEER_SU_NOMBRE"), L("GOLIVE_STITCH_E_LER_O_NOME"))), O("laugh", T(L("MILEV_GENERAL_SKIP_IT"), FL_I18N.L("GOLIVE_SALTARLO"), FL_I18N.L("ARMS_EVENTS_PULAR")))] },
     { id: "tt_fyp", plat: ["tiktok"], user: "@fyp_alert", w: 1.4, when: (s) => s.peakV >= 200,
-      msg: T("You're on the FYP right now!! Everybody's piling in 🔥", "Estás en el FYP ahorita!! Todo el mundo está entrando 🔥", "Você tá na FYP agora!! Todo mundo tá entrando 🔥"),
-      opts: [O("ride", T("Ride the FYP wave", "Surfear la ola del FYP", "Aproveitar a onda da FYP")), O("shout", T("Shout out the new followers", "Saludar a los seguidores nuevos", "Dar salve pros novos seguidores")), O("calm", T("Stay on topic", "Seguir en lo tuyo", "Continuar no assunto"))] },
+      msg: T(L("GOLIVE_YOU_RE_ON_THE_FYP"), L("GOLIVE_ESTA_S_EN_EL_FYP"), L("GOLIVE_VOCE_TA_NA_FYP_AGORA")),
+      opts: [O("ride", T(L("GOLIVE_RIDE_THE_FYP_WAVE"), L("GOLIVE_SURFEAR_LA_OLA_DEL_FYP"), L("GOLIVE_APROVEITAR_A_ONDA_DA_FYP"))), O("shout", T(L("GOLIVE_SHOUT_OUT_THE_NEW_FOLLOWERS"), L("GOLIVE_SALUDAR_A_LOS_SEGUIDORES_NUEVOS"), L("GOLIVE_DAR_SALVE_PROS_NOVOS_SEGUIDORES"))), O("calm", T(L("GOLIVE_STAY_ON_TOPIC"), L("GOLIVE_SEGUIR_EN_LO_TUYO"), L("GOLIVE_CONTINUAR_NO_ASSUNTO")))] },
     { id: "tt_battle", plat: ["tiktok"], user: "rival", w: 1.3,
       msg: T("{t} invited you to a LIVE Battle. Gifts decide who wins ⚔️", "{t} te invitó a un LIVE Battle. Los regalos deciden quién gana ⚔️", "O {t} te convidou pra uma Battle AO VIVO. Os presentes decidem quem ganha ⚔️"),
-      opts: [O("ride", T("Accept the battle", "Aceptar la batalla", "Aceitar a battle"), { g: 2, k: 0.3, rt: 0.12 }), O("deal", T("Beg chat for gifts", "Pedirle regalos al chat", "Pedir presentes pro chat"), { g: 2.4, k: 0.25 }), O("calm", T("Decline the battle", "Rechazar la batalla", "Recusar a battle"))] },
+      opts: [O("ride", T(L("DRIFT_ACCEPT_THE_BATTLE"), L("GOLIVE_ACEPTAR_LA_BATALLA"), L("GOLIVE_ACEITAR_A_BATTLE")), { g: 2, k: 0.3, rt: 0.12 }), O("deal", T(L("GOLIVE_BEG_CHAT_FOR_GIFTS"), L("GOLIVE_PEDIRLE_REGALOS_AL_CHAT"), L("GOLIVE_PEDIR_PRESENTES_PRO_CHAT")), { g: 2.4, k: 0.25 }), O("calm", T(L("GOLIVE_DECLINE_THE_BATTLE"), L("GOLIVE_RECHAZAR_LA_BATALLA"), L("GOLIVE_RECUSAR_A_BATTLE")))] },
     { id: "tt_universe", plat: ["tiktok"], user: "@gift_gang", w: 1, troll: 1,
       msg: T("send a Universe if you say a name from {t} 👀🌌", "mando un Universo si dices un nombre de {t} 👀🌌", "mando um Universo se você falar um nome do {t} 👀🌌"),
-      opts: [O("name", T("Say a name for the gift", "Decir un nombre por el regalo", "Falar um nome pelo presente"), { g: 2.5 }), O("deal", T("Ask for the gift first", "Pedir el regalo primero", "Pedir o presente antes")), O("laugh", T("Laugh it off", "Reírte", "Rir e deixar pra lá"))] },
+      opts: [O("name", T(L("GOLIVE_SAY_A_NAME_FOR_THE"), L("GOLIVE_DECIR_UN_NOMBRE_POR_EL"), L("GOLIVE_FALAR_UM_NOME_PELO_PRESENTE")), { g: 2.5 }), O("deal", T(L("GOLIVE_ASK_FOR_THE_GIFT_FIRST"), L("GOLIVE_PEDIR_EL_REGALO_PRIMERO"), L("GOLIVE_PEDIR_O_PRESENTE_ANTES"))), O("laugh", T(L("MILEV_GENERAL_LAUGH_IT_OFF"), "Reírte", L("GOLIVE_RIR_E_DEIXAR_PRA_LA")))] },
     { id: "tt_report", plat: ["tiktok"], user: "@report_squad", w: 0.9, troll: 1,
-      msg: T("mass reporting this live 🚩 TikTok is gonna cut you", "reportando masivamente este live 🚩 TikTok te va a cortar", "denunciando essa live em massa 🚩 o TikTok vai te cortar"),
-      opts: [O("calm", T("Tell chat to ignore them", "Decirle al chat que los ignore", "Pedir pro chat ignorar eles"), { bn: -0.08 }), O("clap", T("Say it louder", "Decirlo más fuerte", "Falar mais alto"), { bn: 0.3, h: 12 }), O("laugh", T("Laugh it off", "Reírte", "Rir e deixar pra lá"))] },
+      msg: T(L("GOLIVE_MASS_REPORTING_THIS_LIVE_TIKTOK"), L("GOLIVE_REPORTANDO_MASIVAMENTE_ESTE_LIVE_TIKTOK"), L("GOLIVE_DENUNCIANDO_ESSA_LIVE_EM_MASSA")),
+      opts: [O("calm", T(L("GOLIVE_TELL_CHAT_TO_IGNORE_THEM"), L("GOLIVE_DECIRLE_AL_CHAT_QUE_LOS"), L("GOLIVE_PEDIR_PRO_CHAT_IGNORAR_ELES")), { bn: -0.08 }), O("clap", T(L("GOLIVE_SAY_IT_LOUDER"), L("GOLIVE_DECIRLO_MA_S_FUERTE"), L("GOLIVE_FALAR_MAIS_ALTO")), { bn: 0.3, h: 12 }), O("laugh", T(L("MILEV_GENERAL_LAUGH_IT_OFF"), "Reírte", L("GOLIVE_RIR_E_DEIXAR_PRA_LA")))] },
     { id: "tt_duet", plat: ["tiktok"], user: "@duet_me", w: 1.6, when: (s) => s.hasRapper,
-      msg: T("Duet your rapper on this live!! Run the beat back 🎤🔥", "Hazle dueto a tu rapero en este live!! Pon el beat otra vez 🎤🔥", "Faz dueto com seu rapper nessa live!! Volta o beat 🎤🔥"),
-      opts: [O("dissr", T("Duet your rapper", "Dueto con tu rapero", "Dueto com seu rapper"), null, "rapper"), O("shout", T("Plug his page", "Promocionar su página", "Divulgar a página dele"), { g: 1.8 }), O("laugh", T("Not now", "Ahora no", "Agora não"))] },
+      msg: T(L("GOLIVE_DUET_YOUR_RAPPER_ON_THIS"), L("GOLIVE_HAZLE_DUETO_A_TU_RAPERO"), L("GOLIVE_FAZ_DUETO_COM_SEU_RAPPER")),
+      opts: [O("dissr", T(L("GOLIVE_DUET_YOUR_RAPPER"), L("GOLIVE_DUETO_CON_TU_RAPERO"), L("GOLIVE_DUETO_COM_SEU_RAPPER")), null, "rapper"), O("shout", T(L("GOLIVE_PLUG_HIS_PAGE"), L("GOLIVE_PROMOCIONAR_SU_PA_GINA"), L("GOLIVE_DIVULGAR_A_PA_GINA_DELE")), { g: 1.8 }), O("laugh", T(L("SPEND_EVENTS_NOT_NOW"), L("ARMS_EVENTS_AHORA_NO"), L("ARMS_EVENTS_AGORA_NA_O")))] },
     { id: "tt_guest", plat: ["tiktok"], user: "rival", w: 1,
       msg: T("{t} requested to join your live as a guest. Let them in? 👀", "{t} pidió unirse a tu live como invitado. Los dejas entrar? 👀", "O {t} pediu pra entrar na sua live como convidado. Deixa entrar? 👀"),
-      opts: [O("mock", T("Let them in and roast them", "Dejarlos entrar y quemarlos", "Deixar entrar e queimar"), { k: 0.3, rt: 0.15, h: 16 }), O("calm", T("Decline the request", "Rechazar la solicitud", "Recusar o pedido")), FLASH(T("Flash the strap on cam", "Enseñar el fierro en cámara", "Mostrar a arma na câmera"))] },
+      opts: [O("mock", T(L("GOLIVE_LET_THEM_IN_AND_ROAST"), L("GOLIVE_DEJARLOS_ENTRAR_Y_QUEMARLOS"), L("GOLIVE_DEIXAR_ENTRAR_E_QUEIMAR")), { k: 0.3, rt: 0.15, h: 16 }), O("calm", T(L("GOLIVE_DECLINE_THE_REQUEST"), L("GOLIVE_RECHAZAR_LA_SOLICITUD"), L("GOLIVE_RECUSAR_O_PEDIDO"))), FLASH(T(L("GOLIVE_FLASH_THE_STRAP_ON_CAM"), L("GOLIVE_ENSEN_AR_EL_FIERRO_EN"), L("GOLIVE_MOSTRAR_A_ARMA_NA_CA")))] },
     // ----- solo Instagram -----
     { id: "ig_story", plat: ["instagram"], user: "@story_tags", w: 1.3,
       msg: T("Reshare this to your story and tag {t} 😈", "Compártelo a tu story y etiqueta a {t} 😈", "Compartilha no seu story e marca o {t} 😈"),
-      opts: [O("block", T("Post it and tag them", "Publicarlo y etiquetarlos", "Postar e marcar eles"), { l: -16 }), O("mock", T("Make a story just for them", "Hacer un story solo pa ellos", "Fazer um story só pra eles")), O("laugh", T("Keep it on the live", "Dejarlo en el live", "Deixar só na live"))] },
+      opts: [O("block", T(L("GOLIVE_POST_IT_AND_TAG_THEM"), L("GOLIVE_PUBLICARLO_Y_ETIQUETARLOS"), L("GOLIVE_POSTAR_E_MARCAR_ELES")), { l: -16 }), O("mock", T(L("GOLIVE_MAKE_A_STORY_JUST_FOR"), L("GOLIVE_HACER_UN_STORY_SOLO_PA"), L("GOLIVE_FAZER_UM_STORY_SO_PRA"))), O("laugh", T(L("GOLIVE_KEEP_IT_ON_THE_LIVE"), L("GOLIVE_DEJARLO_EN_EL_LIVE"), L("GOLIVE_DEIXAR_SO_NA_LIVE")))] },
     { id: "ig_collab", plat: ["instagram"], user: "rival", w: 1.2,
       msg: T("{t} sent you a collab request on this live. Accept? 😏", "{t} te mandó una solicitud de colaboración en este live. Aceptas? 😏", "O {t} mandou um pedido de colab nessa live. Aceita? 😏"),
-      opts: [O("mock", T("Accept it and roast them", "Aceptar y quemarlos", "Aceitar e queimar"), { k: 0.3, rt: 0.15 }), O("clap", T("Decline it publicly", "Rechazarla en público", "Recusar em público")), O("laugh", T("Ignore it", "Ignorarla", "Ignorar"))] },
+      opts: [O("mock", T(L("GOLIVE_ACCEPT_IT_AND_ROAST_THEM"), L("GOLIVE_ACEPTAR_Y_QUEMARLOS"), L("GOLIVE_ACEITAR_E_QUEIMAR")), { k: 0.3, rt: 0.15 }), O("clap", T(L("GOLIVE_DECLINE_IT_PUBLICLY"), L("GOLIVE_RECHAZARLA_EN_PU_BLICO"), L("GOLIVE_RECUSAR_EM_PU_BLICO"))), O("laugh", T(L("MILEV_GENERAL_IGNORE_IT"), FL_I18N.L("GOLIVE_IGNORARLA"), FL_I18N.L("ARMS_EVENTS_IGNORAR")))] },
     { id: "ig_dm", plat: ["instagram"], user: "rival", w: 1.2,
-      msg: T("(slid in your DMs) we know which block you're on. say hi to the camera 🙂", "(se metió a tus DMs) sabemos en qué cuadra estás. saluda a la cámara 🙂", "(entrou no seu DM) a gente sabe em que quebrada você tá. dá tchau pra câmera 🙂"),
-      opts: [O("block", T("Show the DM on live", "Mostrar el DM en vivo", "Mostrar o DM ao vivo"), { l: -18 }), O("calm", T("Block them", "Bloquearlos", "Bloquear")), O("slip", T("Reply: pull up", "Responder: caigan", "Responder: aparece"))] },
+      msg: T(L("GOLIVE_SLID_IN_YOUR_DMS_WE"), L("GOLIVE_SE_METIO_A_TUS_DMS"), L("GOLIVE_ENTROU_NO_SEU_DM_A")),
+      opts: [O("block", T(L("GOLIVE_SHOW_THE_DM_ON_LIVE"), L("GOLIVE_MOSTRAR_EL_DM_EN_VIVO"), L("GOLIVE_MOSTRAR_O_DM_AO_VIVO")), { l: -18 }), O("calm", T(L("SERIAL_KILLER_BLOCK_THEM"), FL_I18N.L("GOLIVE_BLOQUEARLOS"), FL_I18N.L("GOLIVE_BLOQUEAR"))), O("slip", T(L("GOLIVE_REPLY_PULL_UP"), L("GOLIVE_RESPONDER_CAIGAN"), L("GOLIVE_RESPONDER_APARECE")))] },
     { id: "ig_close", plat: ["instagram"], user: "@close_friend", w: 0.9,
-      msg: T("Somebody screenshotted your close friends story and it's going around 📸", "Alguien capturó tu story de mejores amigos y está circulando 📸", "Alguém printou seu story de melhores amigos e tá circulando 📸"),
-      opts: [O("clap", T("Own it", "Aceptarlo", "Assumir")), O("laugh", T("Say it's old", "Decir que es viejo", "Dizer que é antigo")), O("calm", T("Delete it", "Borrarlo", "Apagar"))] },
+      msg: T(L("GOLIVE_SOMEBODY_SCREENSHOTTED_YOUR_CLOSE_FRIENDS"), L("GOLIVE_ALGUIEN_CAPTURO_TU_STORY_DE"), L("GOLIVE_ALGUE_M_PRINTOU_SEU_STORY")),
+      opts: [O("clap", T(L("MILEV_GENERAL_OWN_IT"), FL_I18N.L("GOLIVE_ACEPTARLO"), FL_I18N.L("GOLIVE_ASSUMIR"))), O("laugh", T(L("GOLIVE_SAY_IT_S_OLD"), L("GOLIVE_DECIR_QUE_ES_VIEJO"), L("GOLIVE_DIZER_QUE_E_ANTIGO"))), O("calm", T(L("MILEV_GENERAL_DELETE_IT"), FL_I18N.L("GOLIVE_BORRARLO"), FL_I18N.L("ARMS_EVENTS_APAGAR")))] },
     { id: "ig_channel", plat: ["instagram"], user: "@broadcast_ch", w: 1,
-      msg: T("Start a broadcast channel!! drop alerts every time you go live 🔔", "Abre un canal de difusión!! avisa cada vez que salgas en vivo 🔔", "Abre um canal de transmissão!! avisa toda vez que entrar ao vivo 🔔"),
-      opts: [O("shout", T("Start the channel", "Abrir el canal", "Abrir o canal"), { g: 1.8 }), O("shout", T("Plug your music", "Promocionar tu música", "Divulgar sua música"), { g: 1.4 }), O("laugh", T("Not yet", "Todavía no", "Ainda não"))] },
+      msg: T(L("GOLIVE_START_A_BROADCAST_CHANNEL_DROP"), L("GOLIVE_ABRE_UN_CANAL_DE_DIFUSIO"), L("GOLIVE_ABRE_UM_CANAL_DE_TRANSMISSA")),
+      opts: [O("shout", T(L("GOLIVE_START_THE_CHANNEL"), L("GOLIVE_ABRIR_EL_CANAL"), L("GOLIVE_ABRIR_O_CANAL")), { g: 1.8 }), O("shout", T(L("GOLIVE_PLUG_YOUR_MUSIC"), L("GOLIVE_PROMOCIONAR_TU_MU_SICA"), L("GOLIVE_DIVULGAR_SUA_MU_SICA")), { g: 1.4 }), O("laugh", T(L("ACCOUNT_MARKET_NOT_YET"), L("GOLIVE_TODAVI_A_NO"), L("GOLIVE_AINDA_NA_O")))] },
     { id: "ig_guidelines", plat: ["instagram"], user: "@meta_notice", w: 0.9,
-      msg: T("Notice: this live may go against community guidelines.", "Aviso: este live puede ir contra las normas de la comunidad.", "Aviso: essa live pode ir contra as diretrizes da comunidade."),
-      opts: [O("calm", T("Tone it down", "Bajarle el tono", "Baixar o tom"), { bn: -0.1, h: -2 }), O("clap", T("Keep going", "Seguir igual", "Continuar igual"), { bn: 0.3, h: 10, t: 4 }), O("laugh", T("Switch to talking about the fits", "Cambiar a hablar de la ropa", "Mudar pra falar das roupas"))] },
+      msg: T(L("GOLIVE_NOTICE_THIS_LIVE_MAY_GO"), L("GOLIVE_AVISO_ESTE_LIVE_PUEDE_IR"), L("GOLIVE_AVISO_ESSA_LIVE_PODE_IR")),
+      opts: [O("calm", T(L("GOLIVE_TONE_IT_DOWN"), L("GOLIVE_BAJARLE_EL_TONO"), L("GOLIVE_BAIXAR_O_TOM")), { bn: -0.1, h: -2 }), O("clap", T(L("MILEV_RANGERS_KEEP_GOING"), L("GOLIVE_SEGUIR_IGUAL"), L("GOLIVE_CONTINUAR_IGUAL")), { bn: 0.3, h: 10, t: 4 }), O("laugh", T(L("GOLIVE_SWITCH_TO_TALKING_ABOUT_THE"), L("GOLIVE_CAMBIAR_A_HABLAR_DE_LA"), L("GOLIVE_MUDAR_PRA_FALAR_DAS_ROUPAS")))] },
     { id: "ig_reel", plat: ["instagram"], user: "@reel_hunt", w: 1.1,
-      msg: T("Say something crazy, I'm cutting this for a reel 🎬", "Di algo loco, lo estoy cortando pa un reel 🎬", "Fala algo maluco, tô cortando pra um reel 🎬"),
-      opts: [O("name", T("Read their name out loud", "Leer su nombre en voz alta", "Ler o nome deles em voz alta")), O("clap", T("Clap back", "Responder fuerte", "Responder na lata")), O("laugh", T("Laugh it off", "Reírte", "Rir e deixar pra lá"))] },
+      msg: T(L("GOLIVE_SAY_SOMETHING_CRAZY_I_M"), L("GOLIVE_DI_ALGO_LOCO_LO_ESTOY"), L("GOLIVE_FALA_ALGO_MALUCO_TO_CORTANDO")),
+      opts: [O("name", T(L("GOLIVE_READ_THEIR_NAME_OUT_LOUD"), L("GOLIVE_LEER_SU_NOMBRE_EN_VOZ"), L("GOLIVE_LER_O_NOME_DELES_EM"))), O("clap", T(L("COWORKER_EVENTS_CLAP_BACK"), L("GOLIVE_RESPONDER_FUERTE"), L("GOLIVE_RESPONDER_NA_LATA"))), O("laugh", T(L("MILEV_GENERAL_LAUGH_IT_OFF"), "Reírte", L("GOLIVE_RIR_E_DEIXAR_PRA_LA")))] },
   ];
 
   // ---------- chat ----------
   const POOL = {
-    hype: [T("🔥🔥 burn them", "🔥🔥 quémalos", "🔥🔥 queima eles"), T("NO WAY he said that", "NO MAMES dijo eso", "NÃO ACREDITO que ele falou isso"), T("this is crazy 😭", "esto está loco 😭", "isso tá loucura 😭"), T("W live", "W live", "W live"), T("go off 🔥", "dale con todo 🔥", "vai com tudo 🔥"), T("say it louder", "dilo más fuerte", "fala mais alto"), T("clip it clip it", "clipéalo clipéalo", "clipa clipa"), T("who's {t} lol 💀", "quién es {t} jaja 💀", "quem é o {t} kkk 💀"), T("bro cooked them", "los cocinó", "ele fritou eles"), T("ratio'd 💀", "los dejó en ridículo 💀", "humilhou 💀")],
-    troll: [T("first 🥇", "primero 🥇", "primeiro 🥇"), T("is this live or memorex", "esto es live o grabado", "isso é ao vivo ou gravado"), T("your camera quality is wild", "tu cámara está horrible", "sua câmera tá horrível"), T("chat is this real?", "chat esto es real?", "chat isso é real?"), T("mic sounds like a fridge", "el mic suena a nevera", "o mic parece uma geladeira"), T("L stream", "L stream", "L stream"), T("who let him cook", "quién lo dejó cocinar", "quem deixou ele cozinhar")],
-    hater: [T("this you? 🤡", "este eres tú? 🤡", "esse é você? 🤡"), T("nobody knows you", "nadie te conoce", "ninguém te conhece"), T("all talk 🧢", "puro cuento 🧢", "só papo 🧢"), T("your block is dead and you know it", "tu cuadra está muerta y lo sabes", "sua quebrada tá morta e você sabe"), T("cap 🧢", "mentira 🧢", "mentira 🧢"), T("touch grass bro", "sal a la calle bro", "vai tocar na grama mano")],
-    fan: [T("shoutout to my block pls 🙏", "saluda a mi cuadra porfa 🙏", "dá um salve na minha quebrada 🙏"), T("say my name!!", "di mi nombre!!", "fala meu nome!!"), T("been here since day one", "aquí desde el día uno", "tô aqui desde o primeiro dia"), T("give me a shoutout bro", "dame un saludo bro", "me dá um salve mano"), T("love from the other side of town ❤️", "saludos desde el otro lado de la ciudad ❤️", "salve do outro lado da cidade ❤️")],
-    rival: [T("Y'all {t} ain't playing", "Los {t} no estamos jugando", "O {t} não tá de brincadeira"), T("talking big on a phone 😂", "hablando duro desde un cel 😂", "falando grosso no celular 😂"), T("we see you.", "te vemos.", "a gente tá te vendo."), T("keep talking.", "sigue hablando.", "continua falando."), T("remember this stream.", "acuérdate de esta live.", "lembra dessa live."), T("pull up then.", "pues cae.", "então aparece.")],
-    og: [T("Chill out young one", "Tranquilo joven", "Calma jovem"), T("Don't say too much on here.", "No hables de más aquí.", "Não fala demais aqui."), T("Smart move. Keep it low.", "Buena jugada. Bajo perfil.", "Boa jogada. Fica na sua.")]
+    hype: [T(L("GOLIVE_BURN_THEM"), L("GOLIVE_QUE_MALOS"), L("GOLIVE_QUEIMA_ELES")), T(L("GOLIVE_NO_WAY_HE_SAID_THAT"), L("GOLIVE_NO_MAMES_DIJO_ESO"), L("GOLIVE_NA_O_ACREDITO_QUE_ELE")), T(L("GOLIVE_THIS_IS_CRAZY"), L("GOLIVE_ESTO_ESTA_LOCO"), L("GOLIVE_ISSO_TA_LOUCURA")), T(L("GOLIVE_W_LIVE"), L("GOLIVE_W_LIVE"), L("GOLIVE_W_LIVE")), T(L("GOLIVE_GO_OFF"), L("GOLIVE_DALE_CON_TODO"), L("GOLIVE_VAI_COM_TUDO")), T(L("GOLIVE_SAY_IT_LOUDER_2"), L("GOLIVE_DILO_MA_S_FUERTE"), L("GOLIVE_FALA_MAIS_ALTO")), T(L("GOLIVE_CLIP_IT_CLIP_IT"), L("GOLIVE_CLIPE_ALO_CLIPE_ALO"), L("GOLIVE_CLIPA_CLIPA")), T("who's {t} lol 💀", "quién es {t} jaja 💀", "quem é o {t} kkk 💀"), T(L("GOLIVE_BRO_COOKED_THEM"), L("GOLIVE_LOS_COCINO"), L("GOLIVE_ELE_FRITOU_ELES")), T("ratio'd 💀", L("GOLIVE_LOS_DEJO_EN_RIDI_CULO"), "humilhou 💀")],
+    troll: [T("first 🥇", "primero 🥇", "primeiro 🥇"), T(L("GOLIVE_IS_THIS_LIVE_OR_MEMOREX"), L("GOLIVE_ESTO_ES_LIVE_O_GRABADO"), L("GOLIVE_ISSO_E_AO_VIVO_OU")), T(L("GOLIVE_YOUR_CAMERA_QUALITY_IS_WILD"), L("GOLIVE_TU_CA_MARA_ESTA_HORRIBLE"), L("GOLIVE_SUA_CA_MERA_TA_HORRI")), T(L("GOLIVE_CHAT_IS_THIS_REAL"), L("GOLIVE_CHAT_ESTO_ES_REAL"), L("GOLIVE_CHAT_ISSO_E_REAL")), T(L("GOLIVE_MIC_SOUNDS_LIKE_A_FRIDGE"), L("GOLIVE_EL_MIC_SUENA_A_NEVERA"), L("GOLIVE_O_MIC_PARECE_UMA_GELADEIRA")), T(L("GOLIVE_L_STREAM"), L("GOLIVE_L_STREAM"), L("GOLIVE_L_STREAM")), T(L("GOLIVE_WHO_LET_HIM_COOK"), L("GOLIVE_QUIE_N_LO_DEJO_COCINAR"), L("GOLIVE_QUEM_DEIXOU_ELE_COZINHAR"))],
+    hater: [T(L("GOLIVE_THIS_YOU"), L("GOLIVE_ESTE_ERES_TU"), L("GOLIVE_ESSE_E_VOCE")), T(L("GOLIVE_NOBODY_KNOWS_YOU"), L("GOLIVE_NADIE_TE_CONOCE"), L("GOLIVE_NINGUE_M_TE_CONHECE")), T(L("GOLIVE_ALL_TALK"), L("GOLIVE_PURO_CUENTO"), "só papo 🧢"), T(L("GOLIVE_YOUR_BLOCK_IS_DEAD_AND"), L("GOLIVE_TU_CUADRA_ESTA_MUERTA_Y"), L("GOLIVE_SUA_QUEBRADA_TA_MORTA_E")), T("cap 🧢", "mentira 🧢", "mentira 🧢"), T(L("GOLIVE_TOUCH_GRASS_BRO"), L("GOLIVE_SAL_A_LA_CALLE_BRO"), L("GOLIVE_VAI_TOCAR_NA_GRAMA_MANO"))],
+    fan: [T(L("GOLIVE_SHOUTOUT_TO_MY_BLOCK_PLS"), L("GOLIVE_SALUDA_A_MI_CUADRA_PORFA"), L("GOLIVE_DA_UM_SALVE_NA_MINHA")), T(L("GOLIVE_SAY_MY_NAME"), L("GOLIVE_DI_MI_NOMBRE"), L("GOLIVE_FALA_MEU_NOME")), T(L("GOLIVE_BEEN_HERE_SINCE_DAY_ONE"), L("GOLIVE_AQUI_DESDE_EL_DI_A"), L("GOLIVE_TO_AQUI_DESDE_O_PRIMEIRO")), T(L("GOLIVE_GIVE_ME_A_SHOUTOUT_BRO"), L("GOLIVE_DAME_UN_SALUDO_BRO"), L("GOLIVE_ME_DA_UM_SALVE_MANO")), T(L("GOLIVE_LOVE_FROM_THE_OTHER_SIDE"), L("GOLIVE_SALUDOS_DESDE_EL_OTRO_LADO"), L("GOLIVE_SALVE_DO_OUTRO_LADO_DA"))],
+    rival: [T("Y'all {t} ain't playing", "Los {t} no estamos jugando", "O {t} não tá de brincadeira"), T(L("GOLIVE_TALKING_BIG_ON_A_PHONE"), L("GOLIVE_HABLANDO_DURO_DESDE_UN_CEL"), L("GOLIVE_FALANDO_GROSSO_NO_CELULAR")), T(L("GOLIVE_WE_SEE_YOU"), L("GOLIVE_TE_VEMOS"), L("GOLIVE_A_GENTE_TA_TE_VENDO")), T(L("GOLIVE_KEEP_TALKING"), L("GOLIVE_SIGUE_HABLANDO"), L("GOLIVE_CONTINUA_FALANDO")), T(L("GOLIVE_REMEMBER_THIS_STREAM"), L("GOLIVE_ACUE_RDATE_DE_ESTA_LIVE"), L("GOLIVE_LEMBRA_DESSA_LIVE")), T(L("GOLIVE_PULL_UP_THEN"), L("GOLIVE_PUES_CAE"), L("GOLIVE_ENTA_O_APARECE"))],
+    og: [T(L("GOLIVE_CHILL_OUT_YOUNG_ONE"), L("GOLIVE_TRANQUILO_JOVEN"), L("GOLIVE_CALMA_JOVEM")), T(L("GOLIVE_DON_T_SAY_TOO_MUCH"), L("GOLIVE_NO_HABLES_DE_MA_S"), L("GOLIVE_NA_O_FALA_DEMAIS_AQUI")), T(L("GOLIVE_SMART_MOVE_KEEP_IT_LOW"), L("GOLIVE_BUENA_JUGADA_BAJO_PERFIL"), L("GOLIVE_BOA_JOGADA_FICA_NA_SUA"))]
   };
 
   // ---------- comentarios propios de cada plataforma ----------
   const PX = {
     tiktok: {
-      hype: [T("this is the FYP 🔥🔥", "esto es el FYP 🔥🔥", "isso é a FYP 🔥🔥"), T("stitch this NOW", "haz stitch YA", "faz stitch AGORA"), T("sound on 🔊🔥", "sonido arriba 🔊🔥", "som ligado 🔊🔥"), T("who's here from the FYP 🙋", "quién viene del FYP 🙋", "quem veio da FYP 🙋"), T("send a rose 🌹 he's cooking", "manda una rosa 🌹 está cocinando", "manda uma rosa 🌹 ele tá cozinhando")],
-      troll: [T("tiktok about to ban this 💀", "tiktok va a banear esto 💀", "o tiktok vai banir isso 💀"), T("pls follow back 🥺", "sígueme de vuelta 🥺", "me segue de volta 🥺"), T("ratio + you fell off", "ratio + te caíste", "ratio + você caiu"), T("how many gifts for a shoutout?", "cuántos regalos pa un saludo?", "quantos presentes pra um salve?"), T("🤡🤡🤡", "🤡🤡🤡", "🤡🤡🤡")],
-      hater: [T("this ain't going viral 🥱", "esto no se va a hacer viral 🥱", "isso não vai viralizar 🥱"), T("cap 🧢 report this live", "mentira 🧢 reporten este live", "mentira 🧢 denunciem essa live"), T("go back to the comment section", "vuelve a la sección de comentarios", "volta pros comentários")],
-      fan: [T("duet me after this 🙏", "hazme dueto después 🙏", "faz dueto comigo depois 🙏"), T("follow for a follow? 💯", "sígueme y te sigo? 💯", "me segue que eu te sigo? 💯"), T("say hi to my city!!", "saluda a mi ciudad!!", "dá oi pra minha cidade!!")],
-      rival: [T("we saw this on the FYP 😂", "vimos esto en el FYP 😂", "a gente viu isso na FYP 😂"), T("{t} ain't hiding. stitching you next.", "{t} no se esconde. te hago stitch ahorita.", "{t} não se esconde. vou te dar stitch.")],
+      hype: [T(L("GOLIVE_THIS_IS_THE_FYP"), L("GOLIVE_ESTO_ES_EL_FYP"), L("GOLIVE_ISSO_E_A_FYP")), T(L("GOLIVE_STITCH_THIS_NOW"), L("GOLIVE_HAZ_STITCH_YA"), L("GOLIVE_FAZ_STITCH_AGORA")), T(L("GOLIVE_SOUND_ON"), L("GOLIVE_SONIDO_ARRIBA"), L("GOLIVE_SOM_LIGADO")), T(L("GOLIVE_WHO_S_HERE_FROM_THE"), L("GOLIVE_QUIE_N_VIENE_DEL_FYP"), L("GOLIVE_QUEM_VEIO_DA_FYP")), T(L("GOLIVE_SEND_A_ROSE_HE_S"), L("GOLIVE_MANDA_UNA_ROSA_ESTA_COCINANDO"), L("GOLIVE_MANDA_UMA_ROSA_ELE_TA"))],
+      troll: [T(L("GOLIVE_TIKTOK_ABOUT_TO_BAN_THIS"), L("GOLIVE_TIKTOK_VA_A_BANEAR_ESTO"), L("GOLIVE_O_TIKTOK_VAI_BANIR_ISSO")), T(L("GOLIVE_PLS_FOLLOW_BACK"), L("GOLIVE_SI_GUEME_DE_VUELTA"), L("GOLIVE_ME_SEGUE_DE_VOLTA")), T(L("GOLIVE_RATIO_YOU_FELL_OFF"), L("GOLIVE_RATIO_TE_CAI_STE"), L("GOLIVE_RATIO_VOCE_CAIU")), T(L("GOLIVE_HOW_MANY_GIFTS_FOR_A"), L("GOLIVE_CUA_NTOS_REGALOS_PA_UN"), L("GOLIVE_QUANTOS_PRESENTES_PRA_UM_SALVE")), T("🤡🤡🤡", "🤡🤡🤡", "🤡🤡🤡")],
+      hater: [T(L("GOLIVE_THIS_AIN_T_GOING_VIRAL"), L("GOLIVE_ESTO_NO_SE_VA_A"), L("GOLIVE_ISSO_NA_O_VAI_VIRALIZAR")), T(L("GOLIVE_CAP_REPORT_THIS_LIVE"), L("GOLIVE_MENTIRA_REPORTEN_ESTE_LIVE"), L("GOLIVE_MENTIRA_DENUNCIEM_ESSA_LIVE")), T(L("GOLIVE_GO_BACK_TO_THE_COMMENT"), L("GOLIVE_VUELVE_A_LA_SECCIO_N"), L("GOLIVE_VOLTA_PROS_COMENTA_RIOS"))],
+      fan: [T(L("GOLIVE_DUET_ME_AFTER_THIS"), L("GOLIVE_HAZME_DUETO_DESPUE_S"), L("GOLIVE_FAZ_DUETO_COMIGO_DEPOIS")), T(L("GOLIVE_FOLLOW_FOR_A_FOLLOW"), L("GOLIVE_SI_GUEME_Y_TE_SIGO"), L("GOLIVE_ME_SEGUE_QUE_EU_TE")), T(L("GOLIVE_SAY_HI_TO_MY_CITY"), L("GOLIVE_SALUDA_A_MI_CIUDAD"), L("GOLIVE_DA_OI_PRA_MINHA_CIDADE"))],
+      rival: [T(L("GOLIVE_WE_SAW_THIS_ON_THE"), L("GOLIVE_VIMOS_ESTO_EN_EL_FYP"), L("GOLIVE_A_GENTE_VIU_ISSO_NA")), T("{t} ain't hiding. stitching you next.", "{t} no se esconde. te hago stitch ahorita.", "{t} não se esconde. vou te dar stitch.")],
     },
     instagram: {
-      hype: [T("this is going on my story 📲", "esto va a mi story 📲", "isso vai pro meu story 📲"), T("clip it for the reel 🎬", "clipéalo pa un reel 🎬", "clipa pro reel 🎬"), T("🔥🔥🔥 love this", "🔥🔥🔥 me encanta", "🔥🔥🔥 amei"), T("sharing this to close friends", "esto va a mejores amigos", "mandando pros melhores amigos"), T("double tap if you're from the block 💯", "doble toque si eres de la cuadra 💯", "dois toques se você é da quebrada 💯")],
-      troll: [T("the lighting tho 😭", "la luz tho 😭", "a iluminação tho 😭"), T("link in bio?", "link en la bio?", "link na bio?"), T("is this a broadcast channel thing", "esto es de canal de difusión?", "isso é coisa de canal de transmissão"), T("meta gonna cut this 😬", "meta lo va a cortar 😬", "o meta vai cortar isso 😬")],
-      hater: [T("all filter no substance", "puro filtro y nada de fondo", "só filtro e nenhuma substância"), T("this you? sad 🤡", "este eres tú? qué triste 🤡", "esse é você? triste 🤡"), T("unfollowed", "dejé de seguirte", "deixei de seguir")],
-      fan: [T("shoutout to my page pls 🙏", "saluda a mi página porfa 🙏", "dá um salve na minha página 🙏"), T("pin my comment!!", "fija mi comentario!!", "fixa meu comentário!!"), T("follow back? dm me", "sígueme de vuelta? escríbeme", "me segue de volta? me chama no dm")],
-      rival: [T("we got screenshots 📸", "tenemos capturas 📸", "a gente tem print 📸"), T("{t} is watching this live. all of us.", "{t} está viendo esta live. todos.", "o {t} tá vendo essa live. todos nós.")],
+      hype: [T(L("GOLIVE_THIS_IS_GOING_ON_MY"), L("GOLIVE_ESTO_VA_A_MI_STORY"), L("GOLIVE_ISSO_VAI_PRO_MEU_STORY")), T(L("GOLIVE_CLIP_IT_FOR_THE_REEL"), L("GOLIVE_CLIPE_ALO_PA_UN_REEL"), L("GOLIVE_CLIPA_PRO_REEL")), T(L("GOLIVE_LOVE_THIS"), L("GOLIVE_ME_ENCANTA"), "🔥🔥🔥 amei"), T(L("GOLIVE_SHARING_THIS_TO_CLOSE_FRIENDS"), L("GOLIVE_ESTO_VA_A_MEJORES_AMIGOS"), L("GOLIVE_MANDANDO_PROS_MELHORES_AMIGOS")), T(L("GOLIVE_DOUBLE_TAP_IF_YOU_RE"), L("GOLIVE_DOBLE_TOQUE_SI_ERES_DE"), L("GOLIVE_DOIS_TOQUES_SE_VOCE_E"))],
+      troll: [T(L("GOLIVE_THE_LIGHTING_THO"), L("GOLIVE_LA_LUZ_THO"), L("GOLIVE_A_ILUMINAC_A_O_THO")), T(L("GOLIVE_LINK_IN_BIO"), L("GOLIVE_LINK_EN_LA_BIO"), L("GOLIVE_LINK_NA_BIO")), T(L("GOLIVE_IS_THIS_A_BROADCAST_CHANNEL"), L("GOLIVE_ESTO_ES_DE_CANAL_DE"), L("GOLIVE_ISSO_E_COISA_DE_CANAL")), T(L("GOLIVE_META_GONNA_CUT_THIS"), L("GOLIVE_META_LO_VA_A_CORTAR"), L("GOLIVE_O_META_VAI_CORTAR_ISSO"))],
+      hater: [T(L("GOLIVE_ALL_FILTER_NO_SUBSTANCE"), L("GOLIVE_PURO_FILTRO_Y_NADA_DE"), L("GOLIVE_SO_FILTRO_E_NENHUMA_SUBSTA")), T(L("GOLIVE_THIS_YOU_SAD"), L("GOLIVE_ESTE_ERES_TU_QUE_TRISTE"), L("GOLIVE_ESSE_E_VOCE_TRISTE")), T("unfollowed", L("GOLIVE_DEJE_DE_SEGUIRTE"), L("GOLIVE_DEIXEI_DE_SEGUIR"))],
+      fan: [T(L("GOLIVE_SHOUTOUT_TO_MY_PAGE_PLS"), L("GOLIVE_SALUDA_A_MI_PA_GINA"), L("GOLIVE_DA_UM_SALVE_NA_MINHA_2")), T(L("GOLIVE_PIN_MY_COMMENT"), L("GOLIVE_FIJA_MI_COMENTARIO"), L("GOLIVE_FIXA_MEU_COMENTA_RIO")), T(L("GOLIVE_FOLLOW_BACK_DM_ME"), L("GOLIVE_SI_GUEME_DE_VUELTA_ESCRI"), L("GOLIVE_ME_SEGUE_DE_VOLTA_ME"))],
+      rival: [T(L("GOLIVE_WE_GOT_SCREENSHOTS"), L("GOLIVE_TENEMOS_CAPTURAS"), L("GOLIVE_A_GENTE_TEM_PRINT")), T("{t} is watching this live. all of us.", "{t} está viendo esta live. todos.", "o {t} tá vendo essa live. todos nós.")],
     },
   };
   const PRE = ["lil", "big", "yung", "dre", "ty", "mo", "k", "juice", "slim", "tre", "baby", "trap", "ghost", "nova", "fly", "doe"];
@@ -279,7 +279,7 @@ que el usuario diga "es mio" no cuenta.
     const vig = h("div", "position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 40%,rgba(0,0,0,.75) 100%),linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,0) 45%);");
     const rec = h("div", "position:absolute;left:12px;top:78px;font:700 11px monospace;color:#ff4d4d;text-shadow:0 1px 3px #000;", "● REC 00:00");
     rec.className = "flblink";
-    if (!S.reduced) rec.style.animation = "flblink 1.2s infinite";
+    if (!S.reduced) rec.style.animation = L("GOLIVE_FLBLINK_1_2S_INFINITE");
 
     // arriba
     const top = h("div", "position:absolute;left:0;right:0;top:0;padding:10px 10px 6px;display:flex;align-items:center;gap:8px;");
@@ -289,15 +289,15 @@ que el usuario diga "es mio" no cuenta.
     const who = h("div", "flex:1;min-width:0;");
     const hd = h("div", "font:700 12px system-ui;text-shadow:0 1px 3px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;", S.handle);
     const sub = h("div", "font:11px system-ui;opacity:.9;text-shadow:0 1px 3px #000;");
-    const live = h("span", "background:#e02020;color:#fff;font:800 10px system-ui;padding:1px 6px;border-radius:4px;margin-right:6px;", "LIVE");
+    const live = h("span", "background:#e02020;color:#fff;font:800 10px system-ui;padding:1px 6px;border-radius:4px;margin-right:6px;", FL_I18N.L("GOLIVE_LIVE"));
     live.className = "flblink";
-    if (!S.reduced) live.style.animation = "flblink 1.6s infinite";
+    if (!S.reduced) live.style.animation = L("GOLIVE_FLBLINK_1_6S_INFINITE");
     const eye = h("span", null, "👁 0");
     const likes = h("span", "margin-left:8px;", "❤ 0");
     add(sub, live, eye, likes);
     add(who, hd, sub);
     const end = btn("✕", "width:30px;height:30px;background:rgba(0,0,0,.55);font-size:14px;", () => endLive("manual"));
-    end.title = T("End live", "Terminar live", "Encerrar live");
+    end.title = T(L("GOLIVE_END_LIVE"), L("GOLIVE_TERMINAR_LIVE"), L("GOLIVE_ENCERRAR_LIVE"));
     const endBox = h("div", "flex:none;"); add(endBox, end);
     add(top, avs, who, endBox);
     const bar = h("div", "position:absolute;left:10px;right:10px;top:50px;height:3px;border-radius:2px;background:rgba(255,255,255,.25);");
@@ -309,7 +309,7 @@ que el usuario diga "es mio" no cuenta.
     const slot = h("div", "margin-bottom:6px;");
     const chat = h("div", "display:flex;flex-direction:column;justify-content:flex-end;gap:3px;margin-right:46px;min-height:60px;overflow:hidden;");
     const kb = h("div", "margin-top:6px;display:flex;align-items:center;gap:8px;");
-    const inp = h("div", "flex:1;background:rgba(255,255,255,.14);border-radius:18px;padding:9px 14px;font:13px system-ui;color:rgba(255,255,255,.65);", T("Add a comment...", "Añade un comentario...", "Adicione um comentário..."));
+    const inp = h("div", "flex:1;background:rgba(255,255,255,.14);border-radius:18px;padding:9px 14px;font:13px system-ui;color:rgba(255,255,255,.65);", T(L("GOLIVE_ADD_A_COMMENT"), L("GOLIVE_AN_ADE_UN_COMENTARIO"), L("GOLIVE_ADICIONE_UM_COMENTA_RIO")));
     const gb = h("div", "width:34px;height:34px;border-radius:50%;background:" + ac + ";display:flex;align-items:center;justify-content:center;font-size:16px;", P.giftIcon);
     add(kb, inp, gb);
     add(gwrap, slot, chat, kb);
@@ -325,7 +325,7 @@ que el usuario diga "es mio" no cuenta.
     const P = S.plat;
     let css = "font:12.5px/1.25 system-ui,sans-serif;text-shadow:0 1px 2px #000;padding:3px 8px;border-radius:12px;background:rgba(0,0,0,.32);align-self:flex-start;max-width:100%;word-break:break-word;transition:opacity .4s;";
     const r = h("div", css);
-    if (kind === "join") { r.style.color = "rgba(255,255,255,.55)"; r.textContent = user + " " + T("joined", "se unió", "entrou"); return r; }
+    if (kind === "join") { r.style.color = "rgba(255,255,255,.55)"; r.textContent = user + " " + T("joined", L("GOLIVE_SE_UNIO"), "entrou"); return r; }
     if (kind === "gift") {
       r.style.background = "linear-gradient(90deg," + P.accent + "cc,rgba(0,0,0,.4))";
       r.style.cssText += "--ac:" + P.accent + ";" + (S.reduced ? "" : "animation:flgift 1.2s ease-out;");
@@ -481,29 +481,29 @@ que el usuario diga "es mio" no cuenta.
     S.result = r;
     const P = S.plat;
     const ov = h("div", "position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(5,5,8,.94);display:flex;flex-direction:column;padding:18px 16px;box-sizing:border-box;overflow:auto;");
-    add(ov, h("div", "font:800 20px system-ui;color:" + P.accent + ";margin-bottom:2px;", T("Live ended", "Live terminada", "Live encerrada")));
-    if (r.banned) add(ov, h("div", "font:700 12px system-ui;color:#ff6b6b;margin-bottom:8px;", T("The platform cut your live.", "La plataforma te cortó la live.", "A plataforma cortou sua live.")));
+    add(ov, h("div", "font:800 20px system-ui;color:" + P.accent + ";margin-bottom:2px;", T(L("GANGWARS_LIVE_ENDED"), L("GOLIVE_LIVE_TERMINADA"), L("GANGWARS_LIVE_ENCERRADA"))));
+    if (r.banned) add(ov, h("div", "font:700 12px system-ui;color:#ff6b6b;margin-bottom:8px;", T(L("GOLIVE_THE_PLATFORM_CUT_YOUR_LIVE"), L("GOLIVE_LA_PLATAFORMA_TE_CORTO_LA"), L("GOLIVE_A_PLATAFORMA_CORTOU_SUA_LIVE"))));
     else add(ov, h("div", "font:12px system-ui;opacity:.7;margin-bottom:8px;", S.handle));
     const row = (a, b) => add(h("div", "display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);font:14px system-ui;"), h("span", "opacity:.75;", a), h("b", null, b));
     add(ov,
-      row(T("Peak viewers", "Pico de espectadores", "Pico de espectadores"), compact(r.peak)),
-      row(T("New followers", "Seguidores nuevos", "Novos seguidores"), "+" + compact(r.newFollowers)),
-      row(T("Gifts", "Regalos", "Presentes"), "$" + r.gifts),
-      row(T("Hype", "Hype", "Hype"), r.hype + "/100"));
+      row(T(L("GANGWARS_PEAK_VIEWERS"), L("GANGWARS_PICO_DE_ESPECTADORES"), L("GANGWARS_PICO_DE_ESPECTADORES")), compact(r.peak)),
+      row(T(L("GANGWARS_NEW_FOLLOWERS"), L("GANGWARS_SEGUIDORES_NUEVOS"), L("GANGWARS_NOVOS_SEGUIDORES")), "+" + compact(r.newFollowers)),
+      row(T(FL_I18N.L("GOLIVE_GIFTS"), FL_I18N.L("GOLIVE_REGALOS"), FL_I18N.L("GOLIVE_PRESENTES")), "$" + r.gifts),
+      row(T(FL_I18N.L("FIGHTER_HYPE"), FL_I18N.L("FIGHTER_HYPE"), FL_I18N.L("FIGHTER_HYPE")), r.hype + "/100"));
     const lines = [];
-    if (r.banned) lines.push(T("The platform pulled the plug.", "La plataforma te desconectó.", "A plataforma te desligou."));
-    if (r.retaliation) lines.push(T("Their crew saw it.", "Su banda lo vio.", "A turma deles viu."));
-    if (r.locationSlip) lines.push(T("Someone recognized your block.", "Alguien reconoció tu cuadra.", "Alguém reconheceu sua quebrada."));
-    if (r.flashedGun) lines.push(T("That strap is in a hundred clips now.", "Ese fierro ya está en cien clips.", "Essa arma já tá em cem clipes."));
+    if (r.banned) lines.push(T(L("GOLIVE_THE_PLATFORM_PULLED_THE_PLUG"), L("GOLIVE_LA_PLATAFORMA_TE_DESCONECTO"), L("GOLIVE_A_PLATAFORMA_TE_DESLIGOU")));
+    if (r.retaliation) lines.push(T(L("GOLIVE_THEIR_CREW_SAW_IT"), L("GOLIVE_SU_BANDA_LO_VIO"), L("GOLIVE_A_TURMA_DELES_VIU")));
+    if (r.locationSlip) lines.push(T(L("GOLIVE_SOMEONE_RECOGNIZED_YOUR_BLOCK"), L("GOLIVE_ALGUIEN_RECONOCIO_TU_CUADRA"), L("GOLIVE_ALGUE_M_RECONHECEU_SUA_QUEBRADA")));
+    if (r.flashedGun) lines.push(T(L("GOLIVE_THAT_STRAP_IS_IN_A"), L("GOLIVE_ESE_FIERRO_YA_ESTA_EN"), L("GOLIVE_ESSA_ARMA_JA_TA_EM")));
     if (r.rel <= -25) lines.push(F(T("{t} put you on the list.", "{t} te puso en la lista.", "O {t} te colocou na lista.")));
-    if (r.hype >= 70) lines.push(T("Your clip is on every page.", "Tu clip está en todas partes.", "Seu clipe tá em todo lugar."));
-    if (r.hype < 30) lines.push(T("Quiet live. Nobody really cared.", "Live tranquila. A nadie le importó.", "Live parada. Ninguém ligou."));
-    lines.push(T("Chat will talk about this for days.", "El chat hablará de esto por días.", "O chat vai falar disso por dias."));
-    lines.push(T("The block is watching.", "La cuadra está mirando.", "A quebrada tá olhando."));
-    lines.push(T("Your name moved around town.", "Tu nombre corrió por el barrio.", "Seu nome rodou pela quebrada."));
+    if (r.hype >= 70) lines.push(T(L("GOLIVE_YOUR_CLIP_IS_ON_EVERY"), L("GOLIVE_TU_CLIP_ESTA_EN_TODAS"), L("GOLIVE_SEU_CLIPE_TA_EM_TODO")));
+    if (r.hype < 30) lines.push(T(L("GOLIVE_QUIET_LIVE_NOBODY_REALLY_CARED"), L("GOLIVE_LIVE_TRANQUILA_A_NADIE_LE"), L("GOLIVE_LIVE_PARADA_NINGUE_M_LIGOU")));
+    lines.push(T(L("GOLIVE_CHAT_WILL_TALK_ABOUT_THIS"), L("GOLIVE_EL_CHAT_HABLARA_DE_ESTO"), L("GOLIVE_O_CHAT_VAI_FALAR_DISSO")));
+    lines.push(T(L("GOLIVE_THE_BLOCK_IS_WATCHING"), L("GOLIVE_LA_CUADRA_ESTA_MIRANDO"), L("GOLIVE_A_QUEBRADA_TA_OLHANDO")));
+    lines.push(T(L("GOLIVE_YOUR_NAME_MOVED_AROUND_TOWN"), L("GOLIVE_TU_NOMBRE_CORRIO_POR_EL"), L("GOLIVE_SEU_NOME_RODOU_PELA_QUEBRADA")));
     const box = h("div", "margin:12px 0;font:13px/1.4 system-ui;");
     lines.slice(0, 3).forEach((l) => box.appendChild(h("div", "padding:3px 0;", "• " + l)));
-    const done = btn(T("Done", "Listo", "Pronto"), "background:" + P.accent + ";padding:12px;font-size:15px;margin-top:auto;", finish);
+    const done = btn(T(FL_I18N.L("MAFIA_DONE"), FL_I18N.L("GOLIVE_LISTO"), FL_I18N.L("GOLIVE_PRONTO")), "background:" + P.accent + ";padding:12px;font-size:15px;margin-top:auto;", finish);
     add(ov, box, done);
     S.ui.wrap.appendChild(ov);
     S.ui.sum = ov; S.ui.done = done;
@@ -547,7 +547,7 @@ que el usuario diga "es mio" no cuenta.
       if (S.gifts[i].at > S.time) continue;
       const a = S.gifts[i].amt; S.gifts.splice(i, 1);
       S.money += a;
-      pushChat("gift", uname(), T("sent a", "mandó un", "mandou um") + " " + S.plat.giftName + " ×" + Math.max(1, Math.round(a / 5)), null, S.plat.accent);
+      pushChat("gift", uname(), T("sent a", L("GOLIVE_MANDO_UN"), L("GOLIVE_MANDOU_UM")) + " " + S.plat.giftName + " ×" + Math.max(1, Math.round(a / 5)), null, S.plat.accent);
       heart(2);
     }
     S.heartT -= dt;
@@ -600,7 +600,7 @@ que el usuario diga "es mio" no cuenta.
     const base = clamp(30 + num(you.followers, 0) * 0.02 + num(you.rank, 0) * 40, 20, 4000) * P.viewerMult;
     S = {
       opts, plat: P, n: clamp(Math.round(num(opts.duration, 5)), 1, 12), hasRapper: !!opts.hasRapper, gun: opts.gun || null,
-      tName: String(tg.name || "the opps"), tShort: String(tg.short || "OPP"), handle: handle.charAt(0) === "@" ? handle : "@" + handle,
+      tName: String(tg.name || L("GOLIVE_THE_OPPS")), tShort: String(tg.short || "OPP"), handle: handle.charAt(0) === "@" ? handle : "@" + handle,
       reduced, prevOverflow: document.body.style.overflow, phase: "live", closed: false,
       time: 0, base, vcur: base * 0.6, viewers: Math.max(1, Math.round(base * 0.6)), peakV: 1, sumV: 0, sumT: 0, hype: 20, hypeMax: 20, boost: 0, noise: 0, noiseT: 0, likes: 0, bar: 0,
       money: 0, rep: 0, heat: 0, rel: 0, rt: 0, flashed: false, slip: false, banned: false, replies: 0, ignores: 0, rivalHeat: 0,

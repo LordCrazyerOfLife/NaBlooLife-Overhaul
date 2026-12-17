@@ -14,46 +14,46 @@
       } catch {}
     },
     o = {
-      0: ["Mediocre", "stat-emoji/face-nothing.png"],
-      1: ["Lustful", "emoji/1f60d.png"],
-      2: ["Fertile", "emoji/1f37c.png"],
-      3: ["Scandalous", "emoji/1f608.png"],
-      4: ["Wasteful", "emoji/1f6ae.png"],
-      5: ["Lazy", "emoji/1f62a.png"],
-      6: ["Academic", "emoji/1f9e0.png"],
-      7: ["Hero", "stat-emoji/face-halo.png"],
-      8: ["Rich", "emoji/1f4b8.png"],
-      9: ["Houdini", "emoji/1f512.png"],
-      10: ["Jailbird", "cemetery/ico-police-car.png"],
-      11: ["Highroller", "emoji/1f3b2.png"],
-      12: ["Addict", "emoji/1f48a.png"],
-      13: ["Globetrotter", "cemetery/ico-earth.png"],
-      14: ["Stupid", "emoji/1f92a.png"],
-      15: ["Deadly", "cemetery/ico-dagger.png"],
-      16: ["Geriatric", "cemetery/ico-infinity.png"],
-      17: ["Wicked", "stat-emoji/face-happy-devil.png"],
-      18: ["Rowdy", "cemetery/ico-ogre.png"],
-      19: ["Cunning", "emoji/1f3ad.png"],
-      20: ["Famous", "emoji/1f4f8.png"],
-      21: ["Teammate", "cemetery/ico-cactus.png"],
-      22: ["Successful", "cemetery/ico-thumbs-up.png"],
-      23: ["Thief", "emoji/1f99d.png"],
-      24: ["Family Guy", "emoji/1f46a.png"],
-      25: ["Mooch", "emoji/1f64f.png"],
-      26: ["Model Bitizen", "emoji/1f44f.png"],
-      27: ["Cat Lady", "emoji/1f431.png"],
-      28: ["Tarzan", "cemetery/ico-tiger.png"],
-      29: ["Gold Digger", "cemetery/ico-pickaxe.png"],
-      30: ["Monopoly", "emoji/1f3e0.png"],
-      31: ["Veteran", "emoji/1f396-fe0f.png"],
-      32: ["Bandit", "cemetery/ico-locomotive.png"],
-      33: ["Movie Buff", "emoji/1f3ac.png"],
-      34: ["Generous", "emoji/1f381.png"],
-      35: ["Influencer", "cemetery/ico-check.png"],
-      36: ["Barbie Girl", "cemetery/ico-blonde.png"],
-      37: ["Big Boss", "emoji/1f4bc.png"],
-      100: ["Loaded", "emoji/1f911.png"],
-      101: ["Unlucky", "cemetery/ico-cloud-thunder.png"],
+      0: [FL_I18N.L("CEMETERY_MEDIOCRE"), "stat-emoji/face-nothing.png"],
+      1: [FL_I18N.L("CEMETERY_LUSTFUL"), "emoji/1f60d.png"],
+      2: [FL_I18N.L("CEMETERY_FERTILE"), "emoji/1f37c.png"],
+      3: [FL_I18N.L("CEMETERY_SCANDALOUS"), "emoji/1f608.png"],
+      4: [FL_I18N.L("CEMETERY_WASTEFUL"), "emoji/1f6ae.png"],
+      5: [FL_I18N.L("CEMETERY_LAZY"), "emoji/1f62a.png"],
+      6: [FL_I18N.L("CEMETERY_ACADEMIC"), "emoji/1f9e0.png"],
+      7: [FL_I18N.L("HEALTH_AND_HERO"), "stat-emoji/face-halo.png"],
+      8: [FL_I18N.L("ERA_ACTIVITIES_RICH"), "emoji/1f4b8.png"],
+      9: [FL_I18N.L("CEMETERY_HOUDINI"), "emoji/1f512.png"],
+      10: [FL_I18N.L("CEMETERY_JAILBIRD"), "cemetery/ico-police-car.png"],
+      11: [FL_I18N.L("CEMETERY_HIGHROLLER"), "emoji/1f3b2.png"],
+      12: [FL_I18N.L("CEMETERY_ADDICT"), "emoji/1f48a.png"],
+      13: [FL_I18N.L("CEMETERY_GLOBETROTTER"), "cemetery/ico-earth.png"],
+      14: [FL_I18N.L("CEMETERY_STUPID"), "emoji/1f92a.png"],
+      15: [FL_I18N.L("CEMETERY_DEADLY"), "cemetery/ico-dagger.png"],
+      16: [FL_I18N.L("CEMETERY_GERIATRIC"), "cemetery/ico-infinity.png"],
+      17: [FL_I18N.L("FAMILY_TREE_WICKED"), "stat-emoji/face-happy-devil.png"],
+      18: [FL_I18N.L("CEMETERY_ROWDY"), "cemetery/ico-ogre.png"],
+      19: [FL_I18N.L("CEMETERY_CUNNING"), "emoji/1f3ad.png"],
+      20: [FL_I18N.L("FAMILY_TREE_FAMOUS"), "emoji/1f4f8.png"],
+      21: [FL_I18N.L("KID_SOCIAL_TEAMMATE"), "cemetery/ico-cactus.png"],
+      22: [FL_I18N.L("CEMETERY_SUCCESSFUL"), "cemetery/ico-thumbs-up.png"],
+      23: [FL_I18N.L("CEMETERY_THIEF"), "emoji/1f99d.png"],
+      24: [L("ACCOUNT_MARKET_FAMILY_GUY"), "emoji/1f46a.png"],
+      25: [FL_I18N.L("CEMETERY_MOOCH"), "emoji/1f64f.png"],
+      26: [L("CEMETERY_MODEL_BITIZEN"), "emoji/1f44f.png"],
+      27: [L("CEMETERY_CAT_LADY"), "emoji/1f431.png"],
+      28: [FL_I18N.L("CEMETERY_TARZAN"), "cemetery/ico-tiger.png"],
+      29: [L("CEMETERY_GOLD_DIGGER"), "cemetery/ico-pickaxe.png"],
+      30: [FL_I18N.L("CEMETERY_MONOPOLY"), "emoji/1f3e0.png"],
+      31: [FL_I18N.L("MY_JOB_VETERAN"), "emoji/1f396-fe0f.png"],
+      32: [FL_I18N.L("22B_NIGHTLIFE_BANDIT"), "cemetery/ico-locomotive.png"],
+      33: [L("CEMETERY_MOVIE_BUFF"), "emoji/1f3ac.png"],
+      34: [FL_I18N.L("RELATIONSHIPS_AND_GENEROUS"), "emoji/1f381.png"],
+      35: [FL_I18N.L("RELATIONSHIPS_AND_INFLUENCER"), "cemetery/ico-check.png"],
+      36: [L("PRISON_EVENTS_BARBIE_GIRL"), "cemetery/ico-blonde.png"],
+      37: [L("CEMETERY_BIG_BOSS"), "emoji/1f4bc.png"],
+      100: [FL_I18N.L("CEMETERY_LOADED"), "emoji/1f911.png"],
+      101: [FL_I18N.L("CEMETERY_UNLUCKY"), "cemetery/ico-cloud-thunder.png"],
     },
     a = (e) => (e.family || []).filter((e) => "child" === e.kind).length,
     i = (e) => (e.lovers || []).length + (e.exes || []).length,
@@ -116,18 +116,18 @@
       o = Math.abs(e),
       a = (e) => e.toFixed(1).replace(/\.0$/, "");
     return o >= 1e12
-      ? `${n}${a(e / 1e12)} Trillion`
+      ? FL_I18N.L("CEMETERY_TRILLION", { N: n, A: a(e / 1e12) })
       : o >= 1e9
-        ? `${n}${a(e / 1e9)} Billion`
+        ? FL_I18N.L("CEMETERY_BILLION", { N: n, A: a(e / 1e9) })
         : o >= 1e6
-          ? `${n}${a(e / 1e6)} Million`
+          ? FL_I18N.L("CEMETERY_MILLION", { N: n, A: a(e / 1e6) })
           : `${n}${Math.round(e).toLocaleString("en-US")}`;
   };
   function d(e, t, n, o) {
     const a =
         "f" === e.gender
-          ? { he: "she", his: "her", He: "She", His: "Her" }
-          : { he: "he", his: "his", He: "He", His: "His" },
+          ? { he: "she", his: "her", He: FL_I18N.L("LIFE_EVENTS_SHE"), His: FL_I18N.L("WAR_AND_HER") }
+          : { he: "he", his: "his", He: "He", His: FL_I18N.L("WAR_AND_HIS") },
       i = e.age,
       r = [],
       c = [];
@@ -136,7 +136,7 @@
       .forEach((e) => r.push(`${a.his} ${String(e.role || "parent").toLowerCase()}`));
     const l = (e, t) =>
         (e.rel ?? 60) < 30
-          ? c.push(`${a.His} ${t}, ${e.first}, couldn't be bothered to attend ${a.his} funeral.`)
+          ? c.push(L("CEMETERY_COULDN_T_BE_BOTHERED_TO", { HIS: a.His, T: t, FIRST: e.first, HIS_2: a.his }))
           : r.push(`${a.his} ${t}, ${e.first}`),
       d = e.spouse && !e.spouse.dead ? e.spouse : null;
     d && l(d, "f" === d.g ? "wife" : "husband");
@@ -159,21 +159,21 @@
         m.length < 2
           ? m[0]
           : 2 === m.length
-            ? `${m[0]} and ${m[1]}`
-            : `${m.slice(0, -1).join(", ")}, and ${m[m.length - 1]}`,
-      u = `${"surrender" === o ? `Tragically, ${t} surrendered at the age of ${i}.` : `${t} passed away at ${i < 40 ? "the young age" : "the age"} of ${i}.`} ${m.length ? `${a.His} services were attended by ${g}.` : `Nobody attended ${a.his} services.`}${c.length ? " " + c.join(" ") : ""}`,
+            ? FL_I18N.L("CEMETERY_AND", { M: m[0], M_2: m[1] })
+            : FL_I18N.L("CEMETERY_AND_2", { JOIN: m.slice(0, -1).join(", "), M: m[m.length - 1] }),
+      u = `${"surrender" === o ? L("CEMETERY_TRAGICALLY_SURRENDERED_AT_THE_AGE", { T: t, I: i }) : L("CEMETERY_PASSED_AWAY_AT_OF", { T: t, VALUE: i < 40 ? L("CEMETERY_THE_YOUNG_AGE") : L("CEMETERY_THE_AGE"), I: i })} ${m.length ? L("CEMETERY_SERVICES_WERE_ATTENDED_BY", { HIS: a.His, G: g }) : L("CEMETERY_NOBODY_ATTENDED_SERVICES", { HIS: a.his })}${c.length ? " " + c.join(" ") : ""}`,
       h = e.job,
       f = e.retired;
     return [
       u,
-      `${h ? `${n} worked as ${/^[aeiou]/i.test(h.t) ? "an" : "a"} ${h.t}${h.emp ? ` at ${h.emp}` : ""}.` : f ? `${n} retired from ${f.emp || "work"}.` : i >= 22 ? `${n} managed to avoid getting a job ${a.his} whole life.` : ""} ${s(e) ? `${n} was famous, and fans left flowers at ${a.his} grave for weeks.` : pickR([`Friends recall ${a.his} infectious laugh.`, `Friends recall ${a.his} family's pride when ${a.he} graduated.`, `${n} will be remembered for ${a.his} kindness.`, `Friends recall ${a.his} terrible jokes.`, `${n} never missed a chance to tell a story.`, `Friends say ${a.he} could light up any room.`])}`.trim(),
+      `${h ? L("CEMETERY_WORKED_AS", { N: n, VALUE: /^[aeiou]/i.test(h.t) ? "an" : "a", T: h.t, VALUE_2: h.emp ? ` at ${h.emp}` : "" }) : f ? L("CEMETERY_RETIRED_FROM", { N: n, EMP: f.emp || "work" }) : i >= 22 ? L("CEMETERY_MANAGED_TO_AVOID_GETTING_A", { N: n, HIS: a.his }) : ""} ${s(e) ? L("CEMETERY_WAS_FAMOUS_AND_FANS_LEFT", { N: n, HIS: a.his }) : pickR([L("CEMETERY_FRIENDS_RECALL_INFECTIOUS_LAUGH", { HIS: a.his }), L("CEMETERY_FRIENDS_RECALL_FAMILY_S_PRIDE", { HIS: a.his, HE: a.he }), L("CEMETERY_WILL_BE_REMEMBERED_FOR_KINDNESS", { N: n, HIS: a.his }), L("CEMETERY_FRIENDS_RECALL_TERRIBLE_JOKES", { HIS: a.his }), L("CEMETERY_NEVER_MISSED_A_CHANCE_TO", { N: n }), L("CEMETERY_FRIENDS_SAY_COULD_LIGHT_UP", { HE: a.he })])}`.trim(),
     ];
   }
   function p(e, t, n = r(e), o) {
-    const [s, p] = COUNTRIES[e.country] || ["Unknown", ""],
+    const [s, p] = COUNTRIES[e.country] || [FL_I18N.L("JOBS_AND_UNKNOWN"), ""],
       m = e.city || p,
       g = e.stats || {},
-      u = e.age < 6 ? "None" : e.age < 18 ? "Primary School" : g.Smarts >= 70 ? "University" : "High School";
+      u = e.age < 6 ? FL_I18N.L("JOBS_NONE") : e.age < 18 ? L("DEATH_AND_PRIMARY_SCHOOL") : g.Smarts >= 70 ? FL_I18N.L("JOBS_UNIVERSITY") : L("JOBS_HIGH_SCHOOL");
     return {
       first: e.first,
       last: t,
@@ -195,7 +195,9 @@
     };
   }
   const m = (e) =>
-      `<h2>${`${e.first} ${e.last}`.toUpperCase()}</h2><h3>AGED ${e.age} ${1 === e.age ? "YEAR" : "YEARS"}</h3>\n    <ul><li><b>Net Worth:</b> ${e.netText}</li><li><b>Residence:</b> ${e.city}</li><li><b>Education:</b> ${e.edu}</li>${e.prison ? `<li><b>Years in Prison:</b> ${e.prison}</li>` : ""}</ul>\n    ${(e.text || []).map((e) => `<p>${e}</p>`).join("")}`,
+      `<h2>${`${e.first} ${e.last}`.toUpperCase()}</h2><h3>${FL_I18N.L("DEATH_AND_AGED", { AGE: e.age, VALUE: 1 === e.age ? FL_I18N.L("DEATH_AND_YEAR") : FL_I18N.L("DEATH_AND_YEARS") })}</h3>
+    <ul><li><b>${FL_I18N.L("HOUSING_CARS_NET_WORTH")}</b> ${e.netText}</li><li><b>${FL_I18N.L("DEATH_AND_RESIDENCE")}</b> ${e.city}</li><li><b>${FL_I18N.L("HOUSING_CARS_EDUCATION")}</b> ${e.edu}</li>${e.prison ? `<li><b>${FL_I18N.L("CEMETERY_YEARS_IN_PRISON")}</b> ${e.prison}</li>` : ""}</ul>
+    ${(e.text || []).map((e) => `<p>${e}</p>`).join("")}`,
     g = [1, 3, 5, 10, 15],
     u = () => (state.lifeId ? `tm:${state.lifeId}` : null),
     h = () => {
@@ -277,7 +279,7 @@
           i && (i.innerHTML = m(a)),
             deathWrap.insertAdjacentHTML(
               "beforeend",
-              '<a class="tm-undo" id="tmUndo">Undo death with the Time Machine!</a>',
+              `<a class="tm-undo" id="tmUndo">${FL_I18N.L("CEMETERY_UNDO_DEATH_WITH_THE_TIME")}</a>`,
             ),
             (document.getElementById("tmUndo").onclick = () => {
               play("choice"),
@@ -288,7 +290,10 @@
                     const r = document.createElement("div");
                     (r.className = "tm-wrap"),
                       (r.id = "tmWrap"),
-                      (r.innerHTML = `<div class="tm-x tm-back" id="tmX"><svg viewBox="0 0 16 16"><path d="M10.5 2.5L5 8l5.5 5.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>\n      <div class="tm-panel"><h3><img src="ui/tm-tornado.png" alt=""><span>Time Machine</span></h3><p>Undo death by traveling back in time!</p>\n        ${a.map((e) => `<div class="tm-row" data-n="${e}"><i class="tm-box"></i><span><b>${e} year${e > 1 ? "s" : ""} ago</b> (Age ${state.age - e})</span></div>`).join("") || '<p class="tm-none">There are no saved moments to travel back to yet. Age up at least once to give the Time Machine somewhere to go.</p>'}</div>\n      <button class="tm-go${a.length ? "" : " off"}" id="tmGo"><img src="ui/tm-infinity.png" alt=""><span>Do it!</span></button>`),
+                      (r.innerHTML = `<div class="tm-x tm-back" id="tmX"><svg viewBox="0 0 16 16"><path d="M10.5 2.5L5 8l5.5 5.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="tm-panel"><h3><img src="ui/tm-tornado.png" alt=""><span>${FL_I18N.L("TIMBER_METALS_TIME_MACHINE")}</span></h3><p>${FL_I18N.L("CEMETERY_UNDO_DEATH_BY_TRAVELING_BACK")}</p>
+        ${a.map((e) => `<div class="tm-row" data-n="${e}"><i class="tm-box"></i><span><b>${FL_I18N.L("CEMETERY_YEAR_AGO", { E: e, VALUE: e > 1 ? "s" : "" })}</b> (Age ${state.age - e})</span></div>`).join("") || `<p class="tm-none">${FL_I18N.L("CEMETERY_THERE_ARE_NO_SAVED_MOMENTS")}</p>`}</div>
+      <button class="tm-go${a.length ? "" : " off"}" id="tmGo"><img src="ui/tm-infinity.png" alt=""><span>${FL_I18N.L("ROYALTY_AND_DO_IT")}</span></button>`),
                       document.querySelector(".phone").append(r);
                     const s = () =>
                       r
@@ -337,13 +342,13 @@
     return s;
   };
   const $ = [
-      ["date", "Date Played"],
-      ["legacy", "Legacy"],
-      ["net", "Net Worth"],
-      ["ribbon", "Ribbon"],
-      ["age", "Age"],
-      ["kids", "Children"],
-      ["lovers", "Lovers"],
+      ["date", L("CEMETERY_DATE_PLAYED")],
+      ["legacy", FL_I18N.L("CHURCH_LEGACY")],
+      ["net", L("RELATIONSHIPS_AND_NET_WORTH_2")],
+      ["ribbon", FL_I18N.L("CEMETERY_RIBBON")],
+      ["age", FL_I18N.L("GAME_HTML_AGE")],
+      ["kids", FL_I18N.L("RELATIONSHIPS_AND_CHILDREN")],
+      ["lovers", FL_I18N.L("MENUS_AND_LOVERS")],
     ],
     x = (e, t) => (e ? `${e} ${t}${1 === e ? "" : "s"}` : `No ${t}s`);
   function w(e = "date", a) {
@@ -352,7 +357,7 @@
         o = livesIndex()
           .filter((t) => t.dead && !e.has(t.id))
           .map((e) => {
-            const [t, n] = COUNTRIES[e.country] || ["Unknown", ""];
+            const [t, n] = COUNTRIES[e.country] || [FL_I18N.L("JOBS_AND_UNKNOWN"), ""];
             return {
               id: e.id,
               first: e.first,
@@ -366,12 +371,12 @@
               v: 1,
               city: `${n}, ${t}`,
               country: e.country,
-              edu: e.age < 18 ? "Primary School" : "High School",
+              edu: e.age < 18 ? L("DEATH_AND_PRIMARY_SCHOOL") : L("JOBS_HIGH_SCHOOL"),
               ribbon: e.age < 30 ? 101 : 0,
               kids: 0,
               lovers: 0,
               legacy: 1,
-              text: [`${e.first} ${e.last} passed away at the age of ${e.age}.`],
+              text: [L("CEMETERY_PASSED_AWAY_AT_THE_AGE", { FIRST: e.first, LAST: e.last, AGE: e.age })],
             };
           });
       o.length && n([...t(), ...o]);
@@ -393,7 +398,7 @@
         }),
       sProfile.replaceChildren(),
       screen.classList.add("blk"),
-      (sTitle.textContent = "CEMETERY"),
+      (sTitle.textContent = FL_I18N.L("CEMETERY_CEMETERY")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => {
@@ -413,15 +418,15 @@
     i.sort(s);
     const c = ([t, n]) => `<a data-cs="${t}"${t === e ? ' class="on"' : ""}>${n}</a>`;
     (sList.innerHTML =
-      `<div class="cm-sort"><span>Sort by:</span><div><div class="r">${$.slice(0, 3).map(c).join("")}</div><div class="r">${$.slice(3).map(c).join("")}</div></div></div>` +
+      `<div class="cm-sort"><span>${FL_I18N.L("MENUS_AND_SORT_BY")}</span><div><div class="r">${$.slice(0, 3).map(c).join("")}</div><div class="r">${$.slice(3).map(c).join("")}</div></div></div>` +
       (i.length
         ? i
             .map(
               (t, n) =>
-                `<div class="row cm-row" data-gr="${n}"><img src="${r(t)[1]}" alt=""><div class="t"><b>${"date" === e ? "" : `${n + 1}. `}${t.first} ${t.last}${"date" === e ? ` <em>(${((e) => new Date(e.diedAt).toLocaleDateString("en-US", { month: "long", day: "numeric" }))(t)})</em>` : ""}</b><span>${((t) => ({ date: r(t)[0], legacy: `Generation ${t.legacy}`, net: t.netText, ribbon: r(t)[0], age: `Age ${t.age}`, kids: x(t.kids, "Child").replace("Childs", "Children"), lovers: x(t.lovers, "Lover") })[e])(t)}</span></div><img class="cm-stone" src="cemetery/tableTombstone.png" alt=""></div>`,
+                `<div class="row cm-row" data-gr="${n}"><img src="${r(t)[1]}" alt=""><div class="t"><b>${"date" === e ? "" : `${n + 1}. `}${t.first} ${t.last}${"date" === e ? ` <em>(${((e) => new Date(e.diedAt).toLocaleDateString("en-US", { month: "long", day: "numeric" }))(t)})</em>` : ""}</b><span>${((t) => ({ date: r(t)[0], legacy: FL_I18N.L("CEMETERY_GENERATION", { LEGACY: t.legacy }), net: t.netText, ribbon: r(t)[0], age: FL_I18N.L("MENUS_AND_AGE", { AGE: t.age }), kids: x(t.kids, FL_I18N.L("AVATAR_AND_CHILD")).replace("Childs", "Children"), lovers: x(t.lovers, FL_I18N.L("RELATIONSHIPS_AND_LOVER")) })[e])(t)}</span></div><img class="cm-stone" src="cemetery/tableTombstone.png" alt=""></div>`,
             )
             .join("")
-        : '<div class="lb-empty">Nobody is buried here yet.</div>')),
+        : `<div class="lb-empty">${FL_I18N.L("CEMETERY_NOBODY_IS_BURIED_HERE_YET")}</div>`)),
       sList.querySelectorAll("[data-cs]").forEach(
         (t) =>
           (t.onclick = () => {
@@ -449,14 +454,15 @@
                       document.getElementById("cemJournal")?.remove();
                       const t = document.createElement("div");
                       (t.id = "cemJournal"),
-                        (t.innerHTML = `<div class="cj-page"><img class="cj-x" src="cemetery/obituaryJournalDismissButton.png" alt="Close">\n      <div class="cj-head"><small>The Journal of</small><b>${e.first} ${e.last}</b></div><div class="cj-log">Loading...</div></div>`),
+                        (t.innerHTML = `<div class="cj-page"><img class="cj-x" src="cemetery/obituaryJournalDismissButton.png" alt="Close">
+      <div class="cj-head"><small>${FL_I18N.L("CEMETERY_THE_JOURNAL_OF")}</small><b>${e.first} ${e.last}</b></div><div class="cj-log">Loading...</div></div>`),
                         document.querySelector(".phone").append(t),
                         (t.querySelector(".cj-x").onclick = () => {
                           play("dismiss"), t.remove();
                         });
                       const n = t.querySelector(".cj-log"),
                         o = (e) => {
-                          (n.innerHTML = e || '<p class="cj-none">The pages of this journal are blank.</p>'),
+                          (n.innerHTML = e || `<p class="cj-none">${FL_I18N.L("CEMETERY_THE_PAGES_OF_THIS_JOURNAL")}</p>`),
                             n.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
                         };
                       dbDo("readonly", (t) => t.get(`cem:${e.id}`))
@@ -469,7 +475,7 @@
                     })(e);
                 }),
                 (r.querySelector(".cg-doze").onclick = () =>
-                  iosConfirm("Confirm", "Are you sure you want to bulldoze this grave?", () => {
+                  iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("CEMETERY_ARE_YOU_SURE_YOU_WANT"), () => {
                     new Audio("sounds/a16_sndBulldoze.wav").play().catch(() => {}),
                       r.querySelector(".grave").classList.add("doze"),
                       (r.querySelector(".cg-doze").style.visibility = "hidden"),

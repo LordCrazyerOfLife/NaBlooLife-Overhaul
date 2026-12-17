@@ -53,7 +53,7 @@ function suitAssault(text) {
   if (match && !/^(I|He|She|They|It|The|A|An)$/.test(match[2])) {
     addSuit({
       name: match[2],
-      who: match[1] ? capFirst(match[1]) : "Assailant",
+      who: match[1] ? capFirst(match[1]) : FL_I18N.L("LIFE_AND_ASSAILANT"),
       reason: "assault",
       strength: /\b(caught me|after I|when I)\b/.test(text) ? 0.25 : 0.45,
       scale: localPrice(rint(10, 60) * 1000),
@@ -62,16 +62,16 @@ function suitAssault(text) {
 }
 const hitTitle = (text) =>
   /\bbit\b|bites/i.test(text)
-    ? "Chomp"
+    ? FL_I18N.L("LIFE_AND_CHOMP")
     : /burn|fryer|fire/i.test(text)
-      ? "Hot hot hot"
+      ? L("LIFE_AND_HOT_HOT_HOT")
       : /crash|forklift|rear-ended/i.test(text)
-        ? "Crash"
+        ? FL_I18N.L("CRIME_AND_CRASH")
         : /push|shove|slam|trampl/i.test(text)
-          ? any(["Shoved", "Watch it!", "Ouch!"])
-          : any(["Ouch!", "That hurt", "Owie"]);
+          ? any([FL_I18N.L("SCHOOL_EVENTS_SHOVED"), L("LIFE_AND_WATCH_IT"), L("22B_NIGHTLIFE_OUCH")])
+          : any([L("22B_NIGHTLIFE_OUCH"), L("LIFE_AND_THAT_HURT"), FL_I18N.L("LIFE_AND_OWIE")]);
 const dmgBar = (dmg) =>
-  `<div class="ev-bars nb"><b>Damage</b><i><u style="width:${dmg}%;background:#b3261e"></u></i></div>`;
+  `<div class="ev-bars nb"><b>${FL_I18N.L("ERA_ACTIVITIES_DAMAGE")}</b><i><u style="width:${dmg}%;background:#b3261e"></u></i></div>`;
 function showHit(hit, img) {
   if (!state.dead) {
     notice(hitTitle(hit.text), hit.text, img || null, false, dmgBar(hit.dmg));
@@ -145,7 +145,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     state.mod.color = state.dyeRevert;
     state.dyeAge = null;
     state.dyeRevert = null;
-    say("My hair dye washed out.");
+    say(L("LIFE_AND_MY_HAIR_DYE_WASHED_OUT"));
     renderAvatar();
   }
 });
@@ -163,11 +163,11 @@ const frCard = (friend) => ({
     age: friendAge(friend),
   },
   table: [
-    ["Name", `${friend.first} ${friend.last}`],
-    ["Relationship", friend.best ? "Best Friend" : "Friend"],
-    ["Age", friendAge(friend)],
+    [FL_I18N.L("WAR_AND_NAME"), `${friend.first} ${friend.last}`],
+    [FL_I18N.L("WAR_AND_RELATIONSHIP"), friend.best ? L("RELATIONSHIPS_AND_BEST_FRIEND") : FL_I18N.L("KID_EVENTS_FRIEND")],
+    [FL_I18N.L("GAME_HTML_AGE"), friendAge(friend)],
   ],
-  bars: [["Relationship", friend.rel ?? 50]],
+  bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), friend.rel ?? 50]],
 });
 const frRel = (friend, amount) => {
   friend.rel = clamp((friend.rel ?? 50) + amount);
@@ -190,13 +190,13 @@ const frPr = (friend) =>
         him: "her",
         he: "she",
         his: "her",
-        He: "She",
+        He: FL_I18N.L("LIFE_EVENTS_SHE"),
       };
 const FEV = (min, max, file, title, okText, action) =>
   EVENTS.push({
     min: min,
     max: max,
-    kind: "Friend",
+    kind: FL_I18N.L("KID_EVENTS_FRIEND"),
     src: "friend",
     t: title,
     ok: okText,
@@ -212,18 +212,18 @@ function unfriendCard(friend) {
   }
   const pronouns = frPr(friend);
   openEvent({
-    kind: "Friend",
+    kind: FL_I18N.L("KID_EVENTS_FRIEND"),
     make: () => ({
       ...frCard(friend),
       table: null,
       bars: null,
       icon: "1f62c",
-      title: "Unfriended",
+      title: FL_I18N.L("RELATIONSHIPS_AND_UNFRIENDED"),
       feedback: true,
-      desc: `Your friend, ${friend.first}, has unfriended you.<br><br>What will you do?`,
+      desc: `${FL_I18N.L("LIFE_AND_YOUR_FRIEND_HAS_UNFRIENDED_YOU", { FIRST: friend.first })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          `Insult ${pronouns.him} one last time`,
+          L("LIFE_AND_INSULT_ONE_LAST_TIME", { HIM: pronouns.him }),
           () => {
             frEnd(friend);
             fx(
@@ -232,11 +232,11 @@ function unfriendCard(friend) {
               },
               "",
             );
-            return `I insulted ${friend.first} one last time after ${pronouns.he} unfriended me.`;
+            return L("LIFE_AND_I_INSULTED_ONE_LAST_TIME", { FIRST: friend.first, HE: pronouns.he });
           },
         ],
         [
-          `Let ${pronouns.him} go`,
+          L("LIFE_AND_LET_GO", { HIM: pronouns.him }),
           () => {
             frEnd(friend);
             fx(
@@ -245,16 +245,16 @@ function unfriendCard(friend) {
               },
               "",
             );
-            return `${friend.first} unfriended me, and I let ${pronouns.him} go.`;
+            return L("LIFE_AND_UNFRIENDED_ME_AND_I_LET", { FIRST: friend.first, HIM: pronouns.him });
           },
         ],
         [
-          "Try to salvage our friendship",
+          L("LIFE_AND_TRY_TO_SALVAGE_OUR_FRIENDSHIP"),
           () => {
             if (chance(0.25 + (friend.rel ?? 0) / 200)) {
               friend.rel = rint(25, 40);
               friend.lowYears = 0;
-              return `I salvaged my friendship with ${friend.first}.`;
+              return L("LIFE_AND_I_SALVAGED_MY_FRIENDSHIP_WITH", { FIRST: friend.first });
             }
             frEnd(friend);
             fx(
@@ -263,7 +263,7 @@ function unfriendCard(friend) {
               },
               "",
             );
-            return `I tried to salvage my friendship with ${friend.first}, but ${pronouns.he} wanted nothing to do with me.`;
+            return L("LIFE_AND_I_TRIED_TO_SALVAGE_MY", { FIRST: friend.first, HE: pronouns.he });
           },
         ],
       ],
@@ -276,10 +276,10 @@ function unfriendCard(friend) {
 /** Vacation menu: pick a country or a cruise. */
 function openVacation() {
   if (state.age < 18) {
-    return notice("Too Young", "You must be at least 18 to go on vacation.", null, true);
+    return notice(L("JOBS_AND_TOO_YOUNG"), L("LIFE_AND_YOU_MUST_BE_AT_LEAST"), null, true);
   }
   if (state.vacationAt === state.age) {
-    return notice("Vacation", "You already went on vacation this year.", null, true);
+    return notice(FL_I18N.L("TIMBER_METALS_VACATION"), L("LIFE_AND_YOU_ALREADY_WENT_ON_VACATION"), null, true);
   }
   const countries = Object.keys(COUNTRIES)
     .filter((country) => country !== state.country)
@@ -296,22 +296,22 @@ function openVacation() {
     cost: localPrice(rint(25, 80) * 100),
   };
   jCard({
-    tag: "Vacation",
+    tag: FL_I18N.L("TIMBER_METALS_VACATION"),
     iconSrc: LEV + "vacation.png",
-    title: "Vacation",
-    lead: "Where would you like to go?",
+    title: FL_I18N.L("TIMBER_METALS_VACATION"),
+    lead: L("LIFE_AND_WHERE_WOULD_YOU_LIKE_TO"),
     close: true,
     choices: [
       ...countries.map((going) => [`${going.name} (${usd(going.cost)})`, () => takeTrip(going)]),
-      [`Take a cruise (${usd(trip.cost)})`, () => takeTrip(trip)],
+      [L("LIFE_AND_TAKE_A_CRUISE", { USD: usd(trip.cost) }), () => takeTrip(trip)],
     ],
   });
 }
 function takeTrip(trip) {
   if (state.money < trip.cost) {
     return notice(
-      "Not enough",
-      `You need another ${usd(trip.cost - state.money)} for that trip.`,
+      L("JOBS_AND_NOT_ENOUGH"),
+      L("LIFE_AND_YOU_NEED_ANOTHER_FOR_THAT", { USD: usd(trip.cost - state.money) }),
       null,
       true,
     );
@@ -322,7 +322,7 @@ function takeTrip(trip) {
   state.stats.Happiness = clamp(state.stats.Happiness + rint(6, 14));
   state.stats.Health = clamp(state.stats.Health + rint(0, 3));
   renderStats();
-  say(trip.cruise ? "I went on a cruise." : `I went on vacation to ${trip.name}.`);
+  say(trip.cruise ? L("LIFE_AND_I_WENT_ON_A_CRUISE") : L("LIFE_AND_I_WENT_ON_VACATION_TO", { NAME: trip.name }));
   const kinds = trip.cruise
     ? ["contest", "scavenger", "transport", "disconnected"]
     : ["accent", "disconnected"];
@@ -330,8 +330,8 @@ function takeTrip(trip) {
   const fresh = kinds.filter((kind) => !seen[kind] || state.age - seen[kind] >= 8);
   if (!fresh.length || !chance(0.65)) {
     return notice(
-      trip.cruise ? "Bon voyage" : "Wish you were here",
-      trip.cruise ? "You had a relaxing time on your cruise." : `You had a great time in ${trip.name}.`,
+      trip.cruise ? L("LIFE_AND_BON_VOYAGE") : L("LIFE_AND_WISH_YOU_WERE_HERE"),
+      trip.cruise ? L("LIFE_AND_YOU_HAD_A_RELAXING_TIME") : L("LIFE_AND_YOU_HAD_A_GREAT_TIME", { NAME: trip.name }),
       null,
       true,
     );
@@ -343,10 +343,10 @@ function takeTrip(trip) {
 function tripMoment(kind, trip) {
   const card = (icon, title, text, choices) =>
     jCard({
-      tag: "Vacation",
+      tag: FL_I18N.L("TIMBER_METALS_VACATION"),
       iconSrc: LEV + icon,
       title: title,
-      lead: `${text}<br><br>What will you do?`,
+      lead: `${text}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       surprise: true,
       choices: choices,
     });
@@ -356,46 +356,46 @@ function tripMoment(kind, trip) {
     renderStats();
     notice(label, result, null, true);
   };
-  const place = trip.cruise ? "the cruise ship" : trip.name;
+  const place = trip.cruise ? L("LIFE_AND_THE_CRUISE_SHIP") : trip.name;
   if (kind === "accent") {
-    return card("accent.png", "What Accent?", `A local in ${trip.name} keeps making fun of your accent.`, [
+    return card("accent.png", L("LIFE_AND_WHAT_ACCENT"), L("LIFE_AND_A_LOCAL_IN_KEEPS_MAKING", { NAME: trip.name }), [
       [
-        "Mock their accent back",
+        L("LIFE_AND_MOCK_THEIR_ACCENT_BACK"),
         () =>
           chance(0.5)
             ? choose(
                 "Touché",
-                "They laughed and bought you a drink.",
-                `I mocked a local's accent back in ${trip.name}, and we became friends.`,
+                L("LIFE_AND_THEY_LAUGHED_AND_BOUGHT_YOU"),
+                L("LIFE_AND_I_MOCKED_A_LOCAL_S", { NAME: trip.name }),
                 {
                   Happiness: 3,
                 },
               )
             : choose(
-                "Bad move",
-                "They got really offended.",
-                `I mocked a local's accent in ${trip.name}, and it didn't go well.`,
+                L("LIFE_AND_BAD_MOVE"),
+                L("LIFE_AND_THEY_GOT_REALLY_OFFENDED"),
+                L("LIFE_AND_I_MOCKED_A_LOCAL_S_2", { NAME: trip.name }),
                 {
                   Happiness: -3,
                 },
               ),
       ],
       [
-        "Ignore it",
+        L("MILEV_GENERAL_IGNORE_IT"),
         () =>
           choose(
-            "Moving on",
-            "You ignored them and kept enjoying your trip.",
-            `I ignored someone making fun of my accent in ${trip.name}.`,
+            L("LIFE_AND_MOVING_ON"),
+            L("LIFE_AND_YOU_IGNORED_THEM_AND_KEPT"),
+            L("LIFE_AND_I_IGNORED_SOMEONE_MAKING_FUN", { NAME: trip.name }),
           ),
       ],
       [
-        "Insult them",
+        L("SOCIAL_ACCOUNTS_INSULT_THEM"),
         () =>
           choose(
-            "Heated",
-            "It turned into a shouting match in the street.",
-            `I got into a shouting match with a local in ${trip.name}.`,
+            FL_I18N.L("22B_NIGHTLIFE_HEATED"),
+            L("LIFE_AND_IT_TURNED_INTO_A_SHOUTING"),
+            L("LIFE_AND_I_GOT_INTO_A_SHOUTING", { NAME: trip.name }),
             {
               Happiness: -2,
             },
@@ -406,37 +406,37 @@ function tripMoment(kind, trip) {
   if (kind === "disconnected") {
     return card(
       "disconnected.png",
-      "Disconnected",
-      `Your room on ${place} has no TV and no cell reception.`,
+      FL_I18N.L("LIFE_AND_DISCONNECTED"),
+      L("LIFE_AND_YOUR_ROOM_ON_HAS_NO", { PLACE: place }),
       [
         [
-          "Read a book",
+          L("CRIME_AND_READ_A_BOOK"),
           () =>
             choose(
-              "Bookworm",
-              "You finally finished that book you brought.",
-              "I read a book on vacation since there was no TV.",
+              FL_I18N.L("LIFE_AND_BOOKWORM"),
+              L("LIFE_AND_YOU_FINALLY_FINISHED_THAT_BOOK"),
+              L("LIFE_AND_I_READ_A_BOOK_ON"),
               {
                 Smarts: 2,
               },
             ),
         ],
         [
-          "Complain to the front desk",
+          L("LIFE_AND_COMPLAIN_TO_THE_FRONT_DESK"),
           () => {
             if (chance(0.4)) {
               const cash = localPrice(rint(1, 5) * 100);
               state.money += cash;
               return choose(
-                "Refund",
-                `They refunded you ${usd(cash)}.`,
-                `I complained about my room on vacation and got ${usd(cash)} back.`,
+                FL_I18N.L("LIFE_AND_REFUND"),
+                L("LIFE_AND_THEY_REFUNDED_YOU", { USD: usd(cash) }),
+                L("LIFE_AND_I_COMPLAINED_ABOUT_MY_ROOM", { USD: usd(cash) }),
               );
             }
             choose(
-              "No luck",
-              "The front desk shrugged.",
-              "I complained about my room on vacation, but nothing happened.",
+              L("RELATIONSHIPS_AND_NO_LUCK"),
+              L("LIFE_AND_THE_FRONT_DESK_SHRUGGED"),
+              L("LIFE_AND_I_COMPLAINED_ABOUT_MY_ROOM_2"),
               {
                 Happiness: -1,
               },
@@ -444,12 +444,12 @@ function tripMoment(kind, trip) {
           },
         ],
         [
-          "Go explore instead",
+          L("LIFE_AND_GO_EXPLORE_INSTEAD"),
           () =>
             choose(
-              "Adventure",
-              "You spent the day exploring and loved it.",
-              "I went exploring on vacation instead of sitting in my room.",
+              FL_I18N.L("LIFE_AND_ADVENTURE"),
+              L("LIFE_AND_YOU_SPENT_THE_DAY_EXPLORING"),
+              L("LIFE_AND_I_WENT_EXPLORING_ON_VACATION"),
               {
                 Happiness: 4,
               },
@@ -459,87 +459,87 @@ function tripMoment(kind, trip) {
     );
   }
   if (kind === "contest") {
-    return card("contest.png", "Contest Time", "The cruise is holding contests on the deck today.", [
+    return card("contest.png", L("LIFE_AND_CONTEST_TIME"), L("LIFE_AND_THE_CRUISE_IS_HOLDING_CONTESTS"), [
       [
-        "Limbo",
+        FL_I18N.L("LIFE_AND_LIMBO"),
         () =>
           chance(0.3 + state.stats.Health / 300)
             ? choose(
-                "Limbo champion",
-                "You won the limbo contest!",
-                "I won the limbo contest on my cruise.",
+                L("LIFE_AND_LIMBO_CHAMPION"),
+                L("LIFE_AND_YOU_WON_THE_LIMBO_CONTEST"),
+                L("LIFE_AND_I_WON_THE_LIMBO_CONTEST"),
                 {
                   Happiness: 6,
                 },
               )
-            : choose("Ouch", "You fell flat on your back.", "I lost the limbo contest on my cruise.", {
+            : choose(FL_I18N.L("RELATIONSHIPS_AND_OUCH"), L("LIFE_AND_YOU_FELL_FLAT_ON_YOUR"), L("LIFE_AND_I_LOST_THE_LIMBO_CONTEST"), {
                 Happiness: -1,
               }),
       ],
       [
-        "Singing",
+        FL_I18N.L("LIFE_AND_SINGING"),
         () =>
           chance(0.35)
-            ? choose("Star", "You won the singing contest!", "I won the singing contest on my cruise.", {
+            ? choose(FL_I18N.L("LIFE_AND_STAR"), L("LIFE_AND_YOU_WON_THE_SINGING_CONTEST"), L("LIFE_AND_I_WON_THE_SINGING_CONTEST"), {
                 Happiness: 6,
               })
-            : choose("Off key", "The crowd was not impressed.", "I lost the singing contest on my cruise."),
+            : choose(L("LIFE_AND_OFF_KEY"), L("LIFE_AND_THE_CROWD_WAS_NOT_IMPRESSED"), L("LIFE_AND_I_LOST_THE_SINGING_CONTEST")),
       ],
       [
-        "Trivia",
+        FL_I18N.L("LIFE_AND_TRIVIA"),
         () =>
           chance(0.2 + state.stats.Smarts / 200)
-            ? choose("Genius", "You won the trivia contest!", "I won the trivia contest on my cruise.", {
+            ? choose(FL_I18N.L("LIFE_AND_GENIUS"), L("LIFE_AND_YOU_WON_THE_TRIVIA_CONTEST"), L("LIFE_AND_I_WON_THE_TRIVIA_CONTEST"), {
                 Happiness: 6,
               })
-            : choose("So close", "You came in second.", "I lost the trivia contest on my cruise."),
+            : choose(L("LIFE_AND_SO_CLOSE"), L("LIFE_AND_YOU_CAME_IN_SECOND"), L("LIFE_AND_I_LOST_THE_TRIVIA_CONTEST")),
       ],
       [
-        "None of them",
-        () => choose("Spectator", "You watched from a deck chair.", "I skipped the contests on my cruise."),
+        L("LIFE_AND_NONE_OF_THEM"),
+        () => choose(FL_I18N.L("LIFE_AND_SPECTATOR"), L("LIFE_AND_YOU_WATCHED_FROM_A_DECK"), L("LIFE_AND_I_SKIPPED_THE_CONTESTS_ON")),
       ],
     ]);
   }
   if (kind === "scavenger") {
     const duck = any([
-      "a rubber duck",
-      "a captain's hat",
+      L("LIFE_AND_A_RUBBER_DUCK"),
+      L("LIFE_AND_A_CAPTAIN_S_HAT"),
       "a seashell",
-      "a souvenir keychain",
-      "a flamingo float",
+      L("LIFE_AND_A_SOUVENIR_KEYCHAIN"),
+      L("LIFE_AND_A_FLAMINGO_FLOAT"),
     ]);
     return card(
       "scavenger.png",
-      "Scavenger Hunt",
-      `The cruise scavenger hunt says you need to find ${duck}.`,
+      L("LIFE_AND_SCAVENGER_HUNT"),
+      L("LIFE_AND_THE_CRUISE_SCAVENGER_HUNT_SAYS", { DUCK: duck }),
       [
         [
-          "Ask other passengers",
+          L("LIFE_AND_ASK_OTHER_PASSENGERS"),
           () =>
             chance(0.5)
               ? choose(
-                  "Found it",
-                  `Another passenger gave you ${duck}. You won the scavenger hunt!`,
-                  "I won the scavenger hunt on my cruise.",
+                  L("LIFE_AND_FOUND_IT"),
+                  L("LIFE_AND_ANOTHER_PASSENGER_GAVE_YOU_YOU", { DUCK: duck }),
+                  L("LIFE_AND_I_WON_THE_SCAVENGER_HUNT"),
                   {
                     Happiness: 5,
                   },
                 )
               : choose(
-                  "No luck",
-                  "Nobody had one.",
-                  `I couldn't find ${duck} for the cruise scavenger hunt.`,
+                  L("RELATIONSHIPS_AND_NO_LUCK"),
+                  L("LIFE_AND_NOBODY_HAD_ONE"),
+                  L("LIFE_AND_I_COULDN_T_FIND_FOR", { DUCK: duck }),
                 ),
         ],
         [
-          "Buy one at the gift shop",
+          L("LIFE_AND_BUY_ONE_AT_THE_GIFT"),
           () => {
             const cost = localPrice(rint(20, 80));
             state.money = Math.max(0, state.money - cost);
             choose(
-              "Winner",
-              `You bought ${duck} for ${usd(cost)} and won the scavenger hunt!`,
-              "I bought my way to winning the cruise scavenger hunt.",
+              FL_I18N.L("LIFE_AND_WINNER"),
+              L("LIFE_AND_YOU_BOUGHT_FOR_AND_WON", { DUCK: duck, USD: usd(cost) }),
+              L("LIFE_AND_I_BOUGHT_MY_WAY_TO"),
               {
                 Happiness: 4,
               },
@@ -547,21 +547,21 @@ function tripMoment(kind, trip) {
           },
         ],
         [
-          "Steal one",
+          L("LIFE_AND_STEAL_ONE"),
           () =>
             chance(0.6)
               ? choose(
-                  "Sneaky",
-                  `You swiped ${duck} and won the scavenger hunt.`,
-                  "I stole an item to win the cruise scavenger hunt.",
+                  FL_I18N.L("LIFE_AND_SNEAKY"),
+                  L("LIFE_AND_YOU_SWIPED_AND_WON_THE", { DUCK: duck }),
+                  L("LIFE_AND_I_STOLE_AN_ITEM_TO"),
                   {
                     Happiness: 4,
                   },
                 )
               : choose(
-                  "Caught",
-                  "Security caught you and disqualified you.",
-                  "I got caught stealing during the cruise scavenger hunt.",
+                  FL_I18N.L("MY_JOB_CAUGHT"),
+                  L("LIFE_AND_SECURITY_CAUGHT_YOU_AND_DISQUALIFIED"),
+                  L("LIFE_AND_I_GOT_CAUGHT_STEALING_DURING"),
                   {
                     Happiness: -4,
                   },
@@ -571,50 +571,50 @@ function tripMoment(kind, trip) {
     );
   }
   if (kind === "transport") {
-    const port = any(["Cozumel", "Nassau", "St. Thomas", "Barcelona", "Santorini", "Juneau"]);
+    const port = any([FL_I18N.L("LIFE_AND_COZUMEL"), FL_I18N.L("LIFE_AND_NASSAU"), L("LIFE_AND_ST_THOMAS"), FL_I18N.L("LIFE_AND_BARCELONA"), FL_I18N.L("LIFE_AND_SANTORINI"), FL_I18N.L("LIFE_AND_JUNEAU")]);
     return card(
       "transport.png",
-      "Transportation",
-      `Your cruise has docked in ${port}. How will you get around?`,
+      FL_I18N.L("LIFE_AND_TRANSPORTATION"),
+      L("LIFE_AND_YOUR_CRUISE_HAS_DOCKED_IN", { PORT: port }),
       [
         [
-          "Scooter",
+          FL_I18N.L("LIFE_AND_SCOOTER"),
           () =>
             chance(0.8)
               ? choose(
-                  "Zoom",
-                  `You zipped around ${port} on a scooter.`,
-                  `I rode a scooter around ${port}.`,
+                  FL_I18N.L("EMAIL_POOL_ZOOM"),
+                  L("LIFE_AND_YOU_ZIPPED_AROUND_ON_A", { PORT: port }),
+                  L("LIFE_AND_I_RODE_A_SCOOTER_AROUND", { PORT: port }),
                   {
                     Happiness: 4,
                   },
                 )
               : choose(
-                  "Wipeout",
-                  "You crashed the scooter into a fruit stand.",
-                  `I crashed a scooter in ${port}.`,
+                  FL_I18N.L("LIFE_AND_WIPEOUT"),
+                  L("LIFE_AND_YOU_CRASHED_THE_SCOOTER_INTO"),
+                  L("LIFE_AND_I_CRASHED_A_SCOOTER_IN", { PORT: port }),
                   {
                     Health: -rint(2, 6),
                   },
                 ),
         ],
         [
-          "Bicycle",
+          FL_I18N.L("KID_EVENTS_BICYCLE"),
           () =>
-            choose("Scenic", `You biked along the coast of ${port}.`, `I biked around ${port}.`, {
+            choose(FL_I18N.L("LIFE_AND_SCENIC"), L("LIFE_AND_YOU_BIKED_ALONG_THE_COAST", { PORT: port }), L("LIFE_AND_I_BIKED_AROUND", { PORT: port }), {
               Happiness: 3,
               Health: 2,
             }),
         ],
         [
-          "Rent a car",
+          L("LIFE_AND_RENT_A_CAR"),
           () => {
             const cost = localPrice(rint(60, 150));
             state.money = Math.max(0, state.money - cost);
             choose(
-              "Road trip",
-              `You rented a car for ${usd(cost)} and saw the whole island.`,
-              `I rented a car in ${port}.`,
+              L("LIFE_AND_ROAD_TRIP"),
+              L("LIFE_AND_YOU_RENTED_A_CAR_FOR", { USD: usd(cost) }),
+              L("LIFE_AND_I_RENTED_A_CAR_IN", { PORT: port }),
               {
                 Happiness: 4,
               },
@@ -622,9 +622,9 @@ function tripMoment(kind, trip) {
           },
         ],
         [
-          "Walk",
+          FL_I18N.L("22B_NIGHTLIFE_WALK"),
           () =>
-            choose("On foot", `You explored ${port} on foot.`, `I walked around ${port}.`, {
+            choose(L("CRIME_AND_ON_FOOT"), L("LIFE_AND_YOU_EXPLORED_ON_FOOT", { PORT: port }), L("LIFE_AND_I_WALKED_AROUND", { PORT: port }), {
               Happiness: 2,
               Health: 1,
             }),
@@ -638,31 +638,31 @@ function tripMoment(kind, trip) {
 // =================================================================================================
 // FEV(min, max, img, title, okText, action) adds one event to EVENTS.
 // min and max are the age range the event can fire in.
-FEV(6, 90, "f-hug", "New Friend Request", null, () => {
+FEV(6, 90, "f-hug", L("LIFE_AND_NEW_FRIEND_REQUEST"), null, () => {
   const someone = person(Math.max(6, state.age - 2), state.age + 2);
   const when =
     state.school && state.age < 18
-      ? "at school"
+      ? L("LIFE_AND_AT_SCHOOL")
       : state.job && chance(0.4)
-        ? "at work"
-        : any(["at the gym", "at a coffee shop", "in your neighborhood", "at the park"]);
+        ? L("RELATIONSHIPS_AND_AT_WORK")
+        : any([L("RELATIONSHIPS_AND_AT_THE_GYM"), L("RELATIONSHIPS_AND_AT_A_COFFEE_SHOP"), L("LIFE_AND_IN_YOUR_NEIGHBORHOOD"), L("RELATIONSHIPS_AND_AT_THE_PARK")]);
   return {
     ...personCard(someone),
-    desc: `${someone.first}, someone you met ${when}, wants to be your friend.`,
+    desc: L("LIFE_AND_SOMEONE_YOU_MET_WANTS_TO", { FIRST: someone.first, WHEN: when }),
     choices: [
       [
-        `Accept ${someone.him}`,
+        FL_I18N.L("LIFE_AND_ACCEPT", { HIM: someone.him }),
         () => {
           addFriend(someone, rint(50, 75));
           return fx(
             {
               Happiness: 4,
             },
-            `I became friends with ${someone.full}.`,
+            L("SALON_SURGERY_I_BECAME_FRIENDS_WITH", { FULL: someone.full }),
           );
         },
       ],
-      [`Reject ${someone.him}`, () => `I turned down ${someone.first}'s friendship.`],
+      [FL_I18N.L("SALON_SURGERY_REJECT", { HIM: someone.him }), () => L("LIFE_AND_I_TURNED_DOWN_S_FRIENDSHIP", { FIRST: someone.first })],
     ],
   };
 });
@@ -670,17 +670,17 @@ FEV(
   5,
   90,
   "f-bff",
-  "Best Friends",
+  L("COWORKER_EVENTS_BEST_FRIENDS"),
   () => frLive(65).some((friend) => !friend.best),
   () => {
     const friend = any(frLive(65).filter((other) => !other.best));
     const pronouns = frPr(friend);
     return {
       ...frCard(friend),
-      desc: `${friend.first} says you're the best friend ${pronouns.he}'s ever had and wants to be best friends.`,
+      desc: L("LIFE_AND_SAYS_YOU_RE_THE_BEST", { FIRST: friend.first, HE: pronouns.he }),
       choices: [
         [
-          "Be best friends",
+          L("LIFE_AND_BE_BEST_FRIENDS"),
           () => {
             state.friends.forEach((other) => {
               other.best = false;
@@ -693,14 +693,14 @@ FEV(
               },
               "",
             );
-            return `I became best friends with ${friend.first}!`;
+            return L("LIFE_AND_I_BECAME_BEST_FRIENDS_WITH", { FIRST: friend.first });
           },
         ],
         [
-          "Just stay friends",
+          L("LIFE_AND_JUST_STAY_FRIENDS"),
           () => {
             frRel(friend, -8);
-            return `I told ${friend.first} I'd rather just stay friends.`;
+            return L("LIFE_AND_I_TOLD_I_D_RATHER", { FIRST: friend.first });
           },
         ],
       ],
@@ -711,24 +711,24 @@ FEV(
   6,
   90,
   "f-ear",
-  "Friend Needs Advice",
+  L("LIFE_AND_FRIEND_NEEDS_ADVICE"),
   () => frLive().length,
   () => {
     const friend = any(frLive());
     const pronouns = frPr(friend);
     const bully = any(
       state.age < 13
-        ? ["a bully at school", "a fight with their sibling", "a bad grade", "a crush"]
+        ? [L("LIFE_AND_A_BULLY_AT_SCHOOL"), L("LIFE_AND_A_FIGHT_WITH_THEIR_SIBLING"), L("LIFE_AND_A_BAD_GRADE"), "a crush"]
         : state.age < 18
-          ? ["a crush", "their parents", "a failing class", "a friend who betrayed them"]
-          : ["their relationship", "their boss", "money problems", "whether to move cities"],
+          ? ["a crush", L("LIFE_AND_THEIR_PARENTS"), L("LIFE_AND_A_FAILING_CLASS"), L("LIFE_AND_A_FRIEND_WHO_BETRAYED_THEM")]
+          : [L("LIFE_AND_THEIR_RELATIONSHIP"), L("LIFE_AND_THEIR_BOSS"), L("LIFE_AND_MONEY_PROBLEMS"), L("LIFE_AND_WHETHER_TO_MOVE_CITIES")],
     );
     return {
       ...frCard(friend),
-      desc: `${friend.first} is having trouble with ${bully.replace("their", pronouns.his)} and is asking for your advice.`,
+      desc: L("LIFE_AND_IS_HAVING_TROUBLE_WITH_AND", { FIRST: friend.first, REPLACE: bully.replace("their", pronouns.his) }),
       choices: [
         [
-          "Give good advice",
+          L("FAMILY_EVENTS_GIVE_GOOD_ADVICE"),
           () => {
             frRel(friend, 7);
             fx(
@@ -737,32 +737,32 @@ FEV(
               },
               "",
             );
-            return `I gave ${friend.first} some great advice.`;
+            return L("LIFE_AND_I_GAVE_SOME_GREAT_ADVICE", { FIRST: friend.first });
           },
         ],
         [
-          "Give bad advice",
+          L("LIFE_AND_GIVE_BAD_ADVICE"),
           () => {
             if (chance(0.4)) {
               frRel(friend, 2);
-              return `I gave ${friend.first} terrible advice, and somehow it worked.`;
+              return L("LIFE_AND_I_GAVE_TERRIBLE_ADVICE_AND", { FIRST: friend.first });
             }
             frRel(friend, -8);
-            return `I gave ${friend.first} bad advice and it backfired on ${pronouns.him}.`;
+            return L("LIFE_AND_I_GAVE_BAD_ADVICE_AND", { FIRST: friend.first, HIM: pronouns.him });
           },
         ],
         [
-          "Refuse to help",
+          L("LIFE_AND_REFUSE_TO_HELP"),
           () => {
             frRel(friend, -5);
-            return `I refused to help ${friend.first}.`;
+            return L("LIFE_AND_I_REFUSED_TO_HELP", { FIRST: friend.first });
           },
         ],
         [
-          "Ignore " + pronouns.him,
+          FL_I18N.L("LIFE_AND_IGNORE") + pronouns.him,
           () => {
             frRel(friend, -8);
-            return `I ignored ${friend.first} when ${pronouns.he} needed advice.`;
+            return L("LIFE_AND_I_IGNORED_WHEN_NEEDED_ADVICE", { FIRST: friend.first, HE: pronouns.he });
           },
         ],
       ],
@@ -773,35 +773,35 @@ FEV(
   10,
   70,
   "f-mic",
-  "Concert",
+  FL_I18N.L("SPEND_EVENTS_CONCERT"),
   () => frLive(30).length,
   () => {
     const friend = any(frLive(30));
     const pronouns = prOf(friend.g);
     const concert = any([
-      "Britney Spears",
-      "Taylor Swift",
-      "Coldplay",
-      "Bad Bunny",
+      L("LIFE_AND_BRITNEY_SPEARS"),
+      L("LIFE_AND_TAYLOR_SWIFT"),
+      FL_I18N.L("LIFE_AND_COLDPLAY"),
+      L("LIFE_AND_BAD_BUNNY"),
       "BTS",
-      "Ed Sheeran",
+      L("LIFE_AND_ED_SHEERAN"),
       "Beyoncé",
-      "Drake",
-      "Billie Eilish",
-      "The Weeknd",
-      "Imagine Dragons",
-      "Metallica",
-      "Lady Gaga",
+      FL_I18N.L("LIFE_AND_DRAKE"),
+      L("LIFE_AND_BILLIE_EILISH"),
+      L("LIFE_AND_THE_WEEKND"),
+      L("LIFE_AND_IMAGINE_DRAGONS"),
+      FL_I18N.L("LIFE_AND_METALLICA"),
+      L("LIFE_AND_LADY_GAGA"),
     ]);
     return {
       ...frCard(friend),
-      table: [["Concert", concert]],
+      table: [[FL_I18N.L("SPEND_EVENTS_CONCERT"), concert]],
       bars: null,
       iconSrc: "emoji/1f3a4.png",
-      desc: `Your friend, ${friend.first}, has tickets to a ${concert} concert and invites you to go with ${pronouns.him}.<br><br>What will you do?`,
+      desc: `${FL_I18N.L("LIFE_AND_YOUR_FRIEND_HAS_TICKETS_TO", { FIRST: friend.first, CONCERT: concert, HIM: pronouns.him })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "Let's go!",
+          L("LIFE_AND_LET_S_GO"),
           () => {
             const ticket = rint(15, 100);
             const num = rint(15, 100);
@@ -813,18 +813,18 @@ FEV(
               "",
             );
             return {
-              msg: `I went to the ${concert} concert with my friend, ${friend.first}.`,
-              title: ticket >= 35 ? "Hands in the air!" : "Off key",
+              msg: L("LIFE_AND_I_WENT_TO_THE_CONCERT", { CONCERT: concert, FIRST: friend.first }),
+              title: ticket >= 35 ? L("LIFE_AND_HANDS_IN_THE_AIR") : L("LIFE_AND_OFF_KEY"),
               bars: joyBars(ticket, num, pronouns),
-              text: `You and your friend, ${friend.first}, went to the ${concert} concert.`,
+              text: L("LIFE_AND_YOU_AND_YOUR_FRIEND_WENT", { FIRST: friend.first, CONCERT: concert }),
             };
           },
         ],
         [
-          "I don't feel like it",
+          L("LIFE_AND_I_DON_T_FEEL_LIKE"),
           () => {
             frRel(friend, -3);
-            return `I turned down my friend, ${friend.first}'s, invitation to the ${concert} concert.`;
+            return L("LIFE_AND_I_TURNED_DOWN_MY_FRIEND", { FIRST: friend.first, CONCERT: concert });
           },
         ],
       ],
@@ -835,37 +835,37 @@ FEV(
   6,
   90,
   "f-mad",
-  "Friend Insults You",
+  L("LIFE_AND_FRIEND_INSULTS_YOU"),
   () => frLive().length,
   () => {
     const friend = any(frLive());
     const pronouns = frPr(friend);
     const jab = any([
-      "your haircut",
-      "your clothes",
-      "your laugh",
-      "how you talk",
-      "your taste in music",
-      "your cooking",
+      L("LIFE_AND_YOUR_HAIRCUT"),
+      L("LIFE_AND_YOUR_CLOTHES"),
+      L("LIFE_AND_YOUR_LAUGH"),
+      L("LIFE_AND_HOW_YOU_TALK"),
+      L("LIFE_AND_YOUR_TASTE_IN_MUSIC"),
+      L("LIFE_AND_YOUR_COOKING"),
     ]);
     return {
       ...frCard(friend),
       angry: true,
-      desc: `${friend.first} made fun of ${jab} in front of everyone.`,
+      desc: L("LIFE_AND_MADE_FUN_OF_IN_FRONT", { FIRST: friend.first, JAB: jab }),
       choices: [
         [
-          "Confront " + pronouns.him,
+          FL_I18N.L("LIFE_AND_CONFRONT") + pronouns.him,
           () => {
             if (chance(0.55)) {
               frRel(friend, 3);
-              return `I confronted ${friend.first} and ${pronouns.he} apologized.`;
+              return L("LIFE_AND_I_CONFRONTED_AND_APOLOGIZED", { FIRST: friend.first, HE: pronouns.he });
             }
             frRel(friend, -6);
-            return `I confronted ${friend.first}, and ${pronouns.he} doubled down.`;
+            return L("LIFE_AND_I_CONFRONTED_AND_DOUBLED_DOWN", { FIRST: friend.first, HE: pronouns.he });
           },
         ],
         [
-          "Insult " + pronouns.him + " back",
+          FL_I18N.L("LIFE_AND_INSULT") + pronouns.him + " back",
           () => {
             frRel(friend, -8);
             fx(
@@ -874,11 +874,11 @@ FEV(
               },
               "",
             );
-            return `I insulted ${friend.first} right back.`;
+            return L("LIFE_AND_I_INSULTED_RIGHT_BACK", { FIRST: friend.first });
           },
         ],
         [
-          "Forgive " + pronouns.him,
+          FL_I18N.L("LIFE_AND_FORGIVE") + pronouns.him,
           () => {
             frRel(friend, 3);
             fx(
@@ -887,14 +887,14 @@ FEV(
               },
               "",
             );
-            return `I forgave ${friend.first} for making fun of me.`;
+            return L("LIFE_AND_I_FORGAVE_FOR_MAKING_FUN", { FIRST: friend.first });
           },
         ],
         [
-          "End the friendship",
+          L("LIFE_AND_END_THE_FRIENDSHIP"),
           () => {
             frEnd(friend);
-            return `I ended my friendship with ${friend.first}.`;
+            return L("RELATIONSHIPS_AND_I_ENDED_MY_FRIENDSHIP_WITH", { FIRST: friend.first });
           },
         ],
       ],
@@ -932,10 +932,10 @@ document.getElementById("ageBtn").addEventListener("click", () => {
   }
   const years = friendAge(friend);
   frEnd(friend);
-  say(`My friend, ${friend.first} ${friend.last}, passed away at the age of ${years}.`);
+  say(L("LIFE_AND_MY_FRIEND_PASSED_AWAY_AT", { FIRST: friend.first, LAST: friend.last, YEARS: years }));
   deathQueue.push({
     name: `${friend.first} ${friend.last}`,
-    title: friend.best ? "Best Friend" : "Friend",
+    title: friend.best ? L("RELATIONSHIPS_AND_BEST_FRIEND") : FL_I18N.L("KID_EVENTS_FRIEND"),
     age: years,
     look: friend.look,
     g: friend.g,
@@ -948,7 +948,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
 document.getElementById("ageBtn").addEventListener("click", () => {
   if (!state.dead) {
     if (state.age === 100) {
-      setTimeout(() => showAchievement("Centenarian", "Live to be 100 years old"), 700);
+      setTimeout(() => showAchievement(FL_I18N.L("LIFE_AND_CENTENARIAN"), L("LIFE_AND_LIVE_TO_BE_100_YEARS")), 700);
     }
   }
 });
@@ -956,17 +956,17 @@ FEV(
   13,
   60,
   "f-party",
-  "Party Invitation",
+  L("LIFE_AND_PARTY_INVITATION"),
   () => frLive(25).length,
   () => {
     const friend = any(frLive(25));
     frPr(friend);
     return {
       ...frCard(friend),
-      desc: `${friend.first} is throwing a party this weekend and invited you!`,
+      desc: L("LIFE_AND_IS_THROWING_A_PARTY_THIS", { FIRST: friend.first }),
       choices: [
         [
-          "Go to the party",
+          L("SALON_SURGERY_GO_TO_THE_PARTY"),
           () => {
             frRel(friend, 6);
             if (state.age >= 16 && chance(0.25)) {
@@ -977,7 +977,7 @@ FEV(
                 },
                 "",
               );
-              return `I went to ${friend.first}'s party and got way too drunk.`;
+              return L("LIFE_AND_I_WENT_TO_S_PARTY", { FIRST: friend.first });
             } else {
               fx(
                 {
@@ -985,15 +985,15 @@ FEV(
                 },
                 "",
               );
-              return `I had a blast at ${friend.first}'s party.`;
+              return L("LIFE_AND_I_HAD_A_BLAST_AT", { FIRST: friend.first });
             }
           },
         ],
         [
-          "Stay home",
+          L("KID_EVENTS_STAY_HOME"),
           () => {
             frRel(friend, -3);
-            return `I skipped ${friend.first}'s party.`;
+            return L("LIFE_AND_I_SKIPPED_S_PARTY", { FIRST: friend.first });
           },
         ],
       ],
@@ -1004,7 +1004,7 @@ FEV(
   16,
   90,
   "f-money",
-  "Friend Needs Money",
+  L("LIFE_AND_FRIEND_NEEDS_MONEY"),
   () => frLive(20).length && state.money >= 50,
   () => {
     const friend = any(frLive(20));
@@ -1015,32 +1015,32 @@ FEV(
     );
     return {
       ...frCard(friend),
-      desc: `${friend.first} is short on cash and is asking you for ${usd(debt)}.`,
+      desc: L("LIFE_AND_IS_SHORT_ON_CASH_AND", { FIRST: friend.first, USD: usd(debt) }),
       choices: [
         [
-          "Lend it",
+          L("FAMILY_EVENTS_LEND_IT"),
           () => {
             state.money -= debt;
             friend.debt = (friend.debt || 0) + debt;
             frRel(friend, 6);
             renderStats();
-            return `I lent ${friend.first} ${usd(debt)}.`;
+            return FL_I18N.L("LIFE_AND_I_LENT", { FIRST: friend.first, USD: usd(debt) });
           },
         ],
         [
-          "Give it as a gift",
+          L("LIFE_AND_GIVE_IT_AS_A_GIFT"),
           () => {
             state.money -= debt;
             frRel(friend, 12);
             renderStats();
-            return `I gave ${friend.first} ${usd(debt)}.`;
+            return FL_I18N.L("LIFE_AND_I_GAVE", { FIRST: friend.first, USD: usd(debt) });
           },
         ],
         [
-          "Refuse",
+          FL_I18N.L("MILEV_GENERAL_REFUSE"),
           () => {
             frRel(friend, -6);
-            return `I refused to give ${friend.first} money.`;
+            return L("LIFE_AND_I_REFUSED_TO_GIVE_MONEY", { FIRST: friend.first });
           },
         ],
       ],
@@ -1051,7 +1051,7 @@ FEV(
   10,
   90,
   "f-rumor",
-  "Friend Spreads Rumor",
+  L("LIFE_AND_FRIEND_SPREADS_RUMOR"),
   () => frLive().length,
   () => {
     const friend = any(frLive());
@@ -1059,33 +1059,33 @@ FEV(
     const gossip = any(
       state.age < 18
         ? [
-            "you still sleep with a stuffed animal",
-            "you cheated on a test",
-            "you have a secret crush on a teacher",
-            "you got rejected by your crush",
-            "you can't swim",
-            "you still wet the bed",
+            L("LIFE_AND_YOU_STILL_SLEEP_WITH_A"),
+            L("LIFE_AND_YOU_CHEATED_ON_A_TEST"),
+            L("LIFE_AND_YOU_HAVE_A_SECRET_CRUSH"),
+            L("LIFE_AND_YOU_GOT_REJECTED_BY_YOUR"),
+            L("LIFE_AND_YOU_CAN_T_SWIM"),
+            L("LIFE_AND_YOU_STILL_WET_THE_BED"),
           ]
         : [
-            "you got fired",
-            "you cheated on your partner",
-            "you're broke",
-            "you lied on your resume",
-            "you still live with your parents",
-            "you can't swim",
+            L("LIFE_AND_YOU_GOT_FIRED"),
+            L("LIFE_AND_YOU_CHEATED_ON_YOUR_PARTNER"),
+            L("LIFE_AND_YOU_RE_BROKE"),
+            L("LIFE_AND_YOU_LIED_ON_YOUR_RESUME"),
+            L("LIFE_AND_YOU_STILL_LIVE_WITH_YOUR"),
+            L("LIFE_AND_YOU_CAN_T_SWIM"),
           ],
     );
     return {
       ...frCard(friend),
       angry: true,
-      desc: `You found out ${friend.first} has been telling people that ${gossip}.`,
+      desc: L("LIFE_AND_YOU_FOUND_OUT_HAS_BEEN", { FIRST: friend.first, GOSSIP: gossip }),
       choices: [
         [
-          "Confront " + pronouns.him,
+          FL_I18N.L("LIFE_AND_CONFRONT") + pronouns.him,
           () => {
             if (chance(0.5)) {
               frRel(friend, -2);
-              return `I confronted ${friend.first} about the rumor and ${pronouns.he} apologized.`;
+              return L("LIFE_AND_I_CONFRONTED_ABOUT_THE_RUMOR", { FIRST: friend.first, HE: pronouns.he });
             }
             frRel(friend, -10);
             fx(
@@ -1094,11 +1094,11 @@ FEV(
               },
               "",
             );
-            return `I confronted ${friend.first} about the rumor and we got into a huge fight.`;
+            return L("LIFE_AND_I_CONFRONTED_ABOUT_THE_RUMOR_2", { FIRST: friend.first });
           },
         ],
         [
-          "Forgive " + pronouns.him,
+          FL_I18N.L("LIFE_AND_FORGIVE") + pronouns.him,
           () => {
             frRel(friend, -2);
             fx(
@@ -1107,14 +1107,14 @@ FEV(
               },
               "",
             );
-            return `I forgave ${friend.first} for spreading a rumor about me.`;
+            return L("LIFE_AND_I_FORGAVE_FOR_SPREADING_A", { FIRST: friend.first });
           },
         ],
         [
-          "Cut ties",
+          L("LIFE_AND_CUT_TIES"),
           () => {
             frEnd(friend);
-            return `I cut ties with ${friend.first} for spreading rumors about me.`;
+            return L("LIFE_AND_I_CUT_TIES_WITH_FOR", { FIRST: friend.first });
           },
         ],
       ],
@@ -1136,17 +1136,17 @@ FEV(
   14,
   70,
   "f-heart",
-  "Friend Confesses Feelings",
+  L("LIFE_AND_FRIEND_CONFESSES_FEELINGS"),
   () => frCrushes().length,
   () => {
     const crush = any(frCrushes());
     const pronouns = frPr(crush);
     return {
       ...frCard(crush),
-      desc: `${crush.first} admits ${pronouns.he}'s had feelings for you for a long time.`,
+      desc: L("LIFE_AND_ADMITS_S_HAD_FEELINGS_FOR", { FIRST: crush.first, HE: pronouns.he }),
       choices: [
         [
-          "Start dating " + pronouns.him,
+          FL_I18N.L("LIFE_AND_START_DATING") + pronouns.him,
           () => {
             const lover = makeLover({
               g: crush.g,
@@ -1167,24 +1167,24 @@ FEV(
               "",
             );
             return {
-              msg: `I started dating my friend ${crush.first}.`,
-              title: "Love is in the air",
-              text: `You are now dating ${crush.first} ${crush.last}!${newLover}`,
+              msg: L("LIFE_AND_I_STARTED_DATING_MY_FRIEND", { FIRST: crush.first }),
+              title: L("RELATIONSHIPS_AND_LOVE_IS_IN_THE_AIR"),
+              text: L("LIFE_AND_YOU_ARE_NOW_DATING", { FIRST: crush.first, LAST: crush.last, NEW_LOVER: newLover }),
             };
           },
         ],
         [
-          "Let " + pronouns.him + " down gently",
+          FL_I18N.L("LIFE_AND_LET") + pronouns.him + FL_I18N.L("LIFE_AND_DOWN_GENTLY"),
           () => {
             frRel(crush, -5);
-            return `I let ${crush.first} down gently.`;
+            return L("LIFE_AND_I_LET_DOWN_GENTLY", { FIRST: crush.first });
           },
         ],
         [
-          "Avoid " + pronouns.him,
+          FL_I18N.L("LIFE_AND_AVOID") + pronouns.him,
           () => {
             frRel(crush, -12);
-            return `I avoided ${crush.first} after ${pronouns.he} confessed ${pronouns.his} feelings.`;
+            return L("LIFE_AND_I_AVOIDED_AFTER_CONFESSED_FEELINGS", { FIRST: crush.first, HE: pronouns.he, HIS: pronouns.his });
           },
         ],
       ],
@@ -1195,7 +1195,7 @@ FEV(
   8,
   90,
   "f-cry",
-  "Friend in Crisis",
+  L("LIFE_AND_FRIEND_IN_CRISIS"),
   () => frLive().length,
   () => {
     const friend = any(frLive());
@@ -1203,31 +1203,31 @@ FEV(
     const why = any(
       state.age < 18
         ? [
-            `${pronouns.his} parents are getting divorced`,
-            `${pronouns.his} dog died`,
-            `${pronouns.he} is being bullied`,
-            `${pronouns.his} grandma passed away`,
+            L("LIFE_AND_PARENTS_ARE_GETTING_DIVORCED", { HIS: pronouns.his }),
+            L("LIFE_AND_DOG_DIED", { HIS: pronouns.his }),
+            L("LIFE_AND_IS_BEING_BULLIED", { HE: pronouns.he }),
+            L("LIFE_AND_GRANDMA_PASSED_AWAY", { HIS: pronouns.his }),
           ]
         : [
-            `${pronouns.he} just lost ${pronouns.his} job`,
-            `${pronouns.he} went through a bad breakup`,
-            `${pronouns.his} mom is very sick`,
-            `${pronouns.he} is being evicted`,
+            L("LIFE_AND_JUST_LOST_JOB", { HE: pronouns.he, HIS: pronouns.his }),
+            L("LIFE_AND_WENT_THROUGH_A_BAD_BREAKUP", { HE: pronouns.he }),
+            L("LIFE_AND_MOM_IS_VERY_SICK", { HIS: pronouns.his }),
+            L("LIFE_AND_IS_BEING_EVICTED", { HE: pronouns.he }),
           ],
     );
     return {
       ...frCard(friend),
-      desc: `${friend.first} is devastated because ${why}.`,
+      desc: L("LIFE_AND_IS_DEVASTATED_BECAUSE", { FIRST: friend.first, WHY: why }),
       choices: [
         [
-          "Comfort " + pronouns.him,
+          FL_I18N.L("LIFE_AND_COMFORT") + pronouns.him,
           () => {
             frRel(friend, 8);
-            return `I comforted ${friend.first} through a hard time.`;
+            return L("LIFE_AND_I_COMFORTED_THROUGH_A_HARD", { FIRST: friend.first });
           },
         ],
         [
-          "Offer to help",
+          L("LIFE_AND_OFFER_TO_HELP"),
           () => {
             frRel(friend, 11);
             fx(
@@ -1236,14 +1236,14 @@ FEV(
               },
               "",
             );
-            return `I helped ${friend.first} get through a hard time.`;
+            return L("LIFE_AND_I_HELPED_GET_THROUGH_A", { FIRST: friend.first });
           },
         ],
         [
-          "Ignore " + pronouns.him,
+          FL_I18N.L("LIFE_AND_IGNORE") + pronouns.him,
           () => {
             frRel(friend, -12);
-            return `I ignored ${friend.first} when ${pronouns.he} needed me most.`;
+            return L("LIFE_AND_I_IGNORED_WHEN_NEEDED_ME", { FIRST: friend.first, HE: pronouns.he });
           },
         ],
       ],
@@ -1254,7 +1254,7 @@ FEV(
   6,
   90,
   "f-luggage",
-  "Friend Moving Away",
+  L("LIFE_AND_FRIEND_MOVING_AWAY"),
   () => frLive().length,
   () => {
     const friend = any(frLive());
@@ -1262,22 +1262,22 @@ FEV(
     const here = state.city || city;
     const cities = ((window.CITIES || {})[state.country] || []).filter((other) => other !== here);
     const destination =
-      cities.length && chance(0.7) ? any(cities) : any(["another country", "across the country", "overseas"]);
+      cities.length && chance(0.7) ? any(cities) : any([L("LIFE_AND_ANOTHER_COUNTRY"), L("LIFE_AND_ACROSS_THE_COUNTRY"), "overseas"]);
     const place = /^(another|across|overseas)/.test(destination) ? destination : `to ${destination}`;
     return {
       ...frCard(friend),
-      desc: `${friendAge(friend) >= 18 ? `${friend.first} is` : `${friend.first}'s family is`} moving ${place.replace(/^another/, "to another")}.`,
+      desc: FL_I18N.L("LIFE_AND_MOVING", { VALUE: friendAge(friend) >= 18 ? `${friend.first} is` : L("LIFE_AND_S_FAMILY_IS", { FIRST: friend.first }), REPLACE: place.replace(/^another/, "to another") }),
       choices: [
         [
-          "Promise to keep in touch",
+          L("LIFE_AND_PROMISE_TO_KEEP_IN_TOUCH"),
           () => {
             friend.away = destination;
             frRel(friend, -4);
-            return `${friend.first} moved ${place.replace(/^another/, "to another")}. We promised to keep in touch.`;
+            return L("LIFE_AND_MOVED_WE_PROMISED_TO_KEEP", { FIRST: friend.first, REPLACE: place.replace(/^another/, "to another") });
           },
         ],
         [
-          "Throw a goodbye party",
+          L("KID_EVENTS_THROW_A_GOODBYE_PARTY"),
           () => {
             friend.away = destination;
             frRel(friend, 6);
@@ -1287,15 +1287,15 @@ FEV(
               },
               "",
             );
-            return `I threw ${friend.first} a goodbye party before ${pronouns.he} moved away.`;
+            return L("LIFE_AND_I_THREW_A_GOODBYE_PARTY", { FIRST: friend.first, HE: pronouns.he });
           },
         ],
         [
-          "Just say goodbye",
+          L("LIFE_AND_JUST_SAY_GOODBYE"),
           () => {
             friend.away = destination;
             frRel(friend, -12);
-            return `${friend.first} moved away.`;
+            return L("LIFE_AND_MOVED_AWAY", { FIRST: friend.first });
           },
         ],
       ],
@@ -1306,7 +1306,7 @@ document.getElementById("ageBtn").addEventListener("click", () =>
   state.friends.forEach((friend) => {
     if (friend.debt && !state.dead && chance(0.35)) {
       state.money += friend.debt;
-      say(`${friend.first} paid me back the ${usd(friend.debt)} I lent ${frPr(friend).him}.`);
+      say(L("LIFE_AND_PAID_ME_BACK_THE_I", { FIRST: friend.first, USD: usd(friend.debt), HIM: frPr(friend).him }));
       friend.debt = 0;
       renderStats();
     }
@@ -1319,7 +1319,7 @@ const afford = (pay, getPay) => {
       {
         Happiness: -2,
       },
-      `I couldn't afford to spend ${usd(need)}.`,
+      L("LIFE_AND_I_COULDN_T_AFFORD_TO", { USD: usd(need) }),
     );
   } else {
     return getPay();
@@ -1370,7 +1370,7 @@ for (const H of [
               .replace(/\{first\}/g, who.first)
               .replace(/\{him\}/g, who.him)
               .replace(/\{his\}/g, who.he === "he" ? "his" : "her")
-              .replace(/\{He\}/g, who.he === "he" ? "He" : "She")
+              .replace(/\{He\}/g, who.he === "he" ? "He" : FL_I18N.L("LIFE_EVENTS_SHE"))
               .replace(/\{he\}/g, who.he)
           : line;
       const art = H.src ? H.src.replace("{g}", PG() === "f" ? "f" : "m") : null;
@@ -1464,16 +1464,16 @@ state.family = [
   ),
 ];
 const BIRTH_STORIES = [
-  "I was the result of a random Tinder hookup.",
-  "I was conceived on a family vacation.",
-  "My parents had been trying for a baby for years.",
-  "I was an unplanned pregnancy.",
-  "I was conceived on my parents' wedding night.",
-  "I was a happy accident.",
-  "My parents met at a bar and I was the result.",
-  "I was born after a long and difficult labor.",
-  "I was born in the back of a taxi.",
-  "I was born two weeks early.",
+  L("LIFE_AND_I_WAS_THE_RESULT_OF"),
+  L("LIFE_AND_I_WAS_CONCEIVED_ON_A"),
+  L("LIFE_AND_MY_PARENTS_HAD_BEEN_TRYING"),
+  L("LIFE_AND_I_WAS_AN_UNPLANNED_PREGNANCY"),
+  L("LIFE_AND_I_WAS_CONCEIVED_ON_MY"),
+  L("LIFE_AND_I_WAS_A_HAPPY_ACCIDENT"),
+  L("LIFE_AND_MY_PARENTS_MET_AT_A"),
+  L("LIFE_AND_I_WAS_BORN_AFTER_A"),
+  L("LIFE_AND_I_WAS_BORN_IN_THE"),
+  L("LIFE_AND_I_WAS_BORN_TWO_WEEKS"),
 ];
 setTimeout(() => {
   if (state.age !== 0 || state.birthInfo || log.children.length !== 1) {
@@ -1482,35 +1482,35 @@ setTimeout(() => {
   state.birthInfo = true;
   const lines = log.firstElementChild.querySelectorAll("p");
   const intro = [
-    `My name is ${state.first} ${SURNAME}.`,
-    ...["Mother", "Father"].map((role) => {
+    L("LIFE_AND_MY_NAME_IS", { FIRST: state.first, SURNAME: SURNAME }),
+    ...[FL_I18N.L("KID_SOCIAL_MOTHER"), FL_I18N.L("KID_SOCIAL_FATHER")].map((role) => {
       wanted = role;
       const found = state.parents.find((p) => p.role === wanted);
       var wanted;
       if (found) {
-        return `My ${role.toLowerCase()} is ${found.first} ${SURNAME}, ${((p) => {
-          const job = (profileOf(p, p.ageAtBirth).job || "Unemployed").split(" at ")[0];
+        return L("LIFE_AND_MY_IS_AGE", { TO_LOWER_CASE: role.toLowerCase(), FIRST: found.first, SURNAME: SURNAME, VALUE: ((p) => {
+          const job = (profileOf(p, p.ageAtBirth).job || FL_I18N.L("FAMILY_EVENTS_UNEMPLOYED")).split(" at ")[0];
           if (/^(Unemployed|None|Retired|Student)$/.test(job)) {
-            return `who is ${job === "None" ? "unemployed" : job.toLowerCase()}`;
+            return L("LIFE_AND_WHO_IS", { VALUE: job === "None" ? "unemployed" : job.toLowerCase() });
           } else {
             return `${/^[aeiou]/i.test(job) ? "an" : "a"} ${job.toLowerCase()}`;
           }
-        })(found)} (age ${found.ageAtBirth}).`;
+        })(found), AGE_AT_BIRTH: found.ageAtBirth });
       } else {
-        return `My ${role.toLowerCase()} is unknown.`;
+        return L("LIFE_AND_MY_IS_UNKNOWN", { TO_LOWER_CASE: role.toLowerCase() });
       }
     }),
     ...state.family
       .filter((kind) => kind.kind === "sibling" && kind.ageOffset > 0)
       .map(
-        (p) => `I have an older ${p.g === "m" ? "brother" : "sister"} named ${p.first} (age ${p.ageOffset}).`,
+        (p) => L("LIFE_AND_I_HAVE_AN_OLDER_NAMED", { VALUE: p.g === "m" ? "brother" : "sister", FIRST: p.first, AGE_OFFSET: p.ageOffset }),
       ),
   ];
   if (lines[0]) {
     lines[0].insertAdjacentHTML("beforeend", ` ${any(BIRTH_STORIES)}`);
   }
   if (lines[1]) {
-    lines[1].insertAdjacentHTML("beforeend", " I am a Taurus.");
+    lines[1].insertAdjacentHTML("beforeend", FL_I18N.L("LIFE_AND_I_AM_A_TAURUS"));
     lines[1].insertAdjacentHTML("afterend", `<p>${intro.join("<br>")}</p>`);
   }
 }, 0);
@@ -1531,9 +1531,9 @@ const relLabel = (kind) =>
   })[kind.kind];
 const relTitle = (kind) =>
   kind.kind === "sibling"
-    ? `${kind.ageOffset > 0 ? "Older" : "Younger"} ${kind.g === "m" ? "Brother" : "Sister"}`
+    ? `${kind.ageOffset > 0 ? FL_I18N.L("LIFE_AND_OLDER") : FL_I18N.L("LIFE_AND_YOUNGER")} ${kind.g === "m" ? FL_I18N.L("LIFE_AND_BROTHER") : FL_I18N.L("LIFE_AND_SISTER")}`
     : kind.kind === "cousinkid"
-      ? "Cousin's " + (kind.g === "m" ? "Son" : "Daughter")
+      ? "Cousin's " + (kind.g === "m" ? FL_I18N.L("HOUSING_CARS_SON") : FL_I18N.L("HOUSING_CARS_DAUGHTER"))
       : /^(ex)?step|^half/.test(kind.kind)
         ? relLabel(kind).replace(/(^|-)([a-z])/g, (whole, lead, letter) => lead + letter.toUpperCase())
         : relLabel(kind)[0].toUpperCase() + relLabel(kind).slice(1);
@@ -1571,36 +1571,36 @@ const newBaby = (kind, last) => {
 // =================================================================================================
 const deathQueue = [];
 const DEATH_CAUSES = [
-  "a heart attack",
+  L("DANGER_EVENTS_A_HEART_ATTACK"),
   "a stroke",
   "cancer",
   "pneumonia",
-  "heart disease",
-  "kidney failure",
-  "liver failure",
-  "a car accident",
-  "a fall down the stairs",
-  "diabetes complications",
-  "an aneurysm",
-  "the flu",
-  "lung disease",
+  L("LIFE_AND_HEART_DISEASE"),
+  L("LIFE_AND_KIDNEY_FAILURE"),
+  L("LIFE_AND_LIVER_FAILURE"),
+  L("LIFE_AND_A_CAR_ACCIDENT"),
+  L("LIFE_AND_A_FALL_DOWN_THE_STAIRS"),
+  L("LIFE_AND_DIABETES_COMPLICATIONS"),
+  L("LIFE_AND_AN_ANEURYSM"),
+  L("LIFE_AND_THE_FLU"),
+  L("LIFE_AND_LUNG_DISEASE"),
   "sepsis",
-  "a drug overdose",
-  "a motorcycle crash",
+  L("LIFE_AND_A_DRUG_OVERDOSE"),
+  L("LIFE_AND_A_MOTORCYCLE_CRASH"),
   "drowning",
-  "a house fire",
+  L("DANGER_EVENTS_A_HOUSE_FIRE"),
   "leukemia",
-  "complications from surgery",
+  L("LIFE_AND_COMPLICATIONS_FROM_SURGERY"),
 ];
 function funeralCard(relative) {
   const title = relative.title.toLowerCase();
   const him = relative.g === "f" ? "her" : "him";
   const his = relative.g === "f" ? "her" : "his";
   relative.fun ||= [
-    ["Burial", ep(rint(70, 110) * 100), `Bury ${him}`, `buried ${him}`, "bury"],
-    ["Cremation", ep(rint(8, 16) * 100), `Cremate ${him}`, `had ${him} cremated`, "cremate"],
-    ["Taxidermy", ep(rint(40, 60) * 1000), `Have ${him} taxidermied`, `had ${him} taxidermied`, "taxidermy"],
-    ["Donate to Science", 0, `Donate ${his} body to science`, `donated ${his} body to science`, "donate"],
+    [FL_I18N.L("LIFE_AND_BURIAL"), ep(rint(70, 110) * 100), FL_I18N.L("LIFE_AND_BURY", { HIM: him }), `buried ${him}`, "bury"],
+    [FL_I18N.L("LIFE_AND_CREMATION"), ep(rint(8, 16) * 100), FL_I18N.L("LIFE_AND_CREMATE", { HIM: him }), L("LIFE_AND_HAD_CREMATED", { HIM: him }), "cremate"],
+    [FL_I18N.L("LIFE_AND_TAXIDERMY"), ep(rint(40, 60) * 1000), L("LIFE_AND_HAVE_TAXIDERMIED", { HIM: him }), L("LIFE_AND_HAD_TAXIDERMIED", { HIM: him }), "taxidermy"],
+    [L("LIFE_AND_DONATE_TO_SCIENCE"), 0, L("LIFE_AND_DONATE_BODY_TO_SCIENCE", { HIS: his }), L("LIFE_AND_DONATED_BODY_TO_SCIENCE", { HIS: his }), "donate"],
   ];
   jCard({
     tag: relative.title,
@@ -1612,16 +1612,16 @@ function funeralCard(relative) {
       mood: "sad",
     },
     iconSrc: "prison/coffin.png",
-    title: "Funeral Planning",
-    lead: `It's time to decide what to do with your ${title}'s remains.<br><br>What will you do?`,
+    title: L("LIFE_AND_FUNERAL_PLANNING"),
+    lead: `${FL_I18N.L("LIFE_AND_IT_S_TIME_TO_DECIDE", { TITLE: title })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     rows: relative.fun.map(([label, cost]) => [label, usd(cost)]),
     choices: relative.fun.map(([, cost, act, planned, broke]) => [
       act,
       () => {
         if (state.money < cost) {
           return notice(
-            "Flat broke",
-            `You don't have enough money to ${broke} your ${title}.<br><br>${state.money ? "You can't afford it." : "You are broke."}`,
+            L("HOUSING_CARS_FLAT_BROKE"),
+            `${FL_I18N.L("LIFE_AND_YOU_DON_T_HAVE_ENOUGH", { BROKE: broke, TITLE: title })}<br><br>${state.money ? L("LIFE_AND_YOU_CAN_T_AFFORD_IT") : L("CRIME_AND_YOU_ARE_BROKE")}`,
             () => funeralCard(relative),
             false,
             brokeRows(cost),
@@ -1631,7 +1631,7 @@ function funeralCard(relative) {
           state.money -= cost;
           renderStats();
         }
-        say(`I planned ${his} funeral and ${planned}.`);
+        say(L("LIFE_AND_I_PLANNED_FUNERAL_AND", { HIS: his, PLANNED: planned }));
         state.funeralPending = false;
         setTimeout(() => {
           inheritance(relative);
@@ -1657,9 +1657,9 @@ function inheritance(death) {
   const his = death.g === "f" ? "her" : "his";
   if (!chance(kind === "parent" ? 0.85 : kind === "grandparent" ? 0.45 : 0.25) || money < 500) {
     if (money >= 500) {
-      say(`I was left out of my ${death.title.toLowerCase()}'s will.`);
+      say(L("LIFE_AND_I_WAS_LEFT_OUT_OF", { TO_LOWER_CASE: death.title.toLowerCase() }));
       queuePopup(() =>
-        notice("Left out", `You weren't mentioned in your ${death.title.toLowerCase()}'s will.`),
+        notice(L("LIFE_AND_LEFT_OUT"), L("LIFE_AND_YOU_WEREN_T_MENTIONED_IN", { TO_LOWER_CASE: death.title.toLowerCase() })),
       );
     }
     return;
@@ -1675,17 +1675,17 @@ function inheritance(death) {
     state.money += gift;
     renderStats();
     say(
-      `I inherited ${usd(gift)} from my ${death.title.toLowerCase()}${heirs > 1 ? ", split with " + (kind === "parent" ? "my sibling" + (siblings > 1 ? "s" : "") : "the rest of the family") : ""}.`,
+      L("LIFE_AND_I_INHERITED_FROM_MY", { USD: usd(gift), TO_LOWER_CASE: death.title.toLowerCase(), VALUE: heirs > 1 ? FL_I18N.L("LIFE_AND_SPLIT_WITH") + (kind === "parent" ? L("LIFE_AND_MY_SIBLING") + (siblings > 1 ? "s" : "") : L("LIFE_AND_THE_REST_OF_THE_FAMILY")) : "" }),
     );
     queuePopup(() => {
       chaChing();
       notice(
-        "To help the healing",
-        `You inherited ${usd(gift)}.`,
+        L("LIFE_AND_TO_HELP_THE_HEALING"),
+        L("LIFE_AND_YOU_INHERITED", { USD: usd(gift) }),
         null,
         false,
         heirs > 1 || hasOther
-          ? `<table class="nt"><tr><td><b>Estate:</b> ${usd(money)}</td></tr>${hasOther ? `<tr><td><b>To ${his} spouse:</b> ${usd(Math.round(money - share))}</td></tr>` : ""}<tr><td><b>Split Between:</b> ${heirs} heir${heirs > 1 ? "s" : ""}</td></tr></table>`
+          ? `<table class="nt"><tr><td><b>${FL_I18N.L("LIFE_AND_ESTATE")}</b> ${usd(money)}</td></tr>${hasOther ? `<tr><td><b>${FL_I18N.L("LIFE_AND_TO_SPOUSE", { HIS: his })}</b> ${usd(Math.round(money - share))}</td></tr>` : ""}<tr><td><b>${FL_I18N.L("LIFE_AND_SPLIT_BETWEEN")}</b> ${FL_I18N.L("LIFE_AND_HEIR", { HEIRS: heirs, VALUE: heirs > 1 ? "s" : "" })}</td></tr></table>`
           : "",
       );
     });
@@ -1719,9 +1719,9 @@ function showDeaths() {
           : death.p && /sibling/.test(death.p.kind)
             ? rint(15, 30)
             : Math.round(4 + death.rel / 6);
-  const subject = death.g === "f" ? "She" : "He";
+  const subject = death.g === "f" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
   const possessive = death.g === "f" ? "her" : "his";
-  const cause = death.age >= 75 && chance(0.7) ? "complications from old age" : any(DEATH_CAUSES);
+  const cause = death.age >= 75 && chance(0.7) ? L("LIFE_AND_COMPLICATIONS_FROM_OLD_AGE") : any(DEATH_CAUSES);
   const penalty = (attended) => {
     state.stats.Happiness = clamp(state.stats.Happiness - (attended ? Math.max(2, age - 3) : age));
     renderStats();
@@ -1730,9 +1730,9 @@ function showDeaths() {
       showDeaths();
     }, 300);
     if (attended) {
-      return `I attended the funeral of my ${death.title.toLowerCase()}, ${death.name}.`;
+      return L("LIFE_AND_I_ATTENDED_THE_FUNERAL_OF", { TO_LOWER_CASE: death.title.toLowerCase(), NAME: death.name });
     } else {
-      return `I skipped the funeral of my ${death.title.toLowerCase()}, ${death.name}.`;
+      return L("LIFE_AND_I_SKIPPED_THE_FUNERAL_OF", { TO_LOWER_CASE: death.title.toLowerCase(), NAME: death.name });
     }
   };
   if (death.murdered) {
@@ -1757,9 +1757,9 @@ function showDeaths() {
         who: death.name,
         av: "2620-fe0f",
         icon: "2620-fe0f",
-        title: "Death",
+        title: FL_I18N.L("CRIME_AND_DEATH"),
         feedback: true,
-        desc: `Your ${title} passed away at the age of ${death.age}.<br><br>${subject} was murdered.${duty ? `<br><br>It is your responsibility to plan ${possessive} funeral.` : ""}`,
+        desc: `${FL_I18N.L("LIFE_AND_YOUR_PASSED_AWAY_AT_THE", { TITLE: title, AGE: death.age })}<br><br>${FL_I18N.L("LIFE_AND_WAS_MURDERED", { SUBJECT: subject, VALUE: duty ? `<br><br>${FL_I18N.L("LIFE_AND_IT_IS_YOUR_RESPONSIBILITY_TO", { POSSESSIVE: possessive })}` : "" })}`,
         person: {
           look: death.look,
           g: death.g,
@@ -1769,23 +1769,23 @@ function showDeaths() {
           ...(duty
             ? [
                 [
-                  `Plan ${possessive} funeral`,
+                  L("LIFE_AND_PLAN_FUNERAL", { POSSESSIVE: possessive }),
                   () => {
                     state.funeralPending = true;
                     const retry = () => (overlayOpen() ? setTimeout(retry, 400) : funeralCard(death));
                     setTimeout(retry, 300);
-                    return `My ${title} was murdered.`;
+                    return L("LIFE_AND_MY_WAS_MURDERED", { TITLE: title });
                   },
                 ],
               ]
             : []),
           [
-            duty ? "Go but let someone else plan it" : `Attend ${possessive} funeral`,
-            () => note(`I attended the funeral of my ${title}, ${death.name}.`),
+            duty ? L("LIFE_AND_GO_BUT_LET_SOMEONE_ELSE") : L("LIFE_AND_ATTEND_FUNERAL", { POSSESSIVE: possessive }),
+            () => note(L("LIFE_AND_I_ATTENDED_THE_FUNERAL_OF_2", { TITLE: title, NAME: death.name })),
           ],
           [
-            duty ? "Skip it altogether" : "Skip it",
-            () => note(`I skipped the funeral of my ${title}, ${death.name}.`),
+            duty ? L("LIFE_AND_SKIP_IT_ALTOGETHER") : L("MILEV_GENERAL_SKIP_IT"),
+            () => note(L("LIFE_AND_I_SKIPPED_THE_FUNERAL_OF_2", { TITLE: title, NAME: death.name })),
           ],
         ],
       }),
@@ -1797,37 +1797,37 @@ function showDeaths() {
       who: death.name,
       av: "2620-fe0f",
       icon: "2620-fe0f",
-      title: "Death",
-      desc: `Your ${death.title.toLowerCase()} passed away at the age of ${death.age}.<br><br>${subject} died of ${cause}.`,
+      title: FL_I18N.L("CRIME_AND_DEATH"),
+      desc: `${FL_I18N.L("LIFE_AND_YOUR_PASSED_AWAY_AT_THE_2", { TO_LOWER_CASE: death.title.toLowerCase(), AGE: death.age })}<br><br>${FL_I18N.L("LIFE_AND_DIED_OF", { SUBJECT: subject, CAUSE: cause })}`,
       person: {
         look: death.look,
         g: death.g,
         age: death.age,
       },
       table: [
-        ["Name", death.name],
-        ["Relation", death.title],
-        ["Age", death.age],
+        [FL_I18N.L("WAR_AND_NAME"), death.name],
+        [FL_I18N.L("LIFE_AND_RELATION"), death.title],
+        [FL_I18N.L("GAME_HTML_AGE"), death.age],
       ],
-      bars: [["Relationship", death.rel]],
+      bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), death.rel]],
       choices: [
         ...(death.parent && state.age >= 18
           ? [
               [
-                `Plan ${possessive} funeral`,
+                L("LIFE_AND_PLAN_FUNERAL", { POSSESSIVE: possessive }),
                 () => {
                   state.funeralPending = true;
                   state.stats.Happiness = clamp(state.stats.Happiness - Math.max(2, age - 3));
                   renderStats();
                   const again = () => (overlayOpen() ? setTimeout(again, 400) : funeralCard(death));
                   setTimeout(again, 300);
-                  return `I planned the funeral of my ${death.title.toLowerCase()}, ${death.name}.`;
+                  return L("LIFE_AND_I_PLANNED_THE_FUNERAL_OF", { TO_LOWER_CASE: death.title.toLowerCase(), NAME: death.name });
                 },
               ],
             ]
           : []),
-        [`Attend ${possessive} funeral`, () => penalty(true)],
-        ["Skip it", () => penalty(false)],
+        [L("LIFE_AND_ATTEND_FUNERAL", { POSSESSIVE: possessive }), () => penalty(true)],
+        [L("MILEV_GENERAL_SKIP_IT"), () => penalty(false)],
       ],
     }),
   });
@@ -1841,7 +1841,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     .filter((rel) => rel.kind === "sibling" && relAge(rel) === 0 && !rel.announced)
     .forEach((who) => {
       who.announced = true;
-      addLine(`My mom gave birth to my baby ${relLabel(who)}, ${who.first}.`);
+      addLine(L("LIFE_AND_MY_MOM_GAVE_BIRTH_TO", { REL_LABEL: relLabel(who), FIRST: who.first }));
     });
   if (state.family.length < 45) {
     const mom = state.parents.find((parent) => parent.role === "Mother" && !parent.dead);
@@ -1853,7 +1853,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
       chance(0.05)
     ) {
       const sib = newBaby("sibling", SURNAME);
-      addLine(`My mom gave birth to my baby ${relLabel(sib)}, ${sib.first}!`);
+      addLine(L("LIFE_AND_MY_MOM_GAVE_BIRTH_TO_2", { REL_LABEL: relLabel(sib), FIRST: sib.first }));
     }
     for (const rel of state.family.filter((who) => !who.dead && relAge(who) >= 0 && famOn(who))) {
       const age = relAge(rel);
@@ -1867,20 +1867,20 @@ document.getElementById("ageBtn").addEventListener("click", () => {
       ) {
         const birth = FAMILY_FACTS.birth(rel);
         addLine(
-          `My older sister ${rel.first} had a baby ${birth.babyKind}, ${birth.baby}. Meet my new ${birth.babyKind === "boy" ? "nephew" : "niece"}!`,
+          L("LIFE_AND_MY_OLDER_SISTER_HAD_A", { FIRST: rel.first, BABY_KIND: birth.babyKind, BABY: birth.baby, VALUE: birth.babyKind === "boy" ? "nephew" : "niece" }),
         );
       } else if (rel.kind === "auntuncle" && age >= 22 && age <= 45 && chance(0.05)) {
         const birth = FAMILY_FACTS.birth(rel);
         addLine(
-          `My ${relLabel(rel)} ${rel.first} had a baby ${birth.babyKind}, my new cousin ${birth.baby}.`,
+          L("LIFE_AND_MY_HAD_A_BABY_MY", { REL_LABEL: relLabel(rel), FIRST: rel.first, BABY_KIND: birth.babyKind, BABY: birth.baby }),
         );
       } else if (rel.kind === "cousin" && age >= 20 && age <= 42 && chance(0.05)) {
         const birth = FAMILY_FACTS.birth(rel);
-        addLine(`My cousin ${rel.first} had a baby ${birth.babyKind}, ${birth.baby}.`);
+        addLine(L("LIFE_AND_MY_COUSIN_HAD_A_BABY", { FIRST: rel.first, BABY_KIND: birth.babyKind, BABY: birth.baby }));
       } else if (rel.kind === "grandparent" && rel.g === "f" && age <= 52 && mods.extFamily && chance(0.01)) {
         const aunt = newBaby("auntuncle", rel.last);
         addLine(
-          `Surprise! My grandma ${rel.first} had a baby ${aunt.g === "m" ? "boy" : "girl"}, my new ${relLabel(aunt)} ${aunt.first}!`,
+          L("LIFE_AND_SURPRISE_MY_GRANDMA_HAD_A", { FIRST: rel.first, VALUE: aunt.g === "m" ? "boy" : "girl", REL_LABEL: relLabel(aunt), FIRST_2: aunt.first }),
         );
       }
     }
@@ -1889,7 +1889,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     who.dead = true;
     who.diedAt = state.age;
     who.diedAge = age;
-    addLine(`My ${title.toLowerCase()}, ${name}, passed away at the age of ${age}.`);
+    addLine(L("LIFE_AND_MY_PASSED_AWAY_AT_THE", { TO_LOWER_CASE: title.toLowerCase(), NAME: name, AGE: age }));
     deathQueue.push({
       name: name,
       title: title,
@@ -1932,7 +1932,7 @@ for (const fam of window.FAMILY_EVENTS || []) {
     txt: fam.d,
     min: fam.a[0],
     max: fam.a[1],
-    kind: "Family",
+    kind: FL_I18N.L("KID_EVENTS_FAMILY"),
     family: true,
     src: "fam",
     t: `${fam.r}:${fam.t}`,
@@ -1951,7 +1951,7 @@ for (const fam of window.FAMILY_EVENTS || []) {
           .replace(/\{Rel\}/g, label[0].toUpperCase() + label.slice(1))
           .replace(/\{him\}/g, pronoun === "he" ? "him" : "her")
           .replace(/\{his\}/g, pronoun === "he" ? "his" : "her")
-          .replace(/\{He\}/g, pronoun === "he" ? "He" : "She")
+          .replace(/\{He\}/g, pronoun === "he" ? "He" : FL_I18N.L("LIFE_EVENTS_SHE"))
           .replace(/\{he\}/g, pronoun);
       this.kind = relTitle(rel);
       const choose = (opts, arg) => {
@@ -1971,7 +1971,7 @@ for (const fam of window.FAMILY_EVENTS || []) {
           g: rel.g,
           age: relAge(rel),
         },
-        bars: [["Relationship", rel.rel]],
+        bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), rel.rel]],
         choices: fam.c.map(([text, cost, pick, odds, alt, then], key) => [
           fill(text),
           () => {
@@ -1993,7 +1993,7 @@ for (const rule of window.KID_SOCIAL_EVENTS || []) {
   EVENTS.push({
     min: rule.a[0],
     max: rule.a[1],
-    kind: "New Friend",
+    kind: L("WAR_AND_NEW_FRIEND"),
     ext: extEvent(rule),
     src: "social",
     t: rule.t,
@@ -2010,7 +2010,7 @@ for (const rule of window.KID_SOCIAL_EVENTS || []) {
           .replace(/\{kid\}/g, kid ? (kid.g === "m" ? "boy" : "girl") : "kid")
           .replace(/\{him\}/g, kidPronoun === "he" ? "him" : "her")
           .replace(/\{his\}/g, kidPronoun === "he" ? "his" : "her")
-          .replace(/\{He\}/g, kidPronoun === "he" ? "He" : "She")
+          .replace(/\{He\}/g, kidPronoun === "he" ? "He" : FL_I18N.L("LIFE_EVENTS_SHE"))
           .replace(/\{he\}/g, kidPronoun)
           .replace(/\{his_kid\}/g, "their")
           .replace(/\{his_parent\}/g, parentPronoun === "he" ? "his" : "her")
@@ -2018,7 +2018,7 @@ for (const rule of window.KID_SOCIAL_EVENTS || []) {
           .replace(/\{he_parent\}/g, parentPronoun)
           .replace(/\{mom\}/g, parentName)
           .replace(/\{Mom\}/g, parentName[0].toUpperCase() + parentName.slice(1));
-      this.kind = kid ? "New Friend" : parent ? parent.role : "Family";
+      this.kind = kid ? L("WAR_AND_NEW_FRIEND") : parent ? parent.role : FL_I18N.L("KID_EVENTS_FAMILY");
       const choose = (opts, arg) => {
         if ((opts = opts || {}).f && kid) {
           addFriend(kid, opts.f);
@@ -2040,7 +2040,7 @@ for (const rule of window.KID_SOCIAL_EVENTS || []) {
                   g: parent.gender,
                   age: parent.ageAtBirth + state.age,
                 },
-                bars: [["Relationship", parent.rel]],
+                bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), parent.rel]],
               }
             : {
                 who: rule.t,
@@ -2065,7 +2065,7 @@ for (const rule of window.PARENT_EVENTS || []) {
     txt: rule.d,
     min: rule.a[0],
     max: rule.a[1],
-    kind: "Family",
+    kind: FL_I18N.L("KID_EVENTS_FAMILY"),
     family: true,
     ext: extEvent(rule),
     src: "parent",
@@ -2086,39 +2086,39 @@ const sibPhrase = () => {
   const sibs = state.family.filter((sib) => sib.kind === "sibling" && !sib.dead && relAge(sib) >= 0);
   if (sibs.length) {
     if (sibs.length > 1) {
-      return "you and your siblings";
+      return L("LIFE_AND_YOU_AND_YOUR_SIBLINGS");
     } else {
-      return `you and your ${sibs[0].ageOffset > 0 ? "big" : "little"} ${relLabel(sibs[0])}`;
+      return L("LIFE_AND_YOU_AND_YOUR", { VALUE: sibs[0].ageOffset > 0 ? "big" : "little", REL_LABEL: relLabel(sibs[0]) });
     }
   } else {
     return "you";
   }
 };
 const VACATION_SPOTS = [
-  "Madrid",
-  "Paris",
-  "Rome",
-  "London",
-  "Tokyo",
+  FL_I18N.L("LIFE_AND_MADRID"),
+  FL_I18N.L("LIFE_AND_PARIS"),
+  FL_I18N.L("LIFE_AND_ROME"),
+  FL_I18N.L("MARKET_HORSES_LONDON"),
+  FL_I18N.L("LIFE_AND_TOKYO"),
   "Cancún",
-  "Orlando",
-  "Honolulu",
-  "Barcelona",
-  "Lisbon",
-  "Amsterdam",
-  "Las Vegas",
-  "Sydney",
-  "Bali",
-  "Dubai",
-  "New York",
+  FL_I18N.L("LIFE_AND_ORLANDO"),
+  FL_I18N.L("LIFE_AND_HONOLULU"),
+  FL_I18N.L("LIFE_AND_BARCELONA"),
+  FL_I18N.L("LIFE_AND_LISBON"),
+  FL_I18N.L("LIFE_AND_AMSTERDAM"),
+  L("LIFE_AND_LAS_VEGAS"),
+  FL_I18N.L("LIFE_AND_SYDNEY"),
+  FL_I18N.L("LIFE_AND_BALI"),
+  FL_I18N.L("LIFE_AND_DUBAI"),
+  L("MARKET_HORSES_NEW_YORK"),
 ];
 const MISCHIEF_WINS = [
-  "I egged my neighbor's house!",
-  "I toilet-papered the tree in my neighbor's front yard!",
-  "I rang my neighbor's doorbell and ran away!",
-  "I put salt in the sugar bowl!",
-  "I drew a mustache on a sleeping relative!",
-  "I let the air out of my neighbor's tires!",
+  L("LIFE_AND_I_EGGED_MY_NEIGHBOR_S"),
+  L("LIFE_AND_I_TOILET_PAPERED_THE_TREE"),
+  L("LIFE_AND_I_RANG_MY_NEIGHBOR_S"),
+  L("LIFE_AND_I_PUT_SALT_IN_THE"),
+  L("LIFE_AND_I_DREW_A_MUSTACHE_ON"),
+  L("LIFE_AND_I_LET_THE_AIR_OUT"),
 ];
 const parHead = (parent) => ({
   who: `${parent.first} ${SURNAME}`,
@@ -2140,42 +2140,42 @@ EVENTS.push(
   {
     min: 0,
     max: 1,
-    kind: "Mother",
+    kind: FL_I18N.L("KID_SOCIAL_MOTHER"),
     key: "once:mouth-noises",
-    ok: () => aliveParents("Mother").length > 0,
+    ok: () => aliveParents(FL_I18N.L("KID_SOCIAL_MOTHER")).length > 0,
     make() {
-      const mom = aliveParents("Mother")[0];
+      const mom = aliveParents(FL_I18N.L("KID_SOCIAL_MOTHER"))[0];
       return {
         ...parHead(mom),
         iconSrc: LEV + "mouth-noises.png",
-        title: "Mouth Noises",
-        desc: "Your mother speaks gently to you, encouraging you to make a sound.<br><br>What will you do?",
+        title: L("LIFE_AND_MOUTH_NOISES"),
+        desc: `${FL_I18N.L("LIFE_AND_YOUR_MOTHER_SPEAKS_GENTLY_TO")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            'Say "mama"',
+            L("LIFE_AND_SAY_MAMA"),
             () => {
               mom.rel = clamp(mom.rel + 8);
               return fx(
                 {
                   Happiness: 3,
                 },
-                'I said "mama" for the first time. My mom cried happy tears.',
+                L("LIFE_AND_I_SAID_MAMA_FOR_THE"),
               );
             },
           ],
           [
-            "Make another sound",
+            L("LIFE_AND_MAKE_ANOTHER_SOUND"),
             () => {
               mom.rel = clamp(mom.rel + 2);
               return fx(
                 {
                   Happiness: 1,
                 },
-                "I blew a raspberry at my mom instead of talking.",
+                L("LIFE_AND_I_BLEW_A_RASPBERRY_AT"),
               );
             },
           ],
-          ["Remain silent", () => "I stared at my mom and said nothing."],
+          [L("LIFE_AND_REMAIN_SILENT"), () => L("LIFE_AND_I_STARED_AT_MY_MOM")],
         ],
       };
     },
@@ -2183,59 +2183,59 @@ EVENTS.push(
   {
     min: 2,
     max: 4,
-    kind: "Mother",
+    kind: FL_I18N.L("KID_SOCIAL_MOTHER"),
     key: "once:lunchtime",
     ok: () => aliveParents().length > 0,
     make() {
-      const mom = aliveParents("Mother")[0] || aliveParents()[0];
+      const mom = aliveParents(FL_I18N.L("KID_SOCIAL_MOTHER"))[0] || aliveParents()[0];
       const parentWord = mom.role === "Mother" ? "mother" : "father";
       return {
         ...parHead(mom),
         iconSrc: LEV + "lunchtime.png",
-        title: "Lunchtime",
-        desc: `You're watching cartoons when your ${parentWord} offers you some lunch.<br><br>What will you eat?`,
+        title: FL_I18N.L("LIFE_AND_LUNCHTIME"),
+        desc: `${FL_I18N.L("LIFE_AND_YOU_RE_WATCHING_CARTOONS_WHEN", { PARENT_WORD: parentWord })}<br><br>${FL_I18N.L("LIFE_AND_WHAT_WILL_YOU_EAT")}`,
         choices: [
           [
-            "Mac and cheese",
+            L("LIFE_AND_MAC_AND_CHEESE"),
             () =>
               fx(
                 {
                   Happiness: 4,
                   Health: -1,
                 },
-                "I ate a big bowl of mac and cheese in front of the TV.",
+                L("LIFE_AND_I_ATE_A_BIG_BOWL"),
               ),
           ],
           [
-            "A sandwich",
+            L("LIFE_AND_A_SANDWICH"),
             () =>
               fx(
                 {
                   Happiness: 2,
                   Health: 1,
                 },
-                "I ate a sandwich while watching cartoons.",
+                L("LIFE_AND_I_ATE_A_SANDWICH_WHILE"),
               ),
           ],
           [
-            "Yogurt and fruit",
+            L("LIFE_AND_YOGURT_AND_FRUIT"),
             () =>
               fx(
                 {
                   Health: 3,
                 },
-                "I ate yogurt and fruit for lunch.",
+                L("LIFE_AND_I_ATE_YOGURT_AND_FRUIT"),
               ),
           ],
           [
-            "Banana and turkey",
+            L("LIFE_AND_BANANA_AND_TURKEY"),
             () =>
               fx(
                 {
                   Health: 2,
                   Happiness: 1,
                 },
-                "I ate a banana and some turkey for lunch.",
+                L("LIFE_AND_I_ATE_A_BANANA_AND"),
               ),
           ],
         ],
@@ -2245,8 +2245,8 @@ EVENTS.push(
   {
     min: 5,
     max: 12,
-    kind: "Friend",
-    t: "Gross Dinner",
+    kind: FL_I18N.L("KID_EVENTS_FRIEND"),
+    t: L("LIFE_AND_GROSS_DINNER"),
     make() {
       const date = person(state.age, state.age + 1);
       return {
@@ -2254,45 +2254,45 @@ EVENTS.push(
         table: null,
         bars: null,
         iconSrc: LEV + "gross-dinner.png",
-        title: "Gross Dinner",
-        desc: `You're having dinner at your friend ${date.first}'s house, and ${date.his || (date.g === "m" ? "his" : "her")} parents serve something you think is disgusting.<br><br>What will you do?`,
+        title: L("LIFE_AND_GROSS_DINNER"),
+        desc: `${FL_I18N.L("LIFE_AND_YOU_RE_HAVING_DINNER_AT", { FIRST: date.first, HIS: date.his || (date.g === "m" ? "his" : "her") })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Refuse to eat it",
+            L("LIFE_AND_REFUSE_TO_EAT_IT"),
             () =>
               fx(
                 {
                   Happiness: -1,
                 },
-                `I refused to eat dinner at ${date.first}'s house. ${date.he === "he" ? "His" : "Her"} parents were offended.`,
+                L("LIFE_AND_I_REFUSED_TO_EAT_DINNER", { FIRST: date.first, VALUE: date.he === "he" ? FL_I18N.L("WAR_AND_HIS") : FL_I18N.L("WAR_AND_HER") }),
               ),
           ],
           [
-            "Eat it anyway",
+            L("KID_SOCIAL_EAT_IT_ANYWAY"),
             () =>
               fx(
                 {
                   Health: 1,
                   Happiness: -2,
                 },
-                `I choked down a gross dinner at ${date.first}'s house to be polite.`,
+                L("LIFE_AND_I_CHOKED_DOWN_A_GROSS", { FIRST: date.first }),
               ),
           ],
           [
-            "Sneak it to the dog",
+            L("LIFE_AND_SNEAK_IT_TO_THE_DOG"),
             () =>
               chance(0.6)
                 ? fx(
                     {
                       Happiness: 3,
                     },
-                    `I fed my dinner to ${date.first}'s dog under the table. Nobody noticed!`,
+                    L("LIFE_AND_I_FED_MY_DINNER_TO", { FIRST: date.first }),
                   )
                 : fx(
                     {
                       Happiness: -3,
                     },
-                    `I got caught feeding my dinner to ${date.first}'s dog.`,
+                    L("LIFE_AND_I_GOT_CAUGHT_FEEDING_MY", { FIRST: date.first }),
                   ),
           ],
         ],
@@ -2302,21 +2302,21 @@ EVENTS.push(
   {
     min: 6,
     max: 12,
-    kind: "School",
-    t: "Picking Teams",
+    kind: FL_I18N.L("JOBS_SCHOOL"),
+    t: L("LIFE_AND_PICKING_TEAMS"),
     ok: () => !!state.school && !!state.school.classmates && !!(state.school.classmates.length >= 2),
     make() {
       const [pal, rival] = [...state.school.classmates].sort(() => Math.random() - 0.5);
       return {
-        who: "Gym Class",
+        who: L("KID_EVENTS_GYM_CLASS"),
         av: "1f3c0",
         iconSrc: LEV + "picking-teams.png",
-        title: "Picking Teams",
+        title: L("LIFE_AND_PICKING_TEAMS"),
         plain: true,
-        desc: `You're a team captain in gym class, and it's down to the last pick: ${pal.first}, who is great at sports, or ${rival.first}, who nobody ever picks.<br><br>Who will you pick?`,
+        desc: `${FL_I18N.L("LIFE_AND_YOU_RE_A_TEAM_CAPTAIN", { FIRST: pal.first, FIRST_2: rival.first })}<br><br>${FL_I18N.L("LIFE_AND_WHO_WILL_YOU_PICK")}`,
         choices: [
           [
-            `Pick ${pal.first}`,
+            FL_I18N.L("LIFE_AND_PICK", { FIRST: pal.first }),
             () => {
               pal.rel = clamp(pal.rel + 4);
               rival.rel = clamp(rival.rel - 4);
@@ -2324,28 +2324,28 @@ EVENTS.push(
                 {
                   Happiness: 2,
                 },
-                `I picked ${pal.first} for my team, and we won.`,
+                L("LIFE_AND_I_PICKED_FOR_MY_TEAM", { FIRST: pal.first }),
               );
             },
           ],
           [
-            `Pick ${rival.first}`,
+            FL_I18N.L("LIFE_AND_PICK", { FIRST: rival.first }),
             () => {
               rival.rel = clamp(rival.rel + 12);
               return fx(
                 {
                   Happiness: 3,
                 },
-                `I picked ${rival.first} for my team. ${rival.g === "m" ? "He" : "She"} was so happy to be picked.`,
+                L("LIFE_AND_I_PICKED_FOR_MY_TEAM_2", { FIRST: rival.first, VALUE: rival.g === "m" ? "He" : FL_I18N.L("LIFE_EVENTS_SHE") }),
               );
             },
           ],
           [
-            "Pick nobody",
+            L("LIFE_AND_PICK_NOBODY"),
             () => {
               pal.rel = clamp(pal.rel - 2);
               rival.rel = clamp(rival.rel - 2);
-              return "I refused to pick anyone, and the gym teacher picked for me.";
+              return L("LIFE_AND_I_REFUSED_TO_PICK_ANYONE");
             },
           ],
         ],
@@ -2355,8 +2355,8 @@ EVENTS.push(
   {
     min: 5,
     max: 17,
-    kind: "Sibling",
-    t: "Sibling Argument",
+    kind: FL_I18N.L("LIFE_AND_SIBLING"),
+    t: L("LIFE_AND_SIBLING_ARGUMENT"),
     again: 3,
     ok: () => sibOf().length > 0,
     make() {
@@ -2373,47 +2373,47 @@ EVENTS.push(
         },
         angry: true,
         iconSrc: LEV + "sibling-argument.png",
-        title: "Family Argument",
-        desc: `You and your ${rel}, ${sib.first}, are arguing over who gets to use the TV.<br><br>What will you do?`,
+        title: L("LIFE_AND_FAMILY_ARGUMENT"),
+        desc: `${FL_I18N.L("LIFE_AND_YOU_AND_YOUR_ARE_ARGUING", { REL: rel, FIRST: sib.first })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Apologize",
+            FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"),
             () => {
               sib.rel = clamp(sib.rel + 6);
-              return `I apologized to my ${rel}, ${sib.first}, and let ${him} watch TV.`;
+              return L("LIFE_AND_I_APOLOGIZED_TO_MY_AND", { REL: rel, FIRST: sib.first, HIM: him });
             },
           ],
           [
-            "Keep arguing",
+            L("FAMILY_EVENTS_KEEP_ARGUING"),
             () => {
               sib.rel = clamp(sib.rel - 6);
               return fx(
                 {
                   Happiness: -1,
                 },
-                `My ${rel}, ${sib.first}, and I argued until we were both in tears.`,
+                L("LIFE_AND_MY_AND_I_ARGUED_UNTIL", { REL: rel, FIRST: sib.first }),
               );
             },
           ],
           [
-            `Insult ${him}`,
+            FL_I18N.L("LIFE_AND_INSULT_2", { HIM: him }),
             () => {
               sib.rel = clamp(sib.rel - 12);
-              return `I insulted my ${rel}, ${sib.first}, during an argument.`;
+              return L("LIFE_AND_I_INSULTED_MY_DURING_AN", { REL: rel, FIRST: sib.first });
             },
           ],
           [
-            "Complain to my parents",
+            L("LIFE_AND_COMPLAIN_TO_MY_PARENTS"),
             () => {
               if (chance(0.5)) {
                 sib.rel = clamp(sib.rel - 8);
-                return `I told on my ${rel}, ${sib.first}, who got in trouble.`;
+                return L("LIFE_AND_I_TOLD_ON_MY_WHO", { REL: rel, FIRST: sib.first });
               }
               return fx(
                 {
                   Happiness: -3,
                 },
-                `I complained to my parents about my ${rel}, ${sib.first}, but they grounded me instead.`,
+                L("LIFE_AND_I_COMPLAINED_TO_MY_PARENTS", { REL: rel, FIRST: sib.first }),
               );
             },
           ],
@@ -2424,7 +2424,7 @@ EVENTS.push(
   {
     min: 11,
     max: 15,
-    kind: "Crush",
+    kind: FL_I18N.L("KID_EVENTS_CRUSH"),
     key: "once:first-kiss",
     ok: () => !!state.school,
     make() {
@@ -2438,51 +2438,51 @@ EVENTS.push(
         table: null,
         bars: [
           [
-            "Attractiveness",
+            FL_I18N.L("LIFE_AND_ATTRACTIVENESS"),
             date.looks,
             "",
             date.looks >= 65 ? "#2fa03b" : date.looks >= 35 ? "#f5a01f" : "#d32f2f",
           ],
         ],
         iconSrc: LEV + "first-kiss.png",
-        title: "First Kiss",
-        desc: `Your classmate ${date.first} leans in for a kiss behind the bleachers.<br><br>What will you do?`,
+        title: L("LIFE_AND_FIRST_KISS"),
+        desc: `${FL_I18N.L("LIFE_AND_YOUR_CLASSMATE_LEANS_IN_FOR", { FIRST: date.first })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Kiss with tongue",
+            L("LIFE_AND_KISS_WITH_TONGUE"),
             () =>
               chance(0.65)
                 ? fx(
                     {
                       Happiness: 8,
                     },
-                    `I had my first kiss with ${date.first}. It was magical.`,
+                    L("LIFE_AND_I_HAD_MY_FIRST_KISS", { FIRST: date.first }),
                   )
                 : fx(
                     {
                       Happiness: -4,
                     },
-                    `I tried to kiss ${date.first} with tongue, and it was really awkward.`,
+                    L("LIFE_AND_I_TRIED_TO_KISS_WITH", { FIRST: date.first }),
                   ),
           ],
           [
-            "Kiss without tongue",
+            L("LIFE_AND_KISS_WITHOUT_TONGUE"),
             () =>
               fx(
                 {
                   Happiness: 6,
                 },
-                `I had my first kiss with ${date.first}.`,
+                L("LIFE_AND_I_HAD_MY_FIRST_KISS_2", { FIRST: date.first }),
               ),
           ],
           [
-            "Run away",
+            L("KID_EVENTS_RUN_AWAY"),
             () =>
               fx(
                 {
                   Happiness: -1,
                 },
-                `I ran away when ${date.first} tried to kiss me.`,
+                L("LIFE_AND_I_RAN_AWAY_WHEN_TRIED", { FIRST: date.first }),
               ),
           ],
         ],
@@ -2492,12 +2492,12 @@ EVENTS.push(
   {
     min: 10,
     max: 15,
-    kind: "Growing Up",
+    kind: L("KID_EVENTS_GROWING_UP"),
     key: "once:first-period",
     ok: () => PG() === "f" && !state.firstPeriod,
     make() {
       state.firstPeriod = state.age;
-      const mom = aliveParents("Mother")[0];
+      const mom = aliveParents(FL_I18N.L("KID_SOCIAL_MOTHER"))[0];
       const sib = state.family.find(
         (member) =>
           member.kind === "sibling" && member.g === "f" && !member.dead && relAge(member) > state.age,
@@ -2505,16 +2505,16 @@ EVENTS.push(
       return {
         plain: true,
         iconSrc: LEV + "first-period.png",
-        title: "Period",
-        desc: "You just got your first period.<br><br>What will you do?",
+        title: FL_I18N.L("LIFE_AND_PERIOD"),
+        desc: `${FL_I18N.L("LIFE_AND_YOU_JUST_GOT_YOUR_FIRST")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           ...(mom
             ? [
                 [
-                  "Tell my mother",
+                  L("LIFE_AND_TELL_MY_MOTHER"),
                   () => {
                     mom.rel = clamp(mom.rel + 6);
-                    return "I told my mom I got my first period. She helped me with everything.";
+                    return L("LIFE_AND_I_TOLD_MY_MOM_I");
                   },
                 ],
               ]
@@ -2522,32 +2522,32 @@ EVENTS.push(
           ...(sib
             ? [
                 [
-                  "Tell my sister",
+                  L("LIFE_AND_TELL_MY_SISTER"),
                   () => {
                     sib.rel = clamp(sib.rel + 6);
-                    return `I told my sister, ${sib.first}, about my first period.`;
+                    return L("LIFE_AND_I_TOLD_MY_SISTER_ABOUT", { FIRST: sib.first });
                   },
                 ],
               ]
             : []),
           [
-            "Tell a friend",
+            L("LIFE_AND_TELL_A_FRIEND"),
             () =>
               fx(
                 {
                   Happiness: 2,
                 },
-                "I told a friend about my first period.",
+                L("LIFE_AND_I_TOLD_A_FRIEND_ABOUT"),
               ),
           ],
           [
-            "Keep it a secret",
+            L("LIFE_AND_KEEP_IT_A_SECRET"),
             () =>
               fx(
                 {
                   Happiness: -2,
                 },
-                "I got my first period and kept it a secret.",
+                L("LIFE_AND_I_GOT_MY_FIRST_PERIOD"),
               ),
           ],
         ],
@@ -2557,7 +2557,7 @@ EVENTS.push(
   {
     min: 17,
     max: 17,
-    kind: "School",
+    kind: FL_I18N.L("JOBS_SCHOOL"),
     key: "once:prom-royalty",
     ok: () => !!state.school && state.school.level === "High School",
     make() {
@@ -2573,26 +2573,26 @@ EVENTS.push(
             {
               Happiness: 12,
             },
-            `I was crowned prom ${crown}!`,
+            L("LIFE_AND_I_WAS_CROWNED_PROM", { CROWN: crown }),
           );
         } else {
           return fx(
             {
               Happiness: -5,
             },
-            `I was nominated for prom ${crown}, but I lost.`,
+            L("LIFE_AND_I_WAS_NOMINATED_FOR_PROM", { CROWN: crown }),
           );
         }
       };
       return {
         plain: true,
         iconSrc: LEV + "prom-royalty.png",
-        title: "Prom Royalty",
-        desc: `You've been nominated for prom ${crown}!<br><br>What will you do?`,
+        title: L("LIFE_AND_PROM_ROYALTY"),
+        desc: `${FL_I18N.L("LIFE_AND_YOU_VE_BEEN_NOMINATED_FOR", { CROWN: crown })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
-          ["Campaign hard", () => roll(0.25)],
-          ["Let the votes decide", () => roll(0.1)],
-          ["Drop out of the race", () => `I dropped out of the race for prom ${crown}.`],
+          [L("WORK_EVENTS_CAMPAIGN_HARD"), () => roll(0.25)],
+          [L("LIFE_AND_LET_THE_VOTES_DECIDE"), () => roll(0.1)],
+          [L("LIFE_AND_DROP_OUT_OF_THE_RACE"), () => L("LIFE_AND_I_DROPPED_OUT_OF_THE", { CROWN: crown })],
         ],
       };
     },
@@ -2600,8 +2600,8 @@ EVENTS.push(
   {
     min: 12,
     max: 17,
-    kind: "Classmate",
-    t: "School Fight",
+    kind: FL_I18N.L("SALON_SURGERY_CLASSMATE"),
+    t: L("LIFE_AND_SCHOOL_FIGHT"),
     again: 3,
     school: true,
     ok: () => !!state.school && !!state.school.classmates && !!state.school.classmates.length,
@@ -2617,11 +2617,11 @@ EVENTS.push(
         },
         angry: true,
         iconSrc: LEV + "school-fight.png",
-        title: "School Fight",
-        desc: `${classmate.first} shoves you in the hallway and wants to fight.<br><br>What will you do?`,
+        title: L("LIFE_AND_SCHOOL_FIGHT"),
+        desc: `${FL_I18N.L("LIFE_AND_SHOVES_YOU_IN_THE_HALLWAY", { FIRST: classmate.first })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Fight back",
+            L("KID_EVENTS_FIGHT_BACK"),
             () => {
               classmate.rel = clamp(classmate.rel - 15);
               if (chance(0.35)) {
@@ -2632,7 +2632,7 @@ EVENTS.push(
                   {
                     Happiness: 3,
                   },
-                  `I got into a fight with ${classmate.first} in the hallway and won.`,
+                  L("LIFE_AND_I_GOT_INTO_A_FIGHT", { FIRST: classmate.first }),
                 );
               } else {
                 return fx(
@@ -2640,26 +2640,26 @@ EVENTS.push(
                     Health: -rint(5, 12),
                     Happiness: -4,
                   },
-                  `I got into a fight with ${classmate.first} in the hallway and lost.`,
+                  L("LIFE_AND_I_GOT_INTO_A_FIGHT_2", { FIRST: classmate.first }),
                 );
               }
             },
           ],
           [
-            "Walk away",
+            L("MILEV_GREENBERETS_WALK_AWAY"),
             () =>
               fx(
                 {
                   Happiness: -2,
                 },
-                `I walked away when ${classmate.first} tried to start a fight.`,
+                L("LIFE_AND_I_WALKED_AWAY_WHEN_TRIED", { FIRST: classmate.first }),
               ),
           ],
           [
-            "Report it to a teacher",
+            L("LIFE_EVENTS_REPORT_IT_TO_A_TEACHER"),
             () => {
               classmate.rel = clamp(classmate.rel - 8);
-              return `I reported ${classmate.first} to a teacher for trying to fight me.`;
+              return L("LIFE_AND_I_REPORTED_TO_A_TEACHER", { FIRST: classmate.first });
             },
           ],
         ],
@@ -2669,47 +2669,47 @@ EVENTS.push(
   {
     min: 15,
     max: 17,
-    kind: "Party",
-    t: "House Party",
+    kind: FL_I18N.L("KID_EVENTS_PARTY"),
+    t: L("FAMILY_EVENTS_HOUSE_PARTY"),
     again: 2,
     ok: () => aliveParents().length > 0,
     make: () => ({
       plain: true,
       iconSrc: LEV + "house-party.png",
-      title: "House Party",
-      desc: "Your parents are going out of town for the weekend. You're thinking about throwing a house party.<br><br>What will you do?",
+      title: L("FAMILY_EVENTS_HOUSE_PARTY"),
+      desc: `${FL_I18N.L("LIFE_AND_YOUR_PARENTS_ARE_GOING_OUT")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "Ask for permission",
+          L("LIFE_AND_ASK_FOR_PERMISSION"),
           () => {
             if (chance(0.4)) {
               setTimeout(() => partyPlanning(true), 300);
-              return "My parents said I could throw a party while they were away!";
+              return L("LIFE_AND_MY_PARENTS_SAID_I_COULD");
             }
             return fx(
               {
                 Happiness: -2,
               },
-              "I asked my parents if I could throw a party, and they said no.",
+              L("LIFE_AND_I_ASKED_MY_PARENTS_IF"),
             );
           },
         ],
         [
-          "Throw it without asking",
+          L("LIFE_AND_THROW_IT_WITHOUT_ASKING"),
           () => {
             setTimeout(() => partyPlanning(false), 300);
-            return "I decided to throw a party while my parents were away, without telling them.";
+            return L("LIFE_AND_I_DECIDED_TO_THROW_A");
           },
         ],
-        ["Don't throw a party", () => "I decided not to throw a party."],
+        [L("LIFE_AND_DON_T_THROW_A_PARTY"), () => L("LIFE_AND_I_DECIDED_NOT_TO_THROW")],
       ],
     }),
   },
   {
     min: 13,
     max: 17,
-    kind: "Parents",
-    t: "Parents Disapprove",
+    kind: FL_I18N.L("RELATIONSHIPS_AND_PARENTS"),
+    t: L("LIFE_AND_PARENTS_DISAPPROVE"),
     ok: () => !!mainLover() && aliveParents().length > 0,
     make() {
       const lover = mainLover();
@@ -2720,37 +2720,37 @@ EVENTS.push(
         ...parHead(parents[0]),
         angry: true,
         iconSrc: LEV + "parents-disapprove.png",
-        title: "Parents Disapprove",
-        desc: `Your parents found out your ${title}, ${lover.first}, has been sleeping over, and they're not happy about it.<br><br>What will you do?`,
+        title: L("LIFE_AND_PARENTS_DISAPPROVE"),
+        desc: `${FL_I18N.L("LIFE_AND_YOUR_PARENTS_FOUND_OUT_YOUR", { TITLE: title, FIRST: lover.first })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Promise it won't happen again",
+            L("LIFE_AND_PROMISE_IT_WON_T_HAPPEN"),
             () => {
               parents.forEach((rel) => (rel.rel = clamp(rel.rel + 3)));
-              return `I promised my parents ${lover.first} wouldn't sleep over again.`;
+              return L("LIFE_AND_I_PROMISED_MY_PARENTS_WOULDN", { FIRST: lover.first });
             },
           ],
           [
-            "Argue with them",
+            L("WORK_EVENTS_ARGUE_WITH_THEM"),
             () => {
               parents.forEach((rel) => (rel.rel = clamp(rel.rel - 8)));
               return fx(
                 {
                   Happiness: -2,
                 },
-                `I argued with my parents about my ${title}, ${lover.first}, sleeping over.`,
+                L("LIFE_AND_I_ARGUED_WITH_MY_PARENTS", { TITLE: title, FIRST: lover.first }),
               );
             },
           ],
           [
-            "Sneak around anyway",
+            L("LIFE_AND_SNEAK_AROUND_ANYWAY"),
             () => {
               if (chance(0.5)) {
                 return fx(
                   {
                     Happiness: 3,
                   },
-                  `I kept sneaking my ${title}, ${lover.first}, over without my parents knowing.`,
+                  L("LIFE_AND_I_KEPT_SNEAKING_MY_OVER", { TITLE: title, FIRST: lover.first }),
                 );
               }
               parents.forEach((rel) => (rel.rel = clamp(rel.rel - 10)));
@@ -2758,19 +2758,19 @@ EVENTS.push(
                 {
                   Happiness: -4,
                 },
-                `My parents caught me sneaking ${lover.first} over and grounded me.`,
+                L("LIFE_AND_MY_PARENTS_CAUGHT_ME_SNEAKING", { FIRST: lover.first }),
               );
             },
           ],
           [
-            `Break up with ${him}`,
+            L("RELATIONSHIPS_AND_BREAK_UP_WITH_2", { HIM: him }),
             () => {
               toEx(lover);
               return fx(
                 {
                   Happiness: -6,
                 },
-                `My parents made me break up with my ${title}, ${lover.first}.`,
+                L("LIFE_AND_MY_PARENTS_MADE_ME_BREAK", { TITLE: title, FIRST: lover.first }),
               );
             },
           ],
@@ -2781,8 +2781,8 @@ EVENTS.push(
   {
     min: 16,
     max: 60,
-    kind: "Love",
-    t: "Premarital Relations",
+    kind: FL_I18N.L("RELATIONSHIPS_AND_LOVE"),
+    t: L("LIFE_AND_PREMARITAL_RELATIONS"),
     again: 4,
     ok: () => {
       const lover = mainLover();
@@ -2800,11 +2800,11 @@ EVENTS.push(
           age: loverAge(lover),
         },
         iconSrc: LEV + "premarital.png",
-        title: "Premarital Relations",
-        desc: `Your ${title}, ${lover.first}, wants to take your relationship to the next level.<br><br>What will you do?`,
+        title: L("LIFE_AND_PREMARITAL_RELATIONS"),
+        desc: `${FL_I18N.L("LIFE_AND_YOUR_WANTS_TO_TAKE_YOUR", { TITLE: title, FIRST: lover.first })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Agree",
+            FL_I18N.L("MILEV_DELTA_AGREE"),
             () => {
               lover.intimate = true;
               state.notVirgin = true;
@@ -2826,22 +2826,22 @@ EVENTS.push(
                 {
                   Happiness: 6,
                 },
-                `My ${title}, ${lover.first}, and I took our relationship to the next level.`,
+                L("LIFE_AND_MY_AND_I_TOOK_OUR", { TITLE: title, FIRST: lover.first }),
               );
             },
           ],
           [
-            "Wait until marriage",
+            L("LIFE_AND_WAIT_UNTIL_MARRIAGE"),
             () => {
               lover.rel = clamp(lover.rel - rint(2, 8));
-              return `I told my ${title}, ${lover.first}, I want to wait until marriage.`;
+              return L("LIFE_AND_I_TOLD_MY_I_WANT", { TITLE: title, FIRST: lover.first });
             },
           ],
           [
-            "Not yet",
+            L("ACCOUNT_MARKET_NOT_YET"),
             () => {
               lover.rel = clamp(lover.rel - 2);
-              return `I told my ${title}, ${lover.first}, I'm not ready yet.`;
+              return L("LIFE_AND_I_TOLD_MY_I_M", { TITLE: title, FIRST: lover.first });
             },
           ],
         ],
@@ -2858,8 +2858,8 @@ EVENTS.push(
   {
     min: 18,
     max: 100,
-    kind: "Pets",
-    t: "Pet Kidnapping",
+    kind: FL_I18N.L("RELATIONSHIPS_AND_PETS"),
+    t: L("LIFE_AND_PET_KIDNAPPING"),
     again: 15,
     ok: () => homePets().length > 0,
     make() {
@@ -2882,19 +2882,19 @@ EVENTS.push(
         );
       };
       return {
-        who: "Pet Kidnappers",
+        who: L("LIFE_AND_PET_KIDNAPPERS"),
         av: "1f6a8",
         iconSrc: LEV + "pet-kidnapping.png",
-        title: "Pet Kidnapping",
+        title: L("LIFE_AND_PET_KIDNAPPING"),
         plain: true,
-        desc: `Criminals kidnapped your ${species}, ${pet.name}, and are demanding ${usd(ransom)} for ${petHis(pet)} safe return.<br><br>What will you do?`,
+        desc: `${FL_I18N.L("LIFE_AND_CRIMINALS_KIDNAPPED_YOUR_AND_ARE", { SPECIES: species, NAME: pet.name, USD: usd(ransom), PET_HIS: petHis(pet) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            `Pay the ransom (${usd(ransom)})`,
+            L("LIFE_AND_PAY_THE_RANSOM", { USD: usd(ransom) }),
             () => {
               if (state.money < ransom) {
                 return pay(
-                  `I couldn't afford the ransom for my ${species}, ${pet.name}, and never saw ${him} again.`,
+                  L("LIFE_AND_I_COULDN_T_AFFORD_THE", { SPECIES: species, NAME: pet.name, HIM: him }),
                 );
               }
               state.money -= ransom;
@@ -2904,34 +2904,34 @@ EVENTS.push(
                     {
                       Happiness: 3,
                     },
-                    `I paid ${usd(ransom)} to get my ${species}, ${pet.name}, back from kidnappers.`,
+                    L("LIFE_AND_I_PAID_TO_GET_MY", { USD: usd(ransom), SPECIES: species, NAME: pet.name }),
                   )
-                : pay(`I paid the kidnappers, but they never returned my ${species}, ${pet.name}.`);
+                : pay(L("LIFE_AND_I_PAID_THE_KIDNAPPERS_BUT", { SPECIES: species, NAME: pet.name }));
             },
           ],
           [
-            "Call the police",
+            L("WORK_EVENTS_CALL_THE_POLICE"),
             () =>
               chance(0.5)
                 ? fx(
                     {
                       Happiness: 5,
                     },
-                    `The police rescued my ${species}, ${pet.name}, from kidnappers!`,
+                    L("LIFE_AND_THE_POLICE_RESCUED_MY_FROM", { SPECIES: species, NAME: pet.name }),
                   )
-                : pay(`The police couldn't find my kidnapped ${species}, ${pet.name}.`),
+                : pay(L("LIFE_AND_THE_POLICE_COULDN_T_FIND", { SPECIES: species, NAME: pet.name })),
           ],
           [
-            "Refuse to pay",
+            L("LIFE_AND_REFUSE_TO_PAY"),
             () =>
               chance(0.3)
                 ? fx(
                     {
                       Happiness: 4,
                     },
-                    `I refused to pay the kidnappers, and my ${species}, ${pet.name}, escaped and came home on ${petHis(pet)} own!`,
+                    L("LIFE_AND_I_REFUSED_TO_PAY_THE", { SPECIES: species, NAME: pet.name, PET_HIS: petHis(pet) }),
                   )
-                : pay(`I refused to pay the kidnappers, and I never saw my ${species}, ${pet.name}, again.`),
+                : pay(L("LIFE_AND_I_REFUSED_TO_PAY_THE_2", { SPECIES: species, NAME: pet.name })),
           ],
         ],
       };
@@ -2940,60 +2940,60 @@ EVENTS.push(
   {
     min: 16,
     max: 80,
-    kind: "Emergency",
-    t: "Emergency Rescue",
+    kind: FL_I18N.L("LIFE_AND_EMERGENCY"),
+    t: L("LIFE_AND_EMERGENCY_RESCUE"),
     again: 8,
     make() {
       const scene = any([
-        "a child drowning in a lake",
-        "a man trapped in a burning car",
-        "a woman who fell onto the subway tracks",
-        "a kid stuck on thin ice",
+        L("LIFE_AND_A_CHILD_DROWNING_IN_A"),
+        L("LIFE_AND_A_MAN_TRAPPED_IN_A"),
+        L("LIFE_AND_A_WOMAN_WHO_FELL_ONTO"),
+        L("LIFE_AND_A_KID_STUCK_ON_THIN"),
       ]);
       return {
-        who: "Emergency",
+        who: FL_I18N.L("LIFE_AND_EMERGENCY"),
         av: "1f6a8",
         iconSrc: LEV + "emergency-rescue.png",
-        title: "Emergency Rescue",
+        title: L("LIFE_AND_EMERGENCY_RESCUE"),
         plain: true,
-        desc: `You see ${scene}!<br><br>What will you do?`,
+        desc: `${FL_I18N.L("LIFE_AND_YOU_SEE", { SCENE: scene })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Jump in and help",
+            L("LIFE_AND_JUMP_IN_AND_HELP"),
             () =>
               chance(0.75)
                 ? fx(
                     {
                       Happiness: 10,
                     },
-                    `I rescued ${scene.replace(/^a /, "a ")}. People are calling me a hero!`,
+                    L("LIFE_AND_I_RESCUED_PEOPLE_ARE_CALLING", { REPLACE: scene.replace(/^a /, "a ") }),
                   )
                 : fx(
                     {
                       Health: -rint(5, 15),
                       Happiness: -3,
                     },
-                    `I tried to rescue ${scene}, but I got hurt in the process.`,
+                    L("LIFE_AND_I_TRIED_TO_RESCUE_BUT", { SCENE: scene }),
                   ),
           ],
           [
-            "Call 911",
+            L("LIFE_AND_CALL_911"),
             () =>
               fx(
                 {
                   Happiness: 2,
                 },
-                `I called 911 when I saw ${scene}. Help arrived in time.`,
+                L("LIFE_AND_I_CALLED_911_WHEN_I", { SCENE: scene }),
               ),
           ],
           [
-            "Ignore it",
+            L("MILEV_GENERAL_IGNORE_IT"),
             () =>
               fx(
                 {
                   Happiness: -4,
                 },
-                `I ignored ${scene}. I can't stop thinking about it.`,
+                L("LIFE_AND_I_IGNORED_I_CAN_T", { SCENE: scene }),
               ),
           ],
         ],
@@ -3003,53 +3003,53 @@ EVENTS.push(
   {
     min: 14,
     max: 90,
-    kind: "Crime",
-    t: "Witnessed Crime",
+    kind: FL_I18N.L("SETUP_AND_CRIME"),
+    t: L("LIFE_AND_WITNESSED_CRIME"),
     again: 8,
     make() {
       const scene = any([
-        "mugging an old woman",
-        "breaking into a car",
-        "shoplifting from a store",
-        "spray painting a wall",
+        L("LIFE_AND_MUGGING_AN_OLD_WOMAN"),
+        L("LIFE_AND_BREAKING_INTO_A_CAR"),
+        L("LIFE_AND_SHOPLIFTING_FROM_A_STORE"),
+        L("LIFE_AND_SPRAY_PAINTING_A_WALL"),
       ]);
       return {
-        who: "Witness",
+        who: FL_I18N.L("LIFE_AND_WITNESS"),
         av: "1f694",
         iconSrc: LEV + "witnessed-crime.png",
-        title: "Witnessed Crime",
+        title: L("LIFE_AND_WITNESSED_CRIME"),
         plain: true,
-        desc: `You see someone ${scene}.<br><br>What will you do?`,
+        desc: `${FL_I18N.L("LIFE_AND_YOU_SEE_SOMEONE", { SCENE: scene })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Report it",
+            L("MILEV_GENERAL_REPORT_IT"),
             () =>
               fx(
                 {
                   Happiness: 2,
                 },
-                `I reported someone I saw ${scene} to the police.`,
+                L("LIFE_AND_I_REPORTED_SOMEONE_I_SAW", { SCENE: scene }),
               ),
           ],
           [
-            "Intervene",
+            FL_I18N.L("LIFE_AND_INTERVENE"),
             () =>
               chance(0.6)
                 ? fx(
                     {
                       Happiness: 6,
                     },
-                    `I stopped someone from ${scene}!`,
+                    L("LIFE_AND_I_STOPPED_SOMEONE_FROM", { SCENE: scene }),
                   )
                 : fx(
                     {
                       Health: -rint(5, 12),
                       Happiness: -3,
                     },
-                    `I tried to stop someone from ${scene} and got hurt.`,
+                    L("LIFE_AND_I_TRIED_TO_STOP_SOMEONE", { SCENE: scene }),
                   ),
           ],
-          ["Avoid it", () => `I saw someone ${scene} and walked away.`],
+          [L("LIFE_AND_AVOID_IT"), () => L("LIFE_AND_I_SAW_SOMEONE_AND_WALKED", { SCENE: scene })],
         ],
       };
     },
@@ -3057,9 +3057,9 @@ EVENTS.push(
   {
     min: 3,
     max: 90,
-    kind: "Family",
+    kind: FL_I18N.L("KID_EVENTS_FAMILY"),
     src: "family",
-    t: "Quality Time",
+    t: L("LIFE_AND_QUALITY_TIME"),
     w: 3,
     again: 3,
     ok: () => qtPool().length > 0,
@@ -3072,11 +3072,11 @@ EVENTS.push(
         ...famHead(pal),
         kindText: capWords(role),
         iconSrc: "emoji/1f570-fe0f.png",
-        title: "Quality Time",
-        desc: `Your ${role}, ${pal.first}, wants to ${verb}.<br><br>Will you go with ${pr.him}?`,
+        title: L("LIFE_AND_QUALITY_TIME"),
+        desc: `${FL_I18N.L("LIFE_AND_YOUR_WANTS_TO", { ROLE: role, FIRST: pal.first, VERB: verb })}<br><br>${FL_I18N.L("LIFE_AND_WILL_YOU_GO_WITH", { HIM: pr.him })}`,
         choices: [
           [
-            "Of course I will",
+            L("LIFE_AND_OF_COURSE_I_WILL"),
             () => {
               const base = rint(10, 100);
               const score = Math.max(10, Math.min(100, base + rint(-30, 30)));
@@ -3089,29 +3089,29 @@ EVENTS.push(
                 "",
               );
               return {
-                msg: `My ${role}, ${pal.first}, and I ${phrase}.`,
-                title: base >= 35 ? any(["Bonding", "Quality time", "Family fun"]) : "Awkward",
+                msg: L("LIFE_AND_MY_AND_I", { ROLE: role, FIRST: pal.first, PHRASE: phrase }),
+                title: base >= 35 ? any([FL_I18N.L("LIFE_AND_BONDING"), L("RELATIONSHIPS_AND_QUALITY_TIME"), L("LIFE_AND_FAMILY_FUN")]) : FL_I18N.L("WAR_AND_AWKWARD"),
                 bars: joyBars(base, score, pr),
-                text: `You and your ${role}, ${pal.first}, ${phrase}.`,
+                text: L("LIFE_AND_YOU_AND_YOUR_2", { ROLE: role, FIRST: pal.first, PHRASE: phrase }),
               };
             },
           ],
           [
-            "I'm too busy right now",
+            L("LIFE_AND_I_M_TOO_BUSY_RIGHT"),
             () => {
               pal.rel = clamp(pal.rel - rint(3, 7));
-              return `I told my ${role}, ${pal.first}, I was too busy to spend time with ${pr.him}.`;
+              return L("LIFE_AND_I_TOLD_MY_I_WAS", { ROLE: role, FIRST: pal.first, HIM: pr.him });
             },
           ],
           [
-            `Argue with ${pr.him}`,
+            L("LIFE_AND_ARGUE_WITH", { HIM: pr.him }),
             () => {
               pal.rel = clamp(pal.rel - rint(6, 12));
               return fx(
                 {
                   Happiness: -2,
                 },
-                `My ${role}, ${pal.first}, wanted to spend time with me, and we ended up arguing.`,
+                L("LIFE_AND_MY_WANTED_TO_SPEND_TIME", { ROLE: role, FIRST: pal.first }),
               );
             },
           ],
@@ -3122,9 +3122,9 @@ EVENTS.push(
   {
     min: 18,
     max: 90,
-    kind: "Family",
+    kind: FL_I18N.L("KID_EVENTS_FAMILY"),
     src: "adult",
-    t: "Spat",
+    t: FL_I18N.L("LIFE_AND_SPAT"),
     w: 3,
     again: 3,
     ok: () => famPool().length > 0,
@@ -3135,47 +3135,47 @@ EVENTS.push(
       const topic = any([
         "money",
         "politics",
-        "the holidays",
-        "your love life",
-        "your career choices",
-        "an old family grudge",
-        "how you live your life",
+        L("LIFE_AND_THE_HOLIDAYS"),
+        L("LIFE_AND_YOUR_LOVE_LIFE"),
+        L("LIFE_AND_YOUR_CAREER_CHOICES"),
+        L("LIFE_AND_AN_OLD_FAMILY_GRUDGE"),
+        L("LIFE_AND_HOW_YOU_LIVE_YOUR_LIFE"),
       ]);
       return {
         ...famHead(pal),
         angry: true,
         iconSrc: LEV + "spat.png",
-        title: "Spat",
-        desc: `You and your ${role}, ${pal.first}, are having a disagreement about ${topic}.<br><br>What will you do?`,
+        title: FL_I18N.L("LIFE_AND_SPAT"),
+        desc: `${FL_I18N.L("LIFE_AND_YOU_AND_YOUR_ARE_HAVING", { ROLE: role, FIRST: pal.first, TOPIC: topic })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Apologize",
+            FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"),
             () => {
               pal.rel = clamp(pal.rel + rint(3, 8));
-              return `I apologized to my ${role}, ${pal.first}, after we disagreed about ${topic}.`;
+              return L("LIFE_AND_I_APOLOGIZED_TO_MY_AFTER", { ROLE: role, FIRST: pal.first, TOPIC: topic });
             },
           ],
           [
-            "Disagree",
+            FL_I18N.L("LIFE_AND_DISAGREE"),
             () => {
               pal.rel = clamp(pal.rel - rint(3, 8));
-              return `My ${role}, ${pal.first}, and I agreed to disagree about ${topic}.`;
+              return L("LIFE_AND_MY_AND_I_AGREED_TO", { ROLE: role, FIRST: pal.first, TOPIC: topic });
             },
           ],
           [
-            `Insult ${male}`,
+            FL_I18N.L("LIFE_AND_INSULT_3", { MALE: male }),
             () => {
               pal.rel = clamp(pal.rel - rint(10, 18));
               return fx(
                 {
                   Happiness: -2,
                 },
-                `I insulted my ${role}, ${pal.first}, during an argument about ${topic}.`,
+                L("LIFE_AND_I_INSULTED_MY_DURING_AN_2", { ROLE: role, FIRST: pal.first, TOPIC: topic }),
               );
             },
           ],
           [
-            `Fight ${male}`,
+            FL_I18N.L("LIFE_AND_FIGHT", { MALE: male }),
             () => {
               pal.rel = clamp(pal.rel - rint(15, 25));
               if (chance(0.5)) {
@@ -3183,7 +3183,7 @@ EVENTS.push(
                   {
                     Happiness: 1,
                   },
-                  `I got into a fistfight with my ${role}, ${pal.first}, and won.`,
+                  L("LIFE_AND_I_GOT_INTO_A_FISTFIGHT", { ROLE: role, FIRST: pal.first }),
                 );
               } else {
                 return runFx(
@@ -3191,7 +3191,7 @@ EVENTS.push(
                     he: -rint(4, 10),
                     hit: 1,
                   },
-                  `My ${role}, ${pal.first}, beat me up during a family fight.`,
+                  L("LIFE_AND_MY_BEAT_ME_UP_DURING", { ROLE: role, FIRST: pal.first }),
                 );
               }
             },
@@ -3203,9 +3203,9 @@ EVENTS.push(
   {
     min: 21,
     max: 90,
-    kind: "Child",
+    kind: FL_I18N.L("AVATAR_AND_CHILD"),
     src: "adult",
-    t: "Child Behavior",
+    t: L("LIFE_AND_CHILD_BEHAVIOR"),
     w: 3,
     again: 3,
     ok: () => myKids().length > 0,
@@ -3218,24 +3218,24 @@ EVENTS.push(
       const trait = any(
         age < 6
           ? [
-              "threw a tantrum in the grocery store",
-              "drew on the walls with crayons",
-              "bit another kid at daycare",
-              "flushed your keys down the toilet",
+              L("LIFE_AND_THREW_A_TANTRUM_IN_THE"),
+              L("LIFE_AND_DREW_ON_THE_WALLS_WITH"),
+              L("LIFE_AND_BIT_ANOTHER_KID_AT_DAYCARE"),
+              L("LIFE_AND_FLUSHED_YOUR_KEYS_DOWN_THE"),
             ]
           : age < 13
             ? [
-                "got sent to the principal's office",
-                "lied about finishing homework",
-                "broke a neighbor's window",
-                "stole candy from the store",
+                L("LIFE_AND_GOT_SENT_TO_THE_PRINCIPAL"),
+                L("LIFE_AND_LIED_ABOUT_FINISHING_HOMEWORK"),
+                L("LIFE_AND_BROKE_A_NEIGHBOR_S_WINDOW"),
+                L("LIFE_AND_STOLE_CANDY_FROM_THE_STORE"),
               ]
             : [
-                "snuck out of the house at night",
-                "got caught skipping school",
-                "came home drunk",
-                "crashed your car",
-                "got caught vaping",
+                L("LIFE_AND_SNUCK_OUT_OF_THE_HOUSE"),
+                L("LIFE_AND_GOT_CAUGHT_SKIPPING_SCHOOL"),
+                L("LIFE_AND_CAME_HOME_DRUNK"),
+                L("LIFE_AND_CRASHED_YOUR_CAR"),
+                L("LIFE_AND_GOT_CAUGHT_VAPING"),
               ],
       );
       return {
@@ -3248,45 +3248,45 @@ EVENTS.push(
         },
         angry: true,
         iconSrc: LEV + "child-behavior.png",
-        title: "Child Behavior",
-        desc: `Your ${role}, ${kid.first}, ${trait}.<br><br>What will you do?`,
+        title: L("LIFE_AND_CHILD_BEHAVIOR"),
+        desc: `${FL_I18N.L("LIFE_AND_YOUR", { ROLE: role, FIRST: kid.first, TRAIT: trait })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Ignore it",
+            L("MILEV_GENERAL_IGNORE_IT"),
             () => {
               kid.rel = clamp(kid.rel + 1);
               kid.brat = (kid.brat || 0) + 1;
-              return `My ${role}, ${kid.first}, ${trait}. I ignored it.`;
+              return L("LIFE_AND_MY_I_IGNORED_IT", { ROLE: role, FIRST: kid.first, TRAIT: trait });
             },
           ],
           [
-            `Discipline ${him}`,
+            FL_I18N.L("LIFE_AND_DISCIPLINE", { HIM: him }),
             () => {
               kid.rel = clamp(kid.rel - rint(2, 6));
               kid.brat = Math.max(0, (kid.brat || 0) - 1);
-              return `I disciplined my ${role}, ${kid.first}, after ${he} ${trait}.`;
+              return L("LIFE_AND_I_DISCIPLINED_MY_AFTER", { ROLE: role, FIRST: kid.first, HE: he, TRAIT: trait });
             },
           ],
           [
-            "Discuss it",
+            L("LIFE_AND_DISCUSS_IT"),
             () => {
               if (chance(0.6)) {
                 kid.rel = clamp(kid.rel + rint(3, 7));
                 kid.brat = 0;
-                return `I had a talk with my ${role}, ${kid.first}, after ${he} ${trait}. ${he === "he" ? "He" : "She"} promised to do better.`;
+                return L("LIFE_AND_I_HAD_A_TALK_WITH", { ROLE: role, FIRST: kid.first, HE: he, TRAIT: trait, VALUE: he === "he" ? "He" : FL_I18N.L("LIFE_EVENTS_SHE") });
               }
-              return `I tried to talk to my ${role}, ${kid.first}, after ${he} ${trait}, but ${he} didn't listen.`;
+              return L("LIFE_AND_I_TRIED_TO_TALK_TO", { ROLE: role, FIRST: kid.first, HE: he, TRAIT: trait, HE_2: he });
             },
           ],
           [
-            `Yell at ${him}`,
+            L("LIFE_AND_YELL_AT", { HIM: him }),
             () => {
               kid.rel = clamp(kid.rel - rint(8, 14));
               return fx(
                 {
                   Happiness: -1,
                 },
-                `I yelled at my ${role}, ${kid.first}, after ${he} ${trait}.`,
+                L("LIFE_AND_I_YELLED_AT_MY_AFTER", { ROLE: role, FIRST: kid.first, HE: he, TRAIT: trait }),
               );
             },
           ],
@@ -3297,9 +3297,9 @@ EVENTS.push(
   {
     min: 18,
     max: 70,
-    kind: "Love",
+    kind: FL_I18N.L("RELATIONSHIPS_AND_LOVE"),
     src: "adult",
-    t: "Proposal",
+    t: FL_I18N.L("RELATIONSHIPS_AND_PROPOSAL"),
     w: 3,
     again: 3,
     ok: () => {
@@ -3329,11 +3329,11 @@ EVENTS.push(
           age: loverAge(lover),
         },
         iconSrc: LEV + "proposal.png",
-        title: "Proposal",
-        desc: `Your ${title}, ${lover.first}, got down on one knee and asked you to marry ${him}!<br><br>What will you do?`,
+        title: FL_I18N.L("RELATIONSHIPS_AND_PROPOSAL"),
+        desc: `${FL_I18N.L("LIFE_AND_YOUR_GOT_DOWN_ON_ONE", { TITLE: title, FIRST: lover.first, HIM: him })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Accept",
+            FL_I18N.L("MILEV_RANGERS_ACCEPT"),
             () => {
               lover.bride = true;
               lover.rel = clamp(lover.rel + rint(8, 15));
@@ -3341,12 +3341,12 @@ EVENTS.push(
                 {
                   Happiness: +rint(8, 14),
                 },
-                `My ${title}, ${lover.first}, proposed to me, and I said yes! We're engaged.`,
+                L("LIFE_AND_MY_PROPOSED_TO_ME_AND", { TITLE: title, FIRST: lover.first }),
               );
             },
           ],
           [
-            "Reject",
+            FL_I18N.L("LIFE_AND_REJECT"),
             () => {
               lover.rel = clamp(lover.rel - rint(20, 35));
               if (lover.rel < 25 || chance(0.35)) {
@@ -3355,14 +3355,14 @@ EVENTS.push(
                   {
                     Happiness: -rint(5, 10),
                   },
-                  `I turned down ${lover.first}'s marriage proposal, and ${he} broke up with me.`,
+                  L("LIFE_AND_I_TURNED_DOWN_S_MARRIAGE", { FIRST: lover.first, HE: he }),
                 );
               } else {
                 return fx(
                   {
                     Happiness: -2,
                   },
-                  `I turned down my ${title}, ${lover.first}'s marriage proposal.`,
+                  L("LIFE_AND_I_TURNED_DOWN_MY_S", { TITLE: title, FIRST: lover.first }),
                 );
               }
             },
@@ -3374,9 +3374,9 @@ EVENTS.push(
   {
     min: 18,
     max: 50,
-    kind: "Love",
+    kind: FL_I18N.L("RELATIONSHIPS_AND_LOVE"),
     src: "adult",
-    t: "Pregnancy",
+    t: FL_I18N.L("RELATIONSHIPS_AND_PREGNANCY"),
     w: 3,
     again: 4,
     ok: () => {
@@ -3419,13 +3419,13 @@ EVENTS.push(
           age: loverAge(lover),
         },
         iconSrc: LEV + "pregnancy.png",
-        title: "Pregnancy",
+        title: FL_I18N.L("RELATIONSHIPS_AND_PREGNANCY"),
         desc: female
-          ? `You found out you're pregnant with your ${role}, ${lover.first}'s baby!<br><br>What will you do?`
-          : `Your ${role}, ${lover.first}, just told you ${lover.g === "f" ? "she" : "he"}'s pregnant!<br><br>What will you do?`,
+          ? `${FL_I18N.L("LIFE_AND_YOU_FOUND_OUT_YOU_RE", { ROLE: role, FIRST: lover.first })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`
+          : `${FL_I18N.L("LIFE_AND_YOUR_JUST_TOLD_YOU_S", { ROLE: role, FIRST: lover.first, VALUE: lover.g === "f" ? "she" : "he" })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Keep the baby",
+            L("RELATIONSHIPS_AND_KEEP_THE_BABY"),
             () => {
               save(true);
               lover.rel = clamp(lover.rel + rint(4, 10));
@@ -3434,20 +3434,20 @@ EVENTS.push(
                   Happiness: +rint(5, 10),
                 },
                 female
-                  ? `I found out I'm pregnant with ${lover.first}'s baby. We're keeping it!`
-                  : `My ${role}, ${lover.first}, is pregnant with my baby. We're keeping it!`,
+                  ? L("LIFE_AND_I_FOUND_OUT_I_M", { FIRST: lover.first })
+                  : L("LIFE_AND_MY_IS_PREGNANT_WITH_MY", { ROLE: role, FIRST: lover.first }),
               );
             },
           ],
           [
-            "Put it up for adoption",
+            L("RELATIONSHIPS_AND_PUT_IT_UP_FOR_ADOPTION"),
             () => {
               save(false);
               lover.rel = clamp(lover.rel - rint(3, 10));
               if (female) {
-                return `I found out I'm pregnant, and ${lover.first} and I decided to put the baby up for adoption.`;
+                return L("LIFE_AND_I_FOUND_OUT_I_M_2", { FIRST: lover.first });
               } else {
-                return `My ${role}, ${lover.first}, is pregnant, and we decided to put the baby up for adoption.`;
+                return L("LIFE_AND_MY_IS_PREGNANT_AND_WE", { ROLE: role, FIRST: lover.first });
               }
             },
           ],
@@ -3468,18 +3468,18 @@ const prOf = (g) =>
         him: "him",
         his: "his",
         He: "He",
-        His: "His",
+        His: FL_I18N.L("WAR_AND_HIS"),
       }
     : {
         he: "she",
         him: "her",
         his: "her",
-        He: "She",
-        His: "Her",
+        He: FL_I18N.L("LIFE_EVENTS_SHE"),
+        His: FL_I18N.L("WAR_AND_HER"),
       };
 const joyBars = (value, title, pr, mine) => [
-  [mine ? "Your enjoyment" : "Your Enjoyment", value],
-  [`${pr.His} ${mine ? "enjoyment" : "Enjoyment"}`, title],
+  [mine ? L("LIFE_AND_YOUR_ENJOYMENT") : L("RELATIONSHIPS_AND_YOUR_ENJOYMENT"), value],
+  [`${pr.His} ${mine ? "enjoyment" : FL_I18N.L("22B_NIGHTLIFE_ENJOYMENT")}`, title],
 ];
 const isVirgin = () =>
   !state.notVirgin &&
@@ -3492,73 +3492,73 @@ const sibsAll = () =>
 const qtPool = () =>
   state.age < 18 ? [...aliveParents(), ...sibsAll().filter((rel) => relAge(rel) >= 10)] : famPool();
 const QT_KID = [
-  ["take you to attend a goat yoga class", "attended a goat yoga class"],
-  ["take you to the zoo", "went to the zoo"],
-  ["take you out for ice cream", "went out for ice cream"],
-  ["take you mini golfing", "went mini golfing"],
-  ["take you to the aquarium", "went to the aquarium"],
-  ["take you to a magic show", "went to a magic show"],
-  ["take you to a monster truck rally", "went to a monster truck rally"],
-  ["take you to the science museum", "went to the science museum"],
-  ["take you to a water park", "went to a water park"],
-  ["take you to a pottery class", "took a pottery class"],
-  ["take you fishing", "went fishing"],
-  ["take you to a petting zoo", "went to a petting zoo"],
-  ["take you roller skating", "went roller skating"],
+  [L("LIFE_AND_TAKE_YOU_TO_ATTEND_A"), L("LIFE_AND_ATTENDED_A_GOAT_YOGA_CLASS")],
+  [L("LIFE_AND_TAKE_YOU_TO_THE_ZOO"), L("LIFE_AND_WENT_TO_THE_ZOO")],
+  [L("LIFE_AND_TAKE_YOU_OUT_FOR_ICE"), L("LIFE_AND_WENT_OUT_FOR_ICE_CREAM")],
+  [L("LIFE_AND_TAKE_YOU_MINI_GOLFING"), L("LIFE_AND_WENT_MINI_GOLFING")],
+  [L("LIFE_AND_TAKE_YOU_TO_THE_AQUARIUM"), L("LIFE_AND_WENT_TO_THE_AQUARIUM")],
+  [L("LIFE_AND_TAKE_YOU_TO_A_MAGIC"), L("LIFE_AND_WENT_TO_A_MAGIC_SHOW")],
+  [L("LIFE_AND_TAKE_YOU_TO_A_MONSTER"), L("LIFE_AND_WENT_TO_A_MONSTER_TRUCK")],
+  [L("LIFE_AND_TAKE_YOU_TO_THE_SCIENCE"), L("LIFE_AND_WENT_TO_THE_SCIENCE_MUSEUM")],
+  [L("LIFE_AND_TAKE_YOU_TO_A_WATER"), L("LIFE_AND_WENT_TO_A_WATER_PARK")],
+  [L("LIFE_AND_TAKE_YOU_TO_A_POTTERY"), L("LIFE_AND_TOOK_A_POTTERY_CLASS")],
+  [L("LIFE_AND_TAKE_YOU_FISHING"), L("RELATIONSHIPS_AND_WENT_FISHING")],
+  [L("LIFE_AND_TAKE_YOU_TO_A_PETTING"), L("LIFE_AND_WENT_TO_A_PETTING_ZOO")],
+  [L("LIFE_AND_TAKE_YOU_ROLLER_SKATING"), L("LIFE_AND_WENT_ROLLER_SKATING")],
 ];
 const QT_ADULT = [
-  ["go out for lunch", "went out for lunch"],
-  ["watch a movie together", "watched a movie together"],
-  ["go for a walk in the park", "went for a walk in the park"],
-  ["come over for dinner", "had dinner together"],
-  ["go shopping together", "went shopping together"],
-  ["play some board games", "played board games"],
-  ["take a cooking class together", "took a cooking class"],
-  ["go to a baseball game", "went to a baseball game"],
-  ["go to a wine tasting", "went to a wine tasting"],
-  ["attend a goat yoga class", "attended a goat yoga class"],
+  [L("LIFE_AND_GO_OUT_FOR_LUNCH"), L("LIFE_AND_WENT_OUT_FOR_LUNCH")],
+  [L("LIFE_AND_WATCH_A_MOVIE_TOGETHER"), L("LIFE_AND_WATCHED_A_MOVIE_TOGETHER")],
+  [L("LIFE_AND_GO_FOR_A_WALK_IN"), L("LIFE_AND_WENT_FOR_A_WALK_IN")],
+  [L("LIFE_AND_COME_OVER_FOR_DINNER"), L("LIFE_AND_HAD_DINNER_TOGETHER")],
+  [L("LIFE_AND_GO_SHOPPING_TOGETHER"), L("LIFE_AND_WENT_SHOPPING_TOGETHER")],
+  [L("LIFE_AND_PLAY_SOME_BOARD_GAMES"), L("LIFE_AND_PLAYED_BOARD_GAMES")],
+  [L("LIFE_AND_TAKE_A_COOKING_CLASS_TOGETHER"), L("LIFE_AND_TOOK_A_COOKING_CLASS")],
+  [L("LIFE_AND_GO_TO_A_BASEBALL_GAME"), L("LIFE_AND_WENT_TO_A_BASEBALL_GAME")],
+  [L("LIFE_AND_GO_TO_A_WINE_TASTING"), L("LIFE_AND_WENT_TO_A_WINE_TASTING")],
+  [L("LIFE_AND_ATTEND_A_GOAT_YOGA_CLASS"), L("LIFE_AND_ATTENDED_A_GOAT_YOGA_CLASS")],
 ];
 const SLEEP_DID = [
-  "got busy baking",
-  "built a giant pillow fort",
-  "stayed up all night watching scary movies",
-  "played video games until sunrise",
-  "told ghost stories by flashlight",
-  "made prank calls",
+  L("LIFE_AND_GOT_BUSY_BAKING"),
+  L("LIFE_AND_BUILT_A_GIANT_PILLOW_FORT"),
+  L("LIFE_AND_STAYED_UP_ALL_NIGHT_WATCHING"),
+  L("LIFE_AND_PLAYED_VIDEO_GAMES_UNTIL_SUNRISE"),
+  L("LIFE_AND_TOLD_GHOST_STORIES_BY_FLASHLIGHT"),
+  L("LIFE_AND_MADE_PRANK_CALLS"),
 ];
 const SLEEP_DARES = [
   "You played truth or dare with {him} and had to eat a spoonful of mustard on a dare.",
   "You played truth or dare with {him} and had to lick the bottom of a shoe.",
-  "You had a pillow fight and knocked over a lamp.",
+  L("LIFE_AND_YOU_HAD_A_PILLOW_FIGHT"),
   "You played truth or dare with {him} and had to call your crush.",
   "",
   "",
 ];
 const SQ_KID = [
   "{him} not sharing {his} candy with you",
-  "who gets to sit in the front seat",
-  "whose turn it is on the swing",
+  L("LIFE_AND_WHO_GETS_TO_SIT_IN"),
+  L("LIFE_AND_WHOSE_TURN_IT_IS_ON"),
   "{him} breaking your favorite toy",
-  "who gets the last cookie",
+  L("LIFE_AND_WHO_GETS_THE_LAST_COOKIE"),
   "{him} hogging the TV remote",
 ];
 const SQ_TEEN = [
   "whether or not {he} has been snooping in your room",
   "{him} borrowing your clothes without asking",
-  "who has to do the dishes tonight",
+  L("LIFE_AND_WHO_HAS_TO_DO_THE"),
   "{him} reading your diary",
-  "who gets the bathroom first in the morning",
+  L("LIFE_AND_WHO_GETS_THE_BATHROOM_FIRST"),
   "{him} eating your leftovers",
 ];
 const SQ_MOVES = [
-  ["Bite", "bit"],
-  ["Punch", "punched"],
-  ["Kick", "kicked"],
-  ["Slap", "slapped"],
-  ["Scratch", "scratched"],
-  ["Pinch", "pinched"],
-  ["Headbutt", "headbutted"],
-  ["Shove", "shoved"],
+  [FL_I18N.L("LIFE_AND_BITE"), "bit"],
+  [FL_I18N.L("22B_NIGHTLIFE_PUNCH"), "punched"],
+  [FL_I18N.L("MONEY_AND_KICK"), "kicked"],
+  [FL_I18N.L("22B_NIGHTLIFE_SLAP"), "slapped"],
+  [FL_I18N.L("LIFE_AND_SCRATCH"), "scratched"],
+  [FL_I18N.L("LIFE_AND_PINCH"), "pinched"],
+  [FL_I18N.L("22B_NIGHTLIFE_HEADBUTT"), "headbutted"],
+  [FL_I18N.L("LIFE_AND_SHOVE"), "shoved"],
 ];
 const SQ_TARGETS = [
   "mouth",
@@ -3577,7 +3577,11 @@ const SQ_TARGETS = [
 function sqAttack(target, rel) {
   const pr = prOf(target.g);
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">Conflict</div><h4><img src="kid/fist.png" alt=""><span>Attack</span></h4>\n      <div class="lead">How will you attack your ${rel}, ${target.first}?</div>\n      <label class="hr-lab">Pick your move:</label><div class="hr-sel"><select id="sqMove">${SQ_MOVES.map(([label], key) => `<option value="${key}">${label}</option>`).join("")}</select></div>\n      <label class="hr-lab">Pick your target:</label><div class="hr-sel"><select id="sqTarget">${SQ_TARGETS.map((sub) => `<option value="${sub}">${pr.His} ${sub}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="sqGo">Attack ${pr.him}</button></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("WAR_AND_CONFLICT")}</div><h4><img src="kid/fist.png" alt=""><span>${FL_I18N.L("CRIME_AND_ATTACK_2")}</span></h4>
+      <div class="lead">${FL_I18N.L("LIFE_AND_HOW_WILL_YOU_ATTACK_YOUR", { REL: rel, FIRST: target.first })}</div>
+      <label class="hr-lab">${FL_I18N.L("CRIME_AND_PICK_YOUR_MOVE")}</label><div class="hr-sel"><select id="sqMove">${SQ_MOVES.map(([label], key) => `<option value="${key}">${label}</option>`).join("")}</select></div>
+      <label class="hr-lab">${FL_I18N.L("CRIME_AND_PICK_YOUR_TARGET")}</label><div class="hr-sel"><select id="sqTarget">${SQ_TARGETS.map((sub) => `<option value="${sub}">${pr.His} ${sub}</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="sqGo">${FL_I18N.L("LIFE_AND_ATTACK", { HIM: pr.him })}</button></div>`;
   evWrap.classList.add("open");
   document.getElementById("sqGo").onclick = () => {
     const move = SQ_MOVES[+document.getElementById("sqMove").value][1];
@@ -3595,11 +3599,11 @@ function sqAttack(target, rel) {
             },
             "",
           );
-          say(`My ${rel}, ${target.first}, fought back.`);
+          say(L("LIFE_AND_MY_FOUGHT_BACK", { REL: rel, FIRST: target.first }));
           hurt();
           notice(
-            "Payback",
-            `Your ${rel}, ${target.first}, fought back and ${any(KID_HITS)} you!`,
+            FL_I18N.L("LIFE_AND_PAYBACK"),
+            L("LIFE_AND_YOUR_FOUGHT_BACK_AND_YOU", { REL: rel, FIRST: target.first, ANY: any(KID_HITS) }),
             null,
             false,
             dmgBar(drop * 8),
@@ -3607,8 +3611,8 @@ function sqAttack(target, rel) {
         }
       : null;
     notice(
-      any(["Try me again", "Take that", "Not today"]),
-      `You ${move} your ${rel}, ${target.first}'s, ${aim}!`,
+      any([L("LIFE_AND_TRY_ME_AGAIN"), L("CRIME_AND_TAKE_THAT"), L("LIFE_AND_NOT_TODAY")]),
+      L("LIFE_AND_YOU_YOUR_S", { MOVE: move, REL: rel, FIRST: target.first, AIM: aim }),
       after,
       false,
       dmgBar(dmg),
@@ -3619,8 +3623,8 @@ EVENTS.push(
   {
     min: 16,
     max: 40,
-    kind: "Love",
-    t: "Virginity",
+    kind: FL_I18N.L("RELATIONSHIPS_AND_LOVE"),
+    t: FL_I18N.L("LIFE_AND_VIRGINITY"),
     again: 3,
     ok: () => {
       const lover = mainLover();
@@ -3641,23 +3645,23 @@ EVENTS.push(
         },
         kindText: "",
         iconSrc: "hang/cherries.png",
-        title: "Virginity",
-        desc: `Even though you're a virgin, your ${title}, ${lover.first}, wants to take your relationship to the next level.<br><br>How will you react?`,
+        title: FL_I18N.L("LIFE_AND_VIRGINITY"),
+        desc: `${FL_I18N.L("LIFE_AND_EVEN_THOUGH_YOU_RE_A", { TITLE: title, FIRST: lover.first })}<br><br>${FL_I18N.L("MY_JOB_HOW_WILL_YOU_REACT")}`,
         choices: [
           [
-            `${pr.He} needs to wait until marriage`,
+            L("LIFE_AND_NEEDS_TO_WAIT_UNTIL_MARRIAGE", { HE: pr.He }),
             () => {
               lover.rel = clamp(lover.rel + (mood >= 40 ? 2 : -rint(5, 12)));
               return {
-                msg: `I told my ${title}, ${lover.first}, that I want to wait until marriage.`,
-                title: "The wait will be worth it",
-                bar: [`${pr.His} Understanding`, mood],
-                text: `You told your ${title}, ${lover.first}, that it's important to wait until marriage to consummate your relationship.<br><br>${mood >= 40 ? `${pr.He} said ${pr.he} understands and respects your position.` : `${pr.He} said ${pr.he} isn't sure ${pr.he} can wait that long.`}`,
+                msg: L("LIFE_AND_I_TOLD_MY_THAT_I", { TITLE: title, FIRST: lover.first }),
+                title: L("LIFE_AND_THE_WAIT_WILL_BE_WORTH"),
+                bar: [FL_I18N.L("LIFE_AND_UNDERSTANDING", { HIS: pr.His }), mood],
+                text: `${FL_I18N.L("LIFE_AND_YOU_TOLD_YOUR_THAT_IT", { TITLE: title, FIRST: lover.first })}<br><br>${mood >= 40 ? L("LIFE_AND_SAID_UNDERSTANDS_AND_RESPECTS_YOUR", { HE: pr.He, HE_2: pr.he }) : L("LIFE_AND_SAID_ISN_T_SURE_CAN", { HE: pr.He, HE_2: pr.he, HE_3: pr.he })}`,
               };
             },
           ],
           [
-            "Let's do it",
+            L("22B_NIGHTLIFE_LET_S_DO_IT"),
             () => {
               lover.intimate = true;
               state.notVirgin = true;
@@ -3682,27 +3686,27 @@ EVENTS.push(
                 });
               }
               return {
-                msg: `I lost my virginity to my ${title}, ${lover.first}.`,
-                title: "Rite of passage",
+                msg: L("RELATIONSHIPS_AND_I_LOST_MY_VIRGINITY_TO", { TITLE: title, FIRST: lover.first }),
+                title: L("RELATIONSHIPS_AND_RITE_OF_PASSAGE"),
                 bars: joyBars(rint(20, 100), rint(20, 100), pr),
-                text: `You lost your virginity to your ${title}, ${lover.first}.`,
+                text: L("RELATIONSHIPS_AND_YOU_LOST_YOUR_VIRGINITY_TO", { TITLE: title, FIRST: lover.first }),
               };
             },
           ],
           [
-            "Hmmm, not yet",
+            L("LIFE_AND_HMMM_NOT_YET"),
             () => {
               lover.rel = clamp(lover.rel - (mood >= 50 ? 0 : rint(2, 6)));
               return {
-                msg: `I told my ${title}, ${lover.first}, that I'm not ready yet.`,
-                title: "Not ready",
-                bar: [`${pr.His} Understanding`, mood],
-                text: `You told your ${title}, ${lover.first}, that you're not ready yet.<br><br>${mood >= 50 ? `${pr.He} said ${pr.he}'ll wait until you are.` : `${pr.He} seemed disappointed.`}`,
+                msg: L("LIFE_AND_I_TOLD_MY_THAT_I_2", { TITLE: title, FIRST: lover.first }),
+                title: L("RELATIONSHIPS_AND_NOT_READY"),
+                bar: [FL_I18N.L("LIFE_AND_UNDERSTANDING", { HIS: pr.His }), mood],
+                text: `${FL_I18N.L("LIFE_AND_YOU_TOLD_YOUR_THAT_YOU", { TITLE: title, FIRST: lover.first })}<br><br>${mood >= 50 ? L("LIFE_AND_SAID_LL_WAIT_UNTIL_YOU", { HE: pr.He, HE_2: pr.he }) : L("LIFE_AND_SEEMED_DISAPPOINTED", { HE: pr.He })}`,
               };
             },
           ],
           [
-            `Break up with ${pr.him}`,
+            L("RELATIONSHIPS_AND_BREAK_UP_WITH_2", { HIM: pr.him }),
             () => {
               toEx(lover);
               fx(
@@ -3712,9 +3716,9 @@ EVENTS.push(
                 "",
               );
               return {
-                msg: `I broke up with my ${title}, ${lover.first}, after ${pr.he} wanted to take things to the next level.`,
-                title: "Moving on",
-                text: `You broke up with your ${title}, ${lover.first}.`,
+                msg: L("LIFE_AND_I_BROKE_UP_WITH_MY", { TITLE: title, FIRST: lover.first, HE: pr.he }),
+                title: L("LIFE_AND_MOVING_ON"),
+                text: L("RELATIONSHIPS_AND_YOU_BROKE_UP_WITH_YOUR", { TITLE: title, FIRST: lover.first }),
               };
             },
           ],
@@ -3725,8 +3729,8 @@ EVENTS.push(
   {
     min: 3,
     max: 17,
-    kind: "Sibling",
-    t: "Squabble",
+    kind: FL_I18N.L("LIFE_AND_SIBLING"),
+    t: FL_I18N.L("LIFE_AND_SQUABBLE"),
     w: 2,
     again: 2,
     ok: () => sibsAll().length > 0,
@@ -3738,14 +3742,14 @@ EVENTS.push(
         .replace(/\{him\}/g, pr.him)
         .replace(/\{his\}/g, pr.his)
         .replace(/\{he\}/g, pr.he);
-      const mom = aliveParents("Mother")[0] || aliveParents()[0];
+      const mom = aliveParents(FL_I18N.L("KID_SOCIAL_MOTHER"))[0] || aliveParents()[0];
       const role = mom && mom.role.toLowerCase();
       const momPr = mom && prOf(mom.gender);
       const options = [
         ...(mom
           ? [
               [
-                `Complain to ${role}`,
+                L("LIFE_AND_COMPLAIN_TO", { ROLE: role }),
                 () => {
                   const punish = chance(0.45);
                   sib.rel = clamp(sib.rel - rint(4, 9));
@@ -3758,43 +3762,43 @@ EVENTS.push(
                     );
                   }
                   return {
-                    msg: `I complained to my ${role} about my ${rel}, ${sib.first}.`,
-                    title: "Snitch",
-                    text: `You complained about ${pr.him} to your ${role}.<br><br>${momPr.He} ${punish ? `grounded your ${rel} for a week.` : `reamed you for bickering with your ${rel}.`}`,
+                    msg: L("LIFE_AND_I_COMPLAINED_TO_MY_ABOUT", { ROLE: role, REL: rel, FIRST: sib.first }),
+                    title: FL_I18N.L("COWORKER_EVENTS_SNITCH"),
+                    text: `${FL_I18N.L("LIFE_AND_YOU_COMPLAINED_ABOUT_TO_YOUR", { HIM: pr.him, ROLE: role })}<br><br>${momPr.He} ${punish ? L("LIFE_AND_GROUNDED_YOUR_FOR_A_WEEK", { REL: rel }) : L("LIFE_AND_REAMED_YOU_FOR_BICKERING_WITH", { REL: rel })}`,
                   };
                 },
               ],
             ]
           : []),
         [
-          `Apologize to ${pr.him}`,
+          L("LIFE_AND_APOLOGIZE_TO", { HIM: pr.him }),
           () => {
             const peace = chance(0.7);
             sib.rel = clamp(sib.rel + (peace ? rint(5, 10) : 1));
             return {
-              msg: `I apologized to my ${rel}, ${sib.first}, for bickering.`,
-              title: peace ? "Peacemaker" : "Cold shoulder",
-              text: `You apologized to your ${rel}, ${sib.first}.<br><br>${peace ? `${pr.He} accepted your apology.` : `${pr.He} refused to accept your apology.`}`,
+              msg: L("LIFE_AND_I_APOLOGIZED_TO_MY_FOR", { REL: rel, FIRST: sib.first }),
+              title: peace ? FL_I18N.L("LIFE_AND_PEACEMAKER") : L("LIFE_AND_COLD_SHOULDER"),
+              text: `${FL_I18N.L("LIFE_AND_YOU_APOLOGIZED_TO_YOUR", { REL: rel, FIRST: sib.first })}<br><br>${peace ? L("LIFE_AND_ACCEPTED_YOUR_APOLOGY", { HE: pr.He }) : L("LIFE_AND_REFUSED_TO_ACCEPT_YOUR_APOLOGY", { HE: pr.He })}`,
             };
           },
         ],
         [
-          `Insult ${pr.him}`,
+          FL_I18N.L("LIFE_AND_INSULT_2", { HIM: pr.him }),
           () => {
             const insult = pickR(INSULTS);
             sib.rel = clamp(sib.rel - rint(8, 15));
             return {
-              msg: `I called my ${rel}, ${sib.first}, ${insult}.`,
-              title: any(["Burn", "Zing", "Oof"]),
-              text: `You called your ${rel}, ${sib.first}, ${insult}.`,
+              msg: L("LIFE_AND_I_CALLED_MY", { REL: rel, FIRST: sib.first, INSULT: insult }),
+              title: any([FL_I18N.L("LIFE_AND_BURN"), FL_I18N.L("LIFE_AND_ZING"), FL_I18N.L("LIFE_AND_OOF")]),
+              text: L("LIFE_AND_YOU_CALLED_YOUR", { REL: rel, FIRST: sib.first, INSULT: insult }),
             };
           },
         ],
         [
-          `Attack ${pr.him}`,
+          FL_I18N.L("LIFE_AND_ATTACK", { HIM: pr.him }),
           () => {
             setTimeout(() => sqAttack(sib, rel), 80);
-            return `My ${rel}, ${sib.first}, and I got into a squabble.`;
+            return L("LIFE_AND_MY_AND_I_GOT_INTO", { REL: rel, FIRST: sib.first });
           },
         ],
       ];
@@ -3808,8 +3812,8 @@ EVENTS.push(
         },
         kindText: capWords(rel),
         iconSrc: "emoji/1f5e3-fe0f.png",
-        title: "Squabble",
-        desc: `You and your ${rel}, ${sib.first}, are ${any(["bickering", "feuding", "arguing"])} about ${fight}.<br><br>What will you do?`,
+        title: FL_I18N.L("LIFE_AND_SQUABBLE"),
+        desc: `${FL_I18N.L("LIFE_AND_YOU_AND_YOUR_ARE_ABOUT", { REL: rel, FIRST: sib.first, ANY: any(["bickering", "feuding", "arguing"]), FIGHT: fight })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: options.sort(() => Math.random() - 0.5),
       };
     },
@@ -3817,33 +3821,33 @@ EVENTS.push(
   {
     min: 2,
     max: 7,
-    kind: "Childhood",
-    t: "Canine Courtesy",
+    kind: FL_I18N.L("KID_EVENTS_CHILDHOOD"),
+    t: L("LIFE_AND_CANINE_COURTESY"),
     again: 99,
     ok: () => aliveParents().length > 0,
     make() {
       const thing = any([
-        "a dating coach",
+        L("LIFE_AND_A_DATING_COACH"),
         "a dentist",
-        "a mail carrier",
+        L("LIFE_AND_A_MAIL_CARRIER"),
         "a lawyer",
         "a plumber",
         "a magician",
-        "a pastry chef",
+        L("LIFE_AND_A_PASTRY_CHEF"),
         "a firefighter",
-        "a yoga instructor",
-        "a tax accountant",
+        L("LIFE_AND_A_YOGA_INSTRUCTOR"),
+        L("LIFE_AND_A_TAX_ACCOUNTANT"),
       ]);
-      const mom = aliveParents("Mother")[0] || aliveParents()[0];
+      const mom = aliveParents(FL_I18N.L("KID_SOCIAL_MOTHER"))[0] || aliveParents()[0];
       const role = mom.role.toLowerCase();
       return {
         plain: true,
         iconSrc: "hang/newspaper.png",
-        title: "Canine Courtesy",
-        desc: `You're being taken on a walk when you encounter ${thing} walking his dog. You want to pet it, but he says the dog won't like that.<br><br>What will you do?`,
+        title: L("LIFE_AND_CANINE_COURTESY"),
+        desc: `${FL_I18N.L("LIFE_AND_YOU_RE_BEING_TAKEN_ON", { THING: thing })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Pet the dog anyway",
+            L("LIFE_AND_PET_THE_DOG_ANYWAY"),
             () => {
               if (chance(0.45)) {
                 const amt = rint(3, 8);
@@ -3856,10 +3860,10 @@ EVENTS.push(
                 );
                 hurt();
                 return {
-                  msg: `I tried to pet ${thing}'s dog anyway, and it bit me!`,
-                  title: "Ouch!",
-                  text: "You tried to pet the dog anyway, and it bit you!",
-                  bar: ["Damage", amt * 9, "#b3261e"],
+                  msg: L("LIFE_AND_I_TRIED_TO_PET_S", { THING: thing }),
+                  title: L("22B_NIGHTLIFE_OUCH"),
+                  text: L("LIFE_AND_YOU_TRIED_TO_PET_THE"),
+                  bar: [FL_I18N.L("ERA_ACTIVITIES_DAMAGE"), amt * 9, "#b3261e"],
                 };
               }
               fx(
@@ -3869,25 +3873,25 @@ EVENTS.push(
                 "",
               );
               return {
-                msg: `I pet ${thing}'s dog anyway. It licked my face!`,
-                title: "Good doggy",
-                text: "You pet the dog anyway, and it licked your face!<br><br>Its owner was not amused.",
+                msg: L("LIFE_AND_I_PET_S_DOG_ANYWAY", { THING: thing }),
+                title: L("LIFE_AND_GOOD_DOGGY"),
+                text: `${FL_I18N.L("LIFE_AND_YOU_PET_THE_DOG_ANYWAY")}<br><br>${FL_I18N.L("LIFE_AND_ITS_OWNER_WAS_NOT_AMUSED")}`,
               };
             },
           ],
           [
-            "Scream at him",
+            L("LIFE_AND_SCREAM_AT_HIM"),
             () => {
               mom.rel = clamp(mom.rel - 3);
               return {
-                msg: `I screamed at ${thing} for not letting me pet his dog.`,
-                title: "Tantrum",
-                text: `You screamed at ${thing} for not letting you pet his dog.<br><br>Your ${role} was mortified.`,
+                msg: L("LIFE_AND_I_SCREAMED_AT_FOR_NOT", { THING: thing }),
+                title: FL_I18N.L("SCHOOL_EVENTS_TANTRUM"),
+                text: `${FL_I18N.L("LIFE_AND_YOU_SCREAMED_AT_FOR_NOT", { THING: thing })}<br><br>${FL_I18N.L("LIFE_AND_YOUR_WAS_MORTIFIED", { ROLE: role })}`,
               };
             },
           ],
           [
-            "Wave to the dog",
+            L("LIFE_AND_WAVE_TO_THE_DOG"),
             () => {
               fx(
                 {
@@ -3896,18 +3900,18 @@ EVENTS.push(
                 "",
               );
               return {
-                msg: `I waved to ${thing}'s dog.`,
-                title: "Hi, doggy!",
-                text: "You waved to the dog, and it wagged its tail at you.",
+                msg: L("LIFE_AND_I_WAVED_TO_S_DOG", { THING: thing }),
+                title: L("LIFE_AND_HI_DOGGY"),
+                text: L("LIFE_AND_YOU_WAVED_TO_THE_DOG"),
               };
             },
           ],
           [
-            "Shrink back",
+            L("LIFE_AND_SHRINK_BACK"),
             () => ({
-              msg: `I shrank back from ${thing}'s dog.`,
+              msg: L("LIFE_AND_I_SHRANK_BACK_FROM_S", { THING: thing }),
               title: "Scaredy-cat",
-              text: `You shrank back and hid behind your ${role}.`,
+              text: L("LIFE_AND_YOU_SHRANK_BACK_AND_HID", { ROLE: role }),
             }),
           ],
         ],
@@ -3917,8 +3921,8 @@ EVENTS.push(
   {
     min: 3,
     max: 90,
-    kind: "Pet",
-    t: "Behavior",
+    kind: FL_I18N.L("KID_EVENTS_PET"),
+    t: FL_I18N.L("CRIME_AND_BEHAVIOR"),
     w: 2,
     again: 2,
     ok: () => (state.pets || []).some((pet) => (pet.status ?? "home") === "home"),
@@ -3934,23 +3938,23 @@ EVENTS.push(
       }
       const [trained, verb, lesson] = any([
         [
-          "While you are relaxing on the couch",
-          "is trying to climb on you to get your attention",
-          "climb on you",
+          L("LIFE_AND_WHILE_YOU_ARE_RELAXING_ON"),
+          L("LIFE_AND_IS_TRYING_TO_CLIMB_ON"),
+          L("LIFE_AND_CLIMB_ON_YOU"),
         ],
-        ["While you are eating dinner", "is begging for scraps at the table", "beg at the table"],
-        ["When you get home", "has chewed up one of your shoes", "chew your shoes"],
-        ["In the middle of the night", "keeps waking you up for attention", "wake you up at night"],
-        ["While you are watching TV", "knocked a glass off the coffee table", "knock things over"],
-        ["When you have guests over", "keeps jumping all over them", "jump on your guests"],
+        [L("LIFE_AND_WHILE_YOU_ARE_EATING_DINNER"), L("LIFE_AND_IS_BEGGING_FOR_SCRAPS_AT"), L("LIFE_AND_BEG_AT_THE_TABLE")],
+        [L("LIFE_AND_WHEN_YOU_GET_HOME"), L("LIFE_AND_HAS_CHEWED_UP_ONE_OF"), L("LIFE_AND_CHEW_YOUR_SHOES")],
+        [L("LIFE_AND_IN_THE_MIDDLE_OF_THE"), L("LIFE_AND_KEEPS_WAKING_YOU_UP_FOR"), L("LIFE_AND_WAKE_YOU_UP_AT_NIGHT")],
+        [L("LIFE_AND_WHILE_YOU_ARE_WATCHING_TV"), L("LIFE_AND_KNOCKED_A_GLASS_OFF_THE"), L("LIFE_AND_KNOCK_THINGS_OVER")],
+        [L("LIFE_AND_WHEN_YOU_HAVE_GUESTS_OVER"), L("LIFE_AND_KEEPS_JUMPING_ALL_OVER_THEM"), L("LIFE_AND_JUMP_ON_YOUR_GUESTS")],
       ]);
       const temptation = any([
-        "a couple of large meaty breasts",
-        "a juicy bone",
-        "a handful of treats",
-        "a squeaky toy",
-        "a long belly rub",
-        "a piece of cheese",
+        L("LIFE_AND_A_COUPLE_OF_LARGE_MEATY"),
+        L("LIFE_AND_A_JUICY_BONE"),
+        L("LIFE_AND_A_HANDFUL_OF_TREATS"),
+        L("LIFE_AND_A_SQUEAKY_TOY"),
+        L("LIFE_AND_A_LONG_BELLY_RUB"),
+        L("LIFE_AND_A_PIECE_OF_CHEESE"),
       ]);
       const addRel = (delta) => {
         pet.rel = clamp((pet.rel ?? 50) + delta);
@@ -3958,54 +3962,54 @@ EVENTS.push(
       return {
         who: pet.name,
         avSrc: petSprite(pet),
-        kindText: "Pet",
+        kindText: FL_I18N.L("KID_EVENTS_PET"),
         iconSrc: "hang/grimace.png",
-        title: "Behavior",
-        desc: `${trained}, your ${type}, ${pet.name}, ${verb}.<br><br>What will you do?`,
+        title: FL_I18N.L("CRIME_AND_BEHAVIOR"),
+        desc: `${FL_I18N.L("LIFE_AND_YOUR_2", { TRAINED: trained, TYPE: type, NAME: pet.name, VERB: verb })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            `Train ${pr.him} not to do that`,
+            L("LIFE_AND_TRAIN_NOT_TO_DO_THAT", { HIM: pr.him }),
             () => {
               const works = chance(0.55);
               addRel(works ? rint(2, 6) : -1);
               return {
-                msg: `I ${works ? "trained" : "tried to train"} my ${type}, ${pet.name}, not to ${lesson}.`,
-                title: works ? `Good ${sex}` : "Stubborn",
-                bar: [`${pr.His} Obedience`, works ? rint(60, 100) : rint(5, 40)],
+                msg: L("LIFE_AND_I_MY_NOT_TO", { VALUE: works ? "trained" : L("LIFE_AND_TRIED_TO_TRAIN"), TYPE: type, NAME: pet.name, LESSON: lesson }),
+                title: works ? FL_I18N.L("LIFE_AND_GOOD", { SEX: sex }) : FL_I18N.L("LIFE_AND_STUBBORN"),
+                bar: [FL_I18N.L("LIFE_AND_OBEDIENCE", { HIS: pr.His }), works ? rint(60, 100) : rint(5, 40)],
                 text: works
-                  ? `You trained your ${type}, ${pet.name}, not to ${lesson}.`
-                  : `You tried to train your ${type}, ${pet.name}, not to ${lesson}, but ${pr.he} ignored you.`,
+                  ? L("LIFE_AND_YOU_TRAINED_YOUR_NOT_TO", { TYPE: type, NAME: pet.name, LESSON: lesson })
+                  : L("LIFE_AND_YOU_TRIED_TO_TRAIN_YOUR", { TYPE: type, NAME: pet.name, LESSON: lesson, HE: pr.he }),
               };
             },
           ],
           [
-            "Do nothing",
+            L("KID_EVENTS_DO_NOTHING"),
             () => ({
-              msg: `My ${type}, ${pet.name}, ${verb}. I let it slide.`,
-              title: "Whatever",
-              text: `You let your ${type}, ${pet.name}, ${lesson}.`,
+              msg: L("LIFE_AND_MY_I_LET_IT_SLIDE", { TYPE: type, NAME: pet.name, VERB: verb }),
+              title: FL_I18N.L("LIFE_AND_WHATEVER"),
+              text: L("LIFE_AND_YOU_LET_YOUR", { TYPE: type, NAME: pet.name, LESSON: lesson }),
             }),
           ],
           [
-            `Yell at ${pr.him}`,
+            L("LIFE_AND_YELL_AT", { HIM: pr.him }),
             () => {
               addRel(-rint(5, 12));
               return {
-                msg: `I yelled at my ${type}, ${pet.name}.`,
-                title: `Bad ${sex}`,
-                text: `You yelled at your ${type}, ${pet.name}.<br><br>${pr.He} slunk away and hid.`,
+                msg: L("LIFE_AND_I_YELLED_AT_MY", { TYPE: type, NAME: pet.name }),
+                title: FL_I18N.L("LIFE_AND_BAD", { SEX: sex }),
+                text: `${FL_I18N.L("LIFE_AND_YOU_YELLED_AT_YOUR", { TYPE: type, NAME: pet.name })}<br><br>${FL_I18N.L("LIFE_AND_SLUNK_AWAY_AND_HID", { HE: pr.He })}`,
               };
             },
           ],
           [
-            `Reward ${pr.him}`,
+            FL_I18N.L("LIFE_AND_REWARD", { HIM: pr.him }),
             () => {
               addRel(rint(5, 10));
               return {
-                msg: `My ${type}, ${pet.name}, tried to ${lesson}, and I rewarded ${pr.him} with ${temptation}.`,
-                title: `Isn't ${pr.he} cute?`,
-                bar: [`${pr.His} Appreciation`, rint(70, 100)],
-                text: `You rewarded your ${type}, ${pet.name}, with ${temptation}.`,
+                msg: L("LIFE_AND_MY_TRIED_TO_AND_I", { TYPE: type, NAME: pet.name, LESSON: lesson, HIM: pr.him, TEMPTATION: temptation }),
+                title: L("LIFE_AND_ISN_T_CUTE", { HE: pr.he }),
+                bar: [FL_I18N.L("LIFE_AND_APPRECIATION", { HIS: pr.His }), rint(70, 100)],
+                text: L("LIFE_AND_YOU_REWARDED_YOUR_WITH", { TYPE: type, NAME: pet.name, TEMPTATION: temptation }),
               };
             },
           ],
@@ -4016,38 +4020,38 @@ EVENTS.push(
   {
     min: 14,
     max: 15,
-    kind: "Education",
+    kind: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
     key: "once:extracurricular",
     ok: () => isHS() && !state.school.club,
     make: () => ({
       plain: true,
       iconSrc: "hang/soccer.png",
-      title: "Extracurricular Activity",
-      bars: [["Your Athleticism", athleticism()]],
-      desc: "Now that you're in high school, you are thinking about participating in an extracurricular activity.<br><br>What will you do?",
+      title: L("LIFE_AND_EXTRACURRICULAR_ACTIVITY"),
+      bars: [[L("LIFE_AND_YOUR_ATHLETICISM"), athleticism()]],
+      desc: `${FL_I18N.L("LIFE_AND_NOW_THAT_YOU_RE_IN")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "See what my school offers",
+          L("LIFE_AND_SEE_WHAT_MY_SCHOOL_OFFERS"),
           () => {
             setTimeout(() => {
               screen.classList.add("open");
               openClubs();
             }, 60);
-            return "I looked into the extracurricular activities at my school.";
+            return L("LIFE_AND_I_LOOKED_INTO_THE_EXTRACURRICULAR");
           },
           {
             hi: true,
           },
         ],
-        ["I'm not interested in that", () => "I decided I'm not interested in extracurricular activities."],
+        [L("LIFE_AND_I_M_NOT_INTERESTED_IN"), () => L("LIFE_AND_I_DECIDED_I_M_NOT")],
       ],
     }),
   },
   {
     min: 16,
     max: 90,
-    kind: "Love",
-    t: "Date Night",
+    kind: FL_I18N.L("RELATIONSHIPS_AND_LOVE"),
+    t: L("LIFE_AND_DATE_NIGHT"),
     w: 2,
     again: 2,
     ok: () => !!mainLover() || (!!state.spouse && !state.spouse.dead),
@@ -4057,15 +4061,15 @@ EVENTS.push(
         state.spouse === lover ? (lover.g === "f" ? "wife" : "husband") : loverTitle(lover).toLowerCase();
       const pr = prOf(lover.g);
       const [verb, phrase] = any([
-        ["go out for a romantic dinner", "went out for a romantic dinner"],
-        ["go dancing", "went dancing"],
-        ["see a movie", "saw a movie together"],
-        ["take a walk on the beach at sunset", "took a walk on the beach at sunset"],
-        ["have a picnic in the park", "had a picnic in the park"],
-        ["go ice skating", "went ice skating"],
-        ["take a cooking class together", "took a cooking class together"],
-        ["go stargazing", "went stargazing"],
-        ["try a new restaurant", "tried a new restaurant"],
+        [L("LIFE_AND_GO_OUT_FOR_A_ROMANTIC"), L("LIFE_AND_WENT_OUT_FOR_A_ROMANTIC")],
+        [L("LIFE_AND_GO_DANCING"), L("LIFE_AND_WENT_DANCING")],
+        [L("LIFE_AND_SEE_A_MOVIE"), L("LIFE_AND_SAW_A_MOVIE_TOGETHER")],
+        [L("LIFE_AND_TAKE_A_WALK_ON_THE"), L("LIFE_AND_TOOK_A_WALK_ON_THE")],
+        [L("LIFE_AND_HAVE_A_PICNIC_IN_THE"), L("LIFE_AND_HAD_A_PICNIC_IN_THE")],
+        [L("LIFE_AND_GO_ICE_SKATING"), L("LIFE_AND_WENT_ICE_SKATING")],
+        [L("LIFE_AND_TAKE_A_COOKING_CLASS_TOGETHER"), L("LIFE_AND_TOOK_A_COOKING_CLASS_TOGETHER")],
+        [L("LIFE_AND_GO_STARGAZING"), L("LIFE_AND_WENT_STARGAZING")],
+        [L("LIFE_AND_TRY_A_NEW_RESTAURANT"), L("LIFE_AND_TRIED_A_NEW_RESTAURANT")],
       ]);
       return {
         who: `${lover.first} ${lover.last}`,
@@ -4077,11 +4081,11 @@ EVENTS.push(
         },
         kindText: capWords(title),
         iconSrc: "hang/date.png",
-        title: "Date Night",
-        desc: `Your ${title}, ${lover.first}, wants to ${verb}.<br><br>What will you do?`,
+        title: L("LIFE_AND_DATE_NIGHT"),
+        desc: `${FL_I18N.L("LIFE_AND_YOUR_WANTS_TO_2", { TITLE: title, FIRST: lover.first, VERB: verb })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Sounds romantic",
+            L("LIFE_AND_SOUNDS_ROMANTIC"),
             () => {
               const base = rint(15, 100);
               const score = Math.max(10, Math.min(100, base + rint(-30, 30)));
@@ -4093,18 +4097,18 @@ EVENTS.push(
                 "",
               );
               return {
-                msg: `My ${title}, ${lover.first}, and I ${phrase}.`,
-                title: base >= 35 ? any(["Love is in the air", "Date night", "Swoon"]) : "Awkward",
+                msg: L("LIFE_AND_MY_AND_I_2", { TITLE: title, FIRST: lover.first, PHRASE: phrase }),
+                title: base >= 35 ? any([L("RELATIONSHIPS_AND_LOVE_IS_IN_THE_AIR"), L("RELATIONSHIPS_AND_DATE_NIGHT"), FL_I18N.L("LIFE_AND_SWOON")]) : FL_I18N.L("WAR_AND_AWKWARD"),
                 bars: joyBars(base, score, pr),
-                text: `You and your ${title}, ${lover.first}, ${phrase}.`,
+                text: L("LIFE_AND_YOU_AND_YOUR_3", { TITLE: title, FIRST: lover.first, PHRASE: phrase }),
               };
             },
           ],
           [
-            "Not tonight",
+            L("22B_NIGHTLIFE_NOT_TONIGHT"),
             () => {
               lover.rel = clamp(lover.rel - rint(3, 8));
-              return `I told my ${title}, ${lover.first}, I wasn't in the mood to go out.`;
+              return L("LIFE_AND_I_TOLD_MY_I_WASN", { TITLE: title, FIRST: lover.first });
             },
           ],
         ],
@@ -4117,234 +4121,234 @@ EVENTS.push(
 // =================================================================================================
 const HANGOUTS = [
   [
-    "Movie Night",
+    L("MILEV_RAIDERS_MOVIE_NIGHT"),
     "hang/movie.png",
     [8, 90],
     "wants to see {x} at the movies with you",
     "went to see {x}",
-    "Let's go!",
-    "Not tonight",
-    ["Two thumbs up", "Popcorn party"],
+    L("LIFE_AND_LET_S_GO"),
+    L("22B_NIGHTLIFE_NOT_TONIGHT"),
+    [L("LIFE_AND_TWO_THUMBS_UP"), L("LIFE_AND_POPCORN_PARTY")],
     [
       "{He} spilled popcorn all over you.",
-      "You both cried at the ending.",
-      "Someone behind you kicked your seat the whole time.",
+      L("LIFE_AND_YOU_BOTH_CRIED_AT_THE"),
+      L("LIFE_AND_SOMEONE_BEHIND_YOU_KICKED_YOUR"),
     ],
     0,
     [
-      "the new superhero movie",
-      "a horror movie",
-      "a romantic comedy",
-      "an animated movie",
-      "a sci-fi blockbuster",
+      L("LIFE_AND_THE_NEW_SUPERHERO_MOVIE"),
+      L("LIFE_AND_A_HORROR_MOVIE"),
+      L("LIFE_AND_A_ROMANTIC_COMEDY"),
+      L("LIFE_AND_AN_ANIMATED_MOVIE"),
+      L("LIFE_AND_A_SCI_FI_BLOCKBUSTER"),
     ],
   ],
   [
-    "Mall Trip",
+    L("LIFE_AND_MALL_TRIP"),
     "hang/mall.png",
     [10, 40],
-    "wants to go shopping at the mall with you",
-    "went shopping at the mall",
-    "Sure!",
-    "I'm broke",
-    ["Shop till you drop", "Retail therapy"],
-    ["You tried on ridiculous hats together.", "{He} talked you into buying sunglasses you will never wear."],
+    L("LIFE_AND_WANTS_TO_GO_SHOPPING_AT"),
+    L("LIFE_AND_WENT_SHOPPING_AT_THE_MALL"),
+    FL_I18N.L("LIFE_AND_SURE"),
+    L("LIFE_AND_I_M_BROKE"),
+    [L("LIFE_AND_SHOP_TILL_YOU_DROP"), L("LIFE_AND_RETAIL_THERAPY")],
+    [L("LIFE_AND_YOU_TRIED_ON_RIDICULOUS_HATS"), "{He} talked you into buying sunglasses you will never wear."],
   ],
   [
-    "Arcade",
+    FL_I18N.L("JOBS_ARCADE"),
     "hang/arcade.png",
     [7, 30],
-    "wants to go to the arcade with you",
-    "played games at the arcade",
-    "Let's play!",
-    "Maybe next time",
-    ["High score", "Game on"],
-    ["You won enough tickets for a rubber spider.", "{He} beat you at air hockey five times in a row."],
+    L("LIFE_AND_WANTS_TO_GO_TO_THE"),
+    L("LIFE_AND_PLAYED_GAMES_AT_THE_ARCADE"),
+    L("LIFE_AND_LET_S_PLAY"),
+    L("WAR_AND_MAYBE_NEXT_TIME"),
+    [L("LIFE_AND_HIGH_SCORE"), L("SOCIAL_ACCOUNTS_GAME_ON")],
+    [L("LIFE_AND_YOU_WON_ENOUGH_TICKETS_FOR"), "{He} beat you at air hockey five times in a row."],
   ],
   [
-    "Bowling",
+    FL_I18N.L("LIFE_AND_BOWLING"),
     "hang/bowling.png",
     [8, 85],
-    "wants to go bowling with you",
-    "went bowling",
-    "I'm in!",
-    "No thanks",
-    ["Strike!", "Right down the middle"],
-    ["You bowled a 47.", "{He} rolled three strikes in a row.", "Your ball ended up in the next lane."],
+    L("LIFE_AND_WANTS_TO_GO_BOWLING_WITH"),
+    L("RELATIONSHIPS_AND_WENT_BOWLING"),
+    L("LIFE_AND_I_M_IN"),
+    L("KID_EVENTS_NO_THANKS"),
+    [FL_I18N.L("BUSINESSES_AND_STRIKE"), L("LIFE_AND_RIGHT_DOWN_THE_MIDDLE")],
+    [L("LIFE_AND_YOU_BOWLED_A_47"), "{He} rolled three strikes in a row.", L("LIFE_AND_YOUR_BALL_ENDED_UP_IN")],
   ],
   [
-    "Karaoke Night",
+    L("COWORKER_EVENTS_KARAOKE_NIGHT"),
     "emoji/1f3a4.png",
     [16, 70],
-    "wants to go to a karaoke bar with you",
-    "sang karaoke",
-    "Hand me the mic!",
-    "I can't sing",
-    ["Encore!", "Rock star"],
-    ["You belted out a power ballad.", "{He} sang a duet with a total stranger."],
+    L("LIFE_AND_WANTS_TO_GO_TO_A"),
+    L("LIFE_AND_SANG_KARAOKE"),
+    L("LIFE_AND_HAND_ME_THE_MIC"),
+    L("LIFE_AND_I_CAN_T_SING"),
+    [FL_I18N.L("LIFE_AND_ENCORE"), L("LIFE_AND_ROCK_STAR")],
+    [L("LIFE_AND_YOU_BELTED_OUT_A_POWER"), "{He} sang a duet with a total stranger."],
   ],
   [
-    "Beach Day",
+    L("KID_EVENTS_BEACH_DAY"),
     "hang/beach.png",
     [6, 80],
-    "wants to spend the day at the beach with you",
-    "spent the day at the beach",
-    "Sounds fun!",
-    "Too much sun",
-    ["Sun and sand", "Life is a beach"],
-    ["You built a huge sandcastle.", "You got a terrible sunburn.", "A seagull stole your sandwich."],
+    L("LIFE_AND_WANTS_TO_SPEND_THE_DAY"),
+    L("LIFE_AND_SPENT_THE_DAY_AT_THE"),
+    L("LIFE_AND_SOUNDS_FUN"),
+    L("LIFE_AND_TOO_MUCH_SUN"),
+    [L("LIFE_AND_SUN_AND_SAND"), L("LIFE_AND_LIFE_IS_A_BEACH")],
+    [L("LIFE_AND_YOU_BUILT_A_HUGE_SANDCASTLE"), L("LIFE_AND_YOU_GOT_A_TERRIBLE_SUNBURN"), L("LIFE_AND_A_SEAGULL_STOLE_YOUR_SANDWICH")],
   ],
   [
-    "Road Trip",
+    L("KID_EVENTS_ROAD_TRIP"),
     "hang/roadtrip.png",
     [17, 60],
     "wants to go on a road trip to {x} with you",
     "went on a road trip to {x}",
-    "Road trip!",
-    "I can't get away",
-    ["On the road again", "Miles of smiles"],
-    ["The car broke down halfway there.", "You sang along to the radio the whole way."],
+    L("LIFE_AND_ROAD_TRIP_2"),
+    L("LIFE_AND_I_CAN_T_GET_AWAY"),
+    [L("LIFE_AND_ON_THE_ROAD_AGAIN"), L("LIFE_AND_MILES_OF_SMILES")],
+    [L("LIFE_AND_THE_CAR_BROKE_DOWN_HALFWAY"), L("LIFE_AND_YOU_SANG_ALONG_TO_THE")],
     0,
-    ["the Grand Canyon", "Las Vegas", "the coast", "the mountains", "a national park"],
+    [L("LIFE_AND_THE_GRAND_CANYON"), L("LIFE_AND_LAS_VEGAS"), L("LIFE_AND_THE_COAST"), L("LIFE_AND_THE_MOUNTAINS"), L("LIFE_AND_A_NATIONAL_PARK")],
   ],
   [
-    "Camping Trip",
+    L("KID_EVENTS_CAMPING_TRIP"),
     "hang/camping.png",
     [8, 70],
-    "wants to go camping with you",
-    "went camping",
-    "I'll pack the tent",
-    "I hate bugs",
-    ["Happy camper", "S'more fun"],
-    ["A raccoon got into your food.", "You told ghost stories around the campfire."],
+    L("LIFE_AND_WANTS_TO_GO_CAMPING_WITH"),
+    L("LIFE_AND_WENT_CAMPING"),
+    L("LIFE_AND_I_LL_PACK_THE_TENT"),
+    L("LIFE_AND_I_HATE_BUGS"),
+    [L("LIFE_AND_HAPPY_CAMPER"), L("LIFE_AND_S_MORE_FUN")],
+    [L("LIFE_AND_A_RACCOON_GOT_INTO_YOUR"), L("LIFE_AND_YOU_TOLD_GHOST_STORIES_AROUND")],
   ],
   [
-    "Theme Park",
+    L("KID_EVENTS_THEME_PARK"),
     "emoji/1f3a2.png",
     [8, 60],
     "has passes to {x} and invites you along",
     "went to {x}",
-    "Let's ride!",
-    "Rides make me sick",
-    ["What a rush", "Again! Again!"],
-    ["You threw up after the roller coaster.", "You waited two hours for one ride."],
+    L("LIFE_AND_LET_S_RIDE"),
+    L("LIFE_AND_RIDES_MAKE_ME_SICK"),
+    [L("LIFE_AND_WHAT_A_RUSH"), L("LIFE_AND_AGAIN_AGAIN")],
+    [L("LIFE_AND_YOU_THREW_UP_AFTER_THE"), L("LIFE_AND_YOU_WAITED_TWO_HOURS_FOR")],
     0,
-    ["a theme park", "a water park", "the county fair"],
+    [L("LIFE_AND_A_THEME_PARK"), L("LIFE_AND_A_WATER_PARK"), L("LIFE_AND_THE_COUNTY_FAIR")],
   ],
   [
-    "Game Night",
+    L("FAMILY_EVENTS_GAME_NIGHT"),
     "emoji/1f3ae.png",
     [7, 50],
     "wants you to come over and play {x}",
     "played {x} together",
-    "I'll be right over",
-    "I'm busy",
-    ["Game over", "Player two"],
-    ["You stayed up way too late.", "{He} accused you of cheating."],
+    L("LIFE_AND_I_LL_BE_RIGHT_OVER"),
+    L("22B_NIGHTLIFE_I_M_BUSY"),
+    [L("LIFE_AND_GAME_OVER"), L("LIFE_AND_PLAYER_TWO")],
+    [L("LIFE_AND_YOU_STAYED_UP_WAY_TOO"), "{He} accused you of cheating."],
     0,
-    ["video games", "board games", "card games", "a new video game"],
+    [L("LIFE_AND_VIDEO_GAMES"), L("LIFE_AND_BOARD_GAMES"), L("LIFE_AND_CARD_GAMES"), L("LIFE_AND_A_NEW_VIDEO_GAME")],
   ],
   [
-    "Hike",
+    FL_I18N.L("LIFE_AND_HIKE"),
     "hang/hiking.png",
     [12, 75],
-    "wants to go on a hike with you",
-    "went on a hike",
-    "Let's go!",
-    "I'd rather not",
-    ["Summit reached", "Breath of fresh air"],
-    ["You saw a deer on the trail.", "You both got lost for an hour."],
+    L("LIFE_AND_WANTS_TO_GO_ON_A"),
+    L("LIFE_AND_WENT_ON_A_HIKE"),
+    L("LIFE_AND_LET_S_GO"),
+    L("LIFE_AND_I_D_RATHER_NOT"),
+    [L("LIFE_AND_SUMMIT_REACHED"), L("LIFE_AND_BREATH_OF_FRESH_AIR")],
+    [L("LIFE_AND_YOU_SAW_A_DEER_ON"), L("LIFE_AND_YOU_BOTH_GOT_LOST_FOR")],
     2,
   ],
   [
-    "Big Game",
+    L("LIFE_AND_BIG_GAME"),
     "hang/stadium.png",
     [10, 85],
     "has tickets to a {x} game and wants you to come",
     "went to a {x} game",
-    "Go team!",
-    "I don't like sports",
-    ["Home team wins", "What a game"],
-    ["You caught a foul ball!", "You ended up on the kiss cam."],
+    L("LIFE_AND_GO_TEAM"),
+    L("LIFE_AND_I_DON_T_LIKE_SPORTS"),
+    [L("LIFE_AND_HOME_TEAM_WINS"), L("LIFE_AND_WHAT_A_GAME")],
+    [L("LIFE_AND_YOU_CAUGHT_A_FOUL_BALL"), L("LIFE_AND_YOU_ENDED_UP_ON_THE")],
     0,
     ["baseball", "basketball", "football", "hockey", "soccer"],
   ],
   [
-    "Coffee Catch-Up",
+    L("LIFE_AND_COFFEE_CATCH_UP"),
     "hang/coffee.png",
     [16, 95],
-    "wants to grab coffee and catch up",
-    "grabbed coffee and caught up",
-    "Sounds good",
-    "I don't have time",
-    ["Spill the tea", "Good chat"],
-    ["You talked for three hours.", "{He} told you some juicy gossip."],
+    L("LIFE_AND_WANTS_TO_GRAB_COFFEE_AND"),
+    L("LIFE_AND_GRABBED_COFFEE_AND_CAUGHT_UP"),
+    L("LIFE_AND_SOUNDS_GOOD"),
+    L("LIFE_AND_I_DON_T_HAVE_TIME"),
+    [L("FAMILY_EVENTS_SPILL_THE_TEA"), L("LIFE_AND_GOOD_CHAT")],
+    [L("LIFE_AND_YOU_TALKED_FOR_THREE_HOURS"), "{He} told you some juicy gossip."],
   ],
   [
-    "Laser Tag",
+    L("LIFE_AND_LASER_TAG"),
     "hang/lasertag.png",
     [7, 30],
-    "wants to play laser tag with you",
-    "played laser tag",
-    "Pew pew!",
-    "No thanks",
-    ["Target acquired", "Direct hit"],
-    ["You came in first place.", "A ten-year-old destroyed you both."],
+    L("LIFE_AND_WANTS_TO_PLAY_LASER_TAG"),
+    L("LIFE_AND_PLAYED_LASER_TAG"),
+    L("LIFE_AND_PEW_PEW"),
+    L("KID_EVENTS_NO_THANKS"),
+    [L("LIFE_AND_TARGET_ACQUIRED"), L("LIFE_AND_DIRECT_HIT")],
+    [L("LIFE_AND_YOU_CAME_IN_FIRST_PLACE"), L("LIFE_AND_A_TEN_YEAR_OLD_DESTROYED")],
   ],
   [
-    "Fishing Trip",
+    L("FAMILY_EVENTS_FISHING_TRIP"),
     "hang/fishing.png",
     [6, 90],
-    "wants to go fishing with you",
-    "went fishing",
-    "Grab the poles",
-    "Too boring",
-    ["Big catch", "Reel good time"],
-    ["You caught a huge bass.", "You caught nothing but an old boot."],
+    L("LIFE_AND_WANTS_TO_GO_FISHING_WITH"),
+    L("RELATIONSHIPS_AND_WENT_FISHING"),
+    L("LIFE_AND_GRAB_THE_POLES"),
+    L("LIFE_AND_TOO_BORING"),
+    [L("LIFE_AND_BIG_CATCH"), L("LIFE_AND_REEL_GOOD_TIME")],
+    [L("LIFE_AND_YOU_CAUGHT_A_HUGE_BASS"), L("LIFE_AND_YOU_CAUGHT_NOTHING_BUT_AN")],
   ],
   [
-    "Pizza Party",
+    L("LIFE_AND_PIZZA_PARTY"),
     "hang/pizza.png",
     [6, 40],
-    "is throwing a pizza party and invites you",
-    "went to a pizza party",
-    "I'm there!",
-    "Pass",
-    ["Slice of life", "Extra cheese"],
-    ["You ate eight slices.", "Someone ordered pineapple pizza and started a debate."],
+    L("LIFE_AND_IS_THROWING_A_PIZZA_PARTY"),
+    L("LIFE_AND_WENT_TO_A_PIZZA_PARTY"),
+    L("LIFE_AND_I_M_THERE"),
+    FL_I18N.L("MILEV_GREENBERETS_PASS"),
+    [L("LIFE_AND_SLICE_OF_LIFE"), L("LIFE_AND_EXTRA_CHEESE")],
+    [L("LIFE_AND_YOU_ATE_EIGHT_SLICES"), L("LIFE_AND_SOMEONE_ORDERED_PINEAPPLE_PIZZA_AND")],
   ],
   [
-    "Zoo Trip",
+    L("KID_EVENTS_ZOO_TRIP"),
     "hang/zoo.png",
     [5, 80],
-    "wants to go to the zoo with you",
-    "went to the zoo",
-    "Wild!",
-    "Not today",
-    ["Animal kingdom", "Wild time"],
-    ["A monkey threw something at you.", "You watched the penguins for an hour."],
+    L("LIFE_AND_WANTS_TO_GO_TO_THE_2"),
+    L("LIFE_AND_WENT_TO_THE_ZOO"),
+    FL_I18N.L("LIFE_AND_WILD"),
+    L("LIFE_AND_NOT_TODAY"),
+    [L("LIFE_AND_ANIMAL_KINGDOM"), L("LIFE_AND_WILD_TIME")],
+    [L("LIFE_AND_A_MONKEY_THREW_SOMETHING_AT"), L("LIFE_AND_YOU_WATCHED_THE_PENGUINS_FOR")],
   ],
   [
-    "Golf Outing",
+    L("LIFE_AND_GOLF_OUTING"),
     "hang/golf.png",
     [25, 90],
-    "wants to play a round of golf with you",
-    "played a round of golf",
-    "Fore!",
-    "Not my sport",
-    ["Hole in one", "On the green"],
-    ["You lost six balls in the pond.", "{He} hit a hole in one!"],
+    L("LIFE_AND_WANTS_TO_PLAY_A_ROUND"),
+    L("LIFE_AND_PLAYED_A_ROUND_OF_GOLF"),
+    FL_I18N.L("LIFE_AND_FORE"),
+    L("LIFE_AND_NOT_MY_SPORT"),
+    [L("LIFE_AND_HOLE_IN_ONE"), L("LIFE_AND_ON_THE_GREEN")],
+    [L("LIFE_AND_YOU_LOST_SIX_BALLS_IN"), "{He} hit a hole in one!"],
   ],
   [
-    "Surf Lesson",
+    L("LIFE_AND_SURF_LESSON"),
     "hang/surf.png",
     [14, 50],
-    "wants to take a surfing lesson with you",
-    "took a surfing lesson",
-    "Cowabunga!",
-    "I can barely swim",
-    ["Hang ten", "Totally tubular"],
-    ["You stood up on your first try!", "You swallowed half the ocean."],
+    L("LIFE_AND_WANTS_TO_TAKE_A_SURFING"),
+    L("LIFE_AND_TOOK_A_SURFING_LESSON"),
+    FL_I18N.L("LIFE_AND_COWABUNGA"),
+    L("LIFE_AND_I_CAN_BARELY_SWIM"),
+    [L("LIFE_AND_HANG_TEN"), L("LIFE_AND_TOTALLY_TUBULAR")],
+    [L("LIFE_AND_YOU_STOOD_UP_ON_YOUR"), L("LIFE_AND_YOU_SWALLOWED_HALF_THE_OCEAN")],
     2,
   ],
 ];
@@ -4352,7 +4356,7 @@ HANGOUTS.forEach(([title, img, [min, max], lead, extra, yes, no, scores, pool, s
   EVENTS.push({
     min: min,
     max: max,
-    kind: "Friend",
+    kind: FL_I18N.L("KID_EVENTS_FRIEND"),
     src: "hangout",
     t: title,
     again: 3,
@@ -4361,7 +4365,7 @@ HANGOUTS.forEach(([title, img, [min, max], lead, extra, yes, no, scores, pool, s
       const pal = any(frLive(25));
       const pr = prOf(pal.g);
       const tagWord = tags ? any(tags) : "";
-      const label = pal.best ? "best friend" : "friend";
+      const label = pal.best ? L("LIFE_AND_BEST_FRIEND") : "friend";
       const fill = (text) =>
         text
           .replace(/\{x\}/g, tagWord)
@@ -4375,7 +4379,7 @@ HANGOUTS.forEach(([title, img, [min, max], lead, extra, yes, no, scores, pool, s
         bars: null,
         iconSrc: img,
         title: title,
-        desc: `Your ${label}, ${pal.first}, ${fill(lead)}.<br><br>What will you do?`,
+        desc: `${FL_I18N.L("LIFE_AND_YOUR_3", { LABEL: label, FIRST: pal.first, FILL: fill(lead) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
             yes,
@@ -4396,10 +4400,10 @@ HANGOUTS.forEach(([title, img, [min, max], lead, extra, yes, no, scores, pool, s
               );
               const line = chance(0.7) ? `<br><br>${fill(any(pool))}` : "";
               return {
-                msg: `My ${label}, ${pal.first}, and I ${fill(extra)}.`,
-                title: any(value >= 35 ? scores : ["Meh", "Could have been better", "Not my thing"]),
+                msg: L("LIFE_AND_MY_AND_I_3", { LABEL: label, FIRST: pal.first, FILL: fill(extra) }),
+                title: any(value >= 35 ? scores : [FL_I18N.L("LIFE_AND_MEH"), L("LIFE_AND_COULD_HAVE_BEEN_BETTER"), L("LIFE_AND_NOT_MY_THING")]),
                 bars: joyBars(value, step, pr),
-                text: `You and your ${label}, ${pal.first}, ${fill(extra)}.${line}`,
+                text: L("LIFE_AND_YOU_AND_YOUR_4", { LABEL: label, FIRST: pal.first, FILL: fill(extra), LINE: line }),
               };
             },
           ],
@@ -4407,7 +4411,7 @@ HANGOUTS.forEach(([title, img, [min, max], lead, extra, yes, no, scores, pool, s
             no,
             () => {
               frRel(pal, -rint(2, 5));
-              return `I turned down my ${label}, ${pal.first}'s, ${title.toLowerCase()} invitation.`;
+              return L("LIFE_AND_I_TURNED_DOWN_MY_S_2", { LABEL: label, FIRST: pal.first, TO_LOWER_CASE: title.toLowerCase() });
             },
           ],
         ],
@@ -4423,124 +4427,124 @@ const OLD_EV_DATA = [
   [
     2,
     4,
-    "Rag Doll",
+    L("LIFE_AND_RAG_DOLL"),
     "1f9f8",
-    "Your Mother",
-    "Your mother stitched you a rag doll from old flour sacks and buttons.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_YOUR_MOTHER_STITCHED_YOU_A"),
     [
       [
-        "Hug it tight",
+        L("LIFE_AND_HUG_IT_TIGHT"),
         {
           Happiness: 8,
         },
-        "I hugged my new rag doll all day.",
+        L("LIFE_AND_I_HUGGED_MY_NEW_RAG"),
       ],
       [
-        "Chew on its button eye",
+        L("LIFE_AND_CHEW_ON_ITS_BUTTON_EYE"),
         {
           Happiness: 3,
           Health: -3,
         },
-        "I chewed off the doll's button eye.",
+        L("LIFE_AND_I_CHEWED_OFF_THE_DOLL"),
         0.5,
         {
           Happiness: 4,
         },
-        "I gnawed on the doll but the button held fast.",
+        L("LIFE_AND_I_GNAWED_ON_THE_DOLL"),
       ],
     ],
   ],
   [
     2,
     4,
-    "Muddy Puddle",
+    L("LIFE_AND_MUDDY_PUDDLE"),
     "1f438",
-    "The Weather",
-    "A spring rain left a fine big mud puddle right by the porch steps.",
+    L("LIFE_AND_THE_WEATHER"),
+    L("LIFE_AND_A_SPRING_RAIN_LEFT_A"),
     [
       [
-        "Stomp in it",
+        L("LIFE_AND_STOMP_IN_IT"),
         {
           Happiness: 10,
           Looks: -3,
         },
-        "I stomped in the puddle until Mother hollered.",
+        L("LIFE_AND_I_STOMPED_IN_THE_PUDDLE"),
         0.6,
         {
           Happiness: 4,
           Health: -4,
         },
-        "I splashed in the puddle and caught a chill.",
+        L("LIFE_AND_I_SPLASHED_IN_THE_PUDDLE"),
       ],
-      ["Stay on the porch", {}, "I watched the puddle from the porch."],
+      [L("LIFE_AND_STAY_ON_THE_PORCH"), {}, L("LIFE_AND_I_WATCHED_THE_PUDDLE_FROM")],
     ],
   ],
   [
     2,
     5,
-    "The Rooster",
+    L("LIFE_AND_THE_ROOSTER"),
     "1f414",
-    "The Barnyard",
-    "The big red rooster is strutting toward you with his feathers puffed up.",
+    L("LIFE_AND_THE_BARNYARD"),
+    L("LIFE_AND_THE_BIG_RED_ROOSTER_IS"),
     [
       [
-        "Chase him",
+        L("LIFE_AND_CHASE_HIM"),
         {
           Happiness: 6,
         },
-        "I chased the rooster around the yard.",
+        L("LIFE_AND_I_CHASED_THE_ROOSTER_AROUND"),
         0.6,
         {
           Health: -4,
           Happiness: -5,
         },
-        "The rooster chased me back and pecked my leg.",
+        L("LIFE_AND_THE_ROOSTER_CHASED_ME_BACK"),
       ],
       [
-        "Run to Mother",
+        L("LIFE_AND_RUN_TO_MOTHER"),
         {
           Happiness: -2,
         },
-        "I ran crying to Mother's apron.",
+        L("LIFE_AND_I_RAN_CRYING_TO_MOTHER"),
       ],
       [
-        "Offer him corn",
+        L("LIFE_AND_OFFER_HIM_CORN"),
         {
           Happiness: 4,
         },
-        "I tossed the rooster some corn and he forgot me.",
+        L("LIFE_AND_I_TOSSED_THE_ROOSTER_SOME"),
       ],
     ],
   ],
   [
     2,
     5,
-    "New Puppy",
+    L("LIFE_AND_NEW_PUPPY"),
     "1f415",
-    "The Barn",
-    "The farm dog had puppies in the barn and one keeps licking your face.",
+    L("LIFE_AND_THE_BARN"),
+    L("LIFE_AND_THE_FARM_DOG_HAD_PUPPIES"),
     [
       [
-        "Name the puppy",
+        L("LIFE_AND_NAME_THE_PUPPY"),
         {
           Happiness: 10,
         },
-        "I named the puppy and followed it everywhere.",
+        L("LIFE_AND_I_NAMED_THE_PUPPY_AND"),
       ],
       [
-        "Pull its tail",
+        L("KID_EVENTS_PULL_ITS_TAIL"),
         {
           Happiness: -3,
           Health: -2,
         },
-        "I pulled the puppy's tail and got nipped.",
+        L("LIFE_AND_I_PULLED_THE_PUPPY_S"),
       ],
     ],
   ],
   [
     3,
     5,
-    "Little Cousin",
+    L("LIFE_AND_LITTLE_COUSIN"),
     "1f476",
     "child",
     "Your baby cousin {n} is visiting and keeps grabbing your toys.",
@@ -4554,7 +4558,7 @@ const OLD_EV_DATA = [
         "I let little {n} play with my wooden blocks.",
       ],
       [
-        "Snatch them back",
+        L("LIFE_AND_SNATCH_THEM_BACK"),
         {
           Happiness: 2,
           Respect: -2,
@@ -4566,155 +4570,155 @@ const OLD_EV_DATA = [
   [
     3,
     5,
-    "Thunderstorm",
+    FL_I18N.L("KID_EVENTS_THUNDERSTORM"),
     "1f47b",
-    "The Weather",
-    "A loud thunderstorm is shaking the windows of the farmhouse tonight.",
+    L("LIFE_AND_THE_WEATHER"),
+    L("LIFE_AND_A_LOUD_THUNDERSTORM_IS_SHAKING"),
     [
       [
-        "Hide under the quilt",
+        L("LIFE_AND_HIDE_UNDER_THE_QUILT"),
         {
           Happiness: -2,
         },
-        "I hid under the quilt until the thunder passed.",
+        L("LIFE_AND_I_HID_UNDER_THE_QUILT"),
       ],
       [
-        "Climb into Mother's bed",
+        L("LIFE_AND_CLIMB_INTO_MOTHER_S_BED"),
         {
           Happiness: 4,
         },
-        "I crawled into Mother's bed and felt safe.",
+        L("LIFE_AND_I_CRAWLED_INTO_MOTHER_S"),
       ],
       [
-        "Watch the lightning",
+        L("KID_EVENTS_WATCH_THE_LIGHTNING"),
         {
           Happiness: 3,
           Smarts: 2,
         },
-        "I watched the lightning flash over the fields.",
+        L("LIFE_AND_I_WATCHED_THE_LIGHTNING_FLASH"),
       ],
     ],
   ],
   [
     4,
     6,
-    "Loose Tooth",
+    L("LIFE_AND_LOOSE_TOOTH"),
     "1f9b7",
-    "Your Father",
-    "Your front tooth is wobbly, and Father wants to tie a string to it and the door.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_YOUR_FRONT_TOOTH_IS_WOBBLY"),
     [
       [
-        "Let him yank it",
+        L("LIFE_AND_LET_HIM_YANK_IT"),
         {
           Health: -2,
           Happiness: 3,
         },
-        "Father yanked my tooth out with a string and a slammed door.",
+        L("LIFE_AND_FATHER_YANKED_MY_TOOTH_OUT"),
       ],
       [
-        "Wiggle it yourself",
+        L("LIFE_AND_WIGGLE_IT_YOURSELF"),
         {
           Happiness: 1,
         },
-        "I wiggled my tooth loose on my own.",
+        L("LIFE_AND_I_WIGGLED_MY_TOOTH_LOOSE"),
       ],
     ],
   ],
   [
     4,
     7,
-    "Barn Kittens",
+    L("LIFE_AND_BARN_KITTENS"),
     "1f408",
-    "The Hayloft",
-    "You found a litter of kittens hidden up in the hayloft.",
+    L("LIFE_AND_THE_HAYLOFT"),
+    L("LIFE_AND_YOU_FOUND_A_LITTER_OF"),
     [
       [
-        "Play with them",
+        L("FAMILY_EVENTS_PLAY_WITH_THEM"),
         {
           Happiness: 8,
         },
-        "I spent the afternoon playing with kittens in the hay.",
+        L("LIFE_AND_I_SPENT_THE_AFTERNOON_PLAYING"),
       ],
       [
-        "Bring one inside",
+        L("LIFE_AND_BRING_ONE_INSIDE"),
         {
           Happiness: 5,
         },
-        "I snuck a kitten into the house.",
+        L("LIFE_AND_I_SNUCK_A_KITTEN_INTO"),
         0.4,
         {
           Happiness: -4,
         },
-        "I snuck a kitten inside and Mother sent it right back out.",
+        L("LIFE_AND_I_SNUCK_A_KITTEN_INSIDE"),
       ],
     ],
   ],
   [
     5,
     7,
-    "First School Day",
+    L("LIFE_AND_FIRST_SCHOOL_DAY"),
     "1f3eb",
-    "The Schoolmistress",
-    "Today is your first day at the one-room schoolhouse, and the schoolmistress is pointing to the front bench.",
+    L("LIFE_AND_THE_SCHOOLMISTRESS"),
+    L("LIFE_AND_TODAY_IS_YOUR_FIRST_DAY"),
     [
       [
-        "Sit up straight",
+        L("LIFE_AND_SIT_UP_STRAIGHT"),
         {
           Smarts: 3,
           Respect: 2,
         },
-        "I sat on the front bench and minded my manners.",
+        L("LIFE_AND_I_SAT_ON_THE_FRONT"),
       ],
       [
-        "Cry for Mother",
+        L("LIFE_AND_CRY_FOR_MOTHER"),
         {
           Happiness: -5,
         },
-        "I cried for Mother on my first day of school.",
+        L("LIFE_AND_I_CRIED_FOR_MOTHER_ON"),
       ],
       [
-        "Wave at the big kids",
+        L("LIFE_AND_WAVE_AT_THE_BIG_KIDS"),
         {
           Happiness: 3,
         },
-        "I waved at the big kids in the back row.",
+        L("LIFE_AND_I_WAVED_AT_THE_BIG"),
       ],
     ],
   ],
   [
     5,
     8,
-    "Gathering Eggs",
+    L("LIFE_AND_GATHERING_EGGS"),
     "1f95a",
-    "Your Mother",
-    "Mother handed you a basket and sent you to gather eggs from the henhouse.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_MOTHER_HANDED_YOU_A_BASKET"),
     [
       [
-        "Gather them gently",
+        L("LIFE_AND_GATHER_THEM_GENTLY"),
         {
           Respect: 2,
         },
-        "I gathered every egg without cracking one.",
+        L("LIFE_AND_I_GATHERED_EVERY_EGG_WITHOUT"),
         0.7,
         {
           Happiness: -3,
         },
-        "I tripped and broke half the eggs.",
+        L("LIFE_AND_I_TRIPPED_AND_BROKE_HALF"),
       ],
       [
-        "Juggle a few",
+        L("LIFE_AND_JUGGLE_A_FEW"),
         {
           Happiness: 4,
           Respect: -2,
         },
-        "I tried juggling eggs and made a sticky mess.",
+        L("LIFE_AND_I_TRIED_JUGGLING_EGGS_AND"),
       ],
     ],
   ],
   [
     5,
     9,
-    "Hoop Rolling",
+    L("LIFE_AND_HOOP_ROLLING"),
     "1f3c3",
     "peer",
     "{n} is racing an iron hoop down the lane with a stick and dares you to keep up.",
@@ -4728,19 +4732,19 @@ const OLD_EV_DATA = [
         },
         "I raced {n} down the lane rolling hoops.",
       ],
-      ["Just watch", {}, "I watched {n} roll {his} hoop by."],
+      [L("KID_EVENTS_JUST_WATCH"), {}, "I watched {n} roll {his} hoop by."],
     ],
   ],
   [
     6,
     9,
-    "Marbles Match",
+    L("LIFE_AND_MARBLES_MATCH"),
     "1f3b2",
     "peer",
     "{n} wants to play marbles for keeps in the schoolyard dirt.",
     [
       [
-        "Play for keeps",
+        L("LIFE_AND_PLAY_FOR_KEEPS"),
         {
           Happiness: 6,
         },
@@ -4752,7 +4756,7 @@ const OLD_EV_DATA = [
         "I lost my best marble to {n}.",
       ],
       [
-        "Play for fun",
+        L("LIFE_AND_PLAY_FOR_FUN"),
         {
           Happiness: 4,
           friend: 1,
@@ -4764,70 +4768,70 @@ const OLD_EV_DATA = [
   [
     6,
     10,
-    "Slate Mishap",
+    L("LIFE_AND_SLATE_MISHAP"),
     "1f4dd",
-    "The Schoolmaster",
-    "You dropped your writing slate and it cracked right down the middle.",
+    L("LIFE_AND_THE_SCHOOLMASTER"),
+    L("LIFE_AND_YOU_DROPPED_YOUR_WRITING_SLATE"),
     [
       [
-        "Tell the schoolmaster",
+        L("LIFE_AND_TELL_THE_SCHOOLMASTER"),
         {
           Respect: 2,
           Happiness: -2,
         },
-        "I owned up to cracking my slate.",
+        L("LIFE_AND_I_OWNED_UP_TO_CRACKING"),
       ],
       [
-        "Hide it in your desk",
+        L("LIFE_AND_HIDE_IT_IN_YOUR_DESK"),
         {
           Happiness: -1,
         },
-        "I hid my cracked slate in my desk.",
+        L("LIFE_AND_I_HID_MY_CRACKED_SLATE"),
         0.5,
         {
           Respect: -3,
         },
-        "The schoolmaster found my cracked slate and scolded me.",
+        L("LIFE_AND_THE_SCHOOLMASTER_FOUND_MY_CRACKED"),
       ],
     ],
   ],
   [
     6,
     10,
-    "Penny Candy",
+    L("LIFE_AND_PENNY_CANDY"),
     "1f36c",
-    "The General Store",
-    "You have a penny burning a hole in your pocket at the general store candy jar.",
+    L("LIFE_AND_THE_GENERAL_STORE"),
+    L("LIFE_AND_YOU_HAVE_A_PENNY_BURNING"),
     [
       [
-        "Buy horehound drops",
+        L("LIFE_AND_BUY_HOREHOUND_DROPS"),
         {
           Happiness: 5,
           money: -1,
         },
-        "I bought horehound drops with my penny.",
+        L("LIFE_AND_I_BOUGHT_HOREHOUND_DROPS_WITH"),
       ],
       [
-        "Buy a licorice whip",
+        L("LIFE_AND_BUY_A_LICORICE_WHIP"),
         {
           Happiness: 6,
           money: -1,
         },
-        "I bought a licorice whip and made it last all day.",
+        L("LIFE_AND_I_BOUGHT_A_LICORICE_WHIP"),
       ],
       [
-        "Save the penny",
+        L("LIFE_AND_SAVE_THE_PENNY"),
         {
           money: 1,
         },
-        "I kept my penny in my pocket.",
+        L("LIFE_AND_I_KEPT_MY_PENNY_IN"),
       ],
     ],
   ],
   [
     6,
     11,
-    "Spinning Tops",
+    L("LIFE_AND_SPINNING_TOPS"),
     "1f3c5",
     "peer",
     "{n} brought a painted wooden top to school and says {his} spins the longest.",
@@ -4845,7 +4849,7 @@ const OLD_EV_DATA = [
         "My top wobbled and fell before {n}'s.",
       ],
       [
-        "Ask to borrow it",
+        L("LIFE_AND_ASK_TO_BORROW_IT"),
         {
           Happiness: 3,
           friend: 1,
@@ -4857,101 +4861,101 @@ const OLD_EV_DATA = [
   [
     6,
     11,
-    "Measles",
+    FL_I18N.L("LIFE_AND_MEASLES"),
     "1f912",
-    "The Doctor",
-    "You broke out in red spots and a fever, and the doctor says it is the measles.",
+    L("LIFE_AND_THE_DOCTOR"),
+    L("LIFE_AND_YOU_BROKE_OUT_IN_RED"),
     [
       [
-        "Rest in a dark room",
+        L("LIFE_AND_REST_IN_A_DARK_ROOM"),
         {
           Health: -5,
           Happiness: -4,
         },
-        "I lay in a dark room for weeks with the measles.",
+        L("LIFE_AND_I_LAY_IN_A_DARK"),
       ],
       [
-        "Try the peddler's tonic",
+        L("LIFE_AND_TRY_THE_PEDDLER_S_TONIC"),
         {
           Health: -8,
           Happiness: -3,
         },
-        "I drank a foul tonic and felt even worse.",
+        L("LIFE_AND_I_DRANK_A_FOUL_TONIC"),
         0.3,
         {
           Health: -2,
         },
-        "I drank a tonic and somehow pulled through quickly.",
+        L("LIFE_AND_I_DRANK_A_TONIC_AND"),
       ],
     ],
   ],
   [
     6,
     12,
-    "McGuffey Reader",
+    L("LIFE_AND_MCGUFFEY_READER"),
     "1f4da",
-    "The Schoolmistress",
-    "The schoolmistress wants you to read a lesson aloud from the McGuffey Reader.",
+    L("LIFE_AND_THE_SCHOOLMISTRESS"),
+    L("LIFE_AND_THE_SCHOOLMISTRESS_WANTS_YOU_TO"),
     [
       [
-        "Read it proudly",
+        L("LIFE_AND_READ_IT_PROUDLY"),
         {
           Smarts: 4,
           Respect: 2,
         },
-        "I read my McGuffey lesson without a stumble.",
+        L("LIFE_AND_I_READ_MY_MCGUFFEY_LESSON"),
         0.6,
         {
           Happiness: -3,
         },
-        "I stumbled over the big words and the class giggled.",
+        L("LIFE_AND_I_STUMBLED_OVER_THE_BIG"),
       ],
       [
-        "Mumble through it",
+        L("LIFE_AND_MUMBLE_THROUGH_IT"),
         {
           Smarts: 1,
           Respect: -1,
         },
-        "I mumbled through my reading lesson.",
+        L("LIFE_AND_I_MUMBLED_THROUGH_MY_READING"),
       ],
     ],
   ],
   [
     6,
     12,
-    "Hauling Water",
+    L("LIFE_AND_HAULING_WATER"),
     "1fa99",
-    "Your Father",
-    "Father says you must haul two buckets of water from the well before breakfast.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_FATHER_SAYS_YOU_MUST_HAUL"),
     [
       [
-        "Haul them",
+        L("LIFE_AND_HAUL_THEM"),
         {
           Health: 3,
           Respect: 2,
         },
-        "I hauled water from the well before breakfast.",
+        L("LIFE_AND_I_HAULED_WATER_FROM_THE"),
       ],
       [
-        "Grumble and spill",
+        L("LIFE_AND_GRUMBLE_AND_SPILL"),
         {
           Happiness: -3,
           Respect: -2,
         },
-        "I grumbled and spilled half the water.",
+        L("LIFE_AND_I_GRUMBLED_AND_SPILLED_HALF"),
       ],
     ],
   ],
   [
     6,
     12,
-    "Swimming Hole",
+    L("LIFE_AND_SWIMMING_HOLE"),
     "1f3ca",
     "peer",
     "{n} is heading to the swimming hole at the creek and asks if you want to come.",
     [
       [
-        "Jump right in",
+        L("LIFE_AND_JUMP_RIGHT_IN"),
         {
           Happiness: 8,
           Health: 2,
@@ -4962,87 +4966,87 @@ const OLD_EV_DATA = [
         {
           Health: -6,
         },
-        "I swallowed creek water and came home sick.",
+        L("LIFE_AND_I_SWALLOWED_CREEK_WATER_AND"),
       ],
       [
-        "Stay home and do chores",
+        L("LIFE_AND_STAY_HOME_AND_DO_CHORES"),
         {
           Respect: 2,
         },
-        "I stayed home and finished my chores.",
+        L("LIFE_AND_I_STAYED_HOME_AND_FINISHED"),
       ],
     ],
   ],
   [
     6,
     12,
-    "Kite Flying",
+    L("LIFE_AND_KITE_FLYING"),
     "1fa81",
-    "The Weather",
-    "A good stiff wind is blowing across the meadow, perfect for your paper kite.",
+    L("LIFE_AND_THE_WEATHER"),
+    L("LIFE_AND_A_GOOD_STIFF_WIND_IS"),
     [
       [
-        "Fly it high",
+        L("LIFE_AND_FLY_IT_HIGH"),
         {
           Happiness: 7,
         },
-        "I flew my kite high above the meadow.",
+        L("LIFE_AND_I_FLEW_MY_KITE_HIGH"),
         0.7,
         {
           Happiness: -4,
         },
-        "My kite snagged in an oak tree and tore.",
+        L("LIFE_AND_MY_KITE_SNAGGED_IN_AN"),
       ],
       [
-        "Make a longer tail",
+        L("LIFE_AND_MAKE_A_LONGER_TAIL"),
         {
           Smarts: 2,
           Happiness: 4,
         },
-        "I tied a longer rag tail and my kite flew steady.",
+        L("LIFE_AND_I_TIED_A_LONGER_RAG"),
       ],
     ],
   ],
   [
     7,
     10,
-    "Dunce Cap",
+    L("LIFE_AND_DUNCE_CAP"),
     "1f3a9",
-    "The Schoolmaster",
-    "You forgot your times tables and the schoolmaster is reaching for the dunce cap.",
+    L("LIFE_AND_THE_SCHOOLMASTER"),
+    L("LIFE_AND_YOU_FORGOT_YOUR_TIMES_TABLES"),
     [
       [
-        "Wear it quietly",
+        L("LIFE_AND_WEAR_IT_QUIETLY"),
         {
           Happiness: -5,
           Respect: -2,
         },
-        "I sat in the corner wearing the dunce cap.",
+        L("LIFE_AND_I_SAT_IN_THE_CORNER"),
       ],
       [
-        "Beg for another try",
+        L("LIFE_AND_BEG_FOR_ANOTHER_TRY"),
         {
           Smarts: 2,
         },
-        "I begged for another try and got the answer right.",
+        L("LIFE_AND_I_BEGGED_FOR_ANOTHER_TRY"),
         0.5,
         {
           Happiness: -6,
         },
-        "I begged for another try, failed, and wore the dunce cap anyway.",
+        L("LIFE_AND_I_BEGGED_FOR_ANOTHER_TRY_2"),
       ],
     ],
   ],
   [
     7,
     11,
-    "Jacks Contest",
+    L("LIFE_AND_JACKS_CONTEST"),
     "2b50",
     "peer",
     "{n} challenges you to a game of jacks on the schoolhouse steps.",
     [
       [
-        "Play your best",
+        L("LIFE_AND_PLAY_YOUR_BEST"),
         {
           Happiness: 5,
           friend: 1,
@@ -5056,7 +5060,7 @@ const OLD_EV_DATA = [
         "{n} beat me at jacks, but we had fun.",
       ],
       [
-        "Say jacks are silly",
+        L("LIFE_AND_SAY_JACKS_ARE_SILLY"),
         {
           Respect: -2,
         },
@@ -5067,106 +5071,106 @@ const OLD_EV_DATA = [
   [
     7,
     11,
-    "Sunday School",
+    L("LIFE_AND_SUNDAY_SCHOOL"),
     "26ea",
-    "The Preacher",
-    "The preacher asks you to recite a Bible verse in front of the whole Sunday school.",
+    L("LIFE_AND_THE_PREACHER"),
+    L("LIFE_AND_THE_PREACHER_ASKS_YOU_TO"),
     [
       [
-        "Recite it",
+        L("LIFE_AND_RECITE_IT"),
         {
           Respect: 3,
           Smarts: 2,
         },
-        "I recited my verse in Sunday school.",
+        L("LIFE_AND_I_RECITED_MY_VERSE_IN"),
         0.7,
         {
           Happiness: -3,
         },
-        "I forgot my verse halfway through.",
+        L("LIFE_AND_I_FORGOT_MY_VERSE_HALFWAY"),
       ],
       [
-        "Pretend to have a cough",
+        L("LIFE_AND_PRETEND_TO_HAVE_A_COUGH"),
         {
           Respect: -2,
         },
-        "I faked a cough to get out of reciting.",
+        L("LIFE_AND_I_FAKED_A_COUGH_TO"),
       ],
     ],
   ],
   [
     7,
     12,
-    "Churning Butter",
+    L("LIFE_AND_CHURNING_BUTTER"),
     "1f9c8",
-    "Your Mother",
-    "Mother sets the butter churn in front of you and says not to stop until it turns.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_MOTHER_SETS_THE_BUTTER_CHURN"),
     [
       [
-        "Churn steadily",
+        L("LIFE_AND_CHURN_STEADILY"),
         {
           Health: 2,
           Respect: 2,
         },
-        "I churned until the butter came.",
+        L("LIFE_AND_I_CHURNED_UNTIL_THE_BUTTER"),
       ],
       [
-        "Sneak off to play",
+        L("LIFE_AND_SNEAK_OFF_TO_PLAY"),
         {
           Happiness: 4,
           Respect: -3,
         },
-        "I sneaked off from the butter churn.",
+        L("LIFE_AND_I_SNEAKED_OFF_FROM_THE"),
         0.4,
         {
           Happiness: -5,
         },
-        "Mother caught me sneaking off and gave me extra chores.",
+        L("LIFE_AND_MOTHER_CAUGHT_ME_SNEAKING_OFF"),
       ],
     ],
   ],
   [
     7,
     12,
-    "Sick Sister",
+    L("LIFE_AND_SICK_SISTER"),
     "1f630",
-    "Your Mother",
-    "Your little sister has scarlet fever, and Mother says to keep away from the sickroom.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_YOUR_LITTLE_SISTER_HAS_SCARLET"),
     [
       [
-        "Pray for her",
+        L("LIFE_AND_PRAY_FOR_HER"),
         {
           Happiness: -3,
           Respect: 2,
         },
-        "I said my prayers every night for my little sister.",
+        L("LIFE_AND_I_SAID_MY_PRAYERS_EVERY"),
       ],
       [
-        "Leave her a drawing",
+        L("LIFE_AND_LEAVE_HER_A_DRAWING"),
         {
           Happiness: -1,
         },
-        "I left a drawing outside my sister's door.",
+        L("LIFE_AND_I_LEFT_A_DRAWING_OUTSIDE"),
       ],
       [
-        "Sneak in to see her",
+        L("LIFE_AND_SNEAK_IN_TO_SEE_HER"),
         {
           Happiness: 2,
           Health: -6,
         },
-        "I sneaked in to see my sister and caught a fever.",
+        L("LIFE_AND_I_SNEAKED_IN_TO_SEE"),
         0.5,
         {
           Happiness: 3,
         },
-        "I sneaked in to see my sister and she smiled at me.",
+        L("LIFE_AND_I_SNEAKED_IN_TO_SEE_2"),
       ],
     ],
   ],
   [
     7,
     12,
-    "Schoolyard Bully",
+    L("LIFE_AND_SCHOOLYARD_BULLY"),
     "1f621",
     "peer",
     "{n} snatched your lunch pail and is laughing about it.",
@@ -5186,7 +5190,7 @@ const OLD_EV_DATA = [
         "I fought {n} and got a bloody nose.",
       ],
       [
-        "Tell the schoolmistress",
+        L("LIFE_AND_TELL_THE_SCHOOLMISTRESS"),
         {
           Respect: -1,
         },
@@ -5205,34 +5209,34 @@ const OLD_EV_DATA = [
   [
     7,
     12,
-    "Traveling Peddler",
+    L("LIFE_AND_TRAVELING_PEDDLER"),
     "1f48a",
-    "Traveling Peddler",
-    "A peddler with a painted wagon offers you a bottle of miracle tonic for ten cents.",
+    L("LIFE_AND_TRAVELING_PEDDLER"),
+    L("LIFE_AND_A_PEDDLER_WITH_A_PAINTED"),
     [
       [
-        "Buy a bottle",
+        L("LIFE_AND_BUY_A_BOTTLE"),
         {
           money: -10,
           Health: -3,
         },
-        "I bought the peddler's tonic and it tasted like turpentine.",
+        L("LIFE_AND_I_BOUGHT_THE_PEDDLER_S"),
       ],
       [
-        "Buy a tin whistle instead",
+        L("LIFE_AND_BUY_A_TIN_WHISTLE_INSTEAD"),
         {
           money: -5,
           Happiness: 5,
         },
-        "I bought a tin whistle from the peddler.",
+        L("LIFE_AND_I_BOUGHT_A_TIN_WHISTLE"),
       ],
-      ["Walk on by", {}, "I walked past the peddler's wagon."],
+      [L("LIFE_AND_WALK_ON_BY"), {}, L("LIFE_AND_I_WALKED_PAST_THE_PEDDLER")],
     ],
   ],
   [
     7,
     13,
-    "Sledding Hill",
+    L("LIFE_AND_SLEDDING_HILL"),
     "1f6f7",
     "peer",
     "Fresh snow covers the big hill, and {n} has a homemade sled built for two.",
@@ -5248,64 +5252,64 @@ const OLD_EV_DATA = [
         {
           Health: -6,
         },
-        "We crashed into a fence post at the bottom.",
+        L("LIFE_AND_WE_CRASHED_INTO_A_FENCE"),
       ],
       [
-        "Build a snow fort instead",
+        L("LIFE_AND_BUILD_A_SNOW_FORT_INSTEAD"),
         {
           Happiness: 5,
         },
-        "I built a snow fort by the hill.",
+        L("LIFE_AND_I_BUILT_A_SNOW_FORT"),
       ],
     ],
   ],
   [
     7,
     13,
-    "Fishing Trip",
+    L("FAMILY_EVENTS_FISHING_TRIP"),
     "1f3a3",
-    "Your Grandfather",
-    "Grandfather is going down to the river with cane poles and a can of worms.",
+    L("LIFE_AND_YOUR_GRANDFATHER"),
+    L("LIFE_AND_GRANDFATHER_IS_GOING_DOWN_TO"),
     [
       [
-        "Go fishing",
+        L("FAMILY_EVENTS_GO_FISHING"),
         {
           Happiness: 6,
           Smarts: 1,
         },
-        "I caught a fat catfish with Grandfather.",
+        L("LIFE_AND_I_CAUGHT_A_FAT_CATFISH"),
         0.5,
         {
           Happiness: 3,
         },
-        "I caught nothing but enjoyed Grandfather's stories.",
+        L("LIFE_AND_I_CAUGHT_NOTHING_BUT_ENJOYED"),
       ],
-      ["Stay and play", {}, "I stayed home instead of fishing."],
+      [L("LIFE_AND_STAY_AND_PLAY"), {}, L("LIFE_AND_I_STAYED_HOME_INSTEAD_OF")],
     ],
   ],
   [
     8,
     11,
-    "Haunted House",
+    L("SALON_SURGERY_HAUNTED_HOUSE"),
     "1f383",
     "peer",
     "{n} dares you to touch the door of the old abandoned house on the hill at dusk.",
     [
       [
-        "Take the dare",
+        L("LIFE_AND_TAKE_THE_DARE"),
         {
           Happiness: 5,
           Respect: 3,
         },
-        "I touched the old house door and ran like the wind.",
+        L("LIFE_AND_I_TOUCHED_THE_OLD_HOUSE"),
         0.7,
         {
           Happiness: -5,
         },
-        "Something moaned inside and I ran home crying.",
+        L("LIFE_AND_SOMETHING_MOANED_INSIDE_AND_I"),
       ],
       [
-        "Refuse",
+        FL_I18N.L("MILEV_GENERAL_REFUSE"),
         {
           Respect: -2,
         },
@@ -5316,385 +5320,385 @@ const OLD_EV_DATA = [
   [
     8,
     12,
-    "Spelling Bee",
+    L("SCHOOL_EVENTS_SPELLING_BEE"),
     "1f41d",
-    "The Schoolmaster",
-    'The schoolhouse spelling bee is down to you and one other pupil, and your word is "rhinoceros."',
+    L("LIFE_AND_THE_SCHOOLMASTER"),
+    L("LIFE_AND_THE_SCHOOLHOUSE_SPELLING_BEE_IS"),
     [
       [
-        "Spell it slowly",
+        L("LIFE_AND_SPELL_IT_SLOWLY"),
         {
           Smarts: 4,
           Happiness: 6,
           Respect: 3,
         },
-        "I spelled rhinoceros and won the spelling bee.",
+        L("LIFE_AND_I_SPELLED_RHINOCEROS_AND_WON"),
         0.5,
         {
           Happiness: -3,
         },
-        "I missed one letter and lost the spelling bee.",
+        L("LIFE_AND_I_MISSED_ONE_LETTER_AND"),
       ],
       [
-        "Guess quickly",
+        L("LIFE_AND_GUESS_QUICKLY"),
         {
           Smarts: 1,
         },
-        "I rattled it off and hoped for the best.",
+        L("LIFE_AND_I_RATTLED_IT_OFF_AND"),
         0.3,
         {
           Happiness: -4,
         },
-        "I guessed wrong and sat down red-faced.",
+        L("LIFE_AND_I_GUESSED_WRONG_AND_SAT"),
       ],
     ],
   ],
   [
     8,
     12,
-    "Chopping Kindling",
+    L("LIFE_AND_CHOPPING_KINDLING"),
     "1fa93",
-    "Your Father",
-    "Father hands you the hatchet and points at the woodpile for kindling.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_FATHER_HANDS_YOU_THE_HATCHET"),
     [
       [
-        "Chop with care",
+        L("LIFE_AND_CHOP_WITH_CARE"),
         {
           Health: 2,
           Respect: 2,
         },
-        "I chopped a fine pile of kindling.",
+        L("LIFE_AND_I_CHOPPED_A_FINE_PILE"),
       ],
       [
-        "Hurry through it",
+        L("MILEV_SEALS_HURRY_THROUGH_IT"),
         {
           Respect: 1,
         },
-        "I hurried through the woodpile.",
+        L("LIFE_AND_I_HURRIED_THROUGH_THE_WOODPILE"),
         0.6,
         {
           Health: -6,
         },
-        "I hurried and nicked my thumb with the hatchet.",
+        L("LIFE_AND_I_HURRIED_AND_NICKED_MY"),
       ],
     ],
   ],
   [
     8,
     12,
-    "County Fair",
+    L("LIFE_AND_COUNTY_FAIR"),
     "1f3aa",
-    "The County Fair",
-    "The county fair is in town with prize pigs, pie contests, and a man who swallows fire.",
+    L("LIFE_AND_THE_COUNTY_FAIR_2"),
+    L("LIFE_AND_THE_COUNTY_FAIR_IS_IN"),
     [
       [
-        "See the fire swallower",
+        L("LIFE_AND_SEE_THE_FIRE_SWALLOWER"),
         {
           Happiness: 7,
           money: -5,
         },
-        "I paid five cents to watch the fire swallower.",
+        L("LIFE_AND_I_PAID_FIVE_CENTS_TO"),
       ],
       [
-        "Enter the sack race",
+        L("LIFE_AND_ENTER_THE_SACK_RACE"),
         {
           Happiness: 5,
           Health: 2,
         },
-        "I won a ribbon in the sack race.",
+        L("LIFE_AND_I_WON_A_RIBBON_IN"),
         0.4,
         {
           Happiness: 2,
           Looks: -2,
         },
-        "I tumbled in the sack race but laughed anyway.",
+        L("LIFE_AND_I_TUMBLED_IN_THE_SACK"),
       ],
       [
-        "Look at the livestock",
+        L("LIFE_AND_LOOK_AT_THE_LIVESTOCK"),
         {
           Smarts: 2,
         },
-        "I studied the prize hogs and cattle.",
+        L("LIFE_AND_I_STUDIED_THE_PRIZE_HOGS"),
       ],
     ],
   ],
   [
     8,
     12,
-    "Fourth of July",
+    L("LIFE_AND_FOURTH_OF_JULY"),
     "1f386",
-    "The Town Square",
-    "The town is celebrating the Fourth of July with a brass band, speeches, and firecrackers.",
+    L("LIFE_AND_THE_TOWN_SQUARE"),
+    L("LIFE_AND_THE_TOWN_IS_CELEBRATING_THE"),
     [
       [
-        "Light a firecracker",
+        L("LIFE_AND_LIGHT_A_FIRECRACKER"),
         {
           Happiness: 7,
         },
-        "I lit a firecracker and it popped grand.",
+        L("LIFE_AND_I_LIT_A_FIRECRACKER_AND"),
         0.75,
         {
           Health: -5,
         },
-        "A firecracker went off too soon and singed my fingers.",
+        L("LIFE_AND_A_FIRECRACKER_WENT_OFF_TOO"),
       ],
       [
-        "Listen to the speeches",
+        L("LIFE_AND_LISTEN_TO_THE_SPEECHES"),
         {
           Smarts: 2,
           Respect: 1,
         },
-        "I listened to the long patriotic speeches.",
+        L("LIFE_AND_I_LISTENED_TO_THE_LONG"),
       ],
       [
-        "Eat at the picnic",
+        L("LIFE_AND_EAT_AT_THE_PICNIC"),
         {
           Happiness: 5,
           Health: 1,
         },
-        "I ate fried chicken and pie at the picnic.",
+        L("LIFE_AND_I_ATE_FRIED_CHICKEN_AND"),
       ],
     ],
   ],
   [
     8,
     13,
-    "Milking Time",
+    L("LIFE_AND_MILKING_TIME"),
     "1f404",
-    "The Barn",
-    "Old Bessie the cow is mooing to be milked, and it is your turn.",
+    L("LIFE_AND_THE_BARN"),
+    L("LIFE_AND_OLD_BESSIE_THE_COW_IS"),
     [
       [
-        "Milk her",
+        L("LIFE_AND_MILK_HER"),
         {
           Respect: 2,
         },
-        "I milked Bessie and filled the pail.",
+        L("LIFE_AND_I_MILKED_BESSIE_AND_FILLED"),
         0.7,
         {
           Happiness: -3,
         },
-        "Bessie kicked over the pail and splashed me.",
+        L("LIFE_AND_BESSIE_KICKED_OVER_THE_PAIL"),
       ],
       [
-        "Squirt milk at the cat",
+        L("LIFE_AND_SQUIRT_MILK_AT_THE_CAT"),
         {
           Happiness: 5,
         },
-        "I squirted milk at the barn cat and it lapped it up.",
+        L("LIFE_AND_I_SQUIRTED_MILK_AT_THE"),
       ],
     ],
   ],
   [
     8,
     13,
-    "Railroad Arrives",
+    L("LIFE_AND_RAILROAD_ARRIVES"),
     "1f682",
-    "The Town",
-    "The new railroad line has reached town, and the first locomotive is chugging into the depot.",
+    L("LIFE_AND_THE_TOWN"),
+    L("LIFE_AND_THE_NEW_RAILROAD_LINE_HAS"),
     [
       [
-        "Run to see it",
+        L("LIFE_AND_RUN_TO_SEE_IT"),
         {
           Happiness: 8,
           Smarts: 2,
         },
-        "I ran to the depot and saw the first train come in.",
+        L("LIFE_AND_I_RAN_TO_THE_DEPOT"),
       ],
       [
-        "Put a penny on the rail",
+        L("LIFE_AND_PUT_A_PENNY_ON_THE"),
         {
           Happiness: 5,
           money: -1,
         },
-        "I put a penny on the rail and the train flattened it.",
+        L("LIFE_AND_I_PUT_A_PENNY_ON"),
       ],
-      ["Stay away from the noise", {}, "I stayed home while the whole town went to the depot."],
+      [L("LIFE_AND_STAY_AWAY_FROM_THE_NOISE"), {}, L("LIFE_AND_I_STAYED_HOME_WHILE_THE")],
     ],
   ],
   [
     8,
     13,
-    "The Switch",
+    L("LIFE_AND_THE_SWITCH"),
     "1f4cf",
-    "The Schoolmaster",
-    "The schoolmaster caught you dipping a girl's braid in the inkwell and is reaching for his switch.",
+    L("LIFE_AND_THE_SCHOOLMASTER"),
+    L("LIFE_AND_THE_SCHOOLMASTER_CAUGHT_YOU_DIPPING"),
     [
       [
-        "Take your punishment",
+        L("LIFE_AND_TAKE_YOUR_PUNISHMENT"),
         {
           Health: -3,
           Respect: 1,
         },
-        "I took my licks from the schoolmaster's switch.",
+        L("LIFE_AND_I_TOOK_MY_LICKS_FROM"),
       ],
       [
-        "Blame the boy behind you",
+        L("LIFE_AND_BLAME_THE_BOY_BEHIND_YOU"),
         {
           Respect: -3,
         },
-        "I blamed the boy behind me.",
+        L("LIFE_AND_I_BLAMED_THE_BOY_BEHIND"),
         0.4,
         {
           Health: -4,
           Respect: -4,
         },
-        "Nobody believed me and I got double the licks.",
+        L("LIFE_AND_NOBODY_BELIEVED_ME_AND_I"),
       ],
       [
-        "Apologize to her",
+        L("LIFE_AND_APOLOGIZE_TO_HER"),
         {
           Respect: 2,
           Health: -2,
         },
-        "I apologized and still got a light switching.",
+        L("LIFE_AND_I_APOLOGIZED_AND_STILL_GOT"),
       ],
     ],
   ],
   [
     9,
     13,
-    "Harvest Time",
+    L("LIFE_AND_HARVEST_TIME"),
     "1f33e",
-    "Your Father",
-    "It is harvest time and every hand is needed in the wheat fields from sunup to sundown.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_IT_IS_HARVEST_TIME_AND"),
     [
       [
-        "Work the whole day",
+        L("LIFE_AND_WORK_THE_WHOLE_DAY"),
         {
           Health: 2,
           Respect: 3,
           Happiness: -2,
         },
-        "I worked the harvest from dawn to dusk.",
+        L("LIFE_AND_I_WORKED_THE_HARVEST_FROM"),
       ],
       [
-        "Sneak a nap in the shade",
+        L("LIFE_AND_SNEAK_A_NAP_IN_THE"),
         {
           Happiness: 4,
           Respect: -3,
         },
-        "I napped under a haystack during harvest.",
+        L("LIFE_AND_I_NAPPED_UNDER_A_HAYSTACK"),
       ],
     ],
   ],
   [
     9,
     13,
-    "Hard Winter",
+    L("LIFE_AND_HARD_WINTER"),
     "1f525",
-    "The Weather",
-    "A brutal winter has buried the farm in snow, and the family is burning the last of the firewood.",
+    L("LIFE_AND_THE_WEATHER"),
+    L("LIFE_AND_A_BRUTAL_WINTER_HAS_BURIED"),
     [
       [
-        "Help chop more wood",
+        L("LIFE_AND_HELP_CHOP_MORE_WOOD"),
         {
           Health: 2,
           Respect: 3,
         },
-        "I helped chop wood through the hard winter.",
+        L("LIFE_AND_I_HELPED_CHOP_WOOD_THROUGH"),
       ],
       [
-        "Huddle by the stove",
+        L("LIFE_AND_HUDDLE_BY_THE_STOVE"),
         {
           Happiness: -3,
           Health: -2,
         },
-        "I huddled by the stove all winter.",
+        L("LIFE_AND_I_HUDDLED_BY_THE_STOVE"),
       ],
     ],
   ],
   [
     9,
     13,
-    "Telegram Boy",
+    L("LIFE_AND_TELEGRAM_BOY"),
     "1f4dc",
-    "The Telegraph Office",
-    "The telegraph clerk needs a quick boy or girl to run a telegram across town for two cents.",
+    L("LIFE_AND_THE_TELEGRAPH_OFFICE"),
+    L("LIFE_AND_THE_TELEGRAPH_CLERK_NEEDS_A"),
     [
       [
-        "Run it",
+        L("LIFE_AND_RUN_IT"),
         {
           money: 2,
           Health: 1,
         },
-        "I ran a telegram across town and earned two cents.",
+        L("LIFE_AND_I_RAN_A_TELEGRAM_ACROSS"),
       ],
       [
-        "Read it on the way",
+        L("LIFE_AND_READ_IT_ON_THE_WAY"),
         {
           money: 2,
           Smarts: 1,
           Respect: -2,
         },
-        "I peeked at the telegram before delivering it.",
+        L("LIFE_AND_I_PEEKED_AT_THE_TELEGRAM"),
       ],
     ],
   ],
   [
     9,
     14,
-    "Steamboat",
+    FL_I18N.L("BUSINESSES_AND_STEAMBOAT"),
     "1f6a2",
-    "The River Landing",
-    "A big paddlewheel steamboat has docked at the landing, blowing its whistle.",
+    L("LIFE_AND_THE_RIVER_LANDING"),
+    L("LIFE_AND_A_BIG_PADDLEWHEEL_STEAMBOAT_HAS"),
     [
       [
-        "Sneak aboard",
+        L("LIFE_AND_SNEAK_ABOARD"),
         {
           Happiness: 7,
         },
-        "I snuck aboard the steamboat and explored the decks.",
+        L("LIFE_AND_I_SNUCK_ABOARD_THE_STEAMBOAT"),
         0.5,
         {
           Respect: -3,
           Happiness: -3,
         },
-        "A deckhand caught me and tossed me off the boat.",
+        L("LIFE_AND_A_DECKHAND_CAUGHT_ME_AND"),
       ],
       [
-        "Wave from the dock",
+        L("LIFE_AND_WAVE_FROM_THE_DOCK"),
         {
           Happiness: 4,
         },
-        "I waved at the steamboat passengers from the dock.",
+        L("LIFE_AND_I_WAVED_AT_THE_STEAMBOAT"),
       ],
     ],
   ],
   [
     9,
     14,
-    "Recitation Day",
+    L("LIFE_AND_RECITATION_DAY"),
     "1f3ad",
-    "The Schoolmistress",
-    "Parents are coming to the schoolhouse to hear each pupil recite a poem.",
+    L("LIFE_AND_THE_SCHOOLMISTRESS"),
+    L("LIFE_AND_PARENTS_ARE_COMING_TO_THE"),
     [
       [
-        "Recite with feeling",
+        L("LIFE_AND_RECITE_WITH_FEELING"),
         {
           Respect: 4,
           Smarts: 2,
         },
-        "I recited my poem and the parents clapped.",
+        L("LIFE_AND_I_RECITED_MY_POEM_AND"),
         0.6,
         {
           Happiness: -4,
         },
-        "My voice cracked and I forgot the last verse.",
+        L("LIFE_AND_MY_VOICE_CRACKED_AND_I"),
       ],
       [
-        "Recite it fast",
+        L("LIFE_AND_RECITE_IT_FAST"),
         {
           Smarts: 1,
         },
-        "I rattled off my poem as fast as I could.",
+        L("LIFE_AND_I_RATTLED_OFF_MY_POEM"),
       ],
     ],
   ],
   [
     9,
     14,
-    "Orchard Raid",
+    L("LIFE_AND_ORCHARD_RAID"),
     "1f34e",
     "peer",
     "{n} wants to sneak into Farmer Brown's orchard and fill your shirts with apples.",
@@ -5711,10 +5715,10 @@ const OLD_EV_DATA = [
           Respect: -4,
           Happiness: -4,
         },
-        "Farmer Brown chased us off with a pitchfork.",
+        L("LIFE_AND_FARMER_BROWN_CHASED_US_OFF"),
       ],
       [
-        "Say no",
+        L("KID_EVENTS_SAY_NO_2"),
         {
           Respect: 1,
         },
@@ -5725,91 +5729,91 @@ const OLD_EV_DATA = [
   [
     10,
     14,
-    "Newsboy Work",
+    L("LIFE_AND_NEWSBOY_WORK"),
     "1f4f0",
-    "The Newspaper Office",
-    "The newspaper office is hiring newsboys to hawk the evening edition on the street corner.",
+    L("LIFE_AND_THE_NEWSPAPER_OFFICE"),
+    L("LIFE_AND_THE_NEWSPAPER_OFFICE_IS_HIRING"),
     [
       [
-        "Sell papers",
+        L("LIFE_AND_SELL_PAPERS"),
         {
           money: 15,
           Health: -1,
         },
-        'I hollered "Extra!" and sold a stack of papers.',
+        L("LIFE_AND_I_HOLLERED_EXTRA_AND_SOLD"),
       ],
-      ["Turn it down", {}, "I passed on selling newspapers."],
+      [L("MILEV_RAIDERS_TURN_IT_DOWN"), {}, L("LIFE_AND_I_PASSED_ON_SELLING_NEWSPAPERS")],
     ],
   ],
   [
     10,
     15,
-    "Barn Dance",
+    L("LIFE_AND_BARN_DANCE"),
     "1f3bb",
-    "The Neighbors",
-    "The neighbors are throwing a barn dance with a fiddler and lanterns hung from the rafters.",
+    L("LIFE_AND_THE_NEIGHBORS"),
+    L("LIFE_AND_THE_NEIGHBORS_ARE_THROWING_A"),
     [
       [
-        "Dance a reel",
+        L("LIFE_AND_DANCE_A_REEL"),
         {
           Happiness: 8,
           Looks: 1,
         },
-        "I danced a reel at the barn dance.",
+        L("LIFE_AND_I_DANCED_A_REEL_AT"),
       ],
       [
-        "Stand by the cider",
+        L("LIFE_AND_STAND_BY_THE_CIDER"),
         {
           Happiness: 3,
         },
-        "I stood by the cider barrel and watched.",
+        L("LIFE_AND_I_STOOD_BY_THE_CIDER"),
       ],
       [
-        "Ask the fiddler to teach you",
+        L("LIFE_AND_ASK_THE_FIDDLER_TO_TEACH"),
         {
           Smarts: 2,
           Happiness: 4,
         },
-        "The fiddler showed me a few notes.",
+        L("LIFE_AND_THE_FIDDLER_SHOWED_ME_A"),
       ],
     ],
   ],
   [
     11,
     15,
-    "Mill Work",
+    L("LIFE_AND_MILL_WORK"),
     "1f9f5",
-    "The Mill Foreman",
-    "The cotton mill foreman says he will pay you a dollar a week to tend the spindles.",
+    L("LIFE_AND_THE_MILL_FOREMAN"),
+    L("LIFE_AND_THE_COTTON_MILL_FOREMAN_SAYS"),
     [
       [
-        "Take the job",
+        L("FAMILY_EVENTS_TAKE_THE_JOB"),
         {
           money: 100,
           Health: -5,
           Happiness: -3,
         },
-        "I worked long hours at the cotton mill.",
+        L("LIFE_AND_I_WORKED_LONG_HOURS_AT"),
       ],
       [
-        "Stay in school",
+        L("LIFE_AND_STAY_IN_SCHOOL"),
         {
           Smarts: 3,
         },
-        "I turned down the mill and stayed in school.",
+        L("LIFE_AND_I_TURNED_DOWN_THE_MILL"),
       ],
     ],
   ],
   [
     12,
     15,
-    "Love Letter",
+    L("LIFE_AND_LOVE_LETTER"),
     "1f48c",
     "peer",
     '{n} slipped a folded letter into your McGuffey Reader that says "Will you walk with me after church?"',
     [
       [
-        "Write back yes",
+        L("LIFE_AND_WRITE_BACK_YES"),
         {
           Happiness: 8,
           friend: 1,
@@ -5817,96 +5821,96 @@ const OLD_EV_DATA = [
         "I wrote {n} back and said yes.",
       ],
       [
-        "Show it to your friends",
+        L("LIFE_AND_SHOW_IT_TO_YOUR_FRIENDS"),
         {
           Respect: -3,
           Happiness: 3,
         },
         "I showed {n}'s letter around and {he} was mortified.",
       ],
-      ["Pretend you never saw it", {}, "I tucked {n}'s letter away and said nothing."],
+      [L("LIFE_AND_PRETEND_YOU_NEVER_SAW_IT"), {}, "I tucked {n}'s letter away and said nothing."],
     ],
   ],
   [
     12,
     16,
-    "Apprenticeship Offer",
+    L("LIFE_AND_APPRENTICESHIP_OFFER"),
     "1f528",
-    "The Blacksmith",
-    "The village blacksmith says he needs an apprentice and thinks you have strong arms.",
+    L("LIFE_AND_THE_BLACKSMITH"),
+    L("LIFE_AND_THE_VILLAGE_BLACKSMITH_SAYS_HE"),
     [
       [
-        "Take it",
+        L("MILEV_GREENBERETS_TAKE_IT"),
         {
           Health: 3,
           Smarts: 2,
           Respect: 3,
         },
-        "I became the blacksmith's apprentice.",
+        L("LIFE_AND_I_BECAME_THE_BLACKSMITH_S"),
       ],
       [
-        "Ask for pay",
+        L("LIFE_AND_ASK_FOR_PAY"),
         {
           money: 25,
           Respect: 1,
         },
-        "I asked for wages and the blacksmith agreed.",
+        L("LIFE_AND_I_ASKED_FOR_WAGES_AND"),
         0.5,
         {
           Respect: -2,
         },
-        "The blacksmith laughed at my asking for wages.",
+        L("LIFE_AND_THE_BLACKSMITH_LAUGHED_AT_MY"),
       ],
-      ["Decline", {}, "I turned down the blacksmith."],
+      [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), {}, L("LIFE_AND_I_TURNED_DOWN_THE_BLACKSMITH")],
     ],
   ],
   [
     12,
     16,
-    "Sewing Circle",
+    L("LIFE_AND_SEWING_CIRCLE"),
     "1f457",
-    "Your Aunt",
-    "Your aunt invites you to her quilting and sewing circle with the ladies of the church.",
+    L("LIFE_AND_YOUR_AUNT"),
+    L("LIFE_AND_YOUR_AUNT_INVITES_YOU_TO"),
     [
       [
-        "Join the circle",
+        L("LIFE_AND_JOIN_THE_CIRCLE"),
         {
           Smarts: 2,
           Respect: 2,
         },
-        "I stitched quilt squares with the church ladies.",
+        L("LIFE_AND_I_STITCHED_QUILT_SQUARES_WITH"),
       ],
       [
-        "Listen for gossip",
+        L("LIFE_AND_LISTEN_FOR_GOSSIP"),
         {
           Happiness: 4,
         },
-        "I heard all the town gossip at the sewing circle.",
+        L("LIFE_AND_I_HEARD_ALL_THE_TOWN"),
       ],
       [
-        "Make an excuse",
+        L("FAMILY_EVENTS_MAKE_AN_EXCUSE"),
         {
           Respect: -1,
         },
-        "I made an excuse to skip the sewing circle.",
+        L("LIFE_AND_I_MADE_AN_EXCUSE_TO"),
       ],
     ],
   ],
   [
     12,
     16,
-    "Tobacco Dare",
+    L("LIFE_AND_TOBACCO_DARE"),
     "1f480",
     "peer",
     "{n} has a plug of chewing tobacco and dares you to take a bite behind the woodshed.",
     [
       [
-        "Take a chaw",
+        L("LIFE_AND_TAKE_A_CHAW"),
         {
           Health: -4,
           Respect: 2,
         },
-        "I chewed tobacco and turned green as a frog.",
+        L("LIFE_AND_I_CHEWED_TOBACCO_AND_TURNED"),
         0.4,
         {
           Respect: 4,
@@ -5914,7 +5918,7 @@ const OLD_EV_DATA = [
         "I chewed tobacco without flinching and {n} was impressed.",
       ],
       [
-        "Refuse",
+        FL_I18N.L("MILEV_GENERAL_REFUSE"),
         {
           Respect: -1,
           Health: 1,
@@ -5926,45 +5930,45 @@ const OLD_EV_DATA = [
   [
     13,
     17,
-    "Church Social",
+    L("LIFE_AND_CHURCH_SOCIAL"),
     "1f967",
-    "The Church",
-    "The church is holding a pie social, and the pies are auctioned so bidders can share them with the bakers.",
+    L("LIFE_AND_THE_CHURCH"),
+    L("LIFE_AND_THE_CHURCH_IS_HOLDING_A"),
     [
       [
-        "Bid on a pie",
+        L("LIFE_AND_BID_ON_A_PIE"),
         {
           money: -20,
           Happiness: 7,
         },
-        "I won a pie at auction and shared it with its baker.",
+        L("LIFE_AND_I_WON_A_PIE_AT"),
       ],
       [
-        "Bake a pie yourself",
+        L("LIFE_AND_BAKE_A_PIE_YOURSELF"),
         {
           Smarts: 1,
           Respect: 3,
         },
-        "I baked a pie for the church social.",
+        L("LIFE_AND_I_BAKED_A_PIE_FOR"),
         0.6,
         {
           Happiness: -3,
         },
-        "My pie came out burnt on the bottom.",
+        L("LIFE_AND_MY_PIE_CAME_OUT_BURNT"),
       ],
       [
-        "Just enjoy the singing",
+        L("LIFE_AND_JUST_ENJOY_THE_SINGING"),
         {
           Happiness: 3,
         },
-        "I listened to the hymn singing at the social.",
+        L("LIFE_AND_I_LISTENED_TO_THE_HYMN"),
       ],
     ],
   ],
   [
     13,
     17,
-    "Sweetheart",
+    FL_I18N.L("LIFE_AND_SWEETHEART"),
     "1f483",
     "peer",
     "{n} asked to escort you home from the singing school, carrying a lantern.",
@@ -5978,7 +5982,7 @@ const OLD_EV_DATA = [
         "I walked home with {n} under the stars.",
       ],
       [
-        "Bring your brother along",
+        L("LIFE_AND_BRING_YOUR_BROTHER_ALONG"),
         {
           Happiness: 3,
           Respect: 2,
@@ -5991,7 +5995,7 @@ const OLD_EV_DATA = [
   [
     14,
     17,
-    "Run Away West",
+    L("LIFE_AND_RUN_AWAY_WEST"),
     "1f40e",
     "peer",
     "{n} wants to run away out West and join a cattle drive, and asks you to come.",
@@ -6005,7 +6009,7 @@ const OLD_EV_DATA = [
         "I talked {n} out of running away.",
       ],
       [
-        "Pack your bag",
+        L("LIFE_AND_PACK_YOUR_BAG"),
         {
           Happiness: 5,
           Respect: -4,
@@ -6015,72 +6019,72 @@ const OLD_EV_DATA = [
         {
           Happiness: -6,
         },
-        "Father caught me at the crossroads and marched me home.",
+        L("LIFE_AND_FATHER_CAUGHT_ME_AT_THE"),
       ],
     ],
   ],
   [
     14,
     17,
-    "Store Clerk",
+    L("LIFE_AND_STORE_CLERK"),
     "1f3ea",
-    "The Storekeeper",
-    "The general store owner needs help stocking shelves and weighing out flour and sugar.",
+    L("LIFE_AND_THE_STOREKEEPER"),
+    L("LIFE_AND_THE_GENERAL_STORE_OWNER_NEEDS"),
     [
       [
-        "Work the counter",
+        L("LIFE_AND_WORK_THE_COUNTER"),
         {
           money: 50,
           Smarts: 2,
         },
-        "I clerked at the general store for the season.",
+        L("LIFE_AND_I_CLERKED_AT_THE_GENERAL"),
       ],
       [
-        "Ask for a discount instead",
+        L("LIFE_AND_ASK_FOR_A_DISCOUNT_INSTEAD"),
         {
           Happiness: 3,
         },
-        "I traded my work for store goods.",
+        L("LIFE_AND_I_TRADED_MY_WORK_FOR"),
       ],
-      ["Decline", {}, "I turned down the storekeeper."],
+      [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), {}, L("LIFE_AND_I_TURNED_DOWN_THE_STOREKEEPER")],
     ],
   ],
   [
     15,
     17,
-    "Teaching School",
+    L("LIFE_AND_TEACHING_SCHOOL"),
     "1f514",
-    "The School Board",
-    "The school board needs someone to teach the little ones at the country schoolhouse for the summer term.",
+    L("LIFE_AND_THE_SCHOOL_BOARD"),
+    L("LIFE_AND_THE_SCHOOL_BOARD_NEEDS_SOMEONE"),
     [
       [
-        "Take the post",
+        L("LIFE_AND_TAKE_THE_POST"),
         {
           Smarts: 4,
           Respect: 4,
           money: 300,
         },
-        "I taught the summer term at the country schoolhouse.",
+        L("LIFE_AND_I_TAUGHT_THE_SUMMER_TERM"),
         0.7,
         {
           Happiness: -5,
           Respect: -2,
         },
-        "The big boys ran wild and I quit within a month.",
+        L("LIFE_AND_THE_BIG_BOYS_RAN_WILD"),
       ],
-      ["Decline", {}, "I turned down the teaching post."],
+      [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), {}, L("LIFE_AND_I_TURNED_DOWN_THE_TEACHING")],
     ],
   ],
   [
     18,
     30,
-    "Barn Raising",
+    L("LIFE_AND_BARN_RAISING"),
     "1f528",
     "peer",
     "{full} is swinging a hammer beside you at the neighbor's barn raising and keeps cracking jokes between beams.",
     [
       [
-        "Share your lunch pail",
+        L("LIFE_AND_SHARE_YOUR_LUNCH_PAIL"),
         {
           Happiness: 5,
           friend: 1,
@@ -6088,24 +6092,24 @@ const OLD_EV_DATA = [
         "I shared my cornbread with {n} and we laughed until the foreman hollered.",
       ],
       [
-        "Keep to your work",
+        L("LIFE_AND_KEEP_TO_YOUR_WORK"),
         {
           Respect: 3,
         },
-        "I kept my head down and drove nails until sundown.",
+        L("LIFE_AND_I_KEPT_MY_HEAD_DOWN"),
       ],
     ],
   ],
   [
     18,
     35,
-    "Church Supper",
+    L("LIFE_AND_CHURCH_SUPPER"),
     "26ea",
     "peer",
     "At the church social, {full} sits beside you on the bench and asks if you made the peach pie.",
     [
       [
-        "Strike up a talk",
+        L("LIFE_AND_STRIKE_UP_A_TALK"),
         {
           Happiness: 6,
           friend: 1,
@@ -6117,19 +6121,19 @@ const OLD_EV_DATA = [
         },
         "I tried talking with {n}, but the parson's wife kept interrupting.",
       ],
-      ["Nod politely", {}, "I nodded politely and went back to my pie."],
+      [L("LIFE_AND_NOD_POLITELY"), {}, L("LIFE_AND_I_NODDED_POLITELY_AND_WENT")],
     ],
   ],
   [
     20,
     45,
-    "Saloon Stranger",
+    L("LIFE_AND_SALOON_STRANGER"),
     "1f37a",
     "adult",
     "A traveling man named {full} buys you a whiskey at the saloon and asks where a fellow can find honest work.",
     [
       [
-        "Point the way",
+        L("LIFE_AND_POINT_THE_WAY"),
         {
           Happiness: 4,
           friend: 1,
@@ -6138,31 +6142,31 @@ const OLD_EV_DATA = [
         "I told {n} about the mill hiring hands and we drank to {his} luck.",
       ],
       [
-        "Drink and leave",
+        L("LIFE_AND_DRINK_AND_LEAVE"),
         {
           Health: -2,
         },
-        "I drank the whiskey and left without a word.",
+        L("LIFE_AND_I_DRANK_THE_WHISKEY_AND"),
       ],
       [
-        "Refuse the drink",
+        L("LIFE_AND_REFUSE_THE_DRINK"),
         {
           Respect: 1,
         },
-        "I refused the whiskey and went home sober.",
+        L("LIFE_AND_I_REFUSED_THE_WHISKEY_AND"),
       ],
     ],
   ],
   [
     25,
     60,
-    "Quilting Bee",
+    L("LIFE_AND_QUILTING_BEE"),
     "1f9f5",
     "peer",
     "{full} pulls up a chair at the quilting bee and admires your stitching.",
     [
       [
-        "Swap patterns",
+        L("LIFE_AND_SWAP_PATTERNS"),
         {
           Happiness: 5,
           Smarts: 2,
@@ -6171,25 +6175,25 @@ const OLD_EV_DATA = [
         "I swapped quilt patterns with {n} and promised to visit {him} come spring.",
       ],
       [
-        "Gossip instead",
+        L("LIFE_AND_GOSSIP_INSTEAD"),
         {
           Happiness: 3,
           Respect: -2,
         },
-        "I spent the bee gossiping about the miller's daughter.",
+        L("LIFE_AND_I_SPENT_THE_BEE_GOSSIPING"),
       ],
     ],
   ],
   [
     18,
     40,
-    "Stagecoach Seat",
+    L("LIFE_AND_STAGECOACH_SEAT"),
     "1f40e",
     "peer",
     "{full} shares a cramped stagecoach seat with you on the long road east.",
     [
       [
-        "Pass the miles talking",
+        L("LIFE_AND_PASS_THE_MILES_TALKING"),
         {
           Happiness: 6,
           friend: 1,
@@ -6197,24 +6201,24 @@ const OLD_EV_DATA = [
         "I talked with {n} for three hundred bumpy miles and made a true friend.",
       ],
       [
-        "Pretend to sleep",
+        L("LIFE_AND_PRETEND_TO_SLEEP"),
         {
           Health: 2,
         },
-        "I pretended to sleep the whole way.",
+        L("LIFE_AND_I_PRETENDED_TO_SLEEP_THE"),
       ],
     ],
   ],
   [
     40,
     80,
-    "Old Veteran",
+    L("LIFE_AND_OLD_VETERAN"),
     "1f396-fe0f",
     "elder",
     "{full}, an old soldier with a wooden leg, sits on the porch of the general store telling war stories.",
     [
       [
-        "Listen a while",
+        L("LIFE_AND_LISTEN_A_WHILE"),
         {
           Smarts: 4,
           friend: 1,
@@ -6222,7 +6226,7 @@ const OLD_EV_DATA = [
         "I listened to {n} tell of old battles and came back the next day for more.",
       ],
       [
-        "Buy him tobacco",
+        L("LIFE_AND_BUY_HIM_TOBACCO"),
         {
           money: -25,
           Happiness: 4,
@@ -6231,19 +6235,19 @@ const OLD_EV_DATA = [
         },
         "I bought {n} a plug of tobacco and earned a friend for life.",
       ],
-      ["Walk on by", {}, "I tipped my hat and walked on."],
+      [L("LIFE_AND_WALK_ON_BY"), {}, L("LIFE_AND_I_TIPPED_MY_HAT_AND")],
     ],
   ],
   [
     30,
     70,
-    "Horse Trader",
+    L("LIFE_AND_HORSE_TRADER"),
     "1f40e",
     "adult",
     "{full}, a horse trader with a silver tooth, offers to sell you a fine mare cheap.",
     [
       [
-        "Buy the mare",
+        L("LIFE_AND_BUY_THE_MARE"),
         {
           money: -3000,
           Happiness: 8,
@@ -6258,45 +6262,45 @@ const OLD_EV_DATA = [
         "I bought the mare from {n} and she went lame within a week.",
       ],
       [
-        "Haggle all day",
+        L("LIFE_AND_HAGGLE_ALL_DAY"),
         {
           Smarts: 2,
           friend: 1,
         },
         "I haggled with {n} until dark, bought nothing, and we parted friends.",
       ],
-      ["Send him off", {}, "I sent the horse trader on his way."],
+      [L("LIFE_AND_SEND_HIM_OFF"), {}, L("LIFE_AND_I_SENT_THE_HORSE_TRADER")],
     ],
   ],
   [
     18,
     50,
-    "Boarding House",
+    L("LIFE_AND_BOARDING_HOUSE"),
     "1f3e8",
     "peer",
     "A new boarder, {full}, moves into the room across the hall and knocks to borrow a candle.",
     [
       [
-        "Lend the candle",
+        L("LIFE_AND_LEND_THE_CANDLE"),
         {
           Happiness: 4,
           friend: 1,
         },
         "I lent {n} a candle and we talked by its light until midnight.",
       ],
-      ["Keep the door shut", {}, "I pretended not to hear the knock."],
+      [L("LIFE_AND_KEEP_THE_DOOR_SHUT"), {}, L("LIFE_AND_I_PRETENDED_NOT_TO_HEAR")],
     ],
   ],
   [
     50,
     95,
-    "Rocking Chairs",
+    L("LIFE_AND_ROCKING_CHAIRS"),
     "1fa91",
     "elder",
     "{full} rocks in the chair beside yours on the porch of the general store.",
     [
       [
-        "Talk about old times",
+        L("LIFE_AND_TALK_ABOUT_OLD_TIMES"),
         {
           Happiness: 6,
           friend: 1,
@@ -6304,18 +6308,18 @@ const OLD_EV_DATA = [
         "I rocked with {n} all afternoon talking about the old days.",
       ],
       [
-        "Doze off",
+        L("LIFE_AND_DOZE_OFF"),
         {
           Health: 2,
         },
-        "I dozed off in my rocking chair.",
+        L("LIFE_AND_I_DOZED_OFF_IN_MY"),
       ],
     ],
   ],
   [
     20,
     55,
-    "Railroad Crew",
+    L("LIFE_AND_RAILROAD_CREW"),
     "1f682",
     "peer",
     "{full} works beside you laying railroad track and saves you from a falling tie.",
@@ -6329,13 +6333,13 @@ const OLD_EV_DATA = [
         },
         "I bought {n} supper to thank {him} and we have been friends ever since.",
       ],
-      ["Grunt your thanks", {}, "I grunted my thanks and kept swinging the hammer."],
+      [L("LIFE_AND_GRUNT_YOUR_THANKS"), {}, L("LIFE_AND_I_GRUNTED_MY_THANKS_AND")],
     ],
   ],
   [
     25,
     70,
-    "Revival Tent",
+    L("LIFE_AND_REVIVAL_TENT"),
     "1f64f",
     "adult",
     "At the revival meeting, {full} weeps beside you and grabs your hand when the preacher shouts.",
@@ -6350,653 +6354,653 @@ const OLD_EV_DATA = [
         "I prayed with {n} and walked {him} home after the meeting.",
       ],
       [
-        "Slip out the back",
+        L("LIFE_AND_SLIP_OUT_THE_BACK"),
         {
           Respect: -2,
         },
-        "I slipped out of the tent before the collection plate came round.",
+        L("LIFE_AND_I_SLIPPED_OUT_OF_THE"),
       ],
     ],
   ],
   [
     30,
     75,
-    "Fishing Hole",
+    L("LIFE_AND_FISHING_HOLE"),
     "1f3a3",
     "peer",
     "{full} is already sitting at your favorite fishing hole when you arrive.",
     [
       [
-        "Share the bank",
+        L("LIFE_AND_SHARE_THE_BANK"),
         {
           Happiness: 5,
           friend: 1,
         },
         "I fished beside {n} all morning and we split a fine string of catfish.",
       ],
-      ["Find another spot", {}, "I grumbled and found another spot downstream."],
+      [L("FIGHT_EVENTS_FIND_ANOTHER_SPOT"), {}, L("LIFE_AND_I_GRUMBLED_AND_FOUND_ANOTHER")],
     ],
   ],
   [
     18,
     28,
-    "Courting Call",
+    L("LIFE_AND_COURTING_CALL"),
     "1f490",
-    "Local Suitor",
-    "A nervous young suitor arrives at your door with wildflowers, hat in hand, asking permission to call on you.",
+    L("LIFE_AND_LOCAL_SUITOR"),
+    L("LIFE_AND_A_NERVOUS_YOUNG_SUITOR_ARRIVES"),
     [
       [
-        "Allow the visit",
+        L("LIFE_AND_ALLOW_THE_VISIT"),
         {
           Happiness: 8,
         },
-        "I allowed the suitor to sit with me in the parlor, chaperoned of course.",
+        L("LIFE_AND_I_ALLOWED_THE_SUITOR_TO"),
       ],
       [
-        "Send them off",
+        L("LIFE_AND_SEND_THEM_OFF"),
         {
           Respect: 2,
         },
-        "I sent the suitor away with polite regrets.",
+        L("LIFE_AND_I_SENT_THE_SUITOR_AWAY"),
       ],
     ],
   ],
   [
     18,
     30,
-    "Harvest Dance",
+    L("LIFE_AND_HARVEST_DANCE"),
     "1f3bb",
-    "The Fiddler",
-    "The fiddler strikes up a reel at the harvest barn dance and everyone grabs a partner.",
+    L("LIFE_AND_THE_FIDDLER"),
+    L("LIFE_AND_THE_FIDDLER_STRIKES_UP_A"),
     [
       [
-        "Dance the reel",
+        L("LIFE_AND_DANCE_THE_REEL"),
         {
           Happiness: 8,
           Health: 2,
         },
-        "I danced the Virginia reel until my feet ached.",
+        L("LIFE_AND_I_DANCED_THE_VIRGINIA_REEL"),
       ],
       [
-        "Stand by the wall",
+        L("LIFE_AND_STAND_BY_THE_WALL"),
         {
           Happiness: -2,
         },
-        "I stood by the wall drinking cider while others danced.",
+        L("LIFE_AND_I_STOOD_BY_THE_WALL"),
       ],
     ],
   ],
   [
     20,
     35,
-    "Wedding Banns",
+    L("LIFE_AND_WEDDING_BANNS"),
     "1f492",
-    "The Parson",
-    "The parson reads the wedding banns of your childhood sweetheart to another person.",
+    L("LIFE_AND_THE_PARSON"),
+    L("LIFE_AND_THE_PARSON_READS_THE_WEDDING"),
     [
       [
-        "Object loudly",
+        L("LIFE_AND_OBJECT_LOUDLY"),
         {
           Respect: -6,
           Happiness: -3,
         },
-        "I stood up and objected in church, and the whole town talked of it for months.",
+        L("LIFE_AND_I_STOOD_UP_AND_OBJECTED"),
       ],
       [
-        "Hold your tongue",
+        L("LIFE_AND_HOLD_YOUR_TONGUE"),
         {
           Happiness: -5,
         },
-        "I held my tongue and wished them well through gritted teeth.",
+        L("LIFE_AND_I_HELD_MY_TONGUE_AND"),
       ],
     ],
   ],
   [
     18,
     40,
-    "Factory Shift",
+    L("LIFE_AND_FACTORY_SHIFT"),
     "1f3ed",
-    "The Foreman",
-    "The mill foreman demands you work a fourteen-hour shift with no extra pay.",
+    L("LIFE_AND_THE_FOREMAN"),
+    L("LIFE_AND_THE_MILL_FOREMAN_DEMANDS_YOU"),
     [
       [
-        "Work the shift",
+        L("LIFE_AND_WORK_THE_SHIFT"),
         {
           money: 150,
           Health: -6,
         },
-        "I worked the long shift until my hands bled.",
+        L("LIFE_AND_I_WORKED_THE_LONG_SHIFT"),
       ],
       [
-        "Refuse",
+        FL_I18N.L("MILEV_GENERAL_REFUSE"),
         {
           Respect: 3,
         },
-        "I refused the extra shift.",
+        L("LIFE_AND_I_REFUSED_THE_EXTRA_SHIFT"),
         0.5,
         {
           money: -200,
           Respect: 3,
         },
-        "I refused the extra shift and was docked a week's wages.",
+        L("LIFE_AND_I_REFUSED_THE_EXTRA_SHIFT_2"),
       ],
     ],
   ],
   [
     20,
     50,
-    "Mill Strike",
+    L("LIFE_AND_MILL_STRIKE"),
     "270a",
-    "Union Men",
-    "The mill hands are walking out on strike for a ten-hour day and want you to join them.",
+    L("LIFE_AND_UNION_MEN"),
+    L("LIFE_AND_THE_MILL_HANDS_ARE_WALKING"),
     [
       [
-        "Join the strike",
+        L("LIFE_AND_JOIN_THE_STRIKE"),
         {
           Respect: 5,
           money: -400,
         },
-        "I walked out with the strikers and went hungry for the cause.",
+        L("LIFE_AND_I_WALKED_OUT_WITH_THE"),
         0.6,
         {
           Respect: 3,
           money: -1200,
         },
-        "I joined the strike, and the owners locked us out for a month.",
+        L("LIFE_AND_I_JOINED_THE_STRIKE_AND"),
       ],
       [
-        "Cross the line",
+        L("LIFE_AND_CROSS_THE_LINE"),
         {
           money: 300,
           Respect: -8,
         },
-        "I crossed the picket line and was called a scab.",
+        L("LIFE_AND_I_CROSSED_THE_PICKET_LINE"),
       ],
     ],
   ],
   [
     18,
     45,
-    "Gold Fever",
+    L("LIFE_AND_GOLD_FEVER"),
     "26cf-fe0f",
-    "Gold Seeker",
-    "Word comes of gold in California, and a wagon party is leaving at dawn.",
+    L("LIFE_AND_GOLD_SEEKER"),
+    L("LIFE_AND_WORD_COMES_OF_GOLD_IN"),
     [
       [
-        "Join the rush",
+        L("LIFE_AND_JOIN_THE_RUSH"),
         {
           money: 5000,
           Happiness: 10,
         },
-        "I struck a fine vein of gold in the hills.",
+        L("LIFE_AND_I_STRUCK_A_FINE_VEIN"),
         0.2,
         {
           money: -2000,
           Health: -10,
         },
-        "I went West for gold and came back thin and broke.",
+        L("LIFE_AND_I_WENT_WEST_FOR_GOLD"),
       ],
-      ["Stay home", {}, "I stayed home and minded my work."],
+      [L("KID_EVENTS_STAY_HOME"), {}, L("LIFE_AND_I_STAYED_HOME_AND_MINDED")],
     ],
   ],
   [
     20,
     50,
-    "Wagon West",
+    L("LIFE_AND_WAGON_WEST"),
     "1f6de",
-    "Wagon Master",
-    "A wagon master is gathering families for the Oregon Trail and has one berth left.",
+    L("LIFE_AND_WAGON_MASTER"),
+    L("LIFE_AND_A_WAGON_MASTER_IS_GATHERING"),
     [
       [
-        "Sign on",
+        L("LIFE_AND_SIGN_ON"),
         {
           Happiness: 8,
           Health: -5,
         },
-        "I signed on for the long trail West and saw the great plains.",
+        L("LIFE_AND_I_SIGNED_ON_FOR_THE"),
       ],
-      ["Decline", {}, "I declined and stayed in the settled country."],
+      [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), {}, L("LIFE_AND_I_DECLINED_AND_STAYED_IN")],
     ],
   ],
   [
     25,
     60,
-    "Snake Oil",
+    L("LIFE_AND_SNAKE_OIL"),
     "1f9ea",
-    "Medicine Show",
-    "A medicine show man swears his elixir cures rheumatism, baldness and heartache.",
+    L("LIFE_AND_MEDICINE_SHOW"),
+    L("LIFE_AND_A_MEDICINE_SHOW_MAN_SWEARS"),
     [
       [
-        "Buy a bottle",
+        L("LIFE_AND_BUY_A_BOTTLE"),
         {
           money: -100,
           Health: -3,
         },
-        "I bought a bottle of snake oil and it tasted of turpentine.",
+        L("LIFE_AND_I_BOUGHT_A_BOTTLE_OF"),
         0.3,
         {
           money: -100,
           Happiness: 5,
         },
-        "I bought the elixir and somehow felt better for a week.",
+        L("LIFE_AND_I_BOUGHT_THE_ELIXIR_AND"),
       ],
       [
-        "Heckle him",
+        L("LIFE_AND_HECKLE_HIM"),
         {
           Respect: 3,
           Happiness: 3,
         },
-        "I heckled the snake-oil man off his wagon to the crowd's delight.",
+        L("LIFE_AND_I_HECKLED_THE_SNAKE_OIL"),
       ],
     ],
   ],
   [
     18,
     70,
-    "Circus Comes",
+    L("LIFE_AND_CIRCUS_COMES"),
     "1f3aa",
-    "Traveling Circus",
-    "A traveling circus has pitched its tent outside town, with an elephant and a strongman.",
+    L("MINING_AND_TRAVELING_CIRCUS"),
+    L("LIFE_AND_A_TRAVELING_CIRCUS_HAS_PITCHED"),
     [
       [
-        "Buy a ticket",
+        L("LIFE_AND_BUY_A_TICKET"),
         {
           money: -50,
           Happiness: 8,
         },
-        "I saw the elephant and the strongman at the circus.",
+        L("LIFE_AND_I_SAW_THE_ELEPHANT_AND"),
       ],
       [
-        "Peek under the tent",
+        L("LIFE_AND_PEEK_UNDER_THE_TENT"),
         {
           Happiness: 4,
           Respect: -2,
         },
-        "I peeked under the tent flap until a clown chased me off.",
+        L("LIFE_AND_I_PEEKED_UNDER_THE_TENT"),
       ],
     ],
   ],
   [
     20,
     80,
-    "Cholera Outbreak",
+    L("LIFE_AND_CHOLERA_OUTBREAK"),
     "1f912",
-    "Town Doctor",
-    "Cholera has broken out in town and the doctor warns everyone to boil their water.",
+    L("LIFE_AND_TOWN_DOCTOR"),
+    L("LIFE_AND_CHOLERA_HAS_BROKEN_OUT_IN"),
     [
       [
-        "Boil every drop",
+        L("LIFE_AND_BOIL_EVERY_DROP"),
         {
           Health: 3,
           Smarts: 2,
         },
-        "I boiled every drop of water and stayed well through the outbreak.",
+        L("LIFE_AND_I_BOILED_EVERY_DROP_OF"),
       ],
       [
-        "Drink from the well",
+        L("LIFE_AND_DRINK_FROM_THE_WELL"),
         {
           Health: -12,
         },
-        "I drank from the town well and fell terribly ill.",
+        L("LIFE_AND_I_DRANK_FROM_THE_TOWN"),
         0.5,
         {},
-        "I drank from the well and somehow came through untouched.",
+        L("LIFE_AND_I_DRANK_FROM_THE_WELL"),
       ],
     ],
   ],
   [
     30,
     90,
-    "Leeches",
+    FL_I18N.L("LIFE_AND_LEECHES"),
     "1f48a",
-    "Town Doctor",
-    "The doctor says your fever calls for a good bleeding with leeches.",
+    L("LIFE_AND_TOWN_DOCTOR"),
+    L("LIFE_AND_THE_DOCTOR_SAYS_YOUR_FEVER"),
     [
       [
-        "Allow the leeches",
+        L("LIFE_AND_ALLOW_THE_LEECHES"),
         {
           Health: -4,
           money: -100,
         },
-        "I let the doctor apply leeches and felt weaker for it.",
+        L("LIFE_AND_I_LET_THE_DOCTOR_APPLY"),
       ],
       [
-        "Refuse and rest",
+        L("LIFE_AND_REFUSE_AND_REST"),
         {
           Health: 3,
         },
-        "I refused the leeches and rested in bed with broth.",
+        L("LIFE_AND_I_REFUSED_THE_LEECHES_AND"),
       ],
     ],
   ],
   [
     25,
     70,
-    "Yellow Fever",
+    L("LIFE_AND_YELLOW_FEVER"),
     "1f912",
-    "The Weather",
-    "A hot, wet summer brings yellow fever up the river from the port towns.",
+    L("LIFE_AND_THE_WEATHER"),
+    L("LIFE_AND_A_HOT_WET_SUMMER_BRINGS"),
     [
       [
-        "Flee to the hills",
+        L("LIFE_AND_FLEE_TO_THE_HILLS"),
         {
           money: -500,
           Health: 4,
         },
-        "I fled to the hills until the fever season passed.",
+        L("LIFE_AND_I_FLED_TO_THE_HILLS"),
       ],
       [
-        "Stay and nurse the sick",
+        L("LIFE_AND_STAY_AND_NURSE_THE_SICK"),
         {
           Respect: 8,
           Health: -8,
         },
-        "I stayed and nursed the sick, and the town will not forget it.",
+        L("LIFE_AND_I_STAYED_AND_NURSED_THE"),
       ],
     ],
   ],
   [
     20,
     75,
-    "A Telegram",
+    L("LIFE_AND_A_TELEGRAM"),
     "2709-fe0f",
-    "Telegraph Office",
-    "A boy runs up from the telegraph office with a telegram addressed to you.",
+    L("AVATAR_AND_TELEGRAPH_OFFICE"),
+    L("LIFE_AND_A_BOY_RUNS_UP_FROM"),
     [
       [
-        "Open it at once",
+        L("LIFE_AND_OPEN_IT_AT_ONCE"),
         {
           Happiness: 6,
         },
-        "I opened the telegram and it was good news from my cousin back East.",
+        L("LIFE_AND_I_OPENED_THE_TELEGRAM_AND"),
         0.6,
         {
           Happiness: -8,
         },
-        "I opened the telegram and it told of a death in the family.",
+        L("LIFE_AND_I_OPENED_THE_TELEGRAM_AND_2"),
       ],
       [
-        "Tip the boy",
+        L("LIFE_AND_TIP_THE_BOY"),
         {
           money: -10,
           Respect: 2,
         },
-        "I tipped the telegraph boy a dime before reading.",
+        L("LIFE_AND_I_TIPPED_THE_TELEGRAPH_BOY"),
       ],
     ],
   ],
   [
     18,
     90,
-    "Letter by Post",
+    L("LIFE_AND_LETTER_BY_POST"),
     "1f48c",
-    "The Postmaster",
-    "The postmaster hands you a letter, the first in months, with postage due.",
+    L("LIFE_AND_THE_POSTMASTER"),
+    L("LIFE_AND_THE_POSTMASTER_HANDS_YOU_A"),
     [
       [
-        "Pay the postage",
+        L("LIFE_AND_PAY_THE_POSTAGE"),
         {
           money: -25,
           Happiness: 5,
         },
-        "I paid the postage and read the letter by the stove three times over.",
+        L("LIFE_AND_I_PAID_THE_POSTAGE_AND"),
       ],
       [
-        "Refuse it",
+        L("LIFE_AND_REFUSE_IT"),
         {
           Happiness: -3,
         },
-        "I refused to pay the postage and the letter went back unread.",
+        L("LIFE_AND_I_REFUSED_TO_PAY_THE_3"),
       ],
     ],
   ],
   [
     25,
     65,
-    "Stagecoach Robbery",
+    L("LIFE_AND_STAGECOACH_ROBBERY"),
     "1f52b",
-    "Road Agents",
-    "Masked road agents stop your stagecoach and demand every passenger's valuables.",
+    L("LIFE_AND_ROAD_AGENTS"),
+    L("LIFE_AND_MASKED_ROAD_AGENTS_STOP_YOUR"),
     [
       [
-        "Hand over your purse",
+        L("LIFE_AND_HAND_OVER_YOUR_PURSE"),
         {
           money: -1500,
           Health: 0,
         },
-        "I handed over my purse to the bandits and was glad to keep my life.",
+        L("LIFE_AND_I_HANDED_OVER_MY_PURSE"),
       ],
       [
-        "Hide your money in your boot",
+        L("LIFE_AND_HIDE_YOUR_MONEY_IN_YOUR"),
         {
           money: -200,
           Smarts: 3,
         },
-        "I hid my money in my boot and the robbers only got my pocket change.",
+        L("LIFE_AND_I_HID_MY_MONEY_IN"),
         0.6,
         {
           money: -2000,
           Health: -8,
         },
-        "The robbers found my boot money and roughed me up for the trick.",
+        L("LIFE_AND_THE_ROBBERS_FOUND_MY_BOOT"),
       ],
     ],
   ],
   [
     30,
     70,
-    "Bank Panic",
+    L("BANKING_AND_BANK_PANIC"),
     "1f3e6",
-    "The Bank",
-    "Rumors of a panic send a crowd running to the bank to withdraw their savings.",
+    L("LIFE_AND_THE_BANK"),
+    L("LIFE_AND_RUMORS_OF_A_PANIC_SEND"),
     [
       [
-        "Join the run",
+        L("LIFE_AND_JOIN_THE_RUN"),
         {
           money: 500,
         },
-        "I pushed through the crowd and got my savings out in time.",
+        L("LIFE_AND_I_PUSHED_THROUGH_THE_CROWD"),
         0.5,
         {
           money: -3000,
           Happiness: -10,
         },
-        "I reached the window just as the bank shut its doors for good.",
+        L("LIFE_AND_I_REACHED_THE_WINDOW_JUST"),
       ],
       [
-        "Trust the bank",
+        L("BANKING_AND_TRUST_THE_BANK"),
         {
           money: -2000,
           Happiness: -6,
         },
-        "I trusted the bank, and it failed with my savings inside.",
+        L("LIFE_AND_I_TRUSTED_THE_BANK_AND"),
         0.5,
         {
           Respect: 3,
         },
-        "I trusted the bank, and it weathered the panic.",
+        L("LIFE_AND_I_TRUSTED_THE_BANK_AND_2"),
       ],
     ],
   ],
   [
     25,
     65,
-    "Land Deed",
+    L("LIFE_AND_LAND_DEED"),
     "1f4dc",
-    "Land Office",
-    "The land office has a quarter section of prairie for sale at a fair price.",
+    L("LIFE_AND_LAND_OFFICE"),
+    L("LIFE_AND_THE_LAND_OFFICE_HAS_A"),
     [
       [
-        "Buy the land",
+        L("LIFE_AND_BUY_THE_LAND"),
         {
           money: -4000,
           Happiness: 8,
           Respect: 4,
         },
-        "I bought a quarter section and signed my name on the deed.",
+        L("LIFE_AND_I_BOUGHT_A_QUARTER_SECTION"),
       ],
-      ["Keep your money", {}, "I kept my money in the coffee tin."],
+      [L("LIFE_AND_KEEP_YOUR_MONEY"), {}, L("LIFE_AND_I_KEPT_MY_MONEY_IN")],
     ],
   ],
   [
     18,
     60,
-    "Faro Table",
+    L("LIFE_AND_FARO_TABLE"),
     "2660-fe0f",
-    "Riverboat Gambler",
-    "A gambler on the riverboat invites you to a game of faro.",
+    L("LIFE_AND_RIVERBOAT_GAMBLER"),
+    L("LIFE_AND_A_GAMBLER_ON_THE_RIVERBOAT"),
     [
       [
-        "Play a few hands",
+        L("LIFE_AND_PLAY_A_FEW_HANDS"),
         {
           money: 800,
           Happiness: 6,
         },
-        "I won big at faro on the riverboat.",
+        L("LIFE_AND_I_WON_BIG_AT_FARO"),
         0.35,
         {
           money: -800,
           Happiness: -6,
         },
-        "I lost a month's pay at the faro table.",
+        L("LIFE_AND_I_LOST_A_MONTH_S"),
       ],
       [
-        "Decline",
+        FL_I18N.L("MILEV_GREENBERETS_DECLINE"),
         {
           Respect: 2,
         },
-        "I declined the gambler's invitation.",
+        L("LIFE_AND_I_DECLINED_THE_GAMBLER_S"),
       ],
     ],
   ],
   [
     30,
     70,
-    "Stump Speech",
+    L("LIFE_AND_STUMP_SPEECH"),
     "1f5e3-fe0f",
-    "The Candidate",
-    "A candidate for Congress climbs a tree stump in the square and asks for your vote.",
+    L("LIFE_AND_THE_CANDIDATE"),
+    L("LIFE_AND_A_CANDIDATE_FOR_CONGRESS_CLIMBS"),
     [
       [
-        "Cheer him on",
+        L("LIFE_AND_CHEER_HIM_ON"),
         {
           Happiness: 3,
         },
-        "I cheered the candidate and drank his free cider.",
+        L("LIFE_AND_I_CHEERED_THE_CANDIDATE_AND"),
       ],
       [
-        "Heckle him",
+        L("LIFE_AND_HECKLE_HIM"),
         {
           Respect: 4,
         },
-        "I heckled the candidate about the tariff until the crowd roared.",
+        L("LIFE_AND_I_HECKLED_THE_CANDIDATE_ABOUT"),
         0.6,
         {
           Health: -5,
         },
-        "I heckled the candidate and his supporters gave me a black eye.",
+        L("LIFE_AND_I_HECKLED_THE_CANDIDATE_AND"),
       ],
     ],
   ],
   [
     21,
     90,
-    "Election Day",
+    L("LIFE_AND_ELECTION_DAY"),
     "1f5f3-fe0f",
-    "Election Judges",
-    "It is election day, and the polling place is a tavern full of shouting men.",
+    L("LIFE_AND_ELECTION_JUDGES"),
+    L("LIFE_AND_IT_IS_ELECTION_DAY_AND"),
     [
       [
-        "Cast your vote",
+        L("LIFE_AND_CAST_YOUR_VOTE"),
         {
           Respect: 3,
         },
-        "I pushed through the crowd and cast my vote.",
+        L("LIFE_AND_I_PUSHED_THROUGH_THE_CROWD_2"),
       ],
-      ["Stay home", {}, "I stayed home and let others decide."],
+      [L("KID_EVENTS_STAY_HOME"), {}, L("LIFE_AND_I_STAYED_HOME_AND_LET")],
     ],
   ],
   [
     25,
     85,
-    "Town Gossip",
+    L("LIFE_AND_TOWN_GOSSIP"),
     "1f5e3-fe0f",
-    "The Town Gossip",
-    "The town gossip has been spreading tales that you were seen leaving the saloon at dawn.",
+    L("LIFE_AND_THE_TOWN_GOSSIP"),
+    L("LIFE_AND_THE_TOWN_GOSSIP_HAS_BEEN"),
     [
       [
-        "Confront her",
+        L("LIFE_AND_CONFRONT_HER"),
         {
           Respect: 4,
         },
-        "I confronted the gossip in front of the dry goods store.",
+        L("LIFE_AND_I_CONFRONTED_THE_GOSSIP_IN"),
         0.5,
         {
           Respect: -4,
         },
-        "I confronted the gossip and only made the tale juicier.",
+        L("LIFE_AND_I_CONFRONTED_THE_GOSSIP_AND"),
       ],
       [
-        "Ignore it",
+        L("MILEV_GENERAL_IGNORE_IT"),
         {
           Happiness: -3,
         },
-        "I ignored the gossip and it slowly died out.",
+        L("LIFE_AND_I_IGNORED_THE_GOSSIP_AND"),
       ],
     ],
   ],
   [
     18,
     70,
-    "Rent Day",
+    L("LIFE_AND_RENT_DAY"),
     "1f3e0",
-    "Your Landlord",
-    "Your landlord knocks to say the rent is going up by a dollar a month.",
+    L("LIFE_AND_YOUR_LANDLORD"),
+    L("LIFE_AND_YOUR_LANDLORD_KNOCKS_TO_SAY"),
     [
       [
-        "Pay up",
+        L("SCHOOL_EVENTS_PAY_UP"),
         {
           money: -100,
         },
-        "I paid the higher rent without complaint.",
+        L("LIFE_AND_I_PAID_THE_HIGHER_RENT"),
       ],
       [
-        "Argue",
+        FL_I18N.L("PARENT_EVENTS_ARGUE"),
         {
           Respect: 2,
         },
-        "I argued with the landlord and he backed down.",
+        L("LIFE_AND_I_ARGUED_WITH_THE_LANDLORD"),
         0.4,
         {
           money: -300,
           Happiness: -5,
         },
-        "I argued with the landlord and he raised it even more.",
+        L("LIFE_AND_I_ARGUED_WITH_THE_LANDLORD_2"),
       ],
     ],
   ],
   [
     18,
     80,
-    "Pickpocket",
+    FL_I18N.L("CRIME_AND_PICKPOCKET"),
     "1f45b",
-    "The Market",
-    "In the crowded market square, you feel a hand slip into your coat pocket.",
+    L("LIFE_AND_THE_MARKET"),
+    L("LIFE_AND_IN_THE_CROWDED_MARKET_SQUARE"),
     [
       [
-        "Grab the thief",
+        L("LIFE_AND_GRAB_THE_THIEF"),
         {
           Respect: 5,
         },
-        "I caught the pickpocket by the wrist and hauled him to the constable.",
+        L("LIFE_AND_I_CAUGHT_THE_PICKPOCKET_BY"),
         0.5,
         {
           money: -300,
         },
-        "I grabbed for the thief but he slipped away with my purse.",
+        L("LIFE_AND_I_GRABBED_FOR_THE_THIEF"),
       ],
       [
-        "Check your purse",
+        L("LIFE_AND_CHECK_YOUR_PURSE"),
         {
           money: -300,
           Happiness: -4,
@@ -7008,922 +7012,922 @@ const OLD_EV_DATA = [
   [
     20,
     50,
-    "Duel Challenge",
+    L("LIFE_AND_DUEL_CHALLENGE"),
     "2694-fe0f",
-    "An Offended Gentleman",
-    "An offended gentleman slaps your face with his glove and demands satisfaction at dawn.",
+    L("LIFE_AND_AN_OFFENDED_GENTLEMAN"),
+    L("LIFE_AND_AN_OFFENDED_GENTLEMAN_SLAPS_YOUR"),
     [
       [
-        "Accept the duel",
+        L("LIFE_AND_ACCEPT_THE_DUEL"),
         {
           Respect: 8,
         },
-        "I fired into the air at dawn and honor was satisfied.",
+        L("LIFE_AND_I_FIRED_INTO_THE_AIR"),
         0.6,
         {
           Health: -15,
           Respect: 5,
         },
-        "I met him at dawn and took a ball in the shoulder.",
+        L("LIFE_AND_I_MET_HIM_AT_DAWN"),
       ],
       [
-        "Apologize",
+        FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"),
         {
           Respect: -6,
         },
-        "I apologized and was called a coward in the newspaper.",
+        L("LIFE_AND_I_APOLOGIZED_AND_WAS_CALLED"),
       ],
     ],
   ],
   [
     18,
     90,
-    "Town Fire",
+    L("LIFE_AND_TOWN_FIRE"),
     "1f525",
-    "Fire Brigade",
+    L("LIFE_AND_FIRE_BRIGADE"),
     "The fire bell rings; a blaze has broken out on Main Street.",
     [
       [
-        "Join the bucket line",
+        L("LIFE_AND_JOIN_THE_BUCKET_LINE"),
         {
           Respect: 6,
           Health: -3,
         },
-        "I passed buckets in the line until the fire was out.",
+        L("LIFE_AND_I_PASSED_BUCKETS_IN_THE"),
       ],
       [
-        "Save your own goods",
+        L("LIFE_AND_SAVE_YOUR_OWN_GOODS"),
         {
           Respect: -3,
         },
-        "I ran home to drag my own goods into the street.",
+        L("LIFE_AND_I_RAN_HOME_TO_DRAG"),
       ],
     ],
   ],
   [
     20,
     90,
-    "Spring Flood",
+    L("LIFE_AND_SPRING_FLOOD"),
     "1f30a",
-    "The Weather",
-    "The river has burst its banks and water is rising toward your door.",
+    L("LIFE_AND_THE_WEATHER"),
+    L("LIFE_AND_THE_RIVER_HAS_BURST_ITS"),
     [
       [
-        "Move to the loft",
+        L("LIFE_AND_MOVE_TO_THE_LOFT"),
         {
           Health: -2,
         },
-        "I hauled what I could to the loft and waited out the flood.",
+        L("LIFE_AND_I_HAULED_WHAT_I_COULD"),
       ],
       [
-        "Save the livestock",
+        L("LIFE_AND_SAVE_THE_LIVESTOCK"),
         {
           Respect: 4,
           Health: -6,
         },
-        "I waded out to save the livestock and nearly drowned.",
+        L("LIFE_AND_I_WADED_OUT_TO_SAVE"),
       ],
     ],
   ],
   [
     20,
     90,
-    "Blizzard",
+    FL_I18N.L("LIFE_AND_BLIZZARD"),
     "2744-fe0f",
-    "The Weather",
-    "A howling blizzard has buried the road and the woodpile is running low.",
+    L("LIFE_AND_THE_WEATHER"),
+    L("LIFE_AND_A_HOWLING_BLIZZARD_HAS_BURIED"),
     [
       [
-        "Burn the furniture",
+        L("LIFE_AND_BURN_THE_FURNITURE"),
         {
           Health: 2,
           Happiness: -4,
         },
-        "I burned two chairs to keep warm through the blizzard.",
+        L("LIFE_AND_I_BURNED_TWO_CHAIRS_TO"),
       ],
       [
-        "Trek to the woodpile",
+        L("LIFE_AND_TREK_TO_THE_WOODPILE"),
         {
           Health: -6,
         },
-        "I tied a rope to the door and trekked to the woodpile in the storm.",
+        L("LIFE_AND_I_TIED_A_ROPE_TO"),
       ],
     ],
   ],
   [
     20,
     75,
-    "Wolves at Night",
+    L("LIFE_AND_WOLVES_AT_NIGHT"),
     "1f415",
-    "The Weather",
-    "Wolves have been howling near the pasture and a lamb went missing.",
+    L("LIFE_AND_THE_WEATHER"),
+    L("LIFE_AND_WOLVES_HAVE_BEEN_HOWLING_NEAR"),
     [
       [
-        "Sit up with the rifle",
+        L("LIFE_AND_SIT_UP_WITH_THE_RIFLE"),
         {
           Health: -2,
           Respect: 3,
         },
-        "I sat up all night with my rifle and drove the wolves off.",
+        L("LIFE_AND_I_SAT_UP_ALL_NIGHT"),
       ],
-      ["Bar the barn door", {}, "I barred the barn door and hoped for the best."],
+      [L("LIFE_AND_BAR_THE_BARN_DOOR"), {}, L("LIFE_AND_I_BARRED_THE_BARN_DOOR")],
     ],
   ],
   [
     20,
     75,
-    "Thrown Shoe",
+    L("LIFE_AND_THROWN_SHOE"),
     "1f40e",
-    "Your Horse",
-    "Your horse has thrown a shoe halfway to market.",
+    L("LIFE_AND_YOUR_HORSE"),
+    L("LIFE_AND_YOUR_HORSE_HAS_THROWN_A"),
     [
       [
-        "Walk to the smithy",
+        L("LIFE_AND_WALK_TO_THE_SMITHY"),
         {
           money: -50,
           Health: -2,
         },
-        "I led my horse three miles to the blacksmith.",
+        L("LIFE_AND_I_LED_MY_HORSE_THREE"),
       ],
       [
-        "Ride on anyway",
+        L("LIFE_AND_RIDE_ON_ANYWAY"),
         {
           money: -500,
         },
-        "I rode on and my horse came up lame.",
+        L("LIFE_AND_I_RODE_ON_AND_MY"),
       ],
     ],
   ],
   [
     25,
     60,
-    "Good Harvest",
+    L("LIFE_AND_GOOD_HARVEST"),
     "1f33e",
-    "The Harvest",
+    L("LIFE_AND_THE_HARVEST"),
     "The wheat stands tall and golden; this year's harvest looks to be the best in memory.",
     [
       [
-        "Sell it all",
+        L("LIFE_AND_SELL_IT_ALL"),
         {
           money: 2500,
           Happiness: 6,
         },
-        "I sold the whole harvest at a fine price.",
+        L("LIFE_AND_I_SOLD_THE_WHOLE_HARVEST"),
       ],
       [
-        "Store some for winter",
+        L("LIFE_AND_STORE_SOME_FOR_WINTER"),
         {
           money: 1200,
           Smarts: 2,
         },
-        "I sold half the harvest and filled the root cellar with the rest.",
+        L("LIFE_AND_I_SOLD_HALF_THE_HARVEST"),
       ],
     ],
   ],
   [
     25,
     70,
-    "Locust Year",
+    L("LIFE_AND_LOCUST_YEAR"),
     "1f41b",
-    "The Weather",
-    "Clouds of grasshoppers descend on the fields and strip the crops bare.",
+    L("LIFE_AND_THE_WEATHER"),
+    L("LIFE_AND_CLOUDS_OF_GRASSHOPPERS_DESCEND_ON"),
     [
       [
-        "Fight them with fire",
+        L("LIFE_AND_FIGHT_THEM_WITH_FIRE"),
         {
           Health: -4,
           money: -500,
         },
-        "I burned smudge fires all week and saved a few rows.",
+        L("LIFE_AND_I_BURNED_SMUDGE_FIRES_ALL"),
       ],
       [
-        "Pray for rain",
+        L("LIFE_AND_PRAY_FOR_RAIN"),
         {
           money: -1500,
           Happiness: -6,
         },
-        "I prayed while the locusts ate every last stalk.",
+        L("LIFE_AND_I_PRAYED_WHILE_THE_LOCUSTS"),
       ],
     ],
   ],
   [
     30,
     75,
-    "Debtor's Notice",
+    L("LIFE_AND_DEBTOR_S_NOTICE"),
     "1f4dd",
-    "The Sheriff",
-    "The sheriff serves you notice of an unpaid debt to the general store.",
+    L("LIFE_AND_THE_SHERIFF"),
+    L("LIFE_AND_THE_SHERIFF_SERVES_YOU_NOTICE"),
     [
       [
-        "Pay it off",
+        L("LIFE_AND_PAY_IT_OFF"),
         {
           money: -1000,
         },
-        "I paid my debt in full at the store.",
+        L("LIFE_AND_I_PAID_MY_DEBT_IN"),
       ],
       [
-        "Skip town",
+        L("LIFE_AND_SKIP_TOWN"),
         {
           Respect: -6,
           Happiness: -4,
         },
-        "I skipped town by night to escape the debt.",
+        L("LIFE_AND_I_SKIPPED_TOWN_BY_NIGHT"),
       ],
     ],
   ],
   [
     40,
     80,
-    "Inheritance Squabble",
+    L("LIFE_AND_INHERITANCE_SQUABBLE"),
     "2696-fe0f",
-    "The Lawyer",
-    "Your late uncle's will has left the farm to be split, and your cousins are already quarreling.",
+    L("LIFE_AND_THE_LAWYER"),
+    L("LIFE_AND_YOUR_LATE_UNCLE_S_WILL"),
     [
       [
-        "Take your share",
+        L("LIFE_AND_TAKE_YOUR_SHARE"),
         {
           money: 3000,
           Respect: -3,
         },
-        "I took my share of the farm money and my cousins stopped writing.",
+        L("LIFE_AND_I_TOOK_MY_SHARE_OF"),
       ],
       [
-        "Give it up",
+        L("PRISON_EVENTS_GIVE_IT_UP"),
         {
           Respect: 6,
           Happiness: 3,
         },
-        "I signed away my share for the sake of family peace.",
+        L("LIFE_AND_I_SIGNED_AWAY_MY_SHARE"),
       ],
     ],
   ],
   [
     40,
     95,
-    "Mourning Clothes",
+    L("LIFE_AND_MOURNING_CLOTHES"),
     "26b0-fe0f",
-    "The Undertaker",
-    "A dear neighbor has died, and custom says you should wear black and sit with the body.",
+    L("LIFE_AND_THE_UNDERTAKER"),
+    L("LIFE_AND_A_DEAR_NEIGHBOR_HAS_DIED"),
     [
       [
-        "Sit the wake",
+        L("LIFE_AND_SIT_THE_WAKE"),
         {
           Respect: 5,
           Happiness: -3,
         },
-        "I sat up all night at the wake and wore black for a month.",
+        L("LIFE_AND_I_SAT_UP_ALL_NIGHT_2"),
       ],
       [
-        "Send flowers only",
+        L("LIFE_AND_SEND_FLOWERS_ONLY"),
         {
           money: -50,
         },
-        "I sent a wreath and kept my distance.",
+        L("LIFE_AND_I_SENT_A_WREATH_AND"),
       ],
     ],
   ],
   [
     50,
     95,
-    "Grandchildren Visit",
+    L("LIFE_AND_GRANDCHILDREN_VISIT"),
     "1f476",
-    "Your Grandchildren",
-    "Your grandchildren arrive by wagon and beg you for a story.",
+    L("LIFE_AND_YOUR_GRANDCHILDREN"),
+    L("LIFE_AND_YOUR_GRANDCHILDREN_ARRIVE_BY_WAGON"),
     [
       [
-        "Tell a tall tale",
+        L("LIFE_AND_TELL_A_TALL_TALE"),
         {
           Happiness: 8,
         },
-        "I told the grandchildren about the bear I once wrestled.",
+        L("LIFE_AND_I_TOLD_THE_GRANDCHILDREN_ABOUT"),
       ],
       [
-        "Give them pennies",
+        L("LIFE_AND_GIVE_THEM_PENNIES"),
         {
           money: -20,
           Happiness: 5,
         },
-        "I gave each grandchild a penny for candy.",
+        L("LIFE_AND_I_GAVE_EACH_GRANDCHILD_A"),
       ],
     ],
   ],
   [
     65,
     100,
-    "Ear Trumpet",
+    L("LIFE_AND_EAR_TRUMPET"),
     "1f442",
-    "The Doctor",
-    "The doctor says you have grown hard of hearing and suggests an ear trumpet.",
+    L("LIFE_AND_THE_DOCTOR"),
+    L("LIFE_AND_THE_DOCTOR_SAYS_YOU_HAVE"),
     [
       [
-        "Buy the trumpet",
+        L("LIFE_AND_BUY_THE_TRUMPET"),
         {
           money: -200,
           Happiness: 3,
         },
-        "I bought a brass ear trumpet and heard the birds again.",
+        L("LIFE_AND_I_BOUGHT_A_BRASS_EAR"),
       ],
       [
-        "Refuse it",
+        L("LIFE_AND_REFUSE_IT"),
         {
           Happiness: -3,
         },
-        "I refused the ear trumpet and nodded along to everything.",
+        L("LIFE_AND_I_REFUSED_THE_EAR_TRUMPET"),
       ],
     ],
   ],
   [
     60,
     100,
-    "A Cane",
+    L("LIFE_AND_A_CANE"),
     "1f474",
-    "The Whittler",
-    "The carpenter offers to carve you a handsome hickory cane.",
+    L("LIFE_AND_THE_WHITTLER"),
+    L("LIFE_AND_THE_CARPENTER_OFFERS_TO_CARVE"),
     [
       [
-        "Buy it",
+        L("MILEV_GREENBERETS_BUY_IT"),
         {
           money: -100,
           Health: 3,
         },
-        "I bought a hickory cane and walked steadier for it.",
+        L("LIFE_AND_I_BOUGHT_A_HICKORY_CANE"),
       ],
       [
-        "Make do",
+        L("LIFE_AND_MAKE_DO"),
         {
           Health: -3,
         },
-        "I refused the cane and took a tumble on the porch steps.",
+        L("LIFE_AND_I_REFUSED_THE_CANE_AND"),
       ],
     ],
   ],
   [
     60,
     100,
-    "Pension Letter",
+    L("LIFE_AND_PENSION_LETTER"),
     "1f4e8",
-    "The Pension Office",
-    "A letter arrives from the pension office about your service years ago.",
+    L("LIFE_AND_THE_PENSION_OFFICE"),
+    L("LIFE_AND_A_LETTER_ARRIVES_FROM_THE"),
     [
       [
-        "Fill out the papers",
+        L("LIFE_AND_FILL_OUT_THE_PAPERS"),
         {
           money: 1200,
           Happiness: 4,
         },
-        "I filled out the pension papers and a check came by post.",
+        L("LIFE_AND_I_FILLED_OUT_THE_PENSION"),
       ],
-      ["Ignore it", {}, "I tossed the letter in the stove."],
+      [L("MILEV_GENERAL_IGNORE_IT"), {}, L("LIFE_AND_I_TOSSED_THE_LETTER_IN")],
     ],
   ],
   [
     55,
     100,
-    "Writing the Will",
+    L("LIFE_AND_WRITING_THE_WILL"),
     "1f58b-fe0f",
-    "The Lawyer",
-    "The family lawyer suggests it is time you put your affairs in order.",
+    L("LIFE_AND_THE_LAWYER"),
+    L("LIFE_AND_THE_FAMILY_LAWYER_SUGGESTS_IT"),
     [
       [
-        "Write the will",
+        L("LIFE_AND_WRITE_THE_WILL"),
         {
           money: -300,
           Smarts: 2,
         },
-        "I wrote my will and divided my land fairly.",
+        L("LIFE_AND_I_WROTE_MY_WILL_AND"),
       ],
-      ["Put it off", {}, "I told the lawyer I had plenty of years left."],
+      [L("LIFE_AND_PUT_IT_OFF"), {}, L("LIFE_AND_I_TOLD_THE_LAWYER_I")],
     ],
   ],
   [
     70,
     100,
-    "Rheumatism",
+    FL_I18N.L("LIFE_AND_RHEUMATISM"),
     "1f9d3",
-    "Your Joints",
-    "Your joints ache worse with every cold morning.",
+    L("LIFE_AND_YOUR_JOINTS"),
+    L("LIFE_AND_YOUR_JOINTS_ACHE_WORSE_WITH"),
     [
       [
-        "Soak in a hot tub",
+        L("LIFE_AND_SOAK_IN_A_HOT_TUB"),
         {
           Health: 4,
         },
-        "I soaked my old bones in a hot tub by the stove.",
+        L("LIFE_AND_I_SOAKED_MY_OLD_BONES"),
       ],
       [
-        "Rub on liniment",
+        L("LIFE_AND_RUB_ON_LINIMENT"),
         {
           money: -25,
           Health: 2,
         },
-        "I rubbed horse liniment on my knees and smelled like a stable.",
+        L("LIFE_AND_I_RUBBED_HORSE_LINIMENT_ON"),
       ],
     ],
   ],
   [
     60,
     100,
-    "Old Portrait",
+    L("LIFE_AND_OLD_PORTRAIT"),
     "1f4f7",
-    "The Photographer",
-    "A traveling photographer offers to make a daguerreotype portrait for the family.",
+    L("LIFE_AND_THE_PHOTOGRAPHER"),
+    L("LIFE_AND_A_TRAVELING_PHOTOGRAPHER_OFFERS_TO"),
     [
       [
-        "Sit for it",
+        L("LIFE_AND_SIT_FOR_IT"),
         {
           money: -200,
           Happiness: 5,
         },
-        "I sat stiff as a board for the photographer and the portrait came out fine.",
+        L("LIFE_AND_I_SAT_STIFF_AS_A"),
       ],
-      ["Decline", {}, "I declined; the family will remember me without it."],
+      [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), {}, "I declined; the family will remember me without it."],
     ],
   ],
   [
     75,
     100,
-    "Old Age Birthday",
+    L("LIFE_AND_OLD_AGE_BIRTHDAY"),
     "1f382",
-    "Your Family",
-    "The whole family gathers to mark another birthday, amazed you are still going strong.",
+    L("LIFE_AND_YOUR_FAMILY"),
+    L("LIFE_AND_THE_WHOLE_FAMILY_GATHERS_TO"),
     [
       [
-        "Make a speech",
+        L("LIFE_AND_MAKE_A_SPEECH"),
         {
           Happiness: 8,
           Respect: 4,
         },
-        "I made a speech at my birthday supper and nobody dared interrupt.",
+        L("LIFE_AND_I_MADE_A_SPEECH_AT"),
       ],
       [
-        "Eat cake quietly",
+        L("LIFE_AND_EAT_CAKE_QUIETLY"),
         {
           Happiness: 5,
         },
-        "I ate my cake in my rocking chair and smiled at everyone.",
+        L("LIFE_AND_I_ATE_MY_CAKE_IN"),
       ],
     ],
   ],
   [
     30,
     65,
-    "Temperance Ladies",
+    L("LIFE_AND_TEMPERANCE_LADIES"),
     "1f6ab",
-    "Temperance Society",
-    "The temperance ladies are marching down Main Street and ask you to sign the pledge against strong drink.",
+    L("ERA_ACTIVITIES_TEMPERANCE_SOCIETY_2"),
+    L("LIFE_AND_THE_TEMPERANCE_LADIES_ARE_MARCHING"),
     [
       [
-        "Sign the pledge",
+        L("LIFE_AND_SIGN_THE_PLEDGE"),
         {
           Health: 4,
           Respect: 4,
           Happiness: -2,
         },
-        "I signed the temperance pledge and poured my jug into the creek.",
+        L("LIFE_AND_I_SIGNED_THE_TEMPERANCE_PLEDGE"),
       ],
       [
-        "Head to the saloon",
+        L("LIFE_AND_HEAD_TO_THE_SALOON"),
         {
           Happiness: 4,
           Respect: -4,
         },
-        "I tipped my hat to the ladies and went straight to the saloon.",
+        L("LIFE_AND_I_TIPPED_MY_HAT_TO"),
       ],
     ],
   ],
   [
     1,
     3,
-    "Teething",
+    FL_I18N.L("KID_EVENTS_TEETHING"),
     "1f476",
-    "Your Mother",
-    "Your gums ache with a new tooth, and Mother offers you a rag soaked in cold chamomile tea.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_YOUR_GUMS_ACHE_WITH_A"),
     [
       [
-        "Chew the rag",
+        L("LIFE_AND_CHEW_THE_RAG"),
         {
           Happiness: 3,
         },
-        "I gnawed on a cold chamomile rag and my teeth felt better.",
+        L("LIFE_AND_I_GNAWED_ON_A_COLD"),
       ],
       [
-        "Fuss all night",
+        L("LIFE_AND_FUSS_ALL_NIGHT"),
         {
           Happiness: -4,
           Health: -1,
         },
-        "I fussed all night with a sore tooth and nobody slept.",
+        L("LIFE_AND_I_FUSSED_ALL_NIGHT_WITH"),
       ],
     ],
   ],
   [
     1,
     3,
-    "Cradle Song",
+    L("LIFE_AND_CRADLE_SONG"),
     "1f319",
-    "Your Grandmother",
-    "Grandmother rocks the wooden cradle by the fire and hums an old ballad.",
+    L("LIFE_AND_YOUR_GRANDMOTHER"),
+    L("LIFE_AND_GRANDMOTHER_ROCKS_THE_WOODEN_CRADLE"),
     [
       [
-        "Fall asleep",
+        L("FAMILY_EVENTS_FALL_ASLEEP"),
         {
           Happiness: 5,
           Health: 2,
         },
-        "I fell asleep to Grandmother humming by the fire.",
+        L("LIFE_AND_I_FELL_ASLEEP_TO_GRANDMOTHER"),
       ],
       [
-        "Kick off the blanket",
+        L("LIFE_AND_KICK_OFF_THE_BLANKET"),
         {
           Happiness: 2,
           Health: -2,
         },
-        "I kicked off my blanket and caught a chill.",
+        L("LIFE_AND_I_KICKED_OFF_MY_BLANKET"),
       ],
     ],
   ],
   [
     2,
     4,
-    "Corn Husk Doll",
+    L("LIFE_AND_CORN_HUSK_DOLL"),
     "1f33e",
-    "Your Sister",
-    "Your big sister folded a little doll out of dried corn husks and gave it to you.",
+    L("LIFE_AND_YOUR_SISTER"),
+    L("LIFE_AND_YOUR_BIG_SISTER_FOLDED_A"),
     [
       [
-        "Carry it everywhere",
+        L("LIFE_AND_CARRY_IT_EVERYWHERE"),
         {
           Happiness: 7,
         },
-        "I carried my corn husk doll everywhere I went.",
+        L("LIFE_AND_I_CARRIED_MY_CORN_HUSK"),
       ],
       [
-        "Feed it to the goat",
+        L("LIFE_AND_FEED_IT_TO_THE_GOAT"),
         {
           Happiness: 3,
           Respect: -1,
         },
-        "I let the goat eat my corn husk doll.",
+        L("LIFE_AND_I_LET_THE_GOAT_EAT"),
       ],
     ],
   ],
   [
     2,
     4,
-    "Wooden Spoon",
+    L("LIFE_AND_WOODEN_SPOON"),
     "1f37d-fe0f",
-    "The Kitchen",
-    "You found a wooden spoon and an empty pot on the kitchen floor.",
+    L("LIFE_AND_THE_KITCHEN"),
+    L("LIFE_AND_YOU_FOUND_A_WOODEN_SPOON"),
     [
       [
-        "Bang the pot",
+        L("LIFE_AND_BANG_THE_POT"),
         {
           Happiness: 6,
         },
-        "I banged on the pot like a drummer until Mother took it away.",
+        L("LIFE_AND_I_BANGED_ON_THE_POT"),
       ],
       [
-        "Stir pretend stew",
+        L("LIFE_AND_STIR_PRETEND_STEW"),
         {
           Happiness: 4,
           Smarts: 1,
         },
-        "I stirred a pretend stew just like Mother.",
+        L("LIFE_AND_I_STIRRED_A_PRETEND_STEW"),
       ],
     ],
   ],
   [
     2,
     5,
-    "The Goat",
+    L("LIFE_AND_THE_GOAT"),
     "1f404",
-    "The Barnyard",
-    "The nanny goat has her head through the fence and is nibbling at your pinafore.",
+    L("LIFE_AND_THE_BARNYARD"),
+    L("LIFE_AND_THE_NANNY_GOAT_HAS_HER"),
     [
       [
-        "Pat her nose",
+        L("LIFE_AND_PAT_HER_NOSE"),
         {
           Happiness: 5,
         },
-        "I patted the goat on the nose and she bleated at me.",
+        L("LIFE_AND_I_PATTED_THE_GOAT_ON"),
       ],
       [
-        "Pull away",
+        L("LIFE_AND_PULL_AWAY"),
         {
           Happiness: -2,
           Looks: -1,
         },
-        "I pulled away and the goat tore a hole in my pinafore.",
+        L("LIFE_AND_I_PULLED_AWAY_AND_THE"),
       ],
     ],
   ],
   [
     2,
     5,
-    "Lost in the Corn",
+    L("LIFE_AND_LOST_IN_THE_CORN"),
     "1f33e",
-    "The Cornfield",
-    "You wandered into the tall corn and every row looks the same.",
+    L("LIFE_AND_THE_CORNFIELD"),
+    L("LIFE_AND_YOU_WANDERED_INTO_THE_TALL"),
     [
       [
-        "Shout for Father",
+        L("LIFE_AND_SHOUT_FOR_FATHER"),
         {
           Happiness: 2,
         },
-        "I hollered until Father found me in the cornfield.",
+        L("LIFE_AND_I_HOLLERED_UNTIL_FATHER_FOUND"),
       ],
       [
-        "Follow the rows",
+        L("LIFE_AND_FOLLOW_THE_ROWS"),
         {
           Smarts: 2,
         },
-        "I followed a row of corn all the way back to the house.",
+        L("LIFE_AND_I_FOLLOWED_A_ROW_OF"),
         0.6,
         {
           Happiness: -6,
         },
-        "I wandered in circles until dark and cried myself hoarse.",
+        L("LIFE_AND_I_WANDERED_IN_CIRCLES_UNTIL"),
       ],
     ],
   ],
   [
     3,
     5,
-    "Molasses Spill",
+    L("LIFE_AND_MOLASSES_SPILL"),
     "1f36c",
-    "The Pantry",
-    "You climbed onto a stool and tipped the molasses jug onto the pantry floor.",
+    L("LIFE_AND_THE_PANTRY"),
+    L("LIFE_AND_YOU_CLIMBED_ONTO_A_STOOL"),
     [
       [
-        "Lick your fingers",
+        L("LIFE_AND_LICK_YOUR_FINGERS"),
         {
           Happiness: 6,
           Respect: -2,
         },
-        "I licked molasses off my fingers before anyone saw.",
+        L("LIFE_AND_I_LICKED_MOLASSES_OFF_MY"),
       ],
       [
-        "Run and tell Mother",
+        L("LIFE_AND_RUN_AND_TELL_MOTHER"),
         {
           Respect: 2,
           Happiness: -2,
         },
-        "I told Mother about the molasses and helped mop it up.",
+        L("LIFE_AND_I_TOLD_MOTHER_ABOUT_THE"),
       ],
     ],
   ],
   [
     3,
     5,
-    "Sunday Clothes",
+    L("LIFE_AND_SUNDAY_CLOTHES"),
     "1f454",
-    "Your Mother",
-    "Mother is buttoning you into your stiff Sunday clothes and they itch something terrible.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_MOTHER_IS_BUTTONING_YOU_INTO"),
     [
       [
-        "Sit still",
+        L("LIFE_AND_SIT_STILL"),
         {
           Respect: 2,
           Happiness: -2,
         },
-        "I sat still in my itchy Sunday clothes all through the sermon.",
+        L("LIFE_AND_I_SAT_STILL_IN_MY"),
       ],
       [
-        "Wriggle out of them",
+        L("LIFE_AND_WRIGGLE_OUT_OF_THEM"),
         {
           Happiness: 3,
           Respect: -3,
         },
-        "I wriggled out of my Sunday collar during the hymns.",
+        L("LIFE_AND_I_WRIGGLED_OUT_OF_MY"),
       ],
     ],
   ],
   [
     3,
     6,
-    "Whooping Cough",
+    L("LIFE_AND_WHOOPING_COUGH"),
     "1f912",
-    "The Doctor",
-    "You have a cough that ends in a terrible whoop, and the doctor says it is whooping cough.",
+    L("LIFE_AND_THE_DOCTOR"),
+    L("LIFE_AND_YOU_HAVE_A_COUGH_THAT"),
     [
       [
-        "Breathe the steam",
+        L("LIFE_AND_BREATHE_THE_STEAM"),
         {
           Health: -3,
         },
-        "I breathed steam from a kettle until the whooping cough eased.",
+        L("LIFE_AND_I_BREATHED_STEAM_FROM_A"),
       ],
       [
-        "Take the onion syrup",
+        L("LIFE_AND_TAKE_THE_ONION_SYRUP"),
         {
           Health: -4,
           Happiness: -2,
         },
-        "Mother dosed me with onion syrup and I coughed for weeks.",
+        L("LIFE_AND_MOTHER_DOSED_ME_WITH_ONION"),
         0.5,
         {
           Health: 1,
         },
-        "Mother's onion syrup actually helped my cough.",
+        L("LIFE_AND_MOTHER_S_ONION_SYRUP_ACTUALLY"),
       ],
     ],
   ],
   [
     3,
     6,
-    "The Baby Arrives",
+    L("LIFE_AND_THE_BABY_ARRIVES"),
     "1f476",
-    "Your Father",
-    "Father says the stork has brought you a new baby brother in the night.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_FATHER_SAYS_THE_STORK_HAS"),
     [
       [
-        "Peek in the cradle",
+        L("LIFE_AND_PEEK_IN_THE_CRADLE"),
         {
           Happiness: 5,
         },
-        "I peeked at my new baby brother in the cradle.",
+        L("LIFE_AND_I_PEEKED_AT_MY_NEW"),
       ],
       [
-        "Ask where the stork went",
+        L("LIFE_AND_ASK_WHERE_THE_STORK_WENT"),
         {
           Smarts: 1,
           Happiness: 3,
         },
-        "I asked where the stork went and Father changed the subject.",
+        L("LIFE_AND_I_ASKED_WHERE_THE_STORK"),
       ],
     ],
   ],
   [
     3,
     6,
-    "Fireflies",
+    FL_I18N.L("LIFE_AND_FIREFLIES"),
     "2728",
-    "The Meadow",
-    "The meadow is full of fireflies blinking in the summer dusk.",
+    L("LIFE_AND_THE_MEADOW"),
+    L("LIFE_AND_THE_MEADOW_IS_FULL_OF"),
     [
       [
-        "Catch them in a jar",
+        L("LIFE_AND_CATCH_THEM_IN_A_JAR"),
         {
           Happiness: 7,
         },
-        "I caught a jar full of fireflies and set it by my bed.",
+        L("LIFE_AND_I_CAUGHT_A_JAR_FULL"),
       ],
       [
-        "Chase them barefoot",
+        L("LIFE_AND_CHASE_THEM_BAREFOOT"),
         {
           Happiness: 6,
           Health: 1,
         },
-        "I chased fireflies barefoot until it was dark.",
+        L("LIFE_AND_I_CHASED_FIREFLIES_BAREFOOT_UNTIL"),
       ],
     ],
   ],
   [
     4,
     6,
-    "Sassafras Tea",
+    L("LIFE_AND_SASSAFRAS_TEA"),
     "2615",
-    "Your Grandmother",
-    "Grandmother says a cup of sassafras tea will thin your blood for spring.",
+    L("LIFE_AND_YOUR_GRANDMOTHER"),
+    L("LIFE_AND_GRANDMOTHER_SAYS_A_CUP_OF"),
     [
       [
-        "Drink it down",
+        L("LIFE_AND_DRINK_IT_DOWN"),
         {
           Health: 2,
         },
-        "I drank Grandmother's sassafras tea without complaint.",
+        L("LIFE_AND_I_DRANK_GRANDMOTHER_S_SASSAFRAS"),
       ],
       [
-        "Spit it out",
+        L("KID_SOCIAL_SPIT_IT_OUT"),
         {
           Happiness: 1,
           Respect: -2,
         },
-        "I spat out the sassafras tea and Grandmother tutted.",
+        L("LIFE_AND_I_SPAT_OUT_THE_SASSAFRAS"),
       ],
     ],
   ],
   [
     4,
     6,
-    "Picture Book",
+    L("LIFE_AND_PICTURE_BOOK"),
     "1f4d6",
-    "Your Aunt",
-    "Your aunt sent a picture book from the city with colored engravings of faraway lands.",
+    L("LIFE_AND_YOUR_AUNT"),
+    L("LIFE_AND_YOUR_AUNT_SENT_A_PICTURE"),
     [
       [
-        "Study every page",
+        L("LIFE_AND_STUDY_EVERY_PAGE"),
         {
           Smarts: 4,
           Happiness: 3,
         },
-        "I studied every picture of camels and pyramids in my new book.",
+        L("LIFE_AND_I_STUDIED_EVERY_PICTURE_OF"),
       ],
       [
-        "Color in the pictures",
+        L("LIFE_AND_COLOR_IN_THE_PICTURES"),
         {
           Happiness: 5,
           Respect: -1,
         },
-        "I colored in the engravings with charcoal from the stove.",
+        L("LIFE_AND_I_COLORED_IN_THE_ENGRAVINGS"),
       ],
     ],
   ],
   [
     4,
     7,
-    "Feeding the Pigs",
+    L("LIFE_AND_FEEDING_THE_PIGS"),
     "1f404",
-    "Your Father",
-    "Father hands you the slop bucket and points at the pigpen.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_FATHER_HANDS_YOU_THE_SLOP"),
     [
       [
-        "Pour it in the trough",
+        L("LIFE_AND_POUR_IT_IN_THE_TROUGH"),
         {
           Respect: 2,
         },
-        "I fed the pigs without spilling a drop.",
+        L("LIFE_AND_I_FED_THE_PIGS_WITHOUT"),
         0.7,
         {
           Looks: -3,
           Happiness: -2,
         },
-        "I slipped in the pigpen mud and came out filthy.",
+        L("LIFE_AND_I_SLIPPED_IN_THE_PIGPEN"),
       ],
       [
-        "Make the pigs race",
+        L("LIFE_AND_MAKE_THE_PIGS_RACE"),
         {
           Happiness: 5,
         },
-        "I made the pigs race for the slop and laughed myself silly.",
+        L("LIFE_AND_I_MADE_THE_PIGS_RACE"),
       ],
     ],
   ],
   [
     4,
     7,
-    "Bedtime Prayers",
+    L("LIFE_AND_BEDTIME_PRAYERS"),
     "1f64f",
-    "Your Mother",
-    "Mother kneels beside your bed and waits for you to say your prayers.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_MOTHER_KNEELS_BESIDE_YOUR_BED"),
     [
       [
-        "Say them properly",
+        L("LIFE_AND_SAY_THEM_PROPERLY"),
         {
           Respect: 2,
           Happiness: 2,
         },
-        "I said my prayers properly and Mother kissed my head.",
+        L("LIFE_AND_I_SAID_MY_PRAYERS_PROPERLY"),
       ],
       [
-        "Pray for a pony",
+        L("LIFE_AND_PRAY_FOR_A_PONY"),
         {
           Happiness: 3,
         },
-        "I prayed hard for a pony of my own.",
+        L("LIFE_AND_I_PRAYED_HARD_FOR_A"),
       ],
     ],
   ],
   [
     4,
     7,
-    "The Peddler's Cart",
+    L("LIFE_AND_THE_PEDDLER_S_CART"),
     "1f6d2",
-    "A Tin Peddler",
-    "The tin peddler's cart rattles up the lane, hung with pots, pans and ribbons.",
+    L("LIFE_AND_A_TIN_PEDDLER"),
+    L("LIFE_AND_THE_TIN_PEDDLER_S_CART"),
     [
       [
-        "Beg for a ribbon",
+        L("LIFE_AND_BEG_FOR_A_RIBBON"),
         {
           Happiness: 4,
           Looks: 1,
         },
-        "Mother bought me a ribbon from the tin peddler.",
+        L("LIFE_AND_MOTHER_BOUGHT_ME_A_RIBBON"),
         0.5,
         {
           Happiness: -2,
         },
-        "I begged for a ribbon but Mother said we could not spare it.",
+        L("LIFE_AND_I_BEGGED_FOR_A_RIBBON"),
       ],
       [
-        "Pet his mule",
+        L("LIFE_AND_PET_HIS_MULE"),
         {
           Happiness: 4,
         },
-        "I fed the peddler's mule a carrot.",
+        L("LIFE_AND_I_FED_THE_PEDDLER_S"),
       ],
     ],
   ],
   [
     4,
     8,
-    "Snowball Fight",
+    L("LIFE_AND_SNOWBALL_FIGHT"),
     "2744-fe0f",
     "peer",
     "{n} hits you square in the back with a snowball on the way home.",
     [
       [
-        "Fire back",
+        L("MILEV_SEALS_FIRE_BACK"),
         {
           Happiness: 7,
           friend: 1,
@@ -7931,108 +7935,108 @@ const OLD_EV_DATA = [
         "I had a grand snowball fight with {n} in the lane.",
       ],
       [
-        "Run home crying",
+        L("LIFE_AND_RUN_HOME_CRYING"),
         {
           Happiness: -3,
         },
-        "I ran home with snow down my collar.",
+        L("LIFE_AND_I_RAN_HOME_WITH_SNOW"),
       ],
     ],
   ],
   [
     4,
     8,
-    "Snake in the Woodpile",
+    L("LIFE_AND_SNAKE_IN_THE_WOODPILE"),
     "1f40d",
-    "The Woodpile",
-    "A snake slithered out of the woodpile right where you were fetching kindling.",
+    L("LIFE_AND_THE_WOODPILE"),
+    L("LIFE_AND_A_SNAKE_SLITHERED_OUT_OF"),
     [
       [
-        "Yell for Father",
+        L("LIFE_AND_YELL_FOR_FATHER"),
         {
           Respect: 1,
         },
-        "I yelled for Father and he dispatched the snake with a hoe.",
+        L("LIFE_AND_I_YELLED_FOR_FATHER_AND"),
       ],
       [
-        "Poke it with a stick",
+        L("LIFE_AND_POKE_IT_WITH_A_STICK"),
         {
           Happiness: 3,
         },
-        "I poked the snake with a stick and it slid away.",
+        L("LIFE_AND_I_POKED_THE_SNAKE_WITH"),
         0.7,
         {
           Health: -8,
         },
-        "I poked the snake and it bit my hand.",
+        L("LIFE_AND_I_POKED_THE_SNAKE_AND"),
       ],
     ],
   ],
   [
     5,
     7,
-    "Making Soap",
+    L("LIFE_AND_MAKING_SOAP"),
     "1f9fc",
-    "Your Mother",
-    "Mother is boiling lye and fat in the big iron kettle to make soap, and says to stand well back.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_MOTHER_IS_BOILING_LYE_AND"),
     [
       [
-        "Watch from the porch",
+        L("LIFE_AND_WATCH_FROM_THE_PORCH"),
         {
           Smarts: 2,
         },
-        "I watched Mother make soap from a safe distance.",
+        L("LIFE_AND_I_WATCHED_MOTHER_MAKE_SOAP"),
       ],
       [
-        "Stir the kettle",
+        L("LIFE_AND_STIR_THE_KETTLE"),
         {
           Respect: 2,
         },
-        "I helped stir the soap kettle.",
+        L("LIFE_AND_I_HELPED_STIR_THE_SOAP"),
         0.7,
         {
           Health: -6,
         },
-        "A splash of lye burned my arm.",
+        L("LIFE_AND_A_SPLASH_OF_LYE_BURNED"),
       ],
     ],
   ],
   [
     5,
     7,
-    "Primer Lesson",
+    L("LIFE_AND_PRIMER_LESSON"),
     "1f4dd",
-    "The Schoolmistress",
-    "The schoolmistress points to the alphabet chart and asks you to say your letters.",
+    L("LIFE_AND_THE_SCHOOLMISTRESS"),
+    L("LIFE_AND_THE_SCHOOLMISTRESS_POINTS_TO_THE"),
     [
       [
-        "Recite them all",
+        L("LIFE_AND_RECITE_THEM_ALL"),
         {
           Smarts: 3,
           Respect: 2,
         },
-        "I recited my letters from A to Izzard.",
+        L("LIFE_AND_I_RECITED_MY_LETTERS_FROM"),
       ],
       [
-        "Sing them",
+        L("LIFE_AND_SING_THEM"),
         {
           Happiness: 3,
           Smarts: 2,
         },
-        "I sang my letters and the little ones joined in.",
+        L("LIFE_AND_I_SANG_MY_LETTERS_AND"),
       ],
     ],
   ],
   [
     5,
     8,
-    "Tin Soldiers",
+    L("LIFE_AND_TIN_SOLDIERS"),
     "1f482",
     "peer",
     "{n} brought a box of painted tin soldiers to trade.",
     [
       [
-        "Trade your marbles",
+        L("LIFE_AND_TRADE_YOUR_MARBLES"),
         {
           Happiness: 5,
           friend: 1,
@@ -8040,7 +8044,7 @@ const OLD_EV_DATA = [
         "I traded {n} my marbles for two tin soldiers.",
       ],
       [
-        "Play war together",
+        L("LIFE_AND_PLAY_WAR_TOGETHER"),
         {
           Happiness: 6,
           friend: 1,
@@ -8052,300 +8056,300 @@ const OLD_EV_DATA = [
   [
     5,
     8,
-    "Chickenpox Season",
+    L("LIFE_AND_CHICKENPOX_SEASON"),
     "1f912",
-    "Your Mother",
-    "Half the children at church have the chickenpox, and Mother wants you to catch it early and be done with it.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_HALF_THE_CHILDREN_AT_CHURCH"),
     [
       [
-        "Visit the sick cousins",
+        L("LIFE_AND_VISIT_THE_SICK_COUSINS"),
         {
           Health: -4,
           Happiness: -2,
         },
-        "Mother sent me to play with my spotty cousins and I caught it too.",
+        L("LIFE_AND_MOTHER_SENT_ME_TO_PLAY"),
       ],
       [
-        "Hide in the barn",
+        L("LIFE_AND_HIDE_IN_THE_BARN"),
         {
           Happiness: 3,
         },
-        "I hid in the barn until the chickenpox visit was over.",
+        L("LIFE_AND_I_HID_IN_THE_BARN"),
       ],
     ],
   ],
   [
     5,
     8,
-    "Grandfather's Watch",
+    L("LIFE_AND_GRANDFATHER_S_WATCH"),
     "231a",
-    "Your Grandfather",
-    "Grandfather lets you hold his gold pocket watch and listen to it tick.",
+    L("LIFE_AND_YOUR_GRANDFATHER"),
+    L("LIFE_AND_GRANDFATHER_LETS_YOU_HOLD_HIS"),
     [
       [
-        "Hold it gently",
+        L("LIFE_AND_HOLD_IT_GENTLY"),
         {
           Happiness: 4,
           Respect: 2,
         },
-        "I held Grandfather's watch like it was made of glass.",
+        L("LIFE_AND_I_HELD_GRANDFATHER_S_WATCH"),
       ],
       [
-        "Open the back",
+        L("LIFE_AND_OPEN_THE_BACK"),
         {
           Smarts: 3,
         },
-        "I opened the back of the watch to see the little wheels.",
+        L("LIFE_AND_I_OPENED_THE_BACK_OF"),
         0.5,
         {
           Respect: -4,
         },
-        "I opened the watch and a tiny spring flew out.",
+        L("LIFE_AND_I_OPENED_THE_WATCH_AND"),
       ],
     ],
   ],
   [
     5,
     9,
-    "Tadpoles",
+    FL_I18N.L("LIFE_AND_TADPOLES"),
     "1f438",
-    "The Creek",
-    "The creek shallows are black with wriggling tadpoles.",
+    L("LIFE_AND_THE_CREEK"),
+    L("LIFE_AND_THE_CREEK_SHALLOWS_ARE_BLACK"),
     [
       [
-        "Fill a bucket",
+        L("LIFE_AND_FILL_A_BUCKET"),
         {
           Happiness: 6,
           Smarts: 1,
         },
-        "I kept a bucket of tadpoles and watched them grow legs.",
+        L("LIFE_AND_I_KEPT_A_BUCKET_OF"),
       ],
       [
-        "Wade in barefoot",
+        L("LIFE_AND_WADE_IN_BAREFOOT"),
         {
           Happiness: 5,
           Health: -1,
         },
-        "I waded in the creek after tadpoles and cut my foot on a rock.",
+        L("LIFE_AND_I_WADED_IN_THE_CREEK"),
       ],
     ],
   ],
   [
     5,
     9,
-    "Blackberry Picking",
+    L("LIFE_AND_BLACKBERRY_PICKING"),
     "1f9fa",
-    "Your Mother",
-    "Mother hands you a pail to pick blackberries along the fence rows.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_MOTHER_HANDS_YOU_A_PAIL"),
     [
       [
-        "Fill the pail",
+        L("LIFE_AND_FILL_THE_PAIL"),
         {
           Respect: 2,
           Happiness: 3,
         },
-        "I filled the pail with blackberries for Mother's cobbler.",
+        L("LIFE_AND_I_FILLED_THE_PAIL_WITH"),
       ],
       [
-        "Eat as you pick",
+        L("LIFE_AND_EAT_AS_YOU_PICK"),
         {
           Happiness: 6,
           Respect: -1,
         },
-        "I ate more blackberries than I picked and came home purple.",
+        L("LIFE_AND_I_ATE_MORE_BLACKBERRIES_THAN"),
       ],
       [
-        "Wander off",
+        L("KID_SOCIAL_WANDER_OFF"),
         {
           Happiness: 2,
         },
-        "I wandered off and got scratched by brambles.",
+        L("LIFE_AND_I_WANDERED_OFF_AND_GOT"),
         0.6,
         {
           Health: -3,
         },
-        "I wandered into a patch of poison ivy.",
+        L("LIFE_AND_I_WANDERED_INTO_A_PATCH"),
       ],
     ],
   ],
   [
     5,
     9,
-    "Christmas Orange",
+    L("LIFE_AND_CHRISTMAS_ORANGE"),
     "1f34e",
-    "Christmas Morning",
-    "There is a real orange in the toe of your Christmas stocking, the first you have ever had.",
+    L("LIFE_AND_CHRISTMAS_MORNING"),
+    L("LIFE_AND_THERE_IS_A_REAL_ORANGE"),
     [
       [
-        "Eat it slowly",
+        L("LIFE_AND_EAT_IT_SLOWLY"),
         {
           Happiness: 9,
         },
-        "I ate my Christmas orange one slice at a time.",
+        L("LIFE_AND_I_ATE_MY_CHRISTMAS_ORANGE"),
       ],
       [
-        "Share it",
+        L("KID_EVENTS_SHARE_IT"),
         {
           Happiness: 6,
           Respect: 3,
         },
-        "I shared my Christmas orange with my little brother.",
+        L("LIFE_AND_I_SHARED_MY_CHRISTMAS_ORANGE"),
       ],
       [
-        "Save the peel",
+        L("LIFE_AND_SAVE_THE_PEEL"),
         {
           Happiness: 4,
         },
-        "I kept the orange peel to smell for weeks.",
+        L("LIFE_AND_I_KEPT_THE_ORANGE_PEEL"),
       ],
     ],
   ],
   [
     5,
     10,
-    "Magic Lantern",
+    L("LIFE_AND_MAGIC_LANTERN"),
     "1f3aa",
-    "The Church Hall",
-    "A traveling showman has a magic lantern that throws colored pictures on a sheet in the church hall.",
+    L("LIFE_AND_THE_CHURCH_HALL"),
+    L("LIFE_AND_A_TRAVELING_SHOWMAN_HAS_A"),
     [
       [
-        "Sit in front",
+        L("LIFE_AND_SIT_IN_FRONT"),
         {
           Happiness: 8,
           Smarts: 2,
         },
-        "I sat right up front for the magic lantern show.",
+        L("LIFE_AND_I_SAT_RIGHT_UP_FRONT"),
       ],
       [
-        "Try to touch the picture",
+        L("LIFE_AND_TRY_TO_TOUCH_THE_PICTURE"),
         {
           Happiness: 4,
           Respect: -1,
         },
-        "I tried to grab the pictures on the sheet and everyone laughed.",
+        L("LIFE_AND_I_TRIED_TO_GRAB_THE"),
       ],
     ],
   ],
   [
     6,
     8,
-    "Copybook",
+    FL_I18N.L("LIFE_AND_COPYBOOK"),
     "270d-fe0f",
-    "The Schoolmaster",
-    "The schoolmaster wants a full page of copperplate handwriting in your copybook by noon.",
+    L("LIFE_AND_THE_SCHOOLMASTER"),
+    L("LIFE_AND_THE_SCHOOLMASTER_WANTS_A_FULL"),
     [
       [
-        "Write it carefully",
+        L("LIFE_AND_WRITE_IT_CAREFULLY"),
         {
           Smarts: 3,
           Respect: 2,
         },
-        "I copied a perfect page of copperplate.",
+        L("LIFE_AND_I_COPIED_A_PERFECT_PAGE"),
         0.6,
         {
           Happiness: -3,
         },
-        "I blotted ink all over my copybook.",
+        L("LIFE_AND_I_BLOTTED_INK_ALL_OVER"),
       ],
       [
-        "Draw in the margins",
+        L("LIFE_AND_DRAW_IN_THE_MARGINS"),
         {
           Happiness: 4,
           Respect: -2,
         },
-        "I drew horses in the margins of my copybook.",
+        L("LIFE_AND_I_DREW_HORSES_IN_THE"),
       ],
     ],
   ],
   [
     6,
     9,
-    "Muddy Boots",
+    L("LIFE_AND_MUDDY_BOOTS"),
     "1f97e",
-    "Your Mother",
-    "You tracked mud across Mother's freshly scrubbed floor.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_YOU_TRACKED_MUD_ACROSS_MOTHER"),
     [
       [
-        "Scrub it yourself",
+        L("LIFE_AND_SCRUB_IT_YOURSELF"),
         {
           Respect: 3,
         },
-        "I scrubbed the floor on my hands and knees.",
+        L("LIFE_AND_I_SCRUBBED_THE_FLOOR_ON"),
       ],
       [
-        "Blame the dog",
+        L("KID_SOCIAL_BLAME_THE_DOG"),
         {
           Respect: -2,
         },
-        "I blamed the dog for the muddy floor.",
+        L("LIFE_AND_I_BLAMED_THE_DOG_FOR"),
         0.5,
         {
           Respect: -4,
           Happiness: -3,
         },
-        "Mother saw my boot prints and I got a switching.",
+        L("LIFE_AND_MOTHER_SAW_MY_BOOT_PRINTS"),
       ],
     ],
   ],
   [
     6,
     9,
-    "Ghost Story",
+    L("MILEV_GENERAL_GHOST_STORY"),
     "1f47b",
-    "Your Uncle",
-    "Your uncle tells a ghost story about a headless horseman by the light of the fire.",
+    L("LIFE_AND_YOUR_UNCLE"),
+    L("LIFE_AND_YOUR_UNCLE_TELLS_A_GHOST"),
     [
       [
-        "Beg for another",
+        L("LIFE_AND_BEG_FOR_ANOTHER"),
         {
           Happiness: 6,
         },
-        "I begged my uncle for another ghost story.",
+        L("LIFE_AND_I_BEGGED_MY_UNCLE_FOR"),
       ],
       [
-        "Hide under the table",
+        L("KID_EVENTS_HIDE_UNDER_THE_TABLE"),
         {
           Happiness: -2,
         },
-        "I hid under the table and could not sleep that night.",
+        L("LIFE_AND_I_HID_UNDER_THE_TABLE"),
       ],
     ],
   ],
   [
     6,
     9,
-    "Mumps",
+    FL_I18N.L("LIFE_AND_MUMPS"),
     "1f912",
-    "The Doctor",
-    "Your cheeks have swelled up like a chipmunk and the doctor says it is the mumps.",
+    L("LIFE_AND_THE_DOCTOR"),
+    L("LIFE_AND_YOUR_CHEEKS_HAVE_SWELLED_UP"),
     [
       [
-        "Eat broth",
+        L("LIFE_AND_EAT_BROTH"),
         {
           Health: -3,
         },
-        "I sipped broth through the mumps until the swelling went down.",
+        L("LIFE_AND_I_SIPPED_BROTH_THROUGH_THE"),
       ],
       [
-        "Sneak a pickle",
+        L("LIFE_AND_SNEAK_A_PICKLE"),
         {
           Health: -5,
           Happiness: 2,
         },
-        "I sneaked a sour pickle and my swollen jaw ached terribly.",
+        L("LIFE_AND_I_SNEAKED_A_SOUR_PICKLE"),
       ],
     ],
   ],
   [
     6,
     10,
-    "Quilt Fort",
+    L("LIFE_AND_QUILT_FORT"),
     "1f6cf-fe0f",
     "peer",
     "{n} is over and wants to build a fort out of every quilt in the house.",
     [
       [
-        "Build it",
+        L("FAMILY_EVENTS_BUILD_IT"),
         {
           Happiness: 8,
           friend: 1,
@@ -8355,10 +8359,10 @@ const OLD_EV_DATA = [
         {
           Respect: -3,
         },
-        "Mother made us fold every quilt back up.",
+        L("LIFE_AND_MOTHER_MADE_US_FOLD_EVERY"),
       ],
       [
-        "Play outside instead",
+        L("LIFE_AND_PLAY_OUTSIDE_INSTEAD"),
         {
           Happiness: 4,
           friend: 1,
@@ -8370,58 +8374,58 @@ const OLD_EV_DATA = [
   [
     6,
     10,
-    "Stone Bruise",
+    L("LIFE_AND_STONE_BRUISE"),
     "1f97e",
-    "The Lane",
-    "You went barefoot all summer and stepped hard on a sharp stone.",
+    L("LIFE_AND_THE_LANE"),
+    L("LIFE_AND_YOU_WENT_BAREFOOT_ALL_SUMMER"),
     [
       [
-        "Hop home",
+        L("LIFE_AND_HOP_HOME"),
         {
           Health: -2,
           Happiness: -2,
         },
-        "I hopped home on one foot with a stone bruise.",
+        L("LIFE_AND_I_HOPPED_HOME_ON_ONE"),
       ],
       [
-        "Walk it off",
+        L("LIFE_AND_WALK_IT_OFF"),
         {
           Health: -3,
           Respect: 2,
         },
-        "I walked off my stone bruise without a tear.",
+        L("LIFE_AND_I_WALKED_OFF_MY_STONE"),
       ],
     ],
   ],
   [
     6,
     10,
-    "Writing a Letter",
+    L("LIFE_AND_WRITING_A_LETTER"),
     "1f4e8",
-    "Your Mother",
-    "Mother says you are old enough to write your own letter to Grandmother back East.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_MOTHER_SAYS_YOU_ARE_OLD"),
     [
       [
-        "Write a long letter",
+        L("LIFE_AND_WRITE_A_LONG_LETTER"),
         {
           Smarts: 3,
           Happiness: 3,
         },
-        "I wrote Grandmother a whole page about the farm.",
+        L("LIFE_AND_I_WROTE_GRANDMOTHER_A_WHOLE"),
       ],
       [
-        "Draw her a picture",
+        L("LIFE_AND_DRAW_HER_A_PICTURE"),
         {
           Happiness: 4,
         },
-        "I drew Grandmother a picture of our cow.",
+        L("LIFE_AND_I_DREW_GRANDMOTHER_A_PICTURE"),
       ],
     ],
   ],
   [
     6,
     10,
-    "Tag at Recess",
+    L("LIFE_AND_TAG_AT_RECESS"),
     "1f3c3",
     "peer",
     "The whole schoolyard is playing tag, and {n} just tagged you.",
@@ -8435,148 +8439,148 @@ const OLD_EV_DATA = [
         },
         "I chased {n} all over the schoolyard.",
       ],
-      ["Sit on the steps", {}, "I sat on the schoolhouse steps and watched."],
+      [L("LIFE_AND_SIT_ON_THE_STEPS"), {}, L("LIFE_AND_I_SAT_ON_THE_SCHOOLHOUSE")],
     ],
   ],
   [
     6,
     11,
-    "Croup",
+    FL_I18N.L("LIFE_AND_CROUP"),
     "1f912",
-    "Your Mother",
-    "You woke barking like a seal, and Mother says it is the croup.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_YOU_WOKE_BARKING_LIKE_A"),
     [
       [
-        "Sit in the steamy kitchen",
+        L("LIFE_AND_SIT_IN_THE_STEAMY_KITCHEN"),
         {
           Health: -2,
         },
-        "Mother sat me by a steaming kettle until the croup eased.",
+        L("LIFE_AND_MOTHER_SAT_ME_BY_A"),
       ],
       [
-        "Take a spoon of goose grease",
+        L("LIFE_AND_TAKE_A_SPOON_OF_GOOSE"),
         {
           Health: -2,
           Happiness: -3,
         },
-        "Mother rubbed goose grease on my chest and I smelled awful.",
+        L("LIFE_AND_MOTHER_RUBBED_GOOSE_GREASE_ON"),
       ],
     ],
   ],
   [
     6,
     11,
-    "Flag Day",
+    L("LIFE_AND_FLAG_DAY"),
     "1f3f3-fe0f",
-    "The Schoolmaster",
-    "The schoolmaster wants you to carry the flag at the front of the parade.",
+    L("LIFE_AND_THE_SCHOOLMASTER"),
+    L("LIFE_AND_THE_SCHOOLMASTER_WANTS_YOU_TO"),
     [
       [
-        "Carry it proudly",
+        L("LIFE_AND_CARRY_IT_PROUDLY"),
         {
           Respect: 4,
           Happiness: 5,
         },
-        "I carried the flag at the head of the parade.",
+        L("LIFE_AND_I_CARRIED_THE_FLAG_AT"),
       ],
-      ["Let someone else", {}, "I let the older boy carry the flag."],
+      [L("LIFE_AND_LET_SOMEONE_ELSE"), {}, L("LIFE_AND_I_LET_THE_OLDER_BOY")],
     ],
   ],
   [
     6,
     11,
-    "Whittling",
+    FL_I18N.L("LIFE_AND_WHITTLING"),
     "1fa93",
-    "Your Grandfather",
-    "Grandfather hands you his pocketknife and a piece of soft pine to whittle.",
+    L("LIFE_AND_YOUR_GRANDFATHER"),
+    L("LIFE_AND_GRANDFATHER_HANDS_YOU_HIS_POCKETKNIFE"),
     [
       [
-        "Carve a whistle",
+        L("LIFE_AND_CARVE_A_WHISTLE"),
         {
           Smarts: 3,
           Happiness: 4,
         },
-        "I whittled a willow whistle that actually blew.",
+        L("LIFE_AND_I_WHITTLED_A_WILLOW_WHISTLE"),
         0.6,
         {
           Health: -4,
         },
-        "The knife slipped and I cut my thumb.",
+        L("LIFE_AND_THE_KNIFE_SLIPPED_AND_I"),
       ],
       [
-        "Carve a little dog",
+        L("LIFE_AND_CARVE_A_LITTLE_DOG"),
         {
           Happiness: 5,
         },
-        "I whittled a lumpy little dog for my shelf.",
+        L("LIFE_AND_I_WHITTLED_A_LUMPY_LITTLE"),
       ],
     ],
   ],
   [
     6,
     11,
-    "Corn Shucking",
+    L("LIFE_AND_CORN_SHUCKING"),
     "1f33e",
-    "The Neighbors",
-    "The neighbors are holding a corn-shucking bee, and whoever finds a red ear gets a prize.",
+    L("LIFE_AND_THE_NEIGHBORS"),
+    L("LIFE_AND_THE_NEIGHBORS_ARE_HOLDING_A"),
     [
       [
-        "Shuck fast",
+        L("LIFE_AND_SHUCK_FAST"),
         {
           Happiness: 5,
           Health: 1,
         },
-        "I shucked a mountain of corn at the bee.",
+        L("LIFE_AND_I_SHUCKED_A_MOUNTAIN_OF"),
         0.3,
         {
           Happiness: 9,
         },
-        "I found a red ear of corn and won the prize.",
+        L("LIFE_AND_I_FOUND_A_RED_EAR"),
       ],
       [
-        "Eat the doughnuts",
+        L("LIFE_AND_EAT_THE_DOUGHNUTS"),
         {
           Happiness: 6,
         },
-        "I ate doughnuts and cider while the grown-ups shucked.",
+        L("LIFE_AND_I_ATE_DOUGHNUTS_AND_CIDER"),
       ],
     ],
   ],
   [
     6,
     12,
-    "Lame Lamb",
+    L("LIFE_AND_LAME_LAMB"),
     "1f404",
-    "The Pasture",
-    "A lamb in the pasture is limping, and its mother has wandered off.",
+    L("LIFE_AND_THE_PASTURE"),
+    L("LIFE_AND_A_LAMB_IN_THE_PASTURE"),
     [
       [
-        "Carry it to the barn",
+        L("LIFE_AND_CARRY_IT_TO_THE_BARN"),
         {
           Happiness: 5,
           Respect: 3,
         },
-        "I carried the lame lamb to the barn and bottle-fed it.",
+        L("LIFE_AND_I_CARRIED_THE_LAME_LAMB"),
       ],
       [
-        "Fetch Father",
+        L("LIFE_AND_FETCH_FATHER"),
         {
           Respect: 2,
         },
-        "I ran to fetch Father about the lame lamb.",
+        L("LIFE_AND_I_RAN_TO_FETCH_FATHER"),
       ],
     ],
   ],
   [
     6,
     12,
-    "Valentine",
+    FL_I18N.L("KID_EVENTS_VALENTINE"),
     "1f48c",
     "peer",
     "{n} left a lace paper valentine in your desk at school.",
     [
       [
-        "Make one back",
+        L("LIFE_AND_MAKE_ONE_BACK"),
         {
           Happiness: 6,
           friend: 1,
@@ -8584,14 +8588,14 @@ const OLD_EV_DATA = [
         "I made {n} a paper valentine in return.",
       ],
       [
-        "Blush and hide it",
+        L("LIFE_AND_BLUSH_AND_HIDE_IT"),
         {
           Happiness: 3,
         },
         "I hid {n}'s valentine in my primer.",
       ],
       [
-        "Show the class",
+        L("LIFE_AND_SHOW_THE_CLASS"),
         {
           Respect: -3,
         },
@@ -8602,139 +8606,139 @@ const OLD_EV_DATA = [
   [
     7,
     9,
-    "Lice Comb",
+    L("LIFE_AND_LICE_COMB"),
     "1f62c",
-    "Your Mother",
-    "The whole schoolhouse has lice, and Mother is coming at you with a fine-toothed comb and kerosene.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_THE_WHOLE_SCHOOLHOUSE_HAS_LICE"),
     [
       [
-        "Sit still",
+        L("LIFE_AND_SIT_STILL"),
         {
           Health: 1,
           Happiness: -3,
         },
-        "I sat still while Mother combed kerosene through my hair.",
+        L("LIFE_AND_I_SAT_STILL_WHILE_MOTHER"),
       ],
       [
-        "Run for the creek",
+        L("LIFE_AND_RUN_FOR_THE_CREEK"),
         {
           Happiness: 2,
           Respect: -2,
         },
-        "I ran to the creek, but Mother caught me anyway.",
+        L("LIFE_AND_I_RAN_TO_THE_CREEK"),
       ],
     ],
   ],
   [
     7,
     10,
-    "Ciphering Match",
+    L("LIFE_AND_CIPHERING_MATCH"),
     "1f4dd",
-    "The Schoolmaster",
-    "The schoolmaster is holding a ciphering match at the blackboard, and you are up against the miller's son.",
+    L("LIFE_AND_THE_SCHOOLMASTER"),
+    L("LIFE_AND_THE_SCHOOLMASTER_IS_HOLDING_A"),
     [
       [
-        "Work it carefully",
+        L("LIFE_AND_WORK_IT_CAREFULLY"),
         {
           Smarts: 4,
           Respect: 2,
         },
-        "I won the ciphering match at the blackboard.",
+        L("LIFE_AND_I_WON_THE_CIPHERING_MATCH"),
         0.5,
         {
           Happiness: -3,
         },
-        "The miller's son beat me at ciphering.",
+        L("LIFE_AND_THE_MILLER_S_SON_BEAT"),
       ],
       [
-        "Count on your fingers",
+        L("LIFE_AND_COUNT_ON_YOUR_FINGERS"),
         {
           Smarts: 1,
         },
-        "I counted on my fingers and the class snickered.",
+        L("LIFE_AND_I_COUNTED_ON_MY_FINGERS"),
       ],
     ],
   ],
   [
     7,
     10,
-    "Hen Pecked",
+    L("LIFE_AND_HEN_PECKED"),
     "1f414",
-    "The Henhouse",
-    "The broody hen will not let you near her eggs.",
+    L("LIFE_AND_THE_HENHOUSE"),
+    L("LIFE_AND_THE_BROODY_HEN_WILL_NOT"),
     [
       [
-        "Reach under anyway",
+        L("LIFE_AND_REACH_UNDER_ANYWAY"),
         {
           Respect: 2,
           Health: -1,
         },
-        "I got the eggs, and a few pecks for my trouble.",
+        L("LIFE_AND_I_GOT_THE_EGGS_AND"),
       ],
       [
-        "Wait for her to leave",
+        L("LIFE_AND_WAIT_FOR_HER_TO_LEAVE"),
         {
           Smarts: 2,
         },
-        "I waited until the hen got up and then took the eggs.",
+        L("LIFE_AND_I_WAITED_UNTIL_THE_HEN"),
       ],
     ],
   ],
   [
     7,
     11,
-    "Trading Cards",
+    L("LIFE_AND_TRADING_CARDS"),
     "1f0cf",
     "peer",
     "{n} has a stack of colored trade cards from the general store and wants to swap.",
     [
       [
-        "Swap your best one",
+        L("LIFE_AND_SWAP_YOUR_BEST_ONE"),
         {
           Happiness: 5,
           friend: 1,
         },
         "I swapped trade cards with {n}.",
       ],
-      ["Keep your collection", {}, "I kept my trade cards to myself."],
+      [L("LIFE_AND_KEEP_YOUR_COLLECTION"), {}, L("LIFE_AND_I_KEPT_MY_TRADE_CARDS")],
     ],
   ],
   [
     7,
     11,
-    "Spring Planting",
+    L("LIFE_AND_SPRING_PLANTING"),
     "1f331",
-    "Your Father",
-    "Father wants you to walk behind him and drop seed corn in every furrow.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_FATHER_WANTS_YOU_TO_WALK"),
     [
       [
-        "Plant every row",
+        L("LIFE_AND_PLANT_EVERY_ROW"),
         {
           Health: 2,
           Respect: 3,
         },
-        "I planted seed corn behind Father all day.",
+        L("LIFE_AND_I_PLANTED_SEED_CORN_BEHIND"),
       ],
       [
-        "Throw a handful at the crows",
+        L("LIFE_AND_THROW_A_HANDFUL_AT_THE"),
         {
           Happiness: 4,
           Respect: -2,
         },
-        "I threw seed at the crows and Father was not pleased.",
+        L("LIFE_AND_I_THREW_SEED_AT_THE"),
       ],
     ],
   ],
   [
     7,
     11,
-    "Lightning Bugs and Lies",
+    L("LIFE_AND_LIGHTNING_BUGS_AND_LIES"),
     "1f4ac",
     "peer",
     "{n} swears that a hair from a horse's tail will turn into a snake if you leave it in a rain barrel.",
     [
       [
-        "Try it",
+        L("MILEV_GENERAL_TRY_IT"),
         {
           Happiness: 4,
           Smarts: 1,
@@ -8754,99 +8758,99 @@ const OLD_EV_DATA = [
   [
     7,
     11,
-    "Ice House",
+    L("AVATAR_AND_ICE_HOUSE"),
     "1f9ca",
-    "Your Father",
-    "Father is cutting blocks of ice from the frozen pond to pack in sawdust in the ice house.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_FATHER_IS_CUTTING_BLOCKS_OF"),
     [
       [
-        "Help haul ice",
+        L("LIFE_AND_HELP_HAUL_ICE"),
         {
           Health: 2,
           Respect: 3,
         },
-        "I helped haul ice blocks to the ice house.",
+        L("LIFE_AND_I_HELPED_HAUL_ICE_BLOCKS"),
       ],
       [
-        "Slide on the pond",
+        L("LIFE_AND_SLIDE_ON_THE_POND"),
         {
           Happiness: 6,
         },
-        "I slid across the pond while Father worked.",
+        L("LIFE_AND_I_SLID_ACROSS_THE_POND"),
         0.7,
         {
           Health: -5,
         },
-        "I slid onto thin ice and plunged into the freezing water.",
+        L("LIFE_AND_I_SLID_ONTO_THIN_ICE"),
       ],
     ],
   ],
   [
     7,
     12,
-    "Diphtheria Scare",
+    L("LIFE_AND_DIPHTHERIA_SCARE"),
     "1f912",
-    "The Doctor",
-    "Diphtheria is going round the county, and the doctor has closed the schoolhouse.",
+    L("LIFE_AND_THE_DOCTOR"),
+    L("LIFE_AND_DIPHTHERIA_IS_GOING_ROUND_THE"),
     [
       [
-        "Stay home and pray",
+        L("LIFE_AND_STAY_HOME_AND_PRAY"),
         {
           Health: 2,
           Happiness: -3,
         },
-        "I stayed home until the diphtheria passed.",
+        L("LIFE_AND_I_STAYED_HOME_UNTIL_THE"),
       ],
       [
-        "Sneak out to play",
+        L("LIFE_AND_SNEAK_OUT_TO_PLAY"),
         {
           Happiness: 3,
           Health: -8,
         },
-        "I sneaked out to play and came down terribly sick.",
+        L("LIFE_AND_I_SNEAKED_OUT_TO_PLAY"),
         0.5,
         {
           Happiness: 4,
         },
-        "I sneaked out to play and somehow stayed well.",
+        L("LIFE_AND_I_SNEAKED_OUT_TO_PLAY_2"),
       ],
     ],
   ],
   [
     7,
     12,
-    "Peppermint Stick",
+    L("LIFE_AND_PEPPERMINT_STICK"),
     "1f36d",
-    "The General Store",
-    "The storekeeper offers you a peppermint stick if you sweep his porch.",
+    L("LIFE_AND_THE_GENERAL_STORE"),
+    L("LIFE_AND_THE_STOREKEEPER_OFFERS_YOU_A"),
     [
       [
-        "Sweep the porch",
+        L("LIFE_AND_SWEEP_THE_PORCH"),
         {
           Happiness: 5,
           Respect: 2,
         },
-        "I swept the store porch and earned a peppermint stick.",
+        L("LIFE_AND_I_SWEPT_THE_STORE_PORCH"),
       ],
       [
-        "Ask for a penny instead",
+        L("LIFE_AND_ASK_FOR_A_PENNY_INSTEAD"),
         {
           money: 1,
         },
-        "I swept the porch for a penny.",
+        L("LIFE_AND_I_SWEPT_THE_PORCH_FOR"),
       ],
     ],
   ],
   [
     7,
     12,
-    "Tree House",
+    L("LIFE_AND_TREE_HOUSE"),
     "1f333",
     "peer",
     "{n} wants to nail boards up the big oak and build a lookout.",
     [
       [
-        "Build it together",
+        L("PARENT_EVENTS_BUILD_IT_TOGETHER"),
         {
           Happiness: 7,
           Smarts: 1,
@@ -8857,10 +8861,10 @@ const OLD_EV_DATA = [
         {
           Health: -6,
         },
-        "A board gave way and I fell out of the oak.",
+        L("LIFE_AND_A_BOARD_GAVE_WAY_AND"),
       ],
       [
-        "Keep watch below",
+        L("LIFE_AND_KEEP_WATCH_BELOW"),
         {
           Happiness: 3,
           friend: 1,
@@ -8872,41 +8876,41 @@ const OLD_EV_DATA = [
   [
     7,
     12,
-    "Lamp Chimney",
+    L("LIFE_AND_LAMP_CHIMNEY"),
     "1fa94",
-    "Your Mother",
-    "It is your job to wash the soot off the kerosene lamp chimneys.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_IT_IS_YOUR_JOB_TO"),
     [
       [
-        "Polish them clean",
+        L("LIFE_AND_POLISH_THEM_CLEAN"),
         {
           Respect: 2,
         },
-        "I polished every lamp chimney until it shone.",
+        L("LIFE_AND_I_POLISHED_EVERY_LAMP_CHIMNEY"),
       ],
       [
-        "Rush it",
+        L("LIFE_AND_RUSH_IT"),
         {},
-        "I rushed through the lamp chimneys.",
+        L("LIFE_AND_I_RUSHED_THROUGH_THE_LAMP"),
         0.6,
         {
           Health: -3,
           Respect: -2,
         },
-        "I dropped a lamp chimney and it shattered.",
+        L("LIFE_AND_I_DROPPED_A_LAMP_CHIMNEY"),
       ],
     ],
   ],
   [
     7,
     12,
-    "Mud Pies",
+    L("LIFE_AND_MUD_PIES"),
     "1f967",
     "peer",
     "{n} has set up a bakery of mud pies along the fence and wants you to buy one with a button.",
     [
       [
-        "Buy a pie",
+        L("LIFE_AND_BUY_A_PIE"),
         {
           Happiness: 5,
           friend: 1,
@@ -8914,7 +8918,7 @@ const OLD_EV_DATA = [
         "I bought a mud pie from {n} with my best button.",
       ],
       [
-        "Open a rival bakery",
+        L("LIFE_AND_OPEN_A_RIVAL_BAKERY"),
         {
           Happiness: 6,
           Smarts: 1,
@@ -8926,154 +8930,154 @@ const OLD_EV_DATA = [
   [
     8,
     10,
-    "Lost Mitten",
+    L("LIFE_AND_LOST_MITTEN"),
     "1f9e4",
-    "Your Mother",
-    "You came home from school with only one of the mittens Mother knitted.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_YOU_CAME_HOME_FROM_SCHOOL"),
     [
       [
-        "Go back and look",
+        L("LIFE_AND_GO_BACK_AND_LOOK"),
         {
           Respect: 2,
           Health: -1,
         },
-        "I trudged back through the snow and found my mitten.",
+        L("LIFE_AND_I_TRUDGED_BACK_THROUGH_THE"),
       ],
       [
-        "Confess",
+        FL_I18N.L("KID_EVENTS_CONFESS"),
         {
           Happiness: -3,
         },
-        "I confessed and Mother sighed and knitted another.",
+        L("LIFE_AND_I_CONFESSED_AND_MOTHER_SIGHED"),
       ],
     ],
   ],
   [
     8,
     11,
-    "Rope Swing",
+    L("LIFE_AND_ROPE_SWING"),
     "1f333",
     "peer",
     "{n} has tied a rope swing to the sycamore over the creek.",
     [
       [
-        "Swing out and let go",
+        L("LIFE_AND_SWING_OUT_AND_LET_GO"),
         {
           Happiness: 8,
           friend: 1,
         },
-        "I swung out over the creek and dropped in with a splash.",
+        L("LIFE_AND_I_SWUNG_OUT_OVER_THE"),
         0.8,
         {
           Health: -5,
         },
-        "I let go too early and landed on the rocks.",
+        L("LIFE_AND_I_LET_GO_TOO_EARLY"),
       ],
-      ["Just watch", {}, "I watched {n} swing over the creek."],
+      [L("KID_EVENTS_JUST_WATCH"), {}, "I watched {n} swing over the creek."],
     ],
   ],
   [
     8,
     12,
-    "Scarlet Fever Quarantine",
+    L("LIFE_AND_SCARLET_FEVER_QUARANTINE"),
     "1f6ab",
-    "The Health Officer",
-    "The health officer nailed a quarantine sign on your neighbor's door for scarlet fever.",
+    L("LIFE_AND_THE_HEALTH_OFFICER"),
+    L("LIFE_AND_THE_HEALTH_OFFICER_NAILED_A"),
     [
       [
-        "Leave food on the step",
+        L("LIFE_AND_LEAVE_FOOD_ON_THE_STEP"),
         {
           Respect: 4,
         },
-        "I left a basket of food on the quarantined neighbor's step.",
+        L("LIFE_AND_I_LEFT_A_BASKET_OF"),
       ],
       [
-        "Stay far away",
+        L("LIFE_AND_STAY_FAR_AWAY"),
         {
           Health: 1,
         },
-        "I crossed the road every time I passed the quarantined house.",
+        L("LIFE_AND_I_CROSSED_THE_ROAD_EVERY"),
       ],
     ],
   ],
   [
     8,
     12,
-    "Geography Bee",
+    L("LIFE_AND_GEOGRAPHY_BEE"),
     "1f5fa-fe0f",
-    "The Schoolmistress",
-    "The schoolmistress asks you to point to Constantinople on the big wall map.",
+    L("LIFE_AND_THE_SCHOOLMISTRESS"),
+    L("LIFE_AND_THE_SCHOOLMISTRESS_ASKS_YOU_TO"),
     [
       [
-        "Point boldly",
+        L("LIFE_AND_POINT_BOLDLY"),
         {
           Smarts: 3,
           Respect: 2,
         },
-        "I found Constantinople on the map without hesitating.",
+        L("LIFE_AND_I_FOUND_CONSTANTINOPLE_ON_THE"),
         0.5,
         {
           Happiness: -3,
         },
-        "I pointed to Spain and the class giggled.",
+        L("LIFE_AND_I_POINTED_TO_SPAIN_AND"),
       ],
       [
-        "Admit you don't know",
+        L("MILEV_GREENBERETS_ADMIT_YOU_DON_T_KNOW"),
         {
           Smarts: 1,
         },
-        "I admitted I didn't know and learned where it was.",
+        L("LIFE_AND_I_ADMITTED_I_DIDN_T"),
       ],
     ],
   ],
   [
     8,
     12,
-    "Plowing Lesson",
+    L("LIFE_AND_PLOWING_LESSON"),
     "1f402",
-    "Your Father",
-    "Father says it is time you learned to handle the plow behind the oxen.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_FATHER_SAYS_IT_IS_TIME"),
     [
       [
-        "Grip the handles",
+        L("LIFE_AND_GRIP_THE_HANDLES"),
         {
           Health: 3,
           Respect: 3,
         },
-        "I plowed my first crooked furrow behind the oxen.",
+        L("LIFE_AND_I_PLOWED_MY_FIRST_CROOKED"),
       ],
       [
-        "Ask to drive the team",
+        L("LIFE_AND_ASK_TO_DRIVE_THE_TEAM"),
         {
           Smarts: 2,
         },
-        "I drove the oxen while Father held the plow.",
+        L("LIFE_AND_I_DROVE_THE_OXEN_WHILE"),
       ],
     ],
   ],
   [
     8,
     12,
-    "Wasps' Nest",
+    L("LIFE_AND_WASPS_NEST"),
     "1f41d",
     "peer",
     "{n} dares you to knock down the wasps' nest under the barn eaves.",
     [
       [
-        "Knock it down",
+        L("KID_SOCIAL_KNOCK_IT_DOWN"),
         {
           Respect: 3,
         },
-        "I knocked down the wasps' nest and ran like lightning.",
+        L("LIFE_AND_I_KNOCKED_DOWN_THE_WASPS"),
         0.4,
         {
           Health: -6,
           Happiness: -4,
         },
-        "The wasps chased me down and stung me a dozen times.",
+        L("LIFE_AND_THE_WASPS_CHASED_ME_DOWN"),
       ],
       [
-        "Refuse",
+        FL_I18N.L("MILEV_GENERAL_REFUSE"),
         {
           Respect: -1,
         },
@@ -9084,115 +9088,115 @@ const OLD_EV_DATA = [
   [
     8,
     12,
-    "Butchering Day",
+    L("LIFE_AND_BUTCHERING_DAY"),
     "1f356",
-    "Your Father",
-    "It is butchering day, and the whole family is making sausage and rendering lard.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_IT_IS_BUTCHERING_DAY_AND"),
     [
       [
-        "Turn the sausage grinder",
+        L("LIFE_AND_TURN_THE_SAUSAGE_GRINDER"),
         {
           Respect: 3,
           Health: 1,
         },
-        "I turned the sausage grinder until my arm ached.",
+        L("LIFE_AND_I_TURNED_THE_SAUSAGE_GRINDER"),
       ],
       [
-        "Hide in the house",
+        L("LIFE_AND_HIDE_IN_THE_HOUSE"),
         {
           Happiness: -1,
         },
-        "I hid in the house until butchering day was over.",
+        L("LIFE_AND_I_HID_IN_THE_HOUSE"),
       ],
     ],
   ],
   [
     8,
     12,
-    "Penmanship Prize",
+    L("LIFE_AND_PENMANSHIP_PRIZE"),
     "1f3c6",
-    "The Schoolmaster",
-    "The schoolmaster is giving a prize for the neatest penmanship in the school.",
+    L("LIFE_AND_THE_SCHOOLMASTER"),
+    L("LIFE_AND_THE_SCHOOLMASTER_IS_GIVING_A"),
     [
       [
-        "Practice every night",
+        L("MILEV_GREENBERETS_PRACTICE_EVERY_NIGHT"),
         {
           Smarts: 3,
           Respect: 3,
         },
-        "I practiced every night and won the penmanship prize.",
+        L("LIFE_AND_I_PRACTICED_EVERY_NIGHT_AND"),
         0.5,
         {
           Happiness: -2,
         },
-        "I practiced hard but the minister's daughter won.",
+        L("LIFE_AND_I_PRACTICED_HARD_BUT_THE"),
       ],
-      ["Don't bother", {}, "I didn't enter the penmanship contest."],
+      [L("MILEV_GENERAL_DON_T_BOTHER"), {}, L("LIFE_AND_I_DIDN_T_ENTER_THE")],
     ],
   ],
   [
     8,
     13,
-    "Pony Ride",
+    L("LIFE_AND_PONY_RIDE"),
     "1f40e",
-    "Your Uncle",
-    "Your uncle lets you ride his spotted pony around the pasture.",
+    L("LIFE_AND_YOUR_UNCLE"),
+    L("LIFE_AND_YOUR_UNCLE_LETS_YOU_RIDE"),
     [
       [
-        "Trot along",
+        L("LIFE_AND_TROT_ALONG"),
         {
           Happiness: 7,
         },
-        "I rode my uncle's pony around the pasture.",
+        L("LIFE_AND_I_RODE_MY_UNCLE_S"),
       ],
       [
-        "Gallop",
+        FL_I18N.L("LIFE_AND_GALLOP"),
         {
           Happiness: 9,
         },
-        "I galloped the pony across the pasture.",
+        L("LIFE_AND_I_GALLOPED_THE_PONY_ACROSS"),
         0.7,
         {
           Health: -6,
         },
-        "The pony bucked and I landed in the thistles.",
+        L("LIFE_AND_THE_PONY_BUCKED_AND_I"),
       ],
     ],
   ],
   [
     8,
     13,
-    "Bee Tree",
+    L("LIFE_AND_BEE_TREE"),
     "1f41d",
-    "Your Grandfather",
-    "Grandfather found a bee tree full of wild honey in the woods.",
+    L("LIFE_AND_YOUR_GRANDFATHER"),
+    L("LIFE_AND_GRANDFATHER_FOUND_A_BEE_TREE"),
     [
       [
-        "Help smoke the bees",
+        L("LIFE_AND_HELP_SMOKE_THE_BEES"),
         {
           Happiness: 6,
           Smarts: 2,
         },
-        "I helped Grandfather smoke out the bees and gather wild honey.",
+        L("LIFE_AND_I_HELPED_GRANDFATHER_SMOKE_OUT"),
         0.7,
         {
           Health: -4,
         },
-        "The bees got me on the nose before we got the honey.",
+        L("LIFE_AND_THE_BEES_GOT_ME_ON"),
       ],
       [
-        "Wait at a distance",
+        L("LIFE_AND_WAIT_AT_A_DISTANCE"),
         {
           Happiness: 4,
         },
-        "I waited back while Grandfather got the honey.",
+        L("LIFE_AND_I_WAITED_BACK_WHILE_GRANDFATHER"),
       ],
     ],
   ],
   [
     8,
     13,
-    "Arithmetic Slate",
+    L("LIFE_AND_ARITHMETIC_SLATE"),
     "1f4dd",
     "peer",
     "{n} wants to copy the sums off your slate before the schoolmaster checks them.",
@@ -9208,10 +9212,10 @@ const OLD_EV_DATA = [
         {
           Respect: -5,
         },
-        "The schoolmaster caught us and switched us both.",
+        L("LIFE_AND_THE_SCHOOLMASTER_CAUGHT_US_AND"),
       ],
       [
-        "Cover your slate",
+        L("LIFE_AND_COVER_YOUR_SLATE"),
         {
           Respect: 2,
         },
@@ -9222,325 +9226,325 @@ const OLD_EV_DATA = [
   [
     8,
     13,
-    "Thanksgiving Turkey",
+    L("LIFE_AND_THANKSGIVING_TURKEY"),
     "1f983",
-    "Your Father",
-    "Father says you may help catch the turkey for Thanksgiving dinner.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_FATHER_SAYS_YOU_MAY_HELP"),
     [
       [
-        "Chase it down",
+        L("LIFE_AND_CHASE_IT_DOWN"),
         {
           Happiness: 6,
           Health: 2,
         },
-        "I chased the Thanksgiving turkey all over the yard.",
+        L("LIFE_AND_I_CHASED_THE_THANKSGIVING_TURKEY"),
       ],
       [
-        "Let it escape",
+        L("FAMILY_EVENTS_LET_IT_ESCAPE"),
         {
           Happiness: 4,
           Respect: -3,
         },
-        "I let the turkey slip through the fence.",
+        L("LIFE_AND_I_LET_THE_TURKEY_SLIP"),
       ],
     ],
   ],
   [
     8,
     14,
-    "Snake Oil Wagon",
+    L("LIFE_AND_SNAKE_OIL_WAGON"),
     "1f9ea",
-    "Medicine Show",
-    "The medicine show has a man who claims his liniment will make you grow two inches overnight.",
+    L("LIFE_AND_MEDICINE_SHOW"),
+    L("LIFE_AND_THE_MEDICINE_SHOW_HAS_A"),
     [
       [
-        "Spend your pennies",
+        L("LIFE_AND_SPEND_YOUR_PENNIES"),
         {
           money: -5,
           Happiness: 3,
         },
-        "I spent my pennies on growing liniment and stayed the same height.",
+        L("LIFE_AND_I_SPENT_MY_PENNIES_ON"),
       ],
       [
-        "Laugh at him",
+        L("LIFE_AND_LAUGH_AT_HIM"),
         {
           Happiness: 4,
           Smarts: 1,
         },
-        "I laughed at the medicine man and walked off.",
+        L("LIFE_AND_I_LAUGHED_AT_THE_MEDICINE"),
       ],
     ],
   ],
   [
     9,
     12,
-    "Lyceum Debate",
+    L("LIFE_AND_LYCEUM_DEBATE"),
     "1f5e3-fe0f",
-    "The Schoolmaster",
-    "The schoolmaster has you debate whether the pen is mightier than the sword in front of the parents.",
+    L("LIFE_AND_THE_SCHOOLMASTER"),
+    L("LIFE_AND_THE_SCHOOLMASTER_HAS_YOU_DEBATE"),
     [
       [
-        "Argue for the pen",
+        L("LIFE_AND_ARGUE_FOR_THE_PEN"),
         {
           Smarts: 4,
           Respect: 3,
         },
-        "I argued for the pen and the parents applauded.",
+        L("LIFE_AND_I_ARGUED_FOR_THE_PEN"),
         0.6,
         {
           Happiness: -3,
         },
-        "I lost my place and the sword side won.",
+        L("LIFE_AND_I_LOST_MY_PLACE_AND"),
       ],
       [
-        "Argue for the sword",
+        L("LIFE_AND_ARGUE_FOR_THE_SWORD"),
         {
           Smarts: 3,
           Happiness: 3,
         },
-        "I argued for the sword with great bluster.",
+        L("LIFE_AND_I_ARGUED_FOR_THE_SWORD"),
       ],
     ],
   ],
   [
     9,
     12,
-    "Breaking the Colt",
+    L("LIFE_AND_BREAKING_THE_COLT"),
     "1f40e",
-    "Your Uncle",
-    "Your uncle is breaking a wild colt and asks you to hold the halter rope.",
+    L("LIFE_AND_YOUR_UNCLE"),
+    L("LIFE_AND_YOUR_UNCLE_IS_BREAKING_A"),
     [
       [
-        "Hold on tight",
+        L("LIFE_AND_HOLD_ON_TIGHT"),
         {
           Respect: 3,
           Health: 1,
         },
-        "I held the colt steady while my uncle saddled it.",
+        L("LIFE_AND_I_HELD_THE_COLT_STEADY"),
         0.6,
         {
           Health: -6,
         },
-        "The colt yanked me off my feet and dragged me in the dust.",
+        L("LIFE_AND_THE_COLT_YANKED_ME_OFF"),
       ],
-      ["Climb the fence", {}, "I watched from the top rail of the fence."],
+      [L("LIFE_AND_CLIMB_THE_FENCE"), {}, L("LIFE_AND_I_WATCHED_FROM_THE_TOP")],
     ],
   ],
   [
     9,
     12,
-    "Fever and Ague",
+    L("LIFE_AND_FEVER_AND_AGUE"),
     "1f912",
-    "The Doctor",
-    "You have the shakes and a fever every other day, and the doctor calls it the ague.",
+    L("LIFE_AND_THE_DOCTOR"),
+    L("LIFE_AND_YOU_HAVE_THE_SHAKES_AND"),
     [
       [
-        "Take the quinine",
+        L("LIFE_AND_TAKE_THE_QUININE"),
         {
           Health: 2,
           money: -10,
           Happiness: -2,
         },
-        "I took bitter quinine and the ague finally broke.",
+        L("LIFE_AND_I_TOOK_BITTER_QUININE_AND"),
       ],
       [
-        "Tough it out",
+        L("MILEV_GENERAL_TOUGH_IT_OUT"),
         {
           Health: -6,
         },
-        "I shook with the ague for most of the summer.",
+        L("LIFE_AND_I_SHOOK_WITH_THE_AGUE"),
       ],
     ],
   ],
   [
     9,
     13,
-    "Corn Dodgers",
+    L("LIFE_AND_CORN_DODGERS"),
     "1f33e",
-    "Your Mother",
-    "Mother is teaching you to bake corn dodgers in the hearth.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_MOTHER_IS_TEACHING_YOU_TO"),
     [
       [
-        "Bake a batch",
+        L("LIFE_AND_BAKE_A_BATCH"),
         {
           Smarts: 2,
           Respect: 2,
         },
-        "I baked a batch of corn dodgers and they came out golden.",
+        L("LIFE_AND_I_BAKED_A_BATCH_OF"),
         0.6,
         {
           Happiness: -2,
         },
-        "My corn dodgers came out hard as rocks.",
+        L("LIFE_AND_MY_CORN_DODGERS_CAME_OUT"),
       ],
       [
-        "Eat the batter",
+        L("LIFE_AND_EAT_THE_BATTER"),
         {
           Happiness: 4,
         },
-        "I ate half the batter before it reached the pan.",
+        L("LIFE_AND_I_ATE_HALF_THE_BATTER"),
       ],
     ],
   ],
   [
     9,
     13,
-    "Caught Fibbing",
+    L("LIFE_AND_CAUGHT_FIBBING"),
     "1f62e",
-    "Your Father",
-    "Father found out you said you finished your chores when you hadn't.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_FATHER_FOUND_OUT_YOU_SAID"),
     [
       [
-        "Own up",
+        L("LIFE_AND_OWN_UP"),
         {
           Respect: 2,
           Happiness: -3,
         },
-        "I owned up to fibbing and did my chores twice over.",
+        L("LIFE_AND_I_OWNED_UP_TO_FIBBING"),
       ],
       [
-        "Keep lying",
+        L("LIFE_AND_KEEP_LYING"),
         {
           Respect: -4,
         },
-        "I kept lying and Father took me to the woodshed.",
+        L("LIFE_AND_I_KEPT_LYING_AND_FATHER"),
       ],
     ],
   ],
   [
     9,
     13,
-    "Raccoon Kit",
+    L("LIFE_AND_RACCOON_KIT"),
     "1f99d",
-    "The Woods",
-    "You found a baby raccoon whose mother was killed on the road.",
+    L("LIFE_AND_THE_WOODS"),
+    L("LIFE_AND_YOU_FOUND_A_BABY_RACCOON"),
     [
       [
-        "Raise it",
+        L("LIFE_AND_RAISE_IT"),
         {
           Happiness: 8,
         },
-        "I raised the baby raccoon in a crate behind the barn.",
+        L("LIFE_AND_I_RAISED_THE_BABY_RACCOON"),
         0.6,
         {
           Respect: -2,
         },
-        "The raccoon got loose and raided the henhouse.",
+        L("LIFE_AND_THE_RACCOON_GOT_LOOSE_AND"),
       ],
       [
-        "Leave it be",
+        L("LIFE_AND_LEAVE_IT_BE"),
         {
           Happiness: -2,
         },
-        "I left the baby raccoon in the woods.",
+        L("LIFE_AND_I_LEFT_THE_BABY_RACCOON"),
       ],
     ],
   ],
   [
     9,
     13,
-    "Prairie Fire",
+    L("LIFE_AND_PRAIRIE_FIRE"),
     "1f525",
-    "The Weather",
-    "Smoke on the horizon means a prairie fire is racing toward the farm.",
+    L("LIFE_AND_THE_WEATHER"),
+    L("LIFE_AND_SMOKE_ON_THE_HORIZON_MEANS"),
     [
       [
-        "Help plow a firebreak",
+        L("LIFE_AND_HELP_PLOW_A_FIREBREAK"),
         {
           Respect: 5,
           Health: -2,
         },
-        "I helped Father plow a firebreak and the fire passed us by.",
+        L("LIFE_AND_I_HELPED_FATHER_PLOW_A"),
       ],
       [
-        "Wet the roof",
+        L("LIFE_AND_WET_THE_ROOF"),
         {
           Respect: 3,
         },
-        "I carried buckets to wet down the roof.",
+        L("LIFE_AND_I_CARRIED_BUCKETS_TO_WET"),
       ],
     ],
   ],
   [
     9,
     14,
-    "Fiddle Lessons",
+    L("LIFE_AND_FIDDLE_LESSONS"),
     "1f3bb",
-    "Your Grandfather",
-    "Grandfather takes his old fiddle down from the wall and offers to teach you a tune.",
+    L("LIFE_AND_YOUR_GRANDFATHER"),
+    L("LIFE_AND_GRANDFATHER_TAKES_HIS_OLD_FIDDLE"),
     [
       [
-        "Learn a reel",
+        L("LIFE_AND_LEARN_A_REEL"),
         {
           Smarts: 3,
           Happiness: 5,
         },
-        "I learned to saw out a reel on Grandfather's fiddle.",
+        L("LIFE_AND_I_LEARNED_TO_SAW_OUT"),
       ],
       [
-        "Just listen",
+        L("LIFE_AND_JUST_LISTEN"),
         {
           Happiness: 4,
         },
-        "I listened to Grandfather play until the fire burned low.",
+        L("LIFE_AND_I_LISTENED_TO_GRANDFATHER_PLAY"),
       ],
     ],
   ],
   [
     9,
     14,
-    "Camp Meeting",
+    L("LIFE_AND_CAMP_MEETING"),
     "26ea",
-    "The Preacher",
-    "The whole county has gathered at the camp meeting, with preaching from dawn till dark.",
+    L("LIFE_AND_THE_PREACHER"),
+    L("LIFE_AND_THE_WHOLE_COUNTY_HAS_GATHERED"),
     [
       [
-        "Go to the mourners' bench",
+        L("LIFE_AND_GO_TO_THE_MOURNERS_BENCH"),
         {
           Respect: 4,
           Happiness: 2,
         },
-        "I went up to the mourners' bench and the preacher prayed over me.",
+        L("LIFE_AND_I_WENT_UP_TO_THE"),
       ],
       [
-        "Sneak off with the other kids",
+        L("LIFE_AND_SNEAK_OFF_WITH_THE_OTHER"),
         {
           Happiness: 6,
           Respect: -2,
         },
-        "I sneaked off to play by the creek during the preaching.",
+        L("LIFE_AND_I_SNEAKED_OFF_TO_PLAY"),
       ],
     ],
   ],
   [
     9,
     14,
-    "Cornet Band",
+    L("LIFE_AND_CORNET_BAND"),
     "1f941",
-    "The Bandmaster",
-    "The town cornet band needs a drummer boy for the summer concerts.",
+    L("LIFE_AND_THE_BANDMASTER"),
+    L("LIFE_AND_THE_TOWN_CORNET_BAND_NEEDS"),
     [
       [
-        "Join the band",
+        L("FAMILY_EVENTS_JOIN_THE_BAND"),
         {
           Happiness: 6,
           Respect: 3,
         },
-        "I beat the drum for the town cornet band all summer.",
+        L("LIFE_AND_I_BEAT_THE_DRUM_FOR"),
       ],
-      ["Decline", {}, "I turned down the cornet band."],
+      [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), {}, L("LIFE_AND_I_TURNED_DOWN_THE_CORNET")],
     ],
   ],
   [
     10,
     13,
-    "Slingshot",
+    FL_I18N.L("LIFE_AND_SLINGSHOT"),
     "1f52b",
     "peer",
     "{n} has a forked-stick slingshot and wants to show you how to knock tin cans off the fence.",
     [
       [
-        "Take a shot",
+        L("LIFE_AND_TAKE_A_SHOT"),
         {
           Happiness: 6,
           friend: 1,
@@ -9550,154 +9554,154 @@ const OLD_EV_DATA = [
         {
           Respect: -4,
         },
-        "I missed the can and broke the neighbor's window.",
+        L("LIFE_AND_I_MISSED_THE_CAN_AND"),
       ],
       [
-        "Aim at birds",
+        L("LIFE_AND_AIM_AT_BIRDS"),
         {
           Respect: -2,
           Happiness: 2,
         },
-        "I shot pebbles at the sparrows and missed every one.",
+        L("LIFE_AND_I_SHOT_PEBBLES_AT_THE"),
       ],
     ],
   ],
   [
     10,
     13,
-    "Smokehouse",
+    FL_I18N.L("LIFE_AND_SMOKEHOUSE"),
     "1f356",
-    "Your Father",
-    "Father says you must keep the hickory fire low and smoky in the smokehouse all night.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_FATHER_SAYS_YOU_MUST_KEEP"),
     [
       [
-        "Tend it all night",
+        L("LIFE_AND_TEND_IT_ALL_NIGHT"),
         {
           Respect: 4,
           Health: -2,
         },
-        "I tended the smokehouse fire all night and the hams came out perfect.",
+        L("LIFE_AND_I_TENDED_THE_SMOKEHOUSE_FIRE"),
       ],
       [
-        "Doze off",
+        L("LIFE_AND_DOZE_OFF"),
         {
           Respect: -3,
         },
-        "I dozed off and the smokehouse fire went out.",
+        L("LIFE_AND_I_DOZED_OFF_AND_THE"),
       ],
     ],
   ],
   [
     10,
     13,
-    "Writing to a Pen Pal",
+    L("LIFE_AND_WRITING_TO_A_PEN_PAL"),
     "1f4e8",
-    "The Schoolmistress",
-    "The schoolmistress arranged for the class to write letters to children in England.",
+    L("LIFE_AND_THE_SCHOOLMISTRESS"),
+    L("LIFE_AND_THE_SCHOOLMISTRESS_ARRANGED_FOR_THE"),
     [
       [
-        "Write about the farm",
+        L("LIFE_AND_WRITE_ABOUT_THE_FARM"),
         {
           Smarts: 3,
           Happiness: 3,
         },
-        "I wrote a letter to a boy in England about our farm.",
+        L("LIFE_AND_I_WROTE_A_LETTER_TO"),
       ],
       [
-        "Tell tall tales",
+        L("LIFE_AND_TELL_TALL_TALES"),
         {
           Happiness: 5,
         },
-        "I wrote that I wrestled bears every Sunday.",
+        L("LIFE_AND_I_WROTE_THAT_I_WRESTLED"),
       ],
     ],
   ],
   [
     10,
     14,
-    "Muster Day",
+    L("LIFE_AND_MUSTER_DAY"),
     "1f396-fe0f",
-    "The Militia",
-    "It is militia muster day, and the men are drilling on the green with old muskets.",
+    L("LIFE_AND_THE_MILITIA"),
+    L("LIFE_AND_IT_IS_MILITIA_MUSTER_DAY"),
     [
       [
-        "March alongside",
+        L("LIFE_AND_MARCH_ALONGSIDE"),
         {
           Happiness: 6,
         },
-        "I marched beside the militia with a broom for a musket.",
+        L("LIFE_AND_I_MARCHED_BESIDE_THE_MILITIA"),
       ],
       [
-        "Sell them lemonade",
+        L("LIFE_AND_SELL_THEM_LEMONADE"),
         {
           money: 5,
           Smarts: 1,
         },
-        "I sold lemonade to the thirsty militia men.",
+        L("LIFE_AND_I_SOLD_LEMONADE_TO_THE"),
       ],
     ],
   ],
   [
     10,
     14,
-    "Barn Cat Kittens",
+    L("LIFE_AND_BARN_CAT_KITTENS"),
     "1f408",
-    "Your Father",
-    "Father says there are too many barn kittens and some will have to go.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_FATHER_SAYS_THERE_ARE_TOO"),
     [
       [
-        "Find them homes",
+        L("LIFE_AND_FIND_THEM_HOMES"),
         {
           Respect: 4,
           Happiness: 3,
         },
-        "I found homes for every barn kitten in the county.",
+        L("LIFE_AND_I_FOUND_HOMES_FOR_EVERY"),
       ],
       [
-        "Hide them in the loft",
+        L("LIFE_AND_HIDE_THEM_IN_THE_LOFT"),
         {
           Happiness: 4,
           Respect: -2,
         },
-        "I hid the kittens in the loft and Father found them anyway.",
+        L("LIFE_AND_I_HID_THE_KITTENS_IN"),
       ],
     ],
   ],
   [
     10,
     14,
-    "First Rifle",
+    L("LIFE_AND_FIRST_RIFLE"),
     "1f52b",
-    "Your Father",
-    "Father hands you an old squirrel rifle and says it is time you learned to shoot.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_FATHER_HANDS_YOU_AN_OLD"),
     [
       [
-        "Shoot at a target",
+        L("LIFE_AND_SHOOT_AT_A_TARGET"),
         {
           Smarts: 2,
           Respect: 3,
         },
-        "I hit the target on my third shot.",
+        L("LIFE_AND_I_HIT_THE_TARGET_ON"),
       ],
       [
-        "Go after squirrels",
+        L("LIFE_AND_GO_AFTER_SQUIRRELS"),
         {
           Happiness: 5,
           Respect: 2,
         },
-        "I brought home two squirrels for supper.",
+        L("LIFE_AND_I_BROUGHT_HOME_TWO_SQUIRRELS"),
         0.5,
         {
           Happiness: -2,
         },
-        "I came home with nothing but a bruised shoulder.",
+        L("LIFE_AND_I_CAME_HOME_WITH_NOTHING"),
       ],
     ],
   ],
   [
     10,
     14,
-    "Taffy Pull",
+    L("LIFE_AND_TAFFY_PULL"),
     "1f36c",
     "peer",
     "{n} invited you to a taffy pull, where you butter your hands and stretch hot molasses candy.",
@@ -9711,76 +9715,76 @@ const OLD_EV_DATA = [
         "I pulled taffy with {n} until it turned golden.",
       ],
       [
-        "Eat it warm",
+        L("LIFE_AND_EAT_IT_WARM"),
         {
           Happiness: 5,
           Health: -1,
         },
-        "I ate the taffy while it was still warm and burned my tongue.",
+        L("LIFE_AND_I_ATE_THE_TAFFY_WHILE"),
       ],
     ],
   ],
   [
     10,
     14,
-    "Telegraph Key",
+    L("LIFE_AND_TELEGRAPH_KEY"),
     "2709-fe0f",
-    "The Telegraph Office",
-    "The telegraph operator lets you tap out your name in Morse code.",
+    L("LIFE_AND_THE_TELEGRAPH_OFFICE"),
+    L("LIFE_AND_THE_TELEGRAPH_OPERATOR_LETS_YOU"),
     [
       [
-        "Learn the code",
+        L("LIFE_AND_LEARN_THE_CODE"),
         {
           Smarts: 4,
           Happiness: 4,
         },
-        "I learned Morse code from the telegraph operator.",
+        L("LIFE_AND_I_LEARNED_MORSE_CODE_FROM"),
       ],
       [
-        "Tap nonsense",
+        L("LIFE_AND_TAP_NONSENSE"),
         {
           Happiness: 3,
         },
-        "I tapped out nonsense and the operator chuckled.",
+        L("LIFE_AND_I_TAPPED_OUT_NONSENSE_AND"),
       ],
     ],
   ],
   [
     10,
     15,
-    "Walking to School",
+    L("LIFE_AND_WALKING_TO_SCHOOL"),
     "1f97e",
-    "The Weather",
-    "The snow is up to your knees and the schoolhouse is three miles away.",
+    L("LIFE_AND_THE_WEATHER"),
+    L("LIFE_AND_THE_SNOW_IS_UP_TO"),
     [
       [
-        "Trudge through it",
+        L("LIFE_AND_TRUDGE_THROUGH_IT"),
         {
           Health: 3,
           Respect: 3,
           Smarts: 1,
         },
-        "I trudged three miles through the snow to school.",
+        L("LIFE_AND_I_TRUDGED_THREE_MILES_THROUGH"),
       ],
       [
-        "Stay home",
+        L("KID_EVENTS_STAY_HOME"),
         {
           Happiness: 3,
         },
-        "I stayed home by the fire and missed my lessons.",
+        L("LIFE_AND_I_STAYED_HOME_BY_THE"),
       ],
     ],
   ],
   [
     10,
     15,
-    "Stolen Watermelon",
+    L("LIFE_AND_STOLEN_WATERMELON"),
     "1f34e",
     "peer",
     "{n} wants to sneak into the deacon's melon patch after dark.",
     [
       [
-        "Go along",
+        L("MILEV_GREENBERETS_GO_ALONG"),
         {
           Happiness: 7,
           friend: 1,
@@ -9790,46 +9794,46 @@ const OLD_EV_DATA = [
         {
           Respect: -5,
         },
-        "The deacon caught us and told our parents at church.",
+        L("LIFE_AND_THE_DEACON_CAUGHT_US_AND"),
       ],
       [
-        "Refuse",
+        FL_I18N.L("MILEV_GENERAL_REFUSE"),
         {
           Respect: 2,
         },
-        "I said no to stealing the deacon's melons.",
+        L("LIFE_AND_I_SAID_NO_TO_STEALING"),
       ],
     ],
   ],
   [
     11,
     14,
-    "Corn Shuck Mattress",
+    L("LIFE_AND_CORN_SHUCK_MATTRESS"),
     "1f6cf-fe0f",
-    "Your Mother",
-    "Mother says it is time to restuff the mattresses with fresh corn shucks.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_MOTHER_SAYS_IT_IS_TIME"),
     [
       [
-        "Stuff them full",
+        L("LIFE_AND_STUFF_THEM_FULL"),
         {
           Respect: 2,
           Health: 1,
         },
-        "I restuffed the mattresses and slept like a log.",
+        L("LIFE_AND_I_RESTUFFED_THE_MATTRESSES_AND"),
       ],
       [
-        "Jump on the pile",
+        L("LIFE_AND_JUMP_ON_THE_PILE"),
         {
           Happiness: 6,
         },
-        "I jumped in the pile of corn shucks.",
+        L("LIFE_AND_I_JUMPED_IN_THE_PILE"),
       ],
     ],
   ],
   [
     11,
     14,
-    "Cousin from the City",
+    L("LIFE_AND_COUSIN_FROM_THE_CITY"),
     "1f3a9",
     "child",
     "Your city cousin {n} is visiting the farm and has never seen a cow up close.",
@@ -9855,30 +9859,30 @@ const OLD_EV_DATA = [
   [
     11,
     14,
-    "Spelling Book",
+    L("LIFE_AND_SPELLING_BOOK"),
     "1f4d6",
-    "The Schoolmaster",
-    "The schoolmaster says anyone who can spell every word in the blue-backed speller gets out early.",
+    L("LIFE_AND_THE_SCHOOLMASTER"),
+    L("LIFE_AND_THE_SCHOOLMASTER_SAYS_ANYONE_WHO"),
     [
       [
-        "Spell them all",
+        L("LIFE_AND_SPELL_THEM_ALL"),
         {
           Smarts: 4,
         },
-        "I spelled every word and got out early.",
+        L("LIFE_AND_I_SPELLED_EVERY_WORD_AND"),
         0.4,
         {
           Happiness: -2,
         },
-        'I missed "phthisic" and stayed after.',
+        L("LIFE_AND_I_MISSED_PHTHISIC_AND_STAYED"),
       ],
-      ["Don't try", {}, "I didn't even try the spelling test."],
+      [L("LIFE_AND_DON_T_TRY"), {}, L("LIFE_AND_I_DIDN_T_EVEN_TRY")],
     ],
   ],
   [
     11,
     15,
-    "Riverboat Whistle",
+    L("LIFE_AND_RIVERBOAT_WHISTLE"),
     "1f6a2",
     "peer",
     "{n} wants to run away and be a cabin boy on a riverboat.",
@@ -9892,7 +9896,7 @@ const OLD_EV_DATA = [
         "I talked {n} out of running off to the river.",
       ],
       [
-        "Dream about it together",
+        L("LIFE_AND_DREAM_ABOUT_IT_TOGETHER"),
         {
           Happiness: 5,
           friend: 1,
@@ -9904,53 +9908,53 @@ const OLD_EV_DATA = [
   [
     11,
     15,
-    "Cattle Drive",
+    L("LIFE_AND_CATTLE_DRIVE"),
     "1f402",
-    "Your Uncle",
-    "Your uncle is driving cattle to the railhead and needs a hand to ride drag.",
+    L("LIFE_AND_YOUR_UNCLE"),
+    L("LIFE_AND_YOUR_UNCLE_IS_DRIVING_CATTLE"),
     [
       [
-        "Ride drag",
+        L("LIFE_AND_RIDE_DRAG"),
         {
           Health: 2,
           Respect: 4,
           money: 20,
         },
-        "I rode drag on the cattle drive and ate dust for a week.",
+        L("LIFE_AND_I_RODE_DRAG_ON_THE"),
       ],
-      ["Stay home", {}, "I stayed home from the cattle drive."],
+      [L("KID_EVENTS_STAY_HOME"), {}, L("LIFE_AND_I_STAYED_HOME_FROM_THE")],
     ],
   ],
   [
     11,
     15,
-    "Typhoid",
+    FL_I18N.L("LIFE_AND_TYPHOID"),
     "1f912",
-    "The Doctor",
-    "You have a fever that will not break, and the doctor fears it is typhoid.",
+    L("LIFE_AND_THE_DOCTOR"),
+    L("LIFE_AND_YOU_HAVE_A_FEVER_THAT"),
     [
       [
-        "Rest and pray",
+        L("LIFE_AND_REST_AND_PRAY"),
         {
           Health: -8,
           Happiness: -4,
         },
-        "I lay abed for weeks with typhoid fever.",
+        L("LIFE_AND_I_LAY_ABED_FOR_WEEKS"),
       ],
       [
-        "Drink only boiled water",
+        L("LIFE_AND_DRINK_ONLY_BOILED_WATER"),
         {
           Health: -4,
           Smarts: 1,
         },
-        "I drank only boiled water and pulled through the typhoid.",
+        L("LIFE_AND_I_DRANK_ONLY_BOILED_WATER"),
       ],
     ],
   ],
   [
     11,
     15,
-    "Box Social",
+    L("LIFE_AND_BOX_SOCIAL"),
     "1f9fa",
     "peer",
     "At the box social, the boys bid on the girls' supper boxes, and {n} is eyeing yours.",
@@ -9964,7 +9968,7 @@ const OLD_EV_DATA = [
         "I shared my supper box with {n} after {he} won the bid.",
       ],
       [
-        "Pretend not to notice",
+        L("WALMART_ROLE_PRETEND_NOT_TO_NOTICE"),
         {
           Happiness: 2,
         },
@@ -9975,92 +9979,92 @@ const OLD_EV_DATA = [
   [
     11,
     15,
-    "Haying Season",
+    L("LIFE_AND_HAYING_SEASON"),
     "1f33e",
-    "Your Father",
-    "The hay is cut and a thunderstorm is coming, and every hand must get it into the barn.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_THE_HAY_IS_CUT_AND"),
     [
       [
-        "Pitch hay till dark",
+        L("LIFE_AND_PITCH_HAY_TILL_DARK"),
         {
           Health: 3,
           Respect: 4,
         },
-        "I pitched hay until the last load was in the barn.",
+        L("LIFE_AND_I_PITCHED_HAY_UNTIL_THE"),
       ],
       [
-        "Ride the hay wagon",
+        L("LIFE_AND_RIDE_THE_HAY_WAGON"),
         {
           Happiness: 5,
         },
-        "I rode on top of the hay wagon to the barn.",
+        L("LIFE_AND_I_RODE_ON_TOP_OF"),
       ],
     ],
   ],
   [
     12,
     15,
-    "Confirmation",
+    FL_I18N.L("LIFE_AND_CONFIRMATION"),
     "26ea",
-    "The Preacher",
-    "The preacher says you are old enough to be confirmed into the church.",
+    L("LIFE_AND_THE_PREACHER"),
+    L("LIFE_AND_THE_PREACHER_SAYS_YOU_ARE"),
     [
       [
-        "Study the catechism",
+        L("LIFE_AND_STUDY_THE_CATECHISM"),
         {
           Smarts: 2,
           Respect: 4,
         },
-        "I studied the catechism and was confirmed in the church.",
+        L("LIFE_AND_I_STUDIED_THE_CATECHISM_AND"),
       ],
       [
-        "Ask hard questions",
+        L("LIFE_AND_ASK_HARD_QUESTIONS"),
         {
           Smarts: 3,
           Respect: -2,
         },
-        "I asked the preacher questions he could not answer.",
+        L("LIFE_AND_I_ASKED_THE_PREACHER_QUESTIONS"),
       ],
     ],
   ],
   [
     12,
     15,
-    "Mending Fences",
+    L("LIFE_AND_MENDING_FENCES"),
     "1f6a7",
-    "Your Father",
-    "The cows broke through the split-rail fence, and Father says you must mend it.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_THE_COWS_BROKE_THROUGH_THE"),
     [
       [
-        "Mend it right",
+        L("LIFE_AND_MEND_IT_RIGHT"),
         {
           Health: 2,
           Respect: 3,
         },
-        "I mended the fence and not a cow got out all summer.",
+        L("LIFE_AND_I_MENDED_THE_FENCE_AND"),
       ],
       [
-        "Patch it quickly",
+        L("LIFE_AND_PATCH_IT_QUICKLY"),
         {},
-        "I patched the fence quickly.",
+        L("LIFE_AND_I_PATCHED_THE_FENCE_QUICKLY"),
         0.5,
         {
           Respect: -3,
         },
-        "The cows got out again and ate the neighbor's corn.",
+        L("LIFE_AND_THE_COWS_GOT_OUT_AGAIN"),
       ],
     ],
   ],
   [
     12,
     15,
-    "Stealing a Smoke",
+    L("LIFE_AND_STEALING_A_SMOKE"),
     "1f6ac",
     "peer",
     "{n} rolled a cigarette from corn silk and dried leaves behind the barn.",
     [
       [
-        "Try a puff",
+        L("LIFE_AND_TRY_A_PUFF"),
         {
           Health: -2,
           Respect: 1,
@@ -10079,157 +10083,157 @@ const OLD_EV_DATA = [
   [
     12,
     16,
-    "Singing School",
+    L("LIFE_AND_SINGING_SCHOOL"),
     "1f3b6",
-    "The Singing Master",
-    "A singing master has come to teach shape-note singing at the schoolhouse in the evenings.",
+    L("LIFE_AND_THE_SINGING_MASTER"),
+    L("LIFE_AND_A_SINGING_MASTER_HAS_COME"),
     [
       [
-        "Sing the alto part",
+        L("LIFE_AND_SING_THE_ALTO_PART"),
         {
           Happiness: 6,
           Smarts: 2,
         },
-        "I learned the alto part at singing school.",
+        L("LIFE_AND_I_LEARNED_THE_ALTO_PART"),
       ],
       [
-        "Sit by your sweetheart",
+        L("LIFE_AND_SIT_BY_YOUR_SWEETHEART"),
         {
           Happiness: 7,
         },
-        "I sat by my sweetheart at singing school.",
+        L("LIFE_AND_I_SAT_BY_MY_SWEETHEART"),
       ],
     ],
   ],
   [
     12,
     16,
-    "Kerosene Lamp Fire",
+    L("LIFE_AND_KEROSENE_LAMP_FIRE"),
     "1f525",
-    "The Kitchen",
-    "You knocked over a kerosene lamp and flames are licking up the curtain.",
+    L("LIFE_AND_THE_KITCHEN"),
+    L("LIFE_AND_YOU_KNOCKED_OVER_A_KEROSENE"),
     [
       [
-        "Smother it with a rug",
+        L("LIFE_AND_SMOTHER_IT_WITH_A_RUG"),
         {
           Respect: 4,
         },
-        "I smothered the lamp fire with a rag rug.",
+        L("LIFE_AND_I_SMOTHERED_THE_LAMP_FIRE"),
       ],
       [
-        "Run for water",
+        L("LIFE_AND_RUN_FOR_WATER"),
         {},
-        "I ran for water and the curtain burned up.",
+        L("LIFE_AND_I_RAN_FOR_WATER_AND"),
         0.5,
         {
           Health: -6,
         },
-        "I ran back with water and burned my hands on the curtain.",
+        L("LIFE_AND_I_RAN_BACK_WITH_WATER"),
       ],
     ],
   ],
   [
     12,
     16,
-    "Shooting Match",
+    L("LIFE_AND_SHOOTING_MATCH"),
     "1f52b",
-    "The Town",
-    "The town is holding a turkey shoot, and the best shot takes home a gobbler.",
+    L("LIFE_AND_THE_TOWN"),
+    L("LIFE_AND_THE_TOWN_IS_HOLDING_A"),
     [
       [
-        "Enter the match",
+        L("LIFE_AND_ENTER_THE_MATCH"),
         {
           Happiness: 6,
           Respect: 3,
         },
-        "I won a turkey at the town shooting match.",
+        L("LIFE_AND_I_WON_A_TURKEY_AT"),
         0.3,
         {
           Happiness: -2,
         },
-        "I missed the mark at the turkey shoot.",
+        L("LIFE_AND_I_MISSED_THE_MARK_AT"),
       ],
-      ["Watch", {}, "I watched the grown men shoot for turkeys."],
+      [FL_I18N.L("SCHOOL_EVENTS_WATCH"), {}, L("LIFE_AND_I_WATCHED_THE_GROWN_MEN")],
     ],
   ],
   [
     12,
     16,
-    "Hired Girl",
+    L("LIFE_AND_HIRED_GIRL"),
     "1f9f9",
-    "A Neighbor",
-    "A wealthy neighbor needs a hired hand for the summer to cook, clean and tend the children.",
+    L("LIFE_AND_A_NEIGHBOR"),
+    L("LIFE_AND_A_WEALTHY_NEIGHBOR_NEEDS_A"),
     [
       [
-        "Take the work",
+        L("LIFE_AND_TAKE_THE_WORK"),
         {
           money: 40,
           Health: -2,
         },
-        "I worked as a hired hand for the summer.",
+        L("LIFE_AND_I_WORKED_AS_A_HIRED"),
       ],
-      ["Stay home", {}, "I stayed home and helped my own family."],
+      [L("KID_EVENTS_STAY_HOME"), {}, L("LIFE_AND_I_STAYED_HOME_AND_HELPED")],
     ],
   ],
   [
     12,
     16,
-    "Mail-Order Catalog",
+    L("LIFE_AND_MAIL_ORDER_CATALOG"),
     "1f4d2",
-    "The Post Office",
-    "The new mail-order catalog arrived, full of pictures of bicycles, dresses and pocketknives.",
+    L("LIFE_AND_THE_POST_OFFICE"),
+    L("LIFE_AND_THE_NEW_MAIL_ORDER_CATALOG"),
     [
       [
-        "Wish over every page",
+        L("LIFE_AND_WISH_OVER_EVERY_PAGE"),
         {
           Happiness: 5,
         },
-        "I spent the evening wishing over the mail-order catalog.",
+        L("LIFE_AND_I_SPENT_THE_EVENING_WISHING"),
       ],
       [
-        "Save up for a pocketknife",
+        L("LIFE_AND_SAVE_UP_FOR_A_POCKETKNIFE"),
         {
           money: -10,
           Happiness: 6,
         },
-        "I saved my coins and ordered a pocketknife from the catalog.",
+        L("LIFE_AND_I_SAVED_MY_COINS_AND"),
       ],
     ],
   ],
   [
     12,
     16,
-    "Graduation Recital",
+    L("LIFE_AND_GRADUATION_RECITAL"),
     "1f393",
-    "The Schoolmaster",
-    "You finished the eighth reader, and the schoolmaster wants you to give the closing speech.",
+    L("LIFE_AND_THE_SCHOOLMASTER"),
+    L("LIFE_AND_YOU_FINISHED_THE_EIGHTH_READER"),
     [
       [
-        "Give the speech",
+        L("LIFE_AND_GIVE_THE_SPEECH"),
         {
           Smarts: 3,
           Respect: 5,
         },
-        "I gave the closing speech at the end of term.",
+        L("LIFE_AND_I_GAVE_THE_CLOSING_SPEECH"),
         0.6,
         {
           Happiness: -4,
         },
-        "I froze halfway through my speech.",
+        L("LIFE_AND_I_FROZE_HALFWAY_THROUGH_MY"),
       ],
-      ["Let someone else", {}, "I let another pupil give the speech."],
+      [L("LIFE_AND_LET_SOMEONE_ELSE"), {}, L("LIFE_AND_I_LET_ANOTHER_PUPIL_GIVE")],
     ],
   ],
   [
     13,
     16,
-    "Courting Candle",
+    L("LIFE_AND_COURTING_CANDLE"),
     "1f56f-fe0f",
     "peer",
     "{n} has come calling, and your father lit a short candle; the visit lasts only as long as it burns.",
     [
       [
-        "Talk fast",
+        L("LIFE_AND_TALK_FAST"),
         {
           Happiness: 7,
           friend: 1,
@@ -10237,7 +10241,7 @@ const OLD_EV_DATA = [
         "I talked with {n} as fast as I could before the candle died.",
       ],
       [
-        "Sit in shy silence",
+        L("LIFE_AND_SIT_IN_SHY_SILENCE"),
         {
           Happiness: 3,
         },
@@ -10248,115 +10252,115 @@ const OLD_EV_DATA = [
   [
     13,
     16,
-    "Barn Raising Lunch",
+    L("LIFE_AND_BARN_RAISING_LUNCH"),
     "1f35e",
-    "Your Mother",
-    "The neighbors are raising a barn, and the women need help feeding forty men.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_THE_NEIGHBORS_ARE_RAISING_A"),
     [
       [
-        "Carry the dinner pails",
+        L("LIFE_AND_CARRY_THE_DINNER_PAILS"),
         {
           Respect: 4,
           Health: 1,
         },
-        "I carried dinner pails to the men at the barn raising.",
+        L("LIFE_AND_I_CARRIED_DINNER_PAILS_TO"),
       ],
       [
-        "Climb the frame",
+        L("LIFE_AND_CLIMB_THE_FRAME"),
         {
           Happiness: 6,
         },
-        "I climbed the barn frame until someone yelled at me.",
+        L("LIFE_AND_I_CLIMBED_THE_BARN_FRAME"),
         0.7,
         {
           Health: -7,
         },
-        "I fell from the barn frame and hurt my arm.",
+        L("LIFE_AND_I_FELL_FROM_THE_BARN"),
       ],
     ],
   ],
   [
     13,
     16,
-    "Dance Lessons",
+    L("LIFE_AND_DANCE_LESSONS"),
     "1f483",
-    "The Dancing Master",
-    "A traveling dancing master is giving lessons in the waltz and the quadrille.",
+    L("LIFE_AND_THE_DANCING_MASTER"),
+    L("LIFE_AND_A_TRAVELING_DANCING_MASTER_IS"),
     [
       [
-        "Take lessons",
+        L("LIFE_AND_TAKE_LESSONS"),
         {
           Happiness: 6,
           Looks: 1,
           money: -5,
         },
-        "I learned the waltz from the dancing master.",
+        L("LIFE_AND_I_LEARNED_THE_WALTZ_FROM"),
       ],
       [
-        "Mock the dancers",
+        L("LIFE_AND_MOCK_THE_DANCERS"),
         {
           Happiness: 3,
           Respect: -2,
         },
-        "I stood in the corner and mocked the dancers.",
+        L("LIFE_AND_I_STOOD_IN_THE_CORNER"),
       ],
     ],
   ],
   [
     13,
     16,
-    "Normal School",
+    L("LIFE_AND_NORMAL_SCHOOL"),
     "1f4da",
-    "The Schoolmaster",
-    "The schoolmaster thinks you could go to the normal school in the city and become a teacher.",
+    L("LIFE_AND_THE_SCHOOLMASTER"),
+    L("LIFE_AND_THE_SCHOOLMASTER_THINKS_YOU_COULD"),
     [
       [
-        "Study hard for it",
+        L("LIFE_AND_STUDY_HARD_FOR_IT"),
         {
           Smarts: 5,
           Happiness: 2,
         },
-        "I studied every night hoping for the normal school.",
+        L("LIFE_AND_I_STUDIED_EVERY_NIGHT_HOPING"),
       ],
       [
-        "Say the farm needs you",
+        L("LIFE_AND_SAY_THE_FARM_NEEDS_YOU"),
         {
           Respect: 2,
         },
-        "I told the schoolmaster the farm needed me.",
+        L("LIFE_AND_I_TOLD_THE_SCHOOLMASTER_THE"),
       ],
     ],
   ],
   [
     13,
     17,
-    "Canning Season",
+    L("LIFE_AND_CANNING_SEASON"),
     "1f9fa",
-    "Your Mother",
-    "The kitchen is steaming with jars of peaches, tomatoes and green beans for winter.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_THE_KITCHEN_IS_STEAMING_WITH"),
     [
       [
-        "Put up every jar",
+        L("LIFE_AND_PUT_UP_EVERY_JAR"),
         {
           Respect: 3,
           Health: 1,
         },
-        "I put up a hundred jars of preserves with Mother.",
+        L("LIFE_AND_I_PUT_UP_A_HUNDRED"),
       ],
       [
-        "Sneak a jar of peaches",
+        L("LIFE_AND_SNEAK_A_JAR_OF_PEACHES"),
         {
           Happiness: 6,
           Respect: -1,
         },
-        "I ate a whole jar of peaches behind the woodshed.",
+        L("LIFE_AND_I_ATE_A_WHOLE_JAR"),
       ],
     ],
   ],
   [
     13,
     17,
-    "Horse Race",
+    L("LIFE_AND_HORSE_RACE"),
     "1f3c7",
     "peer",
     "{n} challenges you to race horses down the county road to the mill.",
@@ -10375,38 +10379,38 @@ const OLD_EV_DATA = [
         },
         "{n} beat me to the mill, but it was a grand race.",
       ],
-      ["Ride at a walk", {}, "I told {n} my horse was too old to race."],
+      [L("LIFE_AND_RIDE_AT_A_WALK"), {}, "I told {n} my horse was too old to race."],
     ],
   ],
   [
     13,
     17,
-    "Lost Calf",
+    L("LIFE_AND_LOST_CALF"),
     "1f404",
-    "Your Father",
-    "A calf wandered off in the night, and Father sends you to find it before the wolves do.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_A_CALF_WANDERED_OFF_IN"),
     [
       [
-        "Search the creek bottom",
+        L("LIFE_AND_SEARCH_THE_CREEK_BOTTOM"),
         {
           Respect: 4,
           Health: -1,
         },
-        "I found the lost calf in the creek bottom and led it home.",
+        L("LIFE_AND_I_FOUND_THE_LOST_CALF"),
       ],
       [
-        "Search till dark and give up",
+        L("LIFE_AND_SEARCH_TILL_DARK_AND_GIVE"),
         {
           Happiness: -3,
         },
-        "I searched until dark but never found the calf.",
+        L("LIFE_AND_I_SEARCHED_UNTIL_DARK_BUT"),
       ],
     ],
   ],
   [
     14,
     17,
-    "Factory Town",
+    L("LIFE_AND_FACTORY_TOWN"),
     "1f3ed",
     "peer",
     "{n} says there is good money working at the shoe factory in town.",
@@ -10420,19 +10424,19 @@ const OLD_EV_DATA = [
         },
         "I went with {n} to work at the shoe factory.",
       ],
-      ["Stay on the farm", {}, "I stayed on the farm."],
+      [L("LIFE_AND_STAY_ON_THE_FARM"), {}, L("LIFE_AND_I_STAYED_ON_THE_FARM")],
     ],
   ],
   [
     14,
     17,
-    "Sparking on the Porch",
+    L("LIFE_AND_SPARKING_ON_THE_PORCH"),
     "1f319",
     "peer",
     "{n} is sitting with you on the porch swing while your parents pretend not to watch from the parlor window.",
     [
       [
-        "Hold hands",
+        L("LIFE_AND_HOLD_HANDS"),
         {
           Happiness: 8,
           friend: 1,
@@ -10440,7 +10444,7 @@ const OLD_EV_DATA = [
         "I held hands with {n} on the porch swing.",
       ],
       [
-        "Talk about the weather",
+        L("LIFE_AND_TALK_ABOUT_THE_WEATHER"),
         {
           Happiness: 3,
         },
@@ -10451,182 +10455,182 @@ const OLD_EV_DATA = [
   [
     14,
     17,
-    "Medical Book",
+    L("LIFE_AND_MEDICAL_BOOK"),
     "1f4d6",
-    "The Doctor",
-    "The town doctor lets you read his anatomy books and ride along on house calls.",
+    L("LIFE_AND_THE_DOCTOR"),
+    L("LIFE_AND_THE_TOWN_DOCTOR_LETS_YOU"),
     [
       [
-        "Ride along",
+        L("LIFE_AND_RIDE_ALONG"),
         {
           Smarts: 5,
           Respect: 2,
         },
-        "I rode along with the doctor on his rounds.",
+        L("LIFE_AND_I_RODE_ALONG_WITH_THE"),
       ],
       [
-        "Faint at a bloodletting",
+        L("LIFE_AND_FAINT_AT_A_BLOODLETTING"),
         {
           Smarts: 2,
           Happiness: -3,
         },
-        "I fainted dead away watching the doctor bleed a patient.",
+        L("LIFE_AND_I_FAINTED_DEAD_AWAY_WATCHING"),
       ],
     ],
   ],
   [
     14,
     17,
-    "County Spelling Match",
+    L("LIFE_AND_COUNTY_SPELLING_MATCH"),
     "1f41d",
-    "The County Superintendent",
-    "You have been chosen to represent your schoolhouse at the county spelling match.",
+    L("LIFE_AND_THE_COUNTY_SUPERINTENDENT"),
+    L("LIFE_AND_YOU_HAVE_BEEN_CHOSEN_TO"),
     [
       [
-        "Go and compete",
+        L("LIFE_AND_GO_AND_COMPETE"),
         {
           Smarts: 4,
           Respect: 4,
         },
-        "I won the county spelling match.",
+        L("LIFE_AND_I_WON_THE_COUNTY_SPELLING"),
         0.4,
         {
           Respect: 2,
         },
-        "I placed second at the county spelling match.",
+        L("LIFE_AND_I_PLACED_SECOND_AT_THE"),
       ],
       [
-        "Get nervous and stay home",
+        L("LIFE_AND_GET_NERVOUS_AND_STAY_HOME"),
         {
           Happiness: -3,
         },
-        "I got cold feet and stayed home from the spelling match.",
+        L("LIFE_AND_I_GOT_COLD_FEET_AND"),
       ],
     ],
   ],
   [
     14,
     17,
-    "Logging Camp",
+    L("MINING_AND_LOGGING_CAMP"),
     "1fab5",
-    "Your Uncle",
-    "Your uncle says the logging camp up north pays good wages for strong young hands.",
+    L("LIFE_AND_YOUR_UNCLE"),
+    L("LIFE_AND_YOUR_UNCLE_SAYS_THE_LOGGING"),
     [
       [
-        "Go to the camp",
+        L("LIFE_AND_GO_TO_THE_CAMP"),
         {
           money: 80,
           Health: -4,
           Respect: 3,
         },
-        "I spent the winter at the logging camp.",
+        L("LIFE_AND_I_SPENT_THE_WINTER_AT"),
       ],
-      ["Stay home", {}, "I passed on the logging camp."],
+      [L("KID_EVENTS_STAY_HOME"), {}, L("LIFE_AND_I_PASSED_ON_THE_LOGGING")],
     ],
   ],
   [
     14,
     17,
-    "Bustle and Corset",
+    L("LIFE_AND_BUSTLE_AND_CORSET"),
     "1f457",
-    "Your Mother",
-    "Mother says you are old enough for your first proper grown-up outfit.",
+    L("LIFE_AND_YOUR_MOTHER"),
+    L("LIFE_AND_MOTHER_SAYS_YOU_ARE_OLD_2"),
     [
       [
-        "Dress up proudly",
+        L("LIFE_AND_DRESS_UP_PROUDLY"),
         {
           Looks: 3,
           Happiness: 4,
         },
-        "I wore my first grown-up outfit to church.",
+        L("LIFE_AND_I_WORE_MY_FIRST_GROWN"),
       ],
       [
-        "Complain it pinches",
+        L("LIFE_AND_COMPLAIN_IT_PINCHES"),
         {
           Happiness: -2,
         },
-        "I complained my new clothes pinched something awful.",
+        L("LIFE_AND_I_COMPLAINED_MY_NEW_CLOTHES"),
       ],
     ],
   ],
   [
     15,
     17,
-    "Signing On",
+    L("LIFE_AND_SIGNING_ON"),
     "2693",
-    "A Ship's Mate",
-    "A ship's mate in the harbor town is looking for young sailors bound for China.",
+    L("LIFE_AND_A_SHIP_S_MATE"),
+    L("LIFE_AND_A_SHIP_S_MATE_IN"),
     [
       [
-        "Sign the articles",
+        L("LIFE_AND_SIGN_THE_ARTICLES"),
         {
           Happiness: 6,
           Health: -3,
           money: 50,
         },
-        "I signed on as a ship's boy bound for China.",
+        L("LIFE_AND_I_SIGNED_ON_AS_A"),
         0.5,
         {
           Happiness: -4,
         },
-        "Father hauled me off the dock before the ship sailed.",
+        L("LIFE_AND_FATHER_HAULED_ME_OFF_THE"),
       ],
-      ["Walk away", {}, "I walked away from the harbor."],
+      [L("MILEV_GREENBERETS_WALK_AWAY"), {}, L("LIFE_AND_I_WALKED_AWAY_FROM_THE")],
     ],
   ],
   [
     15,
     17,
-    "Family Bible",
+    L("LIFE_AND_FAMILY_BIBLE"),
     "1f4d6",
-    "Your Grandmother",
-    "Grandmother opens the family Bible and shows you the names of every ancestor written inside.",
+    L("LIFE_AND_YOUR_GRANDMOTHER"),
+    L("LIFE_AND_GRANDMOTHER_OPENS_THE_FAMILY_BIBLE"),
     [
       [
-        "Read the names",
+        L("LIFE_AND_READ_THE_NAMES"),
         {
           Smarts: 2,
           Happiness: 4,
         },
-        "I read every name in the family Bible with Grandmother.",
+        L("LIFE_AND_I_READ_EVERY_NAME_IN"),
       ],
       [
-        "Add your own name",
+        L("LIFE_AND_ADD_YOUR_OWN_NAME"),
         {
           Respect: 3,
         },
-        "Grandmother let me write my name in the family Bible.",
+        L("LIFE_AND_GRANDMOTHER_LET_ME_WRITE_MY"),
       ],
     ],
   ],
   [
     15,
     17,
-    "Coming of Age",
+    L("LIFE_AND_COMING_OF_AGE"),
     "1f382",
-    "Your Father",
-    "Father takes you aside and says you are nearly grown, and asks what you mean to do with your life.",
+    L("LIFE_AND_YOUR_FATHER"),
+    L("LIFE_AND_FATHER_TAKES_YOU_ASIDE_AND"),
     [
       [
-        "Speak of a trade",
+        L("LIFE_AND_SPEAK_OF_A_TRADE"),
         {
           Respect: 4,
         },
-        "I told Father I meant to learn a trade.",
+        L("LIFE_AND_I_TOLD_FATHER_I_MEANT"),
       ],
       [
-        "Speak of going West",
+        L("LIFE_AND_SPEAK_OF_GOING_WEST"),
         {
           Happiness: 4,
         },
-        "I told Father I dreamed of going West.",
+        L("LIFE_AND_I_TOLD_FATHER_I_DREAMED"),
       ],
       [
-        "Say you don't know",
+        L("LIFE_AND_SAY_YOU_DON_T_KNOW"),
         {
           Happiness: -1,
         },
-        "I told Father I didn't know yet.",
+        L("LIFE_AND_I_TOLD_FATHER_I_DIDN"),
       ],
     ],
   ],
@@ -10636,323 +10640,323 @@ const OLD_EV_DATA = [
 // =================================================================================================
 const OLD_HANG = [
   [
-    "Barn Dance",
+    L("LIFE_AND_BARN_DANCE"),
     "freelife/apple/1f3bb.png",
     [12, 90],
-    "wants to go to the barn dance with you on Saturday night",
-    "went to the barn dance",
-    "Grab your boots",
-    "Not this time",
-    ["Barn Dance", "Fiddle Night"],
+    L("LIFE_AND_WANTS_TO_GO_TO_THE_3"),
+    L("LIFE_AND_WENT_TO_THE_BARN_DANCE"),
+    L("LIFE_AND_GRAB_YOUR_BOOTS"),
+    L("LIFE_AND_NOT_THIS_TIME"),
+    [L("LIFE_AND_BARN_DANCE"), L("LIFE_AND_FIDDLE_NIGHT")],
     [
-      "The fiddler played until his strings snapped.",
+      L("LIFE_AND_THE_FIDDLER_PLAYED_UNTIL_HIS"),
       "{He} swung you so hard in the reel you nearly flew into the hay.",
-      "You both stamped your feet until the lanterns shook.",
+      L("LIFE_AND_YOU_BOTH_STAMPED_YOUR_FEET"),
     ],
     2,
   ],
   [
-    "Church Social",
+    L("LIFE_AND_CHURCH_SOCIAL"),
     "freelife/apple/26ea.png",
     [5, 100],
-    "wants you to come to the church social",
-    "went to the church social",
-    "Bring a pie",
-    "Stay home",
-    ["Church Social", "Pie Supper"],
+    L("LIFE_AND_WANTS_YOU_TO_COME_TO"),
+    L("LIFE_AND_WENT_TO_THE_CHURCH_SOCIAL"),
+    L("LIFE_AND_BRING_A_PIE"),
+    L("KID_EVENTS_STAY_HOME"),
+    [L("LIFE_AND_CHURCH_SOCIAL"), L("LIFE_AND_PIE_SUPPER")],
     [
       "{He} ate three slices of the minister's wife's pie.",
-      "You both sang hymns until the candles burned low.",
+      L("LIFE_AND_YOU_BOTH_SANG_HYMNS_UNTIL"),
       "{He} won the cake walk and shared the prize with you.",
     ],
   ],
   [
-    "County Fair",
+    L("LIFE_AND_COUNTY_FAIR"),
     "freelife/apple/1f404.png",
     [5, 100],
     "wants to go to the county fair to see {x}",
     "went to the county fair and saw {x}",
-    "Let's go",
-    "Maybe next year",
-    ["County Fair", "Blue Ribbon Day"],
+    L("CRIME_AND_LET_S_GO"),
+    L("SPEND_EVENTS_MAYBE_NEXT_YEAR"),
+    [L("LIFE_AND_COUNTY_FAIR"), L("LIFE_AND_BLUE_RIBBON_DAY")],
     [
       "{He} bought you a paper cone of roasted peanuts.",
-      "You both guessed the weight of the prize hog.",
+      L("LIFE_AND_YOU_BOTH_GUESSED_THE_WEIGHT"),
       "{He} tried to win a ribbon for {his} pickled beets.",
     ],
     0,
     [
-      "the prize hogs",
-      "the plowing contest",
-      "the pie judging",
-      "the biggest pumpkin in the county",
-      "the horse pulling contest",
+      L("LIFE_AND_THE_PRIZE_HOGS"),
+      L("LIFE_AND_THE_PLOWING_CONTEST"),
+      L("LIFE_AND_THE_PIE_JUDGING"),
+      L("LIFE_AND_THE_BIGGEST_PUMPKIN_IN_THE"),
+      L("LIFE_AND_THE_HORSE_PULLING_CONTEST"),
     ],
   ],
   [
-    "Traveling Circus",
+    L("MINING_AND_TRAVELING_CIRCUS"),
     "freelife/apple/1f3aa.png",
     [5, 100],
-    "wants to go to the traveling circus with you",
-    "went to the traveling circus",
-    "Buy a ticket",
-    "Pass",
-    ["Circus Day", "Under the Big Top"],
+    L("LIFE_AND_WANTS_TO_GO_TO_THE_4"),
+    L("LIFE_AND_WENT_TO_THE_TRAVELING_CIRCUS"),
+    L("LIFE_AND_BUY_A_TICKET"),
+    FL_I18N.L("MILEV_GREENBERETS_PASS"),
+    [L("LIFE_AND_CIRCUS_DAY"), L("LIFE_AND_UNDER_THE_BIG_TOP")],
     [
       "{He} could not stop staring at the elephant.",
-      "The tightrope walker made you both hold your breath.",
+      L("LIFE_AND_THE_TIGHTROPE_WALKER_MADE_YOU"),
       "{He} bought you a bag of roasted peanuts.",
     ],
   ],
   [
-    "Medicine Show",
+    L("LIFE_AND_MEDICINE_SHOW"),
     "freelife/apple/2697-fe0f.png",
     [8, 100],
-    "wants to watch the medicine show set up on the town green",
-    "watched the medicine show on the town green",
-    "Have a look",
-    "Sounds like a swindle",
-    ["Medicine Show", "Miracle Tonic"],
+    L("LIFE_AND_WANTS_TO_WATCH_THE_MEDICINE"),
+    L("LIFE_AND_WATCHED_THE_MEDICINE_SHOW_ON"),
+    L("LIFE_AND_HAVE_A_LOOK"),
+    L("LIFE_AND_SOUNDS_LIKE_A_SWINDLE"),
+    [L("LIFE_AND_MEDICINE_SHOW"), L("LIFE_AND_MIRACLE_TONIC")],
     [
-      "The doctor swore his tonic could cure baldness and heartbreak alike.",
+      L("LIFE_AND_THE_DOCTOR_SWORE_HIS_TONIC"),
       "{He} nearly bought a bottle before you stopped {him}.",
-      "A banjo player and a fire eater warmed up the crowd.",
+      L("LIFE_AND_A_BANJO_PLAYER_AND_A"),
     ],
   ],
   [
-    "Ice Skating",
+    L("LIFE_AND_ICE_SKATING"),
     "freelife/apple/2744-fe0f.png",
     [6, 70],
-    "wants to go ice skating on the frozen pond",
-    "went ice skating on the frozen pond",
-    "Lace up",
-    "Too cold",
-    ["Skating on the Pond", "Frozen Pond"],
+    L("LIFE_AND_WANTS_TO_GO_ICE_SKATING"),
+    L("LIFE_AND_WENT_ICE_SKATING_ON_THE"),
+    L("LIFE_AND_LACE_UP"),
+    L("LIFE_AND_TOO_COLD"),
+    [L("LIFE_AND_SKATING_ON_THE_POND"), L("LIFE_AND_FROZEN_POND")],
     [
       "{He} fell flat on {his} back and laughed until {he} cried.",
-      "You skated arm in arm as the sun went down.",
-      "Someone built a bonfire on the bank to warm your hands.",
+      L("LIFE_AND_YOU_SKATED_ARM_IN_ARM"),
+      L("LIFE_AND_SOMEONE_BUILT_A_BONFIRE_ON"),
     ],
     2,
   ],
   [
-    "Sleigh Ride",
+    L("LIFE_AND_SLEIGH_RIDE"),
     "freelife/apple/1f6f7.png",
     [5, 100],
-    "wants to take you on a sleigh ride through the snow",
-    "went on a sleigh ride through the snow",
-    "Bundle up",
-    "Stay by the fire",
-    ["Sleigh Ride", "Jingle Bells"],
+    L("LIFE_AND_WANTS_TO_TAKE_YOU_ON"),
+    L("LIFE_AND_WENT_ON_A_SLEIGH_RIDE"),
+    L("LIFE_AND_BUNDLE_UP"),
+    L("LIFE_AND_STAY_BY_THE_FIRE"),
+    [L("LIFE_AND_SLEIGH_RIDE"), L("LIFE_AND_JINGLE_BELLS")],
     [
-      "The sleigh bells jingled all the way across the valley.",
+      L("LIFE_AND_THE_SLEIGH_BELLS_JINGLED_ALL"),
       "{He} tucked a buffalo robe over your knees.",
-      "You both sang carols as the horses trotted along.",
+      L("LIFE_AND_YOU_BOTH_SANG_CAROLS_AS"),
     ],
   ],
   [
-    "Picnic",
+    FL_I18N.L("LIFE_AND_PICNIC"),
     "freelife/apple/1f9fa.png",
     [5, 100],
-    "wants to have a picnic by the river",
-    "had a picnic by the river",
-    "Pack a basket",
-    "Not today",
-    ["River Picnic", "Lazy Afternoon"],
+    L("LIFE_AND_WANTS_TO_HAVE_A_PICNIC"),
+    L("LIFE_AND_HAD_A_PICNIC_BY_THE"),
+    L("LIFE_AND_PACK_A_BASKET"),
+    L("LIFE_AND_NOT_TODAY"),
+    [L("LIFE_AND_RIVER_PICNIC"), L("LIFE_AND_LAZY_AFTERNOON")],
     [
       "{He} brought cold chicken and a jar of lemonade.",
-      "You skipped stones until the shadows grew long.",
-      "An ant colony helped itself to your bread.",
+      L("LIFE_AND_YOU_SKIPPED_STONES_UNTIL_THE"),
+      L("LIFE_AND_AN_ANT_COLONY_HELPED_ITSELF"),
     ],
   ],
   [
-    "Fishing",
+    FL_I18N.L("ERA_ACTIVITIES_FISHING"),
     "freelife/apple/1f3a3.png",
     [6, 90],
     "wants to go fishing for {x} at the creek",
     "went fishing for {x} at the creek",
-    "Dig some worms",
-    "No thanks",
-    ["Gone Fishing", "A Fine Catch"],
+    L("LIFE_AND_DIG_SOME_WORMS"),
+    L("KID_EVENTS_NO_THANKS"),
+    [L("LIFE_AND_GONE_FISHING"), L("LIFE_AND_A_FINE_CATCH")],
     [
       "{He} swore the one that got away was as long as {his} arm.",
-      "You caught enough for supper.",
-      "You both dozed off on the bank with your lines in the water.",
+      L("LIFE_AND_YOU_CAUGHT_ENOUGH_FOR_SUPPER"),
+      L("LIFE_AND_YOU_BOTH_DOZED_OFF_ON"),
     ],
     2,
     ["trout", "catfish", "perch", "bass", "sunfish"],
   ],
   [
-    "Hunting",
+    FL_I18N.L("ERA_ACTIVITIES_HUNTING_2"),
     "freelife/apple/1f98c.png",
     [12, 75],
     "wants to go hunting for {x} in the woods",
     "went hunting for {x} in the woods",
-    "Fetch your rifle",
-    "Not today",
-    ["Hunting Trip", "Into the Woods"],
+    L("LIFE_AND_FETCH_YOUR_RIFLE"),
+    L("LIFE_AND_NOT_TODAY"),
+    [L("LIFE_AND_HUNTING_TRIP"), L("LIFE_AND_INTO_THE_WOODS")],
     [
       "{He} tracked the game for miles through the frost.",
-      "You came home with something for the stewpot.",
+      L("LIFE_AND_YOU_CAME_HOME_WITH_SOMETHING"),
       "{He} sneezed at the worst possible moment.",
     ],
     2,
-    ["deer", "wild turkey", "rabbits", "quail", "ducks"],
+    ["deer", L("LIFE_AND_WILD_TURKEY"), "rabbits", "quail", "ducks"],
   ],
   [
-    "Hayride",
+    FL_I18N.L("LIFE_AND_HAYRIDE"),
     "freelife/apple/1f33e.png",
     [8, 80],
-    "wants to go on a hayride after the harvest",
-    "went on a hayride after the harvest",
-    "Climb aboard",
-    "Not this time",
-    ["Harvest Hayride", "Hayride"],
+    L("LIFE_AND_WANTS_TO_GO_ON_A_2"),
+    L("LIFE_AND_WENT_ON_A_HAYRIDE_AFTER"),
+    L("LIFE_AND_CLIMB_ABOARD"),
+    L("LIFE_AND_NOT_THIS_TIME"),
+    [L("LIFE_AND_HARVEST_HAYRIDE"), FL_I18N.L("LIFE_AND_HAYRIDE")],
     [
       "{He} stuffed a handful of hay down the back of your collar.",
-      "You sang songs under the harvest moon.",
-      "The wagon bumped over every rut in the road.",
+      L("LIFE_AND_YOU_SANG_SONGS_UNDER_THE"),
+      L("LIFE_AND_THE_WAGON_BUMPED_OVER_EVERY"),
     ],
   ],
   [
-    "Quilting Bee",
+    L("LIFE_AND_QUILTING_BEE"),
     "freelife/apple/1f9f5.png",
     [12, 100],
-    "wants you to come to the quilting bee at the neighbor's house",
-    "went to the quilting bee",
-    "Thread a needle",
-    "Not my sort of thing",
-    ["Quilting Bee", "Patchwork"],
+    L("LIFE_AND_WANTS_YOU_TO_COME_TO_2"),
+    L("LIFE_AND_WENT_TO_THE_QUILTING_BEE"),
+    L("LIFE_AND_THREAD_A_NEEDLE"),
+    L("LIFE_AND_NOT_MY_SORT_OF_THING"),
+    [L("LIFE_AND_QUILTING_BEE"), FL_I18N.L("LIFE_AND_PATCHWORK")],
     [
       "{He} knew every bit of gossip in the county.",
-      "The finished quilt was a proper work of art.",
-      "You pricked your finger but nobody noticed the stain.",
+      L("LIFE_AND_THE_FINISHED_QUILT_WAS_A"),
+      L("LIFE_AND_YOU_PRICKED_YOUR_FINGER_BUT"),
     ],
   ],
   [
-    "Horseback Ride",
+    L("LIFE_AND_HORSEBACK_RIDE"),
     "freelife/apple/1f40e.png",
     [10, 70],
     "wants to go horseback riding {x}",
     "went horseback riding {x}",
-    "Saddle up",
-    "Not today",
-    ["Horseback Ride", "Gallop"],
+    L("LIFE_AND_SADDLE_UP"),
+    L("LIFE_AND_NOT_TODAY"),
+    [L("LIFE_AND_HORSEBACK_RIDE"), FL_I18N.L("LIFE_AND_GALLOP")],
     [
       "{He} raced you to the old oak and won by a nose.",
-      "Your horse stopped to eat every patch of clover.",
-      "The wind in your face felt wonderful.",
+      L("LIFE_AND_YOUR_HORSE_STOPPED_TO_EAT"),
+      L("LIFE_AND_THE_WIND_IN_YOUR_FACE"),
     ],
     2,
     [
-      "along the river",
-      "through the meadows",
-      "up into the hills",
-      "down the old turnpike",
-      "through the woods",
+      L("LIFE_AND_ALONG_THE_RIVER"),
+      L("LIFE_AND_THROUGH_THE_MEADOWS"),
+      L("LIFE_AND_UP_INTO_THE_HILLS"),
+      L("LIFE_AND_DOWN_THE_OLD_TURNPIKE"),
+      L("LIFE_AND_THROUGH_THE_WOODS"),
     ],
   ],
   [
-    "Cards at the Tavern",
+    L("LIFE_AND_CARDS_AT_THE_TAVERN"),
     "freelife/apple/1f0cf.png",
     [18, 100],
     "wants to play {x} at the tavern",
     "played {x} at the tavern",
-    "Deal me in",
-    "I'll pass",
-    ["Card Night", "Lucky Hand"],
+    L("LIFE_AND_DEAL_ME_IN"),
+    L("22B_NIGHTLIFE_I_LL_PASS"),
+    [L("LIFE_AND_CARD_NIGHT"), L("LIFE_AND_LUCKY_HAND")],
     [
       "{He} bluffed the whole table with nothing in {his} hand.",
-      "You won a few coins from a sour old peddler.",
-      "The tavern keeper threatened to throw you both out for laughing.",
+      L("LIFE_AND_YOU_WON_A_FEW_COINS"),
+      L("LIFE_AND_THE_TAVERN_KEEPER_THREATENED_TO"),
     ],
     0,
     ["poker", "whist", "euchre", "cribbage", "faro"],
   ],
   [
-    "Opera House",
+    L("LIFE_AND_OPERA_HOUSE"),
     "freelife/apple/1f3ad.png",
     [12, 100],
     "wants to see {x} at the opera house",
     "saw {x} at the opera house",
-    "Put on your best",
-    "Not interested",
-    ["Night at the Theater", "Curtain Call"],
+    L("LIFE_AND_PUT_ON_YOUR_BEST"),
+    L("KID_EVENTS_NOT_INTERESTED"),
+    [L("LIFE_AND_NIGHT_AT_THE_THEATER"), L("LIFE_AND_CURTAIN_CALL")],
     [
       "{He} wept openly at the final act.",
-      "The gaslights dimmed and the whole house went quiet.",
+      L("LIFE_AND_THE_GASLIGHTS_DIMMED_AND_THE"),
       "{He} fell asleep and snored through the second act.",
     ],
     0,
-    ["Hamlet", "Macbeth", "Rip Van Winkle", "The Pirates of Penzance", "Romeo and Juliet"],
+    [FL_I18N.L("LIFE_AND_HAMLET"), FL_I18N.L("LIFE_AND_MACBETH"), L("LIFE_AND_RIP_VAN_WINKLE"), L("LIFE_AND_THE_PIRATES_OF_PENZANCE"), L("LIFE_AND_ROMEO_AND_JULIET")],
   ],
   [
-    "Lyceum Lecture",
+    L("LIFE_AND_LYCEUM_LECTURE"),
     "freelife/apple/1f5e3-fe0f.png",
     [14, 100],
     "wants to hear a lecture on {x} at the lyceum hall",
     "heard a lecture on {x} at the lyceum hall",
-    "Sounds fascinating",
-    "Sounds dull",
-    ["Lyceum Lecture", "An Evening of Learning"],
+    L("LIFE_AND_SOUNDS_FASCINATING"),
+    L("LIFE_AND_SOUNDS_DULL"),
+    [L("LIFE_AND_LYCEUM_LECTURE"), L("LIFE_AND_AN_EVENING_OF_LEARNING")],
     [
       "{He} asked the speaker a question nobody understood.",
-      "You both argued about it all the way home.",
-      "The speaker talked for two hours without a sip of water.",
+      L("LIFE_AND_YOU_BOTH_ARGUED_ABOUT_IT"),
+      L("LIFE_AND_THE_SPEAKER_TALKED_FOR_TWO"),
     ],
     0,
     [
-      "the wonders of electricity",
+      L("LIFE_AND_THE_WONDERS_OF_ELECTRICITY"),
       "phrenology",
       "temperance",
-      "travels in the Holy Land",
+      L("LIFE_AND_TRAVELS_IN_THE_HOLY_LAND"),
       "astronomy",
-      "the steam engine",
+      L("LIFE_AND_THE_STEAM_ENGINE"),
     ],
   ],
   [
-    "Baseball",
+    FL_I18N.L("RELATIONSHIPS_AND_BASEBALL"),
     "freelife/apple/26be.png",
     [8, 45],
-    "wants to play baseball in the meadow",
-    "played baseball in the meadow",
-    "Grab a bat",
-    "Not today",
-    ["Ball Game", "Home Run"],
+    L("LIFE_AND_WANTS_TO_PLAY_BASEBALL_IN"),
+    L("LIFE_AND_PLAYED_BASEBALL_IN_THE_MEADOW"),
+    L("LIFE_AND_GRAB_A_BAT"),
+    L("LIFE_AND_NOT_TODAY"),
+    [L("LIFE_AND_BALL_GAME"), L("LIFE_AND_HOME_RUN")],
     [
       "{He} hit the ball clear into the neighbor's cornfield.",
-      "You caught a fly ball barehanded.",
-      "The game ended when a cow wandered onto the field.",
+      L("LIFE_AND_YOU_CAUGHT_A_FLY_BALL"),
+      L("LIFE_AND_THE_GAME_ENDED_WHEN_A"),
     ],
     2,
   ],
   [
-    "Regatta",
+    FL_I18N.L("LIFE_AND_REGATTA"),
     "freelife/apple/1f6f6.png",
     [14, 100],
-    "wants to watch the rowing regatta on the river",
-    "watched the rowing regatta on the river",
-    "Let's go",
-    "Not interested",
-    ["Regatta Day", "On the Riverbank"],
+    L("LIFE_AND_WANTS_TO_WATCH_THE_ROWING"),
+    L("LIFE_AND_WATCHED_THE_ROWING_REGATTA_ON"),
+    L("CRIME_AND_LET_S_GO"),
+    L("KID_EVENTS_NOT_INTERESTED"),
+    [L("LIFE_AND_REGATTA_DAY"), L("LIFE_AND_ON_THE_RIVERBANK")],
     [
       "{He} cheered so loud {he} lost {his} voice.",
-      "A brass band played on the riverbank.",
-      "You both made a friendly wager on the losing boat.",
+      L("LIFE_AND_A_BRASS_BAND_PLAYED_ON"),
+      L("LIFE_AND_YOU_BOTH_MADE_A_FRIENDLY"),
     ],
   ],
 ];
 const OLD_KEEP_SRC = new Set(["fam", "parent", "friend", "family", "adult"]);
 const OLD_KEEP_KIND = new Set([
-  "Love",
-  "Romance",
-  "Family",
-  "Mother",
-  "Sibling",
-  "Parents",
-  "Child",
-  "Family Tree",
-  "Emergency",
+  FL_I18N.L("RELATIONSHIPS_AND_LOVE"),
+  FL_I18N.L("RELATIONSHIPS_AND_ROMANCE"),
+  FL_I18N.L("KID_EVENTS_FAMILY"),
+  FL_I18N.L("KID_SOCIAL_MOTHER"),
+  FL_I18N.L("LIFE_AND_SIBLING"),
+  FL_I18N.L("RELATIONSHIPS_AND_PARENTS"),
+  FL_I18N.L("AVATAR_AND_CHILD"),
+  L("LIFE_AND_FAMILY_TREE"),
+  FL_I18N.L("LIFE_AND_EMERGENCY"),
 ]);
 const oldEvOk = (evt) =>
   isOldEra() ? !!evt.old || OLD_KEEP_SRC.has(evt.src) || (!evt.src && OLD_KEEP_KIND.has(evt.kind)) : !evt.old;
@@ -10967,8 +10971,8 @@ const oldFill = (text, who) =>
     ? text
         .replace(/\{full\}/g, who.full)
         .replace(/\{n\}/g, who.first)
-        .replace(/\{He\}/g, who.g === "m" ? "He" : "She")
-        .replace(/\{His\}/g, who.g === "m" ? "His" : "Her")
+        .replace(/\{He\}/g, who.g === "m" ? "He" : FL_I18N.L("LIFE_EVENTS_SHE"))
+        .replace(/\{His\}/g, who.g === "m" ? FL_I18N.L("WAR_AND_HIS") : FL_I18N.L("WAR_AND_HER"))
         .replace(/\{he\}/g, who.he)
         .replace(/\{him\}/g, who.him)
         .replace(/\{his\}/g, who.g === "m" ? "his" : "her")
@@ -10991,7 +10995,7 @@ OLD_EV_DATA.forEach(([min, max, title, img, kind, build, choices]) =>
     t: title,
     old: true,
     src: "old",
-    kind: "Life",
+    kind: FL_I18N.L("SALON_SURGERY_LIFE"),
     again: 8,
     make() {
       const who = OLD_WHO[kind] ? person(...OLD_WHO[kind]()) : null;
@@ -11010,7 +11014,7 @@ OLD_EV_DATA.forEach(([min, max, title, img, kind, build, choices]) =>
             }),
         iconSrc: icon,
         title: title,
-        desc: `${fill(build)}<br><br>What will you do?`,
+        desc: `${fill(build)}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         feedback: true,
         choices: choices.map(([pass, good, goodAlt, odds, bad, badAlt]) => [
           fill(pass),
@@ -11027,7 +11031,7 @@ OLD_HANG.forEach(([title, img, [min, max], lead, extra, yes, no, scores, pool, s
   EVENTS.push({
     min: min,
     max: max,
-    kind: "Friend",
+    kind: FL_I18N.L("KID_EVENTS_FRIEND"),
     src: "hangout",
     old: true,
     t: title,
@@ -11037,7 +11041,7 @@ OLD_HANG.forEach(([title, img, [min, max], lead, extra, yes, no, scores, pool, s
       const pal = any(frLive(25));
       const pr = prOf(pal.g);
       const tagWord = tags ? any(tags) : "";
-      const label = pal.best ? "best friend" : "friend";
+      const label = pal.best ? L("LIFE_AND_BEST_FRIEND") : "friend";
       const fill = (text) =>
         text
           .replace(/\{x\}/g, tagWord)
@@ -11051,7 +11055,7 @@ OLD_HANG.forEach(([title, img, [min, max], lead, extra, yes, no, scores, pool, s
         bars: null,
         iconSrc: img,
         title: title,
-        desc: `Your ${label}, ${pal.first}, ${fill(lead)}.<br><br>What will you do?`,
+        desc: `${FL_I18N.L("LIFE_AND_YOUR_3", { LABEL: label, FIRST: pal.first, FILL: fill(lead) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
             yes,
@@ -11072,10 +11076,10 @@ OLD_HANG.forEach(([title, img, [min, max], lead, extra, yes, no, scores, pool, s
               );
               const line = chance(0.7) ? `<br><br>${fill(any(pool))}` : "";
               return {
-                msg: `My ${label}, ${pal.first}, and I ${fill(extra)}.`,
-                title: any(value >= 35 ? scores : ["Dull", "Could have been better", "Not my cup of tea"]),
+                msg: L("LIFE_AND_MY_AND_I_3", { LABEL: label, FIRST: pal.first, FILL: fill(extra) }),
+                title: any(value >= 35 ? scores : [FL_I18N.L("LIFE_AND_DULL"), L("LIFE_AND_COULD_HAVE_BEEN_BETTER"), L("LIFE_AND_NOT_MY_CUP_OF_TEA")]),
                 bars: joyBars(value, step, pr),
-                text: `You and your ${label}, ${pal.first}, ${fill(extra)}.${line}`,
+                text: L("LIFE_AND_YOU_AND_YOUR_4", { LABEL: label, FIRST: pal.first, FILL: fill(extra), LINE: line }),
               };
             },
           ],
@@ -11083,7 +11087,7 @@ OLD_HANG.forEach(([title, img, [min, max], lead, extra, yes, no, scores, pool, s
             no,
             () => {
               frRel(pal, -rint(2, 5));
-              return `I turned down my ${label}, ${pal.first}'s, ${title.toLowerCase()} invitation.`;
+              return L("LIFE_AND_I_TURNED_DOWN_MY_S_2", { LABEL: label, FIRST: pal.first, TO_LOWER_CASE: title.toLowerCase() });
             },
           ],
         ],
@@ -11121,15 +11125,15 @@ const myKids = () =>
 const petHis = (pet) => (pet.g === "f" ? "her" : "his");
 function partyPlanning(big) {
   jCard({
-    tag: "Party",
+    tag: FL_I18N.L("KID_EVENTS_PARTY"),
     iconSrc: LEV + "party-planning.png",
-    title: "Party Planning",
-    lead: "How big and how wild do you want your party to be?",
+    title: L("LIFE_AND_PARTY_PLANNING"),
+    lead: L("LIFE_AND_HOW_BIG_AND_HOW_WILD"),
     choices: [
-      ["Small and calm", () => partyNight(big, 0.05, 4)],
-      ["Small and wild", () => partyNight(big, 0.25, 7)],
-      ["Big and calm", () => partyNight(big, 0.2, 8)],
-      ["Big and wild", () => partyNight(big, 0.5, 12)],
+      [L("LIFE_AND_SMALL_AND_CALM"), () => partyNight(big, 0.05, 4)],
+      [L("LIFE_AND_SMALL_AND_WILD"), () => partyNight(big, 0.25, 7)],
+      [L("LIFE_AND_BIG_AND_CALM"), () => partyNight(big, 0.2, 8)],
+      [L("LIFE_AND_BIG_AND_WILD"), () => partyNight(big, 0.5, 12)],
     ],
   });
 }
@@ -11139,25 +11143,25 @@ function partyNight(big, odds, base) {
     if (school) {
       school.popularity = clamp((school.popularity ?? 40) + Math.round(base / 2));
     }
-    say("I threw a house party, and everyone had a great time.");
+    say(L("LIFE_AND_I_THREW_A_HOUSE_PARTY"));
     renderStats();
-    return notice("Party animal", "Your house party was a huge hit!", null, true);
+    return notice(L("22B_NIGHTLIFE_PARTY_ANIMAL"), L("LIFE_AND_YOUR_HOUSE_PARTY_WAS_A"), null, true);
   }
   setTimeout(
     () =>
       jCard({
-        tag: "Party",
+        tag: FL_I18N.L("KID_EVENTS_PARTY"),
         iconSrc: LEV + "party-disturbance.png",
-        title: "Party Disturbance",
-        lead: "The neighbors called the cops on your party!<br><br>What will you do?",
+        title: L("LIFE_AND_PARTY_DISTURBANCE"),
+        lead: `${FL_I18N.L("LIFE_AND_THE_NEIGHBORS_CALLED_THE_COPS")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         surprise: true,
         choices: [
           [
-            "Turn the music down",
+            L("LIFE_AND_TURN_THE_MUSIC_DOWN"),
             () => {
               if (chance(0.6)) {
-                say("I talked the cops out of shutting down my party.");
-                return notice("Close call", "The cops let you off with a warning.", null, true);
+                say(L("LIFE_AND_I_TALKED_THE_COPS_OUT"));
+                return notice(L("LIFE_AND_CLOSE_CALL"), L("LIFE_AND_THE_COPS_LET_YOU_OFF"), null, true);
               }
               aliveParents().forEach((rel) => (rel.rel = clamp(rel.rel - 8)));
               fx(
@@ -11166,16 +11170,16 @@ function partyNight(big, odds, base) {
                 },
                 "",
               );
-              say("The cops shut down my party and called my parents.");
-              return notice("Busted", "The cops shut down your party and called your parents.", null, true);
+              say(L("LIFE_AND_THE_COPS_SHUT_DOWN_MY"));
+              return notice(FL_I18N.L("WAR_AND_BUSTED"), L("LIFE_AND_THE_COPS_SHUT_DOWN_YOUR"), null, true);
             },
           ],
           [
-            "Hide and hope they leave",
+            L("LIFE_AND_HIDE_AND_HOPE_THEY_LEAVE"),
             () => {
               if (chance(0.4)) {
-                say("I hid until the cops left my party.");
-                return notice("Phew", "The cops eventually gave up and left.", null, true);
+                say(L("LIFE_AND_I_HID_UNTIL_THE_COPS"));
+                return notice(FL_I18N.L("CRIME_AND_PHEW"), L("LIFE_AND_THE_COPS_EVENTUALLY_GAVE_UP"), null, true);
               }
               aliveParents().forEach((rel) => (rel.rel = clamp(rel.rel - 10)));
               fx(
@@ -11184,12 +11188,12 @@ function partyNight(big, odds, base) {
                 },
                 "",
               );
-              say("The cops found me hiding during my party and called my parents.");
-              return notice("Busted", "The cops found you and called your parents.", null, true);
+              say(L("LIFE_AND_THE_COPS_FOUND_ME_HIDING"));
+              return notice(FL_I18N.L("WAR_AND_BUSTED"), L("LIFE_AND_THE_COPS_FOUND_YOU_AND"), null, true);
             },
           ],
           [
-            "Sneak out the back",
+            L("LIFE_AND_SNEAK_OUT_THE_BACK"),
             () => {
               aliveParents().forEach((rel) => (rel.rel = clamp(rel.rel - (big ? 4 : 12))));
               fx(
@@ -11198,10 +11202,10 @@ function partyNight(big, odds, base) {
                 },
                 "",
               );
-              say("I snuck out the back when the cops showed up to my party.");
+              say(L("LIFE_AND_I_SNUCK_OUT_THE_BACK"));
               notice(
-                "Ditched",
-                "You snuck out, but your parents found out about the party anyway.",
+                FL_I18N.L("LIFE_AND_DITCHED"),
+                L("LIFE_AND_YOU_SNUCK_OUT_BUT_YOUR"),
                 null,
                 true,
               );
@@ -11214,84 +11218,84 @@ function partyNight(big, odds, base) {
 }
 const FEATURED = [
   {
-    t: "Favorite Drink",
+    t: L("LIFE_AND_FAVORITE_DRINK"),
     i: "1f964",
     a: [2, 5],
-    plain: "Childhood",
+    plain: FL_I18N.L("KID_EVENTS_CHILDHOOD"),
     make: () => ({
-      desc: "After playing all morning, your mother says you need to drink something and asks what sounds good.<br><br>What will you choose?",
+      desc: `${FL_I18N.L("LIFE_AND_AFTER_PLAYING_ALL_MORNING_YOUR")}<br><br>${FL_I18N.L("RELATIONSHIPS_AND_WHAT_WILL_YOU_CHOOSE")}`,
       choices: [
         [
-          "Water",
+          FL_I18N.L("AVATAR_AND_WATER"),
           () =>
             fx(
               {
                 Health: 3,
               },
-              "I asked my mother for a glass of water.",
+              L("LIFE_AND_I_ASKED_MY_MOTHER_FOR"),
             ),
         ],
         [
-          "A glass of milk",
+          L("LIFE_AND_A_GLASS_OF_MILK"),
           () =>
             fx(
               {
                 Health: 2,
                 Happiness: 1,
               },
-              "I asked my mother for a glass of milk.",
+              L("LIFE_AND_I_ASKED_MY_MOTHER_FOR_2"),
             ),
         ],
         [
-          "Apple juice",
+          L("LIFE_AND_APPLE_JUICE"),
           () =>
             fx(
               {
                 Happiness: 3,
               },
-              "I asked my mother for some apple juice.",
+              L("LIFE_AND_I_ASKED_MY_MOTHER_FOR_3"),
             ),
         ],
         [
-          "Prune juice",
+          L("LIFE_AND_PRUNE_JUICE"),
           () =>
             fx(
               {
                 Happiness: -1,
                 Health: 1,
               },
-              "I asked my mother for prune juice. I spent the afternoon on the toilet.",
+              L("LIFE_AND_I_ASKED_MY_MOTHER_FOR_4"),
             ),
         ],
       ],
     }),
   },
   {
-    t: "Vaccination",
+    t: FL_I18N.L("LIFE_AND_VACCINATION"),
     i: "1f489",
     a: [1, 5],
-    par: "Mother",
+    par: FL_I18N.L("KID_SOCIAL_MOTHER"),
     make: (who) => {
       const role = who.role.toLowerCase();
       const him = who.role === "Mother" ? "her" : "him";
       return {
         iconSrc: "health/vaccination.png",
-        desc: `Your ${role} is taking you to the doctor's office to get vaccinated.<br><br>How will you behave?`,
+        desc: `${FL_I18N.L("LIFE_AND_YOUR_IS_TAKING_YOU_TO", { ROLE: role })}<br><br>${FL_I18N.L("CRIME_AND_HOW_WILL_YOU_BEHAVE")}`,
         choices: [
           [
-            "Try to stay calm",
+            L("LIFE_AND_TRY_TO_STAY_CALM"),
             () => {
               who.rel = clamp(who.rel + 4);
               return fx(
                 {
                   Health: 5,
                 },
-                "I stayed calm while I got vaccinated.",
+                L("LIFE_AND_I_STAYED_CALM_WHILE_I"),
               );
             },
           ],
           [
-            "Throw a tantrum",
+            L("KID_EVENTS_THROW_A_TANTRUM"),
             () => {
               who.rel = clamp(who.rel - 4);
               return fx(
@@ -11299,19 +11303,19 @@ const FEATURED = [
                   Health: 5,
                   Happiness: -2,
                 },
-                "I threw a tantrum while I got vaccinated.",
+                L("LIFE_AND_I_THREW_A_TANTRUM_WHILE"),
               );
             },
           ],
           [
-            `Bite ${him}`,
+            FL_I18N.L("LIFE_AND_BITE_2", { HIM: him }),
             () => {
               who.rel = clamp(who.rel - 10);
               return fx(
                 {
                   Health: 5,
                 },
-                `I bit my ${role} while I got vaccinated!`,
+                L("LIFE_AND_I_BIT_MY_WHILE_I", { ROLE: role }),
               );
             },
           ],
@@ -11320,35 +11324,35 @@ const FEATURED = [
     },
   },
   {
-    t: "Integrity",
+    t: FL_I18N.L("LIFE_AND_INTEGRITY"),
     i: "1f633",
     a: [13, 17],
-    plain: "Childhood",
+    plain: FL_I18N.L("KID_EVENTS_CHILDHOOD"),
     ok: () => aliveParents().length > 0,
     make: () => ({
-      desc: "You took your parents' car for a joyride and dented the fender.<br><br>What will you do?",
+      desc: `${FL_I18N.L("LIFE_AND_YOU_TOOK_YOUR_PARENTS_CAR")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "Admit that I broke it",
+          L("LIFE_AND_ADMIT_THAT_I_BROKE_IT"),
           () => {
             aliveParents().forEach((rel) => (rel.rel = clamp(rel.rel - 3)));
             return fx(
               {
                 Happiness: -3,
               },
-              "I admitted to my parents that I dented the car's fender.",
+              L("LIFE_AND_I_ADMITTED_TO_MY_PARENTS"),
             );
           },
         ],
         [
-          "It wasn't me",
+          L("LIFE_AND_IT_WASN_T_ME"),
           () => {
             if (chance(0.5)) {
               return fx(
                 {
                   Happiness: 2,
                 },
-                "I broke my parents' car and then lied about it.",
+                L("LIFE_AND_I_BROKE_MY_PARENTS_CAR"),
               );
             }
             aliveParents().forEach((rel) => (rel.rel = clamp(rel.rel - 12)));
@@ -11356,7 +11360,7 @@ const FEATURED = [
               {
                 Happiness: -6,
               },
-              "I lied about denting my parents' car, but they found out and grounded me.",
+              L("LIFE_AND_I_LIED_ABOUT_DENTING_MY"),
             );
           },
         ],
@@ -11364,10 +11368,10 @@ const FEATURED = [
     }),
   },
   {
-    t: "Cheater",
+    t: FL_I18N.L("LIFE_AND_CHEATER"),
     i: "1f62e",
     a: [5, 12],
-    ok: () => aliveParents("Mother").length && aliveParents("Father").length,
+    ok: () => aliveParents(FL_I18N.L("KID_SOCIAL_MOTHER")).length && aliveParents(FL_I18N.L("KID_SOCIAL_FATHER")).length,
     par: "cheater",
     make: (who) => {
       const other = aliveParents().find((partner) => partner !== who);
@@ -11375,31 +11379,31 @@ const FEATURED = [
       const cheatRole = who.role.toLowerCase();
       const otherRole = other.role.toLowerCase();
       return {
-        desc: `You're hiding in your parents' closet during a game of hide-and-seek when suddenly your ${cheatRole} enters the bedroom with a mysterious ${isFather ? "woman" : "man"}, and they begin kissing passionately.<br><br>What will you do?`,
+        desc: `${FL_I18N.L("LIFE_AND_YOU_RE_HIDING_IN_YOUR", { CHEAT_ROLE: cheatRole, VALUE: isFather ? "woman" : "man" })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            "Think nothing of it",
+            L("LIFE_AND_THINK_NOTHING_OF_IT"),
             () =>
               fx(
                 {
                   Happiness: -2,
                 },
-                `I saw my ${cheatRole} kissing a stranger, but I didn't think anything of it.`,
+                L("LIFE_AND_I_SAW_MY_KISSING_A", { CHEAT_ROLE: cheatRole }),
               ),
           ],
           [
-            `Tell my ${otherRole}`,
+            L("LIFE_AND_TELL_MY", { OTHER_ROLE: otherRole }),
             () => {
               other.rel = clamp(other.rel + 6);
               who.rel = clamp(who.rel - 15);
-              const msg = `I reported my ${cheatRole}'s cheating to my ${otherRole}.`;
+              const msg = L("LIFE_AND_I_REPORTED_MY_S_CHEATING", { CHEAT_ROLE: cheatRole, OTHER_ROLE: otherRole });
               const concern = rint(55, 100);
               window.FAMILY_DIV?.affair(who, concern);
               return {
                 msg: msg,
-                title: "Bearer of bad news",
-                text: `You reported your ${cheatRole}'s cheating to your ${otherRole}.`,
-                bar: [isFather ? "Her Concern" : "His Concern", concern],
+                title: L("LIFE_AND_BEARER_OF_BAD_NEWS"),
+                text: L("LIFE_AND_YOU_REPORTED_YOUR_S_CHEATING", { CHEAT_ROLE: cheatRole, OTHER_ROLE: otherRole }),
+                bar: [isFather ? L("LIFE_AND_HER_CONCERN") : L("LIFE_AND_HIS_CONCERN"), concern],
               };
             },
           ],
@@ -11408,25 +11412,25 @@ const FEATURED = [
     },
   },
   {
-    t: "Mischief Maker",
+    t: L("LIFE_AND_MISCHIEF_MAKER"),
     i: "1f608",
     a: [8, 17],
-    plain: "Crime",
+    plain: FL_I18N.L("SETUP_AND_CRIME"),
     make: () => ({
-      desc: "You're wondering how much trouble you'll get into if you do something a little bit naughty.<br><br>What will you do?",
+      desc: `${FL_I18N.L("LIFE_AND_YOU_RE_WONDERING_HOW_MUCH")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "Ignore the thought",
+          L("LIFE_AND_IGNORE_THE_THOUGHT"),
           () =>
             fx(
               {
                 Smarts: 1,
               },
-              "I ignored the urge to cause trouble.",
+              L("LIFE_AND_I_IGNORED_THE_URGE_TO"),
             ),
         ],
         [
-          "Cause some trouble",
+          L("LIFE_AND_CAUSE_SOME_TROUBLE"),
           () => {
             if (chance(0.7)) {
               return fx(
@@ -11441,7 +11445,7 @@ const FEATURED = [
               {
                 Happiness: -4,
               },
-              "I got caught causing trouble and my parents grounded me.",
+              L("LIFE_AND_I_GOT_CAUGHT_CAUSING_TROUBLE"),
             );
           },
         ],
@@ -11449,27 +11453,27 @@ const FEATURED = [
     }),
   },
   {
-    t: "Skipping School",
+    t: L("LIFE_AND_SKIPPING_SCHOOL"),
     i: "1f92b",
     a: [6, 17],
     kidAge: true,
     ok: () => !!state.school,
-    who: "Classmate",
+    who: FL_I18N.L("SALON_SURGERY_CLASSMATE"),
     make: (who) => ({
-      desc: `Your classmate, ${who.first}, wants you to skip class with ${who.him} and go to dinner instead.<br><br>What will you do?`,
+      desc: `${FL_I18N.L("LIFE_AND_YOUR_CLASSMATE_WANTS_YOU_TO", { FIRST: who.first, HIM: who.him })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          `Refuse to go with ${who.him}`,
+          L("LIFE_AND_REFUSE_TO_GO_WITH", { HIM: who.him }),
           () =>
             fx(
               {
                 Smarts: 1,
               },
-              `I refused to skip class with my classmate, ${who.first}.`,
+              L("LIFE_AND_I_REFUSED_TO_SKIP_CLASS", { FIRST: who.first }),
             ),
         ],
         [
-          `Go with ${who.him}`,
+          L("LIFE_AND_GO_WITH", { HIM: who.him }),
           () => {
             if (chance(0.65)) {
               addFriend(who, rint(45, 70), "school");
@@ -11478,42 +11482,42 @@ const FEATURED = [
                   Happiness: 5,
                   Smarts: -2,
                 },
-                `I skipped class with my classmate, ${who.first}, and went to dinner.`,
+                L("LIFE_AND_I_SKIPPED_CLASS_WITH_MY", { FIRST: who.first }),
               );
             }
-            setTimeout(() => schoolTrouble(1, true, "skipping class", true), 0);
+            setTimeout(() => schoolTrouble(1, true, L("LIFE_AND_SKIPPING_CLASS"), true), 0);
             return fx(
               {
                 Happiness: -4,
               },
-              `I tried to skip class with my classmate, ${who.first}, but I got caught and was sent to the principal's office.`,
+              L("LIFE_AND_I_TRIED_TO_SKIP_CLASS", { FIRST: who.first }),
             );
           },
         ],
         [
-          `Report ${who.him} to the headmaster`,
+          L("LIFE_AND_REPORT_TO_THE_HEADMASTER", { HIM: who.him }),
           () =>
             fx(
               {
                 Smarts: 1,
                 Happiness: -1,
               },
-              `I reported my classmate, ${who.first}, to the headmaster for trying to skip class.`,
+              L("LIFE_AND_I_REPORTED_MY_CLASSMATE_TO", { FIRST: who.first }),
             ),
         ],
       ],
     }),
   },
   {
-    t: "Family Vacation",
+    t: L("PARENT_EVENTS_FAMILY_VACATION"),
     i: "2708-fe0f",
     a: [4, 16],
-    plain: "Parents",
+    plain: FL_I18N.L("RELATIONSHIPS_AND_PARENTS"),
     ok: () => aliveParents().length > 0,
     make: () => {
       const spot = pickR(VACATION_SPOTS);
       const sibText = sibPhrase();
-      const text = `Your parents took ${sibText} on a family vacation to ${spot}.`;
+      const text = L("LIFE_AND_YOUR_PARENTS_TOOK_ON_A", { SIB_TEXT: sibText, SPOT: spot });
       const bump = (happy, delta, pair) => {
         aliveParents().forEach((rel) => (rel.rel = clamp(rel.rel + delta)));
         fx(
@@ -11523,26 +11527,26 @@ const FEATURED = [
           "",
         );
         return {
-          msg: `My parents took ${sibText.replace(/^you\b/, "me").replace(/\byour\b/g, "my")} on a family vacation to ${spot}.`,
-          title: "Vacay",
+          msg: L("LIFE_AND_MY_PARENTS_TOOK_ON_A", { REPLACE: sibText.replace(/^you\b/, "me").replace(/\byour\b/g, "my"), SPOT: spot }),
+          title: FL_I18N.L("LIFE_AND_VACAY"),
           text: text,
-          bar: ["Enjoyment", pair],
+          bar: [FL_I18N.L("22B_NIGHTLIFE_ENJOYMENT"), pair],
         };
       };
       return {
-        desc: `Your parents want to take ${sibText} on a family vacation to ${spot}.<br><br>How will you behave?`,
+        desc: `${FL_I18N.L("LIFE_AND_YOUR_PARENTS_WANT_TO_TAKE", { SIB_TEXT: sibText, SPOT: spot })}<br><br>${FL_I18N.L("CRIME_AND_HOW_WILL_YOU_BEHAVE")}`,
         choices: [
-          ["Be appreciative", () => bump(8, 5, rint(65, 100))],
-          ["Complain but go", () => bump(3, -3, rint(30, 70))],
+          [L("LIFE_AND_BE_APPRECIATIVE"), () => bump(8, 5, rint(65, 100))],
+          [L("LIFE_AND_COMPLAIN_BUT_GO"), () => bump(3, -3, rint(30, 70))],
           [
-            "Refuse to go",
+            L("KID_SOCIAL_REFUSE_TO_GO"),
             () => {
               aliveParents().forEach((rel) => (rel.rel = clamp(rel.rel - 8)));
               return fx(
                 {
                   Happiness: -3,
                 },
-                `I refused to go on a family vacation to ${spot}.`,
+                L("LIFE_AND_I_REFUSED_TO_GO_ON", { SPOT: spot }),
               );
             },
           ],
@@ -11551,16 +11555,16 @@ const FEATURED = [
     },
   },
   {
-    t: "Sleepover Invitation",
+    t: L("LIFE_AND_SLEEPOVER_INVITATION"),
     i: "1f4a4",
     a: [6, 13],
     kidAge: true,
-    who: "Friend",
+    who: FL_I18N.L("KID_EVENTS_FRIEND"),
     make: (who) => ({
-      desc: `Your classmate, ${who.full}, has invited you to a sleepover at ${who.he === "he" ? "his" : "her"} house.<br><br>What will you do?`,
+      desc: `${FL_I18N.L("LIFE_AND_YOUR_CLASSMATE_HAS_INVITED_YOU", { FULL: who.full, VALUE: who.he === "he" ? "his" : "her" })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "Go",
+          L("MILEV_RANGERS_GO"),
           () => {
             addFriend(who, rint(55, 85), "school");
             fx(
@@ -11572,31 +11576,31 @@ const FEATURED = [
             const pr = prOf(who.g);
             const dare = any(SLEEP_DARES);
             return {
-              msg: `I went to a sleepover at ${who.first}'s house.`,
-              title: "Good times",
+              msg: L("LIFE_AND_I_WENT_TO_A_SLEEPOVER", { FIRST: who.first }),
+              title: L("22B_NIGHTLIFE_GOOD_TIMES"),
               bars: joyBars(rint(25, 100), rint(25, 100), pr, true),
-              text: `You and your classmate, ${who.full}, ${any(SLEEP_DID)} at ${pr.his} house.${dare ? `<br><br>${dare.replace(/\{him\}/g, pr.him)}` : ""}`,
+              text: L("LIFE_AND_YOU_AND_YOUR_CLASSMATE_AT", { FULL: who.full, ANY: any(SLEEP_DID), HIS: pr.his, VALUE: dare ? `<br><br>${dare.replace(/\{him\}/g, pr.him)}` : "" }),
             };
           },
         ],
         [
-          "Make up an excuse",
+          L("LIFE_AND_MAKE_UP_AN_EXCUSE"),
           () =>
             fx(
               {
                 Happiness: -1,
               },
-              `I made up an excuse to get out of ${who.first}'s sleepover.`,
+              L("LIFE_AND_I_MADE_UP_AN_EXCUSE", { FIRST: who.first }),
             ),
         ],
         [
-          "Say I'm not interested",
+          L("LIFE_AND_SAY_I_M_NOT_INTERESTED"),
           () =>
             fx(
               {
                 Happiness: -1,
               },
-              `I told ${who.first} I wasn't interested in ${who.he === "he" ? "his" : "her"} sleepover.`,
+              L("LIFE_AND_I_TOLD_I_WASN_T", { FIRST: who.first, VALUE: who.he === "he" ? "his" : "her" }),
             ),
         ],
       ],
@@ -11605,7 +11609,7 @@ const FEATURED = [
 ];
 function featuredEvent(cfg) {
   return {
-    kind: cfg.plain || cfg.who || "Family",
+    kind: cfg.plain || cfg.who || FL_I18N.L("KID_EVENTS_FAMILY"),
     make() {
       let item;
       let extra = {
@@ -11677,7 +11681,7 @@ function parentMoment(opts, who) {
       .replace(/\{first\}/g, who.first)
       .replace(/\{him\}/g, pronoun === "he" ? "him" : "her")
       .replace(/\{his\}/g, pronoun === "he" ? "his" : "her")
-      .replace(/\{He\}/g, pronoun === "he" ? "He" : "She")
+      .replace(/\{He\}/g, pronoun === "he" ? "He" : FL_I18N.L("LIFE_EVENTS_SHE"))
       .replace(/\{he\}/g, pronoun);
   const age = who.ageAtBirth + state.age;
   const choose = (cfg, arg) => {
@@ -11698,11 +11702,11 @@ function parentMoment(opts, who) {
       age: age,
     },
     table: [
-      ["Name", `${who.first} ${SURNAME}`],
-      ["Relation", who.role],
-      ["Age", age],
+      [FL_I18N.L("WAR_AND_NAME"), `${who.first} ${SURNAME}`],
+      [FL_I18N.L("LIFE_AND_RELATION"), who.role],
+      [FL_I18N.L("GAME_HTML_AGE"), age],
     ],
-    bars: [["Relationship", who.rel]],
+    bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), who.rel]],
     choices: opts.c.map(([label, cost, pick, odds, alt, onPick]) => [
       fill(label),
       () =>
@@ -11812,7 +11816,12 @@ function openEvent(item) {
       attributeFilter: ["class"],
     });
   }
-  ev.innerHTML = `\n      ${info.plain ? `<div class="jm-tag" style="margin-top:12px">${item.kind}</div>` : `<div class="ev-tag ${info.tagClass || ""}"><img class="ev-av" src="${info.avSrc || `emoji/${info.av}.png`}"><span class="who">${info.who}</span><span class="kind">${info.kindText ?? item.kind}</span></div>`}\n      <h4><img src="${info.iconSrc || `emoji/${info.icon}.png`}"><span>${info.title}</span></h4>\n      <div class="lead">${info.desc}</div>${tableHtml}${barsHtml}\n      ${info.choices.map((opt, slot) => `<button class="jm-apply ev-btn${opt[2] && opt[2].hi ? " ev-hi" : ""}" data-c="${slot}">${opt[0]}</button>`).join("")}\n      <div class="ev-surprise"><img src="emoji/1f3b2.png"><span>Surprise me!</span></div>`;
+  ev.innerHTML = `
+      ${info.plain ? `<div class="jm-tag" style="margin-top:12px">${item.kind}</div>` : `<div class="ev-tag ${info.tagClass || ""}"><img class="ev-av" src="${info.avSrc || `emoji/${info.av}.png`}"><span class="who">${info.who}</span><span class="kind">${info.kindText ?? item.kind}</span></div>`}
+      <h4><img src="${info.iconSrc || `emoji/${info.icon}.png`}"><span>${info.title}</span></h4>
+      <div class="lead">${info.desc}</div>${tableHtml}${barsHtml}
+      ${info.choices.map((opt, slot) => `<button class="jm-apply ev-btn${opt[2] && opt[2].hi ? " ev-hi" : ""}" data-c="${slot}">${opt[0]}</button>`).join("")}
+      <div class="ev-surprise"><img src="emoji/1f3b2.png"><span>${FL_I18N.L("RELATIONSHIPS_AND_SURPRISE_ME")}</span></div>`;
   const choose = (index) => {
     evWrap.classList.remove("open");
     if (item.kind === "Crime") {
@@ -11874,7 +11883,7 @@ function openEvent(item) {
         const index = +btn.dataset.c;
         const meta = info.choices[index][2];
         if (meta && meta.confirm) {
-          return iosConfirm("Confirm", meta.confirm, () => choose(index));
+          return iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), meta.confirm, () => choose(index));
         }
         choose(index);
       }),
@@ -12041,45 +12050,45 @@ document.getElementById("ageBtn").addEventListener("click", () => {
 // =================================================================================================
 const EV_PACKS = ["kid", "social", "parent", "fam", "spend", "fight", "hangout"];
 const REQUESTED = new Set([
-  "Mouth Noises",
-  "Lunchtime",
-  "Toy Time",
-  "Gross Dinner",
-  "Picking Teams",
-  "Sibling Argument",
-  "10th Birthday",
-  "Talent Show",
-  "Sleepover",
-  "First Kiss",
-  "School Dance",
-  "School Fight",
-  "Class Clown",
-  "Bully",
-  "House Party",
-  "Parents Disapprove",
-  "Prom Royalty",
-  "Daredevil",
-  "Name Calling",
-  "Premarital Relations",
-  "Best Friends",
-  "Friend Needs Advice",
-  "Concert",
-  "New Friend Request",
-  "Pet Kidnapping",
-  "Emergency Rescue",
-  "Witnessed Crime",
-  "Quality Time",
-  "Spat",
-  "Child Behavior",
-  "Proposal",
-  "Pregnancy",
-  "Squabble",
-  "Virginity",
-  "Canine Courtesy",
-  "Behavior",
-  "Date Night",
+  L("LIFE_AND_MOUTH_NOISES"),
+  FL_I18N.L("LIFE_AND_LUNCHTIME"),
+  L("KID_EVENTS_TOY_TIME"),
+  L("LIFE_AND_GROSS_DINNER"),
+  L("LIFE_AND_PICKING_TEAMS"),
+  L("LIFE_AND_SIBLING_ARGUMENT"),
+  L("KID_EVENTS_10TH_BIRTHDAY"),
+  L("KID_EVENTS_TALENT_SHOW"),
+  FL_I18N.L("KID_EVENTS_SLEEPOVER"),
+  L("LIFE_AND_FIRST_KISS"),
+  L("KID_EVENTS_SCHOOL_DANCE"),
+  L("LIFE_AND_SCHOOL_FIGHT"),
+  L("COWORKER_EVENTS_CLASS_CLOWN"),
+  FL_I18N.L("KID_EVENTS_BULLY"),
+  L("FAMILY_EVENTS_HOUSE_PARTY"),
+  L("LIFE_AND_PARENTS_DISAPPROVE"),
+  L("LIFE_AND_PROM_ROYALTY"),
+  FL_I18N.L("KID_EVENTS_DAREDEVIL"),
+  L("KID_EVENTS_NAME_CALLING"),
+  L("LIFE_AND_PREMARITAL_RELATIONS"),
+  L("COWORKER_EVENTS_BEST_FRIENDS"),
+  L("LIFE_AND_FRIEND_NEEDS_ADVICE"),
+  FL_I18N.L("SPEND_EVENTS_CONCERT"),
+  L("LIFE_AND_NEW_FRIEND_REQUEST"),
+  L("LIFE_AND_PET_KIDNAPPING"),
+  L("LIFE_AND_EMERGENCY_RESCUE"),
+  L("LIFE_AND_WITNESSED_CRIME"),
+  L("LIFE_AND_QUALITY_TIME"),
+  FL_I18N.L("LIFE_AND_SPAT"),
+  L("LIFE_AND_CHILD_BEHAVIOR"),
+  FL_I18N.L("RELATIONSHIPS_AND_PROPOSAL"),
+  FL_I18N.L("RELATIONSHIPS_AND_PREGNANCY"),
+  FL_I18N.L("LIFE_AND_SQUABBLE"),
+  FL_I18N.L("LIFE_AND_VIRGINITY"),
+  L("LIFE_AND_CANINE_COURTESY"),
+  FL_I18N.L("CRIME_AND_BEHAVIOR"),
+  L("LIFE_AND_DATE_NIGHT"),
 ]);
-const REQUESTED_INLINE = ["Friend", "Playtime", "Bully", "Animal", "Crush", "Romance"];
+const REQUESTED_INLINE = [FL_I18N.L("KID_EVENTS_FRIEND"), FL_I18N.L("SALON_SURGERY_PLAYTIME"), FL_I18N.L("KID_EVENTS_BULLY"), FL_I18N.L("KID_EVENTS_ANIMAL"), FL_I18N.L("KID_EVENTS_CRUSH"), FL_I18N.L("RELATIONSHIPS_AND_ROMANCE")];
 const evBucket = (item) =>
   REQUESTED.has(item.t) || (!item.src && REQUESTED_INLINE.includes(item.kind))
     ? "requested"

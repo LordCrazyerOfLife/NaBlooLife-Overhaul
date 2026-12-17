@@ -54,7 +54,7 @@
   const stats = () => state.stats || (state.stats = { Happiness: 60, Health: 80, Smarts: 50, Looks: 50 });
   const fxStats = (d) => {
     const st = stats();
-    const map = { hap: "Happiness", hea: "Health", sma: "Smarts", loo: "Looks" };
+    const map = { hap: FL_I18N.L("LIFE_EVENTS_HAPPINESS"), hea: FL_I18N.L("KID_EVENTS_HEALTH"), sma: FL_I18N.L("LIFE_EVENTS_SMARTS"), loo: FL_I18N.L("LIFE_EVENTS_LOOKS") };
     for (const k in d) if (d[k] && map[k]) st[map[k]] = cl((Number(st[map[k]]) || 0) + d[k]);
     try {
       typeof renderStats === "function" && renderStats();
@@ -98,8 +98,8 @@
       renderStats();
     } catch {}
   };
-  const feeTxt = (n) => (costFree() ? "No charge" : money(n));
-  const LAST = ["Alvarez", "Brennan", "Okafor", "Lindqvist", "Moreau", "Tanaka", "Haddad", "Kowalski", "Ferreira", "Nakamura", "Schultz", "Rahman", "Dubois", "Castillo", "Novak"];
+  const feeTxt = (n) => (costFree() ? FL_I18N.L("MENTALHEALTH_NO_CHARGE") : money(n));
+  const LAST = [FL_I18N.L("LANDLORD_ALVAREZ"), FL_I18N.L("MAFIA_BRENNAN"), FL_I18N.L("HEALTH_AND_OKAFOR"), FL_I18N.L("HEALTH_AND_LINDQVIST"), FL_I18N.L("HEALTH_AND_MOREAU"), FL_I18N.L("CHURCH_TANAKA"), FL_I18N.L("CHURCH_HADDAD"), FL_I18N.L("HEALTH_AND_KOWALSKI"), FL_I18N.L("MENTALHEALTH_FERREIRA"), FL_I18N.L("CHURCH_NAKAMURA"), FL_I18N.L("MENTALHEALTH_SCHULTZ"), FL_I18N.L("LAW_CAREER_RAHMAN"), FL_I18N.L("LANDLORD_DUBOIS"), FL_I18N.L("CHURCH_CASTILLO"), FL_I18N.L("LANDLORD_NOVAK")];
   const lastName = () => {
     try {
       if (typeof ulast === "function" && state.country) return ulast(state.country);
@@ -134,176 +134,176 @@
   // ------------------------------------------------------------------ catalogues
   const COND = {
     depression: {
-      name: "Major depression",
+      name: FL_I18N.L("MENTALHEALTH_MAJOR_DEPRESSION"),
       icon: "kid/face-crying.png",
       minAge: 8,
       start: [30, 65],
       therPow: 15,
-      vague: "For weeks nothing has felt enjoyable. You are tired all the time, small things take huge effort and you keep cancelling plans.",
-      info: "Major depression is far more than sadness. It means weeks of low mood or lost interest, exhaustion, trouble sleeping and concentrating, and sometimes thoughts of not wanting to be alive. It is common, and it is treatable: talk therapy, medication or both help most people, and it often takes a few tries to find what works.",
+      vague: FL_I18N.L("MENTALHEALTH_FOR_WEEKS_NOTHING_HAS_FELT"),
+      info: FL_I18N.L("MENTALHEALTH_MAJOR_DEPRESSION_IS_FAR_MORE"),
     },
     anxiety: {
-      name: "Generalized anxiety",
+      name: FL_I18N.L("MENTALHEALTH_GENERALIZED_ANXIETY"),
       icon: "health/anxious.png",
       minAge: 6,
       start: [28, 62],
       therPow: 16,
-      vague: "Your mind will not stop running worst-case scenarios. Your chest is tight most mornings and sleep comes in pieces.",
-      info: "Generalized anxiety is constant worry that is hard to switch off, along with muscle tension, poor sleep and a feeling of being on edge. It drains work and relationships quietly. Cognitive behavioral therapy and SSRI medication are the first-line treatments, and both work well for many people.",
+      vague: FL_I18N.L("MENTALHEALTH_YOUR_MIND_WILL_NOT_STOP"),
+      info: FL_I18N.L("MENTALHEALTH_GENERALIZED_ANXIETY_IS_CONSTANT_WORRY"),
     },
     adhd: {
-      name: "ADHD",
+      name: FL_I18N.L("HEALTH_AND_ADHD"),
       icon: "health/brain.png",
       minAge: 5,
       start: [35, 85],
       therPow: 3,
-      vague: "You cannot finish what you start, you lose things constantly, and sitting still feels almost painful. People call it laziness. It does not feel like laziness.",
-      info: "ADHD is a neurodevelopmental condition: trouble sustaining attention, impulsivity and restlessness that begin in childhood and often continue into adulthood. It is not a character flaw. Stimulant medication is the best-studied treatment, and coaching, structure and behavioral therapy add to it. Without help it costs people grades, jobs and relationships.",
+      vague: FL_I18N.L("MENTALHEALTH_YOU_CANNOT_FINISH_WHAT_YOU"),
+      info: FL_I18N.L("MENTALHEALTH_ADHD_IS_A_NEURODEVELOPMENTAL_CONDITION"),
     },
     bipolar: {
-      name: "Bipolar disorder",
+      name: FL_I18N.L("MENTALHEALTH_BIPOLAR_DISORDER"),
       icon: "emoji/1f3ad.png",
       minAge: 14,
       start: [40, 80],
       therPow: 4,
-      vague: "For days you barely slept and felt unstoppable. Lately you keep crashing hard, and people close to you look worried.",
-      info: "Bipolar disorder swings between depressive episodes and manic (or milder hypomanic) episodes: very little sleep, racing thoughts, reckless decisions, then a deep crash. It is lifelong and takes years to be diagnosed correctly, because people usually seek help during the low. Mood stabilizers plus therapy and a steady routine work best. Antidepressants alone can trigger mania.",
+      vague: FL_I18N.L("MENTALHEALTH_FOR_DAYS_YOU_BARELY_SLEPT"),
+      info: FL_I18N.L("MENTALHEALTH_BIPOLAR_DISORDER_SWINGS_BETWEEN_DEPRESSIVE"),
     },
     ptsd: {
-      name: "PTSD",
+      name: FL_I18N.L("HEALTH_AND_PTSD"),
       icon: "emoji/1f6e1-fe0f.png",
       minAge: 4,
       start: [30, 70],
       therPow: 20,
-      vague: "Since what happened, you flinch at sudden noises, you sleep badly and you steer around anything that reminds you of it.",
-      info: "Post-traumatic stress disorder can follow a terrifying, violent or life-threatening event: nightmares, flashbacks, being constantly on guard, avoiding reminders and feeling cut off from people. It is not weakness. Trauma-focused therapy works for many people, some medications help, and avoiding the subject usually makes it last longer.",
+      vague: FL_I18N.L("MENTALHEALTH_SINCE_WHAT_HAPPENED_YOU_FLINCH"),
+      info: FL_I18N.L("MENTALHEALTH_POST_TRAUMATIC_STRESS_DISORDER_CAN"),
     },
   };
   const ORDER = ["depression", "anxiety", "adhd", "bipolar", "ptsd"];
 
   const MEDS = {
     // generic fallbacks (hidden from the lists; kept so older saves still resolve)
-    ssri: { hide: true, cls: "SSRI antidepressant", eg: "sertraline", power: 16, cost: [200, 700], minAge: 10, ant: true, for: { depression: 1, anxiety: 1, ptsd: 0.7 }, sides: ["nausea", "sleep", "blunting"], note: "" },
-    atyp: { hide: true, cls: "Atypical antidepressant", eg: "bupropion", power: 14, cost: [250, 800], minAge: 14, ant: true, for: { depression: 0.9 }, sides: ["jitter", "sleep"], note: "" },
+    ssri: { hide: true, cls: FL_I18N.L("MENTALHEALTH_SSRI_ANTIDEPRESSANT"), eg: "sertraline", power: 16, cost: [200, 700], minAge: 10, ant: true, for: { depression: 1, anxiety: 1, ptsd: 0.7 }, sides: ["nausea", "sleep", "blunting"], note: "" },
+    atyp: { hide: true, cls: FL_I18N.L("MENTALHEALTH_ATYPICAL_ANTIDEPRESSANT"), eg: "bupropion", power: 14, cost: [250, 800], minAge: 14, ant: true, for: { depression: 0.9 }, sides: ["jitter", "sleep"], note: "" },
     // antidepressants: one entry per box in meds/ (split from the grid by _art-src/split_meds.py)
     zoloft: {
-      brand: "Zoloft", cls: "SSRI", eg: "sertraline", icon: "meds/zoloft.png", power: 16, cost: [200, 600], minAge: 10, ant: true,
+      brand: FL_I18N.L("MENTALHEALTH_ZOLOFT"), cls: FL_I18N.L("MENTALHEALTH_SSRI"), eg: "sertraline", icon: "meds/zoloft.png", power: 16, cost: [200, 600], minAge: 10, ant: true,
       for: { depression: 1, anxiety: 1, ptsd: 0.85 }, sides: ["nausea", "sleep", "libido"], tags: ["anx", "ptsd", "kid"],
-      note: "The most prescribed first choice. Also treats anxiety and PTSD.",
+      note: FL_I18N.L("MENTALHEALTH_THE_MOST_PRESCRIBED_FIRST_CHOICE"),
     },
     lexapro: {
-      brand: "Lexapro", cls: "SSRI", eg: "escitalopram", icon: "meds/lexapro.png", power: 16, cost: [220, 700], minAge: 12, ant: true,
+      brand: FL_I18N.L("MENTALHEALTH_LEXAPRO"), cls: FL_I18N.L("MENTALHEALTH_SSRI"), eg: "escitalopram", icon: "meds/lexapro.png", power: 16, cost: [220, 700], minAge: 12, ant: true,
       for: { depression: 1, anxiety: 1, ptsd: 0.6 }, sides: ["nausea", "blunting", "libido"], tags: ["anx"],
-      note: "Well tolerated. A common pick when depression comes with anxiety.",
+      note: FL_I18N.L("MENTALHEALTH_WELL_TOLERATED_A_COMMON_PICK"),
     },
     prozac: {
-      brand: "Prozac", cls: "SSRI", eg: "fluoxetine", icon: "meds/prozac.png", power: 15, cost: [120, 450], minAge: 8, ant: true,
+      brand: FL_I18N.L("MENTALHEALTH_PROZAC"), cls: FL_I18N.L("MENTALHEALTH_SSRI"), eg: "fluoxetine", icon: "meds/prozac.png", power: 15, cost: [120, 450], minAge: 8, ant: true,
       for: { depression: 0.95, anxiety: 0.8, ptsd: 0.6 }, sides: ["sleep", "jitter", "nausea"], tags: ["kid", "energy"],
-      note: "Long-acting, so missed doses matter less. Approved for children and teens.",
+      note: FL_I18N.L("MENTALHEALTH_LONG_ACTING_SO_MISSED_DOSES"),
     },
     cymbalta: {
-      brand: "Cymbalta", cls: "SNRI", eg: "duloxetine", icon: "meds/cymbalta.png", power: 16, cost: [350, 1100], minAge: 18, ant: true,
+      brand: FL_I18N.L("MENTALHEALTH_CYMBALTA"), cls: FL_I18N.L("MENTALHEALTH_SNRI"), eg: "duloxetine", icon: "meds/cymbalta.png", power: 16, cost: [350, 1100], minAge: 18, ant: true,
       for: { depression: 1, anxiety: 0.95, ptsd: 0.5 }, sides: ["nausea", "drowsy", "dry"], tags: ["anx", "severe"],
-      note: "Works on two brain chemicals. Also helps nerve pain.",
+      note: FL_I18N.L("MENTALHEALTH_WORKS_ON_TWO_BRAIN_CHEMICALS"),
     },
     effexor: {
-      brand: "Effexor XR", cls: "SNRI", eg: "venlafaxine", icon: "meds/effexor.png", power: 17, cost: [250, 900], minAge: 18, ant: true,
+      brand: FL_I18N.L("MENTALHEALTH_EFFEXOR_XR"), cls: FL_I18N.L("MENTALHEALTH_SNRI"), eg: "venlafaxine", icon: "meds/effexor.png", power: 17, cost: [250, 900], minAge: 18, ant: true,
       for: { depression: 1, anxiety: 0.9, ptsd: 0.4 }, sides: ["bp", "nausea", "sleep"], tags: ["severe", "anx"],
-      note: "Strong for severe depression, but it can raise blood pressure and is hard to stop.",
+      note: FL_I18N.L("MENTALHEALTH_STRONG_FOR_SEVERE_DEPRESSION_BUT"),
     },
     wellbutrin: {
-      brand: "Wellbutrin XL", cls: "Atypical (NDRI)", eg: "bupropion", icon: "meds/wellbutrin.png", power: 14, cost: [220, 800], minAge: 18, ant: true,
+      brand: FL_I18N.L("MENTALHEALTH_WELLBUTRIN_XL"), cls: FL_I18N.L("MENTALHEALTH_ATYPICAL_NDRI"), eg: "bupropion", icon: "meds/wellbutrin.png", power: 14, cost: [220, 800], minAge: 18, ant: true,
       for: { depression: 0.9 }, sides: ["jitter", "sleep", "nausea"], tags: ["energy", "nosex"],
-      note: "No sexual side effects or weight gain, and it helps energy. Can feel activating.",
+      note: FL_I18N.L("MENTALHEALTH_NO_SEXUAL_SIDE_EFFECTS_OR"),
     },
     remeron: {
-      brand: "Remeron", cls: "Atypical (tetracyclic)", eg: "mirtazapine", icon: "meds/remeron.png", power: 15, cost: [150, 600], minAge: 18, ant: true,
+      brand: FL_I18N.L("MENTALHEALTH_REMERON"), cls: FL_I18N.L("MENTALHEALTH_ATYPICAL_TETRACYCLIC"), eg: "mirtazapine", icon: "meds/remeron.png", power: 15, cost: [150, 600], minAge: 18, ant: true,
       for: { depression: 0.95, anxiety: 0.6 }, sides: ["weight", "drowsy"], tags: ["sleep", "severe"],
-      note: "Helps sleep and appetite when depression has taken both. Weight gain is common.",
+      note: FL_I18N.L("MENTALHEALTH_HELPS_SLEEP_AND_APPETITE_WHEN"),
     },
     desyrel: {
-      brand: "Desyrel", cls: "SARI", eg: "trazodone", icon: "meds/desyrel.png", power: 11, cost: [60, 300], minAge: 18, ant: true,
+      brand: FL_I18N.L("MENTALHEALTH_DESYREL"), cls: FL_I18N.L("MENTALHEALTH_SARI"), eg: "trazodone", icon: "meds/desyrel.png", power: 11, cost: [60, 300], minAge: 18, ant: true,
       for: { depression: 0.7 }, sides: ["drowsy", "dizzy"], tags: ["sleep"],
-      note: "A weaker antidepressant, mostly used at low doses to help sleep.",
+      note: FL_I18N.L("MENTALHEALTH_A_WEAKER_ANTIDEPRESSANT_MOSTLY_USED"),
     },
     paxil: {
-      brand: "Paxil", cls: "SSRI", eg: "paroxetine", icon: "meds/paxil.png", power: 16, cost: [150, 550], minAge: 18, ant: true,
+      brand: FL_I18N.L("MENTALHEALTH_PAXIL"), cls: FL_I18N.L("MENTALHEALTH_SSRI"), eg: "paroxetine", icon: "meds/paxil.png", power: 16, cost: [150, 550], minAge: 18, ant: true,
       for: { depression: 0.95, anxiety: 1, ptsd: 0.85 }, sides: ["weight", "blunting", "libido", "drowsy"], tags: ["anx", "ptsd"],
-      note: "Strong for anxiety and PTSD. The hardest SSRI to come off.",
+      note: FL_I18N.L("MENTALHEALTH_STRONG_FOR_ANXIETY_AND_PTSD"),
     },
     celexa: {
-      brand: "Celexa", cls: "SSRI", eg: "citalopram", icon: "meds/celexa.png", power: 15, cost: [90, 400], minAge: 12, ant: true,
+      brand: FL_I18N.L("MENTALHEALTH_CELEXA"), cls: FL_I18N.L("MENTALHEALTH_SSRI"), eg: "citalopram", icon: "meds/celexa.png", power: 15, cost: [90, 400], minAge: 12, ant: true,
       for: { depression: 0.95, anxiety: 0.85 }, sides: ["nausea", "drowsy", "libido"], tags: ["anx", "cheap"],
-      note: "Effective and inexpensive. Similar to Lexapro.",
+      note: FL_I18N.L("MENTALHEALTH_EFFECTIVE_AND_INEXPENSIVE_SIMILAR_TO"),
     },
     elavil: {
-      brand: "Elavil", cls: "Tricyclic (TCA)", eg: "amitriptyline", icon: "meds/elavil.png", power: 17, cost: [40, 220], minAge: 18, ant: true,
+      brand: FL_I18N.L("MENTALHEALTH_ELAVIL"), cls: FL_I18N.L("MENTALHEALTH_TRICYCLIC_TCA"), eg: "amitriptyline", icon: "meds/elavil.png", power: 17, cost: [40, 220], minAge: 18, ant: true,
       for: { depression: 1, anxiety: 0.5 }, sides: ["drowsy", "dry", "weight", "dizzy"], tags: ["severe", "sleep", "cheap"],
-      note: "Old but powerful, and cheap. Many side effects, and dangerous in overdose, so it is monitored closely.",
+      note: FL_I18N.L("MENTALHEALTH_OLD_BUT_POWERFUL_AND_CHEAP"),
     },
     trintellix: {
-      brand: "Trintellix", cls: "Multimodal", eg: "vortioxetine", icon: "meds/trintellix.png", power: 15, cost: [900, 2600], minAge: 18, ant: true,
+      brand: FL_I18N.L("MENTALHEALTH_TRINTELLIX"), cls: FL_I18N.L("MENTALHEALTH_MULTIMODAL"), eg: "vortioxetine", icon: "meds/trintellix.png", power: 15, cost: [900, 2600], minAge: 18, ant: true,
       for: { depression: 0.95, anxiety: 0.6 }, sides: ["nausea"], tags: ["nosex"],
-      note: "Newer, with fewer sexual side effects and better concentration. Expensive.",
+      note: FL_I18N.L("MENTALHEALTH_NEWER_WITH_FEWER_SEXUAL_SIDE"),
     },
     benzo: {
-      cls: "Benzodiazepine (short-term)", eg: "lorazepam", power: 15, cost: [60, 240], minAge: 18,
+      cls: FL_I18N.L("MENTALHEALTH_BENZODIAZEPINE_SHORT_TERM"), eg: "lorazepam", power: 15, cost: [60, 240], minAge: 18,
       for: { anxiety: 1 }, sides: ["drowsy", "blunting"], addict: true,
-      note: "Fast relief, but tolerance and dependence build with regular use.",
+      note: FL_I18N.L("MENTALHEALTH_FAST_RELIEF_BUT_TOLERANCE_AND"),
     },
     stim: {
-      cls: "Stimulant", eg: "methylphenidate", power: 100, cost: [500, 1900], minAge: 5,
+      cls: FL_I18N.L("MENTALHEALTH_STIMULANT"), eg: "methylphenidate", power: 100, cost: [500, 1900], minAge: 5,
       for: { adhd: 1 }, sides: ["appetite", "sleep", "jitter"],
-      note: "The best-studied ADHD treatment. Works within hours.",
+      note: FL_I18N.L("MENTALHEALTH_THE_BEST_STUDIED_ADHD_TREATMENT"),
     },
     nonstim: {
-      cls: "Non-stimulant", eg: "atomoxetine, guanfacine", power: 100, cost: [400, 1500], minAge: 6,
+      cls: "Non-stimulant", eg: FL_I18N.L("MENTALHEALTH_ATOMOXETINE_GUANFACINE"), power: 100, cost: [400, 1500], minAge: 6,
       for: { adhd: 0.65 }, sides: ["drowsy", "nausea"],
-      note: "Slower and gentler. An option when stimulants do not suit you.",
+      note: FL_I18N.L("MENTALHEALTH_SLOWER_AND_GENTLER_AN_OPTION"),
     },
     lithium: {
-      cls: "Mood stabilizer", eg: "lithium", power: 100, cost: [250, 900], minAge: 12, stab: true, labs: true,
+      cls: FL_I18N.L("MENTALHEALTH_MOOD_STABILIZER"), eg: "lithium", power: 100, cost: [250, 900], minAge: 12, stab: true, labs: true,
       for: { bipolar: 1 }, sides: ["tremor", "thirst", "weight", "blunting"],
-      note: "The classic. Needs regular blood tests.",
+      note: FL_I18N.L("MENTALHEALTH_THE_CLASSIC_NEEDS_REGULAR_BLOOD"),
     },
     lamo: {
-      cls: "Mood stabilizer", eg: "lamotrigine, valproate", power: 100, cost: [250, 900], minAge: 12, stab: true,
+      cls: FL_I18N.L("MENTALHEALTH_MOOD_STABILIZER"), eg: FL_I18N.L("MENTALHEALTH_LAMOTRIGINE_VALPROATE"), power: 100, cost: [250, 900], minAge: 12, stab: true,
       for: { bipolar: 0.9 }, sides: ["nausea", "drowsy", "weight"],
-      note: "Strong against relapse, especially into depression.",
+      note: FL_I18N.L("MENTALHEALTH_STRONG_AGAINST_RELAPSE_ESPECIALLY_INTO"),
     },
     aps: {
-      cls: "Atypical antipsychotic", eg: "quetiapine, lurasidone", power: 100, cost: [400, 1600], minAge: 12, stab: true,
+      cls: FL_I18N.L("MENTALHEALTH_ATYPICAL_ANTIPSYCHOTIC"), eg: FL_I18N.L("MENTALHEALTH_QUETIAPINE_LURASIDONE"), power: 100, cost: [400, 1600], minAge: 12, stab: true,
       for: { bipolar: 1 }, sides: ["drowsy", "weight", "blunting"],
-      note: "Calms mania quickly. Often paired with a mood stabilizer.",
+      note: FL_I18N.L("MENTALHEALTH_CALMS_MANIA_QUICKLY_OFTEN_PAIRED"),
     },
     praz: {
-      cls: "Nightmare medication", eg: "prazosin", power: 12, cost: [60, 300], minAge: 14,
+      cls: FL_I18N.L("MENTALHEALTH_NIGHTMARE_MEDICATION"), eg: "prazosin", power: 12, cost: [60, 300], minAge: 14,
       for: { ptsd: 0.75 }, sides: ["dizzy"],
-      note: "Cuts trauma nightmares. Use it alongside trauma therapy.",
+      note: FL_I18N.L("MENTALHEALTH_CUTS_TRAUMA_NIGHTMARES_USE_IT"),
     },
   };
   const SIDE = {
-    nausea: { t: "stomach upset", hea: -1 },
-    sleep: { t: "disturbed sleep", hap: -1, hea: -1 },
-    blunting: { t: "feeling emotionally flat", hap: -2 },
-    libido: { t: "a lower sex drive", hap: -1 },
-    weight: { t: "weight gain", loo: -1, hea: -1 },
-    appetite: { t: "a suppressed appetite", hea: -1 },
+    nausea: { t: FL_I18N.L("MENTALHEALTH_STOMACH_UPSET"), hea: -1 },
+    sleep: { t: FL_I18N.L("MENTALHEALTH_DISTURBED_SLEEP"), hap: -1, hea: -1 },
+    blunting: { t: FL_I18N.L("MENTALHEALTH_FEELING_EMOTIONALLY_FLAT"), hap: -2 },
+    libido: { t: FL_I18N.L("MENTALHEALTH_A_LOWER_SEX_DRIVE"), hap: -1 },
+    weight: { t: FL_I18N.L("MENTALHEALTH_WEIGHT_GAIN"), loo: -1, hea: -1 },
+    appetite: { t: FL_I18N.L("MENTALHEALTH_A_SUPPRESSED_APPETITE"), hea: -1 },
     jitter: { t: "jitteriness", hap: -1 },
-    tremor: { t: "a hand tremor", hea: -1 },
-    thirst: { t: "constant thirst", hea: -1 },
-    drowsy: { t: "daytime drowsiness", perf: -3 },
+    tremor: { t: FL_I18N.L("MENTALHEALTH_A_HAND_TREMOR"), hea: -1 },
+    thirst: { t: FL_I18N.L("MENTALHEALTH_CONSTANT_THIRST"), hea: -1 },
+    drowsy: { t: FL_I18N.L("MENTALHEALTH_DAYTIME_DROWSINESS"), perf: -3 },
     dizzy: { t: "dizziness", hea: -1 },
-    dry: { t: "dry mouth", hea: -1 },
-    bp: { t: "raised blood pressure", hea: -1 },
+    dry: { t: FL_I18N.L("MENTALHEALTH_DRY_MOUTH"), hea: -1 },
+    bp: { t: FL_I18N.L("MENTALHEALTH_RAISED_BLOOD_PRESSURE"), hea: -1 },
   };
   const medName = (id) => (MEDS[id].brand ? `${MEDS[id].brand} (${MEDS[id].eg})` : `${MEDS[id].cls} (${MEDS[id].eg})`);
   const medIcon = (id) => MEDS[id].icon || "emoji/1f48a.png";
   const MODES = {
-    weekly: { n: "Weekly sessions", s: 40, pow: 1 },
-    biweekly: { n: "Every two weeks", s: 20, pow: 0.75 },
-    monthly: { n: "Monthly check-ins", s: 10, pow: 0.45 },
-    group: { n: "Support group", s: 40, pow: 0.35, flat: true },
+    weekly: { n: FL_I18N.L("MENTALHEALTH_WEEKLY_SESSIONS"), s: 40, pow: 1 },
+    biweekly: { n: FL_I18N.L("MENTALHEALTH_EVERY_TWO_WEEKS"), s: 20, pow: 0.75 },
+    monthly: { n: FL_I18N.L("MENTALHEALTH_MONTHLY_CHECK_INS"), s: 10, pow: 0.45 },
+    group: { n: FL_I18N.L("MENTALHEALTH_SUPPORT_GROUP"), s: 40, pow: 0.35, flat: true },
   };
 
   // ------------------------------------------------------------------ conditions: create / read
@@ -311,7 +311,7 @@
   const dxOk = (r) => r.dx === true || r.dx === "wrong";
   const treatAs = (r) => (r.dx === "wrong" ? r.dxAs || "depression" : r.id);
   const dispName = (r) => COND[treatAs(r)].name;
-  const sevLabel = (r) => (r.rem ? "In remission" : load(r) >= 60 ? "Severe" : load(r) >= 30 ? "Moderate" : "Mild");
+  const sevLabel = (r) => (r.rem ? FL_I18N.L("MENTALHEALTH_IN_REMISSION") : load(r) >= 60 ? FL_I18N.L("PETS_PLUS_SEVERE") : load(r) >= 30 ? FL_I18N.L("MY_JOB_MODERATE") : FL_I18N.L("DRUG_USE_MILD"));
   const sevColor = (v) => (v >= 60 ? "#b3261e" : v >= 30 ? "#f5841f" : "#2fa03b");
   const meds = (r) => (r.meds || []).filter((x) => x.on);
 
@@ -351,7 +351,7 @@
         r.lvl = Math.max(r.lvl, 30);
       } else if (!r.dx) r.dx = true;
     }
-    for (const [n, id] of [["Anxiety", "anxiety"], ["ADHD", "adhd"], ["PTSD", "ptsd"]]) {
+    for (const [n, id] of [[FL_I18N.L("HEALTH_AND_ANXIETY"), "anxiety"], [FL_I18N.L("HEALTH_AND_ADHD"), "adhd"], [FL_I18N.L("HEALTH_AND_PTSD"), "ptsd"]]) {
       if (!has(n)) continue;
       let it = null;
       try {
@@ -587,19 +587,19 @@
         if (!r.rem && r.lvl < 10 && state.age - r.since >= 1) {
           r.rem = true;
           if (r.id === "depression") state.depressed = null;
-          if (r.id === "anxiety" || r.id === "ptsd") dropIll(r.id === "anxiety" ? "Anxiety" : "PTSD");
+          if (r.id === "anxiety" || r.id === "ptsd") dropIll(r.id === "anxiety" ? FL_I18N.L("HEALTH_AND_ANXIETY") : FL_I18N.L("HEALTH_AND_PTSD"));
           if (dxOk(r)) {
-            sayIt(`My ${COND[r.id].name.toLowerCase()} went into remission.`);
-            note(`${COND[r.id].name} went into remission.`);
+            sayIt(FL_I18N.L("MENTALHEALTH_MY_WENT_INTO_REMISSION", { TO_LOWER_CASE: COND[r.id].name.toLowerCase() }));
+            note(FL_I18N.L("MENTALHEALTH_WENT_INTO_REMISSION", { NAME: COND[r.id].name }));
             remissionCard(r);
           }
         } else if (r.rem && r.lvl >= 25) {
           r.rem = false;
           if (dxOk(r)) {
             if (r.id === "depression" && !state.depressed) state.depressed = { since: state.age, famYears: [] };
-            sayIt(`My ${COND[r.id].name.toLowerCase()} came back.`);
-            note(`${COND[r.id].name} relapsed.`);
-            card({ iconSrc: COND[r.id].icon, title: "Symptoms are back", lead: `Your ${COND[r.id].name.toLowerCase()} has returned after a stretch of feeling better. Relapse is common and it is not a failure. Getting back into treatment early makes a big difference.`, ok: () => {} });
+            sayIt(FL_I18N.L("MENTALHEALTH_MY_CAME_BACK", { TO_LOWER_CASE: COND[r.id].name.toLowerCase() }));
+            note(FL_I18N.L("MENTALHEALTH_RELAPSED", { NAME: COND[r.id].name }));
+            card({ iconSrc: COND[r.id].icon, title: FL_I18N.L("MENTALHEALTH_SYMPTOMS_ARE_BACK"), lead: FL_I18N.L("MENTALHEALTH_YOUR_HAS_RETURNED_AFTER_A", { TO_LOWER_CASE: COND[r.id].name.toLowerCase() }), ok: () => {} });
           }
         }
       }
@@ -612,8 +612,8 @@
           try {
             if (typeof addictions === "function" && !addictions().includes("pills")) {
               addictions().push("pills");
-              sayIt("I realized I could not get through the week without my pills.");
-              card({ iconSrc: "emoji/1f48a.png", title: "Dependence", lead: "Benzodiazepines work fast, but taking them regularly builds tolerance and dependence. You have found out the hard way. Talk to your psychiatrist about tapering safely; stopping suddenly can be dangerous.", ok: () => {} });
+              sayIt(FL_I18N.L("MENTALHEALTH_I_REALIZED_I_COULD_NOT"));
+              card({ iconSrc: "emoji/1f48a.png", title: FL_I18N.L("MENTALHEALTH_DEPENDENCE"), lead: "Benzodiazepines work fast, but taking them regularly builds tolerance and dependence. You have found out the hard way. Talk to your psychiatrist about tapering safely; stopping suddenly can be dangerous.", ok: () => {} });
             }
           } catch {}
         }
@@ -636,7 +636,7 @@
       r.lvl = cl(ri(45, 90) * (1 - prot * 0.5) * (r.type === "II" && r.phase === "manic" ? 0.6 : 1), 15, 95);
       r.eps = (r.eps || 0) + 1;
       if (r.phase === "manic" && ao) r.switched = true;
-      note(r.phase === "manic" ? "A manic episode." : "A depressive episode.");
+      note(r.phase === "manic" ? FL_I18N.L("MENTALHEALTH_A_MANIC_EPISODE") : FL_I18N.L("MENTALHEALTH_A_DEPRESSIVE_EPISODE"));
     } else {
       r.phase = "stable";
       r.lvl = Math.max(6, r.lvl * 0.4);
@@ -679,8 +679,8 @@
     if (!canAfford(total)) {
       m.th.lapsed = true;
       conds().forEach((r) => meds(r).forEach((x) => (x.on = false)));
-      note("Could not afford treatment.");
-      card({ iconSrc: "emoji/1f4b8.png", title: "Treatment lapsed", lead: `Your care this year would have cost ${money(total)} and you could not cover it. Therapy and medication stopped. Stopping abruptly can set symptoms back; restart treatment from the Mental Health screen once you can.`, ok: () => {} });
+      note(FL_I18N.L("MENTALHEALTH_COULD_NOT_AFFORD_TREATMENT"));
+      card({ iconSrc: "emoji/1f4b8.png", title: FL_I18N.L("MENTALHEALTH_TREATMENT_LAPSED"), lead: `Your care this year would have cost ${money(total)} and you could not cover it. Therapy and medication stopped. Stopping abruptly can set symptoms back; restart treatment from the Mental Health screen once you can.`, ok: () => {} });
       return;
     }
     pay(total);
@@ -691,7 +691,7 @@
   const card = (o) => {
     const run = () => {
       try {
-        jCard({ tag: "Mental Health", ...o });
+        jCard({ tag: FL_I18N.L("SETUP_AND_MENTAL_HEALTH"), ...o });
       } catch (e) {
         warn("card", e);
       }
@@ -701,35 +701,35 @@
   };
   const now = (o) => {
     try {
-      jCard({ tag: "Mental Health", ...o });
+      jCard({ tag: FL_I18N.L("SETUP_AND_MENTAL_HEALTH"), ...o });
     } catch (e) {
       warn("now", e);
     }
   };
   function remissionCard(r) {
-    card({ iconSrc: "found/dove.png", title: "In remission", lead: `Your ${COND[r.id].name.toLowerCase()} has eased enough that you are in remission. Staying in treatment for a while longer lowers the risk of it returning.`, ok: () => {} });
+    card({ iconSrc: "found/dove.png", title: FL_I18N.L("MENTALHEALTH_IN_REMISSION"), lead: FL_I18N.L("MENTALHEALTH_YOUR_HAS_EASED_ENOUGH_THAT", { TO_LOWER_CASE: COND[r.id].name.toLowerCase() }), ok: () => {} });
   }
 
   // ------------------------------------------------------------------ professionals
   function candidates(kind) {
     const base = kind === "ps" ? [160, 340] : [90, 190];
     return [
-      { tier: "clinic", label: kind === "ps" ? "Community clinic psychiatrist" : "Community clinic counselor", fee: price(Math.round(ri(base[0], base[1]) * 0.35)), eff: ri(15, 62) },
-      { tier: "private", label: kind === "ps" ? "Private practice psychiatrist" : "Private practice therapist", fee: price(ri(base[0], base[1])), eff: ri(30, 88) },
-      { tier: "specialist", label: kind === "ps" ? "Specialist in mood and trauma" : "Specialist in trauma and ADHD", fee: price(Math.round(ri(base[0], base[1]) * 1.8)), eff: ri(55, 98) },
+      { tier: "clinic", label: kind === "ps" ? FL_I18N.L("MENTALHEALTH_COMMUNITY_CLINIC_PSYCHIATRIST") : FL_I18N.L("MENTALHEALTH_COMMUNITY_CLINIC_COUNSELOR"), fee: price(Math.round(ri(base[0], base[1]) * 0.35)), eff: ri(15, 62) },
+      { tier: "private", label: kind === "ps" ? FL_I18N.L("MENTALHEALTH_PRIVATE_PRACTICE_PSYCHIATRIST") : FL_I18N.L("MENTALHEALTH_PRIVATE_PRACTICE_THERAPIST"), fee: price(ri(base[0], base[1])), eff: ri(30, 88) },
+      { tier: "specialist", label: kind === "ps" ? FL_I18N.L("MENTALHEALTH_SPECIALIST_IN_MOOD_AND_TRAUMA") : FL_I18N.L("MENTALHEALTH_SPECIALIST_IN_TRAUMA_AND_ADHD"), fee: price(Math.round(ri(base[0], base[1]) * 1.8)), eff: ri(55, 98) },
     ].map((c) => ({ ...c, kind, name: (kind === "ps" ? "Dr. " : "") + lastName() }));
   }
   function pickPro(kind, cb, back) {
     const cur = kind === "ps" ? S().team.ps : S().th.pro;
     const cs = candidates(kind);
-    const choices = cs.map((c) => [`${c.label} · ${feeTxt(c.fee)}/visit`, () => cb(c)]);
-    if (cur) choices.unshift([`Keep ${cur.name}`, () => cb(cur)]);
-    choices.push(["Not now", back || (() => {})]);
+    const choices = cs.map((c) => [FL_I18N.L("MENTALHEALTH_VISIT", { LABEL: c.label, FEE_TXT: feeTxt(c.fee) }), () => cb(c)]);
+    if (cur) choices.unshift([FL_I18N.L("MENTALHEALTH_KEEP", { NAME: cur.name }), () => cb(cur)]);
+    choices.push([FL_I18N.L("SPEND_EVENTS_NOT_NOW"), back || (() => {})]);
     now({
       iconSrc: "emoji/1fa7a.png",
-      title: kind === "ps" ? "Find a psychiatrist" : "Find a therapist",
-      lead: kind === "ps" ? "A psychiatrist can diagnose and prescribe. Fit matters as much as credentials; a better fit means better results." : "The relationship with your therapist is one of the strongest predictors of progress. Specialists cost more and tend to help more.",
-      rows: cs.map((c) => [c.label, `${c.name} · ${feeTxt(c.fee)}/visit`]),
+      title: kind === "ps" ? FL_I18N.L("MENTALHEALTH_FIND_A_PSYCHIATRIST") : FL_I18N.L("MENTALHEALTH_FIND_A_THERAPIST"),
+      lead: kind === "ps" ? "A psychiatrist can diagnose and prescribe. Fit matters as much as credentials; a better fit means better results." : FL_I18N.L("MENTALHEALTH_THE_RELATIONSHIP_WITH_YOUR_THERAPIST"),
+      rows: cs.map((c) => [c.label, FL_I18N.L("MENTALHEALTH_VISIT_2", { NAME: c.name, FEE_TXT: feeTxt(c.fee) })]),
       choices,
     });
   }
@@ -737,13 +737,13 @@
     const m = S();
     if (!minor()) return true;
     if (m.denied === state.age) {
-      now({ iconSrc: "emoji/1f6cb-fe0f.png", title: "Not this year", lead: "Your parents already said no this year. You can ask again next year.", ok: () => {} });
+      now({ iconSrc: "emoji/1f6cb-fe0f.png", title: FL_I18N.L("MAFIA_NOT_THIS_YEAR"), lead: FL_I18N.L("MENTALHEALTH_YOUR_PARENTS_ALREADY_SAID_NO"), ok: () => {} });
       return false;
     }
     if (ch(0.28)) {
       m.denied = state.age;
-      sayIt("I asked my parents for help, but they said I was fine.");
-      now({ iconSrc: "emoji/1f6cb-fe0f.png", title: "Turned down", lead: "Your parents do not think anything is wrong and said no. A school counselor is a place to try next, and you can ask again next year.", ok: () => {} });
+      sayIt(FL_I18N.L("MENTALHEALTH_I_ASKED_MY_PARENTS_FOR"));
+      now({ iconSrc: "emoji/1f6cb-fe0f.png", title: FL_I18N.L("MENTALHEALTH_TURNED_DOWN"), lead: FL_I18N.L("MENTALHEALTH_YOUR_PARENTS_DO_NOT_THINK"), ok: () => {} });
       return false;
     }
     return true;
@@ -755,22 +755,22 @@
     if (!parentsAgree()) return;
     const cs = candidates("th");
     const ps = candidates("ps")[1];
-    ps.label = "Psychiatric evaluation (psychiatrist)";
+    ps.label = FL_I18N.L("MENTALHEALTH_PSYCHIATRIC_EVALUATION_PSYCHIATRIST");
     const all = [cs[0], cs[1], ps];
     now({
       iconSrc: "emoji/1fa7a.png",
-      title: "Get evaluated",
-      lead: "A professional assessment can name what is going on, and it can also miss things. Psychiatrists are the most reliable for mood disorders, but they are not cheap.",
+      title: FL_I18N.L("MENTALHEALTH_GET_EVALUATED"),
+      lead: FL_I18N.L("MENTALHEALTH_A_PROFESSIONAL_ASSESSMENT_CAN_NAME"),
       rows: all.map((c) => [c.label, `${c.name} · ${feeTxt(c.fee)}`]),
       choices: [
         ...all.map((c) => [`${c.label} · ${feeTxt(c.fee)}`, () => runEval(c)]),
-        ["Not now", () => {}],
+        [FL_I18N.L("SPEND_EVENTS_NOT_NOW"), () => {}],
       ],
     });
   }
   function runEval(c) {
     const m = S();
-    if (!canAfford(c.fee)) return notice("Can't afford it", "You cannot pay for this visit right now.", null, true);
+    if (!canAfford(c.fee)) return notice(FL_I18N.L("ACCOUNT_MARKET_CAN_T_AFFORD_IT"), FL_I18N.L("MENTALHEALTH_YOU_CANNOT_PAY_FOR_THIS"), null, true);
     pay(c.fee);
     const hidden = conds().filter((r) => !dxOk(r));
     const p = cl(0.45 + c.eff / 200 + (c.kind === "ps" ? 0.12 : 0), 0.3, 0.97);
@@ -783,45 +783,45 @@
       } else r.dx = true;
       if (r.id === "depression" && r.dx === true && !state.depressed) state.depressed = { since: state.age, famYears: [] };
       found.push(r);
-      sayIt(`I was diagnosed with ${dispName(r).toLowerCase()}.`);
-      note(`Diagnosed: ${dispName(r)}.`);
+      sayIt(FL_I18N.L("MENTALHEALTH_I_WAS_DIAGNOSED_WITH", { TO_LOWER_CASE: dispName(r).toLowerCase() }));
+      note(FL_I18N.L("MENTALHEALTH_DIAGNOSED", { DISP_NAME: dispName(r) }));
     });
     snd("choice");
     if (found.length) {
       now({
         iconSrc: COND[treatAs(found[0])].icon,
-        title: "Diagnosis",
-        lead: `${c.name} went through your history and symptoms. Having a name for it is the first step: you can now plan treatment.`,
-        rows: found.map((r) => ["Diagnosis", dispName(r)]),
-        choices: [["Open Mental Health", () => openMH()], ["Later", () => {}]],
+        title: FL_I18N.L("HEALTH_AND_DIAGNOSIS"),
+        lead: FL_I18N.L("MENTALHEALTH_WENT_THROUGH_YOUR_HISTORY_AND", { NAME: c.name }),
+        rows: found.map((r) => [FL_I18N.L("HEALTH_AND_DIAGNOSIS"), dispName(r)]),
+        choices: [[FL_I18N.L("MENTALHEALTH_OPEN_MENTAL_HEALTH"), () => openMH()], [FL_I18N.L("LANDLORD_LATER"), () => {}]],
       });
     } else if (hidden.length) {
       m.stress = cl(m.stress - 3);
-      now({ iconSrc: "emoji/1f6cb-fe0f.png", title: "Nothing conclusive", lead: `${c.name} found nothing definite and suggested watching how things go. Symptoms that keep affecting your life are worth a second look.`, ok: () => {} });
+      now({ iconSrc: "emoji/1f6cb-fe0f.png", title: FL_I18N.L("MENTALHEALTH_NOTHING_CONCLUSIVE"), lead: FL_I18N.L("MENTALHEALTH_FOUND_NOTHING_DEFINITE_AND_SUGGESTED", { NAME: c.name }), ok: () => {} });
     } else {
       m.stress = cl(m.stress - 5);
-      now({ iconSrc: "emoji/1f6cb-fe0f.png", title: "No disorder found", lead: `${c.name} found no mental health condition. What you are feeling fits stress and a hard stretch, and it is real and worth looking after.`, ok: () => {} });
+      now({ iconSrc: "emoji/1f6cb-fe0f.png", title: FL_I18N.L("MENTALHEALTH_NO_DISORDER_FOUND"), lead: FL_I18N.L("MENTALHEALTH_FOUND_NO_MENTAL_HEALTH_CONDITION", { NAME: c.name }), ok: () => {} });
     }
   }
   function secondOpinion(r) {
     const m = S();
     const go = (ps) => {
       m.team.ps = ps;
-      if (!canAfford(ps.fee)) return notice("Can't afford it", "You cannot pay for this visit right now.", null, true);
+      if (!canAfford(ps.fee)) return notice(FL_I18N.L("ACCOUNT_MARKET_CAN_T_AFFORD_IT"), FL_I18N.L("MENTALHEALTH_YOU_CANNOT_PAY_FOR_THIS"), null, true);
       pay(ps.fee);
       if (r.dx === "wrong" && ch(0.3 + ps.eff / 250 + (r.switched ? 0.5 : 0))) {
         r.dx = true;
         delete r.dxAs;
-        sayIt("I was re-diagnosed with bipolar disorder.");
-        note("Re-diagnosed: bipolar disorder.");
+        sayIt(FL_I18N.L("MENTALHEALTH_I_WAS_RE_DIAGNOSED_WITH"));
+        note(FL_I18N.L("MENTALHEALTH_RE_DIAGNOSED_BIPOLAR_DISORDER"));
         now({
           iconSrc: COND.bipolar.icon,
-          title: "A different diagnosis",
-          lead: `${ps.name} looked at the whole picture, including the high periods you had not thought to mention. This is bipolar disorder, not depression alone. It explains why antidepressants did not hold, and treatment changes: a mood stabilizer matters most.`,
-          choices: [["Review treatment", () => openCond(r)], ["Later", () => {}]],
+          title: FL_I18N.L("MENTALHEALTH_A_DIFFERENT_DIAGNOSIS"),
+          lead: FL_I18N.L("MENTALHEALTH_LOOKED_AT_THE_WHOLE_PICTURE", { NAME: ps.name }),
+          choices: [[FL_I18N.L("MENTALHEALTH_REVIEW_TREATMENT"), () => openCond(r)], [FL_I18N.L("LANDLORD_LATER"), () => {}]],
         });
       } else {
-        now({ iconSrc: "emoji/1f6cb-fe0f.png", title: "Second opinion", lead: `${ps.name} agrees with the current diagnosis for now. Tell your clinicians about any periods of very little sleep, racing thoughts or reckless spending; those change the picture.`, ok: () => {} });
+        now({ iconSrc: "emoji/1f6cb-fe0f.png", title: FL_I18N.L("SALON_SURGERY_SECOND_OPINION"), lead: `${ps.name} agrees with the current diagnosis for now. Tell your clinicians about any periods of very little sleep, racing thoughts or reckless spending; those change the picture.`, ok: () => {} });
       }
     };
     if (m.team.ps) go(m.team.ps);
@@ -838,8 +838,8 @@
       return x.s * (x.flat ? price(12) : pro ? pro.fee : price(120));
     };
     const rows = th.on
-      ? [["Plan", md.n], ["Therapist", th.pro ? `${th.pro.name} (${th.pro.label})` : "Support group"], ["Yearly cost", feeTxt(costOf(th.mode, th.pro))], ...(th.lapsed ? [["Status", "Paused (could not pay)"]] : [])]
-      : [["Plan", "No therapy right now"]];
+      ? [[FL_I18N.L("SERIAL_KILLER_PLAN"), md.n], [FL_I18N.L("ACCOUNT_MARKET_THERAPIST"), th.pro ? `${th.pro.name} (${th.pro.label})` : FL_I18N.L("MENTALHEALTH_SUPPORT_GROUP")], [FL_I18N.L("MENTALHEALTH_YEARLY_COST"), feeTxt(costOf(th.mode, th.pro))], ...(th.lapsed ? [[FL_I18N.L("MONEY_AND_STATUS_2"), FL_I18N.L("MENTALHEALTH_PAUSED_COULD_NOT_PAY")]] : [])]
+      : [[FL_I18N.L("SERIAL_KILLER_PLAN"), FL_I18N.L("MENTALHEALTH_NO_THERAPY_RIGHT_NOW")]];
     const start = (mode) => {
       if (mode === "group") return begin(mode, null);
       if (th.pro) return begin(mode, th.pro);
@@ -848,29 +848,29 @@
     const begin = (mode, pro) => {
       if (!parentsAgree()) return;
       const cost = costOf(mode, pro);
-      if (!canAfford(cost)) return notice("Can't afford it", `A year of this costs ${money(cost)}. You cannot cover it right now.`, null, true);
+      if (!canAfford(cost)) return notice(FL_I18N.L("ACCOUNT_MARKET_CAN_T_AFFORD_IT"), FL_I18N.L("MENTALHEALTH_A_YEAR_OF_THIS_COSTS", { MONEY: money(cost) }), null, true);
       th.on = true;
       th.mode = mode;
       th.pro = pro;
       th.lapsed = false;
-      sayIt(pro ? `I started seeing ${pro.name} for therapy.` : "I joined a support group.");
-      note(pro ? `Started therapy with ${pro.name}.` : "Joined a support group.");
+      sayIt(pro ? FL_I18N.L("MENTALHEALTH_I_STARTED_SEEING_FOR_THERAPY", { NAME: pro.name }) : FL_I18N.L("MENTALHEALTH_I_JOINED_A_SUPPORT_GROUP"));
+      note(pro ? FL_I18N.L("MENTALHEALTH_STARTED_THERAPY_WITH", { NAME: pro.name }) : FL_I18N.L("MENTALHEALTH_JOINED_A_SUPPORT_GROUP"));
       snd("choice");
-      notice("Therapy", pro ? `You start seeing ${pro.name}. Progress is gradual; the first sessions are often the hardest.` : "You join a peer support group. It will not replace treatment, but it helps to hear you are not alone.", () => openMH(), true);
+      notice(FL_I18N.L("ACCOUNT_MARKET_THERAPY"), pro ? `You start seeing ${pro.name}. Progress is gradual; the first sessions are often the hardest.` : FL_I18N.L("MENTALHEALTH_YOU_JOIN_A_PEER_SUPPORT"), () => openMH(), true);
     };
     const choices = Object.keys(MODES).map((k) => [`${MODES[k].n} · ${feeTxt(costOf(k, th.pro))}/yr`, () => start(k)]);
-    if (th.pro && th.mode !== "group") choices.push([`Change therapist`, () => pickPro("th", (pro) => begin(th.mode, pro), openTherapy)]);
-    if (th.on) choices.push(["Stop therapy", () => {
+    if (th.pro && th.mode !== "group") choices.push([FL_I18N.L("MENTALHEALTH_CHANGE_THERAPIST"), () => pickPro("th", (pro) => begin(th.mode, pro), openTherapy)]);
+    if (th.on) choices.push([FL_I18N.L("MENTALHEALTH_STOP_THERAPY"), () => {
       th.on = false;
-      note("Stopped therapy.");
-      sayIt("I stopped going to therapy.");
+      note(FL_I18N.L("MENTALHEALTH_STOPPED_THERAPY"));
+      sayIt(FL_I18N.L("MENTALHEALTH_I_STOPPED_GOING_TO_THERAPY"));
       openMH();
     }]);
-    choices.push(["Back", () => openMH()]);
+    choices.push([FL_I18N.L("WAR_AND_BACK"), () => openMH()]);
     now({
       iconSrc: "emoji/1f6cb-fe0f.png",
-      title: "Therapy",
-      lead: "Talk therapy works for depression, anxiety and trauma, and it supports every other treatment. More frequent sessions and a better-matched therapist help more. Costs are per year.",
+      title: FL_I18N.L("ACCOUNT_MARKET_THERAPY"),
+      lead: FL_I18N.L("MENTALHEALTH_TALK_THERAPY_WORKS_FOR_DEPRESSION"),
       rows,
       choices,
     });
@@ -891,7 +891,7 @@
     if (!m.team.ps) return pickPro("ps", (ps) => ((m.team.ps = ps), openMeds(r)), () => openCond(r));
     if (!parentsAgree()) return;
     const list = eligibleMeds(r);
-    if (!list.length) return now({ iconSrc: "emoji/1f48a.png", title: "Medication", lead: "There is nothing more to add for you right now.", ok: () => openCond(r) });
+    if (!list.length) return now({ iconSrc: "emoji/1f48a.png", title: FL_I18N.L("FAMILY_TREE_MEDICATION"), lead: FL_I18N.L("MENTALHEALTH_THERE_IS_NOTHING_MORE_TO"), ok: () => openCond(r) });
     openMedList(r, list);
   }
 
@@ -910,18 +910,18 @@
       const tg = d.tags || [];
       const why = [];
       let s = (d.for[t] || 0) * 10 + (d.power || 0) / 20;
-      if (act("anxiety") && tg.includes("anx")) (s += 3), why.push("it also treats your anxiety");
-      if (act("ptsd") && tg.includes("ptsd")) (s += 3), why.push("it helps with trauma symptoms");
-      if (act("adhd") && tg.includes("energy")) (s += 2), why.push("it helps energy and focus");
-      if ((m.stress >= 60 || load(r) >= 60) && tg.includes("sleep")) (s += 2.5), why.push("it helps sleep and appetite");
-      if (load(r) >= 60 && tg.includes("severe")) (s += 2), why.push("your depression is severe and this is a stronger option");
-      if (state.age < 18) tg.includes("kid") ? ((s += 4), why.push("it is the usual choice for young people")) : (s -= 3);
+      if (act("anxiety") && tg.includes("anx")) (s += 3), why.push(FL_I18N.L("MENTALHEALTH_IT_ALSO_TREATS_YOUR_ANXIETY"));
+      if (act("ptsd") && tg.includes("ptsd")) (s += 3), why.push(FL_I18N.L("MENTALHEALTH_IT_HELPS_WITH_TRAUMA_SYMPTOMS"));
+      if (act("adhd") && tg.includes("energy")) (s += 2), why.push(FL_I18N.L("MENTALHEALTH_IT_HELPS_ENERGY_AND_FOCUS"));
+      if ((m.stress >= 60 || load(r) >= 60) && tg.includes("sleep")) (s += 2.5), why.push(FL_I18N.L("MENTALHEALTH_IT_HELPS_SLEEP_AND_APPETITE"));
+      if (load(r) >= 60 && tg.includes("severe")) (s += 2), why.push(FL_I18N.L("MENTALHEALTH_YOUR_DEPRESSION_IS_SEVERE_AND"));
+      if (state.age < 18) tg.includes("kid") ? ((s += 4), why.push(FL_I18N.L("MENTALHEALTH_IT_IS_THE_USUAL_CHOICE"))) : (s -= 3);
       if (tried.includes(k)) s -= 6;
       const clash = d.sides.filter((x) => bad.includes(x)).length;
       if (clash) (s -= 2 * clash), why.push("");
-      if (bad.includes("libido") && tg.includes("nosex")) (s += 3), why.push("it avoids the sexual side effects that bothered you before");
+      if (bad.includes("libido") && tg.includes("nosex")) (s += 3), why.push(FL_I18N.L("MENTALHEALTH_IT_AVOIDS_THE_SEXUAL_SIDE"));
       if (bad.includes("weight") && tg.includes("nosex")) s += 1;
-      if (!costFree() && tg.includes("cheap")) (s += 1), why.push("it is affordable");
+      if (!costFree() && tg.includes("cheap")) (s += 1), why.push(FL_I18N.L("MENTALHEALTH_IT_IS_AFFORDABLE"));
       s += rnd() * ((100 - ps.eff) / 22);
       if (!best || s > best.s) best = { id: k, s, why: why.filter(Boolean).slice(0, 2) };
     });
@@ -932,7 +932,7 @@
     const rec = recommend(r, list);
     m.recMed = rec ? rec.id : null;
     snd("choice");
-    sTitle.textContent = "MEDICATION";
+    sTitle.textContent = FL_I18N.L("MENTALHEALTH_MEDICATION");
     if (typeof sSub !== "undefined" && sSub && sSub.style) sSub.style.display = "none";
     sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;";
     sBack.onclick = () => openCond(r);
@@ -942,10 +942,10 @@
     };
     let h = "";
     if (rec) {
-      h += `<div class="sec">${esc(m.team.ps.name)} recommends</div>` + row(rec.id, true);
-      h += `<div class="mm-foot" style="padding:6px 14px;text-align:left">${rec.why.length ? "Why: " + esc(rec.why.join(" and ")) + "." : "A sensible first step for you."} How well any drug works still varies from person to person.</div>`;
+      h += `<div class="sec">${FL_I18N.L("MENTALHEALTH_RECOMMENDS", { ESC: esc(m.team.ps.name) })}</div>` + row(rec.id, true);
+      h += `<div class="mm-foot" style="padding:6px 14px;text-align:left">${FL_I18N.L("MENTALHEALTH_HOW_WELL_ANY_DRUG_WORKS", { VALUE: rec.why.length ? "Why: " + esc(rec.why.join(" and ")) + "." : FL_I18N.L("MENTALHEALTH_A_SENSIBLE_FIRST_STEP_FOR") })}</div>`;
     }
-    h += `<div class="sec">All options for ${esc(dispName(r).toLowerCase())}</div>` + list.filter((k) => !rec || k !== rec.id).map((k) => row(k, false)).join("");
+    h += `<div class="sec">${FL_I18N.L("MENTALHEALTH_ALL_OPTIONS_FOR", { ESC: esc(dispName(r).toLowerCase()) })}</div>` + list.filter((k) => !rec || k !== rec.id).map((k) => row(k, false)).join("");
     sList.innerHTML = h;
     sList.querySelectorAll("[data-med]").forEach((el) => (el.onclick = () => medDetail(r, el.dataset.med)));
     sList.scrollTop = 0;
@@ -958,13 +958,13 @@
     now({
       iconSrc: medIcon(k),
       title: d.brand || d.cls,
-      lead: `${d.cls} · ${d.eg}. ${d.note}${isRec ? ` ${m.team.ps.name} recommends this one for you.` : ""}`,
+      lead: `${d.cls} · ${d.eg}. ${d.note}${isRec ? FL_I18N.L("MENTALHEALTH_RECOMMENDS_THIS_ONE_FOR_YOU", { NAME: m.team.ps.name }) : ""}`,
       rows: [
-        ["Common side effects", d.sides.map((s) => SIDE[s].t).join(", ")],
-        ["Treats", Object.keys(d.for).map((c) => COND[c].name).join(", ")],
-        ["Typical yearly cost", feeTxt(Math.round(price(Math.round((d.cost[0] + d.cost[1]) / 2))))],
+        [FL_I18N.L("MENTALHEALTH_COMMON_SIDE_EFFECTS"), d.sides.map((s) => SIDE[s].t).join(", ")],
+        [FL_I18N.L("MENTALHEALTH_TREATS"), Object.keys(d.for).map((c) => COND[c].name).join(", ")],
+        [FL_I18N.L("MENTALHEALTH_TYPICAL_YEARLY_COST"), feeTxt(Math.round(price(Math.round((d.cost[0] + d.cost[1]) / 2))))],
       ],
-      choices: [[`Start ${d.brand || d.cls}`, () => startMed(r, k)], ["Back to the list", () => openMeds(r)]],
+      choices: [[FL_I18N.L("MENTALHEALTH_START", { BRAND: d.brand || d.cls }), () => startMed(r, k)], [FL_I18N.L("ADOPTION_BACK_TO_THE_LIST"), () => openMeds(r)]],
     });
   }
   function startMed(r, k) {
@@ -979,16 +979,16 @@
     const cost = annualCost();
     if (!canAfford(cost)) {
       r.meds.pop();
-      return notice("Can't afford it", `Your total yearly care would come to ${money(cost)}. You cannot cover it right now.`, null, true);
+      return notice(FL_I18N.L("ACCOUNT_MARKET_CAN_T_AFFORD_IT"), FL_I18N.L("MENTALHEALTH_YOUR_TOTAL_YEARLY_CARE_WOULD", { MONEY: money(cost) }), null, true);
     }
-    sayIt(`I started taking ${d.brand || d.eg.split(",")[0]}.`);
-    note(`Started ${d.brand || d.cls}.`);
+    sayIt(FL_I18N.L("MENTALHEALTH_I_STARTED_TAKING", { BRAND: d.brand || d.eg.split(",")[0] }));
+    note(FL_I18N.L("MENTALHEALTH_STARTED", { BRAND: d.brand || d.cls }));
     snd("choice");
     now({
       iconSrc: medIcon(k),
-      title: "Medication started",
-      lead: `${m.team.ps.name} prescribes ${medName(k)}, a ${d.cls}. ${d.note} Take it as directed and do not stop suddenly without talking to your psychiatrist.`,
-      rows: [["Yearly cost (with visits)", feeTxt(annualCost())]],
+      title: FL_I18N.L("MENTALHEALTH_MEDICATION_STARTED"),
+      lead: FL_I18N.L("MENTALHEALTH_PRESCRIBES_A_TAKE_IT_AS", { NAME: m.team.ps.name, MED_NAME: medName(k), CLS: d.cls, NOTE: d.note }),
+      rows: [[FL_I18N.L("MENTALHEALTH_YEARLY_COST_WITH_VISITS"), feeTxt(annualCost())]],
       ok: () => openCond(r),
     });
   }
@@ -997,22 +997,22 @@
     const sideTxt = (x.side || []).map((s) => SIDE[s].t).join(" and ");
     now({
       iconSrc: medIcon(x.id),
-      title: "Medication review",
-      lead: why || `Time to review your medication (${medName(x.id)}). ${sideTxt ? `You have noticed ${sideTxt}.` : "You are not noticing side effects."}`,
-      rows: [["Medication", `${medName(x.id)} · ${d.cls}`], ["Taking it for", `${x.yrs || 0} year${x.yrs === 1 ? "" : "s"}`], ["Side effects", sideTxt || "None noticed"]],
+      title: FL_I18N.L("MENTALHEALTH_MEDICATION_REVIEW"),
+      lead: why || FL_I18N.L("MENTALHEALTH_TIME_TO_REVIEW_YOUR_MEDICATION", { MED_NAME: medName(x.id), VALUE: sideTxt ? FL_I18N.L("MENTALHEALTH_YOU_HAVE_NOTICED", { SIDE_TXT: sideTxt }) : FL_I18N.L("MENTALHEALTH_YOU_ARE_NOT_NOTICING_SIDE") }),
+      rows: [[FL_I18N.L("FAMILY_TREE_MEDICATION"), `${medName(x.id)} · ${d.cls}`], [FL_I18N.L("MENTALHEALTH_TAKING_IT_FOR"), FL_I18N.L("MENTALHEALTH_YEAR", { YRS: x.yrs || 0, VALUE: x.yrs === 1 ? "" : "s" })], [FL_I18N.L("MENTALHEALTH_SIDE_EFFECTS"), sideTxt || FL_I18N.L("MENTALHEALTH_NONE_NOTICED")]],
       choices: [
-        ["Keep taking it", () => {
+        [FL_I18N.L("MENTALHEALTH_KEEP_TAKING_IT"), () => {
           x.asked = state.age;
         }],
-        ["Switch with my psychiatrist", () => {
+        [FL_I18N.L("MENTALHEALTH_SWITCH_WITH_MY_PSYCHIATRIST"), () => {
           x.on = false;
           rememberBad(r, x);
-          note("Switched medication.");
-          sayIt("My psychiatrist and I changed my medication.");
+          note(FL_I18N.L("MENTALHEALTH_SWITCHED_MEDICATION"));
+          sayIt(FL_I18N.L("MENTALHEALTH_MY_PSYCHIATRIST_AND_I_CHANGED"));
           openMeds(r);
         }],
-        ["Taper off with my psychiatrist", () => stopMed(r, x, "taper")],
-        ["Stop on my own", () => stopMed(r, x, "cold")],
+        [FL_I18N.L("MENTALHEALTH_TAPER_OFF_WITH_MY_PSYCHIATRIST"), () => stopMed(r, x, "taper")],
+        [FL_I18N.L("MENTALHEALTH_STOP_ON_MY_OWN"), () => stopMed(r, x, "cold")],
       ],
     });
   }
@@ -1025,16 +1025,16 @@
     const d = MEDS[x.id];
     x.on = false;
     rememberBad(r, x);
-    note(how === "taper" ? "Tapered off medication." : "Stopped medication abruptly.");
+    note(how === "taper" ? FL_I18N.L("MENTALHEALTH_TAPERED_OFF_MEDICATION") : FL_I18N.L("MENTALHEALTH_STOPPED_MEDICATION_ABRUPTLY"));
     if (how === "cold") {
       r.lvl = cl(r.lvl + ri(10, 25));
       if (r.id === "bipolar") r.relapseBoost = 0.25;
       if (d.ant) fxStats({ hap: -3 });
-      sayIt("I stopped taking my medication on my own.");
-      card({ iconSrc: "emoji/1f48a.png", title: "Stopping suddenly", lead: "Coming off medication abruptly often brings symptoms back harder, plus withdrawal-like effects. Feeling better usually means the medication is working, not that it is no longer needed.", ok: () => {} });
+      sayIt(FL_I18N.L("MENTALHEALTH_I_STOPPED_TAKING_MY_MEDICATION"));
+      card({ iconSrc: "emoji/1f48a.png", title: FL_I18N.L("MENTALHEALTH_STOPPING_SUDDENLY"), lead: FL_I18N.L("MENTALHEALTH_COMING_OFF_MEDICATION_ABRUPTLY_OFTEN"), ok: () => {} });
     } else {
       r.lvl = cl(r.lvl + ri(0, 6));
-      sayIt("I tapered off my medication with my psychiatrist.");
+      sayIt(FL_I18N.L("MENTALHEALTH_I_TAPERED_OFF_MY_MEDICATION"));
     }
     if (typeof sTitle !== "undefined" && sTitle.textContent === "MENTAL HEALTH") openMH();
   }
@@ -1045,23 +1045,23 @@
     const L = Math.round(load(r));
     const ms = meds(r);
     const choices = [];
-    if (!r.rem || ms.length) choices.push([m.th.on ? "Therapy plan" : "Start therapy", () => openTherapy()]);
-    if (eligibleMeds(r).length) choices.push(["Start medication", () => openMeds(r)]);
-    ms.forEach((x) => choices.push([`Review: ${MEDS[x.id].brand || MEDS[x.id].cls}`, () => reviewMed(r, x)]));
-    if (r.dx === "wrong" || (r.id === "bipolar" && dxOk(r)) || (r.id === "depression" && ms.length && !ms.some((x) => x.resp > 0.5))) choices.push(["Ask for a second opinion", () => secondOpinion(r)]);
-    choices.push(["Learn about it", () => now({ iconSrc: COND[treatAs(r)].icon, title: dispName(r), lead: COND[treatAs(r)].info, ok: () => openCond(r) })]);
-    choices.push(["Back", () => openMH()]);
+    if (!r.rem || ms.length) choices.push([m.th.on ? FL_I18N.L("MENTALHEALTH_THERAPY_PLAN") : FL_I18N.L("MENTALHEALTH_START_THERAPY"), () => openTherapy()]);
+    if (eligibleMeds(r).length) choices.push([FL_I18N.L("MENTALHEALTH_START_MEDICATION"), () => openMeds(r)]);
+    ms.forEach((x) => choices.push([FL_I18N.L("MENTALHEALTH_REVIEW", { BRAND: MEDS[x.id].brand || MEDS[x.id].cls }), () => reviewMed(r, x)]));
+    if (r.dx === "wrong" || (r.id === "bipolar" && dxOk(r)) || (r.id === "depression" && ms.length && !ms.some((x) => x.resp > 0.5))) choices.push([FL_I18N.L("MENTALHEALTH_ASK_FOR_A_SECOND_OPINION"), () => secondOpinion(r)]);
+    choices.push([FL_I18N.L("MENTALHEALTH_LEARN_ABOUT_IT"), () => now({ iconSrc: COND[treatAs(r)].icon, title: dispName(r), lead: COND[treatAs(r)].info, ok: () => openCond(r) })]);
+    choices.push([FL_I18N.L("WAR_AND_BACK"), () => openMH()]);
     now({
       iconSrc: COND[treatAs(r)].icon,
       title: dispName(r),
-      lead: r.id === "bipolar" && r.dx === true ? `Bipolar ${r.type}. ${r.phase === "manic" ? "You are in a manic phase." : r.phase === "depressed" ? "You are in a depressive phase." : "You are stable at the moment."}` : r.rem ? "In remission. Staying in treatment lowers the risk of relapse." : "Symptoms respond to treatment. Keep at it.",
+      lead: r.id === "bipolar" && r.dx === true ? FL_I18N.L("MENTALHEALTH_BIPOLAR", { TYPE: r.type, L: r.phase === "manic" ? FL_I18N.L("MENTALHEALTH_YOU_ARE_IN_A_MANIC") : r.phase === "depressed" ? FL_I18N.L("MENTALHEALTH_YOU_ARE_IN_A_DEPRESSIVE") : FL_I18N.L("MENTALHEALTH_YOU_ARE_STABLE_AT_THE") }) : r.rem ? FL_I18N.L("MENTALHEALTH_IN_REMISSION_STAYING_IN_TREATMENT") : FL_I18N.L("MENTALHEALTH_SYMPTOMS_RESPOND_TO_TREATMENT_KEEP"),
       rows: [
-        ["Severity", sevLabel(r)],
-        ["Since", `age ${r.since}`],
-        ["Therapy", m.th.on && !m.th.lapsed ? `${MODES[m.th.mode].n}${m.th.pro ? " with " + m.th.pro.name : ""}` : "None"],
-        ["Medication", ms.length ? ms.map((x) => MEDS[x.id].brand || MEDS[x.id].cls).join(", ") : "None"],
+        [FL_I18N.L("MENTALHEALTH_SEVERITY"), sevLabel(r)],
+        [FL_I18N.L("MENTALHEALTH_SINCE"), `age ${r.since}`],
+        [FL_I18N.L("ACCOUNT_MARKET_THERAPY"), m.th.on && !m.th.lapsed ? `${MODES[m.th.mode].n}${m.th.pro ? " with " + m.th.pro.name : ""}` : FL_I18N.L("JOBS_NONE")],
+        [FL_I18N.L("FAMILY_TREE_MEDICATION"), ms.length ? ms.map((x) => MEDS[x.id].brand || MEDS[x.id].cls).join(", ") : FL_I18N.L("JOBS_NONE")],
       ],
-      bars: [["Symptoms", Math.max(3, L), sevColor(L)]],
+      bars: [[FL_I18N.L("MENTALHEALTH_SYMPTOMS"), Math.max(3, L), sevColor(L)]],
       choices,
     });
   }
@@ -1069,7 +1069,7 @@
   // ------------------------------------------------------------------ self care, support
   function selfCare() {
     const m = S();
-    if (m.care === state.age) return now({ iconSrc: "emoji/1f9d8.png", title: "Self-care", lead: "You already made time for yourself this year. Small habits matter, and they work through repetition over the years.", ok: () => {} });
+    if (m.care === state.age) return now({ iconSrc: "emoji/1f9d8.png", title: "Self-care", lead: FL_I18N.L("MENTALHEALTH_YOU_ALREADY_MADE_TIME_FOR"), ok: () => {} });
     const done = (txt, st, extra) => {
       m.care = state.age;
       m.stress = cl(m.stress - st);
@@ -1081,28 +1081,28 @@
     now({
       iconSrc: "emoji/1f9d8.png",
       title: "Self-care",
-      lead: "Once a year you can commit to one habit. It does not replace treatment, but it makes everything else work better.",
+      lead: FL_I18N.L("MENTALHEALTH_ONCE_A_YEAR_YOU_CAN"),
       choices: [
-        ["Exercise regularly", () => done("You build a routine of regular exercise. Your body and your mood thank you.", 6, () => fxStats({ hea: ri(2, 4) }))],
-        ["Fix my sleep", () => done("Consistent bedtimes and less screen time. Your days feel less heavy.", 6, () => fxStats({ hap: ri(1, 3) }))],
-        ["Mindfulness and journaling", () => done("A few quiet minutes a day to sort your thoughts. It helps you notice patterns before they spiral.", 5, () => conds().forEach((r) => r.id === "ptsd" && (r.lvl = cl(r.lvl - 2))))],
-        ["Reconnect with someone", () => {
+        [FL_I18N.L("MENTALHEALTH_EXERCISE_REGULARLY"), () => done(FL_I18N.L("MENTALHEALTH_YOU_BUILD_A_ROUTINE_OF"), 6, () => fxStats({ hea: ri(2, 4) }))],
+        [FL_I18N.L("MENTALHEALTH_FIX_MY_SLEEP"), () => done(FL_I18N.L("MENTALHEALTH_CONSISTENT_BEDTIMES_AND_LESS_SCREEN"), 6, () => fxStats({ hap: ri(1, 3) }))],
+        [FL_I18N.L("MENTALHEALTH_MINDFULNESS_AND_JOURNALING"), () => done(FL_I18N.L("MENTALHEALTH_A_FEW_QUIET_MINUTES_A"), 5, () => conds().forEach((r) => r.id === "ptsd" && (r.lvl = cl(r.lvl - 2))))],
+        [FL_I18N.L("MENTALHEALTH_RECONNECT_WITH_SOMEONE"), () => {
           const ones = closeOnes();
-          done("You make time for someone who matters. Being seen and heard is protective.", 5, () => ones.length && (pick(ones).rel = cl(pick(ones).rel + ri(4, 10))));
+          done(FL_I18N.L("MENTALHEALTH_YOU_MAKE_TIME_FOR_SOMEONE"), 5, () => ones.length && (pick(ones).rel = cl(pick(ones).rel + ri(4, 10))));
         }],
-        ["Back", () => {}],
+        [FL_I18N.L("WAR_AND_BACK"), () => {}],
       ],
     });
   }
   function talkToSomeone(next) {
     const ones = closeOnes();
-    if (!ones.length) return notice("Nobody close", "You do not have anyone close enough to talk to right now. A support group or a crisis line are good places to start.", null, true);
+    if (!ones.length) return notice(FL_I18N.L("MENTALHEALTH_NOBODY_CLOSE"), FL_I18N.L("MENTALHEALTH_YOU_DO_NOT_HAVE_ANYONE"), null, true);
     const p = ones.sort((a, b) => b.rel - a.rel)[0];
     p.rel = cl(p.rel + ri(3, 8));
     const m = S();
     m.stress = cl(m.stress - 6);
     conds().forEach((r) => ((r.id === "depression" || r.id === "anxiety") && (r.lvl = cl(r.lvl - 3))));
-    notice("You opened up", "You finally told someone close to you how bad things have been. They listened, and they did not judge you. It does not fix everything, but the weight is lighter.", next || null, true);
+    notice(FL_I18N.L("MENTALHEALTH_YOU_OPENED_UP"), FL_I18N.L("MENTALHEALTH_YOU_FINALLY_TOLD_SOMEONE_CLOSE"), next || null, true);
   }
 
   // ------------------------------------------------------------------ the Mental Health screen
@@ -1116,36 +1116,36 @@
     if (typeof screen === "undefined" || typeof sList === "undefined") return;
     const m = S();
     snd("choice");
-    sTitle.textContent = "MENTAL HEALTH";
+    sTitle.textContent = FL_I18N.L("MENTALHEALTH_MENTAL_HEALTH");
     if (typeof sSub !== "undefined" && sSub && sSub.style) sSub.style.display = "none";
     sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;";
     sBack.onclick = () => (typeof openActivities === "function" ? openActivities() : screen.classList.remove("open"));
     const mind = typeof mindOf === "function" ? mindOf() : null;
     const row = (id, ic, t, s, dis) => `<div class="row${dis ? " dis" : ""}" data-mh="${id}"><img src="${ic}" alt="" style="object-fit:contain"><div class="t"><b>${esc(t)}</b><span>${s}</span></div>${dis ? "" : chev()}</div>`;
-    let h = `<div class="sec">How you are doing</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px">` +
-      bar("Stress", m.stress, sevColor(m.stress)) +
-      (mind ? bar("Mental health", mind.mh, mind.mh >= 60 ? "#2fa03b" : mind.mh >= 35 ? "#f5841f" : "#b3261e") : "") +
+    let h = `<div class="sec">${FL_I18N.L("MENTALHEALTH_HOW_YOU_ARE_DOING")}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px">` +
+      bar(FL_I18N.L("JOBS_AND_STRESS"), m.stress, sevColor(m.stress)) +
+      (mind ? bar(FL_I18N.L("ACCOUNT_MARKET_MENTAL_HEALTH"), mind.mh, mind.mh >= 60 ? "#2fa03b" : mind.mh >= 35 ? "#f5841f" : "#b3261e") : "") +
       `</div>`;
     const known = conds().filter(dxOk);
     const hidden = conds().filter((r) => !dxOk(r) && load(r) >= 20);
-    h += `<div class="sec">Conditions</div>`;
-    if (!known.length && !hidden.length) h += row("", "emoji/1f9e0.png", "Nothing diagnosed", "No conditions on record. Evaluations are open to anyone.", true);
+    h += `<div class="sec">${FL_I18N.L("ACCOUNT_MARKET_CONDITIONS")}</div>`;
+    if (!known.length && !hidden.length) h += row("", "emoji/1f9e0.png", FL_I18N.L("MENTALHEALTH_NOTHING_DIAGNOSED"), FL_I18N.L("MENTALHEALTH_NO_CONDITIONS_ON_RECORD_EVALUATIONS"), true);
     known.forEach((r) => {
       const L = Math.round(load(r));
-      h += row(`c:${r.id}`, COND[treatAs(r)].icon, dispName(r), `${sevLabel(r)}${meds(r).length ? " · on medication" : ""}<i style="display:block;height:6px;border-radius:3px;background:#0002;overflow:hidden;margin-top:4px"><u style="display:block;height:100%;width:${Math.max(3, L)}%;background:${sevColor(L)}"></u></i>`);
+      h += row(`c:${r.id}`, COND[treatAs(r)].icon, dispName(r), `${sevLabel(r)}${meds(r).length ? FL_I18N.L("MENTALHEALTH_ON_MEDICATION") : ""}<i style="display:block;height:6px;border-radius:3px;background:#0002;overflow:hidden;margin-top:4px"><u style="display:block;height:100%;width:${Math.max(3, L)}%;background:${sevColor(L)}"></u></i>`);
     });
-    if (hidden.length) h += row("eval", "emoji/2753.png", "Something feels off", "You have symptoms that nobody has named yet. An evaluation can help.");
-    h += `<div class="sec">Care</div>`;
-    h += row("eval", "emoji/1fa7a.png", "Get evaluated", "A professional assessment for symptoms or a diagnosis");
-    h += row("therapy", "emoji/1f6cb-fe0f.png", "Therapy", m.th.on ? `${MODES[m.th.mode].n}${m.th.lapsed ? " (paused)" : ""}` : "Talk therapy and support groups");
-    h += row("selfcare", "emoji/1f9d8.png", "Self-care", m.care === state.age ? "Done for this year" : "One healthy habit per year");
-    h += row("talk", "emoji/1f4ac.png", "Talk to someone close", "Open up to the people who matter");
+    if (hidden.length) h += row("eval", "emoji/2753.png", FL_I18N.L("MENTALHEALTH_SOMETHING_FEELS_OFF"), FL_I18N.L("MENTALHEALTH_YOU_HAVE_SYMPTOMS_THAT_NOBODY"));
+    h += `<div class="sec">${FL_I18N.L("MENTALHEALTH_CARE")}</div>`;
+    h += row("eval", "emoji/1fa7a.png", FL_I18N.L("MENTALHEALTH_GET_EVALUATED"), FL_I18N.L("MENTALHEALTH_A_PROFESSIONAL_ASSESSMENT_FOR_SYMPTOMS"));
+    h += row("therapy", "emoji/1f6cb-fe0f.png", FL_I18N.L("ACCOUNT_MARKET_THERAPY"), m.th.on ? `${MODES[m.th.mode].n}${m.th.lapsed ? " (paused)" : ""}` : FL_I18N.L("MENTALHEALTH_TALK_THERAPY_AND_SUPPORT_GROUPS"));
+    h += row("selfcare", "emoji/1f9d8.png", "Self-care", m.care === state.age ? FL_I18N.L("GANG_DONE_FOR_THIS_YEAR") : FL_I18N.L("MENTALHEALTH_ONE_HEALTHY_HABIT_PER_YEAR"));
+    h += row("talk", "emoji/1f4ac.png", FL_I18N.L("MENTALHEALTH_TALK_TO_SOMEONE_CLOSE"), FL_I18N.L("MENTALHEALTH_OPEN_UP_TO_THE_PEOPLE"));
     const s = SD();
     if (s.known) {
-      h += `<div class="sec">Personality</div><div class="row" data-mh="sad" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><b>Sadistic streak</b>${bar("Intensity", s.v, "#6b2f8f")}${bar("Urge", s.urge, s.urge >= 60 ? "#b3261e" : "#f5841f")}${bar("Remorse", s.guilt, "#3d7ea6")}<span style="font-size:12px;opacity:.75">Not a diagnosis. A trait that makes cruelty feel rewarding and guilt faint. It builds an urge you can resist, redirect, or act on.</span></div>`;
+      h += `<div class="sec">${FL_I18N.L("FAMILY_TREE_PERSONALITY")}</div><div class="row" data-mh="sad" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><b>${FL_I18N.L("MENTALHEALTH_SADISTIC_STREAK")}</b>${bar(FL_I18N.L("FUTBOL_INTENSITY"), s.v, "#6b2f8f")}${bar(FL_I18N.L("MENTALHEALTH_URGE"), s.urge, s.urge >= 60 ? "#b3261e" : "#f5841f")}${bar(FL_I18N.L("SERIAL_KILLER_REMORSE"), s.guilt, "#3d7ea6")}<span style="font-size:12px;opacity:.75">${FL_I18N.L("MENTALHEALTH_NOT_A_DIAGNOSIS_A_TRAIT")}</span></div>`;
     }
     if (m.hist.length) {
-      h += `<div class="sec">Recent</div>` + m.hist.slice(0, 6).map((x) => `<div class="row sm dis"><div class="t"><b style="font-weight:600">${esc(x.t)}</b><span>Age ${x.a}</span></div></div>`).join("");
+      h += `<div class="sec">${FL_I18N.L("MENTALHEALTH_RECENT")}</div>` + m.hist.slice(0, 6).map((x) => `<div class="row sm dis"><div class="t"><b style="font-weight:600">${esc(x.t)}</b><span>${FL_I18N.L("MENTALHEALTH_AGE", { A: x.a })}</span></div></div>`).join("");
     }
     sList.innerHTML = h;
     sList.querySelectorAll("[data-mh]").forEach((el) => {
@@ -1175,15 +1175,15 @@
         const r = pick(hiddenConds().filter((x) => load(x) >= 30));
         card({
           iconSrc: COND[r.id].icon,
-          title: "Something is wrong",
+          title: FL_I18N.L("MENTALHEALTH_SOMETHING_IS_WRONG"),
           lead: COND[r.id].vague,
           choices: [
-            ["Get evaluated", () => openEvaluation()],
-            ["Talk to someone I trust", () => talkToSomeone()],
-            ["Push through it", () => {
+            [FL_I18N.L("MENTALHEALTH_GET_EVALUATED"), () => openEvaluation()],
+            [FL_I18N.L("MENTALHEALTH_TALK_TO_SOMEONE_I_TRUST"), () => talkToSomeone()],
+            [FL_I18N.L("MILEV_GENERAL_PUSH_THROUGH_IT"), () => {
               r.ignored = (r.ignored || 0) + 1;
               S().stress = cl(S().stress + 3);
-              sayIt("I told myself to just push through it.");
+              sayIt(FL_I18N.L("MENTALHEALTH_I_TOLD_MYSELF_TO_JUST"));
             }],
           ],
         });
@@ -1196,23 +1196,23 @@
         const r = S().c.anxiety;
         card({
           iconSrc: "health/anxious.png",
-          title: "Panic attack",
-          lead: "Your heart pounds, your hands go numb and for a few minutes it feels like something terrible is about to happen. It passes, but it is terrifying.",
+          title: FL_I18N.L("MENTALHEALTH_PANIC_ATTACK"),
+          lead: FL_I18N.L("MENTALHEALTH_YOUR_HEART_POUNDS_YOUR_HANDS"),
           choices: [
-            ["Ground myself and breathe slowly", () => {
+            [FL_I18N.L("MENTALHEALTH_GROUND_MYSELF_AND_BREATHE_SLOWLY"), () => {
               r.lvl = cl(r.lvl - 3);
-              notice("It passed", "You name five things you can see and breathe slowly. The wave crests and falls. Next time you will know it will pass.", null, true);
+              notice(FL_I18N.L("MENTALHEALTH_IT_PASSED"), FL_I18N.L("MENTALHEALTH_YOU_NAME_FIVE_THINGS_YOU"), null, true);
             }],
-            ["Leave and avoid that place from now on", () => {
+            [FL_I18N.L("MENTALHEALTH_LEAVE_AND_AVOID_THAT_PLACE"), () => {
               r.lvl = cl(r.lvl + 3);
               fxStats({ hap: -2 });
-              sayIt("I started avoiding places that make me panic.");
+              sayIt(FL_I18N.L("MENTALHEALTH_I_STARTED_AVOIDING_PLACES_THAT"));
             }],
-            ["Go to the emergency room", () => {
+            [FL_I18N.L("MENTALHEALTH_GO_TO_THE_EMERGENCY_ROOM"), () => {
               const c = price(ri(400, 1400));
               if (canAfford(c)) pay(c);
               fxStats({ hea: 1 });
-              notice("All clear", "Doctors rule out a heart problem and explain what a panic attack is. Knowing what it is takes some of its power away.", null, true);
+              notice(FL_I18N.L("MENTALHEALTH_ALL_CLEAR"), FL_I18N.L("MENTALHEALTH_DOCTORS_RULE_OUT_A_HEART"), null, true);
             }],
           ],
         });
@@ -1226,19 +1226,19 @@
         const vet = !!(state.veteran || (typeof isMil === "function" && isMil()));
         card({
           iconSrc: "emoji/1f6e1-fe0f.png",
-          title: vet ? "Back there again" : "A flashback",
-          lead: vet ? "A sound like the one you will never forget, and for a moment you are back there. Your body reacts before your mind catches up." : "A smell, a sound, a song, and it is happening again. Your body does not know it is over.",
+          title: vet ? FL_I18N.L("MENTALHEALTH_BACK_THERE_AGAIN") : FL_I18N.L("MENTALHEALTH_A_FLASHBACK"),
+          lead: vet ? FL_I18N.L("MENTALHEALTH_A_SOUND_LIKE_THE_ONE") : FL_I18N.L("MENTALHEALTH_A_SMELL_A_SOUND_A"),
           choices: [
-            ["Use the grounding skills I learned", () => {
+            [FL_I18N.L("MENTALHEALTH_USE_THE_GROUNDING_SKILLS_I"), () => {
               r.lvl = cl(r.lvl - (S().th.on ? 4 : 1));
-              notice("Back in the present", S().th.on ? "Your therapist taught you to anchor yourself in the room. It works, mostly." : "You manage to get through it, shaken.", null, true);
+              notice(FL_I18N.L("MENTALHEALTH_BACK_IN_THE_PRESENT"), S().th.on ? FL_I18N.L("MENTALHEALTH_YOUR_THERAPIST_TAUGHT_YOU_TO") : FL_I18N.L("MENTALHEALTH_YOU_MANAGE_TO_GET_THROUGH"), null, true);
             }],
-            ["Reach out to someone", () => talkToSomeone()],
-            ["Numb it with a drink", () => {
+            [FL_I18N.L("MENTALHEALTH_REACH_OUT_TO_SOMEONE"), () => talkToSomeone()],
+            [FL_I18N.L("MENTALHEALTH_NUMB_IT_WITH_A_DRINK"), () => {
               r.lvl = cl(r.lvl + 5);
               fxStats({ hea: -2, hap: -2 });
-              sayIt("I drank to quiet the memories.");
-              notice("It does not last", "The drink dulls it for a night. The next morning the memories are louder and you feel worse.", null, true);
+              sayIt(FL_I18N.L("MENTALHEALTH_I_DRANK_TO_QUIET_THE"));
+              notice(FL_I18N.L("MENTALHEALTH_IT_DOES_NOT_LAST"), FL_I18N.L("MENTALHEALTH_THE_DRINK_DULLS_IT_FOR"), null, true);
             }],
           ],
         });
@@ -1252,21 +1252,21 @@
         const spree = Math.round((Number(state.money) || 0) * (ri(3, 10) / 100));
         card({
           iconSrc: "emoji/1f3ad.png",
-          title: "Running hot",
-          lead: "You have not needed sleep in days. Ideas are coming faster than you can write them down, and every decision feels brilliant. People who care about you are worried.",
+          title: FL_I18N.L("MENTALHEALTH_RUNNING_HOT"),
+          lead: FL_I18N.L("MENTALHEALTH_YOU_HAVE_NOT_NEEDED_SLEEP"),
           choices: [
-            ["Ride it. I feel amazing", () => {
+            [FL_I18N.L("MENTALHEALTH_RIDE_IT_I_FEEL_AMAZING"), () => {
               state.money = Math.max(0, (Number(state.money) || 0) - spree);
               r.lvl = cl(r.lvl + 5);
               fxStats({ hea: -3 });
-              sayIt("I went on a spending spree I could not explain.");
-              notice("The crash is coming", `You spend ${money(spree)} on things you will not remember wanting. The high ends, and the crash after it is hard.`, null, true);
+              sayIt(FL_I18N.L("MENTALHEALTH_I_WENT_ON_A_SPENDING"));
+              notice(FL_I18N.L("MENTALHEALTH_THE_CRASH_IS_COMING"), FL_I18N.L("MENTALHEALTH_YOU_SPEND_ON_THINGS_YOU", { MONEY: money(spree) }), null, true);
             }],
-            ["Call my psychiatrist", () => {
+            [FL_I18N.L("MENTALHEALTH_CALL_MY_PSYCHIATRIST"), () => {
               r.lvl = cl(r.lvl - (S().team.ps ? 18 : 6));
-              notice("Reined in", S().team.ps ? `${S().team.ps.name} adjusts your plan and you start sleeping again.` : "Without a psychiatrist it is harder, but telling someone you trust helps you slow down.", null, true);
+              notice(FL_I18N.L("MENTALHEALTH_REINED_IN"), S().team.ps ? FL_I18N.L("MENTALHEALTH_ADJUSTS_YOUR_PLAN_AND_YOU", { NAME: S().team.ps.name }) : FL_I18N.L("MENTALHEALTH_WITHOUT_A_PSYCHIATRIST_IT_IS"), null, true);
             }],
-            ["Let a trusted person hold my cards", () => {
+            [FL_I18N.L("MENTALHEALTH_LET_A_TRUSTED_PERSON_HOLD"), () => {
               r.lvl = cl(r.lvl - 8);
               talkToSomeone();
             }],
@@ -1282,18 +1282,18 @@
         const r = S().c.depression;
         card({
           iconSrc: "kid/face-crying.png",
-          title: "Pulling away",
-          lead: "You have stopped answering calls and canceling plans. Someone close to you shows up at your door anyway.",
+          title: FL_I18N.L("MENTALHEALTH_PULLING_AWAY"),
+          lead: FL_I18N.L("MENTALHEALTH_YOU_HAVE_STOPPED_ANSWERING_CALLS"),
           choices: [
-            ["Let them in", () => {
+            [FL_I18N.L("MENTALHEALTH_LET_THEM_IN"), () => {
               p.rel = cl(p.rel + ri(4, 9));
               r.lvl = cl(r.lvl - 4);
-              notice("You are not alone", "You do not have to explain anything. They sit with you for an hour. It helps more than you thought.", null, true);
+              notice(FL_I18N.L("MENTALHEALTH_YOU_ARE_NOT_ALONE"), FL_I18N.L("MENTALHEALTH_YOU_DO_NOT_HAVE_TO"), null, true);
             }],
-            ["Turn them away", () => {
+            [FL_I18N.L("CHURCH_TURN_THEM_AWAY"), () => {
               p.rel = cl(p.rel - ri(6, 14));
               r.lvl = cl(r.lvl + 3);
-              sayIt("I turned away someone who came to check on me.");
+              sayIt(FL_I18N.L("MENTALHEALTH_I_TURNED_AWAY_SOMEONE_WHO"));
             }],
           ],
         });
@@ -1307,20 +1307,20 @@
         const pay1 = Number.isFinite(e.pay) ? Math.round(e.pay / 12) : 0;
         card({
           iconSrc: "emoji/1f4bc.png",
-          title: "Struggling at work",
-          lead: "You have been missing days, losing track of tasks and running on empty. Your manager has noticed.",
+          title: FL_I18N.L("MENTALHEALTH_STRUGGLING_AT_WORK"),
+          lead: FL_I18N.L("MENTALHEALTH_YOU_HAVE_BEEN_MISSING_DAYS"),
           choices: [
-            ["Take unpaid leave to get help", () => {
+            [FL_I18N.L("MENTALHEALTH_TAKE_UNPAID_LEAVE_TO_GET"), () => {
               if (pay1) state.money = Math.max(0, (Number(state.money) || 0) - pay1);
               S().stress = cl(S().stress - 6);
               loadedConds(1).forEach((r) => (r.lvl = cl(r.lvl - 4)));
               fxStats({});
-              sayIt("I took leave from work to get my health in order.");
+              sayIt(FL_I18N.L("MENTALHEALTH_I_TOOK_LEAVE_FROM_WORK"));
             }],
-            ["Power through", () => {
+            [FL_I18N.L("MENTALHEALTH_POWER_THROUGH"), () => {
               if (typeof e.perf === "number") e.perf = cl(e.perf - 8);
               fxStats({ hap: -2 });
-              sayIt("I kept working while barely holding it together.");
+              sayIt(FL_I18N.L("MENTALHEALTH_I_KEPT_WORKING_WHILE_BARELY"));
             }],
           ],
         });
@@ -1333,22 +1333,22 @@
         const k = jobKey();
         card({
           iconSrc: "emoji/1f4bc.png",
-          title: "Tell your employer?",
-          lead: "Your condition affects your work. Telling your employer can get you reasonable accommodations such as flexible hours or time for appointments, but there is a chance of stigma.",
+          title: FL_I18N.L("MENTALHEALTH_TELL_YOUR_EMPLOYER"),
+          lead: FL_I18N.L("MENTALHEALTH_YOUR_CONDITION_AFFECTS_YOUR_WORK"),
           choices: [
-            ["Ask for accommodations", () => {
+            [FL_I18N.L("MENTALHEALTH_ASK_FOR_ACCOMMODATIONS"), () => {
               if (ch(0.78)) {
                 S().disc[k] = "ok";
-                notice("Understood", "Your manager is supportive and agrees to flexible hours and time for appointments. The pressure eases.", null, true);
+                notice(FL_I18N.L("MAFIA_UNDERSTOOD"), FL_I18N.L("MENTALHEALTH_YOUR_MANAGER_IS_SUPPORTIVE_AND"), null, true);
               } else {
                 S().disc[k] = "bad";
                 if (state.job && typeof state.job.perf === "number") state.job.perf = cl(state.job.perf - 8);
                 fxStats({ hap: -3 });
-                sayIt("I told my boss about my condition and it did not go well.");
-                notice("Not everyone is kind", "Your manager is cold about it and starts treating you differently. This is unfair, and it is not your fault.", null, true);
+                sayIt(FL_I18N.L("MENTALHEALTH_I_TOLD_MY_BOSS_ABOUT"));
+                notice(FL_I18N.L("MENTALHEALTH_NOT_EVERYONE_IS_KIND"), FL_I18N.L("MENTALHEALTH_YOUR_MANAGER_IS_COLD_ABOUT"), null, true);
               }
             }],
-            ["Keep it private", () => {
+            [FL_I18N.L("WARD_KEEP_IT_PRIVATE"), () => {
               S().disc[k] = "no";
             }],
           ],
@@ -1370,7 +1370,7 @@
       run: () => {
         const x = pick(allMeds().filter((y) => load(y.r) < 22 && y.med.yrs >= 1 && y.r.id !== "adhd"));
         x.med.asked = state.age;
-        reviewMed(x.r, x.med, "You have been feeling much better, and a voice in your head says you do not need the medication anymore. Feeling better is usually a sign it is working. How do you want to handle it?");
+        reviewMed(x.r, x.med, FL_I18N.L("MENTALHEALTH_YOU_HAVE_BEEN_FEELING_MUCH"));
       },
     },
     {
@@ -1381,18 +1381,18 @@
         const kid = state.age <= 17;
         card({
           iconSrc: "health/brain.png",
-          title: kid ? "Can't sit still" : "Dropped the ball",
-          lead: kid ? "Your teacher says you are bright but cannot stay in your seat, and your homework keeps disappearing. It is not for lack of trying." : "A deadline slipped past, again. You were sure you wrote it down. You did not.",
+          title: kid ? FL_I18N.L("MENTALHEALTH_CAN_T_SIT_STILL") : FL_I18N.L("MENTALHEALTH_DROPPED_THE_BALL"),
+          lead: kid ? FL_I18N.L("MENTALHEALTH_YOUR_TEACHER_SAYS_YOU_ARE") : FL_I18N.L("MENTALHEALTH_A_DEADLINE_SLIPPED_PAST_AGAIN"),
           choices: [
-            [kid ? "Ask for help" : "Build a system and ask for structure", () => {
+            [kid ? FL_I18N.L("MENTALHEALTH_ASK_FOR_HELP") : FL_I18N.L("MENTALHEALTH_BUILD_A_SYSTEM_AND_ASK"), () => {
               r.lvl = cl(r.lvl - 3);
-              notice("It helps", kid ? "A counselor suggests short work blocks, breaks to move and a planner. Structure makes a visible difference." : "Alarms, checklists and an accountability buddy. It is not a cure, but it keeps the wheels on.", null, true);
+              notice(FL_I18N.L("MENTALHEALTH_IT_HELPS"), kid ? FL_I18N.L("MENTALHEALTH_A_COUNSELOR_SUGGESTS_SHORT_WORK") : FL_I18N.L("MENTALHEALTH_ALARMS_CHECKLISTS_AND_AN_ACCOUNTABILITY"), null, true);
             }],
-            ["Just try harder", () => {
+            [FL_I18N.L("MENTALHEALTH_JUST_TRY_HARDER"), () => {
               fxStats({ hap: -2 });
               if (kid && state.school && typeof state.school.grades === "number") state.school.grades = cl(state.school.grades - 4);
               else if (state.job && typeof state.job.perf === "number") state.job.perf = cl(state.job.perf - 4);
-              notice("It does not work like that", "Willpower alone does not fix a brain that struggles with attention. Trying harder without support mostly leaves you exhausted.", null, true);
+              notice(FL_I18N.L("MENTALHEALTH_IT_DOES_NOT_WORK_LIKE"), FL_I18N.L("MENTALHEALTH_WILLPOWER_ALONE_DOES_NOT_FIX"), null, true);
             }],
           ],
         });
@@ -1403,7 +1403,7 @@
       w: () => (S().th.on && !S().th.lapsed && conds().length ? 1 : 0),
       run: () => {
         loadedConds(1).forEach((r) => (r.lvl = cl(r.lvl - 4)));
-        card({ iconSrc: "emoji/1f6cb-fe0f.png", title: "A breakthrough", lead: "In a session you finally say out loud something you have never said to anyone. You leave drained, and lighter.", ok: () => {} });
+        card({ iconSrc: "emoji/1f6cb-fe0f.png", title: FL_I18N.L("MENTALHEALTH_A_BREAKTHROUGH"), lead: FL_I18N.L("MENTALHEALTH_IN_A_SESSION_YOU_FINALLY"), ok: () => {} });
       },
     },
     {
@@ -1419,20 +1419,20 @@
   }
   const reviewMedCard = (x) => card({
     iconSrc: medIcon(x.med.id),
-    title: "Side effects",
-    lead: `Your medication (${medName(x.med.id)}) is helping, but you have noticed ${x.med.side.map((s) => SIDE[s].t).join(" and ")}. Many people give up here without telling anyone, and that is when relapses happen. What do you do?`,
+    title: FL_I18N.L("MENTALHEALTH_SIDE_EFFECTS"),
+    lead: FL_I18N.L("MENTALHEALTH_YOUR_MEDICATION_IS_HELPING_BUT", { MED_NAME: medName(x.med.id), JOIN: x.med.side.map((s) => SIDE[s].t).join(" and ") }),
     choices: [
-      ["Ask my psychiatrist to switch", () => {
+      [FL_I18N.L("MENTALHEALTH_ASK_MY_PSYCHIATRIST_TO_SWITCH"), () => {
         x.med.on = false;
         rememberBad(x.r, x.med);
-        note("Switched medication for side effects.");
-        sayIt("I asked my psychiatrist to change my medication.");
+        note(FL_I18N.L("MENTALHEALTH_SWITCHED_MEDICATION_FOR_SIDE_EFFECTS"));
+        sayIt(FL_I18N.L("MENTALHEALTH_I_ASKED_MY_PSYCHIATRIST_TO"));
         openMeds(x.r);
       }],
-      ["Live with it for now", () => {
+      [FL_I18N.L("MENTALHEALTH_LIVE_WITH_IT_FOR_NOW"), () => {
         x.med.asked = state.age;
       }],
-      ["Stop on my own", () => stopMed(x.r, x.med, "cold")],
+      [FL_I18N.L("MENTALHEALTH_STOP_ON_MY_OWN"), () => stopMed(x.r, x.med, "cold")],
     ],
   });
   function crisisEvent() {
@@ -1440,33 +1440,33 @@
     const free = costFree();
     card({
       iconSrc: "emoji/1f4de.png",
-      title: "A crisis point",
-      lead: "Things have gotten very dark. You have been feeling like you cannot go on, and it is frightening. This is the kind of moment where telling someone matters most.",
+      title: FL_I18N.L("MENTALHEALTH_A_CRISIS_POINT"),
+      lead: FL_I18N.L("MENTALHEALTH_THINGS_HAVE_GOTTEN_VERY_DARK"),
       choices: [
-        ["Call a crisis line", () => {
+        [FL_I18N.L("SERIAL_KILLER_CALL_A_CRISIS_LINE"), () => {
           S().stress = cl(S().stress - 10);
           if (worst) worst.lvl = cl(worst.lvl - 12);
-          notice("Someone answered", "A trained counselor talks you through the worst of it. You are not alone, and they help you plan the next step.", null, true);
+          notice(FL_I18N.L("MENTALHEALTH_SOMEONE_ANSWERED"), FL_I18N.L("MENTALHEALTH_A_TRAINED_COUNSELOR_TALKS_YOU"), null, true);
         }],
-        ["Tell someone close to me", () => {
+        [FL_I18N.L("MENTALHEALTH_TELL_SOMEONE_CLOSE_TO_ME"), () => {
           if (worst) worst.lvl = cl(worst.lvl - 10);
           talkToSomeone();
         }],
-        [`Go to the hospital${free ? "" : " (emergency care)"}`, () => {
+        [FL_I18N.L("MENTALHEALTH_GO_TO_THE_HOSPITAL", { VALUE: free ? "" : " (emergency care)" }), () => {
           const c = price(ri(1500, 6000));
           if (canAfford(c)) pay(c);
           if (worst) worst.lvl = cl(worst.lvl - 25);
           S().stress = cl(S().stress - 12);
           fxStats({ hea: 2 });
-          sayIt("I spent some days in the hospital getting stable.");
-          note("Hospital stay for a crisis.");
-          notice("Safe and supported", "You are admitted for a few days. It is not easy, but you are safe and you leave with a care plan and follow-ups.", null, true);
+          sayIt(FL_I18N.L("MENTALHEALTH_I_SPENT_SOME_DAYS_IN"));
+          note(FL_I18N.L("MENTALHEALTH_HOSPITAL_STAY_FOR_A_CRISIS"));
+          notice(FL_I18N.L("MENTALHEALTH_SAFE_AND_SUPPORTED"), FL_I18N.L("MENTALHEALTH_YOU_ARE_ADMITTED_FOR_A"), null, true);
         }],
-        ["Push through alone", () => {
+        [FL_I18N.L("MILEV_PARARESCUE_PUSH_THROUGH_ALONE"), () => {
           if (worst) worst.lvl = cl(worst.lvl + 8);
           fxStats({ hea: -4, hap: -4 });
-          sayIt("I did not tell anyone how bad things had gotten.");
-          notice("It gets heavier", "Carrying it alone makes it heavier. Reaching out is not weakness, and you can still do it today.", null, true);
+          sayIt(FL_I18N.L("MENTALHEALTH_I_DID_NOT_TELL_ANYONE"));
+          notice(FL_I18N.L("MENTALHEALTH_IT_GETS_HEAVIER"), FL_I18N.L("MENTALHEALTH_CARRYING_IT_ALONE_MAKES_IT"), null, true);
         }],
       ],
     });
@@ -1515,12 +1515,12 @@
     } catch {}
     if (!s.known && s.v >= 25) {
       s.known = true;
-      note("Noticed a sadistic streak.");
+      note(FL_I18N.L("MENTALHEALTH_NOTICED_A_SADISTIC_STREAK"));
       card({
         iconSrc: "emoji/1f9e0.png",
-        title: "Something about you",
-        lead: "You catch yourself smiling afterward. It is not rage, and it is not fear: it is enjoyment. Somewhere along the way you learned that hurting someone feels good, and that the guilt other people describe barely reaches you. It is not a diagnosis. It is a trait, and what you do with it is a choice.",
-        choices: [["Look into it", () => openMH()], ["Ignore it", () => {}]],
+        title: FL_I18N.L("MENTALHEALTH_SOMETHING_ABOUT_YOU"),
+        lead: FL_I18N.L("MENTALHEALTH_YOU_CATCH_YOURSELF_SMILING_AFTERWARD"),
+        choices: [[FL_I18N.L("MENTALHEALTH_LOOK_INTO_IT"), () => openMH()], [FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), () => {}]],
       });
     }
   }
@@ -1540,8 +1540,8 @@
     if (s.v < 10 && s.guilt >= 70) fxStats({ hap: -3 });
     if (!s.known && s.v >= 25 && s.acts === 0 && ch(0.4)) {
       s.known = true;
-      note("Noticed a dark side.");
-      card({ iconSrc: "emoji/1f9e0.png", title: "A dark side", lead: "You have always been drawn to the idea of other people's pain, in a way that does not feel right. You have never acted on it. Knowing yourself is the first step to deciding what you will do about it.", ok: () => {} });
+      note(FL_I18N.L("MENTALHEALTH_NOTICED_A_DARK_SIDE"));
+      card({ iconSrc: "emoji/1f9e0.png", title: FL_I18N.L("MENTALHEALTH_A_DARK_SIDE"), lead: FL_I18N.L("MENTALHEALTH_YOU_HAVE_ALWAYS_BEEN_DRAWN"), ok: () => {} });
     }
   }
   function urgeCard() {
@@ -1549,51 +1549,51 @@
     const m = S();
     card({
       iconSrc: "emoji/1f9e0.png",
-      title: "The urge",
-      lead: "It has been building for a while: a restless itch to hurt someone and watch it land. It will not go away on its own. How do you handle it?",
-      rows: [["Urge", `${Math.round(s.urge)}%`], ["Intensity", `${Math.round(s.v)}%`]],
+      title: FL_I18N.L("MENTALHEALTH_THE_URGE"),
+      lead: FL_I18N.L("MENTALHEALTH_IT_HAS_BEEN_BUILDING_FOR"),
+      rows: [[FL_I18N.L("MENTALHEALTH_URGE"), `${Math.round(s.urge)}%`], [FL_I18N.L("FUTBOL_INTENSITY"), `${Math.round(s.v)}%`]],
       choices: [
-        ["Resist it", () => {
+        [FL_I18N.L("MENTALHEALTH_RESIST_IT"), () => {
           s.urge = cl(s.urge - 18 - (m.th.on ? 8 : 0));
           m.stress = cl(m.stress + 3);
-          sayIt("I held myself back, again.");
+          sayIt(FL_I18N.L("MENTALHEALTH_I_HELD_MYSELF_BACK_AGAIN"));
         }],
-        ["Find a legal outlet (a combat sport gym)", () => {
+        [FL_I18N.L("MENTALHEALTH_FIND_A_LEGAL_OUTLET_A"), () => {
           const c = price(ri(60, 140));
           if (canAfford(c)) pay(c);
           s.urge = cl(s.urge - 30);
           fxStats({ hea: 2 });
-          sayIt("I took the urge to a boxing gym.");
+          sayIt(FL_I18N.L("MENTALHEALTH_I_TOOK_THE_URGE_TO"));
         }],
-        ["Talk to a professional about it", () => {
+        [FL_I18N.L("MENTALHEALTH_TALK_TO_A_PROFESSIONAL_ABOUT"), () => {
           if (m.th.on) {
             s.urge = cl(s.urge - 25);
             s.v = cl(s.v - ri(1, 3));
-            notice("It helps", "You finally say it out loud to someone trained to hear it. There is no cure, but you learn to recognize the pattern and to put distance between the urge and the act.", null, true);
+            notice(FL_I18N.L("MENTALHEALTH_IT_HELPS"), FL_I18N.L("MENTALHEALTH_YOU_FINALLY_SAY_IT_OUT"), null, true);
           } else openTherapy();
         }],
-        ["Act on it", () => actOnUrge()],
+        [FL_I18N.L("MILEV_GREENBERETS_ACT_ON_IT"), () => actOnUrge()],
       ],
     });
   }
   function actOnUrge() {
     const s = SD();
-    const line = "I picked a fight with a stranger and left him bleeding.";
+    const line = FL_I18N.L("MENTALHEALTH_I_PICKED_A_FIGHT_WITH");
     own.add(line);
     sayIt(line);
     onViolence(line);
     if (ch(0.3)) fxStats({ hea: -ri(3, 10) });
     if (ch(0.3) && typeof arrest === "function") setTimeout(() => arrest("assault", [1, 4]), 400);
-    else notice("It felt good", "For a few minutes everything is quiet and clear. Then you walk away. It will build again.", null, true);
+    else notice(FL_I18N.L("MENTALHEALTH_IT_FELT_GOOD"), FL_I18N.L("MENTALHEALTH_FOR_A_FEW_MINUTES_EVERYTHING"), null, true);
   }
   function sadCard() {
     const s = SD();
     now({
       iconSrc: "emoji/1f9e0.png",
-      title: "Sadistic streak",
-      lead: "A trait, not a disorder. Violent acts feel rewarding: Happiness rises, remorse stays low, and the guilt the game normally charges is softened. It feeds Melon (more brutality, less disguise) and raises police attention for serial killers. The urge grows when you do not act, and therapy can help you manage it.",
-      rows: [["Intensity", `${Math.round(s.v)}%`], ["Urge", `${Math.round(s.urge)}%`], ["Remorse", `${Math.round(s.guilt)}%`], ["Violent acts", String(s.acts)]],
-      choices: [["Therapy", () => openTherapy()], ["Back", () => openMH()]],
+      title: FL_I18N.L("MENTALHEALTH_SADISTIC_STREAK"),
+      lead: FL_I18N.L("MENTALHEALTH_A_TRAIT_NOT_A_DISORDER"),
+      rows: [[FL_I18N.L("FUTBOL_INTENSITY"), `${Math.round(s.v)}%`], [FL_I18N.L("MENTALHEALTH_URGE"), `${Math.round(s.urge)}%`], [FL_I18N.L("SERIAL_KILLER_REMORSE"), `${Math.round(s.guilt)}%`], [FL_I18N.L("MENTALHEALTH_VIOLENT_ACTS"), String(s.acts)]],
+      choices: [[FL_I18N.L("ACCOUNT_MARKET_THERAPY"), () => openTherapy()], [FL_I18N.L("WAR_AND_BACK"), () => openMH()]],
     });
   }
 
@@ -1685,7 +1685,7 @@
       try {
         if (active() && state.age >= 5 && sTitle.textContent === "ACTIVITIES" && !document.getElementById("flMhRow")) {
           const n = conds().filter(dxOk).length;
-          const html = `<div class="row" id="flMhRow"><img src="emoji/1f9e0.png" alt="" style="object-fit:contain"><div class="t"><b>Mental Health</b><span>${n ? `${n} condition${n === 1 ? "" : "s"} on record · ` : ""}Therapy, medication, support</span></div>${chev()}</div>`;
+          const html = `<div class="row" id="flMhRow"><img src="emoji/1f9e0.png" alt="" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("SETUP_AND_MENTAL_HEALTH")}</b><span>${FL_I18N.L("MENTALHEALTH_THERAPY_MEDICATION_SUPPORT", { VALUE: n ? FL_I18N.L("MENTALHEALTH_CONDITION_ON_RECORD", { N: n, VALUE: n === 1 ? "" : "s" }) : "" })}</span></div>${chev()}</div>`;
           const sur = document.getElementById("actSurrender");
           if (sur) sur.insertAdjacentHTML("beforebegin", html);
           else sList.insertAdjacentHTML("beforeend", html);
@@ -1735,17 +1735,17 @@
           const s = SD();
           if (active() && (s.known || s.acts > 0)) {
             const html =
-              `<div class="sec">Personality</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px">` +
-              (s.known ? bar("Sadistic streak", s.v, "#6b2f8f") : "") +
-              bar("Remorse", s.guilt, "#3d7ea6") +
-              `<span style="font-size:12px;opacity:.75;margin-top:2px">${s.v >= 10 ? "Violence feels rewarding and guilt barely lands." : "Violence weighs on you."}</span></div>`;
+              `<div class="sec">${FL_I18N.L("FAMILY_TREE_PERSONALITY")}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px">` +
+              (s.known ? bar(FL_I18N.L("MENTALHEALTH_SADISTIC_STREAK"), s.v, "#6b2f8f") : "") +
+              bar(FL_I18N.L("SERIAL_KILLER_REMORSE"), s.guilt, "#3d7ea6") +
+              `<span style="font-size:12px;opacity:.75;margin-top:2px">${s.v >= 10 ? FL_I18N.L("MENTALHEALTH_VIOLENCE_FEELS_REWARDING_AND_GUILT") : FL_I18N.L("MENTALHEALTH_VIOLENCE_WEIGHS_ON_YOU")}</span></div>`;
             const melon = Array.from(sList.querySelectorAll(".sec")).find((x) => x.textContent.trim() === "Melon");
             const anchor = melon && melon.nextElementSibling;
             if (anchor) anchor.insertAdjacentHTML("afterend", html);
             else sList.insertAdjacentHTML("afterbegin", html);
           }
         } catch (e) {
-          warn("crime screen", e);
+          warn(FL_I18N.L("MENTALHEALTH_CRIME_SCREEN"), e);
         }
         return r;
       };

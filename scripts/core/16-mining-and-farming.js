@@ -27,14 +27,14 @@
 // =================================================================================================
 function openMining() {
   const mine = mineSt();
-  sTitle.textContent = "MINING";
+  sTitle.textContent = FL_I18N.L("MINING_AND_MINING");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
   const tripsLeft = mineTripsLeft();
   const pick = bestPick();
   const light = hasMTool("lantern") || hasMTool("davy");
-  sList.innerHTML = `${'<div class="sec">Gear</div>' + (pick ? `<div class="row"><img src="${pick.ico}" alt=""><div class="t"><b>${pick.name}</b><span>${pick.p.dur} swings before it wears out</span></div></div>` : '<div class="row"><img src="mining/pick1.png" alt=""><div class="t"><b>No pickaxe</b><span>You can\'t mine without one</span></div></div>')}<div class="row"><img src="${light ? MINE_TOOLS.find((tool) => tool.id === (hasMTool("davy") ? "davy" : "lantern")).ico : "mining/candle.png"}" alt=""><div class="t"><b>${light ? (hasMTool("davy") ? "Davy Safety Lamp" : "Miner's Lantern") : `${mine.candles} candle${mine.candles === 1 ? "" : "s"}`}</b><span>${light ? "Lights every trip" : mine.candles ? "One candle per trip" : "You need light to go underground"}</span></div></div>${mine.charges ? `<div class="row"><img src="mining/dynamite.png" alt=""><div class="t"><b>${mine.charges} ${chargeName(mine.charges)}</b><span>${hasMTool("drill") ? "Ready for blasting" : "You need a hammer and drill to use them"}</span></div></div>` : ""}<div class="row" data-m="shop"><img src="mining/chest.png" alt=""><div class="t"><b>Mining Supply Store</b><span>Pickaxes, lamps, candles, rope, blasting powder</span></div>${CHEV}</div><div class="sec">Your Map · ${tripsLeft > 0 ? `${tripsLeft} trip${tripsLeft === 1 ? "" : "s"} left this year` : "no trips left this year"}</div><div class="row" data-m="find"><img src="mining/rope.png" alt=""><div class="t"><b>Search for a Cave</b><span>Explore the hills for caves and mineral signs</span></div>${DOTS}</div>${mine.caves.map((cave, index) => `<div class="row" data-cave="${index}"><img src="${cave.img}" alt=""><div class="t"><b>${cave.name}${cave.claim ? " <em>(your claim)</em>" : ""}</b><span>${CAVE_KIND[cave.kind]} · ${regionOf(cave.reg).name}${cave.left <= 0 ? " · worked out" : ""}</span></div>${DOTS}</div>`).join("")}${(state.ore || []).length ? `<div class="sec">Your Ore</div><div class="row" data-m="assets"><img src="mining/sack.png" alt=""><div class="t"><b>${state.ore.length} lot${state.ore.length === 1 ? "" : "s"} in your Assets</b><span>Assay, smelt, cut, sell, or keep them in the family</span></div>${CHEV}</div>` : ""}`;
+  sList.innerHTML = `${`<div class="sec">${FL_I18N.L("ERA_ACTIVITIES_GEAR")}</div>` + (pick ? `<div class="row"><img src="${pick.ico}" alt=""><div class="t"><b>${pick.name}</b><span>${FL_I18N.L("MINING_AND_SWINGS_BEFORE_IT_WEARS_OUT", { DUR: pick.p.dur })}</span></div></div>` : `<div class="row"><img src="mining/pick1.png" alt=""><div class="t"><b>${FL_I18N.L("MINING_AND_NO_PICKAXE")}</b><span>${FL_I18N.L("MINING_AND_YOU_CAN_T_MINE_WITHOUT")}</span></div></div>`)}<div class="row"><img src="${light ? MINE_TOOLS.find((tool) => tool.id === (hasMTool("davy") ? "davy" : "lantern")).ico : "mining/candle.png"}" alt=""><div class="t"><b>${light ? (hasMTool("davy") ? L("ERA_ACTIVITIES_DAVY_SAFETY_LAMP") : L("ERA_ACTIVITIES_MINER_S_LANTERN")) : FL_I18N.L("MINING_AND_CANDLE", { CANDLES: mine.candles, VALUE: mine.candles === 1 ? "" : "s" })}</b><span>${light ? L("MINING_AND_LIGHTS_EVERY_TRIP") : mine.candles ? L("MINING_AND_ONE_CANDLE_PER_TRIP") : L("MINING_AND_YOU_NEED_LIGHT_TO_GO")}</span></div></div>${mine.charges ? `<div class="row"><img src="mining/dynamite.png" alt=""><div class="t"><b>${mine.charges} ${chargeName(mine.charges)}</b><span>${hasMTool("drill") ? L("MINING_AND_READY_FOR_BLASTING") : L("MINING_AND_YOU_NEED_A_HAMMER_AND")}</span></div></div>` : ""}<div class="row" data-m="shop"><img src="mining/chest.png" alt=""><div class="t"><b>${FL_I18N.L("MINING_AND_MINING_SUPPLY_STORE")}</b><span>${FL_I18N.L("MINING_AND_PICKAXES_LAMPS_CANDLES_ROPE_BLASTING")}</span></div>${CHEV}</div><div class="sec">${FL_I18N.L("MINING_AND_YOUR_MAP_2", { L: tripsLeft > 0 ? L("MINING_AND_TRIP_LEFT_THIS_YEAR", { TRIPS_LEFT: tripsLeft, VALUE: tripsLeft === 1 ? "" : "s" }) : L("ERA_ACTIVITIES_NO_TRIPS_LEFT_THIS_YEAR") })}</div><div class="row" data-m="find"><img src="mining/rope.png" alt=""><div class="t"><b>${FL_I18N.L("MINING_AND_SEARCH_FOR_A_CAVE")}</b><span>${FL_I18N.L("MINING_AND_EXPLORE_THE_HILLS_FOR_CAVES")}</span></div>${DOTS}</div>${mine.caves.map((cave, index) => `<div class="row" data-cave="${index}"><img src="${cave.img}" alt=""><div class="t"><b>${cave.name}${cave.claim ? ` <em>${FL_I18N.L("MINING_AND_YOUR_CLAIM_3")}</em>` : ""}</b><span>${CAVE_KIND[cave.kind]} · ${regionOf(cave.reg).name}${cave.left <= 0 ? FL_I18N.L("MINING_AND_WORKED_OUT_2") : ""}</span></div>${DOTS}</div>`).join("")}${(state.ore || []).length ? `<div class="sec">${FL_I18N.L("MINING_AND_YOUR_ORE")}</div><div class="row" data-m="assets"><img src="mining/sack.png" alt=""><div class="t"><b>${FL_I18N.L("MINING_AND_LOT_IN_YOUR_ASSETS", { LENGTH: state.ore.length, VALUE: state.ore.length === 1 ? "" : "s" })}</b><span>${FL_I18N.L("MINING_AND_ASSAY_SMELT_CUT_SELL_OR")}</span></div>${CHEV}</div>` : ""}`;
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-m]").forEach(
     (button) =>
@@ -61,20 +61,18 @@ function openMining() {
 }
 function openMineShop() {
   const mine = mineSt();
-  sTitle.textContent = "SUPPLY STORE";
+  sTitle.textContent = L("MINING_AND_SUPPLY_STORE");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openMining;
   const tools = MINE_TOOLS.filter((tool) => !tool.from || yearNow() >= tool.from);
-  sList.innerHTML = `${
-    '<div class="sec">Tools</div>' +
+  sList.innerHTML = `${`<div class="sec">${FL_I18N.L("MINING_AND_TOOLS")}</div>` +
     tools
       .map((tool) => {
         const owned = !tool.pick && hasMTool(tool.id);
-        return `<div class="row" data-tool="${tool.id}"><img src="${tool.ico}" alt=""><div class="t"><b>${tool.name}</b><span>${owned ? "Owned" : usd(eraCash(tool.price))} · ${tool.desc}</span></div>${owned ? "" : DOTS}</div>`;
+        return `<div class="row" data-tool="${tool.id}"><img src="${tool.ico}" alt=""><div class="t"><b>${tool.name}</b><span>${owned ? FL_I18N.L("ERA_ACTIVITIES_OWNED") : usd(eraCash(tool.price))} · ${tool.desc}</span></div>${owned ? "" : DOTS}</div>`;
       })
-      .join("")
-  }<div class="sec">Supplies · ${mine.candles} candles · ${mine.charges} ${chargeName(mine.charges)}</div>${MINE_SUPPLY()
+      .join("")}<div class="sec">${FL_I18N.L("MINING_AND_SUPPLIES_CANDLES", { CANDLES: mine.candles, CHARGES: mine.charges, CHARGE_NAME: chargeName(mine.charges) })}</div>${MINE_SUPPLY()
     .map(
       (tool) =>
         `<div class="row" data-sup="${tool.id}"><img src="${tool.ico}" alt=""><div class="t"><b>${tool.name}</b><span>${usd(eraCash(tool.price))} · ${tool.desc}</span></div>${DOTS}</div>`,
@@ -83,11 +81,11 @@ function openMineShop() {
   sList.scrollTop = 0;
   const buy = (price) => {
     if (state.age < 12) {
-      notice("Too young", "The storekeeper won't sell mining gear to a child.", null, true);
+      notice(L("JOBS_AND_TOO_YOUNG_2"), L("MINING_AND_THE_STOREKEEPER_WON_T_SELL"), null, true);
       return false;
     }
     return (
-      !(state.money < price) || (notice("Not enough money", `That costs ${usd(price)}.`, null, true), false)
+      !(state.money < price) || (notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("RELATIONSHIPS_AND_THAT_COSTS", { USD: usd(price) }), null, true), false)
     );
   };
   sList.querySelectorAll("[data-tool]").forEach(
@@ -100,28 +98,28 @@ function openMineShop() {
         }
         const ownedPick = tool.pick && mine.picks.find((item) => item.id === tool.id && item.dur > 0);
         jCard({
-          tag: "Supply Store",
+          tag: L("MINING_AND_SUPPLY_STORE_2"),
           iconSrc: tool.ico,
           title: tool.name,
           lead: `${tool.desc}.`,
           close: true,
           rows: [
-            ["Price", usd(cost)],
+            [FL_I18N.L("HOUSING_CARS_PRICE"), usd(cost)],
             ...(tool.pick
               ? [
-                  ["Lasts", `${tool.dur} swings`],
+                  [FL_I18N.L("MINING_AND_LASTS"), FL_I18N.L("MINING_AND_SWINGS", { DUR: tool.dur })],
                   [
-                    "Digging Power",
-                    ["Basic", "Good", "Excellent"][MINE_TOOLS.filter((entry) => entry.pick).indexOf(tool)],
+                    L("MINING_AND_DIGGING_POWER"),
+                    [FL_I18N.L("MINING_AND_BASIC"), FL_I18N.L("WEB_AND_GOOD"), FL_I18N.L("ERA_ACTIVITIES_EXCELLENT")][MINE_TOOLS.filter((entry) => entry.pick).indexOf(tool)],
                   ],
                 ]
               : []),
-            ...(ownedPick ? [["You Have", `${ownedPick.dur} swings left`]] : []),
-            ["Bank Balance", usd(state.money)],
+            ...(ownedPick ? [[L("ERA_ACTIVITIES_YOU_HAVE"), L("MINING_AND_SWINGS_LEFT", { DUR: ownedPick.dur })]] : []),
+            [L("SETUP_AND_BANK_BALANCE"), usd(state.money)],
           ],
           choices: [
             [
-              "Buy it",
+              L("MILEV_GREENBERETS_BUY_IT"),
               () => {
                 if (buy(cost)) {
                   state.money = cents(state.money - cost);
@@ -135,11 +133,11 @@ function openMineShop() {
                   }
                   renderStats();
                   say(
-                    `I bought ${/^[AEIOU]/.test(tool.name) ? "an" : "a"} ${tool.name.toLowerCase().replace(/^prospector/, "prospector")}.`,
+                    FL_I18N.L("MINING_AND_I_BOUGHT", { VALUE: /^[AEIOU]/.test(tool.name) ? "an" : "a", REPLACE: tool.name.toLowerCase().replace(/^prospector/, "prospector") }),
                   );
                   notice(
-                    "Bought",
-                    `You bought ${/^[AEIOU]/.test(tool.name) ? "an" : "a"} ${tool.name} for ${usd(cost)}.`,
+                    FL_I18N.L("MARKET_HORSES_BOUGHT"),
+                    L("MINING_AND_YOU_BOUGHT_FOR", { VALUE: /^[AEIOU]/.test(tool.name) ? "an" : "a", NAME: tool.name, USD: usd(cost) }),
                     openMineShop,
                     true,
                   );
@@ -161,29 +159,29 @@ function openMineShop() {
             mine[supply.id] += supply.n * qty;
             renderStats();
             say(
-              `I bought ${qty === 1 ? `a ${supply.name.toLowerCase()}` : `${qty} × ${supply.name.toLowerCase()}`}.`,
+              FL_I18N.L("ERA_ACTIVITIES_I_BOUGHT", { VALUE: qty === 1 ? `a ${supply.name.toLowerCase()}` : `${qty} × ${supply.name.toLowerCase()}` }),
             );
             notice(
-              "Supplies",
-              `You now have ${mine[supply.id]} ${supply.id === "candles" ? "candles" : chargeName(mine[supply.id])}.`,
+              FL_I18N.L("MINING_AND_SUPPLIES"),
+              L("MINING_AND_YOU_NOW_HAVE", { MINE: mine[supply.id], VALUE: supply.id === "candles" ? "candles" : chargeName(mine[supply.id]) }),
               openMineShop,
               true,
             );
           }
         };
         jCard({
-          tag: "Supply Store",
+          tag: L("MINING_AND_SUPPLY_STORE_2"),
           iconSrc: supply.ico,
           title: supply.name,
           lead: `${supply.desc}.`,
           close: true,
           rows: [
-            ["Price", usd(cost)],
-            ["Bank Balance", usd(state.money)],
+            [FL_I18N.L("HOUSING_CARS_PRICE"), usd(cost)],
+            [L("SETUP_AND_BANK_BALANCE"), usd(state.money)],
           ],
           choices: [
-            ["Buy 1", () => buyQty(1)],
-            ["Buy 5", () => buyQty(5)],
+            [L("MARKET_HORSES_BUY_1"), () => buyQty(1)],
+            [L("MARKET_HORSES_BUY_5"), () => buyQty(5)],
           ],
         });
       }),
@@ -202,42 +200,42 @@ const mineBack = (title, extra, message, fx) => {
 function prospect() {
   const mine = mineSt();
   if (state.age < 12) {
-    return notice("Too young", "You are too young to go exploring caves alone.", null, true);
+    return notice(L("JOBS_AND_TOO_YOUNG_2"), L("MINING_AND_YOU_ARE_TOO_YOUNG_TO"), null, true);
   } else if (mineTripsLeft() <= 0) {
     return notice(
-      "No more trips",
-      "You have explored enough for this year. Try again next year.",
+      L("MINING_AND_NO_MORE_TRIPS"),
+      L("MINING_AND_YOU_HAVE_EXPLORED_ENOUGH_FOR"),
       null,
       true,
     );
   } else if (mine.caves.length >= 6) {
     return notice(
-      "Map is full",
-      "Your map already has six caves marked. Forget one before you search for another.",
+      L("MINING_AND_MAP_IS_FULL"),
+      L("MINING_AND_YOUR_MAP_ALREADY_HAS_SIX"),
       null,
       true,
     );
   } else {
     jCard({
-      tag: "Prospecting",
+      tag: FL_I18N.L("MINING_AND_PROSPECTING"),
       iconSrc: "mining/rope.png",
-      title: "Search for a Cave",
-      lead: "Where will you go looking? Faraway diggings are days away and need a riding horse.",
+      title: L("MINING_AND_SEARCH_FOR_A_CAVE"),
+      lead: L("MINING_AND_WHERE_WILL_YOU_GO_LOOKING"),
       close: true,
       choices: regionsOpen().map((region) => [
         `${region.name}${region.far ? " (far)" : ""}`,
         () => {
           if (region.far && !hasHorse("ride")) {
             return notice(
-              "Too far to walk",
-              `${region.name} is days away. You need a riding horse to get there.`,
+              L("ERA_ACTIVITIES_TOO_FAR_TO_WALK"),
+              L("MINING_AND_IS_DAYS_AWAY_YOU_NEED", { NAME: region.name }),
               null,
               true,
             );
           }
           const fee = region.far ? 2 : 0.25;
           if (state.money < eraCash(fee)) {
-            return notice("Not enough money", `You need ${usd(eraCash(fee))} for provisions.`, null, true);
+            return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("MINING_AND_YOU_NEED_FOR_PROVISIONS", { USD: usd(eraCash(fee)) }), null, true);
           }
           mine.trip.n++;
           eraFx({
@@ -249,12 +247,12 @@ function prospect() {
           if (!chance(0.6 + mine.skill * 0.003)) {
             mine.skill = Math.min(100, mine.skill + 1);
             return mineBack(
-              "Prospecting",
+              FL_I18N.L("MINING_AND_PROSPECTING"),
               "mining/rope.png",
               pickR([
-                `I spent days searching the ${region.name} and found nothing but snakes and scrub.`,
-                `I searched the ${region.name}, but every cave I found had already been worked out.`,
-                `I got caught in a storm in the ${region.name} and came home with nothing.`,
+                L("MINING_AND_I_SPENT_DAYS_SEARCHING_THE", { NAME: region.name }),
+                L("MINING_AND_I_SEARCHED_THE_BUT_EVERY", { NAME: region.name }),
+                L("MINING_AND_I_GOT_CAUGHT_IN_A", { NAME: region.name }),
               ]),
               {
                 Happiness: -2,
@@ -265,35 +263,35 @@ function prospect() {
           const signs = caveSigns(cave);
           mine.skill = Math.min(100, mine.skill + 2);
           jCard({
-            tag: "Prospecting",
+            tag: FL_I18N.L("MINING_AND_PROSPECTING"),
             iconSrc: cave.img,
             title: cave.name,
             close: true,
-            lead: `${mineScene(cave)}You found ${/^[AEIOU]/.test(CAVE_KIND[cave.kind]) ? "an" : "a"} ${CAVE_KIND[cave.kind].toLowerCase()} in the ${region.name}. ${chance(0.75) ? `You spot traces of ${signs[0]} near the entrance.` : "You can't make out any mineral signs from the entrance."}`,
+            lead: L("MINING_AND_YOU_FOUND_IN_THE", { MINE_SCENE: mineScene(cave), VALUE: /^[AEIOU]/.test(CAVE_KIND[cave.kind]) ? "an" : "a", TO_LOWER_CASE: CAVE_KIND[cave.kind].toLowerCase(), NAME: region.name, VALUE_2: chance(0.75) ? L("MINING_AND_YOU_SPOT_TRACES_OF_NEAR", { SIGNS: signs[0] }) : L("MINING_AND_YOU_CAN_T_MAKE_OUT") }),
             rows: [
-              ["Type", CAVE_KIND[cave.kind]],
-              ["Depth", cave.kind === "placer" ? "Creek bed" : `${cave.depth} levels`],
-              ["Region", region.name],
-              ["Known for", signs.join(", ") || "stone"],
+              [FL_I18N.L("MINING_AND_TYPE"), CAVE_KIND[cave.kind]],
+              [FL_I18N.L("MINING_AND_DEPTH"), cave.kind === "placer" ? L("MINING_AND_CREEK_BED") : FL_I18N.L("MINING_AND_LEVELS", { DEPTH: cave.depth })],
+              [FL_I18N.L("MINING_AND_REGION"), region.name],
+              [L("MINING_AND_KNOWN_FOR"), signs.join(", ") || "stone"],
             ],
             choices: [
               [
-                "Mark it on my map",
+                L("MINING_AND_MARK_IT_ON_MY_MAP"),
                 () => {
                   mine.caves.push(cave);
-                  say(`I found ${cave.name} in the ${region.name} and marked it on my map.`);
+                  say(L("MINING_AND_I_FOUND_IN_THE_AND", { NAME: cave.name, NAME_2: region.name }));
                   notice(
-                    "Marked",
-                    `${cave.name} is on your map. Go down whenever you're ready.`,
+                    FL_I18N.L("MINING_AND_MARKED"),
+                    L("MINING_AND_IS_ON_YOUR_MAP_GO", { NAME: cave.name }),
                     openMining,
                     true,
                   );
                 },
               ],
               [
-                "Leave it",
+                L("MILEV_RANGERS_LEAVE_IT"),
                 () => {
-                  say(`I found a cave in the ${region.name} but decided it wasn't worth my time.`);
+                  say(L("MINING_AND_I_FOUND_A_CAVE_IN", { NAME: region.name }));
                   openMining();
                 },
                 "gray",
@@ -318,26 +316,26 @@ function caveCard(index) {
   const region = regionOf(cave.reg);
   const choices = [];
   if (cave.left > 0) {
-    choices.push([cave.kind === "placer" ? "Work the creek" : "Go down", () => descend(cave)]);
+    choices.push([cave.kind === "placer" ? L("MINING_AND_WORK_THE_CREEK") : L("MILEV_PARARESCUE_GO_DOWN"), () => descend(cave)]);
   }
   if (!cave.claim && cave.left > 0) {
     choices.push([
-      `Stake a claim (${usd(claimCost(cave))})`,
+      L("MINING_AND_STAKE_A_CLAIM", { USD: usd(claimCost(cave)) }),
       () => {
         const cost = claimCost(cave);
         if (state.age < 18) {
-          return notice("Too young", "You must be 18 to file a mining claim.", null, true);
+          return notice(L("JOBS_AND_TOO_YOUNG_2"), L("MINING_AND_YOU_MUST_BE_18_TO"), null, true);
         } else if (state.money < cost) {
-          return notice("Not enough money", `Filing and buying the claim costs ${usd(cost)}.`, null, true);
+          return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("MINING_AND_FILING_AND_BUYING_THE_CLAIM", { USD: usd(cost) }), null, true);
         } else {
           state.money = cents(state.money - cost);
           cave.claim = true;
           renderStats();
           state.respect = clamp((state.respect ?? 40) + 2);
-          say(`I staked a mining claim on ${cave.name}.`);
+          say(L("MINING_AND_I_STAKED_A_MINING_CLAIM", { NAME: cave.name }));
           notice(
-            "Claim filed",
-            `${cave.name} is now your claim. You can hire miners to work it for you, and it passes to your heirs.`,
+            L("MINING_AND_CLAIM_FILED"),
+            L("MINING_AND_IS_NOW_YOUR_CLAIM_YOU", { NAME: cave.name }),
             openMining,
             true,
           );
@@ -347,14 +345,14 @@ function caveCard(index) {
     ]);
   }
   if (cave.claim) {
-    choices.push(["Manage my claim", () => claimCard(cave)]);
+    choices.push([L("MINING_AND_MANAGE_MY_CLAIM"), () => claimCard(cave)]);
   }
   choices.push([
-    "Forget this cave",
+    L("MINING_AND_FORGET_THIS_CAVE"),
     () =>
       iosConfirm(
-        "Forget Cave",
-        `Remove ${cave.name} from your map?${cave.claim ? " You will give up your claim." : ""}`,
+        L("MINING_AND_FORGET_CAVE"),
+        L("MINING_AND_REMOVE_FROM_YOUR_MAP", { NAME: cave.name, VALUE: cave.claim ? FL_I18N.L("MINING_AND_YOU_WILL_GIVE_UP_YOUR") : "" }),
         () => {
           mine.caves.splice(index, 1);
           openMining();
@@ -363,27 +361,27 @@ function caveCard(index) {
     "gray",
   ]);
   jCard({
-    tag: cave.claim ? "Your Claim" : "Your Map",
+    tag: cave.claim ? L("MINING_AND_YOUR_CLAIM") : L("MINING_AND_YOUR_MAP"),
     iconSrc: cave.img,
     title: cave.name,
     close: true,
     lead: mineScene(cave),
     rows: [
-      ["Type", CAVE_KIND[cave.kind]],
-      ["Region", region.name],
-      ["Depth", cave.kind === "placer" ? "Creek bed" : `${cave.depth} levels`],
-      ["Known for", caveSigns(cave).join(", ")],
+      [FL_I18N.L("MINING_AND_TYPE"), CAVE_KIND[cave.kind]],
+      [FL_I18N.L("MINING_AND_REGION"), region.name],
+      [FL_I18N.L("MINING_AND_DEPTH"), cave.kind === "placer" ? L("MINING_AND_CREEK_BED") : FL_I18N.L("MINING_AND_LEVELS", { DEPTH: cave.depth })],
+      [L("MINING_AND_KNOWN_FOR"), caveSigns(cave).join(", ")],
       [
-        "Worked",
+        FL_I18N.L("MINING_AND_WORKED"),
         cave.left <= 0
-          ? "Worked out"
+          ? L("MINING_AND_WORKED_OUT")
           : cave.left > 75
-            ? "Untouched"
+            ? FL_I18N.L("MINING_AND_UNTOUCHED")
             : cave.left > 40
-              ? "Partly worked"
-              : "Nearly worked out",
+              ? L("MINING_AND_PARTLY_WORKED")
+              : L("MINING_AND_NEARLY_WORKED_OUT"),
       ],
-      ...(cave.claim ? [["Miners", `${cave.workers}`]] : []),
+      ...(cave.claim ? [[FL_I18N.L("MINING_AND_MINERS"), `${cave.workers}`]] : []),
     ],
     choices: choices,
   });
@@ -391,33 +389,33 @@ function caveCard(index) {
 function claimCard(cave) {
   const payout = cents(claimCost(cave) * (1 + cave.rich) * (0.8 + Math.random() * 0.8));
   jCard({
-    tag: "Your Claim",
+    tag: L("MINING_AND_YOUR_CLAIM"),
     iconSrc: "mining/cart-gold.png",
     title: cave.name,
     close: true,
-    lead: `You own the claim on ${cave.name}. Hired miners dig all year and add their ore to your Assets. Each miner costs ${usd(workerWage())} a year.`,
+    lead: L("MINING_AND_YOU_OWN_THE_CLAIM_ON", { NAME: cave.name, USD: usd(workerWage()) }),
     rows: [
-      ["Miners", `${cave.workers}`],
-      ["Yearly Wages", usd(cents(workerWage() * cave.workers))],
-      ["Bank Balance", usd(state.money)],
-      ["Buyer Offer", usd(payout)],
+      [FL_I18N.L("MINING_AND_MINERS"), `${cave.workers}`],
+      [L("MINING_AND_YEARLY_WAGES"), usd(cents(workerWage() * cave.workers))],
+      [L("SETUP_AND_BANK_BALANCE"), usd(state.money)],
+      [L("MINING_AND_BUYER_OFFER"), usd(payout)],
     ],
     choices: [
       ...(cave.workers < 8 && cave.left > 0
         ? [
             [
-              "Hire a miner",
+              L("MINING_AND_HIRE_A_MINER"),
               () => {
                 if (state.money < workerWage()) {
                   return notice(
-                    "Not enough money",
-                    `You need ${usd(workerWage())} to pay a miner's first year.`,
+                    L("MY_JOB_NOT_ENOUGH_MONEY"),
+                    L("MINING_AND_YOU_NEED_TO_PAY_A", { USD: usd(workerWage()) }),
                     null,
                     true,
                   );
                 }
                 cave.workers++;
-                say(`I hired a miner to work my claim on ${cave.name}.`);
+                say(L("MINING_AND_I_HIRED_A_MINER_TO", { NAME: cave.name }));
                 claimCard(cave);
               },
             ],
@@ -426,25 +424,25 @@ function claimCard(cave) {
       ...(cave.workers
         ? [
             [
-              "Let a miner go",
+              L("MINING_AND_LET_A_MINER_GO"),
               () => {
                 cave.workers--;
-                say(`I let a miner go from ${cave.name}.`);
+                say(L("MINING_AND_I_LET_A_MINER_GO", { NAME: cave.name }));
                 claimCard(cave);
               },
             ],
           ]
         : []),
       [
-        `Sell the claim (${usd(payout)})`,
+        L("MINING_AND_SELL_THE_CLAIM", { USD: usd(payout) }),
         () =>
-          iosConfirm("Sell Claim", `Sell ${cave.name} for ${usd(payout)}?`, () => {
+          iosConfirm(L("MINING_AND_SELL_CLAIM"), L("MARKET_HORSES_SELL_FOR", { NAME: cave.name, USD: usd(payout) }), () => {
             const mine = mineSt();
             mine.caves.splice(mine.caves.indexOf(cave), 1);
             state.money = cents(state.money + payout);
             renderStats();
-            say(`I sold my claim on ${cave.name} for ${usd(payout)}.`);
-            notice("Claim sold", `You sold ${cave.name} for ${usd(payout)}.`, openMining, true);
+            say(L("MINING_AND_I_SOLD_MY_CLAIM_ON", { NAME: cave.name, USD: usd(payout) }));
+            notice(L("MINING_AND_CLAIM_SOLD"), L("MINING_AND_YOU_SOLD_FOR", { NAME: cave.name, USD: usd(payout) }), openMining, true);
           }),
       ],
     ],
@@ -466,37 +464,37 @@ function descend(cave) {
         ? "candle"
         : null;
   if (state.age < 12) {
-    return notice("Too young", "You are too young to go into a mine.", null, true);
+    return notice(L("JOBS_AND_TOO_YOUNG_2"), L("MINING_AND_YOU_ARE_TOO_YOUNG_TO_2"), null, true);
   }
   if (mineTripsLeft() <= 0) {
     return notice(
-      "No more trips",
-      "You have been down enough times this year. Try again next year.",
+      L("MINING_AND_NO_MORE_TRIPS"),
+      L("MINING_AND_YOU_HAVE_BEEN_DOWN_ENOUGH"),
       null,
       true,
     );
   }
   if (region.far && !hasHorse("ride")) {
     return notice(
-      "Too far to walk",
-      `${region.name} is days away. You need a riding horse to get there.`,
+      L("ERA_ACTIVITIES_TOO_FAR_TO_WALK"),
+      L("MINING_AND_IS_DAYS_AWAY_YOU_NEED", { NAME: region.name }),
       null,
       true,
     );
   }
   if (placer && !hasMTool("shovel")) {
     return notice(
-      "No shovel",
-      "You need a shovel and gold pan to work creek gravel. Buy them at the supply store.",
+      L("MINING_AND_NO_SHOVEL"),
+      L("MINING_AND_YOU_NEED_A_SHOVEL_AND"),
       null,
       true,
     );
   }
   if (!placer && !pick) {
-    return notice("No pickaxe", "You need a pickaxe to mine. Buy one at the supply store.", null, true);
+    return notice(L("MINING_AND_NO_PICKAXE"), L("MINING_AND_YOU_NEED_A_PICKAXE_TO"), null, true);
   }
   if (!placer && !light) {
-    return notice("Too dark", "It is pitch black down there. Buy candles or a lantern first.", null, true);
+    return notice(L("MINING_AND_TOO_DARK"), L("MINING_AND_IT_IS_PITCH_BLACK_DOWN"), null, true);
   }
   mine.trip.n++;
   if (!placer && light === "candle") {
@@ -515,7 +513,7 @@ function descend(cave) {
   const haulLine = () =>
     run.haul.length
       ? run.haul.map((ore) => `${oreAmt(ore)} of ${oreName(ore).toLowerCase()}`).join(", ")
-      : "Nothing yet";
+      : L("MINING_AND_NOTHING_YET");
   const mishap = (extra, title = cave.name) => {
     evWrap.classList.remove("open");
     (state.ore ||= []).push(...run.haul);
@@ -524,13 +522,13 @@ function descend(cave) {
       mine.dust = (mine.dust || 0) + run.lvl;
     }
     const summary = run.haul.length
-      ? `I came out of ${cave.name} with ${haulLine()}.`
-      : `I came out of ${cave.name} empty-handed.`;
+      ? L("MINING_AND_I_CAME_OUT_OF_WITH", { NAME: cave.name, HAUL_LINE: haulLine() })
+      : L("MINING_AND_I_CAME_OUT_OF_EMPTY", { NAME: cave.name });
     say(summary);
     renderStats();
     notice(
       title,
-      `${extra ? extra + "<br><br>" : ""}${run.haul.length ? `You carried out ${haulLine()}. It's in your Assets.` : "You came out with nothing to show for it."}`,
+      `${extra ? extra + "<br><br>" : ""}${run.haul.length ? L("MINING_AND_YOU_CARRIED_OUT_IT_S", { HAUL_LINE: haulLine() }) : L("MINING_AND_YOU_CAME_OUT_WITH_NOTHING")}`,
       openMining,
       true,
     );
@@ -562,7 +560,7 @@ function descend(cave) {
       (swingPick.p.dur--,
       swingPick.p.dur <= 0 && ((mine.picks = mine.picks.filter((item) => item.dur > 0)), !bestPick()))
     ) {
-      return mishap(`Your ${swingPick.name.toLowerCase()} snapped in two!`);
+      return mishap(L("MINING_AND_YOUR_SNAPPED_IN_TWO", { TO_LOWER_CASE: swingPick.name.toLowerCase() }));
     }
     const oddsFor = ((big) => {
       const lvlBonus = 1 + (run.lvl - 1) * 0.35;
@@ -604,70 +602,70 @@ function descend(cave) {
       return ((kind) => {
         if (kind === "cold") {
           state.stats.Health = clamp(state.stats.Health - 3);
-          return warn("Standing in the icy creek all day leaves you shivering and numb.");
+          return warn(FL_I18N.L("MINING_AND_STANDING_IN_THE_ICY_CREEK"));
         }
         if (kind === "lost") {
           run.swings++;
           return warn(
-            "Your light gutters and you lose your way in the twisting passages. It takes ages to find the way back.",
+            FL_I18N.L("MINING_AND_YOUR_LIGHT_GUTTERS_AND_YOU"),
           );
         }
         if (kind === "fall") {
-          if (harm(6, 22, "a fall in a cave")) {
+          if (harm(6, 22, L("MINING_AND_A_FALL_IN_A_CAVE"))) {
             return;
           }
           if (state.stats.Health < 25) {
             return mishap(
-              "You slipped on wet rock and fell into a crevice. You barely dragged yourself out.",
+              L("MINING_AND_YOU_SLIPPED_ON_WET_ROCK"),
             );
           } else {
-            return warn("You slipped on wet rock and fell hard. You pick yourself up, bruised.");
+            return warn(FL_I18N.L("MINING_AND_YOU_SLIPPED_ON_WET_ROCK_2"));
           }
         }
         if (kind === "rock" || kind === "roof") {
           crimeSnd("MineExplosion");
-          if (harm(8, 28, coal ? "a roof fall in a coal mine" : "falling rock in a mine")) {
+          if (harm(8, 28, coal ? L("MINING_AND_A_ROOF_FALL_IN_A") : L("MINING_AND_FALLING_ROCK_IN_A_MINE"))) {
             return;
           }
           if (state.stats.Health < 25) {
             return mishap(
-              (coal ? "Part of the roof" : "A slab of rock") +
-                " came down on you. You crawled out badly hurt.",
+              (coal ? L("MINING_AND_PART_OF_THE_ROOF") : L("MINING_AND_A_SLAB_OF_ROCK")) +
+                FL_I18N.L("MINING_AND_CAME_DOWN_ON_YOU_YOU"),
             );
           } else {
             return warn(
-              (coal ? "A chunk of the roof" : "A slab of loose rock") +
-                " crashes down and clips your shoulder. You're hurt, but you can keep going.",
+              (coal ? L("MINING_AND_A_CHUNK_OF_THE_ROOF") : L("MINING_AND_A_SLAB_OF_LOOSE_ROCK")) +
+                FL_I18N.L("MINING_AND_CRASHES_DOWN_AND_CLIPS_YOUR"),
             );
           }
         }
         if (kind === "badair") {
-          if (harm(4, 14, "choking on bad air in a mine")) {
+          if (harm(4, 14, L("MINING_AND_CHOKING_ON_BAD_AIR_IN"))) {
             return;
           }
           return mishap(
-            "The air turned foul and your light dimmed. Dizzy and gasping, you scrambled out before it was too late.",
+            L("MINING_AND_THE_AIR_TURNED_FOUL_AND"),
           );
         }
         if (kind === "firedamp") {
           crimeSnd("MineExplosion");
-          if (harm(35, 80, "a firedamp explosion in a coal mine")) {
+          if (harm(35, 80, L("MINING_AND_A_FIREDAMP_EXPLOSION_IN_A"))) {
             return;
           }
           run.haul = [];
           return mishap(
-            `Firedamp gas met your ${light === "candle" ? "candle flame" : "lamp"} and the tunnel exploded! You were burned and thrown into the dark.`,
-            "Explosion!",
+            L("MINING_AND_FIREDAMP_GAS_MET_YOUR_AND", { VALUE: light === "candle" ? L("MINING_AND_CANDLE_FLAME") : "lamp" }),
+            FL_I18N.L("MINING_AND_EXPLOSION"),
           );
         }
         if (kind === "misfire") {
           crimeSnd("MineExplosion");
-          if (harm(15, 45, "a blasting accident in a mine")) {
+          if (harm(15, 45, L("MINING_AND_A_BLASTING_ACCIDENT_IN_A"))) {
             return;
           }
           return mishap(
-            "Your charge went off early while you were still too close. The blast threw you against the wall.",
-            "Misfire!",
+            L("MINING_AND_YOUR_CHARGE_WENT_OFF_EARLY"),
+            FL_I18N.L("MINING_AND_MISFIRE"),
           );
         }
         if (kind === "flood") {
@@ -675,31 +673,31 @@ function descend(cave) {
           return setTimeout(
             () =>
               jCard({
-                tag: "Mining",
+                tag: FL_I18N.L("MINING_AND_MINING_2"),
                 iconSrc: "mining/bucket.png",
-                title: "Flooding!",
-                lead: `You hit a pocket of water and it's pouring into the ${placer ? "diggings" : "tunnel"} fast!`,
+                title: FL_I18N.L("MINING_AND_FLOODING"),
+                lead: L("MINING_AND_YOU_HIT_A_POCKET_OF", { VALUE: placer ? "diggings" : "tunnel" }),
                 choices: [
                   [
-                    "Drop everything and run",
+                    L("MINING_AND_DROP_EVERYTHING_AND_RUN"),
                     () => {
                       run.haul = [];
-                      mishap("You dropped your haul and ran. The water filled the level behind you.");
+                      mishap(L("MINING_AND_YOU_DROPPED_YOUR_HAUL_AND"));
                     },
                   ],
                   [
-                    "Grab your haul and run",
+                    L("MINING_AND_GRAB_YOUR_HAUL_AND_RUN"),
                     () => {
                       if (chance(0.55)) {
-                        return mishap("You grabbed your haul and splashed out just ahead of the water.");
+                        return mishap(L("MINING_AND_YOU_GRABBED_YOUR_HAUL_AND"));
                       }
                       run.haul = [];
                       if (run.lvl >= 3 && chance(0.25)) {
-                        return endRun("drowning in a flooded mine");
+                        return endRun(L("MINING_AND_DROWNING_IN_A_FLOODED_MINE"));
                       }
-                      if (!harm(10, 30, "drowning in a flooded mine")) {
+                      if (!harm(10, 30, L("MINING_AND_DROWNING_IN_A_FLOODED_MINE"))) {
                         mishap(
-                          "The water knocked you off your feet and swept your haul away. You barely made it out.",
+                          L("MINING_AND_THE_WATER_KNOCKED_YOU_OFF"),
                         );
                       }
                       return;
@@ -715,13 +713,13 @@ function descend(cave) {
           return setTimeout(
             () =>
               jCard({
-                tag: "Mining",
+                tag: FL_I18N.L("MINING_AND_MINING_2"),
                 iconSrc: cave.img,
                 title: "Cave-In!",
-                lead: "With a roar, the tunnel behind you collapses. You are trapped in the dark.",
+                lead: L("MINING_AND_WITH_A_ROAR_THE_TUNNEL"),
                 choices: [
                   [
-                    "Dig your way out",
+                    L("MINING_AND_DIG_YOUR_WAY_OUT"),
                     () => {
                       const bestGear = bestPick();
                       if (bestGear) {
@@ -729,48 +727,48 @@ function descend(cave) {
                       }
                       if (chance(0.6)) {
                         return mishap(
-                          "You dug through the rubble for hours and finally broke through.",
-                          "Dug out",
+                          L("MINING_AND_YOU_DUG_THROUGH_THE_RUBBLE"),
+                          L("MINING_AND_DUG_OUT"),
                         );
                       }
-                      if (!harm(20, 45, "being trapped in a cave-in")) {
+                      if (!harm(20, 45, L("MINING_AND_BEING_TRAPPED_IN_A_CAVE"))) {
                         mishap(
-                          "More rock came down while you dug, but you squeezed through a gap at last.",
-                          "Dug out",
+                          L("MINING_AND_MORE_ROCK_CAME_DOWN_WHILE"),
+                          L("MINING_AND_DUG_OUT"),
                         );
                       }
                     },
                   ],
                   [
-                    "Wait for rescue",
+                    L("MINING_AND_WAIT_FOR_RESCUE"),
                     () => {
                       if (chance(cave.claim && cave.workers ? 0.85 : 0.5)) {
                         return mishap(
                           cave.claim && cave.workers
-                            ? "Your miners dug through to you by morning."
-                            : "Other miners heard you shouting and dug you out.",
-                          "Rescued",
+                            ? L("MINING_AND_YOUR_MINERS_DUG_THROUGH_TO")
+                            : L("MINING_AND_OTHER_MINERS_HEARD_YOU_SHOUTING"),
+                          FL_I18N.L("MINING_AND_RESCUED"),
                         );
                       }
-                      if (!harm(25, 55, "being trapped in a cave-in")) {
+                      if (!harm(25, 55, L("MINING_AND_BEING_TRAPPED_IN_A_CAVE"))) {
                         mishap(
-                          "Nobody came for two days. You finally clawed your way out, starving and weak.",
-                          "Survived",
+                          L("MINING_AND_NOBODY_CAME_FOR_TWO_DAYS"),
+                          FL_I18N.L("WAR_AND_SURVIVED"),
                         );
                       }
                     },
                   ],
                   [
-                    "Pray",
+                    FL_I18N.L("GAME_HTML_PRAY"),
                     () => {
                       if (chance(0.4)) {
                         return mishap(
-                          "You prayed in the dark, and a draft of air led you to a crack you could squeeze through.",
-                          "A way out",
+                          L("MINING_AND_YOU_PRAYED_IN_THE_DARK"),
+                          L("MINING_AND_A_WAY_OUT"),
                         );
                       }
-                      if (!harm(25, 60, "being trapped in a cave-in")) {
-                        mishap("You prayed for hours before you found a way out, half-dead.", "Survived");
+                      if (!harm(25, 60, L("MINING_AND_BEING_TRAPPED_IN_A_CAVE"))) {
+                        mishap(L("MINING_AND_YOU_PRAYED_FOR_HOURS_BEFORE"), FL_I18N.L("WAR_AND_SURVIVED"));
                       }
                     },
                   ],
@@ -785,7 +783,7 @@ function descend(cave) {
       })(oddsFor);
     }
     if (cave.left <= 0) {
-      return warn("This place is worked out. There is nothing left worth digging.");
+      return warn(FL_I18N.L("MINING_AND_THIS_PLACE_IS_WORKED_OUT"));
     }
     const digBonus = placer
       ? 1
@@ -799,11 +797,11 @@ function descend(cave) {
       return warn(
         pickR(
           placer
-            ? ["Your pan comes up with nothing but sand.", "Nothing but mud and pebbles in this gravel."]
+            ? [L("MINING_AND_YOUR_PAN_COMES_UP_WITH"), L("MINING_AND_NOTHING_BUT_MUD_AND_PEBBLES")]
             : [
-                "You chip away at the wall, but find nothing but worthless rock.",
-                "Hours of digging, and nothing but stone.",
-                "The rock here is barren.",
+                L("MINING_AND_YOU_CHIP_AWAY_AT_THE"),
+                L("MINING_AND_HOURS_OF_DIGGING_AND_NOTHING"),
+                L("MINING_AND_THE_ROCK_HERE_IS_BARREN"),
               ],
         ),
       );
@@ -816,8 +814,8 @@ function descend(cave) {
     if (mineral === "stone") {
       return warn(
         pickR([
-          "You break loose a big chunk of rock, but it's just plain stone.",
-          "You follow what looked like a vein, but it's only stained rock.",
+          L("MINING_AND_YOU_BREAK_LOOSE_A_BIG"),
+          L("MINING_AND_YOU_FOLLOW_WHAT_LOOKED_LIKE"),
         ]),
       );
     }
@@ -827,7 +825,7 @@ function descend(cave) {
         mineral,
       )
     ) {
-      return warn("You sift the gravel, but there's nothing valuable in this stretch of creek.");
+      return warn(FL_I18N.L("MINING_AND_YOU_SIFT_THE_GRAVEL_BUT"));
     }
     const ore = makeOre(mineral, run.lvl, cave.rich, blast ? 2.5 : 1);
     const lbs = oreLbs(ore);
@@ -837,11 +835,11 @@ function descend(cave) {
       const room = carry - run.lbs;
       if (room < 5 || MINERALS[mineral].cls === "placer") {
         return warn(
-          `You found ${MINERALS[mineral].name.toLowerCase()}, but you can't carry any more. ${carry < 250 ? "A wheelbarrow or ore cart would help." : ""}`,
+          FL_I18N.L("MINING_AND_YOU_FOUND_BUT_YOU_CAN", { TO_LOWER_CASE: MINERALS[mineral].name.toLowerCase(), L: carry < 250 ? L("MINING_AND_A_WHEELBARROW_OR_ORE_CART") : "" }),
         );
       }
       ore.amt = Math.round(room);
-      blastNote = ` You can only carry ${Math.round(room)} lb of it.`;
+      blastNote = FL_I18N.L("MINING_AND_YOU_CAN_ONLY_CARRY_LB", { ROUND: Math.round(room) });
     }
     run.haul.push(ore);
     run.lbs += oreLbs(ore);
@@ -850,7 +848,7 @@ function descend(cave) {
         ore.g >= 3 &&
         /gold|placer|silver/.test(mineral)) ||
       (MINERALS[mineral].cls === "gem" && ore.g >= 3 && !/amethyst|turquoise/.test(mineral));
-    const msg = `${blast ? "The blast rips open the wall! " : ""}You found ${oreAmt(ore)} of ${MINERALS[mineral].name.toLowerCase()}!${blastNote}`;
+    const msg = L("MINING_AND_YOU_FOUND_OF", { VALUE: blast ? FL_I18N.L("MINING_AND_THE_BLAST_RIPS_OPEN_THE") : "", ORE_AMT: oreAmt(ore), TO_LOWER_CASE: MINERALS[mineral].name.toLowerCase(), BLAST_NOTE: blastNote });
     if (hard) {
       return foundOre(ore, msg);
     }
@@ -864,35 +862,35 @@ function descend(cave) {
     setTimeout(
       () =>
         jCard({
-          tag: "Mining",
+          tag: FL_I18N.L("MINING_AND_MINING_2"),
           iconSrc: oreIco(ore),
           title:
             mineral.cls === "gem"
-              ? "Gem Strike!"
+              ? L("MINING_AND_GEM_STRIKE")
               : /gold|placer/.test(ore.m)
-                ? "Gold Discovery!"
-                : "Silver Strike!",
-          lead: `${text} ${mineral.cls === "gem" ? "It sparkles even in the dim light." : "It glitters in your lamplight."} Word travels fast, and a local prospector offers to buy ${cave.claim ? "your claim" : "the location of the cave"}. What will you do?`,
-          rows: [["Offer", usd(payout)]],
+                ? L("MINING_AND_GOLD_DISCOVERY")
+                : L("MINING_AND_SILVER_STRIKE"),
+          lead: L("MINING_AND_WORD_TRAVELS_FAST_AND_A", { TEXT: text, VALUE: mineral.cls === "gem" ? L("MINING_AND_IT_SPARKLES_EVEN_IN_THE") : L("MINING_AND_IT_GLITTERS_IN_YOUR_LAMPLIGHT"), VALUE_2: cave.claim ? L("MINING_AND_YOUR_CLAIM_2") : L("MINING_AND_THE_LOCATION_OF_THE_CAVE") }),
+          rows: [[FL_I18N.L("WAR_AND_OFFER"), usd(payout)]],
           choices: [
             [
-              cave.claim ? "Sell your claim" : "Sell the location",
+              cave.claim ? L("MINING_AND_SELL_YOUR_CLAIM") : L("MINING_AND_SELL_THE_LOCATION"),
               () => {
                 const at = mine.caves.indexOf(cave);
                 if (at >= 0) {
                   mine.caves.splice(at, 1);
                 }
                 state.money = cents(state.money + payout);
-                say(`I sold ${cave.name} to a prospector for ${usd(payout)} after a rich strike.`);
-                mishap(`You sold ${cave.name} for ${usd(payout)}.`, "Sold");
+                say(L("MINING_AND_I_SOLD_TO_A_PROSPECTOR", { NAME: cave.name, USD: usd(payout) }));
+                mishap(L("MINING_AND_YOU_SOLD_FOR", { NAME: cave.name, USD: usd(payout) }), FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"));
               },
             ],
-            ["Continue mining", () => warn("You wave the prospector off and keep digging.")],
+            [L("MINING_AND_CONTINUE_MINING"), () => warn(FL_I18N.L("MINING_AND_YOU_WAVE_THE_PROSPECTOR_OFF"))],
             [
-              `Hire an assayer (${usd(eraCash(2))})`,
+              L("MINING_AND_HIRE_AN_ASSAYER", { USD: usd(eraCash(2)) }),
               () => {
                 if (state.money < eraCash(2)) {
-                  return warn("You can't afford an assayer right now.");
+                  return warn(FL_I18N.L("MINING_AND_YOU_CAN_T_AFFORD_AN"));
                 }
                 state.money = cents(state.money - eraCash(2));
                 run.haul.forEach((found) => {
@@ -902,10 +900,10 @@ function descend(cave) {
                 });
                 renderStats();
                 warn(
-                  "The assayer tested your haul on the spot. " +
+                  FL_I18N.L("MINING_AND_THE_ASSAYER_TESTED_YOUR_HAUL") +
                     (MINERALS[ore.m].cls === "metal"
-                      ? `Your ${MINERALS[ore.m].name.toLowerCase()} is ${ORE_GRADE[ore.g].toLowerCase()} ore.`
-                      : "He whistles at the quality."),
+                      ? L("MINING_AND_YOUR_IS_ORE", { TO_LOWER_CASE: MINERALS[ore.m].name.toLowerCase(), TO_LOWER_CASE_2: ORE_GRADE[ore.g].toLowerCase() })
+                      : L("MINING_AND_HE_WHISTLES_AT_THE_QUALITY")),
                 );
               },
             ],
@@ -919,52 +917,52 @@ function descend(cave) {
       return;
     }
     const done = run.swings >= run.max;
-    const choices = done ? [] : [[placer ? "Pan the gravel" : "Swing your pickaxe", () => swing(false)]];
+    const choices = done ? [] : [[placer ? L("MINING_AND_PAN_THE_GRAVEL") : L("MINING_AND_SWING_YOUR_PICKAXE"), () => swing(false)]];
     if (!done && !placer && mine.charges > 0 && hasMTool("drill")) {
-      choices.push([`Blast it (${mine.charges} left)`, () => swing(true)]);
+      choices.push([L("MINING_AND_BLAST_IT_LEFT", { CHARGES: mine.charges }), () => swing(true)]);
     }
     if (!done && run.lvl < levelCap) {
       choices.push([
-        placer ? "Dig into the bank" : `Go down to level ${run.lvl + 1}`,
+        placer ? L("MINING_AND_DIG_INTO_THE_BANK") : L("MINING_AND_GO_DOWN_TO_LEVEL", { VALUE: run.lvl + 1 }),
         () => {
           run.lvl++;
           warn(
             placer
-              ? "You dig into the bank where the old gravel lies deeper."
+              ? L("MINING_AND_YOU_DIG_INTO_THE_BANK")
               : pickR([
-                  "You climb down a rickety ladder into the next level.",
-                  "You squeeze down a narrow passage into the dark below.",
-                  "The air grows warmer and damper as you climb down.",
+                  L("MINING_AND_YOU_CLIMB_DOWN_A_RICKETY"),
+                  L("MINING_AND_YOU_SQUEEZE_DOWN_A_NARROW"),
+                  L("MINING_AND_THE_AIR_GROWS_WARMER_AND"),
                 ]),
           );
         },
       ]);
     }
-    choices.push(["Climb back out", () => mishap(done ? "You were too exhausted to keep going." : "")]);
+    choices.push([L("MINING_AND_CLIMB_BACK_OUT"), () => mishap(done ? L("MINING_AND_YOU_WERE_TOO_EXHAUSTED_TO") : "")]);
     const caption =
       (prefix ? prefix + " " : "") +
       (done
-        ? "You're exhausted and can't swing another blow."
+        ? L("MINING_AND_YOU_RE_EXHAUSTED_AND_CAN")
         : run.lvl === levelCap && levelCap < cave.depth
-          ? "The shaft goes deeper, but you need a rope to climb down."
+          ? L("MINING_AND_THE_SHAFT_GOES_DEEPER_BUT")
           : "");
     jCard({
-      tag: placer ? "Creek Diggings" : `Level ${run.lvl} of ${cave.depth}`,
+      tag: placer ? L("ERA_ACTIVITIES_CREEK_DIGGINGS") : L("MINING_AND_LEVEL_OF", { LVL: run.lvl, DEPTH: cave.depth }),
       iconSrc: cave.img,
       title: cave.name,
       lead:
         mineScene(cave) +
         (caption ||
           (placer
-            ? "Cold water rushes over the gravel bed."
+            ? L("MINING_AND_COLD_WATER_RUSHES_OVER_THE")
             : pickR([
-                "Your light flickers on the damp stone walls.",
-                "Water drips somewhere in the dark.",
-                "The timbers creak above your head.",
+                L("MINING_AND_YOUR_LIGHT_FLICKERS_ON_THE"),
+                L("MINING_AND_WATER_DRIPS_SOMEWHERE_IN_THE"),
+                L("MINING_AND_THE_TIMBERS_CREAK_ABOVE_YOUR"),
               ]))),
       rows: [
-        ["Haul", haulLine()],
-        ["Carrying", `${Math.round(run.lbs)} of ${carry} lb`],
+        [FL_I18N.L("MINING_AND_HAUL"), haulLine()],
+        [FL_I18N.L("MINING_AND_CARRYING"), L("MINING_AND_OF_LB", { ROUND: Math.round(run.lbs), CARRY: carry })],
       ],
       choices: choices,
     });
@@ -975,8 +973,8 @@ function descend(cave) {
   }
   warn(
     placer
-      ? `You wade into the creek at ${cave.name} with your pan.`
-      : `You ${light === "candle" ? "light a candle" : "light your lamp"} and climb down into ${cave.name}.`,
+      ? L("MINING_AND_YOU_WADE_INTO_THE_CREEK", { NAME: cave.name })
+      : L("MINING_AND_YOU_AND_CLIMB_DOWN_INTO", { VALUE: light === "candle" ? L("MINING_AND_LIGHT_A_CANDLE") : L("MINING_AND_LIGHT_YOUR_LAMP"), NAME: cave.name }),
   );
 }
 // =================================================================================================
@@ -999,11 +997,11 @@ function mineRows() {
   }
   const total = cents(ores.reduce((sum, ore) => sum + oreWorth(ore), 0));
   return (
-    (ids.length || claims.length ? '<div class="sec">Mining</div>' : "") +
+    (ids.length || claims.length ? `<div class="sec">${FL_I18N.L("MINING_AND_MINING_2")}</div>` : "") +
     claims
       .map(
         (cave) =>
-          `<div class="row" data-claim="${mine.caves.indexOf(cave)}"><img src="${cave.img}" alt=""><div class="t"><b>${cave.name} <em>(claim)</em></b><span>${regionOf(cave.reg).name} · ${cave.workers} miner${cave.workers === 1 ? "" : "s"}</span></div>${DOTS}</div>`,
+          `<div class="row" data-claim="${mine.caves.indexOf(cave)}"><img src="${cave.img}" alt=""><div class="t"><b>${cave.name} <em>(claim)</em></b><span>${FL_I18N.L("MINING_AND_MINER", { NAME: regionOf(cave.reg).name, WORKERS: cave.workers, VALUE: cave.workers === 1 ? "" : "s" })}</span></div>${DOTS}</div>`,
       )
       .join("") +
     [...new Set(ids)]
@@ -1013,7 +1011,7 @@ function mineRows() {
       )
       .join("") +
     (ores.length
-      ? `<div class="sec">Ore &amp; Minerals · about ${usd(total)}</div>${ores.map((ore, index) => `<div class="row" data-ore="${index}"><img src="${oreIco(ore)}" alt=""><div class="t"><b>${oreName(ore)} <em>(${oreAmt(ore)})</em></b><span>${oreQual(ore)} · ${MINERALS[ore.m].cls !== "metal" || ore.bar || ore.assayed ? "worth about" : "worth roughly"} ${usd(oreWorth(ore))}${oreAge(ore) >= 10 ? " · old family stock" : ""}</span></div>${DOTS}</div>`).join("")}`
+      ? `<div class="sec">${FL_I18N.L("MINING_AND_ORE")} &amp; ${FL_I18N.L("MINING_AND_MINERALS_ABOUT", { USD: usd(total) })}</div>${ores.map((ore, index) => `<div class="row" data-ore="${index}"><img src="${oreIco(ore)}" alt=""><div class="t"><b>${oreName(ore)} <em>(${oreAmt(ore)})</em></b><span>${oreQual(ore)} · ${MINERALS[ore.m].cls !== "metal" || ore.bar || ore.assayed ? L("MINING_AND_WORTH_ABOUT") : L("MINING_AND_WORTH_ROUGHLY")} ${usd(oreWorth(ore))}${oreAge(ore) >= 10 ? FL_I18N.L("MINING_AND_OLD_FAMILY_STOCK") : ""}</span></div>${DOTS}</div>`).join("")}`
       : "")
   );
 }
@@ -1032,17 +1030,17 @@ function oreCard(index) {
   if (mineral.cls === "metal" && !ore.bar && !ore.assayed) {
     const fee = eraCash(0.5);
     choices.push([
-      `Have it assayed (${usd(fee)})`,
+      L("MINING_AND_HAVE_IT_ASSAYED", { USD: usd(fee) }),
       () => {
         if (state.money < fee) {
-          return notice("Not enough money", `The assayer charges ${usd(fee)}.`, null, true);
+          return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("MINING_AND_THE_ASSAYER_CHARGES", { USD: usd(fee) }), null, true);
         }
         state.money = cents(state.money - fee);
         ore.assayed = true;
-        say(`I had my ${mineral.name.toLowerCase()} assayed. It's ${ORE_GRADE[ore.g].toLowerCase()} ore.`);
+        say(L("MINING_AND_I_HAD_MY_ASSAYED_IT", { TO_LOWER_CASE: mineral.name.toLowerCase(), TO_LOWER_CASE_2: ORE_GRADE[ore.g].toLowerCase() }));
         notice(
-          "Assay Office",
-          `The assayer crushed a sample and tested it. Your ${mineral.name.toLowerCase()} is <b>${ORE_GRADE[ore.g].toLowerCase()}</b> ore, worth about ${usd(oreWorth(ore))} as it is.`,
+          L("ERA_ACTIVITIES_ASSAY_OFFICE"),
+          `${FL_I18N.L("MINING_AND_THE_ASSAYER_CRUSHED_A_SAMPLE", { TO_LOWER_CASE: mineral.name.toLowerCase() })} <b>${ORE_GRADE[ore.g].toLowerCase()}</b> ${FL_I18N.L("MINING_AND_ORE_WORTH_ABOUT_AS_IT", { USD: usd(oreWorth(ore)) })}`,
           () => oreCard(index),
           true,
         );
@@ -1058,10 +1056,10 @@ function oreCard(index) {
       ),
     );
     choices.push([
-      `${mineral.cls === "placer" ? "Melt it into a bar" : "Send it to the smelter"} (${usd(cost)})`,
+      `${mineral.cls === "placer" ? L("MINING_AND_MELT_IT_INTO_A_BAR") : L("MINING_AND_SEND_IT_TO_THE_SMELTER")} (${usd(cost)})`,
       () => {
         if (state.money < cost) {
-          return notice("Not enough money", `That costs ${usd(cost)}.`, null, true);
+          return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("RELATIONSHIPS_AND_THAT_COSTS", { USD: usd(cost) }), null, true);
         }
         state.money = cents(state.money - cost);
         const amount = oreAmt(ore);
@@ -1074,11 +1072,11 @@ function oreCard(index) {
         ore.bar = true;
         delete ore.assayed;
         say(
-          `I had ${amount} of ${mineral.name.toLowerCase()} refined into ${oreAmt(ore)} of ${mineral.unit === "ton" ? "pig iron" : mineral.barName.toLowerCase().replace(/ (bar|ingot|pig|slab)$/, "")}.`,
+          L("MINING_AND_I_HAD_OF_REFINED_INTO", { AMOUNT: amount, TO_LOWER_CASE: mineral.name.toLowerCase(), ORE_AMT: oreAmt(ore), VALUE: mineral.unit === "ton" ? L("MINING_AND_PIG_IRON") : mineral.barName.toLowerCase().replace(/ (bar|ingot|pig|slab)$/, "") }),
         );
         notice(
-          mineral.cls === "placer" ? "Assay Office" : "Smelter",
-          `Your ${amount} of ${mineral.name.toLowerCase()} came out as <b>${oreAmt(ore)}</b> of refined metal.`,
+          mineral.cls === "placer" ? L("ERA_ACTIVITIES_ASSAY_OFFICE") : FL_I18N.L("MINING_AND_SMELTER"),
+          `${FL_I18N.L("MINING_AND_YOUR_OF_CAME_OUT_AS", { AMOUNT: amount, TO_LOWER_CASE: mineral.name.toLowerCase() })} <b>${oreAmt(ore)}</b> ${FL_I18N.L("MINING_AND_OF_REFINED_METAL")}`,
           () => oreCard(index),
           true,
         );
@@ -1089,10 +1087,10 @@ function oreCard(index) {
   if (mineral.cls === "gem" && !ore.cut) {
     const price = eraCash(Math.max(0.5, ore.amt * 0.4));
     choices.push([
-      `Have it cut (${usd(price)})`,
+      L("MINING_AND_HAVE_IT_CUT", { USD: usd(price) }),
       () => {
         if (state.money < price) {
-          return notice("Not enough money", `The gem cutter charges ${usd(price)}.`, null, true);
+          return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("MINING_AND_THE_GEM_CUTTER_CHARGES", { USD: usd(price) }), null, true);
         }
         state.money = cents(state.money - price);
         ore.cut = true;
@@ -1103,14 +1101,14 @@ function oreCard(index) {
         }
         say(
           lucky
-            ? `My ${mineral.name.toLowerCase()} cracked while it was being cut.`
-            : `I had my ${mineral.name.toLowerCase().replace(/^rough /, "")} cut and polished.`,
+            ? L("MINING_AND_MY_CRACKED_WHILE_IT_WAS", { TO_LOWER_CASE: mineral.name.toLowerCase() })
+            : L("MINING_AND_I_HAD_MY_CUT_AND", { REPLACE: mineral.name.toLowerCase().replace(/^rough /, "") }),
         );
         notice(
-          "Gem Cutter",
+          L("MINING_AND_GEM_CUTTER"),
           lucky
-            ? `The stone cracked on the wheel! The cutter saved ${oreAmt(ore)} of it.`
-            : `The cutter polished it into a ${oreAmt(ore)} ${GEM_GRADE[ore.g].toLowerCase()} gem.`,
+            ? L("MINING_AND_THE_STONE_CRACKED_ON_THE", { ORE_AMT: oreAmt(ore) })
+            : L("MINING_AND_THE_CUTTER_POLISHED_IT_INTO", { ORE_AMT: oreAmt(ore), TO_LOWER_CASE: GEM_GRADE[ore.g].toLowerCase() }),
           () => oreCard(index),
           true,
         );
@@ -1120,40 +1118,40 @@ function oreCard(index) {
   }
   offers.forEach(([name, amount]) =>
     choices.push([
-      `Sell to the ${name.replace(/^the /i, "").replace(/^U\.S\./, "U.S.")} (${usd(amount)})`,
+      L("MINING_AND_SELL_TO_THE", { REPLACE: name.replace(/^the /i, "").replace(/^U\.S\./, "U.S."), USD: usd(amount) }),
       () => {
         state.ore.splice(index, 1);
         state.money = cents(state.money + amount);
-        say(`I sold ${oreAmt(ore)} of ${oreName(ore).toLowerCase()} to the ${name} for ${usd(amount)}.`);
+        say(L("MINING_AND_I_SOLD_OF_TO_THE", { ORE_AMT: oreAmt(ore), TO_LOWER_CASE: oreName(ore).toLowerCase(), NAME: name, USD: usd(amount) }));
         play("coins");
         back();
       },
     ]),
   );
   choices.push([
-    "Throw it away",
+    L("ERA_ACTIVITIES_THROW_IT_AWAY"),
     () => {
       state.ore.splice(index, 1);
-      say(`I threw away ${oreAmt(ore)} of ${oreName(ore).toLowerCase()}.`);
+      say(L("MINING_AND_I_THREW_AWAY_OF", { ORE_AMT: oreAmt(ore), TO_LOWER_CASE: oreName(ore).toLowerCase() }));
       back();
     },
     "gray",
   ]);
   const age = oreAge(ore);
   jCard({
-    tag: "Ore & Minerals",
+    tag: L("MINING_AND_ORE_MINERALS"),
     iconSrc: oreIco(ore),
     title: oreName(ore),
     close: true,
     lead:
       age >= 10
-        ? `This has been in the family since ${ore.at}. Old, well-documented stock fetches more every year it's kept.`
-        : "Keep it and it gains value every year, and it passes to your children when you die.",
+        ? L("MINING_AND_THIS_HAS_BEEN_IN_THE", { AT: ore.at })
+        : L("MINING_AND_KEEP_IT_AND_IT_GAINS"),
     rows: [
-      ["Amount", oreAmt(ore)],
-      ["Quality", oreQual(ore)],
-      ["Found", `${ore.at}${ore.from ? `, ${ore.from}` : ""}`],
-      ["Estimated Value", usd(oreWorth(ore))],
+      [FL_I18N.L("RELATIONSHIPS_AND_AMOUNT"), oreAmt(ore)],
+      [FL_I18N.L("HOUSING_CARS_QUALITY"), oreQual(ore)],
+      [FL_I18N.L("MINING_AND_FOUND"), `${ore.at}${ore.from ? `, ${ore.from}` : ""}`],
+      [L("WAR_AND_ESTIMATED_VALUE"), usd(oreWorth(ore))],
     ],
     choices: choices,
   });
@@ -1172,7 +1170,7 @@ function companyMine() {
     };
   }
   if (mine.shift.n >= 3) {
-    return notice("Shift over", "You have already worked every extra shift you can this year.", null, true);
+    return notice(L("MINING_AND_SHIFT_OVER"), L("MINING_AND_YOU_HAVE_ALREADY_WORKED_EVERY"), null, true);
   }
   const region =
     (job.mineReg && MINE_REGIONS().find((reg) => reg.k === job.mineReg)) ||
@@ -1191,17 +1189,17 @@ function companyMine() {
     renderStats();
     eraFx(fx);
     say(text);
-    notice("Company Mine", text, null, true);
+    notice(L("WAR_AND_COMPANY_MINE"), text, null, true);
   };
   jCard({
     tag: job.emp,
     iconSrc: coal ? "mining/cart-coal.png" : "mining/cart-gold.png",
-    title: "Company Mine",
+    title: L("WAR_AND_COMPANY_MINE"),
     close: true,
-    lead: `The shift whistle blows at ${job.emp} in the ${region.name}. How will you spend your shift?`,
+    lead: L("MINING_AND_THE_SHIFT_WHISTLE_BLOWS_AT", { EMP: job.emp, NAME: region.name }),
     choices: [
       [
-        "Work a hard shift",
+        L("MINING_AND_WORK_A_HARD_SHIFT"),
         () => {
           play("rockBreak");
           raisePerf(rint(4, 8));
@@ -1209,20 +1207,20 @@ function companyMine() {
             crimeSnd("MineExplosion");
             hurt();
             return workShift(
-              "A timber gave way during my shift and rock fell on me. The foreman sent me home hurt.",
+              L("MINING_AND_A_TIMBER_GAVE_WAY_DURING"),
               {
                 Health: -rint(10, 25),
               },
             );
           }
-          workShift("I worked a hard shift in the company mine. The foreman noticed.", {
+          workShift(L("MINING_AND_I_WORKED_A_HARD_SHIFT"), {
             Health: -2,
             Respect: 1,
           });
         },
       ],
       [
-        "Look for a new vein",
+        L("MINING_AND_LOOK_FOR_A_NEW_VEIN"),
         () => {
           play("rockBreak");
           if (chance(0.3 + mine.skill * 0.003)) {
@@ -1230,7 +1228,7 @@ function companyMine() {
             raisePerf(10);
             mine.skill = Math.min(100, mine.skill + 3);
             return workShift(
-              `I found a new ${coal ? "seam" : "vein"} for the company! The owners paid me a ${usd(cash)} bonus.`,
+              L("MINING_AND_I_FOUND_A_NEW_FOR", { VALUE: coal ? "seam" : "vein", USD: usd(cash) }),
               {
                 cash: cash,
                 Happiness: 6,
@@ -1239,24 +1237,24 @@ function companyMine() {
             );
           }
           raisePerf(-2);
-          workShift(`I spent my shift searching for a new ${coal ? "seam" : "vein"} and found nothing.`, {
+          workShift(L("MINING_AND_I_SPENT_MY_SHIFT_SEARCHING", { VALUE: coal ? "seam" : "vein" }), {
             Happiness: -2,
           });
         },
       ],
       [
-        "Pocket some high-grade ore",
+        L("MINING_AND_POCKET_SOME_HIGH_GRADE_ORE"),
         () => {
           play("rockBreak");
           if (chance(0.25)) {
             mine.shift.n = 3;
-            say(`I was caught stealing ore from ${job.emp} and fired on the spot.`);
+            say(L("MINING_AND_I_WAS_CAUGHT_STEALING_ORE", { EMP: job.emp }));
             state.job = null;
             renderStats();
             state.respect = clamp((state.respect ?? 40) - 6);
             return notice(
-              "Caught!",
-              `The shift boss searched your lunch pail and found the ore. You're fired from ${job.emp}.`,
+              FL_I18N.L("MINING_AND_CAUGHT"),
+              L("MINING_AND_THE_SHIFT_BOSS_SEARCHED_YOUR", { EMP: job.emp }),
               null,
               true,
             );
@@ -1273,7 +1271,7 @@ function companyMine() {
           ore.from = job.emp;
           (state.ore ||= []).push(ore);
           workShift(
-            `I smuggled ${oreAmt(ore)} of ${MINERALS[kind].name.toLowerCase()} out of the company mine in my lunch pail.`,
+            L("MINING_AND_I_SMUGGLED_OF_OUT_OF", { ORE_AMT: oreAmt(ore), TO_LOWER_CASE: MINERALS[kind].name.toLowerCase() }),
             {
               Happiness: 3,
               Respect: -1,
@@ -1282,10 +1280,10 @@ function companyMine() {
         },
       ],
       [
-        "Take it easy",
+        L("MINING_AND_TAKE_IT_EASY"),
         () => {
           raisePerf(-5);
-          workShift("I took it easy during my shift in the mine.", {
+          workShift(L("MINING_AND_I_TOOK_IT_EASY_DURING"), {
             Happiness: 2,
           });
         },
@@ -1303,7 +1301,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     .forEach((cave) => {
       const wages = cents(workerWage() * cave.workers);
       if (state.money < wages) {
-        say(`I couldn't pay the miners on ${cave.name}, so they all quit.`);
+        say(L("MINING_AND_I_COULDN_T_PAY_THE", { NAME: cave.name }));
         cave.workers = 0;
         return;
       }
@@ -1354,17 +1352,17 @@ document.getElementById("ageBtn").addEventListener("click", () => {
         }
       }
       if (cave.left <= 0) {
-        say(`My claim on ${cave.name} is worked out.`);
+        say(L("MINING_AND_MY_CLAIM_ON_IS_WORKED", { NAME: cave.name }));
         cave.workers = 0;
       } else {
         say(
           worked
-            ? `My miners worked ${cave.name} all year and brought up ore for me to sell.`
-            : `My miners on ${cave.name} found nothing worth keeping this year.`,
+            ? L("MINING_AND_MY_MINERS_WORKED_ALL_YEAR", { NAME: cave.name })
+            : L("MINING_AND_MY_MINERS_ON_FOUND_NOTHING", { NAME: cave.name }),
         );
       }
       if (chance(cave.workers * 0.06)) {
-        say(`One of my miners was hurt in an accident on ${cave.name}.`);
+        say(L("MINING_AND_ONE_OF_MY_MINERS_WAS", { NAME: cave.name }));
         state.respect = clamp((state.respect ?? 40) - 1);
       }
     });
@@ -1372,7 +1370,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     state.stats.Health = clamp(state.stats.Health - rint(3, 8));
     if (!mine.cough) {
       mine.cough = true;
-      say("I've developed a miner's cough from years of breathing rock dust.");
+      say(L("MINING_AND_I_VE_DEVELOPED_A_MINER"));
     }
   }
   mine.dust = Math.max(0, (mine.dust || 0) - 3);
@@ -1383,28 +1381,28 @@ document.getElementById("ageBtn").addEventListener("click", () => {
 const FARM_KINDS = [
   {
     k: "small",
-    name: "Small Farm",
+    name: L("MINING_AND_SMALL_FARM"),
     acres: [15, 30],
     perAcre: 14,
     sprite: 13,
   },
   {
     k: "family",
-    name: "Family Farm",
+    name: L("MINING_AND_FAMILY_FARM"),
     acres: [60, 100],
     perAcre: 16,
     sprite: 8,
   },
   {
     k: "large",
-    name: "Large Farm",
+    name: L("MINING_AND_LARGE_FARM"),
     acres: [140, 200],
     perAcre: 17,
     sprite: 5,
   },
   {
     k: "estate",
-    name: "Country Estate",
+    name: L("HOUSES_COUNTRY_ESTATE"),
     acres: [400, 700],
     perAcre: 20,
     sprite: 3,
@@ -1413,7 +1411,7 @@ const FARM_KINDS = [
 const CROPS = () => [
   {
     id: "wheat",
-    name: "Wheat",
+    name: FL_I18N.L("MINING_AND_WHEAT"),
     ico: "jobev/wheat.png",
     unit: "bushels",
     yld: 13,
@@ -1423,7 +1421,7 @@ const CROPS = () => [
   },
   {
     id: "corn",
-    name: "Corn",
+    name: FL_I18N.L("ACCOUNT_MARKET_CORN"),
     ico: "jobev/corn.png",
     unit: "bushels",
     yld: 28,
@@ -1433,7 +1431,7 @@ const CROPS = () => [
   },
   {
     id: "oats",
-    name: "Oats",
+    name: FL_I18N.L("MINING_AND_OATS"),
     ico: "jobev/seedling.png",
     unit: "bushels",
     yld: 28,
@@ -1443,7 +1441,7 @@ const CROPS = () => [
   },
   {
     id: "potatoes",
-    name: "Potatoes",
+    name: FL_I18N.L("MINING_AND_POTATOES"),
     ico: "jobev/potato.png",
     unit: "bushels",
     yld: 90,
@@ -1453,7 +1451,7 @@ const CROPS = () => [
   },
   {
     id: "hay",
-    name: "Hay",
+    name: FL_I18N.L("MINING_AND_HAY"),
     ico: "jobev/falling-leaf.png",
     unit: "tons",
     yld: 1.3,
@@ -1465,7 +1463,7 @@ const CROPS = () => [
     ? [
         {
           id: "cotton",
-          name: "Cotton",
+          name: FL_I18N.L("MINING_AND_COTTON"),
           ico: "emoji/1f9f6.png",
           unit: "lb",
           yld: 170,
@@ -1475,7 +1473,7 @@ const CROPS = () => [
         },
         {
           id: "tobacco",
-          name: "Tobacco",
+          name: FL_I18N.L("MINING_AND_TOBACCO"),
           ico: "jobev/maple-leaf.png",
           unit: "lb",
           yld: 650,
@@ -1487,7 +1485,7 @@ const CROPS = () => [
     : [
         {
           id: "barley",
-          name: "Barley",
+          name: FL_I18N.L("MINING_AND_BARLEY"),
           ico: "jobev/wheat.png",
           unit: "bushels",
           yld: 26,
@@ -1497,7 +1495,7 @@ const CROPS = () => [
         },
         {
           id: "turnips",
-          name: "Turnips",
+          name: FL_I18N.L("MINING_AND_TURNIPS"),
           ico: "jobev/potato.png",
           unit: "bushels",
           yld: 160,
@@ -1510,11 +1508,11 @@ const CROPS = () => [
 const ANIMALS = [
   {
     id: "cow",
-    name: "Milk Cow",
+    name: L("MINING_AND_MILK_COW"),
     ico: "jobev/cow.png",
     price: 25,
     feed: 5,
-    makes: "milk and butter",
+    makes: L("MINING_AND_MILK_AND_BUTTER"),
     val: 18,
     breed: 0.25,
     litter: [1, 1],
@@ -1522,7 +1520,7 @@ const ANIMALS = [
   },
   {
     id: "pig",
-    name: "Hog",
+    name: FL_I18N.L("MINING_AND_HOG"),
     ico: "jobev/pig.png",
     price: 6,
     feed: 2,
@@ -1534,7 +1532,7 @@ const ANIMALS = [
   },
   {
     id: "chicken",
-    name: "Chicken",
+    name: FL_I18N.L("MINING_AND_CHICKEN"),
     ico: "jobev/chicken.png",
     price: 0.25,
     feed: 0.3,
@@ -1546,7 +1544,7 @@ const ANIMALS = [
   },
   {
     id: "sheep",
-    name: "Sheep",
+    name: FL_I18N.L("MINING_AND_SHEEP"),
     ico: "jobev/sheep.png",
     price: 3,
     feed: 0.7,
@@ -1572,35 +1570,35 @@ const ANIMALS = [
 const FARM_UPGRADES = [
   {
     id: "barn",
-    name: "Barn",
+    name: FL_I18N.L("RELATIONSHIPS_AND_BARN"),
     ico: "houses1800/house17.png",
     price: 150,
-    desc: "Keeps animals alive through hard winters and stores more of the harvest",
+    desc: L("MINING_AND_KEEPS_ANIMALS_ALIVE_THROUGH_HARD"),
   },
   {
     id: "well",
-    name: "Well",
+    name: FL_I18N.L("MINING_AND_WELL"),
     ico: "emoji/1f6b0.png",
     price: 40,
-    desc: "Water for the fields. Droughts hurt far less",
+    desc: L("MINING_AND_WATER_FOR_THE_FIELDS_DROUGHTS"),
   },
   {
     id: "fence",
-    name: "Fence",
+    name: FL_I18N.L("MINING_AND_FENCE"),
     ico: "emoji/1fa93.png",
     price: 60,
-    desc: "Keeps wolves and foxes away from your chickens and sheep",
+    desc: L("MINING_AND_KEEPS_WOLVES_AND_FOXES_AWAY"),
   },
 ];
 // Weather for a harvest year: [weight, kind, description, yield multiplier]. One row is picked by weight.
 const FARM_WEATHER = [
-  [30, "good", "A fine growing year with sun and rain at the right times.", 1.25],
-  [40, "fair", "An ordinary year for the crops.", 1],
-  [12, "dry", "A dry summer stunted the crops.", 0.75],
-  [6, "drought", "A terrible drought scorched the fields.", 0.4],
-  [6, "hail", "A hailstorm flattened part of the crop.", 0.6],
-  [4, "locusts", "A plague of grasshoppers ate through the fields.", 0.3],
-  [2, "flood", "Floods drowned the low fields.", 0.5],
+  [30, "good", L("MINING_AND_A_FINE_GROWING_YEAR_WITH"), 1.25],
+  [40, "fair", L("MINING_AND_AN_ORDINARY_YEAR_FOR_THE"), 1],
+  [12, "dry", L("MINING_AND_A_DRY_SUMMER_STUNTED_THE"), 0.75],
+  [6, "drought", L("MINING_AND_A_TERRIBLE_DROUGHT_SCORCHED_THE"), 0.4],
+  [6, "hail", L("MINING_AND_A_HAILSTORM_FLATTENED_PART_OF"), 0.6],
+  [4, "locusts", L("MINING_AND_A_PLAGUE_OF_GRASSHOPPERS_ATE"), 0.3],
+  [2, "flood", L("MINING_AND_FLOODS_DROWNED_THE_LOW_FIELDS"), 0.5],
 ];
 // =================================================================================================
 // 8. FARM MATH AND LISTINGS
@@ -1623,12 +1621,12 @@ const farmNeed = (farm) =>
   );
 const laborWord = (need) =>
   need <= 0.9
-    ? "Light work"
+    ? L("MINING_AND_LIGHT_WORK")
     : need <= 1.3
-      ? "Normal work"
+      ? L("MINING_AND_NORMAL_WORK")
       : need <= 3.5
-        ? "Heavy work"
-        : "Back-breaking work";
+        ? L("MINING_AND_HEAVY_WORK")
+        : L("MINING_AND_BACK_BREAKING_WORK");
 const farmValue = (farm) =>
   cents(
     landPrice(farm.acres, farm.perAcre, farm.soil) +
@@ -1660,7 +1658,7 @@ const farmListings = () => {
                   soil: soil,
                   perAcre: kind.perAcre,
                   sprite: `houses1800/house${kind.sprite}.png`,
-                  addr: `${rint(1, 9)} miles out on ${pickR(OLD_RURAL)}`,
+                  addr: L("MINING_AND_MILES_OUT_ON", { RINT: rint(1, 9), PICK_R: pickR(OLD_RURAL) }),
                 };
               },
             ),
@@ -1685,22 +1683,18 @@ function openFarm() {
   const planted = farmPlanted(farm);
   const need = farmNeed(farm);
   const cropRows = CROPS();
-  sList.innerHTML = `<div class="row"><img src="${farm.sprite}" alt=""><div class="t"><b>${farm.name} <em>(${farm.acres} acres)</em></b><div class="rel">Soil <i><u style="width:${farm.soil}%;background:${barCol(farm.soil)}"></u></i></div></div></div>${farm.last ? `<div class="row" data-f="report"><img src="jobev/${farm.last.wx === "good" || farm.last.wx === "fair" ? "sun" : farm.last.wx === "locusts" ? "grasshopper" : "cloud-rain"}.png" alt=""><div class="t"><b>Last Harvest · ${farm.last.year}</b><span>${farm.last.net >= 0 ? `Cleared ${usd(farm.last.net)}` : `Lost ${usd(-farm.last.net)}`} after costs</span></div>${CHEV}</div>` : ""}<div class="sec">Fields · ${planted} of ${farm.acres} acres planted · work ${need} of ${cap}</div>${
-    !planted && farm.lastPlan && Object.keys(farm.lastPlan).length
-      ? `<div class="row" data-f="replant"><img src="jobev/seedling.png" alt=""><div class="t"><b>Replant Last Year's Fields</b><span>Buy ${usd(replantCost(farm))} of seed and plant ${Object.entries(
+  sList.innerHTML = `<div class="row"><img src="${farm.sprite}" alt=""><div class="t"><b>${farm.name} <em>(${farm.acres} acres)</em></b><div class="rel">${FL_I18N.L("MINING_AND_SOIL")} <i><u style="width:${farm.soil}%;background:${barCol(farm.soil)}"></u></i></div></div></div>${farm.last ? `<div class="row" data-f="report"><img src="jobev/${farm.last.wx === "good" || farm.last.wx === "fair" ? "sun" : farm.last.wx === "locusts" ? "grasshopper" : "cloud-rain"}.png" alt=""><div class="t"><b>${FL_I18N.L("MINING_AND_LAST_HARVEST", { YEAR: farm.last.year })}</b><span>${FL_I18N.L("MINING_AND_AFTER_COSTS", { VALUE: farm.last.net >= 0 ? `Cleared ${usd(farm.last.net)}` : `Lost ${usd(-farm.last.net)}` })}</span></div>${CHEV}</div>` : ""}<div class="sec">${FL_I18N.L("MINING_AND_FIELDS_OF_ACRES_PLANTED_WORK", { PLANTED: planted, ACRES: farm.acres, NEED: need, CAP: cap })}</div>${!planted && farm.lastPlan && Object.keys(farm.lastPlan).length
+      ? `<div class="row" data-f="replant"><img src="jobev/seedling.png" alt=""><div class="t"><b>${FL_I18N.L("MINING_AND_REPLANT_LAST_YEAR_S_FIELDS")}</b><span>${FL_I18N.L("MINING_AND_BUY_OF_SEED_AND_PLANT", { USD: usd(replantCost(farm)), JOIN: Object.entries(
           farm.lastPlan,
         )
           .map(
             ([id, crop]) =>
-              `${crop} acres of ${
-                CROPS()
+              L("MINING_AND_ACRES_OF", { CROP: crop, TO_LOWER_CASE: CROPS()
                   .find((item) => item.id === id)
-                  ?.name.toLowerCase() || id
-              }`,
+                  ?.name.toLowerCase() || id }),
           )
-          .join(", ")}</span></div>${DOTS}</div>`
-      : ""
-  }${planted ? "" : '<div class="row dis"><img src="freelife/apple/1f331.png" alt=""><div class="t"><b>Your fields are bare</b><span>Buy seed and plant before the harvest, or nothing will grow this year</span></div></div>'}${cropRows.map((crop) => `<div class="row" data-crop="${crop.id}"><img src="${crop.ico}" alt=""><div class="t"><b>${crop.name}${farm.plan[crop.id] ? ` <em>(${farm.plan[crop.id]} acres planted)</em>` : ""}</b><span>${laborWord(crop.labor)} · seed ${usd(farmCash(crop.seed))} an acre · sells for ${usd(farmCash(crop.price))} a ${crop.unit === "lb" ? "lb" : crop.unit.replace(/s$/, "")}</span></div>${DOTS}</div>`).join("")}${need > cap ? `<div class="row dis"><img src="emoji/26a0-fe0f.png" alt=""><div class="t"><b>Not enough hands</b><span>Only ${Math.round((cap / need) * 100)}% of the work will get done. Hire hands${hasHorse("work") || farm.animals.ox ? "" : " or buy a workhorse or ox to pull the plow"}</span></div></div>` : ""}<div class="sec">Livestock</div>${ANIMALS.map((animal) => `<div class="row" data-ani="${animal.id}"><img src="${animal.ico}" alt=""><div class="t"><b>${animal.name}${farm.animals[animal.id] ? ` <em>(×${farm.animals[animal.id]})</em>` : ""}</b><span>${usd(farmCash(animal.price))} each · ${animal.id === "ox" ? "pulls the plow" : animal.id === "pig" ? "raised for pork" : `gives ${animal.makes}`}</span></div>${DOTS}</div>`).join("")}<div class="sec">Workers &amp; Buildings</div><div class="row" data-f="hands"><img src="emoji/1f9fa.png" alt=""><div class="t"><b>Hired Hands <em>(×${farm.hands || 0})</em></b><span>${usd(eraCash(150))} a year each · each works 30 acres</span></div>${DOTS}</div>${FARM_UPGRADES.map((hand) => `<div class="row${farm[hand.id] ? " dis" : ""}" data-up="${hand.id}"><img src="${hand.ico}" alt=""><div class="t"><b>${hand.name}${farm[hand.id] ? " <em>(built)</em>" : ""}</b><span>${farm[hand.id] ? hand.desc : `${usd(eraCash(hand.price))} · ${hand.desc}`}</span></div>${farm[hand.id] ? "" : DOTS}</div>`).join("")}<div class="sec">This Year</div><div class="row" data-f="work"><img src="jobev/seedling.png" alt=""><div class="t"><b>Work the Farm</b><span>${farm.worked === state.age ? "You already put in the work this year" : "Pitch in with the chores for a better harvest"}</span></div>${farm.worked === state.age ? "" : DOTS}</div><div class="row" data-f="sell"><img src="pets/ui-sell.png" alt=""><div class="t"><b>Sell the Farm</b><span>Worth about ${usd(farmValue(farm))}${farm.homestead && !farm.proved ? " · homestead not proved up yet" : ""}</span></div>${DOTS}</div>`;
+          .join(", ") })}</span></div>${DOTS}</div>`
+      : ""}${planted ? "" : `<div class="row dis"><img src="freelife/apple/1f331.png" alt=""><div class="t"><b>${FL_I18N.L("MINING_AND_YOUR_FIELDS_ARE_BARE")}</b><span>${FL_I18N.L("MINING_AND_BUY_SEED_AND_PLANT_BEFORE")}</span></div></div>`}${cropRows.map((crop) => `<div class="row" data-crop="${crop.id}"><img src="${crop.ico}" alt=""><div class="t"><b>${crop.name}${farm.plan[crop.id] ? ` <em>${FL_I18N.L("MINING_AND_ACRES_PLANTED", { PLAN: farm.plan[crop.id] })}</em>` : ""}</b><span>${FL_I18N.L("MINING_AND_SEED_AN_ACRE_SELLS_FOR", { LABOR_WORD: laborWord(crop.labor), USD: usd(farmCash(crop.seed)), USD_2: usd(farmCash(crop.price)), VALUE: crop.unit === "lb" ? "lb" : crop.unit.replace(/s$/, "") })}</span></div>${DOTS}</div>`).join("")}${need > cap ? `<div class="row dis"><img src="emoji/26a0-fe0f.png" alt=""><div class="t"><b>${FL_I18N.L("MINING_AND_NOT_ENOUGH_HANDS")}</b><span>${FL_I18N.L("MINING_AND_ONLY_OF_THE_WORK_WILL", { ROUND: Math.round((cap / need) * 100), VALUE: hasHorse("work") || farm.animals.ox ? "" : FL_I18N.L("MINING_AND_OR_BUY_A_WORKHORSE_OR") })}</span></div></div>` : ""}<div class="sec">${FL_I18N.L("HOUSING_CARS_LIVESTOCK")}</div>${ANIMALS.map((animal) => `<div class="row" data-ani="${animal.id}"><img src="${animal.ico}" alt=""><div class="t"><b>${animal.name}${farm.animals[animal.id] ? ` <em>(×${farm.animals[animal.id]})</em>` : ""}</b><span>${FL_I18N.L("MINING_AND_EACH", { USD: usd(farmCash(animal.price)), L: animal.id === "ox" ? L("MINING_AND_PULLS_THE_PLOW") : animal.id === "pig" ? L("MINING_AND_RAISED_FOR_PORK") : `gives ${animal.makes}` })}</span></div>${DOTS}</div>`).join("")}<div class="sec">${FL_I18N.L("MINING_AND_WORKERS")} &amp; ${FL_I18N.L("MINING_AND_BUILDINGS")}</div><div class="row" data-f="hands"><img src="emoji/1f9fa.png" alt=""><div class="t"><b>${FL_I18N.L("MINING_AND_HIRED_HANDS")} <em>(×${farm.hands || 0})</em></b><span>${FL_I18N.L("MINING_AND_A_YEAR_EACH_EACH_WORKS", { USD: usd(eraCash(150)) })}</span></div>${DOTS}</div>${FARM_UPGRADES.map((hand) => `<div class="row${farm[hand.id] ? " dis" : ""}" data-up="${hand.id}"><img src="${hand.ico}" alt=""><div class="t"><b>${hand.name}${farm[hand.id] ? " <em>(built)</em>" : ""}</b><span>${farm[hand.id] ? hand.desc : `${usd(eraCash(hand.price))} · ${hand.desc}`}</span></div>${farm[hand.id] ? "" : DOTS}</div>`).join("")}<div class="sec">${FL_I18N.L("TIMBER_METALS_THIS_YEAR")}</div><div class="row" data-f="work"><img src="jobev/seedling.png" alt=""><div class="t"><b>${FL_I18N.L("MINING_AND_WORK_THE_FARM")}</b><span>${farm.worked === state.age ? L("MINING_AND_YOU_ALREADY_PUT_IN_THE") : L("MINING_AND_PITCH_IN_WITH_THE_CHORES")}</span></div>${farm.worked === state.age ? "" : DOTS}</div><div class="row" data-f="sell"><img src="pets/ui-sell.png" alt=""><div class="t"><b>${FL_I18N.L("MINING_AND_SELL_THE_FARM")}</b><span>${FL_I18N.L("MINING_AND_WORTH_ABOUT_2", { USD: usd(farmValue(farm)), VALUE: farm.homestead && !farm.proved ? FL_I18N.L("MINING_AND_HOMESTEAD_NOT_PROVED_UP_YET") : "" })}</span></div>${DOTS}</div>`;
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-crop]").forEach(
     (button) =>
@@ -1727,18 +1721,18 @@ function openFarm() {
         const cost = eraCash(upgrade.price);
         if (state.money < cost) {
           return notice(
-            "Not enough money",
-            `Building a ${upgrade.name.toLowerCase()} costs ${usd(cost)}.`,
+            L("MY_JOB_NOT_ENOUGH_MONEY"),
+            L("MINING_AND_BUILDING_A_COSTS", { TO_LOWER_CASE: upgrade.name.toLowerCase(), USD: usd(cost) }),
             null,
             true,
           );
         }
-        iosConfirm(upgrade.name, `Build a ${upgrade.name.toLowerCase()} for ${usd(cost)}?`, () => {
+        iosConfirm(upgrade.name, L("MINING_AND_BUILD_A_FOR", { TO_LOWER_CASE: upgrade.name.toLowerCase(), USD: usd(cost) }), () => {
           state.money = cents(state.money - cost);
           farm[upgrade.id] = true;
           play("rockBreak");
           renderStats();
-          say(`I built a ${upgrade.name.toLowerCase()} on my farm.`);
+          say(L("MINING_AND_I_BUILT_A_ON_MY", { TO_LOWER_CASE: upgrade.name.toLowerCase() }));
           openFarm();
         });
       }),
@@ -1752,7 +1746,7 @@ function openFarm() {
       const cost = replantCost(farm);
       if (!farmPlanted(farm)) {
         if (state.money < cost) {
-          return notice("Not enough money", `The seed costs ${usd(cost)}.`, null, true);
+          return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("MINING_AND_THE_SEED_COSTS", { USD: usd(cost) }), null, true);
         }
         state.money = cents(state.money - cost);
         farm.plan = {
@@ -1760,7 +1754,7 @@ function openFarm() {
         };
         renderStats();
         play("coins");
-        say(`I bought ${usd(cost)} of seed and replanted my fields.`);
+        say(L("MINING_AND_I_BOUGHT_OF_SEED_AND", { USD: usd(cost) }));
         openFarm();
       }
     },
@@ -1778,23 +1772,23 @@ function openFarm() {
 // 10. FARM MARKET
 // =================================================================================================
 function openFarmMarket() {
-  sTitle.textContent = "BUY A FARM";
+  sTitle.textContent = L("MINING_AND_BUY_A_FARM");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
   const listings = farmListings();
-  sList.innerHTML = `${homesteadOpen() ? `<div class="sec">Homestead Act</div><div class="row" data-home="1"><img src="houses1800/house13.png" alt=""><div class="t"><b>Claim a Homestead <em>(160 acres)</em></b><span>${usd(eraCash(18))} filing fee · free land out west if you live on it and farm it for 5 years</span></div>${DOTS}</div>` : ""}<div class="sec">Farms for Sale in ${farmYear()}</div>${listings.map((listing, index) => `<div class="row" data-farm="${index}"><img src="${listing.sprite}" alt=""><div class="t"><b>${listing.name} <em>(${listing.acres} acres)</em></b><span>${usd(landPrice(listing.acres, listing.perAcre, listing.soil))} · ${listing.soil >= 75 ? "rich" : listing.soil >= 50 ? "decent" : "poor"} soil · ${listing.addr}</span></div>${DOTS}</div>`).join("")}`;
+  sList.innerHTML = `${homesteadOpen() ? `<div class="sec">${FL_I18N.L("MINING_AND_HOMESTEAD_ACT")}</div><div class="row" data-home="1"><img src="houses1800/house13.png" alt=""><div class="t"><b>${FL_I18N.L("MINING_AND_CLAIM_A_HOMESTEAD")} <em>(160 acres)</em></b><span>${FL_I18N.L("MINING_AND_FILING_FEE_FREE_LAND_OUT", { USD: usd(eraCash(18)) })}</span></div>${DOTS}</div>` : ""}<div class="sec">${FL_I18N.L("MINING_AND_FARMS_FOR_SALE_IN", { FARM_YEAR: farmYear() })}</div>${listings.map((listing, index) => `<div class="row" data-farm="${index}"><img src="${listing.sprite}" alt=""><div class="t"><b>${listing.name} <em>(${listing.acres} acres)</em></b><span>${FL_I18N.L("MINING_AND_SOIL_2", { USD: usd(landPrice(listing.acres, listing.perAcre, listing.soil)), VALUE: listing.soil >= 75 ? "rich" : listing.soil >= 50 ? "decent" : "poor", ADDR: listing.addr })}</span></div>${DOTS}</div>`).join("")}`;
   sList.scrollTop = 0;
   const buyFarm = (farm, price, homestead) => {
     if (state.age < 18) {
-      return notice("Too young", "You must be 18 to own a farm.", null, true);
+      return notice(L("JOBS_AND_TOO_YOUNG_2"), L("MINING_AND_YOU_MUST_BE_18_TO_2"), null, true);
     }
     if (state.money < price) {
-      return notice("Not enough money", `That costs ${usd(price)}.`, null, true);
+      return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("RELATIONSHIPS_AND_THAT_COSTS", { USD: usd(price) }), null, true);
     }
     state.money = cents(state.money - price);
     state.farm = {
-      name: homestead ? `${SURNAME} Homestead` : `${SURNAME} ${farm.kind === "estate" ? "Estate" : "Farm"}`,
+      name: homestead ? FL_I18N.L("MINING_AND_HOMESTEAD", { SURNAME: SURNAME }) : `${SURNAME} ${farm.kind === "estate" ? FL_I18N.L("SPEND_EVENTS_ESTATE") : FL_I18N.L("JOBS_FARM")}`,
       kind: farm.kind,
       acres: farm.acres,
       soil: farm.soil,
@@ -1818,12 +1812,12 @@ function openFarmMarket() {
     play("horseNeigh");
     say(
       homestead
-        ? "I filed a homestead claim on 160 acres of land."
-        : `I bought a ${farm.acres}-acre ${farm.name.toLowerCase()} for ${usd(price)}.`,
+        ? L("MINING_AND_I_FILED_A_HOMESTEAD_CLAIM")
+        : L("MINING_AND_I_BOUGHT_A_ACRE_FOR", { ACRES: farm.acres, TO_LOWER_CASE: farm.name.toLowerCase(), USD: usd(price) }),
     );
     notice(
-      homestead ? "Homestead claimed" : "You own a farm!",
-      `${state.farm.name} is yours. Plant your fields and buy some livestock.${homestead ? " Live on it and farm it for 5 years to prove up and own it outright." : ""}`,
+      homestead ? L("MINING_AND_HOMESTEAD_CLAIMED") : L("MINING_AND_YOU_OWN_A_FARM"),
+      L("MINING_AND_IS_YOURS_PLANT_YOUR_FIELDS", { NAME: state.farm.name, VALUE: homestead ? FL_I18N.L("MINING_AND_LIVE_ON_IT_AND_FARM") : "" }),
       openFarm,
       true,
     );
@@ -1834,19 +1828,19 @@ function openFarmMarket() {
     homeBtn.onclick = () => {
       play("choice");
       jCard({
-        tag: "Homestead Act",
+        tag: L("MINING_AND_HOMESTEAD_ACT"),
         iconSrc: "houses1800/house13.png",
-        title: "Claim a Homestead",
+        title: L("MINING_AND_CLAIM_A_HOMESTEAD"),
         close: true,
-        lead: "The government will give you 160 acres of untamed land for a small filing fee. You must build a home, live on it and farm it for 5 years before it is truly yours.",
+        lead: L("MINING_AND_THE_GOVERNMENT_WILL_GIVE_YOU"),
         rows: [
-          ["Filing Fee", usd(eraCash(18))],
-          ["Land", "160 acres"],
-          ["Soil", "Unknown, often poor"],
+          [L("MINING_AND_FILING_FEE"), usd(eraCash(18))],
+          [FL_I18N.L("MY_JOB_LAND"), "160 acres"],
+          [FL_I18N.L("MINING_AND_SOIL"), L("MINING_AND_UNKNOWN_OFTEN_POOR")],
         ],
         choices: [
           [
-            "File the claim",
+            L("MINING_AND_FILE_THE_CLAIM"),
             () =>
               buyFarm(
                 {
@@ -1855,7 +1849,7 @@ function openFarmMarket() {
                   soil: rint(25, 70),
                   perAcre: 10,
                   sprite: "houses1800/house13.png",
-                  name: "Homestead",
+                  name: FL_I18N.L("MINING_AND_HOMESTEAD_2"),
                 },
                 eraCash(18),
                 true,
@@ -1872,18 +1866,18 @@ function openFarmMarket() {
         const price = landPrice(farm.acres, farm.perAcre, farm.soil);
         play("choice");
         jCard({
-          tag: "Land Agent",
+          tag: L("MINING_AND_LAND_AGENT"),
           iconSrc: farm.sprite,
           title: farm.name,
           close: true,
-          lead: `${farm.acres} acres with a farmhouse, ${farm.addr}.`,
+          lead: L("MINING_AND_ACRES_WITH_A_FARMHOUSE", { ACRES: farm.acres, ADDR: farm.addr }),
           rows: [
-            ["Price", usd(price)],
-            ["Acres", farm.acres],
-            ["Soil", farm.soil >= 75 ? "Rich" : farm.soil >= 50 ? "Decent" : "Poor"],
-            ["Bank Balance", usd(state.money)],
+            [FL_I18N.L("HOUSING_CARS_PRICE"), usd(price)],
+            [FL_I18N.L("MINING_AND_ACRES"), farm.acres],
+            [FL_I18N.L("MINING_AND_SOIL"), farm.soil >= 75 ? FL_I18N.L("ERA_ACTIVITIES_RICH") : farm.soil >= 50 ? FL_I18N.L("MINING_AND_DECENT") : FL_I18N.L("ERA_ACTIVITIES_POOR")],
+            [L("SETUP_AND_BANK_BALANCE"), usd(state.money)],
           ],
-          choices: [["Buy the farm", () => buyFarm(farm, price, false)]],
+          choices: [[L("MINING_AND_BUY_THE_FARM"), () => buyFarm(farm, price, false)]],
         });
       }),
   );
@@ -1917,28 +1911,28 @@ function cropCard(id) {
     iconSrc: crop.ico,
     title: crop.name,
     close: true,
-    lead: `Buy seed and plant ${crop.name.toLowerCase()}. It grows through the summer and is harvested and sold when you age up. Next year you'll need to buy seed again.`,
+    lead: L("MINING_AND_BUY_SEED_AND_PLANT_IT", { TO_LOWER_CASE: crop.name.toLowerCase() }),
     rows: [
-      ["Planted Now", `${planted} acres`],
-      ["Free Acres", `${free}`],
-      ["Seed", `${usd(seedCost)} an acre`],
-      ["Labor", laborWord(crop.labor)],
-      ["Yield", `about ${crop.yld} ${crop.unit} an acre`],
+      [L("MINING_AND_PLANTED_NOW"), FL_I18N.L("MINING_AND_ACRES_2", { PLANTED: planted })],
+      [L("MINING_AND_FREE_ACRES"), `${free}`],
+      [FL_I18N.L("MINING_AND_SEED"), L("MINING_AND_AN_ACRE", { USD: usd(seedCost) })],
+      [FL_I18N.L("MINING_AND_LABOR"), laborWord(crop.labor)],
+      [FL_I18N.L("MINING_AND_YIELD"), L("MINING_AND_ABOUT_AN_ACRE", { YLD: crop.yld, UNIT: crop.unit })],
       [
-        "Sells For",
+        L("MINING_AND_SELLS_FOR"),
         `${usd(farmCash(crop.price))} a ${crop.unit === "lb" ? "lb" : crop.unit.replace(/s$/, "")}`,
       ],
     ],
     choices: [
       ...steps.map((acres) => [
-        `Plant ${acres} more acres (${usd(cents(seedCost * acres))})`,
+        L("MINING_AND_PLANT_MORE_ACRES", { ACRES: acres, USD: usd(cents(seedCost * acres)) }),
         () =>
           ((acreCount) => {
             const total = cents(seedCost * acreCount);
             if (state.money < total) {
               return notice(
-                "Not enough money",
-                `Seed for ${acreCount} acres of ${crop.name.toLowerCase()} costs ${usd(total)}.`,
+                L("MY_JOB_NOT_ENOUGH_MONEY"),
+                L("MINING_AND_SEED_FOR_ACRES_OF_COSTS", { ACRE_COUNT: acreCount, TO_LOWER_CASE: crop.name.toLowerCase(), USD: usd(total) }),
                 null,
                 true,
               );
@@ -1947,17 +1941,17 @@ function cropCard(id) {
             farm.plan[id] = planted + acreCount;
             renderStats();
             play("coins");
-            say(`I bought ${usd(total)} of ${crop.name.toLowerCase()} seed and planted ${acreCount} acres.`);
+            say(L("MINING_AND_I_BOUGHT_OF_SEED_AND_2", { USD: usd(total), TO_LOWER_CASE: crop.name.toLowerCase(), ACRE_COUNT: acreCount }));
             openFarm();
           })(acres),
       ]),
       ...(planted
         ? [
             [
-              "Plow it under",
+              L("MINING_AND_PLOW_IT_UNDER"),
               () => {
                 delete farm.plan[id];
-                say(`I plowed under my ${crop.name.toLowerCase()} field.`);
+                say(L("MINING_AND_I_PLOWED_UNDER_MY_FIELD", { TO_LOWER_CASE: crop.name.toLowerCase() }));
                 openFarm();
               },
               "gray",
@@ -1976,21 +1970,21 @@ function animalCard(id) {
   const buy = (count) => {
     if (have + count > limit) {
       return notice(
-        "No room",
-        `Your ${farm.acres} acres can't keep more than ${limit} ${animal.name.toLowerCase()}s.`,
+        L("MINING_AND_NO_ROOM"),
+        L("MINING_AND_YOUR_ACRES_CAN_T_KEEP", { ACRES: farm.acres, LIMIT: limit, TO_LOWER_CASE: animal.name.toLowerCase() }),
         null,
         true,
       );
     }
     if (state.money < price * count) {
-      return notice("Not enough money", `That costs ${usd(price * count)}.`, null, true);
+      return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("RELATIONSHIPS_AND_THAT_COSTS", { USD: usd(price * count) }), null, true);
     }
     state.money = cents(state.money - price * count);
     farm.animals[id] = have + count;
     renderStats();
     play("coins");
     say(
-      `I bought ${count} ${count === 1 ? animal.name.toLowerCase() : `${animal.name.toLowerCase()}s`} for my farm.`,
+      L("MINING_AND_I_BOUGHT_FOR_MY_FARM", { COUNT: count, TO_LOWER_CASE: count === 1 ? animal.name.toLowerCase() : `${animal.name.toLowerCase()}s` }),
     );
     openFarm();
     return;
@@ -2002,7 +1996,7 @@ function animalCard(id) {
     renderStats();
     play("coins");
     say(
-      `I sold ${count} ${count === 1 ? animal.name.toLowerCase() : `${animal.name.toLowerCase()}s`} for ${usd(income)}.`,
+      L("MINING_AND_I_SOLD_FOR", { COUNT: count, TO_LOWER_CASE: count === 1 ? animal.name.toLowerCase() : `${animal.name.toLowerCase()}s`, USD: usd(income) }),
     );
     openFarm();
   };
@@ -2013,21 +2007,21 @@ function animalCard(id) {
     close: true,
     lead:
       animal.id === "ox"
-        ? "An ox pulls the plow, so you can work twice the land without a workhorse."
+        ? L("MINING_AND_AN_OX_PULLS_THE_PLOW")
         : animal.id === "pig"
-          ? "Hogs breed fast and sell well at market once they are fattened."
-          : `Each one gives you ${animal.makes} to sell every year.`,
+          ? L("MINING_AND_HOGS_BREED_FAST_AND_SELL")
+          : L("MINING_AND_EACH_ONE_GIVES_YOU_TO", { MAKES: animal.makes }),
     rows: [
-      ["You Have", have],
-      ["Price", usd(price)],
-      ["Feed", `${usd(farmCash(animal.feed))} a year each`],
-      ...(animal.val ? [["Earns", `about ${usd(farmCash(animal.val))} a year each`]] : []),
+      [L("ERA_ACTIVITIES_YOU_HAVE"), have],
+      [FL_I18N.L("HOUSING_CARS_PRICE"), usd(price)],
+      [FL_I18N.L("MINING_AND_FEED"), L("MINING_AND_A_YEAR_EACH", { USD: usd(farmCash(animal.feed)) })],
+      ...(animal.val ? [[FL_I18N.L("MINING_AND_EARNS"), L("MINING_AND_ABOUT_A_YEAR_EACH", { USD: usd(farmCash(animal.val)) })]] : []),
     ],
     choices: [
-      ["Buy 1", () => buy(1)],
-      ["Buy 5", () => buy(5)],
-      ...(have ? [[`Sell 1 (${usd(cents(price * (id === "pig" ? 1.6 : 0.85)))})`, () => sell(1)]] : []),
-      ...(have >= 5 ? [["Sell 5", () => sell(5)]] : []),
+      [L("MARKET_HORSES_BUY_1"), () => buy(1)],
+      [L("MARKET_HORSES_BUY_5"), () => buy(5)],
+      ...(have ? [[FL_I18N.L("MINING_AND_SELL_1", { USD: usd(cents(price * (id === "pig" ? 1.6 : 0.85))) }), () => sell(1)]] : []),
+      ...(have >= 5 ? [[L("MINING_AND_SELL_5"), () => sell(5)]] : []),
     ],
   });
 }
@@ -2037,33 +2031,33 @@ function handsCard() {
   jCard({
     tag: farm.name,
     iconSrc: "emoji/1f9fa.png",
-    title: "Hired Hands",
+    title: L("MINING_AND_HIRED_HANDS"),
     close: true,
-    lead: `Each hand works 30 acres and costs ${usd(hireCost)} a year, paid at harvest.`,
+    lead: L("MINING_AND_EACH_HAND_WORKS_30_ACRES", { USD: usd(hireCost) }),
     rows: [
-      ["Hands", farm.hands || 0],
-      ["Work You Can Do", farmCap(farm)],
-      ["Work Needed", farmNeed(farm)],
+      [FL_I18N.L("MINING_AND_HANDS"), farm.hands || 0],
+      [L("MINING_AND_WORK_YOU_CAN_DO"), farmCap(farm)],
+      [L("MINING_AND_WORK_NEEDED"), farmNeed(farm)],
     ],
     choices: [
       [
-        "Hire a hand",
+        L("MINING_AND_HIRE_A_HAND"),
         () => {
           if ((farm.hands || 0) >= Math.max(1, Math.ceil(farm.acres / 4))) {
-            return notice("Enough hands", "You have more hands than your land needs.", null, true);
+            return notice(L("MINING_AND_ENOUGH_HANDS"), L("MINING_AND_YOU_HAVE_MORE_HANDS_THAN"), null, true);
           }
           farm.hands = (farm.hands || 0) + 1;
-          say("I hired a farm hand.");
+          say(L("MINING_AND_I_HIRED_A_FARM_HAND"));
           openFarm();
         },
       ],
       ...(farm.hands
         ? [
             [
-              "Let a hand go",
+              L("MINING_AND_LET_A_HAND_GO"),
               () => {
                 farm.hands--;
-                say("I let a farm hand go.");
+                say(L("MINING_AND_I_LET_A_FARM_HAND"));
                 openFarm();
               },
             ],
@@ -2078,23 +2072,23 @@ function handsCard() {
 function workFarm() {
   const farm = state.farm;
   if (farm.worked === state.age) {
-    return notice("Done for the year", "You already put in the work this year.", null, true);
+    return notice(L("MINING_AND_DONE_FOR_THE_YEAR"), L("MINING_AND_YOU_ALREADY_PUT_IN_THE_2"), null, true);
   }
   jCard({
     tag: farm.name,
     iconSrc: "jobev/seedling.png",
-    title: "Work the Farm",
+    title: L("MINING_AND_WORK_THE_FARM"),
     close: true,
-    lead: "There is always something to do on a farm. What will you work on?",
+    lead: L("MINING_AND_THERE_IS_ALWAYS_SOMETHING_TO"),
     choices: [
       [
-        "Plow and plant from dawn to dusk",
+        L("MINING_AND_PLOW_AND_PLANT_FROM_DAWN"),
         () => {
           farm.worked = state.age;
           farm.boost = 1.12;
           eraResult(farm.name, "jobev/seedling.png", [
             1,
-            "I plowed and planted from dawn to dusk. The fields look promising.",
+            L("MINING_AND_I_PLOWED_AND_PLANTED_FROM"),
             {
               Health: -3,
               Happiness: 2,
@@ -2103,14 +2097,14 @@ function workFarm() {
         },
       ],
       [
-        "Mend the fences and the barn",
+        L("MINING_AND_MEND_THE_FENCES_AND_THE"),
         () => {
           farm.worked = state.age;
           farm.boost = 1.05;
           farm.soil = Math.min(100, farm.soil + 1);
           eraResult(farm.name, "jobev/seedling.png", [
             1,
-            "I spent the week mending fences and patching the barn.",
+            L("MINING_AND_I_SPENT_THE_WEEK_MENDING"),
             {
               Health: -1,
               Happiness: 3,
@@ -2119,13 +2113,13 @@ function workFarm() {
         },
       ],
       [
-        "Spread manure on the fields",
+        L("MINING_AND_SPREAD_MANURE_ON_THE_FIELDS"),
         () => {
           farm.worked = state.age;
           farm.soil = Math.min(100, farm.soil + rint(3, 6));
           eraResult(farm.name, "jobev/seedling.png", [
             1,
-            "I spread manure across the fields. It stank, but the soil will thank me.",
+            L("MINING_AND_I_SPREAD_MANURE_ACROSS_THE"),
             {
               Happiness: -2,
               Looks: -1,
@@ -2134,13 +2128,13 @@ function workFarm() {
         },
       ],
       [
-        "Tend the animals",
+        L("MINING_AND_TEND_THE_ANIMALS"),
         () => {
           farm.worked = state.age;
           farm.tend = state.age;
           eraResult(farm.name, "jobev/cow.png", [
             1,
-            "I fed, milked and brushed down the animals.",
+            L("MINING_AND_I_FED_MILKED_AND_BRUSHED"),
             {
               Happiness: 4,
             },
@@ -2155,39 +2149,39 @@ function sellFarm() {
   const value = farmValue(farm);
   if (farm.homestead && !farm.proved) {
     return notice(
-      "Not yours yet",
-      `You have to live on your homestead until ${farm.since + 5} to prove up before you can sell it.`,
+      L("MINING_AND_NOT_YOURS_YET"),
+      L("MINING_AND_YOU_HAVE_TO_LIVE_ON", { VALUE: farm.since + 5 }),
       null,
       true,
     );
   }
   const price = cents(value * (0.85 + Math.random() * 0.3));
   iosConfirm(
-    "Sell the Farm",
-    `A buyer offers ${usd(price)} for ${farm.name}, its land, animals and buildings. Sell?`,
+    L("MINING_AND_SELL_THE_FARM"),
+    L("MINING_AND_A_BUYER_OFFERS_FOR_ITS", { USD: usd(price), NAME: farm.name }),
     () => {
       state.money = cents(state.money + price);
       state.farm = null;
       renderStats();
       play("coins");
-      say(`I sold ${farm.name} for ${usd(price)}.`);
-      notice("Farm sold", `You sold ${farm.name} for ${usd(price)}.`, openActivities, true);
+      say(L("MINING_AND_I_SOLD_FOR_2", { NAME: farm.name, USD: usd(price) }));
+      notice(L("MINING_AND_FARM_SOLD"), L("MINING_AND_YOU_SOLD_FOR", { NAME: farm.name, USD: usd(price) }), openActivities, true);
     },
   );
 }
 function harvestCard(harvest) {
   if (harvest) {
     jCard({
-      tag: `Harvest of ${harvest.year}`,
+      tag: L("MINING_AND_HARVEST_OF", { YEAR: harvest.year }),
       iconSrc: "jobev/wheat.png",
-      title: "Harvest Report",
+      title: L("MINING_AND_HARVEST_REPORT"),
       close: true,
       lead: harvest.wxText,
       rows: [
         ...harvest.lines,
-        ...(harvest.costs ? [["Animal Feed", `−${usd(harvest.costs)}`]] : []),
-        ...(harvest.wages ? [["Hands' Wages", `−${usd(harvest.wages)}`]] : []),
-        [harvest.net >= 0 ? "Cleared" : "Lost", usd(Math.abs(harvest.net))],
+        ...(harvest.costs ? [[L("MINING_AND_ANIMAL_FEED"), `−${usd(harvest.costs)}`]] : []),
+        ...(harvest.wages ? [[L("MINING_AND_HANDS_WAGES"), `−${usd(harvest.wages)}`]] : []),
+        [harvest.net >= 0 ? FL_I18N.L("MINING_AND_CLEARED") : FL_I18N.L("MINING_AND_LOST"), usd(Math.abs(harvest.net))],
       ],
       ok: () => {},
     });
@@ -2196,7 +2190,7 @@ function harvestCard(harvest) {
 function farmRows() {
   const farm = state.farm;
   if (farm) {
-    return `<div class="sec">Farm</div><div class="row" data-farmrow="1"><img src="${farm.sprite}" alt=""><div class="t"><b>${farm.name} <em>(${farm.acres} acres)</em></b><span>Worth about ${usd(farmValue(farm))}${farm.last ? ` · last harvest ${farm.last.net >= 0 ? "cleared" : "lost"} ${usd(Math.abs(farm.last.net))}` : ""}</span></div>${CHEV}</div>`;
+    return `<div class="sec">${FL_I18N.L("JOBS_FARM")}</div><div class="row" data-farmrow="1"><img src="${farm.sprite}" alt=""><div class="t"><b>${farm.name} <em>(${farm.acres} acres)</em></b><span>${FL_I18N.L("MINING_AND_WORTH_ABOUT_2", { USD: usd(farmValue(farm)), VALUE: farm.last ? FL_I18N.L("MINING_AND_LAST_HARVEST_2", { VALUE: farm.last.net >= 0 ? "cleared" : "lost", USD: usd(Math.abs(farm.last.net)) }) : "" })}</span></div>${CHEV}</div>`;
   } else {
     return "";
   }
@@ -2221,7 +2215,7 @@ function farmHarvest(last) {
     ]),
   );
   if (state.country !== "us" && year >= 1845 && year <= 1849 && farm.plan.potatoes && chance(0.7)) {
-    weather = [0, "blight", "The potato blight rotted the crop in the ground.", 0.8];
+    weather = [0, "blight", L("MINING_AND_THE_POTATO_BLIGHT_ROTTED_THE"), 0.8];
   }
   let factor = weather[3];
   if (!!farm.well && (weather[1] === "dry" || weather[1] === "drought")) {
@@ -2256,10 +2250,10 @@ function farmHarvest(last) {
       ) / 10;
     const sold = cents(units * farmCash(crop.price));
     income += sold;
-    lines.push([`${crop.name} (${sown} acres)`, `${units.toLocaleString()} ${crop.unit} · ${usd(sold)}`]);
+    lines.push([FL_I18N.L("MINING_AND_ACRES_3", { NAME: crop.name, SOWN: sown }), `${units.toLocaleString()} ${crop.unit} · ${usd(sold)}`]);
   }
   if (ratio < 1) {
-    lines.push(["Short-handed", `Only ${Math.round(ratio * 100)}% of the work got done`]);
+    lines.push(["Short-handed", L("MINING_AND_ONLY_OF_THE_WORK_GOT", { ROUND: Math.round(ratio * 100) })]);
   }
   const feedLines = [];
   const herdLines = [];
@@ -2270,13 +2264,13 @@ function farmHarvest(last) {
       if (!farm.barn && chance(0.25)) {
         const lost = Math.max(1, Math.round(count * 0.1));
         count -= lost;
-        herdLines.push(`${lost} ${animal.name.toLowerCase()}${lost > 1 ? "s" : ""} died in the winter`);
+        herdLines.push(L("MINING_AND_DIED_IN_THE_WINTER", { LOST: lost, TO_LOWER_CASE: animal.name.toLowerCase(), VALUE: lost > 1 ? "s" : "" }));
       }
       if (!farm.fence && /chicken|sheep/.test(animal.id) && chance(0.2)) {
         const taken = Math.max(1, Math.round(count * (0.1 + Math.random() * 0.2)));
         count -= taken;
         herdLines.push(
-          `${animal.id === "sheep" ? "Wolves" : "Foxes"} took ${taken} ${animal.name.toLowerCase()}${taken > 1 ? "s" : ""}`,
+          FL_I18N.L("MINING_AND_TOOK", { VALUE: animal.id === "sheep" ? FL_I18N.L("MINING_AND_WOLVES") : FL_I18N.L("MINING_AND_FOXES"), TAKEN: taken, TO_LOWER_CASE: animal.name.toLowerCase(), VALUE_2: taken > 1 ? "s" : "" }),
         );
       }
       if (animal.val && count > 0) {
@@ -2296,20 +2290,20 @@ function farmHarvest(last) {
       if (animal.breed && count >= 2 && chance(animal.breed)) {
         const born = rint(...animal.litter) * Math.max(1, Math.floor(count / 4));
         count += born;
-        feedLines.push(`${born} new ${animal.name.toLowerCase()}${born > 1 ? "s" : ""}`);
+        feedLines.push(FL_I18N.L("MINING_AND_NEW", { BORN: born, TO_LOWER_CASE: animal.name.toLowerCase(), VALUE: born > 1 ? "s" : "" }));
       }
       farm.animals[animal.id] = Math.max(0, count);
     }
   }
   if (feedLines.length) {
-    lines.push(["Born", feedLines.join(", ")]);
+    lines.push([FL_I18N.L("MINING_AND_BORN"), feedLines.join(", ")]);
   }
   if (herdLines.length) {
-    lines.push(["Losses", herdLines.join("; ")]);
+    lines.push([FL_I18N.L("MINING_AND_LOSSES"), herdLines.join("; ")]);
   }
   let wages = cents(eraCash(150) * (farm.hands || 0));
   if (wages && state.money + income - costs < wages) {
-    lines.push(["Hands", "Your hands quit because you couldn't pay them"]);
+    lines.push([FL_I18N.L("MINING_AND_HANDS"), L("MINING_AND_YOUR_HANDS_QUIT_BECAUSE_YOU")]);
     farm.hands = 0;
     wages = 0;
   }
@@ -2336,7 +2330,7 @@ function farmHarvest(last) {
   farm.plan = {};
   if (farm.homestead && !farm.proved && year - farm.since >= 5) {
     farm.proved = true;
-    lines.push(["Homestead", "You proved up! The land is yours outright"]);
+    lines.push([FL_I18N.L("MINING_AND_HOMESTEAD_2"), L("MINING_AND_YOU_PROVED_UP_THE_LAND")]);
     state.respect = clamp((state.respect ?? 40) + 5);
   }
   if (profit > 0) {
@@ -2353,7 +2347,7 @@ function farmHarvest(last) {
   };
   if (!last && (!!planted || !!Object.values(farm.animals).some(Boolean))) {
     say(
-      `${weather[2]} My farm ${profit >= 0 ? `cleared ${usd(profit)}` : `lost ${usd(-profit)}`} this year.`,
+      L("MINING_AND_MY_FARM_THIS_YEAR", { WEATHER: weather[2], VALUE: profit >= 0 ? `cleared ${usd(profit)}` : `lost ${usd(-profit)}` }),
     );
     if (state.age >= 14) {
       queuePopup(() => harvestCard(farm.last));
@@ -2413,7 +2407,7 @@ const BIZ = Object.fromEntries(
   [
     [
       "store",
-      "General Store",
+      L("AVATAR_AND_GENERAL_STORE"),
       "store",
       1800,
       "",
@@ -2426,11 +2420,11 @@ const BIZ = Object.fromEntries(
       0.02,
       0,
       0.15,
-      "Sell flour, cloth, tools and sundries to the townsfolk",
+      L("MINING_AND_SELL_FLOUR_CLOTH_TOOLS_AND"),
     ],
     [
       "smithy",
-      "Blacksmith Shop",
+      L("MINING_AND_BLACKSMITH_SHOP"),
       "smithy",
       1800,
       "",
@@ -2443,11 +2437,11 @@ const BIZ = Object.fromEntries(
       0.03,
       0,
       0.12,
-      "Shoe horses, mend wagons and forge tools",
+      L("MINING_AND_SHOE_HORSES_MEND_WAGONS_AND"),
     ],
     [
       "bakery",
-      "Bakery",
+      FL_I18N.L("HOUSING_CARS_BAKERY"),
       "bakery",
       1800,
       "",
@@ -2460,11 +2454,11 @@ const BIZ = Object.fromEntries(
       0.035,
       0,
       0.12,
-      "Bake bread and pies for the whole town",
+      L("MINING_AND_BAKE_BREAD_AND_PIES_FOR"),
     ],
     [
       "tailor",
-      "Tailor's Shop",
+      L("MINING_AND_TAILOR_S_SHOP"),
       "tailor",
       1800,
       "",
@@ -2477,11 +2471,11 @@ const BIZ = Object.fromEntries(
       0.02,
       0,
       0.15,
-      "Cut and sew suits for gentlemen",
+      L("MINING_AND_CUT_AND_SEW_SUITS_FOR"),
     ],
     [
       "dress",
-      "Dressmaker's Shop",
+      L("MINING_AND_DRESSMAKER_S_SHOP"),
       "dressmaker",
       1800,
       "",
@@ -2494,11 +2488,11 @@ const BIZ = Object.fromEntries(
       0.02,
       0,
       0.15,
-      "Make gowns and dresses for the ladies of the town",
+      L("MINING_AND_MAKE_GOWNS_AND_DRESSES_FOR"),
     ],
     [
       "saloon",
-      "Saloon",
+      FL_I18N.L("MINING_AND_SALOON"),
       "saloon",
       1800,
       "",
@@ -2511,28 +2505,28 @@ const BIZ = Object.fromEntries(
       0.04,
       0,
       0.2,
-      "Pour whiskey and beer for thirsty customers",
+      L("MINING_AND_POUR_WHISKEY_AND_BEER_FOR"),
     ],
     [
       "eating",
-      "Eating House",
+      L("MINING_AND_EATING_HOUSE"),
       "restaurant",
       1820,
       "",
       1500,
       4,
-      "cooks and waiters",
+      L("MINING_AND_COOKS_AND_WAITERS"),
       280,
       0.55,
       0.2,
       0.03,
       0,
       0.18,
-      "Serve hot meals to travelers and workers",
+      L("MINING_AND_SERVE_HOT_MEALS_TO_TRAVELERS"),
     ],
     [
       "hotel",
-      "Hotel",
+      FL_I18N.L("JOBS_HOTEL"),
       "hotel",
       1800,
       "",
@@ -2545,11 +2539,11 @@ const BIZ = Object.fromEntries(
       0.025,
       0.02,
       0.2,
-      "Rent rooms to travelers, drummers and newcomers",
+      L("MINING_AND_RENT_ROOMS_TO_TRAVELERS_DRUMMERS"),
     ],
     [
       "photo",
-      "Photography Studio",
+      L("MINING_AND_PHOTOGRAPHY_STUDIO"),
       "camera",
       1841,
       "",
@@ -2562,11 +2556,11 @@ const BIZ = Object.fromEntries(
       0.02,
       0,
       0.3,
-      "Take portraits with the newest marvel of the age",
+      L("MINING_AND_TAKE_PORTRAITS_WITH_THE_NEWEST"),
     ],
     [
       "jewel",
-      "Jewelry Shop",
+      L("MINING_AND_JEWELRY_SHOP"),
       "jeweler",
       1800,
       "",
@@ -2579,28 +2573,28 @@ const BIZ = Object.fromEntries(
       0.01,
       0,
       0.25,
-      "Sell rings, watches and necklaces to the wealthy",
+      L("MINING_AND_SELL_RINGS_WATCHES_AND_NECKLACES"),
     ],
     [
       "paper",
-      "Newspaper",
+      FL_I18N.L("JOBS_NEWSPAPER"),
       "newspaper",
       1800,
       "",
       3500,
       12,
-      "printers and reporters",
+      L("MINING_AND_PRINTERS_AND_REPORTERS"),
       420,
       0.35,
       0.15,
       0.04,
       0.03,
       0.25,
-      "Print the news and sell advertising",
+      L("MINING_AND_PRINT_THE_NEWS_AND_SELL"),
     ],
     [
       "brewery",
-      "Brewery",
+      FL_I18N.L("MINING_AND_BREWERY"),
       "brewery",
       1800,
       "",
@@ -2613,11 +2607,11 @@ const BIZ = Object.fromEntries(
       0.04,
       0.03,
       0.2,
-      "Brew lager and ale for the saloons",
+      L("MINING_AND_BREW_LAGER_AND_ALE_FOR"),
     ],
     [
       "still",
-      "Distillery",
+      FL_I18N.L("JOBS_DISTILLERY"),
       "distillery",
       1800,
       "",
@@ -2630,11 +2624,11 @@ const BIZ = Object.fromEntries(
       0.06,
       0.02,
       0.25,
-      "Distill whiskey by the barrel",
+      L("MINING_AND_DISTILL_WHISKEY_BY_THE_BARREL"),
     ],
     [
       "tannery",
-      "Tannery",
+      FL_I18N.L("MINING_AND_TANNERY"),
       "tannery",
       1800,
       "",
@@ -2647,28 +2641,28 @@ const BIZ = Object.fromEntries(
       0.02,
       0.04,
       0.15,
-      "Turn hides into leather for boots and saddles",
+      L("MINING_AND_TURN_HIDES_INTO_LEATHER_FOR"),
     ],
     [
       "cigar",
-      "Cigar Factory",
+      L("MINING_AND_CIGAR_FACTORY"),
       "cigar",
       1820,
       "",
       5000,
       30,
-      "cigar rollers",
+      L("MINING_AND_CIGAR_ROLLERS"),
       280,
       0.5,
       0.17,
       0.03,
       0.06,
       0.2,
-      "Roll cigars by hand for the tobacco shops",
+      L("MINING_AND_ROLL_CIGARS_BY_HAND_FOR"),
     ],
     [
       "tonic",
-      "Patent Medicine Company",
+      L("MINING_AND_PATENT_MEDICINE_COMPANY"),
       "medicine",
       1830,
       "",
@@ -2681,28 +2675,28 @@ const BIZ = Object.fromEntries(
       0.02,
       0.01,
       0.45,
-      "Bottle a miracle tonic and sell it in every town",
+      L("MINING_AND_BOTTLE_A_MIRACLE_TONIC_AND"),
     ],
     [
       "sawmill",
-      "Sawmill",
+      FL_I18N.L("MINING_AND_SAWMILL"),
       "sawmill",
       1800,
       "",
       7000,
       20,
-      "mill hands",
+      L("MINING_AND_MILL_HANDS"),
       320,
       0.45,
       0.15,
       0.06,
       0.04,
       0.2,
-      "Saw logs into lumber for the growing towns",
+      L("MINING_AND_SAW_LOGS_INTO_LUMBER_FOR"),
     ],
     [
       "logging",
-      "Logging Camp",
+      L("MINING_AND_LOGGING_CAMP"),
       "logging",
       1800,
       "",
@@ -2715,45 +2709,45 @@ const BIZ = Object.fromEntries(
       0.03,
       0.05,
       0.25,
-      "Fell whole forests and float the logs downriver",
+      L("MINING_AND_FELL_WHOLE_FORESTS_AND_FLOAT"),
     ],
     [
       "textile",
-      "Textile Mill",
+      L("AVATAR_AND_TEXTILE_MILL"),
       "textile",
       1814,
       "",
       60000,
       200,
-      "mill hands",
+      L("MINING_AND_MILL_HANDS"),
       210,
       0.55,
       0.13,
       0.05,
       0.07,
       0.2,
-      "Spin cotton and weave cloth on hundreds of looms",
+      L("MINING_AND_SPIN_COTTON_AND_WEAVE_CLOTH"),
     ],
     [
       "works",
-      "Manufacturing Works",
+      L("MINING_AND_MANUFACTURING_WORKS"),
       "factory",
       1820,
       "",
       30000,
       100,
-      "factory hands",
+      L("MINING_AND_FACTORY_HANDS"),
       330,
       0.5,
       0.14,
       0.045,
       0.07,
       0.2,
-      "Make plows, stoves and tools by the thousand",
+      L("MINING_AND_MAKE_PLOWS_STOVES_AND_TOOLS"),
     ],
     [
       "foundry",
-      "Iron Foundry",
+      L("MINING_AND_IRON_FOUNDRY"),
       "foundry",
       1800,
       "",
@@ -2766,11 +2760,11 @@ const BIZ = Object.fromEntries(
       0.05,
       0.08,
       0.25,
-      "Cast iron for rails, engines and cannon",
+      L("MINING_AND_CAST_IRON_FOR_RAILS_ENGINES"),
     ],
     [
       "coal",
-      "Coal Mine",
+      L("MINING_AND_COAL_MINE"),
       "coal-mine",
       1800,
       "",
@@ -2783,12 +2777,12 @@ const BIZ = Object.fromEntries(
       0.02,
       0.1,
       0.2,
-      "Dig coal to fuel the railroads and factories",
+      L("MINING_AND_DIG_COAL_TO_FUEL_THE"),
       "mine",
     ],
     [
       "gold",
-      "Gold Mine",
+      L("MINING_AND_GOLD_MINE"),
       "gold-mine",
       1829,
       "us",
@@ -2801,12 +2795,12 @@ const BIZ = Object.fromEntries(
       0.015,
       0.07,
       0.5,
-      "Work a gold vein. It could make you rich, until it runs out",
+      L("MINING_AND_WORK_A_GOLD_VEIN_IT"),
       "vein",
     ],
     [
       "tin",
-      "Tin Mine",
+      L("MINING_AND_TIN_MINE"),
       "tin-mine",
       1800,
       "uk",
@@ -2819,12 +2813,12 @@ const BIZ = Object.fromEntries(
       0.015,
       0.08,
       0.35,
-      "Mine tin and copper deep under Cornwall",
+      L("MINING_AND_MINE_TIN_AND_COPPER_DEEP"),
       "vein",
     ],
     [
       "oil",
-      "Oil Well",
+      L("MINING_AND_OIL_WELL"),
       "oil",
       1859,
       "us",
@@ -2837,12 +2831,12 @@ const BIZ = Object.fromEntries(
       0.07,
       0.02,
       0.6,
-      "Drill for rock oil. A gusher makes you rich, a dry hole makes you broke",
+      L("MINING_AND_DRILL_FOR_ROCK_OIL_A"),
       "oil",
     ],
     [
       "ranch",
-      "Cattle Ranch",
+      L("MINING_AND_CATTLE_RANCH"),
       "ranch",
       1840,
       "us",
@@ -2855,12 +2849,12 @@ const BIZ = Object.fromEntries(
       0.015,
       0.02,
       0.35,
-      "Run longhorns on the open range and drive them to market",
+      L("MINING_AND_RUN_LONGHORNS_ON_THE_OPEN"),
       "ranch",
     ],
     [
       "fish",
-      "Fishing Fleet",
+      L("MINING_AND_FISHING_FLEET"),
       "fishing",
       1800,
       "",
@@ -2873,12 +2867,12 @@ const BIZ = Object.fromEntries(
       0.01,
       0.03,
       0.35,
-      "Send boats out for cod, herring and mackerel",
+      L("MINING_AND_SEND_BOATS_OUT_FOR_COD"),
       "boat",
     ],
     [
       "freight",
-      "Freight Wagon Line",
+      L("MINING_AND_FREIGHT_WAGON_LINE"),
       "freight",
       1800,
       "",
@@ -2891,29 +2885,29 @@ const BIZ = Object.fromEntries(
       0.01,
       0.02,
       0.2,
-      "Haul goods between towns by wagon",
+      L("MINING_AND_HAUL_GOODS_BETWEEN_TOWNS_BY"),
     ],
     [
       "stage",
-      "Stagecoach Line",
+      L("MINING_AND_STAGECOACH_LINE"),
       "stagecoach",
       1800,
       "",
       8000,
       12,
-      "drivers and hostlers",
+      L("MINING_AND_DRIVERS_AND_HOSTLERS"),
       340,
       0.35,
       0.18,
       0.01,
       0.02,
       0.2,
-      "Carry passengers and mail between towns",
+      L("MINING_AND_CARRY_PASSENGERS_AND_MAIL_BETWEEN"),
       "stage",
     ],
     [
       "ships",
-      "Shipping Line",
+      L("AVATAR_AND_SHIPPING_LINE"),
       "shipping",
       1800,
       "",
@@ -2926,29 +2920,29 @@ const BIZ = Object.fromEntries(
       0.015,
       0.04,
       0.35,
-      "Carry cargo and passengers across the ocean",
+      L("MINING_AND_CARRY_CARGO_AND_PASSENGERS_ACROSS"),
       "ship",
     ],
     [
       "theater",
-      "Theater",
+      FL_I18N.L("KID_EVENTS_THEATER"),
       "theater",
       1800,
       "",
       15000,
       25,
-      "actors and stagehands",
+      L("MINING_AND_ACTORS_AND_STAGEHANDS"),
       360,
       0.3,
       0.14,
       0.06,
       0.02,
       0.4,
-      "Put on plays, operas and minstrel shows",
+      L("MINING_AND_PUT_ON_PLAYS_OPERAS_AND"),
     ],
     [
       "circus",
-      "Traveling Circus",
+      L("MINING_AND_TRAVELING_CIRCUS"),
       "circus",
       1825,
       "",
@@ -2961,11 +2955,11 @@ const BIZ = Object.fromEntries(
       0.03,
       0.02,
       0.45,
-      "Tour the country with acrobats, clowns and an elephant",
+      L("MINING_AND_TOUR_THE_COUNTRY_WITH_ACROBATS"),
     ],
     [
       "bank",
-      "Private Bank",
+      L("MINING_AND_PRIVATE_BANK"),
       "bank",
       1800,
       "",
@@ -2978,12 +2972,12 @@ const BIZ = Object.fromEntries(
       0.01,
       0,
       0.15,
-      "Take deposits and lend money at interest",
+      L("MINING_AND_TAKE_DEPOSITS_AND_LEND_MONEY"),
       "bank",
     ],
     [
       "insure",
-      "Fire Insurance Company",
+      L("MINING_AND_FIRE_INSURANCE_COMPANY"),
       "insurance",
       1800,
       "",
@@ -2996,43 +2990,43 @@ const BIZ = Object.fromEntries(
       0,
       0,
       0.2,
-      "Sell fire policies and pray nothing burns",
+      L("MINING_AND_SELL_FIRE_POLICIES_AND_PRAY"),
       "ins",
     ],
     [
       "rail",
-      "Railroad",
+      FL_I18N.L("MINING_AND_RAILROAD"),
       "railroad",
       1830,
       "",
       400000,
       600,
-      "railroad men",
+      L("MINING_AND_RAILROAD_MEN"),
       420,
       0.45,
       0.09,
       0.01,
       0.06,
       0.3,
-      "Lay track, run trains and carry the nation",
+      L("MINING_AND_LAY_TRACK_RUN_TRAINS_AND"),
       "rail",
     ],
     [
       "inv",
-      "Manufacturing Company",
+      L("MINING_AND_MANUFACTURING_COMPANY"),
       "factory",
       9999,
       "none",
       20000,
       60,
-      "factory hands",
+      L("MINING_AND_FACTORY_HANDS"),
       380,
       0.5,
       0.28,
       0.04,
       0.06,
       0.3,
-      "Make and sell your own patented invention",
+      L("MINING_AND_MAKE_AND_SELL_YOUR_OWN"),
       "inv",
     ],
   ].map(([id, label, extra, from, only, cost, max, staff, wage, mat, roi, fire, strike, vol, desc, kind]) => [
@@ -3083,26 +3077,26 @@ const revIdx = (year) => wageIdx(year) * Math.pow(1.002, Math.max(0, year - 1860
 const BIZ_SLUMPS = () =>
   state.country === "us"
     ? [
-        [1819, 1821, "the Panic of 1819"],
-        [1837, 1842, "the Panic of 1837"],
-        [1857, 1858, "the Panic of 1857"],
-        [1873, 1878, "the Long Depression"],
-        [1884, 1885, "the Panic of 1884"],
-        [1893, 1896, "the Panic of 1893"],
-        [1907, 1908, "the Panic of 1907"],
-        [1920, 1921, "the Depression of 1920"],
-        [1929, 1939, "the Great Depression"],
+        [1819, 1821, L("BANKING_AND_THE_PANIC_OF_1819")],
+        [1837, 1842, L("BANKING_AND_THE_PANIC_OF_1837")],
+        [1857, 1858, L("BANKING_AND_THE_PANIC_OF_1857")],
+        [1873, 1878, L("MINING_AND_THE_LONG_DEPRESSION")],
+        [1884, 1885, L("BANKING_AND_THE_PANIC_OF_1884")],
+        [1893, 1896, L("BANKING_AND_THE_PANIC_OF_1893")],
+        [1907, 1908, L("MINING_AND_THE_PANIC_OF_1907")],
+        [1920, 1921, L("MINING_AND_THE_DEPRESSION_OF_1920")],
+        [1929, 1939, L("MINING_AND_THE_GREAT_DEPRESSION")],
       ]
     : [
-        [1825, 1826, "the Panic of 1825"],
-        [1837, 1839, "the Panic of 1837"],
-        [1847, 1848, "the Commercial Crisis of 1847"],
-        [1857, 1858, "the Panic of 1857"],
-        [1866, 1867, "the Overend Gurney crash"],
-        [1873, 1879, "the Long Depression"],
-        [1890, 1891, "the Baring Crisis"],
-        [1920, 1921, "the Depression of 1920"],
-        [1929, 1935, "the Great Depression"],
+        [1825, 1826, L("BANKING_AND_THE_PANIC_OF_1825")],
+        [1837, 1839, L("BANKING_AND_THE_PANIC_OF_1837")],
+        [1847, 1848, L("MINING_AND_THE_COMMERCIAL_CRISIS_OF_1847")],
+        [1857, 1858, L("BANKING_AND_THE_PANIC_OF_1857")],
+        [1866, 1867, L("MINING_AND_THE_OVEREND_GURNEY_CRASH")],
+        [1873, 1879, L("MINING_AND_THE_LONG_DEPRESSION")],
+        [1890, 1891, L("MINING_AND_THE_BARING_CRISIS")],
+        [1920, 1921, L("MINING_AND_THE_DEPRESSION_OF_1920")],
+        [1929, 1935, L("MINING_AND_THE_GREAT_DEPRESSION")],
       ];
 const slumpAt = (year) => BIZ_SLUMPS().find(([start, end]) => year >= start && year <= end) || null;
 const demandAt = (year) => {
@@ -3119,14 +3113,14 @@ const demandAt = (year) => {
 };
 const bizDry = (year) => state.country === "us" && year >= 1920 && year <= 1933;
 const BIZ_PAY = {
-  low: ["Low", 0.85, 0.94, "Cheaper, but workers quit and go on strike"],
-  fair: ["Fair", 1, 1, "The going rate in town"],
-  good: ["Good", 1.1, 1.06, "Workers stay loyal and work harder"],
+  low: [FL_I18N.L("MY_JOB_LOW"), 0.85, 0.94, L("MINING_AND_CHEAPER_BUT_WORKERS_QUIT_AND")],
+  fair: [FL_I18N.L("WEB_AND_FAIR"), 1, 1, L("MINING_AND_THE_GOING_RATE_IN_TOWN")],
+  good: [FL_I18N.L("WEB_AND_GOOD"), 1.1, 1.06, L("MINING_AND_WORKERS_STAY_LOYAL_AND_WORK")],
 };
 const bizT = (biz) => BIZ[biz.type];
 const bizA = (biz) => (/^[aeiou]/i.test(biz) ? "an" : "a");
 const cap1 = (word) => word[0].toUpperCase() + word.slice(1);
-const bizName = (biz) => (biz.id === "saloon" && state.country !== "us" ? "Public House" : biz.name);
+const bizName = (biz) => (biz.id === "saloon" && state.country !== "us" ? L("MINING_AND_PUBLIC_HOUSE") : biz.name);
 const bizIco = (biz) =>
   (biz.type === "inv" && INVENTIONS.find((item) => item.id === biz.inv)?.ico) || bizT(biz).ico;
 const bizMax = (biz) => Math.round(bizT(biz).max * BIZ_LV[biz.lvl - 1]);

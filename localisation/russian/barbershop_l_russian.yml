@@ -1,0 +1,4 @@
+﻿l_russian:
+ BARBERSHOP_THIS_COSTS_AND_YOU_DON:0 "Это стоит $MONEY$, а у тебя этих денег нет."
+ BARBERSHOP_IT_COST_ME:0 "Мне это стоило $MONEY$."
+ BARBERSHOP_COST:0 "Стоимость: $MONEY$"

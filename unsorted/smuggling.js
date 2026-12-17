@@ -60,7 +60,7 @@
     i = [
       {
         k: "cigs",
-        n: "Cigarette Cartons",
+        n: FL_I18N.L("SMUGGLING_CIGARETTE_CARTONS"),
         unit: "carton",
         ico: e("1f6ac"),
         buy: 25,
@@ -70,11 +70,11 @@
         tier: 0,
         order: 160,
         charge: "smuggling",
-        d: "Tax-free cartons. Cheap, easy to sell, and nobody gets too worked up about them.",
+        d: FL_I18N.L("SMUGGLING_TAX_FREE_CARTONS_CHEAP_EASY"),
       },
       {
         k: "liquor",
-        n: "Bootleg Liquor",
+        n: FL_I18N.L("SMUGGLING_BOOTLEG_LIQUOR"),
         unit: "case",
         ico: e("1f943"),
         buy: 50,
@@ -84,11 +84,11 @@
         tier: 0,
         order: 80,
         charge: "smuggling",
-        d: "Untaxed whiskey and vodka by the case.",
+        d: FL_I18N.L("SMUGGLING_UNTAXED_WHISKEY_AND_VODKA_BY"),
       },
       {
         k: "fireworks",
-        n: "Illegal Fireworks",
+        n: FL_I18N.L("SMUGGLING_ILLEGAL_FIREWORKS"),
         unit: "crate",
         ico: e("1f386"),
         buy: 45,
@@ -98,11 +98,11 @@
         tier: 1,
         order: 55,
         charge: "smuggling",
-        d: "Banned high-power fireworks. Sniffer dogs love them.",
+        d: FL_I18N.L("SMUGGLING_BANNED_HIGH_POWER_FIREWORKS_SNIFFER"),
       },
       {
         k: "phones",
-        n: "Tax-Free Phones",
+        n: FL_I18N.L("SMUGGLING_TAX_FREE_PHONES"),
         unit: "phone",
         ico: e("1f4f1"),
         buy: 420,
@@ -112,11 +112,11 @@
         tier: 1,
         order: 45,
         charge: "smuggling",
-        d: "Brand-new phones brought in without paying import duties.",
+        d: FL_I18N.L("SMUGGLING_BRAND_NEW_PHONES_BROUGHT_IN"),
       },
       {
         k: "cigars",
-        n: "Cuban Cigars",
+        n: FL_I18N.L("SMUGGLING_CUBAN_CIGARS"),
         unit: "box",
         ico: e("1f6ac"),
         buy: 140,
@@ -127,11 +127,11 @@
         order: 90,
         via: ["sea", "port", "air"],
         charge: "smuggling",
-        d: "Hand-rolled cigars from Havana. They only come in by sea or air.",
+        d: FL_I18N.L("SMUGGLING_HAND_ROLLED_CIGARS_FROM_HAVANA"),
       },
       {
         k: "gold",
-        n: "Gold Coins",
+        n: FL_I18N.L("SMUGGLING_GOLD_COINS"),
         unit: "coin",
         ico: e("1fa99"),
         buy: 2100,
@@ -141,11 +141,11 @@
         tier: 2,
         order: 50,
         charge: "smuggling",
-        d: "Undeclared gold. Tiny, heavy and worth a lot.",
+        d: FL_I18N.L("SMUGGLING_UNDECLARED_GOLD_TINY_HEAVY_AND"),
       },
       {
         k: "guns",
-        n: "Illegal Firearms",
+        n: FL_I18N.L("SMUGGLING_ILLEGAL_FIREARMS"),
         unit: "gun",
         ico: e("1f52b"),
         buy: 700,
@@ -155,12 +155,12 @@
         tier: 3,
         order: 70,
         via: ["sea", "port", "air"],
-        charge: "arms trafficking",
-        d: "Untraceable guns from overseas. Huge money, huge prison sentence.",
+        charge: FL_I18N.L("SMUGGLING_ARMS_TRAFFICKING"),
+        d: FL_I18N.L("SMUGGLING_UNTRACEABLE_GUNS_FROM_OVERSEAS_HUGE"),
       },
       {
         k: "antiques",
-        n: "Looted Antiquities",
+        n: FL_I18N.L("SMUGGLING_LOOTED_ANTIQUITIES"),
         unit: "piece",
         ico: e("1f3fa"),
         buy: 5e3,
@@ -170,30 +170,30 @@
         tier: 3,
         order: 16,
         via: ["port", "air"],
-        charge: "trafficking stolen antiquities",
-        d: "Ancient statues dug up from ruins overseas. Too fragile for a speedboat.",
+        charge: FL_I18N.L("SMUGGLING_TRAFFICKING_STOLEN_ANTIQUITIES"),
+        d: FL_I18N.L("SMUGGLING_ANCIENT_STATUES_DUG_UP_FROM"),
       },
     ],
     c = [
-      { n: "Local Supplier" },
-      { n: "Dockside Wholesaler", cost: 3e3, find: 0.6 },
-      { n: "Overseas Connection", cost: 2e4, find: 0.4 },
-      { n: "Black Market Broker", cost: 8e4, find: 0.2 },
+      { n: FL_I18N.L("SMUGGLING_LOCAL_SUPPLIER") },
+      { n: FL_I18N.L("SMUGGLING_DOCKSIDE_WHOLESALER"), cost: 3e3, find: 0.6 },
+      { n: FL_I18N.L("SMUGGLING_OVERSEAS_CONNECTION"), cost: 2e4, find: 0.4 },
+      { n: FL_I18N.L("SMUGGLING_BLACK_MARKET_BROKER"), cost: 8e4, find: 0.2 },
     ],
     l = {
-      cigs: ["A corner store owner", "A bar on the strip", "A truck stop"],
-      liquor: ["A nightclub", "A wedding planner", "A bar on the strip"],
-      fireworks: ["A party crew", "A roadside stand"],
-      phones: ["A phone repair shop", "An online reseller"],
-      cigars: ["A cigar lounge", "A rich collector"],
-      gold: ["A jeweler", "A pawn shop owner"],
-      guns: ["A street gang", "A militia"],
-      antiques: ["A private collector", "An auction house insider"],
+      cigs: [FL_I18N.L("SMUGGLING_A_CORNER_STORE_OWNER"), FL_I18N.L("SMUGGLING_A_BAR_ON_THE_STRIP"), FL_I18N.L("SMUGGLING_A_TRUCK_STOP")],
+      liquor: [FL_I18N.L("SMUGGLING_A_NIGHTCLUB"), FL_I18N.L("SMUGGLING_A_WEDDING_PLANNER"), FL_I18N.L("SMUGGLING_A_BAR_ON_THE_STRIP")],
+      fireworks: [FL_I18N.L("SMUGGLING_A_PARTY_CREW"), FL_I18N.L("SMUGGLING_A_ROADSIDE_STAND")],
+      phones: [FL_I18N.L("SMUGGLING_A_PHONE_REPAIR_SHOP"), FL_I18N.L("SMUGGLING_AN_ONLINE_RESELLER")],
+      cigars: [FL_I18N.L("SMUGGLING_A_CIGAR_LOUNGE"), FL_I18N.L("SMUGGLING_A_RICH_COLLECTOR")],
+      gold: [FL_I18N.L("SMUGGLING_A_JEWELER"), FL_I18N.L("SMUGGLING_A_PAWN_SHOP_OWNER")],
+      guns: [FL_I18N.L("SMUGGLING_A_STREET_GANG"), FL_I18N.L("SMUGGLING_A_MILITIA")],
+      antiques: [FL_I18N.L("SMUGGLING_A_PRIVATE_COLLECTOR"), FL_I18N.L("SMUGGLING_AN_AUCTION_HOUSE_INSIDER")],
     },
     d = [
       {
         k: "trunk",
-        n: "Your Car's Trunk",
+        n: FL_I18N.L("SMUGGLING_YOUR_CAR_S_TRUNK"),
         ico: e("1f697"),
         cost: 0,
         cap: 25,
@@ -202,11 +202,11 @@
         run: 0.3,
         trip: 40,
         route: "road",
-        d: "Just your own car. Whatever fits in the trunk.",
+        d: FL_I18N.L("SMUGGLING_JUST_YOUR_OWN_CAR_WHATEVER"),
       },
       {
         k: "sedan",
-        n: "Sedan with Hidden Compartment",
+        n: FL_I18N.L("SMUGGLING_SEDAN_WITH_HIDDEN_COMPARTMENT"),
         ico: "cars/sedan-black.png",
         cost: 6e3,
         cap: 50,
@@ -215,11 +215,11 @@
         run: 0.35,
         trip: 60,
         route: "road",
-        d: "A welded compartment behind the back seat. A quick search won't find it.",
+        d: FL_I18N.L("SMUGGLING_A_WELDED_COMPARTMENT_BEHIND_THE"),
       },
       {
         k: "van",
-        n: "Van with False Floor",
+        n: FL_I18N.L("SMUGGLING_VAN_WITH_FALSE_FLOOR"),
         ico: e("1f690"),
         cost: 25e3,
         cap: 80,
@@ -228,11 +228,11 @@
         run: 0.25,
         trip: 150,
         route: "road",
-        d: "A delivery van with a hidden floor under the cargo bay.",
+        d: FL_I18N.L("SMUGGLING_A_DELIVERY_VAN_WITH_A"),
       },
       {
         k: "truck",
-        n: "Box Truck with False Wall",
+        n: FL_I18N.L("SMUGGLING_BOX_TRUCK_WITH_FALSE_WALL"),
         ico: e("1f69a"),
         cost: 6e4,
         cap: 300,
@@ -241,11 +241,11 @@
         run: 0.1,
         trip: 400,
         route: "road",
-        d: "A moving truck with a fake back wall hiding a whole second room.",
+        d: FL_I18N.L("SMUGGLING_A_MOVING_TRUCK_WITH_A"),
       },
       {
         k: "boat",
-        n: "Go-Fast Speedboat",
+        n: FL_I18N.L("SMUGGLING_GO_FAST_SPEEDBOAT"),
         ico: e("1f6a4"),
         cost: 14e4,
         cap: 150,
@@ -254,11 +254,11 @@
         run: 0.6,
         trip: 800,
         route: "sea",
-        d: "Three huge engines. Nothing on the water can catch it, but there's nowhere to hide cargo.",
+        d: FL_I18N.L("SMUGGLING_THREE_HUGE_ENGINES_NOTHING_ON"),
       },
       {
         k: "ship",
-        n: "Shipping Container",
+        n: FL_I18N.L("SMUGGLING_SHIPPING_CONTAINER"),
         ico: e("1f6f3-fe0f"),
         cost: 3e5,
         cap: 2e3,
@@ -268,11 +268,11 @@
         trip: 6e3,
         route: "port",
         yearly: !0,
-        d: "Your own container on a cargo ship, buried among thousands of others. Ocean crossings are slow: one voyage a year.",
+        d: FL_I18N.L("SMUGGLING_YOUR_OWN_CONTAINER_ON_A"),
       },
       {
         k: "plane",
-        n: "Private Plane",
+        n: FL_I18N.L("SMUGGLING_PRIVATE_PLANE"),
         ico: e("1f6e9-fe0f"),
         cost: 45e4,
         cap: 500,
@@ -281,58 +281,58 @@
         run: 0,
         trip: 9e3,
         route: "air",
-        d: "Flies low under the radar to a dirt airstrip, with cargo hidden inside the fuselage.",
+        d: FL_I18N.L("SMUGGLING_FLIES_LOW_UNDER_THE_RADAR"),
       },
     ],
-    u = { road: "by road", sea: "by sea", port: "by cargo ship", air: "by air" },
+    u = { road: FL_I18N.L("SMUGGLING_BY_ROAD"), sea: FL_I18N.L("SMUGGLING_BY_SEA"), port: FL_I18N.L("SMUGGLING_BY_CARGO_SHIP"), air: FL_I18N.L("SMUGGLING_BY_AIR") },
     h = {
       road: [
-        ["Loading up", 0],
-        ["Driving to the border", 0],
-        ["Border checkpoint", 1, "A border agent waves you into the inspection lane.", "radio-ping.mp3"],
+        [FL_I18N.L("SMUGGLING_LOADING_UP"), 0],
+        [FL_I18N.L("SMUGGLING_DRIVING_TO_THE_BORDER"), 0],
+        [FL_I18N.L("SMUGGLING_BORDER_CHECKPOINT"), 1, FL_I18N.L("SMUGGLING_A_BORDER_AGENT_WAVES_YOU"), "radio-ping.mp3"],
         [
-          "Highway patrol",
+          FL_I18N.L("SMUGGLING_HIGHWAY_PATROL"),
           0.5,
-          "Blue lights flash in your mirror. A highway patrol car pulls you over.",
+          FL_I18N.L("SMUGGLING_BLUE_LIGHTS_FLASH_IN_YOUR"),
           "siren.mp3",
         ],
-        ["Arriving at the drop", 0],
+        [FL_I18N.L("SMUGGLING_ARRIVING_AT_THE_DROP"), 0],
       ],
       sea: [
-        ["Loading at a quiet cove", 0],
-        ["Running dark across the water", 0],
+        [FL_I18N.L("SMUGGLING_LOADING_AT_A_QUIET_COVE"), 0],
+        [FL_I18N.L("SMUGGLING_RUNNING_DARK_ACROSS_THE_WATER"), 0],
         [
-          "Coast guard patrol",
+          FL_I18N.L("SMUGGLING_COAST_GUARD_PATROL"),
           1,
-          "A coast guard cutter sweeps its spotlight over you and orders you to stop.",
+          FL_I18N.L("SMUGGLING_A_COAST_GUARD_CUTTER_SWEEPS"),
           "helicopter.mp3",
         ],
         [
-          "Landing on the beach",
+          FL_I18N.L("SMUGGLING_LANDING_ON_THE_BEACH"),
           0.3,
-          "Flashlights on the beach. Someone was waiting for you.",
+          FL_I18N.L("SMUGGLING_FLASHLIGHTS_ON_THE_BEACH_SOMEONE"),
           "radio-ping.mp3",
         ],
       ],
       port: [
-        ["Packing the container", 0],
-        ["Crossing the ocean", 0],
-        ["Customs X-ray scan", 1, "Your container gets pulled aside for an X-ray scan.", "lock-beep.mp3"],
+        [FL_I18N.L("SMUGGLING_PACKING_THE_CONTAINER"), 0],
+        [FL_I18N.L("SMUGGLING_CROSSING_THE_OCEAN"), 0],
+        [FL_I18N.L("SMUGGLING_CUSTOMS_X_RAY_SCAN"), 1, FL_I18N.L("SMUGGLING_YOUR_CONTAINER_GETS_PULLED_ASIDE"), "lock-beep.mp3"],
         [
-          "Unloading at the port",
+          FL_I18N.L("SMUGGLING_UNLOADING_AT_THE_PORT"),
           0.3,
-          "A customs officer with a sniffer dog walks the stacks.",
+          FL_I18N.L("SMUGGLING_A_CUSTOMS_OFFICER_WITH_A"),
           "a16_sndBark.wav",
         ],
       ],
       air: [
-        ["Fueling up at the airstrip", 0],
-        ["Flying low under the radar", 0],
-        ["Radar sweep", 1, "An air force jet pulls up alongside and signals you to land.", "helicopter.mp3"],
+        [FL_I18N.L("SMUGGLING_FUELING_UP_AT_THE_AIRSTRIP"), 0],
+        [FL_I18N.L("SMUGGLING_FLYING_LOW_UNDER_THE_RADAR"), 0],
+        [FL_I18N.L("SMUGGLING_RADAR_SWEEP"), 1, FL_I18N.L("SMUGGLING_AN_AIR_FORCE_JET_PULLS"), "helicopter.mp3"],
         [
-          "Landing on a dirt strip",
+          FL_I18N.L("SMUGGLING_LANDING_ON_A_DIRT_STRIP"),
           0.3,
-          "Headlights at the end of the runway. It's not your buyer.",
+          FL_I18N.L("SMUGGLING_HEADLIGHTS_AT_THE_END_OF"),
           "siren.mp3",
         ],
       ],
@@ -363,37 +363,37 @@
     y = [
       {
         k: "scanner",
-        n: "Police Scanner",
+        n: FL_I18N.L("SMUGGLING_POLICE_SCANNER"),
         ico: "jobev/fax.png",
         cost: 1200,
-        d: "Listen in on patrols and steer around them. 25% fewer stops on the road.",
+        d: FL_I18N.L("SMUGGLING_LISTEN_IN_ON_PATROLS_AND"),
       },
       {
         k: "papers",
-        n: "Forged Manifests",
+        n: FL_I18N.L("SMUGGLING_FORGED_MANIFESTS"),
         ico: e("1f4dc"),
         cost: 5e3,
-        d: "Paperwork that says your cargo is something boring. Searches find things 30% less often.",
+        d: FL_I18N.L("SMUGGLING_PAPERWORK_THAT_SAYS_YOUR_CARGO"),
       },
       {
         k: "scent",
-        n: "Scent-Masking Kit",
+        n: FL_I18N.L("SMUGGLING_SCENT_MASKING_KIT"),
         ico: e("1f9ea"),
         cost: 3e3,
-        d: "Vacuum sealing and chemical sprays that throw off sniffer dogs. Searches find things 20% less often.",
+        d: FL_I18N.L("SMUGGLING_VACUUM_SEALING_AND_CHEMICAL_SPRAYS"),
       },
       {
         k: "gps",
-        n: "Encrypted GPS",
+        n: FL_I18N.L("SMUGGLING_ENCRYPTED_GPS"),
         ico: e("1f5fa-fe0f"),
         cost: 15e3,
-        d: "Spoofs your boat or plane's position. 30% fewer stops at sea and in the air.",
+        d: FL_I18N.L("SMUGGLING_SPOOFS_YOUR_BOAT_OR_PLANE"),
       },
     ],
     b = 25e3,
     w = (e, t) =>
       `${t.toLocaleString()} ${e.n.toLowerCase().endsWith(e.unit + "s") ? e.n.toLowerCase() : `${e.unit}${1 === t ? "" : "s"} of ${e.n.toLowerCase()}`}`,
-    k = (e) => ("trunk" === e.k ? "your car's trunk" : `your ${e.n.toLowerCase()}`),
+    k = (e) => ("trunk" === e.k ? FL_I18N.L("SMUGGLING_YOUR_CAR_S_TRUNK_2") : `your ${e.n.toLowerCase()}`),
     v = (e) => i.find((t) => t.k === e),
     $ = (e) => a().gear.includes(e),
     S = (e) => a().vehicles.includes(e),
@@ -417,15 +417,15 @@
   }
   const j = (e, t) => (1 - h[e.route].reduce((t, o) => t * (1 - (o[1] ? L(e, o[1]) : 0)), 1)) * T(e, t),
     A = (e) =>
-      e < 0.08 ? ["Low risk", "#2fa03b"] : e < 0.2 ? ["Medium risk", "#f5841f"] : ["High risk", "#b3261e"],
+      e < 0.08 ? [FL_I18N.L("COUNTERFEIT_LOW_RISK"), "#2fa03b"] : e < 0.2 ? [FL_I18N.L("COUNTERFEIT_MEDIUM_RISK"), "#f5841f"] : [FL_I18N.L("COUNTERFEIT_HIGH_RISK"), "#b3261e"],
     x = (e, t) =>
       t.tier >= 3
-        ? "Prison"
+        ? FL_I18N.L("CRIME_AND_PRISON")
         : e.n * t.buy < 5e3
-          ? "Goods seized and a fine"
+          ? FL_I18N.L("SMUGGLING_GOODS_SEIZED_AND_A_FINE")
           : e.n * t.buy < 25e3
-            ? "Usually a fine, sometimes prison"
-            : "Prison, unless you can bribe or outrun them",
+            ? FL_I18N.L("SMUGGLING_USUALLY_A_FINE_SOMETIMES_PRISON")
+            : FL_I18N.L("SMUGGLING_PRISON_UNLESS_YOU_CAN_BRIBE"),
     M = (e, t, o) => (!t.via || t.via.includes(e.route)) && Math.floor(e.cap / t.size) >= o,
     G = (e) => d.filter((t) => S(t.k) && M(t, v(e.g), e.n) && !(t.yearly && a().shipYear === state.age)),
     Y = (e) => d.find((t) => !S(t.k) && M(t, v(e.g), e.n)),
@@ -465,18 +465,18 @@
     return (e.jobs = { age: state.age, list: o }), o;
   }
   const P = [
-    "The Ghost",
-    "Captain",
-    "The Mule",
-    "Border Fox",
-    "Tidewater",
-    "The Courier",
-    "Night Runner",
-    "The Ferryman",
-    "Contraband King",
-    "Smokey",
-    "The Phantom",
-    "Customs Nightmare",
+    FL_I18N.L("SMUGGLING_THE_GHOST"),
+    FL_I18N.L("JOBS_CAPTAIN"),
+    FL_I18N.L("SMUGGLING_THE_MULE"),
+    FL_I18N.L("SMUGGLING_BORDER_FOX"),
+    FL_I18N.L("SMUGGLING_TIDEWATER"),
+    FL_I18N.L("SMUGGLING_THE_COURIER"),
+    FL_I18N.L("SMUGGLING_NIGHT_RUNNER"),
+    FL_I18N.L("SMUGGLING_THE_FERRYMAN"),
+    FL_I18N.L("SMUGGLING_CONTRABAND_KING"),
+    FL_I18N.L("22B_NIGHTLIFE_SMOKEY"),
+    FL_I18N.L("SMUGGLING_THE_PHANTOM"),
+    FL_I18N.L("SMUGGLING_CUSTOMS_NIGHTMARE"),
   ];
   function F() {
     const t = a(),
@@ -484,7 +484,7 @@
       l = B(),
       d = l.filter((e) => "open" === e.status).length;
     "function" == typeof syncProfile && syncProfile(),
-      (sTitle.textContent = "SMUGGLING"),
+      (sTitle.textContent = FL_I18N.L("SMUGGLING_SMUGGLING")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => openCrime());
@@ -493,44 +493,44 @@
       m = t.bribed === state.age,
       y = t.tier >= c.length - 1;
     (sList.innerHTML =
-      `<div class="row" data-sm="you"><img src="${e("1f451")}"><div class="t"><b>You (${t.alias})</b><div class="cf-meta"><span>Skill ${t.skill}%</span><em>Heat ${t.heat}%</em></div><span class="sm-line">This year: ${t.year.profit < 0 ? `<strong class="cf-no">lost ${o(-t.year.profit)}</strong>` : `<strong class="sm-money">${o(t.year.profit)}</strong> profit`} from ${t.year.done} job${1 === t.year.done ? "" : "s"}</span></div>${DOTS}</div><div class="sec">${r ? "Laying low this year" : `Jobs this year · ${d} open`}</div>` +
+      `<div class="row" data-sm="you"><img src="${e("1f451")}"><div class="t"><b>${FL_I18N.L("COUNTERFEIT_YOU", { ALIAS: t.alias })}</b><div class="cf-meta"><span>${FL_I18N.L("COUNTERFEIT_SKILL", { SKILL: t.skill })}</span><em>${FL_I18N.L("COUNTERFEIT_HEAT", { HEAT: t.heat })}</em></div><span class="sm-line">${FL_I18N.L("SMUGGLING_THIS_YEAR_FROM_JOB", { VALUE: t.year.profit < 0 ? `<strong class="cf-no">lost ${o(-t.year.profit)}</strong>` : `<strong class="sm-money">${o(t.year.profit)}</strong> profit`, DONE: t.year.done, VALUE_2: 1 === t.year.done ? "" : "s" })}</span></div>${DOTS}</div><div class="sec">${r ? FL_I18N.L("SMUGGLING_LAYING_LOW_THIS_YEAR") : FL_I18N.L("SMUGGLING_JOBS_THIS_YEAR_OPEN", { D: d })}</div>` +
       (r
-        ? g("lowinfo", e("1f576-fe0f"), "No jobs while you lay low", "New jobs come in next year", !0)
+        ? g("lowinfo", e("1f576-fe0f"), FL_I18N.L("SMUGGLING_NO_JOBS_WHILE_YOU_LAY"), FL_I18N.L("SMUGGLING_NEW_JOBS_COME_IN_NEXT"), !0)
         : l.map(q).join("")) +
-      '<div class="sec">Grow your ring</div>' +
-      g("garage", e("1f69a"), "Vehicles & gear", "Bigger vehicles take bigger jobs") +
+      `<div class="sec">${FL_I18N.L("SMUGGLING_GROW_YOUR_RING")}</div>` +
+      g("garage", e("1f69a"), FL_I18N.L("SMUGGLING_VEHICLES_GEAR"), FL_I18N.L("SMUGGLING_BIGGER_VEHICLES_TAKE_BIGGER_JOBS")) +
       g(
         "supplier",
         e("1f91d"),
-        y ? `Supplier: ${c[t.tier].n}` : "Find a better supplier",
+        y ? FL_I18N.L("SMUGGLING_SUPPLIER", { N: c[t.tier].n }) : FL_I18N.L("SMUGGLING_FIND_A_BETTER_SUPPLIER"),
         y
-          ? "You can buy anything"
-          : `${c[t.tier + 1].n} unlocks ${i
+          ? FL_I18N.L("SMUGGLING_YOU_CAN_BUY_ANYTHING")
+          : FL_I18N.L("SMUGGLING_UNLOCKS", { N: c[t.tier + 1].n, JOIN: i
               .filter((e) => e.tier === t.tier + 1)
               .map((e) => e.n.toLowerCase())
-              .join(" and ")}`,
+              .join(" and ") }),
         y,
       ) +
       g(
         "bribe",
         e("1f4b5"),
-        "Bribe a customs officer",
+        FL_I18N.L("SMUGGLING_BRIBE_A_CUSTOMS_OFFICER"),
         m
-          ? "Someone inside is looking the other way this year"
-          : `${o(b)} · half as many inspections this year`,
+          ? FL_I18N.L("SMUGGLING_SOMEONE_INSIDE_IS_LOOKING_THE")
+          : FL_I18N.L("SMUGGLING_HALF_AS_MANY_INSPECTIONS_THIS", { O: o(b) }),
         m,
       ) +
-      '<div class="sec">Other</div>' +
-      g("help", e("1f4a1"), "How smuggling works", "Where the money comes from") +
+      `<div class="sec">${FL_I18N.L("WEB_AND_OTHER")}</div>` +
+      g("help", e("1f4a1"), FL_I18N.L("SMUGGLING_HOW_SMUGGLING_WORKS"), FL_I18N.L("SMUGGLING_WHERE_THE_MONEY_COMES_FROM")) +
       g(
         "low",
         e("1f576-fe0f"),
-        "Lay low",
-        r ? "You're laying low this year" : "Skip this year's jobs to cool the heat off",
+        FL_I18N.L("COUNTERFEIT_LAY_LOW"),
+        r ? FL_I18N.L("COUNTERFEIT_YOU_RE_LAYING_LOW_THIS") : FL_I18N.L("SMUGGLING_SKIP_THIS_YEAR_S_JOBS"),
         r,
       ) +
-      g("quit", "jobev/flag-white.png", "Give up", "Shut down your smuggling ring") +
-      g("rename", "jobev/disguise-mask.png", "Rename", "Choose your alias")),
+      g("quit", "jobev/flag-white.png", FL_I18N.L("KID_EVENTS_GIVE_UP"), FL_I18N.L("SMUGGLING_SHUT_DOWN_YOUR_SMUGGLING_RING")) +
+      g("rename", "jobev/disguise-mask.png", FL_I18N.L("COUNTERFEIT_RENAME"), FL_I18N.L("COUNTERFEIT_CHOOSE_YOUR_ALIAS"))),
       (sList.scrollTop = 0);
     const S = { you: z, garage: D, supplier: W, bribe: J, help: E, low: K, quit: _, rename: X };
     sList.querySelectorAll("[data-sm]").forEach(
@@ -550,34 +550,34 @@
                   c = G(t).sort((e, t) => j(e, r) - j(t, r)),
                   l = !c.length && Y(t),
                   d = [
-                    ["Buyer", t.buyer],
-                    ["Order", w(r, t.n)],
-                    ["Buyer pays", o(i)],
-                    ["Goods cost you", o(t.n * r.buy)],
-                    ["If caught", x(t, r)],
+                    [FL_I18N.L("SMUGGLING_BUYER"), t.buyer],
+                    [FL_I18N.L("SMUGGLING_ORDER"), w(r, t.n)],
+                    [FL_I18N.L("SMUGGLING_BUYER_PAYS"), o(i)],
+                    [FL_I18N.L("SMUGGLING_GOODS_COST_YOU"), o(t.n * r.buy)],
+                    [FL_I18N.L("SMUGGLING_IF_CAUGHT"), x(t, r)],
                   ];
                 if (!c.length)
                   return jCard({
-                    tag: "Job",
+                    tag: FL_I18N.L("GAME_HTML_JOB"),
                     iconSrc: r.ico,
                     title: r.n,
                     close: H,
-                    lead: `${r.d}<br><br><strong class="cf-no">${l ? `This job needs a ${l.n.toLowerCase()} (${u[l.route]}). You can buy one in Vehicles & Gear.` : "Nothing you own can carry this."}</strong>`,
+                    lead: `${r.d}<br><br><strong class="cf-no">${l ? FL_I18N.L("SMUGGLING_THIS_JOB_NEEDS_A_YOU", { TO_LOWER_CASE: l.n.toLowerCase(), U: u[l.route] }) : FL_I18N.L("SMUGGLING_NOTHING_YOU_OWN_CAN_CARRY")}</strong>`,
                     rows: d,
-                    choices: l ? [["Go to Vehicles & Gear", D]] : [],
+                    choices: l ? [[FL_I18N.L("SMUGGLING_GO_TO_VEHICLES_GEAR"), D]] : [],
                   });
                 jCard({
-                  tag: "Job",
+                  tag: FL_I18N.L("GAME_HTML_JOB"),
                   iconSrc: r.ico,
                   title: r.n,
                   close: H,
-                  lead: `${r.d}<br><br>Pick how you'll move it:`,
+                  lead: `${r.d}<br><br>${FL_I18N.L("SMUGGLING_PICK_HOW_YOU_LL_MOVE")}`,
                   rows: d,
                   choices: c.map((c) => {
                     const [l] = A(j(c, r)),
                       d = i - I(t, c);
                     return [
-                      `${c.n} · ${l.toLowerCase()} · profit ${o(d)}`,
+                      FL_I18N.L("SMUGGLING_PROFIT", { N: c.n, TO_LOWER_CASE: l.toLowerCase(), O: o(d) }),
                       () =>
                         (function (t, r) {
                           const i = a(),
@@ -585,8 +585,8 @@
                             l = I(t, r);
                           if (state.money < l)
                             return N(
-                              "Not Enough Money",
-                              `You need ${o(l)} up front for the goods and the trip. You have ${o(state.money)}.`,
+                              FL_I18N.L("COUNTERFEIT_NOT_ENOUGH_MONEY"),
+                              FL_I18N.L("SMUGGLING_YOU_NEED_UP_FRONT_FOR", { O: o(l), O_2: o(state.money) }),
                               e("1f4b8"),
                             );
                           (state.money -= l),
@@ -600,11 +600,11 @@
                             s(u, 0.6, 1, 0, g),
                               setTimeout(() => evWrap.classList.contains("open") && p(i), 1200),
                               jCard({
-                                tag: "Shipment",
+                                tag: FL_I18N.L("SMUGGLING_SHIPMENT"),
                                 iconSrc: i.ico,
-                                title: "On the Move",
-                                lead: `${w(r, d)} for ${t.buyer.toLowerCase()}, in ${k(i)}.`,
-                                choices: [["Continue", () => {}]],
+                                title: FL_I18N.L("SMUGGLING_ON_THE_MOVE"),
+                                lead: FL_I18N.L("SMUGGLING_FOR_IN", { W: w(r, d), TO_LOWER_CASE: t.buyer.toLowerCase(), K: k(i) }),
+                                choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => {}]],
                               });
                             const m = ev.querySelector(".jcw"),
                               y = ev.querySelector('[data-c="0"]');
@@ -634,16 +634,16 @@
                                           if ((C(rint(1, 3)), s("heartbeat.mp3", 0.6), !chance(T(n, r))))
                                             return (
                                               say(
-                                                "I got searched at a checkpoint while smuggling, but they found nothing.",
+                                                FL_I18N.L("SMUGGLING_I_GOT_SEARCHED_AT_A"),
                                               ),
                                               jCard({
-                                                tag: "Shipment",
+                                                tag: FL_I18N.L("SMUGGLING_SHIPMENT"),
                                                 iconSrc: n.ico,
-                                                title: "Searched",
-                                                lead: `${c}<br><br>They poke around for a few minutes... and wave you through. Your heart is still pounding.`,
+                                                title: FL_I18N.L("SMUGGLING_SEARCHED"),
+                                                lead: `${c}<br><br>${FL_I18N.L("SMUGGLING_THEY_POKE_AROUND_FOR_A")}`,
                                                 choices: [
                                                   [
-                                                    "Keep going",
+                                                    FL_I18N.L("MILEV_RANGERS_KEEP_GOING"),
                                                     () => {
                                                       p(n), setTimeout(() => V(t, r, n, i, t.n), 1600);
                                                     },
@@ -661,19 +661,19 @@
                                           );
                                           const d = Math.round(Math.max(500, 0.3 * l)),
                                             u = [
-                                              [`Offer a bribe (${o(d)})`, () => O(t, r, n, i, "bribe", d)],
+                                              [FL_I18N.L("SMUGGLING_OFFER_A_BRIBE", { O: o(d) }), () => O(t, r, n, i, "bribe", d)],
                                             ];
                                           n.run &&
                                             u.push([
-                                              "sea" === n.route ? "Gun the engines" : "Floor it",
+                                              "sea" === n.route ? FL_I18N.L("SMUGGLING_GUN_THE_ENGINES") : FL_I18N.L("MILEV_DELTA_FLOOR_IT"),
                                               () => O(t, r, n, i, "run"),
                                             ]);
-                                          u.push(["Give up quietly", () => O(t, r, n, i, "quiet")]),
+                                          u.push([FL_I18N.L("SMUGGLING_GIVE_UP_QUIETLY"), () => O(t, r, n, i, "quiet")]),
                                             jCard({
-                                              tag: "Shipment",
+                                              tag: FL_I18N.L("SMUGGLING_SHIPMENT"),
                                               iconSrc: e("1f46e"),
-                                              title: "They Found It",
-                                              lead: `${c}<br><br>${any(["A search turns up the hidden compartment.", "The dog sits right next to your cargo.", "They pull back a panel and freeze.", "The scan shows exactly what's inside."])}`,
+                                              title: FL_I18N.L("SMUGGLING_THEY_FOUND_IT"),
+                                              lead: `${c}<br><br>${any([FL_I18N.L("SMUGGLING_A_SEARCH_TURNS_UP_THE"), FL_I18N.L("SMUGGLING_THE_DOG_SITS_RIGHT_NEXT"), FL_I18N.L("SMUGGLING_THEY_PULL_BACK_A_PANEL"), FL_I18N.L("SMUGGLING_THE_SCAN_SHOWS_EXACTLY_WHAT")])}`,
                                               choices: u,
                                             });
                                         })(t, r, i, c, g),
@@ -699,47 +699,47 @@
     const a = v(e.g),
       s = e.n * e.price;
     if ("open" !== e.status)
-      return `<div class="row cf-item dis"><img src="${a.ico}"><div class="t"><b>${w(a, e.n)}</b><span>${"done" === e.status ? `Delivered · made ${o(e.made)}` : "Lost to the authorities"}</span></div></div>`;
+      return `<div class="row cf-item dis"><img src="${a.ico}"><div class="t"><b>${w(a, e.n)}</b><span>${"done" === e.status ? FL_I18N.L("SMUGGLING_DELIVERED_MADE", { O: o(e.made) }) : FL_I18N.L("SMUGGLING_LOST_TO_THE_AUTHORITIES")}</span></div></div>`;
     const r = G(e).sort((e, t) => j(e, a) - j(t, a))[0];
     let n;
     if (r) {
       const [t, i] = A(j(r, a));
-      n = `<strong class="sm-money">Profit ${o(s - I(e, r))}</strong> · <strong class="cf-risk" style="color:${i}">${t}</strong>`;
+      n = `<strong class="sm-money">${FL_I18N.L("SMUGGLING_PROFIT_2", { O: o(s - I(e, r)) })}</strong> · <strong class="cf-risk" style="color:${i}">${t}</strong>`;
     } else {
       const t = Y(e);
-      n = `<strong class="cf-no">Needs ${t ? `a ${t.n.toLowerCase().replace("your car's ", "")}` : "a bigger vehicle"}</strong>`;
+      n = `<strong class="cf-no">${FL_I18N.L("SMUGGLING_NEEDS", { VALUE: t ? `a ${t.n.toLowerCase().replace("your car's ", "")}` : FL_I18N.L("SMUGGLING_A_BIGGER_VEHICLE") })}</strong>`;
     }
-    return `<div class="row cf-item" data-job="${t}"><img src="${a.ico}"><div class="t"><b>${w(a, e.n)}</b><span class="sm-line">${e.buyer} pays ${o(s)}</span><span class="sm-line">${n}</span></div>${DOTS}</div>`;
+    return `<div class="row cf-item" data-job="${t}"><img src="${a.ico}"><div class="t"><b>${w(a, e.n)}</b><span class="sm-line">${FL_I18N.L("SMUGGLING_PAYS", { BUYER: e.buyer, O: o(s) })}</span><span class="sm-line">${n}</span></div>${DOTS}</div>`;
   }
   const H = () => F(),
-    N = (e, o, a = t) => jCard({ tag: "Smuggling", iconSrc: a, title: e, lead: o, ok: H });
+    N = (e, o, a = t) => jCard({ tag: FL_I18N.L("CRIME_AND_SMUGGLING"), iconSrc: a, title: e, lead: o, ok: H });
   function z() {
     const t = a();
     jCard({
-      tag: "Smuggling",
+      tag: FL_I18N.L("CRIME_AND_SMUGGLING"),
       iconSrc: e("1f451"),
       title: `"${t.alias}"`,
       close: H,
       rows: [
-        ["Supplier", c[t.tier].n],
-        ["Vehicles", t.vehicles.map((e) => d.find((t) => t.k === e).n).join(", ")],
-        ["Jobs done", t.runs],
-        ["Profit this year", o(t.year.profit)],
-        ["Profit all time", o(t.earned)],
+        [FL_I18N.L("SMUGGLING_SUPPLIER_2"), c[t.tier].n],
+        [FL_I18N.L("HOUSING_CARS_VEHICLES"), t.vehicles.map((e) => d.find((t) => t.k === e).n).join(", ")],
+        [FL_I18N.L("SMUGGLING_JOBS_DONE"), t.runs],
+        [FL_I18N.L("SMUGGLING_PROFIT_THIS_YEAR"), o(t.year.profit)],
+        [FL_I18N.L("SMUGGLING_PROFIT_ALL_TIME"), o(t.earned)],
       ],
       bars: [
-        ["Skill", t.skill],
-        ["Heat", t.heat, "#b3261e"],
+        [FL_I18N.L("SPIRITS_AND_SKILL"), t.skill],
+        [FL_I18N.L("ARTTHEFT_HEAT"), t.heat, "#b3261e"],
       ],
     });
   }
   function E() {
     jCard({
-      tag: "Smuggling",
+      tag: FL_I18N.L("CRIME_AND_SMUGGLING"),
       iconSrc: e("1f4a1"),
-      title: "How Smuggling Works",
+      title: FL_I18N.L("SMUGGLING_HOW_SMUGGLING_WORKS_2"),
       close: H,
-      lead: "<b>1. Take a job.</b> Every year, buyers post orders. Each one tells you what they pay and what you'd make.<br><br><b>2. Buy and load.</b> You pay your supplier for the goods plus the cost of the trip, up front.<br><br><b>3. Make the run.</b> Checkpoints might stop you. If they find the goods, you can bribe, run or give up. Small loads of everyday goods usually just get seized with a fine; guns and antiquities mean prison.<br><br><b>4. Get paid.</b> Deliver and the buyer pays you on the spot.<br><br><b>Grow:</b> better suppliers unlock goods that pay more, bigger vehicles take bigger jobs, and gear and bribes make you harder to catch. Heat rises with every job and cools each year. Let it get too high and the feds come for you.",
+      lead: `<b>${FL_I18N.L("SMUGGLING_1_TAKE_A_JOB")}</b> ${FL_I18N.L("SMUGGLING_EVERY_YEAR_BUYERS_POST_ORDERS")}<br><br><b>${FL_I18N.L("SMUGGLING_2_BUY_AND_LOAD")}</b> ${FL_I18N.L("SMUGGLING_YOU_PAY_YOUR_SUPPLIER_FOR")}<br><br><b>${FL_I18N.L("SMUGGLING_3_MAKE_THE_RUN")}</b> Checkpoints might stop you. If they find the goods, you can bribe, run or give up. Small loads of everyday goods usually just get seized with a fine; guns and antiquities mean prison.<br><br><b>${FL_I18N.L("SMUGGLING_4_GET_PAID")}</b> ${FL_I18N.L("SMUGGLING_DELIVER_AND_THE_BUYER_PAYS")}<br><br><b>${FL_I18N.L("SMUGGLING_GROW")}</b> ${FL_I18N.L("SMUGGLING_BETTER_SUPPLIERS_UNLOCK_GOODS_THAT")}`,
     });
   }
   function O(t, r, i, c, l, d = 0) {
@@ -748,34 +748,34 @@
       g = r.tier >= 3;
     if ("bribe" === l)
       return state.money < d
-        ? R(t, r, "You don't have the cash for the bribe.")
+        ? R(t, r, FL_I18N.L("SMUGGLING_YOU_DON_T_HAVE_THE"))
         : ((state.money -= d),
           renderStats(),
           chance(clamp((g ? 0.55 : 0.7) - u.heat / 250 + (u.bribed === state.age ? 0.15 : 0), 0.1, 0.9))
             ? (s("coins-change.mp3", 0.6),
-              say("I bribed my way past a checkpoint while smuggling."),
+              say(FL_I18N.L("SMUGGLING_I_BRIBED_MY_WAY_PAST")),
               jCard({
-                tag: "Shipment",
+                tag: FL_I18N.L("SMUGGLING_SHIPMENT"),
                 iconSrc: e("1f4b5"),
-                title: "Bribe Taken",
-                lead: `The officer pockets the ${o(d)} and looks the other way.`,
+                title: FL_I18N.L("SMUGGLING_BRIBE_TAKEN"),
+                lead: FL_I18N.L("SMUGGLING_THE_OFFICER_POCKETS_THE_AND", { O: o(d) }),
                 choices: [
                   [
-                    "Keep going",
+                    FL_I18N.L("MILEV_RANGERS_KEEP_GOING"),
                     () => {
                       p(i), setTimeout(() => V(t, r, i, c + d, t.n), 1600);
                     },
                   ],
                 ],
               }))
-            : R(t, r, `The officer takes your ${o(d)}, then arrests you anyway for trying.`));
+            : R(t, r, FL_I18N.L("SMUGGLING_THE_OFFICER_TAKES_YOUR_THEN", { O: o(d) })));
     if ("run" === l)
       return (
         s("siren.mp3", 0.4, 1, 0, 3),
         p(i, 0.7),
         chance(clamp(i.run - u.heat / 300, 0.05, 0.9))
           ? (C(15),
-            say("I outran the authorities with a load of contraband."),
+            say(FL_I18N.L("SMUGGLING_I_OUTRAN_THE_AUTHORITIES_WITH")),
             setTimeout(
               () =>
                 V(
@@ -784,11 +784,11 @@
                   i,
                   c,
                   Math.round(0.6 * t.n),
-                  "You lose them, but you had to dump part of the load to do it.",
+                  FL_I18N.L("SMUGGLING_YOU_LOSE_THEM_BUT_YOU"),
                 ),
               2200,
             ))
-          : (n(), R(t, r, "They box you in. It's over."))
+          : (n(), R(t, r, FL_I18N.L("SMUGGLING_THEY_BOX_YOU_IN_IT")))
       );
     if (!g && (h < 5e3 || (h < 25e3 && chance(0.75)))) {
       const a = Math.round(0.5 * h + 500);
@@ -798,38 +798,38 @@
         C(3),
         (t.status = "lost"),
         (u.year.profit -= c + a),
-        say(`Customs seized my smuggled ${r.n.toLowerCase()} and fined me ${o(a)}.`),
+        say(FL_I18N.L("SMUGGLING_CUSTOMS_SEIZED_MY_SMUGGLED_AND", { TO_LOWER_CASE: r.n.toLowerCase(), O: o(a) })),
         jCard({
-          tag: "Shipment",
+          tag: FL_I18N.L("SMUGGLING_SHIPMENT"),
           iconSrc: e("1f46e"),
-          title: "Seized and Fined",
-          lead: `They seize the ${w(r, t.n)} and write you a ${o(a)} fine. No arrest this time.`,
+          title: FL_I18N.L("SMUGGLING_SEIZED_AND_FINED"),
+          lead: FL_I18N.L("SMUGGLING_THEY_SEIZE_THE_AND_WRITE", { W: w(r, t.n), O: o(a) }),
           rows: [
-            ["Goods and trip", `-${o(c)}`],
-            ["Fine", `-${o(a)}`],
-            ["This job", `<strong class="cf-no">-${o(c + a)}</strong>`],
+            [FL_I18N.L("SMUGGLING_GOODS_AND_TRIP"), `-${o(c)}`],
+            [FL_I18N.L("ERA_ACTIVITIES_FINE"), `-${o(a)}`],
+            [FL_I18N.L("SMUGGLING_THIS_JOB"), `<strong class="cf-no">-${o(c + a)}</strong>`],
           ],
           ok: H,
         })
       );
     }
-    R(t, r, "They cuff you on the spot.");
+    R(t, r, FL_I18N.L("SMUGGLING_THEY_CUFF_YOU_ON_THE"));
   }
   function R(t, o, a) {
     n(),
       s("siren.mp3", 0.35),
-      setTimeout(() => crimeSnd("Cops"), 400),
+      setTimeout(() => crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")), 400),
       C(20),
       (t.status = "lost"),
-      say(`I was caught smuggling ${o.n.toLowerCase()}.`),
+      say(FL_I18N.L("SMUGGLING_I_WAS_CAUGHT_SMUGGLING", { TO_LOWER_CASE: o.n.toLowerCase() })),
       jCard({
-        tag: "Shipment",
+        tag: FL_I18N.L("SMUGGLING_SHIPMENT"),
         iconSrc: e("1f46e"),
-        title: "Arrested",
-        lead: `${a} They seize the ${w(o, t.n)}.`,
+        title: FL_I18N.L("POOR_FAMILY_ARRESTED"),
+        lead: FL_I18N.L("SMUGGLING_THEY_SEIZE_THE", { A: a, W: w(o, t.n) }),
         choices: [
           [
-            "Continue",
+            FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
             () => {
               screen.classList.remove("open"), busted(o.charge);
             },
@@ -845,16 +845,16 @@
         C(25),
         (t.status = "lost"),
         s("siren.mp3", 0.35),
-        setTimeout(() => crimeSnd("Cops"), 400),
-        say(`The buyer for my ${r.n.toLowerCase()} was an undercover agent.`),
+        setTimeout(() => crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")), 400),
+        say(FL_I18N.L("SMUGGLING_THE_BUYER_FOR_MY_WAS", { TO_LOWER_CASE: r.n.toLowerCase() })),
         jCard({
-          tag: "Shipment",
+          tag: FL_I18N.L("SMUGGLING_SHIPMENT"),
           iconSrc: e("1f46e"),
-          title: "It's a Sting!",
-          lead: `${t.buyer} flashes a badge. The ${w(r, l)} you brought is evidence now.`,
+          title: FL_I18N.L("COUNTERFEIT_IT_S_A_STING"),
+          lead: FL_I18N.L("SMUGGLING_FLASHES_A_BADGE_THE_YOU", { BUYER: t.buyer, W: w(r, l) }),
           choices: [
             [
-              "Continue",
+              FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
               () => {
                 screen.classList.remove("open"), busted(r.charge);
               },
@@ -881,35 +881,35 @@
       s(m[i.route], 0.7),
       s("paper-shuffle.mp3", 0.5, 1, 500, 1.6),
       setTimeout(chaChing, 900),
-      say(`I smuggled ${w(r, l)} to ${t.buyer.toLowerCase()} and made ${o(g)}.`),
+      say(FL_I18N.L("SMUGGLING_I_SMUGGLED_TO_AND_MADE", { W: w(r, l), TO_LOWER_CASE: t.buyer.toLowerCase(), O: o(g) })),
       jCard({
-        tag: "Shipment",
+        tag: FL_I18N.L("SMUGGLING_SHIPMENT"),
         iconSrc: i.ico,
-        title: "Delivered",
-        lead: `${d ? d + " " : ""}${t.buyer} counts the goods and pays you in cash.`,
+        title: FL_I18N.L("SMUGGLING_DELIVERED"),
+        lead: FL_I18N.L("SMUGGLING_COUNTS_THE_GOODS_AND_PAYS", { VALUE: d ? d + " " : "", BUYER: t.buyer }),
         rows: [
-          ["Buyer paid", o(h)],
-          ["Goods and trip", `-${o(c)}`],
-          ["Profit", `<strong class="${g >= 0 ? "sm-money" : "cf-no"}">${o(g)}</strong>`],
+          [FL_I18N.L("SMUGGLING_BUYER_PAID"), o(h)],
+          [FL_I18N.L("SMUGGLING_GOODS_AND_TRIP"), `-${o(c)}`],
+          [FL_I18N.L("INVEST_PROFIT"), `<strong class="${g >= 0 ? "sm-money" : "cf-no"}">${o(g)}</strong>`],
         ],
         ok: H,
       });
   }
   function D() {
     "function" == typeof syncProfile && syncProfile(),
-      (sTitle.textContent = "VEHICLES & GEAR"),
+      (sTitle.textContent = FL_I18N.L("SMUGGLING_VEHICLES_GEAR_2")),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = H);
     const e = [...d, ...y],
       t = (t) => {
         const a = d.includes(t) ? S(t.k) : $(t.k),
           s = d.includes(t);
-        return `<div class="row cf-item" data-gi="${e.indexOf(t)}"><img src="${t.ico}"><div class="t"><b>${t.n}</b><span class="sal">${a ? "" : o(t.cost)}</span><span>${a ? '<strong class="cf-own">You own this</strong>' : s ? `Carries ${t.cap.toLocaleString()} · ${u[t.route]}` : t.d.split(".")[0]}</span></div>${DOTS}</div>`;
+        return `<div class="row cf-item" data-gi="${e.indexOf(t)}"><img src="${t.ico}"><div class="t"><b>${t.n}</b><span class="sal">${a ? "" : o(t.cost)}</span><span>${a ? `<strong class="cf-own">${FL_I18N.L("COUNTERFEIT_YOU_OWN_THIS")}</strong>` : s ? FL_I18N.L("SMUGGLING_CARRIES", { TO_LOCALE_STRING: t.cap.toLocaleString(), U: u[t.route] }) : t.d.split(".")[0]}</span></div>${DOTS}</div>`;
       };
     (sList.innerHTML =
-      '<div class="sec">Vehicles</div>' +
+      `<div class="sec">${FL_I18N.L("HOUSING_CARS_VEHICLES")}</div>` +
       d.map(t).join("") +
-      '<div class="sec">Gear</div>' +
+      `<div class="sec">${FL_I18N.L("ERA_ACTIVITIES_GEAR")}</div>` +
       y.map(t).join("")),
       (sList.scrollTop = 0),
       sList.querySelectorAll("[data-gi]").forEach(
@@ -923,55 +923,55 @@
   function U(t) {
     const r = d.includes(t),
       n = r ? S(t.k) : $(t.k),
-      i = [["Price", t.cost ? o(t.cost) : "Free"]];
+      i = [[FL_I18N.L("HOUSING_CARS_PRICE"), t.cost ? o(t.cost) : FL_I18N.L("ACCOUNT_MARKET_FREE")]];
     r &&
       i.push(
-        ["Carries", `${t.cap.toLocaleString()} units of space`],
+        [FL_I18N.L("SMUGGLING_CARRIES_2"), FL_I18N.L("SMUGGLING_UNITS_OF_SPACE", { TO_LOCALE_STRING: t.cap.toLocaleString() })],
         [
-          "Route",
+          FL_I18N.L("TIMBER_METALS_ROUTE"),
           {
-            road: "Road, through the border",
-            sea: "Sea, past the coast guard",
-            port: "Cargo ship, through customs",
-            air: "Air, under the radar",
+            road: FL_I18N.L("SMUGGLING_ROAD_THROUGH_THE_BORDER"),
+            sea: FL_I18N.L("SMUGGLING_SEA_PAST_THE_COAST_GUARD"),
+            port: FL_I18N.L("SMUGGLING_CARGO_SHIP_THROUGH_CUSTOMS"),
+            air: FL_I18N.L("SMUGGLING_AIR_UNDER_THE_RADAR"),
           }[t.route],
         ],
-        ["Gets stopped", t.stop <= 0.05 ? "Almost never" : t.stop <= 0.1 ? "Rarely" : "Sometimes"],
-        ["Search finds it", t.find <= 0.5 ? "Rarely" : t.find <= 0.7 ? "Often" : "Almost always"],
-        ["Can outrun cops", t.run ? (t.run >= 0.5 ? "Usually" : "Sometimes") : "No"],
-        ["Cost per trip", o(t.trip)],
+        [FL_I18N.L("SMUGGLING_GETS_STOPPED"), t.stop <= 0.05 ? FL_I18N.L("SMUGGLING_ALMOST_NEVER") : t.stop <= 0.1 ? FL_I18N.L("SMUGGLING_RARELY") : FL_I18N.L("SMUGGLING_SOMETIMES")],
+        [FL_I18N.L("SMUGGLING_SEARCH_FINDS_IT"), t.find <= 0.5 ? FL_I18N.L("SMUGGLING_RARELY") : t.find <= 0.7 ? FL_I18N.L("SMUGGLING_OFTEN") : FL_I18N.L("SMUGGLING_ALMOST_ALWAYS")],
+        [FL_I18N.L("SMUGGLING_CAN_OUTRUN_COPS"), t.run ? (t.run >= 0.5 ? FL_I18N.L("SMUGGLING_USUALLY") : FL_I18N.L("SMUGGLING_SOMETIMES")) : FL_I18N.L("WAR_AND_NO")],
+        [FL_I18N.L("SMUGGLING_COST_PER_TRIP"), o(t.trip)],
       ),
       jCard({
-        tag: "Vehicles & Gear",
+        tag: FL_I18N.L("SMUGGLING_VEHICLES_GEAR_3"),
         iconSrc: t.ico,
         title: t.n,
         close: D,
-        lead: t.d + (n ? '<br><br><strong class="cf-own">You own this.</strong>' : ""),
+        lead: t.d + (n ? `<br><br><strong class="cf-own">${FL_I18N.L("SMUGGLING_YOU_OWN_THIS")}</strong>` : ""),
         rows: i,
         choices: n
           ? []
           : [
               [
-                `Buy it (${o(t.cost)})`,
+                FL_I18N.L("SMUGGLING_BUY_IT", { O: o(t.cost) }),
                 () => {
                   if (state.money < t.cost)
                     return jCard({
-                      tag: "Vehicles & Gear",
+                      tag: FL_I18N.L("SMUGGLING_VEHICLES_GEAR_3"),
                       iconSrc: e("1f4b8"),
-                      title: "Not Enough Money",
-                      lead: `That costs ${o(t.cost)}. You only have ${o(state.money)}.`,
+                      title: FL_I18N.L("COUNTERFEIT_NOT_ENOUGH_MONEY"),
+                      lead: FL_I18N.L("SMUGGLING_THAT_COSTS_YOU_ONLY_HAVE", { O: o(t.cost), O_2: o(state.money) }),
                       ok: () => U(t),
                     });
                   (state.money -= t.cost),
                     renderStats(),
                     (r ? a().vehicles : a().gear).push(t.k),
                     s("a16_sndLuxuryPurchaseAsset.wav", 0.7),
-                    say(`I bought a ${t.n.toLowerCase()} for my smuggling operation.`),
+                    say(FL_I18N.L("SMUGGLING_I_BOUGHT_A_FOR_MY", { TO_LOWER_CASE: t.n.toLowerCase() })),
                     jCard({
-                      tag: "Vehicles & Gear",
+                      tag: FL_I18N.L("SMUGGLING_VEHICLES_GEAR_3"),
                       iconSrc: t.ico,
-                      title: "Purchased",
-                      lead: `The ${t.n.toLowerCase()} is yours.${r ? " Next year's jobs will be sized for it." : ""}`,
+                      title: FL_I18N.L("COUNTERFEIT_PURCHASED"),
+                      lead: FL_I18N.L("SMUGGLING_THE_IS_YOURS", { TO_LOWER_CASE: t.n.toLowerCase(), VALUE: r ? " Next year's jobs will be sized for it." : "" }),
                       ok: D,
                     });
                 },
@@ -986,44 +986,44 @@
     const t = a(),
       s = c[t.tier + 1];
     jCard({
-      tag: "Find a Supplier",
+      tag: FL_I18N.L("SMUGGLING_FIND_A_SUPPLIER"),
       iconSrc: e("1f91d"),
       title: s.n,
       close: H,
-      lead: `Asking around for a ${s.n.toLowerCase()} costs ${o(s.cost)} in favors and bar tabs. They'd sell you ${i
+      lead: FL_I18N.L("SMUGGLING_ASKING_AROUND_FOR_A_COSTS", { TO_LOWER_CASE: s.n.toLowerCase(), O: o(s.cost), JOIN: i
         .filter((e) => e.tier === t.tier + 1)
         .map((e) => e.n.toLowerCase())
-        .join(" and ")}, which pay a lot more.`,
+        .join(" and ") }),
       choices: [
         [
-          `Ask around (${o(s.cost)})`,
+          FL_I18N.L("SMUGGLING_ASK_AROUND", { O: o(s.cost) }),
           () =>
             state.money < s.cost
-              ? N("Not Enough Money", `You need ${o(s.cost)} to start asking around.`, e("1f4b8"))
+              ? N(FL_I18N.L("COUNTERFEIT_NOT_ENOUGH_MONEY"), FL_I18N.L("SMUGGLING_YOU_NEED_TO_START_ASKING", { O: o(s.cost) }), e("1f4b8"))
               : ((state.money -= s.cost),
                 renderStats(),
                 chance(0.1)
                   ? (C(15),
-                    say("Someone I asked about smuggling tipped off the police."),
+                    say(FL_I18N.L("SMUGGLING_SOMEONE_I_ASKED_ABOUT_SMUGGLING")),
                     N(
-                      "Informant",
-                      "One of the people you asked was an informant. Your heat just went way up.",
+                      FL_I18N.L("MAFIA_INFORMANT"),
+                      FL_I18N.L("SMUGGLING_ONE_OF_THE_PEOPLE_YOU"),
                       e("1f46e"),
                     ))
                   : chance(s.find)
                     ? (t.tier++,
-                      say(`I got connected with a ${s.n.toLowerCase()}.`),
+                      say(FL_I18N.L("SMUGGLING_I_GOT_CONNECTED_WITH_A", { TO_LOWER_CASE: s.n.toLowerCase() })),
                       void N(
-                        "New Supplier",
-                        `You're in with a ${s.n.toLowerCase()}. Jobs for ${i
+                        FL_I18N.L("SMUGGLING_NEW_SUPPLIER"),
+                        FL_I18N.L("SMUGGLING_YOU_RE_IN_WITH_A", { TO_LOWER_CASE: s.n.toLowerCase(), JOIN: i
                           .filter((e) => e.tier === t.tier)
                           .map((e) => e.n.toLowerCase())
-                          .join(" and ")} start showing up next year.`,
+                          .join(" and ") }),
                         e("1f91d"),
                       ))
                     : N(
-                        "No Luck",
-                        `Nobody would introduce you to a ${s.n.toLowerCase()}. Your money's gone.`,
+                        FL_I18N.L("COUNTERFEIT_NO_LUCK"),
+                        FL_I18N.L("SMUGGLING_NOBODY_WOULD_INTRODUCE_YOU_TO", { TO_LOWER_CASE: s.n.toLowerCase() }),
                         e("1f91d"),
                       )),
         ],
@@ -1032,34 +1032,34 @@
   }
   function J() {
     jCard({
-      tag: "Smuggling",
+      tag: FL_I18N.L("CRIME_AND_SMUGGLING"),
       iconSrc: e("1f4b5"),
-      title: "Bribe a Customs Officer",
+      title: FL_I18N.L("SMUGGLING_BRIBE_A_CUSTOMS_OFFICER_2"),
       close: H,
-      lead: `For ${o(b)}, an officer at the border and the port will stop your vehicles half as often this year, and take bribes more readily.`,
+      lead: FL_I18N.L("SMUGGLING_FOR_AN_OFFICER_AT_THE", { O: o(b) }),
       choices: [
         [
-          `Pay ${o(b)}`,
+          FL_I18N.L("SMUGGLING_PAY", { O: o(b) }),
           () => {
-            if (state.money < b) return N("Not Enough Money", `The officer wants ${o(b)}.`, e("1f4b8"));
+            if (state.money < b) return N(FL_I18N.L("COUNTERFEIT_NOT_ENOUGH_MONEY"), FL_I18N.L("SMUGGLING_THE_OFFICER_WANTS", { O: o(b) }), e("1f4b8"));
             (state.money -= b), renderStats();
             const t = a();
             if (chance(0.08))
               return (
                 C(25),
-                say("The customs officer I tried to bribe reported me."),
+                say(FL_I18N.L("SMUGGLING_THE_CUSTOMS_OFFICER_I_TRIED")),
                 N(
-                  "Reported",
-                  "The officer took your money straight to internal affairs. Your heat just shot up.",
+                  FL_I18N.L("WAR_AND_REPORTED"),
+                  FL_I18N.L("SMUGGLING_THE_OFFICER_TOOK_YOUR_MONEY"),
                   e("1f46e"),
                 )
               );
             (t.bribed = state.age),
               s("coins-change.mp3", 0.6),
-              say("I bribed a customs officer to look the other way."),
+              say(FL_I18N.L("SMUGGLING_I_BRIBED_A_CUSTOMS_OFFICER")),
               N(
-                "Deal",
-                "The officer pockets the envelope. For the rest of the year, they've got your back.",
+                FL_I18N.L("WAR_AND_DEAL"),
+                FL_I18N.L("SMUGGLING_THE_OFFICER_POCKETS_THE_ENVELOPE"),
                 e("1f4b5"),
               );
           },
@@ -1071,33 +1071,33 @@
     const t = a();
     (t.lowYear = state.age),
       (t.heat = Math.max(0, t.heat - rint(10, 20))),
-      say("I decided to lay low and stop smuggling for a while."),
+      say(FL_I18N.L("SMUGGLING_I_DECIDED_TO_LAY_LOW")),
       N(
-        "Laying Low",
-        "You turn down every job and keep your head down this year. Your heat will cool off faster.",
+        FL_I18N.L("COUNTERFEIT_LAYING_LOW"),
+        FL_I18N.L("SMUGGLING_YOU_TURN_DOWN_EVERY_JOB"),
         e("1f576-fe0f"),
       );
   }
   function _() {
     jCard({
-      tag: "Smuggling",
+      tag: FL_I18N.L("CRIME_AND_SMUGGLING"),
       iconSrc: "jobev/flag-white.png",
-      title: "Give Up?",
+      title: FL_I18N.L("COUNTERFEIT_GIVE_UP"),
       close: H,
-      lead: "You'll sell off your vehicles for scrap and walk away. Your heat won't disappear overnight.",
+      lead: FL_I18N.L("SMUGGLING_YOU_LL_SELL_OFF_YOUR"),
       choices: [
         [
-          "Shut it down",
+          FL_I18N.L("MILEV_GENERAL_SHUT_IT_DOWN"),
           () => {
             const e = a().heat;
             (state.smuggling = null),
               (a().heat = e),
-              say("I got out of the smuggling business for good."),
+              say(FL_I18N.L("SMUGGLING_I_GOT_OUT_OF_THE")),
               screen.classList.remove("open"),
-              notice("Out of the Game", "You burn the contacts list and walk away from smuggling.", null, !0);
+              notice(FL_I18N.L("COUNTERFEIT_OUT_OF_THE_GAME"), FL_I18N.L("SMUGGLING_YOU_BURN_THE_CONTACTS_LIST"), null, !0);
           },
         ],
-        ["Never mind", H],
+        [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), H],
       ],
     });
   }
@@ -1106,11 +1106,11 @@
       .sort(() => Math.random() - 0.5)
       .slice(0, 4);
     jCard({
-      tag: "Smuggling",
+      tag: FL_I18N.L("CRIME_AND_SMUGGLING"),
       iconSrc: "jobev/disguise-mask.png",
-      title: "Rename",
+      title: FL_I18N.L("COUNTERFEIT_RENAME"),
       close: H,
-      lead: "What should the docks call you?",
+      lead: FL_I18N.L("SMUGGLING_WHAT_SHOULD_THE_DOCKS_CALL"),
       choices: e.map((e) => [
         e,
         () => {
@@ -1133,17 +1133,17 @@
           !chance((t.heat - 50) / 120) ||
           setTimeout(() => {
             (t.heat = 30),
-              say("Federal agents arrested me after an investigation into my smuggling ring."),
+              say(FL_I18N.L("SMUGGLING_FEDERAL_AGENTS_ARRESTED_ME_AFTER")),
               s("siren.mp3", 0.35),
-              crimeSnd("Cops"),
+              crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")),
               jCard({
-                tag: "Smuggling",
+                tag: FL_I18N.L("CRIME_AND_SMUGGLING"),
                 iconSrc: e("1f46e"),
-                title: "Federal Investigation",
-                lead: "Months of wiretaps and surveillance pay off for the feds. Agents arrest you at dawn.",
+                title: FL_I18N.L("SMUGGLING_FEDERAL_INVESTIGATION"),
+                lead: FL_I18N.L("SMUGGLING_MONTHS_OF_WIRETAPS_AND_SURVEILLANCE"),
                 choices: [
                   [
-                    "Continue",
+                    FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
                     () => {
                       screen.classList.remove("open"), busted(t.worst || "smuggling");
                     },
@@ -1155,7 +1155,7 @@
     (window.SMUGGLING = {
       open: function () {
         return state.age < 16
-          ? notice("Smuggling", "You're too young to start smuggling.", null, !0)
+          ? notice(FL_I18N.L("CRIME_AND_SMUGGLING"), FL_I18N.L("SMUGGLING_YOU_RE_TOO_YOUNG_TO"), null, !0)
           : a().alias
             ? void F()
             : (function () {
@@ -1163,15 +1163,15 @@
                   .sort(() => Math.random() - 0.5)
                   .slice(0, 3);
                 jCard({
-                  tag: "Crime",
+                  tag: FL_I18N.L("SETUP_AND_CRIME"),
                   iconSrc: t,
-                  title: "Smuggling",
+                  title: FL_I18N.L("CRIME_AND_SMUGGLING"),
                   close: !0,
-                  lead: "Buyers across the border pay double for things you can get cheap. Take their orders, buy the goods, get them across without getting caught, and get paid on delivery.<br><br>Pick the name you'll go by.",
+                  lead: `${FL_I18N.L("SMUGGLING_BUYERS_ACROSS_THE_BORDER_PAY")}<br><br>${FL_I18N.L("SMUGGLING_PICK_THE_NAME_YOU_LL")}`,
                   choices: e.map((e) => [
                     e,
                     () => {
-                      (a().alias = e), say(`I got into smuggling. People call me "${e}."`), F();
+                      (a().alias = e), say(FL_I18N.L("SMUGGLING_I_GOT_INTO_SMUGGLING_PEOPLE", { E: e })), F();
                     },
                   ]),
                 });

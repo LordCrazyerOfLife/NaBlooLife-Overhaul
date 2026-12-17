@@ -59,41 +59,41 @@ que el usuario diga "es mio" no cuenta.
     const out = [];
     const gameState = typeof state !== "undefined" ? state : {};
     if (gameState.racing && gameState.racing.active) {
-      out.push("Illegal Street Racer");
+      out.push(L("CAREER_DOCK_ILLEGAL_STREET_RACER"));
     }
     if (gameState.judge && gameState.judge.active) {
-      out.push("Judge");
+      out.push(FL_I18N.L("JOBS_JUDGE"));
     }
     if (gameState.art && gameState.art.active) {
-      out.push("Artist");
+      out.push(FL_I18N.L("ARTTHEFT_ARTIST"));
     }
     // A retired footballer is no longer in the career.
     if (gameState.futbol && gameState.futbol.active && !gameState.futbol.retired) {
-      out.push("Footballer");
+      out.push(FL_I18N.L("CAREER_DOCK_FOOTBALLER"));
     }
     if (gameState.gangLife && gameState.gangLife.member) {
-      out.push("Gang member");
+      out.push(L("CAREER_DOCK_GANG_MEMBER"));
     }
     if (gameState.drift && gameState.drift.active) {
-      out.push("Drift Boy");
+      out.push(L("CAREER_DOCK_DRIFT_BOY"));
     }
     if (gameState.dir && gameState.dir.active) {
-      out.push("Movie Director");
+      out.push(L("MENUS_AND_MOVIE_DIRECTOR"));
     }
     if (gameState.job && gameState.job.acting) {
-      out.push("Actor");
+      out.push(FL_I18N.L("JOBS_ACTOR"));
     }
     if (gameState.job && gameState.job.fighter) {
-      out.push("Fighter");
+      out.push(FL_I18N.L("JOBS_AND_FIGHTER"));
     }
     if (gameState.job && gameState.job.politician) {
-      out.push("Politician");
+      out.push(FL_I18N.L("JOBS_POLITICIAN"));
     }
     if (gameState.job && gameState.job.athlete) {
-      out.push("Pro Athlete");
+      out.push(L("JOBS_AND_PRO_ATHLETE"));
     }
     if (gameState.lawCareer && gameState.lawCareer.active) {
-      out.push("Legal Career");
+      out.push(L("CAREER_DOCK_LEGAL_CAREER"));
     }
     return out.filter((name) => name !== except);
   }
@@ -109,8 +109,8 @@ que el usuario diga "es mio" no cuenta.
       }
       if (typeof notice === "function") {
         notice(
-          T("One career at a time", "Una carrera a la vez", "Uma carreira por vez"),
-          `${T("You are already a", "Ya eres", "Você já é")} ${busy[0]}. ${T("Quit that career before starting a new one.", "Deja esa carrera antes de empezar una nueva.", "Saia dessa carreira antes de começar uma nova.")}`,
+          T(L("CAREER_DOCK_ONE_CAREER_AT_A_TIME"), L("CAREER_DOCK_UNA_CARRERA_A_LA_VEZ"), L("CAREER_DOCK_UMA_CARREIRA_POR_VEZ")),
+          `${T(L("CAREER_DOCK_YOU_ARE_ALREADY_A"), L("CAREER_DOCK_YA_ERES"), L("CAREER_DOCK_VOCE_JA_E"))} ${busy[0]}. ${T(L("CAREER_DOCK_QUIT_THAT_CAREER_BEFORE_STARTING"), L("CAREER_DOCK_DEJA_ESA_CARRERA_ANTES_DE"), L("CAREER_DOCK_SAIA_DESSA_CARREIRA_ANTES_DE"))}`,
           null,
           true,
         );
@@ -133,7 +133,7 @@ que el usuario diga "es mio" no cuenta.
     {
       id: "gang",
       icon: "special/gangbang.png",
-      name: () => T("Gang Bang", "Gang Bang", "Gang Bang"),
+      name: () => T(L("MODS_GANG_BANG"), L("MODS_GANG_BANG"), L("MODS_GANG_BANG")),
       on: () => !!state.gangLife && !!state.gangLife.member && !!window.FL_GANG,
       sub: () => {
         const gang = state.gangLife;
@@ -141,7 +141,7 @@ que el usuario diga "es mio" no cuenta.
         if (gangApi && gangApi.GANGS[gang.gang] && gangApi.RANKS[gang.rank]) {
           return `${gangApi.GANGS[gang.gang].name} · ${gangApi.RANKS[gang.rank].t}`;
         } else {
-          return T("Street gang", "Pandilla callejera", "Gangue de rua");
+          return T(L("CAREER_DOCK_STREET_GANG"), L("CAREER_DOCK_PANDILLA_CALLEJERA"), L("CAREER_DOCK_GANGUE_DE_RUA"));
         }
       },
       open: () => window.FL_GANG.open(),
@@ -149,13 +149,13 @@ que el usuario diga "es mio" no cuenta.
     {
       id: "dir",
       icon: "director/clap.png",
-      name: () => T("Movie Director", "Director de cine", "Diretor de cinema"),
+      name: () => T(L("MENUS_AND_MOVIE_DIRECTOR"), L("CAREER_DOCK_DIRECTOR_DE_CINE"), L("CAREER_DOCK_DIRETOR_DE_CINEMA")),
       on: () => !!state.dir && !!state.dir.active && !!window.FL_DIR,
       sub: () => {
         try {
           return window.FL_DIR.rankName();
         } catch (err) {
-          return T("Behind the camera", "Detrás de la cámara", "Atrás das câmeras");
+          return T(L("CAREER_DOCK_BEHIND_THE_CAMERA"), L("CAREER_DOCK_DETRA_S_DE_LA_CA"), L("CAREER_DOCK_ATRA_S_DAS_CA_MERAS"));
         }
       },
       open: () => window.FL_DIR.open(),
@@ -165,9 +165,9 @@ que el usuario diga "es mio" no cuenta.
         if (typeof say === "function") {
           say(
             T(
-              "I retired from directing films.",
-              "Me retiré de dirigir películas.",
-              "Me aposentei de dirigir filmes.",
+              L("CAREER_DOCK_I_RETIRED_FROM_DIRECTING_FILMS"),
+              L("CAREER_DOCK_ME_RETIRE_DE_DIRIGIR_PELI"),
+              L("CAREER_DOCK_ME_APOSENTEI_DE_DIRIGIR_FILMES"),
             ),
           );
         }
@@ -187,7 +187,7 @@ que el usuario diga "es mio" no cuenta.
     if (!list.length) {
       return "";
     }
-    return `<div class="sec">${T("Special Career", "Carrera especial", "Carreira especial")}</div>${list.map((entry) => `<div class="row" id="fldock_${entry.id}"><img src="${entry.icon}" alt=""><div class="t"><b>${entry.name()}</b><span>${piece(entry.sub())}</span></div>${chev()}</div>`).join("")}`;
+    return `<div class="sec">${T(L("CAREER_DOCK_SPECIAL_CAREER"), L("CAREER_DOCK_CARRERA_ESPECIAL"), L("CAREER_DOCK_CARREIRA_ESPECIAL"))}</div>${list.map((entry) => `<div class="row" id="fldock_${entry.id}"><img src="${entry.icon}" alt=""><div class="t"><b>${entry.name()}</b><span>${piece(entry.sub())}</span></div>${chev()}</div>`).join("")}`;
   }
 
   // Connects the click handlers of the rows that are on screen.
@@ -206,22 +206,22 @@ que el usuario diga "es mio" no cuenta.
           return entry.open();
         }
         jCard({
-          tag: T("Special Career", "Carrera especial", "Carreira especial"),
+          tag: T(L("CAREER_DOCK_SPECIAL_CAREER"), L("CAREER_DOCK_CARRERA_ESPECIAL"), L("CAREER_DOCK_CARREIRA_ESPECIAL")),
           iconSrc: entry.icon,
           title: entry.name(),
           lead: entry.sub(),
           choices: [
-            [T("Open", "Abrir", "Abrir"), () => entry.open()],
+            [T(FL_I18N.L("CAREER_DOCK_OPEN"), FL_I18N.L("CAREER_DOCK_ABRIR"), FL_I18N.L("CAREER_DOCK_ABRIR")), () => entry.open()],
             [
-              T("Quit this career", "Dejar esta carrera", "Largar esta carreira"),
+              T(L("CAREER_DOCK_QUIT_THIS_CAREER"), L("CAREER_DOCK_DEJAR_ESTA_CARRERA"), L("CAREER_DOCK_LARGAR_ESTA_CARREIRA")),
               () => {
                 // Asks first, then quits and goes back to the Occupation screen.
                 iosConfirm(
-                  T("Quit", "Dejar", "Largar"),
+                  T(FL_I18N.L("MILEV_PARARESCUE_QUIT"), FL_I18N.L("CAREER_DOCK_DEJAR"), FL_I18N.L("CAREER_DOCK_LARGAR")),
                   T(
-                    "Are you sure you want to quit this career?",
-                    "¿Seguro que quieres dejar esta carrera?",
-                    "Tem certeza que quer largar esta carreira?",
+                    L("CAREER_DOCK_ARE_YOU_SURE_YOU_WANT"),
+                    L("CAREER_DOCK_SEGURO_QUE_QUIERES_DEJAR_ESTA"),
+                    L("CAREER_DOCK_TEM_CERTEZA_QUE_QUER_LARGAR"),
                   ),
                   () => {
                     entry.quit();
@@ -232,7 +232,7 @@ que el usuario diga "es mio" no cuenta.
                 );
               },
             ],
-            [T("Back", "Volver", "Voltar"), () => {}],
+            [T(FL_I18N.L("WAR_AND_BACK"), FL_I18N.L("CAREER_DOCK_VOLVER"), FL_I18N.L("CAREER_DOCK_VOLTAR")), () => {}],
           ],
         });
       };

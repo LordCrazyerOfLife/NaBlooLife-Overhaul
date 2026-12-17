@@ -31,37 +31,37 @@
 
   // ------------------------------------------------------------------ catalog
   const VENDORS = {
-    antique: { name: "Antique Peddler", blurb: "Old things with a story. Some of it is true.", fake: 0.25, icon: "bm-07-oni-mask", stolen: true },
-    arms: { name: "Arms Dealer", blurb: "Blades and pieces, no questions and no receipts.", fake: 0.08, icon: "bm-05-dragon-pistol", stolen: false },
-    art: { name: "Art Thief", blurb: "Museum pieces that were never supposed to leave.", fake: 0.35, icon: "bm-04-royal-crown", stolen: true },
-    jewel: { name: "Jewel Fencer", blurb: "Watches, chains and bags with a very flexible past.", fake: 0.3, icon: "bm-02-rolex-submariner", stolen: true },
+    antique: { name: L("BLACKMARKET_ANTIQUE_PEDDLER"), blurb: L("BLACKMARKET_OLD_THINGS_WITH_A_STORY"), fake: 0.25, icon: "bm-07-oni-mask", stolen: true },
+    arms: { name: L("BLACKMARKET_ARMS_DEALER"), blurb: L("BLACKMARKET_BLADES_AND_PIECES_NO_QUESTIONS"), fake: 0.08, icon: "bm-05-dragon-pistol", stolen: false },
+    art: { name: L("BLACKMARKET_ART_THIEF"), blurb: L("BLACKMARKET_MUSEUM_PIECES_THAT_WERE_NEVER"), fake: 0.35, icon: "bm-04-royal-crown", stolen: true },
+    jewel: { name: L("BLACKMARKET_JEWEL_FENCER"), blurb: L("BLACKMARKET_WATCHES_CHAINS_AND_BAGS_WITH"), fake: 0.3, icon: "bm-02-rolex-submariner", stolen: true },
   };
   // [file, name, vendor, true value, weapon?]
   const CAT = [
-    ["bm-01-katana-black", "Black Lacquer Katana", "antique", 6000, true],
-    ["bm-07-oni-mask", "Oni Samurai Mask", "antique", 5000],
-    ["bm-12-knight-helmet", "Knight's Helmet", "antique", 28000],
-    ["bm-09-roman-bust", "Marble Roman Bust", "antique", 150000],
-    ["bm-05-dragon-pistol", "Gilded Dragon Pistol", "arms", 24000, true],
-    ["bm-11-dragon-nunchucks", "Dragon Nunchucks", "arms", 900, true],
-    ["bm-13-katana-gold-dragon", "Gold Dragon Katana", "arms", 14000, true],
-    ["bm-19-karambit", "Galaxy Karambit", "arms", 1800, true],
-    ["bm-24-diamond-glock", "Diamond Pistol", "arms", 60000, true],
-    ["bm-04-royal-crown", "Royal Crown", "art", 2800000],
-    ["bm-16-pharaoh-mask", "Pharaoh's Death Mask", "art", 6500000],
-    ["bm-23-diamond-crown", "Diamond Crown", "art", 9000000],
-    ["bm-22-dragon-statue", "Golden Dragon Statue", "art", 120000],
-    ["bm-02-rolex-submariner", "Rolex Submariner, Black Dial", "jewel", 16000],
-    ["bm-14-rolex-submariner-steel", "Rolex Submariner, Steel", "jewel", 15000],
-    ["bm-03-jesus-piece-chain", "Gold Jesus Piece Chain", "jewel", 90000],
-    ["bm-15-panther-chain", "Panther Pendant Chain", "jewel", 130000],
-    ["bm-18-diamond-cross-chain", "Diamond Cross Chain", "jewel", 210000],
-    ["bm-06-ap-diamond-watch", "Royal Oak, Diamond Set", "jewel", 480000],
-    ["bm-17-ap-royal-oak", "Royal Oak, Steel", "jewel", 65000],
-    ["bm-20-patek-nautilus-gold", "Patek Philippe Nautilus, Gold", "jewel", 520000],
-    ["bm-10-scorpion-ring", "Scorpion Signet Ring", "jewel", 70000],
-    ["bm-08-lv-duffel-brown", "Louis Vuitton Duffel, Monogram", "jewel", 4500],
-    ["bm-21-lv-duffel-black", "Louis Vuitton Duffel, Eclipse", "jewel", 5500],
+    ["bm-01-katana-black", L("BLACKMARKET_BLACK_LACQUER_KATANA"), "antique", 6000, true],
+    ["bm-07-oni-mask", L("BLACKMARKET_ONI_SAMURAI_MASK"), "antique", 5000],
+    ["bm-12-knight-helmet", L("BLACKMARKET_KNIGHT_S_HELMET"), "antique", 28000],
+    ["bm-09-roman-bust", L("BLACKMARKET_MARBLE_ROMAN_BUST"), "antique", 150000],
+    ["bm-05-dragon-pistol", L("BLACKMARKET_GILDED_DRAGON_PISTOL"), "arms", 24000, true],
+    ["bm-11-dragon-nunchucks", L("BLACKMARKET_DRAGON_NUNCHUCKS"), "arms", 900, true],
+    ["bm-13-katana-gold-dragon", L("BLACKMARKET_GOLD_DRAGON_KATANA"), "arms", 14000, true],
+    ["bm-19-karambit", L("BLACKMARKET_GALAXY_KARAMBIT"), "arms", 1800, true],
+    ["bm-24-diamond-glock", L("BLACKMARKET_DIAMOND_PISTOL"), "arms", 60000, true],
+    ["bm-04-royal-crown", L("JEWELRY_ROYAL_CROWN"), "art", 2800000],
+    ["bm-16-pharaoh-mask", L("BLACKMARKET_PHARAOH_S_DEATH_MASK"), "art", 6500000],
+    ["bm-23-diamond-crown", L("BLACKMARKET_DIAMOND_CROWN"), "art", 9000000],
+    ["bm-22-dragon-statue", L("BLACKMARKET_GOLDEN_DRAGON_STATUE"), "art", 120000],
+    ["bm-02-rolex-submariner", L("BLACKMARKET_ROLEX_SUBMARINER_BLACK_DIAL"), "jewel", 16000],
+    ["bm-14-rolex-submariner-steel", L("BLACKMARKET_ROLEX_SUBMARINER_STEEL"), "jewel", 15000],
+    ["bm-03-jesus-piece-chain", L("BLACKMARKET_GOLD_JESUS_PIECE_CHAIN"), "jewel", 90000],
+    ["bm-15-panther-chain", L("BLACKMARKET_PANTHER_PENDANT_CHAIN"), "jewel", 130000],
+    ["bm-18-diamond-cross-chain", L("BLACKMARKET_DIAMOND_CROSS_CHAIN"), "jewel", 210000],
+    ["bm-06-ap-diamond-watch", L("BLACKMARKET_ROYAL_OAK_DIAMOND_SET"), "jewel", 480000],
+    ["bm-17-ap-royal-oak", L("BLACKMARKET_ROYAL_OAK_STEEL"), "jewel", 65000],
+    ["bm-20-patek-nautilus-gold", L("BLACKMARKET_PATEK_PHILIPPE_NAUTILUS_GOLD"), "jewel", 520000],
+    ["bm-10-scorpion-ring", L("BLACKMARKET_SCORPION_SIGNET_RING"), "jewel", 70000],
+    ["bm-08-lv-duffel-brown", L("BLACKMARKET_LOUIS_VUITTON_DUFFEL_MONOGRAM"), "jewel", 4500],
+    ["bm-21-lv-duffel-black", L("BLACKMARKET_LOUIS_VUITTON_DUFFEL_ECLIPSE"), "jewel", 5500],
   ].map(([file, name, vendor, value, weapon]) => ({ file, name, vendor, value, weapon: !!weapon }));
   const BY_FILE = Object.fromEntries(CAT.map((c) => [c.file, c]));
 
@@ -122,7 +122,7 @@
       return 0;
     }
   };
-  const attLabel = (a) => (a >= 70 ? "Friendly" : a >= 40 ? "Neutral" : a >= 20 ? "Cold" : "Hostile");
+  const attLabel = (a) => (a >= 70 ? FL_I18N.L("SERIAL_KILLER_FRIENDLY") : a >= 40 ? FL_I18N.L("BLACKMARKET_NEUTRAL") : a >= 20 ? FL_I18N.L("CRIME_FAMILY_COLD") : FL_I18N.L("BLACKMARKET_HOSTILE"));
   const trueValue = (it) => Math.round(it.fake ? it.base * 0.04 : it.value);
 
   // ------------------------------------------------------------------ stock
@@ -161,7 +161,7 @@
   };
   const card = (o) => {
     try {
-      jCard({ tag: "Black Market", ...o });
+      jCard({ tag: L("ARTTHEFT_BLACK_MARKET"), ...o });
     } catch (e) {
       warn("card", e);
     }
@@ -170,16 +170,16 @@
   function openBM() {
     if (typeof screen === "undefined" || typeof sList === "undefined") return;
     const b = S();
-    let h = `<div class="sec">Dealers</div>`;
+    let h = `<div class="sec">${FL_I18N.L("BLACKMARKET_DEALERS")}</div>`;
     for (const [k, v] of Object.entries(VENDORS)) {
       const a = b.att[k];
-      h += row(`data-bm="v:${k}"`, img(v.icon), v.name, `${esc(v.blurb)}<br><i>Attitude: ${attLabel(a)}</i>`);
+      h += row(`data-bm="v:${k}"`, img(v.icon), v.name, `${esc(v.blurb)}<br><i>${FL_I18N.L("BLACKMARKET_ATTITUDE", { ATT_LABEL: attLabel(a) })}</i>`);
     }
     const total = b.items.reduce((s, i) => s + (i.appraised ? trueValue(i) : 0), 0);
-    h += `<div class="sec">You</div>`;
-    h += row(`data-bm="mine"`, img("bm-21-lv-duffel-black"), "Your collection", `${b.items.length} item${b.items.length === 1 ? "" : "s"}${total ? ` · ${usdf(total)} appraised` : ""}`);
-    h += `<div class="mm-foot" style="padding:10px 14px;text-align:left">Everything here is stolen, smuggled or both. Fakes are common, and the police can raid you.</div>`;
-    openScreen("BLACK MARKET", () => (typeof openActivities === "function" ? openActivities() : screen.classList.remove("open")), h);
+    h += `<div class="sec">${FL_I18N.L("JOBS_AND_YOU")}</div>`;
+    h += row(`data-bm="mine"`, img("bm-21-lv-duffel-black"), L("BLACKMARKET_YOUR_COLLECTION"), FL_I18N.L("BLACKMARKET_ITEM", { LENGTH: b.items.length, VALUE: b.items.length === 1 ? "" : "s", VALUE_2: total ? ` · ${usdf(total)} appraised` : "" }));
+    h += `<div class="mm-foot" style="padding:10px 14px;text-align:left">${FL_I18N.L("BLACKMARKET_EVERYTHING_HERE_IS_STOLEN_SMUGGLED")}</div>`;
+    openScreen(L("BLACKMARKET_BLACK_MARKET"), () => (typeof openActivities === "function" ? openActivities() : screen.classList.remove("open")), h);
     sList.querySelectorAll("[data-bm]").forEach((el) => {
       const k = el.dataset.bm;
       el.onclick = () => (k === "mine" ? openMine() : openVendor(k.slice(2)));
@@ -190,8 +190,8 @@
     const b = S();
     const st = restock(v);
     const V = VENDORS[v];
-    let h = `<div class="sec">${esc(V.name)}</div><div class="row dis sm"><div class="t"><b style="font-weight:600">Attitude: ${attLabel(b.att[v])}</b><span>${esc(V.blurb)}</span></div></div><div class="sec">For sale</div>`;
-    if (!st.list.length) h += `<div class="row dis"><div class="t"><b>Nothing left</b><span>Come back next year.</span></div></div>`;
+    let h = `<div class="sec">${esc(V.name)}</div><div class="row dis sm"><div class="t"><b style="font-weight:600">${FL_I18N.L("BLACKMARKET_ATTITUDE", { ATT_LABEL: attLabel(b.att[v]) })}</b><span>${esc(V.blurb)}</span></div></div><div class="sec">${FL_I18N.L("BIZEMPIRE_FOR_SALE")}</div>`;
+    if (!st.list.length) h += `<div class="row dis"><div class="t"><b>${FL_I18N.L("SERIAL_KILLER_NOTHING_LEFT")}</b><span>${FL_I18N.L("BIZEMPIRE_COME_BACK_NEXT_YEAR")}</span></div></div>`;
     st.list.forEach((s, i) => {
       const c = BY_FILE[s.file];
       h += row(`data-bm="${i}"`, img(s.file), c.name, `${usdf(s.ask)}${s.hag ? " · haggled" : ""}`);
@@ -208,49 +208,49 @@
     const c = BY_FILE[s.file];
     const choices = [
       [
-        "Buy it",
+        L("MILEV_GREENBERETS_BUY_IT"),
         () => {
           if (!spend(s.ask)) {
-            note("Not enough money", "You cannot cover that right now.", () => openVendor(v));
+            note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("LANDLORD_YOU_CANNOT_COVER_THAT_RIGHT"), () => openVendor(v));
             return;
           }
           b.items.push({ file: s.file, vendor: v, paid: s.ask, base: c.value, value: c.value, fake: s.fake, appraised: false, age: state.age, weapon: c.weapon });
           st.list.splice(i, 1);
           b.att[v] = cl(b.att[v] + 3);
           heat(c.weapon ? 6 : 3);
-          logLine(`I bought a ${c.name.toLowerCase()} on the black market.`);
-          note("Deal done", "It changes hands in a parking garage. Nobody says a word.", () => openVendor(v));
+          logLine(L("BLACKMARKET_I_BOUGHT_A_ON_THE", { TO_LOWER_CASE: c.name.toLowerCase() }));
+          note(L("BLACKMARKET_DEAL_DONE"), L("BLACKMARKET_IT_CHANGES_HANDS_IN_A"), () => openVendor(v));
         },
       ],
     ];
     if (!s.hag)
       choices.push([
-        "Haggle",
+        FL_I18N.L("ARMS_EVENTS_HAGGLE"),
         () => {
           s.hag = true;
           if (rnd() < 0.25 + (b.att[v] / 100) * 0.5) {
             s.ask = Math.round((s.ask * 0.85) / 10) * 10;
             b.att[v] = cl(b.att[v] + 4);
-            note("He gives in", "The dealer grumbles, then knocks something off the price.", () => offerCard(v, i));
+            note(L("BLACKMARKET_HE_GIVES_IN"), L("BLACKMARKET_THE_DEALER_GRUMBLES_THEN_KNOCKS"), () => offerCard(v, i));
           } else {
             b.att[v] = cl(b.att[v] - 8);
             if (rnd() < 0.35) {
               st.list.splice(i, 1);
-              note("Insulted", "The dealer takes the piece back. It is not for sale to you anymore.", () => openVendor(v));
-            } else note("No discount", "He does not like being pushed. The price stays.", () => offerCard(v, i));
+              note(FL_I18N.L("LIFE_EVENTS_INSULTED"), L("BLACKMARKET_THE_DEALER_TAKES_THE_PIECE"), () => openVendor(v));
+            } else note(L("BLACKMARKET_NO_DISCOUNT"), L("BLACKMARKET_HE_DOES_NOT_LIKE_BEING"), () => offerCard(v, i));
           }
         },
         "gray",
       ]);
-    choices.push(["Walk away", () => openVendor(v), "gray"]);
+    choices.push([L("MILEV_GREENBERETS_WALK_AWAY"), () => openVendor(v), "gray"]);
     card({
       iconSrc: img(s.file),
       title: c.name,
-      lead: "The dealer swears it is the real thing. He would say that either way.",
+      lead: L("BLACKMARKET_THE_DEALER_SWEARS_IT_IS"),
       rows: [
-        ["Price", usdf(s.ask)],
-        ["Attitude", attLabel(b.att[v])],
-        ["Bank", usdf(bank())],
+        [FL_I18N.L("HOUSING_CARS_PRICE"), usdf(s.ask)],
+        [FL_I18N.L("BLACKMARKET_ATTITUDE_2"), attLabel(b.att[v])],
+        [FL_I18N.L("JOBS_BANK"), usdf(bank())],
       ],
       choices,
     });
@@ -258,13 +258,13 @@
 
   function openMine() {
     const b = S();
-    let h = `<div class="sec">Your collection</div>`;
-    if (!b.items.length) h += `<div class="row dis"><div class="t"><b>Nothing yet</b><span>Buy something from a dealer.</span></div></div>`;
+    let h = `<div class="sec">${FL_I18N.L("BLACKMARKET_YOUR_COLLECTION")}</div>`;
+    if (!b.items.length) h += `<div class="row dis"><div class="t"><b>${FL_I18N.L("MINING_AND_NOTHING_YET")}</b><span>${FL_I18N.L("BLACKMARKET_BUY_SOMETHING_FROM_A_DEALER")}</span></div></div>`;
     b.items.forEach((it, i) => {
       const c = BY_FILE[it.file];
-      h += row(`data-bm="${i}"`, img(it.file), c.name, it.appraised ? `${it.fake ? "Fake" : "Authentic"} · worth ${usdf(trueValue(it))}` : `Paid ${usdf(it.paid)} · not appraised`);
+      h += row(`data-bm="${i}"`, img(it.file), c.name, it.appraised ? FL_I18N.L("BLACKMARKET_WORTH", { VALUE: it.fake ? FL_I18N.L("BLACKMARKET_FAKE") : FL_I18N.L("BLACKMARKET_AUTHENTIC"), USDF: usdf(trueValue(it)) }) : L("BLACKMARKET_PAID_NOT_APPRAISED", { USDF: usdf(it.paid) }));
     });
-    openScreen("YOUR COLLECTION", openBM, h);
+    openScreen(L("BLACKMARKET_YOUR_COLLECTION_2"), openBM, h);
     sList.querySelectorAll("[data-bm]").forEach((el) => (el.onclick = () => itemCard(+el.dataset.bm)));
   }
 
@@ -278,55 +278,55 @@
     const choices = [];
     if (!it.appraised)
       choices.push([
-        "Get it appraised",
+        L("BLACKMARKET_GET_IT_APPRAISED"),
         () => {
-          if (!spend(fee)) return note("Not enough money", "You cannot cover that right now.", () => itemCard(i));
+          if (!spend(fee)) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("LANDLORD_YOU_CANNOT_COVER_THAT_RIGHT"), () => itemCard(i));
           it.appraised = true;
           if (it.fake) {
-            logLine("An appraiser told me my black market purchase was a fake.");
-            note("It is a fake", "The expert smiles politely. It is a convincing copy, and worth almost nothing.", () => itemCard(i));
-          } else note("It is real", "The appraiser confirms the real thing. Keep it somewhere safe.", () => itemCard(i));
+            logLine(L("BLACKMARKET_AN_APPRAISER_TOLD_ME_MY"));
+            note(L("BLACKMARKET_IT_IS_A_FAKE"), L("BLACKMARKET_THE_EXPERT_SMILES_POLITELY_IT"), () => itemCard(i));
+          } else note(L("BLACKMARKET_IT_IS_REAL"), L("BLACKMARKET_THE_APPRAISER_CONFIRMS_THE_REAL"), () => itemCard(i));
         },
       ]);
     choices.push([
-      "Sell to a fence",
+      L("BLACKMARKET_SELL_TO_A_FENCE"),
       () => {
         const o = offer();
         card({
           iconSrc: img(it.file),
-          title: "The fence's offer",
-          lead: it.appraised || !it.fake ? "He looks it over twice and names a number." : "He laughs, then names a number. It is lower than you hoped.",
+          title: L("BLACKMARKET_THE_FENCE_S_OFFER"),
+          lead: it.appraised || !it.fake ? L("BLACKMARKET_HE_LOOKS_IT_OVER_TWICE") : L("BLACKMARKET_HE_LAUGHS_THEN_NAMES_A"),
           rows: [
-            ["Offer", usdf(o)],
-            ["You paid", usdf(it.paid)],
+            [FL_I18N.L("WAR_AND_OFFER"), usdf(o)],
+            [L("BLACKMARKET_YOU_PAID"), usdf(it.paid)],
           ],
           choices: [
             [
-              "Take the money",
+              L("MILEV_GREENBERETS_TAKE_THE_MONEY"),
               () => {
-                const dirty = window.FL_LAUNDER ? FL_LAUNDER.dirty(o, "selling stolen goods", "blackmarket") : 0;
+                const dirty = window.FL_LAUNDER ? FL_LAUNDER.dirty(o, L("BLACKMARKET_SELLING_STOLEN_GOODS"), "blackmarket") : 0;
                 if (!dirty) state.money += o;
                 refresh();
                 b.items.splice(i, 1);
                 b.att[it.vendor] = cl(b.att[it.vendor] + 1);
-                logLine(`I sold a ${c.name.toLowerCase()} to a fence.`);
+                logLine(L("BLACKMARKET_I_SOLD_A_TO_A", { TO_LOWER_CASE: c.name.toLowerCase() }));
                 openMine();
               },
             ],
-            ["Keep it", () => itemCard(i), "gray"],
+            [L("FAMILY_EVENTS_KEEP_IT"), () => itemCard(i), "gray"],
           ],
         });
       },
     ]);
-    choices.push(["Back", () => openMine(), "gray"]);
+    choices.push([FL_I18N.L("WAR_AND_BACK"), () => openMine(), "gray"]);
     card({
       iconSrc: img(it.file),
       title: c.name,
-      lead: it.weapon ? "Illegal to own, and you know it." : "Stolen, smuggled or both. You know it.",
+      lead: it.weapon ? L("BLACKMARKET_ILLEGAL_TO_OWN_AND_YOU") : L("BLACKMARKET_STOLEN_SMUGGLED_OR_BOTH_YOU"),
       rows: [
-        ["You paid", usdf(it.paid)],
-        ["Status", it.appraised ? (it.fake ? "Fake" : "Authentic") : "Not appraised"],
-        ["Worth", it.appraised ? usdf(trueValue(it)) : "Unknown"],
+        [L("BLACKMARKET_YOU_PAID"), usdf(it.paid)],
+        [FL_I18N.L("MONEY_AND_STATUS_2"), it.appraised ? (it.fake ? FL_I18N.L("BLACKMARKET_FAKE") : FL_I18N.L("BLACKMARKET_AUTHENTIC")) : L("BLACKMARKET_NOT_APPRAISED")],
+        [FL_I18N.L("TIMBER_METALS_WORTH"), it.appraised ? usdf(trueValue(it)) : FL_I18N.L("JOBS_AND_UNKNOWN")],
       ],
       choices,
     });
@@ -345,55 +345,55 @@
       b.items = [];
       b.att.antique = cl(b.att.antique - 10);
       for (const v of Object.keys(VENDORS)) b.att[v] = cl(b.att[v] - 5);
-      logLine("The police raided my house and took everything I bought on the black market.");
-      if (typeof arrest === "function" && rnd() < arrestChance) arrest("possession of stolen property", [1, 4]);
+      logLine(L("BLACKMARKET_THE_POLICE_RAIDED_MY_HOUSE"));
+      if (typeof arrest === "function" && rnd() < arrestChance) arrest(L("BLACKMARKET_POSSESSION_OF_STOLEN_PROPERTY"), [1, 4]);
       return n;
     };
     card({
       iconSrc: "emoji/1f6a8.png",
-      title: "Police raid",
-      lead: "Officers show up with a warrant. They have been told what you keep in the house.",
+      title: L("BLACKMARKET_POLICE_RAID"),
+      lead: L("BLACKMARKET_OFFICERS_SHOW_UP_WITH_A"),
       rows: [
-        ["Items at risk", String(b.items.length)],
-        ["Value", usdf(total)],
-        ["Bribe", usdf(fee)],
-        ["Lawyer", usdf(lawyer)],
+        [L("BLACKMARKET_ITEMS_AT_RISK"), String(b.items.length)],
+        [FL_I18N.L("HOUSING_CARS_VALUE"), usdf(total)],
+        [FL_I18N.L("CRIME_AND_BRIBE"), usdf(fee)],
+        [FL_I18N.L("JOBS_LAWYER"), usdf(lawyer)],
       ],
       choices: [
         [
-          "Bribe the officers",
+          L("BLACKMARKET_BRIBE_THE_OFFICERS"),
           () => {
             if (!spend(fee)) {
-              note("Not enough money", "You do not have enough to make this go away.");
+              note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("BLACKMARKET_YOU_DO_NOT_HAVE_ENOUGH"));
               lose(0.5);
               return;
             }
             if (rnd() < 0.7) {
               heat(-5);
-              note("They look away", "The officers find nothing worth writing down.");
+              note(L("BLACKMARKET_THEY_LOOK_AWAY"), L("BLACKMARKET_THE_OFFICERS_FIND_NOTHING_WORTH"));
             } else {
-              note("Wrong cop", "One of them was not for sale. They take it all.");
+              note(L("BLACKMARKET_WRONG_COP"), L("BLACKMARKET_ONE_OF_THEM_WAS_NOT"));
               lose(0.7);
             }
           },
         ],
         [
-          "Call your lawyer",
+          L("BLACKMARKET_CALL_YOUR_LAWYER"),
           () => {
             if (!spend(lawyer)) {
-              note("Not enough money", "You cannot cover that right now.");
+              note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("LANDLORD_YOU_CANNOT_COVER_THAT_RIGHT"));
               lose(0.5);
               return;
             }
-            if (rnd() < 0.6) note("Thrown out", "Your lawyer finds a hole in the warrant. The case dies in court.");
+            if (rnd() < 0.6) note(L("SERIAL_KILLER_THROWN_OUT"), L("BLACKMARKET_YOUR_LAWYER_FINDS_A_HOLE"));
             else {
-              note("It sticks", "The warrant holds. They take everything.");
+              note(L("BLACKMARKET_IT_STICKS"), L("BLACKMARKET_THE_WARRANT_HOLDS_THEY_TAKE"));
               lose(0.4);
             }
           },
         ],
         [
-          "Hand it over",
+          L("KID_SOCIAL_HAND_IT_OVER"),
           () => {
             lose(total > 200000 ? 0.5 : 0.2);
           },
@@ -425,7 +425,7 @@
       try {
         if (enabled() && sTitle.textContent === "ACTIVITIES" && !document.getElementById("flBmRow")) {
           const n = S().items.length;
-          const html = `<div class="row" id="flBmRow"><img src="${img("bm-07-oni-mask")}" alt="" style="object-fit:contain"><div class="t"><b>Black Market</b><span>${n ? `${n} item${n === 1 ? "" : "s"} in your collection · ` : ""}Dealers, loot and no receipts</span></div>${chev()}</div>`;
+          const html = `<div class="row" id="flBmRow"><img src="${img("bm-07-oni-mask")}" alt="" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("ARTTHEFT_BLACK_MARKET")}</b><span>${FL_I18N.L("BLACKMARKET_DEALERS_LOOT_AND_NO_RECEIPTS", { VALUE: n ? FL_I18N.L("BLACKMARKET_ITEM_IN_YOUR_COLLECTION", { N: n, VALUE: n === 1 ? "" : "s" }) : "" })}</span></div>${chev()}</div>`;
           const sur = document.getElementById("actSurrender");
           if (sur) sur.insertAdjacentHTML("beforebegin", html);
           else sList.insertAdjacentHTML("beforeend", html);

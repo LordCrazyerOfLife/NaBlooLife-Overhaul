@@ -474,7 +474,7 @@ window.PET_DIALOGS = {
   family: {
     beg: [
       "You've been begging your {familyMemberName} for a pet of your own.",
-      "Your best friend just got a puppy, and now you want one too.",
+      L("PET_DIALOGS_YOUR_BEST_FRIEND_JUST_GOT"),
     ],
     yes: [
       "Your {familyMemberName} gave in and brought home {petName}, a {petBreed}, just for you!",

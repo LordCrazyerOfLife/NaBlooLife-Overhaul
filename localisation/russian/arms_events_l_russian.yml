@@ -1,0 +1,12 @@
+﻿l_russian:
+ ARMS_EVENTS_POLICE_HEAT:0 "Внимание полиции"
+ ARMS_EVENTS_THE_POLICE_CONFISCATED_MY_GUN:0 "Полиция конфисковала мой ствол."
+ ARMS_EVENTS_YOU_DON_T_HAVE_ENOUGH:0 "На это у тебя не хватает денег."
+ ARMS_EVENTS_YOU_WON:0 "Ты выиграл"
+ ARMS_EVENTS_YOU_LOST:0 "Ты проиграл"
+ ARMS_EVENTS_I_GOT_HURT_IN_A:0 "Я получил травму на охоте."
+ ARMS_EVENTS_HUNTING_ACCIDENT:0 "Несчастный случай на охоте"
+ ARMS_EVENTS_IT_WAS_A_POLICE_STING:0 "Это была полицейская подстава."
+ ARMS_EVENTS_ATTEMPTED_PURCHASE_OF_AN_ILLEGAL:0 "попытка покупки нелегального оружия"
+ ARMS_EVENTS_DONATE_IT:0 "Пожертвовать it"
+ ARMS_EVENTS_HAGGLE:0 "Торговаться"

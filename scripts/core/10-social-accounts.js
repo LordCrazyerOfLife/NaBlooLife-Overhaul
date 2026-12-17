@@ -54,7 +54,7 @@ function socialSignup(key, email, handle) {
   if (notSocial(key)) {
     return subSignup(key);
   }
-  say(`I signed up for ${/^[AEIOU]/.test(label) ? "an" : "a"} ${label} account as @${showHandle(key)}.`);
+  say(L("SOCIAL_ACCOUNTS_I_SIGNED_UP_FOR_ACCOUNT", { VALUE: /^[AEIOU]/.test(label) ? "an" : "a", LABEL: label, SHOW_HANDLE: showHandle(key) }));
   if (key === "roblox") {
     rbxBcMail(key);
   }
@@ -65,7 +65,7 @@ function socialSignup(key, email, handle) {
     if (gain > 0) {
       state.social[key].subs += gain;
       say(
-        `${fmtN(gain)} of my fans followed my new ${label} account right away${socAge(key) < 2 ? `, even though ${label} just launched` : ""}.`,
+        L("SOCIAL_ACCOUNTS_OF_MY_FANS_FOLLOWED_MY", { FMT_N: fmtN(gain), LABEL: label, VALUE: socAge(key) < 2 ? L("SOCIAL_ACCOUNTS_EVEN_THOUGH_JUST_LAUNCHED", { LABEL: label }) : "" }),
       );
     }
   }
@@ -76,7 +76,7 @@ function socialStarCheck() {
     if (Object.values(state.social).some((acct) => !acct.banned && acct.subs >= 1000000)) {
       setTimeout(() => {
         if (!achSeen.has("Social Media Star")) {
-          showAchievement("Social Media Star", "Get a million followers on social media");
+          showAchievement(L("SOCIAL_ACCOUNTS_SOCIAL_MEDIA_STAR"), L("SOCIAL_ACCOUNTS_GET_A_MILLION_FOLLOWERS_ON"));
         }
       }, 600);
     }
@@ -85,8 +85,8 @@ function socialStarCheck() {
 function openSocialAccount(key) {
   if (emailLockedFor(key)) {
     return notice(
-      "Locked out",
-      `You lost access to ${state.social[key].email}, the email on @${showHandle(key)}. Recover the email first (Assets → Email).`,
+      L("MONEY_AND_LOCKED_OUT"),
+      L("SOCIAL_ACCOUNTS_YOU_LOST_ACCESS_TO_THE", { EMAIL: state.social[key].email, SHOW_HANDLE: showHandle(key) }),
       null,
       true,
     );
@@ -96,8 +96,8 @@ function openSocialAccount(key) {
   }
   if (socEnded(key)) {
     return notice(
-      "Shut down",
-      `${socOf(key)[1]} shut down in ${SOC_END[socBase(key)]}. Your account @${showHandle(key)} is gone with it.`,
+      L("MONEY_AND_SHUT_DOWN"),
+      L("SOCIAL_ACCOUNTS_SHUT_DOWN_IN_YOUR_ACCOUNT", { SOC_OF: socOf(key)[1], SOC_END: SOC_END[socBase(key)], SHOW_HANDLE: showHandle(key) }),
       null,
       true,
     );
@@ -112,7 +112,7 @@ function openSocialAccount(key) {
   const actionRow = (id, icon, title, desc) =>
     `<div class="row sm" data-sa="${id}"><img src="${icon.includes("/") ? icon : socIcon(icon)}"><div class="t"><b>${title}</b><span>${desc}</span></div>${DOTS}</div>`;
   var count;
-  sList.innerHTML = `<div class="row" data-sa="info"><img src="${socIcon(socBase(key))}"><div class="t"><b>@${showHandle(key)}</b><span>${acct.banned ? disabledTxt(key) : socBase(key) === "discord" ? "" : `${fmtN(acct.subs)} ${plural}`}</span></div>${DOTS}</div>${socBase(key) !== "roblox" || acct.banned || (!rbxUI() && rbxOf(key).club == null && rbxOf(key).prem == null) ? "" : robloxRows(key)}<div class="sec">Activities</div>${acct.banned ? actionRow("appeal", "post", "Appeal", "Appeal your ban") + actionRow("newacct", "post", "New Account", `Start over with another ${name} account`) + actionRow("delete", "delete", "Delete", "Delete your account") : (socBase(key) === "discord" ? "" : actionRow("buy", "buy", `Buy ${buyLabel}`, `Buy some ${plural}`)) + actionRow("delete", "delete", "Delete", "Delete your account") + actionRow("monetize", "monetize", "Monetize", "Monetize your account") + (GAMING.has(socBase(key)) ? actionRow("play", "emoji/1f3ae.png", "Play", `Play ${name} and have some fun`) : actionRow("post", "post", "Post", `Post ${/^[aeiou]/.test(word) ? "an" : "a"} ${word}`)) + actionRow("promote", "promote", "Promote", "Promote a product") + actionRow("rename", "emoji/270f-fe0f.png", "Username", `Change your username (@${showHandle(key)})${socBase(key) === "roblox" && rbxUI() ? ` · R$ ${fmtN(RBX_RENAME)}` : ""}`) + actionRow("verify", socBase(key) === "discord" ? verifyIcon(key) : "verify", "Verify", "Request verification") + actionRow("about", "emoji/1f4dd.png", "About Me", acct.about ? `"${escAttr(acct.about.length > 40 ? acct.about.slice(0, 40) + "…" : acct.about)}"` : "Write your status or about me") + actionRow("password", "emoji/1f512.png", "Password", (count = pwUses(pwOf(key)).length) > 1 ? `Used on ${count - 1} other account${count > 2 ? "s" : ""}` : "Change your password") + actionRow("email", "emoji/1f4e7.png", "Email", acct.email ? `Move to another email (${escAttr(acct.email)})` : "Connect an email")}<div class="sec">Your ${name} Accounts</div>${Object.keys(
+  sList.innerHTML = `<div class="row" data-sa="info"><img src="${socIcon(socBase(key))}"><div class="t"><b>@${showHandle(key)}</b><span>${acct.banned ? disabledTxt(key) : socBase(key) === "discord" ? "" : `${fmtN(acct.subs)} ${plural}`}</span></div>${DOTS}</div>${socBase(key) !== "roblox" || acct.banned || (!rbxUI() && rbxOf(key).club == null && rbxOf(key).prem == null) ? "" : robloxRows(key)}<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>${acct.banned ? actionRow("appeal", "post", FL_I18N.L("SOCIAL_ACCOUNTS_APPEAL"), L("SOCIAL_ACCOUNTS_APPEAL_YOUR_BAN")) + actionRow("newacct", "post", L("SOCIAL_ACCOUNTS_NEW_ACCOUNT"), L("SOCIAL_ACCOUNTS_START_OVER_WITH_ANOTHER_ACCOUNT", { NAME: name })) + actionRow("delete", "delete", FL_I18N.L("BANKING_AND_DELETE"), L("SOCIAL_ACCOUNTS_DELETE_YOUR_ACCOUNT")) : (socBase(key) === "discord" ? "" : actionRow("buy", "buy", FL_I18N.L("SOCIAL_ACCOUNTS_BUY", { BUY_LABEL: buyLabel }), L("SOCIAL_ACCOUNTS_BUY_SOME", { PLURAL: plural }))) + actionRow("delete", "delete", FL_I18N.L("BANKING_AND_DELETE"), L("SOCIAL_ACCOUNTS_DELETE_YOUR_ACCOUNT")) + actionRow("monetize", "monetize", FL_I18N.L("SOCIAL_ACCOUNTS_MONETIZE"), L("SOCIAL_ACCOUNTS_MONETIZE_YOUR_ACCOUNT")) + (GAMING.has(socBase(key)) ? actionRow("play", "emoji/1f3ae.png", FL_I18N.L("KID_EVENTS_PLAY"), L("SOCIAL_ACCOUNTS_PLAY_AND_HAVE_SOME_FUN", { NAME: name })) : actionRow("post", "post", FL_I18N.L("SOCIAL_ACCOUNTS_POST"), FL_I18N.L("SOCIAL_ACCOUNTS_POST_2", { VALUE: /^[aeiou]/.test(word) ? "an" : "a", WORD: word }))) + actionRow("promote", "promote", FL_I18N.L("SOCIAL_ACCOUNTS_PROMOTE"), L("SOCIAL_ACCOUNTS_PROMOTE_A_PRODUCT")) + actionRow("rename", "emoji/270f-fe0f.png", FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME"), L("SOCIAL_ACCOUNTS_CHANGE_YOUR_USERNAME", { SHOW_HANDLE: showHandle(key), VALUE: socBase(key) === "roblox" && rbxUI() ? ` · R$ ${fmtN(RBX_RENAME)}` : "" })) + actionRow("verify", socBase(key) === "discord" ? verifyIcon(key) : "verify", FL_I18N.L("SOCIAL_ACCOUNTS_VERIFY"), L("SOCIAL_ACCOUNTS_REQUEST_VERIFICATION")) + actionRow("about", "emoji/1f4dd.png", L("SOCIAL_ACCOUNTS_ABOUT_ME"), acct.about ? `"${escAttr(acct.about.length > 40 ? acct.about.slice(0, 40) + "…" : acct.about)}"` : L("SOCIAL_ACCOUNTS_WRITE_YOUR_STATUS_OR_ABOUT")) + actionRow("password", "emoji/1f512.png", FL_I18N.L("BANKING_AND_PASSWORD_2"), (count = pwUses(pwOf(key)).length) > 1 ? L("SOCIAL_ACCOUNTS_USED_ON_OTHER_ACCOUNT", { VALUE: count - 1, VALUE_2: count > 2 ? "s" : "" }) : L("SOCIAL_ACCOUNTS_CHANGE_YOUR_PASSWORD")) + actionRow("email", "emoji/1f4e7.png", FL_I18N.L("BANKING_AND_EMAIL_2"), acct.email ? L("SOCIAL_ACCOUNTS_MOVE_TO_ANOTHER_EMAIL", { ESC_ATTR: escAttr(acct.email) }) : L("SOCIAL_ACCOUNTS_CONNECT_AN_EMAIL"))}<div class="sec">${FL_I18N.L("SOCIAL_ACCOUNTS_YOUR_ACCOUNTS", { NAME: name })}</div>${Object.keys(
     state.social,
   )
     .filter((base) => socBase(base) === socBase(key))
@@ -120,14 +120,14 @@ function openSocialAccount(key) {
     .map((other) => {
       const rec = state.social[other];
       if (other !== key && emailLockedFor(other)) {
-        return `<div class="row sm dis"><img src="${socIcon(socBase(key))}"><div class="t"><b>@${showHandle(other)}</b><span><img src="emoji/1f512.png" alt="" style="width:13px;height:13px;vertical-align:-2px;margin-right:4px">Locked: you lost access to its email</span></div></div>`;
+        return `<div class="row sm dis"><img src="${socIcon(socBase(key))}"><div class="t"><b>@${showHandle(other)}</b><span><img src="emoji/1f512.png" alt="" style="width:13px;height:13px;vertical-align:-2px;margin-right:4px">${FL_I18N.L("SOCIAL_ACCOUNTS_LOCKED_YOU_LOST_ACCESS_TO")}</span></div></div>`;
       } else {
-        return `<div class="row sm${other === key ? " dis" : ""}" data-acct="${other}"><img src="${socIcon(socBase(key))}"><div class="t"><b>@${showHandle(other)}${other === key ? " <em>(Viewing)</em>" : ""}</b><span>${rec.banned ? disabledTxt(other) : socBase(key) === "discord" ? "" : `${fmtN(rec.subs)} ${plural}`}</span></div>${other === key ? "" : CHEV}</div>`;
+        return `<div class="row sm${other === key ? " dis" : ""}" data-acct="${other}"><img src="${socIcon(socBase(key))}"><div class="t"><b>@${showHandle(other)}${other === key ? ` <em>${FL_I18N.L("SOCIAL_ACCOUNTS_VIEWING")}</em>` : ""}</b><span>${rec.banned ? disabledTxt(other) : socBase(key) === "discord" ? "" : `${fmtN(rec.subs)} ${plural}`}</span></div>${other === key ? "" : CHEV}</div>`;
       }
     })
     .join(
       "",
-    )}${actionRow("newacct", "post", "New Account", `Make another ${name} account`)}${actionRow("search", "promote", "Search", `Look up a ${name} username`)}${socBase(key) !== "discord" || acct.banned ? "" : discordRows(key)}`;
+    )}${actionRow("newacct", "post", L("SOCIAL_ACCOUNTS_NEW_ACCOUNT"), L("SOCIAL_ACCOUNTS_MAKE_ANOTHER_ACCOUNT", { NAME: name }))}${actionRow("search", "promote", FL_I18N.L("SOCIAL_ACCOUNTS_SEARCH"), L("SOCIAL_ACCOUNTS_LOOK_UP_A_USERNAME", { NAME: name }))}${socBase(key) !== "discord" || acct.banned ? "" : discordRows(key)}`;
   sList.scrollTop = 0;
   const again = () => openSocialAccount(key);
   sList.querySelectorAll("[data-acct]").forEach(
@@ -175,8 +175,8 @@ function openSocialAccount(key) {
             name,
             (pw) => {
               setPw(key, pw);
-              say(`I changed my ${name} password.`);
-              notice("Password changed", `Your ${name} password is updated.`, again, true);
+              say(L("SOCIAL_ACCOUNTS_I_CHANGED_MY_PASSWORD", { NAME: name }));
+              notice(L("BANKING_AND_PASSWORD_CHANGED"), L("SOCIAL_ACCOUNTS_YOUR_PASSWORD_IS_UPDATED", { NAME: name }), again, true);
             },
             pwOf(key),
             key,
@@ -187,8 +187,8 @@ function openSocialAccount(key) {
           const choices = (state.emails || []).filter((box) => !box.hacked && box.addr !== mail);
           if (!choices.length) {
             return notice(
-              "No other email",
-              `You don't have another email to move @${showHandle(key)} to. Make a new address in the Email section of Assets.`,
+              L("SOCIAL_ACCOUNTS_NO_OTHER_EMAIL"),
+              L("SOCIAL_ACCOUNTS_YOU_DON_T_HAVE_ANOTHER", { SHOW_HANDLE: showHandle(key) }),
               null,
               true,
             );
@@ -196,28 +196,28 @@ function openSocialAccount(key) {
           const bought = window.SIMSWAP && SIMSWAP.hotAcct(key) && SIMSWAP.mainEmail(mail);
           return socSelCard({
             icon: socIcon(choices[0].prov),
-            title: "Change Email",
-            lead: `Move your ${name} account @${showHandle(key)} to a different email.${mail ? `<br><br>Current email: ${escAttr(mail)}` : ""}${bought ? "<br><br>This account was bought with stolen crypto, and it sits on the same email as your personal accounts. Moving it to a separate email makes it much harder to trace back to you." : ""}`,
-            label: "New email:",
+            title: L("SOCIAL_ACCOUNTS_CHANGE_EMAIL"),
+            lead: L("SOCIAL_ACCOUNTS_MOVE_YOUR_ACCOUNT_TO_A", { NAME: name, SHOW_HANDLE: showHandle(key), VALUE: mail ? `<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_CURRENT_EMAIL", { ESC_ATTR: escAttr(mail) })}` : "", VALUE_2: bought ? `<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_THIS_ACCOUNT_WAS_BOUGHT_WITH")}` : "" }),
+            label: L("SOCIAL_ACCOUNTS_NEW_EMAIL"),
             opts: choices.map((item) => escAttr(item.addr)),
-            btn: "Move my account",
+            btn: L("SOCIAL_ACCOUNTS_MOVE_MY_ACCOUNT"),
             onGo: (pick) => {
               const newMail = choices[pick].addr;
               if (mail) {
                 mailTo(
                   mail,
                   name,
-                  `Your ${name} email was changed`,
-                  `The email on your ${name} account @${showHandle(key)} was changed to ${newMail}. If this wasn't you, secure your account right away.`,
+                  L("SOCIAL_ACCOUNTS_YOUR_EMAIL_WAS_CHANGED", { NAME: name }),
+                  L("SOCIAL_ACCOUNTS_THE_EMAIL_ON_YOUR_ACCOUNT", { NAME: name, SHOW_HANDLE: showHandle(key), NEW_MAIL: newMail }),
                 );
               }
               linkEmail(key, newMail);
               say(
-                `I moved my ${name} account @${showHandle(key)} ${mail ? `from ${mail} ` : ""}to ${newMail}.`,
+                L("SOCIAL_ACCOUNTS_I_MOVED_MY_ACCOUNT_TO", { NAME: name, SHOW_HANDLE: showHandle(key), VALUE: mail ? `from ${mail} ` : "", NEW_MAIL: newMail }),
               );
               notice(
-                "Email changed",
-                `Your ${name} account @${showHandle(key)} is now on ${escAttr(newMail)}.`,
+                L("SOCIAL_ACCOUNTS_EMAIL_CHANGED"),
+                L("SOCIAL_ACCOUNTS_YOUR_ACCOUNT_IS_NOW_ON", { NAME: name, SHOW_HANDLE: showHandle(key), ESC_ATTR: escAttr(newMail) }),
                 again,
                 true,
               );
@@ -234,11 +234,11 @@ function openSocialAccount(key) {
           const acts = gameActs(key);
           return socSelCard({
             icon: `${socIcon(socBase(key))}`,
-            title: "Play",
-            lead: `Hop on ${name} and have some fun!`,
-            label: "What will you do?",
+            title: FL_I18N.L("KID_EVENTS_PLAY"),
+            lead: L("SOCIAL_ACCOUNTS_HOP_ON_AND_HAVE_SOME", { NAME: name }),
+            label: L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO"),
             opts: acts.map((pair) => pair[0]),
-            btn: "Let's play",
+            btn: L("SOCIAL_ACCOUNTS_LET_S_PLAY"),
             onGo: (index) => {
               gamePlay(key, acts[index]);
               again();
@@ -249,10 +249,10 @@ function openSocialAccount(key) {
           return socSelCard({
             icon: `${socIcon(socBase(key))}`,
             title: word[0].toUpperCase() + word.slice(1),
-            lead: `Post ${/^[aeiou]/.test(word) ? "an" : "a"} ${word} on ${name} today!`,
-            label: `Pick your ${word}:`,
+            lead: L("SOCIAL_ACCOUNTS_POST_ON_TODAY", { VALUE: /^[aeiou]/.test(word) ? "an" : "a", WORD: word, NAME: name }),
+            label: L("SOCIAL_ACCOUNTS_PICK_YOUR", { WORD: word }),
             opts: info,
-            btn: `Post ${/^[aeiou]/.test(word) ? "an" : "a"} ${word}`,
+            btn: FL_I18N.L("SOCIAL_ACCOUNTS_POST_2", { VALUE: /^[aeiou]/.test(word) ? "an" : "a", WORD: word }),
             onGo: (index2) => {
               socialPost(key, info[index2]);
               again();
@@ -270,11 +270,11 @@ function openSocialAccount(key) {
           ];
           return socSelCard({
             icon: "social/buy.png",
-            title: `Buy ${buyLabel}`,
-            lead: `Buy some ${plural} on ${name} today!`,
-            label: "Pick your followers:",
+            title: FL_I18N.L("SOCIAL_ACCOUNTS_BUY", { BUY_LABEL: buyLabel }),
+            lead: L("SOCIAL_ACCOUNTS_BUY_SOME_ON_TODAY", { PLURAL: plural, NAME: name }),
+            label: L("SOCIAL_ACCOUNTS_PICK_YOUR_FOLLOWERS"),
             opts: tiers.map(([amt, cost]) => `${fmtN(amt)} ${buyLabel} (${usd(cost)})`),
-            btn: "Buy them",
+            btn: L("SOCIAL_ACCOUNTS_BUY_THEM"),
             onGo: (index3) => {
               socialBuy(key, ...tiers[index3]);
               again();
@@ -284,12 +284,12 @@ function openSocialAccount(key) {
         if (act === "verify") {
           return socSelCard({
             icon: socBase(key) === "discord" ? verifyIcon(key) : "social/verify.png",
-            title: "Verification",
-            lead: `Request verification on your ${name} account today!`,
-            btn: "Verify me",
+            title: FL_I18N.L("SOCIAL_ACCOUNTS_VERIFICATION"),
+            lead: L("SOCIAL_ACCOUNTS_REQUEST_VERIFICATION_ON_YOUR_ACCOUNT", { NAME: name }),
+            btn: L("SOCIAL_ACCOUNTS_VERIFY_ME"),
             onGo: () => {
               if (acct.verifyAge === state.age) {
-                return notice("Um, no", `You already asked ${name} to verify you this year.`, null, true);
+                return notice(L("SOCIAL_ACCOUNTS_UM_NO"), L("SOCIAL_ACCOUNTS_YOU_ALREADY_ASKED_TO_VERIFY", { NAME: name }), null, true);
               }
               acct.verifyAge = state.age;
               const fame = state.art && state.art.fameOn ? state.art.fame : 0;
@@ -298,18 +298,18 @@ function openSocialAccount(key) {
                 acct.subs >= 1000000 ? 0.8 : acct.subs >= 100000 ? 0.4 : acct.subs >= 10000 ? 0.1 : 0.01;
               const prob = royal || fame >= 40 ? 1 : fame >= 30 ? Math.max(odds, 0.6) : odds;
               if (!chance(prob)) {
-                say(`I asked ${name} to verify my account, but they said no.`);
+                say(L("SOCIAL_ACCOUNTS_I_ASKED_TO_VERIFY_MY", { NAME: name }));
                 return notice(
-                  "Um, no",
-                  `Your attempt to verify your ${name} account has been rejected.`,
+                  L("SOCIAL_ACCOUNTS_UM_NO"),
+                  L("SOCIAL_ACCOUNTS_YOUR_ATTEMPT_TO_VERIFY_YOUR", { NAME: name }),
                   null,
                   true,
                 );
               }
               acct.verified = true;
               acct.momentum = Math.min(10, acct.momentum + 1);
-              say(`My ${name} account got verified!`);
-              notice("Blue check", `Your ${name} account is now verified!`, null, true);
+              say(L("SOCIAL_ACCOUNTS_MY_ACCOUNT_GOT_VERIFIED", { NAME: name }));
+              notice(L("SOCIAL_ACCOUNTS_BLUE_CHECK"), L("SOCIAL_ACCOUNTS_YOUR_ACCOUNT_IS_NOW_VERIFIED", { NAME: name }), null, true);
               again();
             },
           });
@@ -317,27 +317,27 @@ function openSocialAccount(key) {
         if (act === "monetize") {
           return socSelCard({
             icon: "social/monetize.png",
-            title: "Monetize",
-            lead: `Monetize your ${name} account today!`,
-            btn: "Monetize it",
+            title: FL_I18N.L("SOCIAL_ACCOUNTS_MONETIZE"),
+            lead: L("SOCIAL_ACCOUNTS_MONETIZE_YOUR_ACCOUNT_TODAY", { NAME: name }),
+            btn: L("SOCIAL_ACCOUNTS_MONETIZE_IT"),
             onGo: () => {
               if (acct.monet) {
-                return notice("Already done", `Your ${name} account is already monetized.`, null, true);
+                return notice(L("RELATIONSHIPS_AND_ALREADY_DONE"), L("SOCIAL_ACCOUNTS_YOUR_ACCOUNT_IS_ALREADY_MONETIZED", { NAME: name }), null, true);
               }
               if (acct.subs < 1000) {
-                say(`I tried to monetize my ${name} account, but I didn't have enough ${plural}.`);
+                say(L("SOCIAL_ACCOUNTS_I_TRIED_TO_MONETIZE_MY", { NAME: name, PLURAL: plural }));
                 return notice(
-                  "Um, no",
-                  `Your request to monetize your ${name} account was rejected. You need at least 1,000 ${plural}.`,
+                  L("SOCIAL_ACCOUNTS_UM_NO"),
+                  L("SOCIAL_ACCOUNTS_YOUR_REQUEST_TO_MONETIZE_YOUR", { NAME: name, PLURAL: plural }),
                   null,
                   true,
                 );
               }
               acct.monet = true;
-              say(`I monetized my ${name} account.`);
+              say(L("SOCIAL_ACCOUNTS_I_MONETIZED_MY_ACCOUNT", { NAME: name }));
               notice(
-                "Show me the money",
-                `You monetized your ${name} account. You'll earn money from it every year.`,
+                L("SOCIAL_ACCOUNTS_SHOW_ME_THE_MONEY"),
+                L("SOCIAL_ACCOUNTS_YOU_MONETIZED_YOUR_ACCOUNT_YOU", { NAME: name }),
                 null,
                 true,
               );
@@ -347,13 +347,13 @@ function openSocialAccount(key) {
         }
         if (act === "promote") {
           if (acct.promoteAge === state.age) {
-            return notice("Um, no", "You already promoted a product on this account this year.", null, true);
+            return notice(L("SOCIAL_ACCOUNTS_UM_NO"), L("SOCIAL_ACCOUNTS_YOU_ALREADY_PROMOTED_A_PRODUCT"), null, true);
           }
           const real = Math.max(0, acct.subs - acct.fake);
           if (real < 1000) {
             return notice(
-              "Um, no",
-              `No company wants to sponsor an account with so few ${plural}.`,
+              L("SOCIAL_ACCOUNTS_UM_NO"),
+              L("SOCIAL_ACCOUNTS_NO_COMPANY_WANTS_TO_SPONSOR", { PLURAL: plural }),
               null,
               true,
             );
@@ -363,14 +363,14 @@ function openSocialAccount(key) {
             Math.round(((real / 1000) * rint(10, 22) * (PROMO_RATE[socBase(key)] || 0.5)) / 100) * 100 || 100;
           return socSelCard({
             icon: `${socIcon(socBase(key))}`,
-            title: "Promote",
-            lead: `You've received an offer to promote something on your ${name} account.<br><br>What will you do?`,
+            title: FL_I18N.L("SOCIAL_ACCOUNTS_PROMOTE"),
+            lead: `${FL_I18N.L("SOCIAL_ACCOUNTS_YOU_VE_RECEIVED_AN_OFFER", { NAME: name })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
             rows: [
-              ["Product", product],
-              ["Compensation", usd(earned)],
+              [FL_I18N.L("SOCIAL_ACCOUNTS_PRODUCT"), product],
+              [FL_I18N.L("SOCIAL_ACCOUNTS_COMPENSATION"), usd(earned)],
               [buyLabel, fmtN(acct.subs)],
             ],
-            btn: "Accept the offer",
+            btn: L("PRISON_EVENTS_ACCEPT_THE_OFFER"),
             onGo: () => {
               acct.promoteAge = state.age;
               state.money += earned;
@@ -387,9 +387,9 @@ function openSocialAccount(key) {
                 if (fameLost) {
                   art2.fame = clamp(art2.fame - fameLost);
                 }
-                noticeBody = any(["Sellout", "Cancelled", "Unsubscribed"]);
-                noticeTitle = `You promoted ${what} on your ${name} account and earned ${usd(earned)}.<br><br>Your fans hated it. You lost ${fmtN(subsLost)} ${plural}${fameLost ? " and some of your fame" : ""}.`;
-                sayText = `I promoted ${what} on my ${name} account for ${usd(earned)}, and my fans hated it. I lost ${fmtN(subsLost)} ${plural}.`;
+                noticeBody = any([FL_I18N.L("SOCIAL_ACCOUNTS_SELLOUT"), FL_I18N.L("SOCIAL_ACCOUNTS_CANCELLED"), FL_I18N.L("SOCIAL_ACCOUNTS_UNSUBSCRIBED")]);
+                noticeTitle = `${FL_I18N.L("SOCIAL_ACCOUNTS_YOU_PROMOTED_ON_YOUR_ACCOUNT", { WHAT: what, NAME: name, USD: usd(earned) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_YOUR_FANS_HATED_IT_YOU", { FMT_N: fmtN(subsLost), PLURAL: plural, VALUE: fameLost ? FL_I18N.L("SOCIAL_ACCOUNTS_AND_SOME_OF_YOUR_FAME") : "" })}`;
+                sayText = L("SOCIAL_ACCOUNTS_I_PROMOTED_ON_MY_ACCOUNT", { WHAT: what, NAME: name, USD: usd(earned), FMT_N: fmtN(subsLost), PLURAL: plural });
               } else if (chance(0.5)) {
                 const gained = Math.round(real * (0.005 + Math.random() * 0.03));
                 const fameGained = fameOn && chance(0.4) ? rint(1, 2) : 0;
@@ -397,13 +397,13 @@ function openSocialAccount(key) {
                 if (fameGained) {
                   art2.fame = clamp(art2.fame + fameGained);
                 }
-                noticeBody = any(["Brand deal", "Cha-ching", "Influencer"]);
-                noticeTitle = `You promoted ${what} on your ${name} account and earned ${usd(earned)}.<br><br>Your fans loved it! You gained ${fmtN(gained)} ${plural}.`;
-                sayText = `I promoted ${what} on my ${name} account for ${usd(earned)}. My fans loved it, and I gained ${fmtN(gained)} ${plural}.`;
+                noticeBody = any([L("SOCIAL_ACCOUNTS_BRAND_DEAL"), "Cha-ching", FL_I18N.L("RELATIONSHIPS_AND_INFLUENCER")]);
+                noticeTitle = `${FL_I18N.L("SOCIAL_ACCOUNTS_YOU_PROMOTED_ON_YOUR_ACCOUNT", { WHAT: what, NAME: name, USD: usd(earned) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_YOUR_FANS_LOVED_IT_YOU", { FMT_N: fmtN(gained), PLURAL: plural })}`;
+                sayText = L("SOCIAL_ACCOUNTS_I_PROMOTED_ON_MY_ACCOUNT_2", { WHAT: what, NAME: name, USD: usd(earned), FMT_N: fmtN(gained), PLURAL: plural });
               } else {
-                noticeBody = "Sponsored";
-                noticeTitle = `You promoted ${what} on your ${name} account and earned ${usd(earned)}.`;
-                sayText = `I promoted ${what} on my ${name} account and got paid ${usd(earned)}.`;
+                noticeBody = FL_I18N.L("SOCIAL_ACCOUNTS_SPONSORED");
+                noticeTitle = L("SOCIAL_ACCOUNTS_YOU_PROMOTED_ON_YOUR_ACCOUNT", { WHAT: what, NAME: name, USD: usd(earned) });
+                sayText = L("SOCIAL_ACCOUNTS_I_PROMOTED_ON_MY_ACCOUNT_3", { WHAT: what, NAME: name, USD: usd(earned) });
               }
               renderStats();
               say(sayText);
@@ -413,24 +413,24 @@ function openSocialAccount(key) {
         }
         if (act === "delete") {
           return tagCard({
-            tag: "Social",
+            tag: FL_I18N.L("MONEY_AND_SOCIAL"),
             iconSrc: "social/delete.png",
-            title: "Delete",
-            lead: `Are you sure you want to delete your ${name} account?`,
+            title: FL_I18N.L("BANKING_AND_DELETE"),
+            lead: L("SOCIAL_ACCOUNTS_ARE_YOU_SURE_YOU_WANT", { NAME: name }),
             surprise: false,
             choices: [
               [
-                "Delete it",
+                L("MILEV_GENERAL_DELETE_IT"),
                 () => {
                   noteBans();
                   delete state.social[key];
                   state.socialInactive = [...new Set([...(state.socialInactive || []), key])];
                   screen.classList.remove("open");
-                  say(`I deleted my ${name} account.`);
-                  notice("Gone", `You deleted your ${name} account.`, null, true);
+                  say(L("SOCIAL_ACCOUNTS_I_DELETED_MY_ACCOUNT", { NAME: name }));
+                  notice(FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), L("SOCIAL_ACCOUNTS_YOU_DELETED_YOUR_ACCOUNT", { NAME: name }), null, true);
                 },
               ],
-              ["Never mind", () => {}],
+              [L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => {}],
             ],
           });
         } else if (act === "appeal" && acct.hackWhy) {
@@ -440,16 +440,16 @@ function openSocialAccount(key) {
         } else if (act === "appeal") {
           return socSelCard({
             icon: `${socIcon(socBase(key))}`,
-            title: "Appeal",
-            lead: `Your ${name} account was disabled for buying ${plural}. How will you appeal?`,
-            label: "Pick your appeal:",
-            opts: ["Say I'm sorry", "Insult them", "Claim a misunderstanding"],
-            btn: "Submit appeal",
+            title: FL_I18N.L("SOCIAL_ACCOUNTS_APPEAL"),
+            lead: L("SOCIAL_ACCOUNTS_YOUR_ACCOUNT_WAS_DISABLED_FOR", { NAME: name, PLURAL: plural }),
+            label: L("SOCIAL_ACCOUNTS_PICK_YOUR_APPEAL"),
+            opts: [L("SOCIAL_ACCOUNTS_SAY_I_M_SORRY"), L("SOCIAL_ACCOUNTS_INSULT_THEM"), L("SOCIAL_ACCOUNTS_CLAIM_A_MISUNDERSTANDING")],
+            btn: L("SOCIAL_ACCOUNTS_SUBMIT_APPEAL"),
             onGo: (level) => {
               if (state.age < acct.appealAt) {
                 return notice(
-                  "Too soon",
-                  `${name} won't look at another appeal yet. You can try again at age ${acct.appealAt}.`,
+                  L("SOCIAL_ACCOUNTS_TOO_SOON"),
+                  L("SOCIAL_ACCOUNTS_WON_T_LOOK_AT_ANOTHER", { NAME: name, APPEAL_AT: acct.appealAt }),
                   null,
                   true,
                 );
@@ -462,10 +462,10 @@ function openSocialAccount(key) {
                 acct.fake = 0;
                 acct.botYears = [];
                 acct.buysYear = 0;
-                say(`${name} reinstated my account after I appealed${note}.`);
+                say(L("SOCIAL_ACCOUNTS_REINSTATED_MY_ACCOUNT_AFTER_I", { NAME: name, NOTE: note }));
                 notice(
-                  "Welcome back",
-                  `${name} accepted your appeal and reinstated your account. All your bought ${plural} were removed.`,
+                  L("SOCIAL_ACCOUNTS_WELCOME_BACK"),
+                  L("SOCIAL_ACCOUNTS_ACCEPTED_YOUR_APPEAL_AND_REINSTATED", { NAME: name, PLURAL: plural }),
                   () => showAcct(key),
                   true,
                 );
@@ -473,10 +473,10 @@ function openSocialAccount(key) {
               }
               const days = rint(1, 3);
               acct.appealAt = state.age + days;
-              say(`${name} denied my appeal.`);
+              say(L("SOCIAL_ACCOUNTS_DENIED_MY_APPEAL", { NAME: name }));
               notice(
-                "Appeal denied",
-                `${name} denied your appeal${level === 1 ? " after you insulted them" : ""}. You'll have to wait ${days} year${days > 1 ? "s" : ""} before you can appeal again.`,
+                L("SOCIAL_ACCOUNTS_APPEAL_DENIED"),
+                L("SOCIAL_ACCOUNTS_DENIED_YOUR_APPEAL_YOU_LL", { NAME: name, VALUE: level === 1 ? FL_I18N.L("SOCIAL_ACCOUNTS_AFTER_YOU_INSULTED_THEM") : "", DAYS: days, VALUE_2: days > 1 ? "s" : "" }),
                 null,
                 true,
               );
@@ -494,159 +494,159 @@ function openSocialAccount(key) {
 
 const GAME_ACTS = {
   roblox: [
-    ["Play an obby", "beat an obby", "compete"],
-    ["Play Work at a Pizza Place", "worked a shift at Work at a Pizza Place", "social", 2008],
-    ["Play Natural Disaster Survival", "survived a tsunami in Natural Disaster Survival", "compete", 2011],
-    ["Play Jailbreak", "robbed the bank in Jailbreak", "compete", 2017],
-    ["Play Adopt Me!", "raised pets in Adopt Me!", "social", 2017],
-    ["Play Brookhaven", "roleplayed in Brookhaven", "social", 2020],
-    ["Build a place in Studio", "built a place in Roblox Studio", "build"],
-    ["Trade limiteds", "traded limiteds", "trade", 2007],
-    ["Hang out in a hangout game", "hung out with strangers", "social"],
+    [L("SOCIAL_ACCOUNTS_PLAY_AN_OBBY"), L("SOCIAL_ACCOUNTS_BEAT_AN_OBBY"), "compete"],
+    [L("SOCIAL_ACCOUNTS_PLAY_WORK_AT_A_PIZZA"), L("SOCIAL_ACCOUNTS_WORKED_A_SHIFT_AT_WORK"), "social", 2008],
+    [L("SOCIAL_ACCOUNTS_PLAY_NATURAL_DISASTER_SURVIVAL"), L("SOCIAL_ACCOUNTS_SURVIVED_A_TSUNAMI_IN_NATURAL"), "compete", 2011],
+    [L("SOCIAL_ACCOUNTS_PLAY_JAILBREAK"), L("SOCIAL_ACCOUNTS_ROBBED_THE_BANK_IN_JAILBREAK"), "compete", 2017],
+    [L("SOCIAL_ACCOUNTS_PLAY_ADOPT_ME"), L("SOCIAL_ACCOUNTS_RAISED_PETS_IN_ADOPT_ME"), "social", 2017],
+    [L("SOCIAL_ACCOUNTS_PLAY_BROOKHAVEN"), L("SOCIAL_ACCOUNTS_ROLEPLAYED_IN_BROOKHAVEN"), "social", 2020],
+    [L("SOCIAL_ACCOUNTS_BUILD_A_PLACE_IN_STUDIO"), L("SOCIAL_ACCOUNTS_BUILT_A_PLACE_IN_ROBLOX"), "build"],
+    [L("SOCIAL_ACCOUNTS_TRADE_LIMITEDS"), L("SOCIAL_ACCOUNTS_TRADED_LIMITEDS"), "trade", 2007],
+    [L("SOCIAL_ACCOUNTS_HANG_OUT_IN_A_HANGOUT"), L("SOCIAL_ACCOUNTS_HUNG_OUT_WITH_STRANGERS"), "social"],
   ],
   minecraft: [
-    ["Build a house", "built a house", "build"],
-    ["Go mining", "went mining for diamonds", "fun"],
-    ["Survive the first night", "survived the first night", "compete"],
-    ["Fight the Ender Dragon", "fought the Ender Dragon", "compete", 2011],
-    ["Play on a server", "played on a multiplayer server", "social"],
-    ["Build a redstone machine", "built a redstone machine", "build"],
+    [L("SOCIAL_ACCOUNTS_BUILD_A_HOUSE"), L("SOCIAL_ACCOUNTS_BUILT_A_HOUSE"), "build"],
+    [L("SOCIAL_ACCOUNTS_GO_MINING"), L("SOCIAL_ACCOUNTS_WENT_MINING_FOR_DIAMONDS"), "fun"],
+    [L("SOCIAL_ACCOUNTS_SURVIVE_THE_FIRST_NIGHT"), L("SOCIAL_ACCOUNTS_SURVIVED_THE_FIRST_NIGHT"), "compete"],
+    [L("SOCIAL_ACCOUNTS_FIGHT_THE_ENDER_DRAGON"), L("SOCIAL_ACCOUNTS_FOUGHT_THE_ENDER_DRAGON"), "compete", 2011],
+    [L("SOCIAL_ACCOUNTS_PLAY_ON_A_SERVER"), L("SOCIAL_ACCOUNTS_PLAYED_ON_A_MULTIPLAYER_SERVER"), "social"],
+    [L("SOCIAL_ACCOUNTS_BUILD_A_REDSTONE_MACHINE"), L("SOCIAL_ACCOUNTS_BUILT_A_REDSTONE_MACHINE"), "build"],
   ],
   runescape: [
-    ["Train a skill", "trained Woodcutting for hours", "fun"],
-    ["Do a quest", "finished a quest", "build"],
-    ["Fight in the Wilderness", "fought in the Wilderness", "compete"],
-    ["Trade at the Grand Exchange", "traded at the Grand Exchange", "trade", 2007],
-    ["Trade in Varrock", "traded in Varrock square", "trade"],
-    ["Hang out at the bank", "hung out at the Varrock bank", "social"],
+    [L("SOCIAL_ACCOUNTS_TRAIN_A_SKILL"), L("SOCIAL_ACCOUNTS_TRAINED_WOODCUTTING_FOR_HOURS"), "fun"],
+    [L("SOCIAL_ACCOUNTS_DO_A_QUEST"), L("SOCIAL_ACCOUNTS_FINISHED_A_QUEST"), "build"],
+    [L("SOCIAL_ACCOUNTS_FIGHT_IN_THE_WILDERNESS"), L("SOCIAL_ACCOUNTS_FOUGHT_IN_THE_WILDERNESS"), "compete"],
+    [L("SOCIAL_ACCOUNTS_TRADE_AT_THE_GRAND_EXCHANGE"), L("SOCIAL_ACCOUNTS_TRADED_AT_THE_GRAND_EXCHANGE"), "trade", 2007],
+    [L("SOCIAL_ACCOUNTS_TRADE_IN_VARROCK"), L("SOCIAL_ACCOUNTS_TRADED_IN_VARROCK_SQUARE"), "trade"],
+    [L("SOCIAL_ACCOUNTS_HANG_OUT_AT_THE_BANK"), L("SOCIAL_ACCOUNTS_HUNG_OUT_AT_THE_VARROCK"), "social"],
   ],
   clubpenguin: [
-    ["Go sledding", "went sledding", "fun"],
-    ["Play Card-Jitsu", "played Card-Jitsu", "compete", 2008],
-    ["Decorate your igloo", "decorated your igloo", "build"],
-    ["Go to a party", "went to a party at the Night Club", "social"],
-    ["Feed your puffle", "played with your puffle", "fun"],
-    ["Look for Rockhopper", "searched for Rockhopper", "fun"],
+    [L("SOCIAL_ACCOUNTS_GO_SLEDDING"), L("SOCIAL_ACCOUNTS_WENT_SLEDDING"), "fun"],
+    [L("SOCIAL_ACCOUNTS_PLAY_CARD_JITSU"), L("SOCIAL_ACCOUNTS_PLAYED_CARD_JITSU"), "compete", 2008],
+    [L("SOCIAL_ACCOUNTS_DECORATE_YOUR_IGLOO"), L("SOCIAL_ACCOUNTS_DECORATED_YOUR_IGLOO"), "build"],
+    [L("SOCIAL_ACCOUNTS_GO_TO_A_PARTY"), L("SOCIAL_ACCOUNTS_WENT_TO_A_PARTY_AT"), "social"],
+    [L("SOCIAL_ACCOUNTS_FEED_YOUR_PUFFLE"), L("SOCIAL_ACCOUNTS_PLAYED_WITH_YOUR_PUFFLE"), "fun"],
+    [L("SOCIAL_ACCOUNTS_LOOK_FOR_ROCKHOPPER"), L("SOCIAL_ACCOUNTS_SEARCHED_FOR_ROCKHOPPER"), "fun"],
   ],
   habbo: [
-    ["Hang out in the lobby", "hung out in the hotel lobby", "social"],
-    ["Decorate your room", "decorated your room", "build"],
-    ["Trade furni", "traded furni", "trade"],
-    ["Play Falling Furni", "played Falling Furni", "compete"],
+    [L("SOCIAL_ACCOUNTS_HANG_OUT_IN_THE_LOBBY"), L("SOCIAL_ACCOUNTS_HUNG_OUT_IN_THE_HOTEL"), "social"],
+    [L("SOCIAL_ACCOUNTS_DECORATE_YOUR_ROOM"), L("SOCIAL_ACCOUNTS_DECORATED_YOUR_ROOM"), "build"],
+    [L("SOCIAL_ACCOUNTS_TRADE_FURNI"), L("SOCIAL_ACCOUNTS_TRADED_FURNI"), "trade"],
+    [L("SOCIAL_ACCOUNTS_PLAY_FALLING_FURNI"), L("SOCIAL_ACCOUNTS_PLAYED_FALLING_FURNI"), "compete"],
   ],
   neopets: [
-    ["Feed your Neopet", "fed your Neopet", "fun"],
-    ["Play Meerca Chase", "played Meerca Chase", "compete"],
-    ["Spin the Wheel of Excitement", "spun the Wheel of Excitement", "fun"],
-    ["Use the Trading Post", "traded at the Trading Post", "trade"],
+    [L("SOCIAL_ACCOUNTS_FEED_YOUR_NEOPET"), L("SOCIAL_ACCOUNTS_FED_YOUR_NEOPET"), "fun"],
+    [L("SOCIAL_ACCOUNTS_PLAY_MEERCA_CHASE"), L("SOCIAL_ACCOUNTS_PLAYED_MEERCA_CHASE"), "compete"],
+    [L("SOCIAL_ACCOUNTS_SPIN_THE_WHEEL_OF_EXCITEMENT"), L("SOCIAL_ACCOUNTS_SPUN_THE_WHEEL_OF_EXCITEMENT"), "fun"],
+    [L("SOCIAL_ACCOUNTS_USE_THE_TRADING_POST"), L("SOCIAL_ACCOUNTS_TRADED_AT_THE_TRADING_POST"), "trade"],
   ],
   webkinz: [
-    ["Play Cash Cow", "played Cash Cow", "compete"],
-    ["Decorate your pet's room", "decorated your pet's room", "build"],
-    ["Work at the Employment Office", "worked at the Employment Office", "fun"],
-    ["Visit the Clubhouse", "chatted in the Clubhouse", "social"],
+    [L("SOCIAL_ACCOUNTS_PLAY_CASH_COW"), L("SOCIAL_ACCOUNTS_PLAYED_CASH_COW"), "compete"],
+    [L("SOCIAL_ACCOUNTS_DECORATE_YOUR_PET_S_ROOM"), L("SOCIAL_ACCOUNTS_DECORATED_YOUR_PET_S_ROOM"), "build"],
+    [L("SOCIAL_ACCOUNTS_WORK_AT_THE_EMPLOYMENT_OFFICE"), L("SOCIAL_ACCOUNTS_WORKED_AT_THE_EMPLOYMENT_OFFICE"), "fun"],
+    [L("SOCIAL_ACCOUNTS_VISIT_THE_CLUBHOUSE"), L("SOCIAL_ACCOUNTS_CHATTED_IN_THE_CLUBHOUSE"), "social"],
   ],
   steam: [
-    ["Play a new game", "played a new game", "fun"],
-    ["Grind achievements", "grinded achievements", "compete"],
-    ["Trade items", "traded items", "trade", 2011],
-    ["Play with friends", "played with friends", "social"],
+    [L("SOCIAL_ACCOUNTS_PLAY_A_NEW_GAME"), L("SOCIAL_ACCOUNTS_PLAYED_A_NEW_GAME"), "fun"],
+    [L("SOCIAL_ACCOUNTS_GRIND_ACHIEVEMENTS"), L("SOCIAL_ACCOUNTS_GRINDED_ACHIEVEMENTS"), "compete"],
+    [L("SOCIAL_ACCOUNTS_TRADE_ITEMS"), L("SOCIAL_ACCOUNTS_TRADED_ITEMS"), "trade", 2011],
+    [L("SOCIAL_ACCOUNTS_PLAY_WITH_FRIENDS"), L("SOCIAL_ACCOUNTS_PLAYED_WITH_FRIENDS"), "social"],
   ],
   xboxlive: [
-    ["Play an online match", "played online matches", "compete"],
-    ["Join a party chat", "chatted in a party", "social"],
-    ["Grind achievements", "grinded achievements", "fun"],
+    [L("SOCIAL_ACCOUNTS_PLAY_AN_ONLINE_MATCH"), L("SOCIAL_ACCOUNTS_PLAYED_ONLINE_MATCHES"), "compete"],
+    [L("SOCIAL_ACCOUNTS_JOIN_A_PARTY_CHAT"), L("SOCIAL_ACCOUNTS_CHATTED_IN_A_PARTY"), "social"],
+    [L("SOCIAL_ACCOUNTS_GRIND_ACHIEVEMENTS"), L("SOCIAL_ACCOUNTS_GRINDED_ACHIEVEMENTS"), "fun"],
   ],
   psn: [
-    ["Play an online match", "played online matches", "compete"],
-    ["Join a party chat", "chatted in a party", "social"],
-    ["Hunt trophies", "hunted trophies", "fun"],
+    [L("SOCIAL_ACCOUNTS_PLAY_AN_ONLINE_MATCH"), L("SOCIAL_ACCOUNTS_PLAYED_ONLINE_MATCHES"), "compete"],
+    [L("SOCIAL_ACCOUNTS_JOIN_A_PARTY_CHAT"), L("SOCIAL_ACCOUNTS_CHATTED_IN_A_PARTY"), "social"],
+    [L("SOCIAL_ACCOUNTS_HUNT_TROPHIES"), L("SOCIAL_ACCOUNTS_HUNTED_TROPHIES"), "fun"],
   ],
   miniclip: [
-    ["Play 8 Ball Pool", "played 8 Ball Pool", "compete"],
-    ["Play a flash game", "played flash games", "fun"],
-    ["Beat your high score", "tried to beat your high score", "compete"],
+    [L("SOCIAL_ACCOUNTS_PLAY_8_BALL_POOL"), L("SOCIAL_ACCOUNTS_PLAYED_8_BALL_POOL"), "compete"],
+    [L("SOCIAL_ACCOUNTS_PLAY_A_FLASH_GAME"), L("SOCIAL_ACCOUNTS_PLAYED_FLASH_GAMES"), "fun"],
+    [L("SOCIAL_ACCOUNTS_BEAT_YOUR_HIGH_SCORE"), L("SOCIAL_ACCOUNTS_TRIED_TO_BEAT_YOUR_HIGH"), "compete"],
   ],
   poptropica: [
-    ["Explore an island", "explored an island", "fun"],
-    ["Finish an island", "finished an island", "build"],
-    ["Customize your avatar", "customized your avatar", "fun"],
+    [L("SOCIAL_ACCOUNTS_EXPLORE_AN_ISLAND"), L("SOCIAL_ACCOUNTS_EXPLORED_AN_ISLAND"), "fun"],
+    [L("SOCIAL_ACCOUNTS_FINISH_AN_ISLAND"), L("SOCIAL_ACCOUNTS_FINISHED_AN_ISLAND"), "build"],
+    [L("SOCIAL_ACCOUNTS_CUSTOMIZE_YOUR_AVATAR"), L("SOCIAL_ACCOUNTS_CUSTOMIZED_YOUR_AVATAR"), "fun"],
   ],
   moshimonsters: [
-    ["Feed your monster", "fed your monster", "fun"],
-    ["Do a daily puzzle", "did the daily puzzle", "build"],
-    ["Visit friends' rooms", "visited friends' rooms", "social"],
+    [L("SOCIAL_ACCOUNTS_FEED_YOUR_MONSTER"), L("SOCIAL_ACCOUNTS_FED_YOUR_MONSTER"), "fun"],
+    [L("SOCIAL_ACCOUNTS_DO_A_DAILY_PUZZLE"), L("SOCIAL_ACCOUNTS_DID_THE_DAILY_PUZZLE"), "build"],
+    [L("SOCIAL_ACCOUNTS_VISIT_FRIENDS_ROOMS"), L("SOCIAL_ACCOUNTS_VISITED_FRIENDS_ROOMS"), "social"],
   ],
   toontown: [
-    ["Fight Cogs", "fought Cogs", "compete"],
-    ["Go fishing", "went fishing", "fun"],
-    ["Play trolley games", "played trolley games", "social"],
-    ["Do a ToonTask", "did a ToonTask", "build"],
+    [L("SOCIAL_ACCOUNTS_FIGHT_COGS"), L("SOCIAL_ACCOUNTS_FOUGHT_COGS"), "compete"],
+    [L("FAMILY_EVENTS_GO_FISHING"), L("RELATIONSHIPS_AND_WENT_FISHING"), "fun"],
+    [L("SOCIAL_ACCOUNTS_PLAY_TROLLEY_GAMES"), L("SOCIAL_ACCOUNTS_PLAYED_TROLLEY_GAMES"), "social"],
+    [L("SOCIAL_ACCOUNTS_DO_A_TOONTASK"), L("SOCIAL_ACCOUNTS_DID_A_TOONTASK"), "build"],
   ],
   maplestory: [
-    ["Grind levels", "grinded levels", "fun"],
-    ["Do a party quest", "did a party quest", "social"],
-    ["Sell in the Free Market", "traded in the Free Market", "trade"],
+    [L("SOCIAL_ACCOUNTS_GRIND_LEVELS"), L("SOCIAL_ACCOUNTS_GRINDED_LEVELS"), "fun"],
+    [L("SOCIAL_ACCOUNTS_DO_A_PARTY_QUEST"), L("SOCIAL_ACCOUNTS_DID_A_PARTY_QUEST"), "social"],
+    [L("SOCIAL_ACCOUNTS_SELL_IN_THE_FREE_MARKET"), L("SOCIAL_ACCOUNTS_TRADED_IN_THE_FREE_MARKET"), "trade"],
   ],
   wow: [
-    ["Run a dungeon", "ran a dungeon", "social"],
-    ["Go on a raid", "went on a raid", "compete"],
-    ["Play battlegrounds", "played battlegrounds", "compete"],
-    ["Farm gold", "farmed gold", "fun"],
+    [L("SOCIAL_ACCOUNTS_RUN_A_DUNGEON"), L("SOCIAL_ACCOUNTS_RAN_A_DUNGEON"), "social"],
+    [L("SOCIAL_ACCOUNTS_GO_ON_A_RAID"), L("SOCIAL_ACCOUNTS_WENT_ON_A_RAID"), "compete"],
+    [L("SOCIAL_ACCOUNTS_PLAY_BATTLEGROUNDS"), L("SOCIAL_ACCOUNTS_PLAYED_BATTLEGROUNDS"), "compete"],
+    [L("SOCIAL_ACCOUNTS_FARM_GOLD"), L("SOCIAL_ACCOUNTS_FARMED_GOLD"), "fun"],
   ],
   battlenet: [
-    ["Play StarCraft", "played StarCraft", "compete"],
-    ["Play Diablo", "played Diablo", "fun"],
-    ["Play a ranked match", "played ranked", "compete"],
+    [L("SOCIAL_ACCOUNTS_PLAY_STARCRAFT"), L("SOCIAL_ACCOUNTS_PLAYED_STARCRAFT"), "compete"],
+    [L("SOCIAL_ACCOUNTS_PLAY_DIABLO"), L("SOCIAL_ACCOUNTS_PLAYED_DIABLO"), "fun"],
+    [L("SOCIAL_ACCOUNTS_PLAY_A_RANKED_MATCH"), L("SOCIAL_ACCOUNTS_PLAYED_RANKED"), "compete"],
   ],
   wizard101: [
-    ["Duel in the arena", "dueled in the arena", "compete"],
-    ["Do a quest", "did a quest", "build"],
-    ["Tend your garden", "tended your garden", "fun"],
+    [L("SOCIAL_ACCOUNTS_DUEL_IN_THE_ARENA"), L("SOCIAL_ACCOUNTS_DUELED_IN_THE_ARENA"), "compete"],
+    [L("SOCIAL_ACCOUNTS_DO_A_QUEST"), L("SOCIAL_ACCOUNTS_DID_A_QUEST"), "build"],
+    [L("SOCIAL_ACCOUNTS_TEND_YOUR_GARDEN"), L("SOCIAL_ACCOUNTS_TENDED_YOUR_GARDEN"), "fun"],
   ],
   animaljam: [
-    ["Trade items", "traded items", "trade"],
-    ["Play mini games", "played mini games", "fun"],
-    ["Go on an adventure", "went on an adventure", "social"],
+    [L("SOCIAL_ACCOUNTS_TRADE_ITEMS"), L("SOCIAL_ACCOUNTS_TRADED_ITEMS"), "trade"],
+    [L("SOCIAL_ACCOUNTS_PLAY_MINI_GAMES"), L("SOCIAL_ACCOUNTS_PLAYED_MINI_GAMES"), "fun"],
+    [L("SOCIAL_ACCOUNTS_GO_ON_AN_ADVENTURE"), L("SOCIAL_ACCOUNTS_WENT_ON_AN_ADVENTURE"), "social"],
   ],
   leagueoflegends: [
-    ["Play ranked", "played ranked", "compete"],
-    ["Play normals", "played normal games", "fun"],
-    ["Play ARAM", "played ARAM", "social"],
+    [L("SOCIAL_ACCOUNTS_PLAY_RANKED"), L("SOCIAL_ACCOUNTS_PLAYED_RANKED"), "compete"],
+    [L("SOCIAL_ACCOUNTS_PLAY_NORMALS"), L("SOCIAL_ACCOUNTS_PLAYED_NORMAL_GAMES"), "fun"],
+    [L("SOCIAL_ACCOUNTS_PLAY_ARAM"), L("SOCIAL_ACCOUNTS_PLAYED_ARAM"), "social"],
   ],
   xfire: [
-    ["Chat while gaming", "chatted while gaming", "social"],
-    ["Record a clip", "recorded a clip", "fun"],
-    ["Join a clan", "joined a clan", "social"],
+    [L("SOCIAL_ACCOUNTS_CHAT_WHILE_GAMING"), L("SOCIAL_ACCOUNTS_CHATTED_WHILE_GAMING"), "social"],
+    [L("SOCIAL_ACCOUNTS_RECORD_A_CLIP"), L("SOCIAL_ACCOUNTS_RECORDED_A_CLIP"), "fun"],
+    [L("SOCIAL_ACCOUNTS_JOIN_A_CLAN"), L("SOCIAL_ACCOUNTS_JOINED_A_CLAN"), "social"],
   ],
   gaiaonline: [
-    ["Post in the forums", "posted in the forums", "social"],
-    ["Shop for avatar items", "shopped for avatar items", "fun"],
-    ["Trade items", "traded items", "trade"],
+    [L("SOCIAL_ACCOUNTS_POST_IN_THE_FORUMS"), L("SOCIAL_ACCOUNTS_POSTED_IN_THE_FORUMS"), "social"],
+    [L("SOCIAL_ACCOUNTS_SHOP_FOR_AVATAR_ITEMS"), L("SOCIAL_ACCOUNTS_SHOPPED_FOR_AVATAR_ITEMS"), "fun"],
+    [L("SOCIAL_ACCOUNTS_TRADE_ITEMS"), L("SOCIAL_ACCOUNTS_TRADED_ITEMS"), "trade"],
   ],
   secondlife: [
-    ["Build something", "built something", "build"],
-    ["Go to a club", "went to a virtual club", "social"],
-    ["Shop for your avatar", "shopped for your avatar", "fun"],
+    [L("SOCIAL_ACCOUNTS_BUILD_SOMETHING"), L("SOCIAL_ACCOUNTS_BUILT_SOMETHING"), "build"],
+    [L("SOCIAL_ACCOUNTS_GO_TO_A_CLUB"), L("SOCIAL_ACCOUNTS_WENT_TO_A_VIRTUAL_CLUB"), "social"],
+    [L("SOCIAL_ACCOUNTS_SHOP_FOR_YOUR_AVATAR"), L("SOCIAL_ACCOUNTS_SHOPPED_FOR_YOUR_AVATAR"), "fun"],
   ],
   stardoll: [
-    ["Dress up dolls", "dressed up dolls", "fun"],
-    ["Decorate your suite", "decorated your suite", "build"],
-    ["Shop for clothes", "shopped for clothes", "fun"],
+    [L("SOCIAL_ACCOUNTS_DRESS_UP_DOLLS"), L("SOCIAL_ACCOUNTS_DRESSED_UP_DOLLS"), "fun"],
+    [L("SOCIAL_ACCOUNTS_DECORATE_YOUR_SUITE"), L("SOCIAL_ACCOUNTS_DECORATED_YOUR_SUITE"), "build"],
+    [L("SOCIAL_ACCOUNTS_SHOP_FOR_CLOTHES"), L("SOCIAL_ACCOUNTS_SHOPPED_FOR_CLOTHES"), "fun"],
   ],
 };
 const gameActs = (key) => {
   const year = socYear();
   const acts2 = (
     GAME_ACTS[socBase(key)] || [
-      ["Play a game", "played a game", "fun"],
-      ["Play with friends", "played with friends", "social"],
+      [L("SOCIAL_ACCOUNTS_PLAY_A_GAME"), L("SOCIAL_ACCOUNTS_PLAYED_A_GAME"), "fun"],
+      [L("SOCIAL_ACCOUNTS_PLAY_WITH_FRIENDS"), L("SOCIAL_ACCOUNTS_PLAYED_WITH_FRIENDS"), "social"],
     ]
   ).filter((row) => !row[3] || year >= row[3]);
   if (acts2.length) {
     return acts2;
   } else {
-    return [["Play a game", "played a game", "fun"]];
+    return [[L("SOCIAL_ACCOUNTS_PLAY_A_GAME"), L("SOCIAL_ACCOUNTS_PLAYED_A_GAME"), "fun"]];
   }
 };
 function gamePlay(key2, [, verb, kind]) {
@@ -658,54 +658,54 @@ function gamePlay(key2, [, verb, kind]) {
   let happy = Math.round(rint(3, 7) * pace);
   let newSubs = rint(0, 2);
   let extra = "";
-  let result = "Game on";
+  let result = L("SOCIAL_ACCOUNTS_GAME_ON");
   const roll = Math.random();
   if (kind === "social" && roll < 0.35) {
     newSubs += rint(1, 6);
     happy += 2;
-    result = "New friends";
-    extra = " You met some cool people and they added you.";
+    result = L("SOCIAL_ACCOUNTS_NEW_FRIENDS");
+    extra = FL_I18N.L("SOCIAL_ACCOUNTS_YOU_MET_SOME_COOL_PEOPLE");
   } else if (kind === "trade" && roll < 0.2) {
     happy = -rint(4, 8);
-    result = "Scammed";
-    extra = " Someone scammed you in a trade and logged off. You lost your best item.";
+    result = FL_I18N.L("SOCIAL_ACCOUNTS_SCAMMED");
+    extra = FL_I18N.L("SOCIAL_ACCOUNTS_SOMEONE_SCAMMED_YOU_IN_A");
   } else if (kind === "trade" && roll < 0.4) {
     happy += 4;
-    result = "Huge trade";
-    extra = " You pulled off an amazing trade!";
+    result = L("SOCIAL_ACCOUNTS_HUGE_TRADE");
+    extra = FL_I18N.L("SOCIAL_ACCOUNTS_YOU_PULLED_OFF_AN_AMAZING");
   } else if (kind === "compete" && roll < 0.3) {
     happy += 3;
-    result = "Victory";
-    extra = " You won!";
+    result = FL_I18N.L("WAR_AND_VICTORY");
+    extra = FL_I18N.L("SOCIAL_ACCOUNTS_YOU_WON");
   } else if (kind === "compete" && roll < 0.5) {
     happy = Math.min(happy, rint(-3, 1));
-    result = "Rage quit";
-    extra = " You lost badly and rage quit.";
+    result = L("KID_EVENTS_RAGE_QUIT");
+    extra = FL_I18N.L("SOCIAL_ACCOUNTS_YOU_LOST_BADLY_AND_RAGE");
   } else if (kind === "build") {
     state.stats.Smarts = clamp(state.stats.Smarts + rint(0, 1));
     if (roll < 0.25) {
       happy += 2;
-      result = "Masterpiece";
-      extra = " You're really proud of how it turned out.";
+      result = FL_I18N.L("SOCIAL_ACCOUNTS_MASTERPIECE");
+      extra = FL_I18N.L("SOCIAL_ACCOUNTS_YOU_RE_REALLY_PROUD_OF");
     }
   } else if (roll < 0.08) {
-    result = "Toxic lobby";
+    result = L("SOCIAL_ACCOUNTS_TOXIC_LOBBY");
     happy = -rint(1, 4);
-    extra = " Some kid screamed at you the whole time.";
+    extra = FL_I18N.L("SOCIAL_ACCOUNTS_SOME_KID_SCREAMED_AT_YOU");
   }
   acct2.subs += newSubs;
   state.stats.Happiness = clamp(state.stats.Happiness + happy);
   renderStats();
   const verbText = verb.replace(/\byour\b/g, "my");
   say(
-    `I ${verbText} on ${name2}.${result === "Scammed" ? " I got scammed in a trade." : result === "Victory" ? " I won!" : ""}`,
+    `I ${verbText} on ${name2}.${result === "Scammed" ? FL_I18N.L("SOCIAL_ACCOUNTS_I_GOT_SCAMMED_IN_A") : result === "Victory" ? FL_I18N.L("SOCIAL_ACCOUNTS_I_WON") : ""}`,
   );
   notice(
     result,
-    `You ${verb} on ${name2}.${extra}${newSubs ? `<br><br>You got ${fmtN(newSubs)} new ${label2}.` : ""}`,
+    L("SOCIAL_ACCOUNTS_YOU_ON", { VERB: verb, NAME2: name2, EXTRA: extra, VALUE: newSubs ? `<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_YOU_GOT_NEW", { FMT_N: fmtN(newSubs), LABEL2: label2 })}` : "" }),
     null,
     true,
-    `<div class="ev-bars nb"><b>Happiness</b><i><u style="width:${Math.max(1, state.stats.Happiness)}%;background:${barCol(state.stats.Happiness)}"></u></i></div>`,
+    `<div class="ev-bars nb"><b>${FL_I18N.L("LIFE_EVENTS_HAPPINESS")}</b><i><u style="width:${Math.max(1, state.stats.Happiness)}%;background:${barCol(state.stats.Happiness)}"></u></i></div>`,
   );
 }
 // =================================================================================================
@@ -735,11 +735,11 @@ function stolenPost(key3, kind2) {
   renderStats();
   const kindText = `${/^[AEIOU]/.test(kind2) ? "an" : "a"} ${kind2.toLowerCase()} ${noun}`;
   say(
-    `I posted ${kindText} on ${thief.name}'s ${label3} account. It got ${fmtN(shared)} likes, but ${fmtN(lostSubs)} ${brand} unfollowed.`,
+    L("SOCIAL_ACCOUNTS_I_POSTED_ON_S_ACCOUNT", { KIND_TEXT: kindText, NAME: thief.name, LABEL3: label3, FMT_N: fmtN(shared), FMT_N_2: fmtN(lostSubs), BRAND: brand }),
   );
   notice(
-    pickR(["Going viral", "Blowing up", "Huge reach"]),
-    `You posted ${kindText} on @${showHandle(key3)}.<br><br>It got ${fmtN(taken)} views and ${fmtN(shared)} likes${cash ? ` and made you ${usd(cash)}` : ""}.<br><br>But ${pickR([`fans can tell it isn't really ${thief.name}`, `people are asking if ${thief.name} got hacked`, `the comments are full of "this isn't ${thief.name}"`])}. You lost ${fmtN(lostSubs)} ${brand}.`,
+    pickR([L("SOCIAL_ACCOUNTS_GOING_VIRAL"), L("SOCIAL_ACCOUNTS_BLOWING_UP"), L("SOCIAL_ACCOUNTS_HUGE_REACH")]),
+    `${FL_I18N.L("SOCIAL_ACCOUNTS_YOU_POSTED_ON", { KIND_TEXT: kindText, SHOW_HANDLE: showHandle(key3) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_IT_GOT_VIEWS_AND_LIKES", { FMT_N: fmtN(taken), FMT_N_2: fmtN(shared), VALUE: cash ? FL_I18N.L("SOCIAL_ACCOUNTS_AND_MADE_YOU", { USD: usd(cash) }) : "" })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_BUT_YOU_LOST", { PICK_R: pickR([L("SOCIAL_ACCOUNTS_FANS_CAN_TELL_IT_ISN", { NAME: thief.name }), L("SOCIAL_ACCOUNTS_PEOPLE_ARE_ASKING_IF_GOT", { NAME: thief.name }), L("SOCIAL_ACCOUNTS_THE_COMMENTS_ARE_FULL_OF", { NAME: thief.name })]), FMT_N: fmtN(lostSubs), BRAND: brand })}`,
     null,
     true,
   );
@@ -759,12 +759,12 @@ function stolenYear() {
     noteBans();
     delete state.social[key4];
     state.myListings = (state.myListings || []).filter((row2) => row2.k !== key4);
-    say(`${stolen.name}'s team got their ${label4} account @${handle2} back and reported me to the police.`);
+    say(L("SOCIAL_ACCOUNTS_S_TEAM_GOT_THEIR_ACCOUNT", { NAME: stolen.name, LABEL4: label4, HANDLE2: handle2 }));
     queueRoll(() =>
       notice(
-        "Account recovered",
-        `${stolen.name}'s team got @${handle2} back from ${label4}. They traced the sale to you and went to the police.`,
-        () => arrest("account theft"),
+        L("SOCIAL_ACCOUNTS_ACCOUNT_RECOVERED"),
+        L("SOCIAL_ACCOUNTS_S_TEAM_GOT_BACK_FROM", { NAME: stolen.name, HANDLE2: handle2, LABEL4: label4 }),
+        () => arrest(L("SOCIAL_ACCOUNTS_ACCOUNT_THEFT")),
         true,
       ),
     );
@@ -811,7 +811,7 @@ function socialPost(key5, kind3) {
       ? kind3 === "Vlog"
         ? "a vlog"
         : "a video"
-      : `${/^[AEIOU]/.test(kind3) ? "an" : "a"} ${kind3.toLowerCase()} video`
+      : FL_I18N.L("SOCIAL_ACCOUNTS_VIDEO", { VALUE: /^[AEIOU]/.test(kind3) ? "an" : "a", TO_LOWER_CASE: kind3.toLowerCase() })
     : `${/^[AEIOU]/.test(kind3) ? "an" : "a"} ${kind3.toLowerCase()} ${noun2}`;
   const tail = special && SOC_TAIL[kind3] ? SOC_TAIL[kind3]() : "";
   let moneyMade = 0;
@@ -825,19 +825,19 @@ function socialPost(key5, kind3) {
     }
   }
   say(
-    `I posted ${phrase} on ${label5}${tail.replace(/\byou\b/g, "me")}. It got ${fmtN(views)} views${moneyMade > 0 ? ` and made me ${usd(moneyMade)}` : ""}.${lostSubs2 ? ` I lost ${fmtN(lostSubs2)} ${unit}.` : ""}`,
+    L("SOCIAL_ACCOUNTS_I_POSTED_ON_IT_GOT", { PHRASE: phrase, LABEL5: label5, REPLACE: tail.replace(/\byou\b/g, "me"), FMT_N: fmtN(views), VALUE: moneyMade > 0 ? FL_I18N.L("SOCIAL_ACCOUNTS_AND_MADE_ME", { USD: usd(moneyMade) }) : "", VALUE_2: lostSubs2 ? FL_I18N.L("SOCIAL_ACCOUNTS_I_LOST", { FMT_N: fmtN(lostSubs2), UNIT: unit }) : "" }),
   );
   if (lostSubs2) {
     return notice(
-      "Unfollowed",
-      `You posted ${phrase} on ${label5}${tail}.<br><br>Your ${noun2} got ${fmtN(views)} views, but you lost ${fmtN(lostSubs2)} ${unit}. People only followed you for basketball.`,
+      FL_I18N.L("SOCIAL_ACCOUNTS_UNFOLLOWED"),
+      `${FL_I18N.L("SOCIAL_ACCOUNTS_YOU_POSTED_ON_2", { PHRASE: phrase, LABEL5: label5, TAIL: tail })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_YOUR_GOT_VIEWS_BUT_YOU", { NOUN2: noun2, FMT_N: fmtN(views), FMT_N_2: fmtN(lostSubs2), UNIT: unit })}`,
       null,
       true,
     );
   }
   notice(
-    hit ? "Hit like & subscribe!" : "Let's go viral",
-    `You posted ${phrase} on ${label5}${tail}.<br><br>Your ${noun2} got ${fmtN(views)} views and ${fmtN(bonus)} likes${gainedSubs ? `, and you earned ${fmtN(gainedSubs)} new ${unit}` : ""}.`,
+    hit ? L("SOCIAL_ACCOUNTS_HIT_LIKE_SUBSCRIBE") : L("SOCIAL_ACCOUNTS_LET_S_GO_VIRAL"),
+    `${FL_I18N.L("SOCIAL_ACCOUNTS_YOU_POSTED_ON_2", { PHRASE: phrase, LABEL5: label5, TAIL: tail })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_YOUR_GOT_VIEWS_AND_LIKES", { NOUN2: noun2, FMT_N: fmtN(views), FMT_N_2: fmtN(bonus), L: gainedSubs ? L("SOCIAL_ACCOUNTS_AND_YOU_EARNED_NEW", { FMT_N: fmtN(gainedSubs), UNIT: unit }) : "" })}`,
     null,
     true,
   );
@@ -850,7 +850,7 @@ function socialBuy(key6, count2, cost2) {
   const [, brand2, noun3] = socOf(key6);
   const acct5 = state.social[key6];
   if (state.money < cost2) {
-    return notice("Not enough", `You need ${usd(cost2)} to buy ${fmtN(count2)} ${noun3}.`, null, true);
+    return notice(L("JOBS_AND_NOT_ENOUGH"), L("SOCIAL_ACCOUNTS_YOU_NEED_TO_BUY", { USD: usd(cost2), FMT_N: fmtN(count2), NOUN3: noun3 }), null, true);
   }
   state.money -= cost2;
   renderStats();
@@ -868,16 +868,16 @@ function socialBuy(key6, count2, cost2) {
   if (chance(risk)) {
     acct5.banned = true;
     acct5.banAge = state.age;
-    say(`${brand2} disabled my account for buying ${noun3}.`);
+    say(L("SOCIAL_ACCOUNTS_DISABLED_MY_ACCOUNT_FOR_BUYING", { BRAND2: brand2, NOUN3: noun3 }));
     return notice(
-      "Account disabled",
-      `${brand2} caught you using bots and disabled your account for buying ${noun3}. You'll have to appeal to get it back.`,
+      L("MONEY_AND_ACCOUNT_DISABLED"),
+      L("SOCIAL_ACCOUNTS_CAUGHT_YOU_USING_BOTS_AND", { BRAND2: brand2, NOUN3: noun3 }),
       null,
       true,
     );
   }
-  say(`I bought ${fmtN(count2)} ${noun3} on ${brand2}.`);
-  notice("Paid pals", `You bought ${fmtN(count2)} ${noun3} on ${brand2}.`, null, true);
+  say(L("SOCIAL_ACCOUNTS_I_BOUGHT_ON", { FMT_N: fmtN(count2), NOUN3: noun3, BRAND2: brand2 }));
+  notice(L("SOCIAL_ACCOUNTS_PAID_PALS"), L("SOCIAL_ACCOUNTS_YOU_BOUGHT_ON", { FMT_N: fmtN(count2), NOUN3: noun3, BRAND2: brand2 }), null, true);
 }
 // =================================================================================================
 // 6. LAUNCH YEARS AND ACCOUNT ENDINGS
@@ -1314,9 +1314,9 @@ function handleOf(key12) {
 const disabledTxt = (key13) => {
   const list = pastHandles(key13);
   if (list.length) {
-    return `Disabled · was @${list[list.length - 1]}`;
+    return L("SOCIAL_ACCOUNTS_DISABLED_WAS", { LIST: list[list.length - 1] });
   } else {
-    return "Disabled";
+    return FL_I18N.L("SOCIAL_ACCOUNTS_DISABLED");
   }
 };
 const pastHandles = (key14) => {
@@ -1348,7 +1348,7 @@ const showHandle = (key16) => {
 // =================================================================================================
 
 const valueWord = (value3) =>
-  value3 >= 100000 ? "extremely rare" : value3 >= 10000 ? "very rare" : value3 >= 1000 ? "rare" : "common";
+  value3 >= 100000 ? L("SOCIAL_ACCOUNTS_EXTREMELY_RARE") : value3 >= 10000 ? L("SOCIAL_ACCOUNTS_VERY_RARE") : value3 >= 1000 ? "rare" : "common";
 const usualPw = () =>
   (state.usualPw ||= `${String(state.first || "user")
     .toLowerCase()
@@ -1509,7 +1509,7 @@ const savedPws = () => {
     add(state.bankPw, bankFor());
   }
   if (!saved.size) {
-    add(usualPw(), "your usual password");
+    add(usualPw(), FL_I18N.L("SOCIAL_ACCOUNTS_YOUR_USUAL_PASSWORD"));
   }
   return [...saved.entries()].map(([pw2, seen]) => ({
     pw: pw2,
@@ -1529,7 +1529,7 @@ function pwAutofill(input, list, maxLen = 99) {
       box.innerHTML = saved2
         .map((item, index) => {
           const ok = item.pw.length <= maxLen && !/\s/.test(item.pw);
-          return `<div data-i="${index}" style="padding:3px 6px;cursor:${ok ? "default" : "not-allowed"};${ok ? "" : "color:#999;"}border-bottom:1px solid #eef"><b style="font-weight:700">${escAttr(item.pw)}</b><div style="color:${ok ? "#555" : "#aaa"};font-size:10px">${escAttr(item.where.slice(0, 3).join(", "))}${item.where.length > 3 ? "…" : ""}${ok ? "" : " · too long for this site"}</div></div>`;
+          return `<div data-i="${index}" style="padding:3px 6px;cursor:${ok ? "default" : "not-allowed"};${ok ? "" : "color:#999;"}border-bottom:1px solid #eef"><b style="font-weight:700">${escAttr(item.pw)}</b><div style="color:${ok ? "#555" : "#aaa"};font-size:10px">${escAttr(item.where.slice(0, 3).join(", "))}${item.where.length > 3 ? "…" : ""}${ok ? "" : FL_I18N.L("SOCIAL_ACCOUNTS_TOO_LONG_FOR_THIS_SITE")}</div></div>`;
         })
         .join("");
       box.querySelectorAll("[data-i]").forEach((row) => {
@@ -1634,9 +1634,9 @@ function dcEraPage(key, email, done) {
 const DC15_CSS =
   "<style>\n    @font-face{font-family:'Whitney15';font-weight:300;src:url(social/discord/whitney300.woff) format('woff')}\n    @font-face{font-family:'Whitney15';font-weight:500;src:url(social/discord/whitney500.woff) format('woff')}\n    @font-face{font-family:'Whitney15';font-weight:600;src:url(social/discord/whitney600.woff) format('woff')}\n    @font-face{font-family:'Reenie15';src:url(social/discord/reenie.woff) format('woff')}\n    .dc15{background:#2e3136;color:#fff;font-family:'Whitney15','Helvetica Neue',Helvetica,Arial,sans-serif;min-height:100%;overflow:hidden}\n    .dc15 .d5hero{background:#1e2124 url(social/discord/2015-bg.jpg) center/cover no-repeat;padding:0 16px 10px;position:relative}\n    .dc15 .d5nav{display:flex;align-items:center;height:62px}\n    .dc15 .d5logo{width:108px;height:30px;background:url(social/discord/2015-logo.png) center/contain no-repeat}\n    .dc15 .d5soc{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:14px}\n    .dc15 .d5soc a{color:#fff;cursor:pointer}\n    .dc15 .d5soc i{display:block;width:16px;height:16px;background:center/contain no-repeat;cursor:pointer}\n    .dc15 .d5soc .d5tw{background-image:url(social/discord/2015-twitter.svg)}\n    .dc15 .d5soc .d5fb{background-image:url(social/discord/2015-facebook.svg)}\n    .dc15 .d5soc b{width:4px;height:4px;border-radius:50%;background:#fff;opacity:.6}\n    .dc15 h1{font-weight:300;font-size:26px;line-height:36px;margin:14px 0 0;padding-bottom:12px}\n    .dc15 .d5hero p{font-weight:300;font-size:15px;line-height:21px;color:#ebebeb;margin:0 0 14px}\n    .dc15 .d5fb2{position:relative;margin:24px 0 58px;width:250px;max-width:100%;height:50px;display:flex;border-radius:25px}\n    .dc15 .d5fld{display:none;flex-grow:1;min-width:0;border:0;border-radius:25px;padding:0 70px 0 22px;font:500 16px 'Whitney15','Helvetica Neue',Arial,sans-serif;color:#99aab5;outline:none;background:#fff}\n    .dc15 .d5fld::placeholder{color:#bdc8cf}\n    .dc15 .d5btn{position:absolute;top:0;right:0;bottom:0;width:250px;height:50px;border:0;padding:0;border-radius:25px;background:#43b581;color:#fff;cursor:pointer;overflow:hidden;\n      text-transform:uppercase;white-space:nowrap;font:600 15px 'Whitney15','Helvetica Neue',Arial,sans-serif;outline:none;transition:350ms cubic-bezier(.25,.25,.315,1.35)}\n    .dc15 .d5btn span{position:absolute;top:4px;left:4px;right:4px;line-height:42px;border-radius:21px;background:#43b581;transition:background-color 350ms}\n    .dc15 .d5btn:active,.dc15 .d5btn:active span{background-color:#3ca374}\n    .dc15 .d5btn::after{content:'';position:absolute;top:0;left:-60px;width:60px;height:50px;background:url(social/discord/2015-go.svg) center/24px auto no-repeat;transition:350ms cubic-bezier(.25,.25,.315,1.35)}\n    .dc15 .d5fb2.d5open .d5fld{display:block}\n    .dc15 .d5fb2.d5open .d5btn{width:60px;text-indent:60px;background:#fff}\n    .dc15 .d5fb2.d5open .d5btn::after{left:0}\n    .dc15 .d5arw{position:absolute;left:150px;bottom:-46px;width:170px;text-align:center;font:22px/22px 'Reenie15','Comic Sans MS',cursive;color:#ebebeb}\n    .dc15 .d5arw::before{content:'';position:absolute;left:-58px;bottom:6px;width:72px;height:30px;background:url(social/discord/2015-arrow.svg) 0 0/72px 30px no-repeat}\n    .dc15 .d5arw.d5err{color:#f8a3a3;padding-left:10px}\n    .dc15 .d5arw.d5err::before{background-image:url(social/discord/2015-arrow-err.svg)}\n    .dc15 .d5art{position:relative;height:0;padding-bottom:58%;margin:0 -16px 0 0}\n    .dc15 .d5art .d5dt{position:absolute;inset:0 0 0 0;background:url(social/discord/2015-desktop.png) left top/auto 100% no-repeat}\n    .dc15 .d5art .d5an{position:absolute;right:4%;bottom:-6%;width:24%;height:88%;background:url(social/discord/2015-android.png) center bottom/contain no-repeat}\n    .dc15 .d5ft{background:#282b30;padding:18px 16px 20px;text-align:center;font-size:13px;color:#8a8e94}\n    .dc15 .d5ft div{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin-top:10px}\n    .dc15 .d5ft a{color:#b9bbbe;cursor:pointer}\n    .dc15 .d5cl{background:#1e2124 url(social/discord/2015-bg.jpg) center/cover no-repeat;padding:0 16px 40px;min-height:430px}\n    .dc15 .d5box{background:#fff;border-radius:5px;box-shadow:0 2px 10px rgba(0,0,0,.4);padding:26px 22px 22px;color:#737f8d;max-width:420px;margin:30px auto 0}\n    .dc15 .d5box h2{font:600 19px 'Whitney15','Helvetica Neue',Arial,sans-serif;color:#4f545c;text-transform:uppercase;letter-spacing:.3px;margin:0 0 6px;text-align:center}\n    .dc15 .d5box .d5sub{text-align:center;font-size:14px;color:#99aab5;margin:0 0 18px;line-height:1.4}\n    .dc15 .d5box label{display:block;font:600 12px 'Whitney15','Helvetica Neue',Arial,sans-serif;text-transform:uppercase;color:#87909c;letter-spacing:.4px;margin:14px 0 6px}\n    .dc15 .d5box input,.dc15 .d5box select{display:block;width:100%;height:40px;box-sizing:border-box;border:1px solid #d9d9d9;border-radius:3px;background:#fafafa;padding:0 10px;\n      font:500 15px 'Whitney15','Helvetica Neue',Arial,sans-serif;color:#4f545c;outline:none}\n    .dc15 .d5box input:focus,.dc15 .d5box select:focus{border-color:#7289da}\n    .dc15 .d5go{display:block;width:100%;height:44px;margin-top:20px;border:0;border-radius:3px;background:#7289da;color:#fff;font:600 15px 'Whitney15','Helvetica Neue',Arial,sans-serif;cursor:pointer}\n    .dc15 .d5go:active{background:#677bc4}\n    .dc15 .d5w{color:#f04747;font-size:13px;min-height:16px;margin-top:10px;text-align:center}\n    .dc15 .d5alt{text-align:center;font-size:14px;margin-top:12px;color:#99aab5}\n    .dc15 .d5alt a{color:#7289da;cursor:pointer}\n  </style>";
 const DC15_FOOT =
-  '<div class="d5ft">Discord &copy; 2015 All Rights Reserved<div><a>Help</a><a>Blog</a><a>Download</a><a>Privacy</a><a>Contact</a></div></div>';
+  `<div class="d5ft">${FL_I18N.L("EMAIL_POOL_DISCORD")} &copy; ${FL_I18N.L("SOCIAL_ACCOUNTS_2015_ALL_RIGHTS_RESERVED")}<div><a>${FL_I18N.L("COWORKER_EVENTS_HELP")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_BLOG")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_DOWNLOAD")}</a><a>${FL_I18N.L("NAME_FAMILY_PRIVACY")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_CONTACT")}</a></div></div>`;
 function dc2015Head() {
-  return '<div class="d5nav"><div class="d5logo" id="d5home"></div><div class="d5soc"><a id="d5li">Login</a><b></b><i class="d5tw"></i><i class="d5fb"></i></div></div>';
+  return `<div class="d5nav"><div class="d5logo" id="d5home"></div><div class="d5soc"><a id="d5li">${FL_I18N.L("SOCIAL_ACCOUNTS_LOGIN")}</a><b></b><i class="d5tw"></i><i class="d5fb"></i></div></div>`;
 }
 function dc2015Wire(key, email, done) {
   const byId = (id) => document.getElementById(id);
@@ -1650,11 +1650,18 @@ function dc2015Wire(key, email, done) {
   };
 }
 function dc2015Home(key, email, done) {
-  sTitle.textContent = "DISCORD";
+  sTitle.textContent = FL_I18N.L("SOCIAL_ACCOUNTS_DISCORD");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
-  sList.innerHTML = `${DC15_CSS}<div class="dc15"><div class="d5hero">${dc2015Head()}\n      <h1>It's time to ditch Skype and TeamSpeak. Discord is here.</h1>\n      <p>All-in-one voice and text chat for gamers that&rsquo;s free, secure, and works on both your desktop and phone. Stop paying for TeamSpeak servers and hassling with Skype. Simplify your life.</p>\n      <p>You'll never go back.</p>\n      <form class="d5fb2" id="d5f" onsubmit="return false"><input class="d5fld" id="d5u" placeholder="enter a username" maxlength="32" autocomplete="off" spellcheck="false">\n        <button class="d5btn" id="d5b" type="submit"><span>Try Discord now, it's free</span></button>\n        <span class="d5arw" id="d5a">no download<br>required</span></form>\n      <div class="d5art"><div class="d5dt"></div><div class="d5an"></div></div></div>${DC15_FOOT}</div>`;
+  sList.innerHTML = `${DC15_CSS}<div class="dc15"><div class="d5hero">${dc2015Head()}
+      <h1>${FL_I18N.L("SOCIAL_ACCOUNTS_IT_S_TIME_TO_DITCH")}</h1>
+      <p>${FL_I18N.L("SOCIAL_ACCOUNTS_ALL_IN_ONE_VOICE_AND")}&rsquo;${FL_I18N.L("SOCIAL_ACCOUNTS_S_FREE_SECURE_AND_WORKS")}</p>
+      <p>${FL_I18N.L("SOCIAL_ACCOUNTS_YOU_LL_NEVER_GO_BACK")}</p>
+      <form class="d5fb2" id="d5f" onsubmit="return false"><input class="d5fld" id="d5u" placeholder="enter a username" maxlength="32" autocomplete="off" spellcheck="false">
+        <button class="d5btn" id="d5b" type="submit"><span>${FL_I18N.L("SOCIAL_ACCOUNTS_TRY_DISCORD_NOW_IT_S")}</span></button>
+        <span class="d5arw" id="d5a">${FL_I18N.L("SOCIAL_ACCOUNTS_NO_DOWNLOAD")}<br>required</span></form>
+      <div class="d5art"><div class="d5dt"></div><div class="d5an"></div></div></div>${DC15_FOOT}</div>`;
   sList.scrollTop = 0;
   dc2015Wire(key, email, done);
   const byId = (id) => document.getElementById(id);
@@ -1676,9 +1683,9 @@ function dc2015Home(key, email, done) {
       .trim()
       .replace(/\s+/g, " ");
     if (user.length < 2) {
-      return showErr("must be between 2 and 32 characters");
+      return showErr(L("SOCIAL_ACCOUNTS_MUST_BE_BETWEEN_2_AND"));
     } else if (isBadName(user)) {
-      return showErr("that username isn't allowed");
+      return showErr(L("SOCIAL_ACCOUNTS_THAT_USERNAME_ISN_T_ALLOWED"));
     } else {
       dc2015Auth(key, email, done, "up", user);
       return;
@@ -1688,20 +1695,28 @@ function dc2015Home(key, email, done) {
 }
 function dc2015Auth(key, email, done, mode, handle) {
   const emails = (state.emails || []).filter((mail) => !mail.hacked);
-  sTitle.textContent = "DISCORD";
+  sTitle.textContent = FL_I18N.L("SOCIAL_ACCOUNTS_DISCORD");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => dc2015Home(key, email, done);
   const html = emails
     .map((mail) => `<option${mail.addr === email ? " selected" : ""}>${escAttr(mail.addr)}</option>`)
     .join("");
-  sList.innerHTML = `${DC15_CSS}<div class="dc15"><div class="d5cl">${dc2015Head()}<div class="d5box">${mode === "in" ? `<h2>Welcome back!</h2><div class="d5sub">We're so excited to see you again!</div>\n        <label>Email</label><select id="d5e">${html}</select>\n        <label>Password</label><input type="password" id="d5p" maxlength="128" autocomplete="off">\n        <button class="d5go" id="d5in">Login</button><div class="d5w" id="d5w"></div>\n        <div class="d5alt">Need an account? <a id="d5up">Register</a></div>` : `<h2>Claim your account</h2><div class="d5sub">Hey <b style="color:#4f545c">${escAttr(handle)}</b>! Add an email and password so you never lose your account.</div>\n        <label>Email</label><select id="d5e">${html}</select>\n        <label>Password</label><input type="password" id="d5p" maxlength="128" autocomplete="off">\n        <button class="d5go" id="d5go">Claim Account</button><div class="d5w" id="d5w"></div>\n        <div class="d5alt">Already have an account? <a id="d5bk">Login</a></div>`}</div></div>${DC15_FOOT}</div>`;
+  sList.innerHTML = `${DC15_CSS}<div class="dc15"><div class="d5cl">${dc2015Head()}<div class="d5box">${mode === "in" ? `<h2>${FL_I18N.L("ACCOUNT_MARKET_WELCOME_BACK")}</h2><div class="d5sub">${FL_I18N.L("SOCIAL_ACCOUNTS_WE_RE_SO_EXCITED_TO")}</div>
+        <label>${FL_I18N.L("BANKING_AND_EMAIL_2")}</label><select id="d5e">${html}</select>
+        <label>${FL_I18N.L("BANKING_AND_PASSWORD_2")}</label><input type="password" id="d5p" maxlength="128" autocomplete="off">
+        <button class="d5go" id="d5in">${FL_I18N.L("SOCIAL_ACCOUNTS_LOGIN")}</button><div class="d5w" id="d5w"></div>
+        <div class="d5alt">${FL_I18N.L("SOCIAL_ACCOUNTS_NEED_AN_ACCOUNT")} <a id="d5up">${FL_I18N.L("SOCIAL_ACCOUNTS_REGISTER")}</a></div>` : `<h2>${FL_I18N.L("SOCIAL_ACCOUNTS_CLAIM_YOUR_ACCOUNT")}</h2><div class="d5sub">${FL_I18N.L("SOCIAL_ACCOUNTS_HEY")} <b style="color:#4f545c">${escAttr(handle)}</b>${FL_I18N.L("SOCIAL_ACCOUNTS_ADD_AN_EMAIL_AND_PASSWORD")}</div>
+        <label>${FL_I18N.L("BANKING_AND_EMAIL_2")}</label><select id="d5e">${html}</select>
+        <label>${FL_I18N.L("BANKING_AND_PASSWORD_2")}</label><input type="password" id="d5p" maxlength="128" autocomplete="off">
+        <button class="d5go" id="d5go">${FL_I18N.L("SOCIAL_ACCOUNTS_CLAIM_ACCOUNT")}</button><div class="d5w" id="d5w"></div>
+        <div class="d5alt">${FL_I18N.L("SOCIAL_ACCOUNTS_ALREADY_HAVE_AN_ACCOUNT")} <a id="d5bk">${FL_I18N.L("SOCIAL_ACCOUNTS_LOGIN")}</a></div>`}</div></div>${DC15_FOOT}</div>`;
   sList.scrollTop = 0;
   dc2015Wire(key, email, done);
   const byId = (id) => document.getElementById(id);
   const heading = byId("d5w");
   if (!emails.length) {
-    heading.textContent = "You need an email address first.";
+    heading.textContent = L("SOCIAL_ACCOUNTS_YOU_NEED_AN_EMAIL_ADDRESS");
   }
   pwAutofill(byId("d5p"), [byId("d5p")], 128);
   if (mode === "in") {
@@ -1719,12 +1734,12 @@ function dc2015Auth(key, email, done, mode, handle) {
       );
       if (found && pwOf(found) === typedPw) {
         if (state.social[found].banned) {
-          heading.textContent = "This account has been disabled.";
+          heading.textContent = L("SOCIAL_ACCOUNTS_THIS_ACCOUNT_HAS_BEEN_DISABLED");
         } else {
           openSocialAccount(found);
         }
       } else {
-        heading.textContent = "Email or password is invalid.";
+        heading.textContent = L("SOCIAL_ACCOUNTS_EMAIL_OR_PASSWORD_IS_INVALID");
       }
     };
     return screen.classList.add("open");
@@ -1739,11 +1754,11 @@ function dc2015Auth(key, email, done, mode, handle) {
     const typed = byId("d5e").value;
     const pwVal = byId("d5p").value;
     if (!typed) {
-      heading.textContent = "You need an email address first.";
+      heading.textContent = L("SOCIAL_ACCOUNTS_YOU_NEED_AN_EMAIL_ADDRESS");
       return;
     }
     if (pwVal.length < 6) {
-      heading.textContent = "Password must be at least 6 characters.";
+      heading.textContent = L("SOCIAL_ACCOUNTS_PASSWORD_MUST_BE_AT_LEAST");
       return;
     }
     socialSignup(key, typed, handle);
@@ -1767,7 +1782,7 @@ function dc2015Auth(key, email, done, mode, handle) {
 const DC16_CSS =
   "<style>\n    @font-face{font-family:'Whitney16';font-weight:300;src:url(social/discord/whitney300.woff) format('woff')}\n    @font-face{font-family:'Whitney16';font-weight:500;src:url(social/discord/whitney500.woff) format('woff')}\n    @font-face{font-family:'Whitney16';font-weight:600;src:url(social/discord/whitney600.woff) format('woff')}\n    @keyframes d6float{from{transform:translate3d(0,-4px,0)}to{transform:translate3d(0,4px,0)}}\n    @keyframes d6fade{from{opacity:0}to{opacity:1}}\n    .dc16{background:#7289da;color:#fff;font-family:'Whitney16','Helvetica Neue',Helvetica,Arial,sans-serif;min-height:100%;overflow:hidden}\n    .dc16 .d6hd{display:flex;align-items:center;height:60px;padding:0 14px;background:#7289da;box-sizing:border-box}\n    .dc16 .d6logo{width:110px;height:30px;background:url(social/discord/2016-logo.svg) left center/contain no-repeat;cursor:pointer}\n    .dc16 .d6so{margin-left:auto;display:flex;align-items:center;gap:12px}\n    .dc16 .d6so i{display:block;width:16px;height:16px;background:center/contain no-repeat;opacity:.8}\n    .dc16 .d6so .d6tw{background-image:url(social/discord/2016-twitter.svg)}\n    .dc16 .d6so .d6fb{background-image:url(social/discord/2016-facebook.svg)}\n    .dc16 .d6so .d6ig{background-image:url(social/discord/2016-instagram.svg)}\n    .dc16 .d6li{color:#fff;opacity:.8;border:2px solid rgba(255,255,255,.8);border-radius:20px;padding:3px 14px 4px;font-size:14px;cursor:pointer}\n    .dc16 .d6li:active{opacity:1}\n    .dc16 .d6hero{text-align:center;padding:26px 16px 0}\n    .dc16 h1{font-weight:600;font-size:28px;line-height:120%;margin:0 0 14px}\n    .dc16 .d6blurb{font-size:15px;line-height:1.5;opacity:.9;margin:0 auto 24px;max-width:710px}\n    .dc16 .d6bt{display:flex;flex-direction:column;align-items:center;gap:14px;animation:d6fade .5s ease both}\n    .dc16 .d6dl{display:flex;align-items:center;justify-content:center;width:250px;height:45px;background:#fff;color:#7289da;border-radius:3px;font-weight:600;font-size:15px;\n      box-shadow:0 2px 6px 0 rgba(0,0,0,.2);cursor:pointer;transition:all .3s cubic-bezier(.25,.25,.315,1.35)}\n    .dc16 .d6dl:active,.dc16 .d6btn:active{box-shadow:none;transform:translateY(1px)}\n    .dc16 .d6fbx{position:relative;display:flex;width:250px;height:45px;border-radius:3px;background:#fff;box-shadow:0 2px 6px 0 rgba(0,0,0,.2);transition:width .3s cubic-bezier(.25,.25,.315,1.35)}\n    .dc16 .d6fld{display:none;flex-grow:1;min-width:0;border:0;border-radius:3px;padding:0 64px 0 16px;font:500 15px 'Whitney16','Helvetica Neue',Arial,sans-serif;color:#99aab5;outline:none;background:#fff}\n    .dc16 .d6fld::placeholder{color:#bdc8cf}\n    .dc16 .d6btn{position:absolute;top:0;right:0;bottom:0;width:250px;height:45px;border:0;padding:0;border-radius:3px;background:#fff;cursor:pointer;overflow:hidden;outline:none;\n      font:600 15px 'Whitney16','Helvetica Neue',Arial,sans-serif;color:#7289da;white-space:nowrap;transition:all .3s cubic-bezier(.25,.25,.315,1.35)}\n    .dc16 .d6btn span{position:absolute;inset:0;line-height:45px;border-radius:2px;background:#fff;color:#7289da}\n    .dc16 .d6btn::after{content:'';position:absolute;top:0;left:-56px;width:56px;height:45px;background:url(social/discord/2015-go.svg) center/22px auto no-repeat;transition:left .3s cubic-bezier(.25,.25,.315,1.35)}\n    .dc16 .d6fbx.d6open{width:100%;max-width:400px;box-shadow:none}\n    .dc16 .d6fbx.d6open .d6fld{display:block}\n    .dc16 .d6fbx.d6open .d6btn{width:56px;text-indent:56px}\n    .dc16 .d6fbx.d6open .d6btn span{background:rgba(67,181,129,.8);inset:4px;line-height:37px;text-indent:99px}\n    .dc16 .d6fbx.d6open .d6btn::after{left:0;z-index:1}\n    .dc16 .d6bt.d6open .d6dl{display:none}\n    .dc16 .d6nd{font-size:12px;opacity:.4;margin-top:-2px}\n    .dc16 .d6nd.d6err{opacity:1;color:#ffd0d0;font-weight:600}\n    .dc16 .d6img{position:relative;margin-top:14px;height:0;padding-bottom:49%;overflow:hidden}\n    .dc16 .d6st{position:absolute;left:0;bottom:0;width:1300px;height:638px;transform-origin:0 100%}\n    .dc16 .d6st img{position:absolute;bottom:10px}\n    .dc16 .d6st .d6fl{animation:d6float 1.6s ease-in-out infinite alternate}\n    .dc16 .d6st .d6dly{animation-delay:.4s}\n    .dc16 .d6st .d6bg{opacity:.3}\n    .dc16 .d6st .d6sh{position:absolute;bottom:0;left:50px;width:1300px;height:50px;border-radius:50px;background:rgba(0,0,0,.1)}\n    .dc16 .d6lm{text-align:center;padding:10px 0 14px;font-size:14px;text-transform:uppercase;letter-spacing:.3px}\n    .dc16 .d6lm img{margin-left:8px;position:relative;top:-1px;width:12px}\n    .dc16 .d6ft{background:#2e3136;padding:18px 16px 20px;text-align:center;font-size:13px;color:#8a8e94}\n    .dc16 .d6ft div{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin-top:10px}\n    .dc16 .d6ft a{color:#b9bbbe;cursor:pointer}\n    .dc16 .d6au{padding:24px 16px 40px;min-height:440px}\n    .dc16 .d6box{background:#fff;border-radius:5px;box-shadow:0 0 20px rgba(0,0,0,.25);padding:28px 22px 24px;color:#737f8d;max-width:420px;margin:0 auto}\n    .dc16 .d6box h2{font:600 18px 'Whitney16','Helvetica Neue',Arial,sans-serif;color:#7289da;text-transform:uppercase;text-align:center;margin:0 0 6px;line-height:1.3}\n    .dc16 .d6box .d6sub{text-align:center;font-size:14px;color:#99aab5;margin:0 0 14px;line-height:1.4}\n    .dc16 .d6box label{display:block;font:600 12px 'Whitney16','Helvetica Neue',Arial,sans-serif;text-transform:uppercase;color:#87909c;letter-spacing:.4px;margin:14px 0 6px}\n    .dc16 .d6box input,.dc16 .d6box select{display:block;width:100%;height:40px;box-sizing:border-box;border:1px solid rgba(0,0,0,.2);border-radius:3px;background:#fff;padding:0 10px;\n      font:500 15px 'Whitney16','Helvetica Neue',Arial,sans-serif;color:#4f545c;outline:none;transition:border-color .2s}\n    .dc16 .d6box input:focus,.dc16 .d6box select:focus{border-color:#7289da}\n    .dc16 .d6go{display:block;width:100%;height:44px;margin-top:22px;border:0;border-radius:3px;background:#7289da;color:#fff;font:600 16px 'Whitney16','Helvetica Neue',Arial,sans-serif;cursor:pointer}\n    .dc16 .d6go:active{background:#697ec4}\n    .dc16 .d6w{color:#f04747;font-size:13px;min-height:16px;margin-top:10px;text-align:center}\n    .dc16 .d6alt{font-size:14px;margin-top:10px;color:#b9bfc8}\n    .dc16 .d6alt a{color:#7289da;cursor:pointer}\n    .dc16 .d6tos{font-size:12px;color:#b9bfc8;margin-top:14px;line-height:1.4}\n    .dc16 .d6tos a{color:#7289da}\n  </style>";
 const DC16_FOOT =
-  '<div class="d6ft">&copy; 2016 Discord, Inc.<div><a>Features</a><a>Download</a><a>Partners</a><a>Blog</a><a>Help &amp; Support</a><a>Privacy</a><a>Terms</a></div></div>';
+  `<div class="d6ft">&copy; ${FL_I18N.L("SOCIAL_ACCOUNTS_2016_DISCORD_INC")}<div><a>${FL_I18N.L("SOCIAL_ACCOUNTS_FEATURES")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_DOWNLOAD")}</a><a>${FL_I18N.L("JOBS_AND_PARTNERS")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_BLOG")}</a><a>${FL_I18N.L("COWORKER_EVENTS_HELP")} &amp; ${FL_I18N.L("SOCIAL_ACCOUNTS_SUPPORT")}</a><a>${FL_I18N.L("NAME_FAMILY_PRIVACY")}</a><a>${FL_I18N.L("SOCIAL_ACCOUNTS_TERMS")}</a></div></div>`;
 const DC16_ART = [
   ["bg-triangle", -560, 300, 19],
   ["bg-triangle", 50, 550, 19],
@@ -1787,7 +1802,7 @@ const DC16_ART = [
   ["bg-x", 560, 220, 19],
   ["bg-x", -560, 510, 19],
   ["potion", -500, 10, 59],
-  ["bomb", -435, 335, 46, "d6fl d6dly"],
+  ["bomb", -435, 335, 46, L("SOCIAL_ACCOUNTS_D6FL_D6DLY")],
   ["coin", -388, 300, 40, "d6fl"],
   ["coin", 120, 530, 40, "d6fl"],
   ["cartridge", 296, 392, 46, "d6fl"],
@@ -1801,7 +1816,7 @@ const DC16_ART = [
   ["headphones", 340, 142, 70, "d6hp"],
 ];
 function dc2016Head() {
-  return '<div class="d6hd"><div class="d6logo" id="d6home"></div><div class="d6so"><i class="d6tw"></i><i class="d6fb"></i><i class="d6ig"></i><a class="d6li" id="d6li">Login</a></div></div>';
+  return `<div class="d6hd"><div class="d6logo" id="d6home"></div><div class="d6so"><i class="d6tw"></i><i class="d6fb"></i><i class="d6ig"></i><a class="d6li" id="d6li">${FL_I18N.L("SOCIAL_ACCOUNTS_LOGIN")}</a></div></div>`;
 }
 function dc2016Wire(key, email, done) {
   const byId = (id) => document.getElementById(id);
@@ -1815,15 +1830,23 @@ function dc2016Wire(key, email, done) {
   };
 }
 function dc2016Home(key, email, done) {
-  sTitle.textContent = "DISCORD";
+  sTitle.textContent = FL_I18N.L("SOCIAL_ACCOUNTS_DISCORD");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
   const avatars = DC16_ART.map(
     ([file, offset, pos, base, cls = "", zIndex]) =>
-      `<img src="social/discord/2016-${file}.svg" alt="" class="${file.startsWith("bg-") ? "d6bg d6fl" : cls}" style="left:${650 - base + offset}px;bottom:${pos}px${zIndex ? `;z-index:${zIndex}` : ""}${cls === "d6hp" ? ";transform:scale(.75)" : ""}">`,
+      `<img src="social/discord/2016-${file}.svg" alt="" class="${file.startsWith("bg-") ? L("SOCIAL_ACCOUNTS_D6BG_D6FL") : cls}" style="left:${650 - base + offset}px;bottom:${pos}px${zIndex ? `;z-index:${zIndex}` : ""}${cls === "d6hp" ? ";transform:scale(.75)" : ""}">`,
   ).join("");
-  sList.innerHTML = `${DC16_CSS}<div class="dc16">${dc2016Head()}<div class="d6hero">\n      <h1>It&rsquo;s time to ditch Skype and TeamSpeak.</h1>\n      <p class="d6blurb">All-in-one voice and text chat for gamers that&rsquo;s free, secure, and works on both your desktop and phone. Stop paying for TeamSpeak servers and hassling with Skype. Simplify your life.</p>\n      <div class="d6bt" id="d6bt"><div class="d6dl" id="d6dl">Download for Windows</div>\n        <form class="d6fbx" id="d6f" onsubmit="return false"><input class="d6fld" id="d6u" placeholder="Enter a username" maxlength="32" autocomplete="off" spellcheck="false">\n          <button class="d6btn" id="d6b" type="submit"><span>Open Discord in your browser</span></button></form>\n        <div class="d6nd" id="d6nd">No download required</div></div></div>\n      <div class="d6img"><div class="d6st" id="d6st"><div class="d6sh"></div>${avatars}</div></div>\n      <div class="d6lm">Learn more<img src="social/discord/2016-learnmore.svg" alt=""></div>${DC16_FOOT}</div>`;
+  sList.innerHTML = `${DC16_CSS}<div class="dc16">${dc2016Head()}<div class="d6hero">
+      <h1>It&rsquo;${FL_I18N.L("SOCIAL_ACCOUNTS_S_TIME_TO_DITCH_SKYPE")}</h1>
+      <p class="d6blurb">${FL_I18N.L("SOCIAL_ACCOUNTS_ALL_IN_ONE_VOICE_AND")}&rsquo;${FL_I18N.L("SOCIAL_ACCOUNTS_S_FREE_SECURE_AND_WORKS")}</p>
+      <div class="d6bt" id="d6bt"><div class="d6dl" id="d6dl">${FL_I18N.L("SOCIAL_ACCOUNTS_DOWNLOAD_FOR_WINDOWS")}</div>
+        <form class="d6fbx" id="d6f" onsubmit="return false"><input class="d6fld" id="d6u" placeholder="Enter a username" maxlength="32" autocomplete="off" spellcheck="false">
+          <button class="d6btn" id="d6b" type="submit"><span>${FL_I18N.L("SOCIAL_ACCOUNTS_OPEN_DISCORD_IN_YOUR_BROWSER")}</span></button></form>
+        <div class="d6nd" id="d6nd">${FL_I18N.L("SOCIAL_ACCOUNTS_NO_DOWNLOAD_REQUIRED")}</div></div></div>
+      <div class="d6img"><div class="d6st" id="d6st"><div class="d6sh"></div>${avatars}</div></div>
+      <div class="d6lm">${FL_I18N.L("WEB_AND_LEARN_MORE_2")}<img src="social/discord/2016-learnmore.svg" alt=""></div>${DC16_FOOT}</div>`;
   sList.scrollTop = 0;
   dc2016Wire(key, email, done);
   const byId = (id) => document.getElementById(id);
@@ -1844,7 +1867,7 @@ function dc2016Home(key, email, done) {
   };
   byId("d6dl").onclick = () => {
     play("choice");
-    showErr("You can use Discord right in your browser.");
+    showErr(L("SOCIAL_ACCOUNTS_YOU_CAN_USE_DISCORD_RIGHT"));
   };
   byId("d6b").onclick = () => {
     play("choice");
@@ -1858,9 +1881,9 @@ function dc2016Home(key, email, done) {
       .trim()
       .replace(/\s+/g, " ");
     if (user.length < 2) {
-      return showErr("Must be between 2 and 32 characters.");
+      return showErr(L("SOCIAL_ACCOUNTS_MUST_BE_BETWEEN_2_AND_2"));
     } else if (isBadName(user)) {
-      return showErr("That username isn't allowed.");
+      return showErr(L("SOCIAL_ACCOUNTS_THAT_USERNAME_ISN_T_ALLOWED_2"));
     } else {
       dc2016Auth(key, email, done, "up", user);
       return;
@@ -1870,20 +1893,30 @@ function dc2016Home(key, email, done) {
 }
 function dc2016Auth(key, email, done, mode, handle = "") {
   const emails = (state.emails || []).filter((mail) => !mail.hacked);
-  sTitle.textContent = "DISCORD";
+  sTitle.textContent = FL_I18N.L("SOCIAL_ACCOUNTS_DISCORD");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => dc2016Home(key, email, done);
   const html = emails
     .map((mail) => `<option${mail.addr === email ? " selected" : ""}>${escAttr(mail.addr)}</option>`)
     .join("");
-  sList.innerHTML = `${DC16_CSS}<div class="dc16">${dc2016Head()}<div class="d6au"><div class="d6box">${mode === "in" ? `<h2>Welcome back!</h2><div class="d6sub">We're so excited to see you again!</div>\n        <label>Email</label><select id="d6e">${html}</select>\n        <label>Password</label><input type="password" id="d6p" maxlength="128" autocomplete="off">\n        <button class="d6go" id="d6in">Login</button><div class="d6w" id="d6w"></div>\n        <div class="d6alt">Need an account? <a id="d6up">Register</a></div>` : `<h2>Create an account</h2>\n        <label>Email</label><select id="d6e">${html}</select>\n        <label>Username</label><input id="d6n" maxlength="32" autocomplete="off" spellcheck="false" value="${escAttr(handle)}">\n        <label>Password</label><input type="password" id="d6p" maxlength="128" autocomplete="off">\n        <button class="d6go" id="d6go">Continue</button><div class="d6w" id="d6w"></div>\n        <div class="d6alt"><a id="d6bk">Already have an account?</a></div>\n        <div class="d6tos">By registering, you agree to Discord's <a>Terms of Service</a> and <a>Privacy Policy</a>.</div>`}</div></div>${DC16_FOOT}</div>`;
+  sList.innerHTML = `${DC16_CSS}<div class="dc16">${dc2016Head()}<div class="d6au"><div class="d6box">${mode === "in" ? `<h2>${FL_I18N.L("ACCOUNT_MARKET_WELCOME_BACK")}</h2><div class="d6sub">${FL_I18N.L("SOCIAL_ACCOUNTS_WE_RE_SO_EXCITED_TO")}</div>
+        <label>${FL_I18N.L("BANKING_AND_EMAIL_2")}</label><select id="d6e">${html}</select>
+        <label>${FL_I18N.L("BANKING_AND_PASSWORD_2")}</label><input type="password" id="d6p" maxlength="128" autocomplete="off">
+        <button class="d6go" id="d6in">${FL_I18N.L("SOCIAL_ACCOUNTS_LOGIN")}</button><div class="d6w" id="d6w"></div>
+        <div class="d6alt">${FL_I18N.L("SOCIAL_ACCOUNTS_NEED_AN_ACCOUNT")} <a id="d6up">${FL_I18N.L("SOCIAL_ACCOUNTS_REGISTER")}</a></div>` : `<h2>${FL_I18N.L("SOCIAL_ACCOUNTS_CREATE_AN_ACCOUNT")}</h2>
+        <label>${FL_I18N.L("BANKING_AND_EMAIL_2")}</label><select id="d6e">${html}</select>
+        <label>${FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME")}</label><input id="d6n" maxlength="32" autocomplete="off" spellcheck="false" value="${escAttr(handle)}">
+        <label>${FL_I18N.L("BANKING_AND_PASSWORD_2")}</label><input type="password" id="d6p" maxlength="128" autocomplete="off">
+        <button class="d6go" id="d6go">${FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE")}</button><div class="d6w" id="d6w"></div>
+        <div class="d6alt"><a id="d6bk">${FL_I18N.L("SOCIAL_ACCOUNTS_ALREADY_HAVE_AN_ACCOUNT")}</a></div>
+        <div class="d6tos">${FL_I18N.L("SOCIAL_ACCOUNTS_BY_REGISTERING_YOU_AGREE_TO")} <a>${FL_I18N.L("AUTH_TERMS_OF_SERVICE")}</a> and <a>${FL_I18N.L("WEB_AND_PRIVACY_POLICY")}</a>.</div>`}</div></div>${DC16_FOOT}</div>`;
   sList.scrollTop = 0;
   dc2016Wire(key, email, done);
   const byId = (id) => document.getElementById(id);
   const heading = byId("d6w");
   if (!emails.length) {
-    heading.textContent = "You need an email address first.";
+    heading.textContent = L("SOCIAL_ACCOUNTS_YOU_NEED_AN_EMAIL_ADDRESS");
   }
   pwAutofill(byId("d6p"), [byId("d6p")], 128);
   if (mode === "in") {
@@ -1901,12 +1934,12 @@ function dc2016Auth(key, email, done, mode, handle = "") {
       );
       if (found && pwOf(found) === typedPw) {
         if (state.social[found].banned) {
-          heading.textContent = "This account has been disabled.";
+          heading.textContent = L("SOCIAL_ACCOUNTS_THIS_ACCOUNT_HAS_BEEN_DISABLED");
         } else {
           openSocialAccount(found);
         }
       } else {
-        heading.textContent = "Email or password is invalid.";
+        heading.textContent = L("SOCIAL_ACCOUNTS_EMAIL_OR_PASSWORD_IS_INVALID");
       }
     };
     return screen.classList.add("open");
@@ -1924,19 +1957,19 @@ function dc2016Auth(key, email, done, mode, handle = "") {
       .replace(/\s+/g, " ");
     const pwVal = byId("d6p").value;
     if (!typed) {
-      heading.textContent = "You need an email address first.";
+      heading.textContent = L("SOCIAL_ACCOUNTS_YOU_NEED_AN_EMAIL_ADDRESS");
       return;
     }
     if (handleVal.length < 2) {
-      heading.textContent = "Username must be between 2 and 32 characters.";
+      heading.textContent = L("SOCIAL_ACCOUNTS_USERNAME_MUST_BE_BETWEEN_2");
       return;
     }
     if (isBadName(handleVal)) {
-      heading.textContent = "That username isn't allowed.";
+      heading.textContent = L("SOCIAL_ACCOUNTS_THAT_USERNAME_ISN_T_ALLOWED_2");
       return;
     }
     if (pwVal.length < 6) {
-      heading.textContent = "Password must be at least 6 characters.";
+      heading.textContent = L("SOCIAL_ACCOUNTS_PASSWORD_MUST_BE_AT_LEAST");
       return;
     }
     socialSignup(key, typed, handleVal);
@@ -1961,14 +1994,25 @@ const DC19_CSS =
   "<style>\n    @font-face{font-family:'Whitney19';font-weight:300;src:url(social/discord/whitney300.woff) format('woff')}\n    @font-face{font-family:'Whitney19';font-weight:500;src:url(social/discord/whitney500.woff) format('woff')}\n    @font-face{font-family:'Whitney19';font-weight:600;src:url(social/discord/whitney600.woff) format('woff')}\n    @keyframes d9in{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}\n    .dc19{position:relative;min-height:100%;background:#2f3136 url(social/discord/2019-bg.jpg) center bottom/cover no-repeat;font-family:'Whitney19','Helvetica Neue',Helvetica,Arial,sans-serif;\n      display:flex;flex-direction:column;align-items:center;padding:28px 14px 40px;box-sizing:border-box;overflow:hidden}\n    .dc19 .d9logo{width:124px;height:36px;background:url(social/discord/2019-logo.svg) center/contain no-repeat;opacity:.9;margin-bottom:26px;flex:none}\n    .dc19 .d9box{width:100%;max-width:480px;box-sizing:border-box;background:#36393f;border-radius:5px;box-shadow:0 2px 10px 0 rgba(0,0,0,.2);padding:32px 24px 28px;color:#72767d;\n      animation:d9in .3s cubic-bezier(.25,.25,.315,1.35) both}\n    .dc19 h2{font:300 26px/32px 'Whitney19','Helvetica Neue',Arial,sans-serif;color:#fff;text-align:center;margin:0 0 8px}\n    .dc19 .d9sub{font-size:17px;line-height:22px;text-align:center;color:#72767d;margin:0}\n    .dc19 .d9f{margin-top:20px}\n    .dc19 label{display:block;font:600 12px/16px 'Whitney19','Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#b9bbbe;margin:20px 0 8px}\n    .dc19 .d9f>label:first-child{margin-top:0}\n    .dc19 label.d9bad{color:#f04747}\n    .dc19 label i{font-style:italic;font-weight:500;text-transform:none;letter-spacing:0}\n    .dc19 input,.dc19 select{display:block;width:100%;height:40px;box-sizing:border-box;padding:10px;border:1px solid rgba(0,0,0,.3);border-radius:3px;background:rgba(0,0,0,.1);\n      font:16px 'Whitney19','Helvetica Neue',Arial,sans-serif;color:#f6f6f7;outline:none;transition:border-color .2s ease-in-out}\n    .dc19 select option{background:#36393f;color:#f6f6f7}\n    .dc19 input:hover,.dc19 select:hover{border-color:#040405}\n    .dc19 input:focus,.dc19 select:focus{border-color:#7289da}\n    .dc19 a{color:#7289da;cursor:pointer;font-weight:500}\n    .dc19 a:active{text-decoration:underline}\n    .dc19 .d9fg{display:inline-block;font-size:14px;margin:6px 0 20px}\n    .dc19 .d9go{display:block;width:100%;height:44px;border:0;border-radius:3px;background:#7289da;color:#fff;font:500 16px 'Whitney19','Helvetica Neue',Arial,sans-serif;cursor:pointer;\n      margin-bottom:8px;transition:background-color .17s ease}\n    .dc19 .d9go:active{background:#677bc4}\n    .dc19 .d9up .d9go{margin-top:20px}\n    .dc19 .d9alt{font-size:14px;margin-top:4px;color:#72767d}\n    .dc19 .d9alt a{margin-left:4px}\n    .dc19 .d9up .d9alt a{margin-left:0}\n    .dc19 .d9tos{font-size:12px;line-height:16px;color:#72767d;margin-top:20px}\n  </style>";
 function dc2019Auth(key, email, done, mode, handle = "") {
   const emails = (state.emails || []).filter((mail) => !mail.hacked);
-  sTitle.textContent = "DISCORD";
+  sTitle.textContent = FL_I18N.L("SOCIAL_ACCOUNTS_DISCORD");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
   const html = emails
     .map((mail) => `<option${mail.addr === email ? " selected" : ""}>${escAttr(mail.addr)}</option>`)
     .join("");
-  sList.innerHTML = `${DC19_CSS}<div class="dc19"><div class="d9logo"></div><form class="d9box${mode === "in" ? "" : " d9up"}" onsubmit="return false">${mode === "in" ? `<h2>Welcome back!</h2><div class="d9sub">We're so excited to see you again!</div><div class="d9f">\n        <label id="d9el">Email</label><select id="d9e">${html}</select>\n        <label id="d9pl">Password</label><input type="password" id="d9p" maxlength="128" autocomplete="off" spellcheck="false">\n        <a class="d9fg" id="d9fg">Forgot your password?</a>\n        <button class="d9go" id="d9in" type="submit">Login</button>\n        <div class="d9alt">Need an account?<a id="d9up">Register</a></div></div>` : `<h2>Create an account</h2><div class="d9f">\n        <label id="d9el">Email</label><select id="d9e">${html}</select>\n        <label id="d9nl">Username</label><input id="d9n" maxlength="32" autocomplete="off" spellcheck="false" value="${escAttr(handle)}">\n        <label id="d9pl">Password</label><input type="password" id="d9p" maxlength="128" autocomplete="off" spellcheck="false">\n        <button class="d9go" id="d9go" type="submit">Continue</button>\n        <div class="d9alt"><a id="d9bk">Already have an account?</a></div>\n        <div class="d9tos">By registering, you agree to Discord's <a>Terms of Service</a> and <a>Privacy Policy</a>.</div></div>`}</form></div>`;
+  sList.innerHTML = `${DC19_CSS}<div class="dc19"><div class="d9logo"></div><form class="d9box${mode === "in" ? "" : " d9up"}" onsubmit="return false">${mode === "in" ? `<h2>${FL_I18N.L("ACCOUNT_MARKET_WELCOME_BACK")}</h2><div class="d9sub">${FL_I18N.L("SOCIAL_ACCOUNTS_WE_RE_SO_EXCITED_TO")}</div><div class="d9f">
+        <label id="d9el">${FL_I18N.L("BANKING_AND_EMAIL_2")}</label><select id="d9e">${html}</select>
+        <label id="d9pl">${FL_I18N.L("BANKING_AND_PASSWORD_2")}</label><input type="password" id="d9p" maxlength="128" autocomplete="off" spellcheck="false">
+        <a class="d9fg" id="d9fg">${FL_I18N.L("SOCIAL_ACCOUNTS_FORGOT_YOUR_PASSWORD")}</a>
+        <button class="d9go" id="d9in" type="submit">${FL_I18N.L("SOCIAL_ACCOUNTS_LOGIN")}</button>
+        <div class="d9alt">${FL_I18N.L("SOCIAL_ACCOUNTS_NEED_AN_ACCOUNT")}<a id="d9up">${FL_I18N.L("SOCIAL_ACCOUNTS_REGISTER")}</a></div></div>` : `<h2>${FL_I18N.L("SOCIAL_ACCOUNTS_CREATE_AN_ACCOUNT")}</h2><div class="d9f">
+        <label id="d9el">${FL_I18N.L("BANKING_AND_EMAIL_2")}</label><select id="d9e">${html}</select>
+        <label id="d9nl">${FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME")}</label><input id="d9n" maxlength="32" autocomplete="off" spellcheck="false" value="${escAttr(handle)}">
+        <label id="d9pl">${FL_I18N.L("BANKING_AND_PASSWORD_2")}</label><input type="password" id="d9p" maxlength="128" autocomplete="off" spellcheck="false">
+        <button class="d9go" id="d9go" type="submit">${FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE")}</button>
+        <div class="d9alt"><a id="d9bk">${FL_I18N.L("SOCIAL_ACCOUNTS_ALREADY_HAVE_AN_ACCOUNT")}</a></div>
+        <div class="d9tos">${FL_I18N.L("SOCIAL_ACCOUNTS_BY_REGISTERING_YOU_AGREE_TO")} <a>${FL_I18N.L("AUTH_TERMS_OF_SERVICE")}</a> and <a>${FL_I18N.L("WEB_AND_PRIVACY_POLICY")}</a>.</div></div>`}</form></div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   const setField = (id, label, hint) => {
@@ -1978,9 +2022,9 @@ function dc2019Auth(key, email, done, mode, handle = "") {
   };
   const fields = () =>
     [
-      ["d9el", "Email"],
-      ["d9nl", "Username"],
-      ["d9pl", "Password"],
+      ["d9el", FL_I18N.L("BANKING_AND_EMAIL_2")],
+      ["d9nl", FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME")],
+      ["d9pl", FL_I18N.L("BANKING_AND_PASSWORD_2")],
     ].forEach(([id, text]) => {
       const el = byId(id);
       if (el) {
@@ -1989,7 +2033,7 @@ function dc2019Auth(key, email, done, mode, handle = "") {
       }
     });
   if (!emails.length) {
-    setField("d9el", "Email", "You need an email address first.");
+    setField("d9el", FL_I18N.L("BANKING_AND_EMAIL_2"), L("SOCIAL_ACCOUNTS_YOU_NEED_AN_EMAIL_ADDRESS"));
   }
   pwAutofill(byId("d9p"), [byId("d9p")], 128);
   if (mode === "in") {
@@ -2000,7 +2044,7 @@ function dc2019Auth(key, email, done, mode, handle = "") {
     byId("d9fg").onclick = () => {
       play("choice");
       fields();
-      setField("d9el", "Email", "Check your inbox for a password reset link.");
+      setField("d9el", FL_I18N.L("BANKING_AND_EMAIL_2"), L("SOCIAL_ACCOUNTS_CHECK_YOUR_INBOX_FOR_A"));
     };
     byId("d9in").onclick = () => {
       play("choice");
@@ -2008,24 +2052,24 @@ function dc2019Auth(key, email, done, mode, handle = "") {
       const typedEmail = byId("d9e").value;
       const typedPw = byId("d9p").value;
       if (!typedEmail) {
-        return setField("d9el", "Email", "This field is required");
+        return setField("d9el", FL_I18N.L("BANKING_AND_EMAIL_2"), L("SOCIAL_ACCOUNTS_THIS_FIELD_IS_REQUIRED"));
       }
       if (!typedPw) {
-        return setField("d9pl", "Password", "This field is required");
+        return setField("d9pl", FL_I18N.L("BANKING_AND_PASSWORD_2"), L("SOCIAL_ACCOUNTS_THIS_FIELD_IS_REQUIRED"));
       }
       const found = Object.keys(state.social).find(
         (k) => socBase(k) === "discord" && !state.social[k].stranger && state.social[k].email === typedEmail,
       );
       if (found && pwOf(found) === typedPw) {
         if (state.social[found].banned) {
-          return setField("d9el", "Email", "This account has been disabled.");
+          return setField("d9el", FL_I18N.L("BANKING_AND_EMAIL_2"), L("SOCIAL_ACCOUNTS_THIS_ACCOUNT_HAS_BEEN_DISABLED"));
         } else {
           openSocialAccount(found);
           return;
         }
       } else {
-        setField("d9el", "Email", "Login or password is invalid.");
-        return setField("d9pl", "Password", "Login or password is invalid.");
+        setField("d9el", FL_I18N.L("BANKING_AND_EMAIL_2"), L("SOCIAL_ACCOUNTS_LOGIN_OR_PASSWORD_IS_INVALID"));
+        return setField("d9pl", FL_I18N.L("BANKING_AND_PASSWORD_2"), L("SOCIAL_ACCOUNTS_LOGIN_OR_PASSWORD_IS_INVALID"));
       }
     };
     return screen.classList.add("open");
@@ -2043,16 +2087,16 @@ function dc2019Auth(key, email, done, mode, handle = "") {
       .replace(/\s+/g, " ");
     const pwVal = byId("d9p").value;
     if (!typed) {
-      return setField("d9el", "Email", "You need an email address first.");
+      return setField("d9el", FL_I18N.L("BANKING_AND_EMAIL_2"), L("SOCIAL_ACCOUNTS_YOU_NEED_AN_EMAIL_ADDRESS"));
     }
     if (handleVal.length < 2) {
-      return setField("d9nl", "Username", "Must be between 2 and 32 in length");
+      return setField("d9nl", FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME"), L("SOCIAL_ACCOUNTS_MUST_BE_BETWEEN_2_AND_3"));
     }
     if (isBadName(handleVal)) {
-      return setField("d9nl", "Username", "That username isn't allowed");
+      return setField("d9nl", FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME"), L("SOCIAL_ACCOUNTS_THAT_USERNAME_ISN_T_ALLOWED_3"));
     }
     if (pwVal.length < 6) {
-      return setField("d9pl", "Password", "Must be at least 6 characters long");
+      return setField("d9pl", FL_I18N.L("BANKING_AND_PASSWORD_2"), L("SOCIAL_ACCOUNTS_MUST_BE_AT_LEAST_6"));
     }
     socialSignup(key, typed, handleVal);
     const rec = state.social[key];
@@ -2079,29 +2123,37 @@ const DC21_DL =
 const DC21_SECS = [
   [
     "servers",
-    "Create an invite-only place where you belong",
-    "Discord servers are organized into topic-based channels where you can collaborate, share, and just talk about your day without clogging up a group chat.",
+    L("SOCIAL_ACCOUNTS_CREATE_AN_INVITE_ONLY_PLACE"),
+    L("SOCIAL_ACCOUNTS_DISCORD_SERVERS_ARE_ORGANIZED_INTO"),
   ],
   [
     "voice",
-    "Where hanging out is easy",
-    "Grab a seat in a voice channel when you&rsquo;re free. Friends in your server can see you&rsquo;re around and instantly pop in to talk without having to call.",
+    L("SOCIAL_ACCOUNTS_WHERE_HANGING_OUT_IS_EASY"),
+    `${FL_I18N.L("SOCIAL_ACCOUNTS_GRAB_A_SEAT_IN_A")}&rsquo;${FL_I18N.L("SOCIAL_ACCOUNTS_RE_FREE_FRIENDS_IN_YOUR")}&rsquo;${FL_I18N.L("SOCIAL_ACCOUNTS_RE_AROUND_AND_INSTANTLY_POP")}`,
   ],
   [
     "roles",
-    "From few to a fandom",
-    "Get any community running with moderation tools and custom member access. Give members special powers, set up private channels, and more.",
+    L("SOCIAL_ACCOUNTS_FROM_FEW_TO_A_FANDOM"),
+    L("SOCIAL_ACCOUNTS_GET_ANY_COMMUNITY_RUNNING_WITH"),
   ],
 ];
 function dc2021Home(key, email, done) {
-  sTitle.textContent = "DISCORD";
+  sTitle.textContent = FL_I18N.L("SOCIAL_ACCOUNTS_DISCORD");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
   const year = socYear();
   const section = (title, links) =>
     `<div><b>${title}</b>${links.map((link) => `<a>${link}</a>`).join("")}</div>`;
-  sList.innerHTML = `${DC21_CSS}<div class="dc21"><div class="q1hero"><div class="q1nav"><div class="q1logo" id="q1home"></div><div class="q1li" id="q1li">Login</div><div class="q1bars"><i></i><i></i><i></i></div></div>\n      <h1>Imagine a place...</h1>\n      <p>...where you can belong to a school club, a gaming group, or a worldwide art community. Where just you and a handful of friends can spend time together. A place that makes it easy to talk every day and hang out more often.</p>\n      <div class="q1bt"><div class="q1b q1dl" id="q1dl">${DC21_DL}Download for Windows</div><div class="q1b q1br" id="q1br">Open Discord in your browser</div></div>\n      <div class="q1note" id="q1nt"></div>\n      <img class="q1art" src="social/discord/2021-hero-mobile.svg" alt=""></div>${DC21_SECS.map(([file2, pos2, z]) => `<div class="q1sec"><img src="social/discord/2021-${file2}.svg" alt=""><h2>${pos2}</h2><p>${z}</p></div>`).join("")}<div class="q1sec q1tech"><h2>Reliable tech for staying close</h2><p>Low-latency voice and video feels like you&rsquo;re in the same room. Wave hello over video, watch friends stream their games, or gather up and have a drawing session with screen share.</p>\n        <img src="social/discord/2021-video.svg" alt="" style="margin:32px 0 0"></div>\n      <div class="q1ready"><img src="social/discord/2021-sparkles.svg" alt=""><h3>Ready to start your journey?</h3><div class="q1b q1go" id="q1go">${DC21_DL}Open Discord in your browser</div></div>\n      <div class="q1ft"><h4>Imagine a place</h4><div class="q1lang">English, USA</div><div class="q1cols">${section("Product", ["Download", "Nitro", "Status"])}${section("Company", ["About", "Jobs", "Branding", "Newsroom"])}${section("Resources", ["College", "Support", "Safety", "Blog", "Feedback", "Developers", "StreamKit"])}${section("Policies", ["Terms", "Privacy", "Cookie Settings", "Guidelines", "Acknowledgements", "Licenses", "Moderation"])}</div><div class="q1bot"><div class="q1logo" id="q1home2"></div><div class="q1sm" id="q1sm">${year >= 2023 ? "Open Discord" : "Download"}</div></div></div></div>`;
+  sList.innerHTML = `${DC21_CSS}<div class="dc21"><div class="q1hero"><div class="q1nav"><div class="q1logo" id="q1home"></div><div class="q1li" id="q1li">${FL_I18N.L("SOCIAL_ACCOUNTS_LOGIN")}</div><div class="q1bars"><i></i><i></i><i></i></div></div>
+      <h1>${FL_I18N.L("SOCIAL_ACCOUNTS_IMAGINE_A_PLACE")}</h1>
+      <p>${FL_I18N.L("SOCIAL_ACCOUNTS_WHERE_YOU_CAN_BELONG_TO")}</p>
+      <div class="q1bt"><div class="q1b q1dl" id="q1dl">${FL_I18N.L("SOCIAL_ACCOUNTS_DOWNLOAD_FOR_WINDOWS_2", { DC21_DL: DC21_DL })}</div><div class="q1b q1br" id="q1br">${FL_I18N.L("SOCIAL_ACCOUNTS_OPEN_DISCORD_IN_YOUR_BROWSER")}</div></div>
+      <div class="q1note" id="q1nt"></div>
+      <img class="q1art" src="social/discord/2021-hero-mobile.svg" alt=""></div>${DC21_SECS.map(([file2, pos2, z]) => `<div class="q1sec"><img src="social/discord/2021-${file2}.svg" alt=""><h2>${pos2}</h2><p>${z}</p></div>`).join("")}<div class="q1sec q1tech"><h2>${FL_I18N.L("SOCIAL_ACCOUNTS_RELIABLE_TECH_FOR_STAYING_CLOSE")}</h2><p>${FL_I18N.L("SOCIAL_ACCOUNTS_LOW_LATENCY_VOICE_AND_VIDEO")}&rsquo;${FL_I18N.L("SOCIAL_ACCOUNTS_RE_IN_THE_SAME_ROOM")}</p>
+        <img src="social/discord/2021-video.svg" alt="" style="margin:32px 0 0"></div>
+      <div class="q1ready"><img src="social/discord/2021-sparkles.svg" alt=""><h3>${FL_I18N.L("SOCIAL_ACCOUNTS_READY_TO_START_YOUR_JOURNEY")}</h3><div class="q1b q1go" id="q1go">${FL_I18N.L("SOCIAL_ACCOUNTS_OPEN_DISCORD_IN_YOUR_BROWSER_2", { DC21_DL: DC21_DL })}</div></div>
+      <div class="q1ft"><h4>${FL_I18N.L("SOCIAL_ACCOUNTS_IMAGINE_A_PLACE_2")}</h4><div class="q1lang">${FL_I18N.L("SOCIAL_ACCOUNTS_ENGLISH_USA")}</div><div class="q1cols">${section(FL_I18N.L("SOCIAL_ACCOUNTS_PRODUCT"), [FL_I18N.L("SOCIAL_ACCOUNTS_DOWNLOAD"), FL_I18N.L("SOCIAL_ACCOUNTS_NITRO"), FL_I18N.L("MONEY_AND_STATUS_2")])}${section(FL_I18N.L("SOCIAL_ACCOUNTS_COMPANY"), [FL_I18N.L("SOCIAL_ACCOUNTS_ABOUT"), FL_I18N.L("AVATAR_AND_JOBS"), FL_I18N.L("SOCIAL_ACCOUNTS_BRANDING"), FL_I18N.L("SOCIAL_ACCOUNTS_NEWSROOM")])}${section(FL_I18N.L("SOCIAL_ACCOUNTS_RESOURCES"), [FL_I18N.L("SPEND_EVENTS_COLLEGE"), FL_I18N.L("SOCIAL_ACCOUNTS_SUPPORT"), FL_I18N.L("SOCIAL_ACCOUNTS_SAFETY"), FL_I18N.L("SOCIAL_ACCOUNTS_BLOG"), FL_I18N.L("SOCIAL_ACCOUNTS_FEEDBACK"), FL_I18N.L("SOCIAL_ACCOUNTS_DEVELOPERS"), "StreamKit"])}${section(FL_I18N.L("SOCIAL_ACCOUNTS_POLICIES"), [FL_I18N.L("SOCIAL_ACCOUNTS_TERMS"), FL_I18N.L("NAME_FAMILY_PRIVACY"), L("SOCIAL_ACCOUNTS_COOKIE_SETTINGS"), FL_I18N.L("SOCIAL_ACCOUNTS_GUIDELINES"), FL_I18N.L("SOCIAL_ACCOUNTS_ACKNOWLEDGEMENTS"), FL_I18N.L("SOCIAL_ACCOUNTS_LICENSES"), FL_I18N.L("SOCIAL_ACCOUNTS_MODERATION")])}</div><div class="q1bot"><div class="q1logo" id="q1home2"></div><div class="q1sm" id="q1sm">${year >= 2023 ? L("SOCIAL_ACCOUNTS_OPEN_DISCORD") : FL_I18N.L("SOCIAL_ACCOUNTS_DOWNLOAD")}</div></div></div></div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
   byId("q1home").onclick = byId("q1home2").onclick = () => {
@@ -2114,7 +2166,7 @@ function dc2021Home(key, email, done) {
   };
   byId("q1dl").onclick = () => {
     play("choice");
-    byId("q1nt").textContent = "You can use Discord right in your browser.";
+    byId("q1nt").textContent = L("SOCIAL_ACCOUNTS_YOU_CAN_USE_DISCORD_RIGHT");
   };
   byId("q1br").onclick =
     byId("q1go").onclick =
@@ -2128,7 +2180,7 @@ function dc2021Home(key, email, done) {
 function dc2021Auth(key, email, done, mode, handle = "") {
   const emails = (state.emails || []).filter((mail) => !mail.hacked);
   const year2 = socYear();
-  sTitle.textContent = "DISCORD";
+  sTitle.textContent = FL_I18N.L("SOCIAL_ACCOUNTS_DISCORD");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => dc2021Home(key, email, done);
@@ -2139,27 +2191,36 @@ function dc2021Auth(key, email, done, mode, handle = "") {
     `<select id="${id}" required><option value="" disabled selected hidden>${options}</option>${items.map(([val, shown]) => `<option value="${val}">${shown}</option>`).join("")}</select>`;
   sList.innerHTML = `${DC21_CSS}<div class="dc21a"><form class="q2box${mode === "in" ? "" : " q2up"}" onsubmit="return false">${
     mode === "in"
-      ? `<h2>Welcome back!</h2><div class="q2sub">We're so excited to see you again!</div><div class="q2f">\n        <label id="q2el">Email or Phone Number</label><select id="q2e">${html}</select>\n        <label id="q2pl">Password</label><input type="password" id="q2p" maxlength="128" autocomplete="off" spellcheck="false">\n        <a class="q2fg" id="q2fg">Forgot your password?</a>\n        <button class="q2go" id="q2in" type="submit">Login</button>\n        <div class="q2alt">Need an account?<a id="q2up">Register</a></div></div>`
-      : `<h2>Create an account</h2><div class="q2f">\n        <label id="q2el">Email</label><select id="q2e">${html}</select>\n        <label id="q2nl">Username</label><input id="q2n" maxlength="32" autocomplete="off" spellcheck="false" value="${escAttr(handle)}">\n        <label id="q2pl">Password</label><input type="password" id="q2p" maxlength="128" autocomplete="off" spellcheck="false">\n        <label id="q2dl">Date of Birth</label><div class="q2dob">${select(
+      ? `<h2>${FL_I18N.L("ACCOUNT_MARKET_WELCOME_BACK")}</h2><div class="q2sub">${FL_I18N.L("SOCIAL_ACCOUNTS_WE_RE_SO_EXCITED_TO")}</div><div class="q2f">
+        <label id="q2el">${FL_I18N.L("SOCIAL_ACCOUNTS_EMAIL_OR_PHONE_NUMBER")}</label><select id="q2e">${html}</select>
+        <label id="q2pl">${FL_I18N.L("BANKING_AND_PASSWORD_2")}</label><input type="password" id="q2p" maxlength="128" autocomplete="off" spellcheck="false">
+        <a class="q2fg" id="q2fg">${FL_I18N.L("SOCIAL_ACCOUNTS_FORGOT_YOUR_PASSWORD")}</a>
+        <button class="q2go" id="q2in" type="submit">${FL_I18N.L("SOCIAL_ACCOUNTS_LOGIN")}</button>
+        <div class="q2alt">${FL_I18N.L("SOCIAL_ACCOUNTS_NEED_AN_ACCOUNT")}<a id="q2up">${FL_I18N.L("SOCIAL_ACCOUNTS_REGISTER")}</a></div></div>`
+      : `<h2>${FL_I18N.L("SOCIAL_ACCOUNTS_CREATE_AN_ACCOUNT")}</h2><div class="q2f">
+        <label id="q2el">${FL_I18N.L("BANKING_AND_EMAIL_2")}</label><select id="q2e">${html}</select>
+        <label id="q2nl">${FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME")}</label><input id="q2n" maxlength="32" autocomplete="off" spellcheck="false" value="${escAttr(handle)}">
+        <label id="q2pl">${FL_I18N.L("BANKING_AND_PASSWORD_2")}</label><input type="password" id="q2p" maxlength="128" autocomplete="off" spellcheck="false">
+        <label id="q2dl">${FL_I18N.L("SOCIAL_ACCOUNTS_DATE_OF_BIRTH")}</label><div class="q2dob">${select(
           "q2m",
-          "Select",
+          FL_I18N.L("SOCIAL_ACCOUNTS_SELECT"),
           [
-            "January",
-            "February",
-            "March",
-            "April",
-            "May",
-            "June",
-            "July",
-            "August",
-            "September",
-            "October",
-            "November",
-            "December",
+            FL_I18N.L("SOCIAL_ACCOUNTS_JANUARY"),
+            FL_I18N.L("SOCIAL_ACCOUNTS_FEBRUARY"),
+            FL_I18N.L("SOCIAL_ACCOUNTS_MARCH"),
+            FL_I18N.L("SOCIAL_ACCOUNTS_APRIL"),
+            FL_I18N.L("SOCIAL_ACCOUNTS_MAY"),
+            FL_I18N.L("SOCIAL_ACCOUNTS_JUNE"),
+            FL_I18N.L("SOCIAL_ACCOUNTS_JULY"),
+            FL_I18N.L("SOCIAL_ACCOUNTS_AUGUST"),
+            FL_I18N.L("SOCIAL_ACCOUNTS_SEPTEMBER"),
+            FL_I18N.L("SOCIAL_ACCOUNTS_OCTOBER"),
+            FL_I18N.L("SOCIAL_ACCOUNTS_NOVEMBER"),
+            FL_I18N.L("SOCIAL_ACCOUNTS_DECEMBER"),
           ].map((item, index) => [index + 1, item]),
         )}${select(
           "q2d",
-          "Select",
+          FL_I18N.L("SOCIAL_ACCOUNTS_SELECT"),
           Array.from(
             {
               length: 31,
@@ -2168,14 +2229,17 @@ function dc2021Auth(key, email, done, mode, handle = "") {
           ),
         )}${select(
           "q2y",
-          "Select",
+          FL_I18N.L("SOCIAL_ACCOUNTS_SELECT"),
           Array.from(
             {
               length: 120,
             },
             (item3, index3) => [year2 - 3 - index3, year2 - 3 - index3],
           ),
-        )}</div>\n        <label class="q2chk"><input type="checkbox" id="q2c"><span>I have read and agree to Discord's <a>Terms of Service</a> and <a>Privacy Policy</a>.</span></label>\n        <button class="q2go" id="q2go" type="submit" disabled>Continue</button>\n        <div class="q2alt"><a id="q2bk">Already have an account?</a></div></div>`
+        )}</div>
+        <label class="q2chk"><input type="checkbox" id="q2c"><span>${FL_I18N.L("SOCIAL_ACCOUNTS_I_HAVE_READ_AND_AGREE")} <a>${FL_I18N.L("AUTH_TERMS_OF_SERVICE")}</a> and <a>${FL_I18N.L("WEB_AND_PRIVACY_POLICY")}</a>.</span></label>
+        <button class="q2go" id="q2go" type="submit" disabled>${FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE")}</button>
+        <div class="q2alt"><a id="q2bk">${FL_I18N.L("SOCIAL_ACCOUNTS_ALREADY_HAVE_AN_ACCOUNT")}</a></div></div>`
   }</form></div>`;
   sList.scrollTop = 0;
   const byId = (id) => document.getElementById(id);
@@ -2186,10 +2250,10 @@ function dc2021Auth(key, email, done, mode, handle = "") {
   };
   const fields2 = () =>
     [
-      ["q2el", mode === "in" ? "Email or Phone Number" : "Email"],
-      ["q2nl", "Username"],
-      ["q2pl", "Password"],
-      ["q2dl", "Date of Birth"],
+      ["q2el", mode === "in" ? L("SOCIAL_ACCOUNTS_EMAIL_OR_PHONE_NUMBER") : FL_I18N.L("BANKING_AND_EMAIL_2")],
+      ["q2nl", FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME")],
+      ["q2pl", FL_I18N.L("BANKING_AND_PASSWORD_2")],
+      ["q2dl", L("SOCIAL_ACCOUNTS_DATE_OF_BIRTH")],
     ].forEach(([id, text]) => {
       const el = byId(id);
       if (el) {
@@ -2198,7 +2262,7 @@ function dc2021Auth(key, email, done, mode, handle = "") {
       }
     });
   if (!emails.length) {
-    setField("q2el", "Email", "You need an email address first.");
+    setField("q2el", FL_I18N.L("BANKING_AND_EMAIL_2"), L("SOCIAL_ACCOUNTS_YOU_NEED_AN_EMAIL_ADDRESS"));
   }
   pwAutofill(byId("q2p"), [byId("q2p")], 128);
   if (mode === "in") {
@@ -2209,7 +2273,7 @@ function dc2021Auth(key, email, done, mode, handle = "") {
     byId("q2fg").onclick = () => {
       play("choice");
       fields2();
-      setField("q2el", "Email or Phone Number", "Check your inbox for a password reset link.");
+      setField("q2el", L("SOCIAL_ACCOUNTS_EMAIL_OR_PHONE_NUMBER"), L("SOCIAL_ACCOUNTS_CHECK_YOUR_INBOX_FOR_A"));
     };
     byId("q2in").onclick = () => {
       play("choice");
@@ -2217,24 +2281,24 @@ function dc2021Auth(key, email, done, mode, handle = "") {
       const typedEmail = byId("q2e").value;
       const typedPw = byId("q2p").value;
       if (!typedEmail) {
-        return setField("q2el", "Email or Phone Number", "This field is required");
+        return setField("q2el", L("SOCIAL_ACCOUNTS_EMAIL_OR_PHONE_NUMBER"), L("SOCIAL_ACCOUNTS_THIS_FIELD_IS_REQUIRED"));
       }
       if (!typedPw) {
-        return setField("q2pl", "Password", "This field is required");
+        return setField("q2pl", FL_I18N.L("BANKING_AND_PASSWORD_2"), L("SOCIAL_ACCOUNTS_THIS_FIELD_IS_REQUIRED"));
       }
       const found = Object.keys(state.social).find(
         (k) => socBase(k) === "discord" && !state.social[k].stranger && state.social[k].email === typedEmail,
       );
       if (found && pwOf(found) === typedPw) {
         if (state.social[found].banned) {
-          return setField("q2el", "Email or Phone Number", "This account has been disabled.");
+          return setField("q2el", L("SOCIAL_ACCOUNTS_EMAIL_OR_PHONE_NUMBER"), L("SOCIAL_ACCOUNTS_THIS_ACCOUNT_HAS_BEEN_DISABLED"));
         } else {
           openSocialAccount(found);
           return;
         }
       } else {
-        setField("q2el", "Email or Phone Number", "Login or password is invalid.");
-        return setField("q2pl", "Password", "Login or password is invalid.");
+        setField("q2el", L("SOCIAL_ACCOUNTS_EMAIL_OR_PHONE_NUMBER"), L("SOCIAL_ACCOUNTS_LOGIN_OR_PASSWORD_IS_INVALID"));
+        return setField("q2pl", FL_I18N.L("BANKING_AND_PASSWORD_2"), L("SOCIAL_ACCOUNTS_LOGIN_OR_PASSWORD_IS_INVALID"));
       }
     };
     return screen.classList.add("open");
@@ -2258,16 +2322,16 @@ function dc2021Auth(key, email, done, mode, handle = "") {
     const day = +byId("q2d").value;
     const year = +byId("q2y").value;
     if (!typed) {
-      return setField("q2el", "Email", "You need an email address first.");
+      return setField("q2el", FL_I18N.L("BANKING_AND_EMAIL_2"), L("SOCIAL_ACCOUNTS_YOU_NEED_AN_EMAIL_ADDRESS"));
     }
     if (handleVal.length < 2) {
-      return setField("q2nl", "Username", "Must be between 2 and 32 in length");
+      return setField("q2nl", FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME"), L("SOCIAL_ACCOUNTS_MUST_BE_BETWEEN_2_AND_3"));
     }
     if (year2 >= 2023 && !/^[a-z0-9_.]+$/.test(handleVal)) {
-      return setField("q2nl", "Username", "Please only use numbers, letters, underscores _ , or periods .");
+      return setField("q2nl", FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME"), "Please only use numbers, letters, underscores _ , or periods .");
     }
     if (isBadName(handleVal)) {
-      return setField("q2nl", "Username", "That username isn't allowed");
+      return setField("q2nl", FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME"), L("SOCIAL_ACCOUNTS_THAT_USERNAME_ISN_T_ALLOWED_3"));
     }
     if (year2 >= 2023) {
       const npc = npcOwner("discord", handleVal);
@@ -2277,22 +2341,22 @@ function dc2021Auth(key, email, done, mode, handle = "") {
       if ((npc && !npc.sold) || taken) {
         return setField(
           "q2nl",
-          "Username",
+          FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME"),
           "Username is unavailable. Try adding numbers, letters, underscores _ , or periods.",
         );
       }
     }
     if (pwVal.length < 8) {
-      return setField("q2pl", "Password", "Must be at least 8 characters long");
+      return setField("q2pl", FL_I18N.L("BANKING_AND_PASSWORD_2"), L("SOCIAL_ACCOUNTS_MUST_BE_AT_LEAST_8"));
     }
     if (!month || !day || !year) {
-      return setField("q2dl", "Date of Birth", "This field is required");
+      return setField("q2dl", L("SOCIAL_ACCOUNTS_DATE_OF_BIRTH"), L("SOCIAL_ACCOUNTS_THIS_FIELD_IS_REQUIRED"));
     }
     if (new Date(year, month - 1, day).getMonth() !== month - 1) {
-      return setField("q2dl", "Date of Birth", "Please enter a valid date of birth");
+      return setField("q2dl", L("SOCIAL_ACCOUNTS_DATE_OF_BIRTH"), L("SOCIAL_ACCOUNTS_PLEASE_ENTER_A_VALID_DATE"));
     }
     if (year2 - year < 13) {
-      return setField("q2dl", "Date of Birth", "You need to be 13 or older to use Discord");
+      return setField("q2dl", L("SOCIAL_ACCOUNTS_DATE_OF_BIRTH"), L("SOCIAL_ACCOUNTS_YOU_NEED_TO_BE_13"));
     }
     socialSignup(key, typed, handleVal);
     const rec = state.social[key];

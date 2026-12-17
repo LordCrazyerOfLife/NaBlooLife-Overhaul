@@ -168,47 +168,47 @@
     C = [
       {
         k: "rv",
-        n: "Beat-Up RV",
+        n: FL_I18N.L("DRUGS_BEAT_UP_RV"),
         cost: 9e3,
         cap: 15,
         cooks: 3,
         raid: 1.3,
         q: 0,
         spr: h(),
-        d: "A rusty old RV parked out in the desert. Cramped, it stinks, and it's yours.",
+        d: FL_I18N.L("DRUGS_A_RUSTY_OLD_RV_PARKED"),
       },
       {
         k: "warehouse",
-        n: "Small Warehouse",
+        n: FL_I18N.L("DRUGS_SMALL_WAREHOUSE"),
         cost: 4e5,
         cap: 150,
         cooks: 5,
         raid: 1,
         q: 5,
         spr: u("#b8c2cc"),
-        d: "A rented warehouse on the edge of town with a roll-up door and no nosy neighbors.",
+        d: FL_I18N.L("DRUGS_A_RENTED_WAREHOUSE_ON_THE"),
       },
       {
         k: "industrial",
-        n: "Industrial Warehouse",
+        n: FL_I18N.L("DRUGS_INDUSTRIAL_WAREHOUSE"),
         cost: 15e5,
         cap: 600,
         cooks: 7,
         raid: 0.8,
         q: 10,
         spr: u("#8fa0b3", !0),
-        d: "A big industrial space behind a fake chemical company. Room for a real operation.",
+        d: FL_I18N.L("DRUGS_A_BIG_INDUSTRIAL_SPACE_BEHIND"),
       },
       {
         k: "superlab",
-        n: "Underground Superlab",
+        n: FL_I18N.L("DRUGS_UNDERGROUND_SUPERLAB"),
         cost: 6e6,
         cap: 2500,
         cooks: 10,
         raid: 0.55,
         q: 15,
         spr: p(),
-        d: "A hidden lab under an industrial laundry. Ventilation, security, and room for an army.",
+        d: FL_I18N.L("DRUGS_A_HIDDEN_LAB_UNDER_AN"),
       },
     ],
     Y = () => C.findIndex((e) => e.k === a().lab),
@@ -216,7 +216,7 @@
     H = [
       {
         k: "weed",
-        n: "Weed",
+        n: FL_I18N.L("22B_NIGHTLIFE_WEED"),
         unit: "pound",
         ico: "vice/weed.png",
         grow: !0,
@@ -225,11 +225,11 @@
         lab: 0,
         gear: "light",
         needs: ["seed", "fert"],
-        d: "Grow it under lights. Better seeds and fertilizer mean better bud.",
+        d: FL_I18N.L("DRUGS_GROW_IT_UNDER_LIGHTS_BETTER"),
       },
       {
         k: "shrooms",
-        n: "Magic Mushrooms",
+        n: FL_I18N.L("22B_NIGHTLIFE_MAGIC_MUSHROOMS"),
         unit: "pound",
         ico: "vice/shrooms.png",
         grow: !0,
@@ -237,24 +237,24 @@
         demand: 50,
         lab: 0,
         needs: ["spores", "substrate"],
-        d: "Grow them in dark tubs. Patient work.",
+        d: FL_I18N.L("DRUGS_GROW_THEM_IN_DARK_TUBS"),
       },
       {
         k: "pills",
-        n: "Ecstasy",
-        unit: "bag of 100 pills",
-        units: "bags of 100 pills",
+        n: FL_I18N.L("22B_NIGHTLIFE_ECSTASY"),
+        unit: FL_I18N.L("DRUGS_BAG_OF_100_PILLS"),
+        units: FL_I18N.L("DRUGS_BAGS_OF_100_PILLS"),
         ico: "vice/pill.png",
         street: 1800,
         demand: 70,
         lab: 0,
         gear: "press",
         needs: ["velmora", "calcetrin"],
-        d: "Press colorful pills for the club crowd.",
+        d: FL_I18N.L("DRUGS_PRESS_COLORFUL_PILLS_FOR_THE"),
       },
       {
         k: "crystal",
-        n: "Crystal",
+        n: FL_I18N.L("DRUGS_CRYSTAL"),
         unit: "ounce",
         ico: "vice/meth.png",
         street: 1800,
@@ -262,22 +262,22 @@
         lab: 0,
         gear: "glass",
         needs: ["zephrol", "kreylon", "vaxite"],
-        d: "The blue stuff. Purity is everything.",
+        d: FL_I18N.L("DRUGS_THE_BLUE_STUFF_PURITY_IS"),
       },
       {
         k: "heroin",
-        n: "Heroin",
+        n: FL_I18N.L("22B_NIGHTLIFE_HEROIN"),
         unit: "ounce",
         ico: "vice/heroin.png",
         street: 2e3,
         demand: 300,
         lab: 1,
         needs: ["resin", "ardolin"],
-        d: "Needs a real warehouse. Big money, big sentences.",
+        d: FL_I18N.L("DRUGS_NEEDS_A_REAL_WAREHOUSE_BIG"),
       },
       {
         k: "fent",
-        n: "Fentanyl",
+        n: FL_I18N.L("22B_NIGHTLIFE_FENTANYL"),
         unit: "ounce",
         ico: "vice/fentanyl.png",
         street: 3e3,
@@ -286,7 +286,7 @@
         gear: "hood",
         chemist: !0,
         needs: ["nexathyl", "torvane"],
-        d: "Industrial lab and a chemist only. One mistake and you're dead.",
+        d: FL_I18N.L("DRUGS_INDUSTRIAL_LAB_AND_A_CHEMIST"),
       },
     ],
     B = (e) => H.find((t) => t.k === e),
@@ -294,271 +294,271 @@
       {
         k: "seed",
         v: "static",
-        n: "Lemon Static Seeds",
-        type: "Seeds",
+        n: FL_I18N.L("DRUGS_LEMON_STATIC_SEEDS"),
+        type: FL_I18N.L("DRUGS_SEEDS"),
         shop: "garden",
         cost: 60,
         q: 0,
         spr: f("#e8d24a"),
-        d: "Reliable and cheap. Nothing special.",
+        d: FL_I18N.L("DRUGS_RELIABLE_AND_CHEAP_NOTHING_SPECIAL"),
       },
       {
         k: "seed",
         v: "moonberry",
-        n: "Moonberry Kush Seeds",
-        type: "Seeds",
+        n: FL_I18N.L("DRUGS_MOONBERRY_KUSH_SEEDS"),
+        type: FL_I18N.L("DRUGS_SEEDS"),
         shop: "garden",
         cost: 130,
         q: 8,
         spr: f("#7d5ba6"),
-        d: "A fruity strain customers ask for by name.",
+        d: FL_I18N.L("DRUGS_A_FRUITY_STRAIN_CUSTOMERS_ASK"),
       },
       {
         k: "seed",
         v: "frost",
-        n: "Gorilla Frost Seeds",
-        type: "Seeds",
+        n: FL_I18N.L("DRUGS_GORILLA_FROST_SEEDS"),
+        type: FL_I18N.L("DRUGS_SEEDS"),
         shop: "dealer",
         cost: 260,
         q: 16,
         spr: f("#9fd8f0"),
-        d: "Top-shelf genetics from a guy who knows a guy.",
+        d: FL_I18N.L("DRUGS_TOP_SHELF_GENETICS_FROM_A"),
       },
       {
         k: "fert",
         v: "cheap",
-        n: "GroQuick Basic",
-        type: "Fertilizer",
+        n: FL_I18N.L("DRUGS_GROQUICK_BASIC"),
+        type: FL_I18N.L("DRUGS_FERTILIZER"),
         shop: "garden",
         cost: 30,
         q: -12,
         speed: 2,
-        spr: g("#7a8a3a", "BASIC"),
-        d: "Cheap. Gets the job done, slowly. 2 harvests a year.",
+        spr: g("#7a8a3a", FL_I18N.L("DRUGS_BASIC")),
+        d: FL_I18N.L("DRUGS_CHEAP_GETS_THE_JOB_DONE"),
       },
       {
         k: "fert",
         v: "std",
-        n: "VerdaGrow Plus",
-        type: "Fertilizer",
+        n: FL_I18N.L("DRUGS_VERDAGROW_PLUS"),
+        type: FL_I18N.L("DRUGS_FERTILIZER"),
         shop: "garden",
         cost: 90,
         q: 0,
         speed: 3,
-        spr: g("#2f8f4e", "PLUS"),
-        d: "Solid all-round fertilizer. 3 harvests a year.",
+        spr: g("#2f8f4e", FL_I18N.L("DRUGS_PLUS")),
+        d: FL_I18N.L("DRUGS_SOLID_ALL_ROUND_FERTILIZER_3"),
       },
       {
         k: "fert",
         v: "prem",
-        n: "Golden Bloom Pro",
-        type: "Fertilizer",
+        n: FL_I18N.L("DRUGS_GOLDEN_BLOOM_PRO"),
+        type: FL_I18N.L("DRUGS_FERTILIZER"),
         shop: "garden",
         cost: 220,
         q: 12,
         speed: 4,
         spr: g("#d4a72c", "PRO"),
-        d: "The good stuff. Bigger, better, faster. 4 harvests a year.",
+        d: FL_I18N.L("DRUGS_THE_GOOD_STUFF_BIGGER_BETTER"),
       },
       {
         k: "substrate",
-        n: "Mushroom Substrate",
-        type: "Grow Medium",
+        n: FL_I18N.L("DRUGS_MUSHROOM_SUBSTRATE"),
+        type: FL_I18N.L("DRUGS_GROW_MEDIUM"),
         shop: "garden",
         cost: 60,
         q: 0,
-        spr: w("#8a6440", "SUBSTRATE"),
-        d: 'Bags of growing medium. Sold for "gourmet mushrooms."',
+        spr: w("#8a6440", FL_I18N.L("DRUGS_SUBSTRATE")),
+        d: FL_I18N.L("DRUGS_BAGS_OF_GROWING_MEDIUM_SOLD"),
       },
       {
         k: "spores",
-        n: "Mystic Spore Kit",
-        type: "Spores",
+        n: FL_I18N.L("DRUGS_MYSTIC_SPORE_KIT"),
+        type: FL_I18N.L("DRUGS_SPORES"),
         shop: "dealer",
         cost: 150,
         q: 0,
         spr: x(),
-        d: 'Spore kits sold "for microscopy purposes only."',
+        d: FL_I18N.L("DRUGS_SPORE_KITS_SOLD_FOR_MICROSCOPY"),
       },
       {
         k: "calcetrin",
-        n: "Calcetrin Binder",
-        type: "Binder",
+        n: FL_I18N.L("DRUGS_CALCETRIN_BINDER"),
+        type: FL_I18N.L("DRUGS_BINDER"),
         shop: "pharmacy",
         cost: 40,
         q: 0,
-        spr: k("CALC"),
-        d: "A harmless pharmacy filler that holds pills together.",
+        spr: k(FL_I18N.L("DRUGS_CALC")),
+        d: FL_I18N.L("DRUGS_A_HARMLESS_PHARMACY_FILLER_THAT"),
       },
       {
         k: "zephrol",
-        n: "Zephrol Tablets",
-        type: "Cold Medicine",
+        n: FL_I18N.L("DRUGS_ZEPHROL_TABLETS"),
+        type: FL_I18N.L("DRUGS_COLD_MEDICINE"),
         shop: "pharmacy",
         cost: 120,
         q: 0,
         limit: 60,
-        spr: k("ZEPH"),
-        d: "Cold medicine. The pharmacist only sells so much to one person a year.",
+        spr: k(FL_I18N.L("DRUGS_ZEPH")),
+        d: FL_I18N.L("DRUGS_COLD_MEDICINE_THE_PHARMACIST_ONLY"),
       },
       {
         k: "kreylon",
-        n: "Kreylon Solvent",
-        type: "Solvent",
+        n: FL_I18N.L("DRUGS_KREYLON_SOLVENT"),
+        type: FL_I18N.L("DRUGS_SOLVENT"),
         shop: "hardware",
         cost: 40,
         q: 0,
-        spr: m("#e8e8e8", "KREYLON"),
-        d: "A paint solvent sold by the gallon.",
+        spr: m("#e8e8e8", FL_I18N.L("DRUGS_KREYLON")),
+        d: FL_I18N.L("DRUGS_A_PAINT_SOLVENT_SOLD_BY"),
       },
       {
         k: "vaxite",
-        n: "Vaxite Salts",
-        type: "Chemical",
+        n: FL_I18N.L("DRUGS_VAXITE_SALTS"),
+        type: FL_I18N.L("DRUGS_CHEMICAL"),
         shop: "chem",
         cost: 90,
         q: 0,
-        spr: b("#3a7bd5", "VAXITE"),
-        d: "Industrial salts. Buying them gets noticed.",
+        spr: b("#3a7bd5", FL_I18N.L("DRUGS_VAXITE")),
+        d: FL_I18N.L("DRUGS_INDUSTRIAL_SALTS_BUYING_THEM_GETS"),
       },
       {
         k: "ardolin",
-        n: "Ardolin Reagent",
-        type: "Chemical",
+        n: FL_I18N.L("DRUGS_ARDOLIN_REAGENT"),
+        type: FL_I18N.L("DRUGS_CHEMICAL"),
         shop: "chem",
         cost: 150,
         q: 0,
-        spr: m("#c94a2c", "ARDOLIN"),
-        d: "A restricted reagent. Every order gets logged.",
+        spr: m("#c94a2c", FL_I18N.L("DRUGS_ARDOLIN")),
+        d: FL_I18N.L("DRUGS_A_RESTRICTED_REAGENT_EVERY_ORDER"),
       },
       {
         k: "torvane",
-        n: "Torvane Catalyst",
-        type: "Chemical",
+        n: FL_I18N.L("DRUGS_TORVANE_CATALYST"),
+        type: FL_I18N.L("DRUGS_CHEMICAL"),
         shop: "chem",
         cost: 200,
         q: 0,
-        spr: b("#555", "TORVANE"),
-        d: "Scary stuff in a scary tub.",
+        spr: b("#555", FL_I18N.L("DRUGS_TORVANE")),
+        d: FL_I18N.L("DRUGS_SCARY_STUFF_IN_A_SCARY"),
       },
       {
         k: "velmora",
-        n: "Velmora Powder",
-        type: "Powder",
+        n: FL_I18N.L("DRUGS_VELMORA_POWDER"),
+        type: FL_I18N.L("DRUGS_POWDER"),
         shop: "dealer",
         cost: 300,
         q: 0,
-        spr: $("#f2c6e0", "VELMORA"),
-        d: "The base for party pills. Comes in plain zip bags.",
+        spr: $("#f2c6e0", FL_I18N.L("DRUGS_VELMORA")),
+        d: FL_I18N.L("DRUGS_THE_BASE_FOR_PARTY_PILLS"),
       },
       {
         k: "resin",
-        n: "Poppy Resin",
-        type: "Raw Material",
+        n: FL_I18N.L("DRUGS_POPPY_RESIN"),
+        type: FL_I18N.L("DRUGS_RAW_MATERIAL"),
         shop: "dealer",
         cost: 350,
         q: 0,
-        spr: v("#5a3a1e", "RESIN"),
-        d: "Smuggled in from overseas, a jar at a time.",
+        spr: v("#5a3a1e", FL_I18N.L("DRUGS_RESIN")),
+        d: FL_I18N.L("DRUGS_SMUGGLED_IN_FROM_OVERSEAS_A"),
       },
       {
         k: "nexathyl",
-        n: "Nexathyl Base",
-        type: "Precursor",
+        n: FL_I18N.L("DRUGS_NEXATHYL_BASE"),
+        type: FL_I18N.L("DRUGS_PRECURSOR"),
         shop: "dark",
         cost: 400,
         q: 0,
-        spr: $("#e8f0ff", "NEXATHYL"),
-        d: 'Shipped from overseas in packages labeled "printer ink."',
+        spr: $("#e8f0ff", FL_I18N.L("DRUGS_NEXATHYL")),
+        d: FL_I18N.L("DRUGS_SHIPPED_FROM_OVERSEAS_IN_PACKAGES"),
       },
     ],
     P = [
       {
         k: "light",
-        n: "LED Grow Lights",
-        type: "Equipment",
+        n: FL_I18N.L("DRUGS_LED_GROW_LIGHTS"),
+        type: FL_I18N.L("DRUGS_EQUIPMENT"),
         shop: "garden",
         cost: 3e3,
         q: 6,
         spr: y(),
-        d: "Needed to grow weed indoors.",
+        d: FL_I18N.L("DRUGS_NEEDED_TO_GROW_WEED_INDOORS"),
       },
       {
         k: "glass",
-        n: "Lab Glassware Set",
-        type: "Equipment",
+        n: FL_I18N.L("DRUGS_LAB_GLASSWARE_SET"),
+        type: FL_I18N.L("DRUGS_EQUIPMENT"),
         shop: "hardware",
         cost: 4e3,
         q: 6,
         spr: S(),
-        d: 'Needed to cook crystal. Sold as a "home brewing kit."',
+        d: FL_I18N.L("DRUGS_NEEDED_TO_COOK_CRYSTAL_SOLD"),
       },
       {
         k: "press",
-        n: "Pill Press",
-        type: "Equipment",
+        n: FL_I18N.L("DRUGS_PILL_PRESS"),
+        type: FL_I18N.L("DRUGS_EQUIPMENT"),
         shop: "dark",
         cost: 12e3,
         q: 6,
         spr: L(),
-        d: "Needed to make ecstasy. Stamps your own logo on every pill.",
+        d: FL_I18N.L("DRUGS_NEEDED_TO_MAKE_ECSTASY_STAMPS"),
       },
       {
         k: "hood",
-        n: "Ventilated Fume Hood",
-        type: "Equipment",
+        n: FL_I18N.L("DRUGS_VENTILATED_FUME_HOOD"),
+        type: FL_I18N.L("DRUGS_EQUIPMENT"),
         shop: "chem",
         cost: 15e4,
         q: 8,
         spr: T(),
-        d: "Needed to make fentanyl without killing yourself.",
+        d: FL_I18N.L("DRUGS_NEEDED_TO_MAKE_FENTANYL_WITHOUT"),
       },
     ],
     I = [
-      { k: "garden", n: (e) => `${e} Garden Center`, ico: e("1f6d2"), s: "Seeds, fertilizer, grow lights" },
-      { k: "pharmacy", n: (e) => `${e} Pharmacy`, ico: e("1f48a"), s: "Cold medicine and fillers" },
-      { k: "hardware", n: (e) => `${e} Hardware`, ico: e("1f3ea"), s: "Solvents and glassware" },
+      { k: "garden", n: (e) => FL_I18N.L("DRUGS_GARDEN_CENTER", { E: e }), ico: e("1f6d2"), s: FL_I18N.L("DRUGS_SEEDS_FERTILIZER_GROW_LIGHTS") },
+      { k: "pharmacy", n: (e) => FL_I18N.L("COUNTERFEIT_PHARMACY", { E: e }), ico: e("1f48a"), s: FL_I18N.L("DRUGS_COLD_MEDICINE_AND_FILLERS") },
+      { k: "hardware", n: (e) => FL_I18N.L("DRUGS_HARDWARE", { E: e }), ico: e("1f3ea"), s: FL_I18N.L("DRUGS_SOLVENTS_AND_GLASSWARE") },
       {
         k: "chem",
-        n: (e) => `${e} Chemical Supply Co.`,
+        n: (e) => FL_I18N.L("DRUGS_CHEMICAL_SUPPLY_CO", { E: e }),
         ico: e("1f9ea"),
-        s: "Industrial chemicals. Every order gets noticed",
+        s: FL_I18N.L("DRUGS_INDUSTRIAL_CHEMICALS_EVERY_ORDER_GETS"),
         heat: 2,
       },
       {
         k: "dealer",
-        n: () => "Street Dealers",
+        n: () => FL_I18N.L("DRUGS_STREET_DEALERS"),
         ico: e("1f575-fe0f"),
-        s: "Spores, powders and rare seeds. Might rip you off",
+        s: FL_I18N.L("DRUGS_SPORES_POWDERS_AND_RARE_SEEDS"),
       },
       {
         k: "dark",
-        n: () => "The Dark Web",
+        n: () => FL_I18N.L("DRUGS_THE_DARK_WEB"),
         ico: e("1f4bb"),
-        s: "Pill presses and precursors. Packages get seized",
+        s: FL_I18N.L("DRUGS_PILL_PRESSES_AND_PRECURSORS_PACKAGES"),
       },
     ],
     E = [
-      ["weed", "Green Thumb Underground", 30, 250, "#3f8f3a"],
-      ["weed", "The Closet Grower's Bible", 35, 400, "#2c6e2a"],
-      ["weed", "Lights, Buds, Action", 25, 300, "#7bb33a"],
-      ["weed", "Advanced Indoor Cultivation", 30, 600, "#1f5e3a"],
-      ["shrooms", "Fungus Among Us", 40, 300, "#8a5a2b"],
-      ["shrooms", "The Spore Print Diaries", 35, 350, "#6b3fa0"],
-      ["shrooms", "Mycology After Dark", 35, 500, "#3a2a50"],
-      ["pills", "Party Chemistry 101", 35, 400, "#e05aa0"],
-      ["pills", "Pressed for Success", 35, 500, "#8a3fd0"],
-      ["pills", "The Rave Pharmacist", 40, 700, "#3fa0d0"],
-      ["crystal", "Blue Sky Thinking", 30, 500, "#3a8fd5"],
-      ["crystal", "The Cook's Notebook", 35, 600, "#444"],
-      ["crystal", "Desert Chemistry", 25, 400, "#c9893a"],
-      ["crystal", "Purity Above All", 30, 900, "#1f3f7a"],
-      ["heroin", "The Golden Triangle Papers", 35, 700, "#a8862c"],
-      ["heroin", "Poppy Fields Forever", 35, 800, "#b3261e"],
-      ["heroin", "Brick by Brick", 35, 900, "#5a3a1e"],
-      ["fent", "Lethal Doses", 30, 900, "#222"],
-      ["fent", "The Clean Room", 35, 950, "#cfd5de"],
-      ["fent", "The Chemist's Last Resort", 40, 999, "#5e6670"],
+      ["weed", FL_I18N.L("DRUGS_GREEN_THUMB_UNDERGROUND"), 30, 250, "#3f8f3a"],
+      ["weed", FL_I18N.L("DRUGS_THE_CLOSET_GROWER_S_BIBLE"), 35, 400, "#2c6e2a"],
+      ["weed", FL_I18N.L("DRUGS_LIGHTS_BUDS_ACTION"), 25, 300, "#7bb33a"],
+      ["weed", FL_I18N.L("DRUGS_ADVANCED_INDOOR_CULTIVATION"), 30, 600, "#1f5e3a"],
+      ["shrooms", FL_I18N.L("DRUGS_FUNGUS_AMONG_US"), 40, 300, "#8a5a2b"],
+      ["shrooms", FL_I18N.L("DRUGS_THE_SPORE_PRINT_DIARIES"), 35, 350, "#6b3fa0"],
+      ["shrooms", FL_I18N.L("DRUGS_MYCOLOGY_AFTER_DARK"), 35, 500, "#3a2a50"],
+      ["pills", FL_I18N.L("DRUGS_PARTY_CHEMISTRY_101"), 35, 400, "#e05aa0"],
+      ["pills", FL_I18N.L("DRUGS_PRESSED_FOR_SUCCESS"), 35, 500, "#8a3fd0"],
+      ["pills", FL_I18N.L("DRUGS_THE_RAVE_PHARMACIST"), 40, 700, "#3fa0d0"],
+      ["crystal", FL_I18N.L("DRUGS_BLUE_SKY_THINKING"), 30, 500, "#3a8fd5"],
+      ["crystal", FL_I18N.L("DRUGS_THE_COOK_S_NOTEBOOK"), 35, 600, "#444"],
+      ["crystal", FL_I18N.L("DRUGS_DESERT_CHEMISTRY"), 25, 400, "#c9893a"],
+      ["crystal", FL_I18N.L("DRUGS_PURITY_ABOVE_ALL"), 30, 900, "#1f3f7a"],
+      ["heroin", FL_I18N.L("DRUGS_THE_GOLDEN_TRIANGLE_PAPERS"), 35, 700, "#a8862c"],
+      ["heroin", FL_I18N.L("DRUGS_POPPY_FIELDS_FOREVER"), 35, 800, "#b3261e"],
+      ["heroin", FL_I18N.L("DRUGS_BRICK_BY_BRICK"), 35, 900, "#5a3a1e"],
+      ["fent", FL_I18N.L("DRUGS_LETHAL_DOSES"), 30, 900, "#222"],
+      ["fent", FL_I18N.L("DRUGS_THE_CLEAN_ROOM"), 35, 950, "#cfd5de"],
+      ["fent", FL_I18N.L("DRUGS_THE_CHEMIST_S_LAST_RESORT"), 40, 999, "#5e6670"],
     ].map(([e, t, o, a, s], r) => ({
       id: `b${r}`,
       p: e,
@@ -581,45 +581,45 @@
     N = [
       {
         k: "cook",
-        n: "Cook",
+        n: FL_I18N.L("DRUGS_COOK"),
         ico: "jobev/lab-coat.png",
         pay: 4e4,
-        d: "One more batch a year, and better product.",
+        d: FL_I18N.L("DRUGS_ONE_MORE_BATCH_A_YEAR"),
       },
       {
         k: "grower",
-        n: "Grower",
+        n: FL_I18N.L("DRUGS_GROWER"),
         ico: e("1f9d1-200d-1f33e"),
         pay: 25e3,
-        d: "One more harvest a year, and better weed and mushrooms.",
+        d: FL_I18N.L("DRUGS_ONE_MORE_HARVEST_A_YEAR"),
       },
       {
         k: "chemist",
-        n: "Chemist",
+        n: FL_I18N.L("AVATAR_AND_CHEMIST"),
         ico: e("2696-fe0f"),
         pay: 12e4,
-        d: "A real chemist. Big quality boost, and needed for fentanyl.",
+        d: FL_I18N.L("DRUGS_A_REAL_CHEMIST_BIG_QUALITY"),
       },
       {
         k: "dealer",
-        n: "Street Dealer",
+        n: FL_I18N.L("COUNTERFEIT_STREET_DEALER"),
         ico: e("1f575-fe0f"),
         pay: 2e4,
-        d: "Sells your product for you every year (they keep 30%). Some get arrested, and some of those snitch.",
+        d: FL_I18N.L("DRUGS_SELLS_YOUR_PRODUCT_FOR_YOU"),
       },
       {
         k: "lookout",
-        n: "Lookout",
+        n: FL_I18N.L("DRUGS_LOOKOUT"),
         ico: "mafia/spy.png",
         pay: 15e3,
-        d: "Watches for cops. Each one makes a raid less likely.",
+        d: FL_I18N.L("DRUGS_WATCHES_FOR_COPS_EACH_ONE"),
       },
       {
         k: "guard",
-        n: "Cartel Guard",
+        n: FL_I18N.L("DRUGS_CARTEL_GUARD"),
         ico: "mafia/gun.png",
         pay: 6e4,
-        d: "Armed cartel muscle. Fights off rival crews and robbers.",
+        d: FL_I18N.L("DRUGS_ARMED_CARTEL_MUSCLE_FIGHTS_OFF"),
       },
     ],
     G = { chemist: 2, guard: 8, dealer: 12 };
@@ -646,16 +646,16 @@
     },
     U = (e) =>
       e >= 90
-        ? "Legendary"
+        ? FL_I18N.L("MUSICIAN_LEGENDARY")
         : e >= 75
-          ? "Premium"
+          ? FL_I18N.L("ACCOUNT_MARKET_PREMIUM")
           : e >= 55
-            ? "Good"
+            ? FL_I18N.L("WEB_AND_GOOD")
             : e >= 35
-              ? "Decent"
+              ? FL_I18N.L("MINING_AND_DECENT")
               : e >= 18
-                ? "Weak"
-                : "Garbage",
+                ? FL_I18N.L("WEB_AND_WEAK")
+                : FL_I18N.L("DRUGS_GARBAGE"),
     V = (e) => (e >= 55 ? "#2fa03b" : e >= 30 ? "#f5841f" : "#b3261e"),
     _ = (e, t) =>
       `${t.toLocaleString()} ${1 === t ? e.unit : e.units || e.unit + "s"} of ${e.n.toLowerCase()}`;
@@ -666,18 +666,18 @@
     return (e.shops = Object.fromEntries(I.map((e, o) => [e.k, e.n(t[o])])));
   }
   const J = [
-    "Heisenberg",
-    "The Chemist",
-    "Blue Sky",
-    "The Cook",
-    "Professor",
-    "Green Thumb",
-    "The Pharmacist",
-    "Doc",
-    "Snowman",
-    "The Gardener",
-    "Mr. White",
-    "Cap'n Cook",
+    FL_I18N.L("DRUGS_HEISENBERG"),
+    FL_I18N.L("DRUGS_THE_CHEMIST"),
+    FL_I18N.L("DRUGS_BLUE_SKY"),
+    FL_I18N.L("DRUGS_THE_COOK"),
+    FL_I18N.L("JOBS_PROFESSOR"),
+    FL_I18N.L("DRUGS_GREEN_THUMB"),
+    FL_I18N.L("DRUGS_THE_PHARMACIST"),
+    FL_I18N.L("MARKET_HORSES_DOC"),
+    FL_I18N.L("PARENT_EVENTS_SNOWMAN"),
+    FL_I18N.L("DRUGS_THE_GARDENER"),
+    FL_I18N.L("DRUGS_MR_WHITE"),
+    FL_I18N.L("DRUGS_CAP_N_COOK"),
   ];
   function Z() {
     const s = a(),
@@ -685,7 +685,7 @@
       i = a().lowYear === state.age,
       n = H.reduce((e, t) => e + ((s.stash[t.k] || {}).n || 0), 0);
     "function" == typeof syncProfile && syncProfile(),
-      (sTitle.textContent = "DRUGS"),
+      (sTitle.textContent = FL_I18N.L("DRUGS_DRUGS")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => openCrime());
@@ -694,61 +694,61 @@
       c = r ? Math.max(0, r.cooks + W("cook") - s.year.cooks) : 0,
       d = N.reduce((e, t) => e + W(t.k), 0);
     (sList.innerHTML =
-      `<div class="row" data-dg="you"><img src="${e("1f451")}"><div class="t"><b>You (${s.alias})</b><div class="cf-meta"><span>Skill ${s.skill}%</span><em>Heat ${s.heat}%</em></div><span class="dg-line">This year: <strong class="dg-money">${o(s.year.profit)}</strong> from sales</span></div>${DOTS}</div><div class="sec">Operation</div>` +
+      `<div class="row" data-dg="you"><img src="${e("1f451")}"><div class="t"><b>${FL_I18N.L("COUNTERFEIT_YOU", { ALIAS: s.alias })}</b><div class="cf-meta"><span>${FL_I18N.L("COUNTERFEIT_SKILL", { SKILL: s.skill })}</span><em>${FL_I18N.L("COUNTERFEIT_HEAT", { HEAT: s.heat })}</em></div><span class="dg-line">${FL_I18N.L("DRUGS_THIS_YEAR_2")} <strong class="dg-money">${o(s.year.profit)}</strong> ${FL_I18N.L("DRUGS_FROM_SALES")}</span></div>${DOTS}</div><div class="sec">${FL_I18N.L("DRUGS_OPERATION")}</div>` +
       l(
         "labs",
         r ? r.spr : h(),
-        r ? r.n : "Buy an RV",
+        r ? r.n : FL_I18N.L("DRUGS_BUY_AN_RV"),
         r
-          ? `Batches up to ${r.cap.toLocaleString()} · ${r.cooks + W("cook")} cooks a year`
-          : "You need somewhere to work. Start with a trailer",
+          ? FL_I18N.L("DRUGS_BATCHES_UP_TO_COOKS_A", { TO_LOCALE_STRING: r.cap.toLocaleString(), VALUE: r.cooks + W("cook") })
+          : FL_I18N.L("DRUGS_YOU_NEED_SOMEWHERE_TO_WORK"),
       ) +
       l(
         "make",
         O,
-        "Grow & Cook",
+        FL_I18N.L("DRUGS_GROW_COOK"),
         r
           ? i
-            ? "You're laying low this year"
-            : `${c} cook${1 === c ? "" : "s"} left this year`
-          : "You need a lab first",
+            ? FL_I18N.L("COUNTERFEIT_YOU_RE_LAYING_LOW_THIS")
+            : FL_I18N.L("DRUGS_COOK_LEFT_THIS_YEAR", { C: c, VALUE: 1 === c ? "" : "s" })
+          : FL_I18N.L("DRUGS_YOU_NEED_A_LAB_FIRST"),
         !r || i,
       ) +
       l(
         "study",
-        M("#3a8fd5", "STUDY"),
-        "Study",
+        M("#3a8fd5", FL_I18N.L("DRUGS_STUDY")),
+        FL_I18N.L("DRUGS_STUDY_2"),
         s.year.reads < 3
-          ? `Read your books · ${3 - s.year.reads} left this year`
-          : "Done reading for this year",
+          ? FL_I18N.L("DRUGS_READ_YOUR_BOOKS_LEFT_THIS", { VALUE: 3 - s.year.reads })
+          : FL_I18N.L("DRUGS_DONE_READING_FOR_THIS_YEAR"),
       ) +
-      l("shops", e("1f6d2"), "Buy Supplies", "Stores, dealers and the dark web") +
+      l("shops", e("1f6d2"), FL_I18N.L("DRUGS_BUY_SUPPLIES"), FL_I18N.L("DRUGS_STORES_DEALERS_AND_THE_DARK")) +
       l(
         "sell",
         "mafia/money-bag.png",
-        "Sell Product",
-        n ? `${n.toLocaleString()} units ready to sell` : "Nothing to sell yet",
+        FL_I18N.L("DRUGS_SELL_PRODUCT"),
+        n ? FL_I18N.L("DRUGS_UNITS_READY_TO_SELL", { TO_LOCALE_STRING: n.toLocaleString() }) : FL_I18N.L("ERA_ACTIVITIES_NOTHING_TO_SELL_YET"),
         !n,
       ) +
-      l("stash", "jobev/vault.png", "Your Stash", "Product, supplies and equipment") +
+      l("stash", "jobev/vault.png", FL_I18N.L("COUNTERFEIT_YOUR_STASH_2"), FL_I18N.L("DRUGS_PRODUCT_SUPPLIES_AND_EQUIPMENT")) +
       l(
         "crew",
         e("1f477"),
-        "Workers",
-        d ? `${d} on the payroll` : "Hire cooks, growers, dealers and lookouts",
+        FL_I18N.L("MINING_AND_WORKERS"),
+        d ? FL_I18N.L("DRUGS_ON_THE_PAYROLL", { D: d }) : FL_I18N.L("DRUGS_HIRE_COOKS_GROWERS_DEALERS_AND"),
       ) +
-      '<div class="sec">Other</div>' +
-      l("friend", t, "Sell to Someone You Know", "A quick deal with a friend or stranger") +
+      `<div class="sec">${FL_I18N.L("WEB_AND_OTHER")}</div>` +
+      l("friend", t, FL_I18N.L("DRUGS_SELL_TO_SOMEONE_YOU_KNOW"), FL_I18N.L("DRUGS_A_QUICK_DEAL_WITH_A")) +
       l(
         "low",
         e("1f576-fe0f"),
-        "Lay Low",
-        i ? "You're laying low this year" : "Stop for a year to cool the heat off",
+        FL_I18N.L("DRUGS_LAY_LOW"),
+        i ? FL_I18N.L("COUNTERFEIT_YOU_RE_LAYING_LOW_THIS") : FL_I18N.L("COUNTERFEIT_STOP_FOR_A_YEAR_TO"),
         i,
       ) +
-      l("burn", e("1f525"), "Destroy Everything", "Burn your stash before the cops find it", !n) +
-      l("quit", "jobev/flag-white.png", "Give Up", "Get out of the business") +
-      l("rename", "jobev/disguise-mask.png", "Rename", "Choose your alias")),
+      l("burn", e("1f525"), FL_I18N.L("DRUGS_DESTROY_EVERYTHING"), FL_I18N.L("DRUGS_BURN_YOUR_STASH_BEFORE_THE"), !n) +
+      l("quit", "jobev/flag-white.png", FL_I18N.L("DRUGS_GIVE_UP"), FL_I18N.L("DRUGS_GET_OUT_OF_THE_BUSINESS")) +
+      l("rename", "jobev/disguise-mask.png", FL_I18N.L("COUNTERFEIT_RENAME"), FL_I18N.L("COUNTERFEIT_CHOOSE_YOUR_ALIAS"))),
       (sList.scrollTop = 0);
     const u = {
       you: te,
@@ -774,24 +774,24 @@
       screen.classList.add("open");
   }
   const X = () => Z(),
-    ee = (e, o, a = t, s = X) => jCard({ tag: "Drugs", iconSrc: a, title: e, lead: o, ok: s });
+    ee = (e, o, a = t, s = X) => jCard({ tag: FL_I18N.L("DRUG_USE_DRUGS"), iconSrc: a, title: e, lead: o, ok: s });
   function te() {
     const t = a();
     jCard({
-      tag: "Drugs",
+      tag: FL_I18N.L("DRUG_USE_DRUGS"),
       iconSrc: e("1f451"),
       title: `"${t.alias}"`,
       close: X,
       rows: [
-        ["Lab", A() ? A().n : "None"],
-        ["Batches made", t.batches],
-        ["Product made", t.made.toLocaleString() + " units"],
-        ["Profit this year", o(t.year.profit)],
-        ["Earned all time", o(t.earned)],
+        [FL_I18N.L("DRUGS_LAB"), A() ? A().n : FL_I18N.L("JOBS_NONE")],
+        [FL_I18N.L("DRUGS_BATCHES_MADE"), t.batches],
+        [FL_I18N.L("DRUGS_PRODUCT_MADE"), t.made.toLocaleString() + " units"],
+        [FL_I18N.L("SMUGGLING_PROFIT_THIS_YEAR"), o(t.year.profit)],
+        [FL_I18N.L("CARTEL_EARNED_ALL_TIME"), o(t.earned)],
       ],
       bars: [
-        ["Skill", t.skill],
-        ["Heat", t.heat, "#b3261e"],
+        [FL_I18N.L("SPIRITS_AND_SKILL"), t.skill],
+        [FL_I18N.L("ARTTHEFT_HEAT"), t.heat, "#b3261e"],
       ],
     });
   }
@@ -799,23 +799,21 @@
     a();
     const t = Y();
     "function" == typeof syncProfile && syncProfile(),
-      (sTitle.textContent = "LABS"),
+      (sTitle.textContent = FL_I18N.L("DRUGS_LABS")),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = X),
       (sList.innerHTML =
-        '<div class="sec">Where you work</div>' +
+        `<div class="sec">${FL_I18N.L("DRUGS_WHERE_YOU_WORK")}</div>` +
         C.map(
           (e, a) =>
             `<div class="row cf-item" data-lb="${a}"><img src="${e.spr}"><div class="t"><b>${e.n}</b><span class="sal">${a === t || a < t ? "" : o(e.cost)}</span><span>${
               a === t
-                ? '<strong class="cf-own">Your lab</strong>'
+                ? `<strong class="cf-own">${FL_I18N.L("DRUGS_YOUR_LAB")}</strong>`
                 : a < t
-                  ? "You've outgrown this"
-                  : `Batches up to ${e.cap.toLocaleString()} · ${e.cooks} cooks a year · makes ${
-                      H.filter((e) => e.lab === a)
+                  ? FL_I18N.L("DRUGS_YOU_VE_OUTGROWN_THIS")
+                  : FL_I18N.L("DRUGS_BATCHES_UP_TO_COOKS_A_2", { TO_LOCALE_STRING: e.cap.toLocaleString(), COOKS: e.cooks, JOIN: H.filter((e) => e.lab === a)
                         .map((e) => e.n.toLowerCase())
-                        .join(", ") || "more of everything"
-                    }`
+                        .join(", ") || FL_I18N.L("DRUGS_MORE_OF_EVERYTHING") })
             }</span></div>${DOTS}</div>`,
         ).join("")),
       sList.querySelectorAll("[data-lb]").forEach(
@@ -828,25 +826,25 @@
                   l = Y(),
                   c = t === l;
                 F({
-                  tag: "Labs",
+                  tag: FL_I18N.L("HOUSING_CARS_LABS"),
                   iconSrc: n.spr,
                   title: n.n,
                   close: oe,
-                  lead: n.d + (c ? '<br><br><strong class="cf-own">This is your lab.</strong>' : ""),
+                  lead: n.d + (c ? `<br><br><strong class="cf-own">${FL_I18N.L("DRUGS_THIS_IS_YOUR_LAB")}</strong>` : ""),
                   spr: n.spr,
                   rows: [
-                    ["Price", o(n.cost)],
-                    ["Biggest batch", `${n.cap.toLocaleString()} units`],
-                    ["Cooks a year", n.cooks],
+                    [FL_I18N.L("HOUSING_CARS_PRICE"), o(n.cost)],
+                    [FL_I18N.L("DRUGS_BIGGEST_BATCH"), FL_I18N.L("DRUGS_UNITS", { TO_LOCALE_STRING: n.cap.toLocaleString() })],
+                    [FL_I18N.L("DRUGS_COOKS_A_YEAR"), n.cooks],
                     [
-                      "Makes",
+                      FL_I18N.L("DRUGS_MAKES"),
                       H.filter((e) => e.lab <= t)
                         .map((e) => e.n)
                         .join(", "),
                     ],
                     [
-                      "Raid risk",
-                      n.raid > 1 ? "High" : n.raid >= 1 ? "Medium" : n.raid >= 0.7 ? "Lower" : "Low",
+                      FL_I18N.L("DRUGS_RAID_RISK"),
+                      n.raid > 1 ? FL_I18N.L("MY_JOB_HIGH") : n.raid >= 1 ? FL_I18N.L("FERTILITY_AND_MEDIUM") : n.raid >= 0.7 ? FL_I18N.L("DRUGS_LOWER") : FL_I18N.L("MY_JOB_LOW"),
                     ],
                   ],
                   choices:
@@ -854,12 +852,12 @@
                       ? []
                       : [
                           [
-                            `Buy it (${o(n.cost)})`,
+                            FL_I18N.L("SMUGGLING_BUY_IT", { O: o(n.cost) }),
                             () => {
                               if (state.money < n.cost)
                                 return ee(
-                                  "Not Enough Money",
-                                  `The ${n.n.toLowerCase()} costs ${o(n.cost)}. You have ${o(state.money)}.`,
+                                  FL_I18N.L("COUNTERFEIT_NOT_ENOUGH_MONEY"),
+                                  FL_I18N.L("DRUGS_THE_COSTS_YOU_HAVE", { TO_LOWER_CASE: n.n.toLowerCase(), O: o(n.cost), O_2: o(state.money) }),
                                   e("1f4b8"),
                                   oe,
                                 );
@@ -868,13 +866,13 @@
                                 i(t ? "door-open.mp3" : "car-ignition.mp3", 0.7, 1, 0, 2),
                                 i("a16_sndLuxuryPurchaseAsset.wav", 0.6, 1, 400),
                                 say(
-                                  `I bought ${t ? "a" : "a beat-up RV to cook in, like a"} ${t ? n.n.toLowerCase() : "certain chemistry teacher"} for my drug operation.`,
+                                  FL_I18N.L("DRUGS_I_BOUGHT_FOR_MY_DRUG", { VALUE: t ? "a" : FL_I18N.L("DRUGS_A_BEAT_UP_RV_TO"), TO_LOWER_CASE: t ? n.n.toLowerCase() : FL_I18N.L("DRUGS_CERTAIN_CHEMISTRY_TEACHER") }),
                                 ),
                                 ee(
-                                  "New Lab",
-                                  `${n.d}<br><br>You can now make ${H.filter((e) => e.lab <= t)
+                                  FL_I18N.L("DRUGS_NEW_LAB"),
+                                  `${n.d}<br><br>${FL_I18N.L("DRUGS_YOU_CAN_NOW_MAKE", { JOIN: H.filter((e) => e.lab <= t)
                                     .map((e) => e.n.toLowerCase())
-                                    .join(", ")}.`,
+                                    .join(", ") })}`,
                                   n.spr,
                                   oe,
                                 );
@@ -891,15 +889,15 @@
   function ae() {
     const e = Q();
     "function" == typeof syncProfile && syncProfile(),
-      (sTitle.textContent = "BUY SUPPLIES"),
+      (sTitle.textContent = FL_I18N.L("DRUGS_BUY_SUPPLIES_2")),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = X),
       (sList.innerHTML =
-        '<div class="sec">Normal stores</div>' +
+        `<div class="sec">${FL_I18N.L("DRUGS_NORMAL_STORES")}</div>` +
         I.slice(0, 3)
           .map((t) => se(t, e[t.k]))
           .join("") +
-        '<div class="sec">Sketchy</div>' +
+        `<div class="sec">${FL_I18N.L("DRUGS_SKETCHY")}</div>` +
         I.slice(3)
           .map((t) => se(t, e[t.k]))
           .join("")),
@@ -927,29 +925,29 @@
       d = [...l, ...c],
       h =
         "dark" === t
-          ? '<div class="sec">Books</div>' +
+          ? `<div class="sec">${FL_I18N.L("DRUGS_BOOKS")}</div>` +
             E.map(
               (e) =>
-                `<div class="row cf-item" data-bk="${e.id}"><img src="${e.spr}"><div class="t"><b>${e.n}</b><span class="sal">${r.books.includes(e.id) ? "" : o(e.cost)}</span><span>${B(e.p).n} · ${r.read.includes(e.id) ? '<strong class="cf-own">Read</strong>' : r.books.includes(e.id) ? '<strong class="cf-own">You own this</strong>' : `+${e.pts}% knowledge`}</span></div>${DOTS}</div>`,
+                `<div class="row cf-item" data-bk="${e.id}"><img src="${e.spr}"><div class="t"><b>${e.n}</b><span class="sal">${r.books.includes(e.id) ? "" : o(e.cost)}</span><span>${B(e.p).n} · ${r.read.includes(e.id) ? `<strong class="cf-own">${FL_I18N.L("DRUGS_READ")}</strong>` : r.books.includes(e.id) ? `<strong class="cf-own">${FL_I18N.L("COUNTERFEIT_YOU_OWN_THIS")}</strong>` : `+${e.pts}% knowledge`}</span></div>${DOTS}</div>`,
             ).join("")
           : "";
     (sList.innerHTML =
       h +
       (l.length
-        ? '<div class="sec">Equipment</div>' +
+        ? `<div class="sec">${FL_I18N.L("DRUGS_EQUIPMENT")}</div>` +
           l
             .map(
               (e) =>
-                `<div class="row cf-item" data-it="${d.indexOf(e)}"><img src="${e.spr}"><div class="t"><b>${e.n} <em>(${e.type})</em></b><span class="sal">${z(e.k) ? "" : o(e.cost)}</span><span>${z(e.k) ? '<strong class="cf-own">You own this</strong>' : e.d}</span></div>${DOTS}</div>`,
+                `<div class="row cf-item" data-it="${d.indexOf(e)}"><img src="${e.spr}"><div class="t"><b>${e.n} <em>(${e.type})</em></b><span class="sal">${z(e.k) ? "" : o(e.cost)}</span><span>${z(e.k) ? `<strong class="cf-own">${FL_I18N.L("COUNTERFEIT_YOU_OWN_THIS")}</strong>` : e.d}</span></div>${DOTS}</div>`,
             )
             .join("")
         : "") +
       (c.length
-        ? '<div class="sec">Supplies</div>' +
+        ? `<div class="sec">${FL_I18N.L("MINING_AND_SUPPLIES")}</div>` +
           c
             .map(
               (e) =>
-                `<div class="row cf-item" data-it="${d.indexOf(e)}"><img src="${e.spr}"><div class="t"><b>${e.n} <em>(${e.type})</em></b><span class="sal">${o(e.cost)} per unit of product</span><span>You have enough for ${(r.supply[re(e)] || 0).toLocaleString()}${e.q ? ` · quality ${e.q > 0 ? "+" : ""}${e.q}` : ""}${e.speed ? ` · ${e.speed} harvests a year` : ""}</span></div>${DOTS}</div>`,
+                `<div class="row cf-item" data-it="${d.indexOf(e)}"><img src="${e.spr}"><div class="t"><b>${e.n} <em>(${e.type})</em></b><span class="sal">${FL_I18N.L("DRUGS_PER_UNIT_OF_PRODUCT", { O: o(e.cost) })}</span><span>${FL_I18N.L("DRUGS_YOU_HAVE_ENOUGH_FOR", { TO_LOCALE_STRING: (r.supply[re(e)] || 0).toLocaleString(), VALUE: e.q ? ` · quality ${e.q > 0 ? "+" : ""}${e.q}` : "", VALUE_2: e.speed ? FL_I18N.L("DRUGS_HARVESTS_A_YEAR_2", { SPEED: e.speed }) : "" })}</span></div>${DOTS}</div>`,
             )
             .join("")
         : "")),
@@ -962,18 +960,18 @@
                   r = P.includes(e),
                   i = Q()[t],
                   n = re(e),
-                  l = [["Price", r ? o(e.cost) : `${o(e.cost)} per unit of product`]];
-                r || l.push(["You have", `enough for ${(s.supply[n] || 0).toLocaleString()} units`]);
-                e.q && l.push(["Quality", `${e.q > 0 ? "+" : ""}${e.q}`]);
-                e.speed && l.push(["Harvests a year", e.speed]);
-                e.limit && l.push(["Bought this year", `${s.pharmacy || 0} of ${e.limit}`]);
+                  l = [[FL_I18N.L("HOUSING_CARS_PRICE"), r ? o(e.cost) : FL_I18N.L("DRUGS_PER_UNIT_OF_PRODUCT", { O: o(e.cost) })]];
+                r || l.push([FL_I18N.L("COUNTERFEIT_YOU_HAVE"), FL_I18N.L("DRUGS_ENOUGH_FOR_UNITS", { TO_LOCALE_STRING: (s.supply[n] || 0).toLocaleString() })]);
+                e.q && l.push([FL_I18N.L("HOUSING_CARS_QUALITY"), `${e.q > 0 ? "+" : ""}${e.q}`]);
+                e.speed && l.push([FL_I18N.L("DRUGS_HARVESTS_A_YEAR"), e.speed]);
+                e.limit && l.push([FL_I18N.L("DRUGS_BOUGHT_THIS_YEAR"), `${s.pharmacy || 0} of ${e.limit}`]);
                 const c = [10, 50, 250, 1e3],
                   d = r
                     ? z(e.k)
                       ? []
-                      : [[`Buy it (${o(e.cost)})`, () => ce(e, 1, t)]]
+                      : [[FL_I18N.L("SMUGGLING_BUY_IT", { O: o(e.cost) }), () => ce(e, 1, t)]]
                     : c.map((a) => [
-                        `Buy enough for ${a.toLocaleString()} (${o(a * e.cost)})`,
+                        FL_I18N.L("DRUGS_BUY_ENOUGH_FOR", { TO_LOCALE_STRING: a.toLocaleString(), O: o(a * e.cost) }),
                         () => ce(e, a, t),
                       ]);
                 F({
@@ -1001,25 +999,25 @@
                   h = l
                     ? c
                       ? []
-                      : [["Read it now", () => le(t, r)]]
+                      : [[FL_I18N.L("MILEV_GENERAL_READ_IT_NOW"), () => le(t, r)]]
                     : [
                         [
-                          `Buy it (${o(t.cost)})`,
+                          FL_I18N.L("SMUGGLING_BUY_IT", { O: o(t.cost) }),
                           () => {
                             if (state.money < t.cost)
                               return ee(
-                                "Not Enough Money",
-                                `The book costs ${o(t.cost)}. You have ${o(state.money)}.`,
+                                FL_I18N.L("COUNTERFEIT_NOT_ENOUGH_MONEY"),
+                                FL_I18N.L("DRUGS_THE_BOOK_COSTS_YOU_HAVE", { O: o(t.cost), O_2: o(state.money) }),
                                 e("1f4b8"),
                                 r,
                               );
                             s(t.cost),
                               n.books.push(t.id),
                               i("coins-change.mp3", 0.6),
-                              say(`I bought "${t.n}" on the dark web.`),
+                              say(FL_I18N.L("DRUGS_I_BOUGHT_ON_THE_DARK", { N: t.n })),
                               ee(
-                                "Bought",
-                                `"${t.n}" shows up in a plain brown package. Read it from Study.`,
+                                FL_I18N.L("MARKET_HORSES_BOUGHT"),
+                                FL_I18N.L("DRUGS_SHOWS_UP_IN_A_PLAIN", { N: t.n }),
                                 t.spr,
                                 r,
                               );
@@ -1027,17 +1025,17 @@
                         ],
                       ];
                 F({
-                  tag: "Dark Web",
+                  tag: FL_I18N.L("ARTTHEFT_DARK_WEB"),
                   iconSrc: t.spr,
                   title: t.n,
                   close: r,
                   spr: t.spr,
-                  lead: `A guide to making ${d.n.toLowerCase()}.${c ? '<br><br><strong class="cf-own">You\'ve read this one cover to cover.</strong>' : ""}`,
+                  lead: FL_I18N.L("DRUGS_A_GUIDE_TO_MAKING", { TO_LOWER_CASE: d.n.toLowerCase(), VALUE: c ? '<br><br><strong class="cf-own">You\'ve read this one cover to cover.</strong>' : "" }),
                   rows: [
-                    ["Teaches", d.n],
-                    ["Knowledge", `+${t.pts}%`],
-                    ["Price", o(t.cost)],
-                    [`Your ${d.n.toLowerCase()} knowledge`, `${j(t.p)}%`],
+                    [FL_I18N.L("DRUGS_TEACHES"), d.n],
+                    [FL_I18N.L("DRUGS_KNOWLEDGE"), `+${t.pts}%`],
+                    [FL_I18N.L("HOUSING_CARS_PRICE"), o(t.cost)],
+                    [FL_I18N.L("DRUGS_YOUR_KNOWLEDGE", { TO_LOWER_CASE: d.n.toLowerCase() }), `${j(t.p)}%`],
                   ],
                   choices: h,
                 });
@@ -1053,33 +1051,33 @@
   function ne() {
     const t = a();
     "function" == typeof syncProfile && syncProfile(),
-      (sTitle.textContent = "STUDY"),
+      (sTitle.textContent = FL_I18N.L("DRUGS_STUDY")),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = X);
     const o = 3 - t.year.reads,
       s = E.filter((e) => t.books.includes(e.id));
     (sList.innerHTML =
-      `<div class="rt-step">${o > 0 ? `You can read ${o} more book${1 === o ? "" : "s"} this year` : "You're done reading for this year"}</div><div class="sec">What you know</div>` +
+      `<div class="rt-step">${o > 0 ? FL_I18N.L("DRUGS_YOU_CAN_READ_MORE_BOOK", { O: o, VALUE: 1 === o ? "" : "s" }) : FL_I18N.L("DRUGS_YOU_RE_DONE_READING_FOR")}</div><div class="sec">${FL_I18N.L("DRUGS_WHAT_YOU_KNOW")}</div>` +
       H.map(
         (e) =>
           `<div class="row cf-item dis dg-k"><img src="${e.ico}"><div class="t"><b>${e.n} <em>(${j(e.k)}%)</em></b>${((
             e,
           ) => {
             const t = j(e);
-            return `<div class="rel">Knowledge <i><u style="width:${Math.max(t, 2)}%;background:${t >= 100 ? "#2fa03b" : t >= 50 ? "#f5841f" : "#b3261e"}"></u></i></div>`;
+            return `<div class="rel">${FL_I18N.L("DRUGS_KNOWLEDGE")} <i><u style="width:${Math.max(t, 2)}%;background:${t >= 100 ? "#2fa03b" : t >= 50 ? "#f5841f" : "#b3261e"}"></u></i></div>`;
           })(
             e.k,
-          )}<span>${j(e.k) >= 100 ? "You know it inside out" : j(e.k) >= 50 ? "Good enough to make it, not to perfect it" : "You can't make it until this bar is half full"}</span></div></div>`,
+          )}<span>${j(e.k) >= 100 ? FL_I18N.L("DRUGS_YOU_KNOW_IT_INSIDE_OUT") : j(e.k) >= 50 ? FL_I18N.L("DRUGS_GOOD_ENOUGH_TO_MAKE_IT") : FL_I18N.L("DRUGS_YOU_CAN_T_MAKE_IT")}</span></div></div>`,
       ).join("") +
-      '<div class="sec">Your books</div>' +
+      `<div class="sec">${FL_I18N.L("DRUGS_YOUR_BOOKS")}</div>` +
       (s.length
         ? s
             .map(
               (e) =>
-                `<div class="row cf-item${t.read.includes(e.id) ? " dis" : ""}" data-rd="${e.id}"><img src="${e.spr}"><div class="t"><b>${e.n}</b><span>${B(e.p).n} · ${t.read.includes(e.id) ? "Already read" : `+${e.pts}% knowledge`}</span></div>${t.read.includes(e.id) ? "" : DOTS}</div>`,
+                `<div class="row cf-item${t.read.includes(e.id) ? " dis" : ""}" data-rd="${e.id}"><img src="${e.spr}"><div class="t"><b>${e.n}</b><span>${B(e.p).n} · ${t.read.includes(e.id) ? FL_I18N.L("DRUGS_ALREADY_READ") : `+${e.pts}% knowledge`}</span></div>${t.read.includes(e.id) ? "" : DOTS}</div>`,
             )
             .join("")
-        : `<div class="row cf-item dis"><img src="${e("1f4bb")}"><div class="t"><b>No books yet</b><span>Buy them on the dark web (Buy Supplies → The Dark Web)</span></div></div>`)),
+        : `<div class="row cf-item dis"><img src="${e("1f4bb")}"><div class="t"><b>${FL_I18N.L("DRUGS_NO_BOOKS_YET")}</b><span>${FL_I18N.L("DRUGS_BUY_THEM_ON_THE_DARK")}</span></div></div>`)),
       sList.querySelectorAll("[data-rd]").forEach(
         (e) =>
           (e.onclick = () => {
@@ -1098,17 +1096,17 @@
     const o = a(),
       s = B(e.p);
     if (o.year.reads >= 3)
-      return ee("Too Tired", "You've already read 3 books this year. Your brain needs a break.", e.spr, t);
+      return ee(FL_I18N.L("DRUGS_TOO_TIRED"), FL_I18N.L("DRUGS_YOU_VE_ALREADY_READ_3"), e.spr, t);
     o.year.reads++, o.read.push(e.id);
     const r = j(e.p);
     o.know[e.p] = Math.min(100, (o.know[e.p] || 0) + e.pts);
     const i = j(e.p);
     jCard({
-      tag: "Study",
+      tag: FL_I18N.L("DRUGS_STUDY_2"),
       iconSrc: e.spr,
-      title: `Reading "${e.n}"`,
-      lead: "You stay up all night reading, taking notes in the margins.",
-      choices: [["Done", () => {}]],
+      title: FL_I18N.L("DRUGS_READING", { N: e.n }),
+      lead: FL_I18N.L("DRUGS_YOU_STAY_UP_ALL_NIGHT"),
+      choices: [[FL_I18N.L("MAFIA_DONE"), () => {}]],
     });
     const n = ev.querySelector(".jcw"),
       l = ev.querySelector('[data-c="0"]');
@@ -1116,7 +1114,7 @@
       (l.onclick = null),
       l.insertAdjacentHTML(
         "beforebegin",
-        `<div class="cf-cap">${s.n} knowledge</div><div class="cf-prog"><u style="width:${r}%"></u></div><div class="cf-cap dg-kpct">${r}%</div>`,
+        `<div class="cf-cap">${FL_I18N.L("DRUGS_KNOWLEDGE_2", { N: s.n })}</div><div class="cf-prog"><u style="width:${r}%"></u></div><div class="cf-cap dg-kpct">${r}%</div>`,
       );
     const c = n.querySelector(".cf-prog u"),
       d = n.querySelector(".dg-kpct");
@@ -1132,14 +1130,14 @@
           h < i)
         )
           return setTimeout(p, 70);
-        say(`I read "${e.n}". My ${s.n.toLowerCase()} knowledge is at ${i}%.`),
-          (n.querySelector("h4 span").textContent = "Finished"),
+        say(FL_I18N.L("DRUGS_I_READ_MY_KNOWLEDGE_IS", { N: e.n, TO_LOWER_CASE: s.n.toLowerCase(), I: i })),
+          (n.querySelector("h4 span").textContent = FL_I18N.L("DRUGS_FINISHED")),
           (n.querySelector(".lead").innerHTML =
             i >= 100
-              ? `You know everything there is to know about ${s.n.toLowerCase()}.`
+              ? FL_I18N.L("DRUGS_YOU_KNOW_EVERYTHING_THERE_IS", { TO_LOWER_CASE: s.n.toLowerCase() })
               : i >= 50
-                ? `You know enough to make ${s.n.toLowerCase()} now. Keep reading to perfect it.`
-                : "You're getting there, but you still can't make it. You need at least 50%."),
+                ? FL_I18N.L("DRUGS_YOU_KNOW_ENOUGH_TO_MAKE", { TO_LOWER_CASE: s.n.toLowerCase() })
+                : FL_I18N.L("DRUGS_YOU_RE_GETTING_THERE_BUT")),
           l.classList.remove("cf-hide"),
           (l.onclick = () => {
             evWrap.classList.remove("open"), t();
@@ -1155,7 +1153,7 @@
       h = I.find((e) => e.k === n),
       u = re(t);
     if (state.money < d)
-      return ee("Not Enough Money", `That costs ${o(d)}. You have ${o(state.money)}.`, e("1f4b8"), () =>
+      return ee(FL_I18N.L("COUNTERFEIT_NOT_ENOUGH_MONEY"), FL_I18N.L("DRUGS_THAT_COSTS_YOU_HAVE", { O: o(d), O_2: o(state.money) }), e("1f4b8"), () =>
         ie(n),
       );
     if (t.limit) {
@@ -1166,8 +1164,8 @@
         return (
           K(4),
           ee(
-            "Not So Fast",
-            `The pharmacist squints at you. "That's a lot of cold medicine." They'll only sell you ${Math.max(0, t.limit - l.pharmacy)} more this year. Try the other pharmacies... or other suppliers.`,
+            FL_I18N.L("DRUGS_NOT_SO_FAST"),
+            FL_I18N.L("DRUGS_THE_PHARMACIST_SQUINTS_AT_YOU", { MAX: Math.max(0, t.limit - l.pharmacy) }),
             t.spr,
             () => ie(n),
           )
@@ -1176,20 +1174,20 @@
     }
     return "dealer" === n && chance(0.06)
       ? (s(d),
-        say("A dealer ripped me off."),
+        say(FL_I18N.L("DRUGS_A_DEALER_RIPPED_ME_OFF")),
         ee(
-          "Ripped Off",
-          `The dealer took your ${o(d)} and never came back with the goods.`,
+          FL_I18N.L("ARTTHEFT_RIPPED_OFF"),
+          FL_I18N.L("DRUGS_THE_DEALER_TOOK_YOUR_AND", { O: o(d) }),
           e("1f575-fe0f"),
           () => ie(n),
         ))
       : "dark" === n && chance(0.07)
         ? (s(d),
           K(6),
-          say("Customs seized a package I ordered on the dark web."),
+          say(FL_I18N.L("DRUGS_CUSTOMS_SEIZED_A_PACKAGE_I")),
           ee(
-            "Package Seized",
-            `Customs seized your package. You're out ${o(d)}, and someone may be looking at the address.`,
+            FL_I18N.L("DRUGS_PACKAGE_SEIZED"),
+            FL_I18N.L("DRUGS_CUSTOMS_SEIZED_YOUR_PACKAGE_YOU", { O: o(d) }),
             e("1f4bb"),
             () => ie(n),
           ))
@@ -1199,13 +1197,13 @@
           c ? l.gear.push(t.k) : (l.supply[u] = (l.supply[u] || 0) + r),
           h.heat && K(h.heat + Math.min(8, Math.floor(d / 1e5))),
           say(
-            `I bought ${c ? `a ${t.n.toLowerCase()}` : `${t.n.toLowerCase()} (enough for ${r.toLocaleString()})`} at ${Q()[n]}.`,
+            FL_I18N.L("DRUGS_I_BOUGHT_AT", { VALUE: c ? `a ${t.n.toLowerCase()}` : FL_I18N.L("DRUGS_ENOUGH_FOR", { TO_LOWER_CASE: t.n.toLowerCase(), TO_LOCALE_STRING: r.toLocaleString() }), Q: Q()[n] }),
           ),
           void ee(
-            "Bought",
+            FL_I18N.L("MARKET_HORSES_BOUGHT"),
             c
-              ? `You set up the ${t.n} in your lab.`
-              : `You now have enough ${t.n} for ${l.supply[u].toLocaleString()} units of product.`,
+              ? FL_I18N.L("DRUGS_YOU_SET_UP_THE_IN", { N: t.n })
+              : FL_I18N.L("DRUGS_YOU_NOW_HAVE_ENOUGH_FOR", { N: t.n, TO_LOCALE_STRING: l.supply[u].toLocaleString() }),
             t.spr,
             () => ie(n),
           ));
@@ -1242,24 +1240,24 @@
   function we() {
     const e = A();
     "function" == typeof syncProfile && syncProfile(),
-      (sTitle.textContent = "GROW & COOK"),
+      (sTitle.textContent = FL_I18N.L("DRUGS_GROW_COOK_2")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = X),
       (sList.innerHTML =
-        `<div class="row cf-item dis dg-k"><img src="${O}"><div class="t"><b>${e.n}</b><span>${fe()} cook${1 === fe() ? "" : "s"} and ${pe()} harvest${1 === pe() ? "" : "s"} left this year · batches up to ${e.cap.toLocaleString()}</span></div></div><div class="sec">What you can make</div>` +
+        `<div class="row cf-item dis dg-k"><img src="${O}"><div class="t"><b>${e.n}</b><span>${FL_I18N.L("DRUGS_COOK_AND_HARVEST_LEFT_THIS", { FE: fe(), VALUE: 1 === fe() ? "" : "s", PE: pe(), VALUE_2: 1 === pe() ? "" : "s", TO_LOCALE_STRING: e.cap.toLocaleString() })}</span></div></div><div class="sec">${FL_I18N.L("DRUGS_WHAT_YOU_CAN_MAKE")}</div>` +
         H.map((e) => {
           const t = de(e),
             a = D(e.k),
             s = R(e.k),
             r = a
               ? t.length
-                ? `<strong class="cf-no">Needs ${t.join(", ")}</strong>`
+                ? `<strong class="cf-no">${FL_I18N.L("DRUGS_NEEDS", { JOIN: t.join(", ") })}</strong>`
                 : ge(e)
-                  ? '<strong class="cf-own">Ready to make</strong>'
-                  : '<strong class="cf-no">Done for this year</strong>'
-              : '<strong class="cf-no">Locked: read the books or hire a chemist</strong>';
-          return `<div class="row cf-item" data-ck="${e.k}"><img src="${e.ico}" style="object-fit:contain"><div class="t"><b>${e.n}</b><span class="sal">${o(Se(e, 50))} per ${e.unit}</span><div class="rel">Knowledge <i><u style="width:${Math.max(s, 2)}%;background:${ye(s)}"></u></i></div><span>${r}</span></div>${DOTS}</div>`;
+                  ? `<strong class="cf-own">${FL_I18N.L("DRUGS_READY_TO_MAKE")}</strong>`
+                  : `<strong class="cf-no">${FL_I18N.L("GANG_DONE_FOR_THIS_YEAR")}</strong>`
+              : `<strong class="cf-no">${FL_I18N.L("DRUGS_LOCKED_READ_THE_BOOKS_OR")}</strong>`;
+          return `<div class="row cf-item" data-ck="${e.k}"><img src="${e.ico}" style="object-fit:contain"><div class="t"><b>${e.n}</b><span class="sal">${FL_I18N.L("DRUGS_PER", { O: o(Se(e, 50)), UNIT: e.unit })}</span><div class="rel">${FL_I18N.L("DRUGS_KNOWLEDGE")} <i><u style="width:${Math.max(s, 2)}%;background:${ye(s)}"></u></i></div><span>${r}</span></div>${DOTS}</div>`;
         }).join("")),
       sList.querySelectorAll("[data-ck]").forEach(
         (e) =>
@@ -1304,17 +1302,17 @@
       d = c.reduce((e, t) => e + t.cost, 0),
       h = [
         [
-          "Knowledge",
-          `<strong style="color:${ye(j(t.k))}">${j(t.k)}%</strong>${W("chemist") ? " (your chemist covers you)" : ""}`,
+          FL_I18N.L("DRUGS_KNOWLEDGE"),
+          `<strong style="color:${ye(j(t.k))}">${j(t.k)}%</strong>${W("chemist") ? FL_I18N.L("DRUGS_YOUR_CHEMIST_COVERS_YOU") : ""}`,
         ],
       ];
     if (
       (t.lab &&
         h.push([
-          "Lab",
+          FL_I18N.L("DRUGS_LAB"),
           Y() >= t.lab
             ? `<strong class="cf-own">${r.n}</strong>`
-            : `<strong class="cf-no">Needs a ${C[t.lab].n.toLowerCase()}</strong>`,
+            : `<strong class="cf-no">${FL_I18N.L("DRUGS_NEEDS_A", { TO_LOWER_CASE: C[t.lab].n.toLowerCase() })}</strong>`,
         ]),
       t.gear)
     ) {
@@ -1322,52 +1320,52 @@
       h.push([
         e.n,
         z(t.gear)
-          ? '<strong class="cf-own">You own it</strong>'
+          ? `<strong class="cf-own">${FL_I18N.L("DRUGS_YOU_OWN_IT")}</strong>`
           : `<strong class="cf-no">${o(e.cost)}</strong>`,
       ]);
     }
     t.chemist &&
       h.push([
-        "Chemist",
+        FL_I18N.L("AVATAR_AND_CHEMIST"),
         W("chemist")
-          ? '<strong class="cf-own">Hired</strong>'
-          : '<strong class="cf-no">You need one</strong>',
+          ? `<strong class="cf-own">${FL_I18N.L("CRIME_AND_HIRED")}</strong>`
+          : `<strong class="cf-no">${FL_I18N.L("DRUGS_YOU_NEED_ONE")}</strong>`,
       ]);
     for (const e of t.needs) {
       const t = ue(e);
       h.push([
-        "seed" === e ? "Seeds" : "fert" === e ? "Fertilizer" : q.find((t) => t.k === e).n,
-        t ? `enough for ${t.toLocaleString()}` : '<strong class="cf-no">None</strong>',
+        "seed" === e ? FL_I18N.L("DRUGS_SEEDS") : "fert" === e ? FL_I18N.L("DRUGS_FERTILIZER") : q.find((t) => t.k === e).n,
+        t ? FL_I18N.L("DRUGS_ENOUGH_FOR_2", { TO_LOCALE_STRING: t.toLocaleString() }) : `<strong class="cf-no">${FL_I18N.L("JOBS_NONE")}</strong>`,
       ]);
     }
-    h.push([t.grow ? "Harvests left" : "Cooks left", `${ge(t)} this year`]);
+    h.push([t.grow ? FL_I18N.L("DRUGS_HARVESTS_LEFT") : FL_I18N.L("DRUGS_COOKS_LEFT"), FL_I18N.L("DRUGS_THIS_YEAR", { GE: ge(t) })]);
     const u = [];
     n
       ? (c.length &&
           u.push([
-            `Quick buy the ingredients (${o(d)})`,
+            FL_I18N.L("DRUGS_QUICK_BUY_THE_INGREDIENTS", { O: o(d) }),
             () =>
               (function (t, r, n) {
                 const l = a();
                 F({
-                  tag: "Quick Buy",
+                  tag: FL_I18N.L("DRUGS_QUICK_BUY"),
                   iconSrc: O,
-                  title: "Buy Ingredients?",
+                  title: FL_I18N.L("DRUGS_BUY_INGREDIENTS"),
                   close: () => ke(t),
                   spr: O,
-                  lead: `Are you sure you want to buy all the ingredients to make ${_(t, A().cap)}? This will cost you <strong class="dg-money">${o(n)}</strong>.`,
+                  lead: `${FL_I18N.L("DRUGS_ARE_YOU_SURE_YOU_WANT_2", { VALUE: _(t, A().cap) })} <strong class="dg-money">${o(n)}</strong>.`,
                   rows: r.map((e) => [
                     e.it.n,
-                    P.includes(e.it) ? o(e.cost) : `enough for ${e.n.toLocaleString()} · ${o(e.cost)}`,
+                    P.includes(e.it) ? o(e.cost) : FL_I18N.L("DRUGS_ENOUGH_FOR_3", { TO_LOCALE_STRING: e.n.toLocaleString(), O: o(e.cost) }),
                   ]),
                   choices: [
                     [
-                      "Buy it all",
+                      FL_I18N.L("DRUGS_BUY_IT_ALL"),
                       () => {
                         if (state.money < n)
                           return ee(
-                            "Not Enough Money",
-                            `The ingredients cost ${o(n)}. You have ${o(state.money)}.`,
+                            FL_I18N.L("COUNTERFEIT_NOT_ENOUGH_MONEY"),
+                            FL_I18N.L("DRUGS_THE_INGREDIENTS_COST_YOU_HAVE", { O: o(n), O_2: o(state.money) }),
                             e("1f4b8"),
                             () => ke(t),
                           );
@@ -1384,11 +1382,11 @@
                         K(a),
                           i("a16_sndChaChing.wav", 1),
                           i("coins-change.mp3", 0.6, 1, 200),
-                          say(`I bought everything I needed to make ${t.n.toLowerCase()} for ${o(n)}.`),
+                          say(FL_I18N.L("DRUGS_I_BOUGHT_EVERYTHING_I_NEEDED", { TO_LOWER_CASE: t.n.toLowerCase(), O: o(n) })),
                           ke(t);
                       },
                     ],
-                    ["No", () => ke(t)],
+                    [FL_I18N.L("WAR_AND_NO"), () => ke(t)],
                   ],
                 });
               })(t, c, d),
@@ -1396,7 +1394,7 @@
         !l.length &&
           ge(t) &&
           u.push([
-            t.grow ? "Grow it" : "Cook it",
+            t.grow ? FL_I18N.L("DRUGS_GROW_IT") : FL_I18N.L("DRUGS_COOK_IT"),
             () =>
               "weed" === t.k
                 ? (function (e) {
@@ -1404,13 +1402,13 @@
                       o = he("seed").filter((e) => t.supply[re(e)] > 0),
                       s = he("fert").filter((e) => t.supply[re(e)] > 0);
                     F({
-                      tag: "Grow",
+                      tag: FL_I18N.L("DRUGS_GROW"),
                       iconSrc: f("#7d5ba6"),
-                      title: "Seeds and Fertilizer",
+                      title: FL_I18N.L("DRUGS_SEEDS_AND_FERTILIZER"),
                       close: () => ke(e),
-                      lead: "Better seeds and fertilizer cost more, but grow better weed that sells for more and draws more customers.",
-                      html: `<label class="hr-lab">Seeds:</label><div class="hr-sel"><select id="dgSeed">${o.map((e, o) => `<option value="${o}">${e.n} (${t.supply[re(e)].toLocaleString()} lbs)</option>`).join("")}</select></div><label class="hr-lab">Fertilizer:</label><div class="hr-sel"><select id="dgFert">${s.map((e, o) => `<option value="${o}">${e.n} (${t.supply[re(e)].toLocaleString()} lbs)</option>`).join("")}</select></div>`,
-                      choices: [["Next", () => {}]],
+                      lead: FL_I18N.L("DRUGS_BETTER_SEEDS_AND_FERTILIZER_COST"),
+                      html: `<label class="hr-lab">${FL_I18N.L("DRUGS_SEEDS_2")}</label><div class="hr-sel"><select id="dgSeed">${o.map((e, o) => `<option value="${o}">${FL_I18N.L("DRUGS_LBS", { N: e.n, TO_LOCALE_STRING: t.supply[re(e)].toLocaleString() })}</option>`).join("")}</select></div><label class="hr-lab">${FL_I18N.L("DRUGS_FERTILIZER_2")}</label><div class="hr-sel"><select id="dgFert">${s.map((e, o) => `<option value="${o}">${FL_I18N.L("DRUGS_LBS", { N: e.n, TO_LOCALE_STRING: t.supply[re(e)].toLocaleString() })}</option>`).join("")}</select></div>`,
+                      choices: [[FL_I18N.L("MONEY_AND_NEXT"), () => {}]],
                     });
                     ev.querySelector('[data-c="0"]').onclick = () => {
                       const t = o[+document.getElementById("dgSeed").value],
@@ -1420,9 +1418,9 @@
                   })(t)
                 : be(t, {}),
           ]))
-      : u.push(["Study", ne], ["Hire a chemist", () => at(N.find((e) => "chemist" === e.k))]),
+      : u.push([FL_I18N.L("DRUGS_STUDY_2"), ne], [FL_I18N.L("DRUGS_HIRE_A_CHEMIST"), () => at(N.find((e) => "chemist" === e.k))]),
       F({
-        tag: "Grow & Cook",
+        tag: FL_I18N.L("DRUGS_GROW_COOK"),
         iconSrc: O,
         title: t.n,
         close: we,
@@ -1430,7 +1428,7 @@
         rows: h,
         lead: n
           ? t.d
-          : `You don't know how to make ${t.n.toLowerCase()} yet. Read the books until your knowledge bar is at least half full (${j(t.k)}% of 50%), or hire a chemist who already knows.`,
+          : FL_I18N.L("DRUGS_YOU_DON_T_KNOW_HOW", { TO_LOWER_CASE: t.n.toLowerCase(), J: j(t.k) }),
         choices: u,
       });
   }
@@ -1440,11 +1438,11 @@
       c = Math.min(r.cap, ...t.needs.map((e) => (o[e] ? s.supply[re(o[e])] : ue(e)))),
       d = [...new Set([5, 25, 100, 500, 2500].filter((e) => e < c).concat(c))].filter((e) => e > 0);
     jCard({
-      tag: t.grow ? "Grow" : "Cook",
+      tag: t.grow ? FL_I18N.L("DRUGS_GROW") : FL_I18N.L("DRUGS_COOK"),
       iconSrc: t.ico,
-      title: "How much?",
+      title: FL_I18N.L("DRUGS_HOW_MUCH"),
       close: () => ke(t),
-      lead: `Your ${r.n.toLowerCase()} can handle up to ${r.cap.toLocaleString()} at a time. Your supplies cover ${c.toLocaleString()}.`,
+      lead: FL_I18N.L("DRUGS_YOUR_CAN_HANDLE_UP_TO", { TO_LOWER_CASE: r.n.toLowerCase(), TO_LOCALE_STRING: r.cap.toLocaleString(), TO_LOCALE_STRING_2: c.toLocaleString() }),
       choices: d.map((s) => [
         _(t, s),
         () =>
@@ -1474,11 +1472,11 @@
               u = !t.grow && chance("rv" === c.k ? 0.04 : 0.015),
               p = ve[t.k].map((e) => e.replace("{fert}", s.fert ? s.fert.n : "fertilizer"));
             jCard({
-              tag: t.grow ? "Grow" : "Cook",
+              tag: t.grow ? FL_I18N.L("DRUGS_GROW") : FL_I18N.L("DRUGS_COOK"),
               iconSrc: O,
               title: t.grow ? "Growing..." : "Cooking...",
-              lead: `${_(t, o)} in your ${c.n.toLowerCase()}.`,
-              choices: [["Done", () => {}]],
+              lead: FL_I18N.L("DRUGS_IN_YOUR", { VALUE: _(t, o), TO_LOWER_CASE: c.n.toLowerCase() }),
+              choices: [[FL_I18N.L("MAFIA_DONE"), () => {}]],
             });
             const f = ev.querySelector(".jcw"),
               g = ev.querySelector('[data-c="0"]');
@@ -1520,18 +1518,18 @@
                               )
                                 return (
                                   say(
-                                    `My ${o.n.toLowerCase()} caught fire while I was cooking ${t.n.toLowerCase()}, and I didn't make it out.`,
+                                    FL_I18N.L("DRUGS_MY_CAUGHT_FIRE_WHILE_I", { TO_LOWER_CASE: o.n.toLowerCase(), TO_LOWER_CASE_2: t.n.toLowerCase() }),
                                   ),
-                                  setTimeout(() => die("a fire in a drug lab"), 400)
+                                  setTimeout(() => die(FL_I18N.L("DRUGS_A_FIRE_IN_A_DRUG")), 400)
                                 );
                               say(
-                                `My ${o.n.toLowerCase()} caught fire while I was cooking ${t.n.toLowerCase()}.`,
+                                FL_I18N.L("DRUGS_MY_CAUGHT_FIRE_WHILE_I_2", { TO_LOWER_CASE: o.n.toLowerCase(), TO_LOWER_CASE_2: t.n.toLowerCase() }),
                               ),
                                 jCard({
-                                  tag: "Cook",
+                                  tag: FL_I18N.L("DRUGS_COOK"),
                                   iconSrc: e("1f525"),
-                                  title: "Fire!",
-                                  lead: `Something in the ${o.n.toLowerCase()} catches fire. You stumble out coughing and burned. The whole batch is ruined, and the smoke can be seen for miles.`,
+                                  title: FL_I18N.L("BUSINESSES_AND_FIRE"),
+                                  lead: FL_I18N.L("DRUGS_SOMETHING_IN_THE_CATCHES_FIRE", { TO_LOWER_CASE: o.n.toLowerCase() }),
                                   ok: we,
                                 });
                             })(t),
@@ -1553,10 +1551,10 @@
                   K(1 + Math.floor(o / 1e3)),
                   say(`I ${t.grow ? "grew" : "cooked"} ${_(t, e)}.`),
                   i("paper-shuffle.mp3", 0.6, 1, 0, 1.6),
-                  (f.querySelector("h4 span").textContent = t.grow ? "Harvested" : "Batch Done"),
-                  (w.textContent = "Done!"),
+                  (f.querySelector("h4 span").textContent = t.grow ? FL_I18N.L("DRUGS_HARVESTED") : FL_I18N.L("DRUGS_BATCH_DONE")),
+                  (w.textContent = FL_I18N.L("COUNTERFEIT_DONE")),
                   (f.querySelector(".lead").innerHTML =
-                    `${_(t, e)} ${t.grow ? "harvested" : "made"}.${h ? ` ${h.toLocaleString()} came out bad and went in the trash.` : ""}<br><br><b>Quality:</b> <span style="color:${V(d)}">${U(d)} (${d}%)</span>`),
+                    `${_(t, e)} ${t.grow ? "harvested" : "made"}.${h ? FL_I18N.L("DRUGS_CAME_OUT_BAD_AND_WENT", { TO_LOCALE_STRING: h.toLocaleString() }) : ""}<br><br><b>${FL_I18N.L("FERTILITY_AND_QUALITY")}</b> <span style="color:${V(d)}">${U(d)} (${d}%)</span>`),
                   g.classList.remove("cf-hide"),
                   (g.onclick = () => {
                     evWrap.classList.remove("open"), we();
@@ -1579,46 +1577,46 @@
   }
   const ve = {
       weed: [
-        "Planting the seeds",
+        FL_I18N.L("DRUGS_PLANTING_THE_SEEDS"),
         "Feeding them {fert}",
-        "Growing under the lights",
-        "Trimming and drying",
-        "Bagging it up",
+        FL_I18N.L("DRUGS_GROWING_UNDER_THE_LIGHTS"),
+        FL_I18N.L("DRUGS_TRIMMING_AND_DRYING"),
+        FL_I18N.L("DRUGS_BAGGING_IT_UP"),
       ],
       shrooms: [
-        "Mixing the spores into the substrate",
-        "Waiting in the dark",
-        "Picking the flushes",
-        "Drying them out",
-        "Bagging them up",
+        FL_I18N.L("DRUGS_MIXING_THE_SPORES_INTO_THE"),
+        FL_I18N.L("DRUGS_WAITING_IN_THE_DARK"),
+        FL_I18N.L("DRUGS_PICKING_THE_FLUSHES"),
+        FL_I18N.L("DRUGS_DRYING_THEM_OUT"),
+        FL_I18N.L("DRUGS_BAGGING_THEM_UP"),
       ],
       pills: [
-        "Measuring out the Velmora",
-        "Mixing in the binder",
-        "Running the pill press",
-        "Counting pills",
-        "Bagging them up",
+        FL_I18N.L("DRUGS_MEASURING_OUT_THE_VELMORA"),
+        FL_I18N.L("DRUGS_MIXING_IN_THE_BINDER"),
+        FL_I18N.L("DRUGS_RUNNING_THE_PILL_PRESS"),
+        FL_I18N.L("DRUGS_COUNTING_PILLS"),
+        FL_I18N.L("DRUGS_BAGGING_THEM_UP"),
       ],
       crystal: [
-        "Setting up the glassware",
-        "Mixing the Zephrol and Kreylon",
-        "Adding the Vaxite",
-        "Letting it crystallize",
-        "Breaking it up and bagging it",
+        FL_I18N.L("DRUGS_SETTING_UP_THE_GLASSWARE"),
+        FL_I18N.L("DRUGS_MIXING_THE_ZEPHROL_AND_KREYLON"),
+        FL_I18N.L("DRUGS_ADDING_THE_VAXITE"),
+        FL_I18N.L("DRUGS_LETTING_IT_CRYSTALLIZE"),
+        FL_I18N.L("DRUGS_BREAKING_IT_UP_AND_BAGGING"),
       ],
       heroin: [
-        "Unpacking the resin",
-        "Treating it with Ardolin",
-        "Drying it out",
-        "Pressing it into bricks",
-        "Wrapping it up",
+        FL_I18N.L("DRUGS_UNPACKING_THE_RESIN"),
+        FL_I18N.L("DRUGS_TREATING_IT_WITH_ARDOLIN"),
+        FL_I18N.L("DRUGS_DRYING_IT_OUT"),
+        FL_I18N.L("DRUGS_PRESSING_IT_INTO_BRICKS"),
+        FL_I18N.L("DRUGS_WRAPPING_IT_UP"),
       ],
       fent: [
-        "Suiting up",
-        "The chemist measures the Nexathyl",
-        "Adding the Torvane under the hood",
-        "Drying it out",
-        "Packing it in sealed bags",
+        FL_I18N.L("DRUGS_SUITING_UP"),
+        FL_I18N.L("DRUGS_THE_CHEMIST_MEASURES_THE_NEXATHYL"),
+        FL_I18N.L("DRUGS_ADDING_THE_TORVANE_UNDER_THE"),
+        FL_I18N.L("DRUGS_DRYING_IT_OUT"),
+        FL_I18N.L("DRUGS_PACKING_IT_IN_SEALED_BAGS"),
       ],
     },
     xe = { grow: ["water-spray.mp3", "plant-snip.mp3"], cook: ["lab-bubbling.mp3", "gas-burner.mp3"] };
@@ -1635,16 +1633,16 @@
     const e = a(),
       t = H.filter((t) => (e.stash[t.k] || {}).n > 0);
     "function" == typeof syncProfile && syncProfile(),
-      (sTitle.textContent = "SELL PRODUCT"),
+      (sTitle.textContent = FL_I18N.L("DRUGS_SELL_PRODUCT_2")),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = X),
       (sList.innerHTML =
-        '<div class="sec">Your product</div>' +
+        `<div class="sec">${FL_I18N.L("DRUGS_YOUR_PRODUCT")}</div>` +
         t
           .map((t) => {
             const a = e.stash[t.k],
               s = a.q;
-            return `<div class="row cf-item" data-sl="${t.k}"><img src="${t.ico}"><div class="t"><b>${_(t, a.n)}</b><span class="dg-line"><span style="color:${V(s)};font-weight:800">${U(s)}</span> · street price ${o(Se(t, s))} each</span><span class="dg-line">${Ce("sold", t.k, Le(t, s)).toLocaleString()} street customers left this year</span></div>${DOTS}</div>`;
+            return `<div class="row cf-item" data-sl="${t.k}"><img src="${t.ico}"><div class="t"><b>${_(t, a.n)}</b><span class="dg-line"><span style="color:${V(s)};font-weight:800">${U(s)}</span> ${FL_I18N.L("DRUGS_STREET_PRICE_EACH", { O: o(Se(t, s)) })}</span><span class="dg-line">${FL_I18N.L("DRUGS_STREET_CUSTOMERS_LEFT_THIS_YEAR", { TO_LOCALE_STRING: Ce("sold", t.k, Le(t, s)).toLocaleString() })}</span></div>${DOTS}</div>`;
           })
           .join("")),
       sList.querySelectorAll("[data-sl]").forEach(
@@ -1664,10 +1662,10 @@
       d = Math.min(s.n, Ce("sold", t.k, Le(t, n))),
       h = Math.min(s.n, Ce("wholesale", t.k, Te(t))),
       u = [];
-    d && u.push(["Sell on the street", () => Fe(t)]),
+    d && u.push([FL_I18N.L("DRUGS_SELL_ON_THE_STREET"), () => Fe(t)]),
       h &&
         u.push([
-          `Sell ${h.toLocaleString()} to other dealers (${o(h * c)})`,
+          FL_I18N.L("DRUGS_SELL_TO_OTHER_DEALERS", { TO_LOCALE_STRING: h.toLocaleString(), O: o(h * c) }),
           () =>
             (function (t, s, n) {
               const l = a();
@@ -1679,13 +1677,13 @@
                 return (
                   r(t, s),
                   (l.stash[t.k].n -= s),
-                  say("The dealers I was selling to robbed me."),
+                  say(FL_I18N.L("DRUGS_THE_DEALERS_I_WAS_SELLING")),
                   (state.stats.Health = clamp(state.stats.Health - rint(5, 20))),
                   hurt(),
                   renderStats(),
                   ee(
-                    "Robbed",
-                    `The other dealers pulled guns, took all ${_(t, s)} and drove off.`,
+                    FL_I18N.L("JEWEL_ROBBERY_ROBBED"),
+                    FL_I18N.L("DRUGS_THE_OTHER_DEALERS_PULLED_GUNS", { VALUE: _(t, s) }),
                     e("1f52b"),
                     Ae,
                   )
@@ -1695,14 +1693,14 @@
                   r(t, s),
                   (l.stash[t.k].n -= s),
                   i("siren.mp3", 0.4),
-                  setTimeout(() => crimeSnd("Cops"), 400),
+                  setTimeout(() => crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")), 400),
                   K(25),
-                  say("The dealers I sold to were working with the DEA."),
+                  say(FL_I18N.L("DRUGS_THE_DEALERS_I_SOLD_TO")),
                   notice(
-                    "Sting!",
-                    "The buyers were working with the DEA. Agents swarm the deal.",
+                    FL_I18N.L("DRUGS_STING"),
+                    FL_I18N.L("DRUGS_THE_BUYERS_WERE_WORKING_WITH"),
                     () => {
-                      screen.classList.remove("open"), busted("drug trafficking");
+                      screen.classList.remove("open"), busted(FL_I18N.L("CRIME_AND_DRUG_TRAFFICKING"));
                     },
                     !0,
                   )
@@ -1716,25 +1714,25 @@
                   renderStats(),
                   i("paper-shuffle.mp3", 0.7, 1.1, 0, 1.3),
                   i("a16_sndChaChing.wav", 1, 1, 900),
-                  say(`I sold ${_(e, t)} ${r} for ${o(s)}.`),
-                  ee("Sold", `You sold ${_(e, t)} ${r}.`, e.ico, Ae);
-              })(t, s, s * n, "to other dealers");
+                  say(FL_I18N.L("DRUGS_I_SOLD_FOR", { VALUE: _(e, t), R: r, O: o(s) })),
+                  ee(FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"), FL_I18N.L("DRUGS_YOU_SOLD", { VALUE: _(e, t), R: r }), e.ico, Ae);
+              })(t, s, s * n, FL_I18N.L("DRUGS_TO_OTHER_DEALERS"));
             })(t, h, c),
         ]),
       jCard({
-        tag: "Sell",
+        tag: FL_I18N.L("HOUSING_CARS_SELL"),
         iconSrc: t.ico,
         title: t.n,
         close: Ae,
         lead:
-          "Better product brings more customers and higher prices. Selling on the street pays full price but every corner is a risk. Other dealers pay a little over half, in bulk." +
-          (u.length ? "" : '<br><br><strong class="cf-no">Nobody wants any more this year.</strong>'),
+          FL_I18N.L("DRUGS_BETTER_PRODUCT_BRINGS_MORE_CUSTOMERS") +
+          (u.length ? "" : `<br><br><strong class="cf-no">${FL_I18N.L("DRUGS_NOBODY_WANTS_ANY_MORE_THIS")}</strong>`),
         rows: [
-          ["You have", _(t, s.n)],
-          ["Quality", `${U(n)} (${n}%)`],
-          ["Street price", `${o(l)} each`],
-          ["Street customers left", Ce("sold", t.k, Le(t, n)).toLocaleString()],
-          ["Dealers will buy", `${Ce("wholesale", t.k, Te(t)).toLocaleString()} more at ${o(c)}`],
+          [FL_I18N.L("COUNTERFEIT_YOU_HAVE"), _(t, s.n)],
+          [FL_I18N.L("HOUSING_CARS_QUALITY"), `${U(n)} (${n}%)`],
+          [FL_I18N.L("CARTEL_STREET_PRICE"), FL_I18N.L("DRUGS_EACH", { O: o(l) })],
+          [FL_I18N.L("DRUGS_STREET_CUSTOMERS_LEFT"), Ce("sold", t.k, Le(t, n)).toLocaleString()],
+          [FL_I18N.L("DRUGS_DEALERS_WILL_BUY"), FL_I18N.L("DRUGS_MORE_AT", { TO_LOCALE_STRING: Ce("wholesale", t.k, Te(t)).toLocaleString(), O: o(c) })],
         ],
         choices: u,
       });
@@ -1812,7 +1810,7 @@
       c = Se(t, l),
       d = Ce("sold", t.k, Le(t, l));
     "function" == typeof syncProfile && syncProfile(),
-      (sTitle.textContent = "THE STREET"),
+      (sTitle.textContent = FL_I18N.L("DRUGS_THE_STREET")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => He(t));
@@ -1822,14 +1820,14 @@
         o = De(e),
         a = Ne(e);
       h.push(
-        `<div class="row cf-item${a ? " dis" : ""}" data-pp="${e}"><i class="face" data-pf="${e}"></i><div class="t"><b>${t.first} ${t.last} <em>(${t.age + (state.age - (s.popAge ??= state.age))})</em></b><div class="rel">Relationship <i><u style="width:${Math.max(o, 2)}%;background:${barCol(o)}"></u></i></div><span>${a ? "Already bought from you this year" : o < 10 ? "Won't even talk to you" : ""}</span></div>${a ? "" : DOTS}</div>`,
+        `<div class="row cf-item${a ? " dis" : ""}" data-pp="${e}"><i class="face" data-pf="${e}"></i><div class="t"><b>${t.first} ${t.last} <em>(${t.age + (state.age - (s.popAge ??= state.age))})</em></b><div class="rel">${FL_I18N.L("WAR_AND_RELATIONSHIP")} <i><u style="width:${Math.max(o, 2)}%;background:${barCol(o)}"></u></i></div><span>${a ? FL_I18N.L("DRUGS_ALREADY_BOUGHT_FROM_YOU_THIS") : o < 10 ? FL_I18N.L("DRUGS_WON_T_EVEN_TALK_TO") : ""}</span></div>${a ? "" : DOTS}</div>`,
       );
     }
     sList.innerHTML =
-      `<div class="rt-step">${_(t, n.n)} · <span style="color:${V(l)}">${U(l)}</span> · fair price ${o(c)}</div><div class="sec">${Ie()} ${1 === Ie() ? "person buys" : "people buy"} from you · ${d.toLocaleString()} more ${t.units || t.unit + "s"} they'll buy this year</div>` +
+      `<div class="rt-step">${_(t, n.n)} · <span style="color:${V(l)}">${U(l)}</span> ${FL_I18N.L("DRUGS_FAIR_PRICE", { O: o(c) })}</div><div class="sec">${FL_I18N.L("DRUGS_FROM_YOU_MORE_THEY_LL", { IE: Ie(), L: 1 === Ie() ? FL_I18N.L("DRUGS_PERSON_BUYS") : FL_I18N.L("DRUGS_PEOPLE_BUY"), TO_LOCALE_STRING: d.toLocaleString(), UNITS: t.units || t.unit + "s" })}</div>` +
       h.join("") +
       (Ie() < Be
-        ? `<div class="row cf-item dis dg-k"><img src="${e("1f91d")}"><div class="t"><b>Want more customers?</b><span>Give someone a referral discount and they'll send their friends your way</span></div></div>`
+        ? `<div class="row cf-item dis dg-k"><img src="${e("1f91d")}"><div class="t"><b>${FL_I18N.L("DRUGS_WANT_MORE_CUSTOMERS")}</b><span>${FL_I18N.L("DRUGS_GIVE_SOMEONE_A_REFERRAL_DISCOUNT")}</span></div></div>`
         : "");
     const u = new IntersectionObserver(
       (e) =>
@@ -1856,28 +1854,28 @@
                   u = { name: `${l.first} ${l.last}`, look: l.look, g: l.g, age: l.age, mood: "sad" };
                 if (c < 10)
                   return jCard({
-                    tag: "The Street",
+                    tag: FL_I18N.L("LIFE1900_THE_STREET"),
                     person: u,
                     iconSrc: t.ico,
-                    title: "Not Interested",
-                    lead: `${l.first} turns away before you can say a word. You burned that bridge.`,
+                    title: FL_I18N.L("DRUGS_NOT_INTERESTED"),
+                    lead: FL_I18N.L("DRUGS_TURNS_AWAY_BEFORE_YOU_CAN", { FIRST: l.first }),
                     ok: h,
                   });
                 const p = 1 + Math.floor(4 * Ee(l.seed + s + state.age)());
                 F({
-                  tag: "The Street",
+                  tag: FL_I18N.L("LIFE1900_THE_STREET"),
                   person: u,
                   iconSrc: t.ico,
                   title: `${l.first} ${l.last}`,
                   close: h,
-                  lead: `${l.first} is looking to buy ${1 === p ? "a little" : "some"}. What are you selling, and what's your price?`,
-                  bars: [["Relationship", c]],
+                  lead: FL_I18N.L("DRUGS_IS_LOOKING_TO_BUY_WHAT", { FIRST: l.first, VALUE: 1 === p ? "a little" : "some" }),
+                  bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), c]],
                   html:
-                    `<label class="hr-lab">Selling:</label><div class="hr-sel"><select id="dgP">${d.map((e) => `<option value="${e.k}"${e === t ? " selected" : ""}>${e.n} · ${U(n.stash[e.k].q)} · fair ${o(Se(e, n.stash[e.k].q))}</option>`).join("")}</select></div><label class="hr-lab">Your markup:</label><div class="hr-sel"><select id="dgM">${Ge.map((e) => `<option value="${e}"${0 === e ? " selected" : ""}>${e > 0 ? "+" : ""}${e}%</option>`).join("")}</select></div>` +
+                    `<label class="hr-lab">${FL_I18N.L("DRUGS_SELLING")}</label><div class="hr-sel"><select id="dgP">${d.map((e) => `<option value="${e.k}"${e === t ? " selected" : ""}>${FL_I18N.L("DRUGS_FAIR", { N: e.n, U: U(n.stash[e.k].q), O: o(Se(e, n.stash[e.k].q)) })}</option>`).join("")}</select></div><label class="hr-lab">${FL_I18N.L("DRUGS_YOUR_MARKUP")}</label><div class="hr-sel"><select id="dgM">${Ge.map((e) => `<option value="${e}"${0 === e ? " selected" : ""}>${e > 0 ? "+" : ""}${e}%</option>`).join("")}</select></div>` +
                     (Ie() < Be
-                      ? `<label class="hr-lab">Deal:</label><div class="hr-sel"><select id="dgR"><option value="0">Normal</option><option value="1">${100 * Pe}% off if they refer a friend</option></select></div>`
+                      ? `<label class="hr-lab">${FL_I18N.L("DRUGS_DEAL")}</label><div class="hr-sel"><select id="dgR"><option value="0">${FL_I18N.L("AVATAR_AND_NORMAL")}</option><option value="1">${FL_I18N.L("DRUGS_OFF_IF_THEY_REFER_A", { VALUE: 100 * Pe })}</option></select></div>`
                       : ""),
-                  choices: [["Make the offer", () => {}]],
+                  choices: [[FL_I18N.L("DRUGS_MAKE_THE_OFFER"), () => {}]],
                 }),
                   (ev.querySelector('[data-c="0"]').onclick = () => {
                     const t = B(document.getElementById("dgP").value),
@@ -1897,11 +1895,11 @@
                           k = Ce("sold", t.k, Le(t, f));
                         if (!k)
                           return jCard({
-                            tag: "The Street",
+                            tag: FL_I18N.L("LIFE1900_THE_STREET"),
                             person: w,
                             iconSrc: t.ico,
-                            title: "No Demand",
-                            lead: `Nobody's buying any more ${t.n.toLowerCase()} this year.`,
+                            title: FL_I18N.L("DRUGS_NO_DEMAND"),
+                            lead: FL_I18N.L("DRUGS_NOBODY_S_BUYING_ANY_MORE", { TO_LOWER_CASE: t.n.toLowerCase() }),
                             ok: m,
                           });
                         const b = u.tol + De(s) / 4 + (f - 50) / 4;
@@ -1910,17 +1908,17 @@
                           return (
                             Oe(s, De(s) - e),
                             say(
-                              `I tried to sell ${t.n.toLowerCase()} to ${u.first} ${u.last} at ${o(y)} each. ${"f" === u.g ? "She" : "He"} said no.`,
+                              FL_I18N.L("DRUGS_I_TRIED_TO_SELL_TO", { TO_LOWER_CASE: t.n.toLowerCase(), FIRST: u.first, LAST: u.last, O: o(y), VALUE: "f" === u.g ? "She" : "He" }),
                             ),
                             jCard({
-                              tag: "The Street",
+                              tag: FL_I18N.L("LIFE1900_THE_STREET"),
                               person: { ...w, mood: "angry" },
                               iconSrc: t.ico,
-                              title: "No Deal",
-                              lead: `"${o(y)}? Are you kidding me?" ${u.first} walks off.`,
+                              title: FL_I18N.L("DRUGS_NO_DEAL"),
+                              lead: FL_I18N.L("DRUGS_ARE_YOU_KIDDING_ME_WALKS", { O: o(y), FIRST: u.first }),
                               rows: [
-                                ["Your price", `${o(y)} (${d > 0 ? "+" : ""}${d}%)`],
-                                ["Relationship", `-${e}`],
+                                [FL_I18N.L("DRUGS_YOUR_PRICE"), `${o(y)} (${d > 0 ? "+" : ""}${d}%)`],
+                                [FL_I18N.L("WAR_AND_RELATIONSHIP"), `-${e}`],
                               ],
                               ok: m,
                             })
@@ -1938,21 +1936,21 @@
                             (p.n = 0),
                             K(20),
                             i("siren.mp3", 0.4),
-                            setTimeout(() => crimeSnd("Cops"), 400),
+                            setTimeout(() => crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")), 400),
                             say(
-                              `I sold ${t.n.toLowerCase()} to ${u.first} ${u.last}, who turned out to be an undercover cop.`,
+                              FL_I18N.L("DRUGS_I_SOLD_TO_WHO_TURNED", { TO_LOWER_CASE: t.n.toLowerCase(), FIRST: u.first, LAST: u.last }),
                             ),
                             jCard({
-                              tag: "The Street",
+                              tag: FL_I18N.L("LIFE1900_THE_STREET"),
                               person: w,
                               iconSrc: e("1f46e"),
-                              title: "Undercover Cop",
-                              lead: `${u.first} takes the bag... and flashes a badge. You're under arrest for dealing ${t.n.toLowerCase()}, and they seize everything you had on you.`,
+                              title: FL_I18N.L("DRUGS_UNDERCOVER_COP"),
+                              lead: FL_I18N.L("DRUGS_TAKES_THE_BAG_AND_FLASHES", { FIRST: u.first, TO_LOWER_CASE: t.n.toLowerCase() }),
                               choices: [
                                 [
-                                  "Continue",
+                                  FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
                                   () => {
-                                    screen.classList.remove("open"), busted("drug dealing");
+                                    screen.classList.remove("open"), busted(FL_I18N.L("CRIME_AND_DRUG_DEALING"));
                                   },
                                 ],
                               ],
@@ -1971,37 +1969,37 @@
                         Oe(s, De(s) + x),
                           i("coins-change.mp3", 0.6),
                           i("a16_sndChaChing.wav", 1, 1, 300),
-                          say(`I sold ${_(t, $)} to ${u.first} ${u.last} for ${o(v)}.`);
+                          say(FL_I18N.L("DRUGS_I_SOLD_TO_FOR", { VALUE: _(t, $), FIRST: u.first, LAST: u.last, O: o(v) }));
                         let S = [];
                         if (c) {
                           const e = Ie();
                           (h.known = Math.min(Be, e + (De(s) >= 60 ? 2 : 1))),
                             (S = Array.from({ length: h.known - e }, (t, o) => Re(e + o))),
                             say(
-                              `${u.first} ${u.last} introduced me to ${S.map((e) => `${e.first} ${e.last}`).join(" and ")}.`,
+                              FL_I18N.L("DRUGS_INTRODUCED_ME_TO", { FIRST: u.first, LAST: u.last, JOIN: S.map((e) => `${e.first} ${e.last}`).join(" and ") }),
                             );
                         }
                         const L = c ? Math.round($ * g * (1 + n / 100)) - v : 0;
                         jCard({
-                          tag: "The Street",
+                          tag: FL_I18N.L("LIFE1900_THE_STREET"),
                           person: { ...w, mood: "happy" },
                           iconSrc: t.ico,
-                          title: "Sold",
-                          lead: `${u.first} hands over the cash${S.length ? ` and promises to send some friends your way. You meet <b>${S.map((e) => `${e.first} ${e.last}`).join("</b> and <b>")}</b>.` : " and disappears around the corner."}`,
+                          title: FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"),
+                          lead: FL_I18N.L("DRUGS_HANDS_OVER_THE_CASH", { FIRST: u.first, VALUE: S.length ? ` and promises to send some friends your way. You meet <b>${S.map((e) => `${e.first} ${e.last}`).join("</b> and <b>")}</b>.` : " and disappears around the corner." }),
                           rows: [
-                            ["Sold", _(t, $)],
+                            [FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"), _(t, $)],
                             [
-                              "Price",
-                              `${o(y)} each (${n > 0 ? "+" : ""}${n}%${c ? `, then ${100 * Pe}% off` : ""})`,
+                              FL_I18N.L("HOUSING_CARS_PRICE"),
+                              FL_I18N.L("DRUGS_EACH_2", { O: o(y), VALUE: n > 0 ? "+" : "", N: n, L: c ? FL_I18N.L("DRUGS_THEN_OFF", { VALUE: 100 * Pe }) : "" }),
                             ],
-                            ["Made", o(v)],
+                            [FL_I18N.L("DRUGS_MADE"), o(v)],
                             ...(c
                               ? [
-                                  ["Referral discount", `-${o(L)}`],
-                                  ["New customers", `+${S.length}`],
+                                  [FL_I18N.L("DRUGS_REFERRAL_DISCOUNT"), `-${o(L)}`],
+                                  [FL_I18N.L("DRUGS_NEW_CUSTOMERS"), `+${S.length}`],
                                 ]
                               : []),
-                            ["Relationship", `${x >= 0 ? "+" : ""}${x}`],
+                            [FL_I18N.L("WAR_AND_RELATIONSHIP"), `${x >= 0 ? "+" : ""}${x}`],
                           ],
                           ok: m,
                         });
@@ -2022,15 +2020,15 @@
         ]),
         ...q
           .filter((t) => e.supply[re(t)] > 0)
-          .map((t) => [t.n, `enough for ${e.supply[re(t)].toLocaleString()}`]),
-        ...(e.gear.length ? [["Equipment", e.gear.map((e) => P.find((t) => t.k === e).n).join(", ")]] : []),
+          .map((t) => [t.n, FL_I18N.L("DRUGS_ENOUGH_FOR_2", { TO_LOCALE_STRING: e.supply[re(t)].toLocaleString() })]),
+        ...(e.gear.length ? [[FL_I18N.L("DRUGS_EQUIPMENT"), e.gear.map((e) => P.find((t) => t.k === e).n).join(", ")]] : []),
       ];
     jCard({
-      tag: "Your Stash",
+      tag: FL_I18N.L("COUNTERFEIT_YOUR_STASH_2"),
       iconSrc: "jobev/vault.png",
-      title: "Your Stash",
+      title: FL_I18N.L("COUNTERFEIT_YOUR_STASH_2"),
       close: X,
-      lead: t.length ? "" : "Nothing here yet.",
+      lead: t.length ? "" : FL_I18N.L("DRUGS_NOTHING_HERE_YET"),
       rows: t,
     });
   }
@@ -2088,7 +2086,7 @@
   function Xe() {
     a();
     "function" == typeof syncProfile && syncProfile(),
-      (sTitle.textContent = "WORKERS"),
+      (sTitle.textContent = FL_I18N.L("DRUGS_WORKERS")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = X);
@@ -2097,20 +2095,20 @@
         .slice()
         .sort((e, t) => N.indexOf(Je(e)) - N.indexOf(Je(t)));
     (sList.innerHTML =
-      `<div class="row cf-item dis dg-k"><img src="mafia/money-bag.png"><div class="t"><b>Payroll</b><span>${o(e)} a year, paid every birthday</span></div></div>` +
+      `<div class="row cf-item dis dg-k"><img src="mafia/money-bag.png"><div class="t"><b>${FL_I18N.L("SALON_SURGERY_PAYROLL")}</b><span>${FL_I18N.L("DRUGS_A_YEAR_PAID_EVERY_BIRTHDAY", { O: o(e) })}</span></div></div>` +
       (t.length
-        ? `<div class="sec">Your crew (${t.length})</div>` +
+        ? `<div class="sec">${FL_I18N.L("DRUGS_YOUR_CREW", { LENGTH: t.length })}</div>` +
           t
             .map((e) => {
               const t = Je(e);
-              return `<div class="row cf-item" data-cw="${e.id}"><i class="face" data-cf="${e.id}"></i><div class="t"><b>${e.first} ${e.last} <em>(${t.n})</em></b>${relBar(e.rel)}${"dealer" === e.k ? `<span>${e.sold ? `Sold ${o(e.sold)} last year` : "Hasn't sold anything yet"}</span>` : ""}</div>${CHEV}</div>`;
+              return `<div class="row cf-item" data-cw="${e.id}"><i class="face" data-cf="${e.id}"></i><div class="t"><b>${e.first} ${e.last} <em>(${t.n})</em></b>${relBar(e.rel)}${"dealer" === e.k ? `<span>${e.sold ? FL_I18N.L("DRUGS_SOLD_LAST_YEAR", { O: o(e.sold) }) : FL_I18N.L("DRUGS_HASN_T_SOLD_ANYTHING_YET")}</span>` : ""}</div>${CHEV}</div>`;
             })
             .join("")
         : "") +
-      '<div class="sec">Hire</div>' +
+      `<div class="sec">${FL_I18N.L("DRUGS_HIRE")}</div>` +
       N.map(
         (e) =>
-          `<div class="row cf-item" data-wk="${e.k}"><i class="face" data-cand="${e.k}"></i><div class="t"><b>${e.n}${W(e.k) ? ` <em>(${W(e.k)} hired)</em>` : ""}</b><span class="sal">${o(e.pay)} a year</span><span>${e.d}</span></div>${DOTS}</div>`,
+          `<div class="row cf-item" data-wk="${e.k}"><i class="face" data-cand="${e.k}"></i><div class="t"><b>${e.n}${W(e.k) ? ` <em>(${W(e.k)} hired)</em>` : ""}</b><span class="sal">${FL_I18N.L("DRUGS_A_YEAR", { O: o(e.pay) })}</span><span>${e.d}</span></div>${DOTS}</div>`,
       ).join("")),
       sList.querySelectorAll("i.face[data-cf]").forEach((e) => {
         const o = t.find((t) => t.id === +e.dataset.cf);
@@ -2153,19 +2151,19 @@
     const d = (e, t, o, a) =>
         `<div class="row sm" data-a="${e}"><img src="${t}"><div class="t"><b>${o}</b><span>${a}</span></div>${DOTS}</div>`,
       h = [
-        ["compliment", "rel/compliment.png", "Compliment", `Pay ${i} a compliment`],
-        ["talk", "rel/talk.png", "Conversation", `Have a conversation with ${i}`],
-        ["date", "love/date.png", "Date", `Ask ${i} out on a date`],
-        ["givemoney", "rel/givemoney.png", "Give Money", `Give ${i} some money`],
-        ...(state.age >= 18 && n >= 18 ? [["hookup", e("1f5a4"), "Hook Up", `Hook up with ${i}`]] : []),
-        ["insult", "rel/insult.png", "Insult", `Insult ${i}`],
-        ["time", "rel/time.png", "Spend Time", `Spend time with ${i}`],
-        ["switch", "night/switch.png", "Switch Lives", `Play as ${i}`],
+        ["compliment", "rel/compliment.png", FL_I18N.L("COWORKER_EVENTS_COMPLIMENT"), FL_I18N.L("DRUGS_PAY_A_COMPLIMENT", { I: i })],
+        ["talk", "rel/talk.png", FL_I18N.L("WAR_AND_CONVERSATION"), FL_I18N.L("DRUGS_HAVE_A_CONVERSATION_WITH", { I: i })],
+        ["date", "love/date.png", FL_I18N.L("RELATIONSHIPS_AND_DATE"), FL_I18N.L("DRUGS_ASK_OUT_ON_A_DATE", { I: i })],
+        ["givemoney", "rel/givemoney.png", FL_I18N.L("RELATIONSHIPS_AND_GIVE_MONEY"), FL_I18N.L("DRUGS_GIVE_SOME_MONEY", { I: i })],
+        ...(state.age >= 18 && n >= 18 ? [["hookup", e("1f5a4"), FL_I18N.L("WAR_AND_HOOK_UP"), FL_I18N.L("DRUGS_HOOK_UP_WITH", { I: i })]] : []),
+        ["insult", "rel/insult.png", FL_I18N.L("WAR_AND_INSULT"), FL_I18N.L("DRUGS_INSULT", { I: i })],
+        ["time", "rel/time.png", FL_I18N.L("WAR_AND_SPEND_TIME"), FL_I18N.L("DRUGS_SPEND_TIME_WITH", { I: i })],
+        ["switch", "night/switch.png", FL_I18N.L("RELATIONSHIPS_AND_SWITCH_LIVES"), FL_I18N.L("DRUGS_PLAY_AS", { I: i })],
       ];
     (sList.innerHTML =
-      `<div class="row sm" data-a="prof"><i class="face" id="dgMf"></i><div class="t"><b>${l} <em>(Age ${n})</em></b>${relBar(s.rel)}</div>${DOTS}</div><div class="row sm" data-a="edit"><img src="rel/edit.png"><div class="t"><b>Edit</b><span>Edit ${i}</span></div>${"string" == typeof GOD_SEAL ? GOD_SEAL : ""}</div><div class="sec">Work</div>` +
-      d("fire", "love/exes.png", "Fire", `Fire ${i} (${o(r.pay)} a year)`) +
-      '<div class="sec">Activities</div>' +
+      `<div class="row sm" data-a="prof"><i class="face" id="dgMf"></i><div class="t"><b>${l} <em>(Age ${n})</em></b>${relBar(s.rel)}</div>${DOTS}</div><div class="row sm" data-a="edit"><img src="rel/edit.png"><div class="t"><b>${FL_I18N.L("WAR_AND_EDIT")}</b><span>${FL_I18N.L("DRUGS_EDIT", { I: i })}</span></div>${"string" == typeof GOD_SEAL ? GOD_SEAL : ""}</div><div class="sec">${FL_I18N.L("WAR_AND_WORK")}</div>` +
+      d("fire", "love/exes.png", FL_I18N.L("MILEV_RANGERS_FIRE"), FL_I18N.L("DRUGS_FIRE_A_YEAR", { I: i, O: o(r.pay) })) +
+      `<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
       h.map((e) => d(...e)).join("")),
       document.getElementById("dgMf").replaceWith(npcFace(s.look, s.g, n, _e(s), "face")),
       (sList.scrollTop = 0),
@@ -2177,27 +2175,27 @@
             tag: r.n,
             person: Qe(s),
             iconSrc: r.ico,
-            title: "Profile",
+            title: FL_I18N.L("WAR_AND_PROFILE"),
             close: !0,
             rows: [
-              ["Name", l],
-              ["Job", r.n],
-              ["Age", n],
-              ["Salary", `${o(r.pay)} a year`],
-              ["Years with you", state.age - s.born],
-              ...("dealer" === s.k ? [["Sold for you (all time)", o(s.total || 0)]] : []),
+              [FL_I18N.L("WAR_AND_NAME"), l],
+              [FL_I18N.L("GAME_HTML_JOB"), r.n],
+              [FL_I18N.L("GAME_HTML_AGE"), n],
+              [FL_I18N.L("JOBS_AND_SALARY_2"), FL_I18N.L("DRUGS_A_YEAR", { O: o(r.pay) })],
+              [FL_I18N.L("DRUGS_YEARS_WITH_YOU"), state.age - s.born],
+              ...("dealer" === s.k ? [[FL_I18N.L("DRUGS_SOLD_FOR_YOU_ALL_TIME"), o(s.total || 0)]] : []),
             ],
-            bars: [["Relationship", s.rel]],
+            bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), s.rel]],
           }),
         edit: () => godEdit(s, { role: r.n, age: n, g: s.g }, c),
         fire: () =>
-          iosConfirm("Confirm", `Are you sure you want to fire ${s.first}?`, () => {
+          iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), FL_I18N.L("DRUGS_ARE_YOU_SURE_YOU_WANT", { FIRST: s.first }), () => {
             Ze(s),
-              say(`I fired ${l}, my ${r.n.toLowerCase()}.`),
+              say(FL_I18N.L("DRUGS_I_FIRED_MY", { L: l, TO_LOWER_CASE: r.n.toLowerCase() })),
               chance(s.rel < 30 ? 0.3 : 0.1) && K(10),
               ee(
-                "Fired",
-                `${s.first} packs up and leaves.${s.rel < 30 ? ` ${"f" === s.g ? "She" : "He"} didn't look happy about it.` : ""}`,
+                FL_I18N.L("WAR_AND_FIRED"),
+                FL_I18N.L("DRUGS_PACKS_UP_AND_LEAVES", { FIRST: s.first, VALUE: s.rel < 30 ? ` ${"f" === s.g ? "She" : "He"} didn't look happy about it.` : "" }),
                 r.ico,
                 Xe,
               );
@@ -2205,7 +2203,7 @@
         switch: () => confirmSwitch(s, n),
         date: () =>
           (function (e, t, o) {
-            if (state.age < 14) return notice("Too Young", "You're too young to date.", null, !0);
+            if (state.age < 14) return notice(FL_I18N.L("JOBS_AND_TOO_YOUNG"), FL_I18N.L("DRUGS_YOU_RE_TOO_YOUNG_TO"), null, !0);
             if (tt(e) && e.rel >= 45 && chance(romanceOdds(e, { base: 0.45, rel: e.rel }))) {
               const a = makeLover({ g: e.g, ages: [o, o] });
               Object.assign(a, {
@@ -2221,17 +2219,17 @@
                 (e.rel = clamp(e.rel + 10)),
                 screen.classList.remove("open"),
                 say(
-                  `I asked out my ${Je(e).n.toLowerCase()}, ${t}, and ${"f" === e.g ? "she" : "he"} said yes!`,
+                  FL_I18N.L("DRUGS_I_ASKED_OUT_MY_AND", { TO_LOWER_CASE: Je(e).n.toLowerCase(), T: t, VALUE: "f" === e.g ? "she" : "he" }),
                 ),
                 notice(
-                  "Love is in the air",
-                  `${t} said yes! You're dating someone on your payroll now.${s || ""}`,
+                  FL_I18N.L("RELATIONSHIPS_AND_LOVE_IS_IN_THE_AIR"),
+                  FL_I18N.L("DRUGS_SAID_YES_YOU_RE_DATING", { T: t, S: s || "" }),
                   null,
                   !0,
                 )
               );
             }
-            ot(e, t, "asked out");
+            ot(e, t, FL_I18N.L("WAR_AND_ASKED_OUT"));
           })(s, l, n),
         hookup: () =>
           (function (e, t, o) {
@@ -2239,7 +2237,7 @@
               return (
                 (e.rel = clamp(e.rel + rint(3, 8))),
                 screen.classList.remove("open"),
-                say(`I hooked up with my ${Je(e).n.toLowerCase()}, ${t}.`),
+                say(FL_I18N.L("DRUGS_I_HOOKED_UP_WITH_MY", { TO_LOWER_CASE: Je(e).n.toLowerCase(), T: t })),
                 safeSexCard(
                   {
                     first: e.first,
@@ -2253,7 +2251,7 @@
                   (state.lovers || []).find((e) => e.main),
                 )
               );
-            ot(e, t, "tried to hook up with");
+            ot(e, t, FL_I18N.L("WAR_AND_TRIED_TO_HOOK_UP_WITH"));
           })(s, l, n),
       };
     sList.querySelectorAll("[data-a]").forEach(
@@ -2269,11 +2267,11 @@
                   (state.stats.Health = clamp(state.stats.Health - rint(10, 25))),
                   hurt(),
                   renderStats(),
-                  say(`I insulted my cartel guard, ${l}, and ${"f" === s.g ? "she" : "he"} hit me.`),
+                  say(FL_I18N.L("DRUGS_I_INSULTED_MY_CARTEL_GUARD", { L: l, VALUE: "f" === s.g ? "she" : "he" })),
                   screen.classList.remove("open"),
                   notice(
-                    "Bad Idea",
-                    `${s.first} doesn't take insults. You took a fist to the face.`,
+                    FL_I18N.L("DRUGS_BAD_IDEA"),
+                    FL_I18N.L("DRUGS_DOESN_T_TAKE_INSULTS_YOU", { FIRST: s.first }),
                     null,
                     !0,
                   ))
@@ -2283,21 +2281,21 @@
     );
   }
   const tt = (e) => (
-    (e.sexuality ??= chance(0.85) ? "Straight" : any(["Gay", "Bisexual"])),
+    (e.sexuality ??= chance(0.85) ? FL_I18N.L("WAR_AND_STRAIGHT") : any([FL_I18N.L("WAR_AND_GAY"), FL_I18N.L("WAR_AND_BISEXUAL")])),
     "Straight" === e.sexuality ? e.g !== PG() : "Gay" !== e.sexuality || e.g === PG()
   );
   function ot(t, o, a) {
-    const s = "f" === t.g ? "She" : "He";
+    const s = "f" === t.g ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
     (t.rel = clamp(t.rel - rint(25, 40))),
       (t.quit = !0),
       screen.classList.remove("open"),
-      say(`I ${a} my ${Je(t).n.toLowerCase()}, ${o}, and ${s.toLowerCase()} got angry.`),
+      say(FL_I18N.L("DRUGS_I_MY_AND_GOT_ANGRY", { A: a, TO_LOWER_CASE: Je(t).n.toLowerCase(), O: o, TO_LOWER_CASE_2: s.toLowerCase() })),
       jCard({
         tag: Je(t).n,
         person: { ...Qe(t), mood: "angry" },
         iconSrc: e("1f621"),
-        title: "Rejected",
-        lead: `"I work for you. That's it." ${s} looks furious. Things are going to be very awkward around the ${A() ? A().n.toLowerCase() : "operation"}, and ${s.toLowerCase()} might not stick around much longer.`,
+        title: FL_I18N.L("LIFE_EVENTS_REJECTED"),
+        lead: FL_I18N.L("DRUGS_I_WORK_FOR_YOU_THAT", { S: s, TO_LOWER_CASE: A() ? A().n.toLowerCase() : "operation", TO_LOWER_CASE_2: s.toLowerCase() }),
         ok: () => {},
       });
   }
@@ -2308,12 +2306,12 @@
       c = [];
     n < l &&
       c.push([
-        `Hire one (${o(t.pay)} a year)`,
+        FL_I18N.L("DRUGS_HIRE_ONE_A_YEAR", { O: o(t.pay) }),
         () => {
           if (state.money < t.pay)
             return ee(
-              "Not Enough Money",
-              `You need ${o(t.pay)} up front for their first year.`,
+              FL_I18N.L("COUNTERFEIT_NOT_ENOUGH_MONEY"),
+              FL_I18N.L("DRUGS_YOU_NEED_UP_FRONT_FOR", { O: o(t.pay) }),
               e("1f4b8"),
               Xe,
             );
@@ -2321,27 +2319,27 @@
           const a = We()
             .filter((e) => e.k === t.k)
             .pop();
-          say(`I hired ${a.first} ${a.last} as a ${t.n.toLowerCase()} for my drug operation.`),
+          say(FL_I18N.L("DRUGS_I_HIRED_AS_A_FOR", { FIRST: a.first, LAST: a.last, TO_LOWER_CASE: t.n.toLowerCase() })),
             jCard({
-              tag: "Workers",
+              tag: FL_I18N.L("MINING_AND_WORKERS"),
               person: Qe(a),
               iconSrc: t.ico,
-              title: "Hired",
-              lead: `${a.first} ${a.last} (${Ve(a)}) starts today as your new ${t.n.toLowerCase()}. The first year is paid.`,
+              title: FL_I18N.L("CRIME_AND_HIRED"),
+              lead: FL_I18N.L("DRUGS_STARTS_TODAY_AS_YOUR_NEW", { FIRST: a.first, LAST: a.last, VE: Ve(a), TO_LOWER_CASE: t.n.toLowerCase() }),
               ok: Xe,
             });
         },
       ]),
       n &&
         c.push([
-          "Fire one",
+          FL_I18N.L("DRUGS_FIRE_ONE"),
           () => {
             (r.workers[t.k] = n - 1),
-              say(`I fired a ${t.n.toLowerCase()}.`),
+              say(FL_I18N.L("DRUGS_I_FIRED_A", { TO_LOWER_CASE: t.n.toLowerCase() })),
               chance(0.1) && K(10),
               ee(
-                "Fired",
-                `One of your ${t.n.toLowerCase()}s is gone.${chance(0.3) ? " They didn't look happy about it." : ""}`,
+                FL_I18N.L("WAR_AND_FIRED"),
+                FL_I18N.L("DRUGS_ONE_OF_YOUR_S_IS", { TO_LOWER_CASE: t.n.toLowerCase(), VALUE: chance(0.3) ? " They didn't look happy about it." : "" }),
                 t.ico,
                 Xe,
               );
@@ -2349,7 +2347,7 @@
         ]);
     const d = n < l ? Ue(t) : null;
     jCard({
-      tag: "Workers",
+      tag: FL_I18N.L("MINING_AND_WORKERS"),
       ...(d
         ? {
             person: {
@@ -2364,10 +2362,10 @@
       iconSrc: t.ico,
       title: t.n,
       close: Xe,
-      lead: d ? `${d.first} ${d.last} (${d.age}) wants the job. ${t.d}` : t.d,
+      lead: d ? FL_I18N.L("DRUGS_WANTS_THE_JOB", { FIRST: d.first, LAST: d.last, AGE: d.age, D: t.d }) : t.d,
       rows: [
-        ["Salary", `${o(t.pay)} a year`],
-        ["Hired", `${n} of ${l}`],
+        [FL_I18N.L("JOBS_AND_SALARY_2"), FL_I18N.L("DRUGS_A_YEAR", { O: o(t.pay) })],
+        [FL_I18N.L("CRIME_AND_HIRED"), `${n} of ${l}`],
       ],
       choices: c,
     });
@@ -2376,56 +2374,56 @@
     const t = a();
     (t.lowYear = state.age),
       (t.heat = Math.max(0, t.heat - rint(10, 20))),
-      say("I decided to lay low and stop dealing for a while."),
+      say(FL_I18N.L("DRUGS_I_DECIDED_TO_LAY_LOW")),
       ee(
-        "Laying Low",
-        "You shut the lab down and keep your head down this year. Your heat will cool off faster.",
+        FL_I18N.L("COUNTERFEIT_LAYING_LOW"),
+        FL_I18N.L("DRUGS_YOU_SHUT_THE_LAB_DOWN"),
         e("1f576-fe0f"),
       );
   }
   function rt() {
     jCard({
-      tag: "Drugs",
+      tag: FL_I18N.L("DRUG_USE_DRUGS"),
       iconSrc: e("1f525"),
-      title: "Destroy Everything?",
+      title: FL_I18N.L("DRUGS_DESTROY_EVERYTHING_2"),
       close: X,
-      lead: "All your product goes in a barrel fire. No product, no evidence.",
+      lead: FL_I18N.L("DRUGS_ALL_YOUR_PRODUCT_GOES_IN"),
       choices: [
         [
-          "Burn it",
+          FL_I18N.L("DRUGS_BURN_IT"),
           () => {
             const t = a();
             (t.stash = {}),
               (t.heat = Math.max(0, t.heat - 10)),
               i("a16_sndFlashlightOn.wav", 0.6),
-              say("I burned my whole drug stash."),
-              ee("Burned", "It all goes up in smoke.", e("1f525"));
+              say(FL_I18N.L("DRUGS_I_BURNED_MY_WHOLE_DRUG")),
+              ee(FL_I18N.L("CLIQUES_BURNED"), FL_I18N.L("DRUGS_IT_ALL_GOES_UP_IN"), e("1f525"));
           },
         ],
-        ["Never mind", X],
+        [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), X],
       ],
     });
   }
   function it() {
     jCard({
-      tag: "Drugs",
+      tag: FL_I18N.L("DRUG_USE_DRUGS"),
       iconSrc: "jobev/flag-white.png",
-      title: "Give Up?",
+      title: FL_I18N.L("COUNTERFEIT_GIVE_UP"),
       close: X,
-      lead: "You'll walk away from your lab, fire your crew and dump everything. Your heat won't disappear overnight.",
+      lead: FL_I18N.L("DRUGS_YOU_LL_WALK_AWAY_FROM"),
       choices: [
         [
-          "Get out",
+          FL_I18N.L("MILEV_RESCUESWIMMERS_GET_OUT"),
           () => {
             const e = a().heat;
             (state.drugEmpire = null),
               (a().heat = e),
-              say("I got out of the drug business."),
+              say(FL_I18N.L("DRUGS_I_GOT_OUT_OF_THE")),
               screen.classList.remove("open"),
-              notice("Out", "You walk away from the drug business.", null, !0);
+              notice(FL_I18N.L("MAFIA_OUT"), FL_I18N.L("DRUGS_YOU_WALK_AWAY_FROM_THE"), null, !0);
           },
         ],
-        ["Never mind", X],
+        [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), X],
       ],
     });
   }
@@ -2434,11 +2432,11 @@
       .sort(() => Math.random() - 0.5)
       .slice(0, 4);
     jCard({
-      tag: "Drugs",
+      tag: FL_I18N.L("DRUG_USE_DRUGS"),
       iconSrc: "jobev/disguise-mask.png",
-      title: "Rename",
+      title: FL_I18N.L("COUNTERFEIT_RENAME"),
       close: X,
-      lead: "What should the street call you?",
+      lead: FL_I18N.L("COUNTERFEIT_WHAT_SHOULD_THE_STREET_CALL"),
       choices: e.map((e) => [
         e,
         () => {
@@ -2448,40 +2446,40 @@
     });
   }
   const lt = [
-      "the Southside Kings",
-      "Los Cuervos",
-      "the Ivanov brothers",
-      "the Dock Street crew",
-      "the Black Lotus gang",
-      "the Hill Boys",
-      "the Viper Syndicate",
-      "the Eastgate Mob",
-      "the Red Hand",
-      "Los Lobos Negros",
+      FL_I18N.L("DRUGS_THE_SOUTHSIDE_KINGS"),
+      FL_I18N.L("DRUGS_LOS_CUERVOS"),
+      FL_I18N.L("DRUGS_THE_IVANOV_BROTHERS"),
+      FL_I18N.L("DRUGS_THE_DOCK_STREET_CREW"),
+      FL_I18N.L("DRUGS_THE_BLACK_LOTUS_GANG"),
+      FL_I18N.L("DRUGS_THE_HILL_BOYS"),
+      FL_I18N.L("DRUGS_THE_VIPER_SYNDICATE"),
+      FL_I18N.L("DRUGS_THE_EASTGATE_MOB"),
+      FL_I18N.L("DRUGS_THE_RED_HAND"),
+      FL_I18N.L("DRUGS_LOS_LOBOS_NEGROS"),
     ],
     ct = [
       {
-        t: "Rival Raid",
+        t: FL_I18N.L("DRUGS_RIVAL_RAID"),
         i: "1f52b",
         d: 'Men from {rival} kick in the door of your {lab}. "Everything you\'ve got. Now."',
         c: [
           {
-            l: "Fight back",
+            l: FL_I18N.L("KID_EVENTS_FIGHT_BACK"),
             f: 1,
             p: 0.3,
             w: { heat: 6 },
-            wt: "You and your crew fight them off. They limp back to their cars empty-handed.",
+            wt: FL_I18N.L("DRUGS_YOU_AND_YOUR_CREW_FIGHT"),
             x: { stash: -1, health: -30, kill: 1, die: 0.08 },
-            xt: "They overpower you, beat you bloody and take every bit of product you had.",
+            xt: FL_I18N.L("DRUGS_THEY_OVERPOWER_YOU_BEAT_YOU"),
           },
-          { l: "Hand it over", w: { stash: -1 }, wt: "You hand over everything. They leave laughing." },
+          { l: FL_I18N.L("KID_SOCIAL_HAND_IT_OVER"), w: { stash: -1 }, wt: FL_I18N.L("DRUGS_YOU_HAND_OVER_EVERYTHING_THEY") },
           {
-            l: "Run",
+            l: FL_I18N.L("SCHOOL_EVENTS_RUN"),
             p: 0.7,
             w: { stash: -1, supply: -0.5 },
-            wt: "You get out the back. When you come back, the place is cleaned out.",
+            wt: FL_I18N.L("DRUGS_YOU_GET_OUT_THE_BACK"),
             x: { stash: -1, health: -20, kill: 1 },
-            xt: "They catch you in the alley.",
+            xt: FL_I18N.L("DRUGS_THEY_CATCH_YOU_IN_THE"),
           },
         ],
       },
@@ -2491,33 +2489,33 @@
         d: "A car from {rival} rolls past your {lab} and opens fire.",
         c: [
           {
-            l: "Return fire",
+            l: FL_I18N.L("MILEV_GENERAL_RETURN_FIRE"),
             f: 1,
             p: 0.4,
             w: { heat: 10 },
-            wt: "You shoot back and the car speeds off. Every cop in the city heard it.",
+            wt: FL_I18N.L("DRUGS_YOU_SHOOT_BACK_AND_THE"),
             x: { health: -35, kill: 1, heat: 12, die: 0.08 },
-            xt: "You catch a bullet before they drive off.",
+            xt: FL_I18N.L("DRUGS_YOU_CATCH_A_BULLET_BEFORE"),
           },
           {
-            l: "Hit the floor",
+            l: FL_I18N.L("DRUGS_HIT_THE_FLOOR"),
             p: 0.8,
             w: { heat: 6, supply: -0.2 },
-            wt: "You lie flat until it's over. The place is full of holes.",
+            wt: FL_I18N.L("DRUGS_YOU_LIE_FLAT_UNTIL_IT"),
             x: { health: -20, kill: 1 },
-            xt: "A stray bullet finds someone.",
+            xt: FL_I18N.L("DRUGS_A_STRAY_BULLET_FINDS_SOMEONE"),
           },
         ],
       },
       {
-        t: "Robbed on the Road",
+        t: FL_I18N.L("DRUGS_ROBBED_ON_THE_ROAD"),
         i: "1f697",
         w: 1,
         d: "{w} was robbed by {rival} while moving product across town.",
         s: 1,
         c: [
           {
-            l: "Go get it back",
+            l: FL_I18N.L("DRUGS_GO_GET_IT_BACK"),
             f: 1,
             p: 0.4,
             w: { rel: 10 },
@@ -2525,35 +2523,35 @@
             x: { stash: -0.3, health: -25, kill: "w", die: 0.05 },
             xt: "It turns into a gunfight, and {w} doesn't make it.",
           },
-          { l: "Write it off", w: { stash: -0.3, rel: -5 }, wt: "You eat the loss." },
+          { l: FL_I18N.L("INVEST_WRITE_IT_OFF"), w: { stash: -0.3, rel: -5 }, wt: FL_I18N.L("DRUGS_YOU_EAT_THE_LOSS") },
         ],
       },
       {
-        t: "Turf War",
+        t: FL_I18N.L("DRUGS_TURF_WAR"),
         i: "1f5fa-fe0f",
         d: "{rival} says your dealers are working their corners.",
         c: [
           {
-            l: "Push back",
+            l: FL_I18N.L("MILEV_RANGERS_PUSH_BACK"),
             f: 1,
             p: 0.45,
             w: { money: 9e3, heat: 8 },
-            wt: "Your crew takes over their corners, and their customers.",
+            wt: FL_I18N.L("DRUGS_YOUR_CREW_TAKES_OVER_THEIR"),
             x: { kill: 1, heat: 12 },
-            xt: "They push harder. One of your people gets killed.",
+            xt: FL_I18N.L("DRUGS_THEY_PUSH_HARDER_ONE_OF"),
           },
-          { l: "Pay them off", w: { money: -5e3 }, wt: "You pay them to look the other way." },
-          { l: "Pull back", w: { money: -3e3 }, wt: "You give up the corners. Sales drop." },
+          { l: FL_I18N.L("POLICE_EVENTS_PAY_THEM_OFF"), w: { money: -5e3 }, wt: FL_I18N.L("DRUGS_YOU_PAY_THEM_TO_LOOK") },
+          { l: FL_I18N.L("DRUGS_PULL_BACK"), w: { money: -3e3 }, wt: FL_I18N.L("DRUGS_YOU_GIVE_UP_THE_CORNERS") },
         ],
       },
       {
-        t: "Kidnapped",
+        t: FL_I18N.L("DRUGS_KIDNAPPED"),
         i: "1f6a8",
         w: 1,
         d: "{rival} grabbed {w} off the street. They want money, or {he} dies.",
         c: [
           {
-            l: "Pay the ransom",
+            l: FL_I18N.L("DRUGS_PAY_THE_RANSOM"),
             w: { money: -2e4, rel: 25 },
             wt: "{w} comes home bruised but alive, and grateful.",
           },
@@ -2570,206 +2568,206 @@
         ],
       },
       {
-        t: "Fire Bomb",
+        t: FL_I18N.L("DRUGS_FIRE_BOMB"),
         i: "1f525",
         d: "Someone from {rival} throws a firebomb at your {lab} in the middle of the night.",
         c: [
           {
-            l: "Put it out",
+            l: FL_I18N.L("DRUGS_PUT_IT_OUT"),
             p: 0.7,
             w: { supply: -0.3 },
-            wt: "You put it out, but some supplies burned.",
+            wt: FL_I18N.L("DRUGS_YOU_PUT_IT_OUT_BUT"),
             x: { supply: -0.7, stash: -0.4, health: -15 },
-            xt: "The fire spreads before you get it under control.",
+            xt: FL_I18N.L("DRUGS_THE_FIRE_SPREADS_BEFORE_YOU"),
           },
           {
-            l: "Get out",
+            l: FL_I18N.L("MILEV_RESCUESWIMMERS_GET_OUT"),
             w: { supply: -0.6, stash: -0.3, heat: 10 },
-            wt: "You get out and watch it burn. The fire department asks a lot of questions.",
+            wt: FL_I18N.L("DRUGS_YOU_GET_OUT_AND_WATCH"),
           },
         ],
       },
       {
-        t: "Ambush",
+        t: FL_I18N.L("MILEV_GENERAL_AMBUSH"),
         i: "1f52b",
         d: "The buyer at tonight's deal was a setup. Men from {rival} come out of the shadows.",
         s: 1,
         c: [
           {
-            l: "Shoot your way out",
+            l: FL_I18N.L("DRUGS_SHOOT_YOUR_WAY_OUT"),
             f: 1,
             p: 0.4,
             w: { heat: 10 },
-            wt: "You blast your way out with the product.",
+            wt: FL_I18N.L("DRUGS_YOU_BLAST_YOUR_WAY_OUT"),
             x: { stash: -0.5, health: -35, die: 0.12 },
-            xt: "You get shot and they get the product.",
+            xt: FL_I18N.L("DRUGS_YOU_GET_SHOT_AND_THEY"),
           },
           {
-            l: "Drop the bag and run",
+            l: FL_I18N.L("DRUGS_DROP_THE_BAG_AND_RUN"),
             p: 0.8,
             w: { stash: -0.5 },
-            wt: "You drop the bag and run.",
+            wt: FL_I18N.L("DRUGS_YOU_DROP_THE_BAG_AND"),
             x: { stash: -0.5, health: -20 },
-            xt: "You get away, but not before taking a beating.",
+            xt: FL_I18N.L("DRUGS_YOU_GET_AWAY_BUT_NOT"),
           },
         ],
       },
       {
-        t: "Hitman",
+        t: FL_I18N.L("CRIME_AND_HITMAN"),
         i: "1f52b",
         d: "You hear {rival} put a price on your head. A man has been sitting outside your house for two days.",
         c: [
           {
-            l: "Confront him",
+            l: FL_I18N.L("MILEV_GENERAL_CONFRONT_HIM"),
             f: 1,
             p: 0.35,
             w: { heat: 8 },
-            wt: "You and your guards get him first. Message sent.",
+            wt: FL_I18N.L("DRUGS_YOU_AND_YOUR_GUARDS_GET"),
             x: { health: -45, die: 0.2 },
-            xt: "He was ready for you.",
+            xt: FL_I18N.L("DRUGS_HE_WAS_READY_FOR_YOU"),
           },
           {
-            l: "Sneak out the back",
+            l: FL_I18N.L("LIFE_AND_SNEAK_OUT_THE_BACK"),
             p: 0.65,
             w: { money: -4e3 },
-            wt: "You move to a motel for a while. It's not cheap.",
+            wt: FL_I18N.L("DRUGS_YOU_MOVE_TO_A_MOTEL"),
             x: { health: -30, die: 0.08 },
-            xt: "He spots you in the alley.",
+            xt: FL_I18N.L("DRUGS_HE_SPOTS_YOU_IN_THE"),
           },
-          { l: "Pay {rival} off", w: { money: -25e3 }, wt: "Money talks. The car is gone the next morning." },
+          { l: "Pay {rival} off", w: { money: -25e3 }, wt: FL_I18N.L("DRUGS_MONEY_TALKS_THE_CAR_IS") },
         ],
       },
       {
-        t: "Truce",
+        t: FL_I18N.L("DRUGS_TRUCE"),
         i: "1f91d",
         d: "{rival} sends a message: they want a truce. Your territory, their territory.",
         c: [
-          { l: "Accept", w: { heat: -5 }, wt: "You shake on it. Things calm down for a while." },
+          { l: FL_I18N.L("MILEV_RANGERS_ACCEPT"), w: { heat: -5 }, wt: FL_I18N.L("DRUGS_YOU_SHAKE_ON_IT_THINGS") },
           {
-            l: "Refuse",
+            l: FL_I18N.L("MILEV_GENERAL_REFUSE"),
             p: 0.6,
             w: { money: 6e3 },
-            wt: "You keep selling wherever you want, and it pays.",
+            wt: FL_I18N.L("DRUGS_YOU_KEEP_SELLING_WHEREVER_YOU"),
             x: { kill: 1 },
-            xt: "They didn't take it well.",
+            xt: FL_I18N.L("DRUGS_THEY_DIDN_T_TAKE_IT"),
           },
         ],
       },
       {
-        t: "Defector",
+        t: FL_I18N.L("DRUGS_DEFECTOR"),
         i: "1f9ea",
         d: "A cook from {rival} wants to switch sides and bring his recipes with him.",
         c: [
           {
-            l: "Take him in",
+            l: FL_I18N.L("DRUGS_TAKE_HIM_IN"),
             p: 0.75,
             w: { know: 15 },
-            wt: "He teaches you a few tricks.",
+            wt: FL_I18N.L("DRUGS_HE_TEACHES_YOU_A_FEW"),
             x: { heat: 15, stash: -0.3 },
             xt: "He was a spy. He robs you and runs back to {rival}.",
           },
-          { l: "Send him away", w: {}, wt: "You don't trust him." },
+          { l: FL_I18N.L("LIFE1900_SEND_HIM_AWAY"), w: {}, wt: FL_I18N.L("DRUGS_YOU_DON_T_TRUST_HIM") },
         ],
       },
       {
-        t: "Rival Lab Explodes",
+        t: FL_I18N.L("DRUGS_RIVAL_LAB_EXPLODES"),
         i: "1f4a5",
         d: "A lab run by {rival} blew up last night. Their customers are looking for a new supplier.",
         c: [
-          { l: "Take their customers", w: { money: 12e3, heat: 6 }, wt: "Business booms." },
+          { l: FL_I18N.L("DRUGS_TAKE_THEIR_CUSTOMERS"), w: { money: 12e3, heat: 6 }, wt: FL_I18N.L("DRUGS_BUSINESS_BOOMS") },
           {
-            l: "Stay out of it",
+            l: FL_I18N.L("MILEV_GENERAL_STAY_OUT_OF_IT"),
             w: { heat: -3 },
-            wt: "Everyone's watching that neighborhood now. Smart move.",
+            wt: FL_I18N.L("DRUGS_EVERYONE_S_WATCHING_THAT_NEIGHBORHOOD"),
           },
         ],
       },
       {
-        t: "Rival Wants to Merge",
+        t: FL_I18N.L("DRUGS_RIVAL_WANTS_TO_MERGE"),
         i: "1f91d",
         tier: 1,
         d: "A small-time dealer from {rival} wants to bring his people over to you.",
         c: [
           {
-            l: "Buy him out",
+            l: FL_I18N.L("DRUGS_BUY_HIM_OUT"),
             w: { money: -15e3, hire: "dealer" },
-            wt: "You pay him off and take on one of his best dealers.",
+            wt: FL_I18N.L("DRUGS_YOU_PAY_HIM_OFF_AND"),
           },
-          { l: "Say no", w: {}, wt: "He shrugs and leaves." },
+          { l: FL_I18N.L("KID_EVENTS_SAY_NO_2"), w: {}, wt: FL_I18N.L("DRUGS_HE_SHRUGS_AND_LEAVES") },
         ],
       },
       {
-        t: "Nosy Cop",
+        t: FL_I18N.L("DRUGS_NOSY_COP"),
         i: "1f46e",
         d: 'A detective has been asking about "{alias}" around town.',
         c: [
           {
-            l: "Bribe him",
+            l: FL_I18N.L("DRUGS_BRIBE_HIM"),
             p: 0.7,
             w: { money: -1e4, heat: -15 },
-            wt: "He takes the money and stops asking.",
+            wt: FL_I18N.L("DRUGS_HE_TAKES_THE_MONEY_AND"),
             x: { money: -1e4, heat: 20 },
-            xt: "He takes the money... and writes it all down.",
+            xt: FL_I18N.L("DRUGS_HE_TAKES_THE_MONEY_AND_2"),
           },
-          { l: "Lay low", w: { heat: -8, money: -3e3 }, wt: "You shut things down for a few weeks." },
-          { l: "Ignore him", w: { heat: 10 }, wt: "He keeps digging." },
+          { l: FL_I18N.L("COUNTERFEIT_LAY_LOW"), w: { heat: -8, money: -3e3 }, wt: FL_I18N.L("DRUGS_YOU_SHUT_THINGS_DOWN_FOR") },
+          { l: FL_I18N.L("CHURCH_IGNORE_HIM"), w: { heat: 10 }, wt: FL_I18N.L("DRUGS_HE_KEEPS_DIGGING") },
         ],
       },
       {
-        t: "The Smell",
+        t: FL_I18N.L("DRUGS_THE_SMELL"),
         i: "1f3e0",
         d: "A neighbor is complaining about a chemical smell coming from your {lab}.",
         c: [
           {
-            l: "Pay them off",
+            l: FL_I18N.L("POLICE_EVENTS_PAY_THEM_OFF"),
             w: { money: -2e3, heat: -4 },
-            wt: "An envelope of cash and a smile. Problem solved.",
+            wt: FL_I18N.L("DRUGS_AN_ENVELOPE_OF_CASH_AND"),
           },
           {
-            l: "Threaten them",
+            l: FL_I18N.L("DRUGS_THREATEN_THEM"),
             p: 0.6,
             w: { heat: -2 },
-            wt: "They suddenly can't smell anything.",
+            wt: FL_I18N.L("DRUGS_THEY_SUDDENLY_CAN_T_SMELL"),
             x: { heat: 18 },
-            xt: "They call the cops instead.",
+            xt: FL_I18N.L("DRUGS_THEY_CALL_THE_COPS_INSTEAD"),
           },
-          { l: "Ignore it", w: { heat: 8 }, wt: "They keep complaining." },
+          { l: FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), w: { heat: 8 }, wt: FL_I18N.L("DRUGS_THEY_KEEP_COMPLAINING") },
         ],
       },
       {
-        t: "Pulled Over",
+        t: FL_I18N.L("CARTEL_PULLED_OVER"),
         i: "1f6a8",
         s: 1,
-        d: "You get pulled over with product in the trunk.",
+        d: FL_I18N.L("DRUGS_YOU_GET_PULLED_OVER_WITH"),
         c: [
           {
-            l: "Stay calm",
+            l: FL_I18N.L("WALMART_ROLE_STAY_CALM"),
             p: 0.7,
             w: {},
-            wt: "He gives you a warning for a broken taillight.",
-            x: { stash: -0.3, arrest: "drug trafficking" },
-            xt: "He asks to look in the trunk.",
+            wt: FL_I18N.L("DRUGS_HE_GIVES_YOU_A_WARNING"),
+            x: { stash: -0.3, arrest: FL_I18N.L("CRIME_AND_DRUG_TRAFFICKING") },
+            xt: FL_I18N.L("DRUGS_HE_ASKS_TO_LOOK_IN"),
           },
           {
-            l: "Floor it",
+            l: FL_I18N.L("MILEV_DELTA_FLOOR_IT"),
             p: 0.45,
             w: { heat: 15 },
-            wt: "You lose him in traffic.",
-            x: { stash: -0.3, arrest: "drug trafficking" },
-            xt: "You crash into a mailbox.",
+            wt: FL_I18N.L("DRUGS_YOU_LOSE_HIM_IN_TRAFFIC"),
+            x: { stash: -0.3, arrest: FL_I18N.L("CRIME_AND_DRUG_TRAFFICKING") },
+            xt: FL_I18N.L("DRUGS_YOU_CRASH_INTO_A_MAILBOX"),
           },
           {
-            l: "Offer a bribe",
+            l: FL_I18N.L("DRUGS_OFFER_A_BRIBE"),
             p: 0.55,
             w: { money: -3e3 },
-            wt: "He pockets the cash.",
-            x: { stash: -0.3, arrest: "drug trafficking" },
-            xt: "He was not that kind of cop.",
+            wt: FL_I18N.L("DRUGS_HE_POCKETS_THE_CASH"),
+            x: { stash: -0.3, arrest: FL_I18N.L("CRIME_AND_DRUG_TRAFFICKING") },
+            xt: FL_I18N.L("DRUGS_HE_WAS_NOT_THAT_KIND"),
           },
         ],
       },
       {
-        t: "Possible Rat",
+        t: FL_I18N.L("DRUGS_POSSIBLE_RAT"),
         i: "1f42d",
         w: 1,
         d: "{w} has been seen talking to a detective.",
@@ -2778,132 +2776,132 @@
             l: "Confront {him}",
             p: 0.5,
             w: { rel: -10 },
-            wt: '"It was my cousin!" Turns out it really was.',
+            wt: FL_I18N.L("DRUGS_IT_WAS_MY_COUSIN_TURNS"),
             x: { heat: 20, fire: 1 },
             xt: "{w} panics and disappears. You have a feeling you'll hear from the cops.",
           },
           { l: "Fire {him}", w: { fire: 1, heat: 5 }, wt: "You let {w} go. Better safe than sorry." },
           {
-            l: "Ignore it",
+            l: FL_I18N.L("MILEV_GENERAL_IGNORE_IT"),
             p: 0.5,
             w: {},
-            wt: "Nothing comes of it.",
+            wt: FL_I18N.L("DRUGS_NOTHING_COMES_OF_IT"),
             x: { heat: 25 },
-            xt: "It wasn't nothing.",
+            xt: FL_I18N.L("DRUGS_IT_WASN_T_NOTHING"),
           },
         ],
       },
       {
-        t: "Drug Dogs",
+        t: FL_I18N.L("DRUGS_DRUG_DOGS"),
         i: "1f415",
         s: 1,
-        d: "A package of your product went through the bus station. The dogs went crazy.",
-        c: [{ l: "Write it off", w: { stash: -0.2, heat: 5 }, wt: "That package is gone." }],
+        d: FL_I18N.L("DRUGS_A_PACKAGE_OF_YOUR_PRODUCT"),
+        c: [{ l: FL_I18N.L("INVEST_WRITE_IT_OFF"), w: { stash: -0.2, heat: 5 }, wt: FL_I18N.L("DRUGS_THAT_PACKAGE_IS_GONE") }],
       },
       {
-        t: "Wiretap",
+        t: FL_I18N.L("DRUGS_WIRETAP"),
         i: "1f4de",
-        d: "Word is the DEA might be listening to your phones.",
+        d: FL_I18N.L("DRUGS_WORD_IS_THE_DEA_MIGHT"),
         c: [
-          { l: "Get burner phones", w: { money: -3e3, heat: -10 }, wt: "Fresh phones for everyone." },
+          { l: FL_I18N.L("DRUGS_GET_BURNER_PHONES"), w: { money: -3e3, heat: -10 }, wt: FL_I18N.L("DRUGS_FRESH_PHONES_FOR_EVERYONE") },
           {
-            l: "It's nothing",
+            l: FL_I18N.L("DRUGS_IT_S_NOTHING"),
             p: 0.5,
             w: {},
-            wt: "It was nothing.",
+            wt: FL_I18N.L("DRUGS_IT_WAS_NOTHING"),
             x: { heat: 18 },
-            xt: "It was something.",
+            xt: FL_I18N.L("DRUGS_IT_WAS_SOMETHING"),
           },
         ],
       },
       {
-        t: "Helicopter",
+        t: FL_I18N.L("AVATAR_AND_HELICOPTER"),
         i: "1f681",
         d: "A police helicopter has been circling over your {lab} all week.",
         c: [
-          { l: "Keep your head down", w: { heat: 5 }, wt: "It eventually goes away." },
+          { l: FL_I18N.L("WW_KEEP_YOUR_HEAD_DOWN"), w: { heat: 5 }, wt: FL_I18N.L("DRUGS_IT_EVENTUALLY_GOES_AWAY") },
           {
-            l: "Move the product",
+            l: FL_I18N.L("DRUGS_MOVE_THE_PRODUCT"),
             w: { money: -4e3, heat: -5 },
-            wt: "You move everything to a storage unit for a while.",
+            wt: FL_I18N.L("DRUGS_YOU_MOVE_EVERYTHING_TO_A"),
           },
         ],
       },
       {
-        t: "Inspector",
+        t: FL_I18N.L("JOBS_INSPECTOR"),
         i: "1f4cb",
         tier: 1,
         d: 'A building inspector shows up at your {lab} for a "routine check."',
         c: [
           {
-            l: "Bribe him",
+            l: FL_I18N.L("DRUGS_BRIBE_HIM"),
             p: 0.75,
             w: { money: -8e3 },
-            wt: "Everything is up to code. Apparently.",
+            wt: FL_I18N.L("DRUGS_EVERYTHING_IS_UP_TO_CODE"),
             x: { heat: 25 },
-            xt: "He reports you.",
+            xt: FL_I18N.L("DRUGS_HE_REPORTS_YOU"),
           },
           {
-            l: "Let him in",
+            l: FL_I18N.L("DRUGS_LET_HIM_IN"),
             p: 0.4,
             w: {},
-            wt: "He somehow doesn't notice anything.",
+            wt: FL_I18N.L("DRUGS_HE_SOMEHOW_DOESN_T_NOTICE"),
             x: { heat: 30 },
-            xt: "He notices everything.",
+            xt: FL_I18N.L("DRUGS_HE_NOTICES_EVERYTHING"),
           },
         ],
       },
       {
-        t: "In the News",
+        t: FL_I18N.L("DRUGS_IN_THE_NEWS"),
         i: "1f4f0",
         d: 'The local paper ran a story about a dealer called "{alias}" taking over the city.',
         c: [
-          { l: "Enjoy the fame", w: { heat: 10, money: 5e3 }, wt: "Customers want to buy from the legend." },
-          { l: "Change your alias", w: { heat: -6 }, wt: "You go by something else for a while." },
+          { l: FL_I18N.L("DRUGS_ENJOY_THE_FAME"), w: { heat: 10, money: 5e3 }, wt: FL_I18N.L("DRUGS_CUSTOMERS_WANT_TO_BUY_FROM") },
+          { l: FL_I18N.L("DRUGS_CHANGE_YOUR_ALIAS"), w: { heat: -6 }, wt: FL_I18N.L("DRUGS_YOU_GO_BY_SOMETHING_ELSE") },
         ],
       },
       {
-        t: "Lawyer",
+        t: FL_I18N.L("JOBS_LAWYER"),
         i: "2696-fe0f",
         tier: 1,
-        d: 'A sharp defense lawyer offers to keep you on retainer. "Just in case."',
+        d: FL_I18N.L("DRUGS_A_SHARP_DEFENSE_LAWYER_OFFERS"),
         c: [
-          { l: "Hire him", w: { money: -25e3, heat: -10 }, wt: "He makes some calls. Things get quieter." },
-          { l: "No thanks", w: {}, wt: "You'll take your chances." },
+          { l: FL_I18N.L("DRUGS_HIRE_HIM"), w: { money: -25e3, heat: -10 }, wt: FL_I18N.L("DRUGS_HE_MAKES_SOME_CALLS_THINGS") },
+          { l: FL_I18N.L("KID_EVENTS_NO_THANKS"), w: {}, wt: FL_I18N.L("DRUGS_YOU_LL_TAKE_YOUR_CHANCES") },
         ],
       },
       {
-        t: "Bank Questions",
+        t: FL_I18N.L("DRUGS_BANK_QUESTIONS"),
         i: "1f3e6",
-        d: "Your bank is asking where all your cash deposits are coming from.",
+        d: FL_I18N.L("DRUGS_YOUR_BANK_IS_ASKING_WHERE"),
         c: [
           {
-            l: "Split up the deposits",
+            l: FL_I18N.L("DRUGS_SPLIT_UP_THE_DEPOSITS"),
             w: { money: -2e3, heat: -4 },
-            wt: "Smaller deposits, more banks. Annoying but safe.",
+            wt: FL_I18N.L("DRUGS_SMALLER_DEPOSITS_MORE_BANKS_ANNOYING"),
           },
           {
-            l: "Make something up",
+            l: FL_I18N.L("MILEV_GREENBERETS_MAKE_SOMETHING_UP"),
             p: 0.6,
             w: {},
-            wt: "They buy it.",
+            wt: FL_I18N.L("DRUGS_THEY_BUY_IT"),
             x: { heat: 15 },
-            xt: "They file a report.",
+            xt: FL_I18N.L("DRUGS_THEY_FILE_A_REPORT"),
           },
         ],
       },
       {
-        t: "Laundromat",
+        t: FL_I18N.L("MAFIA_LAUNDROMAT"),
         i: "1f9fa",
         tier: 1,
-        d: "A laundromat owner offers to clean your money for a cut.",
+        d: FL_I18N.L("DRUGS_A_LAUNDROMAT_OWNER_OFFERS_TO"),
         c: [
-          { l: "Take the deal", w: { money: -12e3, heat: -12 }, wt: "Your money looks a lot cleaner now." },
-          { l: "No", w: {}, wt: "You keep your cash where it is." },
+          { l: FL_I18N.L("ACTING_TAKE_THE_DEAL"), w: { money: -12e3, heat: -12 }, wt: FL_I18N.L("DRUGS_YOUR_MONEY_LOOKS_A_LOT") },
+          { l: FL_I18N.L("WAR_AND_NO"), w: {}, wt: FL_I18N.L("DRUGS_YOU_KEEP_YOUR_CASH_WHERE") },
         ],
       },
       {
-        t: "Skimming",
+        t: FL_I18N.L("DRUGS_SKIMMING"),
         i: "1f4b0",
         w: 1,
         s: 1,
@@ -2911,18 +2909,18 @@
         c: [
           { l: "Fire {him}", w: { fire: 1 }, wt: "{w} is gone." },
           { l: "Rough {him} up", w: { rel: -30, heat: 3 }, wt: "{w} won't do that again." },
-          { l: "Let it slide", w: { stash: -0.1, rel: 5 }, wt: "{w} keeps skimming, but likes you more." },
+          { l: FL_I18N.L("MILEV_DELTA_LET_IT_SLIDE"), w: { stash: -0.1, rel: 5 }, wt: "{w} keeps skimming, but likes you more." },
         ],
       },
       {
-        t: "Raise",
+        t: FL_I18N.L("LIFE1900_RAISE"),
         i: "1f4b5",
         w: 1,
         d: '{w} wants a raise. "I\'m risking prison for you."',
         c: [
           { l: "Give {him} a raise", w: { money: -8e3, rel: 15 }, wt: "{w} is happy." },
           {
-            l: "Say no",
+            l: FL_I18N.L("KID_EVENTS_SAY_NO_2"),
             p: 0.5,
             w: { rel: -10 },
             wt: "{w} grumbles but stays.",
@@ -2932,7 +2930,7 @@
         ],
       },
       {
-        t: "Overdose",
+        t: FL_I18N.L("22B_NIGHTLIFE_OVERDOSE"),
         i: "1f3e5",
         w: 1,
         d: "{w} overdosed on your own product.",
@@ -2943,7 +2941,7 @@
             w: { money: -6e3, heat: 8, rel: 15 },
             wt: "{w} pulls through. The doctors ask questions.",
             x: { kill: "w", heat: 10 },
-            xt: "It was too late.",
+            xt: FL_I18N.L("DRUGS_IT_WAS_TOO_LATE"),
           },
           {
             l: "Leave {him}",
@@ -2956,14 +2954,14 @@
         ],
       },
       {
-        t: "Lab Accident",
+        t: FL_I18N.L("SCHOOL_EVENTS_LAB_ACCIDENT"),
         i: "1f9ea",
         w: 1,
         tier: 0,
         d: "{w} spilled chemicals and got badly burned.",
         c: [
           {
-            l: "Pay for a doctor",
+            l: FL_I18N.L("DRUGS_PAY_FOR_A_DOCTOR"),
             w: { money: -5e3, rel: 10 },
             wt: "A doctor who doesn't ask questions patches {him} up.",
           },
@@ -2971,17 +2969,17 @@
         ],
       },
       {
-        t: "Crew Fight",
+        t: FL_I18N.L("DRUGS_CREW_FIGHT"),
         i: "1f94a",
         w: 1,
         d: "{w} got into a fistfight with another member of your crew.",
         c: [
           { l: "Fire {w}", w: { fire: 1 }, wt: "You fire {w}." },
-          { l: "Break it up", w: { rel: -5 }, wt: "You get between them." },
+          { l: FL_I18N.L("WORK_EVENTS_BREAK_IT_UP"), w: { rel: -5 }, wt: FL_I18N.L("DRUGS_YOU_GET_BETWEEN_THEM") },
         ],
       },
       {
-        t: "Wants Out",
+        t: FL_I18N.L("DRUGS_WANTS_OUT"),
         i: "1f6aa",
         w: 1,
         d: "{w} says {he}'s done. {He} wants out of the business.",
@@ -2998,27 +2996,27 @@
         ],
       },
       {
-        t: "Friend of a Friend",
+        t: FL_I18N.L("NAME_FAMILY_FRIEND_OF_A_FRIEND"),
         i: "1f9d1",
         w: 1,
         d: "{w} has a friend who wants to sell for you.",
         c: [
-          { l: "Hire them", w: { hire: "dealer" }, wt: "Your new dealer is on the street the next day." },
-          { l: "No more people", w: {}, wt: "You keep the crew small." },
+          { l: FL_I18N.L("DRUGS_HIRE_THEM"), w: { hire: "dealer" }, wt: FL_I18N.L("DRUGS_YOUR_NEW_DEALER_IS_ON") },
+          { l: FL_I18N.L("DRUGS_NO_MORE_PEOPLE"), w: {}, wt: FL_I18N.L("DRUGS_YOU_KEEP_THE_CREW_SMALL") },
         ],
       },
       {
-        t: "Engaged",
+        t: FL_I18N.L("DRUGS_ENGAGED"),
         i: "1f48d",
         w: 1,
         d: "{w} just got engaged and invited you to the party.",
         c: [
-          { l: "Go, and bring a gift", w: { money: -2e3, rel: 15 }, wt: "You have a great time." },
-          { l: "Skip it", w: { rel: -8 }, wt: "{w} notices." },
+          { l: FL_I18N.L("DRUGS_GO_AND_BRING_A_GIFT"), w: { money: -2e3, rel: 15 }, wt: FL_I18N.L("DRUGS_YOU_HAVE_A_GREAT_TIME") },
+          { l: FL_I18N.L("MILEV_GENERAL_SKIP_IT"), w: { rel: -8 }, wt: "{w} notices." },
         ],
       },
       {
-        t: "Wanted",
+        t: FL_I18N.L("DRUGS_WANTED"),
         i: "1f6a8",
         w: 1,
         d: "{w} robbed a liquor store on the side, and now the cops are looking for {him}.",
@@ -3028,321 +3026,321 @@
         ],
       },
       {
-        t: "Big Mouth",
+        t: FL_I18N.L("DRUGS_BIG_MOUTH"),
         i: "1f5e3-fe0f",
         w: 1,
         d: '{w} has been bragging about working for "{alias}" at the bar.',
         c: [
           { l: "Warn {him}", w: { rel: -5, heat: 4 }, wt: "{w} promises to shut up." },
-          { l: "Fire {him}", w: { fire: 1 }, wt: "Loose lips sink ships." },
+          { l: "Fire {him}", w: { fire: 1 }, wt: FL_I18N.L("DRUGS_LOOSE_LIPS_SINK_SHIPS") },
         ],
       },
       {
-        t: "Loyal",
+        t: FL_I18N.L("CRIME_AND_LOYAL"),
         i: "1f4aa",
         w: 1,
         d: "{w} took a beating from {rival} rather than give up your name.",
         c: [
           { l: "Give {him} a bonus", w: { money: -5e3, rel: 25 }, wt: "{w} will follow you anywhere." },
-          { l: "Say thanks", w: { rel: 8 }, wt: "{w} nods." },
+          { l: FL_I18N.L("FAMILY_EVENTS_SAY_THANKS"), w: { rel: 8 }, wt: "{w} nods." },
         ],
       },
       {
-        t: "Bulk Buyer",
+        t: FL_I18N.L("DRUGS_BULK_BUYER"),
         i: "1f4bc",
         s: 1,
-        d: "A buyer from out of town wants half your stash for 80% of street price.",
+        d: FL_I18N.L("DRUGS_A_BUYER_FROM_OUT_OF"),
         c: [
           {
-            l: "Sell to him",
+            l: FL_I18N.L("DRUGS_SELL_TO_HIM"),
             p: 0.88,
             w: { sell: [0.5, 0.8] },
-            wt: "Cash in a gym bag. Easy.",
-            x: { stash: -0.5, arrest: "drug trafficking" },
-            xt: "He was a federal agent.",
+            wt: FL_I18N.L("DRUGS_CASH_IN_A_GYM_BAG"),
+            x: { stash: -0.5, arrest: FL_I18N.L("CRIME_AND_DRUG_TRAFFICKING") },
+            xt: FL_I18N.L("DRUGS_HE_WAS_A_FEDERAL_AGENT"),
           },
-          { l: "Pass", w: {}, wt: "Too good to be true." },
+          { l: FL_I18N.L("MILEV_GREENBERETS_PASS"), w: {}, wt: FL_I18N.L("DRUGS_TOO_GOOD_TO_BE_TRUE") },
         ],
       },
       {
-        t: "Mystery Buyer",
+        t: FL_I18N.L("DRUGS_MYSTERY_BUYER"),
         i: "1f575-fe0f",
         s: 1,
-        d: "Someone you've never met offers 120% of street price for everything you have.",
+        d: FL_I18N.L("DRUGS_SOMEONE_YOU_VE_NEVER_MET"),
         c: [
           {
-            l: "Take it",
+            l: FL_I18N.L("MILEV_GREENBERETS_TAKE_IT"),
             p: 0.65,
             w: { sell: [1, 1.2] },
-            wt: "It was real. You sell out completely.",
-            x: { stash: -1, arrest: "drug trafficking" },
-            xt: "It was a sting.",
+            wt: FL_I18N.L("DRUGS_IT_WAS_REAL_YOU_SELL"),
+            x: { stash: -1, arrest: FL_I18N.L("CRIME_AND_DRUG_TRAFFICKING") },
+            xt: FL_I18N.L("DRUGS_IT_WAS_A_STING"),
           },
-          { l: "Walk away", w: {}, wt: "Your gut says no." },
+          { l: FL_I18N.L("MILEV_GREENBERETS_WALK_AWAY"), w: {}, wt: FL_I18N.L("DRUGS_YOUR_GUT_SAYS_NO") },
         ],
       },
       {
-        t: "Price Gouging",
+        t: FL_I18N.L("DRUGS_PRICE_GOUGING"),
         i: "1f4b8",
-        d: "Your supplier doubled his prices overnight.",
+        d: FL_I18N.L("DRUGS_YOUR_SUPPLIER_DOUBLED_HIS_PRICES"),
         c: [
-          { l: "Pay it", w: { money: -5e3, supply: 0.3 }, wt: "You stock up anyway." },
+          { l: FL_I18N.L("WORK_EVENTS_PAY_IT"), w: { money: -5e3, supply: 0.3 }, wt: FL_I18N.L("DRUGS_YOU_STOCK_UP_ANYWAY") },
           {
-            l: "Find someone else",
+            l: FL_I18N.L("FIGHT_EVENTS_FIND_SOMEONE_ELSE"),
             p: 0.6,
             w: {},
-            wt: "You find a cheaper guy.",
+            wt: FL_I18N.L("DRUGS_YOU_FIND_A_CHEAPER_GUY"),
             x: { supply: -0.3 },
-            xt: "Nobody else has any. You run low.",
+            xt: FL_I18N.L("DRUGS_NOBODY_ELSE_HAS_ANY_YOU"),
           },
         ],
       },
       {
-        t: "Bad Batch",
+        t: FL_I18N.L("DRUGS_BAD_BATCH"),
         i: "1f92e",
         s: 1,
-        d: "Some of your customers got sick from your last batch.",
+        d: FL_I18N.L("DRUGS_SOME_OF_YOUR_CUSTOMERS_GOT"),
         c: [
-          { l: "Pull it off the street", w: { stash: -0.4, heat: -3 }, wt: "You trash the bad stuff." },
+          { l: FL_I18N.L("DRUGS_PULL_IT_OFF_THE_STREET"), w: { stash: -0.4, heat: -3 }, wt: FL_I18N.L("DRUGS_YOU_TRASH_THE_BAD_STUFF") },
           {
-            l: "Sell it anyway",
+            l: FL_I18N.L("WALMART_ROLE_SELL_IT_ANYWAY"),
             w: { heat: 15, money: 4e3 },
-            wt: "People keep getting sick. The cops notice.",
+            wt: FL_I18N.L("DRUGS_PEOPLE_KEEP_GETTING_SICK_THE"),
           },
         ],
       },
       {
-        t: "Celebrity Customer",
+        t: FL_I18N.L("WORK_EVENTS_CELEBRITY_CUSTOMER"),
         i: "1f31f",
         s: 1,
-        d: "A famous actor wants a delivery to their hotel suite.",
+        d: FL_I18N.L("DRUGS_A_FAMOUS_ACTOR_WANTS_A"),
         c: [
           {
-            l: "Deliver it yourself",
+            l: FL_I18N.L("LIFE_STAGES_DELIVER_IT_YOURSELF"),
             p: 0.8,
             w: { money: 15e3 },
-            wt: "They tip very well.",
+            wt: FL_I18N.L("DRUGS_THEY_TIP_VERY_WELL"),
             x: { heat: 22 },
-            xt: "Paparazzi got photos of you in the lobby.",
+            xt: FL_I18N.L("DRUGS_PAPARAZZI_GOT_PHOTOS_OF_YOU"),
           },
-          { l: "Say no", w: {}, wt: "Too much attention." },
+          { l: FL_I18N.L("KID_EVENTS_SAY_NO_2"), w: {}, wt: FL_I18N.L("DRUGS_TOO_MUCH_ATTENTION") },
         ],
       },
       {
-        t: "Old Teacher",
+        t: FL_I18N.L("DRUGS_OLD_TEACHER"),
         i: "1f9d1-200d-1f3eb",
-        d: "A retired chemistry teacher in your neighborhood offers private lessons. No questions asked.",
+        d: FL_I18N.L("DRUGS_A_RETIRED_CHEMISTRY_TEACHER_IN"),
         c: [
-          { l: "Take lessons", w: { money: -5e3, know: 15 }, wt: "He knows his stuff." },
-          { l: "No thanks", w: {}, wt: "You'll learn from books." },
+          { l: FL_I18N.L("LIFE_AND_TAKE_LESSONS"), w: { money: -5e3, know: 15 }, wt: FL_I18N.L("DRUGS_HE_KNOWS_HIS_STUFF") },
+          { l: FL_I18N.L("KID_EVENTS_NO_THANKS"), w: {}, wt: FL_I18N.L("DRUGS_YOU_LL_LEARN_FROM_BOOKS") },
         ],
       },
       {
-        t: "New Supplier",
+        t: FL_I18N.L("SMUGGLING_NEW_SUPPLIER"),
         i: "1f69a",
-        d: 'A trucker offers you a pallet of supplies that "fell off the truck."',
+        d: FL_I18N.L("DRUGS_A_TRUCKER_OFFERS_YOU_A"),
         c: [
           {
-            l: "Buy it",
+            l: FL_I18N.L("MILEV_GREENBERETS_BUY_IT"),
             p: 0.8,
             w: { money: -3e3, supply: 0.5 },
-            wt: "Good stuff at a good price.",
+            wt: FL_I18N.L("DRUGS_GOOD_STUFF_AT_A_GOOD"),
             x: { money: -3e3, heat: 10 },
-            xt: "The truck was being watched.",
+            xt: FL_I18N.L("DRUGS_THE_TRUCK_WAS_BEING_WATCHED"),
           },
-          { l: "Pass", w: {}, wt: "Not worth the risk." },
+          { l: FL_I18N.L("MILEV_GREENBERETS_PASS"), w: {}, wt: FL_I18N.L("DRUGS_NOT_WORTH_THE_RISK") },
         ],
       },
       {
-        t: "Lost Shipment",
+        t: FL_I18N.L("DRUGS_LOST_SHIPMENT"),
         i: "1f4e6",
-        d: "A shipment of your supplies never showed up.",
-        c: [{ l: "Write it off", w: { supply: -0.4 }, wt: "Gone." }],
+        d: FL_I18N.L("DRUGS_A_SHIPMENT_OF_YOUR_SUPPLIES"),
+        c: [{ l: FL_I18N.L("INVEST_WRITE_IT_OFF"), w: { supply: -0.4 }, wt: FL_I18N.L("DRUGS_GONE") }],
       },
       {
-        t: "Broken Equipment",
+        t: FL_I18N.L("DRUGS_BROKEN_EQUIPMENT"),
         i: "1f527",
         d: "Something broke in your {lab}.",
         c: [
-          { l: "Fix it properly", w: { money: -4e3 }, wt: "Good as new." },
+          { l: FL_I18N.L("DRUGS_FIX_IT_PROPERLY"), w: { money: -4e3 }, wt: FL_I18N.L("DRUGS_GOOD_AS_NEW") },
           {
-            l: "Duct tape it",
+            l: FL_I18N.L("DRUGS_DUCT_TAPE_IT"),
             p: 0.6,
             w: {},
-            wt: "It holds. For now.",
+            wt: FL_I18N.L("DRUGS_IT_HOLDS_FOR_NOW"),
             x: { health: -15, supply: -0.2 },
-            xt: "It fails spectacularly. You get burned.",
+            xt: FL_I18N.L("DRUGS_IT_FAILS_SPECTACULARLY_YOU_GET"),
           },
         ],
       },
       {
-        t: "Power Outage",
+        t: FL_I18N.L("WALMART_ROLE_POWER_OUTAGE"),
         i: "1f50c",
         s: 1,
-        d: "The power went out for three days. Some of your product spoiled.",
-        c: [{ l: "Ugh", w: { stash: -0.15 }, wt: "You throw out what spoiled." }],
+        d: FL_I18N.L("DRUGS_THE_POWER_WENT_OUT_FOR"),
+        c: [{ l: FL_I18N.L("DRUGS_UGH"), w: { stash: -0.15 }, wt: FL_I18N.L("DRUGS_YOU_THROW_OUT_WHAT_SPOILED") }],
       },
       {
-        t: "Word of Mouth",
+        t: FL_I18N.L("DRUGS_WORD_OF_MOUTH"),
         i: "1f3c6",
         d: "People say {alias} has the best product in the city.",
         c: [
-          { l: "Raise your prices", w: { money: 8e3, heat: 6 }, wt: "They pay it." },
-          { l: "Keep it quiet", w: { heat: -3 }, wt: "You don't need the attention." },
+          { l: FL_I18N.L("DRUGS_RAISE_YOUR_PRICES"), w: { money: 8e3, heat: 6 }, wt: FL_I18N.L("DRUGS_THEY_PAY_IT") },
+          { l: FL_I18N.L("MILEV_GREENBERETS_KEEP_IT_QUIET"), w: { heat: -3 }, wt: FL_I18N.L("DRUGS_YOU_DON_T_NEED_THE") },
         ],
       },
       {
-        t: "College Kid",
+        t: FL_I18N.L("DRUGS_COLLEGE_KID"),
         i: "1f393",
-        d: "A college kid wants to sell for you at parties.",
+        d: FL_I18N.L("DRUGS_A_COLLEGE_KID_WANTS_TO"),
         c: [
-          { l: "Hire them", w: { hire: "dealer" }, wt: "Your new dealer starts this weekend." },
-          { l: "No", w: {}, wt: "Too young and too dumb." },
+          { l: FL_I18N.L("DRUGS_HIRE_THEM"), w: { hire: "dealer" }, wt: FL_I18N.L("DRUGS_YOUR_NEW_DEALER_STARTS_THIS") },
+          { l: FL_I18N.L("WAR_AND_NO"), w: {}, wt: FL_I18N.L("DRUGS_TOO_YOUNG_AND_TOO_DUMB") },
         ],
       },
       {
-        t: "Investor",
+        t: FL_I18N.L("DRUGS_INVESTOR"),
         i: "1f4b0",
         tier: 1,
-        d: 'A businessman wants to invest in your "company." He knows exactly what you do.',
+        d: FL_I18N.L("DRUGS_A_BUSINESSMAN_WANTS_TO_INVEST"),
         c: [
-          { l: "Take his money", w: { money: 2e4, heat: 8 }, wt: "Free money. For now." },
-          { l: "No partners", w: {}, wt: "You run your own business." },
+          { l: FL_I18N.L("DRUGS_TAKE_HIS_MONEY"), w: { money: 2e4, heat: 8 }, wt: FL_I18N.L("DRUGS_FREE_MONEY_FOR_NOW") },
+          { l: FL_I18N.L("DRUGS_NO_PARTNERS"), w: {}, wt: FL_I18N.L("DRUGS_YOU_RUN_YOUR_OWN_BUSINESS") },
         ],
       },
       {
-        t: "Car Break-In",
+        t: FL_I18N.L("DRUGS_CAR_BREAK_IN"),
         i: "1f697",
-        d: "Someone broke into your car and took the cash in the glove box.",
-        c: [{ l: "Ugh", w: { money: -1500 }, wt: "Lesson learned." }],
+        d: FL_I18N.L("DRUGS_SOMEONE_BROKE_INTO_YOUR_CAR"),
+        c: [{ l: FL_I18N.L("DRUGS_UGH"), w: { money: -1500 }, wt: FL_I18N.L("DRUGS_LESSON_LEARNED") }],
       },
       {
-        t: "Family Visit",
+        t: FL_I18N.L("MILEV_SEALS_FAMILY_VISIT"),
         i: "1f46a",
-        d: "A family member stopped by unannounced and almost found your stash.",
+        d: FL_I18N.L("DRUGS_A_FAMILY_MEMBER_STOPPED_BY"),
         c: [
           {
-            l: "Make up a story",
+            l: FL_I18N.L("DRUGS_MAKE_UP_A_STORY"),
             p: 0.65,
             w: {},
-            wt: '"It\'s for my science project."',
+            wt: FL_I18N.L("DRUGS_IT_S_FOR_MY_SCIENCE"),
             x: { heat: 10, happy: -10 },
-            xt: "They don't believe you.",
+            xt: FL_I18N.L("DRUGS_THEY_DON_T_BELIEVE_YOU"),
           },
-          { l: "Tell the truth", w: { heat: 5, happy: -5 }, wt: "They aren't happy." },
+          { l: FL_I18N.L("MILEV_GENERAL_TELL_THE_TRUTH"), w: { heat: 5, happy: -5 }, wt: FL_I18N.L("DRUGS_THEY_AREN_T_HAPPY") },
         ],
       },
       {
-        t: "Breakdown in the Desert",
+        t: FL_I18N.L("DRUGS_BREAKDOWN_IN_THE_DESERT"),
         i: "1f699",
         tier: 0,
         max: 0,
-        d: "Your RV broke down in the middle of the desert.",
+        d: FL_I18N.L("DRUGS_YOUR_RV_BROKE_DOWN_IN"),
         c: [
-          { l: "Call a tow", w: { money: -1500, heat: 3 }, wt: "The tow driver gives the RV a long look." },
-          { l: "Walk to town", w: { health: -12 }, wt: "It's a long, hot walk." },
+          { l: FL_I18N.L("DRUGS_CALL_A_TOW"), w: { money: -1500, heat: 3 }, wt: FL_I18N.L("DRUGS_THE_TOW_DRIVER_GIVES_THE") },
+          { l: FL_I18N.L("DRUGS_WALK_TO_TOWN"), w: { health: -12 }, wt: FL_I18N.L("DRUGS_IT_S_A_LONG_HOT") },
         ],
       },
       {
-        t: "Cartel Offer",
+        t: FL_I18N.L("DRUGS_CARTEL_OFFER"),
         i: "1f4bc",
         tier: 2,
-        d: "A real cartel wants to buy your product in bulk. Saying no to them isn't really an option.",
+        d: FL_I18N.L("DRUGS_A_REAL_CARTEL_WANTS_TO"),
         c: [
-          { l: "Partner with them", w: { money: 6e4, heat: 12 }, wt: "The money is incredible." },
+          { l: FL_I18N.L("DRUGS_PARTNER_WITH_THEM"), w: { money: 6e4, heat: 12 }, wt: FL_I18N.L("DRUGS_THE_MONEY_IS_INCREDIBLE") },
           {
-            l: "Refuse",
+            l: FL_I18N.L("MILEV_GENERAL_REFUSE"),
             f: 1,
             p: 0.55,
             w: {},
-            wt: "They respect it. For now.",
+            wt: FL_I18N.L("DRUGS_THEY_RESPECT_IT_FOR_NOW"),
             x: { kill: 1, health: -20, die: 0.05 },
-            xt: "They send a message.",
+            xt: FL_I18N.L("DRUGS_THEY_SEND_A_MESSAGE"),
           },
         ],
       },
       {
-        t: "Ventilation Failure",
+        t: FL_I18N.L("DRUGS_VENTILATION_FAILURE"),
         i: "1f4a8",
         tier: 3,
-        d: "The ventilation in your superlab failed mid-cook.",
+        d: FL_I18N.L("DRUGS_THE_VENTILATION_IN_YOUR_SUPERLAB"),
         c: [
-          { l: "Evacuate", w: { stash: -0.2 }, wt: "You lose the batch but everyone gets out." },
+          { l: FL_I18N.L("DRUGS_EVACUATE"), w: { stash: -0.2 }, wt: FL_I18N.L("DRUGS_YOU_LOSE_THE_BATCH_BUT") },
           {
-            l: "Keep working",
+            l: FL_I18N.L("COWORKER_EVENTS_KEEP_WORKING"),
             p: 0.7,
             w: { money: 2e4 },
-            wt: "You finish the batch, coughing.",
+            wt: FL_I18N.L("DRUGS_YOU_FINISH_THE_BATCH_COUGHING"),
             x: { health: -35, kill: 1, die: 0.1 },
-            xt: "People start collapsing.",
+            xt: FL_I18N.L("DRUGS_PEOPLE_START_COLLAPSING"),
           },
         ],
       },
       {
-        t: "Smuggler",
+        t: FL_I18N.L("DRUGS_SMUGGLER"),
         i: "1f6a4",
         tier: 1,
-        d: "A smuggler has a container of precursor chemicals at half price.",
+        d: FL_I18N.L("DRUGS_A_SMUGGLER_HAS_A_CONTAINER"),
         c: [
           {
-            l: "Buy it",
+            l: FL_I18N.L("MILEV_GREENBERETS_BUY_IT"),
             p: 0.75,
             w: { money: -1e4, supply: 0.8 },
-            wt: "A whole container.",
+            wt: FL_I18N.L("DRUGS_A_WHOLE_CONTAINER"),
             x: { money: -1e4, heat: 20 },
-            xt: "Customs was tracking it.",
+            xt: FL_I18N.L("DRUGS_CUSTOMS_WAS_TRACKING_IT"),
           },
-          { l: "Pass", w: {}, wt: "You stick with your usual suppliers." },
+          { l: FL_I18N.L("MILEV_GREENBERETS_PASS"), w: {}, wt: FL_I18N.L("DRUGS_YOU_STICK_WITH_YOUR_USUAL") },
         ],
       },
       {
-        t: "Junkie",
+        t: FL_I18N.L("DRUGS_JUNKIE"),
         i: "1f6aa",
-        d: "A junkie followed you home and keeps knocking on your door at night.",
+        d: FL_I18N.L("DRUGS_A_JUNKIE_FOLLOWED_YOU_HOME"),
         c: [
-          { l: "Give him some", w: { heat: 4 }, wt: "He goes away. He'll be back." },
+          { l: FL_I18N.L("DRUGS_GIVE_HIM_SOME"), w: { heat: 4 }, wt: FL_I18N.L("DRUGS_HE_GOES_AWAY_HE_LL") },
           {
-            l: "Scare him off",
+            l: FL_I18N.L("DRUGS_SCARE_HIM_OFF"),
             p: 0.7,
             w: {},
-            wt: "He doesn't come back.",
+            wt: FL_I18N.L("DRUGS_HE_DOESN_T_COME_BACK"),
             x: { heat: 12 },
-            xt: "He goes to the police instead.",
+            xt: FL_I18N.L("DRUGS_HE_GOES_TO_THE_POLICE"),
           },
         ],
       },
       {
-        t: "Guard Shootout",
+        t: FL_I18N.L("DRUGS_GUARD_SHOOTOUT"),
         i: "1f52b",
         g: 1,
         d: "Your cartel guards caught {rival} trying to sneak into your {lab}.",
         c: [
           {
-            l: "Let the guards handle it",
+            l: FL_I18N.L("DRUGS_LET_THE_GUARDS_HANDLE_IT"),
             f: 1,
             p: 0.55,
             w: { heat: 8 },
-            wt: "Your guards drive them off.",
+            wt: FL_I18N.L("DRUGS_YOUR_GUARDS_DRIVE_THEM_OFF"),
             x: { kill: 1, heat: 12 },
-            xt: "They get in a shootout. Not everyone walks away.",
+            xt: FL_I18N.L("DRUGS_THEY_GET_IN_A_SHOOTOUT"),
           },
         ],
       },
       {
-        t: "Copycat",
+        t: FL_I18N.L("FAMILY_EVENTS_COPYCAT"),
         i: "1f3ad",
         d: 'Someone is selling garbage on the street and calling it "{alias}\'s."',
         c: [
           {
-            l: "Find him",
+            l: FL_I18N.L("DRUGS_FIND_HIM"),
             f: 1,
             p: 0.6,
             w: { money: 4e3 },
-            wt: "You find him and make an example of him.",
+            wt: FL_I18N.L("DRUGS_YOU_FIND_HIM_AND_MAKE"),
             x: { health: -15 },
-            xt: "He had friends.",
+            xt: FL_I18N.L("DRUGS_HE_HAD_FRIENDS"),
           },
-          { l: "Ignore it", w: { money: -3e3 }, wt: "Your reputation takes a hit." },
+          { l: FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), w: { money: -3e3 }, wt: FL_I18N.L("DRUGS_YOUR_REPUTATION_TAKES_A_HIT") },
         ],
       },
     ];
@@ -3351,11 +3349,11 @@
       s = o && "f" === o.g;
     return e
       .replace(/\{rival\}/g, t.rival)
-      .replace(/\{w\}/g, o ? `${o.first} ${o.last}` : "your worker")
+      .replace(/\{w\}/g, o ? `${o.first} ${o.last}` : FL_I18N.L("DRUGS_YOUR_WORKER"))
       .replace(/\{lab\}/g, A() ? A().n.toLowerCase() : "place")
       .replace(/\{alias\}/g, a().alias)
       .replace(/\{he\}/g, s ? "she" : "he")
-      .replace(/\{He\}/g, s ? "She" : "He")
+      .replace(/\{He\}/g, s ? FL_I18N.L("LIFE_EVENTS_SHE") : "He")
       .replace(/\{him\}/g, s ? "her" : "him")
       .replace(/\{his\}/g, s ? "her" : "his");
   }
@@ -3370,10 +3368,10 @@
           (i.year.profit += t),
           (i.earned += t),
           renderStats(),
-          n.push(["Money", `<strong class="dg-money">+${o(t)}</strong>`]);
+          n.push([FL_I18N.L("RELATIONSHIPS_AND_MONEY_2"), `<strong class="dg-money">+${o(t)}</strong>`]);
       else {
         const e = Math.min(Math.max(0, state.money), -t);
-        s(e), n.push(["Money", `<strong class="cf-no">-${o(e)}</strong>`]);
+        s(e), n.push([FL_I18N.L("RELATIONSHIPS_AND_MONEY_2"), `<strong class="cf-no">-${o(e)}</strong>`]);
       }
     }
     if (e.sell) {
@@ -3390,7 +3388,7 @@
         (i.year.profit += t),
         (i.earned += t),
         renderStats(),
-        n.push(["Sold", `${a.toLocaleString()} units for <strong class="dg-money">${o(t)}</strong>`]));
+        n.push([FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"), `${FL_I18N.L("DRUGS_UNITS_FOR", { TO_LOCALE_STRING: a.toLocaleString() })} <strong class="dg-money">${o(t)}</strong>`]));
     }
     if (e.stash) {
       let t = 0;
@@ -3400,7 +3398,7 @@
         const s = Math.ceil(a.n * Math.min(1, -e.stash));
         r(o, s), (a.n -= s), (t += s);
       }
-      t && n.push(["Product lost", `<strong class="cf-no">${t.toLocaleString()} units</strong>`]);
+      t && n.push([FL_I18N.L("DRUGS_PRODUCT_LOST"), `<strong class="cf-no">${FL_I18N.L("DRUGS_UNITS", { TO_LOCALE_STRING: t.toLocaleString() })}</strong>`]);
     }
     if (e.supply) {
       let t = !1;
@@ -3408,30 +3406,30 @@
         i.supply[o] > 0 && ((i.supply[o] = Math.max(0, Math.round(i.supply[o] * (1 + e.supply)))), (t = !0));
       t &&
         n.push([
-          "Supplies",
+          FL_I18N.L("MINING_AND_SUPPLIES"),
           e.supply < 0
-            ? `<strong class="cf-no">${Math.round(100 * -e.supply)}% lost</strong>`
+            ? `<strong class="cf-no">${FL_I18N.L("DRUGS_LOST", { ROUND: Math.round(100 * -e.supply) })}</strong>`
             : `+${Math.round(100 * e.supply)}%`,
         ]);
     }
     if (e.know) {
       const t = any(H);
-      (i.know[t.k] = Math.min(100, (i.know[t.k] || 0) + e.know)), n.push([`${t.n} knowledge`, `+${e.know}%`]);
+      (i.know[t.k] = Math.min(100, (i.know[t.k] || 0) + e.know)), n.push([FL_I18N.L("DRUGS_KNOWLEDGE_2", { N: t.n }), `+${e.know}%`]);
     }
     if (
       (e.heat &&
-        (K(e.heat), n.push(["Heat", e.heat > 0 ? `<strong class="cf-no">+${e.heat}</strong>` : `${e.heat}`])),
+        (K(e.heat), n.push([FL_I18N.L("ARTTHEFT_HEAT"), e.heat > 0 ? `<strong class="cf-no">+${e.heat}</strong>` : `${e.heat}`])),
       e.health &&
         ((state.stats.Health = clamp(state.stats.Health + e.health)),
         hurt(),
         renderStats(),
-        n.push(["Health", `<strong class="cf-no">${e.health}</strong>`])),
+        n.push([FL_I18N.L("KID_EVENTS_HEALTH"), `<strong class="cf-no">${e.health}</strong>`])),
       e.happy && ((state.stats.Happiness = clamp(state.stats.Happiness + e.happy)), renderStats()),
       e.rel &&
         t.w &&
         ((t.w.rel = clamp(t.w.rel + e.rel)),
-        n.push([`${t.w.first}'s relationship`, `${e.rel > 0 ? "+" : ""}${e.rel}`])),
-      e.fire && t.w && (Ze(t.w), n.push(["Crew", `${t.w.first} ${t.w.last} is gone`])),
+        n.push([FL_I18N.L("DRUGS_S_RELATIONSHIP", { FIRST: t.w.first }), `${e.rel > 0 ? "+" : ""}${e.rel}`])),
+      e.fire && t.w && (Ze(t.w), n.push([FL_I18N.L("DRUGS_CREW"), FL_I18N.L("DRUGS_IS_GONE", { FIRST: t.w.first, LAST: t.w.last })])),
       e.kill)
     ) {
       const o =
@@ -3445,15 +3443,15 @@
               .slice(0, e.kill);
       for (const e of o)
         Ze(e),
-          say(`My ${Je(e).n.toLowerCase()}, ${e.first} ${e.last}, was killed.`),
-          n.push(["Killed", `<strong class="cf-no">${e.first} ${e.last} (${Je(e).n})</strong>`]);
+          say(FL_I18N.L("DRUGS_MY_WAS_KILLED", { TO_LOWER_CASE: Je(e).n.toLowerCase(), FIRST: e.first, LAST: e.last })),
+          n.push([FL_I18N.L("DRUGS_KILLED"), `<strong class="cf-no">${e.first} ${e.last} (${Je(e).n})</strong>`]);
     }
     if (e.hire) {
       a().workers[e.hire] = W(e.hire) + 1;
       const t = We()
         .filter((t) => t.k === e.hire)
         .pop();
-      n.push(["New hire", `${t.first} ${t.last} (${Je(t).n})`]);
+      n.push([FL_I18N.L("DRUGS_NEW_HIRE"), `${t.first} ${t.last} (${Je(t).n})`]);
     }
     return n;
   }
@@ -3473,7 +3471,7 @@
     const n = any(r),
       l = { rival: any(lt), w: n.w ? any(s) : null };
     jCard({
-      tag: "Drugs",
+      tag: FL_I18N.L("DRUG_USE_DRUGS"),
       iconSrc: e(n.i),
       title: n.t,
       lead: dt(n.d, l),
@@ -3494,16 +3492,16 @@
             c = ht(s, l);
           say(`${n.t}: ${dt(r, l)}`), o.f && i("a16_sndGunshot.wav", 0.6);
           jCard({
-            tag: "Drugs",
+            tag: FL_I18N.L("DRUG_USE_DRUGS"),
             iconSrc: e(n.i),
-            title: a ? n.t : `${n.t}: It Went Wrong`,
+            title: a ? n.t : FL_I18N.L("DRUGS_IT_WENT_WRONG", { T: n.t }),
             lead: dt(r, l),
             rows: c,
             ok: () => {
               if (state.stats.Health <= 0 || (s.die && chance(s.die)))
                 return (
-                  say("I was killed in the drug business."),
-                  setTimeout(() => die("being shot by a rival drug crew"), 300)
+                  say(FL_I18N.L("DRUGS_I_WAS_KILLED_IN_THE")),
+                  setTimeout(() => die(FL_I18N.L("DRUGS_BEING_SHOT_BY_A_RIVAL")), 300)
                 );
               s.arrest && (screen.classList.remove("open"), busted(s.arrest));
             },
@@ -3542,7 +3540,7 @@
           e,
         )}</text><line x1="30" x2="270" y1="${t}" y2="${t}" stroke="rgba(0,0,0,.18)" stroke-dasharray="1.5,2" stroke-width=".6"/>`;
     return (
-      '<div class="dg-ch-h">Profit by Age</div><div class="dg-chart"><svg viewBox="0 0 270 150"><rect x="30" y="6" width="240" height="128" fill="#eef4ee"/>' +
+      `<div class="dg-ch-h">${FL_I18N.L("DRUGS_PROFIT_BY_AGE")}</div><div class="dg-chart"><svg viewBox="0 0 270 150"><rect x="30" y="6" width="240" height="128" fill="#eef4ee"/>` +
       (s ? c(o, r - i) : "") +
       (a ? c(-o, r + i) : "") +
       l +
@@ -3573,11 +3571,11 @@
     c &&
       t.paidYear !== state.age &&
       (state.money >= c
-        ? ((state.money -= c), (d = c), r.push(`You paid your crew ${o(c)}.`))
+        ? ((state.money -= c), (d = c), r.push(FL_I18N.L("DRUGS_YOU_PAID_YOUR_CREW", { O: o(c) })))
         : ((t.workers = {}),
           We(),
           K(10),
-          r.push("You couldn't make payroll. Your whole crew walked out, and they know where your lab is.")),
+          r.push(FL_I18N.L("DRUGS_YOU_COULDN_T_MAKE_PAYROLL"))),
       renderStats());
     let h = null;
     for (const e of We().filter((e) => "dealer" === e.k))
@@ -3587,21 +3585,21 @@
         t.lab && chance(clamp(0.4 - e.rel / 250, 0.05, 0.4))
           ? ((h = e),
             r.push(
-              `Your dealer ${e.first} ${e.last} was arrested and cut a deal. ${"f" === e.g ? "She" : "He"} told the cops where your lab is.`,
+              FL_I18N.L("DRUGS_YOUR_DEALER_WAS_ARRESTED_AND", { FIRST: e.first, LAST: e.last, VALUE: "f" === e.g ? "She" : "He" }),
             ))
           : r.push(
-              `Your dealer ${e.first} ${e.last} was arrested. ${"f" === e.g ? "She" : "He"} kept ${"f" === e.g ? "her" : "his"} mouth shut.`,
+              FL_I18N.L("DRUGS_YOUR_DEALER_WAS_ARRESTED_KEPT", { FIRST: e.first, LAST: e.last, VALUE: "f" === e.g ? "She" : "He", VALUE_2: "f" === e.g ? "her" : "his" }),
             ));
     for (const e of We().filter((e) => e.quit))
       (e.quit = !1),
         chance(0.55) &&
           (Ze(e),
           r.push(
-            `${e.first} ${e.last} quit. Things were never the same after you made a move on ${"f" === e.g ? "her" : "him"}.`,
+            FL_I18N.L("DRUGS_QUIT_THINGS_WERE_NEVER_THE", { FIRST: e.first, LAST: e.last, VALUE: "f" === e.g ? "her" : "him" }),
           ));
     const u = t.lowYear === state.age - 1;
     (t.heat = Math.max(0, t.heat - rint(u ? 15 : 6, u ? 28 : 12))),
-      r.length && queuePopup(() => notice("Drug Business", r.join("<br><br>"), null, !0));
+      r.length && queuePopup(() => notice(FL_I18N.L("DRUGS_DRUG_BUSINESS"), r.join("<br><br>"), null, !0));
     const p = C.find((e) => e.k === t.lab),
       f =
         p &&
@@ -3631,13 +3629,13 @@
                 n = s.filter((e) => e.sold > 0).sort((e, t) => t.sold - e.sold),
                 l = n[0],
                 c = [
-                  ["Sales", o(t.sales)],
-                  ["Your dealers sold", o(t.dealers)],
-                  ["Supplies, gear & hires", `-${o(t.spent)}`],
-                  ["Payroll", `-${o(t.payroll)}`],
-                  ["Lost (robbed or seized)", `-${o(t.lost)}`],
+                  [FL_I18N.L("BUSINESSES_AND_SALES"), o(t.sales)],
+                  [FL_I18N.L("DRUGS_YOUR_DEALERS_SOLD"), o(t.dealers)],
+                  [FL_I18N.L("DRUGS_SUPPLIES_GEAR_HIRES"), `-${o(t.spent)}`],
+                  [FL_I18N.L("SALON_SURGERY_PAYROLL"), `-${o(t.payroll)}`],
+                  [FL_I18N.L("DRUGS_LOST_ROBBED_OR_SEIZED"), `-${o(t.lost)}`],
                   [
-                    "Profit",
+                    FL_I18N.L("INVEST_PROFIT"),
                     ((d = t.net),
                     d >= 0
                       ? `<strong class="dg-money">+${o(d)}</strong>`
@@ -3648,14 +3646,14 @@
               n
                 .slice(0, 3)
                 .forEach((e, t) =>
-                  c.push([t ? `#${t + 1} dealer` : "Top dealer", `${e.first} ${e.last} (${o(e.sold)})`]),
+                  c.push([t ? `#${t + 1} dealer` : FL_I18N.L("DRUGS_TOP_DEALER"), `${e.first} ${e.last} (${o(e.sold)})`]),
                 ),
                 jCard({
-                  tag: "Drugs",
+                  tag: FL_I18N.L("DRUG_USE_DRUGS"),
                   iconSrc: e("1f4ca"),
-                  title: "Year in Review",
+                  title: FL_I18N.L("DRUGS_YEAR_IN_REVIEW"),
                   ...(l ? { person: { ...Qe(l), mood: "happy" } } : {}),
-                  lead: `Here's how ${r.alias}'s operation did at age ${t.age}.${l ? ` ${l.first} ${l.last} was your best dealer.` : ""}`,
+                  lead: FL_I18N.L("DRUGS_HERE_S_HOW_S_OPERATION", { ALIAS: r.alias, AGE: t.age, VALUE: l ? ` ${l.first} ${l.last} was your best dealer.` : "" }),
                   rows: c,
                   ok: () => {},
                 }),
@@ -3673,9 +3671,9 @@
             if (state.dead || state.prison) return;
             const o = H.reduce((e, o) => e + ((t.stash[o.k] || {}).n || 0), 0);
             i("siren.mp3", 0.4),
-              crimeSnd("Cops"),
+              crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")),
               say(
-                `The DEA raided my ${p.n.toLowerCase()}${h ? ` after ${h.first} ${h.last} snitched` : ""}.`,
+                FL_I18N.L("DRUGS_THE_DEA_RAIDED_MY", { TO_LOWER_CASE: p.n.toLowerCase(), VALUE: h ? ` after ${h.first} ${h.last} snitched` : "" }),
               ),
               Object.assign(t, {
                 lab: null,
@@ -3687,15 +3685,15 @@
                 heat: 35,
               }),
               jCard({
-                tag: "Drugs",
+                tag: FL_I18N.L("DRUG_USE_DRUGS"),
                 iconSrc: e("1f46e"),
-                title: "Raid!",
-                lead: `${h ? `Thanks to ${h.first} ${h.last}, d` : "D"}EA agents raid your ${p.n.toLowerCase()}. They seize ${o ? `${o.toLocaleString()} units of product, ` : ""}every piece of equipment and every supply you had. Your crew scatters.`,
+                title: FL_I18N.L("DRUGS_RAID"),
+                lead: FL_I18N.L("DRUGS_EA_AGENTS_RAID_YOUR_THEY", { VALUE: h ? FL_I18N.L("DRUGS_THANKS_TO_D", { FIRST: h.first, LAST: h.last }) : "D", TO_LOWER_CASE: p.n.toLowerCase(), VALUE_2: o ? `${o.toLocaleString()} units of product, ` : "" }),
                 choices: [
                   [
-                    "Continue",
+                    FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
                     () => {
-                      screen.classList.remove("open"), busted("drug manufacturing");
+                      screen.classList.remove("open"), busted(FL_I18N.L("DRUGS_DRUG_MANUFACTURING"));
                     },
                   ],
                 ],
@@ -3714,7 +3712,7 @@
     (window.DRUG_EMPIRE = {
       open: function () {
         return state.age < 16
-          ? notice("Sell Drugs", "You're too young to get into the drug business.", null, !0)
+          ? notice(FL_I18N.L("CRIME_AND_SELL_DRUGS"), FL_I18N.L("DRUGS_YOU_RE_TOO_YOUNG_TO_2"), null, !0)
           : a().alias
             ? void Z()
             : (function () {
@@ -3722,15 +3720,15 @@
                   .sort(() => Math.random() - 0.5)
                   .slice(0, 3);
                 jCard({
-                  tag: "Crime",
+                  tag: FL_I18N.L("SETUP_AND_CRIME"),
                   iconSrc: t,
-                  title: "Sell Drugs",
+                  title: FL_I18N.L("CRIME_AND_SELL_DRUGS"),
                   close: !0,
-                  lead: "You could sell a little to people you know... or you could build something. Buy an RV, buy supplies, grow and cook your own product, and sell it.<br><br>Pick the name the street will know you by.",
+                  lead: `${FL_I18N.L("DRUGS_YOU_COULD_SELL_A_LITTLE")}<br><br>${FL_I18N.L("DRUGS_PICK_THE_NAME_THE_STREET")}`,
                   choices: e.map((e) => [
                     e,
                     () => {
-                      (a().alias = e), say(`I got into the drug business. They call me "${e}."`), Z();
+                      (a().alias = e), say(FL_I18N.L("DRUGS_I_GOT_INTO_THE_DRUG", { E: e })), Z();
                     },
                   ]),
                 });

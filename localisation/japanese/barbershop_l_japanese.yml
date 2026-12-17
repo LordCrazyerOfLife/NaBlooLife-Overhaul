@@ -1,0 +1,4 @@
+﻿l_japanese:
+ BARBERSHOP_THIS_COSTS_AND_YOU_DON:0 "これは$MONEY$かかるのに、あなたには無い。"
+ BARBERSHOP_IT_COST_ME:0 "$MONEY$かかった。"
+ BARBERSHOP_COST:0 "費用: $MONEY$"

@@ -2,66 +2,66 @@
 (() => {
   const e = {
       "06061944": {
-        name: "Military Expanded",
+        name: L("MENUS_AND_MILITARY_EXPANDED"),
         icon: "mil/x-combat-helmet.png",
-        desc: "MOS careers (sniper, medic, pilot and more), Special Forces selection, wars, real medals and rank insignia, battle scars, war reunions, and your medals in Assets.",
+        desc: L("MODS_MOS_CAREERS_SNIPER_MEDIC_PILOT"),
         flags: ["militaryExpanded", "battleScars", "warReunion", "showMedals"],
       },
       24681012: {
-        name: "Extended Hair",
+        name: L("MODS_EXTENDED_HAIR"),
         icon: "emoji/1f487.png",
-        desc: "Any hairstyle and color, rainbow hair and 100+ hair effects, plus 61 new hairstyles (afros, twists, locs, braids and more) in Barber Expanded.",
+        desc: L("MODS_ANY_HAIRSTYLE_AND_COLOR_RAINBOW"),
         flags: ["modHair", "hairPack"],
       },
       13381313: {
-        name: "Tattoos",
+        name: FL_I18N.L("MODS_TATTOOS"),
         icon: "tattoo/teardrop.png",
-        desc: "Face tattoo packs: forehead lettering, cheek pieces and teardrops. Pick them in New Life, Appearance or Salon & Spa.",
+        desc: L("MODS_FACE_TATTOO_PACKS_FOREHEAD_LETTERING"),
         flags: ["gangTats", "pardinosTats", "bloodelTats"],
       },
       18880831: {
-        name: "Infamous Killers",
+        name: L("MENUS_AND_INFAMOUS_KILLERS"),
         icon: "emoji/1f4f0.png",
-        desc: "Going to prison for murder makes you famous. More kills means more fame: a huge count stays at 100% for years, then slowly fades but never fully goes away.",
+        desc: L("MODS_GOING_TO_PRISON_FOR_MURDER"),
         flags: ["infamousKillers"],
       },
       77777777: {
-        name: "Unlock All Themes",
+        name: L("MENUS_AND_UNLOCK_ALL_THEMES"),
         icon: "menu/moon-crescent.png",
-        desc: "Use every theme in Main Menu, Themes: Superstar, Halloween, Christmas, Famous and Rainbow.",
+        desc: L("MODS_USE_EVERY_THEME_IN_MAIN"),
         flags: ["allThemes"],
       },
       "01011900": {
-        name: "Family Pack",
+        name: L("MODS_FAMILY_PACK"),
         icon: "emoji/1f333.png",
-        desc: "Extended Family (grandparents, aunts, uncles, cousins and 150 family events), the Family Tree in Assets going back 5 generations with a famous ancestor, and your late ancestors in Relationships.",
+        desc: L("MODS_EXTENDED_FAMILY_GRANDPARENTS_AUNTS_UNCLES"),
         flags: ["extFamily", "familyTree", "lateAncestors"],
       },
       14021402: {
-        name: "Infinite Lovers",
+        name: L("MENUS_AND_INFINITE_LOVERS"),
         icon: "love/date.png",
-        desc: "Date as many people as you want at once, with no limit. Your partner never finds out!",
+        desc: L("MENUS_AND_DATE_AS_MANY_PEOPLE_AS"),
         flags: ["infiniteLovers"],
       },
       // [mod] carrera especial de pandilla (gang.js)
       13131313: {
-        name: "Gang Bang",
+        name: L("MODS_GANG_BANG"),
         icon: "special/gangbang.png",
-        desc: "A new special career: join a street gang, rise from Prospect to Boss, hustle, fight for turf and keep the police heat down. Find it in Occupation, Special Careers.",
+        desc: L("MODS_A_NEW_SPECIAL_CAREER_JOIN"),
         src: "../mod/content-packs/gang.js?v=11",
       },
       // [mod] carrera política (politician.js)
       17760704: {
-        name: "Political Career",
+        name: L("MODS_POLITICAL_CAREER"),
         icon: "special/politician.png",
-        desc: "Run for office from School Board to President: ranks, powers, campaigns, elections, scandals and the full political ladder. Find it in Occupation, Special Careers.",
+        desc: L("MODS_RUN_FOR_OFFICE_FROM_SCHOOL"),
         src: "../mod/content-packs/politician.js?v=4",
       },
       // [mod] femboy journey (femboy.js)
       14141414: {
-        name: "Femboy Journey",
+        name: L("MODS_FEMBOY_JOURNEY"),
         icon: "emoji/1f485.png",
-        desc: "Help an adult male friend explore his feminine side: clothes, a new name, coming out, transition, and a few very direct attempts to seduce you. Find it on an adult male friend in Relationships.",
+        desc: L("MODS_HELP_AN_ADULT_MALE_FRIEND"),
         src: "../mod/content-packs/femboy.js?v=2",
       },
     },
@@ -108,7 +108,14 @@
   }
   function m() {
     ev.classList.remove("death18"),
-      (ev.innerHTML = `<div class="jcw"><div class="jm-x" id="modX" style="left:-14px;top:-14px">${d}</div>\n      <div class="jm-tag" style="margin-top:12px">Mods</div>\n      <h4><img src="emoji/1f9e9.png" alt=""><span>Port Mods</span></h4>\n      <div class="lead">You need an 8-digit code to port a mod.</div>\n      <label class="hr-lab">Enter your code:</label>\n      <input class="mod-code" id="modCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="00000000">\n      <div class="mod-err" id="modErr"></div>\n      <button class="jm-apply ev-btn" id="modGo">Port mod</button></div>`),
+      (ev.innerHTML = `<div class="jcw"><div class="jm-x" id="modX" style="left:-14px;top:-14px">${d}</div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("MENUS_AND_MODS")}</div>
+      <h4><img src="emoji/1f9e9.png" alt=""><span>${FL_I18N.L("MODS_PORT_MODS")}</span></h4>
+      <div class="lead">${FL_I18N.L("MODS_YOU_NEED_AN_8_DIGIT")}</div>
+      <label class="hr-lab">${FL_I18N.L("MODS_ENTER_YOUR_CODE")}</label>
+      <input class="mod-code" id="modCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="00000000">
+      <div class="mod-err" id="modErr"></div>
+      <button class="jm-apply ev-btn" id="modGo">${FL_I18N.L("MODS_PORT_MOD")}</button></div>`),
       (ev.style.overflow = "visible");
     const t = document.getElementById("modCode"),
       a = document.getElementById("modErr");
@@ -129,20 +136,20 @@
         const e = d.ok();
         return e ? void (a.textContent = e) : (r(), play("choice"), d.run());
       }
-      if (!/^\d{8}$/.test(s)) return void (a.textContent = "That code doesn't match anything.");
+      if (!/^\d{8}$/.test(s)) return void (a.textContent = L("MODS_THAT_CODE_DOESN_T_MATCH"));
       const c = e[s];
-      if (!c) return void (a.textContent = "That code doesn't match any mod.");
+      if (!c) return void (a.textContent = L("MODS_THAT_CODE_DOESN_T_MATCH_2"));
       const m = o();
       m.some((e) => e.code === s)
-        ? (a.textContent = `You already ported ${c.name}.`)
+        ? (a.textContent = L("MODS_YOU_ALREADY_PORTED", { NAME: c.name }))
         : (m.push({ code: s, on: !0 }),
           n(m),
           i(s),
           r(),
           play("choice"),
           notice(
-            "Mod Ported",
-            `${c.name} has been ported and enabled. You'll find it in Settings under Mods.`,
+            L("MODS_MOD_PORTED"),
+            L("MODS_HAS_BEEN_PORTED_AND_ENABLED", { NAME: c.name }),
             l,
             !0,
           ));
@@ -169,19 +176,19 @@
       const c = o(),
         p = window.SETTINGS_UI,
         f = p ? p.settings : {},
-        u = (e) => ("bitlife" === e ? "NaBlooLife" : "freelife" === e ? "NaBlooLife" : "Match the theme");
+        u = (e) => ("bitlife" === e ? "NaBlooLife" : "freelife" === e ? "NaBlooLife" : L("MODS_MATCH_THE_THEME"));
       (t.outerHTML =
-        `<div class="sec">Mods</div><div class="row" id="setWorkshop"><img src="ui/gear.png"><div class="t"><b>Mod Workshop</b><span>Built-in game extras and options</span></div>${CHEV}</div><div class="row" id="setRedeem"><img src="emoji/2b50.png"><div class="t"><b>Redeem Code</b><span>Redeem a mod with an 8-digit code</span></div>${DOTS}</div>` +
+        `<div class="sec">${FL_I18N.L("MENUS_AND_MODS")}</div><div class="row" id="setWorkshop"><img src="ui/gear.png"><div class="t"><b>${FL_I18N.L("MODS_MOD_WORKSHOP")}</b><span>${FL_I18N.L("MODS_BUILT_IN_GAME_EXTRAS_AND")}</span></div>${CHEV}</div><div class="row" id="setRedeem"><img src="emoji/2b50.png"><div class="t"><b>${FL_I18N.L("MENUS_AND_REDEEM_CODE")}</b><span>${FL_I18N.L("MODS_REDEEM_A_MOD_WITH_AN")}</span></div>${DOTS}</div>` +
         c
           .map((t) => {
             const o = e[t.code];
-            return `<div class="row" data-mod="${t.code}"><img src="${o.icon}" style="object-fit:contain"><div class="t"><b>${o.name}</b><span>${t.on ? "Enabled" : "Disabled"}</span></div>${DOTS}</div>`;
+            return `<div class="row" data-mod="${t.code}"><img src="${o.icon}" style="object-fit:contain"><div class="t"><b>${o.name}</b><span>${t.on ? FL_I18N.L("MODS_ENABLED") : FL_I18N.L("SOCIAL_ACCOUNTS_DISABLED")}</span></div>${DOTS}</div>`;
           })
           .join("") +
-        '<div class="sec">Packs</div>' +
-        `<div class="row" id="pkUi"><img src="ui/navbarNabloo.png" style="object-fit:contain"><div class="t"><b>UI Pack</b><span>${f.bitlifeMode ? "NaBlooLife" : "NaBlooLife"} look</span></div>${DOTS}</div>` +
-        `<div class="row" id="pkSnd"><img src="settings/sound.png" style="object-fit:contain"><div class="t"><b>Sound Pack</b><span>${u(f.soundPack)} sounds</span></div>${DOTS}</div>` +
-        `<div class="row" id="pkIco"><img src="emoji/1f60a.png" style="object-fit:contain"><div class="t"><b>Icon Pack</b><span>${u(f.iconPack)} icons</span></div>${DOTS}</div>`),
+        `<div class="sec">${FL_I18N.L("MODS_PACKS")}</div>` +
+        `<div class="row" id="pkUi"><img src="ui/navbarNabloo.png" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("MODS_UI_PACK")}</b><span>${FL_I18N.L("MODS_LOOK", { VALUE: f.bitlifeMode ? "NaBlooLife" : "NaBlooLife" })}</span></div>${DOTS}</div>` +
+        `<div class="row" id="pkSnd"><img src="settings/sound.png" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("MODS_SOUND_PACK")}</b><span>${FL_I18N.L("MODS_SOUNDS", { U: u(f.soundPack) })}</span></div>${DOTS}</div>` +
+        `<div class="row" id="pkIco"><img src="emoji/1f60a.png" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("MODS_ICON_PACK")}</b><span>${FL_I18N.L("MODS_ICONS", { U: u(f.iconPack) })}</span></div>${DOTS}</div>`),
         (document.getElementById("setWorkshop").onclick = () => {
           play("choice"), openModSettings(), (sBack.onclick = l);
         }),
@@ -191,12 +198,12 @@
       const g = (e, t, o, n, a) =>
         socSelCard({
           icon: "emoji/1f9e9.png",
-          tag: "Packs",
+          tag: FL_I18N.L("MODS_PACKS"),
           title: e,
           lead: t,
-          label: "Pack:",
+          label: FL_I18N.L("MODS_PACK"),
           opts: o.map(([e, t]) => `${t}${e === n ? " (current)" : ""}`),
-          btn: "Apply",
+          btn: FL_I18N.L("CRIME_AND_APPLY"),
           onGo: (e) => {
             a(o[e][0]), setTimeout(l, 60);
           },
@@ -205,11 +212,11 @@
         play("choice"),
           p &&
             g(
-              "UI Pack",
-              "The whole look of the game: menus, bars, buttons and popups.",
+              L("MODS_UI_PACK"),
+              L("MODS_THE_WHOLE_LOOK_OF_THE"),
               [
-                [!1, "NaBlooLife (penguin theme)"],
-                [!0, "Classic (red)"],
+                [!1, L("MODS_NABLOOLIFE_PENGUIN_THEME")],
+                [!0, L("MODS_CLASSIC_RED")],
               ],
               !!f.bitlifeMode,
               (e) => p.set("bitlifeMode", e),
@@ -219,12 +226,12 @@
           play("choice"),
             p &&
               g(
-                "Sound Pack",
-                "Which sounds the game plays, whatever the look.",
+                L("MODS_SOUND_PACK"),
+                L("MODS_WHICH_SOUNDS_THE_GAME_PLAYS"),
                 [
-                  ["auto", "Match the theme"],
-                  ["freelife", "NaBlooLife sounds"],
-                  ["bitlife", "Classic sounds"],
+                  ["auto", L("MODS_MATCH_THE_THEME")],
+                  ["freelife", L("MODS_NABLOOLIFE_SOUNDS")],
+                  ["bitlife", L("MODS_CLASSIC_SOUNDS")],
                 ],
                 f.soundPack || "auto",
                 (e) => p.set("soundPack", e),
@@ -234,12 +241,12 @@
           play("choice"),
             p &&
               g(
-                "Icon Pack",
-                "Which icons and emoji the game shows, whatever the look.",
+                L("MODS_ICON_PACK"),
+                L("MODS_WHICH_ICONS_AND_EMOJI_THE"),
                 [
-                  ["auto", "Match the theme"],
-                  ["freelife", "NaBlooLife (Apple emoji and NaBlooLife art)"],
-                  ["bitlife", "Classic icons"],
+                  ["auto", L("MODS_MATCH_THE_THEME")],
+                  ["freelife", L("MODS_NABLOOLIFE_APPLE_EMOJI_AND_NABLOOLIFE")],
+                  ["bitlife", L("MODS_CLASSIC_ICONS")],
                 ],
                 f.iconPack || "auto",
                 (e) => p.set("iconPack", e),
@@ -254,7 +261,13 @@
                     m = o().find((e) => e.code === t);
                   if (!c || !m) return l();
                   ev.classList.remove("death18"),
-                    (ev.innerHTML = `<div class="jcw"><div class="jm-x" id="modX" style="left:-14px;top:-14px">${d}</div>\n      <div class="jm-tag" style="margin-top:12px">Mods</div>\n      <h4><img src="${c.icon}" alt=""><span>${c.name}</span></h4>\n      <div class="lead">${c.desc}</div>\n      <table class="jc"><tbody><tr><td><b>Code:</b> ${t}</td></tr><tr><td><b>Status:</b> ${m.on ? "Enabled" : "Disabled"}</td></tr></tbody></table>\n      <button class="jm-apply ev-btn${m.on ? "" : " hr-green"}" id="modTog">${m.on ? "Disable mod" : "Enable mod"}</button>\n      <button class="jm-apply ev-btn" id="modDel" style="background:#d0342c">Delete mod</button></div>`),
+                    (ev.innerHTML = `<div class="jcw"><div class="jm-x" id="modX" style="left:-14px;top:-14px">${d}</div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("MENUS_AND_MODS")}</div>
+      <h4><img src="${c.icon}" alt=""><span>${c.name}</span></h4>
+      <div class="lead">${c.desc}</div>
+      <table class="jc"><tbody><tr><td><b>${FL_I18N.L("MODS_CODE")}</b> ${t}</td></tr><tr><td><b>${FL_I18N.L("JOBS_AND_STATUS")}</b> ${m.on ? FL_I18N.L("MODS_ENABLED") : FL_I18N.L("SOCIAL_ACCOUNTS_DISABLED")}</td></tr></tbody></table>
+      <button class="jm-apply ev-btn${m.on ? "" : " hr-green"}" id="modTog">${m.on ? L("MODS_DISABLE_MOD") : L("MODS_ENABLE_MOD")}</button>
+      <button class="jm-apply ev-btn" id="modDel" style="background:#d0342c">${FL_I18N.L("MODS_DELETE_MOD_2")}</button></div>`),
                     (ev.style.overflow = "visible"),
                     (document.getElementById("modX").onclick = r),
                     (document.getElementById("modTog").onclick = () => {
@@ -266,10 +279,10 @@
                           i(t),
                           l(),
                           notice(
-                            "Mod Enabled",
+                            L("MODS_MOD_ENABLED"),
                             e
-                              ? `${c.name} will be back on the next time NaBlooLife loads.`
-                              : `${c.name} is now on.`,
+                              ? L("MODS_WILL_BE_BACK_ON_THE", { NAME: c.name })
+                              : L("MODS_IS_NOW_ON", { NAME: c.name }),
                             null,
                             !0,
                           )
@@ -278,26 +291,26 @@
                       s(t),
                         l(),
                         notice(
-                          "Mod Disabled",
+                          L("MODS_MOD_DISABLED"),
                           a.has(t)
-                            ? `${c.name} will be turned off the next time NaBlooLife loads.`
-                            : `${c.name} is now off.`,
+                            ? L("MODS_WILL_BE_TURNED_OFF_THE", { NAME: c.name })
+                            : L("MODS_IS_NOW_OFF", { NAME: c.name }),
                           null,
                           !0,
                         );
                     }),
                     (document.getElementById("modDel").onclick = () =>
                       iosConfirm(
-                        "Delete Mod",
-                        `Delete ${c.name}? You'll need its code to port it again.`,
+                        L("MODS_DELETE_MOD"),
+                        L("MODS_DELETE_YOU_LL_NEED_ITS", { NAME: c.name }),
                         () => {
                           n(o().filter((e) => e.code !== t)),
                             s(t),
                             r(),
                             l(),
                             notice(
-                              "Mod Deleted",
-                              `${c.name} was deleted.${a.has(t) ? " It will be fully removed the next time NaBlooLife loads." : ""}`,
+                              L("MODS_MOD_DELETED"),
+                              L("MODS_WAS_DELETED", { NAME: c.name, VALUE: a.has(t) ? FL_I18N.L("MODS_IT_WILL_BE_FULLY_REMOVED") : "" }),
                               null,
                               !0,
                             );

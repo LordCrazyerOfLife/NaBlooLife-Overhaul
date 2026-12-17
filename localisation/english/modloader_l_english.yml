@@ -1,0 +1,7 @@
+﻿l_english:
+ MODLOADER_VERIFIED_MODS:0 "VERIFIED MODS"
+ MODLOADER_IS_ON:0 "$NAME$ is on."
+ MODLOADER_IS_OFF_CHANGES_IT_ALREADY:0 "$NAME$ is off. Changes it already made to your life, save or things on screen may stay until you reload."
+ MODLOADER_VERIFIED_MODS_2:0 "Verified Mods"
+ MODLOADER_SWITCH_THE_VERIFIED_MODS_ON:0 "Switch the verified mods on or off"
+ MODLOADER_SWITCH_MODS_ON_OR_OFF:0 "Switch mods on or off. It takes effect straight away."

@@ -23,13 +23,13 @@
 // =================================================================================================
 function openMarket() {
   play("choice");
-  sTitle.textContent = "MARKET";
+  sTitle.textContent = FL_I18N.L("MARKET_HORSES_MARKET");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
   const items = MARKET.filter((item) => !item.wild);
   sList.innerHTML =
-    '<div class="sec">Food & Drink</div>' +
+    `<div class="sec">${FL_I18N.L("MARKET_HORSES_FOOD_DRINK")}</div>` +
     items
       .map(
         (item, index) =>
@@ -45,8 +45,8 @@ function openMarket() {
           const cost = eraCash(good.price * count);
           if (state.money < cost) {
             return notice(
-              "Not enough money",
-              `You need ${usd(cost)} to buy ${count === 1 ? "that" : "those"}.`,
+              L("MY_JOB_NOT_ENOUGH_MONEY"),
+              L("MARKET_HORSES_YOU_NEED_TO_BUY", { USD: usd(cost), VALUE: count === 1 ? "that" : "those" }),
               null,
               true,
             );
@@ -54,27 +54,27 @@ function openMarket() {
           state.money = cents(state.money - cost);
           pantryAdd(good.id, count);
           renderStats();
-          say(`I bought ${count === 1 ? "some" : count} ${good.name.toLowerCase()} at the market.`);
+          say(L("MARKET_HORSES_I_BOUGHT_AT_THE_MARKET", { VALUE: count === 1 ? "some" : count, TO_LOWER_CASE: good.name.toLowerCase() }));
           notice(
-            "Bought",
-            `You bought ${count} × ${good.name} for ${usd(cost)}. You'll find ${count === 1 ? "it" : "them"} in your Pantry under Assets.`,
+            FL_I18N.L("MARKET_HORSES_BOUGHT"),
+            L("MARKET_HORSES_YOU_BOUGHT_FOR_YOU_LL", { COUNT: count, NAME: good.name, USD: usd(cost), VALUE: count === 1 ? "it" : "them" }),
             null,
             true,
           );
         };
         jCard({
-          tag: "Market",
+          tag: FL_I18N.L("ACCOUNT_MARKET_MARKET"),
           iconSrc: good.ico,
           title: good.name,
           close: true,
           rows: [
-            ["Price", usd(eraCash(good.price))],
-            ["Shelf Life", keepsTxt(good.keeps)],
-            ["Bank Balance", usd(state.money)],
+            [FL_I18N.L("HOUSING_CARS_PRICE"), usd(eraCash(good.price))],
+            [L("MARKET_HORSES_SHELF_LIFE"), keepsTxt(good.keeps)],
+            [L("SETUP_AND_BANK_BALANCE"), usd(state.money)],
           ],
           choices: [
-            ["Buy 1", () => buy(1)],
-            ["Buy 5", () => buy(5)],
+            [L("MARKET_HORSES_BUY_1"), () => buy(1)],
+            [L("MARKET_HORSES_BUY_5"), () => buy(5)],
           ],
         });
       }),
@@ -87,12 +87,12 @@ function pantryRows() {
     return "";
   }
   return (
-    '<div class="sec">Pantry</div>' +
+    `<div class="sec">${FL_I18N.L("MARKET_HORSES_PANTRY")}</div>` +
     [...new Set(pantry.map((entry) => entry.id))]
       .map((id) => {
         const good = marketItem(id);
         const count = pantry.filter((other) => other.id === id).length;
-        return `<div class="row" data-pantry="${id}"><img src="${good.ico}" alt=""><div class="t"><b>${good.name} <em>(×${count})</em></b><span>Tap to eat · ${keepsTxt(good.keeps).toLowerCase()}</span></div>${DOTS}</div>`;
+        return `<div class="row" data-pantry="${id}"><img src="${good.ico}" alt=""><div class="t"><b>${good.name} <em>(×${count})</em></b><span>${FL_I18N.L("MARKET_HORSES_TAP_TO_EAT", { TO_LOWER_CASE: keepsTxt(good.keeps).toLowerCase() })}</span></div>${DOTS}</div>`;
       })
       .join("")
   );
@@ -103,17 +103,17 @@ function pantryCard(id) {
   const index = pantry.findIndex((entry) => entry.id === id);
   if (!(index < 0)) {
     jCard({
-      tag: "Pantry",
+      tag: FL_I18N.L("MARKET_HORSES_PANTRY"),
       iconSrc: good.ico,
       title: good.name,
       close: true,
       rows: [
-        ["In Pantry", pantry.filter((entry) => entry.id === id).length],
-        ["Shelf Life", keepsTxt(good.keeps)],
+        [L("MARKET_HORSES_IN_PANTRY"), pantry.filter((entry) => entry.id === id).length],
+        [L("MARKET_HORSES_SHELF_LIFE"), keepsTxt(good.keeps)],
       ],
       choices: [
         [
-          /ale|wine|whiskey|coffee|milk/.test(id) ? "Drink one" : "Eat one",
+          /ale|wine|whiskey|coffee|milk/.test(id) ? L("MARKET_HORSES_DRINK_ONE") : L("WALMART_ROLE_EAT_ONE"),
           () => {
             pantry.splice(index, 1);
             if (isBooze(id)) {
@@ -124,17 +124,17 @@ function pantryCard(id) {
               state.stats.Health = clamp(state.stats.Health + good.he);
             }
             say(
-              `I ${/ale|wine|whiskey|coffee|milk/.test(id) ? "drank" : "ate"} some ${good.name.toLowerCase()}.`,
+              FL_I18N.L("MARKET_HORSES_I_SOME", { VALUE: /ale|wine|whiskey|coffee|milk/.test(id) ? "drank" : "ate", TO_LOWER_CASE: good.name.toLowerCase() }),
             );
             renderStats();
             openAssets();
           },
         ],
         [
-          "Throw one away",
+          L("MARKET_HORSES_THROW_ONE_AWAY"),
           () => {
             pantry.splice(index, 1);
-            say(`I threw away some ${good.name.toLowerCase()}.`);
+            say(L("MARKET_HORSES_I_THREW_AWAY_SOME", { TO_LOWER_CASE: good.name.toLowerCase() }));
             openAssets();
           },
           "gray",
@@ -158,92 +158,92 @@ document.getElementById("ageBtn").addEventListener("click", () => {
 const HORSE_BREEDS = [
   {
     k: "draft",
-    name: "Draft Horse",
+    name: L("MARKET_HORSES_DRAFT_HORSE"),
     set: 5,
     price: 110,
     work: true,
     speed: 20,
-    desc: "A big, strong workhorse for the plow and the wagon",
+    desc: L("MARKET_HORSES_A_BIG_STRONG_WORKHORSE_FOR"),
   },
   {
     k: "mustang",
-    name: "Mustang",
+    name: FL_I18N.L("CARS_MUSTANG"),
     set: 4,
     price: 90,
     ride: true,
     work: true,
     speed: 50,
-    desc: "A tough, sure-footed horse from the open range",
+    desc: L("MARKET_HORSES_A_TOUGH_SURE_FOOTED_HORSE"),
   },
   {
     k: "morgan",
-    name: "Morgan",
+    name: FL_I18N.L("MARKET_HORSES_MORGAN"),
     set: 3,
     price: 175,
     ride: true,
     work: true,
     speed: 55,
-    desc: "A versatile American breed, good under saddle or in harness",
+    desc: L("MARKET_HORSES_A_VERSATILE_AMERICAN_BREED_GOOD"),
   },
   {
     k: "thoroughbred",
-    name: "Thoroughbred",
+    name: FL_I18N.L("MARKET_HORSES_THOROUGHBRED"),
     set: 1,
     price: 400,
     ride: true,
     speed: 90,
-    desc: "A fast, high-strung racehorse",
+    desc: L("MARKET_HORSES_A_FAST_HIGH_STRUNG_RACEHORSE"),
   },
   {
     k: "arabian",
-    name: "Arabian",
+    name: FL_I18N.L("MARKET_HORSES_ARABIAN"),
     set: 2,
     price: 800,
     ride: true,
     speed: 80,
-    desc: "A rare, beautiful horse with great stamina",
+    desc: L("MARKET_HORSES_A_RARE_BEAUTIFUL_HORSE_WITH"),
   },
 ];
 const HORSE_COATS = {
-  a: "Grey",
-  b: "Palomino",
-  c: "Chestnut",
-  d: "Black",
-  e: "Cremello",
-  f: "White",
-  g: "Pinto",
-  h: "Piebald",
-  i: "Appaloosa",
+  a: FL_I18N.L("MARKET_HORSES_GREY"),
+  b: FL_I18N.L("MARKET_HORSES_PALOMINO"),
+  c: FL_I18N.L("MARKET_HORSES_CHESTNUT"),
+  d: FL_I18N.L("AVATAR_AND_BLACK"),
+  e: FL_I18N.L("MARKET_HORSES_CREMELLO"),
+  f: FL_I18N.L("AVATAR_AND_WHITE"),
+  g: FL_I18N.L("MARKET_HORSES_PINTO"),
+  h: FL_I18N.L("MARKET_HORSES_PIEBALD"),
+  i: FL_I18N.L("MARKET_HORSES_APPALOOSA"),
 };
 const STABLE_NAMES = [
-  "Duke",
-  "Maggie",
-  "Old Paint",
-  "Buck",
-  "Daisy",
-  "Thunder",
-  "Chester",
-  "Bess",
-  "Major",
-  "Ginger",
-  "Prince",
-  "Belle",
-  "Dusty",
-  "Pepper",
-  "Jack",
-  "Molly",
-  "Sultan",
-  "Comet",
-  "Blaze",
-  "Nellie",
-  "Ranger",
-  "Sally",
-  "Captain",
-  "Lady",
-  "Shadow",
-  "Copper",
-  "Dolly",
-  "Rebel",
+  FL_I18N.L("SETUP_AND_DUKE"),
+  FL_I18N.L("MARKET_HORSES_MAGGIE"),
+  L("MARKET_HORSES_OLD_PAINT"),
+  FL_I18N.L("MARKET_HORSES_BUCK"),
+  FL_I18N.L("MARKET_HORSES_DAISY"),
+  FL_I18N.L("MARKET_HORSES_THUNDER"),
+  FL_I18N.L("MARKET_HORSES_CHESTER"),
+  FL_I18N.L("MARKET_HORSES_BESS"),
+  FL_I18N.L("JOBS_MAJOR"),
+  FL_I18N.L("MARKET_HORSES_GINGER"),
+  FL_I18N.L("SETUP_AND_PRINCE"),
+  FL_I18N.L("MARKET_HORSES_BELLE"),
+  FL_I18N.L("MARKET_HORSES_DUSTY"),
+  FL_I18N.L("MARKET_HORSES_PEPPER"),
+  FL_I18N.L("MARKET_HORSES_JACK"),
+  FL_I18N.L("MARKET_HORSES_MOLLY"),
+  FL_I18N.L("MARKET_HORSES_SULTAN"),
+  FL_I18N.L("MARKET_HORSES_COMET"),
+  FL_I18N.L("MARKET_HORSES_BLAZE"),
+  FL_I18N.L("MARKET_HORSES_NELLIE"),
+  FL_I18N.L("MARKET_HORSES_RANGER"),
+  FL_I18N.L("MARKET_HORSES_SALLY"),
+  FL_I18N.L("JOBS_CAPTAIN"),
+  FL_I18N.L("MARKET_HORSES_LADY"),
+  FL_I18N.L("MARKET_HORSES_SHADOW"),
+  FL_I18N.L("MARKET_HORSES_COPPER"),
+  FL_I18N.L("MARKET_HORSES_DOLLY"),
+  FL_I18N.L("MARKET_HORSES_REBEL"),
 ];
 const breedOf = (horse) => HORSE_BREEDS.find((breed) => breed.k === horse.breed) || HORSE_BREEDS[0];
 const horseImg = (horse) => `pets/horse${breedOf(horse).set}${horse.coat}.png`;
@@ -275,7 +275,7 @@ function newHorse() {
 // =================================================================================================
 function openHorseMarket() {
   play("choice");
-  sTitle.textContent = "HORSE MARKET";
+  sTitle.textContent = L("MARKET_HORSES_HORSE_MARKET");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
@@ -295,7 +295,7 @@ function openHorseMarket() {
     horse.price ??= Math.max(1, Math.round((horseValue(horse) * rint(95, 115)) / 100));
   });
   const stable = state.horses || [];
-  sList.innerHTML = `${stable.length ? '<div class="sec">Your Stable</div>' + stable.map((horse, index) => `<div class="row" data-myh="${index}"><img src="${horseImg(horse)}" alt=""><div class="t"><b>${horse.name} <em>(${horse.age} yrs)</em></b><span>${horseDesc(horse)} · health ${horse.health}%</span></div>${DOTS}</div>`).join("") : ""}<div class="sec">For Sale · feed and stabling ${usd(eraCash(30))}+ a year each</div>${market.list.map((horse, index) => `<div class="row" data-buyh="${index}"><img src="${horseImg(horse)}" alt=""><div class="t"><b>${horse.name} <em>(${breedOf(horse).name})</em></b><span>${usd(horse.price)} · ${HORSE_COATS[horse.coat]} · ${horse.age} yrs · health ${horse.health}%</span></div>${DOTS}</div>`).join("")}`;
+  sList.innerHTML = `${stable.length ? `<div class="sec">${FL_I18N.L("MARKET_HORSES_YOUR_STABLE")}</div>` + stable.map((horse, index) => `<div class="row" data-myh="${index}"><img src="${horseImg(horse)}" alt=""><div class="t"><b>${horse.name} <em>(${horse.age} yrs)</em></b><span>${FL_I18N.L("MARKET_HORSES_HEALTH", { HORSE_DESC: horseDesc(horse), HEALTH: horse.health })}</span></div>${DOTS}</div>`).join("") : ""}<div class="sec">${FL_I18N.L("MARKET_HORSES_FOR_SALE_FEED_AND_STABLING", { USD: usd(eraCash(30)) })}</div>${market.list.map((horse, index) => `<div class="row" data-buyh="${index}"><img src="${horseImg(horse)}" alt=""><div class="t"><b>${horse.name} <em>(${breedOf(horse).name})</em></b><span>${FL_I18N.L("MARKET_HORSES_YRS_HEALTH", { USD: usd(horse.price), HORSE_COATS: HORSE_COATS[horse.coat], AGE: horse.age, HEALTH: horse.health })}</span></div>${DOTS}</div>`).join("")}`;
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-myh]").forEach(
     (row) =>
@@ -311,32 +311,32 @@ function openHorseMarket() {
         const horse = market.list[+row.dataset.buyh];
         const breed = breedOf(horse);
         jCard({
-          tag: "Horse Market",
+          tag: L("HOUSING_CARS_HORSE_MARKET"),
           iconSrc: horseImg(horse),
           title: horse.name,
           close: true,
           lead: `${breed.desc}.`,
           bars: [
-            ["Health", horse.health],
-            ["Speed", breed.speed, "#f4c044"],
+            [FL_I18N.L("KID_EVENTS_HEALTH"), horse.health],
+            [FL_I18N.L("MARKET_HORSES_SPEED"), breed.speed, "#f4c044"],
           ],
           rows: [
-            ["Breed", breed.name],
-            ["Coat", HORSE_COATS[horse.coat]],
-            ["Age", `${horse.age} years`],
-            ["Good for", [breed.ride && "riding", breed.work && "farm work"].filter(Boolean).join(" and ")],
-            ["Price", usd(horse.price)],
-            ["Upkeep", `${usd(horseUpkeep(horse))} a year`],
+            [FL_I18N.L("MARKET_HORSES_BREED"), breed.name],
+            [FL_I18N.L("MARKET_HORSES_COAT"), HORSE_COATS[horse.coat]],
+            [FL_I18N.L("GAME_HTML_AGE"), FL_I18N.L("MARKET_HORSES_YEARS", { AGE: horse.age })],
+            [L("MARKET_HORSES_GOOD_FOR"), [breed.ride && "riding", breed.work && L("MARKET_HORSES_FARM_WORK")].filter(Boolean).join(" and ")],
+            [FL_I18N.L("HOUSING_CARS_PRICE"), usd(horse.price)],
+            [FL_I18N.L("MARKET_HORSES_UPKEEP"), FL_I18N.L("AVATAR_AND_A_YEAR", { USD: usd(horseUpkeep(horse)) })],
           ],
           choices: [
             [
-              "Buy this horse",
+              L("MARKET_HORSES_BUY_THIS_HORSE"),
               () => {
                 if (state.age < 12) {
-                  return notice("Too young", "You must be at least 12 to buy a horse.", null, true);
+                  return notice(L("JOBS_AND_TOO_YOUNG_2"), L("MARKET_HORSES_YOU_MUST_BE_AT_LEAST"), null, true);
                 }
                 if (state.money < horse.price) {
-                  return notice("Not enough money", `${horse.name} costs ${usd(horse.price)}.`, null, true);
+                  return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), FL_I18N.L("MARKET_HORSES_COSTS", { NAME: horse.name, USD: usd(horse.price) }), null, true);
                 }
                 state.money = cents(state.money - horse.price);
                 (state.horses ||= []).push({
@@ -348,10 +348,10 @@ function openHorseMarket() {
                 });
                 market.list.splice(market.list.indexOf(horse), 1);
                 renderStats();
-                say(`I bought a ${horseDesc(horse)} named ${horse.name}.`);
+                say(L("MARKET_HORSES_I_BOUGHT_A_NAMED", { HORSE_DESC: horseDesc(horse), NAME: horse.name }));
                 notice(
-                  "New horse",
-                  `You bought ${horse.name}, a ${horseDesc(horse)}, for ${usd(horse.price)}.`,
+                  L("MARKET_HORSES_NEW_HORSE"),
+                  L("MARKET_HORSES_YOU_BOUGHT_A_FOR", { NAME: horse.name, HORSE_DESC: horseDesc(horse), USD: usd(horse.price) }),
                   openHorseMarket,
                   true,
                 );
@@ -382,7 +382,7 @@ function horseCard(index, back) {
         });
   const once = (key, action) => () => {
     if (done[key]) {
-      return notice("Not again", `You already did that with ${horse.name} this year.`, null, true);
+      return notice(L("MARKET_HORSES_NOT_AGAIN"), L("MARKET_HORSES_YOU_ALREADY_DID_THAT_WITH", { NAME: horse.name }), null, true);
     }
     done[key] = 1;
     action();
@@ -390,19 +390,19 @@ function horseCard(index, back) {
   const choices = [];
   if (breed.ride) {
     choices.push([
-      "Go for a ride",
+      L("MARKET_HORSES_GO_FOR_A_RIDE"),
       once("ride", () => {
         if (
           !horseAccident(
             horse,
             0.02,
-            "stepped in a gopher hole on our ride, broke a leg and had to be put down",
+            L("MARKET_HORSES_STEPPED_IN_A_GOPHER_HOLE"),
           )
         ) {
           horse.health = clamp(horse.health + 2);
           eraResult(horse.name, horseImg(horse), [
             1,
-            `I went for a long ride on ${horse.name}.`,
+            L("MARKET_HORSES_I_WENT_FOR_A_LONG", { NAME: horse.name }),
             {
               Happiness: 5,
               Health: 2,
@@ -413,12 +413,12 @@ function horseCard(index, back) {
     ]);
   }
   choices.push([
-    "Groom and care for",
+    L("MARKET_HORSES_GROOM_AND_CARE_FOR"),
     once("groom", () => {
       horse.health = clamp(horse.health + rint(5, 10));
       eraResult(horse.name, horseImg(horse), [
         1,
-        `I spent the afternoon grooming ${horse.name}.`,
+        L("MARKET_HORSES_I_SPENT_THE_AFTERNOON_GROOMING", { NAME: horse.name }),
         {
           Happiness: 3,
         },
@@ -427,10 +427,10 @@ function horseCard(index, back) {
   ]);
   if (breed.ride && state.age >= 14) {
     choices.push([
-      `Enter the county race (${usd(eraCash(2))})`,
+      L("MARKET_HORSES_ENTER_THE_COUNTY_RACE", { USD: usd(eraCash(2)) }),
       once("race", () => {
         if (state.money < eraCash(2)) {
-          return notice("Not enough money", "You can't afford the entry fee.", null, true);
+          return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("MARKET_HORSES_YOU_CAN_T_AFFORD_THE"), null, true);
         }
         const winChance = Math.min(
           0.8,
@@ -438,9 +438,9 @@ function horseCard(index, back) {
         );
         const prize = eraCash(rint(20, 80));
         if (chance(winChance)) {
-          eraResult("County Race", horseImg(horse), [
+          eraResult(L("MARKET_HORSES_COUNTY_RACE"), horseImg(horse), [
             1,
-            `${horse.name} won the county race! I took home ${usd(prize)}.`,
+            L("MARKET_HORSES_WON_THE_COUNTY_RACE_I", { NAME: horse.name, USD: usd(prize) }),
             {
               money: 0,
               cash: prize - eraCash(2),
@@ -450,11 +450,11 @@ function horseCard(index, back) {
           ]);
         } else if (chance(0.06)) {
           state.money = cents(state.money - eraCash(2));
-          horseDies(horse, "fell at a turn in the county race, broke a leg and had to be put down", true);
+          horseDies(horse, L("MARKET_HORSES_FELL_AT_A_TURN_IN"), true);
         } else {
-          eraResult("County Race", horseImg(horse), [
+          eraResult(L("MARKET_HORSES_COUNTY_RACE"), horseImg(horse), [
             1,
-            `${horse.name} finished ${ordinalN(rint(2, 8))} in the county race.`,
+            L("MARKET_HORSES_FINISHED_IN_THE_COUNTY_RACE", { NAME: horse.name, ORDINAL_N: ordinalN(rint(2, 8)) }),
             {
               cash: -eraCash(2),
               Happiness: -2,
@@ -465,32 +465,32 @@ function horseCard(index, back) {
     ]);
   }
   choices.push([
-    `Sell (${usd(horseValue(horse))})`,
+    FL_I18N.L("MARKET_HORSES_SELL", { USD: usd(horseValue(horse)) }),
     () =>
-      iosConfirm("Confirm", `Sell ${horse.name} for ${usd(horseValue(horse))}?`, () => {
+      iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("MARKET_HORSES_SELL_FOR", { NAME: horse.name, USD: usd(horseValue(horse)) }), () => {
         const value = horseValue(horse);
         state.horses.splice(index, 1);
         state.money = cents(state.money + value);
         renderStats();
-        say(`I sold my horse ${horse.name} for ${usd(value)}.`);
+        say(L("MARKET_HORSES_I_SOLD_MY_HORSE_FOR", { NAME: horse.name, USD: usd(value) }));
         (back || openAssets)();
       }),
     "gray",
   ]);
   jCard({
-    tag: "Stable",
+    tag: FL_I18N.L("MARKET_HORSES_STABLE"),
     iconSrc: horseImg(horse),
     title: horse.name,
     close: true,
-    lead: `Your ${horseDesc(horse)}.`,
+    lead: FL_I18N.L("MARKET_HORSES_YOUR", { HORSE_DESC: horseDesc(horse) }),
     bars: [
-      ["Health", horse.health],
-      ["Speed", breed.speed, "#f4c044"],
+      [FL_I18N.L("KID_EVENTS_HEALTH"), horse.health],
+      [FL_I18N.L("MARKET_HORSES_SPEED"), breed.speed, "#f4c044"],
     ],
     rows: [
-      ["Age", `${horse.age} years`],
-      ["Value", usd(horseValue(horse))],
-      ["Upkeep", `${usd(horseUpkeep(horse))} a year`],
+      [FL_I18N.L("GAME_HTML_AGE"), FL_I18N.L("MARKET_HORSES_YEARS", { AGE: horse.age })],
+      [FL_I18N.L("HOUSING_CARS_VALUE"), usd(horseValue(horse))],
+      [FL_I18N.L("MARKET_HORSES_UPKEEP"), FL_I18N.L("AVATAR_AND_A_YEAR", { USD: usd(horseUpkeep(horse)) })],
     ],
     choices: choices,
   });
@@ -503,11 +503,11 @@ function horseRows() {
   const stable = state.horses || [];
   if (stable.length) {
     return (
-      '<div class="sec">Stable</div>' +
+      `<div class="sec">${FL_I18N.L("MARKET_HORSES_STABLE")}</div>` +
       stable
         .map(
           (horse, index) =>
-            `<div class="row" data-horse="${index}"><img src="${horseImg(horse)}" alt=""><div class="t"><b>${horse.name} <em>(${horse.age} yrs)</em></b><span>${horseDesc(horse)} · worth ${usd(horseValue(horse))}</span></div>${DOTS}</div>`,
+            `<div class="row" data-horse="${index}"><img src="${horseImg(horse)}" alt=""><div class="t"><b>${horse.name} <em>(${horse.age} yrs)</em></b><span>${FL_I18N.L("MARKET_HORSES_WORTH", { HORSE_DESC: horseDesc(horse), USD: usd(horseValue(horse)) })}</span></div>${DOTS}</div>`,
         )
         .join("")
     );
@@ -523,16 +523,16 @@ function horseDies(horse, reason, immediate) {
   state.horses.splice(index, 1);
   state.stats.Happiness = clamp(state.stats.Happiness - rint(6, 14));
   renderStats();
-  say(`My horse ${horse.name} ${reason}.`);
+  say(L("MARKET_HORSES_MY_HORSE", { NAME: horse.name, REASON: reason }));
   const farewell = () =>
-    notice(`Farewell, ${horse.name}`, `Your ${horseDesc(horse)} ${horse.name} ${reason}.`, null, true);
+    notice(FL_I18N.L("MARKET_HORSES_FAREWELL", { NAME: horse.name }), FL_I18N.L("MARKET_HORSES_YOUR_2", { HORSE_DESC: horseDesc(horse), NAME: horse.name, REASON: reason }), null, true);
   if (immediate) {
     farewell();
   } else {
     queuePopup(farewell);
   }
   if (state.hunt && !hasHorse("ride")) {
-    say("I had to carry on the hunt on foot.");
+    say(L("MARKET_HORSES_I_HAD_TO_CARRY_ON"));
   }
   return true;
 }
@@ -542,77 +542,77 @@ const horseAccident = (horse, risk, reason) => !!horse && !!chance(risk) && hors
 const HORSE_ILLS = [
   {
     k: "colic",
-    name: "Colic",
+    name: FL_I18N.L("MARKET_HORSES_COLIC"),
     w: 5,
     lead: (horse) =>
-      `${horse.name} is rolling on the ground, kicking at their belly and sweating. It's colic, and it can kill a horse in a night.`,
+      L("MARKET_HORSES_IS_ROLLING_ON_THE_GROUND", { NAME: horse.name }),
     opts: [
-      ["Send for the horse doctor", 3, 0.78],
-      ["Walk them through the night", 0, 0.5],
+      [L("MARKET_HORSES_SEND_FOR_THE_HORSE_DOCTOR"), 3, 0.78],
+      [L("MARKET_HORSES_WALK_THEM_THROUGH_THE_NIGHT"), 0, 0.5],
     ],
-    die: "died of colic",
+    die: L("MARKET_HORSES_DIED_OF_COLIC"),
   },
   {
     k: "strangles",
-    name: "Strangles",
+    name: FL_I18N.L("MARKET_HORSES_STRANGLES"),
     w: 3,
     lead: (horse) =>
-      `${horse.name} has a fever and swollen glands under the jaw. It looks like strangles, and it spreads.`,
+      L("MARKET_HORSES_HAS_A_FEVER_AND_SWOLLEN", { NAME: horse.name }),
     opts: [
-      ["Send for the horse doctor", 3, 0.9],
-      ["Keep them apart and nurse them", 0, 0.72],
+      [L("MARKET_HORSES_SEND_FOR_THE_HORSE_DOCTOR"), 3, 0.9],
+      [L("MARKET_HORSES_KEEP_THEM_APART_AND_NURSE"), 0, 0.72],
     ],
-    die: "died of strangles",
+    die: L("MARKET_HORSES_DIED_OF_STRANGLES"),
   },
   {
     k: "lockjaw",
-    name: "Lockjaw",
+    name: FL_I18N.L("MARKET_HORSES_LOCKJAW"),
     w: 1,
     lead: (horse) =>
-      `${horse.name} stepped on a rusty nail, and now their jaw is locked stiff. It's lockjaw.`,
+      L("MARKET_HORSES_STEPPED_ON_A_RUSTY_NAIL", { NAME: horse.name }),
     opts: [
-      ["Send for the horse doctor", 4, 0.3],
-      ["Keep them in a dark, quiet stall", 0, 0.15],
+      [L("MARKET_HORSES_SEND_FOR_THE_HORSE_DOCTOR"), 4, 0.3],
+      [L("MARKET_HORSES_KEEP_THEM_IN_A_DARK"), 0, 0.15],
     ],
-    die: "died of lockjaw",
+    die: L("MARKET_HORSES_DIED_OF_LOCKJAW"),
   },
   {
     k: "glanders",
-    name: "Glanders",
+    name: FL_I18N.L("MARKET_HORSES_GLANDERS"),
     w: 1,
     lead: (horse) =>
-      `The horse doctor says ${horse.name} has glanders. There is no cure, it can spread to people, and the law says the horse must be destroyed.`,
-    opts: [["Hide it and try to nurse them", 0, 0.08]],
-    die: "had glanders and died",
+      L("MARKET_HORSES_THE_HORSE_DOCTOR_SAYS_HAS", { NAME: horse.name }),
+    opts: [[L("MARKET_HORSES_HIDE_IT_AND_TRY_TO"), 0, 0.08]],
+    die: L("MARKET_HORSES_HAD_GLANDERS_AND_DIED"),
     spread: true,
   },
   {
     k: "founder",
-    name: "Founder",
+    name: FL_I18N.L("MARKET_HORSES_FOUNDER"),
     w: 2,
     old: 12,
     lead: (horse) =>
-      `${horse.name} is standing rocked back on their heels, too sore to walk. The hooves have foundered.`,
+      L("MARKET_HORSES_IS_STANDING_ROCKED_BACK_ON", { NAME: horse.name }),
     opts: [
-      ["Send for the farrier", 3, 0.65],
-      ["Rest them in soft straw", 0, 0.4],
+      [L("MARKET_HORSES_SEND_FOR_THE_FARRIER"), 3, 0.65],
+      [L("MARKET_HORSES_REST_THEM_IN_SOFT_STRAW"), 0, 0.4],
     ],
-    die: "foundered so badly they had to be put down",
+    die: L("MARKET_HORSES_FOUNDERED_SO_BADLY_THEY_HAD"),
   },
   {
     k: "leg",
-    name: "Broken Leg",
+    name: L("MARKET_HORSES_BROKEN_LEG"),
     w: 2,
-    lead: (horse) => `${horse.name} stepped in a gopher hole in the pasture and you heard the bone snap.`,
-    opts: [["Try to splint it", 2, 0.12]],
-    die: "broke a leg and had to be put down",
+    lead: (horse) => L("MARKET_HORSES_STEPPED_IN_A_GOPHER_HOLE_2", { NAME: horse.name }),
+    opts: [[L("MARKET_HORSES_TRY_TO_SPLINT_IT"), 2, 0.12]],
+    die: L("MARKET_HORSES_BROKE_A_LEG_AND_HAD"),
   },
 ];
 function horseIll(horse) {
   const ills = HORSE_ILLS.filter((candidate) => !candidate.old || horse.age > candidate.old);
   const ill = eraRoll(ills.map((entry) => [entry.w, entry]))[1];
   jCard({
-    tag: "Stable",
+    tag: FL_I18N.L("MARKET_HORSES_STABLE"),
     iconSrc: horseImg(horse),
     title: `${horse.name}: ${ill.name}`,
     lead: ill.lead(horse),
@@ -627,8 +627,8 @@ function horseIll(horse) {
                 !base ||
                 (state.money < price
                   ? (notice(
-                      "Not enough money",
-                      `The horse doctor wants ${usd(price)}.`,
+                      L("MY_JOB_NOT_ENOUGH_MONEY"),
+                      L("MARKET_HORSES_THE_HORSE_DOCTOR_WANTS", { USD: usd(price) }),
                       () => horseIll.again(horse, ill),
                       true,
                     ),
@@ -639,10 +639,10 @@ function horseIll(horse) {
           ) {
             if (chance(odds)) {
               horse.health = clamp(horse.health - rint(10, 25));
-              say(`My horse ${horse.name} pulled through a bout of ${ill.name.toLowerCase()}.`);
+              say(L("MARKET_HORSES_MY_HORSE_PULLED_THROUGH_A", { NAME: horse.name, TO_LOWER_CASE: ill.name.toLowerCase() }));
               return notice(
-                "Pulled through",
-                `${horse.name} survived the ${ill.name.toLowerCase()}, though it took a lot out of them.`,
+                L("MARKET_HORSES_PULLED_THROUGH"),
+                L("MARKET_HORSES_SURVIVED_THE_THOUGH_IT_TOOK", { NAME: horse.name, TO_LOWER_CASE: ill.name.toLowerCase() }),
                 null,
                 true,
               );
@@ -651,7 +651,7 @@ function horseIll(horse) {
             if (ill.spread) {
               const other = state.horses.find((item) => item !== horse);
               if (other && chance(0.4)) {
-                horseDies(other, "caught glanders and had to be destroyed");
+                horseDies(other, L("MARKET_HORSES_CAUGHT_GLANDERS_AND_HAD_TO"));
                 state.respect = clamp((state.respect ?? 40) - 4);
               }
             }
@@ -659,14 +659,14 @@ function horseIll(horse) {
         },
       ]),
       [
-        "Put them down",
+        L("MARKET_HORSES_PUT_THEM_DOWN"),
         () =>
           horseDies(
             horse,
             ill.k === "glanders"
-              ? "had glanders and was destroyed"
-              : "was put down after " +
-                  (ill.name === "Broken Leg" ? "breaking a leg" : `a bout of ${ill.name.toLowerCase()}`),
+              ? L("MARKET_HORSES_HAD_GLANDERS_AND_WAS_DESTROYED")
+              : FL_I18N.L("MARKET_HORSES_WAS_PUT_DOWN_AFTER") +
+                  (ill.name === "Broken Leg" ? L("MARKET_HORSES_BREAKING_A_LEG") : L("MARKET_HORSES_A_BOUT_OF", { TO_LOWER_CASE: ill.name.toLowerCase() })),
             true,
           ),
         "gray",
@@ -695,7 +695,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
   if (canPay) {
     state.money = cents(state.money - upkeep);
   } else {
-    say(`I couldn't afford feed and stabling for my horse${stable.length > 1 ? "s" : ""}.`);
+    say(L("MARKET_HORSES_I_COULDN_T_AFFORD_FEED", { VALUE: stable.length > 1 ? "s" : "" }));
   }
   let illQueued = false;
   for (const horse of [...stable]) {
@@ -703,37 +703,37 @@ document.getElementById("ageBtn").addEventListener("click", () => {
     horse.hungry = canPay ? 0 : (horse.hungry || 0) + 1;
     horse.health = clamp(horse.health - rint(0, 5) - (horse.age > 18 ? rint(3, 10) : 0) - (canPay ? 0 : 20));
     if (horse.hungry >= 2) {
-      horseDies(horse, "starved to death because I couldn't afford to feed them");
+      horseDies(horse, L("MARKET_HORSES_STARVED_TO_DEATH_BECAUSE_I"));
       continue;
     }
     if (horse.health <= 0) {
-      horseDies(horse, `died of poor health at the age of ${horse.age}`);
+      horseDies(horse, L("MARKET_HORSES_DIED_OF_POOR_HEALTH_AT", { AGE: horse.age }));
       continue;
     }
     if (horse.age > 22 && chance((horse.age - 22) * 0.12)) {
-      horseDies(horse, `died of old age at ${horse.age}`);
+      horseDies(horse, L("MARKET_HORSES_DIED_OF_OLD_AGE_AT", { AGE: horse.age }));
       continue;
     }
     const cause = [
-      [0.003, "was struck by lightning out in the pasture"],
-      [state.country === "us" ? 0.007 : 0.002, "was bitten by a rattlesnake and died"],
-      [hasBarn ? 0.002 : 0.007, "was dragged down and killed by wolves in the night"],
-      [0.006, "ate poisonous weeds in the pasture and died"],
-      [0.004, "drowned crossing a flooded river"],
-      [0.003, "died in a stable fire"],
-      [hasBarn ? 0.001 : 0.005, "froze to death in a winter blizzard"],
-      [stable.length > 1 ? 0.004 : 0, "was kicked by another horse, broke a leg and had to be put down"],
+      [0.003, L("MARKET_HORSES_WAS_STRUCK_BY_LIGHTNING_OUT")],
+      [state.country === "us" ? 0.007 : 0.002, L("MARKET_HORSES_WAS_BITTEN_BY_A_RATTLESNAKE")],
+      [hasBarn ? 0.002 : 0.007, L("MARKET_HORSES_WAS_DRAGGED_DOWN_AND_KILLED")],
+      [0.006, L("MARKET_HORSES_ATE_POISONOUS_WEEDS_IN_THE")],
+      [0.004, L("MARKET_HORSES_DROWNED_CROSSING_A_FLOODED_RIVER")],
+      [0.003, L("MARKET_HORSES_DIED_IN_A_STABLE_FIRE")],
+      [hasBarn ? 0.001 : 0.005, L("MARKET_HORSES_FROZE_TO_DEATH_IN_A")],
+      [stable.length > 1 ? 0.004 : 0, L("MARKET_HORSES_WAS_KICKED_BY_ANOTHER_HORSE")],
     ].find(([odds]) => chance(odds));
     if (cause) {
       horseDies(horse, cause[1]);
     } else if (chance(0.012)) {
       const index = state.horses.indexOf(horse);
       state.horses.splice(index, 1);
-      say(`Horse thieves stole my horse ${horse.name} in the night.`);
+      say(L("MARKET_HORSES_HORSE_THIEVES_STOLE_MY_HORSE", { NAME: horse.name }));
       queuePopup(() =>
         notice(
-          "Horse stolen!",
-          `Horse thieves broke into the stable and rode off with ${horse.name}. You never saw them again.`,
+          L("MARKET_HORSES_HORSE_STOLEN"),
+          L("MARKET_HORSES_HORSE_THIEVES_BROKE_INTO_THE", { NAME: horse.name }),
           null,
           true,
         ),
@@ -753,57 +753,57 @@ document.getElementById("ageBtn").addEventListener("click", () => {
 // 7. OUTLAWS AND THE BOUNTY BOARD
 // =================================================================================================
 const OUTLAW_NICKS = [
-  "Black Jack",
-  "Dutch",
-  "The Kid",
+  L("MARKET_HORSES_BLACK_JACK"),
+  FL_I18N.L("MARKET_HORSES_DUTCH"),
+  L("MARKET_HORSES_THE_KID"),
   "Two-Gun",
   "Snake-Eye",
-  "Rattler",
-  "Whiskey",
-  "Red",
-  "Lefty",
-  "Doc",
+  FL_I18N.L("MARKET_HORSES_RATTLER"),
+  FL_I18N.L("ACCOUNT_MARKET_WHISKEY"),
+  FL_I18N.L("MARKET_HORSES_RED"),
+  FL_I18N.L("MARKET_HORSES_LEFTY"),
+  FL_I18N.L("MARKET_HORSES_DOC"),
   "Dead-Eye",
-  "Mad Dog",
-  "Smiley",
-  "Gentleman",
-  "Iron",
-  "Coyote",
-  "Preacher",
-  "Lucky",
-  "Scar",
-  "Long Tom",
-  "Big Nose",
-  "Cherokee",
-  "Curly",
-  "Deacon",
+  L("MARKET_HORSES_MAD_DOG"),
+  FL_I18N.L("MARKET_HORSES_SMILEY"),
+  FL_I18N.L("MARKET_HORSES_GENTLEMAN"),
+  FL_I18N.L("MARKET_HORSES_IRON"),
+  FL_I18N.L("PETS_COYOTE"),
+  FL_I18N.L("MARKET_HORSES_PREACHER"),
+  FL_I18N.L("KID_EVENTS_LUCKY"),
+  FL_I18N.L("MARKET_HORSES_SCAR"),
+  L("MARKET_HORSES_LONG_TOM"),
+  L("MARKET_HORSES_BIG_NOSE"),
+  FL_I18N.L("CARS_CHEROKEE"),
+  FL_I18N.L("MARKET_HORSES_CURLY"),
+  FL_I18N.L("JOBS_DEACON"),
 ];
 // Crimes: [name, danger level 1-5, base bounty value in dollars].
 const OUTLAW_CRIMES = [
-  ["horse theft", 1, 40],
-  ["cattle rustling", 1, 50],
-  ["claim jumping", 1, 40],
+  [L("MARKET_HORSES_HORSE_THEFT"), 1, 40],
+  [L("MARKET_HORSES_CATTLE_RUSTLING"), 1, 50],
+  [L("MARKET_HORSES_CLAIM_JUMPING"), 1, 40],
   ["counterfeiting", 2, 100],
-  ["stagecoach robbery", 2, 150],
+  [L("MARKET_HORSES_STAGECOACH_ROBBERY"), 2, 150],
   ["a jailbreak", 2, 120],
   ["arson", 2, 100],
-  ["bank robbery", 3, 300],
-  ["train robbery", 3, 400],
+  [L("MARKET_HORSES_BANK_ROBBERY"), 3, 300],
+  [L("MARKET_HORSES_TRAIN_ROBBERY"), 3, 400],
   ["murder", 4, 500],
-  ["killing a lawman", 5, 1000],
+  [L("MARKET_HORSES_KILLING_A_LAWMAN"), 5, 1000],
 ];
 const bountyTowns = () =>
   state.country === "us"
-    ? ["Dodge City", "Tombstone", "Deadwood", "Abilene", "El Paso", "Cheyenne", "Santa Fe", "Virginia City"]
+    ? [L("MARKET_HORSES_DODGE_CITY"), FL_I18N.L("MARKET_HORSES_TOMBSTONE"), FL_I18N.L("MARKET_HORSES_DEADWOOD"), FL_I18N.L("MARKET_HORSES_ABILENE"), L("MARKET_HORSES_EL_PASO"), FL_I18N.L("MARKET_HORSES_CHEYENNE"), L("CARS_SANTA_FE"), L("MARKET_HORSES_VIRGINIA_CITY")]
     : [
-        "the mining camp",
-        "the river port",
-        "the market town",
-        "the mountain pass",
-        "the border village",
-        "the logging camp",
-        "the coal town",
-        "the fishing harbor",
+        L("MARKET_HORSES_THE_MINING_CAMP"),
+        L("MARKET_HORSES_THE_RIVER_PORT"),
+        L("MARKET_HORSES_THE_MARKET_TOWN"),
+        L("MARKET_HORSES_THE_MOUNTAIN_PASS"),
+        L("MARKET_HORSES_THE_BORDER_VILLAGE"),
+        L("MARKET_HORSES_THE_LOGGING_CAMP"),
+        L("MARKET_HORSES_THE_COAL_TOWN"),
+        L("MARKET_HORSES_THE_FISHING_HARBOR"),
       ];
 const capTown = (town) => town.replace(/^the /, "The ");
 function newOutlaw() {
@@ -844,7 +844,7 @@ const outlawName = (outlaw) => `${outlaw.first} "${outlaw.nick}" ${outlaw.last}`
 const outlawReward = (outlaw) => eraCash(outlaw.reward);
 const crimeList = (outlaw) =>
   outlaw.crimes.length > 1
-    ? `${outlaw.crimes.slice(0, -1).join(", ")} and ${outlaw.crimes[outlaw.crimes.length - 1]}`
+    ? FL_I18N.L("MARKET_HORSES_AND", { JOIN: outlaw.crimes.slice(0, -1).join(", "), CRIMES: outlaw.crimes[outlaw.crimes.length - 1] })
     : outlaw.crimes[0];
 const isBountyHunter = () => isOldEra() && state.job && state.job.t === "Bounty Hunter";
 const bestGun = () =>
@@ -876,13 +876,13 @@ function bountyBoard() {
 // =================================================================================================
 function openWantedBoard() {
   play("choice");
-  sTitle.textContent = "WANTED";
+  sTitle.textContent = FL_I18N.L("MARKET_HORSES_WANTED");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openJobScreen;
   const outlaws = bountyBoard();
   const hunt = state.hunt;
-  sList.innerHTML = `${hunt ? `<div class="sec">Your Hunt</div><div class="row" data-hunt="1"><canvas class="wb-face" width="250" height="250"></canvas><div class="t"><b>${outlawName(hunt.o)}</b><span>Day ${hunt.day + 1} of ${hunt.days} · in ${hunt.town}</span></div>${CHEV}</div>` : ""}<div class="sec">Wanted Posters · ${state.bountyCount || 0} caught · ${Math.max(0, 4 - (state.bountyYear && state.bountyYear.age === state.age ? state.bountyYear.n : 0))} hunts left this year</div>${outlaws.map((outlaw, index) => `<div class="row" data-wo="${index}"><canvas class="wb-face" width="250" height="250"></canvas><div class="t"><b>${outlawName(outlaw)}</b><span>${usd(outlawReward(outlaw))} · ${outlaw.deadOk ? "Dead or alive" : "Alive only"} · ${crimeList(outlaw)}</span></div>${DOTS}</div>`).join("")}`;
+  sList.innerHTML = `${hunt ? `<div class="sec">${FL_I18N.L("MARKET_HORSES_YOUR_HUNT")}</div><div class="row" data-hunt="1"><canvas class="wb-face" width="250" height="250"></canvas><div class="t"><b>${outlawName(hunt.o)}</b><span>${FL_I18N.L("MARKET_HORSES_DAY_OF_IN", { VALUE: hunt.day + 1, DAYS: hunt.days, TOWN: hunt.town })}</span></div>${CHEV}</div>` : ""}<div class="sec">${FL_I18N.L("MARKET_HORSES_WANTED_POSTERS_CAUGHT_HUNTS_LEFT", { BOUNTY_COUNT: state.bountyCount || 0, MAX: Math.max(0, 4 - (state.bountyYear && state.bountyYear.age === state.age ? state.bountyYear.n : 0)) })}</div>${outlaws.map((outlaw, index) => `<div class="row" data-wo="${index}"><canvas class="wb-face" width="250" height="250"></canvas><div class="t"><b>${outlawName(outlaw)}</b><span>${usd(outlawReward(outlaw))} · ${outlaw.deadOk ? L("MARKET_HORSES_DEAD_OR_ALIVE") : L("MARKET_HORSES_ALIVE_ONLY")} · ${crimeList(outlaw)}</span></div>${DOTS}</div>`).join("")}`;
   const faces = [...sList.querySelectorAll(".wb-face")];
   const shown = [...(hunt ? [hunt.o] : []), ...outlaws];
   faces.forEach((face, index) =>
@@ -907,7 +907,11 @@ function openWantedBoard() {
 }
 function wantedPoster(outlaw) {
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="wpX" style="left:-14px;top:-14px">${X_RED}</div>\n      <div class="wp"><div class="wp-h">WANTED</div><div class="wp-sub">${outlaw.deadOk ? "DEAD OR ALIVE" : "ALIVE"}</div><div class="wp-pic"></div>\n        <div class="wp-name">${outlawName(outlaw)}</div><div class="wp-crime">For ${crimeList(outlaw)}</div>\n        <div class="wp-rew">${usd(outlawReward(outlaw))} REWARD</div><div class="wp-seen">Last seen near ${outlaw.seen} · Danger ${"★".repeat(outlaw.danger)}${"☆".repeat(5 - outlaw.danger)}</div></div>\n      <button class="jm-apply ev-btn" id="wpGo">${state.hunt ? (state.hunt.o.id === outlaw.id ? "Continue the hunt" : "Already on a hunt") : "Take the bounty"}</button></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-x" id="wpX" style="left:-14px;top:-14px">${X_RED}</div>
+      <div class="wp"><div class="wp-h">${FL_I18N.L("MARKET_HORSES_WANTED")}</div><div class="wp-sub">${outlaw.deadOk ? L("MARKET_HORSES_DEAD_OR_ALIVE_2") : FL_I18N.L("MARKET_HORSES_ALIVE")}</div><div class="wp-pic"></div>
+        <div class="wp-name">${outlawName(outlaw)}</div><div class="wp-crime">${FL_I18N.L("MARKET_HORSES_FOR", { CRIME_LIST: crimeList(outlaw) })}</div>
+        <div class="wp-rew">${FL_I18N.L("MARKET_HORSES_REWARD", { USD: usd(outlawReward(outlaw)) })}</div><div class="wp-seen">${FL_I18N.L("MARKET_HORSES_LAST_SEEN_NEAR_DANGER", { SEEN: outlaw.seen, REPEAT: "★".repeat(outlaw.danger), REPEAT_2: "☆".repeat(5 - outlaw.danger) })}</div></div>
+      <button class="jm-apply ev-btn" id="wpGo">${state.hunt ? (state.hunt.o.id === outlaw.id ? L("MARKET_HORSES_CONTINUE_THE_HUNT") : L("MARKET_HORSES_ALREADY_ON_A_HUNT")) : L("MARKET_HORSES_TAKE_THE_BOUNTY")}</button></div>`;
   ev.querySelector(".wp-pic").append(npcFace(outlaw.look, outlaw.g, outlaw.age, "angry", "wp-face"));
   ev.style.overflow = "visible";
   const close = () => {
@@ -921,7 +925,7 @@ function wantedPoster(outlaw) {
   document.getElementById("wpGo").onclick = () => {
     close();
     if (state.hunt && state.hunt.o.id !== outlaw.id) {
-      return notice("Already hunting", `Finish hunting ${outlawName(state.hunt.o)} first.`, null, true);
+      return notice(L("MARKET_HORSES_ALREADY_HUNTING"), L("MARKET_HORSES_FINISH_HUNTING_FIRST", { OUTLAW_NAME: outlawName(state.hunt.o) }), null, true);
     }
     const year =
       state.bountyYear && state.bountyYear.age === state.age
@@ -932,8 +936,8 @@ function wantedPoster(outlaw) {
           });
     if (!state.hunt && year.n >= 4) {
       return notice(
-        "Enough for one year",
-        "Each hunt takes weeks on the trail. You've taken all the bounties you can manage this year. More posters go up next year.",
+        L("MARKET_HORSES_ENOUGH_FOR_ONE_YEAR"),
+        L("MARKET_HORSES_EACH_HUNT_TAKES_WEEKS_ON"),
         null,
         true,
       );
@@ -949,7 +953,7 @@ function wantedPoster(outlaw) {
         clues: [],
         asked: {},
       };
-      say(`I took the bounty on ${outlawName(outlaw)}, wanted for ${crimeList(outlaw)}.`);
+      say(L("MARKET_HORSES_I_TOOK_THE_BOUNTY_ON", { OUTLAW_NAME: outlawName(outlaw), CRIME_LIST: crimeList(outlaw) }));
     }
     openHuntTrack();
   };
@@ -965,10 +969,10 @@ function huntDay(hunt) {
     const outlaw = hunt.o;
     state.hunt = null;
     state.job.perf = clamp(state.job.perf - 4);
-    say(`The trail of ${outlawName(outlaw)} went cold.`);
+    say(L("MARKET_HORSES_THE_TRAIL_OF_WENT_COLD", { OUTLAW_NAME: outlawName(outlaw) }));
     notice(
-      "Trail gone cold",
-      `You lost the trail of ${outlawName(outlaw)}. Maybe another time.`,
+      L("MARKET_HORSES_TRAIL_GONE_COLD"),
+      L("MARKET_HORSES_YOU_LOST_THE_TRAIL_OF", { OUTLAW_NAME: outlawName(outlaw) }),
       openWantedBoard,
       true,
     );
@@ -980,9 +984,9 @@ function huntClue(hunt, odds, source) {
   const towns = bountyTowns();
   const town = chance(odds) ? hunt.o.hide : pickR(towns.filter((candidate) => candidate !== hunt.o.hide));
   const clue = pickR([
-    `${source} says ${hunt.o.first} was seen riding toward ${town}.`,
-    `${source} heard ${hunt.o.first} is holed up near ${town}.`,
-    `According to ${source.toLowerCase()}, ${hunt.o.first} has friends in ${town}.`,
+    L("MARKET_HORSES_SAYS_WAS_SEEN_RIDING_TOWARD", { SOURCE: source, FIRST: hunt.o.first, TOWN: town }),
+    L("MARKET_HORSES_HEARD_IS_HOLED_UP_NEAR", { SOURCE: source, FIRST: hunt.o.first, TOWN: town }),
+    L("MARKET_HORSES_ACCORDING_TO_HAS_FRIENDS_IN", { TO_LOWER_CASE: source.toLowerCase(), FIRST: hunt.o.first, TOWN: town }),
   ]);
   hunt.clues.unshift(clue);
   if (hunt.clues.length > 6) {
@@ -995,7 +999,7 @@ function openHuntTrack() {
   if (!hunt) {
     return openWantedBoard();
   }
-  sTitle.textContent = "TRACKING";
+  sTitle.textContent = FL_I18N.L("MARKET_HORSES_TRACKING");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openWantedBoard;
@@ -1003,7 +1007,7 @@ function openHuntTrack() {
   const asked = (hunt.asked[hunt.town] ||= {});
   const trackRow = (key, img, title, detail, done) =>
     `<div class="row${done ? " dis" : ""}" data-ht="${key}"><img src="${img}" alt=""><div class="t"><b>${title}</b><span>${detail}</span></div>${done ? "" : DOTS}</div>`;
-  sList.innerHTML = `<div class="row" data-ht="poster"><canvas class="wb-face" width="250" height="250"></canvas><div class="t"><b>${outlawName(outlaw)}</b><span>${usd(outlawReward(outlaw))} · ${outlaw.deadOk ? "Dead or alive" : "Alive only"} · day ${hunt.day + 1} of ${hunt.days}</span></div>${DOTS}</div><div class="sec">You're in ${hunt.town}</div>${trackRow("saloon", "jobev/beer-mugs.png", "Ask at the saloon", `Buy a drink for ${usd(eraCash(0.1))} and ask around`, asked.saloon)}${trackRow("sheriff", "jobev/policeman.png", "Question the sheriff", "The law usually knows something", asked.sheriff)}${trackRow("livery", "pets/horse3c.png", "Check the livery stable", "Stablehands remember every rider", asked.livery)}${trackRow("informant", "jobev/money-bag.png", "Pay an informant", `${usd(eraCash(5))} for reliable word`, asked.informant)}${trackRow("search", "jobev/magnifier.png", `Search ${hunt.town}`, `Look for ${outlaw.first}'s hideout here`)}${trackRow("ride", state.horses && state.horses.length ? horseImg(state.horses[0]) : "jobev/boot.png", "Ride to another town", state.horses && state.horses.length ? `Takes a day on ${state.horses[0].name}` : "No horse, so walking takes two days")}${trackRow("quit", "jobev/scroll.png", "Give up the hunt", "Let someone else collect this bounty")}${hunt.clues.length ? '<div class="sec">Clues</div>' + hunt.clues.map((clue) => `<div class="row"><img src="jobev/notebook.png" alt=""><div class="t"><span>${clue}</span></div></div>`).join("") : ""}`;
+  sList.innerHTML = `<div class="row" data-ht="poster"><canvas class="wb-face" width="250" height="250"></canvas><div class="t"><b>${outlawName(outlaw)}</b><span>${FL_I18N.L("MARKET_HORSES_DAY_OF", { USD: usd(outlawReward(outlaw)), L: outlaw.deadOk ? L("MARKET_HORSES_DEAD_OR_ALIVE") : L("MARKET_HORSES_ALIVE_ONLY"), VALUE: hunt.day + 1, DAYS: hunt.days })}</span></div>${DOTS}</div><div class="sec">${FL_I18N.L("MARKET_HORSES_YOU_RE_IN", { TOWN: hunt.town })}</div>${trackRow("saloon", "jobev/beer-mugs.png", L("MARKET_HORSES_ASK_AT_THE_SALOON"), L("MARKET_HORSES_BUY_A_DRINK_FOR_AND", { USD: usd(eraCash(0.1)) }), asked.saloon)}${trackRow("sheriff", "jobev/policeman.png", L("MARKET_HORSES_QUESTION_THE_SHERIFF"), L("MARKET_HORSES_THE_LAW_USUALLY_KNOWS_SOMETHING"), asked.sheriff)}${trackRow("livery", "pets/horse3c.png", L("MARKET_HORSES_CHECK_THE_LIVERY_STABLE"), L("MARKET_HORSES_STABLEHANDS_REMEMBER_EVERY_RIDER"), asked.livery)}${trackRow("informant", "jobev/money-bag.png", L("MARKET_HORSES_PAY_AN_INFORMANT"), L("MARKET_HORSES_FOR_RELIABLE_WORD", { USD: usd(eraCash(5)) }), asked.informant)}${trackRow("search", "jobev/magnifier.png", FL_I18N.L("MARKET_HORSES_SEARCH", { TOWN: hunt.town }), L("MARKET_HORSES_LOOK_FOR_S_HIDEOUT_HERE", { FIRST: outlaw.first }))}${trackRow("ride", state.horses && state.horses.length ? horseImg(state.horses[0]) : "jobev/boot.png", L("MARKET_HORSES_RIDE_TO_ANOTHER_TOWN"), state.horses && state.horses.length ? L("MARKET_HORSES_TAKES_A_DAY_ON", { NAME: state.horses[0].name }) : L("MARKET_HORSES_NO_HORSE_SO_WALKING_TAKES"))}${trackRow("quit", "jobev/scroll.png", L("MARKET_HORSES_GIVE_UP_THE_HUNT"), L("MARKET_HORSES_LET_SOMEONE_ELSE_COLLECT_THIS"))}${hunt.clues.length ? `<div class="sec">${FL_I18N.L("MARKET_HORSES_CLUES")}</div>` + hunt.clues.map((clue) => `<div class="row"><img src="jobev/notebook.png" alt=""><div class="t"><span>${clue}</span></div></div>`).join("") : ""}`;
   sList.querySelector(".wb-face").replaceWith(npcFace(outlaw.look, outlaw.g, outlaw.age, "angry", "wb-face"));
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-ht]").forEach(
@@ -1025,19 +1029,19 @@ function huntAction(choice) {
     return wantedPoster(outlaw);
   }
   if (choice === "quit") {
-    return iosConfirm("Give up", `Give up hunting ${outlawName(outlaw)}?`, () => {
+    return iosConfirm(L("KID_EVENTS_GIVE_UP"), L("MARKET_HORSES_GIVE_UP_HUNTING", { OUTLAW_NAME: outlawName(outlaw) }), () => {
       state.hunt = null;
-      say(`I gave up hunting ${outlawName(outlaw)}.`);
+      say(L("MARKET_HORSES_I_GAVE_UP_HUNTING", { OUTLAW_NAME: outlawName(outlaw) }));
       openWantedBoard();
     });
   }
   if (choice === "ride") {
     return jCard({
-      tag: "Tracking",
+      tag: FL_I18N.L("MARKET_HORSES_TRACKING_2"),
       iconSrc: "jobev/map.png",
-      title: "Ride to...",
+      title: L("MARKET_HORSES_RIDE_TO"),
       close: true,
-      lead: "Where will you ride?",
+      lead: L("MARKET_HORSES_WHERE_WILL_YOU_RIDE"),
       choices: bountyTowns()
         .filter((town) => town !== hunt.town)
         .map((town) => [
@@ -1056,10 +1060,10 @@ function huntAction(choice) {
             if (chance(0.08 + outlaw.danger * 0.02)) {
               const horse = (state.horses || []).find((item) => breedOf(item).ride);
               if (horse && chance(0.25)) {
-                horseDies(horse, `was shot out from under me when ${outlaw.first}'s gang ambushed me`);
+                horseDies(horse, L("MARKET_HORSES_WAS_SHOT_OUT_FROM_UNDER", { FIRST: outlaw.first }));
               }
               return bountyHurt(
-                `${outlaw.first}'s gang ambushed me on the road to ${town}.`,
+                L("MARKET_HORSES_S_GANG_AMBUSHED_ME_ON", { FIRST: outlaw.first, TOWN: town }),
                 rint(8, 20),
                 openHuntTrack,
               );
@@ -1078,24 +1082,24 @@ function huntAction(choice) {
     } else {
       if (chance(0.25)) {
         outlaw.hide = pickR(bountyTowns());
-        hunt.clues.unshift(`Word is ${outlaw.first} heard someone was asking questions and moved on.`);
+        hunt.clues.unshift(L("MARKET_HORSES_WORD_IS_HEARD_SOMEONE_WAS", { FIRST: outlaw.first }));
       }
       return notice(
-        "Nothing here",
-        `You searched ${hunt.town} from end to end, but there was no sign of ${outlaw.first}.`,
+        L("MARKET_HORSES_NOTHING_HERE"),
+        L("MARKET_HORSES_YOU_SEARCHED_FROM_END_TO", { TOWN: hunt.town, FIRST: outlaw.first }),
         openHuntTrack,
         true,
       );
     }
   }
   const option = {
-    saloon: [0.55, "A drunk at the saloon", eraCash(0.1)],
-    sheriff: [0.75, "The sheriff", 0],
-    livery: [0.6, "The stablehand", 0],
-    informant: [0.92, "Your informant", eraCash(5)],
+    saloon: [0.55, L("MARKET_HORSES_A_DRUNK_AT_THE_SALOON"), eraCash(0.1)],
+    sheriff: [0.75, L("MARKET_HORSES_THE_SHERIFF"), 0],
+    livery: [0.6, L("MARKET_HORSES_THE_STABLEHAND"), 0],
+    informant: [0.92, L("MARKET_HORSES_YOUR_INFORMANT"), eraCash(5)],
   }[choice];
   if (option[2] && state.money < option[2]) {
-    return notice("Not enough money", `You need ${usd(option[2])}.`, null, true);
+    return notice(L("MY_JOB_NOT_ENOUGH_MONEY"), L("ACCOUNT_MARKET_YOU_NEED", { USD: usd(option[2]) }), null, true);
   }
   if (!huntDay(hunt)) {
     return;
@@ -1107,14 +1111,14 @@ function huntAction(choice) {
   renderStats();
   if (choice === "saloon" && chance(0.12)) {
     return bountyHurt(
-      `A friend of ${outlaw.first} started a fight with me at the saloon.`,
+      L("MARKET_HORSES_A_FRIEND_OF_STARTED_A", { FIRST: outlaw.first }),
       rint(5, 14),
       openHuntTrack,
     );
   }
   const result = chance(choice === "sheriff" ? 0.85 : 0.9)
     ? huntClue(hunt, option[0], option[1])
-    : `${option[1]} didn't know anything useful.`;
+    : L("MARKET_HORSES_DIDN_T_KNOW_ANYTHING_USEFUL", { OPTION: option[1] });
   notice(capTown(hunt.town), result, openHuntTrack, true);
 }
 
@@ -1129,9 +1133,9 @@ function bountyHurt(text, damage, after) {
   if (state.stats.Health <= 0) {
     state.hunt = null;
     screen.classList.remove("open");
-    return setTimeout(() => die("being shot while hunting an outlaw"), 400);
+    return setTimeout(() => die(L("MARKET_HORSES_BEING_SHOT_WHILE_HUNTING_AN")), 400);
   }
-  notice("Wounded", text, after, true);
+  notice(FL_I18N.L("WAR_AND_WOUNDED"), text, after, true);
 }
 function confrontOutlaw(hunt) {
   const outlaw = hunt.o;
@@ -1166,22 +1170,22 @@ function confrontOutlaw(hunt) {
     } else if (chance(0.4)) {
       return outlawChase(
         hunt,
-        `${outlaw.first} winged you and bolted for ${outlaw.g === "f" ? "her" : "his"} horse!`,
+        L("MARKET_HORSES_WINGED_YOU_AND_BOLTED_FOR", { FIRST: outlaw.first, VALUE: outlaw.g === "f" ? "her" : "his" }),
         rint(5, 12),
       );
     } else {
-      bountyHurt(`${outlawName(outlaw)} shot me in a gunfight.`, rint(15, 25) + outlaw.danger * 6, () => {
+      bountyHurt(L("MARKET_HORSES_SHOT_ME_IN_A_GUNFIGHT", { OUTLAW_NAME: outlawName(outlaw) }), rint(15, 25) + outlaw.danger * 6, () => {
         state.hunt = null;
         openOccupation();
       });
-      say(`${outlawName(outlaw)} got away after shooting me.`);
+      say(L("MARKET_HORSES_GOT_AWAY_AFTER_SHOOTING_ME", { OUTLAW_NAME: outlawName(outlaw) }));
       return;
     }
   };
   jCard({
-    tag: "Showdown",
+    tag: FL_I18N.L("MARKET_HORSES_SHOWDOWN"),
     iconSrc: "jobev/gun.png",
-    title: `${outlaw.first} Found!`,
+    title: FL_I18N.L("MARKET_HORSES_FOUND", { FIRST: outlaw.first }),
     person: {
       name: outlawName(outlaw),
       look: outlaw.look,
@@ -1189,11 +1193,11 @@ function confrontOutlaw(hunt) {
       age: outlaw.age,
       mood: "angry",
     },
-    lead: `You find ${outlawName(outlaw)} hiding out in ${hunt.town}. ${outlaw.g === "f" ? "She" : "He"} spots you and ${outlaw.g === "f" ? "her" : "his"} hand drifts toward ${outlaw.g === "f" ? "her" : "his"} gun.<br><br>What will you do?`,
+    lead: `${FL_I18N.L("MARKET_HORSES_YOU_FIND_HIDING_OUT_IN", { OUTLAW_NAME: outlawName(outlaw), TOWN: hunt.town, VALUE: outlaw.g === "f" ? "She" : "He", VALUE_2: outlaw.g === "f" ? "her" : "his", VALUE_3: outlaw.g === "f" ? "her" : "his" })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
-      ["Draw your gun", draw],
+      [L("MARKET_HORSES_DRAW_YOUR_GUN"), draw],
       [
-        "Order a surrender",
+        L("MARKET_HORSES_ORDER_A_SURRENDER"),
         () =>
           chance(Math.max(0.05, 0.25 + (state.respect ?? 40) / 200 - outlaw.danger * 0.06))
             ? bountyWin(hunt, false)
@@ -1201,15 +1205,15 @@ function confrontOutlaw(hunt) {
               ? draw()
               : outlawChase(
                   hunt,
-                  `${outlaw.first} laughed and ran for ${outlaw.g === "f" ? "her" : "his"} horse!`,
+                  L("MARKET_HORSES_LAUGHED_AND_RAN_FOR_HORSE", { FIRST: outlaw.first, VALUE: outlaw.g === "f" ? "her" : "his" }),
                 ),
       ],
       [
-        "Sneak up and tie them up",
+        L("MARKET_HORSES_SNEAK_UP_AND_TIE_THEM"),
         () =>
           chance(Math.max(0.08, 0.42 + skill * 0.002 - outlaw.danger * 0.06))
             ? bountyWin(hunt, false)
-            : outlawChase(hunt, `${outlaw.first} heard you coming and fled on horseback!`),
+            : outlawChase(hunt, L("MARKET_HORSES_HEARD_YOU_COMING_AND_FLED", { FIRST: outlaw.first })),
       ],
     ],
   });
@@ -1220,10 +1224,10 @@ function bountyKilledAliveOnly(hunt) {
   state.respect = clamp((state.respect ?? 40) - 6);
   state.job.perf = clamp(state.job.perf - 6);
   removeOutlaw(outlaw);
-  say(`I killed ${outlawName(outlaw)}, but the bounty was alive only, so I got nothing.`);
+  say(L("MARKET_HORSES_I_KILLED_BUT_THE_BOUNTY", { OUTLAW_NAME: outlawName(outlaw) }));
   notice(
-    "No reward",
-    `${outlawName(outlaw)} is dead, but the poster said <b>alive</b>. The sheriff refused to pay.`,
+    L("MARKET_HORSES_NO_REWARD"),
+    `${FL_I18N.L("MARKET_HORSES_IS_DEAD_BUT_THE_POSTER", { OUTLAW_NAME: outlawName(outlaw) })} <b>alive</b>${FL_I18N.L("MARKET_HORSES_THE_SHERIFF_REFUSED_TO_PAY")}`,
     null,
     true,
   );
@@ -1247,14 +1251,14 @@ function bountyWin(hunt, dead, captured) {
   renderStats();
   play("casinoWin");
   const outcome = dead
-    ? `shot ${outlawName(outlaw)} dead`
+    ? L("MARKET_HORSES_SHOT_DEAD", { OUTLAW_NAME: outlawName(outlaw) })
     : captured
-      ? `wounded and captured ${outlawName(outlaw)}`
-      : `captured ${outlawName(outlaw)} alive`;
-  say(`I ${outcome} and collected the ${usd(reward)} bounty.`);
+      ? L("MARKET_HORSES_WOUNDED_AND_CAPTURED", { OUTLAW_NAME: outlawName(outlaw) })
+      : L("MARKET_HORSES_CAPTURED_ALIVE", { OUTLAW_NAME: outlawName(outlaw) });
+  say(L("MARKET_HORSES_I_AND_COLLECTED_THE_BOUNTY", { OUTCOME: outcome, USD: usd(reward) }));
   notice(
-    "Bounty Collected",
-    `You ${outcome}.<br><br>The sheriff paid you the ${usd(reward)} reward.`,
+    L("MARKET_HORSES_BOUNTY_COLLECTED"),
+    `${FL_I18N.L("MARKET_HORSES_YOU", { OUTCOME: outcome })}<br><br>${FL_I18N.L("MARKET_HORSES_THE_SHERIFF_PAID_YOU_THE", { USD: usd(reward) })}`,
     null,
     true,
   );
@@ -1270,17 +1274,17 @@ function outlawChase(hunt, text, shotDamage = 0) {
     state.stats.Health <= 0)
   ) {
     state.hunt = null;
-    return setTimeout(() => die("being shot by an outlaw"), 400);
+    return setTimeout(() => die(L("MARKET_HORSES_BEING_SHOT_BY_AN_OUTLAW")), 400);
   }
   const mount = (state.horses || [])
     .filter((horse) => breedOf(horse).ride)
     .sort((horse, other) => breedOf(other).speed - breedOf(horse).speed)[0];
   if (!mount) {
-    say(`${outlawName(outlaw)} escaped on horseback while I was on foot.`);
+    say(L("MARKET_HORSES_ESCAPED_ON_HORSEBACK_WHILE_I", { OUTLAW_NAME: outlawName(outlaw) }));
     outlaw.hide = pickR(bountyTowns());
     return notice(
-      "Escaped",
-      `${text}<br><br>You have no riding horse, so ${outlaw.first} got away.`,
+      FL_I18N.L("MARKET_HORSES_ESCAPED"),
+      `${text}<br><br>${FL_I18N.L("MARKET_HORSES_YOU_HAVE_NO_RIDING_HORSE", { FIRST: outlaw.first })}`,
       openHuntTrack,
       true,
     );
@@ -1294,7 +1298,11 @@ function outlawChase(hunt, text, shotDamage = 0) {
   const rivalImg = `pets/horse${rint(1, 5)}${pickR(["a", "b", "c", "d"])}.png`;
   const showChase = (note) => {
     ev.classList.remove("death18");
-    ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">Chase</div><h4><img src="${horseImg(mount)}" alt=""><span>Chase!</span></h4>\n        <div class="lead">${note}</div>\n        <div class="ch-track"><img class="ch-him" src="${rivalImg}" style="left:${Math.min(80, 30 + race.gap * 0.55)}%"><img class="ch-me" src="${horseImg(mount)}" style="left:${Math.max(0, 22 - race.gap * 0.2)}%"></div>\n        <div class="ev-bars pct"><b>Gap</b><i><u style="width:${Math.max(2, race.gap)}%;background:#c0632b"></u></i><em>${Math.round(race.gap)}</em><b>${mount.name}'s wind</b><i><u style="width:${Math.max(2, race.stamina)}%"></u></i><em>${Math.round(race.stamina)}</em></div>\n        <button class="jm-apply ev-btn" data-ch="spur">Spur ${mount.name} on</button><button class="jm-apply ev-btn" data-ch="cut">Cut through the brush</button><button class="jm-apply ev-btn" data-ch="shoot">Fire at ${outlaw.first}</button></div>`;
+    ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("MONEY_AND_CHASE")}</div><h4><img src="${horseImg(mount)}" alt=""><span>${FL_I18N.L("MARKET_HORSES_CHASE")}</span></h4>
+        <div class="lead">${note}</div>
+        <div class="ch-track"><img class="ch-him" src="${rivalImg}" style="left:${Math.min(80, 30 + race.gap * 0.55)}%"><img class="ch-me" src="${horseImg(mount)}" style="left:${Math.max(0, 22 - race.gap * 0.2)}%"></div>
+        <div class="ev-bars pct"><b>${FL_I18N.L("MARKET_HORSES_GAP")}</b><i><u style="width:${Math.max(2, race.gap)}%;background:#c0632b"></u></i><em>${Math.round(race.gap)}</em><b>${FL_I18N.L("MARKET_HORSES_S_WIND", { NAME: mount.name })}</b><i><u style="width:${Math.max(2, race.stamina)}%"></u></i><em>${Math.round(race.stamina)}</em></div>
+        <button class="jm-apply ev-btn" data-ch="spur">${FL_I18N.L("MARKET_HORSES_SPUR_ON", { NAME: mount.name })}</button><button class="jm-apply ev-btn" data-ch="cut">${FL_I18N.L("MARKET_HORSES_CUT_THROUGH_THE_BRUSH")}</button><button class="jm-apply ev-btn" data-ch="shoot">${FL_I18N.L("MARKET_HORSES_FIRE_AT", { FIRST: outlaw.first })}</button></div>`;
     ev.querySelectorAll("[data-ch]").forEach((button) => (button.onclick = () => choose(button.dataset.ch)));
     evWrap.classList.add("open");
   };
@@ -1306,35 +1314,35 @@ function outlawChase(hunt, text, shotDamage = 0) {
       if (race.stamina <= 5 && chance(0.3)) {
         evWrap.classList.remove("open");
         outlaw.hide = pickR(bountyTowns());
-        horseDies(mount, "was ridden past exhaustion in a chase and collapsed dead under me", true);
+        horseDies(mount, L("MARKET_HORSES_WAS_RIDDEN_PAST_EXHAUSTION_IN"), true);
         return;
       }
       race.gap -= speed * 0.32 * (race.stamina > 20 ? 1 : 0.4) * (0.7 + Math.random() * 0.6);
       race.stamina -= rint(14, 22);
-      message = `You spur ${mount.name} on and close in.`;
+      message = L("MARKET_HORSES_YOU_SPUR_ON_AND_CLOSE", { NAME: mount.name });
     }
     if (choice === "cut") {
       if (chance(0.55)) {
         race.gap -= 28;
-        message = "You cut through the brush and gain ground!";
+        message = L("MARKET_HORSES_YOU_CUT_THROUGH_THE_BRUSH");
       } else {
         const brushDamage = rint(10, 22);
         state.stats.Health = clamp(state.stats.Health - brushDamage);
         renderStats();
         hurt();
         race.gap += 15;
-        message = `${mount.name} stumbled in the brush and you were thrown!`;
+        message = L("MARKET_HORSES_STUMBLED_IN_THE_BRUSH_AND", { NAME: mount.name });
         if (
           chance(0.2) &&
           (evWrap.classList.remove("open"), (outlaw.hide = pickR(bountyTowns())), state.stats.Health > 0)
         ) {
-          horseDies(mount, "broke a leg in the brush during a chase and had to be put down", true);
+          horseDies(mount, L("MARKET_HORSES_BROKE_A_LEG_IN_THE"), true);
           return;
         }
         if (state.stats.Health <= 0) {
           evWrap.classList.remove("open");
           state.hunt = null;
-          return setTimeout(() => die("a fall from a horse during a chase"), 400);
+          return setTimeout(() => die(L("MARKET_HORSES_A_FALL_FROM_A_HORSE")), 400);
         }
       }
     }
@@ -1343,7 +1351,7 @@ function outlawChase(hunt, text, shotDamage = 0) {
       const hitChance = Math.max(0.08, 0.22 + (bestGun().acc - 60) * 0.006 - race.gap * 0.003);
       if (chance(hitChance)) {
         evWrap.classList.remove("open");
-        say(`I shot ${outlawName(outlaw)} off ${outlaw.g === "f" ? "her" : "his"} horse during a chase.`);
+        say(L("MARKET_HORSES_I_SHOT_OFF_HORSE_DURING", { OUTLAW_NAME: outlawName(outlaw), VALUE: outlaw.g === "f" ? "her" : "his" }));
         if (outlaw.deadOk || chance(0.5)) {
           return bountyWin(hunt, outlaw.deadOk, !outlaw.deadOk);
         } else {
@@ -1351,7 +1359,7 @@ function outlawChase(hunt, text, shotDamage = 0) {
         }
       }
       race.gap -= 4;
-      message = "Your shot went wide!";
+      message = L("MARKET_HORSES_YOUR_SHOT_WENT_WIDE");
     }
     race.gap += outlaw.speed * 0.22 * (0.6 + Math.random() * 0.8);
     race.stamina = Math.max(0, race.stamina + 4);
@@ -1361,26 +1369,26 @@ function outlawChase(hunt, text, shotDamage = 0) {
       renderStats();
       hurt();
       play("gunshot");
-      message += ` ${outlaw.first} fires back and grazes you!`;
+      message += FL_I18N.L("MARKET_HORSES_FIRES_BACK_AND_GRAZES_YOU", { FIRST: outlaw.first });
       if (state.stats.Health <= 0) {
         evWrap.classList.remove("open");
         state.hunt = null;
-        return setTimeout(() => die(`being shot by ${outlawName(outlaw)}`), 400);
+        return setTimeout(() => die(L("MARKET_HORSES_BEING_SHOT_BY", { OUTLAW_NAME: outlawName(outlaw) })), 400);
       }
     }
     if (race.gap <= 0) {
       evWrap.classList.remove("open");
       play("horseNeigh");
-      say(`I ran down ${outlawName(outlaw)} on horseback.`);
+      say(L("MARKET_HORSES_I_RAN_DOWN_ON_HORSEBACK", { OUTLAW_NAME: outlawName(outlaw) }));
       return bountyWin(hunt, false);
     } else if (race.gap >= 100 || race.round >= 7) {
       evWrap.classList.remove("open");
       outlaw.hide = pickR(bountyTowns());
-      hunt.clues.unshift(`${outlaw.first} escaped your chase and fled to parts unknown.`);
-      say(`${outlawName(outlaw)} outran me on horseback.`);
+      hunt.clues.unshift(L("MARKET_HORSES_ESCAPED_YOUR_CHASE_AND_FLED", { FIRST: outlaw.first }));
+      say(L("MARKET_HORSES_OUTRAN_ME_ON_HORSEBACK", { OUTLAW_NAME: outlawName(outlaw) }));
       return notice(
-        "Got away",
-        `${outlaw.first} outran you and disappeared over the hills.`,
+        L("MARKET_HORSES_GOT_AWAY"),
+        L("MARKET_HORSES_OUTRAN_YOU_AND_DISAPPEARED_OVER", { FIRST: outlaw.first }),
         openHuntTrack,
         true,
       );
@@ -1390,7 +1398,7 @@ function outlawChase(hunt, text, shotDamage = 0) {
     }
   };
   evWrap.classList.remove("open");
-  setTimeout(() => showChase(`${text} You leap onto ${mount.name} and give chase!`), 60);
+  setTimeout(() => showChase(L("MARKET_HORSES_YOU_LEAP_ONTO_AND_GIVE", { TEXT: text, NAME: mount.name })), 60);
 }
 
 // =================================================================================================
@@ -1435,34 +1443,34 @@ const eraResult = (title, icon, [, text, effects, after]) => {
 const ERA_ACTS = [
   {
     k: "market",
-    t: "Visit the Market",
-    s: "Buy goods, food, and necessities",
+    t: L("MARKET_HORSES_VISIT_THE_MARKET"),
+    s: L("MARKET_HORSES_BUY_GOODS_FOOD_AND_NECESSITIES"),
     ico: "emoji/1f9fa.png",
     age: 6,
     go: openMarket,
   },
   {
     k: "horses",
-    t: "Visit the Horse Market",
-    s: "Buy, ride, race and care for horses",
+    t: L("MARKET_HORSES_VISIT_THE_HORSE_MARKET"),
+    s: L("HOUSING_CARS_BUY_RIDE_RACE_AND_CARE"),
     ico: "pets/horse3c.png",
     age: 10,
     go: () => openHorseMarket(),
   },
   {
     k: "church",
-    t: "Attend Church",
-    s: "Pray, seek guidance, improve respect",
+    t: L("MARKET_HORSES_ATTEND_CHURCH"),
+    s: L("MARKET_HORSES_PRAY_SEEK_GUIDANCE_IMPROVE_RESPECT"),
     ico: "emoji/26ea.png",
     age: 4,
-    lead: "The church bells ring across the village. How will you spend the service?",
+    lead: L("MARKET_HORSES_THE_CHURCH_BELLS_RING_ACROSS"),
     ch: [
       [
-        "Pray quietly",
+        L("MARKET_HORSES_PRAY_QUIETLY"),
         [
           [
             1,
-            "I prayed quietly at church and felt at peace.",
+            L("MARKET_HORSES_I_PRAYED_QUIETLY_AT_CHURCH"),
             {
               Happiness: 5,
               Respect: 3,
@@ -1471,11 +1479,11 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Sing the hymns",
+        L("MARKET_HORSES_SING_THE_HYMNS"),
         [
           [
             3,
-            "I sang the hymns at church and the congregation smiled at me.",
+            L("MARKET_HORSES_I_SANG_THE_HYMNS_AT"),
             {
               Happiness: 6,
               Respect: 4,
@@ -1483,7 +1491,7 @@ const ERA_ACTS = [
           ],
           [
             1,
-            "I sang the hymns so badly that the vicar winced.",
+            L("MARKET_HORSES_I_SANG_THE_HYMNS_SO"),
             {
               Happiness: -2,
             },
@@ -1491,11 +1499,11 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Confess my sins",
+        L("MARKET_HORSES_CONFESS_MY_SINS"),
         [
           [
             1,
-            "I confessed my sins to the priest and felt lighter.",
+            L("MARKET_HORSES_I_CONFESSED_MY_SINS_TO"),
             {
               Happiness: 8,
               Respect: 2,
@@ -1504,18 +1512,18 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Gossip in the pews",
+        L("MARKET_HORSES_GOSSIP_IN_THE_PEWS"),
         [
           [
             1,
-            "I whispered gossip in the pews during the sermon.",
+            L("MARKET_HORSES_I_WHISPERED_GOSSIP_IN_THE"),
             {
               Happiness: 4,
             },
           ],
           [
             1,
-            "I was caught gossiping in church and scolded in front of everyone.",
+            L("MARKET_HORSES_I_WAS_CAUGHT_GOSSIPING_IN"),
             {
               Happiness: -6,
               Respect: -5,
@@ -1527,19 +1535,19 @@ const ERA_ACTS = [
   },
   {
     k: "ride",
-    t: "Go Horseback Riding",
-    s: "Ride for leisure or skill",
+    t: L("MARKET_HORSES_GO_HORSEBACK_RIDING"),
+    s: L("MARKET_HORSES_RIDE_FOR_LEISURE_OR_SKILL"),
     ico: "pets/horse1c.png",
     age: 8,
     needHorse: "ride",
-    lead: "The stable boy saddles a horse for you. How will you ride?",
+    lead: L("MARKET_HORSES_THE_STABLE_BOY_SADDLES_A"),
     ch: [
       [
-        "Take a gentle ride",
+        L("MARKET_HORSES_TAKE_A_GENTLE_RIDE"),
         [
           [
             1,
-            "I took a gentle ride through the countryside.",
+            L("MARKET_HORSES_I_TOOK_A_GENTLE_RIDE"),
             {
               Happiness: 5,
               Health: 2,
@@ -1548,11 +1556,11 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Gallop across the fields",
+        L("MARKET_HORSES_GALLOP_ACROSS_THE_FIELDS"),
         [
           [
             3,
-            "I galloped across the fields with the wind in my hair!",
+            L("MARKET_HORSES_I_GALLOPED_ACROSS_THE_FIELDS"),
             {
               Happiness: 9,
               Health: 3,
@@ -1560,7 +1568,7 @@ const ERA_ACTS = [
           ],
           [
             1,
-            "I was thrown from my horse while galloping and hurt my back.",
+            L("MARKET_HORSES_I_WAS_THROWN_FROM_MY"),
             {
               Happiness: -6,
               Health: -12,
@@ -1569,11 +1577,11 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Practice jumping fences",
+        L("MARKET_HORSES_PRACTICE_JUMPING_FENCES"),
         [
           [
             2,
-            "I practiced jumping fences on horseback and got much better at it.",
+            L("MARKET_HORSES_I_PRACTICED_JUMPING_FENCES_ON"),
             {
               Happiness: 5,
               Smarts: 2,
@@ -1581,7 +1589,7 @@ const ERA_ACTS = [
           ],
           [
             1,
-            "My horse refused a fence and I tumbled into the mud.",
+            L("MARKET_HORSES_MY_HORSE_REFUSED_A_FENCE"),
             {
               Happiness: -3,
               Looks: -2,
@@ -1593,27 +1601,27 @@ const ERA_ACTS = [
   },
   {
     k: "court",
-    t: "Court Someone",
-    s: "Pursue a romantic relationship",
+    t: L("MARKET_HORSES_COURT_SOMEONE"),
+    s: L("MARKET_HORSES_PURSUE_A_ROMANTIC_RELATIONSHIP"),
     ico: "emoji/2764-fe0f.png",
     age: 16,
     go: () => eraCourt(),
   },
   {
     k: "paper",
-    t: "Read the Newspaper",
-    s: "Stay informed about local and world events",
+    t: L("MARKET_HORSES_READ_THE_NEWSPAPER"),
+    s: L("MARKET_HORSES_STAY_INFORMED_ABOUT_LOCAL_AND"),
     ico: "emoji/1f4f0.png",
     age: 8,
     lead: () =>
-      `The paper boy is shouting "${pickR(["Railway to reach the county by spring!", "Cholera outbreak in the city!", "Grain prices fall again!", "New steamship crosses the ocean in record time!", "Bank robbers still at large!", "Factory workers strike for better pay!", "Telegraph line opens to the capital!"])}" A copy costs ${usd(eraCash(0.02))}.`,
+      L("MARKET_HORSES_THE_PAPER_BOY_IS_SHOUTING", { PICK_R: pickR([L("MARKET_HORSES_RAILWAY_TO_REACH_THE_COUNTY"), L("MARKET_HORSES_CHOLERA_OUTBREAK_IN_THE_CITY"), L("MARKET_HORSES_GRAIN_PRICES_FALL_AGAIN"), L("MARKET_HORSES_NEW_STEAMSHIP_CROSSES_THE_OCEAN"), L("MARKET_HORSES_BANK_ROBBERS_STILL_AT_LARGE"), L("MARKET_HORSES_FACTORY_WORKERS_STRIKE_FOR_BETTER"), L("MARKET_HORSES_TELEGRAPH_LINE_OPENS_TO_THE")]), USD: usd(eraCash(0.02)) }),
     ch: [
       [
-        "Read the front page",
+        L("MARKET_HORSES_READ_THE_FRONT_PAGE"),
         [
           [
             1,
-            "I read the front page of the newspaper and learned about the world.",
+            L("MARKET_HORSES_I_READ_THE_FRONT_PAGE"),
             {
               Smarts: 3,
               money: -0.02,
@@ -1622,11 +1630,11 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Read the society pages",
+        L("MARKET_HORSES_READ_THE_SOCIETY_PAGES"),
         [
           [
             1,
-            "I read the society pages and laughed at the scandals.",
+            L("MARKET_HORSES_I_READ_THE_SOCIETY_PAGES"),
             {
               Happiness: 3,
               Smarts: 1,
@@ -1636,11 +1644,11 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Read the classifieds",
+        L("MARKET_HORSES_READ_THE_CLASSIFIEDS"),
         [
           [
             1,
-            "I read the classifieds and saw a few jobs I might apply for.",
+            L("MARKET_HORSES_I_READ_THE_CLASSIFIEDS_AND"),
             {
               Smarts: 2,
               money: -0.02,
@@ -1652,82 +1660,82 @@ const ERA_ACTS = [
   },
   {
     k: "extra",
-    t: "Work Extra Hours",
-    s: "Earn more money",
+    t: L("MARKET_HORSES_WORK_EXTRA_HOURS"),
+    s: L("MARKET_HORSES_EARN_MORE_MONEY"),
     ico: "emoji/1f528.png",
     age: 8,
     go: () => eraExtra(),
   },
   {
     k: "tavern",
-    t: "Visit a Tavern",
-    s: "Drink, socialize, and meet people near or far",
+    t: L("MARKET_HORSES_VISIT_A_TAVERN"),
+    s: L("MARKET_HORSES_DRINK_SOCIALIZE_AND_MEET_PEOPLE"),
     ico: "emoji/1f37a.png",
     age: 16,
     go: () => openTaverns(),
   },
   {
     k: "timber",
-    t: "Woodcutting",
-    s: "Fell trees and sell the timber",
+    t: FL_I18N.L("MARKET_HORSES_WOODCUTTING"),
+    s: L("MARKET_HORSES_FELL_TREES_AND_SELL_THE"),
     ico: "timber/axe-felling.png",
     age: 12,
     go: () => openTimber(),
   },
   {
     k: "farm",
-    t: "Farm",
-    s: "Buy land, plant crops and raise livestock",
+    t: FL_I18N.L("JOBS_FARM"),
+    s: L("MARKET_HORSES_BUY_LAND_PLANT_CROPS_AND"),
     ico: "jobev/wheat.png",
     age: 16,
     go: () => openFarm(),
   },
   {
     k: "biz",
-    t: "Business & Industry",
-    s: "Start a company, hire workers and build a fortune",
+    t: L("MARKET_HORSES_BUSINESS_INDUSTRY"),
+    s: L("MARKET_HORSES_START_A_COMPANY_HIRE_WORKERS"),
     ico: "freelife/apple/1f4bc.png",
     age: 18,
     go: () => openBusiness(),
   },
   {
     k: "invent",
-    t: "Inventing",
-    s: "Tinker in your workshop and patent your inventions",
+    t: FL_I18N.L("MARKET_HORSES_INVENTING"),
+    s: L("MARKET_HORSES_TINKER_IN_YOUR_WORKSHOP_AND"),
     ico: "freelife/apple/1f9ea.png",
     age: 12,
     go: () => openInventing(),
   },
   {
     k: "mine",
-    t: "Mining & Prospecting",
-    s: "Find caves, dig ore, and sell what you find",
+    t: L("WAR_AND_MINING_PROSPECTING"),
+    s: L("MARKET_HORSES_FIND_CAVES_DIG_ORE_AND"),
     ico: "mining/pick1.png",
     age: 12,
     go: () => openMining(),
   },
   {
     k: "hunt",
-    t: "Hunting & Fishing",
-    s: "Hunt game, fish, and sell what you catch",
+    t: L("MARKET_HORSES_HUNTING_FISHING"),
+    s: L("MARKET_HORSES_HUNT_GAME_FISH_AND_SELL"),
     ico: "2018/emoji/1f98c.png",
     age: 6,
     go: () => openHunting(),
   },
   {
     k: "sew",
-    t: "Sew",
-    s: "Make or repair clothing",
+    t: FL_I18N.L("MARKET_HORSES_SEW"),
+    s: L("MARKET_HORSES_MAKE_OR_REPAIR_CLOTHING"),
     ico: "emoji/1f9f5.png",
     age: 8,
-    lead: "You fetch your needle and thread. What will you sew?",
+    lead: L("MARKET_HORSES_YOU_FETCH_YOUR_NEEDLE_AND"),
     ch: [
       [
-        "Mend my clothes",
+        L("MARKET_HORSES_MEND_MY_CLOTHES"),
         [
           [
             1,
-            "I mended the holes in my clothes. I look much tidier.",
+            L("MARKET_HORSES_I_MENDED_THE_HOLES_IN"),
             {
               Looks: 3,
               Happiness: 2,
@@ -1736,11 +1744,11 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Sew something to sell",
+        L("MARKET_HORSES_SEW_SOMETHING_TO_SELL"),
         [
           [
             2,
-            "I sewed a shirt and sold it at the market.",
+            L("MARKET_HORSES_I_SEWED_A_SHIRT_AND"),
             {
               money: 0.75,
               Happiness: 2,
@@ -1748,7 +1756,7 @@ const ERA_ACTS = [
           ],
           [
             1,
-            "I sewed a shirt but nobody wanted to buy it.",
+            L("MARKET_HORSES_I_SEWED_A_SHIRT_BUT"),
             {
               Happiness: -2,
             },
@@ -1756,11 +1764,11 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Embroider a sampler",
+        L("MARKET_HORSES_EMBROIDER_A_SAMPLER"),
         [
           [
             1,
-            "I embroidered a pretty sampler to hang on the wall.",
+            L("MARKET_HORSES_I_EMBROIDERED_A_PRETTY_SAMPLER"),
             {
               Happiness: 4,
               Smarts: 1,
@@ -1772,18 +1780,18 @@ const ERA_ACTS = [
   },
   {
     k: "fair",
-    t: "Attend a Town Fair",
-    s: "Enjoy food, games, and entertainment",
+    t: L("MARKET_HORSES_ATTEND_A_TOWN_FAIR"),
+    s: L("MARKET_HORSES_ENJOY_FOOD_GAMES_AND_ENTERTAINMENT"),
     ico: "freelife/apple/1f3aa.png",
     age: 4,
-    lead: () => `The town fair has come to the village! Entry costs ${usd(eraCash(0.1))}.`,
+    lead: () => L("MARKET_HORSES_THE_TOWN_FAIR_HAS_COME", { USD: usd(eraCash(0.1)) }),
     ch: [
       [
-        "Ride the carousel",
+        L("MARKET_HORSES_RIDE_THE_CAROUSEL"),
         [
           [
             1,
-            "I rode the carousel at the town fair.",
+            L("MARKET_HORSES_I_RODE_THE_CAROUSEL_AT"),
             {
               Happiness: 6,
               money: -0.1,
@@ -1792,11 +1800,11 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Enter the pie contest",
+        L("MARKET_HORSES_ENTER_THE_PIE_CONTEST"),
         [
           [
             1,
-            "I won the pie contest at the town fair!",
+            L("MARKET_HORSES_I_WON_THE_PIE_CONTEST"),
             {
               Happiness: 10,
               Respect: 4,
@@ -1805,7 +1813,7 @@ const ERA_ACTS = [
           ],
           [
             3,
-            "I entered the pie contest at the town fair but didn't place.",
+            L("MARKET_HORSES_I_ENTERED_THE_PIE_CONTEST"),
             {
               Happiness: 2,
               money: -0.1,
@@ -1814,11 +1822,11 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Watch the strongman",
+        L("MARKET_HORSES_WATCH_THE_STRONGMAN"),
         [
           [
             1,
-            "I watched the strongman bend an iron bar at the town fair.",
+            L("MARKET_HORSES_I_WATCHED_THE_STRONGMAN_BEND"),
             {
               Happiness: 4,
               money: -0.1,
@@ -1827,11 +1835,11 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Visit the fortune teller",
+        L("MARKET_HORSES_VISIT_THE_FORTUNE_TELLER"),
         [
           [
             1,
-            "The fortune teller at the fair said I will cross the ocean one day.",
+            L("MARKET_HORSES_THE_FORTUNE_TELLER_AT_THE"),
             {
               Happiness: 3,
               money: -0.1,
@@ -1839,7 +1847,7 @@ const ERA_ACTS = [
           ],
           [
             1,
-            "The fortune teller at the fair said great riches are in my future.",
+            L("MARKET_HORSES_THE_FORTUNE_TELLER_AT_THE_2"),
             {
               Happiness: 5,
               money: -0.1,
@@ -1847,7 +1855,7 @@ const ERA_ACTS = [
           ],
           [
             1,
-            "The fortune teller at the fair warned me of a dark stranger.",
+            L("MARKET_HORSES_THE_FORTUNE_TELLER_AT_THE_3"),
             {
               Happiness: -2,
               money: -0.1,
@@ -1859,34 +1867,34 @@ const ERA_ACTS = [
   },
   {
     k: "letter",
-    t: "Write a Letter",
-    s: "Keep in touch with family and friends",
+    t: L("MARKET_HORSES_WRITE_A_LETTER"),
+    s: L("MARKET_HORSES_KEEP_IN_TOUCH_WITH_FAMILY"),
     ico: "freelife/apple/2709-fe0f.png",
     age: 7,
     go: () => eraLetter(),
   },
   {
     k: "society",
-    t: "Join a Society",
-    s: "Accumulate knowledge or status",
+    t: L("MARKET_HORSES_JOIN_A_SOCIETY"),
+    s: L("MARKET_HORSES_ACCUMULATE_KNOWLEDGE_OR_STATUS"),
     ico: "emoji/1f3a9.png",
     age: 18,
     go: () => eraSociety(),
   },
   {
     k: "music",
-    t: "Play an Instrument",
-    s: "Practice a musical instrument",
+    t: L("MARKET_HORSES_PLAY_AN_INSTRUMENT"),
+    s: L("MARKET_HORSES_PRACTICE_A_MUSICAL_INSTRUMENT"),
     ico: "emoji/1f3bb.png",
     age: 6,
-    lead: "You pick up an instrument. What will you play?",
+    lead: L("MARKET_HORSES_YOU_PICK_UP_AN_INSTRUMENT"),
     ch: [
       [
-        "Practice the piano",
+        L("MARKET_HORSES_PRACTICE_THE_PIANO"),
         [
           [
             1,
-            "I practiced the piano for hours.",
+            L("MARKET_HORSES_I_PRACTICED_THE_PIANO_FOR"),
             {
               Happiness: 4,
               Smarts: 3,
@@ -1895,11 +1903,11 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Play the violin",
+        L("MARKET_HORSES_PLAY_THE_VIOLIN"),
         [
           [
             2,
-            "I played the violin beautifully.",
+            L("MARKET_HORSES_I_PLAYED_THE_VIOLIN_BEAUTIFULLY"),
             {
               Happiness: 5,
               Smarts: 2,
@@ -1907,7 +1915,7 @@ const ERA_ACTS = [
           ],
           [
             1,
-            "I played the violin so badly the neighbors complained.",
+            L("MARKET_HORSES_I_PLAYED_THE_VIOLIN_SO"),
             {
               Happiness: -2,
             },
@@ -1915,11 +1923,11 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Fiddle at the tavern for coins",
+        L("MARKET_HORSES_FIDDLE_AT_THE_TAVERN_FOR"),
         [
           [
             2,
-            "I fiddled at the tavern and people threw coins in my hat.",
+            L("MARKET_HORSES_I_FIDDLED_AT_THE_TAVERN"),
             {
               Happiness: 4,
               money: 0.25,
@@ -1927,7 +1935,7 @@ const ERA_ACTS = [
           ],
           [
             1,
-            "I fiddled at the tavern but nobody paid me a penny.",
+            L("MARKET_HORSES_I_FIDDLED_AT_THE_TAVERN_2"),
             {
               Happiness: -2,
             },
@@ -1938,18 +1946,18 @@ const ERA_ACTS = [
   },
   {
     k: "volunteer",
-    t: "Volunteer",
-    s: "Help in your community",
+    t: FL_I18N.L("MILEV_GREENBERETS_VOLUNTEER"),
+    s: L("MARKET_HORSES_HELP_IN_YOUR_COMMUNITY"),
     ico: "emoji/1f91d.png",
     age: 10,
-    lead: "The parish is always looking for helping hands. Where will you help?",
+    lead: L("MARKET_HORSES_THE_PARISH_IS_ALWAYS_LOOKING"),
     ch: [
       [
-        "Help at the orphanage",
+        L("MARKET_HORSES_HELP_AT_THE_ORPHANAGE"),
         [
           [
             1,
-            "I helped look after the children at the orphanage.",
+            L("MARKET_HORSES_I_HELPED_LOOK_AFTER_THE"),
             {
               Happiness: 6,
               Respect: 5,
@@ -1958,11 +1966,11 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Feed the poor",
+        L("MARKET_HORSES_FEED_THE_POOR"),
         [
           [
             1,
-            "I handed out bread and soup to the poor.",
+            L("MARKET_HORSES_I_HANDED_OUT_BREAD_AND"),
             {
               Happiness: 5,
               Respect: 5,
@@ -1971,11 +1979,11 @@ const ERA_ACTS = [
         ],
       ],
       [
-        "Nurse the sick",
+        L("MARKET_HORSES_NURSE_THE_SICK"),
         [
           [
             5,
-            "I helped nurse the sick at the infirmary.",
+            L("MARKET_HORSES_I_HELPED_NURSE_THE_SICK"),
             {
               Happiness: 6,
               Smarts: 1,
@@ -1984,7 +1992,7 @@ const ERA_ACTS = [
           ],
           [
             1,
-            "I helped nurse the sick and caught a fever myself.",
+            L("MARKET_HORSES_I_HELPED_NURSE_THE_SICK_2"),
             {
               Happiness: -4,
               Health: -10,
@@ -1998,7 +2006,7 @@ const ERA_ACTS = [
 function eraAct(activity) {
   const done = (state.eraDone ||= {});
   if (activity.needHorse && !hasHorse(activity.needHorse)) {
-    return notice("No horse", "You need a riding horse for that. Buy one at the horse market.", null, true);
+    return notice(L("MARKET_HORSES_NO_HORSE"), L("MARKET_HORSES_YOU_NEED_A_RIDING_HORSE"), null, true);
   } else {
     if (activity.k === "church") {
       play("churchBell");
@@ -2006,10 +2014,10 @@ function eraAct(activity) {
     if (activity.go) {
       return activity.go();
     } else if (done[activity.k] === state.age) {
-      return notice("Not again", "You already did that this year.", null, true);
+      return notice(L("MARKET_HORSES_NOT_AGAIN"), L("MARKET_HORSES_YOU_ALREADY_DID_THAT_THIS"), null, true);
     } else {
       jCard({
-        tag: "Activity",
+        tag: FL_I18N.L("MONEY_AND_ACTIVITY"),
         iconSrc: activity.ico,
         title: activity.t,
         lead: typeof activity.lead == "function" ? activity.lead() : activity.lead,
@@ -2025,8 +2033,8 @@ function eraAct(activity) {
                   horse,
                   0.03,
                   /jumping/.test(label)
-                    ? "caught a hoof on a fence, fell and broke a leg, and had to be put down"
-                    : "stepped in a gopher hole at a full gallop, broke a leg and had to be put down",
+                    ? L("MARKET_HORSES_CAUGHT_A_HOOF_ON_A")
+                    : L("MARKET_HORSES_STEPPED_IN_A_GOPHER_HOLE_3"),
                 )
               ) {
                 return;
@@ -2043,25 +2051,25 @@ function eraAct(activity) {
 const TAVERNS = () =>
   (state.country === "us"
     ? [
-        ["fraunces", "Fraunces Tavern", "New York", 1800, "city", null],
-        ["absinthe", "The Old Absinthe House", "New Orleans", 1807, "city", null],
-        ["planters", "The Planter's House", "St. Louis", 1817, "city", null],
-        ["eldorado", "The El Dorado", "San Francisco", 1849, "mining", "ca"],
-        ["bucket", "The Bucket of Blood", "Virginia City", 1860, "mining", "nv"],
-        ["alamo", "The Alamo Saloon", "Abilene", 1867, "west", null],
-        ["longbranch", "The Long Branch Saloon", "Dodge City", 1874, "west", null],
-        ["gem", "The Gem Saloon", "Deadwood", 1876, "mining", "sd"],
-        ["silverdollar", "The Silver Dollar Saloon", "Leadville", 1879, "mining", "co"],
-        ["crystal", "The Crystal Palace", "Tombstone", 1879, "west", null],
+        ["fraunces", L("MARKET_HORSES_FRAUNCES_TAVERN"), L("MARKET_HORSES_NEW_YORK"), 1800, "city", null],
+        ["absinthe", L("MARKET_HORSES_THE_OLD_ABSINTHE_HOUSE"), L("MARKET_HORSES_NEW_ORLEANS"), 1807, "city", null],
+        ["planters", L("MARKET_HORSES_THE_PLANTER_S_HOUSE"), L("MARKET_HORSES_ST_LOUIS"), 1817, "city", null],
+        ["eldorado", L("MARKET_HORSES_THE_EL_DORADO"), L("MARKET_HORSES_SAN_FRANCISCO"), 1849, "mining", "ca"],
+        ["bucket", L("MARKET_HORSES_THE_BUCKET_OF_BLOOD"), L("MARKET_HORSES_VIRGINIA_CITY"), 1860, "mining", "nv"],
+        ["alamo", L("MARKET_HORSES_THE_ALAMO_SALOON"), FL_I18N.L("MARKET_HORSES_ABILENE"), 1867, "west", null],
+        ["longbranch", L("MARKET_HORSES_THE_LONG_BRANCH_SALOON"), L("MARKET_HORSES_DODGE_CITY"), 1874, "west", null],
+        ["gem", L("MARKET_HORSES_THE_GEM_SALOON"), FL_I18N.L("MARKET_HORSES_DEADWOOD"), 1876, "mining", "sd"],
+        ["silverdollar", L("MARKET_HORSES_THE_SILVER_DOLLAR_SALOON"), FL_I18N.L("MARKET_HORSES_LEADVILLE"), 1879, "mining", "co"],
+        ["crystal", L("MARKET_HORSES_THE_CRYSTAL_PALACE"), FL_I18N.L("MARKET_HORSES_TOMBSTONE"), 1879, "west", null],
       ]
     : [
-        ["george", "The George Inn", "London", 1800, "city", null],
-        ["brazen", "The Brazen Head", "Dublin", 1800, "city", null],
-        ["sheep", "The Sheep Heid Inn", "Edinburgh", 1800, "city", null],
-        ["adelphi", "The Adelphi", "Liverpool", 1826, "city", null],
-        ["miners", "The Miners Arms", "Merthyr Tydfil", 1800, "mining", "wal"],
-        ["star", "The Star Inn", "St Just, Cornwall", 1800, "mining", "cor"],
-        ["bell", "The Old Bell", "Derby", 1800, "mining", "der"],
+        ["george", L("MARKET_HORSES_THE_GEORGE_INN"), FL_I18N.L("MARKET_HORSES_LONDON"), 1800, "city", null],
+        ["brazen", L("MARKET_HORSES_THE_BRAZEN_HEAD"), FL_I18N.L("MARKET_HORSES_DUBLIN"), 1800, "city", null],
+        ["sheep", L("MARKET_HORSES_THE_SHEEP_HEID_INN"), FL_I18N.L("MARKET_HORSES_EDINBURGH"), 1800, "city", null],
+        ["adelphi", L("MARKET_HORSES_THE_ADELPHI"), FL_I18N.L("MARKET_HORSES_LIVERPOOL"), 1826, "city", null],
+        ["miners", L("MARKET_HORSES_THE_MINERS_ARMS"), L("MARKET_HORSES_MERTHYR_TYDFIL"), 1800, "mining", "wal"],
+        ["star", L("MARKET_HORSES_THE_STAR_INN"), L("MARKET_HORSES_ST_JUST_CORNWALL"), 1800, "mining", "cor"],
+        ["bell", L("MARKET_HORSES_THE_OLD_BELL"), FL_I18N.L("MARKET_HORSES_DERBY"), 1800, "mining", "der"],
       ]
   )
     .filter((tavern) => yearNow() >= tavern[3])

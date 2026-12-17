@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ ARTTHEFT_CRAWL_THROUGH_THE_DUCTS_AND:0 "爬过通风管道，找到一个可以掉下去的格栅。"
+ ARTTHEFT_BLACK_MARKET:0 "黑市"
+ ARTTHEFT_I_SOLD_A_STOLEN_FOR:0 "我把一件偷来的$S$\"$TITLE$\"以$L$的价格卖给了$VALUE$。"
+ ARTTHEFT_UNCOMMON:0 "罕见"

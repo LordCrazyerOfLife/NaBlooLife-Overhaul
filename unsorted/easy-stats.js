@@ -14,7 +14,7 @@
   function boost() {
     if (typeof state === "undefined" || state.dead || !state.stats || state.age === last) return;
     last = state.age;
-    ["Happiness", "Health"].forEach((k) => {
+    [L("LIFE_EVENTS_HAPPINESS"), L("KID_EVENTS_HEALTH")].forEach((k) => {
       const v = Number(state.stats[k]);
       if (!Number.isFinite(v) || v >= 90) return;
       const d = v < 40 ? ri(3, 6) : v < 65 ? ri(2, 4) : ri(0, 2);

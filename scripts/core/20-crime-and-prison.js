@@ -26,33 +26,33 @@
 // 1. THE CRIME MENU, VICTIMS, MURDER AND HITMEN
 // =================================================================================================
 const CRIMES = [
-  ["arson", "fire", "Arson", "Light up a fire", 12],
-  ["bank", "bank", "Bank Robbery", "Rob a bank", 16],
-  ["burglary", "raccoon", "Burglary", "Burgle a home", 10],
-  ["buydrugs", "pill", "Buy Drugs", "Buy drugs for yourself", 14],
-  ["embezzle", "money-flying", "Embezzle", "Embezzle funds from work", 16],
-  ["gta", "car-front", "Grand Theft Auto", "Steal a car", 14],
-  ["hack", "laptop", "Hack", "Hack into someone's computer", 13],
-  ["hitman", "hitman", "Hitman", "Arrange a contract killing", 18],
-  ["kidnap", "chains", "Kidnapping", "Kidnap someone", 18],
-  ["mischief", "mischief", "Mischief", "Engage in some mischief", 8],
-  ["murder", "knife", "Murder", "Kill someone", 14],
-  ["pickpocket", "jeans", "Pickpocket", "Pickpocket a stranger", 8],
-  ["porch", "jolly-roger", "Porch Pirate", "Steal a neighbor's mail", 8],
-  ["shoplift", "shopbags", "Shoplifting", "Steal merchandise from a store", 8],
-  ["vandal", "palette", "Vandalism", "Deface someone's property", 8],
-  ["jewel", "jewel", "Jewel Heist", "Attempt a jewelry store heist", 16],
-  ["art", "artframe", "Art Theft", "Steal a valuable masterpiece", 18],
-  ["counterfeit", "counterfeit", "Counterfeiting", "Deal in fake currency", 0],
-  ["identity", "idcard.png", "Identity Theft", "Assume a stolen identity", 16],
-  ["fraud", "fraud", "Fraud", "Run a dishonest scheme", 0],
-  ["smuggle", "smuggle", "Smuggling", "Move forbidden goods", 0],
-  ["launder", "launder", "Money Laundering", "Conceal illicit profits", 0],
-  ["betting", "betting", "Illegal Betting", "Wager in an underground ring", 0],
-  ["trespass", "trespass", "Trespassing", "Enter a restricted property", 0],
-  ["streetrace", "streetrace", "Street Racing", "Enter an illegal street race", 0],
-  ["drugs", "pill", "Sell Drugs", "Sell drugs on the black market", 13],
-  ["train", "locomotive", "Train Robbery", "Rob a train", 16],
+  ["arson", "fire", FL_I18N.L("CRIME_AND_ARSON"), L("CRIME_AND_LIGHT_UP_A_FIRE"), 12],
+  ["bank", "bank", L("CRIME_AND_BANK_ROBBERY"), L("CRIME_AND_ROB_A_BANK"), 16],
+  ["burglary", "raccoon", FL_I18N.L("CRIME_AND_BURGLARY"), L("CRIME_AND_BURGLE_A_HOME"), 10],
+  ["buydrugs", "pill", L("CRIME_AND_BUY_DRUGS"), L("CRIME_AND_BUY_DRUGS_FOR_YOURSELF"), 14],
+  ["embezzle", "money-flying", FL_I18N.L("CRIME_AND_EMBEZZLE"), L("CRIME_AND_EMBEZZLE_FUNDS_FROM_WORK"), 16],
+  ["gta", "car-front", L("CRIME_AND_GRAND_THEFT_AUTO"), L("CRIME_AND_STEAL_A_CAR"), 14],
+  ["hack", "laptop", FL_I18N.L("CRIME_AND_HACK"), L("CRIME_AND_HACK_INTO_SOMEONE_S_COMPUTER"), 13],
+  ["hitman", "hitman", FL_I18N.L("CRIME_AND_HITMAN"), L("CRIME_AND_ARRANGE_A_CONTRACT_KILLING"), 18],
+  ["kidnap", "chains", FL_I18N.L("CRIME_AND_KIDNAPPING"), L("CRIME_AND_KIDNAP_SOMEONE"), 18],
+  ["mischief", "mischief", FL_I18N.L("CRIME_AND_MISCHIEF"), L("CRIME_AND_ENGAGE_IN_SOME_MISCHIEF"), 8],
+  ["murder", "knife", FL_I18N.L("CRIME_AND_MURDER"), L("CRIME_AND_KILL_SOMEONE"), 14],
+  ["pickpocket", "jeans", FL_I18N.L("CRIME_AND_PICKPOCKET"), L("CRIME_AND_PICKPOCKET_A_STRANGER"), 8],
+  ["porch", "jolly-roger", L("CRIME_AND_PORCH_PIRATE"), L("CRIME_AND_STEAL_A_NEIGHBOR_S_MAIL"), 8],
+  ["shoplift", "shopbags", FL_I18N.L("CRIME_AND_SHOPLIFTING"), L("CRIME_AND_STEAL_MERCHANDISE_FROM_A_STORE"), 8],
+  ["vandal", "palette", FL_I18N.L("CRIME_AND_VANDALISM"), L("CRIME_AND_DEFACE_SOMEONE_S_PROPERTY"), 8],
+  ["jewel", "jewel", L("CRIME_AND_JEWEL_HEIST"), L("CRIME_AND_ATTEMPT_A_JEWELRY_STORE_HEIST"), 16],
+  ["art", "artframe", L("CRIME_AND_ART_THEFT"), L("CRIME_AND_STEAL_A_VALUABLE_MASTERPIECE"), 18],
+  ["counterfeit", "counterfeit", FL_I18N.L("CRIME_AND_COUNTERFEITING"), L("CRIME_AND_DEAL_IN_FAKE_CURRENCY"), 0],
+  ["identity", "idcard.png", L("CRIME_AND_IDENTITY_THEFT"), L("CRIME_AND_ASSUME_A_STOLEN_IDENTITY"), 16],
+  ["fraud", "fraud", FL_I18N.L("CRIME_AND_FRAUD"), L("CRIME_AND_RUN_A_DISHONEST_SCHEME"), 0],
+  ["smuggle", "smuggle", FL_I18N.L("CRIME_AND_SMUGGLING"), L("CRIME_AND_MOVE_FORBIDDEN_GOODS"), 0],
+  ["launder", "launder", L("CRIME_AND_MONEY_LAUNDERING"), L("CRIME_AND_CONCEAL_ILLICIT_PROFITS"), 0],
+  ["betting", "betting", L("CRIME_AND_ILLEGAL_BETTING"), L("CRIME_AND_WAGER_IN_AN_UNDERGROUND_RING"), 0],
+  ["trespass", "trespass", FL_I18N.L("CRIME_AND_TRESPASSING"), L("CRIME_AND_ENTER_A_RESTRICTED_PROPERTY"), 0],
+  ["streetrace", "streetrace", L("CRIME_AND_STREET_RACING"), L("CRIME_AND_ENTER_AN_ILLEGAL_STREET_RACE"), 0],
+  ["drugs", "pill", L("CRIME_AND_SELL_DRUGS"), L("CRIME_AND_SELL_DRUGS_ON_THE_BLACK"), 13],
+  ["train", "locomotive", L("CRIME_AND_TRAIN_ROBBERY"), L("CRIME_AND_ROB_A_TRAIN"), 16],
 ];
 state.record = 0;
 const CRIMES_OFF = new Set(["train"]);
@@ -61,7 +61,7 @@ const CRIME_MODS = {
   drugs: "crimeDrugs",
 };
 function openCrime() {
-  sTitle.textContent = "CRIME";
+  sTitle.textContent = FL_I18N.L("CRIME_AND_CRIME");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openActivities;
@@ -84,16 +84,16 @@ function openCrime() {
       (row.onclick = () => {
         if (isOldEra() && /^(launder|identity|art|counterfeit|jewel)$/.test(row.dataset.cr)) {
           return notice(
-            "Not available",
-            `${CRIMES.find((entry) => entry[0] === row.dataset.cr)[2]} isn't available in the 1800s.`,
+            L("CRIME_AND_NOT_AVAILABLE"),
+            L("CRIME_AND_ISN_T_AVAILABLE_IN_THE", { FIND: CRIMES.find((entry) => entry[0] === row.dataset.cr)[2] }),
             null,
             true,
           );
         }
         if (CRIMES_OFF.has(row.dataset.cr)) {
           return notice(
-            "Error",
-            `${CRIMES.find((entry) => entry[0] === row.dataset.cr)[2]} is not available right now.`,
+            FL_I18N.L("JOBS_AND_ERROR"),
+            L("CRIME_AND_IS_NOT_AVAILABLE_RIGHT_NOW", { FIND: CRIMES.find((entry) => entry[0] === row.dataset.cr)[2] }),
             null,
             true,
           );
@@ -106,7 +106,7 @@ function openCrime() {
           play("choice");
           return DRUG_USE.open();
         } else if (state.age < crime[4]) {
-          return notice(crime[2], `You're too young to ${crime[3][0].toLowerCase() + crime[3].slice(1)}.`);
+          return notice(crime[2], L("CRIME_AND_YOU_RE_TOO_YOUNG_TO", { VALUE: crime[3][0].toLowerCase() + crime[3].slice(1) }));
         } else {
           play("choice");
           crimeEvent(crime);
@@ -124,7 +124,7 @@ const attempt = (odds, after, crimeName, note) => {
     return after();
   }
   busted(crimeName, note);
-  return `I tried to commit ${crimeName}, but I got caught.`;
+  return L("CRIME_AND_I_TRIED_TO_COMMIT_BUT", { CRIME_NAME: crimeName });
 };
 const victims = () => [
   ...state.parents
@@ -161,8 +161,8 @@ const victims = () => [
     })),
   ...state.friends.map((person) => ({
     name: `${person.first} ${person.last}`,
-    rel: "your friend",
-    title: "Friend",
+    rel: L("CRIME_AND_YOUR_FRIEND"),
+    title: FL_I18N.L("KID_EVENTS_FRIEND"),
     g: person.g,
     look: person.look,
     age: friendAge(person),
@@ -172,16 +172,16 @@ const victims = () => [
 ];
 const MURDER_METHODS = [
   ["Drive-By", "performed a drive-by shooting on {v}"],
-  ["Electrocute Them", "electrocuted {v}"],
-  ["Burn Them", "set {v} on fire"],
-  ["Push Down Stairs", "pushed {v} down the stairs"],
-  ["Bear Trap", "caught {v} in a bear trap"],
-  ["Strangle Them", "strangled {v}"],
-  ["Poison Them", "poisoned {v}"],
-  ["Stab Them", "stabbed {v}"],
-  ["Drown Them", "drowned {v}"],
-  ["Run Them Over", "ran over {v} with a car"],
-  ["Hit Them With a Bat", "beat {v} with a baseball bat"],
+  [L("CRIME_AND_ELECTROCUTE_THEM"), "electrocuted {v}"],
+  [L("CRIME_AND_BURN_THEM"), "set {v} on fire"],
+  [L("CRIME_AND_PUSH_DOWN_STAIRS"), "pushed {v} down the stairs"],
+  [L("CRIME_AND_BEAR_TRAP"), "caught {v} in a bear trap"],
+  [L("CRIME_AND_STRANGLE_THEM"), "strangled {v}"],
+  [L("CRIME_AND_POISON_THEM"), "poisoned {v}"],
+  [L("CRIME_AND_STAB_THEM"), "stabbed {v}"],
+  [L("CRIME_AND_DROWN_THEM"), "drowned {v}"],
+  [L("CRIME_AND_RUN_THEM_OVER"), "ran over {v} with a car"],
+  [L("CRIME_AND_HIT_THEM_WITH_A_BAT"), "beat {v} with a baseball bat"],
 ];
 function victimDies(victim, cause) {
   victim.kill();
@@ -205,7 +205,7 @@ function victimDies(victim, cause) {
   return cause;
 }
 function tagCard({
-  tag = "Crime",
+  tag = FL_I18N.L("SETUP_AND_CRIME"),
   iconSrc: iconSrc,
   title: title,
   lead: lead,
@@ -213,7 +213,7 @@ function tagCard({
   choices: choices,
   surprise = true,
 }) {
-  ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${tag}</div>\n      <h4><img src="${iconSrc}" alt=""><span>${title}</span></h4>\n      <div class="lead">${lead}</div>\n      ${rows.length ? `<table class="jc"><tbody>${rows.map(([key, value]) => `<tr><td><b>${key}:</b> ${value}</td></tr>`).join("")}</tbody></table>` : ""}\n      ${choices.map((choice, index) => `<button class="jm-apply ev-btn" data-c="${index}">${choice[0]}</button>`).join("")}\n      ${surprise ? '<div class="ev-surprise"><img src="emoji/1f3b2.png"><span>Surprise me!</span></div>' : ""}</div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${tag}</div>\n      <h4><img src="${iconSrc}" alt=""><span>${title}</span></h4>\n      <div class="lead">${lead}</div>\n      ${rows.length ? `<table class="jc"><tbody>${rows.map(([key, value]) => `<tr><td><b>${key}:</b> ${value}</td></tr>`).join("")}</tbody></table>` : ""}\n      ${choices.map((choice, index) => `<button class="jm-apply ev-btn" data-c="${index}">${choice[0]}</button>`).join("")}\n      ${surprise ? `<div class="ev-surprise"><img src="emoji/1f3b2.png"><span>${FL_I18N.L("RELATIONSHIPS_AND_SURPRISE_ME")}</span></div>` : ""}</div>`;
   const pick = (index) => {
     evWrap.classList.remove("open");
     choices[index][1]();
@@ -226,44 +226,51 @@ function tagCard({
   evWrap.classList.add("open");
 }
 const HITMEN = [
-  ["Al Capone", "m"],
-  ["Shao Kahn", "m"],
-  ["Jango Fett", "m"],
-  ["Arya Stark", "f"],
-  ["Jane Smith", "f"],
-  ["John Wick", "m"],
-  ["Agent 47", "m"],
-  ["Boba Fett", "m"],
-  ["Anton Chigurh", "m"],
-  ["Elektra", "f"],
-  ["The Bride", "f"],
-  ["Leon", "m"],
-  ["Mr. Smith", "m"],
-  ["Villanelle", "f"],
-  ["Hanzo", "m"],
-  ["La Femme Nikita", "f"],
-  ["Deadshot", "m"],
-  ["Black Widow", "f"],
+  [L("CRIME_AND_AL_CAPONE"), "m"],
+  [L("CRIME_AND_SHAO_KAHN"), "m"],
+  [L("CRIME_AND_JANGO_FETT"), "m"],
+  [L("CRIME_AND_ARYA_STARK"), "f"],
+  [L("CRIME_AND_JANE_SMITH"), "f"],
+  [L("CRIME_AND_JOHN_WICK"), "m"],
+  [L("CRIME_AND_AGENT_47"), "m"],
+  [L("CRIME_AND_BOBA_FETT"), "m"],
+  [L("CRIME_AND_ANTON_CHIGURH"), "m"],
+  [FL_I18N.L("CRIME_AND_ELEKTRA"), "f"],
+  [L("CRIME_AND_THE_BRIDE"), "f"],
+  [FL_I18N.L("CRIME_AND_LEON"), "m"],
+  [L("CRIME_AND_MR_SMITH"), "m"],
+  [FL_I18N.L("CRIME_AND_VILLANELLE"), "f"],
+  [FL_I18N.L("CRIME_AND_HANZO"), "m"],
+  [L("CRIME_AND_LA_FEMME_NIKITA"), "f"],
+  [FL_I18N.L("CRIME_AND_DEADSHOT"), "m"],
+  [L("CRIME_AND_BLACK_WIDOW"), "f"],
 ];
 const HIT_WEAPONS = [
-  "a bow & arrow",
-  "a sniper rifle",
+  L("CRIME_AND_A_BOW_ARROW"),
+  L("CRIME_AND_A_SNIPER_RIFLE"),
   "a sickle",
-  "a poison dart",
+  L("CRIME_AND_A_POISON_DART"),
   "a katana",
-  "piano wire",
-  "a car bomb",
+  L("CRIME_AND_PIANO_WIRE"),
+  L("CRIME_AND_A_CAR_BOMB"),
   "a crossbow",
   "a chainsaw",
   "a pencil",
-  "a frying pan",
+  L("CRIME_AND_A_FRYING_PAN"),
   "a pillow",
-  "a nail gun",
-  "a garden hoe",
-  "a golf club",
+  L("CRIME_AND_A_NAIL_GUN"),
+  L("CRIME_AND_A_GARDEN_HOE"),
+  L("CRIME_AND_A_GOLF_CLUB"),
 ];
 function hitmanCard(relatives) {
-  ev.innerHTML = `\n      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="jm-tag" style="margin-top:12px">Crime</div>\n      <h4><img src="crime/hitman.png" alt=""><span>Hitman</span></h4>\n      <div class="lead">You're thinking about hiring a hitman to take care of someone.</div>\n      <label class="hr-lab">Pick your victim:</label>\n      <div class="hr-sel"><select id="hVictim">${relatives.map((person, index) => `<option value="${index}">${person.name} (${person.title})</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="hGo">Look for a hitman</button>`;
+  ev.innerHTML = `
+      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SETUP_AND_CRIME")}</div>
+      <h4><img src="crime/hitman.png" alt=""><span>${FL_I18N.L("CRIME_AND_HITMAN")}</span></h4>
+      <div class="lead">${FL_I18N.L("CRIME_AND_YOU_RE_THINKING_ABOUT_HIRING")}</div>
+      <label class="hr-lab">${FL_I18N.L("CRIME_AND_PICK_YOUR_VICTIM")}</label>
+      <div class="hr-sel"><select id="hVictim">${relatives.map((person, index) => `<option value="${index}">${person.name} (${person.title})</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="hGo">${FL_I18N.L("CRIME_AND_LOOK_FOR_A_HITMAN")}</button>`;
   ev.style.overflow = "visible";
   const close = () => {
     evWrap.classList.remove("open");
@@ -275,24 +282,24 @@ function hitmanCard(relatives) {
     close();
     screen.classList.remove("open");
     const [hitman, gender] = pickR(HITMEN);
-    const pronoun = gender === "f" ? "She" : "He";
+    const pronoun = gender === "f" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
     const objPronoun = gender === "f" ? "her" : "him";
     const price = rint(10, 45) * 1000 + rint(0, 9) * 100;
     const firstName = victim.name.split(" ")[0];
     const relation = victim.rel.replace("your ", "my ");
     say(
-      `I contacted a hitman named ${hitman} to explore the possibility of whacking out ${relation}, ${firstName}. ${pronoun} quoted me ${usd(price)} to get the job done.`,
+      L("CRIME_AND_I_CONTACTED_A_HITMAN_NAMED", { HITMAN: hitman, RELATION: relation, FIRST_NAME: firstName, PRONOUN: pronoun, USD: usd(price) }),
     );
     setTimeout(
       () =>
         tagCard({
           iconSrc: "crime/hitman.png",
           title: hitman,
-          lead: `You found a hitman going by the name of ${hitman} who is willing to pull off the hit on ${victim.rel}, ${firstName}.<br><br>What will you do?`,
-          rows: [["Cost", usd(price)]],
+          lead: `${FL_I18N.L("CRIME_AND_YOU_FOUND_A_HITMAN_GOING", { HITMAN: hitman, REL: victim.rel, FIRST_NAME: firstName })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+          rows: [[FL_I18N.L("JOBS_AND_COST"), usd(price)]],
           choices: [
-            [`Hire ${objPronoun}`, () => hireHitman(victim, hitman, gender, price)],
-            ["Actually, never mind", () => say(`I decided not to hire ${hitman}.`)],
+            [FL_I18N.L("CRIME_AND_HIRE", { OBJ_PRONOUN: objPronoun }), () => hireHitman(victim, hitman, gender, price)],
+            [L("RELATIONSHIPS_AND_ACTUALLY_NEVER_MIND"), () => say(L("CRIME_AND_I_DECIDED_NOT_TO_HIRE", { HITMAN: hitman }))],
           ],
         }),
       250,
@@ -302,41 +309,41 @@ function hitmanCard(relatives) {
 }
 function hireHitman(victim, hitman, gender, price) {
   if (state.money < price) {
-    say(`I couldn't afford to hire ${hitman}.`);
+    say(L("CRIME_AND_I_COULDN_T_AFFORD_TO", { HITMAN: hitman }));
     return notice(
-      "Not enough",
-      `You don't have enough money to hire ${hitman}.<br><br>You are ${usd(price - state.money)} short.`,
+      L("JOBS_AND_NOT_ENOUGH"),
+      `${FL_I18N.L("CRIME_AND_YOU_DON_T_HAVE_ENOUGH", { HITMAN: hitman })}<br><br>${FL_I18N.L("JOBS_AND_YOU_ARE_SHORT", { USD: usd(price - state.money) })}`,
     );
   }
   state.money -= price;
   renderStats();
-  say("I agreed to go through with it.");
+  say(L("CRIME_AND_I_AGREED_TO_GO_THROUGH"));
   const objPronoun = gender === "f" ? "her" : "him";
-  const pronoun = gender === "f" ? "Her" : "His";
+  const pronoun = gender === "f" ? FL_I18N.L("WAR_AND_HER") : FL_I18N.L("WAR_AND_HIS");
   const roll = Math.random();
   if (roll < 0.55) {
     const hitWeapon = pickR(HIT_WEAPONS);
-    say(`${hitman} pulled off the hit on ${victim.rel.replace("your ", "my ")} using ${hitWeapon}!`);
+    say(L("CRIME_AND_PULLED_OFF_THE_HIT_ON", { HITMAN: hitman, REPLACE: victim.rel.replace("your ", "my "), HIT_WEAPON: hitWeapon }));
     victimDies(victim, "");
     if (chance(0.12)) {
-      setTimeout(() => arrest("arranging a contract killing"), 900);
+      setTimeout(() => arrest(L("CRIME_AND_ARRANGING_A_CONTRACT_KILLING")), 900);
     }
     return notice(
-      "Job done",
-      `Your hitman, ${hitman}, pulled off the hit on ${victim.rel} using ${hitWeapon}!`,
+      L("CRIME_AND_JOB_DONE"),
+      L("CRIME_AND_YOUR_HITMAN_PULLED_OFF_THE", { HITMAN: hitman, REL: victim.rel, HIT_WEAPON: hitWeapon }),
     );
   }
   if (roll < 0.7) {
-    say(`${hitman} ran off with my money!`);
+    say(L("CRIME_AND_RAN_OFF_WITH_MY_MONEY", { HITMAN: hitman }));
     return notice(
-      "Call the cops!",
-      `Your hitman, ${hitman}, ran off with your money without pulling off the hit on ${victim.rel}!`,
+      L("CRIME_AND_CALL_THE_COPS"),
+      L("CRIME_AND_YOUR_HITMAN_RAN_OFF_WITH", { HITMAN: hitman, REL: victim.rel }),
     );
   }
   if (roll < 0.85) {
-    say(`${hitman} turned out to be an undercover cop!`);
-    notice("Killer cop", `Your hitman, ${hitman}, turned out to be an undercover cop!`);
-    return busted("conspiracy to commit murder", 4);
+    say(L("CRIME_AND_TURNED_OUT_TO_BE_AN", { HITMAN: hitman }));
+    notice(L("CRIME_AND_KILLER_COP"), L("CRIME_AND_YOUR_HITMAN_TURNED_OUT_TO", { HITMAN: hitman }));
+    return busted(L("CRIME_AND_CONSPIRACY_TO_COMMIT_MURDER"), 4);
   }
   const fee = rint(3, 12) * 1000 + rint(0, 9) * 100;
   const weapon = pickR(HIT_WEAPONS);
@@ -345,60 +352,60 @@ function hireHitman(victim, hitman, gender, price) {
       tagCard({
         iconSrc: "crime/hitman.png",
         title: hitman,
-        lead: `Your hitman, ${hitman}, is now threatening to kill you with ${weapon} too unless you pay ${objPronoun} another ${usd(fee)}!<br><br>What will you do?`,
+        lead: `${FL_I18N.L("CRIME_AND_YOUR_HITMAN_IS_NOW_THREATENING", { HITMAN: hitman, WEAPON: weapon, OBJ_PRONOUN: objPronoun, USD: usd(fee) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            `Tell ${objPronoun} a deal is a deal`,
+            L("CRIME_AND_TELL_A_DEAL_IS_A", { OBJ_PRONOUN: objPronoun }),
             () => {
               if (chance(0.5)) {
-                say(`I told ${hitman} a deal is a deal. ${pronoun} threat was a bluff.`);
+                say(L("CRIME_AND_I_TOLD_A_DEAL_IS", { HITMAN: hitman, PRONOUN: pronoun }));
                 victimDies(victim, "");
-                return notice("Job done", `${hitman} backed down and pulled off the hit on ${victim.rel}!`);
+                return notice(L("CRIME_AND_JOB_DONE"), L("CRIME_AND_BACKED_DOWN_AND_PULLED_OFF", { HITMAN: hitman, REL: victim.rel }));
               }
               state.stats.Health = clamp(state.stats.Health - rint(20, 40));
               renderStats();
               hurt();
-              say(`${hitman} attacked me with ${weapon}!`);
+              say(L("CRIME_AND_ATTACKED_ME_WITH", { HITMAN: hitman, WEAPON: weapon }));
               notice(
-                "Attacked!",
-                `${hitman} attacked you with ${weapon}! You barely escaped with your life.`,
+                FL_I18N.L("CRIME_AND_ATTACKED"),
+                L("CRIME_AND_ATTACKED_YOU_WITH_YOU_BARELY", { HITMAN: hitman, WEAPON: weapon }),
               );
             },
           ],
           [
-            "Call the police",
+            L("WORK_EVENTS_CALL_THE_POLICE"),
             () => {
-              say(`I called the police on my hitman, ${hitman}.`);
-              notice("Call the cops!", `The police arrested ${hitman}… and questioned you about the hit.`);
+              say(L("CRIME_AND_I_CALLED_THE_POLICE_ON", { HITMAN: hitman }));
+              notice(L("CRIME_AND_CALL_THE_COPS"), L("CRIME_AND_THE_POLICE_ARRESTED_AND_QUESTIONED", { HITMAN: hitman }));
               if (chance(0.5)) {
-                busted("arranging a contract killing", 4);
+                busted(L("CRIME_AND_ARRANGING_A_CONTRACT_KILLING"), 4);
               }
             },
           ],
           [
-            "Run for my life",
+            L("CRIME_AND_RUN_FOR_MY_LIFE"),
             () => {
-              say(`I ran for my life from my hitman, ${hitman}.`);
+              say(L("CRIME_AND_I_RAN_FOR_MY_LIFE", { HITMAN: hitman }));
               notice(
-                "Run!",
-                `You ran for your life and ${hitman} lost track of you. ${She2(gender)} also kept your money.`,
+                L("KID_EVENTS_RUN"),
+                L("CRIME_AND_YOU_RAN_FOR_YOUR_LIFE", { HITMAN: hitman, SHE2: She2(gender) }),
               );
             },
           ],
           [
-            `Pay ${objPronoun} the extra ${usd(fee)}`,
+            L("CRIME_AND_PAY_THE_EXTRA", { OBJ_PRONOUN: objPronoun, USD: usd(fee) }),
             () => {
               if (state.money < fee) {
-                return notice("Not enough", `You can't afford to pay ${hitman} ${usd(fee)}!`);
+                return notice(L("JOBS_AND_NOT_ENOUGH"), L("CRIME_AND_YOU_CAN_T_AFFORD_TO", { HITMAN: hitman, USD: usd(fee) }));
               }
               state.money -= fee;
               renderStats();
               const hitWeapon = pickR(HIT_WEAPONS);
-              say(`I paid ${hitman} another ${usd(fee)}. ${hitman} pulled off the hit using ${hitWeapon}!`);
+              say(L("CRIME_AND_I_PAID_ANOTHER_PULLED_OFF", { HITMAN: hitman, USD: usd(fee), HITMAN_2: hitman, HIT_WEAPON: hitWeapon }));
               victimDies(victim, "");
               notice(
-                "Job done",
-                `Your hitman, ${hitman}, pulled off the hit on ${victim.rel} using ${hitWeapon}!`,
+                L("CRIME_AND_JOB_DONE"),
+                L("CRIME_AND_YOUR_HITMAN_PULLED_OFF_THE", { HITMAN: hitman, REL: victim.rel, HIT_WEAPON: hitWeapon }),
               );
             },
           ],
@@ -407,22 +414,22 @@ function hireHitman(victim, hitman, gender, price) {
     250,
   );
 }
-const She2 = (gender) => (gender === "f" ? "She" : "He");
+const She2 = (gender) => (gender === "f" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He");
 const ATTACK_WEAPONS = [
-  "a baseball bat",
-  "a kitchen knife",
+  L("CRIME_AND_A_BASEBALL_BAT"),
+  L("CRIME_AND_A_KITCHEN_KNIFE"),
   "a hammer",
-  "a frying pan",
+  L("CRIME_AND_A_FRYING_PAN"),
   "a crowbar",
-  "a golf club",
+  L("CRIME_AND_A_GOLF_CLUB"),
   "a lamp",
   "a wrench",
-  "a broken bottle",
+  L("CRIME_AND_A_BROKEN_BOTTLE"),
   "a chair",
-  "a fire poker",
+  L("CRIME_AND_A_FIRE_POKER"),
   "a shovel",
-  "their bare hands",
-  "a tire iron",
+  L("CRIME_AND_THEIR_BARE_HANDS"),
+  L("CRIME_AND_A_TIRE_IRON"),
 ];
 function survivorAttack(attacker) {
   const weapon = pickR(ATTACK_WEAPONS);
@@ -431,15 +438,15 @@ function survivorAttack(attacker) {
     hurt();
     if (chance(0.5)) {
       setTimeout(
-        () => die(`injuries from being attacked by ${relation}, ${attacker.name}, with ${weapon}`),
+        () => die(L("CRIME_AND_INJURIES_FROM_BEING_ATTACKED_BY", { RELATION: relation, NAME: attacker.name, WEAPON: weapon })),
         900,
       );
-      return `${attacker.name} attacked me with ${weapon}.`;
+      return L("CRIME_AND_ATTACKED_ME_WITH_2", { NAME: attacker.name, WEAPON: weapon });
     } else {
       state.stats.Health = clamp(state.stats.Health - rint(35, 60));
       state.stats.Happiness = clamp(state.stats.Happiness - 10);
       renderStats();
-      return `${attacker.name} attacked me with ${weapon}! I was seriously injured.`;
+      return L("CRIME_AND_ATTACKED_ME_WITH_I_WAS", { NAME: attacker.name, WEAPON: weapon });
     }
   };
   openEvent({
@@ -448,7 +455,7 @@ function survivorAttack(attacker) {
       who: attacker.name,
       av: "1f4a5",
       icon: "1f4a5",
-      title: "Attacked!",
+      title: FL_I18N.L("CRIME_AND_ATTACKED"),
       feedback: true,
       angry: true,
       person: {
@@ -456,17 +463,26 @@ function survivorAttack(attacker) {
         g: attacker.g,
         age: attacker.age,
       },
-      desc: `${attacker.rel[0].toUpperCase() + attacker.rel.slice(1)}, ${attacker.name.split(" ")[0]}, survived your attack and is coming after you with ${weapon}!<br><br>What will you do?`,
+      desc: `${FL_I18N.L("CRIME_AND_SURVIVED_YOUR_ATTACK_AND_IS", { VALUE: attacker.rel[0].toUpperCase() + attacker.rel.slice(1), SPLIT: attacker.name.split(" ")[0], WEAPON: weapon })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
-        ["Fight back", respond],
-        ["Try to run", respond],
-        ["Beg for mercy", respond],
+        [L("KID_EVENTS_FIGHT_BACK"), respond],
+        [L("CRIME_AND_TRY_TO_RUN"), respond],
+        [L("CRIME_AND_BEG_FOR_MERCY"), respond],
       ],
     }),
   });
 }
 function murderCard(relatives) {
-  ev.innerHTML = `\n      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="jm-tag" style="margin-top:12px">Crime</div>\n      <h4><img src="crime/knife.png" alt=""><span>Murder</span></h4>\n      <div class="lead">You're really feeling like you shouldn't be doing this.</div>\n      <label class="hr-lab">Pick your victim:</label>\n      <div class="hr-sel"><select id="mVictim">${relatives.map((person, index) => `<option value="${index}">${person.name} (${person.title})</option>`).join("")}</select></div>\n      <label class="hr-lab">Pick your method:</label>\n      <div class="hr-sel"><select id="mMethod">${MURDER_METHODS.map(([label], value) => `<option value="${value}">${label}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="mGo">Commit the murder</button>`;
+  ev.innerHTML = `
+      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SETUP_AND_CRIME")}</div>
+      <h4><img src="crime/knife.png" alt=""><span>${FL_I18N.L("CRIME_AND_MURDER")}</span></h4>
+      <div class="lead">${FL_I18N.L("CRIME_AND_YOU_RE_REALLY_FEELING_LIKE")}</div>
+      <label class="hr-lab">${FL_I18N.L("CRIME_AND_PICK_YOUR_VICTIM")}</label>
+      <div class="hr-sel"><select id="mVictim">${relatives.map((person, index) => `<option value="${index}">${person.name} (${person.title})</option>`).join("")}</select></div>
+      <label class="hr-lab">${FL_I18N.L("CRIME_AND_PICK_YOUR_METHOD")}</label>
+      <div class="hr-sel"><select id="mMethod">${MURDER_METHODS.map(([label], value) => `<option value="${value}">${label}</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="mGo">${FL_I18N.L("CRIME_AND_COMMIT_THE_MURDER")}</button>`;
   ev.style.overflow = "visible";
   const close = () => {
     evWrap.classList.remove("open");
@@ -476,7 +492,7 @@ function murderCard(relatives) {
   document.getElementById("mGo").onclick = () => {
     const victim = relatives[+document.getElementById("mVictim").value];
     const [, method] = MURDER_METHODS[+document.getElementById("mMethod").value];
-    const pronoun = victim.g === "f" ? "She" : "He";
+    const pronoun = victim.g === "f" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
     const relation = victim.rel.replace("your ", "my ");
     close();
     screen.classList.remove("open");
@@ -485,20 +501,20 @@ function murderCard(relatives) {
     const // [Perks pack]
       roll = blade ? 0 : mods.neverCaught ? Math.random() * 0.85 : Math.random();
     if (roll < 0.45) {
-      say(`I ${method.replace("{v}", relation)}! ${pronoun} died.`);
+      say(FL_I18N.L("CRIME_AND_I_DIED", { REPLACE: method.replace("{v}", relation), PRONOUN: pronoun }));
       state.stats.Happiness = clamp(state.stats.Happiness - 8);
       victimDies(victim, "");
       if (!mods.neverCaught && chance(0.3)) {
         setTimeout(() => arrest("murder"), 900);
       }
-      return notice("Don't tell a soul", `You ${method.replace("{v}", victim.rel)}!<br><br>${pronoun} died.`);
+      return notice(L("CRIME_AND_DON_T_TELL_A_SOUL"), `${FL_I18N.L("CRIME_AND_YOU", { REPLACE: method.replace("{v}", victim.rel) })}<br><br>${FL_I18N.L("CRIME_AND_DIED", { PRONOUN: pronoun })}`);
     } else if (roll < 0.85) {
-      say(`I tried to murder ${relation}, ${victim.name}, but ${pronoun.toLowerCase()} survived.`);
-      notice("Botched", `You ${method.replace("{v}", victim.rel)}, but ${pronoun.toLowerCase()} survived!`);
+      say(L("CRIME_AND_I_TRIED_TO_MURDER_BUT", { RELATION: relation, NAME: victim.name, TO_LOWER_CASE: pronoun.toLowerCase() }));
+      notice(FL_I18N.L("CRIME_AND_BOTCHED"), L("CRIME_AND_YOU_BUT_SURVIVED", { REPLACE: method.replace("{v}", victim.rel), TO_LOWER_CASE: pronoun.toLowerCase() }));
       return queuePopup(() => survivorAttack(victim));
     } else {
-      say(`I tried to murder ${relation}, ${victim.name}.`);
-      busted("attempted murder", 4);
+      say(L("CRIME_AND_I_TRIED_TO_MURDER", { RELATION: relation, NAME: victim.name }));
+      busted(L("CRIME_AND_ATTEMPTED_MURDER"), 4);
       return;
     }
   };
@@ -589,54 +605,54 @@ const DP_ODDS_1800 = {
 const PRISONS_1800 = () =>
   state.country === "us"
     ? [
-        ["Eastern State Penitentiary", 1829],
-        ["Sing Sing Prison", 1826],
-        ["Auburn State Prison", 1817],
-        ["Joliet Penitentiary", 1858],
-        ["San Quentin State Prison", 1852],
-        ["Yuma Territorial Prison", 1876],
-        ["Huntsville State Penitentiary", 1849],
-        ["Newgate State Prison", 1800],
+        [L("CRIME_AND_EASTERN_STATE_PENITENTIARY"), 1829],
+        [L("CRIME_AND_SING_SING_PRISON"), 1826],
+        [L("CRIME_AND_AUBURN_STATE_PRISON"), 1817],
+        [L("CRIME_AND_JOLIET_PENITENTIARY"), 1858],
+        [L("CRIME_AND_SAN_QUENTIN_STATE_PRISON"), 1852],
+        [L("CRIME_AND_YUMA_TERRITORIAL_PRISON"), 1876],
+        [L("CRIME_AND_HUNTSVILLE_STATE_PENITENTIARY"), 1849],
+        [L("CRIME_AND_NEWGATE_STATE_PRISON"), 1800],
       ]
     : [
-        ["Newgate Prison", 1800],
-        ["Pentonville Prison", 1842],
-        ["Dartmoor Prison", 1809],
-        ["Millbank Penitentiary", 1816],
-        ["Wandsworth Prison", 1851],
+        [L("CRIME_AND_NEWGATE_PRISON"), 1800],
+        [L("CRIME_AND_PENTONVILLE_PRISON"), 1842],
+        [L("CRIME_AND_DARTMOOR_PRISON"), 1809],
+        [L("CRIME_AND_MILLBANK_PENITENTIARY"), 1816],
+        [L("CRIME_AND_WANDSWORTH_PRISON"), 1851],
       ];
 const LAW_FIRMS = [
-  "Wright & Associates",
-  "Phelps & Associates",
-  "Lukes & Williamson",
-  "Ito & Matsuda",
-  "Castillo Law Group",
-  "Hammond & Pierce",
-  "Goldberg Legal",
+  L("CRIME_AND_WRIGHT_ASSOCIATES"),
+  L("CRIME_AND_PHELPS_ASSOCIATES"),
+  L("CRIME_AND_LUKES_WILLIAMSON"),
+  L("CRIME_AND_ITO_MATSUDA"),
+  L("CRIME_AND_CASTILLO_LAW_GROUP"),
+  L("CRIME_AND_HAMMOND_PIERCE"),
+  L("CRIME_AND_GOLDBERG_LEGAL"),
 ];
 const PRISON_WORDS = [
-  "Glacier",
-  "Iron Ridge",
-  "Blackwater",
-  "Red Rock",
-  "Stonegate",
-  "Pine Hollow",
-  "Dusty Creek",
-  "Granite Falls",
-  "Shadow Valley",
-  "Coldwater",
-  "Riverbend",
-  "Eagle Peak",
+  FL_I18N.L("CRIME_AND_GLACIER"),
+  L("CRIME_AND_IRON_RIDGE"),
+  FL_I18N.L("CRIME_AND_BLACKWATER"),
+  L("CRIME_AND_RED_ROCK"),
+  FL_I18N.L("CRIME_AND_STONEGATE"),
+  L("CRIME_AND_PINE_HOLLOW"),
+  L("CRIME_AND_DUSTY_CREEK"),
+  L("CRIME_AND_GRANITE_FALLS"),
+  L("CRIME_AND_SHADOW_VALLEY"),
+  FL_I18N.L("CRIME_AND_COLDWATER"),
+  FL_I18N.L("CRIME_AND_RIVERBEND"),
+  L("CRIME_AND_EAGLE_PEAK"),
 ];
-const EXEC_METHODS = ["Electric Chair", "Lethal Injection", "Firing Squad", "Gas Chamber", "Hanging"]; // =============================================================================================
+const EXEC_METHODS = [L("CRIME_AND_ELECTRIC_CHAIR"), L("CRIME_AND_LETHAL_INJECTION"), L("CRIME_AND_FIRING_SQUAD"), L("MILEV_GENERAL_GAS_CHAMBER"), FL_I18N.L("CRIME_AND_HANGING")]; // =============================================================================================
 // =================================================================================================
 // 3. ARREST, LAWYERS, PLEA, VERDICT, EXECUTIONS AND INFAMY
 // =================================================================================================
 const brokeRows = (cost) =>
-  `<div class="brk"><div><b>Cost:</b> ${usd(cost)}</div><div><b>Bank Balance:</b> ${usd(state.money)}</div></div>`;
+  `<div class="brk"><div><b>${FL_I18N.L("RELATIONSHIPS_AND_COST")}</b> ${usd(cost)}</div><div><b>${FL_I18N.L("RELATIONSHIPS_AND_BANK_BALANCE")}</b> ${usd(state.money)}</div></div>`;
 const mischief = () => {
   if (!achSeen.has("Mischief Managed")) {
-    setTimeout(() => showAchievement("Mischief Managed", "Commit a crime"), 700);
+    setTimeout(() => showAchievement(L("CRIME_AND_MISCHIEF_MANAGED"), L("TIMBER_METALS_COMMIT_A_CRIME")), 700);
   }
 };
 function arrest(crime, custom) {
@@ -660,105 +676,105 @@ function arrest(crime, custom) {
     charge.hi = Math.min(charge.hi, 3);
     charge.lo = Math.min(charge.lo, charge.hi);
   }
-  say(`I was arrested for ${crime}!`);
+  say(L("CRIME_AND_I_WAS_ARRESTED_FOR", { CRIME: crime }));
   whenClear(() => {
     if (oldEra) {
       play("gunCock");
     } else {
-      crimeSnd("Cops");
+      crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS"));
     }
     const count = rint(2, 12);
     const detectives = rint(0, 6);
     const skill = rint(25, 95);
     const copTitle = state.country === "us" ? "sheriff" : "constable";
-    const detectiveText = `${detectives} detective${detectives > 1 ? "s" : ""}`;
+    const detectiveText = FL_I18N.L("CRIME_AND_DETECTIVE", { DETECTIVES: detectives, VALUE: detectives > 1 ? "s" : "" });
     const copText = charge.dp
-      ? `${NUM_WORDS[count]} police officers${detectives ? `, ${detectiveText}, ` : " "}and the chief of police are all on the scene.`
-      : `${NUM_WORDS[count]} police officers${detectives ? ` and ${detectiveText}` : ""} are all on the scene.`;
+      ? L("CRIME_AND_POLICE_OFFICERS_AND_THE_CHIEF", { NUM_WORDS: NUM_WORDS[count], VALUE: detectives ? `, ${detectiveText}, ` : " " })
+      : L("CRIME_AND_POLICE_OFFICERS_ARE_ALL_ON", { NUM_WORDS: NUM_WORDS[count], VALUE: detectives ? ` and ${detectiveText}` : "" });
     const arrestLine = oldEra
       ? pickR([
-          `The ${copTitle} levels a revolver at you and tells you to raise your hands.`,
-          `The ${copTitle} clamps a pair of iron shackles on your wrists.`,
-          `Two deputies drag you toward the ${copTitle === "sheriff" ? "jailhouse" : "lockup"}.`,
-          `A crowd gathers to watch the ${copTitle} haul you off.`,
+          L("CRIME_AND_THE_LEVELS_A_REVOLVER_AT", { COP_TITLE: copTitle }),
+          L("CRIME_AND_THE_CLAMPS_A_PAIR_OF", { COP_TITLE: copTitle }),
+          L("CRIME_AND_TWO_DEPUTIES_DRAG_YOU_TOWARD", { VALUE: copTitle === "sheriff" ? "jailhouse" : "lockup" }),
+          L("CRIME_AND_A_CROWD_GATHERS_TO_WATCH", { COP_TITLE: copTitle }),
         ])
       : charge.dp && chance(0.5)
         ? copText
         : pickR([
-            "An officer tells you to put your hands behind your back.",
-            "An officer slaps a pair of handcuffs on your wrists.",
-            "Two officers pin you against the squad car.",
+            L("CRIME_AND_AN_OFFICER_TELLS_YOU_TO"),
+            L("CRIME_AND_AN_OFFICER_SLAPS_A_PAIR"),
+            L("CRIME_AND_TWO_OFFICERS_PIN_YOU_AGAINST"),
             copText,
           ]);
     const step = () =>
       jCard({
         iconSrc: "prison/police.png",
-        title: oldEra ? `The ${capFirst(copTitle)}` : "Police",
+        title: oldEra ? FL_I18N.L("CRIME_AND_THE", { CAP_FIRST: capFirst(copTitle) }) : FL_I18N.L("ACCOUNT_SECURITY_POLICE"),
         surprise: true,
         lead: oldEra
-          ? `You are being arrested by the ${copTitle}!<br><br>${arrestLine}<br><br>How will you behave?`
-          : `You are being arrested by the police!<br><br>${arrestLine}<br><br>How will you behave?`,
-        rows: [["Crime", capFirst(crime)]],
-        bars: [["Their Professionalism", skill]],
+          ? `${FL_I18N.L("CRIME_AND_YOU_ARE_BEING_ARRESTED_BY", { COP_TITLE: copTitle })}<br><br>${arrestLine}<br><br>${FL_I18N.L("CRIME_AND_HOW_WILL_YOU_BEHAVE")}`
+          : `${FL_I18N.L("CRIME_AND_YOU_ARE_BEING_ARRESTED_BY_2")}<br><br>${arrestLine}<br><br>${FL_I18N.L("CRIME_AND_HOW_WILL_YOU_BEHAVE")}`,
+        rows: [[FL_I18N.L("SETUP_AND_CRIME"), capFirst(crime)]],
+        bars: [[L("CRIME_AND_THEIR_PROFESSIONALISM"), skill]],
         choices: [
           [
-            "Cooperate with them",
+            L("CRIME_AND_COOPERATE_WITH_THEM"),
             () => {
-              say("I cooperated with the police during my arrest.");
+              say(L("CRIME_AND_I_COOPERATED_WITH_THE_POLICE"));
               charge.lean += 0.08;
               charges(charge);
             },
           ],
           [
-            "Flirt with them",
+            L("CRIME_AND_FLIRT_WITH_THEM"),
             () => {
               if (chance((100 - skill) / 300)) {
-                say("I flirted with the arresting officer, who let me go!");
+                say(L("CRIME_AND_I_FLIRTED_WITH_THE_ARRESTING"));
                 return notice(
-                  "Smooth criminal",
-                  "You flirted with the arresting officer, who decided to let you go!",
+                  L("CRIME_AND_SMOOTH_CRIMINAL"),
+                  L("CRIME_AND_YOU_FLIRTED_WITH_THE_ARRESTING"),
                 );
               }
-              say("I flirted with the police during my arrest. It did not work.");
+              say(L("CRIME_AND_I_FLIRTED_WITH_THE_POLICE"));
               charge.lean -= 0.04;
-              notice("Not amused", "The officers were not amused by your flirting.", () => charges(charge));
+              notice(L("CRIME_AND_NOT_AMUSED"), L("CRIME_AND_THE_OFFICERS_WERE_NOT_AMUSED"), () => charges(charge));
             },
           ],
           [
-            "Run for it",
+            L("KID_SOCIAL_RUN_FOR_IT"),
             () => {
               if (chance(0.18)) {
-                say("I ran from the police and got away!");
-                return notice("Got away!", "You outran the police and got away!");
+                say(L("CRIME_AND_I_RAN_FROM_THE_POLICE"));
+                return notice(L("CRIME_AND_GOT_AWAY"), L("CRIME_AND_YOU_OUTRAN_THE_POLICE_AND"));
               }
-              say("I tried to run from the police, but they tackled me.");
+              say(L("CRIME_AND_I_TRIED_TO_RUN_FROM"));
               charge.lean -= 0.08;
               charge.lo++;
               charge.hi += 2;
               notice(
-                "Tackled",
-                "You tried to run, but the officers tackled you to the ground. Resisting arrest won't look good in court.",
+                FL_I18N.L("CRIME_AND_TACKLED"),
+                L("CRIME_AND_YOU_TRIED_TO_RUN_BUT"),
                 () => charges(charge),
               );
             },
           ],
-          ["Try to bribe them", () => setTimeout(finish, 50)],
+          [L("CRIME_AND_TRY_TO_BRIBE_THEM"), () => setTimeout(finish, 50)],
           ...(state.royal && !state.royal.abdicated
             ? [
                 [
-                  "Disregard with royal power",
+                  L("CRIME_AND_DISREGARD_WITH_ROYAL_POWER"),
                   () => {
                     const royal = state.royal;
-                    say(`I used my royal power to get out of being arrested for ${crime}.`);
+                    say(L("CRIME_AND_I_USED_MY_ROYAL_POWER", { CRIME: crime }));
                     const leak = chance(charge.dp ? 0.4 : 0.15);
                     if (leak) {
                       royRespect(-rint(2, 5));
                       royFame(-rint(1, 3));
-                      say("The story of my royal get-out-of-jail card leaked to the press.");
+                      say(L("CRIME_AND_THE_STORY_OF_MY_ROYAL"));
                     }
                     notice(
-                      "Royal privilege",
-                      `"${royal.honorific || "Your highness"}," the officer says, stepping back. The police recognized the ${royal.title} and let you go.${leak ? "<br><br>Word of it leaked to the press, and people are not impressed." : ""}`,
+                      L("CRIME_AND_ROYAL_PRIVILEGE"),
+                      L("CRIME_AND_THE_OFFICER_SAYS_STEPPING_BACK", { HONORIFIC: royal.honorific || L("CRIME_AND_YOUR_HIGHNESS"), TITLE: royal.title, VALUE: leak ? `<br><br>${FL_I18N.L("CRIME_AND_WORD_OF_IT_LEAKED_TO")}` : "" }),
                       null,
                       true,
                     );
@@ -777,7 +793,13 @@ function arrest(crime, custom) {
       const amount = oldEra
         ? Math.max(1, Math.min(Math.round(state.money / 2), cost) || eraCash(20))
         : Math.max(100, Math.min(Math.round(state.money / 2 / 100) * 100, cost) || 5000);
-      ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">Justice</div>\n          <h4><img src="prison/bribe.png" alt=""><span>Bribe</span></h4>\n          <div class="lead">How much will you offer the police as a bribe to let you go?</div>\n          <div class="gm-row"><span class="hr-lab" style="margin:0">Bribe</span><b id="brAmt">${usd(amount)}</b></div>\n          <input type="range" class="gm-range" id="brRange" min="${scale}" max="${cost}" step="${scale}" value="${amount}">\n          <button class="jm-apply ev-btn" id="brGo">Offer the bribe</button><button class="jm-apply ev-btn" id="brNo">Actually, never mind</button>\n          <div class="ev-surprise"><img src="emoji/1f3b2.png"><span>Surprise me!</span></div></div>`;
+      ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("FERTILITY_AND_JUSTICE")}</div>
+          <h4><img src="prison/bribe.png" alt=""><span>${FL_I18N.L("CRIME_AND_BRIBE")}</span></h4>
+          <div class="lead">${FL_I18N.L("CRIME_AND_HOW_MUCH_WILL_YOU_OFFER")}</div>
+          <div class="gm-row"><span class="hr-lab" style="margin:0">${FL_I18N.L("CRIME_AND_BRIBE")}</span><b id="brAmt">${usd(amount)}</b></div>
+          <input type="range" class="gm-range" id="brRange" min="${scale}" max="${cost}" step="${scale}" value="${amount}">
+          <button class="jm-apply ev-btn" id="brGo">${FL_I18N.L("CRIME_AND_OFFER_THE_BRIBE")}</button><button class="jm-apply ev-btn" id="brNo">${FL_I18N.L("RELATIONSHIPS_AND_ACTUALLY_NEVER_MIND")}</button>
+          <div class="ev-surprise"><img src="emoji/1f3b2.png"><span>${FL_I18N.L("RELATIONSHIPS_AND_SURPRISE_ME")}</span></div></div>`;
       const slider = document.getElementById("brRange");
       slider.oninput = () => (document.getElementById("brAmt").textContent = usd(+slider.value));
       const closeCard = () => evWrap.classList.remove("open");
@@ -787,23 +809,23 @@ function arrest(crime, custom) {
           (oldEra ? eraCash(charge.dp ? 600 : charge.hi * 40) : charge.dp ? 60000 : charge.hi * 4000) *
           (0.4 + skill / 100);
         if (state.money < sum) {
-          say("I tried to bribe the police with money I didn't have.");
+          say(L("CRIME_AND_I_TRIED_TO_BRIBE_THE"));
           charge.lean -= 0.06;
-          return notice("Broke", "You don't have that kind of money. The officers laughed at you.", () =>
+          return notice(FL_I18N.L("CRIME_AND_BROKE"), L("CRIME_AND_YOU_DON_T_HAVE_THAT"), () =>
             charges(charge),
           );
         } else if (chance(Math.min(0.85, (sum / fee) * (1.1 - skill / 100)))) {
           state.money -= sum;
           renderStats();
           chaChing();
-          say(`I bribed the police ${usd(sum)} to let me go.`);
-          return notice("Money talks", `You bribed the police ${usd(sum)}. They let you go!`);
+          say(L("CRIME_AND_I_BRIBED_THE_POLICE_TO", { USD: usd(sum) }));
+          return notice(L("CRIME_AND_MONEY_TALKS"), L("CRIME_AND_YOU_BRIBED_THE_POLICE_THEY", { USD: usd(sum) }));
         } else {
-          say(`I tried to bribe the police ${usd(sum)}, but they arrested me anyway.`);
+          say(L("CRIME_AND_I_TRIED_TO_BRIBE_THE_2", { USD: usd(sum) }));
           charge.lean -= 0.1;
           notice(
-            "Now they wanna be righteous",
-            `You tried to bribe the police ${usd(sum)}!<br><br>They arrested you anyway!`,
+            L("CRIME_AND_NOW_THEY_WANNA_BE_RIGHTEOUS"),
+            `${FL_I18N.L("CRIME_AND_YOU_TRIED_TO_BRIBE_THE", { USD: usd(sum) })}<br><br>${FL_I18N.L("CRIME_AND_THEY_ARRESTED_YOU_ANYWAY")}`,
             () => charges(charge),
           );
           return;
@@ -833,9 +855,9 @@ function charges(info) {
     const lawA = ulast(state.country);
     const lawB = ulast(state.country);
     info.opts = [
-      [`Squire ${squire}, Country Lawyer`, eraCash(base * (0.6 + Math.random() * 0.4)), 0.3],
-      [`${lawA} & ${lawB}, Trial Lawyers`, eraCash(base * (4 + Math.random() * 3)), 0.58],
-      info.dp ? ["Court-Appointed Counsel", 0, 0.14] : ["Defend yourself", 0, 0.07],
+      [L("CRIME_AND_SQUIRE_COUNTRY_LAWYER", { SQUIRE: squire }), eraCash(base * (0.6 + Math.random() * 0.4)), 0.3],
+      [L("CRIME_AND_TRIAL_LAWYERS", { LAW_A: lawA, LAW_B: lawB }), eraCash(base * (4 + Math.random() * 3)), 0.58],
+      info.dp ? [L("CRIME_AND_COURT_APPOINTED_COUNSEL"), 0, 0.14] : [L("CRIME_AND_DEFEND_YOURSELF"), 0, 0.07],
     ];
   }
   if (!info.opts) {
@@ -846,45 +868,45 @@ function charges(info) {
     info.opts = [
       [firstLawyer, ep(retainer), 0.33],
       [secondLawyer, ep(extra), 0.6],
-      ["Public Defender", 0, 0.12],
+      [L("CRIME_AND_PUBLIC_DEFENDER"), 0, 0.12],
     ];
   }
   // [Lawyers pack] a retained lawyer joins the case for free
   if (!isOldEra() && !info.retainerOpt && window.FL_LAWYERS && FL_LAWYERS.retained && FL_LAWYERS.retained()) {
     const lawyer = FL_LAWYERS.retained();
     info.retainerOpt = true;
-    info.opts.unshift([`${lawyer.name} (on retainer)`, 0, Math.min(0.86, 0.42 + lawyer.skill / 250)]);
+    info.opts.unshift([L("CRIME_AND_ON_RETAINER", { NAME: lawyer.name }), 0, Math.min(0.86, 0.42 + lawyer.skill / 250)]);
   }
   const fugitive = state.fugitive;
   if (!info.said) {
     info.said = true;
-    say(`I was charged with ${info.crime}!`);
+    say(L("CRIME_AND_I_WAS_CHARGED_WITH", { CRIME: info.crime }));
     if (fugitive) {
-      say(`The police identified me as an escaped convict from ${fugitive.from}.`);
+      say(L("CRIME_AND_THE_POLICE_IDENTIFIED_ME_AS", { FROM: fugitive.from }));
     }
   }
   const dpLine = isOldEra()
     ? info.dp
-      ? "could " + (info.dpKind === "mil" ? "face a firing squad" : "hang for it")
-      : `are facing up to ${yrs(info.hi)} of hard labor in ${state.age < 18 ? "a reform school" : "the penitentiary"}`
+      ? "could " + (info.dpKind === "mil" ? L("CRIME_AND_FACE_A_FIRING_SQUAD") : L("CRIME_AND_HANG_FOR_IT"))
+      : L("CRIME_AND_ARE_FACING_UP_TO_OF", { YRS: yrs(info.hi), VALUE: state.age < 18 ? L("CRIME_AND_A_REFORM_SCHOOL") : L("CRIME_AND_THE_PENITENTIARY") })
     : info.dp
-      ? "are facing the death penalty"
-      : `are facing up to ${yrs(info.hi)} in ${state.age < 18 ? "juvenile detention" : "prison"}`;
+      ? L("CRIME_AND_ARE_FACING_THE_DEATH_PENALTY")
+      : L("CRIME_AND_ARE_FACING_UP_TO_IN", { YRS: yrs(info.hi), VALUE: state.age < 18 ? L("CRIME_AND_JUVENILE_DETENTION") : "prison" });
   const fugitiveLine = fugitive
-    ? `<br><br>The police also identified you as an escaped convict. ${fugitive.death ? "You still have a death sentence" : `You still owe ${yrs(fugitive.left)}`} for ${fugitive.crime}, plus extra time for escaping.`
+    ? `<br><br>${FL_I18N.L("CRIME_AND_THE_POLICE_ALSO_IDENTIFIED_YOU", { L: fugitive.death ? L("CRIME_AND_YOU_STILL_HAVE_A_DEATH") : L("CRIME_AND_YOU_STILL_OWE", { YRS: yrs(fugitive.left) }), CRIME: fugitive.crime })}`
     : "";
   jCard({
     iconSrc: "prison/scale.png",
-    title: "Criminal Charges",
-    lead: `You've been charged with ${info.crime} and ${dpLine}!${fugitiveLine}<br><br>${isOldEra() ? "Who will speak for you before the judge and a jury of twelve?" : "Which local law firm will you hire to defend you in court?"}`,
+    title: L("CRIME_AND_CRIMINAL_CHARGES"),
+    lead: `${FL_I18N.L("CRIME_AND_YOU_VE_BEEN_CHARGED_WITH", { CRIME: info.crime, DP_LINE: dpLine, FUGITIVE_LINE: fugitiveLine })}<br><br>${isOldEra() ? L("CRIME_AND_WHO_WILL_SPEAK_FOR_YOU") : L("CRIME_AND_WHICH_LOCAL_LAW_FIRM_WILL")}`,
     rows: info.opts.map(([text, cost]) => [text, usd(cost)]),
     choices: info.opts.map(([label, price, quality]) => [
       label,
       () => {
         if (state.money < price) {
           return notice(
-            "Flat broke",
-            `You don't have enough money to hire ${label}.<br><br>${state.money ? "You can't afford them." : "You are broke."}`,
+            L("HOUSING_CARS_FLAT_BROKE"),
+            `${FL_I18N.L("CRIME_AND_YOU_DON_T_HAVE_ENOUGH_2", { LABEL: label })}<br><br>${state.money ? L("CRIME_AND_YOU_CAN_T_AFFORD_THEM") : L("CRIME_AND_YOU_ARE_BROKE")}`,
             () => charges(info),
             false,
             brokeRows(price),
@@ -899,12 +921,12 @@ function charges(info) {
         info.pd = !price;
         say(
           price
-            ? `I hired ${label} to represent me in court.`
+            ? L("CRIME_AND_I_HIRED_TO_REPRESENT_ME", { LABEL: label })
             : label === "Defend yourself"
-              ? "I decided to defend myself in court."
+              ? L("CRIME_AND_I_DECIDED_TO_DEFEND_MYSELF")
               : isOldEra()
-                ? "The court appointed a lawyer to defend me."
-                : "I hired a public defender to represent me in court.",
+                ? L("CRIME_AND_THE_COURT_APPOINTED_A_LAWYER")
+                : L("CRIME_AND_I_HIRED_A_PUBLIC_DEFENDER"),
         );
         plea(info);
       },
@@ -914,27 +936,27 @@ function charges(info) {
 function plea(info) {
   jCard({
     iconSrc: "prison/scale.png",
-    title: "Plea",
+    title: FL_I18N.L("CRIME_AND_PLEA"),
     surprise: true,
-    lead: `The judge has asked you to make a plea surrounding your charge for ${info.crime}. If you plead guilty, you may receive a shorter sentence than if you are convicted in a trial.<br><br>How will you plea?`,
+    lead: `${FL_I18N.L("CRIME_AND_THE_JUDGE_HAS_ASKED_YOU", { CRIME: info.crime })}<br><br>${FL_I18N.L("CRIME_AND_HOW_WILL_YOU_PLEA")}`,
     rows: [
-      ["Possible Sentence", info.dp ? "Death" : yrs(info.hi)],
+      [L("CRIME_AND_POSSIBLE_SENTENCE"), info.dp ? FL_I18N.L("CRIME_AND_DEATH") : yrs(info.hi)],
       ...(state.fugitive
-        ? [["Escaped Sentence", state.fugitive.death ? "Death" : yrs(state.fugitive.left)]]
+        ? [[L("CRIME_AND_ESCAPED_SENTENCE"), state.fugitive.death ? FL_I18N.L("CRIME_AND_DEATH") : yrs(state.fugitive.left)]]
         : []),
     ],
     choices: [
-      ["Guilty", () => verdict(info, "guilty")],
-      ["Not guilty", () => verdict(info, "not")],
-      ["No contest", () => verdict(info, "nc")],
+      [FL_I18N.L("CRIME_AND_GUILTY"), () => verdict(info, "guilty")],
+      [L("TIMBER_METALS_NOT_GUILTY"), () => verdict(info, "not")],
+      [L("CRIME_AND_NO_CONTEST"), () => verdict(info, "nc")],
     ],
   });
 }
 function verdict(info, answer) {
   say(
-    answer === "guilty" ? "I plead guilty." : answer === "nc" ? "I plead no contest." : "I plead not guilty.",
+    answer === "guilty" ? L("CRIME_AND_I_PLEAD_GUILTY") : answer === "nc" ? L("CRIME_AND_I_PLEAD_NO_CONTEST") : L("CRIME_AND_I_PLEAD_NOT_GUILTY"),
   );
-  crimeSnd("Stamp");
+  crimeSnd(FL_I18N.L("BUSINESSES_AND_STAMP"));
   const fugitive = state.fugitive;
   const extraYears = fugitive ? rint(2, 5) : 0;
   let escCrime = null;
@@ -953,23 +975,23 @@ function verdict(info, answer) {
   ) {
     const dismissed = answer !== "not";
     say(
-      dismissed ? `The judge dismissed my ${info.crime} case!` : `I was found not guilty of ${info.crime}!`,
+      dismissed ? L("CRIME_AND_THE_JUDGE_DISMISSED_MY_CASE", { CRIME: info.crime }) : L("CRIME_AND_I_WAS_FOUND_NOT_GUILTY", { CRIME: info.crime }),
     );
     if (!fugitive) {
       return setTimeout(
         () =>
           jCard({
             iconSrc: "prison/gavel.png",
-            title: dismissed ? "Case Dismissed" : "Not Guilty",
+            title: dismissed ? L("CRIME_AND_CASE_DISMISSED") : L("CRIME_AND_NOT_GUILTY"),
             lead: dismissed
-              ? `The judge threw out your ${info.crime} case and dropped all charges!<br><br>You are free to go.`
-              : `The jury found you not guilty of ${info.crime}!<br><br>You are free to go.`,
+              ? `${FL_I18N.L("CRIME_AND_THE_JUDGE_THREW_OUT_YOUR_2", { CRIME: info.crime })}<br><br>${FL_I18N.L("CRIME_AND_YOU_ARE_FREE_TO_GO")}`
+              : `${FL_I18N.L("CRIME_AND_THE_JURY_FOUND_YOU_NOT_2", { CRIME: info.crime })}<br><br>${FL_I18N.L("CRIME_AND_YOU_ARE_FREE_TO_GO")}`,
             ok: () => {},
           }),
         350,
       );
     }
-    escCrime = dismissed ? "Case Dismissed" : "Not Guilty";
+    escCrime = dismissed ? L("CRIME_AND_CASE_DISMISSED") : L("CRIME_AND_NOT_GUILTY");
   }
   let years = 0;
   let life = false;
@@ -1015,31 +1037,31 @@ function verdict(info, answer) {
       life = true;
     }
   }
-  const prisonLevel = life || years >= 15 ? "Maximum" : years >= 5 || fugitive ? "Medium" : "Minimum";
+  const prisonLevel = life || years >= 15 ? FL_I18N.L("CRIME_AND_MAXIMUM") : years >= 5 || fugitive ? FL_I18N.L("FERTILITY_AND_MEDIUM") : FL_I18N.L("CRIME_AND_MINIMUM");
   const yearNow = state.birthYear + state.age;
   const oldEra = isOldEra();
   const sentenceLabel = oldEra
     ? minor
       ? yearNow >= 1825
-        ? `${state.city || "the County"} House of Refuge`
-        : "the County Workhouse"
+        ? L("CRIME_AND_HOUSE_OF_REFUGE", { CITY: state.city || L("CRIME_AND_THE_COUNTY") })
+        : L("CRIME_AND_THE_COUNTY_WORKHOUSE")
       : years <= 1 && !life
-        ? `the ${ulast(state.country)} County ${state.country === "us" ? "Jail" : "Gaol"}`
+        ? L("CRIME_AND_THE_COUNTY_2", { ULAST: ulast(state.country), VALUE: state.country === "us" ? FL_I18N.L("CRIME_AND_JAIL") : FL_I18N.L("CRIME_AND_GAOL") })
         : pickR(
             PRISONS_1800()
               .filter(([, startYear]) => yearNow >= startYear)
               .map(([value]) => value),
           )
     : minor
-      ? `${state.city || any(PRISON_WORDS)} Juvenile Detention Facility`
-      : `${any(PRISON_WORDS)} ${prisonLevel === "Maximum" ? "Max" : prisonLevel} Security Prison`;
+      ? L("CRIME_AND_JUVENILE_DETENTION_FACILITY", { CITY: state.city || any(PRISON_WORDS) })
+      : L("CRIME_AND_SECURITY_PRISON", { ANY: any(PRISON_WORDS), VALUE: prisonLevel === "Maximum" ? FL_I18N.L("CRIME_AND_MAX") : prisonLevel });
   const howLabel = oldEra
     ? info.dpKind === "mil" || (state.country === "us" && chance(0.1))
-      ? "Firing Squad"
-      : "Hanging"
+      ? L("CRIME_AND_FIRING_SQUAD")
+      : FL_I18N.L("CRIME_AND_HANGING")
     : any(EXEC_METHODS);
   const result = {
-    crime: fugitive ? `${escCrime ? fugitive.crime : info.crime} and escaping prison` : info.crime,
+    crime: fugitive ? L("CRIME_AND_AND_ESCAPING_PRISON", { CRIME: escCrime ? fugitive.crime : info.crime }) : info.crime,
     years: years,
     served: 0,
     name: sentenceLabel,
@@ -1067,54 +1089,54 @@ function verdict(info, answer) {
   const story = life
     ? oldEra
       ? result.death.how === "Hanging"
-        ? "hang by the neck until dead"
-        : "death by firing squad"
-      : `death by ${result.death.how.toLowerCase()}`
+        ? L("CRIME_AND_HANG_BY_THE_NECK_UNTIL")
+        : L("CRIME_AND_DEATH_BY_FIRING_SQUAD")
+      : L("CRIME_AND_DEATH_BY", { TO_LOWER_CASE: result.death.how.toLowerCase() })
     : minor
       ? oldEra
-        ? `${numWords[years] || years} year${years > 1 ? "s" : ""} in ${sentenceLabel}`
-        : `${numWords[years] || years} year${years > 1 ? "s" : ""} at a juvenile detention center`
+        ? L("CRIME_AND_YEAR_IN", { NUM_WORDS: numWords[years] || years, VALUE: years > 1 ? "s" : "", SENTENCE_LABEL: sentenceLabel })
+        : L("CRIME_AND_YEAR_AT_A_JUVENILE_DETENTION", { NUM_WORDS: numWords[years] || years, VALUE: years > 1 ? "s" : "" })
       : oldEra
-        ? `${yrs(years)} of hard labor at ${sentenceLabel}`
-        : `${yrs(years)} in prison`;
+        ? L("CRIME_AND_OF_HARD_LABOR_AT", { YRS: yrs(years), SENTENCE_LABEL: sentenceLabel })
+        : L("CRIME_AND_IN_PRISON", { YRS: yrs(years) });
   say(
     escCrime
-      ? `As an escaped convict, I was sent back to prison to serve ${story}.`
-      : `I have been convicted of ${info.crime} and sentenced to ${story}!`,
+      ? L("CRIME_AND_AS_AN_ESCAPED_CONVICT_I", { STORY: story })
+      : L("CRIME_AND_I_HAVE_BEEN_CONVICTED_OF", { CRIME: info.crime, STORY: story }),
   );
   const rowList = life
     ? [
-        ["Execution Date", `${ordN(result.death.age)} Birthday`],
-        ["Sentence", `Death (${result.death.how})`],
+        [L("CRIME_AND_EXECUTION_DATE"), FL_I18N.L("CRIME_AND_BIRTHDAY", { ORD_N: ordN(result.death.age) })],
+        [FL_I18N.L("CRIME_AND_SENTENCE"), FL_I18N.L("CRIME_AND_DEATH_2", { HOW: result.death.how })],
       ]
-    : [["Sentence", minor ? `${years} Year${years > 1 ? "s" : ""}` : yrs(years)]];
+    : [[FL_I18N.L("CRIME_AND_SENTENCE"), minor ? FL_I18N.L("CRIME_AND_YEAR", { YEARS: years, VALUE: years > 1 ? "s" : "" }) : yrs(years)]];
   if (fugitive && !life) {
     if (!escCrime) {
       rowList.push([capFirst(info.crime), yrs(sentenceYears)]);
     }
-    rowList.push(["Escaped Sentence", yrs(fugitive.left)], ["Escape Penalty", yrs(extraYears)]);
+    rowList.push([L("CRIME_AND_ESCAPED_SENTENCE"), yrs(fugitive.left)], [L("CRIME_AND_ESCAPE_PENALTY"), yrs(extraYears)]);
   }
-  rowList.push(["Prison", sentenceLabel]);
+  rowList.push([FL_I18N.L("CRIME_AND_PRISON"), sentenceLabel]);
   if (!minor) {
-    rowList.push(["Prison Security", prisonLevel]);
+    rowList.push([L("CRIME_AND_PRISON_SECURITY"), prisonLevel]);
   }
   const droppedOut = state.school ? state.school.level.toLowerCase() : null;
   const detail = fugitive
     ? "<br><br>" +
       (fugitive.death
-        ? `Your death sentence for ${fugitive.crime} still stands.`
-        : `That includes the ${yrs(fugitive.left)} you still owed for ${fugitive.crime} and ${yrs(extraYears)} for escaping prison.`)
+        ? L("CRIME_AND_YOUR_DEATH_SENTENCE_FOR_STILL", { CRIME: fugitive.crime })
+        : L("CRIME_AND_THAT_INCLUDES_THE_YOU_STILL", { YRS: yrs(fugitive.left), CRIME: fugitive.crime, YRS_2: yrs(extraYears) }))
     : "";
   const outcomeLine = escCrime
-    ? `${escCrime === "Case Dismissed" ? `The judge threw out your ${info.crime} case` : `The jury found you not guilty of ${info.crime}`}, but you're still an escaped convict from ${fugitive.from}.<br><br>You've been sent back to serve ${story}.${detail}`
-    : `You have been convicted of ${info.crime} and sentenced to ${story}!${detail}`;
+    ? `${FL_I18N.L("CRIME_AND_BUT_YOU_RE_STILL_AN", { L: escCrime === "Case Dismissed" ? L("CRIME_AND_THE_JUDGE_THREW_OUT_YOUR", { CRIME: info.crime }) : L("CRIME_AND_THE_JURY_FOUND_YOU_NOT", { CRIME: info.crime }), FROM: fugitive.from })}<br><br>${FL_I18N.L("CRIME_AND_YOU_VE_BEEN_SENT_BACK", { STORY: story, DETAIL: detail })}`
+    : L("CRIME_AND_YOU_HAVE_BEEN_CONVICTED_OF", { CRIME: info.crime, STORY: story, DETAIL: detail });
   setTimeout(
     () =>
       jCard({
         brick: true,
         iconSrc: escCrime ? "prison/gavel.png" : "prison/sentence.png",
-        title: escCrime ? "Back to Prison" : "Guilty",
-        lead: `${outcomeLine}${droppedOut ? `<br><br>You have been forced to drop out of ${droppedOut}.` : ""}`,
+        title: escCrime ? L("CRIME_AND_BACK_TO_PRISON") : FL_I18N.L("CRIME_AND_GUILTY"),
+        lead: `${outcomeLine}${droppedOut ? `<br><br>${FL_I18N.L("CRIME_AND_YOU_HAVE_BEEN_FORCED_TO", { DROPPED_OUT: droppedOut })}` : ""}`,
         rows: rowList,
         ok: () => {
           goToPrison(result);
@@ -1151,43 +1173,43 @@ function executionScene(record) {
     play("crowdJeer");
     return jCard({
       brick: true,
-      tag: "The Gallows",
+      tag: L("CRIME_AND_THE_GALLOWS"),
       iconSrc: "prison/sentence.png",
-      title: "Hanging Day",
-      lead: `A crowd has packed the yard at ${where} to watch you hang. Pie sellers shout over the noise, children sit on their fathers' shoulders, and the hangman checks the knot on the noose.<br><br>You climb the thirteen steps to the trapdoor.`,
+      title: L("CRIME_AND_HANGING_DAY"),
+      lead: `${FL_I18N.L("CRIME_AND_A_CROWD_HAS_PACKED_THE", { WHERE: where })}<br><br>${FL_I18N.L("CRIME_AND_YOU_CLIMB_THE_THIRTEEN_STEPS")}`,
       choices: [
         [
-          "Say your last words",
-          () => speak(`I said my last words on the gallows at ${where} as the crowd jeered.`, "hanging"),
+          L("CRIME_AND_SAY_YOUR_LAST_WORDS"),
+          () => speak(L("CRIME_AND_I_SAID_MY_LAST_WORDS", { WHERE: where }), "hanging"),
         ],
         [
-          "Pray for forgiveness",
-          () => speak(`I prayed for forgiveness on the gallows at ${where}.`, "hanging"),
+          L("CRIME_AND_PRAY_FOR_FORGIVENESS"),
+          () => speak(L("CRIME_AND_I_PRAYED_FOR_FORGIVENESS_ON", { WHERE: where }), "hanging"),
         ],
-        ["Curse the crowd", () => speak(`I cursed the crowd from the gallows at ${where}.`, "hanging")],
-        ["Stand in silence", () => speak(`I stood in silence on the gallows at ${where}.`, "hanging")],
+        [L("CRIME_AND_CURSE_THE_CROWD"), () => speak(L("CRIME_AND_I_CURSED_THE_CROWD_FROM", { WHERE: where }), "hanging")],
+        [L("CRIME_AND_STAND_IN_SILENCE"), () => speak(L("CRIME_AND_I_STOOD_IN_SILENCE_ON", { WHERE: where }), "hanging")],
       ],
     });
   }
   play("gunCock");
   jCard({
     brick: true,
-    tag: "Firing Squad",
+    tag: L("CRIME_AND_FIRING_SQUAD"),
     iconSrc: "prison/sentence.png",
-    title: "Execution at Dawn",
-    lead: `At dawn you are marched into the yard at ${where} and tied to a wooden post. Six riflemen stand in a line. One of them has a blank, so none of them will ever know who fired the fatal shot.<br><br>"Ready! Aim!"`,
+    title: L("CRIME_AND_EXECUTION_AT_DAWN"),
+    lead: `${FL_I18N.L("CRIME_AND_AT_DAWN_YOU_ARE_MARCHED", { WHERE: where })}<br><br>${FL_I18N.L("CRIME_AND_READY_AIM")}`,
     choices: [
       [
-        "Refuse the blindfold",
-        () => speak(`I refused the blindfold and faced the firing squad at ${where}.`, "a firing squad"),
+        L("CRIME_AND_REFUSE_THE_BLINDFOLD"),
+        () => speak(L("CRIME_AND_I_REFUSED_THE_BLINDFOLD_AND", { WHERE: where }), L("CRIME_AND_A_FIRING_SQUAD")),
       ],
       [
-        "Accept the blindfold",
-        () => speak(`I was blindfolded and shot by a firing squad at ${where}.`, "a firing squad"),
+        L("CRIME_AND_ACCEPT_THE_BLINDFOLD"),
+        () => speak(L("CRIME_AND_I_WAS_BLINDFOLDED_AND_SHOT", { WHERE: where }), L("CRIME_AND_A_FIRING_SQUAD")),
       ],
       [
-        "Shout your last words",
-        () => speak(`I shouted my last words at the firing squad at ${where}.`, "a firing squad"),
+        L("CRIME_AND_SHOUT_YOUR_LAST_WORDS"),
+        () => speak(L("CRIME_AND_I_SHOUTED_MY_LAST_WORDS", { WHERE: where }), L("CRIME_AND_A_FIRING_SQUAD")),
       ],
     ],
   });
@@ -1238,17 +1260,17 @@ function infamyFromConviction(text) {
   renderStats();
   say(
     fameOff
-      ? "My murder conviction made headlines and I became infamous."
-      : "My latest murder conviction made me even more infamous.",
+      ? L("CRIME_AND_MY_MURDER_CONVICTION_MADE_HEADLINES")
+      : L("CRIME_AND_MY_LATEST_MURDER_CONVICTION_MADE"),
   );
   setTimeout(
     () =>
       whenClear(() =>
         notice(
-          "Infamous",
+          FL_I18N.L("CRIME_AND_INFAMOUS"),
           fameOff
-            ? "Your murder conviction made headlines across the country.<br><br>Everyone knows your name now."
-            : "Your latest conviction put your name back in every headline.",
+            ? `${FL_I18N.L("CRIME_AND_YOUR_MURDER_CONVICTION_MADE_HEADLINES")}<br><br>${FL_I18N.L("CRIME_AND_EVERYONE_KNOWS_YOUR_NAME_NOW")}`
+            : L("CRIME_AND_YOUR_LATEST_CONVICTION_PUT_YOUR"),
           null,
           true,
         ),
@@ -1272,11 +1294,11 @@ function goToPrison(record) {
     age: state.age,
   };
   if (state.job) {
-    say(`I lost my job as ${/^[aeiou]/i.test(state.job.t) ? "an" : "a"} ${state.job.t}.`);
+    say(L("CRIME_AND_I_LOST_MY_JOB_AS", { VALUE: /^[aeiou]/i.test(state.job.t) ? "an" : "a", T: state.job.t }));
     state.job = null;
   }
   if (state.partJob) {
-    say(`I lost my part-time job as ${/^[aeiou]/i.test(state.partJob.t) ? "an" : "a"} ${state.partJob.t}.`);
+    say(L("CRIME_AND_I_LOST_MY_PART_TIME", { VALUE: /^[aeiou]/i.test(state.partJob.t) ? "an" : "a", T: state.partJob.t }));
     state.partJob = null;
   }
   if (state.school) {
@@ -1287,7 +1309,7 @@ function goToPrison(record) {
     state.school = null;
   }
   say(
-    `They sent me to ${record.name}, a ${record.sec.toLowerCase()} security ${record.juv ? "facility" : "prison"}.`,
+    L("CRIME_AND_THEY_SENT_ME_TO_A", { NAME: record.name, TO_LOWER_CASE: record.sec.toLowerCase(), VALUE: record.juv ? "facility" : "prison" }),
   );
   if (phoneEl.classList.contains("flui")) {
     setTimeout(() => new Audio("freelife/sounds/jail-bars.wav").play().catch(() => {}), 150);
@@ -1300,7 +1322,7 @@ function jailUI() {
   renderAvatar();
   renderStats();
 }
-function release(text, title = "Released") {
+function release(text, title = FL_I18N.L("CRIME_AND_RELEASED")) {
   const prison = state.prison;
   if (prison) {
     state.prisonYears = (state.prisonYears || 0) + (prison.served || 0);
@@ -1323,8 +1345,8 @@ function release(text, title = "Released") {
       if (prison && prison.prevSchool) {
         school.grades = clamp(prison.prevSchool.grades - rint(3, 10));
       }
-      say(`I went back to school at ${school.name}.`);
-      out = `<br><br>You're back in school at ${school.name}.`;
+      say(L("CRIME_AND_I_WENT_BACK_TO_SCHOOL", { NAME: school.name }));
+      out = `<br><br>${FL_I18N.L("CRIME_AND_YOU_RE_BACK_IN_SCHOOL", { NAME: school.name })}`;
     }
   }
   jailUI();
@@ -1351,138 +1373,138 @@ document.getElementById("ageBtn").addEventListener("click", () =>
   }, 60),
 );
 const PRISON_JOBS = [
-  ["Boiler Room Maintenance", "j-wrench", 4],
-  ["Commissary Stocker", "j-can", 3],
-  ["Highway Sign Maker", "j-sign", 3],
-  ["License Plate Maker", "j-car", 3],
-  ["Line Server", "j-plate", 3],
-  ["Military Shoe Maker", "j-boot", 3],
-  ["Military Uniform Maker", "j-guard", 3],
-  ["Plumber", "j-toilet", 4],
-  ["Sanitation Worker", "j-trash", 3],
-  ["Tutor", "j-tutor", 4],
+  [L("CRIME_AND_BOILER_ROOM_MAINTENANCE"), "j-wrench", 4],
+  [L("CRIME_AND_COMMISSARY_STOCKER"), "j-can", 3],
+  [L("CRIME_AND_HIGHWAY_SIGN_MAKER"), "j-sign", 3],
+  [L("CRIME_AND_LICENSE_PLATE_MAKER"), "j-car", 3],
+  [L("CRIME_AND_LINE_SERVER"), "j-plate", 3],
+  [L("CRIME_AND_MILITARY_SHOE_MAKER"), "j-boot", 3],
+  [L("CRIME_AND_MILITARY_UNIFORM_MAKER"), "j-guard", 3],
+  [FL_I18N.L("JOBS_PLUMBER"), "j-toilet", 4],
+  [L("CRIME_AND_SANITATION_WORKER"), "j-trash", 3],
+  [FL_I18N.L("JOBS_TUTOR"), "j-tutor", 4],
 ];
 const GANGS = [
   [
-    "Bitizen Mafia",
+    L("CRIME_AND_BITIZEN_MAFIA"),
     "gang-1mf",
-    "An elite gang",
+    L("CRIME_AND_AN_ELITE_GANG"),
     92,
-    "You must be extremely well-respected to join this gang.",
+    L("CRIME_AND_YOU_MUST_BE_EXTREMELY_WELL"),
   ],
   [
-    "Killbillies",
+    FL_I18N.L("CRIME_AND_KILLBILLIES"),
     "gang-3m",
-    "A violent gang",
+    L("CRIME_AND_A_VIOLENT_GANG"),
     85,
-    "You must have a proven track record of violence to join this gang.",
+    L("CRIME_AND_YOU_MUST_HAVE_A_PROVEN"),
     () => state.prison.fights >= 2,
   ],
   [
-    "Hecks Angels",
+    L("CRIME_AND_HECKS_ANGELS"),
     "gang-9m",
-    "A feared gang",
+    L("CRIME_AND_A_FEARED_GANG"),
     78,
-    "You must be well-respected and feared to join this gang.",
+    L("CRIME_AND_YOU_MUST_BE_WELL_RESPECTED"),
   ],
   [
-    "Cash Money Wreckers",
+    L("CRIME_AND_CASH_MONEY_WRECKERS"),
     "gang-7mf",
-    "A wealthy gang",
+    L("CRIME_AND_A_WEALTHY_GANG"),
     68,
-    "You must be rich to join this gang.",
+    L("CRIME_AND_YOU_MUST_BE_RICH_TO"),
     () => state.money >= 100000,
   ],
-  ["Blue Ball Bulls", "gang-8m", "A vicious gang", 60, "You must be vicious to join this gang."],
+  [L("CRIME_AND_BLUE_BALL_BULLS"), "gang-8m", L("CRIME_AND_A_VICIOUS_GANG"), 60, L("CRIME_AND_YOU_MUST_BE_VICIOUS_TO")],
   [
-    "Illegal Jailiens",
+    L("CRIME_AND_ILLEGAL_JAILIENS"),
     "gang-6m",
-    "A foreigner gang",
+    L("CRIME_AND_A_FOREIGNER_GANG"),
     50,
-    "You must be from another country to join this gang.",
+    L("CRIME_AND_YOU_MUST_BE_FROM_ANOTHER"),
   ],
   [
-    "Brain Brothas",
+    L("CRIME_AND_BRAIN_BROTHAS"),
     "gang-5m",
-    "An intelligent gang",
+    L("CRIME_AND_AN_INTELLIGENT_GANG"),
     42,
-    "You must be smart to join this gang.",
+    L("CRIME_AND_YOU_MUST_BE_SMART_TO"),
     () => state.stats.Smarts >= 70,
   ],
   [
-    "Beefcake Bandits",
+    L("CRIME_AND_BEEFCAKE_BANDITS"),
     "gang-4m",
-    "A good-looking gang",
+    L("CRIME_AND_A_GOOD_LOOKING_GANG"),
     34,
-    "You must be good-looking to join this gang.",
+    L("CRIME_AND_YOU_MUST_BE_GOOD_LOOKING"),
     () => state.stats.Looks >= 70,
   ],
   [
-    "Wrinkly Sneaks",
+    L("CRIME_AND_WRINKLY_SNEAKS"),
     "gang-2m",
-    "A senior gang",
+    L("CRIME_AND_A_SENIOR_GANG"),
     20,
-    "You must be a senior citizen to join this gang.",
+    L("CRIME_AND_YOU_MUST_BE_A_SENIOR"),
     () => state.age >= 60,
   ],
-  ["Tattletale Squad", "gang-10m", "An unfeared gang", 5, "Anyone can join this gang. Nobody wants to."],
+  [L("CRIME_AND_TATTLETALE_SQUAD"), "gang-10m", L("CRIME_AND_AN_UNFEARED_GANG"), 5, L("CRIME_AND_ANYONE_CAN_JOIN_THIS_GANG")],
 ];
 const INMATE_ADJ = [
-  "Jizzy",
-  "Fresh",
-  "Simple",
-  "Eager",
-  "Lil",
-  "Big",
-  "Crazy",
-  "Slim",
-  "Smooth",
-  "Dirty",
-  "Sleepy",
-  "Mad",
-  "Shady",
-  "Lucky",
-  "Quiet",
-  "Tiny",
+  FL_I18N.L("CRIME_AND_JIZZY"),
+  FL_I18N.L("ERA_ACTIVITIES_FRESH"),
+  FL_I18N.L("CRIME_AND_SIMPLE"),
+  FL_I18N.L("CRIME_AND_EAGER"),
+  FL_I18N.L("CRIME_AND_LIL"),
+  FL_I18N.L("CRIME_AND_BIG"),
+  FL_I18N.L("CRIME_AND_CRAZY"),
+  FL_I18N.L("CRIME_AND_SLIM"),
+  FL_I18N.L("CRIME_AND_SMOOTH"),
+  FL_I18N.L("CRIME_AND_DIRTY"),
+  FL_I18N.L("CRIME_AND_SLEEPY"),
+  FL_I18N.L("CRIME_AND_MAD"),
+  FL_I18N.L("CRIME_AND_SHADY"),
+  FL_I18N.L("KID_EVENTS_LUCKY"),
+  FL_I18N.L("CRIME_AND_QUIET"),
+  FL_I18N.L("AVATAR_AND_TINY"),
 ];
 const INMATE_NICK = [
-  "Loads",
-  "Snoop",
-  "Crash",
-  "Pierre",
-  "Cameron",
-  "Bones",
-  "Tank",
-  "Chopper",
-  "Rocco",
-  "Ghost",
-  "Spider",
-  "Biscuit",
-  "Moose",
-  "Knuckles",
-  "Dice",
-  "Razor",
+  FL_I18N.L("CRIME_AND_LOADS"),
+  FL_I18N.L("CRIME_AND_SNOOP"),
+  FL_I18N.L("CRIME_AND_CRASH"),
+  FL_I18N.L("CRIME_AND_PIERRE"),
+  FL_I18N.L("CRIME_AND_CAMERON"),
+  FL_I18N.L("CRIME_AND_BONES"),
+  FL_I18N.L("CRIME_AND_TANK"),
+  FL_I18N.L("CRIME_AND_CHOPPER"),
+  FL_I18N.L("HOUSING_CARS_ROCCO"),
+  FL_I18N.L("CARS_GHOST"),
+  FL_I18N.L("CRIME_AND_SPIDER"),
+  FL_I18N.L("CRIME_AND_BISCUIT"),
+  FL_I18N.L("CRIME_AND_MOOSE"),
+  FL_I18N.L("CRIME_AND_KNUCKLES"),
+  FL_I18N.L("CRIME_AND_DICE"),
+  FL_I18N.L("CRIME_AND_RAZOR"),
 ];
-const SEXUALITIES = ["Straight", "Straight", "Straight", "Gay", "Bisexual"];
+const SEXUALITIES = [FL_I18N.L("WAR_AND_STRAIGHT"), FL_I18N.L("WAR_AND_STRAIGHT"), FL_I18N.L("WAR_AND_STRAIGHT"), FL_I18N.L("WAR_AND_GAY"), FL_I18N.L("WAR_AND_BISEXUAL")];
 const JUV_CRIMES = [
-  "Keying a Car",
-  "Shoplifting",
-  "Vandalism",
-  "Graffiti",
-  "Assault",
-  "Underage Drinking",
-  "Joyriding",
-  "Arson",
-  "Burglary",
-  "Pickpocketing",
-  "Breaking and Entering",
-  "Petty Theft",
-  "Car Theft",
-  "Bullying",
-  "Trespassing",
-  "Possession",
-  "Setting Off Fireworks",
-  "Egging a Police Car",
+  L("CRIME_AND_KEYING_A_CAR"),
+  FL_I18N.L("CRIME_AND_SHOPLIFTING"),
+  FL_I18N.L("CRIME_AND_VANDALISM"),
+  FL_I18N.L("CRIME_AND_GRAFFITI"),
+  FL_I18N.L("CRIME_AND_ASSAULT"),
+  L("CRIME_AND_UNDERAGE_DRINKING"),
+  FL_I18N.L("CRIME_AND_JOYRIDING"),
+  FL_I18N.L("CRIME_AND_ARSON"),
+  FL_I18N.L("CRIME_AND_BURGLARY"),
+  FL_I18N.L("CRIME_AND_PICKPOCKETING"),
+  L("CRIME_AND_BREAKING_AND_ENTERING"),
+  L("CRIME_AND_PETTY_THEFT"),
+  L("CRIME_AND_CAR_THEFT"),
+  FL_I18N.L("CRIME_AND_BULLYING"),
+  FL_I18N.L("CRIME_AND_TRESPASSING"),
+  FL_I18N.L("CRIME_AND_POSSESSION"),
+  L("CRIME_AND_SETTING_OFF_FIREWORKS"),
+  L("CRIME_AND_EGGING_A_POLICE_CAR"),
 ];
 const inmateAge = (inmate) =>
   inmate.juv
@@ -1522,17 +1544,17 @@ function newInmate() {
     gang: chance(0.6) ? any(GANGS.filter((pair) => age >= 60 || pair[0] !== "Wrinkly Sneaks"))[0] : null,
     crime: capFirst(
       any([
-        "voluntary manslaughter",
-        "armed robbery",
+        L("CRIME_AND_VOLUNTARY_MANSLAUGHTER"),
+        L("CRIME_AND_ARMED_ROBBERY"),
         "murder",
         "arson",
-        "drug trafficking",
-        "grand theft auto",
+        L("CRIME_AND_DRUG_TRAFFICKING"),
+        L("CRIME_AND_GRAND_THEFT_AUTO_2"),
         "burglary",
         "assault",
         "fraud",
         "kidnapping",
-        "tax evasion",
+        L("CRIME_AND_TAX_EVASION"),
         "extortion",
       ]),
     ),
@@ -1554,41 +1576,41 @@ function openPrison() {
     return;
   }
   syncProfile();
-  sTitle.textContent = prison.juv ? "JUVIE" : "PRISON";
+  sTitle.textContent = prison.juv ? FL_I18N.L("CRIME_AND_JUVIE") : FL_I18N.L("CRIME_AND_PRISON_2");
   sSub.style.display = "none";
   sBack.innerHTML = X_ICON;
   sBack.onclick = () => screen.classList.remove("open");
   const lover = (state.lovers || []).find((person) => !person.dead);
   const rowHtml = (key, icon, label, desc, dots = DOTS, locked) =>
-    `<div class="row${locked ? " dis locked" : ""}" data-p="${key}"><img src="prison/${icon}.png"><div class="t"><b>${label}</b>${desc}</div>${locked ? "" : dots}</div>`;
+    `<div class="row${locked ? FL_I18N.L("MY_JOB_DIS_LOCKED") : ""}" data-p="${key}"><img src="prison/${icon}.png"><div class="t"><b>${label}</b>${desc}</div>${locked ? "" : dots}</div>`;
   const note = (text) => `<span>${text}</span>`;
   sList.innerHTML =
-    rowHtml("sentence", "sentence", "Sentence", sBar("Behavior", prison.behavior)) +
+    rowHtml("sentence", "sentence", FL_I18N.L("CRIME_AND_SENTENCE"), sBar(FL_I18N.L("CRIME_AND_BEHAVIOR"), prison.behavior)) +
     (state.jailCardUsed
       ? ""
-      : rowHtml("card", "card", "Get Out Of Jail Free Card", note("Get out of jail whenever you want!"))) +
-    '<div class="sec">Activities</div>' +
-    rowHtml("appeal", "appeal", "Appeal", note("Appeal your sentence")) +
-    rowHtml("bribe", "bribe", "Bribe", note("Bribe the guards")) +
+      : rowHtml("card", "card", L("CRIME_AND_GET_OUT_OF_JAIL_FREE"), note(L("CRIME_AND_GET_OUT_OF_JAIL_WHENEVER")))) +
+    `<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
+    rowHtml("appeal", "appeal", FL_I18N.L("SOCIAL_ACCOUNTS_APPEAL"), note(L("CRIME_AND_APPEAL_YOUR_SENTENCE"))) +
+    rowHtml("bribe", "bribe", FL_I18N.L("CRIME_AND_BRIBE"), note(L("CRIME_AND_BRIBE_THE_GUARDS"))) +
     (prison.juv
       ? ""
-      : rowHtml("conjugal", "conjugal", "Conjugal Visit", note("Arrange a conjugal visit"), DOTS, !lover)) +
-    rowHtml("cry", "cry", "Cry", note("Let it all out")) +
-    rowHtml("escape", "escape", "Escape", note("Attempt to escape")) +
+      : rowHtml("conjugal", "conjugal", L("CRIME_AND_CONJUGAL_VISIT"), note(L("CRIME_AND_ARRANGE_A_CONJUGAL_VISIT")), DOTS, !lover)) +
+    rowHtml("cry", "cry", FL_I18N.L("KID_EVENTS_CRY"), note(L("CRIME_AND_LET_IT_ALL_OUT"))) +
+    rowHtml("escape", "escape", FL_I18N.L("CRIME_AND_ESCAPE"), note(L("CRIME_AND_ATTEMPT_TO_ESCAPE"))) +
     rowHtml(
       "gangs",
       "gangs",
-      "Gangs",
-      note(prison.gang ? `Member of the ${prison.gang}` : "Join a gang"),
+      FL_I18N.L("CRIME_AND_GANGS"),
+      note(prison.gang ? L("CRIME_AND_MEMBER_OF_THE", { GANG: prison.gang }) : L("CRIME_AND_JOIN_A_GANG")),
       CHEV,
     ) +
-    rowHtml("infirmary", "infirmary", "Infirmary", note("Seek medical attention")) +
-    rowHtml("letter", "letter", "Letter", note("Send someone a letter"), CHEV) +
-    rowHtml("mind", "mind", "Mind & Body", note("Pass some time productively"), CHEV) +
-    rowHtml("jobs", "jobs", "Prison Jobs", note(prison.job ? prison.job[0] : "Get a prison job"), CHEV) +
-    rowHtml("yard", "yard", "Prison Yard", sBar("Respect", prison.respect), CHEV) +
-    rowHtml("riot", "riot", "Riot", note("Start a riot")) +
-    rowHtml("tm", "tm", "Time Machine", note("Travel back in time")) +
+    rowHtml("infirmary", "infirmary", FL_I18N.L("AVATAR_AND_INFIRMARY"), note(L("CRIME_AND_SEEK_MEDICAL_ATTENTION"))) +
+    rowHtml("letter", "letter", FL_I18N.L("CRIME_AND_LETTER"), note(L("CRIME_AND_SEND_SOMEONE_A_LETTER")), CHEV) +
+    rowHtml("mind", "mind", L("TIMBER_METALS_MIND_BODY"), note(L("CRIME_AND_PASS_SOME_TIME_PRODUCTIVELY")), CHEV) +
+    rowHtml("jobs", "jobs", L("CRIME_AND_PRISON_JOBS"), note(prison.job ? prison.job[0] : L("CRIME_AND_GET_A_PRISON_JOB")), CHEV) +
+    rowHtml("yard", "yard", L("CRIME_AND_PRISON_YARD"), sBar(FL_I18N.L("SETUP_AND_RESPECT"), prison.respect), CHEV) +
+    rowHtml("riot", "riot", FL_I18N.L("CRIME_AND_RIOT"), note(L("CRIME_AND_START_A_RIOT"))) +
+    rowHtml("tm", "tm", L("TIMBER_METALS_TIME_MACHINE"), note(L("TIMBER_METALS_TRAVEL_BACK_IN_TIME"))) +
     '<div class="act-surrender" id="prSurrender"><img src="prison/surrender.png" alt=""><span>Surrender...</span></div>';
   sList.querySelectorAll("[data-p]").forEach(
     (row) =>
@@ -1600,20 +1622,20 @@ function openPrison() {
   );
   document.getElementById("prSurrender").onclick = () =>
     tagCard({
-      tag: "Surrender",
+      tag: FL_I18N.L("TIMBER_METALS_SURRENDER"),
       iconSrc: "prison/surrender.png",
-      title: "Surrender",
-      lead: "Are you sure you want to give up on this life?",
+      title: FL_I18N.L("TIMBER_METALS_SURRENDER"),
+      lead: L("CRIME_AND_ARE_YOU_SURE_YOU_WANT"),
       surprise: false,
       choices: [
         [
-          "Surrender",
+          FL_I18N.L("TIMBER_METALS_SURRENDER"),
           () => {
             screen.classList.remove("open");
             die("surrender");
           },
         ],
-        ["Never mind", () => {}],
+        [L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => {}],
       ],
     });
   sList.scrollTop = 0;
@@ -1633,37 +1655,37 @@ function prisonAction(tab) {
   const tryOnce = (key) => prison.did[key] !== state.age && ((prison.did[key] = state.age), true);
   if (tab === "sentence") {
     return jCard({
-      tag: "Prison",
+      tag: FL_I18N.L("CRIME_AND_PRISON"),
       brick: true,
       iconSrc: "prison/sentence.png",
-      title: "Sentence",
+      title: FL_I18N.L("CRIME_AND_SENTENCE"),
       close: true,
       rows: [
-        ["Crime", capFirst(prison.crime)],
-        ["Sentence", prison.death ? `Death (${prison.death.how})` : yrs(prison.years)],
-        ["Time Served", yrs(prison.served)],
+        [FL_I18N.L("SETUP_AND_CRIME"), capFirst(prison.crime)],
+        [FL_I18N.L("CRIME_AND_SENTENCE"), prison.death ? FL_I18N.L("CRIME_AND_DEATH_2", { HOW: prison.death.how }) : yrs(prison.years)],
+        [L("CRIME_AND_TIME_SERVED"), yrs(prison.served)],
         prison.death
-          ? ["Execution Date", `${ordN(prison.death.age)} Birthday`]
-          : ["Time Left", yrs(Math.max(1, prison.years - prison.served))],
-        ["Prison", prison.name],
-        ["Prison Security", prison.sec],
+          ? [L("CRIME_AND_EXECUTION_DATE"), FL_I18N.L("CRIME_AND_BIRTHDAY", { ORD_N: ordN(prison.death.age) })]
+          : [L("CRIME_AND_TIME_LEFT"), yrs(Math.max(1, prison.years - prison.served))],
+        [FL_I18N.L("CRIME_AND_PRISON"), prison.name],
+        [L("CRIME_AND_PRISON_SECURITY"), prison.sec],
       ],
-      bars: [["Behavior", prison.behavior]],
+      bars: [[FL_I18N.L("CRIME_AND_BEHAVIOR"), prison.behavior]],
     });
   }
   if (tab === "card") {
     return iosConfirm(
-      "Get Out Of Jail Free",
-      "Use your Get Out Of Jail Free Card to walk out of prison right now?",
+      L("CRIME_AND_GET_OUT_OF_JAIL_FREE_2"),
+      L("CRIME_AND_USE_YOUR_GET_OUT_OF"),
       () => {
         state.jailCardUsed = true;
-        release("I used my Get Out Of Jail Free Card and walked out of prison!", "Freedom!");
+        release(L("CRIME_AND_I_USED_MY_GET_OUT"), FL_I18N.L("CRIME_AND_FREEDOM"));
       },
     );
   }
   if (tab === "appeal") {
     if (prison.did.appeal === state.age) {
-      return prRes("Appeal", "You've already appealed your sentence this year.");
+      return prRes(FL_I18N.L("SOCIAL_ACCOUNTS_APPEAL"), L("CRIME_AND_YOU_VE_ALREADY_APPEALED_YOUR"));
     }
     const base = Math.max(1000, (prison.death ? 30 : prison.years) * 400);
     const firms = [...LAW_FIRMS].sort(() => Math.random() - 0.5).slice(0, 3);
@@ -1673,20 +1695,20 @@ function prisonAction(tab) {
       [firms[2], ep(Math.round(base * (20 + Math.random() * 10))), 0.38],
     ];
     return jCard({
-      tag: "Prison",
+      tag: FL_I18N.L("CRIME_AND_PRISON"),
       brick: true,
       iconSrc: "prison/appeal.png",
-      title: "Appeal",
+      title: FL_I18N.L("SOCIAL_ACCOUNTS_APPEAL"),
       close: true,
-      lead: "Which local law firm will you hire to appeal your sentence?",
+      lead: L("CRIME_AND_WHICH_LOCAL_LAW_FIRM_WILL_2"),
       rows: quotes.map(([text, cost]) => [text, usd(cost)]),
       choices: quotes.map(([label, price, odds]) => [
         label,
         () => {
           if (state.money < price) {
             return notice(
-              "Flat broke",
-              `You don't have enough money to hire ${label}.<br><br>${state.money ? "You can't afford them." : "You are broke."}`,
+              L("HOUSING_CARS_FLAT_BROKE"),
+              `${FL_I18N.L("CRIME_AND_YOU_DON_T_HAVE_ENOUGH_2", { LABEL: label })}<br><br>${state.money ? L("CRIME_AND_YOU_CAN_T_AFFORD_THEM") : L("CRIME_AND_YOU_ARE_BROKE")}`,
               null,
               false,
               brokeRows(price),
@@ -1695,36 +1717,36 @@ function prisonAction(tab) {
           state.money -= price;
           prison.did.appeal = state.age;
           chaChing();
-          crimeSnd("Stamp");
+          crimeSnd(FL_I18N.L("BUSINESSES_AND_STAMP"));
           if (chance(odds + (prison.behavior - 50) / 400)) {
             if (prison.death) {
               prison.death = null;
               prison.years = prison.served + rint(15, 30);
-              prison.sec = "Maximum";
+              prison.sec = FL_I18N.L("CRIME_AND_MAXIMUM");
               return prRes(
-                "Sentence commuted",
-                `${label} got your death sentence commuted to ${yrs(prison.years - prison.served)} in prison!`,
-                "My death sentence was commuted on appeal.",
+                L("CRIME_AND_SENTENCE_COMMUTED"),
+                L("CRIME_AND_GOT_YOUR_DEATH_SENTENCE_COMMUTED", { LABEL: label, YRS: yrs(prison.years - prison.served) }),
+                L("CRIME_AND_MY_DEATH_SENTENCE_WAS_COMMUTED"),
               );
             }
             addSuit({
-              name: `${state.city || COUNTRIES[state.country][1]} Police Department`,
-              who: "Police Department",
-              reason: "wrongful imprisonment",
+              name: L("CRIME_AND_POLICE_DEPARTMENT", { CITY: state.city || COUNTRIES[state.country][1] }),
+              who: L("JOBS_POLICE_DEPARTMENT"),
+              reason: L("CRIME_AND_WRONGFUL_IMPRISONMENT"),
               org: true,
               strength: 0.5,
               scale: localPrice(Math.max(50000, prison.served * 60000)),
             });
             release(
-              `I hired ${label} to appeal my sentence, and my conviction was overturned!`,
-              "Appeal granted",
+              L("CRIME_AND_I_HIRED_TO_APPEAL_MY", { LABEL: label }),
+              L("CRIME_AND_APPEAL_GRANTED"),
             );
             return;
           }
           return prRes(
-            "Appeal denied",
-            `${label} appealed your sentence, but the judge denied it.`,
-            `I hired ${label} to appeal my sentence. It was denied.`,
+            L("SOCIAL_ACCOUNTS_APPEAL_DENIED"),
+            L("CRIME_AND_APPEALED_YOUR_SENTENCE_BUT_THE", { LABEL: label }),
+            L("CRIME_AND_I_HIRED_TO_APPEAL_MY_2", { LABEL: label }),
           );
         },
       ]),
@@ -1733,14 +1755,20 @@ function prisonAction(tab) {
   if (tab === "bribe") {
     if (prison.death) {
       return prRes(
-        "Bribe",
-        "The guards on death row laughed at your bribe.",
-        "I tried to bribe a guard on death row. He laughed at me.",
+        FL_I18N.L("CRIME_AND_BRIBE"),
+        L("CRIME_AND_THE_GUARDS_ON_DEATH_ROW"),
+        L("CRIME_AND_I_TRIED_TO_BRIBE_A"),
       );
     }
     const cap = Math.max(50000, Math.round(state.money / 100) * 100);
     const floor = Math.max(100, Math.min(Math.round(state.money / 2 / 100) * 100, cap) || 5000);
-    ev.innerHTML = `<div class="jcw"><div class="jm-tag brick" style="margin-top:12px">Prison</div>\n        <h4><img src="prison/bribe.png" alt=""><span>Bribe</span></h4>\n        <div class="lead">How much will you offer the guards as a bribe to let you go?</div>\n        <div class="gm-row"><span class="hr-lab" style="margin:0">Bribe</span><b id="brAmt">${usd(floor)}</b></div>\n        <input type="range" class="gm-range" id="brRange" min="100" max="${cap}" step="100" value="${floor}">\n        <button class="jm-apply ev-btn" id="brGo">Offer the bribe</button><button class="jm-apply ev-btn" id="brNo">Actually, never mind</button>\n        <div class="ev-surprise"><img src="emoji/1f3b2.png"><span>Surprise me!</span></div></div>`;
+    ev.innerHTML = `<div class="jcw"><div class="jm-tag brick" style="margin-top:12px">${FL_I18N.L("CRIME_AND_PRISON")}</div>
+        <h4><img src="prison/bribe.png" alt=""><span>${FL_I18N.L("CRIME_AND_BRIBE")}</span></h4>
+        <div class="lead">${FL_I18N.L("CRIME_AND_HOW_MUCH_WILL_YOU_OFFER_2")}</div>
+        <div class="gm-row"><span class="hr-lab" style="margin:0">${FL_I18N.L("CRIME_AND_BRIBE")}</span><b id="brAmt">${usd(floor)}</b></div>
+        <input type="range" class="gm-range" id="brRange" min="100" max="${cap}" step="100" value="${floor}">
+        <button class="jm-apply ev-btn" id="brGo">${FL_I18N.L("CRIME_AND_OFFER_THE_BRIBE")}</button><button class="jm-apply ev-btn" id="brNo">${FL_I18N.L("RELATIONSHIPS_AND_ACTUALLY_NEVER_MIND")}</button>
+        <div class="ev-surprise"><img src="emoji/1f3b2.png"><span>${FL_I18N.L("RELATIONSHIPS_AND_SURPRISE_ME")}</span></div></div>`;
     const slider = document.getElementById("brRange");
     slider.oninput = () => (document.getElementById("brAmt").textContent = usd(+slider.value));
     const closeCard = () => evWrap.classList.remove("open");
@@ -1748,9 +1776,9 @@ function prisonAction(tab) {
       closeCard();
       if (state.money < sum) {
         return prRes(
-          "Broke",
-          "You don't have that kind of money. The guards laughed at you.",
-          "I tried to bribe a prison guard with money I didn't have.",
+          FL_I18N.L("CRIME_AND_BROKE"),
+          L("CRIME_AND_YOU_DON_T_HAVE_THAT_2"),
+          L("CRIME_AND_I_TRIED_TO_BRIBE_A_2"),
         );
       }
       const tier =
@@ -1764,14 +1792,14 @@ function prisonAction(tab) {
         state.money -= sum;
         chaChing();
         crimeSnd("BribeReleaseJailedCartelMember");
-        return release(`I bribed a guard with ${usd(sum)} and walked out of prison!`, "Bribe accepted");
+        return release(L("CRIME_AND_I_BRIBED_A_GUARD_WITH", { USD: usd(sum) }), L("CRIME_AND_BRIBE_ACCEPTED"));
       }
       prison.behavior = clamp(prison.behavior - 15);
       prison.years += chance(0.5) ? 1 : 0;
       prRes(
-        "Now they wanna be righteous",
-        `You tried to bribe the guards ${usd(sum)}!<br><br>They reported you to the warden!`,
-        `I tried to bribe a prison guard with ${usd(sum)}, but I was reported.`,
+        L("CRIME_AND_NOW_THEY_WANNA_BE_RIGHTEOUS"),
+        `${FL_I18N.L("CRIME_AND_YOU_TRIED_TO_BRIBE_THE_2", { USD: usd(sum) })}<br><br>${FL_I18N.L("CRIME_AND_THEY_REPORTED_YOU_TO_THE")}`,
+        L("CRIME_AND_I_TRIED_TO_BRIBE_A_3", { USD: usd(sum) }),
       );
     };
     document.getElementById("brGo").onclick = () => payBail(+slider.value);
@@ -1785,25 +1813,25 @@ function prisonAction(tab) {
     if (tryOnce("conjugal")) {
       stats.Happiness = clamp(stats.Happiness + rint(8, 15));
       return prRes(
-        "Conjugal Visit",
-        `You had a conjugal visit with ${lover.first}. You feel a lot better.`,
-        `I had a conjugal visit with ${lover.first}.`,
+        L("CRIME_AND_CONJUGAL_VISIT"),
+        L("CRIME_AND_YOU_HAD_A_CONJUGAL_VISIT", { FIRST: lover.first }),
+        L("CRIME_AND_I_HAD_A_CONJUGAL_VISIT", { FIRST: lover.first }),
       );
     } else {
-      return prRes("Conjugal Visit", "You've already had a conjugal visit this year.");
+      return prRes(L("CRIME_AND_CONJUGAL_VISIT"), L("CRIME_AND_YOU_VE_ALREADY_HAD_A"));
     }
   }
   if (tab === "cry") {
     stats.Happiness = clamp(stats.Happiness + rint(1, 4));
     prison.respect = clamp(prison.respect - rint(0, 4));
     return prRes(
-      "Cry",
+      FL_I18N.L("KID_EVENTS_CRY"),
       any([
-        "You cried yourself to sleep in your cell.",
-        "You sobbed into your pillow. A few inmates heard you.",
-        "You let it all out. You feel a little better.",
+        L("CRIME_AND_YOU_CRIED_YOURSELF_TO_SLEEP"),
+        L("CRIME_AND_YOU_SOBBED_INTO_YOUR_PILLOW"),
+        L("CRIME_AND_YOU_LET_IT_ALL_OUT"),
       ]),
-      "I cried in my prison cell.",
+      L("CRIME_AND_I_CRIED_IN_MY_PRISON"),
     );
   }
   if (tab === "escape") {
@@ -1811,8 +1839,8 @@ function prisonAction(tab) {
       return escapeGame();
     } else {
       return prRes(
-        "Escape",
-        "You've already tried to escape this year. The guards are watching you closely.",
+        FL_I18N.L("CRIME_AND_ESCAPE"),
+        L("CRIME_AND_YOU_VE_ALREADY_TRIED_TO"),
       );
     }
   }
@@ -1825,11 +1853,11 @@ function prisonAction(tab) {
       stats.Health = clamp(stats.Health + rint(5, 15));
     }
     return prRes(
-      "Infirmary",
+      FL_I18N.L("AVATAR_AND_INFIRMARY"),
       patched
-        ? "The prison doctor patched you up. You feel a little better."
-        : "The prison doctor said there is nothing wrong with you and sent you back to your cell.",
-      "I went to the prison infirmary.",
+        ? L("CRIME_AND_THE_PRISON_DOCTOR_PATCHED_YOU")
+        : L("CRIME_AND_THE_PRISON_DOCTOR_SAID_THERE"),
+      L("CRIME_AND_I_WENT_TO_THE_PRISON"),
     );
   }
   if (tab === "letter") {
@@ -1841,9 +1869,9 @@ function prisonAction(tab) {
   } else if (tab === "yard") {
     return openYard();
   } else if (tab === "riot") {
-    return iosConfirm("Confirm", "Are you sure you want to try to start a riot?", () => {
+    return iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("CRIME_AND_ARE_YOU_SURE_YOU_WANT_2"), () => {
       if (!tryOnce("riot")) {
-        return prRes("Riot", "The prison is still on lockdown from your last riot.");
+        return prRes(FL_I18N.L("CRIME_AND_RIOT"), L("CRIME_AND_THE_PRISON_IS_STILL_ON"));
       }
       riotGame();
     });
@@ -2043,7 +2071,7 @@ function escapeGame() {
       }[prison.sec] + (prison.death ? 1 : 0); // death row gets a bigger, harder maze
   const maze = makeMaze(size);
   if (!maze) {
-    return prRes("Escape", "The guards are on high alert. There is no way out this year.");
+    return prRes(FL_I18N.L("CRIME_AND_ESCAPE"), L("CRIME_AND_THE_GUARDS_ARE_ON_HIGH"));
   }
   let player = {
     ...maze.p,
@@ -2055,7 +2083,15 @@ function escapeGame() {
   let caught = false;
   screen.classList.remove("open");
   const dark = phoneEl.classList.contains("dark");
-  ev.innerHTML = `<div class="jcw esc">\n      <div class="jm-tag brick" style="margin-top:12px">Prison</div>\n      <h4><img src="prison/sentence.png" alt=""><span>Escape</span></h4>\n      <div class="lead">The guard moves twice for every move you make! He will only make moves towards you and will try to walk horizontally first.</div>\n      <canvas class="esc-board" width="640" height="640"></canvas>\n      <div class="esc-pad" style="background-image:url(prison/esc/${dark ? "pad-dm" : "pad"}.png)">\n        <img data-d="up" src="prison/esc/btn-up.png" alt="Up"><img data-d="left" src="prison/esc/btn-left.png" alt="Left">\n        <img data-d="right" src="prison/esc/btn-right.png" alt="Right"><img data-d="down" src="prison/esc/btn-down.png" alt="Down"></div>\n      <div class="esc-give">Surrender</div></div>`;
+  ev.innerHTML = `<div class="jcw esc">
+      <div class="jm-tag brick" style="margin-top:12px">${FL_I18N.L("CRIME_AND_PRISON")}</div>
+      <h4><img src="prison/sentence.png" alt=""><span>${FL_I18N.L("CRIME_AND_ESCAPE")}</span></h4>
+      <div class="lead">${FL_I18N.L("CRIME_AND_THE_GUARD_MOVES_TWICE_FOR")}</div>
+      <canvas class="esc-board" width="640" height="640"></canvas>
+      <div class="esc-pad" style="background-image:url(prison/esc/${dark ? "pad-dm" : "pad"}.png)">
+        <img data-d="up" src="prison/esc/btn-up.png" alt="Up"><img data-d="left" src="prison/esc/btn-left.png" alt="Left">
+        <img data-d="right" src="prison/esc/btn-right.png" alt="Right"><img data-d="down" src="prison/esc/btn-down.png" alt="Down"></div>
+      <div class="esc-give">${FL_I18N.L("TIMBER_METALS_SURRENDER")}</div></div>`;
   ev.classList.remove("death18");
   ev.style.overflow = "";
   const ctx = ev.querySelector(".esc-board").getContext("2d");
@@ -2175,15 +2211,15 @@ function escapeGame() {
         if (win) {
           prison.respect = clamp(prison.respect + 30);
           crimeSnd("Footstep1");
-          return release(`I escaped from ${prison.name}! I'm free.`, "Escaped!");
+          return release(L("CRIME_AND_I_ESCAPED_FROM_I_M", { NAME: prison.name }), FL_I18N.L("CRIME_AND_ESCAPED"));
         }
-        crimeSnd("Cops");
+        crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS"));
         prison.years += rint(1, 3);
         prison.behavior = clamp(prison.behavior - 25);
         prRes(
-          "Caught",
-          "The guard caught you trying to escape! Your sentence has been extended.",
-          "I tried to escape from prison, but a guard caught me. My sentence was extended.",
+          FL_I18N.L("MY_JOB_CAUGHT"),
+          L("CRIME_AND_THE_GUARD_CAUGHT_YOU_TRYING"),
+          L("CRIME_AND_I_TRIED_TO_ESCAPE_FROM"),
         );
       },
       win ? 250 : 650,
@@ -2258,9 +2294,9 @@ function escapeGame() {
       document.removeEventListener("keydown", onKey);
       evWrap.classList.remove("open");
       prRes(
-        "Surrendered",
-        "You gave up on your escape and went back to your cell.",
-        "I tried to escape from prison, but I gave up.",
+        FL_I18N.L("CRIME_AND_SURRENDERED"),
+        L("CRIME_AND_YOU_GAVE_UP_ON_YOUR"),
+        L("CRIME_AND_I_TRIED_TO_ESCAPE_FROM_2"),
       );
     }
   };
@@ -2268,12 +2304,12 @@ function escapeGame() {
 }
 function openGangs() {
   const prison = state.prison;
-  sTitle.textContent = "GANGS";
+  sTitle.textContent = FL_I18N.L("CRIME_AND_GANGS_2");
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openPrison;
   sList.innerHTML = GANGS.map(
     ([name, icon, note], index) =>
-      `<div class="row" data-g="${index}"><img class="gang" src="prison/${icon}.png"><div class="t"><b>${name}</b><span>${prison.gang === name ? "Your gang" : note}</span></div>${DOTS}</div>`,
+      `<div class="row" data-g="${index}"><img class="gang" src="prison/${icon}.png"><div class="t"><b>${name}</b><span>${prison.gang === name ? L("CRIME_AND_YOUR_GANG") : note}</span></div>${DOTS}</div>`,
   ).join("");
   sList.querySelectorAll("[data-g]").forEach(
     (row) =>
@@ -2281,47 +2317,47 @@ function openGangs() {
         const [gang, icon, , notoriety, joinText, canJoin] = GANGS[+row.dataset.g];
         if (prison.gang === gang) {
           return jCard({
-            tag: "Prison",
+            tag: FL_I18N.L("CRIME_AND_PRISON"),
             brick: true,
             iconSrc: `prison/${icon}.png`,
             title: gang,
             close: true,
-            lead: `You are a member of the ${gang}.`,
+            lead: L("CRIME_AND_YOU_ARE_A_MEMBER_OF", { GANG: gang }),
             choices: [
               [
-                `Leave the ${gang}`,
+                L("CRIME_AND_LEAVE_THE", { GANG: gang }),
                 () => {
                   prison.gang = null;
                   prison.respect = clamp(prison.respect - 10);
-                  prRes("Left", `You left the ${gang}.`, `I left the ${gang} prison gang.`);
+                  prRes(FL_I18N.L("CRIME_AND_LEFT"), L("CRIME_AND_YOU_LEFT_THE", { GANG: gang }), L("CRIME_AND_I_LEFT_THE_PRISON_GANG", { GANG: gang }));
                 },
               ],
             ],
           });
         }
         jCard({
-          tag: "Prison",
+          tag: FL_I18N.L("CRIME_AND_PRISON"),
           brick: true,
           iconSrc: `prison/${icon}.png`,
           title: gang,
           close: true,
-          lead: `Attempt to join the ${gang} today!<br><br>${joinText}`,
-          bars: [["Notoriety", notoriety, barCol(100 - notoriety)]],
+          lead: `${FL_I18N.L("CRIME_AND_ATTEMPT_TO_JOIN_THE_TODAY", { GANG: gang })}<br><br>${joinText}`,
+          bars: [[FL_I18N.L("CRIME_AND_NOTORIETY"), notoriety, barCol(100 - notoriety)]],
           choices: [
             [
-              `Join the ${gang}`,
+              L("CRIME_AND_JOIN_THE", { GANG: gang }),
               () => {
                 if (prison.respect + rint(-4, 4) < notoriety || (canJoin && !canJoin())) {
                   return prRes(
-                    "Rejected",
-                    `The ${gang} rejected you. You aren't ${notoriety >= 60 ? "respected" : "impressive"} enough to join.`,
-                    `I tried to join the ${gang} prison gang, but they rejected me.`,
+                    FL_I18N.L("LIFE_EVENTS_REJECTED"),
+                    L("CRIME_AND_THE_REJECTED_YOU_YOU_AREN", { GANG: gang, VALUE: notoriety >= 60 ? "respected" : "impressive" }),
+                    L("CRIME_AND_I_TRIED_TO_JOIN_THE", { GANG: gang }),
                   );
                 }
                 prison.gang = gang;
                 prison.respect = clamp(prison.respect + 8);
                 crimeSnd("GangWar");
-                prRes("Welcome", `You are now a member of the ${gang}!`, `I joined the ${gang} prison gang.`);
+                prRes(FL_I18N.L("ACCOUNT_MARKET_WELCOME_2"), L("CRIME_AND_YOU_ARE_NOW_A_MEMBER", { GANG: gang }), L("CRIME_AND_I_JOINED_THE_PRISON_GANG", { GANG: gang }));
               },
             ],
           ],
@@ -2332,12 +2368,12 @@ function openGangs() {
 }
 function openPrisonJobs() {
   const prison = state.prison;
-  sTitle.textContent = "PRISON JOBS";
+  sTitle.textContent = L("CRIME_AND_PRISON_JOBS_2");
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openPrison;
   sList.innerHTML = PRISON_JOBS.map(
     ([jobName, icon, note], index) =>
-      `<div class="row" data-j="${index}"><img src="prison/${icon}.png"><div class="t"><b>${jobName}</b><span class="pj-pay">${prison.job && prison.job[0] === jobName ? "Your job · " : ""}${cur()}${note}/day</span></div>${DOTS}</div>`,
+      `<div class="row" data-j="${index}"><img src="prison/${icon}.png"><div class="t"><b>${jobName}</b><span class="pj-pay">${prison.job && prison.job[0] === jobName ? FL_I18N.L("CRIME_AND_YOUR_JOB") : ""}${cur()}${note}/day</span></div>${DOTS}</div>`,
   ).join("");
   sList.querySelectorAll("[data-j]").forEach(
     (row) =>
@@ -2345,21 +2381,21 @@ function openPrisonJobs() {
         const job = PRISON_JOBS[+row.dataset.j];
         if (prison.job && prison.job[0] === job[0]) {
           return jCard({
-            tag: "Prison",
+            tag: FL_I18N.L("CRIME_AND_PRISON"),
             brick: true,
             iconSrc: `prison/${job[1]}.png`,
             title: job[0],
             close: true,
-            rows: [["Salary", `${cur()}${job[2]}/day`]],
+            rows: [[FL_I18N.L("JOBS_AND_SALARY_2"), `${cur()}${job[2]}/day`]],
             choices: [
               [
-                "Quit",
+                FL_I18N.L("MILEV_PARARESCUE_QUIT"),
                 () => {
                   prison.job = null;
                   prRes(
-                    "Quit",
-                    `You quit your prison job as ${/^[aeiou]/i.test(job[0]) ? "an" : "a"} ${job[0].toLowerCase()}.`,
-                    "I quit my prison job.",
+                    FL_I18N.L("MILEV_PARARESCUE_QUIT"),
+                    L("CRIME_AND_YOU_QUIT_YOUR_PRISON_JOB", { VALUE: /^[aeiou]/i.test(job[0]) ? "an" : "a", TO_LOWER_CASE: job[0].toLowerCase() }),
+                    L("CRIME_AND_I_QUIT_MY_PRISON_JOB"),
                   );
                 },
               ],
@@ -2367,34 +2403,34 @@ function openPrisonJobs() {
           });
         }
         jCard({
-          tag: "Prison",
+          tag: FL_I18N.L("CRIME_AND_PRISON"),
           brick: true,
           iconSrc: `prison/${job[1]}.png`,
           title: job[0],
           close: true,
-          lead: `Apply for a job as ${/^[aeiou]/i.test(job[0]) ? "an" : "a"} ${job[0].toLowerCase()}?`,
-          rows: [["Salary", `${cur()}${job[2]}/day`]],
+          lead: L("CRIME_AND_APPLY_FOR_A_JOB_AS", { VALUE: /^[aeiou]/i.test(job[0]) ? "an" : "a", TO_LOWER_CASE: job[0].toLowerCase() }),
+          rows: [[FL_I18N.L("JOBS_AND_SALARY_2"), `${cur()}${job[2]}/day`]],
           choices: [
             [
-              "Apply",
+              FL_I18N.L("CRIME_AND_APPLY"),
               () => {
                 if (job[0] === "Tutor" && state.stats.Smarts < 60) {
-                  return prRes("Rejected", "You aren't smart enough to tutor other inmates.");
+                  return prRes(FL_I18N.L("LIFE_EVENTS_REJECTED"), L("CRIME_AND_YOU_AREN_T_SMART_ENOUGH"));
                 }
                 if (chance(0.35 + prison.behavior / 160)) {
                   prison.job = job;
                   prison.behavior = clamp(prison.behavior + 5);
                   prRes(
-                    "Hired",
-                    `You got the job! You are now a prison ${job[0].toLowerCase()}.`,
-                    `I got a prison job as ${/^[aeiou]/i.test(job[0]) ? "an" : "a"} ${job[0].toLowerCase()}.`,
+                    FL_I18N.L("CRIME_AND_HIRED"),
+                    L("CRIME_AND_YOU_GOT_THE_JOB_YOU", { TO_LOWER_CASE: job[0].toLowerCase() }),
+                    L("CRIME_AND_I_GOT_A_PRISON_JOB", { VALUE: /^[aeiou]/i.test(job[0]) ? "an" : "a", TO_LOWER_CASE: job[0].toLowerCase() }),
                   );
                   return;
                 }
                 return prRes(
-                  "Rejected",
-                  `The warden rejected your application for the ${job[0].toLowerCase()} job.`,
-                  `I applied to be a prison ${job[0].toLowerCase()}, but I was rejected.`,
+                  FL_I18N.L("LIFE_EVENTS_REJECTED"),
+                  L("CRIME_AND_THE_WARDEN_REJECTED_YOUR_APPLICATION", { TO_LOWER_CASE: job[0].toLowerCase() }),
+                  L("CRIME_AND_I_APPLIED_TO_BE_A", { TO_LOWER_CASE: job[0].toLowerCase() }),
                 );
               },
             ],
@@ -2405,14 +2441,14 @@ function openPrisonJobs() {
   sList.scrollTop = 0;
 }
 function openMindBody() {
-  sTitle.textContent = "MIND & BODY";
+  sTitle.textContent = L("CRIME_AND_MIND_BODY");
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openPrison;
   sList.innerHTML = [
-    ["library", "m-book", "Library", "Read a book"],
-    ["gym", "m-weights", "Workout", "Lift weights in the yard"],
-    ["meditate", "mind", "Meditate", "Find inner peace"],
-    ["pray", "m-pray", "Pray", "Talk to a higher power"],
+    ["library", "m-book", FL_I18N.L("JOBS_LIBRARY"), L("CRIME_AND_READ_A_BOOK")],
+    ["gym", "m-weights", FL_I18N.L("CRIME_AND_WORKOUT"), L("CRIME_AND_LIFT_WEIGHTS_IN_THE_YARD")],
+    ["meditate", "mind", FL_I18N.L("CRIME_AND_MEDITATE"), L("CRIME_AND_FIND_INNER_PEACE")],
+    ["pray", "m-pray", FL_I18N.L("GAME_HTML_PRAY"), L("CRIME_AND_TALK_TO_A_HIGHER_POWER")],
   ]
     .map(
       ([key, icon, label, desc]) =>
@@ -2426,38 +2462,38 @@ function openMindBody() {
         const prison = state.prison;
         const slot = row.dataset.m;
         if (prison.did["m" + slot] === state.age) {
-          return prRes(row.querySelector("b").textContent, "You've already done that this year.");
+          return prRes(row.querySelector("b").textContent, L("CRIME_AND_YOU_VE_ALREADY_DONE_THAT"));
         } else {
           prison.did["m" + slot] = state.age;
           if (slot === "library") {
             stats.Smarts = clamp(stats.Smarts + rint(2, 6));
             return prRes(
-              "Library",
-              `You read ${any(["a mystery novel", "a law textbook", "a book about birds", "an encyclopedia", "a self-help book"])} in the prison library.`,
-              "I read a book in the prison library.",
+              FL_I18N.L("JOBS_LIBRARY"),
+              L("CRIME_AND_YOU_READ_IN_THE_PRISON", { ANY: any([L("CRIME_AND_A_MYSTERY_NOVEL"), L("CRIME_AND_A_LAW_TEXTBOOK"), L("CRIME_AND_A_BOOK_ABOUT_BIRDS"), L("CRIME_AND_AN_ENCYCLOPEDIA"), L("CRIME_AND_A_SELF_HELP_BOOK")]) }),
+              L("CRIME_AND_I_READ_A_BOOK_IN"),
             );
           } else if (slot === "gym") {
             stats.Health = clamp(stats.Health + rint(2, 6));
             stats.Looks = clamp(stats.Looks + rint(0, 3));
             prison.respect = clamp(prison.respect + rint(1, 5));
             return prRes(
-              "Workout",
-              "You pumped iron in the prison yard. The other inmates noticed.",
-              "I worked out in the prison yard.",
+              FL_I18N.L("CRIME_AND_WORKOUT"),
+              L("CRIME_AND_YOU_PUMPED_IRON_IN_THE"),
+              L("CRIME_AND_I_WORKED_OUT_IN_THE"),
             );
           } else if (slot === "meditate") {
             stats.Happiness = clamp(stats.Happiness + rint(3, 8));
             return prRes(
-              "Meditate",
-              "You meditated in your cell and found a little peace.",
-              "I meditated in my prison cell.",
+              FL_I18N.L("CRIME_AND_MEDITATE"),
+              L("CRIME_AND_YOU_MEDITATED_IN_YOUR_CELL"),
+              L("CRIME_AND_I_MEDITATED_IN_MY_PRISON"),
             );
           } else {
             stats.Happiness = clamp(stats.Happiness + rint(1, 5));
             prRes(
-              "Pray",
-              "You prayed in your cell. You feel a little more at peace.",
-              "I prayed in my prison cell.",
+              FL_I18N.L("GAME_HTML_PRAY"),
+              L("CRIME_AND_YOU_PRAYED_IN_YOUR_CELL"),
+              L("CRIME_AND_I_PRAYED_IN_MY_PRISON"),
             );
             return;
           }
@@ -2467,7 +2503,7 @@ function openMindBody() {
   sList.scrollTop = 0;
 }
 function openLetter() {
-  sTitle.textContent = "LETTER";
+  sTitle.textContent = FL_I18N.L("CRIME_AND_LETTER_2");
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openPrison;
   const letters = victims();
@@ -2478,16 +2514,16 @@ function openLetter() {
             `<div class="row" data-l="${index}"><img src="prison/letter.png"><div class="t"><b>${person.name}</b><span>${person.title}</span></div>${DOTS}</div>`,
         )
         .join("")
-    : '<div class="row"><div class="t"><b>Nobody to write to</b><span>You have no one left on the outside.</span></div></div>';
+    : `<div class="row"><div class="t"><b>${FL_I18N.L("ERA_ACTIVITIES_NOBODY_TO_WRITE_TO")}</b><span>${FL_I18N.L("CRIME_AND_YOU_HAVE_NO_ONE_LEFT")}</span></div></div>`;
   sList.querySelectorAll("[data-l]").forEach(
     (row) =>
       (row.onclick = () => {
         const victim = letters[+row.dataset.l];
         state.stats.Happiness = clamp(state.stats.Happiness + rint(1, 3));
         prRes(
-          "Letter",
-          `You sent a letter from prison to ${victim.rel}, ${victim.name.split(" ")[0]}.`,
-          `I sent a letter to ${victim.rel.replace("your ", "my ")}, ${victim.name.split(" ")[0]}.`,
+          FL_I18N.L("CRIME_AND_LETTER"),
+          L("CRIME_AND_YOU_SENT_A_LETTER_FROM", { REL: victim.rel, SPLIT: victim.name.split(" ")[0] }),
+          L("CRIME_AND_I_SENT_A_LETTER_TO", { REPLACE: victim.rel.replace("your ", "my "), SPLIT: victim.name.split(" ")[0] }),
         );
       }),
   );
@@ -2496,14 +2532,14 @@ function openLetter() {
 function openYard() {
   const prison = state.prison;
   prison.inmates ||= yardCrowd();
-  sTitle.textContent = "PRISON YARD";
+  sTitle.textContent = L("CRIME_AND_PRISON_YARD_2");
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openPrison;
   const ageOf = inmateAge;
   sList.innerHTML = prison.inmates
     .map(
       (inmate, index) =>
-        `<div class="row" data-y="${index}"><div class="inmate" data-f="${index}"><img src="prison/bars.png" alt=""></div><div class="t"><b>${inmate.name}</b>${sBar("Relationship", inmate.rel)}</div>${DOTS}</div>`,
+        `<div class="row" data-y="${index}"><div class="inmate" data-f="${index}"><img src="prison/bars.png" alt=""></div><div class="t"><b>${inmate.name}</b>${sBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), inmate.rel)}</div>${DOTS}</div>`,
     )
     .join("");
   sList.querySelectorAll(".inmate").forEach((row) => {
@@ -2520,29 +2556,29 @@ function inmateCard(inmate) {
   const stats = state.stats;
   const age = inmateAge(inmate);
   const objPronoun = inmate.g === "f" ? "her" : "him";
-  const pronoun = inmate.g === "f" ? "She" : "He";
+  const pronoun = inmate.g === "f" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
   const rows = inmate.juv
     ? [
-        ["Name", inmate.name],
-        ["Age", age],
-        ["Crime", inmate.crime],
+        [FL_I18N.L("WAR_AND_NAME"), inmate.name],
+        [FL_I18N.L("GAME_HTML_AGE"), age],
+        [FL_I18N.L("SETUP_AND_CRIME"), inmate.crime],
       ]
     : [
-        ["Name", inmate.name],
-        ["Age", age],
-        ["Sexuality", inmate.sexuality],
+        [FL_I18N.L("WAR_AND_NAME"), inmate.name],
+        [FL_I18N.L("GAME_HTML_AGE"), age],
+        [FL_I18N.L("WAR_AND_SEXUALITY"), inmate.sexuality],
       ];
   if (!inmate.juv) {
     if (inmate.gang) {
-      rows.push(["Gang", inmate.gang]);
+      rows.push([FL_I18N.L("CRIME_AND_GANG"), inmate.gang]);
     }
-    rows.push(["Crime", inmate.crime]);
+    rows.push([FL_I18N.L("SETUP_AND_CRIME"), inmate.crime]);
   }
   const outcome = (title, text, extra) => {
     prRes(title, text, extra);
   };
   jCard({
-    tag: "Prisoner",
+    tag: FL_I18N.L("CRIME_AND_PRISONER"),
     brick: true,
     person: {
       name: inmate.name,
@@ -2552,77 +2588,77 @@ function inmateCard(inmate) {
       mood: moodOf(inmate.rel),
     },
     iconSrc: "prison/profile.png",
-    title: "Profile",
+    title: FL_I18N.L("WAR_AND_PROFILE"),
     close: true,
     rows: rows,
     bars: inmate.juv
       ? [
-          ["Relationship", inmate.rel],
-          ["Craziness", inmate.crazy, barCol(100 - inmate.crazy)],
-          ["Respect", inmate.respect],
+          [FL_I18N.L("WAR_AND_RELATIONSHIP"), inmate.rel],
+          [FL_I18N.L("RELATIONSHIPS_AND_CRAZINESS"), inmate.crazy, barCol(100 - inmate.crazy)],
+          [FL_I18N.L("SETUP_AND_RESPECT"), inmate.respect],
         ]
       : [
-          ["Relationship", inmate.rel],
-          ["Craziness", inmate.crazy, barCol(100 - inmate.crazy)],
-          ["Size", inmate.size],
-          ["Respect", inmate.respect],
+          [FL_I18N.L("WAR_AND_RELATIONSHIP"), inmate.rel],
+          [FL_I18N.L("RELATIONSHIPS_AND_CRAZINESS"), inmate.crazy, barCol(100 - inmate.crazy)],
+          [FL_I18N.L("HOUSING_CARS_SIZE_2"), inmate.size],
+          [FL_I18N.L("SETUP_AND_RESPECT"), inmate.respect],
         ],
     choices: [
       [
-        `Mess with ${objPronoun}`,
+        L("CRIME_AND_MESS_WITH", { OBJ_PRONOUN: objPronoun }),
         () => {
           if (chance(inmate.crazy / 140)) {
             stats.Health = clamp(stats.Health - rint(5, 20));
             hurt();
             inmate.rel = Math.max(0, inmate.rel - 10);
             return outcome(
-              "Bad idea",
-              `You messed with ${inmate.name}, who snapped and beat you up!`,
-              `I messed with ${inmate.name} in the prison yard. ${pronoun} beat me up.`,
+              L("CRIME_AND_BAD_IDEA"),
+              L("CRIME_AND_YOU_MESSED_WITH_WHO_SNAPPED", { NAME: inmate.name }),
+              L("CRIME_AND_I_MESSED_WITH_IN_THE", { NAME: inmate.name, PRONOUN: pronoun }),
             );
           }
           prison.respect = clamp(prison.respect + rint(1, 5));
           inmate.rel = Math.max(0, inmate.rel - 5);
           outcome(
-            "Gotcha",
-            `You ${any(["stole the pudding off the tray of", "tripped", "spat in the soup of", "hid the slippers of"])} ${inmate.name}. The other inmates laughed.`,
-            `I messed with ${inmate.name} in the prison yard.`,
+            FL_I18N.L("WAR_AND_GOTCHA"),
+            L("CRIME_AND_YOU_THE_OTHER_INMATES_LAUGHED", { ANY: any([L("CRIME_AND_STOLE_THE_PUDDING_OFF_THE"), "tripped", L("CRIME_AND_SPAT_IN_THE_SOUP_OF"), L("CRIME_AND_HID_THE_SLIPPERS_OF")]), NAME: inmate.name }),
+            L("CRIME_AND_I_MESSED_WITH_IN_THE_2", { NAME: inmate.name }),
           );
         },
       ],
       [
-        `Compliment ${objPronoun}`,
+        FL_I18N.L("CRIME_AND_COMPLIMENT", { OBJ_PRONOUN: objPronoun }),
         () => {
           inmate.rel = Math.min(100, inmate.rel + rint(4, 12));
           const their = inmate.g === "f" ? "her" : "his";
           const they = inmate.g === "f" ? "she" : "he";
           outcome(
-            "Compliment",
-            `You told ${inmate.name} that ${any([`${their} tattoos are sick`, `${they} has a nice smile`, `${they} looks strong`, `${they} is a great cellmate`])}.`,
-            `I complimented ${inmate.name}.`,
+            FL_I18N.L("COWORKER_EVENTS_COMPLIMENT"),
+            L("CRIME_AND_YOU_TOLD_THAT", { NAME: inmate.name, ANY: any([L("CRIME_AND_TATTOOS_ARE_SICK", { THEIR: their }), L("CRIME_AND_HAS_A_NICE_SMILE", { THEY: they }), L("CRIME_AND_LOOKS_STRONG", { THEY: they }), L("CRIME_AND_IS_A_GREAT_CELLMATE", { THEY: they })]) }),
+            FL_I18N.L("CRIME_AND_I_COMPLIMENTED", { NAME: inmate.name }),
           );
         },
       ],
       [
-        `Attack ${objPronoun}`,
+        FL_I18N.L("CRIME_AND_ATTACK", { OBJ_PRONOUN: objPronoun }),
         () =>
           setTimeout(
             () =>
-              iosConfirm("Confirm", `Are you sure you want to attack ${inmate.name}?`, () =>
+              iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), L("CRIME_AND_ARE_YOU_SURE_YOU_WANT_3", { NAME: inmate.name }), () =>
                 yardAttack(inmate),
               ),
             60,
           ),
       ],
       [
-        `Insult ${objPronoun}`,
+        FL_I18N.L("CRIME_AND_INSULT", { OBJ_PRONOUN: objPronoun }),
         () => {
           inmate.rel = Math.max(0, inmate.rel - rint(5, 15));
           prison.respect = clamp(prison.respect + rint(0, 3));
           outcome(
-            "Insult",
-            `You called ${inmate.name} ${any(["a sad excuse for a criminal", "a snitch", "a waste of space", "a pathetic loser", "ugly"])}.`,
-            `I insulted ${inmate.name}.`,
+            FL_I18N.L("WAR_AND_INSULT"),
+            L("CRIME_AND_YOU_CALLED", { NAME: inmate.name, ANY: any([L("CRIME_AND_A_SAD_EXCUSE_FOR_A"), "a snitch", L("CRIME_AND_A_WASTE_OF_SPACE"), L("CRIME_AND_A_PATHETIC_LOSER"), "ugly"]) }),
+            FL_I18N.L("CRIME_AND_I_INSULTED", { NAME: inmate.name }),
           );
         },
       ],
@@ -2630,24 +2666,28 @@ function inmateCard(inmate) {
   });
 }
 const GANG_HITS = [
-  "They snapped your adam's apple.",
-  "They whacked your ankle.",
-  "They cracked your ribs.",
-  "They broke your nose.",
-  "They stomped on your hand.",
-  "They knocked out two of your teeth.",
-  "They slammed your head into the wall.",
-  "They kicked you in the kidneys.",
-  "They dislocated your shoulder.",
+  L("CRIME_AND_THEY_SNAPPED_YOUR_ADAM_S"),
+  L("CRIME_AND_THEY_WHACKED_YOUR_ANKLE"),
+  L("CRIME_AND_THEY_CRACKED_YOUR_RIBS"),
+  L("CRIME_AND_THEY_BROKE_YOUR_NOSE"),
+  L("CRIME_AND_THEY_STOMPED_ON_YOUR_HAND"),
+  L("CRIME_AND_THEY_KNOCKED_OUT_TWO_OF"),
+  L("CRIME_AND_THEY_SLAMMED_YOUR_HEAD_INTO"),
+  L("CRIME_AND_THEY_KICKED_YOU_IN_THE"),
+  L("CRIME_AND_THEY_DISLOCATED_YOUR_SHOULDER"),
 ];
 function yardAttack(inmate) {
   const prison = state.prison;
   const stats = state.stats;
   const pronoun = inmate.g === "f" ? "her" : "him";
-  const capPronoun = inmate.g === "f" ? "Her" : "His";
+  const capPronoun = inmate.g === "f" ? FL_I18N.L("WAR_AND_HER") : FL_I18N.L("WAR_AND_HIS");
   const subject = inmate.g === "f" ? "she" : "he";
   ev.classList.remove("death18");
-  ev.innerHTML = `<div class="jcw"><div class="jm-tag brick" style="margin-top:12px">Prison</div><h4><img src="kid/fist.png" alt=""><span>Attack</span></h4>\n      <div class="lead">How will you attack ${inmate.name}?</div>\n      <label class="hr-lab">Pick your move:</label><div class="hr-sel"><select id="yaMove">${CLUB_FIGHT_MOVES.map((item) => `<option>${item}</option>`).join("")}</select></div>\n      <label class="hr-lab">Pick your target:</label><div class="hr-sel"><select id="yaTarget">${ATTACK_TARGETS.map((item) => `<option value="${item}">${capPronoun} ${item}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="yaGo">Attack ${pronoun}</button></div>`;
+  ev.innerHTML = `<div class="jcw"><div class="jm-tag brick" style="margin-top:12px">${FL_I18N.L("CRIME_AND_PRISON")}</div><h4><img src="kid/fist.png" alt=""><span>${FL_I18N.L("CRIME_AND_ATTACK_2")}</span></h4>
+      <div class="lead">${FL_I18N.L("CRIME_AND_HOW_WILL_YOU_ATTACK", { NAME: inmate.name })}</div>
+      <label class="hr-lab">${FL_I18N.L("CRIME_AND_PICK_YOUR_MOVE")}</label><div class="hr-sel"><select id="yaMove">${CLUB_FIGHT_MOVES.map((item) => `<option>${item}</option>`).join("")}</select></div>
+      <label class="hr-lab">${FL_I18N.L("CRIME_AND_PICK_YOUR_TARGET")}</label><div class="hr-sel"><select id="yaTarget">${ATTACK_TARGETS.map((item) => `<option value="${item}">${capPronoun} ${item}</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="yaGo">${FL_I18N.L("CRIME_AND_ATTACK_3", { PRONOUN: pronoun })}</button></div>`;
   evWrap.classList.add("open");
   document.getElementById("yaGo").onclick = () => {
     const move = document.getElementById("yaMove").value.toLowerCase();
@@ -2663,15 +2703,15 @@ function yardAttack(inmate) {
       prison.respect = clamp(prison.respect - rint(3, 8));
       renderStats();
       [0, 380, 760].forEach((delay) => setTimeout(hurt, delay));
-      say(`I attacked ${inmate.name} and got beaten by the ${inmate.gang} gang.`);
+      say(L("CRIME_AND_I_ATTACKED_AND_GOT_BEATEN", { NAME: inmate.name, GANG: inmate.gang }));
       return setTimeout(
         () =>
           notice(
-            "Takes a whole gang, huh?",
-            `You have been beaten by the ${inmate.gang} gang for messing with one of their members!<br><br>${hitLines.join("<br>")}`,
+            L("CRIME_AND_TAKES_A_WHOLE_GANG_HUH"),
+            `${FL_I18N.L("CRIME_AND_YOU_HAVE_BEEN_BEATEN_BY", { GANG: inmate.gang })}<br><br>${hitLines.join("<br>")}`,
             () => {
               if (stats.Health <= 0 || chance(0.4)) {
-                die(`a beating from the ${inmate.gang} gang`);
+                die(L("CRIME_AND_A_BEATING_FROM_THE_GANG", { GANG: inmate.gang }));
               }
             },
             true,
@@ -2680,8 +2720,8 @@ function yardAttack(inmate) {
       );
     }
     if (chance(0.3)) {
-      say(`I tried to ${move} ${inmate.name} but missed.`);
-      return notice("You missed", `You tried to ${move} ${inmate.name} but missed!`, null, true);
+      say(L("CRIME_AND_I_TRIED_TO_BUT_MISSED", { MOVE: move, NAME: inmate.name }));
+      return notice(L("CRIME_AND_YOU_MISSED"), L("CRIME_AND_YOU_TRIED_TO_BUT_MISSED", { MOVE: move, NAME: inmate.name }), null, true);
     }
     if (
       chance(Math.max(0.1, Math.min(0.9, 0.5 + (stats.Health - inmate.size) / 200 + (prison.gang ? 0.1 : 0))))
@@ -2689,21 +2729,21 @@ function yardAttack(inmate) {
       const damage = rint(30, 100);
       prison.respect = clamp(prison.respect + rint(6, 14) + Math.round(inmate.respect / 15));
       inmate.rel = 0;
-      say(`I attacked ${inmate.name} in the prison yard and won.`);
+      say(L("CRIME_AND_I_ATTACKED_IN_THE_PRISON", { NAME: inmate.name }));
       return notice(
-        "Take that",
-        `You delivered a${/^[aeiou]/.test(move) ? "n" : ""} ${move} to ${inmate.name}'s ${target}!`,
+        L("CRIME_AND_TAKE_THAT"),
+        L("CRIME_AND_YOU_DELIVERED_A_TO_S", { VALUE: /^[aeiou]/.test(move) ? "n" : "", MOVE: move, NAME: inmate.name, TARGET: target }),
         null,
         true,
-        `<div class="ev-bars nb"><b>Damage</b><i><u style="width:${damage}%;background:#b3261e"></u></i></div>`,
+        `<div class="ev-bars nb"><b>${FL_I18N.L("ERA_ACTIVITIES_DAMAGE")}</b><i><u style="width:${damage}%;background:#b3261e"></u></i></div>`,
       );
     }
     stats.Health = clamp(stats.Health - rint(10, 30));
     hurt();
     prison.respect = clamp(prison.respect - rint(3, 8));
     renderStats();
-    say(`I attacked ${inmate.name} in the prison yard and lost.`);
-    notice("Defeat", `You attacked ${inmate.name}, but ${subject} beat you to a pulp!`, null, true);
+    say(L("CRIME_AND_I_ATTACKED_IN_THE_PRISON_2", { NAME: inmate.name }));
+    notice(FL_I18N.L("CRIME_AND_DEFEAT"), L("CRIME_AND_YOU_ATTACKED_BUT_BEAT_YOU", { NAME: inmate.name, SUBJECT: subject }), null, true);
   };
 }
 function riotGame() {
@@ -2711,7 +2751,9 @@ function riotGame() {
   screen.classList.remove("open");
   ev.classList.remove("death18");
   ev.innerHTML =
-    '<div class="jcw riot"><div class="jm-tag brick" style="margin-top:12px">Prison</div><h4><img src="prison/riot.png" alt=""><span>Prison Riot</span></h4>\n      <div class="lead">Recruit as many prisoners as you can to join the riot! Don\'t run into the walls, the guards, or your chain of prisoners.<br><br>Move your mouse (or swipe) to change directions!</div>\n      <div class="riot-count">Prisoners recruited: <span id="rtN">0</span>/10</div><canvas class="riot-board" width="600" height="600"></canvas></div>';
+    `<div class="jcw riot"><div class="jm-tag brick" style="margin-top:12px">${FL_I18N.L("CRIME_AND_PRISON")}</div><h4><img src="prison/riot.png" alt=""><span>${FL_I18N.L("CRIME_AND_PRISON_RIOT")}</span></h4>
+      <div class="lead">${FL_I18N.L("CRIME_AND_RECRUIT_AS_MANY_PRISONERS_AS")}<br><br>${FL_I18N.L("CRIME_AND_MOVE_YOUR_MOUSE_OR_SWIPE")}</div>
+      <div class="riot-count">${FL_I18N.L("CRIME_AND_PRISONERS_RECRUITED")} <span id="rtN">0</span>/10</div><canvas class="riot-board" width="600" height="600"></canvas></div>`;
   evWrap.classList.add("open");
   const board = ev.querySelector(".riot-board");
   const ctx = board.getContext("2d");
@@ -2855,10 +2897,10 @@ function riotGame() {
     drawAll(1);
     hurt();
     prison.behavior = clamp(prison.behavior - 10);
-    say("I tried to start a prison riot, but it failed.");
+    say(L("CRIME_AND_I_TRIED_TO_START_A"));
     setTimeout(() => {
       evWrap.classList.remove("open");
-      notice("Riot unsuccessful", message, null, true);
+      notice(L("CRIME_AND_RIOT_UNSUCCESSFUL"), message, null, true);
     }, 900);
   };
   const tick = () => {
@@ -2874,13 +2916,13 @@ function riotGame() {
       ...piece,
     }));
     if (headNext.c < 0 || headNext.r < 0 || headNext.c >= 14 || headNext.r >= 14) {
-      return fail("You ran into a wall. The guards broke up your riot before it started.");
+      return fail(L("CRIME_AND_YOU_RAN_INTO_A_WALL"));
     }
     if (nextGuards.some((g) => g.c === headNext.c && g.r === headNext.r)) {
-      return fail("You ran right into a guard. The guards broke up your riot before it started.");
+      return fail(L("CRIME_AND_YOU_RAN_RIGHT_INTO_A"));
     }
     if (guards.some((g, index) => index < guards.length - 1 && g.c === headNext.c && g.r === headNext.r)) {
-      return fail("You crashed into your own crew. The guards broke up your riot.");
+      return fail(L("CRIME_AND_YOU_CRASHED_INTO_YOUR_OWN"));
     }
     guards.unshift(headNext);
     if (headNext.c === touched.c && headNext.r === touched.r) {
@@ -2894,7 +2936,7 @@ function riotGame() {
         drawAll(1);
         return (() => {
           over = true;
-          crimeSnd("Riot");
+          crimeSnd(FL_I18N.L("CRIME_AND_RIOT"));
           const dx = 300;
           const dy = 300;
           const before = guards.map((g2, idx) => toPixel(g2.c, g2.r));
@@ -2933,17 +2975,17 @@ function riotGame() {
             if (chance(0.5)) {
               prison.years += 1;
             }
-            say("I started a prison riot!");
+            say(L("CRIME_AND_I_STARTED_A_PRISON_RIOT"));
             notice(
-              "Riot!",
-              "You started a riot in the prison! The other inmates respect you more now.",
+              FL_I18N.L("CRIME_AND_RIOT_2"),
+              L("CRIME_AND_YOU_STARTED_A_RIOT_IN"),
               null,
               true,
             );
           };
         })();
       }
-      crimeSnd("Riot");
+      crimeSnd(FL_I18N.L("CRIME_AND_RIOT"));
       touched = {
         ...randomCell(),
         f: newNpc(),
@@ -2975,7 +3017,7 @@ function riotGame() {
   }, 16);
 }
 function prisonEvent(event, prison) {
-  const tag = prison.juv ? "Juvie" : "Prison";
+  const tag = prison.juv ? FL_I18N.L("CRIME_AND_JUVIE_2") : FL_I18N.L("CRIME_AND_PRISON");
   const place = prison.juv ? "juvie" : "prison";
   const stats = state.stats;
   const applyEffect = (effect) => {
@@ -3004,47 +3046,47 @@ function prisonEvent(event, prison) {
     notice(title, text, null, true);
   };
   if (event.special === "transfer") {
-    prison.name = `${any(PRISON_WORDS)} ${prison.sec === "Maximum" ? "Max" : prison.sec} Security Prison`;
+    prison.name = `${any(PRISON_WORDS)} ${prison.sec === "Maximum" ? FL_I18N.L("CRIME_AND_MAX") : prison.sec} Security Prison`;
     prison.inmates = null;
     return show(
-      "Transfer",
-      `You have been transferred to ${prison.name} to finish your sentence.`,
-      `I was transferred to ${prison.name}.`,
+      FL_I18N.L("PRISON_EVENTS_TRANSFER"),
+      L("CRIME_AND_YOU_HAVE_BEEN_TRANSFERRED_TO", { NAME: prison.name }),
+      L("CRIME_AND_I_WAS_TRANSFERRED_TO", { NAME: prison.name }),
     );
   } else if (event.special === "deal") {
     return jCard({
       tag: tag,
       brick: true,
       iconSrc: "emoji/2696-fe0f.png",
-      title: "Release Deal",
-      lead: "The warden says he will release you if you give him information about another inmate.<br><br>What will you do?",
+      title: L("PRISON_EVENTS_RELEASE_DEAL"),
+      lead: `${FL_I18N.L("CRIME_AND_THE_WARDEN_SAYS_HE_WILL")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       surprise: true,
       choices: [
         [
-          "Tell him everything",
+          L("CRIME_AND_TELL_HIM_EVERYTHING"),
           () => {
             prison.respect = clamp(prison.respect - 25);
             if (chance(0.45)) {
               return release(
-                "I gave the warden information about another inmate in exchange for my release.",
-                "Released",
+                L("CRIME_AND_I_GAVE_THE_WARDEN_INFORMATION"),
+                FL_I18N.L("CRIME_AND_RELEASED"),
               );
             }
             show(
-              "Played",
-              "You told the warden everything, but he decided to keep you locked up anyway. Word got around that you talked.",
-              "I snitched to the warden, but he did not release me.",
+              FL_I18N.L("CRIME_AND_PLAYED"),
+              L("CRIME_AND_YOU_TOLD_THE_WARDEN_EVERYTHING"),
+              L("CRIME_AND_I_SNITCHED_TO_THE_WARDEN"),
             );
           },
         ],
         [
-          "I ain't no snitch",
+          L("CRIME_AND_I_AIN_T_NO_SNITCH"),
           () => {
             prison.respect = clamp(prison.respect + 8);
             show(
-              "Loyal",
-              "You refused to say a word. The other inmates respect that.",
-              "I refused to snitch to the warden.",
+              FL_I18N.L("CRIME_AND_LOYAL"),
+              L("CRIME_AND_YOU_REFUSED_TO_SAY_A"),
+              L("CRIME_AND_I_REFUSED_TO_SNITCH_TO"),
             );
           },
         ],
@@ -3056,7 +3098,7 @@ function prisonEvent(event, prison) {
       brick: true,
       iconSrc: /\//.test(event.ico) ? event.ico : `emoji/${event.ico}.png`,
       title: event.t,
-      lead: `${event.d}<br><br>What will you do?`,
+      lead: `${event.d}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       surprise: true,
       choices: event.c.map(([label, choice, after, line, odds]) => [
         label,
@@ -3084,11 +3126,11 @@ function paroleBoard(prisoner) {
     .sort(() => Math.random() - 0.5)
     .slice(0, 4);
   jCard({
-    tag: prisoner.juv ? "Juvie" : "Prison",
+    tag: prisoner.juv ? FL_I18N.L("CRIME_AND_JUVIE_2") : FL_I18N.L("CRIME_AND_PRISON"),
     brick: true,
     iconSrc: "emoji/2696-fe0f.png",
-    title: "Parole Board",
-    lead: `You are standing in front of the parole board.<br><br>"${question}"`,
+    title: L("CRIME_AND_PAROLE_BOARD"),
+    lead: `${FL_I18N.L("CRIME_AND_YOU_ARE_STANDING_IN_FRONT")}<br><br>"${question}"`,
     surprise: true,
     choices: options.map(([label, delta]) => [
       label,
@@ -3098,12 +3140,12 @@ function paroleBoard(prisoner) {
           Math.min(0.92, prisoner.behavior / 160 + delta * 0.12 + (prisoner.respect > 70 ? -0.05 : 0)),
         );
         if (chance(odds)) {
-          return release(`I was granted parole after serving ${yrs(prisoner.served)}.`, "Parole");
+          return release(L("CRIME_AND_I_WAS_GRANTED_PAROLE_AFTER", { YRS: yrs(prisoner.served) }), FL_I18N.L("CRIME_AND_PAROLE"));
         }
-        say(`I was denied parole after serving ${yrs(prisoner.served)}.`);
+        say(L("CRIME_AND_I_WAS_DENIED_PAROLE_AFTER", { YRS: yrs(prisoner.served) }));
         notice(
-          "Parole Denied",
-          `The parole board did not like your answer: "${label}"<br><br>Your parole was denied and your sentence will continue.`,
+          L("CRIME_AND_PAROLE_DENIED"),
+          `${FL_I18N.L("CRIME_AND_THE_PAROLE_BOARD_DID_NOT", { LABEL: label })}<br><br>${FL_I18N.L("CRIME_AND_YOUR_PAROLE_WAS_DENIED_AND")}`,
           null,
           true,
         );
@@ -3138,19 +3180,19 @@ document.getElementById("ageBtn").addEventListener("click", () => {
       if (/^(Hanging|Firing Squad)$/.test(prison.death.how)) {
         return setTimeout(() => whenClear(() => executionScene(prison)), 400);
       } else {
-        say(`I was executed by ${how} at ${prison.name}.`);
+        say(L("CRIME_AND_I_WAS_EXECUTED_BY_AT", { HOW: how, NAME: prison.name }));
         return setTimeout(
           () =>
             whenClear(() =>
               jCard({
                 brick: true,
-                tag: "Prison",
+                tag: FL_I18N.L("CRIME_AND_PRISON"),
                 iconSrc: "prison/sentence.png",
-                title: "Execution",
-                lead: `Today is your execution date.<br><br>You have been executed by ${how} at ${prison.name}.`,
+                title: FL_I18N.L("CRIME_AND_EXECUTION"),
+                lead: `${FL_I18N.L("CRIME_AND_TODAY_IS_YOUR_EXECUTION_DATE")}<br><br>${FL_I18N.L("CRIME_AND_YOU_HAVE_BEEN_EXECUTED_BY", { HOW: how, NAME: prison.name })}`,
                 ok: () => {
                   state.prison = null;
-                  die(`execution by ${how}`);
+                  die(L("CRIME_AND_EXECUTION_BY", { HOW: how }));
                 },
               }),
             ),
@@ -3162,13 +3204,13 @@ document.getElementById("ageBtn").addEventListener("click", () => {
       prison.death.commuteTried = true;
       prison.death = null;
       prison.years = Math.max(prison.served + 15, 20);
-      say("The governor commuted my death sentence to life at hard labor.");
+      say(L("CRIME_AND_THE_GOVERNOR_COMMUTED_MY_DEATH"));
       setTimeout(
         () =>
           whenClear(() =>
             notice(
-              "Commuted",
-              "The governor has commuted your death sentence. You will spend the rest of your days at hard labor instead.",
+              FL_I18N.L("CRIME_AND_COMMUTED"),
+              L("CRIME_AND_THE_GOVERNOR_HAS_COMMUTED_YOUR"),
               null,
               true,
             ),
@@ -3181,13 +3223,13 @@ document.getElementById("ageBtn").addEventListener("click", () => {
       const years = rint(1, 4);
       prison.death.age += years;
       prison.death.postponed = true;
-      say(`My execution was postponed by ${yrs(years)}.`);
+      say(L("CRIME_AND_MY_EXECUTION_WAS_POSTPONED_BY", { YRS: yrs(years) }));
       setTimeout(
         () =>
           whenClear(() =>
             notice(
-              "Postponement",
-              `Your scheduled execution has been postponed by ${yrs(years)}.`,
+              FL_I18N.L("CRIME_AND_POSTPONEMENT"),
+              L("CRIME_AND_YOUR_SCHEDULED_EXECUTION_HAS_BEEN", { YRS: yrs(years) }),
               null,
               true,
             ),
@@ -3199,7 +3241,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
   }
   if (prison.served >= prison.years) {
     return setTimeout(
-      () => release(`I was released from ${prison.name} after serving ${yrs(prison.served)}.`),
+      () => release(L("CRIME_AND_I_WAS_RELEASED_FROM_AFTER", { NAME: prison.name, YRS: yrs(prison.served) })),
       400,
     );
   }
@@ -3239,7 +3281,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
           prison.inmates ||= yardCrowd();
           const inmate = any(prison.inmates);
           jCard({
-            tag: "Prison",
+            tag: FL_I18N.L("CRIME_AND_PRISON"),
             brick: true,
             person: {
               name: inmate.name,
@@ -3249,42 +3291,42 @@ document.getElementById("ageBtn").addEventListener("click", () => {
               mood: "angry",
             },
             iconSrc: "prison/riot.png",
-            title: "Yard Fight",
-            lead: `${inmate.name} is picking a fight with you in the prison yard!<br><br>What will you do?`,
+            title: L("CRIME_AND_YARD_FIGHT"),
+            lead: `${FL_I18N.L("CRIME_AND_IS_PICKING_A_FIGHT_WITH", { NAME: inmate.name })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
             surprise: true,
             choices: [
               [
-                "Fight back",
+                L("KID_EVENTS_FIGHT_BACK"),
                 () => {
                   if (chance(0.5 + (state.stats.Health - inmate.size) / 200)) {
                     prison.respect = clamp(prison.respect + rint(6, 12));
-                    say(`${inmate.name} picked a fight with me. I won.`);
-                    return notice("Victory", `You beat ${inmate.name} in the fight!`);
+                    say(L("CRIME_AND_PICKED_A_FIGHT_WITH_ME", { NAME: inmate.name }));
+                    return notice(FL_I18N.L("WAR_AND_VICTORY"), L("CRIME_AND_YOU_BEAT_IN_THE_FIGHT", { NAME: inmate.name }));
                   }
                   state.stats.Health = clamp(state.stats.Health - rint(10, 25));
                   hurt();
                   renderStats();
-                  say(`${inmate.name} picked a fight with me and beat me up.`);
-                  notice("Defeat", `${inmate.name} beat you up.`);
+                  say(L("CRIME_AND_PICKED_A_FIGHT_WITH_ME_2", { NAME: inmate.name }));
+                  notice(FL_I18N.L("CRIME_AND_DEFEAT"), L("CRIME_AND_BEAT_YOU_UP", { NAME: inmate.name }));
                 },
               ],
               [
-                "Walk away",
+                L("MILEV_GREENBERETS_WALK_AWAY"),
                 () => {
                   prison.respect = clamp(prison.respect - rint(3, 8));
-                  say(`I walked away from a fight with ${inmate.name}.`);
-                  notice("Walked away", "You walked away. Some inmates think you are soft.");
+                  say(L("CRIME_AND_I_WALKED_AWAY_FROM_A", { NAME: inmate.name }));
+                  notice(L("ACCOUNT_SECURITY_WALKED_AWAY"), L("CRIME_AND_YOU_WALKED_AWAY_SOME_INMATES"));
                 },
               ],
               [
-                "Tell a guard",
+                L("PRISON_EVENTS_TELL_A_GUARD"),
                 () => {
                   prison.behavior = clamp(prison.behavior + 6);
                   prison.respect = clamp(prison.respect - 12);
-                  say(`I snitched on ${inmate.name} to a guard.`);
+                  say(L("CRIME_AND_I_SNITCHED_ON_TO_A", { NAME: inmate.name }));
                   notice(
-                    "Snitch",
-                    `You told a guard about ${inmate.name}. The other inmates are calling you a snitch.`,
+                    FL_I18N.L("COWORKER_EVENTS_SNITCH"),
+                    L("CRIME_AND_YOU_TOLD_A_GUARD_ABOUT", { NAME: inmate.name }),
                   );
                 },
               ],
@@ -3297,20 +3339,20 @@ document.getElementById("ageBtn").addEventListener("click", () => {
   }
 });
 const PRISON_GIFTS = [
-  "a care package",
-  "a stack of books",
-  "some homemade cookies",
-  "a warm blanket",
-  "a photo album",
-  "a bag of snacks",
-  "some new socks",
-  "a crossword puzzle book",
-  "a soft pillow",
-  "a deck of cards",
-  "a family photo",
-  "a sketchbook and some pencils",
-  "a handwritten letter and some stamps",
-  "a box of candy",
+  L("CRIME_AND_A_CARE_PACKAGE"),
+  L("CRIME_AND_A_STACK_OF_BOOKS"),
+  L("CRIME_AND_SOME_HOMEMADE_COOKIES"),
+  L("CRIME_AND_A_WARM_BLANKET"),
+  L("CRIME_AND_A_PHOTO_ALBUM"),
+  L("CRIME_AND_A_BAG_OF_SNACKS"),
+  L("CRIME_AND_SOME_NEW_SOCKS"),
+  L("CRIME_AND_A_CROSSWORD_PUZZLE_BOOK"),
+  L("CRIME_AND_A_SOFT_PILLOW"),
+  L("CRIME_AND_A_DECK_OF_CARDS"),
+  L("CRIME_AND_A_FAMILY_PHOTO"),
+  L("CRIME_AND_A_SKETCHBOOK_AND_SOME_PENCILS"),
+  L("CRIME_AND_A_HANDWRITTEN_LETTER_AND_SOME"),
+  L("CRIME_AND_A_BOX_OF_CANDY"),
 ];
 function prisonGift(prison) {
   const living = [
@@ -3345,7 +3387,7 @@ function prisonGift(prison) {
   const gift = any(PRISON_GIFTS);
   const sender = `my ${parent.rel}, ${parent.first}`;
   const from = `your ${parent.rel}, ${parent.first}`;
-  const pronounCap = parent.g === "f" ? "She" : "He";
+  const pronounCap = parent.g === "f" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
   const pronoun = parent.g === "f" ? "her" : "him";
   const addRel = (amount) => {
     parent.p.rel = clamp((parent.p.rel ?? 50) + amount);
@@ -3362,24 +3404,24 @@ function prisonGift(prison) {
         addRel(rint(3, 6));
       }
       return report(
-        "Confiscated",
-        `The guards confiscated ${gift.replace(/^(a|an|some) /, "the ")} from ${from}, at mail call.${ok ? `<br><br>You still sent ${pronoun} a thank-you note.` : ""}<br><br>Nobody respects you enough in here to keep it off limits.`,
-        `${capFirst(sender)}, sent me ${gift} in ${prison.juv ? "juvie" : "prison"}, but the guards confiscated it.`,
+        FL_I18N.L("CRIME_AND_CONFISCATED"),
+        `${FL_I18N.L("CRIME_AND_THE_GUARDS_CONFISCATED_FROM_AT", { REPLACE: gift.replace(/^(a|an|some) /, "the "), FROM: from, VALUE: ok ? `<br><br>${FL_I18N.L("CRIME_AND_YOU_STILL_SENT_A_THANK", { PRONOUN: pronoun })}` : "" })}<br><br>${FL_I18N.L("CRIME_AND_NOBODY_RESPECTS_YOU_ENOUGH_IN")}`,
+        L("CRIME_AND_SENT_ME_IN_BUT_THE", { CAP_FIRST: capFirst(sender), GIFT: gift, VALUE: prison.juv ? "juvie" : "prison" }),
       );
     }
     state.stats.Happiness = clamp(state.stats.Happiness + rint(4, 10));
     addRel(ok ? rint(6, 12) : rint(2, 5));
     report(
-      "Gift",
-      `You accepted ${gift} from ${from}.${ok ? `<br><br>You wrote ${pronoun} a heartfelt thank-you note. ${pronounCap} was really touched.` : ""}`,
-      `${capFirst(sender)}, sent me ${gift} in ${prison.juv ? "juvie" : "prison"}.${ok ? ` I sent ${pronoun} a thank-you note.` : ""}`,
+      FL_I18N.L("WAR_AND_GIFT"),
+      L("CRIME_AND_YOU_ACCEPTED_FROM", { GIFT: gift, FROM: from, VALUE: ok ? `<br><br>${FL_I18N.L("CRIME_AND_YOU_WROTE_A_HEARTFELT_THANK", { PRONOUN: pronoun, PRONOUN_CAP: pronounCap })}` : "" }),
+      L("CRIME_AND_SENT_ME_IN", { CAP_FIRST: capFirst(sender), GIFT: gift, VALUE: prison.juv ? "juvie" : "prison", VALUE_2: ok ? FL_I18N.L("CRIME_AND_I_SENT_A_THANK_YOU", { PRONOUN: pronoun }) : "" }),
     );
   };
   setTimeout(
     () =>
       whenClear(() =>
         jCard({
-          tag: prison.juv ? "Juvie" : "Prison",
+          tag: prison.juv ? FL_I18N.L("CRIME_AND_JUVIE_2") : FL_I18N.L("CRIME_AND_PRISON"),
           brick: true,
           person: {
             name: `${parent.first} ${parent.last}`,
@@ -3388,24 +3430,24 @@ function prisonGift(prison) {
             age: parent.age,
           },
           iconSrc: "emoji/1f381.png",
-          title: "Gift",
-          lead: `${capFirst(from)}, sent you ${gift}.<br><br>What will you do?`,
+          title: FL_I18N.L("WAR_AND_GIFT"),
+          lead: `${FL_I18N.L("CRIME_AND_SENT_YOU", { CAP_FIRST: capFirst(from), GIFT: gift })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
           surprise: true,
           choices: [
-            ["Accept it", () => resolve(false)],
+            [L("MILEV_GENERAL_ACCEPT_IT"), () => resolve(false)],
             [
-              "Send it back",
+              L("CRIME_AND_SEND_IT_BACK"),
               () => {
                 addRel(-rint(5, 12));
                 state.stats.Happiness = clamp(state.stats.Happiness - rint(0, 2));
                 report(
-                  "Returned",
-                  `You sent ${gift.replace(/^(a|an|some) /, "the ")} back to ${from}. ${pronounCap} was hurt.`,
-                  `I sent back ${gift} that ${sender} mailed me in ${prison.juv ? "juvie" : "prison"}.`,
+                  FL_I18N.L("CRIME_AND_RETURNED"),
+                  L("CRIME_AND_YOU_SENT_BACK_TO_WAS", { REPLACE: gift.replace(/^(a|an|some) /, "the "), FROM: from, PRONOUN_CAP: pronounCap }),
+                  L("CRIME_AND_I_SENT_BACK_THAT_MAILED", { GIFT: gift, SENDER: sender, VALUE: prison.juv ? "juvie" : "prison" }),
                 );
               },
             ],
-            ["Send a thank-you note", () => resolve(true)],
+            [L("CRIME_AND_SEND_A_THANK_YOU_NOTE"), () => resolve(true)],
           ],
         }),
       ),
@@ -3417,11 +3459,11 @@ function prisonMoment(kind, prisoner) {
   const place = prisoner.juv ? "juvie" : "prison";
   const scene = (level, title, lead, choices) =>
     jCard({
-      tag: prisoner.juv ? "Juvie" : "Prison",
+      tag: prisoner.juv ? FL_I18N.L("CRIME_AND_JUVIE_2") : FL_I18N.L("CRIME_AND_PRISON"),
       brick: true,
       iconSrc: LEV + level,
       title: title,
-      lead: `${lead}<br><br>What will you do?`,
+      lead: `${lead}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       surprise: true,
       choices: choices,
     });
@@ -3433,47 +3475,47 @@ function prisonMoment(kind, prisoner) {
   if (kind === "brawl") {
     return scene(
       "big-brawl.png",
-      "Big Brawl",
-      `Rival gangs just started a huge brawl in the ${prisoner.juv ? "rec room" : "prison yard"}.`,
+      L("PRISON_EVENTS_BIG_BRAWL"),
+      L("CRIME_AND_RIVAL_GANGS_JUST_STARTED_A", { VALUE: prisoner.juv ? L("CRIME_AND_REC_ROOM") : L("CRIME_AND_PRISON_YARD_3") }),
       [
         [
-          "Watch",
+          FL_I18N.L("SCHOOL_EVENTS_WATCH"),
           () => {
             if (chance(0.25)) {
               state.stats.Health = clamp(state.stats.Health - rint(4, 10));
               hurt();
               return pick2(
-                "Caught in it",
-                "You got hit by a flying tray while watching the brawl.",
-                "I got hurt watching a gang brawl.",
+                L("CRIME_AND_CAUGHT_IN_IT"),
+                L("CRIME_AND_YOU_GOT_HIT_BY_A"),
+                L("CRIME_AND_I_GOT_HURT_WATCHING_A"),
               );
             }
             pick2(
-              "Ringside seat",
-              "You watched the brawl from a safe distance.",
-              `I watched a gang brawl in ${place}.`,
+              L("CRIME_AND_RINGSIDE_SEAT"),
+              L("CRIME_AND_YOU_WATCHED_THE_BRAWL_FROM"),
+              L("CRIME_AND_I_WATCHED_A_GANG_BRAWL", { PLACE: place }),
             );
           },
         ],
         [
-          "Report it to a guard",
+          L("CRIME_AND_REPORT_IT_TO_A_GUARD"),
           () => {
             prisoner.behavior = clamp(prisoner.behavior + 6);
             prisoner.respect = clamp(prisoner.respect - 10);
             pick2(
-              "Snitch",
-              "The guards broke up the brawl. Some inmates saw you talking to them.",
-              "I reported a gang brawl to the guards.",
+              FL_I18N.L("COWORKER_EVENTS_SNITCH"),
+              L("CRIME_AND_THE_GUARDS_BROKE_UP_THE"),
+              L("CRIME_AND_I_REPORTED_A_GANG_BRAWL"),
             );
           },
         ],
         [
-          "Leave",
+          FL_I18N.L("MILEV_SEALS_LEAVE"),
           () =>
             pick2(
-              "Walked away",
-              "You slipped away before anyone noticed you.",
-              `I walked away from a gang brawl in ${place}.`,
+              L("ACCOUNT_SECURITY_WALKED_AWAY"),
+              L("CRIME_AND_YOU_SLIPPED_AWAY_BEFORE_ANYONE"),
+              L("CRIME_AND_I_WALKED_AWAY_FROM_A_2", { PLACE: place }),
             ),
         ],
       ],
@@ -3481,82 +3523,82 @@ function prisonMoment(kind, prisoner) {
   } else if (kind === "fiend") {
     return scene(
       "fiending.png",
-      "Fiending Freakshow",
-      `Your ${prisoner.juv ? "roommate" : "cellmate"} is going through withdrawal and acting really disturbing, screaming and clawing at the walls all night.`,
+      L("PRISON_EVENTS_FIENDING_FREAKSHOW"),
+      L("CRIME_AND_YOUR_IS_GOING_THROUGH_WITHDRAWAL", { VALUE: prisoner.juv ? "roommate" : "cellmate" }),
       [
         [
-          "Cry",
+          FL_I18N.L("KID_EVENTS_CRY"),
           () => {
             state.stats.Happiness = clamp(state.stats.Happiness - rint(3, 7));
-            pick2("Rough night", "You cried yourself to sleep.", `I cried myself to sleep in ${place}.`);
+            pick2(L("CRIME_AND_ROUGH_NIGHT"), L("CRIME_AND_YOU_CRIED_YOURSELF_TO_SLEEP_2"), L("CRIME_AND_I_CRIED_MYSELF_TO_SLEEP", { PLACE: place }));
           },
         ],
         [
-          "Help them",
+          L("CRIME_AND_HELP_THEM"),
           () => {
             prisoner.respect = clamp(prisoner.respect + 4);
             state.stats.Happiness = clamp(state.stats.Happiness + 2);
             pick2(
-              "Good deed",
-              "You calmed them down and got them some water.",
-              `I helped my ${prisoner.juv ? "roommate" : "cellmate"} through withdrawal.`,
+              L("CRIME_AND_GOOD_DEED"),
+              L("CRIME_AND_YOU_CALMED_THEM_DOWN_AND"),
+              L("CRIME_AND_I_HELPED_MY_THROUGH_WITHDRAWAL", { VALUE: prisoner.juv ? "roommate" : "cellmate" }),
             );
           },
         ],
         [
-          "Retaliate",
+          FL_I18N.L("CRIME_AND_RETALIATE"),
           () => {
             prisoner.respect = clamp(prisoner.respect + 3);
             prisoner.behavior = clamp(prisoner.behavior - 8);
             pick2(
-              "Lights out",
-              "You shoved them back into their bunk. A guard wrote you up.",
-              `I got written up for shoving my ${prisoner.juv ? "roommate" : "cellmate"}.`,
+              L("CRIME_AND_LIGHTS_OUT"),
+              L("CRIME_AND_YOU_SHOVED_THEM_BACK_INTO"),
+              L("CRIME_AND_I_GOT_WRITTEN_UP_FOR", { VALUE: prisoner.juv ? "roommate" : "cellmate" }),
             );
           },
         ],
       ],
     );
   } else if (kind === "call") {
-    return scene("prank-call.png", "Prank Call", "You've been given your weekly phone call.", [
+    return scene("prank-call.png", L("CRIME_AND_PRANK_CALL"), L("CRIME_AND_YOU_VE_BEEN_GIVEN_YOUR"), [
       [
-        "Prank call someone",
+        L("CRIME_AND_PRANK_CALL_SOMEONE"),
         () => {
           if (chance(0.4)) {
             prisoner.behavior = clamp(prisoner.behavior - 6);
             return pick2(
-              "Busted",
-              "A guard caught you prank calling and took away your phone privileges.",
-              "I got caught making a prank call in juvie.",
+              FL_I18N.L("WAR_AND_BUSTED"),
+              L("CRIME_AND_A_GUARD_CAUGHT_YOU_PRANK"),
+              L("CRIME_AND_I_GOT_CAUGHT_MAKING_A"),
             );
           }
           state.stats.Happiness = clamp(state.stats.Happiness + 4);
           pick2(
-            "Gotcha",
-            "You prank called a pizza place. It was hilarious.",
-            "I made a prank call from juvie.",
+            FL_I18N.L("WAR_AND_GOTCHA"),
+            L("CRIME_AND_YOU_PRANK_CALLED_A_PIZZA"),
+            L("CRIME_AND_I_MADE_A_PRANK_CALL"),
           );
         },
       ],
       [
-        "Report myself missing",
+        L("CRIME_AND_REPORT_MYSELF_MISSING"),
         () => {
           prisoner.behavior = clamp(prisoner.behavior - 10);
           pick2(
-            "Not funny",
-            "The police were not amused. Neither were the guards.",
-            "I called the police and reported myself missing from juvie.",
+            L("WAR_AND_NOT_FUNNY"),
+            L("CRIME_AND_THE_POLICE_WERE_NOT_AMUSED"),
+            L("CRIME_AND_I_CALLED_THE_POLICE_AND"),
           );
         },
       ],
       [
-        "Order food",
+        L("CRIME_AND_ORDER_FOOD"),
         () => {
           state.stats.Happiness = clamp(state.stats.Happiness + 3);
           pick2(
-            "Delivery",
-            "Somehow, a pizza actually showed up.",
-            "I used my phone call to order a pizza to juvie.",
+            FL_I18N.L("CRIME_AND_DELIVERY"),
+            L("CRIME_AND_SOMEHOW_A_PIZZA_ACTUALLY_SHOWED"),
+            L("CRIME_AND_I_USED_MY_PHONE_CALL"),
           );
         },
       ],
@@ -3564,38 +3606,38 @@ function prisonMoment(kind, prisoner) {
   } else if (kind === "bully") {
     return scene(
       "breakfast-bully.png",
-      "Breakfast Bully",
-      "A bigger kid in the cafeteria says you have to hand over your breakfast, or else.",
+      L("CRIME_AND_BREAKFAST_BULLY"),
+      L("CRIME_AND_A_BIGGER_KID_IN_THE"),
       [
         [
-          "Comply",
+          FL_I18N.L("MILEV_GREENBERETS_COMPLY"),
           () => {
             prisoner.respect = clamp(prisoner.respect - 6);
             state.stats.Happiness = clamp(state.stats.Happiness - 2);
             pick2(
-              "Hungry",
-              "You handed over your breakfast and went hungry.",
-              "I gave my breakfast to a bully in juvie.",
+              FL_I18N.L("CRIME_AND_HUNGRY"),
+              L("CRIME_AND_YOU_HANDED_OVER_YOUR_BREAKFAST"),
+              L("CRIME_AND_I_GAVE_MY_BREAKFAST_TO"),
             );
           },
         ],
         [
-          "Walk away",
+          L("MILEV_GREENBERETS_WALK_AWAY"),
           () => {
             if (chance(0.35)) {
               state.stats.Health = clamp(state.stats.Health - rint(3, 8));
               hurt();
               return pick2(
-                "Jumped",
-                "The bully jumped you when you walked away.",
-                "A bully jumped me in the juvie cafeteria.",
+                FL_I18N.L("CRIME_AND_JUMPED"),
+                L("CRIME_AND_THE_BULLY_JUMPED_YOU_WHEN"),
+                L("CRIME_AND_A_BULLY_JUMPED_ME_IN"),
               );
             }
             prisoner.respect = clamp(prisoner.respect + 3);
             pick2(
-              "Stood your ground",
-              "You walked away, and the bully left you alone.",
-              "I walked away from a bully in the juvie cafeteria.",
+              L("CRIME_AND_STOOD_YOUR_GROUND"),
+              L("CRIME_AND_YOU_WALKED_AWAY_AND_THE"),
+              L("CRIME_AND_I_WALKED_AWAY_FROM_A_3"),
             );
           },
         ],
@@ -3606,13 +3648,13 @@ function prisonMoment(kind, prisoner) {
   }
 }
 const HACK_RANDOM = [
-  ["A random club promoter", 300, 6000],
-  ["A random pimp", 500, 9000],
-  ["A random porn star", 1000, 15000],
-  ["A random venture capitalist", 5000, 60000],
-  ["A random drug dealer", 800, 12000],
-  ["A random lawyer", 2000, 25000],
-  ["A random celebrity", 10000, 90000],
+  [L("CRIME_AND_A_RANDOM_CLUB_PROMOTER"), 300, 6000],
+  [L("CRIME_AND_A_RANDOM_PIMP"), 500, 9000],
+  [L("CRIME_AND_A_RANDOM_PORN_STAR"), 1000, 15000],
+  [L("CRIME_AND_A_RANDOM_VENTURE_CAPITALIST"), 5000, 60000],
+  [L("CRIME_AND_A_RANDOM_DRUG_DEALER"), 800, 12000],
+  [L("CRIME_AND_A_RANDOM_LAWYER"), 2000, 25000],
+  [L("CRIME_AND_A_RANDOM_CELEBRITY"), 10000, 90000],
 ];
 const HACK_COLORS = ["#eb4333", "#37a557", "#4186f5", "#fabd05"];
 const hackSnd = (name) => {
@@ -3722,7 +3764,14 @@ function hackCard() {
       range: [value, text],
     })),
   ];
-  ev.innerHTML = `\n      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="jm-tag" style="margin-top:12px">Crime</div>\n      <h4><img src="crime/laptop.png" alt=""><span>Hack</span></h4>\n      <div class="lead">You're thinking about hacking into someone's bank account.</div>\n      <label class="hr-lab">Pick your victim:</label>\n      <div class="hr-sel"><select id="hkVictim">${choices.map((person, index) => `<option value="${index}">${person.random ? person.name : `${person.name} (${person.title})`}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="hkGo">Begin hack</button>`;
+  ev.innerHTML = `
+      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SETUP_AND_CRIME")}</div>
+      <h4><img src="crime/laptop.png" alt=""><span>${FL_I18N.L("CRIME_AND_HACK")}</span></h4>
+      <div class="lead">${FL_I18N.L("CRIME_AND_YOU_RE_THINKING_ABOUT_HACKING")}</div>
+      <label class="hr-lab">${FL_I18N.L("CRIME_AND_PICK_YOUR_VICTIM")}</label>
+      <div class="hr-sel"><select id="hkVictim">${choices.map((person, index) => `<option value="${index}">${person.random ? person.name : `${person.name} (${person.title})`}</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="hkGo">${FL_I18N.L("CRIME_AND_BEGIN_HACK")}</button>`;
   ev.style.overflow = "visible";
   const close = () => {
     evWrap.classList.remove("open");
@@ -3733,7 +3782,7 @@ function hackCard() {
     const target = choices[+document.getElementById("hkVictim").value];
     close();
     screen.classList.remove("open");
-    hackSnd("Keyboard");
+    hackSnd(FL_I18N.L("CRIME_AND_KEYBOARD"));
     setTimeout(() => hackGame(target), 250);
   };
   evWrap.classList.add("open");
@@ -3741,7 +3790,11 @@ function hackCard() {
 function hackGame(target) {
   target.__stages = hackStages(target);
   target.__stage = 1;
-  ev.innerHTML = `<div class="jm-tag" style="margin-top:12px">Crime</div>\n      <h4><span>Hack</span></h4>\n      <div class="lead">You have encountered a firewall!<br><br>Reconfigure the computer\'s logic pathways to bypass it before the system kicks you out.<br><br><b>Stage 1 of ${target.__stages}</b></div>\n      <div class="hk-time" id="hkTime">Time remaining: 15 seconds</div>\n      <canvas class="hk-board" id="hkBoard" width="1010" height="1010"></canvas>`;
+  ev.innerHTML = `<div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SETUP_AND_CRIME")}</div>
+      <h4><span>${FL_I18N.L("CRIME_AND_HACK")}</span></h4>
+      <div class="lead">${FL_I18N.L("CRIME_AND_YOU_HAVE_ENCOUNTERED_A_FIREWALL")}<br><br>${FL_I18N.L("CRIME_AND_RECONFIGURE_THE_COMPUTER_S_LOGIC")}<br><br><b>${FL_I18N.L("CRIME_AND_STAGE_1_OF", { STAGES: target.__stages })}</b></div>
+      <div class="hk-time" id="hkTime">${FL_I18N.L("CRIME_AND_TIME_REMAINING_15_SECONDS")}</div>
+      <canvas class="hk-board" id="hkBoard" width="1010" height="1010"></canvas>`;
   const board = document.getElementById("hkBoard");
   const ctx = board.getContext("2d");
   const timer = document.getElementById("hkTime");
@@ -3843,7 +3896,7 @@ function hackGame(target) {
     }
   })();
   const updateTimer = () => {
-    timer.textContent = `Time remaining: ${seconds} second${seconds === 1 ? "" : "s"}`;
+    timer.textContent = L("CRIME_AND_TIME_REMAINING_SECOND", { SECONDS: seconds, VALUE: seconds === 1 ? "" : "s" });
   };
   function endHack(win) {
     finished = true;
@@ -4017,18 +4070,18 @@ function finishHack(target, ok) {
       const gain = Math.round(rint(...target.range) * (1 + (stages - 1) * 0.35));
       state.money += gain;
       renderStats();
-      say(`I hacked into ${bankMine} bank account and stole ${usd(gain)}.`);
+      say(L("CRIME_AND_I_HACKED_INTO_BANK_ACCOUNT", { BANK_MINE: bankMine, USD: usd(gain) }));
       hackSnd("ComputerAccessSuccess");
       notice(
-        "Access Granted",
-        `You successfully hacked into ${bankName} bank account and stole ${usd(gain)}.`,
+        L("CRIME_AND_ACCESS_GRANTED"),
+        L("CRIME_AND_YOU_SUCCESSFULLY_HACKED_INTO_BANK", { BANK_NAME: bankName, USD: usd(gain) }),
       );
     } else {
-      say(`I tried to hack into ${bankMine} bank account, but the firewall kicked me out.`);
+      say(L("CRIME_AND_I_TRIED_TO_HACK_INTO", { BANK_MINE: bankMine }));
       hackSnd("ComputerAccessFailure");
       notice(
-        "Access Denied",
-        `The system kicked you out before you could get into ${bankName} bank account.`,
+        L("CRIME_AND_ACCESS_DENIED"),
+        L("CRIME_AND_THE_SYSTEM_KICKED_YOU_OUT", { BANK_NAME: bankName }),
       );
       if (chance(0.3)) {
         busted("hacking", 2);
@@ -4037,7 +4090,11 @@ function finishHack(target, ok) {
   }, 700);
 }
 function hackDots(stage) {
-  ev.innerHTML = `<div class="jm-tag" style="margin-top:12px">Crime</div>\n      <h4><span>Hack</span></h4>\n      <div class="lead">The firewall has a second lock.<br><br>Connect the dots in order, from 1 to ${8}, before the trace completes.<br><br><b>Stage ${stage.__stage} of ${stage.__stages}</b></div>\n      <div class="hk-time" id="hkDotsTime">Time remaining: 12 seconds</div>\n      <canvas id="hkDots" width="640" height="420" style="display:block;width:100%;max-width:620px;margin:8px auto;border:2px solid #2b2f36;border-radius:8px;background:#16171b;touch-action:none"></canvas>`;
+  ev.innerHTML = `<div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SETUP_AND_CRIME")}</div>
+      <h4><span>${FL_I18N.L("CRIME_AND_HACK")}</span></h4>
+      <div class="lead">${FL_I18N.L("CRIME_AND_THE_FIREWALL_HAS_A_SECOND")}<br><br>${FL_I18N.L("CRIME_AND_CONNECT_THE_DOTS_IN_ORDER", { VALUE: 8 })}<br><br><b>${FL_I18N.L("CRIME_AND_STAGE_OF", { STAGE: stage.__stage, STAGES: stage.__stages })}</b></div>
+      <div class="hk-time" id="hkDotsTime">${FL_I18N.L("CRIME_AND_TIME_REMAINING_12_SECONDS")}</div>
+      <canvas id="hkDots" width="640" height="420" style="display:block;width:100%;max-width:620px;margin:8px auto;border:2px solid #2b2f36;border-radius:8px;background:#16171b;touch-action:none"></canvas>`;
   const dotsCanvas = document.getElementById("hkDots");
   const ctx = dotsCanvas.getContext("2d");
   const timeEl = document.getElementById("hkDotsTime");
@@ -4093,7 +4150,7 @@ function hackDots(stage) {
       ctx.textBaseline = "middle";
       ctx.fillText(String(isOn + 1), dotX, dotY + 1);
     });
-    timeEl.textContent = `Time remaining: ${left} second${left === 1 ? "" : "s"}`;
+    timeEl.textContent = L("CRIME_AND_TIME_REMAINING_SECOND_2", { LEFT: left, VALUE: left === 1 ? "" : "s" });
   };
   const fail = () => {
     if (done) {
@@ -4146,39 +4203,43 @@ function hackDots(stage) {
 function hackQuestion(stage) {
   const bank = [
     {
-      q: "Which protocol encrypts traffic between a browser and a website?",
-      a: ["HTTPS", "FTP", "SMTP"],
+      q: L("CRIME_AND_WHICH_PROTOCOL_ENCRYPTS_TRAFFIC_BETWEEN"),
+      a: [FL_I18N.L("CRIME_AND_HTTPS"), "FTP", FL_I18N.L("CRIME_AND_SMTP")],
       ok: 0,
     },
     {
-      q: "What does 2FA stand for?",
-      a: ["Two-Factor Authentication", "Second Firewall Access", "Two-File Archive"],
+      q: L("CRIME_AND_WHAT_DOES_2FA_STAND_FOR"),
+      a: [L("CRIME_AND_TWO_FACTOR_AUTHENTICATION"), L("CRIME_AND_SECOND_FIREWALL_ACCESS"), L("CRIME_AND_TWO_FILE_ARCHIVE")],
       ok: 0,
     },
     {
-      q: "Which port is used by HTTPS by default?",
+      q: L("CRIME_AND_WHICH_PORT_IS_USED_BY"),
       a: ["21", "443", "8080"],
       ok: 1,
     },
     {
-      q: "What is the safest way to store a password?",
-      a: ["On a sticky note", "In a password manager", "In a group chat"],
+      q: L("CRIME_AND_WHAT_IS_THE_SAFEST_WAY"),
+      a: [L("CRIME_AND_ON_A_STICKY_NOTE"), L("CRIME_AND_IN_A_PASSWORD_MANAGER"), L("CRIME_AND_IN_A_GROUP_CHAT")],
       ok: 1,
     },
     {
-      q: "What does a firewall do?",
-      a: ["Filters network traffic", "Makes the CPU faster", "Backs up files"],
+      q: L("CRIME_AND_WHAT_DOES_A_FIREWALL_DO"),
+      a: [L("CRIME_AND_FILTERS_NETWORK_TRAFFIC"), L("CRIME_AND_MAKES_THE_CPU_FASTER"), L("CRIME_AND_BACKS_UP_FILES")],
       ok: 0,
     },
   ];
   const entry = bank[Math.floor(Math.random() * bank.length)];
-  ev.innerHTML = `<div class="jm-tag" style="margin-top:12px">Crime</div>\n      <h4><span>Hack</span></h4>\n      <div class="lead">The last lock is a security question.<br><br><b>${entry.q}</b><br><br><b>Stage ${stage.__stage} of ${stage.__stages}</b></div>\n      <div class="hk-time" id="hkQTime">Time remaining: 12 seconds</div>\n      <div id="hkAnswers" style="display:flex;flex-direction:column;gap:8px;margin:12px 0">${entry.a.map((option, index) => `<button class="jm-apply ev-btn gy" data-hkq="${index}">${option}</button>`).join("")}</div>`;
+  ev.innerHTML = `<div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SETUP_AND_CRIME")}</div>
+      <h4><span>${FL_I18N.L("CRIME_AND_HACK")}</span></h4>
+      <div class="lead">${FL_I18N.L("CRIME_AND_THE_LAST_LOCK_IS_A")}<br><br><b>${entry.q}</b><br><br><b>${FL_I18N.L("CRIME_AND_STAGE_OF", { STAGE: stage.__stage, STAGES: stage.__stages })}</b></div>
+      <div class="hk-time" id="hkQTime">${FL_I18N.L("CRIME_AND_TIME_REMAINING_12_SECONDS")}</div>
+      <div id="hkAnswers" style="display:flex;flex-direction:column;gap:8px;margin:12px 0">${entry.a.map((option, index) => `<button class="jm-apply ev-btn gy" data-hkq="${index}">${option}</button>`).join("")}</div>`;
   let left = 12;
   let done = false;
   const qTime = document.getElementById("hkQTime");
   const timer = setInterval(() => {
     left--;
-    qTime.textContent = `Time remaining: ${left} second${left === 1 ? "" : "s"}`;
+    qTime.textContent = L("CRIME_AND_TIME_REMAINING_SECOND_2", { LEFT: left, VALUE: left === 1 ? "" : "s" });
     if (left <= 0) {
       done = true;
       clearInterval(timer);
@@ -4203,14 +4264,14 @@ function hackQuestion(stage) {
   evWrap.classList.add("open");
 }
 const GTA_WITNESSES = [
-  "a construction worker",
+  L("HOUSING_CARS_A_CONSTRUCTION_WORKER"),
   "a jogger",
-  "an old lady",
+  L("CRIME_AND_AN_OLD_LADY"),
   "a mailman",
-  "a nosy neighbor",
-  "a security guard",
-  "a dog walker",
-  "a cab driver",
+  L("CRIME_AND_A_NOSY_NEIGHBOR"),
+  L("CRIME_AND_A_SECURITY_GUARD"),
+  L("CRIME_AND_A_DOG_WALKER"),
+  L("CRIME_AND_A_CAB_DRIVER"),
 ];
 const crimeSnd = (sound) => {
   if (sound === "MineExplosion") {
@@ -4226,8 +4287,8 @@ function gtaCard() {
   }
   if (!mods.infiniteGTA && state.gtaCount >= 4) {
     return notice(
-      "Laying low",
-      "You've already stolen 4 cars this year. Every cop in town is looking for you, so lay low until next year.",
+      L("CRIME_AND_LAYING_LOW"),
+      L("CRIME_AND_YOU_VE_ALREADY_STOLEN_4"),
       null,
       true,
     );
@@ -4241,7 +4302,14 @@ function gtaCard() {
       cars.push(newCar);
     }
   }
-  ev.innerHTML = `\n      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="jm-tag" style="margin-top:12px">Crime</div>\n      <h4><img src="crime/car-front.png" alt=""><span>Grand Theft Auto</span></h4>\n      <div class="lead">You see some vulnerable cars.</div>\n      <label class="hr-lab">Pick your vehicle:</label>\n      <div class="hr-sel"><select id="gtaCar">${cars.map((car, index) => `<option value="${index}">${carName(car)}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="gtaGo">Steal it</button>`;
+  ev.innerHTML = `
+      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SETUP_AND_CRIME")}</div>
+      <h4><img src="crime/car-front.png" alt=""><span>${FL_I18N.L("CRIME_AND_GRAND_THEFT_AUTO")}</span></h4>
+      <div class="lead">${FL_I18N.L("MAFIA_YOU_SEE_SOME_VULNERABLE_CARS")}</div>
+      <label class="hr-lab">${FL_I18N.L("MAFIA_PICK_YOUR_VEHICLE")}</label>
+      <div class="hr-sel"><select id="gtaCar">${cars.map((car, index) => `<option value="${index}">${carName(car)}</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="gtaGo">${FL_I18N.L("CRIME_AND_STEAL_IT")}</button>`;
   ev.style.overflow = "visible";
   const close = () => {
     evWrap.classList.remove("open");
@@ -4254,26 +4322,26 @@ function gtaCard() {
     close();
     state.gtaCount++;
     screen.classList.remove("open");
-    say("I prowled the streets.");
+    say(L("CRIME_AND_I_PROWLED_THE_STREETS"));
     const done = () => {
       chosen.stolen = true;
       state.cars.push(chosen);
       renderStats();
-      crimeSnd("Car");
-      say(`I stole a ${carLabel}!`);
-      notice("Let's go", `You successfully stole the ${carLabel}!`);
+      crimeSnd(FL_I18N.L("SPEND_EVENTS_CAR"));
+      say(FL_I18N.L("CRIME_AND_I_STOLE_A", { CAR_LABEL: carLabel }));
+      notice(L("CRIME_AND_LET_S_GO"), L("CRIME_AND_YOU_SUCCESSFULLY_STOLE_THE", { CAR_LABEL: carLabel }));
     };
     const caught = () => {
       if (mods.neverCaught) {
         return done();
       }
-      crimeSnd("Cops");
-      say(`I tried to steal a ${carLabel} but the cops arrived before I could get it started!`);
+      crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS"));
+      say(L("CRIME_AND_I_TRIED_TO_STEAL_A", { CAR_LABEL: carLabel }));
       notice(
-        "Yikes",
-        `You tried to steal the ${carLabel} but ${pickR(GTA_WITNESSES)} saw you and called the cops before you could get it started!`,
+        FL_I18N.L("CRIME_AND_YIKES"),
+        L("CRIME_AND_YOU_TRIED_TO_STEAL_THE", { CAR_LABEL: carLabel, PICK_R: pickR(GTA_WITNESSES) }),
       );
-      busted("grand theft auto", 3);
+      busted(L("CRIME_AND_GRAND_THEFT_AUTO_2"), 3);
     };
     const roll = Math.random();
     if (roll < 0.45) {
@@ -4285,15 +4353,15 @@ function gtaCard() {
         () =>
           tagCard({
             iconSrc: "emoji/1f975.png",
-            title: "Grand Theft Auto",
-            lead: `You're having a hard time getting the ${carLabel} started and are beginning to get nervous.<br><br>What will you do?`,
+            title: L("CRIME_AND_GRAND_THEFT_AUTO"),
+            lead: `${FL_I18N.L("CRIME_AND_YOU_RE_HAVING_A_HARD", { CAR_LABEL: carLabel })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
             choices: [
-              ["Keep trying", () => (chance(0.5) ? done() : caught())],
+              [L("KID_EVENTS_KEEP_TRYING"), () => (chance(0.5) ? done() : caught())],
               [
-                "Flee the scene",
+                L("CRIME_AND_FLEE_THE_SCENE"),
                 () => {
-                  say(`I fled the scene before I could steal the ${carLabel}.`);
-                  notice("Phew", `You fled the scene before anyone saw you trying to steal the ${carLabel}.`);
+                  say(L("CRIME_AND_I_FLED_THE_SCENE_BEFORE", { CAR_LABEL: carLabel }));
+                  notice(FL_I18N.L("CRIME_AND_PHEW"), L("CRIME_AND_YOU_FLED_THE_SCENE_BEFORE", { CAR_LABEL: carLabel }));
                 },
               ],
             ],
@@ -4312,36 +4380,36 @@ const BURGLE_ITEMS = [
   ["computer", "imac", 250, 3500],
   ["laptop", "laptop", 200, 3200],
   ["guitar", "guitar", 80, 6000],
-  ["teddy bear", "teddy", 5, 90],
-  ["stack of cash", "dollar-bill", 40, 9000],
+  [L("CRIME_AND_TEDDY_BEAR"), "teddy", 5, 90],
+  [L("CRIME_AND_STACK_OF_CASH"), "dollar-bill", 40, 9000],
 ];
 const BURGLE_OWNERS = [
-  ["nut picker", 0.2],
+  [L("CRIME_AND_NUT_PICKER"), 0.2],
   ["DJ", 0.55],
-  ["bus driver", 0.25],
+  [L("CRIME_AND_BUS_DRIVER"), 0.25],
   ["hipster", 0.35],
-  ["local politician", 0.8],
-  ["retired teacher", 0.3],
-  ["plastic surgeon", 0.95],
-  ["college student", 0.1],
+  [L("CRIME_AND_LOCAL_POLITICIAN"), 0.8],
+  [L("CRIME_AND_RETIRED_TEACHER"), 0.3],
+  [L("CRIME_AND_PLASTIC_SURGEON"), 0.95],
+  [L("JOBS_AND_COLLEGE_STUDENT"), 0.1],
   ["dentist", 0.75],
-  ["real estate agent", 0.6],
+  [L("CRIME_AND_REAL_ESTATE_AGENT"), 0.6],
   ["nurse", 0.45],
-  ["construction worker", 0.35],
+  [L("CRIME_AND_CONSTRUCTION_WORKER"), 0.35],
   ["lawyer", 0.85],
   ["librarian", 0.3],
   ["influencer", 0.65],
-  ["tech entrepreneur", 0.9],
+  [L("CRIME_AND_TECH_ENTREPRENEUR"), 0.9],
   ["pastor", 0.3],
-  ["dog walker", 0.2],
-  ["mail carrier", 0.3],
-  ["pro athlete", 1],
-  ["fry cook", 0.15],
+  [L("CRIME_AND_DOG_WALKER"), 0.2],
+  [L("CRIME_AND_MAIL_CARRIER"), 0.3],
+  [L("CRIME_AND_PRO_ATHLETE"), 1],
+  [L("CRIME_AND_FRY_COOK"), 0.15],
   ["stockbroker", 0.9],
-  ["yoga instructor", 0.4],
-  ["bounty hunter", 0.5],
+  [L("JOBS_AND_YOGA_INSTRUCTOR"), 0.4],
+  [L("CRIME_AND_BOUNTY_HUNTER"), 0.5],
   ["mime", 0.1],
-  ["crossing guard", 0.2],
+  [L("CRIME_AND_CROSSING_GUARD"), 0.2],
   ["dermatologist", 0.8],
 ];
 const BURGLARY_MAZES = [
@@ -4386,7 +4454,7 @@ const listAnd = (list) =>
     ? list.join("")
     : list.length === 2
       ? list.join(" and ")
-      : `${list.slice(0, -1).join(", ")}, and ${list[list.length - 1]}`;
+      : FL_I18N.L("CRIME_AND_AND", { JOIN: list.slice(0, -1).join(", "), LIST: list[list.length - 1] });
 const anArt = (word) => (/^[aeiou]/i.test(word) ? "an " : "a ") + word;
 function burgleHomes() {
   if (
@@ -4410,7 +4478,7 @@ function burgleHomes() {
     const tier = Math.max(0, Math.min(2, Math.floor(wealth * 3 + Math.random() * 0.8 - 0.4)));
     homes.push({
       occ: owner,
-      home: `the ${owner}'s home`,
+      home: L("CRIME_AND_THE_S_HOME", { OWNER: owner }),
       w: wealth,
       tier: tier,
       owner: tier > 0 || chance(0.5),
@@ -4436,9 +4504,16 @@ function burgleHomes() {
 function burglaryCard(who) {
   const homes2 = burgleHomes();
   if (!homes2.length) {
-    return notice("Burglary", "You are unable to find any homes to burgle.", null, true);
+    return notice(FL_I18N.L("CRIME_AND_BURGLARY"), L("CRIME_AND_YOU_ARE_UNABLE_TO_FIND"), null, true);
   }
-  ev.innerHTML = `\n      <div class="jm-x" id="propX" style="left:-14px;top:-14px">${X_RED}</div>\n      <div class="jm-tag" style="margin-top:12px">Crime</div>\n      <h4><img src="crime/raccoon.png" alt=""><span>Burglary</span></h4>\n      <div class="lead">You're thinking about burgling a home.</div>\n      <label class="hr-lab">Pick a home:</label>\n      <div class="hr-sel"><select id="bgHome">${homes2.map((home, index) => `<option value="${index}">${capFirst(home.home)}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="bgGo">Burgle the home</button>`;
+  ev.innerHTML = `
+      <div class="jm-x" id="propX" style="left:-14px;top:-14px">${X_RED}</div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SETUP_AND_CRIME")}</div>
+      <h4><img src="crime/raccoon.png" alt=""><span>${FL_I18N.L("CRIME_AND_BURGLARY")}</span></h4>
+      <div class="lead">${FL_I18N.L("CRIME_AND_YOU_RE_THINKING_ABOUT_BURGLING")}</div>
+      <label class="hr-lab">${FL_I18N.L("CRIME_AND_PICK_A_HOME")}</label>
+      <div class="hr-sel"><select id="bgHome">${homes2.map((home, index) => `<option value="${index}">${capFirst(home.home)}</option>`).join("")}</select></div>
+      <button class="jm-apply ev-btn" id="bgGo">${FL_I18N.L("CRIME_AND_BURGLE_THE_HOME")}</button>`;
   ev.classList.remove("death18");
   ev.style.overflow = "visible";
   const closeCard = () => {
@@ -4459,7 +4534,7 @@ function burglaryGame(home, onDone, loot = {}) {
   if (owned.includes(home)) {
     owned.splice(owned.indexOf(home), 1);
   }
-  const header = `I decided to burgle ${home.home}!`;
+  const header = L("CRIME_AND_I_DECIDED_TO_BURGLE", { HOME: home.home });
   const maze = BURGLARY_MAZES[home.maze];
   const [wallColor, wallStroke] = BURGLARY_WALLS[home.wall];
   let rows = maze.rows.slice();
@@ -4613,7 +4688,11 @@ function burglaryGame(home, onDone, loot = {}) {
   ];
   let phase = 0;
   let phaseTime = 0;
-  ev.innerHTML = `<div class="jcw bgl"><div class="jm-tag" style="margin-top:12px">${loot.tag || "Crime"}</div>\n      <h4><img src="${loot.icon || "crime/raccoon.png"}" alt=""><span>${loot.title || "Burglary"}</span></h4>\n      <div class="lead">${loot.lead || `Steal as many items as you can from ${home.home} and escape without being caught!`}<br><br>Swipe to change directions!</div>\n      <canvas class="bgl-board"></canvas>\n      <div class="bgl-got"><b>${loot.gotLabel || "Collected items:"}</b><span id="bgGot"></span></div></div>`;
+  ev.innerHTML = `<div class="jcw bgl"><div class="jm-tag" style="margin-top:12px">${loot.tag || FL_I18N.L("SETUP_AND_CRIME")}</div>
+      <h4><img src="${loot.icon || "crime/raccoon.png"}" alt=""><span>${loot.title || FL_I18N.L("CRIME_AND_BURGLARY")}</span></h4>
+      <div class="lead">${loot.lead || L("CRIME_AND_STEAL_AS_MANY_ITEMS_AS", { HOME: home.home })}<br><br>${FL_I18N.L("CRIME_AND_SWIPE_TO_CHANGE_DIRECTIONS")}</div>
+      <canvas class="bgl-board"></canvas>
+      <div class="bgl-got"><b>${loot.gotLabel || L("CRIME_AND_COLLECTED_ITEMS")}</b><span id="bgGot"></span></div></div>`;
   ev.classList.remove("death18");
   ev.style.overflow = "";
   const board = ev.querySelector(".bgl-board");
@@ -4816,7 +4895,7 @@ function burglaryGame(home, onDone, loot = {}) {
     if (npc.type === "dog") {
       if (now - npc.bark > 2500) {
         npc.bark = now;
-        crimeSnd("Bark");
+        crimeSnd(FL_I18N.L("CRIME_AND_BARK"));
       }
       if (!barked && !over) {
         barked = true;
@@ -4832,7 +4911,7 @@ function burglaryGame(home, onDone, loot = {}) {
         }
       }
     } else if (!npc.aware) {
-      crimeSnd("Scream");
+      crimeSnd(FL_I18N.L("FAMILY_EVENTS_SCREAM"));
     }
     npc.aware = true;
     npc.seen = now;
@@ -4892,7 +4971,7 @@ function burglaryGame(home, onDone, loot = {}) {
     if (over) {
       return;
     }
-    crimeSnd("Cops");
+    crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS"));
     paused++;
     const cop = makeNpc("cop", [exitRow, exit], {
       dur: 250,
@@ -5009,24 +5088,24 @@ function burglaryGame(home, onDone, loot = {}) {
         state.housesBurgled = (state.housesBurgled || 0) + 1;
         state.burgleLoot = (state.burgleLoot || 0) + total;
         if (onDone) {
-          say(`${header} I stole ${listed}.`);
+          say(FL_I18N.L("CRIME_AND_I_STOLE", { HEADER: header, LISTED: listed }));
           return onDone(total, listed, home);
         } else {
           state.money += total;
           renderStats();
-          say(`${header} I stole ${listed}, and the pawn shop gave me ${usd(total)} for it.`);
+          say(L("CRIME_AND_I_STOLE_AND_THE_PAWN", { HEADER: header, LISTED: listed, USD: usd(total) }));
           return notice(
-            "Burglary",
-            `You burgled ${home.home} and stole ${listed}!<br><br>The pawn shop gave you ${usd(total)} for the loot.`,
+            FL_I18N.L("CRIME_AND_BURGLARY"),
+            `${FL_I18N.L("CRIME_AND_YOU_BURGLED_AND_STOLE", { HOME: home.home, LISTED: listed })}<br><br>${FL_I18N.L("CRIME_AND_THE_PAWN_SHOP_GAVE_YOU", { USD: usd(total) })}`,
             null,
             true,
           );
         }
       } else {
-        say(`${header} I escaped without stealing anything.`);
+        say(L("CRIME_AND_I_ESCAPED_WITHOUT_STEALING_ANYTHING", { HEADER: header }));
         return notice(
-          "Burglary",
-          `You escaped from ${home.home} without stealing anything or being caught.`,
+          FL_I18N.L("CRIME_AND_BURGLARY"),
+          L("CRIME_AND_YOU_ESCAPED_FROM_WITHOUT_STEALING", { HOME: home.home }),
           null,
           true,
         );
@@ -5035,26 +5114,26 @@ function burglaryGame(home, onDone, loot = {}) {
     if (who.type === "dog" && chance(0.5)) {
       state.stats.Health = clamp(state.stats.Health - rint(4, 12));
       renderStats();
-      say(`${header} Their dog caught me, but I managed to flee before the cops arrived.`);
+      say(L("CRIME_AND_THEIR_DOG_CAUGHT_ME_BUT", { HEADER: header }));
       return notice(
-        "Burglary",
-        `The ${home.occ}'s dog caught you!<br><br>You managed to flee before the cops arrived.`,
+        FL_I18N.L("CRIME_AND_BURGLARY"),
+        `${FL_I18N.L("CRIME_AND_THE_S_DOG_CAUGHT_YOU_2", { OCC: home.occ })}<br><br>${FL_I18N.L("CRIME_AND_YOU_MANAGED_TO_FLEE_BEFORE")}`,
         null,
         true,
       );
     }
     const msg =
       who.type === "owner"
-        ? "The homeowner caught you and turned you into the cops!"
+        ? L("CRIME_AND_THE_HOMEOWNER_CAUGHT_YOU_AND")
         : who.type === "dog"
-          ? `The ${home.occ}'s dog caught you and drew the attention of the cops!`
+          ? L("CRIME_AND_THE_S_DOG_CAUGHT_YOU", { OCC: home.occ })
           : barked
-            ? `The ${home.occ}'s dog barked and alerted the police!<br><br>The police officer caught you!`
-            : "The police officer caught you!";
+            ? `${FL_I18N.L("CRIME_AND_THE_S_DOG_BARKED_AND", { OCC: home.occ })}<br><br>${FL_I18N.L("CRIME_AND_THE_POLICE_OFFICER_CAUGHT_YOU")}`
+            : L("CRIME_AND_THE_POLICE_OFFICER_CAUGHT_YOU");
     say(
-      `${header} ${who.type === "owner" ? "The homeowner" : who.type === "dog" ? "Their dog" : "A police officer"} caught me in the act.`,
+      L("CRIME_AND_CAUGHT_ME_IN_THE_ACT", { HEADER: header, VALUE: who.type === "owner" ? L("CRIME_AND_THE_HOMEOWNER") : who.type === "dog" ? L("CRIME_AND_THEIR_DOG") : L("CRIME_AND_A_POLICE_OFFICER") }),
     );
-    notice("Busted!", msg, null, true);
+    notice(FL_I18N.L("CRIME_AND_BUSTED"), msg, null, true);
     state.record++;
     arrest("burglary");
   }
@@ -5120,7 +5199,13 @@ function crimePickCard({
   go: pickers,
   sel: picked = [],
 }) {
-  ev.innerHTML = `\n      <div class="jm-x" id="propX" style="left:-14px;top:-14px">${X_RED}</div>\n      <div class="jm-tag" style="margin-top:12px">Crime</div>\n      <h4><img src="crime/${/\.(png|svg|webp)$/.test(icon) ? icon : icon + ".png"}" alt=""><span>${title}</span></h4>\n      <div class="lead">${lead}</div>\n      ${rows.map(([label, opts], index) => `<label class="hr-lab">${label}</label>\n      <div class="hr-sel"><select data-pk="${index}">${opts.map((option, value) => `<option value="${value}"${picked[index] === value ? " selected" : ""}>${option}</option>`).join("")}</select></div>`).join("")}\n      <button class="jm-apply ev-btn" id="cpGo">${choices}</button>`;
+  ev.innerHTML = `
+      <div class="jm-x" id="propX" style="left:-14px;top:-14px">${X_RED}</div>
+      <div class="jm-tag" style="margin-top:12px">${FL_I18N.L("SETUP_AND_CRIME")}</div>
+      <h4><img src="crime/${/\.(png|svg|webp)$/.test(icon) ? icon : icon + ".png"}" alt=""><span>${title}</span></h4>
+      <div class="lead">${lead}</div>
+      ${rows.map(([label, opts], index) => `<label class="hr-lab">${label}</label>\n      <div class="hr-sel"><select data-pk="${index}">${opts.map((option, value) => `<option value="${value}"${picked[index] === value ? " selected" : ""}>${option}</option>`).join("")}</select></div>`).join("")}
+      <button class="jm-apply ev-btn" id="cpGo">${choices}</button>`;
   ev.classList.remove("death18");
   ev.style.overflow = "visible";
   const close = () => {
@@ -5208,49 +5293,49 @@ const ARSON_FX = [
 const ARSON_OPTIONS = [
   {
     tier: 0,
-    t: "Small Fire",
-    s: "Torch a car, a dumpster or a field",
+    t: L("CRIME_AND_SMALL_FIRE"),
+    s: L("CRIME_AND_TORCH_A_CAR_A_DUMPSTER"),
     ico: "trash-can",
     need: 0,
   },
   {
     tier: 1,
-    t: "Building Fire",
-    s: "Burn down a home or a business",
+    t: L("CRIME_AND_BUILDING_FIRE"),
+    s: L("CRIME_AND_BURN_DOWN_A_HOME_OR"),
     ico: "house",
     need: 0,
   },
   {
     tier: 2,
-    t: "Big Blaze",
-    s: "Torch somewhere packed with people",
+    t: L("CRIME_AND_BIG_BLAZE"),
+    s: L("CRIME_AND_TORCH_SOMEWHERE_PACKED_WITH_PEOPLE"),
     ico: "office-building",
     need: 25,
   },
   {
     tier: 3,
-    t: "Infamous Landmark",
-    s: "Burn a famous landmark to the ground",
+    t: L("CRIME_AND_INFAMOUS_LANDMARK"),
+    s: L("CRIME_AND_BURN_A_FAMOUS_LANDMARK_TO"),
     ico: "classical-building",
     need: 60,
   },
   {
     tier: -1,
-    t: "Random Fire",
-    s: "Let fate pick a target",
+    t: L("CRIME_AND_RANDOM_FIRE"),
+    s: L("CRIME_AND_LET_FATE_PICK_A_TARGET"),
     ico: "fire",
     need: 0,
   },
 ];
 const ARSON_NICKS = [
-  "The Midnight Torch",
-  "The Firebug",
-  "The Matchstick Menace",
-  "The Inferno",
-  "The Phantom Arsonist",
-  "The Blaze",
-  "Captain Kindling",
-  "The Human Torch",
+  L("CRIME_AND_THE_MIDNIGHT_TORCH"),
+  L("CRIME_AND_THE_FIREBUG"),
+  L("CRIME_AND_THE_MATCHSTICK_MENACE"),
+  L("CRIME_AND_THE_INFERNO"),
+  L("CRIME_AND_THE_PHANTOM_ARSONIST"),
+  L("CRIME_AND_THE_BLAZE"),
+  L("CRIME_AND_CAPTAIN_KINDLING"),
+  L("CRIME_AND_THE_HUMAN_TORCH"),
 ];
 const arsonRec = () =>
   (state.arsonRec ||= {
@@ -5271,17 +5356,17 @@ const counts = (n, word) => `${n} ${n === 1 ? "count" : "counts"} of ${word}`;
 const people = (n, word) => `${n} ${n === 1 ? "person" : "people"} ${word}`;
 function openArson() {
   const rec = arsonRec();
-  sTitle.textContent = "ARSON";
+  sTitle.textContent = FL_I18N.L("CRIME_AND_ARSON_2");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openCrime;
   const iconPath = (name) => `crime/arson/ui/${name}.png`;
   const statRow = (icon, label, value) =>
     `<div class="row arson-stat"><img src="${icon}"><div class="t"><b>${label}</b><span>${value}</span></div></div>`;
-  sList.innerHTML = `<div class="sec">Reputation</div><div class="row arson-stat"><img src="${iconPath("fire")}"><div class="t"><b>Notoriety</b>${sBar("", rec.noto)}</div></div>${statRow(iconPath("newspaper"), "Media Nickname", rec.nick || (rec.noto >= 30 ? "" : "The media has not noticed you yet"))}<div class="sec">Arson Record</div>${statRow(iconPath("fire-truck"), "Fires Set", rec.fires.toLocaleString("en-US"))}${statRow(iconPath("money-flying"), "Estimated Damage", usd(rec.dmg))}${statRow(iconPath("skull"), "Kills", rec.kills.toLocaleString("en-US"))}${statRow(iconPath("ambulance"), "Injuries", rec.inj.toLocaleString("en-US"))}${statRow(iconPath("siren"), "Times Arrested", rec.arrests)}<div class="sec">Light a Fire</div>${ARSON_OPTIONS.map(
+  sList.innerHTML = `<div class="sec">${FL_I18N.L("CRIME_AND_REPUTATION")}</div><div class="row arson-stat"><img src="${iconPath("fire")}"><div class="t"><b>${FL_I18N.L("CRIME_AND_NOTORIETY")}</b>${sBar("", rec.noto)}</div></div>${statRow(iconPath("newspaper"), L("CRIME_AND_MEDIA_NICKNAME"), rec.nick || (rec.noto >= 30 ? "" : L("CRIME_AND_THE_MEDIA_HAS_NOT_NOTICED")))}<div class="sec">${FL_I18N.L("CRIME_AND_ARSON_RECORD")}</div>${statRow(iconPath("fire-truck"), L("CRIME_AND_FIRES_SET"), rec.fires.toLocaleString("en-US"))}${statRow(iconPath("money-flying"), L("CRIME_AND_ESTIMATED_DAMAGE"), usd(rec.dmg))}${statRow(iconPath("skull"), FL_I18N.L("CRIME_AND_KILLS"), rec.kills.toLocaleString("en-US"))}${statRow(iconPath("ambulance"), FL_I18N.L("CRIME_AND_INJURIES"), rec.inj.toLocaleString("en-US"))}${statRow(iconPath("siren"), L("CRIME_AND_TIMES_ARRESTED"), rec.arrests)}<div class="sec">${FL_I18N.L("CRIME_AND_LIGHT_A_FIRE")}</div>${ARSON_OPTIONS.map(
     (def, row) => {
       const locked = rec.noto < def.need;
-      return `<div class="row${locked ? " dis" : ""}" data-ar="${row}"><img src="${iconPath(def.ico)}"><div class="t"><b>${def.t}</b><span>${locked ? `Requires ${def.need}% notoriety` : def.s}</span></div>${locked ? "" : DOTS}</div>`;
+      return `<div class="row${locked ? " dis" : ""}" data-ar="${row}"><img src="${iconPath(def.ico)}"><div class="t"><b>${def.t}</b><span>${locked ? L("CRIME_AND_REQUIRES_NOTORIETY", { NEED: def.need }) : def.s}</span></div>${locked ? "" : DOTS}</div>`;
     },
   ).join("")}`;
   sList.scrollTop = 0;
@@ -5304,11 +5389,11 @@ function arsonArrest() {
     chargeList.push(counts(pend.kills, "murder"));
   }
   if (pend.inj) {
-    chargeList.push(counts(pend.inj, "aggravated assault"));
+    chargeList.push(counts(pend.inj, L("CRIME_AND_AGGRAVATED_ASSAULT")));
   }
   const key =
     chargeList.length > 2
-      ? `${chargeList.slice(0, -1).join(", ")}, and ${chargeList[chargeList.length - 1]}`
+      ? FL_I18N.L("CRIME_AND_AND_2", { JOIN: chargeList.slice(0, -1).join(", "), CHARGE_LIST: chargeList[chargeList.length - 1] })
       : chargeList.join(" and ");
   CHARGES[key] = [
     Math.min(60, 1 + times + pend.kills * 12 + pend.inj),
@@ -5342,8 +5427,8 @@ function arsonCard(tierWanted = -1) {
   const fx = ARSON_FX[tier];
   const choose = (kind) => {
     if (kind === 3) {
-      say(`I decided not to set ${theName} on fire.`);
-      return notice("Arson", `You decided to leave ${theName} alone.`, null, true);
+      say(L("CRIME_AND_I_DECIDED_NOT_TO_SET", { THE_NAME: theName }));
+      return notice(FL_I18N.L("CRIME_AND_ARSON"), L("CRIME_AND_YOU_DECIDED_TO_LEAVE_ALONE", { THE_NAME: theName }), null, true);
     }
     crimeSnd("FlashlightOn");
     const [low, mid, high] = ARSON_ODDS[kind];
@@ -5375,46 +5460,46 @@ function arsonCard(tierWanted = -1) {
         setTimeout(siren, 120);
       }
       if (kills || inj) {
-        setTimeout(() => crimeSnd("Scream"), 900);
+        setTimeout(() => crimeSnd(FL_I18N.L("FAMILY_EVENTS_SCREAM")), 900);
       }
       const victimLine =
         kills && inj
-          ? `${people(inj, inj === 1 ? "was" : "were")} injured and ${people(kills, kills === 1 ? "was" : "were")} killed in the fire.`
+          ? L("CRIME_AND_INJURED_AND_KILLED_IN_THE", { PEOPLE: people(inj, inj === 1 ? "was" : "were"), PEOPLE_2: people(kills, kills === 1 ? "was" : "were") })
           : kills
-            ? `${people(kills, kills === 1 ? "was" : "were")} killed in the fire.`
+            ? L("CRIME_AND_KILLED_IN_THE_FIRE", { PEOPLE: people(kills, kills === 1 ? "was" : "were") })
             : inj
-              ? `${people(inj, inj === 1 ? "was" : "were")} injured in the fire.`
+              ? L("CRIME_AND_INJURED_IN_THE_FIRE", { PEOPLE: people(inj, inj === 1 ? "was" : "were") })
               : "";
       say(
-        `I set ${theName} on fire${kind === 1 ? " and poured more fuel on it" : kind === 2 ? " and stayed to watch it burn" : ""}.${victimLine ? " " + victimLine : ""}`,
+        L("CRIME_AND_I_SET_ON_FIRE", { THE_NAME: theName, VALUE: kind === 1 ? FL_I18N.L("CRIME_AND_AND_POURED_MORE_FUEL_ON") : kind === 2 ? FL_I18N.L("CRIME_AND_AND_STAYED_TO_WATCH_IT") : "", VALUE_2: victimLine ? " " + victimLine : "" }),
       );
       const fuelLine =
         kind === 1
-          ? "<br><br>The extra fuel made the fire even bigger."
+          ? `<br><br>${FL_I18N.L("CRIME_AND_THE_EXTRA_FUEL_MADE_THE")}`
           : kind === 2
-            ? "<br><br>You stayed and watched it burn."
+            ? `<br><br>${FL_I18N.L("CRIME_AND_YOU_STAYED_AND_WATCHED_IT")}`
             : "";
       openArson();
       notice(
-        "Arson",
-        `${picked.ok}${fuelLine}<br><br>The fire caused an estimated ${usd(dmg)} in damage.${victimLine ? "<br><br>" + victimLine : ""}`,
+        FL_I18N.L("CRIME_AND_ARSON"),
+        `${picked.ok}${fuelLine}<br><br>${FL_I18N.L("CRIME_AND_THE_FIRE_CAUSED_AN_ESTIMATED", { USD: usd(dmg), VALUE: victimLine ? "<br><br>" + victimLine : "" })}`,
         null,
         true,
       );
       if (!rec.nick && rec.noto >= 30) {
         rec.nick = pickR(ARSON_NICKS);
         notice(
-          "Breaking News",
-          `The media has started calling you "${rec.nick}" after your string of fires.`,
+          L("CRIME_AND_BREAKING_NEWS"),
+          L("CRIME_AND_THE_MEDIA_HAS_STARTED_CALLING", { NICK: rec.nick }),
           () => {
-            crimeSnd("Stamp");
+            crimeSnd(FL_I18N.L("BUSINESSES_AND_STAMP"));
             openArson();
           },
         );
       } else if ((noto < 25 && rec.noto >= 25) || (noto < 60 && rec.noto >= 60)) {
         notice(
-          "Notoriety",
-          "Your notoriety as an arsonist is growing. Bigger targets are now within reach.",
+          FL_I18N.L("CRIME_AND_NOTORIETY"),
+          L("CRIME_AND_YOUR_NOTORIETY_AS_AN_ARSONIST"),
           () => openArson(),
         );
       }
@@ -5425,28 +5510,28 @@ function arsonCard(tierWanted = -1) {
       hurt();
       renderStats();
       if (state.stats.Health <= 0) {
-        say(`I burned to death trying to set ${theName} on fire.`);
+        say(L("CRIME_AND_I_BURNED_TO_DEATH_TRYING", { THE_NAME: theName }));
         return notice(
-          "Arson",
-          `The flames flared up and engulfed you while you were setting ${theName} on fire!`,
-          () => die(`burns from setting ${theName} on fire`),
+          FL_I18N.L("CRIME_AND_ARSON"),
+          L("CRIME_AND_THE_FLAMES_FLARED_UP_AND", { THE_NAME: theName }),
+          () => die(L("CRIME_AND_BURNS_FROM_SETTING_ON_FIRE", { THE_NAME: theName })),
           true,
         );
       } else {
-        say(`I badly burned myself trying to set ${theName} on fire.`);
+        say(L("CRIME_AND_I_BADLY_BURNED_MYSELF_TRYING", { THE_NAME: theName }));
         return notice(
-          "Ouch",
-          `The flames flared up and you badly burned yourself trying to set ${theName} on fire!`,
+          FL_I18N.L("RELATIONSHIPS_AND_OUCH"),
+          L("CRIME_AND_THE_FLAMES_FLARED_UP_AND_2", { THE_NAME: theName }),
           null,
           true,
         );
       }
     } else if (roll < cut1 + mid + high) {
-      say(`I tried to set ${theName} on fire, but it would not catch.`);
-      return notice("Arson", `You tried to set ${theName} on fire, but it just would not catch.`, null, true);
+      say(L("CRIME_AND_I_TRIED_TO_SET_ON", { THE_NAME: theName }));
+      return notice(FL_I18N.L("CRIME_AND_ARSON"), L("CRIME_AND_YOU_TRIED_TO_SET_ON", { THE_NAME: theName }), null, true);
     } else {
-      say(`I was caught trying to set ${theName} on fire.`);
-      notice("Busted!", pickR(ARSON_CAUGHT).replace("{n}", picked.n), null, true);
+      say(L("CRIME_AND_I_WAS_CAUGHT_TRYING_TO", { THE_NAME: theName }));
+      notice(FL_I18N.L("CRIME_AND_BUSTED"), pickR(ARSON_CAUGHT).replace("{n}", picked.n), null, true);
       screen.classList.remove("open");
       arsonArrest();
       return;
@@ -5454,13 +5539,13 @@ function arsonCard(tierWanted = -1) {
   };
   tagCard({
     iconSrc: "crime/fire.png",
-    title: "Arson",
-    lead: `${picked.d}<br><br>What will you do?`,
+    title: FL_I18N.L("CRIME_AND_ARSON"),
+    lead: `${picked.d}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
     choices: [
-      [`Set ${theName} on fire`, () => choose(0)],
-      ["Pour more fuel on it", () => choose(1)],
-      ["Watch it burn", () => choose(2)],
-      ["Leave it alone", () => choose(3)],
+      [L("CRIME_AND_SET_ON_FIRE", { THE_NAME: theName }), () => choose(0)],
+      [L("CRIME_AND_POUR_MORE_FUEL_ON_IT"), () => choose(1)],
+      [L("CRIME_AND_WATCH_IT_BURN"), () => choose(2)],
+      [L("MILEV_RESCUESWIMMERS_LEAVE_IT_ALONE"), () => choose(3)],
     ],
   });
 }
@@ -5470,15 +5555,15 @@ function kidnapCard() {
     .slice(0, 8);
   crimePickCard({
     icon: "chains",
-    title: "Kidnapping",
-    lead: "You're thinking about kidnapping someone and holding them for ransom.",
+    title: FL_I18N.L("CRIME_AND_KIDNAPPING"),
+    lead: L("CRIME_AND_YOU_RE_THINKING_ABOUT_KIDNAPPING"),
     picks: [
       [
-        "Pick your victim:",
-        [...targets.map((person) => `${person.name} (${person.title})`), "A random stranger"],
+        L("CRIME_AND_PICK_YOUR_VICTIM"),
+        [...targets.map((person) => `${person.name} (${person.title})`), L("CRIME_AND_A_RANDOM_STRANGER")],
       ],
     ],
-    btn: "Kidnap them",
+    btn: L("CRIME_AND_KIDNAP_THEM"),
     go: (index) => {
       const victim = targets[index];
       const first = victim ? victim.name.split(" ")[0] : "a stranger";
@@ -5486,22 +5571,22 @@ function kidnapCard() {
       const capWho = victim ? `${victim.rel}, ${first},` : "a stranger";
       const age = victim ? victim.age : rint(18, 60);
       const gender = victim ? victim.g : chance(0.5) ? "m" : "f";
-      const pronoun = gender === "f" ? "She" : "He";
+      const pronoun = gender === "f" ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
       const objPronoun = gender === "f" ? "her" : "him";
-      const fighter = victim ? capFirst(capWho) : "The stranger";
-      const target = victim ? first : "the stranger";
+      const fighter = victim ? capFirst(capWho) : L("CRIME_AND_THE_STRANGER");
+      const target = victim ? first : L("CRIME_AND_THE_STRANGER_2");
       const roll = Math.random();
       if (roll >= 0.45 && roll < 0.75) {
         const risky = age >= 16 && age <= 60;
         const caughtOdds = (risky ? 0.25 : 0.06) + (state.stats.Health < 40 ? 0.15 : 0);
         if (chance(caughtOdds)) {
           say(
-            `I tried to kidnap ${who.replace(/,$/, "")}, but ${pronoun.toLowerCase()} fought back and killed me.`,
+            L("CRIME_AND_I_TRIED_TO_KIDNAP_BUT", { REPLACE: who.replace(/,$/, ""), TO_LOWER_CASE: pronoun.toLowerCase() }),
           );
           return notice(
-            "Fought back",
-            `${fighter} fought back while you tried to kidnap ${objPronoun}!<br><br>${pronoun} overpowered you and beat you to death.`,
-            () => die(`a beating from ${target} during a botched kidnapping`),
+            L("CRIME_AND_FOUGHT_BACK"),
+            `${FL_I18N.L("CRIME_AND_FOUGHT_BACK_WHILE_YOU_TRIED", { FIGHTER: fighter, OBJ_PRONOUN: objPronoun })}<br><br>${FL_I18N.L("CRIME_AND_OVERPOWERED_YOU_AND_BEAT_YOU", { PRONOUN: pronoun })}`,
+            () => die(L("CRIME_AND_A_BEATING_FROM_DURING_A", { TARGET: target })),
             true,
           );
         }
@@ -5511,12 +5596,12 @@ function kidnapCard() {
         renderStats();
         if (state.stats.Health <= 0) {
           say(
-            `I tried to kidnap ${who.replace(/,$/, "")}, but ${pronoun.toLowerCase()} fought back and killed me.`,
+            L("CRIME_AND_I_TRIED_TO_KIDNAP_BUT", { REPLACE: who.replace(/,$/, ""), TO_LOWER_CASE: pronoun.toLowerCase() }),
           );
           return notice(
-            "Fought back",
-            `${fighter} fought back and left you with fatal injuries!`,
-            () => die("injuries from a botched kidnapping"),
+            L("CRIME_AND_FOUGHT_BACK"),
+            L("CRIME_AND_FOUGHT_BACK_AND_LEFT_YOU", { FIGHTER: fighter }),
+            () => die(L("CRIME_AND_INJURIES_FROM_A_BOTCHED_KIDNAPPING")),
             true,
           );
         }
@@ -5530,11 +5615,11 @@ function kidnapCard() {
         }
         if (chance(0.5) && !mods.neverCaught) {
           say(
-            `I tried to kidnap ${who.replace(/,$/, "")}, but ${pronoun.toLowerCase()} fought back, badly injured me, and called the police.`,
+            L("CRIME_AND_I_TRIED_TO_KIDNAP_BUT_2", { REPLACE: who.replace(/,$/, ""), TO_LOWER_CASE: pronoun.toLowerCase() }),
           );
           notice(
-            "Fought back",
-            `${fighter} fought back while you tried to kidnap ${objPronoun}!<br><br>${pronoun} badly injured you and called the police.`,
+            L("CRIME_AND_FOUGHT_BACK"),
+            `${FL_I18N.L("CRIME_AND_FOUGHT_BACK_WHILE_YOU_TRIED", { FIGHTER: fighter, OBJ_PRONOUN: objPronoun })}<br><br>${FL_I18N.L("CRIME_AND_BADLY_INJURED_YOU_AND_CALLED", { PRONOUN: pronoun })}`,
             null,
             true,
           );
@@ -5542,11 +5627,11 @@ function kidnapCard() {
           return arrest("kidnapping");
         } else {
           say(
-            `I tried to kidnap ${who.replace(/,$/, "")}, but ${pronoun.toLowerCase()} fought back and badly injured me. I fled before the police arrived.`,
+            L("CRIME_AND_I_TRIED_TO_KIDNAP_BUT_3", { REPLACE: who.replace(/,$/, ""), TO_LOWER_CASE: pronoun.toLowerCase() }),
           );
           return notice(
-            "Fought back",
-            `${fighter} fought back while you tried to kidnap ${objPronoun}!<br><br>${pronoun} badly injured you, but you managed to get away.`,
+            L("CRIME_AND_FOUGHT_BACK"),
+            `${FL_I18N.L("CRIME_AND_FOUGHT_BACK_WHILE_YOU_TRIED", { FIGHTER: fighter, OBJ_PRONOUN: objPronoun })}<br><br>${FL_I18N.L("CRIME_AND_BADLY_INJURED_YOU_BUT_YOU", { PRONOUN: pronoun })}`,
             null,
             true,
           );
@@ -5566,25 +5651,25 @@ function kidnapCard() {
           state.money += ransom;
           renderStats();
           chaChing();
-          say(`I kidnapped ${who} and collected a ${usd(ransom)} ransom before letting them go.`);
+          say(L("CRIME_AND_I_KIDNAPPED_AND_COLLECTED_A", { WHO: who, USD: usd(ransom) }));
           return notice(
-            "Kidnapping",
-            `You kidnapped ${capWho} and demanded ${usd(ransom)} for their safe return.<br><br>The ransom was paid and you let them go!`,
+            FL_I18N.L("CRIME_AND_KIDNAPPING"),
+            `${FL_I18N.L("CRIME_AND_YOU_KIDNAPPED_AND_DEMANDED_FOR", { CAP_WHO: capWho, USD: usd(ransom) })}<br><br>${FL_I18N.L("CRIME_AND_THE_RANSOM_WAS_PAID_AND")}`,
             null,
             true,
           );
         } else {
-          say(`I kidnapped ${victim ? who : "a stranger,"} but nobody paid the ransom so I let them go.`);
+          say(L("CRIME_AND_I_KIDNAPPED_BUT_NOBODY_PAID", { WHO: victim ? who : "a stranger," }));
           return notice(
-            "Kidnapping",
-            `You kidnapped ${capWho} and demanded ${usd(ransom)}, but nobody paid the ransom.<br><br>You let them go.`,
+            FL_I18N.L("CRIME_AND_KIDNAPPING"),
+            `${FL_I18N.L("CRIME_AND_YOU_KIDNAPPED_AND_DEMANDED_BUT", { CAP_WHO: capWho, USD: usd(ransom) })}<br><br>${FL_I18N.L("CRIME_AND_YOU_LET_THEM_GO")}`,
             null,
             true,
           );
         }
       }
-      say(`I bungled the kidnapping of ${who.replace(/,$/, "")}.`);
-      notice("Busted!", `You bungled the kidnapping of ${capWho} and the cops showed up!`, null, true);
+      say(L("CRIME_AND_I_BUNGLED_THE_KIDNAPPING_OF", { REPLACE: who.replace(/,$/, "") }));
+      notice(FL_I18N.L("CRIME_AND_BUSTED"), L("CRIME_AND_YOU_BUNGLED_THE_KIDNAPPING_OF", { CAP_WHO: capWho }), null, true);
       state.record++;
       arrest("kidnapping");
     },
@@ -5605,16 +5690,16 @@ function drugsCard() {
     .slice(0, 8);
   crimePickCard({
     icon: "pill",
-    title: "Sell Drugs",
-    lead: "You're thinking about selling drugs.",
+    title: L("CRIME_AND_SELL_DRUGS"),
+    lead: L("CRIME_AND_YOU_RE_THINKING_ABOUT_SELLING"),
     picks: [
       [
-        "Pick a buyer:",
-        [...targets.map((person) => `${person.name} (${person.title})`), "A stranger on the street"],
+        L("CRIME_AND_PICK_A_BUYER"),
+        [...targets.map((person) => `${person.name} (${person.title})`), L("CRIME_AND_A_STRANGER_ON_THE_STREET")],
       ],
-      ["Pick a drug:", STREET_DRUGS.map((pair) => capFirst(pair[0]))],
+      [L("CRIME_AND_PICK_A_DRUG"), STREET_DRUGS.map((pair) => capFirst(pair[0]))],
     ],
-    btn: "Make the deal",
+    btn: L("CRIME_AND_MAKE_THE_DEAL"),
     go: (index, drug) => {
       const buyer = targets[index];
       const [drugName, lo, hi] = STREET_DRUGS[drug];
@@ -5624,58 +5709,58 @@ function drugsCard() {
       const undercover = !buyer && chance(0.25);
       const roll = Math.random();
       if (undercover && !mods.neverCaught) {
-        say(`I tried to sell ${drugName} to an undercover cop.`);
-        notice("Busted!", `The stranger you tried to sell ${drugName} to was an undercover cop!`, null, true);
+        say(L("CRIME_AND_I_TRIED_TO_SELL_TO", { DRUG_NAME: drugName }));
+        notice(FL_I18N.L("CRIME_AND_BUSTED"), L("CRIME_AND_THE_STRANGER_YOU_TRIED_TO", { DRUG_NAME: drugName }), null, true);
         state.record++;
-        return arrest("drug dealing");
+        return arrest(L("CRIME_AND_DRUG_DEALING"));
       } else if (roll < 0.65 || mods.neverCaught) {
         state.money += amount;
         renderStats();
         chaChing();
-        say(`I sold ${drugName} to ${soldTo.replace("your ", "my ")} for ${usd(amount)}.`);
-        return notice("Sell Drugs", `You sold some ${drugName} to ${soldTo} for ${usd(amount)}!`, null, true);
+        say(L("CRIME_AND_I_SOLD_TO_FOR", { DRUG_NAME: drugName, REPLACE: soldTo.replace("your ", "my "), USD: usd(amount) }));
+        return notice(L("CRIME_AND_SELL_DRUGS"), L("CRIME_AND_YOU_SOLD_SOME_TO_FOR", { DRUG_NAME: drugName, SOLD_TO: soldTo, USD: usd(amount) }), null, true);
       } else if (roll < 0.85 || !buyer) {
-        say(`I tried to sell ${drugName} to ${who.replace("your ", "my ")}, but they weren't interested.`);
+        say(L("CRIME_AND_I_TRIED_TO_SELL_TO_2", { DRUG_NAME: drugName, REPLACE: who.replace("your ", "my ") }));
         return notice(
-          "Sell Drugs",
-          `You offered to sell some ${drugName} to ${who}, but they weren't interested.`,
+          L("CRIME_AND_SELL_DRUGS"),
+          L("CRIME_AND_YOU_OFFERED_TO_SELL_SOME", { DRUG_NAME: drugName, WHO: who }),
           null,
           true,
         );
       } else {
         say(
-          `${capFirst(soldTo.replace("your ", "my "))} reported me to the police for trying to sell them ${drugName}.`,
+          L("CRIME_AND_REPORTED_ME_TO_THE_POLICE", { CAP_FIRST: capFirst(soldTo.replace("your ", "my ")), DRUG_NAME: drugName }),
         );
         notice(
-          "Busted!",
-          `${capFirst(soldTo)} reported you to the police for trying to sell them ${drugName}!`,
+          FL_I18N.L("CRIME_AND_BUSTED"),
+          L("CRIME_AND_REPORTED_YOU_TO_THE_POLICE", { CAP_FIRST: capFirst(soldTo), DRUG_NAME: drugName }),
           null,
           true,
         );
         state.record++;
-        arrest("drug dealing");
+        arrest(L("CRIME_AND_DRUG_DEALING"));
         return;
       }
     },
   });
 }
 const VANDAL_TARGETS = [
-  "a convenience store",
-  "your school",
-  "a neighbor's car",
-  "a park bench",
-  "a bus stop",
-  "a police car",
+  L("CRIME_AND_A_CONVENIENCE_STORE"),
+  L("CRIME_AND_YOUR_SCHOOL"),
+  L("CRIME_AND_A_NEIGHBOR_S_CAR"),
+  L("CRIME_AND_A_PARK_BENCH"),
+  L("CRIME_AND_A_BUS_STOP"),
+  L("CRIME_AND_A_POLICE_CAR"),
   "a church",
-  "the town hall",
+  L("CRIME_AND_THE_TOWN_HALL"),
 ];
 const VANDAL_METHODS = [
-  ["Spray paint graffiti on it", "spray-painted graffiti on", 0.65],
-  ["Smash the windows", "smashed the windows of", 0.45],
-  ["Egg it", "egged", 0.75],
-  ["Toilet paper it", "toilet-papered", 0.7],
-  ["Key it", "keyed", 0.55],
-  ["Kick it until it breaks", "kicked in", 0.5],
+  [L("CRIME_AND_SPRAY_PAINT_GRAFFITI_ON_IT"), L("CRIME_AND_SPRAY_PAINTED_GRAFFITI_ON"), 0.65],
+  [L("CRIME_AND_SMASH_THE_WINDOWS"), L("CRIME_AND_SMASHED_THE_WINDOWS_OF"), 0.45],
+  [L("CRIME_AND_EGG_IT"), "egged", 0.75],
+  [L("CRIME_AND_TOILET_PAPER_IT"), "toilet-papered", 0.7],
+  [L("CRIME_AND_KEY_IT"), "keyed", 0.55],
+  [L("CRIME_AND_KICK_IT_UNTIL_IT_BREAKS"), L("CRIME_AND_KICKED_IN"), 0.5],
 ];
 function vandalCard() {
   const targets = VANDAL_TARGETS.slice()
@@ -5683,13 +5768,13 @@ function vandalCard() {
     .slice(0, 5);
   crimePickCard({
     icon: "vandalism",
-    title: "Vandalism",
-    lead: "You're thinking about vandalizing something.",
+    title: FL_I18N.L("CRIME_AND_VANDALISM"),
+    lead: L("CRIME_AND_YOU_RE_THINKING_ABOUT_VANDALIZING"),
     picks: [
-      ["Pick a target:", targets.map(capFirst)],
-      ["Pick a method:", VANDAL_METHODS.map((pair) => pair[0])],
+      [L("CRIME_AND_PICK_A_TARGET"), targets.map(capFirst)],
+      [L("CRIME_AND_PICK_A_METHOD"), VANDAL_METHODS.map((pair) => pair[0])],
     ],
-    btn: "Vandalize it",
+    btn: L("CRIME_AND_VANDALIZE_IT"),
     go: (index, method) => {
       const target = targets[index];
       const [, verb, risk] = VANDAL_METHODS[method];
@@ -5697,57 +5782,57 @@ function vandalCard() {
         state.stats.Happiness = clamp(state.stats.Happiness + rint(2, 6));
         renderStats();
         say(`I ${verb} ${target.replace("your ", "my ")}.`);
-        return notice("Vandalism", `You ${verb} ${target} and got away with it!`, null, true);
+        return notice(FL_I18N.L("CRIME_AND_VANDALISM"), L("CRIME_AND_YOU_AND_GOT_AWAY_WITH", { VERB: verb, TARGET: target }), null, true);
       }
-      say(`I got caught vandalizing ${target.replace("your ", "my ")}.`);
+      say(L("CRIME_AND_I_GOT_CAUGHT_VANDALIZING", { REPLACE: target.replace("your ", "my ") }));
       busted("vandalism", target === "a police car" ? 3 : 1);
     },
   });
 }
 const BANK_WEAPONS = [
-  ["Sickle", "a sickle"],
-  ["BB gun", "a BB gun"],
-  ["Toy gun", "a toy gun"],
-  ["Stun gun", "a stun gun"],
-  ["Machete", "a machete"],
-  ["Katana", "a katana"],
-  ["Cleaver", "a cleaver"],
-  ["Golf club", "a golf club"],
-  ["Molotov cocktail", "a Molotov cocktail"],
-  ["Silly string", "silly string"],
-  ["Sharp acrylic nails", "sharp acrylic nails"],
-  ["Unravelled paperclip", "an unravelled paperclip"],
-  ["Pistol", "a pistol"],
-  ["Baseball bat", "a baseball bat"],
-  ["Banana in my pocket", "a banana in your pocket"],
-  ["Fake bomb", "a fake bomb"],
+  [FL_I18N.L("CRIME_AND_SICKLE"), "a sickle"],
+  [L("CRIME_AND_BB_GUN"), L("CRIME_AND_A_BB_GUN")],
+  [L("CRIME_AND_TOY_GUN"), L("CRIME_AND_A_TOY_GUN")],
+  [L("CRIME_AND_STUN_GUN"), L("CRIME_AND_A_STUN_GUN")],
+  [FL_I18N.L("CRIME_AND_MACHETE"), "a machete"],
+  [FL_I18N.L("CRIME_AND_KATANA"), "a katana"],
+  [FL_I18N.L("CRIME_AND_CLEAVER"), "a cleaver"],
+  [L("CRIME_AND_GOLF_CLUB"), L("CRIME_AND_A_GOLF_CLUB")],
+  [L("CRIME_AND_MOLOTOV_COCKTAIL"), L("CRIME_AND_A_MOLOTOV_COCKTAIL")],
+  [L("CRIME_AND_SILLY_STRING"), L("CRIME_AND_SILLY_STRING_2")],
+  [L("CRIME_AND_SHARP_ACRYLIC_NAILS"), L("CRIME_AND_SHARP_ACRYLIC_NAILS_2")],
+  [L("CRIME_AND_UNRAVELLED_PAPERCLIP"), L("CRIME_AND_AN_UNRAVELLED_PAPERCLIP")],
+  [FL_I18N.L("CRIME_AND_PISTOL"), "a pistol"],
+  [L("CRIME_AND_BASEBALL_BAT"), L("CRIME_AND_A_BASEBALL_BAT")],
+  [L("CRIME_AND_BANANA_IN_MY_POCKET"), L("CRIME_AND_A_BANANA_IN_YOUR_POCKET")],
+  [L("CRIME_AND_FAKE_BOMB"), L("CRIME_AND_A_FAKE_BOMB")],
 ];
 const BANK_DISGUISES = [
-  ["Purge mask", "in a Purge mask"],
-  ["Guy Fawkes mask", "in a Guy Fawkes mask"],
-  ["Furry suit", "in a furry suit"],
-  ["Shrek costume", "in a Shrek costume"],
-  ["Willy Wonka costume", "in a Willy Wonka costume"],
-  ["Batman suit", "in a Batman suit"],
-  ["Santa Claus costume", "as Santa Claus"],
-  ["Police officer", "as a police officer"],
-  ["Homeless person", "as a homeless person"],
-  ["Ski mask", "in a ski mask"],
-  ["Clown makeup", "in clown makeup"],
-  ["Pantyhose over my face", "with pantyhose over your face"],
+  [L("CRIME_AND_PURGE_MASK"), L("CRIME_AND_IN_A_PURGE_MASK")],
+  [L("CRIME_AND_GUY_FAWKES_MASK"), L("CRIME_AND_IN_A_GUY_FAWKES_MASK")],
+  [L("CRIME_AND_FURRY_SUIT"), L("CRIME_AND_IN_A_FURRY_SUIT")],
+  [L("CRIME_AND_SHREK_COSTUME"), L("CRIME_AND_IN_A_SHREK_COSTUME")],
+  [L("CRIME_AND_WILLY_WONKA_COSTUME"), L("CRIME_AND_IN_A_WILLY_WONKA_COSTUME")],
+  [L("CRIME_AND_BATMAN_SUIT"), L("CRIME_AND_IN_A_BATMAN_SUIT")],
+  [L("CRIME_AND_SANTA_CLAUS_COSTUME"), L("CRIME_AND_AS_SANTA_CLAUS")],
+  [L("CRIME_AND_POLICE_OFFICER"), L("CRIME_AND_AS_A_POLICE_OFFICER")],
+  [L("CRIME_AND_HOMELESS_PERSON"), L("CRIME_AND_AS_A_HOMELESS_PERSON")],
+  [L("CRIME_AND_SKI_MASK"), L("CRIME_AND_IN_A_SKI_MASK")],
+  [L("CRIME_AND_CLOWN_MAKEUP"), L("CRIME_AND_IN_CLOWN_MAKEUP")],
+  [L("CRIME_AND_PANTYHOSE_OVER_MY_FACE"), L("CRIME_AND_WITH_PANTYHOSE_OVER_YOUR_FACE")],
 ];
 const BANK_GETAWAYS = [
-  ["Bus", "on a bus"],
-  ["Taxi", "in a taxi"],
-  ["Subway", "on the subway"],
-  ["Train", "on a train"],
-  ["Pogo stick", "on a pogo stick"],
-  ["Roller skates", "on roller skates"],
-  ["Electric scooter", "on an electric scooter"],
-  ["Hoverboard", "on a hoverboard"],
-  ["Stolen car", "in a stolen car"],
-  ["Bicycle", "on a bicycle"],
-  ["On foot", "on foot"],
+  [FL_I18N.L("KID_EVENTS_BUS"), L("CRIME_AND_ON_A_BUS")],
+  [FL_I18N.L("CRIME_AND_TAXI"), L("CRIME_AND_IN_A_TAXI")],
+  [FL_I18N.L("FIGHT_EVENTS_SUBWAY"), L("CRIME_AND_ON_THE_SUBWAY")],
+  [FL_I18N.L("CRIME_AND_TRAIN"), L("CRIME_AND_ON_A_TRAIN")],
+  [L("CRIME_AND_POGO_STICK"), L("CRIME_AND_ON_A_POGO_STICK")],
+  [L("CRIME_AND_ROLLER_SKATES"), L("CRIME_AND_ON_ROLLER_SKATES")],
+  [L("CRIME_AND_ELECTRIC_SCOOTER"), L("CRIME_AND_ON_AN_ELECTRIC_SCOOTER")],
+  [FL_I18N.L("CRIME_AND_HOVERBOARD"), L("CRIME_AND_ON_A_HOVERBOARD")],
+  [L("CRIME_AND_STOLEN_CAR"), L("CRIME_AND_IN_A_STOLEN_CAR")],
+  [FL_I18N.L("KID_EVENTS_BICYCLE"), L("CRIME_AND_ON_A_BICYCLE")],
+  [L("CRIME_AND_ON_FOOT"), L("CRIME_AND_ON_FOOT_2")],
 ];
 const bankLoot = () => {
   const roll = Math.random();
@@ -5771,13 +5856,13 @@ function bankRobberyCard(onPick) {
   const homeCity = COUNTRIES[state.country][0];
   const bankNames = pickUnique(
     [
-      (city) => `${city} Community Bank`,
-      () => `${cityName} Credit Union`,
-      (city) => `${city} Savings & Loan`,
-      () => `First National Bank of ${cityName}`,
-      (city) => `${city} Trust`,
-      () => `Bank of ${homeCity}`,
-      (city) => `${city} Federal Credit Union`,
+      (city) => L("CRIME_AND_COMMUNITY_BANK", { CITY: city }),
+      () => L("CRIME_AND_CREDIT_UNION", { CITY_NAME: cityName }),
+      (city) => L("CRIME_AND_SAVINGS_LOAN", { CITY: city }),
+      () => L("CRIME_AND_FIRST_NATIONAL_BANK_OF", { CITY_NAME: cityName }),
+      (city) => FL_I18N.L("CRIME_AND_TRUST", { CITY: city }),
+      () => L("CRIME_AND_BANK_OF", { HOME_CITY: homeCity }),
+      (city) => L("CRIME_AND_FEDERAL_CREDIT_UNION", { CITY: city }),
     ],
     4,
   ).map((makeName) => makeName(any(LAST)));
@@ -5786,18 +5871,18 @@ function bankRobberyCard(onPick) {
   const car = (state.cars || []).find((ownCar) => !ownCar.stolen);
   const getaways = [
     ...pickUnique(BANK_GETAWAYS, car ? 4 : 5),
-    ...(car ? [[`My ${carName(car)}`, `in your ${carName(car)}`, true]] : []),
+    ...(car ? [[`My ${carName(car)}`, L("CRIME_AND_IN_YOUR", { CAR_NAME: carName(car) }), true]] : []),
   ];
   crimePickCard({
     icon: "bank",
-    title: "Bank Robbery",
-    lead: "You are planning a bank robbery. Choose wisely.",
-    btn: "Rob it",
+    title: L("CRIME_AND_BANK_ROBBERY"),
+    lead: L("CRIME_AND_YOU_ARE_PLANNING_A_BANK"),
+    btn: L("CRIME_AND_ROB_IT"),
     picks: [
-      ["Pick your bank:", bankNames],
-      ["Pick your weapon:", weapons.map((label) => label[0])],
-      ["Pick your disguise:", disguises.map((label) => label[0])],
-      ["Pick your getaway:", getaways.map((label) => label[0])],
+      [L("CRIME_AND_PICK_YOUR_BANK"), bankNames],
+      [L("CRIME_AND_PICK_YOUR_WEAPON"), weapons.map((label) => label[0])],
+      [L("CRIME_AND_PICK_YOUR_DISGUISE"), disguises.map((label) => label[0])],
+      [L("CRIME_AND_PICK_YOUR_GETAWAY"), getaways.map((label) => label[0])],
     ],
     go: (bank, weapon, disguise, getaway) => {
       const place = bankNames[bank];
@@ -5809,11 +5894,11 @@ function bankRobberyCard(onPick) {
         const take = bankLoot();
         chaChing();
         say(
-          `I robbed ${place} using ${weaponName.replace("your", "my")} while disguised ${disguiseName.replace("your", "my")}, and escaped ${getawayName.replace("your", "my")} with ${usd(take)}!`,
+          L("CRIME_AND_I_ROBBED_USING_WHILE_DISGUISED", { PLACE: place, REPLACE: weaponName.replace("your", "my"), REPLACE_2: disguiseName.replace("your", "my"), REPLACE_3: getawayName.replace("your", "my"), USD: usd(take) }),
         );
         return notice(
-          "Successful heist!",
-          `You successfully robbed ${place} using ${weaponName} while disguised ${disguiseName}!<br><br>You escaped ${getawayName} and made off with ${usd(take)}!`,
+          L("CRIME_AND_SUCCESSFUL_HEIST"),
+          `${FL_I18N.L("CRIME_AND_YOU_SUCCESSFULLY_ROBBED_USING_WHILE", { PLACE: place, WEAPON_NAME: weaponName, DISGUISE_NAME: disguiseName })}<br><br>${FL_I18N.L("CRIME_AND_YOU_ESCAPED_AND_MADE_OFF", { GETAWAY_NAME: getawayName, USD: usd(take) })}`,
           () => {
             if (onPick) {
               return onPick(take, place);
@@ -5825,32 +5910,32 @@ function bankRobberyCard(onPick) {
         );
       }
       state.bankBusts = (state.bankBusts || 0) + 1;
-      crimeSnd("Cops");
-      say(`I was caught trying to rob ${place}.`);
+      crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS"));
+      say(L("CRIME_AND_I_WAS_CAUGHT_TRYING_TO_2", { PLACE: place }));
       notice(
-        "Horrible heist",
-        `You were caught trying to rob ${place} using ${weaponName} while disguised ${disguiseName}!<br><br>The police have arrived to arrest you.`,
-        () => busted("bank robbery"),
+        L("CRIME_AND_HORRIBLE_HEIST"),
+        `${FL_I18N.L("CRIME_AND_YOU_WERE_CAUGHT_TRYING_TO", { PLACE: place, WEAPON_NAME: weaponName, DISGUISE_NAME: disguiseName })}<br><br>${FL_I18N.L("CRIME_AND_THE_POLICE_HAVE_ARRIVED_TO")}`,
+        () => busted(L("MARKET_HORSES_BANK_ROBBERY")),
         true,
       );
     },
   });
 }
 const ID_JOBS = [
-  ["Cashier", "Barista", "Janitor", "Bus Driver", "Student", "Retired Mail Carrier"],
-  ["Accountant", "Nurse", "Teacher", "Electrician", "Real Estate Agent", "Retired Teacher"],
-  ["Surgeon", "Lawyer", "Investment Banker", "Software Engineer", "Dentist", "Retired CEO"],
+  [FL_I18N.L("JOBS_CASHIER"), FL_I18N.L("JOBS_BARISTA"), FL_I18N.L("JOBS_JANITOR"), L("JOBS_BUS_DRIVER"), FL_I18N.L("RELATIONSHIPS_AND_STUDENT"), L("CRIME_AND_RETIRED_MAIL_CARRIER")],
+  [FL_I18N.L("JOBS_ACCOUNTANT"), FL_I18N.L("JOBS_NURSE"), FL_I18N.L("JOBS_TEACHER"), FL_I18N.L("JOBS_ELECTRICIAN"), L("JOBS_REAL_ESTATE_AGENT"), L("CRIME_AND_RETIRED_TEACHER_2")],
+  [FL_I18N.L("AVATAR_AND_SURGEON"), FL_I18N.L("JOBS_LAWYER"), L("CRIME_AND_INVESTMENT_BANKER"), L("CRIME_AND_SOFTWARE_ENGINEER"), FL_I18N.L("JOBS_DENTIST"), L("CRIME_AND_RETIRED_CEO")],
 ];
 const ID_TAGS = [
-  "An ordinary face. An extraordinary risk.",
-  "Nobody checks the signature anyway.",
-  "Same height, same hair. Close enough?",
-  "A spotless credit score, for now.",
-  "They never shred their mail.",
-  "Their password is probably their dog's name.",
+  L("CRIME_AND_AN_ORDINARY_FACE_AN_EXTRAORDINARY"),
+  L("CRIME_AND_NOBODY_CHECKS_THE_SIGNATURE_ANYWAY"),
+  L("CRIME_AND_SAME_HEIGHT_SAME_HAIR_CLOSE"),
+  L("CRIME_AND_A_SPOTLESS_CREDIT_SCORE_FOR"),
+  L("CRIME_AND_THEY_NEVER_SHRED_THEIR_MAIL"),
+  L("CRIME_AND_THEIR_PASSWORD_IS_PROBABLY_THEIR"),
 ];
 const riskOf = (risk) =>
-  risk < 35 ? ["Low", "#2fa03b"] : risk < 65 ? ["Moderate", "#f5841f"] : ["High", "#d32f2f"];
+  risk < 35 ? [FL_I18N.L("MY_JOB_LOW"), "#2fa03b"] : risk < 65 ? [FL_I18N.L("MY_JOB_MODERATE"), "#f5841f"] : [FL_I18N.L("MY_JOB_HIGH"), "#d32f2f"];
 const idSkill = () =>
   clamp(
     Math.round(
@@ -5880,15 +5965,16 @@ function idCandidates() {
       wealth: wealth,
       diff: diff,
       look: randomLook(base, age),
-      edu: kind === 2 ? "Graduate School" : kind ? "University" : "High School",
-      marital: any(["Single", "Married", "Divorced", age > 65 ? "Widowed" : "Married"]),
+      edu: kind === 2 ? L("JOBS_GRADUATE_SCHOOL") : kind ? FL_I18N.L("JOBS_UNIVERSITY") : L("JOBS_HIGH_SCHOOL"),
+      marital: any([FL_I18N.L("RELATIONSHIPS_AND_SINGLE"), FL_I18N.L("HOUSING_CARS_MARRIED"), FL_I18N.L("RELATIONSHIPS_AND_DIVORCED"), age > 65 ? FL_I18N.L("HOUSING_CARS_WIDOWED") : FL_I18N.L("HOUSING_CARS_MARRIED")]),
       tag: any(ID_TAGS),
       risk: clamp(Math.round(wealth * 0.55 + diff * 0.35 + rint(0, 12))),
     };
   });
 }
 const idHead = () =>
-  `<div class="jm-x" id="idtX" style="left:-14px;top:-14px">${X_RED}</div>\n    <div class="ev-tag" style="margin-top:12px"><i class="idt-me"></i><span class="who">${state.first} ${SURNAME}</span><span class="kind">You</span></div>`;
+  `<div class="jm-x" id="idtX" style="left:-14px;top:-14px">${X_RED}</div>
+    <div class="ev-tag" style="margin-top:12px"><i class="idt-me"></i><span class="who">${state.first} ${SURNAME}</span><span class="kind">${FL_I18N.L("JOBS_AND_YOU")}</span></div>`;
 const idBar = (label, value, color) =>
   `<b>${label}</b><i><u style="width:${Math.max(3, value)}%;background:${color || barCol(value)}"></u></i>`;
 function idOpen(html, handler) {
@@ -5926,26 +6012,26 @@ const faceTag = (person, cls) =>
     age: person.age,
   }).replace(/'/g, "&#39;")}'></i>`;
 const ID_METHODS = [
-  ["Phishing email", 0.05, 1],
-  ["Steal their mail", 0.02, 0.8],
-  ["Dig through their trash", 0.08, 0.6],
-  ["Card skimmer at a gas station", -0.03, 1.1],
-  ["Pretend to be their bank on the phone", 0.02, 1.2],
-  ["Hack their social media", -0.08, 1.4],
+  [L("CRIME_AND_PHISHING_EMAIL"), 0.05, 1],
+  [L("CRIME_AND_STEAL_THEIR_MAIL"), 0.02, 0.8],
+  [L("CRIME_AND_DIG_THROUGH_THEIR_TRASH"), 0.08, 0.6],
+  [L("CRIME_AND_CARD_SKIMMER_AT_A_GAS"), -0.03, 1.1],
+  [L("CRIME_AND_PRETEND_TO_BE_THEIR_BANK"), 0.02, 1.2],
+  [L("CRIME_AND_HACK_THEIR_SOCIAL_MEDIA"), -0.08, 1.4],
 ];
 function identityTheftCard(people2 = idCandidates(), index = [0, 0]) {
   crimePickCard({
     icon: "idcard.png",
-    title: "Identity Theft",
-    lead: "You're thinking about stealing someone's identity.",
-    btn: "View identity",
+    title: L("CRIME_AND_IDENTITY_THEFT"),
+    lead: L("CRIME_AND_YOU_RE_THINKING_ABOUT_STEALING"),
+    btn: L("CRIME_AND_VIEW_IDENTITY"),
     sel: index,
     picks: [
       [
-        "Pick your target:",
+        L("CRIME_AND_PICK_YOUR_TARGET"),
         people2.map((person) => `${person.first} ${person.last} (${person.job}, ${person.age})`),
       ],
-      ["Pick your method:", ID_METHODS.map((pair) => pair[0])],
+      [L("CRIME_AND_PICK_YOUR_METHOD"), ID_METHODS.map((pair) => pair[0])],
     ],
     go: (idx2, method) => identityProfile(people2, idx2, method),
   });
@@ -5955,18 +6041,23 @@ function identityProfile(people2, index, method) {
   const place = state.city || COUNTRIES[state.country][1];
   const [riskText, riskBar] = riskOf(person.risk);
   idOpen(
-    `<h4><img src="act/profile.png" alt=""><span>Identity Profile</span></h4>\n      <div class="idt-who">${faceTag(person, "idt-face")}<div><b>${person.first} ${person.last}</b><span>Risk: <em style="color:${riskBar}">${riskText}</em></span></div></div>\n      <table class="jc idt-tb"><tbody>${[
-      ["Age", person.age],
-      ["Occupation", person.job],
-      ["Education", person.edu],
-      ["Marital status", person.marital],
-      ["Location", place],
-      ["Method", ID_METHODS[method][0]],
+    `<h4><img src="act/profile.png" alt=""><span>${FL_I18N.L("CRIME_AND_IDENTITY_PROFILE")}</span></h4>
+      <div class="idt-who">${faceTag(person, "idt-face")}<div><b>${person.first} ${person.last}</b><span>${FL_I18N.L("CRIME_AND_RISK")} <em style="color:${riskBar}">${riskText}</em></span></div></div>
+      <table class="jc idt-tb"><tbody>${[
+      [FL_I18N.L("GAME_HTML_AGE"), person.age],
+      [FL_I18N.L("GAME_HTML_OCCUPATION"), person.job],
+      [FL_I18N.L("SPEND_EVENTS_EDUCATION"), person.edu],
+      [L("CRIME_AND_MARITAL_STATUS"), person.marital],
+      [FL_I18N.L("WEB_AND_LOCATION_2"), place],
+      [FL_I18N.L("CRIME_AND_METHOD"), ID_METHODS[method][0]],
     ]
       .map(([label, value]) => `<tr><td><b>${label}:</b> ${value}</td></tr>`)
       .join(
         "",
-      )}</tbody></table>\n      <div class="ev-bars">${idBar("Wealth", person.wealth)}${idBar("Suspicion", person.risk, riskBar)}${idBar("Difficulty", person.diff, riskOf(person.diff)[1])}${idBar("Your crime skill", idSkill(), "#2fa03b")}</div>\n      <div class="idt-tag">${person.tag}</div>\n      <button class="jm-apply ev-btn" id="idtGo">Attempt identity theft</button><button class="jm-apply ev-btn" id="idtBack">Choose someone else</button>`,
+      )}</tbody></table>
+      <div class="ev-bars">${idBar(FL_I18N.L("HOUSING_CARS_WEALTH"), person.wealth)}${idBar(FL_I18N.L("CRIME_AND_SUSPICION"), person.risk, riskBar)}${idBar(FL_I18N.L("CRIME_AND_DIFFICULTY"), person.diff, riskOf(person.diff)[1])}${idBar(L("CRIME_AND_YOUR_CRIME_SKILL"), idSkill(), "#2fa03b")}</div>
+      <div class="idt-tag">${person.tag}</div>
+      <button class="jm-apply ev-btn" id="idtGo">${FL_I18N.L("CRIME_AND_ATTEMPT_IDENTITY_THEFT")}</button><button class="jm-apply ev-btn" id="idtBack">${FL_I18N.L("CRIME_AND_CHOOSE_SOMEONE_ELSE")}</button>`,
     (close) => {
       document.getElementById("idtGo").onclick = () => {
         play("choice");
@@ -5999,10 +6090,14 @@ function identityAttempt(person, methodIdx = 0) {
     renderStats();
     chaChing();
     say(
-      `I stole ${fullName}'s identity, opened ${cards} credit card${cards > 1 ? "s" : ""} in ${person.g === "f" ? "her" : "his"} name and took ${usd(gain)}.`,
+      L("CRIME_AND_I_STOLE_S_IDENTITY_OPENED", { FULL_NAME: fullName, CARDS: cards, VALUE: cards > 1 ? "s" : "", VALUE_2: person.g === "f" ? "her" : "his", USD: usd(gain) }),
     );
     return idOpen(
-      `<h4><img src="crime/idcard.png" alt=""><span>Identity Stolen</span></h4>\n        <div class="idt-who">${faceTag(person, "idt-face")}<b>${fullName}</b></div>\n        <div class="lead">You passed as ${fullName}, opened credit cards in ${person.g === "f" ? "her" : "his"} name and drained the accounts. Nobody suspects a thing.</div>\n        <table class="jc idt-tb"><tbody><tr><td><b>Money taken:</b> ${usd(gain)}</td></tr><tr><td><b>Credit cards opened:</b> ${cards}</td></tr></tbody></table>\n        <button class="jm-apply ev-btn hr-green" id="idtOk">Continue</button>`,
+      `<h4><img src="crime/idcard.png" alt=""><span>${FL_I18N.L("CRIME_AND_IDENTITY_STOLEN")}</span></h4>
+        <div class="idt-who">${faceTag(person, "idt-face")}<b>${fullName}</b></div>
+        <div class="lead">${FL_I18N.L("CRIME_AND_YOU_PASSED_AS_OPENED_CREDIT", { FULL_NAME: fullName, VALUE: person.g === "f" ? "her" : "his" })}</div>
+        <table class="jc idt-tb"><tbody><tr><td><b>${FL_I18N.L("CRIME_AND_MONEY_TAKEN")}</b> ${usd(gain)}</td></tr><tr><td><b>${FL_I18N.L("CRIME_AND_CREDIT_CARDS_OPENED")}</b> ${cards}</td></tr></tbody></table>
+        <button class="jm-apply ev-btn hr-green" id="idtOk">${FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE")}</button>`,
       (done) => {
         document.getElementById("idtOk").onclick = () => {
           play("choice");
@@ -6011,16 +6106,19 @@ function identityAttempt(person, methodIdx = 0) {
       },
     );
   }
-  crimeSnd("Cops");
-  say(`I was caught trying to steal ${fullName}'s identity.`);
+  crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS"));
+  say(L("CRIME_AND_I_WAS_CAUGHT_TRYING_TO_3", { FULL_NAME: fullName }));
   idOpen(
-    `<img class="idt-cop" src="emoji/1f46e.png" alt=""><h4 class="idt-caught"><span>Caught in the Act!</span></h4>\n      <div class="lead">Your attempt to impersonate ${fullName} raised suspicion at the bank. The police have been notified.</div>\n      <div class="idt-cons"><p>Consequences</p><div class="ev-bars nb">${idBar("Identity attempt: Failed", 85, "#d32f2f")}${idBar("Reputation: Decreased", 60, "#f5841f")}${idBar("Police attention: High", 85, "#d32f2f")}</div></div>\n      <button class="jm-apply ev-btn" id="idtOk">Continue</button>`,
+    `<img class="idt-cop" src="emoji/1f46e.png" alt=""><h4 class="idt-caught"><span>${FL_I18N.L("ARTTHEFT_CAUGHT_IN_THE_ACT")}</span></h4>
+      <div class="lead">${FL_I18N.L("CRIME_AND_YOUR_ATTEMPT_TO_IMPERSONATE_RAISED", { FULL_NAME: fullName })}</div>
+      <div class="idt-cons"><p>${FL_I18N.L("CRIME_AND_CONSEQUENCES")}</p><div class="ev-bars nb">${idBar(L("CRIME_AND_IDENTITY_ATTEMPT_FAILED"), 85, "#d32f2f")}${idBar(L("CRIME_AND_REPUTATION_DECREASED"), 60, "#f5841f")}${idBar(L("CRIME_AND_POLICE_ATTENTION_HIGH"), 85, "#d32f2f")}</div></div>
+      <button class="jm-apply ev-btn" id="idtOk">${FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE")}</button>`,
     (done) => {
       document.getElementById("idtOk").onclick = () => {
         play("choice");
         done();
         screen.classList.remove("open");
-        busted("identity theft");
+        busted(L("CRIME_AND_IDENTITY_THEFT_2"));
       };
     },
   );
@@ -6062,7 +6160,7 @@ function crimeEvent([kind, extra, who]) {
   }
   const openMenu = (choice) =>
     openEvent({
-      kind: "Crime",
+      kind: FL_I18N.L("SETUP_AND_CRIME"),
       make: () => ({
         who: who,
         av: "1f47a",
@@ -6079,10 +6177,10 @@ function crimeEvent([kind, extra, who]) {
   };
   if (kind === "mischief") {
     return openMenu({
-      desc: "What kind of mischief do you want to get into?",
+      desc: L("CRIME_AND_WHAT_KIND_OF_MISCHIEF_DO"),
       choices: [
         [
-          "Egg a house",
+          L("CRIME_AND_EGG_A_HOUSE"),
           () =>
             attempt(
               0.75,
@@ -6091,14 +6189,14 @@ function crimeEvent([kind, extra, who]) {
                   {
                     Happiness: 5,
                   },
-                  "I egged a house in my neighborhood.",
+                  L("CRIME_AND_I_EGGED_A_HOUSE_IN"),
                 ),
               "vandalism",
               1,
             ),
         ],
         [
-          "Make a prank call",
+          L("CRIME_AND_MAKE_A_PRANK_CALL"),
           () =>
             attempt(
               0.85,
@@ -6107,14 +6205,14 @@ function crimeEvent([kind, extra, who]) {
                   {
                     Happiness: 4,
                   },
-                  "I made a prank call to a random number. They fell for it!",
+                  L("CRIME_AND_I_MADE_A_PRANK_CALL_2"),
                 ),
-              "making prank calls",
+              L("CRIME_AND_MAKING_PRANK_CALLS"),
               1,
             ),
         ],
         [
-          "Spray graffiti",
+          L("CRIME_AND_SPRAY_GRAFFITI"),
           () =>
             attempt(
               0.6,
@@ -6123,14 +6221,14 @@ function crimeEvent([kind, extra, who]) {
                   {
                     Happiness: 6,
                   },
-                  "I spray-painted graffiti on a wall downtown.",
+                  L("CRIME_AND_I_SPRAY_PAINTED_GRAFFITI_ON"),
                 ),
               "vandalism",
               1,
             ),
         ],
         [
-          "Ding dong ditch",
+          L("CRIME_AND_DING_DONG_DITCH"),
           () =>
             attempt(
               0.8,
@@ -6139,7 +6237,7 @@ function crimeEvent([kind, extra, who]) {
                   {
                     Happiness: 4,
                   },
-                  "I played ding dong ditch on my neighbors.",
+                  L("CRIME_AND_I_PLAYED_DING_DONG_DITCH"),
                 ),
               "trespassing",
               1,
@@ -6150,10 +6248,10 @@ function crimeEvent([kind, extra, who]) {
   }
   if (kind === "shoplift") {
     return openMenu({
-      desc: "Which store do you want to steal from?",
+      desc: L("CRIME_AND_WHICH_STORE_DO_YOU_WANT"),
       choices: [
         [
-          "A grocery store",
+          L("CRIME_AND_A_GROCERY_STORE"),
           () =>
             attempt(
               0.7,
@@ -6162,31 +6260,31 @@ function crimeEvent([kind, extra, who]) {
                   {
                     Happiness: 3,
                   },
-                  "I shoplifted a candy bar from a grocery store.",
+                  L("CRIME_AND_I_SHOPLIFTED_A_CANDY_BAR"),
                 ),
               "shoplifting",
               1,
             ),
         ],
         [
-          "A clothing store",
+          L("CRIME_AND_A_CLOTHING_STORE"),
           () =>
             attempt(
               0.55,
-              () => steal(rint(40, 200), "I shoplifted a jacket from a clothing store and sold it."),
+              () => steal(rint(40, 200), L("CRIME_AND_I_SHOPLIFTED_A_JACKET_FROM")),
               "shoplifting",
               1,
             ),
         ],
         [
-          "An electronics store",
+          L("CRIME_AND_AN_ELECTRONICS_STORE"),
           () =>
             attempt(
               0.4,
               () =>
                 steal(
                   rint(300, 1200),
-                  "I shoplifted a pair of headphones from an electronics store and sold them.",
+                  L("CRIME_AND_I_SHOPLIFTED_A_PAIR_OF"),
                 ),
               "shoplifting",
               2,
@@ -6202,48 +6300,48 @@ function crimeEvent([kind, extra, who]) {
       person: newPerson,
       av: newPerson.av,
       angry: false,
-      desc: `You spot ${newPerson.first}, a ${newPerson.age}-year-old ${newPerson.kid}, with a wallet sticking out of ${newPerson.he === "he" ? "his" : "her"} back pocket.`,
+      desc: L("CRIME_AND_YOU_SPOT_A_YEAR_OLD", { FIRST: newPerson.first, AGE: newPerson.age, KID: newPerson.kid, VALUE: newPerson.he === "he" ? "his" : "her" }),
       choices: [
         [
-          "Grab the wallet",
+          L("CRIME_AND_GRAB_THE_WALLET"),
           () =>
             attempt(
               0.6,
-              () => steal(rint(5, 400), `I pickpocketed ${newPerson.first} and got away with some cash.`),
+              () => steal(rint(5, 400), L("CRIME_AND_I_PICKPOCKETED_AND_GOT_AWAY", { FIRST: newPerson.first })),
               "pickpocketing",
               1,
             ),
         ],
-        ["Back out", () => `I chickened out of pickpocketing ${newPerson.first}.`],
+        [L("CRIME_AND_BACK_OUT"), () => L("CRIME_AND_I_CHICKENED_OUT_OF_PICKPOCKETING", { FIRST: newPerson.first })],
       ],
     });
   }
   if (kind === "porch") {
     return openMenu({
-      desc: "There's a package sitting on your neighbor's porch.",
+      desc: L("CRIME_AND_THERE_S_A_PACKAGE_SITTING"),
       choices: [
         [
-          "Steal it",
+          L("CRIME_AND_STEAL_IT"),
           () =>
             attempt(
               0.75,
               () => {
                 const [loot, value] = pickR([
-                  ["a pair of sneakers", 90],
-                  ["a phone case", 15],
-                  ["a smart speaker", 60],
-                  ["a box of dog food", 30],
-                  ["a designer handbag", 400],
-                  ["a gaming console", 450],
-                  ["a bag of socks", 8],
+                  [L("CRIME_AND_A_PAIR_OF_SNEAKERS"), 90],
+                  [L("CRIME_AND_A_PHONE_CASE"), 15],
+                  [L("CRIME_AND_A_SMART_SPEAKER"), 60],
+                  [L("CRIME_AND_A_BOX_OF_DOG_FOOD"), 30],
+                  [L("CRIME_AND_A_DESIGNER_HANDBAG"), 400],
+                  [L("MONEY_AND_A_GAMING_CONSOLE"), 450],
+                  [L("CRIME_AND_A_BAG_OF_SOCKS"), 8],
                 ]);
-                return steal(value, `I stole a package off my neighbor's porch. It had ${loot} inside.`);
+                return steal(value, L("CRIME_AND_I_STOLE_A_PACKAGE_OFF", { LOOT: loot }));
               },
-              "mail theft",
+              L("CRIME_AND_MAIL_THEFT"),
               1,
             ),
         ],
-        ["Leave it alone", () => "I left my neighbor's package alone."],
+        [L("MILEV_RESCUESWIMMERS_LEAVE_IT_ALONE"), () => L("CRIME_AND_I_LEFT_MY_NEIGHBOR_S")],
       ],
     });
   }
@@ -6261,19 +6359,19 @@ function crimeEvent([kind, extra, who]) {
   }
   if (kind === "train") {
     return openMenu({
-      desc: "A cargo train full of valuables is passing through town.",
+      desc: L("CRIME_AND_A_CARGO_TRAIN_FULL_OF"),
       choices: [
         [
-          "Rob it",
+          L("CRIME_AND_ROB_IT"),
           () =>
             attempt(
               0.2,
-              () => steal(rint(100000, 2000000), "I robbed a train and got away with a fortune!"),
-              "train robbery",
+              () => steal(rint(100000, 2000000), L("CRIME_AND_I_ROBBED_A_TRAIN_AND")),
+              L("MARKET_HORSES_TRAIN_ROBBERY"),
               4,
             ),
         ],
-        ["Back out", () => "I chickened out of robbing a train."],
+        [L("CRIME_AND_BACK_OUT"), () => L("CRIME_AND_I_CHICKENED_OUT_OF_ROBBING")],
       ],
     });
   }
@@ -6282,12 +6380,12 @@ function crimeEvent([kind, extra, who]) {
     const embezzle = (amount, odds) =>
       attempt(
         odds,
-        () => steal(amount, `I embezzled ${usd(amount)} from ${state.job.emp || "work"}.`),
+        () => steal(amount, L("CRIME_AND_I_EMBEZZLED_FROM", { USD: usd(amount), EMP: state.job.emp || "work" })),
         "embezzlement",
         3,
       );
     return openMenu({
-      desc: `How much do you want to embezzle from ${state.job.emp || "your employer"}?`,
+      desc: L("CRIME_AND_HOW_MUCH_DO_YOU_WANT", { EMP: state.job.emp || L("CRIME_AND_YOUR_EMPLOYER") }),
       choices: [
         [usd(Math.round(pay * 0.05)), () => embezzle(Math.round(pay * 0.05), 0.75)],
         [usd(Math.round(pay * 0.25)), () => embezzle(Math.round(pay * 0.25), 0.5)],
@@ -6305,6 +6403,6 @@ function crimeEvent([kind, extra, who]) {
       return undefined;
     }
   } else {
-    return notice(who, "There is nobody in your life to target.");
+    return notice(who, L("CRIME_AND_THERE_IS_NOBODY_IN_YOUR"));
   }
 }

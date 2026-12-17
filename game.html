@@ -65,12 +65,14 @@
       })();
     </script>
     <!-- [mod] languages -->
-    <script src="i18n.js?v=3"></script>
+    <script src="i18n.js?v=5"></script>
+    <!-- English text of every localisation key: game scripts call L("KEY") while they load, so it must come first -->
+    <script src="i18n/en.loc.js"></script>
     <script>
-      // only the active language's files: its menus/rules (<lang>.js) and its bulk event text (<lang>.events.js)
+      // English keys (always: L() writes English), then the active language's file (<lang>.loc.js)
       if (FL_I18N.lang !== "en")
         document.write(
-          '<script src="i18n/' + FL_I18N.lang + '.js"><\/script><script src="i18n/' + FL_I18N.lang + '.events.js"><\/script>',
+          '<script src="i18n/' + FL_I18N.lang + '.loc.js"><\/script>',
         );
     </script>
     <script>
@@ -230,7 +232,7 @@
           All characters and events in this game are fictional and are randomly generated. Any resemblance to
           real people or real events is coincidental.<br /><br />All entities (with some exceptions) are also
           fictional and are randomly generated. All trademarks are the property of their respective owners.
-          <div class="sp-note">
+          <div class="sp-note" data-loc="GAME_HTML_THIS_IS_A_FULL_BITLIFE">
             This is a full BitLife remake, recoded from scratch. None of the code is stolen: it was all
             rewritten by hand, outside of Unity.
           </div>
@@ -257,7 +259,7 @@
           <span id="ribbons">1</span>
         </div>
         <button type="button" class="pill tt fs" id="fsBtn">
-          <b>FULL SCREEN</b>
+          <b data-loc="FULLSCREEN_FULL_SCREEN">FULL SCREEN</b>
         </button>
       </header>
 
@@ -321,11 +323,11 @@
         <div class="money">
           <div class="mcol">
             <div class="amt bank" id="money">€2,707,641</div>
-            <div class="lbl">Bank Balance</div>
+            <div class="lbl" data-loc="SETUP_AND_BANK_BALANCE">Bank Balance</div>
           </div>
           <div class="mcol">
             <div class="amt" id="cash">€0</div>
-            <div class="lbl">Cash</div>
+            <div class="lbl" data-loc="GAME_HTML_CASH">Cash</div>
           </div>
         </div>
       </section>
@@ -371,7 +373,7 @@
           <div class="comm-col">
             <div class="community" id="heirBtn">
               <img src="heirloom/ui-multiPurposeHeirloomIcon.png" alt="" style="width: 17px; height: 19px" />
-              <span>New Heirloom!</span>
+              <span data-loc="SPIRITS_AND_NEW_HEIRLOOM">New Heirloom!</span>
             </div>
             <a
               class="community"
@@ -390,12 +392,12 @@
                   stroke-linecap="round"
                 />
               </svg>
-              <span>JOIN OUR DISCORD</span>
+              <span data-loc="AUTH_JOIN_OUR_DISCORD">JOIN OUR DISCORD</span>
             </a>
           </div>
           <div class="pray hide" id="pray">
             <span style="font-size: 20px; line-height: 1">🙏</span>
-            <span>Pray</span>
+            <span data-loc="GAME_HTML_PRAY">Pray</span>
           </div>
         </div>
 
@@ -414,7 +416,7 @@
                 <rect x="10.5" y="11" width="3" height="3" rx=".6" fill="#25c3dd" />
               </svg>
             </div>
-            <span>Occupation</span>
+            <span data-loc="GAME_HTML_OCCUPATION">Occupation</span>
           </div>
           <div class="tab" data-tab="Assets">
             <div class="ic">
@@ -438,7 +440,7 @@
                 </text>
               </svg>
             </div>
-            <span>Assets</span>
+            <span data-loc="GAME_HTML_ASSETS">Assets</span>
           </div>
           <div class="tab center"></div>
           <div class="tab" data-tab="Relationships">
@@ -450,7 +452,7 @@
                 />
               </svg>
             </div>
-            <span>Relationships</span>
+            <span data-loc="GAME_HTML_RELATIONSHIPS">Relationships</span>
           </div>
           <div class="tab" data-tab="Activities">
             <div class="ic">
@@ -460,7 +462,7 @@
                 <circle cx="18" cy="12" r="2.1" fill="#fff" />
               </svg>
             </div>
-            <span>Activities</span>
+            <span data-loc="GAME_HTML_ACTIVITIES">Activities</span>
           </div>
         </nav>
 
@@ -468,9 +470,9 @@
           <svg viewBox="0 0 36 36">
             <path d="M18 3v30M3 18h30" stroke="#fff" stroke-width="5" stroke-linecap="round" />
           </svg>
-          <span>Age</span>
+          <span data-loc="GAME_HTML_AGE">Age</span>
         </div>
-        <div class="minus" title="Reverse age"><i></i><small>Age</small></div>
+        <div class="minus" title="Reverse age"><i></i><small data-loc="GAME_HTML_AGE">Age</small></div>
 
         <section class="stats" id="stats"></section>
       </div>
@@ -492,7 +494,7 @@
       <div class="ft" id="ftWrap">
         <div class="ft-head">
           <div class="circ" id="ftBack"></div>
-          <h2>FAMILY TREE</h2>
+          <h2 data-loc="GAME_HTML_FAMILY_TREE">FAMILY TREE</h2>
           <button class="ft-globe-btn" id="ftGlobeBtn" title="Where your family came from">
             <img src="emoji/1f30e.png" alt="World map" />
           </button>
@@ -517,12 +519,12 @@
             <h3>WORLD MAP</h3>
           </div>
           <div class="gl-tabs">
-            <button data-gm="anc" class="on">Ancestors</button><button data-gm="traits">Traits</button>
+            <button data-gm="anc" class="on" data-loc="GAME_HTML_ANCESTORS">Ancestors</button><button data-gm="traits" data-loc="GAME_HTML_TRAITS">Traits</button>
           </div>
           <div class="gl-chips" id="glChips"></div>
           <div class="gl-stage">
             <canvas id="glCanvas"></canvas>
-            <div class="gl-hint">Drag to spin · tap a country</div>
+            <div class="gl-hint" data-loc="GAME_HTML_DRAG_TO_SPIN_TAP_A">Drag to spin · tap a country</div>
           </div>
           <div class="gl-info" id="glInfo"></div>
         </div>
@@ -535,13 +537,13 @@
               <path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round" />
             </svg>
           </div>
-          <div class="jm-tag">Job</div>
+          <div class="jm-tag" data-loc="GAME_HTML_JOB">Job</div>
           <h4><img id="jmIc" /><span id="jmTitle"></span></h4>
-          <div class="lead">Apply for this open position today!</div>
+          <div class="lead" data-loc="GAME_HTML_APPLY_FOR_THIS_OPEN_POSITION">Apply for this open position today!</div>
           <table>
             <tbody id="jmTable"></tbody>
           </table>
-          <button class="jm-apply" id="jmApply">Apply for this position</button>
+          <button class="jm-apply" id="jmApply" data-loc="JOBS_AND_APPLY_FOR_THIS_POSITION">Apply for this position</button>
         </div>
       </div>
 
@@ -559,18 +561,16 @@
       <div class="toast" id="toast">
         <h4 id="tTitle"></h4>
         <p id="tBody"></p>
-        <button onclick="toast.classList.remove('show')">OK</button>
+        <button onclick="toast.classList.remove('show')" data-loc="GAME_HTML_OK">OK</button>
       </div>
     </div>
 
     <script src="faces/manifest.js"></script>
     <script src="faces/manifest-female.js"></script>
     <script src="names.js"></script>
-    <script src="country-names.js"></script>
+    <script src="country.js?v=2"></script>
     <script src="hairfit.js?v=1"></script>
     <script src="devtools.js?v=1"></script>
-    <script src="countries.js"></script>
-    <script src="cities.js"></script>
     <script src="jobs.js?v=10"></script>
     <script src="milev-general.js?v=1"></script>
     <script src="milev-greenberets.js?v=1"></script>
@@ -686,7 +686,7 @@
     <script src="cartel.js?v=13"></script>
     <script src="drugs.js?v=9"></script>
     <script src="mods.js?v=20"></script>
-    <script src="../scripts/tools/mod-registry.js?v=1"></script>
+    <script src="../scripts/tools/mod-registry.js?v=31"></script>
     <script src="../scripts/tools/mod-switch.js?v=1"></script>
     <script src="../scripts/tools/modloader.js?v=34"></script>
     <script src="../scripts/tools/content-packs.js?v=3"></script>

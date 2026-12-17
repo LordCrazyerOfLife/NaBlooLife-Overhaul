@@ -45,7 +45,7 @@
     clock: "emoji/23f1-fe0f.png",
     puzzle: "emoji/1f9e9.png",
   };
-  const SITE = "Pawnder";
+  const SITE = FL_I18N.L("CHESS_PAWNDER");
 
   // ---------------------------------------------------------------- estado
   const C = () => {
@@ -109,14 +109,14 @@
     ["WCM", 2000],
   ];
   const TITLE_NAME = {
-    GM: "Grandmaster",
-    IM: "International Master",
-    FM: "FIDE Master",
-    CM: "Candidate Master",
-    WGM: "Woman Grandmaster",
-    WIM: "Woman International Master",
-    WFM: "Woman FIDE Master",
-    WCM: "Woman Candidate Master",
+    GM: FL_I18N.L("CHESS_GRANDMASTER"),
+    IM: FL_I18N.L("CHESS_INTERNATIONAL_MASTER"),
+    FM: FL_I18N.L("CHESS_FIDE_MASTER"),
+    CM: FL_I18N.L("CHESS_CANDIDATE_MASTER"),
+    WGM: FL_I18N.L("CHESS_WOMAN_GRANDMASTER"),
+    WIM: FL_I18N.L("CHESS_WOMAN_INTERNATIONAL_MASTER"),
+    WFM: FL_I18N.L("CHESS_WOMAN_FIDE_MASTER"),
+    WCM: FL_I18N.L("CHESS_WOMAN_CANDIDATE_MASTER"),
   };
   const rank = (t) => ["CM", "FM", "IM", "GM"].indexOf(t);
 
@@ -147,18 +147,18 @@
   }
 
   const titleTag = (c) => c.title || c.wtitle || "";
-  const ratingTxt = (c) => (c.fide == null ? "Unrated" : String(c.fide));
+  const ratingTxt = (c) => (c.fide == null ? FL_I18N.L("CHESS_UNRATED") : String(c.fide));
 
   // ---------------------------------------------------------------- torneos
   // field: [min, max] del rating de los rivales; topField: rating de las mesas de arriba (suizo)
   const TOURNEYS = [
-    { id: "club", name: "Local Club Open", rounds: 5, fee: 20, field: [900, 1700], top: 1850, pool: 600, minAge: 6 },
-    { id: "youth", name: "National Youth Championship", rounds: 7, fee: 40, field: [1300, 2000], top: 2250, pool: 3000, maxAge: 18, minFide: 1400 },
-    { id: "regional", name: "Regional Open", rounds: 7, fee: 60, field: [1400, 2100], top: 2300, pool: 5000, minAge: 8 },
-    { id: "national", name: "National Championship", rounds: 9, fee: 100, field: [2050, 2400], top: 2550, pool: 25000, minFide: 2100, norms: true },
-    { id: "intl", name: "International Open", rounds: 9, fee: 150, field: [1900, 2450], top: 2680, pool: 80000, minFide: 2000, norms: true, abroad: true },
-    { id: "elite", name: "Super Grandmaster Invitational", rounds: 9, fee: 0, field: [2680, 2780], top: 2780, pool: 450000, minFide: 2680, invite: true, rr: true },
-    { id: "candidates", name: "Candidates Tournament", rounds: 14, fee: 0, field: [2700, 2790], top: 2790, pool: 800000, minFide: 2730, invite: true, rr: true },
+    { id: "club", name: FL_I18N.L("CHESS_LOCAL_CLUB_OPEN"), rounds: 5, fee: 20, field: [900, 1700], top: 1850, pool: 600, minAge: 6 },
+    { id: "youth", name: FL_I18N.L("CHESS_NATIONAL_YOUTH_CHAMPIONSHIP"), rounds: 7, fee: 40, field: [1300, 2000], top: 2250, pool: 3000, maxAge: 18, minFide: 1400 },
+    { id: "regional", name: FL_I18N.L("CHESS_REGIONAL_OPEN"), rounds: 7, fee: 60, field: [1400, 2100], top: 2300, pool: 5000, minAge: 8 },
+    { id: "national", name: FL_I18N.L("CHESS_NATIONAL_CHAMPIONSHIP"), rounds: 9, fee: 100, field: [2050, 2400], top: 2550, pool: 25000, minFide: 2100, norms: true },
+    { id: "intl", name: FL_I18N.L("CHESS_INTERNATIONAL_OPEN"), rounds: 9, fee: 150, field: [1900, 2450], top: 2680, pool: 80000, minFide: 2000, norms: true, abroad: true },
+    { id: "elite", name: FL_I18N.L("CHESS_SUPER_GRANDMASTER_INVITATIONAL"), rounds: 9, fee: 0, field: [2680, 2780], top: 2780, pool: 450000, minFide: 2680, invite: true, rr: true },
+    { id: "candidates", name: FL_I18N.L("CHESS_CANDIDATES_TOURNAMENT"), rounds: 14, fee: 0, field: [2700, 2790], top: 2790, pool: 800000, minFide: 2730, invite: true, rr: true },
   ];
   const MAX_TOURNEYS = 4;
 
@@ -202,11 +202,11 @@
   }
 
   const SURNAMES = [
-    "Petrov", "Novak", "Kowalski", "Garcia", "Rossi", "Nakamura", "Ivanov", "Silva", "Müller", "Kumar", "Chen", "Haddad",
-    "Okafor", "Larsen", "Dubois", "Moreno", "Horvath", "Sato", "Kaya", "Lindqvist", "Popescu", "Rahimov", "Tanaka", "Ortega",
-    "Nguyen", "Kim", "Andersen", "Vargas", "Yilmaz", "Mensah", "Bauer", "Costa", "Fischer", "Rao", "Sokolov", "Haas",
+    FL_I18N.L("MAFIA_PETROV"), FL_I18N.L("LANDLORD_NOVAK"), FL_I18N.L("HEALTH_AND_KOWALSKI"), FL_I18N.L("CHESS_GARCIA"), FL_I18N.L("CHURCH_ROSSI"), FL_I18N.L("CHURCH_NAKAMURA"), FL_I18N.L("CHESS_IVANOV"), FL_I18N.L("CHURCH_SILVA"), "Müller", FL_I18N.L("CHESS_KUMAR"), FL_I18N.L("MAFIA_CHEN"), FL_I18N.L("CHURCH_HADDAD"),
+    FL_I18N.L("HEALTH_AND_OKAFOR"), FL_I18N.L("BUSINESSES_AND_LARSEN"), FL_I18N.L("LANDLORD_DUBOIS"), FL_I18N.L("CHESS_MORENO"), FL_I18N.L("CHESS_HORVATH"), FL_I18N.L("HEALTH_AND_SATO"), FL_I18N.L("CHESS_KAYA"), FL_I18N.L("HEALTH_AND_LINDQVIST"), FL_I18N.L("CHESS_POPESCU"), FL_I18N.L("CHESS_RAHIMOV"), FL_I18N.L("CHURCH_TANAKA"), FL_I18N.L("CHURCH_ORTEGA"),
+    FL_I18N.L("HEALTH_AND_NGUYEN"), FL_I18N.L("CHURCH_KIM"), FL_I18N.L("CHESS_ANDERSEN"), FL_I18N.L("CHESS_VARGAS"), FL_I18N.L("CHESS_YILMAZ"), FL_I18N.L("LANDLORD_MENSAH"), FL_I18N.L("CHESS_BAUER"), FL_I18N.L("CHURCH_COSTA"), FL_I18N.L("BUSINESSES_AND_FISCHER"), FL_I18N.L("CHESS_RAO"), FL_I18N.L("MAFIA_SOKOLOV"), FL_I18N.L("CHESS_HAAS"),
   ];
-  const oppName = (title) => `${title ? title + " " : ""}${"ABCDEFGHIJKLMNOPRSTVYZ"[ri(0, 21)]}. ${pick(SURNAMES)}`;
+  const oppName = (title) => `${title ? title + " " : ""}${FL_I18N.L("CHESS_ABCDEFGHIJKLMNOPRSTVYZ")[ri(0, 21)]}. ${pick(SURNAMES)}`;
 
   function performance(games) {
     const n = games.length;
@@ -283,13 +283,13 @@
 
   function enterTournament(t) {
     const c = C();
-    if (c.banUntil > state.age) return notice("Banned", `FIDE suspended you until age ${c.banUntil}.`, null, !0);
+    if (c.banUntil > state.age) return notice(FL_I18N.L("RENTALS_BANNED_2"), FL_I18N.L("CHESS_FIDE_SUSPENDED_YOU_UNTIL_AGE", { BAN_UNTIL: c.banUntil }), null, !0);
     if (c.yr.tourneys >= MAX_TOURNEYS)
-      return notice("Too many tournaments", `You've already played ${MAX_TOURNEYS} tournaments this year. Rest up!`, null, !0);
+      return notice(FL_I18N.L("CHESS_TOO_MANY_TOURNAMENTS"), FL_I18N.L("CHESS_YOU_VE_ALREADY_PLAYED_TOURNAMENTS", { MAX_TOURNEYS: MAX_TOURNEYS }), null, !0);
     const fee = price(t.fee) + (t.abroad ? price(900) : 0);
     const parentsPay = state.age < 18; // a los menores les pagan la inscripción los padres
     if (!parentsPay && state.money < fee)
-      return notice("Not enough money", `You need ${money(fee)} to enter (fee${t.abroad ? " + travel" : ""}).`, null, !0);
+      return notice(FL_I18N.L("MY_JOB_NOT_ENOUGH_MONEY"), FL_I18N.L("CHESS_YOU_NEED_TO_ENTER_FEE", { MONEY: money(fee), VALUE: t.abroad ? " + travel" : "" }), null, !0);
     if (!parentsPay) state.money -= fee;
     c.yr.tourneys++;
     c.events++;
@@ -307,28 +307,28 @@
     const simulate = () => close(simGame(c.str, opp));
     if (c.autoSim || !window.FL_ENGINE) return simulate();
     jCard({
-      tag: "Chess",
+      tag: FL_I18N.L("AUCTIONS_CHESS"),
       iconSrc: ICON.pawn,
-      title: "Final Round",
-      lead: `${t.name}: you have ${score}/${r} going into the last round.<br><br>Your opponent is ${name} (${opp}).`,
+      title: FL_I18N.L("CHESS_FINAL_ROUND"),
+      lead: `${FL_I18N.L("CHESS_YOU_HAVE_GOING_INTO_THE", { NAME: t.name, SCORE: score, R: r })}<br><br>${FL_I18N.L("CHESS_YOUR_OPPONENT_IS", { NAME: name, OPP: opp })}`,
       rows: [
-        ["Your rating", ratingTxt(c)],
-        ["Opponent", `${name} (${opp})`],
+        [FL_I18N.L("CHESS_YOUR_RATING"), ratingTxt(c)],
+        [FL_I18N.L("PENALTY_OPPONENT"), `${name} (${opp})`],
       ],
       choices: [
-        ["Play the game", () => playBoard({
+        [FL_I18N.L("CHESS_PLAY_THE_GAME"), () => playBoard({
           mode: "game",
-          title: `${t.name} · Round ${t.rounds}`,
+          title: FL_I18N.L("CHESS_ROUND", { NAME: t.name, ROUNDS: t.rounds }),
           myColor: rnd() < 0.5 ? "w" : "b",
           oppElo: opp,
           oppName: name,
-          myLabel: `${titleTag(c) ? titleTag(c) + " " : ""}${state.first || "You"} (${ratingTxt(c)})`,
+          myLabel: `${titleTag(c) ? titleTag(c) + " " : ""}${state.first || FL_I18N.L("JOBS_AND_YOU")} (${ratingTxt(c)})`,
           clock: { base: 10 * 60000, inc: 5000 },
           canSimulate: true,
           onSimulate: (evalCp) => close(simGame(c.str + clampN(evalCp, -400, 400), opp)),
           onEnd: (res) => close(res),
         })],
-        ["Simulate it", simulate],
+        [FL_I18N.L("CHESS_SIMULATE_IT"), simulate],
       ],
     });
   }
@@ -357,37 +357,37 @@
     if (t.id === "candidates" && place === 1) c.candWin = state.age;
     typeof renderStats === "function" && renderStats();
 
-    const delta = before == null ? (after == null ? "Still unrated" : `First rating: ${after}`) : `${before} → ${after} (${after - before >= 0 ? "+" : ""}${after - before})`;
+    const delta = before == null ? (after == null ? FL_I18N.L("CHESS_STILL_UNRATED") : FL_I18N.L("CHESS_FIRST_RATING", { AFTER: after })) : `${before} → ${after} (${after - before >= 0 ? "+" : ""}${after - before})`;
     say(
-      `I played the ${t.name} and scored ${score}/${t.rounds}, finishing ${ord(place)}.` +
-        (prize ? ` I won ${money(prize)}.` : ""),
+      FL_I18N.L("CHESS_I_PLAYED_THE_AND_SCORED", { NAME: t.name, SCORE: score, ROUNDS: t.rounds, ORD: ord(place) }) +
+        (prize ? FL_I18N.L("CHESS_I_WON", { MONEY: money(prize) }) : ""),
     );
-    if (norm) say(`I earned an ${norm} norm!`);
-    for (const nt of newTitles) say(`I earned the title of ${TITLE_NAME[nt]}!`);
+    if (norm) say(FL_I18N.L("CHESS_I_EARNED_AN_NORM", { NORM: norm }));
+    for (const nt of newTitles) say(FL_I18N.L("CHESS_I_EARNED_THE_TITLE_OF", { TITLE_NAME: TITLE_NAME[nt] }));
 
     const rows = [
-      ["Score", `${score}/${t.rounds}`],
-      ["Place", ord(place)],
-      ["Performance", perf],
-      ["Rating", delta],
+      [FL_I18N.L("PENALTY_SCORE"), `${score}/${t.rounds}`],
+      [FL_I18N.L("CHESS_PLACE"), ord(place)],
+      [FL_I18N.L("JOBS_AND_PERFORMANCE"), perf],
+      [FL_I18N.L("RENTALS_RATING"), delta],
     ];
-    if (prize) rows.push(["Prize", money(prize)]);
-    if (norm) rows.push(["Norm", `${norm} norm (${c.norms[norm]}/3)`]);
+    if (prize) rows.push([FL_I18N.L("CHESS_PRIZE"), money(prize)]);
+    if (norm) rows.push([FL_I18N.L("CHESS_NORM"), FL_I18N.L("CHESS_NORM_3", { NORM: norm, NORMS: c.norms[norm] })]);
 
     const after_ = () => {
       if (newTitles.length) return titlePopup(newTitles, 0);
       if (t.id === "candidates" && place === 1) return worldMatchOffer();
     };
     jCard({
-      tag: "Chess",
+      tag: FL_I18N.L("AUCTIONS_CHESS"),
       iconSrc: place === 1 ? ICON.trophy : ICON.pawn,
-      title: place === 1 ? "Champion!" : t.name,
+      title: place === 1 ? FL_I18N.L("CHESS_CHAMPION") : t.name,
       lead:
         place === 1
-          ? `You won the ${t.name}!`
+          ? FL_I18N.L("CHESS_YOU_WON_THE", { NAME: t.name })
           : score / t.rounds >= 0.5
-            ? `A solid tournament at the ${t.name}.`
-            : `A rough tournament at the ${t.name}.`,
+            ? FL_I18N.L("CHESS_A_SOLID_TOURNAMENT_AT_THE", { NAME: t.name })
+            : FL_I18N.L("CHESS_A_ROUGH_TOURNAMENT_AT_THE", { NAME: t.name }),
       rows,
       choices: [["OK", after_]],
     });
@@ -398,24 +398,24 @@
     const t = list[i];
     typeof play === "function" && play("choice");
     jCard({
-      tag: "Chess",
+      tag: FL_I18N.L("AUCTIONS_CHESS"),
       iconSrc: ICON.medal,
-      title: "New Title!",
-      lead: `FIDE has awarded you the title of ${TITLE_NAME[t]} (${t}).<br><br>Titles are for life.`,
-      choices: [["Awesome", () => titlePopup(list, i + 1)]],
+      title: FL_I18N.L("CHESS_NEW_TITLE"),
+      lead: `${FL_I18N.L("CHESS_FIDE_HAS_AWARDED_YOU_THE", { TITLE_NAME: TITLE_NAME[t], T: t })}<br><br>${FL_I18N.L("CHESS_TITLES_ARE_FOR_LIFE")}`,
+      choices: [[FL_I18N.L("CHESS_AWESOME"), () => titlePopup(list, i + 1)]],
     });
   }
 
   // ---------------------------------------------------------------- campeonato del mundo
   function worldMatchOffer() {
     jCard({
-      tag: "Chess",
+      tag: FL_I18N.L("AUCTIONS_CHESS"),
       iconSrc: ICON.trophy,
-      title: "World Championship Match",
-      lead: "You won the Candidates! You've earned the right to challenge the World Champion in a 14-game match.",
+      title: FL_I18N.L("CHESS_WORLD_CHAMPIONSHIP_MATCH"),
+      lead: FL_I18N.L("CHESS_YOU_WON_THE_CANDIDATES_YOU"),
       choices: [
-        ["Play the match", worldMatch],
-        ["Decline", () => say("I declined my World Championship match. People think I'm crazy.")],
+        [FL_I18N.L("CHESS_PLAY_THE_MATCH"), worldMatch],
+        [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), () => say(FL_I18N.L("CHESS_I_DECLINED_MY_WORLD_CHAMPIONSHIP"))],
       ],
     });
   }
@@ -423,14 +423,14 @@
   function worldMatch() {
     const c = C();
     const champ = 2800 + ri(-25, 25);
-    const champName = pick(["M. Carlsen-Reyes", "A. Volkov", "D. Nakashima", "I. Karimov", "H. Tanaka"]);
+    const champName = pick([FL_I18N.L("CHESS_M_CARLSEN_REYES"), FL_I18N.L("CHESS_A_VOLKOV"), FL_I18N.L("CHESS_D_NAKASHIMA"), FL_I18N.L("CHESS_I_KARIMOV"), FL_I18N.L("CHESS_H_TANAKA")]);
     const st = { me: 0, them: 0, wins: 0, g: 0, tb: false, auto: !!c.autoSim || !window.FL_ENGINE, first: rnd() < 0.5 ? "w" : "b" };
     const MAX = 14;
 
     const finish = () => {
       let tb = "";
       const won = st.me > st.them;
-      if (st.tb) tb = " after tiebreaks";
+      if (st.tb) tb = FL_I18N.L("CHESS_AFTER_TIEBREAKS");
       const prize = price(200000 * st.wins + (won ? 600000 : 500000));
       state.money += prize;
       c.earned += prize;
@@ -439,19 +439,19 @@
         c.wins = (c.wins || 0) + 1;
       }
       c.recent = (c.recent || [])
-        .concat([{ name: "World Championship", place: won ? 1 : 2, score: st.me, rounds: st.g, age: state.age }])
+        .concat([{ name: FL_I18N.L("CHESS_WORLD_CHAMPIONSHIP"), place: won ? 1 : 2, score: st.me, rounds: st.g, age: state.age }])
         .slice(-6);
       typeof chaChing === "function" && chaChing();
       typeof renderStats === "function" && renderStats();
-      say(won ? `I became the World Chess Champion${tb}! I earned ${money(prize)}.` : `I lost the World Championship match${tb}. I still earned ${money(prize)}.`);
+      say(won ? FL_I18N.L("CHESS_I_BECAME_THE_WORLD_CHESS", { TB: tb, MONEY: money(prize) }) : FL_I18N.L("CHESS_I_LOST_THE_WORLD_CHAMPIONSHIP", { TB: tb, MONEY: money(prize) }));
       jCard({
-        tag: "Chess",
+        tag: FL_I18N.L("AUCTIONS_CHESS"),
         iconSrc: ICON.trophy,
-        title: won ? "World Champion!" : "So close",
-        lead: won ? "You are the new World Chess Champion!" : "The champion kept the crown.",
+        title: won ? FL_I18N.L("CHESS_WORLD_CHAMPION") : FL_I18N.L("LIFE_AND_SO_CLOSE"),
+        lead: won ? FL_I18N.L("CHESS_YOU_ARE_THE_NEW_WORLD") : FL_I18N.L("CHESS_THE_CHAMPION_KEPT_THE_CROWN"),
         rows: [
-          ["Final score", `${st.me} – ${st.them}${tb}`],
-          ["Prize", money(prize)],
+          [FL_I18N.L("CHESS_FINAL_SCORE"), `${st.me} – ${st.them}${tb}`],
+          [FL_I18N.L("CHESS_PRIZE"), money(prize)],
         ],
         choices: [["OK", () => {}]],
       });
@@ -483,33 +483,33 @@
       const color = (st.g % 2 === 0) === (st.first === "w") ? "w" : "b";
       const simOne = () => record(simGame(c.str + (rapid ? 30 : 0), champ));
       if (st.auto) return simOne();
-      const label = rapid ? `Tiebreak game ${n - MAX}` : `Game ${n}`;
+      const label = rapid ? FL_I18N.L("CHESS_TIEBREAK_GAME", { VALUE: n - MAX }) : FL_I18N.L("CHESS_GAME", { N: n });
       jCard({
-        tag: "Chess",
+        tag: FL_I18N.L("AUCTIONS_CHESS"),
         iconSrc: ICON.trophy,
         title: label,
-        lead: `World Championship match vs ${champName} (${champ}).<br><br>You have the ${color === "w" ? "white" : "black"} pieces.`,
+        lead: `${FL_I18N.L("CHESS_WORLD_CHAMPIONSHIP_MATCH_VS", { CHAMP_NAME: champName, CHAMP: champ })}<br><br>${FL_I18N.L("CHESS_YOU_HAVE_THE_PIECES", { VALUE: color === "w" ? "white" : "black" })}`,
         rows: [
-          ["Match score", `${st.me} – ${st.them}`],
-          ["Games played", `${st.g}${rapid ? "" : "/" + MAX}`],
-          ["Your rating", ratingTxt(c)],
+          [FL_I18N.L("CHESS_MATCH_SCORE"), `${st.me} – ${st.them}`],
+          [FL_I18N.L("CHESS_GAMES_PLAYED"), `${st.g}${rapid ? "" : "/" + MAX}`],
+          [FL_I18N.L("CHESS_YOUR_RATING"), ratingTxt(c)],
         ],
         choices: [
-          ["Play the game", () => playBoard({
+          [FL_I18N.L("CHESS_PLAY_THE_GAME"), () => playBoard({
             mode: "game",
-            title: `World Championship · ${label}`,
-            sub: `Match score: ${st.me} – ${st.them}`,
+            title: FL_I18N.L("CHESS_WORLD_CHAMPIONSHIP_2", { LABEL: label }),
+            sub: FL_I18N.L("CHESS_MATCH_SCORE_2", { ME: st.me, THEM: st.them }),
             myColor: color,
             oppElo: champ,
             oppName: champName,
-            myLabel: `${titleTag(c) ? titleTag(c) + " " : ""}${state.first || "You"} (${ratingTxt(c)})`,
+            myLabel: `${titleTag(c) ? titleTag(c) + " " : ""}${state.first || FL_I18N.L("JOBS_AND_YOU")} (${ratingTxt(c)})`,
             clock: rapid ? { base: 15 * 60000, inc: 10000 } : { base: 30 * 60000, inc: 30000 },
             canSimulate: true,
             onSimulate: (evalCp) => record(simGame(c.str + clampN(evalCp, -400, 400), champ)),
             onEnd: (res) => record(res),
           })],
-          ["Simulate this game", simOne],
-          ["Simulate the rest", () => ((st.auto = true), simOne())],
+          [FL_I18N.L("CHESS_SIMULATE_THIS_GAME"), simOne],
+          [FL_I18N.L("CHESS_SIMULATE_THE_REST"), () => ((st.auto = true), simOne())],
         ],
       });
     };
@@ -519,52 +519,52 @@
 
   // ---------------------------------------------------------------- entrenamiento / coach / clases
   const COACH = [
-    { name: "No coach", fee: 0, mult: 1 },
-    { name: "Club coach", fee: 1500, mult: 1.25 },
-    { name: "IM coach", fee: 6000, mult: 1.5 },
-    { name: "GM coach", fee: 15000, mult: 1.8 },
+    { name: FL_I18N.L("CHESS_NO_COACH"), fee: 0, mult: 1 },
+    { name: FL_I18N.L("CHESS_CLUB_COACH"), fee: 1500, mult: 1.25 },
+    { name: FL_I18N.L("CHESS_IM_COACH"), fee: 6000, mult: 1.5 },
+    { name: FL_I18N.L("CHESS_GM_COACH"), fee: 15000, mult: 1.8 },
   ];
 
   function train() {
     const c = C();
-    if (c.yr.train >= 3) return notice("Burned out", "You've already studied a lot this year.", null, !0);
+    if (c.yr.train >= 3) return notice(FL_I18N.L("CHESS_BURNED_OUT"), FL_I18N.L("CHESS_YOU_VE_ALREADY_STUDIED_A"), null, !0);
     c.yr.train++;
     const s = state.stats;
     if (s) s.Smarts = Math.min(100, s.Smarts + ri(0, 2));
     typeof renderStats === "function" && renderStats();
     const what = pick([
-      "studied endgames",
-      "solved tactics puzzles",
-      "went over grandmaster games",
-      "worked on my openings",
-      "analyzed my losses",
-      "practiced calculation",
+      FL_I18N.L("CHESS_STUDIED_ENDGAMES"),
+      FL_I18N.L("CHESS_SOLVED_TACTICS_PUZZLES"),
+      FL_I18N.L("CHESS_WENT_OVER_GRANDMASTER_GAMES"),
+      FL_I18N.L("CHESS_WORKED_ON_MY_OPENINGS"),
+      FL_I18N.L("CHESS_ANALYZED_MY_LOSSES"),
+      FL_I18N.L("CHESS_PRACTICED_CALCULATION"),
     ]);
     say(`I ${what}.`);
-    notice("Study session", `You ${what.replace("my", "your")}. Your chess is improving.`, openChess, !0);
+    notice(FL_I18N.L("CHESS_STUDY_SESSION"), FL_I18N.L("CHESS_YOU_YOUR_CHESS_IS_IMPROVING", { REPLACE: what.replace("my", "your") }), openChess, !0);
   }
 
   function coachMenu() {
     const c = C();
     socSelCard({
-      tag: "Chess",
+      tag: FL_I18N.L("AUCTIONS_CHESS"),
       icon: ICON.teacher,
-      title: "Hire a Coach",
-      lead: `A good coach makes you improve much faster. Paid every year.<br><br>Current: ${COACH[c.coach].name}`,
-      label: "Coach:",
+      title: FL_I18N.L("CHESS_HIRE_A_COACH"),
+      lead: `${FL_I18N.L("CHESS_A_GOOD_COACH_MAKES_YOU")}<br><br>${FL_I18N.L("CHESS_CURRENT", { NAME: COACH[c.coach].name })}`,
+      label: FL_I18N.L("CHESS_COACH"),
       opts: COACH.map((k, i) => `${k.name}${k.fee ? ` (${money(price(k.fee))}/yr)` : ""}${i === c.coach ? " (current)" : ""}`),
-      btn: "Confirm",
+      btn: FL_I18N.L("JOBS_AND_CONFIRM"),
       onGo: (i) => {
         const fee = price(COACH[i].fee);
         if (fee && state.money < fee)
           return notice(
-            "Not enough money",
-            `You need ${money(fee)} a year to hire a chess coach. You have ${money(state.money)}.`,
+            FL_I18N.L("MY_JOB_NOT_ENOUGH_MONEY"),
+            FL_I18N.L("CHESS_YOU_NEED_A_YEAR_TO", { MONEY: money(fee), MONEY_2: money(state.money) }),
             null,
             !0,
           );
         c.coach = i;
-        say(i ? `I hired a new chess coach (${COACH[i].name}).` : "I stopped working with my chess coach.");
+        say(i ? FL_I18N.L("CHESS_I_HIRED_A_NEW_CHESS", { NAME: COACH[i].name }) : FL_I18N.L("CHESS_I_STOPPED_WORKING_WITH_MY"));
       },
     });
   }
@@ -582,9 +582,9 @@
   function giveLessons() {
     const c = C();
     if ((c.fide || 0) < 1800 && !c.title && !c.wtitle)
-      return notice("Not yet", "You need at least an 1800 rating to give chess lessons.", null, !0);
-    if (c.yr.lessons) return notice("Booked", "You already have your students for this year.", null, !0);
-    if (state.age < 14) return notice("Too young", "Parents won't hire a kid as a chess coach.", null, !0);
+      return notice(FL_I18N.L("ACCOUNT_MARKET_NOT_YET"), FL_I18N.L("CHESS_YOU_NEED_AT_LEAST_AN"), null, !0);
+    if (c.yr.lessons) return notice(FL_I18N.L("CHESS_BOOKED"), FL_I18N.L("CHESS_YOU_ALREADY_HAVE_YOUR_STUDENTS"), null, !0);
+    if (state.age < 14) return notice(FL_I18N.L("JOBS_AND_TOO_YOUNG_2"), FL_I18N.L("CHESS_PARENTS_WON_T_HIRE_A"), null, !0);
     c.yr.lessons = 1;
     const hours = ri(60, 220);
     const pay = price(lessonRate(c) * hours);
@@ -592,8 +592,8 @@
     c.earned += pay;
     typeof chaChing === "function" && chaChing();
     typeof renderStats === "function" && renderStats();
-    say(`I gave ${hours} hours of chess lessons and earned ${money(pay)}.`);
-    notice("Chess lessons", `You taught ${hours} hours of lessons this year and earned ${money(pay)}.`, null, !0);
+    say(FL_I18N.L("CHESS_I_GAVE_HOURS_OF_CHESS", { HOURS: hours, MONEY: money(pay) }));
+    notice(FL_I18N.L("CHESS_CHESS_LESSONS"), FL_I18N.L("CHESS_YOU_TAUGHT_HOURS_OF_LESSONS", { HOURS: hours, MONEY: money(pay) }), null, !0);
   }
 
   // ---------------------------------------------------------------- Pawnder (online)
@@ -601,16 +601,16 @@
 
   function pawnderJoin() {
     const c = C();
-    if (state.age < 8) return notice(SITE, "You're too young to make an account.", null, !0);
+    if (state.age < 8) return notice(SITE, FL_I18N.L("CHESS_YOU_RE_TOO_YOUNG_TO"), null, !0);
     c.online = { bullet: 800, blitz: 800, rapid: 800, n: 0 };
-    say(`I made an account on ${SITE}.`);
-    notice(SITE, `Welcome to ${SITE}! Your ratings start at 800 and move fast at first.`, null, !0);
+    say(FL_I18N.L("CHESS_I_MADE_AN_ACCOUNT_ON", { SITE: SITE }));
+    notice(SITE, FL_I18N.L("CHESS_WELCOME_TO_YOUR_RATINGS_START", { SITE: SITE }), null, !0);
     openChess();
   }
 
   function pawnderPlay(mode) {
     const c = C();
-    if (c.yr.online >= 3) return notice(SITE, "You've played enough online this year.", null, !0);
+    if (c.yr.online >= 3) return notice(SITE, FL_I18N.L("CHESS_YOU_VE_PLAYED_ENOUGH_ONLINE"), null, !0);
     c.yr.online++;
     const o = c.online;
     const before = o[mode];
@@ -626,15 +626,15 @@
       o.n++;
     }
     const delta = o[mode] - before;
-    say(`I played ${n} ${mode} games on ${SITE} (${w}W ${d}D ${l}L).`);
+    say(FL_I18N.L("CHESS_I_PLAYED_GAMES_ON_W", { N: n, MODE: mode, SITE: SITE, W: w, D: d, L: l }));
     jCard({
       tag: SITE,
       iconSrc: ICON.pc,
-      title: `${mode[0].toUpperCase() + mode.slice(1)} session`,
-      lead: `You played ${n} ${mode} games.`,
+      title: FL_I18N.L("CHESS_SESSION", { VALUE: mode[0].toUpperCase() + mode.slice(1) }),
+      lead: FL_I18N.L("CHESS_YOU_PLAYED_GAMES", { N: n, MODE: mode }),
       rows: [
-        ["Result", `${w}W ${d}D ${l}L`],
-        ["Rating", `${before} → ${o[mode]} (${delta >= 0 ? "+" : ""}${delta})`],
+        [FL_I18N.L("BASKETBALL_RESULT"), `${w}W ${d}D ${l}L`],
+        [FL_I18N.L("RENTALS_RATING"), `${before} → ${o[mode]} (${delta >= 0 ? "+" : ""}${delta})`],
       ],
       choices: [["OK", openChess]],
     });
@@ -642,8 +642,8 @@
 
   function titledTuesday() {
     const c = C();
-    if (!c.title && !c.wtitle) return notice(SITE, "Only titled players can play Titled Tuesdays.", null, !0);
-    if (c.yr.online >= 3) return notice(SITE, "You've played enough online this year.", null, !0);
+    if (!c.title && !c.wtitle) return notice(SITE, FL_I18N.L("CHESS_ONLY_TITLED_PLAYERS_CAN_PLAY"), null, !0);
+    if (c.yr.online >= 3) return notice(SITE, FL_I18N.L("CHESS_YOU_VE_PLAYED_ENOUGH_ONLINE"), null, !0);
     c.yr.online++;
     let score = 0;
     for (let r = 0; r < 11; r++) {
@@ -660,13 +660,13 @@
     }
     c.followers += Math.round((score >= 9 ? 3000 : 400) * (1 + rnd()));
     typeof renderStats === "function" && renderStats();
-    say(`I played ${SITE} Titled Tuesday and scored ${score}/11${prize ? `, winning ${money(prize)}` : ""}.`);
+    say(FL_I18N.L("CHESS_I_PLAYED_TITLED_TUESDAY_AND", { SITE: SITE, SCORE: score, VALUE: prize ? `, winning ${money(prize)}` : "" }));
     jCard({
       tag: SITE,
       iconSrc: ICON.clock,
-      title: "Titled Tuesday",
-      lead: "11 rounds of 5-minute blitz against the best titled players online.",
-      rows: [["Score", `${score}/11`], ["Place", `#${place}`], ...(prize ? [["Prize", money(prize)]] : [])],
+      title: FL_I18N.L("CHESS_TITLED_TUESDAY"),
+      lead: FL_I18N.L("CHESS_11_ROUNDS_OF_5_MINUTE"),
+      rows: [[FL_I18N.L("PENALTY_SCORE"), `${score}/11`], [FL_I18N.L("CHESS_PLACE"), `#${place}`], ...(prize ? [[FL_I18N.L("CHESS_PRIZE"), money(prize)]] : [])],
       choices: [["OK", openChess]],
     });
   }
@@ -674,14 +674,14 @@
   function stream() {
     const c = C();
     const best = c.online ? Math.max(c.online.bullet, c.online.blitz, c.online.rapid) : 0;
-    if (!c.title && best < 1800) return notice(SITE, "Nobody watches a stream from an unknown player. Get to 1800 online or earn a title first.", null, !0);
-    if (c.yr.stream) return notice(SITE, "You've already done your streaming for this year.", null, !0);
+    if (!c.title && best < 1800) return notice(SITE, FL_I18N.L("CHESS_NOBODY_WATCHES_A_STREAM_FROM"), null, !0);
+    if (c.yr.stream) return notice(SITE, FL_I18N.L("CHESS_YOU_VE_ALREADY_DONE_YOUR"), null, !0);
     c.yr.stream = 1;
     const appeal = (c.title === "GM" ? 3 : c.title ? 1.8 : 1) * (1 + (state.stats.Looks || 50) / 200);
     const gain = Math.round(ri(300, 2500) * appeal * (c.followers < 1000 ? 1 : 1 + Math.log10(c.followers) / 4));
     c.followers += gain;
-    say(`I streamed chess on ${SITE} and gained ${gain.toLocaleString("en-US")} followers.`);
-    notice(SITE + " stream", `You gained ${gain.toLocaleString("en-US")} followers. You have ${c.followers.toLocaleString("en-US")} now.`, null, !0);
+    say(FL_I18N.L("CHESS_I_STREAMED_CHESS_ON_AND", { SITE: SITE, TO_LOCALE_STRING: gain.toLocaleString("en-US") }));
+    notice(SITE + " stream", FL_I18N.L("CHESS_YOU_GAINED_FOLLOWERS_YOU_HAVE", { TO_LOCALE_STRING: gain.toLocaleString("en-US"), TO_LOCALE_STRING_2: c.followers.toLocaleString("en-US") }), null, !0);
   }
 
   // ---------------------------------------------------------------- tablero (fase 3)
@@ -798,10 +798,10 @@
     const puzzle = opts.mode === "puzzle";
     wrap.innerHTML =
       DEFS +
-      `<div class="flc-title">${opts.title || "Chess"}</div>${opts.sub ? `<div class="flc-sub">${opts.sub}</div>` : ""}` +
+      `<div class="flc-title">${opts.title || FL_I18N.L("AUCTIONS_CHESS")}</div>${opts.sub ? `<div class="flc-sub">${opts.sub}</div>` : ""}` +
       (puzzle ? "" : `<div class="flc-player"><img src="${ICON.pawn}"><div class="nm">${opts.oppName} (${opts.oppElo})</div><div class="flc-clock" id="flcOppClk"></div></div>`) +
       `<div class="flc-board" id="flcBoard"></div>` +
-      (puzzle ? "" : `<div class="flc-player"><img src="${ICON.brain}"><div class="nm">${opts.myLabel || "You"}</div><div class="flc-clock" id="flcMyClk"></div></div>`) +
+      (puzzle ? "" : `<div class="flc-player"><img src="${ICON.brain}"><div class="nm">${opts.myLabel || FL_I18N.L("JOBS_AND_YOU")}</div><div class="flc-clock" id="flcMyClk"></div></div>`) +
       `<div class="flc-status" id="flcStatus"></div><div class="flc-btns" id="flcBtns"></div>`;
     phone.append(wrap);
     if (getComputedStyle(phone).position === "static") phone.style.position = "relative";
@@ -881,15 +881,15 @@
       clearInterval(timer);
       render();
       typeof play === "function" && play("choice");
-      const t = result === 1 ? "You won!" : result === 0.5 ? "It's a draw" : "You lost";
-      modal(`<h3>${t}</h3><p>${reason}</p>`, [["Continue", "", () => (close(), opts.onEnd && opts.onEnd(result))]]);
+      const t = result === 1 ? FL_I18N.L("LIFE_STAGES_YOU_WON") : result === 0.5 ? FL_I18N.L("CHESS_IT_S_A_DRAW") : FL_I18N.L("CRIME_EXTRA_YOU_LOST");
+      modal(`<h3>${t}</h3><p>${reason}</p>`, [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), "", () => (close(), opts.onEnd && opts.onEnd(result))]]);
     }
 
     function checkOver() {
       const st = g.status();
       if (!st.over) return false;
       const res = st.result === "1/2-1/2" ? 0.5 : (st.result === "1-0") === (me === 0) ? 1 : 0;
-      endGame(res, st.reason === "checkmate" ? (res ? "Checkmate!" : "You got checkmated.") : `Draw by ${st.reason}.`);
+      endGame(res, st.reason === "checkmate" ? (res ? FL_I18N.L("MENUS_AND_CHECKMATE") : FL_I18N.L("CHESS_YOU_GOT_CHECKMATED")) : FL_I18N.L("CHESS_DRAW_BY", { REASON: st.reason }));
       return true;
     }
 
@@ -903,7 +903,7 @@
           clk.me -= dt;
           if (clk.me <= 0) {
             clk.me = 0;
-            return endGame(0, "You ran out of time.");
+            return endGame(0, FL_I18N.L("CHESS_YOU_RAN_OUT_OF_TIME"));
           }
         }
         const mc = wrap.querySelector("#flcMyClk");
@@ -915,7 +915,7 @@
     async function botTurn() {
       if (over || g.turn === me) return;
       thinking = true;
-      status("Opponent is thinking…");
+      status(FL_I18N.L("CHESS_OPPONENT_IS_THINKING"));
       const started = Date.now();
       const m = await botAsk(g, opts.oppElo);
       const wait = 450 - (Date.now() - started);
@@ -933,7 +933,7 @@
       thinking = false;
       tickAt = Date.now();
       render();
-      if (!checkOver()) status(g.inCheck() ? "Check! Your move." : "Your move.");
+      if (!checkOver()) status(g.inCheck() ? FL_I18N.L("CHESS_CHECK_YOUR_MOVE") : FL_I18N.L("CHESS_YOUR_MOVE"));
     }
 
     // ---- puzzles
@@ -948,7 +948,7 @@
         pIdx++;
         thinking = false;
         render();
-        status("Correct! Keep going.");
+        status(FL_I18N.L("CHESS_CORRECT_KEEP_GOING"));
         if (pIdx >= sol.length) puzzleDone(true);
       }, 500);
     }
@@ -964,12 +964,12 @@
         const m = g2.find(sol[pIdx]);
         if (m) mark = { sqs: [m.from, m.to], cls: "flc-hint" };
         render();
-        status(`${why || "Not quite."} The answer was ${m ? g2.san(m) : sol[pIdx]}.`);
-      } else status(hinted ? "Solved (with a hint)." : "Solved!");
+        status(FL_I18N.L("CHESS_THE_ANSWER_WAS", { WHY: why || FL_I18N.L("CHESS_NOT_QUITE"), SAN: m ? g2.san(m) : sol[pIdx] }));
+      } else status(hinted ? FL_I18N.L("CHESS_SOLVED_WITH_A_HINT") : FL_I18N.L("CHESS_SOLVED"));
       typeof play === "function" && play("choice");
       buttons([
-        ["Next puzzle", "green", () => (close(), opts.onEnd && opts.onEnd(ok, { next: true, hinted }))],
-        ["Done", "gray", () => (close(), opts.onEnd && opts.onEnd(ok, { next: false, hinted }))],
+        [FL_I18N.L("CHESS_NEXT_PUZZLE"), "green", () => (close(), opts.onEnd && opts.onEnd(ok, { next: true, hinted }))],
+        [FL_I18N.L("MAFIA_DONE"), "gray", () => (close(), opts.onEnd && opts.onEnd(ok, { next: false, hinted }))],
       ]);
     }
 
@@ -988,7 +988,7 @@
           badSq = mv.from; // la pieza que moviste mal queda en rojo; la respuesta, en verde
           g.unmake();
           last = null;
-          return puzzleDone(false, "Wrong move.");
+          return puzzleDone(false, FL_I18N.L("CHESS_WRONG_MOVE"));
         }
         if (clk) clk.me += clk.inc;
         last = g.play(mv);
@@ -1000,7 +1000,7 @@
       if (promos.length > 1) {
         const white = me === 0;
         const md = modal(
-          `<h3>Promote to</h3><div class="flc-promo">${["q", "r", "b", "n"].map((k) => `<div data-k="${k}">${pieceSvg(k, white)}</div>`).join("")}</div>`,
+          `<h3>${FL_I18N.L("CHESS_PROMOTE_TO")}</h3><div class="flc-promo">${["q", "r", "b", "n"].map((k) => `<div data-k="${k}">${pieceSvg(k, white)}</div>`).join("")}</div>`,
           [],
         );
         md.querySelectorAll("[data-k]").forEach(
@@ -1035,36 +1035,36 @@
 
     // ---- botones
     if (puzzle) {
-      const side = g.turn ? "Black" : "White";
-      const goal = opts.puzzle.k === "mate1" ? "Checkmate in 1." : opts.puzzle.k === "mate2" ? "Checkmate in 2." : "Find the best move.";
-      status(`${side} to move. ${goal}`);
+      const side = g.turn ? FL_I18N.L("AVATAR_AND_BLACK") : FL_I18N.L("AVATAR_AND_WHITE");
+      const goal = opts.puzzle.k === "mate1" ? FL_I18N.L("CHESS_CHECKMATE_IN_1") : opts.puzzle.k === "mate2" ? FL_I18N.L("CHESS_CHECKMATE_IN_2") : FL_I18N.L("CHESS_FIND_THE_BEST_MOVE");
+      status(FL_I18N.L("CHESS_TO_MOVE", { SIDE: side, GOAL: goal }));
       buttons([
-        ["Hint", "", () => {
+        [FL_I18N.L("CHESS_HINT"), "", () => {
           if (over) return;
           hinted = true;
           const m = g.find(opts.puzzle.s[pIdx]);
           if (m) (mark = { sqs: [m.from], cls: "flc-hint" }), render();
         }],
-        ["Give up", "red", () => !over && puzzleDone(false, "")],
+        [FL_I18N.L("KID_EVENTS_GIVE_UP"), "red", () => !over && puzzleDone(false, "")],
       ]);
     } else {
       const list = [
-        ["Resign game", "red", () => !over && modal("<h3>Resign?</h3><p>This counts as a loss.</p>", [
-          ["Resign game", "red", () => endGame(0, "You resigned.")],
-          ["Keep playing", "gray", () => {}],
+        [FL_I18N.L("CHESS_RESIGN_GAME"), "red", () => !over && modal(`<h3>${FL_I18N.L("ZOO_RESIGN")}</h3><p>${FL_I18N.L("CHESS_THIS_COUNTS_AS_A_LOSS")}</p>`, [
+          [FL_I18N.L("CHESS_RESIGN_GAME"), "red", () => endGame(0, FL_I18N.L("CHESS_YOU_RESIGNED"))],
+          [FL_I18N.L("KID_SOCIAL_KEEP_PLAYING"), "gray", () => {}],
         ])],
-        ["Offer draw", "gray", () => {
+        [FL_I18N.L("CHESS_OFFER_DRAW"), "gray", () => {
           if (over || g.turn !== me || thinking) return;
-          if (g.full - lastDraw < 8) return status("You just offered a draw. Wait a few moves.");
+          if (g.full - lastDraw < 8) return status(FL_I18N.L("CHESS_YOU_JUST_OFFERED_A_DRAW"));
           lastDraw = g.full;
           const a = E.analyze(g, 2, 30000);
           const botView = a ? -a.scores[0].s : 0; // la evaluación es del bando que mueve (tú)
-          if ((g.full >= 20 && Math.abs(botView) <= 40) || botView <= -150) endGame(0.5, "Your opponent accepted the draw.");
-          else status("Your opponent declined the draw.");
+          if ((g.full >= 20 && Math.abs(botView) <= 40) || botView <= -150) endGame(0.5, FL_I18N.L("CHESS_YOUR_OPPONENT_ACCEPTED_THE_DRAW"));
+          else status(FL_I18N.L("CHESS_YOUR_OPPONENT_DECLINED_THE_DRAW"));
         }],
       ];
       if (opts.canSimulate)
-        list.push(["Simulate", "", () => {
+        list.push([FL_I18N.L("CHESS_SIMULATE"), "", () => {
           if (over) return;
           const a = E.analyze(g, 1, 20000);
           const mine = a ? (g.turn === me ? a.scores[0].s : -a.scores[0].s) : 0;
@@ -1072,7 +1072,7 @@
           opts.onSimulate && opts.onSimulate(mine);
         }]);
       buttons(list);
-      status(me === 0 ? "You have the white pieces. Your move." : "You have the black pieces.");
+      status(me === 0 ? FL_I18N.L("CHESS_YOU_HAVE_THE_WHITE_PIECES") : FL_I18N.L("CHESS_YOU_HAVE_THE_BLACK_PIECES"));
     }
     render();
     if (!puzzle && g.turn !== me) botTurn();
@@ -1099,15 +1099,15 @@
 
   function startPuzzle() {
     const c = C();
-    if (!window.FL_ENGINE || !window.FL_PUZZLES) return notice("Loading", "The chess board is still loading. Try again in a second.", null, !0);
+    if (!window.FL_ENGINE || !window.FL_PUZZLES) return notice(FL_I18N.L("CHESS_LOADING"), FL_I18N.L("CHESS_THE_CHESS_BOARD_IS_STILL"), null, !0);
     if (c.puzzle == null) c.puzzle = 800;
     const i = puzzlePick(c);
-    if (i == null) return notice("Puzzles", "No puzzles available.", null, !0);
+    if (i == null) return notice(FL_I18N.L("CHESS_PUZZLES"), FL_I18N.L("CHESS_NO_PUZZLES_AVAILABLE"), null, !0);
     const pz = window.FL_PUZZLES[i];
     playBoard({
       mode: "puzzle",
-      title: `Puzzle · rated ${pz.r}`,
-      sub: `Your puzzle rating: ${c.puzzle}`,
+      title: FL_I18N.L("CHESS_PUZZLE_RATED", { R: pz.r }),
+      sub: FL_I18N.L("CHESS_YOUR_PUZZLE_RATING", { PUZZLE: c.puzzle }),
       fen: pz.f,
       myColor: pz.f.split(" ")[1],
       puzzle: { k: pz.k, s: pz.s },
@@ -1119,10 +1119,10 @@
         c.puzzle = Math.max(100, Math.round(c.puzzle + k * ((ok ? 1 : 0) - expected(c.puzzle, pz.r))));
         c.psolved = (c.psolved || 0) + (ok ? 1 : 0);
         c.yr.puzzles = (c.yr.puzzles || 0) + 1;
-        if (c.yr.puzzles === 1) say("I spent some time solving chess puzzles.");
+        if (c.yr.puzzles === 1) say(FL_I18N.L("CHESS_I_SPENT_SOME_TIME_SOLVING"));
         if (info.next) startPuzzle();
         else {
-          notice("Puzzles", `Puzzle rating: ${before} → ${c.puzzle}`, null, !0);
+          notice(FL_I18N.L("CHESS_PUZZLES"), FL_I18N.L("CHESS_PUZZLE_RATING", { BEFORE: before, PUZZLE: c.puzzle }), null, !0);
           openChess();
         }
       },
@@ -1132,17 +1132,17 @@
   // ---------------------------------------------------------------- Pawnder: partida en vivo
   function pawnderLive() {
     const c = C();
-    if (!window.FL_ENGINE) return notice("Loading", "The chess board is still loading. Try again in a second.", null, !0);
+    if (!window.FL_ENGINE) return notice(FL_I18N.L("CHESS_LOADING"), FL_I18N.L("CHESS_THE_CHESS_BOARD_IS_STILL"), null, !0);
     const o = c.online;
     const oppElo = Math.max(250, o.rapid + ri(-60, 60));
     const user = pick(["knightrider", "pawnstar", "e4enjoyer", "blunderbuss", "gambitgoblin", "rookie_mistake", "zugzwanged", "castlequeen", "forkinghell", "mateinone"]) + ri(1, 999);
     playBoard({
       mode: "game",
-      title: `${SITE} · Rapid 5+3`,
+      title: FL_I18N.L("CHESS_RAPID_5_3", { SITE: SITE }),
       myColor: rnd() < 0.5 ? "w" : "b",
       oppElo,
       oppName: user,
-      myLabel: `${state.first || "You"} (${o.rapid})`,
+      myLabel: `${state.first || FL_I18N.L("JOBS_AND_YOU")} (${o.rapid})`,
       clock: { base: 5 * 60000, inc: 3000 },
       onEnd: (res) => {
         const before = o.rapid;
@@ -1150,8 +1150,8 @@
         o.rapid = Math.max(100, Math.round(o.rapid + k * (res - expected(o.rapid, oppElo))));
         o.n++;
         c.yr.live = (c.yr.live || 0) + 1;
-        if (c.yr.live === 1) say(`I played live rapid games on ${SITE}.`);
-        notice(SITE, `Rapid rating: ${before} → ${o.rapid}`, null, !0);
+        if (c.yr.live === 1) say(FL_I18N.L("CHESS_I_PLAYED_LIVE_RAPID_GAMES", { SITE: SITE }));
+        notice(SITE, FL_I18N.L("CHESS_RAPID_RATING", { BEFORE: before, RAPID: o.rapid }), null, !0);
         openChess();
       },
     });
@@ -1165,23 +1165,23 @@
   function chessProfile() {
     const c = C();
     const rows = [
-      ["Rating", ratingTxt(c) + (c.peak && c.peak !== c.fide ? ` · peak ${c.peak}` : "")],
-      ["Title", [c.title, c.wtitle].filter(Boolean).join(" ") || "None"],
-      ["Rated games", String(c.rgames)],
-      ["Tournaments", String(c.events)],
-      ["Titles won", String(c.wins || 0)],
-      ["Best result", c.best ? `${c.best.name} · ${ord(c.best.place)} (age ${c.best.age})` : "None"],
-      ["Prize money", money(c.earned)],
+      [FL_I18N.L("RENTALS_RATING"), ratingTxt(c) + (c.peak && c.peak !== c.fide ? ` · peak ${c.peak}` : "")],
+      [FL_I18N.L("JOBS_AND_TITLE"), [c.title, c.wtitle].filter(Boolean).join(" ") || FL_I18N.L("JOBS_NONE")],
+      [FL_I18N.L("CHESS_RATED_GAMES"), String(c.rgames)],
+      [FL_I18N.L("CHESS_TOURNAMENTS"), String(c.events)],
+      [FL_I18N.L("CHESS_TITLES_WON"), String(c.wins || 0)],
+      [FL_I18N.L("CHESS_BEST_RESULT"), c.best ? FL_I18N.L("CHESS_AGE", { NAME: c.best.name, ORD: ord(c.best.place), AGE: c.best.age }) : FL_I18N.L("JOBS_NONE")],
+      [FL_I18N.L("CHESS_PRIZE_MONEY"), money(c.earned)],
     ];
-    if (c.norms.IM || c.norms.GM) rows.push(["Norms", `IM ${c.norms.IM}/3 · GM ${c.norms.GM}/3`]);
-    if (c.online) rows.push([SITE, `Bullet ${c.online.bullet} · Blitz ${c.online.blitz} · Rapid ${c.online.rapid}`]);
+    if (c.norms.IM || c.norms.GM) rows.push([FL_I18N.L("CHESS_NORMS"), FL_I18N.L("CHESS_IM_3_GM_3", { IM: c.norms.IM, GM: c.norms.GM })]);
+    if (c.online) rows.push([SITE, FL_I18N.L("CHESS_BULLET_BLITZ_RAPID", { BULLET: c.online.bullet, BLITZ: c.online.blitz, RAPID: c.online.rapid })]);
     for (const r of (c.recent || []).slice().reverse())
-      rows.push([`Age ${r.age}`, `${r.name} · ${ord(r.place)} · ${r.score}/${r.rounds}`]);
+      rows.push([FL_I18N.L("MENUS_AND_AGE", { AGE: r.age }), `${r.name} · ${ord(r.place)} · ${r.score}/${r.rounds}`]);
     jCard({
-      tag: "Chess",
+      tag: FL_I18N.L("AUCTIONS_CHESS"),
       iconSrc: ICON.chart,
-      title: `${titleTag(c) ? titleTag(c) + " " : ""}${state.first || "My chess"}`.trim(),
-      lead: c.recent && c.recent.length ? "Your recent results." : "No tournaments played yet.",
+      title: `${titleTag(c) ? titleTag(c) + " " : ""}${state.first || FL_I18N.L("CHESS_MY_CHESS")}`.trim(),
+      lead: c.recent && c.recent.length ? FL_I18N.L("CHESS_YOUR_RECENT_RESULTS") : FL_I18N.L("CHESS_NO_TOURNAMENTS_PLAYED_YET"),
       rows,
       choices: [["OK", openChess]],
     });
@@ -1190,23 +1190,23 @@
   function openChess() {
     const c = C();
     typeof syncProfile === "function" && syncProfile();
-    sTitle.textContent = "CHESS";
+    sTitle.textContent = FL_I18N.L("CHESS_CHESS");
     sSub.style.display = "none";
     sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "‹";
     sBack.onclick = () => openSpecialCareers();
     const tt = titleTag(c);
     const head =
-      '<div class="sec">My Chess</div>' +
+      `<div class="sec">${FL_I18N.L("CHESS_MY_CHESS_2")}</div>` +
       row(
         "chStat",
         ICON.chart,
-        `${tt ? tt + " " : ""}${state.first || ""}`.trim() || "My rating",
+        `${tt ? tt + " " : ""}${state.first || ""}`.trim() || FL_I18N.L("CHESS_MY_RATING"),
         // cada pieza en su propio nodo de texto para que el i18n la traduzca con una regla simple
         [
-          `FIDE: ${ratingTxt(c)}`,
+          FL_I18N.L("CHESS_FIDE", { RATING_TXT: ratingTxt(c) }),
           c.peak && c.peak !== c.fide ? `peak ${c.peak}` : "",
-          c.fide == null && c.unrated.n ? `${c.unrated.n}/5 games for a rating` : "",
-          c.norms.IM || c.norms.GM ? `Norms IM ${c.norms.IM}/3 GM ${c.norms.GM}/3` : "",
+          c.fide == null && c.unrated.n ? FL_I18N.L("CHESS_5_GAMES_FOR_A_RATING", { N: c.unrated.n }) : "",
+          c.norms.IM || c.norms.GM ? FL_I18N.L("CHESS_NORMS_IM_3_GM_3", { IM: c.norms.IM, GM: c.norms.GM }) : "",
         ]
           .filter(Boolean)
           .map((p) => `<em style="font-style:normal">${p}</em>`)
@@ -1214,45 +1214,45 @@
         "",
         typeof CHEV !== "undefined" ? CHEV : "",
       ) +
-      row("chAuto", ICON.clock, "Final Rounds", c.autoSim ? "Always simulate" : "Ask me to play them");
+      row("chAuto", ICON.clock, FL_I18N.L("CHESS_FINAL_ROUNDS"), c.autoSim ? FL_I18N.L("CHESS_ALWAYS_SIMULATE") : FL_I18N.L("CHESS_ASK_ME_TO_PLAY_THEM"));
     const learn =
-      '<div class="sec">Improve</div>' +
-      row("chTrain", ICON.brain, "Study", `Work on your chess (${3 - c.yr.train} left this year)`) +
-      row("chPuzzle", ICON.puzzle, "Puzzles", c.puzzle == null ? "Train your tactics" : `Puzzle rating ${c.puzzle} · ${c.psolved || 0} solved`) +
-      row("chCoach", ICON.teacher, "Coach", COACH[c.coach].name, "", typeof CHEV !== "undefined" ? CHEV : "");
+      `<div class="sec">${FL_I18N.L("CHESS_IMPROVE")}</div>` +
+      row("chTrain", ICON.brain, FL_I18N.L("DRUGS_STUDY_2"), FL_I18N.L("CHESS_WORK_ON_YOUR_CHESS_LEFT", { VALUE: 3 - c.yr.train })) +
+      row("chPuzzle", ICON.puzzle, FL_I18N.L("CHESS_PUZZLES"), c.puzzle == null ? FL_I18N.L("CHESS_TRAIN_YOUR_TACTICS") : FL_I18N.L("CHESS_PUZZLE_RATING_SOLVED", { PUZZLE: c.puzzle, PSOLVED: c.psolved || 0 })) +
+      row("chCoach", ICON.teacher, FL_I18N.L("FIGHTER_COACH"), COACH[c.coach].name, "", typeof CHEV !== "undefined" ? CHEV : "");
     const tours =
-      '<div class="sec">Tournaments</div>' +
+      `<div class="sec">${FL_I18N.L("CHESS_TOURNAMENTS")}</div>` +
       TOURNEYS.map((t) => {
         const why =
           c.banUntil > state.age
-            ? `Banned until age ${c.banUntil}`
+            ? FL_I18N.L("CHESS_BANNED_UNTIL_AGE", { BAN_UNTIL: c.banUntil })
             : t.minAge && state.age < t.minAge
-            ? `Age ${t.minAge}+`
+            ? FL_I18N.L("CHESS_AGE_2", { MIN_AGE: t.minAge })
             : t.maxAge && state.age > t.maxAge
-              ? `Under ${t.maxAge + 1} only`
+              ? FL_I18N.L("CHESS_UNDER_ONLY", { VALUE: t.maxAge + 1 })
               : t.minFide && (c.fide || 0) < t.minFide
                 ? t.invite
-                  ? `Invitation only (${t.minFide}+)`
-                  : `Rating ${t.minFide}+`
+                  ? FL_I18N.L("CHESS_INVITATION_ONLY", { MIN_FIDE: t.minFide })
+                  : FL_I18N.L("CHESS_RATING", { MIN_FIDE: t.minFide })
                 : "";
         const sub =
           why ||
-          `${t.rounds} rounds · ${!t.fee ? "invited" : state.age < 18 ? "parents pay the fee" : `fee ${money(price(t.fee))}${t.abroad ? " + travel" : ""}`}`;
+          FL_I18N.L("CHESS_ROUNDS", { ROUNDS: t.rounds, VALUE: !t.fee ? "invited" : state.age < 18 ? FL_I18N.L("CHESS_PARENTS_PAY_THE_FEE") : `fee ${money(price(t.fee))}${t.abroad ? " + travel" : ""}` });
         return row(`chT_${t.id}`, t.invite ? ICON.trophy : ICON.pawn, t.name, sub, why ? "dis" : "");
       }).join("");
     const work =
-      '<div class="sec">Work</div>' + row("chLessons", ICON.money, "Give Lessons", `Earn ${money(price(lessonRate(c)))}/hour`);
+      `<div class="sec">${FL_I18N.L("WAR_AND_WORK")}</div>` + row("chLessons", ICON.money, FL_I18N.L("CHESS_GIVE_LESSONS"), FL_I18N.L("CHESS_EARN_HOUR", { MONEY: money(price(lessonRate(c))) }));
     const o = c.online;
     const online =
       `<div class="sec">${SITE}</div>` +
       (o
-        ? row("chLive", ICON.pawn, "Play Live", `Rapid 5+3 vs a real opponent · ${o.rapid}${o.n < 20 ? "?" : ""}`) +
-          row("chBullet", ICON.clock, "Bullet", `Rating ${o.bullet}${o.n < 20 ? "?" : ""}`) +
-          row("chBlitz", ICON.fire, "Blitz", `Rating ${o.blitz}${o.n < 20 ? "?" : ""}`) +
-          row("chRapid", ICON.pc, "Rapid", `Rating ${o.rapid}${o.n < 20 ? "?" : ""}`) +
-          row("chTT", ICON.trophy, "Titled Tuesday", "Titled players only", c.title || c.wtitle ? "" : "dis") +
-          row("chStream", ICON.stream, "Stream", `${c.followers.toLocaleString("en-US")} followers`)
-        : row("chJoin", ICON.pc, `Join ${SITE}`, "Play chess online", state.age < 8 ? "dis" : ""));
+        ? row("chLive", ICON.pawn, FL_I18N.L("CHESS_PLAY_LIVE"), FL_I18N.L("CHESS_RAPID_5_3_VS_A", { RAPID: o.rapid, VALUE: o.n < 20 ? "?" : "" })) +
+          row("chBullet", ICON.clock, FL_I18N.L("FIGHTER_BULLET"), FL_I18N.L("CHESS_RATING_2", { BULLET: o.bullet, VALUE: o.n < 20 ? "?" : "" })) +
+          row("chBlitz", ICON.fire, FL_I18N.L("CHESS_BLITZ"), FL_I18N.L("CHESS_RATING_3", { BLITZ: o.blitz, VALUE: o.n < 20 ? "?" : "" })) +
+          row("chRapid", ICON.pc, FL_I18N.L("JOBS_AND_RAPID"), FL_I18N.L("CHESS_RATING_4", { RAPID: o.rapid, VALUE: o.n < 20 ? "?" : "" })) +
+          row("chTT", ICON.trophy, FL_I18N.L("CHESS_TITLED_TUESDAY"), FL_I18N.L("CHESS_TITLED_PLAYERS_ONLY"), c.title || c.wtitle ? "" : "dis") +
+          row("chStream", ICON.stream, FL_I18N.L("CHESS_STREAM"), FL_I18N.L("CHESS_FOLLOWERS", { TO_LOCALE_STRING: c.followers.toLocaleString("en-US") }))
+        : row("chJoin", ICON.pc, FL_I18N.L("CHESS_JOIN", { SITE: SITE }), FL_I18N.L("CHESS_PLAY_CHESS_ONLINE"), state.age < 8 ? "dis" : ""));
     sList.innerHTML = head + learn + tours + work + online;
 
     const on = (id, fn) => {
@@ -1280,7 +1280,7 @@
   }
 
   // ---------------------------------------------------------------- eventos (chess-events.js)
-  const STAT = { H: "Happiness", He: "Health", S: "Smarts", L: "Looks" };
+  const STAT = { H: FL_I18N.L("LIFE_EVENTS_HAPPINESS"), He: FL_I18N.L("KID_EVENTS_HEALTH"), S: FL_I18N.L("LIFE_EVENTS_SMARTS"), L: FL_I18N.L("LIFE_EVENTS_LOOKS") };
 
   function applyFx(c, fx) {
     const rows = [];
@@ -1291,13 +1291,13 @@
       c.fide = Math.max(1400, c.fide + fx.fide);
       c.peak = Math.max(c.peak, c.fide);
       if (c.fide >= 2400) c.everK10 = true;
-      rows.push(["Rating", `${before} → ${c.fide} (${sign(c.fide - before)})`]);
+      rows.push([FL_I18N.L("RENTALS_RATING"), `${before} → ${c.fide} (${sign(c.fide - before)})`]);
     }
     if (fx.money) {
       const m = price(Math.abs(fx.money)) * Math.sign(fx.money);
       state.money += m;
       if (m > 0) c.earned += m;
-      rows.push(["Money", `${m > 0 ? "+" : "-"}${money(Math.abs(m))}`]);
+      rows.push([FL_I18N.L("RELATIONSHIPS_AND_MONEY_2"), `${m > 0 ? "+" : "-"}${money(Math.abs(m))}`]);
       m > 0 && typeof chaChing === "function" && chaChing();
     }
     for (const k of ["H", "He", "S", "L"]) {
@@ -1309,24 +1309,24 @@
     if (fx.followers) {
       const before = c.followers;
       c.followers = Math.max(0, c.followers + fx.followers);
-      if (c.followers !== before) rows.push(["Followers", sign(c.followers - before).replace(/\d+/, (d) => (+d).toLocaleString("en-US"))]);
+      if (c.followers !== before) rows.push([FL_I18N.L("CHESS_EVENTS_FOLLOWERS"), sign(c.followers - before).replace(/\d+/, (d) => (+d).toLocaleString("en-US"))]);
     }
     if (fx.online && c.online) {
       for (const k of ["bullet", "blitz", "rapid"]) c.online[k] = Math.max(100, c.online[k] + fx.online);
-      rows.push(["Online rating", sign(fx.online)]);
+      rows.push([FL_I18N.L("CHESS_EVENTS_ONLINE_RATING"), sign(fx.online)]);
     }
     if (fx.ban) {
       c.banUntil = Math.max(c.banUntil || 0, state.age + fx.ban);
-      rows.push(["Banned", `${fx.ban} years`]);
+      rows.push([FL_I18N.L("RENTALS_BANNED_2"), FL_I18N.L("CHESS_YEARS", { BAN: fx.ban })]);
     }
-    if (fx.onlineBan) (c.onlineBan = true), rows.push(["Banned", "Account closed"]);
+    if (fx.onlineBan) (c.onlineBan = true), rows.push([FL_I18N.L("RENTALS_BANNED_2"), FL_I18N.L("CHESS_EVENTS_ACCOUNT_CLOSED")]);
     if ("sponsor" in fx) {
       c.sponsor = fx.sponsor;
-      rows.push(["Sponsor", fx.sponsor ? `${money(price(fx.sponsor))} per year` : "Ended"]);
+      rows.push([FL_I18N.L("CHESS_EVENTS_SPONSOR"), fx.sponsor ? FL_I18N.L("CHESS_PER_YEAR", { MONEY: money(price(fx.sponsor)) }) : FL_I18N.L("LANDLORD_ENDED")]);
     }
     if ("league" in fx) {
       c.league = fx.league;
-      rows.push(["League contract", fx.league ? `${money(price(fx.league))} per year` : "Ended"]);
+      rows.push([FL_I18N.L("CHESS_EVENTS_LEAGUE_CONTRACT"), fx.league ? FL_I18N.L("CHESS_PER_YEAR", { MONEY: money(price(fx.league)) }) : FL_I18N.L("LANDLORD_ENDED")]);
     }
     typeof renderStats === "function" && renderStats();
     return rows;
@@ -1348,9 +1348,9 @@
         if (log) say(log);
         const newTitles = checkTitles(c);
         jCard({
-          tag: "Chess",
+          tag: FL_I18N.L("AUCTIONS_CHESS"),
           iconSrc: X._icon || ICON.pawn,
-          title: X._title || "Chess Life",
+          title: X._title || FL_I18N.L("CHESS_EVENTS_CHESS_LIFE"),
           lead: text,
           rows,
           choices: [["OK", () => newTitles.length && titlePopup(newTitles, 0)]],
@@ -1364,7 +1364,7 @@
     X._icon = ev.icon;
     X._title = ev.title;
     jCard({
-      tag: "Chess",
+      tag: FL_I18N.L("AUCTIONS_CHESS"),
       iconSrc: ev.icon,
       title: ev.title,
       lead: ev.lead,
@@ -1426,7 +1426,7 @@
       if (state.money >= fee) {
         state.money -= fee;
       } else {
-        say(`I couldn't afford my chess coach anymore.`);
+        say(FL_I18N.L("CHESS_I_COULDN_T_AFFORD_MY"));
         c.coach = 0;
       }
     }
@@ -1446,7 +1446,7 @@
     if (c.league) {
       if ((c.fide || 0) < 2200) {
         c.league = 0;
-        say("My chess league team released me.");
+        say(FL_I18N.L("CHESS_MY_CHESS_LEAGUE_TEAM_RELEASED"));
       } else {
         const inc = price(c.league);
         state.money += inc;
@@ -1498,11 +1498,11 @@
       try {
         const c = state.chess && state.chess.v ? state.chess : null;
         const sub = state.age < 6
-          ? "Available from age 6"
+          ? FL_I18N.L("CHESS_AVAILABLE_FROM_AGE_6")
           : c
-            ? `${titleTag(c) ? titleTag(c) + " · " : ""}FIDE ${ratingTxt(c)}`
-            : "Play, train and compete";
-        const html = `<div class="row sp-pack${state.age < 6 ? " dis" : ""}" id="spChess"><img src="${ICON.pawn}" alt=""><div class="t"><b>Chess Career</b><span>${sub}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`;
+            ? FL_I18N.L("CHESS_FIDE_2", { VALUE: titleTag(c) ? titleTag(c) + " · " : "", RATING_TXT: ratingTxt(c) })
+            : FL_I18N.L("CHESS_PLAY_TRAIN_AND_COMPETE");
+        const html = `<div class="row sp-pack${state.age < 6 ? " dis" : ""}" id="spChess"><img src="${ICON.pawn}" alt=""><div class="t"><b>${FL_I18N.L("CHESS_CHESS_CAREER")}</b><span>${sub}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`;
         const first = sList.querySelector(".sp-pack");
         first ? first.insertAdjacentHTML("beforebegin", html) : sList.insertAdjacentHTML("beforeend", html);
         const el = document.getElementById("spChess");

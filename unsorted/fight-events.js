@@ -2,10 +2,10 @@
 window.FIGHT_EVENTS = [
   {
     a: [18, 45],
-    k: "Club",
+    k: FL_I18N.L("KID_EVENTS_CLUB"),
     i: "1f57a",
     p: 1,
-    t: "Dance Floor",
+    t: L("FIGHT_EVENTS_DANCE_FLOOR"),
     d: "{first} bumped into you hard on the dance floor and spilled {his} drink all over you. {He} didn't even say sorry.",
     c: [
       [
@@ -17,22 +17,22 @@ window.FIGHT_EVENTS = [
         "{first} punched me in the face on the dance floor!",
       ],
       [
-        "Demand an apology",
+        L("FIGHT_EVENTS_DEMAND_AN_APOLOGY"),
         { h: 3 },
         "{first} apologized for bumping into me at the club.",
         0.5,
         { he: -8, h: -5, hit: 1 },
         "I demanded an apology and {first} slapped me across the face.",
       ],
-      ["Dance it off", { h: 2 }, "I shook it off and kept dancing."],
+      [L("FIGHT_EVENTS_DANCE_IT_OFF"), { h: 2 }, L("FIGHT_EVENTS_I_SHOOK_IT_OFF_AND")],
     ],
   },
   {
     a: [18, 45],
-    k: "Club",
+    k: FL_I18N.L("KID_EVENTS_CLUB"),
     i: "1f378",
     p: 1,
-    t: "Drunk Clubgoer",
+    t: L("FIGHT_EVENTS_DRUNK_CLUBGOER"),
     d: "A drunk clubgoer named {first} keeps getting in your face at the club, yelling that you stole {his} spot.",
     c: [
       [
@@ -43,9 +43,9 @@ window.FIGHT_EVENTS = [
         { he: -15, h: -8, hit: 1 },
         "{first} hit me with a bottle at the club!",
       ],
-      ["Call the bouncer", { h: 2 }, "The bouncer threw {first} out of the club."],
+      [L("FIGHT_EVENTS_CALL_THE_BOUNCER"), { h: 2 }, "The bouncer threw {first} out of the club."],
       [
-        "Walk away",
+        L("MILEV_GREENBERETS_WALK_AWAY"),
         { h: -1 },
         "I walked away from {first} at the club.",
         0.7,
@@ -56,10 +56,10 @@ window.FIGHT_EVENTS = [
   },
   {
     a: [18, 40],
-    k: "Club",
+    k: FL_I18N.L("KID_EVENTS_CLUB"),
     i: "1f483",
     p: 1,
-    t: "Stolen Dance Partner",
+    t: L("FIGHT_EVENTS_STOLEN_DANCE_PARTNER"),
     d: "{first} grabbed the person you were dancing with and pushed you out of the way.",
     c: [
       [
@@ -78,15 +78,15 @@ window.FIGHT_EVENTS = [
         { h: -6 },
         "I lost a dance-off to {first} and everyone laughed at me.",
       ],
-      ["Find someone else", { h: -2 }, "I found someone else to dance with."],
+      [L("FIGHT_EVENTS_FIND_SOMEONE_ELSE"), { h: -2 }, L("FIGHT_EVENTS_I_FOUND_SOMEONE_ELSE_TO")],
     ],
   },
   {
     a: [18, 45],
-    k: "Club",
+    k: FL_I18N.L("KID_EVENTS_CLUB"),
     i: "1f37b",
     p: 1,
-    t: "Bar Line",
+    t: L("FIGHT_EVENTS_BAR_LINE"),
     d: "{first} cut in front of you at the club bar and laughed when you said something.",
     c: [
       [
@@ -105,47 +105,47 @@ window.FIGHT_EVENTS = [
         { he: -14, h: -7, hit: 1 },
         "I threw my drink on {first} and {he} beat me up.",
       ],
-      ["Wait your turn", { h: -2 }, "I let {first} cut in line at the bar."],
+      [L("MILEV_GENERAL_WAIT_YOUR_TURN"), { h: -2 }, "I let {first} cut in line at the bar."],
     ],
   },
   {
     a: [18, 45],
-    k: "Club",
+    k: FL_I18N.L("KID_EVENTS_CLUB"),
     i: "1f57a",
     p: 1,
-    t: "Club Brawl",
+    t: L("FIGHT_EVENTS_CLUB_BRAWL"),
     d: "A fight just broke out at the club and {first} swung at you by mistake!",
     c: [
       [
-        "Fight back",
+        L("KID_EVENTS_FIGHT_BACK"),
         { h: 5 },
-        "I fought my way out of the club brawl.",
+        L("FIGHT_EVENTS_I_FOUGHT_MY_WAY_OUT"),
         0.45,
         { he: -16, h: -8, hit: 1 },
-        "I got punched over and over in the club brawl.",
+        L("FIGHT_EVENTS_I_GOT_PUNCHED_OVER_AND"),
       ],
       [
-        "Duck and run",
+        L("FIGHT_EVENTS_DUCK_AND_RUN"),
         { h: 1 },
-        "I ducked and ran out of the club brawl.",
+        L("FIGHT_EVENTS_I_DUCKED_AND_RAN_OUT"),
         0.6,
         { he: -8, h: -4, hit: 1 },
         "I tried to run but {first} clocked me on the way out.",
       ],
-      ["Hide in the bathroom", { h: -2 }, "I hid in the club bathroom until the brawl was over."],
+      [L("FIGHT_EVENTS_HIDE_IN_THE_BATHROOM"), { h: -2 }, L("FIGHT_EVENTS_I_HID_IN_THE_CLUB")],
     ],
   },
   {
     a: [18, 40],
-    k: "Club",
+    k: FL_I18N.L("KID_EVENTS_CLUB"),
     i: "1f378",
     p: 1,
-    t: "Spilled Shots",
+    t: L("FIGHT_EVENTS_SPILLED_SHOTS"),
     d: "You accidentally knocked over {first}'s tray of shots. {He} is furious.",
     c: [
       ["Buy {him} a new round", { h: 1, m: -60 }, "I bought {first} a new round of shots."],
       [
-        "Apologize",
+        FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"),
         { h: 1 },
         "{first} accepted my apology for spilling {his} shots.",
         0.55,
@@ -153,7 +153,7 @@ window.FIGHT_EVENTS = [
         "{first} didn't accept my apology and shoved me into the bar.",
       ],
       [
-        "Laugh",
+        FL_I18N.L("KID_SOCIAL_LAUGH"),
         { h: 3 },
         "I laughed about spilling {first}'s shots.",
         0.3,
@@ -164,10 +164,10 @@ window.FIGHT_EVENTS = [
   },
   {
     a: [16, 80],
-    k: "Store",
+    k: FL_I18N.L("KID_EVENTS_STORE"),
     i: "1f6d2",
     p: 1,
-    t: "Checkout Line",
+    t: L("FIGHT_EVENTS_CHECKOUT_LINE"),
     d: "{first} cut in front of you at the grocery store and laughed when you complained.",
     c: [
       [
@@ -178,16 +178,16 @@ window.FIGHT_EVENTS = [
         { he: -12, h: -6, hit: 1 },
         "{first} punched me in the face at the grocery store.",
       ],
-      ["Tell the manager", { h: 2 }, "The store manager kicked {first} out of line."],
-      ["Let it go", { h: -2 }, "I let {first} cut in line."],
+      [L("FIGHT_EVENTS_TELL_THE_MANAGER"), { h: 2 }, "The store manager kicked {first} out of line."],
+      [L("MILEV_GENERAL_LET_IT_GO"), { h: -2 }, "I let {first} cut in line."],
     ],
   },
   {
     a: [13, 70],
-    k: "Movies",
+    k: FL_I18N.L("FIGHT_EVENTS_MOVIES"),
     i: "1f3ac",
     p: 1,
-    t: "Loud Moviegoer",
+    t: L("FIGHT_EVENTS_LOUD_MOVIEGOER"),
     d: "{first} keeps talking loudly on the phone during the movie.",
     c: [
       [
@@ -206,19 +206,19 @@ window.FIGHT_EVENTS = [
         { h: -3 },
         "{first} ignored me and kept talking.",
       ],
-      ["Tell an usher", { h: 1 }, "An usher escorted {first} out of the movie."],
+      [L("FIGHT_EVENTS_TELL_AN_USHER"), { h: 1 }, "An usher escorted {first} out of the movie."],
     ],
   },
   {
     a: [16, 70],
-    k: "Argument",
+    k: FL_I18N.L("FIGHT_EVENTS_ARGUMENT"),
     i: "1f5e3-fe0f",
     p: 1,
-    t: "Public Argument",
+    t: L("FIGHT_EVENTS_PUBLIC_ARGUMENT"),
     d: "{first} bumped into you on the street and started screaming at you.",
     c: [
       [
-        "Scream back",
+        L("FIGHT_EVENTS_SCREAM_BACK"),
         { h: 3 },
         "I won a shouting match with {first} on the street.",
         0.5,
@@ -226,22 +226,22 @@ window.FIGHT_EVENTS = [
         "A shouting match with {first} turned into a fight. I got hit.",
       ],
       [
-        "Throw the first punch",
+        L("FIGHT_EVENTS_THROW_THE_FIRST_PUNCH"),
         { h: 6 },
         "I knocked {first} down in the street.",
         0.45,
         { he: -15, h: -6, hit: 1 },
         "{first} beat me up in the middle of the street.",
       ],
-      ["Walk away", {}, "I walked away from an angry stranger."],
+      [L("MILEV_GREENBERETS_WALK_AWAY"), {}, L("FIGHT_EVENTS_I_WALKED_AWAY_FROM_AN")],
     ],
   },
   {
     a: [18, 60],
-    k: "Parking Lot",
+    k: L("FIGHT_EVENTS_PARKING_LOT"),
     i: "1f697",
     p: 1,
-    t: "Parking Spot",
+    t: L("FIGHT_EVENTS_PARKING_SPOT"),
     d: "{first} stole the parking spot you were waiting for and flipped you off.",
     c: [
       [
@@ -260,19 +260,19 @@ window.FIGHT_EVENTS = [
         { he: -12, m: -500, h: -6, hit: 1 },
         "{first} caught me keying {his} car and beat me up.",
       ],
-      ["Find another spot", { h: -1 }, "I found another parking spot."],
+      [L("FIGHT_EVENTS_FIND_ANOTHER_SPOT"), { h: -1 }, L("FIGHT_EVENTS_I_FOUND_ANOTHER_PARKING_SPOT")],
     ],
   },
   {
     a: [18, 60],
-    k: "Bar",
+    k: FL_I18N.L("FIGHT_EVENTS_BAR"),
     i: "1f37a",
     p: 1,
-    t: "Spilled Drink",
+    t: L("FIGHT_EVENTS_SPILLED_DRINK"),
     d: "{first} spilled a beer all over you at the bar and blamed you for it.",
     c: [
       [
-        "Smash a glass on the bar",
+        L("FIGHT_EVENTS_SMASH_A_GLASS_ON_THE"),
         { h: 4 },
         "{first} backed off when I stood up to {him}.",
         0.4,
@@ -287,19 +287,19 @@ window.FIGHT_EVENTS = [
         { he: -8, hit: 1 },
         "{first} shoved me off my bar stool.",
       ],
-      ["Leave the bar", { h: -2 }, "I left the bar soaking wet."],
+      [L("FIGHT_EVENTS_LEAVE_THE_BAR"), { h: -2 }, L("FIGHT_EVENTS_I_LEFT_THE_BAR_SOAKING")],
     ],
   },
   {
     a: [13, 19],
-    k: "School",
+    k: FL_I18N.L("JOBS_SCHOOL"),
     i: "1f3eb",
     p: 1,
-    t: "Hallway Fight",
+    t: L("FIGHT_EVENTS_HALLWAY_FIGHT"),
     d: "{first} slammed you into a locker in the school hallway.",
     c: [
       [
-        "Fight back",
+        L("KID_EVENTS_FIGHT_BACK"),
         { h: 7 },
         "I won a fight with {first} in the hallway.",
         0.5,
@@ -307,15 +307,15 @@ window.FIGHT_EVENTS = [
         "{first} beat me up in front of the whole school.",
       ],
       ["Report {him} to the principal", { h: 1 }, "{first} was suspended."],
-      ["Walk away", { h: -3 }, "I walked away from {first}."],
+      [L("MILEV_GREENBERETS_WALK_AWAY"), { h: -3 }, "I walked away from {first}."],
     ],
   },
   {
     a: [16, 75],
-    k: "Road Rage",
+    k: L("FIGHT_EVENTS_ROAD_RAGE"),
     i: "1f699",
     p: 1,
-    t: "Road Rage",
+    t: L("FIGHT_EVENTS_ROAD_RAGE"),
     d: "{first} tailgated you for miles, then pulled up next to you at a red light, furious.",
     c: [
       [
@@ -326,7 +326,7 @@ window.FIGHT_EVENTS = [
         { he: -14, h: -5, hit: 1 },
         "{first} got out and beat me up at the red light.",
       ],
-      ["Lock the doors and drive off", {}, "I drove away from a road-raging driver."],
+      [L("FIGHT_EVENTS_LOCK_THE_DOORS_AND_DRIVE"), {}, L("FIGHT_EVENTS_I_DROVE_AWAY_FROM_A")],
       [
         "Flip {him} off",
         { h: 3 },
@@ -339,10 +339,10 @@ window.FIGHT_EVENTS = [
   },
   {
     a: [16, 60],
-    k: "Gym",
+    k: FL_I18N.L("JOBS_GYM"),
     i: "1f3cb-fe0f",
     p: 1,
-    t: "Gym Hog",
+    t: L("FIGHT_EVENTS_GYM_HOG"),
     d: "{first} has been hogging the bench press for an hour and won't share.",
     c: [
       [
@@ -354,15 +354,15 @@ window.FIGHT_EVENTS = [
         "{first} body-slammed me at the gym.",
       ],
       ["Report {him} to staff", { h: 2 }, "Gym staff told {first} to share."],
-      ["Use another machine", {}, "I worked out somewhere else."],
+      [L("FIGHT_EVENTS_USE_ANOTHER_MACHINE"), {}, L("FIGHT_EVENTS_I_WORKED_OUT_SOMEWHERE_ELSE")],
     ],
   },
   {
     a: [18, 70],
-    k: "Neighbor",
+    k: FL_I18N.L("KID_EVENTS_NEIGHBOR"),
     i: "1f3e1",
     p: 1,
-    t: "Property Line",
+    t: L("FIGHT_EVENTS_PROPERTY_LINE"),
     d: "Your neighbor {first} is screaming that your fence is on {his} property.",
     c: [
       [
@@ -373,36 +373,36 @@ window.FIGHT_EVENTS = [
         { he: -10, h: -5, hit: 1 },
         "{first} attacked me with a garden rake.",
       ],
-      ["Call a surveyor", { m: -300, h: 2 }, "A surveyor proved my fence was legal."],
-      ["Move the fence", { m: -800, h: -3 }, "I moved my fence to keep the peace."],
+      [L("FIGHT_EVENTS_CALL_A_SURVEYOR"), { m: -300, h: 2 }, L("FIGHT_EVENTS_A_SURVEYOR_PROVED_MY_FENCE")],
+      [L("FIGHT_EVENTS_MOVE_THE_FENCE"), { m: -800, h: -3 }, L("FIGHT_EVENTS_I_MOVED_MY_FENCE_TO")],
     ],
   },
   {
     a: [16, 70],
-    k: "Concert",
+    k: FL_I18N.L("SPEND_EVENTS_CONCERT"),
     i: "1f3a4",
     p: 1,
-    t: "Mosh Pit",
+    t: L("FIGHT_EVENTS_MOSH_PIT"),
     d: "{first} keeps elbowing you in the crowd at a concert.",
     c: [
       [
         "Elbow {him} back",
         { h: 5 },
-        "I held my ground in the mosh pit.",
+        L("FIGHT_EVENTS_I_HELD_MY_GROUND_IN"),
         0.5,
         { he: -9, hit: 1 },
         "{first} knocked me to the floor in the mosh pit.",
       ],
-      ["Move to another spot", { h: 1 }, "I moved away from {first} at the concert."],
-      ["Get security", { h: 2 }, "Security threw {first} out of the concert."],
+      [L("FIGHT_EVENTS_MOVE_TO_ANOTHER_SPOT"), { h: 1 }, "I moved away from {first} at the concert."],
+      [L("FIGHT_EVENTS_GET_SECURITY"), { h: 2 }, "Security threw {first} out of the concert."],
     ],
   },
   {
     a: [18, 70],
-    k: "Restaurant",
+    k: FL_I18N.L("JOBS_RESTAURANT"),
     i: "1f37d-fe0f",
     p: 1,
-    t: "Rude Diner",
+    t: L("FIGHT_EVENTS_RUDE_DINER"),
     d: "{first} at the next table keeps insulting your date loudly.",
     c: [
       [
@@ -413,7 +413,7 @@ window.FIGHT_EVENTS = [
         { he: -12, m: -150, h: -6, hit: 1 },
         "{first} threw a plate at my head.",
       ],
-      ["Ask the waiter to move us", { h: 1 }, "The restaurant moved us to another table."],
+      [L("FIGHT_EVENTS_ASK_THE_WAITER_TO_MOVE"), { h: 1 }, L("FIGHT_EVENTS_THE_RESTAURANT_MOVED_US_TO")],
       [
         "Insult {him} back",
         { h: 4 },
@@ -426,10 +426,10 @@ window.FIGHT_EVENTS = [
   },
   {
     a: [16, 75],
-    k: "Subway",
+    k: FL_I18N.L("FIGHT_EVENTS_SUBWAY"),
     i: "1f687",
     p: 1,
-    t: "Subway Shove",
+    t: L("FIGHT_EVENTS_SUBWAY_SHOVE"),
     d: "{first} shoved you hard trying to get onto a packed subway car.",
     c: [
       [
@@ -440,7 +440,7 @@ window.FIGHT_EVENTS = [
         { he: -10, hit: 1 },
         "{first} punched me on the subway platform.",
       ],
-      ["Let it go", { h: -1 }, "I let a rude commuter go."],
+      [L("MILEV_GENERAL_LET_IT_GO"), { h: -1 }, L("FIGHT_EVENTS_I_LET_A_RUDE_COMMUTER")],
       [
         "Film {him} and post it online",
         { h: 3 },

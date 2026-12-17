@@ -29,7 +29,7 @@
 function openNameMarket() {
   const listings = marketListings();
   const quality = state.nameMarket.quality || {};
-  sTitle.textContent = "USERNAME MARKET";
+  sTitle.textContent = L("ACCOUNT_MARKET_USERNAME_MARKET");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openSocial;
@@ -39,7 +39,7 @@ function openNameMarket() {
     .filter((coin) => coin.held >= 1)
     .map((coin) => `${coinAmt(coin, coin.held)} (${usd(Math.round(coin.held))})`)
     .join(" · ");
-  sList.innerHTML = `<div class="row"><img src="emoji/1f4b0.png"><div class="t"><b>Your Crypto Wallet</b><span>${coinList || `No ${coins.map((coin) => coin.name).join(" or ") || "crypto"} yet`}</span></div></div><div class="sec">Selling</div>${mine.map((listing) => `<div class="row" data-ml="${listing.k}"><img src="${socIcon(socBase(listing.k))}"><div class="t"><b>@${showHandle(listing.k)} <em>(${socOf(listing.k)[1]})</em></b><span>Asking ${usd(listing.price)} in ${window.INVEST?.coinInfo(listing.coin).tick || "crypto"} · listed ${listing.year}</span></div>${DOTS}</div>`).join("")}<div class="row" id="mlNew"><img src="emoji/1f4b8.png"><div class="t"><b>List an Account</b><span>Sell one of your accounts for crypto</span></div>${CHEV}</div><div class="sec">For Sale ${socYear()}</div>${Object.keys(
+  sList.innerHTML = `<div class="row"><img src="emoji/1f4b0.png"><div class="t"><b>${FL_I18N.L("ACCOUNT_MARKET_YOUR_CRYPTO_WALLET")}</b><span>${coinList || L("ACCOUNT_MARKET_NO_YET", { JOIN: coins.map((coin) => coin.name).join(" or ") || "crypto" })}</span></div></div><div class="sec">${FL_I18N.L("ACCOUNT_MARKET_SELLING")}</div>${mine.map((listing) => `<div class="row" data-ml="${listing.k}"><img src="${socIcon(socBase(listing.k))}"><div class="t"><b>@${showHandle(listing.k)} <em>(${socOf(listing.k)[1]})</em></b><span>${FL_I18N.L("ACCOUNT_MARKET_ASKING_IN_LISTED", { USD: usd(listing.price), TICK: window.INVEST?.coinInfo(listing.coin).tick || "crypto", YEAR: listing.year })}</span></div>${DOTS}</div>`).join("")}<div class="row" id="mlNew"><img src="emoji/1f4b8.png"><div class="t"><b>${FL_I18N.L("ACCOUNT_MARKET_LIST_AN_ACCOUNT")}</b><span>${FL_I18N.L("ACCOUNT_MARKET_SELL_ONE_OF_YOUR_ACCOUNTS")}</span></div>${CHEV}</div><div class="sec">${FL_I18N.L("ACCOUNT_MARKET_FOR_SALE", { SOC_YEAR: socYear() })}</div>${Object.keys(
     listings,
   )
     .map((key) => {
@@ -99,12 +99,12 @@ const FORUM_FX = [
   "boxed",
 ];
 const FORUM_TAGS = [
-  ["sell", "Selling"],
-  ["sell", "Selling"],
-  ["sell", "Selling"],
-  ["void", "VOID"],
-  ["solar", "Solar"],
-  ["apollo", "Apollo"],
+  ["sell", FL_I18N.L("ACCOUNT_MARKET_SELLING")],
+  ["sell", FL_I18N.L("ACCOUNT_MARKET_SELLING")],
+  ["sell", FL_I18N.L("ACCOUNT_MARKET_SELLING")],
+  ["void", FL_I18N.L("ACCOUNT_MARKET_VOID")],
+  ["solar", FL_I18N.L("ACCOUNT_MARKET_SOLAR")],
+  ["apollo", FL_I18N.L("ACCOUNT_MARKET_APOLLO")],
 ];
 function forumMeta(acct) {
   const rand = mulberry32(strHash(`${acct.base}:${acct.h}:${socYear()}`));
@@ -116,15 +116,15 @@ function forumMeta(acct) {
       ? pick(tags)
       : pick([
           "cardistry",
-          "Sesko",
-          "Scotty Ross",
+          FL_I18N.L("ACCOUNT_MARKET_SESKO"),
+          L("ACCOUNT_MARKET_SCOTTY_ROSS"),
           "ene",
           "woobzey",
-          "Roki",
+          FL_I18N.L("ACCOUNT_MARKET_ROKI"),
           "azusa",
-          "Stay High",
+          L("ACCOUNT_MARKET_STAY_HIGH"),
           "GangstaRap",
-          "Tirana",
+          FL_I18N.L("ACCOUNT_MARKET_TIRANA"),
           "jealous",
           "vjd",
           "mqb",
@@ -136,64 +136,64 @@ function forumMeta(acct) {
         ]);
   const len = acct.h.length;
   const prefix = len <= 3 ? `${len}L ` : len <= 4 ? "4L " : "";
-  const tag = acct.verified ? ["vtag", acct.celeb ? "Celebrity" : "Verified"] : pick(FORUM_TAGS);
+  const tag = acct.verified ? ["vtag", acct.celeb ? FL_I18N.L("ACCOUNT_MARKET_CELEBRITY") : FL_I18N.L("ACCOUNT_MARKET_VERIFIED")] : pick(FORUM_TAGS);
   const title = acct.celeb
     ? pick([
-        `${acct.celeb.name}'s REAL ${socName} @${acct.h} | ${fmtN(acct.subs)} followers | Serious buyers only`,
-        `Verified ${socName} @${acct.h} (${acct.celeb.name}) | Full access`,
-        `[${socName}] @${acct.h} | ${acct.celeb.name} | Pulled from their team, don't ask`,
-        `Celebrity ${socName} @${acct.h} | Blue check | Escrow only`,
+        L("ACCOUNT_MARKET_S_REAL_FOLLOWERS_SERIOUS_BUYERS", { NAME: acct.celeb.name, SOC_NAME: socName, H: acct.h, FMT_N: fmtN(acct.subs) }),
+        L("ACCOUNT_MARKET_VERIFIED_FULL_ACCESS", { SOC_NAME: socName, H: acct.h, NAME: acct.celeb.name }),
+        L("ACCOUNT_MARKET_PULLED_FROM_THEIR_TEAM_DON", { SOC_NAME: socName, H: acct.h, NAME: acct.celeb.name }),
+        L("ACCOUNT_MARKET_CELEBRITY_BLUE_CHECK_ESCROW_ONLY", { SOC_NAME: socName, H: acct.h }),
       ])
     : acct.verified
       ? pick([
-          `Pre-verified ${socName} @${acct.h} | Blue check included`,
-          `Verified ${socName} account @${acct.h} | ${fmtN(acct.subs)} followers`,
-          `[${socName}] Blue check @${acct.h} | Cheap`,
+          L("ACCOUNT_MARKET_PRE_VERIFIED_BLUE_CHECK_INCLUDED", { SOC_NAME: socName, H: acct.h }),
+          L("ACCOUNT_MARKET_VERIFIED_ACCOUNT_FOLLOWERS", { SOC_NAME: socName, H: acct.h, FMT_N: fmtN(acct.subs) }),
+          L("ACCOUNT_MARKET_BLUE_CHECK_CHEAP", { SOC_NAME: socName, H: acct.h }),
         ])
       : pick([
-          `OG ${prefix}@${acct.h} | ${socName} | Instant Delivery`,
-          `${prefix}${socName} @${acct.h} | full access, email changeable`,
-          `[${socName}] @${acct.h} | Original owner | Middleman OK`,
-          `Rare ${socName} handle @${acct.h} | Clean history`,
-          `Selling @${acct.h} (${socName}) | Price inside`,
-          `@${acct.h} ${socName} account | Quick sale`,
-          `${socName} OG @${acct.h} | Vouched seller`,
+          L("ACCOUNT_MARKET_OG_INSTANT_DELIVERY", { PREFIX: prefix, H: acct.h, SOC_NAME: socName }),
+          L("ACCOUNT_MARKET_FULL_ACCESS_EMAIL_CHANGEABLE", { PREFIX: prefix, SOC_NAME: socName, H: acct.h }),
+          L("ACCOUNT_MARKET_ORIGINAL_OWNER_MIDDLEMAN_OK", { SOC_NAME: socName, H: acct.h }),
+          L("ACCOUNT_MARKET_RARE_HANDLE_CLEAN_HISTORY", { SOC_NAME: socName, H: acct.h }),
+          L("ACCOUNT_MARKET_SELLING_PRICE_INSIDE", { H: acct.h, SOC_NAME: socName }),
+          L("ACCOUNT_MARKET_ACCOUNT_QUICK_SALE", { H: acct.h, SOC_NAME: socName }),
+          L("ACCOUNT_MARKET_OG_VOUCHED_SELLER", { SOC_NAME: socName, H: acct.h }),
         ]);
   const ago = pick([
-    `${Math.floor(rand() * 59) + 1} minutes ago`,
-    `${Math.floor(rand() * 11) + 1} hours ago`,
-    "Today, 01:02 AM",
-    "Yesterday, 09:47 PM",
-    "Yesterday, 06:22 PM",
-    `${Math.floor(rand() * 6) + 2} days ago`,
+    L("ACCOUNT_MARKET_MINUTES_AGO", { VALUE: Math.floor(rand() * 59) + 1 }),
+    L("ACCOUNT_MARKET_HOURS_AGO", { VALUE: Math.floor(rand() * 11) + 1 }),
+    L("ACCOUNT_MARKET_TODAY_01_02_AM"),
+    L("ACCOUNT_MARKET_YESTERDAY_09_47_PM"),
+    L("ACCOUNT_MARKET_YESTERDAY_06_22_PM"),
+    L("ACCOUNT_MARKET_DAYS_AGO", { VALUE: Math.floor(rand() * 6) + 2 }),
   ]);
   const replies = Math.floor(Math.pow(rand(), 2.2) * 1500);
   const joined = Math.min(socYear(), Math.max(2013, socYear() - Math.floor(rand() * 9)));
   const posts = Math.floor(rand() * 4000) + 3;
   const body = [
     pick([
-      `Selling @${acct.h} on ${socName}.`,
-      `Up for grabs: @${acct.h} on ${socName}.`,
-      `Letting go of @${acct.h} (${socName}).`,
+      L("ACCOUNT_MARKET_SELLING_ON", { H: acct.h, SOC_NAME: socName }),
+      L("ACCOUNT_MARKET_UP_FOR_GRABS_ON", { H: acct.h, SOC_NAME: socName }),
+      L("ACCOUNT_MARKET_LETTING_GO_OF", { H: acct.h, SOC_NAME: socName }),
     ]),
     pick([
-      "Original owner, full email access, nothing shady.",
-      "Clean name, never banned, never flagged.",
-      "Had it since day one, just don't use it anymore.",
-      "Comes with the original email, I change it over to yours.",
+      L("ACCOUNT_MARKET_ORIGINAL_OWNER_FULL_EMAIL_ACCESS"),
+      L("ACCOUNT_MARKET_CLEAN_NAME_NEVER_BANNED_NEVER"),
+      L("ACCOUNT_MARKET_HAD_IT_SINCE_DAY_ONE"),
+      L("ACCOUNT_MARKET_COMES_WITH_THE_ORIGINAL_EMAIL"),
     ]),
     pick([
-      "No lowballs, I know what it's worth.",
-      "Price is firm.",
-      "Open to reasonable offers but don't waste my time.",
-      "First come first serve.",
+      L("ACCOUNT_MARKET_NO_LOWBALLS_I_KNOW_WHAT"),
+      L("ACCOUNT_MARKET_PRICE_IS_FIRM"),
+      L("ACCOUNT_MARKET_OPEN_TO_REASONABLE_OFFERS_BUT"),
+      L("ACCOUNT_MARKET_FIRST_COME_FIRST_SERVE"),
     ]),
     pick([
-      "Middleman accepted.",
-      "Vouches in my profile.",
-      "Crypto only.",
-      "Paying first if you have no vouches.",
-      "DM me, I reply fast.",
+      L("ACCOUNT_MARKET_MIDDLEMAN_ACCEPTED"),
+      L("ACCOUNT_MARKET_VOUCHES_IN_MY_PROFILE"),
+      L("ACCOUNT_MARKET_CRYPTO_ONLY"),
+      L("ACCOUNT_MARKET_PAYING_FIRST_IF_YOU_HAVE"),
+      L("ACCOUNT_MARKET_DM_ME_I_REPLY_FAST"),
     ]),
   ];
   return {
@@ -215,20 +215,18 @@ const forumTag = (meta) => `<span class="tag ${meta.tag[0]}">${meta.tag[1]}</spa
 function openMarketAisle(key) {
   const items = marketListings()[key] || [];
   const [, socName] = socOf(key);
-  sTitle.textContent = `${socName.toUpperCase()} NAMES`;
+  sTitle.textContent = FL_I18N.L("ACCOUNT_MARKET_NAMES", { TO_UPPER_CASE: socName.toUpperCase() });
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = openNameMarket;
-  sList.innerHTML = `${FORUM_CSS}<div class="fm"><div class="hd">${socName} accounts · ${qualityWord((state.nameMarket.quality || {})[key] || 0)} · ${items.length} threads</div>${
-    items.length
+  sList.innerHTML = `${FORUM_CSS}<div class="fm"><div class="hd">${FL_I18N.L("ACCOUNT_MARKET_ACCOUNTS_THREADS", { SOC_NAME: socName, QUALITY_WORD: qualityWord((state.nameMarket.quality || {})[key] || 0), LENGTH: items.length })}</div>${items.length
       ? items
           .map((acct, index) => {
             const meta = forumMeta(acct);
             return `<div class="th${acct.verified ? " vf" : ""}" data-nm="${index}"><div class="m"><div class="tt">${forumTag(meta)}${acct.verified ? VBADGE : ""}${escAttr(meta.title)}</div><div class="by">by ${forumName(meta)}</div></div><div class="st">${CHAT_ICO}<b>${fmtN(meta.replies)}</b><br>${meta.ago}</div></div>`;
           })
           .join("")
-      : '<div class="hd">No threads yet. Check back next year.</div>'
-  }</div>`;
+      : `<div class="hd">${FL_I18N.L("ACCOUNT_MARKET_NO_THREADS_YET_CHECK_BACK")}</div>`}</div>`;
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-nm]").forEach(
     (row) =>
@@ -242,9 +240,14 @@ function openMarketAisle(key) {
 function forumThread(key, listing) {
   const meta = forumMeta(listing);
   const [, socName] = socOf(key);
-  sTitle.textContent = "THREAD";
+  sTitle.textContent = FL_I18N.L("ACCOUNT_MARKET_THREAD");
   sBack.onclick = () => openMarketAisle(key);
-  sList.innerHTML = `${FORUM_CSS}<div class="fm"><div class="th" style="cursor:default"><div class="m"><div class="tt">${forumTag(meta)}${escAttr(meta.title)}</div><div class="by">by ${forumName(meta)} · ${meta.ago} · ${CHAT_ICO}${fmtN(meta.replies)}</div></div></div>\n      <div class="post"><div class="pu"><img src="social/market/pfp.png" alt=""><div>${forumName(meta)}<small>${meta.tag[1] === "Selling" ? "Member" : `${meta.tag[1]} member`} · Joined ${meta.joined} · ${fmtN(meta.posts)} posts</small></div></div>\n        ${meta.body.map((text) => `<p>${escAttr(text)}</p>`).join("")}\n        ${listing.verified ? `<p>${VBADGE}<b>${listing.celeb ? `${escAttr(listing.celeb.name)}'s verified account` : "Verified account"}</b> · ${fmtN(listing.subs)} followers${listing.celeb ? ". You get the whole account, followers and blue check. What happens after is your problem." : "."}</p>` : ""}\n        <div class="price">Asking price<b>${usd(listing.price)}</b>${socName} · @${escAttr(listing.h)}</div>\n        <button class="bt" id="fmBuy">Buy @${escAttr(listing.h)}</button><button class="bt gy" id="fmBack">Back to threads</button></div></div>`;
+  sList.innerHTML = `${FORUM_CSS}<div class="fm"><div class="th" style="cursor:default"><div class="m"><div class="tt">${forumTag(meta)}${escAttr(meta.title)}</div><div class="by">by ${forumName(meta)} · ${meta.ago} · ${CHAT_ICO}${fmtN(meta.replies)}</div></div></div>
+      <div class="post"><div class="pu"><img src="social/market/pfp.png" alt=""><div>${forumName(meta)}<small>${FL_I18N.L("ACCOUNT_MARKET_JOINED_POSTS", { VALUE: meta.tag[1] === "Selling" ? "Member" : `${meta.tag[1]} member`, JOINED: meta.joined, FMT_N: fmtN(meta.posts) })}</small></div></div>
+        ${meta.body.map((text) => `<p>${escAttr(text)}</p>`).join("")}
+        ${listing.verified ? `<p>${VBADGE}<b>${listing.celeb ? L("ACCOUNT_MARKET_S_VERIFIED_ACCOUNT", { ESC_ATTR: escAttr(listing.celeb.name) }) : L("ACCOUNT_MARKET_VERIFIED_ACCOUNT")}</b> · ${fmtN(listing.subs)} followers${listing.celeb ? L("ACCOUNT_MARKET_YOU_GET_THE_WHOLE_ACCOUNT") : "."}</p>` : ""}
+        <div class="price">${FL_I18N.L("ACCOUNT_MARKET_ASKING_PRICE")}<b>${usd(listing.price)}</b>${socName} · @${escAttr(listing.h)}</div>
+        <button class="bt" id="fmBuy">${FL_I18N.L("ACCOUNT_MARKET_BUY", { ESC_ATTR: escAttr(listing.h) })}</button><button class="bt gy" id="fmBack">${FL_I18N.L("ACCOUNT_MARKET_BACK_TO_THREADS")}</button></div></div>`;
   sList.scrollTop = 0;
   document.getElementById("fmBack").onclick = () => {
     play("choice");
@@ -278,22 +281,22 @@ function listAccountCard() {
     if (socKeys.length) {
       socSelCard({
         icon: "emoji/1f4b8.png",
-        title: "List an Account",
-        tag: "Market",
-        lead: "Pick an account to put up for sale. You set the price next.",
-        label: "Account:",
+        title: L("ACCOUNT_MARKET_LIST_AN_ACCOUNT"),
+        tag: FL_I18N.L("ACCOUNT_MARKET_MARKET"),
+        lead: L("ACCOUNT_MARKET_PICK_AN_ACCOUNT_TO_PUT"),
+        label: FL_I18N.L("MONEY_AND_ACCOUNT_4"),
         opts: socKeys.map((key) => `@${showHandle(key)} (${socOf(key)[1]})`),
-        btn: "Next",
+        btn: FL_I18N.L("MONEY_AND_NEXT"),
         onGo: (index) => setTimeout(() => listPriceCard(socKeys[index], liveCoins), 50),
       });
       return;
     } else {
-      return notice("Nothing to sell", "You have no accounts to list.", null, true);
+      return notice(L("ACCOUNT_MARKET_NOTHING_TO_SELL"), L("ACCOUNT_MARKET_YOU_HAVE_NO_ACCOUNTS_TO"), null, true);
     }
   } else {
     return notice(
-      "No crypto yet",
-      "Buyers on the market pay in Bitcoin or Ethereum, and neither exists yet.",
+      L("ACCOUNT_MARKET_NO_CRYPTO_YET"),
+      L("ACCOUNT_MARKET_BUYERS_ON_THE_MARKET_PAY"),
       null,
       true,
     );
@@ -307,12 +310,12 @@ function listPriceCard(key, coins) {
   );
   socSelCard({
     icon: `${socIcon(socBase(key))}`,
-    title: `Sell @${showHandle(key)}`,
-    tag: "Market",
+    title: FL_I18N.L("ACCOUNT_MARKET_SELL", { SHOW_HANDLE: showHandle(key) }),
+    tag: FL_I18N.L("ACCOUNT_MARKET_MARKET"),
     lead: "Set an asking price. Ask too much and it could sit for years; ask too little and it goes fast.",
-    label: "Price and coin:",
+    label: L("ACCOUNT_MARKET_PRICE_AND_COIN"),
     opts: options.map(([coin, price]) => `${usd(price)} in ${coin.tick}`),
-    btn: "List it",
+    btn: L("ACCOUNT_MARKET_LIST_IT"),
     onGo: (index) => {
       const [coin, price] = options[index];
       const listing = {
@@ -327,7 +330,7 @@ function listPriceCard(key, coins) {
       (state.myListings ||= []).push(listing);
       listingTraffic(listing);
       say(
-        `I listed my ${socOf(key)[1]} account @${showHandle(key)} on the Username Market for ${usd(price)}.`,
+        L("ACCOUNT_MARKET_I_LISTED_MY_ACCOUNT_ON", { SOC_OF: socOf(key)[1], SHOW_HANDLE: showHandle(key), USD: usd(price) }),
       );
       const ratio = price / Math.max(1, acctWorth(key));
       const worth = acctWorth(key);
@@ -336,8 +339,8 @@ function listPriceCard(key, coins) {
       }
       openNameMarket();
       notice(
-        "Listed",
-        `@${showHandle(key)} is on the market for ${usd(price)} in ${coin.name}. Buyers may show up in the coming years.`,
+        FL_I18N.L("ACCOUNT_MARKET_LISTED"),
+        L("ACCOUNT_MARKET_IS_ON_THE_MARKET_FOR", { SHOW_HANDLE: showHandle(key), USD: usd(price), NAME: coin.name }),
         null,
         true,
       );
@@ -362,19 +365,19 @@ function cancelListingCard(key) {
     socSelCard({
       icon: `${socIcon(socBase(key))}`,
       title: `@${showHandle(key)}`,
-      tag: "Market",
-      lead: "Your listing on the Username Market.",
+      tag: FL_I18N.L("ACCOUNT_MARKET_MARKET"),
+      lead: L("ACCOUNT_MARKET_YOUR_LISTING_ON_THE_USERNAME"),
       rows: [
-        ["Price", usd(listing.price)],
-        ["Listed", listing.year],
-        ["Views", fmtN(listing.views)],
-        ["Upvotes", `▲ ${fmtN(listing.up)}`],
-        ["Downvotes", `▼ ${fmtN(listing.down)}`],
+        [FL_I18N.L("HOUSING_CARS_PRICE"), usd(listing.price)],
+        [FL_I18N.L("ACCOUNT_MARKET_LISTED"), listing.year],
+        [FL_I18N.L("ACCOUNT_MARKET_VIEWS"), fmtN(listing.views)],
+        [FL_I18N.L("ACCOUNT_MARKET_UPVOTES"), `▲ ${fmtN(listing.up)}`],
+        [FL_I18N.L("ACCOUNT_MARKET_DOWNVOTES"), `▼ ${fmtN(listing.down)}`],
       ],
-      btn: "Take it off the market",
+      btn: L("ACCOUNT_MARKET_TAKE_IT_OFF_THE_MARKET"),
       onGo: () => {
         state.myListings = state.myListings.filter((item) => item !== listing);
-        say(`I took @${showHandle(key)} off the Username Market.`);
+        say(L("ACCOUNT_MARKET_I_TOOK_OFF_THE_USERNAME", { SHOW_HANDLE: showHandle(key) }));
         openNameMarket();
       },
     });
@@ -393,13 +396,13 @@ function sellListing(listing, instant) {
   delete state.social[listing.k];
   state.myListings = state.myListings.filter((other) => other !== listing);
   say(
-    `I sold my ${socName} account @${handle} on the Username Market for ${coinAmt(info, listing.price)} (${usd(listing.price)})${instant ? " minutes after listing it" : ""}.`,
+    L("ACCOUNT_MARKET_I_SOLD_MY_ACCOUNT_ON", { SOC_NAME: socName, HANDLE: handle, COIN_AMT: coinAmt(info, listing.price), USD: usd(listing.price), VALUE: instant ? FL_I18N.L("ACCOUNT_MARKET_MINUTES_AFTER_LISTING_IT") : "" }),
   );
   const finish = () => {
     crimeSnd("ChaChing");
     notice(
-      instant ? "Sold instantly!" : "Account sold",
-      `${instant ? `@${handle} sold the moment you listed it. Someone jumped on that price.` : `A buyer bought @${handle} on ${socName}.`}<br><br>You were paid ${coinAmt(info, listing.price)} (${usd(listing.price)}). It's in your crypto now (Assets → Investments).`,
+      instant ? L("ACCOUNT_MARKET_SOLD_INSTANTLY") : L("ACCOUNT_MARKET_ACCOUNT_SOLD"),
+      `${instant ? L("ACCOUNT_MARKET_SOLD_THE_MOMENT_YOU_LISTED", { HANDLE: handle }) : L("ACCOUNT_MARKET_A_BUYER_BOUGHT_ON", { HANDLE: handle, SOC_NAME: socName })}<br><br>${FL_I18N.L("ACCOUNT_MARKET_YOU_WERE_PAID_IT_S", { COIN_AMT: coinAmt(info, listing.price), USD: usd(listing.price) })}`,
       null,
       true,
     );
@@ -442,16 +445,16 @@ function marketBuyCard(listing) {
   const payable = coins.filter((coin) => coin.held >= listing.price);
   if (!coins.some((coin) => coin.held >= 1)) {
     return notice(
-      "Crypto only",
-      `The Username Market only takes ${coinNames}. Buy some in Assets → Investments → Crypto first.`,
+      L("ACCOUNT_MARKET_CRYPTO_ONLY_2"),
+      L("ACCOUNT_MARKET_THE_USERNAME_MARKET_ONLY_TAKES", { COIN_NAMES: coinNames }),
       null,
       true,
     );
   }
   if (!payable.length) {
     return notice(
-      "Not enough crypto",
-      `@${listing.h} costs ${usd(listing.price)}. You don't hold that much ${coinNames}.`,
+      L("ACCOUNT_MARKET_NOT_ENOUGH_CRYPTO"),
+      L("ACCOUNT_MARKET_COSTS_YOU_DON_T_HOLD", { H: listing.h, USD: usd(listing.price), COIN_NAMES: coinNames }),
       null,
       true,
     );
@@ -462,27 +465,27 @@ function marketBuyCard(listing) {
   socSelCard({
     icon: `${socIcon(listing.base)}`,
     title: `@${listing.h}`,
-    tag: "Market",
-    lead: `Buy the ${socName} username @${listing.h} on the Username Market.`,
+    tag: FL_I18N.L("ACCOUNT_MARKET_MARKET"),
+    lead: L("ACCOUNT_MARKET_BUY_THE_USERNAME_ON_THE", { SOC_NAME: socName, H: listing.h }),
     rows: [
-      ["Price", usd(listing.price)],
-      ["Rarity", valueWord(nameValue(listing.h, listing.base))],
+      [FL_I18N.L("HOUSING_CARS_PRICE"), usd(listing.price)],
+      [FL_I18N.L("ACCOUNT_MARKET_RARITY"), valueWord(nameValue(listing.h, listing.base))],
       ...payable.map((t) => [`In ${t.name}`, coinAmt(t, listing.price)]),
       ...payable
         .filter((coin) => window.SIMSWAP && SIMSWAP.trail(coin.id))
-        .map((coin) => [`${coin.tick} traceability`, SIMSWAP.trail(coin.id)]),
+        .map((coin) => [FL_I18N.L("ACCOUNT_MARKET_TRACEABILITY", { TICK: coin.tick }), SIMSWAP.trail(coin.id)]),
     ],
-    label: "Pay with, and put it on:",
+    label: L("ACCOUNT_MARKET_PAY_WITH_AND_PUT_IT"),
     opts: combos.map(
       ([coin, pair]) =>
-        `${coin.tick} → ${pair[0] === "new" ? `a new ${socName} account` : `@${handleOf(pair[1])}`}`,
+        `${coin.tick} → ${pair[0] === "new" ? L("ACCOUNT_MARKET_A_NEW_ACCOUNT", { SOC_NAME: socName }) : `@${handleOf(pair[1])}`}`,
     ),
-    btn: "Buy it",
+    btn: L("MILEV_GREENBERETS_BUY_IT"),
     onGo: (index) => {
       const [coin, pair] = combos[index];
       const spent = window.INVEST.spendCoin(coin.id, listing.price);
       if (spent + 1 < listing.price) {
-        return notice("Not enough crypto", `You don't hold enough ${coin.name} anymore.`, null, true);
+        return notice(L("ACCOUNT_MARKET_NOT_ENOUGH_CRYPTO"), L("ACCOUNT_MARKET_YOU_DON_T_HOLD_ENOUGH", { NAME: coin.name }), null, true);
       }
       const market = state.nameMarket;
       market.plats[listing.base] = (market.plats[listing.base] || []).filter((other) => other !== listing);
@@ -545,8 +548,8 @@ function marketBuyCard(listing) {
       }
       say(
         listing.celeb
-          ? `I bought ${listing.celeb.name}'s ${socName} account @${listing.h} on the Username Market for ${coinAmt(coin, listing.price)} (${usd(listing.price)}).`
-          : `I bought the ${listing.verified ? "verified " : ""}${socName} ${listing.verified ? "account" : "username"} @${listing.h} on the Username Market for ${coinAmt(coin, listing.price)} (${usd(listing.price)}).`,
+          ? L("ACCOUNT_MARKET_I_BOUGHT_S_ACCOUNT_ON", { NAME: listing.celeb.name, SOC_NAME: socName, H: listing.h, COIN_AMT: coinAmt(coin, listing.price), USD: usd(listing.price) })
+          : L("ACCOUNT_MARKET_I_BOUGHT_THE_ON_THE", { VALUE: listing.verified ? "verified " : "", SOC_NAME: socName, VALUE_2: listing.verified ? "account" : "username", H: listing.h, COIN_AMT: coinAmt(coin, listing.price), USD: usd(listing.price) }),
       );
       openSocialAccount(key);
       screen.classList.add("open");
@@ -554,10 +557,10 @@ function marketBuyCard(listing) {
         askPw(key, socName);
       }
       notice(
-        "Yours now",
+        L("ACCOUNT_MARKET_YOURS_NOW"),
         listing.celeb
-          ? `You paid ${coinAmt(coin, listing.price)} for ${listing.celeb.name}'s verified ${socName} account, @${listing.h}, with ${fmtN(listing.subs)} followers.<br><br>${listing.celeb.name}'s team will be looking for it.`
-          : `You paid ${coinAmt(coin, listing.price)} for @${listing.h}.${oldHandle ? ` Your account @${oldHandle} is now @${listing.h}.` : ` It's on a new ${socName} account${listing.verified ? ", blue check and all" : ""}.`}${simSpent ? `<br><br>Some of that ${coin.name} came from your SIM swap. Investigators can follow it to @${listing.h}, and then to whatever email it's on.` : ""}`,
+          ? `${FL_I18N.L("ACCOUNT_MARKET_YOU_PAID_FOR_S_VERIFIED", { COIN_AMT: coinAmt(coin, listing.price), NAME: listing.celeb.name, SOC_NAME: socName, H: listing.h, FMT_N: fmtN(listing.subs) })}<br><br>${FL_I18N.L("ACCOUNT_MARKET_S_TEAM_WILL_BE_LOOKING", { NAME: listing.celeb.name })}`
+          : L("ACCOUNT_MARKET_YOU_PAID_FOR", { COIN_AMT: coinAmt(coin, listing.price), H: listing.h, VALUE: oldHandle ? FL_I18N.L("ACCOUNT_MARKET_YOUR_ACCOUNT_IS_NOW", { OLD_HANDLE: oldHandle, H: listing.h }) : FL_I18N.L("ACCOUNT_MARKET_IT_S_ON_A_NEW", { SOC_NAME: socName, L: listing.verified ? L("ACCOUNT_MARKET_BLUE_CHECK_AND_ALL") : "" }), VALUE_2: simSpent ? `<br><br>${FL_I18N.L("ACCOUNT_MARKET_SOME_OF_THAT_CAME_FROM", { NAME: coin.name, H: listing.h })}` : "" }),
         null,
         true,
       );
@@ -568,31 +571,31 @@ function marketBuyCard(listing) {
 // 4. DISCORD BADGES AND WORTH
 // =================================================================================================
 const DC_BADGE = {
-  staff: "Discord Staff",
-  partner: "Partnered Server Owner",
-  bravery: "HypeSquad Bravery",
-  brilliance: "HypeSquad Brilliance",
-  balance: "HypeSquad Balance",
-  bughunter: "Bug Hunter",
-  bughunter2: "Gold Bug Hunter",
-  early: "Early Supporter",
-  earlybot: "Early Verified Bot Developer",
-  activedev: "Active Developer",
-  modalumni: "Moderator Programs Alumni",
-  nitro: "Nitro",
-  legacy: "Originally known as",
-  quest: "Completed a Quest",
-  orbs: "Orbs Apprentice",
+  staff: L("ACCOUNT_MARKET_DISCORD_STAFF"),
+  partner: L("ACCOUNT_MARKET_PARTNERED_SERVER_OWNER"),
+  bravery: L("ACCOUNT_MARKET_HYPESQUAD_BRAVERY"),
+  brilliance: L("ACCOUNT_MARKET_HYPESQUAD_BRILLIANCE"),
+  balance: L("ACCOUNT_MARKET_HYPESQUAD_BALANCE"),
+  bughunter: L("ACCOUNT_MARKET_BUG_HUNTER"),
+  bughunter2: L("ACCOUNT_MARKET_GOLD_BUG_HUNTER"),
+  early: L("ACCOUNT_MARKET_EARLY_SUPPORTER"),
+  earlybot: L("ACCOUNT_MARKET_EARLY_VERIFIED_BOT_DEVELOPER"),
+  activedev: L("ACCOUNT_MARKET_ACTIVE_DEVELOPER"),
+  modalumni: L("ACCOUNT_MARKET_MODERATOR_PROGRAMS_ALUMNI"),
+  nitro: FL_I18N.L("SOCIAL_ACCOUNTS_NITRO"),
+  legacy: L("ACCOUNT_MARKET_ORIGINALLY_KNOWN_AS"),
+  quest: L("ACCOUNT_MARKET_COMPLETED_A_QUEST"),
+  orbs: L("ACCOUNT_MARKET_ORBS_APPRENTICE"),
 };
 const NITRO_TIERS = [
-  [72, "opal", "Opal"],
-  [60, "ruby", "Ruby"],
-  [36, "emerald", "Emerald"],
-  [24, "diamond", "Diamond"],
-  [12, "platinum", "Platinum"],
-  [6, "gold", "Gold"],
-  [3, "silver", "Silver"],
-  [1, "bronze", "Bronze"],
+  [72, "opal", FL_I18N.L("ACCOUNT_MARKET_OPAL")],
+  [60, "ruby", FL_I18N.L("AVATAR_AND_RUBY")],
+  [36, "emerald", FL_I18N.L("AVATAR_AND_EMERALD")],
+  [24, "diamond", FL_I18N.L("ACCOUNT_MARKET_DIAMOND")],
+  [12, "platinum", FL_I18N.L("ACCOUNT_MARKET_PLATINUM")],
+  [6, "gold", FL_I18N.L("ACCOUNT_MARKET_GOLD")],
+  [3, "silver", FL_I18N.L("AVATAR_AND_SILVER")],
+  [1, "bronze", FL_I18N.L("AVATAR_AND_BRONZE")],
 ];
 const DC_WIN = {
   earlybot: 2020,
@@ -649,14 +652,14 @@ function dcBadges(key) {
     const tier = NITRO_TIERS.find(([months]) => dc.nitroMonths >= months);
     badges.push(
       year >= 2025 && tier
-        ? [`nitro-${tier[1]}`, `Nitro ${tier[2]} (${dc.nitroMonths} months)`]
-        : ["nitro", `Nitro (${dc.nitroMonths} months)`],
+        ? [`nitro-${tier[1]}`, L("ACCOUNT_MARKET_NITRO_MONTHS", { TIER: tier[2], NITRO_MONTHS: dc.nitroMonths })]
+        : ["nitro", L("ACCOUNT_MARKET_NITRO_MONTHS_2", { NITRO_MONTHS: dc.nitroMonths })],
     );
   }
   if (dc.boostOn) {
     const boost = BOOST_TIERS.find((months) => dc.boostMonths >= months);
     if (boost) {
-      badges.push([`boost-${boost}`, `Server Booster (${dc.boostMonths} months)`]);
+      badges.push([`boost-${boost}`, L("ACCOUNT_MARKET_SERVER_BOOSTER_MONTHS", { BOOST_MONTHS: dc.boostMonths })]);
     }
   }
   if (year >= 2023 && socYear() - (acct.years || 0) < 2023) {
@@ -724,14 +727,14 @@ const ROBUX_YEAR = 2007;
 const TIX_YEARS = [2007, 2015];
 const RBX_CLUB_END = 2018;
 const RBX_CLUB = [
-  ["Builders Club", 2007, 15],
-  ["Turbo Builders Club", 2008, 35],
-  ["Outrageous Builders Club", 2008, 60],
+  [L("ACCOUNT_MARKET_BUILDERS_CLUB"), 2007, 15],
+  [L("ACCOUNT_MARKET_TURBO_BUILDERS_CLUB"), 2008, 35],
+  [L("ACCOUNT_MARKET_OUTRAGEOUS_BUILDERS_CLUB"), 2008, 60],
 ];
 const RBX_PREM = [
-  ["Premium 450", 59.88, 450],
-  ["Premium 1000", 119.88, 1000],
-  ["Premium 2200", 239.88, 2200],
+  [L("ACCOUNT_MARKET_PREMIUM_450"), 59.88, 450],
+  [L("ACCOUNT_MARKET_PREMIUM_1000"), 119.88, 1000],
+  [L("ACCOUNT_MARKET_PREMIUM_2200"), 239.88, 2200],
 ];
 const BC_PRICE = {
   month: [5.95, 11.95, 19.95],
@@ -740,13 +743,13 @@ const BC_PRICE = {
   life: [199.95, 299.95, 349.95],
 };
 const BC_PLAN = {
-  month: "Monthly",
+  month: FL_I18N.L("ACCOUNT_MARKET_MONTHLY"),
   "6mo": "6 Months",
   year: "12 Months",
-  life: "Lifetime",
+  life: FL_I18N.L("ACCOUNT_MARKET_LIFETIME"),
 };
 const bcPlanName = (plan) =>
-  socYear() > 2013 && plan === "year" ? "Annually" : BC_PLAN[plan] || "12 Months";
+  socYear() > 2013 && plan === "year" ? FL_I18N.L("ACCOUNT_MARKET_ANNUALLY") : BC_PLAN[plan] || "12 Months";
 const bcRenewCost = (plan, period) => (period === "month" ? BC_PRICE.month[plan] * 12 : BC_PRICE.year[plan]);
 const RBX_PACKS = [
   [400, 4.99],
@@ -761,9 +764,9 @@ const rbxClubIcon = (club = 0) =>
     ? "social/roblox/premium.png"
     : `social/roblox/${RBX_TIER[club ?? 0] || "bc"}.png`;
 const RBX_HATS = [
-  "Builders Club Hard Hat",
-  "Turbo Builders Club Hard Hat",
-  "Outrageous Builders Club Hard Hat",
+  L("ACCOUNT_MARKET_BUILDERS_CLUB_HARD_HAT"),
+  L("ACCOUNT_MARKET_TURBO_BUILDERS_CLUB_HARD_HAT"),
+  L("ACCOUNT_MARKET_OUTRAGEOUS_BUILDERS_CLUB_HARD_HAT"),
 ];
 // =================================================================================================
 // 6. ROBLOX INVENTORY, ROBUX AND PREMIUM
@@ -781,16 +784,16 @@ function rbxGiveHat(rbx, tier) {
 }
 function openRobloxInventory(key) {
   const rbx = rbxOf(key);
-  sTitle.textContent = "INVENTORY";
+  sTitle.textContent = FL_I18N.L("ACCOUNT_MARKET_INVENTORY");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => openSocialAccount(key);
   sList.innerHTML =
-    '<div class="sec">Hats</div>' +
+    `<div class="sec">${FL_I18N.L("ACCOUNT_MARKET_HATS")}</div>` +
     (rbx.inv || [])
       .map(
         (item) =>
-          `<div class="row"><img src="social/roblox/${item.id}.png"><div class="t"><b>${item.name}</b><span>Got it in ${item.y}</span></div></div>`,
+          `<div class="row"><img src="social/roblox/${item.id}.png"><div class="t"><b>${item.name}</b><span>${FL_I18N.L("ACCOUNT_MARKET_GOT_IT_IN", { Y: item.y })}</span></div></div>`,
       )
       .join("");
   sList.scrollTop = 0;
@@ -819,36 +822,36 @@ function robloxRows(key) {
     rbx.club != null
       ? `${RBX_CLUB[rbx.club][0]} (${bcPlanName(rbx.plan)})`
       : rbx.prem != null
-        ? `Roblox ${RBX_PREM[rbx.prem][0]}${rbx.premLife ? " (Lifetime)" : ""}`
+        ? FL_I18N.L("ACCOUNT_MARKET_ROBLOX", { RBX_PREM: RBX_PREM[rbx.prem][0], VALUE: rbx.premLife ? FL_I18N.L("ACCOUNT_MARKET_LIFETIME_2") : "" })
         : "";
   const clubIcon = rbxClubIcon(rbx.club);
   const invCount = (rbx.inv || []).length;
   return (
-    '<div class="sec">Wallet</div>' +
+    `<div class="sec">${FL_I18N.L("ACCOUNT_MARKET_WALLET")}</div>` +
     (year < ROBUX_YEAR
-      ? makeRow("robux", robuxIcon(), "Robux", `Coming in ${ROBUX_YEAR}`, true)
-      : makeRow("robux", robuxIcon(), `R$ ${fmtN(rbx.robux)}`, "Robux · buy more")) +
+      ? makeRow("robux", robuxIcon(), FL_I18N.L("ACCOUNT_MARKET_ROBUX"), L("ACCOUNT_MARKET_COMING_IN", { ROBUX_YEAR: ROBUX_YEAR }), true)
+      : makeRow("robux", robuxIcon(), `R$ ${fmtN(rbx.robux)}`, L("ACCOUNT_MARKET_ROBUX_BUY_MORE"))) +
     (tixEra()
-      ? makeRow("tix", tixIcon(), `${fmtN(rbx.tix)} Tix`, `Trade Tix for Robux (${tixRate()} Tix = R$ 1)`)
+      ? makeRow("tix", tixIcon(), FL_I18N.L("ACCOUNT_MARKET_TIX", { FMT_N: fmtN(rbx.tix) }), `Trade Tix for Robux (${tixRate()} Tix = R$ 1)`)
       : "") +
     (year < RBX_CLUB[0][1]
-      ? makeRow("club", clubIcon, "Builders Club", `Coming in ${RBX_CLUB[0][1]}`, true)
+      ? makeRow("club", clubIcon, L("ACCOUNT_MARKET_BUILDERS_CLUB"), L("ACCOUNT_MARKET_COMING_IN_2", { RBX_CLUB: RBX_CLUB[0][1] }), true)
       : makeRow(
           "club",
           clubIcon,
-          year >= RBX_CLUB_END ? "Roblox Premium" : "Builders Club",
+          year >= RBX_CLUB_END ? L("ACCOUNT_MARKET_ROBLOX_PREMIUM") : L("ACCOUNT_MARKET_BUILDERS_CLUB"),
           clubText
-            ? `Member · ${clubText}`
+            ? FL_I18N.L("ACCOUNT_MARKET_MEMBER", { CLUB_TEXT: clubText })
             : year >= RBX_CLUB_END
-              ? "Subscribe to Premium"
-              : "Join Builders Club",
+              ? L("ACCOUNT_MARKET_SUBSCRIBE_TO_PREMIUM")
+              : L("ACCOUNT_MARKET_JOIN_BUILDERS_CLUB"),
         )) +
     (invCount
       ? makeRow(
           "inv",
           `social/roblox/${rbx.inv[rbx.inv.length - 1].id}.png`,
-          "Inventory",
-          `${invCount} item${invCount > 1 ? "s" : ""}`,
+          FL_I18N.L("ACCOUNT_MARKET_INVENTORY_2"),
+          FL_I18N.L("ACCOUNT_MARKET_ITEM", { INV_COUNT: invCount, VALUE: invCount > 1 ? "s" : "" }),
         )
       : "")
   );
@@ -862,23 +865,23 @@ function robloxAction(key, action, message) {
   if (action === "robux") {
     return socSelCard({
       icon: robuxIcon(),
-      title: "Buy Robux",
-      tag: "Roblox",
-      lead: `You have R$ ${fmtN(rbx.robux)}.<br><br>Buy more Robux today!`,
-      label: "Pick a pack:",
+      title: L("ACCOUNT_MARKET_BUY_ROBUX"),
+      tag: FL_I18N.L("EMAIL_POOL_ROBLOX"),
+      lead: `${FL_I18N.L("ACCOUNT_MARKET_YOU_HAVE_R", { FMT_N: fmtN(rbx.robux) })}<br><br>${FL_I18N.L("ACCOUNT_MARKET_BUY_MORE_ROBUX_TODAY")}`,
+      label: L("ACCOUNT_MARKET_PICK_A_PACK"),
       opts: RBX_PACKS.map(([amount, price]) => `R$ ${fmtN(amount)} (${usd(localPrice(price))})`),
-      btn: "Buy Robux",
+      btn: L("ACCOUNT_MARKET_BUY_ROBUX"),
       onGo: (index) => {
         const [robux, cost] = RBX_PACKS[index];
         const price = localPrice(cost);
         if (state.money < price) {
-          return notice("Not enough", `You need ${usd(price)} for R$ ${fmtN(robux)}.`, null, true);
+          return notice(L("JOBS_AND_NOT_ENOUGH"), L("ACCOUNT_MARKET_YOU_NEED_FOR_R", { USD: usd(price), FMT_N: fmtN(robux) }), null, true);
         }
         state.money -= price;
         rbx.robux += robux;
         renderStats();
-        say(`I bought R$ ${fmtN(robux)} on Roblox for ${usd(price)}.`);
-        notice("Robux!", `You bought R$ ${fmtN(robux)}. You now have R$ ${fmtN(rbx.robux)}.`, message, true);
+        say(L("ACCOUNT_MARKET_I_BOUGHT_R_ON_ROBLOX", { FMT_N: fmtN(robux), USD: usd(price) }));
+        notice(FL_I18N.L("ACCOUNT_MARKET_ROBUX_2"), L("ACCOUNT_MARKET_YOU_BOUGHT_R_YOU_NOW", { FMT_N: fmtN(robux), FMT_N_2: fmtN(rbx.robux) }), message, true);
       },
     });
   }
@@ -887,19 +890,19 @@ function robloxAction(key, action, message) {
     const tix = Math.floor(rbx.tix / rate);
     return socSelCard({
       icon: tixIcon(),
-      title: "Trade Currency",
-      tag: "Roblox",
-      lead: `You have ${fmtN(rbx.tix)} Tix. This year's rate is ${rate} Tix for R$ 1.`,
-      rows: [["You get", `R$ ${fmtN(tix)}`]],
-      btn: "Trade all my Tix",
+      title: L("ACCOUNT_MARKET_TRADE_CURRENCY"),
+      tag: FL_I18N.L("EMAIL_POOL_ROBLOX"),
+      lead: L("ACCOUNT_MARKET_YOU_HAVE_TIX_THIS_YEAR", { FMT_N: fmtN(rbx.tix), RATE: rate }),
+      rows: [[L("ACCOUNT_MARKET_YOU_GET"), `R$ ${fmtN(tix)}`]],
+      btn: L("ACCOUNT_MARKET_TRADE_ALL_MY_TIX"),
       onGo: () => {
         if (!tix) {
-          return notice("Not enough Tix", `You need at least ${rate} Tix to get R$ 1.`, null, true);
+          return notice(L("ACCOUNT_MARKET_NOT_ENOUGH_TIX"), L("ACCOUNT_MARKET_YOU_NEED_AT_LEAST_TIX", { RATE: rate }), null, true);
         }
         rbx.tix -= tix * rate;
         rbx.robux += tix;
-        say(`I traded my Tix for R$ ${fmtN(tix)} on Roblox.`);
-        notice("Traded", `You traded ${fmtN(tix * rate)} Tix for R$ ${fmtN(tix)}.`, message, true);
+        say(L("ACCOUNT_MARKET_I_TRADED_MY_TIX_FOR", { FMT_N: fmtN(tix) }));
+        notice(FL_I18N.L("ACCOUNT_MARKET_TRADED"), L("ACCOUNT_MARKET_YOU_TRADED_TIX_FOR_R", { FMT_N: fmtN(tix * rate), FMT_N_2: fmtN(tix) }), message, true);
       },
     });
   }
@@ -909,13 +912,13 @@ function robloxAction(key, action, message) {
   if (action === "club") {
     const prem = rbx.prem;
     const hasPrem = prem != null;
-    const premName = (tier) => `Roblox ${RBX_PREM[tier][0]}`;
+    const premName = (tier) => FL_I18N.L("ACCOUNT_MARKET_ROBLOX_2", { RBX_PREM: RBX_PREM[tier][0] });
     const premCost = (tier) => localPrice(RBX_PREM[tier][1]);
-    const premMonthly = (tier) => `R$ ${fmtN(RBX_PREM[tier][2])} a month`;
+    const premMonthly = (tier) => FL_I18N.L("ACCOUNT_MARKET_R_A_MONTH", { FMT_N: fmtN(RBX_PREM[tier][2]) });
     if (hasPrem && rbx.premLife) {
       return notice(
-        "Lifetime",
-        `You're a ${premName(prem)} member for life (${premMonthly(prem)}), carried over from your Lifetime Builders Club.`,
+        FL_I18N.L("ACCOUNT_MARKET_LIFETIME"),
+        L("ACCOUNT_MARKET_YOU_RE_A_MEMBER_FOR", { PREM_NAME: premName(prem), PREM_MONTHLY: premMonthly(prem) }),
         null,
         true,
       );
@@ -924,29 +927,29 @@ function robloxAction(key, action, message) {
         hasPrem
           ? {
               icon: rbxClubIcon(prem),
-              title: "Premium",
-              tag: "Roblox",
-              lead: `You're a ${premName(prem)} member (${premMonthly(prem)}). It renews every year for ${usd(premCost(prem))}.`,
-              btn: "Cancel membership",
+              title: FL_I18N.L("ACCOUNT_MARKET_PREMIUM"),
+              tag: FL_I18N.L("EMAIL_POOL_ROBLOX"),
+              lead: L("ACCOUNT_MARKET_YOU_RE_A_MEMBER_IT", { PREM_NAME: premName(prem), PREM_MONTHLY: premMonthly(prem), USD: usd(premCost(prem)) }),
+              btn: L("ACCOUNT_MARKET_CANCEL_MEMBERSHIP"),
               onGo: () => {
                 rbx.prem = null;
-                say(`I canceled my ${premName(prem)} membership.`);
-                notice("Canceled", `You're no longer a ${premName(prem)} member.`, message, true);
+                say(L("ACCOUNT_MARKET_I_CANCELED_MY_MEMBERSHIP", { PREM_NAME: premName(prem) }));
+                notice(FL_I18N.L("ACCOUNT_MARKET_CANCELED"), L("ACCOUNT_MARKET_YOU_RE_NO_LONGER_A", { PREM_NAME: premName(prem) }), message, true);
               },
             }
           : {
               icon: rbxClubIcon(),
-              title: "Premium",
-              tag: "Roblox",
-              lead: "Subscribe to Roblox Premium and get Robux every month.",
-              label: "Pick a membership:",
+              title: FL_I18N.L("ACCOUNT_MARKET_PREMIUM"),
+              tag: FL_I18N.L("EMAIL_POOL_ROBLOX"),
+              lead: L("ACCOUNT_MARKET_SUBSCRIBE_TO_ROBLOX_PREMIUM_AND"),
+              label: L("ACCOUNT_MARKET_PICK_A_MEMBERSHIP"),
               opts: RBX_PREM.map(
                 (tier, choice) => `${premName(choice)}: ${premMonthly(choice)} (${usd(premCost(choice))}/yr)`,
               ),
-              btn: "Join",
+              btn: FL_I18N.L("KID_EVENTS_JOIN"),
               onGo: (tier) => {
                 if (state.money < premCost(tier)) {
-                  return notice("Not enough", `You need ${usd(premCost(tier))}.`, null, true);
+                  return notice(L("JOBS_AND_NOT_ENOUGH"), L("ACCOUNT_MARKET_YOU_NEED", { USD: usd(premCost(tier)) }), null, true);
                 }
                 const yearly = RBX_PREM[tier][2] * 12;
                 state.money -= premCost(tier);
@@ -955,10 +958,10 @@ function robloxAction(key, action, message) {
                 rbx.premLife = false;
                 rbxGiveHat(rbx, tier);
                 renderStats();
-                say(`I joined ${premName(tier)} on Roblox and got the ${RBX_HATS[tier]}.`);
+                say(L("ACCOUNT_MARKET_I_JOINED_ON_ROBLOX_AND", { PREM_NAME: premName(tier), RBX_HATS: RBX_HATS[tier] }));
                 notice(
-                  "Welcome!",
-                  `You're now a ${premName(tier)} member. You got R$ ${fmtN(yearly)} this year, and the ${RBX_HATS[tier]} is in your inventory.`,
+                  L("ACCOUNT_MARKET_WELCOME"),
+                  L("ACCOUNT_MARKET_YOU_RE_NOW_A_MEMBER", { PREM_NAME: premName(tier), FMT_N: fmtN(yearly), RBX_HATS: RBX_HATS[tier] }),
                   message,
                   true,
                 );
@@ -979,27 +982,53 @@ function bcPage2013(rbx, cols) {
   const row = (id, title, note, cellsOf) =>
     `<tr><td class="lab"><div><img src="social/roblox/bc2013/i-${id}.png" alt="">${title}</div></td><td>${note}</td>${cellsOf.map((cell) => `<td>${cell}</td>`).join("")}</tr>`;
   const cells = (rowData) => cols.map((col) => rowData[col]);
-  return `<img class="bcw-banner" src="social/roblox/bc2013/banner.png" alt="Get More with Builders Club">\n      <div class="bcw-box">${cols.map((tier) => `<div class="bcw-h">${((pos) => (pos === 0 ? "Builders Club" : `<span class="tb">${pos === 1 ? "Turbo" : "Outrageous"}</span> Builders Club`))(tier)}</div><div class="bcw-tiles">${["month", "6mo", "year", "life"].map((pick) => `<img class="${((club, plan) => (rbx.club === club && (rbx.plan || "year") === plan ? " cur" : ""))(tier, pick).trim()}" data-bc="${tier}:${pick}" src="social/roblox/bc2013/${tiers[tier]}-${pick}.png" alt="${BC_PLAN[pick]}">`).join("")}</div>`).join("")}\n      <table><thead><tr><th style="border-left:none;width:28%">Benefits</th><th>Free Account</th>${cols.map((idx) => `<th>${RBX_CLUB[idx][0]}</th>`).join("")}</tr></thead><tbody>\n        ${row("places", "Active Places", "1", cells(["10", "25", "100"]))}\n        ${row("robux", "Daily ROBUX", "None", cells(["15 R$", "35 R$", "60 R$"]))}\n        ${row("sell", "Sell Stuff", "No", same("Yes"))}\n        ${row("ads", "See Ads", "Yes", same("No"))}\n        ${row(
+  return `<img class="bcw-banner" src="social/roblox/bc2013/banner.png" alt="Get More with Builders Club">
+      <div class="bcw-box">${cols.map((tier) => `<div class="bcw-h">${((pos) => (pos === 0 ? L("ACCOUNT_MARKET_BUILDERS_CLUB") : `<span class="tb">${pos === 1 ? FL_I18N.L("ACCOUNT_MARKET_TURBO") : FL_I18N.L("ACCOUNT_MARKET_OUTRAGEOUS")}</span> ${FL_I18N.L("ACCOUNT_MARKET_BUILDERS_CLUB")}`))(tier)}</div><div class="bcw-tiles">${["month", "6mo", "year", "life"].map((pick) => `<img class="${((club, plan) => (rbx.club === club && (rbx.plan || "year") === plan ? " cur" : ""))(tier, pick).trim()}" data-bc="${tier}:${pick}" src="social/roblox/bc2013/${tiers[tier]}-${pick}.png" alt="${BC_PLAN[pick]}">`).join("")}</div>`).join("")}
+      <table><thead><tr><th style="border-left:none;width:28%">${FL_I18N.L("ACCOUNT_MARKET_BENEFITS")}</th><th>${FL_I18N.L("ACCOUNT_MARKET_FREE_ACCOUNT")}</th>${cols.map((idx) => `<th>${RBX_CLUB[idx][0]}</th>`).join("")}</tr></thead><tbody>
+        ${row("places", L("ACCOUNT_MARKET_ACTIVE_PLACES"), "1", cells(["10", "25", "100"]))}
+        ${row("robux", L("ACCOUNT_MARKET_DAILY_ROBUX"), FL_I18N.L("JOBS_NONE"), cells(["15 R$", "35 R$", "60 R$"]))}
+        ${row("sell", L("ACCOUNT_MARKET_SELL_STUFF"), L("WAR_AND_NO"), same(FL_I18N.L("WAR_AND_YES")))}
+        ${row("ads", L("ACCOUNT_MARKET_SEE_ADS"), FL_I18N.L("WAR_AND_YES"), same(L("WAR_AND_NO")))}
+        ${row(
     "hat",
-    "Virtual Hat",
-    "None",
+    L("ACCOUNT_MARKET_VIRTUAL_HAT"),
+    FL_I18N.L("JOBS_NONE"),
     cols.map((tierIdx) => `<img class="vh" src="social/roblox/bc2013/vhat-${tiers[tierIdx]}.png" alt="">`),
-  )}\n        ${row("gear", "Bonus Gear Item", "No", cells(["No", "Yes", "Yes"]))}\n        ${row("bonus", "Signing Bonus", "None", same("100 R$ for initial purchase"))}\n        ${row("groups", "Create Groups", "No", cells(["Yes (10)", "Yes (20)", "Yes (100)"]))}\n        ${row("join", "Join Groups", "Yes (5)", cells(["Yes (10)", "Yes (20)", "Yes (100)"]))}\n        ${row("badges", "Create Badges", "No", same("Yes"))}\n        ${row("beta", "BC Beta Features", "No", same("Yes"))}\n        ${row("servers", "Personal Servers", "No", same("Yes"))}\n        ${row("trade", "Trade System", "No", same("Yes"))}\n      </tbody></table>\n      <div class="bcw-foot">For more information, read our <a>Builders Club FAQs</a>.<br>All items and gear are virtual.<br>All Sales are final. Please see our <a>Terms &amp; Conditions</a> for more information.</div></div>`;
+  )}
+        ${row("gear", L("ACCOUNT_MARKET_BONUS_GEAR_ITEM"), L("WAR_AND_NO"), cells([L("WAR_AND_NO"), FL_I18N.L("WAR_AND_YES"), FL_I18N.L("WAR_AND_YES")]))}
+        ${row("bonus", L("ACCOUNT_MARKET_SIGNING_BONUS"), FL_I18N.L("JOBS_NONE"), same(L("ACCOUNT_MARKET_100_R_FOR_INITIAL_PURCHASE")))}
+        ${row("groups", L("ACCOUNT_MARKET_CREATE_GROUPS"), L("WAR_AND_NO"), cells(["Yes (10)", "Yes (20)", "Yes (100)"]))}
+        ${row("join", L("ACCOUNT_MARKET_JOIN_GROUPS"), L("ACCOUNT_MARKET_YES_5"), cells(["Yes (10)", "Yes (20)", "Yes (100)"]))}
+        ${row("badges", L("ACCOUNT_MARKET_CREATE_BADGES"), L("WAR_AND_NO"), same(FL_I18N.L("WAR_AND_YES")))}
+        ${row("beta", L("ACCOUNT_MARKET_BC_BETA_FEATURES"), L("WAR_AND_NO"), same(FL_I18N.L("WAR_AND_YES")))}
+        ${row("servers", L("ACCOUNT_MARKET_PERSONAL_SERVERS"), L("WAR_AND_NO"), same(FL_I18N.L("WAR_AND_YES")))}
+        ${row("trade", L("ACCOUNT_MARKET_TRADE_SYSTEM"), L("WAR_AND_NO"), same(FL_I18N.L("WAR_AND_YES")))}
+      </tbody></table>
+      <div class="bcw-foot">${FL_I18N.L("ACCOUNT_MARKET_FOR_MORE_INFORMATION_READ_OUR")} <a>${FL_I18N.L("ACCOUNT_MARKET_BUILDERS_CLUB_FAQS")}</a>.<br>${FL_I18N.L("ACCOUNT_MARKET_ALL_ITEMS_AND_GEAR_ARE")}<br>${FL_I18N.L("ACCOUNT_MARKET_ALL_SALES_ARE_FINAL_PLEASE")} <a>${FL_I18N.L("SOCIAL_ACCOUNTS_TERMS")} &amp; ${FL_I18N.L("ACCOUNT_MARKET_CONDITIONS")}</a> ${FL_I18N.L("ACCOUNT_MARKET_FOR_MORE_INFORMATION")}</div></div>`;
 }
 function bcPage2014(rbx) {
-  const none = '<span class="no">No</span>';
+  const none = `<span class="no">${FL_I18N.L("WAR_AND_NO")}</span>`;
   const rowOf = (label, ...cells) =>
     `<div class="g r"><div>${label}</div>${cells.map((cell) => `<div>${cell}</div>`).join("")}</div>`;
   const priceOf = (tier, plan) =>
-    `<div class="pl">${plan === "month" ? "Monthly" : "Annually"}</div><div class="bcw-btn${((club, planKey) => (rbx.club === club && (rbx.plan || "year") === planKey ? " cur" : ""))(tier, plan)}" data-bc="${tier}:${plan}">$${BC_PRICE[plan][tier].toFixed(2)}</div>`;
-  return `<div class="bcw-t">Upgrade to ROBLOX Builders Club</div>\n      <div class="g"><div></div>${["Free", "Classic", "Turbo", "Outrageous"].map((name) => `<div class="nm">${name}</div>`).join("")}</div>\n      <div class="g ci"><div></div>${["free", "classic", "turbo", "outrageous"].map((file) => `<div><img src="social/roblox/bc2014/${file}.png" alt=""></div>`).join("")}</div>\n      ${rowOf("Daily ROBUX", none, "R$15", '<span class="gr">R$35</span>', '<span class="gr">R$60</span>')}\n      ${rowOf("Join Groups", "5", "10", "20", "100!")}\n      ${rowOf("Create Groups", none, "10", "20", "100!")}\n      ${rowOf("Signing Bonus*", none, "R$100", "R$100", "R$100")}\n      ${rowOf("Paid Access", '<span class="no">10%</span>', "70%", "70%", "70%")}\n      <div class="note">* Signing bonus is for first time membership purchase only.</div>\n      <div class="pr"><div><hr><hr></div>${[0, 1, 2].map((tier) => `<div>${priceOf(tier, "month")}${priceOf(tier, "year")}</div>`).join("")}</div>`;
+    `<div class="pl">${plan === "month" ? FL_I18N.L("ACCOUNT_MARKET_MONTHLY") : FL_I18N.L("ACCOUNT_MARKET_ANNUALLY")}</div><div class="bcw-btn${((club, planKey) => (rbx.club === club && (rbx.plan || "year") === planKey ? " cur" : ""))(tier, plan)}" data-bc="${tier}:${plan}">$${BC_PRICE[plan][tier].toFixed(2)}</div>`;
+  return `<div class="bcw-t">${FL_I18N.L("ACCOUNT_MARKET_UPGRADE_TO_ROBLOX_BUILDERS_CLUB")}</div>
+      <div class="g"><div></div>${[FL_I18N.L("ACCOUNT_MARKET_FREE"), FL_I18N.L("AVATAR_AND_CLASSIC"), FL_I18N.L("ACCOUNT_MARKET_TURBO"), FL_I18N.L("ACCOUNT_MARKET_OUTRAGEOUS")].map((name) => `<div class="nm">${name}</div>`).join("")}</div>
+      <div class="g ci"><div></div>${["free", "classic", "turbo", "outrageous"].map((file) => `<div><img src="social/roblox/bc2014/${file}.png" alt=""></div>`).join("")}</div>
+      ${rowOf(L("ACCOUNT_MARKET_DAILY_ROBUX"), none, "R$15", '<span class="gr">R$35</span>', '<span class="gr">R$60</span>')}
+      ${rowOf(L("ACCOUNT_MARKET_JOIN_GROUPS"), "5", "10", "20", "100!")}
+      ${rowOf(L("ACCOUNT_MARKET_CREATE_GROUPS"), none, "10", "20", "100!")}
+      ${rowOf(L("ACCOUNT_MARKET_SIGNING_BONUS_2"), none, "R$100", "R$100", "R$100")}
+      ${rowOf(L("ACCOUNT_MARKET_PAID_ACCESS"), '<span class="no">10%</span>', "70%", "70%", "70%")}
+      <div class="note">${FL_I18N.L("ACCOUNT_MARKET_SIGNING_BONUS_IS_FOR_FIRST")}</div>
+      <div class="pr"><div><hr><hr></div>${[0, 1, 2].map((tier) => `<div>${priceOf(tier, "month")}${priceOf(tier, "year")}</div>`).join("")}</div>`;
 }
 function openBuildersClub(key) {
   const rbx = rbxOf(key);
   const year = socYear();
   const tiers = [0, 1, 2].filter((tier) => year >= RBX_CLUB[tier][1]);
   const plan = rbx.plan || "year";
-  sTitle.textContent = "BUILDERS CLUB";
+  sTitle.textContent = L("ACCOUNT_MARKET_BUILDERS_CLUB_2");
   sSub.style.display = "none";
   sBack.innerHTML = BACK_ICON;
   sBack.onclick = () => openSocialAccount(key);
@@ -1007,7 +1036,7 @@ function openBuildersClub(key) {
   const html =
     rbx.club == null
       ? ""
-      : `<div class="bcw-mem">You are a <b>${RBX_CLUB[rbx.club][0]}</b> member (${bcPlanName(plan)}). ${plan === "life" ? "Your membership never expires." : plan === "6mo" || rbx.cancel ? "It ends at your next birthday." : `It renews at your next birthday for ${usd(localPrice(bcRenewCost(rbx.club, plan)))}.`}${canCancel ? " <a data-bccancel>Cancel renewal</a>" : ""}</div>`;
+      : `<div class="bcw-mem">${FL_I18N.L("ACCOUNT_MARKET_YOU_ARE_A")} <b>${RBX_CLUB[rbx.club][0]}</b> member (${bcPlanName(plan)}). ${plan === "life" ? L("ACCOUNT_MARKET_YOUR_MEMBERSHIP_NEVER_EXPIRES") : plan === "6mo" || rbx.cancel ? L("ACCOUNT_MARKET_IT_ENDS_AT_YOUR_NEXT") : L("ACCOUNT_MARKET_IT_RENEWS_AT_YOUR_NEXT", { USD: usd(localPrice(bcRenewCost(rbx.club, plan))) })}${canCancel ? ` <a data-bccancel>${FL_I18N.L("ACCOUNT_MARKET_CANCEL_RENEWAL")}</a>` : ""}</div>`;
   sList.innerHTML = `${BCW_CSS}<div class="bcw ${year <= 2013 ? "bcw13" : "bcw14"}">${html}${year <= 2013 ? bcPage2013(rbx, tiers) : bcPage2014(rbx)}</div>`;
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-bc]").forEach(
@@ -1022,10 +1051,10 @@ function openBuildersClub(key) {
   if (cancelBtn) {
     cancelBtn.onclick = () => {
       rbx.cancel = true;
-      say(`I turned off renewal for my ${RBX_CLUB[rbx.club][0]} membership.`);
+      say(L("ACCOUNT_MARKET_I_TURNED_OFF_RENEWAL_FOR", { RBX_CLUB: RBX_CLUB[rbx.club][0] }));
       notice(
-        "Canceled",
-        `Your ${RBX_CLUB[rbx.club][0]} won't renew. It ends at your next birthday.`,
+        FL_I18N.L("ACCOUNT_MARKET_CANCELED"),
+        L("ACCOUNT_MARKET_YOUR_WON_T_RENEW_IT", { RBX_CLUB: RBX_CLUB[rbx.club][0] }),
         () => openBuildersClub(key),
         true,
       );
@@ -1039,29 +1068,29 @@ function bcBuy(key, tier, plan) {
   const price = localPrice(BC_PRICE[plan][tier]);
   const reopen = () => openBuildersClub(key);
   if (rbx.club === tier && (rbx.plan || "year") === plan) {
-    return notice("Already a member", `You already have ${clubName} (${planName}).`, null, true);
+    return notice(L("ACCOUNT_MARKET_ALREADY_A_MEMBER"), L("ACCOUNT_MARKET_YOU_ALREADY_HAVE", { CLUB_NAME: clubName, PLAN_NAME: planName }), null, true);
   } else if (rbx.club != null && rbx.plan === "life" && tier <= rbx.club) {
     return notice(
-      "Lifetime member",
-      `You already have Lifetime ${RBX_CLUB[rbx.club][0]}. It never expires.`,
+      L("ACCOUNT_MARKET_LIFETIME_MEMBER"),
+      L("ACCOUNT_MARKET_YOU_ALREADY_HAVE_LIFETIME_IT", { RBX_CLUB: RBX_CLUB[rbx.club][0] }),
       null,
       true,
     );
   } else {
     jCard({
-      tag: "Roblox",
+      tag: FL_I18N.L("EMAIL_POOL_ROBLOX"),
       iconSrc: rbxClubIcon(tier),
       title: clubName,
       close: true,
-      lead: `Buy ${clubName} (${planName}) for ${usd(price)}?${rbx.club != null ? `<br><br>This replaces your ${RBX_CLUB[rbx.club][0]} (${bcPlanName(rbx.plan || "year")}). Memberships are not refundable.` : ""}`,
+      lead: L("ACCOUNT_MARKET_BUY_FOR", { CLUB_NAME: clubName, PLAN_NAME: planName, USD: usd(price), VALUE: rbx.club != null ? `<br><br>${FL_I18N.L("ACCOUNT_MARKET_THIS_REPLACES_YOUR_MEMBERSHIPS_ARE", { RBX_CLUB: RBX_CLUB[rbx.club][0], BC_PLAN_NAME: bcPlanName(rbx.plan || "year") })}` : "" }),
       choices: [
         [
-          `Pay ${usd(price)}`,
+          FL_I18N.L("ACCOUNT_SECURITY_PAY", { USD: usd(price) }),
           () => {
             if (state.money < price) {
               return notice(
-                "Not enough",
-                `You need ${usd(price)} for ${clubName} (${planName}).`,
+                L("JOBS_AND_NOT_ENOUGH"),
+                L("ACCOUNT_MARKET_YOU_NEED_FOR", { USD: usd(price), CLUB_NAME: clubName, PLAN_NAME: planName }),
                 null,
                 true,
               );
@@ -1078,17 +1107,17 @@ function bcBuy(key, tier, plan) {
             rbxGiveHat(rbx, tier);
             renderStats();
             say(
-              `I bought ${clubName} (${planName}) on Roblox for ${usd(price)} and got the ${RBX_HATS[tier]}.`,
+              L("ACCOUNT_MARKET_I_BOUGHT_ON_ROBLOX_FOR", { CLUB_NAME: clubName, PLAN_NAME: planName, USD: usd(price), RBX_HATS: RBX_HATS[tier] }),
             );
             notice(
-              "Welcome to Builders Club!",
-              `You're now a ${clubName} member (${planName}).<br><br>You got R$ ${fmtN(total)}${bonus ? " (including the R$ 100 signing bonus)" : ""}, and the ${RBX_HATS[tier]} is in your inventory.`,
+              L("ACCOUNT_MARKET_WELCOME_TO_BUILDERS_CLUB"),
+              `${FL_I18N.L("ACCOUNT_MARKET_YOU_RE_NOW_A_MEMBER_2", { CLUB_NAME: clubName, PLAN_NAME: planName })}<br><br>${FL_I18N.L("ACCOUNT_MARKET_YOU_GOT_R_AND_THE", { FMT_N: fmtN(total), VALUE: bonus ? FL_I18N.L("ACCOUNT_MARKET_INCLUDING_THE_R_100_SIGNING") : "", RBX_HATS: RBX_HATS[tier] })}`,
               reopen,
               true,
             );
           },
         ],
-        ["Cancel", () => {}],
+        [FL_I18N.L("MILEV_RANGERS_CANCEL"), () => {}],
       ],
     });
     return;
@@ -1099,86 +1128,86 @@ function bcBuy(key, tier, plan) {
 // =================================================================================================
 const SUBS = {
   netflix: {
-    name: "Netflix",
+    name: FL_I18N.L("EMAIL_POOL_NETFLIX"),
     share: 2023,
     plans: [
-      [1997, "rent", "DVD Rentals", 15.95, 1, 0],
-      [1999, "dvd", "Unlimited DVDs (3 at a time)", 19.95, 1, 0],
-      [2007, "both", "Unlimited DVDs + Watch Instantly", 16.99, 1, 1],
-      [2011, "stream", "Streaming Plan", 7.99, 0, 1],
-      [2014, "std", "Standard Plan", 8.99, 0, 1],
-      [2015, "std", "Standard Plan", 9.99, 0, 1],
-      [2017, "std", "Standard Plan", 10.99, 0, 1],
-      [2019, "std", "Standard Plan", 12.99, 0, 1],
-      [2020, "std", "Standard Plan", 13.99, 0, 1],
-      [2022, "std", "Standard Plan", 15.49, 0, 1],
-      [2025, "std", "Standard Plan", 17.99, 0, 1],
+      [1997, "rent", L("ACCOUNT_MARKET_DVD_RENTALS"), 15.95, 1, 0],
+      [1999, "dvd", L("ACCOUNT_MARKET_UNLIMITED_DVDS_3_AT_A"), 19.95, 1, 0],
+      [2007, "both", L("ACCOUNT_MARKET_UNLIMITED_DVDS_WATCH_INSTANTLY"), 16.99, 1, 1],
+      [2011, "stream", L("ACCOUNT_MARKET_STREAMING_PLAN"), 7.99, 0, 1],
+      [2014, "std", L("ACCOUNT_MARKET_STANDARD_PLAN"), 8.99, 0, 1],
+      [2015, "std", L("ACCOUNT_MARKET_STANDARD_PLAN"), 9.99, 0, 1],
+      [2017, "std", L("ACCOUNT_MARKET_STANDARD_PLAN"), 10.99, 0, 1],
+      [2019, "std", L("ACCOUNT_MARKET_STANDARD_PLAN"), 12.99, 0, 1],
+      [2020, "std", L("ACCOUNT_MARKET_STANDARD_PLAN"), 13.99, 0, 1],
+      [2022, "std", L("ACCOUNT_MARKET_STANDARD_PLAN"), 15.49, 0, 1],
+      [2025, "std", L("ACCOUNT_MARKET_STANDARD_PLAN"), 17.99, 0, 1],
     ],
     titles: [
-      [1997, "Titanic"],
-      [1999, "The Matrix"],
-      [2000, "Gladiator"],
-      [2001, "Shrek"],
-      [2001, "Harry Potter and the Sorcerer's Stone"],
+      [1997, FL_I18N.L("ACCOUNT_MARKET_TITANIC")],
+      [1999, L("ACCOUNT_MARKET_THE_MATRIX")],
+      [2000, FL_I18N.L("CARS_GLADIATOR")],
+      [2001, FL_I18N.L("ACCOUNT_MARKET_SHREK")],
+      [2001, L("ACCOUNT_MARKET_HARRY_POTTER_AND_THE_SORCERER")],
       [2002, "Spider-Man"],
-      [2003, "Finding Nemo"],
-      [2003, "The Return of the King"],
-      [2004, "The Incredibles"],
-      [2005, "Batman Begins"],
-      [2006, "Pirates of the Caribbean"],
-      [2007, "Transformers"],
-      [2008, "The Dark Knight"],
-      [2009, "Avatar"],
-      [2010, "Inception"],
-      [2010, "Breaking Bad"],
-      [2011, "The Office"],
-      [2012, "The Avengers"],
-      [2013, "Frozen"],
-      [2013, "House of Cards"],
-      [2013, "Orange Is the New Black"],
-      [2015, "Narcos"],
-      [2016, "Stranger Things"],
-      [2016, "The Crown"],
-      [2016, "Black Mirror"],
-      [2017, "Ozark"],
-      [2017, "Money Heist"],
-      [2020, "Tiger King"],
-      [2020, "Bridgerton"],
-      [2020, "The Queen's Gambit"],
-      [2021, "Squid Game"],
-      [2022, "Wednesday"],
-      [2023, "Beef"],
-      [2025, "Adolescence"],
-      [2025, "KPop Demon Hunters"],
+      [2003, L("ACCOUNT_MARKET_FINDING_NEMO")],
+      [2003, L("ACCOUNT_MARKET_THE_RETURN_OF_THE_KING")],
+      [2004, L("ACCOUNT_MARKET_THE_INCREDIBLES")],
+      [2005, L("ACCOUNT_MARKET_BATMAN_BEGINS")],
+      [2006, L("ACCOUNT_MARKET_PIRATES_OF_THE_CARIBBEAN")],
+      [2007, FL_I18N.L("ACCOUNT_MARKET_TRANSFORMERS")],
+      [2008, L("ACCOUNT_MARKET_THE_DARK_KNIGHT")],
+      [2009, FL_I18N.L("ACCOUNT_MARKET_AVATAR")],
+      [2010, FL_I18N.L("ACCOUNT_MARKET_INCEPTION")],
+      [2010, L("ACCOUNT_MARKET_BREAKING_BAD")],
+      [2011, L("ACCOUNT_MARKET_THE_OFFICE")],
+      [2012, L("ACCOUNT_MARKET_THE_AVENGERS")],
+      [2013, FL_I18N.L("AVATAR_AND_FROZEN")],
+      [2013, L("ACCOUNT_MARKET_HOUSE_OF_CARDS")],
+      [2013, L("ACCOUNT_MARKET_ORANGE_IS_THE_NEW_BLACK")],
+      [2015, FL_I18N.L("ACCOUNT_MARKET_NARCOS")],
+      [2016, L("ACCOUNT_MARKET_STRANGER_THINGS")],
+      [2016, L("ACCOUNT_MARKET_THE_CROWN")],
+      [2016, L("ACCOUNT_MARKET_BLACK_MIRROR")],
+      [2017, FL_I18N.L("ACCOUNT_MARKET_OZARK")],
+      [2017, L("ACCOUNT_MARKET_MONEY_HEIST")],
+      [2020, L("ACCOUNT_MARKET_TIGER_KING")],
+      [2020, FL_I18N.L("ACCOUNT_MARKET_BRIDGERTON")],
+      [2020, L("ACCOUNT_MARKET_THE_QUEEN_S_GAMBIT")],
+      [2021, L("ACCOUNT_MARKET_SQUID_GAME")],
+      [2022, FL_I18N.L("ACCOUNT_MARKET_WEDNESDAY")],
+      [2023, FL_I18N.L("ACCOUNT_MARKET_BEEF")],
+      [2025, FL_I18N.L("ACCOUNT_MARKET_ADOLESCENCE")],
+      [2025, L("ACCOUNT_MARKET_KPOP_DEMON_HUNTERS")],
     ],
   },
   hulu: {
-    name: "Hulu",
+    name: FL_I18N.L("MONEY_AND_HULU"),
     plans: [
-      [2007, "free", "Hulu (free with ads)", 0, 0, 1],
-      [2010, "plus", "Hulu Plus", 7.99, 0, 1],
-      [2015, "ads", "Hulu (With Ads)", 7.99, 0, 1],
-      [2019, "ads", "Hulu (With Ads)", 5.99, 0, 1],
-      [2022, "ads", "Hulu (With Ads)", 7.99, 0, 1],
-      [2024, "ads", "Hulu (With Ads)", 9.99, 0, 1],
-      [2025, "ads", "Hulu (With Ads)", 11.99, 0, 1],
+      [2007, "free", L("ACCOUNT_MARKET_HULU_FREE_WITH_ADS"), 0, 0, 1],
+      [2010, "plus", L("ACCOUNT_MARKET_HULU_PLUS"), 7.99, 0, 1],
+      [2015, "ads", L("ACCOUNT_MARKET_HULU_WITH_ADS"), 7.99, 0, 1],
+      [2019, "ads", L("ACCOUNT_MARKET_HULU_WITH_ADS"), 5.99, 0, 1],
+      [2022, "ads", L("ACCOUNT_MARKET_HULU_WITH_ADS"), 7.99, 0, 1],
+      [2024, "ads", L("ACCOUNT_MARKET_HULU_WITH_ADS"), 9.99, 0, 1],
+      [2025, "ads", L("ACCOUNT_MARKET_HULU_WITH_ADS"), 11.99, 0, 1],
     ],
     titles: [
-      [2005, "The Office"],
+      [2005, L("ACCOUNT_MARKET_THE_OFFICE")],
       [2006, "30 Rock"],
-      [1999, "Family Guy"],
-      [2007, "Saturday Night Live"],
-      [2009, "Glee"],
-      [2009, "Modern Family"],
-      [2011, "New Girl"],
-      [2013, "Brooklyn Nine-Nine"],
-      [2017, "The Handmaid's Tale"],
-      [2020, "Normal People"],
-      [2021, "Only Murders in the Building"],
-      [2022, "The Bear"],
-      [2023, "Futurama"],
-      [2024, "Shogun"],
-      [2025, "Paradise"],
+      [1999, L("ACCOUNT_MARKET_FAMILY_GUY")],
+      [2007, L("ACCOUNT_MARKET_SATURDAY_NIGHT_LIVE")],
+      [2009, FL_I18N.L("ACCOUNT_MARKET_GLEE")],
+      [2009, L("ACCOUNT_MARKET_MODERN_FAMILY")],
+      [2011, L("ACCOUNT_MARKET_NEW_GIRL")],
+      [2013, L("ACCOUNT_MARKET_BROOKLYN_NINE_NINE")],
+      [2017, L("ACCOUNT_MARKET_THE_HANDMAID_S_TALE")],
+      [2020, L("ACCOUNT_MARKET_NORMAL_PEOPLE")],
+      [2021, L("ACCOUNT_MARKET_ONLY_MURDERS_IN_THE_BUILDING")],
+      [2022, L("ACCOUNT_MARKET_THE_BEAR")],
+      [2023, FL_I18N.L("ACCOUNT_MARKET_FUTURAMA")],
+      [2024, FL_I18N.L("ACCOUNT_MARKET_SHOGUN")],
+      [2025, FL_I18N.L("ACCOUNT_MARKET_PARADISE")],
     ],
   },
   disneyplus: {
@@ -1186,26 +1215,26 @@ const SUBS = {
     plans: [
       [2019, "std", "Disney+", 6.99, 0, 1],
       [2021, "std", "Disney+", 7.99, 0, 1],
-      [2022, "prem", "Disney+ Premium", 10.99, 0, 1],
-      [2023, "prem", "Disney+ Premium", 13.99, 0, 1],
-      [2025, "prem", "Disney+ Premium", 15.99, 0, 1],
+      [2022, "prem", L("ACCOUNT_MARKET_DISNEY_PREMIUM"), 10.99, 0, 1],
+      [2023, "prem", L("ACCOUNT_MARKET_DISNEY_PREMIUM"), 13.99, 0, 1],
+      [2025, "prem", L("ACCOUNT_MARKET_DISNEY_PREMIUM"), 15.99, 0, 1],
     ],
     titles: [
-      [1994, "The Lion King"],
-      [2013, "Frozen"],
-      [2016, "Moana"],
-      [2017, "Coco"],
-      [2018, "Avengers: Infinity War"],
-      [2019, "The Mandalorian"],
-      [2019, "Toy Story 4"],
-      [2020, "Hamilton"],
+      [1994, L("ACCOUNT_MARKET_THE_LION_KING")],
+      [2013, FL_I18N.L("AVATAR_AND_FROZEN")],
+      [2016, FL_I18N.L("ACCOUNT_MARKET_MOANA")],
+      [2017, FL_I18N.L("ACCOUNT_MARKET_COCO")],
+      [2018, L("ACCOUNT_MARKET_AVENGERS_INFINITY_WAR")],
+      [2019, L("ACCOUNT_MARKET_THE_MANDALORIAN")],
+      [2019, L("ACCOUNT_MARKET_TOY_STORY_4")],
+      [2020, FL_I18N.L("ACCOUNT_MARKET_HAMILTON")],
       [2021, "WandaVision"],
-      [2021, "Loki"],
-      [2021, "Encanto"],
-      [2022, "Andor"],
-      [2023, "Ahsoka"],
-      [2024, "Inside Out 2"],
-      [2025, "Daredevil: Born Again"],
+      [2021, FL_I18N.L("ACCOUNT_MARKET_LOKI")],
+      [2021, FL_I18N.L("ACCOUNT_MARKET_ENCANTO")],
+      [2022, FL_I18N.L("ACCOUNT_MARKET_ANDOR")],
+      [2023, FL_I18N.L("ACCOUNT_MARKET_AHSOKA")],
+      [2024, L("ACCOUNT_MARKET_INSIDE_OUT_2")],
+      [2025, L("ACCOUNT_MARKET_DAREDEVIL_BORN_AGAIN")],
     ],
   },
 };
@@ -1230,9 +1259,9 @@ const subOf = (key) =>
   (state.social[key].nf ||= {
     on: false,
   });
-const subPrice = (acct) => (acct.price ? `${usd(localPrice(acct.price))}/mo` : "Free");
+const subPrice = (acct) => (acct.price ? `${usd(localPrice(acct.price))}/mo` : FL_I18N.L("ACCOUNT_MARKET_FREE"));
 const subStatus = (key) =>
-  subOf(key).on ? `${subPlan(socBase(key)).name} · ${subPrice(subPlan(socBase(key)))}` : "Not subscribed";
+  subOf(key).on ? `${subPlan(socBase(key)).name} · ${subPrice(subPlan(socBase(key)))}` : L("ACCOUNT_MARKET_NOT_SUBSCRIBED");
 function openSub(key) {
   const base = socBase(key);
   const subName = SUBS[base].name;
@@ -1247,7 +1276,7 @@ function openSub(key) {
   const makeRow = (id, iconSrc, label, detail, locked) =>
     `<div class="row sm${locked ? " dis" : ""}" ${locked ? "" : `data-nf="${id}"`}><img src="${iconSrc}"><div class="t"><b>${label}</b><span>${detail}</span></div>${locked ? "" : DOTS}</div>`;
   var count;
-  sList.innerHTML = `<div class="row"><img src="${icon}"><div class="t"><b>${subName}</b><span>${acct.email || "Your account"}${sub.since ? ` · member since ${sub.since}` : ""}</span></div></div><div class="sec">Membership</div>${makeRow("plan", icon, sub.on ? plan.name : "Not subscribed", sub.on ? `${subPrice(plan)}${plan.price ? " · renews at your birthday" : ""}` : `Restart ${plan.name} (${subPrice(plan)})`)}${makeRow("watch", "emoji/1f37f.png", plan.stream ? "Watch Something" : "Rent a DVD", sub.on ? (plan.stream ? "Stream a movie or show" : "Get a DVD in the mail") : "Subscribe first", !sub.on)}<div class="sec">Activities</div>${makeRow("password", "emoji/1f512.png", "Password", (count = pwUses(pwOf(key)).length) > 1 ? `Used on ${count - 1} other account${count > 2 ? "s" : ""}` : "Change your password")}${makeRow("delete", socIcon("delete"), "Delete", "Delete your account")}`;
+  sList.innerHTML = `<div class="row"><img src="${icon}"><div class="t"><b>${subName}</b><span>${acct.email || L("ACCOUNT_MARKET_YOUR_ACCOUNT")}${sub.since ? FL_I18N.L("ACCOUNT_MARKET_MEMBER_SINCE", { SINCE: sub.since }) : ""}</span></div></div><div class="sec">${FL_I18N.L("ACCOUNT_MARKET_MEMBERSHIP")}</div>${makeRow("plan", icon, sub.on ? plan.name : L("ACCOUNT_MARKET_NOT_SUBSCRIBED"), sub.on ? `${subPrice(plan)}${plan.price ? FL_I18N.L("ACCOUNT_MARKET_RENEWS_AT_YOUR_BIRTHDAY") : ""}` : FL_I18N.L("ACCOUNT_MARKET_RESTART", { NAME: plan.name, SUB_PRICE: subPrice(plan) }))}${makeRow("watch", "emoji/1f37f.png", plan.stream ? L("ACCOUNT_MARKET_WATCH_SOMETHING") : L("ACCOUNT_MARKET_RENT_A_DVD"), sub.on ? (plan.stream ? L("ACCOUNT_MARKET_STREAM_A_MOVIE_OR_SHOW") : L("ACCOUNT_MARKET_GET_A_DVD_IN_THE")) : L("ACCOUNT_MARKET_SUBSCRIBE_FIRST"), !sub.on)}<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>${makeRow("password", "emoji/1f512.png", FL_I18N.L("BANKING_AND_PASSWORD_2"), (count = pwUses(pwOf(key)).length) > 1 ? L("SOCIAL_ACCOUNTS_USED_ON_OTHER_ACCOUNT", { VALUE: count - 1, VALUE_2: count > 2 ? "s" : "" }) : L("SOCIAL_ACCOUNTS_CHANGE_YOUR_PASSWORD"))}${makeRow("delete", socIcon("delete"), FL_I18N.L("BANKING_AND_DELETE"), L("SOCIAL_ACCOUNTS_DELETE_YOUR_ACCOUNT"))}`;
   sList.scrollTop = 0;
   sList.querySelectorAll("[data-nf]").forEach(
     (row) =>
@@ -1260,8 +1289,8 @@ function openSub(key) {
             subName,
             (pw) => {
               setPw(key, pw);
-              say(`I changed my ${subName} password.`);
-              notice("Password changed", `Your ${subName} password is updated.`, back, true);
+              say(L("ACCOUNT_MARKET_I_CHANGED_MY_PASSWORD", { SUB_NAME: subName }));
+              notice(L("BANKING_AND_PASSWORD_CHANGED"), L("ACCOUNT_MARKET_YOUR_PASSWORD_IS_UPDATED", { SUB_NAME: subName }), back, true);
             },
             pwOf(key),
             key,
@@ -1271,39 +1300,39 @@ function openSub(key) {
           if (sub.on) {
             return socSelCard({
               icon: icon,
-              title: "Membership",
+              title: FL_I18N.L("ACCOUNT_MARKET_MEMBERSHIP"),
               tag: subName,
-              lead: `You're on ${plan.name} (${subPrice(plan)}).`,
-              btn: "Cancel membership",
+              lead: L("ACCOUNT_MARKET_YOU_RE_ON", { NAME: plan.name, SUB_PRICE: subPrice(plan) }),
+              btn: L("ACCOUNT_MARKET_CANCEL_MEMBERSHIP"),
               onGo: () => {
                 sub.on = false;
-                say(`I canceled my ${subName} membership.`);
+                say(L("ACCOUNT_MARKET_I_CANCELED_MY_MEMBERSHIP_2", { SUB_NAME: subName }));
                 if (acct.email) {
                   mailTo(
                     acct.email,
                     subName,
-                    "Your membership is canceled",
-                    "We're sorry to see you go. You can restart your membership any time.",
+                    L("ACCOUNT_MARKET_YOUR_MEMBERSHIP_IS_CANCELED"),
+                    L("ACCOUNT_MARKET_WE_RE_SORRY_TO_SEE"),
                     null,
                     true,
                   );
                 }
-                notice("Canceled", `Your ${subName} membership is canceled.`, back, true);
+                notice(FL_I18N.L("ACCOUNT_MARKET_CANCELED"), L("ACCOUNT_MARKET_YOUR_MEMBERSHIP_IS_CANCELED_2", { SUB_NAME: subName }), back, true);
               },
             });
           } else {
             return socSelCard({
               icon: icon,
-              title: "Membership",
+              title: FL_I18N.L("ACCOUNT_MARKET_MEMBERSHIP"),
               tag: subName,
-              lead: `Restart ${plan.name} (${subPrice(plan)}).${plan.price ? " You pay for the year now." : ""}`,
-              btn: "Restart membership",
+              lead: FL_I18N.L("ACCOUNT_MARKET_RESTART_2", { NAME: plan.name, SUB_PRICE: subPrice(plan), L: plan.price ? FL_I18N.L("ACCOUNT_MARKET_YOU_PAY_FOR_THE_YEAR") : "" }),
+              btn: L("ACCOUNT_MARKET_RESTART_MEMBERSHIP"),
               onGo: () => {
                 const yearly = localPrice(plan.price) * 12;
                 if (state.money < yearly) {
                   return notice(
-                    "Not enough",
-                    `You need ${usd(yearly)} for a year of ${subName}.`,
+                    L("JOBS_AND_NOT_ENOUGH"),
+                    L("ACCOUNT_MARKET_YOU_NEED_FOR_A_YEAR", { USD: usd(yearly), SUB_NAME: subName }),
                     null,
                     true,
                   );
@@ -1313,20 +1342,20 @@ function openSub(key) {
                 sub.since ||= socYear();
                 sub.price = plan.price;
                 renderStats();
-                say(`I restarted my ${subName} membership.`);
+                say(L("ACCOUNT_MARKET_I_RESTARTED_MY_MEMBERSHIP", { SUB_NAME: subName }));
                 if (acct.email) {
                   mailTo(
                     acct.email,
                     subName,
-                    "Welcome back!",
-                    `Your ${plan.name} membership is active again. Enjoy!`,
+                    L("ACCOUNT_MARKET_WELCOME_BACK"),
+                    L("ACCOUNT_MARKET_YOUR_MEMBERSHIP_IS_ACTIVE_AGAIN", { NAME: plan.name }),
                     null,
                     true,
                   );
                 }
                 notice(
-                  "Welcome back",
-                  `Your ${subName} membership is active again${yearly ? ` (${usd(yearly)} for the year)` : ""}.`,
+                  L("SOCIAL_ACCOUNTS_WELCOME_BACK"),
+                  L("ACCOUNT_MARKET_YOUR_MEMBERSHIP_IS_ACTIVE_AGAIN_2", { SUB_NAME: subName, VALUE: yearly ? FL_I18N.L("ACCOUNT_MARKET_FOR_THE_YEAR", { USD: usd(yearly) }) : "" }),
                   back,
                   true,
                 );
@@ -1340,18 +1369,18 @@ function openSub(key) {
           state.stats.Happiness = clamp(state.stats.Happiness + happy);
           renderStats();
           if (plan.stream) {
-            say(`I watched ${title} on ${subName}.`);
+            say(L("ACCOUNT_MARKET_I_WATCHED_ON", { TITLE: title, SUB_NAME: subName }));
             return notice(
-              base === "netflix" ? "Netflix and chill" : "Binge time",
-              `You watched ${title} on ${subName}.`,
+              base === "netflix" ? L("ACCOUNT_MARKET_NETFLIX_AND_CHILL") : L("ACCOUNT_MARKET_BINGE_TIME"),
+              L("ACCOUNT_MARKET_YOU_WATCHED_ON", { TITLE: title, SUB_NAME: subName }),
               back,
               true,
             );
           } else {
-            say(`I rented ${title} from ${subName}. The DVD came in the mail and I watched it.`);
+            say(L("ACCOUNT_MARKET_I_RENTED_FROM_THE_DVD", { TITLE: title, SUB_NAME: subName }));
             return notice(
-              "Movie night",
-              `The ${title} DVD arrived in its red envelope. You watched it and mailed it back.`,
+              L("ACCOUNT_MARKET_MOVIE_NIGHT"),
+              L("ACCOUNT_MARKET_THE_DVD_ARRIVED_IN_ITS", { TITLE: title }),
               back,
               true,
             );
@@ -1361,21 +1390,21 @@ function openSub(key) {
           return tagCard({
             tag: subName,
             iconSrc: socIcon("delete"),
-            title: "Delete",
-            lead: `Are you sure you want to delete your ${subName} account?`,
+            title: FL_I18N.L("BANKING_AND_DELETE"),
+            lead: L("ACCOUNT_MARKET_ARE_YOU_SURE_YOU_WANT", { SUB_NAME: subName }),
             surprise: false,
             choices: [
               [
-                "Delete it",
+                L("MILEV_GENERAL_DELETE_IT"),
                 () => {
                   noteBans();
                   delete state.social[key];
                   screen.classList.remove("open");
-                  say(`I deleted my ${subName} account.`);
-                  notice("Gone", `You deleted your ${subName} account.`, null, true);
+                  say(L("ACCOUNT_MARKET_I_DELETED_MY_ACCOUNT", { SUB_NAME: subName }));
+                  notice(FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), L("ACCOUNT_MARKET_YOU_DELETED_YOUR_ACCOUNT", { SUB_NAME: subName }), null, true);
                 },
               ],
-              ["Never mind", () => {}],
+              [L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => {}],
             ],
           });
         } else {
@@ -1395,14 +1424,14 @@ function subSignup(key) {
     plan: plan.id,
     price: plan.price,
   };
-  say(`I signed up for ${subName} (${plan.name}).${plan.price ? " The first month is free." : ""}`);
+  say(L("ACCOUNT_MARKET_I_SIGNED_UP_FOR", { SUB_NAME: subName, NAME: plan.name, VALUE: plan.price ? FL_I18N.L("ACCOUNT_MARKET_THE_FIRST_MONTH_IS_FREE") : "" }));
   mailTo(
     acct.email,
     subName,
-    `Welcome to ${subName}!`,
+    L("ACCOUNT_MARKET_WELCOME_TO", { SUB_NAME: subName }),
     plan.price
-      ? `Your free month of ${plan.name} starts today. After that it's ${subPrice(plan)}. ${plan.dvd ? "Add movies to your Queue and we'll mail you DVDs." : "Start watching on any screen."}`
-      : `${plan.name} is ready. Start watching on any screen.`,
+      ? L("ACCOUNT_MARKET_YOUR_FREE_MONTH_OF_STARTS", { NAME: plan.name, SUB_PRICE: subPrice(plan), VALUE: plan.dvd ? L("ACCOUNT_MARKET_ADD_MOVIES_TO_YOUR_QUEUE") : L("ACCOUNT_MARKET_START_WATCHING_ON_ANY_SCREEN") })
+      : L("ACCOUNT_MARKET_IS_READY_START_WATCHING_ON", { NAME: plan.name }),
   );
 }
 function subsYear() {
@@ -1422,27 +1451,27 @@ function subsYear() {
     const mail = (subject, body) => acct.email && mailTo(acct.email, subName, subject, body);
     if (!sub.on) {
       if (sub.since && chance(0.6)) {
-        mail("We miss you!", `Come back to ${subName}. ${subTitle(base)} is waiting for you.`);
+        mail(L("ACCOUNT_MARKET_WE_MISS_YOU"), L("ACCOUNT_MARKET_COME_BACK_TO_IS_WAITING", { SUB_NAME: subName, SUB_TITLE: subTitle(base) }));
       }
       continue;
     }
     const cost = acct.stranger ? 0 : localPrice(plan.price) * 12;
     if (state.money < cost) {
       sub.on = false;
-      say(`My ${subName} membership was canceled because my payment failed.`);
+      say(L("ACCOUNT_MARKET_MY_MEMBERSHIP_WAS_CANCELED_BECAUSE", { SUB_NAME: subName }));
       mail(
-        "Your payment was declined",
-        "We couldn't charge your card, so your membership is on hold. Update your payment to keep watching.",
+        L("ACCOUNT_MARKET_YOUR_PAYMENT_WAS_DECLINED"),
+        L("ACCOUNT_MARKET_WE_COULDN_T_CHARGE_YOUR"),
       );
     } else {
       state.money -= cost;
       if (sub.plan && sub.plan !== plan.id) {
         mail(
-          "Changes to your plan",
-          `You're now on ${plan.name}${plan.price ? ` (${subPrice(plan)})` : ""}.${plan.stream && !plan.dvd && base === "netflix" ? " DVDs are no longer part of it." : plan.dvd && plan.stream ? " You can now watch instantly on your computer!" : ""}`,
+          L("ACCOUNT_MARKET_CHANGES_TO_YOUR_PLAN"),
+          L("ACCOUNT_MARKET_YOU_RE_NOW_ON", { NAME: plan.name, VALUE: plan.price ? ` (${subPrice(plan)})` : "", VALUE_2: plan.stream && !plan.dvd && base === "netflix" ? FL_I18N.L("ACCOUNT_MARKET_DVDS_ARE_NO_LONGER_PART") : plan.dvd && plan.stream ? FL_I18N.L("ACCOUNT_MARKET_YOU_CAN_NOW_WATCH_INSTANTLY") : "" }),
         );
       } else if (sub.price && sub.price !== plan.price) {
-        mail("An update on your membership price", `${plan.name} is going to ${subPrice(plan)}.`);
+        mail(L("ACCOUNT_MARKET_AN_UPDATE_ON_YOUR_MEMBERSHIP"), L("ACCOUNT_MARKET_IS_GOING_TO", { NAME: plan.name, SUB_PRICE: subPrice(plan) }));
       }
       sub.plan = plan.id;
       sub.price = plan.price;
@@ -1451,13 +1480,13 @@ function subsYear() {
         if (!plan.dvd || (plan.stream && !chance(0.5))) {
           mail(
             ...pickR([
-              [`New on ${subName}`, `${title} is now streaming. Watch it tonight.`],
-              [`${first}, we picked something for you`, `We think you'll love ${title}.`],
+              [L("ACCOUNT_MARKET_NEW_ON", { SUB_NAME: subName }), L("ACCOUNT_MARKET_IS_NOW_STREAMING_WATCH_IT", { TITLE: title })],
+              [L("ACCOUNT_MARKET_WE_PICKED_SOMETHING_FOR_YOU", { FIRST: first }), L("ACCOUNT_MARKET_WE_THINK_YOU_LL_LOVE", { TITLE: title })],
               ...(plan.price
                 ? [
                     [
-                      `Your ${subName} receipt`,
-                      `Thanks for being a member. You were charged ${usd(localPrice(plan.price))} this month.`,
+                      L("ACCOUNT_MARKET_YOUR_RECEIPT", { SUB_NAME: subName }),
+                      L("ACCOUNT_MARKET_THANKS_FOR_BEING_A_MEMBER", { USD: usd(localPrice(plan.price)) }),
                     ],
                   ]
                 : []),
@@ -1466,8 +1495,8 @@ function subsYear() {
         } else {
           mail(
             ...pickR([
-              ["Your DVD has shipped", `${title} is on its way. It should arrive in 1-2 business days.`],
-              ["We received your DVD", `We got ${title} back. Your next movie ships today.`],
+              [L("ACCOUNT_MARKET_YOUR_DVD_HAS_SHIPPED"), L("ACCOUNT_MARKET_IS_ON_ITS_WAY_IT", { TITLE: title })],
+              [L("ACCOUNT_MARKET_WE_RECEIVED_YOUR_DVD"), L("ACCOUNT_MARKET_WE_GOT_BACK_YOUR_NEXT", { TITLE: title })],
             ]),
           );
         }
@@ -1475,8 +1504,8 @@ function subsYear() {
       if (subInfo.share && year >= subInfo.share && !sub.shareMail) {
         sub.shareMail = true;
         mail(
-          `Your ${subName} account is for you and the people you live with`,
-          "Sharing outside your home? Add an extra member to your plan.",
+          L("ACCOUNT_MARKET_YOUR_ACCOUNT_IS_FOR_YOU", { SUB_NAME: subName }),
+          L("ACCOUNT_MARKET_SHARING_OUTSIDE_YOUR_HOME_ADD"),
         );
       }
       if (chance(0.3)) {
@@ -1496,25 +1525,25 @@ function rbxBcMailBody() {
   const para = (text) => `<div style="margin:0 0 9px">${text}</div>`;
   const heading = (text) => `<div style="font-weight:bold;font-size:13px;margin:12px 0 5px">${text}</div>`;
   return (
-    '<div style="background:#eee8cb;color:#222;font:12px/1.42 Verdana,Geneva,sans-serif;text-align:left;margin:0 -10px;padding:12px 12px 14px;border-left:5px solid #b9a77d;border-radius:4px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:9px"><b style="font-size:15px;color:#3b2a10">&#128196; Builders Club is Here!</b><span style="font-size:10px;color:#444;white-space:nowrap">August 16th 2007</span></div><img src="social/roblox/bc2007-figure.png" alt="" style="float:left;width:38%;max-width:120px;margin:2px 10px 6px 0;border:2px solid #c5d6a0;background:#fff">' +
+    `<div style="background:#eee8cb;color:#222;font:12px/1.42 Verdana,Geneva,sans-serif;text-align:left;margin:0 -10px;padding:12px 12px 14px;border-left:5px solid #b9a77d;border-radius:4px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:9px"><b style="font-size:15px;color:#3b2a10">&#128196; ${FL_I18N.L("ACCOUNT_MARKET_BUILDERS_CLUB_IS_HERE")}</b><span style="font-size:10px;color:#444;white-space:nowrap">${FL_I18N.L("ACCOUNT_MARKET_AUGUST_16TH_2007")}</span></div><img src="social/roblox/bc2007-figure.png" alt="" style="float:left;width:38%;max-width:120px;margin:2px 10px 6px 0;border:2px solid #c5d6a0;background:#fff">` +
     para(
-      "This is the biggest update ROBLOX has ever had. Our longtime players know we've been building Builders Club for months, and today it's finally open to everyone.",
+      L("ACCOUNT_MARKET_THIS_IS_THE_BIGGEST_UPDATE"),
     ) +
     para(
-      "ROBLOX is still free, and you can have a great time without spending anything. Builders Club is our premium membership for players who want to do more.",
+      L("ACCOUNT_MARKET_ROBLOX_IS_STILL_FREE_AND"),
     ) +
     para(
-      "The big perk: up to 10 places on one account. You can also put your creations (shirts, for now) in the Catalog and sell them. Members get 15 ROBUX every day and never see outside ads on ROBLOX.com. If you cancel or let it lapse, you keep all 10 places.",
+      L("ACCOUNT_MARKET_THE_BIG_PERK_UP_TO"),
     ) +
-    para("For more details, check out the <b>Builders Club</b> page.") +
-    '<img src="social/roblox/bc2007-join.png" alt="Join Builders Club Now!" style="clear:both;display:block;width:100%;height:auto;margin:12px 0 10px"><div style="font-weight:bold;font-size:11px;margin-bottom:4px">Why Join Builders Club?</div><ul style="margin:4px 0 8px;padding-left:20px;color:#222;font-size:12px"><li>Up to 10 places on one account</li><li>15 ROBUX a day</li><li>Sell your creations in the ROBLOX Catalog</li><li>No outside ads on ROBLOX.com</li><li>The exclusive Builders Club construction hard hat</li></ul><div style="text-align:center;margin:6px 0">- - -</div>' +
-    heading("New Headgear") +
-    para("We also added <b>15 new hats</b> to the Catalog, the most we've ever released at once. Enjoy!") +
-    heading("The Future") +
+    para(`${FL_I18N.L("ACCOUNT_MARKET_FOR_MORE_DETAILS_CHECK_OUT")} <b>${FL_I18N.L("ACCOUNT_MARKET_BUILDERS_CLUB")}</b> page.`) +
+    `<img src="social/roblox/bc2007-join.png" alt="Join Builders Club Now!" style="clear:both;display:block;width:100%;height:auto;margin:12px 0 10px"><div style="font-weight:bold;font-size:11px;margin-bottom:4px">${FL_I18N.L("ACCOUNT_MARKET_WHY_JOIN_BUILDERS_CLUB")}</div><ul style="margin:4px 0 8px;padding-left:20px;color:#222;font-size:12px"><li>${FL_I18N.L("ACCOUNT_MARKET_UP_TO_10_PLACES_ON")}</li><li>${FL_I18N.L("ACCOUNT_MARKET_15_ROBUX_A_DAY")}</li><li>${FL_I18N.L("ACCOUNT_MARKET_SELL_YOUR_CREATIONS_IN_THE")}</li><li>${FL_I18N.L("ACCOUNT_MARKET_NO_OUTSIDE_ADS_ON_ROBLOX")}</li><li>${FL_I18N.L("ACCOUNT_MARKET_THE_EXCLUSIVE_BUILDERS_CLUB_CONSTRUCTION")}</li></ul><div style="text-align:center;margin:6px 0">- - -</div>` +
+    heading(L("ACCOUNT_MARKET_NEW_HEADGEAR")) +
+    para(`${FL_I18N.L("ACCOUNT_MARKET_WE_ALSO_ADDED")} <b>${FL_I18N.L("ACCOUNT_MARKET_15_NEW_HATS")}</b> ${FL_I18N.L("ACCOUNT_MARKET_TO_THE_CATALOG_THE_MOST")}`) +
+    heading(L("ACCOUNT_MARKET_THE_FUTURE")) +
     para(
-      "Thanks to everyone who's been with us from the start. Lots more is coming soon, so keep sending your <b>feedback</b>.",
+      `${FL_I18N.L("ACCOUNT_MARKET_THANKS_TO_EVERYONE_WHO_S")} <b>feedback</b>.`,
     ) +
-    '<div style="text-align:right;margin-top:10px">- The ROBLOX Team</div></div>'
+    `<div style="text-align:right;margin-top:10px">${FL_I18N.L("ACCOUNT_MARKET_THE_ROBLOX_TEAM")}</div></div>`
   );
 }
 const isRbxBcMail = (mail) => mail.from === "ROBLOX" && mail.subj === "Builders Club is Here!";
@@ -1550,7 +1579,7 @@ function rbxBcMail(key) {
     return;
   }
   sent.push(addr);
-  mailTo(addr, "ROBLOX", "Builders Club is Here!", rbxBcMailBody(), "news@roblox.com");
+  mailTo(addr, FL_I18N.L("WEB_AND_ROBLOX"), L("ACCOUNT_MARKET_BUILDERS_CLUB_IS_HERE"), rbxBcMailBody(), "news@roblox.com");
   const box = (state.emails || []).find((item) => item.addr === addr);
   const last = box && box.inbox[box.inbox.length - 1];
   if (last) {
@@ -1580,7 +1609,7 @@ function robloxYear() {
         rbx.club = null;
         rbx.plan = null;
         rbx.cancel = false;
-        say(`My ${clubName} membership ${reason}.`);
+        say(L("ACCOUNT_MARKET_MY_MEMBERSHIP", { CLUB_NAME: clubName, REASON: reason }));
       };
       if (plan === "6mo" || (rbx.cancel && plan !== "life")) {
         endClub("ended");
@@ -1592,7 +1621,7 @@ function robloxYear() {
           state.money -= cost;
           rbx.robux += RBX_CLUB[club][2] * 365;
         } else {
-          endClub("ran out because I couldn't pay");
+          endClub(L("ACCOUNT_MARKET_RAN_OUT_BECAUSE_I_COULDN"));
         }
       }
     }
@@ -1602,11 +1631,11 @@ function robloxYear() {
       rbx.premLife = rbx.plan === "life";
       rbx.club = null;
       rbx.plan = null;
-      say(`Roblox discontinued Builders Club. My ${oldClub} became Roblox ${RBX_PREM[rbx.prem][0]}.`);
+      say(L("ACCOUNT_MARKET_ROBLOX_DISCONTINUED_BUILDERS_CLUB_MY", { OLD_CLUB: oldClub, RBX_PREM: RBX_PREM[rbx.prem][0] }));
       queuePopup(() =>
         notice(
-          "Builders Club is gone",
-          `Roblox discontinued Builders Club. Your ${oldClub} membership is now Roblox ${RBX_PREM[rbx.prem][0]}${rbx.premLife ? ", free for life" : ""}.`,
+          L("ACCOUNT_MARKET_BUILDERS_CLUB_IS_GONE"),
+          L("ACCOUNT_MARKET_ROBLOX_DISCONTINUED_BUILDERS_CLUB_YOUR", { OLD_CLUB: oldClub, RBX_PREM: RBX_PREM[rbx.prem][0], VALUE: rbx.premLife ? L("ACCOUNT_MARKET_FREE_FOR_LIFE") : "" }),
           null,
           true,
         ),
@@ -1619,7 +1648,7 @@ function robloxYear() {
         rbx.robux += RBX_PREM[rbx.prem][2] * 12;
       } else {
         rbx.prem = null;
-        say("My Roblox Premium ran out because I couldn't pay.");
+        say(L("ACCOUNT_MARKET_MY_ROBLOX_PREMIUM_RAN_OUT"));
       }
     }
     if (tixEra()) {
@@ -1630,11 +1659,11 @@ function robloxYear() {
       const robux = Math.floor(tix / 10);
       rbx.robux += robux;
       rbx.tix = 0;
-      say(`Roblox removed Tix. My ${fmtN(tix)} Tix became R$ ${fmtN(robux)}.`);
+      say(L("ACCOUNT_MARKET_ROBLOX_REMOVED_TIX_MY_TIX", { FMT_N: fmtN(tix), FMT_N_2: fmtN(robux) }));
       queuePopup(() =>
         notice(
-          "Tix removed",
-          `Roblox got rid of Tix. Your ${fmtN(tix)} Tix were turned into R$ ${fmtN(robux)}.`,
+          L("ACCOUNT_MARKET_TIX_REMOVED"),
+          L("ACCOUNT_MARKET_ROBLOX_GOT_RID_OF_TIX", { FMT_N: fmtN(tix), FMT_N_2: fmtN(robux) }),
           null,
           true,
         ),
@@ -1654,81 +1683,81 @@ function discordRows(key) {
   const makeRow = (id, icon, label, detail, locked) =>
     `<div class="row sm${locked ? " dis" : ""}" ${locked ? "" : `data-dc="${id}"`}><img src="${icon}"><div class="t"><b>${label}</b><span>${detail}</span></div>${locked ? "" : DOTS}</div>`;
   return (
-    '<div class="sec">Discord</div>' +
+    `<div class="sec">${FL_I18N.L("EMAIL_POOL_DISCORD")}</div>` +
     makeRow(
       "profile",
       "social/discord/nitro.png",
-      "Profile & Badges",
-      `${dcBadges(key).length} badges · worth ~${usd(dcWorth(key))}`,
+      L("ACCOUNT_MARKET_PROFILE_BADGES"),
+      L("ACCOUNT_MARKET_BADGES_WORTH", { LENGTH: dcBadges(key).length, USD: usd(dcWorth(key)) }),
     ) +
     makeRow(
       "nitro",
       "social/discord/nitro.png",
-      "Nitro",
+      FL_I18N.L("SOCIAL_ACCOUNTS_NITRO"),
       year < 2017
-        ? "Coming in 2017"
+        ? L("ACCOUNT_MARKET_COMING_IN_2017")
         : dc.nitroOn
-          ? `Subscribed · ${dc.nitroMonths} months`
-          : "Subscribe to Nitro",
+          ? L("ACCOUNT_MARKET_SUBSCRIBED_MONTHS", { NITRO_MONTHS: dc.nitroMonths })
+          : L("ACCOUNT_MARKET_SUBSCRIBE_TO_NITRO"),
       year < 2017,
     ) +
     makeRow(
       "boost",
       "social/discord/boost-1.png",
-      "Server Boost",
-      year < 2019 ? "Coming in 2019" : dc.boostOn ? `Boosting · ${dc.boostMonths} months` : "Boost a server",
+      L("ACCOUNT_MARKET_SERVER_BOOST"),
+      year < 2019 ? L("ACCOUNT_MARKET_COMING_IN_2019") : dc.boostOn ? L("ACCOUNT_MARKET_BOOSTING_MONTHS", { BOOST_MONTHS: dc.boostMonths }) : L("ACCOUNT_MARKET_BOOST_A_SERVER"),
       year < 2019,
     ) +
     makeRow(
       "bot",
       "social/discord/bot.png",
-      "Make a Bot",
+      L("ACCOUNT_MARKET_MAKE_A_BOT"),
       dc.botVerified
-        ? `${dc.bot} (verified · ${fmtN(dc.servers || 0)} servers)`
+        ? L("ACCOUNT_MARKET_VERIFIED_SERVERS", { BOT: dc.bot, FMT_N: fmtN(dc.servers || 0) })
         : dc.bot
-          ? `${dc.bot} (${fmtN(dc.servers || 0)} servers${year <= DC_WIN.earlybot ? ` · verify by ${DC_WIN.earlybot} for the early badge` : ""})`
+          ? FL_I18N.L("ACCOUNT_MARKET_SERVERS", { BOT: dc.bot, FMT_N: fmtN(dc.servers || 0), L: year <= DC_WIN.earlybot ? FL_I18N.L("ACCOUNT_MARKET_VERIFY_BY_FOR_THE_EARLY", { EARLYBOT: DC_WIN.earlybot }) : "" })
           : year <= DC_WIN.earlybot
-            ? `Build a bot (verify by ${DC_WIN.earlybot} for a rare badge)`
-            : "Build a Discord bot",
+            ? L("ACCOUNT_MARKET_BUILD_A_BOT_VERIFY_BY", { EARLYBOT: DC_WIN.earlybot })
+            : L("ACCOUNT_MARKET_BUILD_A_DISCORD_BOT"),
     ) +
     makeRow(
       "bug",
       "social/discord/bughunter.png",
-      "Report Bugs",
+      L("ACCOUNT_MARKET_REPORT_BUGS"),
       dc.bugs
-        ? `${dc.bugs} bug${dc.bugs > 1 ? "s" : ""} found`
+        ? L("ACCOUNT_MARKET_BUG_FOUND", { BUGS: dc.bugs, VALUE: dc.bugs > 1 ? "s" : "" })
         : year < DC_WIN.bug[0]
-          ? `Opens in ${DC_WIN.bug[0]}`
+          ? L("ACCOUNT_MARKET_OPENS_IN", { BUG: DC_WIN.bug[0] })
           : year > DC_WIN.bug[1]
-            ? `Bug Hunter program closed in ${DC_WIN.bug[1]}`
-            : `Hunt for bugs (until ${DC_WIN.bug[1]})`,
+            ? L("ACCOUNT_MARKET_BUG_HUNTER_PROGRAM_CLOSED_IN", { BUG: DC_WIN.bug[1] })
+            : L("ACCOUNT_MARKET_HUNT_FOR_BUGS_UNTIL", { BUG: DC_WIN.bug[1] }),
       !dc.bugs && (year < DC_WIN.bug[0] || year > DC_WIN.bug[1]),
     ) +
     makeRow(
       "mod",
       "social/discord/modalumni.png",
-      "Moderator Academy",
+      L("ACCOUNT_MARKET_MODERATOR_ACADEMY"),
       dc.modAlumni
-        ? "Passed"
+        ? FL_I18N.L("ACCOUNT_MARKET_PASSED")
         : year < DC_WIN.mod[0]
-          ? `Opens in ${DC_WIN.mod[0]}`
+          ? L("ACCOUNT_MARKET_OPENS_IN_2", { MOD: DC_WIN.mod[0] })
           : year > DC_WIN.mod[1]
-            ? `The program ended in ${DC_WIN.mod[1]}`
-            : `Take the moderation course (until ${DC_WIN.mod[1]})`,
+            ? L("ACCOUNT_MARKET_THE_PROGRAM_ENDED_IN", { MOD: DC_WIN.mod[1] })
+            : L("ACCOUNT_MARKET_TAKE_THE_MODERATION_COURSE_UNTIL", { MOD: DC_WIN.mod[1] }),
       !dc.modAlumni && (year < DC_WIN.mod[0] || year > DC_WIN.mod[1]),
     ) +
     makeRow(
       "hype",
       "social/discord/bravery.png",
       "HypeSquad",
-      year < 2017 ? "Coming in 2017" : dc.house ? DC_BADGE[dc.house] : "Join a HypeSquad house",
+      year < 2017 ? L("ACCOUNT_MARKET_COMING_IN_2017") : dc.house ? DC_BADGE[dc.house] : L("ACCOUNT_MARKET_JOIN_A_HYPESQUAD_HOUSE"),
       year < 2017,
     ) +
     makeRow(
       "quest",
       "social/discord/quest.png",
-      "Quests",
-      year < 2024 ? "Coming in 2024" : `${dc.quests} completed`,
+      FL_I18N.L("ACCOUNT_MARKET_QUESTS"),
+      year < 2024 ? L("ACCOUNT_MARKET_COMING_IN_2024") : FL_I18N.L("ACCOUNT_MARKET_COMPLETED", { QUESTS: dc.quests }),
       year < 2024,
     )
   );
@@ -1743,15 +1772,15 @@ function discordAction(key, action, message) {
   if (action === "nitro" || action === "boost") {
     const on = action === "nitro" ? dc.nitroOn : dc.boostOn;
     const price = localPrice(DC_PRICE[action]);
-    const label = action === "nitro" ? "Nitro" : "a Server Boost";
+    const label = action === "nitro" ? FL_I18N.L("SOCIAL_ACCOUNTS_NITRO") : L("ACCOUNT_MARKET_A_SERVER_BOOST");
     return socSelCard({
       icon: `social/discord/${action === "nitro" ? "nitro" : "boost-1"}.png`,
-      title: action === "nitro" ? "Nitro" : "Server Boost",
-      tag: "Discord",
+      title: action === "nitro" ? FL_I18N.L("SOCIAL_ACCOUNTS_NITRO") : L("ACCOUNT_MARKET_SERVER_BOOST"),
+      tag: FL_I18N.L("EMAIL_POOL_DISCORD"),
       lead: on
-        ? `You're subscribed. It renews every year for ${usd(price)}.`
-        : `Subscribe to ${label} for ${usd(price)} a year.${action === "nitro" && year >= 2025 ? " Your Nitro badge evolves the longer you keep it." : " Your badge evolves the longer you keep it."}`,
-      btn: on ? "Cancel subscription" : `Subscribe (${usd(price)}/yr)`,
+        ? L("ACCOUNT_MARKET_YOU_RE_SUBSCRIBED_IT_RENEWS", { USD: usd(price) })
+        : L("ACCOUNT_MARKET_SUBSCRIBE_TO_FOR_A_YEAR", { LABEL: label, USD: usd(price), VALUE: action === "nitro" && year >= 2025 ? FL_I18N.L("ACCOUNT_MARKET_YOUR_NITRO_BADGE_EVOLVES_THE") : FL_I18N.L("ACCOUNT_MARKET_YOUR_BADGE_EVOLVES_THE_LONGER") }),
+      btn: on ? L("ACCOUNT_MARKET_CANCEL_SUBSCRIPTION") : L("ACCOUNT_MARKET_SUBSCRIBE_YR", { USD: usd(price) }),
       onGo: () => {
         if (on) {
           if (action === "nitro") {
@@ -1759,16 +1788,16 @@ function discordAction(key, action, message) {
           } else {
             dc.boostOn = false;
           }
-          say(`I canceled my Discord ${action === "nitro" ? "Nitro" : "server boost"}.`);
+          say(L("ACCOUNT_MARKET_I_CANCELED_MY_DISCORD", { VALUE: action === "nitro" ? FL_I18N.L("SOCIAL_ACCOUNTS_NITRO") : L("ACCOUNT_MARKET_SERVER_BOOST_2") }));
           return notice(
-            "Canceled",
-            "Your subscription is canceled. Your months so far still count if you come back.",
+            FL_I18N.L("ACCOUNT_MARKET_CANCELED"),
+            L("ACCOUNT_MARKET_YOUR_SUBSCRIPTION_IS_CANCELED_YOUR"),
             null,
             true,
           );
         }
         if (state.money < price) {
-          return notice("Not enough", `You need ${usd(price)}.`, null, true);
+          return notice(L("JOBS_AND_NOT_ENOUGH"), L("ACCOUNT_MARKET_YOU_NEED", { USD: usd(price) }), null, true);
         }
         state.money -= price;
         renderStats();
@@ -1780,10 +1809,10 @@ function discordAction(key, action, message) {
           dc.boostOn = true;
           dc.boostMonths += 12;
         }
-        say(`I subscribed to Discord ${action === "nitro" ? "Nitro" : "server boosting"} for ${usd(price)}.`);
+        say(L("ACCOUNT_MARKET_I_SUBSCRIBED_TO_DISCORD_FOR", { VALUE: action === "nitro" ? FL_I18N.L("SOCIAL_ACCOUNTS_NITRO") : L("ACCOUNT_MARKET_SERVER_BOOSTING"), USD: usd(price) }));
         notice(
-          "Subscribed",
-          `You subscribed for ${usd(price)}. It renews every year while you can afford it.`,
+          FL_I18N.L("ACCOUNT_MARKET_SUBSCRIBED"),
+          L("ACCOUNT_MARKET_YOU_SUBSCRIBED_FOR_IT_RENEWS", { USD: usd(price) }),
           null,
           true,
         );
@@ -1793,35 +1822,35 @@ function discordAction(key, action, message) {
   }
   if (action === "bot") {
     if (dc.botAge === state.age) {
-      return notice("Already coding", "You already worked on your bot this year.", null, true);
+      return notice(L("ACCOUNT_MARKET_ALREADY_CODING"), L("ACCOUNT_MARKET_YOU_ALREADY_WORKED_ON_YOUR"), null, true);
     }
     if (state.age < 13) {
-      return notice("Too young", "You need to be at least 13 to make a Discord bot.", null, true);
+      return notice(L("JOBS_AND_TOO_YOUNG_2"), L("ACCOUNT_MARKET_YOU_NEED_TO_BE_AT"), null, true);
     }
     if (dc.bot) {
       return socSelCard({
         icon: "social/discord/bot.png",
         title: dc.bot,
-        tag: "Discord",
-        lead: `Your bot is in ${fmtN(dc.servers || 0)} servers.${dc.botVerified ? " It's verified." : " Bots in 75+ servers can apply for verification."}`,
-        btn: dc.botVerified || (dc.servers || 0) < 75 ? "Work on it" : "Apply for verification",
+        tag: FL_I18N.L("EMAIL_POOL_DISCORD"),
+        lead: L("ACCOUNT_MARKET_YOUR_BOT_IS_IN_SERVERS", { FMT_N: fmtN(dc.servers || 0), VALUE: dc.botVerified ? FL_I18N.L("ACCOUNT_MARKET_IT_S_VERIFIED") : FL_I18N.L("ACCOUNT_MARKET_BOTS_IN_75_SERVERS_CAN") }),
+        btn: dc.botVerified || (dc.servers || 0) < 75 ? L("ACCOUNT_MARKET_WORK_ON_IT") : L("ACCOUNT_MARKET_APPLY_FOR_VERIFICATION"),
         onGo: () => {
           dc.botAge = state.age;
           if (!dc.botVerified && (dc.servers || 0) >= 75) {
             if (chance(0.6 + state.stats.Smarts / 400)) {
               dc.botVerified = year;
-              say(`My Discord bot ${dc.bot} got verified!`);
+              say(L("ACCOUNT_MARKET_MY_DISCORD_BOT_GOT_VERIFIED", { BOT: dc.bot }));
               return notice(
-                "Verified bot",
-                `${dc.bot} is now a verified bot.${year <= 2020 ? " You earned the Early Verified Bot Developer badge." : ""}`,
+                L("ACCOUNT_MARKET_VERIFIED_BOT"),
+                L("ACCOUNT_MARKET_IS_NOW_A_VERIFIED_BOT", { BOT: dc.bot, VALUE: year <= 2020 ? FL_I18N.L("ACCOUNT_MARKET_YOU_EARNED_THE_EARLY_VERIFIED") : "" }),
                 null,
                 true,
               );
             } else {
-              say(`Discord turned down verification for my bot ${dc.bot}.`);
+              say(L("ACCOUNT_MARKET_DISCORD_TURNED_DOWN_VERIFICATION_FOR", { BOT: dc.bot }));
               return notice(
-                "Not yet",
-                "Discord turned down your verification request. Try again next year.",
+                L("ACCOUNT_MARKET_NOT_YET"),
+                L("ACCOUNT_MARKET_DISCORD_TURNED_DOWN_YOUR_VERIFICATION"),
                 null,
                 true,
               );
@@ -1830,42 +1859,42 @@ function discordAction(key, action, message) {
           const added =
             Math.round((dc.servers || 1) * (0.3 + Math.random() * (dc.botQuality || 0.5) * 2)) + rint(2, 20);
           dc.servers = (dc.servers || 0) + added;
-          say(`I worked on my Discord bot ${dc.bot}. It's now in ${fmtN(dc.servers)} servers.`);
-          notice("Shipped an update", `${dc.bot} grew to ${fmtN(dc.servers)} servers.`, null, true);
+          say(L("ACCOUNT_MARKET_I_WORKED_ON_MY_DISCORD", { BOT: dc.bot, FMT_N: fmtN(dc.servers) }));
+          notice(L("ACCOUNT_MARKET_SHIPPED_AN_UPDATE"), L("ACCOUNT_MARKET_GREW_TO_SERVERS", { BOT: dc.bot, FMT_N: fmtN(dc.servers) }), null, true);
         },
       });
     }
     const botTypes = [
-      ["Music bot", 0.75],
-      ["Moderation bot", 0.7],
-      ["Leveling bot", 0.6],
-      ["Ticket support bot", 0.55],
-      ["AI chat bot", year >= 2023 ? 0.8 : 0.3],
-      ["Economy game bot", 0.6],
-      ["Meme bot", 0.4],
-      ["Crypto price bot", year >= 2017 ? 0.5 : 0.2],
-      ["Pet battler bot", 0.45],
-      ["Reminder bot", 0.35],
+      [L("ACCOUNT_MARKET_MUSIC_BOT"), 0.75],
+      [L("ACCOUNT_MARKET_MODERATION_BOT"), 0.7],
+      [L("ACCOUNT_MARKET_LEVELING_BOT"), 0.6],
+      [L("ACCOUNT_MARKET_TICKET_SUPPORT_BOT"), 0.55],
+      [L("ACCOUNT_MARKET_AI_CHAT_BOT"), year >= 2023 ? 0.8 : 0.3],
+      [L("ACCOUNT_MARKET_ECONOMY_GAME_BOT"), 0.6],
+      [L("ACCOUNT_MARKET_MEME_BOT"), 0.4],
+      [L("ACCOUNT_MARKET_CRYPTO_PRICE_BOT"), year >= 2017 ? 0.5 : 0.2],
+      [L("ACCOUNT_MARKET_PET_BATTLER_BOT"), 0.45],
+      [L("ACCOUNT_MARKET_REMINDER_BOT"), 0.35],
     ];
     return socSelCard({
       icon: "social/discord/bot.png",
-      title: "Make a Bot",
-      tag: "Discord",
-      lead: "Come up with an idea for a Discord bot. A good idea in the right year takes off.",
-      label: "Pick your idea:",
+      title: L("ACCOUNT_MARKET_MAKE_A_BOT"),
+      tag: FL_I18N.L("EMAIL_POOL_DISCORD"),
+      lead: L("ACCOUNT_MARKET_COME_UP_WITH_AN_IDEA"),
+      label: L("ACCOUNT_MARKET_PICK_YOUR_IDEA"),
       opts: botTypes.map((bot) => bot[0]),
-      btn: "Build it",
+      btn: L("FAMILY_EVENTS_BUILD_IT"),
       onGo: (index) => {
         dc.botAge = state.age;
         const [botName, base] = botTypes[index];
         const quality = Math.min(1, base * (0.6 + Math.random() * 0.6) + state.stats.Smarts / 400);
-        dc.bot = `${pickR(["Mee", "Dyno", "Groov", "Carl", "Nova", "Pixel", "Bolt", "Echo", "Atlas", "Kiwi"])}${pickR(["Bot", "y", "o", "Pal", "X"])}`;
+        dc.bot = `${pickR([FL_I18N.L("ACCOUNT_MARKET_MEE"), FL_I18N.L("ACCOUNT_MARKET_DYNO"), FL_I18N.L("ACCOUNT_MARKET_GROOV"), FL_I18N.L("HOUSING_CARS_CARL"), FL_I18N.L("ACCOUNT_MARKET_NOVA"), FL_I18N.L("ACCOUNT_MARKET_PIXEL"), FL_I18N.L("ACCOUNT_MARKET_BOLT"), FL_I18N.L("ACCOUNT_MARKET_ECHO"), FL_I18N.L("ACCOUNT_MARKET_ATLAS"), FL_I18N.L("ACCOUNT_MARKET_KIWI")])}${pickR([FL_I18N.L("ACCOUNT_MARKET_BOT"), "y", "o", FL_I18N.L("ACCOUNT_MARKET_PAL"), "X"])}`;
         dc.botQuality = quality;
         dc.servers = Math.round(quality * quality * rint(20, 140));
-        say(`I built a Discord ${botName.toLowerCase()} called ${dc.bot}. It's in ${dc.servers} servers.`);
+        say(L("ACCOUNT_MARKET_I_BUILT_A_DISCORD_CALLED", { TO_LOWER_CASE: botName.toLowerCase(), BOT: dc.bot, SERVERS: dc.servers }));
         notice(
-          quality > 0.7 ? "It took off" : quality > 0.45 ? "Not bad" : "Crickets",
-          `You built ${dc.bot}, a ${botName.toLowerCase()}. It's in ${fmtN(dc.servers)} servers.${dc.servers >= 75 ? " You can apply for verification!" : ""}`,
+          quality > 0.7 ? L("ACCOUNT_MARKET_IT_TOOK_OFF") : quality > 0.45 ? L("ACCOUNT_MARKET_NOT_BAD") : FL_I18N.L("ACCOUNT_MARKET_CRICKETS"),
+          L("ACCOUNT_MARKET_YOU_BUILT_A_IT_S", { BOT: dc.bot, TO_LOWER_CASE: botName.toLowerCase(), FMT_N: fmtN(dc.servers), VALUE: dc.servers >= 75 ? FL_I18N.L("ACCOUNT_MARKET_YOU_CAN_APPLY_FOR_VERIFICATION") : "" }),
           null,
           true,
         );
@@ -1875,32 +1904,32 @@ function discordAction(key, action, message) {
   if (action === "bug") {
     if (year < DC_WIN.bug[0] || year > DC_WIN.bug[1]) {
       return notice(
-        "Closed",
-        `The Bug Hunter program runs from ${DC_WIN.bug[0]} to ${DC_WIN.bug[1]}.`,
+        FL_I18N.L("MONEY_AND_CLOSED"),
+        L("ACCOUNT_MARKET_THE_BUG_HUNTER_PROGRAM_RUNS", { BUG: DC_WIN.bug[0], BUG_2: DC_WIN.bug[1] }),
         null,
         true,
       );
     } else if (dc.bugAge === state.age) {
-      return notice("Already looked", "You already went bug hunting this year.", null, true);
+      return notice(L("ACCOUNT_MARKET_ALREADY_LOOKED"), L("ACCOUNT_MARKET_YOU_ALREADY_WENT_BUG_HUNTING"), null, true);
     } else {
       dc.bugAge = state.age;
       if (chance(0.04 + state.stats.Smarts / 2500)) {
         dc.bugs = (dc.bugs || 0) + 1;
         say(
-          "I found a bug in Discord and reported it. " +
-            (dc.bugs >= 2 ? "I earned the Gold Bug Hunter badge!" : "I earned the Bug Hunter badge!"),
+          FL_I18N.L("ACCOUNT_MARKET_I_FOUND_A_BUG_IN") +
+            (dc.bugs >= 2 ? L("ACCOUNT_MARKET_I_EARNED_THE_GOLD_BUG") : L("ACCOUNT_MARKET_I_EARNED_THE_BUG_HUNTER")),
         );
         return notice(
-          "Bug Hunter",
-          `You found a real bug and reported it to Discord. You earned the ${dc.bugs >= 2 ? "Gold " : ""}Bug Hunter badge!`,
+          L("ACCOUNT_MARKET_BUG_HUNTER"),
+          L("ACCOUNT_MARKET_YOU_FOUND_A_REAL_BUG", { VALUE: dc.bugs >= 2 ? FL_I18N.L("ACCOUNT_MARKET_GOLD_2") : "" }),
           null,
           true,
         );
       } else {
-        say("I spent hours looking for bugs in Discord, but found nothing.");
+        say(L("ACCOUNT_MARKET_I_SPENT_HOURS_LOOKING_FOR"));
         return notice(
-          "Nothing",
-          "You searched for hours but didn't find any bugs worth reporting.",
+          FL_I18N.L("ACCOUNT_MARKET_NOTHING"),
+          L("ACCOUNT_MARKET_YOU_SEARCHED_FOR_HOURS_BUT"),
           null,
           true,
         );
@@ -1908,61 +1937,61 @@ function discordAction(key, action, message) {
     }
   } else if (action === "mod") {
     if (dc.modAlumni) {
-      return notice("Alumni", "You already passed the moderation course.", null, true);
+      return notice(FL_I18N.L("ACCOUNT_MARKET_ALUMNI"), L("ACCOUNT_MARKET_YOU_ALREADY_PASSED_THE_MODERATION"), null, true);
     } else if (year < DC_WIN.mod[0] || year > DC_WIN.mod[1]) {
       return notice(
-        "Closed",
-        `The Moderator Academy ran from ${DC_WIN.mod[0]} to ${DC_WIN.mod[1]}.`,
+        FL_I18N.L("MONEY_AND_CLOSED"),
+        L("ACCOUNT_MARKET_THE_MODERATOR_ACADEMY_RAN_FROM", { MOD: DC_WIN.mod[0], MOD_2: DC_WIN.mod[1] }),
         null,
         true,
       );
     } else if (dc.modAge === state.age) {
-      return notice("Next year", "You can retake the course next year.", null, true);
+      return notice(L("ACCOUNT_MARKET_NEXT_YEAR"), L("ACCOUNT_MARKET_YOU_CAN_RETAKE_THE_COURSE"), null, true);
     } else {
       dc.modAge = state.age;
       if (chance(0.25 + state.stats.Smarts * 0.006)) {
         dc.modAlumni = true;
-        say("I passed the Discord Moderator Academy course.");
+        say(L("ACCOUNT_MARKET_I_PASSED_THE_DISCORD_MODERATOR"));
         return notice(
-          "Graduated",
-          "You passed the moderation course and earned the Moderator Programs Alumni badge!",
+          FL_I18N.L("ACCOUNT_MARKET_GRADUATED"),
+          L("ACCOUNT_MARKET_YOU_PASSED_THE_MODERATION_COURSE"),
           null,
           true,
         );
       } else {
-        say("I failed the Discord moderation course.");
-        return notice("Failed", "You failed the moderation exam. You can try again next year.", null, true);
+        say(L("ACCOUNT_MARKET_I_FAILED_THE_DISCORD_MODERATION"));
+        return notice(FL_I18N.L("HOUSING_CARS_FAILED"), L("ACCOUNT_MARKET_YOU_FAILED_THE_MODERATION_EXAM"), null, true);
       }
     }
   } else if (action === "hype") {
     return socSelCard({
       icon: "social/discord/bravery.png",
       title: "HypeSquad",
-      tag: "Discord",
-      lead: "Take the quiz and join a HypeSquad house.",
-      label: "Pick your house:",
-      opts: ["Bravery", "Brilliance", "Balance"],
-      btn: "Join house",
+      tag: FL_I18N.L("EMAIL_POOL_DISCORD"),
+      lead: L("ACCOUNT_MARKET_TAKE_THE_QUIZ_AND_JOIN"),
+      label: L("ACCOUNT_MARKET_PICK_YOUR_HOUSE"),
+      opts: [FL_I18N.L("ACCOUNT_MARKET_BRAVERY"), FL_I18N.L("ACCOUNT_MARKET_BRILLIANCE"), FL_I18N.L("MONEY_AND_BALANCE_2")],
+      btn: L("ACCOUNT_MARKET_JOIN_HOUSE"),
       onGo: (stat) => {
         dc.house = ["bravery", "brilliance", "balance"][stat];
-        say(`I joined HypeSquad ${DC_BADGE[dc.house].split(" ")[1]} on Discord.`);
-        notice("Welcome", `You joined ${DC_BADGE[dc.house]}.`, null, true);
+        say(L("ACCOUNT_MARKET_I_JOINED_HYPESQUAD_ON_DISCORD", { SPLIT: DC_BADGE[dc.house].split(" ")[1] }));
+        notice(FL_I18N.L("ACCOUNT_MARKET_WELCOME_2"), L("ACCOUNT_MARKET_YOU_JOINED", { DC_BADGE: DC_BADGE[dc.house] }), null, true);
       },
     });
   } else if (action === "quest") {
     if (dc.questAge === state.age) {
-      return notice("Done for now", "You already finished a quest this year.", null, true);
+      return notice(L("ACCOUNT_MARKET_DONE_FOR_NOW"), L("ACCOUNT_MARKET_YOU_ALREADY_FINISHED_A_QUEST"), null, true);
     } else {
       dc.questAge = state.age;
       dc.quests++;
-      say(`I completed a Discord quest by playing ${pickR(SOC_GAMES)}.`);
+      say(L("ACCOUNT_MARKET_I_COMPLETED_A_DISCORD_QUEST", { PICK_R: pickR(SOC_GAMES) }));
       return notice(
-        "Quest complete",
-        "You completed a quest." +
+        L("ACCOUNT_MARKET_QUEST_COMPLETE"),
+        L("ACCOUNT_MARKET_YOU_COMPLETED_A_QUEST") +
           (dc.quests === 1
-            ? " You earned the Quest badge!"
+            ? FL_I18N.L("ACCOUNT_MARKET_YOU_EARNED_THE_QUEST_BADGE")
             : dc.quests === 3 && year >= 2025
-              ? " You earned the Orbs Apprentice badge!"
+              ? FL_I18N.L("ACCOUNT_MARKET_YOU_EARNED_THE_ORBS_APPRENTICE")
               : ""),
         null,
         true,
@@ -1972,7 +2001,7 @@ function discordAction(key, action, message) {
     return undefined;
   }
 }
-const MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MON3 = [FL_I18N.L("WEB_AND_JAN"), FL_I18N.L("WEB_AND_FEB"), FL_I18N.L("WEB_AND_MAR"), FL_I18N.L("WEB_AND_APR"), FL_I18N.L("SOCIAL_ACCOUNTS_MAY"), FL_I18N.L("WEB_AND_JUN"), FL_I18N.L("WEB_AND_JUL"), FL_I18N.L("WEB_AND_AUG"), FL_I18N.L("WEB_AND_SEP"), FL_I18N.L("WEB_AND_OCT"), FL_I18N.L("WEB_AND_NOV"), FL_I18N.L("WEB_AND_DEC")];
 const joinDate = (key) => {
   const acct = state.social[key];
   acct.joined ||= {
@@ -1988,7 +2017,18 @@ function discordProfile(key) {
   const badges = dcBadges(key);
   const name = document.getElementById("pname").textContent;
   const offers = (acct.offers || []).slice(-3).reverse();
-  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">@${showHandle(key)}</span><span class="kind">Discord</span></div>\n      <h4><img src="${socIcon("discord")}" alt=""><span>${name}</span></h4>\n      <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#232428;border-radius:10px;padding:8px;margin:4px 0 10px">\n        ${badges.length ? badges.map(([badge, title]) => `<img src="social/discord/${badge}.png" title="${title}" alt="${title}" style="width:26px;height:26px">`).join("") : '<span style="color:#b5bac1;font-size:13px">No badges yet</span>'}</div>\n      <table class="prof"><tbody>\n        <tr><td><b>Member Since:</b> ${joinDate(key)}</td></tr>\n        <tr><td><b>Friend Requests:</b> ${fmtN(acct.subs)}</td></tr>\n        ${badges.map(([, text]) => `<tr><td>${text}</td></tr>`).join("")}\n        <tr><td><b>Account Worth:</b> ~${usd(dcWorth(key))}</td></tr>\n        ${offers.length ? offers.map((offer) => `<tr><td><b>Offer (${offer.y}):</b> ${usd(offer.amt)}</td></tr>`).join("") : "<tr><td><b>Offers:</b> None yet</td></tr>"}\n      </tbody></table>`;
+  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">@${showHandle(key)}</span><span class="kind">${FL_I18N.L("EMAIL_POOL_DISCORD")}</span></div>
+      <h4><img src="${socIcon("discord")}" alt=""><span>${name}</span></h4>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#232428;border-radius:10px;padding:8px;margin:4px 0 10px">
+        ${badges.length ? badges.map(([badge, title]) => `<img src="social/discord/${badge}.png" title="${title}" alt="${title}" style="width:26px;height:26px">`).join("") : `<span style="color:#b5bac1;font-size:13px">${FL_I18N.L("ACCOUNT_MARKET_NO_BADGES_YET")}</span>`}</div>
+      <table class="prof"><tbody>
+        <tr><td><b>${FL_I18N.L("ACCOUNT_MARKET_MEMBER_SINCE_2")}</b> ${joinDate(key)}</td></tr>
+        <tr><td><b>${FL_I18N.L("ACCOUNT_MARKET_FRIEND_REQUESTS")}</b> ${fmtN(acct.subs)}</td></tr>
+        ${badges.map(([, text]) => `<tr><td>${text}</td></tr>`).join("")}
+        <tr><td><b>${FL_I18N.L("ACCOUNT_MARKET_ACCOUNT_WORTH")}</b> ~${usd(dcWorth(key))}</td></tr>
+        ${offers.length ? offers.map((offer) => `<tr><td><b>${FL_I18N.L("ACCOUNT_MARKET_OFFER", { Y: offer.y })}</b> ${usd(offer.amt)}</td></tr>`).join("") : `<tr><td><b>${FL_I18N.L("ACCOUNT_MARKET_OFFERS")}</b> ${FL_I18N.L("BANKING_AND_NONE_YET")}</td></tr>`}
+      </tbody></table>`;
   const canvas = ev.querySelector(".ev-av");
   const avatar = document.querySelector(".phone > .profile canvas.avatar");
   if (avatar) {
@@ -2024,15 +2064,15 @@ function discordYear() {
           acct.handle = `${handle.slice(0, 11)}${rint(10, 999)}`;
         }
         say(
-          "Discord switched to unique usernames. " +
+          FL_I18N.L("ACCOUNT_MARKET_DISCORD_SWITCHED_TO_UNIQUE_USERNAMES") +
             (kept
-              ? `I kept @${handle}.`
-              : `Someone with an older account got @${handle}, so I'm @${acct.handle} now.`),
+              ? FL_I18N.L("ACCOUNT_MARKET_I_KEPT", { HANDLE: handle })
+              : L("ACCOUNT_MARKET_SOMEONE_WITH_AN_OLDER_ACCOUNT", { HANDLE: handle, HANDLE_2: acct.handle })),
         );
         queuePopup(() =>
           notice(
-            "Unique usernames",
-            `Discord dropped the #1234 tags. ${kept ? `You kept @${handle}!` : `Someone with an older account got @${handle} first, so you're @${acct.handle}.`}<br><br>Rare names are up for grabs this year. Change your username before they're gone.`,
+            L("ACCOUNT_MARKET_UNIQUE_USERNAMES"),
+            `${FL_I18N.L("ACCOUNT_MARKET_DISCORD_DROPPED_THE_1234_TAGS", { L: kept ? L("ACCOUNT_MARKET_YOU_KEPT", { HANDLE: handle }) : L("ACCOUNT_MARKET_SOMEONE_WITH_AN_OLDER_ACCOUNT_2", { HANDLE: handle, HANDLE_2: acct.handle }) })}<br><br>${FL_I18N.L("ACCOUNT_MARKET_RARE_NAMES_ARE_UP_FOR")}`,
             null,
             true,
           ),
@@ -2049,7 +2089,7 @@ function discordYear() {
           dc[monthsKey] += 12;
         } else {
           dc[onKey] = false;
-          say(`My Discord ${kind === "nitro" ? "Nitro" : "server boost"} ran out because I couldn't pay.`);
+          say(L("ACCOUNT_MARKET_MY_DISCORD_RAN_OUT_BECAUSE", { VALUE: kind === "nitro" ? FL_I18N.L("SOCIAL_ACCOUNTS_NITRO") : L("ACCOUNT_MARKET_SERVER_BOOST_2") }));
         }
       }
     }
@@ -2061,7 +2101,7 @@ function discordYear() {
     }
     if (!dc.partner && acct.subs >= 100000 && socYear() >= 2017 && socYear() <= 2021 && chance(0.3)) {
       dc.partner = true;
-      say("My Discord server was accepted into the Partner Program.");
+      say(L("ACCOUNT_MARKET_MY_DISCORD_SERVER_WAS_ACCEPTED"));
     }
     if (dcStaff() && !dc.staffPerks) {
       dc.staffPerks = true;
@@ -2069,7 +2109,7 @@ function discordYear() {
       const newSubs = rint(20000, 80000);
       acct.subs += newSubs;
       say(
-        `Working at Discord got me the Staff badge and ${fmtN(newSubs)} new followers on @${showHandle(key)}.`,
+        L("ACCOUNT_MARKET_WORKING_AT_DISCORD_GOT_ME", { FMT_N: fmtN(newSubs), SHOW_HANDLE: showHandle(key) }),
       );
     }
   }
@@ -2083,16 +2123,19 @@ function socialProfile(key) {
   const capName = socBrand[0].toUpperCase() + socBrand.slice(1);
   const name = document.getElementById("pname").textContent;
   var index;
-  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${name}</span><span class="kind">You</span></div>\n      <h4><img src="${socIcon(socBase(key))}"><span>${socName} Account</span></h4>\n      <table class="prof"><tbody><tr><td><b>Name:</b> ${name}</td></tr><tr><td><b>Username:</b> @${showHandle(key)}</td></tr>${
-    ((index = pastHandles(key)),
+  ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${name}</span><span class="kind">${FL_I18N.L("JOBS_AND_YOU")}</span></div>
+      <h4><img src="${socIcon(socBase(key))}"><span>${FL_I18N.L("ACCOUNT_MARKET_ACCOUNT", { SOC_NAME: socName })}</span></h4>
+      <table class="prof"><tbody><tr><td><b>${FL_I18N.L("RELATIONSHIPS_AND_NAME")}</b> ${name}</td></tr><tr><td><b>${FL_I18N.L("WEB_AND_USERNAME")}</b> @${showHandle(key)}</td></tr>${(index = pastHandles(key)),
     index.length
-      ? `<tr><td><b>Past Usernames:</b> ${index
+      ? `<tr><td><b>${FL_I18N.L("ACCOUNT_MARKET_PAST_USERNAMES")}</b> ${index
           .slice()
           .reverse()
           .map((handle) => `@${handle}`)
           .join(", ")}</td></tr>`
-      : "")
-  }<tr><td><b>Channel:</b> ${socName}</td></tr><tr><td><b>Joined:</b> ${joinDate(key)}</td></tr>${acct.email ? `<tr><td><b>Email:</b> ${acct.email}</td></tr>` : ""}<tr><td><b>${capName}:</b> ${fmtN(acct.subs)}</td></tr>\n        <tr><td><b>${socSlug[0].toUpperCase() + socSlug.slice(1)}s:</b> ${fmtN(acct.posts)}</td></tr><tr><td><b>Views:</b> ${fmtN(acct.views)}</td></tr><tr><td><b>Years Active:</b> ${acct.years}</td></tr>${acct.about ? `<tr><td><b>About Me:</b> ${escAttr(acct.about)}</td></tr>` : ""}\n        ${acct.banned ? "<tr><td><b>Status:</b> Disabled</td></tr>" : ""}${acct.monet ? `<tr><td><b>Monetized:</b> Yes</td></tr><tr><td><b>Total Earnings:</b> ${usd(acct.earned || 0)}</td></tr>` : ""}${acct.verified ? "<tr><td><b>Verified:</b> Yes</td></tr>" : ""}</tbody></table>`;
+      : ""}<tr><td><b>${FL_I18N.L("ACCOUNT_MARKET_CHANNEL")}</b> ${socName}</td></tr><tr><td><b>${FL_I18N.L("ACCOUNT_MARKET_JOINED")}</b> ${joinDate(key)}</td></tr>${acct.email ? `<tr><td><b>${FL_I18N.L("BANKING_AND_EMAIL")}</b> ${acct.email}</td></tr>` : ""}<tr><td><b>${capName}:</b> ${fmtN(acct.subs)}</td></tr>
+        <tr><td><b>${socSlug[0].toUpperCase() + socSlug.slice(1)}s:</b> ${fmtN(acct.posts)}</td></tr><tr><td><b>${FL_I18N.L("ACCOUNT_MARKET_VIEWS_2")}</b> ${fmtN(acct.views)}</td></tr><tr><td><b>${FL_I18N.L("ACCOUNT_MARKET_YEARS_ACTIVE")}</b> ${acct.years}</td></tr>${acct.about ? `<tr><td><b>${FL_I18N.L("ACCOUNT_MARKET_ABOUT_ME")}</b> ${escAttr(acct.about)}</td></tr>` : ""}
+        ${acct.banned ? `<tr><td><b>${FL_I18N.L("JOBS_AND_STATUS")}</b> ${FL_I18N.L("SOCIAL_ACCOUNTS_DISABLED")}</td></tr>` : ""}${acct.monet ? `<tr><td><b>${FL_I18N.L("ACCOUNT_MARKET_MONETIZED")}</b> ${FL_I18N.L("WAR_AND_YES")}</td></tr><tr><td><b>${FL_I18N.L("ACCOUNT_MARKET_TOTAL_EARNINGS")}</b> ${usd(acct.earned || 0)}</td></tr>` : ""}${acct.verified ? `<tr><td><b>${FL_I18N.L("ACCOUNT_MARKET_VERIFIED_2")}</b> ${FL_I18N.L("WAR_AND_YES")}</td></tr>` : ""}</tbody></table>`;
   const canvas = ev.querySelector(".ev-av");
   const avatar = document.querySelector(".phone > .profile canvas.avatar");
   if (avatar) {
@@ -2152,7 +2195,7 @@ function mindYear() {
   const happy = stats.Happiness;
   const factor = mind.low >= 3 ? 0.45 : mind.ins >= 60 ? 0.6 : 1;
   if (factor < 1 && mind.snap) {
-    for (const stat of ["Happiness", "Health", "Smarts", "Looks"]) {
+    for (const stat of [FL_I18N.L("LIFE_EVENTS_HAPPINESS"), FL_I18N.L("KID_EVENTS_HEALTH"), FL_I18N.L("LIFE_EVENTS_SMARTS"), FL_I18N.L("LIFE_EVENTS_LOOKS")]) {
       if (stats[stat] > mind.snap[stat]) {
         stats[stat] = Math.round(mind.snap[stat] + (stats[stat] - mind.snap[stat]) * factor);
       }
@@ -2172,8 +2215,8 @@ function mindYear() {
   if (mind.low === 3) {
     queueRoll(() =>
       notice(
-        "Mental health",
-        "Your mental health has been low for years. It's getting hard to feel better at anything.<br><br>Therapy can help (Activities → Therapy).",
+        L("ACCOUNT_MARKET_MENTAL_HEALTH"),
+        `${FL_I18N.L("ACCOUNT_MARKET_YOUR_MENTAL_HEALTH_HAS_BEEN")}<br><br>${FL_I18N.L("ACCOUNT_MARKET_THERAPY_CAN_HELP_ACTIVITIES_THERAPY")}`,
         null,
         true,
       ),
@@ -2183,8 +2226,8 @@ function mindYear() {
     mind.warned = true;
     queueRoll(() =>
       notice(
-        "Insanity",
-        "Your mind is slipping. Your health is suffering for it.<br><br>Therapy is the only thing that will really bring it down.",
+        FL_I18N.L("SETUP_AND_INSANITY"),
+        `${FL_I18N.L("ACCOUNT_MARKET_YOUR_MIND_IS_SLIPPING_YOUR")}<br><br>${FL_I18N.L("ACCOUNT_MARKET_THERAPY_IS_THE_ONLY_THING")}`,
         null,
         true,
       ),
@@ -2215,8 +2258,8 @@ function openTherapy() {
     : null;
   if (minor && mind.thDenied === state.age) {
     return notice(
-      "Therapy",
-      `Your ${pairs.p.role.toLowerCase()} already said no this year. Ask again next year.`,
+      FL_I18N.L("ACCOUNT_MARKET_THERAPY"),
+      L("ACCOUNT_MARKET_YOUR_ALREADY_SAID_NO_THIS", { TO_LOWER_CASE: pairs.p.role.toLowerCase() }),
       null,
       true,
     );
@@ -2233,33 +2276,33 @@ function openTherapy() {
     ...(state.age >= 18 ? [makeDoc("psychiatrist", [250, 700])] : []),
   ];
   const rows = minor
-    ? [["Cost", freeCare() ? "You won't be charged (public healthcare)" : "You won't be charged"]]
+    ? [[FL_I18N.L("JOBS_AND_COST"), freeCare() ? L("ACCOUNT_MARKET_YOU_WON_T_BE_CHARGED") : L("ACCOUNT_MARKET_YOU_WON_T_BE_CHARGED_2")]]
     : choices.map((doc) => [
         `${doc.name} (${doc.kind})`,
-        freeCare() ? "No charge (public healthcare)" : usd(doc.fee),
+        freeCare() ? L("ACCOUNT_MARKET_NO_CHARGE_PUBLIC_HEALTHCARE") : usd(doc.fee),
       ]);
   jCard({
-    tag: "Therapy",
+    tag: FL_I18N.L("ACCOUNT_MARKET_THERAPY"),
     iconSrc: "emoji/1f6cb-fe0f.png",
-    title: "Therapy",
+    title: FL_I18N.L("ACCOUNT_MARKET_THERAPY"),
     surprise: true,
     close: true,
     lead: minor
-      ? "Ask your parents to take you to see someone. Who would you like to see?"
-      : "Which local professional will you see?",
-    rows: [["Mental Health", `${Math.round(mind.mh)}%`], ["Insanity", `${Math.round(mind.ins)}%`], ...rows],
+      ? L("ACCOUNT_MARKET_ASK_YOUR_PARENTS_TO_TAKE")
+      : L("ACCOUNT_MARKET_WHICH_LOCAL_PROFESSIONAL_WILL_YOU"),
+    rows: [[L("SETUP_AND_MENTAL_HEALTH"), `${Math.round(mind.mh)}%`], [FL_I18N.L("SETUP_AND_INSANITY"), `${Math.round(mind.ins)}%`], ...rows],
     bars: choices.map((doc) => [
-      `${doc.name}'s Effectiveness`,
+      FL_I18N.L("ACCOUNT_MARKET_S_EFFECTIVENESS", { NAME: doc.name }),
       doc.eff,
       doc.eff < 30 ? "#b3261e" : doc.eff < 60 ? "#f5841f" : "#2fa03b",
     ]),
     choices: [
       ...choices.map((doc) => [
-        `${doc.name} (${doc.kind === "psychiatrist" ? "Psychiatrist" : "Therapist"})`,
+        `${doc.name} (${doc.kind === "psychiatrist" ? FL_I18N.L("JOBS_PSYCHIATRIST") : FL_I18N.L("ACCOUNT_MARKET_THERAPIST")})`,
         () => {
           if (minor) {
             const { p: person, P: facts } = pairs;
-            const who = `Your ${person.role.toLowerCase()}`;
+            const who = FL_I18N.L("ACCOUNT_MARKET_YOUR", { TO_LOWER_CASE: person.role.toLowerCase() });
             const odds = Math.max(
               0.05,
               Math.min(
@@ -2275,18 +2318,18 @@ function openTherapy() {
             if (chance(odds)) {
               mind.thDenied = state.age;
               say(
-                `I asked my ${person.role.toLowerCase()} to take me to therapy, but ${person.g === "f" || person.role === "Mother" ? "she" : "he"} said I didn't need it.`,
+                L("ACCOUNT_MARKET_I_ASKED_MY_TO_TAKE", { TO_LOWER_CASE: person.role.toLowerCase(), VALUE: person.g === "f" || person.role === "Mother" ? "she" : "he" }),
               );
               screen.classList.remove("open");
-              return notice("Denied", `${who} said you don't need therapy.`, null, true);
+              return notice(FL_I18N.L("RELATIONSHIPS_AND_DENIED"), L("ACCOUNT_MARKET_SAID_YOU_DON_T_NEED", { WHO: who }), null, true);
             }
             if (!freeCare()) {
               if (facts.money < doc.fee) {
-                say("My parents couldn't afford to take me to therapy.");
+                say(L("ACCOUNT_MARKET_MY_PARENTS_COULDN_T_AFFORD"));
                 screen.classList.remove("open");
                 return notice(
-                  "Can't afford it",
-                  `${who} can't afford to pay for therapy right now.`,
+                  L("ACCOUNT_MARKET_CAN_T_AFFORD_IT"),
+                  L("ACCOUNT_MARKET_CAN_T_AFFORD_TO_PAY", { WHO: who }),
                   null,
                   true,
                 );
@@ -2295,7 +2338,7 @@ function openTherapy() {
             }
           } else {
             if (!canPay(doc.fee)) {
-              return notice("Flat broke", "You can't afford a session.", null, false, brokeRows(doc.fee));
+              return notice(L("HOUSING_CARS_FLAT_BROKE"), L("ACCOUNT_MARKET_YOU_CAN_T_AFFORD_A"), null, false, brokeRows(doc.fee));
             }
             payMedical(doc.fee);
           }
@@ -2313,19 +2356,19 @@ function openTherapy() {
           renderStats();
           say(
             minor
-              ? `My parents took me to see ${doc.name}, a ${doc.kind}.`
-              : `I went to see ${doc.name}, a ${doc.kind}.`,
+              ? L("ACCOUNT_MARKET_MY_PARENTS_TOOK_ME_TO", { NAME: doc.name, KIND: doc.kind })
+              : L("ACCOUNT_MARKET_I_WENT_TO_SEE_A", { NAME: doc.name, KIND: doc.kind }),
           );
           screen.classList.remove("open");
           notice(
-            "Therapy",
-            `${doc.eff < 30 ? `${doc.name} wasn't much help.` : doc.eff < 60 ? `${doc.name} helped a little.` : `${doc.name} really helped.`}${thCount ? " Another session this year didn't help as much as the first." : ""}`,
+            FL_I18N.L("ACCOUNT_MARKET_THERAPY"),
+            `${doc.eff < 30 ? L("ACCOUNT_MARKET_WASN_T_MUCH_HELP", { NAME: doc.name }) : doc.eff < 60 ? L("ACCOUNT_MARKET_HELPED_A_LITTLE", { NAME: doc.name }) : L("ACCOUNT_MARKET_REALLY_HELPED", { NAME: doc.name })}${thCount ? FL_I18N.L("ACCOUNT_MARKET_ANOTHER_SESSION_THIS_YEAR_DIDN") : ""}`,
             null,
             true,
           );
         },
       ]),
-      ["Actually, never mind", () => {}],
+      [L("RELATIONSHIPS_AND_ACTUALLY_NEVER_MIND"), () => {}],
     ],
   });
 }
@@ -2362,22 +2405,22 @@ new MutationObserver((mutations) => {
 // =================================================================================================
 const PRESSURE = {
   job: [
-    "When are you going to get a job? You can't live off us forever.",
-    "Your cousin has a job already. What's your excuse?",
-    "We're not paying for everything anymore. Find work.",
-    "I printed some job listings for you. They're on your bed.",
-    "You sleep until noon every day. Get a job!",
+    L("ACCOUNT_MARKET_WHEN_ARE_YOU_GOING_TO"),
+    L("ACCOUNT_MARKET_YOUR_COUSIN_HAS_A_JOB"),
+    L("ACCOUNT_MARKET_WE_RE_NOT_PAYING_FOR"),
+    L("ACCOUNT_MARKET_I_PRINTED_SOME_JOB_LISTINGS"),
+    L("ACCOUNT_MARKET_YOU_SLEEP_UNTIL_NOON_EVERY"),
   ],
   license: [
-    "You're old enough to drive. Why don't you have your license yet?",
-    "I'm not driving you everywhere anymore. Go get your license.",
-    "Every other kid your age is driving. Book the test already.",
+    L("ACCOUNT_MARKET_YOU_RE_OLD_ENOUGH_TO"),
+    L("ACCOUNT_MARKET_I_M_NOT_DRIVING_YOU"),
+    L("ACCOUNT_MARKET_EVERY_OTHER_KID_YOUR_AGE"),
   ],
   partner: [
-    "When are you going to bring someone home for us to meet?",
-    "Your sister is married already. Are you even dating?",
-    "I'm not getting any younger. I want grandkids!",
-    "Maybe stop staying in your room and go meet someone.",
+    L("ACCOUNT_MARKET_WHEN_ARE_YOU_GOING_TO_2"),
+    L("ACCOUNT_MARKET_YOUR_SISTER_IS_MARRIED_ALREADY"),
+    L("ACCOUNT_MARKET_I_M_NOT_GETTING_ANY"),
+    L("ACCOUNT_MARKET_MAYBE_STOP_STAYING_IN_YOUR"),
   ],
 };
 const ownsHome = () => (state.props || []).length > 0;
@@ -2420,7 +2463,7 @@ function pressureCard(parent, kind) {
   }
   const role = parent.role.toLowerCase();
   const female = parent.gender === "f" || parent.role === "Mother";
-  const pronoun = female ? "She" : "He";
+  const pronoun = female ? FL_I18N.L("LIFE_EVENTS_SHE") : "He";
   const pressure = (state.pressure ||= {
     n: 0,
     kickAge: rint(23, 27),
@@ -2428,9 +2471,9 @@ function pressureCard(parent, kind) {
   pressure.n++;
   parent.rel = clamp((parent.rel ?? 60) - rint(3, 7));
   const request = {
-    job: "get a job",
-    license: "get your driving license",
-    partner: "find a partner",
+    job: L("ACCOUNT_MARKET_GET_A_JOB"),
+    license: L("ACCOUNT_MARKET_GET_YOUR_DRIVING_LICENSE"),
+    partner: L("ACCOUNT_MARKET_FIND_A_PARTNER"),
   }[kind];
   jCard({
     tag: parent.role,
@@ -2442,32 +2485,32 @@ function pressureCard(parent, kind) {
       mood: "angry",
     },
     iconSrc: "emoji/1f624.png",
-    title: "Get Your Life Together",
+    title: L("ACCOUNT_MARKET_GET_YOUR_LIFE_TOGETHER"),
     surprise: true,
-    lead: `Your ${role}, ${parent.first}, is pressuring you to ${request}.<br><br>"${pickR(PRESSURE[kind])}"<br><br>What will you do?`,
-    bars: [["Relationship", parent.rel]],
+    lead: `${FL_I18N.L("ACCOUNT_MARKET_YOUR_IS_PRESSURING_YOU_TO", { ROLE: role, FIRST: parent.first, REQUEST: request })}<br><br>"${pickR(PRESSURE[kind])}"<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+    bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), parent.rel]],
     choices: [
       [
-        "Promise to do it",
+        L("ACCOUNT_MARKET_PROMISE_TO_DO_IT"),
         () => {
           parent.rel = clamp(parent.rel + rint(0, 2));
-          say(`My ${role} pressured me to ${request}. I promised I would.`);
+          say(L("ACCOUNT_MARKET_MY_PRESSURED_ME_TO_I", { ROLE: role, REQUEST: request }));
         },
       ],
       [
-        `Tell ${female ? "her" : "him"} to back off`,
+        L("ACCOUNT_MARKET_TELL_TO_BACK_OFF", { VALUE: female ? "her" : "him" }),
         () => {
           parent.rel = clamp(parent.rel - rint(5, 10));
           pressure.n++;
-          say(`My ${role} pressured me to ${request}, and I told ${female ? "her" : "him"} to back off.`);
-          notice("Back off", `${pronoun} stormed out of your room.`, null, true);
+          say(L("ACCOUNT_MARKET_MY_PRESSURED_ME_TO_AND", { ROLE: role, REQUEST: request, VALUE: female ? "her" : "him" }));
+          notice(L("ACCOUNT_MARKET_BACK_OFF"), L("ACCOUNT_MARKET_STORMED_OUT_OF_YOUR_ROOM", { PRONOUN: pronoun }), null, true);
         },
       ],
       [
-        "Ignore it",
+        L("MILEV_GENERAL_IGNORE_IT"),
         () => {
           parent.rel = clamp(parent.rel - rint(2, 5));
-          say(`My ${role} kept pressuring me to ${request}. I ignored it.`);
+          say(L("ACCOUNT_MARKET_MY_KEPT_PRESSURING_ME_TO", { ROLE: role, REQUEST: request }));
         },
       ],
     ],
@@ -2485,7 +2528,7 @@ function kickedOutCard(parent) {
     since: state.age,
   };
   parent.rel = clamp((parent.rel ?? 60) - rint(10, 20));
-  say("My parents kicked me out of the house. I'm homeless now.");
+  say(L("ACCOUNT_MARKET_MY_PARENTS_KICKED_ME_OUT"));
   jCard({
     tag: parent.role,
     person: {
@@ -2496,8 +2539,8 @@ function kickedOutCard(parent) {
       mood: "angry",
     },
     iconSrc: "emoji/1f6aa.png",
-    title: "Kicked Out",
-    lead: `Your ${role}, ${parent.first}, has had enough. "${pickR(["You're an adult. Pack your things and go.", "We've told you a hundred times. You need to leave.", "Don't come back until you have a job."])}"<br><br>Your parents officially kicked you out. You're homeless until you can buy a place of your own.`,
+    title: L("ACCOUNT_MARKET_KICKED_OUT"),
+    lead: `${FL_I18N.L("ACCOUNT_MARKET_YOUR_HAS_HAD_ENOUGH", { ROLE: role, FIRST: parent.first, PICK_R: pickR([L("ACCOUNT_MARKET_YOU_RE_AN_ADULT_PACK"), L("ACCOUNT_MARKET_WE_VE_TOLD_YOU_A"), L("ACCOUNT_MARKET_DON_T_COME_BACK_UNTIL")]) })}<br><br>${FL_I18N.L("ACCOUNT_MARKET_YOUR_PARENTS_OFFICIALLY_KICKED_YOU")}`,
     ok: () => {},
   });
 }
@@ -2509,9 +2552,9 @@ function homelessYear() {
   if (homeless && !state.dead) {
     if (ownsHome()) {
       state.homeless = null;
-      say("I finally have a roof over my head again.");
+      say(L("ACCOUNT_MARKET_I_FINALLY_HAVE_A_ROOF"));
       return queueRoll(() =>
-        notice("Home at last", "You have a home of your own. You're not homeless anymore.", null, true),
+        notice(L("ACCOUNT_MARKET_HOME_AT_LAST"), L("ACCOUNT_MARKET_YOU_HAVE_A_HOME_OF"), null, true),
       );
     } else {
       if (!state.prison) {
@@ -2521,9 +2564,9 @@ function homelessYear() {
         if (state.age - homeless.since >= 1 && chance(0.35)) {
           say(
             pickR([
-              "I slept on a park bench again.",
-              "I spent another cold night in a shelter.",
-              "I asked strangers for spare change.",
+              L("ACCOUNT_MARKET_I_SLEPT_ON_A_PARK"),
+              L("ACCOUNT_MARKET_I_SPENT_ANOTHER_COLD_NIGHT"),
+              L("ACCOUNT_MARKET_I_ASKED_STRANGERS_FOR_SPARE"),
             ]),
           );
         }
@@ -2555,13 +2598,13 @@ document.getElementById("ageBtn").addEventListener("click", () => {
       if (socEnded(key)) {
         if (!acct.endNoted) {
           acct.endNoted = true;
-          say(`${socName} shut down, and my account @${showHandle(key)} went with it.`);
+          say(L("ACCOUNT_MARKET_SHUT_DOWN_AND_MY_ACCOUNT", { SOC_NAME: socName, SHOW_HANDLE: showHandle(key) }));
           if (acct.email) {
             mailTo(
               acct.email,
               socName,
-              `${socName} is shutting down`,
-              `Thank you for being part of ${socName}. As of ${SOC_END[socBase(key)]}, the service is closed and accounts like @${showHandle(key)} are no longer available.`,
+              L("ACCOUNT_MARKET_IS_SHUTTING_DOWN", { SOC_NAME: socName }),
+              L("ACCOUNT_MARKET_THANK_YOU_FOR_BEING_PART", { SOC_NAME: socName, SOC_END: SOC_END[socBase(key)], SHOW_HANDLE: showHandle(key) }),
             );
           }
         }
@@ -2619,34 +2662,34 @@ document.getElementById("ageBtn").addEventListener("click", () => {
 // 16. PANTRY AND SHOP ITEMS
 // =================================================================================================
 const MARKET = [
-  ["bread", "Bread", "emoji/1f956.png", 0.05, 3, 0, 1],
-  ["apples", "Apples", "emoji/1f34e.png", 0.1, 3, 1, 1],
-  ["carrots", "Carrots", "emoji/1f955.png", 0.05, 2, 1, 1],
-  ["eggs", "Eggs", "emoji/1f95a.png", 0.15, 3, 1, 1],
-  ["milk", "Milk", "emoji/1f95b.png", 0.05, 3, 1, 1],
-  ["corn", "Corn", "2018/emoji/1f33d.png", 0.05, 2, 1, 1],
-  ["mushrooms", "Mushrooms", "2018/emoji/1f344.png", 0.1, 2, 0, 1],
-  ["peaches", "Peaches", "freelife/apple/1f351.png", 0.15, 4, 1, 1],
-  ["butter", "Butter", "emoji/1f9c8.png", 0.2, 3, 0, 1],
-  ["cheese", "Cheese", "emoji/1f9c0.png", 0.12, 4, 0, 2],
-  ["fish", "Fresh Fish", "emoji/1f41f.png", 0.1, 4, 2, 1],
-  ["stew", "Stew", "emoji/1f372.png", 0.1, 5, 2, 1],
-  ["pie", "Meat Pie", "emoji/1f967.png", 0.1, 6, 1, 1],
-  ["chicken", "Roast Chicken", "emoji/1f357.png", 0.3, 5, 2, 1],
-  ["meat", "Salted Pork", "emoji/1f356.png", 0.12, 5, 2, 2],
-  ["bacon", "Bacon", "2018/emoji/1f953.png", 0.15, 5, 0, 2],
-  ["biscuits", "Biscuits", "emoji/1f36a.png", 0.1, 4, 0, 2],
-  ["peanuts", "Peanuts", "emoji/1f95c.png", 0.05, 2, 1, 3],
-  ["sweets", "Boiled Sweets", "emoji/1f36c.png", 0.05, 4, -1, 3],
-  ["chocolate", "Chocolate", "emoji/1f36b.png", 0.25, 6, -1, 3],
-  ["cake", "Cake", "emoji/1f370.png", 0.25, 8, -1, 1],
-  ["coffee", "Coffee Beans", "emoji/2615.png", 0.2, 3, 0, 3],
-  ["ale", "Ale", "emoji/1f37a.png", 0.05, 4, -1, 2],
-  ["wine", "Wine", "emoji/1f377.png", 0.5, 6, -1, 10],
-  ["whiskey", "Whiskey", "emoji/1f943.png", 0.4, 6, -2, 15],
-  ["salt", "Salt", "emoji/1f9c2.png", 0.05, 1, 0, 20],
-  ["rabbit", "Rabbit", "emoji/1f356.png", 0, 5, 2, 1, true],
-  ["venison", "Venison", "emoji/1f356.png", 0, 7, 3, 1, true],
+  ["bread", FL_I18N.L("ACCOUNT_MARKET_BREAD"), "emoji/1f956.png", 0.05, 3, 0, 1],
+  ["apples", FL_I18N.L("ACCOUNT_MARKET_APPLES"), "emoji/1f34e.png", 0.1, 3, 1, 1],
+  ["carrots", FL_I18N.L("ACCOUNT_MARKET_CARROTS"), "emoji/1f955.png", 0.05, 2, 1, 1],
+  ["eggs", FL_I18N.L("ACCOUNT_MARKET_EGGS"), "emoji/1f95a.png", 0.15, 3, 1, 1],
+  ["milk", FL_I18N.L("KID_EVENTS_MILK"), "emoji/1f95b.png", 0.05, 3, 1, 1],
+  ["corn", FL_I18N.L("ACCOUNT_MARKET_CORN"), "2018/emoji/1f33d.png", 0.05, 2, 1, 1],
+  ["mushrooms", FL_I18N.L("ACCOUNT_MARKET_MUSHROOMS"), "2018/emoji/1f344.png", 0.1, 2, 0, 1],
+  ["peaches", FL_I18N.L("ACCOUNT_MARKET_PEACHES"), "freelife/apple/1f351.png", 0.15, 4, 1, 1],
+  ["butter", FL_I18N.L("ACCOUNT_MARKET_BUTTER"), "emoji/1f9c8.png", 0.2, 3, 0, 1],
+  ["cheese", FL_I18N.L("ACCOUNT_MARKET_CHEESE"), "emoji/1f9c0.png", 0.12, 4, 0, 2],
+  ["fish", L("ACCOUNT_MARKET_FRESH_FISH"), "emoji/1f41f.png", 0.1, 4, 2, 1],
+  ["stew", FL_I18N.L("ACCOUNT_MARKET_STEW"), "emoji/1f372.png", 0.1, 5, 2, 1],
+  ["pie", L("ACCOUNT_MARKET_MEAT_PIE"), "emoji/1f967.png", 0.1, 6, 1, 1],
+  ["chicken", L("ACCOUNT_MARKET_ROAST_CHICKEN"), "emoji/1f357.png", 0.3, 5, 2, 1],
+  ["meat", L("ACCOUNT_MARKET_SALTED_PORK"), "emoji/1f356.png", 0.12, 5, 2, 2],
+  ["bacon", FL_I18N.L("ACCOUNT_MARKET_BACON"), "2018/emoji/1f953.png", 0.15, 5, 0, 2],
+  ["biscuits", FL_I18N.L("ACCOUNT_MARKET_BISCUITS"), "emoji/1f36a.png", 0.1, 4, 0, 2],
+  ["peanuts", FL_I18N.L("ACCOUNT_MARKET_PEANUTS"), "emoji/1f95c.png", 0.05, 2, 1, 3],
+  ["sweets", L("ACCOUNT_MARKET_BOILED_SWEETS"), "emoji/1f36c.png", 0.05, 4, -1, 3],
+  ["chocolate", FL_I18N.L("ACCOUNT_MARKET_CHOCOLATE"), "emoji/1f36b.png", 0.25, 6, -1, 3],
+  ["cake", FL_I18N.L("ACCOUNT_MARKET_CAKE"), "emoji/1f370.png", 0.25, 8, -1, 1],
+  ["coffee", L("ACCOUNT_MARKET_COFFEE_BEANS"), "emoji/2615.png", 0.2, 3, 0, 3],
+  ["ale", FL_I18N.L("ACCOUNT_MARKET_ALE"), "emoji/1f37a.png", 0.05, 4, -1, 2],
+  ["wine", FL_I18N.L("ACCOUNT_MARKET_WINE"), "emoji/1f377.png", 0.5, 6, -1, 10],
+  ["whiskey", FL_I18N.L("ACCOUNT_MARKET_WHISKEY"), "emoji/1f943.png", 0.4, 6, -2, 15],
+  ["salt", FL_I18N.L("ACCOUNT_MARKET_SALT"), "emoji/1f9c2.png", 0.05, 1, 0, 20],
+  ["rabbit", FL_I18N.L("PETS_RABBIT"), "emoji/1f356.png", 0, 5, 2, 1, true],
+  ["venison", FL_I18N.L("ACCOUNT_MARKET_VENISON"), "emoji/1f356.png", 0, 7, 3, 1, true],
 ].map(([id, name, icon, price, hunger, happy, keeps, wild]) => ({
   id: id,
   name: name,
@@ -2658,7 +2701,7 @@ const MARKET = [
   wild: wild,
 }));
 const marketItem = (id) => MARKET.find((item) => item.id === id);
-const keepsTxt = (years) => (years === 1 ? "Keeps 1 year" : `Keeps ${years} years`);
+const keepsTxt = (years) => (years === 1 ? L("ACCOUNT_MARKET_KEEPS_1_YEAR") : L("ACCOUNT_MARKET_KEEPS_YEARS", { YEARS: years }));
 const pantryAdd = (id, count = 1) => {
   const pantry = (state.pantry ||= []);
   for (let added = 0; added < count; added++) {

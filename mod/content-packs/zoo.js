@@ -63,7 +63,7 @@
   const card = (o) => {
     const run = () => {
       try {
-        jCard({ tag: "Zoo", ...o });
+        jCard({ tag: FL_I18N.L("HOUSING_CARS_ZOO"), ...o });
       } catch (e) {
         warn("card", e);
       }
@@ -72,7 +72,7 @@
   };
   const now = (o) => {
     try {
-      jCard({ tag: "Zoo", ...o });
+      jCard({ tag: FL_I18N.L("HOUSING_CARS_ZOO"), ...o });
     } catch (e) {
       warn("now", e);
     }
@@ -81,77 +81,77 @@
 
   // ------------------------------------------------------------------ data
   const ZONES = {
-    savanna: { n: "Savanna", hex: "1f981" },
-    jungle: { n: "Jungle", hex: "1f98d" },
-    aquarium: { n: "Aquarium", hex: "1f9ad" },
-    arctic: { n: "Arctic", hex: "1f43b" },
-    aviary: { n: "Aviary", hex: "1f989" },
-    forest: { n: "Forest", hex: "1f43b" },
-    reptiles: { n: "Reptile House", hex: "1f40d" },
+    savanna: { n: FL_I18N.L("ZOO_SAVANNA"), hex: "1f981" },
+    jungle: { n: FL_I18N.L("ZOO_JUNGLE"), hex: "1f98d" },
+    aquarium: { n: FL_I18N.L("KID_EVENTS_AQUARIUM"), hex: "1f9ad" },
+    arctic: { n: FL_I18N.L("ZOO_ARCTIC"), hex: "1f43b" },
+    aviary: { n: FL_I18N.L("ZOO_AVIARY"), hex: "1f989" },
+    forest: { n: FL_I18N.L("AVATAR_AND_FOREST"), hex: "1f43b" },
+    reptiles: { n: L("ZOO_REPTILE_HOUSE"), hex: "1f40d" },
   };
   // hex = emoji file in the game's assets (null = none). Species whose id is in CUSTOM use zoo/<id>.png
   // (cut from the animal grids with _art-src/split_grid.py).
   const CUSTOM = new Set(["lion", "elephant", "giraffe", "zebra", "rhino", "hippo", "cheetah", "hyena", "gorilla", "tiger", "polarbear", "penguin", "seal", "walrus", "arcticwolf", "arcticfox", "reindeer", "snowleopard", "brownbear", "blackbear", "panda", "sunbear", "slothbear", "spectacledbear", "grizzly", "kodiak", "cinnamonbear", "russetbear", "americanbear", "bananapython", "blackrat", "bluekrait", "forestcobra", "greensnake", "milksnake", "snake", "cobra", "coralsnake", "rattlesnake", "greenpython", "hornedviper", "dolphin", "shark", "parrot", "flamingo", "monkey", "kangaroo", "owl", "lizard"]);
   const SP = {
-    lion: { n: "Lion", z: "savanna", d: 3, hex: "1f981", v: 45000, viral: 0.15 },
-    zebra: { n: "Zebra", z: "savanna", d: 1, hex: "1f993", v: 12000, viral: 0.1 },
-    giraffe: { n: "Giraffe", z: "savanna", d: 1, hex: null, v: 30000, viral: 0.2 },
-    elephant: { n: "Elephant", z: "savanna", d: 2, hex: null, v: 90000, viral: 0.3, life: 40 },
-    rhino: { n: "Rhinoceros", z: "savanna", d: 2, hex: null, v: 70000, viral: 0.25, life: 35 },
-    hippo: { n: "Hippopotamus", z: "savanna", d: 3, hex: null, v: 50000, viral: 0.2, life: 35 },
-    cheetah: { n: "Cheetah", z: "savanna", d: 2, hex: null, v: 55000, viral: 0.3 },
-    hyena: { n: "Spotted hyena", z: "savanna", d: 2, hex: null, v: 8000, viral: 0.1 },
-    kangaroo: { n: "Kangaroo", z: "savanna", d: 1, hex: "1f998", v: 9000, viral: 0.15 },
-    gorilla: { n: "Gorilla", z: "jungle", d: 3, hex: "1f98d", v: 80000, viral: 0.25, life: 35 },
-    monkey: { n: "Monkey", z: "jungle", d: 1, hex: "1f412", v: 6000, viral: 0.15, pet: true },
-    tiger: { n: "Tiger", z: "jungle", d: 3, hex: null, v: 70000, viral: 0.3 },
-    seal: { n: "Seal", z: "aquarium", d: 0, hex: "1f9ad", v: 15000, viral: 0.2, show: true },
-    dolphin: { n: "Dolphin", z: "aquarium", d: 0, hex: null, v: 60000, viral: 0.25, show: true, life: 30 },
-    shark: { n: "Shark", z: "aquarium", d: 3, hex: "1f988", v: 20000, viral: 0.05 },
-    penguin: { n: "Penguin", z: "arctic", d: 0, hex: null, v: 8000, viral: 0.35, show: true },
-    polarbear: { n: "Polar bear", z: "arctic", d: 3, hex: "1f43b", v: 60000, viral: 0.35 },
-    walrus: { n: "Walrus", z: "arctic", d: 2, hex: null, v: 35000, viral: 0.3 },
-    arcticwolf: { n: "Arctic wolf", z: "arctic", d: 2, hex: null, v: 22000, viral: 0.2 },
-    arcticfox: { n: "Arctic fox", z: "arctic", d: 0, hex: null, v: 7000, viral: 0.35 },
-    reindeer: { n: "Reindeer", z: "arctic", d: 0, hex: null, v: 6000, viral: 0.15 },
-    snowleopard: { n: "Snow leopard", z: "arctic", d: 2, hex: null, v: 85000, viral: 0.35 },
-    parrot: { n: "Macaw", z: "aviary", d: 0, hex: null, v: 3000, viral: 0.1, show: true, pet: true },
-    owl: { n: "Owl", z: "aviary", d: 0, hex: "1f989", v: 1500, viral: 0.1, show: true, pet: true },
-    flamingo: { n: "Flamingo", z: "aviary", d: 0, hex: null, v: 2500, viral: 0.1 },
-    panda: { n: "Giant panda", z: "forest", d: 1, hex: "1f43c", v: 250000, viral: 0.6 },
-    brownbear: { n: "Brown bear", z: "forest", d: 3, hex: "1f43b", v: 25000, viral: 0.2 },
-    blackbear: { n: "Black bear", z: "forest", d: 2, hex: "1f43b", v: 15000, viral: 0.2 },
-    sunbear: { n: "Sun bear", z: "forest", d: 2, hex: "1f43b", v: 30000, viral: 0.3 },
-    slothbear: { n: "Sloth bear", z: "forest", d: 2, hex: "1f43b", v: 28000, viral: 0.2 },
-    spectacledbear: { n: "Spectacled bear", z: "forest", d: 2, hex: "1f43b", v: 45000, viral: 0.3 },
-    snake: { n: "Ball python", z: "reptiles", d: 1, hex: "1f40d", v: 2500, viral: 0.05, pet: true },
-    cobra: { n: "King cobra", z: "reptiles", d: 3, hex: "1f40d", v: 6000, viral: 0.1 },
-    coralsnake: { n: "Coral snake", z: "reptiles", d: 2, hex: "1f40d", v: 800, viral: 0.05 },
-    rattlesnake: { n: "Rattlesnake", z: "reptiles", d: 2, hex: "1f40d", v: 1500, viral: 0.05 },
-    greenpython: { n: "Green tree python", z: "reptiles", d: 1, hex: "1f40d", v: 5000, viral: 0.1, pet: true },
-    hornedviper: { n: "Horned viper", z: "reptiles", d: 2, hex: "1f40d", v: 1200, viral: 0.05 },
-    grizzly: { n: "Grizzly bear", z: "forest", d: 3, hex: null, v: 30000, viral: 0.2, file: "bear-grey" },
-    kodiak: { n: "Kodiak bear", z: "forest", d: 3, hex: null, v: 42000, viral: 0.3, file: "bear-kodiak" },
-    cinnamonbear: { n: "Cinnamon bear", z: "forest", d: 2, hex: null, v: 18000, viral: 0.25, file: "bear-cinnamon" },
-    russetbear: { n: "Russet bear", z: "forest", d: 2, hex: null, v: 20000, viral: 0.2, file: "bear-russet" },
-    americanbear: { n: "American bear", z: "forest", d: 2, hex: null, v: 16000, viral: 0.2, file: "bear-american" },
-    bananapython: { n: "Banana ball python", z: "reptiles", d: 1, hex: null, v: 4500, viral: 0.1, pet: true, file: "snake-banana" },
-    blackrat: { n: "Black rat snake", z: "reptiles", d: 1, hex: null, v: 900, viral: 0.05, pet: true, file: "snake-black" },
-    bluekrait: { n: "Blue krait", z: "reptiles", d: 3, hex: null, v: 2800, viral: 0.1, file: "snake-blue-krait" },
-    forestcobra: { n: "Forest cobra", z: "reptiles", d: 3, hex: null, v: 5000, viral: 0.1, file: "snake-forest-cobra" },
-    greensnake: { n: "Green snake", z: "reptiles", d: 0, hex: null, v: 600, viral: 0.05, pet: true, file: "snake-green" },
-    milksnake: { n: "Milk snake", z: "reptiles", d: 1, hex: null, v: 1100, viral: 0.05, pet: true, file: "snake-milk" },
-    lizard: { n: "Iguana", z: "reptiles", d: 1, hex: "1f98e", v: 2000, viral: 0.05, pet: true },
+    lion: { n: FL_I18N.L("PETS_LION"), z: "savanna", d: 3, hex: "1f981", v: 45000, viral: 0.15 },
+    zebra: { n: FL_I18N.L("PETS_ZEBRA"), z: "savanna", d: 1, hex: "1f993", v: 12000, viral: 0.1 },
+    giraffe: { n: FL_I18N.L("ZOO_GIRAFFE"), z: "savanna", d: 1, hex: null, v: 30000, viral: 0.2 },
+    elephant: { n: FL_I18N.L("ZOO_ELEPHANT"), z: "savanna", d: 2, hex: null, v: 90000, viral: 0.3, life: 40 },
+    rhino: { n: FL_I18N.L("ZOO_RHINOCEROS"), z: "savanna", d: 2, hex: null, v: 70000, viral: 0.25, life: 35 },
+    hippo: { n: FL_I18N.L("ZOO_HIPPOPOTAMUS"), z: "savanna", d: 3, hex: null, v: 50000, viral: 0.2, life: 35 },
+    cheetah: { n: FL_I18N.L("MENUS_AND_CHEETAH"), z: "savanna", d: 2, hex: null, v: 55000, viral: 0.3 },
+    hyena: { n: L("ZOO_SPOTTED_HYENA"), z: "savanna", d: 2, hex: null, v: 8000, viral: 0.1 },
+    kangaroo: { n: FL_I18N.L("VAMPIRE_KANGAROO"), z: "savanna", d: 1, hex: "1f998", v: 9000, viral: 0.15 },
+    gorilla: { n: FL_I18N.L("PETS_GORILLA"), z: "jungle", d: 3, hex: "1f98d", v: 80000, viral: 0.25, life: 35 },
+    monkey: { n: FL_I18N.L("ZOO_MONKEY"), z: "jungle", d: 1, hex: "1f412", v: 6000, viral: 0.15, pet: true },
+    tiger: { n: FL_I18N.L("ZOO_TIGER"), z: "jungle", d: 3, hex: null, v: 70000, viral: 0.3 },
+    seal: { n: FL_I18N.L("ZOO_SEAL"), z: "aquarium", d: 0, hex: "1f9ad", v: 15000, viral: 0.2, show: true },
+    dolphin: { n: FL_I18N.L("ZOO_DOLPHIN"), z: "aquarium", d: 0, hex: null, v: 60000, viral: 0.25, show: true, life: 30 },
+    shark: { n: FL_I18N.L("ZOO_SHARK"), z: "aquarium", d: 3, hex: "1f988", v: 20000, viral: 0.05 },
+    penguin: { n: FL_I18N.L("VAMPIRE_PENGUIN"), z: "arctic", d: 0, hex: null, v: 8000, viral: 0.35, show: true },
+    polarbear: { n: L("ZOO_POLAR_BEAR"), z: "arctic", d: 3, hex: "1f43b", v: 60000, viral: 0.35 },
+    walrus: { n: FL_I18N.L("ZOO_WALRUS"), z: "arctic", d: 2, hex: null, v: 35000, viral: 0.3 },
+    arcticwolf: { n: L("ZOO_ARCTIC_WOLF"), z: "arctic", d: 2, hex: null, v: 22000, viral: 0.2 },
+    arcticfox: { n: L("ZOO_ARCTIC_FOX"), z: "arctic", d: 0, hex: null, v: 7000, viral: 0.35 },
+    reindeer: { n: FL_I18N.L("MENUS_AND_REINDEER"), z: "arctic", d: 0, hex: null, v: 6000, viral: 0.15 },
+    snowleopard: { n: L("ZOO_SNOW_LEOPARD"), z: "arctic", d: 2, hex: null, v: 85000, viral: 0.35 },
+    parrot: { n: FL_I18N.L("PETS_MACAW"), z: "aviary", d: 0, hex: null, v: 3000, viral: 0.1, show: true, pet: true },
+    owl: { n: FL_I18N.L("FERTILITY_AND_OWL"), z: "aviary", d: 0, hex: "1f989", v: 1500, viral: 0.1, show: true, pet: true },
+    flamingo: { n: FL_I18N.L("ZOO_FLAMINGO"), z: "aviary", d: 0, hex: null, v: 2500, viral: 0.1 },
+    panda: { n: L("ZOO_GIANT_PANDA"), z: "forest", d: 1, hex: "1f43c", v: 250000, viral: 0.6 },
+    brownbear: { n: L("ZOO_BROWN_BEAR"), z: "forest", d: 3, hex: "1f43b", v: 25000, viral: 0.2 },
+    blackbear: { n: L("ZOO_BLACK_BEAR"), z: "forest", d: 2, hex: "1f43b", v: 15000, viral: 0.2 },
+    sunbear: { n: L("ZOO_SUN_BEAR"), z: "forest", d: 2, hex: "1f43b", v: 30000, viral: 0.3 },
+    slothbear: { n: L("ZOO_SLOTH_BEAR"), z: "forest", d: 2, hex: "1f43b", v: 28000, viral: 0.2 },
+    spectacledbear: { n: L("ZOO_SPECTACLED_BEAR"), z: "forest", d: 2, hex: "1f43b", v: 45000, viral: 0.3 },
+    snake: { n: L("ZOO_BALL_PYTHON"), z: "reptiles", d: 1, hex: "1f40d", v: 2500, viral: 0.05, pet: true },
+    cobra: { n: L("ZOO_KING_COBRA"), z: "reptiles", d: 3, hex: "1f40d", v: 6000, viral: 0.1 },
+    coralsnake: { n: L("ZOO_CORAL_SNAKE"), z: "reptiles", d: 2, hex: "1f40d", v: 800, viral: 0.05 },
+    rattlesnake: { n: FL_I18N.L("ERA_ACTIVITIES_RATTLESNAKE"), z: "reptiles", d: 2, hex: "1f40d", v: 1500, viral: 0.05 },
+    greenpython: { n: L("ZOO_GREEN_TREE_PYTHON"), z: "reptiles", d: 1, hex: "1f40d", v: 5000, viral: 0.1, pet: true },
+    hornedviper: { n: L("ZOO_HORNED_VIPER"), z: "reptiles", d: 2, hex: "1f40d", v: 1200, viral: 0.05 },
+    grizzly: { n: L("ZOO_GRIZZLY_BEAR"), z: "forest", d: 3, hex: null, v: 30000, viral: 0.2, file: "bear-grey" },
+    kodiak: { n: L("ZOO_KODIAK_BEAR"), z: "forest", d: 3, hex: null, v: 42000, viral: 0.3, file: "bear-kodiak" },
+    cinnamonbear: { n: L("ZOO_CINNAMON_BEAR"), z: "forest", d: 2, hex: null, v: 18000, viral: 0.25, file: "bear-cinnamon" },
+    russetbear: { n: L("ZOO_RUSSET_BEAR"), z: "forest", d: 2, hex: null, v: 20000, viral: 0.2, file: "bear-russet" },
+    americanbear: { n: L("ZOO_AMERICAN_BEAR"), z: "forest", d: 2, hex: null, v: 16000, viral: 0.2, file: "bear-american" },
+    bananapython: { n: L("ZOO_BANANA_BALL_PYTHON"), z: "reptiles", d: 1, hex: null, v: 4500, viral: 0.1, pet: true, file: "snake-banana" },
+    blackrat: { n: L("ZOO_BLACK_RAT_SNAKE"), z: "reptiles", d: 1, hex: null, v: 900, viral: 0.05, pet: true, file: "snake-black" },
+    bluekrait: { n: L("ZOO_BLUE_KRAIT"), z: "reptiles", d: 3, hex: null, v: 2800, viral: 0.1, file: "snake-blue-krait" },
+    forestcobra: { n: L("ZOO_FOREST_COBRA"), z: "reptiles", d: 3, hex: null, v: 5000, viral: 0.1, file: "snake-forest-cobra" },
+    greensnake: { n: L("ZOO_GREEN_SNAKE"), z: "reptiles", d: 0, hex: null, v: 600, viral: 0.05, pet: true, file: "snake-green" },
+    milksnake: { n: L("ZOO_MILK_SNAKE"), z: "reptiles", d: 1, hex: null, v: 1100, viral: 0.05, pet: true, file: "snake-milk" },
+    lizard: { n: FL_I18N.L("ZOO_IGUANA"), z: "reptiles", d: 1, hex: "1f98e", v: 2000, viral: 0.05, pet: true },
   };
   const bySpZone = (zn) => Object.keys(SP).filter((k) => SP[k].z === zn);
   const iconUrl = (sp) => (CUSTOM.has(sp) ? `zoo/${(SP[sp] && SP[sp].file) || sp}.png` : SP[sp] && SP[sp].hex ? `emoji/${SP[sp].hex}.png` : "emoji/1f43e.png");
-  const NAMES = ["Nala", "Kibo", "Zuri", "Milo", "Pip", "Bruno", "Luna", "Rocky", "Coco", "Maya", "Tango", "Oscar", "Daisy", "Ziggy", "Atlas", "Echo", "Willow", "Bandit", "Pepper", "Juno", "Sasha", "Tuck", "Mango", "Pearl", "Remy", "Biscuit", "Clover", "Onyx", "Fiona", "Gus"];
+  const NAMES = [FL_I18N.L("22B_NIGHTLIFE_NALA"), FL_I18N.L("ZOO_KIBO"), FL_I18N.L("ZOO_ZURI"), FL_I18N.L("22B_NIGHTLIFE_MILO"), FL_I18N.L("22B_NIGHTLIFE_PIP"), FL_I18N.L("22B_NIGHTLIFE_BRUNO"), FL_I18N.L("22B_NIGHTLIFE_LUNA"), FL_I18N.L("22B_NIGHTLIFE_ROCKY"), FL_I18N.L("ACCOUNT_MARKET_COCO"), FL_I18N.L("LAW_CAREER_MAYA"), FL_I18N.L("ZOO_TANGO"), FL_I18N.L("ZOO_OSCAR"), FL_I18N.L("MARKET_HORSES_DAISY"), FL_I18N.L("22B_NIGHTLIFE_ZIGGY"), FL_I18N.L("ACCOUNT_MARKET_ATLAS"), FL_I18N.L("ACCOUNT_MARKET_ECHO"), FL_I18N.L("BUSINESSES_AND_WILLOW"), FL_I18N.L("22B_NIGHTLIFE_BANDIT"), FL_I18N.L("MARKET_HORSES_PEPPER"), FL_I18N.L("ZOO_JUNO"), FL_I18N.L("22B_NIGHTLIFE_SASHA"), FL_I18N.L("ZOO_TUCK"), FL_I18N.L("ZOO_MANGO"), FL_I18N.L("JEWELRY_PEARL"), FL_I18N.L("ZOO_REMY"), FL_I18N.L("CRIME_AND_BISCUIT"), FL_I18N.L("FAMILY_TREE_CLOVER"), FL_I18N.L("SPECIAL_LIFE_ONYX"), FL_I18N.L("MAFIA_FIONA"), FL_I18N.L("HOUSING_CARS_GUS")];
   const RANKS = [
-    { t: "Volunteer", pay: 0 },
-    { t: "Junior Keeper", pay: 28000, yrs: 1, perf: 50 },
-    { t: "Zone Keeper", pay: 42000, yrs: 2, perf: 60 },
-    { t: "Head Keeper", pay: 62000, yrs: 3, perf: 68 },
-    { t: "Zoo Director", pay: 95000, yrs: 4, perf: 75, age: 28 },
+    { t: FL_I18N.L("MILEV_GREENBERETS_VOLUNTEER"), pay: 0 },
+    { t: L("ZOO_JUNIOR_KEEPER"), pay: 28000, yrs: 1, perf: 50 },
+    { t: L("ZOO_ZONE_KEEPER"), pay: 42000, yrs: 2, perf: 60 },
+    { t: L("ZOO_HEAD_KEEPER"), pay: 62000, yrs: 3, perf: 68 },
+    { t: L("ZOO_ZOO_DIRECTOR"), pay: 95000, yrs: 4, perf: 75, age: 28 },
   ];
 
   // ------------------------------------------------------------------ state
@@ -213,7 +213,7 @@
     const r = RANKS[z.rank];
     const prev = state.job && state.job.zoo ? state.job : null;
     const pay = promoted || !prev ? (r.pay ? Math.round(price(r.pay) * dangerBonus()) : 0) : prev.pay;
-    state.job = { t: r.t, c: "Zoo", emp: z.name || "City Zoo", pay, icon: iconUrl("lion"), zoo: true, perf: z.perf, yrs: z.yrs };
+    state.job = { t: r.t, c: FL_I18N.L("HOUSING_CARS_ZOO"), emp: z.name || L("ZOO_CITY_ZOO"), pay, icon: iconUrl("lion"), zoo: true, perf: z.perf, yrs: z.yrs };
     render();
   }
   function endJob(why) {
@@ -279,7 +279,7 @@
         const baby = mkAnimal(sp, true);
         z.animals.push(baby);
         ev.push(() => birth(baby));
-      } else ev.push(() => card({ iconSrc: iconUrl(sp), title: "No baby this year", lead: `The ${SP[sp].n.toLowerCase()} pair did not conceive. Breeding is slow and unpredictable, and stress makes it harder. You can try again.`, ok: () => {} }));
+      } else ev.push(() => card({ iconSrc: iconUrl(sp), title: L("ZOO_NO_BABY_THIS_YEAR"), lead: L("ZOO_THE_PAIR_DID_NOT_CONCEIVE", { TO_LOWER_CASE: SP[sp].n.toLowerCase() }), ok: () => {} }));
     }
     // deaths
     z.animals.filter((a) => a.hea <= 3 || (a.age >= (SP[a.sp].life || 18) && ch(0.35))).forEach((a) => ev.push(() => animalDies(a)));
@@ -292,7 +292,7 @@
     z.heat = Math.max(0, z.heat - 5);
     z.care = 0;
     z.left = z.rank >= 3 ? 5 : 4;
-    stat("Happiness", careLevel === "good" ? 1 : careLevel === "poor" ? -2 : 0);
+    stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), careLevel === "good" ? 1 : careLevel === "poor" ? -2 : 0);
     // rank-specific money
     if (z.rank === 4) {
       const prof = Math.round(price(40000) * (z.rep / 50) * (z.budget === "cut" ? 1.9 : z.budget === "good" ? 0.4 : 1));
@@ -304,9 +304,9 @@
     homeYear(ev);
     // firing, promotion
     if (z.perf < 20 && z.rank > 0) {
-      sayIt("I was let go from the zoo for neglecting the animals.");
+      sayIt(L("ZOO_I_WAS_LET_GO_FROM"));
       endJob("fired");
-      card({ iconSrc: iconUrl("lion"), title: "Let go", lead: "The zoo let you go: the animals in your care were neglected and the numbers showed it.", ok: () => {} });
+      card({ iconSrc: iconUrl("lion"), title: L("DRIFT_LET_GO"), lead: L("ZOO_THE_ZOO_LET_YOU_GO"), ok: () => {} });
       return;
     }
     syncJob(false);
@@ -338,13 +338,13 @@
       if (zone) z.zone = zone;
       z.perf = Math.max(z.perf, 55);
       syncJob(true);
-      sayIt(`I was promoted to ${RANKS[z.rank].t} at the zoo.`);
+      sayIt(L("ZOO_I_WAS_PROMOTED_TO_AT", { T: RANKS[z.rank].t }));
       snd("achievement");
-      note("Promoted!", `You are now ${RANKS[z.rank].t}.${z.rank === 4 ? " You run the zoo: budget, staff and everything that goes wrong." : ""}`);
+      note(FL_I18N.L("MY_JOB_PROMOTED"), L("ZOO_YOU_ARE_NOW", { T: RANKS[z.rank].t, VALUE: z.rank === 4 ? FL_I18N.L("ZOO_YOU_RUN_THE_ZOO_BUDGET") : "" }));
     };
-    const choices = nxt.t === "Zone Keeper" ? Object.keys(ZONES).map((k) => [`Take the ${ZONES[k].n}`, () => go(k)]) : [["Accept the promotion", () => go(null)]];
-    choices.push(["Not yet", () => {}]);
-    card({ iconSrc: iconUrl("lion"), title: `Promotion: ${nxt.t}`, lead: `Your work has been noticed. The zoo offers you the position of ${nxt.t}${nxt.t === "Zone Keeper" ? ". Pick the zone you will run." : "."}`, rows: [["New salary", money(Math.round(price(nxt.pay)))]], choices });
+    const choices = nxt.t === "Zone Keeper" ? Object.keys(ZONES).map((k) => [L("ZOO_TAKE_THE", { N: ZONES[k].n }), () => go(k)]) : [[L("ZOO_ACCEPT_THE_PROMOTION"), () => go(null)]];
+    choices.push([L("ACCOUNT_MARKET_NOT_YET"), () => {}]);
+    card({ iconSrc: iconUrl("lion"), title: FL_I18N.L("ZOO_PROMOTION", { T: nxt.t }), lead: L("ZOO_YOUR_WORK_HAS_BEEN_NOTICED", { T: nxt.t, VALUE: nxt.t === "Zone Keeper" ? L("ZOO_PICK_THE_ZONE_YOU_WILL") : "." }), rows: [[L("LAW_CAREER_NEW_SALARY"), money(Math.round(price(nxt.pay)))]], choices });
   }
 
   // ------------------------------------------------------------------ births, deaths
@@ -357,32 +357,32 @@
       z.rep = cl(z.rep + ri(6, 12));
       const bonus = price(ri(4000, 20000));
       addMoney(bonus);
-      sayIt(`A baby ${sp.n.toLowerCase()} named ${a.name} was born at my zoo and went viral.`);
-    } else sayIt(`A baby ${sp.n.toLowerCase()} named ${a.name} was born at my zoo.`);
-    stat("Happiness", 6);
+      sayIt(L("ZOO_A_BABY_NAMED_WAS_BORN", { TO_LOWER_CASE: sp.n.toLowerCase(), NAME: a.name }));
+    } else sayIt(L("ZOO_A_BABY_NAMED_WAS_BORN_2", { TO_LOWER_CASE: sp.n.toLowerCase(), NAME: a.name }));
+    stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 6);
     card({
       iconSrc: iconUrl(a.sp),
-      title: viral ? `${a.name} went viral` : "A baby is born",
-      lead: viral ? `A baby ${sp.n.toLowerCase()}, ${a.name}, was born at your zoo, and a clip of its first steps took over the internet. Visitors are lining up and sponsors are calling.` : `A baby ${sp.n.toLowerCase()} named ${a.name} was born. The whole team is glowing.`,
-      rows: viral ? [["Fame", `+ (now ${Math.round(Z().fame)}%)`], ["Zoo reputation", `${Math.round(Z().rep)}%`]] : [],
+      title: viral ? L("ZOO_WENT_VIRAL", { NAME: a.name }) : L("ZOO_A_BABY_IS_BORN"),
+      lead: viral ? L("ZOO_A_BABY_WAS_BORN_AT", { TO_LOWER_CASE: sp.n.toLowerCase(), NAME: a.name }) : L("ZOO_A_BABY_NAMED_WAS_BORN_3", { TO_LOWER_CASE: sp.n.toLowerCase(), NAME: a.name }),
+      rows: viral ? [[FL_I18N.L("SETUP_AND_FAME"), `+ (now ${Math.round(Z().fame)}%)`], [L("ZOO_ZOO_REPUTATION"), `${Math.round(Z().rep)}%`]] : [],
       ok: () => {},
     });
   }
   function animalDies(a) {
     const z = Z();
     z.animals = z.animals.filter((x) => x !== a);
-    stat("Happiness", -6);
-    sayIt(`${a.name} the ${spName(a)} died.`);
+    stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), -6);
+    sayIt(L("ZOO_THE_DIED", { NAME: a.name, SP_NAME: spName(a) }));
     card({
       iconSrc: iconUrl(a.sp),
-      title: `${a.name} has died`,
-      lead: `${a.name}, the ${spName(a)} you looked after, has died${a.sick ? " after a long illness" : a.age >= (SP[a.sp].life || 18) ? " of old age" : ""}. It hits harder than you expected.`,
+      title: L("ZOO_HAS_DIED", { NAME: a.name }),
+      lead: L("ZOO_THE_YOU_LOOKED_AFTER_HAS", { NAME: a.name, SP_NAME: spName(a), VALUE: a.sick ? FL_I18N.L("ZOO_AFTER_A_LONG_ILLNESS") : a.age >= (SP[a.sp].life || 18) ? FL_I18N.L("ZOO_OF_OLD_AGE_2") : "" }),
       choices: [
-        ["Hold a small memorial for the staff", () => {
-          stat("Happiness", 3);
+        [L("ZOO_HOLD_A_SMALL_MEMORIAL_FOR"), () => {
+          stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 3);
           z.rep = cl(z.rep + 2);
         }],
-        ["Keep working", () => {}],
+        [L("COWORKER_EVENTS_KEEP_WORKING"), () => {}],
       ],
     });
   }
@@ -397,37 +397,37 @@
         const d = SP[a.sp].d;
         card({
           iconSrc: iconUrl(a.sp),
-          title: `${a.name} is loose`,
-          lead: `Someone left a gate unlatched. ${a.name}, a ${spName(a)}, is out of the enclosure and heading toward the visitor area.`,
+          title: L("ZOO_IS_LOOSE", { NAME: a.name }),
+          lead: L("ZOO_SOMEONE_LEFT_A_GATE_UNLATCHED", { NAME: a.name, SP_NAME: spName(a) }),
           choices: [
-            ["Track it down and sedate it myself", () => {
+            [L("ZOO_TRACK_IT_DOWN_AND_SEDATE"), () => {
               if (ch(cl(0.82 - d * 0.14, 0.3, 0.9))) {
                 Z().perf = cl(Z().perf + 5);
-                stat("Happiness", 3);
-                note("Caught", `You get close, dart ${a.name} and walk it back. The visitors never knew how close it was.`);
+                stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 3);
+                note(FL_I18N.L("MY_JOB_CAUGHT"), L("ZOO_YOU_GET_CLOSE_DART_AND", { NAME: a.name }));
               } else {
-                stat("Health", -ri(8, 20));
+                stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(8, 20));
                 a.hap = cl(a.hap - 12);
                 Z().rep = cl(Z().rep - 4);
-                note("It went wrong", `${a.name} panicked. You were hurt and the animal is shaken. The incident made the local news.`);
+                note(L("JEWEL_ROBBERY_IT_WENT_WRONG"), L("ZOO_PANICKED_YOU_WERE_HURT_AND", { NAME: a.name }));
               }
             }],
-            ["Call the response team and clear the area", () => {
+            [L("ZOO_CALL_THE_RESPONSE_TEAM_AND"), () => {
               Z().rep = cl(Z().rep - 1);
-              if (ch(0.92)) note("Contained", "The response team arrives within minutes. Nobody is hurt, though the park is closed for the afternoon.");
+              if (ch(0.92)) note(FL_I18N.L("BIZEMPIRE_CONTAINED"), L("ZOO_THE_RESPONSE_TEAM_ARRIVES_WITHIN"));
               else {
                 a.hea = cl(a.hea - 10);
-                note("Messy", "It takes hours, and the animal is hurt in the chase. The park loses a day of revenue.");
+                note(FL_I18N.L("DRIFT_MESSY"), L("ZOO_IT_TAKES_HOURS_AND_THE"));
               }
             }],
-            ["Lure it back with food", () => {
+            [L("ZOO_LURE_IT_BACK_WITH_FOOD"), () => {
               if (ch(d <= 1 ? 0.85 : 0.3)) {
                 a.hap = cl(a.hap + 4);
-                note("It worked", `${a.name} follows the food bucket back in like nothing happened.`);
+                note(L("NBA_IT_WORKED"), L("ZOO_FOLLOWS_THE_FOOD_BUCKET_BACK", { NAME: a.name }));
               } else {
-                stat("Health", -ri(6, 16));
+                stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(6, 16));
                 Z().rep = cl(Z().rep - 3);
-                note("Bad idea", `${a.name} was not interested in food at all. You get away with a bruise and a lesson.`);
+                note(L("CRIME_AND_BAD_IDEA"), L("ZOO_WAS_NOT_INTERESTED_IN_FOOD", { NAME: a.name }));
               }
             }],
           ],
@@ -440,19 +440,19 @@
         const a = pick(mine().filter((x) => SP[x.sp].d >= 1));
         card({
           iconSrc: iconUrl(a.sp),
-          title: "Bitten",
-          lead: `You moved a little too fast during a check and ${a.name}, the ${spName(a)}, bit you. Dangerous animals pay better, and this is why.`,
+          title: FL_I18N.L("ZOO_BITTEN"),
+          lead: L("ZOO_YOU_MOVED_A_LITTLE_TOO", { NAME: a.name, SP_NAME: spName(a) }),
           choices: [
-            ["Report it and get treated", () => {
-              stat("Health", -ri(4, 10 + SP[a.sp].d * 6));
+            [L("ZOO_REPORT_IT_AND_GET_TREATED"), () => {
+              stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(4, 10 + SP[a.sp].d * 6));
               Z().perf = cl(Z().perf + 1);
-              note("Treated", "Cleaned, stitched and a shot for good measure. The zoo covers it and logs the incident.");
+              note(FL_I18N.L("ZOO_TREATED"), L("ZOO_CLEANED_STITCHED_AND_A_SHOT"));
             }],
-            ["Hide it and keep working", () => {
+            [L("ZOO_HIDE_IT_AND_KEEP_WORKING"), () => {
               if (ch(0.3)) {
-                stat("Health", -ri(14, 28));
-                note("Infected", "The wound got infected. You ended up in the ER anyway, and your boss was not happy.");
-              } else stat("Health", -ri(3, 8));
+                stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(14, 28));
+                note(FL_I18N.L("ZOO_INFECTED"), L("ZOO_THE_WOUND_GOT_INFECTED_YOU"));
+              } else stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(3, 8));
             }],
           ],
         });
@@ -464,39 +464,39 @@
         const g = Z().animals.find((a) => a.sp === "gorilla");
         card({
           iconSrc: iconUrl("gorilla"),
-          title: "A child in the enclosure",
-          lead: `A little boy slipped through the railing and fell into the gorilla enclosure. ${g.name}, a ${Math.round(g.age)}-year-old silverback, is standing over him. The crowd is screaming. You have seconds.`,
+          title: L("ZOO_A_CHILD_IN_THE_ENCLOSURE"),
+          lead: L("ZOO_A_LITTLE_BOY_SLIPPED_THROUGH", { NAME: g.name, ROUND: Math.round(g.age) }),
           choices: [
-            ["Go in and get the boy myself", () => {
+            [L("ZOO_GO_IN_AND_GET_THE"), () => {
               if (ch(0.55)) {
-                stat("Happiness", 6);
+                stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 6);
                 Z().fame = cl(Z().fame + 18);
                 Z().rep = cl(Z().rep + 6);
-                note("You got him out", `You talk ${g.name} down and carry the boy to the rail. He is shaken but fine. The video of the rescue is everywhere.`);
+                note(L("ZOO_YOU_GOT_HIM_OUT"), L("ZOO_YOU_TALK_DOWN_AND_CARRY", { NAME: g.name }));
               } else {
-                stat("Health", -ri(25, 45));
+                stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(25, 45));
                 Z().rep = cl(Z().rep - 5);
-                note("Hurt", `${g.name} reacted to the chaos. You and the boy were both hurt, and the team had to step in.`);
+                note(FL_I18N.L("ZOO_HURT"), L("ZOO_REACTED_TO_THE_CHAOS_YOU", { NAME: g.name }));
               }
             }],
-            ["Call the sedation team", () => {
+            [L("ZOO_CALL_THE_SEDATION_TEAM"), () => {
               if (ch(0.62)) {
                 g.hap = cl(g.hap - 10);
                 Z().rep = cl(Z().rep + 3);
-                note("Sedated", `The team darts ${g.name} and the boy is pulled out unharmed. The gorilla is groggy but alive.`);
+                note(FL_I18N.L("ZOO_SEDATED"), L("ZOO_THE_TEAM_DARTS_AND_THE", { NAME: g.name }));
               } else {
                 Z().rep = cl(Z().rep - 5);
-                stat("Happiness", -4);
-                note("Too slow", `The dart takes too long to work and ${g.name} drags the boy before the team can act. He is badly hurt. You will never forget it.`);
+                stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), -4);
+                note(L("ZOO_TOO_SLOW"), L("ZOO_THE_DART_TAKES_TOO_LONG", { NAME: g.name }));
               }
             }],
-            ["Order the gorilla shot", () => {
+            [L("ZOO_ORDER_THE_GORILLA_SHOT"), () => {
               Z().animals = Z().animals.filter((x) => x !== g);
-              stat("Happiness", -10);
+              stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), -10);
               Z().rep = cl(Z().rep - ri(8, 18));
               Z().fame = cl(Z().fame + 20);
-              sayIt(`${g.name} was shot to save a child. The internet never forgave us.`);
-              note("A decision you cannot take back", `${g.name} was killed. The boy is alive, and the world is furious at the zoo, at you, and at the parents. People are arguing about it everywhere.`);
+              sayIt(L("ZOO_WAS_SHOT_TO_SAVE_A", { NAME: g.name }));
+              note(L("ZOO_A_DECISION_YOU_CANNOT_TAKE"), L("ZOO_WAS_KILLED_THE_BOY_IS", { NAME: g.name }));
             }],
           ],
         });
@@ -507,20 +507,20 @@
       run: () => {
         card({
           iconSrc: "emoji/1f4e3.png",
-          title: "Protest at the gate",
-          lead: "Animal-rights activists are blocking the entrance with banners and megaphones. A camera crew is already filming. Some of their claims are fair, some are not.",
+          title: L("ZOO_PROTEST_AT_THE_GATE"),
+          lead: L("ZOO_ANIMAL_RIGHTS_ACTIVISTS_ARE_BLOCKING"),
           choices: [
-            ["Meet them and hear them out", () => {
+            [L("ZOO_MEET_THEM_AND_HEAR_THEM"), () => {
               Z().rep = cl(Z().rep + 3);
               Z().animals.forEach((a) => (a.hap = cl(a.hap + 2)));
-              note("A better enclosure", "You listen. A few complaints are valid and you push for upgrades. Both sides leave calmer than they came.");
+              note(L("ZOO_A_BETTER_ENCLOSURE"), L("ZOO_YOU_LISTEN_A_FEW_COMPLAINTS"));
             }],
-            ["Call security to clear them", () => {
+            [L("ZOO_CALL_SECURITY_TO_CLEAR_THEM"), () => {
               Z().rep = cl(Z().rep - 6);
               Z().fame = cl(Z().fame + 4);
-              note("It backfired", "The clip of security dragging people away spreads faster than any explanation. Donors are asking questions.");
+              note(L("ZOO_IT_BACKFIRED"), L("ZOO_THE_CLIP_OF_SECURITY_DRAGGING"));
             }],
-            ["Ignore it and keep working", () => {
+            [L("BANK_HEIST_IGNORE_IT_AND_KEEP_WORKING"), () => {
               Z().rep = cl(Z().rep - 2);
             }],
           ],
@@ -542,14 +542,14 @@
         }
         card({
           iconSrc: "emoji/1f4cb.png",
-          title: "Animal welfare inspection",
-          lead: pass ? "State inspectors walked through every enclosure and kitchen. The animals look healthy, the records are in order, and they sign off." : "Inspectors found underfed animals, dirty enclosures and gaps in the vet records. The zoo gets a citation and a fine.",
-          rows: [["Result", pass ? "Passed" : "Failed"], ["Average welfare", `${Math.round(score)}%`]],
+          title: L("ZOO_ANIMAL_WELFARE_INSPECTION"),
+          lead: pass ? L("ZOO_STATE_INSPECTORS_WALKED_THROUGH_EVERY") : L("ZOO_INSPECTORS_FOUND_UNDERFED_ANIMALS_DIRTY"),
+          rows: [[FL_I18N.L("BASKETBALL_RESULT"), pass ? FL_I18N.L("ACCOUNT_MARKET_PASSED") : FL_I18N.L("HOUSING_CARS_FAILED")], [L("ZOO_AVERAGE_WELFARE"), `${Math.round(score)}%`]],
           ok: () => {
             if (!pass && z.rank === 4 && ch(0.35)) {
-              sayIt("I was fired as zoo director after a failed inspection.");
+              sayIt(L("ZOO_I_WAS_FIRED_AS_ZOO"));
               endJob("fired");
-              note("Dismissed", "The board holds you responsible for the failed inspection and lets you go.");
+              note(FL_I18N.L("CHURCH_DISMISSED"), L("ZOO_THE_BOARD_HOLDS_YOU_RESPONSIBLE"));
             }
           },
         });
@@ -561,10 +561,10 @@
         const z = Z();
         card({
           iconSrc: "emoji/1f9f9.png",
-          title: "An outbreak",
-          lead: "A respiratory illness is moving through the animals. The vet wants to quarantine a section and test everyone.",
+          title: L("ZOO_AN_OUTBREAK"),
+          lead: L("ZOO_A_RESPIRATORY_ILLNESS_IS_MOVING"),
           choices: [
-            ["Quarantine and test everyone", () => {
+            [L("ZOO_QUARANTINE_AND_TEST_EVERYONE"), () => {
               z.animals.forEach((a) => {
                 if (a.sick && ch(0.7)) {
                   a.sick = false;
@@ -573,12 +573,12 @@
               });
               z.rep = cl(z.rep - 2);
               z.perf = cl(z.perf + 3);
-              note("Contained", "Closing the section costs visitors, but the outbreak dies out within weeks.");
+              note(FL_I18N.L("BIZEMPIRE_CONTAINED"), L("ZOO_CLOSING_THE_SECTION_COSTS_VISITORS"));
             }],
-            ["Keep it quiet and keep the park open", () => {
+            [L("ZOO_KEEP_IT_QUIET_AND_KEEP"), () => {
               z.animals.forEach((a) => (a.hea = cl(a.hea - ri(4, 12))));
               z.perf = cl(z.perf - 4);
-              note("It spreads", "The illness spreads through the park. Several animals get worse before anybody admits it.");
+              note(L("ZOO_IT_SPREADS"), L("ZOO_THE_ILLNESS_SPREADS_THROUGH_THE"));
             }],
           ],
         });
@@ -589,18 +589,18 @@
       run: () => {
         card({
           iconSrc: "emoji/1f4a8.png",
-          title: "Heat wave",
-          lead: "Record heat. The arctic enclosure is straining, the pools are warm and the keepers are exhausted.",
+          title: L("ZOO_HEAT_WAVE"),
+          lead: L("ZOO_RECORD_HEAT_THE_ARCTIC_ENCLOSURE"),
           choices: [
-            ["Run extra shifts and cooling", () => {
+            [L("ZOO_RUN_EXTRA_SHIFTS_AND_COOLING"), () => {
               Z().animals.forEach((a) => (a.hea = cl(a.hea - 1)));
-              stat("Health", -2);
+              stat(FL_I18N.L("KID_EVENTS_HEALTH"), -2);
               Z().perf = cl(Z().perf + 3);
-              note("You got them through", "Long days, but nobody was lost. The team appreciated that you stayed.");
+              note(L("ZOO_YOU_GOT_THEM_THROUGH"), L("ZOO_LONG_DAYS_BUT_NOBODY_WAS"));
             }],
-            ["Wait it out", () => {
+            [L("MILEV_GREENBERETS_WAIT_IT_OUT"), () => {
               Z().animals.forEach((a) => (a.hea = cl(a.hea - ri(3, 9))));
-              note("Rough", "Several animals suffered in the heat. Some will not fully recover this year.");
+              note(FL_I18N.L("ZOO_ROUGH"), L("ZOO_SEVERAL_ANIMALS_SUFFERED_IN_THE"));
             }],
           ],
         });
@@ -611,17 +611,17 @@
       run: () => {
         card({
           iconSrc: "emoji/1f4b0.png",
-          title: "Donor gala",
-          lead: "The zoo is hosting its annual fundraiser. The board wants you to give the speech.",
+          title: L("ZOO_DONOR_GALA"),
+          lead: L("ZOO_THE_ZOO_IS_HOSTING_ITS"),
           choices: [
-            ["Talk about the animals and conservation", () => {
+            [L("ZOO_TALK_ABOUT_THE_ANIMALS_AND"), () => {
               addMoney(price(ri(8000, 30000)));
               Z().rep = cl(Z().rep + 4);
-              note("A great night", "Your honesty moves the room. Donors write checks and a few sign up for the long term.");
+              note(L("ZOO_A_GREAT_NIGHT"), L("ZOO_YOUR_HONESTY_MOVES_THE_ROOM"));
             }],
-            ["Talk about the numbers", () => {
+            [L("ZOO_TALK_ABOUT_THE_NUMBERS"), () => {
               addMoney(price(ri(2000, 12000)));
-              note("Polite applause", "The numbers are fine. The room is not moved.");
+              note(L("ZOO_POLITE_APPLAUSE"), L("ZOO_THE_NUMBERS_ARE_FINE_THE"));
             }],
           ],
         });
@@ -632,16 +632,16 @@
       run: () => {
         card({
           iconSrc: "emoji/1f4f9.png",
-          title: "Interview request",
-          lead: "A morning show wants you on air to talk about the zoo's viral star and your work.",
+          title: L("ZOO_INTERVIEW_REQUEST"),
+          lead: L("ZOO_A_MORNING_SHOW_WANTS_YOU"),
           choices: [
-            ["Do the interview", () => {
+            [L("ACCOUNT_SECURITY_DO_THE_INTERVIEW"), () => {
               Z().fame = cl(Z().fame + 8);
               Z().rep = cl(Z().rep + 4);
               addMoney(price(ri(2500, 9000)));
-              note("You nailed it", "Charming and honest. Ticket sales jump and a sponsor emails you.");
+              note(L("ZOO_YOU_NAILED_IT"), L("ZOO_CHARMING_AND_HONEST_TICKET_SALES"));
             }],
-            ["Pass", () => {}],
+            [FL_I18N.L("MILEV_GREENBERETS_PASS"), () => {}],
           ],
         });
       },
@@ -653,18 +653,18 @@
         const p = price(Math.round(SP[a.sp].v * 0.55));
         card({
           iconSrc: iconUrl(a.sp),
-          title: "An offer by the back door",
-          lead: `A man you do not know waits by the staff gate. He knows exactly which cub is newest and offers ${money(p)} in cash for ${a.name}, the young ${spName(a)}, and no questions.`,
+          title: L("ZOO_AN_OFFER_BY_THE_BACK"),
+          lead: L("ZOO_A_MAN_YOU_DO_NOT", { MONEY: money(p), NAME: a.name, SP_NAME: spName(a) }),
           choices: [
-            ["Turn him down", () => {
-              stat("Happiness", 2);
-              note("Walked away", "He leaves a card. You do not keep it.");
+            [L("FIGHTER_TURN_HIM_DOWN"), () => {
+              stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 2);
+              note(L("ACCOUNT_SECURITY_WALKED_AWAY"), L("ZOO_HE_LEAVES_A_CARD_YOU"));
             }],
-            ["Take the cash", () => sellAnimal(a)],
-            ["Report him", () => {
+            [L("ZOO_TAKE_THE_CASH"), () => sellAnimal(a)],
+            [L("MILEV_GENERAL_REPORT_HIM"), () => {
               Z().rep = cl(Z().rep + 3);
               Z().heat = Math.max(0, Z().heat - 5);
-              note("Reported", "Wildlife officers thank you and open a file on the buyer. You hear nothing more.");
+              note(FL_I18N.L("WAR_AND_REPORTED"), L("ZOO_WILDLIFE_OFFICERS_THANK_YOU_AND"));
             }],
           ],
         });
@@ -691,10 +691,10 @@
   // ------------------------------------------------------------------ dark side
   function busted(kind, crime, range) {
     const z = Z();
-    sayIt(`I was caught ${kind}.`);
+    sayIt(L("ZOO_I_WAS_CAUGHT", { KIND: kind }));
     endJob("busted");
     z.heat = 0;
-    note("Busted", `Wildlife investigators traced it back to you. You lose your job, and the charges are serious.`, () => {
+    note(FL_I18N.L("WAR_AND_BUSTED"), L("ZOO_WILDLIFE_INVESTIGATORS_TRACED_IT_BACK"), () => {
       if (typeof arrest === "function") arrest(crime, range);
     });
   }
@@ -705,45 +705,45 @@
     addMoney(p);
     z.heat = cl(z.heat + ri(18, 30));
     z.traffic++;
-    stat("Happiness", -ri(2, 6));
-    sayIt(`I sold a young ${spName(a)} out the back door of the zoo.`);
-    if (ch(0.12 + z.heat / 300)) return busted("trafficking wildlife", "wildlife trafficking", [2, 6]);
-    note("Done", `${money(p)} in an envelope, and ${a.name} goes out in a crate. You tell yourself you will not do it again.`);
+    stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), -ri(2, 6));
+    sayIt(L("ZOO_I_SOLD_A_YOUNG_OUT", { SP_NAME: spName(a) }));
+    if (ch(0.12 + z.heat / 300)) return busted(L("ZOO_TRAFFICKING_WILDLIFE"), L("ZOO_WILDLIFE_TRAFFICKING"), [2, 6]);
+    note(FL_I18N.L("MAFIA_DONE"), L("ZOO_IN_AN_ENVELOPE_AND_GOES", { MONEY: money(p), NAME: a.name }));
     syncJob(false);
   }
   function openDark() {
     const z = Z();
-    if (!z.on || z.rank < 1 || state.age < 18) return note("Not for you", "You are not in a position to deal with anyone yet.");
+    if (!z.on || z.rank < 1 || state.age < 18) return note(L("LIFE1900_NOT_FOR_YOU"), L("ZOO_YOU_ARE_NOT_IN_A"));
     const cubs = z.animals.filter((a) => a.age <= 2);
-    const choices = cubs.slice(0, 4).map((a) => [`Sell ${a.name} (${SP[a.sp].n}, ${money(price(Math.round(SP[a.sp].v * 0.55)))})`, () => sellAnimal(a)]);
-    if (!z.priv && (Number(state.money) || 0) >= price(75000)) choices.push([`Start a private big-cat collection (${money(price(75000))})`, () => startPriv()]);
-    if (z.priv) choices.push([`Buy another cub for ${z.priv.name} (${money(price(30000))})`, () => buyCub()]);
-    choices.push(["Back", () => openHub()]);
+    const choices = cubs.slice(0, 4).map((a) => [FL_I18N.L("ZOO_SELL", { NAME: a.name, N: SP[a.sp].n, MONEY: money(price(Math.round(SP[a.sp].v * 0.55))) }), () => sellAnimal(a)]);
+    if (!z.priv && (Number(state.money) || 0) >= price(75000)) choices.push([L("ZOO_START_A_PRIVATE_BIG_CAT", { MONEY: money(price(75000)) }), () => startPriv()]);
+    if (z.priv) choices.push([L("ZOO_BUY_ANOTHER_CUB_FOR", { NAME: z.priv.name, MONEY: money(price(30000)) }), () => buyCub()]);
+    choices.push([FL_I18N.L("WAR_AND_BACK"), () => openHub()]);
     now({
       iconSrc: "emoji/1f43e.png",
-      title: "The other side of the business",
-      lead: "There is money in animals if you do not care where they end up. Everything here is illegal and the heat adds up. You can lose your job, your money and your freedom.",
-      rows: [["Heat", `${Math.round(z.heat)}%`], ["Animals sold", String(z.traffic)], ...(z.priv ? [[z.priv.name, `${z.priv.cats} big cats`]] : [])],
-      bars: [["Heat", Math.max(3, z.heat), z.heat >= 60 ? "#b3261e" : "#f5841f"]],
+      title: L("ZOO_THE_OTHER_SIDE_OF_THE"),
+      lead: L("ZOO_THERE_IS_MONEY_IN_ANIMALS"),
+      rows: [[FL_I18N.L("ARTTHEFT_HEAT"), `${Math.round(z.heat)}%`], [L("ZOO_ANIMALS_SOLD"), String(z.traffic)], ...(z.priv ? [[z.priv.name, L("ZOO_BIG_CATS", { CATS: z.priv.cats })]] : [])],
+      bars: [[FL_I18N.L("ARTTHEFT_HEAT"), Math.max(3, z.heat), z.heat >= 60 ? "#b3261e" : "#f5841f"]],
       choices,
     });
   }
   function startPriv() {
     const z = Z();
     addMoney(-price(75000));
-    z.priv = { name: "Wild Acres", cats: 2, rep: 20, feud: 0, years: 0 };
+    z.priv = { name: L("ZOO_WILD_ACRES"), cats: 2, rep: 20, feud: 0, years: 0 };
     z.heat = cl(z.heat + 15);
-    sayIt("I started a private big-cat collection in my backyard.");
-    note("Wild Acres", "Two cubs, a chain-link run and a hand-painted sign. It is not legal, and it is going to be a lot of work.");
+    sayIt(L("ZOO_I_STARTED_A_PRIVATE_BIG"));
+    note(L("ZOO_WILD_ACRES"), L("ZOO_TWO_CUBS_A_CHAIN_LINK"));
   }
   function buyCub() {
     const z = Z();
-    if ((Number(state.money) || 0) < price(30000)) return note("Not enough money", `A cub costs ${money(price(30000))}.`);
+    if ((Number(state.money) || 0) < price(30000)) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("ZOO_A_CUB_COSTS", { MONEY: money(price(30000)) }));
     addMoney(-price(30000));
     z.priv.cats++;
     z.heat = cl(z.heat + 8);
-    stat("Happiness", 3);
-    note("Another one", "It has your attention for about a week.");
+    stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 3);
+    note(L("ZOO_ANOTHER_ONE"), L("ZOO_IT_HAS_YOUR_ATTENTION_FOR"));
   }
   function privYear(ev) {
     const z = Z();
@@ -753,7 +753,7 @@
     p.rep = cl(p.rep + ri(-2, 6));
     addMoney(Math.round(price(8000) * p.cats * (p.rep / 40)) - price(5000) * p.cats);
     z.heat = cl(z.heat + 6 + p.cats);
-    stat("Happiness", p.cats >= 3 ? 2 : 0);
+    stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), p.cats >= 3 ? 2 : 0);
     if (p.years >= 1 && ch(0.35)) ev.push(() => privFeud());
     if (p.years >= 2 && ch(0.2)) ev.push(() => crew());
     if (z.heat >= 75 || (p.cats >= 4 && ch(0.25))) ev.push(() => privBust());
@@ -763,21 +763,21 @@
     z.priv.feud++;
     card({
       iconSrc: "emoji/1f4e3.png",
-      title: "Brenda Hale is coming for you",
-      lead: "Brenda Hale, who runs a big-cat sanctuary two counties over (and who has made it her mission to shut private collections like yours), is calling you out online and on the news. She also has a good lawyer. This is a fictional rivalry, but it feels very personal.",
+      title: L("ZOO_BRENDA_HALE_IS_COMING_FOR"),
+      lead: L("ZOO_BRENDA_HALE_WHO_RUNS_A"),
       choices: [
-        ["Hit back in a viral video", () => {
+        [L("ZOO_HIT_BACK_IN_A_VIRAL"), () => {
           z.fame = cl(z.fame + 15);
           z.heat = cl(z.heat + 12);
           z.priv.rep = cl(z.priv.rep + 6);
-          note("Everybody watched", "The video explodes. Visitors triple, and so does the attention of the authorities.");
+          note(L("ZOO_EVERYBODY_WATCHED"), L("ZOO_THE_VIDEO_EXPLODES_VISITORS_TRIPLE"));
         }],
-        ["Settle quietly", () => {
+        [L("ZOO_SETTLE_QUIETLY"), () => {
           addMoney(-Math.min(Number(state.money) || 0, price(25000)));
           z.heat = Math.max(0, z.heat - 6);
-          note("Settled", "It costs you, and it buys some peace.");
+          note(FL_I18N.L("SERIAL_KILLER_SETTLED"), L("ZOO_IT_COSTS_YOU_AND_IT"));
         }],
-        ["Ignore her", () => {
+        [L("MILEV_RAIDERS_IGNORE_HER"), () => {
           z.priv.rep = cl(z.priv.rep - 6);
           z.heat = cl(z.heat + 6);
         }],
@@ -788,17 +788,17 @@
     const z = Z();
     card({
       iconSrc: "emoji/1f4f9.png",
-      title: "A documentary crew",
-      lead: "A production company wants to film a docuseries about you and Wild Acres. They promise fame and a lot of money. They also promise full access.",
+      title: L("DRIFT_A_DOCUMENTARY_CREW"),
+      lead: L("ZOO_A_PRODUCTION_COMPANY_WANTS_TO"),
       choices: [
-        ["Sign the deal", () => {
+        [L("FIGHTER_SIGN_THE_DEAL"), () => {
           z.fame = cl(z.fame + 30);
           addMoney(price(60000));
           z.heat = cl(z.heat + 25);
           z.priv.rep = cl(z.priv.rep + 12);
-          note("You are famous", "The series is a hit. So is the file the agencies are keeping on you.");
+          note(L("ZOO_YOU_ARE_FAMOUS"), L("ZOO_THE_SERIES_IS_A_HIT"));
         }],
-        ["Say no", () => {}],
+        [L("KID_EVENTS_SAY_NO_2"), () => {}],
       ],
     });
   }
@@ -807,17 +807,17 @@
     const p = z.priv;
     z.priv = null;
     z.heat = 0;
-    sayIt("Wildlife agents raided my private big-cat collection.");
-    note("The raid", `Wildlife agents arrive at dawn with trucks and a warrant. ${p.cats} big cats are taken away, and so are you.`, () => {
+    sayIt(L("ZOO_WILDLIFE_AGENTS_RAIDED_MY_PRIVATE"));
+    note(L("ZOO_THE_RAID"), L("ZOO_WILDLIFE_AGENTS_ARRIVE_AT_DAWN", { CATS: p.cats }), () => {
       if (z.on && z.rank > 0) endJob("busted");
-      if (typeof arrest === "function") arrest("illegal exotic animal ownership", [3, 9]);
+      if (typeof arrest === "function") arrest(L("ZOO_ILLEGAL_EXOTIC_ANIMAL_OWNERSHIP"), [3, 9]);
     });
   }
 
   // ------------------------------------------------------------------ your own zoo (Assets -> Zoo)
   const CAP = 8; // animals per enclosure
-  const STAFF = { low: ["Skeleton crew", 0.7, -3], normal: ["Normal staff", 1, 2], high: ["Well staffed", 1.6, 5] };
-  const TICKET = { cheap: ["Cheap tickets", 0.6, 1.3], normal: ["Normal tickets", 1, 1], premium: ["Premium tickets", 1.5, 0.7] };
+  const STAFF = { low: [L("ZOO_SKELETON_CREW"), 0.7, -3], normal: [L("ZOO_NORMAL_STAFF"), 1, 2], high: [L("ZOO_WELL_STAFFED"), 1.6, 5] };
+  const TICKET = { cheap: [L("ZOO_CHEAP_TICKETS"), 0.6, 1.3], normal: [L("ZOO_NORMAL_TICKETS"), 1, 1], premium: [L("ZOO_PREMIUM_TICKETS"), 1.5, 0.7] };
   const gentle = (d) => (d >= 3 ? "dangerous" : d === 2 ? "risky" : d === 1 ? "calm" : "gentle");
   function biz() {
     const z = Z();
@@ -888,15 +888,15 @@
         b.rep = cl(b.rep + ri(6, 12));
         addMoney(price(ri(8000, 30000)));
       }
-      stat("Happiness", 4);
-      sayIt(`A baby ${SP[sp].n.toLowerCase()} named ${baby.name} was born at my zoo${viral ? " and went viral" : ""}.`);
-      ev.push(() => card({ iconSrc: iconUrl(sp), title: viral ? `${baby.name} went viral` : "A baby is born", lead: viral ? `A baby ${SP[sp].n.toLowerCase()}, ${baby.name}, was born at ${b.name} and the clip is everywhere. Visitors are lining up and sponsors are calling.` : `A baby ${SP[sp].n.toLowerCase()} named ${baby.name} was born at ${b.name}. Visitors will love it.`, ok: () => {} }));
+      stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 4);
+      sayIt(L("ZOO_A_BABY_NAMED_WAS_BORN_4", { TO_LOWER_CASE: SP[sp].n.toLowerCase(), NAME: baby.name, VALUE: viral ? FL_I18N.L("ZOO_AND_WENT_VIRAL") : "" }));
+      ev.push(() => card({ iconSrc: iconUrl(sp), title: viral ? L("ZOO_WENT_VIRAL", { NAME: baby.name }) : L("ZOO_A_BABY_IS_BORN"), lead: viral ? L("ZOO_A_BABY_WAS_BORN_AT_2", { TO_LOWER_CASE: SP[sp].n.toLowerCase(), NAME: baby.name, NAME_2: b.name }) : L("ZOO_A_BABY_NAMED_WAS_BORN_5", { TO_LOWER_CASE: SP[sp].n.toLowerCase(), NAME: baby.name, NAME_2: b.name }), ok: () => {} }));
     });
     // old age / neglect
     b.animals.filter((a) => a.hea <= 3 || (a.age >= (SP[a.sp].life || 18) && ch(0.3))).forEach((a) => {
       b.animals = b.animals.filter((x) => x !== a);
-      stat("Happiness", -3);
-      ev.push(() => card({ iconSrc: iconUrl(a.sp), title: `${a.name} has died`, lead: `${a.name} the ${spName(a)} died ${a.sick ? "after an illness" : "of old age"}. The keepers say goodbye.`, ok: () => {} }));
+      stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), -3);
+      ev.push(() => card({ iconSrc: iconUrl(a.sp), title: L("ZOO_HAS_DIED", { NAME: a.name }), lead: L("ZOO_THE_DIED_THE_KEEPERS_SAY", { NAME: a.name, SP_NAME: spName(a), VALUE: a.sick ? L("ZOO_AFTER_AN_ILLNESS") : L("ZOO_OF_OLD_AGE") }), ok: () => {} }));
     });
     // money
     const show = b.animals.filter((a) => SP[a.sp].show).length;
@@ -910,38 +910,38 @@
     b.rep = cl(b.rep + (b.staff === "high" ? 3 : b.staff === "low" ? -3 : 1) + (b.ads ? 2 : 0) + Math.round((appeal - 60) / 15) + (b.ticket === "cheap" ? 2 : b.ticket === "premium" ? -2 : 0) + ri(-1, 2));
     b.ads = 0;
     z.fame = Math.max(0, z.fame - 3);
-    if (net > 0) stat("Happiness", 1);
-    ev.push(() => card({ iconSrc: iconUrl(b.animals[0] ? b.animals[0].sp : "lion"), title: `${b.name}: year report`, lead: `${visitors.toLocaleString("en-US")} visitors came this year.`, rows: [["Income", money(gross)], ["Costs", money(cost)], [net >= 0 ? "Profit" : "Loss", money(Math.abs(net))], ["Reputation", `${Math.round(b.rep)}%`]], ok: () => {} }));
+    if (net > 0) stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 1);
+    ev.push(() => card({ iconSrc: iconUrl(b.animals[0] ? b.animals[0].sp : "lion"), title: L("ZOO_YEAR_REPORT", { NAME: b.name }), lead: L("ZOO_VISITORS_CAME_THIS_YEAR", { TO_LOCALE_STRING: visitors.toLocaleString("en-US") }), rows: [[FL_I18N.L("ZOO_INCOME"), money(gross)], [FL_I18N.L("ZOO_COSTS"), money(cost)], [net >= 0 ? FL_I18N.L("INVEST_PROFIT") : FL_I18N.L("INVEST_LOSS"), money(Math.abs(net))], [FL_I18N.L("CRIME_AND_REPUTATION"), `${Math.round(b.rep)}%`]], ok: () => {} }));
     // events
     const r = rnd();
     if (r < 0.14 && b.animals.some((a) => SP[a.sp].d >= 2)) {
       const a = pick(b.animals.filter((x) => SP[x.sp].d >= 2));
       ev.push(() => card({
-        iconSrc: iconUrl(a.sp), title: `${a.name} got out`, lead: `${a.name} the ${spName(a)} slipped out of its enclosure at ${b.name}. Visitors are screaming and everyone is looking at you.`,
+        iconSrc: iconUrl(a.sp), title: L("ZOO_GOT_OUT", { NAME: a.name }), lead: L("ZOO_THE_SLIPPED_OUT_OF_ITS", { NAME: a.name, SP_NAME: spName(a), NAME_2: b.name }),
         choices: [
-          [`Call the keepers (${money(price(4000))})`, () => { addMoney(-price(4000)); b.rep = cl(b.rep + 1); note("Contained", `The keepers sedate ${a.name} and bring it back safely.`); }],
-          ["Go in yourself", () => { if (ch(0.6)) { stat("Happiness", 4); b.rep = cl(b.rep + 4); sayIt(`I caught an escaped ${spName(a)} myself.`); note("You did it", `You calm ${a.name} and walk it back. The crowd applauds.`); } else { stat("Health", -ri(8, 18)); b.rep = cl(b.rep - 5); note("It bit you", `${a.name} mauled your arm before the keepers arrived. You survive, bandaged.`); } }],
+          [L("ZOO_CALL_THE_KEEPERS", { MONEY: money(price(4000)) }), () => { addMoney(-price(4000)); b.rep = cl(b.rep + 1); note(FL_I18N.L("BIZEMPIRE_CONTAINED"), L("ZOO_THE_KEEPERS_SEDATE_AND_BRING", { NAME: a.name })); }],
+          [L("ZOO_GO_IN_YOURSELF"), () => { if (ch(0.6)) { stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 4); b.rep = cl(b.rep + 4); sayIt(L("ZOO_I_CAUGHT_AN_ESCAPED_MYSELF", { SP_NAME: spName(a) })); note(L("LANDLORD_YOU_DID_IT"), L("ZOO_YOU_CALM_AND_WALK_IT", { NAME: a.name })); } else { stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(8, 18)); b.rep = cl(b.rep - 5); note(L("ZOO_IT_BIT_YOU"), L("ZOO_MAULED_YOUR_ARM_BEFORE_THE", { NAME: a.name })); } }],
         ],
       }));
     } else if (r < 0.26) {
       ev.push(() => {
         const ok = b.staff !== "low" && avg(b.animals, "hea") >= 55;
-        if (ok) { b.rep = cl(b.rep + 3); note("Inspection passed", `An animal welfare inspector goes through ${b.name} and leaves a glowing report.`); }
-        else { const fine = price(ri(15000, 40000)); addMoney(-fine); b.rep = cl(b.rep - 6); note("Inspection failed", `The inspector found underfed animals and too few staff. Fine: ${money(fine)}.`); }
+        if (ok) { b.rep = cl(b.rep + 3); note(L("ZOO_INSPECTION_PASSED"), L("ZOO_AN_ANIMAL_WELFARE_INSPECTOR_GOES", { NAME: b.name })); }
+        else { const fine = price(ri(15000, 40000)); addMoney(-fine); b.rep = cl(b.rep - 6); note(L("ZOO_INSPECTION_FAILED"), L("ZOO_THE_INSPECTOR_FOUND_UNDERFED_ANIMALS", { MONEY: money(fine) })); }
       });
     } else if (r < 0.36) {
-      ev.push(() => card({ iconSrc: "emoji/1f4b0.png", title: "A sponsor calls", lead: `A beverage company wants its logo on the gates of ${b.name}.`, choices: [["Take the money", () => { addMoney(price(ri(20000, 70000))); b.rep = cl(b.rep - 1); }], ["Decline, keep it wild", () => { b.rep = cl(b.rep + 2); }]] }));
+      ev.push(() => card({ iconSrc: "emoji/1f4b0.png", title: L("ZOO_A_SPONSOR_CALLS"), lead: L("ZOO_A_BEVERAGE_COMPANY_WANTS_ITS", { NAME: b.name }), choices: [[L("MILEV_GREENBERETS_TAKE_THE_MONEY"), () => { addMoney(price(ri(20000, 70000))); b.rep = cl(b.rep - 1); }], [L("ZOO_DECLINE_KEEP_IT_WILD"), () => { b.rep = cl(b.rep + 2); }]] }));
     } else if (r < 0.44) {
-      ev.push(() => card({ iconSrc: "emoji/1f4e3.png", title: "Activists at the gate", lead: "A group is protesting the animals in captivity. The cameras are already there.", choices: [["Invite them in for a tour", () => { b.rep = cl(b.rep + (avg(b.animals, "hap") >= 60 ? 4 : -4)); }], ["Ignore them", () => { b.rep = cl(b.rep - 2); }]] }));
+      ev.push(() => card({ iconSrc: "emoji/1f4e3.png", title: L("ZOO_ACTIVISTS_AT_THE_GATE"), lead: L("ZOO_A_GROUP_IS_PROTESTING_THE"), choices: [[L("ZOO_INVITE_THEM_IN_FOR_A"), () => { b.rep = cl(b.rep + (avg(b.animals, "hap") >= 60 ? 4 : -4)); }], [L("KID_EVENTS_IGNORE_THEM"), () => { b.rep = cl(b.rep - 2); }]] }));
     }
     if (b.rep < 8) {
       z.biz = null;
-      ev.push(() => note("Zoo closed", `Visitors stopped coming. The bank closed ${b.name} and the animals were rehomed.`));
+      ev.push(() => note(L("ZOO_ZOO_CLOSED"), L("ZOO_VISITORS_STOPPED_COMING_THE_BANK", { NAME: b.name })));
     }
   }
   function bizHead(b) {
     const zones = Object.keys(b.zones).length;
-    return `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><b>${esc(b.name)}</b>${bar("Reputation", b.rep, col(b.rep))}${b.animals.length ? bar("Animal happiness", avg(b.animals, "hap"), col(avg(b.animals, "hap"))) + bar("Animal health", avg(b.animals, "hea"), col(avg(b.animals, "hea"))) : ""}<span style="font-size:12px;opacity:.75">${b.animals.length} animals · ${zones} enclosure${zones === 1 ? "" : "s"} (room for ${zones * CAP}) · ${STAFF[b.staff][0]} · ${TICKET[b.ticket][0]}${b.last$ != null ? ` · last year ${b.last$ >= 0 ? "+" : "-"}${money(Math.abs(b.last$))}` : ""}</span></div>`;
+    return `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><b>${esc(b.name)}</b>${bar(FL_I18N.L("CRIME_AND_REPUTATION"), b.rep, col(b.rep))}${b.animals.length ? bar(L("ZOO_ANIMAL_HAPPINESS"), avg(b.animals, "hap"), col(avg(b.animals, "hap"))) + bar(L("ZOO_ANIMAL_HEALTH"), avg(b.animals, "hea"), col(avg(b.animals, "hea"))) : ""}<span style="font-size:12px;opacity:.75">${FL_I18N.L("ZOO_ANIMALS_ENCLOSURE_ROOM_FOR", { LENGTH: b.animals.length, ZONES: zones, VALUE: zones === 1 ? "" : "s", VALUE_2: zones * CAP, STAFF: STAFF[b.staff][0], TICKET: TICKET[b.ticket][0], VALUE_3: b.last$ != null ? FL_I18N.L("ZOO_LAST_YEAR", { VALUE: b.last$ >= 0 ? "+" : "-", MONEY: money(Math.abs(b.last$)) }) : "" })}</span></div>`;
   }
   function openBiz() {
     const z = Z();
@@ -950,35 +950,35 @@
       const cost = bizCost();
       return now({
         iconSrc: iconUrl("lion"),
-        title: "Open your own zoo",
-        lead: "Buy the land, build enclosures and fill them with animals. Staff, ticket prices, shows and breeding decide if it prints money or bleeds it.",
-        rows: [["Cost (land + savanna enclosure)", money(cost)], ["Your money", money(state.money)]],
+        title: L("VIP_OPEN_YOUR_OWN_ZOO"),
+        lead: L("ZOO_BUY_THE_LAND_BUILD_ENCLOSURES"),
+        rows: [[L("ZOO_COST_LAND_SAVANNA_ENCLOSURE"), money(cost)], [L("ADOPTION_YOUR_MONEY"), money(state.money)]],
         choices: [
-          [`Buy the land and open (${money(cost)})`, () => {
-            if (state.age < 18) return note("Too young", "You need to be 18 to own a zoo.");
-            if ((Number(state.money) || 0) < cost) return note("Not enough money", `The zoo costs ${money(cost)}.`);
+          [L("ZOO_BUY_THE_LAND_AND_OPEN", { MONEY: money(cost) }), () => {
+            if (state.age < 18) return note(L("JOBS_AND_TOO_YOUNG_2"), L("ZOO_YOU_NEED_TO_BE_18"));
+            if ((Number(state.money) || 0) < cost) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("ZOO_THE_ZOO_COSTS", { MONEY: money(cost) }));
             addMoney(-cost);
-            z.biz = { name: `${state.last || "My"} Zoo`, rep: 35, staff: "normal", ticket: "normal", ads: 0, yrs: 0, last: state.age, zones: { savanna: 1 }, breed: {}, animals: [] };
-            sayIt("I opened my own zoo.");
+            z.biz = { name: FL_I18N.L("ZOO_ZOO", { LAST: state.last || "My" }), rep: 35, staff: "normal", ticket: "normal", ads: 0, yrs: 0, last: state.age, zones: { savanna: 1 }, breed: {}, animals: [] };
+            sayIt(L("ZOO_I_OPENED_MY_OWN_ZOO"));
             snd("achievement");
-            note("Open for business", "The gates open next season. Buy some animals first.", () => openBiz());
+            note(L("BIZEMPIRE_OPEN_FOR_BUSINESS"), L("ZOO_THE_GATES_OPEN_NEXT_SEASON"), () => openBiz());
           }],
-          ["Not now", () => {}],
+          [L("SPEND_EVENTS_NOT_NOW"), () => {}],
         ],
       });
     }
     if (!openScreen("ZOO", () => (typeof openAssets === "function" ? openAssets() : screen.classList.remove("open")))) return;
     let h = bizHead(b);
-    h += `<div class="sec">Animals</div>`;
-    h += row("buy", iconUrl("giraffe"), "Buy animals", `${Object.keys(SP).length} species · ${Object.keys(b.zones).length} of ${Object.keys(ZONES).length} enclosures built`);
-    h += row("list", iconUrl(b.animals[0] ? b.animals[0].sp : "lion"), "Your animals", `${b.animals.length} in the zoo · care, breed or sell`);
-    h += `<div class="sec">Running the zoo</div>`;
-    h += row("staff", "emoji/1f9d1-200d-1f33e.png", "Staff", `${STAFF[b.staff][0]} · tap to change`);
-    h += row("ticket", "emoji/1f3ab.png", "Ticket price", `${TICKET[b.ticket][0]} · tap to change`);
-    h += row("ads", "emoji/1f4e3.png", "Advertising", b.ads ? "Campaign running this year" : `Campaign for ${money(price(8000))} · more visitors this year`);
-    h += row("vet", "emoji/1fa7a.png", "Vet clinic", b.vet ? "Built · animals recover faster" : `Build one for ${money(price(60000))}`);
-    h += row("name", "emoji/270f-fe0f.png", "Rename the zoo", esc(b.name));
-    h += row("close", "emoji/1f6aa.png", "Sell the zoo", `${money(Math.round(bizCost() * 0.5 + b.animals.reduce((s, a) => s + sellPrice(a), 0)))} for land and animals`);
+    h += `<div class="sec">${FL_I18N.L("ZOO_ANIMALS")}</div>`;
+    h += row("buy", iconUrl("giraffe"), L("ZOO_BUY_ANIMALS"), L("ZOO_SPECIES_OF_ENCLOSURES_BUILT", { LENGTH: Object.keys(SP).length, LENGTH_2: Object.keys(b.zones).length, LENGTH_3: Object.keys(ZONES).length }));
+    h += row("list", iconUrl(b.animals[0] ? b.animals[0].sp : "lion"), L("ZOO_YOUR_ANIMALS"), L("ZOO_IN_THE_ZOO_CARE_BREED", { LENGTH: b.animals.length }));
+    h += `<div class="sec">${FL_I18N.L("ZOO_RUNNING_THE_ZOO")}</div>`;
+    h += row("staff", "emoji/1f9d1-200d-1f33e.png", FL_I18N.L("WARD_STAFF"), L("ZOO_TAP_TO_CHANGE", { STAFF: STAFF[b.staff][0] }));
+    h += row("ticket", "emoji/1f3ab.png", L("ZOO_TICKET_PRICE"), L("ZOO_TAP_TO_CHANGE_2", { TICKET: TICKET[b.ticket][0] }));
+    h += row("ads", "emoji/1f4e3.png", FL_I18N.L("HOUSING_CARS_ADVERTISING"), b.ads ? L("ZOO_CAMPAIGN_RUNNING_THIS_YEAR") : L("ZOO_CAMPAIGN_FOR_MORE_VISITORS_THIS", { MONEY: money(price(8000)) }));
+    h += row("vet", "emoji/1fa7a.png", L("ZOO_VET_CLINIC"), b.vet ? L("ZOO_BUILT_ANIMALS_RECOVER_FASTER") : L("ZOO_BUILD_ONE_FOR", { MONEY: money(price(60000)) }));
+    h += row("name", "emoji/270f-fe0f.png", L("ZOO_RENAME_THE_ZOO"), esc(b.name));
+    h += row("close", "emoji/1f6aa.png", L("ZOO_SELL_THE_ZOO"), L("ZOO_FOR_LAND_AND_ANIMALS", { MONEY: money(Math.round(bizCost() * 0.5 + b.animals.reduce((s, a) => s + sellPrice(a), 0))) }));
     sList.innerHTML = h;
     sList.querySelectorAll("[data-z]").forEach((el) => {
       el.onclick = () => {
@@ -990,49 +990,49 @@
         if (k === "ticket") { b.ticket = b.ticket === "normal" ? "premium" : b.ticket === "premium" ? "cheap" : "normal"; return openBiz(); }
         if (k === "ads") {
           if (b.ads) return;
-          if ((Number(state.money) || 0) < price(8000)) return note("Not enough money", `A campaign costs ${money(price(8000))}.`);
+          if ((Number(state.money) || 0) < price(8000)) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("ZOO_A_CAMPAIGN_COSTS", { MONEY: money(price(8000)) }));
           addMoney(-price(8000));
           b.ads = 1;
           return openBiz();
         }
         if (k === "vet") {
           if (b.vet) return;
-          if ((Number(state.money) || 0) < price(60000)) return note("Not enough money", `The clinic costs ${money(price(60000))}.`);
+          if ((Number(state.money) || 0) < price(60000)) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("ZOO_THE_CLINIC_COSTS", { MONEY: money(price(60000)) }));
           addMoney(-price(60000));
           b.vet = true;
           return openBiz();
         }
         if (k === "name") {
-          const nn = typeof prompt === "function" ? prompt("Name your zoo", b.name) : null;
+          const nn = typeof prompt === "function" ? prompt(L("ZOO_NAME_YOUR_ZOO"), b.name) : null;
           if (nn && nn.trim()) b.name = nn.trim().slice(0, 28);
           return openBiz();
         }
         if (k === "close") {
           const val = Math.round(bizCost() * 0.5 + b.animals.reduce((s, a) => s + sellPrice(a), 0));
-          return now({ iconSrc: iconUrl("lion"), title: "Sell the zoo?", lead: `A buyer offers ${money(val)} for the land and every animal.`, choices: [["Sell", () => { addMoney(val); z.biz = null; sayIt("I sold my zoo."); screen.classList.remove("open"); }], ["Keep it", () => openBiz()]] });
+          return now({ iconSrc: iconUrl("lion"), title: L("ZOO_SELL_THE_ZOO_2"), lead: L("ZOO_A_BUYER_OFFERS_FOR_THE", { MONEY: money(val) }), choices: [[FL_I18N.L("HOUSING_CARS_SELL"), () => { addMoney(val); z.biz = null; sayIt(L("ZOO_I_SOLD_MY_ZOO")); screen.classList.remove("open"); }], [L("FAMILY_EVENTS_KEEP_IT"), () => openBiz()]] });
         }
       };
     });
   }
   function openBuy() {
     const b = biz();
-    if (!b || !openScreen("BUY ANIMALS", () => openBiz())) return;
+    if (!b || !openScreen(L("ZOO_BUY_ANIMALS_2"), () => openBiz())) return;
     let h = "";
     Object.keys(ZONES).forEach((zn) => {
       const built = !!b.zones[zn];
       const n = b.animals.filter((a) => SP[a.sp].z === zn).length;
       h += `<div class="sec">${esc(ZONES[zn].n)}${built ? ` · ${n}/${CAP}` : ""}</div>`;
       if (!built) {
-        h += `<div class="row" data-build="${zn}"><img src="${iconUrl(bySpZone(zn)[0])}" alt="" style="object-fit:contain"><div class="t"><b>Build the ${esc(ZONES[zn].n.toLowerCase())} enclosure</b><span>${money(zoneCost())} · room for ${CAP} animals</span></div>${chev()}</div>`;
+        h += `<div class="row" data-build="${zn}"><img src="${iconUrl(bySpZone(zn)[0])}" alt="" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("ZOO_BUILD_THE_ENCLOSURE", { ESC: esc(ZONES[zn].n.toLowerCase()) })}</b><span>${FL_I18N.L("ZOO_ROOM_FOR_ANIMALS", { MONEY: money(zoneCost()), CAP: CAP })}</span></div>${chev()}</div>`;
         return;
       }
       bySpZone(zn).forEach((k) => {
-        h += `<div class="row" data-buy="${k}"><img src="${iconUrl(k)}" alt="" style="object-fit:contain"><div class="t"><b>${esc(SP[k].n)}</b><span>${money(buyPrice(k))} · ${gentle(SP[k].d)}${SP[k].show ? " · does shows" : ""}${SP[k].viral >= 0.3 ? " · goes viral" : ""}</span></div>${chev()}</div>`;
+        h += `<div class="row" data-buy="${k}"><img src="${iconUrl(k)}" alt="" style="object-fit:contain"><div class="t"><b>${esc(SP[k].n)}</b><span>${money(buyPrice(k))} · ${gentle(SP[k].d)}${SP[k].show ? FL_I18N.L("ZOO_DOES_SHOWS") : ""}${SP[k].viral >= 0.3 ? FL_I18N.L("ZOO_GOES_VIRAL") : ""}</span></div>${chev()}</div>`;
       });
     });
     sList.innerHTML = h;
     sList.querySelectorAll("[data-build]").forEach((el) => (el.onclick = () => {
-      if ((Number(state.money) || 0) < zoneCost()) return note("Not enough money", `An enclosure costs ${money(zoneCost())}.`);
+      if ((Number(state.money) || 0) < zoneCost()) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("ZOO_AN_ENCLOSURE_COSTS", { MONEY: money(zoneCost()) }));
       addMoney(-zoneCost());
       b.zones[el.dataset.build] = 1;
       snd("choice");
@@ -1043,36 +1043,36 @@
       const zn = SP[k].z;
       const n = b.animals.filter((a) => SP[a.sp].z === zn).length;
       const p = buyPrice(k);
-      if (n >= CAP) return note("Enclosure full", `The ${ZONES[zn].n.toLowerCase()} is full. Sell an animal or build elsewhere.`);
-      if ((Number(state.money) || 0) < p) return note("Not enough money", `A ${SP[k].n.toLowerCase()} costs ${money(p)}.`);
+      if (n >= CAP) return note(L("ZOO_ENCLOSURE_FULL"), L("ZOO_THE_IS_FULL_SELL_AN", { TO_LOWER_CASE: ZONES[zn].n.toLowerCase() }));
+      if ((Number(state.money) || 0) < p) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), FL_I18N.L("ZOO_A_COSTS", { TO_LOWER_CASE: SP[k].n.toLowerCase(), MONEY: money(p) }));
       addMoney(-p);
       const a = bizAnimal(k, false);
       b.animals.push(a);
       snd("choice");
-      sayIt(`I bought a ${SP[k].n.toLowerCase()} named ${a.name} for my zoo.`);
-      note("New arrival", `${a.name} the ${SP[k].n.toLowerCase()} joins ${b.name}.`, () => openBuy());
+      sayIt(L("ZOO_I_BOUGHT_A_NAMED_FOR", { TO_LOWER_CASE: SP[k].n.toLowerCase(), NAME: a.name }));
+      note(L("ZOO_NEW_ARRIVAL"), L("ZOO_THE_JOINS", { NAME: a.name, TO_LOWER_CASE: SP[k].n.toLowerCase(), NAME_2: b.name }), () => openBuy());
     }));
   }
   function openBizAnimals() {
     const b = biz();
-    if (!b || !openScreen("YOUR ANIMALS", () => openBiz())) return;
+    if (!b || !openScreen(L("ZOO_YOUR_ANIMALS_2"), () => openBiz())) return;
     const list = b.animals.slice().sort((x, y) => SP[x.sp].z.localeCompare(SP[y.sp].z) || x.name.localeCompare(y.name));
-    sList.innerHTML = `<div class="sec">${list.length} animals</div>` + (list.length ? list.map((a) => `<div class="row" data-a="${a.id}"><img src="${iconUrl(a.sp)}" alt="" style="object-fit:contain"><div class="t"><b>${esc(a.name)}${a.baby ? " (baby)" : ""}${a.sick ? " · sick" : ""}</b><span>${esc(SP[a.sp].n)} · ${esc(ZONES[SP[a.sp].z].n)}</span>${bar("Happiness", a.hap, col(a.hap))}${bar("Health", a.hea, col(a.hea))}</div></div>`).join("") : `<div class="mm-foot" style="padding:12px 14px">No animals yet. Buy some.</div>`);
+    sList.innerHTML = `<div class="sec">${FL_I18N.L("ZOO_ANIMALS_2", { LENGTH: list.length })}</div>` + (list.length ? list.map((a) => `<div class="row" data-a="${a.id}"><img src="${iconUrl(a.sp)}" alt="" style="object-fit:contain"><div class="t"><b>${esc(a.name)}${a.baby ? " (baby)" : ""}${a.sick ? " · sick" : ""}</b><span>${esc(SP[a.sp].n)} · ${esc(ZONES[SP[a.sp].z].n)}</span>${bar(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), a.hap, col(a.hap))}${bar(FL_I18N.L("KID_EVENTS_HEALTH"), a.hea, col(a.hea))}</div></div>`).join("") : `<div class="mm-foot" style="padding:12px 14px">${FL_I18N.L("ZOO_NO_ANIMALS_YET_BUY_SOME")}</div>`);
     sList.querySelectorAll("[data-a]").forEach((el) => (el.onclick = () => {
       const a = b.animals.find((x) => x.id === +el.dataset.a);
       if (!a) return;
       const pair = b.animals.filter((x) => x.sp === a.sp && !x.baby).length >= 2;
       now({
         iconSrc: iconUrl(a.sp),
-        title: `${a.name} the ${spName(a)}`,
-        lead: `${gentle(SP[a.sp].d)[0].toUpperCase() + gentle(SP[a.sp].d).slice(1)} animal, ${a.age} year${a.age === 1 ? "" : "s"} old.${a.sick ? " It looks sick." : ""}`,
-        rows: [["Happiness", `${Math.round(a.hap)}%`], ["Health", `${Math.round(a.hea)}%`], ["Worth", money(sellPrice(a))]],
+        title: FL_I18N.L("ZOO_THE", { NAME: a.name, SP_NAME: spName(a) }),
+        lead: L("ZOO_ANIMAL_YEAR_OLD", { VALUE: gentle(SP[a.sp].d)[0].toUpperCase() + gentle(SP[a.sp].d).slice(1), AGE: a.age, VALUE_2: a.age === 1 ? "" : "s", VALUE_3: a.sick ? FL_I18N.L("ZOO_IT_LOOKS_SICK") : "" }),
+        rows: [[FL_I18N.L("LIFE_EVENTS_HAPPINESS"), `${Math.round(a.hap)}%`], [FL_I18N.L("KID_EVENTS_HEALTH"), `${Math.round(a.hea)}%`], [FL_I18N.L("TIMBER_METALS_WORTH"), money(sellPrice(a))]],
         choices: [
-          ["Spend time with it", () => { if (a.bond) return note("Already today", `You already spent time with ${a.name} this year.`, () => openBizAnimals()); a.bond = 1; a.hap = cl(a.hap + 12); stat("Happiness", 2); note("Quality time", `${a.name} loves the attention.`, () => openBizAnimals()); }],
-          [`Vet checkup (${money(price(1500))})`, () => { if ((Number(state.money) || 0) < price(1500)) return note("Not enough money", "You can't afford the vet."); addMoney(-price(1500)); a.hea = cl(a.hea + 25); a.sick = false; note("Checked", `${a.name} is on the mend.`, () => openBizAnimals()); }],
-          pair ? [b.breed[a.sp] ? "Breeding program running" : `Breeding program (${money(price(5000))})`, () => { if (b.breed[a.sp]) return openBizAnimals(); if ((Number(state.money) || 0) < price(5000)) return note("Not enough money", "The program costs more than you have."); addMoney(-price(5000)); b.breed[a.sp] = 1; note("Program started", `If the ${spName(a)}s are happy you may get a baby next year.`, () => openBizAnimals()); }] : ["Needs a second adult for breeding", () => openBizAnimals()],
-          [`Sell (${money(sellPrice(a))})`, () => { addMoney(sellPrice(a)); b.animals = b.animals.filter((x) => x !== a); openBizAnimals(); }],
-          ["Back", () => openBizAnimals()],
+          [L("ZOO_SPEND_TIME_WITH_IT"), () => { if (a.bond) return note(L("ZOO_ALREADY_TODAY"), L("ZOO_YOU_ALREADY_SPENT_TIME_WITH", { NAME: a.name }), () => openBizAnimals()); a.bond = 1; a.hap = cl(a.hap + 12); stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 2); note(L("RELATIONSHIPS_AND_QUALITY_TIME"), L("ZOO_LOVES_THE_ATTENTION", { NAME: a.name }), () => openBizAnimals()); }],
+          [L("ZOO_VET_CHECKUP", { MONEY: money(price(1500)) }), () => { if ((Number(state.money) || 0) < price(1500)) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("ZOO_YOU_CAN_T_AFFORD_THE")); addMoney(-price(1500)); a.hea = cl(a.hea + 25); a.sick = false; note(FL_I18N.L("MENUS_AND_CHECKED"), L("ZOO_IS_ON_THE_MEND", { NAME: a.name }), () => openBizAnimals()); }],
+          pair ? [b.breed[a.sp] ? L("ZOO_BREEDING_PROGRAM_RUNNING") : L("ZOO_BREEDING_PROGRAM", { MONEY: money(price(5000)) }), () => { if (b.breed[a.sp]) return openBizAnimals(); if ((Number(state.money) || 0) < price(5000)) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("ZOO_THE_PROGRAM_COSTS_MORE_THAN")); addMoney(-price(5000)); b.breed[a.sp] = 1; note(L("ZOO_PROGRAM_STARTED"), L("ZOO_IF_THE_S_ARE_HAPPY", { SP_NAME: spName(a) }), () => openBizAnimals()); }] : [L("ZOO_NEEDS_A_SECOND_ADULT_FOR"), () => openBizAnimals()],
+          [FL_I18N.L("ZOO_SELL_2", { MONEY: money(sellPrice(a)) }), () => { addMoney(sellPrice(a)); b.animals = b.animals.filter((x) => x !== a); openBizAnimals(); }],
+          [FL_I18N.L("WAR_AND_BACK"), () => openBizAnimals()],
         ],
       });
     }));
@@ -1083,12 +1083,12 @@
     const z = Z();
     z.home.forEach((p) => {
       p.hap = cl(p.hap + ri(-3, 3));
-      stat("Happiness", p.hap >= 55 ? 2 : -1);
+      stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), p.hap >= 55 ? 2 : -1);
       if (ch(0.05)) {
-        stat("Health", -ri(3, 10));
-        ev.push(() => note("A bite at home", `${p.name}, your ${SP[p.sp].n.toLowerCase()}, bit you. It is a wild animal after all.`));
+        stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(3, 10));
+        ev.push(() => note(L("ZOO_A_BITE_AT_HOME"), L("ZOO_YOUR_BIT_YOU_IT_IS", { NAME: p.name, TO_LOWER_CASE: SP[p.sp].n.toLowerCase() })));
       } else if (ch(0.04)) {
-        ev.push(() => note("Escaped", `${p.name} got out and the neighbors are not happy. You find it two streets over.`));
+        ev.push(() => note(FL_I18N.L("MARKET_HORSES_ESCAPED"), L("ZOO_GOT_OUT_AND_THE_NEIGHBORS", { NAME: p.name })));
       }
     });
   }
@@ -1096,24 +1096,24 @@
     const z = Z();
     const list = Object.keys(SP).filter((k) => SP[k].pet);
     const disc = z.rank >= 2 ? 0.7 : 1;
-    const rows = z.home.map((p) => [p.name, `${SP[p.sp].n} · happiness ${Math.round(p.hap)}%`]);
+    const rows = z.home.map((p) => [p.name, FL_I18N.L("ZOO_HAPPINESS", { N: SP[p.sp].n, ROUND: Math.round(p.hap) })]);
     now({
       iconSrc: iconUrl("monkey"),
-      title: "Exotic pets at home",
-      lead: "Working here means you know people. A pet from a licensed breeder is legal in many places, but exotic animals are never easy.",
-      rows: rows.length ? rows : [["Pets", "None yet"]],
+      title: L("ZOO_EXOTIC_PETS_AT_HOME"),
+      lead: L("ZOO_WORKING_HERE_MEANS_YOU_KNOW"),
+      rows: rows.length ? rows : [[FL_I18N.L("RELATIONSHIPS_AND_PETS"), L("BANKING_AND_NONE_YET")]],
       choices: [
-        ...list.map((k) => [`Get a ${SP[k].n.toLowerCase()} (${money(Math.round(price(Math.round(SP[k].v * 0.5)) * disc))})`, () => {
+        ...list.map((k) => [FL_I18N.L("ZOO_GET_A", { TO_LOWER_CASE: SP[k].n.toLowerCase(), MONEY: money(Math.round(price(Math.round(SP[k].v * 0.5)) * disc)) }), () => {
           const p = Math.round(price(Math.round(SP[k].v * 0.5)) * disc);
-          if ((Number(state.money) || 0) < p) return note("Not enough money", `It costs ${money(p)}.`, () => openHome());
+          if ((Number(state.money) || 0) < p) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("DRIFT_IT_COSTS", { MONEY: money(p) }), () => openHome());
           addMoney(-p);
           const name = uniqueName();
           z.home.push({ sp: k, name, hap: ri(55, 80), since: state.age });
-          stat("Happiness", 6);
-          sayIt(`I brought home a pet ${SP[k].n.toLowerCase()} named ${name}.`);
-          note("A new pet", `${name} the ${SP[k].n.toLowerCase()} moves in.`, () => openHome());
+          stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 6);
+          sayIt(L("ZOO_I_BROUGHT_HOME_A_PET", { TO_LOWER_CASE: SP[k].n.toLowerCase(), NAME: name }));
+          note(L("ZOO_A_NEW_PET"), L("ZOO_THE_MOVES_IN", { NAME: name, TO_LOWER_CASE: SP[k].n.toLowerCase() }), () => openHome());
         }]),
-        ["Back", () => openHub()],
+        [FL_I18N.L("WAR_AND_BACK"), () => openHub()],
       ],
     });
   }
@@ -1122,7 +1122,7 @@
   function useAct() {
     const z = Z();
     if (z.left <= 0) {
-      now({ iconSrc: iconUrl("lion"), title: "Out of hours", lead: "You have used all your care hours for this year. The animals will have to wait until next year.", ok: () => openHub() });
+      now({ iconSrc: iconUrl("lion"), title: L("ZOO_OUT_OF_HOURS"), lead: L("ZOO_YOU_HAVE_USED_ALL_YOUR"), ok: () => openHub() });
       return false;
     }
     z.left--;
@@ -1131,72 +1131,72 @@
   const done = (title, lead) => now({ iconSrc: iconUrl("lion"), title, lead, ok: () => openHub() });
   function pickAnimal(title, cb) {
     const list = mine().slice().sort((a, b) => a.hea + a.hap - (b.hea + b.hap)).slice(0, 6);
-    if (!list.length) return done("No animals", "You do not have any animals in your section.");
+    if (!list.length) return done(L("ZOO_NO_ANIMALS"), L("ZOO_YOU_DO_NOT_HAVE_ANY"));
     now({
       iconSrc: iconUrl(list[0].sp),
       title,
-      lead: "Who needs you most? The animals who are worst off are listed first.",
-      choices: [...list.map((a) => [`${a.name} (${SP[a.sp].n}) · health ${Math.round(a.hea)}%${a.sick ? " · sick" : ""}`, () => cb(a)]), ["Back", () => openCare()]],
+      lead: L("ZOO_WHO_NEEDS_YOU_MOST_THE"),
+      choices: [...list.map((a) => [FL_I18N.L("ZOO_HEALTH", { NAME: a.name, N: SP[a.sp].n, ROUND: Math.round(a.hea), VALUE: a.sick ? " · sick" : "" }), () => cb(a)]), [FL_I18N.L("WAR_AND_BACK"), () => openCare()]],
     });
   }
   function openCare() {
     const z = Z();
     now({
       iconSrc: iconUrl("lion"),
-      title: "Care rounds",
-      lead: `Hours left this year: ${z.left}. Each round uses one. Animals in your section (${scopeZones().map((k) => ZONES[k].n).join(", ")}) that go uncared for get worse.`,
-      rows: [["Hours left", String(z.left)], ["Care this year", String(z.care)]],
+      title: L("ZOO_CARE_ROUNDS"),
+      lead: L("ZOO_HOURS_LEFT_THIS_YEAR_EACH", { LEFT: z.left, JOIN: scopeZones().map((k) => ZONES[k].n).join(", ") }),
+      rows: [[L("ZOO_HOURS_LEFT"), String(z.left)], [L("ZOO_CARE_THIS_YEAR"), String(z.care)]],
       choices: [
-        ["Feed and enrich", () => {
+        [L("ZOO_FEED_AND_ENRICH"), () => {
           if (!useAct()) return;
           mine().forEach((a) => ((a.hap = cl(a.hap + ri(5, 10))), (a.hea = cl(a.hea + ri(1, 4)))));
           z.care += 2;
-          done("Fed and enriched", "Fresh food, new toys and hidden snacks. The whole section is livelier.");
+          done(L("ZOO_FED_AND_ENRICHED"), L("ZOO_FRESH_FOOD_NEW_TOYS_AND"));
         }],
-        ["Clean the enclosures", () => {
+        [L("ZOO_CLEAN_THE_ENCLOSURES"), () => {
           if (!useAct()) return;
           mine().forEach((a) => ((a.hea = cl(a.hea + ri(6, 10))), (a.hap = cl(a.hap + 2))));
           z.care += 2;
-          done("Spotless", "Dirty work, and it shows: fewer infections and calmer animals.");
+          done(FL_I18N.L("MAFIA_SPOTLESS"), L("ZOO_DIRTY_WORK_AND_IT_SHOWS"));
         }],
-        ["Health check", () => pickAnimal("Health check", (a) => {
+        [L("ZOO_HEALTH_CHECK"), () => pickAnimal(L("ZOO_HEALTH_CHECK"), (a) => {
           if (!useAct()) return;
           z.care += 1.5;
           if (a.sick) {
             if (ch(0.85)) {
               a.sick = false;
               a.hea = cl(a.hea + 15);
-              done(`${a.name} treated`, `The vet found an infection in time. ${a.name} is on antibiotics and doing better.`);
+              done(FL_I18N.L("ZOO_TREATED_2", { NAME: a.name }), L("ZOO_THE_VET_FOUND_AN_INFECTION", { NAME: a.name }));
             } else {
               a.hea = cl(a.hea + 4);
-              done(`${a.name} is struggling`, `The treatment did not take well. ${a.name} needs another look soon.`);
+              done(L("ZOO_IS_STRUGGLING", { NAME: a.name }), L("ZOO_THE_TREATMENT_DID_NOT_TAKE", { NAME: a.name }));
             }
           } else {
             a.hea = cl(a.hea + 3);
-            done(`${a.name} checks out`, `${a.name} is healthy. A clean bill of health is always a good day.`);
+            done(L("ZOO_CHECKS_OUT", { NAME: a.name }), L("ZOO_IS_HEALTHY_A_CLEAN_BILL", { NAME: a.name }));
           }
         })],
-        ["Spend time with an animal", () => pickAnimal("Bond with an animal", (a) => {
+        [L("ZOO_SPEND_TIME_WITH_AN_ANIMAL"), () => pickAnimal(L("ZOO_BOND_WITH_AN_ANIMAL"), (a) => {
           if (!useAct()) return;
           z.care += 1;
           a.hap = cl(a.hap + 12);
           a.bond++;
           if (ch(SP[a.sp].d * 0.06)) {
-            stat("Health", -ri(5, 18));
-            return done(`${a.name} bit you`, `Mostly affectionate, until it was not. ${a.name} the ${spName(a)} reminded you what it is.`);
+            stat(FL_I18N.L("KID_EVENTS_HEALTH"), -ri(5, 18));
+            return done(L("ZOO_BIT_YOU", { NAME: a.name }), L("ZOO_MOSTLY_AFFECTIONATE_UNTIL_IT_WAS", { NAME: a.name, SP_NAME: spName(a) }));
           }
-          done(`${a.name} trusts you`, `A quiet hour with ${a.name}. The bond grows.`);
+          done(L("ZOO_TRUSTS_YOU", { NAME: a.name }), L("ZOO_A_QUIET_HOUR_WITH_THE", { NAME: a.name }));
         })],
-        ["Run a show", () => runShow()],
-        ["Breeding program", () => openBreed()],
-        ["Back", () => openHub()],
+        [L("ZOO_RUN_A_SHOW"), () => runShow()],
+        [L("ZOO_BREEDING_PROGRAM_2"), () => openBreed()],
+        [FL_I18N.L("WAR_AND_BACK"), () => openHub()],
       ],
     });
   }
   function runShow() {
     const z = Z();
     const stars = z.animals.filter((a) => SP[a.sp].show && (z.rank >= 3 || scopeZones().includes(SP[a.sp].z)));
-    if (!stars.length) return done("No show animals", "You have no penguins, dolphins, seals or birds in your section to perform.");
+    if (!stars.length) return done(L("ZOO_NO_SHOW_ANIMALS"), L("ZOO_YOU_HAVE_NO_PENGUINS_DOLPHINS"));
     if (!useAct()) return;
     const hap = avg(stars, "hap");
     const ok = ch(cl(0.35 + hap / 130, 0.3, 0.92));
@@ -1206,14 +1206,14 @@
       addMoney(price(ri(800, 3500)));
       if (ch(0.07)) {
         z.fame = cl(z.fame + 12);
-        sayIt("A clip of my animal show went viral.");
-        return done("It went viral", "The audience loved it, and a clip of the show is all over social media.");
+        sayIt(L("ZOO_A_CLIP_OF_MY_ANIMAL"));
+        return done(L("ZOO_IT_WENT_VIRAL"), L("ZOO_THE_AUDIENCE_LOVED_IT_AND"));
       }
-      done("A great show", "Standing room only. The kids loved it and the animals did too.");
+      done(L("ZOO_A_GREAT_SHOW"), L("ZOO_STANDING_ROOM_ONLY_THE_KIDS"));
     } else {
       stars.forEach((a) => (a.hap = cl(a.hap - 4)));
       z.rep = cl(z.rep - 2);
-      done("A rough show", "The animals were off today and the show fell flat.");
+      done(L("ZOO_A_ROUGH_SHOW"), L("ZOO_THE_ANIMALS_WERE_OFF_TODAY"));
     }
   }
   function openBreed() {
@@ -1221,19 +1221,19 @@
     const sps = {};
     z.animals.filter((a) => !a.baby && (z.rank >= 3 || scopeZones().includes(SP[a.sp].z))).forEach((a) => (sps[a.sp] = (sps[a.sp] || 0) + 1));
     const ready = Object.keys(sps).filter((k) => sps[k] >= 2 && !z.breeding[k]);
-    if (!ready.length) return done("Breeding program", "You need at least two adults of the same species that are not already in a program.");
+    if (!ready.length) return done(L("ZOO_BREEDING_PROGRAM_2"), L("ZOO_YOU_NEED_AT_LEAST_TWO"));
     now({
       iconSrc: iconUrl(ready[0]),
-      title: "Breeding program",
-      lead: "Pair two animals and manage their diet and stress. If it works, a baby arrives next year, and a baby can become a star.",
+      title: L("ZOO_BREEDING_PROGRAM_2"),
+      lead: L("ZOO_PAIR_TWO_ANIMALS_AND_MANAGE"),
       choices: [
-        ...ready.map((k) => [`${SP[k].n} (viral chance ${Math.round(SP[k].viral * 100)}%)`, () => {
+        ...ready.map((k) => [L("ZOO_VIRAL_CHANCE", { N: SP[k].n, ROUND: Math.round(SP[k].viral * 100) }), () => {
           if (!useAct()) return;
           z.breeding[k] = state.age;
           z.care += 1.5;
-          done("Program started", `The ${SP[k].n.toLowerCase()} pair is in the program. Keep them happy and see what next year brings.`);
+          done(L("ZOO_PROGRAM_STARTED"), L("ZOO_THE_PAIR_IS_IN_THE", { TO_LOWER_CASE: SP[k].n.toLowerCase() }));
         }]),
-        ["Back", () => openCare()],
+        [FL_I18N.L("WAR_AND_BACK"), () => openCare()],
       ],
     });
   }
@@ -1256,49 +1256,49 @@
 
   function startCareer() {
     const z = Z();
-    if (state.age < 16) return note("Too young", "You need to be at least 16 to volunteer at the zoo.");
-    if (state.prison) return note("Not possible", "You cannot work at a zoo from prison.");
-    if (state.job && !state.job.zoo) return note("You already have a job", "Quit your current job first to start at the zoo.");
+    if (state.age < 16) return note(L("JOBS_AND_TOO_YOUNG_2"), L("ZOO_YOU_NEED_TO_BE_AT"));
+    if (state.prison) return note(L("ADOPTION_NOT_POSSIBLE"), L("ZOO_YOU_CANNOT_WORK_AT_A"));
+    if (state.job && !state.job.zoo) return note(L("ZOO_YOU_ALREADY_HAVE_A_JOB"), L("ZOO_QUIT_YOUR_CURRENT_JOB_FIRST"));
     if (z.fired && !z.on) z.fired = false;
     z.on = true;
     z.rank = 0;
     z.yrs = 0;
     z.rankYr = 0;
     z.perf = 55;
-    z.name = `${state.city || "City"} Zoo`;
+    z.name = `${state.city || FL_I18N.L("MENUS_AND_CITY")} Zoo`;
     z.zone = pick(Object.keys(ZONES));
     z.left = 4;
     z.care = 0;
     z.last = state.age;
     if (!z.animals.length) seedZoo();
     syncJob(true);
-    sayIt(`I started volunteering at ${z.name}.`);
-    now({ iconSrc: iconUrl("lion"), title: "Welcome to the zoo", lead: `You start as a volunteer at ${z.name}. Work hard, keep the animals healthy and happy, and the zoo will notice. You begin in the ${ZONES[z.zone].n}.`, ok: () => openHub() });
+    sayIt(L("ZOO_I_STARTED_VOLUNTEERING_AT", { NAME: z.name }));
+    now({ iconSrc: iconUrl("lion"), title: L("ZOO_WELCOME_TO_THE_ZOO"), lead: L("ZOO_YOU_START_AS_A_VOLUNTEER", { NAME: z.name, N: ZONES[z.zone].n }), ok: () => openHub() });
   }
 
   function openHub() {
     const z = Z();
     if (!z.on) {
-      if (!openScreen("ZOOKEEPER", () => typeof openSpecialCareers === "function" && openSpecialCareers())) return;
-      sList.innerHTML = `<div class="sec">Zookeeper</div>` + row("start", iconUrl("lion"), "Start at the zoo", "Begin as a volunteer (16+) and work your way up to Zoo Director") + `<div class="mm-foot" style="padding:10px 14px;text-align:left">Volunteer, Junior Keeper, Zone Keeper, Head Keeper, Director. Feed, clean and care for the animals, run shows, breed babies, and deal with whatever goes wrong.</div>`;
+      if (!openScreen(FL_I18N.L("ZOO_ZOOKEEPER"), () => typeof openSpecialCareers === "function" && openSpecialCareers())) return;
+      sList.innerHTML = `<div class="sec">${FL_I18N.L("MOD_REGISTRY_ZOOKEEPER")}</div>` + row("start", iconUrl("lion"), L("ZOO_START_AT_THE_ZOO"), L("ZOO_BEGIN_AS_A_VOLUNTEER_16")) + `<div class="mm-foot" style="padding:10px 14px;text-align:left">${FL_I18N.L("ZOO_VOLUNTEER_JUNIOR_KEEPER_ZONE_KEEPER")}</div>`;
       sList.querySelector('[data-z="start"]').onclick = startCareer;
       return;
     }
     snd("choice");
-    openScreen("ZOOKEEPER", () => typeof openSpecialCareers === "function" && openSpecialCareers());
+    openScreen(FL_I18N.L("ZOO_ZOOKEEPER"), () => typeof openSpecialCareers === "function" && openSpecialCareers());
     const r = RANKS[z.rank];
     const nxt = RANKS[z.rank + 1];
     const my = mine();
-    let h = `<div class="sec">${esc(z.name)}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><b>${esc(r.t)}${z.rank >= 2 && z.rank < 3 ? ` · ${ZONES[z.zone].n}` : ""}</b>` + bar("Performance", z.perf, col(z.perf)) + bar("Zoo reputation", z.rep, col(z.rep)) + (z.fame > 0 ? bar("Fame", z.fame, "#6b2f8f") : "") + (z.heat > 0 ? bar("Heat", z.heat, z.heat >= 60 ? "#b3261e" : "#f5841f") : "") + `<span style="font-size:12px;opacity:.75">${z.yrs} year${z.yrs === 1 ? "" : "s"} at the zoo · care hours left: ${z.left}</span></div>`;
-    h += `<div class="sec">Work</div>`;
-    h += row("care", iconUrl("zebra"), "Care rounds", `${z.left} hours left this year · feed, clean, check, bond, shows`);
-    h += row("animals", iconUrl(my[0] ? my[0].sp : "lion"), "Animals", `${my.length} in your section · ${z.animals.length} in the zoo`);
-    if (z.rank === 4) h += row("budget", "emoji/1f4b0.png", "Budget", `Currently: ${z.budget === "cut" ? "Cut (more profit, animals suffer)" : z.budget === "good" ? "Generous (animals thrive)" : "Normal"}`);
-    h += row("career", iconUrl("lion"), "Career", nxt ? `Next: ${nxt.t} (${nxt.yrs} years, ${nxt.perf}% performance)` : "You run the zoo");
-    h += `<div class="sec">Beyond the job</div>`;
-    h += row("home", iconUrl("monkey"), "Exotic pets at home", z.home.length ? `${z.home.length} at home` : "Bring a pet home");
-    h += row("biz", iconUrl("giraffe"), z.biz ? z.biz.name : "Your own zoo", z.biz ? `${z.biz.animals.length} animals · reputation ${Math.round(z.biz.rep)}%` : `Open one for ${money(price(450000))}`);
-    if (z.rank >= 1 && state.age >= 18) h += row("dark", "emoji/1f43e.png", "Exotic contacts", z.priv ? `${z.priv.name} · ${z.priv.cats} big cats` : "Where the real money is. And the real risk.");
+    let h = `<div class="sec">${esc(z.name)}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><b>${esc(r.t)}${z.rank >= 2 && z.rank < 3 ? ` · ${ZONES[z.zone].n}` : ""}</b>` + bar(FL_I18N.L("JOBS_AND_PERFORMANCE"), z.perf, col(z.perf)) + bar(L("ZOO_ZOO_REPUTATION"), z.rep, col(z.rep)) + (z.fame > 0 ? bar(FL_I18N.L("SETUP_AND_FAME"), z.fame, "#6b2f8f") : "") + (z.heat > 0 ? bar(FL_I18N.L("ARTTHEFT_HEAT"), z.heat, z.heat >= 60 ? "#b3261e" : "#f5841f") : "") + `<span style="font-size:12px;opacity:.75">${FL_I18N.L("ZOO_YEAR_AT_THE_ZOO_CARE", { YRS: z.yrs, VALUE: z.yrs === 1 ? "" : "s", LEFT: z.left })}</span></div>`;
+    h += `<div class="sec">${FL_I18N.L("WAR_AND_WORK")}</div>`;
+    h += row("care", iconUrl("zebra"), L("ZOO_CARE_ROUNDS"), L("ZOO_HOURS_LEFT_THIS_YEAR_FEED", { LEFT: z.left }));
+    h += row("animals", iconUrl(my[0] ? my[0].sp : "lion"), FL_I18N.L("ZOO_ANIMALS"), L("ZOO_IN_YOUR_SECTION_IN_THE", { LENGTH: my.length, LENGTH_2: z.animals.length }));
+    if (z.rank === 4) h += row("budget", "emoji/1f4b0.png", FL_I18N.L("ACTING_BUDGET"), FL_I18N.L("ZOO_CURRENTLY", { L: z.budget === "cut" ? L("ZOO_CUT_MORE_PROFIT_ANIMALS_SUFFER") : z.budget === "good" ? L("ZOO_GENEROUS_ANIMALS_THRIVE") : FL_I18N.L("AVATAR_AND_NORMAL") }));
+    h += row("career", iconUrl("lion"), FL_I18N.L("JOBS_AND_CAREER_2"), nxt ? L("ZOO_NEXT_YEARS_PERFORMANCE", { T: nxt.t, YRS: nxt.yrs, PERF: nxt.perf }) : L("ZOO_YOU_RUN_THE_ZOO"));
+    h += `<div class="sec">${FL_I18N.L("ZOO_BEYOND_THE_JOB")}</div>`;
+    h += row("home", iconUrl("monkey"), L("ZOO_EXOTIC_PETS_AT_HOME"), z.home.length ? L("ZOO_AT_HOME", { LENGTH: z.home.length }) : L("ZOO_BRING_A_PET_HOME"));
+    h += row("biz", iconUrl("giraffe"), z.biz ? z.biz.name : L("ZOO_YOUR_OWN_ZOO"), z.biz ? L("ZOO_ANIMALS_REPUTATION", { LENGTH: z.biz.animals.length, ROUND: Math.round(z.biz.rep) }) : L("ZOO_OPEN_ONE_FOR", { MONEY: money(price(450000)) }));
+    if (z.rank >= 1 && state.age >= 18) h += row("dark", "emoji/1f43e.png", L("ZOO_EXOTIC_CONTACTS"), z.priv ? L("ZOO_BIG_CATS_2", { NAME: z.priv.name, CATS: z.priv.cats }) : L("ZOO_WHERE_THE_REAL_MONEY_IS"));
     sList.innerHTML = h;
     sList.querySelectorAll("[data-z]").forEach((el) => {
       const k = el.dataset.z;
@@ -1316,9 +1316,9 @@
   }
   function openAnimals() {
     const z = Z();
-    openScreen("ANIMALS", () => openHub());
+    openScreen(FL_I18N.L("ZOO_ANIMALS_3"), () => openHub());
     const list = z.animals.slice().sort((a, b) => Number(scopeZones().includes(SP[b.sp].z)) - Number(scopeZones().includes(SP[a.sp].z)) || a.name.localeCompare(b.name));
-    sList.innerHTML = `<div class="sec">${z.animals.length} animals</div>` + list.map((a) => `<div class="row" data-a="${a.id}"><img src="${iconUrl(a.sp)}" alt="" style="object-fit:contain"><div class="t"><b>${esc(a.name)}${a.baby ? " (baby)" : ""}${a.sick ? " · sick" : ""}</b><span>${esc(SP[a.sp].n)} · ${esc(ZONES[SP[a.sp].z].n)}${scopeZones().includes(SP[a.sp].z) ? " · yours" : ""}</span>${bar("Happiness", a.hap, col(a.hap))}${bar("Health", a.hea, col(a.hea))}</div></div>`).join("");
+    sList.innerHTML = `<div class="sec">${FL_I18N.L("ZOO_ANIMALS_2", { LENGTH: z.animals.length })}</div>` + list.map((a) => `<div class="row" data-a="${a.id}"><img src="${iconUrl(a.sp)}" alt="" style="object-fit:contain"><div class="t"><b>${esc(a.name)}${a.baby ? " (baby)" : ""}${a.sick ? " · sick" : ""}</b><span>${esc(SP[a.sp].n)} · ${esc(ZONES[SP[a.sp].z].n)}${scopeZones().includes(SP[a.sp].z) ? " · yours" : ""}</span>${bar(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), a.hap, col(a.hap))}${bar(FL_I18N.L("KID_EVENTS_HEALTH"), a.hea, col(a.hea))}</div></div>`).join("");
   }
   function openBudget() {
     const z = Z();
@@ -1328,10 +1328,10 @@
     };
     now({
       iconSrc: "emoji/1f4b0.png",
-      title: "Zoo budget",
-      lead: "The board rewards profit. The animals pay the bill when you cut. Inspectors and activists notice.",
-      rows: [["Current", z.budget === "cut" ? "Cut" : z.budget === "good" ? "Generous" : "Normal"]],
-      choices: [["Generous: animals thrive, small bonus", () => set("good")], ["Normal", () => set("normal")], ["Cut the budget: big bonus, animals suffer", () => set("cut")], ["Back", () => openHub()]],
+      title: L("ZOO_ZOO_BUDGET"),
+      lead: L("ZOO_THE_BOARD_REWARDS_PROFIT_THE"),
+      rows: [[FL_I18N.L("SCHOOL_AND_CURRENT"), z.budget === "cut" ? FL_I18N.L("TIMBER_METALS_CUT") : z.budget === "good" ? FL_I18N.L("RELATIONSHIPS_AND_GENEROUS") : FL_I18N.L("AVATAR_AND_NORMAL")]],
+      choices: [[L("ZOO_GENEROUS_ANIMALS_THRIVE_SMALL_BONUS"), () => set("good")], [FL_I18N.L("AVATAR_AND_NORMAL"), () => set("normal")], [L("ZOO_CUT_THE_BUDGET_BIG_BONUS"), () => set("cut")], [FL_I18N.L("WAR_AND_BACK"), () => openHub()]],
     });
   }
   function openCareer() {
@@ -1339,16 +1339,16 @@
     const nxt = RANKS[z.rank + 1];
     now({
       iconSrc: iconUrl("lion"),
-      title: "Career",
-      lead: nxt ? `Next step: ${nxt.t}. You need ${nxt.yrs} years in your current role and ${nxt.perf}% performance.${nxt.age ? ` Minimum age ${nxt.age}.` : ""}` : "You are the director. There is no higher rank, only a higher fall.",
-      rows: [["Rank", RANKS[z.rank].t], ["Years in role", String(z.yrs - (z.rankYr || 0))], ["Performance", `${Math.round(z.perf)}%`]],
+      title: FL_I18N.L("JOBS_AND_CAREER_2"),
+      lead: nxt ? L("ZOO_NEXT_STEP_YOU_NEED_YEARS", { T: nxt.t, YRS: nxt.yrs, PERF: nxt.perf, VALUE: nxt.age ? FL_I18N.L("ZOO_MINIMUM_AGE", { AGE: nxt.age }) : "" }) : L("ZOO_YOU_ARE_THE_DIRECTOR_THERE"),
+      rows: [[FL_I18N.L("WAR_AND_RANK"), RANKS[z.rank].t], [L("ZOO_YEARS_IN_ROLE"), String(z.yrs - (z.rankYr || 0))], [FL_I18N.L("JOBS_AND_PERFORMANCE"), `${Math.round(z.perf)}%`]],
       choices: [
-        ["Resign", () => now({ iconSrc: iconUrl("lion"), title: "Resign?", lead: "You walk away from the zoo. The animals stay without you.", choices: [["Yes, resign", () => {
-          sayIt("I resigned from the zoo.");
+        [FL_I18N.L("WAR_AND_RESIGN"), () => now({ iconSrc: iconUrl("lion"), title: L("ZOO_RESIGN"), lead: L("ZOO_YOU_WALK_AWAY_FROM_THE"), choices: [[L("ZOO_YES_RESIGN"), () => {
+          sayIt(L("ZOO_I_RESIGNED_FROM_THE_ZOO"));
           endJob("resigned");
           screen.classList.remove("open");
-        }], ["Never mind", () => openHub()]] })],
-        ["Back", () => openHub()],
+        }], [L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => openHub()]] })],
+        [FL_I18N.L("WAR_AND_BACK"), () => openHub()],
       ],
     });
   }
@@ -1361,8 +1361,8 @@
       const r = orig.apply(this, arguments);
       try {
         const z = state.zoo && state.zoo.on ? state.zoo : null;
-        const sub = z ? `${RANKS[z.rank].t} · ${z.name}` : "Feed, heal and run a zoo. From volunteer to director.";
-        const html = `<div class="row sp-pack" id="spZoo"><img src="${iconUrl("lion")}" alt=""><div class="t"><b>Zookeeper</b><span>${esc(sub)}</span></div>${chev()}</div>`;
+        const sub = z ? `${RANKS[z.rank].t} · ${z.name}` : L("ZOO_FEED_HEAL_AND_RUN_A");
+        const html = `<div class="row sp-pack" id="spZoo"><img src="${iconUrl("lion")}" alt=""><div class="t"><b>${FL_I18N.L("MOD_REGISTRY_ZOOKEEPER")}</b><span>${esc(sub)}</span></div>${chev()}</div>`;
         const first = sList.querySelector(".sp-pack");
         first ? first.insertAdjacentHTML("beforebegin", html) : sList.insertAdjacentHTML("beforeend", html);
         document.getElementById("spZoo").onclick = () => (snd("choice"), openHub());
@@ -1381,7 +1381,7 @@
           if (!el) {
             const anchor = sList.querySelector("#assetPay") || sList.querySelector("#assetBank");
             if (anchor) {
-              anchor.insertAdjacentHTML("afterend", `<div class="row" data-soon="Zoo"><img src="${iconUrl("lion")}" alt=""><div class="t"><b>Zoo</b><span>${Z().biz ? esc(Z().biz.name) : "Purchase a zoo"}</span></div>${chev()}</div>`);
+              anchor.insertAdjacentHTML("afterend", `<div class="row" data-soon="Zoo"><img src="${iconUrl("lion")}" alt=""><div class="t"><b>${FL_I18N.L("HOUSING_CARS_ZOO")}</b><span>${Z().biz ? esc(Z().biz.name) : L("HOUSING_CARS_PURCHASE_A_ZOO")}</span></div>${chev()}</div>`);
               el = sList.querySelector('[data-soon="Zoo"]');
             }
           }
@@ -1391,7 +1391,7 @@
             const seal = el.querySelector(".seal");
             if (seal) seal.remove();
             const sp = el.querySelector(".t span");
-            if (sp) sp.textContent = Z().biz ? Z().biz.name : "Purchase a zoo";
+            if (sp) sp.textContent = Z().biz ? Z().biz.name : L("HOUSING_CARS_PURCHASE_A_ZOO");
             el.onclick = () => (snd("choice"), openBiz());
           }
         } catch (e) {

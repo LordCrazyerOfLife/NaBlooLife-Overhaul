@@ -1,0 +1,13 @@
+﻿l_polish:
+ MARKET_HORSES_NOT_AGAIN:0 "Znowu nie"
+ MARKET_HORSES_HORSE_THEFT:0 "kradzież koni"
+ MARKET_HORSES_CATTLE_RUSTLING:0 "kradzież bydła"
+ MARKET_HORSES_BANK_ROBBERY:0 "napad na bank"
+ MARKET_HORSES_TRAIN_ROBBERY:0 "napad na pociąg"
+ MARKET_HORSES_HUNTING_FISHING:0 "Polowanie i wędkarstwo"
+ MARKET_HORSES_HUNT_GAME_FISH_AND_SELL:0 "Poluj na zwierzynę, łów ryby i sprzedawaj złowione"
+ MARKET_HORSES_LADY:0 "pani"
+ MARKET_HORSES_COLIC:0 "kolka"
+ MARKET_HORSES_RED:0 "Czerwony"
+ MARKET_HORSES_ALIVE:0 "Żywy"
+ MARKET_HORSES_YEARS:0 "$AGE$ lat"

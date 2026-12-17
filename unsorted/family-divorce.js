@@ -16,7 +16,7 @@
     s = (e) => ("Mother" === e.role ? "mom" : "dad"),
     i = (e) =>
       "f" === e
-        ? { he: "she", him: "her", his: "her", He: "She" }
+        ? { he: "she", him: "her", his: "her", He: FL_I18N.L("LIFE_EVENTS_SHE") }
         : { he: "he", him: "him", his: "his", He: "He" },
     n = () => state.parents.filter((e) => !e.dead),
     l = (e) => state.parents.find((t) => t.role === e),
@@ -24,7 +24,7 @@
       ((e = ["stepparent"]) => state.family.filter((t) => e.includes(t.kind) && !t.dead))().find(
         (t) => t.of === e,
       ),
-    h = (e) => jCard({ tag: "Family", ...e }),
+    h = (e) => jCard({ tag: FL_I18N.L("KID_EVENTS_FAMILY"), ...e }),
     f = (e, t) => {
       renderStats(), notice(e, t, null, !0);
     },
@@ -55,22 +55,22 @@
                 : rint(0, 8);
     var i;
     state.stats.Happiness = clamp(state.stats.Happiness - s);
-    const [d, f] = [l("Father"), l("Mother")];
+    const [d, f] = [l(FL_I18N.L("KID_SOCIAL_FATHER")), l(FL_I18N.L("KID_SOCIAL_MOTHER"))];
     say(
-      "My parents have divorced." +
+      L("FAMILY_DIVORCE_MY_PARENTS_HAVE_DIVORCED") +
         ("affair" === t
-          ? ` My ${"Father" === a.affair.by ? "father" : "mother"}'s affair ended their marriage.`
+          ? FL_I18N.L("FAMILY_DIVORCE_MY_S_AFFAIR_ENDED_THEIR", { VALUE: "Father" === a.affair.by ? "father" : "mother" })
           : ""),
     ),
       queuePopup(() =>
         h({
           person: r(d, "sad"),
           iconSrc: "emoji/1f494.png",
-          title: "Divorce",
+          title: FL_I18N.L("RELATIONSHIPS_AND_DIVORCE"),
           lead:
-            `Your parents, ${d.first} and ${f.first}, have divorced.${"affair" === t ? `<br><br>Your ${"Father" === a.affair.by ? "father" : "mother"}'s affair was too much to forgive.` : ""}` +
-            (state.age < 18 ? "<br><br>The court will decide who you live with." : ""),
-          bars: [["Your Happiness", state.stats.Happiness]],
+            L("FAMILY_DIVORCE_YOUR_PARENTS_AND_HAVE_DIVORCED", { FIRST: d.first, FIRST_2: f.first, VALUE: "affair" === t ? `<br><br>${FL_I18N.L("FAMILY_DIVORCE_YOUR_S_AFFAIR_WAS_TOO", { VALUE: "Father" === a.affair.by ? "father" : "mother" })}` : "" }) +
+            (state.age < 18 ? `<br><br>${FL_I18N.L("FAMILY_DIVORCE_THE_COURT_WILL_DECIDE_WHO")}` : ""),
+          bars: [[L("FAMILY_DIVORCE_YOUR_HAPPINESS"), state.stats.Happiness]],
           ok: () => {
             renderStats(), c(), state.age < 18 && setTimeout(g, 300);
           },
@@ -79,63 +79,63 @@
   }
   const m = [
     "money",
-    "who does the chores",
-    "your father working late",
-    "your mother's spending",
-    "where to go on vacation",
-    "the in-laws",
-    "your grades",
+    L("FAMILY_DIVORCE_WHO_DOES_THE_CHORES"),
+    L("FAMILY_DIVORCE_YOUR_FATHER_WORKING_LATE"),
+    L("FAMILY_DIVORCE_YOUR_MOTHER_S_SPENDING"),
+    L("FAMILY_DIVORCE_WHERE_TO_GO_ON_VACATION"),
+    L("FAMILY_DIVORCE_THE_IN_LAWS"),
+    L("FAMILY_DIVORCE_YOUR_GRADES"),
   ];
   function y() {
     const t = e(),
-      a = l("Father"),
-      s = l("Mother");
+      a = l(FL_I18N.L("KID_SOCIAL_FATHER")),
+      s = l(FL_I18N.L("KID_SOCIAL_MOTHER"));
     if (!a || !s || a.dead || s.dead) return;
-    const n = t.affair && "sour" === t.affair.outcome ? "the affair" : pickR(m),
+    const n = t.affair && "sour" === t.affair.outcome ? L("FAMILY_DIVORCE_THE_AFFAIR") : pickR(m),
       d = pickR([a, s]),
       c = d === a ? s : a;
     h({
       person: r(d, "angry"),
       iconSrc: "emoji/1f4a2.png",
-      title: "Trouble at Home",
-      lead: `Your parents have been arguing about ${n}, and your ${o(d)} says ${"f" === d.gender ? "she" : "he"} wants to move out.<br><br>What will you do?`,
-      bars: [["Family Tension", t.tension, "#e2401f"]],
+      title: L("FAMILY_DIVORCE_TROUBLE_AT_HOME"),
+      lead: `${FL_I18N.L("FAMILY_DIVORCE_YOUR_PARENTS_HAVE_BEEN_ARGUING", { N: n, O: o(d), VALUE: "f" === d.gender ? "she" : "he" })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+      bars: [[L("FAMILY_DIVORCE_FAMILY_TENSION"), t.tension, "#e2401f"]],
       choices: [
         [
-          `Comfort my ${o(c)}`,
+          L("FAMILY_DIVORCE_COMFORT_MY", { O: o(c) }),
           () => {
             (c.rel = clamp(c.rel + rint(4, 9))),
               (t.tension = Math.max(0, t.tension - rint(3, 8))),
-              say(`I comforted my ${o(c)} after my parents had a big fight.`),
-              f("Shoulder to cry on", `You comforted your ${o(c)}.`);
+              say(L("FAMILY_DIVORCE_I_COMFORTED_MY_AFTER_MY", { O: o(c) })),
+              f(L("FAMILY_DIVORCE_SHOULDER_TO_CRY_ON"), L("FAMILY_DIVORCE_YOU_COMFORTED_YOUR", { O: o(c) }));
           },
         ],
         [
-          `Talk to my ${o(d)}`,
+          L("FAMILY_DIVORCE_TALK_TO_MY", { O: o(d) }),
           () => {
             const e = chance(0.5);
             (d.rel = clamp(d.rel + (e ? rint(3, 8) : -rint(2, 6)))),
               (t.tension = Math.max(0, t.tension + (e ? -rint(8, 15) : rint(2, 6)))),
               say(
                 e
-                  ? `I talked my ${o(d)} out of moving out.`
-                  : `I tried to talk to my ${o(d)} about the fighting, but ${i(d.gender).he} wouldn't listen.`,
+                  ? L("FAMILY_DIVORCE_I_TALKED_MY_OUT_OF", { O: o(d) })
+                  : L("FAMILY_DIVORCE_I_TRIED_TO_TALK_TO", { O: o(d), HE: i(d.gender).he }),
               ),
               f(
-                e ? "Peacemaker" : "Not listening",
+                e ? FL_I18N.L("LIFE_AND_PEACEMAKER") : L("FAMILY_DIVORCE_NOT_LISTENING"),
                 e
-                  ? `Your ${o(d)} agreed to give the marriage another try.`
-                  : `Your ${o(d)} told you to stay out of grown-up business.`,
+                  ? L("FAMILY_DIVORCE_YOUR_AGREED_TO_GIVE_THE", { O: o(d) })
+                  : L("FAMILY_DIVORCE_YOUR_TOLD_YOU_TO_STAY", { O: o(d) }),
               );
           },
         ],
         [
-          "Stay out of it",
+          L("MILEV_GENERAL_STAY_OUT_OF_IT"),
           () => {
             (t.tension = Math.min(100, t.tension + rint(4, 10))),
               (state.stats.Happiness = clamp(state.stats.Happiness - 2)),
-              say("I stayed out of my parents' argument."),
-              f("Not my problem", "You put on your headphones and stayed out of it.");
+              say(L("FAMILY_DIVORCE_I_STAYED_OUT_OF_MY")),
+              f(L("FAMILY_DIVORCE_NOT_MY_PROBLEM"), L("FAMILY_DIVORCE_YOU_PUT_ON_YOUR_HEADPHONES"));
           },
         ],
       ],
@@ -143,14 +143,14 @@
   }
   function g() {
     const t = e(),
-      r = l("Father"),
-      s = l("Mother");
+      r = l(FL_I18N.L("KID_SOCIAL_FATHER")),
+      s = l(FL_I18N.L("KID_SOCIAL_MOTHER"));
     if (!r || !s || r.dead || s.dead || state.age >= 18) return;
-    const i = `Judge ${pickR(["Halvorsen", "Okafor", "Brennan", "Whitlock", "Castellanos", "Nakamura", "Pruitt"])}`,
+    const i = FL_I18N.L("FAMILY_DIVORCE_JUDGE", { PICK_R: pickR([FL_I18N.L("FAMILY_DIVORCE_HALVORSEN"), FL_I18N.L("HEALTH_AND_OKAFOR"), FL_I18N.L("MAFIA_BRENNAN"), FL_I18N.L("FAMILY_DIVORCE_WHITLOCK"), FL_I18N.L("FAMILY_DIVORCE_CASTELLANOS"), FL_I18N.L("CHURCH_NAKAMURA"), FL_I18N.L("FAMILY_DIVORCE_PRUITT")]) }),
       n = (e) => {
         const o = "shared" === e ? chance(0.6) : chance(0.75),
           n = (e) => e.rel + moneyPct(profileOf(e, a(e)).money) / 3 + rint(0, 30),
-          d = o ? e : "shared" === e ? (n(s) >= n(r) ? "Mother" : "Father") : "shared";
+          d = o ? e : "shared" === e ? (n(s) >= n(r) ? FL_I18N.L("KID_SOCIAL_MOTHER") : FL_I18N.L("KID_SOCIAL_FATHER")) : "shared";
         if (((t.custody = d), "shared" !== d)) {
           const e = l(d),
             t = e === r ? s : r;
@@ -158,47 +158,47 @@
         }
         const h =
           "shared" === d
-            ? "shared custody: you'll split your time between both homes"
-            : "custody to your " + ("Mother" === d ? "mother" : "father");
+            ? L("FAMILY_DIVORCE_SHARED_CUSTODY_YOU_LL_SPLIT")
+            : FL_I18N.L("FAMILY_DIVORCE_CUSTODY_TO_YOUR") + ("Mother" === d ? "mother" : "father");
         say(
           "shared" === d
-            ? "The court gave my parents shared custody of me."
-            : `The court gave my ${"Mother" === d ? "mother" : "father"} custody of me.`,
+            ? L("FAMILY_DIVORCE_THE_COURT_GAVE_MY_PARENTS")
+            : L("FAMILY_DIVORCE_THE_COURT_GAVE_MY_CUSTODY", { VALUE: "Mother" === d ? "mother" : "father" }),
         ),
           f(
-            o ? "Court ruling" : "Overruled",
-            `${i} ${o ? "agreed with you and" : "didn't follow your wishes and"} awarded ${h}.`,
+            o ? L("FAMILY_DIVORCE_COURT_RULING") : FL_I18N.L("TIMBER_METALS_OVERRULED"),
+            FL_I18N.L("FAMILY_DIVORCE_AWARDED", { I: i, L: o ? L("FAMILY_DIVORCE_AGREED_WITH_YOU_AND") : L("FAMILY_DIVORCE_DIDN_T_FOLLOW_YOUR_WISHES"), H: h }),
           ),
           c();
       };
     h({
       iconSrc: "emoji/2696-fe0f.png",
-      title: "Custody Hearing",
-      lead: `Both of your parents are asking for custody of you after their divorce. ${i} wants to know where you would prefer to live.`,
+      title: L("FAMILY_DIVORCE_CUSTODY_HEARING"),
+      lead: L("FAMILY_DIVORCE_BOTH_OF_YOUR_PARENTS_ARE", { I: i }),
       bars: [
-        [`Your ${o(s)}`, s.rel],
-        [`Your ${o(r)}`, r.rel],
+        [FL_I18N.L("FAMILY_DIVORCE_YOUR", { O: o(s) }), s.rel],
+        [FL_I18N.L("FAMILY_DIVORCE_YOUR", { O: o(r) }), r.rel],
       ],
       choices: [
-        ["Live with my mother", () => n("Mother")],
-        ["Live with my father", () => n("Father")],
-        ["Request shared custody", () => n("shared")],
+        [L("FAMILY_DIVORCE_LIVE_WITH_MY_MOTHER"), () => n(FL_I18N.L("KID_SOCIAL_MOTHER"))],
+        [L("FAMILY_DIVORCE_LIVE_WITH_MY_FATHER"), () => n(FL_I18N.L("KID_SOCIAL_FATHER"))],
+        [L("FAMILY_DIVORCE_REQUEST_SHARED_CUSTODY"), () => n("shared")],
       ],
     });
   }
   const p = [
-    "Bali",
-    "Paris",
-    "the Maldives",
-    "Hawaii",
-    "Santorini",
+    FL_I18N.L("LIFE_AND_BALI"),
+    FL_I18N.L("LIFE_AND_PARIS"),
+    L("FAMILY_DIVORCE_THE_MALDIVES"),
+    FL_I18N.L("RELATIONSHIPS_AND_HAWAII"),
+    FL_I18N.L("LIFE_AND_SANTORINI"),
     "Cancún",
-    "Venice",
-    "Fiji",
-    "Las Vegas",
-    "Bora Bora",
-    "the Amalfi Coast",
-    "Tahiti",
+    FL_I18N.L("FAMILY_DIVORCE_VENICE"),
+    FL_I18N.L("FAMILY_DIVORCE_FIJI"),
+    L("LIFE_AND_LAS_VEGAS"),
+    L("FAMILY_DIVORCE_BORA_BORA"),
+    L("FAMILY_DIVORCE_THE_AMALFI_COAST"),
+    FL_I18N.L("FAMILY_DIVORCE_TAHITI"),
   ];
   function $(t) {
     const s = "f" === t.gender ? "m" : "f",
@@ -235,33 +235,33 @@
     const y = pickR(p),
       g = "m" === d.g ? "stepfather" : "stepmother",
       $ = i(t.gender),
-      w = m.length ? m.map((e) => `${e.first} (${Math.max(0, relAge(e))})`).join(", ") : "None";
+      w = m.length ? m.map((e) => `${e.first} (${Math.max(0, relAge(e))})`).join(", ") : FL_I18N.L("JOBS_NONE");
     say(
-      `My ${o(t)}, ${t.first}, married ${d.first} ${d.last}. ${$.He} and my new ${g} honeymooned in ${y}.` +
+      L("FAMILY_DIVORCE_MY_MARRIED_AND_MY_NEW", { O: o(t), FIRST: t.first, FIRST_2: d.first, LAST: d.last, HE: $.He, G: g, Y: y }) +
         (m.length
-          ? ` I now have ${m.length} ${m.length > 1 ? "stepsiblings" : "m" === m[0].g ? "stepbrother" : "stepsister"}.`
+          ? FL_I18N.L("FAMILY_DIVORCE_I_NOW_HAVE", { LENGTH: m.length, VALUE: m.length > 1 ? "stepsiblings" : "m" === m[0].g ? "stepbrother" : "stepsister" })
           : ""),
     ),
       queuePopup(() =>
         h({
           person: { name: `${d.first} ${d.last}`, look: d.look, g: d.g, age: n },
           iconSrc: "emoji/1f492.png",
-          title: "Remarriage",
-          lead: `Your ${o(t)}, ${t.first}, has remarried! ${$.He} married ${d.first} ${d.last}, a ${n}-year-old ${String(
+          title: FL_I18N.L("FAMILY_DIVORCE_REMARRIAGE"),
+          lead: L("FAMILY_DIVORCE_YOUR_HAS_REMARRIED_MARRIED_A", { O: o(t), FIRST: t.first, HE: $.He, FIRST_2: d.first, LAST: d.last, N: n, TO_LOWER_CASE: String(
             u.job,
           )
             .replace(/ at .*/, "")
-            .toLowerCase()}, and they honeymooned in ${y}.`,
+            .toLowerCase(), Y: y }),
           rows: [
-            ["Name", `${d.first} ${d.last}`],
-            ["Age", n],
-            ["Occupation", u.job],
-            ["Honeymoon", y],
-            ["Children", w],
+            [FL_I18N.L("WAR_AND_NAME"), `${d.first} ${d.last}`],
+            [FL_I18N.L("GAME_HTML_AGE"), n],
+            [FL_I18N.L("GAME_HTML_OCCUPATION"), u.job],
+            [FL_I18N.L("FAMILY_DIVORCE_HONEYMOON"), y],
+            [FL_I18N.L("RELATIONSHIPS_AND_CHILDREN"), w],
           ],
           bars: [
-            ["Kindness", d.kindness],
-            ["Money", moneyPct(u.money)],
+            [FL_I18N.L("HOUSING_CARS_KINDNESS"), d.kindness],
+            [FL_I18N.L("RELATIONSHIPS_AND_MONEY_2"), moneyPct(u.money)],
           ],
           ok: () =>
             setTimeout(
@@ -275,8 +275,8 @@
                       () => {
                         (t.rel = clamp(t.rel + n + Math.round((t.kindness - 50) / 6))),
                           (t.calledAs = s),
-                          say(`I decided to call my ${l}, ${t.first}, "${s}".`),
-                          f(n >= 0 ? "Nice to meet you" : "Off to a bad start", u),
+                          say(L("FAMILY_DIVORCE_I_DECIDED_TO_CALL_MY", { L: l, FIRST: t.first, S: s })),
+                          f(n >= 0 ? L("FAMILY_DIVORCE_NICE_TO_MEET_YOU") : L("FAMILY_DIVORCE_OFF_TO_A_BAD_START"), u),
                           state.age < 18 &&
                             (e().custody === a.role || "shared" === e().custody || !e().custody) &&
                             setTimeout(
@@ -288,45 +288,45 @@
                                     ),
                                     l = state.parents.find((e) => e !== a && !e.dead),
                                     d = n.length
-                                      ? ` and ${s.his} ${n.length > 1 ? `${n.length} kids` : "m" === n[0].g ? "son" : "daughter"}`
+                                      ? ` and ${s.his} ${n.length > 1 ? FL_I18N.L("FAMILY_DIVORCE_KIDS", { LENGTH: n.length }) : "m" === n[0].g ? "son" : "daughter"}`
                                       : "";
                                   h({
                                     person: r(a),
                                     iconSrc: "emoji/1f4e6.png",
-                                    title: "Moving Day",
-                                    lead: `Your ${o(a)} wants you to move into ${t.first}'s house with ${s.him}${d}.<br><br>What will you do?`,
+                                    title: L("PARENT_EVENTS_MOVING_DAY"),
+                                    lead: `${FL_I18N.L("FAMILY_DIVORCE_YOUR_WANTS_YOU_TO_MOVE", { O: o(a), FIRST: t.first, HIM: s.him, D: d })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
                                     choices: [
                                       [
-                                        "Welcome my new family",
+                                        L("FAMILY_DIVORCE_WELCOME_MY_NEW_FAMILY"),
                                         () => {
                                           (t.rel = clamp(t.rel + rint(5, 12))),
                                             n.forEach((e) => (e.rel = clamp(e.rel + rint(5, 15)))),
                                             say(
-                                              `I moved in with my ${"f" === t.g ? "stepmother" : "stepfather"}, ${t.first}${d ? " and my stepsiblings" : ""}.`,
+                                              L("FAMILY_DIVORCE_I_MOVED_IN_WITH_MY", { VALUE: "f" === t.g ? "stepmother" : "stepfather", FIRST: t.first, VALUE_2: d ? FL_I18N.L("FAMILY_DIVORCE_AND_MY_STEPSIBLINGS") : "" }),
                                             ),
                                             f(
-                                              "Home sweet home",
-                                              `You moved into ${t.first}'s house and made yourself at home.`,
+                                              L("FAMILY_DIVORCE_HOME_SWEET_HOME"),
+                                              L("FAMILY_DIVORCE_YOU_MOVED_INTO_S_HOUSE", { FIRST: t.first }),
                                             );
                                         },
                                       ],
                                       [
-                                        "Refuse to cooperate",
+                                        L("FAMILY_DIVORCE_REFUSE_TO_COOPERATE"),
                                         () => {
                                           (t.rel = clamp(t.rel - rint(8, 15))),
                                             (a.rel = clamp(a.rel - rint(4, 10))),
                                             n.forEach((e) => (e.rel = clamp(e.rel - rint(3, 8)))),
-                                            say("I made a scene about moving in with my new stepfamily."),
+                                            say(L("FAMILY_DIVORCE_I_MADE_A_SCENE_ABOUT")),
                                             f(
-                                              "Tantrum",
-                                              `You sulked the whole way, but you still had to move into ${t.first}'s house.`,
+                                              FL_I18N.L("SCHOOL_EVENTS_TANTRUM"),
+                                              L("FAMILY_DIVORCE_YOU_SULKED_THE_WHOLE_WAY", { FIRST: t.first }),
                                             );
                                         },
                                       ],
                                       ...(l && "divorced" === e().status
                                         ? [
                                             [
-                                              `Ask to stay with my ${o(l)}`,
+                                              L("FAMILY_DIVORCE_ASK_TO_STAY_WITH_MY", { O: o(l) }),
                                               () => {
                                                 if (chance(0.55))
                                                   return (
@@ -334,20 +334,20 @@
                                                     (a.rel = clamp(a.rel - rint(5, 12))),
                                                     (l.rel = clamp(l.rel + rint(4, 8))),
                                                     say(
-                                                      `I moved in with my ${o(l)} instead of my new stepfamily.`,
+                                                      L("FAMILY_DIVORCE_I_MOVED_IN_WITH_MY_2", { O: o(l) }),
                                                     ),
                                                     c(),
                                                     f(
-                                                      "Change of address",
-                                                      `Your ${o(l)} agreed to take you in full time.`,
+                                                      L("FAMILY_DIVORCE_CHANGE_OF_ADDRESS"),
+                                                      L("FAMILY_DIVORCE_YOUR_AGREED_TO_TAKE_YOU", { O: o(l) }),
                                                     )
                                                   );
                                                 say(
-                                                  `I asked to live with my ${o(l)}, but the answer was no.`,
+                                                  L("FAMILY_DIVORCE_I_ASKED_TO_LIVE_WITH", { O: o(l) }),
                                                 ),
                                                   f(
-                                                    "Request denied",
-                                                    `Your parents decided you're moving in with ${t.first}.`,
+                                                    L("MY_JOB_REQUEST_DENIED"),
+                                                    L("FAMILY_DIVORCE_YOUR_PARENTS_DECIDED_YOU_RE", { FIRST: t.first }),
                                                   );
                                               },
                                             ],
@@ -363,29 +363,29 @@
                   h({
                     person: { name: `${t.first} ${t.last}`, look: t.look, g: t.g, age: relAge(t) },
                     iconSrc: "emoji/1f914.png",
-                    title: "Name Game",
-                    lead: `What would you like to call your new ${l}?`,
+                    title: L("FAMILY_DIVORCE_NAME_GAME"),
+                    lead: L("FAMILY_DIVORCE_WHAT_WOULD_YOU_LIKE_TO", { L: l }),
                     choices: [
                       d(
-                        s ? "Mom" : "Dad",
+                        s ? FL_I18N.L("EMAIL_POOL_MOM") : FL_I18N.L("LIFE_STAGES_DAD"),
                         +rint(15, 30),
                         "",
-                        `${t.first} teared up when you called ${n.him} "${s ? "Mom" : "Dad"}".`,
+                        L("FAMILY_DIVORCE_TEARED_UP_WHEN_YOU_CALLED", { FIRST: t.first, HIM: n.him, VALUE: s ? FL_I18N.L("EMAIL_POOL_MOM") : FL_I18N.L("LIFE_STAGES_DAD") }),
                       ),
-                      d(t.first, +rint(5, 15), "", `${t.first} smiled and said that works just fine.`),
+                      d(t.first, +rint(5, 15), "", L("FAMILY_DIVORCE_SMILED_AND_SAID_THAT_WORKS", { FIRST: t.first })),
                       d(
-                        `${s ? "Mrs." : "Mr."} ${t.last}`,
+                        `${s ? FL_I18N.L("DEATH_AND_MRS") : "Mr."} ${t.last}`,
                         chance(0.5) ? rint(0, 6) : -rint(10, 20),
                         "",
                         chance(0.5)
-                          ? `${t.first} thought it was a bit formal, but went along with it.`
-                          : `${t.first} thought you were being sarcastic.`,
+                          ? L("FAMILY_DIVORCE_THOUGHT_IT_WAS_A_BIT", { FIRST: t.first })
+                          : L("FAMILY_DIVORCE_THOUGHT_YOU_WERE_BEING_SARCASTIC", { FIRST: t.first }),
                       ),
                       d(
-                        s ? "Lady" : "Dude",
+                        s ? FL_I18N.L("MARKET_HORSES_LADY") : FL_I18N.L("FAMILY_DIVORCE_DUDE"),
                         -rint(25, 40),
                         "",
-                        `${t.first} was offended and told your ${o(a)} about it.`,
+                        L("FAMILY_DIVORCE_WAS_OFFENDED_AND_TOLD_YOUR", { FIRST: t.first, O: o(a) }),
                       ),
                     ],
                   });
@@ -397,13 +397,13 @@
   }
   const w = [
     (e) =>
-      `Your ${e.rl}, ${e.first}, handed you a box of doughnuts. When you opened it, it was full of raw broccoli and brussels sprouts.`,
+      L("FAMILY_DIVORCE_YOUR_HANDED_YOU_A_BOX", { RL: e.rl, FIRST: e.first }),
     (e) =>
-      `Your ${e.rl}, ${e.first}, says you won't be coming on the family vacation unless you start doing all of the chores.`,
+      L("FAMILY_DIVORCE_YOUR_SAYS_YOU_WON_T", { RL: e.rl, FIRST: e.first }),
     (e) =>
-      `Your ${e.rl}, ${e.first}, has been pretending you're invisible all week, even when you say hello.`,
-    (e) => `Your ${e.rl}, ${e.first}, told your friends that you still wet the bed.`,
-    (e) => `Your ${e.rl}, ${e.first}, threw out your favorite toy, saying it was "clutter".`,
+      L("FAMILY_DIVORCE_YOUR_HAS_BEEN_PRETENDING_YOU", { RL: e.rl, FIRST: e.first }),
+    (e) => L("FAMILY_DIVORCE_YOUR_TOLD_YOUR_FRIENDS_THAT", { RL: e.rl, FIRST: e.first }),
+    (e) => L("FAMILY_DIVORCE_YOUR_THREW_OUT_YOUR_FAVORITE", { RL: e.rl, FIRST: e.first }),
   ];
   function b(e) {
     const t = l(e.of);
@@ -414,63 +414,63 @@
     h({
       person: { name: `${e.first} ${e.last}`, look: e.look, g: e.g, age: relAge(e), mood: "angry" },
       iconSrc: "emoji/1f621.png",
-      title: "Evil " + ("f" === e.g ? "Stepmother" : "Stepfather"),
-      lead: `${r}<br><br>What will you do?`,
+      title: FL_I18N.L("FAMILY_DIVORCE_EVIL") + ("f" === e.g ? FL_I18N.L("FAMILY_DIVORCE_STEPMOTHER") : FL_I18N.L("FAMILY_DIVORCE_STEPFATHER")),
+      lead: `${r}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          `Tell my ${s(t)}`,
+          L("FAMILY_DIVORCE_TELL_MY", { S: s(t) }),
           () => {
             const a = rint(5, 100);
             (e.reports = (e.reports || 0) + (a >= 70 ? 1 : 0)),
               a >= 70 && (e.rel = clamp(e.rel - rint(3, 8))),
-              say(`I told my ${s(t)} about my ${e.rl}, ${e.first}.`),
+              say(L("FAMILY_DIVORCE_I_TOLD_MY_ABOUT_MY", { S: s(t), RL: e.rl, FIRST: e.first })),
               renderStats(),
               notice(
-                "Tattletale",
-                `You told your ${s(t)} what ${e.first} did.`,
+                FL_I18N.L("FAMILY_EVENTS_TATTLETALE"),
+                L("FAMILY_DIVORCE_YOU_TOLD_YOUR_WHAT_DID", { S: s(t), FIRST: e.first }),
                 null,
                 !0,
-                `<div class="ev-bars nb"><b>${"f" === t.gender ? "Her" : "His"} Concern</b><i><u style="width:${Math.max(a, 3)}%;background:${barCol(a)}"></u></i></div>`,
+                `<div class="ev-bars nb"><b>${FL_I18N.L("FAMILY_DIVORCE_CONCERN", { VALUE: "f" === t.gender ? FL_I18N.L("WAR_AND_HER") : FL_I18N.L("WAR_AND_HIS") })}</b><i><u style="width:${Math.max(a, 3)}%;background:${barCol(a)}"></u></i></div>`,
               );
           },
         ],
         [
-          `Confront ${a.him}`,
+          FL_I18N.L("BASKETBALL_CONFRONT", { HIM: a.him }),
           () => {
             const t = chance(0.45);
             (e.rel = clamp(e.rel + (t ? rint(2, 8) : -rint(5, 12)))),
               say(
                 t
-                  ? `I confronted my ${e.rl}, ${e.first}, who apologized.`
-                  : `I confronted my ${e.rl}, ${e.first}, and it turned into a screaming match.`,
+                  ? L("FAMILY_DIVORCE_I_CONFRONTED_MY_WHO_APOLOGIZED", { RL: e.rl, FIRST: e.first })
+                  : L("FAMILY_DIVORCE_I_CONFRONTED_MY_AND_IT", { RL: e.rl, FIRST: e.first }),
               ),
               f(
-                t ? "Apology accepted" : "Screaming match",
+                t ? L("ROYALTY_AND_APOLOGY_ACCEPTED") : L("FAMILY_DIVORCE_SCREAMING_MATCH"),
                 t
-                  ? `${e.first} apologized and promised to do better.`
-                  : `${e.first} told you to watch your tone.`,
+                  ? L("FAMILY_DIVORCE_APOLOGIZED_AND_PROMISED_TO_DO", { FIRST: e.first })
+                  : L("FAMILY_DIVORCE_TOLD_YOU_TO_WATCH_YOUR", { FIRST: e.first }),
               );
           },
         ],
         [
-          `Fight ${a.him}`,
+          FL_I18N.L("FAMILY_DIVORCE_FIGHT", { HIM: a.him }),
           () => {
             (e.rel = clamp(e.rel - rint(12, 25))),
               (t.rel = clamp(t.rel - rint(3, 8))),
               (state.stats.Health = clamp(state.stats.Health - rint(0, 6))),
-              say(`I got into a fight with my ${e.rl}, ${e.first}.`),
+              say(L("FAMILY_DIVORCE_I_GOT_INTO_A_FIGHT", { RL: e.rl, FIRST: e.first })),
               f(
-                "Family feud",
-                `You and ${e.first} got into a physical fight. Your ${s(t)} had to break it up.`,
+                L("FAMILY_DIVORCE_FAMILY_FEUD"),
+                L("FAMILY_DIVORCE_YOU_AND_GOT_INTO_A", { FIRST: e.first, S: s(t) }),
               );
           },
         ],
         [
-          "Ignore it",
+          L("MILEV_GENERAL_IGNORE_IT"),
           () => {
             (state.stats.Happiness = clamp(state.stats.Happiness - rint(1, 4))),
-              say(`I ignored my ${e.rl}, ${e.first}.`),
-              f("Rise above", `You ignored ${e.first}.`);
+              say(L("FAMILY_DIVORCE_I_IGNORED_MY", { RL: e.rl, FIRST: e.first })),
+              f(L("FAMILY_DIVORCE_RISE_ABOVE"), L("FAMILY_DIVORCE_YOU_IGNORED", { FIRST: e.first }));
           },
         ],
       ],
@@ -484,9 +484,9 @@
       state.family
         .filter((t) => "stepsibling" === t.kind && t.of === e.of && t.last === e.last)
         .forEach((e) => (e.kind = "exstepsibling")),
-      say(`My ${o(t)}, ${t.first}, divorced my ${a}, ${e.first} ${e.last}.`),
+      say(L("FAMILY_DIVORCE_MY_DIVORCED_MY", { O: o(t), FIRST: t.first, A: a, FIRST_2: e.first, LAST: e.last })),
       queuePopup(() =>
-        notice("Another divorce", `Your ${o(t)}, ${t.first}, divorced your ${a}, ${e.first} ${e.last}.`),
+        notice(L("FAMILY_DIVORCE_ANOTHER_DIVORCE"), L("FAMILY_DIVORCE_YOUR_DIVORCED_YOUR", { O: o(t), FIRST: t.first, A: a, FIRST_2: e.first, LAST: e.last })),
       ),
       c();
   }
@@ -528,7 +528,7 @@
               const t = newBaby("halfsibling", "Father" === e.role ? SURNAME : r.last);
               (t.of = e.role),
                 say(
-                  `My ${o(e)}, ${e.first}, and my ${"f" === r.g ? "stepmother" : "stepfather"}, ${r.first}, had a baby ${"m" === t.g ? "boy" : "girl"}: my new ${"m" === t.g ? "half-brother" : "half-sister"}, ${t.first}.`,
+                  L("FAMILY_DIVORCE_MY_AND_MY_HAD_A", { O: o(e), FIRST: e.first, VALUE: "f" === r.g ? "stepmother" : "stepfather", FIRST_2: r.first, VALUE_2: "m" === t.g ? "boy" : "girl", VALUE_3: "m" === t.g ? "half-brother" : "half-sister", FIRST_3: t.first }),
                 );
             }
           }

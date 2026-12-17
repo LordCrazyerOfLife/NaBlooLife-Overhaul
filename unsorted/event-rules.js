@@ -57,7 +57,7 @@
       "inline:Bully": { when: h },
       "inline:Animal": {
         after: (e) => {
-          /adopted a stray puppy/.test(e) && p("Dog", "Biscuit");
+          /adopted a stray puppy/.test(e) && p(FL_I18N.L("PETS_DOG"), FL_I18N.L("CRIME_AND_BISCUIT"));
         },
       },
       "inline:Treat": { when: () => e() },
@@ -72,7 +72,7 @@
       "inline:Car Trouble": { when: s },
       "inline:Work": { when: () => !1 },
       "inline:Invitation": { when: () => (state.friends || []).some((e) => e.rel > 20) },
-      "inline:Family": { title: "Neighborhood Kid" },
+      "inline:Family": { title: L("EVENT_RULES_NEIGHBORHOOD_KID") },
       "inline:Street": {
         when: () => state.age >= 18,
         after: (e, t) => {
@@ -86,23 +86,23 @@
         },
       },
       "inline:Health": { hide: [[/Get the procedure/, () => state.money < 500]] },
-      "featured:Favorite Drink": { when: () => e("Mother") },
+      "featured:Favorite Drink": { when: () => e(FL_I18N.L("KID_SOCIAL_MOTHER")) },
       "featured:Sleepover Invitation": { when: h },
       "featured:Integrity": { when: () => e() },
       "featured:Mischief Maker": { when: () => e() },
-      "kid:Mashed Peas": { when: () => e("Mother") },
-      "kid:Fever": { hide: [[/chicken soup/, () => !e("Mother")]] },
-      "kid:Training Wheels": { when: () => e("Father") },
-      "kid:Piano Lessons": { when: () => e("Mother") },
-      "kid:Home Haircut": { when: () => e("Mother") },
-      "kid:Milk": { when: () => e("Mother") },
-      "kid:A Hint?": { when: () => e("Mother") },
+      "kid:Mashed Peas": { when: () => e(FL_I18N.L("KID_SOCIAL_MOTHER")) },
+      "kid:Fever": { hide: [[/chicken soup/, () => !e(FL_I18N.L("KID_SOCIAL_MOTHER"))]] },
+      "kid:Training Wheels": { when: () => e(FL_I18N.L("KID_SOCIAL_FATHER")) },
+      "kid:Piano Lessons": { when: () => e(FL_I18N.L("KID_SOCIAL_MOTHER")) },
+      "kid:Home Haircut": { when: () => e(FL_I18N.L("KID_SOCIAL_MOTHER")) },
+      "kid:Milk": { when: () => e(FL_I18N.L("KID_SOCIAL_MOTHER")) },
+      "kid:A Hint?": { when: () => e(FL_I18N.L("KID_SOCIAL_MOTHER")) },
       "kid:Broccoli": { when: () => e(), hide: [[/dog/, () => !i()]] },
-      "kid:Remote Control": { when: () => n(2, 18), hide: [[/Tell mom/, () => !e("Mother")]] },
+      "kid:Remote Control": { when: () => n(2, 18), hide: [[/Tell mom/, () => !e(FL_I18N.L("KID_SOCIAL_MOTHER"))]] },
       "kid:Broken Window": { hide: [[/sibling/, () => !n(2, 18)]] },
       "kid:Goldfish": {
         after: (e) => {
-          /took good care of my goldfish/.test(e) && p("Fish");
+          /took good care of my goldfish/.test(e) && p(FL_I18N.L("PETS_FISH"));
         },
       },
       "kid:Best Friend Moving": { when: () => !1 },
@@ -119,7 +119,7 @@
       "social:Puppy Request": {
         when: () => !i(),
         after: (e) => {
-          /said yes to a puppy|campaign worked/.test(e) && p("Dog");
+          /said yes to a puppy|campaign worked/.test(e) && p(FL_I18N.L("PETS_DOG"));
         },
       },
       "social:Candy Stash": { hide: [[/dog/, () => !i()]] },
@@ -130,7 +130,7 @@
         after: (e, t) => {
           const n = (a = t) && a.person && state.parents.find((e) => e.look === a.person.look);
           var a;
-          n && (profileOf(n, n.ageAtBirth + state.age).job = "Unemployed");
+          n && (profileOf(n, n.ageAtBirth + state.age).job = FL_I18N.L("FAMILY_EVENTS_UNEMPLOYED"));
         },
       },
       "social:Playdate": { when: l },
@@ -166,7 +166,7 @@
       "spend:Vet Bill": { when: o },
       "spend:Adopt a Pet": {
         after: (e) => {
-          /adopted a cat/.test(e) && p("Cat");
+          /adopted a cat/.test(e) && p(FL_I18N.L("PETS_CAT"));
         },
       },
       "spend:Vacation Home": { when: () => !1 },
@@ -188,26 +188,26 @@
       "fight:Hallway Fight": { when: () => h() && !d() },
       ...Object.fromEntries(
         [
-          "Guard Dog",
-          "Running Late",
-          "Road Rage",
-          "Storm Surge Pay",
-          "Soup Spill",
-          "Parking Ticket",
-          "Pothole",
-          "Parking Spot Thief",
-          "Gas Prices",
-          "Flat Tire",
+          L("WORK_EVENTS_GUARD_DOG"),
+          L("WORK_EVENTS_RUNNING_LATE"),
+          L("FIGHT_EVENTS_ROAD_RAGE"),
+          L("WORK_EVENTS_STORM_SURGE_PAY"),
+          L("WORK_EVENTS_SOUP_SPILL"),
+          L("WORK_EVENTS_PARKING_TICKET"),
+          FL_I18N.L("WORK_EVENTS_POTHOLE"),
+          L("WORK_EVENTS_PARKING_SPOT_THIEF"),
+          L("WORK_EVENTS_GAS_PRICES"),
+          L("WORK_EVENTS_FLAT_TIRE"),
         ].map((e) => ["work:" + e, { when: () => !/Bike/.test(w().t || "") }]),
       ),
       ...Object.fromEntries(
-        ["Stolen Package", "Monster Route", "No Bathroom"].map((e) => [
+        [L("WORK_EVENTS_STOLEN_PACKAGE"), L("WORK_EVENTS_MONSTER_ROUTE"), L("WORK_EVENTS_NO_BATHROOM")].map((e) => [
           "work:" + e,
           { when: () => /Driver/.test(w().t || "") },
         ]),
       ),
       ...Object.fromEntries(
-        ["Management Training", "Overnight Stocking", "Rollback Retag", "Cart Duty in a Storm"].map((e) => [
+        [L("WORK_EVENTS_MANAGEMENT_TRAINING"), L("WORK_EVENTS_OVERNIGHT_STOCKING"), L("WORK_EVENTS_ROLLBACK_RETAG"), L("WORK_EVENTS_CART_DUTY_IN_A_STORM")].map((e) => [
           "work:" + e,
           { when: () => !/Manager/.test(w().t || "") },
         ]),
@@ -224,7 +224,7 @@
       "work:Promotion Decision": {
         after: (e, t) => {
           const n = g(t);
-          n && /promoted/.test(e) && (n.role = "Department Manager");
+          n && /promoted/.test(e) && (n.role = L("EVENT_RULES_DEPARTMENT_MANAGER"));
         },
       },
       "work:Poaching Offer": {
@@ -245,7 +245,7 @@
               age: e.age,
               look: e.look,
               rel: rint(40, 60),
-              role: "Associate",
+              role: FL_I18N.L("JOBS_ASSOCIATE"),
             });
           }
         },

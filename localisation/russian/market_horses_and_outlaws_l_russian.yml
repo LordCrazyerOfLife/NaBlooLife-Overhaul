@@ -1,0 +1,13 @@
+﻿l_russian:
+ MARKET_HORSES_NOT_AGAIN:0 "Больше не надо"
+ MARKET_HORSES_HORSE_THEFT:0 "конокрадство"
+ MARKET_HORSES_CATTLE_RUSTLING:0 "угон скота"
+ MARKET_HORSES_BANK_ROBBERY:0 "ограбление банка"
+ MARKET_HORSES_TRAIN_ROBBERY:0 "ограбление поезда"
+ MARKET_HORSES_HUNTING_FISHING:0 "Охота и рыбалка"
+ MARKET_HORSES_HUNT_GAME_FISH_AND_SELL:0 "Охоться, лови рыбу и продавай улов"
+ MARKET_HORSES_LADY:0 "дама"
+ MARKET_HORSES_COLIC:0 "колики"
+ MARKET_HORSES_RED:0 "Красный"
+ MARKET_HORSES_ALIVE:0 "Жив"
+ MARKET_HORSES_YEARS:0 "$AGE$ г."

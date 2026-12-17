@@ -24,8 +24,8 @@
       state.weekNo);
     if (e.n >= 52)
       return notice(
-        "End of the year",
-        "That was the last week of the year. Press Age to start the next one.",
+        L("WEEK_END_OF_THE_YEAR"),
+        L("WEEK_THAT_WAS_THE_LAST_WEEK"),
         null,
         !0,
       );
@@ -46,10 +46,10 @@
     }
     renderStats();
     const a = state.prison
-      ? "Another week behind bars."
+      ? L("WEEK_ANOTHER_WEEK_BEHIND_BARS")
       : t
-        ? "Another week went by. Your weekly paycheck came in."
-        : "Another week went by.";
+        ? L("WEEK_ANOTHER_WEEK_WENT_BY_YOUR")
+        : L("WEEK_ANOTHER_WEEK_WENT_BY");
     if (
       window.INVEST &&
       INVEST.weekCard &&
@@ -69,18 +69,18 @@
       return;
     const n = [];
     t
-      ? n.push(["Paycheck (1 week)", usd(t)])
-      : (state.job || state.partJob) && n.push(["Paycheck", state.prison ? "None (in prison)" : "None"]);
+      ? n.push([L("INVEST_PAYCHECK_1_WEEK"), usd(t)])
+      : (state.job || state.partJob) && n.push([FL_I18N.L("WEEK_PAYCHECK"), state.prison ? L("WEEK_NONE_IN_PRISON") : FL_I18N.L("JOBS_NONE")]);
     let s = state.prison
-      ? "Another week behind bars."
+      ? L("WEEK_ANOTHER_WEEK_BEHIND_BARS")
       : t
-        ? "Another week went by. Your weekly paycheck came in."
-        : "Another week went by.";
-    t && say(`Week ${e.n}: I got paid ${usd(t)}.`),
+        ? L("WEEK_ANOTHER_WEEK_WENT_BY_YOUR")
+        : L("WEEK_ANOTHER_WEEK_WENT_BY");
+    t && say(L("WEEK_WEEK_I_GOT_PAID", { N: e.n, USD: usd(t) })),
       jCard({
-        tag: "Week",
+        tag: FL_I18N.L("WEEK_WEEK"),
         iconSrc: "emoji/1f4c8.png",
-        title: `Week ${e.n} of 52`,
+        title: L("WEEK_WEEK_OF_52", { N: e.n }),
         lead: s,
         rows: n,
         choices: [

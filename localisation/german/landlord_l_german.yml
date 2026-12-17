@@ -1,0 +1,11 @@
+﻿l_german:
+ LANDLORD_YOU_CANNOT_COVER_THAT_RIGHT:0 "Das kannst du gerade nicht decken."
+ LANDLORD_STOP_RENTING:0 "Hör auf zu vermieten?"
+ LANDLORD_YOU_DID_IT:0 "Du hast es geschafft"
+ LANDLORD_YOU_CHECKED_THIS_YEAR_ALREADY:0 "You checked Dieses Jahr already."
+ LANDLORD_MESSAGE_RECEIVED:0 "Nachricht erhalten"
+ LANDLORD_LET_THEM_DO_IT:0 "Lass sie es machen"
+ LANDLORD_YOU_GET_NOW:0 "Du bekommst $USDF$ now."
+ LANDLORD_ENDED:0 "Beendet"
+ LANDLORD_LANDLORD:0 "Vermieter"
+ LANDLORD_LATER:0 "später"

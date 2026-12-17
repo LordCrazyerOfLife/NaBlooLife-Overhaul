@@ -89,21 +89,21 @@
     } catch {}
     return Math.round(best);
   };
-  const myName = () => `${state.first || "Someone"} ${typeof SURNAME !== "undefined" ? SURNAME : ""}`.trim();
+  const myName = () => `${state.first || FL_I18N.L("ACCOUNT_SECURITY_SOMEONE")} ${typeof SURNAME !== "undefined" ? SURNAME : ""}`.trim();
   const who = () => {
     const f = state.futbol,
       n = state.nba;
-    if (f && f.active && !f.retired && f.pro) return "Footballer";
-    if (n && n.active && !n.retired && n.stage === "pro") return "NBA player";
-    if (fameNow() >= 35) return "Celebrity";
-    if (worth() >= 50e6) return "Tycoon";
-    return "Local millionaire";
+    if (f && f.active && !f.retired && f.pro) return FL_I18N.L("CAREER_DOCK_FOOTBALLER");
+    if (n && n.active && !n.retired && n.stage === "pro") return L("RICH_LIFE_NBA_PLAYER");
+    if (fameNow() >= 35) return FL_I18N.L("ACCOUNT_MARKET_CELEBRITY");
+    if (worth() >= 50e6) return FL_I18N.L("RICH_LIFE_TYCOON");
+    return L("RICH_LIFE_LOCAL_MILLIONAIRE");
   };
   const enabled = () => !state.dead && state.era !== "1800s" && state.age >= 16;
   const later = (fn, ms = 1700) => setTimeout(() => (typeof whenClear === "function" ? whenClear(fn) : fn()), ms);
   const card = (o) => {
     try {
-      jCard({ tag: "Rich Life", ...o });
+      jCard({ tag: L("RICH_LIFE_RICH_LIFE"), ...o });
     } catch (e) {
       warn("card", e);
     }
@@ -129,10 +129,10 @@
   const people = () => {
     const out = [];
     const ok = (p) => p && !p.dead;
-    (state.parents || []).filter(ok).forEach((p) => out.push({ role: p.role === "Mother" ? "Mom" : "Dad", name: p.role === "Mother" ? "Mom" : "Dad", p, close: true }));
-    (state.family || []).filter((f) => f.kind === "sibling" && ok(f)).slice(0, 4).forEach((p) => out.push({ role: "Sibling", name: p.first, p }));
-    (state.family || []).filter((f) => f.kind === "child" && ok(f) && (f.age || 0) >= 18).slice(0, 3).forEach((p) => out.push({ role: "Child", name: p.first, p }));
-    (state.friends || []).filter(ok).slice(0, 6).forEach((p) => out.push({ role: "Friend", name: p.first, p }));
+    (state.parents || []).filter(ok).forEach((p) => out.push({ role: p.role === "Mother" ? FL_I18N.L("EMAIL_POOL_MOM") : FL_I18N.L("LIFE_STAGES_DAD"), name: p.role === "Mother" ? FL_I18N.L("EMAIL_POOL_MOM") : FL_I18N.L("LIFE_STAGES_DAD"), p, close: true }));
+    (state.family || []).filter((f) => f.kind === "sibling" && ok(f)).slice(0, 4).forEach((p) => out.push({ role: FL_I18N.L("LIFE_AND_SIBLING"), name: p.first, p }));
+    (state.family || []).filter((f) => f.kind === "child" && ok(f) && (f.age || 0) >= 18).slice(0, 3).forEach((p) => out.push({ role: FL_I18N.L("AVATAR_AND_CHILD"), name: p.first, p }));
+    (state.friends || []).filter(ok).slice(0, 6).forEach((p) => out.push({ role: FL_I18N.L("KID_EVENTS_FRIEND"), name: p.first, p }));
     return out;
   };
   const nudge = (c, d) => {
@@ -143,12 +143,12 @@
 
   // ------------------------------------------------------------------ 1. money requests
   const REASONS = [
-    "My car broke down and I cannot get to work. Can you help me out?",
-    "I am a little short on rent this month. I will pay you back, I swear.",
-    "I have a business idea that cannot fail. I only need a small push.",
-    "I got into some trouble and I need money fast. Please do not tell anyone.",
-    "Medical bills are crushing me. You are the only one I can ask.",
-    "I saw you are doing great. Could you spare something for me?",
+    L("RICH_LIFE_MY_CAR_BROKE_DOWN_AND"),
+    L("RICH_LIFE_I_AM_A_LITTLE_SHORT"),
+    L("RICH_LIFE_I_HAVE_A_BUSINESS_IDEA"),
+    L("RICH_LIFE_I_GOT_INTO_SOME_TROUBLE"),
+    L("RICH_LIFE_MEDICAL_BILLS_ARE_CRUSHING_ME"),
+    L("RICH_LIFE_I_SAW_YOU_ARE_DOING"),
   ];
   function requestEvent(done) {
     const s = R();
@@ -161,56 +161,56 @@
     const reason = pick(REASONS);
     card({
       iconSrc: "emoji/1f4b8.png",
-      title: "Can you lend me money?",
+      title: L("RICH_LIFE_CAN_YOU_LEND_ME_MONEY"),
       lead: `"${reason}"`,
       rows: [
-        ["From", c.name === c.role ? c.name : `${c.name} (${c.role})`],
-        ["They ask for", usdf(amt)],
-        ["Bank", usdf(bank())],
+        [FL_I18N.L("SERIAL_KILLER_FROM"), c.name === c.role ? c.name : `${c.name} (${c.role})`],
+        [L("RICH_LIFE_THEY_ASK_FOR"), usdf(amt)],
+        [FL_I18N.L("JOBS_BANK"), usdf(bank())],
       ],
       choices: [
         [
-          "Lend it",
+          L("FAMILY_EVENTS_LEND_IT"),
           () => {
             if (!spend(amt)) {
-              note("Not enough money", "You cannot cover that right now.");
+              note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("LANDLORD_YOU_CANNOT_COVER_THAT_RIGHT"));
             } else {
               nudge(c, ri(3, 8));
               s.love = cl(s.love + 3);
               if (rnd() < 0.55) s.loans.push({ name: c.name, role: c.role, amt, due: state.age + ri(1, 3) });
-              logLine(`I lent ${c.name} some money.`);
+              logLine(L("RICH_LIFE_I_LENT_SOME_MONEY", { NAME: c.name }));
             }
             done();
           },
         ],
         [
-          "Give half",
+          L("CRYPTO_RICH_GIVE_HALF"),
           () => {
-            if (!spend(half)) note("Not enough money", "You cannot cover that right now.");
+            if (!spend(half)) note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("LANDLORD_YOU_CANNOT_COVER_THAT_RIGHT"));
             else {
               nudge(c, ri(1, 4));
               s.love = cl(s.love + 2);
-              logLine(`I gave ${c.name} some money.`);
+              logLine(L("RICH_LIFE_I_GAVE_SOME_MONEY", { NAME: c.name }));
             }
             done();
           },
         ],
         [
-          "Say no",
+          L("KID_EVENTS_SAY_NO_2"),
           () => {
             nudge(c, -ri(6, 18));
             s.love = cl(s.love - 3);
-            stat("Happiness", -ri(0, 2));
-            logLine(`I refused to lend ${c.name} money.`);
+            stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), -ri(0, 2));
+            logLine(L("RICH_LIFE_I_REFUSED_TO_LEND_MONEY", { NAME: c.name }));
             if (rnd() < 0.6) {
               const ang = {
-                Mom: "I did not raise you to be like this.",
-                Dad: "Money changed you. Do not call me.",
-                Sibling: "You have everything and you cannot help your own family? Wow.",
-                Child: "I will remember this.",
-                Friend: "Real friends do not forget who was there. Bye.",
+                Mom: L("RICH_LIFE_I_DID_NOT_RAISE_YOU"),
+                Dad: L("RICH_LIFE_MONEY_CHANGED_YOU_DO_NOT"),
+                Sibling: L("RICH_LIFE_YOU_HAVE_EVERYTHING_AND_YOU"),
+                Child: L("RICH_LIFE_I_WILL_REMEMBER_THIS"),
+                Friend: L("RICH_LIFE_REAL_FRIENDS_DO_NOT_FORGET"),
               };
-              setTimeout(() => banner("friend", c.name, ang[c.role] || "Fine. Forget I asked."), 2500);
+              setTimeout(() => banner("friend", c.name, ang[c.role] || L("RICH_LIFE_FINE_FORGET_I_ASKED")), 2500);
             }
             done();
           },
@@ -228,10 +228,10 @@
         const back = Math.round(l.amt * 1.1);
         state.money += back;
         refresh();
-        setTimeout(() => banner("friend", l.name, "I paid you back, with a little extra. Thank you for believing in me."), 2200);
+        setTimeout(() => banner("friend", l.name, L("RICH_LIFE_I_PAID_YOU_BACK_WITH")), 2200);
       } else {
         s.love = cl(s.love - 1);
-        setTimeout(() => banner("friend", l.name, "About that money... things are still tight. Soon, I promise."), 2200);
+        setTimeout(() => banner("friend", l.name, L("RICH_LIFE_ABOUT_THAT_MONEY_THINGS_ARE")), 2200);
       }
     }
   }
@@ -251,7 +251,7 @@
     s.heat = cl(s.heat + (unexplained ? 10 : 3));
     s.love = cl(s.love - (price >= 5e6 ? 2 : 1));
     if (fameNow() >= 20 || worth() >= 5e6) {
-      news(`${who()} ${myName()} buys a ${thing} worth ${usdf(price)}`);
+      news(L("RICH_LIFE_BUYS_A_WORTH", { WHO: who(), MY_NAME: myName(), THING: thing, USDF: usdf(price) }));
       if (fameNow() >= 20 && rnd() < 0.5) {
         const h = "@" + pick(["maria", "juan", "carlos", "ana", "dani", "luis", "sofi"]) + ri(10, 99);
         setTimeout(
@@ -259,7 +259,7 @@
             banner(
               "fan",
               h,
-              s.love >= 55 ? "Seeing you buy that makes me proud. You earned it!" : "Must be nice to buy that while the rest of us pay rent.",
+              s.love >= 55 ? L("RICH_LIFE_SEEING_YOU_BUY_THAT_MAKES") : L("RICH_LIFE_MUST_BE_NICE_TO_BUY"),
             ),
           2500,
         );
@@ -283,10 +283,10 @@
 
   // ------------------------------------------------------------------ 3. scams + envy
   const SCAMS = [
-    { who: "Brad, 'private fund manager'", pitch: "Guaranteed 300% returns in six months. Only for exclusive clients like you. The spot closes tonight." },
-    { who: "A distant 'relative' abroad", pitch: "I need to move a huge inheritance out of my country. Help me and you keep 20% of it." },
-    { who: "Valentina, someone you matched with online", pitch: "I want to fly to meet you, but my card is blocked. Could you send me the money for the ticket?" },
-    { who: "A 'luxury contractor'", pitch: "I can redo your whole house at half price, but I need the full payment up front." },
+    { who: L("RICH_LIFE_BRAD_PRIVATE_FUND_MANAGER"), pitch: L("RICH_LIFE_GUARANTEED_300_RETURNS_IN_SIX") },
+    { who: L("RICH_LIFE_A_DISTANT_RELATIVE_ABROAD"), pitch: L("RICH_LIFE_I_NEED_TO_MOVE_A") },
+    { who: L("RICH_LIFE_VALENTINA_SOMEONE_YOU_MATCHED_WITH"), pitch: L("RICH_LIFE_I_WANT_TO_FLY_TO") },
+    { who: L("RICH_LIFE_A_LUXURY_CONTRACTOR"), pitch: L("RICH_LIFE_I_CAN_REDO_YOUR_WHOLE") },
   ];
   function scamEvent(done) {
     const s = R();
@@ -295,56 +295,56 @@
     const fee = Math.max(2000, roundAmt(amt * 0.05));
     card({
       iconSrc: "emoji/1f4b3.png",
-      title: "Investment opportunity",
+      title: L("RICH_LIFE_INVESTMENT_OPPORTUNITY"),
       lead: `"${sc.pitch}"`,
       rows: [
-        ["From", sc.who],
-        ["They want", usdf(amt)],
+        [FL_I18N.L("SERIAL_KILLER_FROM"), sc.who],
+        [L("RICH_LIFE_THEY_WANT"), usdf(amt)],
       ],
       choices: [
         [
-          "Invest",
+          FL_I18N.L("FAMILY_EVENTS_INVEST"),
           () => {
             if (!spend(amt)) {
-              note("Not enough money", "You cannot cover that right now.");
+              note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("LANDLORD_YOU_CANNOT_COVER_THAT_RIGHT"));
               return done();
             }
             const r = rnd();
             if (r < 0.78) {
-              stat("Happiness", -ri(4, 9));
-              logLine("I got scammed out of a lot of money.");
-              note("Scammed", "The number is disconnected and the website is gone. That money is never coming back.", done);
-              if (fameNow() >= 20) news(`${who()} ${myName()} falls for a fake investment scam`);
+              stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), -ri(4, 9));
+              logLine(L("RICH_LIFE_I_GOT_SCAMMED_OUT_OF"));
+              note(FL_I18N.L("SOCIAL_ACCOUNTS_SCAMMED"), L("RICH_LIFE_THE_NUMBER_IS_DISCONNECTED_AND"), done);
+              if (fameNow() >= 20) news(L("RICH_LIFE_FALLS_FOR_A_FAKE_INVESTMENT", { WHO: who(), MY_NAME: myName() }));
             } else if (r < 0.9) {
               state.money += amt;
               refresh();
-              note("Phew", "It was slow and boring, but you got your money back.", done);
+              note(FL_I18N.L("CRIME_AND_PHEW"), L("RICH_LIFE_IT_WAS_SLOW_AND_BORING"), done);
             } else {
               state.money += Math.round(amt * 1.6);
               refresh();
-              logLine("A risky investment paid off.");
-              note("It paid off", "Against all odds, it was real. You made a nice profit.", done);
+              logLine(L("RICH_LIFE_A_RISKY_INVESTMENT_PAID_OFF"));
+              note(L("RICH_LIFE_IT_PAID_OFF"), L("RICH_LIFE_AGAINST_ALL_ODDS_IT_WAS"), done);
             }
           },
         ],
         [
-          "Have a lawyer check it",
+          L("RICH_LIFE_HAVE_A_LAWYER_CHECK_IT"),
           () => {
             if (!spend(fee)) {
-              note("Not enough money", "You cannot cover that right now.");
+              note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("LANDLORD_YOU_CANNOT_COVER_THAT_RIGHT"));
               return done();
             }
             if (rnd() < 0.88) {
-              stat("Happiness", ri(1, 3));
-              note("Dodged it", "Your lawyer confirms it is a scam. The fee was cheap compared to what you almost lost.", done);
+              stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), ri(1, 3));
+              note(L("RICH_LIFE_DODGED_IT"), L("RICH_LIFE_YOUR_LAWYER_CONFIRMS_IT_IS"), done);
             } else {
               state.money += Math.round(amt * 0.4);
               refresh();
-              note("It was real", "Your lawyer says it is legitimate, and a small profit comes in.", done);
+              note(L("RICH_LIFE_IT_WAS_REAL"), L("RICH_LIFE_YOUR_LAWYER_SAYS_IT_IS"), done);
             }
           },
         ],
-        ["Ignore it", () => done(), "gray"],
+        [L("MILEV_GENERAL_IGNORE_IT"), () => done(), "gray"],
       ],
     });
   }
@@ -354,14 +354,14 @@
     if (loss < 1000) return done();
     state.money -= loss;
     s.flaunt = cl(s.flaunt - 10);
-    stat("Happiness", -ri(3, 7));
+    stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), -ri(3, 7));
     refresh();
-    logLine("Someone broke into my house while I was away.");
+    logLine(L("RICH_LIFE_SOMEONE_BROKE_INTO_MY_HOUSE"));
     card({
       iconSrc: "emoji/1f6a8.png",
       title: "Break-in",
-      lead: "Somebody saw you in the news and decided you could afford to share. They broke in while you were out.",
-      rows: [["Stolen", usdf(loss)]],
+      lead: L("RICH_LIFE_SOMEBODY_SAW_YOU_IN_THE"),
+      rows: [[FL_I18N.L("BASKETBALL_STOLEN"), usdf(loss)]],
       ok: () => done(),
     });
   }
@@ -372,49 +372,49 @@
     const fee = Math.max(5000, roundAmt(worth() * 0.01));
     card({
       iconSrc: "emoji/1f575-fe0f.png",
-      title: "Detectives at the door",
-      lead: "Two detectives want to know how you can afford all this. They are polite. That is the scary part.",
+      title: L("RICH_LIFE_DETECTIVES_AT_THE_DOOR"),
+      lead: L("RICH_LIFE_TWO_DETECTIVES_WANT_TO_KNOW"),
       rows: [
-        ["Police attention", `${Math.round(s.heat)}%`],
-        ["Lawyer fee", usdf(fee)],
+        [L("RICH_LIFE_POLICE_ATTENTION"), `${Math.round(s.heat)}%`],
+        [L("RICH_LIFE_LAWYER_FEE"), usdf(fee)],
       ],
       choices: [
         [
-          "Show your records",
+          L("RICH_LIFE_SHOW_YOUR_RECORDS"),
           () => {
             const clean = s.undeclared < Math.max(100000, worth() * 0.02);
             if (rnd() < (clean ? 0.9 : 0.3)) {
               s.heat = 15;
-              note("Cleared", "Your records check out. They apologize for the trouble.", done);
+              note(FL_I18N.L("MINING_AND_CLEARED"), L("RICH_LIFE_YOUR_RECORDS_CHECK_OUT_THEY"), done);
             } else {
               s.heat = 30;
               const fine = Math.round(Math.min(bank() * 0.05, 1e6));
               spend(fine);
-              note("Questions", `They find gaps in your papers and fine you ${usdf(fine)}.`, done);
+              note(FL_I18N.L("RICH_LIFE_QUESTIONS"), L("RICH_LIFE_THEY_FIND_GAPS_IN_YOUR", { USDF: usdf(fine) }), done);
             }
           },
         ],
         [
-          "Call your lawyer",
+          L("BLACKMARKET_CALL_YOUR_LAWYER"),
           () => {
             if (!spend(fee)) {
-              note("Not enough money", "You cannot cover that right now.");
+              note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("LANDLORD_YOU_CANNOT_COVER_THAT_RIGHT"));
               return done();
             }
             s.heat = 20;
-            note("Lawyered up", "Your lawyer does the talking. The detectives leave with nothing.", done);
+            note(L("SERIAL_KILLER_LAWYERED_UP"), L("RICH_LIFE_YOUR_LAWYER_DOES_THE_TALKING"), done);
           },
         ],
         [
-          "Say nothing",
+          L("MILEV_RANGERS_SAY_NOTHING"),
           () => {
             if (rnd() < 0.5) {
               s.heat = 25;
-              note("They leave", "They leave a card on the table. They will be back.", done);
+              note(L("RICH_LIFE_THEY_LEAVE"), L("RICH_LIFE_THEY_LEAVE_A_CARD_ON"), done);
             } else {
               s.heat = 30;
               done();
-              typeof arrest === "function" ? arrest("money laundering", [2, 6]) : note("Arrested", "They take you in for questioning.");
+              typeof arrest === "function" ? arrest(L("SPECIAL_CRIME_MONEY_LAUNDERING"), [2, 6]) : note(FL_I18N.L("POOR_FAMILY_ARRESTED"), L("RICH_LIFE_THEY_TAKE_YOU_IN_FOR"));
             }
           },
           "gray",
@@ -424,9 +424,9 @@
   }
 
   // ------------------------------------------------------------------ 5. fans vs. critics
-  const FAN_UP = ["You are the reason I never gave up. Thank you.", "Best in the game, and a good person too.", "You deserve every penny.", "Just got your autograph. Best day ever!"];
-  const FAN_DOWN = ["Overrated and overpaid.", "Must be nice to buy a mansion while the rest of us pay rent.", "Never gave a cent to anyone. Typical.", "Another rich person who forgot where they came from."];
-  const FAN_MIX = ["Love your work, but the show-off posts are a bit much.", "Great player, wish you were more humble.", "Some say you are a legend, some say a fraud. I just watch."];
+  const FAN_UP = [L("RICH_LIFE_YOU_ARE_THE_REASON_I"), L("RICH_LIFE_BEST_IN_THE_GAME_AND"), L("RICH_LIFE_YOU_DESERVE_EVERY_PENNY"), L("RICH_LIFE_JUST_GOT_YOUR_AUTOGRAPH_BEST")];
+  const FAN_DOWN = [L("RICH_LIFE_OVERRATED_AND_OVERPAID"), L("RICH_LIFE_MUST_BE_NICE_TO_BUY_2"), L("RICH_LIFE_NEVER_GAVE_A_CENT_TO"), L("RICH_LIFE_ANOTHER_RICH_PERSON_WHO_FORGOT")];
+  const FAN_MIX = [L("RICH_LIFE_LOVE_YOUR_WORK_BUT_THE"), L("RICH_LIFE_GREAT_PLAYER_WISH_YOU_WERE"), L("RICH_LIFE_SOME_SAY_YOU_ARE_A")];
   function fanComment() {
     const s = R();
     if (fameNow() < 15 && worth() < 5e6) return;
@@ -435,7 +435,7 @@
       down = s.love <= 38;
     const text = pick(up ? FAN_UP : down ? FAN_DOWN : FAN_MIX);
     const h = "@" + pick(["maria", "juan", "carlos", "ana", "dani", "luis", "sofi", "pepe"]) + ri(10, 99);
-    stat("Happiness", up ? ri(1, 3) : down ? -ri(1, 3) : 0);
+    stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), up ? ri(1, 3) : down ? -ri(1, 3) : 0);
     setTimeout(() => banner("fan", h, text), 1500);
   }
 
@@ -453,42 +453,42 @@
     };
     card({
       iconSrc: "emoji/1f9fe.png",
-      title: "Tax season",
-      lead: "The tax office wants to know what you earned this year. How do you want to file?",
+      title: L("RICH_LIFE_TAX_SEASON"),
+      lead: L("RICH_LIFE_THE_TAX_OFFICE_WANTS_TO"),
       rows: [
-        ["Income this year", usdf(base)],
-        ["Declare everything", usdf(honest)],
-        ["Declare half", usdf(half)],
-        ["With an accountant", usdf(acct)],
+        [L("RICH_LIFE_INCOME_THIS_YEAR"), usdf(base)],
+        [L("RICH_LIFE_DECLARE_EVERYTHING"), usdf(honest)],
+        [L("RICH_LIFE_DECLARE_HALF"), usdf(half)],
+        [L("RICH_LIFE_WITH_AN_ACCOUNTANT"), usdf(acct)],
       ],
       choices: [
         [
-          "Declare everything",
+          L("RICH_LIFE_DECLARE_EVERYTHING"),
           () => {
             spend(payCap(honest));
             s.heat = cl(s.heat - 8);
             s.love = cl(s.love + 2);
-            logLine("I paid my taxes in full.");
+            logLine(L("RICH_LIFE_I_PAID_MY_TAXES_IN"));
             finish();
           },
         ],
         [
-          "Declare half",
+          L("RICH_LIFE_DECLARE_HALF"),
           () => {
             spend(payCap(half));
             s.undeclared += Math.round(base * 0.5);
             s.heat = cl(s.heat + 4);
-            logLine("I declared less than I earned.");
+            logLine(L("RICH_LIFE_I_DECLARED_LESS_THAN_I"));
             finish();
           },
           "gray",
         ],
         [
-          "Hire an accountant",
+          L("RICH_LIFE_HIRE_AN_ACCOUNTANT"),
           () => {
             spend(payCap(acct));
             s.heat = cl(s.heat - 3);
-            logLine("My accountant filed my taxes.");
+            logLine(L("RICH_LIFE_MY_ACCOUNTANT_FILED_MY_TAXES"));
             finish();
           },
         ],
@@ -503,67 +503,67 @@
     s.auditAge = state.age;
     const back = Math.round(s.undeclared * RATE);
     if (back <= 0) {
-      stat("Happiness", -1);
+      stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), -1);
       s.flaunt = cl(s.flaunt - 10);
-      if (fameNow() >= 20) news(`${who()} ${myName()} is audited by the tax office`);
+      if (fameNow() >= 20) news(L("RICH_LIFE_IS_AUDITED_BY_THE_TAX", { WHO: who(), MY_NAME: myName() }));
       return card({
         iconSrc: "emoji/1f9fe.png",
-        title: "Tax audit",
-        lead: "The tax office went through every receipt you have. They found nothing wrong and apologize for the trouble.",
+        title: L("BIZEMPIRE_TAX_AUDIT"),
+        lead: L("RICH_LIFE_THE_TAX_OFFICE_WENT_THROUGH"),
         ok: () => done(),
       });
     }
     const lawyerFee = Math.max(5000, roundAmt(back * 0.1));
-    if (fameNow() >= 20) news(`${who()} ${myName()} is audited by the tax office`);
+    if (fameNow() >= 20) news(L("RICH_LIFE_IS_AUDITED_BY_THE_TAX", { WHO: who(), MY_NAME: myName() }));
     card({
       iconSrc: "emoji/1f9fe.png",
-      title: "Tax audit",
-      lead: "The tax office found income you never declared. They want it back, and they want a penalty too.",
+      title: L("BIZEMPIRE_TAX_AUDIT"),
+      lead: L("RICH_LIFE_THE_TAX_OFFICE_FOUND_INCOME"),
       rows: [
-        ["Back taxes", usdf(back)],
-        ["With penalty", usdf(back * 2)],
-        ["Tax lawyer", usdf(lawyerFee)],
+        [L("BIZEMPIRE_BACK_TAXES"), usdf(back)],
+        [L("RICH_LIFE_WITH_PENALTY"), usdf(back * 2)],
+        [L("RICH_LIFE_TAX_LAWYER"), usdf(lawyerFee)],
       ],
       choices: [
         [
-          "Pay back taxes and penalty",
+          L("RICH_LIFE_PAY_BACK_TAXES_AND_PENALTY"),
           () => {
             spend(Math.min(back * 2, bank()));
             s.undeclared = 0;
             s.heat = cl(s.heat - 10);
-            logLine("I paid the tax office everything I owed.");
+            logLine(L("RICH_LIFE_I_PAID_THE_TAX_OFFICE"));
             done();
           },
         ],
         [
-          "Hire a tax lawyer",
+          L("RICH_LIFE_HIRE_A_TAX_LAWYER"),
           () => {
             if (!spend(lawyerFee)) {
-              note("Not enough money", "You cannot cover that right now.");
+              note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("LANDLORD_YOU_CANNOT_COVER_THAT_RIGHT"));
               return done();
             }
             s.undeclared = 0;
             if (rnd() < 0.55) {
               spend(Math.min(back, bank()));
-              note("Settled", "Your lawyer gets the penalty dropped. You only pay the back taxes.", done);
+              note(FL_I18N.L("SERIAL_KILLER_SETTLED"), L("RICH_LIFE_YOUR_LAWYER_GETS_THE_PENALTY"), done);
             } else {
               spend(Math.min(back * 2, bank()));
-              note("Lawyer failed", "The penalty stands. You pay everything and the lawyer's fee too.", done);
+              note(L("RICH_LIFE_LAWYER_FAILED"), L("RICH_LIFE_THE_PENALTY_STANDS_YOU_PAY"), done);
             }
           },
         ],
         [
-          "Fight it",
+          L("MILEV_PARARESCUE_FIGHT_IT"),
           () => {
             if (rnd() < 0.3) {
               s.undeclared = 0;
               s.heat = cl(s.heat + 8);
-              note("You won", "The case collapses. The tax office is furious, but you walk.", done);
+              note(L("CRIME_EXTRA_YOU_WON"), L("RICH_LIFE_THE_CASE_COLLAPSES_THE_TAX"), done);
             } else {
               s.undeclared = 0;
               spend(Math.min(back * 2, bank()));
               done();
-              typeof arrest === "function" ? arrest("tax evasion", [1, 4]) : note("Arrested", "You are charged with tax evasion.");
+              typeof arrest === "function" ? arrest(L("CRIME_AND_TAX_EVASION"), [1, 4]) : note(FL_I18N.L("POOR_FAMILY_ARRESTED"), L("RICH_LIFE_YOU_ARE_CHARGED_WITH_TAX"));
             }
           },
           "gray",

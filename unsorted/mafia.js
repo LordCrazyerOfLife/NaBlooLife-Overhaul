@@ -11,305 +11,305 @@
     Object.assign(CHARGES, { extortion: [1, 5], racketeering: [5, 20], assault: CHARGES.assault || [1, 6] });
   const a = {
       ie: {
-        t: "Irish Mob",
+        t: FL_I18N.L("MAFIA_IRISH_MOB"),
         ico: "mafia-ie",
-        boss: ["Chairman", "Chairwoman"],
-        capo: "Captain",
-        join: "Join the Irish mob",
+        boss: [FL_I18N.L("MAFIA_CHAIRMAN"), FL_I18N.L("MAFIA_CHAIRWOMAN")],
+        capo: FL_I18N.L("JOBS_CAPTAIN"),
+        join: FL_I18N.L("MAFIA_JOIN_THE_IRISH_MOB"),
         lang: "ie",
       },
       mx: {
-        t: "Latin Mafia",
+        t: FL_I18N.L("MAFIA_LATIN_MAFIA"),
         ico: "mafia-mx",
-        boss: ["Godfather", "Godmother"],
-        capo: "Captain",
-        join: "Join the Latin mafia",
+        boss: [FL_I18N.L("MAFIA_GODFATHER"), FL_I18N.L("MAFIA_GODMOTHER")],
+        capo: FL_I18N.L("JOBS_CAPTAIN"),
+        join: FL_I18N.L("MAFIA_JOIN_THE_LATIN_MAFIA"),
         lang: "mx",
       },
       it: {
-        t: "Mafia",
+        t: FL_I18N.L("JOBS_MAFIA"),
         ico: "mafia-it",
-        boss: ["Godfather", "Godmother"],
-        capo: "Caporegime",
-        join: "Join the mafia",
+        boss: [FL_I18N.L("MAFIA_GODFATHER"), FL_I18N.L("MAFIA_GODMOTHER")],
+        capo: FL_I18N.L("MAFIA_CAPOREGIME"),
+        join: FL_I18N.L("MAFIA_JOIN_THE_MAFIA"),
         lang: "it",
       },
       sicily: {
-        t: "Sicilian Mafia",
+        t: FL_I18N.L("MAFIA_SICILIAN_MAFIA"),
         ico: "mafia-sicily",
-        boss: ["Godfather", "Godmother"],
-        capo: "Caporegime",
-        join: "Join the Sicilian mafia",
+        boss: [FL_I18N.L("MAFIA_GODFATHER"), FL_I18N.L("MAFIA_GODMOTHER")],
+        capo: FL_I18N.L("MAFIA_CAPOREGIME"),
+        join: FL_I18N.L("MAFIA_JOIN_THE_SICILIAN_MAFIA"),
         lang: "it",
       },
       ru: {
-        t: "Russian Mafia",
+        t: FL_I18N.L("MAFIA_RUSSIAN_MAFIA"),
         ico: "mafia-ru",
-        boss: ["Czar", "Czarina"],
-        capo: "Captain",
-        join: "Join the Russian mafia",
+        boss: [FL_I18N.L("MAFIA_CZAR"), FL_I18N.L("MAFIA_CZARINA")],
+        capo: FL_I18N.L("JOBS_CAPTAIN"),
+        join: FL_I18N.L("MAFIA_JOIN_THE_RUSSIAN_MAFIA"),
         lang: "ru",
       },
       cn: {
-        t: "Triad",
+        t: FL_I18N.L("MAFIA_TRIAD"),
         ico: "mafia-cn",
-        boss: ["Chairman", "Chairwoman"],
-        capo: "Captain",
-        join: "Join the triad",
+        boss: [FL_I18N.L("MAFIA_CHAIRMAN"), FL_I18N.L("MAFIA_CHAIRWOMAN")],
+        capo: FL_I18N.L("JOBS_CAPTAIN"),
+        join: FL_I18N.L("MAFIA_JOIN_THE_TRIAD"),
         lang: "cn",
       },
       jp: {
-        t: "Yakuza",
+        t: FL_I18N.L("MAFIA_YAKUZA"),
         ico: "mafia-jp",
-        boss: ["Chairman", "Chairwoman"],
-        capo: "Captain",
-        join: "Join the yakuza",
+        boss: [FL_I18N.L("MAFIA_CHAIRMAN"), FL_I18N.L("MAFIA_CHAIRWOMAN")],
+        capo: FL_I18N.L("JOBS_CAPTAIN"),
+        join: FL_I18N.L("MAFIA_JOIN_THE_YAKUZA"),
         lang: "jp",
       },
     },
     n = {
       it: [
         [
-          "Tommaso",
-          "Gino",
-          "Gregorio",
-          "Filippo",
-          "Dino",
-          "Luigi",
-          "Giuseppe",
-          "Abramo",
-          "Salvatore",
-          "Vito",
-          "Carmine",
-          "Paolo",
-          "Enzo",
-          "Rocco",
-          "Sal",
-          "Matteo",
-          "Nico",
-          "Franco",
+          FL_I18N.L("MAFIA_TOMMASO"),
+          FL_I18N.L("MAFIA_GINO"),
+          FL_I18N.L("MAFIA_GREGORIO"),
+          FL_I18N.L("MAFIA_FILIPPO"),
+          FL_I18N.L("MAFIA_DINO"),
+          FL_I18N.L("CHURCH_LUIGI"),
+          FL_I18N.L("CHURCH_GIUSEPPE"),
+          FL_I18N.L("MAFIA_ABRAMO"),
+          FL_I18N.L("MAFIA_SALVATORE"),
+          FL_I18N.L("MAFIA_VITO"),
+          FL_I18N.L("MAFIA_CARMINE"),
+          FL_I18N.L("CHURCH_PAOLO"),
+          FL_I18N.L("CARS_ENZO"),
+          FL_I18N.L("HOUSING_CARS_ROCCO"),
+          FL_I18N.L("SPIRITS_AND_SAL"),
+          FL_I18N.L("CHURCH_MATTEO"),
+          FL_I18N.L("MAFIA_NICO"),
+          FL_I18N.L("MAFIA_FRANCO"),
         ],
-        ["Anna", "Angelica", "Nadia", "Lucia", "Carmela", "Rosa", "Gianna", "Teresa", "Sofia", "Marisa"],
+        [FL_I18N.L("BUSINESSES_AND_ANNA"), FL_I18N.L("MAFIA_ANGELICA"), FL_I18N.L("MAFIA_NADIA"), FL_I18N.L("MAFIA_LUCIA"), FL_I18N.L("MAFIA_CARMELA"), FL_I18N.L("MAFIA_ROSA"), FL_I18N.L("MAFIA_GIANNA"), FL_I18N.L("MAFIA_TERESA"), FL_I18N.L("MAFIA_SOFIA"), FL_I18N.L("MAFIA_MARISA")],
         [
-          "Casiraghi",
-          "Li Fonti",
-          "Balotelli",
-          "Neri",
-          "Mameli",
-          "Ricci",
-          "Bocchi",
-          "Fallaci",
-          "Altera",
-          "Offredi",
-          "Vitale",
-          "Angelo",
-          "Amarone",
-          "Lombardi",
-          "Esposito",
-          "Russo",
-          "Moretti",
-          "Caruso",
-          "Sorrentino",
-          "Marchetti",
+          FL_I18N.L("MAFIA_CASIRAGHI"),
+          FL_I18N.L("MAFIA_LI_FONTI"),
+          FL_I18N.L("MAFIA_BALOTELLI"),
+          FL_I18N.L("MAFIA_NERI"),
+          FL_I18N.L("MAFIA_MAMELI"),
+          FL_I18N.L("CHURCH_RICCI"),
+          FL_I18N.L("MAFIA_BOCCHI"),
+          FL_I18N.L("MAFIA_FALLACI"),
+          FL_I18N.L("MAFIA_ALTERA"),
+          FL_I18N.L("MAFIA_OFFREDI"),
+          FL_I18N.L("MAFIA_VITALE"),
+          FL_I18N.L("CHURCH_ANGELO"),
+          FL_I18N.L("MAFIA_AMARONE"),
+          FL_I18N.L("MAFIA_LOMBARDI"),
+          FL_I18N.L("MAFIA_ESPOSITO"),
+          FL_I18N.L("MAFIA_RUSSO"),
+          FL_I18N.L("MAFIA_MORETTI"),
+          FL_I18N.L("MAFIA_CARUSO"),
+          FL_I18N.L("MAFIA_SORRENTINO"),
+          FL_I18N.L("MAFIA_MARCHETTI"),
         ],
       ],
       ie: [
         [
-          "Sean",
-          "Liam",
-          "Declan",
-          "Paddy",
-          "Finn",
-          "Conor",
-          "Brendan",
-          "Michael",
-          "Dermot",
-          "Kieran",
-          "Ronan",
-          "Eamon",
+          FL_I18N.L("CHURCH_SEAN"),
+          FL_I18N.L("MAFIA_LIAM"),
+          FL_I18N.L("MAFIA_DECLAN"),
+          FL_I18N.L("MAFIA_PADDY"),
+          FL_I18N.L("MAFIA_FINN"),
+          FL_I18N.L("MAFIA_CONOR"),
+          FL_I18N.L("MAFIA_BRENDAN"),
+          FL_I18N.L("BUSINESSES_AND_MICHAEL"),
+          FL_I18N.L("MAFIA_DERMOT"),
+          FL_I18N.L("MAFIA_KIERAN"),
+          FL_I18N.L("MAFIA_RONAN"),
+          FL_I18N.L("MAFIA_EAMON"),
         ],
-        ["Siobhan", "Maeve", "Aoife", "Niamh", "Roisin", "Bridget", "Orla", "Fiona"],
+        [FL_I18N.L("MAFIA_SIOBHAN"), FL_I18N.L("MAFIA_MAEVE"), FL_I18N.L("MAFIA_AOIFE"), FL_I18N.L("MAFIA_NIAMH"), FL_I18N.L("MAFIA_ROISIN"), FL_I18N.L("BUSINESSES_AND_BRIDGET"), FL_I18N.L("MAFIA_ORLA"), FL_I18N.L("MAFIA_FIONA")],
         [
           "O'Malley",
-          "Flanagan",
-          "Doyle",
-          "Byrne",
+          FL_I18N.L("MAFIA_FLANAGAN"),
+          FL_I18N.L("BUSINESSES_AND_DOYLE"),
+          FL_I18N.L("BUSINESSES_AND_BYRNE"),
           "McCarthy",
-          "Kelleher",
-          "Donnelly",
-          "Brennan",
-          "Quinn",
-          "Gallagher",
-          "Callahan",
-          "Duffy",
-          "Rooney",
-          "Keane",
+          FL_I18N.L("MAFIA_KELLEHER"),
+          FL_I18N.L("MAFIA_DONNELLY"),
+          FL_I18N.L("MAFIA_BRENNAN"),
+          FL_I18N.L("MAFIA_QUINN"),
+          FL_I18N.L("MAFIA_GALLAGHER"),
+          FL_I18N.L("MAFIA_CALLAHAN"),
+          FL_I18N.L("MAFIA_DUFFY"),
+          FL_I18N.L("MAFIA_ROONEY"),
+          FL_I18N.L("MAFIA_KEANE"),
         ],
       ],
       mx: [
         [
-          "Alejandro",
-          "Miguel",
-          "Rafael",
-          "Javier",
-          "Diego",
-          "Mateo",
-          "Santiago",
-          "Emilio",
-          "Hector",
-          "Ramon",
-          "Luis",
-          "Esteban",
+          FL_I18N.L("CHURCH_ALEJANDRO"),
+          FL_I18N.L("CHURCH_MIGUEL"),
+          FL_I18N.L("CHURCH_RAFAEL"),
+          FL_I18N.L("CHURCH_JAVIER"),
+          FL_I18N.L("MAFIA_DIEGO"),
+          FL_I18N.L("MAFIA_MATEO"),
+          FL_I18N.L("MAFIA_SANTIAGO"),
+          FL_I18N.L("MAFIA_EMILIO"),
+          FL_I18N.L("MAFIA_HECTOR"),
+          FL_I18N.L("MAFIA_RAMON"),
+          FL_I18N.L("CHURCH_LUIS"),
+          FL_I18N.L("MAFIA_ESTEBAN"),
         ],
-        ["Palma", "Lucia", "Valeria", "Ximena", "Camila", "Rosa", "Elena", "Marisol"],
+        [FL_I18N.L("MAFIA_PALMA"), FL_I18N.L("MAFIA_LUCIA"), FL_I18N.L("MAFIA_VALERIA"), FL_I18N.L("MAFIA_XIMENA"), FL_I18N.L("MAFIA_CAMILA"), FL_I18N.L("MAFIA_ROSA"), FL_I18N.L("MAFIA_ELENA"), FL_I18N.L("MAFIA_MARISOL")],
         [
-          "Ortega",
-          "Meza",
-          "Salazar",
-          "Cardenas",
-          "Rojas",
-          "Villalobos",
-          "Fuentes",
-          "Ibarra",
-          "Jass",
-          "Navarro",
-          "Delgado",
-          "Morales",
-          "Castro",
-          "Vega",
+          FL_I18N.L("CHURCH_ORTEGA"),
+          FL_I18N.L("MAFIA_MEZA"),
+          FL_I18N.L("CHURCH_SALAZAR"),
+          FL_I18N.L("MAFIA_CARDENAS"),
+          FL_I18N.L("MAFIA_ROJAS"),
+          FL_I18N.L("MAFIA_VILLALOBOS"),
+          FL_I18N.L("MAFIA_FUENTES"),
+          FL_I18N.L("MAFIA_IBARRA"),
+          FL_I18N.L("MAFIA_JASS"),
+          FL_I18N.L("MAFIA_NAVARRO"),
+          FL_I18N.L("MAFIA_DELGADO"),
+          FL_I18N.L("CHURCH_MORALES"),
+          FL_I18N.L("MAFIA_CASTRO"),
+          FL_I18N.L("MAFIA_VEGA"),
         ],
       ],
       ru: [
         [
-          "Dmitri",
-          "Ivan",
-          "Sergei",
-          "Nikolai",
-          "Alexei",
-          "Viktor",
-          "Yuri",
-          "Boris",
-          "Mikhail",
-          "Oleg",
-          "Pavel",
-          "Anatoly",
+          FL_I18N.L("MAFIA_DMITRI"),
+          FL_I18N.L("MAFIA_IVAN"),
+          FL_I18N.L("MAFIA_SERGEI"),
+          FL_I18N.L("MAFIA_NIKOLAI"),
+          FL_I18N.L("MAFIA_ALEXEI"),
+          FL_I18N.L("MAFIA_VIKTOR"),
+          FL_I18N.L("MAFIA_YURI"),
+          FL_I18N.L("MAFIA_BORIS"),
+          FL_I18N.L("MAFIA_MIKHAIL"),
+          FL_I18N.L("MAFIA_OLEG"),
+          FL_I18N.L("MAFIA_PAVEL"),
+          FL_I18N.L("MAFIA_ANATOLY"),
         ],
-        ["Natasha", "Olga", "Svetlana", "Irina", "Tatiana", "Katya", "Anya", "Ludmila"],
+        [FL_I18N.L("MAFIA_NATASHA"), FL_I18N.L("MAFIA_OLGA"), FL_I18N.L("MAFIA_SVETLANA"), FL_I18N.L("MAFIA_IRINA"), FL_I18N.L("MAFIA_TATIANA"), FL_I18N.L("MAFIA_KATYA"), FL_I18N.L("MAFIA_ANYA"), FL_I18N.L("MAFIA_LUDMILA")],
         [
-          "Wackimov",
-          "Volkov",
-          "Sokolov",
-          "Morozov",
-          "Kozlov",
-          "Petrov",
-          "Belov",
-          "Orlov",
-          "Zaitsev",
-          "Popov",
-          "Lebedev",
-          "Novikov",
+          FL_I18N.L("MAFIA_WACKIMOV"),
+          FL_I18N.L("MAFIA_VOLKOV"),
+          FL_I18N.L("MAFIA_SOKOLOV"),
+          FL_I18N.L("MAFIA_MOROZOV"),
+          FL_I18N.L("MAFIA_KOZLOV"),
+          FL_I18N.L("MAFIA_PETROV"),
+          FL_I18N.L("MAFIA_BELOV"),
+          FL_I18N.L("MAFIA_ORLOV"),
+          FL_I18N.L("MAFIA_ZAITSEV"),
+          FL_I18N.L("MAFIA_POPOV"),
+          FL_I18N.L("MAFIA_LEBEDEV"),
+          FL_I18N.L("MAFIA_NOVIKOV"),
         ],
       ],
       cn: [
-        ["Wei", "Jun", "Hao", "Ming", "Kai", "Bo", "Chen", "Lei", "Tao", "Feng", "Jian", "Long"],
-        ["Mei", "Ling", "Xiu", "Lan", "Hua", "Yan", "Jing", "Fang"],
-        ["Wong", "Chan", "Lau", "Cheung", "Leung", "Ho", "Tang", "Lam", "Ng", "Yip", "Kwok", "Tse"],
+        [FL_I18N.L("MAFIA_WEI"), FL_I18N.L("WEB_AND_JUN"), FL_I18N.L("MAFIA_HAO"), FL_I18N.L("MAFIA_MING"), FL_I18N.L("MAFIA_KAI"), "Bo", FL_I18N.L("MAFIA_CHEN"), FL_I18N.L("MAFIA_LEI"), FL_I18N.L("MAFIA_TAO"), FL_I18N.L("MAFIA_FENG"), FL_I18N.L("MAFIA_JIAN"), FL_I18N.L("MAFIA_LONG")],
+        [FL_I18N.L("MAFIA_MEI"), FL_I18N.L("MAFIA_LING"), FL_I18N.L("MAFIA_XIU"), FL_I18N.L("MAFIA_LAN"), FL_I18N.L("MAFIA_HUA"), FL_I18N.L("MAFIA_YAN"), FL_I18N.L("MAFIA_JING"), FL_I18N.L("MAFIA_FANG")],
+        [FL_I18N.L("MAFIA_WONG"), FL_I18N.L("MAFIA_CHAN"), FL_I18N.L("MAFIA_LAU"), FL_I18N.L("MAFIA_CHEUNG"), FL_I18N.L("MAFIA_LEUNG"), "Ho", FL_I18N.L("MAFIA_TANG"), FL_I18N.L("MAFIA_LAM"), "Ng", FL_I18N.L("MAFIA_YIP"), FL_I18N.L("MAFIA_KWOK"), FL_I18N.L("MAFIA_TSE")],
       ],
       jp: [
         [
-          "Kenji",
-          "Hiroshi",
-          "Takeshi",
-          "Ryo",
-          "Daisuke",
-          "Kazuo",
-          "Satoshi",
-          "Shinji",
-          "Makoto",
-          "Tetsuya",
-          "Jiro",
-          "Haruto",
+          FL_I18N.L("MAFIA_KENJI"),
+          FL_I18N.L("MAFIA_HIROSHI"),
+          FL_I18N.L("MAFIA_TAKESHI"),
+          FL_I18N.L("MAFIA_RYO"),
+          FL_I18N.L("MAFIA_DAISUKE"),
+          FL_I18N.L("MAFIA_KAZUO"),
+          FL_I18N.L("MAFIA_SATOSHI"),
+          FL_I18N.L("MAFIA_SHINJI"),
+          FL_I18N.L("MAFIA_MAKOTO"),
+          FL_I18N.L("MAFIA_TETSUYA"),
+          FL_I18N.L("MAFIA_JIRO"),
+          FL_I18N.L("MAFIA_HARUTO"),
         ],
-        ["Yuki", "Akemi", "Keiko", "Naomi", "Sakura", "Rin", "Hana", "Emi"],
+        [FL_I18N.L("MAFIA_YUKI"), FL_I18N.L("MAFIA_AKEMI"), FL_I18N.L("MAFIA_KEIKO"), FL_I18N.L("MAFIA_NAOMI"), FL_I18N.L("MAFIA_SAKURA"), FL_I18N.L("MAFIA_RIN"), FL_I18N.L("MAFIA_HANA"), FL_I18N.L("MAFIA_EMI")],
         [
-          "Yamamoto",
-          "Kobayashi",
-          "Matsuda",
-          "Kuroda",
-          "Ishikawa",
-          "Mori",
-          "Fujita",
-          "Okada",
-          "Takahashi",
-          "Nakamura",
-          "Saito",
-          "Endo",
+          FL_I18N.L("MAFIA_YAMAMOTO"),
+          FL_I18N.L("MAFIA_KOBAYASHI"),
+          FL_I18N.L("MAFIA_MATSUDA"),
+          FL_I18N.L("MAFIA_KURODA"),
+          FL_I18N.L("MAFIA_ISHIKAWA"),
+          FL_I18N.L("MAFIA_MORI"),
+          FL_I18N.L("MAFIA_FUJITA"),
+          FL_I18N.L("MAFIA_OKADA"),
+          FL_I18N.L("MAFIA_TAKAHASHI"),
+          FL_I18N.L("CHURCH_NAKAMURA"),
+          FL_I18N.L("MAFIA_SAITO"),
+          FL_I18N.L("MAFIA_ENDO"),
         ],
       ],
     },
     o = [
-      "Forefingers",
+      FL_I18N.L("MAFIA_FOREFINGERS"),
       "Pigeon-Toes",
-      "Porks",
-      "Gaspipe",
-      "Eggs",
-      "Knuckles",
-      "Two Times",
-      "Meatball",
-      "Cannoli",
-      "Bones",
-      "Smiles",
-      "Lefty",
-      "Chin",
-      "Sideburns",
-      "Biscotti",
-      "Ravioli",
-      "Slick",
-      "Tiny",
-      "Peaches",
-      "Noodles",
-      "Sunglasses",
-      "Tic Tac",
-      "Pinky",
-      "Spaghetti",
-      "Toothpick",
-      "Ziti",
+      FL_I18N.L("MAFIA_PORKS"),
+      FL_I18N.L("MAFIA_GASPIPE"),
+      FL_I18N.L("ACCOUNT_MARKET_EGGS"),
+      FL_I18N.L("CRIME_AND_KNUCKLES"),
+      FL_I18N.L("MAFIA_TWO_TIMES"),
+      FL_I18N.L("MAFIA_MEATBALL"),
+      FL_I18N.L("MAFIA_CANNOLI"),
+      FL_I18N.L("CRIME_AND_BONES"),
+      FL_I18N.L("MAFIA_SMILES"),
+      FL_I18N.L("MARKET_HORSES_LEFTY"),
+      FL_I18N.L("MAFIA_CHIN"),
+      FL_I18N.L("MAFIA_SIDEBURNS"),
+      FL_I18N.L("MAFIA_BISCOTTI"),
+      FL_I18N.L("MAFIA_RAVIOLI"),
+      FL_I18N.L("MAFIA_SLICK"),
+      FL_I18N.L("AVATAR_AND_TINY"),
+      FL_I18N.L("ACCOUNT_MARKET_PEACHES"),
+      FL_I18N.L("MAFIA_NOODLES"),
+      FL_I18N.L("MONEY_AND_SUNGLASSES"),
+      FL_I18N.L("MAFIA_TIC_TAC"),
+      FL_I18N.L("MAFIA_PINKY"),
+      FL_I18N.L("MAFIA_SPAGHETTI"),
+      FL_I18N.L("MAFIA_TOOTHPICK"),
+      FL_I18N.L("MAFIA_ZITI"),
     ],
     i = [
-      "the Cheek",
-      "the Tickler",
-      "the Bull",
-      "the Hook",
-      "the Butcher",
-      "the Weasel",
-      "the Snake",
-      "the Ghost",
-      "the Nose",
-      "the Shark",
-      "the Chin",
-      "the Accountant",
-      "the Barber",
-      "the Plumber",
-      "the Priest",
-      "the Duck",
-      "the Hammer",
-      "the Mule",
-      "the Baker",
-      "the Clam",
+      FL_I18N.L("MAFIA_THE_CHEEK"),
+      FL_I18N.L("MAFIA_THE_TICKLER"),
+      FL_I18N.L("MAFIA_THE_BULL"),
+      FL_I18N.L("MAFIA_THE_HOOK"),
+      FL_I18N.L("MAFIA_THE_BUTCHER"),
+      FL_I18N.L("MAFIA_THE_WEASEL"),
+      FL_I18N.L("MAFIA_THE_SNAKE"),
+      FL_I18N.L("MAFIA_THE_GHOST"),
+      FL_I18N.L("MAFIA_THE_NOSE"),
+      FL_I18N.L("MAFIA_THE_SHARK"),
+      FL_I18N.L("MAFIA_THE_CHIN"),
+      FL_I18N.L("MAFIA_THE_ACCOUNTANT"),
+      FL_I18N.L("MAFIA_THE_BARBER"),
+      FL_I18N.L("MAFIA_THE_PLUMBER"),
+      FL_I18N.L("MAFIA_THE_PRIEST"),
+      FL_I18N.L("MAFIA_THE_DUCK"),
+      FL_I18N.L("MAFIA_THE_HAMMER"),
+      FL_I18N.L("MAFIA_THE_MULE"),
+      FL_I18N.L("MAFIA_THE_BAKER"),
+      FL_I18N.L("MAFIA_THE_CLAM"),
     ],
     r = [
-      "Cascara Blanca",
-      "Little Nicky",
-      "Fat Tony",
-      "Sweet Pea",
-      "Mad Dog",
-      "Iceman",
-      "Lucky",
-      "Scarface",
-      "Sonny",
-      "Bugsy",
-      "Sugar",
-      "Fingers",
+      FL_I18N.L("MAFIA_CASCARA_BLANCA"),
+      FL_I18N.L("MAFIA_LITTLE_NICKY"),
+      FL_I18N.L("MAFIA_FAT_TONY"),
+      FL_I18N.L("MAFIA_SWEET_PEA"),
+      FL_I18N.L("MARKET_HORSES_MAD_DOG"),
+      FL_I18N.L("AVATAR_AND_ICEMAN"),
+      FL_I18N.L("KID_EVENTS_LUCKY"),
+      FL_I18N.L("MAFIA_SCARFACE"),
+      FL_I18N.L("MAFIA_SONNY"),
+      FL_I18N.L("MAFIA_BUGSY"),
+      FL_I18N.L("MAFIA_SUGAR"),
+      FL_I18N.L("MAFIA_FINGERS"),
     ],
     s = (e, t, a) => {
       const n = Math.random();
@@ -318,7 +318,7 @@
         : n < 0.62
           ? `${e} ${any(i)}`
           : n < 0.72 && a
-            ? `Big ${e}`
+            ? FL_I18N.L("MAFIA_BIG", { E: e })
             : n < 0.86
               ? `${e} "${any(r)}" ${t}`
               : `${e} ${c(any(i))} ${t}`;
@@ -334,15 +334,15 @@
     d = [0.1, 0.1, 0.25, 0.5, 0.75],
     h = (e, t, n) => {
       const o = a[n];
-      return ["Associate", "Soldier", o.capo, "Underboss", o.boss["f" === t ? 1 : 0]][e];
+      return [FL_I18N.L("JOBS_ASSOCIATE"), FL_I18N.L("AVATAR_AND_SOLDIER"), o.capo, FL_I18N.L("MAFIA_UNDERBOSS"), o.boss["f" === t ? 1 : 0]][e];
     },
     m = () => state.mafia,
     f = () => {
       const e = m();
       return !(!(e && e.active && state.job && state.job.mafia) || state.dead);
     },
-    y = (e = m()) => `${e.fam} Family`,
-    p = (e = m()) => `${e.fam} family`,
+    y = (e = m()) => FL_I18N.L("MAFIA_FAMILY", { FAM: e.fam }),
+    p = (e = m()) => FL_I18N.L("MAFIA_FAMILY_2", { FAM: e.fam }),
     g = (e) => Math.max(0, Math.min(100, Math.round(e))),
     $ = () => h(m().rank, PG(), m().syn),
     b = "#b3261e",
@@ -350,7 +350,7 @@
       `<div class="rel">${e} <i><u style="width:${t > 0 ? Math.max(t, 2) + "%" : "2px"};background:${t > 0 ? a || barCol(t) : "#555"}"></u></i></div>`,
     w = (e) => e.age + (state.age - e.at),
     v = (e) => e.nick || `${e.first} ${e.last}`,
-    S = (e) => ("f" === e.g ? "She" : "He"),
+    S = (e) => ("f" === e.g ? FL_I18N.L("LIFE_EVENTS_SHE") : "He"),
     T = (e) => ("f" === e.g ? "she" : "he"),
     C = (e) => ("f" === e.g ? "her" : "him"),
     I = (e) => ("f" === e.g ? "her" : "his");
@@ -390,46 +390,46 @@
     L = (e) => M().filter((t) => t.rank === e).length + (m().rank === e || m().pendingPromo === e ? 1 : 0),
     x = [99, 99, 3, 1, 1],
     E = [
-      "Gay Bar",
-      "Barber Shop",
-      "Laundromat",
-      "Pizzeria",
-      "Bakery",
-      "Nail Salon",
-      "Car Wash",
-      "Deli",
-      "Pawn Shop",
-      "Florist",
-      "Dry Cleaner",
-      "Bodega",
-      "Tattoo Parlor",
-      "Sushi Bar",
-      "Gym",
-      "Jewelry Store",
-      "Liquor Store",
-      "Diner",
-      "Butcher Shop",
-      "Nightclub",
-      "Hardware Store",
-      "Bowling Alley",
+      FL_I18N.L("MAFIA_GAY_BAR"),
+      FL_I18N.L("MAFIA_BARBER_SHOP"),
+      FL_I18N.L("MAFIA_LAUNDROMAT"),
+      FL_I18N.L("JOBS_PIZZERIA"),
+      FL_I18N.L("HOUSING_CARS_BAKERY"),
+      FL_I18N.L("22B_NIGHTLIFE_NAIL_SALON"),
+      FL_I18N.L("JOBS_CAR_WASH"),
+      FL_I18N.L("MAFIA_DELI"),
+      FL_I18N.L("MAFIA_PAWN_SHOP"),
+      FL_I18N.L("MAFIA_FLORIST"),
+      FL_I18N.L("MAFIA_DRY_CLEANER"),
+      FL_I18N.L("MAFIA_BODEGA"),
+      FL_I18N.L("MILEV_SEALS_TATTOO_PARLOR"),
+      FL_I18N.L("MAFIA_SUSHI_BAR"),
+      FL_I18N.L("JOBS_GYM"),
+      FL_I18N.L("JOBS_JEWELRY_STORE"),
+      FL_I18N.L("MAFIA_LIQUOR_STORE"),
+      FL_I18N.L("MAFIA_DINER"),
+      FL_I18N.L("JOBS_AND_BUTCHER_SHOP"),
+      FL_I18N.L("JOBS_NIGHTCLUB"),
+      FL_I18N.L("TIMBER_METALS_HARDWARE_STORE_2"),
+      FL_I18N.L("JOBS_BOWLING_ALLEY"),
     ],
     H = [
-      "Wild",
-      "Golden",
-      "Lucky",
-      "Happy",
-      "Royal",
-      "Sunny",
-      "Little",
-      "Big",
-      "Old",
-      "Blue",
-      "Red",
-      "Silver",
-      "Crazy",
-      "Sweet",
-      "Downtown",
-      "Classic",
+      FL_I18N.L("FERTILITY_AND_WILD"),
+      FL_I18N.L("JOBS_AND_GOLDEN"),
+      FL_I18N.L("KID_EVENTS_LUCKY"),
+      FL_I18N.L("JOBS_AND_HAPPY"),
+      FL_I18N.L("AVATAR_AND_ROYAL"),
+      FL_I18N.L("JOBS_AND_SUNNY"),
+      FL_I18N.L("FERTILITY_AND_LITTLE"),
+      FL_I18N.L("CRIME_AND_BIG"),
+      FL_I18N.L("FERTILITY_AND_OLD"),
+      FL_I18N.L("JOBS_AND_BLUE"),
+      FL_I18N.L("MARKET_HORSES_RED"),
+      FL_I18N.L("AVATAR_AND_SILVER"),
+      FL_I18N.L("CRIME_AND_CRAZY"),
+      FL_I18N.L("MAFIA_SWEET"),
+      FL_I18N.L("MAFIA_DOWNTOWN"),
+      FL_I18N.L("AVATAR_AND_CLASSIC"),
     ];
   function N() {
     const e = chance(0.5) ? "m" : "f",
@@ -458,12 +458,12 @@
   function B(e) {
     if (state.dead) return;
     const t = e.you
-      ? `<div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${state.first} ${SURNAME}</span><span class="kind">You</span></div>`
+      ? `<div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${state.first} ${SURNAME}</span><span class="kind">${FL_I18N.L("JOBS_AND_YOU")}</span></div>`
       : e.person
-        ? `<div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${e.person.name}</span><span class="kind">${e.tag || "Crime"}</span></div>`
-        : `<div class="jm-tag" style="margin-top:12px">${e.tag || "Crime"}</div>`;
+        ? `<div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${e.person.name}</span><span class="kind">${e.tag || FL_I18N.L("SETUP_AND_CRIME")}</span></div>`
+        : `<div class="jm-tag" style="margin-top:12px">${e.tag || FL_I18N.L("SETUP_AND_CRIME")}</div>`;
     var a;
-    ev.innerHTML = `<div class="jcw">${e.close ? `<div class="jm-x" id="mfX" style="left:-14px;top:-14px">${X_RED}</div>` : ""}${t}\n      <h4><img src="${e.icon}" alt=""><span>${e.title}</span></h4>\n      ${e.lead ? `<div class="lead">${e.lead}</div>` : ""}\n      ${e.rows && e.rows.length ? `<table class="jc${e.leftRows ? " jc-left" : ""}"><tbody>${e.rows.map(([e, t]) => `<tr><td><b>${e}:</b> ${t}</td></tr>`).join("")}</tbody></table>` : ""}\n      ${e.bars && e.bars.length ? ((a = e.bars), `<div class="ev-bars">${a.map(([e, t, a]) => `<b>${e}</b><i><u style="width:${Math.max(t, 3)}%;background:${a || barCol(t)}"></u></i>`).join("")}</div>`) : ""}\n      ${e.html || ""}\n      ${(e.choices || []).map((e, t) => `<button class="jm-apply ev-btn" data-c="${t}">${e[0]}</button>`).join("")}\n      ${e.ok ? '<button class="jm-apply ev-btn hr-green" data-c="ok">OK</button>' : ""}\n      ${e.surprise ? '<div class="ev-surprise"><img src="emoji/1f3b2.png"><span>Surprise me!</span></div>' : ""}</div>`;
+    ev.innerHTML = `<div class="jcw">${e.close ? `<div class="jm-x" id="mfX" style="left:-14px;top:-14px">${X_RED}</div>` : ""}${t}\n      <h4><img src="${e.icon}" alt=""><span>${e.title}</span></h4>\n      ${e.lead ? `<div class="lead">${e.lead}</div>` : ""}\n      ${e.rows && e.rows.length ? `<table class="jc${e.leftRows ? " jc-left" : ""}"><tbody>${e.rows.map(([e, t]) => `<tr><td><b>${e}:</b> ${t}</td></tr>`).join("")}</tbody></table>` : ""}\n      ${e.bars && e.bars.length ? ((a = e.bars), `<div class="ev-bars">${a.map(([e, t, a]) => `<b>${e}</b><i><u style="width:${Math.max(t, 3)}%;background:${a || barCol(t)}"></u></i>`).join("")}</div>`) : ""}\n      ${e.html || ""}\n      ${(e.choices || []).map((e, t) => `<button class="jm-apply ev-btn" data-c="${t}">${e[0]}</button>`).join("")}\n      ${e.ok ? '<button class="jm-apply ev-btn hr-green" data-c="ok">OK</button>' : ""}\n      ${e.surprise ? `<div class="ev-surprise"><img src="emoji/1f3b2.png"><span>${FL_I18N.L("RELATIONSHIPS_AND_SURPRISE_ME")}</span></div>` : ""}</div>`;
     const n = ev.querySelector("canvas.ev-av");
     n && e.you
       ? n.getContext("2d").drawImage(document.querySelector(".phone > .profile canvas.avatar"), 0, 0)
@@ -500,7 +500,7 @@
     D = window.openSpecialCareers;
   function G() {
     syncProfile(),
-      (sTitle.textContent = "MAFIA"),
+      (sTitle.textContent = FL_I18N.L("MAFIA_MAFIA")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = window.openSpecialCareers),
@@ -517,18 +517,18 @@
             (function (t) {
               if (state.age < 18)
                 return notice(
-                  "Too young",
-                  "You must be at least 18 years old to join an organized crime syndicate.",
+                  FL_I18N.L("JOBS_AND_TOO_YOUNG_2"),
+                  FL_I18N.L("MAFIA_YOU_MUST_BE_AT_LEAST"),
                   null,
                   !0,
                 );
-              if (state.prison) return notice("Not now", "You can't join a syndicate from prison.", null, !0);
-              if (f()) return notice("Already a member", `You're already a member of the ${p()}.`, null, !0);
+              if (state.prison) return notice(FL_I18N.L("SPEND_EVENTS_NOT_NOW"), FL_I18N.L("MAFIA_YOU_CAN_T_JOIN_A"), null, !0);
+              if (f()) return notice(FL_I18N.L("ACCOUNT_MARKET_ALREADY_A_MEMBER"), FL_I18N.L("MAFIA_YOU_RE_ALREADY_A_MEMBER", { P: p() }), null, !0);
               const o = m();
               if (o && o.witsec)
                 return notice(
-                  "Witness Protection",
-                  "No syndicate will touch someone who testified against the mob.",
+                  FL_I18N.L("MAFIA_WITNESS_PROTECTION"),
+                  FL_I18N.L("MAFIA_NO_SYNDICATE_WILL_TOUCH_SOMEONE"),
                   null,
                   !0,
                 );
@@ -536,8 +536,8 @@
                 state.mfApp && state.mfApp[t] && state.mfApp[t].age === state.age ? state.mfApp[t] : null;
               if (i && i.tried)
                 return notice(
-                  "Not this year",
-                  `The ${i.fam} family already turned you away this year.`,
+                  FL_I18N.L("MAFIA_NOT_THIS_YEAR"),
+                  FL_I18N.L("MAFIA_THE_FAMILY_ALREADY_TURNED_YOU", { FAM: i.fam }),
                   null,
                   !0,
                 );
@@ -545,22 +545,22 @@
                 s = i ? i.noto : rint(35, 95);
               ((state.mfApp ||= {})[t] = { age: state.age, fam: r, noto: s }),
                 B({
-                  tag: "Crime",
+                  tag: FL_I18N.L("SETUP_AND_CRIME"),
                   icon: e(a[t].ico),
-                  title: `${r} Family`,
+                  title: FL_I18N.L("MAFIA_FAMILY_3", { R: r }),
                   close: !0,
-                  lead: `The ${r} family is looking for new associates. Prove you're worth their time.`,
+                  lead: FL_I18N.L("MAFIA_THE_FAMILY_IS_LOOKING_FOR", { R: r }),
                   rows: [
-                    ["Syndicate", `${r} Family`],
-                    ["Mob", a[t].t],
+                    [FL_I18N.L("MAFIA_SYNDICATE"), FL_I18N.L("MAFIA_FAMILY_3", { R: r })],
+                    [FL_I18N.L("MAFIA_MOB"), a[t].t],
                   ],
-                  bars: [["Notoriety", s, b]],
+                  bars: [[FL_I18N.L("CRIME_AND_NOTORIETY"), s, b]],
                   html:
                     W(
                       "mfMeth",
-                      "Pick your method:",
+                      FL_I18N.L("CRIME_AND_PICK_YOUR_METHOD"),
                       O.map((e) => e[0]),
-                    ) + '<button class="jm-apply ev-btn" id="mfTry">Try to join them</button>',
+                    ) + `<button class="jm-apply ev-btn" id="mfTry">${FL_I18N.L("MAFIA_TRY_TO_JOIN_THEM")}</button>`,
                   mount: (e, a) => {
                     e.querySelector("#mfTry").onclick = () => {
                       const e = q("mfMeth");
@@ -578,28 +578,28 @@
                           if (
                             (say(
                               a
-                                ? `I offered to ${n
+                                ? FL_I18N.L("MAFIA_I_OFFERED_TO_SO_THEY", { REPLACE: n
                                     .replace(/^Offer to /, "")
                                     .replace(/\btheir\b/, `the ${t} family's`)
-                                    .replace(/\bthem\b/, `the ${t} family`)} so they'd let me join.`
-                                : `I asked the ${t} family if I could join them.`,
+                                    .replace(/\bthem\b/, `the ${t} family`) })
+                                : FL_I18N.L("MAFIA_I_ASKED_THE_FAMILY_IF", { T: t }),
                             ),
                             s < r)
                           )
                             return J(e, t);
                           if (s < r + 0.14)
                             return (
-                              say(`The ${t} family put me on a trial period doing menial work.`),
+                              say(FL_I18N.L("MAFIA_THE_FAMILY_PUT_ME_ON", { T: t })),
                               notice(
-                                "Trial Period",
-                                `The ${t} family put you on a trial period doing menial work for them before making a decision.`,
+                                FL_I18N.L("MAFIA_TRIAL_PERIOD"),
+                                FL_I18N.L("MAFIA_THE_FAMILY_PUT_YOU_ON", { T: t }),
                                 () => {
                                   chance(0.6)
                                     ? J(e, t)
-                                    : (say(`The ${t} family decided I wasn't cut out for the life.`),
+                                    : (say(FL_I18N.L("MAFIA_THE_FAMILY_DECIDED_I_WASN", { T: t })),
                                       notice(
-                                        "Rejected",
-                                        `The ${t} family decided you aren't cut out for the life.`,
+                                        FL_I18N.L("LIFE_EVENTS_REJECTED"),
+                                        FL_I18N.L("MAFIA_THE_FAMILY_DECIDED_YOU_AREN", { T: t }),
                                       ));
                                 },
                                 !0,
@@ -612,19 +612,19 @@
                               (state.stats.Happiness = clamp(state.stats.Happiness - 10)),
                               hurt(),
                               renderStats(),
-                              say(`The ${t} family beat me up for wasting their time.`),
+                              say(FL_I18N.L("MAFIA_THE_FAMILY_BEAT_ME_UP", { T: t })),
                               notice(
-                                "Ouch",
-                                `The ${t} family didn't appreciate you showing up uninvited. They beat you up and told you to get lost.`,
+                                FL_I18N.L("RELATIONSHIPS_AND_OUCH"),
+                                FL_I18N.L("MAFIA_THE_FAMILY_DIDN_T_APPRECIATE", { T: t }),
                                 null,
                                 !0,
                               )
                             );
                           }
-                          say(`The ${t} family rejected me.`),
+                          say(FL_I18N.L("MAFIA_THE_FAMILY_REJECTED_ME", { T: t })),
                             notice(
-                              "Rejected",
-                              `The ${t} family isn't interested in taking you on.`,
+                              FL_I18N.L("LIFE_EVENTS_REJECTED"),
+                              FL_I18N.L("MAFIA_THE_FAMILY_ISN_T_INTERESTED", { T: t }),
                               null,
                               !0,
                             );
@@ -651,13 +651,13 @@
     );
   };
   const O = [
-    ["Ask nicely", 0],
-    ["Offer to relay messages", 0.04],
-    ["Offer to wash their cars", 0.03],
-    ["Offer to chauffeur them", 0.05],
-    ["Offer to tend their garden", 0.02],
-    ["Offer to wait tables at their restaurant", 0.04],
-    ["Offer to be their alibi", 0.07],
+    [FL_I18N.L("KID_EVENTS_ASK_NICELY"), 0],
+    [FL_I18N.L("MAFIA_OFFER_TO_RELAY_MESSAGES"), 0.04],
+    [FL_I18N.L("MAFIA_OFFER_TO_WASH_THEIR_CARS"), 0.03],
+    [FL_I18N.L("MAFIA_OFFER_TO_CHAUFFEUR_THEM"), 0.05],
+    [FL_I18N.L("MAFIA_OFFER_TO_TEND_THEIR_GARDEN"), 0.02],
+    [FL_I18N.L("MAFIA_OFFER_TO_WAIT_TABLES_AT"), 0.04],
+    [FL_I18N.L("MAFIA_OFFER_TO_BE_THEIR_ALIBI"), 0.07],
   ];
   function J(t, n) {
     const o = () => {
@@ -695,24 +695,24 @@
         z(),
         (SND.mfJoin.currentTime = 0),
         play("mfJoin"),
-        say(`I joined the ${n} family (${a[t].t}) as an associate.`);
+        say(FL_I18N.L("MAFIA_I_JOINED_THE_FAMILY_AS", { N: n, T: a[t].t }));
       const o = j();
       B({
         tag: h(4, o.g, t),
         person: P(o),
         icon: e(a[t].ico),
-        title: "Welcome",
-        lead: `${v(o)} has welcomed you into the ${n} family as an associate.<br><br>Make the Family money, keep your mouth shut, and you'll go far.`,
+        title: FL_I18N.L("ACCOUNT_MARKET_WELCOME_2"),
+        lead: `${FL_I18N.L("MAFIA_HAS_WELCOMED_YOU_INTO_THE", { V: v(o), N: n })}<br><br>${FL_I18N.L("MAFIA_MAKE_THE_FAMILY_MONEY_KEEP")}`,
         ok: () => {},
       });
     };
     if (state.job && !state.job.mafia) {
       const e = state.job;
       return iosConfirm(
-        "Confirm",
-        `Joining the ${n} family means leaving your job as ${e.t}. Continue?`,
+        FL_I18N.L("JOBS_AND_CONFIRM"),
+        FL_I18N.L("MAFIA_JOINING_THE_FAMILY_MEANS_LEAVING", { N: n, T: e.t }),
         () => {
-          say(`I quit my job as ${e.t} at ${e.emp}.`), (state.job = null), o();
+          say(FL_I18N.L("MAFIA_I_QUIT_MY_JOB_AS", { T: e.t, EMP: e.emp })), (state.job = null), o();
         },
       );
     }
@@ -725,7 +725,7 @@
     ((window.JOB_EVENTS ||= {})[n] ||= []),
       (state.job = {
         t: n,
-        c: "Mafia",
+        c: FL_I18N.L("JOBS_MAFIA"),
         emp: y(),
         pay: 0,
         icon: e(u[t.rank]),
@@ -755,21 +755,21 @@
         `<div class="row${i ? " dis" : ""}" data-mf="${e}"><img src="${t}" style="object-fit:contain"><div class="t"><b>${a}</b>${n}</div>${i ? "" : o}</div>`,
       o = Math.round(M().reduce((e, t) => e + t.rel, 0) / Math.max(1, M().length));
     (sList.innerHTML =
-      (t.ci ? n("ci", e("rat"), "Confidential Informant", k("Evidence", t.ci.ev, "#2fa03b")) : "") +
-      n("rank", e(u[t.rank]), $(), k("Notoriety", t.notoriety, b)) +
+      (t.ci ? n("ci", e("rat"), FL_I18N.L("MAFIA_CONFIDENTIAL_INFORMANT"), k(FL_I18N.L("MAFIA_EVIDENCE"), t.ci.ev, "#2fa03b")) : "") +
+      n("rank", e(u[t.rank]), $(), k(FL_I18N.L("CRIME_AND_NOTORIETY"), t.notoriety, b)) +
       n(
         "fam",
         e(a[t.syn].ico),
         `${y()} <span class="mf-type">(${a[t.syn].t})</span>`,
-        k("Standing", t.standing),
+        k(FL_I18N.L("MAFIA_STANDING"), t.standing),
       ) +
-      '<div class="sec">Activities</div>' +
-      n("family", e("family"), "Family", k("Relationship", o), CHEV) +
-      n("crime", e("crime"), "Crime", "<span>Generate income for the Family</span>", CHEV) +
-      n("inform", e("rat"), "Informant", "<span>Become a confidential informant</span>", DOTS, !!t.ci) +
-      n("leave", e("leave"), "Leave", "<span>Stop reporting to the Family</span>") +
-      n("promo", e("promotion"), "Promotion", "<span>Ask for a promotion</span>") +
-      n("work", e("work"), "Work Harder", "<span>Put in some extra effort</span>")),
+      `<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
+      n("family", e("family"), FL_I18N.L("KID_EVENTS_FAMILY"), k(FL_I18N.L("WAR_AND_RELATIONSHIP"), o), CHEV) +
+      n("crime", e("crime"), FL_I18N.L("SETUP_AND_CRIME"), `<span>${FL_I18N.L("MAFIA_GENERATE_INCOME_FOR_THE_FAMILY")}</span>`, CHEV) +
+      n("inform", e("rat"), FL_I18N.L("MAFIA_INFORMANT"), `<span>${FL_I18N.L("MAFIA_BECOME_A_CONFIDENTIAL_INFORMANT")}</span>`, DOTS, !!t.ci) +
+      n("leave", e("leave"), FL_I18N.L("MILEV_SEALS_LEAVE"), `<span>${FL_I18N.L("MAFIA_STOP_REPORTING_TO_THE_FAMILY")}</span>`) +
+      n("promo", e("promotion"), FL_I18N.L("MY_JOB_PROMOTION"), `<span>${FL_I18N.L("MAFIA_ASK_FOR_A_PROMOTION")}</span>`) +
+      n("work", e("work"), FL_I18N.L("WAR_AND_WORK_HARDER"), `<span>${FL_I18N.L("WAR_AND_PUT_IN_SOME_EXTRA_EFFORT")}</span>`)),
       (sList.scrollTop = 0),
       sList.querySelectorAll("[data-mf]").forEach(
         (t) =>
@@ -784,14 +784,14 @@
                   B({
                     you: !0,
                     icon: e("rat"),
-                    title: "Confidential Informant",
+                    title: FL_I18N.L("MAFIA_CONFIDENTIAL_INFORMANT"),
                     close: !0,
                     rows: [
-                      ["Target", y()],
-                      ["Time Remaining", `${n} year${1 === n ? "" : "s"}`],
-                      ["Pending Charges", a.J ? capFirst(a.J.crime) : "None"],
+                      [FL_I18N.L("MAFIA_TARGET"), y()],
+                      [FL_I18N.L("MAFIA_TIME_REMAINING"), FL_I18N.L("MAFIA_YEAR", { N: n, VALUE: 1 === n ? "" : "s" })],
+                      [FL_I18N.L("MAFIA_PENDING_CHARGES"), a.J ? capFirst(a.J.crime) : FL_I18N.L("JOBS_NONE")],
                     ],
-                    bars: [["Evidence", a.ev]],
+                    bars: [[FL_I18N.L("MAFIA_EVIDENCE"), a.ev]],
                   });
                 })();
               if ("rank" === n)
@@ -803,16 +803,16 @@
                     title: $(),
                     close: !0,
                     rows: [
-                      ["Syndicate", `${y()} (${a[t.syn].t})`],
-                      ["Rank", $()],
-                      ["Years in Syndicate", state.age - t.joined],
-                      ["Contributed This Year", usd(t.yearIncome)],
-                      ["Your Cut", `${Math.round(100 * d[t.rank])}%`],
-                      ["Made Member", t.oath ? "Yes" : "No"],
+                      [FL_I18N.L("MAFIA_SYNDICATE"), `${y()} (${a[t.syn].t})`],
+                      [FL_I18N.L("WAR_AND_RANK"), $()],
+                      [FL_I18N.L("MAFIA_YEARS_IN_SYNDICATE"), state.age - t.joined],
+                      [FL_I18N.L("MAFIA_CONTRIBUTED_THIS_YEAR"), usd(t.yearIncome)],
+                      [FL_I18N.L("MAFIA_YOUR_CUT"), `${Math.round(100 * d[t.rank])}%`],
+                      [FL_I18N.L("MAFIA_MADE_MEMBER"), t.oath ? FL_I18N.L("WAR_AND_YES") : FL_I18N.L("WAR_AND_NO")],
                     ],
                     bars: [
-                      ["Notoriety", t.notoriety, b],
-                      ["Standing", t.standing],
+                      [FL_I18N.L("CRIME_AND_NOTORIETY"), t.notoriety, b],
+                      [FL_I18N.L("MAFIA_STANDING"), t.standing],
                     ],
                   });
                 })();
@@ -822,24 +822,24 @@
                     n = j(),
                     o = M().length + 1;
                   B({
-                    tag: n ? h(4, n.g, t.syn) : "Crime",
+                    tag: n ? h(4, n.g, t.syn) : FL_I18N.L("SETUP_AND_CRIME"),
                     person: n ? P(n) : null,
                     icon: e(a[t.syn].ico),
                     title: y(),
                     close: !0,
                     rows: [
-                      ["Mob", a[t.syn].t],
-                      ["Leader", n ? v(n) : "Vacant"],
-                      ["Members", o],
-                      ["Lifetime Contribution", usd(t.life)],
+                      [FL_I18N.L("MAFIA_MOB"), a[t.syn].t],
+                      [FL_I18N.L("MAFIA_LEADER"), n ? v(n) : FL_I18N.L("MAFIA_VACANT")],
+                      [FL_I18N.L("WEB_AND_MEMBERS"), o],
+                      [FL_I18N.L("MAFIA_LIFETIME_CONTRIBUTION"), usd(t.life)],
                     ],
-                    bars: [["Your Standing", t.standing]],
+                    bars: [[FL_I18N.L("MAFIA_YOUR_STANDING"), t.standing]],
                   });
                 })();
               if ("family" === n) return U();
               if ("crime" === n)
                 return (
-                  (sTitle.textContent = "CRIME"),
+                  (sTitle.textContent = FL_I18N.L("CRIME_AND_CRIME")),
                   (sBack.onclick = K),
                   (sList.innerHTML = ae
                     .filter(([e]) => !("1800s" === state.era && "gta" === e))
@@ -871,19 +871,19 @@
                   ? (function () {
                       const e = m();
                       iosConfirm(
-                        "Confirm",
+                        FL_I18N.L("JOBS_AND_CONFIRM"),
                         e.oath
-                          ? `You took an oath to the ${p()}. Leaving a family you swore loyalty to is extremely dangerous. Leave anyway?`
-                          : `Are you sure you want to stop reporting to the ${p()}?`,
+                          ? FL_I18N.L("MAFIA_YOU_TOOK_AN_OATH_TO", { P: p() })
+                          : FL_I18N.L("MAFIA_ARE_YOU_SURE_YOU_WANT", { P: p() }),
                         () => {
                           screen.classList.remove("open");
                           const t = e.oath ? chance(0.35) : chance(0.85);
                           return (
-                            Te(`I stopped reporting to the ${p()}.`),
+                            Te(FL_I18N.L("MAFIA_I_STOPPED_REPORTING_TO_THE", { P: p() })),
                             t
                               ? notice(
-                                  "Out",
-                                  `You stopped reporting to the ${p()}.${e.oath ? " They let you walk away... for now." : ""}`,
+                                  FL_I18N.L("MAFIA_OUT"),
+                                  FL_I18N.L("MAFIA_YOU_STOPPED_REPORTING_TO_THE", { P: p(), VALUE: e.oath ? " They let you walk away... for now." : "" }),
                                   null,
                                   !0,
                                 )
@@ -891,8 +891,8 @@
                                 chance(0.35)
                                   ? queuePopup(Ke)
                                   : void notice(
-                                      "Marked",
-                                      `You walked away from the ${p()}. Word on the street is they aren't happy about it.`,
+                                      FL_I18N.L("MINING_AND_MARKED"),
+                                      FL_I18N.L("MAFIA_YOU_WALKED_AWAY_FROM_THE", { P: p() }),
                                       null,
                                       !0,
                                     ))
@@ -904,18 +904,18 @@
                     ? (function () {
                         const e = m(),
                           t = Y();
-                        if (4 === e.rank) return F("Promotion", `You're already the ${$()} of the ${p()}.`);
+                        if (4 === e.rank) return F(FL_I18N.L("MY_JOB_PROMOTION"), FL_I18N.L("MAFIA_YOU_RE_ALREADY_THE_OF", { VALUE: $(), P: p() }));
                         if (e.did.ask === state.age)
-                          return F("Promotion", "You already asked for a promotion this year.");
+                          return F(FL_I18N.L("MY_JOB_PROMOTION"), FL_I18N.L("MAFIA_YOU_ALREADY_ASKED_FOR_A"));
                         if (((e.did.ask = state.age), screen.classList.remove("open"), 0 === e.rank))
                           return e.standing >= 55 && state.age - e.joined >= 1
                             ? we()
                             : (say(
-                                "I asked for a promotion, but the family said I need to prove myself first.",
+                                FL_I18N.L("MAFIA_I_ASKED_FOR_A_PROMOTION"),
                               ),
                               notice(
-                                "Not yet",
-                                `${t ? v(t) : "Your superior"} told you to prove yourself to the ${p()} before asking to be made.`,
+                                FL_I18N.L("ACCOUNT_MARKET_NOT_YET"),
+                                FL_I18N.L("MAFIA_TOLD_YOU_TO_PROVE_YOURSELF", { V: t ? v(t) : FL_I18N.L("MAFIA_YOUR_SUPERIOR"), P: p() }),
                                 null,
                                 !0,
                               ));
@@ -928,20 +928,20 @@
                             (state.stats.Health = clamp(state.stats.Health - rint(10, 25))),
                             hurt(),
                             renderStats(),
-                            say("I asked for a promotion. The family roughed me up for my nerve."),
+                            say(FL_I18N.L("MAFIA_I_ASKED_FOR_A_PROMOTION_2")),
                             notice(
-                              "Know your place",
-                              `${t ? v(t) : "Your superior"} didn't like your nerve and had you roughed up.`,
+                              FL_I18N.L("MAFIA_KNOW_YOUR_PLACE"),
+                              FL_I18N.L("MAFIA_DIDN_T_LIKE_YOUR_NERVE", { V: t ? v(t) : FL_I18N.L("MAFIA_YOUR_SUPERIOR") }),
                               null,
                               !0,
                             )
                           );
-                        say("I asked for a promotion, but I was turned down."),
+                        say(FL_I18N.L("MAFIA_I_ASKED_FOR_A_PROMOTION_3")),
                           notice(
-                            "Denied",
+                            FL_I18N.L("RELATIONSHIPS_AND_DENIED"),
                             n
-                              ? `${t ? v(t) : "Your superior"} doesn't think you're ready for more responsibility yet.`
-                              : `There are no openings above you in the ${p()} right now.`,
+                              ? FL_I18N.L("MAFIA_DOESN_T_THINK_YOU_RE", { V: t ? v(t) : FL_I18N.L("MAFIA_YOUR_SUPERIOR") })
+                              : FL_I18N.L("MAFIA_THERE_ARE_NO_OPENINGS_ABOVE", { P: p() }),
                             null,
                             !0,
                           );
@@ -951,42 +951,42 @@
                           const e = m();
                           if (e.did.work === state.age)
                             return F(
-                              "Work Harder",
-                              `You already put in some extra effort for the ${p()} this year.`,
+                              FL_I18N.L("WAR_AND_WORK_HARDER"),
+                              FL_I18N.L("MAFIA_YOU_ALREADY_PUT_IN_SOME", { P: p() }),
                             );
                           (e.did.work = state.age),
                             (e.standing = g(e.standing + rint(2, 6))),
                             (state.job.perf = e.standing),
                             (state.job.worked = !0),
                             F(
-                              "Work Harder",
-                              `You went the extra mile for the ${p()} this year.`,
-                              `I worked harder for the ${p()}.`,
+                              FL_I18N.L("WAR_AND_WORK_HARDER"),
+                              FL_I18N.L("MAFIA_YOU_WENT_THE_EXTRA_MILE", { P: p() }),
+                              FL_I18N.L("MAFIA_I_WORKED_HARDER_FOR_THE", { P: p() }),
                             );
                         })()
                       : void 0;
               B({
-                tag: "Crime",
+                tag: FL_I18N.L("SETUP_AND_CRIME"),
                 icon: e("rat"),
-                title: "Informant",
+                title: FL_I18N.L("MAFIA_INFORMANT"),
                 surprise: !0,
-                lead: `You're thinking about going to the authorities and offering to become a confidential informant against the ${p()}.<br><br>What will you do?`,
+                lead: `${FL_I18N.L("MAFIA_YOU_RE_THINKING_ABOUT_GOING", { P: p() })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
                 choices: [
                   [
-                    "Contact the authorities",
+                    FL_I18N.L("MAFIA_CONTACT_THE_AUTHORITIES"),
                     () => {
                       if (
                         (screen.classList.remove("open"),
                         ((state.record || 0) > 10 && chance(0.6)) || chance(0.2))
                       )
                         return (
-                          say("I offered to become a police informant, but they turned me down."),
-                          notice("Rejected", "The police aren't interested in working with you.", null, !0)
+                          say(FL_I18N.L("MAFIA_I_OFFERED_TO_BECOME_A")),
+                          notice(FL_I18N.L("LIFE_EVENTS_REJECTED"), FL_I18N.L("MAFIA_THE_POLICE_AREN_T_INTERESTED"), null, !0)
                         );
                       Ye(null, Ce());
                     },
                   ],
-                  ["Never mind", () => {}],
+                  [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => {}],
                 ],
               });
             }
@@ -1006,8 +1006,8 @@
       a = t.find((e) => 4 === e.rank),
       n = t.filter((e) => e !== a),
       o = (t) =>
-        `<div class="row" data-mm="${t.id}"><i class="face" data-mmf="${t.id}"></i><div class="t"><b>${v(t)} <em class="mf-r">(${h(t.rank, t.g, e.syn)})</em></b>${k("Relationship", t.rel)}</div>${CHEV}</div>`;
-    (sList.innerHTML = (a ? o(a) : "") + '<div class="sec">Family</div>' + n.map(o).join("")),
+        `<div class="row" data-mm="${t.id}"><i class="face" data-mmf="${t.id}"></i><div class="t"><b>${v(t)} <em class="mf-r">(${h(t.rank, t.g, e.syn)})</em></b>${k(FL_I18N.L("WAR_AND_RELATIONSHIP"), t.rel)}</div>${CHEV}</div>`;
+    (sList.innerHTML = (a ? o(a) : "") + `<div class="sec">${FL_I18N.L("KID_EVENTS_FAMILY")}</div>` + n.map(o).join("")),
       sList.querySelectorAll("i.face").forEach((t) => {
         const a = e.members.find((e) => e.id === +t.dataset.mmf);
         t.replaceWith(npcFace(a.look, a.g, w(a), moodOf(a.rel), "face"));
@@ -1025,18 +1025,18 @@
     const s = (e, t, a, n, o) =>
       `<div class="row sm${o ? " dis" : ""}" data-ma="${e}"><img src="${t}" style="object-fit:contain"><div class="t"><b>${a}</b><span>${n}</span></div>${o ? "" : DOTS}</div>`;
     (sList.innerHTML =
-      `<div class="row" data-ma="prof"><i class="face" id="mfFace"></i><div class="t"><b>${v(o)}</b>${k("Relationship", o.rel)}</div>${DOTS}</div><div class="sec">Activities</div>` +
-      s("talk", "school/ui-talk.png", "Conversation", `Have a conversation with ${r}`) +
-      s("compliment", "school/ui-compliment.png", "Compliment", `Pay ${r} a compliment`) +
-      s("befriend", "school/ui-befriend.png", "Befriend", `Befriend ${r}`) +
-      s("gift", "school/ui-gift.png", "Gift", `Give ${r} a gift`) +
-      s("time", "rel/time.png", "Spend Time", `Spend time with ${r}`) +
-      s("hookup", "occ/cw-hookup.png", "Hook Up", `Hook up with ${r}`) +
-      s("insult", "school/ui-insult.png", "Insult", `Insult ${r}`) +
-      s("expose", e("mouse"), "Expose", `Accuse ${r} of being a rat`) +
-      (n.ci ? s("snitch", "emoji/1f4dd.png", "Snitch", `Collect evidence against ${r}`) : "") +
-      s("whack", e("gun"), "Whack", `Whack ${r}`) +
-      (n.rank >= 2 ? s("contract", e("family"), "Contract", `Order a hit on ${r}`) : "")),
+      `<div class="row" data-ma="prof"><i class="face" id="mfFace"></i><div class="t"><b>${v(o)}</b>${k(FL_I18N.L("WAR_AND_RELATIONSHIP"), o.rel)}</div>${DOTS}</div><div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
+      s("talk", "school/ui-talk.png", FL_I18N.L("WAR_AND_CONVERSATION"), FL_I18N.L("MAFIA_HAVE_A_CONVERSATION_WITH", { R: r })) +
+      s("compliment", "school/ui-compliment.png", FL_I18N.L("COWORKER_EVENTS_COMPLIMENT"), FL_I18N.L("MAFIA_PAY_A_COMPLIMENT", { R: r })) +
+      s("befriend", "school/ui-befriend.png", FL_I18N.L("WAR_AND_BEFRIEND"), FL_I18N.L("MAFIA_BEFRIEND", { R: r })) +
+      s("gift", "school/ui-gift.png", FL_I18N.L("WAR_AND_GIFT"), FL_I18N.L("MAFIA_GIVE_A_GIFT", { R: r })) +
+      s("time", "rel/time.png", FL_I18N.L("WAR_AND_SPEND_TIME"), FL_I18N.L("MAFIA_SPEND_TIME_WITH", { R: r })) +
+      s("hookup", "occ/cw-hookup.png", FL_I18N.L("WAR_AND_HOOK_UP"), FL_I18N.L("MAFIA_HOOK_UP_WITH", { R: r })) +
+      s("insult", "school/ui-insult.png", FL_I18N.L("WAR_AND_INSULT"), FL_I18N.L("MAFIA_INSULT", { R: r })) +
+      s("expose", e("mouse"), FL_I18N.L("MAFIA_EXPOSE"), FL_I18N.L("MAFIA_ACCUSE_OF_BEING_A_RAT", { R: r })) +
+      (n.ci ? s("snitch", "emoji/1f4dd.png", FL_I18N.L("COWORKER_EVENTS_SNITCH"), FL_I18N.L("MAFIA_COLLECT_EVIDENCE_AGAINST", { R: r })) : "") +
+      s("whack", e("gun"), FL_I18N.L("MAFIA_WHACK"), FL_I18N.L("MAFIA_WHACK_2", { R: r })) +
+      (n.rank >= 2 ? s("contract", e("family"), FL_I18N.L("MAFIA_CONTRACT"), FL_I18N.L("MAFIA_ORDER_A_HIT_ON", { R: r })) : "")),
       document.getElementById("mfFace").replaceWith(npcFace(o.look, o.g, w(o), moodOf(o.rel), "face")),
       (sList.scrollTop = 0);
     const c = () => _(t);
@@ -1049,15 +1049,15 @@
               tag: i,
               person: P(o),
               icon: e(a[n.syn].ico),
-              title: "Profile",
+              title: FL_I18N.L("WAR_AND_PROFILE"),
               close: !0,
               rows: [
-                ["Name", v(o)],
-                ["Rank", i],
-                ["Gender", "f" === o.g ? "Female" : "Male"],
-                ["Age", w(o)],
+                [FL_I18N.L("WAR_AND_NAME"), v(o)],
+                [FL_I18N.L("WAR_AND_RANK"), i],
+                [FL_I18N.L("WAR_AND_GENDER_2"), "f" === o.g ? FL_I18N.L("WAR_AND_FEMALE") : FL_I18N.L("WAR_AND_MALE")],
+                [FL_I18N.L("GAME_HTML_AGE"), w(o)],
               ],
-              bars: [["Relationship", o.rel]],
+              bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), o.rel]],
             });
           if (["talk", "compliment", "gift", "time", "insult"].includes(r))
             return (
@@ -1070,47 +1070,47 @@
             return o.rel >= 40 && chance(0.4 + o.rel / 200)
               ? ((o.rel = clamp(o.rel + 10)),
                 addFriend({ first: o.first, last: o.last, g: o.g, look: o.look, age: w(o) }, o.rel),
-                F("New Friend", `You are now friends with ${v(o)}!`, `${v(o)} agreed to be my friend.`))
+                F(FL_I18N.L("WAR_AND_NEW_FRIEND"), FL_I18N.L("MAFIA_YOU_ARE_NOW_FRIENDS_WITH", { V: v(o) }), FL_I18N.L("MAFIA_AGREED_TO_BE_MY_FRIEND", { V: v(o) })))
               : ((o.rel = clamp(o.rel - 5)),
                 F(
-                  "Rejected",
-                  `${v(o)} doesn't want to be your friend.`,
-                  `${v(o)} didn't want to be my friend.`,
+                  FL_I18N.L("LIFE_EVENTS_REJECTED"),
+                  FL_I18N.L("MAFIA_DOESN_T_WANT_TO_BE", { V: v(o) }),
+                  FL_I18N.L("MAFIA_DIDN_T_WANT_TO_BE", { V: v(o) }),
                 ));
           if ("hookup" === r) {
             return (o.g !== PG() || chance(0.15)) && o.rel >= 35 && chance(0.35 + o.rel / 250)
               ? ((o.rel = clamp(o.rel + 8)),
                 (state.stats.Happiness = clamp(state.stats.Happiness + 6)),
-                F("Hook Up", `You hooked up with ${v(o)}.`, `I hooked up with ${v(o)} from the ${p()}.`))
+                F(FL_I18N.L("WAR_AND_HOOK_UP"), FL_I18N.L("MAFIA_YOU_HOOKED_UP_WITH", { V: v(o) }), FL_I18N.L("MAFIA_I_HOOKED_UP_WITH_FROM", { V: v(o), P: p() })))
               : ((o.rel = clamp(o.rel - rint(5, 12))),
                 F(
-                  "Rejected",
-                  `${v(o)} turned you down.`,
-                  `I tried to hook up with ${v(o)}, but ${T(o)} said no.`,
+                  FL_I18N.L("LIFE_EVENTS_REJECTED"),
+                  FL_I18N.L("MAFIA_TURNED_YOU_DOWN", { V: v(o) }),
+                  FL_I18N.L("MAFIA_I_TRIED_TO_HOOK_UP", { V: v(o), T: T(o) }),
                 ));
           }
           return "expose" === r
-            ? iosConfirm("Confirm", `Accuse ${v(o)} of being a police informant?`, () =>
+            ? iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), FL_I18N.L("MAFIA_ACCUSE_OF_BEING_A_POLICE", { V: v(o) }), () =>
                 (function (e) {
                   const t = m(),
                     a = v(e);
                   if ((screen.classList.remove("open"), t.did["exp" + e.id] === state.age))
-                    return F("Expose", `You already accused ${a} this year.`);
+                    return F(FL_I18N.L("MAFIA_EXPOSE"), FL_I18N.L("MAFIA_YOU_ALREADY_ACCUSED_THIS_YEAR", { A: a }));
                   if (((t.did["exp" + e.id] = state.age), e.rat))
                     return (
-                      X(e, "exposed as a rat"),
+                      X(e, FL_I18N.L("MAFIA_EXPOSED_AS_A_RAT")),
                       (t.standing = g(t.standing + rint(10, 18))),
                       (t.notoriety = g(t.notoriety + 4)),
                       (t.heat = Math.max(0, t.heat - 40)),
-                      say(`I exposed ${a} as a police informant. The family took care of ${C(e)}.`),
+                      say(FL_I18N.L("MAFIA_I_EXPOSED_AS_A_POLICE", { A: a, C: C(e) })),
                       "function" == typeof showAchievement &&
                         setTimeout(
-                          () => showAchievement("Rat Spotter", "Expose a rat in your Mafia family"),
+                          () => showAchievement(FL_I18N.L("MAFIA_RAT_SPOTTER"), FL_I18N.L("MAFIA_EXPOSE_A_RAT_IN_YOUR")),
                           700,
                         ),
                       notice(
-                        "Rat Spotter",
-                        `You were right! ${a} was a police informant.<br><br>The ${p()} took care of ${C(e)}, and they won't forget your loyalty.`,
+                        FL_I18N.L("MAFIA_RAT_SPOTTER"),
+                        `${FL_I18N.L("MAFIA_YOU_WERE_RIGHT_WAS_A", { A: a })}<br><br>${FL_I18N.L("MAFIA_THE_TOOK_CARE_OF_AND", { P: p(), C: C(e) })}`,
                         null,
                         !0,
                       )
@@ -1118,30 +1118,30 @@
                   if (
                     ((e.rel = 0),
                     (t.standing = g(t.standing - rint(8, 15))),
-                    say(`I accused ${a} of being a rat, but ${T(e)} wasn't.`),
+                    say(FL_I18N.L("MAFIA_I_ACCUSED_OF_BEING_A", { A: a, T: T(e) })),
                     chance(0.3))
                   ) {
                     const e = j(),
                       t = rint(20, 45);
                     return chance(0.08)
-                      ? (say(`The ${p()} thought I was lying and killed me.`),
+                      ? (say(FL_I18N.L("MAFIA_THE_THOUGHT_I_WAS_LYING", { P: p() })),
                         setTimeout(
-                          () => die(`being whacked by the ${p()} for making false accusations`),
+                          () => die(FL_I18N.L("MAFIA_BEING_WHACKED_BY_THE_FOR", { P: p() })),
                           300,
                         ))
                       : ((state.stats.Health = clamp(state.stats.Health - t)),
                         hurt(),
                         renderStats(),
                         notice(
-                          "Liar",
-                          `${e ? v(e) : "The boss"} thinks you made the whole thing up. The family roughed you up to teach you a lesson.`,
+                          FL_I18N.L("RELATIONSHIPS_AND_LIAR"),
+                          FL_I18N.L("MAFIA_THINKS_YOU_MADE_THE_WHOLE", { V: e ? v(e) : FL_I18N.L("MAFIA_THE_BOSS") }),
                           null,
                           !0,
                         ));
                   }
                   notice(
-                    "Wrong",
-                    `${a} is not a rat. Now ${T(e)} has it out for you.`,
+                    FL_I18N.L("MAFIA_WRONG"),
+                    FL_I18N.L("MAFIA_IS_NOT_A_RAT_NOW", { A: a, T: T(e) }),
                     () => {
                       chance(0.4) && queuePopup(() => Q(e, "accuse"));
                     },
@@ -1157,27 +1157,27 @@
                   if (a.tried[e.id] === state.age)
                     return (
                       screen.classList.remove("open"),
-                      notice("Snitch", `You already tried to get information from ${n} this year.`, null, !0)
+                      notice(FL_I18N.L("COWORKER_EVENTS_SNITCH"), FL_I18N.L("MAFIA_YOU_ALREADY_TRIED_TO_GET", { N: n }), null, !0)
                     );
                   B({
                     tag: h(e.rank, e.g, t.syn),
                     person: P(e),
                     icon: Ae,
-                    title: "Snitch",
+                    title: FL_I18N.L("COWORKER_EVENTS_SNITCH"),
                     close: !0,
-                    lead: `Are you sure you want to secretly gather evidence against ${n}?<br><br>If ${T(e)} discovers what you're doing, ${T(e)} may report you to the Family.`,
+                    lead: `${FL_I18N.L("MAFIA_ARE_YOU_SURE_YOU_WANT_3", { N: n })}<br><br>${FL_I18N.L("MAFIA_IF_DISCOVERS_WHAT_YOU_RE", { T: T(e), T_2: T(e) })}`,
                     choices: [
-                      ["Collect evidence", () => Ee(e)],
-                      ["Never mind", () => {}],
+                      [FL_I18N.L("MAFIA_COLLECT_EVIDENCE"), () => Ee(e)],
+                      [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => {}],
                     ],
                   });
                 })(o)
               : "whack" === r
-                ? iosConfirm("Confirm", `Are you sure you want to whack ${v(o)}?`, () =>
+                ? iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), FL_I18N.L("MAFIA_ARE_YOU_SURE_YOU_WANT_2", { V: v(o) }), () =>
                     (function (e) {
                       const t = m(),
                         a = v(e);
-                      te("Whack", a, (n) => {
+                      te(FL_I18N.L("MAFIA_WHACK"), a, (n) => {
                         const o = n.replace("{v}", a);
                         if ((mischief(), chance(0.5 + t.notoriety / 300 - 0.05 * e.rank))) {
                           X(e, "whacked"),
@@ -1185,21 +1185,21 @@
                             play("mfShot"),
                             (t.notoriety = g(t.notoriety + rint(10, 18)));
                           const n = chance(0.3 + 0.08 * e.rank) && !e.rat;
-                          n && (t.standing = g(t.standing - rint(15, 30))), say(`I ${o}. ${S(e)} died.`);
+                          n && (t.standing = g(t.standing - rint(15, 30))), say(FL_I18N.L("MAFIA_I_DIED", { O: o, S: S(e) }));
                           const i = chance(0.12);
                           i && setTimeout(() => arrest("murder"), 900);
                           const r = t.rank < 4 ? j() || Y() : null,
                             s = n && r && !i && chance(0.4);
                           return notice(
-                            "Whacked",
-                            `You ${o}!<br><br>${S(e)} died.${n ? `<br><br>The ${p()} found out what you did and they're not happy.` : ""}`,
+                            FL_I18N.L("MAFIA_WHACKED"),
+                            `${FL_I18N.L("MAFIA_YOU", { O: o })}<br><br>${FL_I18N.L("MAFIA_DIED", { S: S(e), VALUE: n ? `<br><br>${FL_I18N.L("MAFIA_THE_FOUND_OUT_WHAT_YOU", { P: p() })}` : "" })}`,
                             s
                               ? () =>
                                   setTimeout(
                                     () =>
                                       le(r, {
-                                        did: `whacked ${a}, a member of the Family`,
-                                        cause: "whacking a member of",
+                                        did: FL_I18N.L("MAFIA_WHACKED_A_MEMBER_OF_THE", { A: a }),
+                                        cause: FL_I18N.L("MAFIA_WHACKING_A_MEMBER_OF"),
                                         decline: !0,
                                       }),
                                     400,
@@ -1208,10 +1208,10 @@
                             !0,
                           );
                         }
-                        say(`I tried to whack ${a}, but ${T(e)} survived.`),
+                        say(FL_I18N.L("MAFIA_I_TRIED_TO_WHACK_BUT", { A: a, T: T(e) })),
                           notice(
-                            "Botched",
-                            `You tried to whack ${a}, but ${T(e)} survived!`,
+                            FL_I18N.L("CRIME_AND_BOTCHED"),
+                            FL_I18N.L("MAFIA_YOU_TRIED_TO_WHACK_BUT", { A: a, T: T(e) }),
                             () => queuePopup(() => Q(e, "accuse")),
                             !0,
                           );
@@ -1224,47 +1224,47 @@
                         n = v(t),
                         o = M().filter((e) => e.rank < a.rank && e !== t);
                       if (!o.length)
-                        return F("Contract", "There is nobody beneath you to carry out the contract.");
+                        return F(FL_I18N.L("MAFIA_CONTRACT"), FL_I18N.L("MAFIA_THERE_IS_NOBODY_BENEATH_YOU"));
                       const i = any(o);
                       B({
                         tag: h(i.rank, i.g, a.syn),
                         person: P(i),
                         icon: e("family"),
-                        title: "Contract",
+                        title: FL_I18N.L("MAFIA_CONTRACT"),
                         close: !0,
-                        lead: `You're thinking about ordering ${v(i)} to whack ${n}.<br><br>What will you do?`,
+                        lead: `${FL_I18N.L("MAFIA_YOU_RE_THINKING_ABOUT_ORDERING", { V: v(i), N: n })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
                         choices: [
                           [
-                            "Order the hit",
+                            FL_I18N.L("MAFIA_ORDER_THE_HIT"),
                             () => (
                               screen.classList.remove("open"),
                               i.rel < 25 && chance(0.5)
                                 ? ((a.standing = g(a.standing - 5)),
                                   F(
-                                    "Refused",
-                                    `${v(i)} refused to carry out your contract.`,
-                                    `${v(i)} refused my contract on ${n}.`,
+                                    FL_I18N.L("ACCOUNT_SECURITY_REFUSED"),
+                                    FL_I18N.L("MAFIA_REFUSED_TO_CARRY_OUT_YOUR", { V: v(i) }),
+                                    FL_I18N.L("MAFIA_REFUSED_MY_CONTRACT_ON", { V: v(i), N: n }),
                                   ))
                                 : chance(0.6)
-                                  ? (X(t, "whacked on contract"),
+                                  ? (X(t, FL_I18N.L("MAFIA_WHACKED_ON_CONTRACT")),
                                     (a.notoriety = g(a.notoriety + rint(6, 12))),
                                     chance(0.06) &&
-                                      setTimeout(() => arrest("arranging a contract killing"), 900),
+                                      setTimeout(() => arrest(FL_I18N.L("CRIME_AND_ARRANGING_A_CONTRACT_KILLING")), 900),
                                     F(
-                                      "Job done",
-                                      `${v(i)} pulled off the hit on ${n}.`,
-                                      `I ordered ${v(i)} to whack ${n}. ${S(t)} is dead.`,
+                                      FL_I18N.L("CRIME_AND_JOB_DONE"),
+                                      FL_I18N.L("MAFIA_PULLED_OFF_THE_HIT_ON", { V: v(i), N: n }),
+                                      FL_I18N.L("MAFIA_I_ORDERED_TO_WHACK_IS", { V: v(i), N: n, S: S(t) }),
                                     ))
-                                  : (say(`${v(i)} botched my contract on ${n}.`),
+                                  : (say(FL_I18N.L("MAFIA_BOTCHED_MY_CONTRACT_ON", { V: v(i), N: n })),
                                     void notice(
-                                      "Botched",
-                                      `${v(i)} botched the hit on ${n}!`,
+                                      FL_I18N.L("CRIME_AND_BOTCHED"),
+                                      FL_I18N.L("MAFIA_BOTCHED_THE_HIT_ON", { V: v(i), N: n }),
                                       () => queuePopup(() => Q(t, "accuse")),
                                       !0,
                                     ))
                             ),
                           ],
-                          ["Never mind", () => {}],
+                          [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => {}],
                         ],
                       });
                     })(o)
@@ -1282,29 +1282,29 @@
         tag: h(t.rank, t.g, m().syn),
         person: { ...P(t), mood: "angry" },
         icon: e("angry"),
-        title: "Payback",
+        title: FL_I18N.L("LIFE_AND_PAYBACK"),
         surprise: !0,
-        lead: `${v(t)} hasn't forgotten how you ${"insult" === a ? "insulted" : "accused"} ${C(t)}, and has come to settle the score!<br><br>What will you do?`,
+        lead: `${FL_I18N.L("MAFIA_HASN_T_FORGOTTEN_HOW_YOU", { V: v(t), VALUE: "insult" === a ? "insulted" : "accused", C: C(t) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
-          ["Fight back", () => Z(t, 0.5)],
+          [FL_I18N.L("KID_EVENTS_FIGHT_BACK"), () => Z(t, 0.5)],
           [
-            "Apologize",
+            FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"),
             () => {
               chance(0.45)
                 ? ((t.rel = clamp(t.rel + 15)),
                   F(
-                    "Apology accepted",
-                    `${v(t)} accepted your apology. This time.`,
-                    `I apologized to ${v(t)}.`,
+                    FL_I18N.L("ROYALTY_AND_APOLOGY_ACCEPTED"),
+                    FL_I18N.L("MAFIA_ACCEPTED_YOUR_APOLOGY_THIS_TIME", { V: v(t) }),
+                    FL_I18N.L("MAFIA_I_APOLOGIZED_TO", { V: v(t) }),
                   ))
                 : Z(t, 0.3);
             },
           ],
           [
-            "Run for my life",
+            FL_I18N.L("CRIME_AND_RUN_FOR_MY_LIFE"),
             () =>
               chance(0.6)
-                ? F("Escaped", `You got away from ${v(t)}.`, `I ran away from ${v(t)}.`)
+                ? F(FL_I18N.L("MARKET_HORSES_ESCAPED"), FL_I18N.L("MAFIA_YOU_GOT_AWAY_FROM", { V: v(t) }), FL_I18N.L("MAFIA_I_RAN_AWAY_FROM", { V: v(t) }))
                 : Z(t, 0.25),
           ],
         ],
@@ -1314,41 +1314,41 @@
     if (chance(t + m().notoriety / 400))
       return (
         (m().notoriety = g(m().notoriety + 5)),
-        F("Victory", `You fought off ${v(e)}.`, `I fought off ${v(e)}.`)
+        F(FL_I18N.L("WAR_AND_VICTORY"), FL_I18N.L("MAFIA_YOU_FOUGHT_OFF", { V: v(e) }), FL_I18N.L("MAFIA_I_FOUGHT_OFF", { V: v(e) }))
       );
     if (chance(0.12))
-      return say(`${v(e)} killed me.`), setTimeout(() => die(`being whacked by ${v(e)}`), 300);
+      return say(FL_I18N.L("MAFIA_KILLED_ME", { V: v(e) })), setTimeout(() => die(FL_I18N.L("MAFIA_BEING_WHACKED_BY", { V: v(e) })), 300);
     const a = rint(15, 40);
     (state.stats.Health = clamp(state.stats.Health - a)),
       hurt(),
-      F("Beaten", `${v(e)} beat you badly.`, `${v(e)} beat me up.`);
+      F(FL_I18N.L("MAFIA_BEATEN"), FL_I18N.L("MAFIA_BEAT_YOU_BADLY", { V: v(e) }), FL_I18N.L("MAFIA_BEAT_ME_UP", { V: v(e) }));
   }
   window.openJobScreen = function () {
     return state.job && state.job.mafia && m() && m().active ? K() : V.apply(this, arguments);
   };
   const ee = [
-    ["Shoot Them", "shot {v}"],
-    ["Strangle Them", "strangled {v}"],
-    ["Car Bomb", "blew up {v} with a car bomb"],
-    ["Stab Them", "stabbed {v}"],
-    ["Poison Them", "poisoned {v}"],
-    ["Drown Them", "drowned {v}"],
-    ["Garrote Them", "garroted {v}"],
-    ["Hit Them With a Bat", "beat {v} with a baseball bat"],
+    [FL_I18N.L("MAFIA_SHOOT_THEM"), "shot {v}"],
+    [FL_I18N.L("CRIME_AND_STRANGLE_THEM"), "strangled {v}"],
+    [FL_I18N.L("MAFIA_CAR_BOMB"), "blew up {v} with a car bomb"],
+    [FL_I18N.L("CRIME_AND_STAB_THEM"), "stabbed {v}"],
+    [FL_I18N.L("CRIME_AND_POISON_THEM"), "poisoned {v}"],
+    [FL_I18N.L("CRIME_AND_DROWN_THEM"), "drowned {v}"],
+    [FL_I18N.L("MAFIA_GARROTE_THEM"), "garroted {v}"],
+    [FL_I18N.L("CRIME_AND_HIT_THEM_WITH_A_BAT"), "beat {v} with a baseball bat"],
   ];
   function te(t, a, n) {
     B({
-      tag: "Crime",
+      tag: FL_I18N.L("SETUP_AND_CRIME"),
       icon: e("gun"),
       title: t,
       close: !0,
-      lead: `How will you take care of ${a}?`,
+      lead: FL_I18N.L("MAFIA_HOW_WILL_YOU_TAKE_CARE", { A: a }),
       html:
         W(
           "mfWm",
-          "Pick your method:",
+          FL_I18N.L("CRIME_AND_PICK_YOUR_METHOD"),
           ee.map((e) => e[0]),
-        ) + '<button class="jm-apply ev-btn" id="mfWgo">Carry out the hit</button>',
+        ) + `<button class="jm-apply ev-btn" id="mfWgo">${FL_I18N.L("MAFIA_CARRY_OUT_THE_HIT")}</button>`,
       mount: (e, t) => {
         e.querySelector("#mfWgo").onclick = () => {
           const e = q("mfWm");
@@ -1358,14 +1358,14 @@
     });
   }
   const ae = [
-    ["bank", t("bank"), "Bank Robbery", "Rob a bank"],
-    ["burglary", t("raccoon"), "Burglary", "Burgle a home"],
-    ["extort", e("extortion"), "Extortion", "Extort a local business"],
-    ["gta", t("car-front"), "Grand Theft Auto", "Steal a car"],
-    ["pickpocket", t("jeans"), "Pickpocket", "Pickpocket a stranger"],
-    ["porch", t("jolly-roger"), "Porch Pirate", "Steal a neighbor's mail"],
-    ["shoplift", t("cart"), "Shoplift", "Steal something from a shop"],
-    ["train", t("locomotive"), "Train Robbery", "Rob a train"],
+    ["bank", t("bank"), FL_I18N.L("CRIME_AND_BANK_ROBBERY"), FL_I18N.L("CRIME_AND_ROB_A_BANK")],
+    ["burglary", t("raccoon"), FL_I18N.L("CRIME_AND_BURGLARY"), FL_I18N.L("CRIME_AND_BURGLE_A_HOME")],
+    ["extort", e("extortion"), FL_I18N.L("SCHOOL_EVENTS_EXTORTION"), FL_I18N.L("MAFIA_EXTORT_A_LOCAL_BUSINESS")],
+    ["gta", t("car-front"), FL_I18N.L("CRIME_AND_GRAND_THEFT_AUTO"), FL_I18N.L("CRIME_AND_STEAL_A_CAR")],
+    ["pickpocket", t("jeans"), FL_I18N.L("CRIME_AND_PICKPOCKET"), FL_I18N.L("CRIME_AND_PICKPOCKET_A_STRANGER")],
+    ["porch", t("jolly-roger"), FL_I18N.L("CRIME_AND_PORCH_PIRATE"), FL_I18N.L("CRIME_AND_STEAL_A_NEIGHBOR_S_MAIL")],
+    ["shoplift", t("cart"), FL_I18N.L("MAFIA_SHOPLIFT"), FL_I18N.L("MAFIA_STEAL_SOMETHING_FROM_A_SHOP")],
+    ["train", t("locomotive"), FL_I18N.L("CRIME_AND_TRAIN_ROBBERY"), FL_I18N.L("CRIME_AND_ROB_A_TRAIN")],
   ];
   const ne = () => m().notoriety / 500 + 0.02 * m().rank;
   function oe(t, a, n) {
@@ -1373,15 +1373,15 @@
       i = d[o.rank],
       r = Math.round(t * i);
     B({
-      tag: "Crime",
+      tag: FL_I18N.L("SETUP_AND_CRIME"),
       icon: e("money-bag"),
-      title: "Family Earnings",
+      title: FL_I18N.L("MAFIA_FAMILY_EARNINGS"),
       surprise: !0,
-      lead: `${n || `You made off with ${usd(t)} from ${a}!`}<br><br>Your crime family expects you to hand over a portion of your criminal earnings.<br><br>What will you do?`,
-      rows: [["Your Cut", `${Math.round(100 * i)}% (${usd(r)})`]],
+      lead: `${n || FL_I18N.L("MAFIA_YOU_MADE_OFF_WITH_FROM", { USD: usd(t), A: a })}<br><br>${FL_I18N.L("MAFIA_YOUR_CRIME_FAMILY_EXPECTS_YOU")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+      rows: [[FL_I18N.L("MAFIA_YOUR_CUT"), `${Math.round(100 * i)}% (${usd(r)})`]],
       choices: [
         [
-          "Contribute the earnings",
+          FL_I18N.L("MAFIA_CONTRIBUTE_THE_EARNINGS"),
           () => {
             (state.money += r),
               (o.yearIncome += t),
@@ -1390,17 +1390,17 @@
               (state.job.perf = o.standing),
               renderStats(),
               chaChing(),
-              say(`I contributed ${usd(t)} to the ${p()} and received ${usd(r)} for my work.`),
+              say(FL_I18N.L("MAFIA_I_CONTRIBUTED_TO_THE_AND", { USD: usd(t), P: p(), USD_2: usd(r) })),
               notice(
-                "The Family",
-                `You handed the ${p()} ${usd(t)} and received ${usd(r)} for your work.`,
+                FL_I18N.L("MAFIA_THE_FAMILY"),
+                FL_I18N.L("MAFIA_YOU_HANDED_THE_AND_RECEIVED", { P: p(), USD: usd(t), USD_2: usd(r) }),
                 null,
                 !0,
               );
           },
         ],
         [
-          "Keep the money",
+          FL_I18N.L("DEATH_AND_KEEP_THE_MONEY"),
           () => {
             (state.money += t),
               (o.skim += t),
@@ -1408,10 +1408,10 @@
               (state.job.perf = o.standing),
               renderStats(),
               chaChing(),
-              say(`I kept ${usd(t)} from ${a} for myself instead of giving it to the ${p()}.`),
+              say(FL_I18N.L("MAFIA_I_KEPT_FROM_FOR_MYSELF", { USD: usd(t), A: a, P: p() })),
               notice(
-                "Greedy",
-                `You kept all ${usd(t)} for yourself. Hopefully the ${p()} doesn't notice.`,
+                FL_I18N.L("MAFIA_GREEDY"),
+                FL_I18N.L("MAFIA_YOU_KEPT_ALL_FOR_YOURSELF", { USD: usd(t), P: p() }),
                 null,
                 !0,
               );
@@ -1425,7 +1425,7 @@
   };
   function re() {
     bankRobberyCard((e, t) => {
-      ie(rint(3, 7)), oe(e, `robbing ${t}`, `You successfully robbed ${t} and made off with ${usd(e)}!`);
+      ie(rint(3, 7)), oe(e, `robbing ${t}`, FL_I18N.L("MAFIA_YOU_SUCCESSFULLY_ROBBED_AND_MADE", { T: t, USD: usd(e) }));
     });
   }
   function se() {
@@ -1437,8 +1437,8 @@
       !mods.infiniteGTA && state.gtaCount >= 4)
     )
       return notice(
-        "Laying low",
-        "You've already stolen 4 cars this year. Every cop in town is looking for you, so lay low until next year.",
+        FL_I18N.L("CRIME_AND_LAYING_LOW"),
+        FL_I18N.L("CRIME_AND_YOU_VE_ALREADY_STOLEN_4"),
         null,
         !0,
       );
@@ -1449,14 +1449,14 @@
       e.has(carName(t)) || (e.add(carName(t)), a.push(t));
     }
     B({
-      tag: "Crime",
+      tag: FL_I18N.L("SETUP_AND_CRIME"),
       icon: t("car-front"),
-      title: "Grand Theft Auto",
+      title: FL_I18N.L("CRIME_AND_GRAND_THEFT_AUTO"),
       close: !0,
-      lead: "You see some vulnerable cars.",
+      lead: FL_I18N.L("MAFIA_YOU_SEE_SOME_VULNERABLE_CARS"),
       html:
-        W("mfCar", "Pick your vehicle:", a.map(carName)) +
-        '<button class="jm-apply ev-btn" id="mfGo">Steal it</button>',
+        W("mfCar", FL_I18N.L("MAFIA_PICK_YOUR_VEHICLE"), a.map(carName)) +
+        `<button class="jm-apply ev-btn" id="mfGo">${FL_I18N.L("CRIME_AND_STEAL_IT")}</button>`,
       mount: (e, n) => {
         e.querySelector("#mfGo").onclick = () => {
           const e = a[q("mfCar")],
@@ -1467,12 +1467,12 @@
             screen.classList.remove("open"),
             mischief(),
             state.gtaCount++,
-            say("I prowled the streets."),
+            say(FL_I18N.L("CRIME_AND_I_PROWLED_THE_STREETS")),
             chance(0.8))
           )
             return (
-              crimeSnd("Car"),
-              say(`I stole a ${o}.`),
+              crimeSnd(FL_I18N.L("SPEND_EVENTS_CAR")),
+              say(FL_I18N.L("MAFIA_I_STOLE_A", { O: o })),
               (i.notoriety = g(i.notoriety + rint(1, 3))),
               setTimeout(
                 () =>
@@ -1482,18 +1482,18 @@
                       o = Math.max(500, e.price),
                       i = Math.round(o * d[a.rank]);
                     B({
-                      tag: "Crime",
+                      tag: FL_I18N.L("SETUP_AND_CRIME"),
                       icon: t("car-front"),
-                      title: "Grand Theft Auto",
+                      title: FL_I18N.L("CRIME_AND_GRAND_THEFT_AUTO"),
                       surprise: !0,
-                      lead: `You successfully stole the ${n}!<br><br>The ${p()} expects you to turn it in. What will you do?`,
+                      lead: `${FL_I18N.L("MAFIA_YOU_SUCCESSFULLY_STOLE_THE", { N: n })}<br><br>${FL_I18N.L("MAFIA_THE_EXPECTS_YOU_TO_TURN", { P: p() })}`,
                       rows: [
-                        ["Car Value", usd(o)],
-                        ["Your Cut", `${usd(i)} (${Math.round(100 * d[a.rank])}%)`],
+                        [FL_I18N.L("MAFIA_CAR_VALUE"), usd(o)],
+                        [FL_I18N.L("MAFIA_YOUR_CUT"), `${usd(i)} (${Math.round(100 * d[a.rank])}%)`],
                       ],
                       choices: [
                         [
-                          "Turn it in to the Family",
+                          FL_I18N.L("MAFIA_TURN_IT_IN_TO_THE"),
                           () => {
                             (state.money += i),
                               (a.yearIncome += o),
@@ -1502,37 +1502,37 @@
                               (state.job.perf = a.standing),
                               renderStats(),
                               chaChing(),
-                              say(`I contributed the ${n} to the ${p()} and received ${usd(i)} for my work.`),
+                              say(FL_I18N.L("MAFIA_I_CONTRIBUTED_THE_TO_THE", { N: n, P: p(), USD: usd(i) })),
                               notice(
-                                "Let's go",
-                                `You contributed the ${n} to the ${p()} and received ${usd(i)} for your work.`,
+                                FL_I18N.L("CRIME_AND_LET_S_GO"),
+                                FL_I18N.L("MAFIA_YOU_CONTRIBUTED_THE_TO_THE", { N: n, P: p(), USD: usd(i) }),
                                 null,
                                 !0,
                               );
                           },
                         ],
                         [
-                          "Pocket the cash",
+                          FL_I18N.L("MAFIA_POCKET_THE_CASH"),
                           () => {
                             (state.money += o),
                               (a.skim += o),
                               renderStats(),
                               chaChing(),
                               say(
-                                `I sold the ${n} myself and pocketed ${usd(o)} instead of turning it in to the ${p()}.`,
+                                FL_I18N.L("MAFIA_I_SOLD_THE_MYSELF_AND", { N: n, USD: usd(o), P: p() }),
                               );
                             const e = Y();
                             notice(
                               "Cha-ching",
-                              `You sold the ${n} on the side and pocketed all ${usd(o)}.`,
+                              FL_I18N.L("MAFIA_YOU_SOLD_THE_ON_THE", { N: n, USD: usd(o) }),
                               () => {
                                 e &&
                                   chance(0.35) &&
                                   setTimeout(
                                     () =>
                                       le(e, {
-                                        did: `sold the ${n} behind the ${p()}'s back`,
-                                        cause: "stealing from",
+                                        did: FL_I18N.L("MAFIA_SOLD_THE_BEHIND_THE_S", { N: n, P: p() }),
+                                        cause: FL_I18N.L("MAFIA_STEALING_FROM"),
                                       }),
                                     400,
                                   );
@@ -1547,9 +1547,9 @@
                 250,
               )
             );
-          crimeSnd("Cops"),
-            say(`I tried to steal a ${o} but the cops showed up.`),
-            busted("grand theft auto", 3);
+          crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")),
+            say(FL_I18N.L("MAFIA_I_TRIED_TO_STEAL_A", { O: o })),
+            busted(FL_I18N.L("CRIME_AND_GRAND_THEFT_AUTO_2"), 3);
         };
       },
     });
@@ -1559,37 +1559,37 @@
     if (!f() || state.prison || !t.alive) return;
     const i = h(t.rank, t.g, o.syn),
       r = v(t);
-    say(`${r} asked to speak with me in ${I(t)} office.`);
+    say(FL_I18N.L("MAFIA_ASKED_TO_SPEAK_WITH_ME", { R: r, I: I(t) }));
     const s = [
       [
-        "Go to the office",
+        FL_I18N.L("MAFIA_GO_TO_THE_OFFICE"),
         () =>
           setTimeout(() => {
             (SND.mfShot.currentTime = 0),
               play("mfShot"),
-              say(`${r} shot me after finding out I ${n.did}.`),
+              say(FL_I18N.L("MAFIA_SHOT_ME_AFTER_FINDING_OUT", { R: r, DID: n.did })),
               B({
                 tag: i,
                 person: { ...P(t), mood: "angry" },
                 icon: e("gun"),
-                title: "Whacked",
-                lead: `${r} found out you ${n.did}.<br><br>As soon as you sat down, ${T(t)} pulled out a gun and shot you.`,
-                ok: () => die(`being shot by ${r} for ${n.cause} the ${p()}`),
+                title: FL_I18N.L("MAFIA_WHACKED"),
+                lead: `${FL_I18N.L("MAFIA_FOUND_OUT_YOU", { R: r, DID: n.did })}<br><br>${FL_I18N.L("MAFIA_AS_SOON_AS_YOU_SAT", { T: T(t) })}`,
+                ok: () => die(FL_I18N.L("MAFIA_BEING_SHOT_BY_FOR_THE", { R: r, CAUSE: n.cause, P: p() })),
               });
           }, 250),
       ],
     ];
     n.decline &&
       s.push([
-        "Decline",
+        FL_I18N.L("MILEV_GREENBERETS_DECLINE"),
         () => {
           (o.standing = g(o.standing - 20)),
             (t.rel = clamp(t.rel - 15)),
             (state.job.perf = o.standing),
             F(
-              "Declined",
-              `You told ${r} you couldn't make it. ${S(t)} won't forget that.`,
-              `I declined to meet ${r} in ${I(t)} office.`,
+              FL_I18N.L("CHURCH_DECLINED"),
+              FL_I18N.L("MAFIA_YOU_TOLD_YOU_COULDN_T", { R: r, S: S(t) }),
+              FL_I18N.L("MAFIA_I_DECLINED_TO_MEET_IN", { R: r, I: I(t) }),
             );
         },
       ]),
@@ -1597,77 +1597,77 @@
         tag: i,
         person: { ...P(t), mood: "angry" },
         icon: e(a[o.syn].ico),
-        title: "Office",
-        lead: `${r} wants to speak with you in ${I(t)} office.`,
+        title: FL_I18N.L("MAFIA_OFFICE"),
+        lead: FL_I18N.L("MAFIA_WANTS_TO_SPEAK_WITH_YOU", { R: r, I: I(t) }),
         choices: s,
       });
   }
   function ue() {
     const e = person(18, 80);
     B({
-      tag: "Crime",
+      tag: FL_I18N.L("SETUP_AND_CRIME"),
       icon: t("jeans"),
-      title: "Pickpocket",
+      title: FL_I18N.L("CRIME_AND_PICKPOCKET"),
       surprise: !0,
-      lead: `You spot ${e.first}, a ${e.age}-year-old ${e.kid}, with a wallet sticking out of ${"he" === e.he ? "his" : "her"} back pocket.`,
+      lead: FL_I18N.L("CRIME_AND_YOU_SPOT_A_YEAR_OLD", { FIRST: e.first, AGE: e.age, KID: e.kid, VALUE: "he" === e.he ? "his" : "her" }),
       choices: [
         [
-          "Grab the wallet",
+          FL_I18N.L("CRIME_AND_GRAB_THE_WALLET"),
           () => {
             if ((screen.classList.remove("open"), mischief(), chance(0.65 + ne())))
               return oe(rint(20, 600), `pickpocketing ${e.first}`);
             busted("pickpocketing", 1);
           },
         ],
-        ["Back out", () => say(`I chickened out of pickpocketing ${e.first}.`)],
+        [FL_I18N.L("CRIME_AND_BACK_OUT"), () => say(FL_I18N.L("CRIME_AND_I_CHICKENED_OUT_OF_PICKPOCKETING", { FIRST: e.first }))],
       ],
     });
   }
   function de() {
     B({
-      tag: "Crime",
+      tag: FL_I18N.L("SETUP_AND_CRIME"),
       icon: t("jolly-roger"),
-      title: "Porch Pirate",
+      title: FL_I18N.L("CRIME_AND_PORCH_PIRATE"),
       surprise: !0,
-      lead: "There's a package sitting on a neighbor's porch.",
+      lead: FL_I18N.L("MAFIA_THERE_S_A_PACKAGE_SITTING"),
       choices: [
         [
-          "Steal it",
+          FL_I18N.L("CRIME_AND_STEAL_IT"),
           () => {
             if ((screen.classList.remove("open"), mischief(), chance(0.75 + ne())))
-              return oe(rint(15, 500), "stealing a neighbor's package");
-            busted("mail theft", 1);
+              return oe(rint(15, 500), FL_I18N.L("MAFIA_STEALING_A_NEIGHBOR_S_PACKAGE"));
+            busted(FL_I18N.L("CRIME_AND_MAIL_THEFT"), 1);
           },
         ],
-        ["Leave it alone", () => say("I left my neighbor's package alone.")],
+        [FL_I18N.L("MILEV_RESCUESWIMMERS_LEAVE_IT_ALONE"), () => say(FL_I18N.L("CRIME_AND_I_LEFT_MY_NEIGHBOR_S"))],
       ],
     });
   }
   function he() {
     const e = [
-      ["a jewelry store", [500, 9e3], 0.35],
-      ["an electronics store", [300, 2500], 0.45],
-      ["a designer boutique", [400, 4e3], 0.45],
-      ["a liquor store", [50, 400], 0.65],
+      [FL_I18N.L("MAFIA_A_JEWELRY_STORE"), [500, 9e3], 0.35],
+      [FL_I18N.L("MAFIA_AN_ELECTRONICS_STORE"), [300, 2500], 0.45],
+      [FL_I18N.L("MAFIA_A_DESIGNER_BOUTIQUE"), [400, 4e3], 0.45],
+      [FL_I18N.L("MAFIA_A_LIQUOR_STORE"), [50, 400], 0.65],
       ["a pharmacy", [40, 600], 0.6],
     ];
     B({
-      tag: "Crime",
+      tag: FL_I18N.L("SETUP_AND_CRIME"),
       icon: t("cart"),
-      title: "Shoplift",
+      title: FL_I18N.L("MAFIA_SHOPLIFT"),
       close: !0,
-      lead: "Which store do you want to steal from?",
+      lead: FL_I18N.L("CRIME_AND_WHICH_STORE_DO_YOU_WANT"),
       html:
         W(
           "mfShop",
-          "Pick a store:",
+          FL_I18N.L("MAFIA_PICK_A_STORE"),
           e.map((e) => e[0].replace(/^an? /, "").replace(/^./, (e) => e.toUpperCase())),
-        ) + '<button class="jm-apply ev-btn" id="mfGo">Steal something</button>',
+        ) + `<button class="jm-apply ev-btn" id="mfGo">${FL_I18N.L("MAFIA_STEAL_SOMETHING")}</button>`,
       mount: (t, a) => {
         t.querySelector("#mfGo").onclick = () => {
           const [t, [n, o], i] = e[q("mfShop")];
           if ((a(), screen.classList.remove("open"), mischief(), chance(i + ne())))
-            return oe(rint(n, o), `shoplifting from ${t}`);
+            return oe(rint(n, o), FL_I18N.L("MAFIA_SHOPLIFTING_FROM", { T: t }));
           busted("shoplifting", 1);
         };
       },
@@ -1675,23 +1675,23 @@
   }
   function me() {
     const e = [
-      ["Morning", 0.18, 1],
-      ["Afternoon", 0.22, 1.2],
-      ["Evening", 0.28, 1.5],
-      ["Midnight", 0.34, 2],
+      [FL_I18N.L("MONEY_AND_MORNING"), 0.18, 1],
+      [FL_I18N.L("MAFIA_AFTERNOON"), 0.22, 1.2],
+      [FL_I18N.L("MAFIA_EVENING"), 0.28, 1.5],
+      [FL_I18N.L("AVATAR_AND_MIDNIGHT"), 0.34, 2],
     ];
     B({
-      tag: "Crime",
+      tag: FL_I18N.L("SETUP_AND_CRIME"),
       icon: t("locomotive"),
-      title: "Train Robbery",
+      title: FL_I18N.L("CRIME_AND_TRAIN_ROBBERY"),
       close: !0,
-      lead: "A cargo train full of valuables is passing through town. Timing is everything.",
+      lead: FL_I18N.L("MAFIA_A_CARGO_TRAIN_FULL_OF"),
       html:
         W(
           "mfTime",
-          "Pick your time:",
+          FL_I18N.L("SPIRITS_AND_PICK_YOUR_TIME"),
           e.map((e) => e[0]),
-        ) + '<button class="jm-apply ev-btn" id="mfGo">Rob the train</button>',
+        ) + `<button class="jm-apply ev-btn" id="mfGo">${FL_I18N.L("MAFIA_ROB_THE_TRAIN")}</button>`,
       mount: (t, a) => {
         t.querySelector("#mfGo").onclick = () => {
           const [t, n, o] = e[q("mfTime")];
@@ -1699,11 +1699,11 @@
             (a(),
             screen.classList.remove("open"),
             mischief(),
-            say(`I tried to rob a train in the ${t.toLowerCase()}.`),
+            say(FL_I18N.L("MAFIA_I_TRIED_TO_ROB_A", { TO_LOWER_CASE: t.toLowerCase() })),
             chance(n + ne()))
           )
-            return ie(rint(3, 6)), oe(100 * Math.round((rint(8e4, 9e5) * o) / 100), "robbing a train");
-          crimeSnd("Cops"), busted("train robbery", 4);
+            return ie(rint(3, 6)), oe(100 * Math.round((rint(8e4, 9e5) * o) / 100), FL_I18N.L("MAFIA_ROBBING_A_TRAIN"));
+          crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")), busted(FL_I18N.L("MARKET_HORSES_TRAIN_ROBBERY"), 4);
         };
       },
     });
@@ -1711,18 +1711,19 @@
   function fe() {
     const t = R();
     B({
-      tag: "Crime",
+      tag: FL_I18N.L("SETUP_AND_CRIME"),
       icon: e("extortion"),
-      title: "Extortion",
+      title: FL_I18N.L("SCHOOL_EVENTS_EXTORTION"),
       close: !0,
-      lead: "Extort a local business out of some of their profits today!",
+      lead: FL_I18N.L("MAFIA_EXTORT_A_LOCAL_BUSINESS_OUT"),
       html:
         W(
           "mfBiz",
-          "Pick your victim:",
+          FL_I18N.L("CRIME_AND_PICK_YOUR_VICTIM"),
           t.map((e) => `${e.name} (${e.type})`),
         ) +
-        `<div class="gm-row"><span class="hr-lab" style="margin:0">Amount</span><b id="mfAmt">${usd(100)}</b></div>\n         <input type="range" class="gm-range" id="mfRange" min="100" max="25000" step="100" value="100"><button class="jm-apply ev-btn" id="mfGo">Extort them</button>`,
+        `<div class="gm-row"><span class="hr-lab" style="margin:0">${FL_I18N.L("RELATIONSHIPS_AND_AMOUNT")}</span><b id="mfAmt">${usd(100)}</b></div>
+         <input type="range" class="gm-range" id="mfRange" min="100" max="25000" step="100" value="100"><button class="jm-apply ev-btn" id="mfGo">${FL_I18N.L("MAFIA_EXTORT_THEM")}</button>`,
       mount: (e, a) => {
         const n = e.querySelector("#mfRange");
         (n.oninput = () => (e.querySelector("#mfAmt").textContent = usd(+n.value))),
@@ -1730,7 +1731,7 @@
             const e = t[q("mfBiz")],
               o = +n.value;
             if ((a(), screen.classList.remove("open"), e.last === state.age))
-              return notice("Extortion", `You've already shaken down ${e.name} this year.`, null, !0);
+              return notice(FL_I18N.L("SCHOOL_EVENTS_EXTORTION"), FL_I18N.L("MAFIA_YOU_VE_ALREADY_SHAKEN_DOWN", { NAME: e.name }), null, !0);
             (e.last = state.age), mischief(), ye(e, o, 0);
           });
       },
@@ -1744,48 +1745,48 @@
       l = Math.random(),
       u = o ? o.offer : 100 * Math.round((a * (0.2 + 0.5 * Math.random())) / 100),
       d = o ? o.kind : l < c ? "full" : l < c + 0.45 && u >= 100 ? "counter" : "refuse",
-      h = n ? "" : `You walked into ${t.name} and demanded ${usd(a)} from the owner, ${s}.<br><br>`,
+      h = n ? "" : `${FL_I18N.L("MAFIA_YOU_WALKED_INTO_AND_DEMANDED", { NAME: t.name, USD: usd(a), S: s })}<br><br>`,
       f =
         "full" === d
-          ? `${r.first} nervously agreed to pay you the full ${usd(a)}.`
+          ? FL_I18N.L("MAFIA_NERVOUSLY_AGREED_TO_PAY_YOU", { FIRST: r.first, USD: usd(a) })
           : "counter" === d
-            ? `${r.first} says ${T(r)} can't afford that, but offers you ${usd(u)} instead.`
-            : `${r.first} refuses to pay you a single cent!`,
+            ? FL_I18N.L("MAFIA_SAYS_CAN_T_AFFORD_THAT", { FIRST: r.first, T: T(r), USD: usd(u) })
+            : FL_I18N.L("MAFIA_REFUSES_TO_PAY_YOU_A", { FIRST: r.first }),
       y = [];
-    "refuse" !== d && y.push([`Take the ${usd("full" === d ? a : u)}`, () => be(t, "full" === d ? a : u)]);
+    "refuse" !== d && y.push([FL_I18N.L("MAFIA_TAKE_THE", { USD: usd("full" === d ? a : u) }), () => be(t, "full" === d ? a : u)]);
     const p = () => ye(t, a, n, { kind: d, offer: u });
     y.push(
       [
-        "Scare them",
+        FL_I18N.L("MAFIA_SCARE_THEM"),
         () =>
-          $e("Scare", e("angry"), `How will you scare ${s}?`, pe, "Scare them", p, ([, e, o]) => {
+          $e(FL_I18N.L("MAFIA_SCARE"), e("angry"), FL_I18N.L("MAFIA_HOW_WILL_YOU_SCARE", { S: s }), pe, FL_I18N.L("MAFIA_SCARE_THEM"), p, ([, e, o]) => {
             const i = e.replace("{n}", s);
             if (((t.fear = g(t.fear + 8 * o + rint(5, 12))), ie(o), chance(0.03 + 0.05 * o)))
               return (
-                say(`I ${i}, and ${T(r)} called the police.`),
+                say(FL_I18N.L("MAFIA_I_AND_CALLED_THE_POLICE", { I: i, T: T(r) })),
                 busted(o >= 3 ? "assault" : "extortion", o >= 3 ? 3 : 2)
               );
             const c = t.fear >= 75 ? 0.7 : t.fear >= 50 ? 0.45 : 0.2;
             return chance(c)
-              ? (say(`I ${i} until ${T(r)} agreed to pay.`), be(t, a))
+              ? (say(FL_I18N.L("MAFIA_I_UNTIL_AGREED_TO_PAY", { I: i, T: T(r) })), be(t, a))
               : n < 2
                 ? (say(`I ${i}.`), ye(t, a, n + 1))
                 : void F(
-                    "No luck",
-                    `You ${i}, but ${r.first} still won't budge.`,
-                    `I ${i}, but ${T(r)} still wouldn't pay.`,
+                    FL_I18N.L("RELATIONSHIPS_AND_NO_LUCK"),
+                    FL_I18N.L("MAFIA_YOU_BUT_STILL_WON_T", { I: i, FIRST: r.first }),
+                    FL_I18N.L("MAFIA_I_BUT_STILL_WOULDN_T", { I: i, T: T(r) }),
                   );
           }),
       ],
       [
-        "Shake them down",
+        FL_I18N.L("MAFIA_SHAKE_THEM_DOWN"),
         () =>
           $e(
-            "Shakedown",
+            FL_I18N.L("MAFIA_SHAKEDOWN"),
             e("extortion"),
-            `How will you shake down ${s}?`,
+            FL_I18N.L("MAFIA_HOW_WILL_YOU_SHAKE_DOWN", { S: s }),
             ge,
-            "Shake them down",
+            FL_I18N.L("MAFIA_SHAKE_THEM_DOWN"),
             p,
             ([, e]) => {
               const n = e.replace("{n}", s);
@@ -1795,79 +1796,79 @@
                 (t.fear = g(t.fear + rint(15, 30))),
                 ie(rint(4, 8)),
                 chance(0.15)
-                  ? (say(`I ${n}, and ${T(r)} called the police.`), busted("assault", 3))
+                  ? (say(FL_I18N.L("MAFIA_I_AND_CALLED_THE_POLICE_2", { N: n, T: T(r) })), busted("assault", 3))
                   : chance(t.fear >= 30 && t.fear <= 75 ? 0.7 : 0.5)
-                    ? (say(`I ${n} until ${T(r)} paid up.`),
+                    ? (say(FL_I18N.L("MAFIA_I_UNTIL_PAID_UP", { N: n, T: T(r) })),
                       be(t, "counter" === d ? Math.max(u, 100 * Math.round((0.8 * a) / 100)) : a))
                     : void F(
-                        "Tough cookie",
-                        `You ${n}, but ${r.first} still wouldn't pay.`,
-                        `I ${n}, but ${T(r)} still wouldn't pay.`,
+                        FL_I18N.L("MAFIA_TOUGH_COOKIE"),
+                        FL_I18N.L("MAFIA_YOU_BUT_STILL_WOULDN_T", { N: n, FIRST: r.first }),
+                        FL_I18N.L("MAFIA_I_BUT_STILL_WOULDN_T_2", { N: n, T: T(r) }),
                       )
               );
             },
           ),
       ],
       [
-        "Whack them out",
+        FL_I18N.L("MAFIA_WHACK_THEM_OUT"),
         () =>
-          te("Whack", s, (e) => {
+          te(FL_I18N.L("MAFIA_WHACK"), s, (e) => {
             (SND.mfShot.currentTime = 0),
               play("mfShot"),
               ie(rint(10, 16)),
-              say(`I ${e.replace("{v}", s)}, the owner of ${t.name}.`);
+              say(FL_I18N.L("MAFIA_I_THE_OWNER_OF", { REPLACE: e.replace("{v}", s), NAME: t.name }));
             const a = N();
             (a.type = t.type),
               Object.assign(t, { owner: a.owner, fear: rint(20, 60), grit: a.grit }),
               chance(0.2) && setTimeout(() => arrest("murder"), 900),
               notice(
-                "Whacked",
-                `You ${e.replace("{v}", s)}!<br><br>${t.name} will be under new ownership soon.`,
+                FL_I18N.L("MAFIA_WHACKED"),
+                `${FL_I18N.L("CRIME_AND_YOU", { REPLACE: e.replace("{v}", s) })}<br><br>${FL_I18N.L("MAFIA_WILL_BE_UNDER_NEW_OWNERSHIP", { NAME: t.name })}`,
                 null,
                 !0,
               );
           }),
       ],
       [
-        "Leave them alone",
-        () => F("Extortion", `You left ${t.name} alone.`, `I decided to leave ${s} alone.`),
+        FL_I18N.L("MAFIA_LEAVE_THEM_ALONE"),
+        () => F(FL_I18N.L("SCHOOL_EVENTS_EXTORTION"), FL_I18N.L("MAFIA_YOU_LEFT_ALONE", { NAME: t.name }), FL_I18N.L("MAFIA_I_DECIDED_TO_LEAVE_ALONE", { S: s })),
       ],
     ),
       B({
-        tag: "Business Owner",
+        tag: FL_I18N.L("JOBS_BUSINESS_OWNER"),
         person: { name: s, look: r.look, g: r.g, age: w(r), mood: "refuse" === d ? "angry" : "sad" },
         icon: e("extortion"),
-        title: "Extortion",
-        lead: `${h}${f}<br><br>What will you do?`,
-        rows: [["Business", `${t.name} (${t.type})`]],
-        bars: [["Fear", t.fear, b]],
+        title: FL_I18N.L("SCHOOL_EVENTS_EXTORTION"),
+        lead: `${h}${f}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+        rows: [[FL_I18N.L("KID_EVENTS_BUSINESS"), `${t.name} (${t.type})`]],
+        bars: [[FL_I18N.L("MAFIA_FEAR"), t.fear, b]],
         choices: y,
         surprise: !0,
       });
   }
   const pe = [
-      ["Slash their tires", "slashed {n}'s tires", 1],
-      ["Smash their car windows", "smashed the windows of {n}'s car", 1],
-      ["Key their car", "keyed {n}'s car", 1],
-      ["Smash their phone", "smashed {n}'s phone", 1],
-      ["Torch their yard", "torched {n}'s yard", 2],
-      ["Glue their lips shut", "glued {n}'s lips shut", 2],
-      ["Throw them out a window", "threw {n} out a window", 3],
-      ["Torch their spouse", "set {n}'s spouse on fire", 3],
+      [FL_I18N.L("MAFIA_SLASH_THEIR_TIRES"), "slashed {n}'s tires", 1],
+      [FL_I18N.L("MAFIA_SMASH_THEIR_CAR_WINDOWS"), "smashed the windows of {n}'s car", 1],
+      [FL_I18N.L("MAFIA_KEY_THEIR_CAR"), "keyed {n}'s car", 1],
+      [FL_I18N.L("MAFIA_SMASH_THEIR_PHONE"), "smashed {n}'s phone", 1],
+      [FL_I18N.L("MAFIA_TORCH_THEIR_YARD"), "torched {n}'s yard", 2],
+      [FL_I18N.L("MAFIA_GLUE_THEIR_LIPS_SHUT"), "glued {n}'s lips shut", 2],
+      [FL_I18N.L("MAFIA_THROW_THEM_OUT_A_WINDOW"), "threw {n} out a window", 3],
+      [FL_I18N.L("MAFIA_TORCH_THEIR_SPOUSE"), "set {n}'s spouse on fire", 3],
     ],
     ge = [
-      ["Sledgehammer to the kneecap", "took a sledgehammer to {n}'s kneecap"],
-      ["Pull out their teeth", "pulled out some of {n}'s teeth"],
-      ["Rip off their toenails", "ripped off {n}'s toenails"],
-      ["Step on their genitals", "stepped on {n}'s genitals"],
-      ["Cut off their ear", "cut off {n}'s ear"],
-      ["Drag them behind a car", "dragged {n} behind a car"],
-      ["Give them a black eye", "gave {n} a black eye"],
-      ["Break a limb", "broke one of {n}'s limbs"],
+      [FL_I18N.L("MAFIA_SLEDGEHAMMER_TO_THE_KNEECAP"), "took a sledgehammer to {n}'s kneecap"],
+      [FL_I18N.L("MAFIA_PULL_OUT_THEIR_TEETH"), "pulled out some of {n}'s teeth"],
+      [FL_I18N.L("MAFIA_RIP_OFF_THEIR_TOENAILS"), "ripped off {n}'s toenails"],
+      [FL_I18N.L("MAFIA_STEP_ON_THEIR_GENITALS"), "stepped on {n}'s genitals"],
+      [FL_I18N.L("MAFIA_CUT_OFF_THEIR_EAR"), "cut off {n}'s ear"],
+      [FL_I18N.L("MAFIA_DRAG_THEM_BEHIND_A_CAR"), "dragged {n} behind a car"],
+      [FL_I18N.L("MAFIA_GIVE_THEM_A_BLACK_EYE"), "gave {n} a black eye"],
+      [FL_I18N.L("MAFIA_BREAK_A_LIMB"), "broke one of {n}'s limbs"],
     ];
   function $e(e, t, a, n, o, i, r) {
     B({
-      tag: "Crime",
+      tag: FL_I18N.L("SETUP_AND_CRIME"),
       icon: t,
       title: e,
       close: i,
@@ -1875,7 +1876,7 @@
       html:
         W(
           "mfXm",
-          "Pick your method:",
+          FL_I18N.L("CRIME_AND_PICK_YOUR_METHOD"),
           n.map((e) => e[0]),
         ) + `<button class="jm-apply ev-btn" id="mfXgo">${o}</button>`,
       mount: (e, t) => {
@@ -1888,10 +1889,10 @@
   }
   function be(e, t) {
     const a = `${e.owner.first} ${e.owner.last}`;
-    say(`${a} paid me ${usd(t)} in protection money.`),
+    say(FL_I18N.L("MAFIA_PAID_ME_IN_PROTECTION_MONEY", { A: a, USD: usd(t) })),
       chance(0.08) &&
         queuePopup(() => {
-          say(`${a} reported me to the police.`), busted("extortion", 2);
+          say(FL_I18N.L("MAFIA_REPORTED_ME_TO_THE_POLICE", { A: a })), busted("extortion", 2);
         }),
       oe(t, `extorting ${e.name}`);
   }
@@ -1912,24 +1913,24 @@
       i = chance(0.5)
         ? {
             name: `${uname(chance(0.8) ? "m" : "f")} ${any(LAST)}`,
-            desc: `a ${any(["bookie", "loan shark", "nightclub owner", "union boss", "city councilman", "bar owner"])} who owes the family money`,
+            desc: FL_I18N.L("MAFIA_A_WHO_OWES_THE_FAMILY", { ANY: any(["bookie", FL_I18N.L("MAFIA_LOAN_SHARK"), FL_I18N.L("MAFIA_NIGHTCLUB_OWNER"), FL_I18N.L("MAFIA_UNION_BOSS"), FL_I18N.L("MAFIA_CITY_COUNCILMAN"), FL_I18N.L("MAFIA_BAR_OWNER")]) }),
           }
         : {
             name: `${any(n[a[t.syn].lang][0])} ${any(n[a[t.syn].lang][2])}`,
-            desc: "a member of a rival family",
+            desc: FL_I18N.L("MAFIA_A_MEMBER_OF_A_RIVAL"),
           };
     B({
       tag: h(4, o.g, t.syn),
       person: P(o),
       icon: e("family"),
-      title: "Contract",
+      title: FL_I18N.L("MAFIA_CONTRACT"),
       surprise: !0,
-      lead: `${v(o)} has given you a contract to whack ${i.name}, ${i.desc}.<br><br>Pull it off and you'll be made.<br><br>What will you do?`,
+      lead: `${FL_I18N.L("MAFIA_HAS_GIVEN_YOU_A_CONTRACT", { V: v(o), NAME: i.name, DESC: i.desc })}<br><br>${FL_I18N.L("MAFIA_PULL_IT_OFF_AND_YOU")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "Accept the contract",
+          FL_I18N.L("MAFIA_ACCEPT_THE_CONTRACT"),
           () =>
-            te("Contract", i.name, (e) => {
+            te(FL_I18N.L("MAFIA_CONTRACT"), i.name, (e) => {
               mischief();
               const a = Math.random();
               return a < 0.6 + t.notoriety / 400
@@ -1938,36 +1939,36 @@
                   ie(rint(12, 20)),
                   (t.contract = state.age),
                   (t.standing = g(t.standing + 10)),
-                  say(`I ${e.replace("{v}", i.name)} on a contract for the ${p()}.`),
-                  notice("Contract Complete", `You ${e.replace("{v}", i.name)}!`, () => queuePopup(ve), !0),
+                  say(FL_I18N.L("MAFIA_I_ON_A_CONTRACT_FOR", { REPLACE: e.replace("{v}", i.name), P: p() })),
+                  notice(FL_I18N.L("MAFIA_CONTRACT_COMPLETE"), FL_I18N.L("CRIME_AND_YOU", { REPLACE: e.replace("{v}", i.name) }), () => queuePopup(ve), !0),
                   void (chance(0.1) && setTimeout(() => arrest("murder"), 900)))
                 : a < 0.8
                   ? ((t.standing = g(t.standing - 12)),
-                    say(`I botched the contract on ${i.name}.`),
-                    notice("Botched", `${i.name} got away. The ${p()} is disappointed in you.`, null, !0))
+                    say(FL_I18N.L("MAFIA_I_BOTCHED_THE_CONTRACT_ON", { NAME: i.name })),
+                    notice(FL_I18N.L("CRIME_AND_BOTCHED"), FL_I18N.L("MAFIA_GOT_AWAY_THE_IS_DISAPPOINTED", { NAME: i.name, P: p() }), null, !0))
                   : a < 0.9
-                    ? (say(`${i.name} fought back and nearly killed me.`),
+                    ? (say(FL_I18N.L("MAFIA_FOUGHT_BACK_AND_NEARLY_KILLED", { NAME: i.name })),
                       (state.stats.Health = clamp(state.stats.Health - rint(30, 55))),
                       hurt(),
                       renderStats(),
                       state.stats.Health <= 0 || chance(0.25)
                         ? setTimeout(
-                            () => die(`being killed by ${i.name} during a botched contract killing`),
+                            () => die(FL_I18N.L("MAFIA_BEING_KILLED_BY_DURING_A", { NAME: i.name })),
                             300,
                           )
-                        : notice("Fought back", `${i.name} fought back and nearly killed you!`, null, !0))
-                    : (say(`I was caught trying to whack ${i.name}.`), void busted("attempted murder", 4));
+                        : notice(FL_I18N.L("CRIME_AND_FOUGHT_BACK"), FL_I18N.L("MAFIA_FOUGHT_BACK_AND_NEARLY_KILLED_2", { NAME: i.name }), null, !0))
+                    : (say(FL_I18N.L("MAFIA_I_WAS_CAUGHT_TRYING_TO", { NAME: i.name })), void busted(FL_I18N.L("CRIME_AND_ATTEMPTED_MURDER"), 4));
             }),
         ],
         [
-          "Decline the contract",
+          FL_I18N.L("MAFIA_DECLINE_THE_CONTRACT"),
           () => {
             (t.standing = g(t.standing - 8)),
               t.refused++,
               F(
-                "Declined",
-                `You declined the contract. ${v(o)} won't forget it.`,
-                `I declined a contract from the ${p()}.`,
+                FL_I18N.L("CHURCH_DECLINED"),
+                FL_I18N.L("MAFIA_YOU_DECLINED_THE_CONTRACT_WON", { V: v(o) }),
+                FL_I18N.L("MAFIA_I_DECLINED_A_CONTRACT_FROM", { P: p() }),
               );
           },
         ],
@@ -1978,26 +1979,26 @@
     const t = m();
     f() &&
       B({
-        tag: "Crime",
+        tag: FL_I18N.L("SETUP_AND_CRIME"),
         icon: e(a[t.syn].ico),
-        title: "Oath",
+        title: FL_I18N.L("MAFIA_OATH"),
         surprise: !0,
-        lead: `Before you become a made member of the ${p()}, you must swear an oath of loyalty and silence, putting the Family above everything else.<br><br>Will you take the oath?`,
+        lead: `${FL_I18N.L("MAFIA_BEFORE_YOU_BECOME_A_MADE", { P: p() })}<br><br>${FL_I18N.L("MAFIA_WILL_YOU_TAKE_THE_OATH")}`,
         choices: [
           [
-            "Take the oath",
+            FL_I18N.L("JOBS_AND_TAKE_THE_OATH"),
             () => {
-              (t.oath = !0), say(`I took the oath of the ${p()}.`), Se(1);
+              (t.oath = !0), say(FL_I18N.L("MAFIA_I_TOOK_THE_OATH_OF", { P: p() })), Se(1);
             },
           ],
           [
-            "Explain that I can't make that promise",
+            FL_I18N.L("MAFIA_EXPLAIN_THAT_I_CAN_T"),
             () => {
               (t.standing = g(t.standing - 20)),
-                say(`I refused to take the oath of the ${p()}.`),
+                say(FL_I18N.L("MAFIA_I_REFUSED_TO_TAKE_THE", { P: p() })),
                 notice(
-                  "Insulted",
-                  `The ${p()} is insulted that you won't swear loyalty after everything they've done for you.`,
+                  FL_I18N.L("LIFE_EVENTS_INSULTED"),
+                  FL_I18N.L("MAFIA_THE_IS_INSULTED_THAT_YOU", { P: p() }),
                   null,
                   !0,
                 );
@@ -2022,26 +2023,26 @@
     }
     if (4 === t) {
       const e = M().find((e) => 4 === e.rank);
-      e && X(e, "stepped down");
+      e && X(e, FL_I18N.L("MAFIA_STEPPED_DOWN"));
     }
     z(),
       (SND.mfCock.currentTime = 0),
       play("mfCock"),
-      say(`I was promoted from ${o} to ${$()} in the ${p()}.`),
+      say(FL_I18N.L("MAFIA_I_WAS_PROMOTED_FROM_TO", { O: o, VALUE: $(), P: p() })),
       B({
         you: !0,
         icon: e(u[t]),
         title: $(),
-        lead: `You have been promoted by the ${p()}!`,
+        lead: FL_I18N.L("MAFIA_YOU_HAVE_BEEN_PROMOTED_BY", { P: p() }),
         leftRows: !0,
         rows: [
-          ["New Rank", $()],
-          ["Syndicate", `${y()} (${a[n.syn].t})`],
-          ["Years in Syndicate", state.age - n.joined],
+          [FL_I18N.L("MAFIA_NEW_RANK"), $()],
+          [FL_I18N.L("MAFIA_SYNDICATE"), `${y()} (${a[n.syn].t})`],
+          [FL_I18N.L("MAFIA_YEARS_IN_SYNDICATE"), state.age - n.joined],
         ],
         bars: [
-          ["Notoriety", n.notoriety, b],
-          ["Standing", n.standing],
+          [FL_I18N.L("CRIME_AND_NOTORIETY"), n.notoriety, b],
+          [FL_I18N.L("MAFIA_STANDING"), n.standing],
         ],
         ok: () => {},
       });
@@ -2069,7 +2070,7 @@
       return e ? h(4, e.g, m().syn) : "boss";
     },
     je = (e) =>
-      `<div class="ev-bars nb"><b>Evidence</b><i><u style="width:${Math.max(e, 2)}%;background:#2fa03b"></u></i></div>`;
+      `<div class="ev-bars nb"><b>${FL_I18N.L("MAFIA_EVIDENCE")}</b><i><u style="width:${Math.max(e, 2)}%;background:#2fa03b"></u></i></div>`;
   function Ye(e, t) {
     (m().ci = {
       ev: 0,
@@ -2080,11 +2081,11 @@
       susp: {},
       warned: {},
     }),
-      say(`I became a confidential informant against the ${p()}.`),
+      say(FL_I18N.L("MAFIA_I_BECAME_A_CONFIDENTIAL_INFORMANT", { P: p() })),
       renderAvatar(),
       notice(
-        "Confidential Informant",
-        `You are now working undercover against the ${p()}. You have ${t} years to gather enough evidence.${e ? " Your charges are on hold until then." : ""}<br><br>Go to Family, pick a member, and choose Snitch to collect evidence. Higher-ranking members know more.`,
+        FL_I18N.L("MAFIA_CONFIDENTIAL_INFORMANT"),
+        `${FL_I18N.L("MAFIA_YOU_ARE_NOW_WORKING_UNDERCOVER", { P: p(), T: t, VALUE: e ? FL_I18N.L("MAFIA_YOUR_CHARGES_ARE_ON_HOLD") : "" })}<br><br>${FL_I18N.L("MAFIA_GO_TO_FAMILY_PICK_A")}`,
         null,
         !0,
       );
@@ -2109,10 +2110,10 @@
     const o = 0.08 * ((a.susp[e.id] = (a.susp[e.id] || 0) + 1) - 1) + (e.rel < 30 ? 0.1 : 0) + 0.02 * e.rank;
     if (chance(0.04 + 0.6 * o))
       return (
-        say(`${n} caught me gathering evidence for the police.`),
+        say(FL_I18N.L("MAFIA_CAUGHT_ME_GATHERING_EVIDENCE_FOR", { N: n })),
         notice(
-          "Discovered",
-          `${n} caught you gathering evidence for the police!`,
+          FL_I18N.L("MAFIA_DISCOVERED"),
+          FL_I18N.L("MAFIA_CAUGHT_YOU_GATHERING_EVIDENCE_FOR", { N: n }),
           () => queuePopup(() => He(e)),
           !0,
         )
@@ -2127,8 +2128,8 @@
           (a.susp[e.id]++,
           queuePopup(() =>
             notice(
-              "Suspicious",
-              `${n} noticed you asking unusually detailed questions about ${I(e)} activities.`,
+              FL_I18N.L("MAFIA_SUSPICIOUS"),
+              FL_I18N.L("MAFIA_NOTICED_YOU_ASKING_UNUSUALLY_DETAILED", { N: n, I: I(e) }),
               null,
               !0,
             ),
@@ -2138,12 +2139,12 @@
       return (
         (e.rel = clamp(e.rel - rint(2, 6))),
         chance(0.5)
-          ? (say(`${n} refused to talk about Family business with me.`),
-            notice("Uncooperative", `${n} refused to discuss any family business with you.`, r, !0))
-          : (say(`I couldn't dig up anything on ${n}.`),
+          ? (say(FL_I18N.L("MAFIA_REFUSED_TO_TALK_ABOUT_FAMILY", { N: n })),
+            notice(FL_I18N.L("MAFIA_UNCOOPERATIVE"), FL_I18N.L("MAFIA_REFUSED_TO_DISCUSS_ANY_FAMILY", { N: n }), r, !0))
+          : (say(FL_I18N.L("MAFIA_I_COULDN_T_DIG_UP", { N: n })),
             notice(
-              "Insufficient Evidence",
-              `You couldn't uncover anything incriminating against ${n}.`,
+              FL_I18N.L("MAFIA_INSUFFICIENT_EVIDENCE"),
+              FL_I18N.L("MAFIA_YOU_COULDN_T_UNCOVER_ANYTHING", { N: n }),
               r,
               !0,
             ))
@@ -2152,9 +2153,9 @@
       l = chance(0.2),
       u = Math.round(rint(s, c) * (l ? 1.5 : 1));
     (a.ev = g(a.ev + u)),
-      say(`I collected evidence against ${n} for the police.`),
+      say(FL_I18N.L("MAFIA_I_COLLECTED_EVIDENCE_AGAINST_FOR", { N: n })),
       notice(
-        l ? "Valuable Evidence" : "Evidence Collected",
+        l ? FL_I18N.L("MAFIA_VALUABLE_EVIDENCE") : FL_I18N.L("MAFIA_EVIDENCE_COLLECTED"),
         ((t) => t.replace(/\{n\}/g, n).replace(/\{he\}/g, T(e)))(any(l ? xe : Le)),
         r,
         !0,
@@ -2169,42 +2170,42 @@
       tag: h(t.rank, t.g, a.syn),
       person: { ...P(t), mood: "angry" },
       icon: e("rat"),
-      title: "Busted!",
+      title: FL_I18N.L("CRIME_AND_BUSTED"),
       surprise: !0,
-      lead: `${n} has accused you of secretly gathering evidence for the authorities!<br><br>${S(t)} threatens to tell the ${Me()} that you're an informant.<br><br>What will you do?`,
+      lead: `${FL_I18N.L("MAFIA_HAS_ACCUSED_YOU_OF_SECRETLY", { N: n })}<br><br>${FL_I18N.L("MAFIA_THREATENS_TO_TELL_THE_THAT", { S: S(t), ME: Me() })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "Deny it",
+          FL_I18N.L("MILEV_RANGERS_DENY_IT"),
           () => {
             if (chance(0.4 + t.rel / 250 + a.standing / 400))
               return (
                 (a.ci.susp[t.id] = 0),
                 F(
-                  "Dropped",
-                  `${n} believed you and dropped the accusation.`,
-                  `I convinced ${n} I'm not a rat.`,
+                  FL_I18N.L("WAR_AND_DROPPED"),
+                  FL_I18N.L("MAFIA_BELIEVED_YOU_AND_DROPPED_THE", { N: n }),
+                  FL_I18N.L("MAFIA_I_CONVINCED_I_M_NOT", { N: n }),
                 )
               );
-            say(`${n} didn't believe me and went to the ${Me()}.`),
+            say(FL_I18N.L("MAFIA_DIDN_T_BELIEVE_ME_AND", { N: n, ME: Me() })),
               notice(
-                "Reported",
-                `${n} didn't believe you and reported you to the ${Me()}.`,
+                FL_I18N.L("WAR_AND_REPORTED"),
+                FL_I18N.L("MAFIA_DIDN_T_BELIEVE_YOU_AND", { N: n, ME: Me() }),
                 () => queuePopup(Ne),
                 !0,
               );
           },
         ],
         [
-          "Admit it",
+          FL_I18N.L("MILEV_RAIDERS_ADMIT_IT"),
           () => {
-            say(`I admitted to ${n} that I'm an informant.`),
-              notice("Alerted", `${n} told the rest of the Family.`, () => queuePopup(() => Ne(!0)), !0);
+            say(FL_I18N.L("MAFIA_I_ADMITTED_TO_THAT_I", { N: n })),
+              notice(FL_I18N.L("MAFIA_ALERTED"), FL_I18N.L("MAFIA_TOLD_THE_REST_OF_THE", { N: n }), () => queuePopup(() => Ne(!0)), !0);
           },
         ],
         [
-          `Whack ${C(t)} out`,
+          FL_I18N.L("MAFIA_WHACK_OUT", { C: C(t) }),
           () =>
-            te("Whack", n, (e) => {
+            te(FL_I18N.L("MAFIA_WHACK"), n, (e) => {
               const o = e.replace("{v}", n);
               if (chance(0.55 + a.notoriety / 400))
                 return (
@@ -2212,28 +2213,28 @@
                   (SND.mfShot.currentTime = 0),
                   play("mfShot"),
                   ie(10),
-                  say(`I ${o} before ${T(t)} could talk.`),
+                  say(FL_I18N.L("MAFIA_I_BEFORE_COULD_TALK", { O: o, T: T(t) })),
                   chance(0.2)
-                    ? (say("The police found out about the killing."),
+                    ? (say(FL_I18N.L("MAFIA_THE_POLICE_FOUND_OUT_ABOUT")),
                       void notice(
-                        "Silenced",
-                        `You ${o} before ${T(t)} could tell anyone.<br><br>But the police found out about the killing...`,
+                        FL_I18N.L("MAFIA_SILENCED"),
+                        `${FL_I18N.L("MAFIA_YOU_BEFORE_COULD_TELL_ANYONE", { O: o, T: T(t) })}<br><br>${FL_I18N.L("MAFIA_BUT_THE_POLICE_FOUND_OUT")}`,
                         () => arrest("murder"),
                         !0,
                       ))
-                    : notice("Silenced", `You ${o} before ${T(t)} could tell anyone.`, null, !0)
+                    : notice(FL_I18N.L("MAFIA_SILENCED"), FL_I18N.L("MAFIA_YOU_BEFORE_COULD_TELL_ANYONE", { O: o, T: T(t) }), null, !0)
                 );
               if (chance(0.5)) {
                 if (
                   ((state.stats.Health = clamp(state.stats.Health - rint(20, 45))),
                   hurt(),
                   renderStats(),
-                  say(`${n} fought back when I tried to kill ${C(t)}.`),
+                  say(FL_I18N.L("MAFIA_FOUGHT_BACK_WHEN_I_TRIED", { N: n, C: C(t) })),
                   state.stats.Health <= 0)
                 )
-                  return setTimeout(() => die(`being killed by ${n}`), 300);
-              } else say(`${n} escaped when I tried to kill ${C(t)}.`);
-              notice("Botched", `${n} got away and ran straight to the ${Me()}.`, () => queuePopup(Ne), !0);
+                  return setTimeout(() => die(FL_I18N.L("MAFIA_BEING_KILLED_BY", { N: n })), 300);
+              } else say(FL_I18N.L("MAFIA_ESCAPED_WHEN_I_TRIED_TO", { N: n, C: C(t) }));
+              notice(FL_I18N.L("CRIME_AND_BOTCHED"), FL_I18N.L("MAFIA_GOT_AWAY_AND_RAN_STRAIGHT", { N: n, ME: Me() }), () => queuePopup(Ne), !0);
             }),
         ],
       ],
@@ -2250,53 +2251,53 @@
       tag: i,
       person: { ...P(n), mood: "angry" },
       icon: e("rat"),
-      title: "Interrogation",
+      title: FL_I18N.L("MILEV_GREENBERETS_INTERROGATION"),
       surprise: !0,
       lead: t
-        ? `The ${i}, ${o}, has summoned you to a private meeting. ${S(n)} knows you've been talking to the feds and demands an explanation.<br><br>What will you do?`
-        : `The ${i}, ${o}, has summoned you to a private meeting. ${S(n)} claims someone witnessed you speaking with federal investigators and demands an explanation.<br><br>What will you do?`,
+        ? `${FL_I18N.L("MAFIA_THE_HAS_SUMMONED_YOU_TO", { I: i, O: o, S: S(n) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`
+        : `${FL_I18N.L("MAFIA_THE_HAS_SUMMONED_YOU_TO_2", { I: i, O: o, S: S(n) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "Deny everything",
+          FL_I18N.L("PARENT_EVENTS_DENY_EVERYTHING"),
           () => {
             if (!t && chance(0.3 + a.standing / 200 + n.rel / 300))
               return (
                 (a.leak = !1),
-                F("Cleared", `${o} believed you. This time.`, `I convinced ${o} I'm not an informant.`)
+                F(FL_I18N.L("MINING_AND_CLEARED"), FL_I18N.L("MAFIA_BELIEVED_YOU_THIS_TIME", { O: o }), FL_I18N.L("MAFIA_I_CONVINCED_I_M_NOT_2", { O: o }))
               );
             Re(0.4);
           },
         ],
         [
-          "Confess",
+          FL_I18N.L("KID_EVENTS_CONFESS"),
           () => {
-            say(`I confessed to ${o} that I'm an informant.`), Re(1);
+            say(FL_I18N.L("MAFIA_I_CONFESSED_TO_THAT_I", { O: o })), Re(1);
           },
         ],
         [
-          `Attack ${C(n)}`,
+          FL_I18N.L("MAFIA_ATTACK", { C: C(n) }),
           () => {
             if (chance(0.25 + a.notoriety / 400))
               return (
-                X(n, "killed by an informant"),
+                X(n, FL_I18N.L("MAFIA_KILLED_BY_AN_INFORMANT")),
                 (SND.mfShot.currentTime = 0),
                 play("mfShot"),
                 ie(20),
-                say(`I attacked and killed ${o} during the interrogation.`),
-                Te(`I fled the ${p()} after killing ${o}.`),
+                say(FL_I18N.L("MAFIA_I_ATTACKED_AND_KILLED_DURING", { O: o })),
+                Te(FL_I18N.L("MAFIA_I_FLED_THE_AFTER_KILLING", { P: p(), O: o })),
                 (a.hunted = state.age),
                 (a.ratOut = !0),
                 notice(
-                  "Fled",
-                  `You killed ${o} and fled. The rest of the Family will be hunting you now.`,
+                  FL_I18N.L("MAFIA_FLED"),
+                  FL_I18N.L("MAFIA_YOU_KILLED_AND_FLED_THE", { O: o }),
                   null,
                   !0,
                 )
               );
-            say(`I attacked ${o}, and ${I(n)} men killed me.`),
+            say(FL_I18N.L("MAFIA_I_ATTACKED_AND_MEN_KILLED", { O: o, I: I(n) })),
               (SND.mfShot.currentTime = 0),
               play("mfShot"),
-              setTimeout(() => die(`being shot by ${o}'s men for attacking ${C(n)}`), 300);
+              setTimeout(() => die(FL_I18N.L("MAFIA_BEING_SHOT_BY_S_MEN", { O: o, C: C(n) })), 300);
           },
         ],
       ],
@@ -2306,16 +2307,16 @@
     const a = m(),
       n = p(),
       o = Math.min(0.9, 0.2 + 0.35 * t + (100 - a.standing) / 300);
-    if ((say(`The ${n} found out I'm a rat.`), chance(o)))
+    if ((say(FL_I18N.L("MAFIA_THE_FOUND_OUT_I_M", { N: n })), chance(o)))
       return (
         (SND.mfShot.currentTime = 0),
         play("mfShot"),
         B({
-          tag: "Crime",
+          tag: FL_I18N.L("SETUP_AND_CRIME"),
           icon: e("gun"),
-          title: "Rat",
-          lead: `The ${n} found out you're a confidential informant.<br><br>They took you for a ride, and you never came back.`,
-          ok: () => die(`being whacked by the ${n} for being an informant`),
+          title: FL_I18N.L("PETS_RAT"),
+          lead: `${FL_I18N.L("MAFIA_THE_FOUND_OUT_YOU_RE", { N: n })}<br><br>${FL_I18N.L("MAFIA_THEY_TOOK_YOU_FOR_A")}`,
+          ok: () => die(FL_I18N.L("MAFIA_BEING_WHACKED_BY_THE_FOR_2", { N: n })),
         })
       );
     const i = chance(0.5);
@@ -2324,16 +2325,16 @@
       (state.stats.Happiness = clamp(state.stats.Happiness - 20)),
       hurt(),
       Te(
-        `The ${n} ${i ? "tortured me" : "beat me within an inch of my life"} and threw me out for being a rat.`,
+        FL_I18N.L("MAFIA_THE_AND_THREW_ME_OUT", { N: n, VALUE: i ? FL_I18N.L("MAFIA_TORTURED_ME") : FL_I18N.L("MAFIA_BEAT_ME_WITHIN_AN_INCH") }),
       ),
       (a.hunted = state.age),
       (a.ratOut = !0),
       state.stats.Health <= 0)
     )
-      return setTimeout(() => die(`injuries from being ${i ? "tortured" : "beaten"} by the ${n}`), 300);
+      return setTimeout(() => die(FL_I18N.L("MAFIA_INJURIES_FROM_BEING_BY_THE", { VALUE: i ? "tortured" : "beaten", N: n })), 300);
     notice(
-      "Rat",
-      `The ${n} found out you're an informant! They ${i ? "tortured you for hours" : "beat you within an inch of your life"} and threw you out.<br><br>Your deal with the police is over.`,
+      FL_I18N.L("PETS_RAT"),
+      `${FL_I18N.L("MAFIA_THE_FOUND_OUT_YOU_RE_2", { N: n, L: i ? FL_I18N.L("MAFIA_TORTURED_YOU_FOR_HOURS") : FL_I18N.L("MAFIA_BEAT_YOU_WITHIN_AN_INCH") })}<br><br>${FL_I18N.L("MAFIA_YOUR_DEAL_WITH_THE_POLICE")}`,
       null,
       !0,
     );
@@ -2345,20 +2346,20 @@
       a = e.ci.until - e.ci.start,
       n = p();
     (e.ci = null), renderAvatar();
-    const o = t ? `racketeering and ${t.crime}` : "racketeering",
+    const o = t ? FL_I18N.L("MAFIA_RACKETEERING_AND", { CRIME: t.crime }) : "racketeering",
       i = 5 + (t ? t.lo : 0),
       r = Math.min(99, 20 + (t ? t.hi : 0)),
       s = !(!t || !t.dp);
     (CHARGES[o] = [i, r, s]),
-      say(`My informant agreement was terminated. I'm being charged with ${o}.`),
+      say(FL_I18N.L("MAFIA_MY_INFORMANT_AGREEMENT_WAS_TERMINATED", { O: o })),
       B({
-        tag: "Justice",
+        tag: FL_I18N.L("FERTILITY_AND_JUSTICE"),
         icon: "emoji/2696-fe0f.png",
-        title: "Informant Agreement Terminated",
-        lead: `You failed to gather sufficient evidence against the ${n} within the agreed ${a}-year period.<br><br>Federal prosecutors have withdrawn your immunity agreement, and you are now being charged with ${t ? "racketeering and your previous criminal offenses" : "racketeering"}.<br><br>You will have to appear in court.`,
+        title: FL_I18N.L("MAFIA_INFORMANT_AGREEMENT_TERMINATED"),
+        lead: `${FL_I18N.L("MAFIA_YOU_FAILED_TO_GATHER_SUFFICIENT", { N: n, A: a })}<br><br>${FL_I18N.L("MAFIA_FEDERAL_PROSECUTORS_HAVE_WITHDRAWN_YOUR", { L: t ? FL_I18N.L("MAFIA_RACKETEERING_AND_YOUR_PREVIOUS_CRIMINAL") : "racketeering" })}<br><br>${FL_I18N.L("MAFIA_YOU_WILL_HAVE_TO_APPEAR")}`,
         choices: [
           [
-            "Continue to court",
+            FL_I18N.L("MAFIA_CONTINUE_TO_COURT"),
             () => {
               state.record++,
                 De({ crime: o, lo: i, hi: r, dp: s && state.age >= 18, lean: 0, ciAsked: !0, ciRevoked: !0 });
@@ -2372,16 +2373,16 @@
     chance(0.5);
     if (1 === t)
       return B({
-        tag: "Justice",
+        tag: FL_I18N.L("FERTILITY_AND_JUSTICE"),
         icon: e("police"),
-        title: "Final Warning",
-        lead: `Your federal handler has warned you that you have only one year remaining to gather enough evidence against the ${p()}.<br><br>If you fail to build a strong enough case before the deadline, your agreement will expire and you will face prosecution.`,
-        bars: [["Evidence", a.ci.ev]],
-        choices: [["Understood", () => {}]],
+        title: FL_I18N.L("MAFIA_FINAL_WARNING"),
+        lead: `${FL_I18N.L("MAFIA_YOUR_FEDERAL_HANDLER_HAS_WARNED", { P: p() })}<br><br>${FL_I18N.L("MAFIA_IF_YOU_FAIL_TO_BUILD")}`,
+        bars: [[FL_I18N.L("MAFIA_EVIDENCE"), a.ci.ev]],
+        choices: [[FL_I18N.L("MAFIA_UNDERSTOOD"), () => {}]],
       });
     notice(
-      "Your Handler",
-      `Your federal handler reminded you that you have ${t} years left to finish the case against the ${p()}. The case is ${a.ci.ev}% complete.`,
+      FL_I18N.L("MAFIA_YOUR_HANDLER"),
+      FL_I18N.L("MAFIA_YOUR_FEDERAL_HANDLER_REMINDED_YOU", { T: t, P: p(), EV: a.ci.ev }),
       null,
       !0,
       je(a.ci.ev),
@@ -2400,19 +2401,19 @@
       .forEach((e) => {
         (e.alive = !1), (e.how = "convicted");
       }),
-      Te(`My evidence helped convict ${a} members of the ${o}.`),
-      i && say("All pending criminal charges against me were dropped."),
+      Te(FL_I18N.L("MAFIA_MY_EVIDENCE_HELPED_CONVICT_MEMBERS", { A: a, O: o })),
+      i && say(FL_I18N.L("MAFIA_ALL_PENDING_CRIMINAL_CHARGES_AGAINST")),
       "function" == typeof showAchievement &&
         setTimeout(
-          () => showAchievement("Snitches Get Riches", "Complete a confidential informant case"),
+          () => showAchievement(FL_I18N.L("MAFIA_SNITCHES_GET_RICHES"), FL_I18N.L("MAFIA_COMPLETE_A_CONFIDENTIAL_INFORMANT_CASE")),
           700,
         ),
       B({
-        tag: "Justice",
+        tag: FL_I18N.L("FERTILITY_AND_JUSTICE"),
         icon: e("shield"),
-        title: "Witness Protection",
-        lead: `Congratulations! The evidence you provided against the ${o} has resulted in multiple arrests and convictions${n ? `, including ${v(n)}` : ""}.<br><br>${i ? "All pending criminal charges against you have been dropped!<br><br>" : ""}The authorities have offered to relocate you and your immediate family under new identities.`,
-        choices: [["Continue", () => queuePopup(We)]],
+        title: FL_I18N.L("MAFIA_WITNESS_PROTECTION"),
+        lead: `${FL_I18N.L("MAFIA_CONGRATULATIONS_THE_EVIDENCE_YOU_PROVIDED", { O: o, VALUE: n ? `, including ${v(n)}` : "" })}<br><br>${FL_I18N.L("MAFIA_THE_AUTHORITIES_HAVE_OFFERED_TO", { VALUE: i ? `${FL_I18N.L("MAFIA_ALL_PENDING_CRIMINAL_CHARGES_AGAINST_2")}<br><br>` : "" })}`,
+        choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => queuePopup(We)]],
       });
   }
   function We() {
@@ -2427,11 +2428,11 @@
       },
       o = a.map((e) => [e, ...n(e)]);
     B({
-      tag: "Justice",
+      tag: FL_I18N.L("FERTILITY_AND_JUSTICE"),
       icon: e("shield"),
-      title: "Choose Your New Home",
+      title: FL_I18N.L("MAFIA_CHOOSE_YOUR_NEW_HOME"),
       surprise: !0,
-      lead: "The government has offered you the opportunity to disappear into the Witness Protection Program.<br><br>Where would you like to relocate?",
+      lead: `${FL_I18N.L("MAFIA_THE_GOVERNMENT_HAS_OFFERED_YOU")}<br><br>${FL_I18N.L("MAFIA_WHERE_WOULD_YOU_LIKE_TO")}`,
       choices: [
         ...o.map((e) => [
           `${e[1]}, ${e[2]}`,
@@ -2453,23 +2454,23 @@
                 renderAvatar(),
                 renderStats(),
                 say(
-                  `I entered the Witness Protection Program and moved to ${a}, ${n}. ${o} is now ${state.first} ${SURNAME}.`,
+                  FL_I18N.L("MAFIA_I_ENTERED_THE_WITNESS_PROTECTION", { A: a, N: n, O: o, FIRST: state.first, SURNAME: SURNAME }),
                 ),
                 notice(
-                  "New Identity",
-                  `You are now ${state.first} ${SURNAME}, living in ${a}, ${n}.<br><br>Your spouse and children came with you.`,
+                  FL_I18N.L("MAFIA_NEW_IDENTITY"),
+                  `${FL_I18N.L("MAFIA_YOU_ARE_NOW_LIVING_IN", { FIRST: state.first, SURNAME: SURNAME, A: a, N: n })}<br><br>${FL_I18N.L("MAFIA_YOUR_SPOUSE_AND_CHILDREN_CAME")}`,
                   null,
                   !0,
                 );
             })(e),
         ]),
         [
-          "Take my chances at home",
+          FL_I18N.L("MAFIA_TAKE_MY_CHANCES_AT_HOME"),
           () => {
             (t.hunted = state.age),
               (t.ratOut = !0),
-              say("I turned down witness protection and stayed home."),
-              notice("Brave", "You decided to stay put. The mob has a long memory.", null, !0);
+              say(FL_I18N.L("MAFIA_I_TURNED_DOWN_WITNESS_PROTECTION")),
+              notice(FL_I18N.L("FAMILY_TREE_BRAVE"), FL_I18N.L("MAFIA_YOU_DECIDED_TO_STAY_PUT"), null, !0);
           },
         ],
       ],
@@ -2481,125 +2482,125 @@
     if (state.dead || state.prison) return;
     const a = chance(0.85) ? "m" : "f",
       n = "f" === a ? "her" : "him",
-      o = "f" === a ? "She" : "He",
+      o = "f" === a ? FL_I18N.L("LIFE_EVENTS_SHE") : "He",
       i = (e) => {
         if (chance(0.3))
           return (
             say(e),
             (SND.mfShot.currentTime = 0),
             play("mfShot"),
-            setTimeout(() => die(`being whacked by the ${t} for being a rat`), 300)
+            setTimeout(() => die(FL_I18N.L("MAFIA_BEING_WHACKED_BY_THE_FOR_3", { T: t })), 300)
           );
         (state.stats.Health = clamp(state.stats.Health - rint(20, 45))),
           hurt(),
           renderStats(),
-          F("Attacked", `The former ${t} member attacked you!`, `${e} I survived.`);
+          F(FL_I18N.L("MAFIA_ATTACKED"), FL_I18N.L("MAFIA_THE_FORMER_MEMBER_ATTACKED_YOU", { T: t }), FL_I18N.L("MAFIA_I_SURVIVED_2", { E: e }));
       },
       r = Math.random();
     return r < 0.5
       ? B({
-          tag: "Crime",
+          tag: FL_I18N.L("SETUP_AND_CRIME"),
           icon: e("family"),
-          title: "Old Friends",
+          title: FL_I18N.L("MAFIA_OLD_FRIENDS"),
           surprise: !0,
-          lead: `While returning home, you notice a former member of the ${t} waiting outside your house. ${o} tells you that the family hasn't forgotten what you did.<br><br>What will you do?`,
+          lead: `${FL_I18N.L("MAFIA_WHILE_RETURNING_HOME_YOU_NOTICE", { T: t, O: o })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
           choices: [
             [
-              "Run away",
+              FL_I18N.L("KID_EVENTS_RUN_AWAY"),
               () =>
                 chance(0.55)
-                  ? F("Escaped", "You got away!", `I ran from a former ${t} member.`)
-                  : i(`A former ${t} member caught me.`),
+                  ? F(FL_I18N.L("MARKET_HORSES_ESCAPED"), FL_I18N.L("MAFIA_YOU_GOT_AWAY"), FL_I18N.L("MAFIA_I_RAN_FROM_A_FORMER", { T: t }))
+                  : i(FL_I18N.L("MAFIA_A_FORMER_MEMBER_CAUGHT_ME", { T: t })),
             ],
             [
-              `Reason with ${n}`,
+              FL_I18N.L("MAFIA_REASON_WITH", { N: n }),
               () =>
                 chance(0.3)
                   ? F(
-                      "Talked down",
-                      "You talked your way out of it.",
-                      `I reasoned with a former ${t} member.`,
+                      FL_I18N.L("MAFIA_TALKED_DOWN"),
+                      FL_I18N.L("MAFIA_YOU_TALKED_YOUR_WAY_OUT"),
+                      FL_I18N.L("MAFIA_I_REASONED_WITH_A_FORMER", { T: t }),
                     )
-                  : i(`Reasoning with a former ${t} member didn't work.`),
+                  : i(FL_I18N.L("MAFIA_REASONING_WITH_A_FORMER_MEMBER", { T: t })),
             ],
             [
-              "Beg for forgiveness",
+              FL_I18N.L("MAFIA_BEG_FOR_FORGIVENESS"),
               () =>
                 chance(0.25)
-                  ? F("Spared", `${o} let you go with a warning.`, `A former ${t} member spared me.`)
-                  : i(`Begging didn't work on a former ${t} member.`),
+                  ? F(FL_I18N.L("MAFIA_SPARED"), FL_I18N.L("MAFIA_LET_YOU_GO_WITH_A", { O: o }), FL_I18N.L("MAFIA_A_FORMER_MEMBER_SPARED_ME", { T: t }))
+                  : i(FL_I18N.L("MAFIA_BEGGING_DIDN_T_WORK_ON", { T: t })),
             ],
             [
-              `Attack ${n}`,
+              FL_I18N.L("MAFIA_ATTACK_2", { N: n }),
               () =>
                 chance(0.45)
                   ? (ie(6),
                     F(
-                      "Victory",
-                      `You fought off the former ${t} member.`,
-                      `I fought off a former ${t} member.`,
+                      FL_I18N.L("WAR_AND_VICTORY"),
+                      FL_I18N.L("MAFIA_YOU_FOUGHT_OFF_THE_FORMER", { T: t }),
+                      FL_I18N.L("MAFIA_I_FOUGHT_OFF_A_FORMER", { T: t }),
                     ))
-                  : i(`A former ${t} member beat me in a fight.`),
+                  : i(FL_I18N.L("MAFIA_A_FORMER_MEMBER_BEAT_ME", { T: t })),
             ],
           ],
         })
       : r < 0.8
         ? B({
-            tag: "Crime",
+            tag: FL_I18N.L("SETUP_AND_CRIME"),
             icon: "emoji/1f4e6.png",
-            title: "Suspicious Package",
+            title: FL_I18N.L("MAFIA_SUSPICIOUS_PACKAGE"),
             surprise: !0,
-            lead: "A package with no return address was left on your doorstep. You can hear something ticking inside.<br><br>What will you do?",
+            lead: `${FL_I18N.L("MAFIA_A_PACKAGE_WITH_NO_RETURN")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
             choices: [
               [
-                "Open it",
+                FL_I18N.L("MAFIA_OPEN_IT"),
                 () => {
                   if (chance(0.4))
                     return (
-                      say("A package bomb exploded in my hands."),
+                      say(FL_I18N.L("MAFIA_A_PACKAGE_BOMB_EXPLODED_IN")),
                       chance(0.4)
-                        ? setTimeout(() => die("a package bomb sent by the mob"), 300)
+                        ? setTimeout(() => die(FL_I18N.L("MAFIA_A_PACKAGE_BOMB_SENT_BY")), 300)
                         : ((state.stats.Health = clamp(state.stats.Health - rint(30, 60))),
                           hurt(),
-                          F("Boom", "The package exploded! You survived, barely.", ""))
+                          F(FL_I18N.L("MAFIA_BOOM"), FL_I18N.L("MAFIA_THE_PACKAGE_EXPLODED_YOU_SURVIVED"), ""))
                     );
                   F(
-                    "Phew",
-                    'It was an alarm clock... with a note that said "We know where you live."',
-                    "A threatening package from the mob showed up at my door.",
+                    FL_I18N.L("CRIME_AND_PHEW"),
+                    FL_I18N.L("MAFIA_IT_WAS_AN_ALARM_CLOCK"),
+                    FL_I18N.L("MAFIA_A_THREATENING_PACKAGE_FROM_THE"),
                   );
                 },
               ],
               [
-                "Call the police",
+                FL_I18N.L("WORK_EVENTS_CALL_THE_POLICE"),
                 () =>
                   F(
-                    "Bomb Squad",
-                    "The bomb squad took the package away. It was a real bomb.",
-                    "The police removed a bomb from my doorstep.",
+                    FL_I18N.L("MAFIA_BOMB_SQUAD"),
+                    FL_I18N.L("MAFIA_THE_BOMB_SQUAD_TOOK_THE"),
+                    FL_I18N.L("MAFIA_THE_POLICE_REMOVED_A_BOMB"),
                   ),
               ],
               [
-                "Throw it in the trash",
+                FL_I18N.L("MAFIA_THROW_IT_IN_THE_TRASH"),
                 () =>
                   chance(0.25)
                     ? ((state.stats.Health = clamp(state.stats.Health - rint(10, 25))),
                       hurt(),
                       F(
-                        "Boom",
-                        "The trash can exploded as you walked away!",
-                        "A bomb went off in my trash can.",
+                        FL_I18N.L("MAFIA_BOOM"),
+                        FL_I18N.L("MAFIA_THE_TRASH_CAN_EXPLODED_AS"),
+                        FL_I18N.L("MAFIA_A_BOMB_WENT_OFF_IN"),
                       ))
-                    : F("Gone", "You threw the package away.", "I threw away a suspicious package."),
+                    : F(FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), FL_I18N.L("MAFIA_YOU_THREW_THE_PACKAGE_AWAY"), FL_I18N.L("MAFIA_I_THREW_AWAY_A_SUSPICIOUS")),
               ],
             ],
           })
-        : (say(`I got a threatening letter from the ${t}.`),
+        : (say(FL_I18N.L("MAFIA_I_GOT_A_THREATENING_LETTER", { T: t })),
           (state.stats.Happiness = clamp(state.stats.Happiness - rint(5, 12))),
           renderStats(),
           void notice(
-            "Threat",
-            `You found a note slipped under your door: "Rats don't live long."<br><br>It's signed by the ${t}.`,
+            FL_I18N.L("SCHOOL_EVENTS_THREAT"),
+            `${FL_I18N.L("MAFIA_YOU_FOUND_A_NOTE_SLIPPED")}<br><br>${FL_I18N.L("MAFIA_IT_S_SIGNED_BY_THE", { T: t })}`,
             null,
             !0,
           ));
@@ -2612,7 +2613,7 @@
       (a.ci = null), renderAvatar(), (t.ciRevoked = t.ciAsked = !0);
       let o = t;
       if (n) {
-        const e = `${t.crime} and ${n.crime}`,
+        const e = FL_I18N.L("MAFIA_AND", { CRIME: t.crime, CRIME_2: n.crime }),
           a = t.lo + n.lo,
           i = Math.min(99, t.hi + n.hi),
           r = !(!t.dp && !n.dp);
@@ -2629,13 +2630,13 @@
       }
       return (
         chance(0.3) && (a.leak = !0),
-        say(`My informant deal was revoked after I was arrested for ${t.crime}.`),
+        say(FL_I18N.L("MAFIA_MY_INFORMANT_DEAL_WAS_REVOKED", { CRIME: t.crime })),
         B({
-          tag: "Justice",
+          tag: FL_I18N.L("FERTILITY_AND_JUSTICE"),
           icon: e("police"),
-          title: "Deal Revoked",
-          lead: `You were arrested for ${t.crime} while acting as a confidential informant!<br><br>The authorities have revoked your agreement because you violated its terms.${n ? `<br><br>Your original charge of ${n.crime} is being reinstated, and additional charges have been filed.` : ""}`,
-          choices: [["Continue to court", () => De.call(this, o)]],
+          title: FL_I18N.L("MAFIA_DEAL_REVOKED"),
+          lead: `${FL_I18N.L("MAFIA_YOU_WERE_ARRESTED_FOR_WHILE", { CRIME: t.crime })}<br><br>${FL_I18N.L("MAFIA_THE_AUTHORITIES_HAVE_REVOKED_YOUR", { VALUE: n ? `<br><br>${FL_I18N.L("MAFIA_YOUR_ORIGINAL_CHARGE_OF_IS", { CRIME: n.crime })}` : "" })}`,
+          choices: [[FL_I18N.L("MAFIA_CONTINUE_TO_COURT"), () => De.call(this, o)]],
         })
       );
     }
@@ -2643,20 +2644,20 @@
       t.ciAsked = !0;
       const n = Ce(),
         o = t.dp
-          ? "are facing the death penalty"
-          : `are facing up to ${t.hi} year${1 === t.hi ? "" : "s"} in prison`;
+          ? FL_I18N.L("CRIME_AND_ARE_FACING_THE_DEATH_PENALTY")
+          : FL_I18N.L("MAFIA_ARE_FACING_UP_TO_YEAR", { HI: t.hi, VALUE: 1 === t.hi ? "" : "s" });
       return B({
-        tag: "Crime",
+        tag: FL_I18N.L("SETUP_AND_CRIME"),
         icon: e("rat"),
-        title: "Informant",
+        title: FL_I18N.L("MAFIA_INFORMANT"),
         surprise: !0,
-        lead: `You've been charged with ${t.crime} and ${o}!<br><br>The prosecution has offered you an opportunity to walk free if you agree to become a confidential informant and provide evidence against the ${p()}.<br><br>You will have ${n} years to gather enough evidence. If you succeed, all charges will be dropped. If you fail, you will face prosecution.<br><br>What will you do?`,
+        lead: `${FL_I18N.L("MAFIA_YOU_VE_BEEN_CHARGED_WITH", { CRIME: t.crime, O: o })}<br><br>${FL_I18N.L("MAFIA_THE_PROSECUTION_HAS_OFFERED_YOU", { P: p() })}<br><br>${FL_I18N.L("MAFIA_YOU_WILL_HAVE_YEARS_TO", { N: n })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
-          ["Agree to become an informant", () => Ye(t, n)],
+          [FL_I18N.L("MAFIA_AGREE_TO_BECOME_AN_INFORMANT"), () => Ye(t, n)],
           [
-            "Refuse to be a rat",
+            FL_I18N.L("MAFIA_REFUSE_TO_BE_A_RAT"),
             () => {
-              say("I refused to become an informant."), (a.standing = g(a.standing + 5)), De.call(this, t);
+              say(FL_I18N.L("MAFIA_I_REFUSED_TO_BECOME_AN")), (a.standing = g(a.standing + 5)), De.call(this, t);
             },
           ],
         ],
@@ -2665,30 +2666,30 @@
     return De.apply(this, arguments);
   };
   const Ge = [
-      "a diversity sensitivity training seminar",
-      "a paintball tournament",
-      "an escape room",
-      "a bowling night",
-      "a pasta-making class",
-      "a trust fall retreat",
-      "karaoke night",
-      "axe throwing",
-      "a ropes course",
+      FL_I18N.L("MAFIA_A_DIVERSITY_SENSITIVITY_TRAINING_SEMINAR"),
+      FL_I18N.L("MAFIA_A_PAINTBALL_TOURNAMENT"),
+      FL_I18N.L("MAFIA_AN_ESCAPE_ROOM"),
+      FL_I18N.L("MAFIA_A_BOWLING_NIGHT"),
+      FL_I18N.L("MAFIA_A_PASTA_MAKING_CLASS"),
+      FL_I18N.L("MAFIA_A_TRUST_FALL_RETREAT"),
+      FL_I18N.L("MAFIA_KARAOKE_NIGHT"),
+      FL_I18N.L("MAFIA_AXE_THROWING"),
+      FL_I18N.L("MAFIA_A_ROPES_COURSE"),
     ],
     Oe = [
-      ["Laundromat", "Spotless", "Clean Hands", "Spin Cycle"],
-      ["Pizzeria", "Nonna's Kitchen", "Slice of Life", "Family Recipe"],
-      ["Car Wash", "Squeaky Clean", "Suds City", "Shine On"],
-      ["Waste Management", "Clean Streets", "Green Bin", "No Trace"],
+      [FL_I18N.L("MAFIA_LAUNDROMAT"), FL_I18N.L("MAFIA_SPOTLESS"), FL_I18N.L("MAFIA_CLEAN_HANDS"), FL_I18N.L("MAFIA_SPIN_CYCLE")],
+      [FL_I18N.L("JOBS_PIZZERIA"), FL_I18N.L("MAFIA_NONNA_S_KITCHEN"), FL_I18N.L("MAFIA_SLICE_OF_LIFE"), FL_I18N.L("PARENT_EVENTS_FAMILY_RECIPE")],
+      [FL_I18N.L("JOBS_CAR_WASH"), FL_I18N.L("MAFIA_SQUEAKY_CLEAN"), FL_I18N.L("MAFIA_SUDS_CITY"), FL_I18N.L("MAFIA_SHINE_ON")],
+      [FL_I18N.L("MAFIA_WASTE_MANAGEMENT"), FL_I18N.L("MAFIA_CLEAN_STREETS"), FL_I18N.L("MAFIA_GREEN_BIN"), FL_I18N.L("MAFIA_NO_TRACE")],
     ],
     Je = [
       "fishing",
-      "jogging in the park",
-      "grocery shopping",
-      "walking my dog",
-      "pumping gas",
-      "leaving church",
-      "getting a haircut",
+      FL_I18N.L("MAFIA_JOGGING_IN_THE_PARK"),
+      FL_I18N.L("MAFIA_GROCERY_SHOPPING"),
+      FL_I18N.L("MAFIA_WALKING_MY_DOG"),
+      FL_I18N.L("MAFIA_PUMPING_GAS"),
+      FL_I18N.L("MAFIA_LEAVING_CHURCH"),
+      FL_I18N.L("MAFIA_GETTING_A_HAIRCUT"),
     ];
   function ze(t) {
     const o = m(),
@@ -2699,51 +2700,51 @@
           threat: [
             "a barber",
             "a bookie",
-            "a dry cleaner",
-            "a restaurant owner",
-            "a union rep",
-            "a city inspector",
+            FL_I18N.L("MAFIA_A_DRY_CLEANER"),
+            FL_I18N.L("MAFIA_A_RESTAURANT_OWNER"),
+            FL_I18N.L("MAFIA_A_UNION_REP"),
+            FL_I18N.L("MAFIA_A_CITY_INSPECTOR"),
             "a jeweler",
           ],
-          hit: ["a snitch", "a rival soldier", "a loan shark", "a crooked cop", "a nightclub owner"],
-          spy: ["a rival captain", "a city councilman", "a suspected rat", "a journalist"],
+          hit: ["a snitch", FL_I18N.L("MAFIA_A_RIVAL_SOLDIER"), FL_I18N.L("MAFIA_A_LOAN_SHARK"), FL_I18N.L("MAFIA_A_CROOKED_COP"), FL_I18N.L("MAFIA_A_NIGHTCLUB_OWNER")],
+          spy: [FL_I18N.L("MAFIA_A_RIVAL_CAPTAIN"), FL_I18N.L("MAFIA_A_CITY_COUNCILMAN"), FL_I18N.L("MAFIA_A_SUSPECTED_RAT"), "a journalist"],
         }[t],
       ),
       s = any(n[a[o.syn].lang][2].filter((e) => e !== o.fam)),
       [c, l, u] =
         "threat" === t
-          ? [e(a[o.syn].ico), "Shakedown", `has ordered you to scare ${r} who worked for the ${s} family.`]
+          ? [e(a[o.syn].ico), FL_I18N.L("MAFIA_SHAKEDOWN"), FL_I18N.L("MAFIA_HAS_ORDERED_YOU_TO_SCARE", { R: r, S: s })]
           : "hit" === t
-            ? [e("gun"), "Hit", `has ordered you to whack ${r} who has been causing problems for the Family.`]
-            : [e("family"), "Surveillance", `has ordered you to keep an eye on ${r}.`],
+            ? [e("gun"), FL_I18N.L("TIMBER_METALS_HIT"), FL_I18N.L("MAFIA_HAS_ORDERED_YOU_TO_WHACK", { R: r })]
+            : [e("family"), FL_I18N.L("MAFIA_SURVEILLANCE"), FL_I18N.L("MAFIA_HAS_ORDERED_YOU_TO_KEEP", { R: r })],
       d = h(i.rank, i.g, o.syn),
       f = [
         [
-          "Refuse to do it",
+          FL_I18N.L("MAFIA_REFUSE_TO_DO_IT"),
           () => {
             o.refused++,
               (o.standing = g(o.standing - rint(8, 15))),
               (i.rel = clamp(i.rel - 10)),
-              F("Refused", `${v(i)} is not happy you refused.`, `I refused an order from ${v(i)}.`);
+              F(FL_I18N.L("ACCOUNT_SECURITY_REFUSED"), FL_I18N.L("MAFIA_IS_NOT_HAPPY_YOU_REFUSED", { V: v(i) }), FL_I18N.L("MAFIA_I_REFUSED_AN_ORDER_FROM", { V: v(i) }));
           },
         ],
         [
-          "Make up an excuse",
+          FL_I18N.L("LIFE_AND_MAKE_UP_AN_EXCUSE"),
           () => {
             if (chance(0.5))
               return F(
-                "Excused",
-                `${v(i)} let it slide this time.`,
-                "I made up an excuse to get out of an order.",
+                FL_I18N.L("MAFIA_EXCUSED"),
+                FL_I18N.L("MAFIA_LET_IT_SLIDE_THIS_TIME", { V: v(i) }),
+                FL_I18N.L("MAFIA_I_MADE_UP_AN_EXCUSE"),
               );
             (o.standing = g(o.standing - 6)),
-              F("Not buying it", `${v(i)} didn't buy your excuse.`, `${v(i)} didn't buy my excuse.`);
+              F(FL_I18N.L("MAFIA_NOT_BUYING_IT"), FL_I18N.L("MAFIA_DIDN_T_BUY_YOUR_EXCUSE", { V: v(i) }), FL_I18N.L("MAFIA_DIDN_T_BUY_MY_EXCUSE", { V: v(i) }));
           },
         ],
         ...(o.rank >= 2
           ? [
               [
-                "Delegate it",
+                FL_I18N.L("MAFIA_DELEGATE_IT"),
                 () => {
                   const e = any(M().filter((e) => e.rank < o.rank));
                   if (e && chance(0.7))
@@ -2751,18 +2752,18 @@
                       o.done++,
                       (o.standing = g(o.standing + 3)),
                       F(
-                        "Delegated",
-                        `${v(e)} handled it for you.`,
-                        `I had ${v(e)} carry out an order for me.`,
+                        FL_I18N.L("MAFIA_DELEGATED"),
+                        FL_I18N.L("MAFIA_HANDLED_IT_FOR_YOU", { V: v(e) }),
+                        FL_I18N.L("MAFIA_I_HAD_CARRY_OUT_AN", { V: v(e) }),
                       )
                     );
-                  F("Botched", "Your subordinate botched the job.", "My subordinate botched an order.");
+                  F(FL_I18N.L("CRIME_AND_BOTCHED"), FL_I18N.L("MAFIA_YOUR_SUBORDINATE_BOTCHED_THE_JOB"), FL_I18N.L("MAFIA_MY_SUBORDINATE_BOTCHED_AN_ORDER"));
                 },
               ],
             ]
           : []),
         [
-          "Do it, no questions",
+          FL_I18N.L("MAFIA_DO_IT_NO_QUESTIONS"),
           () =>
             Math.random() < ("hit" === t ? 0.65 : 0.8) + o.notoriety / 500
               ? (o.done++,
@@ -2770,22 +2771,22 @@
                 ie("hit" === t ? rint(10, 16) : "threat" === t ? rint(3, 6) : 0),
                 (i.rel = clamp(i.rel + 6)),
                 F(
-                  "Done",
+                  FL_I18N.L("MAFIA_DONE"),
                   "hit" === t
-                    ? `You took care of ${r}.`
+                    ? FL_I18N.L("MAFIA_YOU_TOOK_CARE_OF", { R: r })
                     : "threat" === t
-                      ? `You scared ${r} straight.`
-                      : `You kept tabs on ${r} and reported back.`,
-                  `I carried out an order from ${v(i)} to ${"hit" === t ? "whack" : "threat" === t ? "scare" : "spy on"} ${r}.`,
+                      ? FL_I18N.L("MAFIA_YOU_SCARED_STRAIGHT", { R: r })
+                      : FL_I18N.L("MAFIA_YOU_KEPT_TABS_ON_AND", { R: r }),
+                  FL_I18N.L("MAFIA_I_CARRIED_OUT_AN_ORDER", { V: v(i), VALUE: "hit" === t ? "whack" : "threat" === t ? "scare" : FL_I18N.L("MAFIA_SPY_ON"), R: r }),
                 ))
               : "spy" === t
                 ? ((o.standing = g(o.standing - 4)),
                   F(
-                    "Spotted",
-                    `${capFirst(r)} spotted you tailing them.`,
-                    `I was spotted while spying on ${r}.`,
+                    FL_I18N.L("22B_NIGHTLIFE_SPOTTED"),
+                    FL_I18N.L("MAFIA_SPOTTED_YOU_TAILING_THEM", { CAP_FIRST: capFirst(r) }),
+                    FL_I18N.L("MAFIA_I_WAS_SPOTTED_WHILE_SPYING", { R: r }),
                   ))
-                : void busted("hit" === t ? "attempted murder" : "assault", "hit" === t ? 4 : 2),
+                : void busted("hit" === t ? FL_I18N.L("CRIME_AND_ATTEMPTED_MURDER") : "assault", "hit" === t ? 4 : 2),
         ],
       ];
     B({
@@ -2794,8 +2795,8 @@
       icon: c,
       title: l,
       surprise: !0,
-      lead: `Your boss, ${v(i)}, ${u}<br><br>What will you do?`,
-      rows: [["Target", capFirst(r)]],
+      lead: `${FL_I18N.L("MAFIA_YOUR_BOSS", { V: v(i), U: u })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+      rows: [[FL_I18N.L("MAFIA_TARGET"), capFirst(r)]],
       choices: f,
     });
   }
@@ -2806,51 +2807,51 @@
       i = "f" === (chance(0.85) ? "m" : "f") ? "her" : "him";
     (SND.mfWar.currentTime = 0), play("mfWar");
     const r = (e) => {
-      if (chance(0.3)) return say(e), setTimeout(() => die(`being whacked by the ${o} family`), 300);
+      if (chance(0.3)) return say(e), setTimeout(() => die(FL_I18N.L("MAFIA_BEING_WHACKED_BY_THE_FAMILY", { O: o })), 300);
       (state.stats.Health = clamp(state.stats.Health - rint(20, 45))),
         hurt(),
         renderStats(),
-        F("Attacked", `The ${o} family associate attacked you!`, e + " I survived.");
+        F(FL_I18N.L("MAFIA_ATTACKED"), FL_I18N.L("MAFIA_THE_FAMILY_ASSOCIATE_ATTACKED_YOU", { O: o }), e + FL_I18N.L("MAFIA_I_SURVIVED"));
     };
     B({
-      tag: "Crime",
+      tag: FL_I18N.L("SETUP_AND_CRIME"),
       icon: e("family"),
-      title: "Visitor",
+      title: FL_I18N.L("MAFIA_VISITOR"),
       surprise: !0,
-      lead: `While out ${any(Je)}, you are confronted by an associate from the ${o} family!<br><br>What will you do?`,
+      lead: `${FL_I18N.L("MAFIA_WHILE_OUT_YOU_ARE_CONFRONTED", { ANY: any(Je), O: o })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       choices: [
         [
-          "Run for my life",
+          FL_I18N.L("CRIME_AND_RUN_FOR_MY_LIFE"),
           () =>
             chance(0.55)
-              ? F("Escaped", "You got away!", `I ran from a ${o} family associate.`)
-              : r(`A ${o} family associate caught me.`),
+              ? F(FL_I18N.L("MARKET_HORSES_ESCAPED"), FL_I18N.L("MAFIA_YOU_GOT_AWAY"), FL_I18N.L("MAFIA_I_RAN_FROM_A_FAMILY", { O: o }))
+              : r(FL_I18N.L("MAFIA_A_FAMILY_ASSOCIATE_CAUGHT_ME", { O: o })),
         ],
         [
-          `Attempt to reason with ${i}`,
+          FL_I18N.L("MAFIA_ATTEMPT_TO_REASON_WITH", { I: i }),
           () =>
             chance(0.35)
-              ? F("Talked down", "You talked your way out of it.", `I reasoned with a ${o} family associate.`)
-              : r(`Reasoning with a ${o} family associate didn't work.`),
+              ? F(FL_I18N.L("MAFIA_TALKED_DOWN"), FL_I18N.L("MAFIA_YOU_TALKED_YOUR_WAY_OUT"), FL_I18N.L("MAFIA_I_REASONED_WITH_A_FAMILY", { O: o }))
+              : r(FL_I18N.L("MAFIA_REASONING_WITH_A_FAMILY_ASSOCIATE", { O: o })),
         ],
         [
-          `Attack ${i}`,
+          FL_I18N.L("MAFIA_ATTACK_3", { I: i }),
           () =>
             chance(0.45 + (t.notoriety || 0) / 300)
               ? (ie(6),
                 F(
-                  "Victory",
-                  `You fought off the ${o} family associate.`,
-                  `I fought off a ${o} family associate.`,
+                  FL_I18N.L("WAR_AND_VICTORY"),
+                  FL_I18N.L("MAFIA_YOU_FOUGHT_OFF_THE_FAMILY", { O: o }),
+                  FL_I18N.L("MAFIA_I_FOUGHT_OFF_A_FAMILY", { O: o }),
                 ))
-              : r(`A ${o} family associate beat me in a fight.`),
+              : r(FL_I18N.L("MAFIA_A_FAMILY_ASSOCIATE_BEAT_ME", { O: o })),
         ],
         [
-          "Beg for forgiveness",
+          FL_I18N.L("MAFIA_BEG_FOR_FORGIVENESS"),
           () =>
             chance(0.3)
-              ? F("Spared", "They let you go with a warning.", `A ${o} family associate spared me.`)
-              : r(`Begging didn't work on the ${o} family associate.`),
+              ? F(FL_I18N.L("MAFIA_SPARED"), FL_I18N.L("MAFIA_THEY_LET_YOU_GO_WITH"), FL_I18N.L("MAFIA_A_FAMILY_ASSOCIATE_SPARED_ME", { O: o }))
+              : r(FL_I18N.L("MAFIA_BEGGING_DIDN_T_WORK_ON_2", { O: o })),
         ],
       ],
     });
@@ -2859,13 +2860,13 @@
     const t = m(),
       n = s(state.first, SURNAME, "it" === a[t.syn].lang);
     (t.nick = n),
-      say(`The ${p()} gave me the nickname "${n}".`),
+      say(FL_I18N.L("MAFIA_THE_GAVE_ME_THE_NICKNAME", { P: p(), N: n })),
       B({
         you: !0,
         icon: e(a[t.syn].ico),
-        title: "Nickname",
-        lead: `The ${p()} has given you a nickname.`,
-        rows: [["Nickname", n]],
+        title: FL_I18N.L("MAFIA_NICKNAME"),
+        lead: FL_I18N.L("MAFIA_THE_HAS_GIVEN_YOU_A", { P: p() }),
+        rows: [[FL_I18N.L("MAFIA_NICKNAME"), n]],
         ok: () => renderAvatar(),
       });
   }
@@ -2881,27 +2882,27 @@
           tag: h(4, t.g, m().syn),
           person: P(t),
           icon: e(a[m().syn].ico),
-          title: "Team Building",
+          title: FL_I18N.L("MAFIA_TEAM_BUILDING"),
           surprise: !0,
-          lead: `Family ${h(4, t.g, m().syn).toLowerCase()}, ${v(t)}, is arranging a team building activity by taking the Family to ${n}.<br><br>Will you go?`,
+          lead: `${FL_I18N.L("MAFIA_FAMILY_IS_ARRANGING_A_TEAM", { TO_LOWER_CASE: h(4, t.g, m().syn).toLowerCase(), V: v(t), N: n })}<br><br>${FL_I18N.L("MAFIA_WILL_YOU_GO")}`,
           choices: [
             [
-              "Sure, I'll go",
+              FL_I18N.L("MAFIA_SURE_I_LL_GO"),
               () => {
                 (m().standing = g(m().standing + 3)),
                   M().forEach((e) => (e.rel = clamp(e.rel + rint(0, 4)))),
                   (state.stats.Happiness = clamp(state.stats.Happiness + 4)),
-                  F("Team Building", `You went to ${n} with the Family.`, `I went to ${n} with the ${p()}.`);
+                  F(FL_I18N.L("MAFIA_TEAM_BUILDING"), FL_I18N.L("MAFIA_YOU_WENT_TO_WITH_THE", { N: n }), FL_I18N.L("MAFIA_I_WENT_TO_WITH_THE", { N: n, P: p() }));
               },
             ],
             [
-              "No, that sounds lame",
+              FL_I18N.L("MAFIA_NO_THAT_SOUNDS_LAME"),
               () => {
                 (t.rel = clamp(t.rel - 5)),
                   F(
-                    "Team Building",
-                    "You skipped the team building activity.",
-                    `I skipped the ${p()}'s team building activity.`,
+                    FL_I18N.L("MAFIA_TEAM_BUILDING"),
+                    FL_I18N.L("MAFIA_YOU_SKIPPED_THE_TEAM_BUILDING"),
+                    FL_I18N.L("MAFIA_I_SKIPPED_THE_S_TEAM", { P: p() }),
                   );
               },
             ],
@@ -2926,8 +2927,8 @@
             tag: h(4, t.g, m().syn),
             person: P(t),
             icon: e("crime-pays"),
-            title: "Big Earner",
-            lead: `${v(t)} is impressed with the ${usd(m().yearIncome)} you brought in this year and praised you in front of the whole Family.`,
+            title: FL_I18N.L("MAFIA_BIG_EARNER"),
+            lead: FL_I18N.L("MAFIA_IS_IMPRESSED_WITH_THE_YOU", { V: v(t), USD: usd(m().yearIncome) }),
             ok: () => {},
           }));
       },
@@ -2944,30 +2945,30 @@
             tag: h(a.rank, a.g, t.syn),
             person: { ...P(a), mood: "angry" },
             icon: e("money-bag"),
-            title: "Missing Tribute",
+            title: FL_I18N.L("MAFIA_MISSING_TRIBUTE"),
             surprise: !0,
-            lead: `The Family's accountant noticed your collections have been light. ${v(a)} wants an explanation.<br><br>What will you do?`,
+            lead: `${FL_I18N.L("MAFIA_THE_FAMILY_S_ACCOUNTANT_NOTICED", { V: v(a) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
             choices: [
               [
-                "Hand over the missing money",
+                FL_I18N.L("MAFIA_HAND_OVER_THE_MISSING_MONEY"),
                 () => {
                   const e = Math.min(state.money, n);
                   (state.money -= e),
                     (t.skim = 0),
                     (t.standing = g(t.standing + 2)),
-                    F("Square", `You handed over ${usd(e)}.`, `I paid the ${p()} ${usd(e)} I skimmed.`);
+                    F(FL_I18N.L("MAFIA_SQUARE"), FL_I18N.L("MAFIA_YOU_HANDED_OVER", { USD: usd(e) }), FL_I18N.L("MAFIA_I_PAID_THE_I_SKIMMED", { P: p(), USD: usd(e) }));
                 },
               ],
               [
-                "Claim it was a mistake",
+                FL_I18N.L("MAFIA_CLAIM_IT_WAS_A_MISTAKE"),
                 () => {
                   if (chance(0.45))
                     return (
                       (t.skim = 0),
                       F(
-                        "Lucky",
-                        `${v(a)} let it go. This time.`,
-                        `I convinced ${v(a)} the missing money was a mistake.`,
+                        FL_I18N.L("KID_EVENTS_LUCKY"),
+                        FL_I18N.L("MAFIA_LET_IT_GO_THIS_TIME", { V: v(a) }),
+                        FL_I18N.L("MAFIA_I_CONVINCED_THE_MISSING_MONEY", { V: v(a) }),
                       )
                     );
                   (t.skim = 0),
@@ -2975,23 +2976,23 @@
                     (state.stats.Health = clamp(state.stats.Health - rint(10, 25))),
                     hurt(),
                     F(
-                      "Not buying it",
-                      "The Family roughed you up to make a point.",
-                      "The family roughed me up over missing money.",
+                      FL_I18N.L("MAFIA_NOT_BUYING_IT"),
+                      FL_I18N.L("MAFIA_THE_FAMILY_ROUGHED_YOU_UP"),
+                      FL_I18N.L("MAFIA_THE_FAMILY_ROUGHED_ME_UP"),
                     );
                 },
               ],
               [
-                "Refuse to explain",
+                FL_I18N.L("DEATH_AND_REFUSE_TO_EXPLAIN"),
                 () => {
                   if (((t.skim = 0), (t.standing = g(t.standing - 20)), chance(0.15)))
-                    return setTimeout(() => die(`being whacked by the ${p()} for skimming`), 300);
+                    return setTimeout(() => die(FL_I18N.L("MAFIA_BEING_WHACKED_BY_THE_FOR_4", { P: p() })), 300);
                   (state.stats.Health = clamp(state.stats.Health - rint(20, 40))),
                     hurt(),
                     F(
-                      "Lesson learned",
-                      "The Family taught you a painful lesson about respect.",
-                      `The ${p()} beat me for skimming.`,
+                      FL_I18N.L("ROYALTY_AND_LESSON_LEARNED"),
+                      FL_I18N.L("MAFIA_THE_FAMILY_TAUGHT_YOU_A"),
+                      FL_I18N.L("MAFIA_THE_BEAT_ME_FOR_SKIMMING", { P: p() }),
                     );
                 },
               ],
@@ -3012,57 +3013,57 @@
             tag: h(a.rank, a.g, t.syn),
             person: P(a),
             icon: e("mouse"),
-            title: "A Quiet Conversation",
+            title: FL_I18N.L("MAFIA_A_QUIET_CONVERSATION"),
             surprise: !0,
-            lead: `${v(a)} believes someone in the crew has been talking to the cops, and asks if you know anything.<br><br>What will you do?`,
+            lead: `${FL_I18N.L("MAFIA_BELIEVES_SOMEONE_IN_THE_CREW", { V: v(a) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
             choices: [
               [
-                `Name ${v(n)}`,
+                FL_I18N.L("MAFIA_NAME", { V: v(n) }),
                 () => {
                   if (n.rat)
                     return (
-                      X(n, "exposed as a rat"),
+                      X(n, FL_I18N.L("MAFIA_EXPOSED_AS_A_RAT")),
                       (t.standing = g(t.standing + 12)),
                       F(
-                        "Good instincts",
-                        `You were right about ${v(n)}. The Family took care of ${C(n)}.`,
-                        `I named ${v(n)} as the rat. I was right.`,
+                        FL_I18N.L("MAFIA_GOOD_INSTINCTS"),
+                        FL_I18N.L("MAFIA_YOU_WERE_RIGHT_ABOUT_THE", { V: v(n), C: C(n) }),
+                        FL_I18N.L("MAFIA_I_NAMED_AS_THE_RAT", { V: v(n) }),
                       )
                     );
                   (n.rel = 0),
                     (t.standing = g(t.standing - 6)),
                     F(
-                      "Wrong guy",
-                      `${v(n)} checked out clean, and now ${T(n)} hates you.`,
-                      `I wrongly named ${v(n)} as a rat.`,
+                      FL_I18N.L("MAFIA_WRONG_GUY"),
+                      FL_I18N.L("MAFIA_CHECKED_OUT_CLEAN_AND_NOW", { V: v(n), T: T(n) }),
+                      FL_I18N.L("MAFIA_I_WRONGLY_NAMED_AS_A", { V: v(n) }),
                     );
                 },
               ],
               [
-                "Say I know nothing",
+                FL_I18N.L("MAFIA_SAY_I_KNOW_NOTHING"),
                 () =>
                   F(
-                    "Nothing",
-                    `You told ${v(a)} you don't know anything.`,
-                    `I told ${v(a)} I don't know anything about a rat.`,
+                    FL_I18N.L("ACCOUNT_MARKET_NOTHING"),
+                    FL_I18N.L("MAFIA_YOU_TOLD_YOU_DON_T", { V: v(a) }),
+                    FL_I18N.L("MAFIA_I_TOLD_I_DON_T", { V: v(a) }),
                   ),
               ],
               [
-                `Warn ${v(n)}`,
+                FL_I18N.L("MAFIA_WARN", { V: v(n) }),
                 () => {
                   if (((n.rel = clamp(n.rel + 15)), chance(0.25)))
                     return (
                       (t.standing = g(t.standing - 15)),
                       F(
-                        "Caught",
-                        `${v(a)} found out you tipped off ${v(n)}.`,
-                        `I got caught warning ${v(n)}.`,
+                        FL_I18N.L("MY_JOB_CAUGHT"),
+                        FL_I18N.L("MAFIA_FOUND_OUT_YOU_TIPPED_OFF", { V: v(a), V_2: v(n) }),
+                        FL_I18N.L("MAFIA_I_GOT_CAUGHT_WARNING", { V: v(n) }),
                       )
                     );
                   F(
-                    "Warned",
-                    `You quietly warned ${v(n)}.`,
-                    `I warned ${v(n)} that the family suspects a rat.`,
+                    FL_I18N.L("MAFIA_WARNED"),
+                    FL_I18N.L("MAFIA_YOU_QUIETLY_WARNED", { V: v(n) }),
+                    FL_I18N.L("MAFIA_I_WARNED_THAT_THE_FAMILY", { V: v(n) }),
                   );
                 },
               ],
@@ -3081,29 +3082,29 @@
             tag: h(a.rank, a.g, t.syn),
             person: P(a),
             icon: e("chat"),
-            title: "Invitation",
+            title: FL_I18N.L("SALON_SURGERY_INVITATION"),
             surprise: !0,
-            lead: `${v(a)} invited you to ${any(["dinner at a family restaurant", "a cigar lounge", "a boxing match", "the racetrack", "a poker game"])}.<br><br>Will you go?`,
+            lead: `${FL_I18N.L("MAFIA_INVITED_YOU_TO", { V: v(a), ANY: any([FL_I18N.L("MAFIA_DINNER_AT_A_FAMILY_RESTAURANT"), FL_I18N.L("MAFIA_A_CIGAR_LOUNGE"), FL_I18N.L("MAFIA_A_BOXING_MATCH"), FL_I18N.L("MAFIA_THE_RACETRACK"), FL_I18N.L("MAFIA_A_POKER_GAME")]) })}<br><br>${FL_I18N.L("MAFIA_WILL_YOU_GO")}`,
             choices: [
               [
-                "I'll go",
+                FL_I18N.L("WAR_AND_I_LL_GO"),
                 () => {
                   (a.rel = clamp(a.rel + rint(6, 12))),
                     F(
-                      "Good times",
-                      `You had a great time with ${v(a)}.`,
-                      `I went out with ${v(a)} from the ${p()}.`,
+                      FL_I18N.L("22B_NIGHTLIFE_GOOD_TIMES"),
+                      FL_I18N.L("MAFIA_YOU_HAD_A_GREAT_TIME", { V: v(a) }),
+                      FL_I18N.L("MAFIA_I_WENT_OUT_WITH_FROM", { V: v(a), P: p() }),
                     );
                 },
               ],
               [
-                "No thanks",
+                FL_I18N.L("KID_EVENTS_NO_THANKS"),
                 () => {
                   (a.rel = clamp(a.rel - 4)),
                     F(
-                      "Maybe next time",
-                      `You turned down ${v(a)}.`,
-                      `I turned down an invitation from ${v(a)}.`,
+                      FL_I18N.L("WAR_AND_MAYBE_NEXT_TIME"),
+                      FL_I18N.L("MAFIA_YOU_TURNED_DOWN", { V: v(a) }),
+                      FL_I18N.L("MAFIA_I_TURNED_DOWN_AN_INVITATION", { V: v(a) }),
                     );
                 },
               ],
@@ -3122,25 +3123,25 @@
             tag: h(a.rank, a.g, t.syn),
             person: { ...P(a), mood: "angry" },
             icon: e("angry"),
-            title: "Disrespect",
+            title: FL_I18N.L("DEATH_AND_DISRESPECT"),
             surprise: !0,
-            lead: `${v(a)} disrespected you in front of the whole crew.<br><br>What will you do?`,
+            lead: `${FL_I18N.L("MAFIA_DISRESPECTED_YOU_IN_FRONT_OF", { V: v(a) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
             choices: [
               [
-                "Let it go",
+                FL_I18N.L("MILEV_GENERAL_LET_IT_GO"),
                 () => {
                   (t.standing = g(t.standing - 2)),
-                    F("Let it go", "You let it slide.", `I let it slide when ${v(a)} disrespected me.`);
+                    F(FL_I18N.L("MILEV_GENERAL_LET_IT_GO"), FL_I18N.L("MAFIA_YOU_LET_IT_SLIDE"), FL_I18N.L("MAFIA_I_LET_IT_SLIDE_WHEN", { V: v(a) }));
                 },
               ],
               [
-                "Confront them",
+                FL_I18N.L("SALON_SURGERY_CONFRONT_THEM"),
                 () => {
                   if (chance(0.55 + t.notoriety / 300))
                     return (
                       (t.notoriety = g(t.notoriety + 5)),
                       (a.rel = clamp(a.rel - 5)),
-                      F("Respect", `${v(a)} backed down.`, `I confronted ${v(a)} and ${T(a)} backed down.`)
+                      F(FL_I18N.L("SETUP_AND_RESPECT"), FL_I18N.L("MAFIA_BACKED_DOWN", { V: v(a) }), FL_I18N.L("MAFIA_I_CONFRONTED_AND_BACKED_DOWN", { V: v(a), T: T(a) }))
                     );
                   Z(a, 0.4);
                 },
@@ -3161,17 +3162,17 @@
             tag: h(4, a.g, t.syn),
             person: P(a),
             icon: e("case-money"),
-            title: "Front Business",
+            title: FL_I18N.L("MAFIA_FRONT_BUSINESS"),
             surprise: !0,
-            lead: `${v(a)} is opening a ${n.toLowerCase()} to launder money and wants your input on a name.<br><br>What should it be called?`,
+            lead: `${FL_I18N.L("MAFIA_IS_OPENING_A_TO_LAUNDER", { V: v(a), TO_LOWER_CASE: n.toLowerCase() })}<br><br>${FL_I18N.L("MAFIA_WHAT_SHOULD_IT_BE_CALLED")}`,
             choices: o.map((e) => [
               e,
               () => {
                 (a.rel = clamp(a.rel + 3)),
                   F(
-                    "Front Business",
-                    `The Family opened ${e} ${n}.`,
-                    `I helped name the ${p()}'s new front business, ${e} ${n}.`,
+                    FL_I18N.L("MAFIA_FRONT_BUSINESS"),
+                    FL_I18N.L("MAFIA_THE_FAMILY_OPENED", { E: e, N: n }),
+                    FL_I18N.L("MAFIA_I_HELPED_NAME_THE_S", { P: p(), E: e, N: n }),
                   );
               },
             ]),
@@ -3189,42 +3190,42 @@
             tag: h(4, a.g, t.syn),
             person: { ...P(a), mood: "sad" },
             icon: e("cigarette"),
-            title: "Heavy Is the Head",
+            title: FL_I18N.L("MAFIA_HEAVY_IS_THE_HEAD"),
             surprise: !0,
-            lead: `${v(a)} confides in you that ${T(a)} has been feeling guilty about the life lately.<br><br>What will you say?`,
+            lead: `${FL_I18N.L("MAFIA_CONFIDES_IN_YOU_THAT_HAS", { V: v(a), T: T(a) })}<br><br>${FL_I18N.L("ROYALTY_AND_WHAT_WILL_YOU_SAY")}`,
             choices: [
               [
-                "Tell them it comes with the job",
+                FL_I18N.L("MAFIA_TELL_THEM_IT_COMES_WITH"),
                 () => {
                   (a.rel = clamp(a.rel + 4)),
-                    F("Heart to heart", `${v(a)} appreciated your honesty.`, `I comforted ${v(a)}.`);
+                    F(FL_I18N.L("MAFIA_HEART_TO_HEART"), FL_I18N.L("MAFIA_APPRECIATED_YOUR_HONESTY", { V: v(a) }), FL_I18N.L("MAFIA_I_COMFORTED", { V: v(a) }));
                 },
               ],
               [
-                "Suggest they go to confession",
+                FL_I18N.L("MAFIA_SUGGEST_THEY_GO_TO_CONFESSION"),
                 () => {
                   (a.rel = clamp(a.rel + (chance(0.5) ? 6 : -4))),
                     F(
-                      "Confession",
-                      `${v(a)} said ${T(a)}'d think about it.`,
-                      `I suggested ${v(a)} go to confession.`,
+                      FL_I18N.L("MONEY_AND_CONFESSION"),
+                      FL_I18N.L("MAFIA_SAID_D_THINK_ABOUT_IT", { V: v(a), T: T(a) }),
+                      FL_I18N.L("MAFIA_I_SUGGESTED_GO_TO_CONFESSION", { V: v(a) }),
                     );
                 },
               ],
               [
-                "Suggest they retire",
+                FL_I18N.L("MAFIA_SUGGEST_THEY_RETIRE"),
                 () => {
                   if (chance(0.15))
                     return (
                       (a.rel = clamp(a.rel - 15)),
                       (t.standing = g(t.standing - 10)),
                       F(
-                        "Bad idea",
-                        `${v(a)} thinks you're angling for ${I(a)} job.`,
-                        `I suggested ${v(a)} retire. ${S(a)} didn't take it well.`,
+                        FL_I18N.L("CRIME_AND_BAD_IDEA"),
+                        FL_I18N.L("MAFIA_THINKS_YOU_RE_ANGLING_FOR", { V: v(a), I: I(a) }),
+                        FL_I18N.L("MAFIA_I_SUGGESTED_RETIRE_DIDN_T", { V: v(a), S: S(a) }),
                       )
                     );
-                  F("Thinking", `${v(a)} laughed it off.`, `I suggested ${v(a)} retire.`);
+                  F(FL_I18N.L("MAFIA_THINKING"), FL_I18N.L("MAFIA_LAUGHED_IT_OFF", { V: v(a) }), FL_I18N.L("MAFIA_I_SUGGESTED_RETIRE", { V: v(a) }));
                 },
               ],
             ],
@@ -3242,40 +3243,40 @@
             tag: h(4, n.g, t.syn),
             person: P(n),
             icon: e(a[t.syn].ico),
-            title: "Summons",
+            title: FL_I18N.L("MAFIA_SUMMONS"),
             surprise: !0,
-            lead: `${v(n)} has summoned you to a meeting at ${any(["the social club", "a back-room table at the restaurant", "the docks", "a parking garage"])}.<br><br>What will you do?`,
+            lead: `${FL_I18N.L("MAFIA_HAS_SUMMONED_YOU_TO_A", { V: v(n), ANY: any([FL_I18N.L("MAFIA_THE_SOCIAL_CLUB"), FL_I18N.L("MAFIA_A_BACK_ROOM_TABLE_AT"), FL_I18N.L("MAFIA_THE_DOCKS"), FL_I18N.L("MAFIA_A_PARKING_GARAGE")]) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
             choices: [
               [
-                "Report to the Family",
+                FL_I18N.L("MAFIA_REPORT_TO_THE_FAMILY"),
                 () => {
                   if (t.standing < 25 && chance(0.35))
                     return (
                       (state.stats.Health = clamp(state.stats.Health - rint(15, 35))),
                       hurt(),
                       F(
-                        "Discipline",
-                        "The Family had some concerns about your loyalty. They made their point with their fists.",
-                        `I was disciplined by the ${p()}.`,
+                        FL_I18N.L("MENUS_AND_DISCIPLINE"),
+                        FL_I18N.L("MAFIA_THE_FAMILY_HAD_SOME_CONCERNS"),
+                        FL_I18N.L("MAFIA_I_WAS_DISCIPLINED_BY_THE", { P: p() }),
                       )
                     );
                   (t.standing = g(t.standing + 4)),
                     F(
-                      "Meeting",
-                      `${v(n)} just wanted to make sure you're keeping busy.`,
-                      `I met with ${v(n)}.`,
+                      FL_I18N.L("MAFIA_MEETING"),
+                      FL_I18N.L("MAFIA_JUST_WANTED_TO_MAKE_SURE", { V: v(n) }),
+                      FL_I18N.L("MAFIA_I_MET_WITH", { V: v(n) }),
                     );
                 },
               ],
               [
-                "Ignore the summons",
+                FL_I18N.L("MAFIA_IGNORE_THE_SUMMONS"),
                 () => {
                   (t.standing = g(t.standing - 12)),
                     (n.rel = clamp(n.rel - 10)),
                     F(
-                      "Ignored",
-                      `You ignored ${v(n)}'s summons. That won't be forgotten.`,
-                      `I ignored a summons from ${v(n)}.`,
+                      FL_I18N.L("ACCOUNT_SECURITY_IGNORED"),
+                      FL_I18N.L("MAFIA_YOU_IGNORED_S_SUMMONS_THAT", { V: v(n) }),
+                      FL_I18N.L("MAFIA_I_IGNORED_A_SUMMONS_FROM", { V: v(n) }),
                     );
                 },
               ],
@@ -3306,10 +3307,10 @@
           const n = w(a),
             o = 0.025 + (n > 75 ? 0.08 : 0) + (1 === a.rank ? 0.015 : 0);
           chance(o)
-            ? (X(a, n > 75 ? "natural causes" : "rival violence"),
+            ? (X(a, n > 75 ? FL_I18N.L("MAFIA_NATURAL_CAUSES") : FL_I18N.L("MAFIA_RIVAL_VIOLENCE")),
               (a.rank >= 3 || a.rel >= 60) &&
                 t.push(
-                  `${v(a)} (${h(a.rank, a.g, e.syn)}) ${n > 75 ? "died of natural causes" : "was killed by a rival family"}.`,
+                  `${v(a)} (${h(a.rank, a.g, e.syn)}) ${n > 75 ? FL_I18N.L("MAFIA_DIED_OF_NATURAL_CAUSES") : FL_I18N.L("MAFIA_WAS_KILLED_BY_A_RIVAL")}.`,
                 ))
             : (a.rel = clamp(a.rel + rint(-4, 3)));
         }),
@@ -3322,7 +3323,7 @@
         a.forEach((e) => {
           (e.alive = !1), (e.how = "arrested");
         }),
-          t.push(`An FBI raid took down ${a.length} members of the ${p()}. Someone has been talking.`),
+          t.push(FL_I18N.L("MAFIA_AN_FBI_RAID_TOOK_DOWN", { LENGTH: a.length, P: p() })),
           !e.ci && chance(0.25) && setTimeout(() => queuePopup(() => arrest("racketeering")), 0);
       }
       for (const a of [4, 3, 2])
@@ -3342,7 +3343,7 @@
           }
           if (!r) break;
           (r.rank = a),
-            a >= 3 && t.push(`${v(r)} is now the ${h(a, r.g, e.syn)} of the ${p()}.`),
+            a >= 3 && t.push(FL_I18N.L("MAFIA_IS_NOW_THE_OF_THE", { V: v(r), H: h(a, r.g, e.syn), P: p() })),
             2 === a && (r.nick || (r.nick = l(e, r.first, r.last)));
         }
       for (; M().length < 11; ) e.members.push(A(e, 0, 19, 38));
@@ -3357,8 +3358,8 @@
         e.standing <= 3 && chance(0.4))
       )
         queuePopup(() => {
-          Te(`The ${p()} cut me loose.`),
-            notice("Cut Loose", `The ${p()} has no more use for you and cut you loose.`, null, !0);
+          Te(FL_I18N.L("MAFIA_THE_CUT_ME_LOOSE", { P: p() })),
+            notice(FL_I18N.L("MAFIA_CUT_LOOSE"), FL_I18N.L("MAFIA_THE_HAS_NO_MORE_USE", { P: p() }), null, !0);
         });
       else {
         if (e.ci) {
@@ -3369,7 +3370,7 @@
         }
         if (
           (e.leak && chance(0.5) && ((e.leak = !1), queuePopup(() => Ne())),
-          t.length && queuePopup(() => notice("Family News", t.join("<br><br>"), null, !0)),
+          t.length && queuePopup(() => notice(FL_I18N.L("MAFIA_FAMILY_NEWS"), t.join("<br><br>"), null, !0)),
           !state.prison && chance(0.6))
         ) {
           const e = (function () {
@@ -3427,7 +3428,7 @@
         (document.querySelectorAll("#pjobIco").forEach((t) => {
           t.src.endsWith("mafia/rat.png") || (t.src = e("rat"));
         }),
-        document.querySelectorAll("#pjob").forEach((e) => (e.textContent = "Confidential Informant"))),
+        document.querySelectorAll("#pjob").forEach((e) => (e.textContent = FL_I18N.L("MAFIA_CONFIDENTIAL_INFORMANT")))),
       t
     );
   }),

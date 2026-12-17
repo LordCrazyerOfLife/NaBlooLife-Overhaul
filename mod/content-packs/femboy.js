@@ -18,8 +18,8 @@
   const ICON = "emoji/1f485.png";
   const NAME_ICON = "emoji/1f4dd.png";
   const TOTAL = 12;
-  const FEM_NAMES = ["Mia", "Luna", "Ella", "Sophie", "Nina", "Chloe", "Iris", "Rose", "Vera", "Jade"];
-  const UNI_NAMES = ["Alex", "Sam", "Rowan", "Noa", "Kai", "Riley", "Quinn", "Ari"];
+  const FEM_NAMES = [FL_I18N.L("DIRECTOR_DATA_MIA"), FL_I18N.L("22B_NIGHTLIFE_LUNA"), FL_I18N.L("FEMBOY_ELLA"), FL_I18N.L("FEMBOY_SOPHIE"), FL_I18N.L("FEMBOY_NINA"), FL_I18N.L("LANDLORD_CHLOE"), FL_I18N.L("FEMBOY_IRIS"), FL_I18N.L("AVATAR_AND_ROSE"), FL_I18N.L("FEMBOY_VERA"), FL_I18N.L("HAIR_AND_JADE")];
+  const UNI_NAMES = [FL_I18N.L("FIGHTER_ALEX"), FL_I18N.L("ADOPTION_SAM"), FL_I18N.L("FEMBOY_ROWAN"), FL_I18N.L("FEMBOY_NOA"), FL_I18N.L("MAFIA_KAI"), FL_I18N.L("SIM_SWAPPING_RILEY"), FL_I18N.L("MAFIA_QUINN"), FL_I18N.L("FEMBOY_ARI")];
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const esc = (s) =>
@@ -114,10 +114,10 @@
 
   function status(f) {
     const s = f.femboy;
-    if (!s || !s.started) return "Help him explore a softer side";
-    if (s.ending) return `Complete · ${ENDING_TITLE[s.ending] || s.ending}`;
+    if (!s || !s.started) return L("FEMBOY_HELP_HIM_EXPLORE_A_SOFTER");
+    if (s.ending) return FL_I18N.L("FEMBOY_COMPLETE", { ENDING_TITLE: ENDING_TITLE[s.ending] || s.ending });
     const ev = EVENTS[Math.min(s.stage, TOTAL - 1)];
-    return ev ? ev.title : "Continue";
+    return ev ? ev.title : FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE");
   }
 
   function trust(f) {
@@ -128,13 +128,13 @@
   function rowsFor(f) {
     const s = story(f);
     return [
-      ["His name", `${f.first} ${f.last}`.trim()],
-      ...(s.trans ? [["Identity", s.hrt ? "Transitioning" : "Exploring"]] : []),
+      [L("FEMBOY_HIS_NAME"), `${f.first} ${f.last}`.trim()],
+      ...(s.trans ? [[FL_I18N.L("TIMBER_METALS_IDENTITY"), s.hrt ? FL_I18N.L("FEMBOY_TRANSITIONING") : FL_I18N.L("FEMBOY_EXPLORING")]] : []),
     ];
   }
 
   function barsFor(f) {
-    return [["Trust", trust(f), "#d96a9a"]];
+    return [[FL_I18N.L("FIRST_DATE_TRUST"), trust(f), "#d96a9a"]];
   }
 
   function cardClose(reopen) {
@@ -145,14 +145,14 @@
     const s = story(f);
     if (typeof say === "function") say(text);
     jCard({
-      tag: "Femboy Journey",
+      tag: L("MODS_FEMBOY_JOURNEY"),
       iconSrc: ICON,
-      title: "Afterward",
+      title: FL_I18N.L("FEMBOY_AFTERWARD"),
       lead: text,
       rows: rowsFor(f),
       bars: barsFor(f),
       close: cardClose(reopen),
-      choices: [["Continue", () => open(f, index, reopen)]],
+      choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => open(f, index, reopen)]],
     });
   }
 
@@ -163,24 +163,24 @@
   }
 
   const ENDING_TITLE = {
-    partner: "Moving In",
-    bestfriends: "The Person Who Knows",
-    almost: "Not Yet",
-    slow: "No Label",
-    drift: "Another City",
+    partner: L("LIFE_STAGES_MOVING_IN"),
+    bestfriends: L("FEMBOY_THE_PERSON_WHO_KNOWS"),
+    almost: L("CHURCH_NOT_YET"),
+    slow: L("FEMBOY_NO_LABEL"),
+    drift: L("FEMBOY_ANOTHER_CITY"),
   };
 
   function endingText(f, s, ending) {
     const n = f.first;
     if (ending === "partner")
-      return `${n} moves in. The spare room becomes a closet, then a studio. ${n} keeps the name you helped ${pronoun(s) === "she" ? "her" : "him"} choose, and you keep the first skirt ${pronoun(s) === "she" ? "she" : "he"} ever bought.`;
+      return L("FEMBOY_MOVES_IN_THE_SPARE_ROOM", { N: n, N_2: n, VALUE: pronoun(s) === "she" ? "her" : "him", VALUE_2: pronoun(s) === "she" ? "she" : "he" });
     if (ending === "bestfriends")
-      return `${n} keeps a key to your place. Not as a partner — as the person who knows everything, including the name ${pronoun(s) === "she" ? "she" : "he"} almost didn't say out loud.`;
+      return L("FEMBOY_KEEPS_A_KEY_TO_YOUR", { N: n, VALUE: pronoun(s) === "she" ? "she" : "he" });
     if (ending === "almost")
-      return `${n} says ${pronoun(s) === "she" ? "she" : "he"} isn't ready to move in. ${n} asks if you'll still be there. You say yes. For now, that's enough.`;
+      return L("FEMBOY_SAYS_ISN_T_READY_TO", { N: n, VALUE: pronoun(s) === "she" ? "she" : "he", N_2: n });
     if (ending === "slow")
-      return `You don't put a label on it. ${n} stays over more nights than not, and the two of you keep figuring it out one conversation at a time.`;
-    return `${n} moves to another city. A year later, a photo arrives: a sunrise, a new apartment, and the name you helped ${pronoun(s) === "she" ? "her" : "him"} choose.`;
+      return L("FEMBOY_YOU_DON_T_PUT_A", { N: n });
+    return L("FEMBOY_MOVES_TO_ANOTHER_CITY_A", { N: n, VALUE: pronoun(s) === "she" ? "her" : "him" });
   }
 
   function finalCard(f, index, reopen, lead) {
@@ -190,18 +190,18 @@
     const text = `${lead ? `${lead}<br><br>` : ""}${endingText(f, s, ending)}`;
     if (typeof say === "function" && !lead) say(endingText(f, s, ending));
     jCard({
-      tag: "Femboy Journey",
+      tag: L("MODS_FEMBOY_JOURNEY"),
       iconSrc: ICON,
-      title: ENDING_TITLE[ending] || "Where This Goes",
+      title: ENDING_TITLE[ending] || L("FEMBOY_WHERE_THIS_GOES"),
       lead: text,
       rows: [
-        ["Name", `${f.first} ${f.last}`.trim()],
-        ["Trust", String(s.affection)],
-        ["Identity", s.trans ? (s.hrt ? "Transitioning" : "Exploring") : "Still figuring it out"],
+        [FL_I18N.L("WAR_AND_NAME"), `${f.first} ${f.last}`.trim()],
+        [FL_I18N.L("FIRST_DATE_TRUST"), String(s.affection)],
+        [FL_I18N.L("TIMBER_METALS_IDENTITY"), s.trans ? (s.hrt ? FL_I18N.L("FEMBOY_TRANSITIONING") : FL_I18N.L("FEMBOY_EXPLORING")) : L("FEMBOY_STILL_FIGURING_IT_OUT")],
       ],
       bars: barsFor(f),
       close: cardClose(reopen),
-      choices: [["Back to " + f.first, () => reopen()]],
+      choices: [[FL_I18N.L("FEMBOY_BACK_TO") + f.first, () => reopen()]],
     });
   }
 
@@ -226,14 +226,14 @@
       )
       .join("");
     ev.innerHTML =
-      `<div class="jcw"><div class="jm-tag" style="margin-top:12px">Femboy Journey</div>` +
-      `<h4><img src="${NAME_ICON}" alt=""><span>A Name of His Own</span></h4>` +
-      `<div class="lead">He wants to try a new name. Type one, or pick a suggestion. He can always change it again.</div>` +
-      `<label class="hr-lab">Name:</label>` +
+      `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("MODS_FEMBOY_JOURNEY")}</div>` +
+      `<h4><img src="${NAME_ICON}" alt=""><span>${FL_I18N.L("FEMBOY_A_NAME_OF_HIS_OWN")}</span></h4>` +
+      `<div class="lead">${FL_I18N.L("FEMBOY_HE_WANTS_TO_TRY_A")}</div>` +
+      `<label class="hr-lab">${FL_I18N.L("RELATIONSHIPS_AND_NAME")}</label>` +
       `<div class="hr-sel"><input id="flFemName" maxlength="24" autocomplete="off" spellcheck="false" value="${esc(current)}" style="width:100%;padding:9px 11px;border-radius:10px;border:1px solid #c8d1dc;font:inherit;color:#24313f"></div>` +
       `<div style="margin:6px 0 10px">${chips}</div>` +
-      `<button class="jm-apply ev-btn" id="flFemNameGo">Use this name</button>` +
-      `<button class="jm-apply ev-btn gy" id="flFemNameKeep">Keep ${esc(current)}</button></div>`;
+      `<button class="jm-apply ev-btn" id="flFemNameGo">${FL_I18N.L("POLITICIAN_USE_THIS_NAME")}</button>` +
+      `<button class="jm-apply ev-btn gy" id="flFemNameKeep">${FL_I18N.L("FEMBOY_KEEP", { ESC: esc(current) })}</button></div>`;
     ev.classList.remove("death18");
     ev.style.overflow = "visible";
     evWrap.classList.add("open");
@@ -272,34 +272,34 @@
     s.introSeen = true;
     const n = f.first;
     jCard({
-      tag: "Femboy Journey",
+      tag: L("MODS_FEMBOY_JOURNEY"),
       iconSrc: ICON,
-      title: "A Softer Side",
-      lead: `${n} has been your friend for a while. Tonight ${pronoun(s)} asks a question ${pronoun(s)} has clearly rehearsed: "What if I tried dressing more... feminine?" ${n} watches you, half-smiling, half-terrified.`,
+      title: L("FEMBOY_A_SOFTER_SIDE"),
+      lead: L("FEMBOY_HAS_BEEN_YOUR_FRIEND_FOR", { N: n, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s), N_2: n }),
       person: personFor(f),
       close: cardClose(reopen),
       choices: [
         [
-          "Tell him you're in",
+          L("FEMBOY_TELL_HIM_YOU_RE_IN"),
           () => {
             apply(f, { affection: 1 });
-            if (typeof say === "function") say(`I told ${n} I was in.`);
+            if (typeof say === "function") say(L("FEMBOY_I_TOLD_I_WAS_IN", { N: n }));
             open(f, index, reopen);
           },
         ],
         [
-          "Ask what he has in mind",
+          L("FEMBOY_ASK_WHAT_HE_HAS_IN"),
           () => {
             apply(f, { affection: 1, support: true });
-            if (typeof say === "function") say(`I asked ${n} what he had in mind.`);
+            if (typeof say === "function") say(L("FEMBOY_I_ASKED_WHAT_HE_HAD", { N: n }));
             open(f, index, reopen);
           },
         ],
         [
-          "Tell him you need to think",
+          L("FEMBOY_TELL_HIM_YOU_NEED_TO"),
           () => {
             apply(f, { affection: -1 });
-            if (typeof say === "function") say(`I told ${n} I needed to think about it.`);
+            if (typeof say === "function") say(L("FEMBOY_I_TOLD_I_NEEDED_TO", { N: n }));
             open(f, index, reopen);
           },
         ],
@@ -325,7 +325,7 @@
         },
       ]);
     jCard({
-      tag: "Femboy Journey",
+      tag: L("MODS_FEMBOY_JOURNEY"),
       iconSrc: ICON,
       title: ev.title,
       lead: ev.lead(f, s),
@@ -340,14 +340,14 @@
   const EVENTS = [
     {
       id: "skirt",
-      title: "The Thrift Store Skirt",
+      title: L("FEMBOY_THE_THRIFT_STORE_SKIRT"),
       lead: (f) =>
-        `${f.first} sends you a photo of a thrift store skirt and asks if ${pronoun(story(f))} should try it on. ${pronoun(story(f))} says it's probably a joke. It doesn't sound like a joke.`,
+        L("FEMBOY_SENDS_YOU_A_PHOTO_OF", { FIRST: f.first, PRONOUN: pronoun(story(f)), PRONOUN_2: pronoun(story(f)) }),
       choices: (f, s, index, reopen) => [
         [
-          "Tell him to try it on",
+          L("FEMBOY_TELL_HIM_TO_TRY_IT"),
           () =>
-            finish(f, index, reopen, `${f.first} tries it on and sends a mirror selfie, grinning so wide the phone shakes. "Okay," ${pronoun(s)} says. "This is happening."`, {
+            finish(f, index, reopen, L("FEMBOY_TRIES_IT_ON_AND_SENDS", { FIRST: f.first, PRONOUN: pronoun(s) }), {
               affection: 2,
               happiness: 2,
               feminine: true,
@@ -355,9 +355,9 @@
             }),
         ],
         [
-          "Offer to go shopping with him",
+          L("FEMBOY_OFFER_TO_GO_SHOPPING_WITH"),
           () =>
-            finish(f, index, reopen, `You go with ${f.first}. ${pronoun(s)} spends twenty minutes in the fitting room, then comes out in the skirt and a borrowed top. The two of you laugh at the price tag and buy it anyway.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_GO_WITH_SPENDS_TWENTY", { FIRST: f.first, PRONOUN: pronoun(s) }), {
               affection: 3,
               happiness: 3,
               feminine: true,
@@ -365,18 +365,18 @@
             }),
         ],
         [
-          "Ask if he's okay",
+          L("FEMBOY_ASK_IF_HE_S_OKAY"),
           () =>
-            finish(f, index, reopen, `${f.first} admits ${pronoun(s)} has been thinking about this for months. You listen without making it weird, and ${pronoun(s)} looks lighter afterward.`, {
+            finish(f, index, reopen, L("FEMBOY_ADMITS_HAS_BEEN_THINKING_ABOUT", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) }), {
               affection: 2,
               support: true,
               rel: 3,
             }),
         ],
         [
-          "Tell him it's just a skirt",
+          L("FEMBOY_TELL_HIM_IT_S_JUST"),
           () =>
-            finish(f, index, reopen, `${f.first} laughs and says you're right. ${pronoun(s)} doesn't send another photo for a while.`, {
+            finish(f, index, reopen, L("FEMBOY_LAUGHS_AND_SAYS_YOU_RE", { FIRST: f.first, PRONOUN: pronoun(s) }), {
               affection: -1,
               doubt: true,
             }),
@@ -385,12 +385,12 @@
     },
     {
       id: "name",
-      title: "A Name of His Own",
+      title: L("FEMBOY_A_NAME_OF_HIS_OWN"),
       lead: (f) =>
-        `${f.first} has been signing messages with a different name lately. Tonight ${pronoun(story(f))} asks you to say it out loud.`,
+        L("FEMBOY_HAS_BEEN_SIGNING_MESSAGES_WITH", { FIRST: f.first, PRONOUN: pronoun(story(f)) }),
       choices: (f, s, index, reopen) => [
         [
-          "Help him pick a feminine name",
+          L("FEMBOY_HELP_HIM_PICK_A_FEMININE"),
           () =>
             nameCard(f, index, reopen, "feminine", (name, kept) =>
               finish(
@@ -398,14 +398,14 @@
                 index,
                 reopen,
                 kept
-                  ? `${f.first} decides to keep ${possessive(s)} name for now. You tell ${pronoun(s)} the door stays open.`
-                  : `${name} tries the name on like a new jacket. "Again," ${pronoun(s)} says, so you say it again.`,
+                  ? L("FEMBOY_DECIDES_TO_KEEP_NAME_FOR", { FIRST: f.first, POSSESSIVE: possessive(s), PRONOUN: pronoun(s) })
+                  : L("FEMBOY_TRIES_THE_NAME_ON_LIKE", { NAME: name, PRONOUN: pronoun(s) }),
                 { affection: kept ? 1 : 2, happiness: kept ? 0 : 2, rel: 2 },
               ),
             ),
         ],
         [
-          "Try a unisex name",
+          L("FEMBOY_TRY_A_UNISEX_NAME"),
           () =>
             nameCard(f, index, reopen, "unisex", (name, kept) =>
               finish(
@@ -413,24 +413,24 @@
                 index,
                 reopen,
                 kept
-                  ? `${f.first} keeps ${possessive(s)} name for now. Nothing has to be decided tonight.`
-                  : `${name} likes that it could belong to anyone. "I don't have to pick a whole new person," ${pronoun(s)} says. "I can just pick a better word for me."`,
+                  ? L("FEMBOY_KEEPS_NAME_FOR_NOW_NOTHING", { FIRST: f.first, POSSESSIVE: possessive(s) })
+                  : L("FEMBOY_LIKES_THAT_IT_COULD_BELONG", { NAME: name, PRONOUN: pronoun(s) }),
                 { affection: kept ? 1 : 2, support: true, rel: 2 },
               ),
             ),
         ],
         [
-          "Tell him to keep his name",
+          L("FEMBOY_TELL_HIM_TO_KEEP_HIS"),
           () =>
-            finish(f, index, reopen, `${f.first} decides ${pronoun(s)} isn't ready to give up ${possessive(s)} name. You tell ${pronoun(s)} that's allowed too.`, {
+            finish(f, index, reopen, L("FEMBOY_DECIDES_ISN_T_READY_TO", { FIRST: f.first, PRONOUN: pronoun(s), POSSESSIVE: possessive(s), PRONOUN_2: pronoun(s) }), {
               affection: 1,
               support: true,
             }),
         ],
         [
-          "Ask why he wants a new name",
+          L("FEMBOY_ASK_WHY_HE_WANTS_A"),
           () =>
-            finish(f, index, reopen, `${f.first} talks for an hour. About mirrors, about being called something that feels like a costume, about wanting to hear a name that fits. You don't have answers, but you keep listening.`, {
+            finish(f, index, reopen, L("FEMBOY_TALKS_FOR_AN_HOUR_ABOUT", { FIRST: f.first }), {
               affection: 3,
               support: true,
               rel: 4,
@@ -440,40 +440,40 @@
     },
     {
       id: "mirror",
-      title: "The Mirror",
+      title: L("FEMBOY_THE_MIRROR"),
       lead: (f) =>
-        `You catch ${f.first} practicing in the mirror: eyeliner, a borrowed top, a look ${pronoun(story(f))} can't quite hold. ${pronoun(story(f))} freezes when ${pronoun(story(f))} sees you.`,
+        L("FEMBOY_YOU_CATCH_PRACTICING_IN_THE", { FIRST: f.first, PRONOUN: pronoun(story(f)), PRONOUN_2: pronoun(story(f)), PRONOUN_3: pronoun(story(f)) }),
       choices: (f, s, index, reopen) => [
         [
-          "Tell him he looks good",
+          L("FEMBOY_TELL_HIM_HE_LOOKS_GOOD"),
           () =>
-            finish(f, index, reopen, `${f.first} checks the mirror again, like ${pronoun(s)} is looking for the lie. There isn't one. "Yeah?" ${pronoun(s)} asks. "Yeah," you say.`, {
+            finish(f, index, reopen, L("FEMBOY_CHECKS_THE_MIRROR_AGAIN_LIKE", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) }), {
               affection: 3,
               happiness: 3,
               rel: 4,
             }),
         ],
         [
-          "Fix his eyeliner",
+          L("FEMBOY_FIX_HIS_EYELINER"),
           () =>
-            finish(f, index, reopen, `You steady ${f.first}'s chin with one finger and fix the wing. ${pronoun(s)} forgets to breathe for a second. Neither of you mentions it.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_STEADY_S_CHIN_WITH", { FIRST: f.first, PRONOUN: pronoun(s) }), {
               affection: 2,
               romance: true,
               rel: 4,
             }),
         ],
         [
-          "Give him privacy",
+          L("FEMBOY_GIVE_HIM_PRIVACY"),
           () =>
-            finish(f, index, reopen, `You step out and close the door. Ten minutes later ${f.first} comes out in the skirt, a little shy and a little proud.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_STEP_OUT_AND_CLOSE", { FIRST: f.first }), {
               affection: 1,
               support: true,
             }),
         ],
         [
-          "Make a joke",
+          L("SCHOOL_EVENTS_MAKE_A_JOKE"),
           () =>
-            finish(f, index, reopen, `You make a joke about the eyeliner. ${f.first} laughs, but ${pronoun(s)} doesn't put it on again that night.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_MAKE_A_JOKE_ABOUT", { FIRST: f.first, PRONOUN: pronoun(s) }), {
               affection: -2,
               doubt: true,
             }),
@@ -482,14 +482,14 @@
     },
     {
       id: "roommate",
-      title: "The Roommate",
+      title: L("FEMBOY_THE_ROOMMATE"),
       lead: (f) =>
-        `His roommate comes home early and finds the two of you surrounded by clothes. "So this is what's been going on," he says. ${f.first} goes very still.`,
+        L("FEMBOY_HIS_ROOMMATE_COMES_HOME_EARLY", { FIRST: f.first }),
       choices: (f, s, index, reopen) => [
         [
-          "Stand up for him",
+          L("FEMBOY_STAND_UP_FOR_HIM"),
           () =>
-            finish(f, index, reopen, `You tell the roommate exactly what's happening and exactly how little it's his business. ${f.first} looks at you like you just won a fight ${pronoun(s)} didn't know ${pronoun(s)} was in.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_TELL_THE_ROOMMATE_EXACTLY", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) }), {
               affection: 3,
               public: true,
               support: true,
@@ -497,25 +497,25 @@
             }),
         ],
         [
-          "Let him explain",
+          L("FEMBOY_LET_HIM_EXPLAIN"),
           () =>
-            finish(f, index, reopen, `${f.first} does the talking. It comes out messy and honest. The roommate shrugs and asks if there's pizza. The night survives.`, {
+            finish(f, index, reopen, L("FEMBOY_DOES_THE_TALKING_IT_COMES", { FIRST: f.first }), {
               affection: 1,
               support: true,
             }),
         ],
         [
-          "Make a joke to defuse it",
+          L("FEMBOY_MAKE_A_JOKE_TO_DEFUSE"),
           () =>
-            finish(f, index, reopen, `You say the clothes are for a very specific themed party. The roommate buys it. ${f.first} mouths "thank you" behind his back.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_SAY_THE_CLOTHES_ARE", { FIRST: f.first }), {
               affection: 2,
               rel: 2,
             }),
         ],
         [
-          "Leave",
+          FL_I18N.L("MILEV_SEALS_LEAVE"),
           () =>
-            finish(f, index, reopen, `You grab your jacket and go. ${f.first} texts you later: "It's fine. I handled it." You're not sure either of you believes that.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_GRAB_YOUR_JACKET_AND", { FIRST: f.first }), {
               affection: -2,
               doubt: true,
             }),
@@ -524,14 +524,14 @@
     },
     {
       id: "groupchat",
-      title: "The Group Chat",
+      title: L("FEMBOY_THE_GROUP_CHAT"),
       lead: (f) =>
-        `A photo of ${f.first} in a skirt makes it to the group chat. The messages start coming in fast. ${pronoun(story(f))} sends you a single question mark.`,
+        L("FEMBOY_A_PHOTO_OF_IN_A", { FIRST: f.first, PRONOUN: pronoun(story(f)) }),
       choices: (f, s, index, reopen) => [
         [
-          "Defend him",
+          L("FEMBOY_DEFEND_HIM"),
           () =>
-            finish(f, index, reopen, `You type one message and the chat goes quiet. ${f.first} screenshots it. "I'm keeping this," ${pronoun(s)} says.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_TYPE_ONE_MESSAGE_AND", { FIRST: f.first, PRONOUN: pronoun(s) }), {
               affection: 3,
               public: true,
               support: true,
@@ -539,25 +539,25 @@
             }),
         ],
         [
-          "Send a better photo",
+          L("FEMBOY_SEND_A_BETTER_PHOTO"),
           () =>
-            finish(f, index, reopen, `You post the photo where ${f.first} is actually smiling. The chat changes tone. ${pronoun(s)} calls you a menace, but ${pronoun(s)} is laughing.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_POST_THE_PHOTO_WHERE", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) }), {
               affection: 2,
               public: true,
               rel: 3,
             }),
         ],
         [
-          "Stay quiet",
+          L("MILEV_GENERAL_STAY_QUIET"),
           () =>
-            finish(f, index, reopen, `You don't reply. ${f.first} handles it alone. ${pronoun(s)} says ${pronoun(s)} doesn't mind. The silence between you says otherwise.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_DON_T_REPLY_HANDLES", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) }), {
               affection: -1,
             }),
         ],
         [
-          "Tell him to delete it",
+          L("FEMBOY_TELL_HIM_TO_DELETE_IT"),
           () =>
-            finish(f, index, reopen, `You tell ${f.first} to take the photo down. ${pronoun(s)} does. "I thought you'd have my back," ${pronoun(s)} says, and the words sit there.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_TELL_TO_TAKE_THE", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) }), {
               affection: -2,
               doubt: true,
             }),
@@ -566,14 +566,14 @@
     },
     {
       id: "close",
-      title: "A Little Too Close",
+      title: L("FEMBOY_A_LITTLE_TOO_CLOSE"),
       lead: (f) =>
-        `${f.first} leans in while showing you something on ${possessive(story(f))} phone. ${possessive(story(f))} shoulder stays against yours a little too long. "You're not subtle, you know," ${pronoun(story(f))} says.`,
+        L("FEMBOY_LEANS_IN_WHILE_SHOWING_YOU", { FIRST: f.first, POSSESSIVE: possessive(story(f)), POSSESSIVE_2: possessive(story(f)), PRONOUN: pronoun(story(f)) }),
       choices: (f, s, index, reopen) => [
         [
-          "Kiss him",
+          L("FEMBOY_KISS_HIM"),
           () =>
-            finish(f, index, reopen, `You kiss ${f.first}. ${pronoun(s)} makes a surprised sound, then kisses you back like ${pronoun(s)} has been waiting for permission. When you pull apart, ${pronoun(s)} is smiling too much to be cool about it.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_KISS_MAKES_A_SURPRISED", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s), PRONOUN_3: pronoun(s) }), {
               affection: 3,
               romance: true,
               kissed: true,
@@ -582,25 +582,25 @@
             }),
         ],
         [
-          "Tell him to use his words",
+          L("FEMBOY_TELL_HIM_TO_USE_HIS"),
           () =>
-            finish(f, index, reopen, `"Use your words," you say. ${f.first} opens ${possessive(s)} mouth, closes it, and finally says, "I like you. Obviously. I've been trying to be obvious."`, {
+            finish(f, index, reopen, L("FEMBOY_USE_YOUR_WORDS_YOU_SAY", { FIRST: f.first, POSSESSIVE: possessive(s) }), {
               affection: 2,
               romance: true,
               rel: 4,
             }),
         ],
         [
-          "Lean away",
+          L("FEMBOY_LEAN_AWAY"),
           () =>
-            finish(f, index, reopen, `You lean back. ${f.first} gets the message and gives you space, but ${pronoun(s)} looks a little embarrassed for the rest of the night.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_LEAN_BACK_GETS_THE", { FIRST: f.first, PRONOUN: pronoun(s) }), {
               affection: -1,
             }),
         ],
         [
-          "Pretend you didn't notice",
+          L("FEMBOY_PRETEND_YOU_DIDN_T_NOTICE"),
           () =>
-            finish(f, index, reopen, `You keep talking about the phone screen like nothing happened. ${f.first} lets you. The moment passes, but not cleanly.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_KEEP_TALKING_ABOUT_THE", { FIRST: f.first }), {
               affection: 0,
             }),
         ],
@@ -608,14 +608,14 @@
     },
     {
       id: "comingout",
-      title: "Coming Out",
+      title: L("FEMBOY_COMING_OUT"),
       lead: (f) =>
-        `${f.first} is quiet for a long time. Then: "I think I might be trans." ${pronoun(story(f))} watches your face like the next word could break something.`,
+        L("FEMBOY_IS_QUIET_FOR_A_LONG", { FIRST: f.first, PRONOUN: pronoun(story(f)) }),
       choices: (f, s, index, reopen) => [
         [
-          "Tell him you're with him",
+          L("FEMBOY_TELL_HIM_YOU_RE_WITH"),
           () =>
-            finish(f, index, reopen, `You tell ${f.first} you're with ${pronoun(s)}. ${pronoun(s)} lets out a breath ${pronoun(s)} has been holding for years. "Okay," ${pronoun(s)} says. "Okay."`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_TELL_YOU_RE_WITH", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s), PRONOUN_3: pronoun(s), PRONOUN_4: pronoun(s) }), {
               affection: 3,
               trans: true,
               support: true,
@@ -624,9 +624,9 @@
             }),
         ],
         [
-          "Ask what he wants to do next",
+          L("FEMBOY_ASK_WHAT_HE_WANTS_TO"),
           () =>
-            finish(f, index, reopen, `You ask what ${f.first} wants. Not what ${pronoun(s)} should do, not what's safe, just what ${pronoun(s)} wants. ${pronoun(s)} has to think about it. It's the first time anyone has asked.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_ASK_WHAT_WANTS_NOT", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s), PRONOUN_3: pronoun(s) }), {
               affection: 3,
               trans: true,
               support: true,
@@ -634,9 +634,9 @@
             }),
         ],
         [
-          "Say it doesn't change anything",
+          L("FEMBOY_SAY_IT_DOESN_T_CHANGE"),
           () =>
-            finish(f, index, reopen, `You tell ${f.first} that this doesn't change how you see ${pronoun(s)}. ${pronoun(s)} nods, and something in ${possessive(s)} shoulders loosens.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_TELL_THAT_THIS_DOESN", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s), POSSESSIVE: possessive(s) }), {
               affection: 2,
               trans: true,
               support: true,
@@ -644,9 +644,9 @@
             }),
         ],
         [
-          "Tell him to be sure first",
+          L("FEMBOY_TELL_HIM_TO_BE_SURE"),
           () =>
-            finish(f, index, reopen, `${f.first} says ${pronoun(s)} understands. ${pronoun(s)} doesn't bring it up again for a long time.`, {
+            finish(f, index, reopen, L("FEMBOY_SAYS_UNDERSTANDS_DOESN_T_BRING", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) }), {
               affection: -3,
               trans: false,
               doubt: true,
@@ -656,18 +656,18 @@
     },
     {
       id: "appointment",
-      title: "The Appointment",
+      title: L("FEMBOY_THE_APPOINTMENT"),
       lead: (f) => {
         const s = story(f);
         return s.trans
-          ? `${f.first} has a consult booked. ${pronoun(s)} asks if you'll wait outside. ${pronoun(s)} keeps checking the time.`
-          : `${f.first} asks what you'd do if ${pronoun(s)} wanted to start hormones. The question hangs there.`;
+          ? L("FEMBOY_HAS_A_CONSULT_BOOKED_ASKS", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) })
+          : L("FEMBOY_ASKS_WHAT_YOU_D_DO", { FIRST: f.first, PRONOUN: pronoun(s) });
       },
       choices: (f, s, index, reopen) => [
         [
-          "Go with him",
+          L("LIFE1900_GO_WITH_HIM"),
           () =>
-            finish(f, index, reopen, `You sit in the waiting room with ${f.first}. ${pronoun(s)} fills out the forms twice because ${possessive(s)} hands are shaking. You stay until ${pronoun(s)} is called back.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_SIT_IN_THE_WAITING", { FIRST: f.first, PRONOUN: pronoun(s), POSSESSIVE: possessive(s), PRONOUN_2: pronoun(s) }), {
               affection: 3,
               hrt: true,
               support: true,
@@ -675,9 +675,9 @@
             }),
         ],
         [
-          "Offer to drive",
+          L("FEMBOY_OFFER_TO_DRIVE"),
           () =>
-            finish(f, index, reopen, `You drive ${f.first} to the appointment and back. ${pronoun(s)} talks the whole way home about everything except the appointment, then says "thank you" at the door.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_DRIVE_TO_THE_APPOINTMENT", { FIRST: f.first, PRONOUN: pronoun(s) }), {
               affection: 2,
               hrt: true,
               support: true,
@@ -685,17 +685,17 @@
             }),
         ],
         [
-          "Tell him to take his time",
+          L("FEMBOY_TELL_HIM_TO_TAKE_HIS"),
           () =>
-            finish(f, index, reopen, `You tell ${f.first} there's no rush. ${pronoun(s)} looks relieved, then a little disappointed. "Yeah," ${pronoun(s)} says. "Time."`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_TELL_THERE_S_NO", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) }), {
               affection: 1,
               hrt: false,
             }),
         ],
         [
-          "Say it's too fast",
+          L("FEMBOY_SAY_IT_S_TOO_FAST"),
           () =>
-            finish(f, index, reopen, `You tell ${f.first} this is moving too fast. ${pronoun(s)} cancels the consult. ${pronoun(s)} says it's fine. It doesn't sound fine.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_TELL_THIS_IS_MOVING", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) }), {
               affection: -3,
               hrt: false,
               doubt: true,
@@ -705,14 +705,14 @@
     },
     {
       id: "family",
-      title: "Family Dinner",
+      title: L("FEMBOY_FAMILY_DINNER"),
       lead: (f) =>
-        `His parents invited you both to dinner. ${f.first} is wearing the name ${pronoun(story(f))} chose. ${possessive(story(f))} mother keeps using the old one.`,
+        L("FEMBOY_HIS_PARENTS_INVITED_YOU_BOTH", { FIRST: f.first, PRONOUN: pronoun(story(f)), POSSESSIVE: possessive(story(f)) }),
       choices: (f, s, index, reopen) => [
         [
-          "Correct her gently",
+          L("FEMBOY_CORRECT_HER_GENTLY"),
           () =>
-            finish(f, index, reopen, `You correct her once, quietly, and keep your voice friendly. The table goes still. ${f.first} puts ${possessive(s)} hand on your knee under the table.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_CORRECT_HER_ONCE_QUIETLY", { FIRST: f.first, POSSESSIVE: possessive(s) }), {
               affection: 3,
               public: true,
               support: true,
@@ -720,24 +720,24 @@
             }),
         ],
         [
-          "Let him handle it",
+          L("FEMBOY_LET_HIM_HANDLE_IT"),
           () =>
-            finish(f, index, reopen, `${f.first} corrects her herself. It takes three tries. By dessert, she gets it right once. ${pronoun(s)} looks exhausted and proud.`, {
+            finish(f, index, reopen, L("FEMBOY_CORRECTS_HER_HERSELF_IT_TAKES", { FIRST: f.first, PRONOUN: pronoun(s) }), {
               affection: 1,
               support: true,
             }),
         ],
         [
-          "Change the subject",
+          L("MILEV_DELTA_CHANGE_THE_SUBJECT"),
           () =>
-            finish(f, index, reopen, `You steer the conversation to the weather. ${f.first} follows your lead. The old name keeps coming back anyway.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_STEER_THE_CONVERSATION_TO", { FIRST: f.first }), {
               affection: 0,
             }),
         ],
         [
-          "Leave with him",
+          L("FEMBOY_LEAVE_WITH_HIM"),
           () =>
-            finish(f, index, reopen, `You make an excuse and leave with ${f.first}. In the car, ${pronoun(s)} laughs once, sharp and surprised. "I can't believe you did that," ${pronoun(s)} says. "Thank you."`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_MAKE_AN_EXCUSE_AND", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) }), {
               affection: 4,
               public: true,
               support: true,
@@ -748,14 +748,14 @@
     },
     {
       id: "candles",
-      title: "Candles and a Short Skirt",
+      title: L("FEMBOY_CANDLES_AND_A_SHORT_SKIRT"),
       lead: (f) =>
-        `${f.first} opens the door in a short skirt, candles already lit. "I had a whole speech," ${pronoun(story(f))} says. "It was mostly about how much I want you."`,
+        L("FEMBOY_OPENS_THE_DOOR_IN_A", { FIRST: f.first, PRONOUN: pronoun(story(f)) }),
       choices: (f, s, index, reopen) => [
         [
-          "Pull him close",
+          L("FEMBOY_PULL_HIM_CLOSE"),
           () =>
-            finish(f, index, reopen, `You pull ${f.first} close and the speech dies right there. The candles burn down while the two of you forget the rest of the world.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_PULL_CLOSE_AND_THE", { FIRST: f.first }), {
               affection: 4,
               romance: true,
               happiness: 4,
@@ -763,18 +763,18 @@
             }),
         ],
         [
-          "Tell him the speech can wait",
+          L("FEMBOY_TELL_HIM_THE_SPEECH_CAN"),
           () =>
-            finish(f, index, reopen, `"The speech can wait," you say. ${f.first} grins. "Good," ${pronoun(s)} says, "because I was going to forget half of it anyway."`, {
+            finish(f, index, reopen, L("FEMBOY_THE_SPEECH_CAN_WAIT_YOU", { FIRST: f.first, PRONOUN: pronoun(s) }), {
               affection: 3,
               romance: true,
               rel: 5,
             }),
         ],
         [
-          "Ask if he's sure",
+          L("FEMBOY_ASK_IF_HE_S_SURE"),
           () =>
-            finish(f, index, reopen, `You ask if ${f.first} is sure. ${pronoun(s)} takes a breath and says yes. The two of you take it slower after that, which turns out to be its own kind of answer.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_ASK_IF_IS_SURE", { FIRST: f.first, PRONOUN: pronoun(s) }), {
               affection: 3,
               romance: true,
               support: true,
@@ -782,9 +782,9 @@
             }),
         ],
         [
-          "Tell him this is too much",
+          L("FEMBOY_TELL_HIM_THIS_IS_TOO"),
           () =>
-            finish(f, index, reopen, `You tell ${f.first} this is too much. ${pronoun(s)} blows out the candles and says ${pronoun(s)} understands. The apartment smells like smoke for the rest of the night.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_TELL_THIS_IS_TOO", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) }), {
               affection: -3,
               doubt: true,
             }),
@@ -793,12 +793,12 @@
     },
     {
       id: "namechange",
-      title: "The Name Change Form",
+      title: L("FEMBOY_THE_NAME_CHANGE_FORM"),
       lead: (f) => {
         const s = story(f);
         return s.name
-          ? `A legal name-change form sits on the table. ${f.first} has filled in everything except the signature. "It feels real now," ${pronoun(s)} says.`
-          : `A legal name-change form sits on the table. ${f.first} hasn't picked a name yet. "Maybe I should just leave it blank," ${pronoun(s)} says.`;
+          ? L("FEMBOY_A_LEGAL_NAME_CHANGE_FORM", { FIRST: f.first, PRONOUN: pronoun(s) })
+          : L("FEMBOY_A_LEGAL_NAME_CHANGE_FORM_2", { FIRST: f.first, PRONOUN: pronoun(s) });
       },
       choices: (f, s, index, reopen) => {
         const legal = (text, affection) =>
@@ -810,29 +810,29 @@
         if (!s.name) {
           return [
             [
-              "Help him choose a name now",
+              L("FEMBOY_HELP_HIM_CHOOSE_A_NAME"),
               () =>
                 nameCard(f, index, reopen, "feminine", (name, kept) =>
                   legal(
                     kept
-                      ? `${f.first} signs the form under ${possessive(s)} current name. It's not the name ${pronoun(s)} wanted, but it's a start.`
-                      : `${name} signs the form. ${pronoun(s)} stares at ${possessive(s)} own handwriting for a long time, then laughs.`,
+                      ? L("FEMBOY_SIGNS_THE_FORM_UNDER_CURRENT", { FIRST: f.first, POSSESSIVE: possessive(s), PRONOUN: pronoun(s) })
+                      : L("FEMBOY_SIGNS_THE_FORM_STARES_AT", { NAME: name, PRONOUN: pronoun(s), POSSESSIVE: possessive(s) }),
                     kept ? 2 : 3,
                   ),
                 ),
             ],
             [
-              "Tell him he can wait",
+              L("FEMBOY_TELL_HIM_HE_CAN_WAIT"),
               () =>
-                finish(f, index, reopen, `${f.first} puts the form in a drawer. "Not yet," ${pronoun(s)} says. "But soon."`, {
+                finish(f, index, reopen, L("FEMBOY_PUTS_THE_FORM_IN_A", { FIRST: f.first, PRONOUN: pronoun(s) }), {
                   affection: 1,
                   support: true,
                 }),
             ],
             [
-              "Say the old name is fine",
+              L("FEMBOY_SAY_THE_OLD_NAME_IS"),
               () =>
-                finish(f, index, reopen, `You tell ${f.first} the old name is fine. ${pronoun(s)} folds the form in half and doesn't look at you.`, {
+                finish(f, index, reopen, L("FEMBOY_YOU_TELL_THE_OLD_NAME", { FIRST: f.first, PRONOUN: pronoun(s) }), {
                   affection: -2,
                   doubt: true,
                 }),
@@ -841,34 +841,34 @@
         }
         return [
           [
-            "Help him pay the fee",
+            L("FEMBOY_HELP_HIM_PAY_THE_FEE"),
             () => {
               const paid = spend(150);
               legal(
                 paid
-                  ? `You cover the fee. ${f.first} signs the form and kisses your cheek before you can react.`
-                  : `You can't cover the fee, so you help ${f.first} with the paperwork instead. ${pronoun(s)} signs it and hugs you tight.`,
+                  ? L("FEMBOY_YOU_COVER_THE_FEE_SIGNS", { FIRST: f.first })
+                  : L("FEMBOY_YOU_CAN_T_COVER_THE", { FIRST: f.first, PRONOUN: pronoun(s) }),
                 paid ? 4 : 3,
               );
             },
           ],
           [
-            "Take him to the courthouse",
+            L("FEMBOY_TAKE_HIM_TO_THE_COURTHOUSE"),
             () =>
-              legal(`You go with ${f.first} to the courthouse. ${pronoun(s)} signs the form, and the clerk says the new name out loud. ${pronoun(s)} squeezes your hand.`, 3),
+              legal(L("FEMBOY_YOU_GO_WITH_TO_THE", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) }), 3),
           ],
           [
-            "Tell him to wait",
+            L("FEMBOY_TELL_HIM_TO_WAIT"),
             () =>
-              finish(f, index, reopen, `${f.first} leaves the form unsigned. "You're right," ${pronoun(s)} says. "One thing at a time."`, {
+              finish(f, index, reopen, L("FEMBOY_LEAVES_THE_FORM_UNSIGNED_YOU", { FIRST: f.first, PRONOUN: pronoun(s) }), {
                 affection: 1,
                 support: true,
               }),
           ],
           [
-            "Say the old name was fine",
+            L("FEMBOY_SAY_THE_OLD_NAME_WAS"),
             () =>
-              finish(f, index, reopen, `${f.first} puts the pen down. "Right," ${pronoun(s)} says. "The old name was fine." ${pronoun(s)} doesn't sound like ${pronoun(s)} believes it.`, {
+              finish(f, index, reopen, L("FEMBOY_PUTS_THE_PEN_DOWN_RIGHT", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s), PRONOUN_3: pronoun(s) }), {
               affection: -3,
               doubt: true,
             }),
@@ -878,12 +878,12 @@
     },
     {
       id: "question",
-      title: "The Question",
+      title: L("FEMBOY_THE_QUESTION"),
       lead: (f) =>
-        `${f.first} asks the question you've both been circling: "What are we?" The candles are low, and ${pronoun(story(f))} isn't joking.`,
+        L("FEMBOY_ASKS_THE_QUESTION_YOU_VE", { FIRST: f.first, PRONOUN: pronoun(story(f)) }),
       choices: (f, s, index, reopen) => [
         [
-          "Ask him to move in",
+          L("FEMBOY_ASK_HIM_TO_MOVE_IN"),
           () => {
             const ending = s.affection >= 6 && s.romance ? "partner" : "almost";
             finish(
@@ -891,31 +891,31 @@
               index,
               reopen,
               ending === "partner"
-                ? `You ask ${f.first} to move in. ${pronoun(s)} says yes before you finish the sentence.`
-                : `You ask ${f.first} to move in. ${pronoun(s)} hesitates, then says ${pronoun(s)} needs a little more time.`,
+                ? L("FEMBOY_YOU_ASK_TO_MOVE_IN", { FIRST: f.first, PRONOUN: pronoun(s) })
+                : L("FEMBOY_YOU_ASK_TO_MOVE_IN_2", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) }),
               { affection: 2, rel: 4 },
               ending,
             );
           },
         ],
         [
-          "Say you're best friends",
+          L("FEMBOY_SAY_YOU_RE_BEST_FRIENDS"),
           () =>
-            finish(f, index, reopen, `You tell ${f.first} ${pronoun(s)} is your best friend. ${pronoun(s)} smiles, a little sad and a little relieved. "Yeah," ${pronoun(s)} says. "I can do that."`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_TELL_IS_YOUR_BEST", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s), PRONOUN_3: pronoun(s) }), {
               affection: 1,
             }, "bestfriends"),
         ],
         [
-          "Tell him you need space",
+          L("FEMBOY_TELL_HIM_YOU_NEED_SPACE"),
           () =>
-            finish(f, index, reopen, `You tell ${f.first} you need space. ${pronoun(s)} nods and starts packing a bag. "I'll call you when I'm settled," ${pronoun(s)} says.`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_TELL_YOU_NEED_SPACE", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) }), {
               affection: -2,
             }, "drift"),
         ],
         [
-          "Say you don't know yet",
+          L("FEMBOY_SAY_YOU_DON_T_KNOW"),
           () =>
-            finish(f, index, reopen, `You tell ${f.first} you don't know what this is. ${pronoun(s)} takes your hand. "Okay," ${pronoun(s)} says. "We can not know together."`, {
+            finish(f, index, reopen, L("FEMBOY_YOU_TELL_YOU_DON_T", { FIRST: f.first, PRONOUN: pronoun(s), PRONOUN_2: pronoun(s) }), {
               affection: 1,
               support: true,
             }, "slow"),
@@ -940,7 +940,7 @@
     const row = document.createElement("div");
     row.className = "row sm";
     row.id = "flFemboyRow";
-    row.innerHTML = `<img src="${ICON}" alt=""><div class="t"><b>Femboy Journey</b><span>${esc(status(f))}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}`;
+    row.innerHTML = `<img src="${ICON}" alt=""><div class="t"><b>${FL_I18N.L("MODS_FEMBOY_JOURNEY")}</b><span>${esc(status(f))}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}`;
     row.onclick = () => {
       if (typeof play === "function") play("choice");
       open(f, index, reopen);
@@ -950,12 +950,12 @@
       const nr = document.createElement("div");
       nr.className = "row sm";
       nr.id = "flFemboyNameRow";
-      nr.innerHTML = `<img src="${NAME_ICON}" alt=""><div class="t"><b>Change ${s.trans ? "Her" : "His"} Name</b><span>Currently goes by ${esc(f.first)}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}`;
+      nr.innerHTML = `<img src="${NAME_ICON}" alt=""><div class="t"><b>${FL_I18N.L("FEMBOY_CHANGE_NAME", { VALUE: s.trans ? "Her" : "His" })}</b><span>${FL_I18N.L("FEMBOY_CURRENTLY_GOES_BY", { ESC: esc(f.first) })}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}`;
       nr.onclick = () => {
         if (typeof play === "function") play("choice");
         nameCard(f, index, reopen, "feminine", (name, kept) => {
           if (typeof notice === "function")
-            notice(kept ? "Same Name" : "A New Name", kept ? `${f.first} is keeping ${possessive(s)} name for now.` : `He'll go by ${f.first} now.`, null, true);
+            notice(kept ? L("FEMBOY_SAME_NAME") : L("FEMBOY_A_NEW_NAME"), kept ? L("FEMBOY_IS_KEEPING_NAME_FOR_NOW", { FIRST: f.first, POSSESSIVE: possessive(s) }) : L("FEMBOY_HE_LL_GO_BY_NOW", { FIRST: f.first }), null, true);
           reopen();
         });
       };

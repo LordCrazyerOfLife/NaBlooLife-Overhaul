@@ -28,7 +28,7 @@
       `<img src="${e}" alt="" style="display:block;width:100%;height:${a}px;object-fit:${e.endsWith(".png") ? "contain" : "cover"};border-radius:10px;margin:2px 0 12px">`,
     r = (e) =>
       `<img src="flags/${e}.png" alt="" style="width:18px;height:18px;border-radius:50%;vertical-align:-3px;margin-right:4px">`,
-    s = (e) => (COUNTRIES[e] || ["Unknown"])[0],
+    s = (e) => (COUNTRIES[e] || [FL_I18N.L("JOBS_AND_UNKNOWN")])[0],
     n = (e) => {
       let a = 2166136261;
       for (const t of String(e)) a = Math.imul(a ^ t.charCodeAt(0), 16777619);
@@ -46,19 +46,19 @@
     },
     d = (e) => `church/${e}.png`,
     h = [
-      ["Pius", 9, "Giovanni Maria Mastai-Ferretti", "it", 1792, 1846, 1878, "died"],
-      ["Leo", 13, "Vincenzo Gioacchino Pecci", "it", 1810, 1878, 1903, "died"],
-      ["Pius", 10, "Giuseppe Sarto", "it", 1835, 1903, 1914, "died"],
-      ["Benedict", 15, "Giacomo della Chiesa", "it", 1854, 1914, 1922, "died"],
-      ["Pius", 11, "Achille Ratti", "it", 1857, 1922, 1939, "died"],
-      ["Pius", 12, "Eugenio Pacelli", "it", 1876, 1939, 1958, "died"],
-      ["John", 23, "Angelo Giuseppe Roncalli", "it", 1881, 1958, 1963, "died"],
-      ["Paul", 6, "Giovanni Battista Montini", "it", 1897, 1963, 1978, "died"],
-      ["John Paul", 1, "Albino Luciani", "it", 1912, 1978, 1978, "died"],
-      ["John Paul", 2, "Karol Wojtyła", "pl", 1920, 1978, 2005, "died"],
-      ["Benedict", 16, "Joseph Ratzinger", "de", 1927, 2005, 2013, "resigned"],
-      ["Francis", 1, "Jorge Mario Bergoglio", "ar", 1936, 2013, 2025, "died"],
-      ["Leo", 14, "Robert Francis Prevost", "us", 1955, 2025, null, null],
+      [FL_I18N.L("CHURCH_PIUS"), 9, FL_I18N.L("CHURCH_GIOVANNI_MARIA_MASTAI_FERRETTI"), "it", 1792, 1846, 1878, "died"],
+      [FL_I18N.L("CHURCH_LEO"), 13, FL_I18N.L("CHURCH_VINCENZO_GIOACCHINO_PECCI"), "it", 1810, 1878, 1903, "died"],
+      [FL_I18N.L("CHURCH_PIUS"), 10, FL_I18N.L("CHURCH_GIUSEPPE_SARTO"), "it", 1835, 1903, 1914, "died"],
+      [FL_I18N.L("CHURCH_BENEDICT"), 15, FL_I18N.L("CHURCH_GIACOMO_DELLA_CHIESA"), "it", 1854, 1914, 1922, "died"],
+      [FL_I18N.L("CHURCH_PIUS"), 11, FL_I18N.L("CHURCH_ACHILLE_RATTI"), "it", 1857, 1922, 1939, "died"],
+      [FL_I18N.L("CHURCH_PIUS"), 12, FL_I18N.L("CHURCH_EUGENIO_PACELLI"), "it", 1876, 1939, 1958, "died"],
+      [FL_I18N.L("BUSINESSES_AND_JOHN"), 23, FL_I18N.L("CHURCH_ANGELO_GIUSEPPE_RONCALLI"), "it", 1881, 1958, 1963, "died"],
+      [FL_I18N.L("CHURCH_PAUL"), 6, FL_I18N.L("CHURCH_GIOVANNI_BATTISTA_MONTINI"), "it", 1897, 1963, 1978, "died"],
+      [FL_I18N.L("CHURCH_JOHN_PAUL"), 1, FL_I18N.L("CHURCH_ALBINO_LUCIANI"), "it", 1912, 1978, 1978, "died"],
+      [FL_I18N.L("CHURCH_JOHN_PAUL"), 2, FL_I18N.L("CHURCH_KAROL_WOJTY_A"), "pl", 1920, 1978, 2005, "died"],
+      [FL_I18N.L("CHURCH_BENEDICT"), 16, FL_I18N.L("CHURCH_JOSEPH_RATZINGER"), "de", 1927, 2005, 2013, "resigned"],
+      [FL_I18N.L("CHURCH_FRANCIS"), 1, FL_I18N.L("CHURCH_JORGE_MARIO_BERGOGLIO"), "ar", 1936, 2013, 2025, "died"],
+      [FL_I18N.L("CHURCH_LEO"), 14, FL_I18N.L("CHURCH_ROBERT_FRANCIS_PREVOST"), "us", 1955, 2025, null, null],
     ],
     p = {
       Pius: 8,
@@ -76,156 +76,156 @@
       Nicholas: 5,
     },
     u = [
-      "John",
-      "Paul",
-      "John Paul",
-      "Benedict",
-      "Francis",
-      "Leo",
-      "Pius",
-      "Gregory",
-      "Clement",
-      "Innocent",
-      "Urban",
-      "Alexander",
-      "Nicholas",
+      FL_I18N.L("BUSINESSES_AND_JOHN"),
+      FL_I18N.L("CHURCH_PAUL"),
+      FL_I18N.L("CHURCH_JOHN_PAUL"),
+      FL_I18N.L("CHURCH_BENEDICT"),
+      FL_I18N.L("CHURCH_FRANCIS"),
+      FL_I18N.L("CHURCH_LEO"),
+      FL_I18N.L("CHURCH_PIUS"),
+      FL_I18N.L("CHURCH_GREGORY"),
+      FL_I18N.L("CHURCH_CLEMENT"),
+      FL_I18N.L("CHURCH_INNOCENT"),
+      FL_I18N.L("CHURCH_URBAN"),
+      FL_I18N.L("SALON_SURGERY_ALEXANDER"),
+      FL_I18N.L("CHURCH_NICHOLAS"),
     ],
     m = {
-      reform: ["Francis", "John", "Paul", "John Paul", "John"],
-      trad: ["Pius", "Benedict", "Leo", "Gregory", "Innocent"],
-      mod: ["Leo", "John Paul", "Benedict", "Clement", "Paul"],
+      reform: [FL_I18N.L("CHURCH_FRANCIS"), FL_I18N.L("BUSINESSES_AND_JOHN"), FL_I18N.L("CHURCH_PAUL"), FL_I18N.L("CHURCH_JOHN_PAUL"), FL_I18N.L("BUSINESSES_AND_JOHN")],
+      trad: [FL_I18N.L("CHURCH_PIUS"), FL_I18N.L("CHURCH_BENEDICT"), FL_I18N.L("CHURCH_LEO"), FL_I18N.L("CHURCH_GREGORY"), FL_I18N.L("CHURCH_INNOCENT")],
+      mod: [FL_I18N.L("CHURCH_LEO"), FL_I18N.L("CHURCH_JOHN_PAUL"), FL_I18N.L("CHURCH_BENEDICT"), FL_I18N.L("CHURCH_CLEMENT"), FL_I18N.L("CHURCH_PAUL")],
     },
     f = (e, a) => (a > 1 ? `${e} ${t(a)}` : e),
     y = {
       it: [
         [
-          "Matteo",
-          "Pietro",
-          "Angelo",
-          "Giuseppe",
-          "Francesco",
-          "Giovanni",
-          "Marco",
-          "Carlo",
-          "Luigi",
-          "Paolo",
+          FL_I18N.L("CHURCH_MATTEO"),
+          FL_I18N.L("CHURCH_PIETRO"),
+          FL_I18N.L("CHURCH_ANGELO"),
+          FL_I18N.L("CHURCH_GIUSEPPE"),
+          FL_I18N.L("CHURCH_FRANCESCO"),
+          FL_I18N.L("22B_NIGHTLIFE_GIOVANNI"),
+          FL_I18N.L("SPIRITS_AND_MARCO"),
+          FL_I18N.L("CHURCH_CARLO"),
+          FL_I18N.L("CHURCH_LUIGI"),
+          FL_I18N.L("CHURCH_PAOLO"),
         ],
         [
-          "Rossi",
-          "Bianchi",
-          "Ferraro",
-          "Romano",
-          "Colombo",
-          "Ricci",
-          "Marino",
-          "Greco",
-          "Bruno",
-          "Gallo",
-          "Conti",
-          "De Luca",
-          "Mancini",
-          "Costa",
+          FL_I18N.L("CHURCH_ROSSI"),
+          FL_I18N.L("CHURCH_BIANCHI"),
+          FL_I18N.L("CHURCH_FERRARO"),
+          FL_I18N.L("CHURCH_ROMANO"),
+          FL_I18N.L("CHURCH_COLOMBO"),
+          FL_I18N.L("CHURCH_RICCI"),
+          FL_I18N.L("CHURCH_MARINO"),
+          FL_I18N.L("CHURCH_GRECO"),
+          FL_I18N.L("22B_NIGHTLIFE_BRUNO"),
+          FL_I18N.L("CHURCH_GALLO"),
+          FL_I18N.L("CHURCH_CONTI"),
+          FL_I18N.L("CHURCH_DE_LUCA"),
+          FL_I18N.L("CHURCH_MANCINI"),
+          FL_I18N.L("CHURCH_COSTA"),
         ],
       ],
       es: [
-        ["José", "Antonio", "Juan", "Francisco", "Carlos", "Manuel"],
-        ["García", "Fernández", "López", "Martínez", "Sánchez", "Pérez", "Gómez", "Ruiz"],
+        ["José", FL_I18N.L("CHURCH_ANTONIO"), FL_I18N.L("CHURCH_JUAN"), FL_I18N.L("CHURCH_FRANCISCO"), FL_I18N.L("CHURCH_CARLOS"), FL_I18N.L("CHURCH_MANUEL")],
+        ["García", "Fernández", "López", "Martínez", "Sánchez", "Pérez", "Gómez", FL_I18N.L("CHURCH_RUIZ")],
       ],
       mx: [
-        ["Jesús", "Alejandro", "Miguel", "Rafael", "Javier"],
-        ["Hernández", "Ramírez", "Flores", "Torres", "Morales", "Ortega"],
+        ["Jesús", FL_I18N.L("CHURCH_ALEJANDRO"), FL_I18N.L("CHURCH_MIGUEL"), FL_I18N.L("CHURCH_RAFAEL"), FL_I18N.L("CHURCH_JAVIER")],
+        ["Hernández", "Ramírez", FL_I18N.L("CHURCH_FLORES"), FL_I18N.L("CHURCH_TORRES"), FL_I18N.L("CHURCH_MORALES"), FL_I18N.L("CHURCH_ORTEGA")],
       ],
       br: [
-        ["João", "Pedro", "Paulo", "Sérgio", "Odilo", "Raimundo"],
-        ["Silva", "Santos", "Oliveira", "Souza", "Pereira", "Almeida"],
+        ["João", FL_I18N.L("CHURCH_PEDRO"), FL_I18N.L("CHURCH_PAULO"), "Sérgio", FL_I18N.L("CHURCH_ODILO"), FL_I18N.L("CHURCH_RAIMUNDO")],
+        [FL_I18N.L("CHURCH_SILVA"), FL_I18N.L("CHURCH_SANTOS"), FL_I18N.L("CHURCH_OLIVEIRA"), FL_I18N.L("CHURCH_SOUZA"), FL_I18N.L("CHURCH_PEREIRA"), FL_I18N.L("CHURCH_ALMEIDA")],
       ],
       ar: [
-        ["Jorge", "Mario", "Ricardo", "Alberto", "Gustavo"],
-        ["Gómez", "Díaz", "Rodríguez", "Romero", "Acosta", "Benítez"],
+        [FL_I18N.L("CHURCH_JORGE"), FL_I18N.L("CHURCH_MARIO"), FL_I18N.L("CHURCH_RICARDO"), FL_I18N.L("CHURCH_ALBERTO"), FL_I18N.L("CHURCH_GUSTAVO")],
+        ["Gómez", "Díaz", "Rodríguez", FL_I18N.L("CHURCH_ROMERO"), FL_I18N.L("CHURCH_ACOSTA"), "Benítez"],
       ],
       ph: [
-        ["Luis", "Jose", "Antonio", "Pablo", "Rolando"],
-        ["Tagle", "Reyes", "Cruz", "Bautista", "Villanueva", "Mendoza"],
+        [FL_I18N.L("CHURCH_LUIS"), FL_I18N.L("CHURCH_JOSE"), FL_I18N.L("CHURCH_ANTONIO"), FL_I18N.L("CHURCH_PABLO"), FL_I18N.L("CHURCH_ROLANDO")],
+        [FL_I18N.L("CHURCH_TAGLE"), FL_I18N.L("CHURCH_REYES"), FL_I18N.L("HEALTH_AND_CRUZ"), FL_I18N.L("CHURCH_BAUTISTA"), FL_I18N.L("CHURCH_VILLANUEVA"), FL_I18N.L("CHURCH_MENDOZA")],
       ],
       ng: [
-        ["John", "Peter", "Anthony", "Emmanuel", "Francis", "Matthew"],
-        ["Okafor", "Adeyemi", "Eze", "Nwosu", "Obi", "Okonkwo"],
+        [FL_I18N.L("BUSINESSES_AND_JOHN"), FL_I18N.L("BUSINESSES_AND_PETER"), FL_I18N.L("CHURCH_ANTHONY"), FL_I18N.L("CHURCH_EMMANUEL"), FL_I18N.L("CHURCH_FRANCIS"), FL_I18N.L("CHURCH_MATTHEW")],
+        [FL_I18N.L("HEALTH_AND_OKAFOR"), FL_I18N.L("CHURCH_ADEYEMI"), FL_I18N.L("CHURCH_EZE"), FL_I18N.L("CHURCH_NWOSU"), FL_I18N.L("CHURCH_OBI"), FL_I18N.L("CHURCH_OKONKWO")],
       ],
       cd: [
-        ["Fridolin", "Laurent", "Joseph", "Marcel", "Dieudonné"],
-        ["Ambongo", "Mulumba", "Tshibangu", "Mbuyi", "Ilunga"],
+        [FL_I18N.L("CHURCH_FRIDOLIN"), FL_I18N.L("CHURCH_LAURENT"), FL_I18N.L("BUSINESSES_AND_JOSEPH"), FL_I18N.L("CHURCH_MARCEL"), "Dieudonné"],
+        [FL_I18N.L("CHURCH_AMBONGO"), FL_I18N.L("CHURCH_MULUMBA"), FL_I18N.L("CHURCH_TSHIBANGU"), FL_I18N.L("CHURCH_MBUYI"), FL_I18N.L("CHURCH_ILUNGA")],
       ],
       us: [
-        ["Timothy", "Daniel", "Joseph", "Robert", "Michael", "Raymond", "Sean"],
-        ["Dolan", "Burke", "Tobin", "McElroy", "Gregory", "O'Malley", "Murphy", "Sullivan"],
+        [FL_I18N.L("CHURCH_TIMOTHY"), FL_I18N.L("BUSINESSES_AND_DANIEL"), FL_I18N.L("BUSINESSES_AND_JOSEPH"), FL_I18N.L("CHURCH_ROBERT"), FL_I18N.L("BUSINESSES_AND_MICHAEL"), FL_I18N.L("CHURCH_RAYMOND"), FL_I18N.L("CHURCH_SEAN")],
+        [FL_I18N.L("CHURCH_DOLAN"), FL_I18N.L("BUSINESSES_AND_BURKE"), FL_I18N.L("CHURCH_TOBIN"), "McElroy", FL_I18N.L("CHURCH_GREGORY"), "O'Malley", FL_I18N.L("BUSINESSES_AND_MURPHY"), FL_I18N.L("BUSINESSES_AND_SULLIVAN")],
       ],
       pl: [
-        ["Stanisław", "Kazimierz", "Grzegorz", "Józef", "Tomasz"],
-        ["Nowak", "Kowalski", "Wiśniewski", "Ryś", "Kaczmarek"],
+        ["Stanisław", FL_I18N.L("CHURCH_KAZIMIERZ"), FL_I18N.L("CHURCH_GRZEGORZ"), "Józef", FL_I18N.L("CHURCH_TOMASZ")],
+        [FL_I18N.L("CHURCH_NOWAK"), FL_I18N.L("HEALTH_AND_KOWALSKI"), "Wiśniewski", "Ryś", FL_I18N.L("CHURCH_KACZMAREK")],
       ],
       de: [
-        ["Reinhard", "Walter", "Gerhard", "Rainer", "Ludwig"],
-        ["Müller", "Schmidt", "Becker", "Wagner", "Hoffmann"],
+        [FL_I18N.L("CHURCH_REINHARD"), FL_I18N.L("BUSINESSES_AND_WALTER"), FL_I18N.L("CHURCH_GERHARD"), FL_I18N.L("CHURCH_RAINER"), FL_I18N.L("CHURCH_LUDWIG")],
+        ["Müller", FL_I18N.L("BUSINESSES_AND_SCHMIDT"), FL_I18N.L("BUSINESSES_AND_BECKER"), FL_I18N.L("BUSINESSES_AND_WAGNER"), FL_I18N.L("CHURCH_HOFFMANN")],
       ],
       fr: [
-        ["Jean-Marc", "Philippe", "André", "François", "Dominique"],
-        ["Aveline", "Lefebvre", "Moreau", "Laurent", "Girard"],
+        ["Jean-Marc", FL_I18N.L("CHURCH_PHILIPPE"), "André", "François", FL_I18N.L("CHURCH_DOMINIQUE")],
+        [FL_I18N.L("CHURCH_AVELINE"), FL_I18N.L("CHURCH_LEFEBVRE"), FL_I18N.L("HEALTH_AND_MOREAU"), FL_I18N.L("CHURCH_LAURENT"), FL_I18N.L("CHURCH_GIRARD")],
       ],
       in: [
-        ["Oswald", "Anthony", "George", "Filipe", "Baselios"],
-        ["Gracias", "Poola", "Ferrão", "Koovakad", "Pereira"],
+        [FL_I18N.L("CHURCH_OSWALD"), FL_I18N.L("CHURCH_ANTHONY"), FL_I18N.L("BUSINESSES_AND_GEORGE"), FL_I18N.L("CHURCH_FILIPE"), FL_I18N.L("CHURCH_BASELIOS")],
+        [FL_I18N.L("CHURCH_GRACIAS"), FL_I18N.L("CHURCH_POOLA"), "Ferrão", FL_I18N.L("CHURCH_KOOVAKAD"), FL_I18N.L("CHURCH_PEREIRA")],
       ],
       ke: [
-        ["John", "Stephen", "Peter", "Maurice"],
-        ["Njue", "Mwangi", "Kamau", "Odhiambo"],
+        [FL_I18N.L("BUSINESSES_AND_JOHN"), FL_I18N.L("CHURCH_STEPHEN"), FL_I18N.L("BUSINESSES_AND_PETER"), FL_I18N.L("HOUSING_CARS_MAURICE")],
+        [FL_I18N.L("CHURCH_NJUE"), FL_I18N.L("CHURCH_MWANGI"), FL_I18N.L("CHURCH_KAMAU"), FL_I18N.L("CHURCH_ODHIAMBO")],
       ],
       ug: [
-        ["Emmanuel", "Cyprian", "Paul"],
-        ["Wamala", "Lwanga", "Odama"],
+        [FL_I18N.L("CHURCH_EMMANUEL"), FL_I18N.L("CHURCH_CYPRIAN"), FL_I18N.L("CHURCH_PAUL")],
+        [FL_I18N.L("CHURCH_WAMALA"), FL_I18N.L("CHURCH_LWANGA"), FL_I18N.L("CHURCH_ODAMA")],
       ],
       ca: [
-        ["Marc", "Gérald", "Thomas", "Michael"],
-        ["Ouellet", "Lacroix", "Collins", "Tremblay"],
+        [FL_I18N.L("CHURCH_MARC"), "Gérald", FL_I18N.L("BUSINESSES_AND_THOMAS"), FL_I18N.L("BUSINESSES_AND_MICHAEL")],
+        [FL_I18N.L("CHURCH_OUELLET"), FL_I18N.L("CHURCH_LACROIX"), FL_I18N.L("CHURCH_COLLINS"), FL_I18N.L("CHURCH_TREMBLAY")],
       ],
       pt: [
-        ["José", "Manuel", "António", "Américo"],
-        ["Tolentino", "Clemente", "Aguiar", "Saraiva"],
+        ["José", FL_I18N.L("CHURCH_MANUEL"), "António", "Américo"],
+        [FL_I18N.L("CHURCH_TOLENTINO"), FL_I18N.L("CHURCH_CLEMENTE"), FL_I18N.L("CHURCH_AGUIAR"), FL_I18N.L("CHURCH_SARAIVA")],
       ],
       co: [
-        ["Rubén", "Luis", "Darío", "Pedro"],
-        ["Salazar", "Rubiano", "Mejía", "Restrepo"],
+        ["Rubén", FL_I18N.L("CHURCH_LUIS"), "Darío", FL_I18N.L("CHURCH_PEDRO")],
+        [FL_I18N.L("CHURCH_SALAZAR"), FL_I18N.L("CHURCH_RUBIANO"), "Mejía", FL_I18N.L("CHURCH_RESTREPO")],
       ],
       lb: [
-        ["Béchara", "Elias", "Joseph"],
-        ["Khoury", "Haddad", "Raï"],
+        ["Béchara", FL_I18N.L("CHURCH_ELIAS"), FL_I18N.L("BUSINESSES_AND_JOSEPH")],
+        [FL_I18N.L("CHURCH_KHOURY"), FL_I18N.L("CHURCH_HADDAD"), "Raï"],
       ],
       jp: [
-        ["Thomas", "Paul", "Peter"],
-        ["Maeda", "Tanaka", "Nakamura"],
+        [FL_I18N.L("BUSINESSES_AND_THOMAS"), FL_I18N.L("CHURCH_PAUL"), FL_I18N.L("BUSINESSES_AND_PETER")],
+        [FL_I18N.L("CHURCH_MAEDA"), FL_I18N.L("CHURCH_TANAKA"), FL_I18N.L("CHURCH_NAKAMURA")],
       ],
       kr: [
-        ["Andrew", "Nicholas", "Lazarus"],
-        ["Yeom", "Kim", "Cheong"],
+        [FL_I18N.L("CHURCH_ANDREW"), FL_I18N.L("CHURCH_NICHOLAS"), FL_I18N.L("CHURCH_LAZARUS")],
+        [FL_I18N.L("CHURCH_YEOM"), FL_I18N.L("CHURCH_KIM"), FL_I18N.L("CHURCH_CHEONG")],
       ],
       at: [
-        ["Christoph", "Franz", "Johann"],
-        ["Gruber", "Huber", "König"],
+        [FL_I18N.L("CHURCH_CHRISTOPH"), FL_I18N.L("CHURCH_FRANZ"), FL_I18N.L("CHURCH_JOHANN")],
+        [FL_I18N.L("CHURCH_GRUBER"), FL_I18N.L("CHURCH_HUBER"), "König"],
       ],
       ie: [
-        ["Seán", "Desmond", "Kevin", "Patrick"],
-        ["Brady", "Martin", "Byrne", "Walsh"],
+        ["Seán", FL_I18N.L("CHURCH_DESMOND"), FL_I18N.L("CHURCH_KEVIN"), FL_I18N.L("BUSINESSES_AND_PATRICK")],
+        [FL_I18N.L("CHURCH_BRADY"), FL_I18N.L("CHURCH_MARTIN"), FL_I18N.L("BUSINESSES_AND_BYRNE"), FL_I18N.L("BUSINESSES_AND_WALSH")],
       ],
       pe: [
-        ["Juan Luis", "Carlos", "Pedro"],
-        ["Castillo", "Barreto", "Quispe"],
+        [FL_I18N.L("CHURCH_JUAN_LUIS"), FL_I18N.L("CHURCH_CARLOS"), FL_I18N.L("CHURCH_PEDRO")],
+        [FL_I18N.L("CHURCH_CASTILLO"), FL_I18N.L("CHURCH_BARRETO"), FL_I18N.L("CHURCH_QUISPE")],
       ],
       cl: [
-        ["Celestino", "Ricardo", "Fernando"],
-        ["Ezzati", "Chomali", "Errázuriz"],
+        [FL_I18N.L("CHURCH_CELESTINO"), FL_I18N.L("CHURCH_RICARDO"), FL_I18N.L("CHURCH_FERNANDO")],
+        [FL_I18N.L("CHURCH_EZZATI"), FL_I18N.L("CHURCH_CHOMALI"), "Errázuriz"],
       ],
       gb: [
-        ["Vincent", "Cormac", "Basil", "Arthur"],
-        ["Nichols", "Hume", "Roche", "Kelly"],
+        [FL_I18N.L("CHURCH_VINCENT"), FL_I18N.L("CHURCH_CORMAC"), FL_I18N.L("CHURCH_BASIL"), FL_I18N.L("CHURCH_ARTHUR")],
+        [FL_I18N.L("CHURCH_NICHOLS"), FL_I18N.L("CHURCH_HUME"), FL_I18N.L("CHURCH_ROCHE"), FL_I18N.L("BUSINESSES_AND_KELLY")],
       ],
     },
     g = {
@@ -257,18 +257,18 @@
       gb: 2,
     },
     b = [
-      "caring for the poor",
-      "defending tradition",
+      FL_I18N.L("CHURCH_CARING_FOR_THE_POOR"),
+      FL_I18N.L("CHURCH_DEFENDING_TRADITION"),
       "evangelization",
-      "dialogue with other faiths",
-      "reforming the Curia",
-      "Church unity",
-      "the family",
-      "world peace",
-      "the environment",
-      "the young",
+      FL_I18N.L("CHURCH_DIALOGUE_WITH_OTHER_FAITHS"),
+      FL_I18N.L("CHURCH_REFORMING_THE_CURIA"),
+      FL_I18N.L("CHURCH_CHURCH_UNITY"),
+      FL_I18N.L("CHURCH_THE_FAMILY"),
+      FL_I18N.L("CHURCH_WORLD_PEACE"),
+      FL_I18N.L("CHURCH_THE_ENVIRONMENT"),
+      FL_I18N.L("CHURCH_THE_YOUNG"),
     ],
-    v = { reform: "Reform-minded", trad: "Traditional", mod: "Moderate" },
+    v = { reform: "Reform-minded", trad: FL_I18N.L("CHURCH_TRADITIONAL"), mod: FL_I18N.L("MY_JOB_MODERATE") },
     w = (e) => {
       let a = Math.random() * Object.values(e).reduce((e, a) => e + a, 0);
       for (const t in e) if ((a -= e[t]) < 0) return t;
@@ -301,7 +301,7 @@
     };
   }
   const I = (e) => a() - e.born,
-    C = (e) => `Cardinal ${e.first} ${e.last}`,
+    C = (e) => FL_I18N.L("CHURCH_CARDINAL", { FIRST: e.first, LAST: e.last }),
     $ = (e) => e.alive && I(e) < 80;
   function S() {
     if (state.vatican) return state.vatican;
@@ -335,39 +335,39 @@
     return (state.vatican = t), t;
   }
   const A = () => a() - S().pope.born,
-    P = () => `Pope ${S().pope.name}`,
+    P = () => FL_I18N.L("CHURCH_POPE", { NAME: S().pope.name }),
     T = ["seminary", "deacon", "priest", "bishop", "archbishop", "cardinal", "pope"],
     Y = {
-      seminary: ["Seminarian", "rank-seminarian-bl", 1500],
-      deacon: ["Transitional Deacon", "rank-seminarian", 18e3],
-      priest: ["Catholic Priest", "rank-priest", 28e3],
-      bishop: ["Bishop", "rank-bishop", 48e3],
-      archbishop: ["Archbishop", "rank-archbishop", 58e3],
-      cardinal: ["Cardinal", "rank-cardinal", 7e4],
-      pope: ["Pope", "rank-pope", 0],
-      emeritus: ["Pope Emeritus", "rank-pope", 0],
+      seminary: [FL_I18N.L("CHURCH_SEMINARIAN"), "rank-seminarian-bl", 1500],
+      deacon: [FL_I18N.L("CHURCH_TRANSITIONAL_DEACON"), "rank-seminarian", 18e3],
+      priest: [FL_I18N.L("CHURCH_CATHOLIC_PRIEST"), "rank-priest", 28e3],
+      bishop: [FL_I18N.L("CHURCH_BISHOP"), "rank-bishop", 48e3],
+      archbishop: [FL_I18N.L("CHURCH_ARCHBISHOP"), "rank-archbishop", 58e3],
+      cardinal: [FL_I18N.L("CHURCH_CARDINAL_2"), "rank-cardinal", 7e4],
+      pope: [FL_I18N.L("JOBS_AND_POPE"), "rank-pope", 0],
+      emeritus: [FL_I18N.L("CHURCH_POPE_EMERITUS"), "rank-pope", 0],
     },
     R = [
-      "St. Joseph",
-      "St. Mary",
-      "St. Anthony",
-      "St. Patrick",
-      "St. Francis of Assisi",
-      "Holy Family",
-      "Sacred Heart",
-      "St. Michael",
-      "Our Lady of Grace",
-      "St. Teresa",
-      "St. Peter",
-      "Holy Trinity",
-      "St. Jude",
-      "Immaculate Conception",
-      "St. Monica",
-      "St. Augustine",
-      "Christ the King",
-      "St. Catherine",
-      "St. Benedict",
-      "St. Luke",
+      FL_I18N.L("CHURCH_ST_JOSEPH"),
+      FL_I18N.L("CHURCH_ST_MARY"),
+      FL_I18N.L("CHURCH_ST_ANTHONY"),
+      FL_I18N.L("CHURCH_ST_PATRICK"),
+      FL_I18N.L("CHURCH_ST_FRANCIS_OF_ASSISI"),
+      FL_I18N.L("CHURCH_HOLY_FAMILY"),
+      FL_I18N.L("CHURCH_SACRED_HEART"),
+      FL_I18N.L("CHURCH_ST_MICHAEL"),
+      FL_I18N.L("CHURCH_OUR_LADY_OF_GRACE"),
+      FL_I18N.L("CHURCH_ST_TERESA"),
+      FL_I18N.L("CHURCH_ST_PETER"),
+      FL_I18N.L("CHURCH_HOLY_TRINITY"),
+      FL_I18N.L("CHURCH_ST_JUDE"),
+      FL_I18N.L("CHURCH_IMMACULATE_CONCEPTION"),
+      FL_I18N.L("CHURCH_ST_MONICA"),
+      FL_I18N.L("CHURCH_ST_AUGUSTINE"),
+      FL_I18N.L("CHURCH_CHRIST_THE_KING"),
+      FL_I18N.L("CHURCH_ST_CATHERINE"),
+      FL_I18N.L("CHURCH_ST_BENEDICT"),
+      FL_I18N.L("CHURCH_ST_LUKE"),
     ],
     M = () => {
       const e = window.CITIES && CITIES[state.country];
@@ -415,35 +415,35 @@
       r =
         "priest" === e
           ? a.pastor
-            ? "Parish Priest"
-            : "Catholic Priest"
+            ? FL_I18N.L("CHURCH_PARISH_PRIEST")
+            : FL_I18N.L("CHURCH_CATHOLIC_PRIEST")
           : "bishop" === e
-            ? `Bishop of ${a.diocese}`
+            ? FL_I18N.L("CHURCH_BISHOP_OF", { DIOCESE: a.diocese })
             : "archbishop" === e
-              ? `Archbishop of ${a.arch}`
+              ? FL_I18N.L("CHURCH_ARCHBISHOP_OF", { ARCH: a.arch })
               : "cardinal" === e
-                ? `Cardinal ${SURNAME}`
+                ? FL_I18N.L("CHURCH_CARDINAL_3", { SURNAME: SURNAME })
                 : "pope" === e
-                  ? `Pope ${a.papalName}`
+                  ? FL_I18N.L("CHURCH_POPE_2", { PAPAL_NAME: a.papalName })
                   : t,
       s =
         "seminary" === e
           ? a.seminary
           : "deacon" === e
-            ? `Diocese of ${a.diocese}`
+            ? FL_I18N.L("CHURCH_DIOCESE_OF", { DIOCESE: a.diocese })
             : "priest" === e
-              ? `${a.parish} Parish`
+              ? FL_I18N.L("CHURCH_PARISH", { PARISH: a.parish })
               : "bishop" === e
-                ? `Diocese of ${a.diocese}`
+                ? FL_I18N.L("CHURCH_DIOCESE_OF", { DIOCESE: a.diocese })
                 : "archbishop" === e
-                  ? `Archdiocese of ${a.arch}`
+                  ? FL_I18N.L("CHURCH_ARCHDIOCESE_OF", { ARCH: a.arch })
                   : "cardinal" === e
-                    ? "College of Cardinals"
-                    : "Holy See",
+                    ? FL_I18N.L("CHURCH_COLLEGE_OF_CARDINALS")
+                    : FL_I18N.L("CHURCH_HOLY_SEE"),
       n = Math.round(("priest" === e && a.pastor ? localPrice(34e3) : i ? localPrice(i) : 0) * (typeof window.inflFx === "function" ? window.inflFx() : 1));
     (state.job = {
       t: r,
-      c: "Catholic Church",
+      c: FL_I18N.L("CHURCH_CATHOLIC_CHURCH"),
       emp: s,
       pay: n,
       icon: d(o),
@@ -471,113 +471,113 @@
       12 * (e.scandals || 0)
     );
   }
-  const V = { college: [4, "College Seminary"], pretheo: [2, "Pre-Theology"], theology: [4, "Theology"] },
+  const V = { college: [4, FL_I18N.L("CHURCH_COLLEGE_SEMINARY")], pretheo: [2, "Pre-Theology"], theology: [4, FL_I18N.L("AVATAR_AND_THEOLOGY")] },
     N = /Religio|Theolog|Philosoph/,
     z = () => degrees().some((e) => "uni" === e.prog && N.test(e.major || ""));
   function q(e) {
     const a = state.stats,
       t = state.felony;
     return t && (/(murder|assault|sex|kidnap|rape|abuse)/i.test(t.crime) || chance(0.85))
-      ? [`${e} ran a background check and declined your application.`, `Criminal record (${t.crime})`]
+      ? [FL_I18N.L("CHURCH_RAN_A_BACKGROUND_CHECK_AND", { E: e }), FL_I18N.L("CHURCH_CRIMINAL_RECORD", { CRIME: t.crime })]
       : (state.record || 0) >= 3 && chance(0.5)
-        ? [`${e} declined your application after reviewing your history with the police.`, "Repeated arrests"]
+        ? [FL_I18N.L("CHURCH_DECLINED_YOUR_APPLICATION_AFTER_REVIEWING", { E: e }), FL_I18N.L("CHURCH_REPEATED_ARRESTS")]
         : a.Smarts < 35 && chance(0.8)
           ? [
-              `${e} does not believe you are ready for the academic demands of seminary study.`,
-              "Academic record too weak",
+              FL_I18N.L("CHURCH_DOES_NOT_BELIEVE_YOU_ARE", { E: e }),
+              FL_I18N.L("CHURCH_ACADEMIC_RECORD_TOO_WEAK"),
             ]
           : a.Happiness < 30 && chance(0.75)
             ? [
-                `The psychological evaluation raised concerns about your emotional well-being. ${e} asked you to reapply once you are in a better place.`,
-                "Psychological evaluation",
+                FL_I18N.L("CHURCH_THE_PSYCHOLOGICAL_EVALUATION_RAISED_CONCERNS", { E: e }),
+                FL_I18N.L("CHURCH_PSYCHOLOGICAL_EVALUATION"),
               ]
             : a.Health < 35 && chance(0.7)
               ? [
-                  "The medical evaluation found you are not healthy enough for the demands of priestly life right now.",
-                  "Medical evaluation",
+                  FL_I18N.L("CHURCH_THE_MEDICAL_EVALUATION_FOUND_YOU"),
+                  FL_I18N.L("CHURCH_MEDICAL_EVALUATION"),
                 ]
               : chance(z() ? 0.95 : 0.85)
                 ? null
                 : [
-                    `${e}'s vocations director felt you have not yet discerned a true calling to the priesthood.`,
-                    "Discernment not complete",
+                    FL_I18N.L("CHURCH_S_VOCATIONS_DIRECTOR_FELT_YOU", { E: e }),
+                    FL_I18N.L("CHURCH_DISCERNMENT_NOT_COMPLETE"),
                   ];
   }
   function G() {
     if (L() && L().stage && T.includes(L().stage))
       return notice(
-        "Catholic Church",
-        "You are already following a career in the Catholic Church.",
+        FL_I18N.L("CHURCH_CATHOLIC_CHURCH"),
+        FL_I18N.L("CHURCH_YOU_ARE_ALREADY_FOLLOWING_A"),
         null,
         !0,
       );
     if (L() && L().dismissed)
-      return notice("Seminary", "The seminary will not readmit you after your dismissal.", null, !0);
+      return notice(FL_I18N.L("JOBS_SEMINARY"), FL_I18N.L("CHURCH_THE_SEMINARY_WILL_NOT_READMIT"), null, !0);
     const e =
       state.age < 18
-        ? ["Too Young", "You must be at least 18 to enter the seminary."]
+        ? [FL_I18N.L("JOBS_AND_TOO_YOUNG"), FL_I18N.L("CHURCH_YOU_MUST_BE_AT_LEAST")]
         : "m" !== PG()
-          ? ["Not Eligible", "The Catholic Church only ordains men to the priesthood."]
+          ? [FL_I18N.L("CHURCH_NOT_ELIGIBLE"), FL_I18N.L("CHURCH_THE_CATHOLIC_CHURCH_ONLY_ORDAINS")]
           : state.prison
-            ? ["Not Eligible", "You cannot enter the seminary from prison."]
+            ? [FL_I18N.L("CHURCH_NOT_ELIGIBLE"), FL_I18N.L("CHURCH_YOU_CANNOT_ENTER_THE_SEMINARY")]
             : state.spouse && !state.spouse.dead
               ? [
-                  "Not Eligible",
-                  "Catholic priests must be unmarried. A married man cannot enter the seminary for the priesthood.",
+                  FL_I18N.L("CHURCH_NOT_ELIGIBLE"),
+                  FL_I18N.L("CHURCH_CATHOLIC_PRIESTS_MUST_BE_UNMARRIED"),
                 ]
               : state.school && !state.school.college
-                ? ["Not Yet", `Finish ${state.school.level.toLowerCase()} before entering the seminary.`]
+                ? [FL_I18N.L("CHURCH_NOT_YET"), FL_I18N.L("CHURCH_FINISH_BEFORE_ENTERING_THE_SEMINARY", { TO_LOWER_CASE: state.school.level.toLowerCase() })]
                 : state.school && state.school.college
                   ? [
-                      "Not Yet",
-                      `You can't attend ${state.school.name} and the seminary at the same time. Finish or leave your studies first.`,
+                      FL_I18N.L("CHURCH_NOT_YET"),
+                      FL_I18N.L("CHURCH_YOU_CAN_T_ATTEND_AND", { NAME: state.school.name }),
                     ]
                   : state.graduated || degrees().length
                     ? null
                     : [
-                        "Not Eligible",
-                        "Seminaries require a high school diploma. Finish high school (or get a GED) before applying.",
+                        FL_I18N.L("CHURCH_NOT_ELIGIBLE"),
+                        FL_I18N.L("CHURCH_SEMINARIES_REQUIRE_A_HIGH_SCHOOL"),
                       ];
     if (e) return notice(e[0], e[1], null, !0);
     const t = state.semCity || (state.semCity = any(M())),
       r = hasUni(),
       s = r ? "pretheo" : "college",
-      n = r ? `${t} Major Seminary` : `${t} College Seminary`,
+      n = r ? FL_I18N.L("CHURCH_MAJOR_SEMINARY", { T: t }) : FL_I18N.L("CHURCH_COLLEGE_SEMINARY_2", { T: t }),
       c = r
-        ? "2 years of pre-theology (philosophy), then 4 years of theology"
-        : "4 years of college seminary (B.A. in Philosophy), then 4 years of theology";
+        ? FL_I18N.L("CHURCH_2_YEARS_OF_PRE_THEOLOGY")
+        : FL_I18N.L("CHURCH_4_YEARS_OF_COLLEGE_SEMINARY");
     jCard({
-      tag: "Catholic Church",
+      tag: FL_I18N.L("CHURCH_CATHOLIC_CHURCH"),
       iconSrc: d("b-church"),
-      title: "The Catholic Church",
+      title: FL_I18N.L("CHURCH_THE_CATHOLIC_CHURCH"),
       close: !0,
-      lead: `${i(d("pic-st-peters"), 120)}Devote your life to God and the Catholic Church. Rise through the ranks, gain influence, and you may even one day have the chance to become the Pope.`,
+      lead: FL_I18N.L("CHURCH_DEVOTE_YOUR_LIFE_TO_GOD", { I: i(d("pic-st-peters"), 120) }),
       rows: [
-        ["Seminary", n],
-        ["Program", c],
+        [FL_I18N.L("JOBS_SEMINARY"), n],
+        [FL_I18N.L("CHURCH_PROGRAM"), c],
         [
-          "Requirements",
-          "High school diploma, background check, psychological and medical evaluation, unmarried and celibate",
+          FL_I18N.L("CHURCH_REQUIREMENTS"),
+          FL_I18N.L("CHURCH_HIGH_SCHOOL_DIPLOMA_BACKGROUND_CHECK"),
         ],
-        ...(z() ? [["Your Degree", "Your religion/philosophy degree will help your application"]] : []),
+        ...(z() ? [[FL_I18N.L("CHURCH_YOUR_DEGREE"), FL_I18N.L("CHURCH_YOUR_RELIGION_PHILOSOPHY_DEGREE_WILL")]] : []),
       ],
       choices: [
         [
-          "Apply to the seminary",
+          FL_I18N.L("CHURCH_APPLY_TO_THE_SEMINARY"),
           () => {
             const e = () => {
               if (state.job && !state.job.clergy && !e.ok)
                 return iosConfirm(
-                  "Confirm",
-                  `Entering the seminary means leaving your job as ${state.job.t}. Continue?`,
+                  FL_I18N.L("JOBS_AND_CONFIRM"),
+                  FL_I18N.L("CHURCH_ENTERING_THE_SEMINARY_MEANS_LEAVING", { T: state.job.t }),
                   () => {
                     (e.ok = !0), e();
                   },
                 );
               if ((state.lovers || []).length && !e.ok2)
                 return iosConfirm(
-                  "Confirm",
-                  "Seminarians live a celibate life. Entering the seminary will end your current relationship. Continue?",
+                  FL_I18N.L("JOBS_AND_CONFIRM"),
+                  FL_I18N.L("CHURCH_SEMINARIANS_LIVE_A_CELIBATE_LIFE"),
                   () => {
                     (e.ok2 = !0), e();
                   },
@@ -585,7 +585,7 @@
               state.job &&
                 !state.job.clergy &&
                 (say(
-                  `I left my job as ${/^[aeiou]/i.test(state.job.t) ? "an" : "a"} ${state.job.t} to enter the seminary.`,
+                  FL_I18N.L("CHURCH_I_LEFT_MY_JOB_AS", { VALUE: /^[aeiou]/i.test(state.job.t) ? "an" : "a", T: state.job.t }),
                 ),
                 (state.job = null));
               const i = (state.church = {
@@ -612,24 +612,24 @@
                 warnings: 0,
                 did: {},
                 evSeen: {},
-                instr: x("Father", 50, 70),
-                history: [`Entered ${n} (${a()})`],
+                instr: x(FL_I18N.L("KID_SOCIAL_FATHER"), 50, 70),
+                history: [FL_I18N.L("CHURCH_ENTERED", { N: n, A: a() })],
               });
               (i.instr.metAt = state.age),
                 (state.lovers || []).slice().forEach((e) => {
-                  toEx(e), say(`I ended my relationship with ${e.first} to enter the seminary.`);
+                  toEx(e), say(FL_I18N.L("CHURCH_I_ENDED_MY_RELATIONSHIP_WITH", { FIRST: e.first }));
                 }),
                 state.preTheo && (i.theo = o(i.theo + state.preTheo)),
                 z() && ((i.theo = o(i.theo + 15)), (i.prog = 15)),
-                (state.faith = "Catholicism"),
+                (state.faith = FL_I18N.L("CHURCH_CATHOLICISM")),
                 (state.semOffer = null),
                 (state.semCity = null),
                 B("seminary"),
-                say(`I entered ${n} to study for the priesthood.`),
+                say(FL_I18N.L("CHURCH_I_ENTERED_TO_STUDY_FOR", { N: n })),
                 J(
-                  "Welcome to the Seminary",
+                  FL_I18N.L("CHURCH_WELCOME_TO_THE_SEMINARY"),
                   "church/pic-palace.png",
-                  `You arrived at ${n} with a single suitcase. Your spiritual director, ${i.instr.title}, greeted you at the gate and showed you to your small room.<br><br>Tomorrow your formation for the priesthood begins.`,
+                  `${FL_I18N.L("CHURCH_YOU_ARRIVED_AT_WITH_A", { N: n, TITLE: i.instr.title })}<br><br>${FL_I18N.L("CHURCH_TOMORROW_YOUR_FORMATION_FOR_THE")}`,
                   () => setTimeout(F, 250),
                 );
             };
@@ -637,8 +637,8 @@
               if ((screen.classList.remove("open"), state.semOffer !== state.age)) {
                 if (state.semApplied === state.age)
                   return notice(
-                    "Already Applied",
-                    `${n} has already reviewed your application this year. You can reapply next year.`,
+                    FL_I18N.L("CHURCH_ALREADY_APPLIED"),
+                    FL_I18N.L("CHURCH_HAS_ALREADY_REVIEWED_YOUR_APPLICATION", { N: n }),
                     null,
                     !0,
                   );
@@ -646,36 +646,36 @@
                 const e = q(n);
                 if (e)
                   return (
-                    say(`I applied to ${n}, but I wasn't accepted.`),
+                    say(FL_I18N.L("CHURCH_I_APPLIED_TO_BUT_I", { N: n })),
                     notice(
-                      "Rejected",
+                      FL_I18N.L("LIFE_EVENTS_REJECTED"),
                       e[0],
                       null,
                       !0,
-                      `<table class="nt"><tr><td><b>Reason:</b> ${e[1]}</td></tr></table>`,
+                      `<table class="nt"><tr><td><b>${FL_I18N.L("JOBS_AND_REASON")}</b> ${e[1]}</td></tr></table>`,
                     )
                   );
               }
               (state.semOffer = state.age),
                 U({
-                  title: "Enter the Seminary?",
+                  title: FL_I18N.L("CHURCH_ENTER_THE_SEMINARY"),
                   img: d("rank-seminarian-bl"),
-                  lead: `You have been accepted into ${n}, a Catholic seminary. This will begin your journey toward becoming a priest.<br><br>Your formation: ${c}.`,
+                  lead: `${FL_I18N.L("CHURCH_YOU_HAVE_BEEN_ACCEPTED_INTO", { N: n })}<br><br>${FL_I18N.L("CHURCH_YOUR_FORMATION", { C: c })}`,
                   bars: [
-                    ["Happiness", state.stats.Happiness],
-                    ["Health", state.stats.Health],
-                    ["Smarts", state.stats.Smarts],
-                    ["Discipline", 60],
+                    [FL_I18N.L("LIFE_EVENTS_HAPPINESS"), state.stats.Happiness],
+                    [FL_I18N.L("KID_EVENTS_HEALTH"), state.stats.Health],
+                    [FL_I18N.L("LIFE_EVENTS_SMARTS"), state.stats.Smarts],
+                    [FL_I18N.L("MENUS_AND_DISCIPLINE"), 60],
                   ],
                   choices: [
-                    ["Join the Seminary", () => setTimeout(e, 80)],
-                    ["Maybe Later", () => say(`I was accepted into ${n}, but decided to wait.`)],
+                    [FL_I18N.L("CHURCH_JOIN_THE_SEMINARY"), () => setTimeout(e, 80)],
+                    [FL_I18N.L("CHURCH_MAYBE_LATER"), () => say(FL_I18N.L("CHURCH_I_WAS_ACCEPTED_INTO_BUT", { N: n }))],
                   ],
                 });
             })();
           },
         ],
-        ["Maybe later", () => {}],
+        [FL_I18N.L("CHURCH_MAYBE_LATER_2"), () => {}],
       ],
     });
   }
@@ -684,16 +684,16 @@
     if (!e || "seminary" !== e.stage) return;
     const a = `${uname("m")} ${ulast()}`,
       t = any([
-        '"Don\'t worry, nobody knows the responses their first week. Just move your lips."',
-        '"Sit up straight. The rector notices everything."',
-        '"Welcome, brother. The first year is the hardest. After that it\'s only very hard."',
-        `"Stay close to ${e.instr.title}. He looks stern, but he's the kindest man here."`,
+        FL_I18N.L("CHURCH_DON_T_WORRY_NOBODY_KNOWS"),
+        FL_I18N.L("CHURCH_SIT_UP_STRAIGHT_THE_RECTOR"),
+        FL_I18N.L("CHURCH_WELCOME_BROTHER_THE_FIRST_YEAR"),
+        FL_I18N.L("CHURCH_STAY_CLOSE_TO_HE_LOOKS", { TITLE: e.instr.title }),
       ]);
-    say("I attended my first Mass at the seminary."),
+    say(FL_I18N.L("CHURCH_I_ATTENDED_MY_FIRST_MASS")),
       J(
-        "Your First Mass",
+        FL_I18N.L("CHURCH_YOUR_FIRST_MASS"),
         "church/pic-sistine.png",
-        `The next morning you walked into the seminary chapel for your first Mass. Candles flickered along the walls as the other seminarians filed into the pews in silence.<br><br>As you took your seat, an older seminarian, ${a}, leaned over and whispered, ${t}`,
+        `${FL_I18N.L("CHURCH_THE_NEXT_MORNING_YOU_WALKED")}<br><br>${FL_I18N.L("CHURCH_AS_YOU_TOOK_YOUR_SEAT", { A: a, T: t })}`,
       );
   }
   function W() {
@@ -701,19 +701,20 @@
       a = e.length ? [...e].sort((e, a) => a.rel - e.rel)[0] : null,
       t = new Set(e.map((e) => e.cc)).size;
     a && (a.rel = o(a.rel + 3)),
-      say("I attended my first meeting of the College of Cardinals."),
+      say(FL_I18N.L("CHURCH_I_ATTENDED_MY_FIRST_MEETING")),
       J(
-        "Your First Day",
+        FL_I18N.L("CHURCH_YOUR_FIRST_DAY"),
         "church/pic-conclave.jpg",
-        `The next morning you started your first day as a cardinal. Dressed in scarlet for the first time, you took your seat among cardinals from ${t} countries for your first meeting of the College, beneath the papal banners.` +
+        FL_I18N.L("CHURCH_THE_NEXT_MORNING_YOU_STARTED", { T: t }) +
           (a
-            ? `<br><br>${C(a)} of ${s(a.cc)} leaned over and whispered, "Welcome, brother. The first meeting is always the longest."`
+            ? `<br><br>${FL_I18N.L("CHURCH_OF_LEANED_OVER_AND_WHISPERED", { C: C(a), S: s(a.cc) })}`
             : ""),
       );
   }
   function J(e, a, t, o) {
     ev.classList.remove("death18"),
-      (ev.innerHTML = `<div class="jcw"><h4 style="justify-content:center;margin-top:14px"><span>${e}</span></h4>${i(a, 150)}\n      <div class="lead">${t}</div><button class="jm-apply ev-btn hr-green" id="storyGo">Continue</button></div>`),
+      (ev.innerHTML = `<div class="jcw"><h4 style="justify-content:center;margin-top:14px"><span>${e}</span></h4>${i(a, 150)}
+      <div class="lead">${t}</div><button class="jm-apply ev-btn hr-green" id="storyGo">${FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE")}</button></div>`),
       (ev.style.overflow = ""),
       (document.getElementById("storyGo").onclick = () => {
         evWrap.classList.remove("open"), o && o();
@@ -734,89 +735,89 @@
   }
   const K = {
       seminary: [
-        ["theo", "b-books", "Study Theology", "Deepen your knowledge of the faith"],
-        ["hist", "ico-tome", "Study Church History", "Learn from two thousand years"],
-        ["mass", "b-hands-pray", "Attend Religious Services", "Grow in your spiritual life"],
-        ["volunteer", "b-church", "Volunteer at a Parish", "Help out at a local church"],
-        ["instr", "b-chat-bubble", "Meet Your Instructor", "Talk with your spiritual director"],
-        ["speak", "b-mic", "Public Speaking", "Practice preaching"],
-        ["latin", "b-scroll", "Study Latin", "The language of the Church"],
-        ["charity", "b-bread", "Charitable Work", "Serve the poor"],
+        ["theo", "b-books", FL_I18N.L("CHURCH_STUDY_THEOLOGY"), FL_I18N.L("CHURCH_DEEPEN_YOUR_KNOWLEDGE_OF_THE")],
+        ["hist", "ico-tome", FL_I18N.L("CHURCH_STUDY_CHURCH_HISTORY"), FL_I18N.L("CHURCH_LEARN_FROM_TWO_THOUSAND_YEARS")],
+        ["mass", "b-hands-pray", FL_I18N.L("CHURCH_ATTEND_RELIGIOUS_SERVICES"), FL_I18N.L("CHURCH_GROW_IN_YOUR_SPIRITUAL_LIFE")],
+        ["volunteer", "b-church", FL_I18N.L("CHURCH_VOLUNTEER_AT_A_PARISH"), FL_I18N.L("CHURCH_HELP_OUT_AT_A_LOCAL")],
+        ["instr", "b-chat-bubble", FL_I18N.L("CHURCH_MEET_YOUR_INSTRUCTOR"), FL_I18N.L("CHURCH_TALK_WITH_YOUR_SPIRITUAL_DIRECTOR")],
+        ["speak", "b-mic", FL_I18N.L("CHURCH_PUBLIC_SPEAKING"), FL_I18N.L("CHURCH_PRACTICE_PREACHING")],
+        ["latin", "b-scroll", FL_I18N.L("CHURCH_STUDY_LATIN"), FL_I18N.L("CHURCH_THE_LANGUAGE_OF_THE_CHURCH")],
+        ["charity", "b-bread", FL_I18N.L("CHURCH_CHARITABLE_WORK"), FL_I18N.L("CHURCH_SERVE_THE_POOR")],
       ],
       deacon: [
-        ["homily", "b-mic", "Preach a Homily", "Preach at Sunday Mass"],
-        ["baptize", "b-dove", "Conduct a Baptism", "Welcome a child into the Church"],
-        ["charity", "b-bread", "Charitable Work", "Serve the poor"],
-        ["theo", "b-books", "Study Theology", "Prepare for ordination"],
-        ["ordain", "rank-priest", "Request Ordination", "Ask to be ordained a priest"],
+        ["homily", "b-mic", FL_I18N.L("CHURCH_PREACH_A_HOMILY"), FL_I18N.L("CHURCH_PREACH_AT_SUNDAY_MASS")],
+        ["baptize", "b-dove", FL_I18N.L("CHURCH_CONDUCT_A_BAPTISM"), FL_I18N.L("CHURCH_WELCOME_A_CHILD_INTO_THE")],
+        ["charity", "b-bread", FL_I18N.L("CHURCH_CHARITABLE_WORK"), FL_I18N.L("CHURCH_SERVE_THE_POOR")],
+        ["theo", "b-books", FL_I18N.L("CHURCH_STUDY_THEOLOGY"), FL_I18N.L("CHURCH_PREPARE_FOR_ORDINATION")],
+        ["ordain", "rank-priest", FL_I18N.L("CHURCH_REQUEST_ORDINATION"), FL_I18N.L("CHURCH_ASK_TO_BE_ORDAINED_A")],
       ],
       priest: [
-        ["mass", "b-church", "Celebrate Mass", "Lead your congregation"],
-        ["sermon", "b-mic", "Deliver a Sermon", "Preach to your parish"],
-        ["confess", "b-prayer-beads", "Hear Confessions", "Offer the sacrament of reconciliation"],
-        ["baptize", "b-dove", "Conduct Baptisms", "Welcome new members"],
-        ["wedding", "b-family", "Officiate Weddings", "Marry a couple"],
-        ["funeral", "b-coffin", "Conduct Funerals", "Lay someone to rest"],
-        ["sick", "b-hospital", "Visit the Sick", "Bring comfort to the hospital"],
-        ["charity", "b-bread", "Organize a Charity Event", "Raise money for the needy"],
-        ["counsel", "b-chat-bubble", "Counsel Parishioners", "Listen and guide"],
-        ["transfer", "b-airplane", "Request a Transfer", "Ask for a new parish"],
-        ["bishop", "rank-bishop", "Meet the Bishop", "See your superior"],
-        ["gather", "b-classical-building", "Diocesan Gathering", "Meet the other priests"],
+        ["mass", "b-church", FL_I18N.L("CHURCH_CELEBRATE_MASS"), FL_I18N.L("CHURCH_LEAD_YOUR_CONGREGATION")],
+        ["sermon", "b-mic", FL_I18N.L("CHURCH_DELIVER_A_SERMON"), FL_I18N.L("CHURCH_PREACH_TO_YOUR_PARISH")],
+        ["confess", "b-prayer-beads", FL_I18N.L("CHURCH_HEAR_CONFESSIONS"), FL_I18N.L("CHURCH_OFFER_THE_SACRAMENT_OF_RECONCILIATION")],
+        ["baptize", "b-dove", FL_I18N.L("CHURCH_CONDUCT_BAPTISMS"), FL_I18N.L("CHURCH_WELCOME_NEW_MEMBERS")],
+        ["wedding", "b-family", FL_I18N.L("CHURCH_OFFICIATE_WEDDINGS"), FL_I18N.L("CHURCH_MARRY_A_COUPLE")],
+        ["funeral", "b-coffin", FL_I18N.L("CHURCH_CONDUCT_FUNERALS"), FL_I18N.L("CHURCH_LAY_SOMEONE_TO_REST")],
+        ["sick", "b-hospital", FL_I18N.L("CHURCH_VISIT_THE_SICK"), FL_I18N.L("CHURCH_BRING_COMFORT_TO_THE_HOSPITAL")],
+        ["charity", "b-bread", FL_I18N.L("CHURCH_ORGANIZE_A_CHARITY_EVENT"), FL_I18N.L("CHURCH_RAISE_MONEY_FOR_THE_NEEDY")],
+        ["counsel", "b-chat-bubble", FL_I18N.L("CHURCH_COUNSEL_PARISHIONERS"), FL_I18N.L("CHURCH_LISTEN_AND_GUIDE")],
+        ["transfer", "b-airplane", FL_I18N.L("CHURCH_REQUEST_A_TRANSFER"), FL_I18N.L("CHURCH_ASK_FOR_A_NEW_PARISH")],
+        ["bishop", "rank-bishop", FL_I18N.L("CHURCH_MEET_THE_BISHOP"), FL_I18N.L("CHURCH_SEE_YOUR_SUPERIOR")],
+        ["gather", "b-classical-building", FL_I18N.L("CHURCH_DIOCESAN_GATHERING"), FL_I18N.L("CHURCH_MEET_THE_OTHER_PRIESTS")],
       ],
       bishop: [
-        ["visit", "b-church", "Visit Parishes", "Tour your diocese"],
-        ["appoint", "rank-priest", "Appoint Priests", "Assign priests to parishes"],
-        ["clergy", "b-chat-bubble", "Meet With Clergy", "Listen to your priests"],
-        ["finance", "b-money-bag", "Oversee Finances", "Review the diocese budget"],
-        ["dispute", "b-balance-scale", "Address Local Disputes", "Settle a conflict"],
-        ["events", "b-candle", "Organize Religious Events", "Lead a celebration"],
-        ["recommend", "b-envelope", "Recommend Priests", "Put someone forward for leadership"],
-        ["conference", "b-classical-building", "Bishops' Conference", "Meet the bishops of your country"],
+        ["visit", "b-church", FL_I18N.L("CHURCH_VISIT_PARISHES"), FL_I18N.L("CHURCH_TOUR_YOUR_DIOCESE")],
+        ["appoint", "rank-priest", FL_I18N.L("CHURCH_APPOINT_PRIESTS"), FL_I18N.L("CHURCH_ASSIGN_PRIESTS_TO_PARISHES")],
+        ["clergy", "b-chat-bubble", FL_I18N.L("CHURCH_MEET_WITH_CLERGY"), FL_I18N.L("CHURCH_LISTEN_TO_YOUR_PRIESTS")],
+        ["finance", "b-money-bag", FL_I18N.L("CHURCH_OVERSEE_FINANCES"), FL_I18N.L("CHURCH_REVIEW_THE_DIOCESE_BUDGET")],
+        ["dispute", "b-balance-scale", FL_I18N.L("CHURCH_ADDRESS_LOCAL_DISPUTES"), FL_I18N.L("CHURCH_SETTLE_A_CONFLICT")],
+        ["events", "b-candle", FL_I18N.L("CHURCH_ORGANIZE_RELIGIOUS_EVENTS"), FL_I18N.L("CHURCH_LEAD_A_CELEBRATION")],
+        ["recommend", "b-envelope", FL_I18N.L("CHURCH_RECOMMEND_PRIESTS"), FL_I18N.L("CHURCH_PUT_SOMEONE_FORWARD_FOR_LEADERSHIP")],
+        ["conference", "b-classical-building", FL_I18N.L("CHURCH_BISHOPS_CONFERENCE"), FL_I18N.L("CHURCH_MEET_THE_BISHOPS_OF_YOUR")],
       ],
       archbishop: [
-        ["lead", "b-church", "Lead the Archdiocese", "Govern your archdiocese"],
-        ["intl", "b-earth", "International Gathering", "Meet Church leaders abroad"],
-        ["advise", "ico-vatican-flag", "Advise Vatican Officials", "Share your experience with Rome"],
-        ["seniors", "rank-cardinal", "Meet Senior Cardinals", "Build friendships in Rome"],
-        ["ceremony", "b-candle", "Represent the Church", "Lead a major ceremony"],
+        ["lead", "b-church", FL_I18N.L("CHURCH_LEAD_THE_ARCHDIOCESE"), FL_I18N.L("CHURCH_GOVERN_YOUR_ARCHDIOCESE")],
+        ["intl", "b-earth", FL_I18N.L("CHURCH_INTERNATIONAL_GATHERING"), FL_I18N.L("CHURCH_MEET_CHURCH_LEADERS_ABROAD")],
+        ["advise", "ico-vatican-flag", FL_I18N.L("CHURCH_ADVISE_VATICAN_OFFICIALS"), FL_I18N.L("CHURCH_SHARE_YOUR_EXPERIENCE_WITH_ROME")],
+        ["seniors", "rank-cardinal", FL_I18N.L("CHURCH_MEET_SENIOR_CARDINALS"), FL_I18N.L("CHURCH_BUILD_FRIENDSHIPS_IN_ROME")],
+        ["ceremony", "b-candle", FL_I18N.L("CHURCH_REPRESENT_THE_CHURCH"), FL_I18N.L("CHURCH_LEAD_A_MAJOR_CEREMONY")],
       ],
       cardinal: [
-        ["meeting", "ico-vatican-flag", "Attend Vatican Meetings", "Help govern the Church"],
-        ["discuss", "b-chat-bubble", "Church Discussions", "Debate the future of the Church"],
-        ["abroad", "b-airplane", "Visit Other Countries", "Travel on Church business"],
-        ["isermon", "b-mic", "International Sermon", "Preach to the world"],
-        ["college", "rank-cardinal", "College of Cardinals", "Meet the other cardinals"],
-        ["advise", "rank-pope", "Advise the Pope", "Request an audience"],
-        ["ceremony", "b-candle", "Major Ceremony", "Take part in a great celebration"],
-        ["admin", "b-classical-building", "Church Administration", "Discuss how the Curia works"],
+        ["meeting", "ico-vatican-flag", FL_I18N.L("CHURCH_ATTEND_VATICAN_MEETINGS"), FL_I18N.L("CHURCH_HELP_GOVERN_THE_CHURCH")],
+        ["discuss", "b-chat-bubble", FL_I18N.L("CHURCH_CHURCH_DISCUSSIONS"), FL_I18N.L("CHURCH_DEBATE_THE_FUTURE_OF_THE")],
+        ["abroad", "b-airplane", FL_I18N.L("CHURCH_VISIT_OTHER_COUNTRIES"), FL_I18N.L("CHURCH_TRAVEL_ON_CHURCH_BUSINESS")],
+        ["isermon", "b-mic", FL_I18N.L("CHURCH_INTERNATIONAL_SERMON"), FL_I18N.L("CHURCH_PREACH_TO_THE_WORLD")],
+        ["college", "rank-cardinal", FL_I18N.L("CHURCH_COLLEGE_OF_CARDINALS"), FL_I18N.L("CHURCH_MEET_THE_OTHER_CARDINALS")],
+        ["advise", "rank-pope", FL_I18N.L("CHURCH_ADVISE_THE_POPE"), FL_I18N.L("CHURCH_REQUEST_AN_AUDIENCE")],
+        ["ceremony", "b-candle", FL_I18N.L("CHURCH_MAJOR_CEREMONY"), FL_I18N.L("CHURCH_TAKE_PART_IN_A_GREAT")],
+        ["admin", "b-classical-building", FL_I18N.L("CHURCH_CHURCH_ADMINISTRATION"), FL_I18N.L("CHURCH_DISCUSS_HOW_THE_CURIA_WORKS")],
       ],
       pope: [
-        ["decree", "ico-decree", "Issue a Decree", "Make official Church decisions"],
-        ["address", "b-mic", "Address the Public", "Give speeches to the world"],
-        ["cardinals", "ico-cardinal-hat", "Appoint Cardinals", "Choose new cardinals"],
-        ["canonize", "b-face-halo", "Canonize a Saint", "Declare someone a saint"],
-        ["trip", "b-airplane", "Travel Abroad", "Visit countries and meet followers"],
-        ["leaders", "b-earth", "Meet World Leaders", "Have diplomatic meetings"],
-        ["manage", "ico-crest", "Manage the Vatican", "Oversee Vatican City and finances"],
-        ["scandals", "b-newspaper", "Handle Scandals", "Deal with internal Church issues"],
-        ["retire", "ico-throne", "Retire", "Step down from the papacy"],
-        ["blessing", "b-dove", "Deliver a Papal Blessing", "Bless the city and the world"],
-        ["bishops", "rank-bishop", "Appoint Bishops", "Fill vacant dioceses"],
-        ["audience", "b-family", "Hold a Papal Audience", "Meet pilgrims"],
-        ["encyclical", "ico-tome", "Publish an Encyclical", "Teach the whole Church"],
-        ["reform", "b-balance-scale", "Discuss Church Reform", "Change how the Church works"],
-        ["officials", "b-classical-building", "Meet Church Officials", "Run the Curia"],
-        ["sick", "b-hospital", "Visit the Sick", "Bring comfort to a hospital"],
-        ["missions", "b-bread", "Support Charitable Missions", "Fund the Church's charities"],
-        ["crisis", "b-handshake", "Address a Crisis", "Respond to world events"],
-        ["ceremony", "b-candle", "Hold a Religious Ceremony", "Celebrate a great feast"],
-        ["diplomats", "ico-papal-flag", "Receive Diplomats", "Welcome ambassadors"],
+        ["decree", "ico-decree", FL_I18N.L("CHURCH_ISSUE_A_DECREE"), FL_I18N.L("CHURCH_MAKE_OFFICIAL_CHURCH_DECISIONS")],
+        ["address", "b-mic", FL_I18N.L("CHURCH_ADDRESS_THE_PUBLIC"), FL_I18N.L("CHURCH_GIVE_SPEECHES_TO_THE_WORLD")],
+        ["cardinals", "ico-cardinal-hat", FL_I18N.L("CHURCH_APPOINT_CARDINALS"), FL_I18N.L("CHURCH_CHOOSE_NEW_CARDINALS")],
+        ["canonize", "b-face-halo", FL_I18N.L("CHURCH_CANONIZE_A_SAINT"), FL_I18N.L("CHURCH_DECLARE_SOMEONE_A_SAINT")],
+        ["trip", "b-airplane", FL_I18N.L("CHURCH_TRAVEL_ABROAD"), FL_I18N.L("CHURCH_VISIT_COUNTRIES_AND_MEET_FOLLOWERS")],
+        ["leaders", "b-earth", FL_I18N.L("CHURCH_MEET_WORLD_LEADERS"), FL_I18N.L("CHURCH_HAVE_DIPLOMATIC_MEETINGS")],
+        ["manage", "ico-crest", FL_I18N.L("CHURCH_MANAGE_THE_VATICAN"), FL_I18N.L("CHURCH_OVERSEE_VATICAN_CITY_AND_FINANCES")],
+        ["scandals", "b-newspaper", FL_I18N.L("CHURCH_HANDLE_SCANDALS"), FL_I18N.L("CHURCH_DEAL_WITH_INTERNAL_CHURCH_ISSUES")],
+        ["retire", "ico-throne", FL_I18N.L("MILEV_RANGERS_RETIRE"), FL_I18N.L("CHURCH_STEP_DOWN_FROM_THE_PAPACY")],
+        ["blessing", "b-dove", FL_I18N.L("CHURCH_DELIVER_A_PAPAL_BLESSING"), FL_I18N.L("CHURCH_BLESS_THE_CITY_AND_THE")],
+        ["bishops", "rank-bishop", FL_I18N.L("CHURCH_APPOINT_BISHOPS"), FL_I18N.L("CHURCH_FILL_VACANT_DIOCESES")],
+        ["audience", "b-family", FL_I18N.L("CHURCH_HOLD_A_PAPAL_AUDIENCE"), FL_I18N.L("CHURCH_MEET_PILGRIMS")],
+        ["encyclical", "ico-tome", FL_I18N.L("CHURCH_PUBLISH_AN_ENCYCLICAL"), FL_I18N.L("CHURCH_TEACH_THE_WHOLE_CHURCH")],
+        ["reform", "b-balance-scale", FL_I18N.L("CHURCH_DISCUSS_CHURCH_REFORM"), FL_I18N.L("CHURCH_CHANGE_HOW_THE_CHURCH_WORKS")],
+        ["officials", "b-classical-building", FL_I18N.L("CHURCH_MEET_CHURCH_OFFICIALS"), FL_I18N.L("CHURCH_RUN_THE_CURIA")],
+        ["sick", "b-hospital", FL_I18N.L("CHURCH_VISIT_THE_SICK"), FL_I18N.L("CHURCH_BRING_COMFORT_TO_A_HOSPITAL")],
+        ["missions", "b-bread", FL_I18N.L("CHURCH_SUPPORT_CHARITABLE_MISSIONS"), FL_I18N.L("CHURCH_FUND_THE_CHURCH_S_CHARITIES")],
+        ["crisis", "b-handshake", FL_I18N.L("CHURCH_ADDRESS_A_CRISIS"), FL_I18N.L("CHURCH_RESPOND_TO_WORLD_EVENTS")],
+        ["ceremony", "b-candle", FL_I18N.L("CHURCH_HOLD_A_RELIGIOUS_CEREMONY"), FL_I18N.L("CHURCH_CELEBRATE_A_GREAT_FEAST")],
+        ["diplomats", "ico-papal-flag", FL_I18N.L("CHURCH_RECEIVE_DIPLOMATS"), FL_I18N.L("CHURCH_WELCOME_AMBASSADORS")],
       ],
       emeritus: [
-        ["pray", "b-hands-pray", "Pray", "A quiet life of prayer"],
-        ["write", "b-pencil", "Write", "Work on your memoirs"],
-        ["visitors", "b-chat-bubble", "Receive Visitors", "Welcome old friends"],
+        ["pray", "b-hands-pray", FL_I18N.L("GAME_HTML_PRAY"), FL_I18N.L("CHURCH_A_QUIET_LIFE_OF_PRAYER")],
+        ["write", "b-pencil", FL_I18N.L("CHURCH_WRITE"), FL_I18N.L("CHURCH_WORK_ON_YOUR_MEMOIRS")],
+        ["visitors", "b-chat-bubble", FL_I18N.L("CHURCH_RECEIVE_VISITORS"), FL_I18N.L("CHURCH_WELCOME_OLD_FRIENDS")],
       ],
     },
     _ = () => {
@@ -832,19 +833,19 @@
     if (
       (syncProfile(),
       (sTitle.textContent =
-        "pope" === t.stage ? "HOLY SEE" : "seminary" === t.stage ? "SEMINARY" : "CATHOLIC CHURCH"),
+        "pope" === t.stage ? FL_I18N.L("CHURCH_HOLY_SEE_2") : "seminary" === t.stage ? FL_I18N.L("CHURCH_SEMINARY") : FL_I18N.L("CHURCH_CATHOLIC_CHURCH_2")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = openOccupation),
       !e())
     )
       return (
-        (sList.innerHTML = `<div class="row"><img src="${i.icon}"><div class="t"><b>${i.t}</b><span>Papal Career Expansion is turned off (Settings → Mod Workshop). Your career is saved and will continue when you turn it back on.</span></div></div>`),
+        (sList.innerHTML = `<div class="row"><img src="${i.icon}"><div class="t"><b>${i.t}</b><span>${FL_I18N.L("CHURCH_PAPAL_CAREER_EXPANSION_IS_TURNED")}</span></div></div>`),
         screen.classList.add("open")
       );
     if (S().conclave && S().conclave.active)
       return (
-        (sList.innerHTML = `<div class="row" id="cvGo"><img src="${d("ico-ballot")}"><div class="t"><b>The Conclave</b><span>The papacy is vacant. The conclave is in session.</span></div>${CHEV}</div>`),
+        (sList.innerHTML = `<div class="row" id="cvGo"><img src="${d("ico-ballot")}"><div class="t"><b>${FL_I18N.L("CHURCH_THE_CONCLAVE")}</b><span>${FL_I18N.L("CHURCH_THE_PAPACY_IS_VACANT_THE")}</span></div>${CHEV}</div>`),
         (document.getElementById("cvGo").onclick = () => {
           screen.classList.remove("open"), Le();
         }),
@@ -854,16 +855,16 @@
         `<div class="row" data-c="${e}"><img src="${a}"><div class="t"><b>${t}</b>${o}</div>${i}</div>`,
       c =
         "seminary" === t.stage
-          ? sBar("Progress", t.prog) + sBar("Theology", t.theo) + sBar("Discipline", t.disc)
+          ? sBar(FL_I18N.L("BUSINESSES_AND_PROGRESS"), t.prog) + sBar(FL_I18N.L("AVATAR_AND_THEOLOGY"), t.theo) + sBar(FL_I18N.L("MENUS_AND_DISCIPLINE"), t.disc)
           : "pope" === t.stage
-            ? sBar("Church Unity", t.unity) + sBar("Approval", t.approval) + sBar("Diplomacy", t.diplo)
+            ? sBar(FL_I18N.L("CHURCH_CHURCH_UNITY_2"), t.unity) + sBar(FL_I18N.L("CHURCH_APPROVAL"), t.approval) + sBar(FL_I18N.L("CHURCH_DIPLOMACY"), t.diplo)
             : "emeritus" === t.stage
-              ? sBar("Legacy", t.legacy || 50)
-              : sBar("Reputation", t.rep) +
-                sBar("Theology", t.theo) +
+              ? sBar(FL_I18N.L("CHURCH_LEGACY"), t.legacy || 50)
+              : sBar(FL_I18N.L("CRIME_AND_REPUTATION"), t.rep) +
+                sBar(FL_I18N.L("AVATAR_AND_THEOLOGY"), t.theo) +
                 ("priest" === t.stage || "deacon" === t.stage
-                  ? sBar("Public Speaking", t.speak)
-                  : sBar("Influence", t.infl ?? 40)),
+                  ? sBar(FL_I18N.L("CHURCH_PUBLIC_SPEAKING"), t.speak)
+                  : sBar(FL_I18N.L("CHURCH_INFLUENCE"), t.infl ?? 40)),
       h = S().pope,
       p = t.leave && t.leave > state.age,
       u =
@@ -878,35 +879,35 @@
         ? n(
             "popeinfo",
             d("rank-pope"),
-            "reigning" !== h.status || h.isPlayer ? "The Holy See" : P(),
-            `<span>${"reigning" === h.status ? `${s(h.cc)} · Age ${A()} · Pope since ${h.elected}` : "The papacy is vacant"}</span>`,
+            "reigning" !== h.status || h.isPlayer ? FL_I18N.L("CHURCH_THE_HOLY_SEE") : P(),
+            `<span>${"reigning" === h.status ? FL_I18N.L("CHURCH_AGE_POPE_SINCE", { S: s(h.cc), A: A(), ELECTED: h.elected }) : FL_I18N.L("CHURCH_THE_PAPACY_IS_VACANT")}</span>`,
           )
         : "") +
-      n("cw", "occ/job-coworkers.png", "Co-Workers", sBar("Popularity", (X(), popularity(i))), CHEV) +
-      n("path", d("b-trophy"), "View Progression", "<span>See the path to becoming Pope</span>", CHEV) +
+      n("cw", "occ/job-coworkers.png", "Co-Workers", sBar(FL_I18N.L("WAR_AND_POPULARITY"), (X(), popularity(i))), CHEV) +
+      n("path", d("b-trophy"), FL_I18N.L("CHURCH_VIEW_PROGRESSION"), `<span>${FL_I18N.L("CHURCH_SEE_THE_PATH_TO_BECOMING")}</span>`, CHEV) +
       (["bishop", "archbishop", "cardinal", "pope"].includes(t.stage)
         ? n(
             "college",
             d("rank-cardinal"),
-            "College of Cardinals",
-            `<span>${S().cardinals.filter($).length} cardinal electors</span>`,
+            FL_I18N.L("CHURCH_COLLEGE_OF_CARDINALS"),
+            `<span>${FL_I18N.L("CHURCH_CARDINAL_ELECTORS", { LENGTH: S().cardinals.filter($).length })}</span>`,
             CHEV,
           )
         : "") +
-      '<div class="sec">Activities</div>' +
+      `<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
       (p
-        ? `<div class="row dis"><img src="${d("b-sun")}"><div class="t"><b>On Leave</b><span>You are taking time away from ministry this year</span></div></div>`
+        ? `<div class="row dis"><img src="${d("b-sun")}"><div class="t"><b>${FL_I18N.L("CHURCH_ON_LEAVE")}</b><span>${FL_I18N.L("CHURCH_YOU_ARE_TAKING_TIME_AWAY")}</span></div></div>`
         : u.map(([e, a, t, o]) => n(e, d(a), t, `<span>${o}</span>`)).join("")) +
       (["bishop", "archbishop", "cardinal"].includes(t.stage) && state.age >= 75 && !t.retiredOffice
-        ? n("retire", d("b-sun"), "Retire", "<span>Submit your resignation (75+)</span>")
+        ? n("retire", d("b-sun"), FL_I18N.L("MILEV_RANGERS_RETIRE"), `<span>${FL_I18N.L("CHURCH_SUBMIT_YOUR_RESIGNATION_75")}</span>`)
         : "") +
       ("emeritus" === t.stage || "pope" === t.stage
         ? ""
         : n(
             "leave",
             d("b-face-thinking"),
-            "seminary" === t.stage ? "Leave the Seminary" : "Leave the Priesthood",
-            `<span>${"seminary" === t.stage ? "Give up your studies" : "Return to lay life"}</span>`,
+            "seminary" === t.stage ? FL_I18N.L("CHURCH_LEAVE_THE_SEMINARY") : FL_I18N.L("CHURCH_LEAVE_THE_PRIESTHOOD"),
+            `<span>${"seminary" === t.stage ? FL_I18N.L("CHURCH_GIVE_UP_YOUR_STUDIES") : FL_I18N.L("CHURCH_RETURN_TO_LAY_LIFE")}</span>`,
           ))),
       (sList.scrollTop = 0),
       sList.querySelectorAll("[data-c]").forEach(
@@ -918,93 +919,93 @@
                   const e = L(),
                     t = state.job,
                     o = [
-                      ["Title", t.t],
-                      ["Employer", t.emp],
-                      ["Salary", t.pay ? usd(t.pay) : "None (your needs are provided for)"],
+                      [FL_I18N.L("JOBS_AND_TITLE"), t.t],
+                      [FL_I18N.L("JOBS_AND_EMPLOYER"), t.emp],
+                      [FL_I18N.L("JOBS_AND_SALARY_2"), t.pay ? usd(t.pay) : FL_I18N.L("CHURCH_NONE_YOUR_NEEDS_ARE_PROVIDED")],
                     ];
                   "seminary" === e.stage &&
                     o.push(
                       ...(e.phase
                         ? [
-                            ["Program", V[e.phase][1]],
-                            ["Year", `${(e.phaseYears || 0) + 1} of ${V[e.phase][0]}`],
+                            [FL_I18N.L("CHURCH_PROGRAM"), V[e.phase][1]],
+                            [FL_I18N.L("WEB_AND_YEAR"), `${(e.phaseYears || 0) + 1} of ${V[e.phase][0]}`],
                           ]
-                        : [["Year", `${e.semYears + 1} of about 6`]]),
-                      ["Spiritual Director", e.instr ? e.instr.title : "None"],
+                        : [[FL_I18N.L("WEB_AND_YEAR"), FL_I18N.L("CHURCH_OF_ABOUT_6", { VALUE: e.semYears + 1 })]]),
+                      [FL_I18N.L("CHURCH_SPIRITUAL_DIRECTOR"), e.instr ? e.instr.title : FL_I18N.L("JOBS_NONE")],
                     );
                   ["deacon", "priest"].includes(e.stage) &&
-                    o.push(["Diocese", e.diocese], ...(e.parish ? [["Parish", `${e.parish} Parish`]] : []), [
-                      "Bishop",
-                      e.sup ? e.sup.title : "None",
+                    o.push([FL_I18N.L("CHURCH_DIOCESE"), e.diocese], ...(e.parish ? [[FL_I18N.L("AVATAR_AND_PARISH"), FL_I18N.L("CHURCH_PARISH", { PARISH: e.parish })]] : []), [
+                      FL_I18N.L("CHURCH_BISHOP"),
+                      e.sup ? e.sup.title : FL_I18N.L("JOBS_NONE"),
                     ]);
-                  e.ordained && o.push(["Ordained", `${e.ordained} (${a() - e.ordained} years)`]);
+                  e.ordained && o.push([FL_I18N.L("CHURCH_ORDAINED"), FL_I18N.L("CHURCH_YEARS", { ORDAINED: e.ordained, VALUE: a() - e.ordained })]);
                   "cardinal" === e.stage &&
-                    o.push(["Created", e.created], ["Elector", state.age < 80 ? "Yes" : "No (over 80)"]);
+                    o.push([FL_I18N.L("CHURCH_CREATED"), e.created], [FL_I18N.L("CHURCH_ELECTOR"), state.age < 80 ? FL_I18N.L("WAR_AND_YES") : FL_I18N.L("CHURCH_NO_OVER_80")]);
                   "pope" === e.stage &&
                     o.push(
-                      ["Elected", `${e.electedYear} (${a() - e.electedYear} years)`],
+                      [FL_I18N.L("CHURCH_ELECTED"), FL_I18N.L("CHURCH_YEARS_2", { ELECTED_YEAR: e.electedYear, VALUE: a() - e.electedYear })],
                       [
-                        "Legacy",
+                        FL_I18N.L("CHURCH_LEGACY"),
                         e.legacy >= 75
-                          ? "Historic"
+                          ? FL_I18N.L("CHURCH_HISTORIC")
                           : e.legacy >= 55
-                            ? "Respected"
+                            ? FL_I18N.L("CHURCH_RESPECTED")
                             : e.legacy >= 35
-                              ? "Mixed"
-                              : "Troubled",
+                              ? FL_I18N.L("CHURCH_MIXED")
+                              : FL_I18N.L("CHURCH_TROUBLED"),
                       ],
                     );
                   const i =
                     "pope" === e.stage
                       ? [
-                          ["Church Unity", e.unity],
-                          ["Global Reputation", e.glob],
-                          ["Diplomacy", e.diplo],
-                          ["Approval", e.approval],
-                          ["Cardinals", te()],
+                          [FL_I18N.L("CHURCH_CHURCH_UNITY_2"), e.unity],
+                          [FL_I18N.L("CHURCH_GLOBAL_REPUTATION"), e.glob],
+                          [FL_I18N.L("CHURCH_DIPLOMACY"), e.diplo],
+                          [FL_I18N.L("CHURCH_APPROVAL"), e.approval],
+                          [FL_I18N.L("CHURCH_CARDINALS"), te()],
                         ]
                       : "seminary" === e.stage
                         ? [
-                            ["Progress", e.prog],
-                            ["Theology", e.theo],
-                            ["Discipline", e.disc],
-                            ["Commitment", e.comm],
-                            ["Public Speaking", e.speak],
+                            [FL_I18N.L("BUSINESSES_AND_PROGRESS"), e.prog],
+                            [FL_I18N.L("AVATAR_AND_THEOLOGY"), e.theo],
+                            [FL_I18N.L("MENUS_AND_DISCIPLINE"), e.disc],
+                            [FL_I18N.L("CHURCH_COMMITMENT"), e.comm],
+                            [FL_I18N.L("CHURCH_PUBLIC_SPEAKING"), e.speak],
                           ]
                         : [
-                            ["Clergy Reputation", e.rep],
-                            ["Public Reputation", e.pub],
-                            ["Theology", e.theo],
-                            ["Public Speaking", e.speak],
-                            ...(e.sup ? [["Superior", e.sup.rel]] : []),
+                            [FL_I18N.L("CHURCH_CLERGY_REPUTATION"), e.rep],
+                            [FL_I18N.L("CHURCH_PUBLIC_REPUTATION"), e.pub],
+                            [FL_I18N.L("AVATAR_AND_THEOLOGY"), e.theo],
+                            [FL_I18N.L("CHURCH_PUBLIC_SPEAKING"), e.speak],
+                            ...(e.sup ? [[FL_I18N.L("CHURCH_SUPERIOR"), e.sup.rel]] : []),
                           ];
-                  jCard({ tag: "Catholic Church", iconSrc: t.icon, title: t.t, close: !0, rows: o, bars: i });
+                  jCard({ tag: FL_I18N.L("CHURCH_CATHOLIC_CHURCH"), iconSrc: t.icon, title: t.t, close: !0, rows: o, bars: i });
                 })()
               : "popeinfo" === i
                 ? (function () {
                     const e = S().pope;
                     if ("reigning" !== e.status)
                       return notice(
-                        "Sede Vacante",
-                        "The Holy See is vacant. The cardinals are preparing to elect a new Pope.",
+                        FL_I18N.L("CHURCH_SEDE_VACANTE"),
+                        FL_I18N.L("CHURCH_THE_HOLY_SEE_IS_VACANT"),
                         null,
                         !0,
                       );
                     jCard({
-                      tag: "Holy See",
+                      tag: FL_I18N.L("CHURCH_HOLY_SEE"),
                       person: { name: P(), look: e.look, g: "m", age: A() },
                       iconSrc: d("rank-pope"),
                       title: P(),
                       close: !0,
                       rows: [
-                        ["Birth Name", e.birthName],
-                        ["Country", `${r(e.cc)}${s(e.cc)}`],
-                        ["Age", A()],
-                        ["Pope Since", `${e.elected} (${a() - e.elected} years)`],
+                        [FL_I18N.L("CHURCH_BIRTH_NAME"), e.birthName],
+                        [FL_I18N.L("RELATIONSHIPS_AND_COUNTRY"), `${r(e.cc)}${s(e.cc)}`],
+                        [FL_I18N.L("GAME_HTML_AGE"), A()],
+                        [FL_I18N.L("CHURCH_POPE_SINCE"), FL_I18N.L("CHURCH_YEARS_3", { ELECTED: e.elected, VALUE: a() - e.elected })],
                       ],
                       bars: [
-                        ["Health", e.health],
-                        ...(L() && null != L().popeRel ? [["Relationship", L().popeRel]] : []),
+                        [FL_I18N.L("KID_EVENTS_HEALTH"), e.health],
+                        ...(L() && null != L().popeRel ? [[FL_I18N.L("WAR_AND_RELATIONSHIP"), L().popeRel]] : []),
                       ],
                     });
                   })()
@@ -1016,10 +1017,10 @@
                       ? (X(), openCoworkers())
                       : "leave" === i
                         ? iosConfirm(
-                            "Confirm",
+                            FL_I18N.L("JOBS_AND_CONFIRM"),
                             "seminary" === t.stage
-                              ? "Leave the seminary and give up on becoming a priest?"
-                              : "Leave the priesthood and return to lay life? This ends your career in the Church.",
+                              ? FL_I18N.L("CHURCH_LEAVE_THE_SEMINARY_AND_GIVE")
+                              : FL_I18N.L("CHURCH_LEAVE_THE_PRIESTHOOD_AND_RETURN"),
                             oe,
                           )
                         : "retire" === i && "pope" !== t.stage
@@ -1047,36 +1048,36 @@
                                     theo: () => {
                                       r && (D("theo", rint(4, 8)), h(1), (t.prog = o(t.prog + 4)), p(6)),
                                         n(
-                                          "Study Theology",
+                                          FL_I18N.L("CHURCH_STUDY_THEOLOGY"),
                                           r
-                                            ? "You spent long nights with Aquinas and Augustine. Your understanding of theology deepened."
-                                            : "You studied theology again, but you are running out of steam.",
-                                          "I studied theology.",
+                                            ? FL_I18N.L("CHURCH_YOU_SPENT_LONG_NIGHTS_WITH")
+                                            : FL_I18N.L("CHURCH_YOU_STUDIED_THEOLOGY_AGAIN_BUT"),
+                                          FL_I18N.L("CHURCH_I_STUDIED_THEOLOGY"),
                                         );
                                     },
                                     hist: () => {
                                       r && (D("theo", rint(2, 5)), h(rint(1, 2)), (t.prog = o(t.prog + 3))),
                                         n(
-                                          "Church History",
-                                          `You studied the history of the Church, from the early martyrs to the ${any(["Council of Trent", "Second Vatican Council", "Great Schism", "Reformation"])}.`,
-                                          "I studied Church history.",
+                                          FL_I18N.L("CHURCH_CHURCH_HISTORY"),
+                                          FL_I18N.L("CHURCH_YOU_STUDIED_THE_HISTORY_OF", { ANY: any([FL_I18N.L("CHURCH_COUNCIL_OF_TRENT"), FL_I18N.L("CHURCH_SECOND_VATICAN_COUNCIL"), FL_I18N.L("CHURCH_GREAT_SCHISM"), "Reformation"]) }),
+                                          FL_I18N.L("CHURCH_I_STUDIED_CHURCH_HISTORY"),
                                         );
                                     },
                                     mass: () => {
                                       r && (D("comm", rint(4, 8)), c(2), D("disc", 2)),
                                         n(
-                                          "Religious Services",
-                                          "You attended Mass and prayed the Liturgy of the Hours with the other seminarians.",
-                                          "I attended religious services.",
+                                          FL_I18N.L("CHURCH_RELIGIOUS_SERVICES"),
+                                          FL_I18N.L("CHURCH_YOU_ATTENDED_MASS_AND_PRAYED"),
+                                          FL_I18N.L("CHURCH_I_ATTENDED_RELIGIOUS_SERVICES"),
                                         );
                                     },
                                     volunteer: () => {
                                       r &&
                                         (D("pub", rint(3, 6)), c(3), D("rep", 2), (t.prog = o(t.prog + 2))),
                                         n(
-                                          "Volunteer",
-                                          `You spent the weekend helping at ${any(R)} Parish.`,
-                                          "I volunteered at a parish.",
+                                          FL_I18N.L("MILEV_GREENBERETS_VOLUNTEER"),
+                                          FL_I18N.L("CHURCH_YOU_SPENT_THE_WEEKEND_HELPING", { ANY: any(R) }),
+                                          FL_I18N.L("CHURCH_I_VOLUNTEERED_AT_A_PARISH"),
                                         );
                                     },
                                     instr: () => {
@@ -1085,35 +1086,35 @@
                                       (e.rel = o(e.rel + a)),
                                         r && D("comm", 2),
                                         n(
-                                          "Spiritual Direction",
-                                          `${e.title} ${e.rel > 70 ? "thinks highly of you and" : ""} encouraged you to keep growing in prayer and humility.`,
-                                          `I met with my spiritual director, ${e.title}.`,
+                                          FL_I18N.L("CHURCH_SPIRITUAL_DIRECTION"),
+                                          FL_I18N.L("CHURCH_ENCOURAGED_YOU_TO_KEEP_GROWING", { TITLE: e.title, VALUE: e.rel > 70 ? FL_I18N.L("CHURCH_THINKS_HIGHLY_OF_YOU_AND") : "" }),
+                                          FL_I18N.L("CHURCH_I_MET_WITH_MY_SPIRITUAL", { TITLE: e.title }),
                                         );
                                     },
                                     speak: () => {
                                       r && (D("speak", rint(5, 10)), (t.prog = o(t.prog + 2))),
                                         n(
-                                          "Public Speaking",
+                                          FL_I18N.L("CHURCH_PUBLIC_SPEAKING"),
                                           t.speak > 60
-                                            ? "Your practice homily held the room. Your instructors were impressed."
-                                            : "You practiced preaching. You still stumble over your words, but you are improving.",
-                                          "I practiced public speaking.",
+                                            ? FL_I18N.L("CHURCH_YOUR_PRACTICE_HOMILY_HELD_THE")
+                                            : FL_I18N.L("CHURCH_YOU_PRACTICED_PREACHING_YOU_STILL"),
+                                          FL_I18N.L("CHURCH_I_PRACTICED_PUBLIC_SPEAKING"),
                                         );
                                     },
                                     latin: () => {
                                       r && (D("theo", 3), h(rint(1, 3)), (t.prog = o(t.prog + 3)), p(3)),
                                         n(
-                                          "Latin",
-                                          `You translated a passage of the ${any(["Vulgate", "Roman Missal", "Augustine's Confessions"])}. Ecclesiastical Latin is starting to make sense.`,
-                                          "I studied Latin.",
+                                          FL_I18N.L("RELATIONSHIPS_AND_LATIN"),
+                                          FL_I18N.L("CHURCH_YOU_TRANSLATED_A_PASSAGE_OF", { ANY: any(["Vulgate", FL_I18N.L("CHURCH_ROMAN_MISSAL"), FL_I18N.L("CHURCH_AUGUSTINE_S_CONFESSIONS")]) }),
+                                          FL_I18N.L("CHURCH_I_STUDIED_LATIN"),
                                         );
                                     },
                                     charity: () => {
                                       r && (D("pub", rint(3, 6)), D("comm", 3), c(3)),
                                         n(
-                                          "Charitable Work",
-                                          `You served meals at a ${any(["soup kitchen", "homeless shelter", "food bank"])} with the other seminarians.`,
-                                          "I did charitable work.",
+                                          FL_I18N.L("CHURCH_CHARITABLE_WORK"),
+                                          FL_I18N.L("CHURCH_YOU_SERVED_MEALS_AT_A", { ANY: any([FL_I18N.L("CHURCH_SOUP_KITCHEN"), FL_I18N.L("CHURCH_HOMELESS_SHELTER"), FL_I18N.L("CHURCH_FOOD_BANK")]) }),
+                                          FL_I18N.L("CHURCH_I_DID_CHARITABLE_WORK"),
                                         );
                                     },
                                   },
@@ -1122,48 +1123,48 @@
                                       const e = t.speak + t.theo + rint(-30, 30) > 100;
                                       r && (D("speak", 3), D("pub", e ? 4 : -2)),
                                         n(
-                                          "Homily",
+                                          FL_I18N.L("CHURCH_HOMILY"),
                                           e
-                                            ? "Your homily moved the congregation. Several people thanked you afterwards."
-                                            : "Your homily was forgettable. Someone in the front row fell asleep.",
-                                          "I preached a homily.",
+                                            ? FL_I18N.L("CHURCH_YOUR_HOMILY_MOVED_THE_CONGREGATION")
+                                            : FL_I18N.L("CHURCH_YOUR_HOMILY_WAS_FORGETTABLE_SOMEONE"),
+                                          FL_I18N.L("CHURCH_I_PREACHED_A_HOMILY"),
                                         );
                                     },
                                     baptize: () => {
                                       r && (D("pub", 3), c(3)),
                                         n(
-                                          "Baptism",
-                                          "You baptized a baby girl. Her family cried with joy.",
-                                          "I conducted a baptism.",
+                                          FL_I18N.L("CHURCH_BAPTISM"),
+                                          FL_I18N.L("CHURCH_YOU_BAPTIZED_A_BABY_GIRL"),
+                                          FL_I18N.L("CHURCH_I_CONDUCTED_A_BAPTISM"),
                                         );
                                     },
                                     charity: () => {
                                       r && (D("pub", 4), D("rep", 2)),
                                         n(
-                                          "Charitable Work",
-                                          "You organized a clothing drive for families in need.",
-                                          "I did charitable work.",
+                                          FL_I18N.L("CHURCH_CHARITABLE_WORK"),
+                                          FL_I18N.L("CHURCH_YOU_ORGANIZED_A_CLOTHING_DRIVE"),
+                                          FL_I18N.L("CHURCH_I_DID_CHARITABLE_WORK"),
                                         );
                                     },
                                     theo: () => {
                                       r && (D("theo", rint(3, 6)), h(1)),
                                         n(
-                                          "Study Theology",
-                                          "You prepared for ordination with your bishop's reading list.",
-                                          "I studied theology.",
+                                          FL_I18N.L("CHURCH_STUDY_THEOLOGY"),
+                                          FL_I18N.L("CHURCH_YOU_PREPARED_FOR_ORDINATION_WITH"),
+                                          FL_I18N.L("CHURCH_I_STUDIED_THEOLOGY"),
                                         );
                                     },
                                     ordain: () => (
                                       screen.classList.remove("open"),
                                       state.age < 25
                                         ? l(
-                                            "Not Yet",
-                                            `You must be at least 25 years old to be ordained a priest. You are ${state.age}.`,
+                                            FL_I18N.L("CHURCH_NOT_YET"),
+                                            FL_I18N.L("CHURCH_YOU_MUST_BE_AT_LEAST_2", { AGE: state.age }),
                                           )
                                         : state.age - t.since < 1
                                           ? l(
-                                              "Not Yet",
-                                              "Transitional deacons serve at least a year before priestly ordination.",
+                                              FL_I18N.L("CHURCH_NOT_YET"),
+                                              FL_I18N.L("CHURCH_TRANSITIONAL_DEACONS_SERVE_AT_LEAST"),
                                             )
                                           : void de()
                                     ),
@@ -1172,89 +1173,89 @@
                                     mass: () => {
                                       r && (D("rep", 2), D("pub", 2), D("comm", 2)),
                                         n(
-                                          "Mass",
-                                          `You celebrated Mass at ${t.parish}. ${any(["The church was packed.", "Only the regulars came, but they were grateful.", "A choir from another parish sang."])}`,
-                                          "I celebrated Mass.",
+                                          FL_I18N.L("CHURCH_MASS"),
+                                          FL_I18N.L("CHURCH_YOU_CELEBRATED_MASS_AT", { PARISH: t.parish, ANY: any([FL_I18N.L("CHURCH_THE_CHURCH_WAS_PACKED"), FL_I18N.L("CHURCH_ONLY_THE_REGULARS_CAME_BUT"), FL_I18N.L("CHURCH_A_CHOIR_FROM_ANOTHER_PARISH")]) }),
+                                          FL_I18N.L("CHURCH_I_CELEBRATED_MASS"),
                                         );
                                     },
                                     sermon: () => {
                                       const e = 0.55 * t.speak + 0.45 * t.theo + rint(-20, 20);
                                       r && (D("pub", e > 60 ? 5 : e < 35 ? -3 : 1), D("speak", 2)),
                                         n(
-                                          "Sermon",
+                                          FL_I18N.L("CHURCH_SERMON"),
                                           e > 60
-                                            ? "Your sermon was powerful. People were still talking about it after Mass."
+                                            ? FL_I18N.L("CHURCH_YOUR_SERMON_WAS_POWERFUL_PEOPLE")
                                             : e < 35
-                                              ? "Your sermon fell flat. People checked their watches."
-                                              : "Your sermon was solid, if not memorable.",
-                                          "I delivered a sermon.",
+                                              ? FL_I18N.L("CHURCH_YOUR_SERMON_FELL_FLAT_PEOPLE")
+                                              : FL_I18N.L("CHURCH_YOUR_SERMON_WAS_SOLID_IF"),
+                                          FL_I18N.L("CHURCH_I_DELIVERED_A_SERMON"),
                                         );
                                     },
                                     confess: () => {
                                       r && (D("rep", 2), c(-1)),
                                         n(
-                                          "Confessions",
-                                          `You heard confessions for ${rint(2, 5)} hours. What was said stays between the penitents and God.`,
-                                          "I heard confessions.",
+                                          FL_I18N.L("CHURCH_CONFESSIONS"),
+                                          FL_I18N.L("CHURCH_YOU_HEARD_CONFESSIONS_FOR_HOURS", { RINT: rint(2, 5) }),
+                                          FL_I18N.L("CHURCH_I_HEARD_CONFESSIONS"),
                                         );
                                     },
                                     baptize: () => {
                                       r && (D("pub", 3), c(2)),
                                         n(
-                                          "Baptisms",
-                                          `You baptized ${rint(2, 6)} babies this weekend.`,
-                                          "I conducted baptisms.",
+                                          FL_I18N.L("CHURCH_BAPTISMS"),
+                                          FL_I18N.L("CHURCH_YOU_BAPTIZED_BABIES_THIS_WEEKEND", { RINT: rint(2, 6) }),
+                                          FL_I18N.L("CHURCH_I_CONDUCTED_BAPTISMS"),
                                         );
                                     },
                                     wedding: () => {
                                       r && (D("pub", 3), c(3)),
                                         n(
-                                          "Wedding",
-                                          `You married ${any(["a young couple", "two high school sweethearts", "an elderly widow and widower"])} in front of ${rint(60, 300)} guests.`,
-                                          "I officiated a wedding.",
+                                          FL_I18N.L("SPEND_EVENTS_WEDDING"),
+                                          FL_I18N.L("CHURCH_YOU_MARRIED_IN_FRONT_OF", { ANY: any([FL_I18N.L("ROYALTY_AND_A_YOUNG_COUPLE"), FL_I18N.L("CHURCH_TWO_HIGH_SCHOOL_SWEETHEARTS"), FL_I18N.L("CHURCH_AN_ELDERLY_WIDOW_AND_WIDOWER")]), RINT: rint(60, 300) }),
+                                          FL_I18N.L("CHURCH_I_OFFICIATED_A_WEDDING"),
                                         );
                                     },
                                     funeral: () => {
                                       r && (D("rep", 2), D("pub", 2), c(-2)),
                                         n(
-                                          "Funeral",
-                                          `You conducted the funeral of ${any(["a beloved parishioner", "a local war veteran", "a young man who died far too soon"])}.`,
-                                          "I conducted a funeral.",
+                                          FL_I18N.L("RELATIONSHIPS_AND_FUNERAL"),
+                                          FL_I18N.L("CHURCH_YOU_CONDUCTED_THE_FUNERAL_OF", { ANY: any([FL_I18N.L("CHURCH_A_BELOVED_PARISHIONER"), FL_I18N.L("CHURCH_A_LOCAL_WAR_VETERAN"), FL_I18N.L("CHURCH_A_YOUNG_MAN_WHO_DIED")]) }),
+                                          FL_I18N.L("CHURCH_I_CONDUCTED_A_FUNERAL"),
                                         );
                                     },
                                     sick: () => {
                                       r && (D("rep", 3), D("pub", 3)),
                                         n(
-                                          "Visiting the Sick",
-                                          "You brought communion to patients at the local hospital.",
-                                          "I visited the sick.",
+                                          FL_I18N.L("CHURCH_VISITING_THE_SICK"),
+                                          FL_I18N.L("CHURCH_YOU_BROUGHT_COMMUNION_TO_PATIENTS"),
+                                          FL_I18N.L("CHURCH_I_VISITED_THE_SICK"),
                                         );
                                     },
                                     charity: () => {
                                       const e = chance(0.45 + t.pub / 200);
                                       r && (D("pub", e ? 6 : 1), D("rep", e ? 3 : 0)),
                                         n(
-                                          "Charity Event",
+                                          FL_I18N.L("CHURCH_CHARITY_EVENT"),
                                           e
-                                            ? `Your parish ${any(["bake sale", "charity dinner", "fun run"])} raised ${usd(localPrice(100 * rint(20, 120)))} for families in need.`
-                                            : "Your charity event was poorly attended and barely covered its costs.",
-                                          "I organized a charity event.",
+                                            ? FL_I18N.L("CHURCH_YOUR_PARISH_RAISED_FOR_FAMILIES", { ANY: any([FL_I18N.L("CHURCH_BAKE_SALE"), FL_I18N.L("CHURCH_CHARITY_DINNER"), FL_I18N.L("CHURCH_FUN_RUN")]), USD: usd(localPrice(100 * rint(20, 120))) })
+                                            : FL_I18N.L("CHURCH_YOUR_CHARITY_EVENT_WAS_POORLY"),
+                                          FL_I18N.L("CHURCH_I_ORGANIZED_A_CHARITY_EVENT"),
                                         );
                                     },
                                     counsel: () => {
                                       const e = chance(0.6 + t.theo / 300);
                                       r && D("rep", e ? 3 : -2),
                                         n(
-                                          "Counseling",
+                                          FL_I18N.L("CHURCH_COUNSELING"),
                                           e
-                                            ? `You helped a parishioner through ${any(["a painful divorce", "the loss of a child", "a crisis of faith", "an addiction"])}.`
-                                            : "Your advice to a struggling parishioner backfired, and they stopped coming to Mass.",
-                                          "I counseled parishioners.",
+                                            ? FL_I18N.L("CHURCH_YOU_HELPED_A_PARISHIONER_THROUGH", { ANY: any([FL_I18N.L("CHURCH_A_PAINFUL_DIVORCE"), FL_I18N.L("CHURCH_THE_LOSS_OF_A_CHILD"), FL_I18N.L("CHURCH_A_CRISIS_OF_FAITH"), FL_I18N.L("CHURCH_AN_ADDICTION")]) })
+                                            : FL_I18N.L("CHURCH_YOUR_ADVICE_TO_A_STRUGGLING"),
+                                          FL_I18N.L("CHURCH_I_COUNSELED_PARISHIONERS"),
                                         );
                                     },
                                     transfer: () => {
                                       if ((screen.classList.remove("open"), t.transferAsked === state.age))
-                                        return l("Transfer", "You already asked for a transfer this year.");
+                                        return l(FL_I18N.L("PRISON_EVENTS_TRANSFER"), FL_I18N.L("CHURCH_YOU_ALREADY_ASKED_FOR_A"));
                                       if (
                                         ((t.transferAsked = state.age),
                                         !chance(0.35 + (t.sup ? t.sup.rel : 50) / 250))
@@ -1262,32 +1263,32 @@
                                         return (
                                           t.sup && (t.sup.rel = o(t.sup.rel - 3)),
                                           l(
-                                            "Transfer Denied",
-                                            `${t.sup ? t.sup.title : "Your bishop"} wants you to stay where you are.`,
+                                            FL_I18N.L("CHURCH_TRANSFER_DENIED"),
+                                            FL_I18N.L("CHURCH_WANTS_YOU_TO_STAY_WHERE", { TITLE: t.sup ? t.sup.title : FL_I18N.L("CHURCH_YOUR_BISHOP") }),
                                           )
                                         );
                                       const e = t.parish;
                                       (t.parish = `${any(R)}, ${any(M())}`),
-                                        (state.job.emp = `${t.parish} Parish`),
-                                        say(`I was transferred from ${e} to ${t.parish}.`),
-                                        l("Transferred", `You have been transferred to ${t.parish}.`);
+                                        (state.job.emp = FL_I18N.L("CHURCH_PARISH", { PARISH: t.parish })),
+                                        say(FL_I18N.L("CHURCH_I_WAS_TRANSFERRED_FROM_TO", { E: e, PARISH: t.parish })),
+                                        l(FL_I18N.L("CHURCH_TRANSFERRED"), FL_I18N.L("CHURCH_YOU_HAVE_BEEN_TRANSFERRED_TO", { PARISH: t.parish }));
                                     },
                                     bishop: () => {
                                       const e = t.sup,
                                         a = r ? rint(3, 8) : 1;
                                       (e.rel = o(e.rel + (chance(0.8) ? a : -a))),
                                         n(
-                                          "Meeting the Bishop",
-                                          `${e.title} ${e.rel > 65 ? "praised your work and said he is keeping an eye on you" : "listened to your concerns about the parish"}.`,
-                                          `I met with ${e.title}.`,
+                                          FL_I18N.L("CHURCH_MEETING_THE_BISHOP"),
+                                          `${e.title} ${e.rel > 65 ? FL_I18N.L("CHURCH_PRAISED_YOUR_WORK_AND_SAID") : FL_I18N.L("CHURCH_LISTENED_TO_YOUR_CONCERNS_ABOUT")}.`,
+                                          FL_I18N.L("CHURCH_I_MET_WITH", { TITLE: e.title }),
                                         );
                                     },
                                     gather: () => {
                                       r && (D("rep", 3), (t.sup.rel = o(t.sup.rel + 2))),
                                         n(
-                                          "Diocesan Gathering",
-                                          "You attended the yearly gathering of the diocese's priests and made some useful friends.",
-                                          "I attended a diocesan gathering.",
+                                          FL_I18N.L("CHURCH_DIOCESAN_GATHERING"),
+                                          FL_I18N.L("CHURCH_YOU_ATTENDED_THE_YEARLY_GATHERING"),
+                                          FL_I18N.L("CHURCH_I_ATTENDED_A_DIOCESAN_GATHERING"),
                                         );
                                     },
                                   },
@@ -1295,21 +1296,21 @@
                                     visit: () => {
                                       r && (D("pub", 4), D("rep", 3)),
                                         n(
-                                          "Parish Visits",
-                                          `You visited ${rint(5, 14)} parishes across your diocese.`,
-                                          "I visited the parishes of my diocese.",
+                                          FL_I18N.L("CHURCH_PARISH_VISITS"),
+                                          FL_I18N.L("CHURCH_YOU_VISITED_PARISHES_ACROSS_YOUR", { RINT: rint(5, 14) }),
+                                          FL_I18N.L("CHURCH_I_VISITED_THE_PARISHES_OF"),
                                         );
                                     },
                                     appoint: () =>
                                       (function () {
                                         const e = L(),
-                                          a = [x("Father", 30, 60), x("Father", 30, 60), x("Father", 30, 60)];
+                                          a = [x(FL_I18N.L("KID_SOCIAL_FATHER"), 30, 60), x(FL_I18N.L("KID_SOCIAL_FATHER"), 30, 60), x(FL_I18N.L("KID_SOCIAL_FATHER"), 30, 60)];
                                         jCard({
-                                          tag: "Catholic Church",
+                                          tag: FL_I18N.L("CHURCH_CATHOLIC_CHURCH"),
                                           iconSrc: d("rank-priest"),
-                                          title: "Appoint Priests",
+                                          title: FL_I18N.L("CHURCH_APPOINT_PRIESTS"),
                                           close: !0,
-                                          lead: `${any(R)} Parish in ${any(M())} needs a new pastor. Who will you appoint?`,
+                                          lead: FL_I18N.L("CHURCH_PARISH_IN_NEEDS_A_NEW", { ANY: any(R), ANY_2: any(M()) }),
                                           bars: a.map((e) => [e.title, (e.rel = rint(25, 95))]),
                                           choices: a.map((a) => [
                                             a.title,
@@ -1317,13 +1318,13 @@
                                               const t = chance(a.rel / 100);
                                               D("rep", t ? 3 : -2),
                                                 (e.morale = o((e.morale ?? 50) + (t ? 3 : -4))),
-                                                say(`I appointed ${a.title} as a parish priest.`),
+                                                say(FL_I18N.L("CHURCH_I_APPOINTED_AS_A_PARISH", { TITLE: a.title })),
                                                 screen.classList.remove("open"),
                                                 l(
-                                                  t ? "Good choice" : "Poor choice",
+                                                  t ? FL_I18N.L("CHURCH_GOOD_CHOICE") : FL_I18N.L("CHURCH_POOR_CHOICE"),
                                                   t
-                                                    ? `${a.title} is thriving in his new parish.`
-                                                    : `${a.title} has struggled, and parishioners are complaining.`,
+                                                    ? FL_I18N.L("CHURCH_IS_THRIVING_IN_HIS_NEW", { TITLE: a.title })
+                                                    : FL_I18N.L("CHURCH_HAS_STRUGGLED_AND_PARISHIONERS_ARE", { TITLE: a.title }),
                                                 );
                                             },
                                           ]),
@@ -1332,55 +1333,55 @@
                                     clergy: () => {
                                       r && (D("rep", 3), (t.morale = o((t.morale ?? 50) + rint(3, 8)))),
                                         n(
-                                          "Clergy Meeting",
-                                          "You listened to your priests' worries about overwork and shrinking congregations.",
-                                          "I met with my clergy.",
+                                          FL_I18N.L("CHURCH_CLERGY_MEETING"),
+                                          FL_I18N.L("CHURCH_YOU_LISTENED_TO_YOUR_PRIESTS"),
+                                          FL_I18N.L("CHURCH_I_MET_WITH_MY_CLERGY"),
                                         );
                                     },
                                     finance: () => {
                                       const e = chance(0.55 + state.stats.Smarts / 300);
                                       r && (t.funds = o((t.funds ?? 50) + (e ? rint(4, 9) : -rint(2, 6)))),
                                         n(
-                                          "Diocese Finances",
+                                          FL_I18N.L("CHURCH_DIOCESE_FINANCES"),
                                           e
-                                            ? "You found savings in the diocese budget without cutting any charitable work."
-                                            : "The numbers did not add up. The diocese is spending more than it takes in.",
-                                          "I reviewed the diocese finances.",
+                                            ? FL_I18N.L("CHURCH_YOU_FOUND_SAVINGS_IN_THE")
+                                            : FL_I18N.L("CHURCH_THE_NUMBERS_DID_NOT_ADD"),
+                                          FL_I18N.L("CHURCH_I_REVIEWED_THE_DIOCESE_FINANCES"),
                                         );
                                     },
                                     dispute: () => {
                                       const e = chance(0.5 + t.rep / 250);
                                       r && (D("rep", e ? 4 : -3), D("pub", e ? 2 : -2)),
                                         n(
-                                          "Local Dispute",
+                                          FL_I18N.L("CHURCH_LOCAL_DISPUTE"),
                                           e
-                                            ? `You settled a bitter dispute over ${any(["a church closure", "a parish school", "a cemetery"])}.`
-                                            : "Your ruling in a local dispute angered both sides.",
-                                          "I addressed a local dispute.",
+                                            ? FL_I18N.L("CHURCH_YOU_SETTLED_A_BITTER_DISPUTE", { ANY: any([FL_I18N.L("CHURCH_A_CHURCH_CLOSURE"), FL_I18N.L("CHURCH_A_PARISH_SCHOOL"), "a cemetery"]) })
+                                            : FL_I18N.L("CHURCH_YOUR_RULING_IN_A_LOCAL"),
+                                          FL_I18N.L("CHURCH_I_ADDRESSED_A_LOCAL_DISPUTE"),
                                         );
                                     },
                                     events: () => {
                                       r && (D("pub", 5), (t.funds = o((t.funds ?? 50) - 2))),
                                         n(
-                                          "Religious Event",
-                                          `You led a ${any(["Corpus Christi procession", "Marian pilgrimage", "diocesan youth day", "Easter vigil"])} attended by thousands.`,
-                                          "I organized a religious event.",
+                                          FL_I18N.L("CHURCH_RELIGIOUS_EVENT"),
+                                          FL_I18N.L("CHURCH_YOU_LED_A_ATTENDED_BY", { ANY: any([FL_I18N.L("CHURCH_CORPUS_CHRISTI_PROCESSION"), FL_I18N.L("CHURCH_MARIAN_PILGRIMAGE"), FL_I18N.L("CHURCH_DIOCESAN_YOUTH_DAY"), FL_I18N.L("CHURCH_EASTER_VIGIL")]) }),
+                                          FL_I18N.L("CHURCH_I_ORGANIZED_A_RELIGIOUS_EVENT"),
                                         );
                                     },
                                     recommend: () => {
                                       r && D("infl", 3),
                                         n(
-                                          "Recommendation",
-                                          `You recommended Father ${any(LAST)} to Rome as a future bishop.`,
-                                          "I recommended a priest for leadership.",
+                                          FL_I18N.L("CHURCH_RECOMMENDATION"),
+                                          FL_I18N.L("CHURCH_YOU_RECOMMENDED_FATHER_TO_ROME", { ANY: any(LAST) }),
+                                          FL_I18N.L("CHURCH_I_RECOMMENDED_A_PRIEST_FOR"),
                                         );
                                     },
                                     conference: () => {
                                       r && (D("infl", 4), D("rep", 2)),
                                         n(
-                                          "Bishops' Conference",
-                                          `You attended the national bishops' conference and spoke about ${any(b)}.`,
-                                          "I attended the bishops' conference.",
+                                          FL_I18N.L("CHURCH_BISHOPS_CONFERENCE"),
+                                          FL_I18N.L("CHURCH_YOU_ATTENDED_THE_NATIONAL_BISHOPS", { ANY: any(b) }),
+                                          FL_I18N.L("CHURCH_I_ATTENDED_THE_BISHOPS_CONFERENCE"),
                                         );
                                     },
                                   },
@@ -1388,42 +1389,42 @@
                                     lead: () => {
                                       r && (D("rep", 3), D("infl", 3)),
                                         n(
-                                          "The Archdiocese",
-                                          `You presided over the archdiocese's ${any(["synod", "chrism Mass", "yearly assembly"])}.`,
-                                          "I led my archdiocese.",
+                                          FL_I18N.L("CHURCH_THE_ARCHDIOCESE"),
+                                          FL_I18N.L("CHURCH_YOU_PRESIDED_OVER_THE_ARCHDIOCESE", { ANY: any(["synod", FL_I18N.L("CHURCH_CHRISM_MASS"), FL_I18N.L("CHURCH_YEARLY_ASSEMBLY")]) }),
+                                          FL_I18N.L("CHURCH_I_LED_MY_ARCHDIOCESE"),
                                         );
                                     },
                                     intl: () => {
                                       r && (D("infl", 5), D("pub", 2)),
                                         n(
-                                          "International Gathering",
-                                          `You traveled to ${any(["Rome", "Madrid", "Manila", "Lagos", "São Paulo", "Kraków"])} for a gathering of Church leaders.`,
-                                          "I attended an international gathering.",
+                                          FL_I18N.L("CHURCH_INTERNATIONAL_GATHERING"),
+                                          FL_I18N.L("CHURCH_YOU_TRAVELED_TO_FOR_A", { ANY: any(["Rome", "Madrid", "Manila", "Lagos", FL_I18N.L("CHURCH_SA_O_PAULO"), "Kraków"]) }),
+                                          FL_I18N.L("CHURCH_I_ATTENDED_AN_INTERNATIONAL_GATHERING"),
                                         );
                                     },
                                     advise: () => {
                                       r && (D("infl", 4), (t.popeRel = o((t.popeRel ?? 50) + 3))),
                                         n(
-                                          "Advising Rome",
-                                          "You shared your experience with a Vatican dicastery.",
-                                          "I advised Vatican officials.",
+                                          FL_I18N.L("CHURCH_ADVISING_ROME"),
+                                          FL_I18N.L("CHURCH_YOU_SHARED_YOUR_EXPERIENCE_WITH"),
+                                          FL_I18N.L("CHURCH_I_ADVISED_VATICAN_OFFICIALS"),
                                         );
                                     },
                                     seniors: () => {
                                       const e = any(S().cardinals.filter((e) => e.alive));
                                       r && (e.rel = o(e.rel + rint(4, 9))),
                                         n(
-                                          "Senior Cardinals",
-                                          `You had dinner with ${C(e)} of ${s(e.cc)}.`,
-                                          `I met ${C(e)}.`,
+                                          FL_I18N.L("CHURCH_SENIOR_CARDINALS"),
+                                          FL_I18N.L("CHURCH_YOU_HAD_DINNER_WITH_OF", { C: C(e), S: s(e.cc) }),
+                                          FL_I18N.L("CHURCH_I_MET", { C: C(e) }),
                                         );
                                     },
                                     ceremony: () => {
                                       r && (D("pub", 5), D("infl", 2)),
                                         n(
-                                          "Major Ceremony",
-                                          `You represented the Church at ${any(["a national day of mourning", "the consecration of a cathedral", "a state funeral", "a centennial celebration"])}.`,
-                                          "I represented the Church at a ceremony.",
+                                          FL_I18N.L("CHURCH_MAJOR_CEREMONY"),
+                                          FL_I18N.L("CHURCH_YOU_REPRESENTED_THE_CHURCH_AT", { ANY: any([FL_I18N.L("CHURCH_A_NATIONAL_DAY_OF_MOURNING"), FL_I18N.L("CHURCH_THE_CONSECRATION_OF_A_CATHEDRAL"), FL_I18N.L("CHURCH_A_STATE_FUNERAL"), FL_I18N.L("CHURCH_A_CENTENNIAL_CELEBRATION")]) }),
+                                          FL_I18N.L("CHURCH_I_REPRESENTED_THE_CHURCH_AT"),
                                         );
                                     },
                                   },
@@ -1431,9 +1432,9 @@
                                     meeting: () => {
                                       r && (D("infl", 4), (t.popeRel = o((t.popeRel ?? 50) + 2))),
                                         n(
-                                          "Vatican Meeting",
-                                          `You attended a meeting of the ${any(["Dicastery for Bishops", "Council of Cardinals", "Dicastery for Evangelization", "Secretariat for the Economy"])}.`,
-                                          "I attended a Vatican meeting.",
+                                          FL_I18N.L("CHURCH_VATICAN_MEETING"),
+                                          FL_I18N.L("CHURCH_YOU_ATTENDED_A_MEETING_OF", { ANY: any([FL_I18N.L("CHURCH_DICASTERY_FOR_BISHOPS"), FL_I18N.L("CHURCH_COUNCIL_OF_CARDINALS"), FL_I18N.L("CHURCH_DICASTERY_FOR_EVANGELIZATION"), FL_I18N.L("CHURCH_SECRETARIAT_FOR_THE_ECONOMY")]) }),
+                                          FL_I18N.L("CHURCH_I_ATTENDED_A_VATICAN_MEETING"),
                                         );
                                     },
                                     discuss: () => {
@@ -1441,40 +1442,40 @@
                                         a = t.lean && t.lean === e.lean;
                                       r && (e.rel = o(e.rel + (a ? rint(4, 8) : rint(-3, 4)))),
                                         n(
-                                          "Church Discussions",
-                                          `You debated ${any(b)} with ${C(e)}. ${a ? "You found a lot of common ground." : "You did not agree on much."}`,
-                                          "I took part in Church discussions.",
+                                          FL_I18N.L("CHURCH_CHURCH_DISCUSSIONS"),
+                                          FL_I18N.L("CHURCH_YOU_DEBATED_WITH", { ANY: any(b), C: C(e), VALUE: a ? FL_I18N.L("CHURCH_YOU_FOUND_A_LOT_OF") : FL_I18N.L("CHURCH_YOU_DID_NOT_AGREE_ON") }),
+                                          FL_I18N.L("CHURCH_I_TOOK_PART_IN_CHURCH"),
                                         );
                                     },
                                     abroad: () => {
                                       const e = any(Object.keys(g));
                                       r && (D("pub", 3), D("infl", 2)),
                                         n(
-                                          "Travel",
-                                          `You visited the Church in ${s(e)}.`,
-                                          `I visited ${s(e)}.`,
+                                          FL_I18N.L("SPEND_EVENTS_TRAVEL"),
+                                          FL_I18N.L("CHURCH_YOU_VISITED_THE_CHURCH_IN", { S: s(e) }),
+                                          FL_I18N.L("CHURCH_I_VISITED", { S: s(e) }),
                                         );
                                     },
                                     isermon: () => {
                                       const e = 0.5 * t.speak + 0.5 * t.theo + rint(-15, 15);
                                       r && D("pub", e > 60 ? 6 : 1),
                                         n(
-                                          "International Sermon",
+                                          FL_I18N.L("CHURCH_INTERNATIONAL_SERMON"),
                                           e > 60
-                                            ? "Your sermon was broadcast around the world and widely praised."
-                                            : "Your sermon was translated into a dozen languages, but it did not make much of an impression.",
-                                          "I delivered an international sermon.",
+                                            ? FL_I18N.L("CHURCH_YOUR_SERMON_WAS_BROADCAST_AROUND")
+                                            : FL_I18N.L("CHURCH_YOUR_SERMON_WAS_TRANSLATED_INTO"),
+                                          FL_I18N.L("CHURCH_I_DELIVERED_AN_INTERNATIONAL_SERMON"),
                                         );
                                     },
                                     college: () => ee(Q),
                                     advise: () => {
                                       if ("reigning" !== S().pope.status)
-                                        return n("Advise the Pope", "There is no Pope to advise right now.");
+                                        return n(FL_I18N.L("CHURCH_ADVISE_THE_POPE"), FL_I18N.L("CHURCH_THERE_IS_NO_POPE_TO"));
                                       r && (t.popeRel = o((t.popeRel ?? 50) + rint(3, 8))),
                                         n(
-                                          "Papal Audience",
-                                          `${P()} listened carefully to your advice on ${any(b)}.`,
-                                          `I advised ${P()}.`,
+                                          FL_I18N.L("CHURCH_PAPAL_AUDIENCE"),
+                                          FL_I18N.L("CHURCH_LISTENED_CAREFULLY_TO_YOUR_ADVICE", { P: P(), ANY: any(b) }),
+                                          FL_I18N.L("CHURCH_I_ADVISED", { P: P() }),
                                         );
                                     },
                                     ceremony: () => {
@@ -1485,17 +1486,17 @@
                                           .slice(0, 4)
                                           .forEach((e) => (e.rel = o(e.rel + 1)))),
                                         n(
-                                          "Major Ceremony",
-                                          `You concelebrated ${any(["Easter Mass in St. Peter's Square", "the canonization of two new saints", "Christmas Mass at the Vatican"])}.`,
-                                          "I took part in a major ceremony.",
+                                          FL_I18N.L("CHURCH_MAJOR_CEREMONY"),
+                                          FL_I18N.L("CHURCH_YOU_CONCELEBRATED", { ANY: any([FL_I18N.L("CHURCH_EASTER_MASS_IN_ST_PETER"), FL_I18N.L("CHURCH_THE_CANONIZATION_OF_TWO_NEW"), FL_I18N.L("CHURCH_CHRISTMAS_MASS_AT_THE_VATICAN")]) }),
+                                          FL_I18N.L("CHURCH_I_TOOK_PART_IN_A"),
                                         );
                                     },
                                     admin: () => {
                                       r && D("infl", 3),
                                         n(
-                                          "Church Administration",
-                                          "You argued for a simpler, more transparent Curia.",
-                                          "I discussed Church administration.",
+                                          FL_I18N.L("CHURCH_CHURCH_ADMINISTRATION"),
+                                          FL_I18N.L("CHURCH_YOU_ARGUED_FOR_A_SIMPLER"),
+                                          FL_I18N.L("CHURCH_I_DISCUSSED_CHURCH_ADMINISTRATION"),
                                         );
                                     },
                                   },
@@ -1504,25 +1505,25 @@
                                     pray: () => {
                                       r && c(3),
                                         n(
-                                          "Prayer",
-                                          "You spent the day in quiet prayer in the Vatican Gardens.",
-                                          "I prayed.",
+                                          FL_I18N.L("CHURCH_PRAYER"),
+                                          FL_I18N.L("CHURCH_YOU_SPENT_THE_DAY_IN"),
+                                          FL_I18N.L("CHURCH_I_PRAYED"),
                                         );
                                     },
                                     write: () => {
                                       r && (t.legacy = o((t.legacy || 50) + 2)),
                                         n(
-                                          "Writing",
-                                          "You worked on a book about your years as Pope.",
-                                          "I worked on my memoirs.",
+                                          FL_I18N.L("CHURCH_WRITING"),
+                                          FL_I18N.L("CHURCH_YOU_WORKED_ON_A_BOOK"),
+                                          FL_I18N.L("CHURCH_I_WORKED_ON_MY_MEMOIRS"),
                                         );
                                     },
                                     visitors: () => {
                                       r && c(3),
                                         n(
-                                          "Visitors",
-                                          `${"reigning" === S().pope.status ? P() : "An old friend"} came to visit you.`,
-                                          "I received visitors.",
+                                          FL_I18N.L("CHURCH_VISITORS"),
+                                          FL_I18N.L("CHURCH_CAME_TO_VISIT_YOU", { P: "reigning" === S().pope.status ? P() : FL_I18N.L("CHURCH_AN_OLD_FRIEND") }),
+                                          FL_I18N.L("CHURCH_I_RECEIVED_VISITORS"),
                                         );
                                     },
                                   },
@@ -1554,9 +1555,9 @@
           role: e,
           title:
             "m" === i && /Father|Priest|Pastor|Vicar|Chancellor|Rector|Monsignor/.test(e)
-              ? `Father ${r.last}`
+              ? FL_I18N.L("CHURCH_FATHER", { LAST: r.last })
               : "f" === i && /Sister/.test(e)
-                ? `Sister ${r.first}`
+                ? FL_I18N.L("CHURCH_SISTER", { FIRST: r.first })
                 : void 0,
         };
       },
@@ -1566,33 +1567,33 @@
     if (
       ("seminary" === e.stage || "deacon" === e.stage
         ? ((r = [
-            o("Spiritual Director", 62, 84),
-            o("Professor of Theology", 58, 80),
-            o("Rector", 64, 82),
-            ...i(rint(3, 4), [() => ({ ...t("m", 19, 30), role: "Seminarian" })]),
-            ...i(rint(1, 2), [() => o("Sister", 60, 85, "f")]),
+            o(FL_I18N.L("CHURCH_SPIRITUAL_DIRECTOR"), 62, 84),
+            o(FL_I18N.L("CHURCH_PROFESSOR_OF_THEOLOGY"), 58, 80),
+            o(FL_I18N.L("CHURCH_RECTOR"), 64, 82),
+            ...i(rint(3, 4), [() => ({ ...t("m", 19, 30), role: FL_I18N.L("CHURCH_SEMINARIAN") })]),
+            ...i(rint(1, 2), [() => o(FL_I18N.L("LIFE_AND_SISTER"), 60, 85, "f")]),
           ]),
-          (s = e.instr ? { ...e.instr, role: "Spiritual Director" } : null))
+          (s = e.instr ? { ...e.instr, role: FL_I18N.L("CHURCH_SPIRITUAL_DIRECTOR") } : null))
         : "priest" === e.stage
           ? (r = i(rint(5, 7), [
-              () => o("Associate Priest", 55, 88),
-              () => o("Deacon", 60, 82),
-              () => ({ ...t("f", 62, 88), role: "Parish Secretary" }),
-              () => ({ ...t("m", 66, 90), role: "Sacristan" }),
-              () => o("Sister", 64, 90, "f"),
-              () => ({ ...t("f", 60, 85), role: "Organist" }),
+              () => o(FL_I18N.L("CHURCH_ASSOCIATE_PRIEST"), 55, 88),
+              () => o(FL_I18N.L("JOBS_DEACON"), 60, 82),
+              () => ({ ...t("f", 62, 88), role: FL_I18N.L("CHURCH_PARISH_SECRETARY") }),
+              () => ({ ...t("m", 66, 90), role: FL_I18N.L("CHURCH_SACRISTAN") }),
+              () => o(FL_I18N.L("LIFE_AND_SISTER"), 64, 90, "f"),
+              () => ({ ...t("f", 60, 85), role: FL_I18N.L("CHURCH_ORGANIST") }),
             ]))
           : "bishop" === e.stage || "archbishop" === e.stage
             ? (r = [
-                o("Vicar General", 60, 78),
-                o("Chancellor", 58, 76),
+                o(FL_I18N.L("CHURCH_VICAR_GENERAL"), 60, 78),
+                o(FL_I18N.L("CHURCH_CHANCELLOR"), 58, 76),
                 ...("archbishop" === e.stage
-                  ? [{ ...o("Auxiliary Bishop", 55, 75), title: `Bishop ${any(LAST)}` }]
+                  ? [{ ...o(FL_I18N.L("CHURCH_AUXILIARY_BISHOP"), 55, 75), title: FL_I18N.L("CHURCH_BISHOP_2", { ANY: any(LAST) }) }]
                   : []),
                 ...i(rint(3, 4), [
-                  () => o("Pastor", 55, 85),
-                  () => o("Sister", 62, 88, "f"),
-                  () => ({ ...t("f", 58, 80), role: "Diocese Secretary" }),
+                  () => o(FL_I18N.L("CHURCH_PASTOR"), 55, 85),
+                  () => o(FL_I18N.L("LIFE_AND_SISTER"), 62, 88, "f"),
+                  () => ({ ...t("f", 58, 80), role: FL_I18N.L("CHURCH_DIOCESE_SECRETARY") }),
                 ]),
               ])
             : "cardinal" === e.stage || "pope" === e.stage
@@ -1600,9 +1601,9 @@
                   .cardinals.filter((e) => e.alive && !e.pope)
                   .sort((e, a) => a.infl - e.infl)
                   .slice(0, 7)
-                  .map((e) => Object.assign(e, { g: "m", age: I(e), role: "Cardinal", title: C(e) }))),
-                "pope" === e.stage && r.unshift(o("Private Secretary", 50, 70)))
-              : (r = [o("Private Secretary", 50, 70), o("Sister", 60, 85, "f")]),
+                  .map((e) => Object.assign(e, { g: "m", age: I(e), role: FL_I18N.L("CHURCH_CARDINAL_2"), title: C(e) }))),
+                "pope" === e.stage && r.unshift(o(FL_I18N.L("CHURCH_PRIVATE_SECRETARY"), 50, 70)))
+              : (r = [o(FL_I18N.L("CHURCH_PRIVATE_SECRETARY"), 50, 70), o(FL_I18N.L("LIFE_AND_SISTER"), 60, 85, "f")]),
       !s &&
         e.sup &&
         "cardinal" !== e.stage &&
@@ -1618,14 +1619,14 @@
         age: A(),
         look: a.look,
         rel: e.popeRel ?? 55,
-        role: "Pope",
+        role: FL_I18N.L("JOBS_AND_POPE"),
         title: P(),
       };
     }
     s ||
       (s = {
-        ...o("pope" === e.stage ? "Secretary of State" : "Superior", 60, 78),
-        title: "pope" === e.stage ? `Cardinal ${any(LAST)}` : void 0,
+        ...o("pope" === e.stage ? FL_I18N.L("CHURCH_SECRETARY_OF_STATE") : FL_I18N.L("CHURCH_SUPERIOR"), 60, 78),
+        title: "pope" === e.stage ? FL_I18N.L("CHURCH_CARDINAL_4", { ANY: any(LAST) }) : void 0,
       }),
       (a.coworkers = r),
       (a.boss = s);
@@ -1633,25 +1634,25 @@
   function Z(e) {
     const a = L(),
       t = a && a.stage ? T.indexOf("emeritus" === a.stage ? "pope" : a.stage) : -1;
-    (sTitle.textContent = "SEMINARY"),
+    (sTitle.textContent = FL_I18N.L("CHURCH_SEMINARY")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = e || Q);
     (sList.innerHTML = [
-      ["seminary", "Seminarian", "Study and prepare for priesthood"],
-      ["deacon", "Transitional Deacon", "One step from ordination"],
-      ["priest", "Priest", "Serve your community"],
-      ["bishop", "Bishop", "Lead a diocese"],
-      ["archbishop", "Archbishop", "Oversee multiple dioceses"],
-      ["cardinal", "Cardinal", "Member of the College of Cardinals"],
-      ["pope", "Pope", "Leader of the Catholic Church"],
+      ["seminary", FL_I18N.L("CHURCH_SEMINARIAN"), FL_I18N.L("CHURCH_STUDY_AND_PREPARE_FOR_PRIESTHOOD")],
+      ["deacon", FL_I18N.L("CHURCH_TRANSITIONAL_DEACON"), FL_I18N.L("CHURCH_ONE_STEP_FROM_ORDINATION")],
+      ["priest", FL_I18N.L("JOBS_PRIEST"), FL_I18N.L("CHURCH_SERVE_YOUR_COMMUNITY")],
+      ["bishop", FL_I18N.L("CHURCH_BISHOP"), FL_I18N.L("CHURCH_LEAD_A_DIOCESE")],
+      ["archbishop", FL_I18N.L("CHURCH_ARCHBISHOP"), FL_I18N.L("CHURCH_OVERSEE_MULTIPLE_DIOCESES")],
+      ["cardinal", FL_I18N.L("CHURCH_CARDINAL_2"), FL_I18N.L("CHURCH_MEMBER_OF_THE_COLLEGE_OF")],
+      ["pope", FL_I18N.L("JOBS_AND_POPE"), FL_I18N.L("CHURCH_LEADER_OF_THE_CATHOLIC_CHURCH")],
     ]
       .map(([e, o, i], r) => {
         const s = r < t && !("archbishop" === e && !a.arch),
           n = r === t,
           c = "archbishop" === e && t > 4 && !a.arch;
         return (
-          `<div class="row"><img src="${d(Y[e][1])}" style="width:52px;height:52px;object-fit:contain"><div class="t"><b>${o}${n ? " <em>(You)</em>" : ""}</b><span>${c ? "Skipped (optional)" : i}</span></div>` +
+          `<div class="row"><img src="${d(Y[e][1])}" style="width:52px;height:52px;object-fit:contain"><div class="t"><b>${o}${n ? ` <em>${FL_I18N.L("CHURCH_YOU")}</em>` : ""}</b><span>${c ? FL_I18N.L("CHURCH_SKIPPED_OPTIONAL") : i}</span></div>` +
           (s ? '<b style="color:#2fa03b;font-size:22px;margin-right:6px">✓</b>' : "") +
           "</div>"
         );
@@ -1664,16 +1665,16 @@
   }
   function ee(e) {
     const a = S();
-    (sTitle.textContent = "COLLEGE OF CARDINALS"), (sBack.innerHTML = BACK_ICON), (sBack.onclick = e || Q);
+    (sTitle.textContent = FL_I18N.L("CHURCH_COLLEGE_OF_CARDINALS_2")), (sBack.innerHTML = BACK_ICON), (sBack.onclick = e || Q);
     const t = a.cardinals.filter((e) => e.alive).sort((e, a) => I(e) - I(a)),
       o = t.filter($),
       i = t.filter((e) => !$(e)),
       n = (e) =>
-        `<div class="row" data-cd="${e.id}"><i class="face" data-cf="${e.id}"></i><div class="t"><b>${e.first} ${e.last} <em>(${r(e.cc)}${s(e.cc)}, ${I(e)})</em></b>${sBar("Relationship", e.rel)}</div>${DOTS}</div>`;
+        `<div class="row" data-cd="${e.id}"><i class="face" data-cf="${e.id}"></i><div class="t"><b>${e.first} ${e.last} <em>(${r(e.cc)}${s(e.cc)}, ${I(e)})</em></b>${sBar(FL_I18N.L("WAR_AND_RELATIONSHIP"), e.rel)}</div>${DOTS}</div>`;
     (sList.innerHTML =
-      `<div class="sec">Electors (${o.length})</div>` +
+      `<div class="sec">${FL_I18N.L("CHURCH_ELECTORS", { LENGTH: o.length })}</div>` +
       o.map(n).join("") +
-      (i.length ? `<div class="sec">Over 80 (${i.length})</div>` + i.map(n).join("") : "")),
+      (i.length ? `<div class="sec">${FL_I18N.L("CHURCH_OVER_80", { LENGTH: i.length })}</div>` + i.map(n).join("") : "")),
       sList.querySelectorAll("i.face").forEach((e) => {
         const t = a.cardinals.find((a) => a.id === +e.dataset.cf);
         e.replaceWith(npcFace(t.look, "m", I(t), t.rel < 30 ? "angry" : "happy", "face"));
@@ -1695,36 +1696,36 @@
         ["cardinal", "pope", "archbishop", "bishop"].includes(t.stage) &&
         !(S().conclave && S().conclave.active && "summons" !== S().conclave.phase);
     jCard({
-      tag: "Cardinal",
+      tag: FL_I18N.L("CHURCH_CARDINAL_2"),
       person: { name: C(e), look: e.look, g: "m", age: I(e) },
       iconSrc: d("rank-cardinal"),
       title: C(e),
       close: !0,
       rows: [
-        ["Country", `${r(e.cc)}${s(e.cc)}`],
-        ["Age", `${I(e)}${$(e) ? "" : " (non-elector)"}`],
-        ["Created", e.created],
-        ["Outlook", v[e.lean]],
-        ["Priority", capFirst(e.prio)],
+        [FL_I18N.L("RELATIONSHIPS_AND_COUNTRY"), `${r(e.cc)}${s(e.cc)}`],
+        [FL_I18N.L("GAME_HTML_AGE"), `${I(e)}${$(e) ? "" : " (non-elector)"}`],
+        [FL_I18N.L("CHURCH_CREATED"), e.created],
+        [FL_I18N.L("MONEY_AND_OUTLOOK"), v[e.lean]],
+        [FL_I18N.L("CHURCH_PRIORITY"), capFirst(e.prio)],
       ],
       bars: [
-        ["Reputation", e.rep],
-        ["Influence", e.infl],
-        ["Diplomacy", e.diplo],
-        ["Relationship", e.rel],
+        [FL_I18N.L("CRIME_AND_REPUTATION"), e.rep],
+        [FL_I18N.L("CHURCH_INFLUENCE"), e.infl],
+        [FL_I18N.L("CHURCH_DIPLOMACY"), e.diplo],
+        [FL_I18N.L("WAR_AND_RELATIONSHIP"), e.rel],
       ],
       choices: i
         ? [
             [
-              "Have a conversation",
+              FL_I18N.L("CHURCH_HAVE_A_CONVERSATION"),
               () => {
                 j("talk" + e.id) && (e.rel = o(e.rel + rint(4, 9))),
-                  say(`I had a long conversation with ${C(e)}.`),
-                  notice("Conversation", `You and ${C(e)} talked about ${e.prio}.`, () => ee(a), !0);
+                  say(FL_I18N.L("CHURCH_I_HAD_A_LONG_CONVERSATION", { C: C(e) })),
+                  notice(FL_I18N.L("WAR_AND_CONVERSATION"), FL_I18N.L("CHURCH_YOU_AND_TALKED_ABOUT", { C: C(e), PRIO: e.prio }), () => ee(a), !0);
               },
             ],
             [
-              "Discuss the future of the Church",
+              FL_I18N.L("CHURCH_DISCUSS_THE_FUTURE_OF_THE"),
               () => {
                 const i = t.lean
                   ? t.lean === e.lean
@@ -1734,12 +1735,12 @@
                       : -6
                   : 2;
                 (e.rel = o(e.rel + i + rint(-2, 3))),
-                  say(`I discussed the future of the Church with ${C(e)}.`),
+                  say(FL_I18N.L("CHURCH_I_DISCUSSED_THE_FUTURE_OF", { C: C(e) })),
                   notice(
-                    i > 0 ? "Common ground" : "Different views",
+                    i > 0 ? FL_I18N.L("CHURCH_COMMON_GROUND") : FL_I18N.L("CHURCH_DIFFERENT_VIEWS"),
                     i > 0
-                      ? `${C(e)} found a lot to agree with in your ideas.`
-                      : `${C(e)} politely made it clear he sees things differently.`,
+                      ? FL_I18N.L("CHURCH_FOUND_A_LOT_TO_AGREE", { C: C(e) })
+                      : FL_I18N.L("CHURCH_POLITELY_MADE_IT_CLEAR_HE", { C: C(e) }),
                     () => ee(a),
                     !0,
                   );
@@ -1758,35 +1759,35 @@
     const e = L();
     screen.classList.remove("open");
     const t = state.job.t;
-    e.history.push(`Left the Church's ministry as ${t} (${a()})`),
+    e.history.push(FL_I18N.L("CHURCH_LEFT_THE_CHURCH_S_MINISTRY", { T: t, A: a() })),
       (e.stage = "left"),
       (state.job = null),
       renderAvatar(),
       say(
         e.since === e.entered && "Seminarian" === t
-          ? "I left the seminary."
-          : `I left the priesthood after serving as ${t}.`,
+          ? FL_I18N.L("CHURCH_I_LEFT_THE_SEMINARY")
+          : FL_I18N.L("CHURCH_I_LEFT_THE_PRIESTHOOD_AFTER", { T: t }),
       ),
       l(
-        "Seminarian" === t ? "Left the Seminary" : "Laicized",
+        "Seminarian" === t ? FL_I18N.L("CHURCH_LEFT_THE_SEMINARY") : FL_I18N.L("CHURCH_LAICIZED"),
         "Seminarian" === t
-          ? "You left the seminary and returned to ordinary life."
-          : "You were released from your clerical duties and returned to lay life.",
+          ? FL_I18N.L("CHURCH_YOU_LEFT_THE_SEMINARY_AND")
+          : FL_I18N.L("CHURCH_YOU_WERE_RELEASED_FROM_YOUR"),
       );
   }
   function ie() {
     const e = L();
-    iosConfirm("Confirm", "Submit your resignation to the Pope and retire from active office?", () => {
+    iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), FL_I18N.L("CHURCH_SUBMIT_YOUR_RESIGNATION_TO_THE"), () => {
       screen.classList.remove("open"), (e.retiredOffice = !0);
       const t =
         "cardinal" === e.stage
-          ? `Cardinal ${SURNAME}`
-          : `${Y[e.stage][0]} Emeritus of ${"archbishop" === e.stage ? e.arch : e.diocese}`;
+          ? FL_I18N.L("CHURCH_CARDINAL_3", { SURNAME: SURNAME })
+          : FL_I18N.L("CHURCH_EMERITUS_OF", { Y: Y[e.stage][0], ARCH: "archbishop" === e.stage ? e.arch : e.diocese });
       (state.job.t = t),
         (state.job.pay = Math.round(localPrice(0.6 * Y[e.stage][2]) * (typeof window.inflFx === "function" ? window.inflFx() : 1))),
-        e.history.push(`Retired from active office (${a()})`),
-        say("I retired from active office."),
-        l("Retired", `${P()} accepted your resignation. You are now ${t}.`);
+        e.history.push(FL_I18N.L("CHURCH_RETIRED_FROM_ACTIVE_OFFICE", { A: a() })),
+        say(FL_I18N.L("CHURCH_I_RETIRED_FROM_ACTIVE_OFFICE")),
+        l(FL_I18N.L("FAMILY_EVENTS_RETIRED"), FL_I18N.L("CHURCH_ACCEPTED_YOUR_RESIGNATION_YOU_ARE", { P: P(), T: t }));
     });
   }
   window.PAPAL = {
@@ -1838,41 +1839,41 @@
   function ne() {
     const e = re();
     jCard({
-      tag: "Seminary",
+      tag: FL_I18N.L("JOBS_SEMINARY"),
       iconSrc: d("b-grad-cap"),
-      title: "Seminary Graduation",
+      title: FL_I18N.L("CHURCH_SEMINARY_GRADUATION"),
       green: !0,
-      lead: "After years of religious study and spiritual preparation, you have completed the required seminary training and are ready to advance toward ordination.",
+      lead: FL_I18N.L("CHURCH_AFTER_YEARS_OF_RELIGIOUS_STUDY"),
       bars: [
-        ["Theology", e.theo],
-        ["Discipline", e.disc],
-        ["Commitment", e.comm],
+        [FL_I18N.L("AVATAR_AND_THEOLOGY"), e.theo],
+        [FL_I18N.L("MENUS_AND_DISCIPLINE"), e.disc],
+        [FL_I18N.L("CHURCH_COMMITMENT"), e.comm],
       ],
       choices: [
         [
-          "Continue toward ordination",
+          FL_I18N.L("CHURCH_CONTINUE_TOWARD_ORDINATION"),
           () => {
             if (((e.semDone = !0), state.age < 23))
               return (
-                se(`I completed my seminary training at ${e.seminary}.`),
+                se(FL_I18N.L("CHURCH_I_COMPLETED_MY_SEMINARY_TRAINING", { SEMINARY: e.seminary })),
                 l(
-                  "Not Yet",
-                  "You finished seminary, but transitional deacons must be at least 23. You'll be ordained a deacon at 23.",
+                  FL_I18N.L("CHURCH_NOT_YET"),
+                  FL_I18N.L("CHURCH_YOU_FINISHED_SEMINARY_BUT_TRANSITIONAL"),
                 )
               );
             le();
           },
         ],
         [
-          "Request additional training",
+          FL_I18N.L("CHURCH_REQUEST_ADDITIONAL_TRAINING"),
           () => {
             (e.prog = 80),
               D("theo", rint(3, 6)),
-              say("I asked for another year of seminary training."),
-              l("More Training", "The rector agreed to give you another year of formation.");
+              say(FL_I18N.L("CHURCH_I_ASKED_FOR_ANOTHER_YEAR")),
+              l(FL_I18N.L("CHURCH_MORE_TRAINING"), FL_I18N.L("CHURCH_THE_RECTOR_AGREED_TO_GIVE"));
           },
         ],
-        ["Leave religious service", () => oe()],
+        [FL_I18N.L("CHURCH_LEAVE_RELIGIOUS_SERVICE"), () => oe()],
       ],
     });
   }
@@ -1882,50 +1883,50 @@
     (a.phase = "theology"),
       (a.phaseYears = 0),
       (a.prog = 0),
-      (a.seminary = `${a.diocese} Major Seminary`),
+      (a.seminary = FL_I18N.L("CHURCH_MAJOR_SEMINARY_2", { DIOCESE: a.diocese })),
       (a.warnings = 0),
       "college" === e &&
-        (degrees().push({ prog: "uni", major: "Philosophy" }),
-        state.degree || (state.degree = "Philosophy"),
+        (degrees().push({ prog: "uni", major: FL_I18N.L("AVATAR_AND_PHILOSOPHY") }),
+        state.degree || (state.degree = FL_I18N.L("AVATAR_AND_PHILOSOPHY")),
         (state.stats.Smarts = o(state.stats.Smarts + rint(2, 5)))),
       B("seminary"),
       (state.stats.Happiness = o(state.stats.Happiness + 5)),
       se(
         "college" === e
-          ? `I graduated from ${t} with a B.A. in Philosophy.`
-          : `I completed pre-theology at ${t}.`,
+          ? FL_I18N.L("CHURCH_I_GRADUATED_FROM_WITH_A", { T: t })
+          : FL_I18N.L("CHURCH_I_COMPLETED_PRE_THEOLOGY_AT", { T: t }),
       ),
       J(
-        "college" === e ? "College Seminary Graduation" : "Pre-Theology Complete",
+        "college" === e ? FL_I18N.L("CHURCH_COLLEGE_SEMINARY_GRADUATION") : FL_I18N.L("CHURCH_PRE_THEOLOGY_COMPLETE"),
         "church/pic-palace.png",
         "college" === e
-          ? `After four years of philosophy, prayer and community life, you received your B.A. in Philosophy from ${t}.<br><br>This fall you move to ${a.seminary} to begin four years of theology.`
-          : `You finished two years of philosophy and spiritual formation at ${t}.<br><br>Now the real study begins: four years of theology at ${a.seminary}.`,
+          ? `${FL_I18N.L("CHURCH_AFTER_FOUR_YEARS_OF_PHILOSOPHY", { T: t })}<br><br>${FL_I18N.L("CHURCH_THIS_FALL_YOU_MOVE_TO", { SEMINARY: a.seminary })}`
+          : `${FL_I18N.L("CHURCH_YOU_FINISHED_TWO_YEARS_OF", { T: t })}<br><br>${FL_I18N.L("CHURCH_NOW_THE_REAL_STUDY_BEGINS", { SEMINARY: a.seminary })}`,
       );
   }
   function le() {
     const e = re();
-    (e.sup ||= x("Bishop", 55, 74)),
+    (e.sup ||= x(FL_I18N.L("CHURCH_BISHOP"), 55, 74)),
       (e.sup.metAt = state.age),
       B("deacon"),
-      se(`I was ordained a transitional deacon for the Diocese of ${e.diocese}.`),
+      se(FL_I18N.L("CHURCH_I_WAS_ORDAINED_A_TRANSITIONAL", { DIOCESE: e.diocese })),
       U({
-        title: "ORDAINED A DEACON",
+        title: FL_I18N.L("CHURCH_ORDAINED_A_DEACON"),
         img: d("rank-seminarian"),
-        lead: `${e.sup.title} ordained you a transitional deacon. Ordination to the priesthood is the next step.`,
+        lead: FL_I18N.L("CHURCH_ORDAINED_YOU_A_TRANSITIONAL_DEACON", { TITLE: e.sup.title }),
         bars: [
-          ["Theology", e.theo],
-          ["Faith", e.comm],
-          ["Happiness", state.stats.Happiness],
+          [FL_I18N.L("AVATAR_AND_THEOLOGY"), e.theo],
+          [FL_I18N.L("CHURCH_FAITH"), e.comm],
+          [FL_I18N.L("LIFE_EVENTS_HAPPINESS"), state.stats.Happiness],
         ],
         choices: [
           [
-            "Continue",
+            FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
             () =>
               J(
-                "Ordained a Deacon",
+                FL_I18N.L("CHURCH_ORDAINED_A_DEACON_2"),
                 "church/pic-palace.png",
-                `In the seminary chapel, ${e.sup.title} laid his hands on you and ordained you a transitional deacon. Your family watched from the front pew.<br><br>One more step, and you will be a priest.`,
+                `${FL_I18N.L("CHURCH_IN_THE_SEMINARY_CHAPEL_LAID", { TITLE: e.sup.title })}<br><br>${FL_I18N.L("CHURCH_ONE_MORE_STEP_AND_YOU")}`,
               ),
             1,
           ],
@@ -1935,40 +1936,40 @@
   function de() {
     const e = re();
     U({
-      title: "PRIESTHOOD ORDINATION",
+      title: FL_I18N.L("CHURCH_PRIESTHOOD_ORDINATION"),
       img: d("rank-priest"),
-      lead: `You have completed your studies and are ready to be ordained a priest!<br><br>${e.sup.title} asks if you are prepared to dedicate your life to God and the Church.`,
+      lead: `${FL_I18N.L("CHURCH_YOU_HAVE_COMPLETED_YOUR_STUDIES")}<br><br>${FL_I18N.L("CHURCH_ASKS_IF_YOU_ARE_PREPARED", { TITLE: e.sup.title })}`,
       bars: [
-        ["Respect", e.rep],
-        ["Faith", e.comm],
-        ["Happiness", state.stats.Happiness],
+        [FL_I18N.L("SETUP_AND_RESPECT"), e.rep],
+        [FL_I18N.L("CHURCH_FAITH"), e.comm],
+        [FL_I18N.L("LIFE_EVENTS_HAPPINESS"), state.stats.Happiness],
       ],
       choices: [
         [
-          "Yes, I am ready",
+          FL_I18N.L("CHURCH_YES_I_AM_READY"),
           () => {
             (e.ordained = a()),
               (e.priestYears = 0),
               (e.parish = `${any(R)}, ${any(M())}`),
               (e.pastor = !1),
               B("priest"),
-              se(`I was ordained a Catholic priest by ${e.sup.title}.`),
+              se(FL_I18N.L("CHURCH_I_WAS_ORDAINED_A_CATHOLIC", { TITLE: e.sup.title })),
               (state.stats.Happiness = o(state.stats.Happiness + 10)),
               J(
-                "Your First Mass",
+                FL_I18N.L("CHURCH_YOUR_FIRST_MASS"),
                 "church/pic-st-peters.png",
-                `You are now Father ${SURNAME}, a Catholic priest.<br><br>The day after your ordination you celebrated your first Mass at ${e.parish} Parish in the Diocese of ${e.diocese}. The church was full, and your family could not stop smiling.`,
+                `${FL_I18N.L("CHURCH_YOU_ARE_NOW_FATHER_A", { SURNAME: SURNAME })}<br><br>${FL_I18N.L("CHURCH_THE_DAY_AFTER_YOUR_ORDINATION", { PARISH: e.parish, DIOCESE: e.diocese })}`,
               );
           },
         ],
         [
-          "I need more time",
+          FL_I18N.L("CHURCH_I_NEED_MORE_TIME"),
           () => {
             (e.ordDelay = state.age),
-              say("I asked for more time before my ordination."),
+              say(FL_I18N.L("CHURCH_I_ASKED_FOR_MORE_TIME")),
               l(
-                "More Time",
-                `${e.sup.title} agreed to wait. You can request ordination again when you are ready.`,
+                FL_I18N.L("CHURCH_MORE_TIME"),
+                FL_I18N.L("CHURCH_AGREED_TO_WAIT_YOU_CAN", { TITLE: e.sup.title }),
               );
           },
         ],
@@ -1984,13 +1985,13 @@
       ),
       t = S().pope;
     jCard({
-      tag: "Holy See",
+      tag: FL_I18N.L("CHURCH_HOLY_SEE"),
       iconSrc: d("b-envelope"),
-      title: "A Letter from Rome",
-      lead: `You have received an official letter informing you that ${"reigning" !== t.status || t.isPlayer ? "the Holy See" : `the Holy Father, ${P()},`} has appointed you Bishop of ${a}. Your years of service have attracted the attention of Church leadership.`,
+      title: FL_I18N.L("CHURCH_A_LETTER_FROM_ROME"),
+      lead: FL_I18N.L("CHURCH_YOU_HAVE_RECEIVED_AN_OFFICIAL", { VALUE: "reigning" !== t.status || t.isPlayer ? FL_I18N.L("CHURCH_THE_HOLY_SEE_2") : FL_I18N.L("CHURCH_THE_HOLY_FATHER", { P: P() }), A: a }),
       choices: [
         [
-          "Accept the appointment",
+          FL_I18N.L("CHURCH_ACCEPT_THE_APPOINTMENT"),
           () => {
             (e.diocese = a),
               (e.bishopYears = 0),
@@ -1998,28 +1999,28 @@
               (e.morale = rint(40, 70)),
               (e.infl = Math.max(e.infl ?? 0, 40));
             e.sup;
-            (e.sup = x("Archbishop", 58, 74)),
+            (e.sup = x(FL_I18N.L("CHURCH_ARCHBISHOP"), 58, 74)),
               (e.sup.metAt = state.age),
               B("bishop"),
-              se(`I was ordained Bishop of ${a}.`),
+              se(FL_I18N.L("CHURCH_I_WAS_ORDAINED_BISHOP_OF", { A: a })),
               (state.stats.Happiness = o(state.stats.Happiness + 8)),
               U({
-                title: "ORDAINED A BISHOP",
+                title: FL_I18N.L("CHURCH_ORDAINED_A_BISHOP"),
                 img: d("rank-bishop"),
-                lead: `You were ordained a bishop and installed as Bishop of ${a}. You now lead the diocese.`,
+                lead: FL_I18N.L("CHURCH_YOU_WERE_ORDAINED_A_BISHOP", { A: a }),
                 bars: [
-                  ["Respect", e.rep],
-                  ["Influence", e.infl],
-                  ["Happiness", state.stats.Happiness],
+                  [FL_I18N.L("SETUP_AND_RESPECT"), e.rep],
+                  [FL_I18N.L("CHURCH_INFLUENCE"), e.infl],
+                  [FL_I18N.L("LIFE_EVENTS_HAPPINESS"), state.stats.Happiness],
                 ],
                 choices: [
                   [
-                    "Continue",
+                    FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
                     () =>
                       J(
-                        "Installed as Bishop",
+                        FL_I18N.L("CHURCH_INSTALLED_AS_BISHOP"),
                         "church/pic-sistine.png",
-                        `In a packed cathedral you were ordained a bishop and given the mitre, the crozier and the ring.<br><br>The people of ${a} applauded as you walked to the bishop's chair for the first time.`,
+                        `${FL_I18N.L("CHURCH_IN_A_PACKED_CATHEDRAL_YOU")}<br><br>${FL_I18N.L("CHURCH_THE_PEOPLE_OF_APPLAUDED_AS", { A: a })}`,
                       ),
                     1,
                   ],
@@ -2028,22 +2029,22 @@
           },
         ],
         [
-          "Request time for reflection",
+          FL_I18N.L("CHURCH_REQUEST_TIME_FOR_REFLECTION"),
           () => {
             (e.bishopOffer = state.age),
-              say("I asked for time to reflect before accepting appointment as a bishop."),
+              say(FL_I18N.L("CHURCH_I_ASKED_FOR_TIME_TO")),
               l(
-                "Time to Reflect",
-                "The nuncio agreed to give you time. The offer may not stay open forever.",
+                FL_I18N.L("CHURCH_TIME_TO_REFLECT"),
+                FL_I18N.L("CHURCH_THE_NUNCIO_AGREED_TO_GIVE"),
               );
           },
         ],
         [
-          "Decline the appointment",
+          FL_I18N.L("CHURCH_DECLINE_THE_APPOINTMENT"),
           () => {
             (e.declinedBishop = (e.declinedBishop || 0) + 1),
-              say("I declined appointment as a bishop."),
-              l("Declined", "You declined the appointment and remain a parish priest.");
+              say(FL_I18N.L("CHURCH_I_DECLINED_APPOINTMENT_AS_A")),
+              l(FL_I18N.L("CHURCH_DECLINED"), FL_I18N.L("CHURCH_YOU_DECLINED_THE_APPOINTMENT_AND"));
           },
         ],
       ],
@@ -2055,43 +2056,43 @@
         a.archOffer ||
         (a.archOffer = COUNTRIES[state.country][1] !== a.diocese ? COUNTRIES[state.country][1] : any(M()));
     jCard({
-      tag: "Holy See",
+      tag: FL_I18N.L("CHURCH_HOLY_SEE"),
       iconSrc: d("rank-archbishop"),
-      title: "Archbishop Appointment",
-      lead: `The Vatican has announced that you have been selected to lead the Archdiocese of ${t}, one of the region's most important ecclesiastical jurisdictions.`,
+      title: FL_I18N.L("CHURCH_ARCHBISHOP_APPOINTMENT"),
+      lead: FL_I18N.L("CHURCH_THE_VATICAN_HAS_ANNOUNCED_THAT", { T: t }),
       rows: e
         ? [
-            ["Archdiocese", t],
-            ["Responsibilities", "Metropolitan of the province, oversees neighboring dioceses"],
-            ["Catholics", `About ${rint(8, 40) / 10} million`],
+            [FL_I18N.L("CHURCH_ARCHDIOCESE"), t],
+            [FL_I18N.L("CHURCH_RESPONSIBILITIES"), FL_I18N.L("CHURCH_METROPOLITAN_OF_THE_PROVINCE_OVERSEES")],
+            [FL_I18N.L("CHURCH_CATHOLICS"), FL_I18N.L("CHURCH_ABOUT_MILLION", { VALUE: rint(8, 40) / 10 })],
           ]
         : [],
       choices: [
         [
-          "Accept",
+          FL_I18N.L("MILEV_RANGERS_ACCEPT"),
           () => {
             (a.arch = t),
               (a.archOffer = null),
               D("infl", 8),
               B("archbishop"),
-              se(`I was installed as Archbishop of ${t}.`),
+              se(FL_I18N.L("CHURCH_I_WAS_INSTALLED_AS_ARCHBISHOP", { T: t })),
               U({
-                title: "ARCHBISHOP",
+                title: FL_I18N.L("CHURCH_ARCHBISHOP_2"),
                 img: d("rank-archbishop"),
-                lead: `You were installed as Archbishop of ${t}.`,
+                lead: FL_I18N.L("CHURCH_YOU_WERE_INSTALLED_AS_ARCHBISHOP", { T: t }),
                 bars: [
-                  ["Respect", a.rep],
-                  ["Influence", a.infl],
-                  ["Happiness", state.stats.Happiness],
+                  [FL_I18N.L("SETUP_AND_RESPECT"), a.rep],
+                  [FL_I18N.L("CHURCH_INFLUENCE"), a.infl],
+                  [FL_I18N.L("LIFE_EVENTS_HAPPINESS"), state.stats.Happiness],
                 ],
                 choices: [
                   [
-                    "Continue",
+                    FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
                     () =>
                       J(
-                        "The Pallium",
+                        FL_I18N.L("CHURCH_THE_PALLIUM"),
                         "church/pic-st-peters.png",
-                        `In St. Peter's Basilica the Pope placed the pallium, the woolen band worn by archbishops, on your shoulders.<br><br>Back home, the Archdiocese of ${t} gave you a hero's welcome.`,
+                        `${FL_I18N.L("CHURCH_IN_ST_PETER_S_BASILICA")}<br><br>${FL_I18N.L("CHURCH_BACK_HOME_THE_ARCHDIOCESE_OF", { T: t })}`,
                       ),
                     1,
                   ],
@@ -2100,15 +2101,15 @@
           },
         ],
         [
-          "Decline",
+          FL_I18N.L("MILEV_GREENBERETS_DECLINE"),
           () => {
             (a.archOffer = null),
               (a.declinedArch = !0),
-              say("I declined appointment as an archbishop."),
-              l("Declined", "You chose to remain bishop of your diocese.");
+              say(FL_I18N.L("CHURCH_I_DECLINED_APPOINTMENT_AS_AN")),
+              l(FL_I18N.L("CHURCH_DECLINED"), FL_I18N.L("CHURCH_YOU_CHOSE_TO_REMAIN_BISHOP"));
           },
         ],
-        ...(e ? [] : [["Request more information", () => setTimeout(() => pe(!0), 60)]]),
+        ...(e ? [] : [[FL_I18N.L("CHURCH_REQUEST_MORE_INFORMATION"), () => setTimeout(() => pe(!0), 60)]]),
       ],
     });
   }
@@ -2116,38 +2117,38 @@
     const e = re(),
       a = S().pope;
     U({
-      title: "Elevated to Cardinal",
+      title: FL_I18N.L("CHURCH_ELEVATED_TO_CARDINAL"),
       img: d("ico-cardinal-hat"),
-      lead: `Pope ${a.name} has announced that you will be created a Cardinal of the Roman Catholic Church in recognition of your distinguished years of service.`,
+      lead: FL_I18N.L("CHURCH_POPE_HAS_ANNOUNCED_THAT_YOU", { NAME: a.name }),
       bars: [
-        ["Respect", e.rep],
-        ["Influence", e.infl ?? 50],
-        ["Faith", e.comm],
-        ["Happiness", state.stats.Happiness],
+        [FL_I18N.L("SETUP_AND_RESPECT"), e.rep],
+        [FL_I18N.L("CHURCH_INFLUENCE"), e.infl ?? 50],
+        [FL_I18N.L("CHURCH_FAITH"), e.comm],
+        [FL_I18N.L("LIFE_EVENTS_HAPPINESS"), state.stats.Happiness],
       ],
       choices: [
-        ["Accept with gratitude", () => me()],
+        [FL_I18N.L("FAMILY_EVENTS_ACCEPT_WITH_GRATITUDE"), () => me()],
         [
-          "Request a private audience",
+          FL_I18N.L("CHURCH_REQUEST_A_PRIVATE_AUDIENCE"),
           () => {
             (e.popeRel = o((e.popeRel ?? 50) + 6)),
-              say(`I had a private audience with ${P()} before my elevation.`),
+              say(FL_I18N.L("CHURCH_I_HAD_A_PRIVATE_AUDIENCE", { P: P() })),
               notice(
-                "Private Audience",
-                `${P()} spoke with you warmly about what the red hat means: a willingness to serve "even to the shedding of blood".`,
+                FL_I18N.L("CHURCH_PRIVATE_AUDIENCE"),
+                FL_I18N.L("CHURCH_SPOKE_WITH_YOU_WARMLY_ABOUT", { P: P() }),
                 () => setTimeout(ue, 60),
                 !0,
               );
           },
         ],
         [
-          "Decline",
+          FL_I18N.L("MILEV_GREENBERETS_DECLINE"),
           () => {
             (e.declinedRed = !0),
-              say("I declined to be made a cardinal."),
+              say(FL_I18N.L("CHURCH_I_DECLINED_TO_BE_MADE")),
               l(
-                "Declined",
-                "You asked the Pope to give the red hat to someone else. You remain in your current office.",
+                FL_I18N.L("CHURCH_DECLINED"),
+                FL_I18N.L("CHURCH_YOU_ASKED_THE_POPE_TO"),
               );
           },
         ],
@@ -2161,26 +2162,26 @@
       (e.prevOffice = e.stage),
       D("infl", 12),
       B("cardinal"),
-      se(`I was created a cardinal by ${P()}.`),
+      se(FL_I18N.L("CHURCH_I_WAS_CREATED_A_CARDINAL", { P: P() })),
       (state.stats.Happiness = o(state.stats.Happiness + 10)),
       U({
-        title: "PROMOTED TO CARDINAL",
+        title: FL_I18N.L("CHURCH_PROMOTED_TO_CARDINAL"),
         img: d("rank-cardinal"),
-        lead: "The Pope has appointed you as a Cardinal!<br><br>You are now a member of the College of Cardinals and will have a say in the next papal conclave.",
+        lead: `${FL_I18N.L("CHURCH_THE_POPE_HAS_APPOINTED_YOU")}<br><br>${FL_I18N.L("CHURCH_YOU_ARE_NOW_A_MEMBER")}`,
         bars: [
-          ["Respect", e.rep],
-          ["Influence", e.infl],
-          ["Faith", e.comm],
-          ["Happiness", state.stats.Happiness],
+          [FL_I18N.L("SETUP_AND_RESPECT"), e.rep],
+          [FL_I18N.L("CHURCH_INFLUENCE"), e.infl],
+          [FL_I18N.L("CHURCH_FAITH"), e.comm],
+          [FL_I18N.L("LIFE_EVENTS_HAPPINESS"), state.stats.Happiness],
         ],
         choices: [
           [
-            "Continue",
+            FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
             () =>
               J(
-                "Arrival in Rome",
+                FL_I18N.L("CHURCH_ARRIVAL_IN_ROME"),
                 "church/pic-gate.png",
-                `You arrived in Vatican City for the consistory. In St. Peter's Basilica, ${"reigning" === S().pope.status ? P() : "the Pope"} placed the red biretta on your head and gave you your cardinal's ring.<br><br>You are now a member of the College of Cardinals.`,
+                `${FL_I18N.L("CHURCH_YOU_ARRIVED_IN_VATICAN_CITY", { P: "reigning" === S().pope.status ? P() : FL_I18N.L("FAMILY_TREE_THE_POPE") })}<br><br>${FL_I18N.L("CHURCH_YOU_ARE_NOW_A_MEMBER_2")}`,
                 W,
               ),
             1,
@@ -2221,17 +2222,17 @@
                   (e.dismissed = !0),
                   (state.job = null),
                   renderAvatar(),
-                  se(`I was dismissed from ${e.seminary}.`),
+                  se(FL_I18N.L("CHURCH_I_WAS_DISMISSED_FROM", { SEMINARY: e.seminary })),
                   l(
-                    "Dismissed",
-                    `After repeated warnings about your ${i ? "studies" : "discipline"}, the rector of ${e.seminary} has dismissed you from the seminary.`,
+                    FL_I18N.L("CHURCH_DISMISSED"),
+                    FL_I18N.L("CHURCH_AFTER_REPEATED_WARNINGS_ABOUT_YOUR", { VALUE: i ? "studies" : "discipline", SEMINARY: e.seminary }),
                   );
               }
             : () => {
-                say(`I received a formal warning from the rector of ${e.seminary}.`),
+                say(FL_I18N.L("CHURCH_I_RECEIVED_A_FORMAL_WARNING", { SEMINARY: e.seminary })),
                   l(
-                    "A Warning",
-                    `The rector warned you that your ${i ? "academic progress is too slow" : "discipline is not acceptable"}. ${2 === e.warnings ? "This is your final warning." : ""}`,
+                    FL_I18N.L("CHURCH_A_WARNING"),
+                    FL_I18N.L("CHURCH_THE_RECTOR_WARNED_YOU_THAT", { VALUE: i ? FL_I18N.L("CHURCH_ACADEMIC_PROGRESS_IS_TOO_SLOW") : FL_I18N.L("CHURCH_DISCIPLINE_IS_NOT_ACCEPTABLE"), VALUE_2: 2 === e.warnings ? FL_I18N.L("CHURCH_THIS_IS_YOUR_FINAL_WARNING") : "" }),
                   );
               })
         : "old" === a
@@ -2255,10 +2256,10 @@
           (e.pastor = !0),
             (e.parish = `${any(R)}, ${any(M())}`),
             B("priest"),
-            se(`I was named pastor of ${e.parish} Parish.`),
+            se(FL_I18N.L("CHURCH_I_WAS_NAMED_PASTOR_OF", { PARISH: e.parish })),
             l(
-              "Parish Priest",
-              `${e.sup.title} has named you pastor of ${e.parish} Parish. The parish is now yours to lead.`,
+              FL_I18N.L("CHURCH_PARISH_PRIEST"),
+              FL_I18N.L("CHURCH_HAS_NAMED_YOU_PASTOR_OF", { TITLE: e.sup.title, PARISH: e.parish }),
             );
         };
       if (state.age >= 35 && e.priestYears >= 5 && e.theo >= 50 && e.rep >= 62 && !e.scandals) {
@@ -2266,11 +2267,11 @@
         if ((e.bishopOffer === state.age - 1 && chance(0.7)) || chance(a)) return he;
         if (chance(0.3))
           return () => {
-            const e = `Father ${any(LAST)}`;
-            say(`${e} was named a bishop instead of me.`),
+            const e = FL_I18N.L("CHURCH_FATHER_2", { ANY: any(LAST) });
+            say(FL_I18N.L("CHURCH_WAS_NAMED_A_BISHOP_INSTEAD", { E: e })),
               l(
-                "Passed Over",
-                `${e}, a priest from another parish, was appointed Bishop of ${any(M())}. Your time may still come.`,
+                FL_I18N.L("CHURCH_PASSED_OVER"),
+                FL_I18N.L("CHURCH_A_PRIEST_FROM_ANOTHER_PARISH", { E: e, ANY: any(M()) }),
               );
           };
       }
@@ -2318,7 +2319,7 @@
           (e.died = a()),
           H() &&
             ["cardinal", "pope", "archbishop"].includes(L().stage) &&
-            say(`${C(e)} of ${s(e.cc)} died at ${t}.`));
+            say(FL_I18N.L("CHURCH_OF_DIED_AT", { C: C(e), S: s(e.cc), T: t })));
       }),
       "reigning" !== t.status)
     )
@@ -2417,8 +2418,8 @@
       L() && (L().popeRel = null),
       say(
         "died" === e
-          ? `Pope ${r.name} died at the age of ${r.age}.`
-          : `Pope ${r.name} resigned from the papacy.`,
+          ? FL_I18N.L("CHURCH_POPE_DIED_AT_THE_AGE", { NAME: r.name, AGE: r.age })
+          : FL_I18N.L("CHURCH_POPE_RESIGNED_FROM_THE_PAPACY", { NAME: r.name }),
       ),
       !n.interactive)
     )
@@ -2534,31 +2535,31 @@
         histHow: o ? o[7] : null,
       }),
       (r.conclave = null);
-    const p = `After ${t} ballot${t > 1 ? "s" : ""}, Cardinal ${e.first} ${e.last} of ${s(e.cc)} was elected Pope and took the name ${r.pope.name}.`;
+    const p = FL_I18N.L("CHURCH_AFTER_BALLOT_CARDINAL_OF_WAS", { T: t, VALUE: t > 1 ? "s" : "", FIRST: e.first, LAST: e.last, S: s(e.cc), NAME: r.pope.name });
     if ((say(p.replace(/^After/, "After")), !H())) return;
     const u = L();
     u.popeRel = e.rel;
     const y = () =>
       jCard({
-        tag: "Holy See",
+        tag: FL_I18N.L("CHURCH_HOLY_SEE"),
         iconSrc: d("b-dove"),
-        title: "A New Pope",
+        title: FL_I18N.L("CHURCH_A_NEW_POPE"),
         green: !0,
-        lead: `${i("church/pic-white-smoke.jpg", 120)}After ${t} rounds of voting, Cardinal ${e.first} ${e.last} of ${s(e.cc)} has received the necessary majority and accepted his election as Pope ${r.pope.name}.`,
+        lead: FL_I18N.L("CHURCH_AFTER_ROUNDS_OF_VOTING_CARDINAL", { I: i("church/pic-white-smoke.jpg", 120), T: t, FIRST: e.first, LAST: e.last, S: s(e.cc), NAME: r.pope.name }),
         ok: () => {},
       });
     if (n.skipped) return queuePopup(y);
     queuePopup(() =>
       jCard({
-        tag: "Holy See",
+        tag: FL_I18N.L("CHURCH_HOLY_SEE"),
         iconSrc: d("b-dove"),
-        title: "died" === c.how ? "The Pope Has Died" : "The Pope Has Resigned",
+        title: "died" === c.how ? FL_I18N.L("CHURCH_THE_POPE_HAS_DIED") : FL_I18N.L("CHURCH_THE_POPE_HAS_RESIGNED"),
         lead:
-          `${i(d("pic-st-peters"), 120)}${"died" === c.how ? `Pope ${c.name} has passed away at the age of ${c.age}, bringing an end to his ${c.years}-year pontificate.` : `Pope ${c.name} has stepped down from the papacy at the age of ${c.age}, after ${c.years} years as Pope.`} Cardinals from around the world gathered in Vatican City to elect his successor.` +
+          FL_I18N.L("CHURCH_CARDINALS_FROM_AROUND_THE_WORLD", { I: i(d("pic-st-peters"), 120), VALUE: "died" === c.how ? FL_I18N.L("CHURCH_POPE_HAS_PASSED_AWAY_AT", { NAME: c.name, AGE: c.age, YEARS: c.years }) : FL_I18N.L("CHURCH_POPE_HAS_STEPPED_DOWN_FROM", { NAME: c.name, AGE: c.age, YEARS: c.years }) }) +
           ("cardinal" === u.stage
-            ? "<br><br>Because you are over 80, you could not vote in the conclave."
+            ? `<br><br>${FL_I18N.L("CHURCH_BECAUSE_YOU_ARE_OVER_80")}`
             : ""),
-        choices: [["Continue", () => setTimeout(y, 80)]],
+        choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => setTimeout(y, 80)]],
       }),
     );
   }
@@ -2567,7 +2568,7 @@
       (S().conclave.phase = e), (Te = !1), setTimeout(Le, 90);
     },
     Re = (e) => {
-      (Te = !0), jCard({ tag: "Conclave", ...e });
+      (Te = !0), jCard({ tag: FL_I18N.L("CHURCH_CONCLAVE"), ...e });
     },
     Me = (e) => {
       (Te = !0), U(e);
@@ -2589,17 +2590,17 @@
     if ("vacant" === h)
       return Re({
         iconSrc: d("b-dove"),
-        title: "died" === n.how ? "The Pope Has Died" : "The Pope Has Resigned",
-        lead: `${i(d("pic-st-peters"), 120)}${"died" === n.how ? `Pope ${n.name} has passed away at the age of ${n.age}, bringing an end to his ${n.years}-year pontificate.` : `Pope ${n.name} has announced his resignation at the age of ${n.age}, after ${n.years} years as Pope.`} Cardinals from around the world are preparing to gather in Vatican City to elect his successor.`,
+        title: "died" === n.how ? FL_I18N.L("CHURCH_THE_POPE_HAS_DIED") : FL_I18N.L("CHURCH_THE_POPE_HAS_RESIGNED"),
+        lead: FL_I18N.L("CHURCH_CARDINALS_FROM_AROUND_THE_WORLD_2", { I: i(d("pic-st-peters"), 120), VALUE: "died" === n.how ? FL_I18N.L("CHURCH_POPE_HAS_PASSED_AWAY_AT", { NAME: n.name, AGE: n.age, YEARS: n.years }) : FL_I18N.L("CHURCH_POPE_HAS_ANNOUNCED_HIS_RESIGNATION", { NAME: n.name, AGE: n.age, YEARS: n.years }) }),
         choices: [
-          ["Participate in the Conclave", () => Ye("summons")],
+          [FL_I18N.L("CHURCH_PARTICIPATE_IN_THE_CONCLAVE"), () => Ye("summons")],
           [
-            "Skip",
+            FL_I18N.L("CHURCH_SKIP"),
             () => {
               (Te = !1),
                 (t.interactive = !1),
                 (t.skipped = !0),
-                say("I chose not to take part in the conclave."),
+                say(FL_I18N.L("CHURCH_I_CHOSE_NOT_TO_TAKE")),
                 Ae();
             },
           ],
@@ -2608,17 +2609,17 @@
     if ("summons" === h)
       return Re({
         iconSrc: d("b-envelope"),
-        title: "Summoned to the Vatican",
-        lead: "You have received an official summons to Vatican City following the vacancy of the Holy See. As a cardinal elector, you are expected to participate in the upcoming papal conclave inside the Sistine Chapel.",
+        title: FL_I18N.L("CHURCH_SUMMONED_TO_THE_VATICAN"),
+        lead: FL_I18N.L("CHURCH_YOU_HAVE_RECEIVED_AN_OFFICIAL_2"),
         choices: [
           [
-            "Travel to Vatican City",
+            FL_I18N.L("CHURCH_TRAVEL_TO_VATICAN_CITY"),
             () => {
-              say("I traveled to Vatican City for the conclave."), Ye("pre1");
+              say(FL_I18N.L("CHURCH_I_TRAVELED_TO_VATICAN_CITY")), Ye("pre1");
             },
           ],
           [
-            "Review the other cardinals",
+            FL_I18N.L("CHURCH_REVIEW_THE_OTHER_CARDINALS"),
             () => {
               (Te = !0),
                 syncProfile(),
@@ -2631,14 +2632,14 @@
           ...(state.stats.Health < 40
             ? [
                 [
-                  "Request medical assistance",
+                  FL_I18N.L("CHURCH_REQUEST_MEDICAL_ASSISTANCE"),
                   () => {
                     (state.stats.Health = o(state.stats.Health + rint(10, 20))),
                       renderStats(),
-                      say("Vatican doctors treated me before the conclave."),
+                      say(FL_I18N.L("CHURCH_VATICAN_DOCTORS_TREATED_ME_BEFORE")),
                       notice(
-                        "Medical Care",
-                        "The Vatican's doctors treated you. You are well enough to take part.",
+                        FL_I18N.L("CHURCH_MEDICAL_CARE"),
+                        FL_I18N.L("CHURCH_THE_VATICAN_S_DOCTORS_TREATED"),
                         () => Ye("pre1"),
                         !0,
                       );
@@ -2660,82 +2661,82 @@
       return Re({
         person: { name: C(a), look: a.look, g: "m", age: I(a) },
         iconSrc: d("b-chat-bubble"),
-        title: "General Congregation",
-        lead: `In the days before the conclave, the cardinals meet every morning. ${C(a)} of ${s(a.cc)} asks what you think the Church needs most right now.`,
+        title: FL_I18N.L("CHURCH_GENERAL_CONGREGATION"),
+        lead: FL_I18N.L("CHURCH_IN_THE_DAYS_BEFORE_THE", { C: C(a), S: s(a.cc) }),
         choices: [
           [
-            "Discuss Church priorities",
+            FL_I18N.L("CHURCH_DISCUSS_CHURCH_PRIORITIES"),
             () => {
               (a.rel = o(a.rel + 4)),
                 (t.suit += 0.5),
-                say("I discussed the Church's priorities with the other cardinals."),
-                notice("Priorities", `You and ${C(a)} talked late into the evening about ${a.prio}.`, i, !0);
+                say(FL_I18N.L("CHURCH_I_DISCUSSED_THE_CHURCH_S")),
+                notice(FL_I18N.L("CHURCH_PRIORITIES"), FL_I18N.L("CHURCH_YOU_AND_TALKED_LATE_INTO", { C: C(a), PRIO: a.prio }), i, !0);
             },
           ],
           [
-            "Listen to the other cardinals",
+            FL_I18N.L("CHURCH_LISTEN_TO_THE_OTHER_CARDINALS"),
             () => {
               t.electors.forEach((e) => {
                 const a = c(e);
                 a && (a.rel = o(a.rel + 1));
               }),
                 (t.suit += 1),
-                say("I listened carefully to the other cardinals."),
+                say(FL_I18N.L("CHURCH_I_LISTENED_CAREFULLY_TO_THE")),
                 notice(
-                  "Listening",
-                  "You said little and listened a great deal. Several cardinals noticed your humility.",
+                  FL_I18N.L("CHURCH_LISTENING"),
+                  FL_I18N.L("CHURCH_YOU_SAID_LITTLE_AND_LISTENED"),
                   i,
                   !0,
                 );
             },
           ],
           [
-            "Support diplomatic cooperation",
+            FL_I18N.L("CHURCH_SUPPORT_DIPLOMATIC_COOPERATION"),
             () => {
               (t.suit += (r.infl ?? 50) > 55 ? 1.5 : 0.5),
                 n("mod", 3),
-                say("I spoke in favor of diplomatic cooperation."),
-                notice("Diplomacy", "Your call for a Church that builds bridges was well received.", i, !0);
+                say(FL_I18N.L("CHURCH_I_SPOKE_IN_FAVOR_OF")),
+                notice(FL_I18N.L("CHURCH_DIPLOMACY"), FL_I18N.L("CHURCH_YOUR_CALL_FOR_A_CHURCH"), i, !0);
             },
           ],
           [
-            "Express a reform-oriented outlook",
+            FL_I18N.L("CHURCH_EXPRESS_A_REFORM_ORIENTED_OUTLOOK"),
             () => {
               (r.lean = "reform"),
                 n("reform", 5),
                 n("trad", -5),
-                say("I argued that the Church needs reform."),
+                say(FL_I18N.L("CHURCH_I_ARGUED_THAT_THE_CHURCH")),
                 notice(
-                  "Reform",
-                  "Reform-minded cardinals nodded along. Traditionalists exchanged worried glances.",
+                  FL_I18N.L("CHURCH_REFORM"),
+                  FL_I18N.L("CHURCH_REFORM_MINDED_CARDINALS_NODDED_ALONG"),
                   i,
                   !0,
                 );
             },
           ],
           [
-            "Express a tradition-oriented outlook",
+            FL_I18N.L("CHURCH_EXPRESS_A_TRADITION_ORIENTED_OUTLOOK"),
             () => {
               (r.lean = "trad"),
                 n("trad", 5),
                 n("reform", -5),
-                say("I spoke about the importance of tradition."),
+                say(FL_I18N.L("CHURCH_I_SPOKE_ABOUT_THE_IMPORTANCE")),
                 notice(
-                  "Tradition",
-                  "Traditional cardinals were reassured. Some reformers looked disappointed.",
+                  FL_I18N.L("CHURCH_TRADITION"),
+                  FL_I18N.L("CHURCH_TRADITIONAL_CARDINALS_WERE_REASSURED_SOME"),
                   i,
                   !0,
                 );
             },
           ],
           [
-            "Avoid expressing a preference",
+            FL_I18N.L("CHURCH_AVOID_EXPRESSING_A_PREFERENCE"),
             () => {
               (r.lean ||= "mod"),
-                say("I kept my views to myself before the conclave."),
+                say(FL_I18N.L("CHURCH_I_KEPT_MY_VIEWS_TO")),
                 notice(
-                  "Discretion",
-                  "You kept your own counsel. Nobody can accuse you of campaigning.",
+                  FL_I18N.L("CHURCH_DISCRETION"),
+                  FL_I18N.L("CHURCH_YOU_KEPT_YOUR_OWN_COUNSEL"),
                   i,
                   !0,
                 );
@@ -2750,17 +2751,17 @@
         e && ((e.base = we()), (e.lean = r.lean || "mod")),
         Re({
           iconSrc: d("b-church"),
-          title: "The Conclave Begins",
-          lead: `${i(d("pic-sistine"), 130)}You have entered the Sistine Chapel alongside the other cardinal electors. The doors have been closed, and the sacred task of choosing the next Pope is about to begin.`,
+          title: FL_I18N.L("CHURCH_THE_CONCLAVE_BEGINS"),
+          lead: FL_I18N.L("CHURCH_YOU_HAVE_ENTERED_THE_SISTINE", { I: i(d("pic-sistine"), 130) }),
           choices: [
             [
-              "Pray silently",
+              FL_I18N.L("CHURCH_PRAY_SILENTLY"),
               () => {
                 (state.stats.Happiness = o(state.stats.Happiness + 3)), renderStats(), Ye("sealed");
               },
             ],
             [
-              "Reflect on the candidates",
+              FL_I18N.L("CHURCH_REFLECT_ON_THE_CANDIDATES"),
               () => {
                 const e = t.cand
                   .filter((e) => "p" !== e.key)
@@ -2768,14 +2769,14 @@
                   .map((e) => $e(e.key))
                   .join(", ");
                 notice(
-                  "The Candidates",
-                  `The names most often mentioned in the corridors: ${e}.`,
+                  FL_I18N.L("CHURCH_THE_CANDIDATES"),
+                  FL_I18N.L("CHURCH_THE_NAMES_MOST_OFTEN_MENTIONED", { E: e }),
                   () => Ye("sealed"),
                   !0,
                 );
               },
             ],
-            ["Prepare to cast your vote", () => Ye("sealed")],
+            [FL_I18N.L("CHURCH_PREPARE_TO_CAST_YOUR_VOTE"), () => Ye("sealed")],
           ],
         })
       );
@@ -2783,10 +2784,10 @@
     if ("sealed" === h)
       return Re({
         iconSrc: d("b-candle"),
-        title: "Inside the Conclave",
+        title: FL_I18N.L("CHURCH_INSIDE_THE_CONCLAVE"),
         green: !0,
-        lead: `${i("church/pic-conclave.jpg", 150)}You have entered the Sistine Chapel with the other cardinals. The doors have been sealed and voting will begin. "Extra omnes!"`,
-        choices: [["Continue", () => Ye("ballot"), "green"]],
+        lead: FL_I18N.L("CHURCH_YOU_HAVE_ENTERED_THE_SISTINE_2", { I: i("church/pic-conclave.jpg", 150) }),
+        choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => Ye("ballot"), "green"]],
       });
     if ("ballot" === h) {
       const a = t.cand
@@ -2797,25 +2798,28 @@
         r = a.find((e) => "trad" === e.lean) || a[0],
         n = (e) => {
           const a = Ce(t, e);
-          (t.lastVote = e), say(`I cast my secret ballot in round ${t.round} of the conclave.`), He(a);
+          (t.lastVote = e), say(FL_I18N.L("CHURCH_I_CAST_MY_SECRET_BALLOT", { ROUND: t.round })), He(a);
         },
         c = [...new Set([o, i, r])].slice(0, 3),
         l = t.cand.some((e) => "p" === e.key) && !t.declined;
       return Re({
         iconSrc: d("ico-ballot"),
-        title: `Voting (Ballot ${t.round + 1})`,
+        title: FL_I18N.L("CHURCH_VOTING_BALLOT", { VALUE: t.round + 1 }),
         lead:
-          (t.round ? `Round ${t.round + 1} of voting has begun.` : "The first round of voting has begun.") +
-          " Who will you vote for?<br><br>You must cast your secret ballot for the next Pope. Several respected cardinals are being discussed as possible successors.",
+          (t.round ? FL_I18N.L("CHURCH_ROUND_OF_VOTING_HAS_BEGUN", { VALUE: t.round + 1 }) : FL_I18N.L("CHURCH_THE_FIRST_ROUND_OF_VOTING")) +
+          ` ${FL_I18N.L("CHURCH_WHO_WILL_YOU_VOTE_FOR")}<br><br>${FL_I18N.L("CHURCH_YOU_MUST_CAST_YOUR_SECRET")}`,
         choices: [
-          ...(l ? [["Vote for Myself", () => n("p")]] : []),
-          ...c.map((e) => [`Vote for Cardinal ${e.card.last} (${v[e.lean]})`, () => n(e.key)]),
+          ...(l ? [[FL_I18N.L("CHURCH_VOTE_FOR_MYSELF"), () => n("p")]] : []),
+          ...c.map((e) => [FL_I18N.L("CHURCH_VOTE_FOR_CARDINAL", { LAST: e.card.last, V: v[e.lean] }), () => n(e.key)]),
           [
-            "Choose from the candidate list",
+            FL_I18N.L("CHURCH_CHOOSE_FROM_THE_CANDIDATE_LIST"),
             () => {
               (Te = !0),
                 setTimeout(() => {
-                  (ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">Conclave</div><h4><img src="${d("ico-ballot")}" alt=""><span>Your Ballot</span></h4>\n              <div class="lead">Eligo in Summum Pontificem… Write the name of the cardinal you are voting for.</div>\n              <label class="hr-lab">Pick a candidate:</label><div class="hr-sel"><select id="cvPick">${a.map((e) => `<option value="${e.key}">${C(e.card)} (${s(e.card.cc)})</option>`).join("")}</select></div>\n              <button class="jm-apply ev-btn" id="cvCast">Cast your ballot</button></div>`),
+                  (ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("CHURCH_CONCLAVE")}</div><h4><img src="${d("ico-ballot")}" alt=""><span>${FL_I18N.L("CHURCH_YOUR_BALLOT")}</span></h4>
+              <div class="lead">${FL_I18N.L("CHURCH_ELIGO_IN_SUMMUM_PONTIFICEM_WRITE")}</div>
+              <label class="hr-lab">${FL_I18N.L("CHURCH_PICK_A_CANDIDATE")}</label><div class="hr-sel"><select id="cvPick">${a.map((e) => `<option value="${e.key}">${C(e.card)} (${s(e.card.cc)})</option>`).join("")}</select></div>
+              <button class="jm-apply ev-btn" id="cvCast">${FL_I18N.L("CHURCH_CAST_YOUR_BALLOT")}</button></div>`),
                     (document.getElementById("cvCast").onclick = () => {
                       const e = document.getElementById("cvPick").value;
                       evWrap.classList.remove("open"), n(e);
@@ -2825,10 +2829,10 @@
             },
           ],
           [
-            "Abstain",
+            FL_I18N.L("CHURCH_ABSTAIN"),
             () => {
               const e = Ce(t, null);
-              say(`I abstained in round ${t.round} of the conclave.`), He(e);
+              say(FL_I18N.L("CHURCH_I_ABSTAINED_IN_ROUND_OF", { ROUND: t.round })), He(e);
             },
           ],
         ],
@@ -2838,22 +2842,22 @@
       const [e] = Se(t) || [],
         a =
           "p" === e
-            ? "Some cardinals have begun writing your name on their ballots."
-            : `Talk among the electors suggests ${$e(e)} has the most support, though well short of two-thirds.`;
+            ? FL_I18N.L("CHURCH_SOME_CARDINALS_HAVE_BEGUN_WRITING")
+            : FL_I18N.L("CHURCH_TALK_AMONG_THE_ELECTORS_SUGGESTS", { E: $e(e) });
       return Re({
         iconSrc: d("ico-chimney"),
-        title: t.round % 2 ? "Black Smoke" : "Another Failed Ballot",
-        lead: `${i("church/pic-black-smoke.jpg", 120)}${t.round % 2 ? "Black smoke has risen above the Sistine Chapel. The cardinals have failed to elect a new Pope, and another round of voting will be required." : "The latest ballot has ended without a successful election. Black smoke rises over Vatican City as the cardinals prepare to continue their deliberations."}`,
+        title: t.round % 2 ? FL_I18N.L("CHURCH_BLACK_SMOKE") : FL_I18N.L("CHURCH_ANOTHER_FAILED_BALLOT"),
+        lead: `${i("church/pic-black-smoke.jpg", 120)}${t.round % 2 ? FL_I18N.L("CHURCH_BLACK_SMOKE_HAS_RISEN_ABOVE") : FL_I18N.L("CHURCH_THE_LATEST_BALLOT_HAS_ENDED")}`,
         rows: [
-          ["Ballots So Far", t.round],
-          ["In the Chapel", a],
+          [FL_I18N.L("CHURCH_BALLOTS_SO_FAR"), t.round],
+          [FL_I18N.L("CHURCH_IN_THE_CHAPEL"), a],
         ],
         choices: [
-          [t.round % 2 ? "Continue to the next ballot" : "Continue", () => Ee()],
+          [t.round % 2 ? FL_I18N.L("CHURCH_CONTINUE_TO_THE_NEXT_BALLOT") : FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => Ee()],
           [
-            "Reflect on the result",
+            FL_I18N.L("CHURCH_REFLECT_ON_THE_RESULT"),
             () => {
-              notice("Reflection", a, Ee, !0);
+              notice(FL_I18N.L("CHURCH_REFLECTION"), a, Ee, !0);
             },
           ],
         ],
@@ -2862,17 +2866,17 @@
     if ("consensus" === h)
       return Re({
         iconSrc: d("ico-ballot"),
-        title: "A Growing Consensus",
-        lead: "During private discussions, several cardinals have expressed admiration for your years of service and believe you may be capable of leading the Catholic Church.",
+        title: FL_I18N.L("CHURCH_A_GROWING_CONSENSUS"),
+        lead: FL_I18N.L("CHURCH_DURING_PRIVATE_DISCUSSIONS_SEVERAL_CARDINALS"),
         choices: [
           [
-            "Respond with humility",
+            FL_I18N.L("CHURCH_RESPOND_WITH_HUMILITY"),
             () => {
               (t.suit += 1.5), Ye("ballot");
             },
           ],
           [
-            "Emphasize Church unity",
+            FL_I18N.L("CHURCH_EMPHASIZE_CHURCH_UNITY"),
             () => {
               (t.suit += 1),
                 e.cardinals.forEach((e) => {
@@ -2882,35 +2886,35 @@
             },
           ],
           [
-            "Express uncertainty about leadership",
+            FL_I18N.L("CHURCH_EXPRESS_UNCERTAINTY_ABOUT_LEADERSHIP"),
             () => {
               (t.suit -= 1), Ye("ballot");
             },
           ],
-          ["Remain silent", () => Ye("ballot")],
+          [FL_I18N.L("LIFE_AND_REMAIN_SILENT"), () => Ye("ballot")],
         ],
       });
     if ("reflect" === h)
       return Re({
         iconSrc: d("b-dove"),
-        title: "A Moment of Reflection",
-        lead: "Several cardinals appear to be taking your leadership qualities increasingly seriously. You begin to realize that you could be asked to assume responsibility for the entire Catholic Church.",
+        title: FL_I18N.L("CHURCH_A_MOMENT_OF_REFLECTION"),
+        lead: FL_I18N.L("CHURCH_SEVERAL_CARDINALS_APPEAR_TO_BE"),
         choices: [
           [
-            "Remain humble",
+            FL_I18N.L("CHURCH_REMAIN_HUMBLE"),
             () => {
               (t.suit += 1), Ye("ballot");
             },
           ],
           [
-            "Seek spiritual guidance",
+            FL_I18N.L("CHURCH_SEEK_SPIRITUAL_GUIDANCE"),
             () => {
               (state.stats.Happiness = o(state.stats.Happiness + 3)), Ye("ballot");
             },
           ],
-          ["Reflect privately", () => Ye("ballot")],
+          [FL_I18N.L("CHURCH_REFLECT_PRIVATELY"), () => Ye("ballot")],
           [
-            "Express willingness to serve",
+            FL_I18N.L("CHURCH_EXPRESS_WILLINGNESS_TO_SERVE"),
             () => {
               (t.suit += chance(0.5) ? 1.5 : -1), Ye("ballot");
             },
@@ -2931,12 +2935,12 @@
         person: { name: C(a), look: a.look, g: "m", age: I(a) },
         iconSrc: d("b-chat-bubble"),
         title: r,
-        lead: `${C(a)} ${s} and asks what qualities you believe the next Pope should possess.`,
+        lead: FL_I18N.L("CHURCH_AND_ASKS_WHAT_QUALITIES_YOU", { C: C(a), S: s }),
         choices: [
-          ["Compassion", () => i("reform")],
-          ["Diplomatic leadership", () => i("mod")],
-          ["Dedication to tradition", () => i("trad")],
-          ["Commitment to reform", () => i("reform")],
+          [FL_I18N.L("CHURCH_COMPASSION"), () => i("reform")],
+          [FL_I18N.L("CHURCH_DIPLOMATIC_LEADERSHIP"), () => i("mod")],
+          [FL_I18N.L("CHURCH_DEDICATION_TO_TRADITION"), () => i("trad")],
+          [FL_I18N.L("CHURCH_COMMITMENT_TO_REFORM"), () => i("reform")],
         ],
       });
     }
@@ -2953,11 +2957,11 @@
       return Re({
         person: { name: C(i), look: i.look, g: "m", age: I(i) },
         iconSrc: d("b-handshake"),
-        title: "Campaign Support",
-        lead: `Other cardinals are asking for your support. ${C(i)} offers to back you in exchange for a future position in the Vatican.`,
+        title: FL_I18N.L("CHURCH_CAMPAIGN_SUPPORT"),
+        lead: FL_I18N.L("CHURCH_OTHER_CARDINALS_ARE_ASKING_FOR", { C: C(i) }),
         choices: [
           [
-            "Agree to support him",
+            FL_I18N.L("CHURCH_AGREE_TO_SUPPORT_HIM"),
             () => {
               (i.rel = o(i.rel + 10)),
                 r(2),
@@ -2966,48 +2970,48 @@
                   ? ((t.suit -= 2),
                     D("rep", -3),
                     notice(
-                      "Word Got Out",
-                      `Other electors heard about your arrangement with ${C(i)}. Some think less of you for it.`,
+                      FL_I18N.L("CHURCH_WORD_GOT_OUT"),
+                      FL_I18N.L("CHURCH_OTHER_ELECTORS_HEARD_ABOUT_YOUR", { C: C(i) }),
                       () => Ye("ballot"),
                       !0,
                     ))
                   : notice(
-                      "An Understanding",
-                      `You and ${C(i)} reached a quiet understanding.`,
+                      FL_I18N.L("CHURCH_AN_UNDERSTANDING"),
+                      FL_I18N.L("CHURCH_YOU_AND_REACHED_A_QUIET", { C: C(i) }),
                       () => Ye("ballot"),
                       !0,
                     );
             },
           ],
           [
-            "Refuse",
+            FL_I18N.L("MILEV_GENERAL_REFUSE"),
             () => {
               (i.rel = o(i.rel - 5)),
                 (t.suit += 0.5),
                 notice(
-                  "Refused",
-                  "You refused to make deals in the conclave. A few electors admire your integrity.",
+                  FL_I18N.L("ACCOUNT_SECURITY_REFUSED"),
+                  FL_I18N.L("CHURCH_YOU_REFUSED_TO_MAKE_DEALS"),
                   () => Ye("ballot"),
                   !0,
                 );
             },
           ],
           [
-            "Ask for something in return",
+            FL_I18N.L("CHURCH_ASK_FOR_SOMETHING_IN_RETURN"),
             () => {
               chance(0.5)
                 ? ((i.rel = o(i.rel + 4)),
                   (t.suit += 0.5),
                   notice(
-                    "A Promise",
-                    `${C(i)} promised to speak well of you to the electors who trust him.`,
+                    FL_I18N.L("CHURCH_A_PROMISE"),
+                    FL_I18N.L("CHURCH_PROMISED_TO_SPEAK_WELL_OF", { C: C(i) }),
                     () => Ye("ballot"),
                     !0,
                   ))
                 : ((i.rel = o(i.rel - 8)),
                   notice(
-                    "Offended",
-                    `${C(i)} was offended. "This is a conclave, not a marketplace."`,
+                    FL_I18N.L("CHURCH_OFFENDED"),
+                    FL_I18N.L("CHURCH_WAS_OFFENDED_THIS_IS_A", { C: C(i) }),
                     () => Ye("ballot"),
                     !0,
                   ));
@@ -3019,30 +3023,30 @@
     if ("break" === h)
       return Re({
         iconSrc: d("b-hands-pray"),
-        title: "A Day of Prayer",
-        lead: "After so many inconclusive ballots, the voting pauses for a day of prayer, free discussion among the electors and a spiritual exhortation from the senior cardinal deacon.",
-        choices: [["Continue", () => Ye("ballot")]],
+        title: FL_I18N.L("CHURCH_A_DAY_OF_PRAYER"),
+        lead: FL_I18N.L("CHURCH_AFTER_SO_MANY_INCONCLUSIVE_BALLOTS"),
+        choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => Ye("ballot")]],
       });
     if ("final" === h)
       return Re({
         iconSrc: d("ico-ballot"),
-        title: "You Have Been Elected Pope!",
-        lead: `After ${t.round} round${t.round > 1 ? "s" : ""} of voting, the College of Cardinals has reached a decision. You have received the necessary two-thirds majority and have been canonically elected as the next Supreme Pontiff of the Roman Catholic Church.<br><br>The senior cardinal asks whether you accept your canonical election as Supreme Pontiff. The other electors wait silently for your answer.`,
+        title: FL_I18N.L("CHURCH_YOU_HAVE_BEEN_ELECTED_POPE"),
+        lead: `${FL_I18N.L("CHURCH_AFTER_ROUND_OF_VOTING_THE", { ROUND: t.round, VALUE: t.round > 1 ? "s" : "" })}<br><br>${FL_I18N.L("CHURCH_THE_SENIOR_CARDINAL_ASKS_WHETHER")}`,
         choices: [
           [
-            "Accept the election",
+            FL_I18N.L("CHURCH_ACCEPT_THE_ELECTION"),
             () => {
-              se("I accepted my election as Pope."), Ye("name");
+              se(FL_I18N.L("CHURCH_I_ACCEPTED_MY_ELECTION_AS")), Ye("name");
             },
           ],
           [
-            "Decline the election",
+            FL_I18N.L("CHURCH_DECLINE_THE_ELECTION"),
             () => {
               (t.declined = !0),
-                se("I declined my election as Pope."),
+                se(FL_I18N.L("CHURCH_I_DECLINED_MY_ELECTION_AS")),
                 notice(
-                  "Declined",
-                  "You declined. The ballot is void, and the cardinals will vote again.",
+                  FL_I18N.L("CHURCH_DECLINED"),
+                  FL_I18N.L("CHURCH_YOU_DECLINED_THE_BALLOT_IS"),
                   () => Ye("ballot"),
                   !0,
                 );
@@ -3052,7 +3056,11 @@
       });
     if ("name" === h) {
       (Te = !0),
-        (ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">Conclave</div><h4><img src="${d("ico-tiara")}" alt=""><span>Choose Your Papal Name</span></h4>\n        <div class="lead">You have accepted your election as Pope. Before the world is informed, you must choose the name by which you will be known throughout your pontificate.</div>\n        <label class="hr-lab">Pick your papal name:</label><div class="hr-sel"><select id="cvName">${u.map((a) => `<option value="${a}">${f(a, (e.counts[a] || 0) + 1)}</option>`).join("")}<option value="__custom">Custom papal name…</option></select></div>\n        <input id="cvCustom" maxlength="18" placeholder="Custom name (e.g. Peter)" style="display:none;width:100%;box-sizing:border-box;margin-top:10px;padding:10px;border:1px solid #9bb3cc;border-radius:6px;font:inherit;font-size:16px">\n        <button class="jm-apply ev-btn" id="cvNameGo">Take this name</button></div>`);
+        (ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("CHURCH_CONCLAVE")}</div><h4><img src="${d("ico-tiara")}" alt=""><span>${FL_I18N.L("CHURCH_CHOOSE_YOUR_PAPAL_NAME")}</span></h4>
+        <div class="lead">${FL_I18N.L("CHURCH_YOU_HAVE_ACCEPTED_YOUR_ELECTION")}</div>
+        <label class="hr-lab">${FL_I18N.L("CHURCH_PICK_YOUR_PAPAL_NAME")}</label><div class="hr-sel"><select id="cvName">${u.map((a) => `<option value="${a}">${f(a, (e.counts[a] || 0) + 1)}</option>`).join("")}<option value="__custom">${FL_I18N.L("CHURCH_CUSTOM_PAPAL_NAME")}</option></select></div>
+        <input id="cvCustom" maxlength="18" placeholder="Custom name (e.g. Peter)" style="display:none;width:100%;box-sizing:border-box;margin-top:10px;padding:10px;border:1px solid #9bb3cc;border-radius:6px;font:inherit;font-size:16px">
+        <button class="jm-apply ev-btn" id="cvNameGo">${FL_I18N.L("CHURCH_TAKE_THIS_NAME")}</button></div>`);
       const a = document.getElementById("cvName"),
         o = document.getElementById("cvCustom");
       return (
@@ -3080,17 +3088,17 @@
     if ("whiteNpc" === h)
       return Re({
         iconSrc: d("ico-chimney"),
-        title: "Announcement",
+        title: FL_I18N.L("MONEY_AND_ANNOUNCEMENT"),
         green: !0,
-        lead: `${i("church/pic-white-smoke.jpg", 140)}After ${t.round} rounds of voting, white smoke rises from the Sistine Chapel. A new Pope has been elected!`,
-        choices: [["Continue", () => Ye("newPope"), "green"]],
+        lead: FL_I18N.L("CHURCH_AFTER_ROUNDS_OF_VOTING_WHITE", { I: i("church/pic-white-smoke.jpg", 140), ROUND: t.round }),
+        choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => Ye("newPope"), "green"]],
       });
     if ("white" === h)
       return Re({
         iconSrc: d("ico-chimney"),
-        title: "White Smoke!",
-        lead: `${i("church/pic-white-smoke.jpg", 120)}White smoke rises from the chimney of the Sistine Chapel as bells ring across Vatican City. Crowds gathered in St. Peter's Square erupt in celebration. The world now knows that a new Pope has been elected.`,
-        choices: [["Continue", () => Ye("white" === h ? "habemus" : "newPope")]],
+        title: FL_I18N.L("CHURCH_WHITE_SMOKE"),
+        lead: FL_I18N.L("CHURCH_WHITE_SMOKE_RISES_FROM_THE", { I: i("church/pic-white-smoke.jpg", 120) }),
+        choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => Ye("white" === h ? "habemus" : "newPope")]],
       });
     if ("habemus" === h) {
       const e = f(t.name.base, t.name.num),
@@ -3098,22 +3106,22 @@
           De(), se(e), (Te = !1), setTimeout(je, 120);
         };
       return Me({
-        title: "Habemus Papam!",
+        title: FL_I18N.L("CHURCH_HABEMUS_PAPAM"),
         img: d("rank-pope"),
-        lead: `You have been elected as the next Pope of the Catholic Church!<br><br>You are now the spiritual leader of over 1.3 billion Catholics worldwide. The announcement has been made from the central balcony of St. Peter's Basilica, and you step forward before thousands of cheering people as Pope ${e}.`,
+        lead: `${FL_I18N.L("CHURCH_YOU_HAVE_BEEN_ELECTED_AS")}<br><br>${FL_I18N.L("CHURCH_YOU_ARE_NOW_THE_SPIRITUAL", { E: e })}`,
         bars: [
-          ["Respect", r.rep],
-          ["Influence", r.infl ?? 60],
-          ["Happiness", state.stats.Happiness],
-          ["Faith", r.comm],
+          [FL_I18N.L("SETUP_AND_RESPECT"), r.rep],
+          [FL_I18N.L("CHURCH_INFLUENCE"), r.infl ?? 60],
+          [FL_I18N.L("LIFE_EVENTS_HAPPINESS"), state.stats.Happiness],
+          [FL_I18N.L("CHURCH_FAITH"), r.comm],
         ],
         choices: [
           [
-            "Deliver your first blessing",
-            () => a(`I gave my first blessing as Pope ${e} from the balcony of St. Peter's.`),
+            FL_I18N.L("CHURCH_DELIVER_YOUR_FIRST_BLESSING"),
+            () => a(FL_I18N.L("CHURCH_I_GAVE_MY_FIRST_BLESSING", { E: e })),
           ],
-          ["Address the crowd", () => a(`I addressed the crowd in St. Peter's Square as Pope ${e}.`)],
-          ["Offer a prayer for peace", () => a(`I offered a prayer for peace as Pope ${e}.`)],
+          [FL_I18N.L("CHURCH_ADDRESS_THE_CROWD"), () => a(FL_I18N.L("CHURCH_I_ADDRESSED_THE_CROWD_IN", { E: e }))],
+          [FL_I18N.L("CHURCH_OFFER_A_PRAYER_FOR_PEACE"), () => a(FL_I18N.L("CHURCH_I_OFFERED_A_PRAYER_FOR", { E: e }))],
         ],
       });
     }
@@ -3143,34 +3151,34 @@
           (r.popeRel = i.rel),
             (e.conclave = null),
             (Te = !1),
-            say(`Cardinal ${i.first} ${i.last} was elected Pope after ${s} ballots and took the name ${h}.`),
+            say(FL_I18N.L("CHURCH_CARDINAL_WAS_ELECTED_POPE_AFTER", { FIRST: i.first, LAST: i.last, S: s, H: h })),
             o && say(o),
             n &&
               setTimeout(
                 () =>
                   U({
-                    title: "Unsuccessful",
+                    title: FL_I18N.L("CHURCH_UNSUCCESSFUL"),
                     img: d("rank-cardinal"),
-                    lead: "Another cardinal has been elected as the new Pope.<br><br>You will continue to serve as a Cardinal and may have another chance in the next conclave.",
-                    choices: [["Continue", () => {}, 1]],
+                    lead: `${FL_I18N.L("CHURCH_ANOTHER_CARDINAL_HAS_BEEN_ELECTED")}<br><br>${FL_I18N.L("CHURCH_YOU_WILL_CONTINUE_TO_SERVE")}`,
+                    choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => {}, 1]],
                   }),
                 150,
               );
         };
       return Re({
-        person: { name: `Pope ${h}`, look: i.look, g: "m", age: I(i) },
+        person: { name: FL_I18N.L("CHURCH_POPE_3", { H: h }), look: i.look, g: "m", age: I(i) },
         iconSrc: d("rank-pope"),
-        title: "A New Pope",
-        lead: `After ${t.round} rounds of voting, Cardinal ${i.first} ${i.last} of ${s(i.cc)} has received the necessary majority and accepted his election as the new Pope. He has taken the name ${h}.`,
+        title: FL_I18N.L("CHURCH_A_NEW_POPE"),
+        lead: FL_I18N.L("CHURCH_AFTER_ROUNDS_OF_VOTING_CARDINAL_2", { ROUND: t.round, FIRST: i.first, LAST: i.last, S: s(i.cc), H: h }),
         choices: [
           [
-            "Congratulate the new Pope",
+            FL_I18N.L("CHURCH_CONGRATULATE_THE_NEW_POPE"),
             () => {
-              (i.rel = o(i.rel + 8)), p(`I congratulated Pope ${h}.`);
+              (i.rel = o(i.rel + 8)), p(FL_I18N.L("CHURCH_I_CONGRATULATED_POPE", { H: h }));
             },
           ],
-          ["Pray for his pontificate", () => p(`I prayed for Pope ${h}'s pontificate.`)],
-          ["Return to your duties", () => p("")],
+          [FL_I18N.L("CHURCH_PRAY_FOR_HIS_PONTIFICATE"), () => p(FL_I18N.L("CHURCH_I_PRAYED_FOR_POPE_S", { H: h }))],
+          [FL_I18N.L("CHURCH_RETURN_TO_YOUR_DUTIES"), () => p("")],
         ],
       });
     }
@@ -3230,52 +3238,52 @@
   function je() {
     const e = L();
     jCard({
-      tag: "Holy See",
+      tag: FL_I18N.L("CHURCH_HOLY_SEE"),
       iconSrc: d("b-earth"),
-      title: "Your First Address",
-      lead: `You are preparing to deliver your first major address as Pope ${e.papalName}. Millions of Catholics and observers around the world are waiting to hear your message.`,
+      title: FL_I18N.L("CHURCH_YOUR_FIRST_ADDRESS"),
+      lead: FL_I18N.L("CHURCH_YOU_ARE_PREPARING_TO_DELIVER", { PAPAL_NAME: e.papalName }),
       choices: [
         [
-          "Emphasize peace",
+          FL_I18N.L("CHURCH_EMPHASIZE_PEACE"),
           () => {
             (e.diplo = o(e.diplo + 8)),
               (e.glob = o(e.glob + 4)),
               l(
-                "First Address",
-                "You called on the nations to lay down their arms. World leaders praised your words.",
+                FL_I18N.L("CHURCH_FIRST_ADDRESS"),
+                FL_I18N.L("CHURCH_YOU_CALLED_ON_THE_NATIONS"),
               );
           },
         ],
         [
-          "Emphasize charity",
+          FL_I18N.L("CHURCH_EMPHASIZE_CHARITY"),
           () => {
             (e.approval = o(e.approval + 8)),
               l(
-                "First Address",
-                'You asked the Church to be "poor and for the poor". The crowd erupted in applause.',
+                FL_I18N.L("CHURCH_FIRST_ADDRESS"),
+                FL_I18N.L("CHURCH_YOU_ASKED_THE_CHURCH_TO"),
               );
           },
         ],
         [
-          "Emphasize Church tradition",
+          FL_I18N.L("CHURCH_EMPHASIZE_CHURCH_TRADITION"),
           () => {
             (e.unity = o(e.unity + 3)),
               S().cardinals.forEach((e) => {
                 "trad" === e.lean ? (e.rel = o(e.rel + 5)) : "reform" === e.lean && (e.rel = o(e.rel - 3));
               }),
               l(
-                "First Address",
-                "You spoke of continuity with the Church's long tradition. Traditional Catholics were delighted.",
+                FL_I18N.L("CHURCH_FIRST_ADDRESS"),
+                FL_I18N.L("CHURCH_YOU_SPOKE_OF_CONTINUITY_WITH"),
               );
           },
         ],
         [
-          "Emphasize unity",
+          FL_I18N.L("CHURCH_EMPHASIZE_UNITY"),
           () => {
             (e.unity = o(e.unity + 8)),
               l(
-                "First Address",
-                "You asked Catholics of every outlook to walk together. Even your critics found it hard to object.",
+                FL_I18N.L("CHURCH_FIRST_ADDRESS"),
+                FL_I18N.L("CHURCH_YOU_ASKED_CATHOLICS_OF_EVERY"),
               );
           },
         ],
@@ -3293,24 +3301,24 @@
         r("approval", 3),
           r("glob", 2),
           e(
-            "Urbi et Orbi",
-            "You blessed the city and the world from the loggia of St. Peter's.",
-            "I delivered a papal blessing.",
+            FL_I18N.L("CHURCH_URBI_ET_ORBI"),
+            FL_I18N.L("CHURCH_YOU_BLESSED_THE_CITY_AND"),
+            FL_I18N.L("CHURCH_I_DELIVERED_A_PAPAL_BLESSING"),
           );
       },
       address: () => {
         const a = chance(0.55 + t.speak / 300);
         r("approval", a ? 5 : -2),
           e(
-            "St. Peter's Square",
+            FL_I18N.L("CHURCH_ST_PETER_S_SQUARE"),
             a
-              ? `Your Angelus address on ${any(b)} was quoted around the world.`
-              : "A line in your address was taken out of context and sparked an uproar.",
-            "I addressed St. Peter's Square.",
+              ? FL_I18N.L("CHURCH_YOUR_ANGELUS_ADDRESS_ON_WAS", { ANY: any(b) })
+              : FL_I18N.L("CHURCH_A_LINE_IN_YOUR_ADDRESS"),
+            FL_I18N.L("CHURCH_I_ADDRESSED_ST_PETER_S"),
           );
       },
       cardinals: () => {
-        if (t.consistory === state.age) return e("Consistory", "You already held a consistory this year.");
+        if (t.consistory === state.age) return e(FL_I18N.L("CHURCH_CONSISTORY"), FL_I18N.L("CHURCH_YOU_ALREADY_HELD_A_CONSISTORY"));
         t.consistory = state.age;
         const a = S(),
           o = rint(5, 12);
@@ -3321,18 +3329,18 @@
         r("unity", 3),
           r("legacy", 3),
           e(
-            "Consistory",
-            `You created ${o} new cardinals from ${new Set(a.cardinals.slice(-o).map((e) => s(e.cc))).size} countries.`,
-            `I created ${o} new cardinals.`,
+            FL_I18N.L("CHURCH_CONSISTORY"),
+            FL_I18N.L("CHURCH_YOU_CREATED_NEW_CARDINALS_FROM", { O: o, SIZE: new Set(a.cardinals.slice(-o).map((e) => s(e.cc))).size }),
+            FL_I18N.L("CHURCH_I_CREATED_NEW_CARDINALS", { O: o }),
           );
       },
       bishops: () => {
         r("legacy", 2),
           r("unity", 2),
           e(
-            "Appointing Bishops",
-            `You appointed ${rint(8, 30)} new bishops to dioceses around the world.`,
-            "I appointed new bishops.",
+            FL_I18N.L("CHURCH_APPOINTING_BISHOPS"),
+            FL_I18N.L("CHURCH_YOU_APPOINTED_NEW_BISHOPS_TO", { RINT: rint(8, 30) }),
+            FL_I18N.L("CHURCH_I_APPOINTED_NEW_BISHOPS"),
           );
       },
       leaders: () => {
@@ -3340,11 +3348,11 @@
           o = chance(0.5 + t.diplo / 200);
         r("diplo", o ? 6 : -2),
           e(
-            "World Leaders",
+            FL_I18N.L("CHURCH_WORLD_LEADERS"),
             o
-              ? `Your meeting with the leader of ${s(a)} produced a joint statement on ${any(["refugees", "peace talks", "religious freedom", "the climate"])}.`
-              : `Your meeting with the leader of ${s(a)} was awkward and produced nothing.`,
-            `I met the leader of ${s(a)}.`,
+              ? FL_I18N.L("CHURCH_YOUR_MEETING_WITH_THE_LEADER", { S: s(a), ANY: any(["refugees", FL_I18N.L("CHURCH_PEACE_TALKS"), FL_I18N.L("CHURCH_RELIGIOUS_FREEDOM"), FL_I18N.L("CHURCH_THE_CLIMATE")]) })
+              : FL_I18N.L("CHURCH_YOUR_MEETING_WITH_THE_LEADER_2", { S: s(a) }),
+            FL_I18N.L("CHURCH_I_MET_THE_LEADER_OF", { S: s(a) }),
           );
       },
       trip: () => {
@@ -3354,38 +3362,38 @@
           r("approval", 3),
           (i.Health = o(i.Health - (state.age > 75 ? rint(1, 4) : 0))),
           e(
-            "Apostolic Visit",
-            `You traveled to ${s(a)}. Your open-air Mass drew ${t.toLocaleString("en-US")} people.`,
-            `I made an apostolic visit to ${s(a)}.`,
+            FL_I18N.L("CHURCH_APOSTOLIC_VISIT"),
+            FL_I18N.L("CHURCH_YOU_TRAVELED_TO_YOUR_OPEN", { S: s(a), TO_LOCALE_STRING: t.toLocaleString("en-US") }),
+            FL_I18N.L("CHURCH_I_MADE_AN_APOSTOLIC_VISIT", { S: s(a) }),
           );
       },
       audience: () => {
         r("approval", 3),
           e(
-            "General Audience",
-            `You greeted ${(1e3 * rint(10, 60)).toLocaleString("en-US")} pilgrims in St. Peter's Square.`,
-            "I held a general audience.",
+            FL_I18N.L("CHURCH_GENERAL_AUDIENCE"),
+            FL_I18N.L("CHURCH_YOU_GREETED_PILGRIMS_IN_ST", { TO_LOCALE_STRING: (1e3 * rint(10, 60)).toLocaleString("en-US") }),
+            FL_I18N.L("CHURCH_I_HELD_A_GENERAL_AUDIENCE"),
           );
       },
       encyclical: () => {
         if (t.encyclical === state.age)
-          return e("Encyclical", "You are still working on your next encyclical.");
+          return e(FL_I18N.L("CHURCH_ENCYCLICAL"), FL_I18N.L("CHURCH_YOU_ARE_STILL_WORKING_ON"));
         t.encyclical = state.age;
         const a = any([
-          "Lumen Spei",
-          "Caritas Mundi",
-          "Pacem Gentium",
-          "Fides Nova",
-          "Dignitas Laboris",
-          "Laudate Terram",
+          FL_I18N.L("CHURCH_LUMEN_SPEI"),
+          FL_I18N.L("CHURCH_CARITAS_MUNDI"),
+          FL_I18N.L("CHURCH_PACEM_GENTIUM"),
+          FL_I18N.L("CHURCH_FIDES_NOVA"),
+          FL_I18N.L("CHURCH_DIGNITAS_LABORIS"),
+          FL_I18N.L("CHURCH_LAUDATE_TERRAM"),
         ]);
         (t.encyclicals ||= []).push(a),
           r("legacy", 6),
           r("unity", chance(0.6) ? 2 : -3),
           e(
-            "Encyclical",
-            `You published the encyclical "${a}" on ${any(b)}.`,
-            `I published the encyclical "${a}".`,
+            FL_I18N.L("CHURCH_ENCYCLICAL"),
+            FL_I18N.L("CHURCH_YOU_PUBLISHED_THE_ENCYCLICAL_ON", { A: a, ANY: any(b) }),
+            FL_I18N.L("CHURCH_I_PUBLISHED_THE_ENCYCLICAL", { A: a }),
           );
       },
       reform: () => {
@@ -3396,36 +3404,36 @@
             "trad" === e.lean ? (e.rel = o(e.rel - 2)) : "reform" === e.lean && (e.rel = o(e.rel + 2));
           }),
           e(
-            "Church Reform",
+            FL_I18N.L("CHURCH_CHURCH_REFORM"),
             a
-              ? "Your reform of the Curia passed with broad support."
-              : "Your reform plans have divided the cardinals.",
-            "I discussed Church reform.",
+              ? FL_I18N.L("CHURCH_YOUR_REFORM_OF_THE_CURIA")
+              : FL_I18N.L("CHURCH_YOUR_REFORM_PLANS_HAVE_DIVIDED"),
+            FL_I18N.L("CHURCH_I_DISCUSSED_CHURCH_REFORM"),
           );
       },
       officials: () => {
         r("unity", 2),
           e(
-            "Curia",
-            "You met the heads of the dicasteries and set the priorities for the year.",
-            "I met Church officials.",
+            FL_I18N.L("CHURCH_CURIA"),
+            FL_I18N.L("CHURCH_YOU_MET_THE_HEADS_OF"),
+            FL_I18N.L("CHURCH_I_MET_CHURCH_OFFICIALS"),
           );
       },
       sick: () => {
         r("approval", 4),
           e(
-            "Visiting the Sick",
-            `You visited the children's ward of ${any(["Bambino Gesù Hospital", "Gemelli Hospital", "a hospital in a poor neighborhood of Rome"])}.`,
-            "I visited the sick.",
+            FL_I18N.L("CHURCH_VISITING_THE_SICK"),
+            FL_I18N.L("CHURCH_YOU_VISITED_THE_CHILDREN_S", { ANY: any([FL_I18N.L("CHURCH_BAMBINO_GESU_HOSPITAL"), FL_I18N.L("CHURCH_GEMELLI_HOSPITAL"), FL_I18N.L("CHURCH_A_HOSPITAL_IN_A_POOR")]) }),
+            FL_I18N.L("CHURCH_I_VISITED_THE_SICK"),
           );
       },
       missions: () => {
         r("approval", 3),
           r("glob", 3),
           e(
-            "Charitable Missions",
-            `You directed ${usd(localPrice(1e5 * rint(5, 50)))} to Church charities working with ${any(["refugees", "flood victims", "the homeless", "orphans"])}.`,
-            "I supported charitable missions.",
+            FL_I18N.L("CHURCH_CHARITABLE_MISSIONS"),
+            FL_I18N.L("CHURCH_YOU_DIRECTED_TO_CHURCH_CHARITIES", { USD: usd(localPrice(1e5 * rint(5, 50))), ANY: any(["refugees", FL_I18N.L("CHURCH_FLOOD_VICTIMS"), FL_I18N.L("CHURCH_THE_HOMELESS"), "orphans"]) }),
+            FL_I18N.L("CHURCH_I_SUPPORTED_CHARITABLE_MISSIONS"),
           );
       },
       crisis: () => {
@@ -3433,62 +3441,62 @@
         r("glob", a ? 6 : 1),
           r("diplo", a ? 4 : -2),
           e(
-            "A World Crisis",
+            FL_I18N.L("CHURCH_A_WORLD_CRISIS"),
             a
-              ? "Your appeal helped bring both sides to the negotiating table."
-              : "Your appeal for peace was ignored by the warring parties.",
-            "I addressed an international crisis.",
+              ? FL_I18N.L("CHURCH_YOUR_APPEAL_HELPED_BRING_BOTH")
+              : FL_I18N.L("CHURCH_YOUR_APPEAL_FOR_PEACE_WAS"),
+            FL_I18N.L("CHURCH_I_ADDRESSED_AN_INTERNATIONAL_CRISIS"),
           );
       },
       ceremony: () => {
         r("approval", 3),
           r("unity", 2),
           e(
-            "Religious Ceremony",
-            `You celebrated ${any(["Easter", "Christmas Midnight Mass", "the canonization of three new saints", "the opening of a Jubilee Year"])} at St. Peter's.`,
-            "I held a religious ceremony.",
+            FL_I18N.L("CHURCH_RELIGIOUS_CEREMONY"),
+            FL_I18N.L("CHURCH_YOU_CELEBRATED_AT_ST_PETER", { ANY: any(["Easter", FL_I18N.L("CHURCH_CHRISTMAS_MIDNIGHT_MASS"), FL_I18N.L("CHURCH_THE_CANONIZATION_OF_THREE_NEW"), FL_I18N.L("CHURCH_THE_OPENING_OF_A_JUBILEE")]) }),
+            FL_I18N.L("CHURCH_I_HELD_A_RELIGIOUS_CEREMONY"),
           );
       },
       diplomats: () => {
         r("diplo", 3),
           e(
-            "Diplomats",
-            `You received the new ambassador of ${s(any(Object.keys(COUNTRIES)))} to the Holy See.`,
-            "I received diplomats.",
+            FL_I18N.L("CHURCH_DIPLOMATS"),
+            FL_I18N.L("CHURCH_YOU_RECEIVED_THE_NEW_AMBASSADOR", { S: s(any(Object.keys(COUNTRIES))) }),
+            FL_I18N.L("CHURCH_I_RECEIVED_DIPLOMATS"),
           );
       },
       retire: () => Be(),
       decree: () => {
         const a = any([
-            "a motu proprio reorganizing the Curia",
-            "a decree on the liturgy",
-            "a decree opening a Jubilee",
-            "new rules for electing the Pope",
-            "a decree protecting minors",
+            FL_I18N.L("CHURCH_A_MOTU_PROPRIO_REORGANIZING_THE"),
+            FL_I18N.L("CHURCH_A_DECREE_ON_THE_LITURGY"),
+            FL_I18N.L("CHURCH_A_DECREE_OPENING_A_JUBILEE"),
+            FL_I18N.L("CHURCH_NEW_RULES_FOR_ELECTING_THE"),
+            FL_I18N.L("CHURCH_A_DECREE_PROTECTING_MINORS"),
           ]),
           t = chance(0.6);
         r("legacy", 4),
           r("unity", t ? 2 : -4),
           e(
-            "Decree",
-            `You issued ${a}. ${t ? "It was well received." : "Some bishops openly questioned it."}`,
-            `I issued ${a}.`,
+            FL_I18N.L("CHURCH_DECREE"),
+            FL_I18N.L("CHURCH_YOU_ISSUED", { A: a, VALUE: t ? FL_I18N.L("CHURCH_IT_WAS_WELL_RECEIVED") : FL_I18N.L("CHURCH_SOME_BISHOPS_OPENLY_QUESTIONED_IT") }),
+            FL_I18N.L("CHURCH_I_ISSUED", { A: a }),
           );
       },
       canonize: () => {
         const a = any([
-          "a nun who ran an orphanage for 50 years",
-          "a martyred missionary",
-          "a teenage computer programmer",
-          "a 19th-century doctor to the poor",
-          "a farmer who hid refugees",
+          FL_I18N.L("CHURCH_A_NUN_WHO_RAN_AN"),
+          FL_I18N.L("CHURCH_A_MARTYRED_MISSIONARY"),
+          FL_I18N.L("CHURCH_A_TEENAGE_COMPUTER_PROGRAMMER"),
+          FL_I18N.L("CHURCH_A_19TH_CENTURY_DOCTOR_TO"),
+          FL_I18N.L("CHURCH_A_FARMER_WHO_HID_REFUGEES"),
         ]);
         r("approval", 5),
           r("legacy", 3),
           e(
-            "Canonization",
-            `You declared ${a} a saint before a crowd of ${(1e3 * rint(50, 200)).toLocaleString("en-US")} in St. Peter's Square.`,
-            `I canonized ${a}.`,
+            FL_I18N.L("CHURCH_CANONIZATION"),
+            FL_I18N.L("CHURCH_YOU_DECLARED_A_SAINT_BEFORE", { A: a, TO_LOCALE_STRING: (1e3 * rint(50, 200)).toLocaleString("en-US") }),
+            FL_I18N.L("CHURCH_I_CANONIZED", { A: a }),
           );
       },
       manage: () => {
@@ -3496,29 +3504,29 @@
         r("legacy", a ? 3 : 0),
           r("unity", a ? 2 : -2),
           e(
-            "Vatican City",
+            FL_I18N.L("CHURCH_VATICAN_CITY"),
             a
-              ? "You reviewed the Vatican's budget, the Swiss Guard and the Museums. Everything is running smoothly."
-              : "The Vatican Museums are running a deficit and the Governorate is behind on repairs.",
-            "I managed the affairs of Vatican City.",
+              ? FL_I18N.L("CHURCH_YOU_REVIEWED_THE_VATICAN_S")
+              : FL_I18N.L("CHURCH_THE_VATICAN_MUSEUMS_ARE_RUNNING"),
+            FL_I18N.L("CHURCH_I_MANAGED_THE_AFFAIRS_OF"),
           );
       },
       scandals: () => {
         const a = any([
-            "a cardinal accused of mismanaging funds",
-            "leaked documents from the Secretariat of State",
-            "a bishop who covered up abuse",
-            "a money-laundering probe at the Vatican Bank",
+            FL_I18N.L("CHURCH_A_CARDINAL_ACCUSED_OF_MISMANAGING"),
+            FL_I18N.L("CHURCH_LEAKED_DOCUMENTS_FROM_THE_SECRETARIAT"),
+            FL_I18N.L("CHURCH_A_BISHOP_WHO_COVERED_UP"),
+            FL_I18N.L("CHURCH_A_MONEY_LAUNDERING_PROBE_AT"),
           ]),
           o = chance(0.5 + t.unity / 300);
         r("approval", o ? 4 : -5),
           r("unity", o ? 1 : -3),
           e(
-            "Handling a Scandal",
+            FL_I18N.L("CHURCH_HANDLING_A_SCANDAL"),
             o
-              ? `You dealt firmly with ${a}. The press praised your transparency.`
-              : `Your handling of ${a} satisfied no one.`,
-            `I handled ${a}.`,
+              ? FL_I18N.L("CHURCH_YOU_DEALT_FIRMLY_WITH_THE", { A: a })
+              : FL_I18N.L("CHURCH_YOUR_HANDLING_OF_SATISFIED_NO", { A: a }),
+            FL_I18N.L("CHURCH_I_HANDLED", { A: a }),
           );
       },
     };
@@ -3527,36 +3535,36 @@
     screen.classList.remove("open");
     const e = L();
     jCard({
-      tag: "Holy See",
+      tag: FL_I18N.L("CHURCH_HOLY_SEE"),
       iconSrc: d("b-dove"),
-      title: "Retirement from the Papacy",
+      title: FL_I18N.L("CHURCH_RETIREMENT_FROM_THE_PAPACY"),
       close: !0,
-      lead: "After reflecting on your age, health, and responsibilities, you are considering resigning from the papacy. Such a decision would end your pontificate and begin the process of electing your successor.",
+      lead: FL_I18N.L("CHURCH_AFTER_REFLECTING_ON_YOUR_AGE"),
       choices: [
         [
-          "Announce your resignation",
+          FL_I18N.L("CHURCH_ANNOUNCE_YOUR_RESIGNATION"),
           () =>
             iosConfirm(
-              "Confirm",
-              "Are you sure? Your pontificate will end and a conclave will elect your successor.",
+              FL_I18N.L("JOBS_AND_CONFIRM"),
+              FL_I18N.L("CHURCH_ARE_YOU_SURE_YOUR_PONTIFICATE"),
               () => {
                 S();
                 const t = a() - e.electedYear,
-                  o = t ? `${t} year${1 === t ? "" : "s"}` : "less than a year";
-                se(`I resigned the papacy after ${o} as Pope ${e.papalName}.`),
+                  o = t ? FL_I18N.L("CHURCH_YEAR", { T: t, VALUE: 1 === t ? "" : "s" }) : FL_I18N.L("CHURCH_LESS_THAN_A_YEAR");
+                se(FL_I18N.L("CHURCH_I_RESIGNED_THE_PAPACY_AFTER", { O: o, PAPAL_NAME: e.papalName })),
                   B("emeritus"),
-                  (state.job.t = "Pope Emeritus"),
+                  (state.job.t = FL_I18N.L("CHURCH_POPE_EMERITUS")),
                   (e.emeritus = a()),
                   ke("resigned"),
                   l(
-                    "Pope Emeritus",
-                    `You resigned the papacy after ${o}. You will now be known as Pope Emeritus ${e.papalName}.`,
+                    FL_I18N.L("CHURCH_POPE_EMERITUS"),
+                    FL_I18N.L("CHURCH_YOU_RESIGNED_THE_PAPACY_AFTER", { O: o, PAPAL_NAME: e.papalName }),
                   );
               },
             ),
         ],
-        ["Remain Pope", () => l("Remain Pope", "You decided to carry on as Pope.")],
-        ["Delay the decision", () => {}],
+        [FL_I18N.L("CHURCH_REMAIN_POPE"), () => l(FL_I18N.L("CHURCH_REMAIN_POPE"), FL_I18N.L("CHURCH_YOU_DECIDED_TO_CARRY_ON"))],
+        [FL_I18N.L("CHURCH_DELAY_THE_DECISION"), () => {}],
       ],
     });
   }
@@ -3608,22 +3616,22 @@
     let r = "";
     if (i && "string" == typeof t) {
       const e = a() - o.electedYear;
-      se(`I died as Pope ${o.papalName} after a ${e}-year pontificate.`);
+      se(FL_I18N.L("CHURCH_I_DIED_AS_POPE_AFTER", { PAPAL_NAME: o.papalName, E: e }));
       try {
         const e = S();
         (e.pope.status = "deceased"),
           ke("died"),
-          (r = "reigning" === e.pope.status ? ` He was succeeded by Pope ${e.pope.name}.` : "");
+          (r = "reigning" === e.pope.status ? FL_I18N.L("CHURCH_HE_WAS_SUCCEEDED_BY_POPE", { NAME: e.pope.name }) : "");
       } catch (e) {}
       const t = Ve.apply(this, arguments),
         i = setInterval(() => {
           const t = deathWrap.querySelector(".grave .txt");
           t &&
             (clearInterval(i),
-            (t.querySelector("h2").textContent = `POPE ${o.papalName}`.toUpperCase()),
+            (t.querySelector("h2").textContent = FL_I18N.L("CHURCH_POPE_4", { PAPAL_NAME: o.papalName }).toUpperCase()),
             t.insertAdjacentHTML(
               "beforeend",
-              `<p>He served as Pope ${o.papalName} for ${e} year${1 === e ? "" : "s"}, from ${o.electedYear} to ${a()}. ${o.legacy >= 70 ? "History will remember a great and beloved pontiff." : o.legacy >= 45 ? "His pontificate will be remembered for steady leadership." : "His pontificate was marked by division."}${r}</p>`,
+              `<p>${FL_I18N.L("CHURCH_HE_SERVED_AS_POPE_FOR", { PAPAL_NAME: o.papalName, E: e, VALUE: 1 === e ? "" : "s", ELECTED_YEAR: o.electedYear, A: a(), L: o.legacy >= 70 ? FL_I18N.L("CHURCH_HISTORY_WILL_REMEMBER_A_GREAT") : o.legacy >= 45 ? FL_I18N.L("CHURCH_HIS_PONTIFICATE_WILL_BE_REMEMBERED") : FL_I18N.L("CHURCH_HIS_PONTIFICATE_WAS_MARKED_BY"), R: r })}</p>`,
             ));
         }, 200);
       return setTimeout(() => clearInterval(i), 2e4), t;
@@ -3690,7 +3698,7 @@
     a.evSeen[e.id] = state.age;
     const t = e.who ? e.who(a) : {};
     jCard({
-      tag: "Catholic Church",
+      tag: FL_I18N.L("CHURCH_CATHOLIC_CHURCH"),
       iconSrc: d(e.ico),
       title: e.title,
       person: t.person,
@@ -3705,1846 +3713,1846 @@
       ]),
     });
   }
-  ze("exam", ["seminary"], "b-books", "A Difficult Examination", {
+  ze("exam", ["seminary"], "b-books", FL_I18N.L("CHURCH_A_DIFFICULT_EXAMINATION"), {
     desc: () =>
-      "Your seminary professor has announced a difficult theology examination, and several classmates are desperately searching for the answers.",
+      FL_I18N.L("CHURCH_YOUR_SEMINARY_PROFESSOR_HAS_ANNOUNCED"),
     ch: (e) => [
       [
-        "Study all night",
+        FL_I18N.L("KID_EVENTS_STUDY_ALL_NIGHT"),
         () => (
           D("theo", 6),
           (e.prog = o(e.prog + 4)),
           (e.stress = o(e.stress + 15)),
           Ge(-2),
-          "I studied all night for my theology exam and passed with high marks."
+          FL_I18N.L("CHURCH_I_STUDIED_ALL_NIGHT_FOR")
         ),
       ],
       [
-        "Ask a classmate for help",
+        FL_I18N.L("CHURCH_ASK_A_CLASSMATE_FOR_HELP"),
         () =>
           Ue(0.6)
             ? (D("theo", 3),
               (e.prog = o(e.prog + 3)),
-              "A classmate helped me study, and I did well on my theology exam.")
+              FL_I18N.L("CHURCH_A_CLASSMATE_HELPED_ME_STUDY"))
             : ((e.prog = o(e.prog + 1)),
-              "I studied with a classmate, but we mostly talked. I barely passed."),
+              FL_I18N.L("CHURCH_I_STUDIED_WITH_A_CLASSMATE")),
       ],
       [
-        "Cheat on the examination",
+        FL_I18N.L("CHURCH_CHEAT_ON_THE_EXAMINATION"),
         () =>
           Ue(0.4)
             ? ((e.prog = o(e.prog + 4)),
               D("disc", -4),
-              "I cheated on my theology exam and got away with it. My conscience did not.")
+              FL_I18N.L("CHURCH_I_CHEATED_ON_MY_THEOLOGY"))
             : (D("disc", -20),
               e.warnings++,
               We(e.instr, -15),
-              "I was caught cheating on my theology exam and received a formal warning."),
+              FL_I18N.L("CHURCH_I_WAS_CAUGHT_CHEATING_ON")),
       ],
       [
-        "Accept whatever grade you receive",
+        FL_I18N.L("CHURCH_ACCEPT_WHATEVER_GRADE_YOU_RECEIVE"),
         () => (
           (e.prog = o(e.prog + 2)),
-          "I took my theology exam without any special preparation and got an average grade."
+          FL_I18N.L("CHURCH_I_TOOK_MY_THEOLOGY_EXAM")
         ),
       ],
     ],
   }),
-    ze("faith", ["seminary"], "b-hands-pray", "A Question of Faith", {
+    ze("faith", ["seminary"], "b-hands-pray", FL_I18N.L("CHURCH_A_QUESTION_OF_FAITH"), {
       desc: (e) =>
-        `During a private meeting, your spiritual advisor, ${e.instr.title}, asks whether you truly believe you are prepared to dedicate your life to the priesthood.`,
+        FL_I18N.L("CHURCH_DURING_A_PRIVATE_MEETING_YOUR", { TITLE: e.instr.title }),
       ch: (e) => [
         [
-          "Express complete confidence",
-          () => (D("comm", 6), `I told ${e.instr.title} I am certain of my vocation.`),
+          FL_I18N.L("CHURCH_EXPRESS_COMPLETE_CONFIDENCE"),
+          () => (D("comm", 6), FL_I18N.L("CHURCH_I_TOLD_I_AM_CERTAIN", { TITLE: e.instr.title })),
         ],
         [
-          "Admit your doubts",
+          FL_I18N.L("CHURCH_ADMIT_YOUR_DOUBTS"),
           () => (
             We(e.instr, 8),
             D("comm", -2),
             qe(2),
-            `I admitted my doubts to ${e.instr.title}. He thanked me for my honesty.`
+            FL_I18N.L("CHURCH_I_ADMITTED_MY_DOUBTS_TO", { TITLE: e.instr.title })
           ),
         ],
         [
-          "Ask for more time",
-          () => (D("comm", 1), `I asked ${e.instr.title} for more time to discern my vocation.`),
+          FL_I18N.L("CHURCH_ASK_FOR_MORE_TIME"),
+          () => (D("comm", 1), FL_I18N.L("CHURCH_I_ASKED_FOR_MORE_TIME_2", { TITLE: e.instr.title })),
         ],
         [
-          "Leave the seminary",
+          FL_I18N.L("CHURCH_LEAVE_THE_SEMINARY_2"),
           () => {
             oe();
           },
         ],
       ],
     }),
-    ze("rival", ["seminary"], "b-face-mad", "Seminary Rival", {
+    ze("rival", ["seminary"], "b-face-mad", FL_I18N.L("CHURCH_SEMINARY_RIVAL"), {
       who: () => ({ n: `${uname("m")} ${any(LAST)}` }),
       desc: (e, a) =>
-        `Another seminarian, ${a.n}, has accused you of receiving special treatment from the instructors and claims that you are unworthy of ordination.`,
+        FL_I18N.L("CHURCH_ANOTHER_SEMINARIAN_HAS_ACCUSED_YOU", { N: a.n }),
       ch: (e, a) => [
-        ["Ignore him", () => `I ignored ${a.n}'s accusations.`],
+        [FL_I18N.L("CHURCH_IGNORE_HIM"), () => FL_I18N.L("CHURCH_I_IGNORED_S_ACCUSATIONS", { N: a.n })],
         [
-          "Confront him privately",
+          FL_I18N.L("MILEV_SEALS_CONFRONT_HIM_PRIVATELY"),
           () =>
             Ue(0.55)
-              ? (D("rep", 2), `I confronted ${a.n} privately and we cleared the air.`)
-              : (D("rep", -2), `I confronted ${a.n}, and our argument was overheard by half the seminary.`),
+              ? (D("rep", 2), FL_I18N.L("CHURCH_I_CONFRONTED_PRIVATELY_AND_WE", { N: a.n }))
+              : (D("rep", -2), FL_I18N.L("CHURCH_I_CONFRONTED_AND_OUR_ARGUMENT", { N: a.n })),
         ],
-        ["Report his behavior", () => (We(e.instr, 3), `I reported ${a.n}'s behavior to the rector.`)],
+        [FL_I18N.L("CHURCH_REPORT_HIS_BEHAVIOR"), () => (We(e.instr, 3), FL_I18N.L("CHURCH_I_REPORTED_S_BEHAVIOR_TO", { N: a.n }))],
         [
-          "Insult him publicly",
+          FL_I18N.L("CHURCH_INSULT_HIM_PUBLICLY"),
           () => (
             D("rep", -6),
             D("disc", -6),
-            `I insulted ${a.n} in front of the other seminarians. The rector was not impressed.`
+            FL_I18N.L("CHURCH_I_INSULTED_IN_FRONT_OF", { N: a.n })
           ),
         ],
       ],
     }),
-    ze("notes", ["seminary"], "b-scroll", "Forbidden Notes", {
+    ze("notes", ["seminary"], "b-scroll", FL_I18N.L("CHURCH_FORBIDDEN_NOTES"), {
       desc: () =>
-        "You discover that another student has hidden unauthorized notes before an important examination.",
+        FL_I18N.L("CHURCH_YOU_DISCOVER_THAT_ANOTHER_STUDENT"),
       ch: (e) => [
         [
-          "Report him",
-          () => (We(e.instr, 6), D("rep", 2), "I reported a classmate for hiding notes before an exam."),
+          FL_I18N.L("MILEV_GENERAL_REPORT_HIM"),
+          () => (We(e.instr, 6), D("rep", 2), FL_I18N.L("CHURCH_I_REPORTED_A_CLASSMATE_FOR")),
         ],
         [
-          "Warn him privately",
-          () => (D("rep", 1), "I quietly warned a classmate to get rid of his hidden notes."),
+          FL_I18N.L("CHURCH_WARN_HIM_PRIVATELY"),
+          () => (D("rep", 1), FL_I18N.L("CHURCH_I_QUIETLY_WARNED_A_CLASSMATE")),
         ],
-        ["Ignore it", () => "I ignored a classmate's hidden notes."],
+        [FL_I18N.L("MILEV_GENERAL_IGNORE_IT"), () => FL_I18N.L("CHURCH_I_IGNORED_A_CLASSMATE_S")],
         [
-          "Use the notes yourself",
+          FL_I18N.L("CHURCH_USE_THE_NOTES_YOURSELF"),
           () =>
             Ue(0.5)
-              ? ((e.prog = o(e.prog + 3)), D("disc", -4), "I used a classmate's hidden notes on my exam.")
-              : (e.warnings++, D("disc", -15), "I was caught using hidden notes on an exam."),
+              ? ((e.prog = o(e.prog + 3)), D("disc", -4), FL_I18N.L("CHURCH_I_USED_A_CLASSMATE_S"))
+              : (e.warnings++, D("disc", -15), FL_I18N.L("CHURCH_I_WAS_CAUGHT_USING_HIDDEN")),
         ],
       ],
     }),
-    ze("silence", ["seminary"], "b-candle", "A Week of Silence", {
+    ze("silence", ["seminary"], "b-candle", FL_I18N.L("CHURCH_A_WEEK_OF_SILENCE"), {
       desc: () =>
-        "The seminary is holding a silent retreat. For seven days no one may speak, read the news or use a phone.",
+        FL_I18N.L("CHURCH_THE_SEMINARY_IS_HOLDING_A"),
       ch: (e) => [
         [
-          "Keep the silence perfectly",
+          FL_I18N.L("CHURCH_KEEP_THE_SILENCE_PERFECTLY"),
           () => (
             D("comm", 8),
             qe(-2),
-            "I kept perfect silence for a week-long retreat. It changed something in me."
+            FL_I18N.L("CHURCH_I_KEPT_PERFECT_SILENCE_FOR")
           ),
         ],
         [
-          "Break it to comfort a struggling brother",
+          FL_I18N.L("CHURCH_BREAK_IT_TO_COMFORT_A"),
           () => (
             D("comm", 3),
             We(e.instr, 2),
-            "I broke the retreat's silence to comfort a seminarian who was falling apart."
+            FL_I18N.L("CHURCH_I_BROKE_THE_RETREAT_S")
           ),
         ],
         [
-          "Sneak your phone",
+          FL_I18N.L("CHURCH_SNEAK_YOUR_PHONE"),
           () =>
             Ue(0.5)
-              ? "I secretly used my phone during the silent retreat."
-              : (D("disc", -10), "I was caught using my phone during the silent retreat."),
+              ? FL_I18N.L("CHURCH_I_SECRETLY_USED_MY_PHONE")
+              : (D("disc", -10), FL_I18N.L("CHURCH_I_WAS_CAUGHT_USING_MY")),
         ],
-        ["Leave the retreat early", () => (D("comm", -5), D("disc", -5), "I left the silent retreat early.")],
+        [FL_I18N.L("CHURCH_LEAVE_THE_RETREAT_EARLY"), () => (D("comm", -5), D("disc", -5), FL_I18N.L("CHURCH_I_LEFT_THE_SILENT_RETREAT"))],
       ],
     }),
-    ze("curfew", ["seminary"], "b-face-thinking", "The Rector's Rules", {
+    ze("curfew", ["seminary"], "b-face-thinking", FL_I18N.L("CHURCH_THE_RECTOR_S_RULES"), {
       desc: (e) =>
-        `${e.instr.title} has ordered a strict 10 p.m. curfew after some seminarians came back late from a party.`,
+        FL_I18N.L("CHURCH_HAS_ORDERED_A_STRICT_10", { TITLE: e.instr.title }),
       ch: (e) => [
         [
-          "Obey without complaint",
-          () => (D("disc", 5), "I followed the new seminary curfew without complaint."),
+          FL_I18N.L("CHURCH_OBEY_WITHOUT_COMPLAINT"),
+          () => (D("disc", 5), FL_I18N.L("CHURCH_I_FOLLOWED_THE_NEW_SEMINARY")),
         ],
         [
-          "Respectfully object",
+          FL_I18N.L("CHURCH_RESPECTFULLY_OBJECT"),
           () =>
             Ue(0.5)
               ? (We(e.instr, 3),
-                "I respectfully objected to the new curfew, and the rector relaxed it a little.")
-              : (We(e.instr, -4), "I objected to the new curfew. The rector did not appreciate it."),
+                FL_I18N.L("CHURCH_I_RESPECTFULLY_OBJECTED_TO_THE"))
+              : (We(e.instr, -4), FL_I18N.L("CHURCH_I_OBJECTED_TO_THE_NEW")),
         ],
         [
-          "Break curfew anyway",
+          FL_I18N.L("CHURCH_BREAK_CURFEW_ANYWAY"),
           () =>
             Ue(0.4)
-              ? (qe(3), "I broke the seminary curfew to see a movie in town.")
-              : (D("disc", -12), e.warnings++, "I was caught breaking the seminary curfew."),
+              ? (qe(3), FL_I18N.L("CHURCH_I_BROKE_THE_SEMINARY_CURFEW"))
+              : (D("disc", -12), e.warnings++, FL_I18N.L("CHURCH_I_WAS_CAUGHT_BREAKING_THE")),
         ],
       ],
     }),
-    ze("homesick", ["seminary"], "b-family", "Homesick", {
+    ze("homesick", ["seminary"], "b-family", FL_I18N.L("CHURCH_HOMESICK"), {
       desc: () =>
-        "Your family calls to say how much they miss you. Your mother is struggling, and your old friends keep asking when you'll come home.",
+        FL_I18N.L("CHURCH_YOUR_FAMILY_CALLS_TO_SAY"),
       ch: (e) => [
         [
-          "Visit home for a weekend",
+          FL_I18N.L("CHURCH_VISIT_HOME_FOR_A_WEEKEND"),
           () => (
             qe(5),
             (state.parents || []).forEach((e) => We(e, 5)),
             (e.prog = o(e.prog - 1)),
-            "I went home to visit my family for a weekend."
+            FL_I18N.L("CHURCH_I_WENT_HOME_TO_VISIT")
           ),
         ],
         [
-          "Write them long letters",
-          () => ((state.parents || []).forEach((e) => We(e, 3)), "I wrote long letters to my family."),
+          FL_I18N.L("CHURCH_WRITE_THEM_LONG_LETTERS"),
+          () => ((state.parents || []).forEach((e) => We(e, 3)), FL_I18N.L("CHURCH_I_WROTE_LONG_LETTERS_TO")),
         ],
         [
-          "Stay focused on formation",
-          () => (D("comm", 3), qe(-3), "I stayed at the seminary even though I was homesick."),
+          FL_I18N.L("CHURCH_STAY_FOCUSED_ON_FORMATION"),
+          () => (D("comm", 3), qe(-3), FL_I18N.L("CHURCH_I_STAYED_AT_THE_SEMINARY")),
         ],
-        ["Consider leaving", () => (D("comm", -6), "I seriously considered leaving the seminary.")],
+        [FL_I18N.L("CHURCH_CONSIDER_LEAVING"), () => (D("comm", -6), FL_I18N.L("CHURCH_I_SERIOUSLY_CONSIDERED_LEAVING_THE"))],
       ],
     }),
-    ze("oldflame", ["seminary", "deacon"], "b-heart-broken", "An Old Flame", {
+    ze("oldflame", ["seminary", "deacon"], "b-heart-broken", FL_I18N.L("CHURCH_AN_OLD_FLAME"), {
       who: () => ({ n: uname("f") }),
       desc: (e, a) =>
-        `${a.n}, someone you dated years ago, sends you a message saying she still thinks about you and asks to meet for coffee.`,
+        FL_I18N.L("CHURCH_SOMEONE_YOU_DATED_YEARS_AGO", { N: a.n }),
       ch: (e, a) => [
-        ["Politely decline", () => (D("comm", 4), `I politely declined to meet ${a.n}.`)],
+        [FL_I18N.L("MILEV_GENERAL_POLITELY_DECLINE"), () => (D("comm", 4), FL_I18N.L("CHURCH_I_POLITELY_DECLINED_TO_MEET", { N: a.n }))],
         [
-          "Meet as friends",
+          FL_I18N.L("CHURCH_MEET_AS_FRIENDS"),
           () =>
             Ue(0.7)
-              ? (qe(2), `I met ${a.n} for coffee as friends.`)
-              : (D("comm", -6), `I met ${a.n} for coffee and old feelings came back.`),
+              ? (qe(2), FL_I18N.L("CHURCH_I_MET_FOR_COFFEE_AS", { N: a.n }))
+              : (D("comm", -6), FL_I18N.L("CHURCH_I_MET_FOR_COFFEE_AND", { N: a.n })),
         ],
-        ["Ignore the message", () => `I ignored ${a.n}'s message.`],
+        [FL_I18N.L("DEATH_AND_IGNORE_THE_MESSAGE"), () => FL_I18N.L("CHURCH_I_IGNORED_S_MESSAGE", { N: a.n })],
         [
-          "Tell your spiritual director",
+          FL_I18N.L("CHURCH_TELL_YOUR_SPIRITUAL_DIRECTOR"),
           () => (
             We(e.instr, 4),
             D("comm", 3),
-            "I told my spiritual director about the message from my old girlfriend."
+            FL_I18N.L("CHURCH_I_TOLD_MY_SPIRITUAL_DIRECTOR")
           ),
         ],
       ],
     }),
-    ze("summer", ["seminary"], "b-hospital", "Pastoral Summer", {
+    ze("summer", ["seminary"], "b-hospital", FL_I18N.L("CHURCH_PASTORAL_SUMMER"), {
       desc: () =>
-        "The rector assigns you to spend the summer serving either in a remote rural parish or as a chaplain's assistant in a city hospital.",
+        FL_I18N.L("CHURCH_THE_RECTOR_ASSIGNS_YOU_TO"),
       ch: (e) => [
         [
-          "The rural parish",
-          () => (D("pub", 4), D("comm", 3), "I spent the summer serving a remote rural parish."),
+          FL_I18N.L("CHURCH_THE_RURAL_PARISH"),
+          () => (D("pub", 4), D("comm", 3), FL_I18N.L("CHURCH_I_SPENT_THE_SUMMER_SERVING")),
         ],
         [
-          "The hospital",
-          () => (D("rep", 3), qe(-2), D("comm", 4), "I spent the summer as a hospital chaplain's assistant."),
+          FL_I18N.L("CHURCH_THE_HOSPITAL"),
+          () => (D("rep", 3), qe(-2), D("comm", 4), FL_I18N.L("CHURCH_I_SPENT_THE_SUMMER_AS")),
         ],
         [
-          "Ask to stay and study",
-          () => (D("theo", 4), We(e.instr, -3), "I asked to spend the summer studying instead of serving."),
+          FL_I18N.L("CHURCH_ASK_TO_STAY_AND_STUDY"),
+          () => (D("theo", 4), We(e.instr, -3), FL_I18N.L("CHURCH_I_ASKED_TO_SPEND_THE")),
         ],
       ],
     }),
-    ze("latinoral", ["seminary"], "b-scroll", "Latin Oral Exam", {
+    ze("latinoral", ["seminary"], "b-scroll", FL_I18N.L("CHURCH_LATIN_ORAL_EXAM"), {
       desc: () =>
-        "Your Latin professor asks you to translate a passage of Saint Augustine aloud, in front of the whole class.",
+        FL_I18N.L("CHURCH_YOUR_LATIN_PROFESSOR_ASKS_YOU"),
       ch: (e) => [
         [
-          "Translate carefully",
+          FL_I18N.L("CHURCH_TRANSLATE_CAREFULLY"),
           () =>
             e.theo + rint(-20, 30) > 45
-              ? (D("theo", 3), "I translated a passage of Saint Augustine flawlessly in Latin class.")
-              : (qe(-3), "I stumbled through a Latin translation in front of the class."),
+              ? (D("theo", 3), FL_I18N.L("CHURCH_I_TRANSLATED_A_PASSAGE_OF"))
+              : (qe(-3), FL_I18N.L("CHURCH_I_STUMBLED_THROUGH_A_LATIN")),
         ],
         [
-          "Admit you are unprepared",
-          () => (We(e.instr, -2), "I admitted I hadn't prepared for my Latin oral exam."),
+          FL_I18N.L("CHURCH_ADMIT_YOU_ARE_UNPREPARED"),
+          () => (We(e.instr, -2), FL_I18N.L("CHURCH_I_ADMITTED_I_HADN_T")),
         ],
         [
-          "Make a joke in Latin",
+          FL_I18N.L("CHURCH_MAKE_A_JOKE_IN_LATIN"),
           () =>
             Ue(0.5)
               ? (D("rep", 3),
                 qe(3),
-                "I made a joke in Latin and the whole class laughed, even the professor.")
-              : (D("disc", -4), "My Latin joke fell flat with the professor."),
+                FL_I18N.L("CHURCH_I_MADE_A_JOKE_IN"))
+              : (D("disc", -4), FL_I18N.L("CHURCH_MY_LATIN_JOKE_FELL_FLAT")),
         ],
       ],
     }),
-    ze("brother", ["seminary"], "b-face-thinking", "A Brother Leaves", {
+    ze("brother", ["seminary"], "b-face-thinking", FL_I18N.L("CHURCH_A_BROTHER_LEAVES"), {
       who: () => ({ n: `${uname("m")}` }),
       desc: (e, a) =>
-        `${a.n}, your closest friend in the seminary, tells you he is leaving. He has fallen in love and no longer believes he is called to the priesthood.`,
+        FL_I18N.L("CHURCH_YOUR_CLOSEST_FRIEND_IN_THE", { N: a.n }),
       ch: (e, a) => [
-        ["Support his decision", () => (qe(-3), `I supported my friend ${a.n} when he left the seminary.`)],
+        [FL_I18N.L("CHURCH_SUPPORT_HIS_DECISION"), () => (qe(-3), FL_I18N.L("CHURCH_I_SUPPORTED_MY_FRIEND_WHEN", { N: a.n }))],
         [
-          "Try to change his mind",
+          FL_I18N.L("CHURCH_TRY_TO_CHANGE_HIS_MIND"),
           () =>
             Ue(0.3)
-              ? `I convinced ${a.n} to stay at the seminary.`
-              : (qe(-4), `I tried to talk ${a.n} out of leaving. He left anyway.`),
+              ? FL_I18N.L("CHURCH_I_CONVINCED_TO_STAY_AT", { N: a.n })
+              : (qe(-4), FL_I18N.L("CHURCH_I_TRIED_TO_TALK_OUT", { N: a.n })),
         ],
         [
-          "Question your own vocation",
-          () => (D("comm", -5), `When ${a.n} left the seminary, I began to question my own vocation.`),
+          FL_I18N.L("CHURCH_QUESTION_YOUR_OWN_VOCATION"),
+          () => (D("comm", -5), FL_I18N.L("CHURCH_WHEN_LEFT_THE_SEMINARY_I", { N: a.n })),
         ],
       ],
     }),
-    ze("plagiarism", ["seminary"], "b-pencil", "A Suspicious Essay", {
+    ze("plagiarism", ["seminary"], "b-pencil", FL_I18N.L("CHURCH_A_SUSPICIOUS_ESSAY"), {
       desc: () =>
-        "Your professor believes parts of your essay on the Church Fathers were copied from the internet. You did write it yourself, though you leaned heavily on one source.",
+        FL_I18N.L("CHURCH_YOUR_PROFESSOR_BELIEVES_PARTS_OF"),
       ch: (e) => [
         [
-          "Show your notes and drafts",
+          FL_I18N.L("CHURCH_SHOW_YOUR_NOTES_AND_DRAFTS"),
           () =>
             Ue(0.75)
-              ? (We(e.instr, 3), "I proved my essay was my own work.")
-              : ((e.prog = o(e.prog - 3)), "Even with my notes, the professor docked my grade."),
+              ? (We(e.instr, 3), FL_I18N.L("CHURCH_I_PROVED_MY_ESSAY_WAS"))
+              : ((e.prog = o(e.prog - 3)), FL_I18N.L("CHURCH_EVEN_WITH_MY_NOTES_THE")),
         ],
         [
-          "Rewrite the essay",
+          FL_I18N.L("CHURCH_REWRITE_THE_ESSAY"),
           () => (
-            D("theo", 3), (e.prog = o(e.prog + 1)), "I rewrote my essay on the Church Fathers from scratch."
+            D("theo", 3), (e.prog = o(e.prog + 1)), FL_I18N.L("CHURCH_I_REWROTE_MY_ESSAY_ON")
           ),
         ],
         [
-          "Argue angrily",
-          () => (D("disc", -6), We(e.instr, -5), "I argued angrily with my professor about my essay."),
+          FL_I18N.L("CHURCH_ARGUE_ANGRILY"),
+          () => (D("disc", -6), We(e.instr, -5), FL_I18N.L("CHURCH_I_ARGUED_ANGRILY_WITH_MY")),
         ],
       ],
     }),
-    ze("mission", ["seminary"], "b-airplane", "Mission Trip", {
+    ze("mission", ["seminary"], "b-airplane", FL_I18N.L("CHURCH_MISSION_TRIP"), {
       desc: () =>
-        `The seminary is sending a few students on a mission trip to ${any(["Peru", "Kenya", "the Philippines", "Haiti", "Guatemala"])} to help build a school.`,
+        FL_I18N.L("CHURCH_THE_SEMINARY_IS_SENDING_A", { ANY: any(["Peru", "Kenya", FL_I18N.L("RELATIONSHIPS_AND_THE_PHILIPPINES"), "Haiti", "Guatemala"]) }),
       ch: (e) => [
         [
-          "Volunteer to go",
+          FL_I18N.L("CHURCH_VOLUNTEER_TO_GO"),
           () =>
             Ue(0.85)
-              ? (D("pub", 5), D("comm", 5), qe(4), "I went on a mission trip and helped build a school.")
-              : (Ge(-8), D("comm", 4), "I went on a mission trip and came back with a nasty tropical fever."),
+              ? (D("pub", 5), D("comm", 5), qe(4), FL_I18N.L("CHURCH_I_WENT_ON_A_MISSION"))
+              : (Ge(-8), D("comm", 4), FL_I18N.L("CHURCH_I_WENT_ON_A_MISSION_2")),
         ],
         [
-          "Stay behind and study",
-          () => (D("theo", 3), "I stayed behind to study instead of going on the mission trip."),
+          FL_I18N.L("CHURCH_STAY_BEHIND_AND_STUDY"),
+          () => (D("theo", 3), FL_I18N.L("CHURCH_I_STAYED_BEHIND_TO_STUDY")),
         ],
-        ["Raise money for it", () => (D("pub", 3), "I raised money for the seminary's mission trip.")],
+        [FL_I18N.L("CHURCH_RAISE_MONEY_FOR_IT"), () => (D("pub", 3), FL_I18N.L("CHURCH_I_RAISED_MONEY_FOR_THE"))],
       ],
     }),
-    ze("nerves", ["deacon"], "b-mic", "First Homily Nerves", {
-      desc: () => "You are preaching your first homily this Sunday. Your hands are already shaking.",
+    ze("nerves", ["deacon"], "b-mic", FL_I18N.L("CHURCH_FIRST_HOMILY_NERVES"), {
+      desc: () => FL_I18N.L("CHURCH_YOU_ARE_PREACHING_YOUR_FIRST"),
       ch: (e) => [
         [
-          "Write it out word for word",
-          () => (D("speak", 3), "I wrote my first homily out word for word and read it carefully."),
+          FL_I18N.L("CHURCH_WRITE_IT_OUT_WORD_FOR"),
+          () => (D("speak", 3), FL_I18N.L("CHURCH_I_WROTE_MY_FIRST_HOMILY")),
         ],
         [
-          "Speak from the heart",
+          FL_I18N.L("CHURCH_SPEAK_FROM_THE_HEART"),
           () =>
             e.speak + rint(-25, 30) > 45
-              ? (D("speak", 5), D("pub", 3), "I preached my first homily from the heart. People loved it.")
-              : (qe(-4), "I tried to preach from the heart and lost my train of thought."),
+              ? (D("speak", 5), D("pub", 3), FL_I18N.L("CHURCH_I_PREACHED_MY_FIRST_HOMILY"))
+              : (qe(-4), FL_I18N.L("CHURCH_I_TRIED_TO_PREACH_FROM")),
         ],
         [
-          "Ask the pastor for advice",
-          () => (D("speak", 2), We(e.sup, 2), "I asked my pastor for advice before my first homily."),
-        ],
-      ],
-    }),
-    ze("mixup", ["deacon", "priest"], "b-dove", "A Baptism Mix-Up", {
-      desc: () =>
-        "Two families arrive for baptisms at the same time, both insisting they booked the church for 11 a.m.",
-      ch: (e) => [
-        [
-          "Baptize both babies together",
-          () => (D("pub", 3), "I baptized two babies in one joyful ceremony."),
-        ],
-        [
-          "Honor the first booking",
-          () => (D("pub", -1), "I honored the first booking and rescheduled the other baptism."),
-        ],
-        [
-          "Blame the parish office",
-          () => (D("rep", -2), "I blamed the parish office for a baptism double booking."),
+          FL_I18N.L("CHURCH_ASK_THE_PASTOR_FOR_ADVICE"),
+          () => (D("speak", 2), We(e.sup, 2), FL_I18N.L("CHURCH_I_ASKED_MY_PASTOR_FOR")),
         ],
       ],
     }),
-    ze("rehearsal", ["deacon", "priest"], "b-family", "Wedding Wishes", {
+    ze("mixup", ["deacon", "priest"], "b-dove", FL_I18N.L("CHURCH_A_BAPTISM_MIX_UP"), {
       desc: () =>
-        "A couple wants their wedding Mass to include their favorite pop song and their dog as ring bearer.",
+        FL_I18N.L("CHURCH_TWO_FAMILIES_ARRIVE_FOR_BAPTISMS"),
       ch: (e) => [
         [
-          "Allow the dog, not the song",
-          () => (D("pub", 2), "I let a couple's dog be the ring bearer at their wedding."),
+          FL_I18N.L("CHURCH_BAPTIZE_BOTH_BABIES_TOGETHER"),
+          () => (D("pub", 3), FL_I18N.L("CHURCH_I_BAPTIZED_TWO_BABIES_IN")),
         ],
         [
-          "Allow both",
+          FL_I18N.L("CHURCH_HONOR_THE_FIRST_BOOKING"),
+          () => (D("pub", -1), FL_I18N.L("CHURCH_I_HONORED_THE_FIRST_BOOKING")),
+        ],
+        [
+          FL_I18N.L("CHURCH_BLAME_THE_PARISH_OFFICE"),
+          () => (D("rep", -2), FL_I18N.L("CHURCH_I_BLAMED_THE_PARISH_OFFICE")),
+        ],
+      ],
+    }),
+    ze("rehearsal", ["deacon", "priest"], "b-family", FL_I18N.L("CHURCH_WEDDING_WISHES"), {
+      desc: () =>
+        FL_I18N.L("CHURCH_A_COUPLE_WANTS_THEIR_WEDDING"),
+      ch: (e) => [
+        [
+          FL_I18N.L("CHURCH_ALLOW_THE_DOG_NOT_THE"),
+          () => (D("pub", 2), FL_I18N.L("CHURCH_I_LET_A_COUPLE_S")),
+        ],
+        [
+          FL_I18N.L("CHURCH_ALLOW_BOTH"),
           () =>
             Ue(0.6)
-              ? (D("pub", 4), "I let a couple have both their pop song and their dog at their wedding.")
-              : (We(e.sup, -5), "My bishop heard about the pop song at a wedding Mass and was not pleased."),
+              ? (D("pub", 4), FL_I18N.L("CHURCH_I_LET_A_COUPLE_HAVE"))
+              : (We(e.sup, -5), FL_I18N.L("CHURCH_MY_BISHOP_HEARD_ABOUT_THE")),
         ],
-        ["Refuse both", () => (D("rep", 1), D("pub", -2), "I refused a couple's unusual wedding requests.")],
+        [FL_I18N.L("CHURCH_REFUSE_BOTH"), () => (D("rep", 1), D("pub", -2), FL_I18N.L("CHURCH_I_REFUSED_A_COUPLE_S"))],
       ],
     }),
-    ze("sermon", ["priest"], "b-mic", "An Unforgettable Sermon", {
+    ze("sermon", ["priest"], "b-mic", FL_I18N.L("CHURCH_AN_UNFORGETTABLE_SERMON"), {
       desc: () =>
-        "Your Sunday sermon has drawn an unusually large congregation. Several parishioners approach you afterward to praise your message.",
+        FL_I18N.L("CHURCH_YOUR_SUNDAY_SERMON_HAS_DRAWN"),
       ch: (e) => [
         [
-          "Thank them humbly",
-          () => (D("rep", 4), D("pub", 3), "I humbly thanked parishioners who praised my sermon."),
+          FL_I18N.L("CHURCH_THANK_THEM_HUMBLY"),
+          () => (D("rep", 4), D("pub", 3), FL_I18N.L("CHURCH_I_HUMBLY_THANKED_PARISHIONERS_WHO")),
         ],
         [
-          "Take personal credit",
-          () => (D("pub", 1), D("rep", -3), "I took personal credit for my sermon's success."),
+          FL_I18N.L("CHURCH_TAKE_PERSONAL_CREDIT"),
+          () => (D("pub", 1), D("rep", -3), FL_I18N.L("CHURCH_I_TOOK_PERSONAL_CREDIT_FOR")),
         ],
         [
-          "Invite them to volunteer",
-          () => (D("pub", 5), "I invited parishioners who liked my sermon to volunteer."),
+          FL_I18N.L("CHURCH_INVITE_THEM_TO_VOLUNTEER"),
+          () => (D("pub", 5), FL_I18N.L("CHURCH_I_INVITED_PARISHIONERS_WHO_LIKED")),
         ],
-        ["Dismiss the compliments", () => (D("pub", -1), "I brushed off compliments about my sermon.")],
+        [FL_I18N.L("CHURCH_DISMISS_THE_COMPLIMENTS"), () => (D("pub", -1), FL_I18N.L("CHURCH_I_BRUSHED_OFF_COMPLIMENTS_ABOUT"))],
       ],
     }),
-    ze("donation", ["priest"], "b-money-bag", "A Generous Donation", {
+    ze("donation", ["priest"], "b-money-bag", FL_I18N.L("CHURCH_A_GENEROUS_DONATION"), {
       desc: () =>
-        `A wealthy parishioner has offered ${usd(localPrice(1e4 * rint(5, 30)))} to your church, but insists that the money be spent on a decorative renovation rather than helping struggling families.`,
+        FL_I18N.L("CHURCH_A_WEALTHY_PARISHIONER_HAS_OFFERED", { USD: usd(localPrice(1e4 * rint(5, 30))) }),
       ch: (e) => [
         [
-          "Accept the conditions",
+          FL_I18N.L("CHURCH_ACCEPT_THE_CONDITIONS"),
           () => (
             (e.funds = o((e.funds ?? 50) + 12)),
             D("pub", -3),
-            "I accepted a donation that could only be spent on decorations."
+            FL_I18N.L("CHURCH_I_ACCEPTED_A_DONATION_THAT")
           ),
         ],
         [
-          "Request a charitable allocation",
+          FL_I18N.L("CHURCH_REQUEST_A_CHARITABLE_ALLOCATION"),
           () =>
             Ue(0.5)
               ? (D("pub", 5),
                 (e.funds = o((e.funds ?? 50) + 8)),
-                "The donor agreed to give part of the money to struggling families.")
-              : "The donor refused to give anything to charity and withdrew the offer.",
+                FL_I18N.L("CHURCH_THE_DONOR_AGREED_TO_GIVE"))
+              : FL_I18N.L("CHURCH_THE_DONOR_REFUSED_TO_GIVE"),
         ],
         [
-          "Refuse the donation",
-          () => (D("rep", 2), "I refused a donation with conditions I couldn't accept."),
+          FL_I18N.L("CHURCH_REFUSE_THE_DONATION"),
+          () => (D("rep", 2), FL_I18N.L("CHURCH_I_REFUSED_A_DONATION_WITH")),
         ],
         [
-          "Ask the bishop for advice",
-          () => (We(e.sup, 3), `I asked ${e.sup.title} for advice about a donation.`),
+          FL_I18N.L("CHURCH_ASK_THE_BISHOP_FOR_ADVICE"),
+          () => (We(e.sup, 3), FL_I18N.L("CHURCH_I_ASKED_FOR_ADVICE_ABOUT", { TITLE: e.sup.title })),
         ],
       ],
     }),
-    ze("angry", ["priest"], "b-face-mad", "An Angry Parishioner", {
+    ze("angry", ["priest"], "b-face-mad", FL_I18N.L("CHURCH_AN_ANGRY_PARISHIONER"), {
       desc: () =>
-        "A parishioner confronts you after Mass, claiming that your latest sermon was offensive and demanding a public apology.",
+        FL_I18N.L("CHURCH_A_PARISHIONER_CONFRONTS_YOU_AFTER"),
       ch: (e) => [
         [
-          "Apologize sincerely",
-          () => (D("pub", 2), "I apologized to a parishioner who was offended by my sermon."),
+          FL_I18N.L("CHURCH_APOLOGIZE_SINCERELY"),
+          () => (D("pub", 2), FL_I18N.L("CHURCH_I_APOLOGIZED_TO_A_PARISHIONER")),
         ],
         [
-          "Explain your position",
+          FL_I18N.L("CHURCH_EXPLAIN_YOUR_POSITION"),
           () =>
             e.speak + rint(-30, 30) > 50
-              ? (D("pub", 3), "I explained my sermon, and the parishioner understood.")
-              : (D("pub", -2), "I tried to explain my sermon, but it only made things worse."),
+              ? (D("pub", 3), FL_I18N.L("CHURCH_I_EXPLAINED_MY_SERMON_AND"))
+              : (D("pub", -2), FL_I18N.L("CHURCH_I_TRIED_TO_EXPLAIN_MY")),
         ],
-        ["Refuse to apologize", () => (D("pub", -3), "I refused to apologize for my sermon.")],
+        [FL_I18N.L("CHURCH_REFUSE_TO_APOLOGIZE"), () => (D("pub", -3), FL_I18N.L("CHURCH_I_REFUSED_TO_APOLOGIZE_FOR"))],
         [
-          "Ask them to leave",
+          FL_I18N.L("CHURCH_ASK_THEM_TO_LEAVE"),
           () => (
             D("pub", -6),
             D("rep", -2),
-            "I asked an angry parishioner to leave the church. They wrote to the bishop."
+            FL_I18N.L("CHURCH_I_ASKED_AN_ANGRY_PARISHIONER")
           ),
         ],
       ],
     }),
-    ze("hospital", ["priest"], "b-hospital", "A Hospital Visit", {
+    ze("hospital", ["priest"], "b-hospital", FL_I18N.L("CHURCH_A_HOSPITAL_VISIT"), {
       desc: () =>
-        "A local hospital has requested your presence to offer spiritual comfort to a seriously ill patient who has asked to speak with a priest.",
+        FL_I18N.L("CHURCH_A_LOCAL_HOSPITAL_HAS_REQUESTED"),
       ch: (e) => [
         [
-          "Visit immediately",
-          () => (D("rep", 4), D("pub", 2), qe(-1), "I rushed to the hospital to comfort a dying patient."),
+          FL_I18N.L("CHURCH_VISIT_IMMEDIATELY"),
+          () => (D("rep", 4), D("pub", 2), qe(-1), FL_I18N.L("CHURCH_I_RUSHED_TO_THE_HOSPITAL")),
         ],
         [
-          "Arrange a later visit",
+          FL_I18N.L("CHURCH_ARRANGE_A_LATER_VISIT"),
           () =>
             Ue(0.7)
-              ? "I visited the patient in the hospital the next day."
-              : (qe(-5), "I arranged to visit the patient later, but he died before I could get there."),
+              ? FL_I18N.L("CHURCH_I_VISITED_THE_PATIENT_IN")
+              : (qe(-5), FL_I18N.L("CHURCH_I_ARRANGED_TO_VISIT_THE")),
         ],
-        ["Ask another priest to visit", () => "I asked another priest to visit the patient in the hospital."],
-        ["Refuse", () => (D("rep", -6), "I refused to visit a dying patient in the hospital.")],
+        [FL_I18N.L("CHURCH_ASK_ANOTHER_PRIEST_TO_VISIT"), () => FL_I18N.L("CHURCH_I_ASKED_ANOTHER_PRIEST_TO")],
+        [FL_I18N.L("MILEV_GENERAL_REFUSE"), () => (D("rep", -6), FL_I18N.L("CHURCH_I_REFUSED_TO_VISIT_A"))],
       ],
     }),
-    ze("crisis", ["priest"], "b-heart-broken", "A Crisis of Confidence", {
+    ze("crisis", ["priest"], "b-heart-broken", FL_I18N.L("CHURCH_A_CRISIS_OF_CONFIDENCE"), {
       desc: () =>
-        "After several exhausting months of parish responsibilities, you begin questioning whether you can continue serving your congregation.",
+        FL_I18N.L("CHURCH_AFTER_SEVERAL_EXHAUSTING_MONTHS_OF"),
       ch: (e) => [
-        ["Take time to rest", () => ((e.stress = o(e.stress - 25)), qe(4), "I took time off to rest.")],
+        [FL_I18N.L("CHURCH_TAKE_TIME_TO_REST"), () => ((e.stress = o(e.stress - 25)), qe(4), FL_I18N.L("CHURCH_I_TOOK_TIME_OFF_TO"))],
         [
-          "Consult your bishop",
+          FL_I18N.L("CHURCH_CONSULT_YOUR_BISHOP"),
           () =>
             Ue(0.6)
-              ? (We(e.sup, 4), qe(5), `${e.sup.title} helped me find my footing again.`)
-              : `${e.sup.title} listened, but did not have much to offer.`,
+              ? (We(e.sup, 4), qe(5), FL_I18N.L("CHURCH_HELPED_ME_FIND_MY_FOOTING", { TITLE: e.sup.title }))
+              : FL_I18N.L("CHURCH_LISTENED_BUT_DID_NOT_HAVE", { TITLE: e.sup.title }),
         ],
         [
-          "Continue working",
-          () => ((e.stress = o(e.stress + 15)), qe(-4), "I kept working through my exhaustion."),
+          FL_I18N.L("CHURCH_CONTINUE_WORKING"),
+          () => ((e.stress = o(e.stress + 15)), qe(-4), FL_I18N.L("CHURCH_I_KEPT_WORKING_THROUGH_MY")),
         ],
         [
-          "Request leave from ministry",
-          () => ((e.leave = state.age + 1), D("rep", -2), qe(6), "I requested a year's leave from ministry."),
+          FL_I18N.L("CHURCH_REQUEST_LEAVE_FROM_MINISTRY"),
+          () => ((e.leave = state.age + 1), D("rep", -2), qe(6), FL_I18N.L("CHURCH_I_REQUESTED_A_YEAR_S")),
         ],
       ],
     }),
-    ze("controversy", ["priest"], "b-newspaper", "Local Controversy", {
+    ze("controversy", ["priest"], "b-newspaper", FL_I18N.L("CHURCH_LOCAL_CONTROVERSY"), {
       cond: (e) => e.pastor,
       desc: () =>
-        "A local newspaper has published an article criticizing how your parish spends its donations. Reporters are requesting an explanation.",
+        FL_I18N.L("CHURCH_A_LOCAL_NEWSPAPER_HAS_PUBLISHED"),
       ch: (e) => [
         [
-          "Release transparent financial records",
+          FL_I18N.L("CHURCH_RELEASE_TRANSPARENT_FINANCIAL_RECORDS"),
           () =>
             (e.funds ?? 50) > 35
-              ? (D("pub", 6), "I released the parish's accounts. Everything was in order.")
+              ? (D("pub", 6), FL_I18N.L("CHURCH_I_RELEASED_THE_PARISH_S"))
               : (D("pub", -6),
                 e.scandals++,
-                "I released the parish's accounts, and they revealed real mismanagement."),
+                FL_I18N.L("CHURCH_I_RELEASED_THE_PARISH_S_2")),
         ],
         [
-          "Hold a meeting with parishioners",
+          FL_I18N.L("CHURCH_HOLD_A_MEETING_WITH_PARISHIONERS"),
           () =>
             Ue(0.6)
-              ? (D("pub", 3), "I held a parish meeting and won back people's trust.")
-              : "The parish meeting turned into a shouting match.",
+              ? (D("pub", 3), FL_I18N.L("CHURCH_I_HELD_A_PARISH_MEETING"))
+              : FL_I18N.L("CHURCH_THE_PARISH_MEETING_TURNED_INTO"),
         ],
-        ["Refuse to comment", () => (D("pub", -5), "I refused to comment on my parish's finances.")],
+        [FL_I18N.L("CHURCH_REFUSE_TO_COMMENT"), () => (D("pub", -5), FL_I18N.L("CHURCH_I_REFUSED_TO_COMMENT_ON"))],
         [
-          "Ask the diocese to respond",
-          () => (We(e.sup, -2), "I let the diocese answer the newspaper for me."),
+          FL_I18N.L("CHURCH_ASK_THE_DIOCESE_TO_RESPOND"),
+          () => (We(e.sup, -2), FL_I18N.L("CHURCH_I_LET_THE_DIOCESE_ANSWER")),
         ],
       ],
     }),
-    ze("festival", ["priest"], "b-bread", "Parish Festival", {
+    ze("festival", ["priest"], "b-bread", FL_I18N.L("CHURCH_PARISH_FESTIVAL"), {
       desc: () =>
-        "The parish festival is this weekend: food stalls, a raffle, live music and a bouncy castle for the kids.",
+        FL_I18N.L("CHURCH_THE_PARISH_FESTIVAL_IS_THIS"),
       ch: (e) => [
         [
-          "Run the raffle yourself",
+          FL_I18N.L("CHURCH_RUN_THE_RAFFLE_YOURSELF"),
           () =>
             Ue(0.7)
               ? ((e.funds = o((e.funds ?? 50) + 6)),
                 D("pub", 3),
-                "I ran the parish raffle and raised a lot of money.")
-              : "I ran the parish raffle and accidentally drew my own ticket. Awkward.",
+                FL_I18N.L("CHURCH_I_RAN_THE_PARISH_RAFFLE"))
+              : FL_I18N.L("CHURCH_I_RAN_THE_PARISH_RAFFLE_2"),
         ],
         [
-          "Work the grill",
-          () => (D("pub", 4), qe(3), "I flipped burgers at the parish festival all afternoon."),
+          FL_I18N.L("CHURCH_WORK_THE_GRILL"),
+          () => (D("pub", 4), qe(3), FL_I18N.L("CHURCH_I_FLIPPED_BURGERS_AT_THE")),
         ],
         [
-          "Let the volunteers handle it",
-          () => (D("pub", -1), "I let the volunteers run the parish festival."),
+          FL_I18N.L("CHURCH_LET_THE_VOLUNTEERS_HANDLE_IT"),
+          () => (D("pub", -1), FL_I18N.L("CHURCH_I_LET_THE_VOLUNTEERS_RUN")),
         ],
       ],
     }),
-    ze("roof", ["priest"], "b-church", "The Leaking Roof", {
+    ze("roof", ["priest"], "b-church", FL_I18N.L("CHURCH_THE_LEAKING_ROOF"), {
       desc: () =>
-        `Rain is pouring through the church roof onto the altar. The repairs will cost ${usd(localPrice(85e3))}.`,
+        FL_I18N.L("CHURCH_RAIN_IS_POURING_THROUGH_THE", { USD: usd(localPrice(85e3)) }),
       ch: (e) => [
         [
-          "Launch a fundraising campaign",
+          FL_I18N.L("CHURCH_LAUNCH_A_FUNDRAISING_CAMPAIGN"),
           () =>
             Ue(0.55 + e.pub / 300)
-              ? (D("pub", 4), "Parishioners raised enough money to fix the church roof.")
-              : "The roof fundraiser fell short. We put buckets under the leaks.",
+              ? (D("pub", 4), FL_I18N.L("CHURCH_PARISHIONERS_RAISED_ENOUGH_MONEY_TO"))
+              : FL_I18N.L("CHURCH_THE_ROOF_FUNDRAISER_FELL_SHORT"),
         ],
         [
-          "Ask the diocese for help",
+          FL_I18N.L("CHURCH_ASK_THE_DIOCESE_FOR_HELP"),
           () =>
             Ue(0.5)
-              ? (We(e.sup, 1), "The diocese paid to fix our church roof.")
-              : (We(e.sup, -2), "The diocese said it had no money for our roof."),
+              ? (We(e.sup, 1), FL_I18N.L("CHURCH_THE_DIOCESE_PAID_TO_FIX"))
+              : (We(e.sup, -2), FL_I18N.L("CHURCH_THE_DIOCESE_SAID_IT_HAD")),
         ],
         [
-          "Patch it yourself",
+          FL_I18N.L("CHURCH_PATCH_IT_YOURSELF"),
           () =>
             Ue(0.4)
-              ? (qe(3), "I climbed up and patched the church roof myself.")
-              : (Ge(-12), "I fell off the church roof while trying to patch it."),
+              ? (qe(3), FL_I18N.L("CHURCH_I_CLIMBED_UP_AND_PATCHED"))
+              : (Ge(-12), FL_I18N.L("CHURCH_I_FELL_OFF_THE_CHURCH")),
         ],
       ],
     }),
-    ze("youth", ["priest"], "b-family", "The Youth Group", {
+    ze("youth", ["priest"], "b-family", FL_I18N.L("CHURCH_THE_YOUTH_GROUP"), {
       desc: () =>
-        "Only three teenagers showed up to youth group this month. The parish council wants to cancel it.",
+        FL_I18N.L("CHURCH_ONLY_THREE_TEENAGERS_SHOWED_UP"),
       ch: (e) => [
         [
-          "Start a basketball night",
-          () => (D("pub", 4), "I started a parish basketball night, and the youth group grew."),
+          FL_I18N.L("CHURCH_START_A_BASKETBALL_NIGHT"),
+          () => (D("pub", 4), FL_I18N.L("CHURCH_I_STARTED_A_PARISH_BASKETBALL")),
         ],
-        ["Let it end", () => (D("pub", -2), "I let the parish youth group close.")],
+        [FL_I18N.L("CHURCH_LET_IT_END"), () => (D("pub", -2), FL_I18N.L("CHURCH_I_LET_THE_PARISH_YOUTH"))],
         [
-          "Bring in a guest speaker",
+          FL_I18N.L("CHURCH_BRING_IN_A_GUEST_SPEAKER"),
           () =>
             Ue(0.5)
-              ? (D("pub", 3), "A guest speaker drew a big crowd of teenagers to youth group.")
-              : "The guest speaker was so boring that even the three regulars stopped coming.",
+              ? (D("pub", 3), FL_I18N.L("CHURCH_A_GUEST_SPEAKER_DREW_A"))
+              : FL_I18N.L("CHURCH_THE_GUEST_SPEAKER_WAS_SO"),
         ],
       ],
     }),
-    ze("seal", ["priest", "bishop"], "b-prayer-beads", "The Seal of Confession", {
+    ze("seal", ["priest", "bishop"], "b-prayer-beads", FL_I18N.L("CHURCH_THE_SEAL_OF_CONFESSION"), {
       desc: () =>
-        "A police detective asks you to reveal what a suspect said to you in confession. You know the seal of confession is absolute.",
+        FL_I18N.L("CHURCH_A_POLICE_DETECTIVE_ASKS_YOU"),
       ch: (e) => [
         [
-          "Refuse firmly",
-          () => (D("rep", 5), D("pub", -1), "I refused to break the seal of confession for the police."),
+          FL_I18N.L("MILEV_GREENBERETS_REFUSE_FIRMLY"),
+          () => (D("rep", 5), D("pub", -1), FL_I18N.L("CHURCH_I_REFUSED_TO_BREAK_THE")),
         ],
         [
-          "Encourage the suspect to turn himself in",
+          FL_I18N.L("CHURCH_ENCOURAGE_THE_SUSPECT_TO_TURN"),
           () =>
             Ue(0.4)
               ? (D("pub", 4),
-                "Without breaking the seal, I persuaded a man to turn himself in to the police.")
-              : "I urged a penitent to turn himself in. He never came back.",
+                FL_I18N.L("CHURCH_WITHOUT_BREAKING_THE_SEAL_I"))
+              : FL_I18N.L("CHURCH_I_URGED_A_PENITENT_TO"),
         ],
         [
-          "Consult a canon lawyer",
-          () => (D("theo", 2), "I consulted a canon lawyer about the seal of confession."),
+          FL_I18N.L("CHURCH_CONSULT_A_CANON_LAWYER"),
+          () => (D("theo", 2), FL_I18N.L("CHURCH_I_CONSULTED_A_CANON_LAWYER")),
         ],
       ],
     }),
-    ze("choir", ["priest"], "b-mic", "The Choir Director Quits", {
+    ze("choir", ["priest"], "b-mic", FL_I18N.L("CHURCH_THE_CHOIR_DIRECTOR_QUITS"), {
       desc: () =>
-        "Your choir director of 30 years has quit after an argument with the organist. Sunday Mass is in two days.",
+        FL_I18N.L("CHURCH_YOUR_CHOIR_DIRECTOR_OF_30"),
       ch: (e) => [
         [
-          "Lead the singing yourself",
+          FL_I18N.L("CHURCH_LEAD_THE_SINGING_YOURSELF"),
           () =>
             Ue(0.5)
-              ? (D("pub", 3), qe(2), "I led the singing at Mass myself. It went surprisingly well.")
-              : "I led the singing at Mass myself. It was a disaster.",
+              ? (D("pub", 3), qe(2), FL_I18N.L("CHURCH_I_LED_THE_SINGING_AT"))
+              : FL_I18N.L("CHURCH_I_LED_THE_SINGING_AT_2"),
         ],
         [
-          "Mediate between them",
+          FL_I18N.L("CHURCH_MEDIATE_BETWEEN_THEM"),
           () =>
             Ue(0.55)
-              ? (D("rep", 3), "I made peace between the choir director and the organist.")
-              : "My attempt to make peace between the choir director and the organist failed.",
+              ? (D("rep", 3), FL_I18N.L("CHURCH_I_MADE_PEACE_BETWEEN_THE"))
+              : FL_I18N.L("CHURCH_MY_ATTEMPT_TO_MAKE_PEACE"),
         ],
-        ["Hire a new director", () => ((e.funds = o((e.funds ?? 50) - 4)), "I hired a new choir director.")],
+        [FL_I18N.L("CHURCH_HIRE_A_NEW_DIRECTOR"), () => ((e.funds = o((e.funds ?? 50) - 4)), FL_I18N.L("CHURCH_I_HIRED_A_NEW_CHOIR"))],
       ],
     }),
-    ze("celeb", ["priest"], "b-family", "A Celebrity Wedding", {
+    ze("celeb", ["priest"], "b-family", FL_I18N.L("CHURCH_A_CELEBRITY_WEDDING"), {
       desc: () =>
-        "A famous actor wants to get married in your church with no other parishioners allowed in, and offers a large donation for the privilege.",
+        FL_I18N.L("CHURCH_A_FAMOUS_ACTOR_WANTS_TO"),
       ch: (e) => [
         [
-          "Agree to a private ceremony",
+          FL_I18N.L("CHURCH_AGREE_TO_A_PRIVATE_CEREMONY"),
           () => (
             (e.funds = o((e.funds ?? 50) + 10)),
             D("pub", -3),
-            "I married a famous actor in a private ceremony at my church."
+            FL_I18N.L("CHURCH_I_MARRIED_A_FAMOUS_ACTOR")
           ),
         ],
         [
-          "Insist the church stays open",
-          () => (D("rep", 3), "I told a famous actor the church would stay open during his wedding."),
+          FL_I18N.L("CHURCH_INSIST_THE_CHURCH_STAYS_OPEN"),
+          () => (D("rep", 3), FL_I18N.L("CHURCH_I_TOLD_A_FAMOUS_ACTOR")),
         ],
         [
-          "Turn them away",
-          () => (D("pub", -1), "I turned away a famous actor who wanted a private wedding."),
-        ],
-      ],
-    }),
-    ze("midnight", ["priest"], "b-candle", "Midnight Mass", {
-      desc: () =>
-        "It's Christmas Eve. The church is packed with people you have never seen before, many of whom haven't been to Mass in years.",
-      ch: (e) => [
-        [
-          "Welcome them warmly",
-          () => (D("pub", 5), "I warmly welcomed everyone at Christmas Midnight Mass."),
-        ],
-        [
-          "Gently remind them to come back",
-          () => (D("pub", 2), "I gently invited the Christmas crowd to come back during the year."),
-        ],
-        [
-          "Scold them for only coming at Christmas",
-          () => (D("pub", -6), "I scolded the once-a-year crowd at Christmas Midnight Mass."),
+          FL_I18N.L("CHURCH_TURN_THEM_AWAY"),
+          () => (D("pub", -1), FL_I18N.L("CHURCH_I_TURNED_AWAY_A_FAMOUS")),
         ],
       ],
     }),
-    ze("exorcism", ["priest"], "b-latin-cross", "A Strange Request", {
+    ze("midnight", ["priest"], "b-candle", FL_I18N.L("CHURCH_MIDNIGHT_MASS"), {
       desc: () =>
-        "A frightened family insists their teenage son is possessed and begs you to perform an exorcism.",
+        FL_I18N.L("CHURCH_IT_S_CHRISTMAS_EVE_THE"),
       ch: (e) => [
         [
-          "Refer them to the diocesan exorcist",
-          () => (D("rep", 3), "I referred a frightened family to the diocesan exorcist."),
+          FL_I18N.L("CHURCH_WELCOME_THEM_WARMLY"),
+          () => (D("pub", 5), FL_I18N.L("CHURCH_I_WARMLY_WELCOMED_EVERYONE_AT")),
         ],
         [
-          "Suggest a doctor first",
+          FL_I18N.L("CHURCH_GENTLY_REMIND_THEM_TO_COME"),
+          () => (D("pub", 2), FL_I18N.L("CHURCH_I_GENTLY_INVITED_THE_CHRISTMAS")),
+        ],
+        [
+          FL_I18N.L("CHURCH_SCOLD_THEM_FOR_ONLY_COMING"),
+          () => (D("pub", -6), FL_I18N.L("CHURCH_I_SCOLDED_THE_ONCE_A")),
+        ],
+      ],
+    }),
+    ze("exorcism", ["priest"], "b-latin-cross", FL_I18N.L("CHURCH_A_STRANGE_REQUEST"), {
+      desc: () =>
+        FL_I18N.L("CHURCH_A_FRIGHTENED_FAMILY_INSISTS_THEIR"),
+      ch: (e) => [
+        [
+          FL_I18N.L("CHURCH_REFER_THEM_TO_THE_DIOCESAN"),
+          () => (D("rep", 3), FL_I18N.L("CHURCH_I_REFERRED_A_FRIGHTENED_FAMILY")),
+        ],
+        [
+          FL_I18N.L("CHURCH_SUGGEST_A_DOCTOR_FIRST"),
           () => (
             D("rep", 2),
             D("pub", 2),
-            "I urged a family to have their son seen by a doctor first. He was treated for an illness."
+            FL_I18N.L("CHURCH_I_URGED_A_FAMILY_TO")
           ),
         ],
         [
-          "Try it yourself",
-          () => (D("rep", -6), "I tried to perform an exorcism without the bishop's permission."),
+          FL_I18N.L("CHURCH_TRY_IT_YOURSELF"),
+          () => (D("rep", -6), FL_I18N.L("CHURCH_I_TRIED_TO_PERFORM_AN")),
         ],
       ],
     }),
-    ze("interfaith", ["priest", "bishop", "archbishop"], "b-handshake", "An Interfaith Invitation", {
+    ze("interfaith", ["priest", "bishop", "archbishop"], "b-handshake", FL_I18N.L("CHURCH_AN_INTERFAITH_INVITATION"), {
       desc: () =>
-        `The local ${any(["imam", "rabbi", "Lutheran pastor", "Hindu temple priest"])} invites you to speak at a gathering for peace between religions.`,
+        FL_I18N.L("CHURCH_THE_LOCAL_INVITES_YOU_TO", { ANY: any(["imam", "rabbi", FL_I18N.L("CHURCH_LUTHERAN_PASTOR"), FL_I18N.L("CHURCH_HINDU_TEMPLE_PRIEST")]) }),
       ch: (e) => [
-        ["Accept and speak", () => (D("pub", 5), "I spoke at an interfaith gathering for peace.")],
-        ["Attend but don't speak", () => (D("pub", 2), "I attended an interfaith gathering.")],
-        ["Decline", () => (D("pub", -2), "I declined an invitation to an interfaith gathering.")],
+        [FL_I18N.L("CHURCH_ACCEPT_AND_SPEAK"), () => (D("pub", 5), FL_I18N.L("CHURCH_I_SPOKE_AT_AN_INTERFAITH"))],
+        [FL_I18N.L("CHURCH_ATTEND_BUT_DON_T_SPEAK"), () => (D("pub", 2), FL_I18N.L("CHURCH_I_ATTENDED_AN_INTERFAITH_GATHERING"))],
+        [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), () => (D("pub", -2), FL_I18N.L("CHURCH_I_DECLINED_AN_INVITATION_TO"))],
       ],
     }),
-    ze("vocation", ["priest"], "rank-seminarian", "A Young Vocation", {
+    ze("vocation", ["priest"], "rank-seminarian", FL_I18N.L("CHURCH_A_YOUNG_VOCATION"), {
       desc: () =>
-        "A teenager from your parish tells you he is thinking about becoming a priest, but his parents are against it.",
+        FL_I18N.L("CHURCH_A_TEENAGER_FROM_YOUR_PARISH"),
       ch: (e) => [
         [
-          "Encourage him",
-          () => (D("rep", 4), "I encouraged a teenager who is thinking about the priesthood."),
+          FL_I18N.L("CHURCH_ENCOURAGE_HIM"),
+          () => (D("rep", 4), FL_I18N.L("CHURCH_I_ENCOURAGED_A_TEENAGER_WHO")),
         ],
         [
-          "Tell him to finish school first",
-          () => (D("rep", 1), "I told a teenager to finish school before thinking about the seminary."),
+          FL_I18N.L("CHURCH_TELL_HIM_TO_FINISH_SCHOOL"),
+          () => (D("rep", 1), FL_I18N.L("CHURCH_I_TOLD_A_TEENAGER_TO")),
         ],
         [
-          "Talk to his parents",
+          FL_I18N.L("CHURCH_TALK_TO_HIS_PARENTS"),
           () =>
             Ue(0.5)
-              ? (D("pub", 3), "I talked to a teenager's parents about his vocation, and they came around.")
+              ? (D("pub", 3), FL_I18N.L("CHURCH_I_TALKED_TO_A_TEENAGER"))
               : (D("pub", -2),
-                "A teenager's parents were furious that I talked to them about the priesthood."),
+                FL_I18N.L("CHURCH_A_TEENAGER_S_PARENTS_WERE")),
         ],
       ],
     }),
-    ze("missing", ["priest"], "b-money-bag", "Missing Money", {
+    ze("missing", ["priest"], "b-money-bag", FL_I18N.L("FAMILY_EVENTS_MISSING_MONEY"), {
       desc: () =>
-        "The weekly collection is short by a large amount, and the parish secretary has been acting nervous.",
+        FL_I18N.L("CHURCH_THE_WEEKLY_COLLECTION_IS_SHORT"),
       ch: (e) => [
         [
-          "Speak to her privately",
+          FL_I18N.L("CHURCH_SPEAK_TO_HER_PRIVATELY"),
           () =>
             Ue(0.6)
               ? (D("rep", 3),
-                "The parish secretary confessed to taking money for her sick child. We worked out a plan to repay it.")
-              : "The parish secretary denied everything. The money never turned up.",
+                FL_I18N.L("CHURCH_THE_PARISH_SECRETARY_CONFESSED_TO"))
+              : FL_I18N.L("CHURCH_THE_PARISH_SECRETARY_DENIED_EVERYTHING"),
         ],
-        ["Call the police", () => (D("pub", -2), "I called the police about missing collection money.")],
+        [FL_I18N.L("WORK_EVENTS_CALL_THE_POLICE"), () => (D("pub", -2), FL_I18N.L("CHURCH_I_CALLED_THE_POLICE_ABOUT"))],
         [
-          "Cover the loss quietly",
+          FL_I18N.L("CHURCH_COVER_THE_LOSS_QUIETLY"),
           () => (
-            Fe(-localPrice(1500)), "I quietly covered the missing collection money out of my own pocket."
+            Fe(-localPrice(1500)), FL_I18N.L("CHURCH_I_QUIETLY_COVERED_THE_MISSING")
           ),
         ],
       ],
     });
   const Ze = ["bishop", "archbishop"];
-  ze("debt", Ze, "b-classical-building", "A Diocese in Debt", {
+  ze("debt", Ze, "b-classical-building", FL_I18N.L("CHURCH_A_DIOCESE_IN_DEBT"), {
     desc: () =>
-      "Financial reports reveal that several parishes in your diocese are struggling with serious debt. Your advisors urge you to act.",
+      FL_I18N.L("CHURCH_FINANCIAL_REPORTS_REVEAL_THAT_SEVERAL"),
     ch: (e) => [
       [
-        "Reduce unnecessary spending",
+        FL_I18N.L("CHURCH_REDUCE_UNNECESSARY_SPENDING"),
         () => (
           (e.funds = o((e.funds ?? 50) + 10)),
           (e.morale = o((e.morale ?? 50) - 4)),
-          "I cut unnecessary spending in my diocese."
+          FL_I18N.L("CHURCH_I_CUT_UNNECESSARY_SPENDING_IN")
         ),
       ],
       [
-        "Organize fundraising",
+        FL_I18N.L("CHURCH_ORGANIZE_FUNDRAISING"),
         () =>
           Ue(0.5 + e.pub / 250)
             ? ((e.funds = o((e.funds ?? 50) + 12)),
               D("pub", 3),
-              "A diocese-wide fundraising campaign paid off the parishes' debts.")
-            : "Our fundraising campaign brought in very little.",
+              FL_I18N.L("CHURCH_A_DIOCESE_WIDE_FUNDRAISING_CAMPAIGN"))
+            : FL_I18N.L("CHURCH_OUR_FUNDRAISING_CAMPAIGN_BROUGHT_IN"),
       ],
       [
-        "Request Vatican assistance",
+        FL_I18N.L("CHURCH_REQUEST_VATICAN_ASSISTANCE"),
         () =>
           Ue(0.35)
-            ? ((e.funds = o((e.funds ?? 50) + 15)), "The Vatican sent emergency funds to my diocese.")
-            : (D("infl", -2), "The Vatican told me to solve my diocese's debt problems myself."),
+            ? ((e.funds = o((e.funds ?? 50) + 15)), FL_I18N.L("CHURCH_THE_VATICAN_SENT_EMERGENCY_FUNDS"))
+            : (D("infl", -2), FL_I18N.L("CHURCH_THE_VATICAN_TOLD_ME_TO")),
       ],
       [
-        "Ignore the problem",
-        () => ((e.funds = o((e.funds ?? 50) - 10)), D("rep", -4), "I ignored my diocese's debt problems."),
+        FL_I18N.L("CHURCH_IGNORE_THE_PROBLEM"),
+        () => ((e.funds = o((e.funds ?? 50) - 10)), D("rep", -4), FL_I18N.L("CHURCH_I_IGNORED_MY_DIOCESE_S")),
       ],
     ],
   }),
-    ze("priests", Ze, "b-handshake", "Disagreement Among Priests", {
+    ze("priests", Ze, "b-handshake", FL_I18N.L("CHURCH_DISAGREEMENT_AMONG_PRIESTS"), {
       desc: () =>
-        "Two priests in your diocese have become involved in a bitter disagreement over parish responsibilities, and both are demanding that you intervene.",
+        FL_I18N.L("CHURCH_TWO_PRIESTS_IN_YOUR_DIOCESE"),
       ch: (e) => [
         [
-          "Mediate the disagreement",
+          FL_I18N.L("CHURCH_MEDIATE_THE_DISAGREEMENT"),
           () =>
             Ue(0.6)
               ? ((e.morale = o((e.morale ?? 50) + 6)),
-                "I mediated between two feuding priests, and they made peace.")
-              : "My mediation between two feuding priests went nowhere.",
+                FL_I18N.L("CHURCH_I_MEDIATED_BETWEEN_TWO_FEUDING"))
+              : FL_I18N.L("CHURCH_MY_MEDIATION_BETWEEN_TWO_FEUDING"),
         ],
         [
-          "Reassign one priest",
+          FL_I18N.L("CHURCH_REASSIGN_ONE_PRIEST"),
           () => (
-            (e.morale = o((e.morale ?? 50) - 2)), "I reassigned one of two feuding priests to another parish."
+            (e.morale = o((e.morale ?? 50) - 2)), FL_I18N.L("CHURCH_I_REASSIGNED_ONE_OF_TWO")
           ),
         ],
         [
-          "Issue formal warnings",
+          FL_I18N.L("CHURCH_ISSUE_FORMAL_WARNINGS"),
           () => (
             D("rep", 2),
             (e.morale = o((e.morale ?? 50) - 5)),
-            "I issued formal warnings to two feuding priests."
+            FL_I18N.L("CHURCH_I_ISSUED_FORMAL_WARNINGS_TO")
           ),
         ],
         [
-          "Ignore them",
+          FL_I18N.L("KID_EVENTS_IGNORE_THEM"),
           () => (
-            (e.morale = o((e.morale ?? 50) - 6)), "I ignored two feuding priests. Their feud got worse."
+            (e.morale = o((e.morale ?? 50) - 6)), FL_I18N.L("CHURCH_I_IGNORED_TWO_FEUDING_PRIESTS")
           ),
         ],
       ],
     }),
-    ze("intlinvite", Ze, "b-earth", "An International Invitation", {
+    ze("intlinvite", Ze, "b-earth", FL_I18N.L("CHURCH_AN_INTERNATIONAL_INVITATION"), {
       desc: () =>
-        "You have been invited to attend an international gathering of Catholic bishops to discuss the future of the Church.",
+        FL_I18N.L("CHURCH_YOU_HAVE_BEEN_INVITED_TO"),
       ch: (e) => [
         [
-          "Attend and deliver a speech",
+          FL_I18N.L("CHURCH_ATTEND_AND_DELIVER_A_SPEECH"),
           () =>
             e.speak + rint(-20, 30) > 50
               ? (D("infl", 6),
                 D("pub", 2),
-                "I gave a well-received speech at an international gathering of bishops.")
-              : (D("infl", 1), "My speech at the international gathering of bishops was politely ignored."),
+                FL_I18N.L("CHURCH_I_GAVE_A_WELL_RECEIVED"))
+              : (D("infl", 1), FL_I18N.L("CHURCH_MY_SPEECH_AT_THE_INTERNATIONAL")),
         ],
-        ["Attend quietly", () => (D("infl", 3), "I attended an international gathering of bishops.")],
-        ["Send a representative", () => "I sent a representative to an international gathering of bishops."],
+        [FL_I18N.L("CHURCH_ATTEND_QUIETLY"), () => (D("infl", 3), FL_I18N.L("CHURCH_I_ATTENDED_AN_INTERNATIONAL_GATHERING_2"))],
+        [FL_I18N.L("CHURCH_SEND_A_REPRESENTATIVE"), () => FL_I18N.L("CHURCH_I_SENT_A_REPRESENTATIVE_TO")],
         [
-          "Decline",
-          () => (D("infl", -2), "I declined an invitation to an international gathering of bishops."),
+          FL_I18N.L("MILEV_GREENBERETS_DECLINE"),
+          () => (D("infl", -2), FL_I18N.L("CHURCH_I_DECLINED_AN_INVITATION_TO_2")),
         ],
       ],
     }),
-    ze("closing", Ze, "b-church", "Closing a Parish", {
+    ze("closing", Ze, "b-church", FL_I18N.L("CHURCH_CLOSING_A_PARISH"), {
       desc: () =>
-        `Attendance at ${any(R)} Parish has fallen to a few dozen people. Keeping it open costs the diocese a fortune.`,
+        FL_I18N.L("CHURCH_ATTENDANCE_AT_PARISH_HAS_FALLEN", { ANY: any(R) }),
       ch: (e) => [
         [
-          "Close it",
+          FL_I18N.L("CHURCH_CLOSE_IT"),
           () => (
             (e.funds = o((e.funds ?? 50) + 8)),
             D("pub", -6),
-            "I closed a dying parish. Its last parishioners were heartbroken."
+            FL_I18N.L("CHURCH_I_CLOSED_A_DYING_PARISH")
           ),
         ],
         [
-          "Merge it with a neighbor",
+          FL_I18N.L("CHURCH_MERGE_IT_WITH_A_NEIGHBOR"),
           () => (
             (e.funds = o((e.funds ?? 50) + 4)),
             D("pub", -2),
-            "I merged a dying parish with a neighboring one."
+            FL_I18N.L("CHURCH_I_MERGED_A_DYING_PARISH")
           ),
         ],
         [
-          "Keep it open",
-          () => ((e.funds = o((e.funds ?? 50) - 6)), D("pub", 3), "I kept a struggling parish open."),
+          FL_I18N.L("CHURCH_KEEP_IT_OPEN"),
+          () => ((e.funds = o((e.funds ?? 50) - 6)), D("pub", 3), FL_I18N.L("CHURCH_I_KEPT_A_STRUGGLING_PARISH")),
         ],
       ],
     }),
-    ze("shortage", Ze, "rank-seminarian", "Too Few Priests", {
+    ze("shortage", Ze, "rank-seminarian", FL_I18N.L("CHURCH_TOO_FEW_PRIESTS"), {
       desc: () =>
-        "Your diocese has only two seminarians this year. Several parishes have no priest of their own.",
+        FL_I18N.L("CHURCH_YOUR_DIOCESE_HAS_ONLY_TWO"),
       ch: (e) => [
         [
-          "Launch a vocations campaign",
+          FL_I18N.L("CHURCH_LAUNCH_A_VOCATIONS_CAMPAIGN"),
           () =>
             Ue(0.5)
-              ? (D("rep", 4), "My vocations campaign brought several young men to the seminary.")
-              : "My vocations campaign did not inspire anyone.",
+              ? (D("rep", 4), FL_I18N.L("CHURCH_MY_VOCATIONS_CAMPAIGN_BROUGHT_SEVERAL"))
+              : FL_I18N.L("CHURCH_MY_VOCATIONS_CAMPAIGN_DID_NOT"),
         ],
         [
-          "Invite priests from abroad",
+          FL_I18N.L("CHURCH_INVITE_PRIESTS_FROM_ABROAD"),
           () => (
-            (e.morale = o((e.morale ?? 50) + 3)), "I invited priests from abroad to serve in my diocese."
+            (e.morale = o((e.morale ?? 50) + 3)), FL_I18N.L("CHURCH_I_INVITED_PRIESTS_FROM_ABROAD")
           ),
         ],
         [
-          "Train lay ministers",
-          () => (D("pub", 3), "I trained lay ministers to lead services in parishes without a priest."),
+          FL_I18N.L("CHURCH_TRAIN_LAY_MINISTERS"),
+          () => (D("pub", 3), FL_I18N.L("CHURCH_I_TRAINED_LAY_MINISTERS_TO")),
         ],
       ],
     }),
-    ze("cathedral", Ze, "b-classical-building", "Cathedral Restoration", {
+    ze("cathedral", Ze, "b-classical-building", FL_I18N.L("CHURCH_CATHEDRAL_RESTORATION"), {
       desc: () =>
-        `The cathedral's centuries-old frescoes are crumbling. Restoring them will cost ${usd(localPrice(25e5))}.`,
+        FL_I18N.L("CHURCH_THE_CATHEDRAL_S_CENTURIES_OLD", { USD: usd(localPrice(25e5)) }),
       ch: (e) => [
         [
-          "Launch a restoration appeal",
+          FL_I18N.L("CHURCH_LAUNCH_A_RESTORATION_APPEAL"),
           () =>
             Ue(0.5)
-              ? (D("pub", 5), "Donations poured in and the cathedral frescoes were restored.")
+              ? (D("pub", 5), FL_I18N.L("CHURCH_DONATIONS_POURED_IN_AND_THE"))
               : ((e.funds = o((e.funds ?? 50) - 6)),
-                "The restoration appeal fell short, and the diocese covered the rest."),
+                FL_I18N.L("CHURCH_THE_RESTORATION_APPEAL_FELL_SHORT")),
         ],
         [
-          "Seek government heritage funds",
+          FL_I18N.L("CHURCH_SEEK_GOVERNMENT_HERITAGE_FUNDS"),
           () =>
             Ue(0.5)
-              ? "The government paid to restore the cathedral as a national monument."
-              : "The government turned down our request for heritage funds.",
+              ? FL_I18N.L("CHURCH_THE_GOVERNMENT_PAID_TO_RESTORE")
+              : FL_I18N.L("CHURCH_THE_GOVERNMENT_TURNED_DOWN_OUR"),
         ],
         [
-          "Spend the money on the poor instead",
+          FL_I18N.L("CHURCH_SPEND_THE_MONEY_ON_THE"),
           () => (
             D("pub", 4),
             D("rep", -1),
-            "I chose to spend the money on the poor instead of restoring the cathedral."
+            FL_I18N.L("CHURCH_I_CHOSE_TO_SPEND_THE")
           ),
         ],
       ],
     }),
-    ze("allegation", Ze, "b-gavel", "A Serious Allegation", {
+    ze("allegation", Ze, "b-gavel", FL_I18N.L("CHURCH_A_SERIOUS_ALLEGATION"), {
       desc: () =>
-        "A parishioner has reported serious misconduct by one of your priests. The accusation is credible.",
+        FL_I18N.L("CHURCH_A_PARISHIONER_HAS_REPORTED_SERIOUS"),
       ch: (e) => [
         [
-          "Report it to the civil authorities",
+          FL_I18N.L("CHURCH_REPORT_IT_TO_THE_CIVIL"),
           () => (
             D("rep", 4),
             D("pub", 4),
-            "I reported a credible accusation against one of my priests to the police and removed him from ministry."
+            FL_I18N.L("CHURCH_I_REPORTED_A_CREDIBLE_ACCUSATION")
           ),
         ],
         [
-          "Investigate internally first",
+          FL_I18N.L("CHURCH_INVESTIGATE_INTERNALLY_FIRST"),
           () =>
             Ue(0.5)
-              ? (D("rep", -2), "I investigated an accusation internally before going to the police.")
+              ? (D("rep", -2), FL_I18N.L("CHURCH_I_INVESTIGATED_AN_ACCUSATION_INTERNALLY"))
               : (e.scandals++,
                 D("pub", -12),
-                "I tried to handle an accusation internally, and the press accused me of a cover-up."),
+                FL_I18N.L("CHURCH_I_TRIED_TO_HANDLE_AN")),
         ],
         [
-          "Move the priest to another parish",
+          FL_I18N.L("CHURCH_MOVE_THE_PRIEST_TO_ANOTHER"),
           () => (
             e.scandals++,
             D("pub", -15),
             D("rep", -10),
-            "I quietly moved an accused priest to another parish. It became a major scandal."
+            FL_I18N.L("CHURCH_I_QUIETLY_MOVED_AN_ACCUSED")
           ),
         ],
       ],
     }),
-    ze("press", Ze, "b-newspaper", "The Press Conference", {
-      desc: () => "Reporters want your reaction to a new national law that the Church strongly opposes.",
+    ze("press", Ze, "b-newspaper", FL_I18N.L("CHURCH_THE_PRESS_CONFERENCE"), {
+      desc: () => FL_I18N.L("CHURCH_REPORTERS_WANT_YOUR_REACTION_TO"),
       ch: (e) => [
         [
-          "Give a careful statement",
-          () => (D("pub", 2), D("infl", 2), "I gave a careful statement to the press about a new law."),
+          FL_I18N.L("CHURCH_GIVE_A_CAREFUL_STATEMENT"),
+          () => (D("pub", 2), D("infl", 2), FL_I18N.L("CHURCH_I_GAVE_A_CAREFUL_STATEMENT")),
         ],
         [
-          "Speak bluntly",
+          FL_I18N.L("CHURCH_SPEAK_BLUNTLY"),
           () =>
             Ue(0.5)
-              ? (D("infl", 4), "My blunt words about the new law made headlines.")
-              : (D("pub", -5), "My blunt words about the new law caused an uproar."),
+              ? (D("infl", 4), FL_I18N.L("CHURCH_MY_BLUNT_WORDS_ABOUT_THE"))
+              : (D("pub", -5), FL_I18N.L("CHURCH_MY_BLUNT_WORDS_ABOUT_THE_2")),
         ],
-        ["Decline to comment", () => "I declined to comment on the new law."],
+        [FL_I18N.L("CHURCH_DECLINE_TO_COMMENT"), () => FL_I18N.L("CHURCH_I_DECLINED_TO_COMMENT_ON")],
       ],
     }),
-    ze("addicted", Ze, "b-face-sick", "A Priest in Trouble", {
-      desc: () => "One of your priests has been arrested for drunk driving. It is not the first time.",
+    ze("addicted", Ze, "b-face-sick", FL_I18N.L("CHURCH_A_PRIEST_IN_TROUBLE"), {
+      desc: () => FL_I18N.L("CHURCH_ONE_OF_YOUR_PRIESTS_HAS"),
       ch: (e) => [
         [
-          "Send him to treatment",
+          FL_I18N.L("CHURCH_SEND_HIM_TO_TREATMENT"),
           () => (
             (e.morale = o((e.morale ?? 50) + 2)),
             D("rep", 3),
-            "I sent a struggling priest to treatment for alcoholism."
+            FL_I18N.L("CHURCH_I_SENT_A_STRUGGLING_PRIEST")
           ),
         ],
-        ["Suspend him", () => (D("rep", 1), "I suspended a priest after his drunk driving arrest.")],
+        [FL_I18N.L("CHURCH_SUSPEND_HIM"), () => (D("rep", 1), FL_I18N.L("CHURCH_I_SUSPENDED_A_PRIEST_AFTER"))],
         [
-          "Keep it quiet",
+          FL_I18N.L("MILEV_GREENBERETS_KEEP_IT_QUIET"),
           () =>
             Ue(0.5)
-              ? "I kept a priest's arrest quiet."
-              : (e.scandals++, D("pub", -8), "The newspapers found out I covered up a priest's arrest."),
+              ? FL_I18N.L("CHURCH_I_KEPT_A_PRIEST_S")
+              : (e.scandals++, D("pub", -8), FL_I18N.L("CHURCH_THE_NEWSPAPERS_FOUND_OUT_I")),
         ],
       ],
     }),
-    ze("confvote", Ze, "b-balance-scale", "A Divided Conference", {
+    ze("confvote", Ze, "b-balance-scale", FL_I18N.L("CHURCH_A_DIVIDED_CONFERENCE"), {
       desc: () =>
-        "The bishops' conference is about to vote on a new document about the family. The bishops are split down the middle.",
+        FL_I18N.L("CHURCH_THE_BISHOPS_CONFERENCE_IS_ABOUT"),
       ch: (e) => [
         [
-          "Vote with the majority",
-          () => (D("infl", 2), "I voted with the majority at the bishops' conference."),
+          FL_I18N.L("CHURCH_VOTE_WITH_THE_MAJORITY"),
+          () => (D("infl", 2), FL_I18N.L("CHURCH_I_VOTED_WITH_THE_MAJORITY")),
         ],
         [
-          "Propose a compromise",
+          FL_I18N.L("CHURCH_PROPOSE_A_COMPROMISE"),
           () =>
             Ue(0.5)
-              ? (D("infl", 6), "My compromise proposal was adopted by the bishops' conference.")
-              : "My compromise proposal was voted down.",
+              ? (D("infl", 6), FL_I18N.L("CHURCH_MY_COMPROMISE_PROPOSAL_WAS_ADOPTED"))
+              : FL_I18N.L("CHURCH_MY_COMPROMISE_PROPOSAL_WAS_VOTED"),
         ],
-        ["Abstain", () => "I abstained in the bishops' conference vote."],
+        [FL_I18N.L("CHURCH_ABSTAIN"), () => FL_I18N.L("CHURCH_I_ABSTAINED_IN_THE_BISHOPS")],
       ],
     }),
-    ze("disaster", Ze, "b-earth", "A Natural Disaster", {
+    ze("disaster", Ze, "b-earth", FL_I18N.L("CHURCH_A_NATURAL_DISASTER"), {
       desc: () =>
-        `A ${any(["flood", "hurricane", "earthquake", "wildfire"])} has destroyed thousands of homes in your diocese.`,
+        FL_I18N.L("CHURCH_A_HAS_DESTROYED_THOUSANDS_OF", { ANY: any(["flood", "hurricane", "earthquake", "wildfire"]) }),
       ch: (e) => [
         [
-          "Open the churches as shelters",
+          FL_I18N.L("CHURCH_OPEN_THE_CHURCHES_AS_SHELTERS"),
           () => (
             D("pub", 8),
             (e.funds = o((e.funds ?? 50) - 5)),
-            "I opened every church in my diocese as a shelter after a disaster."
+            FL_I18N.L("CHURCH_I_OPENED_EVERY_CHURCH_IN")
           ),
         ],
-        ["Organize a relief fund", () => (D("pub", 5), "I organized a relief fund for disaster victims.")],
+        [FL_I18N.L("CHURCH_ORGANIZE_A_RELIEF_FUND"), () => (D("pub", 5), FL_I18N.L("CHURCH_I_ORGANIZED_A_RELIEF_FUND"))],
         [
-          "Visit the victims",
-          () => (D("pub", 6), qe(-3), "I visited the victims of a disaster in my diocese."),
+          FL_I18N.L("CHURCH_VISIT_THE_VICTIMS"),
+          () => (D("pub", 6), qe(-3), FL_I18N.L("CHURCH_I_VISITED_THE_VICTIMS_OF")),
         ],
       ],
     }),
-    ze("pastoral", Ze, "b-pencil", "A Pastoral Letter", {
-      desc: () => "It is time to write your annual pastoral letter to the faithful of your diocese.",
+    ze("pastoral", Ze, "b-pencil", FL_I18N.L("CHURCH_A_PASTORAL_LETTER"), {
+      desc: () => FL_I18N.L("CHURCH_IT_IS_TIME_TO_WRITE"),
       ch: (e) => [
-        ["Write about the poor", () => (D("pub", 4), "I wrote a pastoral letter about caring for the poor.")],
+        [FL_I18N.L("CHURCH_WRITE_ABOUT_THE_POOR"), () => (D("pub", 4), FL_I18N.L("CHURCH_I_WROTE_A_PASTORAL_LETTER"))],
         [
-          "Write about tradition",
-          () => (D("rep", 3), (e.lean ||= "trad"), "I wrote a pastoral letter about the Church's tradition."),
+          FL_I18N.L("CHURCH_WRITE_ABOUT_TRADITION"),
+          () => (D("rep", 3), (e.lean ||= "trad"), FL_I18N.L("CHURCH_I_WROTE_A_PASTORAL_LETTER_2")),
         ],
         [
-          "Write about change",
+          FL_I18N.L("CHURCH_WRITE_ABOUT_CHANGE"),
           () =>
             Ue(0.5)
-              ? (D("pub", 4), "My pastoral letter calling for change was widely praised.")
-              : (D("rep", -3), "My pastoral letter calling for change upset many priests."),
+              ? (D("pub", 4), FL_I18N.L("CHURCH_MY_PASTORAL_LETTER_CALLING_FOR"))
+              : (D("rep", -3), FL_I18N.L("CHURCH_MY_PASTORAL_LETTER_CALLING_FOR_2")),
         ],
       ],
     }),
-    ze("seventyfive", Ze, "b-sun", "Turning 75", {
+    ze("seventyfive", Ze, "b-sun", FL_I18N.L("CHURCH_TURNING_75"), {
       cond: (e) => state.age >= 75 && !e.retiredOffice,
       desc: () =>
-        "Church law asks bishops to offer their resignation to the Pope at 75. Your advisors ask whether you will send the letter.",
+        FL_I18N.L("CHURCH_CHURCH_LAW_ASKS_BISHOPS_TO"),
       ch: (e) => [
         [
-          "Send the letter",
+          FL_I18N.L("CHURCH_SEND_THE_LETTER"),
           () =>
             Ue(0.6)
               ? void ie()
               : (D("rep", 2),
-                "I offered my resignation at 75. The Pope asked me to stay on a few more years."),
+                FL_I18N.L("CHURCH_I_OFFERED_MY_RESIGNATION_AT")),
         ],
-        ["Delay it a year", () => "I put off offering my resignation."],
+        [FL_I18N.L("CHURCH_DELAY_IT_A_YEAR"), () => FL_I18N.L("CHURCH_I_PUT_OFF_OFFERING_MY")],
       ],
     }),
-    ze("friendship", ["cardinal"], "b-handshake", "A Powerful Friendship", {
+    ze("friendship", ["cardinal"], "b-handshake", FL_I18N.L("CHURCH_A_POWERFUL_FRIENDSHIP"), {
       who: () => {
         const e = Ke();
         return { c: e, person: _e(e) };
       },
       desc: (e, a) =>
-        `${C(a.c)} of ${s(a.c.cc)} has taken an interest in your work and invited you to a private discussion about the future direction of the Church.`,
+        FL_I18N.L("CHURCH_OF_HAS_TAKEN_AN_INTEREST", { C: C(a.c), S: s(a.c.cc) }),
       ch: (e, a) => [
-        ["Discuss unity", () => (We(a.c, 6), `I discussed Church unity with ${C(a.c)}.`)],
+        [FL_I18N.L("CHURCH_DISCUSS_UNITY"), () => (We(a.c, 6), FL_I18N.L("CHURCH_I_DISCUSSED_CHURCH_UNITY_WITH", { C: C(a.c) }))],
         [
-          "Discuss reform",
+          FL_I18N.L("CHURCH_DISCUSS_REFORM"),
           () => (
             We(a.c, "reform" === a.c.lean ? 9 : "trad" === a.c.lean ? -6 : 2),
             (e.lean = "reform"),
-            `I discussed reform with ${C(a.c)}.`
+            FL_I18N.L("CHURCH_I_DISCUSSED_REFORM_WITH", { C: C(a.c) })
           ),
         ],
         [
-          "Discuss tradition",
+          FL_I18N.L("CHURCH_DISCUSS_TRADITION"),
           () => (
             We(a.c, "trad" === a.c.lean ? 9 : "reform" === a.c.lean ? -6 : 2),
             (e.lean = "trad"),
-            `I discussed tradition with ${C(a.c)}.`
+            FL_I18N.L("CHURCH_I_DISCUSSED_TRADITION_WITH", { C: C(a.c) })
           ),
         ],
-        ["Decline", () => `I declined ${C(a.c)}'s invitation.`],
+        [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), () => FL_I18N.L("CHURCH_I_DECLINED_S_INVITATION", { C: C(a.c) })],
       ],
     }),
-    ze("rumors", ["cardinal"], "b-newspaper", "Vatican Rumors", {
+    ze("rumors", ["cardinal"], "b-newspaper", FL_I18N.L("CHURCH_VATICAN_RUMORS"), {
       desc: () =>
-        "Journalists are circulating rumors that you may be considered a future candidate for the papacy. Several reporters are requesting interviews.",
+        FL_I18N.L("CHURCH_JOURNALISTS_ARE_CIRCULATING_RUMORS_THAT"),
       ch: (e) => [
-        ["Decline to speculate", () => "I declined to speculate about the papacy."],
+        [FL_I18N.L("CHURCH_DECLINE_TO_SPECULATE"), () => FL_I18N.L("CHURCH_I_DECLINED_TO_SPECULATE_ABOUT")],
         [
-          "Express humility",
+          FL_I18N.L("CHURCH_EXPRESS_HUMILITY"),
           () => (
-            D("pub", 3), (e.suit = (e.suit || 0) + 0.5), "I told reporters I am just a servant of the Church."
+            D("pub", 3), (e.suit = (e.suit || 0) + 0.5), FL_I18N.L("CHURCH_I_TOLD_REPORTERS_I_AM")
           ),
         ],
         [
-          "Discuss your experience",
+          FL_I18N.L("CHURCH_DISCUSS_YOUR_EXPERIENCE"),
           () => (
             D("pub", 4),
             S().cardinals.forEach((e) => {
               chance(0.3) && We(e, -2);
             }),
-            "I talked to reporters about my experience."
+            FL_I18N.L("CHURCH_I_TALKED_TO_REPORTERS_ABOUT")
           ),
         ],
         [
-          "Boast about your qualifications",
+          FL_I18N.L("CHURCH_BOAST_ABOUT_YOUR_QUALIFICATIONS"),
           () => (
             D("pub", -3),
             S().cardinals.forEach((e) => We(e, -4)),
             (e.suit = (e.suit || 0) - 2),
-            "I boasted to reporters about my qualifications to be Pope. Other cardinals were appalled."
+            FL_I18N.L("CHURCH_I_BOASTED_TO_REPORTERS_ABOUT")
           ),
         ],
       ],
     }),
-    ze("popeill", ["cardinal"], "b-hospital", "The Pope Is Ill", {
+    ze("popeill", ["cardinal"], "b-hospital", FL_I18N.L("CHURCH_THE_POPE_IS_ILL"), {
       cond: () => "reigning" === S().pope.status && S().pope.health < 45,
       desc: () =>
-        `News has reached the College of Cardinals that ${P()} is experiencing serious health problems. Senior clergy are expressing concern about his condition.`,
+        FL_I18N.L("CHURCH_NEWS_HAS_REACHED_THE_COLLEGE", { P: P() }),
       ch: (e) => [
-        ["Pray for his recovery", () => (D("pub", 1), `I prayed for ${P()}'s recovery.`)],
+        [FL_I18N.L("CHURCH_PRAY_FOR_HIS_RECOVERY"), () => (D("pub", 1), FL_I18N.L("CHURCH_I_PRAYED_FOR_S_RECOVERY", { P: P() }))],
         [
-          "Request an update",
+          FL_I18N.L("CHURCH_REQUEST_AN_UPDATE"),
           () =>
-            `${P()}'s doctors say his condition is ${S().pope.health < 25 ? "grave" : "serious but stable"}.`,
+            FL_I18N.L("CHURCH_S_DOCTORS_SAY_HIS_CONDITION", { P: P(), VALUE: S().pope.health < 25 ? "grave" : FL_I18N.L("CHURCH_SERIOUS_BUT_STABLE") }),
         ],
-        ["Continue normal duties", () => "I continued my normal duties while the Pope was ill."],
+        [FL_I18N.L("CHURCH_CONTINUE_NORMAL_DUTIES"), () => FL_I18N.L("CHURCH_I_CONTINUED_MY_NORMAL_DUTIES")],
         [
-          "Offer assistance",
+          FL_I18N.L("CHURCH_OFFER_ASSISTANCE"),
           () =>
             Ue(0.6)
               ? ((e.popeRel = o((e.popeRel ?? 50) + 6)),
-                `I offered to help ${P()} during his illness, and he gratefully accepted.`)
-              : "I offered to help the Pope, but his secretary turned me away.",
+                FL_I18N.L("CHURCH_I_OFFERED_TO_HELP_DURING", { P: P() }))
+              : FL_I18N.L("CHURCH_I_OFFERED_TO_HELP_THE"),
         ],
       ],
     }),
-    ze("disagree", ["cardinal"], "b-chat-bubble", "Disagreement with a Cardinal", {
+    ze("disagree", ["cardinal"], "b-chat-bubble", FL_I18N.L("CHURCH_DISAGREEMENT_WITH_A_CARDINAL"), {
       who: () => {
         const e = Ke();
         return { c: e, person: _e(e) };
       },
       desc: (e, a) =>
-        `During a Vatican meeting, ${C(a.c)} openly disagrees with your proposal and questions whether you possess sufficient experience to speak on the matter.`,
+        FL_I18N.L("CHURCH_DURING_A_VATICAN_MEETING_OPENLY", { C: C(a.c) }),
       ch: (e, a) => [
         [
-          "Respond calmly",
-          () => (D("infl", 3), We(a.c, 2), `I responded calmly when ${C(a.c)} challenged me.`),
+          FL_I18N.L("CHURCH_RESPOND_CALMLY"),
+          () => (D("infl", 3), We(a.c, 2), FL_I18N.L("CHURCH_I_RESPONDED_CALMLY_WHEN_CHALLENGED", { C: C(a.c) })),
         ],
         [
-          "Defend your proposal",
+          FL_I18N.L("CHURCH_DEFEND_YOUR_PROPOSAL"),
           () =>
             e.speak + rint(-25, 30) > 55
-              ? (D("infl", 5), `I defended my proposal and won the room over ${C(a.c)}'s objections.`)
-              : (We(a.c, -4), `I defended my proposal against ${C(a.c)}, but lost the argument.`),
+              ? (D("infl", 5), FL_I18N.L("CHURCH_I_DEFENDED_MY_PROPOSAL_AND", { C: C(a.c) }))
+              : (We(a.c, -4), FL_I18N.L("CHURCH_I_DEFENDED_MY_PROPOSAL_AGAINST", { C: C(a.c) })),
         ],
-        ["Remain silent", () => (D("infl", -2), `I said nothing when ${C(a.c)} challenged me.`)],
+        [FL_I18N.L("LIFE_AND_REMAIN_SILENT"), () => (D("infl", -2), FL_I18N.L("CHURCH_I_SAID_NOTHING_WHEN_CHALLENGED", { C: C(a.c) }))],
         [
-          "Insult the cardinal",
-          () => (We(a.c, -20), D("rep", -4), `I insulted ${C(a.c)} in a Vatican meeting.`),
+          FL_I18N.L("CHURCH_INSULT_THE_CARDINAL"),
+          () => (We(a.c, -20), D("rep", -4), FL_I18N.L("CHURCH_I_INSULTED_IN_A_VATICAN", { C: C(a.c) })),
         ],
       ],
     }),
-    ze("curia", ["cardinal"], "ico-vatican-flag", "A Curia Appointment", {
+    ze("curia", ["cardinal"], "ico-vatican-flag", FL_I18N.L("CHURCH_A_CURIA_APPOINTMENT"), {
       cond: (e) => !e.dicastery && "reigning" === S().pope.status,
-      desc: () => `${P()} asks you to move to Rome and lead one of the Vatican's dicasteries.`,
+      desc: () => FL_I18N.L("CHURCH_ASKS_YOU_TO_MOVE_TO", { P: P() }),
       ch: (e) => [
         [
-          "Accept",
+          FL_I18N.L("MILEV_RANGERS_ACCEPT"),
           () => (
             (e.dicastery = any([
-              "Dicastery for Bishops",
-              "Dicastery for Evangelization",
-              "Dicastery for Divine Worship",
-              "Dicastery for Promoting Integral Human Development",
+              FL_I18N.L("CHURCH_DICASTERY_FOR_BISHOPS"),
+              FL_I18N.L("CHURCH_DICASTERY_FOR_EVANGELIZATION"),
+              FL_I18N.L("CHURCH_DICASTERY_FOR_DIVINE_WORSHIP"),
+              FL_I18N.L("CHURCH_DICASTERY_FOR_PROMOTING_INTEGRAL_HUMAN"),
             ])),
             D("infl", 10),
             (state.job.emp = e.dicastery),
-            `I became prefect of the ${e.dicastery}.`
+            FL_I18N.L("CHURCH_I_BECAME_PREFECT_OF_THE", { DICASTERY: e.dicastery })
           ),
         ],
         [
-          "Ask to stay with your people",
-          () => (D("pub", 3), "I asked the Pope to let me stay with the faithful of my archdiocese."),
+          FL_I18N.L("CHURCH_ASK_TO_STAY_WITH_YOUR"),
+          () => (D("pub", 3), FL_I18N.L("CHURCH_I_ASKED_THE_POPE_TO")),
         ],
       ],
     }),
-    ze("leaks", ["cardinal"], "b-envelope", "Leaked Documents", {
+    ze("leaks", ["cardinal"], "b-envelope", FL_I18N.L("CHURCH_LEAKED_DOCUMENTS"), {
       desc: () =>
-        "Confidential Vatican documents have been leaked to the press. Some of them quote your private remarks about the Curia.",
+        FL_I18N.L("CHURCH_CONFIDENTIAL_VATICAN_DOCUMENTS_HAVE_BEEN"),
       ch: (e) => [
         [
-          "Apologize publicly",
+          FL_I18N.L("CHURCH_APOLOGIZE_PUBLICLY"),
           () => (
             D("pub", 1),
             S().cardinals.forEach((e) => We(e, 1)),
-            "I publicly apologized for my leaked remarks."
+            FL_I18N.L("CHURCH_I_PUBLICLY_APOLOGIZED_FOR_MY")
           ),
         ],
         [
-          "Stand by your words",
+          FL_I18N.L("CHURCH_STAND_BY_YOUR_WORDS"),
           () =>
             Ue(0.5)
-              ? (D("pub", 4), "I stood by my leaked remarks. Many Catholics agreed with me.")
+              ? (D("pub", 4), FL_I18N.L("CHURCH_I_STOOD_BY_MY_LEAKED"))
               : (S().cardinals.forEach((e) => We(e, -3)),
-                "I stood by my leaked remarks and angered the Curia."),
+                FL_I18N.L("CHURCH_I_STOOD_BY_MY_LEAKED_2")),
         ],
         [
-          "Demand an investigation",
-          () => (D("infl", 2), "I demanded an investigation into the Vatican leaks."),
+          FL_I18N.L("CHURCH_DEMAND_AN_INVESTIGATION"),
+          () => (D("infl", 2), FL_I18N.L("CHURCH_I_DEMANDED_AN_INVESTIGATION_INTO")),
         ],
       ],
     }),
-    ze("backer", ["cardinal"], "b-handshake", "An Ambitious Colleague", {
+    ze("backer", ["cardinal"], "b-handshake", FL_I18N.L("CHURCH_AN_AMBITIOUS_COLLEAGUE"), {
       who: () => {
         const e = [...S().cardinals.filter($)].sort((e, a) => a.infl - e.infl)[0];
         return { c: e, person: _e(e) };
       },
       desc: (e, a) =>
-        `${C(a.c)}, often mentioned as a future Pope, quietly asks whether he could count on your support "should the day ever come".`,
+        FL_I18N.L("CHURCH_OFTEN_MENTIONED_AS_A_FUTURE", { C: C(a.c) }),
       ch: (e, a) => [
-        ["Say you will pray for the Church", () => (We(a.c, -1), `I gave ${C(a.c)} a noncommittal answer.`)],
-        ["Promise your support", () => (We(a.c, 10), D("infl", 2), `I told ${C(a.c)} he could count on me.`)],
+        [FL_I18N.L("CHURCH_SAY_YOU_WILL_PRAY_FOR"), () => (We(a.c, -1), FL_I18N.L("CHURCH_I_GAVE_A_NONCOMMITTAL_ANSWER", { C: C(a.c) }))],
+        [FL_I18N.L("CHURCH_PROMISE_YOUR_SUPPORT"), () => (We(a.c, 10), D("infl", 2), FL_I18N.L("CHURCH_I_TOLD_HE_COULD_COUNT", { C: C(a.c) }))],
         [
-          "Remind him campaigning is forbidden",
+          FL_I18N.L("CHURCH_REMIND_HIM_CAMPAIGNING_IS_FORBIDDEN"),
           () => (
-            We(a.c, -8), D("rep", 3), `I reminded ${C(a.c)} that campaigning for the papacy is forbidden.`
+            We(a.c, -8), D("rep", 3), FL_I18N.L("CHURCH_I_REMINDED_THAT_CAMPAIGNING_FOR", { C: C(a.c) })
           ),
         ],
       ],
     }),
-    ze("bank", ["cardinal"], "b-money-bag", "The Vatican Bank", {
+    ze("bank", ["cardinal"], "b-money-bag", FL_I18N.L("CHURCH_THE_VATICAN_BANK"), {
       desc: () =>
-        "You are asked to sit on a commission investigating suspicious transactions at the Vatican Bank.",
+        FL_I18N.L("CHURCH_YOU_ARE_ASKED_TO_SIT"),
       ch: (e) => [
         [
-          "Dig deep",
+          FL_I18N.L("CHURCH_DIG_DEEP"),
           () =>
             Ue(0.5)
               ? (D("rep", 6),
                 D("pub", 4),
-                "My commission uncovered millions in suspicious transactions at the Vatican Bank.")
+                FL_I18N.L("CHURCH_MY_COMMISSION_UNCOVERED_MILLIONS_IN"))
               : (S().cardinals.forEach((e) => {
                   chance(0.3) && We(e, -5);
                 }),
-                "My investigation at the Vatican Bank made powerful enemies."),
+                FL_I18N.L("CHURCH_MY_INVESTIGATION_AT_THE_VATICAN")),
         ],
-        ["Keep it discreet", () => (D("infl", 2), "I kept the Vatican Bank investigation discreet.")],
-        ["Decline to serve", () => "I declined to serve on the Vatican Bank commission."],
+        [FL_I18N.L("CHURCH_KEEP_IT_DISCREET"), () => (D("infl", 2), FL_I18N.L("CHURCH_I_KEPT_THE_VATICAN_BANK"))],
+        [FL_I18N.L("CHURCH_DECLINE_TO_SERVE"), () => FL_I18N.L("CHURCH_I_DECLINED_TO_SERVE_ON")],
       ],
     }),
-    ze("embassy", ["cardinal", "archbishop"], "b-earth", "Dinner with Ambassadors", {
+    ze("embassy", ["cardinal", "archbishop"], "b-earth", FL_I18N.L("CHURCH_DINNER_WITH_AMBASSADORS"), {
       desc: () =>
-        "The ambassadors to the Holy See invite you to a formal dinner. The conversation turns to a war that is in the news.",
+        FL_I18N.L("CHURCH_THE_AMBASSADORS_TO_THE_HOLY"),
       ch: (e) => [
-        ["Speak about peace", () => (D("infl", 3), "I spoke about peace at a dinner with ambassadors.")],
-        ["Listen and learn", () => (D("infl", 2), "I listened carefully at a dinner with ambassadors.")],
+        [FL_I18N.L("CHURCH_SPEAK_ABOUT_PEACE"), () => (D("infl", 3), FL_I18N.L("CHURCH_I_SPOKE_ABOUT_PEACE_AT"))],
+        [FL_I18N.L("CHURCH_LISTEN_AND_LEARN"), () => (D("infl", 2), FL_I18N.L("CHURCH_I_LISTENED_CAREFULLY_AT_A"))],
         [
-          "Make a diplomatic blunder",
-          () => (D("infl", -4), "I made a diplomatic blunder at a dinner with ambassadors."),
+          FL_I18N.L("CHURCH_MAKE_A_DIPLOMATIC_BLUNDER"),
+          () => (D("infl", -4), FL_I18N.L("CHURCH_I_MADE_A_DIPLOMATIC_BLUNDER")),
         ],
       ],
     }),
-    ze("anniversary", ["cardinal", "bishop", "archbishop", "priest"], "b-trophy", "A Milestone", {
+    ze("anniversary", ["cardinal", "bishop", "archbishop", "priest"], "b-trophy", FL_I18N.L("CHURCH_A_MILESTONE"), {
       cond: (e) => e.ordained && [25, 40, 50].includes(a() - e.ordained),
       desc: (e) =>
-        `It has been ${a() - e.ordained} years since your ordination. Your parish wants to throw a celebration.`,
+        FL_I18N.L("CHURCH_IT_HAS_BEEN_YEARS_SINCE", { VALUE: a() - e.ordained }),
       ch: (e) => [
         [
-          "Celebrate with a Mass",
+          FL_I18N.L("CHURCH_CELEBRATE_WITH_A_MASS"),
           () => (
-            D("pub", 4), qe(6), `I celebrated ${a() - e.ordained} years as a priest with a special Mass.`
+            D("pub", 4), qe(6), FL_I18N.L("CHURCH_I_CELEBRATED_YEARS_AS_A", { VALUE: a() - e.ordained })
           ),
         ],
-        ["Keep it quiet", () => (qe(2), `I quietly marked ${a() - e.ordained} years as a priest.`)],
+        [FL_I18N.L("MILEV_GREENBERETS_KEEP_IT_QUIET"), () => (qe(2), FL_I18N.L("CHURCH_I_QUIETLY_MARKED_YEARS_AS", { VALUE: a() - e.ordained }))],
         [
-          "Throw a big party",
+          FL_I18N.L("CHURCH_THROW_A_BIG_PARTY"),
           () => (
-            qe(8), Fe(-localPrice(2e3)), `I threw a big party for ${a() - e.ordained} years as a priest.`
+            qe(8), Fe(-localPrice(2e3)), FL_I18N.L("CHURCH_I_THREW_A_BIG_PARTY", { VALUE: a() - e.ordained })
           ),
         ],
       ],
     }),
-    ze("worldleader", ["pope"], "b-handshake", "A World Leader Requests an Audience", {
+    ze("worldleader", ["pope"], "b-handshake", FL_I18N.L("CHURCH_A_WORLD_LEADER_REQUESTS_AN"), {
       who: () => ({ cc: any(Object.keys(COUNTRIES)) }),
       desc: (e, a) =>
-        `The leader of ${s(a.cc)} has requested a private audience at the Vatican to discuss an important international issue.`,
+        FL_I18N.L("CHURCH_THE_LEADER_OF_HAS_REQUESTED", { S: s(a.cc) }),
       ch: (e, a) => [
         [
-          "Accept the meeting",
+          FL_I18N.L("CHURCH_ACCEPT_THE_MEETING"),
           () =>
             Ue(0.5 + e.diplo / 250)
-              ? (Je("diplo", 6), `My meeting with the leader of ${s(a.cc)} went well.`)
-              : (Je("diplo", -2), `My meeting with the leader of ${s(a.cc)} was tense.`),
+              ? (Je("diplo", 6), FL_I18N.L("CHURCH_MY_MEETING_WITH_THE_LEADER", { S: s(a.cc) }))
+              : (Je("diplo", -2), FL_I18N.L("CHURCH_MY_MEETING_WITH_THE_LEADER_2", { S: s(a.cc) })),
         ],
         [
-          "Send a representative",
-          () => (Je("diplo", 1), `I sent the Secretary of State to meet the leader of ${s(a.cc)}.`),
+          FL_I18N.L("CHURCH_SEND_A_REPRESENTATIVE"),
+          () => (Je("diplo", 1), FL_I18N.L("CHURCH_I_SENT_THE_SECRETARY_OF", { S: s(a.cc) })),
         ],
         [
-          "Request more information",
-          () => (Je("diplo", 2), `I asked for a briefing before meeting the leader of ${s(a.cc)}.`),
+          FL_I18N.L("CHURCH_REQUEST_MORE_INFORMATION"),
+          () => (Je("diplo", 2), FL_I18N.L("CHURCH_I_ASKED_FOR_A_BRIEFING", { S: s(a.cc) })),
         ],
-        ["Decline", () => (Je("diplo", -5), `I declined to meet the leader of ${s(a.cc)}.`)],
+        [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), () => (Je("diplo", -5), FL_I18N.L("CHURCH_I_DECLINED_TO_MEET_THE", { S: s(a.cc) }))],
       ],
     }),
-    ze("peace", ["pope"], "b-dove", "Calls for Peace", {
+    ze("peace", ["pope"], "b-dove", FL_I18N.L("CHURCH_CALLS_FOR_PEACE"), {
       desc: () =>
-        "An ongoing international conflict has displaced thousands of civilians. Religious leaders and humanitarian organizations are calling on you to respond.",
+        FL_I18N.L("CHURCH_AN_ONGOING_INTERNATIONAL_CONFLICT_HAS"),
       ch: (e) => [
         [
-          "Deliver a public peace appeal",
-          () => (Je("glob", 6), Je("diplo", Ue(0.5) ? 3 : -2), "I made a public appeal for peace."),
+          FL_I18N.L("CHURCH_DELIVER_A_PUBLIC_PEACE_APPEAL"),
+          () => (Je("glob", 6), Je("diplo", Ue(0.5) ? 3 : -2), FL_I18N.L("CHURCH_I_MADE_A_PUBLIC_APPEAL")),
         ],
         [
-          "Organize humanitarian assistance",
-          () => (Je("approval", 5), Je("glob", 4), "I organized humanitarian aid for refugees of a war."),
+          FL_I18N.L("CHURCH_ORGANIZE_HUMANITARIAN_ASSISTANCE"),
+          () => (Je("approval", 5), Je("glob", 4), FL_I18N.L("CHURCH_I_ORGANIZED_HUMANITARIAN_AID_FOR")),
         ],
         [
-          "Contact religious leaders",
-          () => (Je("diplo", 5), "I contacted other religious leaders to call for peace together."),
+          FL_I18N.L("CHURCH_CONTACT_RELIGIOUS_LEADERS"),
+          () => (Je("diplo", 5), FL_I18N.L("CHURCH_I_CONTACTED_OTHER_RELIGIOUS_LEADERS")),
         ],
         [
-          "Remain silent",
+          FL_I18N.L("LIFE_AND_REMAIN_SILENT"),
           () => (
             Je("glob", -8),
             Je("approval", -4),
-            "I remained silent about the war. Critics called it a moral failure."
+            FL_I18N.L("CHURCH_I_REMAINED_SILENT_ABOUT_THE")
           ),
         ],
       ],
     }),
-    ze("reformprop", ["pope"], "b-balance-scale", "Church Reform Proposal", {
+    ze("reformprop", ["pope"], "b-balance-scale", FL_I18N.L("CHURCH_CHURCH_REFORM_PROPOSAL"), {
       desc: () =>
-        "Senior Vatican officials have presented a proposal to change how certain Church administrative offices operate. The proposal has divided several influential cardinals.",
+        FL_I18N.L("CHURCH_SENIOR_VATICAN_OFFICIALS_HAVE_PRESENTED"),
       ch: (e) => [
         [
-          "Approve the reform",
+          FL_I18N.L("CHURCH_APPROVE_THE_REFORM"),
           () => (
             Je("legacy", 4),
             Je("unity", -5),
             S().cardinals.forEach((e) => We(e, "reform" === e.lean ? 3 : "trad" === e.lean ? -4 : 0)),
-            "I approved a reform of the Vatican's offices."
+            FL_I18N.L("CHURCH_I_APPROVED_A_REFORM_OF")
           ),
         ],
-        ["Request revisions", () => (Je("unity", 1), "I sent the reform proposal back for revisions.")],
+        [FL_I18N.L("CHURCH_REQUEST_REVISIONS"), () => (Je("unity", 1), FL_I18N.L("CHURCH_I_SENT_THE_REFORM_PROPOSAL"))],
         [
-          "Reject the proposal",
+          FL_I18N.L("CHURCH_REJECT_THE_PROPOSAL"),
           () => (
             Je("unity", 2),
             Je("legacy", -2),
             S().cardinals.forEach((e) => We(e, "reform" === e.lean ? -3 : "trad" === e.lean ? 3 : 0)),
-            "I rejected the reform proposal."
+            FL_I18N.L("CHURCH_I_REJECTED_THE_REFORM_PROPOSAL")
           ),
         ],
         [
-          "Appoint a review commission",
-          () => ((e.commission = state.age), "I appointed a commission to review the reform proposal."),
+          FL_I18N.L("CHURCH_APPOINT_A_REVIEW_COMMISSION"),
+          () => ((e.commission = state.age), FL_I18N.L("CHURCH_I_APPOINTED_A_COMMISSION_TO")),
         ],
       ],
     }),
-    ze("commission", ["pope"], "b-scroll", "The Commission Reports", {
+    ze("commission", ["pope"], "b-scroll", FL_I18N.L("CHURCH_THE_COMMISSION_REPORTS"), {
       cond: (e) => e.commission && state.age - e.commission >= 1,
       desc: () =>
-        "The commission you appointed has finished its report on Church reform. It recommends a cautious version of the original plan.",
+        FL_I18N.L("CHURCH_THE_COMMISSION_YOU_APPOINTED_HAS"),
       ch: (e) => [
         [
-          "Adopt the recommendations",
+          FL_I18N.L("CHURCH_ADOPT_THE_RECOMMENDATIONS"),
           () => (
             (e.commission = null),
             Je("unity", 3),
             Je("legacy", 3),
-            "I adopted my reform commission's recommendations."
+            FL_I18N.L("CHURCH_I_ADOPTED_MY_REFORM_COMMISSION")
           ),
         ],
         [
-          "Go further than the report",
+          FL_I18N.L("CHURCH_GO_FURTHER_THAN_THE_REPORT"),
           () => (
             (e.commission = null),
             Je("legacy", 5),
             Je("unity", -6),
-            "I went further than my reform commission recommended."
+            FL_I18N.L("CHURCH_I_WENT_FURTHER_THAN_MY")
           ),
         ],
         [
-          "Shelve the report",
-          () => ((e.commission = null), Je("approval", -3), "I shelved my reform commission's report."),
+          FL_I18N.L("CHURCH_SHELVE_THE_REPORT"),
+          () => ((e.commission = null), Je("approval", -3), FL_I18N.L("CHURCH_I_SHELVED_MY_REFORM_COMMISSION")),
         ],
       ],
     }),
-    ze("finance", ["pope"], "b-money-bag", "Vatican Financial Review", {
+    ze("finance", ["pope"], "b-money-bag", FL_I18N.L("CHURCH_VATICAN_FINANCIAL_REVIEW"), {
       desc: () =>
-        "Your advisors have presented the annual financial report of the Vatican. Several departments are requesting additional funding.",
+        FL_I18N.L("CHURCH_YOUR_ADVISORS_HAVE_PRESENTED_THE"),
       ch: (e) => [
         [
-          "Prioritize charity",
-          () => (Je("approval", 5), Je("unity", -1), "I made charity the Vatican's top spending priority."),
+          FL_I18N.L("CHURCH_PRIORITIZE_CHARITY"),
+          () => (Je("approval", 5), Je("unity", -1), FL_I18N.L("CHURCH_I_MADE_CHARITY_THE_VATICAN")),
         ],
         [
-          "Prioritize maintenance",
-          () => (Je("legacy", 2), "I put money into maintaining the Vatican's ancient buildings."),
+          FL_I18N.L("CHURCH_PRIORITIZE_MAINTENANCE"),
+          () => (Je("legacy", 2), FL_I18N.L("CHURCH_I_PUT_MONEY_INTO_MAINTAINING")),
         ],
-        ["Reduce spending", () => (Je("unity", -2), Je("legacy", 2), "I cut the Vatican's spending.")],
+        [FL_I18N.L("CHURCH_REDUCE_SPENDING"), () => (Je("unity", -2), Je("legacy", 2), FL_I18N.L("CHURCH_I_CUT_THE_VATICAN_S"))],
         [
-          "Request an independent review",
+          FL_I18N.L("CHURCH_REQUEST_AN_INDEPENDENT_REVIEW"),
           () =>
             Ue(0.4)
               ? (Je("approval", 4),
                 Je("legacy", 3),
-                "An independent review uncovered waste in the Vatican's finances, and I fixed it.")
-              : "The independent review of the Vatican's finances found nothing unusual.",
+                FL_I18N.L("CHURCH_AN_INDEPENDENT_REVIEW_UNCOVERED_WASTE"))
+              : FL_I18N.L("CHURCH_THE_INDEPENDENT_REVIEW_OF_THE"),
         ],
       ],
     }),
-    ze("declining", ["pope"], "b-face-sick", "Declining Health", {
+    ze("declining", ["pope"], "b-face-sick", FL_I18N.L("CHURCH_DECLINING_HEALTH"), {
       cond: () => state.age >= 70 && state.stats.Health < 50,
       desc: () =>
-        "Your personal physician has expressed concern about your declining health and recommends that you reduce your public responsibilities.",
+        FL_I18N.L("CHURCH_YOUR_PERSONAL_PHYSICIAN_HAS_EXPRESSED"),
       ch: (e) => [
         [
-          "Reduce your schedule",
-          () => (Ge(5), Je("approval", -1), "I reduced my public schedule on my doctor's advice."),
+          FL_I18N.L("CHURCH_REDUCE_YOUR_SCHEDULE"),
+          () => (Ge(5), Je("approval", -1), FL_I18N.L("CHURCH_I_REDUCED_MY_PUBLIC_SCHEDULE")),
         ],
-        ["Continue normal duties", () => (Ge(-6), "I ignored my doctor and kept up my full schedule.")],
+        [FL_I18N.L("CHURCH_CONTINUE_NORMAL_DUTIES"), () => (Ge(-6), FL_I18N.L("CHURCH_I_IGNORED_MY_DOCTOR_AND"))],
         [
-          "Receive additional treatment",
-          () => (setTimeout(() => doctorCard(), 300), "I went to see a doctor about my health."),
+          FL_I18N.L("CHURCH_RECEIVE_ADDITIONAL_TREATMENT"),
+          () => (setTimeout(() => doctorCard(), 300), FL_I18N.L("CHURCH_I_WENT_TO_SEE_A")),
         ],
         [
-          "Consider resignation",
+          FL_I18N.L("CHURCH_CONSIDER_RESIGNATION"),
           () => {
             setTimeout(Be, 300);
           },
         ],
       ],
     }),
-    ze("child", ["pope"], "b-envelope", "A Letter from a Child", {
+    ze("child", ["pope"], "b-envelope", FL_I18N.L("CHURCH_A_LETTER_FROM_A_CHILD"), {
       desc: () =>
-        "You receive a handwritten letter from a child who says their family is struggling financially. The letter asks whether you can offer any help.",
+        FL_I18N.L("CHURCH_YOU_RECEIVE_A_HANDWRITTEN_LETTER"),
       ch: (e) => [
         [
-          "Arrange charitable support",
-          () => (Je("approval", 3), "I arranged help for a struggling family who wrote to me."),
+          FL_I18N.L("CHURCH_ARRANGE_CHARITABLE_SUPPORT"),
+          () => (Je("approval", 3), FL_I18N.L("CHURCH_I_ARRANGED_HELP_FOR_A")),
         ],
         [
-          "Send a personal reply",
-          () => (Je("approval", 4), "I wrote a personal reply to a child's letter. It went viral."),
+          FL_I18N.L("CHURCH_SEND_A_PERSONAL_REPLY"),
+          () => (Je("approval", 4), FL_I18N.L("CHURCH_I_WROTE_A_PERSONAL_REPLY")),
         ],
         [
-          "Forward it to a local charity",
-          () => (Je("approval", 1), "I forwarded a child's letter to a local charity."),
+          FL_I18N.L("CHURCH_FORWARD_IT_TO_A_LOCAL"),
+          () => (Je("approval", 1), FL_I18N.L("CHURCH_I_FORWARDED_A_CHILD_S")),
         ],
-        ["Offer a prayer", () => (Je("approval", 1), "I prayed for the family of a child who wrote to me.")],
+        [FL_I18N.L("CHURCH_OFFER_A_PRAYER"), () => (Je("approval", 1), FL_I18N.L("CHURCH_I_PRAYED_FOR_THE_FAMILY"))],
       ],
     }),
-    ze("canonize", ["pope"], "b-face-halo", "A Cause for Sainthood", {
+    ze("canonize", ["pope"], "b-face-halo", FL_I18N.L("CHURCH_A_CAUSE_FOR_SAINTHOOD"), {
       desc: () =>
-        `The Dicastery for the Causes of Saints asks you to approve a second miracle attributed to ${any(["a nun who ran an orphanage", "a martyred missionary", "a teenage boy who died of leukemia", "a 19th-century doctor"])}.`,
+        FL_I18N.L("CHURCH_THE_DICASTERY_FOR_THE_CAUSES", { ANY: any([FL_I18N.L("CHURCH_A_NUN_WHO_RAN_AN_2"), FL_I18N.L("CHURCH_A_MARTYRED_MISSIONARY"), FL_I18N.L("CHURCH_A_TEENAGE_BOY_WHO_DIED"), FL_I18N.L("CHURCH_A_19TH_CENTURY_DOCTOR")]) }),
       ch: (e) => [
         [
-          "Approve the canonization",
-          () => (Je("approval", 4), Je("legacy", 2), "I approved a new canonization."),
+          FL_I18N.L("CHURCH_APPROVE_THE_CANONIZATION"),
+          () => (Je("approval", 4), Je("legacy", 2), FL_I18N.L("CHURCH_I_APPROVED_A_NEW_CANONIZATION")),
         ],
         [
-          "Ask for more evidence",
-          () => (Je("unity", 1), "I asked for more evidence before approving a canonization."),
+          FL_I18N.L("CHURCH_ASK_FOR_MORE_EVIDENCE"),
+          () => (Je("unity", 1), FL_I18N.L("CHURCH_I_ASKED_FOR_MORE_EVIDENCE")),
         ],
-        ["Hold it back", () => (Je("approval", -2), "I held back a canonization.")],
+        [FL_I18N.L("CHURCH_HOLD_IT_BACK"), () => (Je("approval", -2), FL_I18N.L("CHURCH_I_HELD_BACK_A_CANONIZATION"))],
       ],
     }),
-    ze("rumorhealth", ["pope"], "b-newspaper", "Health Rumors", {
+    ze("rumorhealth", ["pope"], "b-newspaper", FL_I18N.L("CHURCH_HEALTH_RUMORS"), {
       desc: () =>
-        "Italian newspapers report that you are secretly gravely ill. The rumors are spreading fast.",
+        FL_I18N.L("CHURCH_ITALIAN_NEWSPAPERS_REPORT_THAT_YOU"),
       ch: (e) => [
         [
-          "Appear in public to end the rumors",
-          () => (Je("approval", 3), Ge(-2), "I appeared in public to put an end to rumors about my health."),
+          FL_I18N.L("CHURCH_APPEAR_IN_PUBLIC_TO_END"),
+          () => (Je("approval", 3), Ge(-2), FL_I18N.L("CHURCH_I_APPEARED_IN_PUBLIC_TO")),
         ],
         [
-          "Release a medical statement",
-          () => (Je("glob", 2), "The Vatican released a statement about my health."),
+          FL_I18N.L("CHURCH_RELEASE_A_MEDICAL_STATEMENT"),
+          () => (Je("glob", 2), FL_I18N.L("CHURCH_THE_VATICAN_RELEASED_A_STATEMENT")),
         ],
-        ["Ignore them", () => (Je("approval", -2), "I ignored the rumors about my health.")],
+        [FL_I18N.L("KID_EVENTS_IGNORE_THEM"), () => (Je("approval", -2), FL_I18N.L("CHURCH_I_IGNORED_THE_RUMORS_ABOUT"))],
       ],
     }),
-    ze("historic", ["pope"], "b-airplane", "A Historic Visit", {
+    ze("historic", ["pope"], "b-airplane", FL_I18N.L("CHURCH_A_HISTORIC_VISIT"), {
       who: () => ({ cc: any(["cn", "ru", "sa", "ir", "vn", "kp", "tr", "il"]).replace("kp", "kr") }),
-      desc: (e, a) => `For the first time ever, the government of ${s(a.cc)} has invited a Pope to visit.`,
+      desc: (e, a) => FL_I18N.L("CHURCH_FOR_THE_FIRST_TIME_EVER", { S: s(a.cc) }),
       ch: (e, a) => [
         [
-          "Accept",
+          FL_I18N.L("MILEV_RANGERS_ACCEPT"),
           () =>
             Ue(0.6)
-              ? (Je("diplo", 8), Je("legacy", 6), `I made a historic visit to ${s(a.cc)}.`)
-              : (Je("diplo", -3), `My historic visit to ${s(a.cc)} was overshadowed by protests.`),
+              ? (Je("diplo", 8), Je("legacy", 6), FL_I18N.L("CHURCH_I_MADE_A_HISTORIC_VISIT", { S: s(a.cc) }))
+              : (Je("diplo", -3), FL_I18N.L("CHURCH_MY_HISTORIC_VISIT_TO_WAS", { S: s(a.cc) })),
         ],
         [
-          "Send the Secretary of State first",
-          () => (Je("diplo", 3), `I sent the Secretary of State to ${s(a.cc)} to prepare a future visit.`),
+          FL_I18N.L("CHURCH_SEND_THE_SECRETARY_OF_STATE"),
+          () => (Je("diplo", 3), FL_I18N.L("CHURCH_I_SENT_THE_SECRETARY_OF_2", { S: s(a.cc) })),
         ],
-        ["Decline", () => (Je("diplo", -2), `I declined an invitation to visit ${s(a.cc)}.`)],
+        [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), () => (Je("diplo", -2), FL_I18N.L("CHURCH_I_DECLINED_AN_INVITATION_TO_3", { S: s(a.cc) }))],
       ],
     }),
-    ze("dubia", ["pope"], "b-scroll", "A Letter of Doubts", {
+    ze("dubia", ["pope"], "b-scroll", FL_I18N.L("CHURCH_A_LETTER_OF_DOUBTS"), {
       who: () => {
         const e = S().cardinals.filter((e) => e.alive && "trad" === e.lean),
           a = e.length ? any(e) : Ke();
         return { c: a, person: _e(a) };
       },
       desc: (e, a) =>
-        `${C(a.c)} and three other cardinals have published an open letter asking you to clarify a passage in your teaching that they say is confusing.`,
+        FL_I18N.L("CHURCH_AND_THREE_OTHER_CARDINALS_HAVE", { C: C(a.c) }),
       ch: (e, a) => [
         [
-          "Answer them publicly",
-          () => (Je("unity", 3), We(a.c, 4), "I publicly answered the cardinals' letter of doubts."),
+          FL_I18N.L("CHURCH_ANSWER_THEM_PUBLICLY"),
+          () => (Je("unity", 3), We(a.c, 4), FL_I18N.L("CHURCH_I_PUBLICLY_ANSWERED_THE_CARDINALS")),
         ],
         [
-          "Meet them privately",
-          () => (Je("unity", 2), We(a.c, 6), "I met privately with the cardinals who wrote to me."),
+          FL_I18N.L("CHURCH_MEET_THEM_PRIVATELY"),
+          () => (Je("unity", 2), We(a.c, 6), FL_I18N.L("CHURCH_I_MET_PRIVATELY_WITH_THE")),
         ],
         [
-          "Ignore the letter",
-          () => (Je("unity", -6), We(a.c, -8), "I ignored the cardinals' letter of doubts."),
-        ],
-      ],
-    }),
-    ze("jubilee", ["pope"], "b-latin-cross", "A Jubilee Year", {
-      desc: () =>
-        "Your advisors suggest declaring a special Jubilee Year. Millions of pilgrims would come to Rome.",
-      ch: (e) => [
-        [
-          "Declare a Jubilee",
-          () => (Je("approval", 6), Je("legacy", 4), Ge(-3), "I declared a Jubilee Year."),
-        ],
-        ["Wait for the next scheduled one", () => "I decided to wait for the next scheduled Jubilee."],
-        [
-          "Hold a smaller celebration",
-          () => (Je("approval", 2), "I held a smaller celebration instead of a Jubilee."),
+          FL_I18N.L("CHURCH_IGNORE_THE_LETTER"),
+          () => (Je("unity", -6), We(a.c, -8), FL_I18N.L("CHURCH_I_IGNORED_THE_CARDINALS_LETTER")),
         ],
       ],
     }),
-    ze("threat", ["pope"], "b-face-mad", "A Security Threat", {
+    ze("jubilee", ["pope"], "b-latin-cross", FL_I18N.L("CHURCH_A_JUBILEE_YEAR"), {
       desc: () =>
-        "The Swiss Guard has received credible information about a threat against you during tomorrow's audience.",
+        FL_I18N.L("CHURCH_YOUR_ADVISORS_SUGGEST_DECLARING_A"),
       ch: (e) => [
         [
-          "Cancel the audience",
-          () => (Je("approval", -2), "I canceled an audience after a security threat."),
+          FL_I18N.L("CHURCH_DECLARE_A_JUBILEE"),
+          () => (Je("approval", 6), Je("legacy", 4), Ge(-3), FL_I18N.L("CHURCH_I_DECLARED_A_JUBILEE_YEAR")),
+        ],
+        [FL_I18N.L("CHURCH_WAIT_FOR_THE_NEXT_SCHEDULED"), () => FL_I18N.L("CHURCH_I_DECIDED_TO_WAIT_FOR")],
+        [
+          FL_I18N.L("CHURCH_HOLD_A_SMALLER_CELEBRATION"),
+          () => (Je("approval", 2), FL_I18N.L("CHURCH_I_HELD_A_SMALLER_CELEBRATION")),
+        ],
+      ],
+    }),
+    ze("threat", ["pope"], "b-face-mad", FL_I18N.L("CHURCH_A_SECURITY_THREAT"), {
+      desc: () =>
+        FL_I18N.L("CHURCH_THE_SWISS_GUARD_HAS_RECEIVED"),
+      ch: (e) => [
+        [
+          FL_I18N.L("CHURCH_CANCEL_THE_AUDIENCE"),
+          () => (Je("approval", -2), FL_I18N.L("CHURCH_I_CANCELED_AN_AUDIENCE_AFTER")),
         ],
         [
-          "Go ahead in the bulletproof Popemobile",
-          () => (Je("approval", 1), "I held my audience from inside the bulletproof Popemobile."),
+          FL_I18N.L("CHURCH_GO_AHEAD_IN_THE_BULLETPROOF"),
+          () => (Je("approval", 1), FL_I18N.L("CHURCH_I_HELD_MY_AUDIENCE_FROM")),
         ],
         [
-          "Go ahead as normal",
+          FL_I18N.L("CHURCH_GO_AHEAD_AS_NORMAL"),
           () =>
             Ue(0.9)
               ? (Je("approval", 5),
-                "I held my audience as normal despite a security threat. Nothing happened.")
+                FL_I18N.L("CHURCH_I_HELD_MY_AUDIENCE_AS"))
               : (Ge(-20),
                 Je("glob", 10),
-                "A man attacked me during an audience. I survived and forgave him."),
+                FL_I18N.L("CHURCH_A_MAN_ATTACKED_ME_DURING")),
         ],
       ],
     }),
-    ze("bookinterview", ["pope"], "b-pencil", "A Book-Length Interview", {
-      desc: () => "A famous journalist wants to spend a week with you for a book-length interview.",
+    ze("bookinterview", ["pope"], "b-pencil", FL_I18N.L("CHURCH_A_BOOK_LENGTH_INTERVIEW"), {
+      desc: () => FL_I18N.L("CHURCH_A_FAMOUS_JOURNALIST_WANTS_TO"),
       ch: (e) => [
         [
-          "Agree",
+          FL_I18N.L("MILEV_DELTA_AGREE"),
           () =>
             Ue(0.6)
-              ? (Je("approval", 5), Je("glob", 3), "My book-length interview became a worldwide bestseller.")
-              : (Je("unity", -4), "A remark in my book-length interview was misquoted around the world."),
+              ? (Je("approval", 5), Je("glob", 3), FL_I18N.L("CHURCH_MY_BOOK_LENGTH_INTERVIEW_BECAME"))
+              : (Je("unity", -4), FL_I18N.L("CHURCH_A_REMARK_IN_MY_BOOK")),
         ],
         [
-          "Answer only written questions",
-          () => (Je("glob", 2), "I answered a journalist's questions in writing."),
+          FL_I18N.L("CHURCH_ANSWER_ONLY_WRITTEN_QUESTIONS"),
+          () => (Je("glob", 2), FL_I18N.L("CHURCH_I_ANSWERED_A_JOURNALIST_S")),
         ],
-        ["Decline", () => "I declined a book-length interview."],
+        [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), () => FL_I18N.L("CHURCH_I_DECLINED_A_BOOK_LENGTH")],
       ],
     }),
-    ze("schism", ["pope"], "b-heart-broken", "Threat of Schism", {
+    ze("schism", ["pope"], "b-heart-broken", FL_I18N.L("CHURCH_THREAT_OF_SCHISM"), {
       cond: (e) => e.unity < 45,
-      desc: () => "A group of bishops in one country is threatening to break with Rome over your decisions.",
+      desc: () => FL_I18N.L("CHURCH_A_GROUP_OF_BISHOPS_IN"),
       ch: (e) => [
         [
-          "Invite them to Rome",
+          FL_I18N.L("CHURCH_INVITE_THEM_TO_ROME"),
           () =>
             Ue(0.55)
-              ? (Je("unity", 8), "I invited the rebellious bishops to Rome and we reached an understanding.")
-              : (Je("unity", -4), "Talks with the rebellious bishops broke down."),
+              ? (Je("unity", 8), FL_I18N.L("CHURCH_I_INVITED_THE_REBELLIOUS_BISHOPS"))
+              : (Je("unity", -4), FL_I18N.L("CHURCH_TALKS_WITH_THE_REBELLIOUS_BISHOPS")),
         ],
         [
-          "Warn them firmly",
-          () => (Je("unity", 2), Je("approval", -2), "I firmly warned the rebellious bishops."),
+          FL_I18N.L("CHURCH_WARN_THEM_FIRMLY"),
+          () => (Je("unity", 2), Je("approval", -2), FL_I18N.L("CHURCH_I_FIRMLY_WARNED_THE_REBELLIOUS")),
         ],
         [
-          "Give them what they want",
-          () => (Je("unity", 4), Je("legacy", -4), "I gave in to the rebellious bishops' demands."),
+          FL_I18N.L("CHURCH_GIVE_THEM_WHAT_THEY_WANT"),
+          () => (Je("unity", 4), Je("legacy", -4), FL_I18N.L("CHURCH_I_GAVE_IN_TO_THE")),
         ],
       ],
     }),
-    ze("emvisit", ["emeritus"], "rank-pope", "Advice for the Pope", {
+    ze("emvisit", ["emeritus"], "rank-pope", FL_I18N.L("CHURCH_ADVICE_FOR_THE_POPE"), {
       desc: () =>
-        `${"reigning" === S().pope.status ? P() : "The new Pope"} quietly visits you and asks for advice on a difficult decision.`,
+        FL_I18N.L("CHURCH_QUIETLY_VISITS_YOU_AND_ASKS", { P: "reigning" === S().pope.status ? P() : FL_I18N.L("CHURCH_THE_NEW_POPE") }),
       ch: (e) => [
         [
-          "Give your honest advice",
-          () => ((e.legacy = o((e.legacy || 50) + 2)), "I gave the new Pope my honest advice."),
+          FL_I18N.L("CHURCH_GIVE_YOUR_HONEST_ADVICE"),
+          () => ((e.legacy = o((e.legacy || 50) + 2)), FL_I18N.L("CHURCH_I_GAVE_THE_NEW_POPE")),
         ],
-        ["Say it is his decision now", () => "I told the new Pope that the decision was his to make."],
+        [FL_I18N.L("CHURCH_SAY_IT_IS_HIS_DECISION"), () => FL_I18N.L("CHURCH_I_TOLD_THE_NEW_POPE")],
       ],
     }),
-    ze("emmemoir", ["emeritus"], "b-pencil", "A Publisher Calls", {
+    ze("emmemoir", ["emeritus"], "b-pencil", FL_I18N.L("CHURCH_A_PUBLISHER_CALLS"), {
       desc: () =>
-        'A publisher offers a fortune for your memoirs, as long as you include "the real story" of your pontificate.',
+        FL_I18N.L("CHURCH_A_PUBLISHER_OFFERS_A_FORTUNE"),
       ch: (e) => [
         [
-          "Write an honest memoir",
-          () => ((e.legacy = o((e.legacy || 50) + 3)), "I wrote an honest memoir of my years as Pope."),
+          FL_I18N.L("CHURCH_WRITE_AN_HONEST_MEMOIR"),
+          () => ((e.legacy = o((e.legacy || 50) + 3)), FL_I18N.L("CHURCH_I_WROTE_AN_HONEST_MEMOIR")),
         ],
-        ["Refuse", () => "I refused to write a tell-all memoir."],
+        [FL_I18N.L("MILEV_GENERAL_REFUSE"), () => FL_I18N.L("CHURCH_I_REFUSED_TO_WRITE_A")],
       ],
     });
   const ea = [
-    ["An Unexpected Conversation", "approaches you during an authorized period of discussion"],
-    ["A Walk in the Courtyard", "falls into step beside you in the courtyard between ballots"],
-    ["Dinner at Santa Marta", "sits beside you at dinner in the Casa Santa Marta"],
-    ["A Quiet Word in the Sacristy", "finds you alone in the sacristy"],
+    [FL_I18N.L("CHURCH_AN_UNEXPECTED_CONVERSATION"), FL_I18N.L("CHURCH_APPROACHES_YOU_DURING_AN_AUTHORIZED")],
+    [FL_I18N.L("CHURCH_A_WALK_IN_THE_COURTYARD"), FL_I18N.L("CHURCH_FALLS_INTO_STEP_BESIDE_YOU")],
+    [FL_I18N.L("CHURCH_DINNER_AT_SANTA_MARTA"), FL_I18N.L("CHURCH_SITS_BESIDE_YOU_AT_DINNER")],
+    [FL_I18N.L("CHURCH_A_QUIET_WORD_IN_THE"), FL_I18N.L("CHURCH_FINDS_YOU_ALONE_IN_THE")],
   ];
   window.PAPAL.convoTitle = (e) => ea[Math.floor(e / 3) % ea.length];
   const aa = ["priest", "bishop", "archbishop", "cardinal"];
-  ze("temptation", ["priest", "bishop"], "b-face-thinking", "Temptation", {
-    desc: () => "A member of your congregation is showing romantic interest in you. How will you respond?",
+  ze("temptation", ["priest", "bishop"], "b-face-thinking", FL_I18N.L("CHURCH_TEMPTATION"), {
+    desc: () => FL_I18N.L("CHURCH_A_MEMBER_OF_YOUR_CONGREGATION"),
     ch: (e) => [
       [
-        "Maintain your celibacy",
+        FL_I18N.L("CHURCH_MAINTAIN_YOUR_CELIBACY"),
         () => (
-          D("comm", 4), D("rep", 1), "I kept my vow of celibacy when a parishioner showed interest in me."
+          D("comm", 4), D("rep", 1), FL_I18N.L("CHURCH_I_KEPT_MY_VOW_OF")
         ),
       ],
-      ["Encourage them to stop", () => (D("pub", -1), "I gently asked a parishioner to stop pursuing me.")],
+      [FL_I18N.L("CHURCH_ENCOURAGE_THEM_TO_STOP"), () => (D("pub", -1), FL_I18N.L("CHURCH_I_GENTLY_ASKED_A_PARISHIONER"))],
       [
-        "Give in to temptation",
+        FL_I18N.L("CHURCH_GIVE_IN_TO_TEMPTATION"),
         () =>
           Ue(0.5)
-            ? (qe(6), D("comm", -10), "I gave in to temptation with a parishioner. Nobody found out.")
+            ? (qe(6), D("comm", -10), FL_I18N.L("CHURCH_I_GAVE_IN_TO_TEMPTATION"))
             : (e.scandals++,
               D("rep", -15),
               D("pub", -12),
-              "I gave in to temptation with a parishioner, and it became a public scandal."),
+              FL_I18N.L("CHURCH_I_GAVE_IN_TO_TEMPTATION_2")),
       ],
     ],
   }),
-    ze("parishconflict", ["priest"], "b-face-mad", "Parish Conflict", {
-      desc: () => "A parishioner is upset with your sermon and confronts you after Mass.",
+    ze("parishconflict", ["priest"], "b-face-mad", FL_I18N.L("CHURCH_PARISH_CONFLICT"), {
+      desc: () => FL_I18N.L("CHURCH_A_PARISHIONER_IS_UPSET_WITH"),
       ch: (e) => [
-        ["Stay calm", () => (D("pub", 2), "I stayed calm when an upset parishioner confronted me.")],
+        [FL_I18N.L("WALMART_ROLE_STAY_CALM"), () => (D("pub", 2), FL_I18N.L("CHURCH_I_STAYED_CALM_WHEN_AN"))],
         [
-          "Defend your beliefs",
+          FL_I18N.L("CHURCH_DEFEND_YOUR_BELIEFS"),
           () =>
             e.speak + rint(-25, 30) > 50
-              ? (D("rep", 3), "I defended my beliefs and won the parishioner over.")
-              : (D("pub", -3), "I defended my beliefs, and the argument got heated."),
+              ? (D("rep", 3), FL_I18N.L("CHURCH_I_DEFENDED_MY_BELIEFS_AND"))
+              : (D("pub", -3), FL_I18N.L("CHURCH_I_DEFENDED_MY_BELIEFS_AND_2")),
         ],
-        ["Ignore them", () => (D("pub", -3), "I ignored an upset parishioner.")],
+        [FL_I18N.L("KID_EVENTS_IGNORE_THEM"), () => (D("pub", -3), FL_I18N.L("CHURCH_I_IGNORED_AN_UPSET_PARISHIONER"))],
       ],
     }),
-    ze("scandalrumors", aa, "b-newspaper", "Scandal Rumors", {
-      desc: () => "Rumors are spreading that you have been involved in financial misconduct.",
+    ze("scandalrumors", aa, "b-newspaper", FL_I18N.L("CHURCH_SCANDAL_RUMORS"), {
+      desc: () => FL_I18N.L("CHURCH_RUMORS_ARE_SPREADING_THAT_YOU"),
       ch: (e) => [
         [
-          "Denounce the rumors",
+          FL_I18N.L("CHURCH_DENOUNCE_THE_RUMORS"),
           () =>
             Ue(0.6)
-              ? (D("pub", 3), "I publicly denounced false rumors of financial misconduct.")
-              : (D("pub", -3), "I denounced the rumors, but many people still believe them."),
+              ? (D("pub", 3), FL_I18N.L("CHURCH_I_PUBLICLY_DENOUNCED_FALSE_RUMORS"))
+              : (D("pub", -3), FL_I18N.L("CHURCH_I_DENOUNCED_THE_RUMORS_BUT")),
         ],
         [
-          "Ignore them",
+          FL_I18N.L("KID_EVENTS_IGNORE_THEM"),
           () =>
             Ue(0.3)
-              ? "I ignored the rumors and they faded away."
-              : (D("pub", -4), "I ignored the rumors and they kept spreading."),
+              ? FL_I18N.L("CHURCH_I_IGNORED_THE_RUMORS_AND")
+              : (D("pub", -4), FL_I18N.L("CHURCH_I_IGNORED_THE_RUMORS_AND_2")),
         ],
         [
-          "Pay for them to stop",
+          FL_I18N.L("CHURCH_PAY_FOR_THEM_TO_STOP"),
           () => (
             Fe(-localPrice(2e4)),
             Ue(0.6)
-              ? "I paid to make the rumors go away."
+              ? FL_I18N.L("CHURCH_I_PAID_TO_MAKE_THE")
               : (e.scandals++,
                 D("rep", -12),
-                "I paid to make the rumors stop. The payment leaked and made everything worse.")
+                FL_I18N.L("CHURCH_I_PAID_TO_MAKE_THE_2"))
           ),
         ],
       ],
     }),
-    ze("charityopp", aa, "b-heart-red", "Charity Opportunity", {
-      desc: () => "A wealthy donor offers a large donation, but they want special favors in return.",
+    ze("charityopp", aa, "b-heart-red", FL_I18N.L("CHURCH_CHARITY_OPPORTUNITY"), {
+      desc: () => FL_I18N.L("CHURCH_A_WEALTHY_DONOR_OFFERS_A"),
       ch: (e) => [
         [
-          "Accept the donation",
+          FL_I18N.L("CHURCH_ACCEPT_THE_DONATION"),
           () => (
             (e.funds = o((e.funds ?? 50) + 12)),
             D("rep", -4),
             Ue(0.25)
               ? (e.scandals++,
                 D("pub", -8),
-                "I accepted a donation with strings attached, and the favors came to light.")
-              : "I accepted a large donation with strings attached."
+                FL_I18N.L("CHURCH_I_ACCEPTED_A_DONATION_WITH"))
+              : FL_I18N.L("CHURCH_I_ACCEPTED_A_LARGE_DONATION")
           ),
         ],
         [
-          "Politely decline",
-          () => (D("rep", 2), "I politely declined a donation that came with conditions."),
+          FL_I18N.L("MILEV_GENERAL_POLITELY_DECLINE"),
+          () => (D("rep", 2), FL_I18N.L("CHURCH_I_POLITELY_DECLINED_A_DONATION")),
         ],
         [
-          "Report them to the Vatican",
-          () => (D("rep", 4), D("infl", 2), "I reported a donor who wanted favors to the Vatican."),
+          FL_I18N.L("CHURCH_REPORT_THEM_TO_THE_VATICAN"),
+          () => (D("rep", 4), D("infl", 2), FL_I18N.L("CHURCH_I_REPORTED_A_DONOR_WHO")),
         ],
       ],
     }),
-    ze("transferoffer", ["priest", "bishop"], "b-airplane", "Transfer", {
-      desc: () => "The Vatican is considering transferring you to a different diocese. Do you accept?",
+    ze("transferoffer", ["priest", "bishop"], "b-airplane", FL_I18N.L("PRISON_EVENTS_TRANSFER"), {
+      desc: () => FL_I18N.L("CHURCH_THE_VATICAN_IS_CONSIDERING_TRANSFERRING"),
       ch: (e) => [
         [
-          "Accept the transfer",
+          FL_I18N.L("CHURCH_ACCEPT_THE_TRANSFER"),
           () => {
             const a = any(M());
             return (
               (e.diocese = a),
-              "bishop" === e.stage && (state.job.t = `Bishop of ${a}`),
-              (state.job.emp = "bishop" === e.stage ? `Diocese of ${a}` : state.job.emp),
+              "bishop" === e.stage && (state.job.t = FL_I18N.L("CHURCH_BISHOP_OF_2", { A: a })),
+              (state.job.emp = "bishop" === e.stage ? FL_I18N.L("CHURCH_DIOCESE_OF_2", { A: a }) : state.job.emp),
               D("infl", 3),
               We(e.sup, 5),
-              `I accepted a transfer to the Diocese of ${a}.`
+              FL_I18N.L("CHURCH_I_ACCEPTED_A_TRANSFER_TO", { A: a })
             );
           },
         ],
         [
-          "Request to stay",
+          FL_I18N.L("CHURCH_REQUEST_TO_STAY"),
           () =>
             Ue(0.5)
-              ? "I asked to stay where I am, and the Vatican agreed."
-              : (We(e.sup, -3), "I asked to stay, but the Vatican transferred me anyway."),
+              ? FL_I18N.L("CHURCH_I_ASKED_TO_STAY_WHERE")
+              : (We(e.sup, -3), FL_I18N.L("CHURCH_I_ASKED_TO_STAY_BUT")),
         ],
-        ["Refuse", () => (We(e.sup, -10), D("rep", -4), "I refused a transfer from the Vatican.")],
+        [FL_I18N.L("MILEV_GENERAL_REFUSE"), () => (We(e.sup, -10), D("rep", -4), FL_I18N.L("CHURCH_I_REFUSED_A_TRANSFER_FROM"))],
       ],
     }),
-    ze("doctrinal", aa, "ico-tome", "Doctrinal Debate", {
-      desc: () => "A controversial issue is being discussed within the Church. Which side do you support?",
+    ze("doctrinal", aa, "ico-tome", FL_I18N.L("CHURCH_DOCTRINAL_DEBATE"), {
+      desc: () => FL_I18N.L("CHURCH_A_CONTROVERSIAL_ISSUE_IS_BEING"),
       ch: (e) => [
         [
-          "Traditional stance",
+          FL_I18N.L("CHURCH_TRADITIONAL_STANCE"),
           () => (
             (e.lean = "trad"),
             S().cardinals.forEach((e) => We(e, "trad" === e.lean ? 3 : "reform" === e.lean ? -3 : 0)),
-            "I took the traditional side in a debate within the Church."
+            FL_I18N.L("CHURCH_I_TOOK_THE_TRADITIONAL_SIDE")
           ),
         ],
         [
-          "Progressive stance",
+          FL_I18N.L("CHURCH_PROGRESSIVE_STANCE"),
           () => (
             (e.lean = "reform"),
             S().cardinals.forEach((e) => We(e, "reform" === e.lean ? 3 : "trad" === e.lean ? -3 : 0)),
-            "I took the progressive side in a debate within the Church."
+            FL_I18N.L("CHURCH_I_TOOK_THE_PROGRESSIVE_SIDE")
           ),
         ],
-        ["Remain neutral", () => ((e.lean ||= "mod"), "I stayed neutral in a debate within the Church.")],
+        [FL_I18N.L("CHURCH_REMAIN_NEUTRAL"), () => ((e.lean ||= "mod"), FL_I18N.L("CHURCH_I_STAYED_NEUTRAL_IN_A"))],
       ],
     }),
-    ze("clergyhealth", aa, "b-hospital", "Health Issue", {
-      desc: () => "You are feeling unwell and your health is affecting your duties.",
+    ze("clergyhealth", aa, "b-hospital", FL_I18N.L("CHURCH_HEALTH_ISSUE"), {
+      desc: () => FL_I18N.L("CHURCH_YOU_ARE_FEELING_UNWELL_AND"),
       ch: (e) => [
-        ["Rest and recover", () => (Ge(6), D("rep", -1), "I took time off to recover my health.")],
-        ["Continue working", () => (Ge(-6), D("rep", 2), "I kept working even though I was unwell.")],
-        ["Seek medical treatment", () => (setTimeout(() => doctorCard(), 300), "I went to see a doctor.")],
+        [FL_I18N.L("CHURCH_REST_AND_RECOVER"), () => (Ge(6), D("rep", -1), FL_I18N.L("CHURCH_I_TOOK_TIME_OFF_TO_2"))],
+        [FL_I18N.L("CHURCH_CONTINUE_WORKING"), () => (Ge(-6), D("rep", 2), FL_I18N.L("CHURCH_I_KEPT_WORKING_EVEN_THOUGH"))],
+        [FL_I18N.L("CHURCH_SEEK_MEDICAL_TREATMENT"), () => (setTimeout(() => doctorCard(), 300), FL_I18N.L("CHURCH_I_WENT_TO_SEE_A_2"))],
       ],
     }),
-    ze("political", aa, "b-classical-building", "Political Pressure", {
+    ze("political", aa, "b-classical-building", FL_I18N.L("CHURCH_POLITICAL_PRESSURE"), {
       desc: () =>
-        "A government official asks for your support on a political issue in exchange for benefits.",
+        FL_I18N.L("CHURCH_A_GOVERNMENT_OFFICIAL_ASKS_FOR"),
       ch: (e) => [
         [
-          "Support them",
+          FL_I18N.L("CHURCH_SUPPORT_THEM"),
           () => (
             (e.funds = o((e.funds ?? 50) + 8)),
             D("pub", -5),
             D("rep", -3),
-            "I backed a politician in exchange for favors to the Church."
+            FL_I18N.L("CHURCH_I_BACKED_A_POLITICIAN_IN")
           ),
         ],
-        ["Decline", () => (D("rep", 2), "I declined to get involved in politics.")],
+        [FL_I18N.L("MILEV_GREENBERETS_DECLINE"), () => (D("rep", 2), FL_I18N.L("CHURCH_I_DECLINED_TO_GET_INVOLVED"))],
         [
-          "Report to the Vatican",
-          () => (D("infl", 3), D("rep", 3), "I reported political pressure to the Vatican."),
+          FL_I18N.L("CHURCH_REPORT_TO_THE_VATICAN"),
+          () => (D("infl", 3), D("rep", 3), FL_I18N.L("CHURCH_I_REPORTED_POLITICAL_PRESSURE_TO")),
         ],
       ],
     }),
-    ze("media", aa, "b-camera", "Media Interview", {
-      desc: () => "A journalist wants to interview you about a recent controversy. How will you respond?",
+    ze("media", aa, "b-camera", FL_I18N.L("MILEV_GENERAL_MEDIA_INTERVIEW"), {
+      desc: () => FL_I18N.L("CHURCH_A_JOURNALIST_WANTS_TO_INTERVIEW"),
       ch: (e) => [
         [
-          "Do the interview",
+          FL_I18N.L("ACCOUNT_SECURITY_DO_THE_INTERVIEW"),
           () =>
             e.speak + rint(-25, 30) > 50
-              ? (D("pub", 5), "My interview about the controversy went well.")
-              : (D("pub", -5), "My interview about the controversy went badly."),
+              ? (D("pub", 5), FL_I18N.L("CHURCH_MY_INTERVIEW_ABOUT_THE_CONTROVERSY"))
+              : (D("pub", -5), FL_I18N.L("CHURCH_MY_INTERVIEW_ABOUT_THE_CONTROVERSY_2")),
         ],
-        ["No comment", () => (D("pub", -1), 'I said "no comment" to a journalist.')],
-        ["Refuse", () => (D("pub", -3), "I refused to be interviewed by a journalist.")],
+        [FL_I18N.L("MILEV_PARARESCUE_NO_COMMENT"), () => (D("pub", -1), FL_I18N.L("CHURCH_I_SAID_NO_COMMENT_TO"))],
+        [FL_I18N.L("MILEV_GENERAL_REFUSE"), () => (D("pub", -3), FL_I18N.L("CHURCH_I_REFUSED_TO_BE_INTERVIEWED"))],
       ],
     });
   const ta = [
-      ["Catholicism", "rel-cross", "Join the Catholic Church"],
-      ["Christianity", "rel-christianity", "Join a Christian denomination"],
-      ["Islam", "rel-islam", "Join the Islamic faith"],
-      ["Judaism", "rel-judaism", "Join the Jewish faith"],
-      ["Buddhism", "rel-buddhism", "Join the Buddhist faith"],
-      ["Hinduism", "rel-hinduism", "Join the Hindu faith"],
-      ["Others", "rel-others", "Explore other faiths"],
+      [FL_I18N.L("CHURCH_CATHOLICISM"), "rel-cross", FL_I18N.L("CHURCH_JOIN_THE_CATHOLIC_CHURCH")],
+      [FL_I18N.L("CHURCH_CHRISTIANITY"), "rel-christianity", FL_I18N.L("CHURCH_JOIN_A_CHRISTIAN_DENOMINATION")],
+      [FL_I18N.L("CHURCH_ISLAM"), "rel-islam", FL_I18N.L("CHURCH_JOIN_THE_ISLAMIC_FAITH")],
+      [FL_I18N.L("CHURCH_JUDAISM"), "rel-judaism", FL_I18N.L("CHURCH_JOIN_THE_JEWISH_FAITH")],
+      [FL_I18N.L("CHURCH_BUDDHISM"), "rel-buddhism", FL_I18N.L("CHURCH_JOIN_THE_BUDDHIST_FAITH")],
+      [FL_I18N.L("CHURCH_HINDUISM"), "rel-hinduism", FL_I18N.L("CHURCH_JOIN_THE_HINDU_FAITH")],
+      [FL_I18N.L("CHURCH_OTHERS"), "rel-others", FL_I18N.L("CHURCH_EXPLORE_OTHER_FAITHS")],
     ],
     oa = [
-      "Sikhism",
-      "Jainism",
-      "Taoism",
-      "Shinto",
-      "Bahá'í Faith",
-      "Zoroastrianism",
-      "Unitarian Universalism",
-      "Agnosticism",
-      "Atheism",
+      FL_I18N.L("CHURCH_SIKHISM"),
+      FL_I18N.L("CHURCH_JAINISM"),
+      FL_I18N.L("CHURCH_TAOISM"),
+      FL_I18N.L("CHURCH_SHINTO"),
+      FL_I18N.L("CHURCH_BAHA_I_FAITH"),
+      FL_I18N.L("CHURCH_ZOROASTRIANISM"),
+      FL_I18N.L("CHURCH_UNITARIAN_UNIVERSALISM"),
+      FL_I18N.L("CHURCH_AGNOSTICISM"),
+      FL_I18N.L("CHURCH_ATHEISM"),
     ];
   function ia(e) {
     const a = state.faith,
@@ -5560,34 +5568,34 @@
           renderStats(),
           say(
             /theism|Agnosticism/.test(e)
-              ? `I embraced ${e}.`
-              : `I joined the ${"Others" === e ? "other" : e} faith.`,
+              ? FL_I18N.L("CHURCH_I_EMBRACED", { E: e })
+              : FL_I18N.L("CHURCH_I_JOINED_THE_FAITH", { VALUE: "Others" === e ? "other" : e }),
           ),
           screen.classList.remove("open"),
           l(
-            /theism|Agnosticism/.test(e) ? "A New Outlook" : "A New Faith",
+            /theism|Agnosticism/.test(e) ? FL_I18N.L("CHURCH_A_NEW_OUTLOOK") : FL_I18N.L("CHURCH_A_NEW_FAITH"),
             /theism|Agnosticism/.test(e)
-              ? `You embraced ${e}.`
-              : `You ${a ? "converted" : "were received"} into ${"Catholicism" === e ? "the Catholic Church" : e}.`,
+              ? FL_I18N.L("CHURCH_YOU_EMBRACED", { E: e })
+              : FL_I18N.L("CHURCH_YOU_INTO", { VALUE: a ? "converted" : FL_I18N.L("CHURCH_WERE_RECEIVED"), VALUE_2: "Catholicism" === e ? FL_I18N.L("CHURCH_THE_CATHOLIC_CHURCH_2") : e }),
           );
       };
     if (t)
       return iosConfirm(
-        "Confirm",
-        `Leaving the Catholic faith means leaving your career in the Church. Join ${e}?`,
+        FL_I18N.L("JOBS_AND_CONFIRM"),
+        FL_I18N.L("CHURCH_LEAVING_THE_CATHOLIC_FAITH_MEANS", { E: e }),
         i,
       );
     i();
   }
   function ra() {
-    (sTitle.textContent = "RELIGION"),
+    (sTitle.textContent = FL_I18N.L("CHURCH_RELIGION")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = openOccupation),
       (sList.innerHTML = ta
         .map(
           ([e, a, t]) =>
-            `<div class="row" data-f="${e}"><img src="${d(a)}" style="object-fit:contain"><div class="t"><b>${e}${state.faith === e ? " <em>(Your Faith)</em>" : ""}</b><span>${t}</span></div>${CHEV}</div>`,
+            `<div class="row" data-f="${e}"><img src="${d(a)}" style="object-fit:contain"><div class="t"><b>${e}${state.faith === e ? ` <em>${FL_I18N.L("CHURCH_YOUR_FAITH")}</em>` : ""}</b><span>${t}</span></div>${CHEV}</div>`,
         )
         .join("")),
       (sList.scrollTop = 0),
@@ -5598,11 +5606,11 @@
             if ("Catholicism" === a) return sa(ra);
             if ("Others" === a)
               return jCard({
-                tag: "Religion",
+                tag: FL_I18N.L("MENUS_AND_RELIGION"),
                 iconSrc: d("rel-others"),
-                title: "Other Faiths",
+                title: FL_I18N.L("CHURCH_OTHER_FAITHS"),
                 close: !0,
-                lead: "Explore the many other faiths of the world.",
+                lead: FL_I18N.L("CHURCH_EXPLORE_THE_MANY_OTHER_FAITHS"),
                 choices: oa
                   .filter((e) => e !== state.faith)
                   .slice(0, 6)
@@ -5610,17 +5618,17 @@
               });
             const [, t, o] = ta.find((e) => e[0] === a);
             jCard({
-              tag: "Religion",
+              tag: FL_I18N.L("MENUS_AND_RELIGION"),
               iconSrc: d(t),
               title: a,
               close: !0,
-              lead: state.faith === a ? `You already follow ${a}.` : `${o} today?`,
+              lead: state.faith === a ? FL_I18N.L("CHURCH_YOU_ALREADY_FOLLOW", { A: a }) : FL_I18N.L("CHURCH_TODAY", { O: o }),
               choices:
                 state.faith === a
                   ? []
                   : [
-                      [`Join ${a}`, () => ia(a)],
-                      ["Never mind", () => {}],
+                      [FL_I18N.L("CHURCH_JOIN", { A: a }), () => ia(a)],
+                      [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => {}],
                     ],
             });
           }),
@@ -5629,7 +5637,7 @@
   }
   function sa(e) {
     syncProfile(),
-      (sTitle.textContent = "CATHOLICISM"),
+      (sTitle.textContent = FL_I18N.L("CHURCH_CATHOLICISM_2")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = e || openOccupation);
@@ -5638,13 +5646,13 @@
       i = (e, a, t, o) =>
         `<div class="row" data-k="${e}"><img src="${d(a)}" style="object-fit:contain"><div class="t"><b>${t}</b><span>${o}</span></div>${CHEV}</div>`;
     (sList.innerHTML =
-      `<div class="row" style="align-items:flex-start;height:auto;min-height:96px;padding-top:14px;padding-bottom:14px"><img src="${d("pic-st-peters")}" style="width:96px;height:72px;object-fit:contain"><div class="t"><b>The Catholic Church</b><span style="white-space:normal">Devote your life to God and the Catholic Church. Rise through the ranks, gain influence, and you may even have the chance to become the Pope one day.</span></div></div>` +
+      `<div class="row" style="align-items:flex-start;height:auto;min-height:96px;padding-top:14px;padding-bottom:14px"><img src="${d("pic-st-peters")}" style="width:96px;height:72px;object-fit:contain"><div class="t"><b>${FL_I18N.L("CHURCH_THE_CATHOLIC_CHURCH")}</b><span style="white-space:normal">${FL_I18N.L("CHURCH_DEVOTE_YOUR_LIFE_TO_GOD_2")}</span></div></div>` +
       (t
-        ? i("career", Y[a.stage] ? Y[a.stage][1] : "rank-priest", "Your Church Career", state.job.t)
-        : i("seminary", "rank-seminarian-bl", "Join the Seminary", "Begin your journey as a seminarian")) +
-      i("acts", "rel-pray", "Church Activities", "Participate in church life") +
-      i("study", "rel-bible", "Study Theology", "Improve your religious knowledge") +
-      i("path", "b-trophy", "View Progression", "See the path to becoming Pope")),
+        ? i("career", Y[a.stage] ? Y[a.stage][1] : "rank-priest", FL_I18N.L("CHURCH_YOUR_CHURCH_CAREER"), state.job.t)
+        : i("seminary", "rank-seminarian-bl", FL_I18N.L("CHURCH_JOIN_THE_SEMINARY"), FL_I18N.L("CHURCH_BEGIN_YOUR_JOURNEY_AS_A"))) +
+      i("acts", "rel-pray", FL_I18N.L("CHURCH_CHURCH_ACTIVITIES"), FL_I18N.L("CHURCH_PARTICIPATE_IN_CHURCH_LIFE")) +
+      i("study", "rel-bible", FL_I18N.L("CHURCH_STUDY_THEOLOGY"), FL_I18N.L("CHURCH_IMPROVE_YOUR_RELIGIOUS_KNOWLEDGE")) +
+      i("path", "b-trophy", FL_I18N.L("CHURCH_VIEW_PROGRESSION"), FL_I18N.L("CHURCH_SEE_THE_PATH_TO_BECOMING"))),
       (sList.scrollTop = 0),
       sList.querySelectorAll("[data-k]").forEach(
         (a) =>
@@ -5662,12 +5670,12 @@
                   (state.stats.Smarts = o(state.stats.Smarts + 1)),
                   t && D("theo", 3)),
                 screen.classList.remove("open"),
-                say("I studied theology."),
+                say(FL_I18N.L("CHURCH_I_STUDIED_THEOLOGY")),
                 l(
-                  "Study Theology",
+                  FL_I18N.L("CHURCH_STUDY_THEOLOGY"),
                   e
-                    ? `You read ${any(["Augustine's Confessions", "the Catechism", "Aquinas", "the Gospel of John", "the documents of Vatican II"])}. Your knowledge of the faith grew.`
-                    : "You studied theology again, but you didn't learn much new this year.",
+                    ? FL_I18N.L("CHURCH_YOU_READ_YOUR_KNOWLEDGE_OF", { ANY: any([FL_I18N.L("CHURCH_AUGUSTINE_S_CONFESSIONS"), FL_I18N.L("CHURCH_THE_CATECHISM"), "Aquinas", FL_I18N.L("CHURCH_THE_GOSPEL_OF_JOHN"), FL_I18N.L("CHURCH_THE_DOCUMENTS_OF_VATICAN_II")]) })
+                    : FL_I18N.L("CHURCH_YOU_STUDIED_THEOLOGY_AGAIN_BUT_2"),
                 );
             }
           }),
@@ -5675,15 +5683,15 @@
       screen.classList.add("open");
   }
   function na(e) {
-    (sTitle.textContent = "CHURCH ACTIVITIES"), (sBack.innerHTML = BACK_ICON), (sBack.onclick = e);
+    (sTitle.textContent = FL_I18N.L("CHURCH_CHURCH_ACTIVITIES_2")), (sBack.innerHTML = BACK_ICON), (sBack.onclick = e);
     (sList.innerHTML = [
-      ["mass", "b-church", "Attend Mass", "Go to church this Sunday"],
-      ["confess", "b-prayer-beads", "Go to Confession", "Confess your sins"],
-      ["rosary", "rel-pray", "Pray the Rosary", "A quiet hour of prayer"],
-      ["volunteer", "b-bread", "Volunteer", "Help at the parish food bank"],
-      ["donate", "b-money-bag", "Donate to the Church", "Give to your parish"],
-      ["choir", "b-mic", "Join the Choir", "Sing at Sunday Mass"],
-      ["pilgrim", "pic-st-peters", "Pilgrimage to Rome", "Visit the Vatican"],
+      ["mass", "b-church", FL_I18N.L("CHURCH_ATTEND_MASS"), FL_I18N.L("CHURCH_GO_TO_CHURCH_THIS_SUNDAY")],
+      ["confess", "b-prayer-beads", FL_I18N.L("CHURCH_GO_TO_CONFESSION"), FL_I18N.L("CHURCH_CONFESS_YOUR_SINS")],
+      ["rosary", "rel-pray", FL_I18N.L("CHURCH_PRAY_THE_ROSARY"), FL_I18N.L("CHURCH_A_QUIET_HOUR_OF_PRAYER")],
+      ["volunteer", "b-bread", FL_I18N.L("MILEV_GREENBERETS_VOLUNTEER"), FL_I18N.L("CHURCH_HELP_AT_THE_PARISH_FOOD")],
+      ["donate", "b-money-bag", FL_I18N.L("CHURCH_DONATE_TO_THE_CHURCH"), FL_I18N.L("CHURCH_GIVE_TO_YOUR_PARISH")],
+      ["choir", "b-mic", FL_I18N.L("CHURCH_JOIN_THE_CHOIR"), FL_I18N.L("CHURCH_SING_AT_SUNDAY_MASS")],
+      ["pilgrim", "pic-st-peters", FL_I18N.L("CHURCH_PILGRIMAGE_TO_ROME"), FL_I18N.L("CHURCH_VISIT_THE_VATICAN")],
     ]
       .map(
         ([e, a, t, o]) =>
@@ -5702,41 +5710,41 @@
                 t && i && i(), renderStats(), say(o), screen.classList.remove("open"), l(e, a);
               };
             if ("mass" === a)
-              return r("Mass", `You attended Mass at ${any(R)} Parish.`, "I went to Mass.", () => {
+              return r(FL_I18N.L("CHURCH_MASS"), FL_I18N.L("CHURCH_YOU_ATTENDED_MASS_AT_PARISH", { ANY: any(R) }), FL_I18N.L("CHURCH_I_WENT_TO_MASS"), () => {
                 i.Happiness = o(i.Happiness + 3);
               });
             if ("confess" === a)
               return r(
-                "Confession",
-                "You went to confession and felt a weight lift off your shoulders.",
-                "I went to confession.",
+                FL_I18N.L("MONEY_AND_CONFESSION"),
+                FL_I18N.L("CHURCH_YOU_WENT_TO_CONFESSION_AND"),
+                FL_I18N.L("CHURCH_I_WENT_TO_CONFESSION"),
                 () => {
                   i.Happiness = o(i.Happiness + 5);
                 },
               );
             if ("rosary" === a)
               return r(
-                "The Rosary",
-                "You prayed the rosary in a quiet chapel.",
-                "I prayed the rosary.",
+                FL_I18N.L("CHURCH_THE_ROSARY"),
+                FL_I18N.L("CHURCH_YOU_PRAYED_THE_ROSARY_IN"),
+                FL_I18N.L("CHURCH_I_PRAYED_THE_ROSARY"),
                 () => {
                   (i.Happiness = o(i.Happiness + 2)), (i.Health = o(i.Health + 1));
                 },
               );
             if ("volunteer" === a)
               return r(
-                "Volunteering",
-                "You helped hand out food at the parish food bank.",
-                "I volunteered at my parish.",
+                FL_I18N.L("PARENT_EVENTS_VOLUNTEERING"),
+                FL_I18N.L("CHURCH_YOU_HELPED_HAND_OUT_FOOD"),
+                FL_I18N.L("CHURCH_I_VOLUNTEERED_AT_MY_PARISH"),
                 () => {
                   i.Happiness = o(i.Happiness + 4);
                 },
               );
             if ("choir" === a)
               return r(
-                "The Choir",
-                "You sang with the parish choir at Sunday Mass.",
-                "I sang in the church choir.",
+                FL_I18N.L("CHURCH_THE_CHOIR"),
+                FL_I18N.L("CHURCH_YOU_SANG_WITH_THE_PARISH"),
+                FL_I18N.L("CHURCH_I_SANG_IN_THE_CHURCH"),
                 () => {
                   i.Happiness = o(i.Happiness + 3);
                 },
@@ -5744,12 +5752,12 @@
             if ("donate" === a) {
               const e = localPrice(100);
               return state.money < e
-                ? (screen.classList.remove("open"), l("Not Enough", `You need ${usd(e)} to donate.`))
+                ? (screen.classList.remove("open"), l(FL_I18N.L("CHURCH_NOT_ENOUGH"), FL_I18N.L("CHURCH_YOU_NEED_TO_DONATE", { USD: usd(e) })))
                 : ((state.money -= e),
                   r(
-                    "Donation",
-                    `You donated ${usd(e)} to your parish.`,
-                    `I donated ${usd(e)} to my parish.`,
+                    FL_I18N.L("CHURCH_DONATION"),
+                    FL_I18N.L("CHURCH_YOU_DONATED_TO_YOUR_PARISH", { USD: usd(e) }),
+                    FL_I18N.L("CHURCH_I_DONATED_TO_MY_PARISH", { USD: usd(e) }),
                     () => {
                       i.Happiness = o(i.Happiness + 2);
                     },
@@ -5758,12 +5766,12 @@
             if ("pilgrim" === a) {
               const e = localPrice(1500);
               return state.money < e
-                ? (screen.classList.remove("open"), l("Not Enough", `A pilgrimage to Rome costs ${usd(e)}.`))
+                ? (screen.classList.remove("open"), l(FL_I18N.L("CHURCH_NOT_ENOUGH"), FL_I18N.L("CHURCH_A_PILGRIMAGE_TO_ROME_COSTS", { USD: usd(e) })))
                 : ((state.money -= e),
                   r(
-                    "Pilgrimage",
-                    `You made a pilgrimage to Rome and saw ${"reigning" === S().pope.status ? P() : "St. Peter's Basilica"} in St. Peter's Square.`,
-                    "I made a pilgrimage to Rome.",
+                    FL_I18N.L("CHURCH_PILGRIMAGE"),
+                    FL_I18N.L("CHURCH_YOU_MADE_A_PILGRIMAGE_TO", { P: "reigning" === S().pope.status ? P() : FL_I18N.L("CHURCH_ST_PETER_S_BASILICA") }),
+                    FL_I18N.L("CHURCH_I_MADE_A_PILGRIMAGE_TO"),
                     () => {
                       i.Happiness = o(i.Happiness + 8);
                     },
@@ -5784,7 +5792,7 @@
       if ((a && (e = a), e)) {
         e.insertAdjacentHTML(
           "beforebegin",
-          `<div class="row" id="occRel"><img src="${d("rel-pray")}" style="object-fit:contain"><div class="t"><b>Religion</b><span>Join a religious life</span></div>${CHEV}</div><div class="row" id="occPope"><img src="${d("rank-pope")}" style="object-fit:contain"><div class="t"><b>Pope Career (Special)</b><span>Rise through the Catholic Church</span></div>${CHEV}</div>${a ? "" : '<div class="sec">All</div>'}`,
+          `<div class="row" id="occRel"><img src="${d("rel-pray")}" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("MENUS_AND_RELIGION")}</b><span>${FL_I18N.L("CHURCH_JOIN_A_RELIGIOUS_LIFE")}</span></div>${CHEV}</div><div class="row" id="occPope"><img src="${d("rank-pope")}" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("CHURCH_POPE_CAREER_SPECIAL")}</b><span>${FL_I18N.L("CHURCH_RISE_THROUGH_THE_CATHOLIC_CHURCH")}</span></div>${CHEV}</div>${a ? "" : `<div class="sec">${FL_I18N.L("JOBS_AND_ALL")}</div>`}`,
         );
         const t = document.getElementById("occRel").previousElementSibling;
         t && t.classList.contains("sec") && "All" === t.textContent && t.remove(),

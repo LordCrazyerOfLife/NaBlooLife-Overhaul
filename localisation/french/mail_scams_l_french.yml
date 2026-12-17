@@ -1,0 +1,5 @@
+﻿l_french:
+ MAIL_SCAMS_YOUR_CAR:0 "Ta voiture"
+ MAIL_SCAMS_PAYMENT_FAILED:0 "Paiement refusé"
+ MAIL_SCAMS_I_SOLD_MY_BANNED_ACCOUNT_2:0 "J'ai vendu mon compte $S$ banni @$I$ à $WHO$ pour $USD$."
+ MAIL_SCAMS_SOMEHOW_GOT_UNBANNED_THEY_CHARGED:0 "Somehow $WHO$ got @$I$ unbanned. They charged you $USD$ for the « service. »"

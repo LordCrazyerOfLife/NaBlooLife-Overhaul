@@ -1,0 +1,12 @@
+﻿l_turkish:
+ WARD_CALL_HOME:0 "Ev eşitle"
+ WARD_CALL_YOUR:0 "Your $BY$ eşitle"
+ WARD_TAKE_THEM:0 "Al onları"
+ WARD_CALL_THE_NURSE:0 "The nurse eşitle"
+ WARD_ASK_THEM_TO_STOP:0 "Durmalarını söyle"
+ WARD_NEW_ARRIVAL:0 "Yeni gelen"
+ WARD_KEEP_IT_PRIVATE:0 "Gizli tut"
+ WARD_CALL_MY_THERAPIST_OR_SOMEONE:0 "My therapist or someone I trust eşitle"
+ WARD_NO_ONE:0 "Kimse"
+ WARD_PATIENT:0 "hasta"
+ WARD_WEEKS:0 "$S$ hafta"

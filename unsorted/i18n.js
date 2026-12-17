@@ -1,15 +1,25 @@
 /* NaBlooLife local mod: language support (English default, Español, Português BR).
  *
  * How it works: the game builds its UI in English. This file watches the DOM and swaps
- * each visible text node for its translation from i18n/<lang>.js. The game's code still
+ * each visible text node for its translation from i18n/<lang>.loc.js. The game's code still
  * reads English: textContent/innerText return the original text for translated nodes,
  * so checks like `"ASSETS" === sTitle.textContent` keep working.
  *
- * Dictionary format (i18n/es.js):
- *   FL_I18N.add("es", { exact: { "Occupation": "Ocupación" }, re: [["^Age: (\\d+) years?$", "Edad: $1 años"]] });
- * - exact keys match case-insensitively; ALL-CAPS sources get ALL-CAPS output.
+ * Text on screen is matched against every key's English (built into <lang>.loc.js by loc.py):
+ * - exact text matches case-insensitively; ALL-CAPS sources get ALL-CAPS output.
  * - trailing ":" "!" "?" "." "..." are retried without the punctuation.
- * - in re rules, each captured group is translated too when it is an exact key.
+ * - keys with $VARS$ become templates: "I let $NAME$ copy my homework." matches "I let Ana Diaz copy my homework.",
+ *   and each filled-in value is translated too when it's a known text. A variable named $DIGITS$ (or $DIGITS_2$...)
+ *   only matches a number.
+ *
+ * Keys (Hearts of Iron IV style, the way new text should be written):
+ *   localisation/english/perks_l_english.yml:   PERK_PIGGY_LOG:0 "My Golden Piggy Bank paid me $AMOUNT$ in interest."
+ *   in the game:                                 say(L("PERK_PIGGY_LOG", { AMOUNT: money(gain) }));
+ * L() returns the English text, so saves, the log and mods keep seeing English, and it tells the translator the
+ * exact translation of that text (from localisation/<language>/), so it's shown translated with no guessing.
+ * FL_I18N.Lnow(key, vars) returns the text in the player's language directly (for things the DOM layer can't see).
+ * Mods can bring their own keys: FL_I18N.loc("en", { MYMOD_HELLO: "Hello $NAME$" }); FL_I18N.loc("de", {...}).
+ * Built by i18n/loc.py into i18n/<lang>.loc.js; a key missing in a language falls back to English.
  */
 (() => {
   const LANGS = {
@@ -38,13 +48,12 @@
     LANGS,
     lang,
     add(code, d) {
-      const cur = (dicts[code] ||= { exact: new Map(), re: [], start: new Map(), inner: new Map() });
+      const cur = (dicts[code] ||= { exact: new Map(), start: new Map(), inner: new Map() });
       for (const [k, v] of Object.entries(d.exact || {})) {
         const key = norm(k).toLowerCase();
         if (!d.weak || !cur.exact.has(key)) cur.exact.set(key, v); // weak = bulk events, never override UI
       }
-      for (const [src, out] of d.re || []) cur.re.push([new RegExp(src, "i"), out]);
-      // templates: [english with {tokens}, translation, bucketWord, startsWithLiteral(1/0)]
+      // templates: [english with {tokens}, translation, bucketWord ("" = no word to index by), startsWithLiteral(1/0)]
       for (const [en, tr, word, atStart] of d.tpl || []) {
         const idx = atStart ? cur.start : cur.inner;
         if (!idx.has(word)) idx.set(word, []);
@@ -52,7 +61,47 @@
       }
     },
     t: (s) => translate(s) ?? s,
+    // keys: FL_I18N.loc(code, { KEY: "text" }, optional precompiled { exact, tpl } for already-written English)
+    loc(code, keys, extra) {
+      Object.assign((LOC[code] ||= {}), keys);
+      if (extra && code === lang) I18N.add(code, extra);
+    },
+    L: (key, vars) => {
+      const src = LOC.en && LOC.en[key];
+      if (src == null) {
+        if (!warned.has(key)) warned.add(key), console.warn("[loc] missing key " + key);
+        return key;
+      }
+      const en = fmt(src, vars, "en");
+      const tr = lang !== "en" && LOC[lang] && LOC[lang][key];
+      if (tr != null && tr !== false) {
+        if (LIVE.size > 4000) LIVE.delete(LIVE.keys().next().value);
+        // values that are themselves L() text (a description inside a row) go in translated
+        const tv = vars && Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, (typeof v === "string" && LIVE.get(norm(v).toLowerCase())) || v]));
+        LIVE.set(norm(en).toLowerCase(), fmt(tr, tv, lang));
+      }
+      return en;
+    },
+    Lnow: (key, vars) => {
+      const tr = LOC[lang] && LOC[lang][key];
+      return tr != null ? fmt(tr, vars, lang) : I18N.L(key, vars);
+    },
+    has: (key) => !!(LOC.en && key in LOC.en),
   });
+  window.L = I18N.L;
+
+  // ---- localisation keys ----
+  const LOC = {}; // code -> { KEY: text }
+  const LIVE = new Map(); // English text L() produced (lowercase) -> its translation
+  const warned = new Set();
+  // $VAR$ from vars; $OTHER_KEY$ inserts that key's text; "$NAME|Y$" formatting suffixes are ignored
+  function fmt(s, vars, code, depth = 0) {
+    return String(s).replace(/\$([A-Za-z0-9_.]+)(?:\|[^$]*)?\$/g, (all, name) => {
+      if (vars && name in vars) return String(vars[name]);
+      const ref = (LOC[code] && LOC[code][name]) ?? (LOC.en && LOC.en[name]);
+      return ref != null && depth < 5 ? fmt(ref, vars, code, depth + 1) : all;
+    });
+  }
 
   // ---- templates: "I let {full} copy my homework." matches "I let Ana Diaz copy my homework." ----
   const TOK = /\{[^{}\s]+\}/g;
@@ -63,7 +112,10 @@
     let src = "", last = 0, m;
     TOK.lastIndex = 0;
     while ((m = TOK.exec(t.en))) {
-      src += escRe(t.en.slice(last, m.index)) + (/[A-Za-z]$/.test(t.en.slice(0, m.index)) ? "(.*?)" : "(.+?)");
+      // {DIGITS...} (from a key's $DIGITS$ variable) only matches a number
+      src +=
+        escRe(t.en.slice(last, m.index)) +
+        (/^\{DIGITS/.test(m[0]) ? "(\\d[\\d.,]*)" : /[A-Za-z]$/.test(t.en.slice(0, m.index)) ? "(.*?)" : "(.+?)");
       last = m.index + m[0].length;
     }
     t.rx = new RegExp("^" + src + escRe(t.en.slice(last)) + "$", "i");
@@ -148,6 +200,7 @@
       }
     };
     scan(d.start.get(firstWord(s)));
+    scan(d.inner.get(""));
     const seen = new Set();
     for (const w of s.toLowerCase().match(/[a-z']+/g) || []) {
       if (seen.has(w)) continue;
@@ -174,28 +227,19 @@
 
   function translate(raw) {
     if (lang === "en" || !raw || !hasLetters.test(raw)) return null;
-    const d = dicts[lang];
+    const d = dicts[lang] || (LIVE.size ? (dicts[lang] = { exact: new Map(), start: new Map(), inner: new Map() }) : null);
     if (!d) return null;
     const s = norm(raw);
-    let out = exact(s, d);
+    let out = LIVE.get(s.toLowerCase());
+    if (out != null) return out;
+    out = exact(s, d);
     if (out != null) return out;
     const p = /^(.*?)(\s*(?:\.\.\.|…|[:!?.]+))$/.exec(s);
     if (p && (out = exact(p[1], d)) != null) return out + p[2];
     if ((out = templates(s, d)) != null) return matchCase(s, out);
-    for (const [re, rep] of d.re) {
-      const m = re.exec(s);
-      if (!m) continue;
-      return matchCase(
-        s,
-        rep.replace(/\$(\d)/g, (_, i) => {
-          const g = m[+i] ?? "";
-          return (hasLetters.test(g) && (exact(g, d) ?? translateNested(g))) || g;
-        }),
-      );
-    }
     return null;
   }
-  // captured groups may themselves be sentences with a rule (one level deep is enough)
+  // captured values may themselves be sentences with a template (one level deep is enough)
   let depth = 0;
   function translateNested(g) {
     if (depth) return null;
@@ -307,7 +351,15 @@
     attributes: true,
     attributeFilter: ATTRS,
   });
-  addEventListener("DOMContentLoaded", () => walk(document.body));
+  // page markup with a key: <span data-loc="KEY">English</span> shows the key's translation
+  const locMarkup = () => {
+    for (const el of document.querySelectorAll("[data-loc]")) {
+      if (el.children.length) continue;
+      const en = I18N.L(el.getAttribute("data-loc"));
+      if (en !== el.getAttribute("data-loc")) tcDesc.set.call(el, en);
+    }
+  };
+  addEventListener("DOMContentLoaded", () => (locMarkup(), walk(document.body)));
 
   // native dialogs
   for (const f of ["alert", "confirm", "prompt"]) {

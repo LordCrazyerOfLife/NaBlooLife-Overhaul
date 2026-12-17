@@ -9,10 +9,10 @@
   function i(a, o) {
     let i = document.getElementById("tabLock");
     i || ((i = document.createElement("div")), (i.id = "tabLock"), n.append(i)),
-      (i.innerHTML = `<div class="tl-card"><h3>${a}</h3><p>${o}</p><button type="button">Play here</button></div>`),
+      (i.innerHTML = `<div class="tl-card"><h3>${a}</h3><p>${o}</p><button type="button">${FL_I18N.L("TAB_LOCK_PLAY_HERE")}</button></div>`),
       (i.querySelector("button").onclick = (n) => {
         (n.target.disabled = !0),
-          (n.target.textContent = "Saving your life..."),
+          (n.target.textContent = L("TAB_LOCK_SAVING_YOUR_LIFE")),
           (function () {
             const n = () => {
                 clearTimeout(o), e.removeEventListener("message", a), r();
@@ -45,8 +45,8 @@
         (window.blTabInactive = !0),
         (o = !1),
         i(
-          "Playing in another tab",
-          "You opened NaBlooLife in another tab, so this one was paused and your life was saved.",
+          L("TAB_LOCK_PLAYING_IN_ANOTHER_TAB"),
+          L("TAB_LOCK_YOU_OPENED_NABLOOLIFE_IN_ANOTHER"),
         ),
         e.postMessage({ type: "released", from: t });
     }
@@ -58,8 +58,8 @@
       !s &&
       ((s = !0),
       i(
-        "Already open",
-        "NaBlooLife is already open in another tab. Playing here will save and pause the other tab so your life doesn't get overwritten.",
+        L("TAB_LOCK_ALREADY_OPEN"),
+        L("TAB_LOCK_NABLOOLIFE_IS_ALREADY_OPEN_IN"),
       ));
   };
   e.addEventListener("message", d),

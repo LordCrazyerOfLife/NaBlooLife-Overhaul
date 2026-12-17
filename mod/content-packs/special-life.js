@@ -47,7 +47,7 @@
   const openScreen = (title, fn) => {
     if (typeof screen === "undefined" || typeof sList === "undefined" || typeof sTitle === "undefined") return false;
     if (state.prison) {
-      if (typeof notice === "function") notice("Not available", "You can't do that from prison.", null, true);
+      if (typeof notice === "function") notice(L("CRIME_AND_NOT_AVAILABLE"), L("VAMPIRE_YOU_CAN_T_DO_THAT"), null, true);
       return false;
     }
     screen.classList.add("open");
@@ -73,7 +73,7 @@
   };
 
   // ------------------------------------------------------------------ coches
-  const carName = (c) => `${c.make || ""} ${c.model || ""}`.trim() || "Unknown car";
+  const carName = (c) => `${c.make || ""} ${c.model || ""}`.trim() || L("SPECIAL_LIFE_UNKNOWN_CAR");
   const carImg = (c) =>
     c && c.sprite ? `cars/${c.sprite}.png` : `cars/${(c && c.type) || "coupe"}-${(c && c.color) || "black"}.png`;
   const carValue = (c) => Math.max(0, Number(c.price) || Number(c.base) || 0);
@@ -92,21 +92,21 @@
   };
 
   const EXOTICS = [
-    { make: "Apex", model: "Predator", type: "coupe", color: "black", price: 1450000, sprite: "lux-valkor-tempest", cls: "Exotic" },
-    { make: "Nightfall", model: "GT", type: "coupe", color: "black", price: 2100000, sprite: "lux-corsaire-nocturne-oro", cls: "Exotic" },
-    { make: "Velvet", model: "Thunder", type: "coupe", color: "red", price: 2850000, sprite: "lux-ventura-scorpione", cls: "Exotic" },
-    { make: "Aster", model: "Comet", type: "coupe", color: "blue", price: 980000, sprite: "lux-aeris-zephyr", cls: "Exotic" },
-    { make: "Onyx", model: "Wraith", type: "coupe", color: "purple", price: 3300000, sprite: "lux-valkor-eclipse", cls: "Exotic" },
-    { make: "Solaris", model: "Fulmine", type: "coupe", color: "orange", price: 1750000, sprite: "lux-ventura-fulmine", cls: "Exotic" },
+    { make: FL_I18N.L("SPIRITS_AND_APEX"), model: FL_I18N.L("SPECIAL_LIFE_PREDATOR"), type: "coupe", color: "black", price: 1450000, sprite: "lux-valkor-tempest", cls: FL_I18N.L("PETS_PLUS_EXOTIC") },
+    { make: FL_I18N.L("SPECIAL_LIFE_NIGHTFALL"), model: "GT", type: "coupe", color: "black", price: 2100000, sprite: "lux-corsaire-nocturne-oro", cls: FL_I18N.L("PETS_PLUS_EXOTIC") },
+    { make: FL_I18N.L("FAMILY_TREE_VELVET"), model: FL_I18N.L("MARKET_HORSES_THUNDER"), type: "coupe", color: "red", price: 2850000, sprite: "lux-ventura-scorpione", cls: FL_I18N.L("PETS_PLUS_EXOTIC") },
+    { make: FL_I18N.L("SPECIAL_LIFE_ASTER"), model: FL_I18N.L("MARKET_HORSES_COMET"), type: "coupe", color: "blue", price: 980000, sprite: "lux-aeris-zephyr", cls: FL_I18N.L("PETS_PLUS_EXOTIC") },
+    { make: FL_I18N.L("SPECIAL_LIFE_ONYX"), model: FL_I18N.L("SPECIAL_LIFE_WRAITH"), type: "coupe", color: "purple", price: 3300000, sprite: "lux-valkor-eclipse", cls: FL_I18N.L("PETS_PLUS_EXOTIC") },
+    { make: FL_I18N.L("SPECIAL_LIFE_SOLARIS"), model: FL_I18N.L("SPECIAL_LIFE_FULMINE"), type: "coupe", color: "orange", price: 1750000, sprite: "lux-ventura-fulmine", cls: FL_I18N.L("PETS_PLUS_EXOTIC") },
   ];
 
   // ------------------------------------------------------------------ racing
   const RANKS = [
-    { n: "Street Rookie", pay: 0, wins: 0 },
-    { n: "Midnight Racer", pay: 8000, wins: 3 },
-    { n: "Highway Menace", pay: 24000, wins: 8 },
-    { n: "National Outlaw", pay: 65000, wins: 15 },
-    { n: "Road Legend", pay: 150000, wins: 25 },
+    { n: L("SPECIAL_LIFE_STREET_ROOKIE"), pay: 0, wins: 0 },
+    { n: L("SPECIAL_LIFE_MIDNIGHT_RACER"), pay: 8000, wins: 3 },
+    { n: L("SPECIAL_LIFE_HIGHWAY_MENACE"), pay: 24000, wins: 8 },
+    { n: L("SPECIAL_LIFE_NATIONAL_OUTLAW"), pay: 65000, wins: 15 },
+    { n: L("SPECIAL_LIFE_ROAD_LEGEND"), pay: 150000, wins: 25 },
   ];
   const R = () => {
     const r = (state.racing ||= {
@@ -137,30 +137,30 @@
   const policeChance = (r = R()) => clamp(0.09 + r.heat / 125 + (r.national ? 0.22 : 0) + (r.rank >= 3 ? 0.05 : 0), 0.09, 0.9);
   const raceSub = () => {
     const r = R();
-    if (!r.active) return "Race bought cars on the underground circuit";
-    return `${RANKS[r.rank].n} · Heat ${r.heat}${r.national ? " · WANTED NATIONWIDE" : ""}`;
+    if (!r.active) return L("SPECIAL_LIFE_RACE_BOUGHT_CARS_ON_THE");
+    return FL_I18N.L("SPECIAL_LIFE_HEAT", { N: RANKS[r.rank].n, HEAT: r.heat, L: r.national ? FL_I18N.L("SPECIAL_LIFE_WANTED_NATIONWIDE_2") : "" });
   };
 
   function openRacing() {
     if (state.age < 18)
-      return typeof notice === "function" && notice("Too young", "You must be 18 to race on the street circuit.", null, true);
+      return typeof notice === "function" && notice(L("JOBS_AND_TOO_YOUNG_2"), L("SPECIAL_LIFE_YOU_MUST_BE_18_TO"), null, true);
     const r = R();
     if (!r.active) return racingIntro();
-    if (!openScreen("Illegal Street Racer", openSpecialCareers)) return;
+    if (!openScreen(L("CAREER_DOCK_ILLEGAL_STREET_RACER"), openSpecialCareers)) return;
     const car = racingCar();
     const canRace = r.raceYear !== state.age;
     const canLay = r.layYear !== state.age;
     sList.innerHTML =
-      section("Career") +
-      row("rcStat", ICON.race, RANKS[r.rank].n, `${r.wins} wins · ${r.losses} losses · Rep ${r.rep}`, true, "") +
-      row("rcHeat", ICON.heat, r.national ? "Wanted nationwide" : "Police heat", `Heat ${r.heat}% · Police risk ${Math.round(policeChance(r) * 100)}% a year`, true, "") +
-      section("This Year") +
-      row("rcRace", ICON.race, canRace ? "Race" : "Already raced this year", canRace ? "Take a car to the line" : "Come back next year", !canRace) +
-      row("rcCar", car ? carImg(car) : ICON.car, car ? carName(car) : "Choose a car", car ? `Condition ${Math.round(car.cond)}% · Class ${car.cls || "Street"}` : "You need a car for this", false) +
-      row("rcAuction", ICON.money, "Underground auction", "Exotic cars that never touch a normal dealership", false) +
-      row("rcLay", ICON.heat, canLay ? "Lay low" : "Already laid low", canLay ? "Cool the heat down" : "Come back next year", !canLay) +
-      section("Danger") +
-      row("rcQuit", ICON.heat, "Leave the circuit", "Walk away from the racing life", false, "");
+      section(FL_I18N.L("JOBS_AND_CAREER_2")) +
+      row("rcStat", ICON.race, RANKS[r.rank].n, L("SPECIAL_LIFE_WINS_LOSSES_REP", { WINS: r.wins, LOSSES: r.losses, REP: r.rep }), true, "") +
+      row("rcHeat", ICON.heat, r.national ? L("SPECIAL_LIFE_WANTED_NATIONWIDE") : L("ARMS_EVENTS_POLICE_HEAT"), L("SPECIAL_LIFE_HEAT_POLICE_RISK_A_YEAR", { HEAT: r.heat, ROUND: Math.round(policeChance(r) * 100) }), true, "") +
+      section(L("TIMBER_METALS_THIS_YEAR")) +
+      row("rcRace", ICON.race, canRace ? FL_I18N.L("KID_EVENTS_RACE") : L("SPECIAL_LIFE_ALREADY_RACED_THIS_YEAR"), canRace ? L("SPECIAL_LIFE_TAKE_A_CAR_TO_THE") : L("SPECIAL_LIFE_COME_BACK_NEXT_YEAR"), !canRace) +
+      row("rcCar", car ? carImg(car) : ICON.car, car ? carName(car) : L("DRIFT_CHOOSE_A_CAR"), car ? L("SPECIAL_LIFE_CONDITION_CLASS", { ROUND: Math.round(car.cond), CLS: car.cls || FL_I18N.L("SPEND_EVENTS_STREET") }) : L("SPECIAL_LIFE_YOU_NEED_A_CAR_FOR"), false) +
+      row("rcAuction", ICON.money, L("SPECIAL_LIFE_UNDERGROUND_AUCTION"), L("SPECIAL_LIFE_EXOTIC_CARS_THAT_NEVER_TOUCH"), false) +
+      row("rcLay", ICON.heat, canLay ? L("COUNTERFEIT_LAY_LOW") : L("SPECIAL_LIFE_ALREADY_LAID_LOW"), canLay ? L("SPECIAL_LIFE_COOL_THE_HEAT_DOWN") : L("SPECIAL_LIFE_COME_BACK_NEXT_YEAR"), !canLay) +
+      section(FL_I18N.L("KID_EVENTS_DANGER")) +
+      row("rcQuit", ICON.heat, L("SPECIAL_LIFE_LEAVE_THE_CIRCUIT"), L("SPECIAL_LIFE_WALK_AWAY_FROM_THE_RACING"), false, "");
     tap("rcRace", raceEvent);
     tap("rcCar", chooseRaceCar);
     tap("rcAuction", openAuction);
@@ -169,47 +169,47 @@
   }
 
   function racingIntro() {
-    if (!openScreen("Illegal Street Racer", openSpecialCareers)) return;
+    if (!openScreen(L("CAREER_DOCK_ILLEGAL_STREET_RACER"), openSpecialCareers)) return;
     const r = R();
     const cars = state.cars || [];
     sList.innerHTML =
-      `<div class="row"><img src="${ICON.race}" alt=""><div class="t"><b>Illegal Street Racer</b><span>Run the underground circuit. The police are always listening.</span></div></div>` +
-      `<div class="sec">What you need</div>` +
-      row("rcStart", ICON.car, cars.length ? "Start racing" : "Find a car first", cars.length ? `${cars.length} car${cars.length === 1 ? "" : "s"} in your garage` : "Buy a car or visit the underground auction", !cars.length) +
-      row("rcAuctionIntro", ICON.money, "Underground auction", "Exotic cars, no paperwork, no normal dealership", false) +
-      `<div class="sec">The Rules</div><div class="row"><img src="${ICON.heat}" alt=""><div class="t"><b>Heat is everything</b><span>Win, crash, and run from the police. High heat makes them look for you nationwide.</span></div></div>`;
+      `<div class="row"><img src="${ICON.race}" alt=""><div class="t"><b>${FL_I18N.L("CAREER_DOCK_ILLEGAL_STREET_RACER")}</b><span>${FL_I18N.L("SPECIAL_LIFE_RUN_THE_UNDERGROUND_CIRCUIT_THE")}</span></div></div>` +
+      `<div class="sec">${FL_I18N.L("SPECIAL_LIFE_WHAT_YOU_NEED")}</div>` +
+      row("rcStart", ICON.car, cars.length ? L("SPECIAL_LIFE_START_RACING") : L("SPECIAL_LIFE_FIND_A_CAR_FIRST"), cars.length ? L("JDMMODS_CAR_IN_YOUR_GARAGE", { LENGTH: cars.length, VALUE: cars.length === 1 ? "" : "s" }) : L("SPECIAL_LIFE_BUY_A_CAR_OR_VISIT"), !cars.length) +
+      row("rcAuctionIntro", ICON.money, L("SPECIAL_LIFE_UNDERGROUND_AUCTION"), L("SPECIAL_LIFE_EXOTIC_CARS_NO_PAPERWORK_NO"), false) +
+      `<div class="sec">${FL_I18N.L("SPECIAL_LIFE_THE_RULES")}</div><div class="row"><img src="${ICON.heat}" alt=""><div class="t"><b>${FL_I18N.L("SPECIAL_LIFE_HEAT_IS_EVERYTHING")}</b><span>${FL_I18N.L("SPECIAL_LIFE_WIN_CRASH_AND_RUN_FROM")}</span></div></div>`;
     tap("rcStart", startRacing);
     tap("rcAuctionIntro", openAuction);
     if (r.active) openRacing();
   }
 
   function startRacing() {
-    if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Illegal Street Racer")) return;
+    if (window.FL_CAREERS && !window.FL_CAREERS.canStart(L("CAREER_DOCK_ILLEGAL_STREET_RACER"))) return;
     const r = R();
     if (!(state.cars || []).length)
-      return typeof notice === "function" && notice("No car", "You need a car before you can race.", openAuction, true);
+      return typeof notice === "function" && notice(L("CRIME_EXTRA_NO_CAR"), L("SPECIAL_LIFE_YOU_NEED_A_CAR_BEFORE"), openAuction, true);
     r.active = true;
     r.lastAge = state.age;
     if (!Number.isInteger(r.car) || !state.cars[r.car]) r.car = 0;
-    setJob({ t: RANKS[r.rank].n, c: "Motorsport", emp: "Underground circuit", pay: ip(RANKS[r.rank].pay), icon: ICON.race, racing: true, perf: clamp(40 + r.rep / 4, 0, 100) });
-    if (typeof say === "function") say("I joined the illegal street racing circuit.");
+    setJob({ t: RANKS[r.rank].n, c: FL_I18N.L("DRIFT_MOTORSPORT"), emp: L("SPECIAL_LIFE_UNDERGROUND_CIRCUIT"), pay: ip(RANKS[r.rank].pay), icon: ICON.race, racing: true, perf: clamp(40 + r.rep / 4, 0, 100) });
+    if (typeof say === "function") say(L("SPECIAL_LIFE_I_JOINED_THE_ILLEGAL_STREET"));
     openRacing();
   }
 
   function chooseRaceCar() {
-    if (!openScreen("Choose a Car", openRacing)) return;
+    if (!openScreen(L("SPECIAL_LIFE_CHOOSE_A_CAR"), openRacing)) return;
     const cars = state.cars || [];
     if (!cars.length) {
-      sList.innerHTML = section("Garage") + row("rcAuctionEmpty", ICON.money, "No cars", "The underground auction has exotics", false);
+      sList.innerHTML = section(FL_I18N.L("HOUSING_CARS_GARAGE")) + row("rcAuctionEmpty", ICON.money, L("SPECIAL_LIFE_NO_CARS"), L("SPECIAL_LIFE_THE_UNDERGROUND_AUCTION_HAS_EXOTICS"), false);
       tap("rcAuctionEmpty", openAuction);
       return;
     }
     sList.innerHTML =
-      section("Your Garage") +
+      section(L("SPECIAL_LIFE_YOUR_GARAGE")) +
       cars
         .map(
           (c, i) =>
-            `<div class="row" data-rcar="${i}"><img src="${carImg(c)}" alt=""><div class="t"><b>${esc(carName(c))}</b><span>${esc(c.cls || "Street")} · ${money(carValue(c))}${c.stolen ? " · Stolen" : ""}</span></div>${chev()}</div>`,
+            `<div class="row" data-rcar="${i}"><img src="${carImg(c)}" alt=""><div class="t"><b>${esc(carName(c))}</b><span>${esc(c.cls || FL_I18N.L("SPEND_EVENTS_STREET"))} · ${money(carValue(c))}${c.stolen ? " · Stolen" : ""}</span></div>${chev()}</div>`,
         )
         .join("");
     sList.querySelectorAll("[data-rcar]").forEach((el) => {
@@ -224,7 +224,7 @@
   function raceEvent() {
     const r = R();
     const c = racingCar();
-    if (!c) return typeof notice === "function" && notice("No car", "Choose a car from your garage first.", chooseRaceCar, true);
+    if (!c) return typeof notice === "function" && notice(L("CRIME_EXTRA_NO_CAR"), L("SPECIAL_LIFE_CHOOSE_A_CAR_FROM_YOUR"), chooseRaceCar, true);
     if (r.raceYear === state.age) return;
     r.raceYear = state.age;
     const chanceToWin = clamp(0.2 + carScore(c) * 0.55 + r.rank * 0.035 + r.rep / 900, 0.15, 0.88);
@@ -237,16 +237,16 @@
       r.earned += purse;
       state.money += purse;
       if (typeof renderStats === "function") renderStats();
-      if (typeof say === "function") say(`I won an illegal street race in my ${carName(c)} and made ${money(purse)}.`);
+      if (typeof say === "function") say(L("SPECIAL_LIFE_I_WON_AN_ILLEGAL_STREET", { CAR_NAME: carName(c), MONEY: money(purse) }));
       if (typeof notice === "function")
-        notice("Winner", `You took the money and the pink slip story: ${money(purse)}.<br><br>Heat is now ${r.heat}%.`, maybePolice, true);
+        notice(FL_I18N.L("LIFE_AND_WINNER"), `${FL_I18N.L("SPECIAL_LIFE_YOU_TOOK_THE_MONEY_AND", { MONEY: money(purse) })}<br><br>${FL_I18N.L("SPECIAL_LIFE_HEAT_IS_NOW", { HEAT: r.heat })}`, maybePolice, true);
     } else {
       r.losses++;
       r.heat = clamp(r.heat + ri(3, 8), 0, 100);
       c.cond = clamp((Number(c.cond) || 100) - ri(8, 24), 1, 100);
-      if (typeof say === "function") say(`I lost an illegal street race and wrecked my ${carName(c)} a little.`);
+      if (typeof say === "function") say(L("SPECIAL_LIFE_I_LOST_AN_ILLEGAL_STREET", { CAR_NAME: carName(c) }));
       if (typeof notice === "function")
-        notice("Lost the run", `You finished behind the pack. The car took some damage.<br><br>Heat is now ${r.heat}%.`, maybePolice, true);
+        notice(L("SPECIAL_LIFE_LOST_THE_RUN"), `${FL_I18N.L("SPECIAL_LIFE_YOU_FINISHED_BEHIND_THE_PACK")}<br><br>${FL_I18N.L("SPECIAL_LIFE_HEAT_IS_NOW", { HEAT: r.heat })}`, maybePolice, true);
     }
     updateRacingRank(true);
   }
@@ -262,7 +262,7 @@
         state.job.pay = ip(RANKS[next].pay);
       }
       if (show && typeof notice === "function")
-        notice("Promoted", `You are now a ${RANKS[next].n}.`, null, true);
+        notice(FL_I18N.L("SPECIAL_LIFE_PROMOTED"), L("SPECIAL_LIFE_YOU_ARE_NOW_A", { N: RANKS[next].n }), null, true);
     }
     r.national = r.heat >= 65 || r.wins >= 12 || r.rep >= 90;
     if (state.job && state.job.racing) state.job.perf = clamp(40 + r.rep / 4, 0, 100);
@@ -276,14 +276,14 @@
     r.heat = clamp(r.heat - ri(18, 34), 0, 100);
     updateRacingRank(false);
     if (typeof notice === "function")
-      notice("Laying low", `You kept the car in the garage and paid some people to forget. Heat ${before}% -> ${r.heat}%.`, openRacing, true);
+      notice(L("CRIME_AND_LAYING_LOW"), L("SPECIAL_LIFE_YOU_KEPT_THE_CAR_IN", { BEFORE: before, HEAT: r.heat }), openRacing, true);
   }
 
   function quitRacing() {
     const r = R();
     r.active = false;
     clearJob("racing");
-    if (typeof say === "function") say("I walked away from illegal street racing.");
+    if (typeof say === "function") say(L("SPECIAL_LIFE_I_WALKED_AWAY_FROM_ILLEGAL"));
     openSpecialCareers();
   }
 
@@ -301,34 +301,34 @@
     const heat = r.heat;
     if (typeof jCard !== "function") return;
     jCard({
-      tag: "Street Racing",
+      tag: L("CRIME_AND_STREET_RACING"),
       iconSrc: ICON.heat,
-      title: heat >= 65 ? "National Roadblock" : "Police Roadblock",
-      lead: `A line of cruisers cuts off the highway. ${heat >= 65 ? "Your face is on every news channel in the country." : "They are looking for a car like yours."}`,
+      title: heat >= 65 ? L("SPECIAL_LIFE_NATIONAL_ROADBLOCK") : L("SPECIAL_LIFE_POLICE_ROADBLOCK"),
+      lead: L("SPECIAL_LIFE_A_LINE_OF_CRUISERS_CUTS", { VALUE: heat >= 65 ? L("SPECIAL_LIFE_YOUR_FACE_IS_ON_EVERY") : L("SPECIAL_LIFE_THEY_ARE_LOOKING_FOR_A") }),
       rows: [
-        ["Heat", `${heat}%`],
-        ["Car", c ? carName(c) : "On foot"],
-        ["Risk", `${Math.round(policeChance(r) * 100)}% this year`],
+        [FL_I18N.L("ARTTHEFT_HEAT"), `${heat}%`],
+        [FL_I18N.L("SPEND_EVENTS_CAR"), c ? carName(c) : L("CRIME_AND_ON_FOOT")],
+        [FL_I18N.L("INVEST_RISK"), L("SPECIAL_LIFE_THIS_YEAR", { ROUND: Math.round(policeChance(r) * 100) })],
       ],
       choices: [
         [
-          "Floor it",
+          L("MILEV_DELTA_FLOOR_IT"),
           () => {
             const chance = clamp(0.3 + carScore(c) * 0.55, 0.25, 0.9);
             if (rnd() < chance) {
               r.heat = clamp(r.heat + 14, 0, 100);
               updateRacingRank(false);
-              if (typeof notice === "function") notice("Gone", "You lost them between the exits. The heat just went up.", openRacing, true);
+              if (typeof notice === "function") notice(FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), L("SPECIAL_LIFE_YOU_LOST_THEM_BETWEEN_THE"), openRacing, true);
             } else {
               r.caught++;
               screen.classList.remove("open");
-              if (typeof say === "function") say("The police caught me street racing.");
-              setTimeout(() => typeof arrest === "function" && arrest("illegal street racing", [1, 4]), 80);
+              if (typeof say === "function") say(L("SPECIAL_LIFE_THE_POLICE_CAUGHT_ME_STREET"));
+              setTimeout(() => typeof arrest === "function" && arrest(L("SPECIAL_LIFE_ILLEGAL_STREET_RACING"), [1, 4]), 80);
             }
           },
         ],
         [
-          "Pull over",
+          L("DRIFT_TRACK_PULL_OVER"),
           () => {
             const fine = Math.min(75000, 900 + heat * 260 + r.rank * 1800);
             state.money = Math.max(0, state.money - fine);
@@ -336,34 +336,34 @@
             updateRacingRank(false);
             if (typeof renderStats === "function") renderStats();
             if (typeof notice === "function")
-              notice("Impounded", `You paid ${money(fine)} in fines and the car was towed for a week.<br><br>Heat ${r.heat}%.`, openRacing, true);
+              notice(FL_I18N.L("SPECIAL_LIFE_IMPOUNDED"), `${FL_I18N.L("SPECIAL_LIFE_YOU_PAID_IN_FINES_AND", { MONEY: money(fine) })}<br><br>${FL_I18N.L("SPECIAL_LIFE_HEAT_2", { HEAT: r.heat })}`, openRacing, true);
           },
         ],
         [
-          "Bribe the cop",
+          L("SPECIAL_LIFE_BRIBE_THE_COP"),
           () => {
             const bribe = 3500 * (r.rank + 1);
             if (state.money < bribe)
-              return typeof notice === "function" && notice("No cash", `You need ${money(bribe)} for that bribe.`, null, true);
+              return typeof notice === "function" && notice(L("MONEY_AND_NO_CASH"), L("SPECIAL_LIFE_YOU_NEED_FOR_THAT_BRIBE", { MONEY: money(bribe) }), null, true);
             state.money -= bribe;
             if (rnd() < clamp(0.62 - r.heat / 500, 0.2, 0.75)) {
               r.heat = clamp(r.heat - 22, 0, 100);
               updateRacingRank(false);
               if (typeof renderStats === "function") renderStats();
-              if (typeof notice === "function") notice("Paid", `The envelope disappeared. So did the roadblock.<br><br>You paid ${money(bribe)}.`, openRacing, true);
+              if (typeof notice === "function") notice(FL_I18N.L("ACCOUNT_SECURITY_PAID"), `${FL_I18N.L("SPECIAL_LIFE_THE_ENVELOPE_DISAPPEARED_SO_DID")}<br><br>${FL_I18N.L("SPECIAL_LIFE_YOU_PAID", { MONEY: money(bribe) })}`, openRacing, true);
             } else {
-              if (typeof say === "function") say("I tried to bribe a cop during a street racing stop.");
+              if (typeof say === "function") say(L("SPECIAL_LIFE_I_TRIED_TO_BRIBE_A"));
               screen.classList.remove("open");
-              setTimeout(() => typeof arrest === "function" && arrest("bribery and illegal street racing", [2, 6]), 80);
+              setTimeout(() => typeof arrest === "function" && arrest(L("SPECIAL_LIFE_BRIBERY_AND_ILLEGAL_STREET_RACING"), [2, 6]), 80);
             }
           },
         ],
         [
-          "Surrender",
+          FL_I18N.L("TIMBER_METALS_SURRENDER"),
           () => {
             screen.classList.remove("open");
-            if (typeof say === "function") say("I surrendered at a police roadblock.");
-            setTimeout(() => typeof arrest === "function" && arrest("illegal street racing", [1, 3]), 80);
+            if (typeof say === "function") say(L("SPECIAL_LIFE_I_SURRENDERED_AT_A_POLICE"));
+            setTimeout(() => typeof arrest === "function" && arrest(L("SPECIAL_LIFE_ILLEGAL_STREET_RACING"), [1, 3]), 80);
           },
         ],
       ],
@@ -380,13 +380,13 @@
   }
 
   function openAuction() {
-    if (state.age < 18) return typeof notice === "function" && notice("Too young", "The auction doesn't sell to minors.", null, true);
-    if (!openScreen("Underground Auction", R().active ? openRacing : racingIntro)) return;
+    if (state.age < 18) return typeof notice === "function" && notice(L("JOBS_AND_TOO_YOUNG_2"), L("SPECIAL_LIFE_THE_AUCTION_DOESN_T_SELL"), null, true);
+    if (!openScreen(L("SPECIAL_LIFE_UNDERGROUND_AUCTION_2"), R().active ? openRacing : racingIntro)) return;
     const stock = auctionStock();
     sList.innerHTML =
-      section("No Paperwork") +
-      `<div class="row"><img src="${ICON.money}" alt=""><div class="t"><b>Exotics only</b><span>These cars are not sold in any normal dealership. Cash, no questions.</span></div></div>` +
-      section("On the Block") +
+      section(L("SPECIAL_LIFE_NO_PAPERWORK")) +
+      `<div class="row"><img src="${ICON.money}" alt=""><div class="t"><b>${FL_I18N.L("SPECIAL_LIFE_EXOTICS_ONLY")}</b><span>${FL_I18N.L("SPECIAL_LIFE_THESE_CARS_ARE_NOT_SOLD")}</span></div></div>` +
+      section(L("SPECIAL_LIFE_ON_THE_BLOCK")) +
       stock
         .map(
           (c, i) =>
@@ -404,7 +404,7 @@
   function buyExotic(def) {
     if (!def) return;
     if (state.money < def.price)
-      return typeof notice === "function" && notice("Not enough", `You need ${money(def.price)} for the ${carName(def)}.`, null, true);
+      return typeof notice === "function" && notice(L("JOBS_AND_NOT_ENOUGH"), L("SPECIAL_LIFE_YOU_NEED_FOR_THE", { MONEY: money(def.price), CAR_NAME: carName(def) }), null, true);
     state.money -= def.price;
     const car = {
       ...def,
@@ -419,26 +419,26 @@
     (state.cars ||= []).push(car);
     R().car = state.cars.length - 1;
     if (typeof renderStats === "function") renderStats();
-    if (typeof say === "function") say(`I bought a ${carName(car)} at an underground auction.`);
+    if (typeof say === "function") say(L("SPECIAL_LIFE_I_BOUGHT_A_AT_AN", { CAR_NAME: carName(car) }));
     if (typeof notice === "function")
-      notice("Keys in hand", `The ${carName(car)} is yours. It will never show up in a normal dealership.`, R().active ? openRacing : racingIntro, true);
+      notice(L("SPECIAL_LIFE_KEYS_IN_HAND"), L("SPECIAL_LIFE_THE_IS_YOURS_IT_WILL", { CAR_NAME: carName(car) }), R().active ? openRacing : racingIntro, true);
   }
 
   // ------------------------------------------------------------------ judge
   const JUDGE_RANKS = [
-    { n: "Municipal Judge", pay: 90000, cases: 0 },
-    { n: "State Judge", pay: 145000, cases: 5 },
-    { n: "Federal Judge", pay: 225000, cases: 15 },
-    { n: "Supreme Court Justice", pay: 320000, cases: 30 },
+    { n: L("SPECIAL_LIFE_MUNICIPAL_JUDGE"), pay: 90000, cases: 0 },
+    { n: L("SPECIAL_LIFE_STATE_JUDGE"), pay: 145000, cases: 5 },
+    { n: L("SPECIAL_LIFE_FEDERAL_JUDGE"), pay: 225000, cases: 15 },
+    { n: L("SPECIAL_LIFE_SUPREME_COURT_JUSTICE"), pay: 320000, cases: 30 },
   ];
-  const CHARGES = ["armed robbery", "fraud", "murder", "drug trafficking", "assault", "embezzlement", "kidnapping", "arson"];
-  const FIRST = ["Marcus", "Elena", "Darius", "Sofia", "Victor", "Amara", "Julian", "Nadia", "Felix", "Rosa"];
-  const LAST = ["Vale", "Ortiz", "Bennett", "Kaur", "Mercer", "Reyes", "Sato", "Novak", "Bishop", "Silva"];
+  const CHARGES = [L("CRIME_AND_ARMED_ROBBERY"), "fraud", "murder", L("CRIME_AND_DRUG_TRAFFICKING"), "assault", "embezzlement", "kidnapping", "arson"];
+  const FIRST = [FL_I18N.L("SIM_SWAPPING_MARCUS"), FL_I18N.L("MAFIA_ELENA"), FL_I18N.L("SPECIAL_LIFE_DARIUS"), FL_I18N.L("MAFIA_SOFIA"), FL_I18N.L("GANG_VICTOR"), FL_I18N.L("LAW_CAREER_AMARA"), FL_I18N.L("LAWYERS_JULIAN"), FL_I18N.L("MAFIA_NADIA"), FL_I18N.L("22B_NIGHTLIFE_FELIX"), FL_I18N.L("MAFIA_ROSA")];
+  const LAST = [FL_I18N.L("SALON_SURGERY_VALE"), FL_I18N.L("GANG_ORTIZ"), FL_I18N.L("SIM_SWAPPING_BENNETT"), FL_I18N.L("LAW_CAREER_KAUR"), FL_I18N.L("DIRECTOR_DATA_MERCER"), FL_I18N.L("CHURCH_REYES"), FL_I18N.L("HEALTH_AND_SATO"), FL_I18N.L("LANDLORD_NOVAK"), FL_I18N.L("CHURCH_BISHOP"), FL_I18N.L("CHURCH_SILVA")];
   const EVIDENCE = [
-    { k: "video", n: "Security video", icon: "emoji/1f3a5.png" },
-    { k: "text", n: "Phone messages", icon: "emoji/1f4ac.png" },
-    { k: "news", n: "News reports", icon: "emoji/1f4f0.png" },
-    { k: "witness", n: "Witness statement", icon: "emoji/1f9d1.png" },
+    { k: "video", n: L("SPECIAL_LIFE_SECURITY_VIDEO"), icon: "emoji/1f3a5.png" },
+    { k: "text", n: L("SPECIAL_LIFE_PHONE_MESSAGES"), icon: "emoji/1f4ac.png" },
+    { k: "news", n: L("SPECIAL_LIFE_NEWS_REPORTS"), icon: "emoji/1f4f0.png" },
+    { k: "witness", n: L("SPECIAL_LIFE_WITNESS_STATEMENT"), icon: "emoji/1f9d1.png" },
   ];
   const J = () => {
     const j = (state.judge ||= {
@@ -491,34 +491,34 @@
 
   function openJudge() {
     if (state.age < 25)
-      return typeof notice === "function" && notice("Too young", "You need to be at least 25 to become a judge.", null, true);
+      return typeof notice === "function" && notice(L("JOBS_AND_TOO_YOUNG_2"), L("SPECIAL_LIFE_YOU_NEED_TO_BE_AT"), null, true);
     const j = J();
     if (!j.active) return judgeIntro();
-    if (!openScreen("Judge", openSpecialCareers)) return;
+    if (!openScreen(FL_I18N.L("JOBS_JUDGE"), openSpecialCareers)) return;
     if (!j.case || j.case.year !== state.age) newCase();
     const c = j.case;
     const evFound = c.evidence.filter((e) => e.found).length;
     sList.innerHTML =
-      section("The Court") +
-      row("jdStat", ICON.judge, JUDGE_RANKS[j.rank].n, `Approval ${j.approval}% · Integrity ${100 - j.corruption}%`, true, "") +
-      section("This Year's Case") +
-      row("jdCase", ICON.gavel, `The People v. ${caseName(c)}`, c.done ? "Case closed. New case next year." : `${c.charge} · ${evFound}/4 evidence reviewed`, false) +
-      row("jdBribe", ICON.money, c.bribed ? "Bribe accepted" : "Take a bribe", c.bribed ? `${money(c.bribe)} already in your pocket` : "Money now, a verdict later", c.done || c.bribed, "") +
-      section("Career") +
-      row("jdQuit", ICON.judge, "Resign from the bench", "Leave the judge career", false, "");
+      section(L("SPECIAL_LIFE_THE_COURT")) +
+      row("jdStat", ICON.judge, JUDGE_RANKS[j.rank].n, L("SPECIAL_LIFE_APPROVAL_INTEGRITY", { APPROVAL: j.approval, VALUE: 100 - j.corruption }), true, "") +
+      section(L("SPECIAL_LIFE_THIS_YEAR_S_CASE")) +
+      row("jdCase", ICON.gavel, L("SPECIAL_LIFE_THE_PEOPLE_V", { CASE_NAME: caseName(c) }), c.done ? L("SPECIAL_LIFE_CASE_CLOSED_NEW_CASE_NEXT") : L("SPECIAL_LIFE_4_EVIDENCE_REVIEWED", { CHARGE: c.charge, EV_FOUND: evFound }), false) +
+      row("jdBribe", ICON.money, c.bribed ? L("CRIME_AND_BRIBE_ACCEPTED") : L("SPECIAL_LIFE_TAKE_A_BRIBE"), c.bribed ? L("SPECIAL_LIFE_ALREADY_IN_YOUR_POCKET", { MONEY: money(c.bribe) }) : L("SPECIAL_LIFE_MONEY_NOW_A_VERDICT_LATER"), c.done || c.bribed, "") +
+      section(FL_I18N.L("JOBS_AND_CAREER_2")) +
+      row("jdQuit", ICON.judge, L("SPECIAL_LIFE_RESIGN_FROM_THE_BENCH"), L("SPECIAL_LIFE_LEAVE_THE_JUDGE_CAREER"), false, "");
     tap("jdCase", () => openCase());
     tap("jdBribe", takeBribe);
     tap("jdQuit", quitJudge);
   }
 
   function judgeIntro() {
-    if (!openScreen("Judge", openSpecialCareers)) return;
+    if (!openScreen(FL_I18N.L("JOBS_JUDGE"), openSpecialCareers)) return;
     const j = J();
     sList.innerHTML =
-      `<div class="row"><img src="${ICON.judge}" alt=""><div class="t"><b>Judge</b><span>Hear one case a year. Investigate the evidence, then sentence the accused.</span></div></div>` +
-      `<div class="sec">Requirements</div>` +
-      row("jdStart", ICON.judge, state.stats.Smarts >= 55 ? "Take the bench" : "You need more Smarts", state.stats.Smarts >= 55 ? `Smarts ${Math.round(state.stats.Smarts)} · Age 25+` : "Study and come back when your Smarts are 55+", state.stats.Smarts < 55) +
-      `<div class="sec">The Job</div><div class="row"><img src="${ICON.money}" alt=""><div class="t"><b>Evidence and sentences</b><span>Video, messages, news and witnesses. You choose the sentence. Corruption has a price.</span></div></div>`;
+      `<div class="row"><img src="${ICON.judge}" alt=""><div class="t"><b>${FL_I18N.L("JOBS_JUDGE")}</b><span>${FL_I18N.L("SPECIAL_LIFE_HEAR_ONE_CASE_A_YEAR")}</span></div></div>` +
+      `<div class="sec">${FL_I18N.L("CHURCH_REQUIREMENTS")}</div>` +
+      row("jdStart", ICON.judge, state.stats.Smarts >= 55 ? L("LAW_CAREER_TAKE_THE_BENCH") : L("SPECIAL_LIFE_YOU_NEED_MORE_SMARTS"), state.stats.Smarts >= 55 ? L("SPECIAL_LIFE_SMARTS_AGE_25", { ROUND: Math.round(state.stats.Smarts) }) : L("SPECIAL_LIFE_STUDY_AND_COME_BACK_WHEN"), state.stats.Smarts < 55) +
+      `<div class="sec">${FL_I18N.L("SPECIAL_LIFE_THE_JOB")}</div><div class="row"><img src="${ICON.money}" alt=""><div class="t"><b>${FL_I18N.L("SPECIAL_LIFE_EVIDENCE_AND_SENTENCES")}</b><span>${FL_I18N.L("SPECIAL_LIFE_VIDEO_MESSAGES_NEWS_AND_WITNESSES")}</span></div></div>`;
     tap("jdStart", startJudge);
     if (j.active) openJudge();
   }
@@ -526,14 +526,14 @@
   function startJudge() {
     if (state.age < 25) return;
     if (state.stats.Smarts < 55)
-      return typeof notice === "function" && notice("Not ready", "You need at least 55 Smarts to become a judge.", null, true);
-    if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Judge")) return;
+      return typeof notice === "function" && notice(L("RELATIONSHIPS_AND_NOT_READY"), L("SPECIAL_LIFE_YOU_NEED_AT_LEAST_55"), null, true);
+    if (window.FL_CAREERS && !window.FL_CAREERS.canStart(FL_I18N.L("JOBS_JUDGE"))) return;
     const j = J();
     j.active = true;
     j.lastAge = state.age;
     newCase();
-    setJob({ t: JUDGE_RANKS[j.rank].n, c: "Legal", emp: "The Court", pay: ip(JUDGE_RANKS[j.rank].pay), icon: ICON.judge, judge: true, perf: j.approval });
-    if (typeof say === "function") say("I became a judge.");
+    setJob({ t: JUDGE_RANKS[j.rank].n, c: FL_I18N.L("HOUSING_CARS_LEGAL"), emp: L("SPECIAL_LIFE_THE_COURT"), pay: ip(JUDGE_RANKS[j.rank].pay), icon: ICON.judge, judge: true, perf: j.approval });
+    if (typeof say === "function") say(L("SPECIAL_LIFE_I_BECAME_A_JUDGE"));
     openJudge();
   }
 
@@ -544,24 +544,24 @@
     }
     const c = j.case;
     if (c.done) return openJudge();
-    if (!openScreen(`The People v. ${caseName(c)}`, openJudge)) return;
+    if (!openScreen(L("SPECIAL_LIFE_THE_PEOPLE_V", { CASE_NAME: caseName(c) }), openJudge)) return;
     sList.innerHTML =
-      `<div class="row"><img src="${ICON.gavel}" alt=""><div class="t"><b>${esc(caseName(c))}</b><span>Charged with ${esc(c.charge)}</span></div></div>` +
-      section("Evidence") +
+      `<div class="row"><img src="${ICON.gavel}" alt=""><div class="t"><b>${esc(caseName(c))}</b><span>${FL_I18N.L("SPECIAL_LIFE_CHARGED_WITH", { ESC: esc(c.charge) })}</span></div></div>` +
+      section(FL_I18N.L("MAFIA_EVIDENCE")) +
       c.evidence
         .map((e, i) =>
           row(
             `jdEv_${e.k}`,
             e.found ? e.icon : "emoji/2753.png",
             e.n,
-            e.found ? "Reviewed" : `Investigate (${c.actions} action${c.actions === 1 ? "" : "s"} left)`,
+            e.found ? FL_I18N.L("SPECIAL_LIFE_REVIEWED") : L("SPECIAL_LIFE_INVESTIGATE_ACTION_LEFT", { ACTIONS: c.actions, VALUE: c.actions === 1 ? "" : "s" }),
             e.found || c.actions <= 0,
             "",
           ),
         )
         .join("") +
-      section("Verdict") +
-      row("jdVerdict", ICON.judge, "Reach a verdict", c.actions > 0 ? "You can still investigate" : "No actions left", false);
+      section(FL_I18N.L("SERIAL_KILLER_VERDICT")) +
+      row("jdVerdict", ICON.judge, L("SPECIAL_LIFE_REACH_A_VERDICT"), c.actions > 0 ? L("SPECIAL_LIFE_YOU_CAN_STILL_INVESTIGATE") : L("SPECIAL_LIFE_NO_ACTIONS_LEFT"), false);
     c.evidence.forEach((e) => tap(`jdEv_${e.k}`, () => investigate(e.k)));
     tap("jdVerdict", verdictCard);
   }
@@ -572,7 +572,7 @@
     const e = c && c.evidence.find((x) => x.k === kind);
     if (!e || e.found || c.done) return;
     if (c.actions <= 0)
-      return typeof notice === "function" && notice("No actions left", "You have already used your investigation time this year.", openCase, true);
+      return typeof notice === "function" && notice(L("SPECIAL_LIFE_NO_ACTIONS_LEFT"), L("SPECIAL_LIFE_YOU_HAVE_ALREADY_USED_YOUR"), openCase, true);
     c.actions--;
     const success = rnd() < clamp(0.58 + (Number(state.stats.Smarts) || 50) / 220, 0.45, 0.9);
     let text;
@@ -581,27 +581,27 @@
       c.score += e.lean;
       text =
         kind === "video"
-          ? `The footage is grainy, but it puts ${caseName(c)} near the scene.`
+          ? L("SPECIAL_LIFE_THE_FOOTAGE_IS_GRAINY_BUT", { CASE_NAME: caseName(c) })
           : kind === "text"
-            ? `The messages are damning in places and ambiguous in others.`
+            ? L("SPECIAL_LIFE_THE_MESSAGES_ARE_DAMNING_IN")
             : kind === "news"
-              ? `The news coverage has details the police never released.`
-              : `The witness is nervous, but their story lines up with the file.`;
+              ? L("SPECIAL_LIFE_THE_NEWS_COVERAGE_HAS_DETAILS")
+              : L("SPECIAL_LIFE_THE_WITNESS_IS_NERVOUS_BUT");
     } else {
-      text = `You spent the afternoon chasing a lead that went nowhere.`;
+      text = L("SPECIAL_LIFE_YOU_SPENT_THE_AFTERNOON_CHASING");
     }
     if (typeof jCard === "function")
       jCard({
-        tag: "Judge",
+        tag: FL_I18N.L("JOBS_JUDGE"),
         iconSrc: e.icon,
         title: e.n,
         lead: text,
         rows: [
-          ["Case", caseName(c)],
-          ["Evidence reviewed", `${c.evidence.filter((x) => x.found).length}/4`],
-          ["Actions left", String(c.actions)],
+          [FL_I18N.L("LAUNDERING_CASE"), caseName(c)],
+          [L("SPECIAL_LIFE_EVIDENCE_REVIEWED"), `${c.evidence.filter((x) => x.found).length}/4`],
+          [L("SPECIAL_LIFE_ACTIONS_LEFT"), String(c.actions)],
         ],
-        choices: [["Back to the case", openCase]],
+        choices: [[L("SPECIAL_LIFE_BACK_TO_THE_CASE"), openCase]],
       });
   }
 
@@ -610,19 +610,19 @@
     if (!c || c.done) return;
     if (typeof jCard !== "function") return;
     jCard({
-      tag: "Judge",
+      tag: FL_I18N.L("JOBS_JUDGE"),
       iconSrc: ICON.judge,
-      title: `The People v. ${caseName(c)}`,
-      lead: `The court is waiting. You have reviewed ${c.evidence.filter((e) => e.found).length} of 4 pieces of evidence.`,
+      title: L("SPECIAL_LIFE_THE_PEOPLE_V", { CASE_NAME: caseName(c) }),
+      lead: L("SPECIAL_LIFE_THE_COURT_IS_WAITING_YOU", { LENGTH: c.evidence.filter((e) => e.found).length }),
       rows: [
-        ["Charge", c.charge],
-        ["Defendant", caseName(c)],
-        ["Bribe", c.bribed ? money(c.bribe) : "None"],
+        [FL_I18N.L("ARTTHEFT_CHARGE"), c.charge],
+        [FL_I18N.L("SPECIAL_LIFE_DEFENDANT"), caseName(c)],
+        [FL_I18N.L("CRIME_AND_BRIBE"), c.bribed ? money(c.bribe) : FL_I18N.L("JOBS_NONE")],
       ],
       choices: [
-        ["Guilty", sentenceCard],
-        ["Not guilty", () => resolveCase(false, null)],
-        ["Not yet", openCase],
+        [FL_I18N.L("CRIME_AND_GUILTY"), sentenceCard],
+        [L("TIMBER_METALS_NOT_GUILTY"), () => resolveCase(false, null)],
+        [L("ACCOUNT_MARKET_NOT_YET"), openCase],
       ],
     });
   }
@@ -631,16 +631,16 @@
     const c = J().case;
     if (!c || c.done) return;
     jCard({
-      tag: "Judge",
+      tag: FL_I18N.L("JOBS_JUDGE"),
       iconSrc: ICON.gavel,
-      title: "Choose the Sentence",
-      lead: `You are about to sentence ${caseName(c)} for ${c.charge}.`,
+      title: L("SPECIAL_LIFE_CHOOSE_THE_SENTENCE"),
+      lead: L("SPECIAL_LIFE_YOU_ARE_ABOUT_TO_SENTENCE", { CASE_NAME: caseName(c), CHARGE: c.charge }),
       choices: [
-        ["A fine", () => resolveCase(true, "a heavy fine")],
-        ["Probation", () => resolveCase(true, "probation")],
+        [L("SPECIAL_LIFE_A_FINE"), () => resolveCase(true, L("SPECIAL_LIFE_A_HEAVY_FINE"))],
+        [FL_I18N.L("SPECIAL_LIFE_PROBATION"), () => resolveCase(true, "probation")],
         ["5 years", () => resolveCase(true, "5 years")],
         ["15 years", () => resolveCase(true, "15 years")],
-        ["Life", () => resolveCase(true, "life in prison")],
+        [FL_I18N.L("SALON_SURGERY_LIFE"), () => resolveCase(true, L("SPECIAL_LIFE_LIFE_IN_PRISON"))],
       ],
     });
   }
@@ -667,13 +667,13 @@
     updateJudgeRank();
     const outcome = correct
       ? guiltyVerdict
-        ? `The evidence holds up. ${caseName(c)} is convicted and sentenced to ${sentence}.`
-        : `The evidence was thin. ${caseName(c)} walks out of the courthouse.`
+        ? L("SPECIAL_LIFE_THE_EVIDENCE_HOLDS_UP_IS", { CASE_NAME: caseName(c), SENTENCE: sentence })
+        : L("SPECIAL_LIFE_THE_EVIDENCE_WAS_THIN_WALKS", { CASE_NAME: caseName(c) })
       : guiltyVerdict
-        ? `The appeals court will remember this one. ${caseName(c)}'s conviction looks unsafe.`
-        : `The public wanted a conviction. ${caseName(c)} walks, and the papers blame you.`;
-    if (typeof say === "function") say(`In court, I ${guiltyVerdict ? `sentenced ${caseName(c)} to ${sentence}` : `acquitted ${caseName(c)}`}.`);
-    if (typeof notice === "function") notice("Verdict", outcome, openJudge, true);
+        ? L("SPECIAL_LIFE_THE_APPEALS_COURT_WILL_REMEMBER", { CASE_NAME: caseName(c) })
+        : L("SPECIAL_LIFE_THE_PUBLIC_WANTED_A_CONVICTION", { CASE_NAME: caseName(c) });
+    if (typeof say === "function") say(L("SPECIAL_LIFE_IN_COURT_I", { VALUE: guiltyVerdict ? L("SPECIAL_LIFE_SENTENCED_TO", { CASE_NAME: caseName(c), SENTENCE: sentence }) : `acquitted ${caseName(c)}` }));
+    if (typeof notice === "function") notice(FL_I18N.L("SERIAL_KILLER_VERDICT"), outcome, openJudge, true);
     // Una condena injusta o una traición a un soborno puede traer represalias.
     const revenge = !correct && guiltyVerdict ? 0.12 + (sentence === "life in prison" ? 0.1 : 0) : c.bribed && guiltyVerdict ? 0.1 : 0;
     if (revenge && rnd() < revenge) {
@@ -681,9 +681,9 @@
         () =>
           typeof notice === "function" &&
           notice(
-            "A Threat",
-            `Someone connected to ${caseName(c)} is waiting for you outside. They have a gun.`,
-            () => setTimeout(() => typeof die === "function" && die(`being killed by someone connected to ${caseName(c)}`), 300),
+            L("SPECIAL_LIFE_A_THREAT"),
+            L("SPECIAL_LIFE_SOMEONE_CONNECTED_TO_IS_WAITING", { CASE_NAME: caseName(c) }),
+            () => setTimeout(() => typeof die === "function" && die(L("SPECIAL_LIFE_BEING_KILLED_BY_SOMEONE_CONNECTED", { CASE_NAME: caseName(c) })), 300),
             true,
           ),
         500,
@@ -702,9 +702,9 @@
     c.bribe = amount;
     state.money += amount;
     if (typeof renderStats === "function") renderStats();
-    if (typeof say === "function") say(`I took a ${money(amount)} bribe from ${caseName(c)}.`);
+    if (typeof say === "function") say(L("SPECIAL_LIFE_I_TOOK_A_BRIBE_FROM", { MONEY: money(amount), CASE_NAME: caseName(c) }));
     if (typeof notice === "function")
-      notice("Bribe", `You took ${money(amount)}. ${caseName(c)} expects a not guilty verdict.<br><br>Integrity is now ${100 - j.corruption}%.`, openJudge, true);
+      notice(FL_I18N.L("CRIME_AND_BRIBE"), `${FL_I18N.L("SPECIAL_LIFE_YOU_TOOK_EXPECTS_A_NOT", { MONEY: money(amount), CASE_NAME: caseName(c) })}<br><br>${FL_I18N.L("SPECIAL_LIFE_INTEGRITY_IS_NOW", { VALUE: 100 - j.corruption })}`, openJudge, true);
   }
 
   function updateJudgeRank() {
@@ -718,7 +718,7 @@
         state.job.pay = ip(JUDGE_RANKS[rank].pay);
       }
       if (typeof notice === "function")
-        notice("Promoted", `You are now a ${JUDGE_RANKS[rank].n}.`, null, true);
+        notice(FL_I18N.L("SPECIAL_LIFE_PROMOTED"), L("SPECIAL_LIFE_YOU_ARE_NOW_A", { N: JUDGE_RANKS[rank].n }), null, true);
     }
   }
 
@@ -726,16 +726,16 @@
     const j = J();
     j.active = false;
     clearJob("judge");
-    if (typeof say === "function") say("I resigned from the bench.");
+    if (typeof say === "function") say(L("SPECIAL_LIFE_I_RESIGNED_FROM_THE_BENCH"));
     openSpecialCareers();
   }
 
   // ------------------------------------------------------------------ artist
   const BUYERS = [
-    { k: "working", n: "Working class buyer", mult: 0.45, icon: "emoji/1f527.png" },
-    { k: "middle", n: "Middle class buyer", mult: 1, icon: "emoji/1f3e0.png" },
-    { k: "wealthy", n: "Wealthy collector", mult: 2.2, icon: "emoji/1f3e6.png" },
-    { k: "elite", n: "Private museum", mult: 4.5, icon: "emoji/1f3db-fe0f.png" },
+    { k: "working", n: L("SPECIAL_LIFE_WORKING_CLASS_BUYER"), mult: 0.45, icon: "emoji/1f527.png" },
+    { k: "middle", n: L("SPECIAL_LIFE_MIDDLE_CLASS_BUYER"), mult: 1, icon: "emoji/1f3e0.png" },
+    { k: "wealthy", n: L("SPECIAL_LIFE_WEALTHY_COLLECTOR"), mult: 2.2, icon: "emoji/1f3e6.png" },
+    { k: "elite", n: L("SPECIAL_LIFE_PRIVATE_MUSEUM"), mult: 4.5, icon: "emoji/1f3db-fe0f.png" },
   ];
   const A = () => {
     const a = (state.artCareer ||= {
@@ -763,51 +763,51 @@
       localStorage.setItem(ART_KEY, JSON.stringify(list));
       return true;
     } catch {
-      if (typeof notice === "function") notice("Storage full", "The browser could not save another piece. Sell or delete one first.", null, true);
+      if (typeof notice === "function") notice(L("SPECIAL_LIFE_STORAGE_FULL"), L("SPECIAL_LIFE_THE_BROWSER_COULD_NOT_SAVE"), null, true);
       return false;
     }
   }
 
   function openArtist() {
     if (state.age < 16)
-      return typeof notice === "function" && notice("Too young", "You can start selling art at 16.", null, true);
+      return typeof notice === "function" && notice(L("JOBS_AND_TOO_YOUNG_2"), L("SPECIAL_LIFE_YOU_CAN_START_SELLING_ART"), null, true);
     const a = A();
     if (!a.active) return artistIntro();
-    if (!openScreen("Artist", openSpecialCareers)) return;
+    if (!openScreen(FL_I18N.L("ARTTHEFT_ARTIST"), openSpecialCareers)) return;
     const gallery = readGallery();
     sList.innerHTML =
-      section("Studio") +
-      row("arStat", ICON.art, "Independent Artist", `Fame ${a.fame} · ${a.sold} sold · ${money(a.earnings)} earned`, true, "") +
-      section("Work") +
-      row("arPaint", ICON.paint, "Paint a new piece", "Open the canvas and save it to your gallery", false) +
-      row("arGallery", ICON.art, "My gallery", `${gallery.length} piece${gallery.length === 1 ? "" : "s"} saved on this device`, gallery.length === 0) +
-      section("Career") +
-      row("arQuit", ICON.art, "Quit the art career", "Keep the pieces already in your gallery", false, "");
+      section(FL_I18N.L("JOBS_STUDIO")) +
+      row("arStat", ICON.art, L("SPECIAL_LIFE_INDEPENDENT_ARTIST"), L("SPECIAL_LIFE_FAME_SOLD_EARNED", { FAME: a.fame, SOLD: a.sold, MONEY: money(a.earnings) }), true, "") +
+      section(FL_I18N.L("WAR_AND_WORK")) +
+      row("arPaint", ICON.paint, L("SPECIAL_LIFE_PAINT_A_NEW_PIECE"), L("SPECIAL_LIFE_OPEN_THE_CANVAS_AND_SAVE"), false) +
+      row("arGallery", ICON.art, L("SPECIAL_LIFE_MY_GALLERY"), L("SPECIAL_LIFE_PIECE_SAVED_ON_THIS_DEVICE", { LENGTH: gallery.length, VALUE: gallery.length === 1 ? "" : "s" }), gallery.length === 0) +
+      section(FL_I18N.L("JOBS_AND_CAREER_2")) +
+      row("arQuit", ICON.art, L("SPECIAL_LIFE_QUIT_THE_ART_CAREER"), L("SPECIAL_LIFE_KEEP_THE_PIECES_ALREADY_IN"), false, "");
     tap("arPaint", () => paintStudio());
     tap("arGallery", () => openGallery());
     tap("arQuit", quitArtist);
   }
 
   function artistIntro() {
-    if (!openScreen("Artist", openSpecialCareers)) return;
+    if (!openScreen(FL_I18N.L("ARTTHEFT_ARTIST"), openSpecialCareers)) return;
     const a = A();
     sList.innerHTML =
-      `<div class="row"><img src="${ICON.art}" alt=""><div class="t"><b>Artist</b><span>Paint real pieces on a canvas and sell them to buyers from every walk of life.</span></div></div>` +
-      section("Requirements") +
-      row("arStart", ICON.art, "Start painting", "Age 16+ · No degree required", false) +
-      `<div class="sec">How it works</div><div class="row"><img src="${ICON.paint}" alt=""><div class="t"><b>Your hand, your gallery</b><span>Every piece is saved in localStorage. Fame makes collectors pay more.</span></div></div>`;
+      `<div class="row"><img src="${ICON.art}" alt=""><div class="t"><b>${FL_I18N.L("ARTTHEFT_ARTIST")}</b><span>${FL_I18N.L("SPECIAL_LIFE_PAINT_REAL_PIECES_ON_A")}</span></div></div>` +
+      section(FL_I18N.L("CHURCH_REQUIREMENTS")) +
+      row("arStart", ICON.art, L("SPECIAL_LIFE_START_PAINTING"), L("SPECIAL_LIFE_AGE_16_NO_DEGREE_REQUIRED"), false) +
+      `<div class="sec">${FL_I18N.L("DRIFT_HOW_IT_WORKS")}</div><div class="row"><img src="${ICON.paint}" alt=""><div class="t"><b>${FL_I18N.L("SPECIAL_LIFE_YOUR_HAND_YOUR_GALLERY")}</b><span>${FL_I18N.L("SPECIAL_LIFE_EVERY_PIECE_IS_SAVED_IN")}</span></div></div>`;
     tap("arStart", startArtist);
     if (a.active) openArtist();
   }
 
   function startArtist() {
     if (state.age < 16) return;
-    if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Artist")) return;
+    if (window.FL_CAREERS && !window.FL_CAREERS.canStart(FL_I18N.L("ARTTHEFT_ARTIST"))) return;
     const a = A();
     a.active = true;
     a.lastAge = state.age;
-    setJob({ t: "Artist", c: "Art", emp: "Independent", pay: 0, icon: ICON.art, artist: true, perf: clamp(35 + a.fame / 2, 0, 100) });
-    if (typeof say === "function") say("I started selling my own art.");
+    setJob({ t: FL_I18N.L("ARTTHEFT_ARTIST"), c: FL_I18N.L("KID_EVENTS_ART"), emp: FL_I18N.L("PETS_PLUS_INDEPENDENT"), pay: 0, icon: ICON.art, artist: true, perf: clamp(35 + a.fame / 2, 0, 100) });
+    if (typeof say === "function") say(L("SPECIAL_LIFE_I_STARTED_SELLING_MY_OWN"));
     openArtist();
   }
 
@@ -826,22 +826,22 @@
     ev.classList.remove("death18");
     ev.style.overflow = "visible";
     ev.innerHTML =
-      `<div class="jcw fl-art-wrap"><div class="jm-tag" style="margin-top:12px">Artist</div>` +
-      `<h4><img src="${ICON.paint}" alt=""><span>Studio</span></h4>` +
-      `<div class="lead">Draw something. It will be saved in your gallery on this device.</div>` +
+      `<div class="jcw fl-art-wrap"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("ARTTHEFT_ARTIST")}</div>` +
+      `<h4><img src="${ICON.paint}" alt=""><span>${FL_I18N.L("JOBS_STUDIO")}</span></h4>` +
+      `<div class="lead">${FL_I18N.L("SPECIAL_LIFE_DRAW_SOMETHING_IT_WILL_BE")}</div>` +
       `<canvas id="flArtCanvas" class="fl-art-canvas" width="640" height="480"></canvas>` +
       `<div class="fl-art-tools" id="flArtTools">` +
       ["#1f2933", "#e2401f", "#f2b705", "#2e9e5b", "#1a6fd1", "#8e44ad", "#d96a9a", "#ffffff"]
         .map((c, i) => `<button class="fl-art-sw${i === 0 ? " on" : ""}" data-c="${c}" style="background:${c}" aria-label="Color ${c}"></button>`)
         .join("") +
-      `<label style="font-size:13px">Size <input id="flArtSize" class="fl-art-range" type="range" min="2" max="28" value="8"></label>` +
-      `<button class="jm-apply ev-btn gy fl-art-btn" id="flArtErase">Eraser</button>` +
-      `<button class="jm-apply ev-btn gy fl-art-btn" id="flArtClear">Clear</button>` +
+      `<label style="font-size:13px">${FL_I18N.L("HOUSING_CARS_SIZE_2")} <input id="flArtSize" class="fl-art-range" type="range" min="2" max="28" value="8"></label>` +
+      `<button class="jm-apply ev-btn gy fl-art-btn" id="flArtErase">${FL_I18N.L("SPECIAL_LIFE_ERASER")}</button>` +
+      `<button class="jm-apply ev-btn gy fl-art-btn" id="flArtClear">${FL_I18N.L("ERA_ACTIVITIES_CLEAR")}</button>` +
       `</div>` +
-      `<label class="hr-lab">Title:</label><input id="flArtTitle" class="fl-art-title" maxlength="48" placeholder="Untitled" autocomplete="off">` +
-      `<div class="fl-art-note" id="flArtNote">Canvas 640×480 · saved locally</div>` +
-      `<button class="jm-apply ev-btn" id="flArtSave">Save to gallery</button>` +
-      `<button class="jm-apply ev-btn gy" id="flArtClose">Close</button></div>`;
+      `<label class="hr-lab">${FL_I18N.L("RENTALS_TITLE")}</label><input id="flArtTitle" class="fl-art-title" maxlength="48" placeholder="Untitled" autocomplete="off">` +
+      `<div class="fl-art-note" id="flArtNote">${FL_I18N.L("SPECIAL_LIFE_CANVAS_640_480_SAVED_LOCALLY")}</div>` +
+      `<button class="jm-apply ev-btn" id="flArtSave">${FL_I18N.L("SPECIAL_LIFE_SAVE_TO_GALLERY")}</button>` +
+      `<button class="jm-apply ev-btn gy" id="flArtClose">${FL_I18N.L("SERIAL_KILLER_CLOSE")}</button></div>`;
     evWrap.classList.add("open");
     const canvas = document.getElementById("flArtCanvas");
     const ctx = canvas.getContext("2d");
@@ -920,13 +920,13 @@
     };
     document.getElementById("flArtSave").onclick = () => {
       if (painted < 12)
-        return typeof notice === "function" && notice("Blank canvas", "Draw a little more before saving.", null, true);
-      const title = (document.getElementById("flArtTitle").value || "Untitled").trim().slice(0, 48) || "Untitled";
+        return typeof notice === "function" && notice(L("SPECIAL_LIFE_BLANK_CANVAS"), L("SPECIAL_LIFE_DRAW_A_LITTLE_MORE_BEFORE"), null, true);
+      const title = (document.getElementById("flArtTitle").value || FL_I18N.L("SPECIAL_LIFE_UNTITLED")).trim().slice(0, 48) || FL_I18N.L("SPECIAL_LIFE_UNTITLED");
       const quality = clamp(Math.round(26 + painted / 26 + colors.size * 5 + rnd() * 15 + (Number(state.stats.Smarts) || 50) / 9), 20, 99);
       const piece = {
         id: Date.now(),
         title,
-        artist: `${state.first || "You"} ${state.last || ""}`.trim(),
+        artist: `${state.first || FL_I18N.L("JOBS_AND_YOU")} ${state.last || ""}`.trim(),
         data: canvas.toDataURL("image/jpeg", 0.7),
         quality,
         year: state.birthYear + state.age,
@@ -934,30 +934,30 @@
       };
       const gallery = readGallery();
       if (gallery.length >= 12)
-        return typeof notice === "function" && notice("Gallery full", "You can keep up to 12 pieces. Sell one before painting another.", openGallery, true);
+        return typeof notice === "function" && notice(L("SPECIAL_LIFE_GALLERY_FULL"), L("SPECIAL_LIFE_YOU_CAN_KEEP_UP_TO"), openGallery, true);
       if (!writeGallery([piece, ...gallery])) return;
       A().painted++;
       evWrap.classList.remove("open");
       ev.style.overflow = "";
-      if (typeof say === "function") say(`I painted "${title}" (${quality}/99).`);
-      if (typeof notice === "function") notice("Saved", `"${title}" is in your gallery. Quality ${quality}/99.`, openArtist, true);
+      if (typeof say === "function") say(FL_I18N.L("SPECIAL_LIFE_I_PAINTED_99", { TITLE: title, QUALITY: quality }));
+      if (typeof notice === "function") notice(FL_I18N.L("BANKING_AND_SAVED"), L("SPECIAL_LIFE_IS_IN_YOUR_GALLERY_QUALITY", { TITLE: title, QUALITY: quality }), openArtist, true);
     };
   }
 
   function openGallery() {
-    if (!openScreen("My Gallery", openArtist)) return;
+    if (!openScreen(L("SPECIAL_LIFE_MY_GALLERY_2"), openArtist)) return;
     const gallery = readGallery();
     if (!gallery.length) {
-      sList.innerHTML = section("Gallery") + row("arNoArt", ICON.art, "No pieces yet", "Paint something in the studio", false);
+      sList.innerHTML = section(FL_I18N.L("SPECIAL_LIFE_GALLERY")) + row("arNoArt", ICON.art, L("SPECIAL_LIFE_NO_PIECES_YET"), L("SPECIAL_LIFE_PAINT_SOMETHING_IN_THE_STUDIO"), false);
       tap("arNoArt", paintStudio);
       return;
     }
     sList.innerHTML =
-      section("Saved on this device") +
+      section(L("SPECIAL_LIFE_SAVED_ON_THIS_DEVICE")) +
       gallery
         .map(
           (p, i) =>
-            `<div class="row" data-art="${i}"><img src="${p.data}" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:6px"><div class="t"><b>${esc(p.title)}</b><span>Quality ${p.quality}/99 · ${esc(p.artist || "")}</span></div>${chev()}</div>`,
+            `<div class="row" data-art="${i}"><img src="${p.data}" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:6px"><div class="t"><b>${esc(p.title)}</b><span>${FL_I18N.L("SPECIAL_LIFE_QUALITY_99", { QUALITY: p.quality, ESC: esc(p.artist || "") })}</span></div>${chev()}</div>`,
         )
         .join("");
     sList.querySelectorAll("[data-art]").forEach((el) => {
@@ -975,14 +975,14 @@
     const offers = BUYERS.map((b) => ({ ...b, price: Math.max(40, Math.round(base * b.mult * (0.9 + rnd() * 0.2))) }));
     if (typeof jCard !== "function") return;
     jCard({
-      tag: "Artist",
+      tag: FL_I18N.L("ARTTHEFT_ARTIST"),
       iconSrc: piece.data,
       title: piece.title,
-      lead: `"${piece.title}" is on the table. Four buyers are interested.`,
+      lead: L("SPECIAL_LIFE_IS_ON_THE_TABLE_FOUR", { TITLE: piece.title }),
       rows: [
-        ["Quality", `${piece.quality}/99`],
-        ["Fame", String(a.fame)],
-        ["Artist", piece.artist || "You"],
+        [FL_I18N.L("HOUSING_CARS_QUALITY"), `${piece.quality}/99`],
+        [FL_I18N.L("SETUP_AND_FAME"), String(a.fame)],
+        [FL_I18N.L("ARTTHEFT_ARTIST"), piece.artist || FL_I18N.L("JOBS_AND_YOU")],
       ],
       choices: [
         ...offers.map((o) => [
@@ -999,12 +999,12 @@
             a.earnings += paid;
             a.fame = clamp(a.fame + 1 + Math.round(piece.quality / 30), 0, 100);
             if (typeof renderStats === "function") renderStats();
-            if (typeof say === "function") say(`I sold "${piece.title}" to a ${o.n.toLowerCase()} for ${money(paid)}.`);
+            if (typeof say === "function") say(L("SPECIAL_LIFE_I_SOLD_TO_A_FOR", { TITLE: piece.title, TO_LOWER_CASE: o.n.toLowerCase(), MONEY: money(paid) }));
             if (typeof notice === "function")
-              notice("Sold", `The ${o.n.toLowerCase()} paid ${money(paid)} for "${piece.title}".<br><br>Fame ${a.fame}.`, openArtist, true);
+              notice(FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"), `${FL_I18N.L("SPECIAL_LIFE_THE_PAID_FOR", { TO_LOWER_CASE: o.n.toLowerCase(), MONEY: money(paid), TITLE: piece.title })}<br><br>${FL_I18N.L("SPECIAL_LIFE_FAME", { FAME: a.fame })}`, openArtist, true);
           },
         ]),
-        ["Keep it", () => openGallery()],
+        [L("FAMILY_EVENTS_KEEP_IT"), () => openGallery()],
       ],
     });
   }
@@ -1012,7 +1012,7 @@
   function quitArtist() {
     A().active = false;
     clearJob("artist");
-    if (typeof say === "function") say("I stepped away from my art career.");
+    if (typeof say === "function") say(L("SPECIAL_LIFE_I_STEPPED_AWAY_FROM_MY"));
     openSpecialCareers();
   }
 
@@ -1048,8 +1048,8 @@
           setTimeout(
             () =>
               typeof notice === "function" &&
-              notice("Disbarred", "A investigation found money and favors tied to your court. You are removed from the bench.", () => {
-                if (typeof arrest === "function") arrest("judicial corruption", [2, 8]);
+              notice(FL_I18N.L("SPECIAL_LIFE_DISBARRED"), L("SPECIAL_LIFE_A_INVESTIGATION_FOUND_MONEY_AND"), () => {
+                if (typeof arrest === "function") arrest(L("SPECIAL_LIFE_JUDICIAL_CORRUPTION"), [2, 8]);
               }, true),
             600,
           );
@@ -1076,9 +1076,9 @@
       try {
         if (sList.querySelector("#spRacer, #spJudge, #spArtist, #spFootball")) return result;
         const cards =
-          row("spRacer", ICON.race, "Illegal Street Racer", raceSub(), state.age < 18) +
-          row("spJudge", ICON.judge, "Judge", state.age < 25 ? `Age 25+ · Smarts ${Math.round(state.stats.Smarts || 0)}` : "Hear cases, weigh evidence and sentence the accused", state.age < 25) +
-          row("spArtist", ICON.art, "Artist", state.age < 16 ? "Age 16+" : "Paint real pieces and sell them to every social class", state.age < 16);
+          row("spRacer", ICON.race, L("CAREER_DOCK_ILLEGAL_STREET_RACER"), raceSub(), state.age < 18) +
+          row("spJudge", ICON.judge, FL_I18N.L("JOBS_JUDGE"), state.age < 25 ? L("SPECIAL_LIFE_AGE_25_SMARTS", { ROUND: Math.round(state.stats.Smarts || 0) }) : L("SPECIAL_LIFE_HEAR_CASES_WEIGH_EVIDENCE_AND"), state.age < 25) +
+          row("spArtist", ICON.art, FL_I18N.L("ARTTHEFT_ARTIST"), state.age < 16 ? L("SPECIAL_LIFE_AGE_16") : L("SPECIAL_LIFE_PAINT_REAL_PIECES_AND_SELL"), state.age < 16);
         const first = sList.querySelector(".sp-pack");
         first ? first.insertAdjacentHTML("beforebegin", cards) : sList.insertAdjacentHTML("beforeend", cards);
         tap("spRacer", openRacing);
@@ -1096,16 +1096,16 @@
   // ---------------------------------------------------------------- una sola carrera
   function careerNames(except) {
     const out = [];
-    if (state.racing && state.racing.active) out.push("Illegal Street Racer");
-    if (state.judge && state.judge.active) out.push("Judge");
-    if (state.art && state.art.active) out.push("Artist");
-    if (state.futbol && state.futbol.active && !state.futbol.retired) out.push("Footballer");
-    if (state.gangLife && state.gangLife.member) out.push("Gang member");
-    if (state.drift && state.drift.active) out.push("Drift Boy");
-    if (state.job && state.job.acting) out.push("Actor");
-    if (state.job && state.job.fighter) out.push("Fighter");
-    if (state.job && state.job.politician) out.push("Politician");
-    if (state.job && state.job.athlete) out.push("Pro Athlete");
+    if (state.racing && state.racing.active) out.push(L("CAREER_DOCK_ILLEGAL_STREET_RACER"));
+    if (state.judge && state.judge.active) out.push(FL_I18N.L("JOBS_JUDGE"));
+    if (state.art && state.art.active) out.push(FL_I18N.L("ARTTHEFT_ARTIST"));
+    if (state.futbol && state.futbol.active && !state.futbol.retired) out.push(FL_I18N.L("CAREER_DOCK_FOOTBALLER"));
+    if (state.gangLife && state.gangLife.member) out.push(L("CAREER_DOCK_GANG_MEMBER"));
+    if (state.drift && state.drift.active) out.push(L("CAREER_DOCK_DRIFT_BOY"));
+    if (state.job && state.job.acting) out.push(FL_I18N.L("JOBS_ACTOR"));
+    if (state.job && state.job.fighter) out.push(FL_I18N.L("JOBS_AND_FIGHTER"));
+    if (state.job && state.job.politician) out.push(FL_I18N.L("JOBS_POLITICIAN"));
+    if (state.job && state.job.athlete) out.push(L("JOBS_AND_PRO_ATHLETE"));
     return out.filter((n) => n !== except);
   }
   window.FL_CAREERS = {
@@ -1115,8 +1115,8 @@
       if (!busy.length) return true;
       if (typeof notice === "function")
         notice(
-          "One career at a time",
-          `You are already a ${busy[0]}. Quit that career before starting a new one.`,
+          L("CAREER_DOCK_ONE_CAREER_AT_A_TIME"),
+          L("SPECIAL_LIFE_YOU_ARE_ALREADY_A_QUIT", { BUSY: busy[0] }),
           null,
           true,
         );
@@ -1147,7 +1147,7 @@
             const h = clamp(Math.round(state.racing.heat || 0), 0, 100);
             st.insertAdjacentHTML(
               "beforeend",
-              `<div class="stat-l" id="flHeatRow">Police Heat<span class="e"><img src="emoji/1f46e.png" alt="" style="width:24px;height:24px;vertical-align:middle"></span></div>` +
+              `<div class="stat-l" id="flHeatRow">${FL_I18N.L("SPECIAL_LIFE_POLICE_HEAT")}<span class="e"><img src="emoji/1f46e.png" alt="" style="width:24px;height:24px;vertical-align:middle"></span></div>` +
                 `<div class="bar"><div class="bi"><div class="fill ${h >= 65 ? "crit" : h >= 35 ? "low" : ""}" style="width:${h}%"><span class="fin${h >= 75 ? " hi" : ""}">${h}%</span></div></div><span class="pct${h >= 75 ? " in" : ""}">${h}%</span></div>`,
             );
           }

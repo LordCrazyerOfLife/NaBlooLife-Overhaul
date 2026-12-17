@@ -1,0 +1,8 @@
+﻿l_french:
+ LAWYERS_ON_RETAINER_SKILL_100_YR:0 "$NAME$ on retainer · Skill $SKILL$/100 · $USDF$/an"
+ LAWYERS_FIVE_LOCAL_FIRMS_NO_LAWYER:0 "Cinq cabinets locaux · aucun avocat engagé"
+ LAWYERS_YOUR_ATTORNEY:0 "Votre avocat"
+ LAWYERS_NO_LAWYER_ON_RETAINER:0 "Aucun avocat sous mandat"
+ LAWYERS_PICK_A_FIRM_BELOW_THE:0 "Choisissez une entreprise ci-dessous. Les frais sont facturés chaque année."
+ LAWYERS_SKILL_100_YR:0 "$ESC$ · Skill $SKILL$/100 · $USDF$/an"
+ LAWYERS_A_RETAINED_LAWYER_JOINS_YOUR:0 "Un avocat retenu se joint gratuitement à votre affaire pénale, améliore vos chances d'être rejeté ou d'être déclaré non coupable et vous obtient une peine plus courte. Ils aident également dans les poursuites civiles."

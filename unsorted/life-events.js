@@ -4,14 +4,14 @@
   function i(e, t = Math.random) {
     const i = e.filter((e) => e.weight > 0),
       n = i.reduce((e, t) => e + t.weight, 0);
-    if (!n) throw new Error("An event needs at least one possible outcome.");
+    if (!n) throw new Error(L("LIFE_EVENTS_AN_EVENT_NEEDS_AT_LEAST"));
     let s = t() * n;
     for (const e of i) if (((s -= e.weight), s < 0)) return e;
     return i[i.length - 1];
   }
   const n = (e, i, n = 0) => t(e + 0.003 * (i.rel ?? 50) + 0.003 * (i.receptiveness ?? 50) - n, 0.08, 0.9),
     s = (e) => (e.mind ||= { confidence: 55, stress: 20 }),
-    o = { happiness: "Happiness", health: "Health", smarts: "Smarts", looks: "Looks" };
+    o = { happiness: FL_I18N.L("LIFE_EVENTS_HAPPINESS"), health: FL_I18N.L("KID_EVENTS_HEALTH"), smarts: FL_I18N.L("LIFE_EVENTS_SMARTS"), looks: FL_I18N.L("LIFE_EVENTS_LOOKS") };
   function a(e, i = {}, n = null) {
     const a = {};
     for (const [r, h] of Object.entries(i))
@@ -48,78 +48,78 @@
     },
     c = (e) =>
       "f" === e.g
-        ? { he: "she", him: "her", his: "her", He: "She" }
+        ? { he: "she", him: "her", his: "her", He: FL_I18N.L("LIFE_EVENTS_SHE") }
         : { he: "he", him: "him", his: "his", He: "He" },
     p = [
       {
         id: "private_screenshot",
-        title: "Screenshot",
+        title: FL_I18N.L("NAME_FAMILY_SCREENSHOT"),
         icon: "emoji/1f4f1.png",
         minAge: 13,
         cooldown: 8,
         who: (e) => e.friend(),
         text: (e) =>
-          `Your friend ${e.first} posted a private screenshot of your conversation in the group chat.`,
+          L("LIFE_EVENTS_YOUR_FRIEND_POSTED_A_PRIVATE", { FIRST: e.first }),
         onEnter: { happiness: -3, confidence: -2 },
         choices: (e) => [
           [
-            `Tell ${c(e).him} to delete it`,
+            L("LIFE_EVENTS_TELL_TO_DELETE_IT", { HIM: c(e).him }),
             () => [
               {
                 weight: n(0.35, e),
-                text: `${e.first} apologized and deleted the screenshot.`,
+                text: L("LIFE_EVENTS_APOLOGIZED_AND_DELETED_THE_SCREENSHOT", { FIRST: e.first }),
                 effects: { happiness: 3, relationship: 2 },
               },
               {
                 weight: 1 - n(0.35, e),
-                text: `${e.first} rolled ${c(e).his} eyes and left it up.`,
+                text: L("LIFE_EVENTS_ROLLED_EYES_AND_LEFT_IT", { FIRST: e.first, HIS: c(e).his }),
                 effects: { happiness: -4, relationship: -8 },
               },
             ],
           ],
           [
-            "Explain why it hurt",
+            L("LIFE_EVENTS_EXPLAIN_WHY_IT_HURT"),
             () => [
               {
                 weight: n(0.4, e),
-                text: `${e.first} apologized and deleted it. You appreciated being taken seriously.`,
+                text: L("LIFE_EVENTS_APOLOGIZED_AND_DELETED_IT_YOU", { FIRST: e.first }),
                 effects: { happiness: 4, relationship: 3 },
               },
               {
                 weight: 1 - n(0.4, e),
-                text: `${e.first} said you were overreacting. You felt even worse.`,
+                text: L("LIFE_EVENTS_SAID_YOU_WERE_OVERREACTING_YOU", { FIRST: e.first }),
                 effects: { happiness: -6, relationship: -8 },
               },
             ],
           ],
           [
-            "Laugh along",
+            L("PARENT_EVENTS_LAUGH_ALONG"),
             () => [
               {
                 weight: 1,
-                text: "You laughed it off, but it still stung.",
+                text: L("LIFE_EVENTS_YOU_LAUGHED_IT_OFF_BUT"),
                 effects: { happiness: -2, confidence: -2 },
               },
             ],
           ],
           [
-            `Share something embarrassing about ${c(e).him}`,
+            L("LIFE_EVENTS_SHARE_SOMETHING_EMBARRASSING_ABOUT", { HIM: c(e).him }),
             () => [
               {
                 weight: 0.5,
-                text: `The group chat turned on ${e.first}. You got your revenge, but your friendship took a hit.`,
+                text: L("LIFE_EVENTS_THE_GROUP_CHAT_TURNED_ON", { FIRST: e.first }),
                 effects: { happiness: 2, relationship: -15 },
               },
               {
                 weight: 0.5,
-                text: "It turned into a huge fight in the group chat, and everyone took sides.",
+                text: L("LIFE_EVENTS_IT_TURNED_INTO_A_HUGE"),
                 effects: { happiness: -5, relationship: -20, stress: 6 },
                 condition: {
                   id: "group_chat_feud",
                   remainingYears: 1,
                   annual: { happiness: -2 },
-                  yearText: "Things are still weird in the group chat.",
-                  endText: "The group chat drama finally blew over.",
+                  yearText: L("LIFE_EVENTS_THINGS_ARE_STILL_WEIRD_IN"),
+                  endText: L("LIFE_EVENTS_THE_GROUP_CHAT_DRAMA_FINALLY"),
                 },
               },
             ],
@@ -128,72 +128,72 @@
       },
       {
         id: "partner_criticizes",
-        title: "Criticism",
+        title: FL_I18N.L("LIFE_EVENTS_CRITICISM"),
         icon: "xc/grimace.png",
         minAge: 15,
         cooldown: 6,
         who: (e) => e.partner(),
-        text: (e) => `Your ${e.title}, ${e.first}, made a nasty comment about your appearance.`,
+        text: (e) => L("LIFE_EVENTS_YOUR_MADE_A_NASTY_COMMENT", { TITLE: e.title, FIRST: e.first }),
         onEnter: { happiness: -4, confidence: -4 },
         choices: (e) => [
           [
-            "Set a boundary",
+            L("LIFE_EVENTS_SET_A_BOUNDARY"),
             () => [
               {
                 weight: n(0.3, e),
-                text: `${e.first} apologized and promised it won't happen again.`,
+                text: L("LIFE_EVENTS_APOLOGIZED_AND_PROMISED_IT_WON", { FIRST: e.first }),
                 effects: { happiness: 3, confidence: 3, relationship: 2 },
               },
               {
                 weight: 1 - n(0.3, e),
-                text: `${e.first} said you're too sensitive.`,
+                text: L("LIFE_EVENTS_SAID_YOU_RE_TOO_SENSITIVE", { FIRST: e.first }),
                 effects: { happiness: -5, confidence: -2, relationship: -8 },
               },
             ],
           ],
           [
-            "Talk it through",
+            L("LIFE_EVENTS_TALK_IT_THROUGH"),
             () => [
               {
                 weight: n(0.4, e),
-                text: `You had a real talk. ${e.first} said ${c(e).he} didn't realize how much it hurt.`,
+                text: L("LIFE_EVENTS_YOU_HAD_A_REAL_TALK", { FIRST: e.first, HE: c(e).he }),
                 effects: { happiness: 4, confidence: 2, relationship: 5 },
               },
               {
                 weight: 1 - n(0.4, e),
-                text: "The talk went nowhere.",
+                text: L("LIFE_EVENTS_THE_TALK_WENT_NOWHERE"),
                 effects: { happiness: -3, relationship: -4 },
               },
             ],
           ],
           [
-            "Brush it off",
+            L("MILEV_PARARESCUE_BRUSH_IT_OFF"),
             () => [
               {
                 weight: 1,
-                text: "You brushed it off, but you keep thinking about it.",
+                text: L("LIFE_EVENTS_YOU_BRUSHED_IT_OFF_BUT"),
                 effects: { happiness: -2, confidence: -3 },
                 condition: {
                   id: "partner_criticism",
                   remainingYears: 2,
                   annual: { happiness: -2 },
-                  yearText: `${e.first}'s comments about your looks still get to you.`,
-                  endText: `${e.first} finally stopped picking on your appearance.`,
+                  yearText: L("LIFE_EVENTS_S_COMMENTS_ABOUT_YOUR_LOOKS", { FIRST: e.first }),
+                  endText: L("LIFE_EVENTS_FINALLY_STOPPED_PICKING_ON_YOUR", { FIRST: e.first }),
                 },
               },
             ],
           ],
           [
-            `Insult ${c(e).him} back`,
+            L("LIFE_EVENTS_INSULT_BACK", { HIM: c(e).him }),
             () => [
               {
                 weight: 0.65,
-                text: "It turned into a screaming match.",
+                text: L("LIFE_EVENTS_IT_TURNED_INTO_A_SCREAMING"),
                 effects: { happiness: -4, relationship: -12, stress: 5 },
               },
               {
                 weight: 0.35,
-                text: `${e.first} stormed out and didn't speak to you for a week.`,
+                text: L("LIFE_EVENTS_STORMED_OUT_AND_DIDN_T", { FIRST: e.first }),
                 effects: { happiness: -6, relationship: -18, stress: 6 },
               },
             ],
@@ -202,74 +202,74 @@
       },
       {
         id: "haircut_mocked",
-        title: "Bad Hair Day",
+        title: L("LIFE_EVENTS_BAD_HAIR_DAY"),
         icon: "salon/scissors.png",
         minAge: 8,
         maxAge: 18,
         cooldown: 4,
         who: (e) => e.classmate(),
-        text: (e) => `Your classmate ${e.first} keeps making fun of your haircut in front of everyone.`,
+        text: (e) => L("LIFE_EVENTS_YOUR_CLASSMATE_KEEPS_MAKING_FUN", { FIRST: e.first }),
         onEnter: { happiness: -2, confidence: -2 },
         choices: (e) => [
           [
-            "Ignore it",
+            L("MILEV_GENERAL_IGNORE_IT"),
             () => [
               {
                 weight: 1,
-                text: `You ignored ${e.first}, but the jokes kept coming.`,
+                text: L("LIFE_EVENTS_YOU_IGNORED_BUT_THE_JOKES", { FIRST: e.first }),
                 effects: { happiness: -2 },
                 condition: {
                   id: "teasing",
                   remainingYears: 1,
                   annual: { happiness: -2, confidence: -2 },
-                  yearText: `${e.first} is still teasing you at school.`,
-                  endText: `${e.first} finally got bored of teasing you.`,
+                  yearText: L("LIFE_EVENTS_IS_STILL_TEASING_YOU_AT", { FIRST: e.first }),
+                  endText: L("LIFE_EVENTS_FINALLY_GOT_BORED_OF_TEASING", { FIRST: e.first }),
                 },
               },
             ],
           ],
           [
-            "Joke about it",
+            L("LIFE_EVENTS_JOKE_ABOUT_IT"),
             () => [
               {
                 weight: 0.55,
-                text: "Everyone laughed with you instead of at you.",
+                text: L("LIFE_EVENTS_EVERYONE_LAUGHED_WITH_YOU_INSTEAD"),
                 effects: { happiness: 3, confidence: 3 },
               },
               {
                 weight: 0.45,
-                text: `Your joke fell flat, and ${e.first} kept going.`,
+                text: L("LIFE_EVENTS_YOUR_JOKE_FELL_FLAT_AND", { FIRST: e.first }),
                 effects: { happiness: -3, confidence: -2 },
               },
             ],
           ],
           [
-            `Ask ${c(e).him} to stop`,
+            L("LIFE_EVENTS_ASK_TO_STOP", { HIM: c(e).him }),
             () => [
               {
                 weight: n(0.25, e),
-                text: `${e.first} shrugged and dropped it.`,
+                text: L("LIFE_EVENTS_SHRUGGED_AND_DROPPED_IT", { FIRST: e.first }),
                 effects: { happiness: 2, relationship: 2 },
               },
               {
                 weight: 1 - n(0.25, e),
-                text: `${e.first} mocked you for asking.`,
+                text: L("LIFE_EVENTS_MOCKED_YOU_FOR_ASKING", { FIRST: e.first }),
                 effects: { happiness: -4, relationship: -6 },
               },
             ],
           ],
           [
-            "Report it to a teacher",
+            L("LIFE_EVENTS_REPORT_IT_TO_A_TEACHER"),
             () => [
               {
                 weight: 0.6,
-                text: `A teacher had a word with ${e.first}, and the teasing stopped.`,
+                text: L("LIFE_EVENTS_A_TEACHER_HAD_A_WORD", { FIRST: e.first }),
                 effects: { happiness: 3, relationship: -6 },
                 endCondition: "teasing",
               },
               {
                 weight: 0.4,
-                text: `The teacher did nothing, and now ${e.first} calls you a snitch.`,
+                text: L("LIFE_EVENTS_THE_TEACHER_DID_NOTHING_AND", { FIRST: e.first }),
                 effects: { happiness: -4, relationship: -10 },
               },
             ],
@@ -278,61 +278,61 @@
       },
       {
         id: "boss_more_hours",
-        title: "Overtime",
+        title: FL_I18N.L("LIFE_EVENTS_OVERTIME"),
         icon: "occ/job-hours.png",
         minAge: 16,
         cooldown: 4,
         who: (e) => e.boss(),
-        text: (e) => `Your boss, ${e.first}, wants you to start working extra hours at ${e.emp}.`,
+        text: (e) => L("LIFE_EVENTS_YOUR_BOSS_WANTS_YOU_TO", { FIRST: e.first, EMP: e.emp }),
         choices: (e) => [
           [
-            "Accept",
+            FL_I18N.L("MILEV_RANGERS_ACCEPT"),
             () => [
               {
                 weight: 1,
-                text: "You agreed to the extra hours. Your boss was pleased, but you are worn out.",
+                text: L("LIFE_EVENTS_YOU_AGREED_TO_THE_EXTRA"),
                 effects: { perf: 8, stress: 10, happiness: -2 },
               },
             ],
           ],
           [
-            "Negotiate",
+            FL_I18N.L("MILEV_GREENBERETS_NEGOTIATE"),
             () => [
               {
                 weight: n(0.3, e),
-                text: "Your boss agreed to pay you more for the extra hours.",
+                text: L("LIFE_EVENTS_YOUR_BOSS_AGREED_TO_PAY"),
                 effects: { perf: 3, happiness: 4, stress: 5 },
                 raise: 0.05,
               },
               {
                 weight: 1 - n(0.3, e),
-                text: "Your boss didn't like being negotiated with.",
+                text: L("LIFE_EVENTS_YOUR_BOSS_DIDN_T_LIKE"),
                 effects: { perf: -4, happiness: -2, relationship: -5 },
               },
             ],
           ],
           [
-            "Decline politely",
+            L("MILEV_DELTA_DECLINE_POLITELY"),
             () => [
-              { weight: n(0.45, e), text: "Your boss said that was fine.", effects: { happiness: 1 } },
+              { weight: n(0.45, e), text: L("LIFE_EVENTS_YOUR_BOSS_SAID_THAT_WAS"), effects: { happiness: 1 } },
               {
                 weight: 1 - n(0.45, e),
-                text: "Your boss seemed disappointed in you.",
+                text: L("LIFE_EVENTS_YOUR_BOSS_SEEMED_DISAPPOINTED_IN"),
                 effects: { perf: -5, relationship: -4 },
               },
             ],
           ],
           [
-            "Respond angrily",
+            L("LIFE_EVENTS_RESPOND_ANGRILY"),
             () => [
               {
                 weight: 0.75,
-                text: "You snapped at your boss. Your job standing took a hit.",
+                text: L("LIFE_EVENTS_YOU_SNAPPED_AT_YOUR_BOSS"),
                 effects: { perf: -15, relationship: -15, stress: 6 },
               },
               {
                 weight: 0.25,
-                text: "You snapped at your boss, who wrote you up.",
+                text: L("LIFE_EVENTS_YOU_SNAPPED_AT_YOUR_BOSS_2"),
                 effects: { perf: -25, relationship: -20, happiness: -4 },
               },
             ],
@@ -341,53 +341,53 @@
       },
       {
         id: "audition_rejected",
-        title: "Rejected",
+        title: FL_I18N.L("LIFE_EVENTS_REJECTED"),
         icon: "emoji/1f3ad.png",
         minAge: 14,
         cooldown: 6,
         who: (e) => e.casting(),
-        text: (e) => `You auditioned for ${e.role} and didn't get the part.`,
+        text: (e) => L("LIFE_EVENTS_YOU_AUDITIONED_FOR_AND_DIDN", { ROLE: e.role }),
         onEnter: { happiness: -6, confidence: -3 },
         choices: (e) => [
           [
-            "Ask for feedback",
+            L("LIFE_EVENTS_ASK_FOR_FEEDBACK"),
             () => [
               {
                 weight: 0.6,
-                text: "The casting director gave you honest, useful notes.",
+                text: L("LIFE_EVENTS_THE_CASTING_DIRECTOR_GAVE_YOU"),
                 effects: { happiness: 2, confidence: 2 },
                 practice: 1,
               },
-              { weight: 0.4, text: "The casting director never replied.", effects: { happiness: -2 } },
+              { weight: 0.4, text: L("LIFE_EVENTS_THE_CASTING_DIRECTOR_NEVER_REPLIED"), effects: { happiness: -2 } },
             ],
           ],
           [
-            "Practice harder",
+            L("LIFE_EVENTS_PRACTICE_HARDER"),
             () => [
               {
                 weight: 1,
-                text: "You threw yourself into practice. You'll be ready next time.",
+                text: L("LIFE_EVENTS_YOU_THREW_YOURSELF_INTO_PRACTICE"),
                 effects: { happiness: 1, confidence: 3, stress: 3 },
                 practice: 2,
               },
             ],
           ],
           [
-            "Blame the panel",
+            L("LIFE_EVENTS_BLAME_THE_PANEL"),
             () => [
               {
                 weight: 1,
-                text: "You complained about the panel to anyone who would listen. Word gets around.",
+                text: L("LIFE_EVENTS_YOU_COMPLAINED_ABOUT_THE_PANEL"),
                 effects: { happiness: -1 },
               },
             ],
           ],
           [
-            "Give up",
+            L("KID_EVENTS_GIVE_UP"),
             () => [
               {
                 weight: 1,
-                text: "You decided acting isn't for you.",
+                text: L("LIFE_EVENTS_YOU_DECIDED_ACTING_ISN_T"),
                 effects: { happiness: -3, confidence: -4 },
               },
             ],
@@ -396,66 +396,66 @@
       },
       {
         id: "friend_cancels",
-        title: "Cancelled Plans",
+        title: L("LIFE_EVENTS_CANCELLED_PLANS"),
         icon: "emoji/1f4c5.png",
         minAge: 10,
         cooldown: 6,
         who: (e) => e.friend(),
         text: (e) =>
-          `Your friend ${e.first} cancelled plans with you again. That's the third time this month.`,
+          L("LIFE_EVENTS_YOUR_FRIEND_CANCELLED_PLANS_WITH", { FIRST: e.first }),
         onEnter: { happiness: -2 },
         choices: (e) => [
           [
-            "Ask what's wrong",
+            L("LIFE_EVENTS_ASK_WHAT_S_WRONG"),
             () => [
               {
                 weight: n(0.45, e),
-                text: `${e.first} admitted ${c(e).he}'s been going through a rough time. You're closer than ever.`,
+                text: L("LIFE_EVENTS_ADMITTED_S_BEEN_GOING_THROUGH", { FIRST: e.first, HE: c(e).he }),
                 effects: { happiness: 3, relationship: 8 },
               },
               {
                 weight: 1 - n(0.45, e),
-                text: `${e.first} said nothing was wrong and changed the subject.`,
+                text: L("LIFE_EVENTS_SAID_NOTHING_WAS_WRONG_AND", { FIRST: e.first }),
                 effects: { happiness: -2, relationship: -2 },
               },
             ],
           ],
           [
-            "Offer another date",
+            L("LIFE_EVENTS_OFFER_ANOTHER_DATE"),
             () => [
               {
                 weight: n(0.4, e),
-                text: `${e.first} showed up this time, and you had a great day.`,
+                text: L("LIFE_EVENTS_SHOWED_UP_THIS_TIME_AND", { FIRST: e.first }),
                 effects: { happiness: 4, relationship: 5 },
               },
               {
                 weight: 1 - n(0.4, e),
-                text: `${e.first} cancelled again.`,
+                text: L("LIFE_EVENTS_CANCELLED_AGAIN", { FIRST: e.first }),
                 effects: { happiness: -4, relationship: -5 },
               },
             ],
           ],
           [
-            "Stop reaching out",
+            L("LIFE_EVENTS_STOP_REACHING_OUT"),
             () => [
               {
                 weight: 1,
-                text: `You stopped texting ${e.first}. You drifted apart.`,
+                text: L("LIFE_EVENTS_YOU_STOPPED_TEXTING_YOU_DRIFTED", { FIRST: e.first }),
                 effects: { happiness: -2, relationship: -15 },
               },
             ],
           ],
           [
-            `Accuse ${c(e).him} of avoiding you`,
+            L("LIFE_EVENTS_ACCUSE_OF_AVOIDING_YOU", { HIM: c(e).him }),
             () => [
               {
                 weight: 0.5,
-                text: `${e.first} got defensive, and it turned into a fight.`,
+                text: L("LIFE_EVENTS_GOT_DEFENSIVE_AND_IT_TURNED", { FIRST: e.first }),
                 effects: { happiness: -5, relationship: -12 },
               },
               {
                 weight: 0.5,
-                text: `${e.first} apologized and promised to make more time for you.`,
+                text: L("LIFE_EVENTS_APOLOGIZED_AND_PROMISED_TO_MAKE", { FIRST: e.first }),
                 effects: { happiness: 2, relationship: 2 },
               },
             ],
@@ -464,68 +464,68 @@
       },
       {
         id: "forgot_occasion",
-        title: "Forgotten",
+        title: FL_I18N.L("LIFE_EVENTS_FORGOTTEN"),
         icon: "emoji/1f382.png",
         minAge: 16,
         cooldown: 5,
         who: (e) => e.partner(),
         text: (e) =>
-          `Your ${e.title}, ${e.first}, completely forgot your ${["birthday", "anniversary", "big promotion party"][Math.floor(3 * Math.random())]}.`,
+          L("LIFE_EVENTS_YOUR_COMPLETELY_FORGOT_YOUR", { TITLE: e.title, FIRST: e.first, VALUE: ["birthday", "anniversary", L("LIFE_EVENTS_BIG_PROMOTION_PARTY")][Math.floor(3 * Math.random())] }),
         onEnter: { happiness: -4 },
         choices: (e) => [
           [
-            "Explain how you feel",
+            L("LIFE_EVENTS_EXPLAIN_HOW_YOU_FEEL"),
             () => [
               {
                 weight: n(0.4, e),
-                text: `${e.first} felt terrible and made it up to you.`,
+                text: L("LIFE_EVENTS_FELT_TERRIBLE_AND_MADE_IT", { FIRST: e.first }),
                 effects: { happiness: 4, relationship: 4 },
               },
               {
                 weight: 1 - n(0.4, e),
-                text: `${e.first} said it was no big deal.`,
+                text: L("LIFE_EVENTS_SAID_IT_WAS_NO_BIG", { FIRST: e.first }),
                 effects: { happiness: -5, relationship: -6 },
               },
             ],
           ],
           [
-            "Plan something together",
+            L("LIFE_EVENTS_PLAN_SOMETHING_TOGETHER"),
             () => [
               {
                 weight: 1,
-                text: "You planned a night out together instead. It turned out great.",
+                text: L("LIFE_EVENTS_YOU_PLANNED_A_NIGHT_OUT"),
                 effects: { happiness: 3, relationship: 5 },
               },
             ],
           ],
           [
-            "Say nothing",
+            L("MILEV_RANGERS_SAY_NOTHING"),
             () => [
               {
                 weight: 1,
-                text: "You said nothing, but it's eating at you.",
+                text: L("LIFE_EVENTS_YOU_SAID_NOTHING_BUT_IT"),
                 effects: { happiness: -2 },
                 condition: {
                   id: "resentment",
                   remainingYears: 2,
                   annual: { happiness: -2 },
-                  yearText: `You still resent ${e.first} for forgetting.`,
-                  endText: `You finally let go of your resentment toward ${e.first}.`,
+                  yearText: L("LIFE_EVENTS_YOU_STILL_RESENT_FOR_FORGETTING", { FIRST: e.first }),
+                  endText: L("LIFE_EVENTS_YOU_FINALLY_LET_GO_OF", { FIRST: e.first }),
                 },
               },
             ],
           ],
           [
-            "Start an argument",
+            L("LIFE_EVENTS_START_AN_ARGUMENT"),
             () => [
               {
                 weight: 0.6,
-                text: "It turned into a huge argument.",
+                text: L("LIFE_EVENTS_IT_TURNED_INTO_A_HUGE_2"),
                 effects: { happiness: -5, relationship: -12, stress: 5 },
               },
               {
                 weight: 0.4,
-                text: `${e.first} apologized after the argument cooled down.`,
+                text: L("LIFE_EVENTS_APOLOGIZED_AFTER_THE_ARGUMENT_COOLED", { FIRST: e.first }),
                 effects: { happiness: -1, relationship: -3 },
               },
             ],
@@ -534,50 +534,50 @@
       },
       {
         id: "appearance_insult",
-        title: "Insulted",
+        title: FL_I18N.L("LIFE_EVENTS_INSULTED"),
         icon: "emoji/1f620.png",
         minAge: 12,
         cooldown: 5,
         who: (e) => e.anyone(),
-        text: (e) => `${e.first} made a cruel comment about your appearance.`,
+        text: (e) => L("LIFE_EVENTS_MADE_A_CRUEL_COMMENT_ABOUT", { FIRST: e.first }),
         onEnter: { happiness: -4, confidence: -3 },
         choices: (e) => [
           [
-            "Tell them that wasn't okay",
+            L("LIFE_EVENTS_TELL_THEM_THAT_WASN_T"),
             () => [
               {
                 weight: n(0.15, e),
-                text: `${e.first} apologized for the comment.`,
+                text: L("LIFE_EVENTS_APOLOGIZED_FOR_THE_COMMENT", { FIRST: e.first }),
                 effects: { happiness: 3, confidence: 2, relationship: 2 },
               },
               {
                 weight: 1 - n(0.15, e),
-                text: `${e.first} dismissed your feelings.`,
+                text: L("LIFE_EVENTS_DISMISSED_YOUR_FEELINGS", { FIRST: e.first }),
                 effects: { happiness: -5, confidence: -2, relationship: -8 },
               },
             ],
           ],
           [
-            "Walk away",
+            L("MILEV_GREENBERETS_WALK_AWAY"),
             () => [
               {
                 weight: 1,
-                text: "You walked away, but the comment still bothers you.",
+                text: L("LIFE_EVENTS_YOU_WALKED_AWAY_BUT_THE"),
                 effects: { happiness: -1, relationship: -3 },
               },
             ],
           ],
           [
-            "Insult them back",
+            L("LIFE_EVENTS_INSULT_THEM_BACK"),
             () => [
               {
                 weight: 0.65,
-                text: "The exchange turned into an argument.",
+                text: L("LIFE_EVENTS_THE_EXCHANGE_TURNED_INTO_AN"),
                 effects: { happiness: -4, stress: 5, relationship: -12 },
               },
               {
                 weight: 0.35,
-                text: `${e.first} shoved you, and it got physical.`,
+                text: L("LIFE_EVENTS_SHOVED_YOU_AND_IT_GOT", { FIRST: e.first }),
                 effects: { happiness: -10, health: -5, stress: 10, relationship: -20 },
               },
             ],

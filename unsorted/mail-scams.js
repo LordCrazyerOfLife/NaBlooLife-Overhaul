@@ -37,18 +37,18 @@
     ],
     n = [
       [
-        "QuickCash Pawn",
-        "We buy anything!",
-        "Old phones, jewelry, game consoles. Bring them in for instant cash. We pay up to 10% of retail!",
+        L("MAIL_SCAMS_QUICKCASH_PAWN"),
+        L("MAIL_SCAMS_WE_BUY_ANYTHING"),
+        L("MAIL_SCAMS_OLD_PHONES_JEWELRY_GAME_CONSOLES"),
       ],
       [
         "CashForCarsNow",
-        "Junk car? We pay cash!",
+        L("MAIL_SCAMS_JUNK_CAR_WE_PAY_CASH"),
         "We'll tow it for free and pay up to {small}. Any condition, running or not.",
       ],
       [
         "PaydayPal",
-        "Need money before payday?",
+        L("MAIL_SCAMS_NEED_MONEY_BEFORE_PAYDAY"),
         "Get up to {small} today. Only 389% APR. Approval guaranteed!",
       ],
       [
@@ -57,127 +57,127 @@
         "New donors earn {small} in their first month. Walk-ins welcome.",
       ],
       [
-        "GoldBuyers Direct",
-        "Turn your gold into cash",
-        "Grandma's jewelry? Old rings? We pay top dollar. Kind of.",
+        L("MAIL_SCAMS_GOLDBUYERS_DIRECT"),
+        L("MAIL_SCAMS_TURN_YOUR_GOLD_INTO_CASH"),
+        L("MAIL_SCAMS_GRANDMA_S_JEWELRY_OLD_RINGS"),
       ],
       [
         "{person}",
-        "Your old phone",
+        L("MAIL_SCAMS_YOUR_OLD_PHONE"),
         "Saw you're selling your phone. I'll give you {tiny} for it. Not a cent more.",
       ],
-      ["RentToOwn King", "Bad credit? No problem!", "Get a new TV for only {tiny} a week. For 4 years."],
+      [L("MAIL_SCAMS_RENTTOOWN_KING"), L("MAIL_SCAMS_BAD_CREDIT_NO_PROBLEM"), "Get a new TV for only {tiny} a week. For 4 years."],
       [
         "CashKwik",
-        "Sell your stuff in 60 seconds",
-        "Upload a photo of anything and we'll make an instant offer. Our offers are low. Very low.",
+        L("MAIL_SCAMS_SELL_YOUR_STUFF_IN_60"),
+        L("MAIL_SCAMS_UPLOAD_A_PHOTO_OF_ANYTHING"),
       ],
       [
         "{person}",
-        "Your car",
+        L("MAIL_SCAMS_YOUR_CAR"),
         "Hey, I'll buy your car for {small}. I know it's worth more, but I've got cash right now.",
       ],
       [
-        "HomeBuyers Direct",
-        "Behind on rent or your mortgage?",
-        "We buy houses from people in tough spots. Our offer: way below market. Call today!",
+        L("MAIL_SCAMS_HOMEBUYERS_DIRECT"),
+        L("MAIL_SCAMS_BEHIND_ON_RENT_OR_YOUR"),
+        L("MAIL_SCAMS_WE_BUY_HOUSES_FROM_PEOPLE"),
       ],
-      ["GameXchange", "Trade in your games", "Get {tiny} in store credit for your entire game collection!"],
+      ["GameXchange", L("MAIL_SCAMS_TRADE_IN_YOUR_GAMES"), "Get {tiny} in store credit for your entire game collection!"],
       [
         "{person}",
-        "Selling your stuff?",
+        L("MAIL_SCAMS_SELLING_YOUR_STUFF"),
         "Heard you need money. I'll take your TV, couch and bike for {small} total. Today only.",
       ],
       [
         "TitleLoans4U",
-        "Cash for your car title",
+        L("MAIL_SCAMS_CASH_FOR_YOUR_CAR_TITLE"),
         "Keep driving your car and get {small} today! (We keep the title.)",
       ],
       [
         "SurveyCash",
         "Make {tiny} a day from home!",
-        "Just answer surveys. Totally real. Not a pyramid scheme.",
+        L("MAIL_SCAMS_JUST_ANSWER_SURVEYS_TOTALLY_REAL"),
       ],
       [
-        "We Buy Houses",
-        "CASH OFFER for your home",
+        L("MAIL_SCAMS_WE_BUY_HOUSES"),
+        L("MAIL_SCAMS_CASH_OFFER_FOR_YOUR_HOME"),
         "We buy houses in ANY condition. Our offer: {small}. Yes, for the whole house.",
       ],
     ],
     r = [
       [
-        "Sotheby's Private Sales",
-        "Private acquisition inquiry",
-        "A client has expressed interest in acquiring a piece from your collection. Discretion assured.",
+        L("MAIL_SCAMS_SOTHEBY_S_PRIVATE_SALES"),
+        L("MAIL_SCAMS_PRIVATE_ACQUISITION_INQUIRY"),
+        L("MAIL_SCAMS_A_CLIENT_HAS_EXPRESSED_INTEREST"),
       ],
       [
-        "Monaco Yacht Brokers",
-        "Interested in selling your yacht?",
+        L("MAIL_SCAMS_MONACO_YACHT_BROKERS"),
+        L("MAIL_SCAMS_INTERESTED_IN_SELLING_YOUR_YACHT"),
         "We have buyers waiting for vessels like yours. Offers starting at {big}.",
       ],
       [
-        "Luxury Estates Group",
-        "Off-market offer on your home",
+        L("MAIL_SCAMS_LUXURY_ESTATES_GROUP"),
+        L("MAIL_SCAMS_OFF_MARKET_OFFER_ON_YOUR"),
         "A buyer is prepared to offer {big} for your residence. Cash, no inspection.",
       ],
       [
         "{person} (Car Collector)",
-        "One of your cars",
+        L("MAIL_SCAMS_ONE_OF_YOUR_CARS"),
         "I'm a collector and I'd like to buy one of your cars for {big}. You pick the model, I'll match the price.",
       ],
       [
-        "Patek Concierge",
-        "Watch trade-in program",
+        L("MAIL_SCAMS_PATEK_CONCIERGE"),
+        L("MAIL_SCAMS_WATCH_TRADE_IN_PROGRAM"),
         "Upgrade your timepiece. We'll take your current watch toward a new one starting at {big}.",
       ],
       [
-        "SkyCharter Partners",
-        "Sell us your flight hours",
+        L("MAIL_SCAMS_SKYCHARTER_PARTNERS"),
+        L("MAIL_SCAMS_SELL_US_YOUR_FLIGHT_HOURS"),
         "We buy unused private jet hours at {mid} per hour.",
       ],
       [
-        "ArtVault Advisors",
-        "Your art collection",
+        L("MAIL_SCAMS_ARTVAULT_ADVISORS"),
+        L("MAIL_SCAMS_YOUR_ART_COLLECTION"),
         "Several clients are interested in contemporary works like yours. Valuations from {big}.",
       ],
       [
-        "Hamptons Realty",
-        "Summer house wanted",
+        L("MAIL_SCAMS_HAMPTONS_REALTY"),
+        L("MAIL_SCAMS_SUMMER_HOUSE_WANTED"),
         "A celebrity client wants a summer home like yours. Offer: {big}.",
       ],
       [
-        "Whale OTC Desk",
-        "Bulk crypto offer",
+        L("MAIL_SCAMS_WHALE_OTC_DESK"),
+        L("MAIL_SCAMS_BULK_CRYPTO_OFFER"),
         "We'll buy your crypto in bulk at 2% above market. Minimum trade {big}.",
       ],
       [
         "{person}",
-        "Your penthouse",
+        L("MAIL_SCAMS_YOUR_PENTHOUSE"),
         "I'll pay {big} over asking for your penthouse. My wife saw it once. She wants it.",
       ],
       [
-        "Heritage Auction House",
-        "Consign with us",
-        "Collectors are paying record prices. Let us auction your rarest items.",
+        L("MAIL_SCAMS_HERITAGE_AUCTION_HOUSE"),
+        L("MAIL_SCAMS_CONSIGN_WITH_US"),
+        L("MAIL_SCAMS_COLLECTORS_ARE_PAYING_RECORD_PRICES"),
       ],
       [
-        "Bespoke Motors",
-        "Your supercar",
+        L("MAIL_SCAMS_BESPOKE_MOTORS"),
+        L("MAIL_SCAMS_YOUR_SUPERCAR"),
         "We buy low-mileage supercars. Cash offer: {big}, picked up by enclosed trailer.",
       ],
       [
-        "Premier Domain Brokers",
-        "Your domain names",
+        L("MAIL_SCAMS_PREMIER_DOMAIN_BROKERS"),
+        L("MAIL_SCAMS_YOUR_DOMAIN_NAMES"),
         "We'd like to acquire any premium domains you own. Offers from {mid}.",
       ],
       [
-        "Alpine Private Bank",
-        "Discreet wealth management",
+        L("MAIL_SCAMS_ALPINE_PRIVATE_BANK"),
+        L("MAIL_SCAMS_DISCREET_WEALTH_MANAGEMENT"),
         "Clients of your stature deserve discreet service. Minimum deposit {big}.",
       ],
       [
-        "Elite Circle Invitations",
-        "An exclusive invitation",
+        L("MAIL_SCAMS_ELITE_CIRCLE_INVITATIONS"),
+        L("MAIL_SCAMS_AN_EXCLUSIVE_INVITATION"),
         "For a one-time fee of {mid}, join the world's most exclusive club.",
       ],
     ],
@@ -201,7 +201,7 @@
     i = [
       [
         "{n} Support",
-        "Appeal your suspension",
+        L("MAIL_SCAMS_APPEAL_YOUR_SUSPENSION"),
         "Your account @{h} is eligible for reinstatement. Submit your appeal at {link}. You must verify your password.",
       ],
       [
@@ -211,17 +211,17 @@
       ],
       [
         "{n} Appeals Team",
-        "We received your appeal",
+        L("MAIL_SCAMS_WE_RECEIVED_YOUR_APPEAL"),
         "To process your appeal for @{h}, please confirm your login details at {link}.",
       ],
       [
         "{n} Help Center",
-        "Reinstatement fee",
+        L("MAIL_SCAMS_REINSTATEMENT_FEE"),
         "A one-time reinstatement fee of {fee} is required to restore @{h}. Pay at {link}.",
       ],
       [
         "{n} Security",
-        "Verify your identity",
+        L("MAIL_SCAMS_VERIFY_YOUR_IDENTITY"),
         "We need to confirm you own @{h} before lifting the suspension. Sign in here: {link}.",
       ],
       [
@@ -231,7 +231,7 @@
       ],
       [
         "{n} Partner Program",
-        "Unban + verified badge",
+        L("MAIL_SCAMS_UNBAN_VERIFIED_BADGE"),
         "Get @{h} unbanned AND verified. Sign in at {link} to start.",
       ],
       [
@@ -240,14 +240,14 @@
         "Your account was suspended over a copyright claim. File a counter-notice at {link}.",
       ],
       [
-        "Support Team",
+        L("MAIL_SCAMS_SUPPORT_TEAM"),
         "@{h} restoration",
         "Hello dear user, your {n} account can be restored. Reply with your password and email to this support.",
       ],
-      ["{n} Community Team", "Last chance to appeal", "Appeals close today. Sign in at {link} to keep @{h}."],
+      ["{n} Community Team", L("MAIL_SCAMS_LAST_CHANCE_TO_APPEAL"), "Appeals close today. Sign in at {link} to keep @{h}."],
       [
         "{n} VIP Support",
-        "Priority appeal",
+        L("MAIL_SCAMS_PRIORITY_APPEAL"),
         "As a valued user, you qualify for a priority appeal. Verify at {link}.",
       ],
       [
@@ -259,7 +259,7 @@
     l = [
       [
         "{n} Security",
-        "Your account has been compromised",
+        L("MAIL_SCAMS_YOUR_ACCOUNT_HAS_BEEN_COMPROMISED"),
         "We detected unauthorized access to @{h}. Secure your account now: {link}.",
       ],
       [
@@ -269,22 +269,22 @@
       ],
       [
         "{n}",
-        "Your account will be disabled",
+        L("MAIL_SCAMS_YOUR_ACCOUNT_WILL_BE_DISABLED"),
         "@{h} was reported for suspicious activity. Verify within 24 hours at {link} or lose access.",
       ],
       [
         "{n} Security Team",
-        "Password reset requested",
+        L("MAIL_SCAMS_PASSWORD_RESET_REQUESTED"),
         "A password reset was requested for @{h}. Didn't ask for this? Cancel it here: {link}.",
       ],
       [
         "{n} Trust & Safety",
-        "Copyright violation",
+        L("MAIL_SCAMS_COPYRIGHT_VIOLATION"),
         "Your account @{h} will be deleted for copyright infringement. Appeal at {link}.",
       ],
       [
         "{n} Support",
-        "Verify your account",
+        L("MAIL_SCAMS_VERIFY_YOUR_ACCOUNT"),
         "Under new security rules, every account must verify. Sign in at {link} to keep @{h}.",
       ],
       [
@@ -294,65 +294,65 @@
       ],
       [
         "{n} Billing",
-        "Payment failed",
+        L("MAIL_SCAMS_PAYMENT_FAILED"),
         "The payment method on @{h} failed. Update it at {link} to avoid suspension.",
       ],
       [
         "{n} Verification",
-        "You've been selected for verification!",
+        L("MAIL_SCAMS_YOU_VE_BEEN_SELECTED_FOR"),
         "Get a verified badge on @{h}. Just confirm your login at {link}.",
       ],
       [
         "{n} Security",
-        "Two-factor login turned off",
+        L("MAIL_SCAMS_TWO_FACTOR_LOGIN_TURNED_OFF"),
         "Two-factor login on @{h} was turned off. If this wasn't you, sign in at {link}.",
       ],
       [
         "{n} Admin",
-        "Your account was hacked",
+        L("MAIL_SCAMS_YOUR_ACCOUNT_WAS_HACKED"),
         "We noticed your account @{h} was hacked. Reply with your password so we can restore it.",
       ],
-      ["{n} Support", "Account locked", "@{h} has been locked for your protection. Unlock it here: {link}."],
+      ["{n} Support", L("MONEY_AND_ACCOUNT_LOCKED"), "@{h} has been locked for your protection. Unlock it here: {link}."],
       [
         "{n} Rewards",
-        "Your account won a prize!",
+        L("MAIL_SCAMS_YOUR_ACCOUNT_WON_A_PRIZE"),
         "@{h} won our giveaway! Claim it at {link}. Sign-in required.",
       ],
       [
         "{n}",
-        "Someone is impersonating you",
+        L("MAIL_SCAMS_SOMEONE_IS_IMPERSONATING_YOU"),
         "An account is pretending to be @{h}. Prove you're the real one at {link}.",
       ],
       [
         "{n} Security",
-        "Data breach notice",
+        L("MAIL_SCAMS_DATA_BREACH_NOTICE"),
         "Your password for @{h} was leaked in a breach. Change it right away at {link}.",
       ],
       [
         "{n} Moderation",
-        "Final warning",
+        L("MAIL_SCAMS_FINAL_WARNING"),
         "@{h} broke our rules. Confirm your identity at {link} or it will be banned.",
       ],
     ],
     u = [
       "A stranger slid into your DMs on {n}.",
-      "You got a direct message from an account with no profile picture.",
+      L("MAIL_SCAMS_YOU_GOT_A_DIRECT_MESSAGE"),
       "A message request popped up on {n}.",
       "Someone with a brand-new account messaged you on {n}.",
-      "You got a DM from an account claiming to be official.",
+      L("MAIL_SCAMS_YOU_GOT_A_DM_FROM"),
       'An account with "Support" in the name messaged you on {n}.',
     ],
     c = [
-      "Russia",
-      "Brazil",
-      "Vietnam",
-      "Nigeria",
-      "Romania",
-      "India",
-      "an unknown device",
+      FL_I18N.L("MY_JOB_RUSSIA"),
+      FL_I18N.L("RELATIONSHIPS_AND_BRAZIL"),
+      FL_I18N.L("MY_JOB_VIETNAM"),
+      FL_I18N.L("BANKING_AND_NIGERIA"),
+      FL_I18N.L("BANKING_AND_ROMANIA"),
+      FL_I18N.L("MY_JOB_INDIA"),
+      L("BANKING_AND_AN_UNKNOWN_DEVICE"),
       "a VPN",
-      "North Korea",
-      "Antarctica",
+      L("MAIL_SCAMS_NORTH_KOREA"),
+      FL_I18N.L("MAIL_SCAMS_ANTARCTICA"),
     ],
     d = (e) => {
       const a = e.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -427,7 +427,7 @@
         o = mailTo(
           n.addr,
           a,
-          `Buying your banned @${w}`,
+          L("MAIL_SCAMS_BUYING_YOUR_BANNED", { W: w }),
           m(pickR(s), { ...v, amt: usd(e) }),
           personAddr(a, "rand"),
         );
@@ -442,9 +442,9 @@
         );
     if (I < localPrice(50)) return null;
     const C = "rich" === k ? "collector" : "poor" === k ? "person" : pickR(["person", "collector"]),
-      A = "rich" === k && chance(0.5) ? `${y()} (Broker)` : y(),
+      A = "rich" === k && chance(0.5) ? FL_I18N.L("MAIL_SCAMS_BROKER", { Y: y() }) : y(),
       P = m(pickR($ ? t : "rich" === k ? a : "poor" === k ? e : o), { ...v, amt: usd(I) }),
-      Y = mailTo(n.addr, A, $ ? `Buying @${w}` : `Interested in @${w}`, P, personAddr(A, "rand"));
+      Y = mailTo(n.addr, A, $ ? FL_I18N.L("MAIL_SCAMS_BUYING", { W: w }) : L("MAIL_SCAMS_INTERESTED_IN", { W: w }), P, personAddr(A, "rand"));
     return Y && (Y.buy = { k: r, h: handleOf(r), amt: I, kind: C, who: A.replace(/ \(Broker\)$/, "") }), Y;
   }
   function w() {
@@ -508,44 +508,44 @@
     (window.scamMailCard = function (e, a, o, t) {
       const n = a.scam,
         r = state.social[n.k];
-      if (!r) return (n.done = !0), notice(a.subj, "That account doesn't exist anymore.", o, !0);
+      if (!r) return (n.done = !0), notice(a.subj, L("MAIL_SCAMS_THAT_ACCOUNT_DOESN_T_EXIST"), o, !0);
       const [, s] = socOf(n.k),
         i = showHandle(n.k),
         l = (e, a) => {
           (n.done = !0), setTimeout(() => notice(e, a, o, !0), 60);
         },
-        u = `${t ? `${t}<br><br>` : ""}<b>From:</b> ${a.from}${t ? "" : ` &lt;${a.fa}&gt;`}<br><br>${a.body}`;
+        u = `${t ? `${t}<br><br>` : ""}<b>${FL_I18N.L("BANKING_AND_FROM")}</b> ${a.from}${t ? "" : ` &lt;${a.fa}&gt;`}<br><br>${a.body}`;
       if ("banbuy" === n.type)
         return jCard({
-          tag: t ? "Message" : "Email",
+          tag: t ? FL_I18N.L("MAIL_SCAMS_MESSAGE") : FL_I18N.L("BANKING_AND_EMAIL_2"),
           iconSrc: socIcon(socBase(n.k)),
-          title: "Banned Account Offer",
+          title: L("MAIL_SCAMS_BANNED_ACCOUNT_OFFER"),
           close: o || !0,
-          lead: `${u}<br><br>What will you do?`,
+          lead: `${u}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
           choices: [
             [
-              `Sell it (${usd(n.amt)})`,
+              L("ACCOUNT_SECURITY_SELL_IT", { USD: usd(n.amt) }),
               () => {
                 if (chance(0.55))
                   return (
                     "function" == typeof noteBans && noteBans(),
                     delete state.social[n.k],
-                    say(`I sold my banned ${s} account @${i} to ${n.who}, but they never paid.`),
+                    say(L("MAIL_SCAMS_I_SOLD_MY_BANNED_ACCOUNT", { S: s, I: i, WHO: n.who })),
                     l(
-                      "Scammed",
-                      `You gave ${n.who} the login for @${i}. They changed the password and never paid.`,
+                      FL_I18N.L("SOCIAL_ACCOUNTS_SCAMMED"),
+                      L("MAIL_SCAMS_YOU_GAVE_THE_LOGIN_FOR", { WHO: n.who, I: i }),
                     )
                   );
                 (state.money += n.amt),
                   "function" == typeof noteBans && noteBans(),
                   delete state.social[n.k],
                   renderStats(),
-                  say(`I sold my banned ${s} account @${i} to ${n.who} for ${usd(n.amt)}.`),
-                  l("Sold", `${n.who} paid you ${usd(n.amt)} for @${i}. It's their problem now.`);
+                  say(L("MAIL_SCAMS_I_SOLD_MY_BANNED_ACCOUNT_2", { S: s, I: i, WHO: n.who, USD: usd(n.amt) })),
+                  l(FL_I18N.L("ACCOUNT_SECURITY_SOLD_2"), L("MAIL_SCAMS_PAID_YOU_FOR_IT_S", { WHO: n.who, USD: usd(n.amt), I: i }));
               },
             ],
             [
-              "Ask them to unban it first",
+              L("MAIL_SCAMS_ASK_THEM_TO_UNBAN_IT"),
               () => {
                 if (chance(0.15)) {
                   (r.banned = !1), (r.idle = 0), (r.idleMark = r.posts || 0);
@@ -553,37 +553,37 @@
                   return (
                     (state.money -= e),
                     renderStats(),
-                    say(`${n.who} actually got my ${s} account @${i} unbanned, then charged me ${usd(e)}.`),
+                    say(L("MAIL_SCAMS_ACTUALLY_GOT_MY_ACCOUNT_UNBANNED", { WHO: n.who, S: s, I: i, USD: usd(e) })),
                     l(
                       "Unbanned?!",
-                      `Somehow ${n.who} got @${i} unbanned. They charged you ${usd(e)} for the "service."`,
+                      L("MAIL_SCAMS_SOMEHOW_GOT_UNBANNED_THEY_CHARGED", { WHO: n.who, I: i, USD: usd(e) }),
                     )
                   );
                 }
-                say(`${n.who} offered to unban my ${s} account and then disappeared.`),
-                  l("Gone", `${n.who} stopped replying the moment you asked.`);
+                say(L("MAIL_SCAMS_OFFERED_TO_UNBAN_MY_ACCOUNT", { WHO: n.who, S: s })),
+                  l(FL_I18N.L("SOCIAL_ACCOUNTS_GONE"), L("MAIL_SCAMS_STOPPED_REPLYING_THE_MOMENT_YOU", { WHO: n.who }));
               },
             ],
             [
-              "Report them",
+              L("ACCOUNT_SECURITY_REPORT_THEM"),
               () => {
                 (state.stats.Happiness = clamp(state.stats.Happiness + 1)),
                   renderStats(),
-                  l("Reported", `You reported ${n.who}. Their account was taken down a few days later.`);
+                  l(FL_I18N.L("WAR_AND_REPORTED"), L("MAIL_SCAMS_YOU_REPORTED_THEIR_ACCOUNT_WAS", { WHO: n.who }));
               },
             ],
           ],
         });
       const c = localPrice(rint(25, 400));
       jCard({
-        tag: t ? "Message" : "Email",
+        tag: t ? FL_I18N.L("MAIL_SCAMS_MESSAGE") : FL_I18N.L("BANKING_AND_EMAIL_2"),
         iconSrc: socIcon(socBase(n.k)),
-        title: n.banned ? "Appeal Your Ban?" : "Security Alert",
+        title: n.banned ? L("MAIL_SCAMS_APPEAL_YOUR_BAN") : L("MAIL_SCAMS_SECURITY_ALERT"),
         close: o || !0,
-        lead: `${u}<br><br>What will you do?`,
+        lead: `${u}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         choices: [
           [
-            n.banned ? "Click the link and appeal" : "Click the link and sign in",
+            n.banned ? L("MAIL_SCAMS_CLICK_THE_LINK_AND_APPEAL") : L("MAIL_SCAMS_CLICK_THE_LINK_AND_SIGN"),
             () => {
               if (n.banned) {
                 if (chance(0.5)) {
@@ -591,59 +591,59 @@
                   return (
                     (state.money -= e),
                     renderStats(),
-                    say(`I paid a fake "${s} support" ${usd(e)} to appeal my ban. It was a scam.`),
+                    say(L("MAIL_SCAMS_I_PAID_A_FAKE_SUPPORT", { S: s, USD: usd(e) })),
                     l(
-                      "Scammed",
-                      `The page asked for a ${usd(c)} "reinstatement fee." You paid it. @${i} is still banned, and the "support team" is gone.`,
+                      FL_I18N.L("SOCIAL_ACCOUNTS_SCAMMED"),
+                      L("MAIL_SCAMS_THE_PAGE_ASKED_FOR_A", { USD: usd(c), I: i }),
                     )
                   );
                 }
                 return (
                   "function" == typeof noteBans && noteBans(),
                   delete state.social[n.k],
-                  say(`I gave my ${s} login to a fake support page. They took my banned account @${i}.`),
+                  say(L("MAIL_SCAMS_I_GAVE_MY_LOGIN_TO", { S: s, I: i })),
                   l(
-                    "Phished",
-                    `The "appeal page" was fake. They stole the login and took @${i} for themselves.`,
+                    FL_I18N.L("MAIL_SCAMS_PHISHED"),
+                    L("MAIL_SCAMS_THE_APPEAL_PAGE_WAS_FAKE", { I: i }),
                   )
                 );
               }
               if (chance(0.7)) {
                 const e = loseHandle(n.k);
                 return (
-                  say(`I fell for a fake ${s} security email and lost my username @${e}.`),
+                  say(L("MAIL_SCAMS_I_FELL_FOR_A_FAKE", { S: s, E: e })),
                   l(
-                    "Phished",
+                    FL_I18N.L("MAIL_SCAMS_PHISHED"),
                     `That wasn't really ${s}. They stole your password and swapped your username. @${e} is gone; you're now @${showHandle(n.k)}.`,
                   )
                 );
               }
               (r.twofa = !0),
-                say(`I almost fell for a fake ${s} email, but two-factor login saved me.`),
+                say(L("MAIL_SCAMS_I_ALMOST_FELL_FOR_A", { S: s })),
                 l(
-                  "Close call",
-                  "You typed your password into a fake page, but your account's security stopped them. You turned on two-factor login just in case.",
+                  L("LIFE_AND_CLOSE_CALL"),
+                  L("MAIL_SCAMS_YOU_TYPED_YOUR_PASSWORD_INTO"),
                 );
             },
           ],
           [
-            "Check the sender address",
+            L("MAIL_SCAMS_CHECK_THE_SENDER_ADDRESS"),
             () => {
               (state.stats.Smarts = clamp(state.stats.Smarts + 1)),
                 renderStats(),
-                say(`I spotted a fake ${s} support email.`),
+                say(L("MAIL_SCAMS_I_SPOTTED_A_FAKE_SUPPORT", { S: s })),
                 l(
-                  "Nice catch",
-                  `It came from ${n.fa || a.fa || "a strange address"}. That isn't ${s}. ${n.banned ? "Real appeals happen inside the app." : "Your account was never hacked."} You deleted it.`,
+                  L("MAIL_SCAMS_NICE_CATCH"),
+                  L("MAIL_SCAMS_IT_CAME_FROM_THAT_ISN", { FA: n.fa || a.fa || L("MAIL_SCAMS_A_STRANGE_ADDRESS"), S: s, VALUE: n.banned ? L("MAIL_SCAMS_REAL_APPEALS_HAPPEN_INSIDE_THE") : L("MAIL_SCAMS_YOUR_ACCOUNT_WAS_NEVER_HACKED") }),
                 );
             },
           ],
           [
-            "Report it as phishing",
+            L("MAIL_SCAMS_REPORT_IT_AS_PHISHING"),
             () => {
               (state.stats.Happiness = clamp(state.stats.Happiness + 1)),
                 renderStats(),
-                l("Reported", `You reported the email to ${s}. They thanked you.`);
+                l(FL_I18N.L("WAR_AND_REPORTED"), L("MAIL_SCAMS_YOU_REPORTED_THE_EMAIL_TO", { S: s }));
             },
           ],
         ],

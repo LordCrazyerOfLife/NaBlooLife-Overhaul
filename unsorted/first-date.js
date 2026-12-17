@@ -3,262 +3,262 @@
   const e = [
       [
         "",
-        "So, what do you do for fun?",
+        FL_I18N.L("FIRST_DATE_SO_WHAT_DO_YOU_DO"),
         [
-          ["Read and learn new things", 1, "smart"],
-          ["Party until sunrise", 0, "wild"],
-          ["Honestly? Sleep and video games", 0, "honest"],
-          ["Talk about myself, mostly", -2],
+          [FL_I18N.L("FIRST_DATE_READ_AND_LEARN_NEW_THINGS"), 1, "smart"],
+          [FL_I18N.L("FIRST_DATE_PARTY_UNTIL_SUNRISE"), 0, "wild"],
+          [FL_I18N.L("FIRST_DATE_HONESTLY_SLEEP_AND_VIDEO_GAMES"), 0, "honest"],
+          [FL_I18N.L("FIRST_DATE_TALK_ABOUT_MYSELF_MOSTLY"), -2],
         ],
       ],
       [
         "",
-        "What are you looking for in a partner?",
+        FL_I18N.L("FIRST_DATE_WHAT_ARE_YOU_LOOKING_FOR"),
         [
-          ["Someone kind I can laugh with", 2, "sweet"],
-          ["Someone rich", -1, "money"],
-          ["No idea, just vibing", 0, "wild"],
-          ["Someone who looks like my ex", -2],
+          [FL_I18N.L("FIRST_DATE_SOMEONE_KIND_I_CAN_LAUGH"), 2, "sweet"],
+          [FL_I18N.L("FIRST_DATE_SOMEONE_RICH"), -1, "money"],
+          [FL_I18N.L("FIRST_DATE_NO_IDEA_JUST_VIBING"), 0, "wild"],
+          [FL_I18N.L("FIRST_DATE_SOMEONE_WHO_LOOKS_LIKE_MY"), -2],
         ],
       ],
       [
         "",
-        "What's your biggest dream?",
+        FL_I18N.L("FIRST_DATE_WHAT_S_YOUR_BIGGEST_DREAM"),
         [
-          ["To change the world somehow", 1, "smart"],
-          ["To travel everywhere", 1, "wild"],
-          ["A quiet life with someone I love", 1, "sweet"],
-          ["To be famous, obviously", -1],
+          [FL_I18N.L("FIRST_DATE_TO_CHANGE_THE_WORLD_SOMEHOW"), 1, "smart"],
+          [FL_I18N.L("FIRST_DATE_TO_TRAVEL_EVERYWHERE"), 1, "wild"],
+          [FL_I18N.L("FIRST_DATE_A_QUIET_LIFE_WITH_SOMEONE"), 1, "sweet"],
+          [FL_I18N.L("FIRST_DATE_TO_BE_FAMOUS_OBVIOUSLY"), -1],
         ],
       ],
       [
         "",
-        "Are you close with your family?",
+        FL_I18N.L("FIRST_DATE_ARE_YOU_CLOSE_WITH_YOUR"),
         [
-          ["Very. They mean everything to me", 2, "sweet"],
-          ["It's complicated", 0, "honest"],
-          ["They don't talk to me anymore", -1, "honest"],
-          ["Who cares about family?", -2],
+          [FL_I18N.L("FIRST_DATE_VERY_THEY_MEAN_EVERYTHING_TO"), 2, "sweet"],
+          [FL_I18N.L("FIRST_DATE_IT_S_COMPLICATED"), 0, "honest"],
+          [FL_I18N.L("FIRST_DATE_THEY_DON_T_TALK_TO"), -1, "honest"],
+          [FL_I18N.L("FIRST_DATE_WHO_CARES_ABOUT_FAMILY"), -2],
         ],
       ],
       [
         "",
-        "What's your favorite movie?",
+        FL_I18N.L("FIRST_DATE_WHAT_S_YOUR_FAVORITE_MOVIE"),
         [
-          ["Some foreign film you've never heard of", 0, "smart"],
-          ["Anything with explosions", 0, "wild"],
-          ["The Notebook, no shame", 1, "sweet"],
-          ["I don't watch movies. Movies are for children.", -2],
+          [FL_I18N.L("FIRST_DATE_SOME_FOREIGN_FILM_YOU_VE"), 0, "smart"],
+          [FL_I18N.L("FIRST_DATE_ANYTHING_WITH_EXPLOSIONS"), 0, "wild"],
+          [FL_I18N.L("FIRST_DATE_THE_NOTEBOOK_NO_SHAME"), 1, "sweet"],
+          [FL_I18N.L("FIRST_DATE_I_DON_T_WATCH_MOVIES"), -2],
         ],
       ],
       [
         "",
-        "Do you want kids someday?",
+        FL_I18N.L("FIRST_DATE_DO_YOU_WANT_KIDS_SOMEDAY"),
         [
-          ["Someday, with the right person", 2, "sweet"],
-          ["Absolutely not", -1, "honest"],
-          ["I want twelve", -1, "wild"],
-          ["Do you?", 1],
+          [FL_I18N.L("FIRST_DATE_SOMEDAY_WITH_THE_RIGHT_PERSON"), 2, "sweet"],
+          [FL_I18N.L("22B_NIGHTLIFE_ABSOLUTELY_NOT"), -1, "honest"],
+          [FL_I18N.L("FIRST_DATE_I_WANT_TWELVE"), -1, "wild"],
+          [FL_I18N.L("FIRST_DATE_DO_YOU"), 1],
         ],
       ],
       [
         "",
-        "What's the craziest thing you've ever done?",
+        FL_I18N.L("FIRST_DATE_WHAT_S_THE_CRAZIEST_THING"),
         [
-          ["Skydived once", 1, "wild"],
-          ["Ate a whole pizza in ten minutes", 1, "wild"],
-          ["I'm honestly pretty boring", 0, "honest"],
-          ["That's classified", 0, "smart"],
+          [FL_I18N.L("FIRST_DATE_SKYDIVED_ONCE"), 1, "wild"],
+          [FL_I18N.L("FIRST_DATE_ATE_A_WHOLE_PIZZA_IN"), 1, "wild"],
+          [FL_I18N.L("FIRST_DATE_I_M_HONESTLY_PRETTY_BORING"), 0, "honest"],
+          [FL_I18N.L("FIRST_DATE_THAT_S_CLASSIFIED"), 0, "smart"],
         ],
       ],
       [
         "",
-        "What do you think of me so far?",
+        FL_I18N.L("FIRST_DATE_WHAT_DO_YOU_THINK_OF"),
         [
-          ["You're really easy to talk to", 2, "sweet"],
-          ["You're hot. That's it.", -1, "wild"],
-          ["Ask me at dessert", 1, "smart"],
-          ["You talk a lot", -2],
+          [FL_I18N.L("FIRST_DATE_YOU_RE_REALLY_EASY_TO"), 2, "sweet"],
+          [FL_I18N.L("FIRST_DATE_YOU_RE_HOT_THAT_S"), -1, "wild"],
+          [FL_I18N.L("FIRST_DATE_ASK_ME_AT_DESSERT"), 1, "smart"],
+          [FL_I18N.L("FIRST_DATE_YOU_TALK_A_LOT"), -2],
         ],
       ],
       [
         "",
-        "Cats or dogs?",
+        FL_I18N.L("FIRST_DATE_CATS_OR_DOGS"),
         [
-          ["Dogs, always", 1],
-          ["Cats, they respect boundaries", 1, "smart"],
-          ["A pet snake named Kevin", 0, "wild"],
-          ["I hate animals", -2],
+          [FL_I18N.L("FIRST_DATE_DOGS_ALWAYS"), 1],
+          [FL_I18N.L("FIRST_DATE_CATS_THEY_RESPECT_BOUNDARIES"), 1, "smart"],
+          [FL_I18N.L("FIRST_DATE_A_PET_SNAKE_NAMED_KEVIN"), 0, "wild"],
+          [FL_I18N.L("FIRST_DATE_I_HATE_ANIMALS"), -2],
         ],
       ],
       [
         "",
-        "What's your star sign?",
+        FL_I18N.L("FIRST_DATE_WHAT_S_YOUR_STAR_SIGN"),
         [
-          ["I'm a Scorpio. Watch out.", 1, "wild"],
-          ["I don't believe in that", 0, "smart"],
-          ["Whatever yours is compatible with", 2, "sweet"],
-          ["What's a star sign?", -1],
+          [FL_I18N.L("FIRST_DATE_I_M_A_SCORPIO_WATCH"), 1, "wild"],
+          [FL_I18N.L("FIRST_DATE_I_DON_T_BELIEVE_IN"), 0, "smart"],
+          [FL_I18N.L("FIRST_DATE_WHATEVER_YOURS_IS_COMPATIBLE_WITH"), 2, "sweet"],
+          [FL_I18N.L("FIRST_DATE_WHAT_S_A_STAR_SIGN"), -1],
         ],
       ],
       [
         "",
-        "What would you do with a million dollars?",
+        FL_I18N.L("FIRST_DATE_WHAT_WOULD_YOU_DO_WITH"),
         [
-          ["Help my family first", 2, "sweet"],
-          ["Invest it", 1, "money"],
-          ["Blow it in Vegas", 0, "wild"],
-          ["Hide it from everyone, including you", -1],
+          [FL_I18N.L("FIRST_DATE_HELP_MY_FAMILY_FIRST"), 2, "sweet"],
+          [FL_I18N.L("FIRST_DATE_INVEST_IT"), 1, "money"],
+          [FL_I18N.L("FIRST_DATE_BLOW_IT_IN_VEGAS"), 0, "wild"],
+          [FL_I18N.L("FIRST_DATE_HIDE_IT_FROM_EVERYONE_INCLUDING"), -1],
         ],
       ],
       [
         "",
-        "What's something you're proud of?",
+        FL_I18N.L("FIRST_DATE_WHAT_S_SOMETHING_YOU_RE"),
         [
-          ["Getting through some hard times", 2, "honest"],
-          ["My grades", 1, "smart"],
-          ["My car", 0, "money"],
-          ["Never losing an argument", -1],
+          [FL_I18N.L("FIRST_DATE_GETTING_THROUGH_SOME_HARD_TIMES"), 2, "honest"],
+          [FL_I18N.L("FIRST_DATE_MY_GRADES"), 1, "smart"],
+          [FL_I18N.L("FIRST_DATE_MY_CAR"), 0, "money"],
+          [FL_I18N.L("FIRST_DATE_NEVER_LOSING_AN_ARGUMENT"), -1],
         ],
       ],
       [
         "",
-        "Morning person or night owl?",
+        FL_I18N.L("FIRST_DATE_MORNING_PERSON_OR_NIGHT_OWL"),
         [
-          ["Night owl, the city is alive at 3am", 1, "wild"],
-          ["Morning person. Sunrise runs.", 1],
-          ["Neither, I'm always tired", 0, "honest"],
-          ["I don't sleep", -1, "wild"],
+          [FL_I18N.L("FIRST_DATE_NIGHT_OWL_THE_CITY_IS"), 1, "wild"],
+          [FL_I18N.L("FIRST_DATE_MORNING_PERSON_SUNRISE_RUNS"), 1],
+          [FL_I18N.L("FIRST_DATE_NEITHER_I_M_ALWAYS_TIRED"), 0, "honest"],
+          [FL_I18N.L("FIRST_DATE_I_DON_T_SLEEP"), -1, "wild"],
         ],
       ],
       [
         "",
-        "Have you ever been in love?",
+        FL_I18N.L("FIRST_DATE_HAVE_YOU_EVER_BEEN_IN"),
         [
-          ["Once. It didn't end well.", 1, "honest"],
-          ["Not yet, but maybe soon", 2, "sweet"],
-          ["Too many times to count", -1, "wild"],
-          ["Love is fake", -2],
+          [FL_I18N.L("FIRST_DATE_ONCE_IT_DIDN_T_END"), 1, "honest"],
+          [FL_I18N.L("FIRST_DATE_NOT_YET_BUT_MAYBE_SOON"), 2, "sweet"],
+          [FL_I18N.L("FIRST_DATE_TOO_MANY_TIMES_TO_COUNT"), -1, "wild"],
+          [FL_I18N.L("FIRST_DATE_LOVE_IS_FAKE"), -2],
         ],
       ],
       [
         "",
-        "What's your idea of a perfect weekend?",
+        FL_I18N.L("FIRST_DATE_WHAT_S_YOUR_IDEA_OF"),
         [
-          ["Hiking somewhere quiet", 1],
-          ["A museum and a good book", 1, "smart"],
-          ["A road trip with no plan", 1, "wild"],
-          ["Watching my ex's Instagram", -2],
+          [FL_I18N.L("FIRST_DATE_HIKING_SOMEWHERE_QUIET"), 1],
+          [FL_I18N.L("FIRST_DATE_A_MUSEUM_AND_A_GOOD"), 1, "smart"],
+          [FL_I18N.L("FIRST_DATE_A_ROAD_TRIP_WITH_NO"), 1, "wild"],
+          [FL_I18N.L("FIRST_DATE_WATCHING_MY_EX_S_INSTAGRAM"), -2],
         ],
       ],
       [
         "t",
-        "What's your favorite subject at school?",
+        FL_I18N.L("FIRST_DATE_WHAT_S_YOUR_FAVORITE_SUBJECT"),
         [
-          ["Science, honestly", 1, "smart"],
-          ["Lunch", 1, "wild"],
-          ["Art", 1, "sweet"],
-          ["I skip school", -1, "wild"],
+          [FL_I18N.L("FIRST_DATE_SCIENCE_HONESTLY"), 1, "smart"],
+          [FL_I18N.L("KID_EVENTS_LUNCH"), 1, "wild"],
+          [FL_I18N.L("KID_EVENTS_ART"), 1, "sweet"],
+          [FL_I18N.L("FIRST_DATE_I_SKIP_SCHOOL"), -1, "wild"],
         ],
       ],
       [
         "t",
-        "Do your parents know you're here?",
+        FL_I18N.L("FIRST_DATE_DO_YOUR_PARENTS_KNOW_YOU"),
         [
-          ["Yeah, I told them", 1, "honest"],
-          ["I snuck out", 0, "wild"],
-          ["They think I'm at the library", 0, "smart"],
-          ["My parents don't care what I do", -1],
+          [FL_I18N.L("FIRST_DATE_YEAH_I_TOLD_THEM"), 1, "honest"],
+          [FL_I18N.L("FIRST_DATE_I_SNUCK_OUT"), 0, "wild"],
+          [FL_I18N.L("FIRST_DATE_THEY_THINK_I_M_AT"), 0, "smart"],
+          [FL_I18N.L("FIRST_DATE_MY_PARENTS_DON_T_CARE"), -1],
         ],
       ],
       [
         "t",
-        "What do you want to be when you grow up?",
+        FL_I18N.L("FIRST_DATE_WHAT_DO_YOU_WANT_TO"),
         [
-          ["A doctor", 1, "smart"],
-          ["A famous streamer", 0, "wild"],
-          ["I don't know yet, and that's okay", 1, "honest"],
-          ["Rich. Doesn't matter how.", -1, "money"],
+          [FL_I18N.L("FIRST_DATE_A_DOCTOR"), 1, "smart"],
+          [FL_I18N.L("FIRST_DATE_A_FAMOUS_STREAMER"), 0, "wild"],
+          [FL_I18N.L("FIRST_DATE_I_DON_T_KNOW_YET"), 1, "honest"],
+          [FL_I18N.L("FIRST_DATE_RICH_DOESN_T_MATTER_HOW"), -1, "money"],
         ],
       ],
       [
         "t",
-        "Who's your best friend?",
+        FL_I18N.L("FIRST_DATE_WHO_S_YOUR_BEST_FRIEND"),
         [
-          ["Someone I've known since kindergarten", 2, "sweet"],
-          ["My dog", 1],
-          ["Everyone. I'm popular.", -1],
-          ["I don't really have one", 0, "honest"],
+          [FL_I18N.L("FIRST_DATE_SOMEONE_I_VE_KNOWN_SINCE"), 2, "sweet"],
+          [FL_I18N.L("FIRST_DATE_MY_DOG"), 1],
+          [FL_I18N.L("FIRST_DATE_EVERYONE_I_M_POPULAR"), -1],
+          [FL_I18N.L("FIRST_DATE_I_DON_T_REALLY_HAVE"), 0, "honest"],
         ],
       ],
       [
         "a",
-        "So, what do you do for work?",
+        FL_I18N.L("FIRST_DATE_SO_WHAT_DO_YOU_DO_2"),
         [
-          ["I love my job, actually", 1, "honest"],
-          ["I make a lot of money", 0, "money"],
-          ["Between things right now", -1, "honest"],
-          ["Something I can't talk about", 0, "wild"],
+          [FL_I18N.L("FIRST_DATE_I_LOVE_MY_JOB_ACTUALLY"), 1, "honest"],
+          [FL_I18N.L("FIRST_DATE_I_MAKE_A_LOT_OF"), 0, "money"],
+          [FL_I18N.L("FIRST_DATE_BETWEEN_THINGS_RIGHT_NOW"), -1, "honest"],
+          [FL_I18N.L("FIRST_DATE_SOMETHING_I_CAN_T_TALK"), 0, "wild"],
         ],
       ],
       [
         "a",
-        "Where do you see yourself in five years?",
+        FL_I18N.L("FIRST_DATE_WHERE_DO_YOU_SEE_YOURSELF"),
         [
-          ["Settled down with someone special", 2, "sweet"],
-          ["Running my own business", 1, "money"],
-          ["Living on a boat somewhere", 1, "wild"],
-          ["Hopefully not on another first date", 0],
+          [FL_I18N.L("FIRST_DATE_SETTLED_DOWN_WITH_SOMEONE_SPECIAL"), 2, "sweet"],
+          [FL_I18N.L("FIRST_DATE_RUNNING_MY_OWN_BUSINESS"), 1, "money"],
+          [FL_I18N.L("FIRST_DATE_LIVING_ON_A_BOAT_SOMEWHERE"), 1, "wild"],
+          [FL_I18N.L("FIRST_DATE_HOPEFULLY_NOT_ON_ANOTHER_FIRST"), 0],
         ],
       ],
       [
         "a",
-        "Why did your last relationship end?",
+        FL_I18N.L("FIRST_DATE_WHY_DID_YOUR_LAST_RELATIONSHIP"),
         [
-          ["We wanted different things", 1, "honest"],
-          ["They were crazy", -1],
-          ["I cheated", -2, "honest"],
-          ["I'd rather not say tonight", 0, "smart"],
+          [FL_I18N.L("FIRST_DATE_WE_WANTED_DIFFERENT_THINGS"), 1, "honest"],
+          [FL_I18N.L("FIRST_DATE_THEY_WERE_CRAZY"), -1],
+          [FL_I18N.L("FIRST_DATE_I_CHEATED"), -2, "honest"],
+          [FL_I18N.L("FIRST_DATE_I_D_RATHER_NOT_SAY"), 0, "smart"],
         ],
       ],
       [
         "a",
-        "Do you drink?",
+        FL_I18N.L("FIRST_DATE_DO_YOU_DRINK"),
         [
-          ["Socially, sometimes", 1],
-          ["Never touch it", 0, "honest"],
-          ["Bartender, another round!", 0, "wild"],
-          ["Only on days ending in Y", -1, "wild"],
+          [FL_I18N.L("FIRST_DATE_SOCIALLY_SOMETIMES"), 1],
+          [FL_I18N.L("FIRST_DATE_NEVER_TOUCH_IT"), 0, "honest"],
+          [FL_I18N.L("FIRST_DATE_BARTENDER_ANOTHER_ROUND"), 0, "wild"],
+          [FL_I18N.L("FIRST_DATE_ONLY_ON_DAYS_ENDING_IN"), -1, "wild"],
         ],
       ],
       [
         "a",
-        "Do you rent or own?",
+        FL_I18N.L("FIRST_DATE_DO_YOU_RENT_OR_OWN"),
         [
-          ["I own my place", 1, "money"],
-          ["I rent, saving up", 1, "honest"],
-          ["I live with my parents", -1, "honest"],
-          ["I live in my car", -2],
+          [FL_I18N.L("FIRST_DATE_I_OWN_MY_PLACE"), 1, "money"],
+          [FL_I18N.L("FIRST_DATE_I_RENT_SAVING_UP"), 1, "honest"],
+          [FL_I18N.L("FIRST_DATE_I_LIVE_WITH_MY_PARENTS"), -1, "honest"],
+          [FL_I18N.L("FIRST_DATE_I_LIVE_IN_MY_CAR"), -2],
         ],
       ],
       [
         "a",
-        "What's the most important thing in a relationship?",
+        FL_I18N.L("FIRST_DATE_WHAT_S_THE_MOST_IMPORTANT"),
         [
-          ["Trust", 2, "sweet"],
-          ["Communication", 2, "smart"],
-          ["Chemistry", 1, "wild"],
-          ["That they pay", -2, "money"],
+          [FL_I18N.L("FIRST_DATE_TRUST"), 2, "sweet"],
+          [FL_I18N.L("FIRST_DATE_COMMUNICATION"), 2, "smart"],
+          [FL_I18N.L("AVATAR_AND_CHEMISTRY"), 1, "wild"],
+          [FL_I18N.L("FIRST_DATE_THAT_THEY_PAY"), -2, "money"],
         ],
       ],
       [
         "a",
-        "Are you religious?",
+        FL_I18N.L("FIRST_DATE_ARE_YOU_RELIGIOUS"),
         [
-          ["Yes, faith matters to me", 1, "honest"],
-          ["Spiritual, not religious", 1],
-          ["Not at all", 0, "honest"],
-          ["I started my own cult", -1, "wild"],
+          [FL_I18N.L("FIRST_DATE_YES_FAITH_MATTERS_TO_ME"), 1, "honest"],
+          [FL_I18N.L("FIRST_DATE_SPIRITUAL_NOT_RELIGIOUS"), 1],
+          [FL_I18N.L("FIRST_DATE_NOT_AT_ALL"), 0, "honest"],
+          [FL_I18N.L("FIRST_DATE_I_STARTED_MY_OWN_CULT"), -1, "wild"],
         ],
       ],
     ],
@@ -280,124 +280,124 @@
       "{n} winced.",
       '"Wow," {n} said flatly.',
       "{n} glanced at the door.",
-      "There was a very long silence.",
+      FL_I18N.L("FIRST_DATE_THERE_WAS_A_VERY_LONG"),
     ],
     a = [
       [
         "You knocked a glass of red wine into {n}'s lap.",
         [
-          ["Apologize and help clean up", 1],
-          ["Laugh it off", -1],
-          ["Blame the table", -2],
+          [FL_I18N.L("FIRST_DATE_APOLOGIZE_AND_HELP_CLEAN_UP"), 1],
+          [FL_I18N.L("MILEV_GENERAL_LAUGH_IT_OFF"), -1],
+          [FL_I18N.L("FIRST_DATE_BLAME_THE_TABLE"), -2],
         ],
       ],
       [
-        "Your ex walked in and sat at the next table.",
+        FL_I18N.L("FIRST_DATE_YOUR_EX_WALKED_IN_AND"),
         [
-          ["Ignore them", 1],
+          [FL_I18N.L("KID_EVENTS_IGNORE_THEM"), 1],
           ["Introduce {n} to your ex", -1],
-          ["Leave immediately", -2],
+          [FL_I18N.L("DEATH_AND_LEAVE_IMMEDIATELY"), -2],
         ],
       ],
       [
-        "Your phone won't stop buzzing.",
+        FL_I18N.L("FIRST_DATE_YOUR_PHONE_WON_T_STOP"),
         [
-          ["Turn it off", 2],
-          ['Check it "real quick"', -2],
-          ["Put it face down and keep going", 0],
+          [FL_I18N.L("FIRST_DATE_TURN_IT_OFF"), 2],
+          [FL_I18N.L("FIRST_DATE_CHECK_IT_REAL_QUICK"), -2],
+          [FL_I18N.L("FIRST_DATE_PUT_IT_FACE_DOWN_AND"), 0],
         ],
       ],
       [
         "The waiter is openly flirting with {n}.",
         [
-          ["Joke about it", 1],
-          ["Glare at the waiter", 0],
-          ["Ask for a different waiter", -1],
+          [FL_I18N.L("LIFE_EVENTS_JOKE_ABOUT_IT"), 1],
+          [FL_I18N.L("FIRST_DATE_GLARE_AT_THE_WAITER"), 0],
+          [FL_I18N.L("FIRST_DATE_ASK_FOR_A_DIFFERENT_WAITER"), -1],
         ],
       ],
       [
         "You got food stuck in your teeth and {n} pointed it out.",
         [
-          ["Laugh and fix it", 1],
-          ["Pretend it's not there", -1],
-          ["Excuse yourself to the bathroom", 0],
+          [FL_I18N.L("FIRST_DATE_LAUGH_AND_FIX_IT"), 1],
+          [FL_I18N.L("FIRST_DATE_PRETEND_IT_S_NOT_THERE"), -1],
+          [FL_I18N.L("FIRST_DATE_EXCUSE_YOURSELF_TO_THE_BATHROOM"), 0],
         ],
       ],
       [
-        "The fire alarm went off and everyone had to leave.",
+        FL_I18N.L("FIRST_DATE_THE_FIRE_ALARM_WENT_OFF"),
         [
           ["Grab {his} hand and run", 2],
-          ["Keep eating", -1],
-          ["Save the bread basket", 1],
+          [FL_I18N.L("FIRST_DATE_KEEP_EATING"), -1],
+          [FL_I18N.L("FIRST_DATE_SAVE_THE_BREAD_BASKET"), 1],
         ],
       ],
       [
         "{n} started talking about {his} ex. A lot.",
         [
-          ["Listen patiently", 0],
-          ["Change the subject", 1],
-          ["Talk about yours too", -1],
+          [FL_I18N.L("FIRST_DATE_LISTEN_PATIENTLY"), 0],
+          [FL_I18N.L("MILEV_DELTA_CHANGE_THE_SUBJECT"), 1],
+          [FL_I18N.L("FIRST_DATE_TALK_ABOUT_YOURS_TOO"), -1],
         ],
       ],
       [
-        "A street musician came over and started serenading your table.",
+        FL_I18N.L("FIRST_DATE_A_STREET_MUSICIAN_CAME_OVER"),
         [
           ["Dance with {n}", 2],
-          ["Tip them to leave", 0],
-          ["Tell them to go away", -1],
+          [FL_I18N.L("FIRST_DATE_TIP_THEM_TO_LEAVE"), 0],
+          [FL_I18N.L("FIRST_DATE_TELL_THEM_TO_GO_AWAY"), -1],
         ],
       ],
       [
         "You realized you've been calling {n} by the wrong name.",
         [
-          ["Apologize sincerely", 0],
-          ["Pretend it was a nickname", -1],
-          ["Blame your phone", -2],
+          [FL_I18N.L("CHURCH_APOLOGIZE_SINCERELY"), 0],
+          [FL_I18N.L("FIRST_DATE_PRETEND_IT_WAS_A_NICKNAME"), -1],
+          [FL_I18N.L("FIRST_DATE_BLAME_YOUR_PHONE"), -2],
         ],
       ],
       [
         "{n} ordered something you're very allergic to and offered you a bite.",
         [
-          ["Politely say no", 1],
-          ["Eat it anyway", -1],
-          ["Explain your allergy dramatically", 0],
+          [FL_I18N.L("FIRST_DATE_POLITELY_SAY_NO"), 1],
+          [FL_I18N.L("KID_SOCIAL_EAT_IT_ANYWAY"), -1],
+          [FL_I18N.L("FIRST_DATE_EXPLAIN_YOUR_ALLERGY_DRAMATICALLY"), 0],
         ],
       ],
       [
-        "Your stomach growled so loud the next table heard.",
+        FL_I18N.L("FIRST_DATE_YOUR_STOMACH_GROWLED_SO_LOUD"),
         [
-          ["Own it", 1],
+          [FL_I18N.L("MILEV_GENERAL_OWN_IT"), 1],
           ["Blame {n}", -2],
-          ["Order more bread", 0],
+          [FL_I18N.L("FIRST_DATE_ORDER_MORE_BREAD"), 0],
         ],
       ],
       [
         '{n}\'s friend showed up "by coincidence" to check on {him}.',
         [
-          ["Invite them to sit", 1],
-          ["Be polite but cold", 0],
-          ["Ask if this is a setup", -1],
+          [FL_I18N.L("FIRST_DATE_INVITE_THEM_TO_SIT"), 1],
+          [FL_I18N.L("FIRST_DATE_BE_POLITE_BUT_COLD"), 0],
+          [FL_I18N.L("FIRST_DATE_ASK_IF_THIS_IS_A"), -1],
         ],
       ],
     ],
     i = [
-      ["the mall food court", 15, 40],
-      ["a pizza place", 20, 50],
-      ["the movies", 25, 50],
-      ["an ice cream shop", 10, 25],
+      [FL_I18N.L("FIRST_DATE_THE_MALL_FOOD_COURT"), 15, 40],
+      [FL_I18N.L("FIRST_DATE_A_PIZZA_PLACE"), 20, 50],
+      [FL_I18N.L("RELATIONSHIPS_AND_THE_MOVIES"), 25, 50],
+      [FL_I18N.L("FIRST_DATE_AN_ICE_CREAM_SHOP"), 10, 25],
     ],
     r = [
-      ["a burger joint", 30, 80],
-      ["a taco truck", 20, 45],
-      ["a sushi place", 80, 220],
-      ["an Italian bistro", 90, 250],
+      [FL_I18N.L("FIRST_DATE_A_BURGER_JOINT"), 30, 80],
+      [FL_I18N.L("FIRST_DATE_A_TACO_TRUCK"), 20, 45],
+      [FL_I18N.L("FIRST_DATE_A_SUSHI_PLACE"), 80, 220],
+      [FL_I18N.L("FIRST_DATE_AN_ITALIAN_BISTRO"), 90, 250],
       ["a steakhouse", 200, 600],
-      ["a rooftop lounge", 300, 900],
+      [FL_I18N.L("FIRST_DATE_A_ROOFTOP_LOUNGE"), 300, 900],
     ],
     s = [
-      ["a Michelin-star restaurant", 1200, 4e3],
-      ["a private chef's table", 2500, 7e3],
-      ["a yacht club", 1500, 5e3],
+      [FL_I18N.L("FIRST_DATE_A_MICHELIN_STAR_RESTAURANT"), 1200, 4e3],
+      [FL_I18N.L("FIRST_DATE_A_PRIVATE_CHEF_S_TABLE"), 2500, 7e3],
+      [FL_I18N.L("FIRST_DATE_A_YACHT_CLUB"), 1500, 5e3],
     ],
     d = ['"Totally fair," {n} said.', "{n} actually seemed relieved.", '"I was going to offer," {n} said.'],
     h = [
@@ -408,10 +408,10 @@
     l = ['{n} shrugged and paid. "My treat."', '{n} laughed. "Bold. I like it."'],
     u = ['{n}\'s jaw dropped. "You invited ME."', '"You\'re kidding, right?" {n} paid and left a tiny tip.'],
     y = [
-      "\"You're great, but I think we're better as friends.\"",
-      '"I had fun! You\'re like the brother or sister I never had."',
-      '"I just don\'t feel a spark. Friends?"',
-      '"Can we be friends? I\'m not ready for anything right now."',
+      FL_I18N.L("FIRST_DATE_YOU_RE_GREAT_BUT_I"),
+      FL_I18N.L("FIRST_DATE_I_HAD_FUN_YOU_RE"),
+      FL_I18N.L("FIRST_DATE_I_JUST_DON_T_FEEL"),
+      FL_I18N.L("FIRST_DATE_CAN_WE_BE_FRIENDS_I"),
     ],
     c = [
       '{n} said {he} had to "feed {his} fish" and left.',
@@ -504,48 +504,48 @@
       [
         '{n} pulled a ferret out of {his} bag and introduced it as "Gerald."',
         [
-          ["Pet Gerald", 2],
-          ["Ask the waiter to remove Gerald", -2],
-          ["Order Gerald a side of fries", 1],
+          [FL_I18N.L("FIRST_DATE_PET_GERALD"), 2],
+          [FL_I18N.L("FIRST_DATE_ASK_THE_WAITER_TO_REMOVE"), -2],
+          [FL_I18N.L("FIRST_DATE_ORDER_GERALD_A_SIDE_OF"), 1],
         ],
       ],
       [
         "{n} started speaking only in rhymes and refused to stop.",
         [
-          ["Rhyme back", 2],
+          [FL_I18N.L("FIRST_DATE_RHYME_BACK"), 2],
           ["Ask {him} to stop", -1],
-          ["Just nod along", 0],
+          [FL_I18N.L("FIRST_DATE_JUST_NOD_ALONG"), 0],
         ],
       ],
       [
         "{n} said a ghost is sitting in the empty chair next to you.",
         [
-          ["Say hi to the ghost", 1],
-          ["Move seats", 0],
-          ["Ask for the check", -2],
+          [FL_I18N.L("FIRST_DATE_SAY_HI_TO_THE_GHOST"), 1],
+          [FL_I18N.L("SCHOOL_EVENTS_MOVE_SEATS"), 0],
+          [FL_I18N.L("FIRST_DATE_ASK_FOR_THE_CHECK"), -2],
         ],
       ],
       [
         '{n} ordered a single plain ice cube "for the table."',
         [
-          ["Share the ice cube", 2],
-          ["Order your own ice cube", 1],
-          ["Ask why", -1],
+          [FL_I18N.L("FIRST_DATE_SHARE_THE_ICE_CUBE"), 2],
+          [FL_I18N.L("FIRST_DATE_ORDER_YOUR_OWN_ICE_CUBE"), 1],
+          [FL_I18N.L("FAMILY_DRAMA_ASK_WHY"), -1],
         ],
       ],
       [
         "{n} insisted on paying for the appetizer in coins, counted one at a time.",
         [
-          ["Help count", 2],
-          ["Check your phone", -1],
-          ["Offer your card instead", 0],
+          [FL_I18N.L("FIRST_DATE_HELP_COUNT"), 2],
+          [FL_I18N.L("FIRST_DATE_CHECK_YOUR_PHONE"), -1],
+          [FL_I18N.L("FIRST_DATE_OFFER_YOUR_CARD_INSTEAD"), 0],
         ],
       ],
       [
         "{n} told you, very seriously, that {he} was raised by wolves.",
         [
-          ["Howl", 2],
-          ["Ask follow-up questions", 1],
+          [FL_I18N.L("FIRST_DATE_HOWL"), 2],
+          [FL_I18N.L("FIRST_DATE_ASK_FOLLOW_UP_QUESTIONS"), 1],
           ["Laugh at {him}", -2],
         ],
       ],
@@ -554,9 +554,9 @@
       [
         '{n} said your outfit was "a brave choice."',
         [
-          ["Laugh it off", 1],
+          [FL_I18N.L("MILEV_GENERAL_LAUGH_IT_OFF"), 1],
           ["Roast {his} outfit back", "rng"],
-          ["Go quiet", -1],
+          [FL_I18N.L("SCHOOL_EVENTS_GO_QUIET"), -1],
         ],
       ],
       [
@@ -564,31 +564,31 @@
         [
           ["Thank {him} sarcastically", 1],
           ["Correct {his} grammar back", "rng"],
-          ["Apologize", -1],
+          [FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"), -1],
         ],
       ],
       [
         '{n} said, "I usually date people who are a little more... successful."',
         [
-          ['"Then why are you here?"', 1],
-          ["Shrug", 0],
-          ["Apologize for some reason", -2],
+          [FL_I18N.L("FIRST_DATE_THEN_WHY_ARE_YOU_HERE"), 1],
+          [FL_I18N.L("MILEV_RAIDERS_SHRUG"), 0],
+          [FL_I18N.L("FIRST_DATE_APOLOGIZE_FOR_SOME_REASON"), -2],
         ],
       ],
       [
         '{n} rated your choice of restaurant "a solid four out of ten."',
         [
-          ['Say "Generous"', 2],
-          ["Defend the restaurant", 0],
-          ["Pout", -1],
+          [FL_I18N.L("FIRST_DATE_SAY_GENEROUS"), 2],
+          [FL_I18N.L("FIRST_DATE_DEFEND_THE_RESTAURANT"), 0],
+          [FL_I18N.L("FIRST_DATE_POUT"), -1],
         ],
       ],
       [
         "{n} kept checking {his} reflection in a spoon instead of listening.",
         [
-          ["Make a joke about it", 1],
+          [FL_I18N.L("FIRST_DATE_MAKE_A_JOKE_ABOUT_IT"), 1],
           ["Call {him} out", "rng"],
-          ["Keep talking anyway", -1],
+          [FL_I18N.L("FIRST_DATE_KEEP_TALKING_ANYWAY"), -1],
         ],
       ],
     ],
@@ -604,7 +604,7 @@
         he: t ? "she" : "he",
         him: t ? "her" : "him",
         his: t ? "her" : "his",
-        He: t ? "She" : "He",
+        He: t ? FL_I18N.L("LIFE_EVENTS_SHE") : "He",
       };
     },
     I = (e, t) => {
@@ -627,29 +627,29 @@
       C = !1;
     const G = (e, t, o, n) =>
         setTimeout(
-          () => jCard({ tag: "First Date", person: T(w, j), iconSrc: t, title: e, lead: o, choices: n }),
+          () => jCard({ tag: FL_I18N.L("FIRST_DATE_FIRST_DATE"), person: T(w, j), iconSrc: t, title: e, lead: o, choices: n }),
           80,
         ),
       N = (e) => {
         fx({ Happiness: -rint(3, 7) }, ""),
-          say(`${w.first} walked out of our first date after asking how much money I have.`),
-          setTimeout(() => notice("Date over", I(e, w), A, !0), 60);
+          say(FL_I18N.L("FIRST_DATE_WALKED_OUT_OF_OUR_FIRST", { FIRST: w.first })),
+          setTimeout(() => notice(FL_I18N.L("FIRST_DATE_DATE_OVER"), I(e, w), A, !0), 60);
       },
       L = () => {
         if ("gold" === H && 1 === D && !C) return B();
         if (3 === D)
           return ("weird" !== H && "odd" !== H) || !chance(0.6)
             ? "mean" === H && chance(0.6)
-              ? F(k, "Rude", "1f644")
+              ? F(k, FL_I18N.L("FERTILITY_AND_RUDE"), "1f644")
               : chance(0.35)
                 ? q()
                 : E()
-            : F(p, "Well, that's new", "1f914");
+            : F(p, FL_I18N.L("FIRST_DATE_WELL_THAT_S_NEW"), "1f914");
         const [, e, a] = z[D++];
         G(
-          `Question ${D} of 3`,
+          FL_I18N.L("FIRST_DATE_QUESTION_OF_3", { D: D }),
           "love/date.png",
-          `${1 === D ? `You met ${w.first} at ${M}.<br><br>${I(pickR(g[H]), w)}<br><br>` : ""}${w.first} asks: "${e}"`,
+          FL_I18N.L("FIRST_DATE_ASKS", { VALUE: 1 === D ? `${FL_I18N.L("FIRST_DATE_YOU_MET_AT", { FIRST: w.first, M: M })}<br><br>${I(pickR(g[H]), w)}<br><br>` : "", FIRST: w.first, E: e }),
           a.map(([e, a, i]) => [
             e,
             () => {
@@ -683,7 +683,7 @@
               const s = r >= 2 ? 0 : r >= 0 ? 1 : 2,
                 d = I(pickR(chance(0.6) ? f[H][s] : [t, o, n][s]), w);
               setTimeout(
-                () => notice(r >= 2 ? "Nice" : r >= 0 ? "Okay" : "Yikes", `"${e}"<br><br>${d}`, L, !0),
+                () => notice(r >= 2 ? FL_I18N.L("FIRST_DATE_NICE") : r >= 0 ? FL_I18N.L("FIRST_DATE_OKAY") : FL_I18N.L("CRIME_AND_YIKES"), `"${e}"<br><br>${d}`, L, !0),
                 60,
               );
             },
@@ -695,40 +695,40 @@
         const e = S ? state.money : netWorth(),
           t = e >= localPrice(S ? 300 : 75e3);
         G(
-          "Money Talk",
+          FL_I18N.L("FIRST_DATE_MONEY_TALK"),
           "emoji/1f4b0.png",
-          `${w.first} leaned across the table and lowered ${W.his} voice.<br><br>"So... how much money do you actually have?"`,
+          `${FL_I18N.L("FIRST_DATE_LEANED_ACROSS_THE_TABLE_AND", { FIRST: w.first, HIS: W.his })}<br><br>${FL_I18N.L("FIRST_DATE_SO_HOW_MUCH_MONEY_DO")}`,
           [
             [
-              `Tell the truth (${usd(Math.max(0, Math.round(e)))})`,
+              FL_I18N.L("FIRST_DATE_TELL_THE_TRUTH", { USD: usd(Math.max(0, Math.round(e))) }),
               () => {
                 if (!t) return N(pickR(b));
                 (P += 3),
                   (j = "happy"),
                   setTimeout(
-                    () => notice("Jackpot", I('{n}\'s eyes went wide. "Oh. Oh, I like you."', w), L, !0),
+                    () => notice(FL_I18N.L("FIRST_DATE_JACKPOT"), I('{n}\'s eyes went wide. "Oh. Oh, I like you."', w), L, !0),
                     60,
                   );
               },
             ],
             [
-              'Say "I\'m loaded"',
+              FL_I18N.L("FIRST_DATE_SAY_I_M_LOADED"),
               () =>
                 t
                   ? ((P += 2),
                     setTimeout(
-                      () => notice("Smooth", I('{n} smiled a little too wide. "I can tell."', w), L, !0),
+                      () => notice(FL_I18N.L("CRIME_AND_SMOOTH"), I('{n} smiled a little too wide. "I can tell."', w), L, !0),
                       60,
                     ))
                   : chance(0.45)
                     ? ((P += 1),
-                      setTimeout(() => notice("Bluff", I("{n} believed you. For now.", w), L, !0), 60))
+                      setTimeout(() => notice(FL_I18N.L("MILEV_RAIDERS_BLUFF"), I("{n} believed you. For now.", w), L, !0), 60))
                     : void N(
                         '{n} asked to see your banking app. You said it was "still loading." {He} left.',
                       ),
             ],
             [
-              "Ask why that matters",
+              FL_I18N.L("FIRST_DATE_ASK_WHY_THAT_MATTERS"),
               () => {
                 if (chance(0.5)) return N('"That\'s all I needed to know," {n} said, and left.');
                 (P -= 2),
@@ -736,7 +736,7 @@
                   setTimeout(
                     () =>
                       notice(
-                        "Awkward",
+                        FL_I18N.L("WAR_AND_AWKWARD"),
                         I('"Just curious," {n} said, and checked {his} phone for the rest of the meal.', w),
                         L,
                         !0,
@@ -753,7 +753,7 @@
         G(
           t,
           `emoji/${o}.png`,
-          I(n, w) + "<br><br>What will you do?",
+          I(n, w) + `<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
           a.map(([e, t]) => [
             I(e, w),
             () => {
@@ -762,7 +762,7 @@
                 setTimeout(
                   () =>
                     notice(
-                      e > 0 ? "Nice" : e < 0 ? "Oops" : "Okay",
+                      e > 0 ? FL_I18N.L("FIRST_DATE_NICE") : e < 0 ? FL_I18N.L("KID_EVENTS_OOPS") : FL_I18N.L("FIRST_DATE_OKAY"),
                       I(pickR(f[H][e > 0 ? 0 : e < 0 ? 2 : 1]), w),
                       E,
                       !0,
@@ -776,9 +776,9 @@
       q = () => {
         const [e, t] = pickR(a);
         G(
-          "Uh oh",
+          FL_I18N.L("FIRST_DATE_UH_OH"),
           "emoji/1f62c.png",
-          I(e, w) + "<br><br>What will you do?",
+          I(e, w) + `<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
           t.map(([e, t]) => [
             I(e, w),
             () => {
@@ -792,22 +792,22 @@
         const t = !S && R >= 900 && chance(0.4);
         t && (e = localPrice(rint(R, 2 * R))),
           G(
-            "The Bill",
+            FL_I18N.L("FIRST_DATE_THE_BILL"),
             "emoji/1f9fe.png",
-            `The check came for dinner at ${M}.${t ? `<br><br>${w.first} ordered a bottle of vintage wine.` : ""}`,
+            FL_I18N.L("FIRST_DATE_THE_CHECK_CAME_FOR_DINNER", { M: M, VALUE: t ? `<br><br>${w.first} ordered a bottle of vintage wine.` : "" }),
             [
               [
-                "Pay the whole bill",
+                FL_I18N.L("FIRST_DATE_PAY_THE_WHOLE_BILL"),
                 () => {
                   if (state.money < e)
                     return (
                       (P -= 3),
-                      say(`My card was declined on a date with ${w.first}.`),
+                      say(FL_I18N.L("FIRST_DATE_MY_CARD_WAS_DECLINED_ON", { FIRST: w.first })),
                       setTimeout(
                         () =>
                           notice(
-                            "Declined",
-                            `Your card was declined. ${w.first} had to pay.<br><br>The bill was ${usd(e)}.`,
+                            FL_I18N.L("CHURCH_DECLINED"),
+                            `${FL_I18N.L("FIRST_DATE_YOUR_CARD_WAS_DECLINED_HAD", { FIRST: w.first })}<br><br>${FL_I18N.L("FIRST_DATE_THE_BILL_WAS", { USD: usd(e) })}`,
                             J,
                             !0,
                           ),
@@ -820,8 +820,8 @@
                     setTimeout(
                       () =>
                         notice(
-                          "Paid",
-                          `You paid the ${usd(e)} bill. ${I(pickR(["{n} thanked you.", "{n} looked impressed.", '"Next one\'s on me," {n} said.']), w)}`,
+                          FL_I18N.L("ACCOUNT_SECURITY_PAID"),
+                          FL_I18N.L("FIRST_DATE_YOU_PAID_THE_BILL", { USD: usd(e), I: I(pickR(["{n} thanked you.", "{n} looked impressed.", '"Next one\'s on me," {n} said.']), w) }),
                           J,
                           !0,
                         ),
@@ -830,7 +830,7 @@
                 },
               ],
               [
-                "Split the bill",
+                FL_I18N.L("FIRST_DATE_SPLIT_THE_BILL"),
                 () => {
                   const t = Math.ceil(e / 2),
                     o = chance(Math.max(0.1, (S ? 0.15 : 0.35) + (Y ? 0.1 : 0) - (w.smarts > 70 ? 0.1 : 0)));
@@ -840,8 +840,8 @@
                       setTimeout(
                         () =>
                           notice(
-                            "Awkward",
-                            `You couldn't even cover half. ${w.first} paid for everything.`,
+                            FL_I18N.L("WAR_AND_AWKWARD"),
+                            FL_I18N.L("FIRST_DATE_YOU_COULDN_T_EVEN_COVER", { FIRST: w.first }),
                             J,
                             !0,
                           ),
@@ -854,8 +854,8 @@
                     setTimeout(
                       () =>
                         notice(
-                          o ? "Offended" : "Split",
-                          `You split the ${usd(e)} bill and paid ${usd(t)}.<br><br>${I(pickR(o ? h : d), w)}`,
+                          o ? FL_I18N.L("CHURCH_OFFENDED") : FL_I18N.L("FIRST_DATE_SPLIT"),
+                          `${FL_I18N.L("FIRST_DATE_YOU_SPLIT_THE_BILL_AND", { USD: usd(e), USD_2: usd(t) })}<br><br>${I(pickR(o ? h : d), w)}`,
                           J,
                           !0,
                         ),
@@ -864,15 +864,15 @@
                 },
               ],
               [
-                `Ask ${W.him} to pay`,
+                FL_I18N.L("FIRST_DATE_ASK_TO_PAY", { HIM: W.him }),
                 () => {
                   const t = chance(Y ? 0.6 : 0.3);
                   (P += t ? 0 : -4),
                     setTimeout(
                       () =>
                         notice(
-                          t ? "Free dinner" : "Ouch",
-                          `${I(pickR(t ? l : u), w)}<br><br>The bill was ${usd(e)}.`,
+                          t ? FL_I18N.L("FIRST_DATE_FREE_DINNER") : FL_I18N.L("RELATIONSHIPS_AND_OUCH"),
+                          `${I(pickR(t ? l : u), w)}<br><br>${FL_I18N.L("FIRST_DATE_THE_BILL_WAS", { USD: usd(e) })}`,
                           J,
                           !0,
                         ),
@@ -885,12 +885,12 @@
       },
       J = () =>
         P >= 3 && !chance(0.1)
-          ? (say(`I went on a first date with ${w.first} at ${M}. It went great.`),
-            setTimeout(() => notice("Great date", I(pickR(m), w), $, !0), 60))
+          ? (say(FL_I18N.L("FIRST_DATE_I_WENT_ON_A_FIRST", { FIRST: w.first, M: M })),
+            setTimeout(() => notice(FL_I18N.L("FIRST_DATE_GREAT_DATE"), I(pickR(m), w), $, !0), 60))
           : (fx({ Happiness: P >= 0 ? -rint(1, 3) : -rint(3, 7) }, ""),
             P >= 0
               ? (say(
-                  `I went on a date with ${w.first}, but ${W.he} only wants to be friends. We're friends now.`,
+                  FL_I18N.L("FIRST_DATE_I_WENT_ON_A_DATE", { FIRST: w.first, HE: W.he }),
                 ),
                 addFriend(
                   { first: w.first, last: w.last, g: w.g, look: w.look, age: loverAge(w) },
@@ -899,15 +899,15 @@
                 setTimeout(
                   () =>
                     notice(
-                      "Just friends",
-                      `${I(pickR(y), w)}<br><br>${w.first} ${w.last} is now your friend.`,
+                      FL_I18N.L("FIRST_DATE_JUST_FRIENDS"),
+                      `${I(pickR(y), w)}<br><br>${FL_I18N.L("FIRST_DATE_IS_NOW_YOUR_FRIEND", { FIRST: w.first, LAST: w.last })}`,
                       A,
                       !0,
                     ),
                   60,
                 ))
-              : (say(`My first date with ${w.first} went terribly.`),
-                void setTimeout(() => notice("Disaster", I(pickR(c), w), A, !0), 60)));
+              : (say(FL_I18N.L("FIRST_DATE_MY_FIRST_DATE_WITH_WENT", { FIRST: w.first })),
+                void setTimeout(() => notice(FL_I18N.L("FIRST_DATE_DISASTER"), I(pickR(c), w), A, !0), 60)));
     L();
   }),
     (window.FIRST_DATE = { Q: e, MISHAP: a });

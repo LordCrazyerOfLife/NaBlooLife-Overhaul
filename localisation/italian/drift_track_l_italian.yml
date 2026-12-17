@@ -1,0 +1,9 @@
+﻿l_italian:
+ DRIFT_TRACK_TAKE_THE_BET:0 "Prendi il punta · $MONEY$"
+ DRIFT_TRACK_BET_WON:0 "Punta Vinta!"
+ DRIFT_TRACK_NEW:0 "Nuovo!"
+ DRIFT_TRACK_SHIN:0 "stinco"
+ DRIFT_TRACK_SMOKE:0 "fumo"
+ DRIFT_TRACK_ENGINE:0 "motore"
+ DRIFT_TRACK_TIME:0 "tempo"
+ DRIFT_TRACK_RESUME:0 "riprendere"

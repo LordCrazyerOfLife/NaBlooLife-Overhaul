@@ -1,0 +1,6 @@
+﻿l_german:
+ CRIME_FAMILY_MY_FOUND_OUT_I_WAS:0 "Mein $TO_LOWER_CASE$, $FIRST$, hat herausgefunden, dass ich wegen $I$ verurteilt wurde."
+ CRIME_FAMILY_FAMILY_VISIT_JUVIE:0 "Familienbesuch: Juvie"
+ CRIME_FAMILY_BLAME_SOMEONE_ELSE:0 "Gib jemand anderem die Schuld"
+ CRIME_FAMILY_MY_REMINDED_ME_THAT_I:0 "Mein $TO_LOWER_CASE$, $FIRST$ erinnerte mich daran, dass ich versprochen hatte, mich zu ändern."
+ CRIME_FAMILY_COLD:0 "Kühl"

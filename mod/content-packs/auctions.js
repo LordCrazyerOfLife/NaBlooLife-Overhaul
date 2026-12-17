@@ -49,39 +49,39 @@
 
   // ------------------------------------------------------------------ rivals (100% fictional)
   const RIVALS = [
-    { id: "hale", n: "Victor Hale", t: "Collector", mult: { car: 1.25, col: 1.5, jew: 1.0, art: 1.1, nft: 0.8 }, aggr: 0.55 },
-    { id: "orlov", n: "Madame Orlov", t: "Heiress", mult: { car: 1.15, col: 1.2, jew: 1.35, art: 1.4, nft: 0.7 }, aggr: 0.6 },
-    { id: "flip", n: 'Dax "Flip" Moreno', t: "Flipper", mult: { car: 0.95, col: 0.95, jew: 0.95, art: 0.9, nft: 1.3 }, aggr: 0.8 },
-    { id: "ingram", n: "Prof. Ingram", t: "Museum buyer", mult: { car: 0.9, col: 1.3, jew: 1.4, art: 1.6, nft: 0.5 }, aggr: 0.4 },
-    { id: "aoki", n: "Kenji Aoki", t: "Tech founder", mult: { car: 1.3, col: 1.35, jew: 1.1, art: 1.2, nft: 1.6 }, aggr: 0.7 },
-    { id: "agent", n: "Anonymous phone bidder", t: "Private agent", mult: { car: 1.4, col: 1.6, jew: 1.5, art: 1.5, nft: 1.0 }, aggr: 0.5 },
-    { id: "delgado", n: "Rosa Delgado", t: "Dealer", mult: { car: 0.88, col: 0.95, jew: 0.9, art: 0.9, nft: 0.7 }, aggr: 0.45 },
-    { id: "ferrante", n: "Luca Ferrante", t: "Racer", mult: { car: 1.3, col: 1.1, jew: 0.8, art: 0.7, nft: 0.6 }, aggr: 0.75 },
-    { id: "sheikh", n: "An anonymous sheikh", t: "Royal collector", mult: { car: 1.5, col: 1.7, jew: 1.6, art: 1.4, nft: 0.9 }, aggr: 0.6 },
-    { id: "swiss", n: "A Swiss collector", t: "Private bank client", mult: { car: 1.1, col: 1.3, jew: 1.5, art: 1.5, nft: 0.6 }, aggr: 0.45 },
+    { id: "hale", n: L("AUCTIONS_VICTOR_HALE"), t: FL_I18N.L("AUCTIONS_COLLECTOR"), mult: { car: 1.25, col: 1.5, jew: 1.0, art: 1.1, nft: 0.8 }, aggr: 0.55 },
+    { id: "orlov", n: L("AUCTIONS_MADAME_ORLOV"), t: FL_I18N.L("AUCTIONS_HEIRESS"), mult: { car: 1.15, col: 1.2, jew: 1.35, art: 1.4, nft: 0.7 }, aggr: 0.6 },
+    { id: "flip", n: L("AUCTIONS_DAX_FLIP_MORENO"), t: FL_I18N.L("AUCTIONS_FLIPPER"), mult: { car: 0.95, col: 0.95, jew: 0.95, art: 0.9, nft: 1.3 }, aggr: 0.8 },
+    { id: "ingram", n: L("AUCTIONS_PROF_INGRAM"), t: L("AUCTIONS_MUSEUM_BUYER"), mult: { car: 0.9, col: 1.3, jew: 1.4, art: 1.6, nft: 0.5 }, aggr: 0.4 },
+    { id: "aoki", n: L("AUCTIONS_KENJI_AOKI"), t: L("AUCTIONS_TECH_FOUNDER"), mult: { car: 1.3, col: 1.35, jew: 1.1, art: 1.2, nft: 1.6 }, aggr: 0.7 },
+    { id: "agent", n: L("AUCTIONS_ANONYMOUS_PHONE_BIDDER"), t: L("AUCTIONS_PRIVATE_AGENT"), mult: { car: 1.4, col: 1.6, jew: 1.5, art: 1.5, nft: 1.0 }, aggr: 0.5 },
+    { id: "delgado", n: L("AUCTIONS_ROSA_DELGADO"), t: FL_I18N.L("JOBS_AND_DEALER"), mult: { car: 0.88, col: 0.95, jew: 0.9, art: 0.9, nft: 0.7 }, aggr: 0.45 },
+    { id: "ferrante", n: L("AUCTIONS_LUCA_FERRANTE"), t: FL_I18N.L("AUCTIONS_RACER"), mult: { car: 1.3, col: 1.1, jew: 0.8, art: 0.7, nft: 0.6 }, aggr: 0.75 },
+    { id: "sheikh", n: L("AUCTIONS_AN_ANONYMOUS_SHEIKH"), t: L("AUCTIONS_ROYAL_COLLECTOR"), mult: { car: 1.5, col: 1.7, jew: 1.6, art: 1.4, nft: 0.9 }, aggr: 0.6 },
+    { id: "swiss", n: L("AUCTIONS_A_SWISS_COLLECTOR"), t: L("AUCTIONS_PRIVATE_BANK_CLIENT"), mult: { car: 1.1, col: 1.3, jew: 1.5, art: 1.5, nft: 0.6 }, aggr: 0.45 },
   ];
-  const GLOAT = ['grins: "Better luck next year."', "taps the paddle and shrugs.", "doesn't even look at you.", 'smiles: "Nice try."'];
-  const SULK = ["glares at you across the room.", 'mutters something about "beginner\'s luck".', "is already looking at the next lot."];
+  const GLOAT = [L("AUCTIONS_GRINS_BETTER_LUCK_NEXT_YEAR"), L("AUCTIONS_TAPS_THE_PADDLE_AND_SHRUGS"), L("AUCTIONS_DOESN_T_EVEN_LOOK_AT"), L("AUCTIONS_SMILES_NICE_TRY")];
+  const SULK = [L("AUCTIONS_GLARES_AT_YOU_ACROSS_THE"), L("AUCTIONS_MUTTERS_SOMETHING_ABOUT_BEGINNER_S"), L("AUCTIONS_IS_ALREADY_LOOKING_AT_THE")];
 
   // ------------------------------------------------------------------ catalogue data (fictional artists)
   const JEWELS = [
-    { img: "watch-01-datejust-steel", name: "Steel Dress Watch", noun: "watch", metal: "Stainless Steel", lo: 4000, hi: 25000 },
-    { img: "watch-02-chrono-gold", name: "Gold Chronograph", noun: "watch", metal: "18K Gold", lo: 20000, hi: 300000 },
-    { img: "watch-03-octagon-blue", name: "Octagon Sport Watch", noun: "watch", metal: "Stainless Steel", lo: 30000, hi: 500000 },
-    { img: "watch-04-nautilus-rose", name: "Rose Gold Sport Watch", noun: "watch", metal: "18K Rose Gold", lo: 40000, hi: 900000 },
-    { img: "watch-05-skeleton-tonneau", name: "Skeleton Tonneau Watch", noun: "watch", metal: "Titanium", lo: 150000, hi: 2500000 },
-    { img: "watch-11-daydate-green", name: "Green Dial Gold Watch", noun: "watch", metal: "18K Gold", lo: 30000, hi: 400000 },
-    { img: "cuban-09", name: "Iced Cuban Chain", noun: "chain", metal: "18K White Gold", lo: 30000, hi: 900000 },
-    { img: "cuban-10", name: "Diamond Clasp Cuban Chain", noun: "chain", metal: "18K Gold", lo: 150000, hi: 2500000 },
-    { img: "cuban-02", name: "Heavy Gold Cuban Chain", noun: "chain", metal: "18K Gold", lo: 3000, hi: 60000 },
-    { img: "gem-09-diamond-watch", name: "Diamond Pave Watch", noun: "watch", metal: "18K White Gold", lo: 40000, hi: 600000 },
-    { img: "anc-01-falcon-collar", name: "Ancient Falcon Collar", noun: "necklace", metal: "24K Gold", lo: 250000, hi: 6000000 },
-    { img: "anc-02-royal-crown", name: "Royal Pearl Crown", noun: "crown", metal: "22K Gold", lo: 500000, hi: 12000000 },
-    { img: "anc-12-dragon-cuff", name: "Dragon Cuff", noun: "bracelet", metal: "22K Gold", lo: 200000, hi: 5000000 },
+    { img: "watch-01-datejust-steel", name: L("JEWELRY_STEEL_DRESS_WATCH"), noun: "watch", metal: L("JEWELRY_STAINLESS_STEEL"), lo: 4000, hi: 25000 },
+    { img: "watch-02-chrono-gold", name: L("JEWELRY_GOLD_CHRONOGRAPH"), noun: "watch", metal: "18K Gold", lo: 20000, hi: 300000 },
+    { img: "watch-03-octagon-blue", name: L("JEWELRY_OCTAGON_SPORT_WATCH"), noun: "watch", metal: L("JEWELRY_STAINLESS_STEEL"), lo: 30000, hi: 500000 },
+    { img: "watch-04-nautilus-rose", name: L("JEWELRY_ROSE_GOLD_SPORT_WATCH"), noun: "watch", metal: L("JEWELRY_18K_ROSE_GOLD"), lo: 40000, hi: 900000 },
+    { img: "watch-05-skeleton-tonneau", name: L("JEWELRY_SKELETON_TONNEAU_WATCH"), noun: "watch", metal: FL_I18N.L("JEWELRY_TITANIUM"), lo: 150000, hi: 2500000 },
+    { img: "watch-11-daydate-green", name: L("JEWELRY_GREEN_DIAL_GOLD_WATCH"), noun: "watch", metal: "18K Gold", lo: 30000, hi: 400000 },
+    { img: "cuban-09", name: L("JEWELRY_ICED_CUBAN_CHAIN"), noun: "chain", metal: L("JEWELRY_18K_WHITE_GOLD"), lo: 30000, hi: 900000 },
+    { img: "cuban-10", name: L("JEWELRY_DIAMOND_CLASP_CUBAN_CHAIN"), noun: "chain", metal: "18K Gold", lo: 150000, hi: 2500000 },
+    { img: "cuban-02", name: L("JEWELRY_HEAVY_GOLD_CUBAN_CHAIN"), noun: "chain", metal: "18K Gold", lo: 3000, hi: 60000 },
+    { img: "gem-09-diamond-watch", name: L("JEWELRY_DIAMOND_PAVE_WATCH"), noun: "watch", metal: L("JEWELRY_18K_WHITE_GOLD"), lo: 40000, hi: 600000 },
+    { img: "anc-01-falcon-collar", name: L("JEWELRY_ANCIENT_FALCON_COLLAR"), noun: "necklace", metal: "24K Gold", lo: 250000, hi: 6000000 },
+    { img: "anc-02-royal-crown", name: L("JEWELRY_ROYAL_PEARL_CROWN"), noun: "crown", metal: "22K Gold", lo: 500000, hi: 12000000 },
+    { img: "anc-12-dragon-cuff", name: L("JEWELRY_DRAGON_CUFF"), noun: "bracelet", metal: "22K Gold", lo: 200000, hi: 5000000 },
   ];
-  const ARTISTS = ["Elena Voss", "Tomás Arriaga", "Mireille Castaigne", "Haruto Sen", "Okonkwo Adeyemi", "Inés Valverde", "Bastian Krol", "Priya Raman"];
-  const TITLES = ["Blue Study No. ", "Untitled #", "Harbor at Dusk", "The Quiet Hour", "Red Field", "Portrait of a Stranger", "Nocturne in Gold", "Fault Lines"];
-  const NFTS = ["Pixel Primates #", "Cosmic Cats #", "Moon Punks #", "Ghost Pandas #"];
+  const ARTISTS = [L("AUCTIONS_ELENA_VOSS"), L("AUCTIONS_TOMA_S_ARRIAGA"), L("AUCTIONS_MIREILLE_CASTAIGNE"), L("AUCTIONS_HARUTO_SEN"), L("AUCTIONS_OKONKWO_ADEYEMI"), L("AUCTIONS_INE_S_VALVERDE"), L("AUCTIONS_BASTIAN_KROL"), L("AUCTIONS_PRIYA_RAMAN")];
+  const TITLES = [FL_I18N.L("AUCTIONS_BLUE_STUDY_NO"), L("AUCTIONS_UNTITLED"), L("AUCTIONS_HARBOR_AT_DUSK"), L("AUCTIONS_THE_QUIET_HOUR"), L("AUCTIONS_RED_FIELD"), L("AUCTIONS_PORTRAIT_OF_A_STRANGER"), L("AUCTIONS_NOCTURNE_IN_GOLD"), L("AUCTIONS_FAULT_LINES")];
+  const NFTS = [L("AUCTIONS_PIXEL_PRIMATES"), L("AUCTIONS_COSMIC_CATS"), L("AUCTIONS_MOON_PUNKS"), L("AUCTIONS_GHOST_PANDAS")];
 
   // ------------------------------------------------------------------ state
   const A = () => {
@@ -119,9 +119,9 @@
     const f = fameOf();
     const fm = f >= 20 ? 1 + Math.min(1.5, f / 60) : 1;
     const im = 1 + infamyOf();
-    const who = `${state.first || "A celebrity"}${state.last ? " " + state.last : ""}`.trim();
-    if (im > fm && im > 1.2) return { mult: im, text: `Notorious provenance: macabre-memorabilia collectors are circling (x${im.toFixed(1)}).` };
-    if (fm > 1.1) return { mult: fm, text: `"Owned by ${who}" - fame multiplies the price (x${fm.toFixed(1)}).` };
+    const who = `${state.first || L("AUCTIONS_A_CELEBRITY")}${state.last ? " " + state.last : ""}`.trim();
+    if (im > fm && im > 1.2) return { mult: im, text: L("AUCTIONS_NOTORIOUS_PROVENANCE_MACABRE_MEMORABILIA_COLLECTORS", { TO_FIXED: im.toFixed(1) }) };
+    if (fm > 1.1) return { mult: fm, text: L("AUCTIONS_OWNED_BY_FAME_MULTIPLIES_THE", { WHO: who, TO_FIXED: fm.toFixed(1) }) };
     return { mult: 1, text: "" };
   }
 
@@ -135,7 +135,7 @@
     const tn = (window.CAR_TYPE_NAME && window.CAR_TYPE_NAME[c.type]) || c.type;
     return {
       id: uid(), cat: "car", col, label, name: nm, img: typeof carImg === "function" ? carImg(c) : `cars/${c.sprite}.png`,
-      desc: `${c.isNew ? "Brand new" : `${c.age}-year old`} ${c.color} ${tn}`, value: c.price, car: c,
+      desc: `${c.isNew ? L("HOUSING_CARS_BRAND_NEW_2") : L("HOUSING_CARS_YEAR_OLD", { AGE: c.age })} ${c.color} ${tn}`, value: c.price, car: c,
       fake: col && rnd() < 0.06,
     };
   }
@@ -159,13 +159,13 @@
   }
   function artLot(label) {
     const p = artPiece(false);
-    return { id: uid(), cat: "art", col: p.value >= 600000 * ifx(), label, name: p.name, img: ART_IMG, desc: `Oil on canvas by ${p.artist}`, value: p.value, fake: rnd() < 0.14, art: p };
+    return { id: uid(), cat: "art", col: p.value >= 600000 * ifx(), label, name: p.name, img: ART_IMG, desc: L("AUCTIONS_OIL_ON_CANVAS_BY", { ARTIST: p.artist }), value: p.value, fake: rnd() < 0.14, art: p };
   }
   function nftLot(b) {
     const base = Math.round((1000 + 39000 * Math.random() ** 2) * ifx() * (b.mult || 1));
     const name = `${pick(NFTS)}${ri(100, 9999)}`;
     return {
-      id: uid(), cat: "nft", col: false, label: "Digital collectibles", name, img: NFT_IMG, desc: "Digital token, hot market",
+      id: uid(), cat: "nft", col: false, label: L("AUCTIONS_DIGITAL_COLLECTIBLES"), name, img: NFT_IMG, desc: L("AUCTIONS_DIGITAL_TOKEN_HOT_MARKET"),
       value: Math.max(100, base), fake: rnd() < 0.2,
       art: { id: uid(), kind: "nft", name, artist: "On-chain", img: NFT_IMG, value: Math.max(100, base), col: false, fake: false },
     };
@@ -181,17 +181,17 @@
     const colRows = all.filter(isCol);
     const exo = all.filter((r) => !isCol(r) && r[3] >= 100000);
     const cheap = rows.filter((r) => r[3] < 70000);
-    if (colRows.length) lots.push(carLot(pick(colRows), true, "Collector's lot"));
-    if (exo.length) lots.push(carLot(pick(exo), rnd() < 0.5, "Exotic"));
-    if (exo.length) lots.push(carLot(pick(exo), false, "Estate sale"));
-    if (cheap.length) lots.push(carLot(pick(cheap), false, "Surplus"));
-    lots.push(jewelLot("Fine watches & jewels"), jewelLot("Fine watches & jewels"));
-    lots.push(artLot("Modern & contemporary"), artLot("Modern & contemporary"));
+    if (colRows.length) lots.push(carLot(pick(colRows), true, L("AUCTIONS_COLLECTOR_S_LOT")));
+    if (exo.length) lots.push(carLot(pick(exo), rnd() < 0.5, FL_I18N.L("PETS_PLUS_EXOTIC")));
+    if (exo.length) lots.push(carLot(pick(exo), false, L("AUCTIONS_ESTATE_SALE")));
+    if (cheap.length) lots.push(carLot(pick(cheap), false, FL_I18N.L("AUCTIONS_SURPLUS")));
+    lots.push(jewelLot(L("AUCTIONS_FINE_WATCHES_JEWELS")), jewelLot(L("AUCTIONS_FINE_WATCHES_JEWELS")));
+    lots.push(artLot(L("AUCTIONS_MODERN_CONTEMPORARY")), artLot(L("AUCTIONS_MODERN_CONTEMPORARY")));
     if (a.bubble && a.bubble.active) lots.push(nftLot(a.bubble), nftLot(a.bubble));
     // seized property: the FBI/Marshals clear out criminals' assets (more likely if you run with a gang)
     const gang = state.gangLife && state.gangLife.member;
     if (gang || rnd() < 0.25) {
-      const l = rnd() < 0.5 && exo.length ? carLot(pick(exo), false, "US Marshals seizure") : jewelLot("US Marshals seizure");
+      const l = rnd() < 0.5 && exo.length ? carLot(pick(exo), false, L("AUCTIONS_US_MARSHALS_SEIZURE")) : jewelLot(L("AUCTIONS_US_MARSHALS_SEIZURE"));
       l.seized = true;
       l.fake = false;
       lots.push(l);
@@ -243,7 +243,7 @@
     s.prev = s.leader;
     s.price = bid;
     s.leader = b;
-    s.log.push(`${tag || ""}${b.r.n} bids ${money(bid)}.`);
+    s.log.push(FL_I18N.L("AUCTIONS_BIDS", { TAG: tag || "", N: b.r.n, MONEY: money(bid) }));
     return true;
   }
 
@@ -267,7 +267,7 @@
         const duel = shuffle(s.rivals.filter((x) => x.active && x !== s.leader && s.price + s.inc <= x.max));
         if (!duel.length || rnd() > 0.5 + 0.1 * rounds) break;
         const b = duel[0];
-        if (!rivalRaise(s, b, 1.5 + rnd() * 1.5, rounds === 0 ? "BIDDING WAR! " : "")) break;
+        if (!rivalRaise(s, b, 1.5 + rnd() * 1.5, rounds === 0 ? FL_I18N.L("AUCTIONS_BIDDING_WAR") : "")) break;
         s.war++;
         rounds++;
       }
@@ -277,8 +277,8 @@
   }
 
   function lotInfoRows(lot) {
-    const rows = [["Estimate", money(lot.value)], ["Reserve", money(lot.reserve)], ["Buyer's premium", `${Math.round(lot.premium * 100)}%`]];
-    if (lot.authentic === true) rows.push(["Authentication", "Certified authentic"]);
+    const rows = [[FL_I18N.L("AUCTIONS_ESTIMATE"), money(lot.value)], [FL_I18N.L("AUCTIONS_RESERVE"), money(lot.reserve)], [L("AUCTIONS_BUYER_S_PREMIUM"), `${Math.round(lot.premium * 100)}%`]];
+    if (lot.authentic === true) rows.push([FL_I18N.L("AUCTIONS_AUTHENTICATION"), L("AUCTIONS_CERTIFIED_AUTHENTIC")]);
     return rows;
   }
 
@@ -288,15 +288,15 @@
     const alive = S.rivals.filter((x) => x.active).length;
     const choices = [];
     for (const [amt, label, scare] of [
-      [m, `Bid ${money(m)}`, 1],
-      [m + 3 * S.inc, `Jump bid ${money(m + 3 * S.inc)}`, 0.6],
-      [m + 8 * S.inc, `Statement bid ${money(m + 8 * S.inc)}`, 0.3],
+      [m, FL_I18N.L("AUCTIONS_BID", { MONEY: money(m) }), 1],
+      [m + 3 * S.inc, L("AUCTIONS_JUMP_BID", { MONEY: money(m + 3 * S.inc) }), 0.6],
+      [m + 8 * S.inc, L("AUCTIONS_STATEMENT_BID", { MONEY: money(m + 8 * S.inc) }), 0.3],
     ]) {
       if (afford(amt)) choices.push([label, () => playerBid(amt, scare)]);
     }
     if (state.gangLife && state.gangLife.member && state.gangLife.heat > 0 && lot.cat !== "nft") {
       choices.push([
-        `Shell company: ${S.launder ? "ON (+20% fee, cools the heat)" : "off - launder this purchase"}`,
+        L("AUCTIONS_SHELL_COMPANY", { VALUE: S.launder ? L("AUCTIONS_ON_20_FEE_COOLS_THE") : L("AUCTIONS_OFF_LAUNDER_THIS_PURCHASE") }),
         () => {
           S.launder = !S.launder;
           bidCard();
@@ -305,24 +305,24 @@
     }
     if (lot.authentic === null && lot.status === "open" && !S.leader) {
       const fee = Math.round(lot.value * 0.03);
-      if (state.money >= fee) choices.push([`Pay for authentication (${money(fee)})`, () => authenticate(fee)]);
+      if (state.money >= fee) choices.push([L("AUCTIONS_PAY_FOR_AUTHENTICATION", { MONEY: money(fee) }), () => authenticate(fee)]);
     }
-    choices.push([choices.length ? "Pass (walk away)" : "You can't cover the next bid - walk away", () => passLot()]);
+    choices.push([choices.length ? L("AUCTIONS_PASS_WALK_AWAY") : L("AUCTIONS_YOU_CAN_T_COVER_THE"), () => passLot()]);
     const lead =
       `${esc(lot.label)}.<br>${esc(lot.desc)}.` +
-      (S.log.length ? `<br><br>${S.log.slice(-4).map(esc).join("<br>")}` : `<br><br>${S.leader ? "" : "Opening bid is on the floor. Nobody has bid yet."}`) +
-      (lot.seized ? "<br><br>Seized by the authorities. Cheaper, but the room is full of dealers." : "");
+      (S.log.length ? `<br><br>${S.log.slice(-4).map(esc).join("<br>")}` : `<br><br>${S.leader ? "" : L("AUCTIONS_OPENING_BID_IS_ON_THE")}`) +
+      (lot.seized ? `<br><br>${FL_I18N.L("AUCTIONS_SEIZED_BY_THE_AUTHORITIES_CHEAPER")}` : "");
     jCard({
-      tag: "Auction",
+      tag: FL_I18N.L("AUCTIONS_AUCTION"),
       iconSrc: lot.img,
       title: lot.name,
       lead,
       rows: [
         ...lotInfoRows(lot),
-        ["Current bid", S.leader ? money(S.price) : `${money(S.price)} (reserve)`],
-        ["Leading", S.leader ? S.leader.r.n : "No one"],
-        ["Bidders in the room", String(alive)],
-        ["Your cash", money(state.money)],
+        [L("AUCTIONS_CURRENT_BID"), S.leader ? money(S.price) : FL_I18N.L("AUCTIONS_RESERVE_2", { MONEY: money(S.price) })],
+        [FL_I18N.L("AUCTIONS_LEADING"), S.leader ? S.leader.r.n : L("WARD_NO_ONE")],
+        [L("AUCTIONS_BIDDERS_IN_THE_ROOM"), String(alive)],
+        [L("AUCTIONS_YOUR_CASH"), money(state.money)],
       ],
       choices,
     });
@@ -334,7 +334,7 @@
     if (typeof renderStats === "function") renderStats();
     if (lot.fake) {
       lot.status = "withdrawn";
-      return notice("FORGERY", `The experts say the ${lot.name} is a fake. The house withdraws the lot. Your ${money(fee)} fee bought you a good escape.`, () => openAuctions(), true);
+      return notice(FL_I18N.L("AUCTIONS_FORGERY"), L("AUCTIONS_THE_EXPERTS_SAY_THE_IS", { NAME: lot.name, MONEY: money(fee) }), () => openAuctions(), true);
     }
     lot.authentic = true;
     bidCard();
@@ -344,7 +344,7 @@
     S.prev = S.leader;
     S.price = amount;
     S.leader = "you";
-    S.log = [`You bid ${money(amount)}.`];
+    S.log = [L("AUCTIONS_YOU_BID", { MONEY: money(amount) })];
     S.scare = scare;
     if (rivalsRespond(S)) return bidCard();
     return sold(true);
@@ -355,7 +355,7 @@
     while (rivalsRespond(S) && guard++ < 60);
     if (S.leader && S.leader !== "you") return sold(false);
     S.lot.status = "passed";
-    notice("No sale", `The ${S.lot.name} didn't reach its reserve and was withdrawn.`, () => openAuctions(), true);
+    notice(L("RELATIONSHIPS_AND_NO_SALE"), L("AUCTIONS_THE_DIDN_T_REACH_ITS", { NAME: S.lot.name }), () => openAuctions(), true);
   }
 
   function deliver(lot) {
@@ -365,12 +365,12 @@
       const c = lot.car;
       if (forged) {
         c.price = Math.round(c.price * 0.3);
-        c.model = `${c.model} (replica)`;
+        c.model = FL_I18N.L("AUCTIONS_REPLICA", { MODEL: c.model });
         c.collectible = false;
-        extra = "Bad news: it turned out to be a convincing replica.";
+        extra = L("AUCTIONS_BAD_NEWS_IT_TURNED_OUT");
       } else if (!lot.col && rnd() < 0.18) {
         c.cond = ri(45, 70);
-        extra = "After the gavel, the inspection found hidden problems: it needs work.";
+        extra = L("AUCTIONS_AFTER_THE_GAVEL_THE_INSPECTION");
       }
       c.paid = lot.paid;
       state.cars.push(c);
@@ -378,7 +378,7 @@
       if (forged) {
         lot.item.fake = true;
         lot.item.claim = Math.round(lot.item.claim * 0.05);
-        extra = "Bad news: the stones and the hallmarks are fake.";
+        extra = L("AUCTIONS_BAD_NEWS_THE_STONES_AND");
       }
       (state.jewelry ||= []).push(lot.item);
     } else {
@@ -386,7 +386,7 @@
       if (forged) {
         p.fake = true;
         p.value = Math.round(p.value * (lot.cat === "nft" ? 0 : 0.03));
-        extra = lot.cat === "nft" ? "It was a copy-mint: worthless." : "An expert spotted it: it's a forgery.";
+        extra = lot.cat === "nft" ? L("AUCTIONS_IT_WAS_A_COPY_MINT") : L("AUCTIONS_AN_EXPERT_SPOTTED_IT_IT");
       }
       p.paid = lot.paid;
       ART().push(p);
@@ -403,7 +403,7 @@
       const total = hammer + premium + shell;
       if (state.money < total) {
         lot.status = "lost";
-        return notice("Payment failed", "You couldn't cover the hammer price and the fees. The lot goes to the next bidder.", () => openAuctions(), true);
+        return notice(L("MAIL_SCAMS_PAYMENT_FAILED"), L("AUCTIONS_YOU_COULDN_T_COVER_THE"), () => openAuctions(), true);
       }
       state.money -= total;
       lot.paid = hammer;
@@ -414,7 +414,7 @@
         const g = state.gangLife;
         const cut = clampN(Math.round(hammer / ifx() / 25000), 3, 20);
         g.heat = Math.max(0, (g.heat || 0) - cut);
-        cool = `The shell company washed the money: police heat -${cut}.`;
+        cool = L("AUCTIONS_THE_SHELL_COMPANY_WASHED_THE", { CUT: cut });
       }
       if (S.prev && S.prev !== "you") {
         S.prev.st.heat = Math.min(0.3, S.prev.st.heat + 0.06);
@@ -422,7 +422,7 @@
       }
       if (typeof chaChing === "function") chaChing();
       if (typeof renderStats === "function") renderStats();
-      sayIt(`I won the ${lot.name} at auction for ${money(total)}.`);
+      sayIt(L("AUCTIONS_I_WON_THE_AT_AUCTION", { NAME: lot.name, MONEY: money(total) }));
       const rival = S.prev && S.prev !== "you" ? S.prev.r : null;
       const base = shell
         ? TR(`The ${lot.name} is yours for ${money(hammer)} + ${money(premium)} premium + ${money(shell)} shell fee = ${money(total)}.`)
@@ -430,20 +430,20 @@
       const tail = [
         extra.trim() ? `<span>${extra.trim()}</span>` : "",
         cool.trim() ? `<span>${cool.trim()}</span>` : "",
-        S.war ? "<span>What a bidding war.</span>" : "",
+        S.war ? `<span>${FL_I18N.L("AUCTIONS_WHAT_A_BIDDING_WAR")}</span>` : "",
         rival ? `${esc(rival.n)} <span>${pick(SULK)}</span>` : "",
       ]
         .filter(Boolean)
         .join(" ");
-      return notice("SOLD!", base + (tail ? " " + tail : ""), () => openAuctions(), true);
+      return notice(FL_I18N.L("AUCTIONS_SOLD"), base + (tail ? " " + tail : ""), () => openAuctions(), true);
     }
     lot.status = "lost";
     const w = S.leader.r;
     S.leader.st.beat++;
-    sayIt(`I lost the ${lot.name} at auction.`);
+    sayIt(L("AUCTIONS_I_LOST_THE_AT_AUCTION", { NAME: lot.name }));
     notice(
-      "Sold to another bidder",
-      TR(`${w.n} (${w.t}) took the ${lot.name} for ${money(hammer)}.`) + ` ${esc(w.n)} <span>${pick(GLOAT)}</span>`,
+      L("AUCTIONS_SOLD_TO_ANOTHER_BIDDER"),
+      TR(L("AUCTIONS_TOOK_THE_FOR", { N: w.n, T: w.t, NAME: lot.name, MONEY: money(hammer) })) + ` ${esc(w.n)} <span>${pick(GLOAT)}</span>`,
       () => openAuctions(),
       true,
     );
@@ -473,15 +473,15 @@
   }
 
   function consign(it) {
-    if (it.loan) return notice("Auction House", "Pay off the car loan before you consign it.", () => openAuctions(), true);
+    if (it.loan) return notice(L("AUCTIONS_AUCTION_HOUSE"), L("AUCTIONS_PAY_OFF_THE_CAR_LOAN"), () => openAuctions(), true);
     const pv = provenance();
     const base = it.est * pv.mult;
     const res = simulateSale(base);
     snd("choice");
     if (!res.sold) {
       return notice(
-        "Reserve not met",
-        TR(`${it.name}: nobody reached the reserve. You keep it.`) + (pv.text ? ` <span>${pv.text}</span>` : ""),
+        L("AUCTIONS_RESERVE_NOT_MET"),
+        TR(L("AUCTIONS_NOBODY_REACHED_THE_RESERVE_YOU", { NAME: it.name })) + (pv.text ? ` <span>${pv.text}</span>` : ""),
         () => openAuctions(),
         true,
       );
@@ -493,11 +493,11 @@
     state.money += net;
     if (typeof chaChing === "function") chaChing();
     if (typeof renderStats === "function") renderStats();
-    sayIt(`I sold my ${it.name} at auction for ${money(net)}.`);
+    sayIt(L("AUCTIONS_I_SOLD_MY_AT_AUCTION", { NAME: it.name, MONEY: money(net) }));
     notice(
-      "SOLD!",
-      TR(`${res.winner.n} took the ${it.name} for ${money(res.hammer)}. After the 12% commission you receive ${money(net)}.`) +
-        (it.unappr ? ` <span>The house appraised it at ${money(it.est)}.</span>` : "") +
+      FL_I18N.L("AUCTIONS_SOLD"),
+      TR(L("AUCTIONS_TOOK_THE_FOR_AFTER_THE", { N: res.winner.n, NAME: it.name, MONEY: money(res.hammer), MONEY_2: money(net) })) +
+        (it.unappr ? ` <span>${FL_I18N.L("AUCTIONS_THE_HOUSE_APPRAISED_IT_AT", { MONEY: money(it.est) })}</span>` : "") +
         (pv.text ? ` <span>${pv.text}</span>` : ""),
       () => openAuctions(),
       true,
@@ -507,13 +507,13 @@
   // ------------------------------------------------------------------ charity gala
   function gala() {
     const a = A();
-    if (a.gala === year()) return notice("Charity gala", "You already attended this year's gala.", () => openAuctions(), true);
+    if (a.gala === year()) return notice(L("AUCTIONS_CHARITY_GALA"), L("AUCTIONS_YOU_ALREADY_ATTENDED_THIS_YEAR"), () => openAuctions(), true);
     const k = ifx();
     const tiers = [5000, 25000, 100000, 500000].map((n) => Math.round(n * k));
     const choices = tiers
       .filter((n) => state.money >= n)
       .map((n, i) => [
-        `Donate ${money(n)}`,
+        FL_I18N.L("AUCTIONS_DONATE", { MONEY: money(n) }),
         () => {
           state.money -= n;
           a.gala = year();
@@ -521,26 +521,26 @@
           if (state.stats) state.stats.Happiness = clampN((Number(state.stats.Happiness) || 50) + hap, 0, 100);
           const f = state.futbol;
           if (f && f.active) f.fame = clampN((f.fame || 0) + [1, 2, 4, 7][i], 0, 100);
-          if (i >= 1) ART().push({ id: uid(), kind: "art", name: "Gala donor piece", artist: pick(ARTISTS), img: ART_IMG, value: Math.round(n * 0.4), col: false, fake: false });
+          if (i >= 1) ART().push({ id: uid(), kind: "art", name: L("AUCTIONS_GALA_DONOR_PIECE"), artist: pick(ARTISTS), img: ART_IMG, value: Math.round(n * 0.4), col: false, fake: false });
           if (typeof renderStats === "function") renderStats();
-          sayIt(`I paid ${money(n)} at a charity gala auction.`);
+          sayIt(L("AUCTIONS_I_PAID_AT_A_CHARITY", { MONEY: money(n) }));
           notice(
-            "Charity gala",
-            TR("You overpaid on purpose. The room applauds.") +
-              (i >= 1 ? " <span>You take home a piece worth about 40% of what you gave.</span>" : "") +
-              ` <span>Happiness +${hap}.</span>`,
+            L("AUCTIONS_CHARITY_GALA"),
+            TR(L("AUCTIONS_YOU_OVERPAID_ON_PURPOSE_THE")) +
+              (i >= 1 ? ` <span>${FL_I18N.L("AUCTIONS_YOU_TAKE_HOME_A_PIECE")}</span>` : "") +
+              ` <span>${FL_I18N.L("AUCTIONS_HAPPINESS", { HAP: hap })}</span>`,
             () => openAuctions(),
             true,
           );
         },
       ]);
-    choices.push(["Leave early", () => openAuctions()]);
-    jCard({ tag: "Charity", iconSrc: "emoji/1f3a9.png", title: "Charity Gala", lead: "A black-tie benefit auction. Everybody pays far more than things are worth, and everybody wants to be seen doing it.", choices });
+    choices.push([L("FAMILY_DRAMA_LEAVE_EARLY"), () => openAuctions()]);
+    jCard({ tag: FL_I18N.L("SPEND_EVENTS_CHARITY"), iconSrc: "emoji/1f3a9.png", title: L("AUCTIONS_CHARITY_GALA_2"), lead: L("AUCTIONS_A_BLACK_TIE_BENEFIT_AUCTION"), choices });
   }
 
   // ------------------------------------------------------------------ $SILLY, the memecoin that always rugs
   const SILLY = () => (Array.isArray(state.silly) ? state.silly : (state.silly = []));
-  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const MONTHS = [FL_I18N.L("SOCIAL_ACCOUNTS_JANUARY"), FL_I18N.L("SOCIAL_ACCOUNTS_FEBRUARY"), FL_I18N.L("SOCIAL_ACCOUNTS_MARCH"), FL_I18N.L("SOCIAL_ACCOUNTS_APRIL"), FL_I18N.L("SOCIAL_ACCOUNTS_MAY"), FL_I18N.L("SOCIAL_ACCOUNTS_JUNE"), FL_I18N.L("SOCIAL_ACCOUNTS_JULY"), FL_I18N.L("SOCIAL_ACCOUNTS_AUGUST"), FL_I18N.L("SOCIAL_ACCOUNTS_SEPTEMBER"), FL_I18N.L("SOCIAL_ACCOUNTS_OCTOBER"), FL_I18N.L("SOCIAL_ACCOUNTS_NOVEMBER"), FL_I18N.L("SOCIAL_ACCOUNTS_DECEMBER")];
   const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
   const randomDate = () => `${pick(MONTHS)} ${ordinal(ri(1, 28))}`;
 
@@ -551,26 +551,26 @@
     const choices = tiers
       .filter((n) => state.money >= n)
       .map((n) => [
-        `Ape in with ${money(n)}`,
+        L("AUCTIONS_APE_IN_WITH", { MONEY: money(n) }),
         () => {
           state.money -= n;
           SILLY().push({ amt: n, year: year() });
           if (typeof renderStats === "function") renderStats();
-          sayIt(`I invested ${money(n)} in $SILLY.`);
-          notice("$SILLY", `You bought ${money(n)} of $SILLY. The chart is vertical and the group chat is losing it. To the moon.`, () => openAuctions(), true);
+          sayIt(L("AUCTIONS_I_INVESTED_IN_SILLY", { MONEY: money(n) }));
+          notice("$SILLY", L("AUCTIONS_YOU_BOUGHT_OF_SILLY_THE", { MONEY: money(n) }), () => openAuctions(), true);
         },
       ]);
-    choices.push(["Don't be silly", () => openAuctions()]);
+    choices.push([L("AUCTIONS_DON_T_BE_SILLY"), () => openAuctions()]);
     jCard({
-      tag: "Memecoin",
+      tag: FL_I18N.L("AUCTIONS_MEMECOIN"),
       iconSrc: "freelife/penguin1.png",
-      title: "$SILLY - Silly Penguin",
-      lead: "A cartoon penguin with a crown made of fish. Up 1,240% this week. The whitepaper is one emoji. Not financial advice.",
+      title: L("AUCTIONS_SILLY_SILLY_PENGUIN"),
+      lead: L("AUCTIONS_A_CARTOON_PENGUIN_WITH_A"),
       rows: [
         ["24h change", "+1,240%"],
-        ["Holders", "412,000"],
-        ["Dev team", "1 anonymous penguin"],
-        ["Your bag", held ? money(held) : "none"],
+        [FL_I18N.L("AUCTIONS_HOLDERS"), "412,000"],
+        [L("AUCTIONS_DEV_TEAM"), L("AUCTIONS_1_ANONYMOUS_PENGUIN")],
+        [L("AUCTIONS_YOUR_BAG"), held ? money(held) : "none"],
       ],
       choices,
     });
@@ -582,19 +582,19 @@
     state.silly = SILLY().filter((p) => p.year >= year());
     const amt = bags.reduce((s, p) => s + p.amt, 0);
     const date = randomDate();
-    sayIt(`My $SILLY investment went to zero.`);
+    sayIt(L("AUCTIONS_MY_SILLY_INVESTMENT_WENT_TO"));
     later(() =>
       jCard({
-        tag: "Memecoin",
+        tag: FL_I18N.L("AUCTIONS_MEMECOIN"),
         iconSrc: "freelife/penguin1.png",
         title: "$SILLY",
-        lead: `You invested ${money(amt)} in $SILLY. The developer stopped updating it on ${date}. Your investment is now worth $0.00.`,
+        lead: L("AUCTIONS_YOU_INVESTED_IN_SILLY_THE", { MONEY: money(amt), DATE: date }),
         rows: [
-          ["Invested", money(amt)],
-          ["Change", "-999%"],
-          ["Now worth", "$0.00"],
+          [FL_I18N.L("INVEST_INVESTED"), money(amt)],
+          [FL_I18N.L("AUCTIONS_CHANGE"), "-999%"],
+          [L("AUCTIONS_NOW_WORTH"), "$0.00"],
         ],
-        choices: [["Ouch", () => {}]],
+        choices: [[FL_I18N.L("RELATIONSHIPS_AND_OUCH"), () => {}]],
       }),
     );
   }
@@ -604,53 +604,53 @@
     const a = A();
     if (state.chess && state.chess.champion && !a.board) {
       a.board = true;
-      ART().push({ id: uid(), kind: "board", name: "World Championship board", artist: "Chess", img: "emoji/265f-fe0f.png", value: Math.round(150000 * ifx()), col: true, fake: false });
-      sayIt("The board from my World Championship match was added to my auction collection.");
+      ART().push({ id: uid(), kind: "board", name: L("AUCTIONS_WORLD_CHAMPIONSHIP_BOARD"), artist: FL_I18N.L("AUCTIONS_CHESS"), img: "emoji/265f-fe0f.png", value: Math.round(150000 * ifx()), col: true, fake: false });
+      sayIt(L("AUCTIONS_THE_BOARD_FROM_MY_WORLD"));
     }
   }
 
   function openAuctions() {
     if (typeof screen === "undefined" || typeof sList === "undefined") return;
-    if (state.prison) return notice("Auction House", "You can't attend an auction from prison.", null, true);
+    if (state.prison) return notice(L("AUCTIONS_AUCTION_HOUSE"), L("AUCTIONS_YOU_CAN_T_ATTEND_AN"), null, true);
     claimBoard();
     const a = ensureLots();
     snd("choice");
-    sTitle.textContent = "AUCTIONS";
+    sTitle.textContent = FL_I18N.L("AUCTIONS_AUCTIONS");
     if (typeof sSub !== "undefined" && sSub && sSub.style) sSub.style.display = "none";
     sBack.innerHTML = back();
     sBack.onclick = () => typeof openShopping === "function" && openShopping();
-    const status = { open: "Open for bids", won: "Won", lost: "Lost", passed: "Withdrawn", withdrawn: "Withdrawn" };
+    const status = { open: L("AUCTIONS_OPEN_FOR_BIDS"), won: FL_I18N.L("SERIAL_KILLER_WON"), lost: FL_I18N.L("MINING_AND_LOST"), passed: FL_I18N.L("INVEST_WITHDRAWN"), withdrawn: FL_I18N.L("INVEST_WITHDRAWN") };
     const col = collection();
     const pv = provenance();
     const rivalRows = RIVALS.filter((r) => rv(r.id).beat || rv(r.id).lost)
       .map((r) => {
         const s = rv(r.id);
-        return `<div class="row dis"><img src="emoji/1f528.png" alt=""><div class="t"><b>${esc(r.n)}</b><span>${esc(r.t)} · beat you ${s.beat}x · you beat ${s.lost}x${s.heat >= 0.12 ? " · wants revenge" : ""}</span></div></div>`;
+        return `<div class="row dis"><img src="emoji/1f528.png" alt=""><div class="t"><b>${esc(r.n)}</b><span>${FL_I18N.L("AUCTIONS_BEAT_YOU_X_YOU_BEAT", { ESC: esc(r.t), BEAT: s.beat, LOST: s.lost, VALUE: s.heat >= 0.12 ? FL_I18N.L("AUCTIONS_WANTS_REVENGE") : "" })}</span></div></div>`;
       })
       .join("");
     sList.innerHTML =
-      `<div class="sec">${year()} catalogue</div>` +
+      `<div class="sec">${FL_I18N.L("AUCTIONS_CATALOGUE", { YEAR: year() })}</div>` +
       a.lots
         .map(
           (l, i) =>
-            `<div class="row${l.status === "open" ? "" : " dis"}" data-auc="${i}"><img src="${l.img}" alt=""><div class="t"><b>${esc(l.name)}</b><span>${esc(l.label)} · est. ${money(l.value)} · ${status[l.status] || ""}</span></div>${l.status === "open" ? chev() : ""}</div>`,
+            `<div class="row${l.status === "open" ? "" : " dis"}" data-auc="${i}"><img src="${l.img}" alt=""><div class="t"><b>${esc(l.name)}</b><span>${FL_I18N.L("AUCTIONS_EST", { ESC: esc(l.label), MONEY: money(l.value), STATUS: status[l.status] || "" })}</span></div>${l.status === "open" ? chev() : ""}</div>`,
         )
         .join("") +
-      `<div class="sec">Your collection (sell at auction)</div>` +
+      `<div class="sec">${FL_I18N.L("AUCTIONS_YOUR_COLLECTION_SELL_AT_AUCTION")}</div>` +
       (col.length
         ? col
             .map(
               (c, i) =>
-                `<div class="row" data-sell="${i}"><img src="${c.img}" alt=""><div class="t"><b>${esc(c.name)}</b><span>${c.unappr ? "Unappraised" : "est. " + money(c.est)}${c.est && pv.mult > 1.1 ? ` · with provenance ~${money(c.est * pv.mult)}` : ""}</span></div>${chev()}</div>`,
+                `<div class="row" data-sell="${i}"><img src="${c.img}" alt=""><div class="t"><b>${esc(c.name)}</b><span>${c.unappr ? FL_I18N.L("AUCTIONS_UNAPPRAISED") : "est. " + money(c.est)}${c.est && pv.mult > 1.1 ? FL_I18N.L("AUCTIONS_WITH_PROVENANCE", { MONEY: money(c.est * pv.mult) }) : ""}</span></div>${chev()}</div>`,
             )
             .join("")
-        : `<div class="row dis"><img src="${ART_IMG}" alt=""><div class="t"><b>Nothing to consign</b><span>Cars, jewels and art you own show up here</span></div></div>`) +
-      `<div class="sec">Hot tokens</div>` +
-      `<div class="row" id="flSilly"><img src="freelife/penguin1.png" alt=""><div class="t"><b>$SILLY - Silly Penguin</b><span>Memecoin · up 1,240% this week${SILLY().length ? ` · your bag: ${money(SILLY().reduce((s, p) => s + p.amt, 0))}` : ""}</span></div>${chev()}</div>` +
-      `<div class="sec">Events</div>` +
-      `<div class="row" id="flGala"><img src="emoji/1f3a9.png" alt=""><div class="t"><b>Charity gala</b><span>${a.gala === year() ? "Attended this year" : "Pay too much for a good cause"}</span></div>${chev()}</div>` +
-      (rivalRows ? `<div class="sec">Rivals</div>${rivalRows}` : "") +
-      `<div class="mm-foot" style="padding:10px 14px;text-align:left">New catalogue every year. Buyer's premium 10-25%. Fakes are real: authenticate expensive lots. Collectibles move with the market (and bubbles pop).</div>`;
+        : `<div class="row dis"><img src="${ART_IMG}" alt=""><div class="t"><b>${FL_I18N.L("AUCTIONS_NOTHING_TO_CONSIGN")}</b><span>${FL_I18N.L("AUCTIONS_CARS_JEWELS_AND_ART_YOU")}</span></div></div>`) +
+      `<div class="sec">${FL_I18N.L("AUCTIONS_HOT_TOKENS")}</div>` +
+      `<div class="row" id="flSilly"><img src="freelife/penguin1.png" alt=""><div class="t"><b>${FL_I18N.L("AUCTIONS_SILLY_SILLY_PENGUIN")}</b><span>${FL_I18N.L("AUCTIONS_MEMECOIN_UP_1_240_THIS", { VALUE: SILLY().length ? FL_I18N.L("AUCTIONS_YOUR_BAG_2", { MONEY: money(SILLY().reduce((s, p) => s + p.amt, 0)) }) : "" })}</span></div>${chev()}</div>` +
+      `<div class="sec">${FL_I18N.L("AUCTIONS_EVENTS")}</div>` +
+      `<div class="row" id="flGala"><img src="emoji/1f3a9.png" alt=""><div class="t"><b>${FL_I18N.L("AUCTIONS_CHARITY_GALA")}</b><span>${a.gala === year() ? L("AUCTIONS_ATTENDED_THIS_YEAR") : L("AUCTIONS_PAY_TOO_MUCH_FOR_A")}</span></div>${chev()}</div>` +
+      (rivalRows ? `<div class="sec">${FL_I18N.L("AUCTIONS_RIVALS")}</div>${rivalRows}` : "") +
+      `<div class="mm-foot" style="padding:10px 14px;text-align:left">${FL_I18N.L("AUCTIONS_NEW_CATALOGUE_EVERY_YEAR_BUYER")}</div>`;
     sList.querySelectorAll("[data-auc]").forEach((el) => {
       if (el.classList.contains("dis")) return;
       el.onclick = () => {
@@ -697,13 +697,13 @@
     if (r < 0.05) {
       artMove *= 0.65;
       carMove = 0.78;
-      sayIt("A financial crisis hit the collectibles market: art and hypercars dropped hard.");
+      sayIt(L("AUCTIONS_A_FINANCIAL_CRISIS_HIT_THE"));
     } else if (r < 0.09) {
       artMove *= 0.8;
-      sayIt("An art-world scandal dragged auction prices down.");
+      sayIt(L("AUCTIONS_AN_ART_WORLD_SCANDAL_DRAGGED"));
     } else if (r < 0.14) {
       carMove = 1.25;
-      sayIt("A hypercar boom pushed collectible prices up.");
+      sayIt(L("AUCTIONS_A_HYPERCAR_BOOM_PUSHED_COLLECTIBLE"));
     }
     a.mkt.art = Math.max(0.3, (a.mkt.art || 1) * artMove);
     for (const c of state.cars || []) if (c.collectible) c.price = Math.round(c.price * carMove);
@@ -717,15 +717,15 @@
         b.done = y;
         factor = 0.02;
         b.mult = 0.02;
-        sayIt("The digital-collectibles bubble burst. Everything is worth almost nothing.");
+        sayIt(L("AUCTIONS_THE_DIGITAL_COLLECTIBLES_BUBBLE_BURST"));
       } else {
         factor = 1.6 + rnd() * 1.0;
         b.mult = (b.mult || 1) * factor;
-        if (y === b.start + 1) sayIt("Digital collectibles are going crazy: prices doubled again.");
+        if (y === b.start + 1) sayIt(L("AUCTIONS_DIGITAL_COLLECTIBLES_ARE_GOING_CRAZY"));
       }
     } else if (!(b && b.done && y - b.done < 10) && rnd() < 0.05) {
       a.bubble = { active: true, start: y, pop: y + ri(2, 4), mult: 1 };
-      sayIt("Everybody is talking about digital collectibles. The auction house is listing them.");
+      sayIt(L("AUCTIONS_EVERYBODY_IS_TALKING_ABOUT_DIGITAL"));
     }
     for (const p of ART()) {
       if (p.kind === "nft") p.value = Math.round(p.value * factor);
@@ -741,39 +741,39 @@
   }
 
   function atticEvent() {
-    const p = { id: uid(), kind: "art", name: "Painting from the attic", artist: "Unknown", img: ART_IMG, value: appraise("attic"), col: true, fake: false, unappr: true };
+    const p = { id: uid(), kind: "art", name: L("AUCTIONS_PAINTING_FROM_THE_ATTIC"), artist: FL_I18N.L("JOBS_AND_UNKNOWN"), img: ART_IMG, value: appraise("attic"), col: true, fake: false, unappr: true };
     ART().push(p);
-    sayIt("A distant relative left me a painting in the attic.");
-    notice("A painting in the attic", "A distant relative left you an old painting. Nobody knows if it's a masterpiece or a flea-market special. Take it to the Auction House for an appraisal.", null, true);
+    sayIt(L("AUCTIONS_A_DISTANT_RELATIVE_LEFT_ME"));
+    notice(L("AUCTIONS_A_PAINTING_IN_THE_ATTIC"), L("AUCTIONS_A_DISTANT_RELATIVE_LEFT_YOU"), null, true);
   }
   function garageEvent() {
-    const p = { id: uid(), kind: "art", name: "Garage sale find", artist: "Unknown", img: ART_IMG, value: appraise("garage"), col: true, fake: false, unappr: true };
+    const p = { id: uid(), kind: "art", name: L("AUCTIONS_GARAGE_SALE_FIND"), artist: FL_I18N.L("JOBS_AND_UNKNOWN"), img: ART_IMG, value: appraise("garage"), col: true, fake: false, unappr: true };
     ART().push(p);
-    sayIt("I found something odd at a garage sale.");
-    notice("Garage sale find", "You bought a strange old piece for a few dollars. The Auction House can tell you what it's really worth.", null, true);
+    sayIt(L("AUCTIONS_I_FOUND_SOMETHING_ODD_AT"));
+    notice(L("AUCTIONS_GARAGE_SALE_FIND"), L("AUCTIONS_YOU_BOUGHT_A_STRANGE_OLD"), null, true);
   }
   function judgeEvent() {
     const value = Math.round(ri(40000, 250000) * ifx());
     jCard({
-      tag: "Court",
+      tag: FL_I18N.L("BUSINESSES_AND_COURT"),
       iconSrc: ART_IMG,
-      title: "A very generous litigant",
-      lead: "A litigant in front of your bench sends a painting to your chambers 'as a gift'. It is worth a fortune and it is obviously not a gift.",
-      rows: [["Painting value", money(value)]],
+      title: L("AUCTIONS_A_VERY_GENEROUS_LITIGANT"),
+      lead: L("AUCTIONS_A_LITIGANT_IN_FRONT_OF"),
+      rows: [[L("AUCTIONS_PAINTING_VALUE"), money(value)]],
       choices: [
         [
-          "Accept the painting",
+          L("AUCTIONS_ACCEPT_THE_PAINTING"),
           () => {
-            ART().push({ id: uid(), kind: "art", name: "The generous gift", artist: pick(ARTISTS), img: ART_IMG, value, col: true, fake: false, bribe: true });
-            sayIt("I accepted a painting from a litigant.");
+            ART().push({ id: uid(), kind: "art", name: L("AUCTIONS_THE_GENEROUS_GIFT"), artist: pick(ARTISTS), img: ART_IMG, value, col: true, fake: false, bribe: true });
+            sayIt(L("AUCTIONS_I_ACCEPTED_A_PAINTING_FROM"));
             if (rnd() < 0.25) {
               if (state.stats) state.stats.Happiness = clampN((Number(state.stats.Happiness) || 50) - 12, 0, 100);
-              notice("Scandal", "A reporter noticed the painting. The press is asking questions and your nights are no longer calm.", null, true);
+              notice(FL_I18N.L("BIZEMPIRE_SCANDAL"), L("AUCTIONS_A_REPORTER_NOTICED_THE_PAINTING"), null, true);
             }
             if (typeof renderStats === "function") renderStats();
           },
         ],
-        ["Send it back", () => sayIt("I returned a painting a litigant tried to give me.")],
+        [L("CRIME_AND_SEND_IT_BACK"), () => sayIt(L("AUCTIONS_I_RETURNED_A_PAINTING_A"))],
       ],
     });
   }
@@ -803,7 +803,7 @@
           if (e && typeof log !== "undefined" && log.lastElementChild) {
             log.lastElementChild.insertAdjacentHTML(
               "beforeend",
-              `<p>My family put ${e.n} of my things up for auction and raised ${money(e.total)}.${e.pv.mult > 1.1 ? " My name made everything sell for more." : ""}</p>`,
+              `<p>${FL_I18N.L("AUCTIONS_MY_FAMILY_PUT_OF_MY", { N: e.n, MONEY: money(e.total), VALUE: e.pv.mult > 1.1 ? FL_I18N.L("AUCTIONS_MY_NAME_MADE_EVERYTHING_SELL") : "" })}</p>`,
             );
           }
         }
@@ -822,7 +822,7 @@
     const n = locked ? 0 : ensureLots().lots.filter((l) => l.status === "open").length;
     sList.insertAdjacentHTML(
       "beforeend",
-      `<div class="sec">Auctions</div><div class="row${locked ? " dis" : ""}" id="flAucRow"><img src="emoji/1f528.png" alt=""><div class="t"><b>Auction House</b><span>${locked ? "You must be 18 to bid" : `${n} lots this year · bid, sell, invest`}</span></div>${locked ? "" : chev()}</div>`,
+      `<div class="sec">${FL_I18N.L("AUCTIONS_AUCTIONS_2")}</div><div class="row${locked ? " dis" : ""}" id="flAucRow"><img src="emoji/1f528.png" alt=""><div class="t"><b>${FL_I18N.L("AUCTIONS_AUCTION_HOUSE")}</b><span>${locked ? L("AUCTIONS_YOU_MUST_BE_18_TO") : L("AUCTIONS_LOTS_THIS_YEAR_BID_SELL", { N: n })}</span></div>${locked ? "" : chev()}</div>`,
     );
     const row = document.getElementById("flAucRow");
     if (row && !locked) row.onclick = () => openAuctions();

@@ -41,38 +41,38 @@
   // ------------------------------------------------------------------ definitions
   const LIC = [
     {
-      id: "car", name: "Driver's License", icon: "cars/ui-license-car.png", builtin: true,
-      uses: "Buy and drive cars.",
+      id: "car", name: L("LICENSES_DRIVER_S_LICENSE"), icon: "cars/ui-license-car.png", builtin: true,
+      uses: L("LICENSES_BUY_AND_DRIVE_CARS"),
     },
     {
-      id: "motorcycle", name: "Motorcycle License", icon: "emoji/1f3cd-fe0f.png", age: 16, fee: 150, req: ["car"],
-      written: { n: 8, pass: 6 }, uses: "Buy sport bikes.",
-      prac: { title: "Emergency braking", text: "Stop the bike inside the green zone. Three runs, two clean stops to pass.", rounds: 3, need: 2, zone: 0.28, speed: 0.9 },
+      id: "motorcycle", name: L("LICENSES_MOTORCYCLE_LICENSE"), icon: "emoji/1f3cd-fe0f.png", age: 16, fee: 150, req: ["car"],
+      written: { n: 8, pass: 6 }, uses: L("LICENSES_BUY_SPORT_BIKES"),
+      prac: { title: L("LICENSES_EMERGENCY_BRAKING"), text: L("LICENSES_STOP_THE_BIKE_INSIDE_THE"), rounds: 3, need: 2, zone: 0.28, speed: 0.9 },
     },
     {
-      id: "cdl", name: "Commercial License (CDL)", icon: "emoji/1f69a.png", age: 21, fee: 400, req: ["car"],
-      written: { n: 10, pass: 8 }, uses: "Bus, truck, taxi and limo driver jobs.",
-      prac: { title: "Reverse parking", text: "Back the rig into the bay: stop the marker in the green zone. Four attempts, three to pass.", rounds: 4, need: 3, zone: 0.22, speed: 1.0 },
+      id: "cdl", name: L("LICENSES_COMMERCIAL_LICENSE_CDL"), icon: "emoji/1f69a.png", age: 21, fee: 400, req: ["car"],
+      written: { n: 10, pass: 8 }, uses: L("LICENSES_BUS_TRUCK_TAXI_AND_LIMO"),
+      prac: { title: L("LICENSES_REVERSE_PARKING"), text: L("LICENSES_BACK_THE_RIG_INTO_THE"), rounds: 4, need: 3, zone: 0.22, speed: 1.0 },
     },
     {
-      id: "boat", name: "Boat Captain License", icon: "emoji/1f6a4.png", age: 16, fee: 300, req: [],
-      written: { n: 8, pass: 6 }, uses: "Buy boats and yachts.",
-      prac: { title: "Docking", text: "Slide the boat into the slip without touching the pier. Three tries, two to pass.", rounds: 3, need: 2, zone: 0.26, speed: 0.8 },
+      id: "boat", name: L("LICENSES_BOAT_CAPTAIN_LICENSE"), icon: "emoji/1f6a4.png", age: 16, fee: 300, req: [],
+      written: { n: 8, pass: 6 }, uses: L("LICENSES_BUY_BOATS_AND_YACHTS"),
+      prac: { title: FL_I18N.L("LICENSES_DOCKING"), text: L("LICENSES_SLIDE_THE_BOAT_INTO_THE"), rounds: 3, need: 2, zone: 0.26, speed: 0.8 },
     },
     {
-      id: "pilot", name: "Private Pilot License", icon: "emoji/2708-fe0f.png", age: 17, fee: 12000, req: [],
-      written: { n: 12, pass: 10 }, uses: "Buy airplanes.",
-      prac: { title: "Landing", text: "Touch down in the green zone. Five landings, four must be good.", rounds: 5, need: 4, zone: 0.18, speed: 1.1 },
+      id: "pilot", name: L("LICENSES_PRIVATE_PILOT_LICENSE"), icon: "emoji/2708-fe0f.png", age: 17, fee: 12000, req: [],
+      written: { n: 12, pass: 10 }, uses: L("LICENSES_BUY_AIRPLANES"),
+      prac: { title: FL_I18N.L("LICENSES_LANDING"), text: L("LICENSES_TOUCH_DOWN_IN_THE_GREEN"), rounds: 5, need: 4, zone: 0.18, speed: 1.1 },
     },
     {
-      id: "heli", name: "Helicopter License", icon: "emoji/1f681.png", age: 18, fee: 20000, req: ["pilot"],
-      written: { n: 10, pass: 8 }, uses: "Buy helicopters.",
-      prac: { title: "Hover & land", text: "Hold the hover and settle on the pad. Five attempts, four must be good.", rounds: 5, need: 4, zone: 0.16, speed: 1.2 },
+      id: "heli", name: L("LICENSES_HELICOPTER_LICENSE"), icon: "emoji/1f681.png", age: 18, fee: 20000, req: ["pilot"],
+      written: { n: 10, pass: 8 }, uses: L("LICENSES_BUY_HELICOPTERS"),
+      prac: { title: L("LICENSES_HOVER_LAND"), text: L("LICENSES_HOLD_THE_HOVER_AND_SETTLE"), rounds: 5, need: 4, zone: 0.16, speed: 1.2 },
     },
     {
-      id: "firearm", name: "Firearm Permit", icon: "emoji/1f52b.png", age: 21, fee: 350, req: [], felony: true,
-      written: { n: 8, pass: 7 }, uses: "Buy guns legally at the gun store.",
-      prac: { title: "Range test", text: "Hit the target as it sweeps past. Five shots, four must land.", rounds: 5, need: 4, zone: 0.24, speed: 1.1 },
+      id: "firearm", name: L("LICENSES_FIREARM_PERMIT"), icon: "emoji/1f52b.png", age: 21, fee: 350, req: [], felony: true,
+      written: { n: 8, pass: 7 }, uses: L("LICENSES_BUY_GUNS_LEGALLY_AT_THE"),
+      prac: { title: L("LICENSES_RANGE_TEST"), text: L("LICENSES_HIT_THE_TARGET_AS_IT"), rounds: 5, need: 4, zone: 0.24, speed: 1.1 },
     },
   ];
   const byId = (id) => LIC.find((l) => l.id === id);
@@ -80,78 +80,78 @@
   // [question, correct answer, ...wrong answers]
   const Q = {
     motorcycle: [
-      ["Which gear should you wear for the best protection?", "A helmet, gloves, jacket and boots", "A helmet only", "Sunglasses and a t-shirt"],
-      ["In the rain, you should...", "Brake earlier and smoother", "Brake harder", "Ride faster to get out of it"],
-      ["Which brake gives most of the stopping power?", "The front brake", "The rear brake", "Both are exactly the same"],
-      ["How do you take a curve safely?", "Slow down before it, then accelerate through", "Brake hard in the middle of it", "Lean as little as possible and go fast"],
-      ["The safest lane position is usually...", "Where drivers can see you in their mirrors", "Right on the white line", "Hiding behind a big truck"],
-      ["What is a blind spot?", "An area the driver cannot see in the mirrors", "A broken light", "A tunnel"],
-      ["Before every ride you should...", "Check tires, brakes, lights and chain", "Only fill the tank", "Warm the engine for an hour"],
-      ["Another driver cuts in front of you. You should...", "Stay calm and increase your distance", "Chase them", "Honk for a full minute"],
-      ["When is it safe to ride with no helmet?", "Never", "In your own street", "At low speed"],
-      ["Gravel on a corner is dangerous because...", "Tires lose grip", "It makes noise", "It is too bright"],
+      [L("LICENSES_WHICH_GEAR_SHOULD_YOU_WEAR"), L("LICENSES_A_HELMET_GLOVES_JACKET_AND"), L("LICENSES_A_HELMET_ONLY"), L("LICENSES_SUNGLASSES_AND_A_T_SHIRT")],
+      [L("LICENSES_IN_THE_RAIN_YOU_SHOULD"), L("LICENSES_BRAKE_EARLIER_AND_SMOOTHER"), L("LICENSES_BRAKE_HARDER"), L("LICENSES_RIDE_FASTER_TO_GET_OUT")],
+      [L("LICENSES_WHICH_BRAKE_GIVES_MOST_OF"), L("LICENSES_THE_FRONT_BRAKE"), L("LICENSES_THE_REAR_BRAKE"), L("LICENSES_BOTH_ARE_EXACTLY_THE_SAME")],
+      [L("LICENSES_HOW_DO_YOU_TAKE_A"), L("LICENSES_SLOW_DOWN_BEFORE_IT_THEN"), L("LICENSES_BRAKE_HARD_IN_THE_MIDDLE"), L("LICENSES_LEAN_AS_LITTLE_AS_POSSIBLE")],
+      [L("LICENSES_THE_SAFEST_LANE_POSITION_IS"), L("LICENSES_WHERE_DRIVERS_CAN_SEE_YOU"), L("LICENSES_RIGHT_ON_THE_WHITE_LINE"), L("LICENSES_HIDING_BEHIND_A_BIG_TRUCK")],
+      [L("LICENSES_WHAT_IS_A_BLIND_SPOT"), L("LICENSES_AN_AREA_THE_DRIVER_CANNOT"), L("LICENSES_A_BROKEN_LIGHT"), L("LICENSES_A_TUNNEL")],
+      [L("LICENSES_BEFORE_EVERY_RIDE_YOU_SHOULD"), L("LICENSES_CHECK_TIRES_BRAKES_LIGHTS_AND"), L("LICENSES_ONLY_FILL_THE_TANK"), L("LICENSES_WARM_THE_ENGINE_FOR_AN")],
+      [L("LICENSES_ANOTHER_DRIVER_CUTS_IN_FRONT"), L("LICENSES_STAY_CALM_AND_INCREASE_YOUR"), L("KID_EVENTS_CHASE_THEM"), L("LICENSES_HONK_FOR_A_FULL_MINUTE")],
+      [L("LICENSES_WHEN_IS_IT_SAFE_TO"), FL_I18N.L("GARAGE_NEVER"), L("LICENSES_IN_YOUR_OWN_STREET"), L("LICENSES_AT_LOW_SPEED")],
+      [L("LICENSES_GRAVEL_ON_A_CORNER_IS"), L("LICENSES_TIRES_LOSE_GRIP"), L("LICENSES_IT_MAKES_NOISE"), L("LICENSES_IT_IS_TOO_BRIGHT")],
     ],
     cdl: [
-      ["A loaded truck needs a stopping distance that is...", "Much longer than a car's", "The same as a car's", "Shorter than a car's"],
-      ["Before a long trip you must...", "Do a pre-trip inspection", "Skip it if you are late", "Only check the radio"],
-      ["Driving hours are limited to...", "Prevent fatigue", "Save fuel", "Reduce paperwork"],
-      ["What is the 'no zone' around a truck?", "Blind spots where cars cannot be seen", "A parking area", "A speed trap"],
-      ["On a long downhill you should...", "Use a lower gear and engine braking", "Ride the brakes the whole way", "Shift to neutral"],
-      ["When turning right with a long trailer...", "Swing wide so the trailer clears the corner", "Turn as tight as a car", "Use the left lane"],
-      ["Air brakes need to be checked for...", "Pressure and leaks", "Colour", "Noise from the radio"],
-      ["Overloading a truck...", "Increases braking distance and is illegal", "Saves trips and is fine", "Only matters on highways"],
-      ["Placing warning triangles after a breakdown is meant to...", "Warn other drivers", "Mark your parking spot", "Cool the engine"],
-      ["Cargo should be secured because...", "Loose loads shift and cause crashes", "It looks professional", "It lowers fuel use"],
+      [L("LICENSES_A_LOADED_TRUCK_NEEDS_A"), L("LICENSES_MUCH_LONGER_THAN_A_CAR"), L("LICENSES_THE_SAME_AS_A_CAR"), L("LICENSES_SHORTER_THAN_A_CAR_S")],
+      [L("LICENSES_BEFORE_A_LONG_TRIP_YOU"), L("LICENSES_DO_A_PRE_TRIP_INSPECTION"), L("LICENSES_SKIP_IT_IF_YOU_ARE"), L("LICENSES_ONLY_CHECK_THE_RADIO")],
+      [L("LICENSES_DRIVING_HOURS_ARE_LIMITED_TO"), L("LICENSES_PREVENT_FATIGUE"), L("LICENSES_SAVE_FUEL"), L("LICENSES_REDUCE_PAPERWORK")],
+      [L("LICENSES_WHAT_IS_THE_NO_ZONE"), L("LICENSES_BLIND_SPOTS_WHERE_CARS_CANNOT"), L("LICENSES_A_PARKING_AREA"), L("LICENSES_A_SPEED_TRAP")],
+      [L("LICENSES_ON_A_LONG_DOWNHILL_YOU"), L("LICENSES_USE_A_LOWER_GEAR_AND"), L("LICENSES_RIDE_THE_BRAKES_THE_WHOLE"), L("LICENSES_SHIFT_TO_NEUTRAL")],
+      [L("LICENSES_WHEN_TURNING_RIGHT_WITH_A"), L("LICENSES_SWING_WIDE_SO_THE_TRAILER"), L("LICENSES_TURN_AS_TIGHT_AS_A"), L("LICENSES_USE_THE_LEFT_LANE")],
+      [L("LICENSES_AIR_BRAKES_NEED_TO_BE"), L("LICENSES_PRESSURE_AND_LEAKS"), FL_I18N.L("LICENSES_COLOUR"), L("LICENSES_NOISE_FROM_THE_RADIO")],
+      [L("LICENSES_OVERLOADING_A_TRUCK"), L("LICENSES_INCREASES_BRAKING_DISTANCE_AND_IS"), L("LICENSES_SAVES_TRIPS_AND_IS_FINE"), L("LICENSES_ONLY_MATTERS_ON_HIGHWAYS")],
+      [L("LICENSES_PLACING_WARNING_TRIANGLES_AFTER_A"), L("LICENSES_WARN_OTHER_DRIVERS"), L("LICENSES_MARK_YOUR_PARKING_SPOT"), L("LICENSES_COOL_THE_ENGINE")],
+      [L("LICENSES_CARGO_SHOULD_BE_SECURED_BECAUSE"), L("LICENSES_LOOSE_LOADS_SHIFT_AND_CAUSE"), L("LICENSES_IT_LOOKS_PROFESSIONAL"), L("LICENSES_IT_LOWERS_FUEL_USE")],
     ],
     boat: [
-      ["Two boats meet head-on. Each should...", "Steer to starboard (right)", "Steer to port (left)", "Stop and wait"],
-      ["The color of the starboard navigation light is...", "Green", "Red", "White"],
-      ["Everyone on board should wear...", "A life jacket", "A rain coat", "Gloves"],
-      ["Anchoring in a strong current, you should...", "Let out plenty of rope for the depth", "Use as little rope as possible", "Tie it to the engine"],
-      ["Who has the right of way, a sailboat or a motorboat?", "Usually the sailboat", "Always the motorboat", "Whoever is faster"],
-      ["Fuel fumes are dangerous because...", "They can explode", "They smell bad", "They corrode the paint"],
-      ["A red flag with a white diagonal stripe means...", "A diver is in the water", "A race is starting", "Free fish"],
-      ["When approaching a dock you should...", "Go slowly and use fenders", "Hit it at speed", "Cut the engine far away"],
-      ["What is your wake?", "The waves your boat leaves behind", "A boat race", "The fog"],
-      ["Before you leave the dock you should check...", "The weather and the fuel", "The latest news", "Only the radio"],
+      [L("LICENSES_TWO_BOATS_MEET_HEAD_ON"), L("LICENSES_STEER_TO_STARBOARD_RIGHT"), L("LICENSES_STEER_TO_PORT_LEFT"), L("LICENSES_STOP_AND_WAIT")],
+      [L("LICENSES_THE_COLOR_OF_THE_STARBOARD"), FL_I18N.L("JOBS_AND_GREEN"), FL_I18N.L("MARKET_HORSES_RED"), FL_I18N.L("AVATAR_AND_WHITE")],
+      [L("LICENSES_EVERYONE_ON_BOARD_SHOULD_WEAR"), L("LICENSES_A_LIFE_JACKET"), L("LICENSES_A_RAIN_COAT"), FL_I18N.L("BANK_HEIST_GLOVES")],
+      [L("LICENSES_ANCHORING_IN_A_STRONG_CURRENT"), L("LICENSES_LET_OUT_PLENTY_OF_ROPE"), L("LICENSES_USE_AS_LITTLE_ROPE_AS"), L("LICENSES_TIE_IT_TO_THE_ENGINE")],
+      [L("LICENSES_WHO_HAS_THE_RIGHT_OF"), L("LICENSES_USUALLY_THE_SAILBOAT"), L("LICENSES_ALWAYS_THE_MOTORBOAT"), L("LICENSES_WHOEVER_IS_FASTER")],
+      [L("LICENSES_FUEL_FUMES_ARE_DANGEROUS_BECAUSE"), L("LICENSES_THEY_CAN_EXPLODE"), L("LICENSES_THEY_SMELL_BAD"), L("LICENSES_THEY_CORRODE_THE_PAINT")],
+      [L("LICENSES_A_RED_FLAG_WITH_A"), L("LICENSES_A_DIVER_IS_IN_THE"), L("LICENSES_A_RACE_IS_STARTING"), L("LICENSES_FREE_FISH")],
+      [L("LICENSES_WHEN_APPROACHING_A_DOCK_YOU"), L("LICENSES_GO_SLOWLY_AND_USE_FENDERS"), L("LICENSES_HIT_IT_AT_SPEED"), L("LICENSES_CUT_THE_ENGINE_FAR_AWAY")],
+      [L("LICENSES_WHAT_IS_YOUR_WAKE"), L("LICENSES_THE_WAVES_YOUR_BOAT_LEAVES"), L("LICENSES_A_BOAT_RACE"), L("LICENSES_THE_FOG")],
+      [L("LICENSES_BEFORE_YOU_LEAVE_THE_DOCK"), L("LICENSES_THE_WEATHER_AND_THE_FUEL"), L("LICENSES_THE_LATEST_NEWS"), L("LICENSES_ONLY_THE_RADIO")],
     ],
     pilot: [
-      ["What generates lift?", "Air flowing over the wings", "The engine alone", "The tail"],
-      ["The three axes of an aircraft are...", "Pitch, roll and yaw", "Up, down and sideways", "Speed, weight and fuel"],
-      ["A stall happens when...", "The wing exceeds its critical angle of attack", "The engine stops", "You fly too low"],
-      ["What do you do first in an engine failure?", "Fly the airplane: set best glide speed", "Call your family", "Climb at full power"],
-      ["Which has the right of way in flight?", "The aircraft with less maneuverability", "The faster aircraft", "The larger aircraft always"],
-      ["The runway number 27 means a heading of about...", "270 degrees", "27 degrees", "2.7 degrees"],
-      ["Cold dense air makes an airplane...", "Perform better", "Perform worse", "Fly slower in all cases"],
-      ["Carburetor ice is more likely when...", "It is humid and cool", "It is dry and hot", "It is very windy"],
-      ["Before takeoff you must always...", "Do a pre-flight inspection and checklist", "Warm up for an hour", "Skip the checklist"],
-      ["What does ATC stand for?", "Air traffic control", "Automatic turn compass", "Airport tax collector"],
-      ["Which instrument shows height above sea level?", "The altimeter", "The airspeed indicator", "The compass"],
-      ["If lost, the first thing to do is...", "Stay calm, climb and ask for help on the radio", "Turn off the radio", "Fly in circles quietly"],
+      [L("LICENSES_WHAT_GENERATES_LIFT"), L("LICENSES_AIR_FLOWING_OVER_THE_WINGS"), L("LICENSES_THE_ENGINE_ALONE"), L("LICENSES_THE_TAIL")],
+      [L("LICENSES_THE_THREE_AXES_OF_AN"), L("LICENSES_PITCH_ROLL_AND_YAW"), L("LICENSES_UP_DOWN_AND_SIDEWAYS"), L("LICENSES_SPEED_WEIGHT_AND_FUEL")],
+      [L("LICENSES_A_STALL_HAPPENS_WHEN"), L("LICENSES_THE_WING_EXCEEDS_ITS_CRITICAL"), L("LICENSES_THE_ENGINE_STOPS"), L("LICENSES_YOU_FLY_TOO_LOW")],
+      [L("LICENSES_WHAT_DO_YOU_DO_FIRST"), L("LICENSES_FLY_THE_AIRPLANE_SET_BEST"), L("MILEV_RAIDERS_CALL_YOUR_FAMILY"), L("LICENSES_CLIMB_AT_FULL_POWER")],
+      [L("LICENSES_WHICH_HAS_THE_RIGHT_OF"), L("LICENSES_THE_AIRCRAFT_WITH_LESS_MANEUVERABILITY"), L("LICENSES_THE_FASTER_AIRCRAFT"), L("LICENSES_THE_LARGER_AIRCRAFT_ALWAYS")],
+      [L("LICENSES_THE_RUNWAY_NUMBER_27_MEANS"), "270 degrees", "27 degrees", "2.7 degrees"],
+      [L("LICENSES_COLD_DENSE_AIR_MAKES_AN"), L("LICENSES_PERFORM_BETTER"), L("LICENSES_PERFORM_WORSE"), L("LICENSES_FLY_SLOWER_IN_ALL_CASES")],
+      [L("LICENSES_CARBURETOR_ICE_IS_MORE_LIKELY"), L("LICENSES_IT_IS_HUMID_AND_COOL"), L("LICENSES_IT_IS_DRY_AND_HOT"), L("LICENSES_IT_IS_VERY_WINDY")],
+      [L("LICENSES_BEFORE_TAKEOFF_YOU_MUST_ALWAYS"), L("LICENSES_DO_A_PRE_FLIGHT_INSPECTION"), L("LICENSES_WARM_UP_FOR_AN_HOUR"), L("LICENSES_SKIP_THE_CHECKLIST")],
+      [L("LICENSES_WHAT_DOES_ATC_STAND_FOR"), L("LICENSES_AIR_TRAFFIC_CONTROL"), L("LICENSES_AUTOMATIC_TURN_COMPASS"), L("LICENSES_AIRPORT_TAX_COLLECTOR")],
+      [L("LICENSES_WHICH_INSTRUMENT_SHOWS_HEIGHT_ABOVE"), L("LICENSES_THE_ALTIMETER"), L("LICENSES_THE_AIRSPEED_INDICATOR"), L("LICENSES_THE_COMPASS")],
+      [L("LICENSES_IF_LOST_THE_FIRST_THING"), L("LICENSES_STAY_CALM_CLIMB_AND_ASK"), L("LICENSES_TURN_OFF_THE_RADIO"), L("LICENSES_FLY_IN_CIRCLES_QUIETLY")],
     ],
     heli: [
-      ["The main rotor mainly provides...", "Lift and thrust", "Only noise", "Only steering"],
-      ["The tail rotor is there to...", "Counter torque and steer", "Cool the engine", "Make it quieter"],
-      ["What is the collective control?", "It changes the pitch of all blades together", "It turns the tail", "It starts the engine"],
-      ["Autorotation is used when...", "The engine fails", "You want to climb faster", "You need to refuel"],
-      ["A hover requires...", "Constant small corrections", "No input at all", "Full forward speed"],
-      ["Near the ground, in ground effect, the helicopter needs...", "Less power to hover", "More power to hover", "No rotor"],
-      ["Dynamic rollover can happen if...", "One skid stays on the ground while you roll", "You land on grass", "You fly too high"],
-      ["The best way to approach a landing zone is...", "Into the wind", "With the wind behind", "Straight down from high"],
-      ["Wires are dangerous because they are...", "Hard to see", "Always electrified", "Only at night"],
-      ["Before starting the rotor you must...", "Check that the area around the rotor is clear", "Wave at the crowd", "Let passengers push it"],
+      [L("LICENSES_THE_MAIN_ROTOR_MAINLY_PROVIDES"), L("LICENSES_LIFT_AND_THRUST"), L("LICENSES_ONLY_NOISE"), L("LICENSES_ONLY_STEERING")],
+      [L("LICENSES_THE_TAIL_ROTOR_IS_THERE"), L("LICENSES_COUNTER_TORQUE_AND_STEER"), L("LICENSES_COOL_THE_ENGINE"), L("LICENSES_MAKE_IT_QUIETER")],
+      [L("LICENSES_WHAT_IS_THE_COLLECTIVE_CONTROL"), L("LICENSES_IT_CHANGES_THE_PITCH_OF"), L("LICENSES_IT_TURNS_THE_TAIL"), L("LICENSES_IT_STARTS_THE_ENGINE")],
+      [L("LICENSES_AUTOROTATION_IS_USED_WHEN"), L("LICENSES_THE_ENGINE_FAILS"), L("LICENSES_YOU_WANT_TO_CLIMB_FASTER"), L("LICENSES_YOU_NEED_TO_REFUEL")],
+      [L("LICENSES_A_HOVER_REQUIRES"), L("LICENSES_CONSTANT_SMALL_CORRECTIONS"), L("LICENSES_NO_INPUT_AT_ALL"), L("LICENSES_FULL_FORWARD_SPEED")],
+      [L("LICENSES_NEAR_THE_GROUND_IN_GROUND"), L("LICENSES_LESS_POWER_TO_HOVER"), L("LICENSES_MORE_POWER_TO_HOVER"), L("LICENSES_NO_ROTOR")],
+      [L("LICENSES_DYNAMIC_ROLLOVER_CAN_HAPPEN_IF"), L("LICENSES_ONE_SKID_STAYS_ON_THE"), L("LICENSES_YOU_LAND_ON_GRASS"), L("LICENSES_YOU_FLY_TOO_HIGH")],
+      [L("LICENSES_THE_BEST_WAY_TO_APPROACH"), L("LICENSES_INTO_THE_WIND"), L("LICENSES_WITH_THE_WIND_BEHIND"), L("LICENSES_STRAIGHT_DOWN_FROM_HIGH")],
+      [L("LICENSES_WIRES_ARE_DANGEROUS_BECAUSE_THEY"), L("LICENSES_HARD_TO_SEE"), L("LICENSES_ALWAYS_ELECTRIFIED"), L("LICENSES_ONLY_AT_NIGHT")],
+      [L("LICENSES_BEFORE_STARTING_THE_ROTOR_YOU"), L("LICENSES_CHECK_THAT_THE_AREA_AROUND"), L("LICENSES_WAVE_AT_THE_CROWD"), L("LICENSES_LET_PASSENGERS_PUSH_IT")],
     ],
     firearm: [
-      ["The first rule of gun safety is...", "Treat every gun as if it were loaded", "Point it at the target only when angry", "Only load it at home"],
-      ["Where should your finger be until you are ready to shoot?", "Outside the trigger guard", "On the trigger", "On the hammer"],
-      ["Where do you keep a gun at home?", "Unloaded and locked, away from children", "Under the pillow", "In the kitchen drawer"],
-      ["Before cleaning a firearm you must...", "Make sure it is unloaded", "Load it for safety", "Spray it with water"],
-      ["You should never point a gun at...", "Anything you don't intend to shoot", "Anything farther than 10 meters", "Anything made of metal"],
-      ["Alcohol and shooting...", "Never mix", "Mix well in small amounts", "Help you aim"],
-      ["Knowing your target means also knowing...", "What is behind it", "How much it costs", "Who owns it"],
-      ["When transporting a gun in a car it should be...", "Unloaded and stored securely", "On the dashboard", "On the passenger seat loaded"],
-      ["A permit can be taken away if you...", "Commit a violent crime", "Move to another city", "Go to the gym"],
-      ["Eye and ear protection at the range is...", "Mandatory", "Optional for experts", "Only for rifles"],
+      [L("LICENSES_THE_FIRST_RULE_OF_GUN"), L("LICENSES_TREAT_EVERY_GUN_AS_IF"), L("LICENSES_POINT_IT_AT_THE_TARGET"), L("LICENSES_ONLY_LOAD_IT_AT_HOME")],
+      [L("LICENSES_WHERE_SHOULD_YOUR_FINGER_BE"), L("LICENSES_OUTSIDE_THE_TRIGGER_GUARD"), L("LICENSES_ON_THE_TRIGGER"), L("LICENSES_ON_THE_HAMMER")],
+      [L("LICENSES_WHERE_DO_YOU_KEEP_A"), L("LICENSES_UNLOADED_AND_LOCKED_AWAY_FROM"), L("LICENSES_UNDER_THE_PILLOW"), L("LICENSES_IN_THE_KITCHEN_DRAWER")],
+      [L("LICENSES_BEFORE_CLEANING_A_FIREARM_YOU"), L("LICENSES_MAKE_SURE_IT_IS_UNLOADED"), L("LICENSES_LOAD_IT_FOR_SAFETY"), L("LICENSES_SPRAY_IT_WITH_WATER")],
+      [L("LICENSES_YOU_SHOULD_NEVER_POINT_A"), L("LICENSES_ANYTHING_YOU_DON_T_INTEND"), L("LICENSES_ANYTHING_FARTHER_THAN_10_METERS"), L("LICENSES_ANYTHING_MADE_OF_METAL")],
+      [L("LICENSES_ALCOHOL_AND_SHOOTING"), L("LICENSES_NEVER_MIX"), L("LICENSES_MIX_WELL_IN_SMALL_AMOUNTS"), L("LICENSES_HELP_YOU_AIM")],
+      [L("LICENSES_KNOWING_YOUR_TARGET_MEANS_ALSO"), L("LICENSES_WHAT_IS_BEHIND_IT"), L("LICENSES_HOW_MUCH_IT_COSTS"), L("LICENSES_WHO_OWNS_IT")],
+      [L("LICENSES_WHEN_TRANSPORTING_A_GUN_IN"), L("LICENSES_UNLOADED_AND_STORED_SECURELY"), L("LICENSES_ON_THE_DASHBOARD"), L("LICENSES_ON_THE_PASSENGER_SEAT_LOADED")],
+      [L("LICENSES_A_PERMIT_CAN_BE_TAKEN"), L("LICENSES_COMMIT_A_VIOLENT_CRIME"), L("LICENSES_MOVE_TO_ANOTHER_CITY"), L("SPIRITS_AND_GO_TO_THE_GYM")],
+      [L("LICENSES_EYE_AND_EAR_PROTECTION_AT"), FL_I18N.L("LICENSES_MANDATORY"), L("LICENSES_OPTIONAL_FOR_EXPERTS"), L("LICENSES_ONLY_FOR_RIFLES")],
     ],
   };
 
@@ -166,11 +166,11 @@
   const ageOf = (l) => (l.id === "car" && typeof driveAge === "function" ? driveAge() : l.age || 16);
 
   function blocker(l) {
-    if (typeof isOldEra === "function" && isOldEra()) return "Licenses did not exist back then.";
-    if (state.prison) return "You can't take a license test from prison.";
-    if (state.age < ageOf(l)) return `You must be at least ${ageOf(l)} years old.`;
-    for (const r of l.req || []) if (!has(r)) return `You need the ${byId(r).name} first.`;
-    if (l.felony && felony()) return "A felony conviction blocks this permit.";
+    if (typeof isOldEra === "function" && isOldEra()) return L("LICENSES_LICENSES_DID_NOT_EXIST_BACK");
+    if (state.prison) return L("LICENSES_YOU_CAN_T_TAKE_A");
+    if (state.age < ageOf(l)) return L("LICENSES_YOU_MUST_BE_AT_LEAST", { AGE_OF: ageOf(l) });
+    for (const r of l.req || []) if (!has(r)) return L("LICENSES_YOU_NEED_THE_FIRST", { NAME: byId(r).name });
+    if (l.felony && felony()) return L("LICENSES_A_FELONY_CONVICTION_BLOCKS_THIS");
     return null;
   }
 
@@ -197,11 +197,11 @@
       if (i >= pool.length) return done(right >= l.written.pass, right, pool.length);
       const [q, ans, ...wrong] = pool[i];
       jCard({
-        tag: "License",
+        tag: FL_I18N.L("HOUSING_CARS_LICENSE"),
         iconSrc: l.icon,
-        title: `${l.name} - written exam`,
-        lead: `Question ${i + 1} of ${pool.length}<br><br>${esc(q)}`,
-        rows: [["Correct so far", `${right}/${i}`], ["To pass", `${l.written.pass}/${pool.length}`]],
+        title: L("LICENSES_WRITTEN_EXAM", { NAME: l.name }),
+        lead: `${FL_I18N.L("LICENSES_QUESTION_OF", { VALUE: i + 1, LENGTH: pool.length })}<br><br>${esc(q)}`,
+        rows: [[L("LICENSES_CORRECT_SO_FAR"), `${right}/${i}`], [L("LICENSES_TO_PASS"), `${l.written.pass}/${pool.length}`]],
         choices: shuffle([ans, ...wrong]).map((o) => [
           o,
           () => {
@@ -244,7 +244,7 @@
         z.style.left = `${(zoneC - c.zone / 2) * 100}%`;
         z.style.width = `${c.zone * 100}%`;
       }
-      $("lcInfo").innerHTML = `Attempt <b>${round + 1}</b> of ${c.rounds} &middot; good: <b>${hits}</b> (need ${c.need})`;
+      $("lcInfo").innerHTML = `${FL_I18N.L("LICENSES_ATTEMPT")} <b>${round + 1}</b> of ${c.rounds} &middot; good: <b>${hits}</b> (need ${c.need})`;
       p = rnd() < 0.5 ? 0 : 1;
       dir = p === 0 ? 1 : -1;
       t0 = performance.now();
@@ -291,12 +291,12 @@
     if (typeof evWrap !== "undefined") evWrap.classList.remove("open");
     setTimeout(() => {
       ev.classList.remove("death18");
-      ev.innerHTML = `<div class="jcw lc-modal"><div class="jm-tag" style="margin-top:12px">License</div>
+      ev.innerHTML = `<div class="jcw lc-modal"><div class="jm-tag" style="margin-top:12px">${FL_I18N.L("HOUSING_CARS_LICENSE")}</div>
         <h4><img src="${l.icon}" alt=""><span>${esc(c.title)}</span></h4>
-        <div class="lead">${esc(c.text)}<br><br>Tap STOP (or press Space) when the marker is inside the green zone.</div>
+        <div class="lead">${esc(c.text)}<br><br>${FL_I18N.L("LICENSES_TAP_STOP_OR_PRESS_SPACE")}</div>
         <div class="lc-txt" id="lcInfo"></div>
         <div class="lc-bar" id="lcBar"><div class="lc-zone" id="lcZone"></div><div class="lc-mark" id="lcMark"></div></div>
-        <div><button class="jm-apply ev-btn bj-pop" id="lcStop">STOP!</button></div></div>`;
+        <div><button class="jm-apply ev-btn bj-pop" id="lcStop">${FL_I18N.L("LICENSES_STOP")}</button></div></div>`;
       evWrap.classList.add("open");
       requestAnimationFrame(() =>
         requestAnimationFrame(() => {
@@ -314,25 +314,25 @@
     lic()[l.id] = { year: (state.birthYear || 2000) + (state.age || 0) };
     prog(l.id).written = true;
     hit(5);
-    sayIt(`I got my ${l.name.toLowerCase()}!`);
-    notice("License earned!", `You are now licensed: ${l.name}. ${l.uses}`, () => openLicenses(), true);
+    sayIt(L("LICENSES_I_GOT_MY", { TO_LOWER_CASE: l.name.toLowerCase() }));
+    notice(L("LICENSES_LICENSE_EARNED"), L("LICENSES_YOU_ARE_NOW_LICENSED", { NAME: l.name, USES: l.uses }), () => openLicenses(), true);
   }
 
   function takeWritten(l) {
     const pr = prog(l.id);
     const cost = pr.tries ? retake(l) : fee(l);
-    if (state.money < cost) return notice("Flat broke", `The exam costs ${money(cost)} and you can't afford it.`, null, true);
+    if (state.money < cost) return notice(L("HOUSING_CARS_FLAT_BROKE"), L("LICENSES_THE_EXAM_COSTS_AND_YOU", { MONEY: money(cost) }), null, true);
     state.money -= cost;
     pr.tries++;
     if (typeof renderStats === "function") renderStats();
     written(l, (ok, right, total) => {
       if (ok) {
         pr.written = true;
-        notice("Written exam passed", `${right}/${total} correct. Now the practical test.`, () => takePractical(l, true), true);
+        notice(L("LICENSES_WRITTEN_EXAM_PASSED"), L("LICENSES_CORRECT_NOW_THE_PRACTICAL_TEST", { RIGHT: right, TOTAL: total }), () => takePractical(l, true), true);
       } else {
         hit(-3);
-        sayIt(`I failed the written exam for my ${l.name.toLowerCase()}.`);
-        notice("Failed", `You got ${right}/${total}. You needed ${l.written.pass}. Retaking costs ${money(retake(l))}.`, () => openLicenses(), true);
+        sayIt(L("LICENSES_I_FAILED_THE_WRITTEN_EXAM", { TO_LOWER_CASE: l.name.toLowerCase() }));
+        notice(FL_I18N.L("HOUSING_CARS_FAILED"), L("LICENSES_YOU_GOT_YOU_NEEDED_RETAKING", { RIGHT: right, TOTAL: total, PASS: l.written.pass, MONEY: money(retake(l)) }), () => openLicenses(), true);
       }
     });
   }
@@ -340,7 +340,7 @@
   function takePractical(l, free) {
     const pr = prog(l.id);
     const cost = free ? 0 : pracRetake(l);
-    if (state.money < cost) return notice("Flat broke", `The practical retake costs ${money(cost)}.`, null, true);
+    if (state.money < cost) return notice(L("HOUSING_CARS_FLAT_BROKE"), L("LICENSES_THE_PRACTICAL_RETAKE_COSTS", { MONEY: money(cost) }), null, true);
     if (cost) {
       state.money -= cost;
       if (typeof renderStats === "function") renderStats();
@@ -349,8 +349,8 @@
       if (ok) return grant(l);
       pr.pracFails++;
       hit(-3);
-      sayIt(`I failed the practical test for my ${l.name.toLowerCase()}.`);
-      notice("Failed the practical", `${h}/${total} good attempts, ${l.prac.need} needed. Your written exam is still valid. A retake costs ${money(pracRetake(l))}.`, () => openLicenses(), true);
+      sayIt(L("LICENSES_I_FAILED_THE_PRACTICAL_TEST", { TO_LOWER_CASE: l.name.toLowerCase() }));
+      notice(L("LICENSES_FAILED_THE_PRACTICAL"), L("LICENSES_GOOD_ATTEMPTS_NEEDED_YOUR_WRITTEN", { H: h, TOTAL: total, NEED: l.prac.need, MONEY: money(pracRetake(l)) }), () => openLicenses(), true);
     });
   }
 
@@ -360,29 +360,29 @@
       if (typeof drivingLicenseCard === "function") return drivingLicenseCard();
       return;
     }
-    if (has(l.id)) return notice(l.name, `You already have this license.`, () => openLicenses(), true);
+    if (has(l.id)) return notice(l.name, L("LICENSES_YOU_ALREADY_HAVE_THIS_LICENSE"), () => openLicenses(), true);
     const why = blocker(l);
     const pr = prog(l.id);
     const choices = [];
     if (!why) {
-      if (pr.written) choices.push([`Take the practical test${pr.pracFails ? ` (${money(pracRetake(l))})` : ""}`, () => takePractical(l, !pr.pracFails)]);
-      else choices.push([`Take the written exam (${money(pr.tries ? retake(l) : fee(l))})`, () => takeWritten(l)]);
+      if (pr.written) choices.push([L("LICENSES_TAKE_THE_PRACTICAL_TEST", { VALUE: pr.pracFails ? ` (${money(pracRetake(l))})` : "" }), () => takePractical(l, !pr.pracFails)]);
+      else choices.push([L("LICENSES_TAKE_THE_WRITTEN_EXAM", { MONEY: money(pr.tries ? retake(l) : fee(l)) }), () => takeWritten(l)]);
     }
-    choices.push(["Back", () => openLicenses()]);
+    choices.push([FL_I18N.L("WAR_AND_BACK"), () => openLicenses()]);
     jCard({
-      tag: "License",
+      tag: FL_I18N.L("HOUSING_CARS_LICENSE"),
       iconSrc: l.icon,
       title: l.name,
       close: () => openLicenses(),
-      lead: why ? `<b>${esc(why)}</b>` : "Pass a written exam, then a practical test.",
+      lead: why ? `<b>${esc(why)}</b>` : L("LICENSES_PASS_A_WRITTEN_EXAM_THEN"),
       rows: [
-        ["Minimum age", String(ageOf(l))],
-        ["Fee", money(fee(l))],
-        ...(l.req && l.req.length ? [["Requires", l.req.map((r) => byId(r).name).join(", ")]] : []),
-        ["Written exam", `${l.written.pass}/${l.written.n} correct`],
-        ["Practical test", `${l.prac.title}: ${l.prac.need}/${l.prac.rounds}`],
-        ["Unlocks", l.uses],
-        ...(pr.written ? [["Written exam", "Passed"]] : []),
+        [L("LICENSES_MINIMUM_AGE"), String(ageOf(l))],
+        [FL_I18N.L("LICENSES_FEE"), money(fee(l))],
+        ...(l.req && l.req.length ? [[FL_I18N.L("LICENSES_REQUIRES"), l.req.map((r) => byId(r).name).join(", ")]] : []),
+        [L("LICENSES_WRITTEN_EXAM_2"), FL_I18N.L("LICENSES_CORRECT", { PASS: l.written.pass, N: l.written.n })],
+        [L("LICENSES_PRACTICAL_TEST"), `${l.prac.title}: ${l.prac.need}/${l.prac.rounds}`],
+        [FL_I18N.L("LICENSES_UNLOCKS"), l.uses],
+        ...(pr.written ? [[L("LICENSES_WRITTEN_EXAM_2"), FL_I18N.L("ACCOUNT_MARKET_PASSED")]] : []),
       ],
       choices,
     });
@@ -391,18 +391,18 @@
   function openLicenses() {
     if (typeof screen === "undefined" || typeof sList === "undefined") return;
     snd("choice");
-    sTitle.textContent = "LICENSES";
+    sTitle.textContent = FL_I18N.L("LICENSES_LICENSES");
     if (typeof sSub !== "undefined" && sSub && sSub.style) sSub.style.display = "none";
     sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;";
     sBack.onclick = () => (typeof openActivities === "function" ? openActivities() : screen.classList.remove("open"));
     sList.innerHTML =
-      `<div class="sec">License Office</div>` +
+      `<div class="sec">${FL_I18N.L("LICENSES_LICENSE_OFFICE")}</div>` +
       LIC.map((l) => {
         const got = has(l.id);
         const why = got ? null : blocker(l);
-        const sub = got ? `Licensed${lic()[l.id] && lic()[l.id].year ? ` in ${lic()[l.id].year}` : ""} · ${l.uses}` : why ? why : `${money(fee(l))} · ${l.uses}`;
+        const sub = got ? FL_I18N.L("LICENSES_LICENSED", { VALUE: lic()[l.id] && lic()[l.id].year ? ` in ${lic()[l.id].year}` : "", USES: l.uses }) : why ? why : `${money(fee(l))} · ${l.uses}`;
         const pr = (state.licProg || {})[l.id];
-        return `<div class="row${got ? " dis" : ""}" data-lic="${l.id}"><img src="${l.icon}" alt="" style="object-fit:contain"><div class="t"><b>${esc(l.name)}</b><span>${esc(sub)}${!got && pr && pr.written ? " · written exam passed" : ""}</span></div>${got ? "" : chev()}</div>`;
+        return `<div class="row${got ? " dis" : ""}" data-lic="${l.id}"><img src="${l.icon}" alt="" style="object-fit:contain"><div class="t"><b>${esc(l.name)}</b><span>${esc(sub)}${!got && pr && pr.written ? FL_I18N.L("LICENSES_WRITTEN_EXAM_PASSED_2") : ""}</span></div>${got ? "" : chev()}</div>`;
       }).join("") +
       `<div class="mm-foot" style="padding:10px 14px;text-align:left">Each license needs a written exam and a practical test. Failing costs money and mood; the written result is kept if you only fail the practical.</div>`;
     sList.querySelectorAll("[data-lic]").forEach((el) => {
@@ -418,11 +418,11 @@
     const l = byId(id);
     if (!l) return;
     jCard({
-      tag: "License",
+      tag: FL_I18N.L("HOUSING_CARS_LICENSE"),
       iconSrc: l.icon,
-      title: "License required",
-      lead: `You need a <b>${esc(l.name)}</b> for that. ${l.uses}`,
-      choices: [["Go to the License Office", () => openLicenses()], ["Not now", () => {}]],
+      title: L("LICENSES_LICENSE_REQUIRED"),
+      lead: `${FL_I18N.L("LICENSES_YOU_NEED_A")} <b>${esc(l.name)}</b> ${FL_I18N.L("LICENSES_FOR_THAT", { USES: l.uses })}`,
+      choices: [[L("LICENSES_GO_TO_THE_LICENSE_OFFICE"), () => openLicenses()], [L("SPEND_EVENTS_NOT_NOW"), () => {}]],
     });
   }
 
@@ -435,7 +435,7 @@
         if (typeof sTitle !== "undefined" && sTitle.textContent === "ACTIVITIES" && !document.getElementById("flLicRow")) {
           const owned = LIC.filter((l) => has(l.id)).length;
           // a normal activity row, placed right above the "Surrender..." button
-          const html = `<div class="row" id="flLicRow"><img src="cars/ui-license.png" alt="" style="object-fit:contain"><div class="t"><b>Licenses</b><span>${owned}/${LIC.length} licenses: driving, boats, planes, guns</span></div>${chev()}</div>`;
+          const html = `<div class="row" id="flLicRow"><img src="cars/ui-license.png" alt="" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("SOCIAL_ACCOUNTS_LICENSES")}</b><span>${FL_I18N.L("LICENSES_LICENSES_DRIVING_BOATS_PLANES_GUNS", { OWNED: owned, LENGTH: LIC.length })}</span></div>${chev()}</div>`;
           const sur = document.getElementById("actSurrender");
           if (sur) sur.insertAdjacentHTML("beforebegin", html);
           else sList.insertAdjacentHTML("beforeend", html);

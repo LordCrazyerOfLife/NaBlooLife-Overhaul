@@ -78,7 +78,7 @@ que el usuario diga "es mio" no cuenta.
     else {
       a.fameOn = true;
       a.fame = Math.max(4, Math.min(45, Math.round(n * 0.6)));
-      sayIt("People are starting to recognize me as a film director.");
+      sayIt(L("DIRECTOR_PEOPLE_ARE_STARTING_TO_RECOGNIZE"));
     }
     render();
     return n;
@@ -112,7 +112,7 @@ que el usuario diga "es mio" no cuenta.
   const DD = () => window.FL_DIR_DATA;
   const card = (o) => {
     try {
-      jCard({ tag: "Director", iconSrc: ICON, ...o });
+      jCard({ tag: FL_I18N.L("ACTING_DIRECTOR"), iconSrc: ICON, ...o });
     } catch (e) {
       warn("card", e);
     }
@@ -123,8 +123,8 @@ que el usuario diga "es mio" no cuenta.
   const stOf = (id) => DD().STUDIOS.find((s) => s[0] === id);
   const slOf = (id) => DD().SLOTS.find((s) => s[0] === id);
   const stars = (v) => "★".repeat(Math.max(1, Math.min(5, Math.round((v - 0.6) * 5))));
-  const WIN_LINES = ["That worked out.", "It went exactly as planned.", "The gamble paid off.", "Better than you expected.", "You pulled it off.", "It landed.", "Clean win.", "The room loved it."];
-  const LOSS_LINES = ["It did not go your way.", "That backfired.", "It went sideways.", "Not this time.", "The plan fell apart.", "It cost you.", "Wrong call.", "It will not be in the final cut."];
+  const WIN_LINES = [L("DIRECTOR_THAT_WORKED_OUT"), L("DIRECTOR_IT_WENT_EXACTLY_AS_PLANNED"), L("DIRECTOR_THE_GAMBLE_PAID_OFF"), L("DIRECTOR_BETTER_THAN_YOU_EXPECTED"), L("DIRECTOR_YOU_PULLED_IT_OFF"), L("DIRECTOR_IT_LANDED"), L("DIRECTOR_CLEAN_WIN"), L("DIRECTOR_THE_ROOM_LOVED_IT")];
+  const LOSS_LINES = [L("DIRECTOR_IT_DID_NOT_GO_YOUR"), L("DIRECTOR_THAT_BACKFIRED"), L("DIRECTOR_IT_WENT_SIDEWAYS"), L("MILEV_GENERAL_NOT_THIS_TIME"), L("DIRECTOR_THE_PLAN_FELL_APART"), L("DIRECTOR_IT_COST_YOU"), L("DIRECTOR_WRONG_CALL"), L("DIRECTOR_IT_WILL_NOT_BE_IN")];
 
   // ------------------------------------------------------------------ state
   const R = () => {
@@ -167,7 +167,7 @@ que el usuario diga "es mio" no cuenta.
   const feeOf = (a, y) => Math.max(loc(5000), Math.round((15000 * Math.exp(0.0922 * (power(a, y) - 10)) * LV()) / 1000) * 1000);
   const phase = (a, y) => {
     const g = aAge(a, y);
-    return g < 26 ? "Rising" : g < 46 ? "Prime" : g < 62 ? "Veteran" : "Legend";
+    return g < 26 ? FL_I18N.L("DIRECTOR_RISING") : g < 46 ? FL_I18N.L("JOBS_AND_PRIME") : g < 62 ? FL_I18N.L("MY_JOB_VETERAN") : FL_I18N.L("MUSICIAN_LEGEND");
   };
   const GN = "acdhsrtfnm";
   function ensureFict(y) {
@@ -192,7 +192,7 @@ que el usuario diga "es mio" no cuenta.
   };
 
   // ------------------------------------------------------------------ project
-  const ROLES = (tier) => (tier <= 0 ? ["Lead", "Supporting"] : tier === 1 ? ["Lead", "Co-lead", "Villain"] : tier === 2 ? ["Lead", "Co-lead", "Villain", "Supporting"] : ["Lead", "Co-lead", "Villain", "Supporting", "Cameo"]);
+  const ROLES = (tier) => (tier <= 0 ? [FL_I18N.L("ACTING_LEAD"), FL_I18N.L("ACTING_SUPPORTING")] : tier === 1 ? [FL_I18N.L("ACTING_LEAD"), "Co-lead", FL_I18N.L("DIRECTOR_VILLAIN")] : tier === 2 ? [FL_I18N.L("ACTING_LEAD"), "Co-lead", FL_I18N.L("DIRECTOR_VILLAIN"), FL_I18N.L("ACTING_SUPPORTING")] : [FL_I18N.L("ACTING_LEAD"), "Co-lead", FL_I18N.L("DIRECTOR_VILLAIN"), FL_I18N.L("ACTING_SUPPORTING"), FL_I18N.L("DIRECTOR_CAMEO")]);
   const RW = { Lead: 1, "Co-lead": 0.7, Villain: 0.55, Supporting: 0.35, Cameo: 0.2 };
   const newProj = () => ({ id: Date.now(), start: yr(), stage: "story", genre: null, theme: null, twist: null, premise: "", title: "", sq: 0, flaws: [], writer: null, rewrites: 0, tier: null, B: 0, fund: null, cast: {}, declined: {}, issues: [], q: { script: 0, acting: 0, direction: 0, prod: 0, edit: 0 }, buzz: 0, viral: 0, chem: 0, overrun: 0, cutKind: null, score: null, polish: false, slot: null, ads: [], done: {}, rej: {}, sequel: false, miscast: false, cutLong: false, style: null, crew: {}, did: {}, place: [], presale: false, producer: false, castDir: false, plan: "std", trailer: null, rehearsed: false, screened: false, trimmed: false, cb: 0, ab: 0 });
   const castCost = (p) => Object.values(p.cast).reduce((s, c) => s + (c ? c.fee : 0), 0);
@@ -209,7 +209,7 @@ que el usuario diga "es mio" no cuenta.
   const WRITER_BONUS = [0, 2, 10, 20];
   const WRITER_COST = [0, 20000, 120000, 600000].map((n) => n);
   const wCost = (i) => loc(WRITER_COST[i]);
-  const FLAW_TXT = ["a plot hole in the second act", "a weak third act", "clunky dialogue", "a slow middle", "a twist that does not add up", "a flat villain"];
+  const FLAW_TXT = [L("DIRECTOR_A_PLOT_HOLE_IN_THE"), L("DIRECTOR_A_WEAK_THIRD_ACT"), L("DIRECTOR_CLUNKY_DIALOGUE"), L("DIRECTOR_A_SLOW_MIDDLE"), L("DIRECTOR_A_TWIST_THAT_DOES_NOT"), L("DIRECTOR_A_FLAT_VILLAIN")];
   function rollFlaws(p) {
     let n = (p.sq < 45 ? 2 : p.sq < 62 ? 1 : 0) + (ch(wOf(p.twist)[4]) ? 1 : 0);
     n = Math.min(3, n);
@@ -218,13 +218,13 @@ que el usuario diga "es mio" no cuenta.
   }
   const mkTitle = (p) => {
     const a = pick(DD().TITLE_A), b = pick(DD().TITLE_B);
-    return pick([`${a} ${b}`, `The ${a} ${b}`, `${b} of ${a}`, `${a} ${b}`]);
+    return pick([`${a} ${b}`, FL_I18N.L("DIRECTOR_THE", { A: a, B: b }), `${b} of ${a}`, `${a} ${b}`]);
   };
 
   // ------------------------------------------------------------------ evaluation (pure: used by release and by sim)
   const GRADES = [[86, "A+"], [78, "A"], [72, "A-"], [66, "B+"], [60, "B"], [54, "B-"], [48, "C+"], [42, "C"], [36, "C-"], [28, "D"], [0, "F"]];
   const gradeOf = (a) => (GRADES.find((g) => a >= g[0]) || GRADES[10])[1];
-  const mcLabel = (v) => (v >= 81 ? "Universal acclaim" : v >= 61 ? "Generally favorable" : v >= 40 ? "Mixed or average" : v >= 20 ? "Generally unfavorable" : "Overwhelming dislike");
+  const mcLabel = (v) => (v >= 81 ? L("DIRECTOR_UNIVERSAL_ACCLAIM") : v >= 61 ? L("DIRECTOR_GENERALLY_FAVORABLE") : v >= 40 ? L("DIRECTOR_MIXED_OR_AVERAGE") : v >= 20 ? L("DIRECTOR_GENERALLY_UNFAVORABLE") : L("DIRECTOR_OVERWHELMING_DISLIKE"));
   function evaluate(p, ctx) {
     const D = DD();
     const g = gOf(p.genre);
@@ -312,8 +312,8 @@ que el usuario diga "es mio" no cuenta.
     }
     // quotes
     const top = p.issues.slice().sort((a, b) => b.sev - a.sev).concat(p.flaws);
-    const crit = critic >= 75 ? "Critics call it " + pick(D.CRIT_GOOD) : top.length ? "Critics note that " + (D.CRIT_ISSUE[top[0].k] || top[0].text) + (top[1] ? " and that " + (D.CRIT_ISSUE[top[1].k] || top[1].text) : "") : critic >= 55 ? "Critics are split but respectful" : "Critics find little to love";
-    const audq = aud >= 70 ? "Audiences say " + pick(D.AUD_GOOD) : "Audiences say " + pick(D.AUD_BAD);
+    const crit = critic >= 75 ? FL_I18N.L("DIRECTOR_CRITICS_CALL_IT") + pick(D.CRIT_GOOD) : top.length ? FL_I18N.L("DIRECTOR_CRITICS_NOTE_THAT") + (D.CRIT_ISSUE[top[0].k] || top[0].text) + (top[1] ? FL_I18N.L("DIRECTOR_AND_THAT") + (D.CRIT_ISSUE[top[1].k] || top[1].text) : "") : critic >= 55 ? L("DIRECTOR_CRITICS_ARE_SPLIT_BUT_RESPECTFUL") : L("DIRECTOR_CRITICS_FIND_LITTLE_TO_LOVE");
+    const audq = aud >= 70 ? FL_I18N.L("DIRECTOR_AUDIENCES_SAY") + pick(D.AUD_GOOD) : FL_I18N.L("DIRECTOR_AUDIENCES_SAY") + pick(D.AUD_BAD);
     return { critic: Math.round(critic), aud: Math.round(aud), viral, combos, ratings: R_, opening: Math.round(opening), gross: Math.round(gross), legs: Math.round(legs * 10) / 10, rev: Math.round(rev), cost, profit: Math.round(profit), take: Math.round(take), views, stream: isStream, crit, audq, H: Math.round(H) };
   }
 
@@ -408,7 +408,7 @@ que el usuario diga "es mio" no cuenta.
         if (window.FL_SND) FL_SND.result(win);
         if (f.cash) {
           if (!spend(Math.round(p.B * f.cash))) {
-            note(e.t, "You do not have the cash for that.", () => runEvent(p, e, next));
+            note(e.t, L("DIRECTOR_YOU_DO_NOT_HAVE_THE"), () => runEvent(p, e, next));
             return;
           }
         }
@@ -451,7 +451,7 @@ que el usuario diga "es mio" no cuenta.
     const stu = stOf(p.fund);
     const f = {
       id: p.id, title: p.title, year: y, genre: p.genre, theme: p.theme, twist: p.twist, premise: p.premise, tier: p.tier, B: p.B, fund: p.fund, slot: p.slot,
-      studio: stu ? stu[1] : p.fund === "grant" ? "Film school grant" : "Self-funded", sequel: p.sequel,
+      studio: stu ? stu[1] : p.fund === "grant" ? L("DIRECTOR_FILM_SCHOOL_GRANT") : "Self-funded", sequel: p.sequel,
       cast: ROLES(p.tier).filter((r) => p.cast[r]).map((r) => ({ role: r, n: p.cast[r].name, age: p.cast[r].age, real: p.cast[r].real })),
       issues: p.issues.map((i) => ({ k: i.k, text: i.text, sev: i.sev })), q: p.q, crowded: p.crowded,
       ...res,
@@ -484,7 +484,7 @@ que el usuario diga "es mio" no cuenta.
     if (p.fund && d.studioRel) d.studioRel[p.fund] = cl((d.studioRel[p.fund] || 0) + (f.critic + f.aud >= 110 ? 8 : f.critic + f.aud >= 80 ? 2 : -6), -30, 60);
     // money arrives at the next birthday
     if (f.take) d.pending.push({ due: y + 1, amt: f.take, t: f.title });
-    sayIt(`My film "${f.title}" was released. ${f.stream ? "It streamed to " + f.views + "M viewers." : "It grossed " + money(f.gross) + "."}`);
+    sayIt(L("DIRECTOR_MY_FILM_WAS_RELEASED", { TITLE: f.title, VALUE: f.stream ? FL_I18N.L("DIRECTOR_IT_STREAMED_TO") + f.views + L("DIRECTOR_M_VIEWERS") : FL_I18N.L("DIRECTOR_IT_GROSSED") + money(f.gross) + "." }));
     return f;
   }
 
@@ -525,32 +525,32 @@ que el usuario diga "es mio" no cuenta.
   // ---- hub
   function openHub() {
     const d = R();
-    if (typeof isOldEra === "function" && isOldEra()) return note("Not yet", "Cinema has not been invented in this era.");
-    if (state.age < 18) return note("Too young", "You must be at least 18 to direct films.");
+    if (typeof isOldEra === "function" && isOldEra()) return note(L("ACCOUNT_MARKET_NOT_YET"), L("DIRECTOR_CINEMA_HAS_NOT_BEEN_INVENTED"));
+    if (state.age < 18) return note(L("JOBS_AND_TOO_YOUNG_2"), L("DIRECTOR_YOU_MUST_BE_AT_LEAST"));
     if (!d.active) {
       snd("choice");
       card({
-        title: "Movie Director",
-        lead: "Start a career behind the camera. You will write, finance, cast and shoot your own films, and the world will rate them on every site that matters. Your first short is on a student budget.",
-        choices: [["Become a director", () => { if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Movie Director")) return; d.active = true; d.firm = d.firm || "Indie Pictures"; sayIt("I decided to become a film director."); openHub(); }], ["Not now", () => {}]],
+        title: L("MENUS_AND_MOVIE_DIRECTOR"),
+        lead: L("DIRECTOR_START_A_CAREER_BEHIND_THE"),
+        choices: [[L("DIRECTOR_BECOME_A_DIRECTOR"), () => { if (window.FL_CAREERS && !window.FL_CAREERS.canStart(L("MENUS_AND_MOVIE_DIRECTOR"))) return; d.active = true; d.firm = d.firm || L("DIRECTOR_INDIE_PICTURES"); sayIt(L("DIRECTOR_I_DECIDED_TO_BECOME_A")); openHub(); }], [L("SPEND_EVENTS_NOT_NOW"), () => {}]],
       });
       return;
     }
     snd("choice");
-    if (!openScreen("MOVIE DIRECTOR", () => (typeof openSpecialCareers === "function" ? openSpecialCareers() : screen.classList.remove("open")))) return;
+    if (!openScreen(L("DIRECTOR_MOVIE_DIRECTOR"), () => (typeof openSpecialCareers === "function" ? openSpecialCareers() : screen.classList.remove("open")))) return;
     const ri_ = rankIdx(d);
     const next = DD().RANKS[ri_ + 1];
     const pct = next ? Math.round(((d.legacy - DD().RANKS[ri_][1]) / (next[1] - DD().RANKS[ri_][1])) * 100) : 100;
-    let h = sec(d.firm || "Indie Pictures");
-    h += `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${ICON}" alt="" style="width:44px;height:44px;object-fit:contain"><div><b style="color:#fff">${esc(rankName(d))}</b><div style="font-size:12px;opacity:.75">${d.films.length} film${d.films.length === 1 ? "" : "s"} · ${d.legacy} legacy${next ? ` · next: ${esc(next[0])} at ${next[1]}` : ""}</div></div></div>` + bar("Rank progress", pct, "#6b2f8f") + bar("Reputation", d.rep, col(d.rep)) + bar("Directing skill", d.skill, col(d.skill)) + (fameNow() > 0 ? bar("Fame", fameNow(), "#f5b82e") : "") + `</div>`;
-    h += sec("Work");
+    let h = sec(d.firm || L("DIRECTOR_INDIE_PICTURES"));
+    h += `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${ICON}" alt="" style="width:44px;height:44px;object-fit:contain"><div><b style="color:#fff">${esc(rankName(d))}</b><div style="font-size:12px;opacity:.75">${FL_I18N.L("DIRECTOR_FILM_LEGACY", { LENGTH: d.films.length, VALUE: d.films.length === 1 ? "" : "s", LEGACY: d.legacy, VALUE_2: next ? FL_I18N.L("DIRECTOR_NEXT_AT", { ESC: esc(next[0]), NEXT: next[1] }) : "" })}</div></div></div>` + bar(L("DIRECTOR_RANK_PROGRESS"), pct, "#6b2f8f") + bar(FL_I18N.L("CRIME_AND_REPUTATION"), d.rep, col(d.rep)) + bar(L("DIRECTOR_DIRECTING_SKILL"), d.skill, col(d.skill)) + (fameNow() > 0 ? bar(FL_I18N.L("SETUP_AND_FAME"), fameNow(), "#f5b82e") : "") + `</div>`;
+    h += sec(FL_I18N.L("WAR_AND_WORK"));
     const p = d.proj;
-    if (p) h += row("proj", p.stage === "story" && !p.genre ? ICON : gOf(p.genre)[2], p.title || "New film", ready(p) ? "Ready to release" : "In production");
-    else h += row("new", ICON, "Start a new film", d.films[0] && !d.films[0].stream && d.films[0].gross >= d.films[0].B * 2 ? "Your last film was a hit: a sequel is on the table" : "Story, script, money, cast, shoot, post and release");
-    h += row("films", "emoji/1f39e-fe0f.png", "Filmography", d.films.length ? `${d.films.length} film${d.films.length === 1 ? "" : "s"} · best: ${bestFilm(d)}` : "Nothing released yet");
-    h += row("talent", "emoji/1f31f.png", "Talent agency", "Every actor, their age this year and their star power");
-    h += row("studios", "emoji/1f3e2.png", "Studios", "Who wants your genre, and how they treat you");
-    h += row("awards", "director/award.png", "Awards", `${d.awards.filter((a) => a.won).length} won · ${d.awards.length} nominations`);
+    if (p) h += row("proj", p.stage === "story" && !p.genre ? ICON : gOf(p.genre)[2], p.title || L("DIRECTOR_NEW_FILM"), ready(p) ? L("DIRECTOR_READY_TO_RELEASE") : L("DIRECTOR_IN_PRODUCTION"));
+    else h += row("new", ICON, L("DIRECTOR_START_A_NEW_FILM"), d.films[0] && !d.films[0].stream && d.films[0].gross >= d.films[0].B * 2 ? L("DIRECTOR_YOUR_LAST_FILM_WAS_A") : L("DIRECTOR_STORY_SCRIPT_MONEY_CAST_SHOOT"));
+    h += row("films", "emoji/1f39e-fe0f.png", FL_I18N.L("ACTING_FILMOGRAPHY"), d.films.length ? L("DIRECTOR_FILM_BEST", { LENGTH: d.films.length, VALUE: d.films.length === 1 ? "" : "s", BEST_FILM: bestFilm(d) }) : L("DIRECTOR_NOTHING_RELEASED_YET"));
+    h += row("talent", "emoji/1f31f.png", L("DIRECTOR_TALENT_AGENCY"), L("DIRECTOR_EVERY_ACTOR_THEIR_AGE_THIS"));
+    h += row("studios", "emoji/1f3e2.png", FL_I18N.L("DIRECTOR_STUDIOS"), L("DIRECTOR_WHO_WANTS_YOUR_GENRE_AND"));
+    h += row("awards", "director/award.png", FL_I18N.L("WAR_AND_AWARDS"), L("DIRECTOR_WON_NOMINATIONS", { LENGTH: d.awards.filter((a) => a.won).length, LENGTH_2: d.awards.length }));
     sList.innerHTML = h;
     wire({ proj: () => (d.proj && !d.proj.genre && !d.proj.done.story ? storyGenre() : openProject()), new: () => startNew(), films: () => openFilms(), talent: () => openTalent(null), studios: () => openStudios(), awards: () => openAwards() });
   }
@@ -570,7 +570,7 @@ que el usuario diga "es mio" no cuenta.
         p.theme = last.theme;
         p.twist = "none";
         p.sequel = true;
-        p.premise = "The story continues. Everything is bigger, and the stakes are personal.";
+        p.premise = L("DIRECTOR_THE_STORY_CONTINUES_EVERYTHING_IS");
         const nm = last.title.replace(/ \d+$/, "");
         p.title = `${nm} ${(last.title.match(/ (\d+)$/) ? +last.title.match(/ (\d+)$/)[1] : 1) + 1}`;
         p.done.story = true;
@@ -578,47 +578,47 @@ que el usuario diga "es mio" no cuenta.
         p.buzz = 4;
       }
       d.proj = p;
-      sayIt("I started working on a new film.");
+      sayIt(L("DIRECTOR_I_STARTED_WORKING_ON_A"));
       curDept = "dev";
       sequel ? openProject() : storyGenre();
     };
     if (last && !last.stream && last.gross >= last.B * 2 && last.genre) {
-      card({ title: "A sequel?", lead: `"${esc(last.title)}" made money. The studios are already asking about a follow-up. Sequels start with built-in buzz, but audiences punish lazy ones.`, choices: [["Make a sequel", () => mk(true)], ["Something new", () => mk(false)], ["Not now", () => {}]] });
+      card({ title: L("DIRECTOR_A_SEQUEL"), lead: L("DIRECTOR_MADE_MONEY_THE_STUDIOS_ARE", { ESC: esc(last.title) }), choices: [[L("DIRECTOR_MAKE_A_SEQUEL"), () => mk(true)], [L("DIRECTOR_SOMETHING_NEW"), () => mk(false)], [L("SPEND_EVENTS_NOT_NOW"), () => {}]] });
     } else mk(false);
   }
 
   // ---- project hub and departments (work in any order, most things are optional)
   let curDept = null;
   const DEPTS = [
-    ["dev", "Development", "Concept, script, prep and style", "emoji/1f4dd.png"],
-    ["money", "Money", "Budget, financing, producers and deals", "emoji/1f4b0.png"],
-    ["crew", "Cast and crew", "Actors and the team behind the camera", "emoji/1f3ad.png"],
-    ["shoot", "The shoot", "Your plan, rehearsals and the cameras", "emoji/1f3ac.png"],
-    ["post", "Post-production", "Cut, score, screenings and reshoots", "emoji/2702-fe0f.png"],
-    ["mkt", "Marketing and release", "Date, campaigns and the premiere", "emoji/1f4e2.png"],
+    ["dev", FL_I18N.L("DIRECTOR_DEVELOPMENT"), L("DIRECTOR_CONCEPT_SCRIPT_PREP_AND_STYLE"), "emoji/1f4dd.png"],
+    ["money", FL_I18N.L("RELATIONSHIPS_AND_MONEY_2"), L("DIRECTOR_BUDGET_FINANCING_PRODUCERS_AND_DEALS"), "emoji/1f4b0.png"],
+    ["crew", L("DIRECTOR_CAST_AND_CREW"), L("DIRECTOR_ACTORS_AND_THE_TEAM_BEHIND"), "emoji/1f3ad.png"],
+    ["shoot", L("DIRECTOR_THE_SHOOT"), L("DIRECTOR_YOUR_PLAN_REHEARSALS_AND_THE"), "emoji/1f3ac.png"],
+    ["post", "Post-production", L("DIRECTOR_CUT_SCORE_SCREENINGS_AND_RESHOOTS"), "emoji/2702-fe0f.png"],
+    ["mkt", L("DIRECTOR_MARKETING_AND_RELEASE"), L("DIRECTOR_DATE_CAMPAIGNS_AND_THE_PREMIERE"), "emoji/1f4e2.png"],
   ];
   const ready = (p) => !!(p.done.story && p.done.script && p.done.fund && p.done.cast && p.done.shoot && p.done.post && p.slot);
   const pc = (p, pct) => Math.max(loc(500), Math.round((p.B || loc(100000)) * pct));
   const missing = (p) => {
     const m = [];
     if (!p.done.story) m.push("a concept");
-    if (!p.done.script) m.push("a locked script");
+    if (!p.done.script) m.push(L("DIRECTOR_A_LOCKED_SCRIPT"));
     if (!p.done.fund) m.push("financing");
-    if (!p.done.cast) m.push("a locked cast");
-    if (!p.done.shoot) m.push("the shoot");
-    if (!p.done.post) m.push("a locked cut");
-    if (!p.slot) m.push("a release date");
+    if (!p.done.cast) m.push(L("DIRECTOR_A_LOCKED_CAST"));
+    if (!p.done.shoot) m.push(L("DIRECTOR_THE_SHOOT_2"));
+    if (!p.done.post) m.push(L("DIRECTOR_A_LOCKED_CUT"));
+    if (!p.slot) m.push(L("DIRECTOR_A_RELEASE_DATE"));
     return m;
   };
-  const fundLabel = (p) => (stOf(p.fund) ? stOf(p.fund)[1] : p.fund === "grant" ? "film school grant" : p.fund === "self" ? "self-funded" : "no financing yet");
+  const fundLabel = (p) => (stOf(p.fund) ? stOf(p.fund)[1] : p.fund === "grant" ? L("DIRECTOR_FILM_SCHOOL_GRANT_2") : p.fund === "self" ? "self-funded" : L("DIRECTOR_NO_FINANCING_YET"));
   const castN = (p) => Object.values(p.cast).filter(Boolean).length;
   const deptLine = (p, id) => {
-    if (id === "dev") return p.done.script ? `Script locked at ${p.sq}%${p.style ? " · style set" : ""}` : p.writer ? `Script draft at ${p.sq}%` : p.done.story ? `"${p.title}" · script not started` : "Concept not started";
-    if (id === "money") return `${p.tier != null ? money(p.B) : "No budget"} · ${fundLabel(p)}`;
-    if (id === "crew") return `${castN(p)}/${ROLES(p.tier == null ? 2 : p.tier).length} cast${p.done.cast ? " (locked)" : ""} · ${Object.keys(p.crew).length} crew hired`;
-    if (id === "shoot") return p.done.shoot ? "Wrapped" : p.done.script && p.done.fund && p.done.cast ? "Ready to shoot" : "Not ready yet";
-    if (id === "post") return !p.done.shoot ? "After the shoot" : p.done.post ? "Locked" : p.cutKind ? "In progress" : "Not started";
-    return !p.done.shoot ? "After the shoot" : p.slot ? `${slOf(p.slot)[1]} · ${p.ads.length} campaign${p.ads.length === 1 ? "" : "s"}` : "No date set yet";
+    if (id === "dev") return p.done.script ? L("DIRECTOR_SCRIPT_LOCKED_AT", { SQ: p.sq, VALUE: p.style ? FL_I18N.L("DIRECTOR_STYLE_SET") : "" }) : p.writer ? L("DIRECTOR_SCRIPT_DRAFT_AT", { SQ: p.sq }) : p.done.story ? L("DIRECTOR_SCRIPT_NOT_STARTED", { TITLE: p.title }) : L("DIRECTOR_CONCEPT_NOT_STARTED");
+    if (id === "money") return `${p.tier != null ? money(p.B) : L("DIRECTOR_NO_BUDGET")} · ${fundLabel(p)}`;
+    if (id === "crew") return L("DIRECTOR_CAST_CREW_HIRED", { CAST_N: castN(p), LENGTH: ROLES(p.tier == null ? 2 : p.tier).length, VALUE: p.done.cast ? " (locked)" : "", LENGTH_2: Object.keys(p.crew).length });
+    if (id === "shoot") return p.done.shoot ? FL_I18N.L("DIRECTOR_WRAPPED") : p.done.script && p.done.fund && p.done.cast ? L("DIRECTOR_READY_TO_SHOOT") : L("WARD_NOT_READY_YET");
+    if (id === "post") return !p.done.shoot ? L("DIRECTOR_AFTER_THE_SHOOT") : p.done.post ? FL_I18N.L("WARD_LOCKED") : p.cutKind ? L("DIRECTOR_IN_PROGRESS") : L("DIRECTOR_NOT_STARTED");
+    return !p.done.shoot ? L("DIRECTOR_AFTER_THE_SHOOT") : p.slot ? FL_I18N.L("DIRECTOR_CAMPAIGN", { SL_OF: slOf(p.slot)[1], LENGTH: p.ads.length, VALUE: p.ads.length === 1 ? "" : "s" }) : L("DIRECTOR_NO_DATE_SET_YET");
   };
   function filmCard(p) {
     const g = p.genre ? gOf(p.genre) : null;
@@ -626,10 +626,10 @@ que el usuario diga "es mio" no cuenta.
     const avg = cs.length ? Math.round(cs.reduce((s, c) => s + c.star, 0) / cs.length) : 0;
     const open = p.issues.filter((i) => i.sev > 0 && !i.fixed).length + p.flaws.length;
     return (
-      `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${g ? g[2] : ICON}" alt="" style="width:40px;height:40px;object-fit:contain"><div><b style="color:#fff">${esc(p.title || "A new film")}</b><div style="font-size:12px;opacity:.75">${g ? esc(g[1]) + " · " + esc(tOf(p.theme)[1]) + (p.twist && p.twist !== "none" ? " · " + esc(wOf(p.twist)[1]) : "") : "No concept yet"}</div></div></div>` +
-      (p.writer ? bar("Script", p.sq, col(p.sq)) : "") +
-      (cs.length ? bar("Cast star power", avg, col(avg)) : "") +
-      (p.tier != null ? `<div style="font-size:12px;opacity:.8;margin-top:4px">Budget ${money(p.B)} · ${esc(fundLabel(p))}${open ? ` · ${open} open problem${open === 1 ? "" : "s"}` : ""}</div>` : "") +
+      `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${g ? g[2] : ICON}" alt="" style="width:40px;height:40px;object-fit:contain"><div><b style="color:#fff">${esc(p.title || L("DIRECTOR_A_NEW_FILM"))}</b><div style="font-size:12px;opacity:.75">${g ? esc(g[1]) + " · " + esc(tOf(p.theme)[1]) + (p.twist && p.twist !== "none" ? " · " + esc(wOf(p.twist)[1]) : "") : L("DIRECTOR_NO_CONCEPT_YET")}</div></div></div>` +
+      (p.writer ? bar(FL_I18N.L("DIRECTOR_SCRIPT"), p.sq, col(p.sq)) : "") +
+      (cs.length ? bar(L("DIRECTOR_CAST_STAR_POWER"), avg, col(avg)) : "") +
+      (p.tier != null ? `<div style="font-size:12px;opacity:.8;margin-top:4px">${FL_I18N.L("DIRECTOR_BUDGET", { MONEY: money(p.B), ESC: esc(fundLabel(p)), L: open ? FL_I18N.L("DIRECTOR_OPEN_PROBLEM", { OPEN: open, VALUE: open === 1 ? "" : "s" }) : "" })}</div>` : "") +
       `</div>`
     );
   }
@@ -639,17 +639,17 @@ que el usuario diga "es mio" no cuenta.
     const p = d.proj;
     if (!p) return openHub();
     if (!p.genre && !p.done.story && p.stage === "story") return storyGenre(); // proyecto nuevo sin género: abre el flujo de "new film", no el dashboard vacío
-    if (!openScreen((p.title || "NEW FILM").toUpperCase(), back2hub)) return;
-    let h = filmCard(p) + sec("Departments");
+    if (!openScreen((p.title || L("DIRECTOR_NEW_FILM_2")).toUpperCase(), back2hub)) return;
+    let h = filmCard(p) + sec(FL_I18N.L("DIRECTOR_DEPARTMENTS"));
     h += DEPTS.map(([id, name, , ic]) => row("d_" + id, ic, name, deptLine(p, id))).join("");
-    if (ready(p)) h += sec("Ready") + row("release", "emoji/1f3ac.png", "Release the film", "Premiere day");
-    else h += foot("Still needed to release: " + missing(p).join(", ") + ". Do it in any order.");
-    h += row("shelve", "emoji/1f5d1-fe0f.png", "Shelve the project", "Walk away from it");
+    if (ready(p)) h += sec(FL_I18N.L("ELITE_LIFE_READY")) + row("release", "emoji/1f3ac.png", L("DIRECTOR_RELEASE_THE_FILM"), L("DIRECTOR_PREMIERE_DAY"));
+    else h += foot(FL_I18N.L("DIRECTOR_STILL_NEEDED_TO_RELEASE") + missing(p).join(", ") + L("DIRECTOR_DO_IT_IN_ANY_ORDER"));
+    h += row("shelve", "emoji/1f5d1-fe0f.png", L("DIRECTOR_SHELVE_THE_PROJECT"), L("DIRECTOR_WALK_AWAY_FROM_IT"));
     sList.innerHTML = h;
     wire((id) => () => {
       if (id.startsWith("d_")) return openDept(id.slice(2));
       if (id === "release") return releaseFilm();
-      if (id === "shelve") card({ title: "Shelve it?", lead: "You will lose what you put into it.", choices: [["Shelve the project", () => { d.proj = null; openHub(); }], ["Keep going", () => openProject()]] });
+      if (id === "shelve") card({ title: L("DIRECTOR_SHELVE_IT"), lead: L("DIRECTOR_YOU_WILL_LOSE_WHAT_YOU"), choices: [[L("DIRECTOR_SHELVE_THE_PROJECT"), () => { d.proj = null; openHub(); }], [L("MILEV_RANGERS_KEEP_GOING"), () => openProject()]] });
     });
   }
   function openDash() {
@@ -675,10 +675,10 @@ que el usuario diga "es mio" no cuenta.
     wire(map);
   }
   function pickStyle(p) {
-    card({ title: "Visual style", lead: "How should the film look and feel?", choices: DD().STYLES.map((s) => [`${s[1]}: ${s[2]}`, () => { p.style = s[0]; note("Style", `${s[1]} it is.`, openDash); }]).concat([["Not now", () => openDash()]]) });
+    card({ title: L("DIRECTOR_VISUAL_STYLE"), lead: L("DIRECTOR_HOW_SHOULD_THE_FILM_LOOK"), choices: DD().STYLES.map((s) => [`${s[1]}: ${s[2]}`, () => { p.style = s[0]; note(FL_I18N.L("MENUS_AND_STYLE"), L("DIRECTOR_IT_IS", { S: s[1] }), openDash); }]).concat([[L("SPEND_EVENTS_NOT_NOW"), () => openDash()]]) });
   }
   function pickPlan(p) {
-    card({ title: "Shooting plan", lead: "How hard will you push the schedule?", choices: DD().PLANS.map((s) => [`${s[1]}: ${s[2]}`, () => { p.plan = s[0]; note("Plan", `${s[1]}.`, openDash); }]).concat([["Not now", () => openDash()]]) });
+    card({ title: L("DIRECTOR_SHOOTING_PLAN"), lead: L("DIRECTOR_HOW_HARD_WILL_YOU_PUSH"), choices: DD().PLANS.map((s) => [`${s[1]}: ${s[2]}`, () => { p.plan = s[0]; note(FL_I18N.L("SERIAL_KILLER_PLAN"), `${s[1]}.`, openDash); }]).concat([[L("SPEND_EVENTS_NOT_NOW"), () => openDash()]]) });
   }
   function pickCrew(p, k) {
     const c = DD().CREW[k];
@@ -687,16 +687,16 @@ que el usuario diga "es mio" no cuenta.
       lead: c[1],
       choices: c[2].map((o, i) => [`${o[0]}${o[1] ? " · " + money(pc(p, o[1])) : " · free"}`, () => {
         const cost = o[1] ? pc(p, o[1]) : 0;
-        if (cost && !spend(cost)) return note("Not enough money", "You cannot afford that.", () => pickCrew(p, k));
+        if (cost && !spend(cost)) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("DIRECTOR_YOU_CANNOT_AFFORD_THAT"), () => pickCrew(p, k));
         p.crew[k] = i;
         p.did["crew_" + k] = true;
-        note(c[0], `${o[0]} is on board.`, openDash);
-      }]).concat([["Not now", () => openDash()]]),
+        note(c[0], L("DIRECTOR_IS_ON_BOARD", { O: o[0] }), openDash);
+      }]).concat([[L("SPEND_EVENTS_NOT_NOW"), () => openDash()]]),
     });
   }
   function payDo(p, pct, fn, label) {
     const c = pc(p, pct);
-    if (c && !spend(c)) return note("Not enough money", `That costs ${money(c)}.`, openDash);
+    if (c && !spend(c)) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("DIRECTOR_THAT_COSTS", { MONEY: money(c) }), openDash);
     fn();
     note(label[0], label[1], openDash);
   }
@@ -707,93 +707,93 @@ que el usuario diga "es mio" no cuenta.
     const needB = p.tier == null;
     const roles = ROLES(p.tier == null ? 2 : p.tier);
     if (id === "dev") {
-      S("Concept");
-      a("story", "emoji/1f4dd.png", p.done.story ? `Concept: ${p.title}` : "Develop the concept", p.done.story ? `${gOf(p.genre)[1]} · ${tOf(p.theme)[1]} · ${wOf(p.twist)[1]}${p.done.script ? "" : " · tap to rework (you lose the draft)"}` : "Genre, theme, plot twist, premise and title", !!p.done.script, () => {
+      S(FL_I18N.L("DIRECTOR_CONCEPT"));
+      a("story", "emoji/1f4dd.png", p.done.story ? FL_I18N.L("DIRECTOR_CONCEPT_2", { TITLE: p.title }) : L("DIRECTOR_DEVELOP_THE_CONCEPT"), p.done.story ? `${gOf(p.genre)[1]} · ${tOf(p.theme)[1]} · ${wOf(p.twist)[1]}${p.done.script ? "" : FL_I18N.L("DIRECTOR_TAP_TO_REWORK_YOU_LOSE")}` : L("DIRECTOR_GENRE_THEME_PLOT_TWIST_PREMISE"), !!p.done.script, () => {
         if (p.done.story) { p.done.story = false; p.writer = null; p.sq = 0; p.flaws = []; p.rewrites = 0; }
         storyGenre();
       });
-      a("script", "emoji/270d-fe0f.png", "Script", !p.done.story ? "Needs a concept first" : p.done.script ? `Locked at ${p.sq}%` : p.writer ? `Draft at ${p.sq}%. Fix it up and lock it` : "Hire a writer or write it yourself", !p.done.story, openScript);
-      S("Prep (optional, pick two)");
+      a("script", "emoji/270d-fe0f.png", FL_I18N.L("DIRECTOR_SCRIPT"), !p.done.story ? L("DIRECTOR_NEEDS_A_CONCEPT_FIRST") : p.done.script ? L("DIRECTOR_LOCKED_AT", { SQ: p.sq }) : p.writer ? L("DIRECTOR_DRAFT_AT_FIX_IT_UP", { SQ: p.sq }) : L("DIRECTOR_HIRE_A_WRITER_OR_WRITE"), !p.done.story, openScript);
+      S(L("DIRECTOR_PREP_OPTIONAL_PICK_TWO"));
       const nDone = DD().RESEARCH.filter((r) => p.did[r[0]]).length;
       DD().RESEARCH.forEach((r) => {
         const used = !!p.did[r[0]];
         const cost = r[3] ? pc(p, r[3]) : 0;
-        a("rs_" + r[0], "emoji/1f4da.png", r[1], used ? "Done" : nDone >= 2 ? "You already did two prep jobs" : needB && r[3] ? "Needs a budget first" : `${cost ? money(cost) : "Free"} · ${r[4]}`, used || nDone >= 2 || (needB && !!r[3]), () => payDo(p, r[3], () => { p.did[r[0]] = true; }, [r[1], r[4] + "."]));
+        a("rs_" + r[0], "emoji/1f4da.png", r[1], used ? FL_I18N.L("MAFIA_DONE") : nDone >= 2 ? L("DIRECTOR_YOU_ALREADY_DID_TWO_PREP") : needB && r[3] ? L("DIRECTOR_NEEDS_A_BUDGET_FIRST") : `${cost ? money(cost) : FL_I18N.L("ACCOUNT_MARKET_FREE")} · ${r[4]}`, used || nDone >= 2 || (needB && !!r[3]), () => payDo(p, r[3], () => { p.did[r[0]] = true; }, [r[1], r[4] + "."]));
       });
-      S("Look");
+      S(FL_I18N.L("DIRECTOR_LOOK"));
       const stl = p.style && DD().STYLES.find((s) => s[0] === p.style);
-      a("style", "emoji/1f3a8.png", "Visual style", stl ? `Chosen: ${stl[1]}` : "Pick a look. It changes how critics and crowds react", !p.done.story, () => pickStyle(p));
+      a("style", "emoji/1f3a8.png", L("DIRECTOR_VISUAL_STYLE"), stl ? FL_I18N.L("DIRECTOR_CHOSEN", { STL: stl[1] }) : L("DIRECTOR_PICK_A_LOOK_IT_CHANGES"), !p.done.story, () => pickStyle(p));
     } else if (id === "money") {
-      S("Budget and financing");
-      a("budget", "emoji/1f4b0.png", p.tier != null ? `Budget: ${money(p.B)}` : "Set the budget", p.tier != null ? `${tierRange(p.tier)[0]} tier · tap to change (resets the cast and the financing)` : "Pick a tier and an amount", !p.done.story, pickBudget);
-      a("fund", "emoji/1f3e6.png", p.done.fund ? `Financing: ${fundLabel(p)}` : "Find the money", needB ? "Set a budget first" : !p.writer ? "Write a draft first, studios want to read it" : "Self-fund, a grant, a studio or a streamer", needB || !p.writer, openFund);
-      S("Deals (optional)");
-      a("producer", "emoji/1f4bc.png", "Attach an executive producer", p.producer ? "On board" : needB ? "Needs a budget first" : `${money(pc(p, 0.02))} · studios say yes more often and the shoot stays on budget`, needB || p.producer, () => payDo(p, 0.02, () => { p.producer = true; }, ["Executive producer", "A veteran producer is attached."]));
-      a("presale", "emoji/1f30e.png", "Pre-sell foreign rights", p.presale ? "Sold" : needB ? "Needs a budget first" : stOf(p.fund) ? "A studio already owns the rights" : `Cash now: ${money(pc(p, 0.12))} · you give up 12% of the earnings`, needB || p.presale || !!stOf(p.fund), () => { addMoney(pc(p, 0.12)); p.presale = true; note("Pre-sale", `Foreign buyers paid ${money(pc(p, 0.12))} up front.`, openDash); });
-      a("place", "emoji/1f6cd-fe0f.png", "Product placement", needB ? "Needs a budget first" : `${p.place.length}/3 deals · each pays ${money(pc(p, 0.04))}, audiences notice`, needB || p.place.length >= 3, () => {
+      S(L("DIRECTOR_BUDGET_AND_FINANCING"));
+      a("budget", "emoji/1f4b0.png", p.tier != null ? FL_I18N.L("DIRECTOR_BUDGET_2", { MONEY: money(p.B) }) : L("DIRECTOR_SET_THE_BUDGET"), p.tier != null ? L("DIRECTOR_TIER_TAP_TO_CHANGE_RESETS", { TIER_RANGE: tierRange(p.tier)[0] }) : L("DIRECTOR_PICK_A_TIER_AND_AN"), !p.done.story, pickBudget);
+      a("fund", "emoji/1f3e6.png", p.done.fund ? FL_I18N.L("DIRECTOR_FINANCING", { FUND_LABEL: fundLabel(p) }) : L("DIRECTOR_FIND_THE_MONEY"), needB ? L("DIRECTOR_SET_A_BUDGET_FIRST") : !p.writer ? L("DIRECTOR_WRITE_A_DRAFT_FIRST_STUDIOS") : L("DIRECTOR_SELF_FUND_A_GRANT_A"), needB || !p.writer, openFund);
+      S(L("DIRECTOR_DEALS_OPTIONAL"));
+      a("producer", "emoji/1f4bc.png", L("DIRECTOR_ATTACH_AN_EXECUTIVE_PRODUCER"), p.producer ? L("DIRECTOR_ON_BOARD") : needB ? L("DIRECTOR_NEEDS_A_BUDGET_FIRST") : L("DIRECTOR_STUDIOS_SAY_YES_MORE_OFTEN", { MONEY: money(pc(p, 0.02)) }), needB || p.producer, () => payDo(p, 0.02, () => { p.producer = true; }, [L("DIRECTOR_EXECUTIVE_PRODUCER"), L("DIRECTOR_A_VETERAN_PRODUCER_IS_ATTACHED")]));
+      a("presale", "emoji/1f30e.png", L("DIRECTOR_PRE_SELL_FOREIGN_RIGHTS"), p.presale ? FL_I18N.L("ACCOUNT_SECURITY_SOLD_2") : needB ? L("DIRECTOR_NEEDS_A_BUDGET_FIRST") : stOf(p.fund) ? L("DIRECTOR_A_STUDIO_ALREADY_OWNS_THE") : L("DIRECTOR_CASH_NOW_YOU_GIVE_UP", { MONEY: money(pc(p, 0.12)) }), needB || p.presale || !!stOf(p.fund), () => { addMoney(pc(p, 0.12)); p.presale = true; note("Pre-sale", L("DIRECTOR_FOREIGN_BUYERS_PAID_UP_FRONT", { MONEY: money(pc(p, 0.12)) }), openDash); });
+      a("place", "emoji/1f6cd-fe0f.png", L("DIRECTOR_PRODUCT_PLACEMENT"), needB ? L("DIRECTOR_NEEDS_A_BUDGET_FIRST") : L("DIRECTOR_3_DEALS_EACH_PAYS_AUDIENCES", { LENGTH: p.place.length, MONEY: money(pc(p, 0.04)) }), needB || p.place.length >= 3, () => {
         const opts = DD().BRANDS.filter((b) => !p.place.includes(b)).sort(() => rnd() - 0.5).slice(0, 3);
-        card({ title: "Product placement", lead: "Brands are offering money to be in your film.", choices: opts.map((b) => [`${b} · ${money(pc(p, 0.04))}`, () => { addMoney(pc(p, 0.04)); p.place.push(b); note("Placement", `${b} is in the film, and everybody will notice.`, openDash); }]).concat([["No thanks", () => openDash()]]) });
+        card({ title: L("DIRECTOR_PRODUCT_PLACEMENT"), lead: L("DIRECTOR_BRANDS_ARE_OFFERING_MONEY_TO"), choices: opts.map((b) => [`${b} · ${money(pc(p, 0.04))}`, () => { addMoney(pc(p, 0.04)); p.place.push(b); note(FL_I18N.L("DIRECTOR_PLACEMENT"), L("DIRECTOR_IS_IN_THE_FILM_AND", { B: b }), openDash); }]).concat([[L("KID_EVENTS_NO_THANKS"), () => openDash()]]) });
       });
     } else if (id === "crew") {
-      S("Cast");
-      a("cast", "emoji/1f3ad.png", "Cast the roles", needB ? "Set a budget first" : `${castN(p)}/${roles.length} cast${p.done.cast ? " (locked)" : ""}`, needB, openCast);
-      a("castdir", "emoji/1f4cb.png", "Hire a casting director", p.castDir ? "On board. You can now see the odds on every actor" : needB ? "Needs a budget first" : `${money(pc(p, 0.01))} · actors say yes more often and you see the odds`, needB || p.castDir, () => payDo(p, 0.01, () => { p.castDir = true; }, ["Casting director", "Now every actor shows you their odds."]));
-      S("Crew (optional)");
+      S(FL_I18N.L("DIRECTOR_CAST"));
+      a("cast", "emoji/1f3ad.png", L("DIRECTOR_CAST_THE_ROLES"), needB ? L("DIRECTOR_SET_A_BUDGET_FIRST") : FL_I18N.L("DIRECTOR_CAST_2", { CAST_N: castN(p), LENGTH: roles.length, VALUE: p.done.cast ? " (locked)" : "" }), needB, openCast);
+      a("castdir", "emoji/1f4cb.png", L("DIRECTOR_HIRE_A_CASTING_DIRECTOR"), p.castDir ? L("DIRECTOR_ON_BOARD_YOU_CAN_NOW") : needB ? L("DIRECTOR_NEEDS_A_BUDGET_FIRST") : L("DIRECTOR_ACTORS_SAY_YES_MORE_OFTEN", { MONEY: money(pc(p, 0.01)) }), needB || p.castDir, () => payDo(p, 0.01, () => { p.castDir = true; }, [L("DIRECTOR_CASTING_DIRECTOR"), L("DIRECTOR_NOW_EVERY_ACTOR_SHOWS_YOU")]));
+      S(L("DIRECTOR_CREW_OPTIONAL"));
       Object.keys(DD().CREW).forEach((k) => {
         const c = DD().CREW[k];
         const hired = !!p.did["crew_" + k];
-        a("crew_" + k, "emoji/1f465.png", c[0], hired ? `Hired: ${c[2][p.crew[k] || 0][0]}` : needB ? "Needs a budget first" : c[1], needB || hired, () => pickCrew(p, k));
+        a("crew_" + k, "emoji/1f465.png", c[0], hired ? FL_I18N.L("DIRECTOR_HIRED", { C: c[2][p.crew[k] || 0][0] }) : needB ? L("DIRECTOR_NEEDS_A_BUDGET_FIRST") : c[1], needB || hired, () => pickCrew(p, k));
       });
     } else if (id === "shoot") {
-      S("Plan");
+      S(FL_I18N.L("SERIAL_KILLER_PLAN"));
       const pl = DD().PLANS.find((x) => x[0] === (p.plan || "std"));
-      a("plan", "emoji/1f4c5.png", "Shooting plan", `${pl[1]}. ${pl[2]}`, !!p.done.shoot, () => pickPlan(p));
-      a("rehearse", "emoji/1f3a4.png", "Chemistry workshop", p.rehearsed ? "Done" : !p.done.cast ? "Lock the cast first" : !(p.cast.Lead && p.cast["Co-lead"]) ? "Needs a lead and a co-lead" : `${money(pc(p, 0.015))} · a week of rehearsals for your leads`, p.rehearsed || !p.done.cast || !(p.cast.Lead && p.cast["Co-lead"]), () => payDo(p, 0.015, () => {
+      a("plan", "emoji/1f4c5.png", L("DIRECTOR_SHOOTING_PLAN"), `${pl[1]}. ${pl[2]}`, !!p.done.shoot, () => pickPlan(p));
+      a("rehearse", "emoji/1f3a4.png", L("DIRECTOR_CHEMISTRY_WORKSHOP"), p.rehearsed ? FL_I18N.L("MAFIA_DONE") : !p.done.cast ? L("DIRECTOR_LOCK_THE_CAST_FIRST") : !(p.cast.Lead && p.cast["Co-lead"]) ? L("DIRECTOR_NEEDS_A_LEAD_AND_A") : L("DIRECTOR_A_WEEK_OF_REHEARSALS_FOR", { MONEY: money(pc(p, 0.015)) }), p.rehearsed || !p.done.cast || !(p.cast.Lead && p.cast["Co-lead"]), () => payDo(p, 0.015, () => {
         p.rehearsed = true;
         if (p.chem < 0 && ch(0.6)) p.chem = 0;
         else if (p.chem === 0 && ch(0.3)) p.chem = 1;
-      }, ["Rehearsals", "The leads spent a week working together."]));
-      S("Cameras");
-      const why = !p.done.script ? "Lock the script first" : !p.done.fund ? "You need financing first" : !p.done.cast ? "Lock the cast first" : p.done.shoot ? "Wrapped" : "Cameras are ready";
-      a("start", "emoji/1f3ac.png", p.done.shoot ? "The shoot is done" : "Start shooting", why, p.done.shoot || !(p.done.script && p.done.fund && p.done.cast), startShoot);
+      }, [FL_I18N.L("DIRECTOR_REHEARSALS"), L("DIRECTOR_THE_LEADS_SPENT_A_WEEK")]));
+      S(FL_I18N.L("SERIAL_KILLER_CAMERAS"));
+      const why = !p.done.script ? L("DIRECTOR_LOCK_THE_SCRIPT_FIRST") : !p.done.fund ? L("DIRECTOR_YOU_NEED_FINANCING_FIRST") : !p.done.cast ? L("DIRECTOR_LOCK_THE_CAST_FIRST") : p.done.shoot ? FL_I18N.L("DIRECTOR_WRAPPED") : L("DIRECTOR_CAMERAS_ARE_READY");
+      a("start", "emoji/1f3ac.png", p.done.shoot ? L("DIRECTOR_THE_SHOOT_IS_DONE") : L("DIRECTOR_START_SHOOTING"), why, p.done.shoot || !(p.done.script && p.done.fund && p.done.cast), startShoot);
     }
     return A;
   }
 
   // ---- 1 story
-  const gSub = (g) => `Appeal ${stars(g[3])} · ${g[4] >= 4 ? "critics love it" : g[4] <= -2 ? "critics are cold" : "critics are neutral"} · ${g[6] >= 1.2 ? "expensive" : g[6] <= 0.6 ? "cheap to make" : "mid cost"}`;
+  const gSub = (g) => FL_I18N.L("DIRECTOR_APPEAL", { STARS: stars(g[3]), L: g[4] >= 4 ? L("DIRECTOR_CRITICS_LOVE_IT") : g[4] <= -2 ? L("DIRECTOR_CRITICS_ARE_COLD") : L("DIRECTOR_CRITICS_ARE_NEUTRAL"), VALUE: g[6] >= 1.2 ? "expensive" : g[6] <= 0.6 ? L("DIRECTOR_CHEAP_TO_MAKE") : L("DIRECTOR_MID_COST") });
   function storyGenre() {
     const p = R().proj;
     if (!p) return openHub();
     // sin concepto todavía no hay nada más que hacer: atrás vuelve al hub (si no, atrás -> dashboard -> género en bucle)
-    listScreen("GENRE", p.title ? back2dash : back2hub, DD().GENRES.map((g) => [g[0], g[2], g[1], gSub(g)]), (id) => { p.genre = id; storyTheme(); });
+    listScreen(FL_I18N.L("DIRECTOR_GENRE"), p.title ? back2dash : back2hub, DD().GENRES.map((g) => [g[0], g[2], g[1], gSub(g)]), (id) => { p.genre = id; storyTheme(); });
   }
   function storyTheme() {
     const p = R().proj;
     if (!p) return openHub();
     const g = gOf(p.genre);
-    listScreen("THEME", storyGenre, DD().THEMES.map((t) => [t[0], ICON, t[1], DD().GT_GOOD.has(p.genre + ":" + t[0]) ? "Works great with " + g[1].toLowerCase() : DD().GT_BAD.has(p.genre + ":" + t[0]) ? "A risky match for " + g[1].toLowerCase() : "A solid choice"]), (id) => { p.theme = id; storyTwist(); });
+    listScreen(FL_I18N.L("DIRECTOR_THEME"), storyGenre, DD().THEMES.map((t) => [t[0], ICON, t[1], DD().GT_GOOD.has(p.genre + ":" + t[0]) ? FL_I18N.L("DIRECTOR_WORKS_GREAT_WITH") + g[1].toLowerCase() : DD().GT_BAD.has(p.genre + ":" + t[0]) ? FL_I18N.L("DIRECTOR_A_RISKY_MATCH_FOR") + g[1].toLowerCase() : L("DIRECTOR_A_SOLID_CHOICE")]), (id) => { p.theme = id; storyTwist(); });
   }
   function storyTwist() {
     const p = R().proj;
     if (!p) return openHub();
-    listScreen("PLOT TWIST", storyTheme, DD().TWISTS.map((t) => [t[0], ICON, t[1], (DD().GW_GOOD.has(p.genre + ":" + t[0]) ? "Fits this genre · " : "") + (t[2] >= 5 ? "Powerful" : t[2] < 0 ? "Often backfires" : "Safe") + (t[3] >= 6 ? " · people will talk about it" : "")]), (id) => { p.twist = id; storyPremise(); });
+    listScreen(L("DIRECTOR_PLOT_TWIST"), storyTheme, DD().TWISTS.map((t) => [t[0], ICON, t[1], (DD().GW_GOOD.has(p.genre + ":" + t[0]) ? FL_I18N.L("DIRECTOR_FITS_THIS_GENRE") : "") + (t[2] >= 5 ? FL_I18N.L("DIRECTOR_POWERFUL") : t[2] < 0 ? L("DIRECTOR_OFTEN_BACKFIRES") : FL_I18N.L("SERIAL_KILLER_SAFE")) + (t[3] >= 6 ? FL_I18N.L("DIRECTOR_PEOPLE_WILL_TALK_ABOUT_IT") : "")]), (id) => { p.twist = id; storyPremise(); });
   }
   function storyPremise() {
     const p = R().proj;
     if (!p) return openHub();
     const opts = DD().PREMISES[p.genre].slice();
-    listScreen("THE STORY", storyTwist, opts.map((t, i) => ["p" + i, gOf(p.genre)[2], `Premise ${i + 1}`, t]), (id) => { p.premise = opts[+id.slice(1)]; storyTitle(); });
+    listScreen(L("DIRECTOR_THE_STORY"), storyTwist, opts.map((t, i) => ["p" + i, gOf(p.genre)[2], FL_I18N.L("DIRECTOR_PREMISE", { VALUE: i + 1 }), t]), (id) => { p.premise = opts[+id.slice(1)]; storyTitle(); });
   }
   function storyTitle() {
     const p = R().proj;
     if (!p) return openHub();
     const ts = [mkTitle(p), mkTitle(p), mkTitle(p)];
-    listScreen("TITLE", storyPremise, ts.map((t, i) => ["t" + i, ICON, t, "Use this title"]).concat([["own", "emoji/270f-fe0f.png", "Write your own title", "Type it in"]]), (id) => {
+    listScreen(FL_I18N.L("DIRECTOR_TITLE"), storyPremise, ts.map((t, i) => ["t" + i, ICON, t, L("DIRECTOR_USE_THIS_TITLE")]).concat([["own", "emoji/270f-fe0f.png", L("DIRECTOR_WRITE_YOUR_OWN_TITLE"), L("DIRECTOR_TYPE_IT_IN")]]), (id) => {
       const fin = (t) => { p.title = String(t || ts[0]).slice(0, 40).trim() || ts[0]; finishStory(); };
       if (id === "own") {
         let v = null;
-        try { v = prompt("Title of your film", ts[0]); } catch {}
+        try { v = prompt(L("DIRECTOR_TITLE_OF_YOUR_FILM"), ts[0]); } catch {}
         return fin(v);
       }
       fin(ts[+id.slice(1)]);
@@ -804,11 +804,11 @@ que el usuario diga "es mio" no cuenta.
     if (!p) return openHub();
     p.done.story = true;
     const bits = [];
-    if (gtGood(p)) bits.push("The genre and the theme click.");
-    else if (DD().GT_BAD.has(p.genre + ":" + p.theme)) bits.push("The genre and the theme pull in different directions.");
-    if (DD().GW_GOOD.has(p.genre + ":" + p.twist)) bits.push("The twist is a natural fit.");
-    if (p.twist === "dream") bits.push("Everyone has seen \"it was all a dream\" before.");
-    card({ title: p.title, lead: esc(p.premise) + " " + esc(bits.join(" ")), rows: [["Genre", gOf(p.genre)[1]], ["Theme", tOf(p.theme)[1]], ["Twist", wOf(p.twist)[1]]], choices: [["Write the script", () => openScript()], ["Back to the dashboard", () => openDash()]] });
+    if (gtGood(p)) bits.push(L("DIRECTOR_THE_GENRE_AND_THE_THEME"));
+    else if (DD().GT_BAD.has(p.genre + ":" + p.theme)) bits.push(L("DIRECTOR_THE_GENRE_AND_THE_THEME_2"));
+    if (DD().GW_GOOD.has(p.genre + ":" + p.twist)) bits.push(L("DIRECTOR_THE_TWIST_IS_A_NATURAL"));
+    if (p.twist === "dream") bits.push(L("DIRECTOR_EVERYONE_HAS_SEEN_IT_WAS"));
+    card({ title: p.title, lead: esc(p.premise) + " " + esc(bits.join(" ")), rows: [[FL_I18N.L("RELATIONSHIPS_AND_GENRE_2"), gOf(p.genre)[1]], [FL_I18N.L("DIRECTOR_THEME_2"), tOf(p.theme)[1]], [FL_I18N.L("DIRECTOR_TWIST"), wOf(p.twist)[1]]], choices: [[L("DIRECTOR_WRITE_THE_SCRIPT"), () => openScript()], [L("DIRECTOR_BACK_TO_THE_DASHBOARD"), () => openDash()]] });
   }
 
   // ---- 2 script
@@ -817,35 +817,35 @@ que el usuario diga "es mio" no cuenta.
     const p = d.proj;
     if (!p) return openHub();
     if (!p.done.story) return storyGenre();
-    if (!openScreen("SCRIPT", back2dash)) return;
+    if (!openScreen(FL_I18N.L("DIRECTOR_SCRIPT_2"), back2dash)) return;
     let h = "";
     if (!p.writer) {
-      h += sec("Who writes it?");
-      h += DD().WRITERS.map((w, i) => row("w" + i, ICON, w[0], `${w[3]} ${WRITER_COST[i] ? money(wCost(i)) : "Free"}`, !canPay(wCost(i)))).join("");
+      h += sec(L("DIRECTOR_WHO_WRITES_IT"));
+      h += DD().WRITERS.map((w, i) => row("w" + i, ICON, w[0], `${w[3]} ${WRITER_COST[i] ? money(wCost(i)) : FL_I18N.L("ACCOUNT_MARKET_FREE")}`, !canPay(wCost(i)))).join("");
       sList.innerHTML = h;
       wire((id) => () => {
         const i = +id.slice(1);
-        if (!spend(wCost(i))) return note("Not enough money", "You cannot afford that writer.");
+        if (!spend(wCost(i))) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("DIRECTOR_YOU_CANNOT_AFFORD_THAT_WRITER"));
         p.writer = DD().WRITERS[i][0];
         p.sq = Math.round(cl(scriptBase(p) + WRITER_BONUS[i] + (i === 0 ? ((Number(state.stats && state.stats.Smarts) || 50) - 50) * 0.15 : 0) + gauss() * 5, 18, 96));
         rollFlaws(p);
-        note("The first draft is in", `Draft quality ${p.sq}%. ${p.flaws.length ? "Notes: " + p.flaws.map((f) => f.text).join(", ") + "." : "The read-through is clean."}`, openScript);
+        note(L("DIRECTOR_THE_FIRST_DRAFT_IS_IN"), L("DIRECTOR_DRAFT_QUALITY", { SQ: p.sq, VALUE: p.flaws.length ? FL_I18N.L("DIRECTOR_NOTES") + p.flaws.map((f) => f.text).join(", ") + "." : L("DIRECTOR_THE_READ_THROUGH_IS_CLEAN") }), openScript);
       });
       return;
     }
-    h += `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px">${bar("Script quality", p.sq, col(p.sq))}<div style="font-size:12px;opacity:.8;margin-top:4px">Writer: ${esc(p.writer)}${p.flaws.length ? " · open problems: " + esc(p.flaws.map((f) => f.text).join(", ")) : " · no open problems"}</div></div>`;
-    h += sec("Notes");
-    h += row("doc", "emoji/1f9d1-200d-1f4bb.png", "Hire a script doctor", `Fixes up to 2 problems. ${money(loc(50000))}`, !p.flaws.length || !canPay(loc(50000)));
-    h += row("rew", "emoji/270d-fe0f.png", "Rewrite it yourself", `A Smarts check. ${2 - p.rewrites} rewrites left`, !p.flaws.length || p.rewrites >= 2);
-    h += row("lock", "emoji/1f512.png", "Lock the script", "Move on to financing");
+    h += `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px">${bar(L("DIRECTOR_SCRIPT_QUALITY"), p.sq, col(p.sq))}<div style="font-size:12px;opacity:.8;margin-top:4px">${FL_I18N.L("DIRECTOR_WRITER", { ESC: esc(p.writer), VALUE: p.flaws.length ? FL_I18N.L("DIRECTOR_OPEN_PROBLEMS") + esc(p.flaws.map((f) => f.text).join(", ")) : FL_I18N.L("DIRECTOR_NO_OPEN_PROBLEMS") })}</div></div>`;
+    h += sec(FL_I18N.L("SERIAL_KILLER_NOTES"));
+    h += row("doc", "emoji/1f9d1-200d-1f4bb.png", L("DIRECTOR_HIRE_A_SCRIPT_DOCTOR"), L("DIRECTOR_FIXES_UP_TO_2_PROBLEMS", { MONEY: money(loc(50000)) }), !p.flaws.length || !canPay(loc(50000)));
+    h += row("rew", "emoji/270d-fe0f.png", L("DIRECTOR_REWRITE_IT_YOURSELF"), L("DIRECTOR_A_SMARTS_CHECK_REWRITES_LEFT", { VALUE: 2 - p.rewrites }), !p.flaws.length || p.rewrites >= 2);
+    h += row("lock", "emoji/1f512.png", L("DIRECTOR_LOCK_THE_SCRIPT"), L("DIRECTOR_MOVE_ON_TO_FINANCING"));
     sList.innerHTML = h;
     wire({
-      doc: () => { if (!spend(loc(50000))) return; p.flaws.splice(0, 2); p.sq = cl(p.sq + 4); note("Script doctor", "The big problems are gone.", openScript); },
+      doc: () => { if (!spend(loc(50000))) return; p.flaws.splice(0, 2); p.sq = cl(p.sq + 4); note(L("DIRECTOR_SCRIPT_DOCTOR"), L("DIRECTOR_THE_BIG_PROBLEMS_ARE_GONE"), openScript); },
       rew: () => {
         p.rewrites++;
         const ok = ch(0.35 + (Number(state.stats && state.stats.Smarts) || 50) / 200);
         if (ok) { p.flaws.shift(); p.sq = cl(p.sq + 2); }
-        note("Rewrite", ok ? "You found the fix. One problem less." : "Weeks of work and the same problem is still there.", openScript);
+        note(FL_I18N.L("SERIAL_KILLER_REWRITE"), ok ? L("DIRECTOR_YOU_FOUND_THE_FIX_ONE") : L("DIRECTOR_WEEKS_OF_WORK_AND_THE"), openScript);
       },
       lock: () => { p.done.script = true; curDept = "money"; openFund(); }, // "Move on to financing": va a financiar (antes volvía a Development, la misma pantalla)
     });
@@ -862,13 +862,13 @@ que el usuario diga "es mio" no cuenta.
     if (!p) return openHub();
     if (!p.writer) return openScript();
     if (p.tier == null) return pickBudget();
-    if (!openScreen("FINANCING", back2dash)) return;
+    if (!openScreen(FL_I18N.L("DIRECTOR_FINANCING_2"), back2dash)) return;
     const rk = rankIdx(d);
-    let h = `<div class="row" style="height:auto"><div class="t"><b>Budget ${money(p.B)}</b><span>${esc(tierRange(p.tier)[0])} tier · ${p.fund ? "funded by " + (stOf(p.fund) ? stOf(p.fund)[1] : p.fund === "grant" ? "the film school fund" : "you") : "no funding yet"}</span></div></div>`;
-    h += row("rebudget", "emoji/1f4b0.png", "Change the budget", state.money < p.B ? "You cannot self-fund this one. Pick a leaner budget or win a studio over" : "Pick another tier or amount");
-    h += sec("Who pays for it?");
-    if (p.tier === 0 && rk <= 1 && p.B <= Math.round((tierRange(0)[1] + tierRange(0)[2]) / 2) + 1) h += row("grant", "emoji/1f393.png", "Film school grant", `Covers the whole budget. The fund keeps half of the earnings`);
-    h += row("self", "emoji/1f4b5.png", "Fund it yourself", `You keep everything. Needs ${money(p.B)} in cash (you have ${money(state.money)})`, state.money < p.B);
+    let h = `<div class="row" style="height:auto"><div class="t"><b>${FL_I18N.L("DIRECTOR_BUDGET_3", { MONEY: money(p.B) })}</b><span>${FL_I18N.L("DIRECTOR_TIER", { ESC: esc(tierRange(p.tier)[0]), VALUE: p.fund ? FL_I18N.L("DIRECTOR_FUNDED_BY") + (stOf(p.fund) ? stOf(p.fund)[1] : p.fund === "grant" ? L("DIRECTOR_THE_FILM_SCHOOL_FUND") : "you") : L("DIRECTOR_NO_FUNDING_YET") })}</span></div></div>`;
+    h += row("rebudget", "emoji/1f4b0.png", L("DIRECTOR_CHANGE_THE_BUDGET"), state.money < p.B ? L("DIRECTOR_YOU_CANNOT_SELF_FUND_THIS") : L("DIRECTOR_PICK_ANOTHER_TIER_OR_AMOUNT"));
+    h += sec(L("DIRECTOR_WHO_PAYS_FOR_IT"));
+    if (p.tier === 0 && rk <= 1 && p.B <= Math.round((tierRange(0)[1] + tierRange(0)[2]) / 2) + 1) h += row("grant", "emoji/1f393.png", L("DIRECTOR_FILM_SCHOOL_GRANT"), L("DIRECTOR_COVERS_THE_WHOLE_BUDGET_THE"));
+    h += row("self", "emoji/1f4b5.png", L("DIRECTOR_FUND_IT_YOURSELF"), L("DIRECTOR_YOU_KEEP_EVERYTHING_NEEDS_IN", { MONEY: money(p.B), MONEY_2: money(state.money) }), state.money < p.B);
     DD().STUDIOS.forEach((s) => {
       const locked = rk < s[7];
       const cap = s[0] === "a24" || s[0] === "neon" ? 2 : s[0] === "lg" ? 3 : 9;
@@ -876,13 +876,13 @@ que el usuario diga "es mio" no cuenta.
       const likes = s[3].includes(p.genre);
       const chance = studioChance(p, s, d);
       const rej = p.rej[s[0]];
-      h += row("st_" + s[0], "director/st_" + s[0] + ".png", s[1], locked ? `Needs rank: ${DD().RANKS[s[7]][0]}` : tooBig ? "Too big for this label" : rej ? "Passed on your pitch" : `${likes ? "Loves " + gOf(p.genre)[1].toLowerCase() + " · " : ""}pitch chance ${Math.round(chance * 100)}% · ${s[8]}`, locked || tooBig || rej);
+      h += row("st_" + s[0], "director/st_" + s[0] + ".png", s[1], locked ? L("DIRECTOR_NEEDS_RANK", { RANKS: DD().RANKS[s[7]][0] }) : tooBig ? L("DIRECTOR_TOO_BIG_FOR_THIS_LABEL") : rej ? L("DIRECTOR_PASSED_ON_YOUR_PITCH") : L("DIRECTOR_PITCH_CHANCE", { VALUE: likes ? FL_I18N.L("DIRECTOR_LOVES") + gOf(p.genre)[1].toLowerCase() + " · " : "", ROUND: Math.round(chance * 100), S: s[8] }), locked || tooBig || rej);
     });
     sList.innerHTML = h;
     wire((id) => () => {
       if (id === "rebudget") return pickBudget();
-      if (id === "self") { p.fund = "self"; p.done.fund = true; return note("Financing", "It is your money on the line.", () => openDept("crew")); }
-      if (id === "grant") { p.fund = "grant"; p.done.fund = true; return note("Financing", "The film school fund covers the shoot. You keep half of whatever it earns.", () => openDept("crew")); }
+      if (id === "self") { p.fund = "self"; p.done.fund = true; return note(FL_I18N.L("DIRECTOR_FINANCING_3"), L("DIRECTOR_IT_IS_YOUR_MONEY_ON"), () => openDept("crew")); }
+      if (id === "grant") { p.fund = "grant"; p.done.fund = true; return note(FL_I18N.L("DIRECTOR_FINANCING_3"), L("DIRECTOR_THE_FILM_SCHOOL_FUND_COVERS"), () => openDept("crew")); }
       const s = stOf(id.slice(3));
       pitch(p, s, d);
     });
@@ -894,23 +894,23 @@ que el usuario diga "es mio" no cuenta.
     const ok = ch(studioChance(p, s, d));
     if (!ok) {
       p.rej[s[0]] = true;
-      return note(s[1], pick(["They passed on your pitch. Maybe next time.", "The executives did not buy it. They will not look at this one again.", "They like you, not the movie."]), openFund);
+      return note(s[1], pick([L("DIRECTOR_THEY_PASSED_ON_YOUR_PITCH"), L("DIRECTOR_THE_EXECUTIVES_DID_NOT_BUY"), L("DIRECTOR_THEY_LIKE_YOU_NOT_THE")]), openFund);
     }
     p.fund = s[0];
     p.done.fund = true;
     d.studioRel[s[0]] = (d.studioRel[s[0]] || 0) + 3;
     const fee = Math.round(p.B * (0.04 + rankIdx(d) * 0.005));
-    card({ iconSrc: "director/st_" + s[0] + ".png", title: s[1] + " is in", lead: `${esc(s[1])} will finance "${esc(p.title)}" and release it. They take the revenue, you earn a director's fee and a share of the profit. ${s[0] === "nfx" ? "It is a flat deal: no box office, a fee and a bonus if it plays well." : ""}`, rows: [["Director's fee", money(fee)], ["Marketing power", s[5] + "/10"]], choices: [["Sign the deal", () => { addMoney(fee); sayIt(`${s[1]} agreed to finance my film.`); openDept("crew"); }]] });
+    card({ iconSrc: "director/st_" + s[0] + ".png", title: s[1] + FL_I18N.L("DIRECTOR_IS_IN"), lead: L("DIRECTOR_WILL_FINANCE_AND_RELEASE_IT", { ESC: esc(s[1]), ESC_2: esc(p.title), VALUE: s[0] === "nfx" ? L("DIRECTOR_IT_IS_A_FLAT_DEAL") : "" }), rows: [[L("DIRECTOR_DIRECTOR_S_FEE"), money(fee)], [L("DIRECTOR_MARKETING_POWER"), s[5] + "/10"]], choices: [[L("FIGHTER_SIGN_THE_DEAL"), () => { addMoney(fee); sayIt(L("DIRECTOR_AGREED_TO_FINANCE_MY_FILM", { S: s[1] })); openDept("crew"); }]] });
   }
   function pickBudget() {
     const d = R();
     const p = d.proj;
     if (!p) return openHub();
     const mt = maxTier(d);
-    listScreen("BUDGET", () => (p.fund ? openFund() : openDash()), DD().BUDGETS.map((_, i) => { const b = tierRange(i); return [String(i), "emoji/1f4b0.png", b[0], i > mt ? `Needs a higher rank` : `${money(b[1])} - ${money(b[2])}`, i > mt]; }), (id) => {
+    listScreen(FL_I18N.L("DIRECTOR_BUDGET_4"), () => (p.fund ? openFund() : openDash()), DD().BUDGETS.map((_, i) => { const b = tierRange(i); return [String(i), "emoji/1f4b0.png", b[0], i > mt ? L("DIRECTOR_NEEDS_A_HIGHER_RANK") : `${money(b[1])} - ${money(b[2])}`, i > mt]; }), (id) => {
       const t = +id;
       const b = tierRange(t);
-      card({ title: b[0] + " budget", lead: `How much do you want to spend? ${gOf(p.genre)[6] >= 1.2 && t <= 2 ? "This genre needs scale. A small budget will show on screen." : ""}`, choices: [["Lean: " + money(b[1]), () => setBudget(p, t, b[1])], ["Standard: " + money(Math.round((b[1] + b[2]) / 2)), () => setBudget(p, t, Math.round((b[1] + b[2]) / 2))], ["Lavish: " + money(b[2]), () => setBudget(p, t, b[2])]] });
+      card({ title: b[0] + " budget", lead: L("DIRECTOR_HOW_MUCH_DO_YOU_WANT", { VALUE: gOf(p.genre)[6] >= 1.2 && t <= 2 ? L("DIRECTOR_THIS_GENRE_NEEDS_SCALE_A") : "" }), choices: [[FL_I18N.L("DIRECTOR_LEAN") + money(b[1]), () => setBudget(p, t, b[1])], [FL_I18N.L("DIRECTOR_STANDARD") + money(Math.round((b[1] + b[2]) / 2)), () => setBudget(p, t, Math.round((b[1] + b[2]) / 2))], [FL_I18N.L("DIRECTOR_LAVISH") + money(b[2]), () => setBudget(p, t, b[2])]] });
     });
   }
   function setBudget(p, t, B) {
@@ -937,15 +937,15 @@ que el usuario diga "es mio" no cuenta.
     const p = d.proj;
     if (!p) return openHub();
     if (p.tier == null) return pickBudget();
-    if (!openScreen("CASTING", back2dash)) return;
+    if (!openScreen(FL_I18N.L("DIRECTOR_CASTING"), back2dash)) return;
     const y = yr();
     const roles = ROLES(p.tier);
-    let h = `<div class="row" style="height:auto"><div class="t"><b>Cast cost ${money(castCost(p))} of ${money(Math.round(p.B * 0.8))}</b><span>Fees come out of the budget. A lead is required.</span></div></div>`;
+    let h = `<div class="row" style="height:auto"><div class="t"><b>${FL_I18N.L("DIRECTOR_CAST_COST_OF", { MONEY: money(castCost(p)), MONEY_2: money(Math.round(p.B * 0.8)) })}</b><span>${FL_I18N.L("DIRECTOR_FEES_COME_OUT_OF_THE")}</span></div></div>`;
     h += roles.map((r) => {
       const c = p.cast[r];
-      return row("r_" + r, c ? "emoji/1f3ad.png" : "emoji/1f3ad.png", r, c ? `${c.name} · age ${c.age} · ${money(c.fee)}` : "Empty. Tap to cast");
+      return row("r_" + r, c ? "emoji/1f3ad.png" : "emoji/1f3ad.png", r, c ? FL_I18N.L("DIRECTOR_AGE", { NAME: c.name, AGE: c.age, MONEY: money(c.fee) }) : L("DIRECTOR_EMPTY_TAP_TO_CAST"));
     }).join("");
-    h += row("lock", "emoji/1f512.png", "Lock the cast", p.cast.Lead ? "Start shooting next" : "You need a lead first", !p.cast.Lead);
+    h += row("lock", "emoji/1f512.png", L("DIRECTOR_LOCK_THE_CAST"), p.cast.Lead ? L("DIRECTOR_START_SHOOTING_NEXT") : L("DIRECTOR_YOU_NEED_A_LEAD_FIRST"), !p.cast.Lead);
     sList.innerHTML = h;
     wire((id) => () => (id === "lock" ? lockCast() : openTalent(id.slice(2))));
   }
@@ -963,16 +963,16 @@ que el usuario diga "es mio" no cuenta.
     const stars_ = Object.entries(p.cast).filter((e) => e[1] && e[1].star >= 70);
     if (stars_.length && ch(0.25)) {
       const [role, c] = pick(stars_);
-      steps.push((next) => card({ title: "Wants more billing", lead: `Your ${role.toLowerCase()} wants their name bigger on the poster and a bump in pay before the first day on set.`, choices: [["Give them the bump (" + money(Math.round(c.fee * 0.1)) + ")", () => { c.fee += Math.round(c.fee * 0.1); note("Casting", "Done. Everyone is happy.", next); }], ["Say no", () => { p.q.acting = p.q.acting - 4; p.issues.push({ k: "cast", sev: 1, text: "Tension with the cast" }); note("Casting", "They stay, but the mood is cold.", next); }]] }));
+      steps.push((next) => card({ title: L("DIRECTOR_WANTS_MORE_BILLING"), lead: L("DIRECTOR_YOUR_WANTS_THEIR_NAME_BIGGER", { TO_LOWER_CASE: role.toLowerCase() }), choices: [[L("DIRECTOR_GIVE_THEM_THE_BUMP") + money(Math.round(c.fee * 0.1)) + ")", () => { c.fee += Math.round(c.fee * 0.1); note(FL_I18N.L("DIRECTOR_CASTING_2"), L("DIRECTOR_DONE_EVERYONE_IS_HAPPY"), next); }], [L("KID_EVENTS_SAY_NO_2"), () => { p.q.acting = p.q.acting - 4; p.issues.push({ k: "cast", sev: 1, text: L("DIRECTOR_TENSION_WITH_THE_CAST") }); note(FL_I18N.L("DIRECTOR_CASTING_2"), L("DIRECTOR_THEY_STAY_BUT_THE_MOOD"), next); }]] }));
     }
     if (ch(0.18) && Object.keys(p.cast).length > 1) {
-      steps.push((next) => card({ title: "A schedule conflict", lead: "Your supporting actor has a clash with another shoot and asks to cut their days in half.", choices: [["Rework the schedule", () => { p.overrun += 4; note("Casting", "It costs some money but it works.", next); }], ["Replace the role with a newcomer", () => { delete p.cast[ROLES(p.tier).slice(-1)[0]]; note("Casting", "That role is open again. Cast it before you shoot.", () => openCast()); }]] }));
+      steps.push((next) => card({ title: L("DIRECTOR_A_SCHEDULE_CONFLICT"), lead: L("DIRECTOR_YOUR_SUPPORTING_ACTOR_HAS_A"), choices: [[L("DIRECTOR_REWORK_THE_SCHEDULE"), () => { p.overrun += 4; note(FL_I18N.L("DIRECTOR_CASTING_2"), L("DIRECTOR_IT_COSTS_SOME_MONEY_BUT"), next); }], [L("DIRECTOR_REPLACE_THE_ROLE_WITH_A"), () => { delete p.cast[ROLES(p.tier).slice(-1)[0]]; note(FL_I18N.L("DIRECTOR_CASTING_2"), L("DIRECTOR_THAT_ROLE_IS_OPEN_AGAIN"), () => openCast()); }]] }));
     }
     runSteps(steps, () => {
       p.miscast = Object.values(p.cast).some((c) => c && c.fit < 0.65);
-      if (p.miscast) p.issues.push({ k: "cast", sev: 1, text: "A role nobody believes" });
+      if (p.miscast) p.issues.push({ k: "cast", sev: 1, text: L("DIRECTOR_DATA_A_ROLE_NOBODY_BELIEVES") });
       p.done.cast = true;
-      note("Cast locked", `${Object.values(p.cast).filter(Boolean).length} actors signed${p.chem > 0 ? ". The leads clicked at the table read." : p.chem < 0 ? ". The leads did not click at the table read." : "."}`, () => openDept("shoot"));
+      note(L("DIRECTOR_CAST_LOCKED"), L("DIRECTOR_ACTORS_SIGNED", { LENGTH: Object.values(p.cast).filter(Boolean).length, VALUE: p.chem > 0 ? L("DIRECTOR_THE_LEADS_CLICKED_AT_THE") : p.chem < 0 ? L("DIRECTOR_THE_LEADS_DID_NOT_CLICK") : "." }), () => openDept("shoot"));
     });
   }
   function openTalent(role, page) {
@@ -981,22 +981,22 @@ que el usuario diga "es mio" no cuenta.
     const y = yr();
     page = page || 1;
     const back = role ? openCast : openHub;
-    if (!openScreen(role ? "CAST: " + role.toUpperCase() : "TALENT AGENCY", back)) return;
+    if (!openScreen(role ? FL_I18N.L("DIRECTOR_CAST_3") + role.toUpperCase() : L("DIRECTOR_TALENT_AGENCY_2"), back)) return;
     const taken = new Set(Object.values(p ? p.cast : {}).filter(Boolean).map((c) => c.id));
     const room = p && role ? Math.round(p.B * 0.8) - castCost(p) + (p.cast[role] ? p.cast[role].fee : 0) : Infinity;
     const canPay = (a) => feeOf(a, y) <= room;
     const list = pool(y).sort((a, b) => (canPay(b) - canPay(a)) || power(b, y) - power(a, y));
     const shown = list.slice(0, page * 28);
     const unkFee = Math.max(loc(300), Math.round((p ? p.B : 0) * 0.02));
-    let h = sec(role ? `Casting a ${role.toLowerCase()} · ${y}` : `Working actors in ${y}`);
-    if (role) h += row("unk", "emoji/1f464.png", "Local unknown actor", `Always available · fee ${money(unkFee)} · talent around 45-55`, unkFee > room);
+    let h = sec(role ? FL_I18N.L("DIRECTOR_CASTING_A", { TO_LOWER_CASE: role.toLowerCase(), Y: y }) : L("DIRECTOR_WORKING_ACTORS_IN", { Y: y }));
+    if (role) h += row("unk", "emoji/1f464.png", L("DIRECTOR_LOCAL_UNKNOWN_ACTOR"), L("DIRECTOR_ALWAYS_AVAILABLE_FEE_TALENT_AROUND", { MONEY: money(unkFee) }), unkFee > room);
     h += shown.map((a) => {
       const age = aAge(a, y);
-      const hc = (d.hired[a.id] ? ` · worked together ${d.hired[a.id]}x` : "") + (p && role && p.castDir ? (() => { const q_ = acceptChance(p, a, 1, false); return q_ > 0.6 ? " · likely to say yes" : q_ > 0.35 ? " · might say yes" : " · unlikely"; })() : "");
+      const hc = (d.hired[a.id] ? FL_I18N.L("DIRECTOR_WORKED_TOGETHER_X", { HIRED: d.hired[a.id] }) : "") + (p && role && p.castDir ? (() => { const q_ = acceptChance(p, a, 1, false); return q_ > 0.6 ? FL_I18N.L("DIRECTOR_LIKELY_TO_SAY_YES") : q_ > 0.35 ? FL_I18N.L("DIRECTOR_MIGHT_SAY_YES") : " · unlikely"; })() : "");
       const dis = role && (taken.has(a.id) || (p && p.declined[a.id]) || !canPay(a));
-      return row("a_" + a.id, a.real ? "emoji/1f31f.png" : "emoji/1f3ad.png", a.name, `age ${age} (b. ${a.b}) · ${phase(a, y)} · star ${power(a, y)} · talent ${talentOf(a, y)} · ${money(feeOf(a, y))}${(p && a.tags.includes(p.genre)) ? " · fits your genre" : ""}${hc}${dis ? (taken.has(a.id) ? " · cast" : p && p.declined[a.id] ? " · passed" : " · out of your budget") : ""}`, dis);
+      return row("a_" + a.id, a.real ? "emoji/1f31f.png" : "emoji/1f3ad.png", a.name, L("DIRECTOR_AGE_B_STAR_TALENT", { AGE: age, B: a.b, PHASE: phase(a, y), POWER: power(a, y), TALENT_OF: talentOf(a, y), MONEY: money(feeOf(a, y)), VALUE: (p && a.tags.includes(p.genre)) ? FL_I18N.L("DIRECTOR_FITS_YOUR_GENRE") : "", HC: hc, VALUE_2: dis ? (taken.has(a.id) ? " · cast" : p && p.declined[a.id] ? " · passed" : FL_I18N.L("DIRECTOR_OUT_OF_YOUR_BUDGET")) : "" }), dis);
     }).join("");
-    if (shown.length < list.length) h += row("more", "emoji/1f3ad.png", "Show more", `${list.length - shown.length} more actors`);
+    if (shown.length < list.length) h += row("more", "emoji/1f3ad.png", L("DIRECTOR_SHOW_MORE"), L("DIRECTOR_MORE_ACTORS", { VALUE: list.length - shown.length }));
     sList.innerHTML = h;
     wire((id) => () => {
       if (id === "more") return openTalent(role, page + 1);
@@ -1004,7 +1004,7 @@ que el usuario diga "es mio" no cuenta.
       if (id === "unk") {
         const nm = pick(DD().FIRST) + " " + pick(DD().LAST);
         p.cast[role] = { id: "u:" + nm + ":" + Date.now(), name: nm, real: false, fee: unkFee, star: 3, tal: ri(40, 58), age: ri(20, 45), fit: 1, backend: false };
-        return note("Signed", `${nm}, a local unknown, takes the ${role.toLowerCase()}.`, openCast);
+        return note(FL_I18N.L("FIGHTER_SIGNED"), L("DIRECTOR_A_LOCAL_UNKNOWN_TAKES_THE", { NM: nm, TO_LOWER_CASE: role.toLowerCase() }), openCast);
       }
       const a = list.find((x) => "a_" + x.id === id);
       if (a) offer(a, role);
@@ -1034,20 +1034,20 @@ que el usuario diga "es mio" no cuenta.
     const room = Math.round(p.B * 0.8) - castCost(p) + (p.cast[role] ? p.cast[role].fee : 0);
     const mk = (mult, backend) => {
       const pay = Math.round(fee * mult);
-      if (pay > room) return note("Over budget", "That fee would eat too much of the budget.", () => offer(a, role));
+      if (pay > room) return note(L("DIRECTOR_OVER_BUDGET"), L("DIRECTOR_THAT_FEE_WOULD_EAT_TOO"), () => offer(a, role));
       const pr = acceptChance(p, a, mult, backend);
       if (ch(pr)) {
         p.cast[role] = { id: a.id, name: a.name, real: a.real, fee: pay, star: power(a, y), tal: talentOf(a, y), age, fit: fitOf(role, age, a, p), backend: !!backend };
-        note("Signed", `${a.name} is in as your ${role.toLowerCase()}${fitOf(role, age, a, p) < 0.65 ? ". Some people will say they are wrong for the part" : ""}.`, openCast);
+        note(FL_I18N.L("FIGHTER_SIGNED"), L("DIRECTOR_IS_IN_AS_YOUR", { NAME: a.name, TO_LOWER_CASE: role.toLowerCase(), VALUE: fitOf(role, age, a, p) < 0.65 ? L("DIRECTOR_SOME_PEOPLE_WILL_SAY_THEY") : "" }), openCast);
       } else {
         p.declined[a.id] = true;
-        note("They passed", `${a.name} ${pick(["has a schedule conflict", "wants a bigger part", "wants a higher fee", "is not into this kind of story right now"])}.`, () => openTalent(role));
+        note(L("DIRECTOR_THEY_PASSED"), `${a.name} ${pick([L("DIRECTOR_HAS_A_SCHEDULE_CONFLICT"), L("DIRECTOR_WANTS_A_BIGGER_PART"), L("DIRECTOR_WANTS_A_HIGHER_FEE"), L("DIRECTOR_IS_NOT_INTO_THIS_KIND")])}.`, () => openTalent(role));
       }
     };
     card({
       title: a.name,
-      lead: `Age ${age} (born ${a.b}). ${phase(a, y)}. Star power ${power(a, y)}, talent ${talentOf(a, y)}. Asking ${money(fee)} for the ${role.toLowerCase()}.`,
-      choices: [["Offer the standard fee", () => mk(1, false)], ["Offer 130% to seal it (" + money(Math.round(fee * 1.3)) + ")", () => mk(1.3, false)], ["Lowball at 70% (" + money(Math.round(fee * 0.7)) + ")", () => mk(0.7, false)], ["Half fee plus profit points", () => mk(0.5, true)], ["Look at someone else", () => openTalent(role)]],
+      lead: L("DIRECTOR_AGE_BORN_STAR_POWER_TALENT", { AGE: age, B: a.b, PHASE: phase(a, y), POWER: power(a, y), TALENT_OF: talentOf(a, y), MONEY: money(fee), TO_LOWER_CASE: role.toLowerCase() }),
+      choices: [[L("DIRECTOR_OFFER_THE_STANDARD_FEE"), () => mk(1, false)], [L("DIRECTOR_OFFER_130_TO_SEAL_IT") + money(Math.round(fee * 1.3)) + ")", () => mk(1.3, false)], [L("DIRECTOR_LOWBALL_AT_70") + money(Math.round(fee * 0.7)) + ")", () => mk(0.7, false)], [L("DIRECTOR_HALF_FEE_PLUS_PROFIT_POINTS"), () => mk(0.5, true)], [L("DIRECTOR_LOOK_AT_SOMEONE_ELSE"), () => openTalent(role)]],
     });
   }
 
@@ -1056,18 +1056,18 @@ que el usuario diga "es mio" no cuenta.
     const d = R();
     const p = d.proj;
     if (!p) return openHub();
-    if (!p.done.script) return note("Not yet", "Lock the script first.", openDash);
-    if (!p.done.fund) return note("Not yet", "You need financing first.", openDash);
-    if (!p.done.cast) return note("Not yet", "Lock the cast first.", openDash);
-    if (p.done.shoot) return note("Done", "The shoot is already over.", openDash);
+    if (!p.done.script) return note(L("ACCOUNT_MARKET_NOT_YET"), L("DIRECTOR_LOCK_THE_SCRIPT_FIRST_2"), openDash);
+    if (!p.done.fund) return note(L("ACCOUNT_MARKET_NOT_YET"), L("DIRECTOR_YOU_NEED_FINANCING_FIRST_2"), openDash);
+    if (!p.done.cast) return note(L("ACCOUNT_MARKET_NOT_YET"), L("DIRECTOR_LOCK_THE_CAST_FIRST_2"), openDash);
+    if (p.done.shoot) return note(FL_I18N.L("MAFIA_DONE"), L("DIRECTOR_THE_SHOOT_IS_ALREADY_OVER"), openDash);
     if (p.fund === "self" && !p.paid) {
-      if (!spend(p.B)) return note("Not enough cash", `You need ${money(p.B)} to start shooting.`);
+      if (!spend(p.B)) return note(L("DIRECTOR_NOT_ENOUGH_CASH"), L("DIRECTOR_YOU_NEED_TO_START_SHOOTING", { MONEY: money(p.B) }));
       p.paid = true;
     }
     initQuality(p);
     p.overrun = p.overrun || 0;
     const evs = pickEvents(p);
-    card({ title: "Principal photography", lead: `Cameras roll on "${esc(p.title)}". Expect surprises.`, choices: [["Action!", () => runSteps(evs.map((e) => (next) => runEvent(p, e, next)), () => finishShoot(p))]] });
+    card({ title: L("DIRECTOR_PRINCIPAL_PHOTOGRAPHY"), lead: L("DIRECTOR_CAMERAS_ROLL_ON_EXPECT_SURPRISES", { ESC: esc(p.title) }), choices: [[L("DIRECTOR_ACTION"), () => runSteps(evs.map((e) => (next) => runEvent(p, e, next)), () => finishShoot(p))]] });
   }
   function finishShoot(p) {
     const d = R();
@@ -1077,16 +1077,16 @@ que el usuario diga "es mio" no cuenta.
     const over = Math.round(p.overrun);
     if (over > 15) {
       const extra = Math.round(p.B * (over / 100));
-      p.issues.push({ k: "budget", sev: over > 30 ? 2 : 1, text: "The production went over budget" });
+      p.issues.push({ k: "budget", sev: over > 30 ? 2 : 1, text: L("DIRECTOR_THE_PRODUCTION_WENT_OVER_BUDGET") });
       if (p.fund === "self" || p.fund === "grant") {
         const paid = Math.min(extra, state.money);
         spend(paid);
-        if (paid < extra) { p.q.prod = cl(p.q.prod - 8); p.issues.push({ k: "budget", sev: 1, text: "Ran out of money before the last scenes" }); }
+        if (paid < extra) { p.q.prod = cl(p.q.prod - 8); p.issues.push({ k: "budget", sev: 1, text: L("DIRECTOR_RAN_OUT_OF_MONEY_BEFORE") }); }
         p.B += paid;
       } else d.rep = cl(d.rep - 3);
     }
     p.done.shoot = true;
-    note("That's a wrap", `The shoot is over${over > 15 ? " and it ran " + over + "% over budget" : ""}. Time for the edit.`, () => openDept("post"));
+    note(L("DIRECTOR_THAT_S_A_WRAP"), L("DIRECTOR_THE_SHOOT_IS_OVER_TIME", { VALUE: over > 15 ? FL_I18N.L("DIRECTOR_AND_IT_RAN") + over + L("DIRECTOR_OVER_BUDGET_2") : "" }), () => openDept("post"));
   }
 
   // ---- 6 post
@@ -1094,38 +1094,38 @@ que el usuario diga "es mio" no cuenta.
     const d = R();
     const p = d.proj;
     if (!p) return openHub();
-    if (!p.done.shoot) return note("Not yet", "Shoot the film first.", openProject);
+    if (!p.done.shoot) return note(L("ACCOUNT_MARKET_NOT_YET"), L("DIRECTOR_SHOOT_THE_FILM_FIRST"), openProject);
     curDept = "post";
     if (!openScreen("POST-PRODUCTION", openProject)) return;
-    const cutL = { dir: "Director's cut", studio: "Studio cut", test: "Test-screening re-edit" };
+    const cutL = { dir: L("DIRECTOR_DIRECTOR_S_CUT"), studio: L("DIRECTOR_STUDIO_CUT"), test: L("DIRECTOR_TEST_SCREENING_RE_EDIT") };
     const lockedMsg = p.done.post;
-    let h = filmCard(p) + sec("The cut");
-    h += row("cut", "emoji/2702-fe0f.png", "Final cut", lockedMsg ? "Locked" : p.cutKind ? "Chosen: " + cutL[p.cutKind] + " (tap to change)" : "Director's cut, studio cut or a re-edit", lockedMsg);
-    h += sec("Optional");
-    h += row("score", "emoji/1f3b5.png", "Score and sound", p.score ? (p.score === "top" ? "Top composer hired" : "Library music") : "Hire a composer or save the money", lockedMsg || !!p.score);
+    let h = filmCard(p) + sec(L("DIRECTOR_THE_CUT"));
+    h += row("cut", "emoji/2702-fe0f.png", L("DIRECTOR_FINAL_CUT"), lockedMsg ? FL_I18N.L("WARD_LOCKED") : p.cutKind ? FL_I18N.L("DIRECTOR_CHOSEN_2") + cutL[p.cutKind] + FL_I18N.L("DIRECTOR_TAP_TO_CHANGE") : L("DIRECTOR_DIRECTOR_S_CUT_STUDIO_CUT"), lockedMsg);
+    h += sec(FL_I18N.L("DIRECTOR_OPTIONAL"));
+    h += row("score", "emoji/1f3b5.png", L("DIRECTOR_SCORE_AND_SOUND"), p.score ? (p.score === "top" ? L("DIRECTOR_TOP_COMPOSER_HIRED") : L("DIRECTOR_LIBRARY_MUSIC")) : L("DIRECTOR_HIRE_A_COMPOSER_OR_SAVE"), lockedMsg || !!p.score);
     const fixable = p.issues.filter((i) => i.k !== "script" && i.sev > 0 && !i.fixed);
-    h += row("polish", "emoji/1f527.png", "Reshoots and polish", p.polish ? "Done" : fixable.length ? `Fix "${fixable[0].text}" · ${money(pc(p, 0.03))}` : "Nothing to fix", lockedMsg || p.polish || !fixable.length || !canPay(pc(p, 0.03)));
-    h += row("screen", "emoji/1f39e-fe0f.png", "Test screening", p.screened ? "Done" : `${money(pc(p, 0.01))} · find out what a real audience thinks, then fix it`, lockedMsg || p.screened || !canPay(pc(p, 0.01)));
-    h += row("lock", "emoji/1f512.png", lockedMsg ? "The film is locked" : "Lock the film", lockedMsg ? "On to marketing" : p.cutKind ? "No more changes after this" : "Choose a final cut first", lockedMsg || !p.cutKind);
+    h += row("polish", "emoji/1f527.png", L("DIRECTOR_RESHOOTS_AND_POLISH"), p.polish ? FL_I18N.L("MAFIA_DONE") : fixable.length ? FL_I18N.L("DIRECTOR_FIX", { TEXT: fixable[0].text, MONEY: money(pc(p, 0.03)) }) : L("DIRECTOR_NOTHING_TO_FIX"), lockedMsg || p.polish || !fixable.length || !canPay(pc(p, 0.03)));
+    h += row("screen", "emoji/1f39e-fe0f.png", L("DIRECTOR_TEST_SCREENING"), p.screened ? FL_I18N.L("MAFIA_DONE") : L("DIRECTOR_FIND_OUT_WHAT_A_REAL", { MONEY: money(pc(p, 0.01)) }), lockedMsg || p.screened || !canPay(pc(p, 0.01)));
+    h += row("lock", "emoji/1f512.png", lockedMsg ? L("DIRECTOR_THE_FILM_IS_LOCKED") : L("DIRECTOR_LOCK_THE_FILM"), lockedMsg ? L("DIRECTOR_ON_TO_MARKETING") : p.cutKind ? L("DIRECTOR_NO_MORE_CHANGES_AFTER_THIS") : L("DIRECTOR_CHOOSE_A_FINAL_CUT_FIRST"), lockedMsg || !p.cutKind);
     sList.innerHTML = h;
     wire({
-      cut: () => card({ title: "Final cut", lead: "Three ways to finish the film.", choices: [["Director's cut: ambitious, long", () => { p.cutKind = "dir"; openPost(); }], ["Studio cut: tight, commercial", () => { p.cutKind = "studio"; openPost(); }], ["Test-screening re-edit (" + money(pc(p, 0.02)) + ")", () => { if (p.cutKind !== "test" && !spend(pc(p, 0.02))) return note("Not enough money", "", openPost); p.cutKind = "test"; openPost(); }], ["Back", () => openPost()]] }),
-      score: () => card({ title: "Score and sound", lead: "Music can make or break a film.", choices: [["Hire a top composer (" + money(pc(p, 0.01)) + ")", () => { if (!spend(pc(p, 0.01))) return note("Not enough money", "", openPost); p.score = "top"; openPost(); }], ["Use library music", () => { p.score = "safe"; openPost(); }]] }),
-      polish: () => { const i = fixable[0]; if (!i || !spend(pc(p, 0.03))) return; i.fixed = true; i.sev = 0; p.q.direction = cl(p.q.direction + 3); p.polish = true; note("Polish", "The worst of it is fixed.", openPost); },
+      cut: () => card({ title: L("DIRECTOR_FINAL_CUT"), lead: L("DIRECTOR_THREE_WAYS_TO_FINISH_THE"), choices: [[L("DIRECTOR_DIRECTOR_S_CUT_AMBITIOUS_LONG"), () => { p.cutKind = "dir"; openPost(); }], [L("DIRECTOR_STUDIO_CUT_TIGHT_COMMERCIAL"), () => { p.cutKind = "studio"; openPost(); }], [L("DIRECTOR_TEST_SCREENING_RE_EDIT_2") + money(pc(p, 0.02)) + ")", () => { if (p.cutKind !== "test" && !spend(pc(p, 0.02))) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), "", openPost); p.cutKind = "test"; openPost(); }], [FL_I18N.L("WAR_AND_BACK"), () => openPost()]] }),
+      score: () => card({ title: L("DIRECTOR_SCORE_AND_SOUND"), lead: L("DIRECTOR_MUSIC_CAN_MAKE_OR_BREAK"), choices: [[L("DIRECTOR_HIRE_A_TOP_COMPOSER") + money(pc(p, 0.01)) + ")", () => { if (!spend(pc(p, 0.01))) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), "", openPost); p.score = "top"; openPost(); }], [L("DIRECTOR_USE_LIBRARY_MUSIC"), () => { p.score = "safe"; openPost(); }]] }),
+      polish: () => { const i = fixable[0]; if (!i || !spend(pc(p, 0.03))) return; i.fixed = true; i.sev = 0; p.q.direction = cl(p.q.direction + 3); p.polish = true; note(FL_I18N.L("INVEST_POLISH"), L("DIRECTOR_THE_WORST_OF_IT_IS"), openPost); },
       screen: () => {
-        if (!spend(pc(p, 0.01))) return note("Not enough money", "", openPost);
+        if (!spend(pc(p, 0.01))) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), "", openPost);
         p.screened = true;
         const g = gOf(p.genre);
         const open = p.issues.filter((i) => i.sev > 0 && !i.fixed);
         const est = Math.round(cl(0.34 * p.q.script + 0.24 * p.q.direction + 0.2 * p.q.acting + 0.1 * p.q.prod + 0.12 * p.q.edit + g[4] - open.reduce((s_, i) => s_ + i.sev, 0) * 2 + gauss() * 5, 5, 99));
         const worst = open.slice().sort((x, y) => y.sev - x.sev)[0];
         card({
-          title: "Test screening",
-          lead: `A recruited audience watched the film. Preview score: about ${gradeOf(est)}. ${worst ? "The cards complain that " + (DD().CRIT_ISSUE[worst.k] || worst.text) + "." : "The cards are mostly warm."}`,
+          title: L("DIRECTOR_TEST_SCREENING"),
+          lead: L("DIRECTOR_A_RECRUITED_AUDIENCE_WATCHED_THE", { GRADE_OF: gradeOf(est), VALUE: worst ? FL_I18N.L("DIRECTOR_THE_CARDS_COMPLAIN_THAT") + (DD().CRIT_ISSUE[worst.k] || worst.text) + "." : L("DIRECTOR_THE_CARDS_ARE_MOSTLY_WARM") }),
           choices: [
-            [`Reshoot the ending (${money(pc(p, 0.04))})`, () => { if (!spend(pc(p, 0.04))) return note("Not enough money", "", openPost); p.q.script = cl(p.q.script + 4); p.q.edit = cl(p.q.edit + 2); const w = open[0]; if (w) { w.fixed = true; w.sev = 0; } note("Reshoots", "The new ending lands better.", openPost); }],
-            ["Trim twelve minutes", () => { p.q.edit = cl(p.q.edit + 3); p.q.direction = cl(p.q.direction - 2); p.trimmed = true; note("Trimmed", "Tighter, a little less ambitious.", openPost); }],
-            ["Leave it alone", () => openPost()],
+            [L("DIRECTOR_RESHOOT_THE_ENDING", { MONEY: money(pc(p, 0.04)) }), () => { if (!spend(pc(p, 0.04))) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), "", openPost); p.q.script = cl(p.q.script + 4); p.q.edit = cl(p.q.edit + 2); const w = open[0]; if (w) { w.fixed = true; w.sev = 0; } note(FL_I18N.L("DIRECTOR_RESHOOTS"), L("DIRECTOR_THE_NEW_ENDING_LANDS_BETTER"), openPost); }],
+            [L("DIRECTOR_TRIM_TWELVE_MINUTES"), () => { p.q.edit = cl(p.q.edit + 3); p.q.direction = cl(p.q.direction - 2); p.trimmed = true; note(FL_I18N.L("DIRECTOR_TRIMMED"), L("DIRECTOR_TIGHTER_A_LITTLE_LESS_AMBITIOUS"), openPost); }],
+            [L("MILEV_RESCUESWIMMERS_LEAVE_IT_ALONE"), () => openPost()],
           ],
         });
       },
@@ -1137,7 +1137,7 @@ que el usuario diga "es mio" no cuenta.
         if (p.score === "top") { p.q.edit = cl(p.q.edit + 5); p.buzz += 2; }
         p.q.edit = cl(p.q.edit + gauss() * 3);
         p.done.post = true;
-        note("Locked", p.cutLong ? "Your cut runs close to three hours. Some people will love it." : "The picture is locked.", () => openDept("mkt"));
+        note(FL_I18N.L("WARD_LOCKED"), p.cutLong ? L("DIRECTOR_YOUR_CUT_RUNS_CLOSE_TO") : L("DIRECTOR_THE_PICTURE_IS_LOCKED"), () => openDept("mkt"));
       },
     });
   }
@@ -1148,20 +1148,20 @@ que el usuario diga "es mio" no cuenta.
     const d = R();
     const p = d.proj;
     if (!p) return openHub();
-    if (!p.done.shoot) return note("Not yet", "Shoot the film before you plan the release.", openProject);
+    if (!p.done.shoot) return note(L("ACCOUNT_MARKET_NOT_YET"), L("DIRECTOR_SHOOT_THE_FILM_BEFORE_YOU"), openProject);
     curDept = "mkt";
-    if (!openScreen("MARKETING", openProject)) return;
+    if (!openScreen(FL_I18N.L("DIRECTOR_MARKETING"), openProject)) return;
     const g = p.genre;
     const stu = stOf(p.fund) || null;
     const cost = (m) => Math.round(p.B * m[2]);
-    let h = stu ? `<div class="row"><img src="director/st_${stu[0]}.png" alt="" style="object-fit:contain"><div class="t"><b>${esc(stu[1])} is your partner</b><span>Marketing power ${stu[5]}/10</span></div></div>` : "";
-    h += sec("Release date");
-    h += DD().SLOTS.map((s) => row("sl_" + s[0], "emoji/1f4c5.png", (p.slot === s[0] ? "✔ " : "") + s[1], `${(s[2][g] || 1) > 1.1 ? "Good for " + gOf(g)[1].toLowerCase() + " · " : (s[2][g] || 1) < 0.95 ? "Weak for " + gOf(g)[1].toLowerCase() + " · " : ""}${s[4]}`)).join("");
-    h += sec(stu ? `Campaigns (${stu[1]} covers the bill)` : "Campaigns (optional)");
-    h += DD().MARKETING.map((m) => row("ad_" + m[0], "emoji/1f4e2.png", (p.ads.includes(m[0]) ? "✔ " : "") + m[1] + (m[0] === "trailer" && p.trailer ? ` (${p.trailer})` : ""), `${stu ? "Covered by the studio" : money(cost(m))} · ${m[5]}`)).join("");
+    let h = stu ? `<div class="row"><img src="director/st_${stu[0]}.png" alt="" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("DIRECTOR_IS_YOUR_PARTNER", { ESC: esc(stu[1]) })}</b><span>${FL_I18N.L("DIRECTOR_MARKETING_POWER_10", { STU: stu[5] })}</span></div></div>` : "";
+    h += sec(L("DIRECTOR_RELEASE_DATE"));
+    h += DD().SLOTS.map((s) => row("sl_" + s[0], "emoji/1f4c5.png", (p.slot === s[0] ? "✔ " : "") + s[1], `${(s[2][g] || 1) > 1.1 ? FL_I18N.L("DIRECTOR_GOOD_FOR") + gOf(g)[1].toLowerCase() + " · " : (s[2][g] || 1) < 0.95 ? FL_I18N.L("DIRECTOR_WEAK_FOR") + gOf(g)[1].toLowerCase() + " · " : ""}${s[4]}`)).join("");
+    h += sec(stu ? L("DIRECTOR_CAMPAIGNS_COVERS_THE_BILL", { STU: stu[1] }) : L("DIRECTOR_CAMPAIGNS_OPTIONAL"));
+    h += DD().MARKETING.map((m) => row("ad_" + m[0], "emoji/1f4e2.png", (p.ads.includes(m[0]) ? "✔ " : "") + m[1] + (m[0] === "trailer" && p.trailer ? ` (${p.trailer})` : ""), `${stu ? L("DIRECTOR_COVERED_BY_THE_STUDIO") : money(cost(m))} · ${m[5]}`)).join("");
     const total = stu ? 0 : adCost(p, p.ads);
-    h += sec("Premiere");
-    h += row("release", "emoji/1f3ac.png", "Release the film", ready(p) ? (stu ? "Premiere day" : `Premiere day · the campaigns cost ${money(total)}`) : "Still needed: " + missing(p).join(", "), !ready(p));
+    h += sec(FL_I18N.L("DIRECTOR_PREMIERE"));
+    h += row("release", "emoji/1f3ac.png", L("DIRECTOR_RELEASE_THE_FILM"), ready(p) ? (stu ? L("DIRECTOR_PREMIERE_DAY") : L("DIRECTOR_PREMIERE_DAY_THE_CAMPAIGNS_COST", { MONEY: money(total) })) : FL_I18N.L("DIRECTOR_STILL_NEEDED") + missing(p).join(", "), !ready(p));
     sList.innerHTML = h;
     wire((id) => () => {
       if (id.startsWith("sl_")) { p.slot = id.slice(3); return openMkt(); }
@@ -1170,9 +1170,9 @@ que el usuario diga "es mio" no cuenta.
         const k = id.slice(3);
         const i = p.ads.indexOf(k);
         if (i >= 0) { p.ads.splice(i, 1); return openMkt(); }
-        if (stu && p.ads.length >= 3) return note("Studio limit", "The studio will fund three campaigns, not more.");
+        if (stu && p.ads.length >= 3) return note(L("DIRECTOR_STUDIO_LIMIT"), L("DIRECTOR_THE_STUDIO_WILL_FUND_THREE"));
         if (k === "trailer") {
-          return card({ title: "The trailer", lead: "What do you show people?", choices: [["A teaser: mood and no plot", () => { p.trailer = "teaser"; p.ads.push(k); openMkt(); }], ["A full trailer: the whole story", () => { p.trailer = "full"; p.ads.push(k); openMkt(); }], ["A mystery cut: questions and nothing else", () => { p.trailer = "mystery"; p.ads.push(k); openMkt(); }], ["Cancel", () => openMkt()]] });
+          return card({ title: L("DIRECTOR_THE_TRAILER"), lead: L("DIRECTOR_WHAT_DO_YOU_SHOW_PEOPLE"), choices: [[L("DIRECTOR_A_TEASER_MOOD_AND_NO"), () => { p.trailer = "teaser"; p.ads.push(k); openMkt(); }], [L("DIRECTOR_A_FULL_TRAILER_THE_WHOLE"), () => { p.trailer = "full"; p.ads.push(k); openMkt(); }], [L("DIRECTOR_A_MYSTERY_CUT_QUESTIONS_AND"), () => { p.trailer = "mystery"; p.ads.push(k); openMkt(); }], [FL_I18N.L("MILEV_RANGERS_CANCEL"), () => openMkt()]] });
         }
         p.ads.push(k);
         return openMkt();
@@ -1187,26 +1187,26 @@ que el usuario diga "es mio" no cuenta.
     if (!p || !ready(p)) return;
     const stu = stOf(p.fund);
     const total = stu ? 0 : adCost(p, p.ads);
-    if (!stu && !spend(total)) return note("Not enough money", `Your campaigns cost ${money(total)}. Drop some or raise the cash.`, () => openMkt());
+    if (!stu && !spend(total)) return note(L("MY_JOB_NOT_ENOUGH_MONEY"), L("DIRECTOR_YOUR_CAMPAIGNS_COST_DROP_SOME", { MONEY: money(total) }), () => openMkt());
     p.mktCost = stu ? Math.round(p.B * 0.3) : total;
     const f = mkRelease(p);
     let lead = f.stream
-      ? `${f.studio === "Self-funded" || f.studio === "Film school grant" ? "Your film" : "On " + f.studio}: ${f.views}M viewers in the first week.`
-      : `It opened to ${money(f.opening)}${f.crowded ? ", up against a giant release" : ""} and will end near ${money(f.gross)}.`;
-    if (f.fameUnlocked) lead += " People are starting to recognize you.";
+      ? L("DIRECTOR_M_VIEWERS_IN_THE_FIRST", { VALUE: f.studio === "Self-funded" || f.studio === "Film school grant" ? L("DIRECTOR_YOUR_FILM") : "On " + f.studio, VIEWS: f.views })
+      : L("DIRECTOR_IT_OPENED_TO_AND_WILL", { MONEY: money(f.opening), VALUE: f.crowded ? L("DIRECTOR_UP_AGAINST_A_GIANT_RELEASE") : "", MONEY_2: money(f.gross) });
+    if (f.fameUnlocked) lead += FL_I18N.L("DIRECTOR_PEOPLE_ARE_STARTING_TO_RECOGNIZE_2");
     card({
-      title: "Premiere: " + f.title,
+      title: FL_I18N.L("DIRECTOR_PREMIERE_2") + f.title,
       lead,
-      rows: [["Viral meter", f.viral + "/100"], ...(f.fameGain ? [["Fame", "+" + f.fameGain]] : []), ...f.combos.map((c) => [c.d > 0 ? "Boost" : "Drag", c.l + " (" + (c.d > 0 ? "+" : "") + c.d + ")"])],
-      choices: [["See the ratings", () => { if (f.rankUp) note("Promotion", `You are now a ${f.rankUp}.`, () => openFilm(f.id)); else openFilm(f.id); }]],
+      rows: [[L("DIRECTOR_VIRAL_METER"), f.viral + "/100"], ...(f.fameGain ? [[FL_I18N.L("SETUP_AND_FAME"), "+" + f.fameGain]] : []), ...f.combos.map((c) => [c.d > 0 ? FL_I18N.L("MENUS_AND_BOOST") : FL_I18N.L("DIRECTOR_DRAG"), c.l + " (" + (c.d > 0 ? "+" : "") + c.d + ")"])],
+      choices: [[L("DIRECTOR_SEE_THE_RATINGS"), () => { if (f.rankUp) note(FL_I18N.L("MY_JOB_PROMOTION"), L("DIRECTOR_YOU_ARE_NOW_A", { RANK_UP: f.rankUp }), () => openFilm(f.id)); else openFilm(f.id); }]],
     });
   }
 
   // ---- filmography / film / ratings
   function openFilms() {
     const d = R();
-    if (!openScreen("FILMOGRAPHY", back2hub)) return;
-    sList.innerHTML = d.films.length ? sec("Newest first") + d.films.map((f) => row("f_" + f.id, gOf(f.genre)[2], `${f.title} (${f.year})`, `${f.stream ? f.views + "M views" : money(f.gross)} · RT ${f.ratings.rt}% · IMDb ${f.ratings.imdb}${f.awards && f.awards.some((a) => a.won) ? " · 🏆" : ""}`)).join("") : foot("No films yet.");
+    if (!openScreen(FL_I18N.L("ACTING_FILMOGRAPHY_2"), back2hub)) return;
+    sList.innerHTML = d.films.length ? sec(L("DIRECTOR_NEWEST_FIRST")) + d.films.map((f) => row("f_" + f.id, gOf(f.genre)[2], `${f.title} (${f.year})`, L("DIRECTOR_RT_IMDB", { VALUE: f.stream ? f.views + L("DIRECTOR_M_VIEWS") : money(f.gross), RT: f.ratings.rt, IMDB: f.ratings.imdb, VALUE_2: f.awards && f.awards.some((a) => a.won) ? " · 🏆" : "" }))).join("") : foot(L("DIRECTOR_NO_FILMS_YET"));
     wire((id) => () => openFilm(+id.slice(2)));
   }
   const fmtSite = (s, v) => (s[4] === "pct" ? v + "%" : s[4] === "ten" ? v.toFixed(1) + "/10" : s[4] === "num" ? v + "/100" : s[4] === "five" ? v.toFixed(1) + "★" : v);
@@ -1218,29 +1218,29 @@ que el usuario diga "es mio" no cuenta.
     const g = gOf(f.genre);
     let h = `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${g[2]}" alt="" style="width:40px;height:40px;object-fit:contain"><div><b style="color:#fff">${esc(f.title)} (${f.year})</b><div style="font-size:12px;opacity:.75">${esc(g[1])} · ${esc(tOf(f.theme)[1])} · ${esc(f.studio)}</div></div></div></div>`;
     const fs_ = f.fund && stOf(f.fund);
-    if (fs_) h += `<div class="row"><img src="director/st_${fs_[0]}.png" alt="" style="object-fit:contain"><div class="t"><b>Released by ${esc(fs_[1])}</b><span>${esc(fs_[2])}</span></div></div>`;
-    h += sec("Ratings");
+    if (fs_) h += `<div class="row"><img src="director/st_${fs_[0]}.png" alt="" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("DIRECTOR_RELEASED_BY", { ESC: esc(fs_[1]) })}</b><span>${esc(fs_[2])}</span></div></div>`;
+    h += sec(FL_I18N.L("ACTING_RATINGS"));
     DD().SITES.forEach((s) => {
       const v = f.ratings[s[0]];
-      const line = s[0] === "mc" ? mcLabel(v) : s[0] === "cs" ? "Polled audiences" : s[3] === "c" ? f.crit : s[3] === "a" ? f.audq : "Critics and audiences combined";
+      const line = s[0] === "mc" ? mcLabel(v) : s[0] === "cs" ? L("DIRECTOR_POLLED_AUDIENCES") : s[3] === "c" ? f.crit : s[3] === "a" ? f.audq : L("DIRECTOR_CRITICS_AND_AUDIENCES_COMBINED");
       h += `<div class="row"><img src="${s[2]}" alt="" style="object-fit:contain"><div class="t"><b>${esc(s[1])}: ${esc(fmtSite(s, v))}</b><span>${esc(line)}</span></div></div>`;
     });
-    h += sec("Box office");
-    h += f.stream ? `<div class="row"><img src="director/bo.png" alt=""><div class="t"><b>${f.views}M viewers</b><span>First week on streaming</span></div></div>` : `<div class="row"><img src="director/bo.png" alt="" style="object-fit:contain"><div class="t"><b>${money(f.gross)} worldwide</b><span>Opening ${money(f.opening)} · legs x${f.legs} · budget ${money(f.B)}</span></div></div><div class="row"><div class="t"><b>${f.profit >= 0 ? "Profit" : "Loss"} ${money(Math.abs(f.profit))}</b><span>Your take ${money(f.take)}${f.take ? " (paid at your next birthday)" : ""}</span></div></div>`;
-    h += sec(`Viral meter: ${f.viral}/100`);
-    h += f.combos.length ? f.combos.map((c) => `<div class="row"><div class="t"><b>${c.d > 0 ? "+" : ""}${c.d} ${esc(c.l)}</b></div></div>`).join("") : foot("No special combination. It played on its own merits.");
-    h += sec("What went wrong");
-    h += f.issues.filter((i) => i.sev > 0).length ? f.issues.filter((i) => i.sev > 0).map((i) => `<div class="row"><div class="t"><b>${esc(i.text)}</b><span>${esc(({ script: "Script", cast: "Casting", chem: "Casting", direction: "Direction", budget: "Budget", vfx: "Effects", pace: "Pacing", edit: "Edit", score: "Score", studio: "Studio", weather: "Production", crew: "Production" })[i.k] || "Production")}</span></div></div>`).join("") : foot("A clean production.");
-    h += sec("Cast");
-    h += f.cast.map((c) => `<div class="row"><div class="t"><b>${esc(c.n)}</b><span>${esc(c.role)} · age ${c.age} at the time</span></div></div>`).join("");
+    h += sec(L("DIRECTOR_BOX_OFFICE"));
+    h += f.stream ? `<div class="row"><img src="director/bo.png" alt=""><div class="t"><b>${FL_I18N.L("DIRECTOR_M_VIEWERS_2", { VIEWS: f.views })}</b><span>${FL_I18N.L("DIRECTOR_FIRST_WEEK_ON_STREAMING")}</span></div></div>` : `<div class="row"><img src="director/bo.png" alt="" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("DIRECTOR_WORLDWIDE", { MONEY: money(f.gross) })}</b><span>${FL_I18N.L("DIRECTOR_OPENING_LEGS_X_BUDGET", { MONEY: money(f.opening), LEGS: f.legs, MONEY_2: money(f.B) })}</span></div></div><div class="row"><div class="t"><b>${f.profit >= 0 ? FL_I18N.L("INVEST_PROFIT") : FL_I18N.L("INVEST_LOSS")} ${money(Math.abs(f.profit))}</b><span>${FL_I18N.L("DIRECTOR_YOUR_TAKE", { MONEY: money(f.take), VALUE: f.take ? FL_I18N.L("DIRECTOR_PAID_AT_YOUR_NEXT_BIRTHDAY") : "" })}</span></div></div>`;
+    h += sec(L("DIRECTOR_VIRAL_METER_100", { VIRAL: f.viral }));
+    h += f.combos.length ? f.combos.map((c) => `<div class="row"><div class="t"><b>${c.d > 0 ? "+" : ""}${c.d} ${esc(c.l)}</b></div></div>`).join("") : foot(L("DIRECTOR_NO_SPECIAL_COMBINATION_IT_PLAYED"));
+    h += sec(L("DIRECTOR_WHAT_WENT_WRONG"));
+    h += f.issues.filter((i) => i.sev > 0).length ? f.issues.filter((i) => i.sev > 0).map((i) => `<div class="row"><div class="t"><b>${esc(i.text)}</b><span>${esc(({ script: FL_I18N.L("DIRECTOR_SCRIPT"), cast: FL_I18N.L("DIRECTOR_CASTING_2"), chem: FL_I18N.L("DIRECTOR_CASTING_2"), direction: FL_I18N.L("DIRECTOR_DIRECTION"), budget: FL_I18N.L("ACTING_BUDGET"), vfx: FL_I18N.L("DIRECTOR_EFFECTS"), pace: FL_I18N.L("DIRECTOR_PACING"), edit: FL_I18N.L("WAR_AND_EDIT"), score: FL_I18N.L("PENALTY_SCORE"), studio: FL_I18N.L("JOBS_STUDIO"), weather: FL_I18N.L("DIRECTOR_PRODUCTION"), crew: FL_I18N.L("DIRECTOR_PRODUCTION") })[i.k] || FL_I18N.L("DIRECTOR_PRODUCTION"))}</span></div></div>`).join("") : foot(L("DIRECTOR_A_CLEAN_PRODUCTION"));
+    h += sec(FL_I18N.L("DIRECTOR_CAST"));
+    h += f.cast.map((c) => `<div class="row"><div class="t"><b>${esc(c.n)}</b><span>${FL_I18N.L("DIRECTOR_AGE_AT_THE_TIME", { ESC: esc(c.role), AGE: c.age })}</span></div></div>`).join("");
     if (f.post && f.post.length) {
-      h += sec("After the release");
+      h += sec(L("DIRECTOR_AFTER_THE_RELEASE"));
       h += f.post.map((x) => `<div class="row"><div class="t"><b>${esc(x.t)}</b><span>${esc(x.r)}</span></div></div>`).join("");
     }
-    if (f.fameGain) h += sec("Fame") + `<div class="row"><div class="t"><b>+${f.fameGain} fame</b><span>People started recognizing you after this one.</span></div></div>`;
+    if (f.fameGain) h += sec(FL_I18N.L("SETUP_AND_FAME")) + `<div class="row"><div class="t"><b>+${f.fameGain} fame</b><span>${FL_I18N.L("DIRECTOR_PEOPLE_STARTED_RECOGNIZING_YOU_AFTER")}</span></div></div>`;
     if (f.awards && f.awards.length) {
-      h += sec("Awards");
-      h += f.awards.map((a) => `<div class="row"><img src="director/award.png" alt="" style="object-fit:contain"><div class="t"><b>${esc(a.cat)}</b><span>${a.won ? "Winner" : "Nominee"}</span></div></div>`).join("");
+      h += sec(FL_I18N.L("WAR_AND_AWARDS"));
+      h += f.awards.map((a) => `<div class="row"><img src="director/award.png" alt="" style="object-fit:contain"><div class="t"><b>${esc(a.cat)}</b><span>${a.won ? FL_I18N.L("LIFE_AND_WINNER") : FL_I18N.L("DIRECTOR_NOMINEE")}</span></div></div>`).join("");
     }
     sList.innerHTML = h;
   }
@@ -1248,18 +1248,18 @@ que el usuario diga "es mio" no cuenta.
   // ---- studios / awards
   function openStudios() {
     const d = R();
-    if (!openScreen("STUDIOS", back2hub)) return;
+    if (!openScreen(FL_I18N.L("DIRECTOR_STUDIOS_2"), back2hub)) return;
     const rk = rankIdx(d);
-    sList.innerHTML = sec("Who wants what") + DD().STUDIOS.map((s) => row("x_" + s[0], "director/st_" + s[0] + ".png", s[1], `${s[2]} · loves ${s[3].split("").map((c) => gOf(c)[1]).join(", ")} · ${rk < s[7] ? "needs " + DD().RANKS[s[7]][0] : "trust " + (d.studioRel[s[0]] || 0)}`, true)).join("");
+    sList.innerHTML = sec(L("DIRECTOR_WHO_WANTS_WHAT")) + DD().STUDIOS.map((s) => row("x_" + s[0], "director/st_" + s[0] + ".png", s[1], FL_I18N.L("DIRECTOR_LOVES_2", { S: s[2], JOIN: s[3].split("").map((c) => gOf(c)[1]).join(", "), VALUE: rk < s[7] ? "needs " + DD().RANKS[s[7]][0] : "trust " + (d.studioRel[s[0]] || 0) }), true)).join("");
   }
   function openAwards() {
     const d = R();
-    if (!openScreen("AWARDS", back2hub)) return;
-    sList.innerHTML = d.awards.length ? d.awards.map((a) => `<div class="row"><img src="director/award.png" alt="" style="object-fit:contain"><div class="t"><b>${esc(a.cat)}${a.won ? "" : " (nominee)"}</b><span>${esc(a.film)} · ${a.y}</span></div></div>`).join("") : foot("No nominations yet. Awards go to well-reviewed films released in prestige slots.");
+    if (!openScreen(FL_I18N.L("ACTING_AWARDS"), back2hub)) return;
+    sList.innerHTML = d.awards.length ? d.awards.map((a) => `<div class="row"><img src="director/award.png" alt="" style="object-fit:contain"><div class="t"><b>${esc(a.cat)}${a.won ? "" : " (nominee)"}</b><span>${esc(a.film)} · ${a.y}</span></div></div>`).join("") : foot(L("DIRECTOR_NO_NOMINATIONS_YET_AWARDS_GO"));
   }
 
   // ------------------------------------------------------------------ yearly tick
-  const CATS = [["Best Picture", (f) => f.critic - 58 + 6], ["Best Director", (f) => f.q.direction - 55], ["Best Screenplay", (f) => f.q.script - 56], ["Best Lead Performance", (f) => f.q.acting - 55], ["Best Original Score", (f) => f.q.edit - 54], ["Best Visual Effects", (f) => (gOf(f.genre)[6] >= 1.1 ? f.q.prod - 52 : -99)]];
+  const CATS = [[L("ACTING_BEST_PICTURE"), (f) => f.critic - 58 + 6], [L("DIRECTOR_BEST_DIRECTOR"), (f) => f.q.direction - 55], [L("DIRECTOR_BEST_SCREENPLAY"), (f) => f.q.script - 56], [L("DIRECTOR_BEST_LEAD_PERFORMANCE"), (f) => f.q.acting - 55], [L("DIRECTOR_BEST_ORIGINAL_SCORE"), (f) => f.q.edit - 54], [L("DIRECTOR_BEST_VISUAL_EFFECTS"), (f) => (gOf(f.genre)[6] >= 1.1 ? f.q.prod - 52 : -99)]];
   function awardsFor(f) {
     f.awarded = true;
     const out = [];
@@ -1278,7 +1278,7 @@ que el usuario diga "es mio" no cuenta.
     d.pending = d.pending.filter((x) => {
       if (x.due <= y) {
         addMoney(x.amt);
-        sayIt(`"${x.t}" earned me ${money(x.amt)}.`);
+        sayIt(L("DIRECTOR_EARNED_ME", { T: x.t, MONEY: money(x.amt) }));
         return false;
       }
       return true;
@@ -1293,7 +1293,7 @@ que el usuario diga "es mio" no cuenta.
           const wins = a.filter((x) => x.won).length;
           d.legacy += a.length * 2 + wins * 5 + (a.some((x) => x.won && x.cat === "Best Picture") ? 8 : 0);
           d.rep = cl(d.rep + a.length + wins * 2);
-          steps.push((next) => card({ title: "Awards night", lead: `"${esc(f.title)}" was in the race.`, rows: a.map((x) => [x.cat, x.won ? "Winner" : "Nominee"]), choices: [["Continue", next]] }));
+          steps.push((next) => card({ title: L("DIRECTOR_AWARDS_NIGHT"), lead: L("DIRECTOR_WAS_IN_THE_RACE", { ESC: esc(f.title) }), rows: a.map((x) => [x.cat, x.won ? FL_I18N.L("LIFE_AND_WINNER") : FL_I18N.L("DIRECTOR_NOMINEE")]), choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), next]] }));
         }
       }
     });
@@ -1308,7 +1308,7 @@ que el usuario diga "es mio" no cuenta.
     if (d.films[0] && y - d.lastRelease >= 2) d.rep = cl(d.rep - 2);
     if (d.proj && y - d.proj.start >= 3) {
       d.proj = null;
-      steps.push((next) => note("Shelved", "Your unfinished film sat on the shelf too long. The studio moved on.", next));
+      steps.push((next) => note(FL_I18N.L("DIRECTOR_SHELVED"), L("DIRECTOR_YOUR_UNFINISHED_FILM_SAT_ON"), next));
     }
     if (!d.proj && rankIdx(d) >= 2 && ch(0.3)) {
       const fits = DD().STUDIOS.filter((s) => rankIdx(d) >= s[7]);
@@ -1324,7 +1324,7 @@ que el usuario diga "es mio" no cuenta.
     p.twist = pick(DD().TWISTS)[0];
     p.premise = pick(DD().PREMISES[p.genre]);
     p.title = mkTitle(p);
-    p.writer = "Studio writers";
+    p.writer = L("DIRECTOR_STUDIO_WRITERS");
     p.sq = Math.round(cl(scriptBase(p) + 8 + gauss() * 5, 25, 90));
     rollFlaws(p);
     const cap = s[0] === "a24" || s[0] === "neon" ? 2 : s[0] === "lg" ? 3 : 9;
@@ -1332,7 +1332,7 @@ que el usuario diga "es mio" no cuenta.
     p.B = Math.round((tierRange(p.tier)[1] + tierRange(p.tier)[2]) / 2);
     p.fund = s[0];
     p.done = { story: true, script: true, fund: true };
-    card({ iconSrc: "director/st_" + s[0] + ".png", title: `${s[1]} calls`, lead: `${esc(s[1])} has a ${gOf(p.genre)[1].toLowerCase()} called "${esc(p.title)}" and wants you to direct it. Budget ${money(p.B)}.`, rows: [["Premise", p.premise]], choices: [["Take the job", () => { d.proj = p; sayIt(`${s[1]} offered me a movie.`); next(); }], ["Pass", next]] });
+    card({ iconSrc: "director/st_" + s[0] + ".png", title: FL_I18N.L("DIRECTOR_CALLS", { S: s[1] }), lead: L("DIRECTOR_HAS_A_CALLED_AND_WANTS", { ESC: esc(s[1]), TO_LOWER_CASE: gOf(p.genre)[1].toLowerCase(), ESC_2: esc(p.title), MONEY: money(p.B) }), rows: [[FL_I18N.L("DIRECTOR_PREMISE_2"), p.premise]], choices: [[L("FAMILY_EVENTS_TAKE_THE_JOB"), () => { d.proj = p; sayIt(L("DIRECTOR_OFFERED_ME_A_MOVIE", { S: s[1] })); next(); }], [FL_I18N.L("MILEV_GREENBERETS_PASS"), next]] });
   }
 
   // ------------------------------------------------------------------ simulation (balance tool)
@@ -1397,8 +1397,8 @@ que el usuario diga "es mio" no cuenta.
       try {
         if (!sList.querySelector('[data-pack="director"]')) {
           const d = R();
-          const sub = d.active ? "Your film career" : "Write, finance, cast and shoot your own films";
-          const html = `<div class="row sp-pack" data-pack="director"><img src="director/clap.png" alt=""><div class="t"><b>Movie Director</b><span>${sub}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`;
+          const sub = d.active ? L("DIRECTOR_YOUR_FILM_CAREER") : L("DIRECTOR_WRITE_FINANCE_CAST_AND_SHOOT");
+          const html = `<div class="row sp-pack" data-pack="director"><img src="director/clap.png" alt=""><div class="t"><b>${FL_I18N.L("MENUS_AND_MOVIE_DIRECTOR")}</b><span>${sub}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`;
           // alphabetical spot in the main pack list (before Fighter), never down in the crime section
           const anchor = sList.querySelector('[data-pack="fighter"]') || sList.querySelector('[data-pack="mafia"]') || sList.querySelector(".sp-pack");
           anchor ? anchor.insertAdjacentHTML("beforebegin", html) : sList.insertAdjacentHTML("beforeend", html);

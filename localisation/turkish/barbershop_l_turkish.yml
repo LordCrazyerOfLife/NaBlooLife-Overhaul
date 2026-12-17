@@ -1,0 +1,4 @@
+﻿l_turkish:
+ BARBERSHOP_THIS_COSTS_AND_YOU_DON:0 "Bu $MONEY$ tutar ve sende yok."
+ BARBERSHOP_IT_COST_ME:0 "Bana $MONEY$ mal oldu."
+ BARBERSHOP_COST:0 "Maliyet: $MONEY$"

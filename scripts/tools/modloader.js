@@ -90,17 +90,17 @@
   function openModLoader() {
     typeof play === "function" && play("choice");
     sList.innerHTML = "";
-    (sTitle.textContent = "VERIFIED MODS"), (sSub.style.display = "none");
+    (sTitle.textContent = L("MODLOADER_VERIFIED_MODS")), (sSub.style.display = "none");
     (sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;"),
       (sBack.onclick = () => (typeof openMainMenu === "function" ? openMainMenu() : screen.classList.remove("open")));
 
     const row = (attr, m, on) =>
       `<div class="row" ${attr}><img src="${m.icon || "ui/gear.png"}" style="object-fit:contain"><div class="t"><b>${m.name || m.src}</b>` +
-      `<span>${on ? "Enabled" : "Disabled"}${m.desc ? ` · ${m.desc}` : ""}</span></div>` +
+      `<span>${on ? FL_I18N.L("MODS_ENABLED") : FL_I18N.L("SOCIAL_ACCOUNTS_DISABLED")}${m.desc ? ` · ${m.desc}` : ""}</span></div>` +
       `<img class="ck" src="${modBox(on)}"></div>`;
     sList.innerHTML =
-      '<div class="mm-foot" style="padding:8px 14px; text-align:left">Switch mods on or off. It takes effect straight away.</div>' +
-      '<div class="sec">Verified Mods</div>' +
+      `<div class="mm-foot" style="padding:8px 14px; text-align:left">${FL_I18N.L("MODLOADER_SWITCH_MODS_ON_OR_OFF")}</div>` +
+      `<div class="sec">${FL_I18N.L("MODLOADER_VERIFIED_MODS_2")}</div>` +
       MODS.map((m) => row(`data-ml="${m.id}" data-mlr="1"`, m, isOn(m))).join("");
     const click = (el, fn) =>
       (el.onclick = () => {
@@ -115,13 +115,13 @@
         toggle(m, nowOn);
         el.querySelector(".ck").src = modBox(nowOn);
         const sub = el.querySelector(".t span");
-        if (sub) sub.textContent = `${nowOn ? "Enabled" : "Disabled"}${m.desc ? ` · ${m.desc}` : ""}`;
+        if (sub) sub.textContent = `${nowOn ? FL_I18N.L("MODS_ENABLED") : FL_I18N.L("SOCIAL_ACCOUNTS_DISABLED")}${m.desc ? ` · ${m.desc}` : ""}`;
         typeof notice === "function" &&
           notice(
-            nowOn ? "Mod Enabled" : "Mod Disabled",
+            nowOn ? L("MODS_MOD_ENABLED") : L("MODS_MOD_DISABLED"),
             nowOn
-              ? `${m.name || m.src} is on.`
-              : `${m.name || m.src} is off. Changes it already made to your life, save or things on screen may stay until you reload.`,
+              ? L("MODLOADER_IS_ON", { NAME: m.name || m.src })
+              : L("MODLOADER_IS_OFF_CHANGES_IT_ALREADY", { NAME: m.name || m.src }),
             null,
             !0,
           );
@@ -139,7 +139,7 @@
     openMainMenu = function () {
       const r = orig.apply(this, arguments);
       try {
-        MOD_SWITCH.menuRow("mlRow", 1, "Verified Mods", "Switch the verified mods on or off", openModLoader);
+        MOD_SWITCH.menuRow("mlRow", 1, L("MODLOADER_VERIFIED_MODS_2"), L("MODLOADER_SWITCH_THE_VERIFIED_MODS_ON"), openModLoader);
       } catch (e) {
         console.warn("[modloader] menu", e);
       }

@@ -1,54 +1,54 @@
 /*! Copyright (c) 2026 Free Life. All rights reserved. Unauthorized copying, re-hosting or redistribution of this code is prohibited. */
 (() => {
-  const e = "Basketball",
-    t = "NaBlooLife Basketball Association",
+  const e = FL_I18N.L("RELATIONSHIPS_AND_BASKETBALL"),
+    t = FL_I18N.L("BASKETBALL_NABLOOLIFE_BASKETBALL_ASSOCIATION"),
     a = [
-      "Los Angeles Lickers",
-      "Houston Blasters",
-      "Detroit Gearheads",
-      "Golden State Fighters",
-      "Miami Tropics",
-      "Utah Jizz",
-      "Phoenix Novas",
-      "Philadelphia Cheesesteaks",
-      "Portland Angels",
-      "Boston Birds",
-      "Atlanta Hawkers",
-      "Brooklyn Netters",
-      "Charlotte Stingers",
-      "Cleveland Cavemen",
-      "Dallas Moovericks",
-      "Denver Nuggies",
-      "Indiana Racers",
-      "Los Angeles Snippers",
-      "Memphis Grizzled",
-      "Milwaukee Bucktooths",
-      "Minnesota Timberpups",
-      "New Orleans Pelicons",
-      "New York Knickers",
-      "Oklahoma City Thunderclaps",
-      "Orlando Magicians",
-      "Sacramento Kingpins",
-      "San Antonio Spurts",
-      "Toronto Raptures",
-      "Chicago Bullies",
-      "Washington Lizards",
+      FL_I18N.L("BASKETBALL_LOS_ANGELES_LICKERS"),
+      FL_I18N.L("BASKETBALL_HOUSTON_BLASTERS"),
+      FL_I18N.L("BASKETBALL_DETROIT_GEARHEADS"),
+      FL_I18N.L("BASKETBALL_GOLDEN_STATE_FIGHTERS"),
+      FL_I18N.L("BASKETBALL_MIAMI_TROPICS"),
+      FL_I18N.L("BASKETBALL_UTAH_JIZZ"),
+      FL_I18N.L("BASKETBALL_PHOENIX_NOVAS"),
+      FL_I18N.L("BASKETBALL_PHILADELPHIA_CHEESESTEAKS"),
+      FL_I18N.L("BASKETBALL_PORTLAND_ANGELS"),
+      FL_I18N.L("BASKETBALL_BOSTON_BIRDS"),
+      FL_I18N.L("BASKETBALL_ATLANTA_HAWKERS"),
+      FL_I18N.L("BASKETBALL_BROOKLYN_NETTERS"),
+      FL_I18N.L("BASKETBALL_CHARLOTTE_STINGERS"),
+      FL_I18N.L("BASKETBALL_CLEVELAND_CAVEMEN"),
+      FL_I18N.L("BASKETBALL_DALLAS_MOOVERICKS"),
+      FL_I18N.L("BASKETBALL_DENVER_NUGGIES"),
+      FL_I18N.L("BASKETBALL_INDIANA_RACERS"),
+      FL_I18N.L("BASKETBALL_LOS_ANGELES_SNIPPERS"),
+      FL_I18N.L("BASKETBALL_MEMPHIS_GRIZZLED"),
+      FL_I18N.L("BASKETBALL_MILWAUKEE_BUCKTOOTHS"),
+      FL_I18N.L("BASKETBALL_MINNESOTA_TIMBERPUPS"),
+      FL_I18N.L("BASKETBALL_NEW_ORLEANS_PELICONS"),
+      FL_I18N.L("BASKETBALL_NEW_YORK_KNICKERS"),
+      FL_I18N.L("BASKETBALL_OKLAHOMA_CITY_THUNDERCLAPS"),
+      FL_I18N.L("BASKETBALL_ORLANDO_MAGICIANS"),
+      FL_I18N.L("BASKETBALL_SACRAMENTO_KINGPINS"),
+      FL_I18N.L("BASKETBALL_SAN_ANTONIO_SPURTS"),
+      FL_I18N.L("BASKETBALL_TORONTO_RAPTURES"),
+      FL_I18N.L("BASKETBALL_CHICAGO_BULLIES"),
+      FL_I18N.L("BASKETBALL_WASHINGTON_LIZARDS"),
     ],
-    s = ["Point Guard", "Shooting Guard", "Small Forward", "Power Forward", "Center"],
-    o = ["Shooting", "Dribbling", "Passing", "Tricks", "Defending", "Rebounding", "Celebrations"],
-    n = ["Balance", "Cardio", "Flexibility", "Strength"],
+    s = [FL_I18N.L("BASKETBALL_POINT_GUARD"), FL_I18N.L("BASKETBALL_SHOOTING_GUARD"), FL_I18N.L("BASKETBALL_SMALL_FORWARD"), FL_I18N.L("BASKETBALL_POWER_FORWARD"), FL_I18N.L("BASKETBALL_CENTER")],
+    o = [FL_I18N.L("BASKETBALL_SHOOTING"), FL_I18N.L("BASKETBALL_DRIBBLING"), FL_I18N.L("BASKETBALL_PASSING"), FL_I18N.L("BASKETBALL_TRICKS"), FL_I18N.L("BASKETBALL_DEFENDING"), FL_I18N.L("BASKETBALL_REBOUNDING"), FL_I18N.L("BASKETBALL_CELEBRATIONS")],
+    n = [FL_I18N.L("MONEY_AND_BALANCE_2"), FL_I18N.L("BASKETBALL_CARDIO"), FL_I18N.L("BASKETBALL_FLEXIBILITY"), FL_I18N.L("TIMBER_METALS_STRENGTH")],
     r = [
-      ["a sprained ankle", 0],
-      ["a jammed finger", 0],
-      ["a strained hamstring", 0],
+      [FL_I18N.L("BASKETBALL_A_SPRAINED_ANKLE"), 0],
+      [FL_I18N.L("BASKETBALL_A_JAMMED_FINGER"), 0],
+      [FL_I18N.L("BASKETBALL_A_STRAINED_HAMSTRING"), 0],
       ["tendinitis", 0],
-      ["a bruised knee", 0],
+      [FL_I18N.L("BASKETBALL_A_BRUISED_KNEE"), 0],
       ["a concussion", 0],
-      ["a torn ACL", 1],
-      ["a stress fracture", 1],
-      ["a dislocated shoulder", 1],
-      ["a herniated disc", 1],
-      ["a torn Achilles tendon", 1],
+      [FL_I18N.L("BASKETBALL_A_TORN_ACL"), 1],
+      [FL_I18N.L("BASKETBALL_A_STRESS_FRACTURE"), 1],
+      [FL_I18N.L("BASKETBALL_A_DISLOCATED_SHOULDER"), 1],
+      [FL_I18N.L("BASKETBALL_A_HERNIATED_DISC"), 1],
+      [FL_I18N.L("BASKETBALL_A_TORN_ACHILLES_TENDON"), 1],
     ],
     i = (e) => `bball/${e}.png`,
     l = (e) => `bball/j${e}.png`,
@@ -64,8 +64,8 @@
       state.school && state.school.college
         ? "university"
         : state.school && "Middle School" === state.school.level
-          ? "middle school"
-          : "high school";
+          ? FL_I18N.L("BASKETBALL_MIDDLE_SCHOOL")
+          : FL_I18N.L("DEATH_AND_HIGH_SCHOOL");
   function b() {
     if (!state.bbLeague) {
       const e = a.map((e, t) => ({ i: t, name: e, str: rint(38, 95), champs: rint(0, 6), place: 0 }));
@@ -75,12 +75,12 @@
     return state.bbLeague;
   }
   const w = (e) => b().teams[e],
-    k = (e) => (1 === e ? "Champions" : 2 === e ? "Runners Up" : p(e)),
+    k = (e) => (1 === e ? FL_I18N.L("BASKETBALL_CHAMPIONS") : 2 === e ? FL_I18N.L("BASKETBALL_RUNNERS_UP") : p(e)),
     $ = (e) => {
       new Audio(`sounds/${e}.wav`).play().catch(() => {});
     };
   function v({
-    tag: e = "Sports",
+    tag: e = FL_I18N.L("KID_EVENTS_SPORTS"),
     you: t,
     iconSrc: a,
     title: s,
@@ -97,10 +97,10 @@
     if (state.dead) return;
     h ? $(h) : u && !evWrap.classList.contains("open") && play("scenario");
     const p = t
-      ? `<div class="ev-tag" style="margin-top:12px"><img class="ev-av" src="emoji/1f464.png"><span class="who">${document.getElementById("pname").textContent}</span><span class="kind">You</span></div>`
+      ? `<div class="ev-tag" style="margin-top:12px"><img class="ev-av" src="emoji/1f464.png"><span class="who">${document.getElementById("pname").textContent}</span><span class="kind">${FL_I18N.L("JOBS_AND_YOU")}</span></div>`
       : `<div class="jm-tag" style="margin-top:12px">${e}</div>`;
     ev.classList.remove("death18"),
-      (ev.innerHTML = `<div class="jcw${d ? " tight" : ""}">${c ? `<div class="jm-x" id="bbX" style="left:-14px;top:-14px">${X_RED}</div>` : ""}${p}\n      <h4><img src="${a}" alt=""><span>${s}</span></h4>${o ? `<div class="lead">${o}</div>` : ""}\n      ${n.length ? `<table class="jc"><tbody>${n.map(([e, t]) => `<tr><td><b>${e}:</b> ${t}</td></tr>`).join("")}</tbody></table>` : ""}\n      ${r.length ? `<div class="ev-bars">${r.map(([e, t, a]) => `<b>${e}</b><i><u style="width:${Math.max(t, 2)}%;background:${a || barCol(t)}"></u></i>`).join("")}</div>` : ""}\n      ${i ? `<label class="hr-lab">${i[0]}</label><div class="hr-sel"><select id="bbSel">${i[1].map((e, t) => `<option value="${t}">${e}</option>`).join("")}</select></div>` : ""}\n      ${l.map((e, t) => `<button class="jm-apply ev-btn${"dark" === e[2] ? " dk" : "green" === e[2] ? " hr-green" : ""}" data-b="${t}">${e[0]}</button>`).join("")}\n      ${u ? '<div class="ev-surprise"><img src="emoji/1f3b2.png"><span>Surprise me!</span></div>' : ""}</div>`),
+      (ev.innerHTML = `<div class="jcw${d ? " tight" : ""}">${c ? `<div class="jm-x" id="bbX" style="left:-14px;top:-14px">${X_RED}</div>` : ""}${p}\n      <h4><img src="${a}" alt=""><span>${s}</span></h4>${o ? `<div class="lead">${o}</div>` : ""}\n      ${n.length ? `<table class="jc"><tbody>${n.map(([e, t]) => `<tr><td><b>${e}:</b> ${t}</td></tr>`).join("")}</tbody></table>` : ""}\n      ${r.length ? `<div class="ev-bars">${r.map(([e, t, a]) => `<b>${e}</b><i><u style="width:${Math.max(t, 2)}%;background:${a || barCol(t)}"></u></i>`).join("")}</div>` : ""}\n      ${i ? `<label class="hr-lab">${i[0]}</label><div class="hr-sel"><select id="bbSel">${i[1].map((e, t) => `<option value="${t}">${e}</option>`).join("")}</select></div>` : ""}\n      ${l.map((e, t) => `<button class="jm-apply ev-btn${"dark" === e[2] ? " dk" : "green" === e[2] ? " hr-green" : ""}" data-b="${t}">${e[0]}</button>`).join("")}\n      ${u ? `<div class="ev-surprise"><img src="emoji/1f3b2.png"><span>${FL_I18N.L("RELATIONSHIPS_AND_SURPRISE_ME")}</span></div>` : ""}</div>`),
       t && ev.querySelector(".ev-av").replaceWith(npcFace(state.look, PG(), state.age, "happy", "ev-av")),
       (ev.style.overflow = c ? "visible" : "");
     const m = () => {
@@ -142,7 +142,7 @@
       const s = sList.querySelector(`[data-${e}="myclub"] .t`);
       s &&
         (s.querySelector("span") && s.querySelector("span").remove(),
-        s.insertAdjacentHTML("beforeend", sBar("Performance", a.perf)));
+        s.insertAdjacentHTML("beforeend", sBar(FL_I18N.L("JOBS_AND_PERFORMANCE"), a.perf)));
     },
     I = window.openSchool;
   window.openSchool = function () {
@@ -157,26 +157,26 @@
   const P = window.myClubCard;
   function j(e, t) {
     v({
-      tag: "Education",
+      tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
       iconSrc: `xc/${t[2]}.png`,
       title: t[1],
       surprise: !0,
-      lead: `The coach of the ${t[1].replace(/ Team$/, "").toLowerCase()} team at your ${g()} has asked you to become captain of the team.<br><br>What will you do?`,
+      lead: `${FL_I18N.L("BASKETBALL_THE_COACH_OF_THE_TEAM", { TO_LOWER_CASE: t[1].replace(/ Team$/, "").toLowerCase(), G: g() })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       buttons: [
         [
-          "Agree to become captain",
+          FL_I18N.L("BASKETBALL_AGREE_TO_BECOME_CAPTAIN"),
           () => {
             (e.captain = !0),
               (e.perf = clamp(e.perf + rint(2, 5))),
               (state.school.popularity = clamp(state.school.popularity + rint(3, 8))),
-              say(`I became captain of the ${t[1].toLowerCase()} at my ${g()}.`),
-              S("Captain", `You are now the captain of the ${t[1].toLowerCase()}!`);
+              say(FL_I18N.L("BASKETBALL_I_BECAME_CAPTAIN_OF_THE", { TO_LOWER_CASE: t[1].toLowerCase(), G: g() })),
+              S(FL_I18N.L("JOBS_CAPTAIN"), FL_I18N.L("BASKETBALL_YOU_ARE_NOW_THE_CAPTAIN", { TO_LOWER_CASE: t[1].toLowerCase() }));
           },
         ],
         [
-          "Turn it down",
+          FL_I18N.L("MILEV_RAIDERS_TURN_IT_DOWN"),
           () => {
-            say(`I turned down the chance to be captain of the ${t[1].toLowerCase()}.`);
+            say(FL_I18N.L("BASKETBALL_I_TURNED_DOWN_THE_CHANCE", { TO_LOWER_CASE: t[1].toLowerCase() }));
           },
         ],
       ],
@@ -194,15 +194,15 @@
         iconSrc: `xc/${a[2]}.png`,
         title: a[1],
         rows: [
-          ["Activity", a[1]],
-          ["Status", t.captain ? "Captain" : "Member"],
-          ["Years on Team", t.years],
-          ["Weekly Hours", t.hours],
+          [FL_I18N.L("MONEY_AND_ACTIVITY"), a[1]],
+          [FL_I18N.L("MONEY_AND_STATUS_2"), t.captain ? FL_I18N.L("JOBS_CAPTAIN") : FL_I18N.L("DEATH_AND_MEMBER")],
+          [FL_I18N.L("BASKETBALL_YEARS_ON_TEAM"), t.years],
+          [FL_I18N.L("BASKETBALL_WEEKLY_HOURS"), t.hours],
         ],
-        bars: [["Performance", t.perf]],
+        bars: [[FL_I18N.L("JOBS_AND_PERFORMANCE"), t.perf]],
         buttons: [
           [
-            "Practice harder",
+            FL_I18N.L("LIFE_EVENTS_PRACTICE_HARDER"),
             () =>
               (function (e, t) {
                 const a = e.practiced !== state.age;
@@ -210,27 +210,27 @@
                 const s = a ? rint(6, 12) + Math.round(y() / 25) : rint(0, 2);
                 (e.perf = clamp(e.perf + s)), a && (state.stats.Health = clamp(state.stats.Health + 1));
                 renderStats(),
-                  say(`I practiced harder with the ${t[1].toLowerCase()}.`),
+                  say(FL_I18N.L("BASKETBALL_I_PRACTICED_HARDER_WITH_THE", { TO_LOWER_CASE: t[1].toLowerCase() })),
                   screen.classList.remove("open"),
                   notice(
-                    a ? "Practice makes perfect" : "Running on empty",
+                    a ? FL_I18N.L("SPIRITS_AND_PRACTICE_MAKES_PERFECT") : FL_I18N.L("BASKETBALL_RUNNING_ON_EMPTY"),
                     a
-                      ? `You began practicing harder with the ${t[1].toLowerCase()}.`
-                      : "You practiced again, but you're already exhausted.",
+                      ? FL_I18N.L("BASKETBALL_YOU_BEGAN_PRACTICING_HARDER_WITH", { TO_LOWER_CASE: t[1].toLowerCase() })
+                      : FL_I18N.L("BASKETBALL_YOU_PRACTICED_AGAIN_BUT_YOU"),
                     null,
                     !0,
-                    `<div class="ev-bars nb"><b>Performance</b><i><u style="width:${Math.max(e.perf, 2)}%;background:${barCol(e.perf)}"></u></i></div>`,
+                    `<div class="ev-bars nb"><b>${FL_I18N.L("JOBS_AND_PERFORMANCE")}</b><i><u style="width:${Math.max(e.perf, 2)}%;background:${barCol(e.perf)}"></u></i></div>`,
                   );
               })(t, a),
           ],
           [
-            "Quit the team",
+            FL_I18N.L("BASKETBALL_QUIT_THE_TEAM"),
             () =>
-              iosConfirm("Confirm", `Are you sure you want to quit the ${a[1]}?`, () => {
+              iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), FL_I18N.L("BASKETBALL_ARE_YOU_SURE_YOU_WANT", { A: a[1] }), () => {
                 (e.club = null),
-                  say(`I quit the ${a[1]}.`),
+                  say(FL_I18N.L("BASKETBALL_I_QUIT_THE", { A: a[1] })),
                   screen.classList.remove("open"),
-                  S("Quitter", `You quit the ${a[1]}.`);
+                  S(FL_I18N.L("DEATH_AND_QUITTER"), FL_I18N.L("BASKETBALL_YOU_QUIT_THE", { A: a[1] }));
               }),
           ],
         ],
@@ -238,61 +238,61 @@
   };
   const M = [
     (e, t) => ({
-      title: "Scout",
+      title: FL_I18N.L("BASKETBALL_SCOUT"),
       icon: "emoji/1f440.png",
-      lead: `A university scout is in the stands at tonight's ${t[1].replace(/ Team$/, "").toLowerCase()} game.<br><br>What will you do?`,
+      lead: `${FL_I18N.L("BASKETBALL_A_UNIVERSITY_SCOUT_IS_IN", { TO_LOWER_CASE: t[1].replace(/ Team$/, "").toLowerCase() })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       buttons: [
         [
-          "Give it your all",
+          FL_I18N.L("BASKETBALL_GIVE_IT_YOUR_ALL"),
           () => {
             const t = chance(0.35 + e.perf / 200 + y() / 300);
             (e.perf = clamp(e.perf + (t ? rint(3, 7) : -rint(0, 3)))),
               t && (e.scouted = !0),
               say(
                 t
-                  ? "I played the game of my life in front of a university scout."
-                  : "I tried to impress a university scout, but I had an off night.",
+                  ? FL_I18N.L("BASKETBALL_I_PLAYED_THE_GAME_OF")
+                  : FL_I18N.L("BASKETBALL_I_TRIED_TO_IMPRESS_A"),
               ),
               S(
-                t ? "Turning heads" : "Off night",
+                t ? FL_I18N.L("SALON_SURGERY_TURNING_HEADS") : FL_I18N.L("BASKETBALL_OFF_NIGHT"),
                 t
-                  ? "The scout was writing notes the whole game."
-                  : "You tried too hard and missed most of your shots.",
+                  ? FL_I18N.L("BASKETBALL_THE_SCOUT_WAS_WRITING_NOTES")
+                  : FL_I18N.L("BASKETBALL_YOU_TRIED_TOO_HARD_AND"),
               );
           },
         ],
         [
-          "Play like normal",
+          FL_I18N.L("BASKETBALL_PLAY_LIKE_NORMAL"),
           () => {
-            say("I played my usual game with a scout watching.");
+            say(FL_I18N.L("BASKETBALL_I_PLAYED_MY_USUAL_GAME"));
           },
         ],
       ],
     }),
     (e, t) => ({
-      title: "Grades",
+      title: FL_I18N.L("JOBS_AND_GRADES"),
       icon: "emoji/1f4da.png",
-      lead: `Your grades are slipping, and the coach of the ${t[1].toLowerCase()} is worried you'll be ineligible to play.<br><br>What will you do?`,
+      lead: `${FL_I18N.L("BASKETBALL_YOUR_GRADES_ARE_SLIPPING_AND", { TO_LOWER_CASE: t[1].toLowerCase() })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       ok: () => state.school.grades < 45,
       buttons: [
         [
-          "Study harder",
+          FL_I18N.L("FAMILY_EVENTS_STUDY_HARDER"),
           () => {
             (state.school.grades = clamp(state.school.grades + rint(5, 10))),
-              say("I promised the coach I would study harder."),
-              S("Hitting the books", "You buckled down on your schoolwork to stay on the team.");
+              say(FL_I18N.L("BASKETBALL_I_PROMISED_THE_COACH_I")),
+              S(FL_I18N.L("BASKETBALL_HITTING_THE_BOOKS"), FL_I18N.L("BASKETBALL_YOU_BUCKLED_DOWN_ON_YOUR"));
           },
         ],
         [
-          "Ignore it",
+          FL_I18N.L("MILEV_GENERAL_IGNORE_IT"),
           () => {
             if (chance(0.4))
               return (
                 (state.school.club = null),
-                say(`I was kicked off the ${t[1].toLowerCase()} because of my grades.`),
-                S("Benched", `You were kicked off the ${t[1].toLowerCase()} because of your grades.`)
+                say(FL_I18N.L("BASKETBALL_I_WAS_KICKED_OFF_THE", { TO_LOWER_CASE: t[1].toLowerCase() })),
+                S(FL_I18N.L("BASKETBALL_BENCHED"), FL_I18N.L("BASKETBALL_YOU_WERE_KICKED_OFF_THE", { TO_LOWER_CASE: t[1].toLowerCase() }))
               );
-            say("I ignored the coach's warning about my grades.");
+            say(FL_I18N.L("BASKETBALL_I_IGNORED_THE_COACH_S"));
           },
         ],
       ],
@@ -300,62 +300,62 @@
     (e, t) => {
       const a = person(state.age - 1, state.age + 1);
       return {
-        title: "Jealous Teammate",
+        title: FL_I18N.L("BASKETBALL_JEALOUS_TEAMMATE"),
         icon: i("jealous"),
-        lead: `Your teammate ${a.full} is jealous of how much attention you get on the ${t[1].toLowerCase()}.<br><br>What will you do?`,
+        lead: `${FL_I18N.L("BASKETBALL_YOUR_TEAMMATE_IS_JEALOUS_OF", { FULL: a.full, TO_LOWER_CASE: t[1].toLowerCase() })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         buttons: [
           [
-            `Compliment ${a.him}`,
+            FL_I18N.L("BASKETBALL_COMPLIMENT", { HIM: a.him }),
             () => {
               (state.school.popularity = clamp(state.school.popularity + rint(1, 4))),
-                say(`I complimented my jealous teammate, ${a.full}.`),
-                S("Team player", `You told ${a.full} the team couldn't win without ${a.him}.`);
+                say(FL_I18N.L("BASKETBALL_I_COMPLIMENTED_MY_JEALOUS_TEAMMATE", { FULL: a.full })),
+                S(FL_I18N.L("BOOTCAMP_TEAM_PLAYER"), FL_I18N.L("BASKETBALL_YOU_TOLD_THE_TEAM_COULDN", { FULL: a.full, HIM: a.him }));
             },
           ],
           [
-            `Insult ${a.him}`,
+            FL_I18N.L("LIFE_AND_INSULT_2", { HIM: a.him }),
             () => {
               (e.perf = clamp(e.perf - rint(1, 4))),
-                say(`I insulted my teammate, ${a.full}.`),
-                S("Locker room drama", `You and ${a.full} aren't passing to each other anymore.`);
+                say(FL_I18N.L("BASKETBALL_I_INSULTED_MY_TEAMMATE", { FULL: a.full })),
+                S(FL_I18N.L("BASKETBALL_LOCKER_ROOM_DRAMA"), FL_I18N.L("BASKETBALL_YOU_AND_AREN_T_PASSING", { FULL: a.full }));
             },
           ],
           [
-            `Ignore ${a.him}`,
+            FL_I18N.L("BASKETBALL_IGNORE", { HIM: a.him }),
             () => {
-              say(`I ignored my jealous teammate, ${a.full}.`);
+              say(FL_I18N.L("BASKETBALL_I_IGNORED_MY_JEALOUS_TEAMMATE", { FULL: a.full }));
             },
           ],
         ],
       };
     },
     (e, t) => ({
-      title: "Injury",
+      title: FL_I18N.L("BASKETBALL_INJURY"),
       icon: "emoji/1f915.png",
-      lead: `You hurt your ${pickR(["ankle", "knee", "wrist", "back"])} during ${t[1].replace(/ Team$/, "").toLowerCase()} practice.<br><br>What will you do?`,
+      lead: `${FL_I18N.L("BASKETBALL_YOU_HURT_YOUR_DURING_PRACTICE", { PICK_R: pickR(["ankle", "knee", "wrist", "back"]), TO_LOWER_CASE: t[1].replace(/ Team$/, "").toLowerCase() })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       buttons: [
         [
-          "Seek treatment",
+          FL_I18N.L("BASKETBALL_SEEK_TREATMENT"),
           () => {
             (e.perf = clamp(e.perf - rint(0, 3))),
-              say("I got my practice injury treated."),
-              S("On the mend", "You sat out a couple of games, but you healed properly.");
+              say(FL_I18N.L("BASKETBALL_I_GOT_MY_PRACTICE_INJURY")),
+              S(FL_I18N.L("22B_NIGHTLIFE_ON_THE_MEND"), FL_I18N.L("BASKETBALL_YOU_SAT_OUT_A_COUPLE"));
           },
         ],
         [
-          "Play through the pain",
+          FL_I18N.L("BASKETBALL_PLAY_THROUGH_THE_PAIN"),
           () => {
             if (chance(0.5))
               return (
                 (e.perf = clamp(e.perf + rint(1, 3))),
-                say("I played through the pain."),
-                S("Tough as nails", "You played through the pain and the coach loved it.")
+                say(FL_I18N.L("BASKETBALL_I_PLAYED_THROUGH_THE_PAIN")),
+                S(FL_I18N.L("BASKETBALL_TOUGH_AS_NAILS"), FL_I18N.L("BASKETBALL_YOU_PLAYED_THROUGH_THE_PAIN"))
               );
             (state.stats.Health = clamp(state.stats.Health - rint(4, 10))),
               (e.perf = clamp(e.perf - rint(3, 8))),
               renderStats(),
-              say("I played through an injury and made it worse."),
-              S("Bad idea", "Playing hurt made your injury much worse.");
+              say(FL_I18N.L("BASKETBALL_I_PLAYED_THROUGH_AN_INJURY")),
+              S(FL_I18N.L("CRIME_AND_BAD_IDEA"), FL_I18N.L("BASKETBALL_PLAYING_HURT_MADE_YOUR_INJURY"));
           },
         ],
       ],
@@ -402,7 +402,7 @@
         (e.ok && !e.ok()) ||
           queuePopup(() =>
             v({
-              tag: "Education",
+              tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
               iconSrc: e.icon,
               title: e.title,
               lead: e.lead,
@@ -415,18 +415,18 @@
   const L = window.graduationCard;
   function A(e) {
     v({
-      tag: "Education",
+      tag: FL_I18N.L("SPEND_EVENTS_EDUCATION"),
       iconSrc: i("ball"),
-      title: "Athletic Scholarship",
+      title: FL_I18N.L("BASKETBALL_ATHLETIC_SCHOLARSHIP"),
       surprise: !0,
-      lead: "You have received a full athletic scholarship to play basketball at university!<br><br>What will you do?",
-      select: ["Pick your major:", UNI_MAJORS],
+      lead: `${FL_I18N.L("BASKETBALL_YOU_HAVE_RECEIVED_A_FULL")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+      select: [FL_I18N.L("SCHOOL_AND_PICK_YOUR_MAJOR"), UNI_MAJORS],
       buttons: [
         [
-          "Accept it and start university",
+          FL_I18N.L("BASKETBALL_ACCEPT_IT_AND_START_UNIVERSITY"),
           (t) => {
             const a = UNI_MAJORS[t];
-            enrollCollege("uni", a, "You accepted a full athletic scholarship. Your tuition is covered!");
+            enrollCollege("uni", a, FL_I18N.L("BASKETBALL_YOU_ACCEPTED_A_FULL_ATHLETIC"));
             const s = state.school;
             (s.clubs ||= []).includes("basketball") || s.clubs.push("basketball"),
               (s.club = {
@@ -437,24 +437,24 @@
                 schol: !0,
               }),
               (s.scholarship = !0),
-              say(`I accepted an athletic scholarship to play basketball at ${s.name}.`),
+              say(FL_I18N.L("BASKETBALL_I_ACCEPTED_AN_ATHLETIC_SCHOLARSHIP", { NAME: s.name })),
               achSeen.has("Full Ride") ||
-                setTimeout(() => showAchievement("Full Ride", "Accept an athletic scholarship"), 600);
+                setTimeout(() => showAchievement(FL_I18N.L("BASKETBALL_FULL_RIDE"), FL_I18N.L("BASKETBALL_ACCEPT_AN_ATHLETIC_SCHOLARSHIP")), 600);
           },
         ],
         [
-          "Turn it down and take some time off",
+          FL_I18N.L("BASKETBALL_TURN_IT_DOWN_AND_TAKE"),
           () => {
             (state.stats.Happiness = clamp(state.stats.Happiness + rint(2, 6))),
               renderStats(),
-              say("I turned down an athletic scholarship to take some time off."),
-              S("Time off", "You turned down the scholarship to take some time off.");
+              say(FL_I18N.L("BASKETBALL_I_TURNED_DOWN_AN_ATHLETIC")),
+              S(FL_I18N.L("SCHOOL_AND_TIME_OFF"), FL_I18N.L("BASKETBALL_YOU_TURNED_DOWN_THE_SCHOLARSHIP"));
           },
         ],
         [
-          "Turn it down and look for a job",
+          FL_I18N.L("BASKETBALL_TURN_IT_DOWN_AND_LOOK"),
           () => {
-            say("I turned down an athletic scholarship to look for a job."),
+            say(FL_I18N.L("BASKETBALL_I_TURNED_DOWN_AN_ATHLETIC_2")),
               screen.classList.add("open"),
               openOccupation();
           },
@@ -495,9 +495,9 @@
         Math.round(0.55 * e.perf + 0.3 * y() + 0.15 * state.stats.Health + (e.captain ? 8 : 0) + rint(-6, 6)),
       );
     },
-    R = () => (state.stats.Smarts >= 75 && chance(0.5) ? "Point Guard" : pickR(s));
+    R = () => (state.stats.Smarts >= 75 && chance(0.5) ? FL_I18N.L("BASKETBALL_POINT_GUARD") : pickR(s));
   function B(t) {
-    if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Pro Athlete")) return;
+    if (window.FL_CAREERS && !window.FL_CAREERS.canStart(FL_I18N.L("JOBS_AND_PRO_ATHLETE"))) return;
     const a = clamp(0.6 * t + 0.3 * y() + rint(-6, 6));
     return (
       (state.bball = {
@@ -527,42 +527,42 @@
     const s = x();
     v({
       iconSrc: i("ball"),
-      title: "Pro Draft",
+      title: FL_I18N.L("BASKETBALL_PRO_DRAFT"),
       surprise: !0,
-      bars: [["Prospect", s]],
+      bars: [[FL_I18N.L("BASKETBALL_PROSPECT"), s]],
       lead: a
-        ? "Pro scouts have been watching you dominate high school basketball, and you now have the opportunity to declare your eligibility for the pro draft.<br><br>What will you do?"
-        : "You have completed four seasons playing basketball at the collegiate level and now have the opportunity to declare your eligibility for the pro draft.<br><br>What will you do?",
+        ? `${FL_I18N.L("BASKETBALL_PRO_SCOUTS_HAVE_BEEN_WATCHING")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`
+        : `${FL_I18N.L("BASKETBALL_YOU_HAVE_COMPLETED_FOUR_SEASONS")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       buttons: [
         [
-          "I'm eligible for the draft",
+          FL_I18N.L("BASKETBALL_I_M_ELIGIBLE_FOR_THE"),
           () =>
             (function (a) {
               const s = u() || B(a);
               if (
                 ((s.drafted = !0),
-                say("I declared my eligibility for the pro basketball draft."),
+                say(FL_I18N.L("BASKETBALL_I_DECLARED_MY_ELIGIBILITY_FOR")),
                 !chance(Math.min(0.95, 0.08 + a / 105)))
               )
                 return (
-                  say("I went undrafted in this year's pro basketball draft."),
+                  say(FL_I18N.L("BASKETBALL_I_WENT_UNDRAFTED_IN_THIS")),
                   (s.free = !0),
-                  S("It's all rigged", "You went undrafted in this year's pro basketball draft.")
+                  S(FL_I18N.L("BASKETBALL_IT_S_ALL_RIGGED"), FL_I18N.L("BASKETBALL_YOU_WENT_UNDRAFTED_IN_THIS"))
                 );
               const o = [...b().teams].sort((e, t) => t.place - e.place),
-                n = a >= 72 && chance(0.7) ? "First Round" : "Second Round",
+                n = a >= 72 && chance(0.7) ? FL_I18N.L("BASKETBALL_FIRST_ROUND") : FL_I18N.L("BASKETBALL_SECOND_ROUND"),
                 r = "First Round" === n ? pickR(o.slice(0, 12)) : pickR(o.slice(0, 22));
-              say(`I was drafted in the ${n.toLowerCase()} of the pro basketball draft by the ${r.name}.`),
+              say(FL_I18N.L("BASKETBALL_I_WAS_DRAFTED_IN_THE", { TO_LOWER_CASE: n.toLowerCase(), NAME: r.name })),
                 v({
                   iconSrc: l(r.i),
-                  title: "Pro Draft",
-                  lead: `You have been drafted in the ${n.toLowerCase()} of the pro basketball draft by the ${r.name}!`,
+                  title: FL_I18N.L("BASKETBALL_PRO_DRAFT"),
+                  lead: FL_I18N.L("BASKETBALL_YOU_HAVE_BEEN_DRAFTED_IN", { TO_LOWER_CASE: n.toLowerCase(), NAME: r.name }),
                   rows: [
-                    ["Draft", n],
-                    ["Team", r.name],
-                    ["Position", s.pos],
-                    ["Sport", e],
-                    ["League", t],
+                    [FL_I18N.L("BASKETBALL_DRAFT"), n],
+                    [FL_I18N.L("WAR_AND_TEAM"), r.name],
+                    [FL_I18N.L("BASKETBALL_POSITION"), s.pos],
+                    [FL_I18N.L("RELATIONSHIPS_AND_SPORT"), e],
+                    [FL_I18N.L("CUSTOM_CONTENT_LEAGUE"), t],
                   ],
                   buttons: [["OK", () => F(r, "First Round" === n ? "first" : "second"), "green"]],
                 });
@@ -570,9 +570,9 @@
           "dark",
         ],
         [
-          "I don't want to go pro",
+          FL_I18N.L("BASKETBALL_I_DON_T_WANT_TO"),
           () => {
-            say("I decided not to enter the pro draft.");
+            say(FL_I18N.L("BASKETBALL_I_DECIDED_NOT_TO_ENTER"));
           },
         ],
       ],
@@ -599,49 +599,49 @@
     (o ||= D(s)),
       v({
         iconSrc: l(a.i),
-        title: "Contract Offer",
+        title: FL_I18N.L("ACTING_CONTRACT_OFFER"),
         surprise: !0,
         tight: !!r,
-        lead: `${r ? `Your contract with the ${r.name} has expired, and the ${a.name} want to sign you!<br><br>` : ""}You have been offered a contract to play professional basketball for the ${a.name}.<br><br>What will you do?`,
+        lead: `${FL_I18N.L("BASKETBALL_YOU_HAVE_BEEN_OFFERED_A", { VALUE: r ? `${FL_I18N.L("BASKETBALL_YOUR_CONTRACT_WITH_THE_HAS", { NAME: r.name, NAME_2: a.name })}<br><br>` : "", NAME: a.name })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
         rows: [
-          ["Contract Value", h(o.per * o.years)],
-          ["Contract Years", o.years],
-          ["Salary", `${h(o.per)}/yr`],
-          ...(r && i.salary ? [["Old Salary", `${h(i.salary)}/yr`]] : []),
-          ["Position", i.pos],
-          ["Team", a.name],
-          ["Sport", e],
-          ["League", t],
+          [FL_I18N.L("BASKETBALL_CONTRACT_VALUE"), h(o.per * o.years)],
+          [FL_I18N.L("BASKETBALL_CONTRACT_YEARS"), o.years],
+          [FL_I18N.L("JOBS_AND_SALARY_2"), `${h(o.per)}/yr`],
+          ...(r && i.salary ? [[FL_I18N.L("BASKETBALL_OLD_SALARY"), `${h(i.salary)}/yr`]] : []),
+          [FL_I18N.L("BASKETBALL_POSITION"), i.pos],
+          [FL_I18N.L("WAR_AND_TEAM"), a.name],
+          [FL_I18N.L("RELATIONSHIPS_AND_SPORT"), e],
+          [FL_I18N.L("CUSTOM_CONTENT_LEAGUE"), t],
         ],
-        bars: [["Team Strength", a.str]],
+        bars: [[FL_I18N.L("BASKETBALL_TEAM_STRENGTH"), a.str]],
         buttons: [
-          ["Accept it", () => q(a, o), "dark"],
+          [FL_I18N.L("MILEV_GENERAL_ACCEPT_IT"), () => q(a, o), "dark"],
           [
-            "Negotiate for more money",
+            FL_I18N.L("BASKETBALL_NEGOTIATE_FOR_MORE_MONEY"),
             () => {
               if (chance(n ? 0.3 : 0.55)) {
                 const e = {
                   per: 5e4 * Math.round((o.per * (1.1 + 0.25 * Math.random())) / 5e4),
                   years: o.years,
                 };
-                return say(`I negotiated a better contract offer from the ${a.name}.`), F(a, s, e, n + 1, r);
+                return say(FL_I18N.L("BASKETBALL_I_NEGOTIATED_A_BETTER_CONTRACT", { NAME: a.name })), F(a, s, e, n + 1, r);
               }
-              say(`The ${a.name} pulled their contract offer after I tried to negotiate.`);
+              say(FL_I18N.L("BASKETBALL_THE_PULLED_THEIR_CONTRACT_OFFER", { NAME: a.name }));
               const e = E(a);
               S(
-                "Walked away",
-                `The ${a.name} walked away from the negotiating table.${e ? " You are now a free agent." : ""}`,
+                FL_I18N.L("ACCOUNT_SECURITY_WALKED_AWAY"),
+                FL_I18N.L("BASKETBALL_THE_WALKED_AWAY_FROM_THE", { NAME: a.name, VALUE: e ? " You are now a free agent." : "" }),
               );
             },
           ],
           [
-            "Turn it down",
+            FL_I18N.L("MILEV_RAIDERS_TURN_IT_DOWN"),
             () => {
-              say(`I turned down a contract offer from the ${a.name}.`);
+              say(FL_I18N.L("BASKETBALL_I_TURNED_DOWN_A_CONTRACT", { NAME: a.name }));
               const e = E(a);
               S(
-                e ? "Free agent" : "No thanks",
-                `You turned down the ${a.name}'s offer.${e ? " You are now a free agent." : ""}`,
+                e ? FL_I18N.L("BASKETBALL_FREE_AGENT") : FL_I18N.L("KID_EVENTS_NO_THANKS"),
+                FL_I18N.L("BASKETBALL_YOU_TURNED_DOWN_THE_S", { NAME: a.name, VALUE: e ? " You are now a free agent." : "" }),
               );
             },
           ],
@@ -668,8 +668,8 @@
       (o.retired = null),
       delete state.washedUp,
       (state.job = {
-        t: "Professional Athlete",
-        c: "Pro Sports",
+        t: FL_I18N.L("JOBS_PROFESSIONAL_ATHLETE"),
+        c: FL_I18N.L("JOBS_PRO_SPORTS"),
         emp: a.name,
         pay: o.banUntil > state.age ? 0 : s.per,
         icon: i("ball"),
@@ -681,22 +681,22 @@
       }),
       renderAvatar(),
       renderStats(),
-      say(`I signed a ${s.years}-year, ${h(s.per * s.years)} contract with the ${a.name}.`),
+      say(FL_I18N.L("BASKETBALL_I_SIGNED_A_YEAR_CONTRACT", { YEARS: s.years, H: h(s.per * s.years), NAME: a.name })),
       v({
         you: !0,
         iconSrc: l(a.i),
         title: a.name,
-        lead: `You have joined the ${a.name} as a ${o.pos.toLowerCase()}!`,
+        lead: FL_I18N.L("BASKETBALL_YOU_HAVE_JOINED_THE_AS", { NAME: a.name, TO_LOWER_CASE: o.pos.toLowerCase() }),
         rows: [
-          ["Position", o.pos],
-          ["Team", a.name],
-          ["Sport", e],
-          ["League", t],
-          ["Contract", `${h(s.per * s.years)} over ${s.years} Year${s.years > 1 ? "s" : ""}`],
+          [FL_I18N.L("BASKETBALL_POSITION"), o.pos],
+          [FL_I18N.L("WAR_AND_TEAM"), a.name],
+          [FL_I18N.L("RELATIONSHIPS_AND_SPORT"), e],
+          [FL_I18N.L("CUSTOM_CONTENT_LEAGUE"), t],
+          [FL_I18N.L("MAFIA_CONTRACT"), FL_I18N.L("BASKETBALL_OVER_YEAR", { H: h(s.per * s.years), YEARS: s.years, VALUE: s.years > 1 ? "s" : "" })],
         ],
         buttons: [
           [
-            "Get to work",
+            FL_I18N.L("BASKETBALL_GET_TO_WORK"),
             () => {
               n && setTimeout(z, 150);
             },
@@ -713,13 +713,13 @@
       (e.fame = Math.max(e.fame || 0, rint(5, 10))),
       renderStats(),
       t ||
-        (say("I became a famous athlete."),
+        (say(FL_I18N.L("BASKETBALL_I_BECAME_A_FAMOUS_ATHLETE")),
         v({
-          tag: "Fame",
+          tag: FL_I18N.L("SETUP_AND_FAME"),
           iconSrc: i("famous"),
-          title: "Famous",
-          lead: "You are officially a famous athlete!",
-          bars: [["Fame", e.fame, "#f3c13a"]],
+          title: FL_I18N.L("FAMILY_TREE_FAMOUS"),
+          lead: FL_I18N.L("BASKETBALL_YOU_ARE_OFFICIALLY_A_FAMOUS"),
+          bars: [[FL_I18N.L("SETUP_AND_FAME"), e.fame, "#f3c13a"]],
           buttons: [["OK", () => {}, "green"]],
         }));
   }
@@ -738,11 +738,11 @@
         ((e.fame = 0),
         (e.fameOn = !1),
         (state.stats.Happiness = clamp(state.stats.Happiness - rint(10, 20))),
-        say("I'm no longer famous."),
+        say(FL_I18N.L("BASKETBALL_I_M_NO_LONGER_FAMOUS")),
         queuePopup(() =>
           notice(
-            "No longer famous",
-            "You're no longer famous. Ever since you retired from basketball, people have stopped recognizing you.",
+            FL_I18N.L("BASKETBALL_NO_LONGER_FAMOUS"),
+            FL_I18N.L("BASKETBALL_YOU_RE_NO_LONGER_FAMOUS"),
             null,
             !0,
           ),
@@ -756,18 +756,18 @@
       (e.stress ??= 30),
       v({
         iconSrc: i("schedule"),
-        title: "Schedule",
+        title: FL_I18N.L("JOBS_AND_SCHEDULE"),
         close: !0,
-        lead: "How hard do you want to work this season?",
-        rows: [["Weekly Hours", e.hours]],
-        bars: [["Stress", e.stress, e.stress > 60 ? "#b3261e" : "#2fa03b"]],
-        select: ["Pick your schedule:", ["Light (20 hours)", "Normal (30 hours)", "Intense (45 hours)"]],
+        lead: FL_I18N.L("BASKETBALL_HOW_HARD_DO_YOU_WANT"),
+        rows: [[FL_I18N.L("BASKETBALL_WEEKLY_HOURS"), e.hours]],
+        bars: [[FL_I18N.L("JOBS_AND_STRESS"), e.stress, e.stress > 60 ? "#b3261e" : "#2fa03b"]],
+        select: [FL_I18N.L("BASKETBALL_PICK_YOUR_SCHEDULE"), [FL_I18N.L("BASKETBALL_LIGHT_20_HOURS"), FL_I18N.L("BASKETBALL_NORMAL_30_HOURS"), FL_I18N.L("BASKETBALL_INTENSE_45_HOURS")]],
         buttons: [
           [
-            "Set schedule",
+            FL_I18N.L("BASKETBALL_SET_SCHEDULE"),
             (t) => {
               (e.hours = [20, 30, 45][t]),
-                say(`I switched to a ${["light", "normal", "intense"][t]} training schedule.`),
+                say(FL_I18N.L("BASKETBALL_I_SWITCHED_TO_A_TRAINING", { VALUE: ["light", "normal", "intense"][t] })),
                 window.openOccupation();
             },
           ],
@@ -781,13 +781,13 @@
     if (!t) return e;
     const a = t.previousElementSibling;
     return (
-      a && a.classList.contains("sec") && (a.textContent = "You"),
+      a && a.classList.contains("sec") && (a.textContent = FL_I18N.L("JOBS_AND_YOU")),
       (sSub.style.display = "none"),
       t.querySelector(".rel") && t.querySelector(".rel").remove(),
-      t.querySelector(".t").insertAdjacentHTML("beforeend", sBar("Greatness", u().greatness)),
+      t.querySelector(".t").insertAdjacentHTML("beforeend", sBar(FL_I18N.L("BASKETBALL_GREATNESS"), u().greatness)),
       t.insertAdjacentHTML(
         "afterend",
-        `<div class="row" data-go="bbsched"><img src="${i("schedule")}"><div class="t"><b>Schedule</b>${sBar("Stress", u().stress ?? 30).replace(/background:[^"]+/, "background:" + ((u().stress ?? 30) > 60 ? "#b3261e" : "#2fa03b"))}</div>${DOTS}</div>`,
+        `<div class="row" data-go="bbsched"><img src="${i("schedule")}"><div class="t"><b>${FL_I18N.L("JOBS_AND_SCHEDULE")}</b>${sBar(FL_I18N.L("JOBS_AND_STRESS"), u().stress ?? 30).replace(/background:[^"]+/, "background:" + ((u().stress ?? 30) > 60 ? "#b3261e" : "#2fa03b"))}</div>${DOTS}</div>`,
       ),
       (sList.querySelector('[data-go="bbsched"]').onclick = N),
       e
@@ -805,19 +805,19 @@
     const a = (e, t, a, s, o = DOTS, n) =>
       `<div class="row${n ? " dis" : ""}" ${n ? "" : `data-bb="${e}"`}><img src="${t}"><div class="t"><b>${a}</b>${s}</div>${n ? "" : o}</div>`;
     (sList.innerHTML =
-      a("me", i("ball"), "Professional Athlete", sBar("Greatness", e.greatness)) +
-      a("team", l(t.i), `${t.name} <em>(${t.place}/30)</em>`, sBar("Strength", t.str)) +
-      '<div class="sec">Activities</div>' +
-      a("league", i("league"), "League", "<span>View the league standings</span>", CHEV) +
-      a("peds", i("peds"), "Performance Enhancer", "<span>Get a chemical boost</span>") +
-      a("pt", i("pt"), "Physical Therapy", "<span>Seek treatment for an injury</span>") +
-      a("practice", i("practice"), "Practice", "<span>Work on your skills</span>") +
-      a("retire", i("retire"), "Retire", "<span>Call it quits</span>") +
-      a("stats", i("stats"), "Stats", "<span>View your historical stats</span>", DOTS, !e.seasons.length) +
-      a("surgery", i("surgery"), "Surgery", "<span>Undergo surgery on an injury</span>") +
-      a("trade", i("trade"), "Trade", "<span>Request a trade</span>") +
-      a("train", i("train"), "Train", "<span>Work on your fitness</span>") +
-      a("cabinet", "trophies/nba-01-larry-obrien.png", "Trophy Case", "<span>Your titles and awards</span>")),
+      a("me", i("ball"), FL_I18N.L("JOBS_PROFESSIONAL_ATHLETE"), sBar(FL_I18N.L("BASKETBALL_GREATNESS"), e.greatness)) +
+      a("team", l(t.i), `${t.name} <em>(${t.place}/30)</em>`, sBar(FL_I18N.L("TIMBER_METALS_STRENGTH"), t.str)) +
+      `<div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
+      a("league", i("league"), FL_I18N.L("CUSTOM_CONTENT_LEAGUE"), `<span>${FL_I18N.L("BASKETBALL_VIEW_THE_LEAGUE_STANDINGS")}</span>`, CHEV) +
+      a("peds", i("peds"), FL_I18N.L("BASKETBALL_PERFORMANCE_ENHANCER"), `<span>${FL_I18N.L("BASKETBALL_GET_A_CHEMICAL_BOOST")}</span>`) +
+      a("pt", i("pt"), FL_I18N.L("LIFE_STAGES_PHYSICAL_THERAPY"), `<span>${FL_I18N.L("BASKETBALL_SEEK_TREATMENT_FOR_AN_INJURY")}</span>`) +
+      a("practice", i("practice"), FL_I18N.L("PARENT_EVENTS_PRACTICE"), `<span>${FL_I18N.L("MUSICIAN_WORK_ON_YOUR_SKILLS")}</span>`) +
+      a("retire", i("retire"), FL_I18N.L("MILEV_RANGERS_RETIRE"), `<span>${FL_I18N.L("BASKETBALL_CALL_IT_QUITS")}</span>`) +
+      a("stats", i("stats"), FL_I18N.L("ERA_ACTIVITIES_STATS"), `<span>${FL_I18N.L("BASKETBALL_VIEW_YOUR_HISTORICAL_STATS")}</span>`, DOTS, !e.seasons.length) +
+      a("surgery", i("surgery"), FL_I18N.L("SALON_SURGERY_SURGERY"), `<span>${FL_I18N.L("BASKETBALL_UNDERGO_SURGERY_ON_AN_INJURY")}</span>`) +
+      a("trade", i("trade"), FL_I18N.L("KID_EVENTS_TRADE"), `<span>${FL_I18N.L("BASKETBALL_REQUEST_A_TRADE")}</span>`) +
+      a("train", i("train"), FL_I18N.L("CRIME_AND_TRAIN"), `<span>${FL_I18N.L("BASKETBALL_WORK_ON_YOUR_FITNESS")}</span>`) +
+      a("cabinet", "trophies/nba-01-larry-obrien.png", FL_I18N.L("BASKETBALL_TROPHY_CASE"), `<span>${FL_I18N.L("BASKETBALL_YOUR_TITLES_AND_AWARDS")}</span>`)),
       sList.querySelectorAll("[data-bb]").forEach((e) => (e.onclick = () => K[e.dataset.bb]())),
       (sList.scrollTop = 0),
       screen.classList.add("open");
@@ -836,7 +836,7 @@
   };
   function cabinetScreen() {
     const e = u();
-    (sTitle.textContent = "TROPHY CASE"), (sSub.style.display = "none"), (sBack.innerHTML = BACK_ICON), (sBack.onclick = () => V());
+    (sTitle.textContent = FL_I18N.L("BASKETBALL_TROPHY_CASE_2")), (sSub.style.display = "none"), (sBack.innerHTML = BACK_ICON), (sBack.onclick = () => V());
     const titles = (e.seasons || []).filter((s) => 1 === s.place);
     const awards = [];
     (e.seasons || []).forEach((s) => (s.awards || []).forEach((a) => awards.push([a, s.y, s.team])));
@@ -844,13 +844,13 @@
       `<div class="row dis"><img src="trophies/${img}.png" style="object-fit:contain"><div class="t"><b>${t}</b><span>${sub}</span></div></div>`;
     sList.innerHTML =
       (titles.length
-        ? `<div class="sec">Championships · ${titles.length}</div>` + titles.map((s) => row("nba-01-larry-obrien", `${s.y} Champions`, s.team)).join("")
+        ? `<div class="sec">${FL_I18N.L("BASKETBALL_CHAMPIONSHIPS", { LENGTH: titles.length })}</div>` + titles.map((s) => row("nba-01-larry-obrien", FL_I18N.L("BASKETBALL_CHAMPIONS_2", { Y: s.y }), s.team)).join("")
         : "") +
         (awards.length
-          ? `<div class="sec">Awards · ${awards.length}</div>` +
+          ? `<div class="sec">${FL_I18N.L("BASKETBALL_AWARDS", { LENGTH: awards.length })}</div>` +
             awards.sort((a, b) => String(b[1]).localeCompare(String(a[1]))).map(([n, y, team]) => row(NBA_ART[n] || "nba-08-all-star-mvp", n, `${y} · ${team}`)).join("")
           : "") ||
-      '<div class="row dis"><img src="trophies/nba-01-larry-obrien.png" style="object-fit:contain"><div class="t"><b>Nothing yet</b><span>Win a title or an award and it goes here</span></div></div>';
+      `<div class="row dis"><img src="trophies/nba-01-larry-obrien.png" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("MINING_AND_NOTHING_YET")}</b><span>${FL_I18N.L("BASKETBALL_WIN_A_TITLE_OR_AN")}</span></div></div>`;
     (sList.scrollTop = 0), screen.classList.add("open");
   }
   const J = () => {
@@ -869,24 +869,24 @@
           close: !0,
           tight: !0,
           iconSrc: i("ball"),
-          title: "Professional Athlete",
+          title: FL_I18N.L("JOBS_PROFESSIONAL_ATHLETE"),
           rows: [
-            ["Age", state.age],
-            ["Position", a.pos],
-            ["Team", s.name],
-            ["Sport", e],
-            ["League", t],
-            ["Current Contract", `${h(a.salary * a.years)} over ${a.years} Year${1 === a.years ? "" : "s"}`],
-            ["Years Left", a.left],
-            ["Career Length", `${n} Year${1 === n ? "" : "s"}`],
-            ["Career Earnings", usd(a.earnings || 0)],
-            ["Career Championships", a.champs],
-            ...(a.injury ? [["Injury", capFirst(a.injury[0].replace(/^an? /, ""))]] : []),
+            [FL_I18N.L("GAME_HTML_AGE"), state.age],
+            [FL_I18N.L("BASKETBALL_POSITION"), a.pos],
+            [FL_I18N.L("WAR_AND_TEAM"), s.name],
+            [FL_I18N.L("RELATIONSHIPS_AND_SPORT"), e],
+            [FL_I18N.L("CUSTOM_CONTENT_LEAGUE"), t],
+            [FL_I18N.L("BASKETBALL_CURRENT_CONTRACT"), FL_I18N.L("BASKETBALL_OVER_YEAR", { H: h(a.salary * a.years), YEARS: a.years, VALUE: 1 === a.years ? "" : "s" })],
+            [FL_I18N.L("BANKING_AND_YEARS_LEFT"), a.left],
+            [FL_I18N.L("BASKETBALL_CAREER_LENGTH"), FL_I18N.L("BASKETBALL_YEAR", { N: n, VALUE: 1 === n ? "" : "s" })],
+            [FL_I18N.L("BASKETBALL_CAREER_EARNINGS"), usd(a.earnings || 0)],
+            [FL_I18N.L("BASKETBALL_CAREER_CHAMPIONSHIPS"), a.champs],
+            ...(a.injury ? [[FL_I18N.L("BASKETBALL_INJURY"), capFirst(a.injury[0].replace(/^an? /, ""))]] : []),
           ],
           bars: [
-            ["Respect", a.respect],
-            ["Confidence", a.conf ?? 50],
-            ["Fitness", a.fitness],
+            [FL_I18N.L("SETUP_AND_RESPECT"), a.respect],
+            [FL_I18N.L("SALON_SURGERY_CONFIDENCE"), a.conf ?? 50],
+            [FL_I18N.L("RELATIONSHIPS_AND_FITNESS"), a.fitness],
             ...o.map((e) => [e, a.skills[e]]),
           ],
         });
@@ -901,56 +901,56 @@
         const e = u();
         v({
           iconSrc: i("peds"),
-          title: "Performance Enhancer",
+          title: FL_I18N.L("BASKETBALL_PERFORMANCE_ENHANCER"),
           close: !0,
-          lead: "A shady trainer at the gym offers you a performance enhancer. It is banned by the league.<br><br>What will you do?",
+          lead: `${FL_I18N.L("BASKETBALL_A_SHADY_TRAINER_AT_THE")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
           buttons: [
             [
-              "Take it",
+              FL_I18N.L("MILEV_GREENBERETS_TAKE_IT"),
               () => {
                 o.forEach((t) => (e.skills[t] = clamp(e.skills[t] + rint(1, 4)))),
                   (e.fitness = clamp(e.fitness + rint(5, 10))),
                   (e.peds = state.age),
                   (state.stats.Health = clamp(state.stats.Health - rint(2, 6))),
                   renderStats(),
-                  say("I took a performance enhancer."),
-                  S("Juiced up", "You feel stronger and faster than ever. Hopefully nobody tests you.", J);
+                  say(FL_I18N.L("BASKETBALL_I_TOOK_A_PERFORMANCE_ENHANCER")),
+                  S(FL_I18N.L("BASKETBALL_JUICED_UP"), FL_I18N.L("BASKETBALL_YOU_FEEL_STRONGER_AND_FASTER"), J);
               },
             ],
-            ["Never mind", () => {}],
+            [FL_I18N.L("SOCIAL_ACCOUNTS_NEVER_MIND"), () => {}],
           ],
         });
       },
       pt() {
         const e = u();
-        if (!e.injury) return S("Physical Therapy", "You don't have any injuries that need treatment.");
+        if (!e.injury) return S(FL_I18N.L("LIFE_STAGES_PHYSICAL_THERAPY"), FL_I18N.L("BASKETBALL_YOU_DON_T_HAVE_ANY"));
         const [t, a] = e.injury;
         if (chance(a ? 0.25 : 0.8))
           return (
             (e.injury = null),
-            say(`My physical therapist helped me recover from ${t}.`),
-            S("Good as new", `Physical therapy helped you recover from ${t}.`, J)
+            say(FL_I18N.L("BASKETBALL_MY_PHYSICAL_THERAPIST_HELPED_ME", { T: t })),
+            S(FL_I18N.L("HOUSING_CARS_GOOD_AS_NEW"), FL_I18N.L("BASKETBALL_PHYSICAL_THERAPY_HELPED_YOU_RECOVER", { T: t }), J)
           );
-        say(`Physical therapy didn't fix my ${t.replace(/^an? /, "")}.`),
+        say(FL_I18N.L("BASKETBALL_PHYSICAL_THERAPY_DIDN_T_FIX", { REPLACE: t.replace(/^an? /, "") })),
           S(
-            "Still hurting",
+            FL_I18N.L("BASKETBALL_STILL_HURTING"),
             a
-              ? `Your physical therapist says ${t} probably needs surgery.`
-              : `Physical therapy hasn't fixed ${t} yet.`,
+              ? FL_I18N.L("BASKETBALL_YOUR_PHYSICAL_THERAPIST_SAYS_PROBABLY", { T: t })
+              : FL_I18N.L("BASKETBALL_PHYSICAL_THERAPY_HASN_T_FIXED", { T: t }),
           );
       },
       practice() {
         const e = u();
         v({
           iconSrc: i("ball"),
-          title: "Practice",
+          title: FL_I18N.L("PARENT_EVENTS_PRACTICE"),
           close: !0,
-          lead: "Work on your basketball skills today!",
+          lead: FL_I18N.L("BASKETBALL_WORK_ON_YOUR_BASKETBALL_SKILLS"),
           bars: o.map((t) => [t, e.skills[t], e.skills[t] >= 50 ? "#2fa03b" : "#f5841f"]),
-          select: ["Pick your focus:", o],
+          select: [FL_I18N.L("BASKETBALL_PICK_YOUR_FOCUS"), o],
           buttons: [
             [
-              "Practice",
+              FL_I18N.L("PARENT_EVENTS_PRACTICE"),
               (t) => {
                 const a = o[t],
                   s = e.prac[a] !== state.age;
@@ -958,13 +958,13 @@
                 const n = s ? rint(3, 8) : rint(0, 2);
                 (e.skills[a] = clamp(e.skills[a] + n)),
                   (e.stress = clamp((e.stress ?? 30) + 2)),
-                  say(`I practiced my ${a.toLowerCase()}.`),
+                  say(FL_I18N.L("BASKETBALL_I_PRACTICED_MY", { TO_LOWER_CASE: a.toLowerCase() })),
                   _(0.04),
                   notice(
-                    s ? pickR(["Practice makes perfect", "In the gym", "Grinding"]) : "Diminishing returns",
+                    s ? pickR([FL_I18N.L("SPIRITS_AND_PRACTICE_MAKES_PERFECT"), FL_I18N.L("BASKETBALL_IN_THE_GYM"), FL_I18N.L("BASKETBALL_GRINDING")]) : FL_I18N.L("BASKETBALL_DIMINISHING_RETURNS"),
                     s
-                      ? `You practiced your ${a.toLowerCase()}.`
-                      : `You practiced your ${a.toLowerCase()} again, but you didn't get much better.`,
+                      ? FL_I18N.L("BASKETBALL_YOU_PRACTICED_YOUR", { TO_LOWER_CASE: a.toLowerCase() })
+                      : FL_I18N.L("BASKETBALL_YOU_PRACTICED_YOUR_AGAIN_BUT", { TO_LOWER_CASE: a.toLowerCase() }),
                     J,
                     !0,
                     `<div class="ev-bars nb"><b>${a}</b><i><u style="width:${Math.max(e.skills[a], 2)}%;background:${e.skills[a] >= 50 ? "#2fa03b" : "#f5841f"}"></u></i></div>`,
@@ -975,7 +975,7 @@
         });
       },
       retire() {
-        iosConfirm("Confirm", "Are you sure you want to retire from professional basketball?", () => {
+        iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), FL_I18N.L("BASKETBALL_ARE_YOU_SURE_YOU_WANT_2"), () => {
           const e = u(),
             t = w(e.team);
           (e.retired = state.age),
@@ -985,12 +985,12 @@
             renderAvatar(),
             renderStats(),
             say(
-              `I retired from professional basketball after ${e.seasons.length} season${1 === e.seasons.length ? "" : "s"}.`,
+              FL_I18N.L("BASKETBALL_I_RETIRED_FROM_PROFESSIONAL_BASKETBALL", { LENGTH: e.seasons.length, VALUE: 1 === e.seasons.length ? "" : "s" }),
             ),
             screen.classList.remove("open"),
             S(
-              "Retired",
-              `You retired from professional basketball after ${e.seasons.length} season${1 === e.seasons.length ? "" : "s"}${t ? ` with the ${t.name}` : ""}.`,
+              FL_I18N.L("FAMILY_EVENTS_RETIRED"),
+              FL_I18N.L("BASKETBALL_YOU_RETIRED_FROM_PROFESSIONAL_BASKETBALL", { LENGTH: e.seasons.length, VALUE: 1 === e.seasons.length ? "" : "s", VALUE_2: t ? ` with the ${t.name}` : "" }),
             );
         });
       },
@@ -998,7 +998,7 @@
         !(function () {
           const e = u();
           syncProfile(),
-            (sTitle.textContent = "STATS"),
+            (sTitle.textContent = FL_I18N.L("BASKETBALL_STATS")),
             (sSub.style.display = "none"),
             (sBack.innerHTML = BACK_ICON),
             (sBack.onclick = V);
@@ -1007,10 +1007,10 @@
             e.seasons
               .map(
                 (e, a) =>
-                  `<div class="row" data-sn="${a}"><img src="${l(t(e))}"><div class="t"><b>Season ${a + 1} <em>(${e.team})</em></b>${sBar("Greatness", e.g ?? e.r ?? 0)}</div>${DOTS}</div>`,
+                  `<div class="row" data-sn="${a}"><img src="${l(t(e))}"><div class="t"><b>${FL_I18N.L("BASKETBALL_SEASON", { VALUE: a + 1 })} <em>(${e.team})</em></b>${sBar(FL_I18N.L("BASKETBALL_GREATNESS"), e.g ?? e.r ?? 0)}</div>${DOTS}</div>`,
               )
               .join("") ||
-            '<div class="row dis"><div class="t"><b>No seasons yet</b><span>Play a season first</span></div></div>'),
+            `<div class="row dis"><div class="t"><b>${FL_I18N.L("BASKETBALL_NO_SEASONS_YET")}</b><span>${FL_I18N.L("BASKETBALL_PLAY_A_SEASON_FIRST")}</span></div></div>`),
             sList.querySelectorAll("[data-sn]").forEach(
               (e) =>
                 (e.onclick = () =>
@@ -1019,25 +1019,25 @@
                       s = t.ti ?? Math.max(0, a.indexOf(t.team));
                     v({
                       iconSrc: l(s),
-                      title: `Season ${e + 1}`,
+                      title: FL_I18N.L("BASKETBALL_SEASON", { VALUE: e + 1 }),
                       close: !0,
                       tight: !0,
-                      lead: `Your ${p(e + 1)} season as a professional basketball player (${t.y}).`,
+                      lead: FL_I18N.L("BASKETBALL_YOUR_SEASON_AS_A_PROFESSIONAL", { P: p(e + 1), Y: t.y }),
                       rows: [
-                        ["Team", t.team],
-                        ...(null != t.w ? [["Record", `${t.w}-${t.l}`]] : []),
-                        ["League Finish", `${p(t.place)} out of 30`],
-                        ...(t.status ? [["Status", t.status]] : []),
-                        ...(t.pos ? [["Position", t.pos]] : []),
-                        ...(null != t.gp ? [["Games Played", `${t.gp} of ${ae}`]] : []),
-                        ["Assists per Game", t.apg],
-                        ...(null != t.bpg ? [["Blocks per Game", t.bpg]] : []),
-                        ["Points per Game", t.ppg],
-                        ["Rebounds per Game", t.rpg],
-                        ...(null != t.spg ? [["Steals per Game", t.spg]] : []),
-                        ...(t.awards && t.awards.length ? [["Awards", t.awards.join(", ")]] : []),
+                        [FL_I18N.L("WAR_AND_TEAM"), t.team],
+                        ...(null != t.w ? [[FL_I18N.L("FAMILY_TREE_RECORD"), `${t.w}-${t.l}`]] : []),
+                        [FL_I18N.L("BASKETBALL_LEAGUE_FINISH"), FL_I18N.L("BASKETBALL_OUT_OF_30", { P: p(t.place) })],
+                        ...(t.status ? [[FL_I18N.L("MONEY_AND_STATUS_2"), t.status]] : []),
+                        ...(t.pos ? [[FL_I18N.L("BASKETBALL_POSITION"), t.pos]] : []),
+                        ...(null != t.gp ? [[FL_I18N.L("BASKETBALL_GAMES_PLAYED"), `${t.gp} of ${ae}`]] : []),
+                        [FL_I18N.L("BASKETBALL_ASSISTS_PER_GAME"), t.apg],
+                        ...(null != t.bpg ? [[FL_I18N.L("BASKETBALL_BLOCKS_PER_GAME"), t.bpg]] : []),
+                        [FL_I18N.L("BASKETBALL_POINTS_PER_GAME"), t.ppg],
+                        [FL_I18N.L("BASKETBALL_REBOUNDS_PER_GAME"), t.rpg],
+                        ...(null != t.spg ? [[FL_I18N.L("BASKETBALL_STEALS_PER_GAME"), t.spg]] : []),
+                        ...(t.awards && t.awards.length ? [[FL_I18N.L("WAR_AND_AWARDS"), t.awards.join(", ")]] : []),
                       ],
-                      bars: [["Greatness", t.g ?? t.r ?? 0]],
+                      bars: [[FL_I18N.L("BASKETBALL_GREATNESS"), t.g ?? t.r ?? 0]],
                     });
                   })(+e.dataset.sn)),
             ),
@@ -1047,30 +1047,30 @@
       },
       surgery() {
         const e = u();
-        if (!e.injury) return S("Surgery", "You don't have any injuries that need surgery.");
+        if (!e.injury) return S(FL_I18N.L("SALON_SURGERY_SURGERY"), FL_I18N.L("BASKETBALL_YOU_DON_T_HAVE_ANY_2"));
         const [t, a] = e.injury;
-        if (!a) return S("Surgery", `The team doctor says ${t} doesn't need surgery. Try physical therapy.`);
-        iosConfirm("Confirm", `Are you sure you want to have surgery on ${t}?`, () =>
+        if (!a) return S(FL_I18N.L("SALON_SURGERY_SURGERY"), FL_I18N.L("BASKETBALL_THE_TEAM_DOCTOR_SAYS_DOESN", { T: t }));
+        iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), FL_I18N.L("BASKETBALL_ARE_YOU_SURE_YOU_WANT_3", { T: t }), () =>
           chance(0.8)
             ? ((e.injury = null),
               (e.fitness = clamp(e.fitness - rint(3, 8))),
-              say(`I had successful surgery on ${t}.`),
-              S("Successful surgery", `The surgery on ${t} was a success.`, J))
+              say(FL_I18N.L("BASKETBALL_I_HAD_SUCCESSFUL_SURGERY_ON", { T: t })),
+              S(FL_I18N.L("BASKETBALL_SUCCESSFUL_SURGERY"), FL_I18N.L("BASKETBALL_THE_SURGERY_ON_WAS_A", { T: t }), J))
             : chance(0.5)
               ? ((state.stats.Health = clamp(state.stats.Health - rint(5, 15))),
                 renderStats(),
-                say(`There were complications during my surgery on ${t}.`),
+                say(FL_I18N.L("BASKETBALL_THERE_WERE_COMPLICATIONS_DURING_MY", { T: t })),
                 S(
-                  "Complications",
-                  "There were complications during your surgery. You will need more time to recover.",
+                  FL_I18N.L("BASKETBALL_COMPLICATIONS"),
+                  FL_I18N.L("BASKETBALL_THERE_WERE_COMPLICATIONS_DURING_YOUR"),
                 ))
-              : (say(`My surgery on ${t} didn't work.`),
-                void S("Unsuccessful", `The surgery didn't fix ${t}.`)),
+              : (say(FL_I18N.L("BASKETBALL_MY_SURGERY_ON_DIDN_T", { T: t })),
+                void S(FL_I18N.L("CHURCH_UNSUCCESSFUL"), FL_I18N.L("BASKETBALL_THE_SURGERY_DIDN_T_FIX", { T: t }))),
         );
       },
       trade() {
         const e = u();
-        if (e.tradeAt === state.age) return S("Trade", "You already asked for a trade this year.");
+        if (e.tradeAt === state.age) return S(FL_I18N.L("KID_EVENTS_TRADE"), FL_I18N.L("BASKETBALL_YOU_ALREADY_ASKED_FOR_A"));
         e.tradeAt = state.age;
         const a = w(e.team);
         if (chance(0.3 + e.respect / 300 + e.greatness / 400)) {
@@ -1078,44 +1078,44 @@
           return (
             (e.team = s.i),
             (state.job.emp = s.name),
-            say(`I was traded from the ${a.name} to the ${s.name}.`),
+            say(FL_I18N.L("BASKETBALL_I_WAS_TRADED_FROM_THE", { NAME: a.name, NAME_2: s.name })),
             v({
               iconSrc: l(s.i),
-              title: "Traded",
-              lead: `The ${a.name} traded you to the ${s.name}!`,
+              title: FL_I18N.L("ACCOUNT_MARKET_TRADED"),
+              lead: FL_I18N.L("BASKETBALL_THE_TRADED_YOU_TO_THE", { NAME: a.name, NAME_2: s.name }),
               rows: [
-                ["Team", s.name],
-                ["Position", e.pos],
-                ["League", t],
+                [FL_I18N.L("WAR_AND_TEAM"), s.name],
+                [FL_I18N.L("BASKETBALL_POSITION"), e.pos],
+                [FL_I18N.L("CUSTOM_CONTENT_LEAGUE"), t],
               ],
-              bars: [["Team Strength", s.str]],
+              bars: [[FL_I18N.L("BASKETBALL_TEAM_STRENGTH"), s.str]],
               buttons: [["OK", J, "green"]],
             })
           );
         }
         (e.respect = clamp(e.respect - rint(2, 5))),
-          say(`The ${a.name} denied my trade request.`),
-          S("Request denied", `The ${a.name} denied your trade request.`);
+          say(FL_I18N.L("BASKETBALL_THE_DENIED_MY_TRADE_REQUEST", { NAME: a.name })),
+          S(FL_I18N.L("MY_JOB_REQUEST_DENIED"), FL_I18N.L("BASKETBALL_THE_DENIED_YOUR_TRADE_REQUEST", { NAME: a.name }));
       },
       train() {
         const t = u(),
           a = (window.state.ills || []).map((e) => e.name);
         v({
           iconSrc: i("train"),
-          title: "Train",
+          title: FL_I18N.L("CRIME_AND_TRAIN"),
           close: !0,
-          lead: "Work on your physical fitness today!",
+          lead: FL_I18N.L("BASKETBALL_WORK_ON_YOUR_PHYSICAL_FITNESS"),
           rows: [
-            ["Age", state.age],
-            ["Diseases", a.length ? a.join(", ") : "None"],
-            ["Sport", e],
-            ["Position", t.pos],
+            [FL_I18N.L("GAME_HTML_AGE"), state.age],
+            [FL_I18N.L("BASKETBALL_DISEASES"), a.length ? a.join(", ") : FL_I18N.L("JOBS_NONE")],
+            [FL_I18N.L("RELATIONSHIPS_AND_SPORT"), e],
+            [FL_I18N.L("BASKETBALL_POSITION"), t.pos],
           ],
-          bars: [["Fitness", t.fitness, t.fitness >= 50 ? "#2fa03b" : "#f5841f"]],
-          select: ["Pick your focus:", n],
+          bars: [[FL_I18N.L("RELATIONSHIPS_AND_FITNESS"), t.fitness, t.fitness >= 50 ? "#2fa03b" : "#f5841f"]],
+          select: [FL_I18N.L("BASKETBALL_PICK_YOUR_FOCUS"), n],
           buttons: [
             [
-              "Train",
+              FL_I18N.L("CRIME_AND_TRAIN"),
               (e) => {
                 const a = n[e],
                   s = t.trn[a] !== state.age;
@@ -1123,16 +1123,16 @@
                   (t.fitness = clamp(t.fitness + (s ? rint(3, 7) : rint(0, 1)))),
                   s && (state.stats.Health = clamp(state.stats.Health + 1)),
                   renderStats(),
-                  say(`I worked on my ${a.toLowerCase()} training.`),
+                  say(FL_I18N.L("BASKETBALL_I_WORKED_ON_MY_TRAINING", { TO_LOWER_CASE: a.toLowerCase() })),
                   _("Strength" === a ? 0.07 : 0.04),
                   notice(
-                    s ? "Feel the burn" : "Overtrained",
+                    s ? FL_I18N.L("SPIRITS_AND_FEEL_THE_BURN") : FL_I18N.L("BASKETBALL_OVERTRAINED"),
                     s
-                      ? `You did some ${a.toLowerCase()} training.`
-                      : `You trained your ${a.toLowerCase()} again, but your body needs rest.`,
+                      ? FL_I18N.L("BASKETBALL_YOU_DID_SOME_TRAINING", { TO_LOWER_CASE: a.toLowerCase() })
+                      : FL_I18N.L("BASKETBALL_YOU_TRAINED_YOUR_AGAIN_BUT", { TO_LOWER_CASE: a.toLowerCase() }),
                     J,
                     !0,
-                    `<div class="ev-bars nb"><b>Fitness</b><i><u style="width:${Math.max(t.fitness, 2)}%;background:${t.fitness >= 50 ? "#2fa03b" : "#f5841f"}"></u></i></div>`,
+                    `<div class="ev-bars nb"><b>${FL_I18N.L("RELATIONSHIPS_AND_FITNESS")}</b><i><u style="width:${Math.max(t.fitness, 2)}%;background:${t.fitness >= 50 ? "#2fa03b" : "#f5841f"}"></u></i></div>`,
                   );
               },
             ],
@@ -1145,15 +1145,15 @@
     !t.injury &&
       chance(e) &&
       ((t.injury = pickR(r)),
-      say(`I suffered ${t.injury[0]}.`),
-      setTimeout(() => S("Injured", `You suffered ${t.injury[0]}.`), 50));
+      say(FL_I18N.L("BASKETBALL_I_SUFFERED", { INJURY: t.injury[0] })),
+      setTimeout(() => S(FL_I18N.L("BASKETBALL_INJURED"), FL_I18N.L("BASKETBALL_YOU_SUFFERED", { INJURY: t.injury[0] })), 50));
   }
   let Q = null;
   function X(e) {
     e && (Q = e);
     const t = b();
     syncProfile(),
-      (sTitle.textContent = "LEAGUE"),
+      (sTitle.textContent = FL_I18N.L("BASKETBALL_LEAGUE")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => Q()),
@@ -1161,7 +1161,7 @@
         .sort((e, t) => e.place - t.place)
         .map(
           (e) =>
-            `<div class="row" data-t="${e.i}"><img src="${l(e.i)}"><div class="t"><b>${e.name} <em>(${k(e.place)})</em></b>${sBar("Strength", e.str)}</div>${DOTS}</div>`,
+            `<div class="row" data-t="${e.i}"><img src="${l(e.i)}"><div class="t"><b>${e.name} <em>(${k(e.place)})</em></b>${sBar(FL_I18N.L("TIMBER_METALS_STRENGTH"), e.str)}</div>${DOTS}</div>`,
         )
         .join("")),
       sList.querySelectorAll("[data-t]").forEach((e) => (e.onclick = () => Z(w(+e.dataset.t)))),
@@ -1178,57 +1178,57 @@
       title: e.name,
       close: !0,
       rows: [
-        ["Standing", k(e.place)],
-        ["Championships", e.champs],
-        ["League", t],
-        ...(s ? [["Your Position", a.pos]] : []),
+        [FL_I18N.L("MAFIA_STANDING"), k(e.place)],
+        [FL_I18N.L("BASKETBALL_CHAMPIONSHIPS_2"), e.champs],
+        [FL_I18N.L("CUSTOM_CONTENT_LEAGUE"), t],
+        ...(s ? [[FL_I18N.L("BASKETBALL_YOUR_POSITION"), a.pos]] : []),
       ],
-      bars: [["Strength", e.str]],
+      bars: [[FL_I18N.L("TIMBER_METALS_STRENGTH"), e.str]],
       buttons: o
         ? [
             [
-              "Try out for the team",
+              FL_I18N.L("DEATH_AND_TRY_OUT_FOR_THE_TEAM_2"),
               () =>
                 (function (e) {
                   const a = u() || B(Math.round(0.7 * y() + 0.3 * state.stats.Health - 25));
                   if (a.banned)
                     return S(
-                      "Banned",
-                      `You are banned for life from the ${t} for match-fixing. No team is allowed to sign you.`,
+                      FL_I18N.L("RENTALS_BANNED_2"),
+                      FL_I18N.L("BASKETBALL_YOU_ARE_BANNED_FOR_LIFE", { T: t }),
                     );
                   if (a.banUntil && a.banUntil > state.age)
-                    return S("Suspended", `You are suspended from the ${t} until age ${a.banUntil}.`);
+                    return S(FL_I18N.L("DEATH_AND_SUSPENDED"), FL_I18N.L("BASKETBALL_YOU_ARE_SUSPENDED_FROM_THE", { T: t, BAN_UNTIL: a.banUntil }));
                   if (null != a.retired && state.age - a.retired < 1)
                     return S(
-                      "Tryout",
-                      "You only just retired. Give it some time before trying to come back.",
+                      FL_I18N.L("BASKETBALL_TRYOUT"),
+                      FL_I18N.L("BASKETBALL_YOU_ONLY_JUST_RETIRED_GIVE"),
                     );
                   if ((a.tried[e.i] || -1) === state.age)
-                    return S("Tryout", `The ${e.name} already turned you down this year.`);
+                    return S(FL_I18N.L("BASKETBALL_TRYOUT"), FL_I18N.L("BASKETBALL_THE_ALREADY_TURNED_YOU_DOWN", { NAME: e.name }));
                   if (((a.tried[e.i] = state.age), state.stats.Health < 40))
-                    return S("Tryout", `The ${e.name} won't give you a tryout in your current health.`);
+                    return S(FL_I18N.L("BASKETBALL_TRYOUT"), FL_I18N.L("BASKETBALL_THE_WON_T_GIVE_YOU", { NAME: e.name }));
                   const s = te();
                   if (
-                    (say(`I tried out for the ${e.name}.`),
+                    (say(FL_I18N.L("BASKETBALL_I_TRIED_OUT_FOR_THE", { NAME: e.name })),
                     chance(Math.max(0.05, Math.min(0.92, (s - 0.6 * e.str + 15) / 50))))
                   )
                     return F(e, a.seasons.length ? "vet" : "tryout");
                   screen.classList.remove("open"),
-                    S("Cut", `The ${e.name} decided not to sign you after your tryout.`);
+                    S(FL_I18N.L("TIMBER_METALS_CUT"), FL_I18N.L("BASKETBALL_THE_DECIDED_NOT_TO_SIGN", { NAME: e.name }));
                 })(e),
             ],
           ]
         : n
           ? [
               [
-                "Request to join the team",
+                FL_I18N.L("BASKETBALL_REQUEST_TO_JOIN_THE_TEAM"),
                 () =>
                   (function (e) {
                     const a = u(),
                       s = w(a.team);
                     if (((a.asked ||= {}), a.asked[e.i] === state.age))
-                      return S("Request", `The ${e.name} already turned you down this year.`);
-                    (a.asked[e.i] = state.age), say(`I asked the ${e.name} to trade for me.`);
+                      return S(FL_I18N.L("BASKETBALL_REQUEST"), FL_I18N.L("BASKETBALL_THE_ALREADY_TURNED_YOU_DOWN", { NAME: e.name }));
+                    (a.asked[e.i] = state.age), say(FL_I18N.L("BASKETBALL_I_ASKED_THE_TO_TRADE", { NAME: e.name }));
                     const o = Math.max(
                       0.05,
                       Math.min(
@@ -1239,28 +1239,28 @@
                     if (!chance(o))
                       return (
                         ce(-2),
-                        say(`The ${e.name} turned down my request to join them.`),
+                        say(FL_I18N.L("BASKETBALL_THE_TURNED_DOWN_MY_REQUEST", { NAME: e.name })),
                         S(
-                          "Rejected",
-                          `The ${e.name} aren't interested in adding you to their roster right now.`,
+                          FL_I18N.L("LIFE_EVENTS_REJECTED"),
+                          FL_I18N.L("BASKETBALL_THE_AREN_T_INTERESTED_IN", { NAME: e.name }),
                         )
                       );
                     (a.team = e.i),
                       (state.job.emp = e.name),
-                      say(`The ${e.name} accepted my request and traded for me from the ${s.name}.`),
+                      say(FL_I18N.L("BASKETBALL_THE_ACCEPTED_MY_REQUEST_AND", { NAME: e.name, NAME_2: s.name })),
                       screen.classList.remove("open"),
                       v({
                         iconSrc: l(e.i),
                         title: e.name,
-                        lead: `The ${e.name} accepted your request! They traded for you from the ${s.name}.`,
+                        lead: FL_I18N.L("BASKETBALL_THE_ACCEPTED_YOUR_REQUEST_THEY", { NAME: e.name, NAME_2: s.name }),
                         rows: [
-                          ["Team", e.name],
-                          ["Position", a.pos],
-                          ["Contract", `${h(a.salary)}/yr, ${a.left} year${1 === a.left ? "" : "s"} left`],
-                          ["League", t],
+                          [FL_I18N.L("WAR_AND_TEAM"), e.name],
+                          [FL_I18N.L("BASKETBALL_POSITION"), a.pos],
+                          [FL_I18N.L("MAFIA_CONTRACT"), FL_I18N.L("BASKETBALL_YR_YEAR_LEFT", { H: h(a.salary), LEFT: a.left, VALUE: 1 === a.left ? "" : "s" })],
+                          [FL_I18N.L("CUSTOM_CONTENT_LEAGUE"), t],
                         ],
-                        bars: [["Team Strength", e.str]],
-                        buttons: [["Get to work", () => {}, "green"]],
+                        bars: [[FL_I18N.L("BASKETBALL_TEAM_STRENGTH"), e.str]],
+                        buttons: [[FL_I18N.L("BASKETBALL_GET_TO_WORK"), () => {}, "green"]],
                       });
                   })(e),
               ],
@@ -1272,9 +1272,9 @@
   window.openJob = function (e) {
     return e && /Basketball Player/.test(e.t)
       ? d()
-        ? S("Pro Basketball", `You already play for the ${w(u().team).name}.`)
+        ? S(FL_I18N.L("BASKETBALL_PRO_BASKETBALL"), FL_I18N.L("BASKETBALL_YOU_ALREADY_PLAY_FOR_THE", { NAME: w(u().team).name }))
         : state.age < 18
-          ? S("Pro Basketball", "You must be at least 18 years old to try out for a pro team.")
+          ? S(FL_I18N.L("BASKETBALL_PRO_BASKETBALL"), FL_I18N.L("BASKETBALL_YOU_MUST_BE_AT_LEAST"))
           : X(() => {
               window.openOccupation(), window.openJobs("special");
             })
@@ -1319,7 +1319,7 @@
     const e = u();
     if (!d() || state.dead) return void se(null);
     if (e.banUntil && e.banUntil > state.age)
-      return se(null), void say("I was suspended for the rest of the season.");
+      return se(null), void say(FL_I18N.L("BASKETBALL_I_WAS_SUSPENDED_FOR_THE"));
     !e.injury &&
       chance(0.08 + ((e.hours ?? 30) > 40 ? 0.05 : 0)) &&
       ((e.injury = pickR(r)), (e.missed += e.injury[1] ? rint(20, 50) : rint(3, 10))),
@@ -1359,14 +1359,14 @@
       $ = h(
         (l.Defending / 90 + ("Center" === c ? 1.8 : "Power Forward" === c ? 1 : 0) + rint(-3, 3) / 10) * y,
       ),
-      S = s >= 68 ? "Starter" : s >= 55 ? "Sixth Man" : "Bench Player",
+      S = s >= 68 ? FL_I18N.L("DEATH_AND_STARTER") : s >= 55 ? FL_I18N.L("BASKETBALL_SIXTH_MAN") : FL_I18N.L("BASKETBALL_BENCH_PLAYER"),
       Y =
         1 === a.place
-          ? "League Champions"
+          ? FL_I18N.L("BASKETBALL_LEAGUE_CHAMPIONS")
           : 2 === a.place
-            ? "Runners Up"
+            ? FL_I18N.L("BASKETBALL_RUNNERS_UP")
             : e.missed >= 41
-              ? "Injured Reserve"
+              ? FL_I18N.L("BASKETBALL_INJURED_RESERVE")
               : S,
       T = e.seasons[e.seasons.length - 1];
     e.seasons.push({
@@ -1389,27 +1389,27 @@
       (e.earnings = (e.earnings || 0) + (state.job.pay || 0));
     const I = e.seasons.length;
     say(
-      `I finished my ${p(I)} season as a professional basketball player, averaging ${f} points, ${b} rebounds and ${g} assists for the ${a.name} (${a.w}-${a.l}, ${p(a.place)} in the ${t}).`,
+      FL_I18N.L("BASKETBALL_I_FINISHED_MY_SEASON_AS", { P: p(I), F: f, B: b, G: g, NAME: a.name, W: a.w, L: a.l, P_2: p(a.place), T: t }),
     );
     const C = [];
-    1 === I && s >= 58 && chance(0.5) && C.push("Rookie of the Year"),
+    1 === I && s >= 58 && chance(0.5) && C.push(FL_I18N.L("BASKETBALL_ROOKIE_OF_THE_YEAR")),
       s >= 80 &&
         n > 0.7 &&
         chance(Math.min(0.7, (s - 78) / 25 + (a.place <= 4 ? 0.1 : 0))) &&
-        C.push("Most Valuable Player"),
+        C.push(FL_I18N.L("BASKETBALL_MOST_VALUABLE_PLAYER")),
       (l.Shooting + l.Dribbling) / 2 >= 82 &&
         s >= 72 &&
         chance(0.2) &&
-        C.push("Offensive Player of the Year"),
+        C.push(FL_I18N.L("BASKETBALL_OFFENSIVE_PLAYER_OF_THE_YEAR")),
       (l.Defending + l.Rebounding) / 2 >= 82 &&
         s >= 72 &&
         chance(0.2) &&
-        C.push("Defensive Player of the Year"),
-      "Sixth Man" === S && s >= 60 && chance(0.3) && C.push("Sixth Man of the Year"),
-      T && s - T.r >= 10 && chance(0.5) && C.push("Most Improved Player"),
-      1 === a.place && s >= 70 && chance(0.4) && C.push("Championship MVP"),
+        C.push(FL_I18N.L("BASKETBALL_DEFENSIVE_PLAYER_OF_THE_YEAR")),
+      "Sixth Man" === S && s >= 60 && chance(0.3) && C.push(FL_I18N.L("BASKETBALL_SIXTH_MAN_OF_THE_YEAR")),
+      T && s - T.r >= 10 && chance(0.5) && C.push(FL_I18N.L("BASKETBALL_MOST_IMPROVED_PLAYER")),
+      1 === a.place && s >= 70 && chance(0.4) && C.push(FL_I18N.L("BASKETBALL_CHAMPIONSHIP_MVP")),
       C.forEach((a) => {
-        e.awards.push([a, m()]), say(`I was named the ${t}'s ${a}.`);
+        e.awards.push([a, m()]), say(FL_I18N.L("BASKETBALL_I_WAS_NAMED_THE_S", { T: t, A: a }));
       });
     const P = s >= 40 ? Math.max(1, 2 + (s - 50) / 7) * n : (s - 40) / 5;
     (e.greatness = clamp(
@@ -1428,27 +1428,27 @@
       renderStats(),
       v({
         iconSrc: i("league"),
-        title: 1 === I ? "Rookie Season" : `Season ${I}`,
+        title: 1 === I ? FL_I18N.L("BASKETBALL_ROOKIE_SEASON") : FL_I18N.L("BASKETBALL_SEASON_2", { I: I }),
         tight: !0,
         sound: "bb-season",
         lead:
           1 === I
-            ? "You just finished your first season as a professional basketball player!"
-            : `You just finished your ${p(I)} season as a professional basketball player.`,
+            ? FL_I18N.L("BASKETBALL_YOU_JUST_FINISHED_YOUR_FIRST")
+            : FL_I18N.L("BASKETBALL_YOU_JUST_FINISHED_YOUR_SEASON", { P: p(I) }),
         rows: [
-          ["Team", a.name],
-          ["Record", `${a.w}-${a.l}`],
-          ["League Finish", `${p(a.place)} out of 30`],
-          ["Status", Y],
-          ["Position", e.pos],
-          ["Games Played", `${ae - e.missed} of ${ae}`],
-          ["Assists per Game", g],
-          ["Blocks per Game", $],
-          ["Points per Game", f],
-          ["Rebounds per Game", b],
-          ["Steals per Game", k],
+          [FL_I18N.L("WAR_AND_TEAM"), a.name],
+          [FL_I18N.L("FAMILY_TREE_RECORD"), `${a.w}-${a.l}`],
+          [FL_I18N.L("BASKETBALL_LEAGUE_FINISH"), FL_I18N.L("BASKETBALL_OUT_OF_30", { P: p(a.place) })],
+          [FL_I18N.L("MONEY_AND_STATUS_2"), Y],
+          [FL_I18N.L("BASKETBALL_POSITION"), e.pos],
+          [FL_I18N.L("BASKETBALL_GAMES_PLAYED"), `${ae - e.missed} of ${ae}`],
+          [FL_I18N.L("BASKETBALL_ASSISTS_PER_GAME"), g],
+          [FL_I18N.L("BASKETBALL_BLOCKS_PER_GAME"), $],
+          [FL_I18N.L("BASKETBALL_POINTS_PER_GAME"), f],
+          [FL_I18N.L("BASKETBALL_REBOUNDS_PER_GAME"), b],
+          [FL_I18N.L("BASKETBALL_STEALS_PER_GAME"), k],
         ],
-        bars: [["Respect", e.respect], ["Fitness", e.fitness], ...[...o].sort().map((t) => [t, e.skills[t]])],
+        bars: [[FL_I18N.L("SETUP_AND_RESPECT"), e.respect], [FL_I18N.L("RELATIONSHIPS_AND_FITNESS"), e.fitness], ...[...o].sort().map((t) => [t, e.skills[t]])],
         buttons: [["OK", () => ne(a, s, C), "green"]],
       });
   }
@@ -1461,8 +1461,8 @@
             iconSrc: i("medal"),
             title: e,
             sound: "bb-award",
-            lead: `You were named the ${t}'s ${e} for the ${m()} season!`,
-            bars: [["Greatness", o.greatness]],
+            lead: FL_I18N.L("BASKETBALL_YOU_WERE_NAMED_THE_S", { T: t, E: e, M: m() }),
+            bars: [[FL_I18N.L("BASKETBALL_GREATNESS"), o.greatness]],
             buttons: [["OK", () => {}, "green"]],
           }),
         ),
@@ -1471,17 +1471,17 @@
         queuePopup(() =>
           v({
             iconSrc: c(e.i),
-            title: "Championship",
+            title: FL_I18N.L("BASKETBALL_CHAMPIONSHIP"),
             sound: "bb-champion",
-            lead: `You helped guide the ${e.name} to a ${t} championship!<br><br>You have been awarded with a championship ring!`,
-            rows: [["Career Championships", o.champs]],
-            bars: [["Your Contribution", clamp(Math.round(0.9 * a * (1 - o.missed / ae) + rint(-8, 8)))]],
+            lead: `${FL_I18N.L("BASKETBALL_YOU_HELPED_GUIDE_THE_TO", { NAME: e.name, T: t })}<br><br>${FL_I18N.L("BASKETBALL_YOU_HAVE_BEEN_AWARDED_WITH")}`,
+            rows: [[FL_I18N.L("BASKETBALL_CAREER_CHAMPIONSHIPS"), o.champs]],
+            bars: [[FL_I18N.L("BASKETBALL_YOUR_CONTRIBUTION"), clamp(Math.round(0.9 * a * (1 - o.missed / ae) + rint(-8, 8)))]],
             buttons: [["OK", () => setTimeout(() => ve(e), 200), "green"]],
           }),
         ),
       o.injury &&
         queuePopup(() =>
-          S("Injured", `You finished the season with ${o.injury[0]}. You should get it treated.`),
+          S(FL_I18N.L("BASKETBALL_INJURED"), FL_I18N.L("BASKETBALL_YOU_FINISHED_THE_SEASON_WITH", { INJURY: o.injury[0] })),
         ),
       o.left--,
       o.left <= 0)
@@ -1496,12 +1496,12 @@
           .sort((e, t) => t.str - e.str);
       if (n < 38 || state.age > 37)
         queuePopup(() => {
-          say(`My contract with the ${e.name} expired, and nobody offered me a new one.`),
+          say(FL_I18N.L("BASKETBALL_MY_CONTRACT_WITH_THE_EXPIRED", { NAME: e.name })),
             (o.free = !0),
             G(),
             S(
-              "Released",
-              `Your contract with the ${e.name} expired, and no team wanted to sign you after the way you've been playing. You are now a free agent.`,
+              FL_I18N.L("CRIME_AND_RELEASED"),
+              FL_I18N.L("BASKETBALL_YOUR_CONTRACT_WITH_THE_EXPIRED", { NAME: e.name }),
             );
         });
       else {
@@ -1516,7 +1516,7 @@
                 : 0.7 + 0.25 * Math.random();
         (s.per = 5e4 * Math.round(Math.max(n >= 55 ? s.per : 0, (o.salary || 9e5) * i, 75e4) / 5e4)),
           queuePopup(() => {
-            say(`My contract with the ${e.name} expired, and the ${a.name} offered me a new one.`),
+            say(FL_I18N.L("BASKETBALL_MY_CONTRACT_WITH_THE_EXPIRED_2", { NAME: e.name, NAME_2: a.name })),
               F(a, "vet", s, 0, e);
           });
       }
@@ -1528,31 +1528,31 @@
     const t = null != e.peds && state.age - e.peds <= 1;
     v({
       iconSrc: i("peds"),
-      title: "Drug Test",
+      title: FL_I18N.L("BASKETBALL_DRUG_TEST"),
       surprise: !0,
-      lead: "Drug-testing officials from the league want you to take a test.<br><br>What will you do?",
+      lead: `${FL_I18N.L("BASKETBALL_DRUG_TESTING_OFFICIALS_FROM_THE")}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       buttons: [
         [
-          "Take the test",
+          FL_I18N.L("HOUSING_CARS_TAKE_THE_TEST"),
           () => {
-            if (t) return ie(5, "You tested positive for a banned substance");
+            if (t) return ie(5, FL_I18N.L("BASKETBALL_YOU_TESTED_POSITIVE_FOR_A"));
             (e.respect = clamp(e.respect + 2)),
-              say("I passed a league drug test."),
-              S("Clean", "You passed the drug test.");
+              say(FL_I18N.L("BASKETBALL_I_PASSED_A_LEAGUE_DRUG")),
+              S(FL_I18N.L("22B_NIGHTLIFE_CLEAN"), FL_I18N.L("BASKETBALL_YOU_PASSED_THE_DRUG_TEST"));
           },
         ],
         [
-          "Substitute a sample",
+          FL_I18N.L("BASKETBALL_SUBSTITUTE_A_SAMPLE"),
           () => {
             if (chance(t ? 0.45 : 0.7))
               return (
-                say("I swapped my drug test sample with a clean one."),
-                S("Switcheroo", "You swapped in a clean sample. Nobody noticed.")
+                say(FL_I18N.L("BASKETBALL_I_SWAPPED_MY_DRUG_TEST")),
+                S(FL_I18N.L("BASKETBALL_SWITCHEROO"), FL_I18N.L("BASKETBALL_YOU_SWAPPED_IN_A_CLEAN"))
               );
-            ie(5, "You were caught substituting your drug test sample");
+            ie(5, FL_I18N.L("BASKETBALL_YOU_WERE_CAUGHT_SUBSTITUTING_YOUR"));
           },
         ],
-        ["Refuse the test", () => ie(3, "You refused to take a league drug test")],
+        [FL_I18N.L("BASKETBALL_REFUSE_THE_TEST"), () => ie(3, FL_I18N.L("BASKETBALL_YOU_REFUSED_TO_TAKE_A"))],
       ],
     });
   }
@@ -1566,39 +1566,39 @@
     const o = state.art;
     o && o.fameOn && (o.fame = clamp(o.fame - 5)),
       renderStats(),
-      say(`${a.replace(/^You/, "I")} and was suspended from the ${t} for ${e} seasons.`),
-      S("Suspended", `${a}. The ${t} has suspended you for ${e} seasons.`);
+      say(FL_I18N.L("BASKETBALL_AND_WAS_SUSPENDED_FROM_THE", { REPLACE: a.replace(/^You/, "I"), T: t, E: e })),
+      S(FL_I18N.L("DEATH_AND_SUSPENDED"), FL_I18N.L("BASKETBALL_THE_HAS_SUSPENDED_YOU_FOR", { A: a, T: t, E: e }));
   }
   function le() {
     const t = u();
     v({
       iconSrc: i("hof"),
-      title: "Hall of Fame",
+      title: FL_I18N.L("BASKETBALL_HALL_OF_FAME"),
       surprise: !0,
       sound: "bb-hof",
-      lead: `You have been inducted into the ${e} Hall of Fame!<br><br>What will you do?`,
+      lead: `${FL_I18N.L("BASKETBALL_YOU_HAVE_BEEN_INDUCTED_INTO", { E: e })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       rows: [
-        ["Seasons", t.seasons.length],
-        ["Championships", t.champs],
-        ["Awards", t.awards.length],
+        [FL_I18N.L("BASKETBALL_SEASONS"), t.seasons.length],
+        [FL_I18N.L("BASKETBALL_CHAMPIONSHIPS_2"), t.champs],
+        [FL_I18N.L("WAR_AND_AWARDS"), t.awards.length],
       ],
       buttons: [
         [
-          "Attend the ceremony",
+          FL_I18N.L("BASKETBALL_ATTEND_THE_CEREMONY"),
           () => {
             state.stats.Happiness = clamp(state.stats.Happiness + 10);
             const t = state.art;
             t && t.fameOn && (t.fame = clamp(t.fame + 5)),
               renderStats(),
-              say(`I attended my induction into the ${e} Hall of Fame.`),
-              S("Legend", "You gave a tearful speech at your Hall of Fame induction ceremony.");
+              say(FL_I18N.L("BASKETBALL_I_ATTENDED_MY_INDUCTION_INTO", { E: e })),
+              S(FL_I18N.L("MUSICIAN_LEGEND"), FL_I18N.L("BASKETBALL_YOU_GAVE_A_TEARFUL_SPEECH"));
           },
         ],
         [
-          "Skip the ceremony",
+          FL_I18N.L("BASKETBALL_SKIP_THE_CEREMONY"),
           () => {
-            say(`I skipped my ${e} Hall of Fame induction ceremony.`),
-              S("No show", "You skipped your Hall of Fame ceremony.");
+            say(FL_I18N.L("BASKETBALL_I_SKIPPED_MY_HALL_OF", { E: e })),
+              S(FL_I18N.L("BASKETBALL_NO_SHOW"), FL_I18N.L("BASKETBALL_YOU_SKIPPED_YOUR_HALL_OF"));
           },
         ],
       ],
@@ -1620,7 +1620,7 @@
     ) {
       if (e.banUntil && e.banUntil > state.age)
         return (
-          (state.job.pay = 0), se(null), void say("I sat out the season while serving my league suspension.")
+          (state.job.pay = 0), se(null), void say(FL_I18N.L("BASKETBALL_I_SAT_OUT_THE_SEASON"))
         );
       e.banUntil && e.banUntil <= state.age && ((e.banUntil = 0), (state.job.pay = e.salary)),
         state.age > 30 &&
@@ -1649,7 +1649,7 @@
       t && t.fameOn && (t.fame = clamp(t.fame + e)), renderStats();
     },
     de = (e, t, a, s) =>
-      v({ iconSrc: e, title: t, lead: `${a}<br><br>What will you do?`, surprise: !0, buttons: s }),
+      v({ iconSrc: e, title: t, lead: `${a}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`, surprise: !0, buttons: s }),
     he = () => {
       let e = person(21, 34);
       for (let t = 0; t < 12 && e.g !== PG(); t++) e = person(21, 34);
@@ -1660,159 +1660,159 @@
         const e = he();
         de(
           "emoji/1f624.png",
-          "Trash Talk",
-          `${e.full}, a player on the opposing team, says you don't belong in the professional league.`,
+          FL_I18N.L("BASKETBALL_TRASH_TALK"),
+          FL_I18N.L("BASKETBALL_A_PLAYER_ON_THE_OPPOSING", { FULL: e.full }),
           [
             [
-              "Trash talk back",
+              FL_I18N.L("BASKETBALL_TRASH_TALK_BACK"),
               () => {
                 ce(-3),
-                  say(`I traded trash talk with ${e.full}.`),
-                  S("War of words", `You and ${e.full} went back and forth all game.`);
+                  say(FL_I18N.L("BASKETBALL_I_TRADED_TRASH_TALK_WITH", { FULL: e.full })),
+                  S(FL_I18N.L("BASKETBALL_WAR_OF_WORDS"), FL_I18N.L("BASKETBALL_YOU_AND_WENT_BACK_AND", { FULL: e.full }));
               },
             ],
             [
-              "Walk away",
+              FL_I18N.L("MILEV_GREENBERETS_WALK_AWAY"),
               () => {
                 ce(4),
-                  say(`I walked away from ${e.full}'s trash talk.`),
-                  S("Bigger person", "You walked away. The fans respected your composure.");
+                  say(FL_I18N.L("BASKETBALL_I_WALKED_AWAY_FROM_S", { FULL: e.full })),
+                  S(FL_I18N.L("POLICE_EVENTS_BIGGER_PERSON"), FL_I18N.L("BASKETBALL_YOU_WALKED_AWAY_THE_FANS"));
               },
             ],
             [
-              "Blow a kiss",
+              FL_I18N.L("BASKETBALL_BLOW_A_KISS"),
               () => {
                 ce(1),
                   ue(1),
-                  say(`I blew ${e.full} a kiss.`),
-                  S("Mwah", `You blew ${e.full} a kiss. The crowd went wild.`);
+                  say(FL_I18N.L("BASKETBALL_I_BLEW_A_KISS", { FULL: e.full })),
+                  S(FL_I18N.L("BASKETBALL_MWAH"), FL_I18N.L("BASKETBALL_YOU_BLEW_A_KISS_THE", { FULL: e.full }));
               },
             ],
             [
-              `Shove ${e.him}`,
+              FL_I18N.L("BASKETBALL_SHOVE", { HIM: e.him }),
               () => {
                 if ((ce(-13), chance(0.4)))
                   return (
                     (u().missed += rint(2, 5)),
-                    say(`I shoved ${e.full} and was suspended.`),
-                    S("Suspended", `You shoved ${e.full} and the league suspended you for a few games.`)
+                    say(FL_I18N.L("BASKETBALL_I_SHOVED_AND_WAS_SUSPENDED", { FULL: e.full })),
+                    S(FL_I18N.L("DEATH_AND_SUSPENDED"), FL_I18N.L("BASKETBALL_YOU_SHOVED_AND_THE_LEAGUE", { FULL: e.full }))
                   );
-                say(`I shoved ${e.full} and was ejected.`),
-                  S("Ejected", `You shoved ${e.full} and were ejected from the game.`);
+                say(FL_I18N.L("BASKETBALL_I_SHOVED_AND_WAS_EJECTED", { FULL: e.full })),
+                  S(FL_I18N.L("BASKETBALL_EJECTED"), FL_I18N.L("BASKETBALL_YOU_SHOVED_AND_WERE_EJECTED", { FULL: e.full }));
               },
             ],
           ],
         );
       },
       () =>
-        de("emoji/1f620.png", "Coach Criticism", "Your coach accuses you of playing terrible defense.", [
+        de("emoji/1f620.png", FL_I18N.L("BASKETBALL_COACH_CRITICISM"), FL_I18N.L("BASKETBALL_YOUR_COACH_ACCUSES_YOU_OF"), [
           [
-            "Apologize",
+            FL_I18N.L("FIGHT_EVENTS_APOLOGIZE"),
             () => {
               ce(5);
               const e = u();
               (e.skills.Defending = clamp(e.skills.Defending + rint(1, 3))),
-                say("I apologized to my coach and worked on my defense."),
-                S("Lesson learned", "You apologized and spent extra time on defensive drills.");
+                say(FL_I18N.L("BASKETBALL_I_APOLOGIZED_TO_MY_COACH")),
+                S(FL_I18N.L("ROYALTY_AND_LESSON_LEARNED"), FL_I18N.L("BASKETBALL_YOU_APOLOGIZED_AND_SPENT_EXTRA"));
             },
           ],
           [
-            "Argue with the coach",
+            FL_I18N.L("BASKETBALL_ARGUE_WITH_THE_COACH"),
             () => {
               ce(-9),
-                say("I argued with my coach."),
-                S("Locker room drama", "Your shouting match with the coach is all over the sports news.");
+                say(FL_I18N.L("BASKETBALL_I_ARGUED_WITH_MY_COACH")),
+                S(FL_I18N.L("BASKETBALL_LOCKER_ROOM_DRAMA"), FL_I18N.L("BASKETBALL_YOUR_SHOUTING_MATCH_WITH_THE"));
             },
           ],
           [
-            "Ignore it",
+            FL_I18N.L("MILEV_GENERAL_IGNORE_IT"),
             () => {
-              ce(-2), say("I ignored my coach's criticism.");
+              ce(-2), say(FL_I18N.L("BASKETBALL_I_IGNORED_MY_COACH_S"));
             },
           ],
         ]),
       () =>
         de(
           "emoji/1f92c.png",
-          "Courtside Heckler",
-          "A fan sitting courtside screams that you're the most overrated player in the league.",
+          FL_I18N.L("BASKETBALL_COURTSIDE_HECKLER"),
+          FL_I18N.L("BASKETBALL_A_FAN_SITTING_COURTSIDE_SCREAMS"),
           [
             [
-              "Ignore them",
+              FL_I18N.L("KID_EVENTS_IGNORE_THEM"),
               () => {
-                ce(3), say("I ignored a courtside heckler.");
+                ce(3), say(FL_I18N.L("BASKETBALL_I_IGNORED_A_COURTSIDE_HECKLER"));
               },
             ],
             [
-              "Insult them",
+              FL_I18N.L("SOCIAL_ACCOUNTS_INSULT_THEM"),
               () => {
                 ce(-9),
-                  say("I insulted a heckler."),
-                  S("Mic drop", "Your comeback went viral, but the league is not amused.");
+                  say(FL_I18N.L("BASKETBALL_I_INSULTED_A_HECKLER")),
+                  S(FL_I18N.L("BASKETBALL_MIC_DROP"), FL_I18N.L("BASKETBALL_YOUR_COMEBACK_WENT_VIRAL_BUT"));
               },
             ],
             [
-              "Gesture back",
+              FL_I18N.L("BASKETBALL_GESTURE_BACK"),
               () => {
                 ce(-5),
                   (state.money = Math.max(0, state.money - 1e3 * rint(5, 25))),
                   renderStats(),
-                  say("I made a rude gesture at a heckler and was fined."),
-                  S("Fined", "The league fined you for your gesture.");
+                  say(FL_I18N.L("BASKETBALL_I_MADE_A_RUDE_GESTURE")),
+                  S(FL_I18N.L("BASKETBALL_FINED"), FL_I18N.L("BASKETBALL_THE_LEAGUE_FINED_YOU_FOR"));
               },
             ],
             [
-              "Attack them",
+              FL_I18N.L("BASKETBALL_ATTACK_THEM"),
               () => {
                 if (
                   (ce(-28),
                   (u().missed += rint(5, 15)),
-                  say("I went into the stands and attacked a heckler."),
+                  say(FL_I18N.L("BASKETBALL_I_WENT_INTO_THE_STANDS")),
                   "function" == typeof arrest && chance(0.35))
                 )
                   return arrest("assault");
-                S("Into the stands", "You attacked a fan. The league suspended you and the team is furious.");
+                S(FL_I18N.L("BASKETBALL_INTO_THE_STANDS"), FL_I18N.L("BASKETBALL_YOU_ATTACKED_A_FAN_THE"));
               },
             ],
           ],
         ),
       () =>
-        de(i("pt"), "Ankle Injury", "You land awkwardly after a rebound and twist your ankle.", [
+        de(i("pt"), FL_I18N.L("BASKETBALL_ANKLE_INJURY"), FL_I18N.L("BASKETBALL_YOU_LAND_AWKWARDLY_AFTER_A"), [
           [
-            "Rest it",
+            FL_I18N.L("BASKETBALL_REST_IT"),
             () => {
               (u().missed += rint(8, 15)),
-                say("I rested my injured ankle."),
-                S("Resting up", "You sat out a few weeks and your ankle healed.");
+                say(FL_I18N.L("BASKETBALL_I_RESTED_MY_INJURED_ANKLE")),
+                S(FL_I18N.L("BASKETBALL_RESTING_UP"), FL_I18N.L("BASKETBALL_YOU_SAT_OUT_A_FEW"));
             },
           ],
           [
-            "Visit the team physician",
+            FL_I18N.L("BASKETBALL_VISIT_THE_TEAM_PHYSICIAN"),
             () => {
               const e = u();
               (e.missed += rint(3, 8)),
-                chance(0.15) && (e.injury = ["a sprained ankle", 0]),
-                say("I had the team physician look at my ankle."),
-                S("Taped up", "The team physician patched you up. You missed a few games.");
+                chance(0.15) && (e.injury = [FL_I18N.L("BASKETBALL_A_SPRAINED_ANKLE"), 0]),
+                say(FL_I18N.L("BASKETBALL_I_HAD_THE_TEAM_PHYSICIAN")),
+                S(FL_I18N.L("BASKETBALL_TAPED_UP"), FL_I18N.L("BASKETBALL_THE_TEAM_PHYSICIAN_PATCHED_YOU"));
             },
           ],
           [
-            "Play through the pain",
+            FL_I18N.L("BASKETBALL_PLAY_THROUGH_THE_PAIN"),
             () => {
               const e = u();
               if (chance(0.5))
                 return (
                   ce(3),
-                  say("I played through an ankle injury."),
-                  S("Tough as nails", "You played through the pain and the fans loved it.")
+                  say(FL_I18N.L("BASKETBALL_I_PLAYED_THROUGH_AN_ANKLE")),
+                  S(FL_I18N.L("BASKETBALL_TOUGH_AS_NAILS"), FL_I18N.L("BASKETBALL_YOU_PLAYED_THROUGH_THE_PAIN_2"))
                 );
-              (e.injury = ["a torn ligament in the ankle", 1]),
+              (e.injury = [FL_I18N.L("BASKETBALL_A_TORN_LIGAMENT_IN_THE"), 1]),
                 (e.missed += rint(20, 40)),
                 (e.fitness = clamp(e.fitness - rint(5, 12))),
-                say("I played through an ankle injury and made it much worse."),
+                say(FL_I18N.L("BASKETBALL_I_PLAYED_THROUGH_AN_ANKLE_2")),
                 S(
-                  "Bad idea",
-                  "Playing on it turned a twisted ankle into a torn ligament. You will miss a big part of the season.",
+                  FL_I18N.L("CRIME_AND_BAD_IDEA"),
+                  FL_I18N.L("BASKETBALL_PLAYING_ON_IT_TURNED_A"),
                 );
             },
           ],
@@ -1820,28 +1820,28 @@
       () =>
         de(
           "emoji/1f3a4.png",
-          "Postgame Interview",
-          "A reporter asks whether your team can win the championship this season.",
+          FL_I18N.L("BASKETBALL_POSTGAME_INTERVIEW"),
+          FL_I18N.L("BASKETBALL_A_REPORTER_ASKS_WHETHER_YOUR"),
           [
             [
-              "Praise my teammates",
+              FL_I18N.L("BASKETBALL_PRAISE_MY_TEAMMATES"),
               () => {
-                ce(5), say("I praised my teammates in a postgame interview.");
+                ce(5), say(FL_I18N.L("BASKETBALL_I_PRAISED_MY_TEAMMATES_IN"));
               },
             ],
             [
-              "Boast about myself",
+              FL_I18N.L("BASKETBALL_BOAST_ABOUT_MYSELF"),
               () => {
                 ce(-6),
                   ue(2),
-                  say("I boasted about myself in a postgame interview."),
-                  S("Big talk", "Your boasting is the top sports story this week.");
+                  say(FL_I18N.L("BASKETBALL_I_BOASTED_ABOUT_MYSELF_IN")),
+                  S(FL_I18N.L("BASKETBALL_BIG_TALK"), FL_I18N.L("BASKETBALL_YOUR_BOASTING_IS_THE_TOP"));
               },
             ],
             [
-              "Decline to comment",
+              FL_I18N.L("CHURCH_DECLINE_TO_COMMENT"),
               () => {
-                ce(-1), say("I declined to comment in a postgame interview.");
+                ce(-1), say(FL_I18N.L("BASKETBALL_I_DECLINED_TO_COMMENT_IN"));
               },
             ],
           ],
@@ -1850,30 +1850,30 @@
         const e = person(7, 12);
         de(
           "emoji/270d-fe0f.png",
-          "Autograph Seeker",
-          `A young fan named ${e.first} approaches you after a game and asks for an autograph.`,
+          FL_I18N.L("BASKETBALL_AUTOGRAPH_SEEKER"),
+          FL_I18N.L("BASKETBALL_A_YOUNG_FAN_NAMED_APPROACHES", { FIRST: e.first }),
           [
             [
-              "Sign it",
+              FL_I18N.L("MILEV_GENERAL_SIGN_IT"),
               () => {
-                ce(5), say(`I signed an autograph for a young fan named ${e.first}.`);
+                ce(5), say(FL_I18N.L("BASKETBALL_I_SIGNED_AN_AUTOGRAPH_FOR", { FIRST: e.first }));
               },
             ],
             [
-              "Take a photo with them",
+              FL_I18N.L("BASKETBALL_TAKE_A_PHOTO_WITH_THEM"),
               () => {
                 ce(7),
                   ue(1),
-                  say(`I took a photo with a young fan named ${e.first}.`),
-                  S("Fan favorite", `${e.first} will never forget it.`);
+                  say(FL_I18N.L("BASKETBALL_I_TOOK_A_PHOTO_WITH", { FIRST: e.first })),
+                  S(FL_I18N.L("BASKETBALL_FAN_FAVORITE"), FL_I18N.L("BASKETBALL_WILL_NEVER_FORGET_IT", { FIRST: e.first }));
               },
             ],
             [
-              "Walk away",
+              FL_I18N.L("MILEV_GREENBERETS_WALK_AWAY"),
               () => {
                 ce(-5),
-                  say("I walked away from a young fan asking for an autograph."),
-                  S("Cold", "A video of you walking away from a crying kid is going around online.");
+                  say(FL_I18N.L("BASKETBALL_I_WALKED_AWAY_FROM_A")),
+                  S(FL_I18N.L("CRIME_FAMILY_COLD"), FL_I18N.L("BASKETBALL_A_VIDEO_OF_YOU_WALKING"));
               },
             ],
           ],
@@ -1883,40 +1883,40 @@
         const e = he();
         de(
           i("peds"),
-          "Teammate Doping",
-          `You caught your teammate, ${e.full}, using a banned substance in the locker room.`,
+          FL_I18N.L("BASKETBALL_TEAMMATE_DOPING"),
+          FL_I18N.L("BASKETBALL_YOU_CAUGHT_YOUR_TEAMMATE_USING", { FULL: e.full }),
           [
             [
-              `Confront ${e.him}`,
+              FL_I18N.L("BASKETBALL_CONFRONT", { HIM: e.him }),
               () => {
                 ce(2),
-                  say(`I confronted my teammate, ${e.full}, about doping.`),
-                  S("Heart to heart", `${e.full} promised to stop.`);
+                  say(FL_I18N.L("BASKETBALL_I_CONFRONTED_MY_TEAMMATE_ABOUT", { FULL: e.full })),
+                  S(FL_I18N.L("MAFIA_HEART_TO_HEART"), FL_I18N.L("BASKETBALL_PROMISED_TO_STOP", { FULL: e.full }));
               },
             ],
             [
-              `Report ${e.him}`,
+              FL_I18N.L("BASKETBALL_REPORT", { HIM: e.him }),
               () => {
                 ce(chance(0.5) ? 4 : -4),
-                  say(`I reported my teammate, ${e.full}, for doping.`),
-                  S("Whistleblower", `${e.full} was suspended. Some teammates think you're a snitch.`);
+                  say(FL_I18N.L("BASKETBALL_I_REPORTED_MY_TEAMMATE_FOR", { FULL: e.full })),
+                  S(FL_I18N.L("BASKETBALL_WHISTLEBLOWER"), FL_I18N.L("BASKETBALL_WAS_SUSPENDED_SOME_TEAMMATES_THINK", { FULL: e.full }));
               },
             ],
             [
-              "Ask to share",
+              FL_I18N.L("BASKETBALL_ASK_TO_SHARE"),
               () => {
                 const t = u();
                 (t.peds = state.age),
                   o.forEach((e) => (t.skills[e] = clamp(t.skills[e] + rint(0, 3)))),
                   (t.fitness = clamp(t.fitness + 5)),
-                  say(`I asked my teammate, ${e.full}, to share ${e.his} banned substances.`),
-                  S("Partners in crime", `${e.full} gave you some. Hopefully nobody tests you.`);
+                  say(FL_I18N.L("BASKETBALL_I_ASKED_MY_TEAMMATE_TO", { FULL: e.full, HIS: e.his })),
+                  S(FL_I18N.L("BASKETBALL_PARTNERS_IN_CRIME"), FL_I18N.L("BASKETBALL_GAVE_YOU_SOME_HOPEFULLY_NOBODY", { FULL: e.full }));
               },
             ],
             [
-              "Ignore it",
+              FL_I18N.L("MILEV_GENERAL_IGNORE_IT"),
               () => {
-                say(`I ignored my teammate, ${e.full}, doping.`);
+                say(FL_I18N.L("BASKETBALL_I_IGNORED_MY_TEAMMATE_DOPING", { FULL: e.full }));
               },
             ],
           ],
@@ -1926,38 +1926,38 @@
         const e = he();
         de(
           "emoji/1f37a.png",
-          "Teammate's Drinking",
-          `Your teammate, ${e.full}, has been showing up to practice drunk.`,
+          FL_I18N.L("MILEV_DELTA_TEAMMATE_S_DRINKING"),
+          FL_I18N.L("BASKETBALL_YOUR_TEAMMATE_HAS_BEEN_SHOWING", { FULL: e.full }),
           [
             [
-              `Talk to ${e.him}`,
+              FL_I18N.L("BASKETBALL_TALK_TO", { HIM: e.him }),
               () => {
                 ce(3),
-                  say(`I talked to my teammate, ${e.full}, about ${e.his} drinking.`),
-                  S("Good teammate", `${e.full} agreed to get help.`);
+                  say(FL_I18N.L("BASKETBALL_I_TALKED_TO_MY_TEAMMATE", { FULL: e.full, HIS: e.his })),
+                  S(FL_I18N.L("BASKETBALL_GOOD_TEAMMATE"), FL_I18N.L("BASKETBALL_AGREED_TO_GET_HELP", { FULL: e.full }));
               },
             ],
             [
-              "Tell the coach",
+              FL_I18N.L("BASKETBALL_TELL_THE_COACH"),
               () => {
-                ce(1), say(`I told the coach about ${e.full}'s drinking.`);
+                ce(1), say(FL_I18N.L("BASKETBALL_I_TOLD_THE_COACH_ABOUT", { FULL: e.full }));
               },
             ],
             [
-              "Ignore it",
+              FL_I18N.L("MILEV_GENERAL_IGNORE_IT"),
               () => {
-                say("I ignored my teammate's drinking problem.");
+                say(FL_I18N.L("BASKETBALL_I_IGNORED_MY_TEAMMATE_S"));
               },
             ],
             [
-              `Join ${e.him}`,
+              FL_I18N.L("BASKETBALL_JOIN", { HIM: e.him }),
               () => {
                 ce(-4),
                   (u().fitness = clamp(u().fitness - rint(3, 8))),
                   (state.stats.Happiness = clamp(state.stats.Happiness + 4)),
                   renderStats(),
-                  say(`I went drinking with my teammate, ${e.full}.`),
-                  S("Hungover", "You showed up to the next practice hungover.");
+                  say(FL_I18N.L("BASKETBALL_I_WENT_DRINKING_WITH_MY", { FULL: e.full })),
+                  S(FL_I18N.L("BASKETBALL_HUNGOVER"), FL_I18N.L("BASKETBALL_YOU_SHOWED_UP_TO_THE"));
               },
             ],
           ],
@@ -1967,11 +1967,11 @@
         const e = he();
         de(
           "emoji/1f389.png",
-          "Team Party",
-          `Your teammate, ${e.full}, is throwing a big party at ${e.his} house.`,
+          FL_I18N.L("BASKETBALL_TEAM_PARTY"),
+          FL_I18N.L("BASKETBALL_YOUR_TEAMMATE_IS_THROWING_A", { FULL: e.full, HIS: e.his }),
           [
             [
-              "Go to the party",
+              FL_I18N.L("SALON_SURGERY_GO_TO_THE_PARTY"),
               () => {
                 if (
                   ((state.stats.Happiness = clamp(state.stats.Happiness + rint(3, 7))),
@@ -1980,18 +1980,18 @@
                 )
                   return (
                     ce(-4),
-                    say(`I went to ${e.full}'s party, and pictures of me ended up online.`),
-                    S("Caught on camera", "Embarrassing pictures of you from the party ended up online.")
+                    say(FL_I18N.L("BASKETBALL_I_WENT_TO_S_PARTY", { FULL: e.full })),
+                    S(FL_I18N.L("ARTTHEFT_CAUGHT_ON_CAMERA"), FL_I18N.L("BASKETBALL_EMBARRASSING_PICTURES_OF_YOU_FROM"))
                   );
                 ce(2),
-                  say(`I went to my teammate ${e.full}'s party.`),
-                  S("Team bonding", "You had a great time with your teammates.");
+                  say(FL_I18N.L("BASKETBALL_I_WENT_TO_MY_TEAMMATE", { FULL: e.full })),
+                  S(FL_I18N.L("BASKETBALL_TEAM_BONDING"), FL_I18N.L("BASKETBALL_YOU_HAD_A_GREAT_TIME"));
               },
             ],
             [
-              "Decline",
+              FL_I18N.L("MILEV_GREENBERETS_DECLINE"),
               () => {
-                ce(1), say(`I skipped my teammate ${e.full}'s party.`);
+                ce(1), say(FL_I18N.L("BASKETBALL_I_SKIPPED_MY_TEAMMATE_S", { FULL: e.full }));
               },
             ],
           ],
@@ -2005,14 +2005,14 @@
           iconSrc: l(t.i),
           title: t.name,
           surprise: !0,
-          lead: `The ${t.name} are interested in signing you.<br><br>What will you do?`,
-          bars: [["Team Strength", t.str]],
+          lead: `${FL_I18N.L("BASKETBALL_THE_ARE_INTERESTED_IN_SIGNING", { NAME: t.name })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+          bars: [[FL_I18N.L("BASKETBALL_TEAM_STRENGTH"), t.str]],
           buttons: [
-            ["Hear them out", () => F(t, "vet")],
+            [FL_I18N.L("BASKETBALL_HEAR_THEM_OUT"), () => F(t, "vet")],
             [
-              "Decline",
+              FL_I18N.L("MILEV_GREENBERETS_DECLINE"),
               () => {
-                say(`I turned down interest from the ${t.name}.`);
+                say(FL_I18N.L("BASKETBALL_I_TURNED_DOWN_INTEREST_FROM", { NAME: t.name }));
               },
             ],
           ],
@@ -2020,17 +2020,17 @@
       },
       () => {
         const e = u();
-        de(i("trade"), "Agent", "Your agent thinks you should request a trade.", [
+        de(i("trade"), FL_I18N.L("ACTING_AGENT"), FL_I18N.L("BASKETBALL_YOUR_AGENT_THINKS_YOU_SHOULD"), [
           [
-            "Request a trade",
+            FL_I18N.L("BASKETBALL_REQUEST_A_TRADE"),
             () => {
               (e.tradeAt = -1), K.trade();
             },
           ],
           [
-            "Stay with my team",
+            FL_I18N.L("BASKETBALL_STAY_WITH_MY_TEAM"),
             () => {
-              ce(2), say("I stayed loyal to my team.");
+              ce(2), say(FL_I18N.L("BASKETBALL_I_STAYED_LOYAL_TO_MY"));
             },
           ],
         ]);
@@ -2043,39 +2043,39 @@
       5e4 * Math.round(Math.max(25e4, Math.min(5e6, (e.salary || 1e6) * (0.3 + 0.9 * Math.random()))) / 5e4);
     v({
       iconSrc: "emoji/1f4b0.png",
-      title: "Match Fixing",
+      title: FL_I18N.L("BASKETBALL_MATCH_FIXING"),
       surprise: !0,
-      lead: `A suspicious man claiming to have connections to an organized crime syndicate has approached you outside the arena.<br><br>He is offering you ${h(t)} to deliberately perform poorly in your team's next basketball game. He warns you not to tell anyone about the arrangement.<br><br>What will you do?`,
+      lead: `${FL_I18N.L("BASKETBALL_A_SUSPICIOUS_MAN_CLAIMING_TO")}<br><br>${FL_I18N.L("BASKETBALL_HE_IS_OFFERING_YOU_TO", { H: h(t) })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       buttons: [
         [
-          `Accept the ${h(t)}`,
+          FL_I18N.L("BASKETBALL_ACCEPT_THE", { H: h(t) }),
           () => {
             (state.money += t),
               renderStats(),
               (e.bribes = (e.bribes || 0) + 1),
               (e.thrown = (e.thrown || 0) + 1),
               (e.greatness = clamp(e.greatness - 2)),
-              say(`I accepted ${h(t)} from an organized crime syndicate to throw a basketball game.`);
+              say(FL_I18N.L("BASKETBALL_I_ACCEPTED_FROM_AN_ORGANIZED", { H: h(t) }));
             const a = chance(Math.min(0.85, 0.35 + 0.12 * (e.bribes - 1) + 0.08 * (e.suspicion || 0)));
             notice(
-              "Point shaving",
-              `You pocketed ${h(t)} and missed every shot on purpose.`,
+              FL_I18N.L("BASKETBALL_POINT_SHAVING"),
+              FL_I18N.L("BASKETBALL_YOU_POCKETED_AND_MISSED_EVERY", { H: h(t) }),
               a ? () => setTimeout(() => fe(t), 250) : null,
               !0,
             );
           },
         ],
         [
-          "Decline the offer",
+          FL_I18N.L("BASKETBALL_DECLINE_THE_OFFER"),
           () => {
-            say("I turned down a bribe to throw a game."),
+            say(FL_I18N.L("BASKETBALL_I_TURNED_DOWN_A_BRIBE")),
               S(
-                "Not for sale",
-                "You told the man you weren't interested. He walked away without another word.",
+                FL_I18N.L("ACCOUNT_SECURITY_NOT_FOR_SALE"),
+                FL_I18N.L("BASKETBALL_YOU_TOLD_THE_MAN_YOU"),
               );
           },
         ],
-        ["Decline and report to the authorities", () => ye(t)],
+        [FL_I18N.L("BASKETBALL_DECLINE_AND_REPORT_TO_THE"), () => ye(t)],
       ],
     });
   }
@@ -2083,57 +2083,57 @@
     const t = u(),
       a = Math.random();
     return (
-      say(`I reported an attempt to bribe me with ${h(e)} to the authorities.`),
+      say(FL_I18N.L("BASKETBALL_I_REPORTED_AN_ATTEMPT_TO", { H: h(e) })),
       a < 0.45
         ? (ce(10),
           S(
-            "Reported",
-            "You reported the suspicious man to the authorities. Police have begun investigating the attempted match-fixing operation.",
+            FL_I18N.L("WAR_AND_REPORTED"),
+            FL_I18N.L("BASKETBALL_YOU_REPORTED_THE_SUSPICIOUS_MAN"),
           ))
         : a < 0.9
           ? ((state.stats.Health = clamp(state.stats.Health - 35)),
             (state.stats.Happiness = clamp(state.stats.Happiness - 12)),
-            (t.injury ||= ["broken ribs", 1]),
+            (t.injury ||= [FL_I18N.L("BASKETBALL_BROKEN_RIBS"), 1]),
             (t.missed = (t.missed || 0) + rint(6, 18)),
             renderStats(),
-            say("Members of the crime syndicate I reported attacked me after practice."),
+            say(FL_I18N.L("BASKETBALL_MEMBERS_OF_THE_CRIME_SYNDICATE")),
             S(
-              "Retaliation",
-              "After leaving basketball practice, you were cornered by two members of the criminal organization you reported. They attacked you and left you injured on the sidewalk.",
+              FL_I18N.L("BASKETBALL_RETALIATION"),
+              FL_I18N.L("BASKETBALL_AFTER_LEAVING_BASKETBALL_PRACTICE_YOU"),
             ))
           : state.stats.Health >= 70 && chance(0.3)
             ? ((state.stats.Health = clamp(state.stats.Health - 60)),
-              (t.injury = ["a gunshot wound", 1]),
+              (t.injury = [FL_I18N.L("DANGER_EVENTS_A_GUNSHOT_WOUND"), 1]),
               (t.missed = (t.missed || 0) + rint(30, 60)),
               renderStats(),
-              say("A member of the crime syndicate I reported shot me. I barely survived."),
+              say(FL_I18N.L("BASKETBALL_A_MEMBER_OF_THE_CRIME")),
               S(
-                "Shot",
-                "A member of the criminal organization you reported tracked you down and shot you. Somehow, you survived.",
+                FL_I18N.L("BASKETBALL_SHOT"),
+                FL_I18N.L("BASKETBALL_A_MEMBER_OF_THE_CRIMINAL"),
               ))
-            : (say("A member of the crime syndicate I reported tracked me down and shot me."),
+            : (say(FL_I18N.L("BASKETBALL_A_MEMBER_OF_THE_CRIME_2")),
               void notice(
-                "Shot",
-                "A member of the criminal organization you reported tracked you down and shot you.",
-                () => die("gunshot wounds"),
+                FL_I18N.L("BASKETBALL_SHOT"),
+                FL_I18N.L("BASKETBALL_A_MEMBER_OF_THE_CRIMINAL_2"),
+                () => die(FL_I18N.L("BASKETBALL_GUNSHOT_WOUNDS")),
                 !0,
               ))
     );
   }
   function fe(e) {
     const t = u().bribes || 1,
-      a = chance(0.25 + 0.15 * t) ? "Overwhelming" : chance(0.5) ? "Strong" : "Circumstantial";
+      a = chance(0.25 + 0.15 * t) ? FL_I18N.L("BASKETBALL_OVERWHELMING") : chance(0.5) ? FL_I18N.L("WEB_AND_STRONG") : FL_I18N.L("BASKETBALL_CIRCUMSTANTIAL");
     v({
       iconSrc: "emoji/1f6a8.png",
-      title: "Match-Fixing Investigation",
-      lead: "League officials have discovered suspicious activity surrounding your recent basketball game.<br><br>Investigators believe that you accepted money from an organized crime syndicate to deliberately lose.",
+      title: FL_I18N.L("BASKETBALL_MATCH_FIXING_INVESTIGATION"),
+      lead: `${FL_I18N.L("BASKETBALL_LEAGUE_OFFICIALS_HAVE_DISCOVERED_SUSPICIOUS")}<br><br>${FL_I18N.L("BASKETBALL_INVESTIGATORS_BELIEVE_THAT_YOU_ACCEPTED")}`,
       rows: [
-        ["Evidence", a],
-        ["Bribe accepted", h(e)],
-        ...(t > 1 ? [["Bribes on record", t]] : []),
-        ["Investigation", "Active"],
+        [FL_I18N.L("MAFIA_EVIDENCE"), a],
+        [FL_I18N.L("CRIME_AND_BRIBE_ACCEPTED"), h(e)],
+        ...(t > 1 ? [[FL_I18N.L("BASKETBALL_BRIBES_ON_RECORD"), t]] : []),
+        [FL_I18N.L("MILEV_RANGERS_INVESTIGATION"), FL_I18N.L("BASKETBALL_ACTIVE")],
       ],
-      buttons: [["Continue", () => ge(a, e)]],
+      buttons: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => ge(a, e)]],
     });
   }
   function ge(e, a) {
@@ -2145,10 +2145,10 @@
       return (
         (s.suspicion = (s.suspicion || 0) + 1),
         ce(-3),
-        say("The league dropped its match-fixing investigation into me."),
+        say(FL_I18N.L("BASKETBALL_THE_LEAGUE_DROPPED_ITS_MATCH")),
         S(
-          "Case closed",
-          "The league dropped its investigation for lack of evidence. People are still whispering about you, though.",
+          FL_I18N.L("TIMBER_METALS_CASE_CLOSED"),
+          FL_I18N.L("BASKETBALL_THE_LEAGUE_DROPPED_ITS_INVESTIGATION"),
           chance(0.3) ? () => be(!0) : null,
         )
       );
@@ -2161,8 +2161,8 @@
         (s.greatness = clamp(s.greatness - 10)),
         (state.job.pay = 0),
         ue(-5),
-        say(`I was suspended from the ${t} for ${e} seasons for match-fixing.`),
-        S("Suspended", `The ${t} has suspended you for ${e} seasons for match-fixing.`, () => be())
+        say(FL_I18N.L("BASKETBALL_I_WAS_SUSPENDED_FROM_THE", { T: t, E: e })),
+        S(FL_I18N.L("DEATH_AND_SUSPENDED"), FL_I18N.L("BASKETBALL_THE_HAS_SUSPENDED_YOU_FOR_2", { T: t, E: e }), () => be())
       );
     }
     (s.banned = !0),
@@ -2170,21 +2170,21 @@
       (s.respect = clamp(s.respect - 30)),
       (s.greatness = clamp(s.greatness - 20)),
       ue(-8),
-      say(`The ${o.name} terminated my contract, and the ${t} banned me for life for match-fixing.`),
+      say(FL_I18N.L("BASKETBALL_THE_TERMINATED_MY_CONTRACT_AND", { NAME: o.name, T: t })),
       G(),
       screen.classList.remove("open");
     const i = r >= 0.95 || ("Overwhelming" === e && chance(0.5));
     S(
-      "Banned for life",
-      `The ${o.name} terminated your contract, and the ${t} has banned you for life for match-fixing.`,
+      FL_I18N.L("BASKETBALL_BANNED_FOR_LIFE"),
+      FL_I18N.L("BASKETBALL_THE_TERMINATED_YOUR_CONTRACT_AND", { NAME: o.name, T: t }),
       () => {
         if (i)
           return (
-            say("Prosecutors charged me with match-fixing."),
+            say(FL_I18N.L("BASKETBALL_PROSECUTORS_CHARGED_ME_WITH_MATCH")),
             notice(
-              "Criminal charges",
-              "Prosecutors have charged you with match-fixing.",
-              () => arrest("match fixing"),
+              FL_I18N.L("ARTTHEFT_CRIMINAL_CHARGES"),
+              FL_I18N.L("BASKETBALL_PROSECUTORS_HAVE_CHARGED_YOU_WITH"),
+              () => arrest(FL_I18N.L("BASKETBALL_MATCH_FIXING_2")),
               !0,
             )
           );
@@ -2196,43 +2196,43 @@
     const t = u();
     v({
       iconSrc: "emoji/1f92c.png",
-      title: "Public Outrage",
+      title: FL_I18N.L("ROYALTY_AND_PUBLIC_OUTRAGE"),
       surprise: !0,
       lead: e
-        ? "Rumors that you took a bribe to throw a game are spreading online, and fans are turning on you.<br><br>How will you respond to the criticism?"
-        : "Basketball fans across the country are furious after reports emerged that you accepted a bribe to deliberately lose a professional game.<br><br>Sports analysts are calling for a lifetime ban, and thousands of your former supporters are criticizing you online.<br><br>How will you respond to the criticism?",
+        ? `${FL_I18N.L("BASKETBALL_RUMORS_THAT_YOU_TOOK_A")}<br><br>${FL_I18N.L("BASKETBALL_HOW_WILL_YOU_RESPOND_TO")}`
+        : `${FL_I18N.L("BASKETBALL_BASKETBALL_FANS_ACROSS_THE_COUNTRY")}<br><br>${FL_I18N.L("BASKETBALL_SPORTS_ANALYSTS_ARE_CALLING_FOR")}<br><br>${FL_I18N.L("BASKETBALL_HOW_WILL_YOU_RESPOND_TO")}`,
       buttons: [
         [
-          "Apologize to the public",
+          FL_I18N.L("BASKETBALL_APOLOGIZE_TO_THE_PUBLIC"),
           () => {
             if (chance(0.7))
               return (
                 ce(8),
                 ue(-3),
-                say("I publicly apologized for the match-fixing scandal, and some fans forgave me."),
-                S("Apology accepted", "Some fans appreciated your apology.")
+                say(FL_I18N.L("BASKETBALL_I_PUBLICLY_APOLOGIZED_FOR_THE")),
+                S(FL_I18N.L("ROYALTY_AND_APOLOGY_ACCEPTED"), FL_I18N.L("BASKETBALL_SOME_FANS_APPRECIATED_YOUR_APOLOGY"))
               );
             ce(2),
               ue(-3),
-              say("I publicly apologized for the match-fixing scandal, but few people believed me."),
-              S("Too little, too late", "Most fans didn't buy your apology.");
+              say(FL_I18N.L("BASKETBALL_I_PUBLICLY_APOLOGIZED_FOR_THE_2")),
+              S(FL_I18N.L("ROYALTY_AND_TOO_LITTLE_TOO_LATE"), FL_I18N.L("BASKETBALL_MOST_FANS_DIDN_T_BUY"));
           },
         ],
         [
-          "Denounce the criticism",
+          FL_I18N.L("ROYALTY_AND_DENOUNCE_THE_CRITICISM"),
           () => {
             if (
               (ce(-15),
               ue(2),
-              say("I publicly denounced the people criticizing me over the match-fixing scandal."),
+              say(FL_I18N.L("BASKETBALL_I_PUBLICLY_DENOUNCED_THE_PEOPLE")),
               !chance(0.6))
             )
-              return S("Defiant", "You publicly denounced your critics.");
-            S("Defiant", "You publicly denounced your critics.", () =>
+              return S(FL_I18N.L("BASKETBALL_DEFIANT"), FL_I18N.L("BASKETBALL_YOU_PUBLICLY_DENOUNCED_YOUR_CRITICS"));
+            S(FL_I18N.L("BASKETBALL_DEFIANT"), FL_I18N.L("BASKETBALL_YOU_PUBLICLY_DENOUNCED_YOUR_CRITICS"), () =>
               v({
                 iconSrc: "emoji/1f621.png",
-                title: "More Backlash",
-                lead: "Your decision to publicly criticize the people questioning your integrity has caused even more outrage.<br><br>Several sponsors have cut ties with you, and your former teammates are refusing to speak to you.",
+                title: FL_I18N.L("BASKETBALL_MORE_BACKLASH"),
+                lead: `${FL_I18N.L("BASKETBALL_YOUR_DECISION_TO_PUBLICLY_CRITICIZE")}<br><br>${FL_I18N.L("BASKETBALL_SEVERAL_SPONSORS_HAVE_CUT_TIES")}`,
                 buttons: [
                   [
                     "OK",
@@ -2240,7 +2240,7 @@
                       ce(-12),
                         (state.stats.Happiness = clamp(state.stats.Happiness - 8)),
                         renderStats(),
-                        say("Sponsors dropped me after I denounced my critics.");
+                        say(FL_I18N.L("BASKETBALL_SPONSORS_DROPPED_ME_AFTER_I"));
                     },
                     "green",
                   ],
@@ -2250,12 +2250,12 @@
           },
         ],
         [
-          "Remain silent",
+          FL_I18N.L("LIFE_AND_REMAIN_SILENT"),
           () => {
             ce(-4),
               (t.scandal = state.age),
-              say("I stayed silent about the match-fixing scandal."),
-              S("No comment", "You refused to comment. The scandal isn't going away.");
+              say(FL_I18N.L("BASKETBALL_I_STAYED_SILENT_ABOUT_THE")),
+              S(FL_I18N.L("MILEV_PARARESCUE_NO_COMMENT"), FL_I18N.L("BASKETBALL_YOU_REFUSED_TO_COMMENT_THE"));
           },
         ],
       ],
@@ -2270,12 +2270,12 @@
       ((e.scandal = null), queuePopup(() => be()));
   });
   const we = [
-      "a sports memorabilia collector",
-      "a wealthy superfan",
-      "an auction house",
-      "a sports museum",
-      "a hedge fund manager who collects rings",
-      "a rival team's owner",
+      FL_I18N.L("BASKETBALL_A_SPORTS_MEMORABILIA_COLLECTOR"),
+      FL_I18N.L("BASKETBALL_A_WEALTHY_SUPERFAN"),
+      FL_I18N.L("BASKETBALL_AN_AUCTION_HOUSE"),
+      FL_I18N.L("BASKETBALL_A_SPORTS_MUSEUM"),
+      FL_I18N.L("BASKETBALL_A_HEDGE_FUND_MANAGER_WHO"),
+      FL_I18N.L("BASKETBALL_A_RIVAL_TEAM_S_OWNER"),
     ],
     ke = () => (u().ringList ||= []),
     $e = (e) =>
@@ -2299,41 +2299,41 @@
       };
     v({
       iconSrc: c(e.i),
-      title: "Championship Ring",
+      title: FL_I18N.L("BASKETBALL_CHAMPIONSHIP_RING"),
       surprise: !0,
-      lead: `The ${e.name} are presenting each player with a championship ring to celebrate winning the ${t} championship!<br><br>What will you do?`,
+      lead: `${FL_I18N.L("BASKETBALL_THE_ARE_PRESENTING_EACH_PLAYER", { NAME: e.name, T: t })}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       rows: [
-        ["Team", e.name],
-        ["Season", s.y],
-        ["Championship", p(s.no)],
-        ["Estimated Value", usd($e(s))],
+        [FL_I18N.L("WAR_AND_TEAM"), e.name],
+        [FL_I18N.L("ACTING_SEASON"), s.y],
+        [FL_I18N.L("BASKETBALL_CHAMPIONSHIP"), p(s.no)],
+        [FL_I18N.L("WAR_AND_ESTIMATED_VALUE"), usd($e(s))],
       ],
       buttons: [
         [
-          "Accept the ring",
+          FL_I18N.L("BASKETBALL_ACCEPT_THE_RING"),
           () => {
             ke().push(s),
-              say(`I received my ${p(s.no)} championship ring from the ${e.name}.`),
-              S("Bling", `You slipped your ${s.y} championship ring onto your finger.`);
+              say(FL_I18N.L("BASKETBALL_I_RECEIVED_MY_CHAMPIONSHIP_RING", { P: p(s.no), NAME: e.name })),
+              S(FL_I18N.L("BASKETBALL_BLING"), FL_I18N.L("BASKETBALL_YOU_SLIPPED_YOUR_CHAMPIONSHIP_RING", { Y: s.y }));
           },
         ],
         [
-          "Refuse the ring",
+          FL_I18N.L("BASKETBALL_REFUSE_THE_RING"),
           () => {
             ce(-3),
-              say(`I refused my championship ring from the ${e.name}.`),
-              S("No thanks", "You refused your championship ring. Your teammates think that was strange.");
+              say(FL_I18N.L("BASKETBALL_I_REFUSED_MY_CHAMPIONSHIP_RING", { NAME: e.name })),
+              S(FL_I18N.L("KID_EVENTS_NO_THANKS"), FL_I18N.L("BASKETBALL_YOU_REFUSED_YOUR_CHAMPIONSHIP_RING"));
           },
         ],
         [
-          "Pawn it right away",
+          FL_I18N.L("BASKETBALL_PAWN_IT_RIGHT_AWAY"),
           () => {
             const e = 100 * Math.round(($e(s) * (0.3 + 0.15 * Math.random())) / 100);
             (state.money += e),
               ce(-5),
               renderStats(),
-              say(`I pawned my ${s.y} championship ring for ${usd(e)}.`),
-              S("Pawned", `You pawned your championship ring for ${usd(e)}. Fans are not impressed.`);
+              say(FL_I18N.L("BASKETBALL_I_PAWNED_MY_CHAMPIONSHIP_RING", { Y: s.y, USD: usd(e) })),
+              S(FL_I18N.L("WAR_AND_PAWNED"), FL_I18N.L("BASKETBALL_YOU_PAWNED_YOUR_CHAMPIONSHIP_RING", { USD: usd(e) }));
           },
         ],
       ],
@@ -2344,59 +2344,59 @@
     s &&
       v({
         iconSrc: c(s.ti),
-        title: "Championship Ring",
+        title: FL_I18N.L("BASKETBALL_CHAMPIONSHIP_RING"),
         close: !0,
         tight: !0,
-        lead: `Your ${s.y} ${t} championship ring from the ${s.team}.`,
+        lead: FL_I18N.L("BASKETBALL_YOUR_CHAMPIONSHIP_RING_FROM_THE", { Y: s.y, T: t, TEAM: s.team }),
         rows: [
-          ["Team", s.team],
-          ["Season", s.y],
-          ["Championship", `Your ${p(Math.max(1, s.no))}`],
-          ["Estimated Value", usd($e(s))],
+          [FL_I18N.L("WAR_AND_TEAM"), s.team],
+          [FL_I18N.L("ACTING_SEASON"), s.y],
+          [FL_I18N.L("BASKETBALL_CHAMPIONSHIP"), FL_I18N.L("BASKETBALL_YOUR", { P: p(Math.max(1, s.no)) })],
+          [FL_I18N.L("WAR_AND_ESTIMATED_VALUE"), usd($e(s))],
         ],
         buttons: [
-          ["Sell it to a collector", () => setTimeout(() => Ye(a), 60)],
+          [FL_I18N.L("ACTING_SELL_IT_TO_A_COLLECTOR"), () => setTimeout(() => Ye(a), 60)],
           [
-            "Pawn it",
+            FL_I18N.L("WAR_AND_PAWN_IT"),
             () =>
-              iosConfirm("Confirm", `Are you sure you want to pawn your ${s.y} championship ring?`, () => {
+              iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), FL_I18N.L("BASKETBALL_ARE_YOU_SURE_YOU_WANT_4", { Y: s.y }), () => {
                 const e = 100 * Math.round(($e(s) * (0.3 + 0.15 * Math.random())) / 100);
                 ke().splice(a, 1),
                   (state.money += e),
                   ce(-3),
                   renderStats(),
-                  say(`I pawned my ${s.y} championship ring for ${usd(e)}.`),
-                  S("Pawned", `The pawn shop gave you ${usd(e)} for your championship ring.`, () =>
+                  say(FL_I18N.L("BASKETBALL_I_PAWNED_MY_CHAMPIONSHIP_RING", { Y: s.y, USD: usd(e) })),
+                  S(FL_I18N.L("WAR_AND_PAWNED"), FL_I18N.L("BASKETBALL_THE_PAWN_SHOP_GAVE_YOU", { USD: usd(e) }), () =>
                     window.openAssets(),
                   );
               }),
           ],
           [
-            "Donate it to the Hall of Fame",
+            FL_I18N.L("BASKETBALL_DONATE_IT_TO_THE_HALL"),
             () =>
               iosConfirm(
-                "Confirm",
-                `Are you sure you want to donate your ${s.y} championship ring to the ${e} Hall of Fame?`,
+                FL_I18N.L("JOBS_AND_CONFIRM"),
+                FL_I18N.L("BASKETBALL_ARE_YOU_SURE_YOU_WANT_5", { Y: s.y, E: e }),
                 () => {
                   ke().splice(a, 1),
                     ce(5),
                     ue(1),
-                    say(`I donated my ${s.y} championship ring to the ${e} Hall of Fame.`),
+                    say(FL_I18N.L("BASKETBALL_I_DONATED_MY_CHAMPIONSHIP_RING", { Y: s.y, E: e })),
                     S(
-                      "Generous",
-                      `Your ${s.y} championship ring is now on display at the ${e} Hall of Fame. Fans loved it.`,
+                      FL_I18N.L("RELATIONSHIPS_AND_GENEROUS"),
+                      FL_I18N.L("BASKETBALL_YOUR_CHAMPIONSHIP_RING_IS_NOW", { Y: s.y, E: e }),
                       () => window.openAssets(),
                     );
                 },
               ),
           ],
           [
-            "Wear it",
+            FL_I18N.L("ACTING_WEAR_IT"),
             () => {
               (state.stats.Happiness = clamp(state.stats.Happiness + 2)),
                 renderStats(),
-                say(`I wore my ${s.y} championship ring around town.`),
-                S("Flex", "You wore your championship ring around town. People couldn't stop staring.");
+                say(FL_I18N.L("BASKETBALL_I_WORE_MY_CHAMPIONSHIP_RING", { Y: s.y })),
+                S(FL_I18N.L("BASKETBALL_FLEX"), FL_I18N.L("BASKETBALL_YOU_WORE_YOUR_CHAMPIONSHIP_RING"));
             },
           ],
         ],
@@ -2410,28 +2410,28 @@
       o = s.map((e) => 100 * Math.round((a * e) / 100));
     v({
       iconSrc: c(t.ti),
-      title: "Sell Ring",
+      title: FL_I18N.L("BASKETBALL_SELL_RING"),
       close: !0,
-      lead: `Try to sell your ${t.y} championship ring to a collector today!`,
-      rows: [["Estimated Value", usd(a)]],
-      select: ["Pick your asking price:", o.map((e, t) => `${usd(e)}${1 === s[t] ? " (value)" : ""}`)],
+      lead: FL_I18N.L("BASKETBALL_TRY_TO_SELL_YOUR_CHAMPIONSHIP", { Y: t.y }),
+      rows: [[FL_I18N.L("WAR_AND_ESTIMATED_VALUE"), usd(a)]],
+      select: [FL_I18N.L("BASKETBALL_PICK_YOUR_ASKING_PRICE"), o.map((e, t) => `${usd(e)}${1 === s[t] ? " (value)" : ""}`)],
       buttons: [
         [
-          "Put it up for auction",
+          FL_I18N.L("HEALTH_AND_PUT_IT_UP_FOR_AUCTION"),
           (a) => {
             const n = s[a],
               r = pickR(we);
             if (!chance(Math.max(0.08, Math.min(0.95, 1.15 - 0.45 * n))))
               return (
-                say(`Nobody bid on my championship ring at ${usd(o[a])}.`),
-                S("No takers", `Nobody bid on your championship ring at ${usd(o[a])}. Try a lower price.`)
+                say(FL_I18N.L("BASKETBALL_NOBODY_BID_ON_MY_CHAMPIONSHIP", { USD: usd(o[a]) })),
+                S(FL_I18N.L("JOBS_AND_NO_TAKERS"), FL_I18N.L("BASKETBALL_NOBODY_BID_ON_YOUR_CHAMPIONSHIP", { USD: usd(o[a]) }))
               );
             ke().splice(e, 1),
               (state.money += o[a]),
               ce(-2),
               renderStats(),
-              say(`I sold my ${t.y} championship ring to ${r} for ${usd(o[a])}.`),
-              S("Sold!", `You sold your ${t.y} championship ring to ${r} for ${usd(o[a])}.`, () =>
+              say(FL_I18N.L("BASKETBALL_I_SOLD_MY_CHAMPIONSHIP_RING", { Y: t.y, R: r, USD: usd(o[a]) })),
+              S(FL_I18N.L("ACCOUNT_SECURITY_SOLD"), FL_I18N.L("BASKETBALL_YOU_SOLD_YOUR_CHAMPIONSHIP_RING", { Y: t.y, R: r, USD: usd(o[a]) }), () =>
                 window.openAssets(),
               );
           },
@@ -2445,11 +2445,11 @@
     if (!u() || !ke().length || !sList) return e;
     const t = [...sList.querySelectorAll(".sec")].find((e) => "Misc." === e.textContent),
       a =
-        '<div class="sec">Championship Rings</div>' +
+        `<div class="sec">${FL_I18N.L("BASKETBALL_CHAMPIONSHIP_RINGS")}</div>` +
         ke()
           .map(
             (e, t) =>
-              `<div class="row" data-ring="${t}"><img src="${c(e.ti)}"><div class="t"><b>${e.y} Championship Ring <em>(${e.team})</em></b><span>Value: ${usd($e(e))}</span></div>${DOTS}</div>`,
+              `<div class="row" data-ring="${t}"><img src="${c(e.ti)}"><div class="t"><b>${FL_I18N.L("BASKETBALL_CHAMPIONSHIP_RING_2", { Y: e.y })} <em>(${e.team})</em></b><span>${FL_I18N.L("BASKETBALL_VALUE", { USD: usd($e(e)) })}</span></div>${DOTS}</div>`,
           )
           .join("");
     return (
@@ -2464,208 +2464,208 @@
     je = () => pickR(b().teams.filter((e) => e.i !== u().team)).name,
     Me = [
       (e) => ({
-        lead: `You have the ball at the top of the key with just ${Pe()} seconds remaining in a tie game against the ${e}.`,
+        lead: FL_I18N.L("BASKETBALL_YOU_HAVE_THE_BALL_AT", { PE: Pe(), E: e }),
         opts: [
           [
-            "Go for the dunk",
-            "Dribbling",
+            FL_I18N.L("BASKETBALL_GO_FOR_THE_DUNK"),
+            FL_I18N.L("BASKETBALL_DRIBBLING"),
             -0.05,
-            ["Game Winner!", "You split the defense and threw down the game-winning dunk at the buzzer!"],
-            ["Stuffed", "You went for the dunk, but it got stuffed at the rim as time expired."],
+            [FL_I18N.L("BASKETBALL_GAME_WINNER"), FL_I18N.L("BASKETBALL_YOU_SPLIT_THE_DEFENSE_AND")],
+            [FL_I18N.L("BASKETBALL_STUFFED"), FL_I18N.L("BASKETBALL_YOU_WENT_FOR_THE_DUNK")],
             1,
           ],
           [
-            "Pass to an open player",
-            "Passing",
+            FL_I18N.L("BASKETBALL_PASS_TO_AN_OPEN_PLAYER"),
+            FL_I18N.L("BASKETBALL_PASSING"),
             0.05,
-            ["Assist!", "You found an open teammate, who drained the game-winning shot!"],
-            ["Turnover", "Your pass was picked off, and the game went to overtime."],
+            [FL_I18N.L("BASKETBALL_ASSIST"), FL_I18N.L("BASKETBALL_YOU_FOUND_AN_OPEN_TEAMMATE")],
+            [FL_I18N.L("BASKETBALL_TURNOVER"), FL_I18N.L("BASKETBALL_YOUR_PASS_WAS_PICKED_OFF")],
           ],
           [
-            "Run a pick-and-roll",
-            "Passing",
+            FL_I18N.L("BASKETBALL_RUN_A_PICK_AND_ROLL"),
+            FL_I18N.L("BASKETBALL_PASSING"),
             0,
             [
-              "Perfect execution",
-              "The pick-and-roll worked perfectly, and you scored the game-winning basket!",
+              FL_I18N.L("BASKETBALL_PERFECT_EXECUTION"),
+              FL_I18N.L("BASKETBALL_THE_PICK_AND_ROLL_WORKED"),
             ],
-            ["Blown up", "The defense blew up the pick-and-roll, and time ran out."],
+            [FL_I18N.L("BASKETBALL_BLOWN_UP"), FL_I18N.L("BASKETBALL_THE_DEFENSE_BLEW_UP_THE")],
           ],
           [
-            "Try the alley-oop",
-            "Tricks",
+            FL_I18N.L("BASKETBALL_TRY_THE_ALLEY_OOP"),
+            FL_I18N.L("BASKETBALL_TRICKS"),
             -0.1,
-            ["Alley-Oop!", "You lobbed it up, and your teammate slammed home the game-winning alley-oop!"],
-            ["Off the rim", "The alley-oop lob sailed too high and bounced off the backboard."],
+            ["Alley-Oop!", FL_I18N.L("BASKETBALL_YOU_LOBBED_IT_UP_AND")],
+            [FL_I18N.L("BASKETBALL_OFF_THE_RIM"), FL_I18N.L("BASKETBALL_THE_ALLEY_OOP_LOB_SAILED")],
             1,
           ],
         ],
       }),
       (e) => ({
-        lead: `You have possession of the ball in the post, down one, with just ${Pe()} seconds remaining in a game against the ${e}.`,
+        lead: FL_I18N.L("BASKETBALL_YOU_HAVE_POSSESSION_OF_THE", { PE: Pe(), E: e }),
         opts: [
           [
-            "Fadeaway",
-            "Shooting",
+            FL_I18N.L("BASKETBALL_FADEAWAY"),
+            FL_I18N.L("BASKETBALL_SHOOTING"),
             -0.05,
-            ["Nothing but net", "Your fadeaway jumper was pure. Game over!"],
-            ["Short", "Your fadeaway came up just short."],
+            [FL_I18N.L("BASKETBALL_NOTHING_BUT_NET"), FL_I18N.L("BASKETBALL_YOUR_FADEAWAY_JUMPER_WAS_PURE")],
+            [FL_I18N.L("BASKETBALL_SHORT"), FL_I18N.L("BASKETBALL_YOUR_FADEAWAY_CAME_UP_JUST")],
           ],
           [
-            "Drop step",
-            "Rebounding",
+            FL_I18N.L("BASKETBALL_DROP_STEP"),
+            FL_I18N.L("BASKETBALL_REBOUNDING"),
             0,
-            ["And one!", "You dropped step, scored the go-ahead basket and drew the foul!"],
-            ["Swatted", "The defender read your drop step and swatted the shot away."],
+            [FL_I18N.L("BASKETBALL_AND_ONE"), FL_I18N.L("BASKETBALL_YOU_DROPPED_STEP_SCORED_THE")],
+            [FL_I18N.L("ACCOUNT_SECURITY_SWATTED"), FL_I18N.L("BASKETBALL_THE_DEFENDER_READ_YOUR_DROP")],
           ],
           [
             "Up-and-under",
-            "Tricks",
+            FL_I18N.L("BASKETBALL_TRICKS"),
             0,
-            ["Fooled him", "Your up-and-under fooled the defender, and you laid in the winning bucket!"],
-            ["Traveled", "The referee called you for traveling on the up-and-under."],
+            [FL_I18N.L("BASKETBALL_FOOLED_HIM"), FL_I18N.L("BASKETBALL_YOUR_UP_AND_UNDER_FOOLED")],
+            [FL_I18N.L("BASKETBALL_TRAVELED"), FL_I18N.L("BASKETBALL_THE_REFEREE_CALLED_YOU_FOR")],
           ],
           [
-            "Quick spin",
-            "Dribbling",
+            FL_I18N.L("BASKETBALL_QUICK_SPIN"),
+            FL_I18N.L("BASKETBALL_DRIBBLING"),
             0.02,
-            ["Spin to win", "Your quick spin left your defender in the dust for the game-winning layup!"],
-            ["Charge", "You spun right into a set defender and were called for a charge."],
+            [FL_I18N.L("BASKETBALL_SPIN_TO_WIN"), FL_I18N.L("BASKETBALL_YOUR_QUICK_SPIN_LEFT_YOUR")],
+            [FL_I18N.L("ARTTHEFT_CHARGE"), FL_I18N.L("BASKETBALL_YOU_SPUN_RIGHT_INTO_A")],
           ],
         ],
       }),
       (e) => ({
-        lead: `Your team is down one point with just ${Pe()} seconds left in a game against the ${e} when you make a steal. You are pushing the ball upcourt, but a defender has managed to get between you and the basket.`,
+        lead: FL_I18N.L("BASKETBALL_YOUR_TEAM_IS_DOWN_ONE", { PE: Pe(), E: e }),
         opts: [
           [
-            "Spin move",
-            "Dribbling",
+            FL_I18N.L("BASKETBALL_SPIN_MOVE"),
+            FL_I18N.L("BASKETBALL_DRIBBLING"),
             0.05,
-            ["Buzzer beater!", "Your spin move froze the defender, and you scored as the buzzer sounded!"],
-            ["Lost it", "You lost the handle on your spin move and time ran out."],
+            [FL_I18N.L("BASKETBALL_BUZZER_BEATER"), FL_I18N.L("BASKETBALL_YOUR_SPIN_MOVE_FROZE_THE")],
+            [FL_I18N.L("SPIRITS_AND_LOST_IT"), FL_I18N.L("BASKETBALL_YOU_LOST_THE_HANDLE_ON")],
           ],
           [
-            "Pull-up jumper",
-            "Shooting",
+            FL_I18N.L("BASKETBALL_PULL_UP_JUMPER"),
+            FL_I18N.L("BASKETBALL_SHOOTING"),
             0,
-            ["Clutch!", "You pulled up and buried the game-winner!"],
-            ["Clank", "Your pull-up jumper clanked off the rim."],
+            [FL_I18N.L("BASKETBALL_CLUTCH"), FL_I18N.L("BASKETBALL_YOU_PULLED_UP_AND_BURIED")],
+            [FL_I18N.L("BASKETBALL_CLANK"), FL_I18N.L("BASKETBALL_YOUR_PULL_UP_JUMPER_CLANKED")],
           ],
           [
-            "Behind-the-back dribble",
-            "Tricks",
+            FL_I18N.L("BASKETBALL_BEHIND_THE_BACK_DRIBBLE"),
+            FL_I18N.L("BASKETBALL_TRICKS"),
             -0.08,
             [
-              "Ankles broken",
-              "Your behind-the-back dribble broke his ankles, and you finished the game-winning layup!",
+              FL_I18N.L("BASKETBALL_ANKLES_BROKEN"),
+              FL_I18N.L("BASKETBALL_YOUR_BEHIND_THE_BACK_DRIBBLE"),
             ],
-            ["Picked", "The defender picked your pocket on the behind-the-back dribble."],
+            [FL_I18N.L("BASKETBALL_PICKED"), FL_I18N.L("BASKETBALL_THE_DEFENDER_PICKED_YOUR_POCKET")],
             1,
           ],
           [
-            "Kick it to a trailing teammate",
-            "Passing",
+            FL_I18N.L("BASKETBALL_KICK_IT_TO_A_TRAILING"),
+            FL_I18N.L("BASKETBALL_PASSING"),
             0.02,
-            ["Team player", "Your trailing teammate hit the game-winning shot!"],
-            ["Missed", "Your teammate missed the open shot at the buzzer."],
+            [FL_I18N.L("BOOTCAMP_TEAM_PLAYER"), FL_I18N.L("BASKETBALL_YOUR_TRAILING_TEAMMATE_HIT_THE")],
+            [FL_I18N.L("BASKETBALL_MISSED"), FL_I18N.L("BASKETBALL_YOUR_TEAMMATE_MISSED_THE_OPEN")],
           ],
         ],
       }),
       (e) => ({
-        lead: `Your team is up one point with just ${Pe()} seconds on the game clock against the ${e}. The player you're defending catches an inbound pass and attacks the basket.`,
+        lead: FL_I18N.L("BASKETBALL_YOUR_TEAM_IS_UP_ONE", { PE: Pe(), E: e }),
         opts: [
           [
-            "Go for the block",
-            "Defending",
+            FL_I18N.L("BASKETBALL_GO_FOR_THE_BLOCK"),
+            FL_I18N.L("BASKETBALL_DEFENDING"),
             -0.05,
-            ["Rejected!", "You sent his shot into the stands to seal the win!"],
-            ["Foul", "You fouled him on the block attempt, and he hit both free throws to win it."],
+            [FL_I18N.L("CLIQUES_REJECTED"), FL_I18N.L("BASKETBALL_YOU_SENT_HIS_SHOT_INTO")],
+            [FL_I18N.L("BASKETBALL_FOUL"), FL_I18N.L("BASKETBALL_YOU_FOULED_HIM_ON_THE")],
             1,
           ],
           [
-            "Take a charge",
-            "Defending",
+            FL_I18N.L("BASKETBALL_TAKE_A_CHARGE"),
+            FL_I18N.L("BASKETBALL_DEFENDING"),
             0,
-            ["Charge!", "You planted your feet and drew the game-sealing offensive foul!"],
+            [FL_I18N.L("BASKETBALL_CHARGE"), FL_I18N.L("BASKETBALL_YOU_PLANTED_YOUR_FEET_AND")],
             [
-              "Blocking foul",
-              "The referee called a blocking foul on you, and they won the game at the line.",
+              FL_I18N.L("BASKETBALL_BLOCKING_FOUL"),
+              FL_I18N.L("BASKETBALL_THE_REFEREE_CALLED_A_BLOCKING"),
             ],
           ],
           [
-            "Play straight-up defense",
-            "Defending",
+            FL_I18N.L("BASKETBALL_PLAY_STRAIGHT_UP_DEFENSE"),
+            FL_I18N.L("BASKETBALL_DEFENDING"),
             0.08,
-            ["Lockdown", "You stayed in front of him and forced a miss. Your team won!"],
-            ["Too quick", "He blew past you for the game-winning layup."],
+            [FL_I18N.L("BASKETBALL_LOCKDOWN"), FL_I18N.L("BASKETBALL_YOU_STAYED_IN_FRONT_OF")],
+            [FL_I18N.L("BASKETBALL_TOO_QUICK"), FL_I18N.L("BASKETBALL_HE_BLEW_PAST_YOU_FOR")],
           ],
           [
-            "Foul him",
-            "Rebounding",
+            FL_I18N.L("BASKETBALL_FOUL_HIM"),
+            FL_I18N.L("BASKETBALL_REBOUNDING"),
             -0.02,
-            ["Bricked", "You fouled him, and he missed both free throws. Your team held on!"],
-            ["Ice cold", "You fouled him, and he calmly drained both free throws to win the game."],
+            [FL_I18N.L("BASKETBALL_BRICKED"), FL_I18N.L("BASKETBALL_YOU_FOULED_HIM_AND_HE")],
+            [FL_I18N.L("BASKETBALL_ICE_COLD"), FL_I18N.L("BASKETBALL_YOU_FOULED_HIM_AND_HE_2")],
           ],
         ],
       }),
       (e) => ({
-        lead: `The game against the ${e} is tied with just ${Pe()} seconds left, and the defense sends a second player to double-team you.`,
+        lead: FL_I18N.L("BASKETBALL_THE_GAME_AGAINST_THE_IS", { E: e, PE: Pe() }),
         opts: [
           [
-            "Go for the dunk",
-            "Dribbling",
+            FL_I18N.L("BASKETBALL_GO_FOR_THE_DUNK"),
+            FL_I18N.L("BASKETBALL_DRIBBLING"),
             -0.1,
-            ["Posterized", "You rose over the double-team for a game-winning dunk!"],
-            ["Trapped", "The double-team trapped you, and the shot clock expired."],
+            [FL_I18N.L("BASKETBALL_POSTERIZED"), FL_I18N.L("BASKETBALL_YOU_ROSE_OVER_THE_DOUBLE")],
+            [FL_I18N.L("BASKETBALL_TRAPPED"), FL_I18N.L("BASKETBALL_THE_DOUBLE_TEAM_TRAPPED_YOU")],
             1,
           ],
           [
-            "Pass to an open player",
-            "Passing",
+            FL_I18N.L("BASKETBALL_PASS_TO_AN_OPEN_PLAYER"),
+            FL_I18N.L("BASKETBALL_PASSING"),
             0.08,
-            ["Smart play", "You found the open man, and he hit the game-winner!"],
-            ["Off target", "Your pass sailed out of bounds."],
+            [FL_I18N.L("BASKETBALL_SMART_PLAY"), FL_I18N.L("BASKETBALL_YOU_FOUND_THE_OPEN_MAN")],
+            [FL_I18N.L("BASKETBALL_OFF_TARGET"), FL_I18N.L("BASKETBALL_YOUR_PASS_SAILED_OUT_OF")],
           ],
           [
-            "Shoot over them",
-            "Shooting",
+            FL_I18N.L("BASKETBALL_SHOOT_OVER_THEM"),
+            FL_I18N.L("BASKETBALL_SHOOTING"),
             -0.05,
-            ["Splash!", "You rose up over both defenders and buried it!"],
-            ["Airball", "Your contested shot was an airball. The crowd chanted at you."],
+            [FL_I18N.L("BASKETBALL_SPLASH"), FL_I18N.L("BASKETBALL_YOU_ROSE_UP_OVER_BOTH")],
+            [FL_I18N.L("BASKETBALL_AIRBALL"), FL_I18N.L("BASKETBALL_YOUR_CONTESTED_SHOT_WAS_AN")],
           ],
           [
-            "Split the double-team",
-            "Tricks",
+            FL_I18N.L("BASKETBALL_SPLIT_THE_DOUBLE_TEAM"),
+            FL_I18N.L("BASKETBALL_TRICKS"),
             -0.05,
-            ["Through the gap", "You split the double-team and scored the winning layup!"],
-            ["Stripped", "You tried to split the double-team and got stripped."],
+            [FL_I18N.L("BASKETBALL_THROUGH_THE_GAP"), FL_I18N.L("BASKETBALL_YOU_SPLIT_THE_DOUBLE_TEAM")],
+            [FL_I18N.L("BASKETBALL_STRIPPED"), FL_I18N.L("BASKETBALL_YOU_TRIED_TO_SPLIT_THE")],
             1,
           ],
         ],
       }),
       (e) => ({
-        lead: `You're at the free-throw line with your team down one and no time left on the clock against the ${e}. You have two shots.`,
+        lead: FL_I18N.L("BASKETBALL_YOU_RE_AT_THE_FREE", { E: e }),
         opts: [
           [
-            "Take your time",
-            "Shooting",
+            FL_I18N.L("BASKETBALL_TAKE_YOUR_TIME"),
+            FL_I18N.L("BASKETBALL_SHOOTING"),
             0.08,
-            ["Ice in your veins", "You calmly sank both free throws to win the game!"],
-            ["Rimmed out", "You made the first, but the second rimmed out. Overtime."],
+            [FL_I18N.L("BASKETBALL_ICE_IN_YOUR_VEINS"), FL_I18N.L("BASKETBALL_YOU_CALMLY_SANK_BOTH_FREE")],
+            [FL_I18N.L("BASKETBALL_RIMMED_OUT"), FL_I18N.L("BASKETBALL_YOU_MADE_THE_FIRST_BUT")],
           ],
           [
-            "Shoot them quickly",
-            "Shooting",
+            FL_I18N.L("BASKETBALL_SHOOT_THEM_QUICKLY"),
+            FL_I18N.L("BASKETBALL_SHOOTING"),
             0,
-            ["Swish swish", "You knocked down both free throws without hesitation!"],
-            ["Rushed", "You rushed the shots and missed both."],
+            [FL_I18N.L("BASKETBALL_SWISH_SWISH"), FL_I18N.L("BASKETBALL_YOU_KNOCKED_DOWN_BOTH_FREE")],
+            [FL_I18N.L("BASKETBALL_RUSHED"), FL_I18N.L("BASKETBALL_YOU_RUSHED_THE_SHOTS_AND")],
           ],
           [
-            "Try a trick shot",
-            "Tricks",
+            FL_I18N.L("BASKETBALL_TRY_A_TRICK_SHOT"),
+            FL_I18N.L("BASKETBALL_TRICKS"),
             -0.25,
-            ["Legendary", "You hit both free throws with your eyes closed. The internet loves you!"],
-            ["Clown", "You missed both trick-shot free throws, and your coach is furious."],
+            [FL_I18N.L("MUSICIAN_LEGENDARY"), FL_I18N.L("BASKETBALL_YOU_HIT_BOTH_FREE_THROWS")],
+            [FL_I18N.L("JOBS_CLOWN"), FL_I18N.L("BASKETBALL_YOU_MISSED_BOTH_TRICK_SHOT")],
             1,
           ],
         ],
@@ -2673,222 +2673,222 @@
     ],
     Le = {
       fastbreak: (e) => ({
-        title: "Fast Break",
-        lead: `You're on a fast break with ${e} trailing behind you! The crowd is on its feet!`,
+        title: FL_I18N.L("BASKETBALL_FAST_BREAK"),
+        lead: FL_I18N.L("BASKETBALL_YOU_RE_ON_A_FAST", { E: e }),
         opts: [
           [
-            "Dunk it",
-            "Dribbling",
+            FL_I18N.L("BASKETBALL_DUNK_IT"),
+            FL_I18N.L("BASKETBALL_DRIBBLING"),
             0.12,
-            ["Dunk!", `You threw down a powerful dunk over ${e}! The crowd goes insane!`],
-            ["Blocked!", `${e} chased you down and blocked your dunk. The crowd boos.`],
+            [FL_I18N.L("BASKETBALL_DUNK"), FL_I18N.L("BASKETBALL_YOU_THREW_DOWN_A_POWERFUL", { E: e })],
+            [FL_I18N.L("BASKETBALL_BLOCKED"), FL_I18N.L("BASKETBALL_CHASED_YOU_DOWN_AND_BLOCKED", { E: e })],
           ],
           [
-            "Do a 360 dunk",
-            "Tricks",
+            FL_I18N.L("BASKETBALL_DO_A_360_DUNK"),
+            FL_I18N.L("BASKETBALL_TRICKS"),
             -0.15,
-            ["360 Slam!", "You spun 360 degrees and threw it down! The highlight is everywhere online!"],
-            ["Missed!", "You went for a 360 dunk but missed and hit the rim. The crowd groans."],
+            ["360 Slam!", FL_I18N.L("BASKETBALL_YOU_SPUN_360_DEGREES_AND")],
+            [FL_I18N.L("ERA_ACTIVITIES_MISSED"), FL_I18N.L("BASKETBALL_YOU_WENT_FOR_A_360")],
             1,
           ],
           [
-            "Do a between-the-legs dunk",
-            "Tricks",
+            FL_I18N.L("BASKETBALL_DO_A_BETWEEN_THE_LEGS"),
+            FL_I18N.L("BASKETBALL_TRICKS"),
             -0.25,
             [
-              "Unreal!",
-              "You went between the legs and slammed it home! Players on both benches lost their minds!",
+              FL_I18N.L("BASKETBALL_UNREAL"),
+              FL_I18N.L("BASKETBALL_YOU_WENT_BETWEEN_THE_LEGS"),
             ],
-            ["Embarrassing", "You lost the ball between your legs and it rolled out of bounds."],
+            [FL_I18N.L("FAMILY_DRAMA_EMBARRASSING"), FL_I18N.L("BASKETBALL_YOU_LOST_THE_BALL_BETWEEN")],
             1,
           ],
           [
-            "Lay it up",
-            "Dribbling",
+            FL_I18N.L("BASKETBALL_LAY_IT_UP"),
+            FL_I18N.L("BASKETBALL_DRIBBLING"),
             0.25,
-            ["Easy two", "You laid it in for an easy two points."],
-            ["Rolled out", "Somehow your wide-open layup rolled out."],
+            [FL_I18N.L("BASKETBALL_EASY_TWO"), FL_I18N.L("BASKETBALL_YOU_LAID_IT_IN_FOR")],
+            [FL_I18N.L("BASKETBALL_ROLLED_OUT"), FL_I18N.L("BASKETBALL_SOMEHOW_YOUR_WIDE_OPEN_LAYUP")],
           ],
           [
-            "Pass it",
-            "Passing",
+            FL_I18N.L("BASKETBALL_PASS_IT"),
+            FL_I18N.L("BASKETBALL_PASSING"),
             0.15,
-            ["Unselfish", "You dished it to a teammate for an easy bucket."],
-            ["Stolen", `${e} read your pass and stole it.`],
+            [FL_I18N.L("BASKETBALL_UNSELFISH"), FL_I18N.L("BASKETBALL_YOU_DISHED_IT_TO_A")],
+            [FL_I18N.L("BASKETBALL_STOLEN"), FL_I18N.L("BASKETBALL_READ_YOUR_PASS_AND_STOLE", { E: e })],
           ],
         ],
       }),
       iso: (e) => ({
-        title: "Isolation",
-        lead: `You have the ball, and ${e} is guarding you one-on-one. A packed arena is watching.`,
+        title: FL_I18N.L("BASKETBALL_ISOLATION"),
+        lead: FL_I18N.L("BASKETBALL_YOU_HAVE_THE_BALL_AND", { E: e }),
         opts: [
           [
-            "Drive to the basket",
-            "Dribbling",
+            FL_I18N.L("BASKETBALL_DRIVE_TO_THE_BASKET"),
+            FL_I18N.L("BASKETBALL_DRIBBLING"),
             0.05,
-            ["And one!", `You drove right past ${e} and finished through the contact!`],
-            ["Walled up", `${e} walled up and forced a terrible shot.`],
+            [FL_I18N.L("BASKETBALL_AND_ONE"), FL_I18N.L("BASKETBALL_YOU_DROVE_RIGHT_PAST_AND", { E: e })],
+            [FL_I18N.L("BASKETBALL_WALLED_UP"), FL_I18N.L("BASKETBALL_WALLED_UP_AND_FORCED_A", { E: e })],
           ],
           [
-            "Pull up for a jumper",
-            "Shooting",
+            FL_I18N.L("BASKETBALL_PULL_UP_FOR_A_JUMPER"),
+            FL_I18N.L("BASKETBALL_SHOOTING"),
             0.03,
-            ["Cash", `You pulled up in ${e}'s face and nailed it.`],
-            ["Brick", "Your jumper clanked off the side of the rim."],
+            [FL_I18N.L("GAME_HTML_CASH"), FL_I18N.L("BASKETBALL_YOU_PULLED_UP_IN_S", { E: e })],
+            [FL_I18N.L("BASKETBALL_BRICK"), FL_I18N.L("BASKETBALL_YOUR_JUMPER_CLANKED_OFF_THE")],
           ],
           [
-            "Try a crossover",
-            "Tricks",
+            FL_I18N.L("BASKETBALL_TRY_A_CROSSOVER"),
+            FL_I18N.L("BASKETBALL_TRICKS"),
             -0.08,
-            ["Ankle breaker!", `Your crossover sent ${e} to the floor! The crowd went wild!`],
-            ["Picked off", `${e} poked the ball away from your crossover.`],
+            [FL_I18N.L("BASKETBALL_ANKLE_BREAKER"), FL_I18N.L("BASKETBALL_YOUR_CROSSOVER_SENT_TO_THE", { E: e })],
+            [FL_I18N.L("BASKETBALL_PICKED_OFF"), FL_I18N.L("BASKETBALL_POKED_THE_BALL_AWAY_FROM", { E: e })],
             1,
           ],
           [
-            "Pass the ball",
-            "Passing",
+            FL_I18N.L("BASKETBALL_PASS_THE_BALL"),
+            FL_I18N.L("BASKETBALL_PASSING"),
             0.12,
-            ["Hockey assist", "You moved the ball and your team got a wide-open three."],
-            ["Turnover", "Your pass was deflected out of bounds."],
+            [FL_I18N.L("BASKETBALL_HOCKEY_ASSIST"), FL_I18N.L("BASKETBALL_YOU_MOVED_THE_BALL_AND")],
+            [FL_I18N.L("BASKETBALL_TURNOVER"), FL_I18N.L("BASKETBALL_YOUR_PASS_WAS_DEFLECTED_OUT")],
           ],
         ],
       }),
       lastline: (e) => ({
-        title: "In-Game Moment",
-        lead: `${e} is driving to the basket, and you're the last line of defense!`,
+        title: FL_I18N.L("BASKETBALL_IN_GAME_MOMENT"),
+        lead: FL_I18N.L("BASKETBALL_IS_DRIVING_TO_THE_BASKET", { E: e }),
         opts: [
           [
-            "Attempt a block",
-            "Defending",
+            FL_I18N.L("BASKETBALL_ATTEMPT_A_BLOCK"),
+            FL_I18N.L("BASKETBALL_DEFENDING"),
             -0.05,
-            ["Denied!", `You pinned ${e}'s layup against the glass!`],
-            ["Dunked on!", `${e} threw down a powerful dunk over you!`],
+            [FL_I18N.L("BASKETBALL_DENIED"), FL_I18N.L("BASKETBALL_YOU_PINNED_S_LAYUP_AGAINST", { E: e })],
+            [FL_I18N.L("BASKETBALL_DUNKED_ON"), FL_I18N.L("BASKETBALL_THREW_DOWN_A_POWERFUL_DUNK", { E: e })],
             1,
           ],
           [
-            "Try to steal the ball",
-            "Defending",
+            FL_I18N.L("BASKETBALL_TRY_TO_STEAL_THE_BALL"),
+            FL_I18N.L("BASKETBALL_DEFENDING"),
             -0.08,
-            ["Pickpocket", `You stripped ${e} clean and took it the other way!`],
-            ["Blown by", `${e} went right around you for an easy layup.`],
+            [FL_I18N.L("CRIME_AND_PICKPOCKET"), FL_I18N.L("BASKETBALL_YOU_STRIPPED_CLEAN_AND_TOOK", { E: e })],
+            [FL_I18N.L("BASKETBALL_BLOWN_BY"), FL_I18N.L("BASKETBALL_WENT_RIGHT_AROUND_YOU_FOR", { E: e })],
           ],
           [
-            "Play tight defense",
-            "Defending",
+            FL_I18N.L("BASKETBALL_PLAY_TIGHT_DEFENSE"),
+            FL_I18N.L("BASKETBALL_DEFENDING"),
             0.08,
-            ["Forced a miss", `You stayed with ${e} and forced a tough miss.`],
-            ["Too strong", `${e} backed you down and scored anyway.`],
+            [FL_I18N.L("BASKETBALL_FORCED_A_MISS"), FL_I18N.L("BASKETBALL_YOU_STAYED_WITH_AND_FORCED", { E: e })],
+            [FL_I18N.L("BASKETBALL_TOO_STRONG"), FL_I18N.L("BASKETBALL_BACKED_YOU_DOWN_AND_SCORED", { E: e })],
           ],
           [
-            "Back off",
-            "Rebounding",
+            FL_I18N.L("ACCOUNT_MARKET_BACK_OFF"),
+            FL_I18N.L("BASKETBALL_REBOUNDING"),
             0.2,
-            ["Rebound", `${e} missed, and you grabbed the rebound.`],
-            ["Easy bucket", `You backed off, and ${e} scored an easy bucket. Your coach was not happy.`],
+            [FL_I18N.L("BASKETBALL_REBOUND"), FL_I18N.L("BASKETBALL_MISSED_AND_YOU_GRABBED_THE", { E: e })],
+            [FL_I18N.L("BASKETBALL_EASY_BUCKET"), FL_I18N.L("BASKETBALL_YOU_BACKED_OFF_AND_SCORED", { E: e })],
           ],
         ],
       }),
       lob: (e) => ({
         title: "Alley-Oop",
-        lead: `Your point guard throws a lob toward the rim with ${e} in the way!`,
+        lead: FL_I18N.L("BASKETBALL_YOUR_POINT_GUARD_THROWS_A", { E: e }),
         opts: [
           [
-            "Catch it and slam it",
-            "Rebounding",
+            FL_I18N.L("BASKETBALL_CATCH_IT_AND_SLAM_IT"),
+            FL_I18N.L("BASKETBALL_REBOUNDING"),
             0.08,
-            ["Oop!", `You caught the lob over ${e} and slammed it home!`],
-            ["Fumbled", "The lob slipped right through your hands."],
+            [FL_I18N.L("BASKETBALL_OOP"), FL_I18N.L("BASKETBALL_YOU_CAUGHT_THE_LOB_OVER", { E: e })],
+            [FL_I18N.L("BASKETBALL_FUMBLED"), FL_I18N.L("BASKETBALL_THE_LOB_SLIPPED_RIGHT_THROUGH")],
           ],
           [
-            "Reverse alley-oop",
-            "Tricks",
+            FL_I18N.L("BASKETBALL_REVERSE_ALLEY_OOP"),
+            FL_I18N.L("BASKETBALL_TRICKS"),
             -0.15,
-            ["Poster!", "You caught it and finished with a reverse slam! The bench is going crazy!"],
-            ["Mistimed", "You mistimed the reverse and landed flat on your back."],
+            [FL_I18N.L("BASKETBALL_POSTER"), FL_I18N.L("BASKETBALL_YOU_CAUGHT_IT_AND_FINISHED")],
+            [FL_I18N.L("BASKETBALL_MISTIMED"), FL_I18N.L("BASKETBALL_YOU_MISTIMED_THE_REVERSE_AND")],
             1,
           ],
           [
-            "Lay it in softly",
-            "Shooting",
+            FL_I18N.L("BASKETBALL_LAY_IT_IN_SOFTLY"),
+            FL_I18N.L("BASKETBALL_SHOOTING"),
             0.15,
-            ["Smooth", "You caught it and laid it in softly."],
-            ["Too soft", "Your soft finish rolled off the rim."],
+            [FL_I18N.L("CRIME_AND_SMOOTH"), FL_I18N.L("BASKETBALL_YOU_CAUGHT_IT_AND_LAID")],
+            [FL_I18N.L("BASKETBALL_TOO_SOFT"), FL_I18N.L("BASKETBALL_YOUR_SOFT_FINISH_ROLLED_OFF")],
           ],
         ],
       }),
       three: (e) => ({
-        title: "Open Three",
-        lead: `${e} left you wide open behind the three-point line, and the ball swings your way.`,
+        title: FL_I18N.L("BASKETBALL_OPEN_THREE"),
+        lead: FL_I18N.L("BASKETBALL_LEFT_YOU_WIDE_OPEN_BEHIND", { E: e }),
         opts: [
           [
-            "Shoot it",
-            "Shooting",
+            FL_I18N.L("BASKETBALL_SHOOT_IT"),
+            FL_I18N.L("BASKETBALL_SHOOTING"),
             0.1,
-            ["Splash!", "You drained the open three!"],
-            ["Airball", 'You shot an airball. The opposing crowd chants "AIRBALL!" all game.'],
+            [FL_I18N.L("BASKETBALL_SPLASH"), FL_I18N.L("BASKETBALL_YOU_DRAINED_THE_OPEN_THREE")],
+            [FL_I18N.L("BASKETBALL_AIRBALL"), FL_I18N.L("BASKETBALL_YOU_SHOT_AN_AIRBALL_THE")],
           ],
           [
-            "Pump fake and drive",
-            "Dribbling",
+            FL_I18N.L("BASKETBALL_PUMP_FAKE_AND_DRIVE"),
+            FL_I18N.L("BASKETBALL_DRIBBLING"),
             0,
-            ["Got him", `${e} flew by on the pump fake, and you drove in for a layup!`],
-            ["Fooled nobody", "Nobody bit on your pump fake, and the shot clock expired."],
+            [FL_I18N.L("BASKETBALL_GOT_HIM"), FL_I18N.L("BASKETBALL_FLEW_BY_ON_THE_PUMP", { E: e })],
+            [FL_I18N.L("BASKETBALL_FOOLED_NOBODY"), FL_I18N.L("BASKETBALL_NOBODY_BIT_ON_YOUR_PUMP")],
           ],
           [
-            "Step back three",
-            "Tricks",
+            FL_I18N.L("BASKETBALL_STEP_BACK_THREE"),
+            FL_I18N.L("BASKETBALL_TRICKS"),
             -0.12,
             [
               "Cold-blooded",
-              "You stepped back even further and buried the deep three! You stared down their bench.",
+              FL_I18N.L("BASKETBALL_YOU_STEPPED_BACK_EVEN_FURTHER"),
             ],
-            ["Way off", "Your step back three missed everything."],
+            [FL_I18N.L("BASKETBALL_WAY_OFF"), FL_I18N.L("BASKETBALL_YOUR_STEP_BACK_THREE_MISSED")],
             1,
           ],
           [
-            "Swing it to a teammate",
-            "Passing",
+            FL_I18N.L("BASKETBALL_SWING_IT_TO_A_TEAMMATE"),
+            FL_I18N.L("BASKETBALL_PASSING"),
             0.12,
-            ["Extra pass", "You made the extra pass, and your teammate hit the three."],
-            ["Bad pass", "Your swing pass went out of bounds."],
+            [FL_I18N.L("BASKETBALL_EXTRA_PASS"), FL_I18N.L("BASKETBALL_YOU_MADE_THE_EXTRA_PASS")],
+            [FL_I18N.L("BASKETBALL_BAD_PASS"), FL_I18N.L("BASKETBALL_YOUR_SWING_PASS_WENT_OUT")],
           ],
         ],
       }),
       loose: (e) => ({
-        title: "Loose Ball",
-        lead: `A loose ball is rolling toward the sideline, and ${e} is diving for it too!`,
+        title: FL_I18N.L("BASKETBALL_LOOSE_BALL"),
+        lead: FL_I18N.L("BASKETBALL_A_LOOSE_BALL_IS_ROLLING", { E: e }),
         opts: [
           [
-            "Dive for it",
-            "Defending",
+            FL_I18N.L("BASKETBALL_DIVE_FOR_IT"),
+            FL_I18N.L("BASKETBALL_DEFENDING"),
             0.05,
-            ["Hustle play", "You dove onto the floor and won the loose ball! Your teammates mobbed you."],
-            ["Ouch", "You dove into the scorer's table and bruised your ribs."],
+            [FL_I18N.L("BASKETBALL_HUSTLE_PLAY"), FL_I18N.L("BASKETBALL_YOU_DOVE_ONTO_THE_FLOOR")],
+            [FL_I18N.L("RELATIONSHIPS_AND_OUCH"), FL_I18N.L("BASKETBALL_YOU_DOVE_INTO_THE_SCORER")],
           ],
           [
-            "Tap it to a teammate",
-            "Passing",
+            FL_I18N.L("BASKETBALL_TAP_IT_TO_A_TEAMMATE"),
+            FL_I18N.L("BASKETBALL_PASSING"),
             0,
-            ["Saved it", "You tapped it back in bounds to a teammate!"],
-            ["Out of bounds", "You tapped it right out of bounds."],
+            [FL_I18N.L("BASKETBALL_SAVED_IT"), FL_I18N.L("BASKETBALL_YOU_TAPPED_IT_BACK_IN")],
+            [FL_I18N.L("BASKETBALL_OUT_OF_BOUNDS"), FL_I18N.L("BASKETBALL_YOU_TAPPED_IT_RIGHT_OUT")],
           ],
           [
-            "Let it go",
-            "Rebounding",
+            FL_I18N.L("MILEV_GENERAL_LET_IT_GO"),
+            FL_I18N.L("BASKETBALL_REBOUNDING"),
             0.3,
-            ["Played it safe", "You let it roll out of bounds."],
-            ["Lazy", "Your coach yelled at you for not hustling."],
+            [FL_I18N.L("BASKETBALL_PLAYED_IT_SAFE"), FL_I18N.L("BASKETBALL_YOU_LET_IT_ROLL_OUT")],
+            [FL_I18N.L("CEMETERY_LAZY"), FL_I18N.L("BASKETBALL_YOUR_COACH_YELLED_AT_YOU")],
           ],
         ],
       }),
     },
-    Ae = (e) => `<br><br>Your reputation went ${e ? "up" : "down"}.`;
+    Ae = (e) => `<br><br>${FL_I18N.L("BASKETBALL_YOUR_REPUTATION_WENT", { VALUE: e ? "up" : "down" })}`;
   function He(e, t, a = 0, s, o) {
     v({
       tag: t,
       iconSrc: i("ball"),
-      title: e.title || "Pivotal Moment",
-      lead: `${e.lead}<br><br>What will you do?`,
+      title: e.title || FL_I18N.L("BASKETBALL_PIVOTAL_MOMENT"),
+      lead: `${e.lead}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
       surprise: !0,
       buttons: e.opts.map(([e, t, n, r, l, c]) => [
         e,
@@ -2913,8 +2913,8 @@
               (d.skills[t] = clamp(d.skills[t] + rint(0, 1))),
               say(
                 s
-                  ? `I came up clutch with a ${e.toLowerCase()} in a pivotal moment.`
-                  : `${r[0].replace(/!$/, "")}: I chose to ${e.toLowerCase()} in a game.`,
+                  ? FL_I18N.L("BASKETBALL_I_CAME_UP_CLUTCH_WITH", { TO_LOWER_CASE: e.toLowerCase() })
+                  : FL_I18N.L("BASKETBALL_I_CHOSE_TO_IN_A", { REPLACE: r[0].replace(/!$/, ""), TO_LOWER_CASE: e.toLowerCase() }),
               ),
               $("bb-award"))
             : ((d.conf = clamp(Ie() - rint(3, 8))),
@@ -2925,60 +2925,60 @@
               "Dive for it" === e && (d.missed = (d.missed || 0) + rint(1, 3)),
               say(
                 s
-                  ? "I came up short in a pivotal moment."
-                  : `${l[0].replace(/!$/, "")}: I chose to ${e.toLowerCase()} in a game.`,
+                  ? FL_I18N.L("BASKETBALL_I_CAME_UP_SHORT_IN")
+                  : FL_I18N.L("BASKETBALL_I_CHOSE_TO_IN_A", { REPLACE: l[0].replace(/!$/, ""), TO_LOWER_CASE: e.toLowerCase() }),
               ),
               play("buzzer"));
           const [y, f] = p ? r : l;
           v({
-            tag: "Result",
+            tag: FL_I18N.L("BASKETBALL_RESULT"),
             iconSrc: i("ball"),
             title: y,
             lead: f + Ae(p),
-            bars: [["Confidence", d.conf, d.conf >= 50 ? "#2fa03b" : d.conf >= 25 ? "#f5841f" : "#d62828"]],
+            bars: [[FL_I18N.L("SALON_SURGERY_CONFIDENCE"), d.conf, d.conf >= 50 ? "#2fa03b" : d.conf >= 25 ? "#f5841f" : "#d62828"]],
             buttons: [
               [
-                p ? pickR(["Great!", "Awesome!", "Let's go!"]) : pickR(["Damn...", "Ugh...", "Next time..."]),
+                p ? pickR([FL_I18N.L("BASKETBALL_GREAT"), FL_I18N.L("WORK_EVENTS_AWESOME"), FL_I18N.L("LIFE_AND_LET_S_GO")]) : pickR(["Damn...", "Ugh...", FL_I18N.L("BASKETBALL_NEXT_TIME")]),
                 () => {
                   p &&
                     c &&
                     chance(0.4) &&
                     v({
-                      tag: "In-Game Moment",
+                      tag: FL_I18N.L("BASKETBALL_IN_GAME_MOMENT"),
                       iconSrc: i("ball"),
-                      title: "Celebration",
-                      lead: "The crowd is going crazy after your highlight play!<br><br>How will you celebrate?",
+                      title: FL_I18N.L("BASKETBALL_CELEBRATION"),
+                      lead: `${FL_I18N.L("BASKETBALL_THE_CROWD_IS_GOING_CRAZY")}<br><br>${FL_I18N.L("BASKETBALL_HOW_WILL_YOU_CELEBRATE")}`,
                       surprise: !0,
                       buttons: [
-                        "Flex on the crowd",
-                        "Hit my signature dance",
-                        "Stare down their bench",
-                        "Stay humble",
+                        FL_I18N.L("BASKETBALL_FLEX_ON_THE_CROWD"),
+                        FL_I18N.L("BASKETBALL_HIT_MY_SIGNATURE_DANCE"),
+                        FL_I18N.L("BASKETBALL_STARE_DOWN_THEIR_BENCH"),
+                        FL_I18N.L("MILEV_GENERAL_STAY_HUMBLE"),
                       ].map((e, t) => [
                         e,
                         () => {
                           const a = u();
                           return 3 === t
                             ? (ce(2),
-                              say("I stayed humble after a big play."),
+                              say(FL_I18N.L("BASKETBALL_I_STAYED_HUMBLE_AFTER_A")),
                               S(
-                                "Humble",
-                                "You jogged back on defense like it was nothing. Your coach respects that.",
+                                FL_I18N.L("WAR_AND_HUMBLE"),
+                                FL_I18N.L("BASKETBALL_YOU_JOGGED_BACK_ON_DEFENSE"),
                               ))
-                            : chance(0.2 + Ce("Celebrations") / 110 - (2 === t ? 0.2 : 0))
+                            : chance(0.2 + Ce(FL_I18N.L("BASKETBALL_CELEBRATIONS")) / 110 - (2 === t ? 0.2 : 0))
                               ? (ue(rint(1, 3)),
                                 (a.skills.Celebrations = clamp(a.skills.Celebrations + 1)),
-                                say(`I celebrated a highlight play: ${e.toLowerCase()}.`),
+                                say(FL_I18N.L("BASKETBALL_I_CELEBRATED_A_HIGHLIGHT_PLAY", { TO_LOWER_CASE: e.toLowerCase() })),
                                 S(
-                                  pickR(["Iconic", "Viral moment", "The crowd loved it"]),
-                                  "Your celebration is all over social media.",
+                                  pickR([FL_I18N.L("BASKETBALL_ICONIC"), FL_I18N.L("BASKETBALL_VIRAL_MOMENT"), FL_I18N.L("BASKETBALL_THE_CROWD_LOVED_IT")]),
+                                  FL_I18N.L("BASKETBALL_YOUR_CELEBRATION_IS_ALL_OVER"),
                                 ))
                               : (ce(-3),
                                 (a.conf = clamp(Ie() - 3)),
-                                say("I got a technical foul for my celebration."),
+                                say(FL_I18N.L("BASKETBALL_I_GOT_A_TECHNICAL_FOUL")),
                                 void S(
-                                  "Technical foul",
-                                  "The referee gave you a technical foul for taunting.",
+                                  FL_I18N.L("BASKETBALL_TECHNICAL_FOUL"),
+                                  FL_I18N.L("BASKETBALL_THE_REFEREE_GAVE_YOU_A"),
                                 ));
                         },
                       ]),
@@ -2999,24 +2999,24 @@
       a = he(),
       s = a.full;
     v({
-      tag: "Game",
+      tag: FL_I18N.L("BASKETBALL_GAME"),
       iconSrc: l(t.i),
-      title: "Big Matchup",
+      title: FL_I18N.L("BASKETBALL_BIG_MATCHUP"),
       surprise: !0,
-      lead: `You're facing off against ${s}, the ${t.name}' superstar, tonight.<br><br>How do you want to approach this game?`,
+      lead: `${FL_I18N.L("BASKETBALL_YOU_RE_FACING_OFF_AGAINST", { S: s, NAME: t.name })}<br><br>${FL_I18N.L("BASKETBALL_HOW_DO_YOU_WANT_TO")}`,
       buttons: [
-        ["Guard him closely", () => He(Le.lastline(s), "In-Game Moment", 0.1)],
-        ["Focus on my own game", () => He(pickR([Le.iso, Le.three])(s), "In-Game Moment", 0.06)],
+        [FL_I18N.L("BASKETBALL_GUARD_HIM_CLOSELY"), () => He(Le.lastline(s), FL_I18N.L("BASKETBALL_IN_GAME_MOMENT"), 0.1)],
+        [FL_I18N.L("BASKETBALL_FOCUS_ON_MY_OWN_GAME"), () => He(pickR([Le.iso, Le.three])(s), FL_I18N.L("BASKETBALL_IN_GAME_MOMENT"), 0.06)],
         [
-          "Trash talk him",
+          FL_I18N.L("BASKETBALL_TRASH_TALK_HIM"),
           () => {
             ce(-1);
             const t = chance(0.5);
             (e.conf = clamp(Ie() + (t ? 4 : -4))),
-              He(pickR([Le.iso, Le.lastline])(s), "In-Game Moment", t ? 0.12 : -0.12);
+              He(pickR([Le.iso, Le.lastline])(s), FL_I18N.L("BASKETBALL_IN_GAME_MOMENT"), t ? 0.12 : -0.12);
           },
         ],
-        ["Try to impress him", () => He(pickR([Le.fastbreak, Le.lob])(s), "In-Game Moment", 0, !1, !0)],
+        [FL_I18N.L("BASKETBALL_TRY_TO_IMPRESS_HIM"), () => He(pickR([Le.fastbreak, Le.lob])(s), FL_I18N.L("BASKETBALL_IN_GAME_MOMENT"), 0, !1, !0)],
       ].map(([e, t]) => [e.replace("him", a.him), t]),
     });
   }
@@ -3024,11 +3024,11 @@
     if (!d()) return;
     const e = ["piv", "piv", "match", "play", "play", "play"][Be("kind", 6)],
       t = je();
-    if ("piv" === e) return He(Me[Be("piv", Me.length)](t), "Pivotal Moment", 0, !0);
+    if ("piv" === e) return He(Me[Be("piv", Me.length)](t), FL_I18N.L("BASKETBALL_PIVOTAL_MOMENT"), 0, !0);
     if ("match" === e) return xe();
     const a = he().full,
       s = Object.keys(Le)[Be("play", Object.keys(Le).length)];
-    return He(Le[s](a), "In-Game Moment");
+    return He(Le[s](a), FL_I18N.L("BASKETBALL_IN_GAME_MOMENT"));
   }
   function Be(e, t) {
     const a = (state.bags ||= {});

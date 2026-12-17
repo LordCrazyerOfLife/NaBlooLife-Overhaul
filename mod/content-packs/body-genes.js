@@ -144,19 +144,19 @@
   // ------------------------------------------------------------------ sports fit
   // Positive = your body helps in that sport, negative = it works against you.
   const SPORTS = [
-    ["basketball", "Basketball"],
-    ["soccer", "Football (soccer)"],
-    ["goalkeeper", "Goalkeeper"],
-    ["tennis", "Tennis"],
-    ["swim", "Swimming"],
-    ["volleyball", "Volleyball"],
-    ["boxing", "Boxing"],
-    ["rowing", "Rowing"],
-    ["track", "Track & field"],
-    ["gymnastics", "Gymnastics"],
-    ["wrestling", "Wrestling"],
-    ["baseball", "Baseball"],
-    ["hockey", "Ice hockey"],
+    ["basketball", FL_I18N.L("RELATIONSHIPS_AND_BASKETBALL")],
+    ["soccer", L("BODY_GENES_FOOTBALL_SOCCER")],
+    ["goalkeeper", FL_I18N.L("BODY_GENES_GOALKEEPER")],
+    ["tennis", FL_I18N.L("RELATIONSHIPS_AND_TENNIS")],
+    ["swim", FL_I18N.L("BODY_GENES_SWIMMING")],
+    ["volleyball", FL_I18N.L("HEALTH_AND_VOLLEYBALL")],
+    ["boxing", FL_I18N.L("RELATIONSHIPS_AND_BOXING")],
+    ["rowing", FL_I18N.L("BODY_GENES_ROWING")],
+    ["track", L("BODY_GENES_TRACK_FIELD")],
+    ["gymnastics", FL_I18N.L("BODY_GENES_GYMNASTICS")],
+    ["wrestling", FL_I18N.L("BODY_GENES_WRESTLING")],
+    ["baseball", FL_I18N.L("RELATIONSHIPS_AND_BASEBALL")],
+    ["hockey", L("BODY_GENES_ICE_HOCKEY")],
   ];
 
   const edgeOf = (p, sport, pos) => {
@@ -235,7 +235,7 @@
   };
   const card = (o) => {
     try {
-      if (typeof window.jCard === "function") window.jCard({ tag: "Genetics", ...o });
+      if (typeof window.jCard === "function") window.jCard({ tag: FL_I18N.L("BODY_GENES_GENETICS"), ...o });
       else if (typeof window.notice === "function") window.notice(o.title, o.lead);
       else if (typeof window.say === "function") window.say(o.lead.replace(/<[^>]+>/g, ""));
     } catch (e) {
@@ -266,41 +266,41 @@
     if (kind === "tall")
       return card({
         iconSrc: "stat-emoji/face-smile.png",
-        title: "You play basketball, right?",
-        lead: `A stranger stops you in the street: "You're huge, do you play basketball?" You're ${cur.h} cm tall. What do you say?`,
+        title: L("BODY_GENES_YOU_PLAY_BASKETBALL_RIGHT"),
+        lead: L("BODY_GENES_A_STRANGER_STOPS_YOU_IN", { H: cur.h }),
         choices: [
-          ["Tell them you do", () => (stat("Happiness", 3), stat("Looks", 1), line("I let the stranger believe I play basketball. It made my day."))],
-          ["Say you don't", () => (stat("Smarts", 1), line("I told the stranger the truth: I just eat my vegetables."))],
+          [L("BODY_GENES_TELL_THEM_YOU_DO"), () => (stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 3), stat(FL_I18N.L("LIFE_EVENTS_LOOKS"), 1), line(L("BODY_GENES_I_LET_THE_STRANGER_BELIEVE")))],
+          [L("BODY_GENES_SAY_YOU_DON_T"), () => (stat(FL_I18N.L("LIFE_EVENTS_SMARTS"), 1), line(L("BODY_GENES_I_TOLD_THE_STRANGER_THE")))],
         ],
       });
 
     if (kind === "short")
       return card({
         iconSrc: "emoji/1f610.png",
-        title: "Head pat",
-        lead: `Someone pats your head and calls you "cute" in front of everyone. You're ${cur.h} cm tall.`,
+        title: L("BODY_GENES_HEAD_PAT"),
+        lead: L("BODY_GENES_SOMEONE_PATS_YOUR_HEAD_AND", { H: cur.h }),
         choices: [
-          ["Laugh it off", () => (stat("Happiness", 1), line("I laughed off the head pat."))],
-          ["Tell them to stop", () => (stat("Happiness", -1), stat("Smarts", 1), line("I told them to stop treating me like a kid."))],
+          [L("MILEV_GENERAL_LAUGH_IT_OFF"), () => (stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 1), line(L("BODY_GENES_I_LAUGHED_OFF_THE_HEAD")))],
+          [L("KID_SOCIAL_TELL_THEM_TO_STOP"), () => (stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), -1), stat(FL_I18N.L("LIFE_EVENTS_SMARTS"), 1), line(L("BODY_GENES_I_TOLD_THEM_TO_STOP")))],
         ],
       });
 
     if (kind === "reach")
       return card({
         iconSrc: "emoji/1f4aa.png",
-        title: "Long arms",
-        lead: `The jar on the top shelf is out of everyone's reach. Your ${cur.s} cm wingspan grabs it without a ladder.`,
-        choices: [["Hand it over", () => (stat("Happiness", 2), line("I reached the top shelf for the whole family."))]],
+        title: L("BODY_GENES_LONG_ARMS"),
+        lead: L("BODY_GENES_THE_JAR_ON_THE_TOP", { S: cur.s }),
+        choices: [[L("KID_SOCIAL_HAND_IT_OVER"), () => (stat(FL_I18N.L("LIFE_EVENTS_HAPPINESS"), 2), line(L("BODY_GENES_I_REACHED_THE_TOP_SHELF")))]],
       });
 
     if (kind === "heavy")
       return card({
         iconSrc: "emoji/1fa7a.png",
-        title: "The doctor's scale",
-        lead: `The doctor says your weight is ${cur.w} kg for ${cur.h} cm and it is starting to cost you. What do you do?`,
+        title: L("BODY_GENES_THE_DOCTOR_S_SCALE"),
+        lead: L("BODY_GENES_THE_DOCTOR_SAYS_YOUR_WEIGHT", { W: cur.w, H: cur.h }),
         choices: [
-          ["Start walking every day", () => (stat("Health", 3), (state.body.dw = (Number(state.body.dw) || 0) - 1.5), line("I started walking every day to lose some weight."))],
-          ["Ignore it", () => (stat("Health", -2), line("I ignored the doctor and kept eating the same."))],
+          [L("BODY_GENES_START_WALKING_EVERY_DAY"), () => (stat(FL_I18N.L("KID_EVENTS_HEALTH"), 3), (state.body.dw = (Number(state.body.dw) || 0) - 1.5), line(L("BODY_GENES_I_STARTED_WALKING_EVERY_DAY")))],
+          [L("MILEV_GENERAL_IGNORE_IT"), () => (stat(FL_I18N.L("KID_EVENTS_HEALTH"), -2), line(L("BODY_GENES_I_IGNORED_THE_DOCTOR_AND")))],
         ],
       });
 
@@ -308,10 +308,10 @@
       return card({
         iconSrc: "emoji/1f35e.png",
         title: "Light-headed",
-        lead: `You get dizzy standing up too fast. At ${cur.w} kg for ${cur.h} cm, you are not eating enough.`,
+        lead: L("BODY_GENES_YOU_GET_DIZZY_STANDING_UP", { W: cur.w, H: cur.h }),
         choices: [
-          ["Eat more, train less", () => (stat("Health", 3), (state.body.dw = (Number(state.body.dw) || 0) + 1.5), line("I started eating more and feeling stronger."))],
-          ["Push through it", () => (stat("Health", -2), line("I pushed through the dizziness."))],
+          [L("BODY_GENES_EAT_MORE_TRAIN_LESS"), () => (stat(FL_I18N.L("KID_EVENTS_HEALTH"), 3), (state.body.dw = (Number(state.body.dw) || 0) + 1.5), line(L("BODY_GENES_I_STARTED_EATING_MORE_AND")))],
+          [L("MILEV_GENERAL_PUSH_THROUGH_IT"), () => (stat(FL_I18N.L("KID_EVENTS_HEALTH"), -2), line(L("BODY_GENES_I_PUSHED_THROUGH_THE_DIZZINESS")))],
         ],
       });
   };
@@ -354,41 +354,41 @@
       return `<div class="bg-sport">${name}${fitBar(e)}</div>`;
     }).join("");
     const fam = [
-      dad ? `<div class="bg-fam"><span>Father</span><b>${dp.h} cm · ${dp.w} kg · ${dp.s} cm</b></div>` : "",
-      mom ? `<div class="bg-fam"><span>Mother</span><b>${mp.h} cm · ${mp.w} kg · ${mp.s} cm</b></div>` : "",
+      dad ? `<div class="bg-fam"><span>${FL_I18N.L("KID_SOCIAL_FATHER")}</span><b>${FL_I18N.L("BODY_GENES_CM_KG_CM", { H: dp.h, W: dp.w, S: dp.s })}</b></div>` : "",
+      mom ? `<div class="bg-fam"><span>${FL_I18N.L("KID_SOCIAL_MOTHER")}</span><b>${FL_I18N.L("BODY_GENES_CM_KG_CM", { H: mp.h, W: mp.w, S: mp.s })}</b></div>` : "",
     ].join("");
     const kids = (state.family || [])
       .filter((f) => f && f.kind === "child" && f.phys)
       .slice(0, 6)
-      .map((f) => `<div class="bg-fam"><span>${f.first || "Child"}${f.age != null ? ` (${f.age})` : ""}</span><b>${f.phys.h} cm · ${f.phys.w} kg · ${f.phys.s} cm</b></div>`)
+      .map((f) => `<div class="bg-fam"><span>${f.first || FL_I18N.L("AVATAR_AND_CHILD")}${f.age != null ? ` (${f.age})` : ""}</span><b>${FL_I18N.L("BODY_GENES_CM_KG_CM", { H: f.phys.h, W: f.phys.w, S: f.phys.s })}</b></div>`)
       .join("");
     return `
-      <div class="bg-hero"><img src="genes/lrp5.png" alt=""><div><b>${cur.h} cm</b><span>${cur.w} kg · ${cur.s} cm wingspan</span></div></div>
+      <div class="bg-hero"><img src="genes/lrp5.png" alt=""><div><b>${cur.h} cm</b><span>${FL_I18N.L("BODY_GENES_KG_CM_WINGSPAN", { W: cur.w, S: cur.s })}</span></div></div>
       <div class="bg-rows">
-        <div class="bg-row"><span>Height</span><b>${age >= 20 ? "grown" : `${Math.round((cur.h / b.hp) * 100)}% of ${b.hp} cm`}</b><em>taller than ${pct(cur.h, H_MEAN[b.sex], H_SD[b.sex])}%</em></div>
-        <div class="bg-row"><span>Weight</span><b>${cur.w} kg</b><em>BMI ${r1(bmi)} · ${pct(bmi, BMI_MEAN, BMI_SD)}%</em></div>
-        <div class="bg-row"><span>Wingspan</span><b>${cur.s} cm</b><em>${cur.s - cur.h >= 5 ? "+" : ""}${cur.s - cur.h} cm vs height</em></div>
-        <div class="bg-row"><span>Adult projection</span><b>${b.hp} cm · ${b.wp} kg</b><em>${b.custom ? "custom genes" : "family genes"}</em></div>
+        <div class="bg-row"><span>${FL_I18N.L("FAMILY_TREE_HEIGHT")}</span><b>${age >= 20 ? "grown" : L("BODY_GENES_OF_CM", { ROUND: Math.round((cur.h / b.hp) * 100), HP: b.hp })}</b><em>${FL_I18N.L("BODY_GENES_TALLER_THAN", { PCT: pct(cur.h, H_MEAN[b.sex], H_SD[b.sex]) })}</em></div>
+        <div class="bg-row"><span>${FL_I18N.L("ERA_ACTIVITIES_WEIGHT")}</span><b>${cur.w} kg</b><em>${FL_I18N.L("BODY_GENES_BMI", { R1: r1(bmi), PCT: pct(bmi, BMI_MEAN, BMI_SD) })}</em></div>
+        <div class="bg-row"><span>${FL_I18N.L("BODY_GENES_WINGSPAN")}</span><b>${cur.s} cm</b><em>${FL_I18N.L("BODY_GENES_CM_VS_HEIGHT", { VALUE: cur.s - cur.h >= 5 ? "+" : "", VALUE_2: cur.s - cur.h })}</em></div>
+        <div class="bg-row"><span>${FL_I18N.L("BODY_GENES_ADULT_PROJECTION")}</span><b>${FL_I18N.L("BODY_GENES_CM_KG", { HP: b.hp, WP: b.wp })}</b><em>${b.custom ? L("BODY_GENES_CUSTOM_GENES") : L("BODY_GENES_FAMILY_GENES")}</em></div>
       </div>
-      <div class="bg-sec">SPORTS FIT</div>
+      <div class="bg-sec">${FL_I18N.L("BODY_GENES_SPORTS_FIT")}</div>
       <div class="bg-sports">${sports}</div>
-      <div class="bg-sec">FAMILY GENES</div>
+      <div class="bg-sec">${FL_I18N.L("BODY_GENES_FAMILY_GENES_2")}</div>
       ${fam}${kids}
       <div class="bg-btns">
-        <button id="bgCustom">Custom genes</button>
-        <button id="bgFamily">${b.custom ? "Back to family genes" : "Re-roll family genes"}</button>
+        <button id="bgCustom">${FL_I18N.L("BODY_GENES_CUSTOM_GENES_2")}</button>
+        <button id="bgFamily">${b.custom ? L("BODY_GENES_BACK_TO_FAMILY_GENES") : L("BODY_GENES_RE_ROLL_FAMILY_GENES")}</button>
       </div>
-      <div class="bg-note">Height, weight and wingspan are inherited from your parents and settle by age 20. Your body helps or hurts in each sport, and extreme weight slowly moves your Health.</div>`;
+      <div class="bg-note">${FL_I18N.L("BODY_GENES_HEIGHT_WEIGHT_AND_WINGSPAN_ARE")}</div>`;
   };
 
   const customHtml = (b) => {
     const bmi = b.wp / Math.pow(b.hp / 100, 2);
     return `
-      <div class="bg-hero"><img src="genes/lrp5.png" alt=""><div><b>Custom genes</b><span>Set the adult body you were born to have</span></div></div>
-      <div class="bg-edit" data-k="hp"><span>Height</span><button data-d="-1">−</button><b>${b.hp} cm</b><button data-d="1">+</button></div>
-      <div class="bg-edit" data-k="bmi"><span>Build</span><button data-d="-0.2">−</button><b>BMI ${r1(bmi)} · ${b.wp} kg</b><button data-d="0.2">+</button></div>
-      <div class="bg-edit" data-k="ratio"><span>Wingspan</span><button data-d="-0.01">−</button><b>${Math.round(b.hp * b.ratio)} cm (${r1(b.ratio * 100)}%)</b><button data-d="0.01">+</button></div>
-      <div class="bg-btns"><button id="bgBack">Back</button></div>`;
+      <div class="bg-hero"><img src="genes/lrp5.png" alt=""><div><b>${FL_I18N.L("BODY_GENES_CUSTOM_GENES_2")}</b><span>${FL_I18N.L("BODY_GENES_SET_THE_ADULT_BODY_YOU")}</span></div></div>
+      <div class="bg-edit" data-k="hp"><span>${FL_I18N.L("FAMILY_TREE_HEIGHT")}</span><button data-d="-1">−</button><b>${b.hp} cm</b><button data-d="1">+</button></div>
+      <div class="bg-edit" data-k="bmi"><span>${FL_I18N.L("BODY_GENES_BUILD")}</span><button data-d="-0.2">−</button><b>${FL_I18N.L("BODY_GENES_BMI_KG", { R1: r1(bmi), WP: b.wp })}</b><button data-d="0.2">+</button></div>
+      <div class="bg-edit" data-k="ratio"><span>${FL_I18N.L("BODY_GENES_WINGSPAN")}</span><button data-d="-0.01">−</button><b>${Math.round(b.hp * b.ratio)} cm (${r1(b.ratio * 100)}%)</b><button data-d="0.01">+</button></div>
+      <div class="bg-btns"><button id="bgBack">${FL_I18N.L("WAR_AND_BACK")}</button></div>`;
   };
 
   let wrap = null;
@@ -477,7 +477,7 @@
     const c = curOf(b);
     const el = document.createElement("div");
     el.className = "stat-l bg-chip";
-    el.innerHTML = `Body<span class="e">${c.h} cm · ${Math.round(c.w)} kg · ${c.s} cm span</span>`;
+    el.innerHTML = `${FL_I18N.L("SPIRITS_AND_BODY")}<span class="e">${FL_I18N.L("BODY_GENES_CM_KG_CM_SPAN", { H: c.h, ROUND: Math.round(c.w), S: c.s })}</span>`;
     el.onclick = open;
     stats.appendChild(el);
     const home = document.querySelector(".home");

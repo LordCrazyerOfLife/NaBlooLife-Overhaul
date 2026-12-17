@@ -33,56 +33,56 @@
     [
       "accessibility",
       "emoji/1f5e3-fe0f.png",
-      "Accessibility",
-      "Turn on voice navigation",
+      FL_I18N.L("SETTINGS_ACCESSIBILITY"),
+      FL_I18N.L("SETTINGS_TURN_ON_VOICE_NAVIGATION"),
       { err: !0, shown: !1 },
     ],
     [
       "ageDown",
-      '<span class="set-agedown"><i></i><small>Age</small></span>',
-      "Age Down Button",
-      "Display the age down button",
+      `<span class="set-agedown"><i></i><small>${FL_I18N.L("GAME_HTML_AGE")}</small></span>`,
+      FL_I18N.L("SETTINGS_AGE_DOWN_BUTTON"),
+      FL_I18N.L("SETTINGS_DISPLAY_THE_AGE_DOWN_BUTTON"),
     ],
     [
       "challenges",
       "settings/challenges.png",
-      "Announce Challenges",
-      "Display new challenges",
+      FL_I18N.L("SETTINGS_ANNOUNCE_CHALLENGES"),
+      FL_I18N.L("SETTINGS_DISPLAY_NEW_CHALLENGES"),
       { err: !0, shown: !0 },
     ],
-    ["bigText", "settings/bigtext.png", "Bigger Text", "Increase log text size"],
-    ["bitlifeLoader", "splash/sperm0.png", "Classic Loading Theme", "Use the classic loading screen"],
+    ["bigText", "settings/bigtext.png", FL_I18N.L("SETTINGS_BIGGER_TEXT"), FL_I18N.L("SETTINGS_INCREASE_LOG_TEXT_SIZE")],
+    ["bitlifeLoader", "splash/sperm0.png", FL_I18N.L("SETTINGS_CLASSIC_LOADING_THEME"), FL_I18N.L("SETTINGS_USE_THE_CLASSIC_LOADING_SCREEN")],
     [
       "bitlifeMode",
       "ui/navbarNabloo.png",
-      "Classic Red Mode",
-      "The classic red look and loading screen",
+      FL_I18N.L("MENUS_AND_CLASSIC_RED_MODE"),
+      FL_I18N.L("MENUS_AND_THE_CLASSIC_RED_LOOK_AND"),
     ],
-    ["boosts", "settings/boosts.png", "Boosts", "Show boost opportunities"],
+    ["boosts", "settings/boosts.png", FL_I18N.L("SETTINGS_BOOSTS"), FL_I18N.L("SETTINGS_SHOW_BOOST_OPPORTUNITIES")],
     [
       "halfYear",
       "settings/halfyear.png",
-      "Half-Year Age Up",
-      "Two age-ups per year",
+      FL_I18N.L("SETTINGS_HALF_YEAR_AGE_UP"),
+      FL_I18N.L("SETTINGS_TWO_AGE_UPS_PER_YEAR"),
       { err: !0, shown: !1 },
     ],
-    ["haptics", "emoji/1f941.png", "Haptics", "Good vibrations", { err: !0, shown: !0 }],
-    ["minigames", "settings/minigames.png", "Mini-Games", "Mini-games, mega-fun", { err: !0, chev: !0 }],
-    ["perks", "emoji/1f381.png", "Perks", "Turn each premium perk on or off without losing it", { chev: !0 }],
-    ["npcAcc", "emoji/1f452.png", "NPC Accessories", "NPCs can wear accessories"],
-    ["npcMasks", "emoji/1f383.png", "NPC Masks", "NPCs can wear masks"],
-    ["pcMode", "emoji/1f5a5-fe0f.png", "PC Mode", "Fit the game to your computer screen"],
-    ["pray", "emoji/1f64f.png", "Pray Button", "Display the Pray button"],
-    ["snow", "emoji/2744-fe0f.png", "Snow & Ice", "Falling snow, snow caps and icicles in NaBlooLife"],
-    ["sound", "settings/sound.png", "Sound Effects", ""],
-    ["languages", "emoji/1f30e.png", "Languages", "", { dots: !0 }],
+    ["haptics", "emoji/1f941.png", FL_I18N.L("SETTINGS_HAPTICS"), FL_I18N.L("SETTINGS_GOOD_VIBRATIONS"), { err: !0, shown: !0 }],
+    ["minigames", "settings/minigames.png", "Mini-Games", FL_I18N.L("SETTINGS_MINI_GAMES_MEGA_FUN"), { err: !0, chev: !0 }],
+    ["perks", "emoji/1f381.png", FL_I18N.L("PERKS_TITLE"), FL_I18N.L("SETTINGS_TURN_EACH_PREMIUM_PERK_ON"), { chev: !0 }],
+    ["npcAcc", "emoji/1f452.png", FL_I18N.L("SETTINGS_NPC_ACCESSORIES"), FL_I18N.L("SETTINGS_NPCS_CAN_WEAR_ACCESSORIES")],
+    ["npcMasks", "emoji/1f383.png", FL_I18N.L("SETTINGS_NPC_MASKS"), FL_I18N.L("SETTINGS_NPCS_CAN_WEAR_MASKS")],
+    ["pcMode", "emoji/1f5a5-fe0f.png", FL_I18N.L("SETTINGS_PC_MODE"), FL_I18N.L("SETTINGS_FIT_THE_GAME_TO_YOUR")],
+    ["pray", "emoji/1f64f.png", FL_I18N.L("SETTINGS_PRAY_BUTTON"), FL_I18N.L("SETTINGS_DISPLAY_THE_PRAY_BUTTON")],
+    ["snow", "emoji/2744-fe0f.png", FL_I18N.L("SETTINGS_SNOW_ICE"), FL_I18N.L("SETTINGS_FALLING_SNOW_SNOW_CAPS_AND")],
+    ["sound", "settings/sound.png", FL_I18N.L("SETTINGS_SOUND_EFFECTS"), ""],
+    ["languages", "emoji/1f30e.png", FL_I18N.L("SETTINGS_LANGUAGES"), "", { dots: !0 }],
   ];
   // [mod] language picker; the choice is stored as settings.lang and applied by i18n.js on reload
   function openLanguages() {
-    const L = window.FL_I18N ? FL_I18N.LANGS : { en: "English" },
+    const L = window.FL_I18N ? FL_I18N.LANGS : { en: FL_I18N.L("WEB_AND_ENGLISH") },
       cur = t.lang || "en",
       FLAG = { en: "flags/us.png", es: "flags/es.png", pt: "flags/br.png", fr: "flags/fr.png", de: "flags/de.png", it: "flags/it.png", tr: "flags/tr.png", pl: "flags/pl.png", id: "flags/id.png", ru: "flags/ru.png", ja: "flags/jp.png", ko: "flags/kr.png", zh: "flags/cn.png" };
-    (sTitle.textContent = "LANGUAGES"), (sBack.innerHTML = BACK_ICON), (sBack.onclick = () => y());
+    (sTitle.textContent = FL_I18N.L("SETTINGS_LANGUAGES_2")), (sBack.innerHTML = BACK_ICON), (sBack.onclick = () => y());
     sList.innerHTML = Object.entries(L)
       .map(
         ([k, name]) =>
@@ -117,8 +117,8 @@
       t.bitlifeMode ||
         (l(".topbar"),
         l(".nav"),
-        l("#screen .s-head"),
-        l("#ftWrap .ft-head"),
+        l(FL_I18N.L("SETTINGS_SCREEN_S_HEAD")),
+        l(FL_I18N.L("SETTINGS_FTWRAP_FT_HEAD")),
         (function () {
           const e = document.getElementById("log"),
             n = document.querySelector(".phone");
@@ -990,7 +990,7 @@
   function y() {
     sProfile.replaceChildren(),
       screen.classList.remove("blk"),
-      (sTitle.textContent = "SETTINGS"),
+      (sTitle.textContent = FL_I18N.L("SETTINGS_SETTINGS")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = () => openMainMenu());
@@ -1001,7 +1001,7 @@
           return `<div class="row set-row" data-st="${n}">${o.startsWith("<") ? o : `<img src="${o}" alt="">`}<div class="t"><b>${a}</b>${r ? `<span>${r}</span>` : ""}</div>${(([e, , , , n = {}]) => (n.chev ? CHEV : n.dots ? DOTS : `<div class="set-box${(n.err ? n.shown : t[e]) ? " on" : ""}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" stroke="#e2401f" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`))(e)}</div>`;
         })
         .join("") +
-      '<div id="setModsAnchor"></div><div class="shopbtn" id="setRestore"><img src="emoji/1f4f2.png" alt=""><span>Restore Earlier Purchase...</span></div>'),
+      `<div id="setModsAnchor"></div><div class="shopbtn" id="setRestore"><img src="emoji/1f4f2.png" alt=""><span>${FL_I18N.L("FAMILY_TREE_RESTORE_EARLIER_PURCHASE_2")}</span></div>`),
       sList.querySelectorAll("[data-st]").forEach(
         (e) =>
           (e.onclick = () => {

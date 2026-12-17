@@ -8,7 +8,7 @@
   t.classList.add("out"),
   (t.id = "authGate"),
     (t.innerHTML =
-      '<div class="ag-mglow"></div><div class="ag-moon"></div><div class="ag-head"><img class="ag-bl" src="freelife/logo-royal.png" alt="NaBlooLife"><span class="ag-flw"><img class="ag-fl" src="freelife/logo.png" alt="NaBlooLife"><i class="ag-lit"></i></span></div><div class="ag-body"></div><div class="ag-ground"><div class="ag-path"></div><div class="ag-pg"><img src="freelife/penguin1.png" alt=""></div></div><div class="ag-links"><a class="ag-com ag-dc" href="https://discord.com/channels/1574148139177484432/1574148139991048370" target="_blank" rel="noopener"><img src="freelife/discord.png" alt=""><span>JOIN OUR DISCORD</span></a><a class="ag-com ag-rd" href="https://www.reddit.com/r/FreeLifeSim/" target="_blank" rel="noopener"><img src="freelife/reddit.png" alt=""><span>JOIN OUR REDDIT</span></a></div><canvas class="ag-snow"></canvas>');
+      `<div class="ag-mglow"></div><div class="ag-moon"></div><div class="ag-head"><img class="ag-bl" src="freelife/logo-royal.png" alt="NaBlooLife"><span class="ag-flw"><img class="ag-fl" src="freelife/logo.png" alt="NaBlooLife"><i class="ag-lit"></i></span></div><div class="ag-body"></div><div class="ag-ground"><div class="ag-path"></div><div class="ag-pg"><img src="freelife/penguin1.png" alt=""></div></div><div class="ag-links"><a class="ag-com ag-dc" href="https://discord.com/channels/1574148139177484432/1574148139991048370" target="_blank" rel="noopener"><img src="freelife/discord.png" alt=""><span>${FL_I18N.L("AUTH_JOIN_OUR_DISCORD")}</span></a><a class="ag-com ag-rd" href="https://www.reddit.com/r/FreeLifeSim/" target="_blank" rel="noopener"><img src="freelife/reddit.png" alt=""><span>${FL_I18N.L("AUTH_JOIN_OUR_REDDIT")}</span></a></div><canvas class="ag-snow"></canvas>`);
   const a = document.querySelector(".phone");
   a.classList.add("bl-locked"), a.append(t), window.flSmoke && flSmoke(t, 1);
   if (
@@ -570,13 +570,13 @@
   async function x(e, t) {
     const a = await new Promise((e, t) => {
       // [fix] never wait forever for IndexedDB (it blocked the start screen)
-      const to = setTimeout(() => t(new Error("IndexedDB timeout")), 5000);
+      const to = setTimeout(() => t(new Error(FL_I18N.L("MENUS_AND_INDEXEDDB_TIMEOUT"))), 5000);
       const a = indexedDB.open("bitlifepp", 1);
       (a.onupgradeneeded = () => {
         a.result.objectStoreNames.contains("lives") || a.result.createObjectStore("lives", { keyPath: "id" });
       }),
         (a.onsuccess = () => (clearTimeout(to), e(a.result))),
-        (a.onblocked = () => (clearTimeout(to), t(new Error("IndexedDB blocked")))),
+        (a.onblocked = () => (clearTimeout(to), t(new Error(FL_I18N.L("MENUS_AND_INDEXEDDB_BLOCKED"))))),
         (a.onerror = () => (clearTimeout(to), t(a.error)));
     });
     try {
@@ -678,7 +678,7 @@
           : document.documentElement.classList.contains("pc")),
         o = document.createElement("div");
       (o.className = "ll-pick"),
-        (o.innerHTML = `<h5>How are you playing?</h5><button type="button" data-pc="1">${q}<span>Play on PC</span>${a ? "<small>LAST USED</small>" : ""}</button><button type="button" data-pc="0">${E}<span>Play on Mobile</span>${a ? "" : "<small>LAST USED</small>"}</button>`),
+        (o.innerHTML = `<h5>${FL_I18N.L("AUTH_HOW_ARE_YOU_PLAYING")}</h5><button type="button" data-pc="1">${q}<span>${FL_I18N.L("AUTH_PLAY_ON_PC")}</span>${a ? `<small>${FL_I18N.L("AUTH_LAST_USED")}</small>` : ""}</button><button type="button" data-pc="0">${E}<span>${FL_I18N.L("AUTH_PLAY_ON_MOBILE")}</span>${a ? "" : `<small>${FL_I18N.L("AUTH_LAST_USED")}</small>`}</button>`),
         e.classList.add("asking"),
         e.append(o);
       o.querySelectorAll("button").forEach(
@@ -694,7 +694,7 @@
                   (a.className = "ios-wrap"),
                     (a.style.zIndex = "5"),
                     (a.innerHTML =
-                      '<div class="ios-box"><h4>Confirm</h4><p>Are you sure you want to play this mode?<br><br>The PC UI is still buggy and being worked on. You may often find bugs that make the game harder to play.</p><button type="button" data-y="1">Yes</button><button type="button" data-y="0"><b>Cancel</b></button></div>'),
+                      `<div class="ios-box"><h4>${FL_I18N.L("JOBS_AND_CONFIRM")}</h4><p>${FL_I18N.L("AUTH_ARE_YOU_SURE_YOU_WANT")}<br><br>${FL_I18N.L("AUTH_THE_PC_UI_IS_STILL")}</p><button type="button" data-y="1">${FL_I18N.L("WAR_AND_YES")}</button><button type="button" data-y="0"><b>${FL_I18N.L("MILEV_RANGERS_CANCEL")}</b></button></div>`),
                     a.querySelectorAll("button").forEach(
                       (e) =>
                         (e.onclick = () => {
@@ -730,7 +730,7 @@
         })(e.username)),
       o)
     ) {
-      f("Loading your data..."), h();
+      f(FL_I18N.L("AUTH_LOADING_YOUR_DATA")), h();
       const t = await b();
       return (
         t.ok && t.data && t.data.data
@@ -754,7 +754,7 @@
         );
       })(),
       d = c && $(1500).then(() => F(c));
-    f("Loading your data..."), h();
+    f(FL_I18N.L("AUTH_LOADING_YOUR_DATA")), h();
     const p = await b(),
       u = !!c && (await d);
     if (p.ok && p.data && p.data.data)
@@ -769,7 +769,28 @@
     t.classList.remove("out");
     const n = "signup" === e;
     d(
-      `\n      <div class="ag-tabs"><button data-m="signup" class="${n ? "on" : ""}">Sign Up</button><button data-m="login" class="${n ? "" : "on"}">Log In</button></div>\n      <form class="ag-card" novalidate>\n        ${o.ok ? `<div class="ag-ok">${l(o.ok)}</div>` : ""}\n        <h2>${n ? "Create Account" : "Welcome Back"}</h2>\n        <div class="ag-sub">${n ? "You need an account to play Your Life." : "Log in to load your lives and keep playing."}</div>\n        ${n ? '\n          <label for="agUser">Username</label><input id="agUser" name="username" autocomplete="username" maxlength="20" required>\n          <div class="ag-hint">3-20 letters, numbers or underscores</div>\n          <label for="agPass">Password</label><input id="agPass" name="password" type="password" autocomplete="new-password" maxlength="128" required>\n          <div class="ag-hint">At least 8 characters</div>' : `\n          <label for="agLogin">Username</label><input id="agLogin" name="username" autocomplete="username" maxlength="20" value="${l(o.login || "")}" required>\n          <label for="agPass">Password</label><input id="agPass" name="password" type="password" autocomplete="current-password" maxlength="128" required>`}\n        <label for="agCap">Type the letters you see</label>\n        <div class="ag-cap"><img alt="Captcha"><button type="button" title="New captcha" aria-label="New captcha">↻</button></div>\n        <input id="agCap" name="captcha" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" required>\n        <input type="hidden" name="captcha_token">\n        <div class="ag-err">${l(a)}</div>\n        <button class="ag-go" type="submit">${n ? "Sign Up" : "Log In"}</button>\n      </form>\n      <div class="ag-legal"><button class="ag-ppb" type="button" data-doc="privacy">Privacy Policy</button><button class="ag-ppb" type="button" data-doc="terms">Terms of Service</button></div>\n      <div class="ag-copy">© 2026 Free Life. All rights reserved.</div>`,
+      `
+      <div class="ag-tabs"><button data-m="signup" class="${n ? "on" : ""}">${FL_I18N.L("WEB_AND_SIGN_UP")}</button><button data-m="login" class="${n ? "" : "on"}">${FL_I18N.L("WEB_AND_LOG_IN")}</button></div>
+      <form class="ag-card" novalidate>
+        ${o.ok ? `<div class="ag-ok">${l(o.ok)}</div>` : ""}
+        <h2>${n ? FL_I18N.L("AUTH_CREATE_ACCOUNT") : FL_I18N.L("AUTH_WELCOME_BACK")}</h2>
+        <div class="ag-sub">${n ? FL_I18N.L("AUTH_YOU_NEED_AN_ACCOUNT_TO") : FL_I18N.L("AUTH_LOG_IN_TO_LOAD_YOUR")}</div>
+        ${n ? `
+          <label for="agUser">${FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME")}</label><input id="agUser" name="username" autocomplete="username" maxlength="20" required>
+          <div class="ag-hint">${FL_I18N.L("AUTH_3_20_LETTERS_NUMBERS_OR")}</div>
+          <label for="agPass">${FL_I18N.L("BANKING_AND_PASSWORD_2")}</label><input id="agPass" name="password" type="password" autocomplete="new-password" maxlength="128" required>
+          <div class="ag-hint">${FL_I18N.L("AUTH_AT_LEAST_8_CHARACTERS")}</div>` : `
+          <label for="agLogin">${FL_I18N.L("SOCIAL_ACCOUNTS_USERNAME")}</label><input id="agLogin" name="username" autocomplete="username" maxlength="20" value="${l(o.login || "")}" required>
+          <label for="agPass">${FL_I18N.L("BANKING_AND_PASSWORD_2")}</label><input id="agPass" name="password" type="password" autocomplete="current-password" maxlength="128" required>`}
+        <label for="agCap">${FL_I18N.L("AUTH_TYPE_THE_LETTERS_YOU_SEE")}</label>
+        <div class="ag-cap"><img alt="Captcha"><button type="button" title="New captcha" aria-label="New captcha">↻</button></div>
+        <input id="agCap" name="captcha" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <input type="hidden" name="captcha_token">
+        <div class="ag-err">${l(a)}</div>
+        <button class="ag-go" type="submit">${n ? FL_I18N.L("WEB_AND_SIGN_UP") : FL_I18N.L("WEB_AND_LOG_IN")}</button>
+      </form>
+      <div class="ag-legal"><button class="ag-ppb" type="button" data-doc="privacy">${FL_I18N.L("WEB_AND_PRIVACY_POLICY")}</button><button class="ag-ppb" type="button" data-doc="terms">${FL_I18N.L("AUTH_TERMS_OF_SERVICE")}</button></div>
+      <div class="ag-copy">${FL_I18N.L("AUTH_2026_FREE_LIFE_ALL_RIGHTS")}</div>`,
     ),
       r.querySelectorAll("[data-doc]").forEach(
         (a) =>
@@ -782,7 +803,11 @@
               const [o, n] = R[e];
               t.classList.remove("out"),
                 d(
-                  `<div class="ag-card ag-pp">\n        <h2>${o}</h2>\n        <div class="ag-sub">Effective October 25, 2026</div>\n        <div class="ag-ppw"><div class="ag-ppt">${n}</div></div>\n        <button class="ag-alt" type="button">Back</button></div>`,
+                  `<div class="ag-card ag-pp">
+        <h2>${o}</h2>
+        <div class="ag-sub">${FL_I18N.L("AUTH_EFFECTIVE_OCTOBER_25_2026")}</div>
+        <div class="ag-ppw"><div class="ag-ppt">${n}</div></div>
+        <button class="ag-alt" type="button">${FL_I18N.L("WAR_AND_BACK")}</button></div>`,
                 );
               const i = r.querySelector(".ag-ppt");
               "function" == typeof blScroll && requestAnimationFrame(blScroll(i, "light"));
@@ -818,9 +843,9 @@
           const e = await b();
           e.ok && e.data.svg
             ? ((g.value = e.data.token), (p.src = "data:image/svg+xml," + encodeURIComponent(e.data.svg)))
-            : (s.textContent = e.data.error || "Couldn't load the captcha. Tap ↻ to try again.");
+            : (s.textContent = e.data.error || FL_I18N.L("AUTH_COULDN_T_LOAD_THE_CAPTCHA"));
         } catch {
-          s.textContent = "Couldn't load the captcha. Tap ↻ to try again.";
+          s.textContent = FL_I18N.L("AUTH_COULDN_T_LOAD_THE_CAPTCHA");
         }
       };
     (i.querySelector(".ag-cap button").onclick = h),
@@ -832,23 +857,23 @@
           if (a.captcha_token) {
             if (n) {
               if (!/^[A-Za-z0-9_]{3,20}$/.test(a.username.trim()))
-                return void (s.textContent = "Usernames are 3-20 letters, numbers or underscores.");
+                return void (s.textContent = FL_I18N.L("AUTH_USERNAMES_ARE_3_20_LETTERS"));
               if (a.password.length < 8)
-                return void (s.textContent = "Passwords must be at least 8 characters.");
+                return void (s.textContent = FL_I18N.L("AUTH_PASSWORDS_MUST_BE_AT_LEAST"));
             } else if (!a.username.trim() || !a.password)
-              return void (s.textContent = "Enter your username and password.");
+              return void (s.textContent = FL_I18N.L("AUTH_ENTER_YOUR_USERNAME_AND_PASSWORD"));
             (c.disabled = !0), (s.textContent = "");
             try {
               const e = await b();
               if (!e.ok)
                 return (
-                  (s.textContent = e.data.error || "Something went wrong. Try again."),
+                  (s.textContent = e.data.error || FL_I18N.L("AUTH_SOMETHING_WENT_WRONG_TRY_AGAIN")),
                   (c.disabled = !1),
                   void h()
                 );
               if (n)
                 return B("login", "", {
-                  ok: "Account created! Log in to start playing.",
+                  ok: FL_I18N.L("AUTH_ACCOUNT_CREATED_LOG_IN_TO"),
                   login: e.data.username,
                 });
               await z(
@@ -863,22 +888,65 @@
                 }),
               );
             } catch {
-              B(e, "Cannot reach account server. Try again later.", o);
+              B(e, FL_I18N.L("AUTH_CANNOT_REACH_ACCOUNT_SERVER_TRY"), o);
             }
-          } else s.textContent = "The captcha is still loading. Tap ↻ if it doesn’t show up.";
-        else s.textContent = "Type the letters from the picture.";
+          } else s.textContent = FL_I18N.L("AUTH_THE_CAPTCHA_IS_STILL_LOADING");
+        else s.textContent = FL_I18N.L("AUTH_TYPE_THE_LETTERS_FROM_THE");
       });
     const f = [...r.querySelectorAll("input")].find((e) => !e.value);
     f && f.focus();
   }
   const R = {
     terms: [
-      "Terms of Service",
-      '\n          <h3>1. Acceptance of Terms</h3>\n          <p>These Terms of Service ("Terms") govern your access to and use of the Free Life game and website (the "Service"), operated by Free Life ("Free Life," "we," "us" or "our"). By creating an account, logging in or otherwise using the Service, you agree to be bound by these Terms. If you do not agree, do not use the Service.</p>\n          <h3>2. License to Use</h3>\n          <p>Subject to these Terms, Free Life grants you a limited, personal, non-exclusive, non-transferable, revocable license to access and play the Service through a web browser for your own non-commercial entertainment. All rights not expressly granted to you are reserved.</p>\n          <h3>3. Ownership and Copyright</h3>\n          <p>The Service, including its original source code, software, design, text, graphics, user interface and other original content, is owned by Free Life and is protected by copyright and other intellectual property laws. © 2026 Free Life. All rights reserved.</p>\n          <p>Free Life is an independent project inspired by BitLife. It is not affiliated with, endorsed by or sponsored by Candywriter, LLC or BitLife. All third-party names and trademarks are the property of their respective owners and are used for identification only.</p>\n          <h3>4. Prohibited Conduct</h3>\n          <p>You agree not to, and not to help or allow anyone else to:</p>\n          <p>(a) copy, download, scrape, mirror, frame, re-host, republish, redistribute, sell or sublicense the Service or any part of its code or content;</p>\n          <p>(b) modify, translate or create derivative works of the Service, except through features the Service itself provides, such as the Mod Workshop;</p>\n          <p>(c) reverse engineer, decompile, disassemble or deobfuscate the Service, except to the extent applicable law expressly permits it;</p>\n          <p>(d) use bots, scripts, crawlers or other automated means to access the Service, create accounts or bypass the captcha or any other security measure;</p>\n          <p>(e) interfere with, overload or disrupt the Service or its servers, or attempt to gain unauthorized access to any account or system.</p>\n          <h3>5. Accounts</h3>\n          <p>You are responsible for keeping your username and password secure and for all activity under your account. Free Life may suspend or delete accounts that violate these Terms.</p>\n          <h3>6. Termination</h3>\n          <p>Free Life may suspend or end your access to the Service at any time, with or without notice, if you violate these Terms. Sections 3, 4, 7 and 8 survive termination.</p>\n          <h3>7. Disclaimer of Warranties</h3>\n          <p>The Service is provided "as is" and "as available," without warranties of any kind, express or implied. Free Life does not guarantee that the Service will be uninterrupted, error-free or that saved progress will never be lost.</p>\n          <h3>8. Limitation of Liability</h3>\n          <p>To the fullest extent permitted by law, Free Life will not be liable for any indirect, incidental, special or consequential damages, or for any loss of data or game progress, arising from your use of the Service.</p>\n          <h3>9. Privacy</h3>\n          <p>Your use of the Service is also governed by the Free Life Privacy Policy.</p>\n          <h3>10. Changes to These Terms</h3>\n          <p>We may update these Terms from time to time. Changes take effect when posted, and the effective date above will be updated accordingly. Continued use of the Service after changes are posted constitutes acceptance of the revised Terms.</p>\n          <div class="ag-pledge">Free Life supports privacy over profit and fun over profit.</div>',
+      FL_I18N.L("AUTH_TERMS_OF_SERVICE"),
+      `
+          <h3>${FL_I18N.L("AUTH_1_ACCEPTANCE_OF_TERMS")}</h3>
+          <p>${FL_I18N.L("AUTH_THESE_TERMS_OF_SERVICE_TERMS")}</p>
+          <h3>${FL_I18N.L("AUTH_2_LICENSE_TO_USE")}</h3>
+          <p>${FL_I18N.L("AUTH_SUBJECT_TO_THESE_TERMS_FREE")}</p>
+          <h3>${FL_I18N.L("AUTH_3_OWNERSHIP_AND_COPYRIGHT")}</h3>
+          <p>${FL_I18N.L("AUTH_THE_SERVICE_INCLUDING_ITS_ORIGINAL")}</p>
+          <p>${FL_I18N.L("AUTH_FREE_LIFE_IS_AN_INDEPENDENT")}</p>
+          <h3>${FL_I18N.L("AUTH_4_PROHIBITED_CONDUCT")}</h3>
+          <p>${FL_I18N.L("AUTH_YOU_AGREE_NOT_TO_AND")}</p>
+          <p>(a) copy, download, scrape, mirror, frame, re-host, republish, redistribute, sell or sublicense the Service or any part of its code or content;</p>
+          <p>(b) modify, translate or create derivative works of the Service, except through features the Service itself provides, such as the Mod Workshop;</p>
+          <p>(c) reverse engineer, decompile, disassemble or deobfuscate the Service, except to the extent applicable law expressly permits it;</p>
+          <p>(d) use bots, scripts, crawlers or other automated means to access the Service, create accounts or bypass the captcha or any other security measure;</p>
+          <p>${FL_I18N.L("AUTH_E_INTERFERE_WITH_OVERLOAD_OR")}</p>
+          <h3>5. Accounts</h3>
+          <p>${FL_I18N.L("AUTH_YOU_ARE_RESPONSIBLE_FOR_KEEPING")}</p>
+          <h3>6. Termination</h3>
+          <p>${FL_I18N.L("AUTH_FREE_LIFE_MAY_SUSPEND_OR")}</p>
+          <h3>${FL_I18N.L("AUTH_7_DISCLAIMER_OF_WARRANTIES")}</h3>
+          <p>${FL_I18N.L("AUTH_THE_SERVICE_IS_PROVIDED_AS")}</p>
+          <h3>${FL_I18N.L("AUTH_8_LIMITATION_OF_LIABILITY")}</h3>
+          <p>${FL_I18N.L("AUTH_TO_THE_FULLEST_EXTENT_PERMITTED")}</p>
+          <h3>9. Privacy</h3>
+          <p>${FL_I18N.L("AUTH_YOUR_USE_OF_THE_SERVICE")}</p>
+          <h3>${FL_I18N.L("AUTH_10_CHANGES_TO_THESE_TERMS")}</h3>
+          <p>${FL_I18N.L("AUTH_WE_MAY_UPDATE_THESE_TERMS")}</p>
+          <div class="ag-pledge">${FL_I18N.L("AUTH_FREE_LIFE_SUPPORTS_PRIVACY_OVER")}</div>`,
     ],
     privacy: [
-      "Privacy Policy",
-      '\n          <h3>1. Scope</h3>\n          <p>This Privacy Policy describes how NaBlooLife ("NaBlooLife," "we," "us" or "our") handles information in connection with your use of the NaBlooLife game and website (the "Service"). By creating an account or using the Service, you acknowledge the practices described below.</p>\n          <h3>2. Information We Collect</h3>\n          <p>To create an account, NaBlooLife collects only a username of your choosing and a password. Passwords are never stored in readable form; they are protected with Argon2id, a one-way cryptographic hash, and cannot be viewed by anyone, including us. Game progress you save to your account is stored with that account.</p>\n          <h3>3. Information We Do Not Collect</h3>\n          <p>NaBlooLife does not log, record or store Internet Protocol ("IP") addresses. An IP address may be held briefly in temporary memory solely to limit abuse, such as repeated failed log-in attempts, and is never written to any log, database or disk.</p>\n          <p>NaBlooLife does not collect, request or store email addresses, and does not log browser or device identifiers.</p>\n          <h3>4. No Sale of Personal Information</h3>\n          <p>NaBlooLife does not and will never sell, rent, trade or otherwise disclose your personal information to any third party for money or any other valuable consideration.</p>\n          <h3>5. Cookies</h3>\n          <p>The Service uses a single session cookie for the sole purpose of keeping you logged in. NaBlooLife does not use advertising cookies, analytics trackers or third-party tracking technologies.</p>\n          <h3>6. Third-Party Links</h3>\n          <p>The Service may link to third-party communities such as Discord and Reddit. Those services are governed by their own privacy policies, and NaBlooLife is not responsible for their practices.</p>\n          <h3>7. Changes to This Policy</h3>\n          <p>We may update this Privacy Policy from time to time. Changes take effect when posted, and the effective date above will be updated accordingly. Continued use of the Service after changes are posted constitutes acceptance of the revised policy.</p>\n          <div class="ag-pledge">NaBlooLife supports privacy over profit and fun over profit.</div>',
+      FL_I18N.L("WEB_AND_PRIVACY_POLICY"),
+      `
+          <h3>1. Scope</h3>
+          <p>${FL_I18N.L("AUTH_THIS_PRIVACY_POLICY_DESCRIBES_HOW")}</p>
+          <h3>${FL_I18N.L("AUTH_2_INFORMATION_WE_COLLECT")}</h3>
+          <p>To create an account, NaBlooLife collects only a username of your choosing and a password. Passwords are never stored in readable form; they are protected with Argon2id, a one-way cryptographic hash, and cannot be viewed by anyone, including us. Game progress you save to your account is stored with that account.</p>
+          <h3>${FL_I18N.L("AUTH_3_INFORMATION_WE_DO_NOT")}</h3>
+          <p>${FL_I18N.L("AUTH_NABLOOLIFE_DOES_NOT_LOG_RECORD")}</p>
+          <p>${FL_I18N.L("AUTH_NABLOOLIFE_DOES_NOT_COLLECT_REQUEST")}</p>
+          <h3>${FL_I18N.L("AUTH_4_NO_SALE_OF_PERSONAL")}</h3>
+          <p>${FL_I18N.L("AUTH_NABLOOLIFE_DOES_NOT_AND_WILL")}</p>
+          <h3>5. Cookies</h3>
+          <p>${FL_I18N.L("AUTH_THE_SERVICE_USES_A_SINGLE")}</p>
+          <h3>${FL_I18N.L("AUTH_6_THIRD_PARTY_LINKS")}</h3>
+          <p>${FL_I18N.L("AUTH_THE_SERVICE_MAY_LINK_TO")}</p>
+          <h3>${FL_I18N.L("AUTH_7_CHANGES_TO_THIS_POLICY")}</h3>
+          <p>${FL_I18N.L("AUTH_WE_MAY_UPDATE_THIS_PRIVACY")}</p>
+          <div class="ag-pledge">${FL_I18N.L("AUTH_NABLOOLIFE_SUPPORTS_PRIVACY_OVER_PROFIT")}</div>`,
     ],
   };
   (window.blAccount = {
@@ -886,11 +954,15 @@
       if (!i) return B("login");
       t.classList.remove("out"),
         d(
-          `<div class="ag-card ag-acct">\n        <h2>My Account</h2>\n        <p><b>Username:</b> ${l(i.username)}</p>\n        <button class="ag-go ag-out" type="button">Log Out</button>\n        <button class="ag-alt" type="button">Back to Game</button></div>`,
+          `<div class="ag-card ag-acct">
+        <h2>${FL_I18N.L("WEB_AND_MY_ACCOUNT")}</h2>
+        <p><b>${FL_I18N.L("WEB_AND_USERNAME")}</b> ${l(i.username)}</p>
+        <button class="ag-go ag-out" type="button">${FL_I18N.L("AUTH_LOG_OUT")}</button>
+        <button class="ag-alt" type="button">${FL_I18N.L("AUTH_BACK_TO_GAME")}</button></div>`,
         ),
         (r.querySelector(".ag-alt").onclick = () => t.classList.add("out")),
         (r.querySelector(".ag-out").onclick = async () => {
-          f("Saving your data..."), await C();
+          f(FL_I18N.L("AUTH_SAVING_YOUR_DATA")), await C();
           if (!(await T()))
             return (
               e(),
@@ -898,7 +970,7 @@
                 .querySelector(".ag-acct")
                 .insertAdjacentHTML(
                   "beforeend",
-                  "<div class=\"ag-err\">Couldn't save your data to your account, so you weren't logged out. Try again.</div>",
+                  `<div class="ag-err">${FL_I18N.L("AUTH_COULDN_T_SAVE_YOUR_DATA")}</div>`,
                 )
             );
           s = !0;
@@ -961,7 +1033,7 @@
       }, 150);
     }).then(() => Date.now());
   t.classList.add("out"),
-    A({ username: "Player" }),
+    A({ username: FL_I18N.L("WEB_AND_PLAYER") }),
     O &&
       // [boot] the splash now ends when the game is really ready, so this cover can go straight away
       // (it used to wait a fixed 1.5 s + 3 s for the PC / Mobile question, which is switched off)

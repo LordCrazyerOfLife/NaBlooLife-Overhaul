@@ -14,7 +14,7 @@
   });
   // [Laundering pack] cartel income is dirty money: it has to be laundered
   const dirtyPay = (v) =>
-    (window.FL_LAUNDER && FL_LAUNDER.dirty(v, "cartel business", "cartel")) ||
+    (window.FL_LAUNDER && FL_LAUNDER.dirty(v, FL_I18N.L("CARTEL_CARTEL_BUSINESS"), "cartel")) ||
     (state.money += Math.round(Number(v) || 0));
   const n = (e) => {
       const t = new Audio(`sounds/${e}`);
@@ -52,115 +52,115 @@
     },
     c = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M6 24l26-10 26 10v20L32 56 6 44z" fill="#f4f4f0" stroke="#c9c7bd" stroke-width="1.5"/><path d="M32 34v22M6 24l26 10 26-10" fill="none" stroke="#c9c7bd" stroke-width="1.5"/><path d="M14 21l26 10M24 17l26 10M19 37l0 12M45 37l0 12" stroke="#b08a4f" stroke-width="4"/><path d="M40 40l8-3" stroke="#d33" stroke-width="2.5"/></svg>')}`,
     d = [
-      { k: "norte", n: "Cartel del Norte" },
-      { k: "halcones", n: "Los Halcones" },
-      { k: "golfo", n: "Gulf Coast Cartel" },
-      { k: "roja", n: "La Mano Roja" },
-      { k: "pacifico", n: "Pacific Cartel" },
+      { k: "norte", n: FL_I18N.L("CARTEL_CARTEL_DEL_NORTE") },
+      { k: "halcones", n: FL_I18N.L("CARTEL_LOS_HALCONES") },
+      { k: "golfo", n: FL_I18N.L("CARTEL_GULF_COAST_CARTEL") },
+      { k: "roja", n: FL_I18N.L("CARTEL_LA_MANO_ROJA") },
+      { k: "pacifico", n: FL_I18N.L("CARTEL_PACIFIC_CARTEL") },
     ],
     u = [
-      "Alejandro",
-      "Miguel",
-      "Rafael",
-      "Javier",
-      "Diego",
-      "Mateo",
-      "Santiago",
-      "Emilio",
-      "Hector",
-      "Ramon",
-      "Luis",
-      "Esteban",
-      "Joaquin",
-      "Ismael",
-      "Arturo",
-      "Amado",
-      "Fausto",
-      "Ovidio",
+      FL_I18N.L("CHURCH_ALEJANDRO"),
+      FL_I18N.L("CHURCH_MIGUEL"),
+      FL_I18N.L("CHURCH_RAFAEL"),
+      FL_I18N.L("CHURCH_JAVIER"),
+      FL_I18N.L("MAFIA_DIEGO"),
+      FL_I18N.L("MAFIA_MATEO"),
+      FL_I18N.L("MAFIA_SANTIAGO"),
+      FL_I18N.L("MAFIA_EMILIO"),
+      FL_I18N.L("MAFIA_HECTOR"),
+      FL_I18N.L("MAFIA_RAMON"),
+      FL_I18N.L("CHURCH_LUIS"),
+      FL_I18N.L("MAFIA_ESTEBAN"),
+      FL_I18N.L("CARTEL_JOAQUIN"),
+      FL_I18N.L("CARTEL_ISMAEL"),
+      FL_I18N.L("CARTEL_ARTURO"),
+      FL_I18N.L("CARTEL_AMADO"),
+      FL_I18N.L("CARTEL_FAUSTO"),
+      FL_I18N.L("CARTEL_OVIDIO"),
     ],
-    h = ["Lucia", "Valeria", "Ximena", "Camila", "Rosa", "Elena", "Marisol", "Sandra", "Griselda", "Enedina"],
+    h = [FL_I18N.L("MAFIA_LUCIA"), FL_I18N.L("MAFIA_VALERIA"), FL_I18N.L("MAFIA_XIMENA"), FL_I18N.L("MAFIA_CAMILA"), FL_I18N.L("MAFIA_ROSA"), FL_I18N.L("MAFIA_ELENA"), FL_I18N.L("MAFIA_MARISOL"), FL_I18N.L("CARTEL_SANDRA"), FL_I18N.L("CARTEL_GRISELDA"), FL_I18N.L("CARTEL_ENEDINA")],
     p = [
-      "Ortega",
-      "Meza",
-      "Salazar",
-      "Cardenas",
-      "Rojas",
-      "Villalobos",
-      "Fuentes",
-      "Ibarra",
-      "Navarro",
-      "Delgado",
-      "Morales",
-      "Castro",
-      "Vega",
-      "Guzman",
-      "Zambada",
-      "Arellano",
-      "Carrillo",
-      "Beltran",
-      "Quintero",
+      FL_I18N.L("CHURCH_ORTEGA"),
+      FL_I18N.L("MAFIA_MEZA"),
+      FL_I18N.L("CHURCH_SALAZAR"),
+      FL_I18N.L("MAFIA_CARDENAS"),
+      FL_I18N.L("MAFIA_ROJAS"),
+      FL_I18N.L("MAFIA_VILLALOBOS"),
+      FL_I18N.L("MAFIA_FUENTES"),
+      FL_I18N.L("MAFIA_IBARRA"),
+      FL_I18N.L("MAFIA_NAVARRO"),
+      FL_I18N.L("MAFIA_DELGADO"),
+      FL_I18N.L("CHURCH_MORALES"),
+      FL_I18N.L("MAFIA_CASTRO"),
+      FL_I18N.L("MAFIA_VEGA"),
+      FL_I18N.L("CARTEL_GUZMAN"),
+      FL_I18N.L("CARTEL_ZAMBADA"),
+      FL_I18N.L("CARTEL_ARELLANO"),
+      FL_I18N.L("CARTEL_CARRILLO"),
+      FL_I18N.L("CARTEL_BELTRAN"),
+      FL_I18N.L("CARTEL_QUINTERO"),
     ],
     f = [
-      "El Flaco",
-      "El Güero",
-      "El Mudo",
-      "El Toro",
-      "El Gato",
-      "El Chino",
-      "El Diablo",
-      "El Compa",
-      "El Tigre",
-      "El Pelón",
-      "El Zurdo",
-      "El Ratón",
-      "El Chuy",
-      "El Mayo",
-      "El Cholo",
-      "El Lobo",
-      "El Cuervo",
-      "El Gordo",
-      "El Brujo",
-      "El Primo",
+      FL_I18N.L("CARTEL_EL_FLACO"),
+      FL_I18N.L("CARTEL_EL_GU_ERO"),
+      FL_I18N.L("CARTEL_EL_MUDO"),
+      FL_I18N.L("CARTEL_EL_TORO"),
+      FL_I18N.L("CARTEL_EL_GATO"),
+      FL_I18N.L("CARTEL_EL_CHINO"),
+      FL_I18N.L("CARTEL_EL_DIABLO"),
+      FL_I18N.L("CARTEL_EL_COMPA"),
+      FL_I18N.L("CARTEL_EL_TIGRE"),
+      FL_I18N.L("CARTEL_EL_PELO_N"),
+      FL_I18N.L("CARTEL_EL_ZURDO"),
+      FL_I18N.L("CARTEL_EL_RATO_N"),
+      FL_I18N.L("CARTEL_EL_CHUY"),
+      FL_I18N.L("CARTEL_EL_MAYO"),
+      FL_I18N.L("CARTEL_EL_CHOLO"),
+      FL_I18N.L("CARTEL_EL_LOBO"),
+      FL_I18N.L("CARTEL_EL_CUERVO"),
+      FL_I18N.L("CARTEL_EL_GORDO"),
+      FL_I18N.L("CARTEL_EL_BRUJO"),
+      FL_I18N.L("CARTEL_EL_PRIMO"),
     ],
-    m = ["La Güera", "La Tía", "La Jefa", "La Reina", "La Flaca", "La Gata", "La Chata"],
+    m = [FL_I18N.L("CARTEL_LA_GU_ERA"), FL_I18N.L("CARTEL_LA_TI_A"), FL_I18N.L("CARTEL_LA_JEFA"), FL_I18N.L("CARTEL_LA_REINA"), FL_I18N.L("CARTEL_LA_FLACA"), FL_I18N.L("CARTEL_LA_GATA"), FL_I18N.L("CARTEL_LA_CHATA")],
     y = [
-      { n: "Halcón", ico: t("rank1"), cut: 0.08, maxLoad: 25e3, d: "A lookout and small-time runner." },
+      { n: "Halcón", ico: t("rank1"), cut: 0.08, maxLoad: 25e3, d: FL_I18N.L("CARTEL_A_LOOKOUT_AND_SMALL_TIME") },
       {
-        n: "Mule",
+        n: FL_I18N.L("CARTEL_MULE"),
         ico: t("rank2"),
         cut: 0.09,
         maxLoad: 8e4,
-        d: "You move product across town and across borders.",
+        d: FL_I18N.L("CARTEL_YOU_MOVE_PRODUCT_ACROSS_TOWN"),
       },
       {
-        n: "Trafficker",
+        n: FL_I18N.L("CARTEL_TRAFFICKER"),
         ico: t("rank3"),
         cut: 0.09,
         maxLoad: 4e5,
-        d: "You run real shipments and keep your own crew.",
+        d: FL_I18N.L("CARTEL_YOU_RUN_REAL_SHIPMENTS_AND"),
       },
       {
-        n: "Lieutenant",
+        n: FL_I18N.L("JOBS_LIEUTENANT"),
         ico: t("rank3"),
         cut: 0.1,
         maxLoad: 2e6,
-        d: "You run a whole plaza for the cartel.",
+        d: FL_I18N.L("CARTEL_YOU_RUN_A_WHOLE_PLAZA"),
       },
       {
-        n: "El Patrón",
-        nF: "La Patrona",
+        n: FL_I18N.L("CARTEL_EL_PATRO_N"),
+        nF: FL_I18N.L("CARTEL_LA_PATRONA"),
         ico: t("rank5"),
         cut: 0.1,
         maxLoad: 8e6,
-        d: "The cartel is yours.",
+        d: FL_I18N.L("CARTEL_THE_CARTEL_IS_YOURS"),
       },
     ],
     g = [99, 99, 4, 2, 1],
     $ = [
-      { k: "weed", n: "Weed", unit: "pound", ico: "vice/weed.png", value: 1500, size: 1, rank: 0, det: 0.5 },
+      { k: "weed", n: FL_I18N.L("22B_NIGHTLIFE_WEED"), unit: "pound", ico: "vice/weed.png", value: 1500, size: 1, rank: 0, det: 0.5 },
       {
         k: "shrooms",
-        n: "Magic Mushrooms",
+        n: FL_I18N.L("22B_NIGHTLIFE_MAGIC_MUSHROOMS"),
         unit: "pound",
         ico: "vice/shrooms.png",
         value: 2500,
@@ -170,7 +170,7 @@
       },
       {
         k: "pills",
-        n: "Ecstasy Pills",
+        n: FL_I18N.L("CARTEL_ECSTASY_PILLS"),
         unit: "bag",
         ico: "vice/pill.png",
         value: 8e3,
@@ -180,7 +180,7 @@
       },
       {
         k: "meth",
-        n: "Crystal Meth",
+        n: FL_I18N.L("CARTEL_CRYSTAL_METH"),
         unit: "pound",
         ico: "vice/meth.png",
         value: 6e3,
@@ -188,10 +188,10 @@
         rank: 2,
         det: 0.35,
       },
-      { k: "coke", n: "Cocaine", unit: "kilo", ico: c, value: 25e3, size: 2, rank: 2, det: 0.4 },
+      { k: "coke", n: FL_I18N.L("22B_NIGHTLIFE_COCAINE"), unit: "kilo", ico: c, value: 25e3, size: 2, rank: 2, det: 0.4 },
       {
         k: "heroin",
-        n: "Heroin",
+        n: FL_I18N.L("22B_NIGHTLIFE_HEROIN"),
         unit: "kilo",
         ico: "vice/heroin.png",
         value: 5e4,
@@ -201,7 +201,7 @@
       },
       {
         k: "fent",
-        n: "Fentanyl",
+        n: FL_I18N.L("22B_NIGHTLIFE_FENTANYL"),
         unit: "kilo",
         ico: "vice/fentanyl.png",
         value: 6e4,
@@ -213,7 +213,7 @@
     b = [
       {
         k: "pickup",
-        n: "Beat-Up Pickup",
+        n: FL_I18N.L("CARTEL_BEAT_UP_PICKUP"),
         ico: "cars/truck-brown.png",
         cap: 30,
         stop: 0.08,
@@ -221,11 +221,11 @@
         run: 0.35,
         route: "road",
         rank: 0,
-        d: "A rusty pickup with a toolbox welded shut. The cartel's welcome gift.",
+        d: FL_I18N.L("CARTEL_A_RUSTY_PICKUP_WITH_A"),
       },
       {
         k: "sedan",
-        n: "Sedan with a Trap",
+        n: FL_I18N.L("CARTEL_SEDAN_WITH_A_TRAP"),
         ico: "cars/sedan-black.png",
         cap: 60,
         stop: 0.09,
@@ -233,11 +233,11 @@
         run: 0.4,
         route: "road",
         rank: 1,
-        d: "A hydraulic hidden compartment that only opens with the right button combo.",
+        d: FL_I18N.L("CARTEL_A_HYDRAULIC_HIDDEN_COMPARTMENT_THAT"),
       },
       {
         k: "semi",
-        n: "Semi-Truck with a False Load",
+        n: FL_I18N.L("CARTEL_SEMI_TRUCK_WITH_A_FALSE"),
         ico: e("1f69a"),
         cap: 1500,
         stop: 0.1,
@@ -245,11 +245,11 @@
         run: 0.05,
         route: "road",
         rank: 2,
-        d: "A trailer full of avocados with a wall of product behind them.",
+        d: FL_I18N.L("CARTEL_A_TRAILER_FULL_OF_AVOCADOS"),
       },
       {
         k: "boat",
-        n: "Go-Fast Boat",
+        n: FL_I18N.L("CARTEL_GO_FAST_BOAT"),
         ico: e("1f6a4"),
         cap: 800,
         stop: 0.08,
@@ -257,11 +257,11 @@
         run: 0.65,
         route: "sea",
         rank: 3,
-        d: "Outruns anything the coast guard has. No hiding the cargo, though.",
+        d: FL_I18N.L("CARTEL_OUTRUNS_ANYTHING_THE_COAST_GUARD"),
       },
       {
         k: "plane",
-        n: "Private Plane",
+        n: FL_I18N.L("SMUGGLING_PRIVATE_PLANE"),
         ico: e("1f6e9-fe0f"),
         cap: 1500,
         stop: 0.04,
@@ -269,28 +269,28 @@
         run: 0,
         route: "air",
         rank: 4,
-        d: "Lands on the cartel's own airstrips.",
+        d: FL_I18N.L("CARTEL_LANDS_ON_THE_CARTEL_S"),
       },
     ],
     k = {
       road: [
-        ["Picking up at the stash house", 0],
-        ["Hitting the highway", 0],
-        ["Police checkpoint", 1, "A state trooper waves you over at a checkpoint.", "radio-ping.mp3"],
-        ["Traffic stop", 0.5, "Red and blue lights in your mirror. You're being pulled over.", "siren.mp3"],
-        ["Dropping it off", 0],
+        [FL_I18N.L("CARTEL_PICKING_UP_AT_THE_STASH"), 0],
+        [FL_I18N.L("CARTEL_HITTING_THE_HIGHWAY"), 0],
+        [FL_I18N.L("CARTEL_POLICE_CHECKPOINT"), 1, FL_I18N.L("CARTEL_A_STATE_TROOPER_WAVES_YOU"), "radio-ping.mp3"],
+        [FL_I18N.L("CARTEL_TRAFFIC_STOP"), 0.5, FL_I18N.L("CARTEL_RED_AND_BLUE_LIGHTS_IN"), "siren.mp3"],
+        [FL_I18N.L("CARTEL_DROPPING_IT_OFF"), 0],
       ],
       sea: [
-        ["Loading on a dark beach", 0],
-        ["Racing across the water", 0],
-        ["Coast guard", 1, "A coast guard cutter lights you up and orders you to stop.", "helicopter.mp3"],
-        ["Unloading on the shore", 0],
+        [FL_I18N.L("CARTEL_LOADING_ON_A_DARK_BEACH"), 0],
+        [FL_I18N.L("CARTEL_RACING_ACROSS_THE_WATER"), 0],
+        [FL_I18N.L("CARTEL_COAST_GUARD"), 1, FL_I18N.L("CARTEL_A_COAST_GUARD_CUTTER_LIGHTS"), "helicopter.mp3"],
+        [FL_I18N.L("CARTEL_UNLOADING_ON_THE_SHORE"), 0],
       ],
       air: [
-        ["Loading at the airstrip", 0],
-        ["Flying low", 0],
-        ["Radar sweep", 1, "A military jet pulls up alongside and orders you to land.", "helicopter.mp3"],
-        ["Landing on the cartel's strip", 0],
+        [FL_I18N.L("CARTEL_LOADING_AT_THE_AIRSTRIP"), 0],
+        [FL_I18N.L("CARTEL_FLYING_LOW"), 0],
+        [FL_I18N.L("SMUGGLING_RADAR_SWEEP"), 1, FL_I18N.L("CARTEL_A_MILITARY_JET_PULLS_UP"), "helicopter.mp3"],
+        [FL_I18N.L("CARTEL_LANDING_ON_THE_CARTEL_S"), 0],
       ],
     },
     w = { road: "car-engine.mp3", sea: "boat-motor.mp3", air: "plane-engine.mp3" },
@@ -322,7 +322,7 @@
     A = (e) => e.nick || `${e.first} ${e.last}`,
     j = (e) => ("f" === e.g ? "her" : "him"),
     E = (e) => ("f" === e.g ? "she" : "he"),
-    P = (e) => ("f" === e.g ? "She" : "He"),
+    P = (e) => ("f" === e.g ? FL_I18N.L("LIFE_EVENTS_SHE") : "He"),
     I = (e) => ("f" === e.g ? "her" : "his"),
     x = (e) => (/^(Los|Las|La|El) /.test(e) ? e : `the ${e}`),
     H = (e) => x(e)[0].toUpperCase() + x(e).slice(1),
@@ -397,10 +397,10 @@
   function K(e) {
     if (state.dead) return;
     const t = e.you
-      ? `<div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${state.first} ${SURNAME}</span><span class="kind">You</span></div>`
+      ? `<div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${state.first} ${SURNAME}</span><span class="kind">${FL_I18N.L("JOBS_AND_YOU")}</span></div>`
       : e.person
-        ? `<div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${e.person.name}</span><span class="kind">${e.tag || "Cartel"}</span></div>`
-        : `<div class="jm-tag" style="margin-top:12px">${e.tag || "Cartel"}</div>`;
+        ? `<div class="ev-tag" style="margin-top:12px"><canvas class="ev-av" width="250" height="250"></canvas><span class="who">${e.person.name}</span><span class="kind">${e.tag || FL_I18N.L("JOBS_CARTEL")}</span></div>`
+        : `<div class="jm-tag" style="margin-top:12px">${e.tag || FL_I18N.L("JOBS_CARTEL")}</div>`;
     ev.innerHTML = `<div class="jcw">${e.close ? `<div class="jm-x" id="ctX" style="left:-14px;top:-14px">${X_RED}</div>` : ""}${t}\n      <h4><img src="${e.icon}" alt=""><span>${e.title}</span></h4>\n      ${e.lead ? `<div class="lead">${e.lead}</div>` : ""}\n      ${e.rows && e.rows.length ? `<table class="jc"><tbody>${e.rows.map(([e, t]) => `<tr><td><b>${e}:</b> ${t}</td></tr>`).join("")}</tbody></table>` : ""}\n      ${e.bars && e.bars.length ? `<div class="ev-bars">${e.bars.map(([e, t, a]) => `<b>${e}</b><i><u style="width:${Math.max(t, 3)}%;background:${a || barCol(t)}"></u></i>`).join("")}</div>` : ""}\n      ${e.html || ""}\n      ${(e.choices || []).map((e, t) => `<button class="jm-apply ev-btn" data-c="${t}">${e[0]}</button>`).join("")}\n      ${e.ok ? '<button class="jm-apply ev-btn hr-green" data-c="ok">OK</button>' : ""}</div>`;
     const a = ev.querySelector("canvas.ev-av");
     a && e.you
@@ -439,7 +439,7 @@
       html:
         (e.html || "") +
         ((n = "ctMeth"),
-        (s = "Pick your method:"),
+        (s = FL_I18N.L("CRIME_AND_PICK_YOUR_METHOD")),
         (r = t.map((e) => e[0])),
         `<label class="hr-lab">${s}</label><div class="hr-sel"><select id="${n}">${r.map((e, t) => `<option value="${t}">${e}</option>`).join("")}</select></div>`) +
         `<button class="jm-apply ev-btn" id="ctGo">${a}</button>`,
@@ -459,14 +459,14 @@
     ee = window.openSpecialCareers;
   function te() {
     syncProfile(),
-      (sTitle.textContent = "CARTEL"),
+      (sTitle.textContent = FL_I18N.L("CARTEL_CARTEL")),
       (sSub.style.display = "none"),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = window.openSpecialCareers),
       (sList.innerHTML = d
         .map(
           (e) =>
-            `<div class="row" data-ct="${e.k}"><img src="${t("mafia-mx")}" style="object-fit:contain"><div class="t"><b>${e.n}</b><span>Ask to work for ${x(e.n)}</span></div>${DOTS}</div>`,
+            `<div class="row" data-ct="${e.k}"><img src="${t("mafia-mx")}" style="object-fit:contain"><div class="t"><b>${e.n}</b><span>${FL_I18N.L("CARTEL_ASK_TO_WORK_FOR", { X: x(e.n) })}</span></div>${DOTS}</div>`,
         )
         .join("")),
       (sList.scrollTop = 0),
@@ -477,36 +477,36 @@
             (function (e) {
               if (state.age < 18)
                 return notice(
-                  "Too young",
-                  "You must be at least 18 years old to work for a cartel.",
+                  FL_I18N.L("JOBS_AND_TOO_YOUNG_2"),
+                  FL_I18N.L("CARTEL_YOU_MUST_BE_AT_LEAST"),
                   null,
                   !0,
                 );
-              if (state.prison) return notice("Not now", "You can't join a cartel from prison.", null, !0);
-              if (L()) return notice("Already working", `You already work for ${x(v().name)}.`, null, !0);
+              if (state.prison) return notice(FL_I18N.L("SPEND_EVENTS_NOT_NOW"), FL_I18N.L("CARTEL_YOU_CAN_T_JOIN_A"), null, !0);
+              if (L()) return notice(FL_I18N.L("CARTEL_ALREADY_WORKING"), FL_I18N.L("CARTEL_YOU_ALREADY_WORK_FOR", { X: x(v().name) }), null, !0);
               if (state.job && state.job.mafia)
                 return notice(
-                  "Already spoken for",
-                  "Your crime family would not take kindly to you working for a cartel.",
+                  FL_I18N.L("CARTEL_ALREADY_SPOKEN_FOR"),
+                  FL_I18N.L("CARTEL_YOUR_CRIME_FAMILY_WOULD_NOT"),
                   null,
                   !0,
                 );
               const a = v();
               if (a && null != a.hunted && state.age - a.hunted < 10)
                 return notice(
-                  "Marked",
-                  `Word is out that you crossed ${x(a.name)}. No cartel will touch you.`,
+                  FL_I18N.L("MINING_AND_MARKED"),
+                  FL_I18N.L("CARTEL_WORD_IS_OUT_THAT_YOU", { X: x(a.name) }),
                   null,
                   !0,
                 );
               if (state.ctTried === state.age)
-                return notice("Not this year", "The cartels already turned you away this year.", null, !0);
+                return notice(FL_I18N.L("MAFIA_NOT_THIS_YEAR"), FL_I18N.L("CARTEL_THE_CARTELS_ALREADY_TURNED_YOU"), null, !0);
               K({
-                tag: "Crime",
+                tag: FL_I18N.L("SETUP_AND_CRIME"),
                 icon: t("mafia-mx"),
                 title: e.n,
                 close: !0,
-                lead: `${H(e.n)} is always looking for new people willing to take risks. Start small, keep your mouth shut, and there's serious money at the top.<br><br>How will you get their attention?`,
+                lead: `${FL_I18N.L("CARTEL_IS_ALWAYS_LOOKING_FOR_NEW", { H: H(e.n) })}<br><br>${FL_I18N.L("CARTEL_HOW_WILL_YOU_GET_THEIR")}`,
                 choices: ae.map(([a, o, s], r) => [
                   a,
                   () => {
@@ -515,7 +515,7 @@
                       (function (e, a, o, s) {
                         const r = state.record || 0,
                           i = Math.min(0.85, 0.3 + Math.min(0.3, 0.05 * r) + a);
-                        if ((say(`I ${o} for ${x(e.n)}.`), chance(i)))
+                        if ((say(FL_I18N.L("CARTEL_I_FOR", { O: o, X: x(e.n) })), chance(i)))
                           return (function (e) {
                             const a = () => {
                               const a = (state.cartel = {
@@ -549,17 +549,17 @@
                               for (let e = rint(3, 5); e; e--) a.members.push(G(a, 0, 18, 30));
                               oe(),
                                 n("a16_sndJoiningCartelFeedback.wav"),
-                                say(`I started working for ${x(e.n)} as a halcón.`);
+                                say(FL_I18N.L("CARTEL_I_STARTED_WORKING_FOR_AS", { X: x(e.n) }));
                               const o = z();
                               K({
                                 tag: T(4, o.g),
                                 person: Z(o),
                                 icon: t("mafia-mx"),
-                                title: "Welcome",
-                                lead: `${Y(o)} has taken you on as a halcón for ${x(e.n)}.<br><br>"Here are the keys to a truck. Move what we tell you, where we tell you. Lose our product, and you pay for it. One way or another."`,
+                                title: FL_I18N.L("ACCOUNT_MARKET_WELCOME_2"),
+                                lead: `${FL_I18N.L("CARTEL_HAS_TAKEN_YOU_ON_AS", { Y: Y(o), X: x(e.n) })}<br><br>${FL_I18N.L("CARTEL_HERE_ARE_THE_KEYS_TO")}`,
                                 rows: [
-                                  ["Your vehicle", "Beat-Up Pickup"],
-                                  ["Your cut", `${Math.round(100 * y[0].cut)}% of every load you move`],
+                                  [FL_I18N.L("CARTEL_YOUR_VEHICLE"), FL_I18N.L("CARTEL_BEAT_UP_PICKUP")],
+                                  [FL_I18N.L("CARTEL_YOUR_CUT"), FL_I18N.L("CARTEL_OF_EVERY_LOAD_YOU_MOVE", { ROUND: Math.round(100 * y[0].cut) })],
                                 ],
                                 ok: () => {},
                               });
@@ -567,10 +567,10 @@
                             if (state.job && !state.job.cartel) {
                               const t = state.job;
                               return iosConfirm(
-                                "Confirm",
-                                `Working for ${x(e.n)} means leaving your job as ${t.t}. Continue?`,
+                                FL_I18N.L("JOBS_AND_CONFIRM"),
+                                FL_I18N.L("CARTEL_WORKING_FOR_MEANS_LEAVING_YOUR", { X: x(e.n), T: t.t }),
                                 () => {
-                                  say(`I quit my job as ${t.t} at ${t.emp}.`), (state.job = null), a();
+                                  say(FL_I18N.L("MAFIA_I_QUIT_MY_JOB_AS", { T: t.t, EMP: t.emp })), (state.job = null), a();
                                 },
                               );
                             }
@@ -581,18 +581,18 @@
                             (state.stats.Health = clamp(state.stats.Health - rint(10, 25))),
                             hurt(),
                             renderStats(),
-                            say(`${H(e.n)} beat me up for asking questions.`),
+                            say(FL_I18N.L("CARTEL_BEAT_ME_UP_FOR_ASKING", { H: H(e.n) })),
                             notice(
-                              "Ouch",
-                              `${H(e.n)} doesn't like strangers asking questions. They beat you up and dumped you on the side of the road.`,
+                              FL_I18N.L("RELATIONSHIPS_AND_OUCH"),
+                              FL_I18N.L("CARTEL_DOESN_T_LIKE_STRANGERS_ASKING", { H: H(e.n) }),
                               null,
                               !0,
                             )
                           );
-                        say(`${H(e.n)} turned me away.`),
+                        say(FL_I18N.L("CARTEL_TURNED_ME_AWAY", { H: H(e.n) })),
                           notice(
-                            "Rejected",
-                            `${H(e.n)} isn't interested in working with you. Maybe a criminal record would help.`,
+                            FL_I18N.L("LIFE_EVENTS_REJECTED"),
+                            FL_I18N.L("CARTEL_ISN_T_INTERESTED_IN_WORKING", { H: H(e.n) }),
                             null,
                             !0,
                           );
@@ -609,7 +609,7 @@
       t = sList.querySelector('[data-pack="dealer"]');
     t && t.remove();
     const a = sList.querySelector('[data-pack="mafia"]'),
-      o = `<div class="row sp-pack" data-pack="cartel"><img src="special/dealer.png" alt=""><div class="t"><b>Cartel</b><span>Work your way up a drug cartel!</span></div>${CHEV}</div>`;
+      o = `<div class="row sp-pack" data-pack="cartel"><img src="special/dealer.png" alt=""><div class="t"><b>${FL_I18N.L("JOBS_CARTEL")}</b><span>${FL_I18N.L("CARTEL_WORK_YOUR_WAY_UP_A")}</span></div>${CHEV}</div>`;
     return (
       a ? a.insertAdjacentHTML("afterend", o) : sList.insertAdjacentHTML("beforeend", o),
       (sList.querySelector('[data-pack="cartel"]').onclick = () => {
@@ -619,20 +619,20 @@
     );
   };
   const ae = [
-    ["Ask to run product", 0, "asked to run product"],
-    ["Offer to be a lookout", 0.06, "offered to be a lookout"],
-    ["Offer to drive for them", 0.05, "offered to drive for them"],
-    ["Offer to sell on the corner", 0.04, "offered to sell on the corner"],
-    ["Offer to hide product at your place", 0.07, "offered to hide product at my place"],
+    [FL_I18N.L("CARTEL_ASK_TO_RUN_PRODUCT"), 0, FL_I18N.L("CARTEL_ASKED_TO_RUN_PRODUCT")],
+    [FL_I18N.L("CARTEL_OFFER_TO_BE_A_LOOKOUT"), 0.06, FL_I18N.L("CARTEL_OFFERED_TO_BE_A_LOOKOUT")],
+    [FL_I18N.L("CARTEL_OFFER_TO_DRIVE_FOR_THEM"), 0.05, FL_I18N.L("CARTEL_OFFERED_TO_DRIVE_FOR_THEM")],
+    [FL_I18N.L("CARTEL_OFFER_TO_SELL_ON_THE"), 0.04, FL_I18N.L("CARTEL_OFFERED_TO_SELL_ON_THE")],
+    [FL_I18N.L("CARTEL_OFFER_TO_HIDE_PRODUCT_AT"), 0.07, FL_I18N.L("CARTEL_OFFERED_TO_HIDE_PRODUCT_AT")],
   ];
   function oe() {
     const e = v(),
       t = state.job && state.job.cartel ? state.job : null,
-      a = `Cartel ${S()}`;
+      a = FL_I18N.L("CARTEL_CARTEL_2", { S: S() });
     ((window.JOB_EVENTS ||= {})[a] ||= []),
       (state.job = {
         t: a,
-        c: "Cartel",
+        c: FL_I18N.L("JOBS_CARTEL"),
         emp: e.name,
         pay: 0,
         icon: y[e.rank].ico,
@@ -668,71 +668,71 @@
         ? s(
             "debt",
             t("skull"),
-            `You owe ${R(n.debt)}`,
-            `<span class="ct-red">${state.age > n.debtAge ? "They're coming for you. Pay up." : "The cartel wants its money back"}</span>`,
+            FL_I18N.L("CARTEL_YOU_OWE", { R: R(n.debt) }),
+            `<span class="ct-red">${state.age > n.debtAge ? FL_I18N.L("CARTEL_THEY_RE_COMING_FOR_YOU") : FL_I18N.L("CARTEL_THE_CARTEL_WANTS_ITS_MONEY")}</span>`,
           )
         : "") +
-      s("rank", y[n.rank].ico, S(), B("Notoriety", n.notoriety, o)) +
-      s("cartel", t("mafia-mx"), `${n.name}`, B("Standing", n.standing)) +
-      '<div class="sec">Business</div>' +
+      s("rank", y[n.rank].ico, S(), B(FL_I18N.L("CRIME_AND_NOTORIETY"), n.notoriety, o)) +
+      s("cartel", t("mafia-mx"), `${n.name}`, B(FL_I18N.L("MAFIA_STANDING"), n.standing)) +
+      `<div class="sec">${FL_I18N.L("KID_EVENTS_BUSINESS")}</div>` +
       s(
         "runs",
         y[n.rank].ico === t("rank1") ? "vice/weed.png" : c,
-        "Runs",
-        `<span>${i ? `${i} load${1 === i ? "" : "s"} waiting to be moved` : "Nothing to move until next year"}</span>`,
+        FL_I18N.L("CARTEL_RUNS"),
+        `<span>${i ? FL_I18N.L("CARTEL_LOAD_WAITING_TO_BE_MOVED", { I: i, VALUE: 1 === i ? "" : "s" }) : FL_I18N.L("CARTEL_NOTHING_TO_MOVE_UNTIL_NEXT")}</span>`,
         CHEV,
       ) +
-      s("supply", e("1f4e6"), "Supply Network", "<span>The cartel's inventory and prices</span>", CHEV) +
+      s("supply", e("1f4e6"), FL_I18N.L("CARTEL_SUPPLY_NETWORK"), `<span>${FL_I18N.L("CARTEL_THE_CARTEL_S_INVENTORY_AND")}</span>`, CHEV) +
       s(
         "debts",
         e("1f4b5"),
-        "Collect Debts",
-        `<span>${qe().filter((e) => !e.done).length} people owe the cartel money</span>`,
+        FL_I18N.L("CARTEL_COLLECT_DEBTS"),
+        `<span>${FL_I18N.L("CARTEL_PEOPLE_OWE_THE_CARTEL_MONEY", { LENGTH: qe().filter((e) => !e.done).length })}</span>`,
         CHEV,
       ) +
       s(
         "protect",
         e("1f6e1-fe0f"),
-        "Protection",
-        `<span>${ot().filter((e) => e.paying).length} businesses pay you every year</span>`,
+        FL_I18N.L("CARTEL_PROTECTION"),
+        `<span>${FL_I18N.L("CARTEL_BUSINESSES_PAY_YOU_EVERY_YEAR", { LENGTH: ot().filter((e) => e.paying).length })}</span>`,
         CHEV,
       ) +
       s(
         "turf",
         e("1f6a8"),
-        "Territory Control",
-        `<span>${dt().filter((e) => e.ctrl >= 50).length} of ${dt().length} plazas held</span>`,
+        FL_I18N.L("CARTEL_TERRITORY_CONTROL"),
+        `<span>${FL_I18N.L("CARTEL_OF_PLAZAS_HELD", { LENGTH: dt().filter((e) => e.ctrl >= 50).length, LENGTH_2: dt().length })}</span>`,
         CHEV,
       ) +
-      '<div class="sec">The Cartel</div>' +
+      `<div class="sec">${FL_I18N.L("CARTEL_THE_CARTEL_2")}</div>` +
       s(
         "meet",
         e("1f92b"),
-        "Secret Meetings",
-        `<span>${Ie("meet") ? "You already met this year" : "Sit in with the bosses"}</span>`,
+        FL_I18N.L("CARTEL_SECRET_MEETINGS"),
+        `<span>${Ie("meet") ? FL_I18N.L("CARTEL_YOU_ALREADY_MET_THIS_YEAR") : FL_I18N.L("CARTEL_SIT_IN_WITH_THE_BOSSES")}</span>`,
         DOTS,
         Ie("meet"),
       ) +
-      s("law", e("1f46e"), "Law Enforcement", B("Heat", n.heat, a)) +
-      s("crew", t("family"), "Coworkers", B("Relationship", r), CHEV) +
+      s("law", e("1f46e"), FL_I18N.L("CARTEL_LAW_ENFORCEMENT"), B(FL_I18N.L("ARTTHEFT_HEAT"), n.heat, a)) +
+      s("crew", t("family"), FL_I18N.L("CARTEL_COWORKERS"), B(FL_I18N.L("WAR_AND_RELATIONSHIP"), r), CHEV) +
       s(
         "garage",
         "cars/truck-brown.png",
-        "Vehicles",
-        `<span>${n.vehicles.length} vehicle${1 === n.vehicles.length ? "" : "s"} from the cartel</span>`,
+        FL_I18N.L("HOUSING_CARS_VEHICLES"),
+        `<span>${FL_I18N.L("CARTEL_VEHICLE_FROM_THE_CARTEL", { LENGTH: n.vehicles.length, VALUE: 1 === n.vehicles.length ? "" : "s" })}</span>`,
         CHEV,
       ) +
-      '<div class="sec">Career</div>' +
-      s("promo", t("promotion"), "Promotion", "<span>Ask to move up</span>") +
-      s("work", t("work"), "Work Harder", "<span>Put in some extra effort</span>") +
+      `<div class="sec">${FL_I18N.L("JOBS_AND_CAREER_2")}</div>` +
+      s("promo", t("promotion"), FL_I18N.L("MY_JOB_PROMOTION"), `<span>${FL_I18N.L("CARTEL_ASK_TO_MOVE_UP")}</span>`) +
+      s("work", t("work"), FL_I18N.L("WAR_AND_WORK_HARDER"), `<span>${FL_I18N.L("WAR_AND_PUT_IN_SOME_EXTRA_EFFORT")}</span>`) +
       s(
         "leave",
         t("leave"),
-        "Leave",
-        `<span>${n.debt > 0 ? "Not while you owe them" : "Walk away from the cartel"}</span>`,
+        FL_I18N.L("MILEV_SEALS_LEAVE"),
+        `<span>${n.debt > 0 ? FL_I18N.L("CARTEL_NOT_WHILE_YOU_OWE_THEM") : FL_I18N.L("CARTEL_WALK_AWAY_FROM_THE_CARTEL")}</span>`,
       )),
       (sList.scrollTop = 0),
-      window.FL_MYCARTEL && FL_MYCARTEL.mount(() => se(), "Career"),
+      window.FL_MYCARTEL && FL_MYCARTEL.mount(() => se(), FL_I18N.L("JOBS_AND_CAREER_2")),
       sList.querySelectorAll("[data-ct]").forEach(
         (e) =>
           (e.onclick = () => {
@@ -770,18 +770,18 @@
       close: !0,
       lead: t.d,
       rows: [
-        ["Cartel", e.name],
-        ["Years with the cartel", state.age - e.joined],
-        ["Your cut", `${Math.round(100 * t.cut)}% of every load`],
-        ["Biggest load they trust you with", R(t.maxLoad)],
-        ["Loads moved at this rank", e.runsRank],
-        ["Earned this year", R(e.year)],
-        ["Earned all time", R(e.life)],
+        [FL_I18N.L("JOBS_CARTEL"), e.name],
+        [FL_I18N.L("CARTEL_YEARS_WITH_THE_CARTEL"), state.age - e.joined],
+        [FL_I18N.L("CARTEL_YOUR_CUT"), FL_I18N.L("CARTEL_OF_EVERY_LOAD", { ROUND: Math.round(100 * t.cut) })],
+        [FL_I18N.L("CARTEL_BIGGEST_LOAD_THEY_TRUST_YOU"), R(t.maxLoad)],
+        [FL_I18N.L("CARTEL_LOADS_MOVED_AT_THIS_RANK"), e.runsRank],
+        [FL_I18N.L("CARTEL_EARNED_THIS_YEAR"), R(e.year)],
+        [FL_I18N.L("CARTEL_EARNED_ALL_TIME"), R(e.life)],
       ],
       bars: [
-        ["Notoriety", e.notoriety, o],
-        ["Standing", e.standing],
-        ["Heat", e.heat, a],
+        [FL_I18N.L("CRIME_AND_NOTORIETY"), e.notoriety, o],
+        [FL_I18N.L("MAFIA_STANDING"), e.standing],
+        [FL_I18N.L("ARTTHEFT_HEAT"), e.heat, a],
       ],
     });
   }
@@ -789,36 +789,36 @@
     const e = v(),
       a = z();
     K({
-      tag: a ? T(4, a.g) : "Cartel",
+      tag: a ? T(4, a.g) : FL_I18N.L("JOBS_CARTEL"),
       person: a ? Z(a) : null,
       icon: t("mafia-mx"),
       title: e.name,
       close: !0,
       rows: [
-        ["Leader", a ? Y(a) : 4 === e.rank ? "You" : "Vacant"],
-        ["Members", _().length + 1],
+        [FL_I18N.L("MAFIA_LEADER"), a ? Y(a) : 4 === e.rank ? FL_I18N.L("JOBS_AND_YOU") : FL_I18N.L("MAFIA_VACANT")],
+        [FL_I18N.L("WEB_AND_MEMBERS"), _().length + 1],
         [
-          "Product you can move",
+          FL_I18N.L("CARTEL_PRODUCT_YOU_CAN_MOVE"),
           $.filter((t) => t.rank <= e.rank)
             .map((e) => e.n)
             .join(", "),
         ],
       ],
-      bars: [["Your standing", e.standing]],
+      bars: [[FL_I18N.L("CARTEL_YOUR_STANDING"), e.standing]],
     });
   }
   function le() {
     const e = v();
     if (e.did.work === state.age)
-      return Q("Work Harder", `You already put in some extra effort for ${x(e.name)} this year.`);
+      return Q(FL_I18N.L("WAR_AND_WORK_HARDER"), FL_I18N.L("CARTEL_YOU_ALREADY_PUT_IN_SOME", { X: x(e.name) }));
     (e.did.work = state.age),
       (e.standing = C(e.standing + rint(2, 6))),
       (state.job.perf = e.standing),
       (state.job.worked = !0),
       Q(
-        "Work Harder",
-        `You kept watch, ran errands and made yourself useful to ${x(e.name)}.`,
-        `I worked harder for ${x(e.name)}.`,
+        FL_I18N.L("WAR_AND_WORK_HARDER"),
+        FL_I18N.L("CARTEL_YOU_KEPT_WATCH_RAN_ERRANDS", { X: x(e.name) }),
+        FL_I18N.L("CARTEL_I_WORKED_HARDER_FOR", { X: x(e.name) }),
       );
   }
   function ce() {
@@ -845,18 +845,18 @@
         n: l,
         status: "open",
         to: any([
-          "Phoenix",
-          "El Paso",
-          "Chicago",
-          "Atlanta",
-          "Los Angeles",
-          "Houston",
-          "Denver",
-          "Miami",
-          "New York",
-          "Dallas",
-          "San Diego",
-          "Detroit",
+          FL_I18N.L("INVEST_PHOENIX"),
+          FL_I18N.L("MARKET_HORSES_EL_PASO"),
+          FL_I18N.L("INVEST_CHICAGO"),
+          FL_I18N.L("CARTEL_ATLANTA"),
+          FL_I18N.L("FAMILY_TREE_LOS_ANGELES"),
+          FL_I18N.L("INVEST_HOUSTON"),
+          FL_I18N.L("INVEST_DENVER"),
+          FL_I18N.L("INVEST_MIAMI"),
+          FL_I18N.L("MARKET_HORSES_NEW_YORK"),
+          FL_I18N.L("INVEST_DALLAS"),
+          FL_I18N.L("CARTEL_SAN_DIEGO"),
+          FL_I18N.L("CARTEL_DETROIT"),
         ]),
       });
     }
@@ -879,27 +879,27 @@
     fe = (e, t) =>
       (1 - k[e.route].reduce((t, a) => t * (1 - (a[1] ? he(e, a[1]) : 0)), 1)) * (0.6 * pe(e, t) + 0.25),
     me = (e) =>
-      e < 0.05 ? ["Low risk", "#2fa03b"] : e < 0.12 ? ["Medium risk", "#f5841f"] : ["High risk", a];
+      e < 0.05 ? [FL_I18N.L("COUNTERFEIT_LOW_RISK"), "#2fa03b"] : e < 0.12 ? [FL_I18N.L("COUNTERFEIT_MEDIUM_RISK"), "#f5841f"] : [FL_I18N.L("COUNTERFEIT_HIGH_RISK"), a];
   function ye() {
     const e = v();
-    syncProfile(), (sTitle.textContent = "RUNS"), (sBack.innerHTML = BACK_ICON), (sBack.onclick = se);
+    syncProfile(), (sTitle.textContent = FL_I18N.L("CARTEL_RUNS_2")), (sBack.innerHTML = BACK_ICON), (sBack.onclick = se);
     const o = ce();
     (sList.innerHTML =
-      '<div class="sec">Loads to move this year</div>' +
+      `<div class="sec">${FL_I18N.L("CARTEL_LOADS_TO_MOVE_THIS_YEAR")}</div>` +
       o
         .map((t, o) => {
           const n = O(t.p);
           if ("open" !== t.status)
-            return `<div class="row ct-job dis"><img src="${n.ico}" style="object-fit:contain"><div class="t"><b>${D(n, t.n)}</b><span class="ct-line">${"done" === t.status ? `Delivered to ${t.to} · you made ${R(t.made)}` : "Lost. The cartel wants it paid back."}</span></div></div>`;
+            return `<div class="row ct-job dis"><img src="${n.ico}" style="object-fit:contain"><div class="t"><b>${D(n, t.n)}</b><span class="ct-line">${"done" === t.status ? FL_I18N.L("CARTEL_DELIVERED_TO_YOU_MADE", { TO: t.to, R: R(t.made) }) : FL_I18N.L("CARTEL_LOST_THE_CARTEL_WANTS_IT")}</span></div></div>`;
           const s = e.vehicles
               .map(N)
               .filter((e) => e.cap >= t.n * n.size)
               .sort((e, t) => fe(e, n) - fe(t, n))[0],
-            [r, i] = s ? me(fe(s, n)) : ["Too big for your vehicles", a];
-          return `<div class="row ct-job" data-run="${o}"><img src="${n.ico}" style="object-fit:contain"><div class="t"><b>${D(n, t.n)}</b><span class="ct-line">To ${t.to} · worth ${R(de(t))}</span><span class="ct-line"><strong class="ct-green">You get ${R(ue(t))}</strong> · <strong class="ct-risk" style="color:${i}">${r}</strong></span></div>${DOTS}</div>`;
+            [r, i] = s ? me(fe(s, n)) : [FL_I18N.L("CARTEL_TOO_BIG_FOR_YOUR_VEHICLES"), a];
+          return `<div class="row ct-job" data-run="${o}"><img src="${n.ico}" style="object-fit:contain"><div class="t"><b>${D(n, t.n)}</b><span class="ct-line">${FL_I18N.L("CARTEL_TO_WORTH", { TO: t.to, R: R(de(t)) })}</span><span class="ct-line"><strong class="ct-green">${FL_I18N.L("CARTEL_YOU_GET", { R: R(ue(t)) })}</strong> · <strong class="ct-risk" style="color:${i}">${r}</strong></span></div>${DOTS}</div>`;
         })
         .join("") +
-      `<div class="sec">How it works</div><div class="row ct-job dis"><img src="${t("handshake")}" style="object-fit:contain"><div class="t"><b>The cartel fronts you the product</b><span class="ct-line">Deliver it and you keep your cut. Lose it and you owe them every dollar it was worth.</span></div></div>`),
+      `<div class="sec">${FL_I18N.L("DRIFT_HOW_IT_WORKS")}</div><div class="row ct-job dis"><img src="${t("handshake")}" style="object-fit:contain"><div class="t"><b>${FL_I18N.L("CARTEL_THE_CARTEL_FRONTS_YOU_THE")}</b><span class="ct-line">${FL_I18N.L("CARTEL_DELIVER_IT_AND_YOU_KEEP")}</span></div></div>`),
       (sList.scrollTop = 0),
       sList.querySelectorAll("[data-run]").forEach(
         (e) =>
@@ -915,19 +915,19 @@
       r = V();
     if (o.debt > 0 && o.working !== state.age)
       return K({
-        tag: "Cartel",
+        tag: FL_I18N.L("JOBS_CARTEL"),
         icon: t("skull"),
-        title: "You Owe Them",
+        title: FL_I18N.L("CARTEL_YOU_OWE_THEM"),
         close: ye,
-        lead: `Nobody's handing you more product while you owe the cartel ${R(o.debt)}.<br><br>You can work it off: every peso you earn on your next runs goes straight to the cartel until the debt is paid.`,
+        lead: `${FL_I18N.L("CARTEL_NOBODY_S_HANDING_YOU_MORE", { R: R(o.debt) })}<br><br>${FL_I18N.L("CARTEL_YOU_CAN_WORK_IT_OFF")}`,
         choices: [
           [
-            "Work off the debt",
+            FL_I18N.L("CARTEL_WORK_OFF_THE_DEBT"),
             () => {
               (o.working = state.age), ge(a);
             },
           ],
-          ["Not now", ye],
+          [FL_I18N.L("SPEND_EVENTS_NOT_NOW"), ye],
         ],
       });
     const c = o.vehicles
@@ -936,23 +936,23 @@
       .sort((e, t) => fe(e, n) - fe(t, n));
     if (!c.length)
       return K({
-        tag: "Run",
+        tag: FL_I18N.L("SCHOOL_EVENTS_RUN"),
         icon: n.ico,
         title: n.n,
         close: ye,
-        lead: "This load is too big for any vehicle you have. The cartel gives you bigger ones as you move up.",
+        lead: FL_I18N.L("CARTEL_THIS_LOAD_IS_TOO_BIG"),
       });
     K({
-      tag: r ? T(r.rank, r.g) : "Run",
+      tag: r ? T(r.rank, r.g) : FL_I18N.L("SCHOOL_EVENTS_RUN"),
       person: r ? Z(r) : null,
       icon: n.ico,
-      title: `Run to ${a.to}`,
+      title: FL_I18N.L("CARTEL_RUN_TO", { TO: a.to }),
       close: ye,
-      lead: `"Get ${D(n, a.n)} to ${a.to}. Don't get stopped, and don't lose it."`,
+      lead: FL_I18N.L("CARTEL_GET_TO_DON_T_GET", { D: D(n, a.n), TO: a.to }),
       rows: [
-        ["Load worth", R(de(a))],
-        ["Your cut", `${R(ue(a))}${o.debt > 0 ? " (goes to your debt)" : ""}`],
-        ["If you lose it", `You owe ${R(de(a))}`],
+        [FL_I18N.L("CARTEL_LOAD_WORTH"), R(de(a))],
+        [FL_I18N.L("CARTEL_YOUR_CUT"), `${R(ue(a))}${o.debt > 0 ? FL_I18N.L("CARTEL_GOES_TO_YOUR_DEBT") : ""}`],
+        [FL_I18N.L("CARTEL_IF_YOU_LOSE_IT"), FL_I18N.L("CARTEL_YOU_OWE", { R: R(de(a)) })],
       ],
       choices: c.map((o) => [
         `${o.n} · ${me(fe(o, n))[0].toLowerCase()}`,
@@ -962,11 +962,11 @@
             s("road" === n.route ? "car-ignition.mp3" : w[n.route], 0.6, 1, 0, 2),
               setTimeout(() => evWrap.classList.contains("open") && i(w[n.route]), 1200),
               K({
-                tag: "Run",
+                tag: FL_I18N.L("SCHOOL_EVENTS_RUN"),
                 icon: n.ico,
-                title: "On the Road",
-                lead: `${D(o, a.n)} in the ${n.n.toLowerCase()}, headed for ${a.to}.`,
-                choices: [["Continue", () => {}]],
+                title: FL_I18N.L("CARTEL_ON_THE_ROAD"),
+                lead: FL_I18N.L("CARTEL_IN_THE_HEADED_FOR", { D: D(o, a.n), TO_LOWER_CASE: n.n.toLowerCase(), TO: a.to }),
+                choices: [[FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"), () => {}]],
               });
             const c = ev.querySelector(".jcw"),
               d = ev.querySelector('[data-c="0"]');
@@ -996,24 +996,24 @@
                           const d = Math.max(500, Math.round(0.05 * de(a))),
                             u = [
                               [
-                                "Stay calm",
+                                FL_I18N.L("WALMART_ROLE_STAY_CALM"),
                                 () =>
                                   (function (e, a, o) {
                                     if (chance(0.45) || !chance(pe(o, a)))
                                       return (
                                         say(
-                                          "I got pulled over on a run for the cartel, but I kept my cool and they let me go.",
+                                          FL_I18N.L("CARTEL_I_GOT_PULLED_OVER_ON"),
                                         ),
                                         K({
-                                          tag: "Run",
+                                          tag: FL_I18N.L("SCHOOL_EVENTS_RUN"),
                                           icon: t("police-car"),
-                                          title: "Let Go",
+                                          title: FL_I18N.L("BUSINESSES_AND_LET_GO"),
                                           lead: chance(0.5)
-                                            ? "The officer runs your license, writes you a warning and lets you go."
-                                            : "They search the car... and find nothing. You drive off slowly, hands shaking.",
+                                            ? FL_I18N.L("CARTEL_THE_OFFICER_RUNS_YOUR_LICENSE")
+                                            : FL_I18N.L("CARTEL_THEY_SEARCH_THE_CAR_AND"),
                                           choices: [
                                             [
-                                              "Keep driving",
+                                              FL_I18N.L("COWORKER_EVENTS_KEEP_DRIVING"),
                                               () => {
                                                 i(w[o.route]), setTimeout(() => be(e, a, o), 1500);
                                               },
@@ -1022,11 +1022,11 @@
                                         })
                                       );
                                     s(a.det >= 0.4 ? "a16_sndBark.wav" : "lock-beep.mp3", 0.7),
-                                      $e(e, a, !0, "The search turns up everything.");
+                                      $e(e, a, !0, FL_I18N.L("CARTEL_THE_SEARCH_TURNS_UP_EVERYTHING"));
                                   })(a, o, n),
                               ],
                               [
-                                `Offer a bribe (${R(d)})`,
+                                FL_I18N.L("CARTEL_OFFER_A_BRIBE", { R: R(d) }),
                                 () =>
                                   (function (t, a, o, n) {
                                     if (state.money < n)
@@ -1034,7 +1034,7 @@
                                         t,
                                         a,
                                         !0,
-                                        "You don't have the cash. The officer calls for backup.",
+                                        FL_I18N.L("CARTEL_YOU_DON_T_HAVE_THE"),
                                       );
                                     if (
                                       ((state.money -= n),
@@ -1048,15 +1048,15 @@
                                     )
                                       return (
                                         s("coins-change.mp3", 0.6),
-                                        say("I bribed a cop to let me go during a cartel run."),
+                                        say(FL_I18N.L("CARTEL_I_BRIBED_A_COP_TO")),
                                         K({
-                                          tag: "Run",
+                                          tag: FL_I18N.L("SCHOOL_EVENTS_RUN"),
                                           icon: e("1f4b5"),
-                                          title: "Bribe Taken",
-                                          lead: `The officer pockets ${R(n)} and waves you on.`,
+                                          title: FL_I18N.L("SMUGGLING_BRIBE_TAKEN"),
+                                          lead: FL_I18N.L("CARTEL_THE_OFFICER_POCKETS_AND_WAVES", { R: R(n) }),
                                           choices: [
                                             [
-                                              "Keep driving",
+                                              FL_I18N.L("COWORKER_EVENTS_KEEP_DRIVING"),
                                               () => {
                                                 i(w[o.route]), setTimeout(() => be(t, a, o), 1500);
                                               },
@@ -1068,14 +1068,14 @@
                                       t,
                                       a,
                                       !0,
-                                      `The officer takes your ${R(n)} as evidence and arrests you for bribery too.`,
+                                      FL_I18N.L("CARTEL_THE_OFFICER_TAKES_YOUR_AS", { R: R(n) }),
                                     );
                                   })(a, o, n, d),
                               ],
                             ];
                           n.run &&
                             u.push([
-                              "sea" === n.route ? "Gun the engines" : "Floor it",
+                              "sea" === n.route ? FL_I18N.L("SMUGGLING_GUN_THE_ENGINES") : FL_I18N.L("MILEV_DELTA_FLOOR_IT"),
                               () =>
                                 (function (e, t, a) {
                                   const o = v();
@@ -1092,16 +1092,16 @@
                                             e,
                                             t,
                                             !1,
-                                            "You lose them, but only after throwing the load out to lighten the car.",
+                                            FL_I18N.L("CARTEL_YOU_LOSE_THEM_BUT_ONLY"),
                                           ))
-                                        : (say("I outran the police during a cartel run."),
+                                        : (say(FL_I18N.L("CARTEL_I_OUTRAN_THE_POLICE_DURING")),
                                           K({
-                                            tag: "Run",
+                                            tag: FL_I18N.L("SCHOOL_EVENTS_RUN"),
                                             icon: a.ico,
-                                            title: "Got Away",
-                                            lead: "You lose them in the back roads and make the drop with the load intact.",
+                                            title: FL_I18N.L("COUNTERFEIT_GOT_AWAY"),
+                                            lead: FL_I18N.L("CARTEL_YOU_LOSE_THEM_IN_THE"),
                                             choices: [
-                                              ["Make the drop", () => setTimeout(() => be(e, t, a), 1200)],
+                                              [FL_I18N.L("CARTEL_MAKE_THE_DROP"), () => setTimeout(() => be(e, t, a), 1200)],
                                             ],
                                           }))
                                     );
@@ -1110,14 +1110,14 @@
                                       e,
                                       t,
                                       !0,
-                                      "They box you in with three cruisers. It's over.",
-                                      "resisting arrest",
+                                      FL_I18N.L("CARTEL_THEY_BOX_YOU_IN_WITH"),
+                                      FL_I18N.L("POLICE_EVENTS_RESISTING_ARREST"),
                                     );
                                 })(a, o, n),
                             ]);
                           c.rank >= 2 &&
                             u.push([
-                              "Open fire",
+                              FL_I18N.L("WAR_EVENTS_OPEN_FIRE"),
                               () =>
                                 (function (e, a, o) {
                                   const n = v();
@@ -1130,22 +1130,22 @@
                                   if (r < 0.15)
                                     return (
                                       l(),
-                                      say("I was killed in a shootout with the police during a cartel run."),
+                                      say(FL_I18N.L("CARTEL_I_WAS_KILLED_IN_A")),
                                       setTimeout(
-                                        () => die("a shootout with the police during a cartel run"),
+                                        () => die(FL_I18N.L("CARTEL_A_SHOOTOUT_WITH_THE_POLICE")),
                                         600,
                                       )
                                     );
                                   if (r < 0.6)
                                     return (
-                                      say("I shot my way out of a traffic stop during a cartel run."),
+                                      say(FL_I18N.L("CARTEL_I_SHOT_MY_WAY_OUT")),
                                       K({
-                                        tag: "Run",
+                                        tag: FL_I18N.L("SCHOOL_EVENTS_RUN"),
                                         icon: t("gun"),
-                                        title: "Shot Your Way Out",
-                                        lead: "You open fire and the officer dives for cover. You floor it and make the drop.",
+                                        title: FL_I18N.L("CARTEL_SHOT_YOUR_WAY_OUT"),
+                                        lead: FL_I18N.L("CARTEL_YOU_OPEN_FIRE_AND_THE"),
                                         choices: [
-                                          ["Make the drop", () => setTimeout(() => be(e, a, o), 1200)],
+                                          [FL_I18N.L("CARTEL_MAKE_THE_DROP"), () => setTimeout(() => be(e, a, o), 1200)],
                                         ],
                                       })
                                     );
@@ -1153,16 +1153,16 @@
                                     e,
                                     a,
                                     !0,
-                                    "The officer was faster. You're wounded and in cuffs.",
-                                    "attempted murder",
+                                    FL_I18N.L("CARTEL_THE_OFFICER_WAS_FASTER_YOU"),
+                                    FL_I18N.L("CRIME_AND_ATTEMPTED_MURDER"),
                                   );
                                 })(a, o, n),
                             ]);
                           K({
-                            tag: "Run",
+                            tag: FL_I18N.L("SCHOOL_EVENTS_RUN"),
                             icon: t("police-car"),
-                            title: "Pulled Over",
-                            lead: `${r}<br><br>${D(o, a.n)} is hidden in the ${n.n.toLowerCase()}. What will you do?`,
+                            title: FL_I18N.L("CARTEL_PULLED_OVER"),
+                            lead: `${r}<br><br>${FL_I18N.L("CARTEL_IS_HIDDEN_IN_THE_WHAT", { D: D(o, a.n), TO_LOWER_CASE: n.n.toLowerCase() })}`,
                             choices: u,
                           });
                         })(a, o, n, m),
@@ -1178,7 +1178,7 @@
       ]),
     });
   }
-  function $e(e, a, o, n, r = "drug trafficking") {
+  function $e(e, a, o, n, r = FL_I18N.L("CRIME_AND_DRUG_TRAFFICKING")) {
     const i = v(),
       c = de(e);
     l(),
@@ -1187,22 +1187,22 @@
       i.debt || (i.debtAge = state.age),
       (i.debt += c),
       (i.standing = C(i.standing - 15)),
-      say(`I lost ${D(a, e.n)} belonging to ${x(i.name)}. Now I owe them ${R(i.debt)}.`);
+      say(FL_I18N.L("CARTEL_I_LOST_BELONGING_TO_NOW", { D: D(a, e.n), X: x(i.name), R: R(i.debt) }));
     V();
-    const d = `${H(i.name)} doesn't care how it happened. You owe them <b>${R(i.debt)}</b>, and they will collect.`;
+    const d = `${FL_I18N.L("CARTEL_DOESN_T_CARE_HOW_IT", { H: H(i.name) })} <b>${R(i.debt)}</b>${FL_I18N.L("CARTEL_AND_THEY_WILL_COLLECT")}`;
     if (!o)
-      return K({ tag: "Run", icon: t("skull"), title: "Product Lost", lead: `${n}<br><br>${d}`, ok: se });
+      return K({ tag: FL_I18N.L("SCHOOL_EVENTS_RUN"), icon: t("skull"), title: FL_I18N.L("CARTEL_PRODUCT_LOST"), lead: `${n}<br><br>${d}`, ok: se });
     s("siren.mp3", 0.35),
-      setTimeout(() => crimeSnd("Cops"), 400),
+      setTimeout(() => crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")), 400),
       (i.heat = C(i.heat + 20)),
       K({
-        tag: "Run",
+        tag: FL_I18N.L("SCHOOL_EVENTS_RUN"),
         icon: t("police"),
-        title: "Busted",
-        lead: `${n} They seize all ${D(a, e.n)}.<br><br>${d}`,
+        title: FL_I18N.L("WAR_AND_BUSTED"),
+        lead: `${FL_I18N.L("CARTEL_THEY_SEIZE_ALL", { N: n, D: D(a, e.n) })}<br><br>${d}`,
         choices: [
           [
-            "Continue",
+            FL_I18N.L("SOCIAL_ACCOUNTS_CONTINUE"),
             () => {
               screen.classList.remove("open"), busted(r);
             },
@@ -1235,42 +1235,42 @@
       s("paper-shuffle.mp3", 0.7, 1.1, 350, 1.3),
       i && s("a16_sndChaChing.wav", 1, 1, 1300),
       say(
-        `I moved ${D(t, e.n)} to ${e.to} for ${x(o.name)}${r ? ` and paid ${R(r)} toward what I owe them` : ` and made ${R(i)}`}.`,
+        FL_I18N.L("CARTEL_I_MOVED_TO_FOR", { D: D(t, e.n), TO: e.to, X: x(o.name), VALUE: r ? ` and paid ${R(r)} toward what I owe them` : ` and made ${R(i)}` }),
       ),
       K({
-        tag: "Run",
+        tag: FL_I18N.L("SCHOOL_EVENTS_RUN"),
         icon: a.ico,
-        title: "Delivered",
-        lead: `The load made it to ${e.to}. ${r ? (o.debt ? `Your cut went toward your debt. You still owe ${R(o.debt)}.` : "That squares you with the cartel. You owe them nothing.") : "Your cut is waiting in an envelope."}`,
-        rows: [["Load", D(t, e.n)], ["Your cut", R(n)], ...(r ? [["Paid toward debt", R(r)]] : [])],
+        title: FL_I18N.L("SMUGGLING_DELIVERED"),
+        lead: FL_I18N.L("CARTEL_THE_LOAD_MADE_IT_TO", { TO: e.to, VALUE: r ? (o.debt ? FL_I18N.L("CARTEL_YOUR_CUT_WENT_TOWARD_YOUR", { R: R(o.debt) }) : FL_I18N.L("CARTEL_THAT_SQUARES_YOU_WITH_THE")) : FL_I18N.L("CARTEL_YOUR_CUT_IS_WAITING_IN") }),
+        rows: [[FL_I18N.L("CARTEL_LOAD"), D(t, e.n)], [FL_I18N.L("CARTEL_YOUR_CUT"), R(n)], ...(r ? [[FL_I18N.L("CARTEL_PAID_TOWARD_DEBT"), R(r)]] : [])],
         ok: ye,
       });
   }
   function ke() {
     const e = v();
     K({
-      tag: "Cartel",
+      tag: FL_I18N.L("JOBS_CARTEL"),
       icon: t("skull"),
-      title: "Your Debt",
+      title: FL_I18N.L("CARTEL_YOUR_DEBT"),
       close: !0,
-      lead: `You lost product that belonged to ${x(e.name)}. You owe them <b>${R(e.debt)}</b>.<br><br>Pay it, or work it off on your next runs. If you're still in debt next year, they'll send someone.`,
+      lead: `${FL_I18N.L("CARTEL_YOU_LOST_PRODUCT_THAT_BELONGED", { X: x(e.name) })} <b>${R(e.debt)}</b>.<br><br>${FL_I18N.L("CARTEL_PAY_IT_OR_WORK_IT")}`,
       choices:
         state.money < 1
           ? []
           : [
               [
-                state.money >= e.debt ? `Pay it all (${R(e.debt)})` : `Pay what you have (${R(state.money)})`,
+                state.money >= e.debt ? FL_I18N.L("CARTEL_PAY_IT_ALL", { R: R(e.debt) }) : FL_I18N.L("CARTEL_PAY_WHAT_YOU_HAVE", { R: R(state.money) }),
                 () => {
                   const t = Math.min(state.money, e.debt);
                   if (((state.money -= t), (e.debt -= t), renderStats(), s("coins-change.mp3", 0.6), !e.debt))
                     return (
                       (e.debtAge = -1),
                       (e.standing = C(e.standing + 5)),
-                      say(`I paid ${x(e.name)} back in full.`),
-                      Q("Square", `You paid back every dollar. ${H(e.name)} considers the matter closed.`)
+                      say(FL_I18N.L("CARTEL_I_PAID_BACK_IN_FULL", { X: x(e.name) })),
+                      Q(FL_I18N.L("MAFIA_SQUARE"), FL_I18N.L("CARTEL_YOU_PAID_BACK_EVERY_DOLLAR", { H: H(e.name) }))
                     );
-                  say(`I paid ${x(e.name)} ${R(t)} toward my debt.`),
-                    Q("Partial Payment", `You handed over ${R(t)}. You still owe ${R(e.debt)}.`);
+                  say(FL_I18N.L("CARTEL_I_PAID_TOWARD_MY_DEBT", { X: x(e.name), R: R(t) })),
+                    Q(FL_I18N.L("CARTEL_PARTIAL_PAYMENT"), FL_I18N.L("CARTEL_YOU_HANDED_OVER_YOU_STILL", { R: R(t), R_2: R(e.debt) }));
                 },
               ],
             ],
@@ -1279,32 +1279,32 @@
   function we() {
     const e = v(),
       a = V() || z(),
-      o = a ? A(a) : "The cartel";
+      o = a ? A(a) : FL_I18N.L("CARTEL_THE_CARTEL");
     if (state.age - e.debtAge <= 1)
       return (
         (state.stats.Health = clamp(state.stats.Health - rint(15, 30))),
         hurt(),
         renderStats(),
-        say(`${H(e.name)} beat me as a reminder that I owe them ${R(e.debt)}.`),
+        say(FL_I18N.L("CARTEL_BEAT_ME_AS_A_REMINDER", { H: H(e.name), R: R(e.debt) })),
         K({
-          tag: a ? T(a.rank, a.g) : "Cartel",
+          tag: a ? T(a.rank, a.g) : FL_I18N.L("JOBS_CARTEL"),
           person: a ? Z(a) : null,
           icon: t("fist"),
-          title: "A Reminder",
-          lead: `${o}'s men drag you out of your car and beat you in the street.<br><br>"${R(e.debt)}. You've got one more year. Then we stop asking."`,
+          title: FL_I18N.L("CARTEL_A_REMINDER"),
+          lead: `${FL_I18N.L("CARTEL_S_MEN_DRAG_YOU_OUT", { O: o })}<br><br>${FL_I18N.L("CARTEL_YOU_VE_GOT_ONE_MORE", { R: R(e.debt) })}`,
           ok: () => {},
         })
       );
     n("a16_sndGunCock.wav"),
       K({
-        tag: "Cartel",
+        tag: FL_I18N.L("JOBS_CARTEL"),
         icon: t("gun"),
-        title: "Sicarios",
-        lead: `Two men on a motorcycle pull up next to you. The one on the back is holding a gun.<br><br>${H(e.name)} is done waiting for its ${R(e.debt)}.`,
+        title: FL_I18N.L("CARTEL_SICARIOS"),
+        lead: `${FL_I18N.L("CARTEL_TWO_MEN_ON_A_MOTORCYCLE")}<br><br>${FL_I18N.L("CARTEL_IS_DONE_WAITING_FOR_ITS", { H: H(e.name), R: R(e.debt) })}`,
         choices: [
-          ["Run", () => ve(0.45)],
-          ["Fight back", () => ve(0.4)],
-          ["Beg for your life", () => ve(0.3, !0)],
+          [FL_I18N.L("SCHOOL_EVENTS_RUN"), () => ve(0.45)],
+          [FL_I18N.L("KID_EVENTS_FIGHT_BACK"), () => ve(0.4)],
+          [FL_I18N.L("CARTEL_BEG_FOR_YOUR_LIFE"), () => ve(0.3, !0)],
         ],
       });
   }
@@ -1315,19 +1315,19 @@
       (state.money -= e), (a.debt -= e), renderStats(), a.debt || (a.debtAge = -1);
     }
     return chance(e)
-      ? (say(`Sicarios from ${x(a.name)} killed me over an unpaid debt.`),
-        setTimeout(() => die("being shot by cartel sicarios over an unpaid debt"), 400))
+      ? (say(FL_I18N.L("CARTEL_SICARIOS_FROM_KILLED_ME_OVER", { X: x(a.name) })),
+        setTimeout(() => die(FL_I18N.L("CARTEL_BEING_SHOT_BY_CARTEL_SICARIOS")), 400))
       : ((state.stats.Health = clamp(state.stats.Health - rint(30, 55))),
         hurt(),
         renderStats(),
         state.stats.Health <= 0
-          ? setTimeout(() => die("wounds from a cartel hit"), 400)
-          : (say(`I survived a hit from ${x(a.name)}.`),
+          ? setTimeout(() => die(FL_I18N.L("CARTEL_WOUNDS_FROM_A_CARTEL_HIT")), 400)
+          : (say(FL_I18N.L("CARTEL_I_SURVIVED_A_HIT_FROM", { X: x(a.name) })),
             void notice(
-              "Survived",
+              FL_I18N.L("WAR_AND_SURVIVED"),
               t
-                ? `They took ${a.debt ? "what cash you had" : "every last dollar you owed"} and shot you anyway, but you lived.${a.debt ? ` You still owe ${R(a.debt)}.` : ""}`
-                : `You were shot, but you survived. They'll be back if you don't pay the ${R(a.debt)}.`,
+                ? FL_I18N.L("CARTEL_THEY_TOOK_AND_SHOT_YOU", { VALUE: a.debt ? FL_I18N.L("CARTEL_WHAT_CASH_YOU_HAD") : FL_I18N.L("CARTEL_EVERY_LAST_DOLLAR_YOU_OWED"), VALUE_2: a.debt ? ` You still owe ${R(a.debt)}.` : "" })
+                : FL_I18N.L("CARTEL_YOU_WERE_SHOT_BUT_YOU", { R: R(a.debt) }),
               null,
               !0,
             )));
@@ -1342,8 +1342,8 @@
       a = t.find((e) => 4 === e.rank),
       o = t.filter((e) => e !== a),
       n = (e) =>
-        `<div class="row" data-cm="${e.id}"><i class="face" data-cmf="${e.id}"></i><div class="t"><b>${A(e)} <em class="mf-r">(${T(e.rank, e.g)})</em></b>${B("Relationship", e.rel)}</div>${CHEV}</div>`;
-    (sList.innerHTML = (a ? n(a) : "") + '<div class="sec">Coworkers</div>' + o.map(n).join("")),
+        `<div class="row" data-cm="${e.id}"><i class="face" data-cmf="${e.id}"></i><div class="t"><b>${A(e)} <em class="mf-r">(${T(e.rank, e.g)})</em></b>${B(FL_I18N.L("WAR_AND_RELATIONSHIP"), e.rel)}</div>${CHEV}</div>`;
+    (sList.innerHTML = (a ? n(a) : "") + `<div class="sec">${FL_I18N.L("CARTEL_COWORKERS")}</div>` + o.map(n).join("")),
       sList.querySelectorAll("i.face").forEach((t) => {
         const a = e.members.find((e) => e.id === +t.dataset.cmf);
         t.replaceWith(npcFace(a.look, a.g, M(a), X, "face"));
@@ -1360,15 +1360,15 @@
     const r = (e, t, a, o) =>
       `<div class="row sm" data-ca="${e}"><img src="${t}" style="object-fit:contain"><div class="t"><b>${a}</b><span>${o}</span></div>${DOTS}</div>`;
     (sList.innerHTML =
-      `<div class="row" data-ca="prof"><i class="face" id="ctFace"></i><div class="t"><b>${Y(a)}</b>${B("Relationship", a.rel)}</div>${DOTS}</div><div class="sec">Activities</div>` +
-      r("talk", "school/ui-talk.png", "Conversation", `Have a conversation with ${s}`) +
-      r("compliment", "school/ui-compliment.png", "Compliment", `Pay ${s} a compliment`) +
-      r("befriend", "school/ui-befriend.png", "Befriend", `Befriend ${s}`) +
-      r("gift", "school/ui-gift.png", "Gift", `Give ${s} a gift`) +
-      r("time", "rel/time.png", "Spend Time", `Spend time with ${s}`) +
-      r("insult", "school/ui-insult.png", "Insult", `Insult ${s}`) +
-      r("expose", t("mouse"), "Expose", `Accuse ${s} of talking to the DEA`) +
-      r("kill", t("gun"), "Kill", `Have ${s} killed`)),
+      `<div class="row" data-ca="prof"><i class="face" id="ctFace"></i><div class="t"><b>${Y(a)}</b>${B(FL_I18N.L("WAR_AND_RELATIONSHIP"), a.rel)}</div>${DOTS}</div><div class="sec">${FL_I18N.L("GAME_HTML_ACTIVITIES")}</div>` +
+      r("talk", "school/ui-talk.png", FL_I18N.L("WAR_AND_CONVERSATION"), FL_I18N.L("CARTEL_HAVE_A_CONVERSATION_WITH", { S: s })) +
+      r("compliment", "school/ui-compliment.png", FL_I18N.L("COWORKER_EVENTS_COMPLIMENT"), FL_I18N.L("CARTEL_PAY_A_COMPLIMENT", { S: s })) +
+      r("befriend", "school/ui-befriend.png", FL_I18N.L("WAR_AND_BEFRIEND"), FL_I18N.L("CARTEL_BEFRIEND", { S: s })) +
+      r("gift", "school/ui-gift.png", FL_I18N.L("WAR_AND_GIFT"), FL_I18N.L("CARTEL_GIVE_A_GIFT", { S: s })) +
+      r("time", "rel/time.png", FL_I18N.L("WAR_AND_SPEND_TIME"), FL_I18N.L("CARTEL_SPEND_TIME_WITH", { S: s })) +
+      r("insult", "school/ui-insult.png", FL_I18N.L("WAR_AND_INSULT"), FL_I18N.L("CARTEL_INSULT", { S: s })) +
+      r("expose", t("mouse"), FL_I18N.L("MAFIA_EXPOSE"), FL_I18N.L("CARTEL_ACCUSE_OF_TALKING_TO_THE", { S: s })) +
+      r("kill", t("gun"), FL_I18N.L("CARTEL_KILL"), FL_I18N.L("CARTEL_HAVE_KILLED", { S: s }))),
       document.getElementById("ctFace").replaceWith(npcFace(a.look, a.g, M(a), X, "face")),
       (sList.scrollTop = 0);
     const i = () => Te(e);
@@ -1381,15 +1381,15 @@
                 tag: o,
                 person: Z(a),
                 icon: t("mafia-mx"),
-                title: "Profile",
+                title: FL_I18N.L("WAR_AND_PROFILE"),
                 close: !0,
                 rows: [
-                  ["Name", Y(a)],
-                  ["Rank", o],
-                  ["Gender", "f" === a.g ? "Female" : "Male"],
-                  ["Age", M(a)],
+                  [FL_I18N.L("WAR_AND_NAME"), Y(a)],
+                  [FL_I18N.L("WAR_AND_RANK"), o],
+                  [FL_I18N.L("WAR_AND_GENDER_2"), "f" === a.g ? FL_I18N.L("WAR_AND_FEMALE") : FL_I18N.L("WAR_AND_MALE")],
+                  [FL_I18N.L("GAME_HTML_AGE"), M(a)],
                 ],
-                bars: [["Relationship", a.rel]],
+                bars: [[FL_I18N.L("WAR_AND_RELATIONSHIP"), a.rel]],
               })
             : ["talk", "compliment", "gift", "time", "insult"].includes(s)
               ? ("insult" === s &&
@@ -1400,43 +1400,43 @@
                 ? a.rel >= 40 && chance(0.4 + a.rel / 200)
                   ? ((a.rel = clamp(a.rel + 10)),
                     addFriend({ first: a.first, last: a.last, g: a.g, look: a.look, age: M(a) }, a.rel),
-                    Q("New Friend", `You are now friends with ${A(a)}!`, `${A(a)} agreed to be my friend.`))
+                    Q(FL_I18N.L("WAR_AND_NEW_FRIEND"), FL_I18N.L("CARTEL_YOU_ARE_NOW_FRIENDS_WITH", { A: A(a) }), FL_I18N.L("CARTEL_AGREED_TO_BE_MY_FRIEND", { A: A(a) })))
                   : ((a.rel = clamp(a.rel - 5)),
                     Q(
-                      "Rejected",
-                      `${A(a)} doesn't want to be your friend.`,
-                      `${A(a)} didn't want to be my friend.`,
+                      FL_I18N.L("LIFE_EVENTS_REJECTED"),
+                      FL_I18N.L("CARTEL_DOESN_T_WANT_TO_BE", { A: A(a) }),
+                      FL_I18N.L("CARTEL_DIDN_T_WANT_TO_BE", { A: A(a) }),
                     ))
                 : "expose" === s
-                  ? iosConfirm("Confirm", `Accuse ${A(a)} of talking to the DEA?`, () =>
+                  ? iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), FL_I18N.L("CARTEL_ACCUSE_OF_TALKING_TO_THE_2", { A: A(a) }), () =>
                       (function (e) {
                         const t = v();
                         if ((screen.classList.remove("open"), e.rat))
                           return (
                             (e.alive = !1),
-                            (e.how = "killed as a rat"),
+                            (e.how = FL_I18N.L("CARTEL_KILLED_AS_A_RAT")),
                             (t.standing = C(t.standing + 15)),
                             (t.notoriety = C(t.notoriety + 5)),
-                            say(`I exposed ${A(e)} as a DEA informant. ${H(t.name)} took care of ${j(e)}.`),
+                            say(FL_I18N.L("CARTEL_I_EXPOSED_AS_A_DEA", { A: A(e), H: H(t.name), J: j(e) })),
                             notice(
-                              "Rat Exposed",
-                              `You were right. ${A(e)} had been feeding the DEA information. ${P(e)} won't be talking anymore.`,
+                              FL_I18N.L("CARTEL_RAT_EXPOSED"),
+                              FL_I18N.L("CARTEL_YOU_WERE_RIGHT_HAD_BEEN", { A: A(e), P: P(e) }),
                               null,
                               !0,
                             )
                           );
                         if (((t.standing = C(t.standing - 15)), (e.rel = clamp(e.rel - 30)), chance(0.1)))
                           return (
-                            say(`${H(t.name)} decided I was the rat and killed me.`),
+                            say(FL_I18N.L("CARTEL_DECIDED_I_WAS_THE_RAT", { H: H(t.name) })),
                             setTimeout(
-                              () => die(`being killed by ${x(t.name)} for making false accusations`),
+                              () => die(FL_I18N.L("CARTEL_BEING_KILLED_BY_FOR_MAKING", { X: x(t.name) })),
                               300,
                             )
                           );
-                        say(`I accused ${A(e)} of being a rat, but ${x(t.name)} didn't believe me.`),
+                        say(FL_I18N.L("CARTEL_I_ACCUSED_OF_BEING_A", { A: A(e), X: x(t.name) })),
                           notice(
-                            "No Proof",
-                            `Nobody believes you, and ${A(e)} is furious.`,
+                            FL_I18N.L("CARTEL_NO_PROOF"),
+                            FL_I18N.L("CARTEL_NOBODY_BELIEVES_YOU_AND_IS", { A: A(e) }),
                             () => {
                               chance(0.4) && queuePopup(() => Se(e));
                             },
@@ -1445,7 +1445,7 @@
                       })(a),
                     )
                   : "kill" === s
-                    ? iosConfirm("Confirm", `Are you sure you want to have ${A(a)} killed?`, () =>
+                    ? iosConfirm(FL_I18N.L("JOBS_AND_CONFIRM"), FL_I18N.L("CARTEL_ARE_YOU_SURE_YOU_WANT", { A: A(a) }), () =>
                         (function (e) {
                           const t = v();
                           if (
@@ -1459,27 +1459,27 @@
                               (e.how = "killed"),
                               (t.notoriety = C(t.notoriety + 10)),
                               (t.heat = C(t.heat + 8)),
-                              say(`I had ${A(e)} of ${x(t.name)} killed.`),
+                              say(FL_I18N.L("CARTEL_I_HAD_OF_KILLED", { A: A(e), X: x(t.name) })),
                               chance(0.3 + 0.1 * e.rank))
                             ) {
                               const a = z();
                               return notice(
-                                "Found Out",
-                                `${H(t.name)} found out you had ${A(e)} killed without permission.`,
+                                FL_I18N.L("CARTEL_FOUND_OUT"),
+                                FL_I18N.L("CARTEL_FOUND_OUT_YOU_HAD_KILLED", { H: H(t.name), A: A(e) }),
                                 () =>
                                   queuePopup(() => {
                                     if (chance(0.35))
                                       return (
-                                        say(`${H(t.name)} killed me for murdering one of their own.`),
-                                        die(`being killed by ${x(t.name)} for murdering ${A(e)}`)
+                                        say(FL_I18N.L("CARTEL_KILLED_ME_FOR_MURDERING_ONE", { H: H(t.name) })),
+                                        die(FL_I18N.L("CARTEL_BEING_KILLED_BY_FOR_MURDERING", { X: x(t.name), A: A(e) }))
                                       );
                                     (t.standing = C(t.standing - 25)),
                                       (state.stats.Health = clamp(state.stats.Health - rint(20, 40))),
                                       hurt(),
                                       renderStats(),
                                       notice(
-                                        "Punished",
-                                        `${a ? A(a) : "The cartel"} let you live, barely.`,
+                                        FL_I18N.L("CARTEL_PUNISHED"),
+                                        FL_I18N.L("CARTEL_LET_YOU_LIVE_BARELY", { A: a ? A(a) : FL_I18N.L("CARTEL_THE_CARTEL") }),
                                         null,
                                         !0,
                                       );
@@ -1489,12 +1489,12 @@
                             }
                             return (
                               chance(0.12) && setTimeout(() => arrest("murder"), 900),
-                              notice("Done", `${A(e)} is dead. Nobody knows it was you... yet.`, null, !0)
+                              notice(FL_I18N.L("MAFIA_DONE"), FL_I18N.L("CARTEL_IS_DEAD_NOBODY_KNOWS_IT", { A: A(e) }), null, !0)
                             );
                           }
-                          say(`My hit on ${A(e)} failed.`),
+                          say(FL_I18N.L("CARTEL_MY_HIT_ON_FAILED", { A: A(e) })),
                             queuePopup(() => Se(e)),
-                            notice("Failed", `${A(e)} survived, and ${E(e)} knows who sent them.`, null, !0);
+                            notice(FL_I18N.L("HOUSING_CARS_FAILED"), FL_I18N.L("CARTEL_SURVIVED_AND_KNOWS_WHO_SENT", { A: A(e), E: E(e) }), null, !0);
                         })(a),
                       )
                     : void 0;
@@ -1505,28 +1505,28 @@
     if (L()) {
       if ((n("a16_sndGunCock.wav"), chance(0.1)))
         return (
-          say(`${A(e)} killed me for disrespecting ${j(e)}.`),
-          setTimeout(() => die(`being shot by ${A(e)} of ${x(v().name)}`), 300)
+          say(FL_I18N.L("CARTEL_KILLED_ME_FOR_DISRESPECTING", { A: A(e), J: j(e) })),
+          setTimeout(() => die(FL_I18N.L("CARTEL_BEING_SHOT_BY_OF", { A: A(e), X: x(v().name) })), 300)
         );
       (state.stats.Health = clamp(state.stats.Health - rint(15, 35))),
         hurt(),
         renderStats(),
-        say(`${A(e)} pistol-whipped me for disrespecting ${j(e)}.`),
-        notice("Disrespect", `${A(e)} didn't take kindly to your insult and pistol-whipped you.`, null, !0);
+        say(FL_I18N.L("CARTEL_PISTOL_WHIPPED_ME_FOR_DISRESPECTING", { A: A(e), J: j(e) })),
+        notice(FL_I18N.L("DEATH_AND_DISRESPECT"), FL_I18N.L("CARTEL_DIDN_T_TAKE_KINDLY_TO", { A: A(e) }), null, !0);
     }
   }
   function Ce() {
     const e = v();
     syncProfile(),
-      (sTitle.textContent = "VEHICLES"),
+      (sTitle.textContent = FL_I18N.L("CARTEL_VEHICLES")),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = se),
       (sList.innerHTML =
-        '<div class="sec">Your vehicles</div>' +
+        `<div class="sec">${FL_I18N.L("CARTEL_YOUR_VEHICLES")}</div>` +
         b
           .map((t) => {
             const a = e.vehicles.includes(t.k);
-            return `<div class="row ct-job${a ? "" : " dis"}" data-v="${t.k}"><img src="${t.ico}" style="object-fit:contain"><div class="t"><b>${t.n}</b><span class="ct-line">${a ? `Carries ${t.cap.toLocaleString()} · ${{ road: "by road", sea: "by sea", air: "by air" }[t.route]}` : `The cartel gives you one when you make ${T(t.rank, PG())}`}</span></div>${a ? DOTS : ""}</div>`;
+            return `<div class="row ct-job${a ? "" : " dis"}" data-v="${t.k}"><img src="${t.ico}" style="object-fit:contain"><div class="t"><b>${t.n}</b><span class="ct-line">${a ? FL_I18N.L("CARTEL_CARRIES", { TO_LOCALE_STRING: t.cap.toLocaleString(), VALUE: { road: FL_I18N.L("SMUGGLING_BY_ROAD"), sea: FL_I18N.L("SMUGGLING_BY_SEA"), air: FL_I18N.L("SMUGGLING_BY_AIR") }[t.route] }) : FL_I18N.L("CARTEL_THE_CARTEL_GIVES_YOU_ONE", { T: T(t.rank, PG()) })}</span></div>${a ? DOTS : ""}</div>`;
           })
           .join("")),
       sList.querySelectorAll("[data-v]").forEach(
@@ -1536,19 +1536,19 @@
             const t = N(e.dataset.v);
             play("choice"),
               K({
-                tag: "Vehicle",
+                tag: FL_I18N.L("CARTEL_VEHICLE"),
                 icon: t.ico,
                 title: t.n,
                 close: !0,
                 lead: t.d,
                 rows: [
-                  ["Carries", `${t.cap.toLocaleString()} units of space`],
+                  [FL_I18N.L("SMUGGLING_CARRIES_2"), FL_I18N.L("SMUGGLING_UNITS_OF_SPACE", { TO_LOCALE_STRING: t.cap.toLocaleString() })],
                   [
-                    "Gets pulled over",
-                    t.stop <= 0.05 ? "Almost never" : t.stop <= 0.09 ? "Rarely" : "Sometimes",
+                    FL_I18N.L("CARTEL_GETS_PULLED_OVER"),
+                    t.stop <= 0.05 ? FL_I18N.L("SMUGGLING_ALMOST_NEVER") : t.stop <= 0.09 ? FL_I18N.L("SMUGGLING_RARELY") : FL_I18N.L("SMUGGLING_SOMETIMES"),
                   ],
-                  ["Hides the load", t.hide >= 0.6 ? "Well" : t.hide >= 0.35 ? "Okay" : "Barely"],
-                  ["Can outrun cops", t.run ? (t.run >= 0.5 ? "Usually" : "Sometimes") : "No"],
+                  [FL_I18N.L("CARTEL_HIDES_THE_LOAD"), t.hide >= 0.6 ? FL_I18N.L("MINING_AND_WELL") : t.hide >= 0.35 ? FL_I18N.L("FIRST_DATE_OKAY") : FL_I18N.L("CARTEL_BARELY")],
+                  [FL_I18N.L("SMUGGLING_CAN_OUTRUN_COPS"), t.run ? (t.run >= 0.5 ? FL_I18N.L("SMUGGLING_USUALLY") : FL_I18N.L("SMUGGLING_SOMETIMES")) : FL_I18N.L("WAR_AND_NO")],
                 ],
               });
           }),
@@ -1558,85 +1558,85 @@
   function Me() {
     const e = v(),
       a = V();
-    if (4 === e.rank) return Q("Promotion", `You're already ${S()}. ${H(e.name)} answers to you.`);
-    if (e.did.ask === state.age) return Q("Promotion", "You already asked to move up this year.");
+    if (4 === e.rank) return Q(FL_I18N.L("MY_JOB_PROMOTION"), FL_I18N.L("CARTEL_YOU_RE_ALREADY_ANSWERS_TO", { S: S(), H: H(e.name) }));
+    if (e.did.ask === state.age) return Q(FL_I18N.L("MY_JOB_PROMOTION"), FL_I18N.L("CARTEL_YOU_ALREADY_ASKED_TO_MOVE"));
     (e.did.ask = state.age), screen.classList.remove("open");
     const o = e.rank + 1,
       s = [3, 4, 5, 6][e.rank],
       r = U(o) < g[o];
     return e.debt > 0
-      ? (say("I asked to move up in the cartel while I still owed them money."),
+      ? (say(FL_I18N.L("CARTEL_I_ASKED_TO_MOVE_UP")),
         notice(
-          "Are You Serious?",
-          `${a ? A(a) : "Your boss"} laughs in your face. "Pay us what you owe first."`,
+          FL_I18N.L("CARTEL_ARE_YOU_SERIOUS"),
+          FL_I18N.L("CARTEL_LAUGHS_IN_YOUR_FACE_PAY", { A: a ? A(a) : FL_I18N.L("CARTEL_YOUR_BOSS") }),
           null,
           !0,
         ))
       : e.runsRank < s || e.standing < 55
-        ? (say("I asked to move up in the cartel, but I was told to prove myself first."),
+        ? (say(FL_I18N.L("CARTEL_I_ASKED_TO_MOVE_UP_2")),
           notice(
-            "Not Yet",
-            `${a ? A(a) : "Your boss"} wants to see more from you. Move at least ${s} loads at your rank (you've moved ${e.runsRank}) and keep your standing up.`,
+            FL_I18N.L("CHURCH_NOT_YET"),
+            FL_I18N.L("CARTEL_WANTS_TO_SEE_MORE_FROM", { A: a ? A(a) : FL_I18N.L("CARTEL_YOUR_BOSS"), S: s, RUNS_RANK: e.runsRank }),
             null,
             !0,
           ))
         : r
           ? chance(0.45 + e.standing / 200)
             ? Ye(o)
-            : (say("I asked to move up in the cartel, but I was turned down."),
-              void notice("Denied", `${a ? A(a) : "Your boss"} doesn't think you're ready.`, null, !0))
+            : (say(FL_I18N.L("CARTEL_I_ASKED_TO_MOVE_UP_3")),
+              void notice(FL_I18N.L("RELATIONSHIPS_AND_DENIED"), FL_I18N.L("CARTEL_DOESN_T_THINK_YOU_RE", { A: a ? A(a) : FL_I18N.L("CARTEL_YOUR_BOSS") }), null, !0))
           : 4 === o
             ? (function () {
                 const e = v(),
                   a = z();
                 if (!a) return Ye(4);
                 K({
-                  tag: "Cartel",
+                  tag: FL_I18N.L("JOBS_CARTEL"),
                   icon: t("crown"),
-                  title: "The Top Spot",
-                  lead: `${A(a)} isn't going anywhere on ${I(a)} own. If you want to be ${T(4, PG())}, you'll have to take it.`,
+                  title: FL_I18N.L("CARTEL_THE_TOP_SPOT"),
+                  lead: FL_I18N.L("CARTEL_ISN_T_GOING_ANYWHERE_ON", { A: A(a), I: I(a), T: T(4, PG()) }),
                   choices: [
                     [
-                      "Take out the Patrón",
+                      FL_I18N.L("CARTEL_TAKE_OUT_THE_PATRO_N"),
                       () => (
                         n("a16_sndGunshot.wav"),
                         mischief(),
                         chance(0.4 + e.standing / 300)
                           ? ((a.alive = !1),
-                            (a.how = "killed in a coup"),
+                            (a.how = FL_I18N.L("CARTEL_KILLED_IN_A_COUP")),
                             (e.notoriety = C(e.notoriety + 25)),
-                            say(`I had ${A(a)} killed and took over ${x(e.name)}.`),
+                            say(FL_I18N.L("CARTEL_I_HAD_KILLED_AND_TOOK", { A: A(a), X: x(e.name) })),
                             Ye(4))
                           : chance(0.5)
-                            ? (say(`My coup against ${A(a)} failed, and ${E(a)} had me killed.`),
-                              setTimeout(() => die(`being executed by ${A(a)} after a failed coup`), 300))
+                            ? (say(FL_I18N.L("CARTEL_MY_COUP_AGAINST_FAILED_AND", { A: A(a), E: E(a) })),
+                              setTimeout(() => die(FL_I18N.L("CARTEL_BEING_EXECUTED_BY_AFTER_A", { A: A(a) })), 300))
                             : ((e.standing = C(e.standing - 40)),
                               (state.stats.Health = clamp(state.stats.Health - rint(30, 50))),
                               hurt(),
                               renderStats(),
                               void Q(
-                                "Coup Failed",
-                                `Your coup failed. ${A(a)} let you live, as a lesson to everyone else.`,
-                                `My coup against ${A(a)} failed.`,
+                                FL_I18N.L("CARTEL_COUP_FAILED"),
+                                FL_I18N.L("CARTEL_YOUR_COUP_FAILED_LET_YOU", { A: A(a) }),
+                                FL_I18N.L("CARTEL_MY_COUP_AGAINST_FAILED", { A: A(a) }),
                               ))
                       ),
                     ],
                     [
-                      "Wait your turn",
+                      FL_I18N.L("MILEV_GENERAL_WAIT_YOUR_TURN"),
                       () =>
                         Q(
-                          "Patience",
-                          "You decide to wait. Patróns don't live forever.",
-                          "I decided to wait my turn in the cartel.",
+                          FL_I18N.L("CARTEL_PATIENCE"),
+                          FL_I18N.L("CARTEL_YOU_DECIDE_TO_WAIT_PATRO"),
+                          FL_I18N.L("CARTEL_I_DECIDED_TO_WAIT_MY"),
                         ),
                     ],
                   ],
                 });
               })()
-            : (say("I asked to move up in the cartel, but there were no openings."),
+            : (say(FL_I18N.L("CARTEL_I_ASKED_TO_MOVE_UP_4")),
               notice(
-                "No Openings",
-                `There's no room above you in ${x(e.name)} right now. Someone will have to retire... or die.`,
+                FL_I18N.L("CARTEL_NO_OPENINGS"),
+                FL_I18N.L("CARTEL_THERE_S_NO_ROOM_ABOVE", { X: x(e.name) }),
                 null,
                 !0,
               ));
@@ -1661,22 +1661,22 @@
       (t.jobs = null),
       oe(),
       n("a16_sndGunCock.wav"),
-      say(`I moved up from ${a} to ${S()} in ${x(t.name)}.`),
+      say(FL_I18N.L("CARTEL_I_MOVED_UP_FROM_TO", { A: a, S: S(), X: x(t.name) })),
       K({
         you: !0,
         icon: y[e].ico,
         title: S(),
-        lead: `${H(t.name)} has made you ${S()}! ${y[e].d}`,
+        lead: FL_I18N.L("CARTEL_HAS_MADE_YOU", { H: H(t.name), S: S(), D: y[e].d }),
         rows: [
-          ["Your cut", `${Math.round(100 * y[e].cut)}% of every load`],
-          ["Loads up to", R(y[e].maxLoad)],
+          [FL_I18N.L("CARTEL_YOUR_CUT"), FL_I18N.L("CARTEL_OF_EVERY_LOAD", { ROUND: Math.round(100 * y[e].cut) })],
+          [FL_I18N.L("CARTEL_LOADS_UP_TO"), R(y[e].maxLoad)],
           [
-            "New product",
+            FL_I18N.L("CARTEL_NEW_PRODUCT"),
             $.filter((t) => t.rank === e)
               .map((e) => e.n)
-              .join(", ") || "Bigger loads",
+              .join(", ") || FL_I18N.L("CARTEL_BIGGER_LOADS"),
           ],
-          ...(o ? [["New vehicle", o.n]] : []),
+          ...(o ? [[FL_I18N.L("CARTEL_NEW_VEHICLE"), o.n]] : []),
         ],
         ok: () => {},
       });
@@ -1685,14 +1685,14 @@
     const e = v();
     if (e.debt > 0)
       return Q(
-        "Leave",
-        `You can't just walk away while you owe ${x(e.name)} ${R(e.debt)}. Not alive, anyway.`,
+        FL_I18N.L("MILEV_SEALS_LEAVE"),
+        FL_I18N.L("CARTEL_YOU_CAN_T_JUST_WALK", { X: x(e.name), R: R(e.debt) }),
       );
     iosConfirm(
-      "Confirm",
+      FL_I18N.L("JOBS_AND_CONFIRM"),
       e.rank >= 2
-        ? `You know too much. Walking away from ${x(e.name)} at your rank is extremely dangerous. Leave anyway?`
-        : `Are you sure you want to stop working for ${x(e.name)}?`,
+        ? FL_I18N.L("CARTEL_YOU_KNOW_TOO_MUCH_WALKING", { X: x(e.name) })
+        : FL_I18N.L("CARTEL_ARE_YOU_SURE_YOU_WANT_2", { X: x(e.name) }),
       () => {
         screen.classList.remove("open");
         const t = e.rank < 2 ? chance(0.85) : chance(0.4);
@@ -1701,14 +1701,14 @@
           state.job && state.job.cartel && (state.job = null),
           renderAvatar(),
           renderStats(),
-          say(`I stopped working for ${x(e.name)}.`),
+          say(FL_I18N.L("CARTEL_I_STOPPED_WORKING_FOR", { X: x(e.name) })),
           t)
         )
-          return notice("Out", `You walked away from ${x(e.name)}.`, null, !0);
+          return notice(FL_I18N.L("MAFIA_OUT"), FL_I18N.L("CARTEL_YOU_WALKED_AWAY_FROM", { X: x(e.name) }), null, !0);
         (e.hunted = state.age),
           notice(
-            "Marked",
-            `${H(e.name)} doesn't let people with your knowledge just walk away. Watch your back.`,
+            FL_I18N.L("MINING_AND_MARKED"),
+            FL_I18N.L("CARTEL_DOESN_T_LET_PEOPLE_WITH", { H: H(e.name) }),
             null,
             !0,
           );
@@ -1736,7 +1736,7 @@
       }),
     Re = (e, t) => ({ name: `${e.first} ${e.last}`, look: e.look, g: e.g, age: M(e), mood: t }),
     Be = (e, a, o, n) => {
-      o && say(o), renderStats(), K({ tag: "Cartel", icon: t("mafia-mx"), title: e, lead: a, ok: n || se });
+      o && say(o), renderStats(), K({ tag: FL_I18N.L("JOBS_CARTEL"), icon: t("mafia-mx"), title: e, lead: a, ok: n || se });
     };
   const De = { weed: 2.2, shrooms: 2.5, pills: 3, meth: 3, coke: 2.6, heroin: 3, fent: 4 };
   function Oe() {
@@ -1757,15 +1757,15 @@
           .units;
       })();
     syncProfile(),
-      (sTitle.textContent = "SUPPLY NETWORK"),
+      (sTitle.textContent = FL_I18N.L("CARTEL_SUPPLY_NETWORK_2")),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = se);
     const o = $.reduce((e, t) => e + a[t.k] * t.value, 0);
     (sList.innerHTML =
-      `<div class="row ct-job dis"><img src="${e("1f4e6")}"><div class="t"><b>${H(t.name)}'s stockpile</b><span class="ct-line">Worth <strong class="ct-green">${R(o)}</strong> wholesale</span></div></div><div class="sec">Inventory</div>` +
+      `<div class="row ct-job dis"><img src="${e("1f4e6")}"><div class="t"><b>${FL_I18N.L("CARTEL_S_STOCKPILE", { H: H(t.name) })}</b><span class="ct-line">${FL_I18N.L("TIMBER_METALS_WORTH")} <strong class="ct-green">${R(o)}</strong> wholesale</span></div></div><div class="sec">${FL_I18N.L("ACCOUNT_MARKET_INVENTORY_2")}</div>` +
       $.map((e) => {
         const o = e.rank <= t.rank;
-        return `<div class="row ct-job" data-sp="${e.k}"><img src="${e.ico}"><div class="t"><b>${e.n}</b><span class="ct-line">${a[e.k].toLocaleString()} ${e.units || e.unit + "s"} · ${R(e.value)} per ${e.unit}</span><span class="ct-line">${o ? '<strong class="ct-green">You can move this</strong>' : `<strong class="ct-red">Unlocks at ${T(e.rank, PG())}</strong>`}</span></div>${DOTS}</div>`;
+        return `<div class="row ct-job" data-sp="${e.k}"><img src="${e.ico}"><div class="t"><b>${e.n}</b><span class="ct-line">${FL_I18N.L("CARTEL_PER", { TO_LOCALE_STRING: a[e.k].toLocaleString(), UNITS: e.units || e.unit + "s", R: R(e.value), UNIT: e.unit })}</span><span class="ct-line">${o ? `<strong class="ct-green">${FL_I18N.L("CARTEL_YOU_CAN_MOVE_THIS")}</strong>` : `<strong class="ct-red">${FL_I18N.L("CARTEL_UNLOCKS_AT", { T: T(e.rank, PG()) })}</strong>`}</span></div>${DOTS}</div>`;
       }).join("")),
       sList.querySelectorAll("[data-sp]").forEach(
         (e) =>
@@ -1773,18 +1773,18 @@
             const o = O(e.dataset.sp);
             play("choice"),
               K({
-                tag: "Supply Network",
+                tag: FL_I18N.L("CARTEL_SUPPLY_NETWORK"),
                 icon: o.ico,
                 title: o.n,
                 close: !0,
                 html: `<div class="cf-spr"><img src="${o.ico}" alt=""></div>`,
                 rows: [
-                  ["In stock", `${a[o.k].toLocaleString()} ${o.units || o.unit + "s"}`],
-                  ["Wholesale", `${R(o.value)} per ${o.unit}`],
-                  ["Street price", `${R(o.value * De[o.k])} per ${o.unit}`],
-                  ["Stockpile worth", R(a[o.k] * o.value)],
-                  ["Your cut on a load", `${Math.round(100 * y[t.rank].cut)}%`],
-                  ["Cleared to move it", o.rank <= t.rank ? "Yes" : `At ${T(o.rank, PG())}`],
+                  [FL_I18N.L("CARTEL_IN_STOCK"), `${a[o.k].toLocaleString()} ${o.units || o.unit + "s"}`],
+                  [FL_I18N.L("CARTEL_WHOLESALE"), FL_I18N.L("CARTEL_PER_2", { R: R(o.value), UNIT: o.unit })],
+                  [FL_I18N.L("CARTEL_STREET_PRICE"), FL_I18N.L("CARTEL_PER_2", { R: R(o.value * De[o.k]), UNIT: o.unit })],
+                  [FL_I18N.L("CARTEL_STOCKPILE_WORTH"), R(a[o.k] * o.value)],
+                  [FL_I18N.L("CARTEL_YOUR_CUT_ON_A_LOAD"), `${Math.round(100 * y[t.rank].cut)}%`],
+                  [FL_I18N.L("CARTEL_CLEARED_TO_MOVE_IT"), o.rank <= t.rank ? FL_I18N.L("WAR_AND_YES") : `At ${T(o.rank, PG())}`],
                 ],
               });
           }),
@@ -1794,64 +1794,64 @@
   }
   const Ne = [
     [
-      "A rival cartel is moving into one of your plazas.",
+      FL_I18N.L("CARTEL_A_RIVAL_CARTEL_IS_MOVING"),
       [
-        ["Push for war", 6],
-        ["Suggest a truce", 3],
-        ["Stay quiet", 1],
+        [FL_I18N.L("CARTEL_PUSH_FOR_WAR"), 6],
+        [FL_I18N.L("CARTEL_SUGGEST_A_TRUCE"), 3],
+        [FL_I18N.L("MILEV_GENERAL_STAY_QUIET"), 1],
       ],
     ],
     [
-      "Someone inside has been talking to the DEA.",
+      FL_I18N.L("CARTEL_SOMEONE_INSIDE_HAS_BEEN_TALKING"),
       [
-        ["Volunteer to find the rat", 7],
-        ["Suggest cutting off the new guys", 3],
-        ["Stay quiet", 1],
+        [FL_I18N.L("CARTEL_VOLUNTEER_TO_FIND_THE_RAT"), 7],
+        [FL_I18N.L("CARTEL_SUGGEST_CUTTING_OFF_THE_NEW"), 3],
+        [FL_I18N.L("MILEV_GENERAL_STAY_QUIET"), 1],
       ],
     ],
     [
-      "A shipment went missing at the border.",
+      FL_I18N.L("CARTEL_A_SHIPMENT_WENT_MISSING_AT"),
       [
-        ["Offer to fix the route", 6],
-        ["Blame the border crew", 2],
-        ["Stay quiet", 1],
+        [FL_I18N.L("CARTEL_OFFER_TO_FIX_THE_ROUTE"), 6],
+        [FL_I18N.L("CARTEL_BLAME_THE_BORDER_CREW"), 2],
+        [FL_I18N.L("MILEV_GENERAL_STAY_QUIET"), 1],
       ],
     ],
     [
-      "A politician wants a bigger cut to keep looking away.",
+      FL_I18N.L("CARTEL_A_POLITICIAN_WANTS_A_BIGGER"),
       [
-        ["Pay him", 4],
-        ["Find someone cheaper", 5],
-        ["Stay quiet", 1],
+        [FL_I18N.L("CARTEL_PAY_HIM"), 4],
+        [FL_I18N.L("CARTEL_FIND_SOMEONE_CHEAPER"), 5],
+        [FL_I18N.L("MILEV_GENERAL_STAY_QUIET"), 1],
       ],
     ],
     [
-      "The cartel needs a new way to clean its money.",
+      FL_I18N.L("CARTEL_THE_CARTEL_NEEDS_A_NEW"),
       [
-        ["Suggest buying car washes", 5],
-        ["Suggest a casino", 6],
-        ["Stay quiet", 1],
+        [FL_I18N.L("CARTEL_SUGGEST_BUYING_CAR_WASHES"), 5],
+        [FL_I18N.L("CARTEL_SUGGEST_A_CASINO"), 6],
+        [FL_I18N.L("MILEV_GENERAL_STAY_QUIET"), 1],
       ],
     ],
   ];
   function Ge() {
     const t = v(),
       a = z();
-    if (Ie("meet")) return Be("Secret Meetings", "There are no more meetings for you this year.");
+    if (Ie("meet")) return Be(FL_I18N.L("CARTEL_SECRET_MEETINGS"), FL_I18N.L("CARTEL_THERE_ARE_NO_MORE_MEETINGS"));
     const [o, n] = any(Ne),
       s = any([
-        "a ranch in the mountains",
-        "the back room of a seafood restaurant",
-        "a yacht off the coast",
-        "an empty church",
+        FL_I18N.L("CARTEL_A_RANCH_IN_THE_MOUNTAINS"),
+        FL_I18N.L("CARTEL_THE_BACK_ROOM_OF_A"),
+        FL_I18N.L("CARTEL_A_YACHT_OFF_THE_COAST"),
+        FL_I18N.L("CARTEL_AN_EMPTY_CHURCH"),
       ]);
     K({
-      tag: "Secret Meeting",
+      tag: FL_I18N.L("CARTEL_SECRET_MEETING"),
       person: a ? Z(a) : null,
       icon: e("1f92b"),
-      title: "Secret Meeting",
+      title: FL_I18N.L("CARTEL_SECRET_MEETING"),
       close: !0,
-      lead: `The bosses meet at ${s}. Phones stay in a bucket at the door.<br><br>${a ? A(a) : "The Patrón"} brings up the first item: ${o.charAt(0).toLowerCase() + o.slice(1)}<br><br>What do you say?`,
+      lead: `${FL_I18N.L("CARTEL_THE_BOSSES_MEET_AT_PHONES", { S: s })}<br><br>${FL_I18N.L("CARTEL_BRINGS_UP_THE_FIRST_ITEM", { A: a ? A(a) : FL_I18N.L("CARTEL_THE_PATRO_N"), VALUE: o.charAt(0).toLowerCase() + o.slice(1) })}<br><br>${FL_I18N.L("CARTEL_WHAT_DO_YOU_SAY")}`,
       choices: n.map(([e, o]) => [
         e,
         () => {
@@ -1862,11 +1862,11 @@
             a && (a.rel = clamp(a.rel + (e ? rint(1, 4) : -rint(2, 6)))),
             (state.job.perf = t.standing),
             Be(
-              e ? "Good Call" : "Bad Call",
+              e ? FL_I18N.L("CARTEL_GOOD_CALL") : FL_I18N.L("CARTEL_BAD_CALL"),
               e
-                ? `${a ? A(a) : "The Patrón"} nods. People at the table will remember that. Your standing went up.`
-                : `${a ? A(a) : "The Patrón"} shoots you a look. That didn't land. Your standing took a hit.`,
-              `I attended a secret meeting of ${x(t.name)}.`,
+                ? FL_I18N.L("CARTEL_NODS_PEOPLE_AT_THE_TABLE", { A: a ? A(a) : FL_I18N.L("CARTEL_THE_PATRO_N") })
+                : FL_I18N.L("CARTEL_SHOOTS_YOU_A_LOOK_THAT", { A: a ? A(a) : FL_I18N.L("CARTEL_THE_PATRO_N") }),
+              FL_I18N.L("CARTEL_I_ATTENDED_A_SECRET_MEETING", { X: x(t.name) }),
             );
         },
       ]),
@@ -1876,12 +1876,12 @@
     const e = v();
     if (e.debtors && e.debtors.age === state.age) return e.debtors.list;
     const t = [
-      "a street dealer who came up short",
-      "a club owner who took product on credit",
-      "a gambler who borrowed from the cartel",
-      "a trucker who lost a load",
-      "a corner boss skimming off the top",
-      "a businessman who took a cartel loan",
+      FL_I18N.L("CARTEL_A_STREET_DEALER_WHO_CAME"),
+      FL_I18N.L("CARTEL_A_CLUB_OWNER_WHO_TOOK"),
+      FL_I18N.L("CARTEL_A_GAMBLER_WHO_BORROWED_FROM"),
+      FL_I18N.L("CARTEL_A_TRUCKER_WHO_LOST_A"),
+      FL_I18N.L("CARTEL_A_CORNER_BOSS_SKIMMING_OFF"),
+      FL_I18N.L("CARTEL_A_BUSINESSMAN_WHO_TOOK_A"),
     ];
     return (e.debtors = {
       age: state.age,
@@ -1900,15 +1900,15 @@
     const e = v(),
       t = qe();
     syncProfile(),
-      (sTitle.textContent = "COLLECT DEBTS"),
+      (sTitle.textContent = FL_I18N.L("CARTEL_COLLECT_DEBTS_2")),
       (sBack.innerHTML = BACK_ICON),
       (sBack.onclick = se),
       (sList.innerHTML =
-        `<div class="sec">People who owe ${x(e.name)}</div>` +
+        `<div class="sec">${FL_I18N.L("CARTEL_PEOPLE_WHO_OWE", { X: x(e.name) })}</div>` +
         t
           .map((e, t) => {
             const a = e.done && !e.refused;
-            return `<div class="row ct-job${a ? " dis" : e.refused ? " ct-grey" : ""}" data-db="${t}"><i class="face" data-dbf="${t}"></i><div class="t"><b>${e.first} ${e.last}</b><span class="ct-line">${e.refused ? '<strong class="ct-red">Refused to pay</strong>' : e.done ? e.done : `${e.why.charAt(0).toUpperCase() + e.why.slice(1)}`}</span><span class="ct-line">${e.refused ? "You can still deal with them. New people owe the cartel next year" : e.done ? "" : `Owes <strong class="ct-red">${R(e.owes)}</strong> · you keep ${Math.round(100 * We)}%`}</span></div>${a ? "" : DOTS}</div>`;
+            return `<div class="row ct-job${a ? " dis" : e.refused ? " ct-grey" : ""}" data-db="${t}"><i class="face" data-dbf="${t}"></i><div class="t"><b>${e.first} ${e.last}</b><span class="ct-line">${e.refused ? `<strong class="ct-red">${FL_I18N.L("CARTEL_REFUSED_TO_PAY")}</strong>` : e.done ? e.done : `${e.why.charAt(0).toUpperCase() + e.why.slice(1)}`}</span><span class="ct-line">${e.refused ? FL_I18N.L("CARTEL_YOU_CAN_STILL_DEAL_WITH") : e.done ? "" : `${FL_I18N.L("CARTEL_OWES")} <strong class="ct-red">${R(e.owes)}</strong> ${FL_I18N.L("CARTEL_YOU_KEEP", { ROUND: Math.round(100 * We) })}`}</span></div>${a ? "" : DOTS}</div>`;
           })
           .join("")),
       sList.querySelectorAll("i.face").forEach((e) => {
@@ -1931,16 +1931,16 @@
     const a = v(),
       o = `${t.first} ${t.last}`;
     K({
-      tag: "Debtor",
+      tag: FL_I18N.L("CARTEL_DEBTOR"),
       person: Re(t, "angry"),
       icon: e("1f4b5"),
       title: o,
       close: Fe,
-      lead: `${o} refused to pay the ${R(t.owes)} ${E(t)} owes ${x(a.name)}.`,
+      lead: FL_I18N.L("CARTEL_REFUSED_TO_PAY_THE_OWES", { O: o, R: R(t.owes), E: E(t), X: x(a.name) }),
       choices: [
-        ["Raid their house", () => et(t)],
-        ["Whack them", () => Qe(t, () => _e(t))],
-        ["Leave them alone", Fe],
+        [FL_I18N.L("CARTEL_RAID_THEIR_HOUSE"), () => et(t)],
+        [FL_I18N.L("CARTEL_WHACK_THEM"), () => Qe(t, () => _e(t))],
+        [FL_I18N.L("MAFIA_LEAVE_THEM_ALONE"), Fe],
       ],
     });
   }
@@ -1953,16 +1953,16 @@
             const t = v(),
               a = `${e.first} ${e.last}`,
               o = Math.max(1, t.extortions || 1),
-              n = `${counts(o, "extortion")} and involvement with a drug cartel`;
+              n = FL_I18N.L("CARTEL_AND_INVOLVEMENT_WITH_A_DRUG", { COUNTS: counts(o, "extortion") });
             (CHARGES[n] = [Math.min(2 + o, 12), Math.min(6 + 3 * o, 30)]),
               (t.extortions = 0),
               (t.heat = C(t.heat + 15)),
-              say(`${a} called the police on me while I was collecting a debt for ${x(t.name)}.`),
+              say(FL_I18N.L("CARTEL_CALLED_THE_POLICE_ON_ME", { A: a, X: x(t.name) })),
               s("siren.mp3", 0.4),
-              setTimeout(() => crimeSnd("Cops"), 400),
+              setTimeout(() => crimeSnd(FL_I18N.L("ACCOUNT_SECURITY_COPS")), 400),
               notice(
-                "Police!",
-                `${a} called the police. Squad cars are pulling up outside.`,
+                FL_I18N.L("CARTEL_POLICE"),
+                FL_I18N.L("CARTEL_CALLED_THE_POLICE_SQUAD_CARS", { A: a }),
                 () => {
                   evWrap.classList.remove("open"), screen.classList.remove("open"), busted(n);
                 },
@@ -1973,26 +1973,26 @@
       );
     },
     Ve = [
-      ["Slash their tires", "slashed {n}'s tires", 1],
-      ["Smash their car windows", "smashed the windows of {n}'s car", 1],
-      ["Torch their car", "set {n}'s car on fire", 2],
-      ["Leave a bullet in their mailbox", "left a bullet in {n}'s mailbox", 2],
-      ["Show up at their kid's school", "showed up outside {n}'s kid's school", 3],
-      ["Hang them off a bridge", "hung {n} off a bridge by the ankles", 3],
+      [FL_I18N.L("MAFIA_SLASH_THEIR_TIRES"), "slashed {n}'s tires", 1],
+      [FL_I18N.L("MAFIA_SMASH_THEIR_CAR_WINDOWS"), "smashed the windows of {n}'s car", 1],
+      [FL_I18N.L("CARTEL_TORCH_THEIR_CAR"), "set {n}'s car on fire", 2],
+      [FL_I18N.L("CARTEL_LEAVE_A_BULLET_IN_THEIR"), "left a bullet in {n}'s mailbox", 2],
+      [FL_I18N.L("CARTEL_SHOW_UP_AT_THEIR_KID"), "showed up outside {n}'s kid's school", 3],
+      [FL_I18N.L("CARTEL_HANG_THEM_OFF_A_BRIDGE"), "hung {n} off a bridge by the ankles", 3],
     ],
     Ue = [
-      ["Break their fingers", "broke {n}'s fingers"],
-      ["Pistol-whip them", "pistol-whipped {n}"],
-      ["Sledgehammer to the kneecap", "took a sledgehammer to {n}'s kneecap"],
-      ["Drag them behind a truck", "dragged {n} behind a truck"],
-      ["Give them a beating", "gave {n} a beating"],
+      [FL_I18N.L("CARTEL_BREAK_THEIR_FINGERS"), "broke {n}'s fingers"],
+      [FL_I18N.L("CARTEL_PISTOL_WHIP_THEM"), "pistol-whipped {n}"],
+      [FL_I18N.L("MAFIA_SLEDGEHAMMER_TO_THE_KNEECAP"), "took a sledgehammer to {n}'s kneecap"],
+      [FL_I18N.L("CARTEL_DRAG_THEM_BEHIND_A_TRUCK"), "dragged {n} behind a truck"],
+      [FL_I18N.L("CARTEL_GIVE_THEM_A_BEATING"), "gave {n} a beating"],
     ],
     Ke = [
-      ["Shoot them", "shot {n}"],
+      [FL_I18N.L("CARTEL_SHOOT_THEM"), "shot {n}"],
       ["Drive-by", "had {n} killed in a drive-by"],
-      ["Car bomb", "blew up {n} with a car bomb"],
-      ["Stab them", "stabbed {n}"],
-      ["Make them disappear", "made {n} disappear"],
+      [FL_I18N.L("CARTEL_CAR_BOMB"), "blew up {n} with a car bomb"],
+      [FL_I18N.L("CARTEL_STAB_THEM"), "stabbed {n}"],
+      [FL_I18N.L("CARTEL_MAKE_THEM_DISAPPEAR"), "made {n} disappear"],
     ];
   function Je(o, s, r) {
     const i = v(),
@@ -2003,32 +2003,32 @@
       h = r ? r.kind : d < c ? "full" : d < c + 0.45 ? "part" : "refuse",
       p =
         "full" === h
-          ? `${o.first} nervously hands over the full ${R(o.owes)}.`
+          ? FL_I18N.L("CARTEL_NERVOUSLY_HANDS_OVER_THE_FULL", { FIRST: o.first, R: R(o.owes) })
           : "part" === h
-            ? `${o.first} swears ${E(o)} only has ${R(u)} right now.`
-            : `${o.first} says ${E(o)} doesn't have a cent, and tells you to get lost.`,
+            ? FL_I18N.L("CARTEL_SWEARS_ONLY_HAS_RIGHT_NOW", { FIRST: o.first, E: E(o), R: R(u) })
+            : FL_I18N.L("CARTEL_SAYS_DOESN_T_HAVE_A", { FIRST: o.first, E: E(o) }),
       f = () => Je(o, s, { kind: h, offer: u }),
       m = [];
     "refuse" !== h &&
       m.push([
-        `Take the ${R("full" === h ? o.owes : u)}`,
+        FL_I18N.L("CARTEL_TAKE_THE", { R: R("full" === h ? o.owes : u) }),
         () => {
           ze(o) || tt(o, "full" === h ? o.owes : u);
         },
       ]),
       m.push([
-        "Scare them",
+        FL_I18N.L("MAFIA_SCARE_THEM"),
         () =>
           J(
             {
-              tag: "Collect Debts",
+              tag: FL_I18N.L("CARTEL_COLLECT_DEBTS"),
               icon: t("angry"),
-              title: "Scare",
+              title: FL_I18N.L("MAFIA_SCARE"),
               close: f,
-              lead: `How will you scare ${l}?`,
+              lead: FL_I18N.L("CARTEL_HOW_WILL_YOU_SCARE", { L: l }),
             },
             Ve,
-            "Scare them",
+            FL_I18N.L("MAFIA_SCARE_THEM"),
             ([, e, t]) => {
               const a = e.replace("{n}", l);
               if (
@@ -2038,26 +2038,26 @@
                 !ze(o))
               )
                 return chance(o.fear >= 70 ? 0.75 : o.fear >= 45 ? 0.5 : 0.25)
-                  ? (say(`${l} paid up.`), tt(o, o.owes))
+                  ? (say(FL_I18N.L("CARTEL_PAID_UP", { L: l })), tt(o, o.owes))
                   : s < 2
                     ? Je(o, s + 1)
-                    : void Xe(o, `You ${a}, but ${o.first} still won't pay.`);
+                    : void Xe(o, FL_I18N.L("CARTEL_YOU_BUT_STILL_WON_T", { A: a, FIRST: o.first }));
             },
           ),
       ]),
       m.push([
-        "Shake them down",
+        FL_I18N.L("MAFIA_SHAKE_THEM_DOWN"),
         () =>
           J(
             {
-              tag: "Collect Debts",
+              tag: FL_I18N.L("CARTEL_COLLECT_DEBTS"),
               icon: t("fist"),
-              title: "Shakedown",
+              title: FL_I18N.L("MAFIA_SHAKEDOWN"),
               close: f,
-              lead: `How will you shake down ${l}?`,
+              lead: FL_I18N.L("CARTEL_HOW_WILL_YOU_SHAKE_DOWN", { L: l }),
             },
             Ue,
-            "Shake them down",
+            FL_I18N.L("MAFIA_SHAKE_THEM_DOWN"),
             ([, e]) => {
               const t = e.replace("{n}", l);
               if (
@@ -2068,37 +2068,37 @@
                 !ze(o))
               )
                 return chance(0.65)
-                  ? (say(`${l} paid up.`),
+                  ? (say(FL_I18N.L("CARTEL_PAID_UP", { L: l })),
                     tt(o, "part" === h ? Math.max(u, 100 * Math.round((0.8 * o.owes) / 100)) : o.owes))
-                  : void Xe(o, `You ${t}, but ${o.first} still won't pay.`);
+                  : void Xe(o, FL_I18N.L("CARTEL_YOU_BUT_STILL_WON_T_2", { T: t, FIRST: o.first }));
             },
           ),
       ]),
-      m.push(["Raid their house", () => et(o)]),
-      m.push(["Whack them", () => Qe(o, f)]),
+      m.push([FL_I18N.L("CARTEL_RAID_THEIR_HOUSE"), () => et(o)]),
+      m.push([FL_I18N.L("CARTEL_WHACK_THEM"), () => Qe(o, f)]),
       m.push([
-        "Leave them alone",
+        FL_I18N.L("MAFIA_LEAVE_THEM_ALONE"),
         () => {
-          "refuse" === h && ((o.refused = !0), (o.done = "Refused to pay")), Fe();
+          "refuse" === h && ((o.refused = !0), (o.done = FL_I18N.L("CARTEL_REFUSED_TO_PAY"))), Fe();
         },
       ]),
       K({
-        tag: "Debtor",
+        tag: FL_I18N.L("CARTEL_DEBTOR"),
         person: Re(o, "refuse" === h ? "angry" : "sad"),
         icon: e("1f4b5"),
-        title: "Collect Debts",
-        lead: `${s ? "" : `You track down ${l}, ${o.why}, who owes ${x(i.name)} ${R(o.owes)}.<br><br>`}${p}<br><br>What will you do?`,
-        bars: [["Fear", o.fear, a]],
+        title: FL_I18N.L("CARTEL_COLLECT_DEBTS"),
+        lead: `${s ? "" : `${FL_I18N.L("CARTEL_YOU_TRACK_DOWN_WHO_OWES", { L: l, WHY: o.why, X: x(i.name), R: R(o.owes) })}<br><br>`}${p}<br><br>${FL_I18N.L("SOCIAL_ACCOUNTS_WHAT_WILL_YOU_DO")}`,
+        bars: [[FL_I18N.L("MAFIA_FEAR"), o.fear, a]],
         choices: m,
       });
   }
   function Xe(e, t) {
     (e.refused = !0),
-      (e.done = "Refused to pay"),
+      (e.done = FL_I18N.L("CARTEL_REFUSED_TO_PAY")),
       Be(
-        "Won't Pay",
-        `${t}<br><br>They're greyed out on your list now. You can still raid their house or have them killed, and new people will owe the cartel next year.`,
-        `${e.first} ${e.last} refused to pay what ${E(e)} owes the cartel.`,
+        FL_I18N.L("CARTEL_WON_T_PAY"),
+        `${t}<br><br>${FL_I18N.L("CARTEL_THEY_RE_GREYED_OUT_ON")}`,
+        FL_I18N.L("CARTEL_REFUSED_TO_PAY_WHAT_OWES", { FIRST: e.first, LAST: e.last, E: E(e) }),
         Fe,
       );
   }
@@ -2108,14 +2108,14 @@
       r = `${e.first} ${e.last}`;
     J(
       {
-        tag: "Collect Debts",
+        tag: FL_I18N.L("CARTEL_COLLECT_DEBTS"),
         icon: t("gun"),
-        title: "Whack",
+        title: FL_I18N.L("MAFIA_WHACK"),
         close: a,
-        lead: `How will you deal with ${r}? Dead people don't pay, but everyone else who owes the cartel will.`,
+        lead: FL_I18N.L("CARTEL_HOW_WILL_YOU_DEAL_WITH", { R: r }),
       },
       Ke,
-      "Do it",
+      FL_I18N.L("MILEV_RANGERS_DO_IT"),
       ([, t]) => {
         const a = t.replace("{n}", r);
         if (
@@ -2127,31 +2127,31 @@
             t !== e && (t.fear = C(t.fear + 20));
           }),
           (e.refused = !1),
-          (e.done = "Dead. The message was sent."),
+          (e.done = FL_I18N.L("CARTEL_DEAD_THE_MESSAGE_WAS_SENT")),
           (o.standing = C(o.standing + 4)),
           (state.job.perf = o.standing),
-          say(`I ${a} over a debt owed to ${x(o.name)}.`),
+          say(FL_I18N.L("CARTEL_I_OVER_A_DEBT_OWED", { A: a, X: x(o.name) })),
           chance(Ze))
         )
           return (
             s("siren.mp3", 0.4),
             notice(
-              "Police!",
-              `Someone saw what happened to ${r} and called the police.`,
+              FL_I18N.L("CARTEL_POLICE"),
+              FL_I18N.L("CARTEL_SOMEONE_SAW_WHAT_HAPPENED_TO", { R: r }),
               () => {
                 evWrap.classList.remove("open"), screen.classList.remove("open"), busted("murder");
               },
               !0,
             )
           );
-        Be("Message Sent", `You ${a}. Nobody else who owes ${x(o.name)} will be late again.`, null, Fe);
+        Be(FL_I18N.L("CARTEL_MESSAGE_SENT"), FL_I18N.L("CARTEL_YOU_NOBODY_ELSE_WHO_OWES", { A: a, X: x(o.name) }), null, Fe);
       },
     );
   }
   function et(a) {
     const o = v(),
       r = V() || z(),
-      i = r ? A(r) : "Your boss",
+      i = r ? A(r) : FL_I18N.L("CARTEL_YOUR_BOSS"),
       l = `${a.first} ${a.last}`;
     if (o.rank < 2) {
       (o.standing = C(o.standing - rint(6, 10))),
@@ -2160,30 +2160,30 @@
       const e = chance(0.3);
       return (
         e && xe(10, 25),
-        say(`${i} was furious that a ${S().toLowerCase()} asked to raid a house.`),
+        say(FL_I18N.L("CARTEL_WAS_FURIOUS_THAT_A_ASKED", { I: i, TO_LOWER_CASE: S().toLowerCase() })),
         K({
-          tag: r ? T(r.rank, r.g) : "Cartel",
+          tag: r ? T(r.rank, r.g) : FL_I18N.L("JOBS_CARTEL"),
           person: r ? Z(r) : null,
           icon: t("angry"),
-          title: "Know Your Place",
-          lead: `"A ${S().toLowerCase()} doesn't raid houses. You collect, you drive, you keep your mouth shut."${e ? `<br><br>${i} slaps you across the face to make the point.` : ""}<br><br>Raids are for traffickers and up.`,
+          title: FL_I18N.L("CARTEL_KNOW_YOUR_PLACE"),
+          lead: `${FL_I18N.L("CARTEL_A_DOESN_T_RAID_HOUSES", { TO_LOWER_CASE: S().toLowerCase(), VALUE: e ? `<br><br>${FL_I18N.L("CARTEL_SLAPS_YOU_ACROSS_THE_FACE", { I: i })}` : "" })}<br><br>${FL_I18N.L("CARTEL_RAIDS_ARE_FOR_TRAFFICKERS_AND")}`,
           ok: Fe,
         })
       );
     }
     return Ie("raid-" + a.first + a.last)
-      ? Be("Raid", `${i} already gave you an answer about ${l} this year.`, null, Fe)
+      ? Be(FL_I18N.L("CARTEL_RAID"), FL_I18N.L("CARTEL_ALREADY_GAVE_YOU_AN_ANSWER", { I: i, L: l }), null, Fe)
       : (Ie("raid-" + a.first + a.last, !0),
         chance(0.45 + o.standing / 200 + (r ? r.rel / 400 : 0))
           ? void K({
-              tag: r ? T(r.rank, r.g) : "Cartel",
+              tag: r ? T(r.rank, r.g) : FL_I18N.L("JOBS_CARTEL"),
               person: r ? Z(r) : null,
               icon: e("1f3e0"),
-              title: "Permission Granted",
-              lead: `You ask ${i} for permission to raid ${l}'s house.<br><br>"Do it. Take whatever they've got. Bring the cartel its share."`,
+              title: FL_I18N.L("CARTEL_PERMISSION_GRANTED"),
+              lead: `${FL_I18N.L("CARTEL_YOU_ASK_FOR_PERMISSION_TO", { I: i, L: l })}<br><br>${FL_I18N.L("CARTEL_DO_IT_TAKE_WHATEVER_THEY")}`,
               choices: [
                 [
-                  "Raid them",
+                  FL_I18N.L("CARTEL_RAID_THEM"),
                   () =>
                     (function (t) {
                       const a = v(),
@@ -2192,26 +2192,26 @@
                         n("door-open.mp3"),
                         (a.notoriety = C(a.notoriety + rint(4, 8))),
                         (a.heat = C(a.heat + rint(4, 8))),
-                        say(`I raided ${o}'s house for ${x(a.name)}.`);
+                        say(FL_I18N.L("CARTEL_I_RAIDED_S_HOUSE_FOR", { O: o, X: x(a.name) }));
                       let r = "";
                       if (chance(0.35)) {
                         if ((n("a16_sndGunshot.wav"), xe(10, 35)))
                           return (
-                            say(`${o} killed me when I raided ${I(t)} house.`),
-                            setTimeout(() => die(`being shot by ${o} during a cartel raid`), 400)
+                            say(FL_I18N.L("CARTEL_KILLED_ME_WHEN_I_RAIDED", { O: o, I: I(t) })),
+                            setTimeout(() => die(FL_I18N.L("CARTEL_BEING_SHOT_BY_DURING_A", { O: o })), 400)
                           );
-                        r = `<br><br>${t.first} pulled a gun and hit you before you got it away from ${j(t)}.`;
+                        r = `<br><br>${FL_I18N.L("CARTEL_PULLED_A_GUN_AND_HIT", { FIRST: t.first, J: j(t) })}`;
                       }
                       if (chance(Ze))
                         return (
                           s("siren.mp3", 0.4),
                           notice(
-                            "Police!",
-                            `A neighbor heard the commotion at ${o}'s house and called the police.${r}`,
+                            FL_I18N.L("CARTEL_POLICE"),
+                            FL_I18N.L("CARTEL_A_NEIGHBOR_HEARD_THE_COMMOTION", { O: o, R: r }),
                             () => {
                               evWrap.classList.remove("open"),
                                 screen.classList.remove("open"),
-                                busted("home invasion");
+                                busted(FL_I18N.L("CARTEL_HOME_INVASION"));
                             },
                             !0,
                           )
@@ -2225,44 +2225,44 @@
                         (a.life += d),
                         renderStats(),
                         (t.refused = !1),
-                        (t.done = `Raided · took ${R(i)}`),
+                        (t.done = FL_I18N.L("CARTEL_RAIDED_TOOK", { R: R(i) })),
                         (a.standing = C(a.standing + rint(6, 10))),
                         a.runsRank++,
                         (state.job.perf = a.standing),
                         s("paper-shuffle.mp3", 0.7, 1.1, 300, 1.3),
                         s("a16_sndChaChing.wav", 1, 1, 1200),
-                        say(`I took ${R(i)} from ${o}'s house and kept ${R(d)}.`),
+                        say(FL_I18N.L("CARTEL_I_TOOK_FROM_S_HOUSE", { R: R(i), O: o, R_2: R(d) })),
                         K({
-                          tag: "Raid",
+                          tag: FL_I18N.L("CARTEL_RAID"),
                           icon: e("1f3e0"),
-                          title: "Raided",
-                          lead: `You tear ${o}'s house apart and find cash hidden all over it.${r}<br><br>The boss is impressed. Your standing went up.`,
+                          title: FL_I18N.L("CARTEL_RAIDED"),
+                          lead: `${FL_I18N.L("CARTEL_YOU_TEAR_S_HOUSE_APART", { O: o, R: r })}<br><br>${FL_I18N.L("CARTEL_THE_BOSS_IS_IMPRESSED_YOUR")}`,
                           rows: [
-                            ["Cash found", R(i)],
-                            ["Your share", `${Math.round(100 * c)}% (${R(d)})`],
-                            ["Health", `${state.stats.Health}%`],
+                            [FL_I18N.L("CARTEL_CASH_FOUND"), R(i)],
+                            [FL_I18N.L("CARTEL_YOUR_SHARE"), `${Math.round(100 * c)}% (${R(d)})`],
+                            [FL_I18N.L("KID_EVENTS_HEALTH"), `${state.stats.Health}%`],
                           ],
                           ok: Fe,
                         });
                     })(a),
                 ],
-                ["Change your mind", Fe],
+                [FL_I18N.L("CARTEL_CHANGE_YOUR_MIND"), Fe],
               ],
             })
           : ((o.standing = C(o.standing - 2)),
             K({
-              tag: r ? T(r.rank, r.g) : "Cartel",
+              tag: r ? T(r.rank, r.g) : FL_I18N.L("JOBS_CARTEL"),
               person: r ? Z(r) : null,
               icon: e("1f3e0"),
-              title: "Permission Denied",
-              lead: `You ask ${i} for permission to raid ${l}'s house.<br><br>"No. Too much attention right now. Leave it."`,
+              title: FL_I18N.L("CARTEL_PERMISSION_DENIED"),
+              lead: `${FL_I18N.L("CARTEL_YOU_ASK_FOR_PERMISSION_TO", { I: i, L: l })}<br><br>${FL_I18N.L("CARTEL_NO_TOO_MUCH_ATTENTION_RIGHT")}`,
               ok: Fe,
             })));
   }
   function tt(t, a) {
     const o = v(),
       n = 100 * Math.round((a * We) / 100);
-    (t.done = `Paid ${R(a)}`),
+    (t.done = FL_I18N.L("CARTEL_PAID", { R: R(a) })),
       dirtyPay(n),
       (o.year += n),
       (o.life += n),
@@ -2270,41 +2270,41 @@
       (state.job.perf = o.standing),
       s("paper-shuffle.mp3", 0.7, 1.1, 0, 1.3),
       s("a16_sndChaChing.wav", 1, 1, 900),
-      say(`I collected ${R(a)} owed to ${x(o.name)} from ${t.first} ${t.last} and kept ${R(n)}.`),
+      say(FL_I18N.L("CARTEL_I_COLLECTED_OWED_TO_FROM", { R: R(a), X: x(o.name), FIRST: t.first, LAST: t.last, R_2: R(n) })),
       K({
-        tag: "Collect Debts",
+        tag: FL_I18N.L("CARTEL_COLLECT_DEBTS"),
         icon: e("1f4b5"),
-        title: "Collected",
-        lead: `${t.first} pays up. You hand the money to ${x(o.name)} and keep your share.`,
+        title: FL_I18N.L("CARTEL_COLLECTED"),
+        lead: FL_I18N.L("CARTEL_PAYS_UP_YOU_HAND_THE", { FIRST: t.first, X: x(o.name) }),
         rows: [
-          ["Collected", R(a)],
-          ["Your cut", R(n)],
+          [FL_I18N.L("CARTEL_COLLECTED"), R(a)],
+          [FL_I18N.L("CARTEL_YOUR_CUT"), R(n)],
         ],
         ok: Fe,
       });
   }
   const at = [
-    "Taco Stand",
-    "Car Wash",
-    "Nightclub",
-    "Bar",
-    "Pharmacy",
-    "Auto Shop",
-    "Restaurant",
-    "Hotel",
-    "Pawn Shop",
-    "Bakery",
-    "Gym",
-    "Casino",
-    "Gas Station",
-    "Bodega",
+    FL_I18N.L("CARTEL_TACO_STAND"),
+    FL_I18N.L("JOBS_CAR_WASH"),
+    FL_I18N.L("JOBS_NIGHTCLUB"),
+    FL_I18N.L("FIGHT_EVENTS_BAR"),
+    FL_I18N.L("JOBS_PHARMACY"),
+    FL_I18N.L("JOBS_AUTO_SHOP"),
+    FL_I18N.L("JOBS_RESTAURANT"),
+    FL_I18N.L("JOBS_HOTEL"),
+    FL_I18N.L("MAFIA_PAWN_SHOP"),
+    FL_I18N.L("HOUSING_CARS_BAKERY"),
+    FL_I18N.L("JOBS_GYM"),
+    FL_I18N.L("JOBS_CASINO"),
+    FL_I18N.L("RELATIONSHIPS_AND_GAS_STATION"),
+    FL_I18N.L("MAFIA_BODEGA"),
   ];
   function ot() {
     const e = v();
     return e.biz
       ? e.biz
       : (e.biz = He(8).map((e) => ({
-          name: `${chance(0.5) ? any(LAST) + "'s" : any(["El Dorado", "La Palma", "Sol", "Luna", "Rio", "Estrella", "Paraíso", "Azteca"])} ${any(at)}`,
+          name: `${chance(0.5) ? any(LAST) + "'s" : any([FL_I18N.L("CARTEL_EL_DORADO"), FL_I18N.L("CARTEL_LA_PALMA"), FL_I18N.L("CARTEL_SOL"), FL_I18N.L("22B_NIGHTLIFE_LUNA"), FL_I18N.L("CARS_RIO"), FL_I18N.L("CARTEL_ESTRELLA"), "Paraíso", FL_I18N.L("CARTEL_AZTECA")])} ${any(at)}`,
           owner: e,
           fee: 1e3 * rint(2, 10),
           fear: rint(10, 50),
@@ -2318,14 +2318,14 @@
   function rt() {
     v();
     const o = ot();
-    syncProfile(), (sTitle.textContent = "PROTECTION"), (sBack.innerHTML = BACK_ICON), (sBack.onclick = se);
+    syncProfile(), (sTitle.textContent = FL_I18N.L("CARTEL_PROTECTION_2")), (sBack.innerHTML = BACK_ICON), (sBack.onclick = se);
     const r = o.filter((e) => e.paying).reduce((e, t) => e + Math.round(nt(t) * st), 0);
     (sList.innerHTML =
-      `<div class="row ct-job dis"><img src="${e("1f6e1-fe0f")}"><div class="t"><b>${o.filter((e) => e.paying).length} of ${o.length} businesses pay you</b><span class="ct-line">You get <strong class="ct-green">${R(r)}</strong> a year from them</span></div></div><div class="sec">Businesses</div>` +
+      `<div class="row ct-job dis"><img src="${e("1f6e1-fe0f")}"><div class="t"><b>${FL_I18N.L("CARTEL_OF_BUSINESSES_PAY_YOU", { LENGTH: o.filter((e) => e.paying).length, LENGTH_2: o.length })}</b><span class="ct-line">${FL_I18N.L("ACCOUNT_MARKET_YOU_GET")} <strong class="ct-green">${R(r)}</strong> ${FL_I18N.L("CARTEL_A_YEAR_FROM_THEM")}</span></div></div><div class="sec">${FL_I18N.L("BUSINESSES_AND_BUSINESSES")}</div>` +
       o
         .map(
           (e, t) =>
-            `<div class="row ct-job" data-bz="${t}"><i class="face" data-bzf="${t}"></i><div class="t"><b>${e.name}</b><span class="ct-line">${e.paying ? `<strong class="ct-green">Pays ${R(nt(e))} a year</strong>` : `Owner: ${e.owner.first} ${e.owner.last}`}</span><span class="ct-line">${e.paying ? "Under your protection" : `Could pay ${R(nt(e))} a year`}</span></div>${DOTS}</div>`,
+            `<div class="row ct-job" data-bz="${t}"><i class="face" data-bzf="${t}"></i><div class="t"><b>${e.name}</b><span class="ct-line">${e.paying ? `<strong class="ct-green">${FL_I18N.L("CARTEL_PAYS_A_YEAR", { R: R(nt(e)) })}</strong>` : FL_I18N.L("CARTEL_OWNER", { FIRST: e.owner.first, LAST: e.owner.last })}</span><span class="ct-line">${e.paying ? FL_I18N.L("CARTEL_UNDER_YOUR_PROTECTION") : FL_I18N.L("CARTEL_COULD_PAY_A_YEAR", { R: R(nt(e)) })}</span></div>${DOTS}</div>`,
         )
         .join("")),
       sList.querySelectorAll("i.face").forEach((e) => {
@@ -2342,24 +2342,24 @@
                   l = `${i.first} ${i.last}`;
                 if (o.paying)
                   return K({
-                    tag: "Protection",
+                    tag: FL_I18N.L("CARTEL_PROTECTION"),
                     person: Re(i, "sad"),
                     icon: e("1f6e1-fe0f"),
                     title: o.name,
                     close: !0,
                     rows: [
-                      ["Pays", `${R(nt(o))} a year`],
-                      ["Your share", R(Math.round(nt(o) * st))],
+                      [FL_I18N.L("CARTEL_PAYS"), FL_I18N.L("CARTEL_A_YEAR", { R: R(nt(o)) })],
+                      [FL_I18N.L("CARTEL_YOUR_SHARE"), R(Math.round(nt(o) * st))],
                     ],
                     choices: [
                       [
-                        "Let them go",
+                        FL_I18N.L("CARTEL_LET_THEM_GO"),
                         () => {
                           (o.paying = !1),
                             Be(
-                              "Released",
-                              `${o.name} doesn't pay you anymore.`,
-                              `I stopped collecting protection money from ${o.name}.`,
+                              FL_I18N.L("CRIME_AND_RELEASED"),
+                              FL_I18N.L("CARTEL_DOESN_T_PAY_YOU_ANYMORE", { NAME: o.name }),
+                              FL_I18N.L("CARTEL_I_STOPPED_COLLECTING_PROTECTION_MONEY", { NAME: o.name }),
                               rt,
                             );
                         },
@@ -2367,43 +2367,43 @@
                     ],
                   });
                 if (o.asked === state.age)
-                  return Be("Protection", `You already made ${l} an offer this year.`, null, rt);
+                  return Be(FL_I18N.L("CARTEL_PROTECTION"), FL_I18N.L("CARTEL_YOU_ALREADY_MADE_AN_OFFER", { L: l }), null, rt);
                 o.asked = state.age;
                 const c = Math.max(0.08, (o.fear + r.notoriety / 3 - o.grit / 2) / 100 + 0.15);
-                if (chance(c)) return it(o, `${i.first} looks at the floor and agrees to pay.`);
+                if (chance(c)) return it(o, FL_I18N.L("CARTEL_LOOKS_AT_THE_FLOOR_AND", { FIRST: i.first }));
                 K({
-                  tag: "Business Owner",
+                  tag: FL_I18N.L("JOBS_BUSINESS_OWNER"),
                   person: Re(i, "angry"),
                   icon: e("1f6e1-fe0f"),
                   title: o.name,
-                  lead: `You tell ${l} that ${o.name} is in a dangerous neighborhood, and that ${R(nt(o))} a year would keep it safe.<br><br>${i.first} refuses.`,
-                  bars: [["Fear", o.fear, a]],
+                  lead: `${FL_I18N.L("CARTEL_YOU_TELL_THAT_IS_IN", { L: l, NAME: o.name, R: R(nt(o)) })}<br><br>${FL_I18N.L("CARTEL_REFUSES", { FIRST: i.first })}`,
+                  bars: [[FL_I18N.L("MAFIA_FEAR"), o.fear, a]],
                   choices: [
                     [
-                      "Scare them",
+                      FL_I18N.L("MAFIA_SCARE_THEM"),
                       () =>
                         J(
                           {
-                            tag: "Protection",
+                            tag: FL_I18N.L("CARTEL_PROTECTION"),
                             icon: t("angry"),
-                            title: "Scare",
-                            lead: `How will you scare ${l}?`,
+                            title: FL_I18N.L("MAFIA_SCARE"),
+                            lead: FL_I18N.L("CARTEL_HOW_WILL_YOU_SCARE", { L: l }),
                           },
                           Ve,
-                          "Scare them",
+                          FL_I18N.L("MAFIA_SCARE_THEM"),
                           ([, e, t]) => {
                             const a = e.replace("{n}", l);
                             return (
                               (o.fear = C(o.fear + 12 * t + rint(5, 12))),
                               (r.notoriety = C(r.notoriety + t)),
                               chance(0.03 + 0.04 * t)
-                                ? (say(`I ${a}, and ${E(i)} called the police.`), busted("extortion"))
+                                ? (say(FL_I18N.L("CARTEL_I_AND_CALLED_THE_POLICE", { A: a, E: E(i) })), busted("extortion"))
                                 : chance(o.fear >= 60 ? 0.7 : 0.35)
-                                  ? it(o, `After you ${a}, ${i.first} decides paying is cheaper.`)
+                                  ? it(o, FL_I18N.L("CARTEL_AFTER_YOU_DECIDES_PAYING_IS", { A: a, FIRST: i.first }))
                                   : void Be(
-                                      "Still No",
-                                      `You ${a}, but ${i.first} still won't pay. Try again next year.`,
-                                      `I ${a}, but ${E(i)} still refused to pay protection.`,
+                                      FL_I18N.L("CARTEL_STILL_NO"),
+                                      FL_I18N.L("CARTEL_YOU_BUT_STILL_WON_T_3", { A: a, FIRST: i.first }),
+                                      FL_I18N.L("CARTEL_I_BUT_STILL_REFUSED_TO", { A: a, E: E(i) }),
                                       rt,
                                     )
                             );
@@ -2411,7 +2411,7 @@
                         ),
                     ],
                     [
-                      "Torch the place",
+                      FL_I18N.L("CARTEL_TORCH_THE_PLACE"),
                       () => (
                         n("a16_sndMineExplosion.wav"),
                         (r.notoriety = C(r.notoriety + 8)),
@@ -2419,11 +2419,11 @@
                         (o.fear = C(o.fear + 40)),
                         mischief(),
                         chance(Ze)
-                          ? (say(`I set fire to ${o.name}, and someone called the police.`),
+                          ? (say(FL_I18N.L("CARTEL_I_SET_FIRE_TO_AND", { NAME: o.name })),
                             s("siren.mp3", 0.4),
                             notice(
-                              "Police!",
-                              `Someone saw you torch ${o.name} and called the police.`,
+                              FL_I18N.L("CARTEL_POLICE"),
+                              FL_I18N.L("CARTEL_SOMEONE_SAW_YOU_TORCH_AND", { NAME: o.name }),
                               () => {
                                 evWrap.classList.remove("open"),
                                   screen.classList.remove("open"),
@@ -2434,17 +2434,17 @@
                           : chance(0.6)
                             ? it(
                                 o,
-                                `${o.name} burns. Once it's rebuilt, ${i.first} pays every year without a word.`,
+                                FL_I18N.L("CARTEL_BURNS_ONCE_IT_S_REBUILT", { NAME: o.name, FIRST: i.first }),
                               )
                             : void Be(
-                                "Burned",
-                                `${o.name} burned down, and ${i.first} moved away.`,
-                                `I burned down ${o.name}.`,
+                                FL_I18N.L("CLIQUES_BURNED"),
+                                FL_I18N.L("CARTEL_BURNED_DOWN_AND_MOVED_AWAY", { NAME: o.name, FIRST: i.first }),
+                                FL_I18N.L("CARTEL_I_BURNED_DOWN", { NAME: o.name }),
                                 rt,
                               )
                       ),
                     ],
-                    ["Leave them alone", rt],
+                    [FL_I18N.L("MAFIA_LEAVE_THEM_ALONE"), rt],
                   ],
                 });
               })(o[+r.dataset.bz]);
@@ -2459,16 +2459,16 @@
       (o.standing = C(o.standing + 3)),
       (state.job.perf = o.standing),
       n("a16_sndSuccessfulShakedown.wav"),
-      say(`${t.name} started paying ${x(o.name)} for protection.`),
+      say(FL_I18N.L("CARTEL_STARTED_PAYING_FOR_PROTECTION", { NAME: t.name, X: x(o.name) })),
       K({
-        tag: "Protection",
+        tag: FL_I18N.L("CARTEL_PROTECTION"),
         person: Re(t.owner, "sad"),
         icon: e("1f6e1-fe0f"),
-        title: "Under Your Protection",
+        title: FL_I18N.L("CARTEL_UNDER_YOUR_PROTECTION_2"),
         lead: a,
         rows: [
-          ["Pays", `${R(nt(t))} a year`],
-          ["Your share", `${R(Math.round(nt(t) * st))} a year`],
+          [FL_I18N.L("CARTEL_PAYS"), FL_I18N.L("CARTEL_A_YEAR", { R: R(nt(t)) })],
+          [FL_I18N.L("CARTEL_YOUR_SHARE"), FL_I18N.L("CARTEL_A_YEAR", { R: R(Math.round(nt(t) * st)) })],
         ],
         ok: rt,
       });
@@ -2478,31 +2478,31 @@
       o = je[t.rank],
       r =
         t.heat >= 70
-          ? "The DEA has a task force on you. A raid could come any time."
+          ? FL_I18N.L("CARTEL_THE_DEA_HAS_A_TASK")
           : t.heat >= 45
-            ? "Detectives are building a case against you."
+            ? FL_I18N.L("CARTEL_DETECTIVES_ARE_BUILDING_A_CASE")
             : t.heat >= 20
-              ? "Local police know your name."
-              : "Nobody is looking at you.",
+              ? FL_I18N.L("CARTEL_LOCAL_POLICE_KNOW_YOUR_NAME")
+              : FL_I18N.L("CARTEL_NOBODY_IS_LOOKING_AT_YOU"),
       i = [
-        ["detective", "Bribe a detective", 3e3 * o, "A detective loses some files. Heat goes down a lot."],
+        ["detective", FL_I18N.L("CARTEL_BRIBE_A_DETECTIVE"), 3e3 * o, FL_I18N.L("CARTEL_A_DETECTIVE_LOSES_SOME_FILES")],
         [
           "payroll",
-          "Put a cop on the payroll",
+          FL_I18N.L("CARTEL_PUT_A_COP_ON_THE"),
           1e4 * o,
-          "For the rest of the year you get pulled over less, and bribes work more often.",
+          FL_I18N.L("CARTEL_FOR_THE_REST_OF_THE"),
         ],
-        ["witness", "Intimidate a witness", 0, "Free, but they might go to the police."],
-        ["evidence", "Burn the evidence", 0, "Get rid of phones, ledgers and anything with your name on it."],
+        ["witness", FL_I18N.L("CARTEL_INTIMIDATE_A_WITNESS"), 0, FL_I18N.L("CARTEL_FREE_BUT_THEY_MIGHT_GO")],
+        ["evidence", FL_I18N.L("COUNTERFEIT_BURN_THE_EVIDENCE"), 0, FL_I18N.L("CARTEL_GET_RID_OF_PHONES_LEDGERS")],
       ];
     K({
-      tag: "Law Enforcement",
+      tag: FL_I18N.L("CARTEL_LAW_ENFORCEMENT"),
       icon: e("1f46e"),
-      title: "Law Enforcement",
+      title: FL_I18N.L("CARTEL_LAW_ENFORCEMENT"),
       close: !0,
-      lead: `${r}<br><br>Each of these works once a year.`,
-      bars: [["Heat", t.heat, a]],
-      rows: i.map(([e, t, a, o]) => [t, Ie(e) ? "Done this year" : `${a ? R(a) + " · " : ""}${o}`]),
+      lead: `${r}<br><br>${FL_I18N.L("CARTEL_EACH_OF_THESE_WORKS_ONCE")}`,
+      bars: [[FL_I18N.L("ARTTHEFT_HEAT"), t.heat, a]],
+      rows: i.map(([e, t, a, o]) => [t, Ie(e) ? FL_I18N.L("CARTEL_DONE_THIS_YEAR") : `${a ? R(a) + " · " : ""}${o}`]),
       choices: i
         .filter(([e]) => !(Ie(e) || ("payroll" === e && t.copYear === state.age)))
         .map(([e, t, a]) => [
@@ -2512,16 +2512,16 @@
               const o = v(),
                 r = se;
               if (a && state.money < a)
-                return Be("Not Enough Money", `That costs ${R(a)}. You have ${R(state.money)}.`, null, r);
+                return Be(FL_I18N.L("COUNTERFEIT_NOT_ENOUGH_MONEY"), FL_I18N.L("CARTEL_THAT_COSTS_YOU_HAVE", { R: R(a), R_2: R(state.money) }), null, r);
               a && ((state.money -= a), renderStats(), s("coins-change.mp3", 0.6));
               if ((Ie(e, !0), "detective" === e)) {
                 if (chance(0.1))
                   return (
                     (o.heat = C(o.heat + 15)),
                     Be(
-                      "Reported",
-                      "The detective took your money straight to internal affairs. Your heat went up instead.",
-                      "A detective I tried to bribe reported me.",
+                      FL_I18N.L("WAR_AND_REPORTED"),
+                      FL_I18N.L("CARTEL_THE_DETECTIVE_TOOK_YOUR_MONEY"),
+                      FL_I18N.L("CARTEL_A_DETECTIVE_I_TRIED_TO"),
                       r,
                     )
                   );
@@ -2529,9 +2529,9 @@
                 return (
                   (o.heat = C(o.heat - e)),
                   Be(
-                    "Files Lost",
-                    `The detective "misplaces" a box of evidence. Your heat dropped by ${e}.`,
-                    "I bribed a detective.",
+                    FL_I18N.L("CARTEL_FILES_LOST"),
+                    FL_I18N.L("CARTEL_THE_DETECTIVE_MISPLACES_A_BOX", { E: e }),
+                    FL_I18N.L("CARTEL_I_BRIBED_A_DETECTIVE"),
                     r,
                   )
                 );
@@ -2541,23 +2541,23 @@
                   (o.copYear = state.age),
                   (o.heat = C(o.heat - rint(5, 10))),
                   Be(
-                    "On the Payroll",
-                    "A patrol sergeant is on the cartel's payroll now. Traffic stops will be rarer this year, and bribes will stick.",
-                    "I put a cop on the cartel's payroll.",
+                    FL_I18N.L("CARTEL_ON_THE_PAYROLL"),
+                    FL_I18N.L("CARTEL_A_PATROL_SERGEANT_IS_ON"),
+                    FL_I18N.L("CARTEL_I_PUT_A_COP_ON"),
                     r,
                   )
                 );
               if ("witness" === e) {
                 if (chance(0.15))
-                  return say("A witness I threatened went to the police."), busted("witness intimidation");
+                  return say(FL_I18N.L("CARTEL_A_WITNESS_I_THREATENED_WENT")), busted(FL_I18N.L("CARTEL_WITNESS_INTIMIDATION"));
                 const e = rint(10, 18);
                 return (
                   (o.heat = C(o.heat - e)),
                   (o.notoriety = C(o.notoriety + 3)),
                   Be(
-                    "Witness Silenced",
-                    `The witness suddenly can't remember a thing. Your heat dropped by ${e}.`,
-                    "I intimidated a witness.",
+                    FL_I18N.L("CARTEL_WITNESS_SILENCED"),
+                    FL_I18N.L("CARTEL_THE_WITNESS_SUDDENLY_CAN_T", { E: e }),
+                    FL_I18N.L("CARTEL_I_INTIMIDATED_A_WITNESS"),
                     r,
                   )
                 );
@@ -2566,9 +2566,9 @@
               (o.heat = C(o.heat - i)),
                 n("a16_sndFlashlightOn.wav"),
                 Be(
-                  "Burned",
-                  `Phones, ledgers and a laptop go into a barrel fire. Your heat dropped by ${i}.`,
-                  "I burned evidence.",
+                  FL_I18N.L("CLIQUES_BURNED"),
+                  FL_I18N.L("CARTEL_PHONES_LEDGERS_AND_A_LAPTOP", { I: i }),
+                  FL_I18N.L("CARTEL_I_BURNED_EVIDENCE"),
                   r,
                 );
             })(e, 0, a),
@@ -2580,25 +2580,25 @@
     const e = v();
     if (e.turf) return e.turf;
     const t = [
-      "Phoenix",
-      "El Paso",
-      "Chicago",
-      "Atlanta",
-      "Los Angeles",
-      "Houston",
-      "Denver",
-      "Miami",
-      "New York",
-      "Dallas",
-      "San Diego",
-      "Detroit",
+      FL_I18N.L("INVEST_PHOENIX"),
+      FL_I18N.L("MARKET_HORSES_EL_PASO"),
+      FL_I18N.L("INVEST_CHICAGO"),
+      FL_I18N.L("CARTEL_ATLANTA"),
+      FL_I18N.L("FAMILY_TREE_LOS_ANGELES"),
+      FL_I18N.L("INVEST_HOUSTON"),
+      FL_I18N.L("INVEST_DENVER"),
+      FL_I18N.L("INVEST_MIAMI"),
+      FL_I18N.L("MARKET_HORSES_NEW_YORK"),
+      FL_I18N.L("INVEST_DALLAS"),
+      FL_I18N.L("CARTEL_SAN_DIEGO"),
+      FL_I18N.L("CARTEL_DETROIT"),
     ]
       .sort(() => Math.random() - 0.5)
       .slice(0, 8);
     return (e.turf = t.map((e) => ({
       n: e,
       ctrl: rint(5, 55),
-      rival: any(["Los Zetas", "Cartel del Sur", "Los Rojos", "La Línea", "Los Viagras", "Cartel Nuevo"]),
+      rival: any([FL_I18N.L("CARTEL_LOS_ZETAS"), FL_I18N.L("CARTEL_CARTEL_DEL_SUR"), FL_I18N.L("CARTEL_LOS_ROJOS"), FL_I18N.L("CARTEL_LA_LI_NEA"), FL_I18N.L("CARTEL_LOS_VIAGRAS"), FL_I18N.L("CARTEL_CARTEL_NUEVO")]),
       pushed: -1,
     })));
   }
@@ -2606,14 +2606,14 @@
   function ht() {
     const t = v(),
       a = dt();
-    syncProfile(), (sTitle.textContent = "TERRITORY"), (sBack.innerHTML = BACK_ICON), (sBack.onclick = se);
+    syncProfile(), (sTitle.textContent = FL_I18N.L("CARTEL_TERRITORY")), (sBack.innerHTML = BACK_ICON), (sBack.onclick = se);
     const o = a.filter((e) => e.ctrl >= 50).length;
     (sList.innerHTML =
-      `<div class="row ct-job dis"><img src="${e("1f6a8")}"><div class="t"><b>${H(t.name)} controls ${o} of ${a.length} plazas</b><span class="ct-line">${ct[t.rank] ? `Your plaza income: <strong class="ct-green">${R(ut())}</strong> a year` : `You start earning from plazas at ${T(1, PG())}`}</span></div></div><div class="sec">Plazas</div>` +
+      `<div class="row ct-job dis"><img src="${e("1f6a8")}"><div class="t"><b>${FL_I18N.L("CARTEL_CONTROLS_OF_PLAZAS", { H: H(t.name), O: o, LENGTH: a.length })}</b><span class="ct-line">${ct[t.rank] ? `${FL_I18N.L("CARTEL_YOUR_PLAZA_INCOME")} <strong class="ct-green">${R(ut())}</strong> a year` : FL_I18N.L("CARTEL_YOU_START_EARNING_FROM_PLAZAS", { T: T(1, PG()) })}</span></div></div><div class="sec">${FL_I18N.L("CARTEL_PLAZAS")}</div>` +
       a
         .map(
           (t, a) =>
-            `<div class="row ct-job" data-tf="${a}"><img src="${e("1f5fa-fe0f")}"><div class="t"><b>${t.n}</b>${B("Control", t.ctrl, t.ctrl >= 50 ? "#2fa03b" : "#f5841f")}<span class="ct-line">${t.pushed === state.age ? "You already pushed here this year" : `Contested by ${t.rival}`}</span></div>${t.pushed === state.age ? "" : DOTS}</div>`,
+            `<div class="row ct-job" data-tf="${a}"><img src="${e("1f5fa-fe0f")}"><div class="t"><b>${t.n}</b>${B(FL_I18N.L("CARTEL_CONTROL"), t.ctrl, t.ctrl >= 50 ? "#2fa03b" : "#f5841f")}<span class="ct-line">${t.pushed === state.age ? FL_I18N.L("CARTEL_YOU_ALREADY_PUSHED_HERE_THIS") : FL_I18N.L("CARTEL_CONTESTED_BY", { RIVAL: t.rival })}</span></div>${t.pushed === state.age ? "" : DOTS}</div>`,
         )
         .join("")),
       sList.querySelectorAll("[data-tf]").forEach(
@@ -2626,21 +2626,21 @@
                 const a = v();
                 J(
                   {
-                    tag: "Territory",
+                    tag: FL_I18N.L("CARTEL_TERRITORY_2"),
                     icon: e("1f6a8"),
                     title: t.n,
-                    lead: `${t.rival} is fighting ${x(a.name)} for ${t.n}. You control ${t.ctrl}% of it.<br><br>How will you push into ${t.n}?`,
+                    lead: `${FL_I18N.L("CARTEL_IS_FIGHTING_FOR_YOU_CONTROL", { RIVAL: t.rival, X: x(a.name), N: t.n, CTRL: t.ctrl })}<br><br>${FL_I18N.L("CARTEL_HOW_WILL_YOU_PUSH_INTO", { N: t.n })}`,
                     close: ht,
                   },
                   pt.map(([e, t]) => [t ? `${e} (${R(ft(t))})` : e]),
-                  "Make your move",
+                  FL_I18N.L("CARTEL_MAKE_YOUR_MOVE"),
                   (e) => {
                     const [o, s, r, i, l] = pt.find((t) => e[0].startsWith(t[0])),
                       c = s ? ft(s) : 0;
                     if (c && state.money < c)
                       return Be(
-                        "Not Enough Money",
-                        `That costs ${R(c)}. You have ${R(state.money)}.`,
+                        FL_I18N.L("COUNTERFEIT_NOT_ENOUGH_MONEY"),
+                        FL_I18N.L("CARTEL_THAT_COSTS_YOU_HAVE", { R: R(c), R_2: R(state.money) }),
                         null,
                         ht,
                       );
@@ -2654,13 +2654,13 @@
                         chance(0.03 * l))
                       )
                         return (
-                          say(`I was killed in a turf war with ${t.rival} in ${t.n}.`),
-                          setTimeout(() => die(`a cartel turf war in ${t.n}`), 400)
+                          say(FL_I18N.L("CARTEL_I_WAS_KILLED_IN_A_2", { RIVAL: t.rival, N: t.n })),
+                          setTimeout(() => die(FL_I18N.L("CARTEL_A_CARTEL_TURF_WAR_IN", { N: t.n })), 400)
                         );
                       if (chance(0.15 * l) && xe(10, 35))
-                        return setTimeout(() => die(`wounds from a turf war in ${t.n}`), 400);
+                        return setTimeout(() => die(FL_I18N.L("CARTEL_WOUNDS_FROM_A_TURF_WAR", { N: t.n })), 400);
                       if (chance(0.05 * l))
-                        return say(`I was arrested during a turf war in ${t.n}.`), busted("assault");
+                        return say(FL_I18N.L("CARTEL_I_WAS_ARRESTED_DURING_A", { N: t.n })), busted("assault");
                     }
                     if (chance(r + a.notoriety / 400)) {
                       const e = rint(8, 20);
@@ -2669,8 +2669,8 @@
                         (a.standing = C(a.standing + rint(3, 6))),
                         (state.job.perf = a.standing),
                         Be(
-                          "Ground Taken",
-                          `You ${d}. ${H(a.name)} now controls ${t.ctrl}% of ${t.n}.`,
+                          FL_I18N.L("CARTEL_GROUND_TAKEN"),
+                          FL_I18N.L("CARTEL_YOU_NOW_CONTROLS_OF", { D: d, H: H(a.name), CTRL: t.ctrl, N: t.n }),
                           `I ${d}.`,
                           ht,
                         )
@@ -2678,9 +2678,9 @@
                     }
                     (a.standing = C(a.standing - rint(1, 4))),
                       Be(
-                        "Pushed Back",
-                        `You ${d}, but ${t.rival} held their ground.`,
-                        `I ${d}, but it didn't work.`,
+                        FL_I18N.L("CARTEL_PUSHED_BACK"),
+                        FL_I18N.L("CARTEL_YOU_BUT_HELD_THEIR_GROUND", { D: d, RIVAL: t.rival }),
+                        FL_I18N.L("CARTEL_I_BUT_IT_DIDN_T", { D: d }),
                         ht,
                       );
                   },
@@ -2692,11 +2692,11 @@
       screen.classList.add("open");
   }
   const pt = [
-      ["Bribe the local police", 8e3, 0.55, "paid off the local police in {c}", 0],
-      ["Undercut their prices", 4e3, 0.45, "flooded {c} with cheaper product", 0],
-      ["Cut a deal with the local gang", 6e3, 0.5, "cut a deal with a gang in {c}", 0],
-      ["Send in the sicarios", 0, 0.6, "sent sicarios after {r} in {c}", 2],
-      ["Hit their stash houses", 0, 0.5, "raided {r}'s stash houses in {c}", 1],
+      [FL_I18N.L("CARTEL_BRIBE_THE_LOCAL_POLICE"), 8e3, 0.55, "paid off the local police in {c}", 0],
+      [FL_I18N.L("CARTEL_UNDERCUT_THEIR_PRICES"), 4e3, 0.45, "flooded {c} with cheaper product", 0],
+      [FL_I18N.L("CARTEL_CUT_A_DEAL_WITH_THE"), 6e3, 0.5, "cut a deal with a gang in {c}", 0],
+      [FL_I18N.L("CARTEL_SEND_IN_THE_SICARIOS"), 0, 0.6, "sent sicarios after {r} in {c}", 2],
+      [FL_I18N.L("CARTEL_HIT_THEIR_STASH_HOUSES"), 0, 0.5, "raided {r}'s stash houses in {c}", 1],
     ],
     ft = (e) => 100 * Math.round((e * je[v().rank]) / 3 / 100);
   const mt = [
@@ -2705,38 +2705,38 @@
       run: () => {
         const e = v();
         K({
-          tag: "Cartel",
+          tag: FL_I18N.L("JOBS_CARTEL"),
           icon: t("gun"),
-          title: "Ambush",
-          lead: "A rival cartel ambushes your crew outside a stash house.",
+          title: FL_I18N.L("MILEV_GENERAL_AMBUSH"),
+          lead: FL_I18N.L("CARTEL_A_RIVAL_CARTEL_AMBUSHES_YOUR"),
           choices: [
             [
-              "Fight back",
+              FL_I18N.L("KID_EVENTS_FIGHT_BACK"),
               () => {
                 if ((n("a16_sndGunshot.wav"), chance(0.07)))
                   return (
-                    say("I was killed in a shootout with a rival cartel."),
-                    die("a shootout with a rival cartel")
+                    say(FL_I18N.L("CARTEL_I_WAS_KILLED_IN_A_3")),
+                    die(FL_I18N.L("CARTEL_A_SHOOTOUT_WITH_A_RIVAL"))
                   );
                 (e.standing = C(e.standing + 8)),
                   (e.notoriety = C(e.notoriety + 6)),
                   chance(0.4) &&
                     ((state.stats.Health = clamp(state.stats.Health - rint(10, 30))), hurt(), renderStats()),
                   Q(
-                    "Held the Line",
-                    `You and your crew drove them off. ${H(e.name)} noticed.`,
-                    "I fought off an ambush by a rival cartel.",
+                    FL_I18N.L("CARTEL_HELD_THE_LINE"),
+                    FL_I18N.L("CARTEL_YOU_AND_YOUR_CREW_DROVE", { H: H(e.name) }),
+                    FL_I18N.L("CARTEL_I_FOUGHT_OFF_AN_AMBUSH"),
                   );
               },
             ],
             [
-              "Run",
+              FL_I18N.L("SCHOOL_EVENTS_RUN"),
               () => {
                 (e.standing = C(e.standing - 8)),
                   Q(
-                    "Ran",
-                    "You got out alive. Your crew won't forget that you ran.",
-                    "I ran from a rival cartel ambush.",
+                    FL_I18N.L("CARTEL_RAN"),
+                    FL_I18N.L("CARTEL_YOU_GOT_OUT_ALIVE_YOUR"),
+                    FL_I18N.L("CARTEL_I_RAN_FROM_A_RIVAL"),
                   );
               },
             ],
@@ -2754,32 +2754,32 @@
             tag: T(4, a.g),
             person: Z(a),
             icon: t("mafia-mx"),
-            title: "Summons",
-            lead: `${A(a)} summons you to ${any(["a ranch in the mountains", "a seafood restaurant on the coast", "a car wash after hours", "an empty warehouse"])}.`,
+            title: FL_I18N.L("MAFIA_SUMMONS"),
+            lead: FL_I18N.L("CARTEL_SUMMONS_YOU_TO", { A: A(a), ANY: any([FL_I18N.L("CARTEL_A_RANCH_IN_THE_MOUNTAINS"), FL_I18N.L("CARTEL_A_SEAFOOD_RESTAURANT_ON_THE"), FL_I18N.L("CARTEL_A_CAR_WASH_AFTER_HOURS"), FL_I18N.L("CARTEL_AN_EMPTY_WAREHOUSE")]) }),
             choices: [
               [
-                "Go",
+                FL_I18N.L("MILEV_RANGERS_GO"),
                 () => {
                   if (e.standing < 25 && chance(0.3))
                     return (
                       (state.stats.Health = clamp(state.stats.Health - rint(15, 35))),
                       hurt(),
                       Q(
-                        "A Lesson",
-                        `${A(a)} had questions about your loyalty. ${P(a)} made the point with ${I(a)} fists.`,
-                        `${A(a)} roughed me up.`,
+                        FL_I18N.L("CARTEL_A_LESSON"),
+                        FL_I18N.L("CARTEL_HAD_QUESTIONS_ABOUT_YOUR_LOYALTY", { A: A(a), P: P(a), I: I(a) }),
+                        FL_I18N.L("CARTEL_ROUGHED_ME_UP", { A: A(a) }),
                       )
                     );
                   (e.standing = C(e.standing + 5)),
-                    Q("Meeting", `${A(a)} just wanted to look you in the eye.`, `I met with ${A(a)}.`);
+                    Q(FL_I18N.L("MAFIA_MEETING"), FL_I18N.L("CARTEL_JUST_WANTED_TO_LOOK_YOU", { A: A(a) }), FL_I18N.L("CARTEL_I_MET_WITH", { A: A(a) }));
                 },
               ],
               [
-                "Don't go",
+                FL_I18N.L("KID_EVENTS_DON_T_GO"),
                 () => {
                   (e.standing = C(e.standing - 12)),
                     (a.rel = clamp(a.rel - 10)),
-                    Q("No Show", `You didn't show up. ${A(a)} noticed.`, `I skipped a meeting with ${A(a)}.`);
+                    Q(FL_I18N.L("CARTEL_NO_SHOW"), FL_I18N.L("CARTEL_YOU_DIDN_T_SHOW_UP", { A: A(a) }), FL_I18N.L("CARTEL_I_SKIPPED_A_MEETING_WITH", { A: A(a) }));
                 },
               ],
             ],
@@ -2796,10 +2796,10 @@
           (e.life += t),
           renderStats(),
           chaChing(),
-          say(`${H(e.name)} gave me a ${R(t)} bonus for a good year.`),
+          say(FL_I18N.L("CARTEL_GAVE_ME_A_BONUS_FOR", { H: H(e.name), R: R(t) })),
           notice(
-            "Bonus",
-            `${H(e.name)} had a good year and sent you an envelope with ${R(t)} in it.`,
+            FL_I18N.L("BUSINESSES_AND_BONUS"),
+            FL_I18N.L("CARTEL_HAD_A_GOOD_YEAR_AND", { H: H(e.name), R: R(t) }),
             null,
             !0,
           );
@@ -2810,10 +2810,10 @@
       run: () => {
         const e = v();
         (e.heat = C(e.heat + 10)),
-          say("I heard the DEA has been asking questions about me."),
+          say(FL_I18N.L("CARTEL_I_HEARD_THE_DEA_HAS")),
           notice(
-            "Feds",
-            "A friend tells you DEA agents have been asking around about you. Your heat is up.",
+            FL_I18N.L("CARTEL_FEDS"),
+            FL_I18N.L("CARTEL_A_FRIEND_TELLS_YOU_DEA"),
             null,
             !0,
           );
@@ -2836,13 +2836,13 @@
           o = ot()
             .filter((e) => e.paying)
             .reduce((e, t) => e + Math.round(nt(t) * st), 0);
-        t && (dirtyPay(t), (e.life += t), a.push(`Your plazas paid you ${R(t)} this year.`)),
+        t && (dirtyPay(t), (e.life += t), a.push(FL_I18N.L("CARTEL_YOUR_PLAZAS_PAID_YOU_THIS", { R: R(t) }))),
           o &&
             (dirtyPay(o),
             (e.life += o),
-            a.push(`The businesses under your protection paid you ${R(o)}.`)),
+            a.push(FL_I18N.L("CARTEL_THE_BUSINESSES_UNDER_YOUR_PROTECTION", { R: R(o) }))),
           ot().forEach((e) => {
-            e.paying && chance(0.08) && ((e.paying = !1), a.push(`${e.name} stopped paying for protection.`));
+            e.paying && chance(0.08) && ((e.paying = !1), a.push(FL_I18N.L("CARTEL_STOPPED_PAYING_FOR_PROTECTION", { NAME: e.name })));
           });
       }
       dt().forEach((e) => {
@@ -2858,10 +2858,10 @@
           chance(0.035 + (t > 70 ? 0.08 : 0))
             ? ((e.alive = !1),
               (e.died = state.age),
-              (e.how = t > 70 ? "natural causes" : "cartel violence"),
+              (e.how = t > 70 ? FL_I18N.L("MAFIA_NATURAL_CAUSES") : FL_I18N.L("CARTEL_CARTEL_VIOLENCE")),
               (e.rank >= 3 || e.rel >= 60) &&
                 a.push(
-                  `${A(e)} (${T(e.rank, e.g)}) ${t > 70 ? "died of natural causes" : "was killed in cartel violence"}.`,
+                  `${A(e)} (${T(e.rank, e.g)}) ${t > 70 ? FL_I18N.L("MAFIA_DIED_OF_NATURAL_CAUSES") : FL_I18N.L("CARTEL_WAS_KILLED_IN_CARTEL_VIOLENCE")}.`,
                 ))
             : (e.rel = clamp(e.rel + rint(-4, 3)));
         });
@@ -2880,7 +2880,7 @@
           o[0].rank = t;
           const n = o[0].look.npcAcc;
           n && !n.headwear && chance(W[t] - W[t - 1]) && (n.headwear = "helmet-cartel"),
-            t >= 3 && a.push(`${A(o[0])} is now ${T(t, o[0].g)} of ${x(e.name)}.`);
+            t >= 3 && a.push(FL_I18N.L("CARTEL_IS_NOW_OF", { A: A(o[0]), T: T(t, o[0].g), X: x(e.name) }));
         }
       for (; _().length < 14; ) e.members.push(G(e, 0, 18, 30));
       if (
@@ -2891,11 +2891,11 @@
         return (
           (e.heat = 35),
           void queuePopup(() => {
-            say(`The DEA arrested me in a raid on ${x(e.name)}.`),
+            say(FL_I18N.L("CARTEL_THE_DEA_ARRESTED_ME_IN", { X: x(e.name) })),
               notice(
-                "DEA Raid",
-                "DEA agents raid a stash house and you're caught inside.",
-                () => busted("drug trafficking"),
+                FL_I18N.L("CARTEL_DEA_RAID"),
+                FL_I18N.L("CARTEL_DEA_AGENTS_RAID_A_STASH"),
+                () => busted(FL_I18N.L("CRIME_AND_DRUG_TRAFFICKING")),
                 !0,
               );
           })
@@ -2913,11 +2913,11 @@
             (state.job = null),
             renderAvatar(),
             renderStats(),
-            say(`${H(e.name)} stopped giving me work.`),
-            notice("Cut Off", `${H(e.name)} has no more use for you.`, null, !0);
+            say(FL_I18N.L("CARTEL_STOPPED_GIVING_ME_WORK", { H: H(e.name) })),
+            notice(FL_I18N.L("DRUG_USE_CUT_OFF"), FL_I18N.L("CARTEL_HAS_NO_MORE_USE_FOR", { H: H(e.name) }), null, !0);
         });
       else if (
-        (a.length && queuePopup(() => notice("Cartel News", a.join("<br><br>"), null, !0)),
+        (a.length && queuePopup(() => notice(FL_I18N.L("CARTEL_CARTEL_NEWS"), a.join("<br><br>"), null, !0)),
         state.prison ||
           queuePopup(() => {
             L() &&
@@ -2925,7 +2925,7 @@
               (function () {
                 const e = v(),
                   a = V() || z(),
-                  o = a ? A(a) : "The Patrón";
+                  o = a ? A(a) : FL_I18N.L("CARTEL_THE_PATRO_N");
                 if (!L() || 4 === e.rank) return;
                 const n = e.review || { runs: 0, lost: 0, earned: 0, rankSince: e.rankSince },
                   r = n.runs >= 2 && !n.lost && e.standing >= 60,
@@ -2942,14 +2942,14 @@
                     a && (a.rel = clamp(a.rel + 5)),
                     renderStats(),
                     s("a16_sndChaChing.wav", 1, 1, 300),
-                    say(`${o} called me in to say I'd had a great year, and gave me ${R(r)}.`),
+                    say(FL_I18N.L("CARTEL_CALLED_ME_IN_TO_SAY", { O: o, R: R(r) })),
                     K({
-                      tag: a ? T(a.rank, a.g) : "Cartel",
+                      tag: a ? T(a.rank, a.g) : FL_I18N.L("JOBS_CARTEL"),
                       person: a ? Z(a) : null,
                       icon: t("handshake"),
-                      title: "Meeting with the Boss",
-                      lead: `${o} calls you in. "Every load on time. Nothing lost. People like you are why this cartel works."<br><br>${o} slides an envelope across the table.`,
-                      rows: [["Bonus", R(r)]],
+                      title: FL_I18N.L("CARTEL_MEETING_WITH_THE_BOSS"),
+                      lead: `${FL_I18N.L("CARTEL_CALLS_YOU_IN_EVERY_LOAD", { O: o })}<br><br>${FL_I18N.L("CARTEL_SLIDES_AN_ENVELOPE_ACROSS_THE", { O: o })}`,
+                      rows: [[FL_I18N.L("BUSINESSES_AND_BONUS"), R(r)]],
                       ok: () => {},
                     })
                   );
@@ -2964,14 +2964,14 @@
                   r && (e.vehicles = e.vehicles.filter((e) => e !== r.k)),
                     (e.jobs = null),
                     oe(),
-                    say(`${o} demoted me from ${s} to ${S()}.`),
+                    say(FL_I18N.L("CARTEL_DEMOTED_ME_FROM_TO", { O: o, S: s, S_2: S() })),
                     K({
-                      tag: a ? T(a.rank, a.g) : "Cartel",
+                      tag: a ? T(a.rank, a.g) : FL_I18N.L("JOBS_CARTEL"),
                       person: a ? Z(a) : null,
                       icon: t("angry"),
-                      title: "Demoted",
-                      lead: `${o} calls you in, and doesn't offer you a seat. "${n.lost >= 2 ? "You keep losing our product." : "You're not pulling your weight."} You're going back to ${S()}."`,
-                      rows: [["New rank", S()], ...(r ? [["They took back", r.n]] : [])],
+                      title: FL_I18N.L("WAR_AND_DEMOTED"),
+                      lead: FL_I18N.L("CARTEL_CALLS_YOU_IN_AND_DOESN", { O: o, VALUE: n.lost >= 2 ? FL_I18N.L("CARTEL_YOU_KEEP_LOSING_OUR_PRODUCT") : FL_I18N.L("CARTEL_YOU_RE_NOT_PULLING_YOUR"), S: S() }),
+                      rows: [[FL_I18N.L("CARTEL_NEW_RANK"), S()], ...(r ? [[FL_I18N.L("CARTEL_THEY_TOOK_BACK"), r.n]] : [])],
                       ok: () => {},
                     });
                 }

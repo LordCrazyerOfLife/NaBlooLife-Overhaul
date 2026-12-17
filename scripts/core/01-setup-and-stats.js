@@ -310,7 +310,7 @@ function showPenguin() {
   chN = 0;
   const root = document.createElement("div");
   root.id = "penguin";
-  root.innerHTML = `<canvas class="pg-snow"></canvas>\n      <div class="pg-stage"><pre class="pg-ball"></pre><pre class="pg-pow"></pre><pre class="pg-art"></pre></div>\n      <div class="pg-white"></div><div class="pg-cred"><div class="pg-type">${chs("BitLife recreated by Nan089111 and Itzbloodie")}</div>\n      <div class="pg-links"><b>${chs("Please look at READ ME .TXT")}</b></div></div>`;
+  root.innerHTML = `<canvas class="pg-snow"></canvas>\n      <div class="pg-stage"><pre class="pg-ball"></pre><pre class="pg-pow"></pre><pre class="pg-art"></pre></div>\n      <div class="pg-white"></div><div class="pg-cred"><div class="pg-type">${chs(L("SETUP_AND_BITLIFE_RECREATED_BY_NAN089111_AND"))}</div>\n      <div class="pg-links"><b>${chs(L("SETUP_AND_PLEASE_LOOK_AT_READ_ME"))}</b></div></div>`;
   document.querySelector(".phone").append(root);
   const art = root.querySelector(".pg-art");
   const snowCanvas = root.querySelector(".pg-snow");
@@ -570,13 +570,13 @@ const ROYAL_LANDS = ["gb", "es", "nl", "be", "dk", "se", "no", "jp", "sa", "th",
  * ico = icon, crown = [crown accessory for a man, for a woman].
  */
 const ROY_RANKS = {
-  baron: { m: "Baron", f: "Baroness", pay: 15e4, fame: 55, ico: "royal/crest.png", crown: ["headwear100003", "headwear100103"] },
-  viscount: { m: "Viscount", f: "Viscountess", pay: 3e5, fame: 60, ico: "royal/crest.png", crown: ["headwear100003", "headwear100103"] },
-  earl: { m: "Earl", f: "Countess", pay: 6e5, fame: 65, ico: "royal/crest.png", crown: ["headwear100003", "headwear100103"] },
-  marquess: { m: "Marquess", f: "Marchioness", pay: 1e6, fame: 70, ico: "royal/crest.png", crown: ["headwear100003", "headwear100103"] },
-  duke: { m: "Duke", f: "Duchess", pay: 2e6, fame: 78, ico: "royal/crown.png", crown: ["headwear100002", "headwear100102"] },
-  prince: { m: "Prince", f: "Princess", pay: 45e5, fame: 88, ico: "royal/crown.png", crown: ["headwear100002", "headwear100102"] },
-  monarch: { m: "King", f: "Queen", pay: 1e7, fame: 96, ico: "royal/monarch.png", crown: ["headwear100001", "headwear100101"] },
+  baron: { m: FL_I18N.L("SETUP_AND_BARON"), f: FL_I18N.L("SETUP_AND_BARONESS"), pay: 15e4, fame: 55, ico: "royal/crest.png", crown: ["headwear100003", "headwear100103"] },
+  viscount: { m: FL_I18N.L("SETUP_AND_VISCOUNT"), f: FL_I18N.L("SETUP_AND_VISCOUNTESS"), pay: 3e5, fame: 60, ico: "royal/crest.png", crown: ["headwear100003", "headwear100103"] },
+  earl: { m: FL_I18N.L("SETUP_AND_EARL"), f: FL_I18N.L("SETUP_AND_COUNTESS"), pay: 6e5, fame: 65, ico: "royal/crest.png", crown: ["headwear100003", "headwear100103"] },
+  marquess: { m: FL_I18N.L("SETUP_AND_MARQUESS"), f: FL_I18N.L("SETUP_AND_MARCHIONESS"), pay: 1e6, fame: 70, ico: "royal/crest.png", crown: ["headwear100003", "headwear100103"] },
+  duke: { m: FL_I18N.L("SETUP_AND_DUKE"), f: FL_I18N.L("SETUP_AND_DUCHESS"), pay: 2e6, fame: 78, ico: "royal/crown.png", crown: ["headwear100002", "headwear100102"] },
+  prince: { m: FL_I18N.L("SETUP_AND_PRINCE"), f: FL_I18N.L("SETUP_AND_PRINCESS"), pay: 45e5, fame: 88, ico: "royal/crown.png", crown: ["headwear100002", "headwear100102"] },
+  monarch: { m: FL_I18N.L("SETUP_AND_KING"), f: FL_I18N.L("SETUP_AND_QUEEN"), pay: 1e7, fame: 96, ico: "royal/monarch.png", crown: ["headwear100001", "headwear100101"] },
 };
 const ROY_ORDER = Object.keys(ROY_RANKS);
 
@@ -592,38 +592,8 @@ function royWord(rank, gender) {
 // 6. CURRENCIES
 // =====================================================================================================
 
-/** Money symbol for each country code. Countries not listed use "$". */
-const CURRENCY = {
-  // Latin America, the Caribbean and the remaining countries: local symbol instead of "$"
-  us: "$", ca: "C$", mx: "MX$", ar: "AR$", cl: "CL$", co: "COL$", pe: "S/", uy: "$U",
-  py: "₲", bo: "Bs ", ve: "Bs.S ", ec: "US$", do: "RD$", cu: "CUP$", pr: "US$", gt: "Q",
-  ni: "C$", cr: "₡", pa: "B/.", sv: "US$", ht: "G ", jm: "J$", bs: "B$", bz: "BZ$",
-  gy: "G$", aw: "Afl ", au: "A$", nz: "NZ$", hk: "HK$", sg: "S$", tw: "NT$", mn: "₮",
-  kz: "₸", ge: "₾", rs: "din ", lb: "LBP ", sy: "SYP ", iq: "IQD ", ir: "IRR ", af: "Af ",
-  ao: "Kz ", cd: "FC ", dj: "Fdj ", dz: "DA ", et: "Br ", tn: "DT ", ug: "USh ", zw: "Z$",
-  ws: "T$", pg: "K ", gb: "£", jp: "¥", cn: "¥", in: "₹", kr: "₩", ru: "₽",
-  ng: "₦", ph: "₱", tr: "₺", il: "₪", ua: "₴", vn: "₫", th: "฿", br: "R$",
-  za: "R", ch: "CHF ", se: "kr ", no: "kr ", dk: "kr ", is: "kr ", pl: "zł ", cz: "Kč ",
-  hu: "Ft ", ro: "lei ", eg: "E£", sa: "SR ", ae: "AED ", qa: "QR ", kw: "KD ", id: "Rp ",
-  my: "RM ", pk: "₨", bd: "৳", lk: "Rs ", np: "Rs ", ke: "KSh ", gh: "₵", ma: "MAD ",
-  jo: "JD ", ag: "EC$", al: "L ", am: "֏", az: "₼", ba: "KM ", bb: "Bds$", bf: "FCFA ",
-  bg: "лв ", bh: "BD ", bi: "FBu ", bj: "FCFA ", bn: "B$", bt: "Nu ", bw: "P ", by: "Br ",
-  cf: "FCFA ", cg: "FCFA ", ci: "FCFA ", cm: "FCFA ", cv: "CVE ", dm: "EC$", er: "Nfk ", fj: "FJ$",
-  fm: "$", ga: "FCFA ", gd: "EC$", gm: "D ", gn: "FG ", gq: "FCFA ", gw: "FCFA ", hn: "L ",
-  kg: "som ", kh: "៛", ki: "A$", km: "CF ", kn: "EC$", kp: "₩", la: "₭", lc: "EC$",
-  li: "CHF ", lr: "L$", ls: "L ", ly: "LD ", md: "L ", mg: "Ar ", mh: "$", mk: "ден ",
-  ml: "FCFA ", mm: "K ", mr: "UM ", mu: "Rs ", mv: "Rf ", mw: "MK ", mz: "MT ", na: "N$",
-  ne: "FCFA ", nr: "$", om: "OMR ", ps: "₪", pw: "$", rw: "RWF ", sb: "SI$", sc: "SR ",
-  sd: "SDG ", sl: "Le ", sn: "FCFA ", so: "Sh ", sr: "SRD ", ss: "SSP ", st: "Db ", sz: "E ",
-  td: "FCFA ", tg: "FCFA ", tj: "SM ", tl: "$", tm: "TMT ", to: "T$", tt: "TT$", tv: "A$",
-  tz: "TSh ", uz: "som ", vc: "EC$", vu: "VT ", ye: "YR ", zm: "ZK ",
-  // the euro countries
-  ...Object.fromEntries(
-    "at be cy de ee es fi fr gr hr ie it lt lu lv mt nl pt si sk ad mc sm va me xk"
-      .split(" ")
-      .map((code) => [code, "€"]),
-  ),
-};
+/** Money symbol for each country code (money.symbol in unsorted/country.js). Countries without one use "$". */
+const CURRENCY = window.COUNTRY_DATA.symbol;
 
 /** The money symbol of the country you live in. */
 function cur() {
@@ -878,7 +848,7 @@ function renderStats() {
 
   if (typeof bankWatch == "function") bankWatch();
   const balanceLabel = document.querySelector("#money + .lbl");
-  if (balanceLabel) balanceLabel.textContent = state.era === "1800s" ? "Savings" : "Bank Balance";
+  if (balanceLabel) balanceLabel.textContent = state.era === "1800s" ? FL_I18N.L("SETUP_AND_SAVINGS") : L("SETUP_AND_BANK_BALANCE");
 
   stats.innerHTML = "";
   for (const [name, value] of Object.entries(state.stats)) {
@@ -902,9 +872,9 @@ function renderStats() {
       const insanity = Math.round(mind.ins);
       stats.insertAdjacentHTML(
         "beforeend",
-        statLabel("Mental Health", statIcon("Mental Health", mentalHealth), mentalHealth < 13) +
+        statLabel(L("SETUP_AND_MENTAL_HEALTH"), statIcon(L("SETUP_AND_MENTAL_HEALTH"), mentalHealth), mentalHealth < 13) +
           statBar(mentalHealth, statLevelClass(mentalHealth)) +
-          statLabel("Insanity", statIcon("Insanity", insanity), insanity >= 70) +
+          statLabel(FL_I18N.L("SETUP_AND_INSANITY"), statIcon(FL_I18N.L("SETUP_AND_INSANITY"), insanity), insanity >= 70) +
           statBar(insanity, "insane"),
       );
     }
@@ -917,7 +887,8 @@ function renderStats() {
     const fame = Math.min(100, Math.max(state.art.fame, (ftOn() && state.fameFloor) || 0));
     stats.insertAdjacentHTML(
       "beforeend",
-      `<div class="stat-l">Fame<span class="e"><img src="stat-emoji/star.png" alt="" style="width:24px;height:24px;vertical-align:middle"></span></div>\n         ${statBar(
+      `<div class="stat-l">${FL_I18N.L("SETUP_AND_FAME")}<span class="e"><img src="stat-emoji/star.png" alt="" style="width:24px;height:24px;vertical-align:middle"></span></div>
+         ${statBar(
         fame,
         "fame",
       )}`,
@@ -929,7 +900,7 @@ function renderStats() {
     const respect = Math.round(Math.max(0, Math.min(100, state.respect ?? 40)));
     stats.insertAdjacentHTML(
       "beforeend",
-      `<div class="stat-l">Respect<span class="e"><img src="emoji/1f3a9.png" alt="" style="width:24px;height:24px;vertical-align:middle"></span></div>${statBar(respect, "fame")}`,
+      `<div class="stat-l">${FL_I18N.L("SETUP_AND_RESPECT")}<span class="e"><img src="emoji/1f3a9.png" alt="" style="width:24px;height:24px;vertical-align:middle"></span></div>${statBar(respect, "fame")}`,
     );
   }
 
@@ -1027,7 +998,7 @@ document.getElementById("ageBtn").addEventListener("click", () => {
   if (window.FL_VISIT_COUNTRY && packOn("game-features-v2")) window.FL_VISIT_COUNTRY._yearTick();
   log.insertAdjacentHTML(
     "beforeend",
-    `<div class="year"><h3>Age: ${state.age} years<span class="yr"> (${state.birthYear + state.age})</span></h3></div>`,
+    `<div class="year"><h3>${FL_I18N.L("SETUP_AND_AGE_YEARS", { AGE: state.age })}<span class="yr"> (${state.birthYear + state.age})</span></h3></div>`,
   );
   for (const stat in state.stats) {
     const change = STAT_DRIFT[stat] ? STAT_DRIFT[stat](state.age, state.stats[stat]) : Math.floor(3 * Math.random()) - 1;
@@ -1050,7 +1021,7 @@ function show(title, text) {
 
 function comingSoon() {
   // [mod] it used to say "Error / Error": it is a placeholder, not a failure
-  notice("Coming soon", "This isn't available yet. Check back later!", null, true);
+  notice(L("SETUP_AND_COMING_SOON"), L("SETUP_AND_THIS_ISN_T_AVAILABLE_YET"), null, true);
 }
 window.comingSoon = comingSoon;
 
@@ -1111,153 +1082,153 @@ const randomLook = (gender = "m", age = 0, country = null, city = null) =>
 const BIRTH_TRAITS = [
   {
     id: "rhnull",
-    name: "Rh-null Blood",
+    name: L("SETUP_AND_RH_NULL_BLOOD"),
     col: "#d32f2f",
     h: 90,
     base: 0.05,
     pass: 0.05,
-    old: "strange blood",
-    desc: '"Golden blood": missing every Rh antigen. Fewer than 50 people on Earth have it, and they can only get blood from another Rh-null donor.',
-    born: 'I was born with Rh-null "golden blood", one of the rarest blood types on Earth.',
+    old: L("SETUP_AND_STRANGE_BLOOD"),
+    desc: L("SETUP_AND_GOLDEN_BLOOD_MISSING_EVERY_RH"),
+    born: L("SETUP_AND_I_WAS_BORN_WITH_RH"),
     life: [
-      "banked a supply of blood in case a transfusion was ever needed",
-      "got letters from scientists all over the world asking for a sample",
-      "stayed extra careful, knowing almost no donor on Earth could help",
+      L("SETUP_AND_BANKED_A_SUPPLY_OF_BLOOD"),
+      L("SETUP_AND_GOT_LETTERS_FROM_SCIENTISTS_ALL"),
+      L("SETUP_AND_STAYED_EXTRA_CAREFUL_KNOWING_ALMOST"),
     ],
   },
   {
     id: "heterochromia",
-    name: "Heterochromia",
+    name: FL_I18N.L("SETUP_AND_HETEROCHROMIA"),
     col: "#3f7fbf",
     h: 60,
     base: 0.05,
     pass: 0.05,
-    old: "odd eyes",
+    old: L("SETUP_AND_ODD_EYES"),
     fx: { Looks: 5 },
-    desc: "Two different colored eyes.",
-    born: "I was born with heterochromia: my eyes are two different colors.",
+    desc: L("SETUP_AND_TWO_DIFFERENT_COLORED_EYES"),
+    born: L("SETUP_AND_I_WAS_BORN_WITH_HETEROCHROMIA"),
     life: [
-      "got asked about the two-colored eyes by almost everyone",
-      "heard again and again that the eyes were the best feature",
-      'got nicknamed "Odd Eyes" at school',
+      L("SETUP_AND_GOT_ASKED_ABOUT_THE_TWO"),
+      L("SETUP_AND_HEARD_AGAIN_AND_AGAIN_THAT"),
+      L("SETUP_AND_GOT_NICKNAMED_ODD_EYES_AT"),
     ],
   },
   {
     id: "supertaster",
-    name: "Super Taster",
+    name: L("SETUP_AND_SUPER_TASTER"),
     col: "#e91e63",
     h: 70,
     base: 0.05,
     pass: 0.05,
-    old: "a picky palate",
-    desc: "Extra taste buds: bitter foods like coffee, broccoli and dark chocolate taste far stronger than they do for everyone else.",
-    born: "I was born a super taster: flavors hit me much harder than other people.",
+    old: L("SETUP_AND_A_PICKY_PALATE"),
+    desc: L("SETUP_AND_EXTRA_TASTE_BUDS_BITTER_FOODS"),
+    born: L("SETUP_AND_I_WAS_BORN_A_SUPER"),
     life: [
-      "could never stand broccoli, no matter how it was cooked",
-      "became the best cook in the family",
-      "could taste one wrong ingredient in any dish",
+      L("SETUP_AND_COULD_NEVER_STAND_BROCCOLI_NO"),
+      L("SETUP_AND_BECAME_THE_BEST_COOK_IN"),
+      L("SETUP_AND_COULD_TASTE_ONE_WRONG_INGREDIENT"),
     ],
   },
   {
     id: "chimera",
-    name: "Chimera Body",
+    name: L("SETUP_AND_CHIMERA_BODY"),
     col: "#8e24aa",
     h: 5,
     base: 0.01,
     pass: 0.04,
-    old: "a monstrous birth",
-    desc: "Two sets of DNA in one body, from twin embryos that fused before birth. Here it shows as a second head.",
-    born: "I was born a chimera: two sets of DNA in one body, and two heads.",
+    old: L("SETUP_AND_A_MONSTROUS_BIRTH"),
+    desc: L("SETUP_AND_TWO_SETS_OF_DNA_IN"),
+    born: L("SETUP_AND_I_WAS_BORN_A_CHIMERA"),
     life: [
-      "turned heads everywhere (with both heads)",
-      "had doctors writing papers about the case",
-      "got into more arguments with the other head than with anyone else",
+      L("SETUP_AND_TURNED_HEADS_EVERYWHERE_WITH_BOTH"),
+      L("SETUP_AND_HAD_DOCTORS_WRITING_PAPERS_ABOUT"),
+      L("SETUP_AND_GOT_INTO_MORE_ARGUMENTS_WITH"),
     ],
   },
   {
     id: "lrp5",
-    name: "LRP5 Super Bones",
+    name: L("SETUP_AND_LRP5_SUPER_BONES"),
     col: "#5c6bc0",
     h: 50,
     base: 0.05,
     pass: 0.05,
-    old: "iron bones",
+    old: L("SETUP_AND_IRON_BONES"),
     fx: { Health: 10 },
-    desc: "A rare LRP5 gene mutation that makes bones extremely dense and almost impossible to break.",
-    born: "I was born with the LRP5 gene: my bones are almost unbreakable.",
+    desc: L("SETUP_AND_A_RARE_LRP5_GENE_MUTATION"),
+    born: L("SETUP_AND_I_WAS_BORN_WITH_THE"),
     life: [
-      "walked away from a fall that should have broken every bone",
-      "never broke a single bone, ever",
-      "kept sinking straight to the bottom of the swimming pool",
+      L("SETUP_AND_WALKED_AWAY_FROM_A_FALL"),
+      L("SETUP_AND_NEVER_BROKE_A_SINGLE_BONE"),
+      L("SETUP_AND_KEPT_SINKING_STRAIGHT_TO_THE"),
     ],
   },
   {
     id: "hypertrichosis",
-    name: "Werewolf Syndrome",
+    name: L("SETUP_AND_WEREWOLF_SYNDROME"),
     col: "#795548",
     h: 50,
     base: 0.05,
     pass: 0.05,
-    old: "the wolf-man curse",
+    old: L("SETUP_AND_THE_WOLF_MAN_CURSE"),
     fx: { Looks: -15 },
-    desc: "Hypertrichosis: thick hair grows all over the face and body.",
-    born: "I was born with werewolf syndrome: hair covers my whole face.",
+    desc: L("SETUP_AND_HYPERTRICHOSIS_THICK_HAIR_GROWS_ALL"),
+    born: L("SETUP_AND_I_WAS_BORN_WITH_WEREWOLF"),
     life: [
-      "got stared at in the street every single day",
-      "got offered a job in a travelling circus",
-      "learned to laugh along with the werewolf jokes",
+      L("SETUP_AND_GOT_STARED_AT_IN_THE"),
+      L("SETUP_AND_GOT_OFFERED_A_JOB_IN"),
+      L("SETUP_AND_LEARNED_TO_LAUGH_ALONG_WITH"),
     ],
   },
   {
     id: "hivimmune",
-    name: "HIV Immunity",
+    name: L("SETUP_AND_HIV_IMMUNITY"),
     col: "#1e88e5",
     h: 90,
     base: 0.05,
     pass: 0.05,
-    old: "a lucky constitution",
+    old: L("SETUP_AND_A_LUCKY_CONSTITUTION"),
     fx: { Health: 3 },
-    desc: "Two copies of the CCR5-Δ32 gene, which blocks the main way HIV gets into cells.",
-    born: "I was born with two copies of CCR5-Δ32: I'm naturally immune to HIV.",
+    desc: L("SETUP_AND_TWO_COPIES_OF_THE_CCR5"),
+    born: L("SETUP_AND_I_WAS_BORN_WITH_TWO"),
     life: [
-      "got asked to help with HIV research",
-      "got a letter from a lab asking for a blood sample",
-      "stayed healthy through epidemics that hit everyone else",
+      L("SETUP_AND_GOT_ASKED_TO_HELP_WITH"),
+      L("SETUP_AND_GOT_A_LETTER_FROM_A"),
+      L("SETUP_AND_STAYED_HEALTHY_THROUGH_EPIDEMICS_THAT"),
     ],
   },
   {
     id: "tetrachromacy",
-    name: "Tetrachromacy",
+    name: FL_I18N.L("SETUP_AND_TETRACHROMACY"),
     col: "#00acc1",
     h: 60,
     base: 0.05,
     pass: 0.05,
-    old: "a painter's eye",
+    old: L("SETUP_AND_A_PAINTER_S_EYE"),
     fOnly: 1,
     fx: { Smarts: 3 },
-    desc: "A fourth kind of color cone in the eyes: sees up to 100 times more colors than most people. Almost always women.",
-    born: "I was born a tetrachromat: I can see colors other people can't.",
+    desc: L("SETUP_AND_A_FOURTH_KIND_OF_COLOR"),
+    born: L("SETUP_AND_I_WAS_BORN_A_TETRACHROMAT"),
     life: [
-      "could tell apart colors nobody else could see",
-      'painted with colors people called "impossible"',
-      "won every argument about what color something was",
+      L("SETUP_AND_COULD_TELL_APART_COLORS_NOBODY"),
+      L("SETUP_AND_PAINTED_WITH_COLORS_PEOPLE_CALLED"),
+      L("SETUP_AND_WON_EVERY_ARGUMENT_ABOUT_WHAT"),
     ],
   },
   {
     id: "dec2",
-    name: "DEC2 Short Sleeper",
+    name: L("SETUP_AND_DEC2_SHORT_SLEEPER"),
     col: "#3949ab",
     h: 80,
     base: 0.05,
     pass: 0.05,
-    old: "a restless sleeper",
+    old: L("SETUP_AND_A_RESTLESS_SLEEPER"),
     fx: { Smarts: 5 },
-    desc: "A DEC2 gene mutation that means feeling fully rested after only 4–6 hours of sleep.",
-    born: "I was born with the DEC2 gene: I only need about 5 hours of sleep.",
+    desc: L("SETUP_AND_A_DEC2_GENE_MUTATION_THAT"),
+    born: L("SETUP_AND_I_WAS_BORN_WITH_THE_2"),
     life: [
-      "got up before everyone else and went to bed after them",
-      "got twice as much done as everyone else",
-      "used the extra hours to read every book in the house",
+      L("SETUP_AND_GOT_UP_BEFORE_EVERYONE_ELSE"),
+      L("SETUP_AND_GOT_TWICE_AS_MUCH_DONE"),
+      L("SETUP_AND_USED_THE_EXTRA_HOURS_TO"),
     ],
   },
 ];
@@ -1267,10 +1238,10 @@ const BT = Object.fromEntries(BIRTH_TRAITS.map((trait) => [trait.id, trait]));
 
 /** Talents you can be born with (picked on the start screen): name, icon, and stat bonuses at birth. */
 const TALENTS = {
-  acting: { name: "Acting", ico: "talent/acting.png", fx: { Looks: 5, Happiness: 5 } },
-  crime: { name: "Crime", ico: "talent/crime.png", fx: { Smarts: 3 } },
-  dealing: { name: "Dealing", ico: "talent/dealing.png", fx: { Smarts: 3 } },
-  modeling: { name: "Modeling", ico: "talent/modeling.png", fx: { Looks: 15 } },
-  music: { name: "Music", ico: "talent/music.png", fx: { Happiness: 8, Smarts: 4 } },
-  sports: { name: "Sports", ico: "talent/sports.png", fx: { Health: 12 } },
+  acting: { name: FL_I18N.L("SETUP_AND_ACTING"), ico: "talent/acting.png", fx: { Looks: 5, Happiness: 5 } },
+  crime: { name: FL_I18N.L("SETUP_AND_CRIME"), ico: "talent/crime.png", fx: { Smarts: 3 } },
+  dealing: { name: FL_I18N.L("SETUP_AND_DEALING"), ico: "talent/dealing.png", fx: { Smarts: 3 } },
+  modeling: { name: FL_I18N.L("SETUP_AND_MODELING"), ico: "talent/modeling.png", fx: { Looks: 15 } },
+  music: { name: FL_I18N.L("KID_EVENTS_MUSIC"), ico: "talent/music.png", fx: { Happiness: 8, Smarts: 4 } },
+  sports: { name: FL_I18N.L("KID_EVENTS_SPORTS"), ico: "talent/sports.png", fx: { Health: 12 } },
 };

@@ -80,7 +80,7 @@
       autoOff.add(id);
       for (const node of r.nodes) {
         if (!node.isConnected) continue;
-        const marker = document.createComment("mod off");
+        const marker = document.createComment(L("MOD_SWITCH_MOD_OFF"));
         node.replaceWith(marker);
         r.hidden.push([marker, node]);
       }
@@ -203,7 +203,7 @@
     if (document.getElementById(rowId)) return;
     let box = document.getElementById("modScreens");
     if (!box) {
-      sList.insertAdjacentHTML("afterbegin", '<div id="modScreens"><div class="sec">Mods</div></div>');
+      sList.insertAdjacentHTML("afterbegin", `<div id="modScreens"><div class="sec">${FL_I18N.L("MENUS_AND_MODS")}</div></div>`);
       box = document.getElementById("modScreens");
     }
     const holder = document.createElement("div");

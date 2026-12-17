@@ -1,0 +1,8 @@
+﻿l_italian:
+ MAIL_SCAMS_TRADE_IN_YOUR_GAMES:0 "Scambia il tuo games"
+ MAIL_SCAMS_PAYMENT_FAILED:0 "Pagamento fallito"
+ MAIL_SCAMS_INTERESTED_IN:0 "Interessato a @$W$"
+ MAIL_SCAMS_I_SOLD_MY_BANNED_ACCOUNT_2:0 "Ho venduto il mio account bannato $S$ @$I$ a $WHO$ per $USD$."
+ MAIL_SCAMS_APPEAL_YOUR_BAN:0 "Fai ricorso contro il tuo divieto?"
+ MAIL_SCAMS_YOU_REPORTED_THE_EMAIL_TO:0 "You reported the email to $S$. They ti ha ringraziato."
+ MAIL_SCAMS_MESSAGE:0 "messaggio"
