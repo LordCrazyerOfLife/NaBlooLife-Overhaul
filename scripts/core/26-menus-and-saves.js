@@ -101,7 +101,7 @@
           },
           jobpacks: () => notice("Error", "Job Packs are not available right now.", null, !0),
           themes: openThemes,
-          expansion: comingSoon,
+          expansion: openExpansions,
           lives: openPastLives,
           account: () => {
             screen.classList.remove("open"), window.blAccount && window.blAccount.open();
@@ -115,7 +115,11 @@
                 ? notice("Success", "You've successfully saved this life in this browser!", null, !0)
                 : notice(
                     "Not Saved",
-                    "This life couldn't be saved. Your browser may be blocking site storage (private mode) or it's full.",
+                    window.FL_SAVE_ERROR === "inactive"
+                      ? "This tab is paused because the game is open in another tab, so it was not saved."
+                      : window.FL_SAVE_ERROR === "locked"
+                        ? "The game is locked, so it was not saved. Unlock it and try again."
+                        : "This life couldn't be saved. Your browser may block site storage (private mode), IndexedDB may be disabled, or storage is full.",
                     null,
                     !0,
                   ),
@@ -548,145 +552,12 @@
         const e = (e, t, a, o) =>
           `<div class="row" data-mod="${e}"><img src="${t}"><div class="t"><b>${a}</b><span>${o}</span></div><img class="ck" src="${modBox(mods[e])}"></div>`;
         (sList.innerHTML =
-          '<div class="sec">Mods</div>' +
-          e(
-            "modLoader",
-            "ui/gear.png",
-            "Verified Mods &amp; Content Packs",
-            "Loads them and adds their screens to the Main Menu. Changing this takes effect after a reload",
-          ) +
-          '<div class="sec">Heirlooms</div>' +
-          e(
-            "keepHeirloom",
-            "heirloom/ui-multiPurposeHeirloomIcon.png",
-            "Keep Heirloom Button",
-            "The Find Heirloom button stays there and never goes away",
-          ) +
           '<div class="sec">Gambling</div>' +
           e(
             "goldenNeko",
             "casino/neko.png",
             "Golden Neko Statue",
             "Luck at gambling: 20% bigger casino and horse race winnings, and luckier blackjack hits",
-          ) +
-          '<div class="sec">Jobs</div>' +
-          e(
-            "expandedJobs",
-            "emoji/1f354.png",
-            "Expanded Job Pack",
-            "Restaurant Jobs & Big Employers in Occupation",
-          ) +
-          e(
-            "painting",
-            "art/ui-palette.png",
-            "Painting",
-            "Paint, exhibit and sell your art from Occupation and School. Win fans and unlock Fame",
-          ) +
-          e(
-            "strictMajors",
-            "edu/university.png",
-            "Strict Majors",
-            "Degree jobs only accept their main major (e.g. Accountant = Accounting), not the alternative majors players have reported",
-          ) +
-          e(
-            "easyJobs",
-            "emoji/1f4bc.png",
-            "Skip Job Requirements",
-            "Apply for any job without the right degree, major, experience or rank (the old behavior)",
-          ) +
-          '<div class="sec">Cars</div>' +
-          e(
-            "accurateCars",
-            "cars/suv-red.png",
-            "Accurate Car Prices",
-            "Real-world prices for every car; worn-out cars sell for less",
-          ) +
-          e(
-            "extendedCars",
-            "cars/tesla-model-s.png",
-            "Extended Cars",
-            "Adds custom cars like the Tesla Model S and Cybertruck to the dealerships",
-          ) +
-          '<div class="sec">Life Story</div>' +
-          e(
-            "showYear",
-            "emoji/1f4c5.png",
-            "Show Year",
-            'Show the calendar year next to your age, e.g. "Age: 5 years (2019)"',
-          ) +
-          '<div class="sec">Family</div>' +
-          e(
-            "extFamily",
-            "emoji/1f46a.png",
-            "Extended Family",
-            "Grandparents, aunts, uncles & cousins + 150 family events",
-          ) +
-          e(
-            "familyTree",
-            "emoji/1f333.png",
-            "Family Tree",
-            "View Family Tree in Assets: your bloodline back 5 generations, with a famous ancestor",
-          ) +
-          e(
-            "lateAncestors",
-            "ui/skull-and-bones.png",
-            "Ancestors",
-            "Show your late great-ancestors from the Family Tree under Late Relationships in Relationships",
-          ) +
-          e(
-            "famousLife",
-            "emoji/1f31f.png",
-            "Be Born Into a Famous Life",
-            "Your parents & relatives can be celebrities (even megastars): their fame fills your Fame bar (up to 100%) and brings you followers every year",
-          ) +
-          e(
-            "birthTraits",
-            "genes/heterochromia.png",
-            "Birth Traits",
-            "Be born with rare genes like heterochromia, werewolf syndrome or two heads. They run in families, and Custom Life lets you pick them",
-          ) +
-          e(
-            "showMoney",
-            "act/lottery.png",
-            "Show Their Money",
-            "Profiles show exactly how much money each person has",
-          ) +
-          e(
-            "unlimitedGive",
-            "rel/givemoney.png",
-            "Unlimited Give Money",
-            "Give Money has no $10,000 cap. Give anyone as much as you have",
-          ) +
-          e(
-            "infiniteLovers",
-            "love/date.png",
-            "Infinite Lovers",
-            "Date as many people as you want at once, with no limit. Your partner never finds out!",
-          ) +
-          '<div class="sec">Military</div>' +
-          e(
-            "militaryExpanded",
-            "mil/x-combat-helmet.png",
-            "Military Expanded",
-            "MOS careers (sniper, medic, pilot…), Special Forces selection, wars, real medals and rank insignia",
-          ) +
-          e(
-            "battleScars",
-            "emoji/1fa79.png",
-            "Battle Scars",
-            "With Military Expanded, some Army & Marines soldiers have scars or an eye patch",
-          ) +
-          e(
-            "warReunion",
-            "mil/medal-military.png",
-            "War Reunions",
-            "Veterans get invited to war reunions decades after they served",
-          ) +
-          e(
-            "showMedals",
-            "mil/medal-first.png",
-            "Medals in Assets",
-            "Show every military medal you have earned in your Assets tab",
           ) +
           (WS_SHOW_PAPAL
             ? '<div class="sec">Religion</div>' +
@@ -698,7 +569,6 @@
               )
             : "") +
           '<div class="sec">Crime</div>' +
-          e("crimeDrugs", "crime/pill.png", "Sell Drugs", "Adds Sell Drugs to Activities → Crime") +
           e(
             "infiniteGTA",
             "crime/car-front.png",
@@ -716,88 +586,6 @@
             "prison/gavel.png",
             "Always Win in Court",
             "Every court case ends in Not Guilty, no matter your lawyer or your plea.",
-          ) +
-          e(
-            "infamousKillers",
-            "emoji/1f4f0.png",
-            "Infamous Killers",
-            "Going to prison for murder makes you famous. More kills means more fame: a huge count stays at 100% for years, then slowly fades but never fully goes away",
-          ) +
-          '<div class="sec">Difficulty</div>' +
-          e(
-            "hardMoney",
-            "emoji/1f4b0.png",
-            "Harder Money",
-            "Income from jobs, crime, businesses and careers is about 35% lower. Turn off for the original easy economy.",
-          ) +
-          '<div class="sec">Pets</div>' +
-          e(
-            "exoticMarket",
-            "pets/ui-exoticpet.png",
-            "Exotic Animal Market",
-            "See every exotic animal at once, with real-world prices (Activities → Pets)",
-          ) +
-          e(
-            "petDiseases",
-            "pets/ui-vet.png",
-            "Expanded Pet Diseases",
-            "Over 100 species-specific illnesses for dogs, cats, small mammals, birds, reptiles, fish, horses and exotics (BitLife's own 6 pet illnesses are always on)",
-          ) +
-          e(
-            "petSymptomPopups",
-            "emoji/1f4cb.png",
-            "Pet Symptom Alerts",
-            "When a pet shows signs of illness, a popup tells you as well as the life story",
-          ) +
-          '<div class="sec">Looks</div>' +
-          e(
-            "modHair",
-            "emoji/1f308.png",
-            "Hair Customization",
-            "Any hairstyle & color, plus rainbow and 100+ hair effects",
-          ) +
-          e(
-            "hairPack",
-            "emoji/1f487.png",
-            "Hair Pack",
-            "61 new hairstyles (hip-hop, long, short, plus afros, twists, locs and braids) in Barber Expanded",
-          ) +
-          e(
-            "gangTats",
-            "tattoo/teardrop.png",
-            "Compton Varrio Locos 38St Gang",
-            "Gang face tattoos: forehead lettering, 38th St & Street Gang cheek pieces and teardrops. Pick them in New Life → Appearance or Salon & Spa",
-          ) +
-          e(
-            "pardinosTats",
-            "tattoo/teardrop.png",
-            "Barrio Los Pardinos 13",
-            "Gang face tattoos: BLP Trece, Barrio Pardinos X3 & Got Barrio P forehead pieces, BLSP cheek pieces and teardrops",
-          ) +
-          e(
-            "bloodelTats",
-            "tattoo/teardrop.png",
-            "Bloodel Street Piru",
-            "Gang face tattoos: Bloodel Street Piru, Everybody Killa Gangstaz, WBLST & SPY BP forehead pieces, BLST Piru & Bloodel Piru cheek pieces and teardrops",
-          ) +
-          e(
-            "modSkin",
-            "emoji/270b.png",
-            "Skin Customization",
-            "Skin & eye color, plus rainbow and other effects",
-          ) +
-          e(
-            "allAccessories",
-            "emoji/1f576-fe0f.png",
-            "Unlock All Hats & Sunglasses",
-            "Wear any hat, crown or pair of glasses",
-          ) +
-          '<div class="sec">Themes</div>' +
-          e(
-            "allThemes",
-            "menu/moon-crescent.png",
-            "Unlock All Themes",
-            "Use every theme in Main Menu → Themes: Superstar, Halloween, Christmas, Famous, Rainbow and 2018 BitLife",
           ) +
           (WS_SHOW_SOURCE
             ? `<div class="sec">Make Your Own</div><a class="row" id="ghMods" href="${GITHUB_URL}" target="_blank" rel="noopener" style="text-decoration:none;height:auto;min-height:76px;padding-top:12px;padding-bottom:12px"><svg viewBox="0 0 16 16" width="38" height="38" style="flex:none;margin:0 4px"><path fill="#181717" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><div class="t"><b>Make your own mods</b><span>BitLife++ is a fully recoded version, meaning you can download the source code and put it into any AI code editor and get any option you have ever wanted in BitLife. View my source code here!</span></div>${CHEV}</a>`
@@ -1557,11 +1345,12 @@
         } catch {}
       }
       const livesDb = () =>
-          (livesDb.p ||= new Promise((e, t) => {
-            // [fix] a hung or blocked IndexedDB open used to leave the game hidden forever: give up after 5 s
+          (livesDb.p ||= new Promise((e) => {
+            // [fix] a hung or blocked IndexedDB open used to leave the game hidden forever: give up after 5 s.
+            // Resolve null on failure: dbDo then uses the localStorage fallback.
             const to = setTimeout(() => {
               livesDb.p = null;
-              t(new Error("IndexedDB timeout"));
+              e(null);
             }, 5000);
             let a;
             try {
@@ -1569,22 +1358,81 @@
             } catch (err) {
               clearTimeout(to);
               livesDb.p = null;
-              return t(err);
+              return e(null);
             }
             (a.onupgradeneeded = () => a.result.createObjectStore("lives", { keyPath: "id" })),
               (a.onsuccess = () => (clearTimeout(to), e(a.result))),
-              (a.onblocked = () => (clearTimeout(to), (livesDb.p = null), t(new Error("IndexedDB blocked")))),
-              (a.onerror = () => (clearTimeout(to), (livesDb.p = null), t(a.error)));
+              (a.onblocked = () => (clearTimeout(to), (livesDb.p = null), e(null))),
+              (a.onerror = () => (clearTimeout(to), (livesDb.p = null), e(null)));
           })),
+        // [fix] iOS / private mode can block IndexedDB. Keep lives in localStorage as a fallback
+        // so saving and loading still work (it fails with a real error when localStorage is full).
+        FB_KEY = "bitlifepp-lives-fallback",
+        fbRead = () => {
+          try {
+            const o = JSON.parse(localStorage.getItem(FB_KEY) || "{}");
+            return o && "object" == typeof o ? o : {};
+          } catch {
+            return {};
+          }
+        },
+        fbWrite = (o) => {
+          localStorage.setItem(FB_KEY, JSON.stringify(o));
+        },
+        fbDo = (e, t) =>
+          new Promise((o, n) => {
+            try {
+              const map = fbRead(),
+                r = t({
+                  get: (k) => ({ result: map[k] }),
+                  getAll: () => ({ result: Object.values(map) }),
+                  put: (v) => {
+                    // localStorage cannot store circular references (spouseOf, family links);
+                    // use the same cycle-safe JSON copy as the synchronous backup.
+                    map[v.id] = "function" == typeof backupJson ? JSON.parse(backupJson(v)) : v;
+                    fbWrite(map);
+                    return { result: v.id };
+                  },
+                  delete: (k) => {
+                    delete map[k];
+                    fbWrite(map);
+                    return {};
+                  },
+                  clear: () => {
+                    fbWrite({});
+                    return {};
+                  },
+                });
+              o(r && r.result);
+            } catch (err) {
+              n(err);
+            }
+          }),
         dbDo = (e, t) =>
-          livesDb().then(
-            (a) =>
-              new Promise((o, n) => {
-                const s = a.transaction("lives", e),
-                  r = t(s.objectStore("lives"));
-                (s.oncomplete = () => o(r && r.result)), (s.onerror = s.onabort = () => n(s.error));
-              }),
-          ),
+          livesDb().then((a) => {
+            if (!a) return fbDo(e, t);
+            return new Promise((o, n) => {
+              const s = a.transaction("lives", e),
+                r = t(s.objectStore("lives"));
+              let done = !1;
+              const to = setTimeout(() => {
+                if (done) return;
+                done = !0;
+                try {
+                  s.abort && s.abort();
+                } catch {}
+                n(new Error("IndexedDB timeout"));
+              }, 8000);
+              const fin = (fn) => (v) => {
+                if (done) return;
+                done = !0;
+                clearTimeout(to);
+                fn(v);
+              };
+              (s.oncomplete = fin(() => o(r && r.result))),
+                (s.onerror = s.onabort = fin(() => n(s.error || new Error("IndexedDB error"))));
+            });
+          }),
         livesIndex = () => {
           try {
             return JSON.parse(localStorage.getItem(LIVES_INDEX) || "[]");
@@ -1660,41 +1508,128 @@
             (state.family || []).length,
             (state.props || []).length,
             (state.lovers || []).length,
-            (state.metals || []).length,
+            (state.medals || []).length,
             state.first,
             state.country,
           ].join("|");
         },
         lastSig = {};
+      // JSON-safe copy for the localStorage backup. IndexedDB keeps the full structured
+      // clone (it supports cycles); JSON drops circular back-references instead of failing.
+      const backupJson = (root) => {
+        const stack = [];
+        const walk = (v) => {
+          if (v === null || "object" != typeof v) return v;
+          if (v instanceof Date) return v;
+          if (stack.includes(v)) return;
+          if (v instanceof Set) {
+            const arr = [];
+            stack.push(v);
+            for (const x of v) arr.push(walk(x));
+            stack.pop();
+            return { __flSet: arr };
+          }
+          if (v instanceof Map) {
+            const arr = [];
+            stack.push(v);
+            for (const [k, val] of v) arr.push([walk(k), walk(val)]);
+            stack.pop();
+            return { __flMap: arr };
+          }
+          if (Array.isArray(v)) {
+            const a = [];
+            stack.push(v);
+            for (const x of v) {
+              const d = walk(x);
+              a.push(d === void 0 ? null : d);
+            }
+            stack.pop();
+            return a;
+          }
+          const c = {};
+          stack.push(v);
+          for (const k of Object.keys(v)) {
+            const d = walk(v[k]);
+            if (d !== void 0) c[k] = d;
+          }
+          stack.pop();
+          return c;
+        };
+        return JSON.stringify(walk(root));
+      };
       function saveLife() {
-        return !lifeLive ||
-          !state.lifeId ||
-          window.blTabInactive ||
-          (window.blAccount && window.blAccount.locked)
-          ? Promise.resolve(!1)
-          : (saving = (saving || Promise.resolve())
-              .then(() => {
-                const e = lifeSig(),
-                  t = livesIndex().find((e) => e.id === state.lifeId),
-                  a = lifeSummary();
-                lastSig[state.lifeId] === e && t && t.savedAt && (a.savedAt = t.savedAt),
-                  (lastSig[state.lifeId] = e);
-                const o = {
-                  id: state.lifeId,
-                  state: lifeCopy(state),
-                  log: log.innerHTML,
-                  mods: { ...mods },
+        if (!lifeLive || !state.lifeId || window.blTabInactive || (window.blAccount && window.blAccount.locked)) {
+          window.FL_SAVE_ERROR = window.blTabInactive
+            ? "inactive"
+            : window.blAccount && window.blAccount.locked
+              ? "locked"
+              : "nolife";
+          window.FL_SAVE_ERROR_MSG = "";
+          return Promise.resolve(!1);
+        }
+        return (saving = (saving || Promise.resolve())
+          .then(() => {
+            const e = lifeSig(),
+              t = livesIndex().find((e) => e.id === state.lifeId),
+              a = lifeSummary(),
+              stamp = Date.now();
+            lastSig[state.lifeId] === e && t && t.savedAt && (a.savedAt = t.savedAt);
+            if (!a.savedAt) a.savedAt = stamp;
+            lastSig[state.lifeId] = e;
+            const o = {
+              id: state.lifeId,
+              state: lifeCopy(state),
+              log: log.innerHTML,
+              mods: { ...mods },
+              modsV: 4,
+              ach: [...achSeen],
+              surname: SURNAME,
+              summary: a,
+            };
+            // [fix] iOS can suspend the app while an IndexedDB write is still pending.
+            // Keep a synchronous localStorage copy first; a failed save removes it again.
+            let backedUp = !1;
+            try {
+              localStorage.setItem(
+                "bitlifepp-last-save",
+                backupJson({
+                  id: o.id,
+                  savedAt: stamp,
+                  state: o.state,
+                  log: o.log,
+                  mods: o.mods,
                   modsV: 4,
-                  ach: [...achSeen],
-                  surname: SURNAME,
+                  ach: o.ach,
+                  surname: o.surname,
                   summary: a,
-                };
-                return dbDo("readwrite", (e) => e.put(o)).then(() => {
-                  const e = livesIndex().filter((e) => e.id !== o.id);
-                  return e.unshift(o.summary), setLivesIndex(e), !0;
-                });
-              })
-              .catch((e) => (console.warn("Could not save this life", e), !1)));
+                }),
+              );
+              backedUp = !0;
+            } catch {}
+            const dropBackup = () => {
+              if (!backedUp) return;
+              try {
+                const b = JSON.parse(localStorage.getItem("bitlifepp-last-save") || "null");
+                if (b && b.id === o.id && b.savedAt === stamp) localStorage.removeItem("bitlifepp-last-save");
+              } catch {}
+            };
+            return dbDo("readwrite", (e) => e.put(o)).then(
+              () => {
+                const e = livesIndex().filter((e) => e.id !== o.id);
+                return e.unshift(o.summary), setLivesIndex(e), (window.FL_SAVE_ERROR = null), (window.FL_SAVE_ERROR_MSG = ""), (window.FL_SAVE_AT = stamp), !0;
+              },
+              (err) => {
+                dropBackup();
+                throw err;
+              },
+            );
+          })
+          .catch((e) => {
+            console.warn("Could not save this life", e);
+            window.FL_SAVE_ERROR = (e && e.name) || "error";
+            window.FL_SAVE_ERROR_MSG = String((e && e.message) || e || "unknown error");
+            return !1;
+          }));
       }
       function startNewLife() {
         openNewLifeMenu({ closable: lifeLive && !state.dead });
@@ -1702,6 +1637,7 @@
       // [inplace] start a plain new life without reloading the page. Returns false for any case we
       // do not build here (royal, famous, heir, other species, old era): the caller then reloads.
       function startLifeHere(pick) {
+        let restore = () => {};
         try {
           const bail = (why) => (console.warn("[inplace] reload fallback:", why), !1);
           if (!pick || !pick.first) return bail("no pick");
@@ -1710,7 +1646,13 @@
           if ("function" != typeof randomLook || "undefined" == typeof BIRTH_TRAITS)
             return bail("helpers missing");
           const g = "f" === pick.g ? "f" : "m",
-            id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+            id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+            prev = { ...state },
+            prevSurname = SURNAME;
+          restore = () => {
+            for (const k of Object.keys(state)) delete state[k];
+            Object.assign(state, prev), (SURNAME = prevSurname);
+          };
           for (const k of Object.keys(state)) delete state[k];
           Object.assign(state, {
             age: 0,
@@ -1721,6 +1663,17 @@
             birthGender: g,
             lifeId: id,
             stats: { Happiness: 90, Health: 100, Smarts: 40, Looks: 70 },
+            acc: { eyewear: null, headwear: null, mask: null, scar: null, patch: null },
+            mod: {
+              style: null,
+              xHair: null,
+              effect: "none",
+              color: null,
+              eyeColor: null,
+              skinColor: null,
+              eyeFx: "none",
+              skinFx: "none",
+            },
             parents: [],
             family: [],
             lovers: [],
@@ -1745,7 +1698,9 @@
               }),
               (state.look.hairCut = cut),
               delete state.look.xHair,
-              delete state.look.tats;
+              delete state.look.tats,
+              f.scar && (state.acc.scar = `scar${f.scar}`),
+              f.patch && (state.acc.patch = "patch" + (f.patch - 1));
           }
           // stats, money, body and mind
           if (pick.stats)
@@ -1785,6 +1740,14 @@
             for (const [w, v] of Object.entries(TALENTS[pick.talent].fx))
               state.stats[w] = Math.max(0, Math.min(100, state.stats[w] + v));
           }
+          // look mods chosen in the new-life picker (normally applied only at page load)
+          if (Array.isArray(pick.lookMods) && "object" == typeof mods) {
+            let changed = !1;
+            for (const x of pick.lookMods)
+              x in mods && !mods[x] && ((mods[x] = !0), (changed = !0));
+            changed && "function" == typeof saveMods && saveMods();
+            "function" == typeof lockMods && lockMods();
+          }
           // name and parents
           state.first = pick.first;
           SURNAME = pick.last || ("function" == typeof ulast ? ulast() : SURNAME);
@@ -1816,12 +1779,58 @@
               rel: 85 + Math.floor(15 * Math.random()),
             },
           ];
+          // module defaults normally created once when the page loads; a new life in place must have them too
+          state.bday = lifeBday();
+          state.jobBoard = "function" == typeof jobBoard ? jobBoard() : [];
+          state.medals = [];
+          state.friends = [];
+          state.cars = [];
+          state.social = {};
+          state.bankOpen = !1;
+          state.bankOpenedAt = null;
+          state.bankTx = [];
+          state.bankAccts = [];
+          state.art = {
+            skill: rint(0, 12),
+            fame: 0,
+            fans: 0,
+            sold: 0,
+            fameOn: !1,
+            made: {},
+            classAge: -1,
+            showAge: -1,
+          };
+          state.paintings = [];
+          state.record = 0;
+          state.petShop = null;
+          state.featSeen = new Set();
+          state.vaxAge = rnd(4, 5);
+          state.birthInfo = !0;
+          state.nextDanger = 18 + rnd(8, 20);
+          state.heirlooms = [];
+          state.listings = "function" == typeof newListings ? newListings() : [];
+          if ("function" == typeof pickR && "object" == typeof DEALER_FIRST) {
+            state.shops = {
+              bike: `${pickR(DEALER_FIRST)}'s ${state.city || COUNTRIES[state.country][1]} Bicycle Shop`,
+              race: DEALER_FORMS[2](pickR(DEALER_FIRST)),
+              jewel: `${pickR(DEALER_FIRST)}'s Jewelers`,
+              fake: `${pickR(DEALER_FIRST)} Faux Jewelry`,
+              music: `${pickR(DEALER_FIRST)} Guitar & Drum`,
+            };
+            const dn = [...DEALER_FIRST].sort(() => Math.random() - 0.5).slice(0, 2),
+              dl = pickR(DEALER_LAST);
+            state.carDealers = [`${dl} Autos`, DEALER_FORMS[1](dn[0]), DEALER_FORMS[0](dn[1])].map((e) => ({
+              name: e,
+              icon: `../dealers/${pickR(["toyota", "ford", "chevrolet", "honda"])}`,
+              stock: [],
+            }));
+          }
           // screen
           const flag = document.querySelector(".phone > .profile .pflag");
           flag && ((flag.src = `flags/${state.country}.png`), (flag.alt = countryName));
           log.innerHTML = `<div class="year"><h3>Age: 0 years<span class="yr"> (${state.birthYear})</span></h3><p>I was born a ${g === "f" ? "female" : "male"} in ${state.city}, ${countryName}.</p></div>`;
           if (!(state.first && state.country && state.look && state.stats && 2 === state.parents.length))
-            return bail("incomplete birth state");
+            return restore(), bail("incomplete birth state");
           try {
             localStorage.setItem(ACTIVE_KEY, id);
           } catch {}
@@ -1837,6 +1846,9 @@
           return !0;
         } catch (e) {
           console.warn("[inplace] could not start the life here", e);
+          try {
+            restore();
+          } catch {}
           return !1;
         }
       }
@@ -3044,8 +3056,12 @@
             h.classList.add("nl-app"),
               dragScrollX(h.querySelector(".nl-tabs")),
               dragScrollX(h.querySelector(".nl-sw"));
-            const p = h.querySelector(".nl-look canvas").getContext("2d"),
-              b = () => {
+            const p = h.querySelector(".nl-look canvas").getContext("2d");
+            let previewBusy = !1,
+              previewAgain = !1;
+            const b = () => {
+                if (previewBusy) return void (previewAgain = !0);
+                previewBusy = !0;
                 const e = ((e) => {
                     const n = { ...e, beard: ("m" === a && e.wantBeard) || 0, accRoll: 1, hatRoll: 1 };
                     n.eye2 === n.eyes && delete n.eye2,
@@ -3062,6 +3078,10 @@
                   n = JSON.stringify(t);
                 e.then((e) => {
                   JSON.stringify(t) === n && (p.clearRect(0, 0, 250, 250), p.drawImage(e, 0, 0));
+                  previewBusy = !1;
+                  if (previewAgain) (previewAgain = !1), b();
+                }).catch(() => {
+                  (previewBusy = !1), previewAgain && ((previewAgain = !1), b());
                 });
               },
               k = (e) => {

@@ -1,9 +1,10 @@
-/* NaBlooLife Verified Mods (modloader.js)
+/* NaBlooLife Mod Loader (modloader.js)
  *
  * Cargado desde game.html despues de mod-switch.js. No usa mods.js.
- * Each entry in MODS is { id, name, icon, src, desc, deps? }; `deps` load before `src`.
- * The mod files live in mod/verified-mods/. Paths are relative to unsorted/ (the <base>). To add a mod, add an entry: game.html needs no change.
+ * One screen with three tabs: Mods (verified + your mods + custom sources),
+ * Install (paste code, URL or file) and Switches (built-in game switches).
  * Choices are saved in localStorage["modloader-enabled"] (mods are on by default).
+ * User mods are managed through FL_MODS_USER (unsorted/mod-workshop.js).
  */
 (() => {
   "use strict";
@@ -20,17 +21,10 @@
       desc: "Edit career and job stats, change success and acceptance odds, skip hiring checks, and search or edit anything in your saved life. Extra tabs: cheat switches (can't die, no arrests, locked stats), money, life and age, job, a search-and-trigger list of every event, people, crime and Dexter tools, and game switches with save download.",
     },
     {
-      id: "cheat",
-      name: "Cheat Menu",
-      icon: "emoji/1f4b0.png",
-      src: "../mod/verified-mods/cheat.js?v=1",
-      desc: "Adds a small draggable button floating on screen. Tap it to open a panel of cheats: add money, set cash to $0, max or min all four stats, full heal, and age up on demand.",
-    },
-    {
       id: "displayfix",
       name: "Display Fix (Scale + Safe Area)",
       icon: "emoji/1f4cf.png",
-      src: "../mod/verified-mods/displayfix.js?v=1",
+      src: "../mod/verified-mods/displayfix.js?v=2",
       desc: "Shrinks the whole phone screen down (default 85%, edit --ui-scale in game.html's style block to adjust). Turning this off takes effect the next time NaBlooLife loads. The notch / status-bar safe-area bar is always on now, built into the page itself.",
     },
   ];
@@ -98,57 +92,178 @@
     if (on) loadOne(m);
   }
 
-  // ---------------------------------------------------------------- filas con alto flexible
+  // ---------------------------------------------------------------- helpers
+  const esc = (s) =>
+    String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const sizeLabel = (n) =>
+    n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : n >= 1024 ? Math.round(n / 1024) + " KB" : (Number(n) || 0) + " B";
+  const tabBar = (active) => {
+    const btn = (id, label) =>
+      `<button type="button" data-mltab="${id}" style="flex:1;padding:8px 6px;border:1px solid #c9d3e0;border-radius:9px;background:${
+        active === id ? "#1d3a6b" : "#fff"
+      };color:${active === id ? "#fff" : "#24313f"};font:700 13px system-ui,sans-serif">${label}</button>`;
+    return `<div style="display:flex;gap:6px;padding:8px 10px">${btn("mods", "Mods")}${btn("install", "Install")}${btn("switches", "Switches")}</div>`;
+  };
+  const checkImg = (on) => `<img class="ck" src="${modBox(on)}">`;
+
+  // ---------------------------------------------------------------- rows con alto flexible
   (() => {
     const css = document.createElement("style");
     css.textContent =
-      "[data-ml]{height:auto;min-height:76px;padding:10px 14px;align-items:flex-start}" +
-      "[data-ml] img{margin-top:2px}" +
-      "[data-ml] .ck{margin-top:2px}";
+      "[data-ml],[data-um],[data-msrc]{height:auto;min-height:76px;padding:10px 14px;align-items:flex-start}" +
+      "[data-ml] img,[data-um] img,[data-msrc] img{margin-top:2px}" +
+      "[data-ml] .ck,[data-um] .ck,[data-msrc] .ck{margin-top:2px}";
     document.head.append(css);
   })();
 
-  // ---------------------------------------------------------------- pantalla del loader (standalone, no toca el Workshop)
-  function openModLoader() {
-    typeof play === "function" && play("choice");
-    sList.innerHTML = "";
-    (sTitle.textContent = "VERIFIED MODS"), (sSub.style.display = "none");
-    (sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;"),
-      (sBack.onclick = () => (typeof openMainMenu === "function" ? openMainMenu() : screen.classList.remove("open")));
+  // ---------------------------------------------------------------- pantalla del loader
+  let origModSettings = null;
 
-    const row = (attr, m, on) =>
-      `<div class="row" ${attr}><img src="${m.icon || "ui/gear.png"}" style="object-fit:contain"><div class="t"><b>${m.name || m.src}</b>` +
-      `<span>${on ? "Enabled" : "Disabled"}${m.desc ? ` · ${m.desc}` : ""}</span></div>` +
-      `<img class="ck" src="${modBox(on)}"></div>`;
-    sList.innerHTML =
-      '<div class="mm-foot" style="padding:8px 14px; text-align:left">Switch mods on or off. It takes effect straight away.</div>' +
-      '<div class="sec">Verified Mods</div>' +
-      MODS.map((m) => row(`data-ml="${m.id}" data-mlr="1"`, m, isOn(m))).join("");
-    const click = (el, fn) =>
-      (el.onclick = () => {
+  function modsScreen() {
+    const user = window.FL_MODS_USER && FL_MODS_USER.list ? FL_MODS_USER.list() : [];
+    let html =
+      '<div class="mm-foot" style="padding:8px 14px;text-align:left">Mod Loader: switch verified mods, content packs and the mods you added. Changes apply straight away unless a line says reload.</div>' +
+      `<div class="sec">Your mods${user.length ? ` · ${user.length}` : ""}</div>`;
+    if (user.length)
+      html += user
+        .map(
+          (m) =>
+            `<div class="row" data-um="${esc(m.id)}"><img src="emoji/1f9e9.png" style="object-fit:contain"><div class="t"><b>${esc(
+              m.name || "Untitled mod",
+            )}</b><span>${m.enabled === false ? "Disabled" : "Enabled"} · ${
+              m.src ? "URL" : sizeLabel(m.size || 0) + " on this device"
+            }${m.errors ? " · check the console" : ""}</span></div>` +
+            `<span class="ms-del" data-umdel="${esc(m.id)}" style="padding:6px 10px;font-weight:700;opacity:.7">&times;</span>${checkImg(
+              m.enabled !== false,
+            )}</div>`,
+        )
+        .join("");
+    else
+      html +=
+        '<div class="row" id="mlNoUser"><div class="t"><b>No user mods yet</b><span>Open Install to paste code, load a URL or pick a .js file</span></div></div>';
+    html += `<div class="sec">Verified Mods${MODS.length ? ` · ${MODS.length}` : ""}</div>`;
+    html += MODS.map((m) => {
+      const on = isOn(m);
+      return (
+        `<div class="row" data-ml="${esc(m.id)}"><img src="${esc(m.icon || "ui/gear.png")}" style="object-fit:contain"><div class="t"><b>${esc(
+          m.name || m.src,
+        )}</b><span>${on ? "Enabled" : "Disabled"}${m.desc ? ` · ${esc(m.desc)}` : ""}</span></div>${checkImg(on)}</div>`
+      );
+    }).join("");
+    return html;
+  }
+
+  function installScreen() {
+    const row = (key, icon, title, sub) =>
+      `<div class="row" data-mw="${key}"><img src="${icon}" style="object-fit:contain"><div class="t"><b>${title}</b><span>${sub}</span></div>${
+        typeof CHEV !== "undefined" ? CHEV : ""
+      }</div>`;
+    return (
+      '<div class="mm-foot" style="padding:8px 14px;text-align:left">Install a mod on this device. It is stored in the app and can be switched off or removed from the Mods tab. Only install code from people you trust.</div>' +
+      '<div class="sec">Install a mod</div>' +
+      row("add-code", "menu/hand-writing.png", "Paste the code", "Copy a mod's .js and paste it here") +
+      row("add-url", "emoji/1f310.png", "From a URL", "Load the .js straight from a link") +
+      row("add-file", "emoji/1f4be.png", "From a file", "Pick a .js file saved on this device") +
+      '<div class="sec">Custom Mod Sources</div>' +
+      row("open-sources", "ui/gear.png", "Custom Mod Sources", "See and remove your own .js files") +
+      '<div class="mm-foot" style="padding:10px 14px;text-align:left">A mod that has a syntax error is rejected before it is saved. Mods run with the same power as the game itself.</div>'
+    );
+  }
+
+  function bindTabs() {
+    sList.querySelectorAll("[data-mltab]").forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
         typeof play === "function" && play("choice");
-        fn();
+        openModLoader(btn.getAttribute("data-mltab"));
+      };
+    });
+  }
+
+  function openModLoader(tab) {
+    tab = tab || "mods";
+    typeof play === "function" && play("choice");
+    const back = () =>
+      window.SETTINGS_UI && SETTINGS_UI.openSettings
+        ? SETTINGS_UI.openSettings()
+        : typeof openMainMenu === "function"
+          ? openMainMenu()
+          : screen.classList.remove("open");
+    if (tab === "switches" && typeof origModSettings === "function") {
+      origModSettings();
+      sTitle.textContent = "MOD LOADER";
+      sSub.style.display = "none";
+      sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;";
+      sBack.onclick = back;
+      const self = sList.querySelector('[data-mod="modLoader"]');
+      if (self) self.remove();
+      sList.insertAdjacentHTML("afterbegin", tabBar("switches"));
+      bindTabs();
+      return;
+    }
+    screen.classList.add("open");
+    sTitle.textContent = "MOD LOADER";
+    sSub.style.display = "none";
+    sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;";
+    sBack.onclick = back;
+    sList.innerHTML = tabBar(tab) + (tab === "install" ? installScreen() : modsScreen());
+    bindTabs();
+
+    const click = (el, fn) =>
+      (el.onclick = (ev) => {
+        ev.stopPropagation();
+        typeof play === "function" && play("choice");
+        fn(ev);
       });
 
-    sList.querySelectorAll("[data-ml]").forEach((el) => {
-      click(el, () => {
-        const m = MODS.find((x) => x.id === el.getAttribute("data-ml")),
-          nowOn = !isOn(m);
-        toggle(m, nowOn);
-        el.querySelector(".ck").src = modBox(nowOn);
-        const sub = el.querySelector(".t span");
-        if (sub) sub.textContent = `${nowOn ? "Enabled" : "Disabled"}${m.desc ? ` · ${m.desc}` : ""}`;
-        typeof notice === "function" &&
-          notice(
-            nowOn ? "Mod Enabled" : "Mod Disabled",
-            nowOn
-              ? `${m.name || m.src} is on.`
-              : `${m.name || m.src} is off. Changes it already made to your life, save or things on screen may stay until you reload.`,
-            null,
-            !0,
-          );
+    if (tab === "mods") {
+      // user mods: tap = on/off, × = remove
+      sList.querySelectorAll("[data-um]").forEach((el) => {
+        click(el, () => {
+          const id = el.getAttribute("data-um");
+          const m = (FL_MODS_USER.list() || []).find((x) => x.id === id);
+          if (!m) return;
+          FL_MODS_USER.setOn(id, m.enabled === false);
+          openModLoader("mods");
+        });
       });
-    });
+      sList.querySelectorAll("[data-umdel]").forEach((el) => {
+        click(el, () => {
+          FL_MODS_USER.remove(el.getAttribute("data-umdel"));
+          openModLoader("mods");
+        });
+      });
+      // verified mods
+      sList.querySelectorAll("[data-ml]").forEach((el) => {
+        click(el, () => {
+          const m = MODS.find((x) => x.id === el.getAttribute("data-ml"));
+          if (!m) return;
+          const nowOn = !isOn(m);
+          toggle(m, nowOn);
+          openModLoader("mods");
+          if (typeof notice === "function")
+            notice(
+              nowOn ? "Mod Enabled" : "Mod Disabled",
+              nowOn
+                ? `${m.name || m.src} is on.`
+                : `${m.name || m.src} is off. Changes it already made to your life, save or things on screen may stay until you reload.`,
+              null,
+              !0,
+            );
+        });
+      });
+    } else {
+      sList.querySelectorAll("[data-mw]").forEach((el) => {
+        click(el, () => {
+          const k = el.getAttribute("data-mw");
+          if (!window.FL_MODS_USER) return;
+          if (k === "add-code" && FL_MODS_USER.addCode) return FL_MODS_USER.addCode();
+          if (k === "add-url" && FL_MODS_USER.addUrl) return FL_MODS_USER.addUrl();
+          if (k === "add-file" && FL_MODS_USER.addFile) return FL_MODS_USER.addFile();
+          if (k === "open-sources" && window.MOD_SOURCES && MOD_SOURCES.open) return MOD_SOURCES.open();
+        });
+      });
+    }
     sList.scrollTop = 0;
   }
 
@@ -161,7 +276,7 @@
     openMainMenu = function () {
       const r = orig.apply(this, arguments);
       try {
-        MOD_SWITCH.menuRow("mlRow", 1, "Verified Mods", "Switch the verified mods on or off", openModLoader);
+        MOD_SWITCH.menuRow("mlRow", 1, "Mod Loader", "Mods, content packs, install and switches", () => openModLoader("mods"));
       } catch (e) {
         console.warn("[modloader] menu", e);
       }
@@ -185,6 +300,16 @@
     if (typeof mods !== "undefined" && mods && mods.modLoader === false) return;
     hookMenu();
     loadAll();
+    // the old Settings > Mod Workshop screen now opens the unified Mod Loader
+    try {
+      if (typeof openModSettings === "function") {
+        origModSettings = openModSettings;
+        openModSettings = openModLoader;
+        window.openModSettings = openModLoader;
+      }
+    } catch (e) {
+      console.warn("[modloader] openModSettings hook", e);
+    }
   }
 
   window.MOD_LOADER = {

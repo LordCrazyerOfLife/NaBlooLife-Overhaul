@@ -1188,7 +1188,7 @@
           if ("crypto" === n && c() && h() < d.BTC[0])
             return `<div class="row dis"><img src="${e(o)}" style="filter:grayscale(1)"><div class="t"><b>${a} <em>(Locked)</em></b><span>Not invented yet · Bitcoin arrives in ${d.BTC[0]}</span></div></div>`;
           const i = "bonds" === n ? t.bondHealth : "stocks" === n ? t.stockHealth : null,
-            r = t.hold.filter((e) => Z(e) === n).length;
+            r = new Set(t.hold.filter((e) => Z(e) === n).map((e) => e.id)).size;
           return `<div class="row" data-type="${n}"><img class="inv-cyc" data-cyc="${n}" src="${e(o)}"><div class="t"><b>${a}${r ? ` <em>(${r} owned)</em>` : ""}</b>${null != i ? ye("Market Health", i) : `<span>${s}</span>`}</div>${CHEV}</div>`;
         })
         .join("")),
@@ -1518,9 +1518,10 @@
   function Be(e, { lab: t, max: n, step: a, value: o, fmt: s, preview: i }) {
     e.insertAdjacentHTML(
       "beforebegin",
-      `<div class="inv-sl"><div class="lab">${t}<span id="invQty"></span></div>\n      <input type="range" id="invRange" min="0" max="${n}" step="${a}" value="${o}"${n ? "" : " disabled"}></div>\n      <div class="inv-q"><button data-q=".25">25%</button><button data-q=".5">50%</button><button data-q="1">${t.startsWith("Sell") ? "All" : "Max"}</button></div>\n      <div class="inv-cost" id="invCost"></div>`,
+      `<div class="inv-sl"><div class="lab">${t}<span id="invQty"></span></div>\n      <input type="range" id="invRange" min="0" max="${n}" step="${a}" value="${o}"${n ? "" : " disabled"}></div>\n      <div class="inv-q"><button data-q=".25">25%</button><button data-q=".5">50%</button><button data-q="1">${t.startsWith("Sell") || t.startsWith("Swap") ? "All" : "Max"}</button></div>\n      <div class="inv-cost" id="invCost"></div>`,
     );
     const r = document.getElementById("invRange"),
+      d = Math.min(12, Math.max(0, Math.ceil(-Math.log10(a || 1)) + 1)),
       c = () => {
         const e = +r.value;
         (document.getElementById("invQty").textContent = s(e)),
@@ -1534,7 +1535,10 @@
           (e.onclick = () => {
             var t;
             (r.value =
-              "1" === e.dataset.q ? n : ((t = n * +e.dataset.q), +(Math.floor(t / a + 1e-9) * a).toFixed(4))),
+              "1" === e.dataset.q
+                ? n
+                : ((t = n * +e.dataset.q),
+                  +Math.min(n, Math.max(a, Math.round(t / a) * a)).toFixed(d))),
               c();
           }),
       ),
@@ -1554,9 +1558,7 @@
     if (t.end && h() > t.end) return notice("Delisted", `${t.name} isn't traded anymore.`, Ie(o), !0);
     const d = a ? N() : r.price,
       l = state.money / d,
-      u = a || l >= 10 ? 1 : l >= 1 ? 0.1 : 0.01,
-      f = Math.max(0, +(Math.floor(l / u + 1e-9) * u).toFixed(2)),
-      y = a ? null : _(t.id)[0],
+      y = a ? null : _(t.id)[0] || _(t.id, !0)[0],
       v = a
         ? [
             ["Bond", `${t.name} (${t.term}-Yr)`],
@@ -1609,11 +1611,18 @@
                 s = a ? N() : n.sec[e.id].price,
                 i = Math.round(t * s);
               if (!t) return notice("Investing", "You didn't pick how many to buy.", Ie(o), !0);
+              if (i < 1)
+                return notice(
+                  "Investing",
+                  "That amount costs less than $1. Pick a larger amount.",
+                  Ie(o),
+                  !0,
+                );
               if (i > state.money)
                 return notice("Insufficient funds", `You can't afford that much ${e.name}.`, Ie(o), !0);
               const r = a
                 ? `${t} ${e.name}${1 === t ? "" : "s"}`
-                : `${(+(+t).toFixed(4)).toLocaleString("en-US")} ${e.tick || e.name}`;
+                : `${qty(t)} ${e.tick || e.name}`;
               iosConfirm("Confirm Purchase", `Buy ${r} for ${usd(i)}?`, () => {
                 (state.money -= i), (n.flow += i), renderStats();
                 const r = Oe(e, t, i);
@@ -1659,13 +1668,14 @@
             : null,
         ),
       );
-    const k = a ? t.name.replace(/ Bond$/, " Bonds") : t.tick || t.name;
+    const k = a ? t.name.replace(/ Bond$/, " Bonds") : t.tick || t.name,
+      ms = buySlider(l, a);
     b = Be($, {
       lab: k,
-      max: f,
-      step: u,
-      value: f ? Math.max(u, +(Math.floor(f / 2 / u) * u).toFixed(2)) : 0,
-      fmt: (e) => (u < 1 ? "" + +e.toFixed(2) : e.toLocaleString("en-US")),
+      max: ms.max,
+      step: ms.step,
+      value: ms.value,
+      fmt: ms.fmt,
       preview: (e) =>
         `<b>Cost:</b> ${usd(Math.round(e * d))}<small>${de(d)} each · ${usd(Math.max(0, state.money - Math.round(e * d)))} cash left</small>`,
     });
@@ -1673,7 +1683,7 @@
   const Pe = (e) =>
       `<table class="inv-nt">${e.map(([e, t]) => `<tr><td><b>${e}:</b> ${t}</td></tr>`).join("")}</table>`,
     je = (e, t, n) => {
-      const a = e >= 100 ? Math.round(e).toLocaleString("en-US") : +(+e).toFixed(4);
+      const a = qty(e);
       return t.kind
         ? `${a} ${t.name}${1 === e ? "" : "s"}`
         : "crypto" === t.type
@@ -1856,14 +1866,24 @@
                                       a,
                                       !0,
                                     );
-                                  const r = t >= e.units - 0.005,
-                                    c = r ? e.units : t;
+                                  const sl = unitSlider(e.units),
+                                    r = t >= sl.max - sl.step / 2,
+                                    c = r ? e.units : Math.min(t, e.units);
                                   iosConfirm(
                                     "Confirm Swap",
-                                    `Swap ${r ? "all of your" : (+(+c).toFixed(4)).toLocaleString("en-US")} ${s.tick || s.name} for ${i.tick || i.name}?`,
+                                    `Swap ${r ? "all of your" : qty(c)} ${s.tick || s.name} for ${i.tick || i.name}?`,
                                     () => {
-                                      const t = e.cost * (r ? 1 : c / e.units),
-                                        { got: d } = He(e, r ? 1 : c / e.units),
+                                      const frac = r ? 1 : c / e.units,
+                                        proceeds = Math.round(Q(e) * frac);
+                                      if (proceeds < 1)
+                                        return notice(
+                                          "Swap",
+                                          "That amount is worth less than $1. Pick a larger amount.",
+                                          a,
+                                          !0,
+                                        );
+                                      const t = e.cost * frac,
+                                        { got: d } = He(e, frac),
                                         l = 0.995 * d,
                                         u = l / o.sec[n].price,
                                         p = Oe(i, u, t, !1, !0);
@@ -1896,15 +1916,13 @@
                           "beforebegin",
                           `<label class="hr-lab">Swap into:</label><div class="hr-sel"><select id="swapTo">${i.map((e) => `<option value="${e.id}">${qe(e)}</option>`).join("")}</select></div>`,
                         );
-                        const l = Number.isInteger(+(+t.units).toFixed(6)) ? 1 : 0.01,
-                          u = 1 === l ? Math.round(t.units) : +(+t.units).toFixed(2),
-                          p = (e) => (l < 1 ? "" + +e.toFixed(2) : e.toLocaleString("en-US"));
+                        const sl = unitSlider(t.units);
                         (c = Be(d, {
                           lab: `Swap ${o.tick || o.name}`,
-                          max: u,
-                          step: l,
-                          value: u,
-                          fmt: p,
+                          max: sl.max,
+                          step: sl.step,
+                          value: sl.value,
+                          fmt: sl.fmt,
                           preview: (e) => {
                             const t = k[document.getElementById("swapTo").value],
                               n = e * s * 0.995;
@@ -1929,10 +1947,62 @@
       ev.querySelector(".jcw").classList.add("invc"),
       t.bond || r || ev.querySelector(".ev-btn").insertAdjacentHTML("beforebegin", $e(a.sec[t.id].hist));
   }
+  const qty = (v) => {
+      const n = +v || 0,
+        m = Math.abs(n);
+      if (m >= 1)
+        return m >= 100
+          ? Math.round(n).toLocaleString("en-US")
+          : +n.toFixed(4) === Math.round(n)
+            ? Math.round(n).toLocaleString("en-US")
+            : n.toLocaleString("en-US", { maximumFractionDigits: 4 });
+      return n ? "" + +n.toPrecision(4) : "0";
+    },
+    unitSlider = (units) => {
+      const u = Math.max(0, +units || 0);
+      let step = 1;
+      if (u >= 100) step = 1;
+      else if (u >= 1) step = Number.isInteger(+u.toFixed(6)) ? 1 : 0.01;
+      else step = Math.max(1e-8, Math.pow(10, Math.floor(Math.log10(u || 1)) - 2));
+      const dec = step >= 1 ? 0 : Math.min(8, Math.max(2, Math.ceil(-Math.log10(step))));
+      const max = dec
+        ? Math.min(u, +(Math.floor(u / step + 1e-9) * step).toFixed(dec))
+        : Math.min(u, Math.floor(u / step) * step);
+      const halfRaw = Math.floor(max / 2 / step + 1e-9) * step;
+      const half = dec
+        ? Math.min(max, Math.max(step, +halfRaw.toFixed(dec)))
+        : Math.min(max, Math.max(step, Math.round(halfRaw)));
+      return {
+        max,
+        step,
+        dec,
+        value: max > 0 ? half : 0,
+        fmt: (e) => (dec ? "" + +(+e).toFixed(dec) : Math.round(e).toLocaleString("en-US")),
+      };
+    },
+    buySlider = (affordable, whole) => {
+      const l = Math.max(0, +affordable || 0);
+      if (l < 1 && !whole) return unitSlider(l);
+      const step = whole || l >= 10 ? 1 : 0.1,
+        dec = step >= 1 ? 0 : 1,
+        max = l < step ? 0 : +Math.min(l, Math.floor(l / step + 1e-9) * step).toFixed(dec),
+        value = max
+          ? Math.min(max, Math.max(step, +(Math.floor(max / 2 / step) * step).toFixed(dec)))
+          : 0;
+      return {
+        max,
+        step,
+        value,
+        fmt: (e) => (dec ? "" + +(+e).toFixed(dec) : Math.round(e).toLocaleString("en-US")),
+      };
+    };
   function ze(t, n) {
-    const a = X(t),
+    const st = z(),
+      a = X(t),
       o = Z(t),
+      dead = "bonds" !== o && st.sec[t.id] && st.sec[t.id].dead,
       s = Q(t) / t.units,
+      sl = unitSlider(t.units),
       i = { crypto: "cryptocurrency", bonds: "bonds", funds: "fund shares" }[o] || "shares";
     let r = () => t.units;
     jCard({
@@ -1940,42 +2010,63 @@
       iconSrc: e(a.icon),
       title: a.name,
       close: n,
-      lead: `Sell some of your ${i} today!${t.adv ? "<br><br>This holding is managed by your advisor. Selling it takes the money out of their account." : ""}`,
+      lead: dead
+        ? `Write off your worthless ${i}. You get nothing for them.`
+        : `Sell some of your ${i} today!${t.adv ? "<br><br>This holding is managed by your advisor. Selling it takes the money out of their account." : ""}`,
       rows: [
         ["Current Holding", `${je(t.units, a)} (${usd(Math.round(Q(t)))})`],
         Re(a),
         ...(t.bond ? [] : [["Current Price", de(z().sec[t.id].price)]]),
       ],
-      choices: [
-        [
-          "Sell it",
-          () =>
-            (function (e, t, n) {
-              z();
-              const a = X(e);
-              if (!t) return notice("Investing", "You didn't pick how many to sell.", n, !0);
-              const o = t >= e.units - 0.005,
-                s = o ? e.units : t;
-              iosConfirm(
-                "Confirm Sale",
-                `Sell ${o ? "all of your" : (+(+s).toFixed(4)).toLocaleString("en-US")} ${a.tick || a.name}${o ? " holding" : ""} for ${usd(Math.round((Q(e) * s) / e.units))}?`,
-                () => We(e, s, o, n),
-              );
-            })(t, r(), n),
-          "dark",
-        ],
-        ["Ask for someone's opinion", () => setTimeout(() => nt(a, () => ze(t, n)), 50)],
-      ],
+      choices: dead
+        ? [
+            [
+              "Write it off",
+              () =>
+                iosConfirm(
+                  "Write It Off",
+                  `Write off ${je(t.units, a)}? They are worth $0.`,
+                  () => We(t, t.units, !0, n),
+                ),
+              "dark",
+            ],
+          ]
+        : [
+            [
+              "Sell it",
+              () =>
+                (function (e, t, n) {
+                  const a = X(e);
+                  if (!t) return notice("Investing", "You didn't pick how many to sell.", n, !0);
+                  const o = t >= sl.max - sl.step / 2,
+                    s = o ? e.units : Math.min(t, e.units),
+                    proceeds = Math.round((Q(e) * s) / e.units);
+                  if (!o && proceeds < 1)
+                    return notice(
+                      "Investing",
+                      "That amount is worth less than $1. Pick a larger amount.",
+                      n,
+                      !0,
+                    );
+                  iosConfirm(
+                    "Confirm Sale",
+                    `Sell ${o ? "all of your" : qty(s)} ${a.tick || a.name}${o ? " holding" : ""} for ${usd(proceeds)}?`,
+                    () => We(e, s, o, n),
+                  );
+                })(t, r(), n),
+              "dark",
+            ],
+            ["Ask for someone's opinion", () => setTimeout(() => nt(a, () => ze(t, n)), 50)],
+          ],
     }),
       ev.querySelector(".jcw").classList.add("invc");
-    const c = Number.isInteger(+(+t.units).toFixed(6)) ? 1 : 0.01,
-      d = 1 === c ? Math.round(t.units) : +(+t.units).toFixed(2);
+    if (dead) return;
     r = Be(ev.querySelector(".ev-btn"), {
       lab: `Sell ${a.tick || (a.kind ? "bonds" : "shares")}`,
-      max: d,
-      step: c,
-      value: d,
-      fmt: (e) => (c < 1 ? "" + +e.toFixed(2) : e.toLocaleString("en-US")),
+      max: sl.max,
+      step: sl.step,
+      value: sl.value,
+      fmt: sl.fmt,
       preview: (e) => {
         const n = Math.min(1, e / t.units),
           a = Math.round(e * s),
@@ -1987,36 +2078,49 @@
   const qe = (e) => `${e.name}${e.tick ? ` (${e.tick})` : ""}`;
   function We(e, t, n, a) {
     const o = z(),
-      s = X(e);
+      s = X(e),
+      dead = !s.kind && o.sec[s.id] && o.sec[s.id].dead;
     {
-      const { got: i, gain: r } = He(e, n ? 1 : t / e.units),
-        c = Math.round(r);
+      let { got: i, gain: r } = He(e, n ? 1 : t / e.units);
+      dead && ((i = 0), (r = -e.cost));
+      const c = Math.round(r);
       (window.FL_LAUNDER&&FL_LAUNDER.guard.disarm()),(state.money += i),
         (o.flow -= i),
         (o.realized += c),
         renderStats(),
         "crypto" === s.type && (o.cryptoReal = (o.cryptoReal || 0) + c),
-        "crypto" === s.type && Ye("sold", s, t, i, i / Math.max(t, 1e-12)),
-        "crypto" === s.type && window.SIMSWAP && SIMSWAP.cashed(s.id, t, i),
+        !dead && "crypto" === s.type && Ye("sold", s, t, i, i / Math.max(t, 1e-12)),
+        !dead && "crypto" === s.type && window.SIMSWAP && SIMSWAP.cashed(s.id, t, i),
         say(
-          n
-            ? `I sold off my entire ${s.name} holding for ${usd(i)}.`
-            : `I sold ${je(t, s, !0)} for ${usd(i)}.`,
+          dead
+            ? `I wrote off my ${s.name} holding.`
+            : n
+              ? `I sold off my entire ${s.name} holding for ${usd(i)}.`
+              : `I sold ${je(t, s, !0)} for ${usd(i)}.`,
         );
       const d = s.kind ? "bonds" : "crypto" === s.type ? "tokens" : "shares",
         l = c > 0 ? () => Ge(s, t, i, c, a) : a;
       notice(
-        n ? "I'm out" : "Cashing out",
-        n
-          ? `You sold all of your ${s.name} ${d}.`
-          : `You sold ${(+(+t).toFixed(4)).toLocaleString("en-US")} of your ${s.name} ${d}.`,
+        dead ? "Written off" : n ? "I'm out" : "Cashing out",
+        dead
+          ? `You wrote off your ${s.name} ${d}. They were worthless.`
+          : n
+            ? `You sold all of your ${s.name} ${d}.`
+            : `You sold ${qty(t)} of your ${s.name} ${d}.`,
         l,
         !0,
-        Pe([
-          ["Sold Amount", `${je(t, s)} (${usd(i)})`],
-          ["Cost Basis Removed", usd(Math.round(i - c))],
-          [c >= 0 ? "Realized Profit" : "Realized Loss", usd(Math.abs(c))],
-        ]),
+        Pe(
+          dead
+            ? [
+                ["Written Off", `${je(t, s)} (${usd(0)})`],
+                ["Realized Loss", usd(Math.abs(c))],
+              ]
+            : [
+                ["Sold Amount", `${je(t, s)} (${usd(i)})`],
+                ["Cost Basis Removed", usd(Math.round(i - c))],
+                [c >= 0 ? "Realized Profit" : "Realized Loss", usd(Math.abs(c))],
+              ],
+        ),
       ),
         c > 0 && chaChing();
     }
@@ -2046,7 +2150,7 @@
             (state.money = (state.money - r)),
               renderStats(),
               say(`I reported my ${c} earnings and paid ${usd(r)} in taxes.`),
-              ("crypto" === c && window.SIMSWAP && SIMSWAP.taxed(n.id, a, o)) || (i && i());
+              ("crypto" === c && window.SIMSWAP && SIMSWAP.taxed(n.id, a, o)), i && i();
           },
         ],
         [
@@ -2414,13 +2518,17 @@
               (function (e, t, n) {
                 let a = n - Math.min(t.cash, n);
                 if (((t.cash -= n - a), a > 0)) {
-                  const n = e.hold.filter((e) => e.adv),
-                    o = n.reduce((e, t) => e + Q(t), 0),
-                    s = Math.min(1, a / o);
-                  n.forEach((n) => {
-                    const { got: a, gain: o } = He(n, s);
-                    (t.cash += a), (t.gainsYear += o), (e.realized += o);
-                  });
+                  const n = e.hold.filter((h) => h.adv && (h.bond || !e.sec[h.id]?.dead)),
+                    o = n.reduce((e, h) => e + Q(h), 0),
+                    s = o > 0 ? Math.min(1, a / o) : 0;
+                  s > 0 &&
+                    n.forEach((n) => {
+                      const { got: a, gain: o } = He(n, s);
+                      (t.cash += a),
+                        (t.gainsYear += o),
+                        (e.realized += o),
+                        se(n) && (e.cryptoReal = (e.cryptoReal || 0) + o);
+                    });
                   const i = Math.min(t.cash, a);
                   t.cash -= i;
                 }
@@ -2517,7 +2625,10 @@
           r = Q(s);
         if (e.sec[s.id].dead || r <= i + 1) return;
         const { got: c, gain: d } = He(s, i <= 0 ? 1 : (r - i) / r);
-        (t.cash += c), (t.gainsYear += d), (e.realized += d);
+        (t.cash += c),
+          (t.gainsYear += d),
+          (e.realized += d),
+          se(s) && (e.cryptoReal = (e.cryptoReal || 0) + d);
         const l = n.seen[s.id];
         i <= 0 &&
           c > 0 &&
@@ -2923,7 +3034,8 @@
               [
                 "Sell All Now",
                 () => {
-                  play("choice"),
+                  play("choice");
+                  const go = () =>
                     setTimeout(
                       () =>
                         We(r, r.units, !0, () => {
@@ -2931,6 +3043,13 @@
                         }),
                       50,
                     );
+                  typeof iosConfirm === "function"
+                    ? iosConfirm(
+                        "Confirm Sale",
+                        `Sell all of your ${t.name} holding for ${usd(Math.round(Q(r)))}?`,
+                        go,
+                      )
+                    : go();
                 },
                 "dark",
               ],
@@ -3148,6 +3267,7 @@
         if (C(n, n.mYear, "def", e.uid)() < e.bond.def)
           return (
             n.hold.splice(n.hold.indexOf(e), 1),
+            (n.realized -= e.cost),
             i.push(`The ${e.bond.name} defaulted.`),
             void say(`The ${e.bond.name} defaulted. I lost the ${usd(Math.round(e.cost))} invested.`)
           );
@@ -3442,6 +3562,7 @@
         n.hold.splice(n.hold.indexOf(e), 1);
     });
     const i = (state.seedLeak ||= {});
+    n && (renderStats(), Ot(n));
     return (
       (i[e] ||= { by: t, addr: Gt(e) }),
       (n && !n.sec[e]?.dead) || (s = 0),
@@ -3484,18 +3605,22 @@
   function tn(e, t) {
     const n = z();
     let a = t;
-    for (const t of n.hold.filter((t) => t.id === e && !t.adv)) {
-      const e = Q(t);
-      if (e <= 0 || a <= 0) continue;
-      const o = Math.min(1, a / e),
-        s = t.cost * o;
-      (n.realized += e * o - s), (t.units *= 1 - o), (t.cost -= s), (a -= e * o);
+    for (const h of n.hold.filter((h) => h.id === e && !h.adv)) {
+      const v = Q(h);
+      if (v <= 0 || a <= 0) continue;
+      const o = Math.min(1, a / v),
+        s = h.cost * o,
+        gain = v * o - s;
+      n.realized += gain;
+      k[e] && "crypto" === k[e].type && (n.cryptoReal = (n.cryptoReal || 0) + gain);
+      h.units *= 1 - o;
+      h.cost -= s;
+      a -= v * o;
     }
-    return (
-      (n.hold = n.hold.filter((e) => e.bond || e.units > 1e-9)),
-      (n.flow -= t - Math.max(0, a)),
-      t - Math.max(0, a)
-    );
+    n.hold = n.hold.filter((h) => h.bond || h.units > 1e-9);
+    n.flow -= t - Math.max(0, a);
+    renderStats(), Ot(n);
+    return t - Math.max(0, a);
   }
   window.INVEST = {
     open: Me,
@@ -3510,15 +3635,25 @@
       if (t <= 0 || e <= 0) return 0;
       const n = Math.min(1, e / t),
         a = z();
+      let gain = 0,
+        cryptoGain = 0;
+      [...a.hold].forEach((h) => {
+        if (!h.bond && a.sec[h.id] && a.sec[h.id].dead) return;
+        const g = (Q(h, a) - h.cost) * n;
+        (gain += g), se(h) && (cryptoGain += g);
+        (h.units *= 1 - n),
+          (h.cost *= 1 - n),
+          (h.units <= 1e-9 || n >= 1) && a.hold.splice(a.hold.indexOf(h), 1);
+      });
+      a.adv && (a.adv.cash *= 1 - n);
+      a.open = Math.max(0, (a.open || 0) * (1 - n));
+      const removed = Math.round(t * n);
       return (
-        [...a.hold].forEach((e) => {
-          (e.units *= 1 - n),
-            (e.cost *= 1 - n),
-            (e.units <= 1e-9 || n >= 1) && a.hold.splice(a.hold.indexOf(e), 1);
-        }),
-        a.adv && (a.adv.cash *= 1 - n),
-        (a.open = Math.max(0, (a.open || 0) * (1 - n))),
-        Math.round(t * n)
+        (a.flow -= removed),
+        (a.realized = (a.realized || 0) + gain),
+        (a.cryptoReal = (a.cryptoReal || 0) + cryptoGain),
+        Ot(a),
+        removed
       );
     },
     CFG: t,
@@ -3538,7 +3673,7 @@
         o = a.sec[e];
       if (!o || o.dead || o.price <= 0 || t <= 0) return 0;
       const s = t / o.price;
-      return Oe(k[e], s, n ? 0 : t, !1, !0), (a.flow += t), s;
+      return Oe(k[e], s, n ? 0 : t, !1, !0), (a.flow += t), renderStats(), Ot(a), s;
     },
     cryptoWorth: () =>
       state.inv
@@ -3549,7 +3684,7 @@
     cryptoCost: () =>
       state.inv
         ? z()
-            .hold.filter((e) => !e.bond && !e.adv && k[e.id] && "crypto" === k[e.id].type)
+            .hold.filter((e) => !e.bond && k[e.id] && "crypto" === k[e.id].type)
             .reduce((e, t) => e + t.cost, 0)
         : 0,
     walletFor: Ut,

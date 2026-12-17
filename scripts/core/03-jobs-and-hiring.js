@@ -287,6 +287,21 @@
           state.dead || (state.jobBoard = jobBoard());
         });
       let jobIndex = [];
+      const SPECIAL_ICONS = {
+        actor: "emoji/1f3ad.png",
+        astronaut: "emoji/1f680.png",
+        business: "emoji/1f4bc.png",
+        dealer: "emoji/1f48a.png",
+        fighter: "emoji/1f94b.png",
+        mafia: "emoji/1f3a9.png",
+        model: "emoji/1f457.png",
+        producer: "emoji/1f3b9.png",
+        musician: "emoji/1f3b8.png",
+        politician: "emoji/1f3db-fe0f.png",
+        pope: "emoji/26ea.png",
+        athlete: "emoji/1f3c6.png",
+        hustler: "emoji/1f4b8.png",
+      };
       const SPECIAL_PACKS = [
           ["actor", "Actor", "Become a famous TV or movie star!", (e) => /Television|Film Studio/.test(e.c)],
           ["astronaut", "Astronaut", "Explore the cosmos!", (e) => "Space Agency" === e.c],
@@ -329,7 +344,7 @@
           e
             .map(
               ([e, t, a, , o]) =>
-                `<div class="row sp-pack dis" data-pack="${e}"><img src="${"pope" === e ? "church/rank-pope.png" : `special/${e}.png`}" alt=""><div class="t"><b>${t}</b><span>${a}</span></div></div>`,
+                `<div class="row sp-pack dis" data-pack="${e}"><img src="${SPECIAL_ICONS[e] || `special/${e}.png`}" alt=""><div class="t"><b>${t}</b><span>${a}</span></div></div>`,
             )
             .join("")),
           (sList.scrollTop = 0),

@@ -144,6 +144,7 @@
     frac = cl(Number(frac) || 0, 0, 1);
     const u = h.u * frac;
     const got = Math.round(u * price(k) * 0.99);
+    if (frac < 1 && got < 1) return { ok: false, why: "That amount is worth less than $1. Pick a larger amount." };
     const costPart = h.cost * frac;
     h.u -= u; h.cost -= costPart;
     if (h.u < 1e-9) { h.u = 0; h.cost = 0; }

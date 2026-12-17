@@ -17,7 +17,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
 
   function init(X, W) {
     const { C, E, rnd, ri, pick, clampN, money, price, esc, sg, fmt, row, piece, click, card, scene, acts, apply, news, screenOpen, spendCash, canPay } = X;
-    const ID = "indie", NAME = "Indie Artist", ICON = "special/musician.png";
+    const ID = "indie", NAME = "Indie Artist", ICON = "emoji/1f3a4.png";
     const MAXSONGS = 60;
     const LV = ["Bedroom artist", "Local act", "Regional name", "National indie star", "International act", "Independent icon"];
     const GENRES = W.GENRES;

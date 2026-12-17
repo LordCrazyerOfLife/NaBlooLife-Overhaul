@@ -22,7 +22,7 @@ que el usuario diga "es mio" no cuenta.
   "use strict";
   const T = (en) => en;
   const CAREER = T("Gang Bang", "Gang Bang", "Gang Bang"); // nombre de la carrera (cambiar acá)
-  const ICON = "special/gangbang.png";
+  const ICON = "emoji/1f465.png";
   // Screen effect functions for gang shootouts
   let screenShakeActive = false;
   function screenShake() {

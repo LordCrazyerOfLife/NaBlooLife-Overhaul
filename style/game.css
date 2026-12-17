@@ -30,6 +30,37 @@
         display: flex;
         justify-content: center;
       }
+      /* [fonts] local font families from /fonts (variable and static files) */
+      @font-face { font-family: "FL DM Sans"; src: url("../fonts/DM_Sans/DMSans-VariableFont_opsz,wght.ttf") format("truetype"); font-weight: 100 1000; font-style: normal; font-display: swap; }
+      @font-face { font-family: "FL DM Sans"; src: url("../fonts/DM_Sans/DMSans-Italic-VariableFont_opsz,wght.ttf") format("truetype"); font-weight: 100 1000; font-style: italic; font-display: swap; }
+      @font-face { font-family: "FL Inter"; src: url("../fonts/Inter/Inter-VariableFont_opsz,wght.ttf") format("truetype"); font-weight: 100 1000; font-style: normal; font-display: swap; }
+      @font-face { font-family: "FL Inter"; src: url("../fonts/Inter/Inter-Italic-VariableFont_opsz,wght.ttf") format("truetype"); font-weight: 100 1000; font-style: italic; font-display: swap; }
+      @font-face { font-family: "FL JetBrains Mono"; src: url("../fonts/JetBrains_Mono/JetBrainsMono-VariableFont_wght.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: "FL JetBrains Mono"; src: url("../fonts/JetBrains_Mono/JetBrainsMono-Italic-VariableFont_wght.ttf") format("truetype"); font-weight: 100 900; font-style: italic; font-display: swap; }
+      @font-face { font-family: "FL Lato"; src: url("../fonts/Lato/Lato-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: "FL Lato"; src: url("../fonts/Lato/Lato-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+      @font-face { font-family: "FL Lato"; src: url("../fonts/Lato/Lato-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+      @font-face { font-family: "FL Lato"; src: url("../fonts/Lato/Lato-BoldItalic.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }
+      @font-face { font-family: "FL Merriweather"; src: url("../fonts/Merriweather/Merriweather-VariableFont_opsz,wdth,wght.ttf") format("truetype"); font-weight: 100 1000; font-style: normal; font-display: swap; }
+      @font-face { font-family: "FL Merriweather"; src: url("../fonts/Merriweather/Merriweather-Italic-VariableFont_opsz,wdth,wght.ttf") format("truetype"); font-weight: 100 1000; font-style: italic; font-display: swap; }
+      @font-face { font-family: "FL Montserrat"; src: url("../fonts/Montserrat/Montserrat-VariableFont_wght.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: "FL Montserrat"; src: url("../fonts/Montserrat/Montserrat-Italic-VariableFont_wght.ttf") format("truetype"); font-weight: 100 900; font-style: italic; font-display: swap; }
+      @font-face { font-family: "FL Nunito Sans"; src: url("../fonts/Nunito_Sans/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf") format("truetype"); font-weight: 100 1000; font-style: normal; font-display: swap; }
+      @font-face { font-family: "FL Nunito Sans"; src: url("../fonts/Nunito_Sans/NunitoSans-Italic-VariableFont_YTLC,opsz,wdth,wght.ttf") format("truetype"); font-weight: 100 1000; font-style: italic; font-display: swap; }
+      @font-face { font-family: "FL Oswald"; src: url("../fonts/Oswald/Oswald-VariableFont_wght.ttf") format("truetype"); font-weight: 200 700; font-style: normal; font-display: swap; }
+      @font-face { font-family: "FL Playfair Display"; src: url("../fonts/Playfair_Display/PlayfairDisplay-VariableFont_wght.ttf") format("truetype"); font-weight: 400 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: "FL Playfair Display"; src: url("../fonts/Playfair_Display/PlayfairDisplay-Italic-VariableFont_wght.ttf") format("truetype"); font-weight: 400 900; font-style: italic; font-display: swap; }
+      @font-face { font-family: "FL Poppins"; src: url("../fonts/Poppins/Poppins-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+      @font-face { font-family: "FL Poppins"; src: url("../fonts/Poppins/Poppins-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+      @font-face { font-family: "FL Poppins"; src: url("../fonts/Poppins/Poppins-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+      @font-face { font-family: "FL Poppins"; src: url("../fonts/Poppins/Poppins-BoldItalic.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }
+      @font-face { font-family: "FL Roboto"; src: url("../fonts/Roboto/Roboto-VariableFont_wdth,wght.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+      @font-face { font-family: "FL Roboto"; src: url("../fonts/Roboto/Roboto-Italic-VariableFont_wdth,wght.ttf") format("truetype"); font-weight: 100 900; font-style: italic; font-display: swap; }
+      @font-face { font-family: "FL Space Grotesk"; src: url("../fonts/Space_Grotesk/SpaceGrotesk-VariableFont_wght.ttf") format("truetype"); font-weight: 300 700; font-style: normal; font-display: swap; }
+      /* [fonts] apply the font chosen in Settings to the whole game */
+      html.fl-font-custom body,
+      html.fl-font-custom body * { font-family: var(--fl-font, "Avenir Next", "Mulish", "Nunito", system-ui, sans-serif) !important; }
+      html.fl-font-custom .eye-grid { font-family: "Courier New", "BLCourier", monospace !important; }
       .phone {
         width: 100%;
         max-width: 420px;
@@ -57,8 +88,11 @@
         height: calc(100vh / var(--pcz, 1));
       }
       html.pc .phone {
-        --pccol: max(0px, calc(50% - 470px));
+        --pccol: 0px;
       }
+      /* [fonts] keep the selected font on PC and phone surfaces */
+      html.fl-font-custom .phone,
+      html.fl-font-custom .phone * { font-family: var(--fl-font, "Avenir Next", "Mulish", "Nunito", system-ui, sans-serif) !important; }
       html.pc .phone .topbar,
       html.pc .phone .nav,
       html.pc .phone .profile {
@@ -83,7 +117,7 @@
         border-bottom: 1px solid #1d3449;
       }
       html.pc .phone.y2018 .tab {
-        border-right: 1px solid #22405a !important;
+        border-right: none !important;
         height: 100%;
         min-height: 0;
       }
@@ -91,10 +125,10 @@
         left: calc(max(11px, var(--pccol)) + 29px);
       }
       html.pc .phone.y2018 .tab:first-child {
-        border-left: 1px solid #22405a !important;
+        border-left: none !important;
       }
       html.pc .s-list {
-        padding: 0 max(0px, calc(50% - 470px));
+        padding: 0;
       }
       html.pc .jm,
       html.pc .notice,
@@ -124,16 +158,16 @@
         background-repeat: repeat-x;
       }
       html.pc .gl-info {
-        margin-left: max(10px, calc(50% - 450px));
-        margin-right: max(10px, calc(50% - 450px));
+        margin-left: 10px;
+        margin-right: 10px;
       }
       html.pc #cemGrave .cg-book {
         width: 113px;
         left: max(1%, calc(50% - 215px));
       }
       html.pc #nlm .nl-page {
-        padding-left: max(6%, calc(50% - 260px));
-        padding-right: max(6%, calc(50% - 260px));
+        padding-left: 6%;
+        padding-right: 6%;
       }
       .phone.bl-locked > :not(#authGate):not(#splash):not(#penguin):not(#introVideo):not(.ll-fl) {
         visibility: hidden !important;
@@ -828,7 +862,7 @@
         height: 36px;
       }
       @media (prefers-reduced-motion: reduce) {
-        .phone.flui #nlm .nl-btn.nl-two.c-purple[data-go="royal"]:not(.nl-million) {
+        html:not(.fl-motion-allow) .phone.flui #nlm .nl-btn.nl-two.c-purple[data-go="royal"]:not(.nl-million) {
           animation: none;
           box-shadow:
             0 4px 0 rgba(0, 0, 0, 0.45),
@@ -866,7 +900,7 @@
           0 0/36px 8px repeat-x;
       }
       @media (prefers-reduced-motion: reduce) {
-        .phone.flui #nlm .nl-btn.nl-save {
+        html:not(.fl-motion-allow) .phone.flui #nlm .nl-btn.nl-save {
           animation: none;
           box-shadow:
             0 4px 0 rgba(0, 0, 0, 0.45),
@@ -907,7 +941,7 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        #nlm .nl-million.nl-famous {
+        html:not(.fl-motion-allow) #nlm .nl-million.nl-famous {
           animation: none;
           box-shadow:
             0 4px 0 rgba(0, 0, 0, 0.45),
@@ -948,7 +982,7 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .phone.flui #nlm .c-yellow:is([data-go="look"], [data-go="attrs"]) {
+        html:not(.fl-motion-allow) .phone.flui #nlm .c-yellow:is([data-go="look"], [data-go="attrs"]) {
           animation: none;
           box-shadow:
             0 4px 0 rgba(0, 0, 0, 0.45),
@@ -1857,7 +1891,7 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .e19box i {
+        html:not(.fl-motion-allow) .e19box i {
           animation-duration: 18s;
         }
       }
@@ -2129,7 +2163,7 @@
         scroll-behavior: smooth;
       }
       @media (prefers-reduced-motion: reduce) {
-        .log {
+        html:not(.fl-motion-allow) .log {
           scroll-behavior: auto;
         }
       }
@@ -3094,7 +3128,7 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .phone.flui:not(.gold) .pray:not(.market) {
+        html:not(.fl-motion-allow) .phone.flui:not(.gold) .pray:not(.market) {
           animation: none;
           box-shadow:
             0 2px 0 rgba(0, 0, 0, 0.25),
@@ -3121,12 +3155,22 @@
         line-height: 13px;
         white-space: nowrap;
         font-weight: 400;
-        border-right: 1px solid var(--blue-line);
+        border-left: none;
+        border-right: none;
         cursor: pointer;
         user-select: none;
       }
-      .tab:last-child {
-        border-right: none;
+      .phone:not(.gold) .tab[data-tab="Occupation"] .ic {
+        background: #2f80ed;
+      }
+      .phone:not(.gold) .tab[data-tab="Assets"] .ic {
+        background: #22a06b;
+      }
+      .phone:not(.gold) .tab[data-tab="Relationships"] .ic {
+        background: #e5488a;
+      }
+      .phone:not(.gold) .tab[data-tab="Activities"] .ic {
+        background: #f2994a;
       }
       .nav {
         position: relative;
@@ -4160,6 +4204,21 @@
       }
       .fill.crit {
         background: #b3261e;
+      }
+      .fill.tier0 {
+        background: #b3261e;
+      }
+      .fill.tier1 {
+        background: #f5841f;
+      }
+      .fill.tier2 {
+        background: #e0b400;
+      }
+      .fill.tier3 {
+        background: #4cc94f;
+      }
+      .fill.tier4 {
+        background: #0f8f3a;
       }
       .stat-l.warn {
         color: #b3261e;
@@ -10250,14 +10309,14 @@
           opacity 0.38s linear;
       }
       @media (prefers-reduced-motion: reduce) {
-        .ft-band.jolt {
+        html:not(.fl-motion-allow) .ft-band.jolt {
           animation: none;
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .ft-sunball::before,
-        .ft-svg .gl.flow.lit,
-        .ft-svg .lnflow {
+        html:not(.fl-motion-allow) .ft-sunball::before,
+        html:not(.fl-motion-allow) .ft-svg .gl.flow.lit,
+        html:not(.fl-motion-allow) .ft-svg .lnflow {
           animation: none;
         }
       }

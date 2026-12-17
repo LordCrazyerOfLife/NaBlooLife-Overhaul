@@ -2563,6 +2563,17 @@
           localStorage.setItem(MODS_KEY, JSON.stringify(mods)));
       } catch {}
       if (PICK && Array.isArray(PICK.lookMods)) for (const X of PICK.lookMods) X in mods && (mods[X] = !0);
+      // Switches removed from Mod Loader > Switches stay on in game; only real cheats remain toggleable.
+      for (const X of [
+        "keepHeirloom", "expandedJobs", "painting", "strictMajors", "easyJobs",
+        "accurateCars", "extendedCars", "showYear", "extFamily", "familyTree",
+        "lateAncestors", "famousLife", "birthTraits", "showMoney", "unlimitedGive",
+        "infiniteLovers", "exoticMarket", "petDiseases", "petSymptomPopups",
+        "modHair", "hairPack", "gangTats", "pardinosTats", "bloodelTats", "modSkin",
+        "allAccessories", "militaryExpanded", "battleScars", "warReunion", "showMedals",
+        "hardMoney", "crimeDrugs", "infamousKillers", "allThemes",
+      ])
+        mods[X] = !0;
       const lockMods = () => {
         window.BL_MODS?.reapply?.();
       };

@@ -64,8 +64,10 @@
           c = BATTLES[l ? l[0] : "generic"] || BATTLES.generic,
           d = { battles: 4, k: 0, won: 0, valor: 0, wounded: !1 },
           u = new Set();
+        let ended = !1;
         crimeSnd("BugleCharge"), say(`I volunteered for a combat tour in ${t} for ${e}.`);
         const h = () => {
+            if (ended) return;
             if (d.k >= d.battles) return p();
             let m;
             if (l && chance(0.25)) {
@@ -100,8 +102,9 @@
                   ? [0, 140, 330, 520].forEach((e) => setTimeout(() => crimeSnd("Gunshot"), e))
                   : "boom" === e && crimeSnd("MineExplosion");
               };
-            g(m.snd),
-              jCard({
+            g(m.snd);
+            let chosen = !1;
+            jCard({
                 tag: "Military",
                 iconSrc: "x" === a ? "mil/x-fire.png" : `flags/${a}.png`,
                 title: `${m.t} (${d.k}/${d.battles})`,
@@ -110,6 +113,8 @@
                 choices: m.c.map((e) => [
                   e.l,
                   () => {
+                    if (chosen || ended) return;
+                    chosen = !0;
                     const a = e.b,
                       n = chance(0.4 + (i ? 0.15 : 0) + (l ? 0.03 * s.mos.step : 0) + 0.15 * (1 - a)),
                       c = a * (n ? 0.1 : 0.32) + 0.03;
@@ -150,6 +155,8 @@
               });
           },
           p = () => {
+            if (ended) return;
+            ended = !0;
             const o = [],
               n = d.valor / d.battles;
             d.wounded && o.push("Purple Heart"),

@@ -24,7 +24,7 @@ que el usuario diga "es mio" no cuenta.
   "use strict";
   if (window.FL_DRIFT) return;
   const CAREER = "Drift Boy";
-  const ICON = "emoji/1f3ce-fe0f.png";
+  const ICON = "emoji/1f3c1.png";
   const E = (c) => `emoji/${c}.png`;
   const rnd = Math.random;
   const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
@@ -989,11 +989,6 @@ que el usuario diga "es mio" no cuenta.
   function intro() {
     openScreen("DRIFT BOY", () => (typeof openSpecialCareers === "function" ? openSpecialCareers() : screen.classList.remove("open")),
       `<div class="row" style="cursor:default"><img src="${ICON}" alt=""><div class="t"><b>${CAREER}</b><span>From illegal street runs to the pro league</span></div></div>` +
-      sec("How it works") +
-      `<div class="row" style="cursor:default"><img src="${E("1f3c1")}" alt=""><div class="t"><b>Tandem battles</b><span>You lead, you chase, and the judges score Angle, Speed and Line</span></div></div>` +
-      `<div class="row" style="cursor:default"><img src="${E("1f697")}" alt=""><div class="t"><b>Any car can drift</b><span>A Silvia, an AE86 and an RX-7 are the best to start. Tuning counts.</span></div></div>` +
-      `<div class="row" style="cursor:default"><img src="${E("1f6a8")}" alt=""><div class="t"><b>The risk</b><span>Crash your car, or let the police heat climb on the street</span></div></div>` +
-      `<div class="row" style="cursor:default"><img src="${E("1f5fc")}" alt=""><div class="t"><b>Japan</b><span>Tokyo, Hakone and Fuji</span></div></div>` +
       sec("Join") +
       row("join", ICON, "Become a Drift Boy", "You need to be at least 16", state.age < 16));
     bind({ join });

@@ -308,7 +308,7 @@
   // ------------------------------------------------------------------ builders: the game's own rows, sections and bars
   const logoRow = (data, ic, t, s_) => `<div class="row" ${data}><img src="${ic}" alt="" style="width:54px;height:38px;object-fit:contain"><div class="t"><b>${t}</b><span>${s_}</span></div>${chev()}</div>`;
   const eSec = (t) => `<div class="sec">${t}</div>`;
-  const infoRow = (t, s_) => `<div class="row sm" style="cursor:default"><div class="t"><b style="font-weight:600">${t}</b><span>${s_}</span></div></div>`;
+  const infoRow = (t, s_) => `<div class="row sm" style="cursor:default"><img src="freelife/apple/1f4ca.png" alt="" style="object-fit:contain"><div class="t"><b style="font-weight:600">${t}</b><span>${s_}</span></div></div>`;
   const barsRow = (list) =>
     `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:8px 14px;cursor:default">${list
       .map(([l, v, hint]) => (window.FL_BARS ? FL_BARS.html(l, v, null, hint) : `<div style="margin:4px 0"><b>${l}</b> ${Math.round(v)}% ${hint || ""}</div>`))
@@ -324,7 +324,7 @@
     let h = eSec("Empire");
     h += infoRow(`${cos.length} compan${cos.length === 1 ? "y" : "ies"} · your stake ${money(tot())}`, `${locs} location${locs === 1 ? "" : "s"} · last year's profit (your share) ${money(prof)}`);
     h += eSec("Your companies");
-    if (!cos.length) h += `<div class="row" style="cursor:default"><div class="t"><b>No companies yet</b><span>Buy a business on the market or start your own.</span></div></div>`;
+    if (!cos.length) h += `<div class="row" style="cursor:default"><img src="freelife/apple/1f4bc.png" alt="" style="object-fit:contain"><div class="t"><b>No companies yet</b><span>Buy a business on the market or start your own.</span></div></div>`;
     cos.forEach((c, i) => {
       h += logoRow(`data-co="${i}"`, img(c.icon), cname(c), `${STAGES[c.stage]} · ${c.locs} location${c.locs === 1 ? "" : "s"} · ${c.last ? `profit ${money(c.last.profit)}` : "just opened"}${c.pub ? " · public" : ""}${c.franchise ? " · franchise" : ""}`);
     });
@@ -342,7 +342,7 @@
     const E_ = E();
     let h = eSec("For sale");
     E_.market.forEach((l, i) => (h += logoRow(`data-l="${i}"`, img(l.icon), esc(l.name), `${l.franchise ? "Franchise fee" : "Asking"} ${money(l.ask)} · ${l.locs} location${l.locs === 1 ? "" : "s"} · ${esc(l.city)}`)));
-    if (!E_.market.length) h += `<div class="row" style="cursor:default"><div class="t"><b>Nothing on the market</b><span>Come back next year.</span></div></div>`;
+    if (!E_.market.length) h += `<div class="row" style="cursor:default"><img src="freelife/apple/1f3e2.png" alt="" style="object-fit:contain"><div class="t"><b>Nothing on the market</b><span>Come back next year.</span></div></div>`;
     openScreen("FOR SALE", openEmpire, h);
     sList.querySelectorAll("[data-l]").forEach((el) => (el.onclick = () => listingCard(E_.market[+el.dataset.l])));
   }
@@ -500,7 +500,7 @@
     if (c.last) h += infoRow(`Last year: revenue ${money(c.last.rev)} · profit ${money(c.last.profit)}`, `${c.hist.length} year${c.hist.length === 1 ? "" : "s"} of history`);
     h += `<div class="sec">Grow</div>`;
     h += row(`data-a="expand"`, "freelife/apple/1f3d7-fe0f.png", "Expand", c.stage < 3 ? `${STAGES[c.stage]} → open locations or go ${STAGES[c.stage + 1]}` : "Open more locations worldwide");
-    if (C.catalog && CATALOG[C.catalog]) h += row(`data-a="prod"`, prodOf(C.catalog, c.stock[0]) ? `${C.catalog}/${c.stock[0]}.png` : "", "Products", `${c.stock.length}/${3 + c.stage * 2} on the shelves · hype ${Math.round(avgHype(c))}`);
+    if (C.catalog && CATALOG[C.catalog]) h += row(`data-a="prod"`, prodOf(C.catalog, c.stock[0]) ? `${C.catalog}/${c.stock[0]}.png` : "freelife/apple/1f6d2.png", "Products", `${c.stock.length}/${3 + c.stage * 2} on the shelves · hype ${Math.round(avgHype(c))}`);
     h += row(`data-a="mkt"`, "freelife/apple/1f4e3.png", `Marketing: ${MKT[c.mkt]}`, "Tap to change the yearly budget");
     h += row(`data-a="rivals"`, "freelife/apple/2694-fe0f.png", "Competition and acquisitions", `${rivalsFor(c.cat).length} rival chains · pressure ${Math.round(pressure(c.cat) * 100)}%`);
     h += `<div class="sec">Run it</div>`;
@@ -586,7 +586,7 @@
       const p = prodOf(dir, f);
       if (p) h += row(`data-s="${f}"`, `${dir}/${f}.png`, esc(p.label), `${usdf(p.price)} · hype ${Math.round(c.hype[f] ?? 60)} · tap to remove`);
     });
-    if (!c.stock.length) h += `<div class="row" style="cursor:default"><div class="t"><b>Empty shelves</b><span>Stock something below.</span></div></div>`;
+    if (!c.stock.length) h += `<div class="row" style="cursor:default"><img src="freelife/apple/1f4e6.png" alt="" style="object-fit:contain"><div class="t"><b>Empty shelves</b><span>Stock something below.</span></div></div>`;
     h += `<div class="sec">Catalog</div>`;
     list.filter((p) => !c.stock.includes(p.file)).forEach((p) => (h += row(`data-p="${p.file}"`, `${dir}/${p.file}.png`, esc(p.label), `${usdf(p.price)} · stock cost ${money(p.price * 35 * Math.sqrt(c.locs))}`)));
     openScreen("PRODUCTS", () => openCo(c), h);
@@ -609,7 +609,7 @@
   function openRivals(c) {
     const rs = rivalsFor(c.cat);
     let h = `<div class="sec">Rival chains</div>`;
-    rs.forEach((r, i) => (h += row(`data-r="${i}"`, "", esc(r.name), `${r.locs} locations · strength ${Math.round(r.strength)} · buy for ${money(rivalPrice(c, r))}`)));
+    rs.forEach((r, i) => (h += row(`data-r="${i}"`, "freelife/apple/2694-fe0f.png", esc(r.name), `${r.locs} locations · strength ${Math.round(r.strength)} · buy for ${money(rivalPrice(c, r))}`)));
     openScreen("COMPETITION", () => openCo(c), h);
     sList.querySelectorAll("[data-r]").forEach((el) => (el.onclick = () => acquireCard(c, rs[+el.dataset.r])));
   }
@@ -653,7 +653,7 @@
   function openMgr(c) {
     const R = [["ops", "Operations", "Cuts costs, +1.2% margin per level"], ["mkt", "Marketing", "Boosts reputation and sales"], ["fin", "Finance", "Lower interest and taxes, stops fraud"]];
     let h = `<div class="sec">Executives</div>`;
-    R.forEach(([k, n, d]) => (h += row(`data-m="${k}"`, "", `${n}: level ${c.mgr[k]}`, `${d} · ${c.mgr[k] ? `paid ${money(salary(c.mgr[k]))}/yr` : "vacant"}`)));
+    R.forEach(([k, n, d]) => (h += row(`data-m="${k}"`, "freelife/apple/1f454.png", `${n}: level ${c.mgr[k]}`, `${d} · ${c.mgr[k] ? `paid ${money(salary(c.mgr[k]))}/yr` : "vacant"}`)));
     openScreen("MANAGEMENT", () => openCo(c), h);
     sList.querySelectorAll("[data-m]").forEach((el) => (el.onclick = () => mgrCard(c, el.dataset.m)));
   }
@@ -681,17 +681,17 @@
   function openFin(c) {
     const my = value(c) * c.own;
     let h = `<div class="sec">Finance</div>`;
-    h += `<div class="row sm" style="cursor:default"><div class="t"><b style="font-weight:600">Cash ${money(c.cash)} · Debt ${money(c.debt)} · Stake ${Math.round(c.own * 100)}%</b><span>Company value ${money(value(c))}${c.pub ? ` · share ${usdf(sharePrice(c))}` : ""}</span></div></div>`;
-    h += row(`data-f="loan"`, "", "Borrow from the bank", `Up to ${money(Math.max(0, maxDebt(c) - c.debt))} more at 8%`);
-    if (c.debt > 0) h += row(`data-f="repay"`, "", "Repay debt", `${money(c.debt)} owed`);
-    h += row(`data-f="wd"`, "", "Take cash out", `${money(c.cash)} in the company`);
-    h += row(`data-f="inj"`, "", "Put your own money in", `Bank ${money(bank())}`);
+    h += `<div class="row sm" style="cursor:default"><img src="freelife/apple/1f4ca.png" alt="" style="object-fit:contain"><div class="t"><b style="font-weight:600">Cash ${money(c.cash)} · Debt ${money(c.debt)} · Stake ${Math.round(c.own * 100)}%</b><span>Company value ${money(value(c))}${c.pub ? ` · share ${usdf(sharePrice(c))}` : ""}</span></div></div>`;
+    h += row(`data-f="loan"`, "freelife/apple/1f3e6.png", "Borrow from the bank", `Up to ${money(Math.max(0, maxDebt(c) - c.debt))} more at 8%`);
+    if (c.debt > 0) h += row(`data-f="repay"`, "freelife/apple/1f4b5.png", "Repay debt", `${money(c.debt)} owed`);
+    h += row(`data-f="wd"`, "freelife/apple/1f4b8.png", "Take cash out", `${money(c.cash)} in the company`);
+    h += row(`data-f="inj"`, "freelife/apple/1f4b0.png", "Put your own money in", `Bank ${money(bank())}`);
     if (!c.pub) {
-      h += row(`data-f="inv"`, "", "Sell a stake to investors", `10-30% for cash, you keep control above 50%`);
-      h += row(`data-f="ipo"`, "", "Go public (IPO)", c.stage >= 2 && c.locs >= 15 ? "Sell 25% on the stock market" : "Needs a national company with 15+ locations");
+      h += row(`data-f="inv"`, "freelife/apple/1f91d.png", "Sell a stake to investors", `10-30% for cash, you keep control above 50%`);
+      h += row(`data-f="ipo"`, "freelife/apple/1f514.png", "Go public (IPO)", c.stage >= 2 && c.locs >= 15 ? "Sell 25% on the stock market" : "Needs a national company with 15+ locations");
     } else {
-      h += row(`data-f="sellsh"`, "", "Sell shares", `Your stake is worth ${money(my)}`);
-      h += row(`data-f="buysh"`, "", "Buy back shares", `${usdf(sharePrice(c))} per share`);
+      h += row(`data-f="sellsh"`, "freelife/apple/1f4b8.png", "Sell shares", `Your stake is worth ${money(my)}`);
+      h += row(`data-f="buysh"`, "freelife/apple/1f4c8.png", "Buy back shares", `${usdf(sharePrice(c))} per share`);
     }
     openScreen("FINANCE", () => openCo(c), h);
     sList.querySelectorAll("[data-f]").forEach((el) => (el.onclick = () => finAct(c, el.dataset.f)));

@@ -2327,7 +2327,7 @@ que el usuario diga "es mio" no cuenta.
       @keyframes bhShake{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
       .at-play.bh-drilling canvas{animation:bhDrill .13s linear infinite}
       @keyframes bhDrill{0%,100%{transform:translate(0,0)}20%{transform:translate(-2px,1px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-1px,-2px)}80%{transform:translate(1px,2px)}}
-      @media (prefers-reduced-motion: reduce){.at-play.bh-drilling canvas{animation:none}}
+      @media (prefers-reduced-motion: reduce){html:not(.fl-motion-allow) .at-play.bh-drilling canvas{animation:none}}
       .phone.dark .bh-stage,.phone.dark .bh-log{color:#f1f2f4}
       .phone.dark .bh-scene{color:#c9ccd2}
     `;

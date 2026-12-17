@@ -19,7 +19,7 @@
 
   const T = (en, es, pt) => en;
   const CAREER = T("Political Career", "Carrera Política", "Carreira Política");
-  const ICON = "special/politician.png";
+  const ICON = "emoji/1f3db-fe0f.png";
   const E = (code) => `emoji/${code}.png`;
   const rnd = Math.random;
   const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
@@ -1312,6 +1312,8 @@
   }
 
   function startCareer() {
+    const pNow = P();
+    if (pNow.active || pNow.candidate) return openPolitics();
     if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Politician")) return;
     if (state.prison) return notice(CAREER, T("You can't run for office from prison.", "No puedes postularte desde la cárcel.", "Você não pode se candidatar da prisão."), null, true);
     if (state.age < 18) return notice(CAREER, T("You must be at least 18 to run for office.", "Tienes que tener al menos 18 años para postularte.", "Você precisa ter pelo menos 18 anos para se candidatar."), null, true);

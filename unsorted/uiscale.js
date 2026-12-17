@@ -29,6 +29,8 @@
       "; }" +
       ".phone {" +
       "zoom: var(--ui-scale) !important;" +
+      "width: calc(100vw / var(--ui-scale)) !important;" +
+      "max-width: none !important;" +
       "height: calc(100vh / var(--ui-scale)) !important;" +
       "}";
     document.head.appendChild(style);

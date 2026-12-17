@@ -609,7 +609,7 @@
       t = sList.querySelector('[data-pack="dealer"]');
     t && t.remove();
     const a = sList.querySelector('[data-pack="mafia"]'),
-      o = `<div class="row sp-pack" data-pack="cartel"><img src="special/dealer.png" alt=""><div class="t"><b>Cartel</b><span>Work your way up a drug cartel!</span></div>${CHEV}</div>`;
+      o = `<div class="row sp-pack" data-pack="cartel"><img src="emoji/1f48a.png" alt=""><div class="t"><b>Cartel</b><span>Work your way up a drug cartel!</span></div>${CHEV}</div>`;
     return (
       a ? a.insertAdjacentHTML("afterend", o) : sList.insertAdjacentHTML("beforeend", o),
       (sList.querySelector('[data-pack="cartel"]').onclick = () => {

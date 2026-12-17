@@ -113,7 +113,12 @@
       async function restoreLife(e) {
         // [fix] a slow IndexedDB open used to look like "no save" and opened a new life. Retry once,
         // and keep the two errors apart: "no playable save" (the record is gone) and "db error" (try later).
-        let t = null;
+        let t = null,
+          backup = null;
+        try {
+          const b = JSON.parse(localStorage.getItem("bitlifepp-last-save") || "null");
+          if (b && b.id === e && b.state && b.savedAt) backup = b;
+        } catch {}
         try {
           t = await dbDo("readonly", (t) => t.get(e));
         } catch (err) {
@@ -121,20 +126,84 @@
           try {
             t = await dbDo("readonly", (t) => t.get(e));
           } catch (err2) {
-            throw new Error("db error");
+            if (backup) t = backup;
+            else throw new Error("db error");
           }
         }
+        // [fix] if the app was suspended before IndexedDB finished, the synchronous backup is newer
+        if (backup && (!t || !t.state || +backup.savedAt > +((t.summary && t.summary.savedAt) || 0))) t = backup;
         if (!t || !t.state || (t.summary && t.summary.dead)) throw new Error("no playable save");
         const a = t.state,
           o = new Set();
-        void 0 === a.bankOpen && (a.bankOpen = (a.age || 0) >= 13 || "custodial"),
-          a.bankOpen || (a.bankOpen = "custodial");
+        void 0 === a.bankOpen && (a.bankOpen = (a.age || 0) >= 13);
         for (const e of Object.keys(state)) delete state[e];
         Object.assign(state, a);
-        // [fix] old or damaged saves can miss collections that later systems assume exist
-        // (Age Up threw on props.reduce, and a non-array value broke .length/.filter)
-        for (const k of ["props", "cars", "heirlooms", "bankAccts", "bankTx", "family", "friends", "lovers"])
+        // [fix] old or damaged saves can miss core data that later systems assume exists
+        // (Age Up threw on props.reduce, the main menu on state.acc, and the avatar on state.mod)
+        for (const k of [
+          "parents", "family", "friends", "lovers", "exes", "props", "cars", "pets", "ills",
+          "heirlooms", "bankAccts", "bankTx", "paintings", "medals",
+        ])
           if (!Array.isArray(state[k])) state[k] = [];
+        if (!Array.isArray(state.listings))
+          state.listings = "function" == typeof newListings ? newListings() : [];
+        if (!Array.isArray(state.jobBoard))
+          state.jobBoard = "function" == typeof jobBoard ? jobBoard() : [];
+        if (!state.stats || "object" != typeof state.stats)
+          state.stats = { Happiness: 90, Health: 100, Smarts: 40, Looks: 70 };
+        for (const k of ["Happiness", "Health", "Smarts", "Looks"])
+          Number.isFinite(state.stats[k]) || (state.stats[k] = 50);
+        if (!state.look || "object" != typeof state.look)
+          state.look =
+            "function" == typeof randomLook
+              ? randomLook(state.gender || state.birthGender || "m", Math.min(60, state.age || 0))
+              : {};
+        state.acc = Object.assign(
+          { eyewear: null, headwear: null, mask: null, scar: null, patch: null },
+          state.acc && "object" == typeof state.acc ? state.acc : {},
+        );
+        state.mod = Object.assign(
+          {
+            style: null,
+            xHair: null,
+            effect: "none",
+            color: null,
+            eyeColor: null,
+            skinColor: null,
+            eyeFx: "none",
+            skinFx: "none",
+          },
+          state.mod && "object" == typeof state.mod ? state.mod : {},
+        );
+        if (!state.social || "object" != typeof state.social) state.social = {};
+        if (!state.art || "object" != typeof state.art)
+          state.art = {
+            skill: 0,
+            fame: 0,
+            fans: 0,
+            sold: 0,
+            fameOn: !1,
+            made: {},
+            classAge: -1,
+            showAge: -1,
+          };
+        if (!state.shops || "object" != typeof state.shops)
+          state.shops = {
+            bike: "Bicycle Shop",
+            race: "Race Shop",
+            jewel: "Jewelers",
+            fake: "Faux Jewelry",
+            music: "Music Shop",
+          };
+        if (!Array.isArray(state.carDealers)) state.carDealers = [];
+        if (!state.featSeen || "function" != typeof state.featSeen.has)
+          state.featSeen = Array.isArray(state.featSeen)
+            ? new Set(state.featSeen)
+            : state.featSeen && Array.isArray(state.featSeen.__flSet)
+              ? new Set(state.featSeen.__flSet)
+              : new Set(
+                  state.featSeen && "object" == typeof state.featSeen ? Object.keys(state.featSeen) : [],
+                );
         const n = (e) => {
           if (e && "object" == typeof e && !o.has(e)) {
             if ((o.add(e), e instanceof Set)) {

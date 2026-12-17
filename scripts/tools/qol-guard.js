@@ -17,6 +17,21 @@
  */
 (() => {
   "use strict";
+  // [fix] Reduced Motion follows the game's own option; the OS setting alone must not reduce animations
+  try {
+    const origMM = window.matchMedia ? window.matchMedia.bind(window) : null;
+    try { document.documentElement.classList.toggle("fl-motion-allow", localStorage.getItem("fl_ui_motion") !== "1"); } catch {}
+    if (origMM) {
+      window.matchMedia = function (q) {
+        const res = origMM(q);
+        if (!/prefers-reduced-motion\s*:\s*reduce/i.test(String(q))) return res;
+        let on = false;
+        try { on = localStorage.getItem("fl_ui_motion") === "1"; } catch {}
+        if (on === res.matches) return res;
+        return { matches: on, media: String(q), onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent() { return false; } };
+      };
+    }
+  } catch {}
   if (window.FL_QOL) return;
   const LS = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   const AGE = [], STUCK = [], ORPHANS = [], CHANGES = [];
@@ -68,7 +83,8 @@
   };
 
   // ---- 6/7. CSS
-  const css = `@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  const css = `html.fl-motion-reduced *,html.fl-motion-reduced *::before,html.fl-motion-reduced *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+html.fl-anim-off *,html.fl-anim-off *::before,html.fl-anim-off *::after{animation:none!important;transition:none!important}
 @media (pointer: coarse){html:not(.qol-notouch) .row{min-height:48px}}
 #flQolToast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);max-width:92vw;background:rgba(20,22,30,.94);color:#fff;border-radius:12px;padding:9px 14px;font:600 13px/1.35 system-ui,sans-serif;z-index:99998;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer;opacity:0;transition:opacity .25s;pointer-events:none}
 #flQolToast.on{opacity:1;pointer-events:auto}

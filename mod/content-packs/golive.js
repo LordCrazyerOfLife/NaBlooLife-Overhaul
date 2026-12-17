@@ -225,7 +225,7 @@ que el usuario diga "es mio" no cuenta.
     "@keyframes flheart{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--dx),-230px) scale(1.15);opacity:0}}" +
     "@keyframes flgift{0%{box-shadow:0 0 0 rgba(255,255,255,0)}30%{box-shadow:0 0 18px var(--ac)}100%{box-shadow:0 0 0 rgba(255,255,255,0)}}" +
     "@keyframes flup{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}" +
-    "@media (prefers-reduced-motion:reduce){.flblink,.flpanel,.flgift{animation:none!important}}";
+    "@media (prefers-reduced-motion:reduce){html:not(.fl-motion-allow) .flblink,html:not(.fl-motion-allow) .flpanel,html:not(.fl-motion-allow) .flgift{animation:none!important}}";
 
   function h(tag, css, txt) {
     const e = document.createElement(tag);

@@ -579,7 +579,7 @@
 @keyframes tfpod-fb{0%,90%,100%{opacity:0}93%{opacity:1}}
 @keyframes tfpod-glow{0%,100%{opacity:.78}50%{opacity:1}}
 @keyframes tfpod-sp{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
-@media (prefers-reduced-motion:reduce){.tfpod *{animation:none!important;transition:none!important}.tfpod-sp{opacity:1}}`;
+@media (prefers-reduced-motion:reduce){html:not(.fl-motion-allow) .tfpod *{animation:none!important;transition:none!important}html:not(.fl-motion-allow) .tfpod-sp{opacity:1}}`;
   function tfpodCss() {
     if (document.getElementById("tfpod-css")) return;
     const s = document.createElement("style");

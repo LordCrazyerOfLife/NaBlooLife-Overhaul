@@ -23,7 +23,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const E = (c) => `emoji/${c}.png`;
     const SFXV = { win: "SFX_MusicProducer_BangerAward.wav", lose: "crowd-jeer.wav", sign: "SFX_MusicProducer_LabelSign.wav", coin: "coins-change.mp3", cash: "a16_sndChaChing.wav", ach: "a16_sndAchievement.wav", bad: "a16_sndBankruptcy.wav", deal: "a16_sndSuccessfulShakedown.wav", tick: "clock-tick.mp3" };
     function sfx(k, vol) { try { const a = new Audio("sounds/" + (SFXV[k] || k)); a.volume = vol == null ? 0.5 : vol; a.play().catch(() => {}); } catch (e) { /* sin sonido */ } }
-    const ICON = "special/business.png";
+    const ICON = "emoji/1f4c8.png";
     const NAME = "Wall Street";
     const rnd = Math.random, ri = (a, b) => a + Math.floor(rnd() * (b - a + 1)), pick = (a) => a[Math.floor(rnd() * a.length)];
     const clampN = (v, a, b) => Math.max(a, Math.min(b, v));

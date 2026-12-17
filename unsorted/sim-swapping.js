@@ -1016,6 +1016,7 @@
           (t.cryptoReal = (t.cryptoReal || 0) - e.cost),
           t.hold.splice(t.hold.indexOf(e), 1);
       });
+    "function" == typeof renderStats && renderStats();
     const s = state.simSwap;
     return s && s.dirty && (delete s.dirty[e], s.hops && delete s.hops[e]), Math.round(a);
   }

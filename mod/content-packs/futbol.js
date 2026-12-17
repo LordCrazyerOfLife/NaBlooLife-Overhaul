@@ -4304,24 +4304,14 @@
           ? row("fbSummary", E("1f3c1"), T("Career summary"), `${f.career.apps} ${T("apps")} · ${f.career.goals} ${T("goals")} · ${f.trophies.length} ${T("trophies")}`) +
             row("fbTrophies", E("1f3c6"), T("Trophy cabinet"), `${f.trophies.length} ${T("pieces of silverware")}`) +
             row("fbHistory", E("1f4d6"), T("Season history"), `${f.history.length} ${T("seasons")}`)
-          : row("fbStart", ICON, T("Start a Football Career"), T("High school team, academy, first team, the world")) +
-            row("fbAbout", E("1f4d6"), T("How it works"), T("Training, scouts, contracts, cups and the Ballon d'Or")));
+          : row("fbStart", ICON, T("Start a Football Career"), T("High school team, academy, first team, the world")));
       if (retired) {
         tap("fbSummary", () => careerSummaryCard(f));
         tap("fbTrophies", () => trophyScreen(f));
         tap("fbHistory", () => historyScreen(f));
       } else {
         tap("fbStart", () => startCareer());
-        tap("fbAbout", () => aboutCard());
       }
-      const foot = document.createElement("div");
-      foot.className = "mm-foot";
-      foot.style.padding = "10px 14px";
-      foot.style.textAlign = "left";
-      foot.textContent = retired
-        ? "A football life ends, but the record stays. Start a new life to do it again."
-        : "You can start a football career from age 10. The school team is where every story begins.";
-      sList.appendChild(foot);
       return;
     }
 
@@ -4541,9 +4531,7 @@ tap("fbCountryLeague", () => {
       )
       .join("");
     openScreen(T("Choose your position"), () => openFutbol());
-    sList.innerHTML =
-      `<div class="mm-foot" style="padding:8px 14px;text-align:left">${esc(T("Your position decides how you score, how you assist and what the coach expects from you. You can change it later in your career."))}</div>` +
-      lines;
+    sList.innerHTML = lines;
     POSITIONS.forEach((p, i) => tap(`pos${i}`, () => confirmPosition(f, i)));
     sList.scrollTop = 0;
   }
@@ -4623,9 +4611,7 @@ tap("fbCountryLeague", () => {
       ["nation", T("National team")],
       ["individual", T("Individual awards")],
     ];
-    let html = `<div class="mm-foot" style="padding:8px 14px;text-align:left">${esc(
-      T("Everything you have won, in order. The cabinet never empties."),
-    )}</div>`;
+    let html = "";
     groups.forEach(([k, label]) => {
       const list = f.trophies.filter((t) => t.k === k);
       if (!list.length) return;
@@ -4764,18 +4750,6 @@ tap("fbCountryLeague", () => {
       (f.natCup ? row("", flagFor(f), f.natCup.name, `${f.natCup.done ? T("Finished") : T("In camp: press 1 Week for the next match")} · ${(f.natCup.results || []).length} ${T("played")}`, true, "") : "") +
       row("", flagFor(f), bornName() || T("National team"), f.nat.called ? `${f.nat.caps} ${T("caps")} · ${f.nat.goals} ${T("goals")}${f.nat.debut ? ` · ${T("debut")} ${f.nat.debut}` : ""}` : T("Not called up yet"), true, "") +
       (f.nat.hist.length ? section(T("Tournaments")) + rows : "");
-    sList.insertAdjacentHTML(
-      "beforeend",
-      `<div class="mm-foot" style="padding:10px 14px 0;text-align:left">${esc(T("You can only play for the country you were born in:"))} ${esc(bornName())}.</div>`,
-    );
-    if (!f.nat.called) {
-      sList.insertAdjacentHTML(
-        "beforeend",
-        `<div class="mm-foot" style="padding:10px 14px;text-align:left">${esc(
-          T("Get your skill above 68 and your fame above 12, and the call will come."),
-        )}</div>`,
-      );
-    }
     sList.scrollTop = 0;
   }
 

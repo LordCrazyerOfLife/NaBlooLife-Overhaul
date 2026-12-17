@@ -176,8 +176,7 @@
       `<div class="row"><img src="${ICON.race}" alt=""><div class="t"><b>Illegal Street Racer</b><span>Run the underground circuit. The police are always listening.</span></div></div>` +
       `<div class="sec">What you need</div>` +
       row("rcStart", ICON.car, cars.length ? "Start racing" : "Find a car first", cars.length ? `${cars.length} car${cars.length === 1 ? "" : "s"} in your garage` : "Buy a car or visit the underground auction", !cars.length) +
-      row("rcAuctionIntro", ICON.money, "Underground auction", "Exotic cars, no paperwork, no normal dealership", false) +
-      `<div class="sec">The Rules</div><div class="row"><img src="${ICON.heat}" alt=""><div class="t"><b>Heat is everything</b><span>Win, crash, and run from the police. High heat makes them look for you nationwide.</span></div></div>`;
+      row("rcAuctionIntro", ICON.money, "Underground auction", "Exotic cars, no paperwork, no normal dealership", false);
     tap("rcStart", startRacing);
     tap("rcAuctionIntro", openAuction);
     if (r.active) openRacing();
@@ -794,8 +793,7 @@
     sList.innerHTML =
       `<div class="row"><img src="${ICON.art}" alt=""><div class="t"><b>Artist</b><span>Paint real pieces on a canvas and sell them to buyers from every walk of life.</span></div></div>` +
       section("Requirements") +
-      row("arStart", ICON.art, "Start painting", "Age 16+ · No degree required", false) +
-      `<div class="sec">How it works</div><div class="row"><img src="${ICON.paint}" alt=""><div class="t"><b>Your hand, your gallery</b><span>Every piece is saved in localStorage. Fame makes collectors pay more.</span></div></div>`;
+      row("arStart", ICON.art, "Start painting", "Age 16+ · No degree required", false);
     tap("arStart", startArtist);
     if (a.active) openArtist();
   }
@@ -1108,21 +1106,22 @@
     if (state.job && state.job.athlete) out.push("Pro Athlete");
     return out.filter((n) => n !== except);
   }
-  window.FL_CAREERS = {
-    list: () => careerNames(),
-    canStart(name) {
-      const busy = careerNames(name);
-      if (!busy.length) return true;
-      if (typeof notice === "function")
-        notice(
-          "One career at a time",
-          `You are already a ${busy[0]}. Quit that career before starting a new one.`,
-          null,
-          true,
-        );
-      return false;
-    },
-  };
+  if (!window.FL_CAREERS)
+    window.FL_CAREERS = {
+      list: () => careerNames(),
+      canStart(name) {
+        const busy = careerNames(name);
+        if (!busy.length) return true;
+        if (typeof notice === "function")
+          notice(
+            "One career at a time",
+            `You are already a ${busy[0]}. Quit that career before starting a new one.`,
+            null,
+            true,
+          );
+        return false;
+      },
+    };
 
   // "Your Job" opens the same menu the career has in Special Careers.
   const origJobScreen = window.openJobScreen;

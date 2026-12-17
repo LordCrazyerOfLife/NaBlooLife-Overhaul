@@ -312,7 +312,8 @@
             looks: rint(...e.gain),
             happiness: rint(e.identity ? 10 : 0, e.identity ? 20 : 8),
             confidence: rint(4, 8),
-          });
+          }),
+            renderStats();
           return (
             say(
               `I had ${/^[aeiou]/i.test(e.name) ? "an" : "a"} ${a} done by ${t.name}, and it was a success.`,
@@ -337,6 +338,7 @@
             happiness: -rint(...l),
             confidence: -rint(3, 12),
           });
+        renderStats();
         if ("disappointing" === s)
           return (
             say(
@@ -388,7 +390,7 @@
             [
               "Get a second opinion",
               () => {
-                LifeEvents.applyEffects(state, { confidence: 3, happiness: 2 });
+                LifeEvents.applyEffects(state, { confidence: 3, happiness: 2 }), renderStats();
                 say(`Another doctor told me my ${a} just needs more time to heal.`),
                   notice(
                     "Second opinion",
@@ -409,13 +411,14 @@
                     !0,
                   );
                 if (((state.money -= o), renderStats(), chance(0.6))) {
-                  LifeEvents.applyEffects(state, { looks: rint(3, 8), confidence: 5, happiness: 4 });
+                  LifeEvents.applyEffects(state, { looks: rint(3, 8), confidence: 5, happiness: 4 }),
+                    renderStats();
                   return (
                     say(`${t.name} fixed my ${a}.`),
                     notice("Fixed", `${t.name} corrected your ${a}. Much better!`, null, !0)
                   );
                 }
-                LifeEvents.applyEffects(state, { happiness: -4, confidence: -3 });
+                LifeEvents.applyEffects(state, { happiness: -4, confidence: -3 }), renderStats();
                 say(`Corrective treatment on my ${a} didn't help.`),
                   notice("No change", "The corrective treatment didn't make a difference.", null, !0);
               },
@@ -437,7 +440,7 @@
             [
               "Accept it",
               () => {
-                LifeEvents.applyEffects(state, { happiness: -2, confidence: -2 });
+                LifeEvents.applyEffects(state, { happiness: -2, confidence: -2 }), renderStats();
                 say(`I learned to live with my ${a}.`),
                   notice("Accepted", "You decided to live with it.", null, !0);
               },
@@ -466,6 +469,7 @@
                   );
                 state.money -= o;
                 LifeEvents.applyEffects(state, { health: rint(5, 15) });
+                renderStats();
                 say(`I got follow-up care after my botched ${a}.`),
                   notice(
                     "Follow-up care",
@@ -488,6 +492,7 @@
                   const e = Math.max(2 * t.quote, 1e3 * rint(5, 60));
                   state.money += e;
                   LifeEvents.applyEffects(state, { happiness: 8 });
+                  renderStats();
                   return (
                     say(`I sued ${t.name} for botching my ${a} and won ${usd(e)}.`),
                     notice(
@@ -501,6 +506,7 @@
                 const e = localPrice(1e3 * rint(2, 15));
                 state.money = (state.money - e);
                 LifeEvents.applyEffects(state, { happiness: -6, stress: 8 });
+                renderStats();
                 say(`I sued ${t.name} over my ${a} and lost.`),
                   notice(
                     "Lawsuit lost",
@@ -535,14 +541,18 @@
         let h = s;
         (ev.innerHTML = `<div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="jm-tag" style="margin-top:12px">Salon &amp; Spa</div>\n      <h4><img src="${e}" alt=""><span>${t}</span></h4><div class="lead">${a}</div>\n      <div class="acc-prev"><span class="acc-arrow l" id="accL"></span><canvas width="250" height="250" id="accCv"></canvas><span class="acc-arrow r" id="accR"></span></div>\n      ${l ? '<div class="acc-name" id="accName"></div>' : ""}\n      <button class="jm-apply ev-btn" id="accPick">${o}</button>`),
           (ev.style.overflow = "visible");
-        const p = document.getElementById("accCv").getContext("2d"),
-          m = () => {
-            const e = h;
-            l && (document.getElementById("accName").textContent = l(h)),
-              r(h, c, u).then((t) => {
+        const p = document.getElementById("accCv").getContext("2d");
+        let _pt = null;
+        const m = () => {
+          const e = h;
+          l && (document.getElementById("accName").textContent = l(h)),
+            clearTimeout(_pt),
+            (_pt = setTimeout(() => {
+              r(e, c, u).then((t) => {
                 h === e && (p.clearRect(0, 0, 250, 250), p.drawImage(t, 0, 0));
               });
-          };
+            }, 30));
+        };
         (document.getElementById("accL").onclick = () => {
           (h = (h - 1 + n) % n), play("choice"), m();
         }),

@@ -16,7 +16,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
 
   function init(X, W) {
     const { C, E, rnd, ri, pick, clampN, money, price, esc, fmt, row, piece, click, card, scene, acts, apply, news, screenOpen, spendCash } = X;
-    const ID = "model", NAME = "Model", ICON = "special/model.png";
+    const ID = "model", NAME = "Model", ICON = "emoji/1f457.png";
     const LV = ["New face", "Local model", "Regional model", "National model", "International model", "Supermodel"];
     const TYPES = ["runway", "commercial", "fitness", "plus-size", "high fashion", "influencer-model", "parts model"];
     const JOBS = [

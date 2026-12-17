@@ -973,7 +973,8 @@
             (t) =>
               (t.onclick = () => {
                 const a = t.dataset.p;
-                if ((n(), "sell" === a)) return setTimeout(() => sellCarCard(e), 50);
+                if ((n(), "sell" === a)) return needBank("sell a car") && setTimeout(() => sellCarCard(e), 50);
+                if ("loan" === a && !needBank("apply for a car loan")) return;
                 if (state.age < 18)
                   return notice("Too young", "You must be at least 18 years old to buy a car.");
                 if (!state.license && !isOldEra()) return setTimeout(() => drivingLicenseCard(), 50);
@@ -1262,6 +1263,7 @@
         t >= 0 && state.cars.splice(t, 1);
       }
       function sellCarCard(e) {
+        if (!needBank("sell a car")) return;
         const t = carValue(e),
           a = [0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4].map((e) => 10 * Math.round((t * e) / 10));
         (ev.innerHTML = `<div class="jcw"><div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="jm-tag" style="margin-top:12px">Car</div>\n      <h4><img src="${carImg(e)}" alt="" style="width:34px;height:auto"><span>${carName(e)}</span></h4>\n      <div class="lead">Try to sell your ${e.color} ${carName(e)} today!</div>\n      <table class="jc"><tbody><tr><td><b>Age:</b> ${0 === e.age ? "Brand new" : `${e.age} Year${e.age > 1 ? "s" : ""}`}</td></tr><tr><td><b>Estimated Value:</b> ${usd(t)}</td></tr></tbody></table>\n      <div class="ev-bars"><b>Condition</b><i><u style="width:${Math.max(3, e.cond)}%;background:${barCol(e.cond)}"></u></i></div>\n      <label class="hr-lab">Pick your list price:</label>\n      <div class="hr-sel"><select id="carList">${a.map((e) => `<option value="${e}"${e === a[3] ? " selected" : ""}>${usd(e)}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" data-s="ad">Post an ad online</button><button class="jm-apply ev-btn" data-s="black">Sell it on the black market</button></div>`),
@@ -1559,7 +1561,8 @@
             (t) =>
               (t.onclick = () => {
                 const a = t.dataset.p;
-                if ((n(), "sell" === a)) return setTimeout(() => sellHouseCard(e), 50);
+                if ((n(), "sell" === a)) return needBank("sell a property") && setTimeout(() => sellHouseCard(e), 50);
+                if ("mortgage" === a && !needBank("apply for a mortgage")) return;
                 if (state.age < 18) return show("Too Young", "You must be at least 18 to buy property.");
                 if ("mortgage" === a && isOldEra() && e.price < eraCash(300))
                   return show(

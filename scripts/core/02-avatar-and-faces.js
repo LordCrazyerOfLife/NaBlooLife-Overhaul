@@ -1989,12 +1989,16 @@ function zodiacSign() {
           const e = document.querySelector("#sProfile .money .amt");
           e && (e.textContent = usd(state.money));
           const t = document.querySelectorAll("#sProfile .money .amt")[1];
-          t && (t.textContent = usd(state.cash || 0)),
+          t && (t.textContent = usd(state.cash || 0));
+          const _mc = t && t.closest(".mcol");
+          _mc && (_mc.style.display = state.bankOpen ? "" : "none");
             prayBtn.classList.toggle("hide", !Object.values(state.stats).some((e) => e < 13));
         }),
         (state.age = 0),
         (state.money = 0),
         (state.cash = 0),
+        (state.bankOpen = !1),
+        (state.bankOpenedAt = null),
         (state.stats = { Happiness: 90, Health: 100, Smarts: 40, Looks: 70 }),
         PICK && PICK.money && (state.money = PICK.money),
         PICK && PICK.stats)

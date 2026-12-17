@@ -1398,7 +1398,7 @@ que el usuario diga "es mio" no cuenta.
         if (!sList.querySelector('[data-pack="director"]')) {
           const d = R();
           const sub = d.active ? "Your film career" : "Write, finance, cast and shoot your own films";
-          const html = `<div class="row sp-pack" data-pack="director"><img src="director/clap.png" alt=""><div class="t"><b>Movie Director</b><span>${sub}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`;
+          const html = `<div class="row sp-pack" data-pack="director"><img src="emoji/1f3ac.png" alt=""><div class="t"><b>Movie Director</b><span>${sub}</span></div>${typeof CHEV !== "undefined" ? CHEV : ""}</div>`;
           // alphabetical spot in the main pack list (before Fighter), never down in the crime section
           const anchor = sList.querySelector('[data-pack="fighter"]') || sList.querySelector('[data-pack="mafia"]') || sList.querySelector(".sp-pack");
           anchor ? anchor.insertAdjacentHTML("beforebegin", html) : sList.insertAdjacentHTML("beforeend", html);

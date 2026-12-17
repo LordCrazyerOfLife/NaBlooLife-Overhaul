@@ -534,17 +534,156 @@
           ),
           screen.classList.add("open");
       }
+      const payAppMoney = (id, amt, memo) => {
+          txNote = { memo, app: id };
+          state.money = cents(state.money + amt);
+          renderStats();
+        },
+        PAY_APP_ACTIONS = {
+          paypal: {
+            label: "Shop online",
+            desc: "Buy something online with your linked account",
+            run: (e) => {
+              const c = localPrice(60);
+              if (state.money < c)
+                return notice("Not enough money", `You need ${usd(c)} for that online order.`, null, !0), !1;
+              payAppMoney(e.id, -c, `Online order with ${appName(e)}`);
+              state.stats.Happiness = clamp(state.stats.Happiness + 4);
+              renderStats();
+              say(`I bought something online with ${appName(e)}.`);
+              return !0;
+            },
+          },
+          venmo: {
+            label: "Split a bill",
+            desc: "Split a bill and get paid back by a friend",
+            run: (e) => {
+              const amt = localPrice(22);
+              payAppMoney(e.id, amt, `Bill split received on ${appName(e)}`);
+              state.stats.Happiness = clamp(state.stats.Happiness + 2);
+              renderStats();
+              say(`A friend paid me back ${usd(amt)} on ${appName(e)}.`);
+              return !0;
+            },
+          },
+          googlepay: {
+            label: "Tap to pay for a coffee",
+            desc: "Buy a coffee with your phone",
+            run: (e) => {
+              const c = localPrice(8);
+              if (state.money < c)
+                return notice("Not enough money", `You need ${usd(c)} for a coffee.`, null, !0), !1;
+              payAppMoney(e.id, -c, `Coffee bought with ${appName(e)}`);
+              state.stats.Happiness = clamp(state.stats.Happiness + 2);
+              renderStats();
+              say(`I tapped my phone to buy a coffee with ${appName(e)}.`);
+              return !0;
+            },
+          },
+          cashapp: {
+            label: "Send cash to a friend",
+            desc: "Send a friend money and improve your relationship",
+            run: (e) => {
+              const c = localPrice(20);
+              if (state.money < c)
+                return notice("Not enough money", `You need ${usd(c)} to send.`, null, !0), !1;
+              payAppMoney(e.id, -c, `Sent money with ${appName(e)}`);
+              const f = (state.friends || []).find((x) => x && !x.dead);
+              f && (f.rel = clamp((f.rel || 0) + 8));
+              state.stats.Happiness = clamp(state.stats.Happiness + 2);
+              renderStats();
+              say(f ? `I sent ${usd(c)} to ${f.first} on ${appName(e)}.` : `I sent ${usd(c)} to a friend on ${appName(e)}.`);
+              return !0;
+            },
+          },
+          applepay: {
+            label: "Buy groceries",
+            desc: "Pay for groceries and eat a little healthier",
+            run: (e) => {
+              const c = localPrice(35);
+              if (state.money < c)
+                return notice("Not enough money", `You need ${usd(c)} for groceries.`, null, !0), !1;
+              payAppMoney(e.id, -c, `Groceries bought with ${appName(e)}`);
+              state.stats.Health = clamp(state.stats.Health + 3);
+              renderStats();
+              say(`I paid for groceries with ${appName(e)}.`);
+              return !0;
+            },
+          },
+          samsungpay: {
+            label: "Redeem rewards",
+            desc: "Cash in this year's rewards points",
+            run: (e) => {
+              const amt = localPrice(15);
+              payAppMoney(e.id, amt, `Rewards from ${appName(e)}`);
+              say(`I redeemed ${usd(amt)} in ${appName(e)} rewards.`);
+              return !0;
+            },
+          },
+          zelle: {
+            label: "Request money",
+            desc: "Ask a friend to pay you back instantly",
+            run: (e) => {
+              const amt = localPrice(30);
+              payAppMoney(e.id, amt, `Payment received on ${appName(e)}`);
+              state.stats.Happiness = clamp(state.stats.Happiness + 1);
+              renderStats();
+              say(`Someone paid me back ${usd(amt)} on ${appName(e)}.`);
+              return !0;
+            },
+          },
+          applecash: {
+            label: "Buy an app",
+            desc: "Buy a small app or game with your balance",
+            run: (e) => {
+              const c = localPrice(6);
+              if (state.money < c)
+                return notice("Not enough money", `You need ${usd(c)} to buy an app.`, null, !0), !1;
+              payAppMoney(e.id, -c, `App bought with ${appName(e)}`);
+              state.stats.Happiness = clamp(state.stats.Happiness + 2);
+              renderStats();
+              say(`I bought an app with ${appName(e)}.`);
+              return !0;
+            },
+          },
+        };
       function openPayApp(e) {
+        const def = (state.payApps || {})[e.id] || { since: socYear() },
+          act = PAY_APP_ACTIONS[e.id] || {
+            label: "Use app",
+            desc: "Use your linked payment account",
+            run: () => !1,
+          },
+          used = def.useAge === state.age,
+          canUse = bankOpen() && !used;
         (sTitle.textContent = appName(e).toUpperCase()),
           (sSub.style.display = "none"),
           (sBack.innerHTML = BACK_ICON),
           (sBack.onclick = openPayApps);
         const t = (state.bankTx || []).filter((t) => t.app === e.id);
         (sList.innerHTML =
-          `<div class="row">${bankLogo(e.logo, "1f4b3")}<div class="t"><b>${appName(e)}</b><span>Linked to ${bankFor()} · since ${state.payApps[e.id].since}</span></div></div>` +
+          `<div class="row">${bankLogo(e.logo, "1f4b3")}<div class="t"><b>${appName(e)}</b><span>Linked to ${bankFor()} · since ${def.since}</span></div></div>` +
+          `<div class="sec">Use ${appName(e)}</div><div class="row${canUse ? "" : " dis"}" id="appUse">${bankLogo(e.logo, "1f4b3")}<div class="t"><b>${act.label}</b><span>${!bankOpen() ? "Needs a linked bank account" : used ? "Already used this year" : act.desc}</span></div>${canUse ? CHEV : ""}</div>` +
           activityRow(t, "appAct") +
           `<div class="sec">Account</div><div class="row sm" id="appUnlink"><img src="${socIcon("delete")}"><div class="t"><b>Delete</b><span>Unlink and delete your ${appName(e)} account</span></div>${DOTS}</div>`),
           (sList.scrollTop = 0),
+          (document.getElementById("appUse").onclick = () => {
+            play("choice");
+            if (!bankOpen())
+              return notice(
+                "No bank account",
+                `${appName(e)} needs a linked bank account. Apply for one in Assets → Bank.`,
+                null,
+                !0,
+              );
+            if (used)
+              return notice("Already used", `You can only use ${appName(e)} once per year.`, null, !0);
+            const ok = act.run(e);
+            if (ok) {
+              (state.payApps[e.id] ||= def).useAge = state.age;
+              openPayApp(e);
+            }
+          }),
           (document.getElementById("appAct").onclick = () => {
             play("choice"), activityCard(t, `${appName(e)} Activity`);
           }),

@@ -280,7 +280,10 @@
       const tr = bar.querySelector(".tk-track");
       tr.innerHTML = html + html; // twice, for a seamless loop
       const len = items.reduce((s, n) => s + n.t.length, 0);
-      tr.style.animationDuration = Math.max(30, Math.round(len / 4.5)) + "s";
+      const half = tr.scrollWidth > 0 ? tr.scrollWidth / 2 : 0;
+      const dur = half > 0 ? Math.max(18, Math.round(half / 70)) : Math.max(30, Math.round(len / 4.5));
+      tr.style.setProperty("--tk-dur", dur + "s");
+      tr.style.animationDuration = dur + "s";
     } catch (e) {
       warn("ticker", e);
     }
@@ -383,14 +386,16 @@
 
   // ------------------------------------------------------------------ boot
   const css = `
-#flTicker{display:flex;align-items:center;gap:8px;height:24px;padding:0 10px;background:#101820;color:#e9f1f7;font:800 12.5px/24px "Avenir Next","Mulish","Nunito",system-ui,sans-serif;overflow:hidden;cursor:pointer;flex:0 0 auto}
-#flTicker .tk-tag{background:#e2401f;color:#fff;padding:0 7px;border-radius:4px;font-size:10.5px;letter-spacing:.8px;line-height:17px;flex:0 0 auto}
+#flTicker{display:flex;align-items:center;gap:8px;height:24px;padding:0 10px;background:#101820;color:#e9f1f7;font:800 12.5px/24px "Avenir Next","Mulish","Nunito",system-ui,sans-serif;overflow:hidden;cursor:pointer;flex:0 0 auto;box-shadow:inset 0 -1px 0 rgba(120,200,255,.35),0 0 14px rgba(60,170,255,.3)}
+#flTicker .tk-tag{background:#e2401f;color:#fff;padding:0 7px;border-radius:4px;font-size:10.5px;letter-spacing:.8px;line-height:17px;flex:0 0 auto;text-shadow:0 0 6px rgba(255,190,120,.8);box-shadow:0 0 10px rgba(226,64,31,.75)}
 #flTicker .tk-win{overflow:hidden;flex:1;min-width:0}
-#flTicker .tk-track{display:inline-flex;white-space:nowrap;animation:flTk 60s linear infinite}
-#flTicker .tk-track span{padding-right:46px}
-#flTicker .tk-track span::before{content:"\\25CF";color:#e2401f;margin-right:8px;font-size:8px;vertical-align:middle}
+#flTicker .tk-track{display:inline-flex;white-space:nowrap;will-change:transform;animation:flTk var(--tk-dur,60s) linear infinite}
+#flTicker .tk-track span{padding-right:46px;text-shadow:0 0 7px rgba(140,215,255,.7),0 0 15px rgba(70,160,255,.45)}
+#flTicker .tk-track span::before{content:"\\25CF";color:#e2401f;margin-right:8px;font-size:8px;vertical-align:middle;text-shadow:0 0 8px rgba(255,90,40,.95)}
 @keyframes flTk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion: reduce){#flTicker .tk-track{animation:none}}
+/* [fix] the ticker keeps moving on PC even with reduced motion, low-end mode or OS reduced motion */
+html.fl-anim-off #flTicker .tk-track,html.fl-motion-reduced #flTicker .tk-track,#flTicker .tk-track{animation:flTk var(--tk-dur,60s) linear infinite !important}
+@media (prefers-reduced-motion: reduce){#flTicker .tk-track{animation:flTk var(--tk-dur,60s) linear infinite !important}}
 #flMsg{position:absolute;left:10px;right:10px;top:10px;z-index:60;background:rgba(245,246,248,.97);color:#111;border-radius:14px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;animation:flMsgIn .3s cubic-bezier(.2,1.2,.3,1);font:700 14px/1.3 "Avenir Next","Mulish","Nunito",system-ui,sans-serif}
 #flMsg b{display:block;font-size:12.5px;color:#1a6fd1;margin-bottom:2px}
 #flMsg span{display:block}

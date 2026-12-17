@@ -1062,13 +1062,17 @@
       document.querySelector("#pray span").innerHTML =
         '<img src="stat-emoji/pray.png" alt="" style="width:26px;height:26px;vertical-align:middle">';
       const stats = document.getElementById("stats"),
+        statTier = (e) => {
+          const t = Math.max(0, Math.min(100, Number(e) || 0));
+          return t <= 20 ? "tier0" : t <= 40 ? "tier1" : t <= 60 ? "tier2" : t <= 80 ? "tier3" : "tier4";
+        },
         statBar = (e, t) =>
           `<div class="bar"><div class="bi"><div class="fill ${t}" style="width:${e}%"><span class="fin${e >= 75 ? " hi" : ""}">${e}%</span></div></div><span class="pct${e >= 75 ? " in" : ""}">${e}%</span></div>`;
       function renderStats() {
         "function" == typeof bankWatch && bankWatch();
         {
           const e = document.querySelector("#money + .lbl");
-          e && (e.textContent = "1800s" === state.era ? "Savings" : "Bank Balance");
+          e && (e.textContent = "1800s" === state.era ? "Savings" : state.bankOpen ? "Bank Balance" : "Cash");
         }
         stats.innerHTML = "";
         for (const [e, t] of Object.entries(state.stats)) {
@@ -1079,7 +1083,7 @@
               !state.prison &&
               state.age >= 13 &&
               (state.boosts || {})[e] !== state.age,
-            n = statBar(t, t < 13 ? "crit" : t < 31 ? "low" : "");
+            n = statBar(t, statTier(t));
           if (
             (stats.insertAdjacentHTML(
               "beforeend",
@@ -1092,7 +1096,7 @@
               a = Math.round(e.ins);
             stats.insertAdjacentHTML(
               "beforeend",
-              `<div class="stat-l ${t < 13 ? "warn" : ""}">${t < 13 ? '<img class="w" src="stat-emoji/warning.png">' : ""}Mental Health<span class="e">${statIcon("Mental Health", t)}</span></div>${statBar(t, t < 13 ? "crit" : t < 31 ? "low" : "")}<div class="stat-l ${a >= 70 ? "warn" : ""}">${a >= 70 ? '<img class="w" src="stat-emoji/warning.png">' : ""}Insanity<span class="e">${statIcon("Insanity", a)}</span></div>${statBar(a, "insane")}`,
+              `<div class="stat-l ${t < 13 ? "warn" : ""}">${t < 13 ? '<img class="w" src="stat-emoji/warning.png">' : ""}Mental Health<span class="e">${statIcon("Mental Health", t)}</span></div>${statBar(t, statTier(t))}<div class="stat-l ${a >= 70 ? "warn" : ""}">${a >= 70 ? '<img class="w" src="stat-emoji/warning.png">' : ""}Insanity<span class="e">${statIcon("Insanity", a)}</span></div>${statBar(a, "insane")}`,
             );
           }
         }

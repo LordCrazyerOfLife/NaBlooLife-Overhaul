@@ -353,7 +353,18 @@
         ctx.group(ctx.body, "All switches", (inner) => keys.forEach((k) => ctx.button(inner, `${flags[k] ? "ON" : "OFF"} · ${k}`, (b) => { flags[k] = !flags[k]; b.textContent = `${flags[k] ? "ON" : "OFF"} · ${k}`; b.classList.toggle("on", !!flags[k]); }, flags[k] ? "on" : "")), false);
       } else ctx.note(ctx.body, "The game's switch list is not reachable from here.");
       section(ctx, "Save");
-      ctx.button(ctx.body, "Save the game now", () => { call("blSaveLife"); ctx.note(ctx.body, "Saved."); });
+      ctx.button(ctx.body, "Save the game now", () => {
+        let p;
+        try { p = call("blSaveLife"); } catch { p = false; }
+        Promise.resolve(p).then(
+          (ok) => {
+            if (ok === true) ctx.note(ctx.body, "Saved.");
+            else if (ok === false) ctx.note(ctx.body, "Not saved. " + (window.FL_SAVE_ERROR === "inactive" ? "Another tab is using the game." : window.FL_SAVE_ERROR === "locked" ? "The game is locked." : "Storage is blocked or full."));
+            else ctx.note(ctx.body, "Not saved. The save system is not available.");
+          },
+          () => ctx.note(ctx.body, "Not saved. The save failed."),
+        );
+      });
       ctx.button(ctx.body, "Download this life as a file (.json)", () => {
         try {
           const blob = new Blob([JSON.stringify(state)], { type: "application/json" });

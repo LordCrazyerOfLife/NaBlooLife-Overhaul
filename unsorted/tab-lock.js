@@ -25,7 +25,7 @@
           })();
       });
   }
-  (window.blTabInactive = !0),
+  (window.blTabInactive = !1),
     document.head.insertAdjacentHTML(
       "beforeend",
       '<style>\n    #tabLock{position:absolute;inset:0;z-index:2147483600;background:rgba(10,20,35,.82);display:flex;align-items:center;justify-content:center;padding:24px;font-family:"Mulish","Nunito",sans-serif}\n    #tabLock .tl-card{background:#fff;border-radius:16px;padding:22px 18px;text-align:center;max-width:320px;box-shadow:0 6px 24px rgba(0,0,0,.35)}\n    #tabLock h3{font-family:"Bungee","Nunito",sans-serif;font-weight:400;color:#1a6fd1;font-size:19px;margin:0 0 8px}\n    #tabLock p{color:#4c5a6e;font-size:14.5px;line-height:1.4;margin:0 0 16px}\n    #tabLock button{width:100%;padding:13px;border:none;border-radius:12px;background:#33b249;border-bottom:4px solid #23863a;color:#fff;font:inherit;font-size:16px;font-weight:900;cursor:pointer}\n    #tabLock button:disabled{opacity:.6;cursor:default}</style>',
@@ -57,10 +57,11 @@
       "here" === e.data.type &&
       !s &&
       ((s = !0),
-      i(
-        "Already open",
-        "BitLife++ is already open in another tab. Playing here will save and pause the other tab so your life doesn't get overwritten.",
-      ));
+        (window.blTabInactive = !0),
+        i(
+          "Already open",
+          "BitLife++ is already open in another tab. Playing here will save and pause the other tab so your life doesn't get overwritten.",
+        ));
   };
   e.addEventListener("message", d),
     e.postMessage({ type: "hello", from: t }),

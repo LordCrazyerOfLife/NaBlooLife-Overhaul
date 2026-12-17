@@ -1213,6 +1213,7 @@
         close: h,
         ok: p,
         keep: K,
+        after: R,
       }) {
         if (state.dead) return;
         if (runPopupQueue.auto && isModernText([e, s, r, ...d.map((e) => e[0])].join(" "))) return;
@@ -1249,6 +1250,7 @@
             ev.querySelector(".ev-av").replaceWith(npcFace(o.look, o.g, o.age, o.mood || "happy", "ev-av")),
           ev.classList.remove("death18"),
           (ev.style.overflow = h ? "visible" : "");
+        let picked = !1;
         const f = () => {
             if (!evWrap.classList.contains("open")) return;
             const card = ev.firstElementChild;
@@ -1266,6 +1268,10 @@
             }, 150);
           },
           g = (t) => {
+            if (picked) return;
+            if ("ok" === t ? !p : !d[t]) return;
+            picked = !0;
+            ev.querySelectorAll("[data-c]").forEach((b) => (b.disabled = !0));
             f(),
               "ok" !== t &&
                 d[t] &&
@@ -1284,6 +1290,8 @@
             }),
           (ev.dataset.keep = K ? "1" : ""),
           evWrap.classList.add("open"),
+          (picked = !1),
+          R && R(ev),
           h &&
             queueMicrotask(() => {
               const e = document.getElementById("jcX");

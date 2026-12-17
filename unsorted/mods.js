@@ -46,14 +46,14 @@
       // [mod] carrera especial de pandilla (gang.js)
       13131313: {
         name: "Gang Bang",
-        icon: "special/gangbang.png",
+        icon: "emoji/1f465.png",
         desc: "A new special career: join a street gang, rise from Prospect to Boss, hustle, fight for turf and keep the police heat down. Find it in Occupation, Special Careers.",
         src: "../mod/content-packs/gang.js?v=14",
       },
       // [mod] carrera política (politician.js)
       17760704: {
         name: "Political Career",
-        icon: "special/politician.png",
+        icon: "emoji/1f3db-fe0f.png",
         desc: "Run for office from School Board to President: ranks, powers, campaigns, elections, scandals and the full political ladder. Find it in Occupation, Special Careers.",
         src: "../mod/content-packs/politician.js?v=4",
       },
@@ -171,7 +171,7 @@
         f = p ? p.settings : {},
         u = (e) => ("bitlife" === e ? "BitLife" : "freelife" === e ? "NaBlooLife" : "Match the theme");
       (t.outerHTML =
-        `<div class="sec">Mods</div><div class="row" id="setWorkshop"><img src="ui/gear.png"><div class="t"><b>Mod Workshop</b><span>Built-in game extras and options</span></div>${CHEV}</div><div class="row" id="setRedeem"><img src="emoji/2b50.png"><div class="t"><b>Redeem Code</b><span>Redeem a mod with an 8-digit code</span></div>${DOTS}</div>` +
+        `<div class="sec">Mods</div><div class="row" id="setWorkshop"><img src="ui/gear.png"><div class="t"><b>Mod Loader</b><span>Mods, content packs, switches and your own mods</span></div>${CHEV}</div><div class="row" id="setRedeem"><img src="emoji/2b50.png"><div class="t"><b>Redeem Code</b><span>Redeem a mod with an 8-digit code</span></div>${DOTS}</div>` +
         c
           .map((t) => {
             const o = e[t.code];

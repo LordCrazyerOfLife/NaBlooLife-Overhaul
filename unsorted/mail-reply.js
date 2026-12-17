@@ -428,7 +428,7 @@
             const t = e.state(),
               a = e.worth() || 0,
               o = (t.hold || []).reduce((e, t) => e + (t.cost || 0), 0),
-              n = (t.realized || 0) + a - o,
+              n = (t.realized || 0) + a - o - ((t.adv && t.adv.cash) || 0),
               s = e.cryptoWorth ? e.cryptoWorth() : 0,
               r = e.cryptoCost ? e.cryptoCost() : 0,
               i = (t.cryptoReal || 0) + s - r;

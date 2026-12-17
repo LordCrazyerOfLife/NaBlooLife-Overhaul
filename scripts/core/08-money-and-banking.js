@@ -895,8 +895,18 @@
         return (state.bank ||= pickR(a));
       }
       const BANK_FATE = { "Washington Mutual": ["Chase", 2008], Wachovia: ["Wells Fargo", 2008] };
-      state.bankOpen = "custodial";
+      state.bankOpen === void 0 && (state.bankOpen = !1);
       const bankOpen = () => !!state.bankOpen,
+        needBank = (what) =>
+          bankOpen()
+            ? !0
+            : (notice(
+                "No bank account",
+                `You need a bank account to ${what}. Apply for one in Assets → Bank.`,
+                typeof openBankApply === "function" ? openBankApply : null,
+                !0,
+              ),
+              !1),
         bankEmail = () => {
           const e = state.emails || [];
           return e.find((e) => e.addr === state.bankEmail) || e[0] || null;
@@ -941,7 +951,7 @@
                   amt: e,
                   memo: o.slice(0, 140),
                   bank: bankFor(),
-                  app: s,
+                  app: s || (a && a.app) || void 0,
                   site: a && a.site,
                 };
               if (
@@ -1701,11 +1711,15 @@
                   iconSrc: "emoji/1f3e6.png",
                   title: bankFor(),
                   close: !0,
-                  lead: `<b>Bank Balance:</b> ${usd(state.money)}<br><b>Cash:</b> ${usd(state.cash || 0)}`,
-                  choices: [
-                    ["Withdraw Cash", () => setTimeout(() => cashMoveCard(!0), 60)],
-                    ["Deposit Cash", () => setTimeout(() => cashMoveCard(!1), 60)],
-                  ],
+                  lead: bankOpen()
+                    ? `<b>Bank Balance:</b> ${usd(state.money)}<br><b>Cash:</b> ${usd(state.cash || 0)}`
+                    : `<b>Cash:</b> ${usd(state.money)}<br><br>You don't have a bank account yet.`, 
+                  choices: bankOpen()
+                    ? [
+                        ["Withdraw Cash", () => setTimeout(() => cashMoveCard(!0), 60)],
+                        ["Deposit Cash", () => setTimeout(() => cashMoveCard(!1), 60)],
+                      ]
+                    : [["Open a bank account", () => setTimeout(openBankApply, 60)]],
                 }));
           }));
       }
@@ -1719,7 +1733,7 @@
           (sBack.innerHTML = BACK_ICON),
           (sBack.onclick = o ? openBank : openAssets),
           (sList.innerHTML =
-            `<div class="row dis"><img src="emoji/1f3e6.png"><div class="t"><b>${o ? `Custodial account at ${bankFor()}` : "No bank account"}</b><span>${a ? "Your parents handle your money until you're 13" : o ? "Your parents opened this for you. Apply to open an account of your own." : "Apply at a bank to open your first checking account"}</span></div></div><div class="sec">Apply at a Bank</div>` +
+            `<div class="row dis"><img src="emoji/1f3e6.png"><div class="t"><b>${o ? `Custodial account at ${bankFor()}` : "No bank account"}</b><span>${a ? "You only have cash until you're 13. You can open an account then." : o ? "Your parents opened this for you. Apply to open an account of your own." : "You only have cash. Apply at a bank to open your first checking account."}</span></div></div><div class="sec">Apply at a Bank</div>` +
             t
               .map(
                 (e) =>
@@ -1734,7 +1748,7 @@
                 if (state.age < 13)
                   return notice(
                     "Too young",
-                    "You can apply for a bank account when you turn 13. Until then, your parents handle your money.",
+                    "You can apply for a bank account when you turn 13. Until then, you only have cash.",
                     null,
                     !0,
                   );

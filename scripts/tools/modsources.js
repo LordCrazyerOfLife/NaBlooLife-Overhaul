@@ -78,6 +78,23 @@
     return `custom:${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
   }
   function addFileSource(name, code64) {
+    // Validate the script before saving it: a syntax error would otherwise look
+    // like an enabled mod that silently does nothing.
+    let code = "";
+    try {
+      code = new TextDecoder("utf-8").decode(Uint8Array.from(atob(code64 || ""), (ch) => ch.charCodeAt(0))).replace(/^\uFEFF/, "");
+      new Function(code);
+    } catch (e) {
+      console.warn("[modsources] invalid JavaScript", name, e);
+      if (typeof notice === "function")
+        notice(
+          "Syntax Error",
+          `"${String(name || "Custom Mod").replace(/[&<>"']/g, "")}" was not added: ${String((e && e.message) || e)}`,
+          null,
+          !0,
+        );
+      return null;
+    }
     const list = readCustom(),
       id = newId();
     list.push({ kind: "file", id, name: name || "Custom Mod", code64 });
@@ -170,6 +187,32 @@
     return result;
   }
 
+  // Report a runtime error from a custom mod by its blob URL, so a broken mod
+  // is visible in the game instead of only in the developer console.
+  const reportedErrors = new Set();
+  if (typeof window.addEventListener === "function")
+    window.addEventListener("error", (ev) => {
+      try {
+        const src = ev && ev.filename;
+        if (!src) return;
+        const entry = [...blobUrls].find(([, url]) => url === src);
+        if (!entry) return;
+        const id = entry[0];
+        if (reportedErrors.has(id)) return;
+        reportedErrors.add(id);
+        const c = readCustom().find((x) => x.id === id);
+        const label = (c && c.name) || "Custom mod";
+        console.warn("[modsources] runtime error in", label, ev.message);
+        if (typeof notice === "function")
+          notice(
+            "Mod Error",
+            `"${String(label).replace(/[&<>"']/g, "")}" failed to run: ${String((ev && ev.message) || "script error")}. The rest of the game is unchanged.`,
+            null,
+            !0,
+          );
+      } catch {}
+    });
+
   const statusText = (id) => {
     if (isOn(id)) return "Enabled";
     const h = hooks.get(id);
@@ -236,7 +279,7 @@
       typeof play === "function" && play("choice");
       (sTitle.textContent = "CUSTOM MOD SOURCES"), (sSub.style.display = "none");
       (sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;"),
-        (sBack.onclick = () => openMainMenu());
+        (sBack.onclick = () => (window.MOD_LOADER && MOD_LOADER.open ? MOD_LOADER.open("install") : openMainMenu()));
 
       const list = asModList();
       const row = (m) =>
@@ -367,23 +410,6 @@
           );
       }
     }
-
-    // NOTE: openMainMenu rebuilds sList's whole contents from scratch every
-    // time it's called (that's how the stock menu and modloader.js's own
-    // "Mod Loader" row both work), so this re-inserts the row on every call
-    // rather than gating on a one-time "already hooked" flag — a previous
-    // version of this file only inserted it the first time, so the row
-    // looked like it vanished as soon as you left Settings and came back.
-    const orig = openMainMenu;
-    openMainMenu = function () {
-      const r = orig.apply(this, arguments);
-      try {
-        MOD_SWITCH.menuRow("msRow", 3, "Custom Mod Sources", "Add your own mods from a file on this device", openSources);
-      } catch (e) {
-        console.warn("[modsources] menu", e);
-      }
-      return r;
-    };
 
     Object.assign(window.MOD_SOURCES, { open: openSources });
 

@@ -187,11 +187,19 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
     teal: ["#0e9aa7", "#0a7680", "Teal"],
   };
   const FONTS = {
-    default: ['"Avenir Next","Mulish","Nunito",system-ui,sans-serif', "Default"],
-    sans: ['system-ui,-apple-system,"Segoe UI",Roboto,sans-serif', "Sans"],
-    serif: ['Georgia,"Times New Roman",serif', "Serif"],
-    rounded: ['"Nunito","Arial Rounded MT Bold",system-ui,sans-serif', "Rounded"],
-    mono: ['"Courier New",Consolas,monospace', "Mono"],
+    default: ["'Avenir Next','Mulish','Nunito',system-ui,sans-serif", "Default"],
+    dmsans: ["'FL DM Sans','Avenir Next',system-ui,sans-serif", "DM Sans"],
+    inter: ["'FL Inter','Avenir Next',system-ui,sans-serif", "Inter"],
+    roboto: ["'FL Roboto','Avenir Next',system-ui,sans-serif", "Roboto"],
+    montserrat: ["'FL Montserrat','Avenir Next',system-ui,sans-serif", "Montserrat"],
+    poppins: ["'FL Poppins','Avenir Next',system-ui,sans-serif", "Poppins"],
+    lato: ["'FL Lato','Avenir Next',system-ui,sans-serif", "Lato"],
+    nunito: ["'FL Nunito Sans','Avenir Next',system-ui,sans-serif", "Nunito Sans"],
+    space: ["'FL Space Grotesk','Avenir Next',system-ui,sans-serif", "Space Grotesk"],
+    oswald: ["'FL Oswald','Avenir Next',system-ui,sans-serif", "Oswald"],
+    jetbrains: ["'FL JetBrains Mono',Consolas,monospace", "JetBrains Mono"],
+    playfair: ["'FL Playfair Display',Georgia,serif", "Playfair Display"],
+    merriweather: ["'FL Merriweather',Georgia,serif", "Merriweather"],
   };
   const FSIZES = { s: [0.9, "Small"], m: [1, "Medium"], l: [1.08, "Large"], xl: [1.16, "Extra Large"] };
   const DENS = { compact: "Compact", comfortable: "Comfortable", spacious: "Spacious" };
@@ -228,18 +236,21 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
     html.style.setProperty("--red-dark", ac[1]);
     // font size / family
     html.style.setProperty("--fl-fs", (FSIZES[ls.get(K.fsize, "m")] || FSIZES.m)[0]);
-    html.style.setProperty("--fl-font", (FONTS[ls.get(K.ffamily, "default")] || FONTS.default)[0]);
+    const fontKey = ls.get(K.ffamily, "default");
+    html.style.setProperty("--fl-font", (FONTS[fontKey] || FONTS.default)[0]);
+    html.classList.toggle("fl-font-custom", !!FONTS[fontKey] && fontKey !== "default");
     // density / compact / side
     const dens = ls.get(K.density, "comfortable");
     html.classList.toggle("fl-dens-compact", dens === "compact");
     html.classList.toggle("fl-dens-spacious", dens === "spacious");
     html.classList.toggle("fl-compact", on(K.compact));
     html.classList.toggle("fl-side-right", ls.get(K.side, "left") === "right");
-    // animations / motion (perf mode also turns animations off)
+    // animations / motion: the explicit Reduced Motion switch controls motion effects
     const animOff = ls.get(K.anim, "1") === "0",
-      motion = on(K.motion) || on(K.perf) || on(K.low);
+      motion = on(K.motion);
     html.classList.toggle("fl-anim-off", animOff || motion);
     html.classList.toggle("fl-motion-reduced", motion);
+    html.classList.toggle("fl-motion-allow", !motion);
     applyScale();
   }
   function applyAll() {
@@ -412,11 +423,20 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
   function manualSave() {
     const S = F();
     if (!S || !S.save) return notify("Not Saved", "The save system is not available.");
-    S.save().then((ok) =>
-      ok
-        ? notify("Saved", "You've successfully saved this life in this browser!")
-        : notify("Not Saved", "This life couldn't be saved. Your browser may block site storage (private mode) or it's full."),
-    );
+    S.save().then((ok) => {
+      if (ok) return notify("Saved", "You've successfully saved this life in this browser!");
+      const why = window.FL_SAVE_ERROR;
+      const msg =
+        why === "inactive"
+          ? "This tab is paused because the game is open in another tab, so it was not saved."
+          : why === "locked"
+            ? "The game is locked, so it was not saved. Unlock it and try again."
+            : why === "nolife"
+              ? "Start a life before saving."
+              : "This life couldn't be saved. Your browser may block site storage (private mode), IndexedDB may be disabled, or storage is full." +
+                (window.FL_SAVE_ERROR_MSG ? ` (${window.FL_SAVE_ERROR_MSG})` : "");
+      notify("Not Saved", msg);
+    });
   }
   function resetSettings() {
     confirmAsk(
@@ -811,10 +831,17 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
 
   // ------------------------------------------------------------------ boot
   function detectLowEnd() {
-    if (ls.get(K.low, null) !== null || ls.get(K.touched, null) === "1") return;
     const cores = navigator.hardwareConcurrency || 8,
-      mem = navigator.deviceMemory || 8;
-    if (cores <= 4 || mem <= 4) ls.set(K.low, "1");
+      mem = navigator.deviceMemory || 8,
+      weak = cores <= 2 || mem <= 2,
+      cur = ls.get(K.low, null);
+    if (cur !== null) {
+      // clear an old automatic Low-End preset on PCs that are not actually weak
+      if (cur === "1" && ls.get(K.touched, null) !== "1" && !weak) ls.del(K.low);
+      return;
+    }
+    if (ls.get(K.touched, null) === "1") return;
+    if (weak) ls.set(K.low, "1");
   }
   function boot() {
     if (typeof openMainMenu !== "function" || typeof MOD_SWITCH === "undefined" || !MOD_SWITCH.menuRow) return setTimeout(boot, 80);

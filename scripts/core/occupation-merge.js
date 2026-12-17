@@ -22,16 +22,23 @@ que el usuario diga "es mio" no cuenta.
   const origOcc = window.openOccupation;
   if (typeof origOcc !== "function") return;
   let building = false;
-  let chain = null;
+  let redirect = null;
+
+  function liveSpecial() {
+    const fn = window.openSpecialCareers || (typeof openSpecialCareers === "function" ? openSpecialCareers : null);
+    if (typeof fn !== "function") return null;
+    return fn === redirect ? redirect.__orig : fn;
+  }
 
   function install() {
-    if (chain) return;
-    chain = window.openSpecialCareers;
-    if (typeof chain !== "function") { chain = null; return; }
-    const redirect = function () {
-      if (building) return chain.apply(this, arguments);
+    if (redirect) return;
+    const chain = liveSpecial();
+    if (typeof chain !== "function") return;
+    redirect = function () {
+      if (building) return redirect.__orig.apply(this, arguments);
       return window.openOccupation();
     };
+    redirect.__orig = chain;
     window.openSpecialCareers = redirect;
     try { openSpecialCareers = redirect; } catch (e) {}
   }
@@ -41,6 +48,7 @@ que el usuario diga "es mio" no cuenta.
     const spRow = sList.querySelector('[data-go="special"]');
     if (!spRow) return;
     install();
+    const chain = liveSpecial();
     if (!chain) return;
     const saved = { t: sTitle.textContent, s: sSub.style.display, b: sBack.innerHTML, c: sBack.onclick };
     const occ = Array.from(sList.childNodes);

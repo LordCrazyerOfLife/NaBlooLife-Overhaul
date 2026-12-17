@@ -1362,7 +1362,7 @@
       try {
         const z = state.zoo && state.zoo.on ? state.zoo : null;
         const sub = z ? `${RANKS[z.rank].t} · ${z.name}` : "Feed, heal and run a zoo. From volunteer to director.";
-        const html = `<div class="row sp-pack" id="spZoo"><img src="${iconUrl("lion")}" alt=""><div class="t"><b>Zookeeper</b><span>${esc(sub)}</span></div>${chev()}</div>`;
+        const html = `<div class="row sp-pack" id="spZoo"><img src="emoji/1f981.png" alt=""><div class="t"><b>Zookeeper</b><span>${esc(sub)}</span></div>${chev()}</div>`;
         const first = sList.querySelector(".sp-pack");
         first ? first.insertAdjacentHTML("beforebegin", html) : sList.insertAdjacentHTML("beforeend", html);
         document.getElementById("spZoo").onclick = () => (snd("choice"), openHub());

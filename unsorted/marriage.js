@@ -90,8 +90,8 @@
       const t = state.lovers.indexOf(e);
       t >= 0 ? openLover(t) : openRelationships();
     },
-    g = (e, t = ".ev-btn") =>
-      ev
+    g = (e, t = ".ev-btn", root = ev) =>
+      root
         .querySelector(t)
         .insertAdjacentHTML(
           "beforebegin",
@@ -102,7 +102,10 @@
             )
             .join(""),
         ),
-    y = (e) => +document.getElementById(e).value,
+    y = (e, f = 0) => {
+      const el = document.getElementById(e), v = el ? +el.value : NaN;
+      return Number.isFinite(v) ? v : f;
+    },
     // historical era: no gas stations, hot tubs or cruise ships (proposal spots, venues, honeymoons)
     OLDNO = /Hot Air Balloon|Roller Coaster|Hot Tub|Supermarket|Swingers|Marijuana|Fast Food|Gas Station|Dentist|Bowling|Ski Lodge|Fancy Resort|Country Club|Cruise Ship|Hotel Ballroom|Disney|Las Vegas|Dubai|Maldives|Cancun|Bali/i,
     eraOk = (x) => {
@@ -195,11 +198,12 @@
           },
         ],
       ],
-    }),
-      g([
-        ["mgRing", "Pick your ring:", ["None", ...n.map(p)], 0],
-        ["mgSet", "Pick your setting:", i.map((e) => e[0]), 0],
-      ]);
+      after: () =>
+        g([
+          ["mgRing", "Pick your ring:", ["None", ...n.map(p)], 0],
+          ["mgSet", "Pick your setting:", i.map((e) => e[0]), 0],
+        ]),
+    });
   }
   function v(e) {
     if (e.wedOpts && e.wedOpts.age === state.age) return e.wedOpts;
@@ -230,13 +234,17 @@
       choices: [
         [
           "Select plan",
-          () =>
+          () => {
+            const vv = y("mgVenue", o.v ?? 0),
+              mm = y("mgMoon", o.m ?? 1);
             setTimeout(
               () =>
                 (function (e, o, r) {
                   const a = l(e),
-                    n = v(e),
-                    [i, s] = n.venues[o],
+                    n = v(e);
+                  o = Math.max(0, Math.min(n.venues.length - 1, +o || 0));
+                  r = Math.max(0, Math.min(n.moons.length - 1, +r || 0));
+                  const [i, s] = n.venues[o],
                     [h, p] = n.moons[r],
                     m = s + p;
                   jCard({
@@ -268,16 +276,18 @@
                       ["Actually, never mind", () => {}],
                     ],
                   });
-                })(e, y("mgVenue"), y("mgMoon")),
-              50,
-            ),
+                })(e, vv, mm),
+              60,
+            );
+          },
         ],
       ],
-    }),
-      g([
-        ["mgVenue", "Pick your venue:", a.venues.map((e) => e[0]), o.v ?? 0],
-        ["mgMoon", "Pick your honeymoon:", a.moons.map((e) => e[0]), o.m ?? 1],
-      ]);
+      after: () =>
+        g([
+          ["mgVenue", "Pick your venue:", a.venues.map((e) => e[0]), o.v ?? 0],
+          ["mgMoon", "Pick your honeymoon:", a.moons.map((e) => e[0]), o.m ?? 1],
+        ]),
+    });
   }
   function k(e) {
     const t = l(e);

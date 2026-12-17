@@ -45,7 +45,7 @@
     .jcw.fl-ej-good { animation: flEjIn .28s cubic-bezier(.2, 1.25, .3, 1) both, flEjGood .7s ease-out .2s both; }
     .jcw.fl-ej-bad { animation: flEjIn .28s cubic-bezier(.2, 1.25, .3, 1) both, flEjBad .7s ease-out .2s both; }
     @media (prefers-reduced-motion: reduce) {
-      .jcw.fl-ej-in, .jcw.fl-ej-shake, .jcw.fl-ej-good, .jcw.fl-ej-bad { animation: none !important; }
+      html:not(.fl-motion-allow) .jcw.fl-ej-in, html:not(.fl-motion-allow) .jcw.fl-ej-shake, html:not(.fl-motion-allow) .jcw.fl-ej-good, html:not(.fl-motion-allow) .jcw.fl-ej-bad { animation: none !important; }
     }
   `;
   document.head.appendChild(style);

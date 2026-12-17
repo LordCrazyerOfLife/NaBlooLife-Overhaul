@@ -412,9 +412,11 @@
           ),
           btn: "Buy it",
           onGo: (a) => {
-            const [o, n] = l[a],
-              s = window.INVEST.spendCoin(o.id, e.price);
-            if (s + 1 < e.price)
+            const [o, n] = l[a];
+            if (window.INVEST.coinInfo(o.id).held + 0.01 < e.price)
+              return notice("Not enough crypto", `You don't hold enough ${o.name} anymore.`, null, !0);
+            const s = window.INVEST.spendCoin(o.id, e.price);
+            if (s + 0.01 < e.price)
               return notice("Not enough crypto", `You don't hold enough ${o.name} anymore.`, null, !0);
             const r = state.nameMarket;
             (r.plats[e.base] = (r.plats[e.base] || []).filter((t) => t !== e)),

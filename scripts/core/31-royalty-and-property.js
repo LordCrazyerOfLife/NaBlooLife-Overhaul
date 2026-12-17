@@ -1844,7 +1844,7 @@
           spirits: () => openSpirits(e),
           home: () => liveHere(e),
           invite: () => inviteToHome(e),
-          sell: () => sellHouseCard(e),
+          sell: () => needBank("sell a property") && sellHouseCard(e),
           amenities: () => {
             play("choice"), openAmenities(e);
           },
@@ -2196,6 +2196,7 @@
           ));
       }
       function sellHouseCard(e) {
+        if (!needBank("sell a property")) return;
         if (e.forSale)
           return iosConfirm(
             "For Sale",

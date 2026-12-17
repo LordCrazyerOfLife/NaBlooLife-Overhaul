@@ -1,5 +1,46 @@
 Update log
 YOURLIFE — UPDATE LOG
+NaBlooLife · December 16, 2026 (Partial Sell Fix)
+
+Selling part of a crypto holding now works.
+
++ FIX: Selling part of a crypto holding now sells only the amount you choose, not the whole position.
++ FIX: Small crypto holdings now use finer slider steps and more decimals, so you can sell a partial amount.
++ FIX: You can now buy small fractions of expensive crypto and stocks, such as $300 of Bitcoin, instead of the buy slider rounding to 0.
++ FIX: Trades that cost less than $1, and partial sells that would pay less than $1, are now blocked instead of giving away coins for $0.
++ FIX: Failed coins now use a Write it off action with the right text.
++ FIX: The Swap slider's 100% button now says All, not Max.
++ FIX: Spending crypto now updates realized profit, crypto profit and the values on screen.
++ FIX: Sell All Now in the live chart now asks for confirmation before selling.
++ FIX: The portfolio now refreshes after a sale, including when you report the sale for taxes.
++ FIX: Receiving crypto (username sales, payments, SIM swaps) and losing a wallet to a stolen seed phrase now update your money and portfolio values right away.
++ FIX: Bond defaults now count as a realized loss in your lifetime stats.
++ FIX: Advisor crypto sales, advisor withdrawals and divorce settlements now count in realized crypto profit and portfolio performance.
++ FIX: Buying a username with crypto no longer takes your coins if the price moved and you cannot pay in full.
++ FIX: Selling a small part of a metals holding for less than $1 is now blocked instead of giving it away for $0.
++ FIX: Surgery results and botched-surgery choices now refresh your money and stats on screen right away.
+
+NaBlooLife · December 16, 2026 (Light WebView Apps)
+
+Small WebView apps for Android and iOS.
+
++ NEW: Android APK and iOS IPA apps under 20 MB that open the live game.
++ NEW: Offline Mode starts by itself inside the app and shows how much is downloaded (packs and MB saved).
++ CHANGE: Offline packs download the game code first, then the translated event text, then images and sounds.
+
+NaBlooLife · December 16, 2026 (Full Translations)
+
+Every language now covers the whole game.
+
++ NEW: Spanish, Portuguese, French and Indonesian now translate the whole game, including events, careers, mods and menus.
+
+NaBlooLife · December 16, 2026 (Pregnancy and Birth Control)
+
+Pregnancy rules are clearer and can happen.
+
++ CHANGE: Unprotected sex now has a 45% base chance of pregnancy.
++ FIX: Partners no longer start with hidden birth control, so you can get pregnant or get someone pregnant.
+
 NaBlooLife · December 15, 2026 (Luxury Property Fixes)
 
 Small fixes for luxury properties.

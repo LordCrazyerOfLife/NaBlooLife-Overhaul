@@ -16,7 +16,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
 
   function init(X, W) {
     const { C, E, rnd, ri, pick, clampN, money, price, esc, fmt, row, piece, click, card, scene, acts, apply, news, screenOpen, spendCash } = X;
-    const ID = "prod", NAME = "Music Producer", ICON = "special/producer.png";
+    const ID = "prod", NAME = "Music Producer", ICON = "emoji/1f3b9.png";
     const LV = ["Bedroom producer", "Local producer", "Regional name", "Hitmaker", "Platinum producer", "Legendary producer"];
     const GEAR = [
       { t: "Old laptop", cost: 0, rent: 0, bonus: 0 },
