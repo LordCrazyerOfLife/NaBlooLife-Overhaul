@@ -633,11 +633,11 @@
       }
       function burglaryGame(e, t, a = {}) {
         screen.classList.remove("open");
-        const o = state.burgleHomes ? state.burgleHomes.homes : [];
+        const o = state.burgleHomes && Array.isArray(state.burgleHomes.homes) ? state.burgleHomes.homes : [];
         o.includes(e) && o.splice(o.indexOf(e), 1);
         const n = `I decided to burgle ${e.home}!`,
-          s = BURGLARY_MAZES[e.maze],
-          [r, i] = BURGLARY_WALLS[e.wall];
+          s = BURGLARY_MAZES[e.maze] || BURGLARY_MAZES[0],
+          [r, i] = BURGLARY_WALLS[e.wall] || BURGLARY_WALLS[0];
         let l = s.rows.slice(),
           c = s.ex;
         const d = l[0].length,
@@ -885,9 +885,10 @@
         function Z(e) {
           const t = Object.entries(m).filter(([t, a]) => !V(e, a)),
             a = e.dir && Object.keys(m).find((t) => m[t][0] === -m[e.dir][0] && m[t][1] === -m[e.dir][1]);
+          if (!t.length) return void ((e.dir = null), (e.tr = e.r), (e.tc = e.c), (e.t = 1));
           let o,
             n = t.filter(([e]) => e !== a);
-          n.length || (n = t),
+          n.length || (n = t);
             e.aware
               ? "scatter" === O[P][0] && "cop" !== e.type
                 ? (o = e.home)
@@ -900,6 +901,7 @@
                 return (e.r + a[1][0] - o[0]) ** 2 + (e.c + a[1][1] - o[1]) ** 2 < n ? a : t;
               })
             : pickR(n);
+          if (!s) return void ((e.dir = null), (e.tr = e.r), (e.tc = e.c), (e.t = 1));
           (e.dir = s[0]), (e.tr = e.r + s[1][0]), (e.tc = e.c + s[1][1]), (e.t = 0);
         }
         function ee(e, t, a) {
@@ -912,10 +914,12 @@
           const e = $("cop", [p, c], { dur: 250, chase: "follow" });
           (e.dir = h ? "down" : "up"), S.push(e);
         };
+        let drew = !1;
         function ae() {
           const t = performance.now();
           if (A) return;
           if (!evWrap.classList.contains("open")) return (A = !0), void ce();
+          if (document.hidden) return void (E = t);
           const a = Math.min(50, t - E);
           if (((E = t), M)) {
             const o = (t - L) / 1e3;
@@ -949,7 +953,7 @@
                   );
               })(s);
           }
-          U();
+          if (!drew || I.t < 1 || I.dir || S.some((e) => e.t < 1)) U(), (drew = !0);
         }
         const oe = (e, t, a) => {
           const o = performance.now(),
@@ -1071,7 +1075,10 @@
           }),
           evWrap.classList.add("open"),
           (E = performance.now());
+        // start at the exit tile: first redraw must happen even before any move
+        U(), (drew = !0);
         const de = setInterval(() => {
+          N.isConnected === !1 && ((A = !0), ce(), clearInterval(de));
           ae(), A && clearInterval(de);
         }, 16);
       }

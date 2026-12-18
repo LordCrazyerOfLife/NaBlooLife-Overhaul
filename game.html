@@ -18,7 +18,7 @@
     <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
     <script src="../scripts/tools/boot-guard.js?v=1"></script>
     <script src="../scripts/tools/lockdown.js?v=1"></script>
-    <script src="../scripts/tools/qol-guard.js?v=6"></script>
+    <script src="../scripts/tools/qol-guard.js?v=7"></script>
     <script>
       // [fix] boot watchdog: if the game has not finished loading after 20 s the screen would stay empty forever
       (() => {
@@ -134,6 +134,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Mulish:wght@400;500;600;700;800;900&family=Bungee&family=Kaushan+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Mulish:wght@400;500;600;700;800;900&family=Bungee&family=Kaushan+Script&display=swap" rel="stylesheet" /></noscript>
     <link rel="stylesheet" href="../style/game.css?v=9" />
+    <style id="flNoZoom">
+      /* [fix] iPhone zoom: iOS Safari zooms in when a text field with text under 16px gets focus (search bars, mod URL/code boxes)
+         and on a double tap. Touch fields keep 16px text so focus never zooms, and touch actions skip the double-tap zoom. */
+      html,
+      body {
+        touch-action: manipulation;
+        -webkit-text-size-adjust: 100%;
+      }
+      @supports (-webkit-touch-callout: none) {
+        input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="hidden"]),
+        textarea,
+        select {
+          font-size: 16px !important;
+        }
+      }
+    </style>
   </head>
   <body>
     <div id="topSafeBar"></div>
@@ -486,6 +502,7 @@
     <script src="countries.js"></script>
     <script src="school-names.js?v=1"></script>
     <script src="cities.js"></script>
+    <script src="city-images.js?v=1"></script>
     <script src="jobs.js?v=11"></script>
     <script src="milev-general.js?v=1"></script>
     <script src="milev-greenberets.js?v=1"></script>
@@ -557,16 +574,16 @@
     <script src="../scripts/core/15-era-activities-and-hunting.js?v=1"></script>
     <script src="../scripts/core/16-mining-and-farming.js?v=1"></script>
     <script src="../scripts/core/17-businesses-and-inventing.js?v=3"></script>
-    <script src="../scripts/core/18-timber-metals-and-activities.js?v=5"></script>
+    <script src="../scripts/core/18-timber-metals-and-activities.js?v=6"></script>
     <script src="../scripts/core/19-fertility-art-and-crime.js?v=10"></script>
     <script src="../scripts/core/20-prison.js?v=2"></script>
-    <script src="../scripts/core/21-hacking-and-crimes.js?v=5"></script>
-    <script src="../scripts/core/22-love-and-pets.js?v=4"></script>
+    <script src="../scripts/core/21-hacking-and-crimes.js?v=6"></script>
+    <script src="../scripts/core/22-love-and-pets.js?v=5"></script>
     <script src="../scripts/core/23-salon-surgery-and-yearly-life.js?v=7"></script>
     <script src="../scripts/core/24-life-and-family-events.js?v=7"></script>
     <script src="../scripts/core/25-diseases-data.js?v=1"></script>
     <script src="../scripts/core/25-health-and-event-picker.js?v=8"></script>
-    <script src="../scripts/core/26-menus-and-saves.js?v=12"></script>
+    <script src="../scripts/core/26-menus-and-saves.js?v=13"></script>
     <script src="../scripts/core/27-family-tree-data.js?v=10"></script>
     <script src="../scripts/core/28-family-tree-view.js?v=2"></script>
     <script src="../scripts/core/29-death-and-school.js?v=8"></script>
@@ -574,7 +591,7 @@
     <script src="../scripts/core/31-royalty-and-property.js?v=3"></script>
     <script src="../scripts/core/32-spirits-and-mind-body.js?v=2"></script>
     <script src="../scripts/tools/core-exports.js?v=1"></script>
-    <script src="../scripts/tools/nan-guard.js?v=2"></script>
+    <script src="../scripts/tools/nan-guard.js?v=3"></script>
     <script src="../scripts/tools/event-budget.js?v=3"></script>
     <script src="../scripts/tools/era-money.js?v=1"></script>
     <script src="church.js?v=13"></script>
@@ -625,8 +642,8 @@
     <script src="mods.js?v=19"></script>
     <script src="../scripts/tools/mod-switch.js?v=2"></script>
     <script src="../scripts/tools/modloader.js?v=39"></script>
-    <script src="../scripts/tools/content-packs.js?v=130"></script>
-    <script src="../scripts/tools/update-log.js?v=32"></script>
+    <script src="../scripts/tools/content-packs.js?v=132"></script>
+    <script src="../scripts/tools/update-log.js?v=33"></script>
     <script src="../scripts/tools/modsources.js?v=7"></script>
     <script src="mod-workshop.js?v=7"></script>
     <script src="../scripts/tools/workshop.js?v=27"></script>
@@ -643,7 +660,7 @@
     <script src="fighter.js?v=13"></script>
     <script src="vampire.js?v=8"></script>
     <script src="serial-clues.js?v=2"></script>
-    <script src="serial-killer.js?v=41"></script>
+    <script src="serial-killer.js?v=42"></script>
     <script src="special-crime.js?v=2"></script>
     <script src="sim-swapping.js?v=18"></script>
     <script src="family-divorce.js?v=6"></script>
@@ -653,7 +670,7 @@
     <script src="old-ladders.js?v=1"></script>
     <script src="career-life.js?v=1"></script>
     <script src="event-rules.js?v=3"></script>
-    <script src="auth.js?v=33"></script>
+    <script src="auth.js?v=34"></script>
     <script src="tab-lock.js?v=1"></script>
     <!-- [base] fixes and extensions that used to be separate mods (always on, not in the Mod Loader) -->
     <script src="ui-bars.js?v=3"></script>

@@ -285,7 +285,8 @@ html.fl-anim-off *,html.fl-anim-off *::before,html.fl-anim-off *::after{animatio
     sweepJob();
     settingsRows();
     diff();
-    if (++tries < 4000) origST.call(window, late, 400);
+    const ready = hooked && typeof window.fx === "function" && window.fx.__qol;
+    if (++tries < 4000) origST.call(window, late, ready ? 1200 : 400);
   }
   const start = () => {
     applyTouch();

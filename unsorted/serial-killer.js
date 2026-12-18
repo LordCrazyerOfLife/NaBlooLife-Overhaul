@@ -1,6 +1,28 @@
 /*! Copyright (c) 2026 Free Life. All rights reserved. Unauthorized copying, re-hosting or redistribution of this code is prohibited. */
 (() => {
-  const e = () => state.serial,
+  const e = () => {
+    const s = state.serial;
+    if (!s || typeof s !== "object" || Array.isArray(s)) return s;
+    // [fix] old or partial saves: repair missing fields so the serial killer screens and Age Up do not crash
+    for (const k of ["targets", "trophies", "stored", "history", "inv"])
+      if (!Array.isArray(s[k])) s[k] = [];
+    if (!s.used || typeof s.used !== "object" || Array.isArray(s.used)) s.used = {};
+    s.targets = s.targets.filter((t) => t && typeof t === "object");
+    for (const t of s.targets) {
+      for (const k of ["prep", "trust", "sus", "evidence", "off", "acts"])
+        if (typeof t[k] !== "number" || !Number.isFinite(t[k])) t[k] = 0;
+      if (!t.did || typeof t.did !== "object" || Array.isArray(t.did)) t.did = {};
+      for (const k of ["intel", "usedIntel", "usedKnown"]) if (!Array.isArray(t[k])) t[k] = [];
+      if (typeof t.g !== "string") t.g = "m";
+      if (!t.look || typeof t.look !== "object")
+        t.look = { skin: "#d9a274", eyes: "#3a2418", hair: "#5b3a22", seed: 1, hairCut: 0, brow: 0, beard: 0 };
+      if (!t.job) t.job = "Resident";
+    }
+    for (const k of ["notice", "fame", "sigUses", "kills", "unsolved", "found", "sold", "earned", "arrests", "ids", "interviews"])
+      if (typeof s[k] !== "number" || !Number.isFinite(s[k])) s[k] = 0;
+    s.on = !!s.on;
+    return s;
+  },
     t = () => !(!state.serial || !state.serial.on),
     o = (e) => `serial/${e}.png`,
     a = (e) => `emoji/${e}.png`,

@@ -119,7 +119,7 @@
           }
           n.globalAlpha = 1;
         }
-        t.isConnected && requestAnimationFrame(h);
+        t.isConnected && !t.classList.contains("out") && requestAnimationFrame(h);
       };
     requestAnimationFrame(h);
   }
@@ -429,7 +429,7 @@
             (r.style.bottom = `${Math.round(p)}px`),
             (r.style.transform = `scaleX(${g}) rotate(${b > 0 ? 0 : h % 2 ? -3 : 3}deg)`);
         }
-        B.manual || requestAnimationFrame(B);
+        B.manual || (t.isConnected && !t.classList.contains("out") && requestAnimationFrame(B));
       };
     requestAnimationFrame(B),
       (t.__step = (e = 300) => {
