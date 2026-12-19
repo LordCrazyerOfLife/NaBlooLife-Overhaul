@@ -286,10 +286,29 @@ que el usuario diga "es mio" no cuenta.
         return;
       }
 
-      // Consequence 2: Pregnancy risk
+      // Consequence 2: Pregnancy risk (the baby is queued in state.babies so the Baby card comes one year later)
       if ((ex.g === "f" || (typeof PG === "function" && PG() === "f")) && Math.random() < 0.18) {
-        say(`My ex, ${ex.first}, called to say she is pregnant after our hookup!`);
-        notice("Baby on the Way", `A few weeks after hooking up with ${ex.first}, you learned a pregnancy resulted from the encounter!`, () => window.FL_OPEN_EX(exIndex), true);
+        const meF = typeof PG === "function" && PG() === "f";
+        (state.babies ||= []).push({
+          due: state.age + 1,
+          keep: true,
+          adopt: false,
+          role: "ex",
+          other: { first: ex.first, last: ex.last, g: ex.g, look: ex.look },
+        });
+        say(
+          meF
+            ? `I found out I'm pregnant with my ex, ${ex.first}'s baby, after our hookup!`
+            : `My ex, ${ex.first}, called to say she is pregnant after our hookup!`,
+        );
+        notice(
+          "Baby on the Way",
+          meF
+            ? `A few weeks after hooking up with ${ex.first}, you found out you are pregnant with ${ex.first}'s baby!`
+            : `A few weeks after hooking up with ${ex.first}, you learned a pregnancy resulted from the encounter!`,
+          () => window.FL_OPEN_EX(exIndex),
+          true,
+        );
         return;
       }
 

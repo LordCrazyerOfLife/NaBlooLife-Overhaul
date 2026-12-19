@@ -250,8 +250,8 @@
       id: "gang-sets",
       name: "Gang Sets",
       icon: "emoji/1f465.png",
-      src: "../mod/content-packs/gang-sets.js?v=6",
-      deps: ["../mod/content-packs/gang-sets-data.js?v=2", "../mod/content-packs/gang-own.js?v=3", "../mod/content-packs/gang-turf.js?v=8", "../mod/content-packs/gang-scenes.js?v=1", "../mod/content-packs/gang-life.js?v=1"],
+      src: "../mod/content-packs/gang-sets.js?v=7",
+      deps: ["../mod/content-packs/gang-sets-data.js?v=2", "../mod/content-packs/gang-own.js?v=4", "../mod/content-packs/gang-turf.js?v=9", "../mod/content-packs/gang-scenes.js?v=1", "../mod/content-packs/gang-life.js?v=1"],
       desc: "About 1,900 real-style street sets from Los Angeles and New York, listed by city (Crips, Bloods, Sureños, 18th Street and NYC crews). Browse the sets in your city, join one, show respect or rep it. Relations between sets are worked out by rules instead of being saved, so saves stay small. Also adds the LA-area cities to the US city list. Found your own gang from age 10 (start alone, 4 members join per year) with types by country, businesses, police heat, rivals that remember, alliances, branches, undercover mode and witness protection. Live territory maps for country, state and city. Needs Gang Bang (Gang Wars adds the menu rows). Find it in Occupation, Special Careers, Gang Bang.",
     },
     {
@@ -294,7 +294,7 @@
       id: "perks",
       name: "Perks",
       icon: "emoji/1f381.png",
-      src: "../mod/content-packs/perks.js?v=2",
+      src: "../mod/content-packs/perks.js?v=3",
       desc: "Gives the premium marketplace items real effects: a resume or diploma means you are never rejected for a job, the Golden Pacifier lets you pick your baby's sex, the potion blocks STDs, the wrench makes car upkeep free, the blade makes murder always succeed, plus yearly bonuses like interest on your cash, extra Looks and family goodwill. Each perk can be paused from Settings, Perks.",
     },
     {
@@ -336,7 +336,7 @@
         "../mod/content-packs/offroad-data.js?v=1",
         "../mod/content-packs/offroad.js?v=3",
         "../mod/content-packs/island-estate.js?v=3",
-        "../mod/content-packs/luxury-extras.js?v=4",
+        "../mod/content-packs/luxury-extras.js?v=5",
       ],
       desc: "Activities, Premium Activities, Luxury: one place for what money buys, instead of a row in Activities and another in Assets. Off-Road has its own store (37 ATVs, buggies, 4x4s and pickups from $600), one trip a year per vehicle, 24 trail scenarios with decisions, damage, repairs and resale. Private Island lets you buy one of the 24 islands, move in and build it up: glass dome, lighthouse, nightclub, national park, sauna, artificial lake, marina, helipad, airstrip, golf, observatory, vineyard, casino, spa, amphitheatre, aquarium, safari reserve and resort, each with its own income and upkeep. Luxury Spa has 12 rooms with their own price and effects (one booking a year each). Charity shows two organisations a year and pays Karma by reputation. Six exotic watches can be collected and worn, and each one goes into your jewelry as a real piece. Exclusive parties (Monaco rooftop, Ibiza yacht, Art Basel, the gala afterparty, F1 paddock, fashion week, a private concert, a charity gala) are a full night: three moves from nine options (work the room, VIP lounge, the stage, a story, a deal, bottle service, photographers, the inner circle, leave early), seven spontaneous events, a bar tab you settle at the end, tabloids, a venue ban if you go too far, scene reputation, and famous people who can become friends. Car customization fits paint, forged wheels, tint, interior, body kit, lights, sound and an engine tune to any car you own, including the Off-Road garage, raising its value.",
     },
@@ -365,7 +365,7 @@
       id: "game-features-v2",
       name: "Game Features v2",
       icon: "emoji/1f91d.png",
-      src: "../mod/content-packs/game-features-v2.js?v=4",
+      src: "../mod/content-packs/game-features-v2.js?v=5",
       desc: "Nine life additions in one pack. Exes: call, gift or have a booty call, with consequences (your partner can find out, and there is a pregnancy risk), and rekindle old relationships. Make Friends at school and after work. Email your family and get contextual replies. Celebrity Life in Activities: write a book (from age 10), TV interviews, commercials and photoshoots, with pay that follows your fame. Currency Exchange in Activities. Visit a Country in Activities: travel abroad for a while without moving, with time off depending on your job. A 2020-2022 pandemic with lockdowns, virtual classes, remote work and closed venues. Armed self-defense when you carry a firearm and get attacked. Country-based skin, eye and hair looks (better with Demographics on).",
     },
     {
@@ -487,7 +487,7 @@
       id: "settings-hub",
       name: "Save & System Settings",
       icon: "ui/gear.png",
-      src: "../mod/content-packs/settings-hub.js?v=3",
+      src: "../mod/content-packs/settings-hub.js?v=4",
       desc: "Main Menu > Save & System: manual save, autosave on/off and frequency, save slots, rename, backup, export/import JSON, delete with confirmation, reset settings, storage info, performance and appearance options.",
     },
     {
@@ -611,7 +611,7 @@
       id: "land-development",
       name: "Land & Development",
       icon: "emoji/1f3d7-fe0f.png",
-      src: "../mod/content-packs/land-development.js?v=9",
+      src: "../mod/content-packs/land-development.js?v=10",
       desc: "Buy undeveloped land, get permits, plan and build houses, offices, malls, hotels, farms, stadiums and more, then rent or sell them. Hire contractors or found your own construction company, take land and construction loans, start a holding company and compete with NPC developers while the city grows from 1970 to 2026. Find it in Occupation > Special Careers.",
     },
     {
@@ -767,7 +767,7 @@
     openMainMenu = function () {
       const r = orig.apply(this, arguments);
       try {
-        MOD_SWITCH.menuRow("cpRow", 2, "Content Packs", "Careers, events and extra content", openModLoader);
+        MOD_SWITCH.menuRow("cpRow", 2, "Content Packs", "Careers, events and extra content", openModLoader, "ui/ws-content.png");
       } catch (e) {
         console.warn("[content-packs] menu", e);
       }

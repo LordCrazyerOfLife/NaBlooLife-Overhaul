@@ -326,7 +326,7 @@ que el usuario diga "es mio" no cuenta.
     openMainMenu = function () {
       const res = origMenu.apply(this, arguments);
       try {
-        window.MOD_SWITCH && MOD_SWITCH.menuRow("offRow", 5, "Offline Mode", statusText(), open);
+        window.MOD_SWITCH && MOD_SWITCH.menuRow("offRow", 5, "Offline Mode", statusText(), open, "ui/ws-offline.png");
       } catch (e) {}
       return res;
     };

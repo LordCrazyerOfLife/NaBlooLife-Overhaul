@@ -923,7 +923,7 @@
           60,
         ),
       y = (e) => {
-        const t = Math.min(e, state.money);
+        const t = Math.min(e, Math.max(0, state.money || 0));
         (state.money -= t), t < e && (state.cash = Math.max(0, (state.cash || 0) - (e - t))), renderStats();
       };
     jCard({

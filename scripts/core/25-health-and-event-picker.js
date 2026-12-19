@@ -272,7 +272,7 @@
               (e.textContent = t === i ? s : n), (e.onclick = () => r(t === i, e));
             }),
             e.classList.add("live"),
-            document.getElementById("eyeGo").remove();
+            document.getElementById("eyeGo")?.remove();
           let l = 5;
           const c = () => {
             a.textContent = `Time remaining: ${l} second${1 === l ? "" : "s"}`;

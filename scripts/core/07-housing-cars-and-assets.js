@@ -1631,12 +1631,12 @@
         if (state.dead || !state.cars.length) return;
         let e = 0;
         for (const t of state.cars)
-          t.age++,
+          (t.age = (Number.isFinite(t.age) ? t.age : 0) + 1),
             (t.cond = Math.max(0, t.cond - rint(3, 8))),
             isOldEra() || (t.expense = carUpkeep(t.price || t.base || 1)),
             (e += 12 * t.expense),
             t.loanYears > 0 && ((e += 12 * t.loanPay), t.loanYears--);
-        (state.money = (state.money - e)), renderStats();
+        (state.money = Math.max(0, state.money - e)), renderStats();
       });
       // [mod] lifestyle creep: the more you own, the more fixed costs you carry (staff, security, memberships)
       document.getElementById("ageBtn").addEventListener("click", () => {
@@ -1653,7 +1653,7 @@
         cost = Math.round((cost * k * sc) / 100) * 100;
         state.lifestyleCost = cost;
         cost > 0 &&
-          ((state.money = (state.money - cost)),
+          ((state.money = Math.max(0, state.money - cost)),
           say(`Keeping up my lifestyle cost me ${usd(cost)} this year (staff, security, memberships).`),
           renderStats());
       });
@@ -2122,5 +2122,5 @@
           (e += 12 * t.expense),
             t.yearsLeft > 0 && ((e += 12 * t.mortgage), t.yearsLeft--),
             (t.cond = Math.max(0, t.cond - rint(1, 4)));
-        (state.money = (state.money - e)), renderStats();
+        (state.money = Math.max(0, state.money - e)), renderStats();
       });

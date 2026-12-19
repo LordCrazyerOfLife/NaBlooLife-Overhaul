@@ -790,7 +790,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
         log: `I pitched an idea at ${p.name.toLowerCase()} and got told to send a deck.`,
       });
     if (r < 0.85) {
-      const loss = Math.min(Math.round((Number(state.money) || 0) * 0.12), Math.max(5000, p.cost));
+      const loss = Math.min(Math.round(Math.max(0, Number(state.money) || 0) * 0.12), Math.max(5000, p.cost));
       return beat({
         title: "Deposit first",
         body: `The man with the watch collection had a guaranteed opportunity and only needed ${money(loss)} to prove you were serious. You never saw him again, and neither did the money.`,

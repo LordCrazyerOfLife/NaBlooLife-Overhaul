@@ -2914,7 +2914,7 @@
         () =>
           "Your bank account looks a lot lighter than it should. Your manager stopped answering your calls.<br><br>What will you do?",
         (e) => {
-          const t = Math.round((state.money * rint(10, 30)) / 100);
+          const t = Math.round((Math.max(0, state.money || 0) * rint(10, 30)) / 100);
           return (
             (state.money -= t),
             (e.mgr = -1),

@@ -73,7 +73,14 @@
             sessionStorage.setItem("bitlifepp-fl-fadein", "1");
           } catch {}
         }
-        a.append(t), o && (t.offsetWidth, t.classList.add("on")), setTimeout(e, o ? 5400 : rint(900, 1300));
+        a.append(t), o && (t.offsetWidth, t.classList.add("on"));
+        setTimeout(() => {
+          try {
+            e && e();
+          } finally {
+            setTimeout(() => t.remove(), 0);
+          }
+        }, o ? 5400 : rint(900, 1300));
       }
       function switchLife(e) {
         // [fix] before switching we check that the target life is really saved on this device
@@ -176,6 +183,12 @@
           state.mod && "object" == typeof state.mod ? state.mod : {},
         );
         if (!state.social || "object" != typeof state.social) state.social = {};
+        if (Array.isArray(state.art)) {
+          // Old Auction House saves stored their collection in state.art. Move it back to state.auction.
+          if (!state.auction || "object" != typeof state.auction || Array.isArray(state.auction)) state.auction = {};
+          if (!Array.isArray(state.auction.art)) state.auction.art = state.art;
+          state.art = null;
+        }
         if (!state.art || "object" != typeof state.art)
           state.art = {
             skill: 0,
@@ -187,6 +200,7 @@
             classAge: -1,
             showAge: -1,
           };
+        if (!state.art.made || "object" != typeof state.art.made) state.art.made = {};
         if (!state.shops || "object" != typeof state.shops)
           state.shops = {
             bike: "Bicycle Shop",
@@ -1713,6 +1727,9 @@
         const [n, s, r] = any(o);
         return { t: n.t, ico: n.ico, year: r, stars: rint(3, 5), ...n.make(e, t, r, s) };
       }
+      // 26-menus-and-saves.js calls ftFame() from the first family tree setup. That file has its
+      // own closure, so the function must be on window to be found.
+      window.ftFame = ftFame;
       const FT_MEDALS = [
           ["the Victoria Cross", 1856],
           ["the Medal of Honor", 1862],

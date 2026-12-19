@@ -26,6 +26,8 @@ reutilizacion total o parcial sin permiso escrito del autor.
  * Every perk above can be paused one by one from Settings > Perks. Pausing
  * only silences the effect: the purchase stays owned, and owns() returns false
  * while it is paused, so every hook follows the switch on its own.
+ * The money perks (piggy, neko, pixie) start paused on every device; tap them
+ * in Settings > Perks to turn their yearly pay-out on.
  */
 (() => {
   "use strict";
@@ -33,6 +35,9 @@ reutilizacion total o parcial sin permiso escrito del autor.
 
   const KEY = "bitlifepp-owned";
   const OFF_KEY = "fl-perks-off";
+  // Perks that give cash: they start paused, both for new and existing devices.
+  const MONEY_OFF = ["piggy", "neko", "pixie"];
+  const SEED_KEY = "fl-perks-money-off";
   const read = () => {
     try {
       return JSON.parse(localStorage.getItem(KEY) || "[]");
@@ -42,10 +47,12 @@ reutilizacion total o parcial sin permiso escrito del autor.
   };
   const readOff = () => {
     try {
-      const v = JSON.parse(localStorage.getItem(OFF_KEY) || "[]");
-      return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+      const raw = localStorage.getItem(OFF_KEY);
+      if (raw === null) return [...MONEY_OFF];
+      const v = JSON.parse(raw);
+      return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [...MONEY_OFF];
     } catch {
-      return [];
+      return [...MONEY_OFF];
     }
   };
   const writeOff = (ids) => {
@@ -53,6 +60,13 @@ reutilizacion total o parcial sin permiso escrito del autor.
       localStorage.setItem(OFF_KEY, JSON.stringify([...new Set(ids)]));
     } catch {}
   };
+  // Add the money perks to the paused list once per device (keeps any other paused perk).
+  try {
+    if (!localStorage.getItem(SEED_KEY)) {
+      writeOff([...readOff(), ...MONEY_OFF]);
+      localStorage.setItem(SEED_KEY, "1");
+    }
+  } catch {}
   const owned = (id) => {
     if (read().includes(id)) return true;
     try {
@@ -135,7 +149,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
     sList.innerHTML =
       `<div class="sec">Perks</div>` +
       DEFS.map(row).join("") +
-      `<div class="mm-foot" style="padding:10px 14px;text-align:left">These work like options, not mods: the perk stays yours and only its effect pauses. Turn it back on whenever you want.</div>`;
+      `<div class="mm-foot" style="padding:10px 14px;text-align:left">These work like options, not mods: the perk stays yours and only its effect pauses. Turn it back on whenever you want. Money perks start paused.</div>`;
     sList.querySelectorAll("[data-perk]").forEach((el) => {
       el.onclick = () => toggle(el.dataset.perk);
     });

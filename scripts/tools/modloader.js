@@ -276,7 +276,7 @@
     openMainMenu = function () {
       const r = orig.apply(this, arguments);
       try {
-        MOD_SWITCH.menuRow("mlRow", 1, "Mod Loader", "Mods, content packs, install and switches", () => openModLoader("mods"));
+        MOD_SWITCH.menuRow("mlRow", 1, "Mod Loader", "Mods, content packs, install and switches", () => openModLoader("mods"), "ui/ws-modloader.png");
       } catch (e) {
         console.warn("[modloader] menu", e);
       }

@@ -2011,7 +2011,7 @@
                       Ne.fillRect(o + 12, n + 12, 12, 16),
                       (Ne.fillStyle = Math.sin(5 * e) > 0 ? "#ff3b30" : "#7a1510"),
                       Ne.fillRect(o + 15, n + 15, 6, 4)))
-                  : qe.complete && Ne.drawImage(qe, o + 6, n + 6, G - 12, G - 12);
+                  : qe.complete && qe.naturalWidth && Ne.drawImage(qe, o + 6, n + 6, G - 12, G - 12);
             else if (!i || l) {
               if (
                 ((Ne.fillStyle = m.inner
@@ -2035,6 +2035,7 @@
               else if (l) {
                 const e = m.lobby && "down" === l && S;
                 qe.complete &&
+                  qe.naturalWidth &&
                   ((Ne.globalAlpha = e ? 0.3 : 1),
                   Ne.drawImage(qe, o + 6, n + 6, G - 12, G - 12),
                   (Ne.globalAlpha = 1)),

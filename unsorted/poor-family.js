@@ -225,7 +225,7 @@
               : "steal" === r && (i = "You got away with a loaf of bread and some peanut butter."),
             "give" === r)
           ) {
-            const e = Math.min(state.money, localPrice(rint(10, 80)));
+            const e = Math.min(Math.max(0, state.money || 0), localPrice(rint(10, 80)));
             (state.money -= e),
               (i = e
                 ? `You handed over ${usd(e)}.`

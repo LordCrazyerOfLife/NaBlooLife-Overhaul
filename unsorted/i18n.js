@@ -36,6 +36,8 @@
         if (!idx.has(word)) idx.set(word, []);
         idx.get(word).push({ en, tr, rx: null, toks: null });
       }
+      // bulk file arrives after startup: translate text that is already on screen
+      if (d.weak && code === lang) queueWalk();
     },
     setLang(code) {
       if (!LANGS[code]) return false;
@@ -208,6 +210,17 @@
 
   if (lang === "en") return;
   document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+  let walkQueued = false;
+  function queueWalk() {
+    if (walkQueued) return;
+    walkQueued = true;
+    setTimeout(() => {
+      walkQueued = false;
+      try {
+        document.body && walk(document.body);
+      } catch (e) {}
+    }, 0);
+  }
 
   // ---- keep English visible to the game's own code ----
   const ORIG = new WeakMap(); // Text node -> { src, out }

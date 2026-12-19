@@ -14,6 +14,7 @@ node_modules/
 *.md
 !UPDATE-LOG.md
 *.sql
+!neon/schema.sql
 *.txt
 webview-app/android/.gradle/
 webview-app/android/app/build/
@@ -22,3 +23,5 @@ webview-app/ios/App/Info.plist
 webview-app/ios/App/Assets.xcassets/
 webview-app/ios/*.xcodeproj/
 webview-app/ios/build/
+.neon
+.env.local

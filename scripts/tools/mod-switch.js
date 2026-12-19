@@ -199,7 +199,7 @@
   installTracking();
 
   // The three screens get their Main Menu rows in one "Mods" section, always in the same order.
-  function menuRow(rowId, order, title, text, onClick) {
+  function menuRow(rowId, order, title, text, onClick, icon) {
     if (document.getElementById(rowId)) return;
     let box = document.getElementById("modScreens");
     if (!box) {
@@ -208,7 +208,7 @@
     }
     const holder = document.createElement("div");
     holder.innerHTML =
-      `<div class="row" id="${rowId}" data-order="${order}"><img src="ui/gear.png"><div class="t"><b>${title}</b><span>${text}</span></div>` +
+      `<div class="row" id="${rowId}" data-order="${order}"><img src="${icon || "ui/gear.png"}"><div class="t"><b>${title}</b><span>${text}</span></div>` +
       (typeof CHEV !== "undefined" ? CHEV : "") +
       "</div>";
     const row = holder.firstChild;

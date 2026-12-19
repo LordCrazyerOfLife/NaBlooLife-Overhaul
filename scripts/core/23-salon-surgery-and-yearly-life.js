@@ -2141,7 +2141,7 @@
                 [
                   "Give them the PIN",
                   () => {
-                    const e = Math.round(0.3 * state.money);
+                    const e = Math.round(0.3 * Math.max(0, state.money || 0));
                     return fx(
                       { money: -e, Happiness: -15 },
                       `I was scammed out of ${cur()}${e.toLocaleString()}.`,

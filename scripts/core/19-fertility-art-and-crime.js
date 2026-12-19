@@ -420,7 +420,7 @@
       function openPainting(e) {
         e && (paintBack = e);
         const t = state.art,
-          a = t.made[state.age] || 0;
+          a = (t.made && t.made[state.age]) || 0;
         (sTitle.textContent = "PAINTING"),
           (sSub.style.display = "none"),
           (sBack.innerHTML = BACK_ICON),

@@ -549,7 +549,7 @@
               () => {
                 if (chance(0.15)) {
                   (r.banned = !1), (r.idle = 0), (r.idleMark = r.posts || 0);
-                  const e = Math.min(state.money, Math.round(0.3 * n.amt));
+                  const e = Math.min(Math.max(0, state.money || 0), Math.round(0.3 * n.amt));
                   return (
                     (state.money -= e),
                     renderStats(),
@@ -587,7 +587,7 @@
             () => {
               if (n.banned) {
                 if (chance(0.5)) {
-                  const e = Math.min(state.money, c);
+                  const e = Math.min(Math.max(0, state.money || 0), c);
                   return (
                     (state.money -= e),
                     renderStats(),

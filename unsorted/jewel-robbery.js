@@ -1044,7 +1044,7 @@
               (function (e, o, a, n, i, h) {
                 const r = "after" === e.at,
                   d = o.cost ? Math.round(h * o.cost) : 0,
-                  s = o.cash ? Math.min(state.money, Math.round(Math.max(t(500), state.money * o.cash))) : 0;
+                  s = o.cash ? Math.min(Math.max(0, state.money || 0), Math.round(Math.max(t(500), state.money * o.cash))) : 0;
                 let m = !1;
                 d && (state.money < d ? (m = !0) : ((state.money -= d), renderStats()));
                 const l = !o.give && !m && chance(o.p ?? 1);

@@ -141,7 +141,7 @@
         [
           "Bring everyone a gift",
           () => {
-            const n = Math.min(state.money, localPrice(rint(100, 300)));
+            const n = Math.min(Math.max(0, state.money || 0), localPrice(rint(100, 300)));
             return (
               (state.money -= n),
               (e.rel += rint(5, 9)),

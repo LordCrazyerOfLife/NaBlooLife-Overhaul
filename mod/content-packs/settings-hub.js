@@ -872,7 +872,7 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
         MOD_SWITCH.menuRow("shRow", 1, "Save & System", "Saves, performance and appearance", () => {
           snd("choice");
           openHub();
-        });
+        }, "ui/ws-save.png");
       } catch (e) {
         console.warn("[settings-hub] menu row", e);
       }

@@ -1,7 +1,27 @@
 /*! Copyright (c) 2026 Free Life. All rights reserved. Unauthorized copying, re-hosting or redistribution of this code is prohibited. */
 (() => {
-  const e = () => state.vamp,
+  const e = () => {
+    const s = state.vamp;
+    if (!s || typeof s !== "object" || Array.isArray(s)) return s;
+    for (const k of ["goals", "progeny", "victims"]) if (!Array.isArray(s[k])) s[k] = [];
+    if (!s.used || typeof s.used !== "object" || Array.isArray(s.used)) s.used = {};
+    for (const k of ["essence", "notoriety", "drained", "converted", "hunters", "since"]) {
+      if (typeof s[k] !== "number" || !Number.isFinite(s[k])) s[k] = 0;
+    }
+    s.progeny = s.progeny.filter((x) => x && typeof x === "object");
+    s.goals = s.goals.filter((x) => x && typeof x === "object" && typeof x.n === "number");
+    if (typeof s.on !== "boolean") s.on = !!s.on;
+    return s;
+  },
     t = () => !(!state.vamp || !state.vamp.on),
+    VM = (k, d) => {
+      try {
+        const f = window.VAMP_MODS && window.VAMP_MODS[k];
+        return f ? f(d) : d;
+      } catch {
+        return d;
+      }
+    },
     a = (e) => `vampire/${e}.png`,
     o = "#e78bc8",
     r = "#a3201c",
@@ -32,6 +52,9 @@
       Bloodlust: "your Essence drains twice as fast every year",
       "Marked Soul": "vampire hunters track you down far more often",
       "Weak Thrall": "your hypnosis fails far more often",
+      Sunbound: "sunlight burns you — you lose health every year you skip your coffin",
+      "Sanguine Addiction": "you must keep your Essence above 45% or your health withers",
+      "Beast Within": "the beast surfaces when you are hungry — you gain more Notoriety and lash out",
     },
     m = {
       "Shadow Pact": [["Happiness", "Smarts", "Looks"], "Happiness, Smarts and Looks stay at 100%"],
@@ -257,12 +280,13 @@
       ["Sexuality", e.sex],
     ],
     S = (a) => t() && !e().lord && e().curse === a,
-    L = (e) => Math.round(e * (S("Feeble Blood") ? 1.3 : 1)),
+    L = (e) => Math.round(e * (S("Feeble Blood") ? 1.3 : 1) * VM("costMul", 1)),
     B = (t) => {
       e().essence = n(e().essence + t);
     },
     x = (t) => {
-      e().notoriety = n(e().notoriety + t * (S("Marked Soul") && t > 0 ? 1.3 : 1));
+      const m = t > 0 ? VM("notMul", 1) * (S("Marked Soul") ? 1.3 : 1) : 1;
+      e().notoriety = n(e().notoriety + t * m);
     };
   function I(t, a) {
     const o = L(t);
@@ -571,8 +595,15 @@
       (n
         ? `<div class="row sm" data-vm="1"><i class="vfc" data-who="maker"></i><div class="t"><b>${l(n)} <em>(${n.dead ? "Deceased " : ""}Maker)</em></b>${relBar(n.rel)}</div>${CHEV}</div>`
         : "") +
-      `<div class="row" data-vp="1"><img src="${a("coffin-progeny")}"><div class="t"><b>Progeny <em>(${r.progeny.length}/50)</em></b><span>Interact with your vampire horde</span></div>${CHEV}</div><div class="sec">Activities</div>` +
+      `<div class="row" data-vp="1"><img src="${a("coffin-progeny")}"><div class="t"><b>Progeny <em>(${r.progeny.length}/${VM("progenyCap", 50)})</em></b><span>Interact with your vampire horde</span></div>${CHEV}</div><div class="sec">Activities</div>` +
       i("bank", a("blood"), "Blood Bank", "Rob a blood bank") +
+      i(
+        "baby",
+        a("coffin-progeny"),
+        "Vampire Baby",
+        O("baby") ? "Already created one this year" : "Create a vampire heir (25% Essence)",
+        O("baby"),
+      ) +
       i(
         "coffin",
         a("coffin"),
@@ -594,6 +625,7 @@
         r.council ? "Visit the Vampire Council" : r.lord ? "Join the Vampire Council" : "Vampire Lords only",
         !r.lord,
       )),
+      window.VAMPIRE_EXP && window.VAMPIRE_EXP.inject && window.VAMPIRE_EXP.inject(sList),
       sList.querySelectorAll("i.vfc").forEach((e) => {
         if ("me" === e.dataset.who) {
           const t = document.createElement("canvas");
@@ -837,7 +869,7 @@
                 o = rint(15, 30);
               if (e.health - o <= 0) return ce(e, !0);
               (e.health -= o),
-                B(a),
+                B(VM("huntEss", a)),
                 x(1),
                 renderStats(),
                 e.sipped || ((e.sipped = !0), say(`I drank ${l(e)}'s blood.`));
@@ -854,10 +886,10 @@
                   (function (t) {
                     const a = e(),
                       o = s(t.g);
-                    if (a.progeny.length >= 50)
+                    if (a.progeny.length >= VM("progenyCap", 50))
                       return N(
                         "Too many progeny",
-                        "Your bloodline is full. You can't control more than 50 progeny!",
+                        `Your bloodline is full. You can't control more than ${VM("progenyCap", 50)} progeny!`,
                       );
                     if (!I(12, "convert someone")) return le(t, "hunt");
                     Z("convert", t);
@@ -981,7 +1013,7 @@
     const o = e(),
       r = s(t.g);
     Z("drain", t),
-      B(rint(15, 25) + Math.round(t.health / 10)),
+      B(VM("huntEss", rint(15, 25) + Math.round(t.health / 10))),
       x(rint(4, 8)),
       say(`I drained ${l(t)}${a ? " after drinking too much" : ""}. ${r.He} died.`),
       o.victims.unshift({ name: l(t), job: t.job, age: state.age }),
@@ -999,7 +1031,7 @@
       i = e();
     (n.job = "Vampire Hunter"), play("vHunter");
     const d = () =>
-      chance(0.42 + i.essence / 250 + (i.lord ? 0.15 : 0))
+      chance(0.42 + i.essence / 250 + (i.lord ? 0.15 : 0) + VM("huntFight", 0))
         ? (i.hunters++,
           x(rint(3, 6)),
           play("vKill"),
@@ -1034,13 +1066,13 @@
       choices: [
         ["Fight", d],
         [
-          `Flee as a ${i.form.toLowerCase()}`,
+          `Flee as ${h(i.form)} ${i.form.toLowerCase()}`,
           () => {
-            if (chance(0.55 + i.essence / 400))
+            if (chance(0.55 + i.essence / 400 + VM("fleeBonus", 0)))
               return (
                 x(-rint(3, 8)),
                 say("I turned into my animal form and escaped a vampire hunter."),
-                N("Escaped", `You turned into a ${i.form.toLowerCase()} and slipped away from ${l(n)}.`)
+                N("Escaped", `You turned into ${h(i.form)} ${i.form.toLowerCase()} and slipped away from ${l(n)}.`)
               );
             say(`I couldn't escape a vampire hunter named ${l(n)}.`),
               notice("Cornered", `${l(n)} cut off your escape. You'll have to fight!`, d, !0);
@@ -1065,6 +1097,53 @@
                       !0,
                     ))
               : d(),
+        ],
+        [
+          `Seduce ${s(n.g).him}`,
+          () => {
+            const t = 0.2 + state.stats.Looks / 300 + i.essence / 400 + ("Vampiric Charm" === i.power ? 0.15 : 0);
+            if (chance(t))
+              return (
+                x(-rint(2, 5)),
+                say(`I seduced the vampire hunter ${l(n)}.`),
+                N(
+                  "Charmed",
+                  `${l(n)} lowered ${s(n.g).his} crossbow. ${s(n.g).He} couldn't bring ${s(n.g).him}self to hurt you.`,
+                )
+              );
+            say(`${l(n)} wasn't interested in my charms.`), d();
+          },
+        ],
+        [
+          `Turn ${s(n.g).him} into a vampire (${L(12)}% Essence)`,
+          () => {
+            if (!I(12, "turn a vampire hunter")) return;
+            if (i.progeny.length >= VM("progenyCap", 50))
+              return N("Too many progeny", `Your bloodline is full (${VM("progenyCap", 50)} max).`);
+            if (chance(0.35 + i.essence / 300 + (i.lord ? 0.1 : 0))) {
+              Z("convert", n);
+              const r = {
+                ...n,
+                look: { ...n.look, vamp: !0 },
+                rel: rint(35, 60),
+                turned: state.age,
+                curse: i.curse,
+                power: any(Object.keys(m)),
+                form: any(u),
+              };
+              delete r.counted;
+              i.progeny.push(r);
+              x(rint(2, 5));
+              play("vConvert");
+              say(`I turned the vampire hunter ${l(n)} into a vampire.`);
+              N(
+                "Hunter turned",
+                `${l(n)} is now one of your progeny. ${s(n.g).He} will hunt alongside you instead of hunting you.`,
+              );
+            } else {
+              say(`${l(n)} resisted my bite and attacked.`), d();
+            }
+          },
         ],
       ],
     });
@@ -1147,6 +1226,34 @@
     },
     ue = {
       hunt: () => ne(),
+      baby() {
+        if (O("baby")) return N("Not again", "You already created a vampire baby this year.");
+        if (!I(25, "create a vampire baby")) return;
+        const g = chance(0.5) ? "m" : "f",
+          base = person(0, 1),
+          look = randomLook(g, 0);
+        look.vamp = !0;
+        R("baby");
+        const kid = {
+          kind: "child",
+          g,
+          first: base.first,
+          last: SURNAME,
+          ageOffset: -state.age,
+          look,
+          rel: rint(85, 100),
+          smarts: rint(40, 100),
+          looks: rint(50, 100),
+          vampBaby: !0,
+        };
+        state.family.push(kid);
+        play("vConvert");
+        say(`I brought a vampire baby into the world: ${kid.first} ${kid.last}.`);
+        N(
+          "Vampire Baby",
+          `You performed the dark ritual and created a vampire baby: <b>${kid.first} ${kid.last}</b>.<br><br>Your bloodline now has an heir of the night.`,
+        );
+      },
       bank() {
         const t = [...new Set(me())]
             .slice(0, 6)
@@ -1156,7 +1263,7 @@
           r = [5, 10, 25, 50, 100],
           n = [
             ["Hypnotism", 0.2, 3],
-            [`Turn into a ${e().form.toLowerCase()}`, 0.15, 0],
+            [`Turn into ${h(e().form)} ${e().form.toLowerCase()}`, 0.15, 0],
             ["Super speed", 0.1, 0],
             ["Just run for it", 0, 0],
           ];
@@ -1373,7 +1480,8 @@
     const t = e(),
       a = t.familiar,
       o = s(a.g);
-    if (t.progeny.length >= 50) return N("Too many progeny", "Your bloodline is full.");
+    if (t.progeny.length >= VM("progenyCap", 50))
+      return N("Too many progeny", `Your bloodline is full (${VM("progenyCap", 50)} max).`);
     I(12, "convert your familiar") &&
       (Z("convert", a),
       t.progeny.push({
@@ -1539,7 +1647,7 @@
         play("choice"), slideList(() => oe(), -1);
       }),
       (sList.innerHTML = t.progeny.length
-        ? `<div class="sec">Your Progeny (${t.progeny.length}/50)</div>` +
+        ? `<div class="sec">Your Progeny (${t.progeny.length}/${VM("progenyCap", 50)})</div>` +
           t.progeny
             .map(
               (e, t) =>
@@ -1851,7 +1959,7 @@
     if (state.dead) return;
     if (!t()) return void (state.age >= 18 && !state.prison && chance(0.015) && queuePopup(() => K()));
     const a = e();
-    B(-rint(6, 12) * (S("Bloodlust") ? 2 : 1)),
+    B(-rint(6, 12) * (S("Bloodlust") ? 2 : 1) * VM("drainMul", 1)),
       a.essence <= 0
         ? ((state.stats.Health = Math.max(0, state.stats.Health - rint(20, 30))),
           say("I am starving for blood."))
@@ -1874,7 +1982,9 @@
   });
   const Se = deathChance;
   deathChance = function (e, a) {
-    return t() ? (a <= 0 ? 0.25 : a < 20 ? 0.05 : 4e-4) : Se.apply(this, arguments);
+    return t()
+      ? (a <= 0 ? 0.25 : a < 20 ? 0.05 : 4e-4) * VM("deathChanceMul", 1)
+      : Se.apply(this, arguments);
   };
   const Le = causeOfDeath;
   (causeOfDeath = function (e, a) {
@@ -1885,6 +1995,45 @@
       : Le.apply(this, arguments);
   }),
     (window.VAMPIRE = { offerCard: K, openVampire: oe, hunterCard: de, turn: J }),
+    (window.VAMPIRE_CORE = {
+      e,
+      t,
+      I,
+      B,
+      x,
+      n,
+      N,
+      F,
+      W,
+      S,
+      L,
+      VM,
+      a,
+      o,
+      r,
+      s,
+      l,
+      h,
+      k,
+      C,
+      A,
+      c,
+      D,
+      play,
+      say,
+      O,
+      R,
+      Z,
+      m,
+      d,
+      u,
+      b,
+      v,
+      y,
+      refresh: () => {
+        q && screen.classList.contains("open") && !state.dead && q();
+      },
+    }),
     setTimeout(() => {
       t() && ((state.look.vamp = !0), V()), renderStats();
     }, 600);

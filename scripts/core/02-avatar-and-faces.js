@@ -663,7 +663,7 @@ function zodiacSign() {
         packHairName = (e) => (HAIR_PACK.find((t) => t[0] === e) || [, ""])[1],
         shade = (e, t) =>
           "#" +
-          e
+          String(e || "#000000")
             .slice(1)
             .match(/../g)
             .map((e) =>
@@ -1441,6 +1441,7 @@ function zodiacSign() {
           n.complete ? s() : n.addEventListener("load", s, { once: !0 });
         };
       function npcFace(e, t, a, o = "happy", n = "") {
+        e = e && typeof e === "object" ? e : state.look || { hair: "#2a201b", skin: "#f6d3b3", eyes: "#6b4226", seed: 1, beard: 0 };
         const s = stage(a),
           r = npcAcc(e, s),
           i =

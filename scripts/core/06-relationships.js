@@ -97,6 +97,7 @@
           sList.querySelectorAll("[data-pet]").forEach((e) => (e.onclick = () => openPet(+e.dataset.pet))),
           sList.querySelectorAll("i.lvf").forEach((e) => {
             const t = state.lovers[+e.dataset.lvi];
+            if (!t || !t.look) return;
             e.replaceWith(npcFace(t.look, t.g, loverAge(t), moodOf(t.rel), "face"));
           }),
           sList
@@ -215,12 +216,14 @@
       function fillFriendFaces() {
         sList.querySelectorAll("i.ffc").forEach((e) => {
           const t = state.friends[+e.dataset.ff];
+          if (!t || !t.look) return;
           e.replaceWith(npcFace(t.look, t.g, friendAge(t), moodOf(t.rel), "face"));
         });
       }
       function fillFamilyFaces() {
         sList.querySelectorAll("i.fmc").forEach((e) => {
           const t = state.family[+e.dataset.fm];
+          if (!t || !t.look) return;
           e.replaceWith(npcFace(t.look, t.g, relAge(t), moodOf(t.rel), "face"));
         });
       }

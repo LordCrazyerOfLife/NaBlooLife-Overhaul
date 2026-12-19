@@ -113,6 +113,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       sBack.onclick = back;
     };
     const tap = () => typeof play === "function" && play("choice");
+    const cImg = (c, cc) => (window.FL_CITY_IMG && c ? FL_CITY_IMG.cityImg(c, cc || "us") : E("1f3e2"));
+    const sImg = (r) => (window.FL_CITY_IMG && r && r !== "all" ? FL_CITY_IMG.stateImg(r) : E("1f5fa-fe0f"));
     const FILTERS = ["all", "c", "b", "s", "e", "n", "f", "p", "x"];
     const fname = (f) => (f === "all" ? "All sets" : TYPES[f].t);
 
@@ -133,8 +135,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       const chev = typeof CHEV !== "undefined" ? CHEV : "";
       let html =
         `<div class="sec">${T("Browse")}</div>` +
-        row("gsCity", E("1f3e2"), T("City") + ": " + cur.city, `${setsOf(cur.city).length} ${T("sets")} · ${T("Tap to choose another city")}`, false, chev) +
-        row("gsReg", E("1f5fa-fe0f"), T("State") + ": " + REGIONS[cur.region], T("United States") + " · " + T("Tap to choose a state"), false, chev) +
+        row("gsCity", cImg(cur.city), T("City") + ": " + cur.city, `${setsOf(cur.city).length} ${T("sets")} · ${T("Tap to choose another city")}`, false, chev) +
+        row("gsReg", sImg(cur.region), T("State") + ": " + REGIONS[cur.region], T("United States") + " · " + T("Tap to choose a state"), false, chev) +
         row("gsFilt", E("1f440"), T("Filter") + ": " + fname(cur.filter), `${list.length} ${T("shown")} · ${T("page")} ${cur.page + 1}/${pages}`, false, chev) +
         `<div class="sec">${T("Sets")}</div>`;
       view.forEach((s, i) => {
@@ -165,7 +167,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       if (!names.length) return openList();
       socSelCard({
         tag: "Gang Sets",
-        icon: E("1f3e2"),
+        icon: cImg(cur.city),
         title: T("Choose a City"),
         lead: T("Pick a city to see which sets run its blocks.") + " " + T("Country: United States.") + " " + T("State:") + " " + REGIONS[cur.region] + ".",
         label: T("City:"),
@@ -182,7 +184,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       const keys = Object.keys(REGIONS);
       socSelCard({
         tag: "Gang Sets",
-        icon: E("1f5fa-fe0f"),
+        icon: sImg(cur.region),
         title: T("Choose a State"),
         lead: T("Sets are listed by country, state and city. For now the catalog covers the United States."),
         label: T("State:"),

@@ -25,6 +25,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
   function init(S, X) {
     const { SETS, rel, hash, frame, tap } = S;
     const { G, E, card, fx, row, clampN } = X;
+    const cImg = (c, cc) => (window.FL_CITY_IMG && c ? FL_CITY_IMG.cityImg(c, cc || "us") : E("1f5fa-fe0f"));
     const money = X.money;
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const rr = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -183,7 +184,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       let html =
         `<div class="sec">${T("Your Outfit")}</div>` +
         row("goInfo", E(T0.em), o.n, sub([T0.t, rankOf(o.size), `${o.size} ${T("members")}`, `${T("Cash")} ${money(o.cash)}`]), false, " ") +
-        row("goCity", E("1f5fa-fe0f"), o.c, sub([`${T("Rep here")} ${(o.cityRep || {})[o.c] || 0}`, `${T("Heat here")} ${hot}`, `${k.mine}/${k.n} ${T("blocks")}`]), false, " ") +
+        row("goCity", cImg(o.c), o.c, sub([`${T("Rep here")} ${(o.cityRep || {})[o.c] || 0}`, `${T("Heat here")} ${hot}`, `${k.mine}/${k.n} ${T("blocks")}`]), false, " ") +
         `<div class="sec">${T("Orders")} (${Math.max(0, left)} ${T("left this year")})</div>` +
         row("goTag", E("1f58b-fe0f"), T("Tag a wall"), T("Put the name up. Rep, a little heat"), left <= 0, chev()) +
         row("goRec", E("1f91d"), T("Recruit"), T("Find new people for the set"), left <= 0, chev()) +

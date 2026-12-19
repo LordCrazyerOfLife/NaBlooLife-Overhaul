@@ -34,6 +34,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
   const dots = () => (typeof DOTS !== "undefined" ? DOTS : "");
   const back = () => (typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;");
   const ico = (code) => "emoji/" + code + ".png";
+  const cityIco = (c, cc) => (window.FL_CITY_IMG && c ? FL_CITY_IMG.cityImg(c, cc) : ico("1f5fa-fe0f"));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const round = (n) => Math.round(Number(n) || 0);
   const share = (n) => n.toLocaleString("en-US");
@@ -546,7 +547,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
     const html =
       `<div class="row" style="cursor:default;background:rgba(255,255,255,.02)"><img src="${ico("1f4b0")}" alt=""><div class="t"><b>Net worth</b><span>Land ${money(t.land)} · Buildings ${money(t.built)} · Debt ${money(t.debt)}</span></div></div>` +
       `<div class="sec">Land</div>` +
-      row("market", ico("1f5fa-fe0f"), "Land Marketplace", `${listings().length} plots for sale in ${esc(state.city || "the city")}`) +
+      row("market", cityIco(state.city, state.country), "Land Marketplace", `${listings().length} plots for sale in ${esc(state.city || "the city")}`) +
       row("myland", ico("1f333"), "My Land", `${d.plots.length} plot${d.plots.length === 1 ? "" : "s"} · ${money(t.land)} value`) +
       `<div class="sec">Development</div>` +
       row("projects", ico("1f3d7-fe0f"), "Construction Projects", proj ? `${proj} under construction` : "Start a project on your land", proj ? String(proj) : "") +
@@ -558,7 +559,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
       row("agri", ico("1f33b"), "Agricultural Properties", `${d.projects.filter((p) => p.done && p.group === "Agricultural").length} working`) +
       `<div class="sec">Companies & City</div>` +
       row("companies", ico("1f3e6"), "Real Estate Companies", d.holding ? esc(d.holding.name) : "Holding company, executives") +
-      row("city", ico("1f5fa-fe0f"), "City Development", `${districtsFor().length} districts · land index ${growthOf(districtsFor()[0].name).toFixed(2)}`) +
+      row("city", cityIco(state.city, state.country), "City Development", `${districtsFor().length} districts · land index ${growthOf(districtsFor()[0].name).toFixed(2)}`) +
       row("history", ico("1f4c5"), "Development History", `${d.history.length} entr${d.history.length === 1 ? "y" : "ies"}`) +
       row("fin", ico("1f4c8"), "Financial Performance", `Net ${money(t.income - t.expenses)} a year`) +
       `<div class="mm-foot" style="padding:10px 14px;text-align:left">Land prices follow the city, the year and the district. Every loan is paid each year you age up.</div>`;
@@ -1781,7 +1782,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
     const d = D();
     const t = totals();
     const html =
-      `<div class="row" style="cursor:default"><img src="${ico("1f5fa-fe0f")}" alt=""><div class="t"><b>${esc(state.city || "The city")}, ${esc(state.country || "")}</b><span>Land index and developers at work · ${yearNow()}</span></div></div>` +
+      `<div class="row" style="cursor:default"><img src="${cityIco(state.city, state.country)}" alt=""><div class="t"><b>${esc(state.city || "The city")}, ${esc(state.country || "")}</b><span>Land index and developers at work · ${yearNow()}</span></div></div>` +
       `<div class="sec">Districts</div>` +
       districtsFor()
         .map((x) => {

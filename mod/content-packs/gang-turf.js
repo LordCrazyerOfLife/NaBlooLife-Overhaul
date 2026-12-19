@@ -26,6 +26,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
   function init(S, X) {
     const { SETS, rel, hash, TYPES, regionOf, frame, tap, REGIONS } = S;
     const { G, E, card, clampN } = X;
+    const cImg = (c, cc) => (window.FL_CITY_IMG && c ? FL_CITY_IMG.cityImg(c, cc || "us") : E("1f3e0"));
+    const sImg = (r) => (window.FL_CITY_IMG && r && r !== "all" ? FL_CITY_IMG.stateImg(r) : E("1f5fa-fe0f"));
     const COLS = 5;
     const COLOR = { c: "#3b6fd8", b: "#d8423b", s: "#8a8f98", e: "#c9ccd3", n: "#8a55d8", x: "#d89a2a", f: "#2f4fa8", p: "#b3282f", me: "#ffd23a", none: "#3a3f4b" };
     const COORD = {
@@ -486,9 +488,9 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
           blocks += x.n;
           mine += x.mine;
         });
-        html += X.row("gtR_" + rg, E("1f5fa-fe0f"), REGIONS[rg], `${cs.length} ${T("cities")} · ${blocks} ${T("blocks")} · ${T("You")} ${pct(mine, blocks)}%`, false, chev);
+        html += X.row("gtR_" + rg, sImg(rg), REGIONS[rg], `${cs.length} ${T("cities")} · ${blocks} ${T("blocks")} · ${T("You")} ${pct(mine, blocks)}%`, false, chev);
       }
-      html += `<div class="sec">${T("More")}</div>` + X.row("gtHome", E("1f3e0"), T("My city"), state.city || "-", !state.city, chev);
+      html += `<div class="sec">${T("More")}</div>` + X.row("gtHome", cImg(state.city, state.country), T("My city"), state.city || "-", !state.city, chev);
       sList.innerHTML = html;
       regs.forEach((rg) => (document.getElementById("gtR_" + rg).onclick = () => (tap(), openRegion(rg))));
       const h = document.getElementById("gtHome");

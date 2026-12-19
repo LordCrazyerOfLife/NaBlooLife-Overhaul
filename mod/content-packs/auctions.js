@@ -11,7 +11,7 @@
  *   inflate and then go to ~$0.
  * EVENTS: forgotten painting in the attic, garage-sale find, judge bribed with a painting, charity gala.
  *
- * State: state.auction = { year, lots, rivals, mkt, bubble, gala }, state.art = [] (JSON only).
+ * State: state.auction = { year, lots, rivals, mkt, bubble, gala, art: [] } (JSON only).
  * Deps (globals from game.html): state, usd, say, notice, jCard, renderStats, chaChing, makeCar, carsOnSale, die.
  */
 (() => {
@@ -88,12 +88,18 @@
     if (!state.auction || typeof state.auction !== "object") state.auction = {};
     const a = state.auction;
     if (!Array.isArray(a.lots)) a.lots = [];
+    if (!Array.isArray(a.art)) a.art = [];
     if (!a.rivals || typeof a.rivals !== "object") a.rivals = {};
     if (!a.mkt || typeof a.mkt !== "object") a.mkt = { art: 1 };
     if (typeof a.year !== "number") a.year = -1;
+    // Migrate old saves that kept the auction collection in state.art (the painter state).
+    if (Array.isArray(state.art)) {
+      if (!a.art.length) a.art = state.art;
+      state.art = null;
+    }
     return a;
   };
-  const ART = () => (Array.isArray(state.art) ? state.art : (state.art = []));
+  const ART = () => A().art;
   const rv = (id) => (A().rivals[id] ||= { heat: 0, beat: 0, lost: 0 });
 
   // ------------------------------------------------------------------ fame / infamy / provenance

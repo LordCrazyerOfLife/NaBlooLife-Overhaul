@@ -1111,7 +1111,7 @@
             ["crime", "Crime", "Commit a crime"],
             ["currency", "Currency Exchange", "Check exchange rates and foreign currencies", 1],
             ["doctor", "Doctor", "Visit the doctor"],
-            ["emigrate", "Emigrate", "Move to another country", 1],
+            ["emigrate", "Emigrate", "Move to another country or city", 1],
             ["fertility", "Fertility", "Visit a fertility clinic"],
             ["fight", "Fight Betting", "Bet on an Ultimate Fighting League match", 1],
             ["gamble", "Gamble", "Visit a local casino"],
@@ -1303,7 +1303,9 @@
           illegalCost = localPrice(800),
           goldCost = localPrice(150000);
         (o.innerHTML =
-          `<button class="nl-back nl-x" data-close>${X_ICON}</button>\n      <div class="nl-head"><h2><img class="nl-ico" src="act/emigrate.png" alt="">Emigrate</h2><p>Leave legally, illegally, or with a golden passport.</p></div>\n      <div class="lead" id="emgInfo" style="font-size:12px;min-height:48px"></div>\n      <div class="sec">Route</div>\n      <button class="nl-btn c-green" data-mode="legal">Legal route — ${usd(legalCost)}</button>\n      <button class="nl-btn c-orange" data-mode="illegal">Illegal route — ${usd(illegalCost)}</button>\n      <button class="nl-btn c-yellow" data-mode="golden">${hasGold() ? "Golden Passport — ready" : `Buy Golden Passport — ${usd(goldCost)}`}</button>\n      <div class="sec">Destination</div>` +
+          `<button class="nl-back nl-x" data-close>${X_ICON}</button>\n      <div class="nl-head"><h2><img class="nl-ico" src="act/emigrate.png" alt="">Emigrate</h2><p>Leave legally, illegally, or with a golden passport.</p></div>\n      <div class="lead" id="emgInfo" style="font-size:12px;min-height:48px"></div>\n      <div class="sec">Route</div>\n      <button class="nl-btn c-green" data-mode="legal">Legal route — ${usd(legalCost)}</button>\n      <button class="nl-btn c-orange" data-mode="illegal">Illegal route — ${usd(illegalCost)}</button>\n      <button class="nl-btn c-yellow" data-mode="golden">${hasGold() ? "Golden Passport — ready" : `Buy Golden Passport — ${usd(goldCost)}`}</button>\n      <div class="sec">Your Country</div>` +
+          `<button class="nl-btn c-blue" data-same><img class="nl-ico" src="flags/${state.country}.png" alt="">Move to another city in ${COUNTRIES[state.country][0]}</button>` +
+          `<div class="sec">Destination</div>` +
           a
             .map(
               (e, t) =>
@@ -1357,85 +1359,124 @@
               (mode = m), play("choice"), update();
             }),
         ),
-          update(),
-          o.querySelectorAll("[data-c]").forEach(
-            (c) =>
-              (c.onclick = () => {
-                play("choice");
-                const a = c.dataset.c,
-                  dest = (window.CITIES && CITIES[a]) || [COUNTRIES[a][1]],
-                  fromCountry = state.country;
-                if ("legal" === mode) {
-                  if (state.money < legalCost)
-                    return notice("Flat broke", `You can't afford the legal emigration fee.`, null, !1, brokeRows(legalCost));
-                  (state.money -= legalCost), renderStats();
-                  if (!chance(0.75))
-                    return (
-                      t(),
-                      screen.classList.remove("open"),
-                      say(`My application to emigrate to ${COUNTRIES[a][0]} was denied.`),
-                      notice(
-                        "Application denied",
-                        `Your legal emigration application to ${COUNTRIES[a][0]} was denied. The fee was not refunded.`,
-                        null,
-                        !0,
-                      ),
-                      "function" == typeof saveLife && saveLife()
-                    );
-                } else if ("illegal" === mode) {
-                  if (state.money < illegalCost)
-                    return notice("Flat broke", `You can't afford the illegal route.`, null, !1, brokeRows(illegalCost));
-                  (state.money -= illegalCost), renderStats();
-                  if (!chance(0.55)) {
-                    const fine = localPrice(5000);
-                    return (
-                      (state.money = (state.money - fine)),
-                      (state.record = (state.record || 0) + 1),
-                      renderStats(),
-                      t(),
-                      screen.classList.remove("open"),
-                      say(`I was caught trying to enter ${COUNTRIES[a][0]} illegally and fined ${usd(fine)}.`),
-                      notice(
-                        "Caught at the border",
-                        `You were caught trying to enter ${COUNTRIES[a][0]} illegally. You were fined ${usd(fine)} and now have a criminal record.`,
-                        null,
-                        !1,
-                      ),
-                      "function" == typeof saveLife && saveLife()
-                    );
-                  }
-                } else if (!hasGold())
-                  return notice(
-                    "Golden Passport required",
-                    "Buy a Golden Passport to use this route.",
-                    null,
-                    !0,
-                  );
-                leaveCountry(keepHousehold),
-                  (state.country = a),
-                  (state.city = dest[Math.floor(Math.random() * dest.length)]),
-                  (state.immigration = { method: mode, from: fromCountry, to: a, at: state.age });
-                const n = document.querySelector(".phone > .profile .pflag");
-                (n.src = `flags/${a}.png`),
-                  (n.alt = COUNTRIES[a][0]),
-                  say(
-                    `I emigrated to ${state.city}, ${COUNTRIES[a][0]} ${"golden" === mode ? "using my golden passport" : "legal" === mode ? "through the legal route" : "illegally"}.`,
-                  ),
-                  state.job && !state.job.football &&
-                    (say(
-                      `I lost my job as ${/^[aeiou]/i.test(state.job.t) ? "an" : "a"} ${state.job.t} when I moved away.`,
-                    ),
-                    state.job.music &&
-                      state.music &&
-                      Object.assign(state.music, { signed: !1, band: null, former: !0 }),
-                    (state.job = null),
-                    renderAvatar(),
-                    "function" == typeof updateDockTab && updateDockTab()),
+          update();
+        const cImg = (city, cc) => (window.FL_CITY_IMG ? FL_CITY_IMG.cityImg(city, cc) : `flags/${cc}.png`),
+          escN = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]),
+          citiesOf = (cc) => ((window.CITIES && CITIES[cc]) || [COUNTRIES[cc][1]]).slice().sort((x, y) => x.localeCompare(y));
+        const doMove = (a, same, city) => {
+          const fromCountry = state.country;
+          if (!same) {
+            if ("legal" === mode) {
+              if (state.money < legalCost)
+                return notice("Flat broke", `You can't afford the legal emigration fee.`, null, !1, brokeRows(legalCost));
+              (state.money -= legalCost), renderStats();
+              if (!chance(0.75))
+                return (
                   t(),
                   screen.classList.remove("open"),
-                  saveLife();
-              }),
+                  say(`My application to emigrate to ${COUNTRIES[a][0]} was denied.`),
+                  notice(
+                    "Application denied",
+                    `Your legal emigration application to ${COUNTRIES[a][0]} was denied. The fee was not refunded.`,
+                    null,
+                    !0,
+                  ),
+                  "function" == typeof saveLife && saveLife()
+                );
+            } else if ("illegal" === mode) {
+              if (state.money < illegalCost)
+                return notice("Flat broke", `You can't afford the illegal route.`, null, !1, brokeRows(illegalCost));
+              (state.money -= illegalCost), renderStats();
+              if (!chance(0.55)) {
+                const fine = localPrice(5000);
+                return (
+                  (state.money = (state.money - fine)),
+                  (state.record = (state.record || 0) + 1),
+                  renderStats(),
+                  t(),
+                  screen.classList.remove("open"),
+                  say(`I was caught trying to enter ${COUNTRIES[a][0]} illegally and fined ${usd(fine)}.`),
+                  notice(
+                    "Caught at the border",
+                    `You were caught trying to enter ${COUNTRIES[a][0]} illegally. You were fined ${usd(fine)} and now have a criminal record.`,
+                    null,
+                    !1,
+                  ),
+                  "function" == typeof saveLife && saveLife()
+                );
+              }
+            } else if (!hasGold())
+              return notice(
+                "Golden Passport required",
+                "Buy a Golden Passport to use this route.",
+                null,
+                !0,
+              );
+            leaveCountry(keepHousehold),
+              (state.country = a),
+              (state.immigration = { method: mode, from: fromCountry, to: a, at: state.age });
+            const n = document.querySelector(".phone > .profile .pflag");
+            n && ((n.src = `flags/${a}.png`), (n.alt = COUNTRIES[a][0]));
+          }
+          state.city = city;
+          if (same) say(`I moved to ${city}, ${COUNTRIES[a][0]}.`);
+          else {
+            say(
+              `I emigrated to ${city}, ${COUNTRIES[a][0]} ${"golden" === mode ? "using my golden passport" : "legal" === mode ? "through the legal route" : "illegally"}.`,
+            ),
+              state.job && !state.job.football &&
+                (say(
+                  `I lost my job as ${/^[aeiou]/i.test(state.job.t) ? "an" : "a"} ${state.job.t} when I moved away.`,
+                ),
+                state.job.music &&
+                  state.music &&
+                  Object.assign(state.music, { signed: !1, band: null, former: !0 }),
+                (state.job = null),
+                renderAvatar(),
+                "function" == typeof updateDockTab && updateDockTab());
+          }
+          t(),
+            screen.classList.remove("open"),
+            "function" == typeof saveLife && saveLife();
+        };
+        const pickCity = (a, same) => {
+          const sel = document.createElement("div");
+          sel.className = "nl-page";
+          const list = citiesOf(a);
+          sel.innerHTML =
+            `<button class="nl-back nl-x" data-back>${X_ICON}</button>` +
+            `<div class="nl-head"><h2><img class="nl-ico" src="flags/${a}.png" alt="">${same ? "Move to another city" : "Choose a city"}</h2><p>${escN(COUNTRIES[a][0])} · pick where you will live.</p></div>` +
+            `<div class="sec">Cities</div>` +
+            `<button class="nl-btn c-green" data-rand><b>Random city</b><small>Let fate decide</small></button>` +
+            list
+              .map(
+                (city, i) =>
+                  `<button class="nl-btn c-${NL_COLS[i % NL_COLS.length]}" data-i="${i}"><img class="nl-ico" src="${cImg(city, a)}" alt="">${escN(city)}</button>`,
+              )
+              .join("");
+          o.style.display = "none";
+          e.append(sel);
+          sel.querySelector("[data-back]").onclick = () => {
+            play("dismiss"), sel.remove(), (o.style.display = "");
+          };
+          sel.querySelector("[data-rand]").onclick = () => {
+            play("choice"), sel.remove(), doMove(a, same, list[Math.floor(Math.random() * list.length)]);
+          };
+          sel.querySelectorAll("[data-i]").forEach(
+            (b) => (b.onclick = () => {
+              play("choice"), sel.remove(), doMove(a, same, list[+b.dataset.i]);
+            }),
           );
+        };
+        o.querySelectorAll("[data-c]").forEach(
+          (c) => (c.onclick = () => {
+            play("choice"), pickCity(c.dataset.c, !1);
+          }),
+        );
+        const sameBtn = o.querySelector("[data-same]");
+        sameBtn && (sameBtn.onclick = () => {
+          play("choice"), pickCity(state.country, !0);
+        });
       }
       new MutationObserver((e) => {
         isOldEra() &&
@@ -1904,6 +1945,31 @@
             (state.lotto = { age: state.age, pot: localPrice(1e6 * rint(15, 80) + rint(0, 999999)) }),
           state.lotto.pot
         );
+      const lotSnd = (name) => {
+        try {
+          const p = new Audio("sounds/" + name).play();
+          p && p.catch && p.catch(() => {});
+        } catch {}
+      };
+      const lotCss = () => {
+        if (document.getElementById("lotCss")) return;
+        const st = document.createElement("style");
+        st.id = "lotCss";
+        st.textContent =
+          ".lot-balls{display:flex;justify-content:center;gap:14px;margin:12px 0 8px}" +
+          ".lot-ball{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 24px/1 system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.45) 0 18%,transparent 40%),linear-gradient(145deg,#ffb21c,#e2760a);box-shadow:0 4px 0 #a14e00,0 6px 14px rgba(0,0,0,.35);animation:lotSpin .5s linear infinite}" +
+          ".lot-ball:nth-child(2){animation-delay:.08s}.lot-ball:nth-child(3){animation-delay:.16s}" +
+          ".lot-ball.win{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55) 0 18%,transparent 40%),linear-gradient(145deg,#ffe45c,#f2a600);box-shadow:0 4px 0 #9e6600,0 0 18px #ffd84d;animation:lotPop .55s ease-out both}" +
+          ".lot-ball.lose{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.35) 0 18%,transparent 40%),linear-gradient(145deg,#9aa3b2,#5b6473);box-shadow:0 4px 0 #353c47,0 6px 14px rgba(0,0,0,.35);animation:lotShake .45s ease-in-out both}" +
+          ".lot-msg{font-weight:800;font-size:15px;margin-top:4px}.lot-msg.win{color:#1d8a32}.lot-msg.lose{color:#b23a22}" +
+          ".lot-draw{position:relative;animation:lotFade .25s ease-out both}.lot-coin{position:absolute;left:50%;top:30%;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.8),#ffd23f 45%,#d18a00);box-shadow:0 0 8px #ffd84d;pointer-events:none;animation:lotFall .9s ease-in forwards}" +
+          "@keyframes lotSpin{0%{transform:rotate(0) translateY(0)}25%{transform:rotate(8deg) translateY(-4px)}50%{transform:rotate(0) translateY(0)}75%{transform:rotate(-8deg) translateY(-4px)}100%{transform:rotate(0) translateY(0)}}" +
+          "@keyframes lotPop{0%{transform:scale(.65)}60%{transform:scale(1.22)}100%{transform:scale(1)}}" +
+          "@keyframes lotShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}" +
+          "@keyframes lotFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}" +
+          "@keyframes lotFall{0%{opacity:1;transform:translate(-50%,0) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),90px) rotate(220deg)}}";
+        document.head.appendChild(st);
+      };
       function openLottery() {
         const e = localPrice(5),
           t = lottoPot();
@@ -1924,6 +1990,7 @@
                 const n = +o.dataset.n,
                   s = e * n,
                   remaining = 1000 - bought();
+                if (o.dataset.busy) return;
                 if (n > remaining)
                   return (
                     a(),
@@ -1934,31 +2001,79 @@
                       !0,
                     )
                   );
-                return (
-                  a(),
-                  state.money < s
-                    ? notice(
-                        "Flat broke",
-                        `You can't afford ${1 === n ? "a lottery ticket" : `${n} lottery tickets`}.`,
-                        null,
-                        !1,
-                        brokeRows(s),
-                      )
-                    : ((state.money -= s),
-                      (state.lottoBought = bought() + n),
-                      renderStats(),
-                      screen.classList.remove("open"),
-                      say(1 === n ? "I bought a lottery ticket." : `I bought ${n} lottery tickets.`),
-                      chance(n >= 10 ? LOTTO_TEN : LOTTO_ONE)
-                        ? ((state.money += window.hardInc ? hardInc(t) : t),
-                          (state.lotto = null),
-                          (state.lottoWins = (state.lottoWins || 0) + 1),
-                          renderStats(),
-                          new Audio("sounds/a16_sndCasinoWin1.wav").play().catch(() => {}),
-                          say(`I won the ${usd(t)} lottery jackpot!`),
-                          void notice("Oh my god", `You won the ${usd(t)} lottery jackpot!`, null, !0))
-                        : notice("Jackpot...not!", "You did not win the lottery jackpot.", null, !0))
-                );
+                if (state.money < s)
+                  return (
+                    a(),
+                    notice("Flat broke", `You can't afford ${1 === n ? "a lottery ticket" : `${n} lottery tickets`}.`, null, !1, brokeRows(s))
+                  );
+                ev.querySelectorAll("[data-n]").forEach((b) => (b.dataset.busy = "1"));
+                state.money -= s;
+                state.lottoBought = bought() + n;
+                renderStats();
+                say(1 === n ? "I bought a lottery ticket." : `I bought ${n} lottery tickets.`);
+                const win = chance(n >= 10 ? LOTTO_TEN : LOTTO_ONE);
+                if (win) {
+                  state.money += window.hardInc ? hardInc(t) : t;
+                  state.lotto = null;
+                  state.lottoWins = (state.lottoWins || 0) + 1;
+                  renderStats();
+                }
+                // draw animation + sounds, then the result; the panel comes back after the notice
+                lotCss();
+                ev.innerHTML = `<div class="jcw"><div class="jm-tag" style="margin-top:12px">Leisure</div><h4><img src="emoji/1f4b0.png" alt=""><span>Lottery Draw</span></h4><div class="lead">${1 === n ? "Your ticket is in the drum..." : `Your ${n} tickets are in the drum...`}</div><div class="lot-draw"><div class="lot-balls"><div class="lot-ball">?</div><div class="lot-ball">?</div><div class="lot-ball">?</div></div><div class="lot-msg" id="lotMsg">Drawing...</div></div></div>`;
+                ev.style.overflow = "visible";
+                play("choice");
+                lotSnd("a16_sndCasinoDraw.wav");
+                let ticks = 0;
+                const tick = setInterval(() => {
+                  lotSnd(ticks % 2 ? "a16_sndCasinoCardFlip.wav" : "a16_sndCasinoCardFlipFast.wav");
+                  ticks++;
+                }, 230);
+                setTimeout(() => {
+                  clearInterval(tick);
+                  const balls = ev.querySelectorAll(".lot-ball");
+                  const msg = document.getElementById("lotMsg");
+                  const digits = win ? ["7", "7", "7"] : [String(rint(0, 9)), String(rint(0, 9)), "4"];
+                  if (!win && digits.every((d) => d === "7")) digits[0] = "3";
+                  balls.forEach((b, i) => {
+                    b.classList.remove("win", "lose");
+                    b.classList.add(win ? "win" : "lose");
+                    b.textContent = digits[i];
+                    if (win) b.style.animationDelay = i * 90 + "ms";
+                  });
+                  if (win) {
+                    lotSnd("a16_sndCasinoWin1.wav");
+                    setTimeout(() => lotSnd("a16_sndCasinoWin2.wav"), 220);
+                    if (msg) {
+                      msg.textContent = `JACKPOT! You won ${usd(t)}!`;
+                      msg.className = "lot-msg win";
+                    }
+                    const holder = ev.querySelector(".lot-draw");
+                    for (let i = 0; i < 10 && holder; i++) {
+                      const c = document.createElement("span");
+                      c.className = "lot-coin";
+                      c.style.setProperty("--dx", rint(-90, 90) + "px");
+                      c.style.animationDelay = i * 45 + "ms";
+                      holder.appendChild(c);
+                    }
+                  } else {
+                    lotSnd("a16_sndCasinoLose1.wav");
+                    if (msg) {
+                      msg.textContent = "No jackpot this time.";
+                      msg.className = "lot-msg lose";
+                    }
+                  }
+                  setTimeout(() => {
+                    a();
+                    screen.classList.remove("open");
+                    if (win) {
+                      say(`I won the ${usd(t)} lottery jackpot!`);
+                      notice("Oh my god", `You won the ${usd(t)} lottery jackpot!`, () => openLottery(), !0);
+                    } else {
+                      notice("Jackpot...not!", "You did not win the lottery jackpot.", () => openLottery(), !0);
+                    }
+                  }, win ? 1300 : 950);
+                }, 1750);
               }),
           ),
           evWrap.classList.add("open");

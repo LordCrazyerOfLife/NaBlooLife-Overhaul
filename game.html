@@ -18,7 +18,7 @@
     <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
     <script src="../scripts/tools/boot-guard.js?v=1"></script>
     <script src="../scripts/tools/lockdown.js?v=1"></script>
-    <script src="../scripts/tools/qol-guard.js?v=7"></script>
+    <script src="../scripts/tools/qol-guard.js?v=8"></script>
     <script>
       // [fix] boot watchdog: if the game has not finished loading after 20 s the screen would stay empty forever
       (() => {
@@ -71,14 +71,25 @@
       })();
     </script>
     <!-- [mod] languages -->
-    <script src="i18n.js"></script>
-    <script src="i18n/es.js?v=7"></script>
-    <script src="i18n/pt.js?v=7"></script>
-    <script src="i18n/fr.js?v=7"></script>
-    <script src="i18n/id.js?v=7"></script>
+    <script src="i18n.js?v=2"></script>
     <script>
-      // bulk event text: only load the file for the active language
-      FL_I18N.lang !== "en" && document.write('<script src="i18n/' + FL_I18N.lang + '.events.js"><\/script>');
+      // UI text: load only the file for the active language
+      (function () {
+        var l = window.FL_I18N ? FL_I18N.lang : "en";
+        if (l === "en") return;
+        document.write('<script src="i18n/' + l + '.js?v=7"><\/script>');
+      })();
+    </script>
+    <script>
+      // bulk event text: load after the page starts so it does not block loading
+      (function () {
+        var l = window.FL_I18N ? FL_I18N.lang : "en";
+        if (l === "en") return;
+        var s = document.createElement("script");
+        s.src = "i18n/" + l + ".events.js";
+        s.async = true;
+        (document.head || document.documentElement).appendChild(s);
+      })();
     </script>
     <script>
       /* [mod] no more key/menu lockdown on desktop: F12, Ctrl+Shift+I/J/C/K/S, Ctrl+U, Ctrl+S and the right-click menu
@@ -556,7 +567,7 @@
     <script src="cars.js?v=19"></script>
     <script src="school-events.js?v=r2"></script>
     <script src="emoji2018.js?v=8"></script>
-    <script src="blscroll.js?v=1"></script>
+    <script src="blscroll.js?v=2"></script>
     <script src="../scripts/core/01-setup-and-stats.js?v=9"></script>
     <script src="../scripts/core/02-avatar-and-faces.js?v=11"></script>
     <script src="../scripts/core/03-jobs-and-hiring.js?v=6"></script>
@@ -574,12 +585,12 @@
     <script src="../scripts/core/15-era-activities-and-hunting.js?v=1"></script>
     <script src="../scripts/core/16-mining-and-farming.js?v=1"></script>
     <script src="../scripts/core/17-businesses-and-inventing.js?v=3"></script>
-    <script src="../scripts/core/18-timber-metals-and-activities.js?v=6"></script>
+    <script src="../scripts/core/18-timber-metals-and-activities.js?v=7"></script>
     <script src="../scripts/core/19-fertility-art-and-crime.js?v=10"></script>
     <script src="../scripts/core/20-prison.js?v=2"></script>
     <script src="../scripts/core/21-hacking-and-crimes.js?v=6"></script>
     <script src="../scripts/core/22-love-and-pets.js?v=5"></script>
-    <script src="../scripts/core/23-salon-surgery-and-yearly-life.js?v=7"></script>
+    <script src="../scripts/core/23-salon-surgery-and-yearly-life.js?v=8"></script>
     <script src="../scripts/core/24-life-and-family-events.js?v=7"></script>
     <script src="../scripts/core/25-diseases-data.js?v=1"></script>
     <script src="../scripts/core/25-health-and-event-picker.js?v=8"></script>
@@ -598,22 +609,22 @@
     <script src="mafia.js?v=11"></script>
     <script src="cliques.js?v=2"></script>
     <script src="jewelry.js?v=20"></script>
-    <script src="jewel-robbery.js?v=3"></script>
-    <script src="family-drama.js?v=6"></script>
+    <script src="jewel-robbery.js?v=4"></script>
+    <script src="family-drama.js?v=7"></script>
     <script src="first-date.js?v=4"></script>
-    <script src="love-life.js?v=2"></script>
+    <script src="love-life.js?v=3"></script>
     <script src="life-stages.js?v=3"></script>
     <script src="crime-family.js?v=2"></script>
-    <script src="mail-scams.js?v=5"></script>
+    <script src="mail-scams.js?v=6"></script>
     <script src="mail-reply.js?v=29"></script>
     <script src="marriage-nag.js?v=1"></script>
     <script src="syndromes.js?v=1"></script>
     <script src="drug-use.js?v=4"></script>
-    <script src="poor-family.js?v=1"></script>
+    <script src="poor-family.js?v=2"></script>
     <script src="homeless-life.js?v=2"></script>
     <script src="instruments.js?v=3"></script>
     <script src="bikes.js?v=4"></script>
-    <script src="zxcvbn.js"></script>
+    <script src="zxcvbn.js" async></script>
     <script src="cemetery.js?v=7"></script>
     <script src="settings.js?v=90"></script>
     <script src="musician.js?v=14"></script>
@@ -640,15 +651,15 @@
     <script src="cartel.js?v=14"></script>
     <script src="drugs.js?v=9"></script>
     <script src="mods.js?v=19"></script>
-    <script src="../scripts/tools/mod-switch.js?v=2"></script>
-    <script src="../scripts/tools/modloader.js?v=39"></script>
-    <script src="../scripts/tools/content-packs.js?v=132"></script>
+    <script src="../scripts/tools/mod-switch.js?v=3"></script>
+    <script src="../scripts/tools/modloader.js?v=40"></script>
+    <script src="../scripts/tools/content-packs.js?v=135"></script>
     <script src="../scripts/tools/update-log.js?v=33"></script>
     <script src="../scripts/tools/modsources.js?v=7"></script>
     <script src="mod-workshop.js?v=7"></script>
-    <script src="../scripts/tools/workshop.js?v=27"></script>
+    <script src="../scripts/tools/workshop.js?v=30"></script>
     <script src="../scripts/tools/wallpapers.js?v=3"></script>
-    <script src="offline-mode.js?v=5"></script>
+    <script src="offline-mode.js?v=6"></script>
     <!-- core: one special career at a time, special careers inside Occupation, Main Menu > Custom -->
     <script src="../scripts/core/career-dock.js?v=2"></script>
     <script src="../scripts/core/occupation-merge.js?v=1"></script>
@@ -657,10 +668,16 @@
     <script src="elite-life.js?v=10"></script>
     <script src="vip.js?v=6"></script>
     <script src="basketball.js?v=33"></script>
-    <script src="fighter.js?v=13"></script>
-    <script src="vampire.js?v=8"></script>
+    <script src="fighter.js?v=14"></script>
+    <script src="vampire.js?v=10"></script>
+    <script src="cult.js?v=5"></script>
     <script src="serial-clues.js?v=2"></script>
     <script src="serial-killer.js?v=42"></script>
+    <script src="vampire-expansion.js?v=1"></script>
+    <script src="vampire-events-a.js?v=1"></script>
+    <script src="vampire-events-b.js?v=1"></script>
+    <script src="vampire-events-c.js?v=1"></script>
+    <script src="vampire-deep.js?v=1"></script>
     <script src="special-crime.js?v=2"></script>
     <script src="sim-swapping.js?v=18"></script>
     <script src="family-divorce.js?v=6"></script>

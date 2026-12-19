@@ -1,5 +1,5 @@
 /* [tool] Community Workshop (workshop.js). Browse, install, upload and update player-made mods.
- * Backend: Supabase (REST + Storage + email-code login). Only the PUBLIC project URL and publishable key live here.
+ * Backend: Neon (Lakebase Postgres + Object Storage + one Neon Function). Only the public Function URL lives here.
  * Moderation: every uploaded version is "pending" until an admin approves it (admins table, see WORKSHOP.md).
  * Installing reuses FL_MODS_USER (unsorted/mod-workshop.js): code is kept on the device in IndexedDB.
  * API: window.FL_WORKSHOP = { open, api (pure client, used by tests) }. */
@@ -9,13 +9,15 @@
 
   // Small string decoder. It keeps public keys out of plain sight; it is not real secrecy.
   const _d=(a,s)=>{const n=a.length;let x=s>>>0;const r=()=>(x=(Math.imul(x,1664525)+1013904223)>>>0,x>>>8);const k=[];for(let i=0;i<n;i++)k.push(r()&255);const p=[];for(let i=0;i<n;i++)p.push(i);for(let i=n-1;i>0;i--){const j=r()%(i+1);const t=p[i];p[i]=p[j];p[j]=t;}let o="";for(let i=0;i<n;i++)o+=String.fromCharCode(((a[p[i]]-(i*7+13))&255)^k[i]);return o;};
-  const SB_URL = "https://uibdpfoldunyndgjrnmr.supabase.co";
-  const SB_KEY = _d([51,169,225,111,6,141,6,227,201,22,100,14,128,142,104,126,129,97,177,240,201,11,65,198,18,38,74,35,227,104,133,233,198,0,250,8,66,164,48,204,210,108,31,138,252,42], 2654435761);
+  const API_URL = "https://br-empty-field-boew0glp-workshop.compute.c-11.us-east-2.aws.neon.tech";
   const BUCKET = "mod-files";
+  const STORAGE_DEFAULT = "https://br-empty-field-boew0glp.storage.c-11.us-east-2.aws.neon.tech/mod-files";
+  // Public URL of the mod-files bucket; refreshed from /api/config (never a secret).
+  let STORAGE_BASE = STORAGE_DEFAULT;
   const SES_KEY = "fl-ws-session";
-  const MAX_CODE = 150 * 1024 * 1024; // size of the mod code itself (after unzipping)
-  const MAX_UPLOAD = 50 * 1024 * 1024; // free-plan Supabase file limit: what is actually stored, so big mods are gzipped
-  const GZ_FROM = 1024 * 1024; // mods over 1 MB are stored gzipped; smaller ones stay plain text
+  const MAX_CODE = 2 * 1024 * 1024; // size of the mod code itself (after unzipping)
+  const MAX_UPLOAD = 512 * 1024; // server upload limit (compressed): bigger files are rejected by the Workshop API
+  const GZ_FROM = 256 * 1024; // mods over 256 KB are stored gzipped; smaller ones stay plain text
   const gzOn = () => typeof CompressionStream === "function" && typeof DecompressionStream === "function";
   async function pipeBytes(blob, stream) { return new Response(blob.stream().pipeThrough(stream)); }
   async function gzipText(text) { return (await pipeBytes(new Blob([text]), new CompressionStream("gzip"))).blob(); }
@@ -28,7 +30,7 @@
     }
     return new TextDecoder().decode(u);
   }
-  const MAX_IMG = 2 * 1024 * 1024;
+  const MAX_IMG = 1 * 1024 * 1024; // server image limit (icons and screenshots)
   const IMG_OK = { "image/png": "png", "image/webp": "webp", "image/jpeg": "jpg" };
   const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
   const PATH_RE = new RegExp(`^${UUID}/${UUID}/[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)?$`, "i");
@@ -51,6 +53,16 @@
       v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v);
     } catch {}
   };
+  STORAGE_BASE = lsGet("fl-ws-storage-base") || STORAGE_DEFAULT;
+  fetch(API_URL + "/api/config")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => {
+      if (j && typeof j.storageBase === "string" && /^https:\/\//.test(j.storageBase)) {
+        STORAGE_BASE = j.storageBase;
+        lsSet("fl-ws-storage-base", STORAGE_BASE);
+      }
+    })
+    .catch(() => {});
   const uuid = () =>
     typeof crypto !== "undefined" && crypto.randomUUID
       ? crypto.randomUUID()
@@ -59,7 +71,7 @@
           return (c === "x" ? r : (r & 3) | 8).toString(16);
         });
   const safePath = (p) => (typeof p === "string" && PATH_RE.test(p) && !/(^|\/)\.+(\/|$)/.test(p) ? p : null);
-  const pubUrl = (p) => (safePath(p) ? `${SB_URL}/storage/v1/object/public/${BUCKET}/${p}` : null);
+  const pubUrl = (p) => (safePath(p) ? `${STORAGE_BASE}/${p}` : null);
   const cmpVer = (a, b) => {
     const pa = String(a).split(/[.\-]/), pb = String(b).split(/[.\-]/);
     for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
@@ -80,17 +92,17 @@
   };
   const fromAuth = (j) => ({
     access_token: j.access_token,
-    refresh_token: j.refresh_token,
-    expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600),
-    user: { id: j.user && j.user.id, email: j.user && j.user.email, anon: !!(j.user && j.user.is_anonymous) },
+    refresh_token: j.refresh_token || j.access_token,
+    expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 315360000),
+    user: { id: j.user && j.user.id, email: j.user && j.user.email, anon: !!(j.user && (j.user.is_anonymous || j.user.anon)) },
   });
   async function token() {
     if (!session) return null;
     if (session.expires_at - 60 > Date.now() / 1000) return session.access_token;
     try {
-      const r = await fetch(`${SB_URL}/auth/v1/token?grant_type=refresh_token`, {
+      const r = await fetch(`${API_URL}/auth/v1/token?grant_type=refresh_token`, {
         method: "POST",
-        headers: { apikey: SB_KEY, "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ refresh_token: session.refresh_token }),
       });
       if (!r.ok) throw new Error("refresh failed");
@@ -103,9 +115,10 @@
   }
   async function req(path, { method = "GET", body, headers = {}, raw = false, auth = true } = {}) {
     const t = auth ? await token() : null;
-    const h = { apikey: SB_KEY, Authorization: `Bearer ${t || SB_KEY}`, ...headers };
+    const h = { ...headers };
+    if (t) h.Authorization = `Bearer ${t}`;
     if (body !== undefined && !raw) h["Content-Type"] = "application/json";
-    const r = await fetch(SB_URL + path, { method, headers: h, body: body === undefined ? undefined : raw ? body : JSON.stringify(body) });
+    const r = await fetch(API_URL + path, { method, headers: h, body: body === undefined ? undefined : raw ? body : JSON.stringify(body) });
     if (!r.ok) {
       let msg = "";
       try {
@@ -120,22 +133,14 @@
     return txt ? JSON.parse(txt) : null;
   }
   const enc = encodeURIComponent;
-
-  const SORTS = { downloads: "downloads.desc", rating: "rating_avg.desc,rating_count.desc", newest: "created_at.desc" };
   const stars = (n) => { const k = Math.max(0, Math.min(5, Math.round(Number(n) || 0))); return "★".repeat(k) + "☆".repeat(5 - k); };
   const api = {
     session: () => session,
     isIn: () => !!session,
     // guest account: no email, no code. Real session, so the same rules apply. Lost if the browser data is cleared.
     async anon() {
-      const j = await req("/auth/v1/signup", { method: "POST", body: { data: {} }, auth: false });
+      const j = await req("/auth/v1/signup", { method: "POST", body: {}, auth: false });
       if (!j || !j.access_token) throw new Error("Guest accounts are turned off on the server.");
-      saveSession(fromAuth(j));
-      return session;
-    },
-    sendCode: (email) => req("/auth/v1/otp", { method: "POST", body: { email, create_user: true }, auth: false }),
-    async verify(email, code) {
-      const j = await req("/auth/v1/verify", { method: "POST", body: { type: "email", email, token: String(code).trim() }, auth: false });
       saveSession(fromAuth(j));
       return session;
     },
@@ -149,31 +154,19 @@
       }
     },
     async browse({ q = "", tag = "", limit = 40, sort = "downloads" } = {}) {
-      const build = (rated) => {
-        let p = `/rest/v1/mods?select=id,name,summary,tags,icon_path,downloads,author_name,${rated ? "rating_avg,rating_count," : ""}cur:mod_versions!mods_cur_fk(id,version)` +
-          `&current_version_id=not.is.null&hidden=eq.false&order=${rated ? SORTS[sort] || SORTS.downloads : sort === "newest" ? SORTS.newest : SORTS.downloads}&limit=${limit}`;
-        if (q) p += `&name=ilike.${enc("*" + q.replace(/[*%,()]/g, " ") + "*")}`;
-        if (tag) p += `&tags=cs.${enc("{" + tag.replace(/[{},"]/g, "") + "}")}`;
-        return p;
-      };
-      try {
-        return await req(build(true));
-      } catch (e) {
-        // the ratings SQL (WORKSHOP-reviews.sql) was not run yet: list the mods without stars instead of failing
-        if (/rating_(avg|count)/.test(String((e && e.message) || e))) return req(build(false));
-        throw e;
-      }
+      const sp = new URLSearchParams();
+      if (q) sp.set("q", q);
+      if (tag) sp.set("tag", tag);
+      if (sort && sort !== "downloads") sp.set("sort", sort);
+      if (limit) sp.set("limit", String(limit));
+      const qs = sp.toString();
+      return req(`/rest/v1/mods${qs ? "?" + qs : ""}`);
     },
-    // the admin key is checked on the server (WORKSHOP-admin.sql): the game never contains it
+    // the admin key is checked on the server: the game never contains it
     async claimAdmin(code) {
       return (await req("/rest/v1/rpc/claim_admin", { method: "POST", body: { code: String(code || "").trim() } })) === true;
     },
-    async detail(id) {
-      const r = await req(
-        `/rest/v1/mods?select=*,cur:mod_versions!mods_cur_fk(id,version,changelog,code_path,size_bytes)&id=eq.${enc(id)}&limit=1`,
-      );
-      return r && r[0];
-    },
+    detail: (id) => req(`/rest/v1/mods/${enc(id)}`),
     async code(codePath) {
       const u = pubUrl(codePath);
       if (!u) throw new Error("Invalid file path");
@@ -184,33 +177,27 @@
     bump: (id) => req("/rest/v1/rpc/bump_download", { method: "POST", body: { p_id: id } }).catch(() => {}),
     async currentVersions(ids) {
       if (!ids.length) return {};
-      const rows = await req(`/rest/v1/mods?select=id,name,cur:mod_versions!mods_cur_fk(version,changelog)&id=in.(${ids.map(enc).join(",")})`);
-      const out = {};
-      (rows || []).forEach((m) => m.cur && (out[m.id] = { version: m.cur.version, changelog: m.cur.changelog, name: m.name }));
-      return out;
+      return req(`/rest/v1/mods/current?ids=${ids.map(enc).join(",")}`);
     },
-    mine: () =>
-      req(`/rest/v1/mods?select=*,versions:mod_versions!mod_versions_mod_id_fkey(id,version,status,reject_reason,created_at)&author_id=eq.${enc(session.user.id)}&order=created_at.desc`),
+    mine: () => req("/rest/v1/mods?mine=1"),
     async upload(path, blob, type) {
       return req(`/storage/v1/object/${BUCKET}/${path}`, { method: "POST", body: blob, raw: true, headers: { "Content-Type": type, "x-upsert": "false" } });
     },
-    createMod: (row) => req("/rest/v1/mods", { method: "POST", body: row, headers: { Prefer: "return=minimal" } }),
-    patchMod: (id, row) => req(`/rest/v1/mods?id=eq.${enc(id)}`, { method: "PATCH", body: row, headers: { Prefer: "return=minimal" } }),
-    deleteMod: (id) => req(`/rest/v1/mods?id=eq.${enc(id)}`, { method: "DELETE" }),
-    addVersion: (row) => req("/rest/v1/mod_versions", { method: "POST", body: row, headers: { Prefer: "return=minimal" } }),
-    deleteVersion: (id) => req(`/rest/v1/mod_versions?id=eq.${enc(id)}`, { method: "DELETE" }),
-    report: (modId, reason) => req("/rest/v1/reports", { method: "POST", body: { mod_id: modId, reason: String(reason).slice(0, 500) }, headers: { Prefer: "return=minimal" } }),
-    pending: () =>
-      req(`/rest/v1/mod_versions?select=id,version,changelog,code_path,size_bytes,created_at,mod:mods!mod_versions_mod_id_fkey(id,name,summary,author_name)&status=eq.pending&order=created_at.asc&limit=50`),
+    createMod: (row) => req("/rest/v1/mods", { method: "POST", body: row }),
+    patchMod: (id, row) => req(`/rest/v1/mods/${enc(id)}`, { method: "PATCH", body: row }),
+    deleteMod: (id) => req(`/rest/v1/mods/${enc(id)}`, { method: "DELETE" }),
+    addVersion: (row) => req("/rest/v1/mod_versions", { method: "POST", body: row }),
+    deleteVersion: (id) => req(`/rest/v1/mod_versions/${enc(id)}`, { method: "DELETE" }),
+    report: (modId, reason) => req("/rest/v1/reports", { method: "POST", body: { mod_id: modId, reason: String(reason).slice(0, 500) } }),
+    pending: () => req("/rest/v1/mod_versions/pending"),
     review: (id, ok, reason) =>
-      req(`/rest/v1/mod_versions?id=eq.${enc(id)}`, { method: "PATCH", body: ok ? { status: "approved", reject_reason: null } : { status: "rejected", reject_reason: String(reason || "Rejected").slice(0, 300) }, headers: { Prefer: "return=minimal" } }),
-    reports: () => req(`/rest/v1/reports?select=id,reason,created_at,review_id,review:mod_reviews(id,author_name,comment,hidden),mod:mods(id,name,author_name,hidden)&order=created_at.desc&limit=50`),
-    // ---- ratings and comments (WORKSHOP-reviews.sql)
-    reviews: (modId, limit = 20) => req(`/rest/v1/mod_reviews?select=id,author_name,rating,comment,created_at,user_id&mod_id=eq.${enc(modId)}&hidden=eq.false&order=created_at.desc&limit=${limit}`),
+      req(`/rest/v1/mod_versions/${enc(id)}`, { method: "PATCH", body: ok ? { status: "approved", reject_reason: null } : { status: "rejected", reject_reason: String(reason || "Rejected").slice(0, 300) } }),
+    reports: () => req("/rest/v1/reports"),
+    // ---- ratings and comments
+    reviews: (modId) => req(`/rest/v1/mods/${enc(modId)}/reviews`),
     async myReview(modId) {
       if (!session) return null;
-      const r = await req(`/rest/v1/mod_reviews?select=id,rating,comment,author_name,hidden&mod_id=eq.${enc(modId)}&user_id=eq.${enc(session.user.id)}&limit=1`);
-      return (r && r[0]) || null;
+      return req(`/rest/v1/mods/${enc(modId)}/reviews/mine`);
     },
     checkReview({ rating, comment, author_name } = {}) {
       if (!Number.isInteger(rating) || rating < 1 || rating > 5) return "Pick 1 to 5 stars.";
@@ -219,11 +206,11 @@
       return "";
     },
     saveReview({ mod_id, rating, comment, author_name }) {
-      return req("/rest/v1/mod_reviews?on_conflict=mod_id,user_id", { method: "POST", body: { mod_id, rating: Math.round(rating), comment: String(comment || "").trim().slice(0, 600), author_name: String(author_name).trim().slice(0, 32) }, headers: { Prefer: "resolution=merge-duplicates,return=minimal" } });
+      return req(`/rest/v1/mods/${enc(mod_id)}/reviews`, { method: "POST", body: { rating: Math.round(rating), comment: String(comment || "").trim().slice(0, 600), author_name: String(author_name).trim().slice(0, 32) } });
     },
-    deleteReview: (id) => req(`/rest/v1/mod_reviews?id=eq.${enc(id)}`, { method: "DELETE" }),
-    reportReview: (modId, reviewId, reason) => req("/rest/v1/reports", { method: "POST", body: { mod_id: modId, review_id: reviewId, reason: String(reason).slice(0, 500) }, headers: { Prefer: "return=minimal" } }),
-    setReviewHidden: (id, hidden) => req(`/rest/v1/mod_reviews?id=eq.${enc(id)}`, { method: "PATCH", body: { hidden: !!hidden }, headers: { Prefer: "return=minimal" } }),
+    deleteReview: (id) => req(`/rest/v1/mod_reviews/${enc(id)}`, { method: "DELETE" }),
+    reportReview: (modId, reviewId, reason) => req("/rest/v1/reports", { method: "POST", body: { mod_id: modId, review_id: reviewId, reason: String(reason).slice(0, 500) } }),
+    setReviewHidden: (id, hidden) => req(`/rest/v1/mod_reviews/${enc(id)}`, { method: "PATCH", body: { hidden: !!hidden } }),
     stars,
     setHidden: (id, hidden) => patchHidden(id, hidden),
     // validate a mod before it is uploaded: syntax only, the code is NOT run
@@ -443,7 +430,7 @@
     if (typeof jCard !== "function") return go();
     jCard({
       tag: "Careful",
-      iconSrc: "emoji/26a0-fe0f.png",
+      iconSrc: "ui/ws-reports.png",
       title: "Community mod",
       lead: `<b>${esc(mod.name)}</b> was made by <b>${esc(mod.author_name)}</b>. It runs with full access to the game and your saves. Only install mods from people you trust.`,
       choices: [["Install", go], ["Cancel", () => {}, "gray"]],
@@ -458,18 +445,18 @@
       "WORKSHOP",
       '<div class="mm-foot" style="padding:8px 14px;text-align:left">Mods made by players. Every mod is checked before it goes public.</div>' +
         '<div class="sec">Community</div>' +
-        row('data-w="browse"', "serial/magnifier.png", "Browse mods", "Find and install mods") +
-        row('data-w="inst"', "emoji/1f4e6.png", "Installed", n ? `${n} update${n > 1 ? "s" : ""} available` : "Your Workshop mods") +
+        row('data-w="browse"', "ui/ws-browse.png", "Browse mods", "Find and install mods") +
+        row('data-w="inst"', "ui/ws-installed.png", "Installed", n ? `${n} update${n > 1 ? "s" : ""} available` : "Your Workshop mods") +
         '<div class="sec">Make your own</div>' +
         // AI chat ("Make a mod") disabled: row hidden. openMakeMod() still exists; re-add the row to turn it back on.
-        row('data-w="aimods"', "emoji/1f4e6.png", "My AI mods", `${aiMods().length} made with the AI · turn them on or off`) +
-        row('data-w="up"', "emoji/1f4e6.png", "Upload a mod", "Share a mod with everyone") +
-        row('data-w="mine"', "emoji/1f4cb.png", "My mods", "Edit, update or delete yours") +
-        (adm ? '<div class="sec">Admin</div>' + row('data-w="admin"', "emoji/1f6e1-fe0f.png", "Review queue", "Approve or reject uploads") + row('data-w="reports"', "emoji/26a0-fe0f.png", "Reports", "Mods players reported") : "") +
+        row('data-w="aimods"', "ui/ws-aimods.png", "My AI mods", `${aiMods().length} made with the AI · turn them on or off`) +
+        row('data-w="up"', "ui/ws-upload.png", "Upload a mod", "Share a mod with everyone") +
+        row('data-w="mine"', "ui/ws-mymods.png", "My mods", "Edit, update or delete yours") +
+        (adm ? '<div class="sec">Admin</div>' + row('data-w="admin"', "ui/ws-review.png", "Review queue", "Approve or reject uploads") + row('data-w="reports"', "ui/ws-reports.png", "Reports", "Mods players reported") : "") +
         '<div class="sec">Credits</div>' +
         '<div class="mm-foot" style="padding:8px 14px;text-align:left">FlyingRaptorz made thi,s goat‼</div>' +
         '<div class="sec">Account</div>' +
-        row('data-w="acct"', "emoji/1f464.png", session ? (session.user.anon ? "Guest" : "Signed in") : "Account", "Guest account · admin key"),
+        row('data-w="acct"', "ui/ws-account.png", session ? (session.user.anon ? "Guest" : "Signed in") : "Account", "Guest account · admin key"),
       null,
       () =>
         onAll("[data-w]", (el) => ({ browse: () => openBrowse(), inst: openInstalled, ai: () => openMakeMod(), aimods: () => openAiMods(), up: () => requireLogin(() => openUpload()), mine: () => requireLogin(openMine), admin: openAdmin, reports: openReports, acct: openAccount })[el.dataset.w]()),
@@ -736,8 +723,8 @@
             `<div class="ws-2">` + fld("Tags", `<input class="ws-in" id="wsTags" placeholder="career, cars, fun">`, "Comma separated") +
             fld("Author name", `<input class="ws-in" id="wsAuth" maxlength="32" value="${esc(lsGet("fl-ws-author") || "")}" placeholder="Shown on the mod">`) + `</div></div>` +
             `<div class="ws-card"><h5>How it looks</h5>` +
-            fld("Icon", pick("wsIcon", IMG_ACCEPT, false, "Choose icon", "PNG, WebP or JPG · max 2 MB")) +
-            fld("Screenshots", pick("wsShots", IMG_ACCEPT, true, "Choose images", "Up to 4 images · max 2 MB each")) + `</div>`
+            fld("Icon", pick("wsIcon", IMG_ACCEPT, false, "Choose icon", "PNG, WebP or JPG · max ${bytes(MAX_IMG)}")) +
+            fld("Screenshots", pick("wsShots", IMG_ACCEPT, true, "Choose images", "Up to 4 images · max ${bytes(MAX_IMG)} each")) + `</div>`
           : `<div class="ws-card"><h5>New version of</h5><div class="ws-big">${esc(existing.name)}</div></div>`) +
         `<div class="ws-card"><h5>The mod</h5><div class="ws-2">` + fld("Version", `<input class="ws-in" id="wsVer" value="${isNew ? "1.0.0" : ""}" placeholder="1.0.1" maxlength="20">`) + `<div></div></div>` +
         fld("What changed", `<textarea class="ws-in" id="wsLog" maxlength="1000" placeholder="Optional"></textarea>`) +

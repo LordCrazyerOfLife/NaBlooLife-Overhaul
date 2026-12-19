@@ -254,7 +254,7 @@
             ? n
                 .map(
                   (t) =>
-                    `<div class="row lb-row cm"><img src="flags/${lbEsc(t.country)}.png" alt=""><div class="t"><b>${((e) => 1 + n.filter((t) => t[s] > e[s]).length)(t)}. ${lbEsc(t.name)} <em>(${lbScore(t, e)})</em></b><span>Played in ${lbEsc(t.city)}</span></div></div>`,
+                    `<div class="row lb-row cm"><img src="${window.FL_CITY_IMG && t.city ? FL_CITY_IMG.cityImg(t.city, t.country) : `flags/${lbEsc(t.country)}.png`}" alt=""><div class="t"><b>${((e) => 1 + n.filter((t) => t[s] > e[s]).length)(t)}. ${lbEsc(t.name)} <em>(${lbScore(t, e)})</em></b><span>Played in ${lbEsc(t.city)}</span></div></div>`,
                 )
                 .join("")
             : '<div class="lb-empty">No scores in the last 24 hours yet.</div>')),
@@ -789,7 +789,9 @@
         return s;
       }
       const ftBornOf = (e) =>
-        e.anc
+        !e
+          ? state.birthYear - 30
+          : e.anc
           ? e.born
           : null != e.ageAtBirth
             ? state.birthYear - e.ageAtBirth
@@ -1197,9 +1199,11 @@
         },
         ftCap = (e) => (e ? e[0].toUpperCase() + e.slice(1) : e),
         ftPackP = {},
+        // Slugs that have a family1800s/<slug>.js file in this build. Add a slug here when its file is added.
+        FT_PACK_AVAILABLE = new Set([]),
         ftPackLoad = (e) =>
           Promise.all(
-            e.map((e) =>
+            e.filter((e) => FT_PACK_AVAILABLE.has(e)).map((e) =>
               (window.FT1800 || {})[e]
                 ? null
                 : (ftPackP[e] ||= new Promise((t) => {
@@ -1641,6 +1645,9 @@
         try {
           const bail = (why) => (console.warn("[inplace] reload fallback:", why), !1);
           if (!pick || !pick.first) return bail("no pick");
+          // After a death the screen still has the death overlay, the .died phone class and a
+          // replaced age button. Reload instead, so the new life starts clean.
+          if (state && state.dead) return bail("after death");
           if (pick.royal || pick.famous || pick.heir || pick.era || pick.nkRuling) return bail("royal/famous/heir/era");
           if (pick.species && "human" !== pick.species) return bail("other species");
           if ("function" != typeof randomLook || "undefined" == typeof BIRTH_TRAITS)
@@ -2665,6 +2672,7 @@
               .trim()
               .slice(0, 24),
           p = (e) => `<img class="nl-ico" src="${e}" alt="">`,
+          ci = (t, a) => (window.FL_CITY_IMG && t ? FL_CITY_IMG.cityImg(t, a) : `flags/${a}.png`),
           m = (e) => String(e).replace(/&/g, "&amp;").replace(/</g, "&lt;"),
           f = () => `<button class="nl-back" data-back>${BACK_ICON}</button>`,
           g = (e, t, a = "emoji/26a1.png") => `<div class="nl-head"><h2>${p(a)}${e}</h2><p>${t}</p></div>`,
@@ -2807,7 +2815,7 @@
                 : `${d.genes.length} traits`
               : "None";
             v(
-              `${e ? `<button class="nl-back nl-x" data-close>${X_ICON}</button>` : ""}\n        <button class="nl-reroll" data-reroll aria-label="Random name"></button>\n        ${g("New Life", "Start a new life!", "splash/seedling.png")}\n        ${y('data-go="start"', "green", `Start ${m(d.first)}'s life!`)}\n        <button class="nl-btn nl-million" data-go="million">Start with $1,000,000!</button>\n        <button class="nl-btn nl-million nl-famous" data-go="famous"><img src="freelife/apple/2b50.png" alt="">Start famous</button>\n        <hr class="nl-line">\n        ${$("name", `${m(d.first)} ${m(d.last)}`, "Name")}\n        ${$("gender", `<span class="nl-sym">${"f" === d.g ? "&#9792;" : "&#9794;"}</span>${"f" === d.g ? "Female" : "Male"}`, "Gender")}\n        ${$("species", d.species && "human" !== d.species ? `${d.species} Hybrid` : "Human", "Species")}\n        ${$("country", `${p(`flags/${d.country}.png`)}${m(COUNTRIES[d.country][0])}`, "Country")}\n        ${$("city", `${p(`flags/${d.country}.png`)}${m(d.city)}`, "City")}\n        ${$("year", `${p(d.year && d.year < 1900 ? "emoji/1f3a9.png" : "emoji/1f4c5.png")}${d.year || "Random"}`, "Birth Year")}\n        ${ROYAL_LANDS.includes(d.country) ? `<button class="nl-btn c-purple nl-two" data-go="royal"><b>${p(d.royal ? ROY_RANKS[d.royal].ico : "royal/broom.png")}${d.royal ? royWord(d.royal, d.g) : "Commoner"}<img class="nl-god nl-god-w" src="royal/godmode.png" alt="God Mode"></b><small>Royal Status</small></button>` : ""}
+              `${e ? `<button class="nl-back nl-x" data-close>${X_ICON}</button>` : ""}\n        <button class="nl-reroll" data-reroll aria-label="Random name"></button>\n        ${g("New Life", "Start a new life!", "splash/seedling.png")}\n        ${y('data-go="start"', "green", `Start ${m(d.first)}'s life!`)}\n        <button class="nl-btn nl-million" data-go="million">Start with $1,000,000!</button>\n        <button class="nl-btn nl-million nl-famous" data-go="famous"><img src="freelife/apple/2b50.png" alt="">Start famous</button>\n        <hr class="nl-line">\n        ${$("name", `${m(d.first)} ${m(d.last)}`, "Name")}\n        ${$("gender", `<span class="nl-sym">${"f" === d.g ? "&#9792;" : "&#9794;"}</span>${"f" === d.g ? "Female" : "Male"}`, "Gender")}\n        ${$("species", d.species && "human" !== d.species ? `${d.species} Hybrid` : "Human", "Species")}\n        ${$("country", `${p(`flags/${d.country}.png`)}${m(COUNTRIES[d.country][0])}`, "Country")}\n        ${$("city", `${p(ci(d.city, d.country))}${m(d.city)}`, "City")}\n        ${$("year", `${p(d.year && d.year < 1900 ? "emoji/1f3a9.png" : "emoji/1f4c5.png")}${d.year || "Random"}`, "Birth Year")}\n        ${ROYAL_LANDS.includes(d.country) ? `<button class="nl-btn c-purple nl-two" data-go="royal"><b>${p(d.royal ? ROY_RANKS[d.royal].ico : "royal/broom.png")}${d.royal ? royWord(d.royal, d.g) : "Commoner"}<img class="nl-god nl-god-w" src="royal/godmode.png" alt="God Mode"></b><small>Royal Status</small></button>` : ""}
         ${"kp" === d.country ? y('data-go="nkfam"', "purple", d.nkRuling ? "Child of the Leader" : "Ordinary Citizen") : ""}\n        ${mods.birthTraits ? y('data-go="genes"', "yellow", `${p("emoji/1f9e0.png")}Genetic trait: ${m(a)}`) : ""}\n        ${y('data-go="talent"', "orange", d.talent ? `${p(TALENTS[d.talent].ico)}${TALENTS[d.talent].name}` : "Select your special talent")}\n        ${y('data-go="look"', "yellow", `${S}Select your appearance`)}\n        ${y('data-go="attrs"', "yellow", `${S}Select your attributes`)}`,
               null,
               t,
@@ -2931,7 +2939,7 @@
               `${f()}${g("City", "Pick your place or city!")}` +
                 a
                   .map((t, a) =>
-                    y(`data-i="${a}"`, NL_COLS[a % NL_COLS.length], `${p(`flags/${e}.png`)}${t}`),
+                    y(`data-i="${a}"`, NL_COLS[a % NL_COLS.length], `${p(ci(t, e))}${t}`),
                   )
                   .join(""),
               x,

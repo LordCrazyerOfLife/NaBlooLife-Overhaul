@@ -70,8 +70,12 @@ const n0 = Q.changes().length;
 ok(w.fx({ Happiness: -4, money: -100 }) === "ret", "fx still returns what it returned");
 const nc = Q.changes().slice(n0);
 ok(nc.length === 2 && nc.every((x) => x.fx) && nc.find((x) => x.k === "Happiness").d === -4 && nc.find((x) => x.k === "Money").d === -100, "fx recorded with exact amounts");
-// 4c. preferences + diagnostics
-ok(Q.pref("changes") === true && Q.pref("skip") === false, "default prefs");
+// 4c. preferences + diagnostics (the what-changed toast was removed)
+ok(Q.pref("changes") === null && Q.pref("skip") === false, "default prefs without the what-changed switch");
+ok(Q.summary === undefined && typeof Q.toast === "function", "no age-up summary; generic toast still available");
+const tBefore = timers.length;
+btn.fire("click");
+ok(timers.length === tBefore, "Age up no longer schedules the what-changed toast");
 const dx = Q.diagnostics();
 ok(/diagnostics/.test(dx) && /age listeners/.test(dx), "diagnostics text has the report");
 console.log(fails ? fails + " FALLAS" : "qol_guard_test OK");

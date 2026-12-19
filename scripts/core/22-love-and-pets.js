@@ -1559,8 +1559,11 @@
               smarts: rint(10, 100),
               looks: rint(10, 100),
             };
-            state.family.push(r),
-              play("baby"),
+            state.family.push(r);
+            // [fix] the due baby stays in state.babies until it is named, so a reload cannot lose it
+            const bi = (state.babies || []).indexOf(e);
+            bi >= 0 && state.babies.splice(bi, 1);
+            play("baby"),
               say(`I became the ${"f" === PG() ? "mother" : "father"} of a baby ${o} named ${n} ${s}.`);
             const i = state.royal,
               l = state.spouse && !state.spouse.dead,
@@ -1638,44 +1641,53 @@
             },
           );
       }
+      // [fix] a due baby is only removed from state.babies when its card is done, so a reload, a
+      // closed tab or a long popup queue can never drop the baby without the Baby card.
+      const dropBaby = (e) => {
+        const i = (state.babies || []).indexOf(e);
+        i >= 0 && state.babies.splice(i, 1);
+      };
       document.getElementById("ageBtn").addEventListener("click", () => {
         if (state.dead || !state.babies || !state.babies.length) return;
-        const e = state.babies.filter((e) => e.due <= state.age);
-        (state.babies = state.babies.filter((e) => e.due > state.age)),
-          e.forEach((e) =>
-            e.adopt
-              ? say(
-                  "f" === BIO()
-                    ? "I gave birth and put the baby up for adoption."
-                    : `My ${e.role}, ${e.other.first}, gave birth, and we put the baby up for adoption.`,
-                )
-              : e.surrogate && chance(0.15)
-                ? queuePopup(() => {
-                    const t = e.surrogate;
-                    say(`My surrogate, ${t.first} ${t.last}, gave birth and ran off with my baby!`),
-                      fx({ Happiness: -rint(15, 25) }, ""),
-                      addSuit({
-                        name: `${t.first} ${t.last}`,
-                        who: "Surrogate",
-                        reason: "running off with your baby",
-                        strength: 0.62,
-                        scale: localPrice(1e3 * rint(100, 400)),
-                      }),
-                      notice(
-                        "Gone!",
-                        `Your surrogate, ${t.first} ${t.last}, gave birth and ran off with your baby!<br><br>Nobody knows where she went.`,
-                        null,
-                        !0,
-                      );
-                  })
-                : e.keep
-                  ? chance(0.08)
-                    ? queuePopup(() => miscarriageCard(e), !0)
-                    : void queuePopup(() => babyCard(e), !0)
-                  : say(
-                      `My fling, ${e.other.first}, told me ${"f" === e.other.g ? "she" : "he"} was pregnant, but decided not to keep the baby.`,
-                    ),
-          );
+        const due = state.babies.filter((e) => e.due <= state.age);
+        due.forEach((e) => {
+          if (e.adopt) {
+            dropBaby(e);
+            say(
+              "f" === BIO()
+                ? "I gave birth and put the baby up for adoption."
+                : `My ${e.role}, ${e.other.first}, gave birth, and we put the baby up for adoption.`,
+            );
+          } else if (e.surrogate && chance(0.15)) {
+            queuePopup(() => {
+              dropBaby(e);
+              const t = e.surrogate;
+              say(`My surrogate, ${t.first} ${t.last}, gave birth and ran off with my baby!`),
+                fx({ Happiness: -rint(15, 25) }, ""),
+                addSuit({
+                  name: `${t.first} ${t.last}`,
+                  who: "Surrogate",
+                  reason: "running off with your baby",
+                  strength: 0.62,
+                  scale: localPrice(1e3 * rint(100, 400)),
+                }),
+                notice(
+                  "Gone!",
+                  `Your surrogate, ${t.first} ${t.last}, gave birth and ran off with your baby!<br><br>Nobody knows where she went.`,
+                  null,
+                  !0,
+                );
+            });
+          } else if (e.keep) {
+            if (chance(0.08)) queuePopup(() => (dropBaby(e), miscarriageCard(e)), !0);
+            else queuePopup(() => babyCard(e), !0);
+          } else {
+            dropBaby(e);
+            say(
+              `My fling, ${e.other.first}, told me ${"f" === e.other.g ? "she" : "he"} was pregnant, but decided not to keep the baby.`,
+            );
+          }
+        });
       });
       const hit = (e) => {
         const t = (window.LifeEvents && LifeEvents.HAPPY_HIT[e]) || 10;
@@ -2417,7 +2429,7 @@
               600,
             ));
         }),
-          (state.money = (state.money - e)),
+          (state.money = Math.max(0, state.money - e)),
           renderStats();
       });
       const SALON = [

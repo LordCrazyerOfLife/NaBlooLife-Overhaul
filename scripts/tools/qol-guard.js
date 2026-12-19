@@ -6,8 +6,8 @@
  *     (FL_QOL.stuck), instead of ticking forever.
  *  3. Orphan jobs: a career job flag (track, trackPost, nba, nfl) whose career is no longer active is removed, so the player is not left
  *     with a phantom job. FL_QOL.orphans lists what was removed.
- *  4. "What changed": stats, money, fame and followers are compared every few hundred ms. Changes are grouped by year with the closest log
- *     line as the reason; after Age up a small toast sums them up, tap it for the list. Off with localStorage fl_qol_changes = "0".
+ *  4. "What changed": stats, money, fame and followers are compared every few hundred ms and the changes are kept for FL_QOL.changes()
+ *     and Diagnostics. The old toast/summary after Age up ("tap for why") was removed on request: nothing floats over the game now.
  *  5. Performance: renderStats() calls in the same frame collapse into one trailing call. Off with localStorage fl_qol_perf = "0".
  *  6. Reduced motion: if the device asks for less motion, CSS animations and transitions are shortened everywhere.
  *  7. Touch: rows get a comfortable minimum height on touch screens.
@@ -100,7 +100,7 @@ html.fl-anim-off *,html.fl-anim-off *::before,html.fl-anim-off *::after{animatio
     if (k === "Money") return sign + (typeof usd === "function" ? usd(a) : "$" + Math.round(a).toLocaleString("en-US"));
     return sign + (Math.abs(a) >= 1000 ? Math.round(a).toLocaleString("en-US") : Math.round(a * 10) / 10);
   };
-  let lastSay = "", snap = null, yearStart = 0, toastEl = null, toastT = 0;
+  let lastSay = "", snap = null, toastEl = null, toastT = 0;
   let lastLine = "", lastLineAt = 0;
   const lineText = () => { if (lastLine) return lastLine; try { const p = document.querySelector("#log p:last-child"); return p ? p.textContent.slice(0, 90) : ""; } catch { return ""; } };
   const pendingFx = [];   // changes made by fx() that are still waiting for the log line that explains them
@@ -147,24 +147,7 @@ html.fl-anim-off *,html.fl-anim-off *::before,html.fl-anim-off *::after{animatio
     clearTimeout(toastT);
     toastT = origST.call(window, () => toastEl && toastEl.classList.remove("on"), 5200);
   }
-  function panel(list) {
-    const p = document.createElement("div");
-    p.id = "flQolPanel";
-    const rows = list.map((c) => `<p><b>${c.k} ${fmtDelta(c.k, c.d)}</b><span>${String(c.why || "").replace(/[<>&]/g, "").slice(0, 70)}</span></p>`).join("") || "<p>Nothing changed.</p>";
-    p.innerHTML = `<div><b>What changed this year</b>${rows}<p style="justify-content:center;margin-top:12px"><button type="button" style="padding:9px 22px;border:0;border-radius:10px;background:#2a2f3b;color:#fff;font:700 13px system-ui">Close</button></p></div>`;
-    p.onclick = (e) => { if (e.target === p || e.target.tagName === "BUTTON") p.remove(); };
-    document.body.appendChild(p);
-  }
-  function summary() {
-    if (LS("fl_qol_changes") === "0") return;
-    const since = CHANGES.filter((c) => c.t >= yearStart);
-    if (!since.length) return;
-    const net = {};
-    since.forEach((c) => (net[c.k] = (net[c.k] || 0) + c.d));
-    const top = Object.keys(net).filter((k) => Math.abs(net[k]) >= (k === "Money" || k === "Followers" ? 1 : 1)).sort((a, b) => Math.abs(net[b]) / (b === "Money" ? 1e3 : 1) - Math.abs(net[a]) / (a === "Money" ? 1e3 : 1)).slice(0, 4);
-    if (!top.length) return;
-    toast(top.map((k) => `${k} ${fmtDelta(k, net[k])}`).join(" · ") + ` <span style="opacity:.6">· tap for why</span>`, () => panel(since.slice(-40).reverse()));
-  }
+
 
   // fx({Stat: n}) is how most events change stats. Each call is recorded with its exact amounts; the reason is the log line written
   // just before it (if that line is fresh) or just after it (the next line within half a second).
@@ -225,7 +208,7 @@ html.fl-anim-off *,html.fl-anim-off *::before,html.fl-anim-off *::after{animatio
   }
 
   // ---- settings rows (Settings screen, "Quality of life") and the diagnostics panel
-  const PREF = { evcap: ["fl_qol_evcap2", "Fewer event cards", "3 to 5 cards per year; the rest goes to your life log", true], career: ["fl_career_life", "Deeper careers", "Boss, raises, reviews, stress, courses and job offers in every job", true], changes: ["fl_qol_changes", "What changed", "A small summary after Age up, tap it for the reasons", true], perf: ["fl_qol_perf", "Smoother stats", "Merge stat redraws that happen in the same frame", true], touch: ["fl_qol_touch", "Bigger touch rows", "Taller rows on touch screens", true], skip: ["fl_qol_skip", "Skip result screens", "Track and Field: go straight past result cards; the lines still go to your life log", false] };
+  const PREF = { evcap: ["fl_qol_evcap2", "Fewer event cards", "3 to 5 cards per year; the rest goes to your life log", true], career: ["fl_career_life", "Deeper careers", "Boss, raises, reviews, stress, courses and job offers in every job", true], perf: ["fl_qol_perf", "Smoother stats", "Merge stat redraws that happen in the same frame", true], touch: ["fl_qol_touch", "Bigger touch rows", "Taller rows on touch screens", true], skip: ["fl_qol_skip", "Skip result screens", "Track and Field: go straight past result cards; the lines still go to your life log", false] };
   const prefOn = (k) => (PREF[k][3] ? LS(PREF[k][0]) !== "0" : LS(PREF[k][0]) === "1");
   const setPref = (k, on) => { try { localStorage.setItem(PREF[k][0], PREF[k][3] ? (on ? "1" : "0") : on ? "1" : "0"); } catch {} };
   function applyTouch() { try { document.documentElement.classList.toggle("qol-notouch", !prefOn("touch")); } catch {} }
@@ -292,9 +275,6 @@ html.fl-anim-off *,html.fl-anim-off *::before,html.fl-anim-off *::after{animatio
     applyTouch();
     watchLog();
     late();
-    const btn = document.getElementById("ageBtn");
-    if (btn) origAdd.call(btn, "click", () => { yearStart = Date.now(); setTimeout(summary, 1600); });
-    else origST.call(window, start, 300);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 
@@ -304,6 +284,6 @@ html.fl-anim-off *,html.fl-anim-off *::before,html.fl-anim-off *::after{animatio
   };
   window.FL_QOL = {
     age: () => AGE.map((r) => ({ src: r.src, calls: r.calls, avgMs: r.ms / Math.max(1, r.calls), maxMs: r.max, errors: r.errors, last: r.last })),
-    stuck: STUCK, orphans: ORPHANS, changes: () => CHANGES.slice(), report, toast, sweepJob, diff, summary, _hookRender: hookRender, _hookFx: hookFx, diagnostics: diagText, pref: (k) => (PREF[k] ? prefOn(k) : null), _settingsRows: settingsRows,
+    stuck: STUCK, orphans: ORPHANS, changes: () => CHANGES.slice(), report, toast, sweepJob, diff, _hookRender: hookRender, _hookFx: hookFx, diagnostics: diagText, pref: (k) => (PREF[k] ? prefOn(k) : null), _settingsRows: settingsRows,
   };
 })();
