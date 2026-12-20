@@ -2,7 +2,7 @@
  * recovery panel instead of leaving the player staring at the placeholder screen: it lists the real errors, and offers
  * Reload, Keep waiting and "Clear cache and reload" (game files and the service worker only: saves are NOT touched).
  * The end of scripts/core/32-spirits-and-mind-body.js sets window.__flBooted = true when the start-up finished.
- * The panel goes away by itself if the game does finish starting (slow phones). */
+ * The clock only counts while the tab is visible, so loading in a background tab never shows the panel. */
 (() => {
   "use strict";
   if (window.FL_BOOTGUARD) return;
@@ -65,11 +65,15 @@
     document.body.appendChild(panel);
   }
   const hide = () => { if (panel && panel.parentNode) panel.parentNode.removeChild(panel); panel = null; };
-  let timer = null;
+  let timer = null, hiddenMs = 0, lastTick = performance.now();
   function check() {
+    const now = performance.now();
+    if (document.hidden) hiddenMs += now - lastTick;
+    lastTick = now;
     if (booted()) return hide(), timer && (clearInterval(timer), (timer = null));
-    if (performance.now() >= WAIT_MS) show();
+    if (!document.hidden && now - hiddenMs >= WAIT_MS) show();
   }
   timer = setInterval(check, 1000);
+  document.addEventListener("visibilitychange", () => { lastTick = performance.now(); if (panel && !document.hidden) hide(); });
   window.FL_BOOTGUARD = { errors, check, _show: show, _hide: hide };
 })();

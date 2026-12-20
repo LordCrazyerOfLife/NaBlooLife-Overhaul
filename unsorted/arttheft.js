@@ -2852,13 +2852,29 @@
       const c = setInterval(() => {
           De.isConnected && xt();
         }, 33),
+        gcCaught = (reason) => {
+          const G = window.FL_GUNCRIME;
+          if (
+            G &&
+            G.armed() &&
+            G.fight({
+              threat: "outside" === reason ? 4 : 2,
+              title: "outside" === reason ? "Surrounded!" : "Cornered",
+              lead: "Security and the police have you boxed in at " + n.name + ". You are carrying your gun.",
+              onEscape: () => Ie(n, u, S),
+              onCaught: () => Oe(n, u, reason),
+            })
+          )
+            return;
+          Oe(n, u, reason);
+        },
         d = {
           escaped: () => Ie(n, u, S),
           empty: () => We(n, !0),
           fled: () => We(n),
-          caught: () => Oe(n, u),
-          time: () => Oe(n, u, "time"),
-          outside: () => Oe(n, u, "outside"),
+          caught: () => gcCaught(),
+          time: () => gcCaught("time"),
+          outside: () => gcCaught("outside"),
           smoke: () =>
             (function (e) {
               say(`I collapsed in the security gas inside ${e.name}.`),

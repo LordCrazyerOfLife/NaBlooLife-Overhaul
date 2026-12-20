@@ -10,6 +10,54 @@
   // id unico, date YYYY-MM-DD, title, icon (ruta bajo unsorted/), items: lineas "NEW:", "FIX:" o "CHANGE:"
   const UPDATES = [
     {
+      id: "2026-12-19-gun-crimes", date: "2026-12-19", title: "Gun Crimes", icon: "emoji/1f52b.png",
+      items: [
+        "NEW: Gun Crimes pack. Use the gun you carry from Gun Dealers in Burglary, Art Theft, Jewel Heist and Bank Heist.",
+        "NEW: When a guard, cop, owner or dog catches you in Burglary, Art Theft or Jewel Heist, you can shoot your way out. Win and you escape. Lose and you take damage and get caught.",
+        "NEW: Bank Heist uses the gun you carry. The action bar has new Shoot the guard and Shoot a civilian buttons.",
+        "NEW: Every person you shoot counts as a pending murder. The next arrest adds them to your charge: \"N counts of murder and <crime>\", with more years in prison.",
+        "NEW: When you are caught with pending murders, you can claim self-defense in court. Win and you walk free. Lose and you are charged with the murders and the other crimes.",
+        "CHANGE: Carrying a gun from Gun Dealers now counts for armed self-defense in robberies, muggings, home invasions and jewel robberies.",
+      ],
+    },
+    {
+      id: "2026-12-19-restaurateur-art", date: "2026-12-19", title: "Restaurateur Art", icon: "restaurant/restaurateur.png",
+      items: [
+        "CHANGE: Restaurateur now has 225 own images: 16 cuisines, venues for each size, chefs, dishes, drinks, desserts, trophies and menu icons.",
+      ],
+    },
+    {
+      id: "2026-12-19-soccer-striker-scavenger-hunt", date: "2026-12-19", title: "Soccer Striker Scavenger Hunt", icon: "emoji/26bd.png",
+      items: [
+        "NEW: Live Events row in the Main Menu with the Soccer Striker Scavenger Hunt: 11 badges from the 2026 World Cup event.",
+        "NEW: Each badge has its official hint: be a football captain, be born in Argentina, give to charity, marry a celebrity, become a model, go to the gym, move to Spain, get promoted, name your dog Poker, name your son Cristiano or own a Gulfstream jet.",
+        "NEW: Find all 11 badges to get the golden striker cosmetic on your profile.",
+      ],
+    },
+    {
+      id: "2026-12-19-magic-mode", date: "2026-12-19", title: "Magic Mode", icon: "emoji/1fa84.png",
+      items: [
+        "NEW: Magic Mode pack. Learn 32 spells over 3 levels and use them on family, friends, partners, bosses and coworkers. Spells can backfire or come back to you next year.",
+        "NEW: 17 ingredients and 15 potions in 3 levels. Drink them yourself or try them on someone.",
+        "NEW: A familiar (cat, owl or toad) that finds ingredients. Its chance is better as your bond grows.",
+        "NEW: 6 covens (3 good, 3 evil). Pass the yearly test to gain standing and power. Fail and low standing gets you kicked out.",
+        "NEW: Ranks: Normie, Adept and Supreme. Higher ranks give more spells per year and a higher spell level.",
+        "NEW: Your spell book passes to your oldest child (18 or older). A new life with the same last name gets 60% of the power back.",
+      ],
+    },
+    {
+      id: "2026-12-19-restaurateur", date: "2026-12-19", title: "Restaurateur", icon: "emoji/1f373.png",
+      items: [
+        "NEW: Restaurateur pack. Open a cafe, a bar or a restaurant and grow it into up to five places.",
+        "NEW: 16 cuisines and 433 dishes across starters, mains, desserts and drinks. Cooking classes at 10, a recipe book with three levels and a chef with skill from 0 to 100.",
+        "NEW: 14 foodie trends, 10 amenities, 2 expansions and 3 suppliers with five-year contracts.",
+        "NEW: Awards: up to 3 Michelin stars, the Pinnacle for bars and the Golden Bean for cafes.",
+        "NEW: Yearly events: opening night, health inspector, critic, supplier, viral dish and trend alert.",
+        "NEW: Your oldest child (18 or older) can inherit the restaurant with the same last name.",
+        "CHANGE: Restaurants are sold when you move to another country, lost in prison, and bars are blocked where alcohol is illegal.",
+      ],
+    },
+    {
       id: "2026-12-17-luxury-events-and-fixes", date: "2026-12-17", title: "Luxury Events, Settings and Save Fixes", icon: "emoji/1f37e.png",
       items: [
         "CHANGE: Emigrate now asks which city you will live in, with city photos. You can also move to another city inside your current country from the same screen.",

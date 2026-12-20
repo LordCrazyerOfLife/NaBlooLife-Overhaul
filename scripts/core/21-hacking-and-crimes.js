@@ -998,6 +998,31 @@
                   null,
                   !0,
                 ));
+          if (
+            window.FL_GUNCRIME &&
+            FL_GUNCRIME.armed() &&
+            FL_GUNCRIME.fight({
+              target: o.type,
+              threat: "cop" === o.type ? 2 : 1,
+              title: "Caught in the Act",
+              lead:
+                ("owner" === o.type
+                  ? "The homeowner has you cornered."
+                  : "dog" === o.type
+                    ? "Their dog has you pinned and the owner is calling the cops."
+                    : "A police officer has you cornered.") + " You are carrying your gun.",
+              onEscape: () => se(null),
+              onCaught: () => {
+                state.record++;
+                say(
+                  `${n} ${"owner" === o.type ? "The homeowner" : "dog" === o.type ? "Their dog" : "A police officer"} caught me in the act.`,
+                );
+                notice("Busted!", "You were caught and the police are on the way.", null, !0);
+                arrest("burglary");
+              },
+            })
+          )
+            return;
           if ("dog" === o.type && chance(0.5))
             return (
               (state.stats.Health = clamp(state.stats.Health - rint(4, 12))),

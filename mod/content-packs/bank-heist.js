@@ -1316,7 +1316,7 @@ que el usuario diga "es mio" no cuenta.
     const gear = {
       mask: ownsGear("mask"),
       gloves: ownsGear("gloves"),
-      gun: ownsGear("gun"),
+      gun: ownsGear("gun") || !!(window.FL_GUNCRIME && FL_GUNCRIME.armed()),
       drill: ownsGear("drill"),
       vest: ownsGear("vest"),
       intel: !!plan.support.intel || crew.some((m) => m.role === "insider"),
@@ -1726,7 +1726,12 @@ que el usuario diga "es mio" no cuenta.
     // Whoever you dropped stays down in this room.
     const live = (g.police || []).filter((c) => !c.down && c.area === (g.area && g.area.id));
     for (let i = 0; i < dropped && i < live.length; i++) live[i].down = true;
-    if (dropped) g.kills = (g.kills || 0) + dropped;
+    if (dropped) {
+      g.kills = (g.kills || 0) + dropped;
+      try {
+        if (window.FL_GUNCRIME && FL_GUNCRIME.kill) FL_GUNCRIME.kill(dropped);
+      } catch {}
+    }
     // If you win the exchange, the room is yours: the officers inside are down
     // and no more are coming through that door. That is the moment to barricade
     // and turn the robbery into a standoff.
@@ -2120,6 +2125,12 @@ que el usuario diga "es mio" no cuenta.
       const copHere = g.police.some((c) => !c.down && c.area === g.area.id);
       if (g.gear.gun && copHere)
         btns.push(`<button class="bh-btn" data-a="shoot" style="background:#8a2a2a">🔫 Shoot the cop</button>`);
+      const guardHere = (g.area.guards || []).some((q) => !q.down);
+      if (g.gear.gun && guardHere)
+        btns.push(`<button class="bh-btn" data-a="guard" style="background:#8a2a2a">🔫 Shoot the guard</button>`);
+      const civHere = (g.area.npcs || []).some((n) => !n.flee && !n.dead);
+      if (g.gear.gun && (civHere || adjacentNpc(g)))
+        btns.push(`<button class="bh-btn" data-a="civ" style="background:#8a2a2a">🔫 Shoot a civilian</button>`);
       // Drill an escape hole: only with a drill, standing in the restroom, and
       // only once.
       if (g.gear.drill && g.area.kind === "restroom" && !g.area.exits.down)
@@ -2133,6 +2144,8 @@ que el usuario diga "es mio" no cuenta.
         if (b.dataset.a === "lights") return cutPower(g);
         if (b.dataset.a === "shot") return snipe(g, true);
         if (b.dataset.a === "shoot") return shootCop(g);
+        if (b.dataset.a === "guard") return shootGuard(g);
+        if (b.dataset.a === "civ") return shootCivilian(g);
         if (b.dataset.a === "drillhole") return drillHole(g);
         if (b.dataset.a === "crew") {
           const m = g.team.find((x) => x.id === b.dataset.id);
@@ -2215,6 +2228,9 @@ que el usuario diga "es mio" no cuenta.
     cop.down = true;
     g.kills++;
     try {
+      if (window.FL_GUNCRIME && FL_GUNCRIME.kill) FL_GUNCRIME.kill(1);
+    } catch {}
+    try {
       crimeSnd("Gunshot");
     } catch {}
     // Return fire: the more cops still standing, the likelier one tags you.
@@ -2224,6 +2240,55 @@ que el usuario diga "es mio" no cuenta.
       return endHeist(g, "caught");
     }
     msg(g, "One cop down. The rest close in, angrier.");
+    drawActions(g);
+  }
+
+  function shootGuard(g) {
+    if (g.status !== "play") return;
+    if (!g.gear.gun) return msg(g, "You have no gun to shoot with.");
+    const a = g.area,
+      q = nearestGuard(g);
+    if (!q) return msg(g, "No guards in this room.");
+    q.down = true;
+    g.kills++;
+    try {
+      if (window.FL_GUNCRIME && FL_GUNCRIME.kill) FL_GUNCRIME.kill(1);
+    } catch {}
+    try {
+      crimeSnd("Gunshot");
+    } catch {}
+    if (!g.alarm) raiseAlarm(g, "gunshot");
+    const left = (a.guards || []).filter((x) => !x.down).length;
+    if (Math.random() < 0.1 + left * 0.05) {
+      msg(g, "Another guard opens fire and tags you!");
+      return endHeist(g, "caught");
+    }
+    msg(g, "You shoot the guard. He drops where he stands — the whole floor heard it.");
+    drawActions(g);
+  }
+
+  function shootCivilian(g) {
+    if (g.status !== "play") return;
+    if (!g.gear.gun) return msg(g, "You have no gun to shoot with.");
+    const a = g.area,
+      npc =
+        adjacentNpc(g) ||
+        (a.npcs || []).find((n) => !n.flee && !n.dead && !n.hostage) ||
+        (a.npcs || []).find((n) => !n.flee && !n.dead);
+    if (!npc) return msg(g, "There's nobody here to shoot.");
+    if (npc.hostage) g.hostages = Math.max(0, (g.hostages || 0) - 1);
+    npc.hostage = false;
+    npc.dead = true;
+    npc.flee = true;
+    g.kills++;
+    try {
+      if (window.FL_GUNCRIME && FL_GUNCRIME.kill) FL_GUNCRIME.kill(1);
+    } catch {}
+    try {
+      crimeSnd("Gunshot");
+    } catch {}
+    if (!g.alarm) raiseAlarm(g, "gunshot");
+    msg(g, "You shoot an unarmed bystander. They drop. The room erupts in screams.");
     drawActions(g);
   }
 
@@ -2286,6 +2351,9 @@ que el usuario diga "es mio" no cuenta.
     if (!q) return msg(g, "No guard in sight."), false;
     q.down = true;
     g.kills++;
+    try {
+      if (window.FL_GUNCRIME && FL_GUNCRIME.kill) FL_GUNCRIME.kill(1);
+    } catch {}
     if (consume) g.shots--;
     try {
       new Audio("sounds/a16_sndGunshot.wav").play().catch(() => {});
@@ -4066,6 +4134,8 @@ que el usuario diga "es mio" no cuenta.
       escapeChance,
       stageOdds,
       shootout,
+      shootGuard,
+      shootCivilian,
       pressStory,
       loseJob,
       crisisType,

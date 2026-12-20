@@ -16,60 +16,9 @@
     <meta name="apple-mobile-web-app-title" content="NaBlooLife" />
     <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png" />
     <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
-    <script src="../scripts/tools/boot-guard.js?v=1"></script>
+    <script src="../scripts/tools/boot-guard.js?v=2"></script>
     <script src="../scripts/tools/lockdown.js?v=1"></script>
     <script src="../scripts/tools/qol-guard.js?v=8"></script>
-    <script>
-      // [fix] boot watchdog: if the game has not finished loading after 20 s the screen would stay empty forever
-      (() => {
-        let done = false;
-        const hide = () => {
-          const d = document.getElementById("flBootHelp");
-          if (d) d.remove();
-        };
-        document.addEventListener("DOMContentLoaded", () => (done = true));
-        window.addEventListener("load", () => {
-          done = true;
-          hide();
-        });
-        setTimeout(() => {
-          if (done || document.getElementById("flBootHelp")) return;
-          const d = document.createElement("div");
-          d.id = "flBootHelp";
-          d.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#0b1226;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:800 17px/1.4 system-ui,sans-serif";
-          const mk = (t, f, bg) => {
-            const b = document.createElement("button");
-            b.textContent = t;
-            b.style.cssText = "padding:12px 22px;border:0;border-radius:12px;color:#fff;font:800 16px system-ui,sans-serif;cursor:pointer;background:" + bg;
-            b.onclick = f;
-            return b;
-          };
-          d.innerHTML = "<div style='font-size:22px'>NaBlooLife is taking too long to load</div><div style='opacity:.8;max-width:420px'>Your connection may be slow, or something blocked a file. Try again; if it keeps happening, repair the local data.</div>";
-          d.appendChild(mk("Reload", () => location.reload(), "#33b249"));
-          d.appendChild(
-            mk(
-              "Repair and reload",
-              () => {
-                if (!confirm("This deletes the saved lives and settings stored in this browser. Continue?")) return;
-                try {
-                  Object.keys(localStorage).filter((k) => k.indexOf("bitlifepp") === 0 || k.indexOf("fl-") === 0).forEach((k) => localStorage.removeItem(k));
-                } catch (e) {}
-                try {
-                  indexedDB.deleteDatabase("bitlifepp");
-                } catch (e) {}
-                try {
-                  navigator.serviceWorker && navigator.serviceWorker.getRegistrations().then((r) => r.forEach((x) => x.unregister()));
-                  window.caches && caches.keys().then((k) => k.forEach((x) => caches.delete(x)));
-                } catch (e) {}
-                setTimeout(() => location.reload(), 600);
-              },
-              "#c0392b",
-            ),
-          );
-          (document.body || document.documentElement).appendChild(d);
-        }, 20000);
-      })();
-    </script>
     <!-- [mod] languages -->
     <script src="i18n.js?v=2"></script>
     <script>
@@ -588,7 +537,7 @@
     <script src="../scripts/core/18-timber-metals-and-activities.js?v=7"></script>
     <script src="../scripts/core/19-fertility-art-and-crime.js?v=10"></script>
     <script src="../scripts/core/20-prison.js?v=2"></script>
-    <script src="../scripts/core/21-hacking-and-crimes.js?v=6"></script>
+    <script src="../scripts/core/21-hacking-and-crimes.js?v=7"></script>
     <script src="../scripts/core/22-love-and-pets.js?v=5"></script>
     <script src="../scripts/core/23-salon-surgery-and-yearly-life.js?v=8"></script>
     <script src="../scripts/core/24-life-and-family-events.js?v=7"></script>
@@ -645,7 +594,7 @@
     <script src="police-events.js?v=1"></script>
     <script src="marriage.js?v=11"></script>
     <script src="rentals.js?v=15"></script>
-    <script src="arttheft.js?v=75"></script>
+    <script src="arttheft.js?v=76"></script>
     <script src="counterfeit.js?v=8"></script>
     <script src="smuggling.js?v=11"></script>
     <script src="cartel.js?v=14"></script>
@@ -653,8 +602,8 @@
     <script src="mods.js?v=19"></script>
     <script src="../scripts/tools/mod-switch.js?v=3"></script>
     <script src="../scripts/tools/modloader.js?v=40"></script>
-    <script src="../scripts/tools/content-packs.js?v=135"></script>
-    <script src="../scripts/tools/update-log.js?v=33"></script>
+    <script src="../scripts/tools/content-packs.js?v=141"></script>
+    <script src="../scripts/tools/update-log.js?v=34"></script>
     <script src="../scripts/tools/modsources.js?v=7"></script>
     <script src="mod-workshop.js?v=7"></script>
     <script src="../scripts/tools/workshop.js?v=30"></script>

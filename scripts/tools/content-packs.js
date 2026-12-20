@@ -208,7 +208,7 @@
       id: "bank-heist",
       name: "Bank Heist",
       icon: "emoji/1f3e6.png",
-      src: "../mod/content-packs/bank-heist.js?v=24",
+      src: "../mod/content-packs/bank-heist.js?v=25",
       desc: "Replaces the quick Bank Robbery in Crimes with a playable heist: a bank with a main hall, tellers, vault room, offices, roof and service tunnels. Recruit a crew, bring gear, get past guards and cameras, take hostages, face the police standoff and negotiations, then escape. Not available in old eras.",
     },
     {
@@ -238,6 +238,13 @@
       icon: "emoji/1f52b.png",
       src: "../mod/content-packs/arms-events.js?v=2",
       desc: "A yearly chance of an event about the guns you own (28 events), and when you carry a gun, Armed Robbery, Mugging, Home Invasion and the pistol jewel-robbery events gain a \"Pull your gun\" option. Needs the new Gun Dealers.",
+    },
+    {
+      id: "gun-crime",
+      name: "Gun Crimes",
+      icon: "emoji/1f52b.png",
+      src: "../mod/content-packs/gun-crime.js?v=1",
+      desc: "Use the gun you carry inside Burglary, Art Theft, Jewel Heist and Bank Heist: shoot guards, cops, owners or bystanders to get out, and the people you drop add up to your charge when you are caught. Claim self-defense in court or take the stacked sentence.",
     },
     {
       id: "gang-wars",
@@ -627,6 +634,28 @@
       icon: "emoji/1f46a.png",
       src: "../mod/content-packs/cps-foster.js?v=1",
       desc: "Child protective services, foster families and the care system. Reports from teachers, neighbours and doctors, investigations, family support, monitoring, kinship care with relatives, foster homes, children's homes, sibling placement and visits, reunification with your parents, adoption and aging out at 18. Your home and school can change because of how your parents are doing. Name of the agency, placements and programmes change with the country and the year. Adds a Home & Case File row to Family.",
+    },
+    {
+      id: "restaurant",
+      name: "Restaurateur",
+      icon: "emoji/1f373.png",
+      src: "../mod/content-packs/restaurant.js?v=3",
+      deps: ["../mod/content-packs/restaurant-data.js?v=1"],
+      desc: "A restaurant empire pack: cooking classes from age 10, and from 18 open cafés, bars and restaurants. Pick one of 16 cuisines (433 dishes) and a 3-ingredient concept, build the menu from the Recipe Book (levels 1-3), hire a chef and a front-of-house manager, sign suppliers for 5 years, add amenities, expand, rebrand and follow the foodie trend every 2 years. Up to 5 venues (the 5th is a Destination Restaurant). Style bonuses, Michelin stars, Pinnacle Awards and Golden Beans, health inspections, critics, inheritance to your eldest child, and no bars where alcohol is illegal. Find it in Occupation, Special Careers.",
+    },
+    {
+      id: "magic-mode",
+      name: "Magic Mode",
+      icon: "emoji/1f52e.png",
+      src: "../mod/content-packs/magic-mode.js?v=2",
+      desc: "BitLife's Magic Mode: 32 spells cast on every person you know (family, friends, lovers, spouse, boss, coworkers) and their marks play out next year. Adopt a familiar that forages ingredients, and brew 15 potions in three tiers to drink or test on others. Join a Good or Evil coven (3 of each) and pass its yearly trial or get expelled. Ranks Normie -> Adept -> Supreme set your casts and unlocked tiers. Your Tome passes to your eldest child when you die. Find it in Occupation, Special Careers.",
+    },
+    {
+      id: "striker-hunt",
+      name: "Soccer Striker Scavenger Hunt",
+      icon: "emoji/26bd.png",
+      src: "../mod/content-packs/striker-hunt.js?v=2",
+      desc: "BitLife's World Cup 2026 live event: 11 badges hidden across everyday life choices (Football Captain, Messi, Charity, Posh, Centerfold, Pumping Iron, Barcelona, Football Influencer, Poker, Ronaldo, High Ball). Live the life that earns each one and collect all 11 for the Golden Striker profile frame.",
     },
   ];
 
