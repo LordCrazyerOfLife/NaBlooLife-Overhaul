@@ -3590,6 +3590,7 @@
       !0,
     ),
     setInterval(() => {
+      if (document.hidden) return;
       const a = state.vatican;
       e() &&
         a &&

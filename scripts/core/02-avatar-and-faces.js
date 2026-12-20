@@ -673,9 +673,25 @@ function zodiacSign() {
             )
             .join(""),
         faceCache = {};
+      let faceCacheN = 0;
+      // bounded cache: each entry holds a 250x250 canvas, so old looks are dropped to free memory
+      const faceCached = (k, make) => {
+        if (!faceCache[k]) {
+          if (++faceCacheN > 24) {
+            const old = Object.keys(faceCache);
+            for (let i = 0; i < old.length - 12; i++) delete faceCache[old[i]];
+            faceCacheN = 12;
+          }
+          faceCache[k] = make();
+        }
+        return faceCache[k];
+      };
       // [settings-hub] Memory Optimization calls this to drop the decoded avatar cache
       window.FL_CLEAR_FACE_CACHE = () => {
         for (const k of Object.keys(faceCache)) delete faceCache[k];
+        for (const k in npcCache) delete npcCache[k];
+        npcCacheN = 0;
+        faceCacheN = 0;
       };
       async function composeFace(e, t, a = state.look, o = "m", n = null, s = {}) {
         noAccLife() && (n = eraAcc(n));
@@ -923,6 +939,20 @@ function zodiacSign() {
         );
       }
       const npcCache = {};
+      let npcCacheN = 0;
+      // NPC faces are cached as 250x250 canvases: keep the cache bounded so a long life cannot pile up thousands of them
+      const npcCached = (i, s, o, e, t, r) => {
+        let p = npcCache[i];
+        if (!p) {
+          if (npcCacheN > 250) {
+            for (const k in npcCache) delete npcCache[k];
+            npcCacheN = 0;
+          }
+          p = npcCache[i] = composeFace(s, o, e, t, r);
+          npcCacheN++;
+        }
+        return p;
+      };
       [
         "Brown Cowboy Hat",
         "Black Studded Cowboy Hat",
@@ -1458,7 +1488,7 @@ function zodiacSign() {
           n && (l.className = n),
           is2018()
             ? (drawOldFace(l, t, a), l)
-            : ((npcCache[i] ||= composeFace(s, o, e, t, r)).then((e) =>
+            : (npcCached(i, s, o, e, t, r).then((e) =>
                 l.getContext("2d").drawImage(e, 0, 0),
               ),
               l)
@@ -1951,16 +1981,18 @@ function zodiacSign() {
             ? `|${state.look.eye2 || ""}${state.look.fur ? "f" : ""}${state.look.twin ? "t" : ""}`
             : ""));
         o
-          ? (faceCache[r] ||= composeFace(t, a, state.look, PG(), s, {
-              split: !0,
-              hair: n,
-              xHair: myXHair(),
-            })).then((e) => {
+          ? faceCached(r, () =>
+              composeFace(t, a, state.look, PG(), s, {
+                split: !0,
+                hair: n,
+                xHair: myXHair(),
+              }),
+            ).then((e) => {
               faceKey === r && ((modParts = e), startModLoop());
             })
           : (cancelAnimationFrame(modLoop),
             (modParts = null),
-            (faceCache[r] ||= composeFace(t, a, state.look, PG(), s, { xHair: myXHair() })).then((e) => {
+            faceCached(r, () => composeFace(t, a, state.look, PG(), s, { xHair: myXHair() })).then((e) => {
               faceKey === r &&
                 document.querySelectorAll("canvas.avatar").forEach((t) => {
                   const a = t.getContext("2d");

@@ -1167,6 +1167,7 @@
             () => "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!#$%"[rint(0, 58)],
           ).join(""),
         acctMade = (e) => socYear() - (e.years || 0),
+        pwScoreN = 0,
         pwScoreCache = {};
       function pwStrength(e) {
         if (((e = String(e || "")), null != pwScoreCache[e])) return pwScoreCache[e];
@@ -1174,6 +1175,11 @@
         try {
           window.zxcvbn && (t = zxcvbn(e).guesses_log10);
         } catch {}
+        // bounded cache: passwords from very old lives are not kept forever
+        if (++pwScoreN > 200) {
+          for (const k in pwScoreCache) delete pwScoreCache[k];
+          pwScoreN = 1;
+        }
         return (pwScoreCache[e] = t);
       }
       function pwOf(e) {

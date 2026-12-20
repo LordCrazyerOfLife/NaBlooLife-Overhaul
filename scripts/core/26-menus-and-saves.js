@@ -179,7 +179,9 @@
           !0,
         ),
         syncHeirBtn(),
-        setInterval(syncHeirBtn, 6e4);
+        setInterval(() => {
+          if (!document.hidden) syncHeirBtn();
+        }, 6e4);
       const LB_SORTS = [
           ["age", "Age"],
           ["networth", "Net Worth"],
@@ -218,6 +220,7 @@
         let a = null,
           o = 0;
         if (!t) {
+          document.querySelectorAll(".phone > #lbLoad").forEach((e) => e.remove());
           (a = document.createElement("div")),
             (a.id = "lbLoad"),
             (a.innerHTML = '<div><img src="splash/sperm0.png" alt=""><span>loading...</span></div>'),
@@ -228,15 +231,20 @@
             (t = (t + 1) % 6), (e.src = `splash/sperm${t}.png`);
           }, 70);
         }
-        let n = null;
+        let n = null,
+          ctl = null,
+          abortT = 0;
         try {
           !t && window.blAccount && window.blAccount.sync && (await window.blAccount.sync(!0));
+          ctl = typeof AbortController === "function" ? new AbortController() : null;
+          if (ctl) abortT = setTimeout(() => ctl.abort(), 1e4);
           const [a] = await Promise.all([
-            fetch(`/api/leaderboard?sort=${e}`, { credentials: "same-origin" }),
+            fetch(`/api/leaderboard?sort=${e}`, { credentials: "same-origin", signal: ctl && ctl.signal }),
             new Promise((e) => setTimeout(e, t ? 0 : 700)),
           ]);
           a.ok && (n = (await a.json()).rows);
         } catch {}
+        clearTimeout(abortT);
         if ((clearInterval(o), a && a.remove(), !n)) return notice("Error", "Error", null, !0);
         syncProfile(),
           sProfile.replaceChildren(),

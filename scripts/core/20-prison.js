@@ -919,6 +919,8 @@
             }
           },
           b = (e) => {
+            // the card can be closed by other systems too: drop the listener instead of keeping it forever
+            if (!evWrap.classList.contains("open")) return void document.removeEventListener("keydown", b);
             const t = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" }[e.key];
             t && evWrap.classList.contains("open") && (e.preventDefault(), y(t));
           };

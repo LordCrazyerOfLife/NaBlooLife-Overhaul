@@ -716,7 +716,10 @@
       document.getElementById("ageBtn").addEventListener("click", () => {
         !state.dead && inService() && (state.milYears = (state.milYears || 0) + 1), setTimeout(vetCheck, 400);
       }),
-        setInterval(vetCheck, 2e3);
+        // veteran badge check: it only matters after 6 years of service, so a slow visible-only check is enough
+        setInterval(() => {
+          if (!document.hidden) vetCheck();
+        }, 5e3);
       const MIL_ENL_PAY = [24200, 27100, 28500, 33800, 38800, 46700, 6e4, 70500, 86e3],
         MIL_ENL_YRS = [0, 1, 1.5, 2.5, 4.5, 8, 13, 17, 20],
         MIL_OFF_PAY = [45900, 56500, 73e3, 96e3, 118e3, 146e3, 176e3, 199e3, 218e3, 221900],

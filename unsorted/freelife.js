@@ -73,9 +73,11 @@
         o = Math.min(2, devicePixelRatio || 1);
       (d = e.width), (f = e.height), (a.width = d * o), (a.height = f * o), n.setTransform(o, 0, 0, o, 0, 0);
     };
-    new ResizeObserver(h).observe(t), h();
+    const ro = new ResizeObserver(h);
+    ro.observe(t), h();
     const g = (e) => {
       const h = Math.min(0.05, (e - p) / 1e3);
+      if (!a.isConnected && !g.manual) return void ro.disconnect();
       if (((p = e), a.isConnected && d && null !== t.offsetParent)) {
         n.clearRect(0, 0, d, f),
           c.forEach(([t, e], a) => {
@@ -497,7 +499,8 @@
       sparkleCv.width = sw * dpr; sparkleCv.height = sh * dpr;
       sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    new ResizeObserver(resizeSparkle).observe(stage);
+    const sparkleRo = new ResizeObserver(resizeSparkle);
+    sparkleRo.observe(stage);
     resizeSparkle();
 
     const mkSparkle = (y) => ({
@@ -551,7 +554,10 @@
       const dt = Math.min(0.05, (now - last) / 1000);
       const elapsed = now - START;
       const timeCurve = Math.min(1, elapsed / TARGET_MS);
+      if (!loaded && window.__flBooted) loaded = true;
       progress = loaded || elapsed > TARGET_MS ? Math.max(progress, timeCurve) : Math.min(0.9, 0.95 * timeCurve);
+      // the game is ready: finish the bar quickly instead of waiting for the full animation
+      if (loaded) progress = Math.min(1, progress + dt * 1.4);
       displayed += (progress - displayed) * Math.min(1, 6 * dt);
       fill.style.width = `${(100 * displayed).toFixed(2)}%`;
       if (!done) dots.textContent = ".".repeat(1 + (Math.floor(elapsed / 380) % 3));
@@ -583,28 +589,30 @@
         stepLabel.textContent = "The royal baby has arrived";
         setTimeout(finish, 450);
       }
-      raf = requestAnimationFrame(tick);
+      if (!finished) raf = requestAnimationFrame(tick);
     }
 
-    let finished = false;
+    let finished = false, finishFallback = 0;
     function finish() {
       if (finished) return;
       finished = true;
+      clearTimeout(finishFallback);
+      cancelAnimationFrame(raf);
+      sparkleRo.disconnect();
+      removeEventListener("resize", resizeSparkle);
       container.classList.add("dark");
       setTimeout(() => {
         onDone && onDone();
         container.classList.add("out");
       }, 300);
       setTimeout(() => {
-        cancelAnimationFrame(raf);
-        removeEventListener("resize", resizeSparkle);
         container.remove();
       }, 1300);
     }
     container.addEventListener("click", () => {
       if (loaded) finish();
     });
-    setTimeout(finish, 20000);
+    finishFallback = setTimeout(finish, 20000);
   }
 
   function snow1(r, c) {

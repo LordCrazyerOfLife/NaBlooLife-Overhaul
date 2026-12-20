@@ -267,9 +267,10 @@ html.fl-anim-off *,html.fl-anim-off *::before,html.fl-anim-off *::after{animatio
     if (typeof window.fx === "function" && !window.fx.__qol) hookFx();
     sweepJob();
     settingsRows();
-    diff();
+    if (!document.hidden) diff();
     const ready = hooked && typeof window.fx === "function" && window.fx.__qol;
-    if (++tries < 4000) origST.call(window, late, ready ? 1200 : 400);
+    // once everything is hooked only a slow check is needed (settings screen rows, new life state)
+    if (++tries < 4000) origST.call(window, late, ready ? (document.hidden ? 15000 : 6000) : 400);
   }
   const start = () => {
     applyTouch();

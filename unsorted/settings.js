@@ -211,7 +211,7 @@
             addEventListener("resize", i);
           const d = (e) => {
             const n = Math.min(0.05, (e - r) / 1e3);
-            if (((r = e), null !== f.offsetParent && o)) {
+            if (((r = e), o && a)) {
               t.clearRect(0, 0, o, a), (t.fillStyle = "#9cc4ea");
               for (const e of l)
                 (e.y += e.v * n),
@@ -359,7 +359,8 @@
     }).observe(n);
     const p = (e) => {
       const n = Math.min(0.05, (e - i) / 1e3);
-      if (((i = e), null !== t.offsetParent)) {
+      // cached canvas size (kept by the ResizeObserver) avoids a forced layout read every frame
+      if (((i = e), a && r)) {
         o.clearRect(0, 0, a, r), (o.fillStyle = "#fff");
         for (const e of d)
           (e.y += e.v * n),

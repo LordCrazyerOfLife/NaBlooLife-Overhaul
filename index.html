@@ -37,14 +37,24 @@
   <body>
     <div id="msg">Loading NaBlooLife...</div>
     <script>
+      let left = false;
       const fail = () => {
+        if (left) return;
+        left = true;
         document.getElementById("msg").innerHTML =
           'Your browser blocked the game in this frame.<br><a href="' +
           location.href +
           '" target="_blank" rel="noopener">Open the game in a new tab</a>';
       };
       // keep the query string so the app shell flag (?app=1) reaches the game
-      const go = () => location.replace("game.html" + location.search);
+      // only one navigation: the ready/controller-change/timeout paths can all fire
+      let going = false, goTimer = 0;
+      const go = () => {
+        if (going) return;
+        going = true;
+        clearTimeout(goTimer);
+        location.replace("game.html" + location.search);
+      };
       // [fix] the service worker only speeds things up: never leave the player waiting on it
       const framed = (() => {
         try {
@@ -61,8 +71,8 @@
           .then(() => Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(() => r("timeout"), 4000))]))
           .then((r) => {
             if (r === "timeout" || navigator.serviceWorker.controller) return go();
-            navigator.serviceWorker.addEventListener("controllerchange", go);
-            setTimeout(go, 3000);
+            navigator.serviceWorker.addEventListener("controllerchange", go, { once: true });
+            goTimer = setTimeout(go, 3000);
           })
           .catch(giveUp);
     </script>

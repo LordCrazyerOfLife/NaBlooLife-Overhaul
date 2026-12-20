@@ -1646,7 +1646,7 @@
     });
   }),
     setInterval(function () {
-      if (state.dead || !state.emails) return;
+      if (document.hidden || state.dead || !state.emails) return;
       const e = Date.now();
       for (const t of state.emails)
         for (const a of t.inbox || []) {

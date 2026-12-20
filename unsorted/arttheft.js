@@ -2587,7 +2587,7 @@
       if ($) return;
       if (!De.isConnected)
         return (
-          ($ = !0), clearInterval(Wt), document.removeEventListener("keydown", Ct), Re(), Lt(), Ee(), void s()
+          ($ = !0), clearInterval(Wt), clearInterval(c), document.removeEventListener("keydown", Ct), Re(), Lt(), Ee(), void s()
         );
       const e = Qe();
       if (e >= c && !r && !d) return Ht("time");

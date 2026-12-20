@@ -1210,6 +1210,8 @@
             ),
             new MutationObserver(() => {
               const s = screen.classList.contains("open");
+              // previews are only useful while a screen is open: drop the decoded face canvases on close
+              if (!s) for (const k in previewCache) delete previewCache[k];
               s
                 ? n()
                 : o &&

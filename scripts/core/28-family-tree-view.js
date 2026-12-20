@@ -806,7 +806,9 @@
           (e.next = performance.now() + 1500), (e.nextBoom = performance.now() + 800);
         }),
           (ftWrap._war = setInterval(() => {
-            if (!ftWrap.classList.contains("open") || document.hidden) return;
+            // the tree was closed: stop the war animation timer until it opens again
+            if (!ftWrap.classList.contains("open")) return void clearInterval(ftWrap._war);
+            if (document.hidden) return;
             const s = ftScroll.getBoundingClientRect(),
               r = performance.now();
             e.forEach((e) => {

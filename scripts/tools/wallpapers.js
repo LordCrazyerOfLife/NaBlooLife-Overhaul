@@ -22,7 +22,10 @@
     const w = LIST.find((x) => x.id === get());
     if (!w) return st && st.remove();
     if (!st) (st = document.createElement("style")), (st.id = "flWpCss"), document.head.append(st);
-    st.textContent = `#screen,#log{background-image:linear-gradient(${overlay(isDark())},${overlay(isDark())}),url("${w.src}")!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}`;
+    const ov = overlay(isDark());
+    const css = `#screen,#log{background-image:linear-gradient(${ov},${ov}),url("${w.src}")!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}`;
+    // paint() runs on every .phone class change; skip the DOM write when the CSS did not change
+    if (st.textContent !== css) st.textContent = css;
   }
   function set(id) {
     try {

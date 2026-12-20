@@ -755,14 +755,20 @@
       })(),
       d = c && $(1500).then(() => F(c));
     f("Loading your data..."), h();
-    const p = await b(),
-      u = !!c && (await d);
-    if (p.ok && p.data && p.data.data)
-      return await (l ? L : M)(p.data.data), S(p.data.updated_at), await r, c ? (await $(3e3), P()) : n();
-    if (l) return await r, c ? (await $(3e3), P()) : n();
-    if ((A(e), c && a.append(c), await C(), await T(), c)) {
-      if ((await $(3e3), u)) return P();
-      I(c);
+    // an error here must never leave the loading overlay on screen
+    try {
+      const p = await b(),
+        u = !!c && (await d);
+      if (p.ok && p.data && p.data.data)
+        return await (l ? L : M)(p.data.data), S(p.data.updated_at), await r, c ? (await $(3e3), P()) : n();
+      if (l) return await r, c ? (await $(3e3), P()) : n();
+      if ((A(e), c && a.append(c), await C(), await T(), c)) {
+        if ((await $(3e3), u)) return P();
+        I(c);
+      }
+    } catch (err) {
+      c && I(c);
+      throw err;
     }
   }
   function B(e, a = "", o = {}) {
@@ -957,8 +963,10 @@
           return t && !t.classList.contains("out");
         });
       if (!t()) return e();
+      let n = 0;
       const a = setInterval(() => {
-        t() || (clearInterval(a), e());
+        // never wait forever for a splash that got stuck: resolve after 30 s at most
+        t() || ++n > 200 ? (clearInterval(a), e()) : 0;
       }, 150);
     }).then(() => Date.now());
   t.classList.add("out"),

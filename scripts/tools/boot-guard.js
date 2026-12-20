@@ -66,14 +66,20 @@
   }
   const hide = () => { if (panel && panel.parentNode) panel.parentNode.removeChild(panel); panel = null; };
   let timer = null, hiddenMs = 0, lastTick = performance.now();
+  const onVis = () => { lastTick = performance.now(); if (panel && !document.hidden) hide(); };
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+    document.removeEventListener && document.removeEventListener("visibilitychange", onVis);
+    hide();
+  }
   function check() {
     const now = performance.now();
     if (document.hidden) hiddenMs += now - lastTick;
     lastTick = now;
-    if (booted()) return hide(), timer && (clearInterval(timer), (timer = null));
+    if (booted()) return stop();
     if (!document.hidden && now - hiddenMs >= WAIT_MS) show();
   }
   timer = setInterval(check, 1000);
-  document.addEventListener("visibilitychange", () => { lastTick = performance.now(); if (panel && !document.hidden) hide(); });
+  document.addEventListener && document.addEventListener("visibilitychange", onVis);
   window.FL_BOOTGUARD = { errors, check, _show: show, _hide: hide };
 })();
