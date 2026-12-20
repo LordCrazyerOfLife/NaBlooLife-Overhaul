@@ -1647,7 +1647,7 @@
         const i = (state.babies || []).indexOf(e);
         i >= 0 && state.babies.splice(i, 1);
       };
-      document.getElementById("ageBtn").addEventListener("click", () => {
+      const birthDue = () => {
         if (state.dead || !state.babies || !state.babies.length) return;
         const due = state.babies.filter((e) => e.due <= state.age);
         due.forEach((e) => {
@@ -1688,7 +1688,11 @@
             );
           }
         });
-      });
+      };
+      // [fix] run the birth check on a capture listener registered here (before 24-life's
+      // blocking ageBtn listener) and defer it, so the age-up still delivers due babies
+      // whoever else handles or swallows the click.
+      document.getElementById("ageBtn").addEventListener("click", () => setTimeout(birthDue, 0), !0);
       const hit = (e) => {
         const t = (window.LifeEvents && LifeEvents.HAPPY_HIT[e]) || 10;
         return Math.max(1, Math.round(t * (0.8 + 0.2 * Math.random())));

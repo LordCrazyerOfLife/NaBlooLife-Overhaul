@@ -2126,11 +2126,18 @@
         $t.fillRect(G, G, (H - 2) * G, (H - 2) * G),
         ($t.globalCompositeOperation = "destination-out"),
         l.forEach(({ c: t, eye: [a, o], range: n, half: l }) => {
-          const r = $t.createRadialGradient(a, o, 0, a, o, n);
-          r.addColorStop(0, "rgba(0,0,0,1)"),
-            r.addColorStop(0.75, "rgba(0,0,0,.85)"),
-            r.addColorStop(1, "rgba(0,0,0,.3)"),
-            ($t.fillStyle = r),
+          const _k = `${a},${o},${n}`;
+          let r = t._mg;
+          if (!r || t._mk !== _k || t._mctx !== $t) {
+            (r = $t.createRadialGradient(a, o, 0, a, o, n)),
+              r.addColorStop(0, "rgba(0,0,0,1)"),
+              r.addColorStop(0.75, "rgba(0,0,0,.85)"),
+              r.addColorStop(1, "rgba(0,0,0,.3)"),
+              (t._mg = r),
+              (t._mk = _k),
+              (t._mctx = $t);
+          }
+          ($t.fillStyle = r),
             ($t.shadowColor = "#000"),
             ($t.shadowBlur = 14),
             Mt($t, a, o, Q(t, e), l, n),
@@ -2198,12 +2205,19 @@
             c = Q(a, e),
             d = n && n.c === a ? "255,60,40" : "255,214,0";
           Ne.save(), (Ne.globalCompositeOperation = "lighter");
-          const f = Ne.createRadialGradient(l, r, 4, l, r, i);
+          const _ck = `${l},${r},${i},${d},${o ? 1 : 0}`;
+          let f = a._cg;
+          if (!f || a._ck !== _ck || a._cctx !== Ne) {
+            (f = Ne.createRadialGradient(l, r, 4, l, r, i)),
+              f.addColorStop(0, `rgba(${d},${o ? 0.55 : 0.18})`),
+              f.addColorStop(0.6, `rgba(${d},${o ? 0.2 : 0.06})`),
+              f.addColorStop(1, `rgba(${d},0)`),
+              (a._cg = f),
+              (a._ck = _ck),
+              (a._cctx = Ne);
+          }
           if (
-            (f.addColorStop(0, `rgba(${d},${o ? 0.55 : 0.18})`),
-            f.addColorStop(0.6, `rgba(${d},${o ? 0.2 : 0.06})`),
-            f.addColorStop(1, `rgba(${d},0)`),
-            (Ne.fillStyle = f),
+            ((Ne.fillStyle = f),
             Mt(Ne, l, r, c, s, i),
             Ne.fill(),
             (Ne.strokeStyle = `rgba(${d},${o ? 0.55 : 0.2})`),
@@ -2246,10 +2260,17 @@
           )
             return void (Xe.complete && Ne.drawImage(Xe, a.x * G + 5, a.y * G + 5, G - 10, G - 10));
           Ne.save(), (Ne.globalCompositeOperation = "lighter");
-          const u = Ne.createRadialGradient(l, r, 0, l, r, 22);
-          u.addColorStop(0, `rgba(${d},.9)`),
-            u.addColorStop(1, `rgba(${d},0)`),
-            (Ne.fillStyle = u),
+          const _gk = `${l},${r},${d}`;
+          let u = a._gg;
+          if (!u || a._gk !== _gk || a._gctx !== Ne) {
+            (u = Ne.createRadialGradient(l, r, 0, l, r, 22)),
+              u.addColorStop(0, `rgba(${d},.9)`),
+              u.addColorStop(1, `rgba(${d},0)`),
+              (a._gg = u),
+              (a._gk = _gk),
+              (a._gctx = Ne);
+          }
+          (Ne.fillStyle = u),
             Ne.fillRect(l - 22, r - 22, 44, 44),
             Ne.restore(),
             Ne.save(),
@@ -2487,16 +2508,20 @@
           (Ne.fillStyle = l),
           Ne.fillRect(0, 0, h, h);
       }
-      const g = document.getElementById("atTime");
-      (g.textContent = (r && !W) || d ? "" : `⏱ ${Math.ceil(t)}s`),
-        g.classList.toggle("hot", t <= 6),
-        (document.getElementById("atRoom").textContent = m.name);
+      const g = document.getElementById("atTime"),
+        _tt = (r && !W) || d ? "" : `⏱ ${Math.ceil(t)}s`,
+        _th = t <= 6;
+      g.textContent !== _tt && (g.textContent = _tt),
+        g.classList.contains("hot") !== _th && g.classList.toggle("hot", _th);
+      const _rm = document.getElementById("atRoom");
+      _rm.textContent !== m.name && (_rm.textContent = m.name);
       const M = document.getElementById("atGot");
       M.dataset.n !== String(u.length) &&
         ((M.dataset.n = u.length),
         (M.innerHTML = `<img src="${r ? b : a}" alt="" style="width:18px;height:18px;vertical-align:-3px;object-fit:contain"> ${u.length}`));
-      const x = document.getElementById("atMsg");
-      (x.textContent = E), (x.className = "at-msg" + (S ? " hot" : ""));
+      const x = document.getElementById("atMsg"),
+        _mc = "at-msg" + (S ? " hot" : "");
+      x.textContent !== E && (x.textContent = E), x.className !== _mc && (x.className = _mc);
     }
     let Rt = [],
       Tt = [];
@@ -2808,7 +2833,7 @@
         const e = document.getElementById("atTime");
         e.classList.remove("tick"), e.offsetWidth, e.classList.add("tick");
       }
-      xt();
+      document.hidden || xt();
     }, 33);
     function Ht(e) {
       if ($) return;
@@ -2850,7 +2875,7 @@
           );
       }
       const c = setInterval(() => {
-          De.isConnected && xt();
+          De.isConnected && !document.hidden && xt();
         }, 33),
         gcCaught = (reason) => {
           const G = window.FL_GUNCRIME;

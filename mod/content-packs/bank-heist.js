@@ -1891,8 +1891,10 @@ que el usuario diga "es mio" no cuenta.
       document.removeEventListener("keydown", g.onKey);
       return policeChoice(g, "front door");
     }
-    draw(g);
-    updateHud(g, t);
+    if (!document.hidden) {
+      draw(g);
+      updateHud(g, t);
+    }
   }
 
   function detection(g, t, dt) {
@@ -2646,10 +2648,14 @@ que el usuario diga "es mio" no cuenta.
       if (l.taken) continue;
       const cx = (l.x + 0.5) * TILE,
         cy = (l.y + 0.5) * TILE;
-      const glow = ctx.createRadialGradient(cx, cy, 2, cx, cy, 22);
-      glow.addColorStop(0, "rgba(255,216,74,.35)");
-      glow.addColorStop(1, "rgba(255,216,74,0)");
-      ctx.fillStyle = glow;
+      if (!l._glow || l._gctx !== ctx) {
+        const g0 = ctx.createRadialGradient(cx, cy, 2, cx, cy, 22);
+        g0.addColorStop(0, "rgba(255,216,74,.35)");
+        g0.addColorStop(1, "rgba(255,216,74,0)");
+        l._glow = g0;
+        l._gctx = ctx;
+      }
+      ctx.fillStyle = l._glow;
       ctx.beginPath(), ctx.arc(cx, cy, 22, 0, Math.PI * 2), ctx.fill();
       if (!blitFit(ctx, l.big ? SPR.cashCart : SPR.cash, cx, cy + 4, 34, 34)) {
         const stacks = l.big ? 3 : 1;
@@ -2722,7 +2728,7 @@ que el usuario diga "es mio" no cuenta.
         ang = c.track
           ? Math.atan2((g.p.y - c.y) * TILE, (g.p.x - c.x) * TILE)
           : c.base + c.amp * Math.sin(t * c.sp + c.ph);
-      if (!black && !a.legal) cone(ctx, cx, cy, ang, CAM_CONE, CAM_VIEW * TILE, "255,214,102");
+      if (!black && !a.legal) cone(ctx, cx, cy, ang, CAM_CONE, CAM_VIEW * TILE, "255,214,102", c);
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(ang);
@@ -2752,7 +2758,7 @@ que el usuario diga "es mio" no cuenta.
         ang = q.hunt
           ? Math.atan2((g.p.y - q.y) * TILE, (g.p.x - q.x) * TILE)
           : q.base + q.amp * Math.sin(t * q.sp + q.ph);
-      if (!black && !a.legal) cone(ctx, cx, cy, ang, GUARD_CONE, GUARD_VIEW * TILE, "255,220,120");
+      if (!black && !a.legal) cone(ctx, cx, cy, ang, GUARD_CONE, GUARD_VIEW * TILE, "255,220,120", q);
       const age = q.age || 36,
         look = lookFor(q, "m", age);
       drawChar(ctx, cx, cy, {
@@ -2820,11 +2826,18 @@ que el usuario diga "es mio" no cuenta.
 
     // overlays
     if (g.det > 0.02) {
-      const r = ctx.createRadialGradient(W / 2, W / 2, W * 0.2, W / 2, W / 2, W * 0.7);
-      r.addColorStop(0, "rgba(255,0,0,0)");
-      r.addColorStop(1, `rgba(200,0,0,${0.1 + g.det * 0.4})`);
-      ctx.fillStyle = r;
+      if (!g._detG || g._detCtx !== ctx) {
+        const r0 = ctx.createRadialGradient(W / 2, W / 2, W * 0.2, W / 2, W / 2, W * 0.7);
+        r0.addColorStop(0, "rgba(255,0,0,0)");
+        r0.addColorStop(1, "rgba(200,0,0,1)");
+        g._detG = r0;
+        g._detCtx = ctx;
+      }
+      ctx.save();
+      ctx.globalAlpha = 0.1 + g.det * 0.4;
+      ctx.fillStyle = g._detG;
       ctx.fillRect(0, 0, W, W);
+      ctx.restore();
     }
     if (g.alarm) {
       ctx.fillStyle = `rgba(255,0,0,${0.06 + 0.05 * Math.sin(t * 7)})`;
@@ -2902,10 +2915,24 @@ que el usuario diga "es mio" no cuenta.
     ctx.restore();
   }
 
-  function cone(ctx, cx, cy, ang, half, range, rgb) {
-    const grad = ctx.createRadialGradient(cx, cy, 6, cx, cy, range);
-    grad.addColorStop(0, `rgba(${rgb},.28)`);
-    grad.addColorStop(1, `rgba(${rgb},0)`);
+  function cone(ctx, cx, cy, ang, half, range, rgb, holder) {
+    let grad;
+    if (holder) {
+      const k = `${cx},${cy},${range},${rgb}`;
+      if (!holder._cg || holder._ck !== k || holder._cctx !== ctx) {
+        (grad = ctx.createRadialGradient(cx, cy, 6, cx, cy, range)),
+          grad.addColorStop(0, `rgba(${rgb},.28)`),
+          grad.addColorStop(1, `rgba(${rgb},0)`),
+          (holder._cg = grad),
+          (holder._ck = k),
+          (holder._cctx = ctx);
+      }
+      grad = holder._cg;
+    } else {
+      grad = ctx.createRadialGradient(cx, cy, 6, cx, cy, range);
+      grad.addColorStop(0, `rgba(${rgb},.28)`);
+      grad.addColorStop(1, `rgba(${rgb},0)`);
+    }
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.moveTo(cx, cy);
@@ -2929,19 +2956,22 @@ que el usuario diga "es mio" no cuenta.
     // The vault's silent alarm is a countdown, so show it: the player has to
     // know how long the clean exit lasts.
     const silent = !g.alarm && g.silentAt ? Math.max(0, Math.ceil(g.silentAt - t)) : 0;
-    d.time.textContent = g.alarm && g.policeAt
+    const cache = (g._hud ||= {});
+    const timeTxt = g.alarm && g.policeAt
       ? `🚔 ${Math.max(0, Math.ceil(g.policeAt - t))}s`
       : silent
         ? `⚠ ${silent}s`
         : fmtClock(t - g.startedAt);
-    d.time.classList.toggle(
-      "hot",
-      (g.alarm && g.policeAt && g.policeAt - t < 10) || (silent > 0 && silent <= 6),
-    );
-    d.room.textContent = g.area.name;
-    d.got.textContent = `${money(g.loot)} · 🎒${g.bag}/${g.bagCap} · 🔒${g.hostages}`;
-    d.det.style.width = `${Math.round(g.det * 100)}%`;
-    d.det.parentElement.style.opacity = g.det > 0.01 || g.alarm ? 1 : 0.35;
+    const hot = !!(g.alarm && g.policeAt && g.policeAt - t < 10) || (silent > 0 && silent <= 6);
+    if (cache.time !== timeTxt) (cache.time = timeTxt), (d.time.textContent = timeTxt);
+    if (cache.hot !== hot) (cache.hot = hot), d.time.classList.toggle("hot", hot);
+    if (cache.room !== g.area.name) (cache.room = g.area.name), (d.room.textContent = g.area.name);
+    const gotTxt = `${money(g.loot)} · 🎒${g.bag}/${g.bagCap} · 🔒${g.hostages}`;
+    if (cache.got !== gotTxt) (cache.got = gotTxt), (d.got.textContent = gotTxt);
+    const detW = Math.round(g.det * 100);
+    if (cache.det !== detW) (cache.det = detW), (d.det.style.width = `${detW}%`);
+    const detO = g.det > 0.01 || g.alarm ? 1 : 0.35;
+    if (cache.detO !== detO) (cache.detO = detO), (d.det.parentElement.style.opacity = detO);
   }
 
   // ---------------------------------------------------------------- police
