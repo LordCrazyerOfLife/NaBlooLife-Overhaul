@@ -10,6 +10,14 @@
   // id unico, date YYYY-MM-DD, title, icon (ruta bajo unsorted/), items: lineas "NEW:", "FIX:" o "CHANGE:"
   const UPDATES = [
     {
+      id: "2026-12-20-heist-perf-and-birth-fix", date: "2026-12-20", title: "Heist performance and birth fix", icon: "emoji/1f3e6.png",
+      items: [
+        "FIX: Bank Heist, Art Theft and Jewel Heist no longer lag when you enter a room. Guard and camera vision cones reuse cached gradients, the HUD only writes when a value changes, and drawing stops while the tab is hidden.",
+        "FIX: A baby that is due now arrives for both a female player and a male player's partner. The birth check runs on a capture listener, so it still fires if another age-up listener blocks the click.",
+        "FIX: The Android app now locks to portrait, and the iOS app only shows portrait.",
+      ],
+    },
+    {
       id: "2026-12-19-gun-crimes", date: "2026-12-19", title: "Gun Crimes", icon: "emoji/1f52b.png",
       items: [
         "NEW: Gun Crimes pack. Use the gun you carry from Gun Dealers in Burglary, Art Theft, Jewel Heist and Bank Heist.",

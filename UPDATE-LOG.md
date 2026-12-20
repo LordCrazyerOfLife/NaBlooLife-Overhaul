@@ -1,5 +1,13 @@
 Update log
 YOURLIFE — UPDATE LOG
+NaBlooLife · December 20, 2026 (Heist performance and birth fix)
+
+Faster heists and a birth fix that works for both genders.
+
++ FIX: Bank Heist, Art Theft and Jewel Heist no longer lag when you enter a room. Guard and camera vision cones reuse cached gradients, the HUD only writes when a value changes, and drawing stops while the tab is hidden.
++ FIX: A baby that is due now arrives for both a female player and a male player's partner. The birth check runs on a capture listener, so it still fires if another age-up listener blocks the click.
++ FIX: The Android app now locks to portrait, and the iOS app only shows portrait.
+
 NaBlooLife · December 19, 2026 (Gun Crimes)
 
 Use the guns you buy in the crime minigames, and face a court that adds your murders to the charge.
