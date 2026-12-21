@@ -1,0 +1,125 @@
+name: Offline bundle (www.zip)
+
+# Builds the whole game as www.zip and writes the version marker offline/update.json on every push to main.
+# The Android APK (and the iOS offline app) read the marker at launch, download www.zip in the background
+# and use the new copy on the next launch. After one online launch the game opens and plays without internet.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - "unsorted/_art-src/**"
+      - "unsorted/dev/**"
+      - "offline/**"
+      - "webview-app/**"
+      - ".github/workflows/offline-bundle.yml"
+      - ".github/workflows/webview-app.yml"
+      - ".github/workflows/webview-ipa.yml"
+      - ".github/workflows/build-all.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: offline-bundle-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Web bundle (www.zip)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Install the tools
+        run: |
+          set -euo pipefail
+          command -v zip >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq zip; }
+          (cd mobile && npm install --no-audit --no-fund)
+          # outside the repo: prepare-www copies the whole repo into mobile/www
+          mkdir -p "$RUNNER_TEMP/updater"
+          (cd "$RUNNER_TEMP/updater" && npm init -y >/dev/null && npm install --no-audit --no-fund --legacy-peer-deps @capgo/capacitor-updater@7.0.2)
+
+      # --webp is fine on iOS 14+. Do NOT pass --ogg: iOS WKWebView can't play Ogg Vorbis
+      - name: Build the game into mobile/www
+        working-directory: mobile
+        run: node prepare-www.mjs --webp
+
+      - name: Add the offline updater to the bundle
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/updater/node_modules/@capgo/capacitor-updater/dist/plugin.js" mobile/www/capgo-updater.js
+          cp webview-ios/bundle/updater-auto.js mobile/www/updater-auto.js
+          # silent auto-update inside the game page (the Android shell ignores these scripts)
+          cat > "$RUNNER_TEMP/inject.mjs" <<'EOF'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const f = "mobile/www/game.html";
+          let t = readFileSync(f, "utf8");
+          if (!t.includes("updater-auto.js")) {
+            t = t.replace(/<\/body>/i, '<script src="/updater-auto.js" defer></script></body>');
+            writeFileSync(f, t);
+          }
+          if (!readFileSync(f, "utf8").includes("updater-auto.js")) {
+            console.error("inject failed: no </body> in game.html");
+            process.exit(1);
+          }
+          console.log("updater-auto.js injected");
+          EOF
+          node "$RUNNER_TEMP/inject.mjs"
+          cat > mobile/www/index.html <<'EOF'
+          <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html,body{margin:0;height:100%;background:#1d3a6b}</style></head><body>
+          <script src="capgo-updater.js"></script>
+          <script>try{Capacitor.Plugins.CapacitorUpdater.notifyAppReady()}catch(e){try{capacitorCapacitorUpdater.CapacitorUpdater.notifyAppReady()}catch(e2){}}</script>
+          <script>location.replace("game.html")</script>
+          </body></html>
+          EOF
+          test -f mobile/www/game.html
+
+      - name: Zip the bundle
+        run: |
+          set -euo pipefail
+          rm -f mobile/www.zip
+          (cd mobile/www && zip -qr -1 ../www.zip . -x '.*' -x '*/.*')
+          ls -lh mobile/www.zip
+          test -f mobile/www/game.html
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: nabloolife-www
+          path: mobile/www.zip
+          retention-days: 14
+          compression-level: 0
+
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view latest >/dev/null 2>&1 || gh release create latest --prerelease --target "$GITHUB_SHA" \
+            --title "Latest build" --notes "Newest automatic build of main." || true
+          gh release upload latest mobile/www.zip --clobber
+
+      # the apps read this file to know when the web changed
+      - name: Publish the version marker on the site
+        run: |
+          set -euo pipefail
+          mkdir -p offline
+          printf '{"version":"3.0.%s","url":"https://github.com/%s/releases/download/latest/www.zip"}\n' \
+            "${{ github.run_number }}" "$GITHUB_REPOSITORY" > offline/update.json
+          cat offline/update.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add offline/update.json
+          if git diff --cached --quiet; then
+            echo "version unchanged"
+            exit 0
+          fi
+          git commit -q -m "Offline bundle version 3.0.${{ github.run_number }}"
+          git pull --rebase --quiet origin main
+          git push origin HEAD:main

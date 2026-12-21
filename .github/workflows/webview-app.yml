@@ -1,12 +1,16 @@
 name: WebView APK + IPA (light shells)
 
-# Two tiny apps (< 20 MB each): they only hold a WebView and open
-# https://www.nabloolife.com/index.html?app=1. The game's own Offline Mode (service worker) then
-# downloads its packs in the background, most important files first (game code, then translated
-# event text, then images, then sounds) and Offline Mode shows how much is saved on the device.
+# Two tiny apps (< 20 MB each): they only hold a WebView.
 #
-# - APK: signed with the sideload key in webview-app/android/nabloolife.jks (installable directly).
-# - IPA: unsigned; install it with Sideloadly, AltStore or TrollStore, which sign it with your Apple ID.
+# - APK: shows a launcher stored only in the APK (assets/launcher, served at /__launcher/index.html).
+#   On every launch it reads offline/update.json; when the web changed (new version from the "Offline
+#   bundle" workflow), it downloads www.zip in the background and extracts it on the device. The next
+#   launch serves the game from that copy, so the app updates itself without reinstalling and opens
+#   and plays without internet. The launcher ENTER opens /game.html?local=1. Offline Mode (service
+#   worker) is not needed there. Signed with the sideload key in webview-app/android/nabloolife.jks.
+# - IPA: unsigned; opens https://www.nabloolife.com/index.html?app=1 and uses Offline Mode (service
+#   worker) with the same prioritized background download. Install it with Sideloadly, AltStore or
+#   TrollStore, which sign it with your Apple ID.
 on:
   workflow_dispatch:
   push:
@@ -67,6 +71,9 @@ jobs:
           gh release view latest >/dev/null 2>&1 || gh release create latest --prerelease --target "$GITHUB_SHA" \
             --title "Latest build" --notes "Newest automatic build of main." || true
           gh release upload latest dist/NaBlooLife-webview.apk --clobber
+          # same file under the short name, so the main APK link also gets the auto-updating offline app
+          cp dist/NaBlooLife-webview.apk dist/NaBlooLife.apk
+          gh release upload latest dist/NaBlooLife.apk --clobber
 
   ios:
     name: WebView IPA (unsigned)

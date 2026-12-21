@@ -1,25 +1,72 @@
 package com.nabloolife.webview;
 
 import android.app.Activity;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.MimeTypeMap;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-// Light WebView shell (~1 MB APK): it only opens the live game.
-// The game's own Offline Mode (service worker) downloads the packs in the background,
-// code first and images/sounds later, and shows the progress in Offline Mode.
+import org.json.JSONObject;
+
+import java.io.BufferedInputStream;
+import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
+
+// Light WebView shell (~1 MB APK) with automatic updates and offline play.
+// On every launch it reads offline/update.json on main. When the version changed, it downloads www.zip
+// (the whole game) in the background and extracts it into the app storage. The next launch serves the
+// game from that copy, so it works without internet. If there is no copy yet, the live site opens while
+// the copy downloads in the background. No reinstall is needed when the web changes.
 public class MainActivity extends Activity {
-    private static final String START_URL = "https://www.nabloolife.com/index.html?app=1";
+    private static final String HOST = "www.nabloolife.com";
+    // The launcher lives only inside the APK (assets/launcher) and is served on the game origin
+    // so the saves stay in the same place. ENTER navigates to /game.html?local=1.
+    private static final String LAUNCHER_DIR = "/__launcher/";
+    private static final String START_URL = "https://www.nabloolife.com/__launcher/index.html?local=1";
+    private static final String MARKER_URL =
+            "https://raw.githubusercontent.com/LordCrazyerOfLife/NaBlooLife-Overhaul/main/offline/update.json";
+    private static final String FALLBACK_ZIP =
+            "https://github.com/LordCrazyerOfLife/NaBlooLife-Overhaul/releases/download/latest/www.zip";
+
     private WebView web;
+    private File bundleDir;
+    private File wwwDir;
+    private boolean useLocal;
+    private final AtomicBoolean syncing = new AtomicBoolean(false);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+
+        bundleDir = new File(getFilesDir(), "bundle");
+        wwwDir = new File(bundleDir, "www");
+        useLocal = hasBundle();
+
         web = new WebView(this);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -31,15 +78,360 @@ public class MainActivity extends Activity {
         s.setDisplayZoomControls(false);
         s.setAllowFileAccess(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                if (request == null || request.getUrl() == null) return null;
+                Uri u = request.getUrl();
+                String host = u.getHost();
+                String path = u.getPath();
+                if (path != null && path.startsWith(LAUNCHER_DIR) && host != null
+                        && (host.equals(HOST) || host.equals("nabloolife.com"))) {
+                    String name = path.substring(LAUNCHER_DIR.length());
+                    if (name.equals("status.json")) return statusJson();
+                    WebResourceResponse asset = serveAsset(name);
+                    if (asset != null) return asset;
+                }
+                if (!useLocal) return null;
+                return serveLocal(u);
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                if (!hasBundle()) startSync();
+            }
+        });
         web.setWebChromeClient(new WebChromeClient());
         setContentView(web);
         immersive();
+
         if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
-            web.loadUrl(START_URL);
+            if (useLocal || isOnline()) {
+                web.loadUrl(START_URL);
+            } else {
+                web.loadDataWithBaseURL(
+                        "https://" + HOST + "/", offlinePage(), "text/html", "utf-8", null);
+            }
+        }
+        startSync();
+    }
+
+    // ------------------------------------------------------------ launcher (APK assets)
+    // Serves a launcher file from assets/launcher; only plain names are accepted.
+    private WebResourceResponse serveAsset(String name) {
+        if (name == null || name.length() == 0 || name.length() > 64) return null;
+        for (int i = 0; i < name.length(); i++) {
+            char c = name.charAt(i);
+            boolean ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')
+                    || c == '.' || c == '-' || c == '_';
+            if (!ok) return null;
+        }
+        try {
+            InputStream in = getAssets().open("launcher/" + name);
+            String mime = mimeOf(name);
+            String enc = isTextMime(mime) ? "utf-8" : null;
+            Map<String, String> headers = new HashMap<String, String>();
+            headers.put("Cache-Control", "no-cache");
+            return new WebResourceResponse(mime, enc, 200, "OK", headers, in);
+        } catch (IOException e) {
+            return null;
         }
     }
 
+    // Installed copy for the launcher: version of the downloaded bundle and whether it exists.
+    private WebResourceResponse statusJson() {
+        try {
+            String version = readVersion().replace("\\", "").replace("\"", "");
+            boolean local = hasBundle();
+            String json = "{\"version\":\"" + version + "\",\"local\":" + (local ? "true" : "false") + "}";
+            Map<String, String> headers = new HashMap<String, String>();
+            headers.put("Cache-Control", "no-cache");
+            return new WebResourceResponse("application/json", "utf-8", 200, "OK", headers,
+                    new java.io.ByteArrayInputStream(json.getBytes("UTF-8")));
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    // ------------------------------------------------------------ local copy
+    private boolean hasBundle() {
+        return wwwDir != null && new File(wwwDir, "game.html").isFile();
+    }
+
+    // Serves a downloaded game file for www.nabloolife.com; anything else goes to the network.
+    private WebResourceResponse serveLocal(Uri u) {
+        String host = u.getHost();
+        if (host == null || (!host.equals(HOST) && !host.equals("nabloolife.com"))) return null;
+        String path = u.getPath();
+        if (path == null || path.length() == 0 || path.equals("/")) path = "/index.html";
+        if (path.contains("..")) return null;
+        String rel = path.startsWith("/") ? path.substring(1) : path;
+        File f = new File(wwwDir, rel);
+        try {
+            String base = wwwDir.getCanonicalPath();
+            String fp = f.getCanonicalPath();
+            if (!fp.startsWith(base + File.separator)) return null;
+        } catch (IOException e) {
+            return null;
+        }
+        if (!f.isFile()) return null;
+        try {
+            FileInputStream in = new FileInputStream(f);
+            String mime = mimeOf(rel);
+            String enc = isTextMime(mime) ? "utf-8" : null;
+            Map<String, String> headers = new HashMap<String, String>();
+            headers.put("Cache-Control", "no-cache");
+            return new WebResourceResponse(mime, enc, 200, "OK", headers, in);
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    private static String mimeOf(String name) {
+        int i = name.lastIndexOf('.');
+        String ext = i >= 0 ? name.substring(i + 1).toLowerCase(Locale.US) : "";
+        if (ext.equals("webp")) return "image/webp";
+        if (ext.equals("webmanifest")) return "application/manifest+json";
+        if (ext.equals("js") || ext.equals("mjs")) return "application/javascript";
+        if (ext.equals("json")) return "application/json";
+        if (ext.equals("wav")) return "audio/wav";
+        if (ext.equals("ogg") || ext.equals("opus")) return "audio/ogg";
+        if (ext.equals("mp3")) return "audio/mpeg";
+        if (ext.equals("woff2")) return "font/woff2";
+        if (ext.equals("svg")) return "image/svg+xml";
+        String m = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
+        return m != null ? m : "application/octet-stream";
+    }
+
+    private static boolean isTextMime(String m) {
+        return m.startsWith("text/")
+                || m.equals("application/javascript")
+                || m.equals("application/json")
+                || m.equals("application/manifest+json")
+                || m.equals("image/svg+xml");
+    }
+
+    // ------------------------------------------------------------ auto-update
+    private void startSync() {
+        if (!syncing.compareAndSet(false, true)) return;
+        Thread t = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    syncBundle();
+                } catch (Exception e) {
+                    // no connection or interrupted: keep the current copy and try again on the next launch
+                } finally {
+                    syncing.set(false);
+                }
+            }
+        }, "bundle-sync");
+        t.setDaemon(true);
+        t.start();
+    }
+
+    private void syncBundle() {
+        if (!bundleDir.exists()) bundleDir.mkdirs();
+        String local = readVersion();
+        String version;
+        String url = FALLBACK_ZIP;
+        try {
+            JSONObject m = readMarker();
+            version = m.optString("version", "");
+            String u = m.optString("url", "");
+            if (u.length() > 0) url = u;
+        } catch (Exception e) {
+            // offline or marker unreachable: the downloaded copy (if any) stays in use
+            return;
+        }
+        if (hasBundle() && version.length() > 0 && version.equals(local)) return;
+        if (version.length() == 0) version = "3.0." + (System.currentTimeMillis() / 1000L);
+
+        File next = new File(bundleDir, "www.next");
+        deleteTree(next);
+        boolean done = false;
+        HttpURLConnection conn = null;
+        InputStream in = null;
+        try {
+            conn = open(url);
+            if (!next.exists()) next.mkdirs();
+            in = new BufferedInputStream(conn.getInputStream(), 65536);
+            unzip(in, next);
+            done = new File(next, "game.html").isFile();
+        } catch (Exception e) {
+            done = false;
+        } finally {
+            try {
+                if (in != null) in.close();
+            } catch (IOException ignored) {
+            }
+            if (conn != null) conn.disconnect();
+        }
+        if (!done) {
+            deleteTree(next);
+            return;
+        }
+
+        // swap the old copy for the new one; useLocal is fixed for this session, so the new copy is used next launch
+        File old = new File(bundleDir, "www.old");
+        deleteTree(old);
+        if (wwwDir.exists() && !wwwDir.renameTo(old)) deleteTree(wwwDir);
+        if (!next.renameTo(wwwDir)) {
+            if (old.exists()) old.renameTo(wwwDir);
+            deleteTree(next);
+            return;
+        }
+        deleteTree(old);
+        writeVersion(version);
+    }
+
+    private JSONObject readMarker() throws Exception {
+        HttpURLConnection c = null;
+        InputStream in = null;
+        try {
+            c = open(MARKER_URL + "?t=" + System.currentTimeMillis());
+            in = c.getInputStream();
+            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            byte[] buf = new byte[4096];
+            int n;
+            while ((n = in.read(buf)) > 0 && bo.size() < 16384) bo.write(buf, 0, n);
+            return new JSONObject(new String(bo.toByteArray(), "UTF-8"));
+        } finally {
+            try {
+                if (in != null) in.close();
+            } catch (IOException ignored) {
+            }
+            if (c != null) c.disconnect();
+        }
+    }
+
+    // GET that follows redirects (the release download goes through several of them)
+    private static HttpURLConnection open(String url) throws IOException {
+        String u = url;
+        for (int hop = 0; hop < 8; hop++) {
+            HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
+            c.setConnectTimeout(20000);
+            c.setReadTimeout(45000);
+            c.setRequestProperty("User-Agent", "NaBlooLife-Android");
+            c.setInstanceFollowRedirects(false);
+            int code = c.getResponseCode();
+            if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
+                String loc = c.getHeaderField("Location");
+                c.disconnect();
+                if (loc == null) throw new IOException("redirect without location");
+                u = new URL(new URL(u), loc).toString();
+                continue;
+            }
+            if (code != 200) {
+                c.disconnect();
+                throw new IOException("HTTP " + code);
+            }
+            return c;
+        }
+        throw new IOException("too many redirects");
+    }
+
+    // Extracts the game zip straight from the download stream (no big zip file on the device)
+    private static void unzip(InputStream raw, File dest) throws IOException {
+        String base = dest.getCanonicalPath();
+        ZipInputStream zin = new ZipInputStream(raw);
+        byte[] buf = new byte[65536];
+        ZipEntry e;
+        while ((e = zin.getNextEntry()) != null) {
+            String name = e.getName().replace('\\', '/');
+            if (name.length() == 0 || name.startsWith("/") || name.contains("..")) continue;
+            File out = new File(dest, name);
+            String p = out.getCanonicalPath();
+            if (!p.equals(base) && !p.startsWith(base + File.separator)) continue;
+            if (e.isDirectory()) {
+                out.mkdirs();
+                continue;
+            }
+            File parent = out.getParentFile();
+            if (parent != null && !parent.exists()) parent.mkdirs();
+            FileOutputStream fos = new FileOutputStream(out);
+            try {
+                int n;
+                while ((n = zin.read(buf)) > 0) fos.write(buf, 0, n);
+            } finally {
+                fos.close();
+            }
+        }
+    }
+
+    private String readVersion() {
+        File f = new File(bundleDir, "version.txt");
+        if (!f.isFile()) return "";
+        BufferedReader r = null;
+        try {
+            r = new BufferedReader(new InputStreamReader(new FileInputStream(f), "UTF-8"));
+            String line = r.readLine();
+            return line == null ? "" : line.trim();
+        } catch (IOException e) {
+            return "";
+        } finally {
+            try {
+                if (r != null) r.close();
+            } catch (IOException ignored) {
+            }
+        }
+    }
+
+    private void writeVersion(String version) {
+        File tmp = new File(bundleDir, "version.tmp");
+        File dst = new File(bundleDir, "version.txt");
+        FileOutputStream out = null;
+        try {
+            out = new FileOutputStream(tmp);
+            out.write((version + "\n").getBytes("UTF-8"));
+            out.getFD().sync();
+            out.close();
+            out = null;
+            if (dst.exists()) dst.delete();
+            tmp.renameTo(dst);
+        } catch (IOException e) {
+            // the worst case is downloading the same version again on the next launch
+        } finally {
+            try {
+                if (out != null) out.close();
+            } catch (IOException ignored) {
+            }
+        }
+    }
+
+    private static void deleteTree(File f) {
+        if (f == null || !f.exists()) return;
+        File[] kids = f.listFiles();
+        if (kids != null) for (File k : kids) deleteTree(k);
+        f.delete();
+    }
+
+    @SuppressWarnings("deprecation")
+    private boolean isOnline() {
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm == null) return true;
+            NetworkInfo ni = cm.getActiveNetworkInfo();
+            return ni != null && ni.isConnected();
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
+    private static String offlinePage() {
+        return "<!doctype html><html><head><meta charset=\"utf-8\">"
+                + "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">"
+                + "<style>html,body{margin:0;height:100%;background:#1d3a6b;color:#fff;"
+                + "font:700 16px/1.45 system-ui,sans-serif}body{display:flex;align-items:center;"
+                + "justify-content:center;text-align:center;padding:24px;box-sizing:border-box}"
+                + "a{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:12px;"
+                + "background:#33b249;color:#fff;text-decoration:none}</style></head><body><div>"
+                + "<h2>NaBlooLife</h2><p>Connect to the internet once. The app downloads the game and "
+                + "keeps it on this device. After that it opens without internet.</p>"
+                + "<a href=\"" + START_URL + "\">Retry</a></div></body></html>";
+    }
+
+    // ------------------------------------------------------------ window
     private void immersive() {
         View v = getWindow().getDecorView();
         v.setSystemUiVisibility(
