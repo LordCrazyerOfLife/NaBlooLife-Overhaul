@@ -10,6 +10,17 @@
   // id unico, date YYYY-MM-DD, title, icon (ruta bajo unsorted/), items: lineas "NEW:", "FIX:" o "CHANGE:"
   const UPDATES = [
     {
+      id: "2026-12-21-export-import-saves-wedding-screen-ratio", date: "2026-12-21", title: "Export, import, saves, birth and screen ratio fixes", icon: "emoji/1f4be.png",
+      items: [
+        "FIX: Export Save no longer fails with 'Could not read the save'. Saves with linked people (spouse, family) are written to a safe JSON file.",
+        "FIX: Imported saves now show the real name, age, money and look from the save, and sets like the events you have seen are restored.",
+        "FIX: Saved lives in My Lives and Export refresh their age, name and look when the life loads.",
+        "FIX: A due baby is queued once, arrives on the Baby card for both genders, and is not lost or doubled when other popups are open or on reload.",
+        "FIX: Children no longer get wedding invitations from Living World, and under-18 lovers no longer show Propose, Wedding or Elope rows.",
+        "FIX: Display Fix no longer shrinks the phone to 85%, so the game fills the screen with the correct ratio.",
+      ],
+    },
+    {
       id: "2026-12-20-heist-perf-and-birth-fix", date: "2026-12-20", title: "Heist performance and birth fix", icon: "emoji/1f3e6.png",
       items: [
         "FIX: Bank Heist, Art Theft and Jewel Heist no longer lag when you enter a room. Guard and camera vision cones reuse cached gradients, the HUD only writes when a value changes, and drawing stops while the tab is hidden.",

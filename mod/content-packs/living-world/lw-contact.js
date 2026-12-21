@@ -119,9 +119,9 @@
   function newsCards(news, max) {
     const out = [];
     for (const e of news || []) {
-      if (!e.r || out.length >= max) continue;
+      if (!e.r || out.length >= max || state.age < 14) continue;
       const r = e.r;
-      if (e.id === "wed" && ["sibling", "relative", "friend"].includes(r.group)) {
+      if (e.id === "wed" && r.age >= 18 && ["sibling", "relative", "friend"].includes(r.group)) {
         const gift = rand(80, 400);
         out.push(() => card(r.p, { tag: "Wedding", icon: "emoji/1f48d.png", title: `${r.name}'s wedding`, lead: `${cap(ref(r))} is getting married and invites you to the wedding.`, rows: [["Gift", usd(gift)]], choices: [[`Attend (${usd(gift)} gift)`, () => { pay(gift); const o = pick([{ t: "It was beautiful. You cried during the vows.", r: 9, h: 6 }, { t: "The dancing went on until sunrise.", r: 8, h: 7 }, { t: "An uncle gave a very long, very embarrassing toast.", r: 6, h: 4 }]); rel(r.p, o.r); stat({ Happiness: o.h }); seen(r.p); remember(r.p, "wedding", "went to their wedding", 4); say(`I went to ${ref(r)}'s wedding.`); journal(`Went to ${ref(r)}'s wedding. ${o.t}`, "family", { fav: 1 }); notice("The wedding", o.t, null, true); }], ["Send a card instead", go(r, "", { rel: -4, log: `I skipped ${ref(r)}'s wedding.` })]] }));
       } else if (e.id === "baby" && ["sibling", "relative", "friend"].includes(r.group)) {

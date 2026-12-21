@@ -24,8 +24,8 @@
       id: "displayfix",
       name: "Display Fix (Scale + Safe Area)",
       icon: "emoji/1f4cf.png",
-      src: "../mod/verified-mods/displayfix.js?v=2",
-      desc: "Shrinks the whole phone screen down (default 85%, edit --ui-scale in game.html's style block to adjust). Turning this off takes effect the next time NaBlooLife loads. The notch / status-bar safe-area bar is always on now, built into the page itself.",
+      src: "../mod/verified-mods/displayfix.js?v=3",
+      desc: "Keeps the phone at the real screen size (100% scale) so the screen ratio matches the device. The notch / status-bar safe-area bar is built into the page itself.",
     },
   ];
 

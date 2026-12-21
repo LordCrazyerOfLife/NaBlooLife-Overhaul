@@ -1,5 +1,16 @@
 Update log
 YOURLIFE — UPDATE LOG
+NaBlooLife · December 21, 2026 (Export, import, saves, birth and screen ratio fixes)
+
+Export and import work again, saves show the right data, due babies arrive and the screen keeps its real ratio.
+
++ FIX: Export Save no longer fails with "Could not read the save". Linked people (spouse, family) are written to a safe JSON file.
++ FIX: Imported saves take name, age, money and look from the save itself, and sets like seen events are restored.
++ FIX: My Lives and Export refresh age, name and look when the life loads.
++ FIX: A due baby is queued once and arrives on the Baby card for both genders. A double click, other popups or a reload do not lose or double the baby.
++ FIX: Living World no longer sends wedding invitations to children, and under-18 lovers no longer show Propose, Wedding or Elope.
++ FIX: Display Fix no longer shrinks the phone to 85%, so the game fills the screen with the correct ratio.
+
 NaBlooLife · December 20, 2026 (Heist performance and birth fix)
 
 Faster heists and a birth fix that works for both genders.

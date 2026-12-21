@@ -309,7 +309,7 @@
       name: "Living World",
       icon: "emoji/1f310.png",
       src: "../mod/content-packs/living-world/lw-social.js?v=1",
-      deps: ["../mod/content-packs/living-world/lw-core.js?v=1", "../mod/content-packs/living-world/lw-lives.js?v=1", "../mod/content-packs/living-world/lw-contact.js?v=2"],
+      deps: ["../mod/content-packs/living-world/lw-core.js?v=1", "../mod/content-packs/living-world/lw-lives.js?v=1", "../mod/content-packs/living-world/lw-contact.js?v=3"],
       desc: "Your family, partner and friends live on their own: every birthday you hear about their jobs, businesses, moves abroad, weddings, babies, school and crushes, trips, fame, money trouble, feuds and reconciliations. They also reach out to you (calls, visits, dinners, favors, dates, arguments, apologies, weddings, reunions, trips, help from a famous relative's name) depending on personality, mood and the memories you share. Spend Time All now plans a real outing (dinner, movie night, picnic, road trip, camping...) with a story that depends on who comes. Main Menu > Life Journal keeps everything that happened, plus a list of famous relatives.",
     },
     {
@@ -494,7 +494,7 @@
       id: "settings-hub",
       name: "Save & System Settings",
       icon: "ui/gear.png",
-      src: "../mod/content-packs/settings-hub.js?v=4",
+      src: "../mod/content-packs/settings-hub.js?v=5",
       desc: "Main Menu > Save & System: manual save, autosave on/off and frequency, save slots, rename, backup, export/import JSON, delete with confirmation, reset settings, storage info, performance and appearance options.",
     },
     {

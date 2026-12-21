@@ -1518,6 +1518,7 @@
         );
       }
       function babyCard(e) {
+        if (state.dead || !state.babies || state.babies.indexOf(e) < 0) return void queuedBabies.delete(e);
         const t = chance(0.5) ? "m" : "f",
           a = randomLook(t, 0),
           o = "f" === t ? "girl" : "boy",
@@ -1540,6 +1541,7 @@
             document.getElementById("bbName").value = uname(t);
           }),
           (document.getElementById("bbGo").onclick = () => {
+            if (state.dead || (state.babies || []).indexOf(e) < 0) return void (evWrap.classList.remove("open"), queuedBabies.delete(e));
             const n =
                 (document.getElementById("bbName").value || "")
                   .replace(/[<>"&]/g, "")
@@ -1562,7 +1564,7 @@
             state.family.push(r);
             // [fix] the due baby stays in state.babies until it is named, so a reload cannot lose it
             const bi = (state.babies || []).indexOf(e);
-            bi >= 0 && state.babies.splice(bi, 1);
+            bi >= 0 && state.babies.splice(bi, 1), queuedBabies.delete(e);
             play("baby"),
               say(`I became the ${"f" === PG() ? "mother" : "father"} of a baby ${o} named ${n} ${s}.`);
             const i = state.royal,
@@ -1643,13 +1645,15 @@
       }
       // [fix] a due baby is only removed from state.babies when its card is done, so a reload, a
       // closed tab or a long popup queue can never drop the baby without the Baby card.
+      const queuedBabies = new WeakMap();
       const dropBaby = (e) => {
+        queuedBabies.delete(e);
         const i = (state.babies || []).indexOf(e);
         i >= 0 && state.babies.splice(i, 1);
       };
       const birthDue = () => {
         if (state.dead || !state.babies || !state.babies.length) return;
-        const due = state.babies.filter((e) => e.due <= state.age);
+        const due = state.babies.filter((e) => e.due <= state.age && queuedBabies.get(e) !== state.age);
         due.forEach((e) => {
           if (e.adopt) {
             dropBaby(e);
@@ -1679,6 +1683,7 @@
                 );
             });
           } else if (e.keep) {
+            queuedBabies.set(e, state.age);
             if (chance(0.08)) queuePopup(() => (dropBaby(e), miscarriageCard(e)), !0);
             else queuePopup(() => babyCard(e), !0);
           } else {
@@ -1693,6 +1698,7 @@
       // blocking ageBtn listener) and defer it, so the age-up still delivers due babies
       // whoever else handles or swallows the click.
       document.getElementById("ageBtn").addEventListener("click", () => setTimeout(birthDue, 0), !0);
+      window.addEventListener("bl-life-ready", () => setTimeout(() => { try { birthDue(); } catch {} }, 900));
       const hit = (e) => {
         const t = (window.LifeEvents && LifeEvents.HAPPY_HIT[e]) || 10;
         return Math.max(1, Math.round(t * (0.8 + 0.2 * Math.random())));

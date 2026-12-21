@@ -1025,8 +1025,8 @@
     } else
       n.bride
         ? s.push(
-            ["wedding", t, "Wedding", "Plan your wedding", () => w(n)],
-            ["elope", "love/bride.png", "Elope", `Elope with ${i.him}`, () => k(n)],
+            ...(state.age >= 18 && loverAge(n) >= 18 ? [["wedding", t, "Wedding", "Plan your wedding", () => w(n)]] : []),
+            ...(state.age >= 18 && loverAge(n) >= 18 ? [["elope", "love/bride.png", "Elope", `Elope with ${i.him}`, () => k(n)]] : []),
             [
               "calloff",
               "love/exes.png",
@@ -1048,7 +1048,7 @@
                 })(n),
             ],
           )
-        : n.main && s.push(["propose", e, "Propose", `Propose to ${i.him}`, () => b(n)]);
+        : n.main && state.age >= 18 && loverAge(n) >= 18 && s.push(["propose", e, "Propose", `Propose to ${i.him}`, () => b(n)]);
     return (
       (n.main || n.married) &&
         state.age >= 18 &&

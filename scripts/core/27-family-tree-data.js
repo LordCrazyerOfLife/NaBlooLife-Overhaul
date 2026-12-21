@@ -276,6 +276,17 @@
           applyTheme(liveTheme()),
           jailUI(),
           (lifeLive = !0),
+          (() => {
+            try {
+              const idx = livesIndex(),
+                cur = idx.find((e) => e.id === state.lifeId),
+                fresh = lifeSummary(),
+                keep = cur && cur.savedAt;
+              if (cur) Object.assign(cur, fresh), (cur.savedAt = keep || fresh.savedAt);
+              else idx.unshift(fresh);
+              setLivesIndex(idx);
+            } catch {}
+          })(),
           window.dispatchEvent(new Event("bl-life-ready"));
       }
       RESUME_ID &&

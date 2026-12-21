@@ -1,6 +1,7 @@
 (function () {
-  // Change this to taste: 1 = no change, 0.85 = 15% smaller, 0.75 = 25% smaller, etc.
-  var SCALE = 0.85;
+  // 1 = real screen size (matches the device aspect ratio). Keep it at 1: the game's own CSS
+  // already fills the visible viewport and adds the notch / status-bar safe area.
+  var SCALE = 1;
 
   function boot() {
     if (!document.body) {
@@ -16,7 +17,7 @@
   }
 
   function addScaleStyle() {
-    if (document.getElementById("uiScaleStyle")) return; // already injected
+    if (SCALE === 1 || document.getElementById("uiScaleStyle")) return; // already injected / no scaling
 
     var style = document.createElement("style");
     style.id = "uiScaleStyle";
@@ -32,7 +33,7 @@
       ":root { --ui-scale: " +
       SCALE +
       "; }" +
-      ".phone {" +
+      "html:not(.pc) .phone {" +
       "zoom: var(--ui-scale) !important;" +
       "width: calc(100vw / var(--ui-scale)) !important;" +
       "max-width: none !important;" +

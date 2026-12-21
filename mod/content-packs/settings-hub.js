@@ -678,15 +678,98 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
     bind(map);
     sList.scrollTop = 0;
   }
+  function safeJson(root) {
+    const stack = [];
+    const walk = (v) => {
+      if (v === null || typeof v !== "object") return typeof v === "function" ? void 0 : v;
+      if (v instanceof Date) return v;
+      if (typeof Node !== "undefined" && v instanceof Node) return void 0;
+      if (stack.includes(v)) return void 0;
+      if (v instanceof Set) {
+        const arr = [];
+        stack.push(v);
+        for (const x of v) arr.push(walk(x));
+        stack.pop();
+        return { __flSet: arr };
+      }
+      if (v instanceof Map) {
+        const arr = [];
+        stack.push(v);
+        for (const [k, val] of v) arr.push([walk(k), walk(val)]);
+        stack.pop();
+        return { __flMap: arr };
+      }
+      if (Array.isArray(v)) {
+        const a = [];
+        stack.push(v);
+        for (const x of v) {
+          const d = walk(x);
+          a.push(d === void 0 ? null : d);
+        }
+        stack.pop();
+        return a;
+      }
+      const c = {};
+      stack.push(v);
+      for (const k of Object.keys(v)) {
+        const d = walk(v[k]);
+        if (d !== void 0) c[k] = d;
+      }
+      stack.pop();
+      return c;
+    };
+    return JSON.stringify(walk(root));
+  }
+  function reviveSpecial(v) {
+    if (Array.isArray(v)) {
+      for (let i = 0; i < v.length; i++) v[i] = reviveSpecial(v[i]);
+      return v;
+    }
+    if (!v || typeof v !== "object") return v;
+    if (Array.isArray(v.__flSet)) {
+      const s = new Set(),
+        arr = v.__flSet;
+      delete v.__flSet;
+      arr.forEach((x) => s.add(reviveSpecial(x)));
+      return s;
+    }
+    if (Array.isArray(v.__flMap)) {
+      const m = new Map(),
+        arr = v.__flMap;
+      delete v.__flMap;
+      arr.forEach(([k, val]) => m.set(reviveSpecial(k), reviveSpecial(val)));
+      return m;
+    }
+    for (const k of Object.keys(v)) v[k] = reviveSpecial(v[k]);
+    return v;
+  }
+  function summaryFrom(st, surname, prev) {
+    const p = prev && typeof prev === "object" ? prev : {},
+      look = st.look && typeof st.look === "object" ? st.look : p.look || {};
+    return {
+      id: st.lifeId || p.id,
+      first: st.first != null ? st.first : p.first,
+      last: surname || st.last || p.last || "",
+      g: st.gender || st.birthGender || p.g || "m",
+      age: typeof st.age === "number" ? st.age : p.age,
+      country: st.country || p.country,
+      look: { skin: look.skin, eyes: look.eyes, hair: look.hair, seed: look.seed, beard: look.beard || 0 },
+      dead: !!st.dead,
+      born: st.birthYear != null ? st.birthYear : p.born,
+      money: st.money != null ? st.money : p.money,
+      savedAt: p.savedAt || Date.now(),
+    };
+  }
   function exportLife(id) {
     const S = F();
     if (!S) return;
     S.dbDo("readonly", (st) => st.get(id))
       .then((rec) => {
         if (!rec || !rec.state) return notify("Not Found", "That life is not saved on this device.");
+        rec.summary = summaryFrom(rec.state, rec.surname, rec.summary);
         const data = { app: "NaBlooLife", kind: "life-save", version: 1, exportedAt: Date.now(), record: rec };
         const name = liveName(rec.summary || { first: rec.state.first, last: rec.surname }).replace(/[^\w-]+/g, "_");
-        const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+        const blob = new Blob([safeJson(data)], { type: "application/json" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
         a.download = `nabloolife-${name || "save"}.json`;
@@ -736,8 +819,9 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
       return notify("Import Failed", "That file does not contain a saved life.");
     const newId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     rec.id = newId;
+    reviveSpecial(rec.state);
     rec.state.lifeId = newId;
-    const sum = rec.summary && typeof rec.summary === "object" ? { ...rec.summary } : {};
+    const sum = summaryFrom(rec.state, rec.surname, rec.summary);
     sum.id = newId;
     sum.dead = !!rec.state.dead;
     ["first", "last", "age", "g", "country", "born", "money"].forEach((k) => {
