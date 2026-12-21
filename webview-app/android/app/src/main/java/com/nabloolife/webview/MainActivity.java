@@ -9,6 +9,8 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.MimeTypeMap;
+import android.webkit.ServiceWorkerClient;
+import android.webkit.ServiceWorkerController;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -67,6 +69,18 @@ public class MainActivity extends Activity {
         wwwDir = new File(bundleDir, "www");
         useLocal = hasBundle();
 
+        // Requests made from a service worker do not reach WebViewClient.shouldInterceptRequest on Android.
+        // Route them through the same handler so the launcher and the local copy still load.
+        try {
+            ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() {
+                @Override
+                public WebResourceResponse shouldInterceptRequest(WebResourceRequest request) {
+                    return serve(request);
+                }
+            });
+        } catch (Exception ignored) {
+        }
+
         web = new WebView(this);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -81,19 +95,7 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                if (request == null || request.getUrl() == null) return null;
-                Uri u = request.getUrl();
-                String host = u.getHost();
-                String path = u.getPath();
-                if (path != null && path.startsWith(LAUNCHER_DIR) && host != null
-                        && (host.equals(HOST) || host.equals("nabloolife.com"))) {
-                    String name = path.substring(LAUNCHER_DIR.length());
-                    if (name.equals("status.json")) return statusJson();
-                    WebResourceResponse asset = serveAsset(name);
-                    if (asset != null) return asset;
-                }
-                if (!useLocal) return null;
-                return serveLocal(u);
+                return serve(request);
             }
 
             @Override
@@ -114,6 +116,23 @@ public class MainActivity extends Activity {
             }
         }
         startSync();
+    }
+
+    // Shared by page requests and service-worker requests.
+    private WebResourceResponse serve(WebResourceRequest request) {
+        if (request == null || request.getUrl() == null) return null;
+        Uri u = request.getUrl();
+        String host = u.getHost();
+        String path = u.getPath();
+        if (path != null && path.startsWith(LAUNCHER_DIR) && host != null
+                && (host.equals(HOST) || host.equals("nabloolife.com"))) {
+            String name = path.substring(LAUNCHER_DIR.length());
+            if (name.equals("status.json")) return statusJson();
+            WebResourceResponse asset = serveAsset(name);
+            if (asset != null) return asset;
+        }
+        if (!useLocal) return null;
+        return serveLocal(u);
     }
 
     // ------------------------------------------------------------ launcher (APK assets)
@@ -190,6 +209,8 @@ public class MainActivity extends Activity {
     private static String mimeOf(String name) {
         int i = name.lastIndexOf('.');
         String ext = i >= 0 ? name.substring(i + 1).toLowerCase(Locale.US) : "";
+        if (ext.equals("css")) return "text/css";
+        if (ext.equals("html") || ext.equals("htm")) return "text/html";
         if (ext.equals("webp")) return "image/webp";
         if (ext.equals("webmanifest")) return "application/manifest+json";
         if (ext.equals("js") || ext.equals("mjs")) return "application/javascript";
