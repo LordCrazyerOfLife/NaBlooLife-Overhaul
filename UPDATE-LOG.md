@@ -10,7 +10,7 @@ Small fixes and improvements: body display, astronaut UI, socializing, addiction
 + FIX: Addictions no longer trigger automatically just because they run in the family. Addictions now only form from actual drug or alcohol use.
 + FIX: Crime update UI now shows faction options directly inside each crime path tab (mafia, gang bang, cartel) instead of a separate multitab.
 + FIX: Removed tutorial/description text from crime screens (Crime Network, Gang Bang Operations, Mafia Operations, faction options, safe houses).
-+ NEW: iPhone screen ratio detection. The game now detects the device aspect ratio (16:9, 19.5:9, 3:2) and adjusts the phone frame width accordingly.
++ NEW: iPhone screen size detection. The game now detects the actual device viewport width (covering all iPhone models from iPhone 4 to iPhone 18 Pro Max) and adjusts the phone frame width to match.
 
 NaBlooLife · December 22, 2026 (Astronaut career and Crime update)
 

@@ -94,27 +94,33 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Mulish:wght@400;500;600;700;800;900&family=Bungee&family=Kaushan+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Mulish:wght@400;500;600;700;800;900&family=Bungee&family=Kaushan+Script&display=swap" rel="stylesheet" /></noscript>
     <script>
-      // Device aspect ratio detection: add a class to <html> so CSS can adjust the phone frame per iPhone family.
+      // Device screen size detection: set phone frame max-width to match the actual device viewport.
+      // Covers all iPhone models from iPhone 4 to iPhone 18 Pro Max.
       (function () {
-        var r = (screen.height || innerHeight) / (screen.width || innerWidth);
-        if (r < 1) r = 1 / r;
-        var cls = "ratio-16-9";
-        if (r >= 2.1) cls = "ratio-19-5-9";
-        else if (r >= 1.9) cls = "ratio-19-5-9";
-        else if (r >= 1.7) cls = "ratio-16-9";
-        else if (r >= 1.4) cls = "ratio-3-2";
-        else cls = "ratio-3-2";
-        document.documentElement.classList.add(cls);
-        // update on resize / rotation
-        function update() {
-          var r2 = (innerHeight || screen.height) / (innerWidth || screen.width);
-          if (r2 < 1) r2 = 1 / r2;
-          var c = r2 >= 2.1 ? "ratio-19-5-9" : r2 >= 1.9 ? "ratio-19-5-9" : r2 >= 1.7 ? "ratio-16-9" : "ratio-3-2";
-          document.documentElement.classList.remove("ratio-16-9", "ratio-19-5-9", "ratio-3-2");
-          document.documentElement.classList.add(c);
+        var widths = [320, 375, 390, 393, 402, 414, 420, 428, 430, 440];
+        function nearestW(w) {
+          var best = widths[0], diff = Math.abs(w - widths[0]);
+          for (var i = 1; i < widths.length; i++) {
+            var d = Math.abs(w - widths[i]);
+            if (d < diff) { diff = d; best = widths[i]; }
+          }
+          return best;
         }
-        addEventListener("resize", update);
-        addEventListener("orientationchange", function () { setTimeout(update, 150); });
+        function apply() {
+          var w = innerWidth || screen.width || 375;
+          var h = innerHeight || screen.height || 667;
+          if (w > h) { var t = w; w = h; h = t; }
+          var mw = nearestW(w);
+          document.documentElement.style.setProperty("--phone-max-w", mw + "px");
+          // also keep aspect ratio class for CSS fallback
+          var r = h / w;
+          var cls = r >= 2.1 ? "ratio-19-5-9" : r >= 1.9 ? "ratio-19-5-9" : r >= 1.7 ? "ratio-16-9" : "ratio-3-2";
+          document.documentElement.classList.remove("ratio-16-9", "ratio-19-5-9", "ratio-3-2");
+          document.documentElement.classList.add(cls);
+        }
+        apply();
+        addEventListener("resize", apply);
+        addEventListener("orientationchange", function () { setTimeout(apply, 150); });
       })();
     </script>
     <link rel="stylesheet" href="../style/game.css?v=10" />

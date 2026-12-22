@@ -63,7 +63,7 @@
       html.fl-font-custom .eye-grid { font-family: "Courier New", "BLCourier", monospace !important; }
       .phone {
         width: 100%;
-        max-width: 420px;
+        max-width: var(--phone-max-w, 420px);
         height: 100vh;
         background: #fff;
         display: flex;
@@ -73,10 +73,8 @@
         position: relative;
         box-shadow: 0 0 24px rgba(0, 0, 0, 0.15);
       }
-      /* [mod] iPhone aspect ratio adjustments: narrow/tall screens get a narrower phone frame */
-      html.ratio-19-5-9:not(.pc) .phone { max-width: 390px; }
-      html.ratio-16-9:not(.pc) .phone { max-width: 420px; }
-      html.ratio-3-2:not(.pc) .phone { max-width: 440px; }
+      /* [mod] iPhone screen width adjustments: phone frame width matches device viewport */
+      html:not(.pc) .phone { max-width: var(--phone-max-w, 420px); }
       /* [mod] sideways / wide windows: never leave blank bars, even before the script adds the pc class */
       @media (orientation: landscape) and (min-width: 600px) {
         .phone {
