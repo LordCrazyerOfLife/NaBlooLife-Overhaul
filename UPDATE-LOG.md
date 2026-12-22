@@ -1,5 +1,16 @@
 Update log
 YOURLIFE — UPDATE LOG
+NaBlooLife · December 22, 2026 (Bug fixes and improvements)
+
+Small fixes and improvements: body display, astronaut UI, socializing, addictions and crime UI.
+
++ FIX: Body chip in the stats bar now shows height and wingspan in inches and displays the full text without truncation.
++ FIX: Removed the tutorial description text from the Space Agency screen (Astronaut career).
++ CHANGE: Socializing (talk, visit, gifts, etc.) can now be done infinitely each year. The yearly energy limit was removed.
++ FIX: Addictions no longer trigger automatically just because they run in the family. Addictions now only form from actual drug or alcohol use.
++ FIX: Crime update UI now shows faction options directly inside each crime path tab (mafia, gang bang, cartel) instead of a separate multitab.
++ FIX: Removed tutorial/description text from crime screens (Crime Network, Gang Bang Operations, Mafia Operations, faction options, safe houses).
+
 NaBlooLife · December 22, 2026 (Astronaut career and Crime update)
 
 A new Astronaut career, a Crime update with crimes, prison and safe houses, and fixes for Gmail and the Username Market.
