@@ -312,10 +312,6 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
 
   // ---------------------------------------------------------------- acciones
   function spend(cost) {
-    const s = S();
-    if (s.yr !== nowYear()) { s.yr = nowYear(); s.en = ENERGY; }
-    if (cost > s.en) return false;
-    s.en -= cost;
     return true;
   }
   const energy = () => {
