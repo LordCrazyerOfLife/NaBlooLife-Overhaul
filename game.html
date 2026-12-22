@@ -93,7 +93,31 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Mulish:wght@400;500;600;700;800;900&family=Bungee&family=Kaushan+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Mulish:wght@400;500;600;700;800;900&family=Bungee&family=Kaushan+Script&display=swap" rel="stylesheet" /></noscript>
-    <link rel="stylesheet" href="../style/game.css?v=9" />
+    <script>
+      // Device aspect ratio detection: add a class to <html> so CSS can adjust the phone frame per iPhone family.
+      (function () {
+        var r = (screen.height || innerHeight) / (screen.width || innerWidth);
+        if (r < 1) r = 1 / r;
+        var cls = "ratio-16-9";
+        if (r >= 2.1) cls = "ratio-19-5-9";
+        else if (r >= 1.9) cls = "ratio-19-5-9";
+        else if (r >= 1.7) cls = "ratio-16-9";
+        else if (r >= 1.4) cls = "ratio-3-2";
+        else cls = "ratio-3-2";
+        document.documentElement.classList.add(cls);
+        // update on resize / rotation
+        function update() {
+          var r2 = (innerHeight || screen.height) / (innerWidth || screen.width);
+          if (r2 < 1) r2 = 1 / r2;
+          var c = r2 >= 2.1 ? "ratio-19-5-9" : r2 >= 1.9 ? "ratio-19-5-9" : r2 >= 1.7 ? "ratio-16-9" : "ratio-3-2";
+          document.documentElement.classList.remove("ratio-16-9", "ratio-19-5-9", "ratio-3-2");
+          document.documentElement.classList.add(c);
+        }
+        addEventListener("resize", update);
+        addEventListener("orientationchange", function () { setTimeout(update, 150); });
+      })();
+    </script>
+    <link rel="stylesheet" href="../style/game.css?v=10" />
     <style id="flNoZoom">
       /* [fix] iPhone zoom: iOS Safari zooms in when a text field with text under 16px gets focus (search bars, mod URL/code boxes)
          and on a double tap. Touch fields keep 16px text so focus never zooms, and touch actions skip the double-tap zoom. */
