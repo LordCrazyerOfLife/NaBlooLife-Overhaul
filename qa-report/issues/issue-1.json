@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-18T15:27:20.630Z",
+  "lastSeen": "2026-12-18T15:27:37.366Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 777,
+  "seeds": [
+    777
+  ],
+  "kind": "pageerror",
+  "title": "Cannot convert undefined or null to object",
+  "detail": "Cannot convert undefined or null to object",
+  "count": 18,
+  "errorMessage": "Cannot convert undefined or null to object",
+  "stackTrace": "TypeError: Cannot convert undefined or null to object\n    at Object.entries (<anonymous>)\n    at renderStats (http://127.0.0.1:8081/scripts/core/01-setup-and-stats.js?v=9:1078:37)\n    at renderStats (http://127.0.0.1:8081/scripts/core/02-avatar-and-faces.js?v=11:1988:11)\n    at renderStats (http://127.0.0.1:8081/scripts/core/31-royalty-and-property.js?v=3:550:14)\n    at window.renderStats (http://127.0.0.1:8081/unsorted/musician.js?v=14:1436:18)\n    at renderStats (http://127.0.0.1:8081/unsorted/vampire.js?v=8:337:12)\n    at renderStats (http://127.0.0.1:8081/unsorted/serial-killer.js?v=41:512:7)\n    at renderStats (http://127.0.0.1:8081/unsorted/fame-bar.js?v=2:46:22)\n    at renderStats (http://127.0.0.1:8081/unsorted/juice-plus.js?v=6:413:22)\n    at wrap (http://127.0.0.1:8081/scripts/tools/qol-guard.js?v=6:219:52)",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:27:20.110Z",
+      "action": "close-screen",
+      "detail": "MAIN MENU",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:20.296Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-1.png"
+}

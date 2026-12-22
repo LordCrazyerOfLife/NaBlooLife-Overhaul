@@ -1,0 +1,198 @@
+{
+  "timestamp": "2026-12-18T15:27:24.061Z",
+  "lastSeen": "2026-12-18T15:27:24.546Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 777,
+  "seeds": [
+    777
+  ],
+  "kind": "pageerror",
+  "title": "state.friends.forEach is not a function",
+  "detail": "state.friends.forEach is not a function",
+  "count": 2,
+  "errorMessage": "state.friends.forEach is not a function",
+  "stackTrace": "TypeError: state.friends.forEach is not a function\n    at HTMLDivElement.<anonymous> (http://127.0.0.1:8081/scripts/core/24-life-and-family-events.js?v=7:957:25)\n    at HTMLDivElement.w (http://127.0.0.1:8081/scripts/tools/qol-guard.js?v=6:57:27)\n    at <anonymous>:856:62\n    at run (<anonymous>:810:17)\n    at QA.drivenFuzz (<anonymous>:855:15)\n    at async <anonymous>:388:23",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:27:20.908Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28565,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.400Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 58273,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.425Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 58273,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.643Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.949Z",
+      "action": "event-choice",
+      "detail": "child welfare at the door -> Answer honestly",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.017Z",
+      "action": "event-choice",
+      "detail": "the county children's home -> OK",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.066Z",
+      "action": "event-choice",
+      "detail": "the county children's home -> OK",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.546Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.567Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.646Z",
+      "action": "event-choice",
+      "detail": "Teething -> A Sharpie marker",
+      "age": 1,
+      "money": 28708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.807Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.117Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 34243,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.248Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 34243,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.316Z",
+      "action": "event-choice",
+      "detail": "Teething -> The TV remote",
+      "age": 1,
+      "money": 34243,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.799Z",
+      "action": "event-choice",
+      "detail": "child welfare at the door -> Protect my parents",
+      "age": 2,
+      "money": 67708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.827Z",
+      "action": "event-choice",
+      "detail": "the Dalton family -> OK",
+      "age": 2,
+      "money": 67708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.858Z",
+      "action": "event-choice",
+      "detail": "the Dalton family -> OK",
+      "age": 2,
+      "money": 67708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.889Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.896Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.903Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-29.png"
+}

@@ -12,7 +12,7 @@
   const { EXT, addRep, rep } = W;
   const P = () => W.pol(), st = () => state.stats;
   const money = (n) => { if (typeof state.money === "number") state.money += n; };
-  const usd = (n) => "$" + Math.round(n).toLocaleString();
+  const usd = (n) => (typeof window.usd === "function" ? window.usd(Math.round(n)) : "$" + Math.round(n).toLocaleString());
   const lastUnit = () => { const s = P().served; return s.length ? W.UNITS.find((u) => u.id === s[s.length - 1].id) : null; };
   const unitName = () => { const u = lastUnit(); return u ? u.name : (state.veteran && state.veteran.branch) || "the service"; };
   const icon = () => { const u = lastUnit(); return u ? `mil/${u.icon}.png` : "mil/medal-military.png"; };

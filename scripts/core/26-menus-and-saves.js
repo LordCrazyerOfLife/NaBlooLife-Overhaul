@@ -197,7 +197,7 @@
           "age" === t
             ? `Age ${e.age}`
             : "networth" === t
-              ? `${e.net_worth < 0 ? "-" : ""}$${Math.abs(e.net_worth).toLocaleString("en-US")}`
+              ? (typeof usd === "function" ? usd(e.net_worth) : `${e.net_worth < 0 ? "-" : ""}$${Math.abs(e.net_worth).toLocaleString("en-US")}`)
               : "children" === t
                 ? `${e.children} ${1 === e.children ? "Child" : "Children"}`
                 : `${e.lovers} ${1 === e.lovers ? "Lover" : "Lovers"}`,

@@ -32,8 +32,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const R = () => price(1) || 1; // moneda del juego por 1 USD base
     const moneyG = (n) => (typeof usd === "function" ? usd(n) : "$" + Math.round(n).toLocaleString("en-US"));
     const fm = (n) => moneyG(n * R()); // USD base -> texto en moneda del juego
-    const big = (n) => { const a = Math.abs(n); const s = a >= 1e12 ? (a / 1e12).toFixed(2) + "T" : a >= 1e9 ? (a / 1e9).toFixed(2) + "B" : a >= 1e6 ? (a / 1e6).toFixed(1) + "M" : a >= 1e3 ? (a / 1e3).toFixed(1) + "K" : a.toFixed(0); return (n < 0 ? "-" : "") + "$" + s; };
-    const px2 = (n) => "$" + (n >= 100 ? n.toFixed(0) : n.toFixed(2));
+    const big = (n) => { const v = n * (typeof fxRate === "function" ? fxRate() : 1), a = Math.abs(v); const s = a >= 1e12 ? (a / 1e12).toFixed(2) + "T" : a >= 1e9 ? (a / 1e9).toFixed(2) + "B" : a >= 1e6 ? (a / 1e6).toFixed(1) + "M" : a >= 1e3 ? (a / 1e3).toFixed(1) + "K" : a.toFixed(0); return (v < 0 ? "-" : "") + (typeof cur === "function" ? cur() : "$") + s; };
+    const px2 = (n) => (typeof usd === "function" ? usd(n) : "$" + (n >= 100 ? n.toFixed(0) : n.toFixed(2)));
     const pct = (n, d = 1) => (n >= 0 ? "+" : "") + (n * 100).toFixed(d) + "%";
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const cashU = () => state.money / R(); // tu efectivo en USD base

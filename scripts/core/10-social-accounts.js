@@ -1166,8 +1166,8 @@
             { length: 12 },
             () => "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!#$%"[rint(0, 58)],
           ).join(""),
-        acctMade = (e) => socYear() - (e.years || 0),
-        pwScoreN = 0,
+        acctMade = (e) => socYear() - (e.years || 0);
+      let pwScoreN = 0,
         pwScoreCache = {};
       function pwStrength(e) {
         if (((e = String(e || "")), null != pwScoreCache[e])) return pwScoreCache[e];

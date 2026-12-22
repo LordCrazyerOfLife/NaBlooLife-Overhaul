@@ -1,0 +1,198 @@
+{
+  "timestamp": "2026-12-18T15:27:48.673Z",
+  "lastSeen": "2026-12-18T15:27:48.821Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 424242,
+  "seeds": [
+    424242
+  ],
+  "kind": "fuzz-assert:money-invalid",
+  "title": "money-invalid",
+  "detail": "infinity-numbers: cash=-Infinity",
+  "count": 2,
+  "errorMessage": "money-invalid",
+  "stackTrace": "",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:27:23.896Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.903Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:24.307Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 34847,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:24.363Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 34847,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:24.989Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 29597,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:25.012Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 29597,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:25.114Z",
+      "action": "close-screen",
+      "detail": "MAIN MENU",
+      "age": null,
+      "money": null,
+      "cash": null,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:25.278Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 2,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:25.378Z",
+      "action": "close-screen",
+      "detail": "ASSETS",
+      "age": 2,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:25.514Z",
+      "action": "close-screen",
+      "detail": "RELATIONSHIPS",
+      "age": 2,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:26.175Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 3,
+      "money": 29037,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:26.306Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 3,
+      "money": 29037,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:26.334Z",
+      "action": "event-choice",
+      "detail": "Grocery Run -> Throw a tantrum",
+      "age": 3,
+      "money": 29037,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:26.997Z",
+      "action": "notice",
+      "detail": "Pandemic Ended",
+      "age": 4,
+      "money": 63728,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:27.033Z",
+      "action": "notice",
+      "detail": "Pandemic Ended",
+      "age": 4,
+      "money": 63728,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:27.356Z",
+      "action": "event-choice",
+      "detail": "New Friend -> Reject her",
+      "age": 4,
+      "money": 63728,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:27.395Z",
+      "action": "notice",
+      "detail": "New Friend",
+      "age": 4,
+      "money": 63728,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:27.414Z",
+      "action": "notice",
+      "detail": "New Friend",
+      "age": 4,
+      "money": 63728,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:27.431Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 4,
+      "money": 63728,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:27.448Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 4,
+      "money": 63728,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-77.png"
+}

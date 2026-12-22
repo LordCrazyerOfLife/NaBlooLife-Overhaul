@@ -1,0 +1,171 @@
+{
+  "timestamp": "2026-12-18T15:27:46.602Z",
+  "lastSeen": "2026-12-18T15:27:46.602Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 424242,
+  "seeds": [
+    424242
+  ],
+  "kind": "fuzz-assert:dom-bad-number",
+  "title": "dom-bad-number",
+  "detail": "undefined-arrays: #stats contains bad text",
+  "count": 1,
+  "errorMessage": "dom-bad-number",
+  "stackTrace": "",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:27:20.110Z",
+      "action": "close-screen",
+      "detail": "MAIN MENU",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:20.296Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:20.885Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28565,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:20.908Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28565,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.400Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 58273,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.425Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 58273,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.643Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.949Z",
+      "action": "event-choice",
+      "detail": "child welfare at the door -> Answer honestly",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.017Z",
+      "action": "event-choice",
+      "detail": "the county children's home -> OK",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.066Z",
+      "action": "event-choice",
+      "detail": "the county children's home -> OK",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.546Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.567Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.646Z",
+      "action": "event-choice",
+      "detail": "Teething -> A Sharpie marker",
+      "age": 1,
+      "money": 28708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.807Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.117Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 34243,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.248Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 34243,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.316Z",
+      "action": "event-choice",
+      "detail": "Teething -> The TV remote",
+      "age": 1,
+      "money": 34243,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-59.png"
+}

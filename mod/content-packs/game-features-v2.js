@@ -334,6 +334,12 @@ que el usuario diga "es mio" no cuenta.
       const atSchool = kind === "school";
       if (atSchool && !state.school) return notice("No School", "You are not enrolled in school.", null, true);
       if (!atSchool && !state.job) return notice("Unemployed", "You don't have a job right now.", null, true);
+      // Sometimes nobody new is around to meet.
+      const noLuck = Math.random() < (atSchool ? 0.4 : 0.45);
+      if (noLuck) {
+        say(atSchool ? "I tried to make friends at school, but nobody new was around." : "I tried to socialize with my coworkers after work, but nobody new was around.");
+        return notice("Nobody around", atSchool ? "You tried to make friends at school, but nobody new was interested today." : "You tried to socialize with your coworkers after work, but nobody new was interested today.", null, true);
+      }
       const gender = Math.random() < 0.5 ? "m" : "f";
       const friendAge = atSchool
         ? state.age + Math.floor(Math.random() * 3) - 1

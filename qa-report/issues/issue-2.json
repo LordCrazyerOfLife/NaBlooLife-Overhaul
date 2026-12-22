@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-18T15:27:20.643Z",
+  "lastSeen": "2026-12-18T15:27:38.387Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 777,
+  "seeds": [
+    777
+  ],
+  "kind": "pageerror",
+  "title": "Cannot read properties of undefined (reading 'filter')",
+  "detail": "Cannot read properties of undefined (reading 'filter')",
+  "count": 18,
+  "errorMessage": "Cannot read properties of undefined (reading 'filter')",
+  "stackTrace": "TypeError: Cannot read properties of undefined (reading 'filter')\n    at HTMLDivElement.<anonymous> (http://127.0.0.1:8081/scripts/core/24-life-and-family-events.js?v=7:1386:14)\n    at HTMLDivElement.w (http://127.0.0.1:8081/scripts/tools/qol-guard.js?v=6:57:27)\n    at <anonymous>:856:62\n    at run (<anonymous>:810:17)\n    at QA.drivenFuzz (<anonymous>:855:15)\n    at async <anonymous>:388:23",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:27:20.110Z",
+      "action": "close-screen",
+      "detail": "MAIN MENU",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:20.296Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-7.png"
+}

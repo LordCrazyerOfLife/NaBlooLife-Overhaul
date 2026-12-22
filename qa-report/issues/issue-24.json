@@ -1,0 +1,198 @@
+{
+  "timestamp": "2026-12-18T15:27:49.415Z",
+  "lastSeen": "2026-12-18T15:27:49.610Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 424242,
+  "seeds": [
+    424242
+  ],
+  "kind": "fuzz-assert:stat-out-of-range",
+  "title": "stat-out-of-range",
+  "detail": "bad-stats: Looks=-5",
+  "count": 8,
+  "errorMessage": "stat-out-of-range",
+  "stackTrace": "",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:27:28.099Z",
+      "action": "event-choice",
+      "detail": "Parents' anniversary -> Join them",
+      "age": 4,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:28.178Z",
+      "action": "notice",
+      "detail": "How it went",
+      "age": 4,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:28.229Z",
+      "action": "notice",
+      "detail": "How it went",
+      "age": 4,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:28.260Z",
+      "action": "close-screen",
+      "detail": "RELATIONSHIPS",
+      "age": 4,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:28.851Z",
+      "action": "event-choice",
+      "detail": "Vaccination -> Bite her",
+      "age": 5,
+      "money": 30225,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:28.881Z",
+      "action": "notice",
+      "detail": "Vaccination",
+      "age": 5,
+      "money": 30225,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:28.907Z",
+      "action": "notice",
+      "detail": "Vaccination",
+      "age": 5,
+      "money": 30225,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:29.082Z",
+      "action": "event-choice",
+      "detail": "Quality Time -> Of course I will",
+      "age": 5,
+      "money": 30225,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:29.111Z",
+      "action": "notice",
+      "detail": "Quality time",
+      "age": 5,
+      "money": 30225,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:29.145Z",
+      "action": "notice",
+      "detail": "Quality time",
+      "age": 5,
+      "money": 30225,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:29.294Z",
+      "action": "close-screen",
+      "detail": "MAIN MENU",
+      "age": null,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:29.467Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": null,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:29.618Z",
+      "action": "event-choice",
+      "detail": "Renata's birthday -> Go with a gift (€30)",
+      "age": null,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:29.681Z",
+      "action": "notice",
+      "detail": "How it went",
+      "age": null,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:29.700Z",
+      "action": "notice",
+      "detail": "How it went",
+      "age": null,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:29.710Z",
+      "action": "close-screen",
+      "detail": "ASSETS",
+      "age": null,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:29.798Z",
+      "action": "close-screen",
+      "detail": "RELATIONSHIPS",
+      "age": null,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:30.346Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 35135,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:30.409Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 35135,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:30.505Z",
+      "action": "event-choice",
+      "detail": "First Words -> Say \"Mama\"",
+      "age": 1,
+      "money": 35135,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-84.png"
+}

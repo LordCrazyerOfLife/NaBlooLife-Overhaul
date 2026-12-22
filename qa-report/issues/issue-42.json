@@ -1,0 +1,198 @@
+{
+  "timestamp": "2026-12-18T15:27:48.091Z",
+  "lastSeen": "2026-12-18T15:27:48.355Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 424242,
+  "seeds": [
+    424242
+  ],
+  "kind": "fuzz-assert:money-invalid",
+  "title": "money-invalid",
+  "detail": "nan-numbers: money=NaN",
+  "count": 4,
+  "errorMessage": "money-invalid",
+  "stackTrace": "",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:27:21.949Z",
+      "action": "event-choice",
+      "detail": "child welfare at the door -> Answer honestly",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.017Z",
+      "action": "event-choice",
+      "detail": "the county children's home -> OK",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.066Z",
+      "action": "event-choice",
+      "detail": "the county children's home -> OK",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.546Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.567Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.646Z",
+      "action": "event-choice",
+      "detail": "Teething -> A Sharpie marker",
+      "age": 1,
+      "money": 28708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.807Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.117Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 34243,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.248Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 34243,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.316Z",
+      "action": "event-choice",
+      "detail": "Teething -> The TV remote",
+      "age": 1,
+      "money": 34243,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.799Z",
+      "action": "event-choice",
+      "detail": "child welfare at the door -> Protect my parents",
+      "age": 2,
+      "money": 67708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.827Z",
+      "action": "event-choice",
+      "detail": "the Dalton family -> OK",
+      "age": 2,
+      "money": 67708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.858Z",
+      "action": "event-choice",
+      "detail": "the Dalton family -> OK",
+      "age": 2,
+      "money": 67708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.889Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.896Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.903Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:24.307Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 34847,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:24.363Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 34847,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:24.989Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 29597,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:25.012Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 29597,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-73.png"
+}

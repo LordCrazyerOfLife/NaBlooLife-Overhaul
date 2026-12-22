@@ -1,0 +1,198 @@
+{
+  "timestamp": "2026-12-18T15:27:24.049Z",
+  "lastSeen": "2026-12-18T15:27:24.500Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 777,
+  "seeds": [
+    777
+  ],
+  "kind": "pageerror",
+  "title": "(state.bankAccts || []).reduce is not a function",
+  "detail": "(state.bankAccts || []).reduce is not a function",
+  "count": 5,
+  "errorMessage": "(state.bankAccts || []).reduce is not a function",
+  "stackTrace": "TypeError: (state.bankAccts || []).reduce is not a function\n    at bankTotal (http://127.0.0.1:8081/scripts/core/01-setup-and-stats.js?v=9:1060:61)\n    at renderStats (http://127.0.0.1:8081/scripts/core/01-setup-and-stats.js?v=9:1137:33)\n    at renderStats (http://127.0.0.1:8081/scripts/core/02-avatar-and-faces.js?v=11:1988:11)\n    at renderStats (http://127.0.0.1:8081/scripts/core/31-royalty-and-property.js?v=3:550:14)\n    at window.renderStats (http://127.0.0.1:8081/unsorted/musician.js?v=14:1436:18)\n    at renderStats (http://127.0.0.1:8081/unsorted/vampire.js?v=8:337:12)\n    at renderStats (http://127.0.0.1:8081/unsorted/serial-killer.js?v=41:512:7)\n    at renderStats (http://127.0.0.1:8081/unsorted/fame-bar.js?v=2:46:22)\n    at renderStats (http://127.0.0.1:8081/unsorted/juice-plus.js?v=6:413:22)\n    at wrap (http://127.0.0.1:8081/scripts/tools/qol-guard.js?v=6:219:52)",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:27:20.908Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28565,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.400Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 58273,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.425Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 58273,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.643Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.949Z",
+      "action": "event-choice",
+      "detail": "child welfare at the door -> Answer honestly",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.017Z",
+      "action": "event-choice",
+      "detail": "the county children's home -> OK",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.066Z",
+      "action": "event-choice",
+      "detail": "the county children's home -> OK",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.546Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.567Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.646Z",
+      "action": "event-choice",
+      "detail": "Teething -> A Sharpie marker",
+      "age": 1,
+      "money": 28708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.807Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.117Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 34243,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.248Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 34243,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.316Z",
+      "action": "event-choice",
+      "detail": "Teething -> The TV remote",
+      "age": 1,
+      "money": 34243,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.799Z",
+      "action": "event-choice",
+      "detail": "child welfare at the door -> Protect my parents",
+      "age": 2,
+      "money": 67708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.827Z",
+      "action": "event-choice",
+      "detail": "the Dalton family -> OK",
+      "age": 2,
+      "money": 67708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.858Z",
+      "action": "event-choice",
+      "detail": "the Dalton family -> OK",
+      "age": 2,
+      "money": 67708,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.889Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.896Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:23.903Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-23.png"
+}

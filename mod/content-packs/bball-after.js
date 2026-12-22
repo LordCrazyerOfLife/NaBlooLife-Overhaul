@@ -93,7 +93,7 @@
   }
   function openGM() {
     const N = G(); const n = N.state(); const A = ensureAfter(n); const g = A.gm; if (!g) return openAfter();
-    rcard({ iconSrc: "bball/ball.png", title: "GM", lead: g.role + " at " + esc(g.team), rows: [["Record", g.wins + "-" + g.losses], ["Seasons", String(g.seasons)], ["Titles", String(g.titles)], ["Cap space", "$" + g.cap + "M"]],
+    rcard({ iconSrc: "bball/ball.png", title: "GM", lead: g.role + " at " + esc(g.team), rows: [["Record", g.wins + "-" + g.losses], ["Seasons", String(g.seasons)], ["Titles", String(g.titles)], ["Cap space", rusd(g.cap * 1e6)]],
       choices: [["Run season", gmSeason], ["Make a trade", gmTrade], ["Resign", () => { A.career = null; clearAfterJob(); openAfter(); }], ["Back", openAfter]] });
   }
   function gmTrade() {

@@ -1,0 +1,198 @@
+{
+  "timestamp": "2026-12-18T15:27:51.328Z",
+  "lastSeen": "2026-12-18T15:27:51.438Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 424242,
+  "seeds": [
+    424242
+  ],
+  "kind": "fuzz-assert:age-invalid",
+  "title": "age-invalid",
+  "detail": "negative-age: age=-5 (number)",
+  "count": 11,
+  "errorMessage": "age-invalid",
+  "stackTrace": "",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:27:40.466Z",
+      "action": "event-choice",
+      "detail": "First Words -> Say \"No!\"",
+      "age": 1,
+      "money": 26106,
+      "cash": -100,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:40.877Z",
+      "action": "event-choice",
+      "detail": "Sandbox Buddy -> Kick sand",
+      "age": 2,
+      "money": 59348,
+      "cash": -100,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:41.146Z",
+      "action": "notice",
+      "detail": "Sandbox Buddy",
+      "age": 2,
+      "money": 59348,
+      "cash": -100,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:41.174Z",
+      "action": "notice",
+      "detail": "Sandbox Buddy",
+      "age": 2,
+      "money": 59348,
+      "cash": -100,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:41.367Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 59348,
+      "cash": -100,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:41.376Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 59348,
+      "cash": -100,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:41.378Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 59348,
+      "cash": -100,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:41.381Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 59348,
+      "cash": -100,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:41.384Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 59348,
+      "cash": -100,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:41.532Z",
+      "action": "close-screen",
+      "detail": "MAIN MENU",
+      "age": 9999,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:41.696Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 9999,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:41.826Z",
+      "action": "close-screen",
+      "detail": "ASSETS",
+      "age": 9999,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:41.899Z",
+      "action": "close-screen",
+      "detail": "RELATIONSHIPS",
+      "age": 9999,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:42.591Z",
+      "action": "event-choice",
+      "detail": "Upset Stomach -> It doesn't bother me",
+      "age": 10000,
+      "money": 29027,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:42.635Z",
+      "action": "event-choice",
+      "detail": "Upset Stomach -> Search the web",
+      "age": 10000,
+      "money": 29027,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:42.698Z",
+      "action": "notice",
+      "detail": "A painting in the attic",
+      "age": 10000,
+      "money": 29027,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:42.710Z",
+      "action": "notice",
+      "detail": "A painting in the attic",
+      "age": 10000,
+      "money": 29027,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:42.716Z",
+      "action": "notice",
+      "detail": "A painting in the attic",
+      "age": 10000,
+      "money": 29027,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:42.980Z",
+      "action": "event-choice",
+      "detail": "Smoking Addiction -> OK",
+      "age": 10000,
+      "money": 29027,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:43.090Z",
+      "action": "event-choice",
+      "detail": "Weed Addiction -> OK",
+      "age": -5,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-103.png"
+}

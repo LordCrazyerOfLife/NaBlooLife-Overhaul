@@ -2020,7 +2020,7 @@ function zodiacSign() {
         ((renderStats = function () {
           _renderStats(), eraTheme(), renderAvatar();
           const e = document.querySelector("#sProfile .money .amt");
-          e && (e.textContent = usd(state.money));
+          e && (e.textContent = usd(bankTotal()));
           const t = document.querySelectorAll("#sProfile .money .amt")[1];
           t && (t.textContent = usd(state.cash || 0));
           const _mc = t && t.closest(".mcol");
@@ -2224,7 +2224,7 @@ function zodiacSign() {
         hrLabel = (e) => {
           const t = wageHr(e),
             fmt = (v, o) => (window.FL_FMT_NUM ? window.FL_FMT_NUM(v, o) : v.toLocaleString("en-US", o));
-          return cur() + (t % 1 ? t.toFixed(2) : fmt(t));
+          return typeof usd === "function" ? usd(t) : cur() + (t % 1 ? t.toFixed(2) : fmt(t));
         },
         payLabel = (e, t) =>
           e.old
@@ -2278,8 +2278,13 @@ function zodiacSign() {
           );
         };
       function syncProfile() {
-        const e = document.querySelector(".phone > .profile").cloneNode(!0);
-        e.querySelector("#money").textContent = usd(Math.round(bankTotal()));
+        // keep the top bar and the screen profile on the exact same balance text
+        const src = document.querySelector(".phone > .profile");
+        const sm = src.querySelector("#money"), sc = src.querySelector("#cash");
+        sm && (sm.textContent = usd(bankTotal()));
+        sc && (sc.textContent = usd(state.cash || 0));
+        const e = src.cloneNode(!0);
+        e.querySelector("#money").textContent = usd(bankTotal());
         const t = e.querySelector("#cash");
         t && (t.textContent = usd(state.cash || 0)),
           e.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NaBlooLife — Body color demo</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #101216;
+    --panel: #191d24;
+    --border: #2b323d;
+    --muted: #98a3b3;
+    --text: #eef2f7;
+    --accent: #75a9ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 28px;
+    background: var(--bg); color: var(--text);
+    font: 14px/1.5 system-ui, sans-serif;
+  }
+  main {
+    width: min(920px, 100%); margin: 0 auto;
+    display: grid; grid-template-columns: minmax(260px, 1fr) minmax(260px, 340px);
+    gap: 22px; align-items: start;
+  }
+  .preview, .controls {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px;
+  }
+  .preview { display: grid; justify-items: center; }
+  h1 { font-size: 19px; margin: 0 0 4px; }
+  h2 { font-size: 13px; margin: 0 0 14px; color: var(--muted); font-weight: 500; }
+  canvas {
+    display: block; width: min(100%, 432px); height: auto;
+    border: 1px solid var(--border); border-radius: 10px;
+    background-color: #20242b;
+    background-image:
+      linear-gradient(45deg,#292e37 25%,transparent 25%),
+      linear-gradient(-45deg,#292e37 25%,transparent 25%),
+      linear-gradient(45deg,transparent 75%,#292e37 75%),
+      linear-gradient(-45deg,transparent 75%,#292e37 75%);
+    background-size: 22px 22px;
+    background-position: 0 0,0 11px,11px -11px,-11px 0;
+  }
+  .status { margin-top: 10px; color: var(--muted); font: 12px ui-monospace, monospace; text-align: center; }
+  .field { margin: 18px 0; }
+  .field label { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  input[type=color] { width: 100%; height: 42px; padding: 3px; border: 1px solid var(--border); border-radius: 9px; background: #0e1116; }
+  .swatches { display: grid; grid-template-columns: repeat(6,1fr); gap: 8px; }
+  .swatch {
+    height: 34px; border: 2px solid #ffffff25; border-radius: 8px;
+    cursor: pointer;
+  }
+  .swatch:hover { border-color: white; }
+  button {
+    border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px;
+    background: #252c36; color: var(--text); cursor: pointer;
+  }
+  button:hover { background: #303a48; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 18px; }
+  code { color: #c6d8ff; overflow-wrap: anywhere; }
+  @media (max-width: 700px) {
+    body { padding: 14px; }
+    main { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="preview">
+    <div style="width:100%;margin-bottom:14px">
+      <h1>NaBlooLife · Full Body</h1>
+      <h2>Prueba de color de piel sobre la plantilla PNG</h2>
+    </div>
+    <canvas id="bodyCanvas" width="864" height="1152"></canvas>
+    <div class="status" id="status">Cargando body.png…</div>
+  </section>
+
+  <section class="controls">
+    <h1>Skin tone</h1>
+    <h2>Elige un color y observa cómo se aplica a la silueta.</h2>
+
+    <div class="field">
+      <label for="skinColor"><strong>Color personalizado</strong><span id="hexValue">#E0AC82</span></label>
+      <input id="skinColor" type="color" value="#e0ac82">
+    </div>
+
+    <div class="field">
+      <strong>Colores de ejemplo</strong>
+      <div class="swatches" id="swatches" style="margin-top:10px">
+        <button class="swatch" data-color="#F5D7BD" style="background:#F5D7BD" aria-label="Tono 1"></button>
+        <button class="swatch" data-color="#E0AC82" style="background:#E0AC82" aria-label="Tono 2"></button>
+        <button class="swatch" data-color="#C6865A" style="background:#C6865A" aria-label="Tono 3"></button>
+        <button class="swatch" data-color="#A96F4B" style="background:#A96F4B" aria-label="Tono 4"></button>
+        <button class="swatch" data-color="#75452F" style="background:#75452F" aria-label="Tono 5"></button>
+        <button class="swatch" data-color="#4B3028" style="background:#4B3028" aria-label="Tono 6"></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <button id="reset">Restablecer color</button>
+    </div>
+
+    <p class="note">
+      La imagen se carga desde esta ruta relativa:
+      <br><code>NO TOCAR - ASSETS/preview/body/body.png</code>
+      <br><br>
+      Guarda este HTML en la carpeta raíz del proyecto para que encuentre el PNG sin cambiar la ruta.
+    </p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const canvas = document.getElementById("bodyCanvas");
+  const ctx = canvas.getContext("2d");
+  const picker = document.getElementById("skinColor");
+  const hexValue = document.getElementById("hexValue");
+  const status = document.getElementById("status");
+
+  // Ruta relativa desde la raíz de NaBlooLife-overhaul.
+  const bodyImage = new Image();
+  bodyImage.src = "NO TOCAR - ASSETS/preview/body/body.png";
+
+  function render() {
+    if (!bodyImage.complete || !bodyImage.naturalWidth) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bodyImage, 0, 0, canvas.width, canvas.height);
+
+    // Conserva la transparencia del PNG y reemplaza el color de sus píxeles.
+    ctx.globalCompositeOperation = "source-in";
+    ctx.fillStyle = picker.value;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.globalCompositeOperation = "source-over";
+
+    hexValue.textContent = picker.value.toUpperCase();
+    status.textContent = `${bodyImage.naturalWidth} × ${bodyImage.naturalHeight} · PNG cargado`;
+  }
+
+  bodyImage.onload = render;
+  bodyImage.onerror = () => {
+    status.textContent = "No se encontró body.png. Comprueba que el HTML esté en la raíz del proyecto.";
+    status.style.color = "#ff8585";
+  };
+
+  picker.addEventListener("input", render);
+  document.getElementById("swatches").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-color]");
+    if (!button) return;
+    picker.value = button.dataset.color;
+    render();
+  });
+  document.getElementById("reset").addEventListener("click", () => {
+    picker.value = "#e0ac82";
+    render();
+  });
+})();
+</script>
+</body>
+</html>

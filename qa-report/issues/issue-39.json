@@ -1,0 +1,108 @@
+{
+  "timestamp": "2026-12-18T15:27:22.089Z",
+  "lastSeen": "2026-12-18T15:27:22.694Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 777,
+  "seeds": [
+    777
+  ],
+  "kind": "pageerror",
+  "title": "Cannot read properties of null (reading 'style')",
+  "detail": "Cannot read properties of null (reading 'style')",
+  "count": 5,
+  "errorMessage": "Cannot read properties of null (reading 'style')",
+  "stackTrace": "TypeError: Cannot read properties of null (reading 'style')\n    at renderAvatar (http://127.0.0.1:8081/scripts/core/02-avatar-and-faces.js?v=11:1919:31)\n    at renderAvatar (http://127.0.0.1:8081/scripts/core/23-salon-surgery-and-yearly-life.js?v=7:1297:9)\n    at window.renderAvatar (http://127.0.0.1:8081/unsorted/mafia.js?v=11:3410:18)\n    at renderStats (http://127.0.0.1:8081/scripts/core/02-avatar-and-faces.js?v=11:1988:39)\n    at renderStats (http://127.0.0.1:8081/scripts/core/31-royalty-and-property.js?v=3:550:14)\n    at window.renderStats (http://127.0.0.1:8081/unsorted/musician.js?v=14:1436:18)\n    at renderStats (http://127.0.0.1:8081/unsorted/vampire.js?v=8:337:12)\n    at renderStats (http://127.0.0.1:8081/unsorted/serial-killer.js?v=41:512:7)\n    at renderStats (http://127.0.0.1:8081/unsorted/fame-bar.js?v=2:46:22)\n    at renderStats (http://127.0.0.1:8081/unsorted/juice-plus.js?v=6:413:22)",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:27:20.110Z",
+      "action": "close-screen",
+      "detail": "MAIN MENU",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:20.296Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:20.885Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28565,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:20.908Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28565,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.400Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 58273,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.425Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 2,
+      "money": 58273,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.643Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:21.949Z",
+      "action": "event-choice",
+      "detail": "child welfare at the door -> Answer honestly",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.017Z",
+      "action": "event-choice",
+      "detail": "the county children's home -> OK",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:22.066Z",
+      "action": "event-choice",
+      "detail": "the county children's home -> OK",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-14.png"
+}

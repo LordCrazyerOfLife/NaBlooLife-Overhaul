@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-12-18T15:27:21.049Z",
+  "lastSeen": "2026-12-18T15:27:37.367Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 777,
+  "seeds": [
+    777
+  ],
+  "kind": "pageerror",
+  "title": "Cannot read properties of undefined (reading 'some')",
+  "detail": "Cannot read properties of undefined (reading 'some')",
+  "count": 3,
+  "errorMessage": "Cannot read properties of undefined (reading 'some')",
+  "stackTrace": "TypeError: Cannot read properties of undefined (reading 'some')\n    at e (http://127.0.0.1:8081/unsorted/event-rules.js?v=3:3:34)\n    at Object.when (http://127.0.0.1:8081/unsorted/event-rules.js?v=3:89:48)\n    at t.when.e.ok (http://127.0.0.1:8081/unsorted/event-rules.js?v=3:341:46)\n    at http://127.0.0.1:8081/scripts/core/24-life-and-family-events.js?v=7:8585:25\n    at Array.filter (<anonymous>)\n    at featuredRoll (http://127.0.0.1:8081/scripts/core/24-life-and-family-events.js?v=7:8579:28)\n    at HTMLDivElement.<anonymous> (http://127.0.0.1:8081/scripts/core/24-life-and-family-events.js?v=7:8802:15)\n    at HTMLDivElement.w (http://127.0.0.1:8081/scripts/tools/qol-guard.js?v=6:57:27)\n    at <anonymous>:856:62\n    at run (<anonymous>:810:17)",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:27:20.110Z",
+      "action": "close-screen",
+      "detail": "MAIN MENU",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:20.296Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:20.885Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28565,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:20.908Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 28565,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-13.png"
+}

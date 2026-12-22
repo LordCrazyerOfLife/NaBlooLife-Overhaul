@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-12-18T15:38:21.976Z",
+  "lastSeen": "2026-12-18T15:44:16.777Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 25838,
+  "seeds": [
+    25838,
+    49595,
+    57514
+  ],
+  "kind": "bot-stopped",
+  "title": "ev-stuck",
+  "detail": "{\"ages\":1,\"events\":0,\"steps\":4,\"menus\":0,\"stepMs\":170,\"menuMs\":0,\"seed\":25838,\"started\":1797608298107,\"stopped\":\"ev-stuck\",\"age\":1,\"dead\":false,\"money\":0,\"ms\":194,\"dismissCount\":5,\"actions\":4}",
+  "count": 3,
+  "errorMessage": "ev-stuck",
+  "stackTrace": "",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:38:18.108Z",
+      "action": "ageUp",
+      "detail": "",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:38:18.249Z",
+      "action": "ageUp",
+      "detail": "",
+      "age": 1,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:38:18.282Z",
+      "action": "ageUp",
+      "detail": "",
+      "age": 1,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:38:18.301Z",
+      "action": "event-stuck",
+      "detail": " :: ",
+      "age": 1,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": null
+}

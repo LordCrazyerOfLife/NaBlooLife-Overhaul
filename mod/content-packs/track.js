@@ -26,7 +26,8 @@
   const ifx = () => (typeof window.FL_SPORT_IDX === "function" ? window.FL_SPORT_IDX() : typeof window.inflFx === "function" ? window.inflFx() : 1); // era-money.js: real pay by year
   const money = (n) => {
     n = Math.round(n);
-    if (n >= 1e6) return (typeof cur === "function" ? cur() : "$") + (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+    const v = n * (typeof fxRate === "function" ? fxRate() : 1);
+    if (v >= 1e6) return (v < 0 ? "-" : "") + (typeof cur === "function" ? cur() : "$") + (Math.abs(v) / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
     return typeof usd === "function" ? usd(n) : "$" + n.toLocaleString("en-US");
   };
   const chev = () => (typeof CHEV !== "undefined" ? CHEV : "");

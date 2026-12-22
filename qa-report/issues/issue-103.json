@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-18T15:41:45.528Z",
+  "lastSeen": "2026-12-18T15:41:45.528Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 37919,
+  "seeds": [
+    37919
+  ],
+  "kind": "pageerror",
+  "title": "ftFame is not defined",
+  "detail": "ftFame is not defined",
+  "count": 1,
+  "errorMessage": "ftFame is not defined",
+  "stackTrace": "ReferenceError: ftFame is not defined\n    at ftSetup (http://127.0.0.1:8081/scripts/core/26-menus-and-saves.js?v=13:971:17)\n    at ftPrepare (http://127.0.0.1:8081/scripts/core/26-menus-and-saves.js?v=13:1242:19)\n    at http://127.0.0.1:8081/scripts/core/26-menus-and-saves.js?v=13:1330:11",
+  "last20Actions": [],
+  "screenshot": "screenshots/issue-2.png"
+}

@@ -1,13 +1,13 @@
 /*
 Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados.
 */
-/* [mod] Social Life (social-life.js): motor de relaciones.
+/* [core] Social Life engine (moved from content packs into base Relationships).
  * Cada persona es un NPC con personalidad (traits), gustos (prefs), atributos propios
  * (affection, trust, respect, familiarity, loyalty, compatibility, communication, reliability,
  * tension, influence), memorias compartidas, etapa de amistad, historial y vida propia.
  *
  * No reemplaza el sistema del core: lo enriquece. Los amigos/parejas/familia del juego base
- * reciben un perfil la primera vez que abres Social Life y su `rel` clasico se mantiene
+ * reciben un perfil la primera vez que abres Relationships y su `rel` clasico se mantiene
  * sincronizado con los atributos nuevos.
  *
  * Estado en state.social (JSON puro):
@@ -1272,15 +1272,11 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     screen.classList.add("open");
   }
 
-  function open() {
+  function socialRowsHTML() {
     const s = S();
     ensureAll();
     try { syncWork(); } catch (e) { /* sin jefe que mostrar */ }
     checkWedding();
-    sTitle.textContent = "SOCIAL LIFE";
-    sSub.style.display = "none";
-    sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "";
-    sBack.onclick = typeof openRelationships === "function" ? openRelationships : () => screen.classList.remove("open");
     const people = Object.values(s.p).filter(alive);
     const byKind = (k) => people.filter((p) => p.kind === k);
     people.sort((a, b) => b.a.aff - a.a.aff);
@@ -1293,7 +1289,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const groups = Object.values(s.groups);
     const news = (s.news || []).slice(0, 8);
     const invites = (s.invites || []).filter((i) => s.p[i.who] && i.y >= nowYear() - 2).slice(0, 3);
-    sList.innerHTML =
+    return (
+      `<div class="sec" data-sl-inline="1">Social</div>` +
       `<div class="row sm"><img src="${ICON("1f4c8")}"><div class="t"><b>Social standing</b><span>Community ${Math.round(s.rep.com)} · Professional ${Math.round(s.rep.pro)} · Social ${Math.round(s.rep.soc)}</span></div></div>` +
       `<div class="row sm"><img src="${ICON("1f465")}"><div class="t"><b>${circle.length} people in your circle</b><span>${energy()} social actions left this year</span></div></div>` +
       (lovers.length ? `<div class="sec">Partners</div>` + lovers.map(html).join("") : "") +
@@ -1315,29 +1312,45 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       `<div class="sec">News about people you know</div>` +
       (news.length ? news.map((n) => `<div class="row sm"><img src="${ICON("1f4c5")}"><div class="t"><b>${n.y}</b><span>${esc(n.t)}</span></div></div>`).join("") : `<div class="row sm dis"><img src="${ICON("1f4c5")}"><div class="t"><b>Quiet year</b><span>Nothing has reached you yet</span></div></div>`) +
       `<div class="row" data-sln="journal"><img src="${ICON("1f58b-fe0f")}"><div class="t"><b>Journal</b><span>Every memory with the people in your life</span></div>${CHEV_()}</div>` +
-      `<div class="row" data-sln="network"><img src="${ICON("1f5fa-fe0f")}"><div class="t"><b>Network</b><span>Who knows whom</span></div>${CHEV_()}</div>`;
-    sList.querySelectorAll("i.slf").forEach((el) => {
-      const q = s.p[el.dataset.slfi];
+      `<div class="row" data-sln="network"><img src="${ICON("1f5fa-fe0f")}"><div class="t"><b>Network</b><span>Who knows whom</span></div>${CHEV_()}</div>`
+    );
+  }
+
+  function bindSocialRows(root) {
+    root.querySelectorAll("i.slf").forEach((el) => {
+      const q = S().p[el.dataset.slfi];
       if (q && q.look && typeof npcFace === "function") el.replaceWith(npcFace(q.look, q.g, ageOf(q), mood(q), "face"));
     });
-    sList.querySelectorAll("[data-slp]").forEach((r) => (r.onclick = () => {
+    root.querySelectorAll("[data-slp]").forEach((r) => (r.onclick = () => {
       if (typeof play === "function") play("choice");
-      const p = s.p[r.dataset.slp];
+      const p = S().p[r.dataset.slp];
+      if (!p) return;
       if (p.kind === "rival") return rival(p);
       personScreen(p);
     }));
-    sList.querySelectorAll("[data-slg]").forEach((r) => (r.onclick = () => groupScreen(r.dataset.slg)));
-    const gbtn = sList.querySelector("[data-sln='group']");
+    root.querySelectorAll("[data-slg]").forEach((r) => (r.onclick = () => groupScreen(r.dataset.slg)));
+    const gbtn = root.querySelector("[data-sln='group']");
     if (gbtn) gbtn.onclick = groupPicker;
-    const jbtn = sList.querySelector("[data-sln='journal']");
+    const jbtn = root.querySelector("[data-sln='journal']");
     if (jbtn) jbtn.onclick = journal;
-    const nbtn = sList.querySelector("[data-sln='network']");
+    const nbtn = root.querySelector("[data-sln='network']");
     if (nbtn) nbtn.onclick = network;
-    const abtn = sList.querySelector("[data-sln='apps']");
+    const abtn = root.querySelector("[data-sln='apps']");
     if (abtn) abtn.onclick = appsScreen;
-    const pbtn = sList.querySelector("[data-sln='pro']");
+    const pbtn = root.querySelector("[data-sln='pro']");
     if (pbtn) pbtn.onclick = proScreen;
-    sList.querySelectorAll("[data-sli]").forEach((r) => (r.onclick = () => inviteScreen(r.dataset.sli)));
+    root.querySelectorAll("[data-sli]").forEach((r) => (r.onclick = () => inviteScreen(r.dataset.sli)));
+  }
+
+  function open() {
+    if (typeof openRelationships === "function") return openRelationships();
+    ensureAll();
+    sTitle.textContent = "RELATIONSHIPS";
+    sSub.style.display = "none";
+    sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "";
+    sBack.onclick = () => screen.classList.remove("open");
+    sList.innerHTML = socialRowsHTML();
+    bindSocialRows(sList);
     screen.classList.add("open");
   }
 
@@ -1621,17 +1634,20 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
   // ---------------------------------------------------------------- enganches al juego base
   function hookRelationships() {
     if (typeof openRelationships !== "function" || typeof sList === "undefined") return setTimeout(hookRelationships, 80);
+    if (openRelationships.__flSocialHooked) return;
     const orig = openRelationships;
-    openRelationships = function () {
-      orig.apply(this, arguments);
+    const wrapped = function () {
+      const r = orig.apply(this, arguments);
       try {
-        if (!sList.querySelector("[data-sl]")) {
-          sList.insertAdjacentHTML("afterbegin", `<div class="sec">Social</div><div class="row" data-sl="1"><img src="emoji/1f465.png"><div class="t"><b>Social Life</b><span>Friendships, gifts, memories, network</span></div>${CHEV_()}</div>`);
+        if (!sList.querySelector("[data-sl-inline]")) {
+          sList.insertAdjacentHTML("afterbegin", socialRowsHTML());
+          bindSocialRows(sList);
         }
-        const row = sList.querySelector("[data-sl]");
-        if (row) row.onclick = () => open();
       } catch (e) { /* UI distinta en algun guardado viejo */ }
+      return r;
     };
+    wrapped.__flSocialHooked = true;
+    openRelationships = wrapped;
   }
 
   function hookAge() {

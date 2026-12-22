@@ -78,6 +78,14 @@
       desc: "Run for office from School Board to President: ranks, powers, campaigns, elections and scandals. Find it in Occupation, Special Careers.",
     },
     {
+      id: "astronaut",
+      name: "Astronaut Career",
+      icon: "emoji/1f680.png",
+      src: "../mod/content-packs/astronaut-ui.js?v=1",
+      deps: ["../mod/content-packs/astronaut-data.js?v=1", "../mod/content-packs/astronaut.js?v=1"],
+      desc: "Full Space Agency astronaut career in Occupation, Special Careers: apply with a university degree, Smarts 60+ and Health 65+, train three times a year in eight drills, fly eleven missions from suborbital hops to Moon and Mars landings with pre-flight and in-flight decisions, earn mission patches, medals, fame and prestige, ask the promotion board for five ranks from Astronaut Cadet to Astronaut General, do public appearances and leave, and retire with a pension after 5 years.",
+    },
+    {
       id: "nk",
       name: "North Korea Events",
       icon: "emoji/1f575-fe0f.png",
@@ -144,13 +152,6 @@
       icon: "emoji/1f3c3.png",
       src: "../mod/content-packs/xc.js?v=2",
       desc: "A cross country life: JV and varsity, invitationals (Bob Firman, Woodbridge, Great American XC Festival, Brooks, RunningLane) by invitation, District, Regional, State, NXR and NXN with real team scoring, college recruiting (D-I, D-II, D-III, NAIA, NJCAA, visits, scholarships), conference and NCAA championships, All-American honors, then a pro club, sponsors and the World Cross Country Championships.",
-    },
-    {
-      id: "social-life",
-      name: "Social Life",
-      icon: "emoji/1f465.png",
-      src: "../mod/content-packs/social-life.js?v=5",
-      desc: "A relationship engine on top of Family, Friends and Love. Every person gets a personality (20 traits, interests, hobbies, ambitions, budget style), ten separate values (affection, trust, respect, familiarity, loyalty, compatibility, communication, reliability, tension, influence), their own memories and a friendship stage that takes years to climb. Talk, visit, write letters, telegrams, call, text or video call depending on the year, give gifts that matter or fall flat, help them out, clear the air after a conflict, start social groups, keep rivals, get introduced to their friends, and read the news when their lives move on their own. Dating apps and social networks arrive with the era (personal ads, dance halls, video dating, online profiles, swipes, timelines and followers), a full wedding planner covers guests, attire, food, rings, music, photographs, flowers and transport, a professional network adds mentors, referrals and introductions tied to your career, and the NPC-NPC world runs on its own: friendships, romances, breakups, rivalries, gossip and invitations.",
     },
     {
       id: "celebrity-world",
@@ -245,6 +246,24 @@
       icon: "emoji/1f52b.png",
       src: "../mod/content-packs/gun-crime.js?v=1",
       desc: "Use the gun you carry inside Burglary, Art Theft, Jewel Heist and Bank Heist: shoot guards, cops, owners or bystanders to get out, and the people you drop add up to your charge when you are caught. Claim self-defense in court or take the stacked sentence.",
+    },
+    {
+      id: "crime-update",
+      name: "Crime Update",
+      icon: "emoji/1f576-fe0f.png",
+      src: "../mod/content-packs/crime-update-prison-ui.js?v=1",
+      deps: [
+        "../mod/content-packs/crime-update-crimes.js?v=1",
+        "../mod/content-packs/crime-update-events-a.js?v=1",
+        "../mod/content-packs/crime-update-events-b.js?v=1",
+        "../mod/content-packs/crime-update-options.js?v=1",
+        "../mod/content-packs/crime-update-prison-data.js?v=1",
+        "../mod/content-packs/crime-update-prison-events.js?v=1",
+        "../mod/content-packs/crime-update.js?v=1",
+        "../mod/content-packs/crime-update-ui.js?v=1",
+        "../mod/content-packs/crime-update-prison.js?v=1",
+      ],
+      desc: "Expands Gang Bang, My Cartel and Mafia with 36 organized crime jobs (12 per path), each with requirements, preparation, a during-job situation and delayed consequences. 50 shared events across Police, Rivals, Organization and Luck, full faction option lists for Gang Bang, Cartel, Mafia and Police, safe house upgrades for the existing My Cartel houses, and an expanded prison: respect rewards, entry based on crime/rank/Evidence, cellmates and hiding spots, cigarettes and favors, contraband routes, corrupt/strict/grudge guards, changing warden rules, injuries and illness, contact limits, outside organization activity with wiretap risk, new prison events, and six exit paths including a staged tunnel, armed rescue and bought judge.",
     },
     {
       id: "gang-wars",
@@ -712,7 +731,13 @@
       // runs just before the mod's file, to note the game's functions as they are
       const marker = URL.createObjectURL(new Blob([`MOD_SWITCH.begin(${JSON.stringify(id)})`], { type: "text/javascript" }));
       addScript(marker, () => URL.revokeObjectURL(marker));
-      addScript(src, () => MOD_SWITCH.end(id));
+      addScript(src, () => {
+        MOD_SWITCH.end(id);
+        // currency and other packs may change how amounts are displayed: refresh the bar once they load
+        setTimeout(() => {
+          try { if (typeof renderStats === "function") renderStats(); } catch (e) {}
+        }, 0);
+      });
       console.log(`[content-packs] loaded "${src}"`);
     } catch (e) {
       console.warn("[content-packs] failed to load", src, e);

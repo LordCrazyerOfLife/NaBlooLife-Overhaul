@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-18T15:45:41.103Z",
+  "lastSeen": "2026-12-18T15:45:41.103Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 57514,
+  "seeds": [
+    57514
+  ],
+  "kind": "bot-fatal",
+  "title": "page.waitForTimeout: Target page, context or browser has been closed",
+  "detail": "page.waitForTimeout: Target page, context or browser has been closed\n    at startLife (C:\\Users\\Mxzzy\\Downloads\\nabloo-qa\\bot.js:289:16)\n    at async runLives (C:\\Users\\Mxzzy\\Downloads\\nabloo-qa\\bot.js:630:12)\n    at async C:\\Users\\Mxzzy\\Downloads\\nabloo-qa\\bot.js:728:25",
+  "count": 1,
+  "errorMessage": "page.waitForTimeout: Target page, context or browser has been closed",
+  "stackTrace": "page.waitForTimeout: Target page, context or browser has been closed\n    at startLife (C:\\Users\\Mxzzy\\Downloads\\nabloo-qa\\bot.js:289:16)\n    at async runLives (C:\\Users\\Mxzzy\\Downloads\\nabloo-qa\\bot.js:630:12)\n    at async C:\\Users\\Mxzzy\\Downloads\\nabloo-qa\\bot.js:728:25",
+  "last20Actions": [],
+  "screenshot": null
+}

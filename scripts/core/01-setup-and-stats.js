@@ -1072,7 +1072,7 @@
         "function" == typeof bankWatch && bankWatch();
         {
           const e = document.querySelector("#money + .lbl");
-          e && (e.textContent = "1800s" === state.era ? "Savings" : state.bankOpen ? "Bank Balance" : "Cash");
+          e && (e.textContent = "1800s" === state.era ? "Savings" : "Bank Balance");
         }
         stats.innerHTML = "";
         for (const [e, t] of Object.entries(state.stats)) {
@@ -1134,9 +1134,9 @@
               : fmt(Math.round(e));
           };
         // [debt] a negative balance shows as -$500, not $-500
-        (e.textContent = signOf(bankTotal()) + cur() + t(Math.abs(bankTotal()))), e.classList.toggle("zero", !bankTotal());
+        (e.textContent = typeof usd === "function" ? usd(bankTotal()) : signOf(bankTotal()) + cur() + t(Math.abs(bankTotal()))), e.classList.toggle("zero", !bankTotal());
         const a = document.getElementById("cash");
-        a && ((a.textContent = signOf(state.cash || 0) + cur() + t(Math.abs(state.cash || 0))), a.classList.toggle("zero", !state.cash)),
+        a && ((a.textContent = typeof usd === "function" ? usd(state.cash || 0) : signOf(state.cash || 0) + cur() + t(Math.abs(state.cash || 0))), a.classList.toggle("zero", !state.cash)),
           (document.querySelector(".home").style.backgroundPosition = `0 -${stats.offsetHeight}px`),
           "function" == typeof sadWatch && sadWatch(),
           // keep the line under the avatar in sync with special careers that do not set state.job

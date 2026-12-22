@@ -1031,7 +1031,7 @@
       z()
         .hold.filter((e) => e.adv)
         .reduce((e, t) => e + Q(t), 0) + ne(),
-    de = (e) =>
+        de = (e) => ((e = (Number(e) || 0) * (typeof fxRate === "function" ? fxRate() : 1)),
       cur() +
       (e >= 1
         ? e.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -1039,7 +1039,7 @@
           ? e.toFixed(3)
           : e > 0
             ? e.toFixed(5)
-            : "0.00"),
+            : "0.00")),
     le = (e, t = !0) => `${t && e >= 0 ? "+" : ""}${(100 * e).toFixed(1)}%`,
     ue = (e) => `<span style="color:${e >= 0 ? "#1f9d3a" : "#d0342c"};font-weight:700">${le(e)}</span>`,
     pe = (e) => {
@@ -1065,14 +1065,14 @@
         !0)
       );
     },
-    ge = (e) =>
+    ge = (e) => ((e = (Number(e) || 0) * (typeof fxRate === "function" ? fxRate() : 1)),
       e >= 1e6
         ? `${cur()}${+(e / 1e6).toFixed(1)}M`
         : e >= 1e3
           ? `${cur()}${+(e / 1e3).toFixed(1)}k`
           : e >= 1
             ? "" + +e.toFixed(e >= 10 ? 0 : 1)
-            : "" + +e.toPrecision(2);
+            : "" + +e.toPrecision(2));
   document.getElementById("invCss") ||
     document.head.insertAdjacentHTML(
       "beforeend",
@@ -1374,7 +1374,7 @@
             (e
               ? `<line x1="26" x2="270" y1="${n}" y2="${n}" stroke="${a.gr}" stroke-dasharray="1.5,2" stroke-width=".6"/>`
               : "") +
-            `<text x="22" y="${+n + 2.5}" font-size="7" text-anchor="end" fill="${a.tx}">${5 === e ? cur() : ""}${((e) => (e >= 1e6 ? +(e / 1e6).toFixed(1) + "M" : e >= 1e3 ? +(e / 1e3).toFixed(1) + "k" : e >= 10 ? `${Math.round(e)}` : e >= 1 ? "" + +e.toFixed(2) : e > 0 ? "" + +e.toPrecision(2) : "0"))(t)}</text>`
+            `<text x="22" y="${+n + 2.5}" font-size="7" text-anchor="end" fill="${a.tx}">${5 === e ? cur() : ""}${((e) => (e >= 1e6 ? +(e / 1e6).toFixed(1) + "M" : e >= 1e3 ? +(e / 1e3).toFixed(1) + "k" : e >= 10 ? `${Math.round(e)}` : e >= 1 ? "" + +e.toFixed(2) : e > 0 ? "" + +e.toPrecision(2) : "0"))(t * (typeof fxRate === "function" ? fxRate() : 1))}</text>`
           );
         })
         .join(""),

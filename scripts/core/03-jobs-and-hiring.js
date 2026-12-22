@@ -1119,7 +1119,7 @@
               }),
             ),
           ],
-          s = (e) => cur() + (e % 1 ? e.toFixed(2) : e.toLocaleString("en-US"));
+          s = (e) => (typeof usd === "function" ? usd(e) : cur() + (e % 1 ? e.toFixed(2) : e.toLocaleString("en-US")));
         (ev.innerHTML = `\n      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="jm-tag" style="margin-top:12px">Job</div>\n      <h4><img src="${jobIcon(e)}" alt=""><span>${e.t}</span></h4>\n      <div class="lead">Offer your services as a ${e.t.toLowerCase()} today!</div>\n      <label class="hr-lab">Pick your rate:</label>\n      <div class="hr-sel"><select id="gigRate">${n.map((e) => `<option value="${e}">${s(e)}/hour</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="gigGo">Post an ad</button>`),
           (ev.style.overflow = "visible");
         const r = () => {

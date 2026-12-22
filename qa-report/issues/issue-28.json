@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-18T15:27:20.639Z",
+  "lastSeen": "2026-12-18T15:27:38.381Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 777,
+  "seeds": [
+    777
+  ],
+  "kind": "pageerror",
+  "title": "state.lovers is not iterable",
+  "detail": "state.lovers is not iterable",
+  "count": 8,
+  "errorMessage": "state.lovers is not iterable",
+  "stackTrace": "TypeError: state.lovers is not iterable\n    at HTMLDivElement.<anonymous> (http://127.0.0.1:8081/scripts/core/22-love-and-pets.js?v=4:1709:19)\n    at HTMLDivElement.w (http://127.0.0.1:8081/scripts/tools/qol-guard.js?v=6:57:27)\n    at <anonymous>:856:62\n    at run (<anonymous>:810:17)\n    at QA.drivenFuzz (<anonymous>:855:15)\n    at async <anonymous>:388:23",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:27:20.110Z",
+      "action": "close-screen",
+      "detail": "MAIN MENU",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:20.296Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-6.png"
+}

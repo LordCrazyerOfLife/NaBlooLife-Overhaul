@@ -1,0 +1,189 @@
+{
+  "timestamp": "2026-12-18T15:27:51.015Z",
+  "lastSeen": "2026-12-18T15:27:51.194Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 424242,
+  "seeds": [
+    424242
+  ],
+  "kind": "fuzz-assert:negative-money-without-debt",
+  "title": "negative-money-without-debt",
+  "detail": "negative-money: money=-5000",
+  "count": 8,
+  "errorMessage": "negative-money-without-debt",
+  "stackTrace": "",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:27:35.429Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:35.550Z",
+      "action": "close-screen",
+      "detail": "ASSETS",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:35.630Z",
+      "action": "close-screen",
+      "detail": "RELATIONSHIPS",
+      "age": 0,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:36.089Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 30545,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:36.162Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 1,
+      "money": 30545,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:36.265Z",
+      "action": "event-choice",
+      "detail": "Teething -> Chew a teething ring",
+      "age": 1,
+      "money": 30545,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:36.489Z",
+      "action": "close-screen",
+      "detail": "MAIN MENU",
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:36.644Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "money": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:37.078Z",
+      "action": "notice",
+      "detail": "Driving License",
+      "age": 1,
+      "money": 29293,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:37.165Z",
+      "action": "notice",
+      "detail": "Driving License",
+      "age": 1,
+      "money": 29293,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:37.695Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 2,
+      "money": 64255,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:37.713Z",
+      "action": "notice",
+      "detail": "Global Pandemic (2020)",
+      "age": 2,
+      "money": 64255,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:37.768Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 30,
+      "money": 100,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:37.782Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 30,
+      "money": 100,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:37.794Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 30,
+      "money": 100,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:37.925Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 30,
+      "money": 100,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:38.680Z",
+      "action": "event-choice",
+      "detail": "child welfare at the door -> Protect my parents",
+      "age": 31,
+      "money": 30711,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:38.711Z",
+      "action": "event-choice",
+      "detail": "Case closed -> OK",
+      "age": 31,
+      "money": 30711,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:38.725Z",
+      "action": "event-choice",
+      "detail": "Case closed -> OK",
+      "age": 31,
+      "money": 30711,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:38.732Z",
+      "action": "event-choice",
+      "detail": "Case closed -> OK",
+      "age": 31,
+      "money": 30711,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-100.png"
+}

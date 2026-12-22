@@ -1,0 +1,9 @@
+[17:06:08] supervisor: inicio, faltantes {'es/pt': 57055, 'fr': 57055, 'id': 28359}
+[18:18:44] worker es ronda 0 termino (codigo 0)
+[18:18:44] worker pt ronda 0 termino (codigo 0)
+[18:18:44] worker fr ronda 0 termino (codigo 0)
+[18:18:44] worker id ronda 0 termino (codigo 0)
+[18:18:44] fusion es: 58218 celdas actualizadas
+[18:18:44] fusion pt: 58156 celdas actualizadas
+[18:18:55] ronda 0 fin: faltantes {'es/pt': 0, 'fr': 0, 'id': 0} | 72.8 min
+[18:18:55] COBERTURA 100%: 0 faltantes en todos los idiomas

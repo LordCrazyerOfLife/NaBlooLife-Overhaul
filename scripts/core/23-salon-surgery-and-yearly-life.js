@@ -1938,11 +1938,11 @@
                 av: "1f45b",
                 icon: "1f45b",
                 title: "Found Wallet",
-                desc: `You found a wallet on the sidewalk with ${cur()}${e} inside.`,
+                desc: `You found a wallet on the sidewalk with ${usd(e)} inside.`,
                 choices: [
                   [
                     "Keep the cash",
-                    () => fx({ money: +e, Happiness: 3 }, `I kept ${cur()}${e} from a wallet I found.`),
+                    () => fx({ money: +e, Happiness: 3 }, `I kept ${usd(e)} from a wallet I found.`),
                   ],
                   [
                     "Return it",
@@ -1987,13 +1987,13 @@
                 av: "1f468",
                 icon: "1f697",
                 title: "Breakdown",
-                desc: `Your car broke down on the highway. A mechanic quotes ${cur()}${e} for repairs.`,
+                desc: `Your car broke down on the highway. A mechanic quotes ${usd(e)} for repairs.`,
                 choices: [
                   [
-                    `Pay ${cur()}${e}`,
+                    `Pay ${usd(e)}`,
                     () =>
                       state.money >= e
-                        ? fx({ money: -e }, `I paid ${cur()}${e} to fix my car.`)
+                        ? fx({ money: -e }, `I paid ${usd(e)} to fix my car.`)
                         : fx({ Happiness: -6 }, "I couldn't afford to fix my car."),
                   ],
                   [
@@ -2118,10 +2118,10 @@
                 av: "1f469",
                 icon: "1f912",
                 title: "Health Scare",
-                desc: `Your doctor found something worrying and recommends a ${cur()}${e} procedure.`,
+                desc: `Your doctor found something worrying and recommends a ${usd(e)} procedure.`,
                 choices: [
                   [
-                    `Get the procedure (${cur()}${e})`,
+                    `Get the procedure (${usd(e)})`,
                     () => fx({ money: -e, Health: 15 }, "I had a medical procedure. I feel much better."),
                   ],
                   ["Ignore it", () => fx({ Health: -12 }, "I ignored my doctor's advice.")],
@@ -2146,7 +2146,7 @@
                     const e = Math.round(0.3 * Math.max(0, state.money || 0));
                     return fx(
                       { money: -e, Happiness: -15 },
-                      `I was scammed out of ${cur()}${e.toLocaleString()}.`,
+                      `I was scammed out of ${usd(e)}.`,
                     );
                   },
                 ],

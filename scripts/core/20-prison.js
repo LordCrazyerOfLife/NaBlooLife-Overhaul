@@ -25,7 +25,8 @@
           e.repeat &&
             (say(`Because of my prison record, the judge added ${e.repeat} year${e.repeat > 1 ? "s" : ""} to my sentence.`),
             plog(`${e.repeat} year(s) added for my prison record.`)),
-          jailUI();
+          jailUI(),
+          window.FL_CRIME && FL_CRIME.prison && FL_CRIME.prison.onIntake && FL_CRIME.prison.onIntake(e);
       }
       function jailUI() {
         phoneEl.classList.toggle("jailed", !!state.prison), updateDockTab(), renderAvatar(), renderStats();
@@ -91,6 +92,11 @@
           const left = Math.max(1, Math.min(5, Math.ceil(a.years - a.served)));
           state.paroleTerm = { until: state.age + left, crime: a.crime };
           x += `<br><br>You are on parole until age ${state.age + left}. Check in with your officer and stay out of trouble.`;
+        }
+        if (window.FL_CRIME && FL_CRIME.prison && FL_CRIME.prison.releaseHook) {
+          try {
+            x += FL_CRIME.prison.releaseHook(a, t);
+          } catch (err) {}
         }
         return x;
       }
@@ -462,6 +468,7 @@
           a("parole", "appeal", "Parole Hearing", o(e.death ? "No parole on death row" : paroleEligible(e) ? "Ask the board for a hearing" + lt(e, "parole") : "Not eligible yet")) +
           a("visit", "letter", "Visitors", o("Family and partner visits" + lt(e, "visit"))) +
           a("routine", "mind", "Yearly Routine", o("Do your useful activities in one go")) +
+          (window.FL_CRIME && FL_CRIME.prison ? a("crimenhub", "yard", "Prison Life", o("Prison respect, contraband, guards, tunnel and ways out"), CHEV) : "") +
           a("plog", "sentence", "Prison Log", o("What happened inside"), CHEV) +
           a("riot", "riot", "Riot", o("Start a riot" + lt(e, "riot"))) +
           a("tm", "tm", "Time Machine", o("Travel back in time")) +
@@ -697,6 +704,7 @@
         if ("parole" === e) return requestParole();
         if ("visit" === e) return prisonVisit();
         if ("routine" === e) return prisonRoutine();
+        if ("crimenhub" === e) return window.FL_CRIME && FL_CRIME.prison && FL_CRIME.prison.openHub ? FL_CRIME.prison.openHub() : void 0;
         if ("plog" === e) return openPrisonLog();
         return "letter" === e
           ? openLetter()
@@ -1014,7 +1022,7 @@
           (sBack.onclick = openPrison),
           (sList.innerHTML = PRISON_JOBS.map(
             ([t, a, o], n) =>
-              `<div class="row" data-j="${n}"><img src="prison/${a}.png"><div class="t"><b>${t}</b><span class="pj-pay">${e.job && e.job[0] === t ? "Your job · " : ""}${cur()}${pjFmt(o)}/day</span></div>${DOTS}</div>`,
+              `<div class="row" data-j="${n}"><img src="prison/${a}.png"><div class="t"><b>${t}</b><span class="pj-pay">${e.job && e.job[0] === t ? "Your job · " : ""}${usd(pjFmt(o))}/day</span></div>${DOTS}</div>`,
           ).join("")),
           sList.querySelectorAll("[data-j]").forEach(
             (t) =>
@@ -1027,7 +1035,7 @@
                     iconSrc: `prison/${a[1]}.png`,
                     title: a[0],
                     close: !0,
-                    rows: [["Salary", `${cur()}${pjFmt(a[2])}/day`]],
+                    rows: [["Salary", `${usd(pjFmt(a[2]))}/day`]],
                     choices: [
                       [
                         "Quit",
@@ -1049,7 +1057,7 @@
                   title: a[0],
                   close: !0,
                   lead: `Apply for a job as ${/^[aeiou]/i.test(a[0]) ? "an" : "a"} ${a[0].toLowerCase()}?`,
-                  rows: [["Salary", `${cur()}${pjFmt(a[2])}/day`]],
+                  rows: [["Salary", `${usd(pjFmt(a[2]))}/day`]],
                   choices: [
                     [
                       "Apply",

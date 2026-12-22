@@ -488,7 +488,7 @@ que el usuario diga "es mio" no cuenta.
     add(ov,
       row(T("Peak viewers", "Pico de espectadores", "Pico de espectadores"), compact(r.peak)),
       row(T("New followers", "Seguidores nuevos", "Novos seguidores"), "+" + compact(r.newFollowers)),
-      row(T("Gifts", "Regalos", "Presentes"), "$" + r.gifts),
+      row(T("Gifts", "Regalos", "Presentes"), typeof usd === "function" ? usd(r.gifts) : "$" + r.gifts),
       row(T("Hype", "Hype", "Hype"), r.hype + "/100"));
     const lines = [];
     if (r.banned) lines.push(T("The platform pulled the plug.", "La plataforma te desconectó.", "A plataforma te desligou."));

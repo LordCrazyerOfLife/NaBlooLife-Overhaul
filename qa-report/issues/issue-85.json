@@ -1,0 +1,198 @@
+{
+  "timestamp": "2026-12-18T15:27:45.093Z",
+  "lastSeen": "2026-12-18T15:27:45.093Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 777,
+  "seeds": [
+    777
+  ],
+  "kind": "fuzz:openRelationships",
+  "title": "fuzz delete-arrays openRelationships",
+  "detail": "Cannot read properties of undefined (reading 'map')",
+  "count": 1,
+  "errorMessage": "fuzz delete-arrays openRelationships",
+  "stackTrace": "TypeError: Cannot read properties of undefined (reading 'map')\n    at openRelationships (http://127.0.0.1:8081/scripts/core/06-relationships.js?v=2:14:16)\n    at window.openRelationships (http://127.0.0.1:8081/unsorted/invest.js?v=61:3422:18)\n    at openRelationships (http://127.0.0.1:8081/mod/content-packs/social-life.js?v=5:1626:12)\n    at gate (http://127.0.0.1:8081/scripts/tools/mod-switch.js?v=2:48:62)\n    at openRelationships (http://127.0.0.1:8081/mod/content-packs/cps-foster.js?v=1:786:22)\n    at gate (http://127.0.0.1:8081/scripts/tools/mod-switch.js?v=2:48:62)\n    at <anonymous>:847:54\n    at run (<anonymous>:810:17)\n    at QA.drivenFuzz (<anonymous>:846:13)\n    at async <anonymous>:388:23",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:27:41.696Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 9999,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:41.826Z",
+      "action": "close-screen",
+      "detail": "ASSETS",
+      "age": 9999,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:41.899Z",
+      "action": "close-screen",
+      "detail": "RELATIONSHIPS",
+      "age": 9999,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:42.591Z",
+      "action": "event-choice",
+      "detail": "Upset Stomach -> It doesn't bother me",
+      "age": 10000,
+      "money": 29027,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:42.635Z",
+      "action": "event-choice",
+      "detail": "Upset Stomach -> Search the web",
+      "age": 10000,
+      "money": 29027,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:42.698Z",
+      "action": "notice",
+      "detail": "A painting in the attic",
+      "age": 10000,
+      "money": 29027,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:42.710Z",
+      "action": "notice",
+      "detail": "A painting in the attic",
+      "age": 10000,
+      "money": 29027,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:42.716Z",
+      "action": "notice",
+      "detail": "A painting in the attic",
+      "age": 10000,
+      "money": 29027,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:42.980Z",
+      "action": "event-choice",
+      "detail": "Smoking Addiction -> OK",
+      "age": 10000,
+      "money": 29027,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:43.090Z",
+      "action": "event-choice",
+      "detail": "Weed Addiction -> OK",
+      "age": -5,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:43.176Z",
+      "action": "close-screen",
+      "detail": "MAIN MENU",
+      "age": -5,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:43.249Z",
+      "action": "event-choice",
+      "detail": "Death -> Attend his funeral",
+      "age": -5,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:43.328Z",
+      "action": "event-choice",
+      "detail": "Death -> Attend her funeral",
+      "age": -5,
+      "money": 62390,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:43.477Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": -5,
+      "money": 243960,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:43.586Z",
+      "action": "close-screen",
+      "detail": "ASSETS",
+      "age": -5,
+      "money": 243960,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:43.713Z",
+      "action": "close-screen",
+      "detail": "RELATIONSHIPS",
+      "age": -5,
+      "money": 243960,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:43.791Z",
+      "action": "notice",
+      "detail": "To help the healing",
+      "age": -5,
+      "money": 243960,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:43.820Z",
+      "action": "notice",
+      "detail": "To help the healing",
+      "age": -5,
+      "money": 243960,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:43.860Z",
+      "action": "notice",
+      "detail": "To help the healing",
+      "age": -5,
+      "money": 243960,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:43.911Z",
+      "action": "notice",
+      "detail": "To help the healing",
+      "age": -5,
+      "money": 243960,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-42.png"
+}

@@ -1194,6 +1194,11 @@
       }
       const curFix = (e) => {
         const t = cur();
+        const cv = (num, suf) => {
+          const k = suf ? { k: 1e3, m: 1e6, b: 1e9, t: 1e12 }[suf.toLowerCase()] || 1 : 1,
+            n = (Number(String(num).replace(/,/g, "")) || 0) * k;
+          return typeof usd === "function" ? usd(n) : t + n.toLocaleString("en-US");
+        };
         if ("$" === t) return;
         const a = (e) => {
           3 !== e.nodeType
@@ -1202,7 +1207,7 @@
               e.childNodes.forEach(a)
             : /(?<![A-Za-z$])\$\d/.test(e.nodeValue) &&
               !e.parentElement?.closest(".news, script, style") &&
-              (e.nodeValue = e.nodeValue.replace(/(?<![A-Za-z$])\$(?=\d)/g, t));
+              (e.nodeValue = e.nodeValue.replace(/(?<![A-Za-z0-9$])\$(\d[\d,]*(?:\.\d+)?)([kKmMbBtT])?/g, (m, num, suf) => cv(num, suf)));
         };
         a(e);
       };

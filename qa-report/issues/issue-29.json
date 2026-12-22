@@ -1,0 +1,198 @@
+{
+  "timestamp": "2026-12-18T15:27:49.006Z",
+  "lastSeen": "2026-12-18T15:27:49.105Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 424242,
+  "seeds": [
+    424242
+  ],
+  "kind": "fuzz-assert:dom-bad-number",
+  "title": "dom-bad-number",
+  "detail": "null-numbers: #money=€NaN",
+  "count": 7,
+  "errorMessage": "dom-bad-number",
+  "stackTrace": "",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:27:27.414Z",
+      "action": "notice",
+      "detail": "New Friend",
+      "age": 4,
+      "money": 63728,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:27.431Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 4,
+      "money": 63728,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:27.448Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 4,
+      "money": 63728,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:27.591Z",
+      "action": "close-screen",
+      "detail": "MAIN MENU",
+      "age": null,
+      "money": null,
+      "cash": null,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:27.662Z",
+      "action": "event-choice",
+      "detail": "News from Hector -> Rush them off the phone",
+      "age": 4,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:27.701Z",
+      "action": "event-choice",
+      "detail": "News from Hector -> Rush them off the phone",
+      "age": 4,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:27.726Z",
+      "action": "notice",
+      "detail": "Money protected",
+      "age": 4,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:27.745Z",
+      "action": "notice",
+      "detail": "Money protected",
+      "age": 4,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:27.850Z",
+      "action": "close-screen",
+      "detail": "OCCUPATION",
+      "age": 4,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:27.958Z",
+      "action": "close-screen",
+      "detail": "ASSETS",
+      "age": 4,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:28.099Z",
+      "action": "event-choice",
+      "detail": "Parents' anniversary -> Join them",
+      "age": 4,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:28.178Z",
+      "action": "notice",
+      "detail": "How it went",
+      "age": 4,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:28.229Z",
+      "action": "notice",
+      "detail": "How it went",
+      "age": 4,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:28.260Z",
+      "action": "close-screen",
+      "detail": "RELATIONSHIPS",
+      "age": 4,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:28.851Z",
+      "action": "event-choice",
+      "detail": "Vaccination -> Bite her",
+      "age": 5,
+      "money": 30225,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:28.881Z",
+      "action": "notice",
+      "detail": "Vaccination",
+      "age": 5,
+      "money": 30225,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:28.907Z",
+      "action": "notice",
+      "detail": "Vaccination",
+      "age": 5,
+      "money": 30225,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:29.082Z",
+      "action": "event-choice",
+      "detail": "Quality Time -> Of course I will",
+      "age": 5,
+      "money": 30225,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:29.111Z",
+      "action": "notice",
+      "detail": "Quality time",
+      "age": 5,
+      "money": 30225,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:27:29.145Z",
+      "action": "notice",
+      "detail": "Quality time",
+      "age": 5,
+      "money": 30225,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-80.png"
+}

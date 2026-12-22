@@ -3172,6 +3172,9 @@
       .phone:not(.gold) .tab[data-tab="Activities"] .ic {
         background: #f2994a;
       }
+      .phone:not(.gold) .tab[data-tab] .ic.img {
+        background: none;
+      }
       .nav {
         position: relative;
       }
@@ -3254,10 +3257,11 @@
       }
       .ic.img {
         background: none;
+        overflow: hidden;
       }
       .ic.img img {
-        width: 33px;
-        height: 33px;
+        width: 36px;
+        height: 36px;
         display: block;
       }
       .notice-wrap {

@@ -55,7 +55,7 @@
     c = (e) => `bball/r${e}.png`,
     u = () => state.bball,
     d = () => !!(state.job && state.job.athlete && u()),
-    h = (e) => (e >= 1e6 ? `${cur()}${(e / 1e6).toFixed(1).replace(/\.0$/, "")}M` : usd(e)),
+    h = (e) => { const v = e * (typeof fxRate === "function" ? fxRate() : 1); return v >= 1e6 ? `${cur()}${(v / 1e6).toFixed(1).replace(/\.0$/, "")}M` : usd(e); },
     p = (e) => e + (e % 100 >= 11 && e % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][e % 10] || "th"),
     m = () => state.birthYear + state.age,
     y = () => athleticism(),

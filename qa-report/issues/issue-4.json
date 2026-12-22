@@ -1,0 +1,199 @@
+{
+  "timestamp": "2026-12-18T15:33:41.632Z",
+  "lastSeen": "2026-12-18T15:40:58.371Z",
+  "gameVersion": "NaBlooLife v0.2 (update log 2026-12-17)",
+  "seed": 10000,
+  "seeds": [
+    10000,
+    30000
+  ],
+  "kind": "assertion:negative-money-without-debt",
+  "title": "negative-money-without-debt",
+  "detail": "money=-113",
+  "count": 16,
+  "errorMessage": "negative-money-without-debt",
+  "stackTrace": "",
+  "last20Actions": [
+    {
+      "t": "2026-12-18T15:33:24.327Z",
+      "action": "notice",
+      "detail": "Cancelled Plans",
+      "age": 18,
+      "money": 690318,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:24.372Z",
+      "action": "notice",
+      "detail": "Cancelled Plans",
+      "age": 18,
+      "money": 690318,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:24.428Z",
+      "action": "ageUp",
+      "detail": "",
+      "age": 18,
+      "money": 690318,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:24.539Z",
+      "action": "ageUp",
+      "detail": "",
+      "age": 18,
+      "money": 690318,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:24.662Z",
+      "action": "ageUp",
+      "detail": "",
+      "age": 18,
+      "money": 690318,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:28.438Z",
+      "action": "ageUp",
+      "detail": "",
+      "age": 19,
+      "money": 689946,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:31.495Z",
+      "action": "notice",
+      "detail": "Bank account hacked",
+      "age": 19,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:31.673Z",
+      "action": "notice",
+      "detail": "Bank account hacked",
+      "age": 19,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:31.776Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 19,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:31.967Z",
+      "action": "notice",
+      "detail": "Celebrity World",
+      "age": 19,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:32.103Z",
+      "action": "event-choice",
+      "detail": "Job Referral -> That's not for me",
+      "age": 19,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:32.224Z",
+      "action": "ageUp",
+      "detail": "",
+      "age": 19,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:32.611Z",
+      "action": "event-choice",
+      "detail": "A gift from Veronica -> Say thank you",
+      "age": 19,
+      "money": 0,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:32.724Z",
+      "action": "ageUp",
+      "detail": "",
+      "age": 19,
+      "money": 259,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:33.706Z",
+      "action": "ageUp",
+      "detail": "",
+      "age": 19,
+      "money": 259,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:33.858Z",
+      "action": "ageUp",
+      "detail": "",
+      "age": 19,
+      "money": 259,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:34.004Z",
+      "action": "ageUp",
+      "detail": "",
+      "age": 19,
+      "money": 259,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:34.209Z",
+      "action": "ageUp",
+      "detail": "",
+      "age": 19,
+      "money": 259,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:34.351Z",
+      "action": "ageUp",
+      "detail": "",
+      "age": 19,
+      "money": 259,
+      "cash": 0,
+      "dead": false
+    },
+    {
+      "t": "2026-12-18T15:33:34.492Z",
+      "action": "ageUp",
+      "detail": "",
+      "age": 19,
+      "money": 259,
+      "cash": 0,
+      "dead": false
+    }
+  ],
+  "screenshot": "screenshots/issue-1.png"
+}

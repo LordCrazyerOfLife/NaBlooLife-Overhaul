@@ -345,12 +345,14 @@
             n = Math.min(1.6, 0.6 + a / 60);
           return 1e3 * Math.round(Math.min(t, e * (t / e) ** o * n) / 1e3);
         },
-        fmtWorth = (e) =>
-          e >= 1e9
-            ? `${cur()}${(e / 1e9).toFixed(1).replace(/\.0$/, "")}B`
-            : e >= 1e6
-              ? `${cur()}${(e / 1e6).toFixed(1).replace(/\.0$/, "")}M`
+        fmtWorth = (e) => {
+          const v = e * (typeof fxRate === "function" ? fxRate() : 1);
+          return v >= 1e9
+            ? `${cur()}${(v / 1e9).toFixed(1).replace(/\.0$/, "")}B`
+            : v >= 1e6
+              ? `${cur()}${(v / 1e6).toFixed(1).replace(/\.0$/, "")}M`
               : usd(e);
+        };
       function celebApp() {
         if (state.age < 18)
           return notice("Too Young", "You must be at least 18 to use the celebrity dating app.", null, !0);

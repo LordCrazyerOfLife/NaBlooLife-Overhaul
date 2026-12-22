@@ -42,8 +42,10 @@ que el usuario diga "es mio" no cuenta.
     const neg = n < 0;
     const a = Math.abs(n);
     const c = typeof cur === "function" ? cur() : "$";
-    const f = a >= 1e9 ? (a / 1e9).toFixed(2).replace(/\.?0+$/, "") + "B" : a >= 1e6 ? (a / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : a >= 1e4 ? Math.round(a / 1e3) + "K" : typeof usd === "function" ? usd(a).replace(/^-/, "") : a.toLocaleString("en-US");
-    return (neg ? "-" : "") + (/^[0-9]/.test(f) && !/[$€£]/.test(f) ? c : "") + f;
+    const v = a * (typeof fxRate === "function" ? fxRate() : 1);
+    if (v < 1e4 && typeof usd === "function") return (neg ? "-" : "") + usd(a).replace(/^-/, "");
+    const f = v >= 1e9 ? (v / 1e9).toFixed(2).replace(/\.?0+$/, "") + "B" : v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : v >= 1e4 ? Math.round(v / 1e3) + "K" : v.toLocaleString("en-US");
+    return (neg ? "-" : "") + c + f;
   };
   const chev = () => (typeof CHEV !== "undefined" ? CHEV : "");
   const snd = (n) => {

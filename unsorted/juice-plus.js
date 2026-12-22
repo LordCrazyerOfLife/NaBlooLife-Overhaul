@@ -138,7 +138,7 @@
   let shown = null;
   let raf = 0;
   let lastCoin = 0;
-  const fmt = (v) => (typeof cur === "function" ? cur() : "$") + Math.round(v).toLocaleString("en-US");
+  const fmt = (v) => (typeof usd === "function" ? usd(Math.round(v)) : (typeof cur === "function" ? cur() : "$") + Math.round(v).toLocaleString("en-US"));
   const bank = () => (typeof bankTotal === "function" ? bankTotal() : Number(state.money) || 0);
   function rollMoney() {
     try {
