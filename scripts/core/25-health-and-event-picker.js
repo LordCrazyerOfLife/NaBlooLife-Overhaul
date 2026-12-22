@@ -944,19 +944,7 @@
             r = t.general
               ? `Addiction runs in ${"your family" === n ? "your family" : `the family (${n})`}.`
               : `It runs in the family: you inherited it from ${n}.`;
-          if ("add" === a.grp) {
-            const e = INH_ADD[t.id] || a.name.toLowerCase();
-            addictions().includes(e) || addictions().push(e),
-              say(`I became addicted to ${e}, just like ${n.replace(/\byour\b/g, "my")}.`),
-              queuePopup(() =>
-                illnessCard(
-                  s || "vice/brain.png",
-                  a.name,
-                  `You are now addicted to ${e}.<br><br>${r}`,
-                  "Addiction",
-                ),
-              );
-          } else
+          if ("add" === a.grp) continue;
             "depression" === t.id
               ? (state.depressed || (state.depressed = { since: state.age, famYears: [] }),
                 inheritIll(a, t.id),
