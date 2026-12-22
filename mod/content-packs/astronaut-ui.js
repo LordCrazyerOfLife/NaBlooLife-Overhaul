@@ -43,7 +43,7 @@
     const chancePct = req.ok ? Math.round(A.applyChance() * 100) : 0;
     const reqHtml = req.list.map((x) => `<div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0"><span>${x.ok ? "✓" : "✗"} ${esc(x.label)}</span><span>${esc(x.value)}</span></div>`).join("");
     const html =
-      `<div class="row sm" style="display:block"><b>Space Agency</b><span>Explore the cosmos. The agency takes university graduates with strong grades and a fit body, then trains them for orbit and beyond.</span><div style="margin-top:6px">${reqHtml}</div>${req.ok ? `<div style="margin-top:6px;font-size:12px">Acceptance chance: ${chancePct}%</div>` : ""}</div>` +
+      `<div class="row sm" style="display:block"><b>Space Agency</b><div style="margin-top:6px">${reqHtml}</div>${req.ok ? `<div style="margin-top:6px;font-size:12px">Acceptance chance: ${chancePct}%</div>` : ""}</div>` +
       (p.retired ? `<div class="row sm" style="display:block"><b>Retired astronaut</b><span>You left the agency as ${esc(p.retiredRank || "Astronaut")} after ${p.missions || 0} mission(s). You can apply again if you want back in.</span></div>` : "") +
       row('data-a="apply"', "special/astronaut.png", "Apply to the Astronaut Corps", applied ? "Application under review this year" : req.ok ? `Submit your file · chance ${chancePct}%` : "Meet the requirements first", applied || !req.ok);
     show("ASTRONAUT", () => (typeof openSpecialCareers === "function" ? openSpecialCareers() : backOccupation()), html);

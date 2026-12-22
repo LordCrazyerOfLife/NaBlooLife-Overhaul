@@ -486,7 +486,7 @@
     const c = curOf(b);
     const el = document.createElement("div");
     el.className = "stat-l bg-chip";
-    el.innerHTML = `Body<span class="e">${c.h} cm · ${Math.round(c.w)} kg · ${c.s} cm span</span>`;
+    el.innerHTML = `Body<span class="e">${Math.round(c.h / 2.54)} in · ${Math.round(c.w)} kg · ${Math.round(c.s / 2.54)} in span</span>`;
     el.onclick = open;
     stats.appendChild(el);
     const home = document.querySelector(".home");
@@ -494,8 +494,8 @@
   };
 
   const css = `
-    .bg-chip{cursor:pointer}
-    .bg-chip .e{font-weight:700}
+    .bg-chip{cursor:pointer;grid-column:1 / -1;justify-content:flex-start;white-space:normal;height:auto;padding:2px 7px}
+    .bg-chip .e{font-weight:700;width:auto;text-align:left;white-space:normal}
     .bg-wrap{position:absolute;inset:0;background:rgba(0,0,0,.72);z-index:11;display:none;align-items:center;justify-content:center;padding:0 14px}
     .bg-wrap.open{display:flex}
     .bg-sheet{position:relative;width:100%;max-height:88%;overflow:auto;background:#fff;color:#1b1b1b;border:3px solid #e2401f;border-radius:14px;padding:20px 16px 14px;box-shadow:0 6px 24px rgba(0,0,0,.4)}

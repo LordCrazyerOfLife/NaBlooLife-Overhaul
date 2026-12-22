@@ -81,7 +81,7 @@
       id: "astronaut",
       name: "Astronaut Career",
       icon: "emoji/1f680.png",
-      src: "../mod/content-packs/astronaut-ui.js?v=1",
+      src: "../mod/content-packs/astronaut-ui.js?v=2",
       deps: ["../mod/content-packs/astronaut-data.js?v=1", "../mod/content-packs/astronaut.js?v=1"],
       desc: "Full Space Agency astronaut career in Occupation, Special Careers: apply with a university degree, Smarts 60+ and Health 65+, train three times a year in eight drills, fly eleven missions from suborbital hops to Moon and Mars landings with pre-flight and in-flight decisions, earn mission patches, medals, fame and prestige, ask the promotion board for five ranks from Astronaut Cadet to Astronaut General, do public appearances and leave, and retire with a pension after 5 years.",
     },
@@ -223,7 +223,7 @@
       id: "body-genes",
       name: "Body Genes",
       icon: "emoji/1f9ec.png",
-      src: "../mod/content-packs/body-genes.js?v=3",
+      src: "../mod/content-packs/body-genes.js?v=4",
       desc: "Height, weight and wingspan are inherited from the family. Every person gets a stable genetic potential, grows into it year by year, and the adult body helps or hurts you in sports. Adds yearly everyday moments about your body and passes your traits on to your children.",
     },
     {
