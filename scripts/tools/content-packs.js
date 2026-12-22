@@ -260,7 +260,7 @@
         "../mod/content-packs/crime-update-prison-data.js?v=1",
         "../mod/content-packs/crime-update-prison-events.js?v=1",
         "../mod/content-packs/crime-update.js?v=1",
-        "../mod/content-packs/crime-update-ui.js?v=1",
+        "../mod/content-packs/crime-update-ui.js?v=2",
         "../mod/content-packs/crime-update-prison.js?v=1",
       ],
       desc: "Expands Gang Bang, My Cartel and Mafia with 36 organized crime jobs (12 per path), each with requirements, preparation, a during-job situation and delayed consequences. 50 shared events across Police, Rivals, Organization and Luck, full faction option lists for Gang Bang, Cartel, Mafia and Police, safe house upgrades for the existing My Cartel houses, and an expanded prison: respect rewards, entry based on crime/rank/Evidence, cellmates and hiding spots, cigarettes and favors, contraband routes, corrupt/strict/grudge guards, changing warden rules, injuries and illness, contact limits, outside organization activity with wiretap risk, new prison events, and six exit paths including a staged tunnel, armed rescue and bought judge.",

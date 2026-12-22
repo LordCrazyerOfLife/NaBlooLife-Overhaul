@@ -102,11 +102,16 @@
     const label = path === "gang" ? "GANG BANG" : path === "cartel" ? "MY CARTEL" : "MAFIA";
     let html = "";
     if (!a.joined) {
-      html += r(`data-cu="join"`, "emoji/1f465.png", `Join ${i.label}`, "This path uses your real career rank, crew and heat. Open the career screen first.") +
-        `<div class="row sm"><div class="t"><b>No membership</b><span>You have to be part of ${esc(i.label)} before running its jobs.</span></div></div>`;
+      html += r(`data-cu="join"`, "emoji/1f465.png", `Join ${i.label}`, "");
     } else {
       html += `<div class="row sm" style="display:block"><b>${esc(a.label)}</b><span>Rank ${a.rank + 1} · ${a.members} crew · ${a.gear} gear · ${a.contacts} contacts · Heat ${Math.round(a.heat)} · Respect ${Math.round(a.rep)}</span></div>` +
-        r(`data-cu="options"`, "emoji/2699-fe0f.png", "Faction Options", "Buy gear, recruit crew, buy contacts and manage heat") +
+        `<div class="sec">Faction Options</div>` +
+        (F.optionsFor(path) || []).map((o) => {
+          const used = F.optionUsed(o);
+          const eff = F.fxSummary(o.fx).join(" · ");
+          const sub = `${o.d}${eff ? ` · ${eff}` : ""} · ${Number(o.cost) ? usd(o.cost) : "Free"}${used ? " · done this year" : ""}`;
+          return r(`data-opt="${o.id}"`, o.icon, esc(o.name), sub, used);
+        }).join("") +
         `<div class="sec">Jobs</div>`;
       crimes.forEach((crime) => {
         const chk = reqCheck(crime);
@@ -130,6 +135,16 @@
         openPrep(crime);
       };
     });
+    sList.querySelectorAll("[data-opt]").forEach((el) => {
+      el.onclick = () => {
+        const o = (F.optionsFor(path) || []).find((x) => x.id === el.dataset.opt);
+        if (!o) return;
+        const res = F.runOption(o);
+        if (!res.ok) return notice("Not done", esc(res.msg), null, true);
+        if (typeof say === "function") say(`I took care of ${o.name.toLowerCase()}.`);
+        notice(o.name, esc(res.lines.length ? res.lines.join("<br>") : "Done."), () => openCrimePath(path));
+      };
+    });
   }
   function favoriteOpen(i) {
     try { if (typeof i.open === "function") i.open(); } catch (e) {}
@@ -147,7 +162,7 @@
       return r(`data-opt="${o.id}"`, o.icon, esc(o.name), sub, used);
     }).join("");
     const back = path === "police" ? openHub : () => openCrimePath(path);
-    openScreen(`${path.toUpperCase()} OPTIONS`, back, `<div class="row sm" style="display:block"><b>${esc(i.label)}</b><span>${path === "police" ? "Ways to cool down the police, shift blame and clear evidence." : "Spend money to make the path stronger. Gear, crew and contacts can be bought again."}</span></div>` + html);
+    openScreen(`${path.toUpperCase()} OPTIONS`, back, html);
     sList.querySelectorAll("[data-opt]").forEach((el) => {
       el.onclick = () => {
         const o = opts.find((x) => x.id === el.dataset.opt);
@@ -325,9 +340,9 @@
   // ------------------------------------------------------------ safe houses, delayed, history
   function openSafeHouses() {
     const safe = F.safeState();
-    let html = `<div class="row sm" style="display:block"><b>My Cartel safe houses</b><span>These are the existing safe houses from My Cartel. Buying the house stays in My Cartel; upgrades are added here and slow the heat down every year.</span></div>`;
+    let html = ``;
     if (!safe.owned.length) {
-      html += `<div class="row sm" style="display:block"><b>No safe houses yet</b><span>Buy a house in My Cartel and come back here to fit it out.</span></div>`;
+      html += ``;
     } else {
       safe.owned.forEach((hid) => {
         const house = safe.list.find((h) => h.id === hid) || { name: hid, sprite: "house3.png", hide: 0 };
@@ -397,7 +412,7 @@
     if (typeof sTitle === "undefined" || !sList || sTitle.textContent !== "CRIME") return;
     if (sList.querySelector("#cuCrimeRow")) return;
     sList.insertAdjacentHTML("beforeend",
-      `<div class="sec">Organized crime</div><div class="row" id="cuCrimeRow"><img src="emoji/1f576-fe0f.png"><div class="t"><b>Crime Network</b><span>Gang Bang, My Cartel, Mafia, police options, safe houses and consequences</span></div>${dotsIco()}</div>`);
+      `<div class="sec">Organized crime</div><div class="row" id="cuCrimeRow"><img src="emoji/1f576-fe0f.png"><div class="t"><b>Crime Network</b></div>${dotsIco()}</div>`);
     const row = document.getElementById("cuCrimeRow");
     if (row) row.onclick = () => { if (typeof play === "function") play("choice"); openHub(); };
   }
@@ -405,7 +420,7 @@
     if (typeof sTitle === "undefined" || !sList) return;
     const title = sTitle.textContent || "";
     if (title === "GANG BANG" && !document.getElementById("cuGangRow")) {
-      sList.insertAdjacentHTML("beforeend", `<div class="sec">Crime</div><div class="row" id="cuGangRow"><img src="emoji/1f576-fe0f.png"><div class="t"><b>Gang Bang Operations</b><span>Jobs, faction options, stats and consequences</span></div>${dotsIco()}</div>`);
+      sList.insertAdjacentHTML("beforeend", `<div class="sec">Crime</div><div class="row" id="cuGangRow"><img src="emoji/1f576-fe0f.png"><div class="t"><b>Gang Bang Operations</b></div>${dotsIco()}</div>`);
       const row = document.getElementById("cuGangRow");
       if (row) row.onclick = () => { if (typeof play === "function") play("choice"); openCrimePath("gang"); };
     }
@@ -417,7 +432,7 @@
     }
     const mafiaJob = !!sList.querySelector('[data-mf="crime"]');
     if ((title === "MAFIA" || title === "THE FAMILY" || mafiaJob) && !document.getElementById("cuMafiaRow")) {
-      sList.insertAdjacentHTML("beforeend", `<div class="sec">Crime</div><div class="row" id="cuMafiaRow"><img src="emoji/1f576-fe0f.png"><div class="t"><b>Mafia Operations</b><span>Jobs, faction options, stats and consequences</span></div>${dotsIco()}</div>`);
+      sList.insertAdjacentHTML("beforeend", `<div class="sec">Crime</div><div class="row" id="cuMafiaRow"><img src="emoji/1f576-fe0f.png"><div class="t"><b>Mafia Operations</b></div>${dotsIco()}</div>`);
       const row = document.getElementById("cuMafiaRow");
       if (row) row.onclick = () => { if (typeof play === "function") play("choice"); openCrimePath("mafia"); };
     }
