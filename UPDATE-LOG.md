@@ -1,5 +1,18 @@
 Update log
 YOURLIFE — UPDATE LOG
+NaBlooLife · December 22, 2026 (Astronaut career and Crime update)
+
+A new Astronaut career, a Crime update with crimes, prison and safe houses, and fixes for Gmail and the Username Market.
+
++ NEW: Astronaut career pack. Apply to the Space Agency, train, fly missions, walk in space, land on the Moon and Mars, get promoted and retire with a pension.
++ NEW: Crime update. A shared engine for Gang Bang, My Cartel and Mafia with police attention, evidence, wanted status, reputation, loyalty and rivalry stats, delayed consequences, shared events and options.
++ NEW: Crime update UI. Options, safe house upgrades, a crime life screen, prison menu, prison events and prison data.
++ NEW: Crime update safe houses. Buy and upgrade safe houses to lower heat and evidence.
++ NEW: Crime update prison. Overhauled prison with time left, parole hearings, visitors, a yearly routine and a prison log.
++ FIX: Creating a Gmail account with a username and password now works.
++ FIX: Buying usernames in the Username Market now works.
++ FIX: Various small fixes across jobs, prison, love and pets, salon and surgery, health, menus and saves, death and school, spirits and mind body, social life, setup and stats, avatar and faces, and social accounts.
+
 NaBlooLife · December 21, 2026 (Export, import, saves, birth and screen ratio fixes)
 
 Export and import work again, saves show the right data, due babies arrive and the screen keeps its real ratio.
