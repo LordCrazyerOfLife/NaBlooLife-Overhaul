@@ -333,7 +333,7 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
       else if (typeof screen !== "undefined") screen.classList.remove("open");
     });
     if (typeof sList === "undefined") return;
-    const freq = +ls.get(K.freq, "20") || 20,
+    const freq = +ls.get(K.freq, "40") || 40,
       freqLabel = freq % 60 === 0 ? `${freq / 60} minute${freq / 60 === 1 ? "" : "s"}` : `${freq} seconds`,
       low = on(K.low),
       over = low ? " (overridden by Low-End Mode)" : "";
@@ -376,9 +376,10 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
       save: manualSave,
       auto: () => { ls.set(K.auto, on(K.auto, "1") ? "0" : "1"); openHub(); },
       freq: () => {
-        const list = [10, 20, 30, 60, 120, 300],
-          cur = +ls.get(K.freq, "20") || 20;
+        const list = [10, 20, 30, 40, 60, 120, 300],
+          cur = +ls.get(K.freq, "40") || 40;
         ls.set(K.freq, cycle(list, cur));
+        ls.set("fl_save_freq40", "1");
         openHub();
       },
       slots: openSlots,
@@ -760,43 +761,203 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
       savedAt: p.savedAt || Date.now(),
     };
   }
+  // Mobile export / import helpers (Android WebView, iOS WKWebView and mobile browsers)
+  const androidBridge = () => (window.FLNative && typeof window.FLNative.saveToDownloads === "function" ? window.FLNative : null);
+  const iosBridge = () =>
+    window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.FLNative
+      ? window.webkit.messageHandlers.FLNative
+      : null;
+  function b64ToText(b64) {
+    const bin = atob(String(b64 || ""));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if (typeof TextDecoder !== "undefined") return new TextDecoder("utf-8").decode(bytes);
+    let out = "";
+    for (let i = 0; i < bytes.length; i++) out += String.fromCharCode(bytes[i]);
+    try {
+      return decodeURIComponent(escape(out));
+    } catch {
+      return out;
+    }
+  }
+  function downloadByLink(fileName, blob, content) {
+    let url = "";
+    try {
+      url = URL.createObjectURL(blob || new Blob([content], { type: "application/json" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        try {
+          URL.revokeObjectURL(url);
+        } catch {}
+        a.remove();
+      }, 2000);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function exportSheet(fileName, content, title, text) {
+    try {
+      document.querySelectorAll(".sh-export").forEach((n) => n.remove());
+    } catch {}
+    const wrap = document.createElement("div");
+    wrap.className = "ios-wrap sh-export";
+    wrap.innerHTML =
+      `<div class="ios-box" style="max-width:96%;width:420px"><h4>${esc(title)}</h4><p>${esc(text)}</p>` +
+      `<textarea readonly style="width:100%;height:150px;font:12px ui-monospace,Menlo,Consolas,monospace;margin:8px 0 10px;padding:8px;border-radius:8px;border:1px solid #bbb;user-select:text;-webkit-user-select:text;resize:vertical">${esc(content)}</textarea>` +
+      `<a data-exp-dl download="${esc(fileName)}" href="#" style="display:block;padding:10px;border-radius:10px;background:#1a7ed6;color:#fff;text-decoration:none;font-weight:700;margin-bottom:8px">Download JSON</a>` +
+      `<button data-exp-copy>Copy JSON</button><button data-exp-close><b>Close</b></button></div>`;
+    let url = "";
+    try {
+      url = URL.createObjectURL(new Blob([content], { type: "application/json" }));
+    } catch {}
+    const dl = wrap.querySelector("[data-exp-dl]");
+    if (!url) dl.style.display = "none";
+    else dl.href = url;
+    wrap.querySelector("[data-exp-copy]").onclick = () => {
+      const ta = wrap.querySelector("textarea");
+      const done = () => notify("Copied", "The JSON is on your clipboard.");
+      try {
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, 99999999);
+        if (document.execCommand("copy")) return done();
+      } catch {}
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(content).then(done, () => {});
+    };
+    wrap.querySelector("[data-exp-close]").onclick = () => {
+      if (url)
+        try {
+          URL.revokeObjectURL(url);
+        } catch {}
+      wrap.remove();
+    };
+    (phone() || document.body).append(wrap);
+  }
+  function deliverExport(fileName, content) {
+    const ab = androidBridge();
+    if (ab) {
+      try {
+        const res = String(ab.saveToDownloads(fileName, "application/json", content) || "");
+        if (res.indexOf("OK:") === 0) return notify("Exported", `Saved to ${res.slice(3) || "Downloads/" + fileName}.`);
+        if (res.indexOf("ERR:") === 0)
+          return exportSheet(fileName, content, "Export Save", "Downloads could not be written: " + res.slice(4));
+      } catch {}
+    }
+    const ib = iosBridge();
+    if (ib) {
+      try {
+        ib.postMessage({ action: "export", filename: fileName, content });
+        return;
+      } catch {}
+    }
+    const mime = "application/json";
+    let blob = null,
+      file = null;
+    try {
+      blob = new Blob([content], { type: mime });
+      file = new File([blob], fileName, { type: mime });
+    } catch {}
+    const touch = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
+    if (file && navigator.share && navigator.canShare) {
+      let can = false;
+      try {
+        can = navigator.canShare({ files: [file] });
+      } catch {}
+      if (can) {
+        navigator.share({ files: [file], title: fileName }).then(
+          () => {},
+          (err) => {
+            if (err && err.name === "AbortError") return;
+            if (touch) exportSheet(fileName, content, "Export Save", "The share sheet did not open. Copy the JSON or use the download link.");
+            else if (blob && downloadByLink(fileName, blob)) notify("Exported", "The save file is in your Downloads folder.");
+          },
+        );
+        return;
+      }
+    }
+    if (touch) {
+      exportSheet(fileName, content, "Export Save", "Tap Download JSON to save it to your Downloads or Files.");
+      return;
+    }
+    if (blob && downloadByLink(fileName, blob)) {
+      notify("Exported", "The save file is in your Downloads folder.");
+      return;
+    }
+    exportSheet(fileName, content, "Export Save", "Copy the JSON or use the download link.");
+  }
+  // replies from the iOS app shell
+  window.__flNativeResult = function (action, status, data) {
+    if (action === "import") {
+      if (status === "OK" && data) {
+        try {
+          importData(JSON.parse(b64ToText(data)));
+        } catch {
+          notify("Import Failed", "That file is not a valid save file.");
+        }
+      } else if (status !== "CANCEL") notify("Import Failed", "Could not read that file.");
+    } else if (action === "export") {
+      if (status === "OK") notify("Exported", "The JSON file was saved.");
+      else if (status !== "CANCEL") notify("Export Failed", "The save file could not be saved.");
+    }
+  };
   function exportLife(id) {
     const S = F();
     if (!S) return;
-    S.dbDo("readonly", (st) => st.get(id))
+    const isCur = typeof state !== "undefined" && state && state.lifeId === id;
+    // make sure the current life is stored before exporting it
+    const ready = isCur && typeof S.save === "function" ? Promise.resolve(S.save()).catch(() => false) : Promise.resolve();
+    ready
+      .then(() => S.dbDo("readonly", (st) => st.get(id)))
       .then((rec) => {
         if (!rec || !rec.state) return notify("Not Found", "That life is not saved on this device.");
         rec.summary = summaryFrom(rec.state, rec.surname, rec.summary);
         const data = { app: "NaBlooLife", kind: "life-save", version: 1, exportedAt: Date.now(), record: rec };
         const name = liveName(rec.summary || { first: rec.state.first, last: rec.surname }).replace(/[^\w-]+/g, "_");
-        const blob = new Blob([safeJson(data)], { type: "application/json" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = `nabloolife-${name || "save"}.json`;
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => {
-          URL.revokeObjectURL(a.href);
-          a.remove();
-        }, 1000);
-        notify("Exported", "The save file is in your Downloads folder.");
+        deliverExport(`nabloolife-${name || "save"}.json`, safeJson(data));
       })
       .catch(() => notify("Export Failed", "Could not read the save."));
   }
 
   // ------------------------------------------------------------------ import
   function pickImportFile() {
+    const ib = iosBridge();
+    if (ib) {
+      try {
+        ib.postMessage({ action: "import" });
+        return;
+      } catch {}
+    }
     let inp = document.getElementById("flShImport");
     if (inp) inp.remove();
     inp = document.createElement("input");
     inp.type = "file";
-    inp.accept = ".json,application/json";
+    inp.accept = ".json,application/json,text/plain";
     inp.id = "flShImport";
-    inp.style.display = "none";
+    inp.style.cssText = "position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;";
     inp.onchange = () => {
       const file = inp.files && inp.files[0];
       inp.remove();
       if (!file) return;
+      if (typeof file.text === "function") {
+        file
+          .text()
+          .then((txt) => {
+            try {
+              importData(JSON.parse(String(txt || "")));
+            } catch {
+              notify("Import Failed", "That file is not a valid save file.");
+            }
+          })
+          .catch(() => notify("Import Failed", "Could not read that file."));
+        return;
+      }
       const fr = new FileReader();
       fr.onload = () => {
         try {
@@ -809,7 +970,9 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
       fr.readAsText(file);
     };
     document.body.appendChild(inp);
-    inp.click();
+    try {
+      inp.click();
+    } catch {}
   }
   function importData(data) {
     const S = F();

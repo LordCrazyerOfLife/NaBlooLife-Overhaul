@@ -489,9 +489,9 @@
       id: "start-at-18",
       name: "Start at 18",
       icon: "emoji/1f393.png",
-      src: "../mod/content-packs/start-at-18.js?v=1",
+      src: "../mod/content-packs/start-at-18.js?v=2",
       deps: ["../mod/content-packs/newlife-extras.js?v=1"],
-      desc: "New Life > Start at 18: you answer five questions about your childhood (school, passions, friends, trouble, home) and the game lives your first 18 years for you with the normal Age up, events included, choosing as you would (a model kid avoids shady options, a troublemaker does not). You arrive at 18 with what really happened. There is always a Stop button.",
+      desc: "New Life > Start at 18: no questions. The game lives your first 18 years normally and automatically (Age up, school and events included) and you arrive at exactly 18 with every stat at 70% and $1,000. There is always a Stop button while it advances.",
     },
     {
       id: "war-front",
@@ -513,7 +513,7 @@
       id: "settings-hub",
       name: "Save & System Settings",
       icon: "ui/gear.png",
-      src: "../mod/content-packs/settings-hub.js?v=5",
+      src: "../mod/content-packs/settings-hub.js?v=6",
       desc: "Main Menu > Save & System: manual save, autosave on/off and frequency, save slots, rename, backup, export/import JSON, delete with confirmation, reset settings, storage info, performance and appearance options.",
     },
     {
@@ -675,6 +675,13 @@
       icon: "emoji/26bd.png",
       src: "../mod/content-packs/striker-hunt.js?v=2",
       desc: "BitLife's World Cup 2026 live event: 11 badges hidden across everyday life choices (Football Captain, Messi, Charity, Posh, Centerfold, Pumping Iron, Barcelona, Football Influencer, Poker, Ronaldo, High Ball). Live the life that earns each one and collect all 11 for the Golden Striker profile frame.",
+    },
+    {
+      id: "smart-ui",
+      name: "Smart UI (Search, Memory & Bulk Actions)",
+      icon: "ui/ws-browse.png",
+      src: "../mod/content-packs/smart-ui.js?v=1",
+      desc: "Global search from any screen (Ctrl+K or the small magnifier), remembers the scroll, tab and filters of each screen, and selects several vehicles, properties, paintings or heirlooms at once to sell or manage them with confirmation.",
     },
   ];
 

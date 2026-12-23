@@ -82,40 +82,82 @@
           }
         }, o ? 5400 : rint(900, 1300));
       }
+      function closePhoneOverlays() {
+        try { document.querySelectorAll(".ios-wrap").forEach((n) => n.remove()); } catch {}
+        try { evWrap.classList.remove("open"); } catch {}
+        try { screen.classList.remove("open"); } catch {}
+        try { document.getElementById("nlm")?.remove(); } catch {}
+        try { document.getElementById("picker")?.remove(); } catch {}
+        try { document.querySelector(".phone")?.classList.remove("picking"); } catch {}
+      }
       function switchLife(e) {
-        // [fix] before switching we check that the target life is really saved on this device
-        // and we delete a leftover "pick" (a new-life order). Otherwise the reload opened character
-        // creation instead of the chosen life.
+        // [fix] switch in place: save the current life, load the chosen record and restore it
+        // without reloading. A reload used to drop the player into the New Life screen when
+        // the resume id or the restore step failed (Android / iOS WebView). If the in-place
+        // restore fails, fall back to the reload path.
         const back = state.lifeId,
-          t = () => {
+          targetId = e,
+          reloadTo = () => {
             try {
               localStorage.removeItem("bitlifepp-pick");
             } catch {}
             try {
-              localStorage.setItem(ACTIVE_KEY, e);
+              localStorage.setItem(ACTIVE_KEY, targetId);
             } catch {}
             blReload();
           },
-          fail = () => {
+          fail = (why) => {
             try {
               back && localStorage.setItem(ACTIVE_KEY, back);
             } catch {}
             notice(
               "Could not switch",
-              "That life is not saved on this device anymore. Check My Lives again.",
+              why || "That life is not saved on this device anymore. Check My Lives again.",
               null,
               true,
             );
           },
+          finish = () => {
+            try {
+              if (typeof renderStats === "function") renderStats();
+            } catch {}
+            try {
+              if (typeof renderAvatar === "function") renderAvatar();
+            } catch {}
+            try {
+              if (typeof syncProfile === "function") syncProfile();
+            } catch {}
+            try {
+              saveLife();
+            } catch {}
+          },
+          isDead = (r) =>
+            !!r && r.state && (r.state.dead === true || (r.state.dead == null && r.summary && r.summary.dead)),
           go = () =>
-            dbDo("readonly", (t) => t.get(e))
+            dbDo("readonly", (st) => st.get(targetId))
               .then((r) => {
-                if (!r || !r.state || (r.summary && r.summary.dead)) return fail();
-                saveLife().then(t, t);
+                if (!r || !r.state) return fail();
+                if (isDead(r)) return fail("That life has ended, so it cannot be played again.");
+                return saveLife()
+                  .catch(() => {})
+                  .then(() => {
+                    try {
+                      localStorage.removeItem("bitlifepp-pick");
+                      localStorage.setItem(ACTIVE_KEY, targetId);
+                    } catch {}
+                    closePhoneOverlays();
+                    return restoreLife(targetId).then(finish, (err) => {
+                      console.warn("[switch] in-place restore failed, reloading", err);
+                      reloadTo();
+                    });
+                  });
               })
-              .catch(fail),
-          a = document.querySelector(".phone");
-        a.classList.contains("flui") && !a.classList.contains("y2018") ? lifeLoading(go) : go();
+              .catch((err) => {
+                console.warn("[switch] could not read the target life", err);
+                fail("The saved life could not be read from this device. Try again.");
+              });
+        const a = document.querySelector(".phone");
+        a && a.classList.contains("flui") && !a.classList.contains("y2018") ? lifeLoading(go) : go();
       }
       async function restoreLife(e) {
         // [fix] a slow IndexedDB open used to look like "no save" and opened a new life. Retry once,
@@ -139,7 +181,8 @@
         }
         // [fix] if the app was suspended before IndexedDB finished, the synchronous backup is newer
         if (backup && (!t || !t.state || +backup.savedAt > +((t.summary && t.summary.savedAt) || 0))) t = backup;
-        if (!t || !t.state || (t.summary && t.summary.dead)) throw new Error("no playable save");
+        if (!t || !t.state || t.state.dead === true || (t.state.dead == null && t.summary && t.summary.dead))
+          throw new Error("no playable save");
         const a = t.state,
           o = new Set();
         void 0 === a.bankOpen && (a.bankOpen = (a.age || 0) >= 13);
@@ -294,13 +337,23 @@
         restoreLife(RESUME_ID)
           .catch((e) => {
             console.warn("Could not load the saved life", e);
+            const gone = e && "no playable save" === e.message;
             // [fix] only forget the active life when the record is really gone; a database error
             // must not throw the player into character creation.
-            if (e && "no playable save" === e.message)
+            if (gone) {
               try {
                 localStorage.removeItem(ACTIVE_KEY);
               } catch {}
-            return showStartScreen(), "new";
+              return showStartScreen(), "new";
+            }
+            document.querySelector(".phone")?.classList.remove("picking");
+            notice(
+              "Could not load your life",
+              "Your saved life could not be loaded this time. Reload the game and try again before starting a new life.",
+              null,
+              true,
+            );
+            return "error";
           })
           .then((e) => {
             "new" !== e && document.querySelector(".phone").classList.remove("picking");
@@ -317,10 +370,18 @@
           },
           autoMs = () => {
             try {
-              const v = +localStorage.getItem("fl_save_freq") || 20;
+              // default autosave: every 40 seconds (old default 20 migrated once)
+              if (localStorage.getItem("fl_save_freq") == null) {
+                localStorage.setItem("fl_save_freq", "40");
+                localStorage.setItem("fl_save_freq40", "1");
+              } else if (localStorage.getItem("fl_save_freq") === "20" && localStorage.getItem("fl_save_freq40") !== "1") {
+                localStorage.setItem("fl_save_freq", "40");
+                localStorage.setItem("fl_save_freq40", "1");
+              }
+              const v = +localStorage.getItem("fl_save_freq") || 40;
               return 1e3 * Math.max(5, Math.min(3600, v));
             } catch {
-              return 2e4;
+              return 4e4;
             }
           },
           tick = () =>
@@ -336,7 +397,11 @@
           }),
           (window.FL_AUTOSAVE = { on: autoOn, ms: autoMs });
       })();
-      document.getElementById("ageBtn").addEventListener("click", () => setTimeout(saveLife, 900));
+      let ageSaveTimer = null;
+      document.getElementById("ageBtn").addEventListener("click", () => {
+        clearTimeout(ageSaveTimer);
+        ageSaveTimer = setTimeout(saveLife, 10000);
+      });
       let slideDone = null;
       function slideList(e, t) {
         slideDone?.();

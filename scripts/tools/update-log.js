@@ -10,6 +10,41 @@
   // id unico, date YYYY-MM-DD, title, icon (ruta bajo unsorted/), items: lineas "NEW:", "FIX:" o "CHANGE:"
   const UPDATES = [
     {
+      id: "2026-12-23-switch-lives-mods-and-social-fixes", date: "2026-12-23", title: "Switch Lives, mods and social fixes", icon: "emoji/1f527.png",
+      items: [
+        "FIX: Switching lives no longer changes your dad's hair color, skin color or job. Looks, jobs and family data stay the same.",
+        "FIX: Born famous: New Life has a Start famous button to choose your family's fame level. Famous parents now get the right job in the log.",
+        "NEW: Favorite Activities in the Main Menu. Pick the activities you use often and they show at the top of Activities, in the order you pick them.",
+        "CHANGE: Scrollbars are visible again in menus and lists.",
+        "CHANGE: Mod Loader > Mods has a Game Features section. You can turn Famous Life, Extended Hairstyles, Family Pack, Genetic Traits, Expanded Jobs and Military Expanded on or off. The hair pack switch now works.",
+        "CHANGE: Social Life is its own screen. It shows real family titles and jobs, and one Social Life row in Relationships opens it.",
+        "FIX: Living World now uses the real job of each person, does not repeat the same news within 3 years, and does not send trips to North Korea or the country you live in.",
+        "FIX: Celebrity World now matches your sport. A footballer stays a footballer instead of becoming an MMA fighter.",
+        "FIX: Family gifts now include a random gift option, and partners appear in the list.",
+        "FIX: Make Love is available for all adult partners.",
+        "FIX: Faces and hair no longer change after marriage or when you open the family tree.",
+        "FIX: Player mods now persist across game updates and crashes that delete lives, using IndexedDB, localStorage and OPFS copies with merge and recovery.",
+      ],
+    },
+    {
+      id: "2026-12-23-babies-born-with-disabilities", date: "2026-12-23", title: "Babies can be born with disabilities", icon: "emoji/1f476.png",
+      items: [
+        "NEW: Your child can be born with a congenital disability: Down syndrome, autism, cerebral palsy, blindness, deafness, spina bifida, cystic fibrosis, sickle cell disease, muscular dystrophy, epilepsy, a cleft lip or a limb difference. The chance is 7% per baby.",
+        "NEW: The Baby card says 'He was born with ...' or 'She was born blind / deaf'. The birth notice and the log also mention it, and the disability is saved on the child.",
+        "NEW: The child's screen (SON / DAUGHTER) shows a dedicated row with the disability and 'Born with this disability'. The Children list in Relationships and the Profile also show it.",
+        "CHANGE: The doctor checkup for a child with a disability now says how the child is doing instead of 'perfectly healthy'.",
+      ],
+    },
+    {
+      id: "2026-12-23-smart-ui-search-memory-bulk", date: "2026-12-23", title: "Smart UI: search, remembered positions and bulk actions", icon: "emoji/1f4a1.png",
+      items: [
+        "NEW: Global Search from any screen: press Ctrl+K on PC or tap the small magnifier in the top bar or screen header. Press Esc to close. Search Gym, Hospital, School, University, careers and activities, people in your life, properties, vehicles, businesses, collectibles and settings; choosing a result opens its screen and highlights the row.",
+        "NEW: Remember Last Position. Every screen returns to the scroll position, tab, sort and filters you left it on, including after an event or after closing and reopening the screen.",
+        "NEW: Bulk Actions. Use Select / Done on Assets, Properties, Painting and Garage to select several vehicles, properties, paintings or heirlooms at once. Bulk actions sell vehicles at 90% of market value (rented cars are excluded), list or take properties off the market, sell properties (the mortgage is paid off first), sell paintings and sell heirlooms. Every important action asks for confirmation first.",
+        "CHANGE: Smart UI is a new content pack, enabled by default. You can turn it off in Content Packs.",
+      ],
+    },
+    {
       id: "2026-12-21-export-import-saves-wedding-screen-ratio", date: "2026-12-21", title: "Export, import, saves, birth and screen ratio fixes", icon: "emoji/1f4be.png",
       items: [
         "FIX: Export Save no longer fails with 'Could not read the save'. Saves with linked people (spouse, family) are written to a safe JSON file.",

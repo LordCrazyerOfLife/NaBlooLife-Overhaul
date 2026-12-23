@@ -11353,3 +11353,914 @@
           padding-top: 12px;
         }
       }
+
+      /* =====================================================================
+         Black Gold (luxury) theme: #141414 black, #D4AF37 gold, #B38B46 bronze.
+         Banner with black texture, gold linework and a luxury city skyline.
+         Black buttons with gold borders and gold text.
+         ===================================================================== */
+      .phone.luxury {
+        background: #141414;
+      }
+      .phone.luxury .topbar {
+        background:
+          radial-gradient(120% 140% at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
+          repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.06) 0 1px, transparent 1px 7px),
+          repeating-linear-gradient(-45deg, rgba(179, 139, 70, 0.05) 0 1px, transparent 1px 7px),
+          linear-gradient(180deg, #141414 0%, #0b0b0b 100%);
+        border-bottom: 2px solid #b38b46;
+        box-shadow:
+          0 0 0 1px rgba(212, 175, 55, 0.25) inset,
+          0 2px 10px rgba(0, 0, 0, 0.65);
+        overflow: hidden;
+      }
+      .phone.luxury .topbar::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 100%;
+        background: url("../unsorted/themes/banners/luxury.webp") center / cover no-repeat;
+        opacity: 0.9;
+        pointer-events: none;
+      }
+      .phone.luxury .topbar > * {
+        position: relative;
+        z-index: 1;
+      }
+      .phone.luxury .logo-text {
+        color: #d4af37;
+        text-shadow:
+          0 1px 0 #5c4718,
+          0 0 10px rgba(212, 175, 55, 0.55);
+      }
+      .phone.luxury .bitizen-dark {
+        filter: sepia(1) saturate(2.6) hue-rotate(4deg) brightness(1.02);
+      }
+      .phone.luxury .menu-btn {
+        border-color: #d4af37;
+        background: #141414;
+        box-shadow:
+          0 0 0 1px rgba(179, 139, 70, 0.5) inset,
+          0 0 7px rgba(212, 175, 55, 0.35);
+      }
+      .phone.luxury .menu-btn i {
+        background: #d4af37;
+        box-shadow:
+          0 -4.5px 0 #d4af37,
+          0 4.5px 0 #d4af37;
+      }
+      .phone.luxury .pill {
+        background: #141414;
+        border-color: #d4af37;
+        color: #d4af37;
+        box-shadow:
+          inset 0 0 0 1px rgba(179, 139, 70, 0.4),
+          0 0 8px rgba(212, 175, 55, 0.25);
+      }
+      .phone.luxury .profile {
+        background: linear-gradient(180deg, #1b1813 0%, #141414 100%);
+        border-bottom: 1px solid #b38b46;
+      }
+      .phone.luxury .name {
+        color: #d4af37;
+      }
+      .phone.luxury .sub,
+      .phone.luxury .money .lbl {
+        color: #d9c48a;
+      }
+      .phone.luxury .money .amt {
+        color: #f2d67c;
+      }
+      .phone.luxury .money .amt.zero {
+        color: #b38b46;
+      }
+      .phone.luxury .year h3 {
+        color: #d4af37;
+      }
+      .phone.luxury .year p {
+        color: #efe6cd;
+      }
+      .phone.luxury .year p.none {
+        color: #9c8f6d;
+      }
+      .phone.luxury .stats {
+        background: #141414;
+      }
+      .phone.luxury .stat-l {
+        color: #d4af37;
+        border-right-color: #4a3c1d;
+      }
+      .phone.luxury .bar {
+        background: #2a2519;
+        box-shadow: inset 0 0 0 1px rgba(179, 139, 70, 0.35);
+      }
+      .phone.luxury .bar .pct {
+        color: #d4af37;
+      }
+      .phone.luxury .home {
+        background: #141414;
+      }
+      .phone.luxury .home i {
+        background: #b38b46;
+      }
+      .phone.luxury .nav {
+        background: linear-gradient(180deg, #1c1914 0%, #0d0d0d 100%);
+        border-top: 2px solid #b38b46;
+        border-bottom: 1px solid #b38b46;
+        box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.2) inset;
+      }
+      .phone.luxury .tab {
+        color: #d4af37;
+        border-color: #4a3c1d;
+      }
+      .phone.luxury .tab[data-tab] .ic {
+        background: #141414 !important;
+        box-shadow:
+          inset 0 0 0 2px #d4af37,
+          0 0 8px rgba(212, 175, 55, 0.35);
+        color: #d4af37;
+      }
+      .phone.luxury .tab[data-tab] .ic.img {
+        background: none !important;
+        box-shadow: none;
+      }
+      .phone.luxury .age-btn {
+        -webkit-mask: none;
+        mask: none;
+        background: radial-gradient(circle at 50% 42%, #2c2416 0%, #141414 65%);
+        border: 3px solid #d4af37;
+        box-shadow:
+          inset 0 0 0 2px rgba(179, 139, 70, 0.55),
+          0 0 14px rgba(212, 175, 55, 0.45);
+      }
+      .phone.luxury .age-btn span {
+        color: #d4af37;
+        text-shadow: 0 1px 0 #5c4718;
+      }
+      .phone.luxury .age-btn svg path {
+        stroke: #d4af37;
+      }
+      .phone.luxury .age-btn:active,
+      .phone.luxury .age-btn.press {
+        border-color: #b38b46;
+        box-shadow:
+          inset 0 0 0 2px rgba(179, 139, 70, 0.35),
+          0 0 8px rgba(212, 175, 55, 0.3);
+      }
+      .phone.luxury .minus {
+        filter: sepia(1) saturate(2.4) hue-rotate(3deg) brightness(1.05);
+      }
+      .phone.luxury .community,
+      .phone.luxury .pray,
+      .phone.luxury #heirBtn {
+        background: linear-gradient(180deg, #242019 0%, #141414 100%);
+        border: 1px solid #b38b46;
+        box-shadow:
+          inset 0 0 0 1px rgba(212, 175, 55, 0.25),
+          0 0 8px rgba(212, 175, 55, 0.25);
+        color: #d4af37;
+      }
+      .phone.luxury .screen {
+        background: #141414;
+      }
+      .phone.luxury .s-head,
+      .phone.luxury .screen.mkt .s-head {
+        background: linear-gradient(180deg, #1e1b15 0%, #0d0d0d 100%) !important;
+        border-bottom: 1px solid #b38b46;
+        box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.25) inset;
+      }
+      .phone.luxury .s-head h2 {
+        color: #d4af37;
+        text-shadow: 0 1px 0 #5c4718;
+      }
+      .phone.luxury .s-head .ver {
+        color: #b38b46;
+      }
+      .phone.luxury .circ {
+        border-color: #d4af37;
+        background: #141414;
+        box-shadow: 0 0 7px rgba(212, 175, 55, 0.3);
+      }
+      .phone.luxury .circ path {
+        stroke: #d4af37;
+      }
+      .phone.luxury .back-tab {
+        border-image: none;
+        border: 1px solid #b38b46;
+        border-radius: 0 8px 0 0;
+        background: linear-gradient(180deg, #242019 0%, #141414 100%);
+        color: #d4af37;
+      }
+      .phone.luxury .back-tab i {
+        filter: sepia(1) saturate(3) hue-rotate(3deg) brightness(1.1);
+      }
+      .phone.luxury .sec,
+      .phone.luxury .s-sub {
+        background: linear-gradient(90deg, #2a2418 0%, #3a2f1a 50%, #2a2418 100%);
+        color: #d4af37;
+        border-top: 1px solid #b38b46;
+        border-bottom: 1px solid #b38b46;
+      }
+      .phone.luxury .row {
+        background: #141414;
+        border-bottom-color: #3a3220;
+      }
+      .phone.luxury .row:active {
+        background: #221e15;
+      }
+      .phone.luxury .row.press:not(.dis) {
+        background: #221e15 !important;
+      }
+      .phone.luxury .row .t b {
+        color: #d4af37;
+      }
+      .phone.luxury .row .t span,
+      .phone.luxury .row .t span.sal {
+        color: #d6c9a4;
+      }
+      .phone.luxury .row .chev path {
+        stroke: #d4af37;
+      }
+      .phone.luxury .row .dots i {
+        background: #d4af37;
+      }
+      .phone.luxury .row.mm-gold {
+        background: #2a2418;
+      }
+      .phone.luxury .row.special {
+        background: linear-gradient(90deg, #2b2415 0%, #1f1b12 100%);
+      }
+      .phone.luxury .row .ck {
+        outline-color: #b38b46;
+      }
+      .phone.luxury .row img.seal {
+        filter: invert(0.85) sepia(1) saturate(3) hue-rotate(3deg);
+      }
+      .phone.luxury .jm {
+        background: linear-gradient(180deg, #1e1b15 0%, #141414 100%);
+        border: 2px solid #d4af37;
+        box-shadow:
+          0 0 0 1px #b38b46 inset,
+          0 10px 34px rgba(0, 0, 0, 0.75),
+          0 0 18px rgba(212, 175, 55, 0.25);
+      }
+      .phone.luxury .jm-x {
+        background: #141414;
+        border-color: #d4af37;
+      }
+      .phone.luxury .jm-x path {
+        stroke: #d4af37;
+      }
+      .phone.luxury .jm-tag,
+      .phone.luxury .ev-tag {
+        background: linear-gradient(90deg, rgba(20, 20, 20, 0) 10%, #2a2314 45%, #b38b46 80%, #d4af37);
+      }
+      .phone.luxury .ev-tag .kind {
+        color: #141414;
+      }
+      .phone.luxury .jm h4 {
+        color: #d4af37;
+      }
+      .phone.luxury .jm .lead,
+      .phone.luxury .ev-tag .who,
+      .phone.luxury .acc-name,
+      .phone.luxury .hr-msg,
+      .phone.luxury .hr-result,
+      .phone.luxury .hr-place {
+        color: #efe6cd;
+      }
+      .phone.luxury .jm table {
+        color: #e9e1cd;
+      }
+      .phone.luxury .jm tr:nth-child(odd) {
+        background: #211d14;
+      }
+      .phone.luxury .ev-tag canvas.ev-av,
+      .phone.luxury .ev-tag img {
+        background: #2a2418;
+      }
+      .phone.luxury .acc-prev {
+        background: #1e1b15;
+      }
+      .phone.luxury .hc-nat {
+        background: #1e1b15;
+        color: #d4af37;
+      }
+      .phone.luxury .ev-bars b {
+        color: #e9e1cd;
+        border-right-color: #5c4a22;
+      }
+      .phone.luxury .ev-bars i,
+      .phone.luxury .rel i {
+        background: #2a2519;
+      }
+      .phone.luxury .ev-surprise {
+        color: #d4af37;
+      }
+      .phone.luxury .hr-lab {
+        color: #d4af37;
+      }
+      .phone.luxury .hr-sel {
+        background: #1e1b15;
+        border-color: #b38b46;
+      }
+      .phone.luxury .hr-sel::after {
+        background-color: #b38b46;
+      }
+      .phone.luxury .hr-sel select,
+      .phone.luxury .hr-sel.txt input {
+        color: #efe6cd;
+      }
+      .phone.luxury .hr-sel select option {
+        background: #141414;
+        color: #efe6cd;
+      }
+      .phone.luxury .jm-apply,
+      .phone.luxury .jcw .jm-apply.ev-btn,
+      .phone.luxury .jcw .jm-apply.ev-btn.dk,
+      .phone.luxury .jcw .jm-apply.ev-btn.gy,
+      .phone.luxury .jcw .jm-apply.ev-btn.tg,
+      .phone.luxury .jcw .jm-apply.ev-btn.ty,
+      .phone.luxury .jcw .jm-apply.ev-btn.tr,
+      .phone.luxury .jcw .jm-apply.ev-btn.ev-hi,
+      .phone.luxury .ev-btn.ev-hi {
+        background: linear-gradient(180deg, #242019 0%, #141414 100%);
+        color: #d4af37;
+        border: 1px solid #b38b46;
+        border-bottom: 3px solid #b38b46;
+        box-shadow: inset 0 1px 0 rgba(212, 175, 55, 0.25);
+        text-shadow: none;
+        font-weight: 800;
+      }
+      .phone.luxury .toast {
+        background: linear-gradient(180deg, #1e1b15 0%, #141414 100%);
+        border: 2px solid #b38b46;
+        box-shadow:
+          0 10px 40px rgba(0, 0, 0, 0.75),
+          0 0 16px rgba(212, 175, 55, 0.25);
+      }
+      .phone.luxury .toast h4 {
+        color: #d4af37;
+      }
+      .phone.luxury .toast p {
+        color: #e9e1cd;
+      }
+      .phone.luxury .toast button {
+        background: #141414;
+        color: #d4af37;
+        border: 1px solid #b38b46;
+      }
+      .phone.luxury .notice {
+        background: linear-gradient(180deg, #1e1b15 0%, #141414 100%);
+        border-color: #d4af37;
+        box-shadow:
+          0 6px 24px rgba(0, 0, 0, 0.7),
+          0 0 0 1px #b38b46 inset;
+      }
+      .phone.luxury .notice h4 {
+        color: #d4af37;
+      }
+      .phone.luxury .notice p,
+      .phone.luxury .notice .nt {
+        color: #efe6cd;
+      }
+      .phone.luxury .notice .nt tr:nth-child(odd) {
+        background: #262117;
+      }
+      .phone.luxury .hl-res .txt b {
+        color: #d4af37;
+      }
+      .phone.luxury .hl-res .txt p {
+        color: #b38b46;
+      }
+      .phone.luxury .jcw h4,
+      .phone.luxury .jcw .lead,
+      .phone.luxury .jcw table.jc,
+      .phone.luxury .jcw table.jc td b,
+      .phone.luxury .jcw .ev-bars b {
+        color: #efe6cd;
+      }
+      .phone.luxury .jcw h4 {
+        color: #d4af37;
+      }
+
+      /* =====================================================================
+         Alternate themes: Neon Nights, Tropical, Crimson, Evergreen, Sunset,
+         Monochrome. Shared rules read the --t-* variables set on each theme.
+         ===================================================================== */
+      .phone.neon {
+        --t-bg: #171525;
+        --t-panel: #1e1b31;
+        --t-bar: #2b2745;
+        --t-line: #322d52;
+        --t-pri: #8b5cf6;
+        --t-sec: #06b6d4;
+        --t-text: #e9e7fa;
+        --t-muted: #a7a1cf;
+        --t-on-sec: #07131a;
+        --t-on-pri: #120f20;
+        --t-glow: rgba(139, 92, 246, 0.4);
+        --t-head-bg:
+          radial-gradient(120% 140% at 20% 0%, rgba(139, 92, 246, 0.45), transparent 60%),
+          radial-gradient(120% 140% at 85% 10%, rgba(6, 182, 212, 0.35), transparent 60%),
+          linear-gradient(180deg, #1b1830 0%, #0d0c18 100%);
+        --t-banner: url("../unsorted/themes/banners/neon.webp");
+        --t-nav-bg: linear-gradient(180deg, #1e1b33 0%, #0e0c18 100%);
+        --t-btn-bg: linear-gradient(180deg, #262047 0%, #171525 100%);
+        --t-btn-fg: #d9d2ff;
+        --t-btn-border: #8b5cf6;
+      }
+      .phone.tropical {
+        --t-bg: #102c38;
+        --t-panel: #0b2029;
+        --t-bar: #0e3a47;
+        --t-line: #1b4b5a;
+        --t-pri: #06b6d4;
+        --t-sec: #14b8a6;
+        --t-text: #dcf5f4;
+        --t-muted: #8fc3c8;
+        --t-on-sec: #04222b;
+        --t-on-pri: #04222b;
+        --t-glow: rgba(6, 182, 212, 0.35);
+        --t-head-bg:
+          radial-gradient(120% 140% at 50% 0%, rgba(251, 191, 36, 0.18), transparent 55%),
+          linear-gradient(180deg, #0f3a49 0%, #0a1d26 100%);
+        --t-banner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 62' preserveAspectRatio='none'%3E%3Ccircle cx='330' cy='18' r='12' fill='%23FDE68A' opacity='.6'/%3E%3Cpath d='M0 44c30-8 60-8 90 0s60 8 90 0 60-8 90 0 60 8 90 0 60-8 90 0v18H0z' fill='%2314B8A6' opacity='.45'/%3E%3Cpath d='M0 52c34-7 68-7 102 0s68 7 102 0 68-7 102 0 68 7 102 0 34-4 12 0v10H0z' fill='%2306B6D4' opacity='.35'/%3E%3Cg fill='%230a1d26'%3E%3Cpath d='M52 62V30c0-9 6-16 15-17-8 2-13 8-14 15-1-9-7-15-16-17 9 4 13 10 13 19v32z'/%3E%3Cpath d='M44 62c0-12 4-22 8-30-2 10-3 20-3 30z'/%3E%3Cpath d='M72 62V34c0-6 4-11 10-12-5 2-9 6-10 10-1-6-5-10-11-12 6 3 9 8 9 14v28z'/%3E%3C/g%3E%3C/svg%3E");
+        --t-nav-bg: linear-gradient(180deg, #123c4c 0%, #0a1c24 100%);
+        --t-btn-bg: linear-gradient(180deg, #12384a 0%, #0b2029 100%);
+        --t-btn-fg: #a5f3fc;
+        --t-btn-border: #14b8a6;
+      }
+      .phone.crimson {
+        --t-bg: #1b1013;
+        --t-panel: #241518;
+        --t-bar: #332024;
+        --t-line: #4a2429;
+        --t-pri: #dc2626;
+        --t-sec: #991b1b;
+        --t-text: #f3dddd;
+        --t-muted: #c79a9a;
+        --t-on-sec: #ffffff;
+        --t-on-pri: #ffffff;
+        --t-glow: rgba(220, 38, 38, 0.35);
+        --t-head-bg:
+          radial-gradient(120% 140% at 50% 0%, rgba(220, 38, 38, 0.35), transparent 60%),
+          linear-gradient(180deg, #2a1115 0%, #120a0c 100%);
+        --t-banner: url("../unsorted/themes/banners/crimson.webp");
+        --t-nav-bg: linear-gradient(180deg, #2e1014 0%, #150a0c 100%);
+        --t-btn-bg: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+        --t-btn-fg: #ffffff;
+        --t-btn-border: #991b1b;
+      }
+      .phone.evergreen {
+        --t-bg: #101d19;
+        --t-panel: #14261f;
+        --t-bar: #1c352c;
+        --t-line: #254a3c;
+        --t-pri: #10b981;
+        --t-sec: #047857;
+        --t-text: #e2f5ec;
+        --t-muted: #9cc4b5;
+        --t-on-sec: #ecfdf5;
+        --t-on-pri: #06251c;
+        --t-glow: rgba(16, 185, 129, 0.32);
+        --t-head-bg:
+          radial-gradient(120% 140% at 50% 0%, rgba(16, 185, 129, 0.28), transparent 60%),
+          linear-gradient(180deg, #16352a 0%, #0b1713 100%);
+        --t-banner: url("../unsorted/themes/banners/evergreen.webp");
+        --t-nav-bg: linear-gradient(180deg, #173a2d 0%, #0c1a15 100%);
+        --t-btn-bg: linear-gradient(180deg, #16382c 0%, #0f221b 100%);
+        --t-btn-fg: #a7f3d0;
+        --t-btn-border: #047857;
+      }
+      .phone.sunset {
+        --t-bg: #241713;
+        --t-panel: #2d1d16;
+        --t-bar: #3d2a20;
+        --t-line: #5a3a28;
+        --t-pri: #f97316;
+        --t-sec: #fbbf24;
+        --t-text: #fde9d4;
+        --t-muted: #d1a98a;
+        --t-on-sec: #3a1f12;
+        --t-on-pri: #2a1608;
+        --t-glow: rgba(249, 115, 22, 0.35);
+        --t-head-bg:
+          radial-gradient(120% 150% at 50% 100%, rgba(251, 191, 36, 0.45), transparent 55%),
+          linear-gradient(180deg, #3a1f1a 0%, #1a100d 100%);
+        --t-banner: url("../unsorted/themes/banners/sunset.webp");
+        --t-nav-bg: linear-gradient(180deg, #3b2318 0%, #1b110d 100%);
+        --t-btn-bg: linear-gradient(180deg, #3a2519 0%, #241713 100%);
+        --t-btn-fg: #fdba74;
+        --t-btn-border: #f97316;
+      }
+      .phone.mono {
+        --t-bg: #111111;
+        --t-panel: #1a1a1a;
+        --t-bar: #2a2a2a;
+        --t-line: #3a3a3a;
+        --t-pri: #d1d5db;
+        --t-sec: #6b7280;
+        --t-text: #e5e7eb;
+        --t-muted: #9ca3af;
+        --t-on-sec: #111111;
+        --t-on-pri: #111111;
+        --t-glow: rgba(209, 213, 219, 0.18);
+        --t-head-bg: linear-gradient(180deg, #222222 0%, #0b0b0b 100%);
+        --t-banner: url("../unsorted/themes/banners/mono.webp");
+        --t-nav-bg: linear-gradient(180deg, #202020 0%, #0c0c0c 100%);
+        --t-btn-bg: linear-gradient(180deg, #232323 0%, #111111 100%);
+        --t-btn-fg: #d1d5db;
+        --t-btn-border: #6b7280;
+      }
+      .phone.theme-alt {
+        background: var(--t-bg);
+      }
+      .phone.theme-alt .topbar {
+        background: var(--t-head-bg);
+        border-bottom: 2px solid var(--t-sec);
+        box-shadow:
+          0 0 0 1px var(--t-glow) inset,
+          0 2px 10px rgba(0, 0, 0, 0.6);
+        overflow: hidden;
+      }
+      .phone.theme-alt .topbar::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 100%;
+        background: var(--t-banner) center / cover no-repeat;
+        opacity: 0.9;
+        pointer-events: none;
+      }
+      .phone.theme-alt .topbar > * {
+        position: relative;
+        z-index: 1;
+      }
+      .phone.theme-alt .logo-text {
+        color: var(--t-pri);
+        text-shadow:
+          0 1px 0 rgba(0, 0, 0, 0.6),
+          0 0 10px var(--t-glow);
+      }
+      .phone.theme-alt .menu-btn {
+        border-color: var(--t-pri);
+        background: var(--t-panel);
+        box-shadow:
+          0 0 0 1px var(--t-glow) inset,
+          0 0 7px var(--t-glow);
+      }
+      .phone.theme-alt .menu-btn i {
+        background: var(--t-pri);
+        box-shadow:
+          0 -4.5px 0 var(--t-pri),
+          0 4.5px 0 var(--t-pri);
+      }
+      .phone.theme-alt .pill {
+        background: var(--t-panel);
+        border-color: var(--t-pri);
+        color: var(--t-pri);
+        box-shadow:
+          inset 0 0 0 1px var(--t-glow),
+          0 0 8px var(--t-glow);
+      }
+      .phone.theme-alt .profile {
+        background: linear-gradient(180deg, var(--t-panel) 0%, var(--t-bg) 100%);
+        border-bottom: 1px solid var(--t-sec);
+      }
+      .phone.theme-alt .name {
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .sub,
+      .phone.theme-alt .money .lbl {
+        color: var(--t-muted);
+      }
+      .phone.theme-alt .money .amt {
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .money .amt.zero {
+        color: var(--t-muted);
+      }
+      .phone.theme-alt .year h3 {
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .year p {
+        color: var(--t-text);
+      }
+      .phone.theme-alt .year p.none {
+        color: var(--t-muted);
+      }
+      .phone.theme-alt .stats {
+        background: var(--t-bg);
+      }
+      .phone.theme-alt .stat-l {
+        color: var(--t-pri);
+        border-right-color: var(--t-line);
+      }
+      .phone.theme-alt .bar {
+        background: var(--t-bar);
+        box-shadow: inset 0 0 0 1px var(--t-line);
+      }
+      .phone.theme-alt .bar .pct {
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .home {
+        background: var(--t-bg);
+      }
+      .phone.theme-alt .home i {
+        background: var(--t-sec);
+      }
+      .phone.theme-alt .nav {
+        background: var(--t-nav-bg);
+        border-top: 2px solid var(--t-sec);
+        border-bottom: 1px solid var(--t-sec);
+        box-shadow: inset 0 0 0 1px var(--t-glow);
+      }
+      .phone.theme-alt .tab {
+        color: var(--t-pri);
+        border-color: var(--t-line);
+      }
+      .phone.theme-alt .tab[data-tab] .ic {
+        background: var(--t-panel) !important;
+        box-shadow:
+          inset 0 0 0 2px var(--t-pri),
+          0 0 8px var(--t-glow);
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .tab[data-tab] .ic.img {
+        background: none !important;
+        box-shadow: none;
+      }
+      .phone.theme-alt .age-btn {
+        -webkit-mask: none;
+        mask: none;
+        background: radial-gradient(circle at 50% 42%, var(--t-panel) 0%, var(--t-bg) 70%);
+        border: 3px solid var(--t-pri);
+        box-shadow:
+          inset 0 0 0 2px var(--t-glow),
+          0 0 14px var(--t-glow);
+      }
+      .phone.theme-alt .age-btn span {
+        color: var(--t-pri);
+        text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+      }
+      .phone.theme-alt .age-btn svg path {
+        stroke: var(--t-pri);
+      }
+      .phone.theme-alt .age-btn:active,
+      .phone.theme-alt .age-btn.press {
+        border-color: var(--t-sec);
+        box-shadow:
+          inset 0 0 0 2px var(--t-glow),
+          0 0 8px var(--t-glow);
+      }
+      .phone.theme-alt .community,
+      .phone.theme-alt .pray,
+      .phone.theme-alt #heirBtn {
+        background: linear-gradient(180deg, var(--t-panel) 0%, var(--t-bg) 100%);
+        border: 1px solid var(--t-sec);
+        box-shadow:
+          inset 0 0 0 1px var(--t-glow),
+          0 0 8px var(--t-glow);
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .screen {
+        background: var(--t-bg);
+      }
+      .phone.theme-alt .s-head,
+      .phone.theme-alt .screen.mkt .s-head {
+        background: linear-gradient(180deg, var(--t-panel) 0%, var(--t-bg) 100%) !important;
+        border-bottom: 1px solid var(--t-sec);
+        box-shadow: inset 0 0 0 1px var(--t-glow);
+      }
+      .phone.theme-alt .s-head h2 {
+        color: var(--t-pri);
+        text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+      }
+      .phone.theme-alt .s-head .ver {
+        color: var(--t-muted);
+      }
+      .phone.theme-alt .circ {
+        border-color: var(--t-pri);
+        background: var(--t-panel);
+        box-shadow: 0 0 7px var(--t-glow);
+      }
+      .phone.theme-alt .circ path {
+        stroke: var(--t-pri);
+      }
+      .phone.theme-alt .back-tab {
+        border-image: none;
+        border: 1px solid var(--t-sec);
+        border-radius: 0 8px 0 0;
+        background: var(--t-nav-bg);
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .sec,
+      .phone.theme-alt .s-sub {
+        background: var(--t-sec);
+        color: var(--t-on-sec);
+        box-shadow:
+          inset 0 1px 0 var(--t-pri),
+          inset 0 -1px 0 var(--t-pri);
+      }
+      .phone.theme-alt .row {
+        background: var(--t-bg);
+        border-bottom-color: var(--t-line);
+      }
+      .phone.theme-alt .row:active {
+        background: var(--t-panel);
+      }
+      .phone.theme-alt .row.press:not(.dis) {
+        background: var(--t-panel) !important;
+      }
+      .phone.theme-alt .row .t b {
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .row .t span,
+      .phone.theme-alt .row .t span.sal {
+        color: var(--t-text);
+      }
+      .phone.theme-alt .row .chev path {
+        stroke: var(--t-pri);
+      }
+      .phone.theme-alt .row .dots i {
+        background: var(--t-pri);
+      }
+      .phone.theme-alt .row.mm-gold {
+        background: var(--t-panel);
+      }
+      .phone.theme-alt .row.special {
+        background: linear-gradient(90deg, var(--t-panel) 0%, var(--t-bg) 100%);
+      }
+      .phone.theme-alt .row .ck {
+        outline-color: var(--t-sec);
+      }
+      .phone.theme-alt .jm {
+        background: linear-gradient(180deg, var(--t-panel) 0%, var(--t-bg) 100%);
+        border: 2px solid var(--t-pri);
+        box-shadow:
+          0 0 0 1px var(--t-sec) inset,
+          0 10px 34px rgba(0, 0, 0, 0.75),
+          0 0 18px var(--t-glow);
+      }
+      .phone.theme-alt .jm-x {
+        background: var(--t-bg);
+        border-color: var(--t-pri);
+      }
+      .phone.theme-alt .jm-x path {
+        stroke: var(--t-pri);
+      }
+      .phone.theme-alt .jm-tag,
+      .phone.theme-alt .ev-tag {
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0) 8%, var(--t-panel) 42%, var(--t-sec) 78%, var(--t-pri));
+      }
+      .phone.theme-alt .ev-tag .kind {
+        color: var(--t-on-pri);
+      }
+      .phone.theme-alt .jm h4 {
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .jm .lead,
+      .phone.theme-alt .ev-tag .who,
+      .phone.theme-alt .acc-name,
+      .phone.theme-alt .hr-msg,
+      .phone.theme-alt .hr-result,
+      .phone.theme-alt .hr-place {
+        color: var(--t-text);
+      }
+      .phone.theme-alt .jm table {
+        color: var(--t-text);
+      }
+      .phone.theme-alt .jm tr:nth-child(odd) {
+        background: var(--t-panel);
+      }
+      .phone.theme-alt .ev-tag canvas.ev-av,
+      .phone.theme-alt .ev-tag img {
+        background: var(--t-panel);
+      }
+      .phone.theme-alt .acc-prev {
+        background: var(--t-panel);
+      }
+      .phone.theme-alt .hc-nat {
+        background: var(--t-panel);
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .ev-bars b {
+        color: var(--t-text);
+        border-right-color: var(--t-line);
+      }
+      .phone.theme-alt .ev-bars i,
+      .phone.theme-alt .rel i {
+        background: var(--t-bar);
+      }
+      .phone.theme-alt .ev-surprise {
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .hr-lab {
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .hr-sel {
+        background: var(--t-panel);
+        border-color: var(--t-sec);
+      }
+      .phone.theme-alt .hr-sel select,
+      .phone.theme-alt .hr-sel.txt input {
+        color: var(--t-text);
+      }
+      .phone.theme-alt .hr-sel select option {
+        background: var(--t-bg);
+        color: var(--t-text);
+      }
+      .phone.theme-alt .jm-apply,
+      .phone.theme-alt .jcw .jm-apply.ev-btn,
+      .phone.theme-alt .jcw .jm-apply.ev-btn.dk,
+      .phone.theme-alt .jcw .jm-apply.ev-btn.gy,
+      .phone.theme-alt .jcw .jm-apply.ev-btn.tg,
+      .phone.theme-alt .jcw .jm-apply.ev-btn.ty,
+      .phone.theme-alt .jcw .jm-apply.ev-btn.tr,
+      .phone.theme-alt .jcw .jm-apply.ev-btn.ev-hi,
+      .phone.theme-alt .ev-btn.ev-hi {
+        background: var(--t-btn-bg);
+        color: var(--t-btn-fg);
+        border: 1px solid var(--t-btn-border);
+        border-bottom: 3px solid var(--t-btn-border);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        text-shadow: none;
+        font-weight: 800;
+      }
+      .phone.theme-alt .toast {
+        background: linear-gradient(180deg, var(--t-panel) 0%, var(--t-bg) 100%);
+        border: 2px solid var(--t-sec);
+        box-shadow:
+          0 10px 40px rgba(0, 0, 0, 0.75),
+          0 0 16px var(--t-glow);
+      }
+      .phone.theme-alt .toast h4 {
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .toast p {
+        color: var(--t-text);
+      }
+      .phone.theme-alt .toast button {
+        background: var(--t-btn-bg);
+        color: var(--t-btn-fg);
+        border: 1px solid var(--t-btn-border);
+      }
+      .phone.theme-alt .notice {
+        background: linear-gradient(180deg, var(--t-panel) 0%, var(--t-bg) 100%);
+        border-color: var(--t-pri);
+        box-shadow:
+          0 6px 24px rgba(0, 0, 0, 0.7),
+          0 0 0 1px var(--t-sec) inset;
+      }
+      .phone.theme-alt .notice h4 {
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .notice p,
+      .phone.theme-alt .notice .nt {
+        color: var(--t-text);
+      }
+      .phone.theme-alt .notice .nt tr:nth-child(odd) {
+        background: var(--t-panel);
+      }
+      .phone.theme-alt .hl-res .txt b {
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .hl-res .txt p {
+        color: var(--t-sec);
+      }
+      .phone.theme-alt .jcw h4,
+      .phone.theme-alt .jcw .lead,
+      .phone.theme-alt .jcw table.jc,
+      .phone.theme-alt .jcw table.jc td b,
+      .phone.theme-alt .jcw .ev-bars b {
+        color: var(--t-text);
+      }
+      .phone.theme-alt .jcw h4 {
+        color: var(--t-pri);
+      }
+      /* PixiJS + GLSL sea banner (Sunset and Tropical themes) */
+      .phone.sea-fx-on .topbar::after {
+        display: none;
+      }
+      .phone.sunset .topbar > .sea-fx,
+      .phone.tropical .topbar > .sea-fx {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 100%;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .phone.sunset .topbar > .sea-fx canvas,
+      .phone.tropical .topbar > .sea-fx canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }

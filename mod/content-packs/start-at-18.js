@@ -123,29 +123,45 @@
   }
   const hideUi = () => { if (bar) { bar.remove(); bar = null; } };
 
+  // al llegar a los 18: todas las stats al 70% y $1,000, con los anos ya vividos
+  function arrive18() {
+    try {
+      if (state.stats) for (const k of Object.keys(state.stats)) state.stats[k] = 70;
+      state.money = 1000;
+      state.cash = 0;
+      if (typeof renderStats === "function") renderStats();
+      if (typeof renderAvatar === "function") renderAvatar();
+      if (typeof saveLife === "function") saveLife();
+    } catch (e) { console.warn("[start18] arrive", e); }
+  }
+
   function begin() {
-    const answers0 = [];
-    ask(0, answers0, (answers) => {
-      const lines = applyAnswers(answers), risk = policy(answers);
-      state.start18 = { answers, risk, lines };
-      lines.forEach((l) => typeof say === "function" && say(l));
-      let aborted = false;
-      ui("Living your childhood... age " + state.age, () => (aborted = true));
-      autopilot({
-        state, evWrap, ev, screen, ageBtn: document.getElementById("ageBtn"), setInterval: window.setInterval.bind(window), clearInterval: window.clearInterval.bind(window),
-        risk, aborted: () => aborted, onTick: (a) => ui("Living your childhood... age " + a, () => (aborted = true)),
-        onEnd: (reason, age) => {
-          hideUi();
-          const msg = { ok: `You are ${age}. Your childhood is behind you.`, died: "You did not make it to adulthood.", stopped: `You stopped at age ${age}. Keep going by hand.`, stuck: `The autopilot got stuck at age ${age} on a screen it could not close. Keep going by hand.`, limit: `The autopilot stopped at age ${age}.` }[reason];
-          if (reason === "died" || state.dead) return;
-          notice("Start at 18", `${msg}<br><br>${lines.join(" ")}`, null, !0);
-        },
-      });
+    // sin preguntas: la infancia se vive normal y automaticamente hasta los 18
+    state.start18 = { answers: [], risk: 0, lines: [] };
+    let aborted = false;
+    const onTick = (a) => {
+      try {
+        if (state.stats && state.stats.Health < 25) state.stats.Health = 25;
+      } catch {}
+      ui("Living your childhood... age " + a, () => (aborted = true));
+    };
+    ui("Living your childhood... age " + state.age, () => (aborted = true));
+    autopilot({
+      state, evWrap, ev, screen, ageBtn: document.getElementById("ageBtn"), setInterval: window.setInterval.bind(window), clearInterval: window.clearInterval.bind(window),
+      interval: 25,
+      risk: 0, aborted: () => aborted, onTick,
+      onEnd: (reason, age) => {
+        hideUi();
+        if (reason === "ok" || age >= TARGET) return arrive18();
+        if (reason === "died" || state.dead) return;
+        const msg = { stopped: `You stopped at age ${age}. Keep going by hand.`, stuck: `The autopilot got stuck at age ${age} on a screen it could not close. Keep going by hand.`, limit: `The autopilot stopped at age ${age}.` }[reason];
+        notice("Start at 18", msg, null, !0);
+      },
     });
   }
 
   NL.add({
-    id: "start18", label: "Start at 18", sub: "Answer a few questions, the game lives your childhood", color: "green",
+    id: "start18", label: "Start at 18", sub: "Start right at 18, no questions", color: "green",
     run(done) {
       done((pick) => {
         // el nacimiento tiene que permitir llegar a los 18 sin salirse del calendario del juego (1800-2026, sin 1900-1979)

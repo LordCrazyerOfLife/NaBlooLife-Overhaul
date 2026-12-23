@@ -37,7 +37,7 @@
                           const t = state.family.indexOf(e);
                           return e.dead
                             ? deadRow(`${e.first} ${e.last}`, relTitle(e), e)
-                            : `<div class="row sm${e.celeb && ftOn() ? " ft-famous" : ""}" data-fam="${t}"><i class="fmc" data-fm="${t}"></i><div class="t"><b>${relName(e, e.last)} <em>(${relTitle(e)})</em>${ftStar(e)}</b>${relBar(e.rel)}</div>${CHEV}</div>`;
+                            : `<div class="row sm${e.celeb && ftOn() ? " ft-famous" : ""}" data-fam="${t}"><i class="fmc" data-fm="${t}"></i><div class="t"><b>${relName(e, e.last)} <em>(${relTitle(e)}${e.disability ? ` · ${e.disability}` : ""})</em>${ftStar(e)}</b>${relBar(e.rel)}</div>${CHEV}</div>`;
                         })
                         .join("")
                   : "";
@@ -331,7 +331,10 @@
               : r("recruit", "rel/recruit.png", "Recruit", `Recruit ${a} for your cult`, !1) +
                 r("spy", "rel/spy.png", "Spy", `Spy on ${a}`, !1));
         (sList.innerHTML =
-          `<div class="row sm" data-prof="1"><i class="fmc" data-fm="${e}"></i><div class="t"><b>${t.first} ${t.last} <em>(Age ${s})</em></b>${relBar(t.rel)}</div>${DOTS}</div>` +
+          `<div class="row sm" data-prof="1"><i class="fmc" data-fm="${e}"></i><div class="t"><b>${t.first} ${t.last} <em>(Age ${s}${t.disability ? ` · ${t.disability}` : ""})</em></b>${relBar(t.rel)}</div>${DOTS}</div>` +
+          (t.disability
+            ? `<div class="row sm" style="cursor:default"><img src="emoji/1f476.png" alt=""><div class="t"><b>${t.disability}</b><span>Born with this disability</span></div></div>`
+            : "") +
           r("edit", "rel/edit.png", "Edit", `Edit ${a}`, !0, i) +
           '<div class="sec">Activities</div>' +
           l +
@@ -371,7 +374,9 @@
                   "Checkup",
                   e
                     ? `The doctor found a mild ear infection and prescribed ${t.first} some antibiotics.`
-                    : `The doctor says your ${n}, ${t.first}, is perfectly healthy!`,
+                    : t.disability
+                      ? `The doctor says ${t.first} is doing well with ${t.disability}.`
+                      : `The doctor says your ${n}, ${t.first}, is perfectly healthy!`,
                 );
             },
             reconnect: () => {

@@ -1,16 +1,25 @@
 package com.nabloolife.webview;
 
+import android.Manifest;
 import android.app.Activity;
+import android.content.ContentValues;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.MimeTypeMap;
 import android.webkit.ServiceWorkerClient;
 import android.webkit.ServiceWorkerController;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -29,8 +38,10 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -58,6 +69,9 @@ public class MainActivity extends Activity {
     private File bundleDir;
     private File wwwDir;
     private boolean useLocal;
+    private static final int REQ_FILE = 4101;
+    private static final int REQ_WRITE = 4102;
+    private ValueCallback<Uri[]> filePathCallback;
     private final AtomicBoolean syncing = new AtomicBoolean(false);
 
     @Override
@@ -103,9 +117,40 @@ public class MainActivity extends Activity {
                 if (!hasBundle()) startSync();
             }
         });
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (filePathCallback != null) {
+                    try { filePathCallback.onReceiveValue(null); } catch (Exception ignored) {}
+                }
+                filePathCallback = callback;
+                try {
+                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    i.setType("*/*");
+                    i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/json", "text/plain", "application/octet-stream"});
+                    startActivityForResult(i, REQ_FILE);
+                    return true;
+                } catch (Exception e) {
+                    try {
+                        Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                        i.addCategory(Intent.CATEGORY_OPENABLE);
+                        i.setType("*/*");
+                        startActivityForResult(Intent.createChooser(i, "Pick a file"), REQ_FILE);
+                        return true;
+                    } catch (Exception e2) {
+                        filePathCallback = null;
+                        return false;
+                    }
+                }
+            }
+        });
+        web.addJavascriptInterface(new NativeBridge(), "FLNative");
         setContentView(web);
         immersive();
+        if (Build.VERSION.SDK_INT < 29 && checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            try { requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_WRITE); } catch (Exception ignored) {}
+        }
 
         if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
             if (useLocal || isOnline()) {
@@ -474,6 +519,83 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         if (web != null && web.canGoBack()) web.goBack();
         else super.onBackPressed();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQ_FILE) {
+            Uri[] result = null;
+            if (resultCode == RESULT_OK && data != null) {
+                if (data.getData() != null) result = new Uri[]{data.getData()};
+                else if (data.getClipData() != null && data.getClipData().getItemCount() > 0)
+                    result = new Uri[]{data.getClipData().getItemAt(0).getUri()};
+            }
+            if (filePathCallback != null) {
+                filePathCallback.onReceiveValue(result);
+                filePathCallback = null;
+            }
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
+    }
+
+    // ------------------------------------------------------------ save export (JS bridge)
+    private class NativeBridge {
+        @JavascriptInterface
+        public String saveToDownloads(String fileName, String mime, String content) {
+            try {
+                String safe = safeName(fileName);
+                String type = (mime == null || mime.length() == 0) ? "application/json" : mime;
+                byte[] bytes = (content == null ? "" : content).getBytes(StandardCharsets.UTF_8);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentValues v = new ContentValues();
+                    v.put(MediaStore.Downloads.DISPLAY_NAME, safe);
+                    v.put(MediaStore.Downloads.MIME_TYPE, type);
+                    v.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                    v.put(MediaStore.Downloads.IS_PENDING, 1);
+                    Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                    if (uri == null) return "ERR:cannot create the file in Downloads";
+                    OutputStream out = null;
+                    try {
+                        out = getContentResolver().openOutputStream(uri);
+                        if (out == null) {
+                            getContentResolver().delete(uri, null, null);
+                            return "ERR:cannot open the file in Downloads";
+                        }
+                        out.write(bytes);
+                        out.flush();
+                    } finally {
+                        if (out != null) try { out.close(); } catch (IOException ignored) {}
+                    }
+                    ContentValues done = new ContentValues();
+                    done.put(MediaStore.Downloads.IS_PENDING, 0);
+                    getContentResolver().update(uri, done, null, null);
+                    return "OK:Downloads/" + safe;
+                }
+                if (checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
+                    return "ERR:allow storage permission for Downloads and try again";
+                File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                if (dir != null && !dir.exists()) dir.mkdirs();
+                File f = new File(dir, safe);
+                FileOutputStream fos = new FileOutputStream(f);
+                try {
+                    fos.write(bytes);
+                    fos.flush();
+                } finally {
+                    fos.close();
+                }
+                return "OK:Downloads/" + safe;
+            } catch (Exception e) {
+                return "ERR:" + (e.getMessage() == null ? "could not save the file" : e.getMessage());
+            }
+        }
+    }
+
+    private static String safeName(String name) {
+        String n = name == null ? "" : name.replaceAll("[^A-Za-z0-9._-]", "_");
+        if (n.length() == 0 || n.startsWith(".")) n = "nabloolife-save.json";
+        if (!n.toLowerCase(Locale.US).endsWith(".json")) n += ".json";
+        return n;
     }
 
     @Override

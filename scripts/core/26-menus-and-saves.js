@@ -335,7 +335,9 @@
             return "dark";
           }
         },
-        FREE_THEMES = ["light", "dark"],
+        CUSTOM_THEMES = ["luxury", "neon", "tropical", "crimson", "evergreen", "sunset", "mono"],
+        THEME_ALT = ["neon", "tropical", "crimson", "evergreen", "sunset", "mono"],
+        FREE_THEMES = ["light", "dark", ...CUSTOM_THEMES],
         themeOK = (e) => !!mods.allThemes || FREE_THEMES.includes(e),
         liveTheme = () => {
           const e = getTheme();
@@ -345,8 +347,10 @@
         if (
           (phoneEl.classList.toggle(
             "dark",
-            "dark" === e || "halloween-dark" === e || "christmas-dark" === e || "famous-dark" === e,
+            "dark" === e || "halloween-dark" === e || "christmas-dark" === e || "famous-dark" === e || CUSTOM_THEMES.includes(e),
           ),
+          CUSTOM_THEMES.forEach((t) => phoneEl.classList.toggle(t, t === e)),
+          phoneEl.classList.toggle("theme-alt", THEME_ALT.includes(e)),
           phoneEl.classList.toggle("gold", "superstar" === e),
           phoneEl.classList.toggle("christmas", "christmas" === e || "christmas-dark" === e),
           phoneEl.classList.toggle("rainbow", "rainbow" === e),
@@ -461,7 +465,7 @@
           (sBack.innerHTML = BACK_ICON),
           (sBack.onclick = openMainMenu);
         const e = liveTheme(),
-          t = /dark/.test(e) ? "-dm" : "",
+          t = /dark/.test(e) || CUSTOM_THEMES.includes(e) ? "-dm" : "",
           a = (e, t, a, o, n) =>
             `<div class="row th${themeOK(e) ? "" : " locked"}" data-th="${e}"><img src="menu/${t}.png"><div class="t"><b>${a}</b><span>${themeOK(e) ? o : "Locked: needs the Unlock All Themes mod"}</span></div>${n}</div>`,
           o = (a) =>
@@ -470,6 +474,13 @@
               : `<img class="ck" src="menu/Checkbox${e === a ? "Checked" : "Unchecked"}${t}.png">`;
         (sList.innerHTML =
           a("dark", "moon-crescent", "Dark Mode", "Go dark", o("dark")) +
+          a("luxury", "cityscape", "Black Gold Mode", "Black and gold luxury look", o("luxury")) +
+          a("neon", "star-glowing", "Neon Nights", "Futuristic night city with purple and blue neon", o("neon")) +
+          a("tropical", "../emoji/1f334", "Tropical", "Turquoise ocean and navy panels", o("tropical")) +
+          a("crimson", "moon-crescent", "Crimson", "Night city with red lighting", o("crimson")) +
+          a("evergreen", "earth", "Evergreen", "Dark green forest and mountain look", o("evergreen")) +
+          a("sunset", "../emoji/1f305", "Sunset", "Orange and amber sunset over the city", o("sunset")) +
+          a("mono", "cityscape", "Monochrome", "Clean minimal black and white architecture", o("mono")) +
           a("light", "sun", "Light Mode", "Go light", o("light")) +
           a("superstar", "star-glowing", "Superstar Mode", "Go superstar", o("superstar")) +
           a("halloween", "ghost", "Halloween Mode", "Go spooky", o("halloween")) +

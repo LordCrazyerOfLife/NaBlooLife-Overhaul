@@ -1519,9 +1519,51 @@
           c < 0.35 ? rint(0, 15) / 100 : c < 0.85 ? 0.3 + 0.4 * Math.random() : 0.85 + rint(0, 15) / 100,
         );
       }
+      // Congenital disabilities: rolled once per due baby and saved on the child.
+      const BIRTH_DISABILITIES = [
+          { id: "down", name: "Down syndrome", line: "was born with Down syndrome" },
+          { id: "autism", name: "Autism", line: "was born with autism" },
+          { id: "cerebral_palsy", name: "Cerebral palsy", line: "was born with cerebral palsy" },
+          { id: "blind", name: "Blindness", line: "was born blind" },
+          { id: "deaf", name: "Deafness", line: "was born deaf" },
+          { id: "spina_bifida", name: "Spina bifida", line: "was born with spina bifida" },
+          { id: "cystic_fibrosis", name: "Cystic fibrosis", line: "was born with cystic fibrosis" },
+          { id: "sickle_cell", name: "Sickle cell disease", line: "was born with sickle cell disease" },
+          { id: "muscular_dystrophy", name: "Muscular dystrophy", line: "was born with muscular dystrophy" },
+          { id: "epilepsy", name: "Epilepsy", line: "was born with epilepsy" },
+          { id: "cleft_lip", name: "Cleft lip", line: "was born with a cleft lip" },
+          { id: "limb_difference", name: "Limb difference", line: "was born with a limb difference" },
+        ],
+        BIRTH_DISABILITY_CHANCE = 0.07,
+        birthDisabilityFor = (e) => {
+          if (e.disability !== undefined) {
+            if (!e.disability) return null;
+            return (
+              BIRTH_DISABILITIES.find((d) => d.id === e.disabilityId || d.name === e.disability) || {
+                id: e.disabilityId || "other",
+                name: e.disability,
+                line: `was born with ${e.disability}`,
+              }
+            );
+          }
+          if (Math.random() >= BIRTH_DISABILITY_CHANCE) {
+            e.disability = null;
+            return null;
+          }
+          const d = BIRTH_DISABILITIES[Math.floor(Math.random() * BIRTH_DISABILITIES.length)];
+          e.disability = d.name;
+          e.disabilityId = d.id;
+          return d;
+        };
+      window.FL_BIRTH_DISABILITIES = {
+        chance: BIRTH_DISABILITY_CHANCE,
+        list: BIRTH_DISABILITIES,
+        forBaby: birthDisabilityFor,
+      };
       function babyCard(e) {
         if (state.dead || !state.babies || state.babies.indexOf(e) < 0) return void queuedBabies.delete(e);
-        const t = chance(0.5) ? "m" : "f",
+        const dis = birthDisabilityFor(e),
+          t = chance(0.5) ? "m" : "f",
           a = randomLook(t, 0),
           o = "f" === t ? "girl" : "boy",
           n = "f" === t ? "her" : "him",
@@ -1537,7 +1579,7 @@
           l = mixSkin(state.look.skin, i && i.skin);
         l && (a.skin = l),
           ev.classList.remove("death18"),
-          (ev.innerHTML = `<div class="jcw"><div class="ev-tag" style="margin-top:12px"><i class="bav"></i><span class="who"></span><span class="kind">Baby</span></div>\n      <h4><img src="night/${"f" === t ? "girl" : "boy"}.png" alt=""><span>Baby ${"f" === t ? "Girl" : "Boy"}</span></h4>\n      <div class="lead">${e.surrogate ? `Your surrogate, ${e.surrogate.first}, just gave birth to your baby ${o}!` : s ? `You just gave birth to a baby ${o}!` : `Your ${e.role || "fling"}, ${e.other.first}, just gave birth to a baby ${o}!`}<br><br>What will you name ${n}?</div>\n      <label class="hr-lab">Name:</label><input class="pet-name-in" id="bbName" maxlength="20" value="${uname(t)}"><div class="bb-rand" id="bbRand">Pick Random</div>\n      <label class="hr-lab" style="margin-top:14px">Last Name:</label><div class="hr-sel"><select id="bbLast">${r.map((e) => `<option>${e}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="bbGo">Select name</button></div>`),
+          (ev.innerHTML = `<div class="jcw"><div class="ev-tag" style="margin-top:12px"><i class="bav"></i><span class="who"></span><span class="kind">Baby</span></div>\n      <h4><img src="night/${"f" === t ? "girl" : "boy"}.png" alt=""><span>Baby ${"f" === t ? "Girl" : "Boy"}</span></h4>\n      <div class="lead">${e.surrogate ? `Your surrogate, ${e.surrogate.first}, just gave birth to your baby ${o}!` : s ? `You just gave birth to a baby ${o}!` : `Your ${e.role || "fling"}, ${e.other.first}, just gave birth to a baby ${o}!`}${dis ? `<br><br>${"f" === t ? "She" : "He"} ${dis.line}.` : ""}<br><br>What will you name ${n}?</div>\n      <label class="hr-lab">Name:</label><input class="pet-name-in" id="bbName" maxlength="20" value="${uname(t)}"><div class="bb-rand" id="bbRand">Pick Random</div>\n      <label class="hr-lab" style="margin-top:14px">Last Name:</label><div class="hr-sel"><select id="bbLast">${r.map((e) => `<option>${e}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="bbGo">Select name</button></div>`),
           ev.querySelector(".bav").replaceWith(npcFace(a, t, 0, "happy", "ev-av")),
           (document.getElementById("bbRand").onclick = () => {
             document.getElementById("bbName").value = uname(t);
@@ -1562,13 +1604,15 @@
               otherParent: `${e.other.first} ${e.other.last}`,
               smarts: rint(10, 100),
               looks: rint(10, 100),
+              disability: dis ? dis.name : null,
+              disabilityId: dis ? dis.id : null,
             };
             state.family.push(r);
             // [fix] the due baby stays in state.babies until it is named, so a reload cannot lose it
             const bi = (state.babies || []).indexOf(e);
             bi >= 0 && state.babies.splice(bi, 1), queuedBabies.delete(e);
             play("baby"),
-              say(`I became the ${"f" === PG() ? "mother" : "father"} of a baby ${o} named ${n} ${s}.`);
+              say(`I became the ${"f" === PG() ? "mother" : "father"} of a baby ${o} named ${n} ${s}${dis ? `, who ${dis.line}` : ""}.`);
             const i = state.royal,
               l = state.spouse && !state.spouse.dead,
               c =
@@ -1583,7 +1627,7 @@
                       );
             notice(
               `${n} ${s}`,
-              `You are the ${"f" === PG() ? "mother" : "father"} of a baby ${o} named ${n} ${s}.`,
+              `You are the ${"f" === PG() ? "mother" : "father"} of a baby ${o} named ${n} ${s}.${dis ? `<br><br>${n} ${dis.line}.` : ""}`,
               c,
               !0,
               `<div class="ev-bars nb"><b>Smarts</b><i><u style="width:${r.smarts}%;background:${barCol(r.smarts)}"></u></i><b>Looks</b><i><u style="width:${r.looks}%;background:${barCol(r.looks)}"></u></i></div>`,
@@ -1686,6 +1730,7 @@
             });
           } else if (e.keep) {
             queuedBabies.set(e, state.age);
+            birthDisabilityFor(e);
             if (chance(0.08)) queuePopup(() => (dropBaby(e), miscarriageCard(e)), !0);
             else queuePopup(() => babyCard(e), !0);
           } else {
