@@ -43,11 +43,15 @@
     { t: "A sunburn, a stolen hat and a hilarious boat ride. You will be telling this story for years.", rel: 6, hap: 6, mood: "funny" },
   ];
   function tripCard(r, opts = {}) {
-    const cs = countries().filter((c) => c !== state.country);
+    // North Korea is not a holiday destination, and nobody plans a trip to the country they already live in
+    const cs = countries().filter((c) => c !== state.country && c !== "kp");
     if (!cs.length) return;
-    const dest = opts.dest || pick(cs);
-    const cost = opts.cost || rand(900, 3200);
     const L = life(r.p);
+    const last = L.trip && L.trip.to;
+    const avail = cs.filter((c) => c !== last);
+    const dest = opts.dest || pick(avail.length ? avail : cs);
+    if (last && dest === last && !opts.dest) return;
+    const cost = opts.cost || rand(900, 3200);
     const lead = opts.lead || `${cap(ref(r))} is planning a trip to ${cname(dest)} and wants you to come along.`;
     card(r.p, {
       tag: "Trip",
@@ -99,7 +103,7 @@
   add({ id: "birthday", g: [...FAMILY, "friend", "child"], w: 3.5, ok: (r) => !r.abroad && r.age != null && r.age >= 1, make: (r) => ({ title: `${r.name}'s birthday`, lead: `${cap(ref(r))} is turning ${r.age + 1} and is having a small party.`, rows: [["Gift", usd(30)]], choices: [["Go with a gift ($30)", go(r, "Cake, candles and a very loud rendition of the birthday song.", { rel: 6, st: { Happiness: 3 }, pay: 30, mem: ["birthday", `celebrated their birthday together`, 2], log: `I went to ${ref(r)}'s birthday party.`, j: `Went to ${ref(r)}'s birthday party.` })], ["Send a message", go(r, "", { rel: -1 })]] }) });
   add({ id: "anniv", g: ["parent"], w: 2.5, ok: (r) => !r.abroad && state.parents.filter((p) => !p.dead).length === 2, make: (r) => ({ title: "Parents' anniversary", lead: "Your parents are celebrating their wedding anniversary with a family dinner and invite you.", choices: [["Join them", go(r, "They told the story of how they met for the hundredth time, and nobody minded.", { rel: 6, st: { Happiness: 4 }, mem: ["anniv", "joined their anniversary dinner", 2], j: "Went to my parents' anniversary dinner." })], ["Send flowers", go(r, "", { rel: 1, pay: 40 })]] }) });
   add({ id: "reachout", g: ["relative", "grand"], w: 5, ok: (r) => r.p.rel < 70, light: true, make: (r) => { rel(r.p, 2); seen(r.p); return `${cap(ref(r))} found me online and sent a friendly message.`; } });
-  add({ id: "tripinvite", g: ["parent", "sibling", "friend", "lover", "grand"], w: 2.2, ok: (r) => r.age >= 18 && cash() > 5000, make: (r) => ({ __trip: true }) });
+  add({ id: "tripinvite", g: ["parent", "sibling", "friend", "lover", "grand"], w: 2.2, ok: (r) => r.age >= 18 && cash() > 5000 && countries().some((c) => c !== state.country && c !== "kp"), make: (r) => ({ __trip: true }) });
 
   // ---- friends
   add({ id: "hang", g: ["friend"], w: 7, ok: (r) => !r.abroad, make: (r, L) => { const act = pick(L.pers === "sporty" ? ["a pickup game", "a long run"] : L.pers === "foodie" ? ["a food crawl", "a new burger place"] : L.pers === "bookish" ? ["a bookstore trip", "the library"] : ["the movies", "the arcade", "the park", "a coffee"]); return { title: `${r.name} wants to hang out`, lead: `${cap(ref(r))} texts: "Free today? Let's do ${act}."`, choices: [["Go", go(r, `You had a great time. The kind of day that makes you remember why you're friends.`, { rel: 6, st: { Happiness: 4 }, pay: 15, mem: ["hang", `went to ${act} together`, 1], log: `I hung out with ${ref(r)} (${act}).` })], ["Cancel", go(r, "", { rel: -4 })]] }; } });
@@ -182,11 +186,17 @@
   }
   function templateFor(r) {
     const L = life(r.p);
-    const opts = T.filter((t) => t.g.includes(r.group) && (!t.ok || t.ok(r, L)));
+    let opts = T.filter((t) => t.g.includes(r.group) && (!t.ok || t.ok(r, L)));
     if (!opts.length) return null;
+    // don't send the same kind of message from the same person two years in a row
+    const rec = L.cRec || (L.cRec = {});
+    const fresh = opts.filter((t) => state.age - (rec[t.id] ?? -99) >= 2);
+    if (fresh.length) opts = fresh;
     let roll = Math.random() * opts.reduce((a, t) => a + t.w, 0);
-    for (const t of opts) if ((roll -= t.w) <= 0) return t;
-    return opts[0];
+    let hit = opts[0];
+    for (const t of opts) if ((roll -= t.w) <= 0) { hit = t; break; }
+    rec[hit.id] = state.age;
+    return hit;
   }
   function deliver(r) {
     const t = templateFor(r);

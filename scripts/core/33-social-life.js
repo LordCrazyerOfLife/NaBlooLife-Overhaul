@@ -169,7 +169,13 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
   function stageOf(p) {
     if (p.kind === "rival") return "Rival";
     if (p.kind === "match") return p.a.aff >= 55 ? "Seeing each other" : "Matched";
-    if (p.kind === "lover") return p.a.aff >= 78 ? "Serious commitment" : p.a.aff >= 58 ? "In a relationship" : "Dating";
+    if (p.kind === "family") return famTitle(p);
+    if (p.kind === "lover") {
+      const src = p.src || {};
+      if (src.married) return "Married";
+      if (src.bride) return "Engaged";
+      return p.a.aff >= 78 ? "Serious commitment" : p.a.aff >= 58 ? "In a relationship" : "Dating";
+    }
     const score = (p.a.fam || 0) * 0.5 + (p.a.aff || 0) * 0.35 + ((p.a.loy || 0) * 0.15);
     let name = STAGES[0][1];
     for (const [min, label] of STAGES) if (score >= min) name = label;
@@ -214,12 +220,12 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       id: pid(kind, src.first, src.last, born),
       kind,
       first: src.first,
-      last: src.last,
+      last: src.last || (typeof SURNAME === "string" ? SURNAME : ""),
       g: src.g || (R() < 0.5 ? "f" : "m"),
       look: src.look || null,
       born,
       age: ageNow,
-      occ: src.job || src.occ || (ageNow < 18 ? "Student" : "Worker"),
+      occ: cleanJob(src.job) || cleanJob(src.occ) || (ageNow < 18 ? "Student" : ""),
       city: src.livesIn || src.city || state.city || "",
       traits,
       prefs: {
@@ -292,7 +298,50 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
 
   const ageOf = (p) => (p.born == null ? p.age : nowYear() - p.born);
   const alive = (p) => !!p && !p.dead;
-  const typeName = (p) => (p.kind === "lover" ? "Partner" : p.kind === "family" ? "Family" : p.kind === "rival" ? "Rival" : p.kind === "work" ? "Colleague" : p.kind === "match" ? "Date" : "Friend");
+  const cleanJob = (j) => {
+    if (!j) return "";
+    const s = String(typeof j === "object" ? j.t || j.job || j.title || "" : j).trim();
+    return /^(None|Unemployed)$/i.test(s) ? "" : s;
+  };
+  // family and partner jobs come from the real person, not from the random own-life simulation
+  function occOf(p) {
+    if (p.kind === "family" || p.kind === "lover") {
+      const src = p.src;
+      if (src) {
+        let job = cleanJob(src.job) || cleanJob(src.occ);
+        if (!job && typeof profileOf === "function") {
+          try { job = cleanJob(profileOf(src, ageOf(p)).job); } catch (e) {}
+        }
+        if (job) return job;
+      }
+      return ageOf(p) < 18 ? "Student" : "";
+    }
+    return cleanJob(p.occ) || (ageOf(p) < 18 ? "Student" : "");
+  }
+  // real relationship label (Father, Mother, Older Sister, Cousin...) instead of a friendship stage
+  function famTitle(p) {
+    const src = p.src || {};
+    if (src.role && typeof src.role === "string") {
+      const r = src.role.toLowerCase();
+      if (/^(father|mother|parent|stepfather|stepmother|guardian|grandfather|grandmother)$/.test(r))
+        return r[0].toUpperCase() + r.slice(1);
+    }
+    if (src.kind && typeof relTitle === "function") {
+      try { const t = relTitle(src); if (t) return t; } catch (e) {}
+    }
+    const k = { parent: "Parent", child: "Child", sibling: "Sibling", halfsibling: "Half-Sibling", stepsibling: "Stepsibling", stepparent: "Stepparent", grandparent: "Grandparent", auntuncle: "Aunt/Uncle", cousin: "Cousin", cousinkid: "Cousin's Child", nibling: "Niece/Nephew" }[src.kind];
+    return k || "Family";
+  }
+  const nameOf = (p) => `${p.first || ""} ${p.last || (p.src && p.src.last) || (typeof SURNAME === "string" ? SURNAME : "")}`.trim();
+  const typeName = (p) => {
+    if (p.kind === "lover") {
+      if (p.src && typeof loverTitle === "function") {
+        try { const t = loverTitle(p.src); if (t) return t; } catch (e) {}
+      }
+      return "Partner";
+    }
+    return p.kind === "family" ? "Family" : p.kind === "rival" ? "Rival" : p.kind === "work" ? "Colleague" : p.kind === "match" ? "Date" : "Friend";
+  };
 
   // ---------------------------------------------------------------- memorias
   function addMemory(p, text, imp) {
@@ -1182,7 +1231,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
   const mood = (p) => (p.a.aff < 25 ? "sad" : p.a.aff < 45 ? "angry" : "happy");
 
   function html(p) {
-    return `<div class="row sm" data-slp="${esc(p.id)}"><i class="slf" data-slfi="${esc(p.id)}"></i><div class="t"><b>${esc(p.first)} ${esc(p.last)} <em>(${stageOf(p)}${p.dead ? ", dead" : ""})</em></b><span>${esc(typeName(p))} · ${esc(p.occ || "")}</span></div>${CHEV_()}</div>`;
+    const occ = occOf(p);
+    return `<div class="row sm" data-slp="${esc(p.id)}"><i class="slf" data-slfi="${esc(p.id)}"></i><div class="t"><b>${esc(nameOf(p))} <em>(${esc(stageOf(p))}${p.dead ? ", dead" : ""})</em></b><span>${esc(typeName(p))}${occ ? " · " + esc(occ) : ""}</span></div>${CHEV_()}</div>`;
   }
   const barW = (v) => Math.max(2, Math.round(v || 0));
 
@@ -1195,7 +1245,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "";
     sBack.onclick = open;
     sList.innerHTML =
-      `<div class="row sm"><i class="slf" data-slfi="${esc(p.id)}"></i><div class="t"><b>${esc(p.first)} ${esc(p.last)}</b><span>Age ${ageOf(p)} · ${esc(p.occ || "")}${p.city ? " · " + esc(p.city) : ""}</span></div></div>` +
+      `<div class="row sm"><i class="slf" data-slfi="${esc(p.id)}"></i><div class="t"><b>${esc(nameOf(p))}</b><span>Age ${ageOf(p)}${occOf(p) ? " · " + esc(occOf(p)) : ""}${p.city ? " · " + esc(p.city) : ""}</span></div></div>` +
       `<div class="sec">Relationship</div>` +
       `<div class="row sm"><img src="${ICON("1f465")}"><div class="t"><b>${stageOf(p)}</b><span>${esc(typeName(p))} since ${p.met}${p.dead ? " · deceased" : ""}</span></div></div>` +
       [["Affection", "aff"], ["Trust", "tru"], ["Respect", "res"], ["Familiarity", "fam"], ["Loyalty", "loy"], ["Compatibility", "cmp"], ["Communication", "com"], ["Reliability", "rel"], ["Tension", "ten"], ["Influence", "inf"]]
@@ -1339,12 +1389,14 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
   }
 
   function open() {
-    if (typeof openRelationships === "function") return openRelationships();
     ensureAll();
-    sTitle.textContent = "RELATIONSHIPS";
+    sTitle.textContent = "SOCIAL LIFE";
     sSub.style.display = "none";
     sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "";
-    sBack.onclick = () => screen.classList.remove("open");
+    sBack.onclick = () => {
+      if (typeof openRelationships === "function") return openRelationships();
+      screen.classList.remove("open");
+    };
     sList.innerHTML = socialRowsHTML();
     bindSocialRows(sList);
     screen.classList.add("open");
@@ -1635,10 +1687,15 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const wrapped = function () {
       const r = orig.apply(this, arguments);
       try {
-        if (!sList.querySelector("[data-sl-inline]")) {
-          sList.insertAdjacentHTML("afterbegin", socialRowsHTML());
-          bindSocialRows(sList);
+        // one "Social Life" row only: the full social list lives in its own screen
+        if (!sList.querySelector("[data-sl]")) {
+          sList.insertAdjacentHTML(
+            "afterbegin",
+            `<div class="sec">Social</div><div class="row" data-sl="1"><img src="${ICON("1f465")}"><div class="t"><b>Social Life</b><span>Friendships, gifts, memories, network</span></div>${CHEV_()}</div>`,
+          );
         }
+        const row = sList.querySelector("[data-sl]");
+        if (row) row.onclick = () => { if (typeof play === "function") play("choice"); open(); };
       } catch (e) { /* UI distinta en algun guardado viejo */ }
       return r;
     };

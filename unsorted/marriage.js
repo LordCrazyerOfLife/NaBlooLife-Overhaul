@@ -1055,8 +1055,7 @@
         loverAge(n) >= 18 &&
         n.g !== BIO() &&
         s.push(["bc", "emoji/1f48a.png", "Birth Control", "Discuss birth control", () => A(n)]),
-      (n.main || n.married) &&
-        state.age >= 18 &&
+      state.age >= 18 &&
         loverAge(n) >= 18 &&
         s.push(["makelove", "emoji/2764-fe0f.png", "Make Love", `Make love to ${i.him}`, () => B(n)]),
       s.forEach(([e, t, o, r, a]) => {

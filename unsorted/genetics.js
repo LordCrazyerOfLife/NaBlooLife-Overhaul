@@ -43,6 +43,13 @@
 
   function fix() {
     if (typeof state === "undefined" || state.dead || !state.look) return;
+    // [fix] after Switch Lives the family already exists: keep their saved skin
+    if (typeof PICK !== "undefined" && PICK && PICK.heir && !state._gHeirDone) {
+      state._gHeirDone = 1;
+      (state.parents || []).forEach((p) => { if (p) p._g = 1; });
+      (state.family || []).forEach((f) => { if (f) f._g = 1; });
+      return;
+    }
     const me = mine();
     if (!me) return;
     // parents

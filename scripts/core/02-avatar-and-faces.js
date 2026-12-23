@@ -294,7 +294,18 @@ function zodiacSign() {
             }
           }
         },
-        hairPackOn = () => !0,
+        hairPackOn = () => {
+          try {
+            if (typeof mods !== "undefined" && mods && typeof mods === "object")
+              return mods.hairPack === undefined && mods.modHair === undefined
+                ? !0
+                : !!(mods.hairPack || mods.modHair);
+            const s = JSON.parse(localStorage.getItem("bitlifepp-mods") || "null");
+            return s ? !!(s.hairPack || s.modHair) : !0;
+          } catch {
+            return !0;
+          }
+        },
         TAT_GANGS = [
           {
             mod: "gangTats",

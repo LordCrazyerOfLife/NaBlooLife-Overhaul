@@ -485,8 +485,8 @@
     const b = initPlayer();
     const c = curOf(b);
     const el = document.createElement("div");
-    el.className = "stat-l bg-chip";
-    el.innerHTML = `Body<span class="e">${Math.round(c.h / 2.54)} in · ${Math.round(c.w)} kg · ${Math.round(c.s / 2.54)} in span</span>`;
+    el.className = "bg-chip";
+    el.innerHTML = `<div class="stat-l">Body<span class="e"><img src="emoji/1f4cf.png" alt=""></span></div><div class="bg-val">${Math.round(c.h / 2.54)} in · ${Math.round(c.w)} kg · ${Math.round(c.s / 2.54)} in span</div>`;
     el.onclick = open;
     stats.appendChild(el);
     const home = document.querySelector(".home");
@@ -494,8 +494,12 @@
   };
 
   const css = `
-    .bg-chip{cursor:pointer;grid-column:1 / -1;justify-content:flex-start;white-space:normal;height:auto;padding:2px 7px}
-    .bg-chip .e{font-weight:700;width:auto;text-align:left;white-space:normal}
+    .bg-chip{display:contents;cursor:pointer}
+    .bg-val{display:flex;align-items:center;height:22px;padding:0 7px;border-right:none;font-size:10.5px;font-weight:700;color:#3d4a5c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+    .phone.dark .bg-val{color:#d3e3f5}
+    .phone.gold .bg-val{color:#fff8e0;text-shadow:0 1px 2px #5b3a10}
+    @media (max-width:430px){ .bg-val{font-size:9.8px;padding:0 5px} }
+    @media (max-width:360px){ .bg-val{font-size:9.2px;padding:0 4px} }
     .bg-wrap{position:absolute;inset:0;background:rgba(0,0,0,.72);z-index:11;display:none;align-items:center;justify-content:center;padding:0 14px}
     .bg-wrap.open{display:flex}
     .bg-sheet{position:relative;width:100%;max-height:88%;overflow:auto;background:#fff;color:#1b1b1b;border:3px solid #e2401f;border-radius:14px;padding:20px 16px 14px;box-shadow:0 6px 24px rgba(0,0,0,.4)}

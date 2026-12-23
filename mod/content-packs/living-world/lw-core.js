@@ -84,13 +84,47 @@
     if (state.spouse && !out.some((r) => r.p === state.spouse) && !state.spouse.dead) add([state.spouse], "lovers");
     return out.filter((r) => (!opts.group || [].concat(opts.group).includes(r.group)) && (!opts.near || !r.abroad) && (!opts.adult || (r.age != null && r.age >= 18)));
   }
-  function life(p) {
-    if (!p.lw) {
-      p.lw = { pers: pick(TRAITS), mem: [], mood: 0 };
-      const a = ageOf(p);
-      if (a != null && a >= 22 && a < 65 && chance(0.78)) p.lw.job = { t: pick(JOBS), lv: rand(1, 3) };
+  // The real job of a person in the base game (famous career first, then their profile/job).
+  // Living World uses this as the single source of truth so every screen tells the same story.
+  function baseJob(p) {
+    try {
+      if (!p) return "";
+      if (p.celeb && p.celeb.career) return String(p.celeb.career);
+      if (p.famous && p.famous.t) return String(p.famous.t);
+      let j = "";
+      if (typeof profileOf === "function") {
+        const a = ageOf(p);
+        const pr = profileOf(p, a == null ? state.age : a);
+        if (pr && pr.job) j = pr.job;
+      }
+      if (!j && p.prof && p.prof.job) j = p.prof.job;
+      if (!j && p.job) j = typeof p.job === "object" ? p.job.t : p.job;
+      j = String(j || "").split(" at ")[0].trim();
+      if (!j || /^(None|Unemployed|Student|Retired)$/i.test(j)) return "";
+      return j;
+    } catch {
+      return "";
     }
-    return p.lw;
+  }
+  function life(p) {
+    if (!p.lw) p.lw = { pers: pick(TRAITS), mem: [], mood: 0 };
+    const L = p.lw, bj = baseJob(p);
+    if (L.retired) return L;
+    if (bj) {
+      const low = bj.toLowerCase();
+      if (!L.job || !L.job.base || String(L.job.base).toLowerCase() !== low) {
+        const lv = L.job && L.job.base && String(L.job.base).toLowerCase() === low ? L.job.lv || 0 : 0;
+        L.job = { t: low, lv, base: low };
+      }
+    } else if (L.job && L.job.base) {
+      L.job = null;
+    }
+    const a = ageOf(p);
+    if (!p._lwSeed && !L.job && !L.retired && !bj && a != null && a >= 22 && a < 65) {
+      p._lwSeed = 1;
+      if (chance(0.78)) L.job = { t: pick(JOBS), lv: rand(1, 3) };
+    }
+    return L;
   }
   const jobText = (L) => (L.job ? (LEVEL[L.job.lv] || "") + L.job.t : "");
   const ref = (r) => (r.group === "friend" ? `my friend ${r.name}` : r.group === "lover" ? `my ${r.title}, ${r.name}` : `my ${r.title} ${r.name}`);
@@ -267,7 +301,7 @@
 
   window.FL_LW = {
     rand, chance, pick, clamp, cap, esc, pro, gOf, ageOf, TRAITS, LIKES, JOBS,
-    people, life, jobText, ref, refYou, remember, recall, journal, data, on, tick,
+    people, life, baseJob, jobText, ref, refYou, remember, recall, journal, data, on, tick,
     rel, stat, pay, gain, usd: usdTxt, card, say: sayLog, ok, openJournal, KIND_ICON,
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

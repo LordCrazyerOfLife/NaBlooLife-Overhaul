@@ -1221,16 +1221,19 @@
           // another event card is already on screen: wait for it to close instead of overwriting it
           const _w = document.getElementById("evWrap"),
             _ev = window.event,
-            _chain = _ev && _ev.target && _w && _w.contains(_ev.target);
+            _chain = _ev && _ev.target && _w && _w.contains(_ev.target),
+            // the player just picked a choice: the old card is fading out, so the next card must render
+            // now (not in 400 ms) or callers that add a slider/chart after jCard miss the new card
+            _closing = !!(_w && _w.classList.contains("ev-closing"));
           // one card per 400 ms: a burst of events after Age Up was showing several cards at once (fast flashing)
-          if (!_chain && Date.now() - (jCard.last || 0) < 400) {
+          if (!_chain && !_closing && Date.now() - (jCard.last || 0) < 400) {
             const _b = arguments[0];
             return void setTimeout(() => jCard(_b), 400);
           }
           jCard.last = Date.now();
           // the new card replaces the old one: drop the fade-out classes so the card does not blink
           _w && (_w.classList.remove("ev-closing"), _w.querySelectorAll(".jcw-out").forEach((c) => c.classList.remove("jcw-out")));
-          if ((_w && _w.classList.contains("open") || (typeof jmWrap !== "undefined" && jmWrap.classList.contains("open")) || document.querySelector(".notice-wrap")) && !_chain) {
+          if (!_closing && ((_w && _w.classList.contains("open")) || (typeof jmWrap !== "undefined" && jmWrap.classList.contains("open")) || document.querySelector(".notice-wrap")) && !_chain) {
             const _a = arguments[0],
               _t0 = Date.now(),
               _try = () =>

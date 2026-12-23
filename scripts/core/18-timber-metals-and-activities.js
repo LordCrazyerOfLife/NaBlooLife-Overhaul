@@ -1181,6 +1181,24 @@
             .join("") +
           '<div class="act-surrender" id="actSurrender"><img src="act/surrender.png" alt=""><span>Surrender...</span></div>'),
           a && (document.getElementById("actRoyal").onclick = openRoyalty);
+        // [favorites] pinned activities stay at the top, in the order picked in Main Menu > Favorite Activities
+        window.FL_ACT_LIST = t.map(([id, name, desc]) => [id, name, desc || ""]);
+        (() => {
+          let favs = [];
+          try {
+            const v = JSON.parse(localStorage.getItem("fl_fav_acts") || "[]");
+            favs = Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+          } catch {}
+          if (!favs.length) return;
+          const allSec = [...sList.querySelectorAll(".sec")].find((el) => el.textContent === "All" && sList.contains(el));
+          if (!allSec) return;
+          const shown = favs.map((id) => sList.querySelector(`[data-act="${id}"]`)).filter(Boolean);
+          if (!shown.length) return;
+          const heading = document.createElement("div");
+          (heading.className = "sec"), (heading.textContent = "Favorites");
+          sList.insertBefore(heading, allSec);
+          shown.forEach((row) => sList.insertBefore(row, allSec));
+        })();
         const o = {
           crime: () => {
             play("choice"), openCrime();

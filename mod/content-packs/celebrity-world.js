@@ -1109,8 +1109,30 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     ["words", /author|writer|journalist/i],
     ["food", /chef|restaurateur/i],
   ];
+  const playerJobText = () => {
+    const j = state.job;
+    if (!j) return "";
+    if (typeof j === "string") return j;
+    if (typeof j === "object") return [j.t, j.title, j.name, j.career].filter(Boolean).join(" ");
+    return String(j);
+  };
+  // match the sport the player already plays, so a footballer does not turn into an MMA fighter
+  function playerSportJob() {
+    const job = playerJobText(), c = state.job && state.job.c ? String(state.job.c) : "", all = `${job} ${c}`;
+    const hit = [
+      [/football(er)?|soccer|striker|quarterback|nfl player|practice squad/i, /nfl|football|soccer/i, "Footballer"],
+      [/basketball|nba player|two-way player/i, /basketball|nba/i, "Basketball player"],
+      [/box(er|ing)/i, /box/i, "Boxer"],
+      [/mma|mixed martial|fighter/i, /combat|mma/i, "MMA fighter"],
+      [/racing|driver|nascar|formula|drift/i, /motor|racing|formula/i, "Racing driver"],
+      [/tennis/i, /tennis/i, "Tennis player"],
+      [/golf(er)?/i, /golf/i, "Golfer"],
+    ].find(([reJob, reC, prof]) => reJob.test(job) || (c && reC.test(all)));
+    return hit ? hit[2] : null;
+  }
   function guessIndustry() {
-    const job = state.job ? String(state.job) : "";
+    const job = playerJobText();
+    if (playerSportJob()) return "sport";
     const hit = IND_JOB.find(([id, re]) => re.test(job));
     return hit ? hit[0] : null;
   }
@@ -1118,14 +1140,20 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const p = P();
     if (p.ind) return;
     p.ind = id;
-    p.prof = pick(indOf(id).profs);
+    p.prof = id === "sport" ? playerSportJob() || pick(indOf(id).profs) : pick(indOf(id).profs);
     p.fame = Math.max(p.fame, 12);
     notice("Celebrity", `You are now working as a ${p.prof.toLowerCase()}. Fame starts small: ${p.fame}.`, null, true);
   }
 
   function playerYear(y) {
     const p = P();
-    if (!p.ind) p.ind = guessIndustry();
+    if (!p.ind) {
+      const gi = guessIndustry();
+      if (gi) {
+        p.ind = gi;
+        if (!p.prof) p.prof = gi === "sport" ? playerSportJob() || pick(indOf(gi).profs) : pick(indOf(gi).profs);
+      }
+    }
     if (state.dead) return;
     syncCareer();
     // la fama se enfría si no haces nada
@@ -1603,7 +1631,13 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     if (!Object.keys(s.p).length) populate(y);
     const p = P();
     syncCareer();
-    if (!p.ind) p.ind = guessIndustry();
+    if (!p.ind) {
+      const gi = guessIndustry();
+      if (gi) {
+        p.ind = gi;
+        if (!p.prof) p.prof = gi === "sport" ? playerSportJob() || pick(indOf(gi).profs) : pick(indOf(gi).profs);
+      }
+    }
     const top = s.news.slice(0, 4);
     const paps = p.paps.filter((e) => !e.done);
     const invs = p.invites.filter((i) => !i.done);

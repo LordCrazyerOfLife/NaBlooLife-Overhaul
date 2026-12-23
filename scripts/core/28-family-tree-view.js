@@ -272,7 +272,7 @@
         if (e.cave) return ftCaveFace(e);
         const t = ftConds(e.src).find((t) => ftActive(e, t));
         return npcFace(
-          e.look || randomLook(e.g, e.age),
+          e.look || (e.look = randomLook(e.g, e.age)),
           e.g,
           Math.max(0, e.age),
           t && "depression" === t.id ? "sad" : "happy",
@@ -444,7 +444,7 @@
         if (
           (e.cave
             ? (s = ftCaveFace(e))
-            : ((s = npcFace(e.look || randomLook(e.g, e.age), e.g, Math.max(0, e.age), n)),
+            : ((s = npcFace(e.look || (e.look = randomLook(e.g, e.age)), e.g, Math.max(0, e.age), n)),
               s.classList.add("fc")),
           t.append(s),
           t.insertAdjacentHTML(
@@ -1554,7 +1554,7 @@
               n
                 ? ftCaveFace(e)
                 : npcFace(
-                    e.look || randomLook(e.g, e.age),
+                    e.look || (e.look = randomLook(e.g, e.age)),
                     e.g,
                     Math.max(0, e.age),
                     e.dead ? "sad" : "happy",
@@ -1778,7 +1778,7 @@
         else {
           const o = ftConds(e.src).find((t) => ftActive(e, t));
           a = npcFace(
-            e.look || randomLook(e.g, e.age),
+            e.look || (e.look = randomLook(e.g, e.age)),
             e.g,
             Math.max(0, e.age),
             o && "depression" === o.id ? "sad" : "happy",

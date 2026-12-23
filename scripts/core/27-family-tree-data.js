@@ -849,21 +849,48 @@
               : e >= 1e3
                 ? Math.round(e / 1e3) + "K"
                 : "" + e;
-      function ftMakeCeleb(e, t, a) {
-        const o = a ? FT_CELEB.find((e) => e[0] === any(FT_MEGA_JOBS)) : any(FT_CELEB),
+      function ftFixBirthJob(e, job) {
+        try {
+          if (!e || !job || state.age > 0) return;
+          const role = String(e.role || "").toLowerCase();
+          if (!role) return;
+          const el = document.getElementById("log") || (typeof log !== "undefined" ? log : null);
+          if (!el) return;
+          const j = String(job).toLowerCase(),
+            art = /^[aeiou]/i.test(j) ? "an" : "a",
+            key = "My " + role + " is " + String(e.first || "");
+          el.querySelectorAll("p").forEach((p) => {
+            const html = p.innerHTML;
+            const at = html.indexOf(key);
+            if (at < 0) return;
+            const comma = html.indexOf(", ", at + key.length);
+            if (comma < 0) return;
+            const ageAt = html.indexOf("(age", comma);
+            if (ageAt < 0) return;
+            const between = html.slice(comma + 2, ageAt);
+            if (!/^(a|an|who is)\s+/i.test(between)) return;
+            p.innerHTML = html.slice(0, comma + 2) + art + " " + j + " " + html.slice(ageAt);
+          });
+        } catch {}
+      }
+      function ftMakeCeleb(e, t, a, q) {
+        const fixed = null != q && q > 0,
+          o = a ? FT_CELEB.find((e) => e[0] === any(FT_MEGA_JOBS)) : any(FT_CELEB),
           [n, s, r, i] = o,
-          l = a
-            ? chance(0.35)
-              ? rint(700, 1e3)
-              : rint(150, 699)
-            : chance(0.15)
-              ? rint(85, 100)
-              : chance(0.45)
-                ? rint(60, 84)
-                : rint(30, 59),
+          l = fixed
+            ? Math.max(30, Math.min(1000, Math.round(q * (0.9 + 0.2 * Math.random()))))
+            : a
+              ? chance(0.35)
+                ? rint(700, 1e3)
+                : rint(150, 699)
+              : chance(0.15)
+                ? rint(85, 100)
+                : chance(0.45)
+                  ? rint(60, 84)
+                  : rint(30, 59),
           c = ftBornOf(e),
           d = Math.min(ftNow(), c + rint(18, 30)),
-          u = Math.round((a ? 10 ** (8 + l / 1e3) : 10 ** (3 + l / 20)) * (0.7 + 0.6 * Math.random())),
+          u = Math.round((l > 100 ? 10 ** (8 + l / 1e3) : 10 ** (3 + l / 20)) * (0.7 + 0.6 * Math.random())),
           h = "f" === t ? { he: "she", He: "She", his: "her" } : { he: "he", He: "He", his: "his" },
           p =
             l >= 700
@@ -887,6 +914,9 @@
                   : 1e3 * rint(500, 3e3);
         (m.money = Math.max(m.money || 0, localPrice("Tech Billionaire" === n ? Math.max(1e9, 20 * f) : f))),
           (m.job = n),
+          (e.job = n),
+          e.prof && (e.prof.job = n),
+          ftFixBirthJob(e, n),
           (e.famous = {
             t: n,
             ico: s,
@@ -923,23 +953,31 @@
         if (PICK && PICK.heir) return;
         const e = !(!PICK || !PICK.famous);
         if ((e && (state.famousStart = !0), e || chance(0.2))) {
-          if (chance(e ? 0.25 : 0.05)) {
-            const [e, t] = [...state.parents].sort(() => Math.random() - 0.5);
-            ftMakeCeleb(e, e.gender, !0), chance(0.25) && ftMakeCeleb(t, t.gender, !0);
+          const want = e ? Math.max(0, Math.min(1000, +PICK.famousLevel || 0)) : 0;
+          if (want) {
+            // player picked how famous the family is at birth
+            const [p1, p2] = [...state.parents].sort(() => Math.random() - 0.5);
+            p1 && ftMakeCeleb(p1, p1.gender, want > 100, want);
+            p2 && chance(0.3) && ftMakeCeleb(p2, p2.gender, want > 100, want);
+          } else if (chance(e ? 0.25 : 0.05)) {
+            const [p1, p2] = [...state.parents].sort(() => Math.random() - 0.5);
+            p1 && ftMakeCeleb(p1, p1.gender, !0), p2 && chance(0.25) && ftMakeCeleb(p2, p2.gender, !0);
+          }
+          if (!want) {
+            state.parents.forEach((p) => {
+              !p.celeb && chance(0.14) && ftMakeCeleb(p, p.gender);
+            });
           }
           if (
-            (state.parents.forEach((e) => {
-              !e.celeb && chance(0.14) && ftMakeCeleb(e, e.gender);
-            }),
-            state.family.forEach((e) => {
+            (state.family.forEach((p) => {
               const t =
-                { grandparent: 0.06, auntuncle: 0.06, sibling: e.ageOffset > 0 ? 0.04 : 0 }[e.kind] || 0;
-              t && relAge(e) >= 18 && chance(t) && ftMakeCeleb(e, e.g);
+                { grandparent: 0.06, auntuncle: 0.06, sibling: p.ageOffset > 0 ? 0.04 : 0 }[p.kind] || 0;
+              t && relAge(p) >= 18 && chance(t) && ftMakeCeleb(p, p.g);
             }),
-            !state.parents.some((e) => e.celeb) && state.parents.length)
+            !want && !state.parents.some((p) => p.celeb) && state.parents.length)
           ) {
-            const e = any(state.parents);
-            ftMakeCeleb(e, e.gender);
+            const p = any(state.parents);
+            ftMakeCeleb(p, p.gender);
           }
         }
       }

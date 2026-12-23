@@ -6,7 +6,7 @@
           try {
             o = JSON.parse(localStorage.getItem("bitlifepp-mods")) || {};
           } catch {}
-          for (const t of e) o[t] = !0;
+          for (const t of e) t !== "hairPack" && (o[t] = !0);
           localStorage.setItem("bitlifepp-mods", JSON.stringify(o));
         }
       } catch {}
@@ -1220,7 +1220,15 @@
       (avatarImg.className = "avatar"),
         (avatarImg.width = avatarImg.height = 250),
         document.querySelector(".avatar").replaceWith(avatarImg);
-      const pickR = (e) => e[Math.floor(Math.random() * e.length)],
+      const hairPackAllowed = () => {
+          try {
+            const s = JSON.parse(localStorage.getItem("bitlifepp-mods") || "null");
+            return s ? !!(s.hairPack || s.modHair) : !0;
+          } catch {
+            return !0;
+          }
+        },
+        pickR = (e) => e[Math.floor(Math.random() * e.length)],
         randomLook = (e = "m", t = 0, c = null, o = null) =>
           window.FL_GET_LOCAL_LOOK && packOn("game-features-v2") // [Game Features v2 pack] country-based looks
             ? window.FL_GET_LOCAL_LOOK(e, t, c, o)
@@ -1232,7 +1240,7 @@
           beard: "m" === e && t >= 18 && Math.random() < 0.5 ? 1 + Math.floor(13 * Math.random()) : 0,
           ...("m" === e && t >= 13 && Math.random() < ("1800s" === state.era ? 0.5 : 0.15)
             ? { xHair: `west${1 + Math.floor(10 * Math.random())}` }
-            : "1800s" !== state.era && t >= 8 && Math.random() < 0.3 && typeof HAIR_PACK !== "undefined"
+            : "1800s" !== state.era && t >= 8 && Math.random() < 0.3 && typeof HAIR_PACK !== "undefined" && hairPackAllowed()
               ? { xHair: pickR(HAIR_PACK.filter((e) => !/^dbz/.test(e[0])))[0] }
               : {}),
         }),

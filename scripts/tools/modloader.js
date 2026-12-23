@@ -29,6 +29,16 @@
     },
   ];
 
+  // Game features that live inside the base scripts (switched on/off through MOD_FLAGS)
+  const FEATURES = [
+    { name: "Famous Life", icon: "emoji/2b50.png", flags: ["famousLife"], desc: "Random famous parents, spouses and relatives can appear in new lives. The New Life screen's Start famous button lets you choose your family's fame level." },
+    { name: "Extended Hairstyles", icon: "emoji/1f487.png", flags: ["hairPack", "modHair"], desc: "Extra hair pack styles in the New Life appearance picker and on characters." },
+    { name: "Family Pack", icon: "emoji/1f468.png", flags: ["extFamily", "familyTree", "lateAncestors"], desc: "Bigger family trees, extended relatives and late ancestors." },
+    { name: "Genetic Traits", icon: "emoji/1f9ec.png", flags: ["birthTraits"], desc: "Pick and inherit genetic traits in New Life." },
+    { name: "Expanded Jobs", icon: "emoji/1f4bc.png", flags: ["expandedJobs"], desc: "Extra careers and job paths." },
+    { name: "Military Expanded", icon: "emoji/1fa96.png", flags: ["militaryExpanded", "battleScars", "warReunion", "showMedals"], desc: "More military paths, battle scars, war reunions and medals." },
+  ];
+
   // ---------------------------------------------------------------- on/off por mod
   const STORE_KEY = "modloader-enabled";
   const readState = () => {
@@ -150,6 +160,17 @@
         )}</b><span>${on ? "Enabled" : "Disabled"}${m.desc ? ` · ${esc(m.desc)}` : ""}</span></div>${checkImg(on)}</div>`
       );
     }).join("");
+    html += `<div class="sec">Game Features</div>`;
+    if (window.MOD_FLAGS) {
+      FEATURES.forEach((f) => {
+        const on = MOD_FLAGS.get(f.flags);
+        html += `<div class="row" data-feat="${FEATURES.indexOf(f)}"><img src="${esc(f.icon)}" style="object-fit:contain"><div class="t"><b>${esc(
+          f.name,
+        )}</b><span>${on ? "Enabled" : "Disabled"} · ${esc(f.desc)}</span></div>${checkImg(on)}</div>`;
+      });
+    } else {
+      html += '<div class="row"><div class="t"><b>Game Features unavailable</b><span>This game version has no feature switches.</span></div></div>';
+    }
     return html;
   }
 
@@ -231,6 +252,26 @@
         click(el, () => {
           FL_MODS_USER.remove(el.getAttribute("data-umdel"));
           openModLoader("mods");
+        });
+      });
+      // game features (famous life, hair pack, family pack...)
+      sList.querySelectorAll("[data-feat]").forEach((el) => {
+        click(el, () => {
+          if (!window.MOD_FLAGS) return;
+          const f = FEATURES[+el.getAttribute("data-feat")];
+          if (!f) return;
+          const nowOn = !MOD_FLAGS.get(f.flags);
+          MOD_FLAGS.set(f.flags, nowOn);
+          openModLoader("mods");
+          if (typeof notice === "function")
+            notice(
+              nowOn ? "Feature Enabled" : "Feature Disabled",
+              nowOn
+                ? `${f.name} is on.`
+                : `${f.name} is off. New lives and the New Life screen use the new setting right away; characters already in a saved life can change on your next life or reload.`,
+              null,
+              !0,
+            );
         });
       });
       // verified mods

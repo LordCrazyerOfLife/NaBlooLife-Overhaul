@@ -35,9 +35,16 @@
   };
 
   // ------------------------------------------------------------------ who and what
+  const isLover = (p) => {
+    try {
+      return !!p && (state.lovers || []).includes(p);
+    } catch {
+      return false;
+    }
+  };
   const isFamily = (p) => {
     try {
-      return !!p && ((state.parents || []).includes(p) || (state.family || []).includes(p) || state.spouse === p);
+      return !!p && ((state.parents || []).includes(p) || (state.family || []).includes(p) || state.spouse === p || isLover(p));
     } catch {
       return false;
     }
@@ -204,14 +211,56 @@
     card({ iconSrc: "rel/gift.png", title: "Give something you own", lead: "Pick the kind of gift.", choices });
   }
 
+  const catalog = () => {
+    try {
+      if (typeof GIFT_ITEMS !== "undefined" && Array.isArray(GIFT_ITEMS)) return GIFT_ITEMS;
+    } catch {}
+    return [
+      ["Can opener", 5],
+      ["Poker set", 36],
+      ["Box of mismatched socks", 3],
+      ["Vase of orchids", 45],
+      ["Bouquet of tulips", 36],
+      ["Scented candles", 15],
+      ["Coffee mug", 8],
+      ["Box of chocolates", 20],
+      ["Bottle of wine", 30],
+      ["Silk tie", 40],
+      ["Leather wallet", 60],
+      ["Gold watch", 450],
+    ];
+  };
+
+  // a surprise gift: a random present from the catalog, paid for with your money
+  function randomGift(person, info_) {
+    const first = String((info_ && info_.name) || person.first || "them").split(" ")[0];
+    const role = String((info_ && info_.role) || "partner").toLowerCase();
+    const list = catalog().filter((it) => it && it[1] <= state.money);
+    if (!list.length) return info("Not enough", `You need money for a gift for ${first}.`);
+    const [name, cost] = list[Math.floor(rnd() * list.length)];
+    state.money -= cost;
+    const s = cl(Math.round(10 + 4 * Math.sqrt(Math.max(0, cost)) + ri(-10, 20)));
+    person.rel = cl((person.rel ?? 50) + Math.max(2, Math.round(s / 6)));
+    person.seenAt = state.age;
+    try {
+      renderStats();
+    } catch {}
+    try {
+      say(`I gave my ${role} a random gift: ${name.toLowerCase()}.`);
+    } catch {}
+    info("Should I gift wrap it?", `You gave your ${role} a ${name.toLowerCase()}.`);
+  }
+
   function start(person, back, orig, info_) {
+    const hasOwn = countAll(items()) > 0;
     card({
       iconSrc: "rel/gift.png",
       title: "Gift",
       lead: "What kind of gift?",
       choices: [
         ["Buy a gift", () => orig(person, "gift", back, info_)],
-        ["Give something I own", () => chooseKind(person, back, orig, info_)],
+        ["Give a random gift", () => randomGift(person, info_)],
+        ...(hasOwn ? [["Give something I own", () => chooseKind(person, back, orig, info_)]] : []),
         ["Never mind", () => {}, "gray"],
       ],
     });
@@ -224,7 +273,7 @@
     if (orig.__flFamilyGifts) return;
     const wrapped = function (e, t, a, o) {
       try {
-        if (t === "gift" && isFamily(e) && !state.dead && countAll(items()) > 0) return start(e, a, orig, o);
+        if (t === "gift" && isFamily(e) && !state.dead && (countAll(items()) > 0 || isLover(e))) return start(e, a, orig, o);
       } catch (err) {
         warn("gift", err);
       }

@@ -60,7 +60,6 @@
             "cities",
             "people",
             "sports",
-            "fav",
             "help",
             "jobpacks",
             "expansion",
@@ -100,6 +99,9 @@
             play("choice"), openMainMenu();
           },
           jobpacks: () => notice("Error", "Job Packs are not available right now.", null, !0),
+          fav: () => {
+            play("choice"), openFavoriteActivities();
+          },
           themes: openThemes,
           expansion: openExpansions,
           lives: openPastLives,
@@ -548,6 +550,62 @@
               }),
           ),
           (sList.scrollTop = 0);
+      }
+      function actIcon(id) {
+        return id === "therapy"
+          ? "emoji/1f6cb-fe0f"
+          : id === "hunting"
+            ? "2018/emoji/1f98c"
+            : id === "writebook"
+              ? "emoji/1f4d6"
+              : id === "visitcountry"
+                ? "act/passport"
+                : id === "fame_acts"
+                  ? "stat-emoji/star"
+                  : id === "currency"
+                    ? "emoji/1f4b0"
+                    : `act/${id === "emigrate" ? "passport" : id}`;
+      }
+      function openFavoriteActivities() {
+        syncProfile();
+        try {
+          if (!window.FL_ACT_LIST && typeof openActivities === "function") openActivities();
+        } catch {}
+        const list = Array.isArray(window.FL_ACT_LIST) ? window.FL_ACT_LIST : [];
+        let favs = [];
+        try {
+          const s = JSON.parse(localStorage.getItem("fl_fav_acts") || "[]");
+          favs = Array.isArray(s) ? s.filter((x) => typeof x === "string") : [];
+        } catch {}
+        (sTitle.textContent = "FAVORITE ACTIVITIES"),
+          (sSub.style.display = "none"),
+          (sBack.innerHTML = BACK_ICON),
+          (sBack.onclick = openMainMenu);
+        sList.innerHTML =
+          '<div class="mm-foot" style="padding:8px 14px;text-align:left">Pick the activities you use the most. They show at the top of Activities, in the order you pick them.</div>' +
+          '<div class="sec">Activities</div>' +
+          (list.length
+            ? list
+                .map(
+                  ([id, name, desc]) =>
+                    `<div class="row" data-fav="${id}"><img src="${actIcon(id)}" onerror="this.onerror=null;this.src='emoji/2b50.png'"><div class="t"><b>${name}</b><span>${desc || ""}</span></div><img class="ck" src="${modBox(favs.includes(id))}"></div>`,
+                )
+                .join("")
+            : '<div class="row"><div class="t"><b>Activities are not ready yet</b><span>Open Activities once, then come back here.</span></div></div>');
+        sList.querySelectorAll("[data-fav]").forEach((el) => {
+          el.onclick = () => {
+            const id = el.dataset.fav;
+            if (favs.includes(id)) favs = favs.filter((x) => x !== id);
+            else favs.push(id);
+            try {
+              localStorage.setItem("fl_fav_acts", JSON.stringify(favs));
+            } catch {}
+            el.querySelector(".ck").src = modBox(favs.includes(id));
+            play("choice");
+          };
+        });
+        sList.scrollTop = 0;
+        screen.classList.add("open");
       }
       const WS_SHOW_PAPAL = !1,
         WS_SHOW_SOURCE = !1;
@@ -1759,7 +1817,7 @@
           if (Array.isArray(pick.lookMods) && "object" == typeof mods) {
             let changed = !1;
             for (const x of pick.lookMods)
-              x in mods && !mods[x] && ((mods[x] = !0), (changed = !0));
+              x !== "hairPack" && x in mods && !mods[x] && ((mods[x] = !0), (changed = !0));
             changed && "function" == typeof saveMods && saveMods();
             "function" == typeof lockMods && lockMods();
           }
@@ -1963,16 +2021,23 @@
             first: e.first,
             last: e.last || a,
             off: relAge(e) - t,
-            look: e.look,
+            look: lookOf(e.look),
             rel: rint(50, 85),
             job: e.job || (e.prof && e.prof.job),
             edu: e.edu,
             prof: e.prof ? { ...e.prof } : null,
+            ...(e._g ? { _g: e._g } : {}),
+            ...(e.celeb ? { celeb: { ...e.celeb } } : {}),
+            ...(e.famous ? { famous: { ...e.famous } } : {}),
           }),
-          m = (e) =>
-            [state.spouse, ...(state.lovers || []), ...(state.exes || [])].find(
-              (t) => t && `${t.first} ${t.last}` === e,
-            ),
+          m = (e) => {
+            const all = [state.spouse, ...(state.lovers || []), ...(state.exes || [])].filter(Boolean);
+            return (
+              all.find((t) => `${t.first} ${t.last}` === e) ||
+              all.find((t) => e && t.first && String(e).startsWith(t.first + " ")) ||
+              null
+            );
+          },
           myJob = () =>
             state.job
               ? state.job.t
@@ -1987,6 +2052,27 @@
             edu: state.edu,
             marital: state.spouse ? "Married" : "Single",
           });
+        // [fix] save the real job of everyone before the switch, so it does not get re-rolled
+        try {
+          const relAgeOf = (x) =>
+              null != x.ageOffset
+                ? o + x.ageOffset
+                : null != x.ageAtBirth
+                  ? x.ageAtBirth + o
+                  : o,
+            needProf = (x) => {
+              if (!x || x.prof) return;
+              const a = relAgeOf(x);
+              if (isFinite(a) && "function" == typeof profileOf) {
+                const pr = profileOf(x, Math.max(0, a));
+                if (pr) x.prof = pr;
+              }
+            };
+          (state.parents || []).forEach(needProf);
+          (state.family || []).forEach(needProf);
+          [state.spouse, ...(state.lovers || []), ...(state.exes || [])].forEach(needProf);
+          (state.friends || []).forEach(needProf);
+        } catch {}
         t >= 18 &&
           (h.friends = Array.from({ length: rint(3, 6) }, () => {
             const e = chance(0.5) ? "m" : "f",
@@ -2037,6 +2123,9 @@
               dead: !(!n || !n.dead),
               job: n && (n.job || (n.prof && n.prof.job)),
               prof: n && n.prof ? { ...n.prof } : null,
+              ...(n && n._g ? { _g: n._g } : {}),
+              ...(n && n.celeb ? { celeb: { ...n.celeb } } : {}),
+              ...(n && n.famous ? { famous: { ...n.famous } } : {}),
             },
           ]),
             (h.sibs = state.family
@@ -2056,6 +2145,9 @@
               job: e.job || (e.prof && e.prof.job),
               edu: e.edu,
               prof: e.prof ? { ...e.prof } : null,
+              ...(e._g ? { _g: e._g } : {}),
+              ...(e.celeb ? { celeb: { ...e.celeb } } : {}),
+              ...(e.famous ? { famous: { ...e.famous } } : {}),
             }))),
             (h.aunts = state.family
               .filter((e) => "sibling" === e.kind)
@@ -2071,6 +2163,9 @@
                 job: e.job || (e.prof && e.prof.job),
                 edu: e.edu,
                 prof: e.prof ? { ...e.prof } : null,
+                ...(e._g ? { _g: e._g } : {}),
+                ...(e.celeb ? { celeb: { ...e.celeb } } : {}),
+                ...(e.famous ? { famous: { ...e.famous } } : {}),
               }))),
             (h.cousins = state.family
               .filter((e) => ["cousin", "cousinkid", "nibling"].includes(e.kind))
@@ -2086,6 +2181,9 @@
                 job: e.job || (e.prof && e.prof.job),
                 edu: e.edu,
                 prof: e.prof ? { ...e.prof } : null,
+                ...(e._g ? { _g: e._g } : {}),
+                ...(e.celeb ? { celeb: { ...e.celeb } } : {}),
+                ...(e.famous ? { famous: { ...e.famous } } : {}),
               })));
         } else if ("sibling" === n)
           (h.parents = state.parents.map((e) => ({
@@ -2100,6 +2198,9 @@
             job: e.job || (e.prof && e.prof.job),
             edu: e.edu,
             prof: e.prof ? { ...e.prof } : null,
+            ...(e._g ? { _g: e._g } : {}),
+            ...(e.celeb ? { celeb: { ...e.celeb } } : {}),
+            ...(e.famous ? { famous: { ...e.famous } } : {}),
           }))),
             (h.sibs = [
               {
@@ -2129,6 +2230,9 @@
                 job: e.job || (e.prof && e.prof.job),
                 edu: e.edu,
                 prof: e.prof ? { ...e.prof } : null,
+                ...(e._g ? { _g: e._g } : {}),
+                ...(e.celeb ? { celeb: { ...e.celeb } } : {}),
+                ...(e.famous ? { famous: { ...e.famous } } : {}),
               }))),
             (h.aunts = state.family
               .filter((e) => "auntuncle" === e.kind)
@@ -2144,6 +2248,9 @@
                 job: e.job || (e.prof && e.prof.job),
                 edu: e.edu,
                 prof: e.prof ? { ...e.prof } : null,
+                ...(e._g ? { _g: e._g } : {}),
+                ...(e.celeb ? { celeb: { ...e.celeb } } : {}),
+                ...(e.famous ? { famous: { ...e.famous } } : {}),
               }))),
             (h.cousins = state.family
               .filter((e) => ["cousin", "cousinkid"].includes(e.kind))
@@ -2159,6 +2266,9 @@
                 job: e.job || (e.prof && e.prof.job),
                 edu: e.edu,
                 prof: e.prof ? { ...e.prof } : null,
+                ...(e._g ? { _g: e._g } : {}),
+                ...(e.celeb ? { celeb: { ...e.celeb } } : {}),
+                ...(e.famous ? { famous: { ...e.famous } } : {}),
               }))),
             (h.nibs = state.family
               .filter((e) => "nibling" === e.kind)
@@ -2174,13 +2284,51 @@
                 job: e.job || (e.prof && e.prof.job),
                 edu: e.edu,
                 prof: e.prof ? { ...e.prof } : null,
+                ...(e._g ? { _g: e._g } : {}),
+                ...(e.celeb ? { celeb: { ...e.celeb } } : {}),
+                ...(e.famous ? { famous: { ...e.famous } } : {}),
               })));
         else if ("parent" === n) {
-          const a = state.family.filter((e) => "grandparent" === e.kind),
-            n =
-              "Father" === e.role ? a.filter((e) => e.last === SURNAME) : a.filter((e) => e.last !== SURNAME);
-          n.length &&
-            (h.parents = n
+          const a = state.family.filter((e) => "grandparent" === e.kind);
+          let gpSide =
+            "Father" === e.role ? a.filter((e) => e.last === SURNAME) : a.filter((e) => e.last !== SURNAME);
+          // [fix] make sure both parents of the new player exist with a saved look and job
+          if (gpSide.length < 2) {
+            let gpl =
+              "Father" === e.role
+                ? SURNAME
+                : ((a.find((x) => x.last !== SURNAME) || {}).last || "");
+            if (!gpl || gpl === SURNAME) {
+              for (let i = 0; i < 8; i++) {
+                const cand = "function" == typeof ulast ? ulast() : "";
+                if (cand && cand !== SURNAME) {
+                  gpl = cand;
+                  break;
+                }
+              }
+            }
+            ["m", "f"].forEach((sg) => {
+              if (gpSide.length >= 2 || gpSide.some((x) => (x.g || x.gender || "m") === sg)) return;
+              const off = (e.ageAtBirth || 25) + rint(22, 38),
+                np = {
+                  kind: "grandparent",
+                  g: sg,
+                  first: uname(sg),
+                  last: gpl || SURNAME,
+                  ageOffset: off,
+                  rel: rint(60, 85),
+                  look: randomLook(sg, Math.max(1, o + off)),
+                  _g: 1,
+                };
+              try {
+                np.prof = profileOf(np, Math.max(0, o + off));
+              } catch {}
+              state.family.push(np);
+              gpSide.push(np);
+            });
+          }
+          gpSide.length &&
+            (h.parents = gpSide
               .slice(0, 2)
               .map((e) => ({
                 first: e.first,
@@ -2194,6 +2342,9 @@
                 job: e.job || (e.prof && e.prof.job),
                 edu: e.edu,
                 prof: e.prof ? { ...e.prof } : null,
+                ...(e._g ? { _g: e._g } : {}),
+                ...(e.celeb ? { celeb: { ...e.celeb } } : {}),
+                ...(e.famous ? { famous: { ...e.famous } } : {}),
               })));
           const s = state.parents.find((t) => t !== e),
             l = state.pm && "divorced" === state.pm.status;
@@ -2211,6 +2362,9 @@
               job: s.job || (s.prof && s.prof.job),
               edu: s.edu,
               prof: s.prof ? { ...s.prof } : null,
+              ...(s._g ? { _g: s._g } : {}),
+              ...(s.celeb ? { celeb: { ...s.celeb } } : {}),
+              ...(s.famous ? { famous: { ...s.famous } } : {}),
             });
           const c = s ? `${s.first} ${SURNAME}` : "";
           h.kids = [
@@ -2231,12 +2385,15 @@
                 first: e.first,
                 last: e.last || SURNAME,
                 age: relAge(e),
-                look: e.look,
+                look: lookOf(e.look),
                 rel: e.rel ?? 70,
                 otherParent: c,
                 job: e.job || (e.prof && e.prof.job),
                 edu: e.edu,
                 prof: e.prof ? { ...e.prof } : null,
+                ...(e._g ? { _g: e._g } : {}),
+                ...(e.celeb ? { celeb: { ...e.celeb } } : {}),
+                ...(e.famous ? { famous: { ...e.famous } } : {}),
               })),
           ],
             (h.sibs = state.family
@@ -2246,11 +2403,14 @@
                 first: e.first,
                 last: e.last || SURNAME,
                 off: relAge(e) - t,
-                look: e.look,
+                look: lookOf(e.look),
                 rel: e.rel ?? 50,
                 job: e.job || (e.prof && e.prof.job),
                 edu: e.edu,
                 prof: e.prof ? { ...e.prof } : null,
+                ...(e._g ? { _g: e._g } : {}),
+                ...(e.celeb ? { celeb: { ...e.celeb } } : {}),
+                ...(e.famous ? { famous: { ...e.famous } } : {}),
               })));
         } else
           "partner" === n &&
@@ -2272,12 +2432,15 @@
                 first: e.first,
                 last: e.last,
                 age: relAge(e),
-                look: e.look,
+                look: lookOf(e.look),
                 rel: rint(60, 95),
                 otherParent: s,
                 job: e.job || (e.prof && e.prof.job),
                 edu: e.edu,
                 prof: e.prof ? { ...e.prof } : null,
+                ...(e._g ? { _g: e._g } : {}),
+                ...(e.celeb ? { celeb: { ...e.celeb } } : {}),
+                ...(e.famous ? { famous: { ...e.famous } } : {}),
               }))));
         if (t >= 18 && !a)
           try {
@@ -2771,7 +2934,7 @@
                 height: d.height || null,
                 ...e,
               };
-            o.lookMods = ["hairPack", ...TAT_GANGS.map((e) => e.mod)].filter((e) => mods[e]);
+            o.lookMods = [...TAT_GANGS.map((e) => e.mod)].filter((e) => mods[e]);
             // [inplace] start the life right here; only fall back to the reload when we cannot
             const n = () => {
               if (startLifeHere(o)) return;
@@ -2823,7 +2986,7 @@
                 : `${d.genes.length} traits`
               : "None";
             v(
-              `${e ? `<button class="nl-back nl-x" data-close>${X_ICON}</button>` : ""}\n        <button class="nl-reroll" data-reroll aria-label="Random name"></button>\n        ${g("New Life", "Start a new life!", "splash/seedling.png")}\n        ${y('data-go="start"', "green", `Start ${m(d.first)}'s life!`)}\n        <button class="nl-btn nl-million" data-go="million">Start with $1,000,000!</button>\n        <button class="nl-btn nl-million nl-famous" data-go="famous"><img src="freelife/apple/2b50.png" alt="">Start famous</button>\n        <hr class="nl-line">\n        ${$("name", `${m(d.first)} ${m(d.last)}`, "Name")}\n        ${$("gender", `<span class="nl-sym">${"f" === d.g ? "&#9792;" : "&#9794;"}</span>${"f" === d.g ? "Female" : "Male"}`, "Gender")}\n        ${$("species", d.species && "human" !== d.species ? `${d.species} Hybrid` : "Human", "Species")}\n        ${$("country", `${p(`flags/${d.country}.png`)}${m(COUNTRIES[d.country][0])}`, "Country")}\n        ${$("city", `${p(ci(d.city, d.country))}${m(d.city)}`, "City")}\n        ${$("year", `${p(d.year && d.year < 1900 ? "emoji/1f3a9.png" : "emoji/1f4c5.png")}${d.year || "Random"}`, "Birth Year")}\n        ${ROYAL_LANDS.includes(d.country) ? `<button class="nl-btn c-purple nl-two" data-go="royal"><b>${p(d.royal ? ROY_RANKS[d.royal].ico : "royal/broom.png")}${d.royal ? royWord(d.royal, d.g) : "Commoner"}<img class="nl-god nl-god-w" src="royal/godmode.png" alt="God Mode"></b><small>Royal Status</small></button>` : ""}
+              `${e ? `<button class="nl-back nl-x" data-close>${X_ICON}</button>` : ""}\n        <button class="nl-reroll" data-reroll aria-label="Random name"></button>\n        ${g("New Life", "Start a new life!", "splash/seedling.png")}\n        ${y('data-go="start"', "green", `Start ${m(d.first)}'s life!`)}\n        <button class="nl-btn nl-million" data-go="million">Start with $1,000,000!</button>\n        <button class="nl-btn nl-million nl-famous" data-go="fame"><img src="freelife/apple/2b50.png" alt="">Start famous: choose fame level</button>\n        <hr class="nl-line">\n        ${$("name", `${m(d.first)} ${m(d.last)}`, "Name")}\n        ${$("gender", `<span class="nl-sym">${"f" === d.g ? "&#9792;" : "&#9794;"}</span>${"f" === d.g ? "Female" : "Male"}`, "Gender")}\n        ${$("species", d.species && "human" !== d.species ? `${d.species} Hybrid` : "Human", "Species")}\n        ${$("country", `${p(`flags/${d.country}.png`)}${m(COUNTRIES[d.country][0])}`, "Country")}\n        ${$("city", `${p(ci(d.city, d.country))}${m(d.city)}`, "City")}\n        ${$("year", `${p(d.year && d.year < 1900 ? "emoji/1f3a9.png" : "emoji/1f4c5.png")}${d.year || "Random"}`, "Birth Year")}\n        ${ROYAL_LANDS.includes(d.country) ? `<button class="nl-btn c-purple nl-two" data-go="royal"><b>${p(d.royal ? ROY_RANKS[d.royal].ico : "royal/broom.png")}${d.royal ? royWord(d.royal, d.g) : "Commoner"}<img class="nl-god nl-god-w" src="royal/godmode.png" alt="God Mode"></b><small>Royal Status</small></button>` : ""}
         ${"kp" === d.country ? y('data-go="nkfam"', "purple", d.nkRuling ? "Child of the Leader" : "Ordinary Citizen") : ""}\n        ${mods.birthTraits ? y('data-go="genes"', "yellow", `${p("emoji/1f9e0.png")}Genetic trait: ${m(a)}`) : ""}\n        ${y('data-go="talent"', "orange", d.talent ? `${p(TALENTS[d.talent].ico)}${TALENTS[d.talent].name}` : "Select your special talent")}\n        ${y('data-go="look"', "yellow", `${S}Select your appearance`)}\n        ${y('data-go="attrs"', "yellow", `${S}Select your attributes`)}`,
               null,
               t,
@@ -2831,7 +2994,7 @@
             const o = {
               start: () => k(),
               million: () => k({ money: 1e6 }),
-              famous: () => k({ famous: !0 }),
+              fame: F,
               genes: I,
               country: T,
               city: (e) => A(d.country, e),
@@ -2847,7 +3010,7 @@
             };
             w("[data-go]", (e) => {
               const t = e.dataset.go;
-              "start" === t || "million" === t || "famous" === t ? o[t]() : o[t](1);
+              "start" === t || "million" === t ? o[t]() : o[t](1);
             }),
               w("[data-reroll]", () => {
                 (() => {
@@ -2871,6 +3034,29 @@
                 })(),
                   x();
               });
+          },
+          F = (e = 0) => {
+            const OPTS = [
+              [45, "Well-known family", "A local name in their field. Comfortable money and some attention."],
+              [70, "Famous family", "Recognised everywhere they go. Paparazzi, fans and real wealth."],
+              [92, "A-list family", "A household name worldwide. Huge money and millions of followers."],
+              [300, "Superstar family", "One of the most famous families alive. Fame 300%."],
+              [850, "Global megastar family", "Known in every country on Earth. Fame 850%."],
+            ];
+            v(
+              `${f()}<div class="nl-panel">${g("Famous Family", "Choose how much fame you are born into.", "emoji/2b50.png")}` +
+                OPTS.map(
+                  ([lvl, label, sub]) =>
+                    `<button class="nl-btn c-yellow nl-two" data-fame="${lvl}"><b>${label}</b><small>${sub}</small></button>`,
+                ).join("") +
+                `<div class="mm-foot" style="padding:8px 4px;text-align:left">Your parents will work in the job they are famous for. Random famous families around you are controlled by <b>Mod Loader &gt; Mods &gt; Game Features &gt; Famous Life</b>.</div></div>`,
+              x,
+              e,
+            );
+            w("[data-fame]", (b) => {
+              const lvl = +b.dataset.fame || 60;
+              k({ famous: !0, famousLevel: lvl });
+            });
           },
           C = (e = 0) => {
             const t = v(

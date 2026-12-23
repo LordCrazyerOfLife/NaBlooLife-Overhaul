@@ -33,16 +33,22 @@ que el usuario diga "es mio" no cuenta.
   if (window.FL_MODS_USER) return;
 
   const KEY = "fl-user-mods";
+  const BACKUP_KEY = "fl-user-mods-backup";
+  const BACKUP_MAX = 700 * 1024; // code bytes kept in the small localStorage backup
   const MAX_BYTES = 150 * 1024 * 1024; // 150 MB of code per mod, kept in IndexedDB on the device (localStorage only holds the list)
   const INLINE_MAX = 1500000; // if IndexedDB is not available, a mod up to this size is kept in localStorage like before
   const LOADED = new Set();
 
   // ---------------------------------------------------------------- storage
-  // The list of mods lives in memory + IndexedDB ("__list__"); localStorage is only a best-effort mirror,
-  // so a full localStorage can never block an install.
+  // User mods must survive game updates, crashes and save resets. They are kept in several
+  // independent places on the device and merged back on boot:
+  //   1. IndexedDB "fl-mods": the code of every mod, plus the list and metadata.
+  //   2. localStorage "fl-user-mods": the small list (name, size, enabled...), a mirror.
+  //   3. localStorage "fl-user-mods-backup": a full copy of small mods (code included).
+  //   4. Origin Private File System, when the browser has it: one file per mod.
+  // If one copy is lost or stale, the others put the list back together.
   let cache = null;
-  const read = () => {
-    if (cache) return cache.slice();
+  const readLocal = () => {
     try {
       const v = JSON.parse(localStorage.getItem(KEY) || "[]");
       return Array.isArray(v) ? v.filter((m) => m && m.id) : [];
@@ -50,25 +56,79 @@ que el usuario diga "es mio" no cuenta.
       return [];
     }
   };
-  const write = (list) => {
+  const readBackup = () => {
+    try {
+      const v = JSON.parse(localStorage.getItem(BACKUP_KEY) || "null");
+      return v && typeof v === "object" ? v : null;
+    } catch {
+      return null;
+    }
+  };
+  const backupCode = (id) => {
+    const b = readBackup();
+    return b && b.codes && typeof b.codes[id] === "string" ? b.codes[id] : null;
+  };
+  const read = () => (cache ? cache.slice() : readLocal());
+  const publicList = (list) => list.map((m) => { const x = { ...m }; delete x.code; return x; });
+  const mergeEntry = (a, b) => {
+    if (!a) return b;
+    if (!b) return a;
+    const newer = (b.upd || b.added || 0) >= (a.upd || a.added || 0) ? b : a;
+    const older = newer === b ? a : b;
+    return { ...older, ...newer };
+  };
+  const mergeLists = (...lists) => {
+    const by = new Map(), seq = [];
+    for (const list of lists) {
+      if (!Array.isArray(list)) continue;
+      for (const m of list) {
+        if (!m || !m.id) continue;
+        const x = { ...m };
+        if (!by.has(m.id)) { by.set(m.id, x); seq.push(m.id); }
+        else by.set(m.id, mergeEntry(by.get(m.id), x));
+      }
+    }
+    return seq.map((id) => by.get(id));
+  };
+  const syncBackup = (list, extra) => {
+    try {
+      const prev = readBackup(), codes = {};
+      let total = 0;
+      for (const m of list) {
+        if (!m || !m.id || m.src) continue;
+        const c = extra && extra[m.id] != null ? extra[m.id] : (typeof m.code === "string" && m.code) || (prev && prev.codes && prev.codes[m.id]) || null;
+        if (typeof c === "string" && c && total + c.length <= BACKUP_MAX) {
+          codes[m.id] = c;
+          total += c.length;
+        }
+      }
+      localStorage.setItem(BACKUP_KEY, JSON.stringify({ v: 1, at: Date.now(), list: publicList(list), codes }));
+    } catch {}
+  };
+  const write = (list, extra) => {
     cache = list.slice();
+    syncBackup(list, extra);
+    try {
+      localStorage.setItem(KEY, JSON.stringify(list));
+    } catch {}
+    persist(list).catch(() => {});
+    return true;
+  };
+  const writeWait = async (list, extra) => {
+    cache = list.slice();
+    syncBackup(list, extra);
     try {
       localStorage.setItem(KEY, JSON.stringify(list));
     } catch {}
     try {
-      putCode("__list__", JSON.stringify(list)).catch(() => {});
+      await persist(list);
     } catch {}
     return true;
   };
-  async function loadList() {
-    try {
-      const raw = await getCode("__list__");
-      if (raw) {
-        const v = JSON.parse(raw);
-        if (Array.isArray(v)) cache = v.filter((m) => m && m.id);
-      }
-    } catch {}
-  }
+  const persist = (list) => {
+    const meta = JSON.stringify(publicList(list));
+    return Promise.all([putCode("__list__", meta), putCode("__meta__", meta)]);
+  };
 
   // ---- IndexedDB: the code of each mod. Local to this browser/app, it is never sent anywhere.
   let dbP = null;
@@ -79,6 +139,7 @@ que el usuario diga "es mio" no cuenta.
         const r = indexedDB.open("fl-mods", 1);
         r.onupgradeneeded = () => r.result.createObjectStore("code");
         r.onsuccess = () => res(r.result);
+        r.onblocked = () => rej(new Error("IndexedDB blocked"));
         r.onerror = () => rej(r.error);
       } catch (e) {
         rej(e);
@@ -97,12 +158,122 @@ que el usuario diga "es mio" no cuenta.
   const putCode = (id, code) => idb("readwrite", (s) => s.put(code, id));
   const getCode = (id) => idb("readonly", (s) => s.get(id));
   const delCode = (id) => idb("readwrite", (s) => s.delete(id)).catch(() => {});
+  const scanCodeIds = async () => {
+    try {
+      const d = await db();
+      return await new Promise((res) => {
+        try {
+          const t = d.transaction("code", "readonly"), s = t.objectStore("code");
+          if (!s.getAllKeys) return res([]);
+          const q = s.getAllKeys();
+          t.oncomplete = () => res((q.result || []).filter((k) => typeof k === "string" && !/^__/.test(k)));
+          t.onerror = t.onabort = () => res([]);
+        } catch {
+          res([]);
+        }
+      });
+    } catch {
+      return [];
+    }
+  };
+
+  // ---- OPFS backup: one file per mod, separate from IndexedDB and localStorage.
+  const opfs = {
+    async dir(create) {
+      try {
+        if (!navigator.storage || !navigator.storage.getDirectory) return null;
+        const root = await navigator.storage.getDirectory();
+        return await root.getDirectoryHandle("fl-user-mods", { create: !!create });
+      } catch {
+        return null;
+      }
+    },
+    async put(id, text) {
+      const d = await this.dir(true);
+      if (!d) return;
+      const h = await d.getFileHandle(id + ".js", { create: true });
+      const w = await h.createWritable();
+      await w.write(text);
+      await w.close();
+    },
+    async get(id) {
+      const d = await this.dir(false);
+      if (!d) return null;
+      try {
+        const h = await d.getFileHandle(id + ".js");
+        return await (await h.getFile()).text();
+      } catch {
+        return null;
+      }
+    },
+    async del(id) {
+      const d = await this.dir(false);
+      if (!d) return;
+      try {
+        await d.removeEntry(id + ".js");
+      } catch {}
+    },
+    async scan() {
+      const d = await this.dir(false);
+      if (!d || !d.entries) return [];
+      const out = [];
+      try {
+        for await (const [name, h] of d.entries()) {
+          if (h && h.kind === "file" && /\.js$/.test(name)) out.push(name.slice(0, -3));
+        }
+      } catch {}
+      return out;
+    },
+  };
+  const opfsPut = (id, code) => {
+    try {
+      opfs.put(id, code).catch(() => {});
+    } catch {}
+  };
   const isQuota = (e) => e && (e.name === "QuotaExceededError" || /quota/i.test(String(e.message || e)));
   const keepForever = () => {
     try {
       navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {});
     } catch {}
   };
+  async function loadList() {
+    let idbList = null, metaList = null;
+    try {
+      const raw = await getCode("__list__");
+      if (raw) {
+        const v = JSON.parse(raw);
+        if (Array.isArray(v)) idbList = v.filter((m) => m && m.id);
+      }
+    } catch {}
+    try {
+      const raw = await getCode("__meta__");
+      if (raw) {
+        const v = JSON.parse(raw);
+        if (Array.isArray(v)) metaList = v.filter((m) => m && m.id);
+      }
+    } catch {}
+    const localList = readLocal(), bak = readBackup();
+    const known = new Set([...localList, ...(idbList || []), ...(metaList || []), ...((bak && bak.list) || [])].map((m) => m && m.id));
+    let extra = [];
+    if (!known.size) {
+      const ids = await scanCodeIds();
+      if (ids.length) extra = ids.map((id) => ({ id, name: "Recovered mod", size: 0, enabled: true, idb: 1, added: 0, recovered: 1 }));
+    }
+    if (!known.size && !extra.length) {
+      const ids = await opfs.scan();
+      if (ids.length) extra = ids.map((id) => ({ id, name: "Recovered mod", size: 0, enabled: true, added: 0, recovered: 1 }));
+    }
+    const merged = mergeLists(localList, idbList || [], metaList || [], (bak && bak.list) || [], extra);
+    if (merged.length || idbList || metaList || localList.length) {
+      cache = merged;
+      syncBackup(merged);
+      try {
+        localStorage.setItem(KEY, JSON.stringify(merged));
+      } catch {}
+      const idbSame = idbList && JSON.stringify(idbList) === JSON.stringify(publicList(merged));
+      if (!idbSame) persist(merged).catch(() => {});
+    }
+  }
 
   // ---------------------------------------------------------------- helpers
   const esc = (s) =>
@@ -135,12 +306,33 @@ que el usuario diga "es mio" no cuenta.
         s.src = mod.src;
         s.async = false;
       } else {
-        let code = mod.code;
-        if (code == null) code = await getCode(mod.id); // big mods live in IndexedDB
+        let code = typeof mod.code === "string" && mod.code ? mod.code : null;
+        if (code == null) {
+          try {
+            code = await getCode(mod.id); // big mods live in IndexedDB
+          } catch {}
+        }
+        if (code == null || code === "") {
+          // IndexedDB was cleared or unavailable: use the other copies kept on the device
+          const b = backupCode(mod.id);
+          if (b != null) {
+            code = b;
+            putCode(mod.id, b).catch(() => {});
+            opfsPut(mod.id, b);
+          }
+        }
+        if (code == null || code === "") {
+          try {
+            code = await opfs.get(mod.id);
+            if (code) putCode(mod.id, code).catch(() => {});
+          } catch {}
+        }
         if (!code) {
           LOADED.delete(mod.id);
           return console.warn("[workshop] no code stored for", mod.name || mod.id);
         }
+        // keep the small localStorage backup in sync with the code we just loaded
+        if (typeof code === "string" && code.length <= BACKUP_MAX) syncBackup(read(), { [mod.id]: code });
         s.textContent = code;
       }
       s.addEventListener("error", () => console.warn("[workshop] could not load", mod.name || mod.src));
@@ -157,6 +349,7 @@ que el usuario diga "es mio" no cuenta.
       if (typeof m.code !== "string" || !m.code) continue;
       try {
         await putCode(m.id, m.code);
+        opfsPut(m.id, m.code);
         m.size = m.size || m.code.length;
         delete m.code;
         m.idb = 1;
@@ -349,10 +542,13 @@ que el usuario diga "es mio" no cuenta.
 
   async function save(mod, okTitle) {
     const code = mod.code;
+    let savedCode = null;
     if (code != null) {
       keepForever();
       try {
         await putCode(mod.id, code); // on the device (IndexedDB), not on a server
+        savedCode = code;
+        opfsPut(mod.id, code);
         delete mod.code;
         mod.idb = 1;
       } catch (e) {
@@ -363,10 +559,7 @@ que el usuario diga "es mio" no cuenta.
     }
     const list = read();
     list.push(mod);
-    if (!write(list)) {
-      if (mod.idb) delCode(mod.id);
-      return;
-    }
+    await writeWait(list, savedCode ? { [mod.id]: savedCode } : undefined);
     note(okTitle, `${mod.name} saved on this device. ${mod.enabled === false ? "" : "It is loaded now and starts by itself next time."}`.trim());
     if (mod.enabled !== false) inject(code != null ? { ...mod, code } : mod);
     openWorkshop();
@@ -462,10 +655,13 @@ que el usuario diga "es mio" no cuenta.
     // with "Storage full" on phones whose localStorage was already close to its quota.
     add: async (mod) => {
       const item = { id: uid(), enabled: true, added: Date.now(), ...mod };
+      let savedCode = null;
       if (typeof item.code === "string" && item.code) {
         keepForever();
         try {
           await putCode(item.id, item.code);
+          savedCode = item.code;
+          opfsPut(item.id, item.code);
           item.size = item.size || item.code.length;
           delete item.code;
           item.idb = 1;
@@ -483,18 +679,15 @@ que el usuario diga "es mio" no cuenta.
       }
       const list = read();
       list.push(item);
-      if (!write(list)) {
-        if (item.idb) await delCode(item.id);
-        return null;
-      }
+      await writeWait(list, savedCode ? { [item.id]: savedCode } : undefined);
       return item.id;
     },
-    remove: (id) => (delCode(id), write(read().filter((m) => m.id !== id))),
+    remove: (id) => (opfs.del(id), delCode(id), write(read().filter((m) => m.id !== id))),
     maxBytes: MAX_BYTES,
     setOn: (id, on) => {
       const list = read();
       const m = list.find((x) => x.id === id);
-      if (m) m.enabled = !!on;
+      if (m) (m.enabled = !!on), (m.upd = Date.now());
       write(list);
     },
     inject,

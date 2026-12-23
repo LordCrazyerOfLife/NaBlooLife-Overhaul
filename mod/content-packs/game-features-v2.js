@@ -88,6 +88,16 @@ que el usuario diga "es mio" no cuenta.
     cl: "latino", ve: "latino", ec: "latino", cu: "latino", pr: "latino", gt: "latino",
   };
 
+  const hairPackAllowed = () => {
+    try {
+      if (typeof mods !== "undefined" && mods && typeof mods === "object")
+        return mods.hairPack === undefined && mods.modHair === undefined ? true : !!(mods.hairPack || mods.modHair);
+      const s = JSON.parse(localStorage.getItem("bitlifepp-mods") || "null");
+      return s ? !!(s.hairPack || s.modHair) : true;
+    } catch {
+      return true;
+    }
+  };
   // ethnicity: optional group key ("w", "b", "m", ...) so relatives can share
   // the family's origin instead of being sampled again from the whole country.
   window.FL_GET_LOCAL_LOOK = (gender = "m", age = 0, countryCode = null, ethnicity = null) => {
@@ -114,8 +124,8 @@ que el usuario diga "es mio" no cuenta.
       beard: gender === "m" && age >= 18 && Math.random() < 0.48 ? 1 + Math.floor(13 * Math.random()) : 0,
       ...(gender === "m" && age >= 13 && Math.random() < (typeof state !== "undefined" && state.era === "1800s" ? 0.5 : 0.15)
         ? { xHair: `west${1 + Math.floor(10 * Math.random())}` }
-        : typeof state !== "undefined" && state.era !== "1800s" && age >= 8 && Math.random() < 0.3 && typeof HAIR_PACK !== "undefined"
-          ? { xHair: pickOne(HAIR_PACK)[0] }
+        : typeof state !== "undefined" && state.era !== "1800s" && age >= 8 && Math.random() < 0.3 && typeof HAIR_PACK !== "undefined" && hairPackAllowed()
+          ? { xHair: pickOne(HAIR_PACK.filter((x) => !/^dbz/.test(x[0])))[0] }
           : {}),
     };
   };

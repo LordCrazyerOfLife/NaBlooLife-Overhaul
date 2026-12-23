@@ -94,36 +94,86 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Mulish:wght@400;500;600;700;800;900&family=Bungee&family=Kaushan+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Mulish:wght@400;500;600;700;800;900&family=Bungee&family=Kaushan+Script&display=swap" rel="stylesheet" /></noscript>
     <script>
-      // Device screen size detection: set phone frame max-width to match the actual device viewport.
-      // Covers all iPhone models from iPhone 4 to iPhone 18 Pro Max.
+      // [mod] iPhone screen ratios: exact device size in portrait (logical CSS px) -> ratio class.
+      // Keep in sync with the table in style/game.css.
       (function () {
-        var widths = [320, 375, 390, 393, 402, 414, 420, 428, 430, 440];
+        var IPHONES = [
+          { w: 320, h: 480, cls: "ratio-3-2" },    // iPhone / 3G / 3GS / 4 / 4S
+          { w: 320, h: 568, cls: "ratio-16-9" },   // iPhone 5 / 5c / 5s / SE (1st)
+          { w: 375, h: 667, cls: "ratio-16-9" },   // iPhone 6 / 6s / 7 / 8 / SE (2nd, 3rd)
+          { w: 414, h: 736, cls: "ratio-16-9" },   // iPhone 6 Plus / 6s Plus / 7 Plus / 8 Plus
+          { w: 375, h: 812, cls: "ratio-19-5-9" }, // iPhone X / XS / 11 Pro / 12 mini / 13 mini
+          { w: 390, h: 844, cls: "ratio-19-5-9" }, // iPhone 12 / 12 Pro / 13 / 13 Pro / 14 / 16e
+          { w: 393, h: 852, cls: "ratio-19-5-9" }, // iPhone 14 Pro / 15 / 15 Pro / 16
+          { w: 402, h: 874, cls: "ratio-19-5-9" }, // iPhone 16 Pro / 17 / 17 Pro
+          { w: 414, h: 896, cls: "ratio-19-5-9" }, // iPhone XR / 11
+          { w: 420, h: 912, cls: "ratio-19-5-9" }, // iPhone Air
+          { w: 428, h: 926, cls: "ratio-19-5-9" }, // iPhone 12 Pro Max / 13 Pro Max / 14 Plus
+          { w: 430, h: 932, cls: "ratio-19-5-9" }, // iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus
+          { w: 440, h: 956, cls: "ratio-19-5-9" }  // iPhone 16 Pro Max / 17 Pro Max
+        ];
+        var RATIOS = [["ratio-3-2", 3 / 2], ["ratio-16-9", 16 / 9], ["ratio-19-5-9", 19.5 / 9]];
+        var WIDTHS = [320, 375, 390, 393, 402, 414, 420, 428, 430, 440];
+        var root = document.documentElement;
         function nearestW(w) {
-          var best = widths[0], diff = Math.abs(w - widths[0]);
-          for (var i = 1; i < widths.length; i++) {
-            var d = Math.abs(w - widths[i]);
-            if (d < diff) { diff = d; best = widths[i]; }
+          var best = WIDTHS[0], diff = Math.abs(w - WIDTHS[0]);
+          for (var i = 1; i < WIDTHS.length; i++) {
+            var d = Math.abs(w - WIDTHS[i]);
+            if (d < diff) { diff = d; best = WIDTHS[i]; }
           }
           return best;
         }
+        function ratioClass(w, h) {
+          if (!w || !h) return "ratio-3-2";
+          var r = Math.max(w, h) / Math.min(w, h);
+          var best = RATIOS[0], diff = Math.abs(r - best[1]);
+          for (var i = 1; i < RATIOS.length; i++) {
+            var d = Math.abs(r - RATIOS[i][1]);
+            if (d < diff) { diff = d; best = RATIOS[i]; }
+          }
+          return best[0];
+        }
+        // match the device screen (portrait CSS px) against the iPhone table
+        function deviceMatch() {
+          var sw = 0, sh = 0;
+          try { sw = screen.width || 0; sh = screen.height || 0; } catch (e) {}
+          if (!sw || !sh) return null;
+          var p = Math.min(sw, sh), q = Math.max(sw, sh);
+          var best = null, diff = 1e9;
+          for (var i = 0; i < IPHONES.length; i++) {
+            var d = IPHONES[i];
+            var dd = Math.abs(d.w - p) + Math.abs(d.h - q);
+            if (dd < diff) { diff = dd; best = d; }
+          }
+          if (!best) return null;
+          if (diff <= 2) return best;
+          if (Math.abs(p - best.w) <= 8 && Math.abs(q - best.h) <= 16) return best;
+          return null;
+        }
         function apply() {
-          var w = innerWidth || screen.width || 375;
-          var h = innerHeight || screen.height || 667;
-          if (w > h) { var t = w; w = h; h = t; }
-          var mw = nearestW(w);
-          document.documentElement.style.setProperty("--phone-max-w", mw + "px");
-          // also keep aspect ratio class for CSS fallback
-          var r = h / w;
-          var cls = r >= 2.1 ? "ratio-19-5-9" : r >= 1.9 ? "ratio-19-5-9" : r >= 1.7 ? "ratio-16-9" : "ratio-3-2";
-          document.documentElement.classList.remove("ratio-16-9", "ratio-19-5-9", "ratio-3-2");
-          document.documentElement.classList.add(cls);
+          var vw = innerWidth || 375, vh = innerHeight || 667;
+          var portrait = vh >= vw;
+          var dev = deviceMatch();
+          var cls;
+          if (dev) {
+            cls = dev.cls;
+            if (portrait) root.style.setProperty("--phone-max-w", dev.w + "px");
+            else root.style.removeProperty("--phone-max-w");
+          } else {
+            var p = Math.min(vw, vh), q = Math.max(vw, vh);
+            cls = ratioClass(p, q);
+            if (portrait && p <= 500) root.style.setProperty("--phone-max-w", nearestW(p) + "px");
+            else root.style.removeProperty("--phone-max-w");
+          }
+          root.classList.remove("ratio-3-2", "ratio-16-9", "ratio-19-5-9");
+          root.classList.add(cls);
         }
         apply();
         addEventListener("resize", apply);
         addEventListener("orientationchange", function () { setTimeout(apply, 150); });
       })();
     </script>
-    <link rel="stylesheet" href="../style/game.css?v=10" />
+    <link rel="stylesheet" href="../style/game.css?v=13" />
     <style id="flNoZoom">
       /* [fix] iPhone zoom: iOS Safari zooms in when a text field with text under 16px gets focus (search bars, mod URL/code boxes)
          and on a double tap. Touch fields keep 16px text so focus never zooms, and touch actions skip the double-tap zoom. */
@@ -546,9 +596,9 @@
     <script src="cars.js?v=19"></script>
     <script src="school-events.js?v=r2"></script>
     <script src="emoji2018.js?v=8"></script>
-    <script src="blscroll.js?v=2"></script>
-    <script src="../scripts/core/01-setup-and-stats.js?v=9"></script>
-    <script src="../scripts/core/02-avatar-and-faces.js?v=13"></script>
+    <script src="blscroll.js?v=3"></script>
+    <script src="../scripts/core/01-setup-and-stats.js?v=10"></script>
+    <script src="../scripts/core/02-avatar-and-faces.js?v=14"></script>
     <script src="../scripts/core/03-jobs-and-hiring.js?v=6"></script>
     <script src="../scripts/core/04-my-job-and-military.js?v=2"></script>
     <script src="../scripts/core/05-war-and-coworkers.js?v=3"></script>
@@ -564,23 +614,23 @@
     <script src="../scripts/core/15-era-activities-and-hunting.js?v=1"></script>
     <script src="../scripts/core/16-mining-and-farming.js?v=1"></script>
     <script src="../scripts/core/17-businesses-and-inventing.js?v=3"></script>
-    <script src="../scripts/core/18-timber-metals-and-activities.js?v=7"></script>
-    <script src="../scripts/core/19-fertility-art-and-crime.js?v=10"></script>
+    <script src="../scripts/core/18-timber-metals-and-activities.js?v=8"></script>
+    <script src="../scripts/core/19-fertility-art-and-crime.js?v=11"></script>
     <script src="../scripts/core/20-prison.js?v=3"></script>
     <script src="../scripts/core/21-hacking-and-crimes.js?v=7"></script>
     <script src="../scripts/core/22-love-and-pets.js?v=7"></script>
-    <script src="../scripts/core/23-salon-surgery-and-yearly-life.js?v=9"></script>
-    <script src="../scripts/core/24-life-and-family-events.js?v=7"></script>
+    <script src="../scripts/core/23-salon-surgery-and-yearly-life.js?v=10"></script>
+    <script src="../scripts/core/24-life-and-family-events.js?v=8"></script>
     <script src="../scripts/core/25-diseases-data.js?v=1"></script>
-    <script src="../scripts/core/25-health-and-event-picker.js?v=8"></script>
-    <script src="../scripts/core/26-menus-and-saves.js?v=14"></script>
-    <script src="../scripts/core/27-family-tree-data.js?v=11"></script>
-    <script src="../scripts/core/28-family-tree-view.js?v=3"></script>
+    <script src="../scripts/core/25-health-and-event-picker.js?v=9"></script>
+    <script src="../scripts/core/26-menus-and-saves.js?v=16"></script>
+    <script src="../scripts/core/27-family-tree-data.js?v=12"></script>
+    <script src="../scripts/core/28-family-tree-view.js?v=4"></script>
     <script src="../scripts/core/29-death-and-school.js?v=8"></script>
     <script src="../scripts/core/30-school-and-college.js?v=2"></script>
-    <script src="../scripts/core/31-royalty-and-property.js?v=3"></script>
+    <script src="../scripts/core/31-royalty-and-property.js?v=5"></script>
     <script src="../scripts/core/32-spirits-and-mind-body.js?v=2"></script>
-    <script src="../scripts/core/33-social-life.js?v=1"></script>
+    <script src="../scripts/core/33-social-life.js?v=2"></script>
     <script src="../scripts/tools/core-exports.js?v=1"></script>
     <script src="../scripts/tools/nan-guard.js?v=3"></script>
     <script src="../scripts/tools/event-budget.js?v=3"></script>
@@ -623,7 +673,7 @@
     <script src="kids-media.js?v=1"></script>
     <script src="acting.js?v=24"></script>
     <script src="police-events.js?v=1"></script>
-    <script src="marriage.js?v=12"></script>
+    <script src="marriage.js?v=13"></script>
     <script src="rentals.js?v=15"></script>
     <script src="arttheft.js?v=78"></script>
     <script src="counterfeit.js?v=8"></script>
@@ -632,11 +682,11 @@
     <script src="drugs.js?v=9"></script>
     <script src="mods.js?v=19"></script>
     <script src="../scripts/tools/mod-switch.js?v=3"></script>
-    <script src="../scripts/tools/modloader.js?v=41"></script>
-    <script src="../scripts/tools/content-packs.js?v=142"></script>
+    <script src="../scripts/tools/modloader.js?v=42"></script>
+    <script src="../scripts/tools/content-packs.js?v=143"></script>
     <script src="../scripts/tools/update-log.js?v=36"></script>
     <script src="../scripts/tools/modsources.js?v=7"></script>
-    <script src="mod-workshop.js?v=7"></script>
+    <script src="mod-workshop.js?v=8"></script>
     <script src="../scripts/tools/workshop.js?v=30"></script>
     <script src="../scripts/tools/wallpapers.js?v=4"></script>
     <script src="offline-mode.js?v=6"></script>
@@ -677,14 +727,14 @@
     <script src="casino-games.js?v=2"></script>
     <script src="adoption.js?v=2"></script>
     <script src="crime-extra.js?v=3"></script>
-    <script src="genetics.js?v=1"></script>
+    <script src="genetics.js?v=2"></script>
     <script src="sound-fix.js?v=1"></script>
     <script src="fame-bar.js?v=2"></script>
     <script src="mobile-fix.js?v=3"></script>
     <script src="juice-plus.js?v=6"></script>
     <script src="easy-stats.js?v=2"></script>
     <script src="jewelry-wear.js?v=10"></script>
-    <script src="family-gifts.js?v=1"></script>
+    <script src="family-gifts.js?v=2"></script>
     <script src="landlord.js?v=5"></script>
     <script src="bizempire.js?v=10"></script>
     <script src="penalty.js?v=4"></script>
@@ -713,7 +763,7 @@
       if (ev.scrollHeight > ev.clientHeight + 4 && ev.clientHeight > 0) {
         ev.style.setProperty("overflow-y", "auto", "important");
         ev.style.setProperty("overflow-x", "hidden", "important");
-        ev.style.setProperty("scrollbar-width", "none");
+        ev.style.setProperty("scrollbar-width", "thin");
         if (x) {
           x.style.setProperty("left", "6px", "important");
           x.style.setProperty("top", "6px", "important");

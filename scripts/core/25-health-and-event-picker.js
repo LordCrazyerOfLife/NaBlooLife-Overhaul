@@ -2498,31 +2498,31 @@
         GITHUB_URL = "https://github.com/",
         mods = Object.assign(
           {
-            keepHeirloom: !1,
+            keepHeirloom: !0,
             expandedJobs: !0,
-            modHair: !1,
+            modHair: !0,
             hairPack: !0,
             gangTats: !0,
             pardinosTats: !0,
             bloodelTats: !0,
-            modSkin: !1,
-            allAccessories: !1,
+            modSkin: !0,
+            allAccessories: !0,
             extFamily: !0,
             familyTree: !0,
             lateAncestors: !0,
             famousLife: !0,
             birthTraits: !0,
-            allThemes: !1,
-            painting: !1,
-            showYear: !1,
+            allThemes: !0,
+            painting: !0,
+            showYear: !0,
             showMoney: !0,
-            unlimitedGive: !1,
-            exoticMarket: !1,
-            infiniteLovers: !1,
+            unlimitedGive: !0,
+            exoticMarket: !0,
+            infiniteLovers: !0,
             crimeArson: !1,
             crimeKidnap: !1,
             crimeVandal: !1,
-            crimeDrugs: !1,
+            crimeDrugs: !0,
             infiniteGTA: !1,
             militaryExpanded: !0,
             battleScars: !0,
@@ -2530,8 +2530,8 @@
             showMedals: !0,
             alwaysWinCourt: !1,
             neverCaught: !1,
-            accurateCars: !1,
-            extendedCars: !1,
+            accurateCars: !0,
+            extendedCars: !0,
             goldenNeko: !1,
             noMentalHealth: !1,
             hardMoney: !0,
@@ -2554,18 +2554,12 @@
           localStorage.setItem("bitlifepp-expjobs-default", "1"),
           localStorage.setItem(MODS_KEY, JSON.stringify(mods)));
       } catch {}
-      if (PICK && Array.isArray(PICK.lookMods)) for (const X of PICK.lookMods) X in mods && (mods[X] = !0);
-      // Switches removed from Mod Loader > Switches stay on in game; only real cheats remain toggleable.
-      for (const X of [
-        "keepHeirloom", "expandedJobs", "painting", "strictMajors", "easyJobs",
-        "accurateCars", "extendedCars", "showYear", "extFamily", "familyTree",
-        "lateAncestors", "famousLife", "birthTraits", "showMoney", "unlimitedGive",
-        "infiniteLovers", "exoticMarket", "petDiseases", "petSymptomPopups",
-        "modHair", "hairPack", "gangTats", "pardinosTats", "bloodelTats", "modSkin",
-        "allAccessories", "militaryExpanded", "battleScars", "warReunion", "showMedals",
-        "hardMoney", "crimeDrugs", "infamousKillers", "allThemes",
-      ])
-        mods[X] = !0;
+      // Content packs selected in the New Life picker stay on, except hair packs:
+      // the player can turn those off in Mod Loader > Mods > Game Features.
+      if (PICK && Array.isArray(PICK.lookMods))
+        for (const X of PICK.lookMods) X !== "hairPack" && X in mods && (mods[X] = !0);
+      // Every content switch is now controlled by the player: defaults are above and
+      // saved values in localStorage["bitlifepp-mods"] always win.
       const lockMods = () => {
         window.BL_MODS?.reapply?.();
       };
@@ -2594,6 +2588,9 @@
               try {
                 applyTheme(liveTheme());
               } catch {}
+            try {
+              saveMods();
+            } catch {}
             try {
               renderAvatar();
             } catch {}

@@ -9,8 +9,10 @@ function blScroll(e, t = "") {
     st.id = "blDragCss";
     st.textContent =
       ".bl-sb{display:none!important}" +
-      ".bl-drag{scrollbar-width:none!important;-ms-overflow-style:none!important;cursor:grab}" +
-      ".bl-drag::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}" +
+      ".bl-drag{scrollbar-width:thin;scrollbar-color:rgba(120,130,145,.6) transparent;cursor:grab}" +
+      ".bl-drag::-webkit-scrollbar{width:7px;height:7px}" +
+      ".bl-drag::-webkit-scrollbar-thumb{background:rgba(120,130,145,.55);border-radius:4px}" +
+      ".bl-drag::-webkit-scrollbar-track{background:transparent}" +
       ".bl-drag.bl-drag-on{cursor:grabbing;-webkit-user-select:none;user-select:none}" +
       ".bl-drag.bl-drag-on *{-webkit-user-select:none;user-select:none}";
     document.head.appendChild(st);

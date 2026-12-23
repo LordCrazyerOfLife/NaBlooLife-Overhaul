@@ -157,7 +157,7 @@
       id: "celebrity-world",
       name: "Celebrity World",
       icon: "emoji/1f31f.png",
-      src: "../mod/content-packs/celebrity-world.js?v=3",
+      src: "../mod/content-packs/celebrity-world.js?v=4",
       desc: "A living entertainment industry from 1800 to today. More than a hundred simulated celebrities in music, film, fashion, sport, creators, business, comedy, journalism and food: they age, release projects, win awards, date, marry, break up, feud, retire and come back. Paparazzi, photo agencies and press outlets (fictional, with real founding eras) chase them; rumours carry a status that moves between unverified, disputed, substantiated and debunked; controversies bring sponsorships, apologies and slow recovery; social platforms arrive with their era; awards seasons, red carpets, diss tracks, leaks, viral moments, private parties and fanbase wars run on their own. Read the news archive, meet famous people, attend galas, hire a press office (publicist, manager, crisis consultant, lawyer), issue statements, sue over privacy, or go into show business yourself and build fame across regions.",
     },
     {
@@ -223,7 +223,7 @@
       id: "body-genes",
       name: "Body Genes",
       icon: "emoji/1f9ec.png",
-      src: "../mod/content-packs/body-genes.js?v=4",
+      src: "../mod/content-packs/body-genes.js?v=5",
       desc: "Height, weight and wingspan are inherited from the family. Every person gets a stable genetic potential, grows into it year by year, and the adult body helps or hurts you in sports. Adds yearly everyday moments about your body and passes your traits on to your children.",
     },
     {
@@ -328,7 +328,7 @@
       name: "Living World",
       icon: "emoji/1f310.png",
       src: "../mod/content-packs/living-world/lw-social.js?v=1",
-      deps: ["../mod/content-packs/living-world/lw-core.js?v=1", "../mod/content-packs/living-world/lw-lives.js?v=1", "../mod/content-packs/living-world/lw-contact.js?v=3"],
+      deps: ["../mod/content-packs/living-world/lw-core.js?v=2", "../mod/content-packs/living-world/lw-lives.js?v=2", "../mod/content-packs/living-world/lw-contact.js?v=4"],
       desc: "Your family, partner and friends live on their own: every birthday you hear about their jobs, businesses, moves abroad, weddings, babies, school and crushes, trips, fame, money trouble, feuds and reconciliations. They also reach out to you (calls, visits, dinners, favors, dates, arguments, apologies, weddings, reunions, trips, help from a famous relative's name) depending on personality, mood and the memories you share. Spend Time All now plans a real outing (dinner, movie night, picnic, road trip, camping...) with a story that depends on who comes. Main Menu > Life Journal keeps everything that happened, plus a list of famous relatives.",
     },
     {
@@ -336,7 +336,7 @@
       name: "Supernatural Life",
       icon: "emoji/1f319.png",
       src: "../mod/content-packs/living-world/lw-super.js?v=1",
-      deps: ["../mod/content-packs/living-world/lw-core.js?v=1", "../mod/content-packs/living-world/lw-lives.js?v=1"],
+      deps: ["../mod/content-packs/living-world/lw-core.js?v=2", "../mod/content-packs/living-world/lw-lives.js?v=2"],
       desc: "Supernatural blood that matters: witches and werewolves awaken in your teens (far more often if it runs in the family), vampires and animal-hybrid species get abilities and weaknesses, children inherit bloodlines (hybrids and Tribrids), ancient families turn up, and you can join or found a pack, coven or clan with ranks, rivals, missions and leadership duels. Your relatives live supernatural lives too. Main Menu > Supernatural.",
     },
     {
@@ -391,7 +391,7 @@
       id: "game-features-v2",
       name: "Game Features v2",
       icon: "emoji/1f91d.png",
-      src: "../mod/content-packs/game-features-v2.js?v=5",
+      src: "../mod/content-packs/game-features-v2.js?v=6",
       desc: "Nine life additions in one pack. Exes: call, gift or have a booty call, with consequences (your partner can find out, and there is a pregnancy risk), and rekindle old relationships. Make Friends at school and after work. Email your family and get contextual replies. Celebrity Life in Activities: write a book (from age 10), TV interviews, commercials and photoshoots, with pay that follows your fame. Currency Exchange in Activities. Visit a Country in Activities: travel abroad for a while without moving, with time off depending on your job. A 2020-2022 pandemic with lockdowns, virtual classes, remote work and closed venues. Armed self-defense when you carry a firearm and get attacked. Country-based skin, eye and hair looks (better with Demographics on).",
     },
     {

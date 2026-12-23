@@ -12,11 +12,11 @@
           (e.dataset.west = r),
           e.dataset.jobIc || (e.dataset.jobIc = e.querySelector(".ic").innerHTML);
         const i = e.querySelector(".ic");
-        i.classList.toggle("img", a || o || n),
+        i.classList.toggle("img", a || o),
           (i.innerHTML = o
             ? `<img src="prison/${state.prison.juv ? "tab-juv" : "tab"}${r}.png" alt="">`
             : n
-              ? `<img src="occ/tab-job${r}.png" alt="">`
+              ? e.dataset.jobIc
               : t
                 ? `<img src="school/tab-infant${r}.png" alt="">`
                 : a
@@ -1150,15 +1150,32 @@
             },
             wait = (ms) => new Promise((r) => setTimeout(r, ms)),
             replay = async (steps) => {
-              for (const st of steps) {
-                let el = null;
-                for (let i = 0; i < 20 && !el; i++) {
-                  await wait(50);
-                  screen.classList.contains("open") && (el = findRow(st));
+              for (const raw of steps) {
+                const st = raw && raw.loc ? raw : { loc: raw },
+                  before = sTitle.textContent;
+                await wait(60);
+                if (!screen.classList.contains("open")) return;
+                let acted = !1;
+                // replay the exact handler that opened the screen (works even if the row text or
+                // the asset count changed, e.g. Assets > Investments > Crypto)
+                if (typeof st.fn === "function") {
+                  try {
+                    st.fn();
+                    acted = !0;
+                    await wait(60);
+                  } catch (e) {
+                    acted = !1;
+                  }
                 }
-                if (!el || el.classList.contains("dis")) return;
-                const before = sTitle.textContent;
-                el.click();
+                if (!acted) {
+                  let el = null;
+                  for (let i = 0; i < 20 && !el; i++) {
+                    await wait(50);
+                    screen.classList.contains("open") && (el = findRow(st.loc));
+                  }
+                  if (!el || el.classList.contains("dis")) return;
+                  el.click();
+                }
                 for (let i = 0; i < 15 && sTitle.textContent === before; i++) await wait(40);
               }
             };
@@ -1174,6 +1191,7 @@
                     ds: { ...row.dataset },
                     txt: rowTxt(row),
                   },
+                  fn: typeof row.onclick === "function" ? row.onclick : null,
                   title: sTitle.textContent,
                   t: Date.now(),
                 });
@@ -1191,7 +1209,7 @@
               if (replaying || !pend || !screen.classList.contains("open")) return;
               const p = pend;
               (pend = null),
-                Date.now() - p.t > 1500 || sTitle.textContent === p.title || (p.back ? trail.pop() : trail.push(p.loc));
+                Date.now() - p.t > 1500 || sTitle.textContent === p.title || (p.back ? trail.pop() : trail.push(p));
             }).observe(sList, { childList: !0 });
           e.addEventListener(
             "click",
@@ -1217,10 +1235,8 @@
                 : o &&
                   a &&
                   (() => {
-                    const o = e.querySelector('.tab[data-tab="Activities"]');
-                    if (!a || !o || state.dead) return;
-                    const n = Math.max(0, o.offsetLeft + o.offsetWidth - 112);
-                    (t.style.left = `${n}px`), t.classList.remove("on"), t.offsetWidth, t.classList.add("on");
+                    if (!a || state.dead) return;
+                    t.classList.remove("on"), t.offsetWidth, t.classList.add("on");
                   })(),
                 (o = s);
             }).observe(screen, { attributes: !0, attributeFilter: ["class"] }),

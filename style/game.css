@@ -73,6 +73,42 @@
         position: relative;
         box-shadow: 0 0 24px rgba(0, 0, 0, 0.15);
       }
+      /* [mod] iPhone screen ratios — portrait logical CSS px (screen.width x screen.height):
+         iPhone / 3G / 3GS / 4 / 4S .............................. 320 x 480 -> 3:2    (1.500)
+         iPhone 5 / 5c / 5s / SE (1st) ........................... 320 x 568 -> 16:9   (1.778)
+         iPhone 6 / 6s / 7 / 8 / SE (2nd, 3rd) ................... 375 x 667 -> 16:9   (1.778)
+         iPhone 6 Plus / 6s Plus / 7 Plus / 8 Plus ............... 414 x 736 -> 16:9   (1.778)
+         iPhone X / XS / 11 Pro / 12 mini / 13 mini .............. 375 x 812 -> 19.5:9 (2.167)
+         iPhone 12 / 12 Pro / 13 / 13 Pro / 14 / 16e ............. 390 x 844 -> 19.5:9 (2.167)
+         iPhone 14 Pro / 15 / 15 Pro / 16 ........................ 393 x 852 -> 19.5:9 (2.167)
+         iPhone 16 Pro / 17 / 17 Pro ............................. 402 x 874 -> 19.5:9 (2.167)
+         iPhone XR / 11 .......................................... 414 x 896 -> 19.5:9 (2.167)
+         iPhone Air .............................................. 420 x 912 -> 19.5:9 (2.167)
+         iPhone 12 Pro Max / 13 Pro Max / 14 Plus ................ 428 x 926 -> 19.5:9 (2.167)
+         iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus ...... 430 x 932 -> 19.5:9 (2.167)
+         iPhone 16 Pro Max / 17 Pro Max .......................... 440 x 956 -> 19.5:9 (2.167)
+         The head script in game.html matches the exact model from screen.width/height and sets the ratio class. */
+      html.ratio-3-2 { --iphone-ratio: 3 / 2; }
+      html.ratio-16-9 { --iphone-ratio: 16 / 9; }
+      html.ratio-19-5-9 { --iphone-ratio: 19.5 / 9; }
+      /* portrait phones: use the full screen width; the exact device queries and the head script override this */
+      @media (orientation: portrait) and (max-width: 499px) {
+        html:not(.pc) { --phone-max-w: 100vw; }
+      }
+      /* CSS-only fallback before the head script runs (exact portrait device sizes) */
+      @media (orientation: portrait) and (device-width: 320px) and (device-height: 480px) { html:not(.pc) { --phone-max-w: 320px; --iphone-ratio: 3 / 2; } }
+      @media (orientation: portrait) and (device-width: 320px) and (device-height: 568px) { html:not(.pc) { --phone-max-w: 320px; --iphone-ratio: 16 / 9; } }
+      @media (orientation: portrait) and (device-width: 375px) and (device-height: 667px) { html:not(.pc) { --phone-max-w: 375px; --iphone-ratio: 16 / 9; } }
+      @media (orientation: portrait) and (device-width: 414px) and (device-height: 736px) { html:not(.pc) { --phone-max-w: 414px; --iphone-ratio: 16 / 9; } }
+      @media (orientation: portrait) and (device-width: 375px) and (device-height: 812px) { html:not(.pc) { --phone-max-w: 375px; --iphone-ratio: 19.5 / 9; } }
+      @media (orientation: portrait) and (device-width: 390px) and (device-height: 844px) { html:not(.pc) { --phone-max-w: 390px; --iphone-ratio: 19.5 / 9; } }
+      @media (orientation: portrait) and (device-width: 393px) and (device-height: 852px) { html:not(.pc) { --phone-max-w: 393px; --iphone-ratio: 19.5 / 9; } }
+      @media (orientation: portrait) and (device-width: 402px) and (device-height: 874px) { html:not(.pc) { --phone-max-w: 402px; --iphone-ratio: 19.5 / 9; } }
+      @media (orientation: portrait) and (device-width: 414px) and (device-height: 896px) { html:not(.pc) { --phone-max-w: 414px; --iphone-ratio: 19.5 / 9; } }
+      @media (orientation: portrait) and (device-width: 420px) and (device-height: 912px) { html:not(.pc) { --phone-max-w: 420px; --iphone-ratio: 19.5 / 9; } }
+      @media (orientation: portrait) and (device-width: 428px) and (device-height: 926px) { html:not(.pc) { --phone-max-w: 428px; --iphone-ratio: 19.5 / 9; } }
+      @media (orientation: portrait) and (device-width: 430px) and (device-height: 932px) { html:not(.pc) { --phone-max-w: 430px; --iphone-ratio: 19.5 / 9; } }
+      @media (orientation: portrait) and (device-width: 440px) and (device-height: 956px) { html:not(.pc) { --phone-max-w: 440px; --iphone-ratio: 19.5 / 9; } }
       /* [mod] iPhone screen width adjustments: phone frame width matches device viewport */
       html:not(.pc) .phone { max-width: var(--phone-max-w, 420px); }
       /* [mod] sideways / wide windows: never leave blank bars, even before the script adds the pc class */
@@ -317,7 +353,8 @@
         inset: 0;
         overflow-y: auto;
         overflow-x: hidden;
-        scrollbar-width: none;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(120, 130, 145, 0.55) transparent;
         padding: 22px 6% 34px;
         display: flex;
         flex-direction: column;
@@ -327,7 +364,12 @@
         transition: transform 0.45s ease;
       }
       #nlm .nl-page::-webkit-scrollbar {
-        display: none;
+        width: 6px;
+        display: block;
+      }
+      #nlm .nl-page::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.35);
+        border-radius: 4px;
       }
       #nlm .nl-btn.nl-save {
         color: #ffe600;
@@ -433,12 +475,19 @@
         display: flex;
         gap: 18px;
         overflow-x: auto;
-        scrollbar-width: none;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(120, 130, 145, 0.55) transparent;
         padding: 0 16px 8px;
       }
       #nlm .nl-tabs::-webkit-scrollbar,
       #nlm .nl-sw::-webkit-scrollbar {
-        display: none;
+        height: 5px;
+        display: block;
+      }
+      #nlm .nl-tabs::-webkit-scrollbar-thumb,
+      #nlm .nl-sw::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.35);
+        border-radius: 4px;
       }
       #nlm .nl-tabs button {
         flex: none;
@@ -458,7 +507,8 @@
         display: flex;
         gap: 12px;
         overflow-x: auto;
-        scrollbar-width: none;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(120, 130, 145, 0.55) transparent;
         padding: 4px 16px;
       }
       #nlm .nl-swatch {
@@ -2161,7 +2211,8 @@
         flex: 1;
         overflow-y: auto;
         padding: 16px 10.5px 70px;
-        scrollbar-width: none;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(120, 130, 145, 0.55) transparent;
         scroll-behavior: smooth;
       }
       @media (prefers-reduced-motion: reduce) {
@@ -2170,7 +2221,12 @@
         }
       }
       .log::-webkit-scrollbar {
-        display: none;
+        width: 6px;
+        display: block;
+      }
+      .log::-webkit-scrollbar-thumb {
+        background: rgba(120, 130, 145, 0.55);
+        border-radius: 4px;
       }
       .year {
         margin: 0 0 15px;
@@ -3186,6 +3242,8 @@
       .back-tab {
         position: absolute;
         bottom: 100%;
+        left: 0;
+        right: auto;
         width: 112px;
         height: 36px;
         box-sizing: border-box;
@@ -4446,10 +4504,16 @@
         flex: 1;
         overflow-y: auto;
         overflow-x: hidden;
-        scrollbar-width: none;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(120, 130, 145, 0.55) transparent;
       }
       .s-list::-webkit-scrollbar {
-        display: none;
+        width: 6px;
+        display: block;
+      }
+      .s-list::-webkit-scrollbar-thumb {
+        background: rgba(120, 130, 145, 0.55);
+        border-radius: 4px;
       }
       .row {
         background: #fff;
@@ -5030,10 +5094,16 @@
         padding-top: 18px;
         max-height: 92%;
         overflow-y: auto;
-        scrollbar-width: none;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(120, 130, 145, 0.55) transparent;
       }
       .ev::-webkit-scrollbar {
-        display: none;
+        width: 6px;
+        display: block;
+      }
+      .ev::-webkit-scrollbar-thumb {
+        background: rgba(120, 130, 145, 0.55);
+        border-radius: 4px;
       }
       .ev-tag {
         position: relative;
@@ -8217,10 +8287,16 @@
         gap: 6px;
         overflow-x: auto;
         padding: 6px 10px;
-        scrollbar-width: none;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(120, 130, 145, 0.55) transparent;
       }
       .gl-chips::-webkit-scrollbar {
-        display: none;
+        height: 5px;
+        display: block;
+      }
+      .gl-chips::-webkit-scrollbar-thumb {
+        background: rgba(120, 130, 145, 0.55);
+        border-radius: 4px;
       }
       .gl-chips.on {
         display: flex;
@@ -8412,12 +8488,18 @@
       }
       .cdrop-list {
         overflow-y: auto;
-        scrollbar-width: none;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(120, 130, 145, 0.55) transparent;
         max-height: 100%;
         overscroll-behavior: contain;
       }
       .cdrop-list::-webkit-scrollbar {
-        display: none;
+        width: 6px;
+        display: block;
+      }
+      .cdrop-list::-webkit-scrollbar-thumb {
+        background: rgba(120, 130, 145, 0.55);
+        border-radius: 4px;
       }
       .cdrop-list div {
         padding: 4px 10px;
@@ -8456,10 +8538,16 @@
         background: #33404f;
       }
       .gl-info {
-        scrollbar-width: none;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(120, 130, 145, 0.55) transparent;
       }
       .gl-info::-webkit-scrollbar {
-        display: none;
+        width: 6px;
+        display: block;
+      }
+      .gl-info::-webkit-scrollbar-thumb {
+        background: rgba(120, 130, 145, 0.55);
+        border-radius: 4px;
       }
       .gl-gh b {
         flex: 1;
@@ -9301,10 +9389,17 @@
         background: #0a2348;
         border-bottom: 1px solid #1d4580;
         z-index: 2;
-        scrollbar-width: none;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(120, 130, 145, 0.55) transparent;
       }
       .ft-traits::-webkit-scrollbar {
-        display: none;
+        width: 6px;
+        height: 6px;
+        display: block;
+      }
+      .ft-traits::-webkit-scrollbar-thumb {
+        background: rgba(120, 130, 145, 0.55);
+        border-radius: 4px;
       }
       .ft-traits {
         cursor: grab;
@@ -10342,11 +10437,18 @@
       }
       .ft-scroll,
       .ft-dlg {
-        scrollbar-width: none;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(120, 130, 145, 0.55) transparent;
       }
       .ft-scroll::-webkit-scrollbar,
       .ft-dlg::-webkit-scrollbar {
-        display: none;
+        width: 6px;
+        display: block;
+      }
+      .ft-scroll::-webkit-scrollbar-thumb,
+      .ft-dlg::-webkit-scrollbar-thumb {
+        background: rgba(120, 130, 145, 0.55);
+        border-radius: 4px;
       }
       .bl-sb {
         position: absolute;

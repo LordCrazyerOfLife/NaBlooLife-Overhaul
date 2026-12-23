@@ -1043,8 +1043,14 @@
           };
         };
       state.family = [
-        ...Array.from({ length: rint(2, 4) }, (e, t) =>
-          famMember("grandparent", t % 2 ? "f" : "m", rint(48, 72), t < 2 ? SURNAME : any(LAST)),
+        // [fix] always create both sets of grandparents, so switching to a parent keeps a real family
+        ...Array.from({ length: 4 }, (e, t) =>
+          famMember(
+            "grandparent",
+            t % 2 ? "f" : "m",
+            rint(48, 72),
+            t < 2 ? SURNAME : any(LAST.filter((l) => l !== SURNAME)) || ulast(),
+          ),
         ),
         ...Array.from({ length: rint(0, 3) }, () => {
           let e = rint(-8, 8);
