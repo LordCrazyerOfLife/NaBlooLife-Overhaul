@@ -1338,9 +1338,12 @@
           s = Math.max(0, o - n),
           r = wordRank(t),
           i = nameCommon(t),
-          l = Math.max(null != r ? Math.max(0, 1 - r / RANK_MAX) : -1, i);
-        let c = celebOf(t) ? 0.99 : Math.min(0.99, 0.02 + s * (0.004 + 0.5 * Math.max(0, l) * Math.max(0, l) + 0.1 * Math.max(0, l)));
-        o >= 2021 && (c = Math.max(c, i > 0.45 ? 0.97 : i > 0.25 ? 0.8 : i > 0.1 ? 0.5 : 0.1)),
+          l = Math.max(null != r ? Math.max(0, 1 - r / RANK_MAX) : -1, i),
+          // Year pressure grows from launch and stops growing at 2050 (0 -> 1 over 46 years).
+          yr = Math.min(1, s / 46),
+          base = Math.min(0.9, 0.02 + yr * (0.03 + 0.55 * Math.max(0, l)));
+        let c = celebOf(t) ? 0.99 : base;
+        o >= 2021 && (c = Math.max(c, i > 0.45 ? 0.35 : i > 0.25 ? 0.28 : i > 0.1 ? 0.2 : 0.08)),
           nameSpammy(t) && (c = Math.min(c, 0.03));
         const d = (state.emailClaims ||= {}),
           u = `${a}:${t}`,

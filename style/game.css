@@ -11875,6 +11875,25 @@
         --t-btn-fg: #d1d5db;
         --t-btn-border: #6b7280;
       }
+      .phone.football {
+        --t-bg: #0a1224;
+        --t-panel: #0f1b33;
+        --t-bar: #152644;
+        --t-line: #1e3456;
+        --t-pri: #34d399;
+        --t-sec: #3b82f6;
+        --t-text: #e8f0fb;
+        --t-muted: #9fb3d1;
+        --t-on-sec: #ffffff;
+        --t-on-pri: #052e16;
+        --t-glow: rgba(52, 211, 153, 0.35);
+        --t-head-bg: linear-gradient(180deg, #14223f 0%, #081120 100%);
+        --t-banner: url("../unsorted/themes/banners/football.gif");
+        --t-nav-bg: linear-gradient(180deg, #142747 0%, #0a1322 100%);
+        --t-btn-bg: linear-gradient(180deg, #163a2d 0%, #0c2119 100%);
+        --t-btn-fg: #d1fae5;
+        --t-btn-border: #22c55e;
+      }
       .phone.theme-alt {
         background: var(--t-bg);
       }

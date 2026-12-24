@@ -335,8 +335,8 @@
             return "dark";
           }
         },
-        CUSTOM_THEMES = ["luxury", "neon", "tropical", "crimson", "evergreen", "sunset", "mono"],
-        THEME_ALT = ["neon", "tropical", "crimson", "evergreen", "sunset", "mono"],
+        CUSTOM_THEMES = ["luxury", "neon", "tropical", "crimson", "evergreen", "sunset", "mono", "football"],
+        THEME_ALT = ["neon", "tropical", "crimson", "evergreen", "sunset", "mono", "football"],
         FREE_THEMES = ["light", "dark", ...CUSTOM_THEMES],
         themeOK = (e) => !!mods.allThemes || FREE_THEMES.includes(e),
         liveTheme = () => {
@@ -481,6 +481,7 @@
           a("evergreen", "earth", "Evergreen", "Dark green forest and mountain look", o("evergreen")) +
           a("sunset", "../emoji/1f305", "Sunset", "Orange and amber sunset over the city", o("sunset")) +
           a("mono", "cityscape", "Monochrome", "Clean minimal black and white architecture", o("mono")) +
+          a("football", "../emoji/26bd", "Football", "Stadium pitch and crowd banner", o("football")) +
           a("light", "sun", "Light Mode", "Go light", o("light")) +
           a("superstar", "star-glowing", "Superstar Mode", "Go superstar", o("superstar")) +
           a("halloween", "ghost", "Halloween Mode", "Go spooky", o("halloween")) +
