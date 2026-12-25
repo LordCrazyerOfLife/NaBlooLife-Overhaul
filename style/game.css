@@ -2136,11 +2136,63 @@
         background: #e7ebee;
         border-bottom: 1px solid #4a4a58;
         padding: 0 16px 0 11px;
-        height: 50px;
+        height: auto;
+        min-height: 50px;
         flex: none;
         display: flex;
         align-items: center;
         gap: 8px;
+        overflow: hidden;
+        position: relative;
+        z-index: 1;
+      }
+      /* [fix] the player banner stays inside the card: a long name or a big money amount no longer
+         overlaps the other column or spills past the right edge on small phones */
+      .profile .who {
+        overflow: hidden;
+      }
+      .profile .name {
+        min-width: 0;
+      }
+      .profile .name u {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .profile .sub {
+        min-width: 0;
+      }
+      .profile .sub span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .profile .money {
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: 62%;
+      }
+      .profile .money .mcol {
+        min-width: 0;
+      }
+      .profile .money .amt {
+        white-space: nowrap;
+        font-size: clamp(13px, 4.7vw, 19px);
+      }
+      .profile .money .lbl {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      @media (max-width: 380px) {
+        .profile {
+          padding-right: 10px;
+        }
+        .profile .money {
+          gap: 8px;
+        }
       }
       .avatar {
         width: 40px;
