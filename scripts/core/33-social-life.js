@@ -1240,6 +1240,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     if (!p) return;
     const y = nowYear();
     const traitTxt = (p.traits || []).map((t) => TRAIT_NAME[t] || t).join(", ");
+    const sp = p.src || (state.lovers || []).find((l) => l.first === p.first && l.last === p.last) || null;
     sTitle.textContent = "PERSON";
     sSub.style.display = "none";
     sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "";
@@ -1266,7 +1267,13 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       `<div class="row" data-sla="help"><img src="${ICON("1f91d")}"><div class="t"><b>Help them out</b><span>Money and time, but loyalty lasts</span></div>${DOTS_()}</div>` +
       (p.kind === "match" ? `<div class="row" data-sla="date"><img src="${ICON("1f48c")}"><div class="t"><b>Ask them out</b><span>Coffee, dinner or a weekend away</span></div>${DOTS_()}</div>` : "") +
       (p.kind === "match" ? `<div class="row" data-sla="start"><img src="${ICON("2764-fe0f")}"><div class="t"><b>Start dating</b><span>Make it official</span></div>${DOTS_()}</div>` : "") +
-      (p.kind === "lover" && state.age >= 18 && ageOf(p) >= 18 ? `<div class="row" data-sla="wed"><img src="${ICON("1f48d")}"><div class="t"><b>${p.flags.wedPlan && !p.flags.wedDone ? "Go back to the wedding plan" : "Plan the wedding"}</b><span>Guests, food, music, rings and more</span></div>${DOTS_()}</div>` : "") +
+      (p.kind === "lover" && state.age >= 18 && ageOf(p) >= 18
+        ? sp && (sp.married || state.spouse === sp)
+          ? `<div class="row" data-sla="divorce"><img src="${ICON("1f494")}"><div class="t"><b>Divorce</b><span>End your marriage to ${esc(p.first)}</span></div>${DOTS_()}</div>`
+          : sp && sp.bride
+            ? `<div class="row" data-sla="wed"><img src="${ICON("1f48d")}"><div class="t"><b>${p.flags.wedPlan && !p.flags.wedDone ? "Go back to the wedding plan" : "Plan the wedding"}</b><span>Guests, food, music, rings and more</span></div>${DOTS_()}</div>`
+            : `<div class="row" data-sla="propose"><img src="${ICON("1f48d")}"><div class="t"><b>Propose</b><span>Ask ${esc(p.first)} to marry you</span></div>${DOTS_()}</div>`
+        : "") +
       (y - (p.seen || y) >= 3 ? `<div class="row" data-sla="reconnect"><img src="${ICON("1f4dc")}"><div class="t"><b>Reconnect</b><span>It's been ${y - (p.seen || y)} years</span></div>${DOTS_()}</div>` : "") +
       `<div class="row" data-sla="gift"><img src="${ICON("1f381")}"><div class="t"><b>Give a gift</b><span>${giftList().length} kinds available in ${y}</span></div>${DOTS_()}</div>` +
       `<div class="row" data-sla="intro"><img src="${ICON("1f465")}"><div class="t"><b>Ask for an introduction</b><span>Meet someone from their circle</span></div>${DOTS_()}</div>` +
@@ -1289,6 +1296,16 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         if (a === "date") return dateCard(p);
         if (a === "start") { startDating(p); return open(); }
         if (a === "wed") return wedScreen(p);
+        if (a === "propose") {
+          if (sp && window.MARRIAGE && typeof MARRIAGE.proposeCard === "function") MARRIAGE.proposeCard(sp);
+          else notice("Not now", "You can't propose right now.", null, true);
+          return;
+        }
+        if (a === "divorce") {
+          if (sp && window.MARRIAGE && typeof MARRIAGE.divorce === "function") MARRIAGE.divorce(sp);
+          else notice("Not now", "You can't divorce right now.", null, true);
+          return;
+        }
         if (a === "checkin") {
           const src = p.src;
           if (src && typeof window.checkInFriend === "function") {

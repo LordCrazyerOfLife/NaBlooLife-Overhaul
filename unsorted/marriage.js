@@ -160,6 +160,7 @@
               if ((say(`I proposed to ${e.first} ${u}.`), c)) {
                 if (
                   ((e.bride = !0),
+                  (e.main ||= !state.lovers.some((x) => x !== e && x.main)),
                   (e.rel = clamp(e.rel + rint(5, 12))),
                   (e.engagedAt = state.age),
                   fx({ Happiness: +rint(6, 12) }, ""),
@@ -1065,7 +1066,10 @@
                 })(n),
             ],
           )
-        : n.main && state.age >= 18 && loverAge(n) >= 18 && s.push(["propose", e, "Propose", `Propose to ${i.him}`, () => b(n)]);
+        : state.age >= 18 &&
+          loverAge(n) >= 18 &&
+          !(state.spouse && !state.spouse.dead) &&
+          s.push(["propose", e, "Propose", `Propose to ${i.him}`, () => b(n)]);
     return (
       (n.main || n.married) &&
         state.age >= 18 &&

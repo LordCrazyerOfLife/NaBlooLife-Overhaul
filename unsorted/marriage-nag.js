@@ -135,12 +135,27 @@
       bars: [["Relationship", s.rel]],
       choices: [
         [
-          l ? "Plan the wedding" : `Propose to ${c.him}`,
+          l ? "Plan the wedding" : "Say yes",
           () => {
-            (s.nags = 0),
-              (s.rel = clamp(s.rel + rint(2, 5))),
+            if (((s.nags = 0), l))
+              return (
+                (s.rel = clamp(s.rel + rint(2, 5))),
+                setTimeout(() => window.MARRIAGE && MARRIAGE.weddingCard(s), 80)
+              );
+            (s.bride = !0),
+              (s.main ||= !state.lovers.some((x) => x !== s && x.main)),
+              (s.engagedAt = state.age),
+              (s.rel = clamp(s.rel + rint(6, 12))),
+              fx({ Happiness: +rint(5, 10) }, ""),
+              say(`${s.first} proposed to me, and I said yes!`),
               setTimeout(
-                () => window.MARRIAGE && (l ? MARRIAGE.weddingCard(s) : MARRIAGE.proposeCard(s)),
+                () =>
+                  notice(
+                    "Engaged",
+                    `Your ${u}, ${s.first}, got down on one knee and proposed! You said yes.<br><br>You can plan the wedding this same year.`,
+                    null,
+                    !0,
+                  ),
                 80,
               );
           },
@@ -205,12 +220,13 @@
     });
   }
   document.getElementById("ageBtn").addEventListener("click", () => {
-    if (state.dead || state.prison || state.age < 20) return;
+    if (state.dead || state.prison || state.age < 18) return;
     const e = mainLover();
-    if (!e || e.married || state.spouse === e || loverAge(e) < 20 || e.nagAt === state.age) return;
+    if (!e || e.married || state.spouse === e || loverAge(e) < 18 || e.nagAt === state.age) return;
     const t = state.age - (e.since ?? state.age),
       a = e.bride ? state.age - (e.engagedAt ?? state.age) : 0;
-    (e.bride ? a < 2 : t < 2) || (chance(Math.min(0.7, 0.3 + 0.08 * (e.nags || 0))) && queueRoll(() => s(e)));
+    // 30% each year, never in the year of the engagement: that year is for the wedding.
+    (e.bride ? a < 1 : t < 1) || (chance(0.3) && queueRoll(() => s(e)));
   }),
     (window.MARRIAGE_NAG = { ASK: e, ENGAGED: t, nagCard: s });
 })();
