@@ -2,12 +2,16 @@ name: WebView APK + IPA (light shells)
 
 # Two tiny apps (< 20 MB each): they only hold a WebView.
 #
-# - APK: shows a launcher stored only in the APK (assets/launcher, served at /__launcher/index.html).
-#   On every launch it reads offline/update.json; when the web changed (new version from the "Offline
-#   bundle" workflow), it downloads www.zip in the background and extracts it on the device. The next
-#   launch serves the game from that copy, so the app updates itself without reinstalling and opens
-#   and plays without internet. The launcher ENTER opens /game.html?local=1. Offline Mode (service
-#   worker) is not needed there. Signed with the sideload key in webview-app/android/nabloolife.jks.
+# - APK: the launcher is hosted on the site (https://www.nabloolife.com/launcher/, published from
+#   launcher/** by the "Remote launcher" workflow) and served inside the app by MainActivity
+#   (remote -> cached copy -> packaged fallback in assets/launcher). Launcher-only changes do NOT
+#   rebuild the APK; this workflow runs only for webview-app/** (native code, Android config, packaged
+#   fallback) and its own file. On every launch the app reads offline/update.json; when the web changed
+#   (new version from the "Offline bundle" workflow), it downloads www.zip in the background and
+#   extracts it on the device. The next launch serves the game from that copy, so the app updates
+#   itself without reinstalling and opens and plays without internet. The launcher ENTER opens
+#   /game.html?local=1. Offline Mode (service worker) is not needed there. Signed with the sideload
+#   key in webview-app/android/nabloolife.jks.
 # - IPA: unsigned; opens https://www.nabloolife.com/index.html?app=1 and uses Offline Mode (service
 #   worker) with the same prioritized background download. Install it with Sideloadly, AltStore or
 #   TrollStore, which sign it with your Apple ID.

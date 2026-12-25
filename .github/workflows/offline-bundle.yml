@@ -12,10 +12,12 @@ on:
       - "unsorted/dev/**"
       - "offline/**"
       - "webview-app/**"
+      - "launcher/**"
       - ".github/workflows/offline-bundle.yml"
       - ".github/workflows/webview-app.yml"
       - ".github/workflows/webview-ipa.yml"
       - ".github/workflows/build-all.yml"
+      - ".github/workflows/launcher.yml"
   workflow_dispatch:
 
 permissions:

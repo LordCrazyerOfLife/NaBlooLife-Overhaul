@@ -1,0 +1,74 @@
+name: Remote launcher (publish + verify)
+
+# The Android launcher lives on the website: https://www.nabloolife.com/launcher/
+# (index.html, style.css, launcher.js, config.js). The site is GitHub Pages built from the root of
+# main, so a push that changes launcher/** publishes the new launcher automatically. This workflow
+# validates the files and waits until the live URL serves exactly the pushed bytes.
+# It never builds the APK: only the "WebView APK + IPA" workflow does that, and only for changes
+# inside webview-app/** (native code, Android config and the packaged fallback launcher).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "launcher/**"
+      - ".github/workflows/launcher.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: launcher-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Validate and verify the remote launcher
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Validate launcher files
+        run: |
+          set -euo pipefail
+          for f in index.html style.css launcher.js config.js; do
+            test -s "launcher/$f" || { echo "::error::launcher/$f is missing or empty"; exit 1; }
+          done
+          grep -q 'href="style.css"' launcher/index.html
+          grep -q 'src="config.js"' launcher/index.html
+          grep -q 'src="launcher.js"' launcher/index.html
+          grep -q 'enterBtn' launcher/index.html
+          grep -q 'LAUNCHER_CONFIG' launcher/config.js
+          grep -q 'FL_LAUNCHER' launcher/launcher.js
+          node --check launcher/launcher.js
+          node --check launcher/config.js
+          # the packaged fallback (assets/launcher) answers when the remote launcher and its cache are unavailable
+          FB=webview-app/android/app/src/main/assets/launcher
+          for f in index.html launcher.css launcher.js launcher-config.js; do
+            test -s "$FB/$f" || { echo "::error::fallback $FB/$f is missing or empty"; exit 1; }
+          done
+          echo "launcher files OK"
+
+      - name: Wait until the published launcher matches this commit
+        run: |
+          set -euo pipefail
+          base="https://www.nabloolife.com/launcher"
+          for f in index.html style.css launcher.js config.js; do
+            want=$(sha256sum "launcher/$f" | cut -d' ' -f1)
+            ok=0
+            for i in $(seq 1 30); do
+              got=$(curl -fsS --max-time 15 -H 'Cache-Control: no-cache' "$base/$f?ci=${{ github.run_id }}-$i" | sha256sum | cut -d' ' -f1 || true)
+              if [ "$got" = "$want" ]; then ok=1; break; fi
+              sleep 10
+            done
+            if [ "$ok" != "1" ]; then
+              echo "::error::$base/$f still does not match the pushed file after 5 minutes"
+              exit 1
+            fi
+            echo "$f published ($want)"
+          done

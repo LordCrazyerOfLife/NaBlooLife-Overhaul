@@ -16,8 +16,10 @@ on:
       - "offline/**"
       - "webview-ios/shell/**"
       - "webview-app/**"
+      - "launcher/**"
       - ".github/workflows/webview-ipa.yml"
       - ".github/workflows/webview-app.yml"
+      - ".github/workflows/launcher.yml"
   workflow_dispatch:
 
 permissions:
