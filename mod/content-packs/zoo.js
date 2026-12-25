@@ -943,26 +943,46 @@
     const zones = Object.keys(b.zones).length;
     return `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><b>${esc(b.name)}</b>${bar("Reputation", b.rep, col(b.rep))}${b.animals.length ? bar("Animal happiness", avg(b.animals, "hap"), col(avg(b.animals, "hap"))) + bar("Animal health", avg(b.animals, "hea"), col(avg(b.animals, "hea"))) : ""}<span style="font-size:12px;opacity:.75">${b.animals.length} animals · ${zones} enclosure${zones === 1 ? "" : "s"} (room for ${zones * CAP}) · ${STAFF[b.staff][0]} · ${TICKET[b.ticket][0]}${b.last$ != null ? ` · last year ${b.last$ >= 0 ? "+" : "-"}${money(Math.abs(b.last$))}` : ""}</span></div>`;
   }
+  function openZooFor(costPaid) {
+    const z = Z();
+    if (state.age < 18) return note("Too young", "You need to be 18 to own a zoo.");
+    if ((Number(state.money) || 0) < costPaid) return note("Not enough money", `The zoo costs ${money(costPaid)}.`);
+    addMoney(-costPaid);
+    z.biz = { name: `${state.last || "My"} Zoo`, rep: 35, staff: "normal", ticket: "normal", ads: 0, yrs: 0, last: state.age, zones: { savanna: 1 }, breed: {}, animals: [] };
+    sayIt("I opened my own zoo.");
+    snd("achievement");
+    note("Open for business", "The gates open next season. Buy some animals first.", () => openBiz());
+  }
+  function openZooHaggle(cost) {
+    const chance = (off) => Math.max(0.05, Math.min(0.94, 0.7 - off * 0.022));
+    if (!(window.FL_HAGGLE && typeof FL_HAGGLE.open === "function")) return openZooFor(cost);
+    FL_HAGGLE.open({
+      tag: "Zoo", iconSrc: iconUrl("lion"), title: "Negotiate the land",
+      lead: "Buy the land, build enclosures and fill them with animals. Slide to negotiate the price of the land.",
+      rows: [["Asking price", money(cost)], ["Your money", money(state.money)]],
+      asking: cost, maxOff: 35, startOff: 10, money,
+      chance: (off) => chance(off),
+      onDeal: (offerPrice, off) => {
+        if (Math.random() >= chance(off)) return note("Offer rejected", "The seller rejected " + money(offerPrice) + ".", () => openBiz());
+        openZooFor(offerPrice);
+      },
+      onCancel: () => openBiz(),
+    });
+  }
   function openBiz() {
     const z = Z();
     const b = biz();
     if (!b) {
       const cost = bizCost();
+      const canHaggle = !!(window.FL_HAGGLE && typeof FL_HAGGLE.open === "function");
       return now({
         iconSrc: iconUrl("lion"),
         title: "Open your own zoo",
         lead: "Buy the land, build enclosures and fill them with animals. Staff, ticket prices, shows and breeding decide if it prints money or bleeds it.",
         rows: [["Cost (land + savanna enclosure)", money(cost)], ["Your money", money(state.money)]],
         choices: [
-          [`Buy the land and open (${money(cost)})`, () => {
-            if (state.age < 18) return note("Too young", "You need to be 18 to own a zoo.");
-            if ((Number(state.money) || 0) < cost) return note("Not enough money", `The zoo costs ${money(cost)}.`);
-            addMoney(-cost);
-            z.biz = { name: `${state.last || "My"} Zoo`, rep: 35, staff: "normal", ticket: "normal", ads: 0, yrs: 0, last: state.age, zones: { savanna: 1 }, breed: {}, animals: [] };
-            sayIt("I opened my own zoo.");
-            snd("achievement");
-            note("Open for business", "The gates open next season. Buy some animals first.", () => openBiz());
-          }],
+          ...(canHaggle ? [["Haggle for the land", () => openZooHaggle(cost)]] : []),
+          [`Buy the land and open (${money(cost)})`, () => openZooFor(cost)],
           ["Not now", () => {}],
         ],
       });

@@ -91,6 +91,7 @@
       row('data-a="missions"', "emoji/1f680.png", "Missions", `${p.missions} successful · ${p.attempts || 0} attempt${(p.attempts || 0) === 1 ? "" : "s"} · ${p.spacewalks} spacewalk${p.spacewalks === 1 ? "" : "s"} · ${p.patches.length} patch${p.patches.length === 1 ? "" : "es"}`) +
       row('data-a="promotion"', "emoji/1f396-fe0f.png", "Promotion", nextInfo.top ? "Top rank in the astronaut corps" : nextInfo.ok ? `Next: ${nextInfo.next.t} · board chance ${Math.round(nextInfo.chance * 100)}%` : `Next: ${nextInfo.next.t} · not eligible yet`, nextInfo.top) +
       row('data-a="public"', "emoji/1f4fa.png", "Public appearances", `Fame ${Math.round(p.fame)}% · ${yr.public ? "done this year" : "one appearance a year"}`, !!yr.public) +
+      row('data-a="risk"', "emoji/1f575-fe0f.png", "Risky Moves", `Ignore protocol, friend crewmate, long mission${(p.risky || []).filter((x) => !x.done).length ? " · " + p.risky.filter((x) => !x.done).length + " pending" : ""}`) +
       row('data-a="records"', "emoji/1f3c5.png", "Mission log & awards", `${p.medals.length} award${p.medals.length === 1 ? "" : "s"} · ${p.careerLog.length} log entries`) +
       `<div class="sec">Life</div>` +
       row('data-a="leave"', "emoji/1f6cf-fe0f.png", "Take leave", yr.leave ? "Already took leave this year" : "Rest and recover with your family this year", !!yr.leave) +
@@ -101,6 +102,7 @@
     click("missions", openMissions);
     click("promotion", openPromotion);
     click("public", openPublic);
+    click("risk", openRisky);
     click("records", openRecords);
     click("leave", openLeave);
     click("retire", openRetire);
@@ -282,6 +284,36 @@
       };
     });
   }
+  function openRisky() {
+    if (!A.onDuty()) return openAstronaut();
+    const p = A.A(), yr = A.YR(p);
+    const pending = (p.risky || []).filter((x) => !x.done).length;
+    const html = `<div class="row sm" style="display:block"><b>Risky moves</b><span>Fast gains now, possible consequences next year. Flight risk rises while a risky choice is active.</span></div>` +
+      row('data-r="protocol"', "emoji/1f575-fe0f.png", "Ignore a protocol", `Gain time, danger up · Events: leak, lose your rank${yr.protocol ? " · done this year" : ""}`, yr.protocol) +
+      row('data-r="friend"', "emoji/1f91d.png", "Pick a friend crewmate over a better one", `More morale, less skill · Events: failure in an emergency${yr.friendCrew ? " · done this year" : ""}`, yr.friendCrew) +
+      row('data-r="long"', "emoji/1f30c.png", "Accept a long mission", `Great prestige, family far away · Events: divorce, historic discovery${yr.longMission ? " · done this year" : ""}`, yr.longMission) +
+      `<div class="row sm" style="display:block"><b>${pending} pending consequence${pending === 1 ? "" : "s"}</b><span>Heat ${Math.round(p.riskHeat || 0)} · these choices expire when you age up.</span></div>`;
+    show("RISKY MOVES", openCareer, html);
+    const spec = {
+      protocol: { title: "Ignore a protocol", lead: "Skip a safety check to save time. The schedule opens up and the danger goes up.", rows: [["Consequence", "Gain time, danger up"], ["Possible events", "Leak · You lose your rank"]] },
+      friend: { title: "Pick a friend crewmate", lead: "Choose a loyal friend over a stronger crewmate. The cabin feels better and flies worse.", rows: [["Consequence", "More morale, less skill"], ["Possible events", "Failure in an emergency"]] },
+      long: { title: "Accept a long mission", lead: "Sign up for a long flight far from home. The agency and the public will remember it; so will your family.", rows: [["Consequence", "Great prestige, family far away"], ["Possible events", "Divorce · Historic discovery"]] },
+    };
+    sList.querySelectorAll("[data-r]").forEach((el) => {
+      el.onclick = () => {
+        if (el.classList.contains("dis")) return;
+        const sp = spec[el.dataset.r];
+        if (!sp) return;
+        const go = () => {
+          const res = A.riskyAction(el.dataset.r);
+          if (!res.ok) return typeof notice === "function" && notice("Risky move", esc(res.msg), null, true);
+          if (typeof notice === "function") notice(sp.title, `${esc(res.text)}${res.detail ? `<br><br>${esc(res.detail)}` : ""}${res.rows && res.rows.length ? `<br><br>${esc(res.rows.join("<br>"))}` : ""}`, openRisky);
+        };
+        if (typeof jCard === "function") jCard({ tag: "Risky moves", iconSrc: "special/astronaut.png", title: sp.title, lead: sp.lead, rows: sp.rows, choices: [["Do it", go], ["Back", openRisky]] });
+        else go();
+      };
+    });
+  }
   function openLeave() {
     if (!A.onDuty()) return openAstronaut();
     const p = A.A(), yr = A.YR(p);
@@ -395,7 +427,7 @@
 
   Object.assign(A, {
     open: openAstronaut, openSpaceCenter, openCareer, openTraining, openMissions,
-    openMissionBrief, startMission, openPromotion, openPublic, openLeave, openRetire, openRecords,
+    openMissionBrief, startMission, openPromotion, openPublic, openRisky, openLeave, openRetire, openRecords,
     injectSpecialRow, wagePay: (base) => { try { return Math.round(typeof wage === "function" ? wage(base) : base); } catch (e) { return Math.round(base); } },
   });
   if (typeof document !== "undefined") boot(0);

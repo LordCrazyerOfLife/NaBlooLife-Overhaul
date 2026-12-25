@@ -1482,7 +1482,8 @@ function zodiacSign() {
           n.complete ? s() : n.addEventListener("load", s, { once: !0 });
         };
       function npcFace(e, t, a, o = "happy", n = "") {
-        e = e && typeof e === "object" ? e : state.look || { hair: "#2a201b", skin: "#f6d3b3", eyes: "#6b4226", seed: 1, beard: 0 };
+        // an NPC without its own look gets a neutral face, never the player's look (that leaked the player's face and twin look)
+        e = e && typeof e === "object" ? e : { hair: "#2a201b", skin: "#f6d3b3", eyes: "#6b4226", seed: "f" === t ? 173 : 91, beard: 0 };
         const s = stage(a),
           r = npcAcc(e, s),
           i =

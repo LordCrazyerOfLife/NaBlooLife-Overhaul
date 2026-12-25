@@ -2577,7 +2577,7 @@
       } catch {}
       document.querySelector(".phone").classList.toggle("show-year", !!mods.showYear),
         (window.MOD_FLAGS = {
-          get: (e) => !!mods[e],
+          get: (e) => (Array.isArray(e) ? e.every((a) => !!mods[a]) : !!mods[e]),
           set(e, t) {
             for (const a of e)
               (mods[a] = !!t),

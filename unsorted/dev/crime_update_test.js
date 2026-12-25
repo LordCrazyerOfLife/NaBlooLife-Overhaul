@@ -132,4 +132,26 @@ const out = P.releaseHook(state.prison, "Parole");
 ok(/Prison Respect/.test(out) && /Police Attention is high/.test(out), "release rewards respect and raises Police Attention");
 ok(F.CU().prison === null && state.prison === null || true, "release hook clears expansion state");
 
+// [fix] Crime Life shared events only for members of a criminal organization and age >= 13
+(function () {
+  state.age = 0;
+  state.gangLife = null; state.myCartel = null; state.mafia = null; state.prison = null;
+  global.lastCard = null;
+  ok(F.fireSharedEvent(false) === false && !global.lastCard, "no shared event for a baby without a criminal organization");
+  ok(F.pickSharedEvent() === null, "event pool is empty for a baby without a criminal organization");
+  state.age = 30;
+  ok(F.pickSharedEvent() === null && F.fireSharedEvent(false) === false, "no shared event for an adult without a criminal organization");
+  state.age = 10;
+  state.gangLife = { member: true, rank: 1, crew: [], guns: [], heat: 0, rep: 0 };
+  ok(F.fireSharedEvent(false) === false && !global.lastCard, "no shared event for an under-age gang member");
+  state.age = 13;
+  global.lastCard = null;
+  ok(F.fireSharedEvent(true) === true && !!global.lastCard, "gang member aged 13 gets shared events again");
+  state.age = 0; state.gangLife = null; state.prison = null; global.lastCard = null;
+  F.CU().lastTickAge = -1; F.CU().lastEventAge = -1;
+  Math.random = () => 0.01;
+  F.yearlyTick(false);
+  ok(!global.lastCard, "yearlyTick at age 0 opens no Crime Life event");
+})();
+
 console.log(pass + " checks passed.");

@@ -139,6 +139,7 @@
     if (!Number.isFinite(Number(h.banYear))) h.banYear = 0;
     if (!Number.isFinite(Number(h.vetRetainer))) h.vetRetainer = 0;
     if (!Number.isFinite(Number(h.trackDamage))) h.trackDamage = 0;
+    if (!Array.isArray(h.risk)) h.risk = [];
     state.money = Math.round(nm(state.money));
     if (!h.career) h.career = null;
     return h;
@@ -240,11 +241,12 @@
     return S.market.list;
   }
 
-  function buyFarm() {
+  function buyFarm(priceArg) {
     const S = ensure();
     if (S.farm) return fail("You already own a horse farm.");
     const lvl = FARM_LEVELS[0];
-    if (!pay(lvl.cost)) return fail("You need " + money(lvl.cost) + " to buy the farm.");
+    const cost = Number.isFinite(priceArg) ? Math.round(priceArg) : lvl.cost;
+    if (!pay(cost)) return fail("You need " + money(cost) + " to buy the farm.");
     S.farm = { level: 1, purchased: yearOf(), name: "Horse Farm" };
     S.arrears = 0;
     sayIt("I bought a horse farm: stables, a paddock and room for three horses.");
@@ -482,6 +484,7 @@
     }
     upkeep();
     careerYear();
+    riskYearly();
     yearEvents();
     state.money = Math.round(nm(state.money));
     return true;
@@ -494,14 +497,14 @@
     return { spd: 0.55, sta: 0.45 };
   }
 
-  function raceBlock(horse, rc) {
+  function raceBlock(horse, rc, opts) {
     if (!horse) return "Horse not found.";
     if (!rc) return "Race not found.";
     if (ensure().banYear === yearOf()) return "You are suspended from racing this year.";
     if (horse.retired) return horse.name + " is retired. No more races, only care.";
     if (nm(horse.age) < 3) return horse.name + " is still a foal. Wait until age 3.";
     if (nm(horse.age) > 9) return horse.name + " is too old to race.";
-    if (nm(horse.out) > 0 || nm(horse.injury) > 0) return horse.name + " is injured and needs rest or the vet.";
+    if ((nm(horse.out) > 0 || nm(horse.injury) > 0) && !(opts && opts.ignoreInjury)) return horse.name + " is injured and needs rest or the vet.";
     if (nm(horse.health) < 10) return horse.name + " is not healthy enough to race.";
     if (nm(horse.form) < 5) return horse.name + " is out of form. Give him a rest year first.";
     if (horse.entered && horse.entered[rc.id] === yearOf()) return horse.name + " already ran this race this year.";
@@ -614,7 +617,7 @@
     const horse = findHorse(horseId);
     if (!rc) return { error: "Race not found." };
     if (!horse) return { error: "Horse not found." };
-    const blocked = raceBlock(horse, rc);
+    const blocked = raceBlock(horse, rc, opts);
     if (blocked) return { error: blocked };
     const strategy = strategyOf(strategyId).id;
     const tactic = tacticOf(tacticId).id;
@@ -650,8 +653,9 @@
     }
     let injury = 0;
     let risk = 0.045 + (nm(horse.health) < 50 ? 0.06 : 0) + rc.tier * 0.006 - vetReduction();
+    if (opts && opts.ignoreInjury) risk += 0.3;
     if (ch(Math.max(0.01, risk))) {
-      injury = nm(horse.health) < 50 && ch(0.1) ? 3 : ch(0.25) ? 2 : 1;
+      injury = (opts && opts.ignoreInjury && ch(0.55)) || (nm(horse.health) < 50 && ch(0.1)) ? 3 : ch(0.25) ? 2 : 1;
       injure(horse, injury);
     }
     horse.price = horseValue(horse);
@@ -1466,6 +1470,24 @@
       `<div class="row"><div class="t"><b>Work as a trainer</b><span>Train horses for owners and take a share of the prizes.</span></div></div>`;
     wire({
       buy: () => {
+        if (window.FL_HAGGLE && typeof FL_HAGGLE.open === "function") {
+          const chance = (off) => Math.max(0.04, Math.min(0.92, 0.66 - off * 0.022));
+          FL_HAGGLE.open({
+            tag: "Horse farm", iconSrc: ICON, title: "Buy the farm",
+            lead: "Stables, paddock and room for three horses. Slide to negotiate the price.",
+            rows: [["Asking price", money(lvl.cost)], ["Yearly upkeep", money(lvl.upkeep)]],
+            asking: lvl.cost, maxOff: 30, startOff: 8, money,
+            chance: (off) => chance(off),
+            onDeal: (offerPrice, off) => {
+              if (Math.random() >= chance(off)) return note("Offer rejected", "The seller rejected " + money(offerPrice) + ".", () => openBuyFarm());
+              const f = buyFarm(offerPrice);
+              if (f) note("Horse farm", "The papers are signed. The stables are yours for " + money(offerPrice) + ".", () => openFarm());
+              else note("Horse farm", err());
+            },
+            onCancel: () => openBuyFarm(),
+          });
+          return;
+        }
         const f = buyFarm();
         if (f) note("Horse farm", "The papers are signed. The stables are yours.", () => openFarm());
         else note("Horse farm", err());
@@ -1493,10 +1515,11 @@
     html += row("jockey", "emoji/1f3c7.png", "Jockey", S.jockey ? esc(S.jockey.name) + " · " + Math.round(nm(S.jockey.cut) * 100) + "% of prizes" : "Sign a rider for race day");
     html += row("upgrades", "emoji/1f3d7-fe0f.png", "Farm upgrades", "Next: " + (nm(S.farm.level) < FARM_LEVELS.length ? FARM_LEVELS[nm(S.farm.level)].name + " · " + money(FARM_LEVELS[nm(S.farm.level)].cost) : "fully built"));
     html += row("career", "emoji/1f4bc.png", "Trainer career", S.career && S.career.active ? "Reputation " + Math.round(nm(S.career.rep)) + " · " + clientHorses().length + " clients" : "Train horses for owners");
+    html += row("risk", "emoji/1f575-fe0f.png", "Risky moves", `Injured racer, closed line, jockey change · ${S.risk.filter((x) => !x.done).length} pending`);
     sList.innerHTML = html;
     const map = {
       buy: openBuy, breed: () => openBreed(), races: () => openRaces(), staff: openStaff, jockey: openJockey,
-      upgrades: openUpgrades, career: openCareer,
+      upgrades: openUpgrades, career: openCareer, risk: riskMenu,
     };
     for (const horse of S.horses) map["horse:" + horse.id] = () => openHorse(horse.id);
     wire(map);
@@ -1760,8 +1783,8 @@
     });
   }
 
-  function doRace(rc, horse, strategyId, tacticId) {
-    const res = race(rc.id, horse.id, strategyId, tacticId, { noFee: horse.owner === "client" });
+  function doRace(rc, horse, strategyId, tacticId, opts) {
+    const res = race(rc.id, horse.id, strategyId, tacticId, Object.assign({ noFee: horse.owner === "client" }, opts || {}));
     if (!res || res.error) return note("Can't race", (res && res.error) || "The race could not be run.");
     showRaceResult(res);
   }
@@ -1778,6 +1801,156 @@
       bars: [["Form", horse.form], ["Health", horse.health]],
       ok: () => openRaces(horse.owner === "player" ? horse.id : null),
     });
+  }
+
+  // ------------------------------------------------------------------ risky moves
+  function riskQueue() {
+    const S = ensure();
+    if (!Array.isArray(S.risk)) S.risk = [];
+    return S.risk;
+  }
+  function riskCard(o) {
+    const show = () => card(o);
+    if (typeof queuePopup === "function") queuePopup(show);
+    else show();
+  }
+  function riskMenu() {
+    const S = ensure();
+    if (!openScreen("RISKY MOVES", () => openFarm())) return;
+    const pending = riskQueue().filter((x) => !x.done).length;
+    let html = `<div class="sec">Risky moves</div>`;
+    html += row("raceInj", RACE_ICON, "Race an injured horse", "Possible prize, serious injury · Events: forced retirement, owner takes the horses");
+    html += row("line", "pets/horse1c.png", "Breed a closed line", "More talent, fragile health · Events: star foal, sickly foal");
+    html += row("jockey", "emoji/1f3c7.png", "Change jockey", "May improve or hurt trust · Events: your old jockey beats you on another horse");
+    html += `<div class="sec">Status</div><div class="row"><div class="t"><b>${pending} pending consequence${pending === 1 ? "" : "s"}</b><span>Jockey: ${esc(S.jockey ? S.jockey.name : "stable rider")} · Horses: ${S.horses.length}/${capacity()}</span></div></div>`;
+    sList.innerHTML = html;
+    wire({ raceInj: riskRaceInjured, line: riskClosedLine, jockey: riskJockey });
+  }
+  function riskRaceInjured() {
+    const S = ensure();
+    const hurt = ownHorses().filter((h) => !h.retired && (nm(h.out) > 0 || nm(h.injury) > 0) && nm(h.age) >= 3 && nm(h.age) <= 9);
+    if (!hurt.length) return note("No injured racer", "You need an injured horse aged 3 to 9. Bring one back to the farm with an injury and try again.", () => riskMenu());
+    const choices = hurt.map((horse) => {
+      const rc = bestRaceFor(horse);
+      return [`${horse.name} in the ${rc.name}`, () => {
+        card({
+          tag: "Risky moves", title: "Race an injured horse", iconSrc: RACE_ICON,
+          lead: `${horse.name} is not sound (${injuryName(nm(horse.injury))} injury). Racing him could win the purse or make it much worse.`,
+          rows: [["Race", rc.name], ["Purse", money(rc.purse)], ["Consequence", "Possible prize, serious injury"], ["Possible events", "Forced retirement · Owner takes the horses"]],
+          choices: [["Race him anyway", () => {
+            const st = strategyFor(horse, rc);
+            const before = riskQueue().length;
+            doRace(rc, horse, st, "patient", { ignoreInjury: true });
+            riskQueue().push({ k: "injured", y: yearOf() + 1, done: false, horseId: horse.id });
+            void before;
+          }], ["Back", () => riskMenu()]],
+        });
+      }];
+    });
+    choices.push(["Back", () => riskMenu()]);
+    card({ tag: "Risky moves", title: "Race an injured horse", lead: "Pick the horse to send out hurt. A client horse can also be risked.", choices });
+  }
+  function riskClosedLine() {
+    const S = ensure();
+    const own = ownHorses().filter((h) => !h.retired && nm(h.age) >= 3 && nm(h.out) === 0);
+    const sire = own.find((h) => h.sex === "m");
+    const dam = own.find((h) => h.sex === "f");
+    if (!sire || !dam) return note("Need two horses", "A closed line needs a healthy stallion and mare aged 3 or older, both owned by you.", () => riskMenu());
+    if (stableCount() >= capacity()) return note("Barn is full", "Upgrade the farm or sell a horse before breeding.", () => riskMenu());
+    card({
+      tag: "Risky moves", title: "Breed a closed line", iconSrc: "pets/horse1c.png",
+      lead: `Keep the blood inside ${sire.name} and ${dam.name}. The foal gets more talent and fragile health. Breeding fee ${money(5000)}.`,
+      rows: [["Sire", sire.name], ["Dam", dam.name], ["Consequence", "More talent, fragile health"], ["Possible events", "Star foal · Sickly foal"]],
+      choices: [["Breed them", () => {
+        const foal = breed(sire.id, dam.id);
+        if (!foal) return note("Breeding", err(), () => riskMenu());
+        foal.lineClosed = true;
+        foal.spd = clamp(foal.spd + 8);
+        foal.sta = clamp(foal.sta + 8);
+        foal.tmp = clamp(foal.tmp + 3);
+        foal.health = clamp(foal.health - 18);
+        foal.price = horseValue(foal);
+        riskQueue().push({ k: "line", y: yearOf() + 1, done: false, horseId: foal.id });
+        note("Closed line", `${foal.name} was born with more talent and fragile health. Watch for a star or a sickly foal.`, () => openFarm());
+      }], ["Back", () => riskMenu()]],
+    });
+  }
+  function riskJockey() {
+    const S = ensure();
+    if (!S.jockey) return note("No jockey", "Sign a jockey first. Changing riders means replacing the one under contract.", () => openJockey());
+    const old = { name: S.jockey.name, level: S.jockey.level };
+    const list = JOCKEYS.filter((j) => j.name !== old.name);
+    card({
+      tag: "Risky moves", title: "Change jockey", iconSrc: RACE_ICON,
+      lead: `Replace ${old.name}. A new rider can improve the yard or hurt the trust in the barn.`,
+      rows: [["Current jockey", old.name], ["Consequence", "May improve or hurt trust"], ["Possible events", "Your old jockey beats you on another horse"]],
+      choices: list.map((j) => [`${j.name} · sign ${money(j.sign)}`, () => {
+        if (stableCount() > capacity()) return;
+        if (!hireJockey(j.level)) return note("Jockey", err(), () => riskMenu());
+        riskQueue().push({ k: "jockey", y: yearOf() + 1, done: false, oldName: old.name });
+        note("Jockey changed", `${j.name} takes the rides. ${old.name} is looking for work now.`, () => openFarm());
+      }]).concat([["Back", () => riskMenu()]]),
+    });
+  }
+  function riskYearly() {
+    const S = ensure();
+    const list = riskQueue();
+    for (const ev of list) {
+      if (ev.done || nm(ev.y) > yearOf()) continue;
+      ev.done = true;
+      if (ev.k === "injured") {
+        const horse = findHorse(ev.horseId);
+        const roll = rnd();
+        if (roll < 0.22 && horse && !horse.retired) {
+          horse.retired = true;
+          horse.retiredYear = yearOf();
+          horse.injury = 0;
+          horse.out = 0;
+          S.log.push({ year: yearOf(), t: horse.name + " was forced to retire after racing hurt." });
+          riskCard({ title: "Forced retirement", lead: `${horse.name} broke down after racing hurt. The vet says the career is over; he stays in the paddock.`, choices: [["Understood", () => {}, "gray"]] });
+        } else if (roll < 0.44) {
+          const owner = horse && horse.contract ? horse.contract.owner : null;
+          const pool = clientHorses().filter((x) => !owner || (x.contract && x.contract.owner === owner));
+          if (pool.length) {
+            for (const x of pool) {
+              const i = S.horses.indexOf(x);
+              if (i >= 0) S.horses.splice(i, 1);
+            }
+            if (S.career && S.career.active) S.career.rep = clamp(nm(S.career.rep, 20) - 6, 1, 100);
+            S.log.push({ year: yearOf(), t: (owner || "An owner") + " took their horses back after the injured runner." });
+            riskCard({ title: "The owner takes the horses", lead: `${owner || "An owner"} pulled ${pool.length} client horse${pool.length === 1 ? "" : "s"} from the farm. Racing hurt cost you the contract.`, choices: [["Understood", () => {}, "gray"]] });
+          }
+        }
+      } else if (ev.k === "line") {
+        const foal = findHorse(ev.horseId);
+        if (!foal) continue;
+        if (rnd() < 0.5) {
+          foal.spd = clamp(foal.spd + 6);
+          foal.sta = clamp(foal.sta + 6);
+          foal.tmp = clamp(foal.tmp + 4);
+          foal.price = horseValue(foal);
+          S.fame = clamp(nm(S.fame) + 3);
+          S.log.push({ year: yearOf(), t: foal.name + " is the star of the closed line." });
+          riskCard({ title: "Star foal", lead: `${foal.name} is the star of the closed line. The talent is real and the farm is talking about him.`, choices: [["Understood", () => {}, "gray"]] });
+        } else {
+          foal.health = clamp(foal.health - 15);
+          foal.form = clamp(foal.form - 8);
+          foal.price = horseValue(foal);
+          S.log.push({ year: yearOf(), t: foal.name + " is a sickly foal from the closed line." });
+          riskCard({ title: "Sickly foal", lead: `${foal.name} came out of the closed line with weak health. The vet bills are yours and the foal needs care.`, choices: [["Understood", () => {}, "gray"]] });
+        }
+      } else if (ev.k === "jockey" && rnd() < 0.35) {
+        const old = ev.oldName || "Your old jockey";
+        S.fame = clamp(nm(S.fame) - 2);
+        if (S.career && S.career.active) S.career.rep = clamp(nm(S.career.rep, 20) - 4, 1, 100);
+        S.log.push({ year: yearOf(), t: old + " beat the farm on another horse." });
+        riskCard({ title: "Your old jockey beats you", lead: `${old} rode for another stable and beat your runner on race day. The crowd noticed.`, choices: [["Understood", () => {}, "gray"]] });
+      } else if (ev.k === "jockey") {
+        const horse = ownHorses().find((h) => !h.retired && nm(h.out) === 0);
+        if (horse) horse.form = clamp(horse.form + 4);
+      }
+    }
+    if (S.risk.length > 30) S.risk = S.risk.slice(-30);
   }
 
   function openCareer() {
@@ -1993,6 +2166,7 @@
     fireTrainer,
     hireJockey,
     fireJockey,
+    riskMenu,
     race,
     simRace,
     prizeFor,

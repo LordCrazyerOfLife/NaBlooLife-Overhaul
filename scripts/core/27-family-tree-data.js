@@ -139,8 +139,22 @@
                 if (!r || !r.state) return fail();
                 if (isDead(r)) return fail("That life has ended, so it cannot be played again.");
                 return saveLife()
-                  .catch(() => {})
-                  .then(() => {
+                  .catch(() => !1)
+                  .then((ok) => {
+                    // [fix] saveLife() resolves false when the save fails; do not leave this life unsaved
+                    if (!ok && !(state && state.dead)) {
+                      const err = window.FL_SAVE_ERROR;
+                      console.warn("[switch] save failed, switch cancelled:", err || "error");
+                      return fail(
+                        "inactive" === err
+                          ? "This tab is paused because the game is open in another tab, so the switch was cancelled."
+                          : "locked" === err
+                            ? "The game is locked, so the switch was cancelled. Unlock it and try again."
+                            : "This life couldn't be saved, so the switch was cancelled. Free some space or leave private mode, then try again." +
+                                (window.FL_SAVE_ERROR_MSG ? ` (${window.FL_SAVE_ERROR_MSG})` : ""),
+                      );
+                    }
+                    if (!ok) console.warn("[switch] save failed before switching from a dead life:", window.FL_SAVE_ERROR || "error");
                     try {
                       localStorage.removeItem("bitlifepp-pick");
                       localStorage.setItem(ACTIVE_KEY, targetId);
@@ -188,11 +202,15 @@
         void 0 === a.bankOpen && (a.bankOpen = (a.age || 0) >= 13);
         for (const e of Object.keys(state)) delete state[e];
         Object.assign(state, a);
+        // [fix] some saves lost lifeId. The record id is enough to keep saving and switching.
+        if (!state.lifeId) state.lifeId = e;
+        // [fix] mark the life live as soon as the state is in memory, before DOM work that may fail.
+        lifeLive = !0;
         // [fix] old or damaged saves can miss core data that later systems assume exists
         // (Age Up threw on props.reduce, the main menu on state.acc, and the avatar on state.mod)
         for (const k of [
           "parents", "family", "friends", "lovers", "exes", "props", "cars", "pets", "ills",
-          "heirlooms", "bankAccts", "bankTx", "paintings", "medals",
+          "heirlooms", "bankAccts", "offshoreAccts", "bankTx", "paintings", "medals",
         ])
           if (!Array.isArray(state[k])) state[k] = [];
         if (!Array.isArray(state.listings))
@@ -313,12 +331,16 @@
           (log.innerHTML = t.log || ""),
           (log.scrollTop = log.scrollHeight),
           (document.getElementById("pname").textContent = `${state.first} ${SURNAME}`);
+        // [fix] an empty or damaged log left say() with no .year node, so entries stopped showing.
+        if (!log.querySelector(".year")) {
+          const age = Number(state.age) || 0,
+            year = Number.isFinite(Number(state.birthYear)) ? Number(state.birthYear) + age : "";
+          log.innerHTML = `<div class="year"><h3>Age: ${age} years${year !== "" ? `<span class="yr"> (${year})</span>` : ""}</h3></div>`;
+        }
         const s = document.querySelector(".phone > .profile .pflag");
-        (s.src = `flags/${state.country}.png`),
-          (s.alt = (COUNTRIES[state.country] || [""])[0]),
+        s && ((s.src = `flags/${state.country}.png`), (s.alt = (COUNTRIES[state.country] || [""])[0])),
           applyTheme(liveTheme()),
           jailUI(),
-          (lifeLive = !0),
           (() => {
             try {
               const idx = livesIndex(),
@@ -648,12 +670,17 @@
       })();
       PICK &&
         !tutDone &&
+        firstTimer() &&
         setTimeout(() => {
+          // only on the very first life: never cover a game that has already started
+          if (state.age > 0 || state.dead) return;
           try {
             localStorage.setItem("bitlifepp-tut-age", "1");
           } catch {}
-          const e = document.querySelector(".phone"),
-            t = document.createElement("div");
+          const e = document.querySelector(".phone");
+          if (!e) return;
+          document.getElementById("tut")?.remove();
+          const t = document.createElement("div");
           (t.id = "tut"),
             (t.innerHTML = '<div class="tut-hole"></div><div class="tut-text"></div>'),
             e.append(t),

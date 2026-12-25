@@ -533,7 +533,6 @@ que el usuario diga "es mio" no cuenta.
       snd("choice");
       card({
         title: "Movie Director",
-        lead: "Start a career behind the camera. You will write, finance, cast and shoot your own films, and the world will rate them on every site that matters. Your first short is on a student budget.",
         choices: [["Become a director", () => { if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Movie Director")) return; d.active = true; d.firm = d.firm || "Indie Pictures"; sayIt("I decided to become a film director."); openHub(); }], ["Not now", () => {}]],
       });
       return;
@@ -544,7 +543,7 @@ que el usuario diga "es mio" no cuenta.
     const next = DD().RANKS[ri_ + 1];
     const pct = next ? Math.round(((d.legacy - DD().RANKS[ri_][1]) / (next[1] - DD().RANKS[ri_][1])) * 100) : 100;
     let h = sec(d.firm || "Indie Pictures");
-    h += `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${ICON}" alt="" style="width:44px;height:44px;object-fit:contain"><div><b style="color:#fff">${esc(rankName(d))}</b><div style="font-size:12px;opacity:.75">${d.films.length} film${d.films.length === 1 ? "" : "s"} · ${d.legacy} legacy${next ? ` · next: ${esc(next[0])} at ${next[1]}` : ""}</div></div></div>` + bar("Rank progress", pct, "#6b2f8f") + bar("Reputation", d.rep, col(d.rep)) + bar("Directing skill", d.skill, col(d.skill)) + (fameNow() > 0 ? bar("Fame", fameNow(), "#f5b82e") : "") + `</div>`;
+    h += `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${ICON}" alt="" style="width:44px;height:44px;object-fit:contain"><div><b>${esc(rankName(d))}</b><div style="font-size:12px;opacity:.75">${d.films.length} film${d.films.length === 1 ? "" : "s"} · ${d.legacy} legacy${next ? ` · next: ${esc(next[0])} at ${next[1]}` : ""}</div></div></div>` + bar("Rank progress", pct, "#6b2f8f") + bar("Reputation", d.rep, col(d.rep)) + bar("Directing skill", d.skill, col(d.skill)) + (fameNow() > 0 ? bar("Fame", fameNow(), "#f5b82e") : "") + `</div>`;
     h += sec("Work");
     const p = d.proj;
     if (p) h += row("proj", p.stage === "story" && !p.genre ? ICON : gOf(p.genre)[2], p.title || "New film", ready(p) ? "Ready to release" : "In production");
@@ -628,7 +627,7 @@ que el usuario diga "es mio" no cuenta.
     const avg = cs.length ? Math.round(cs.reduce((s, c) => s + c.star, 0) / cs.length) : 0;
     const open = p.issues.filter((i) => i.sev > 0 && !i.fixed).length + p.flaws.length;
     return (
-      `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${g ? g[2] : ICON}" alt="" style="width:40px;height:40px;object-fit:contain"><div><b style="color:#fff">${esc(p.title || "A new film")}</b><div style="font-size:12px;opacity:.75">${g ? esc(g[1]) + " · " + esc(tOf(p.theme)[1]) + (p.twist && p.twist !== "none" ? " · " + esc(wOf(p.twist)[1]) : "") : "No concept yet"}</div></div></div>` +
+      `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${g ? g[2] : ICON}" alt="" style="width:40px;height:40px;object-fit:contain"><div><b>${esc(p.title || "A new film")}</b><div style="font-size:12px;opacity:.75">${g ? esc(g[1]) + " · " + esc(tOf(p.theme)[1]) + (p.twist && p.twist !== "none" ? " · " + esc(wOf(p.twist)[1]) : "") : "No concept yet"}</div></div></div>` +
       (p.writer ? bar("Script", p.sq, col(p.sq)) : "") +
       (cs.length ? bar("Cast star power", avg, col(avg)) : "") +
       (p.tier != null ? `<div style="font-size:12px;opacity:.8;margin-top:4px">Budget ${money(p.B)} · ${esc(fundLabel(p))}${open ? ` · ${open} open problem${open === 1 ? "" : "s"}` : ""}</div>` : "") +
@@ -1218,7 +1217,7 @@ que el usuario diga "es mio" no cuenta.
     if (!f) return openFilms();
     if (!openScreen(f.title.toUpperCase(), openFilms)) return;
     const g = gOf(f.genre);
-    let h = `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${g[2]}" alt="" style="width:40px;height:40px;object-fit:contain"><div><b style="color:#fff">${esc(f.title)} (${f.year})</b><div style="font-size:12px;opacity:.75">${esc(g[1])} · ${esc(tOf(f.theme)[1])} · ${esc(f.studio)}</div></div></div></div>`;
+    let h = `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${g[2]}" alt="" style="width:40px;height:40px;object-fit:contain"><div><b>${esc(f.title)} (${f.year})</b><div style="font-size:12px;opacity:.75">${esc(g[1])} · ${esc(tOf(f.theme)[1])} · ${esc(f.studio)}</div></div></div></div>`;
     const fs_ = f.fund && stOf(f.fund);
     if (fs_) h += `<div class="row"><img src="director/st_${fs_[0]}.png" alt="" style="object-fit:contain"><div class="t"><b>Released by ${esc(fs_[1])}</b><span>${esc(fs_[2])}</span></div></div>`;
     h += sec("Ratings");

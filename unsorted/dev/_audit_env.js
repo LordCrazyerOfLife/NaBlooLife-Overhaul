@@ -145,6 +145,9 @@ async function boot(opts = {}) {
       win.HTMLCanvasElement.prototype.getContext = () => ctx;
       win.ResizeObserver = win.ResizeObserver || class { observe() {} unobserve() {} disconnect() {} };
       win.structuredClone = win.structuredClone || ((v) => global.structuredClone(v));
+      // jsdom has no Web Animations API; several UI helpers call el.animate()
+      if (win.Element && !win.Element.prototype.animate)
+        win.Element.prototype.animate = () => ({ cancel() {}, finish() {}, play() {}, pause() {}, reverse() {}, addEventListener() {}, removeEventListener() {}, finished: Promise.resolve(), onfinish: null });
       win.performance.getEntriesByType = () => [];
       win.fetch = () => Promise.reject(new Error("offline"));
       if (win.navigator && !win.navigator.storage) {

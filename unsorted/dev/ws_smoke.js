@@ -4,7 +4,7 @@ const ROOT = path.resolve(__dirname, "../..");
 const P = (f) => path.join(ROOT, "mod/content-packs", f);
 let fails = 0;
 const bad = (m) => (fails++, console.log("FAIL " + m));
-for (const f of ["wall-street.js", "ws-corporate.js"]) for (const line of fs.readFileSync(P(f), "utf8").split(String.fromCharCode(10))) if (line.includes("E(")) for (const m of line.matchAll(/"([0-9a-f]{4,5}(?:-[0-9a-f]{3,5})*)"/g)) if (!fs.existsSync(path.join(ROOT, "unsorted/emoji", m[1] + ".png"))) bad("emoji " + m[1] + " (" + f + ")");
+for (const f of ["wall-street.js", "ws-corporate.js", "ws-investor.js"]) for (const line of fs.readFileSync(P(f), "utf8").split(String.fromCharCode(10))) if (line.includes("E(")) for (const m of line.matchAll(/"([0-9a-f]{4,5}(?:-[0-9a-f]{3,5})*)"/g)) if (!fs.existsSync(path.join(ROOT, "unsorted/emoji", m[1] + ".png"))) bad("emoji " + m[1] + " (" + f + ")");
 let HTML = "", cards = [];
 const els = {}, ageHandlers = [];
 const mkEl = (id) => ({ id, value: "Test", onclick: null, style: {}, classList: { contains: (c) => c === "dis" && new RegExp(`class="row dis" id="${id}"`).test(HTML), add() {}, remove() {} }, focus() {}, addEventListener(t, fn) { if (id === "ageBtn") ageHandlers.push(fn); }, insertAdjacentHTML() {}, querySelector: () => null });
@@ -19,13 +19,13 @@ global.openOccupation = () => {}; global.CHEV = ""; global.DOTS = ""; global.BAC
 let origOSC = () => {}; global.openSpecialCareers = origOSC;
 global.jCard = (o) => cards.push(o);
 global.setTimeout = (fn, ms) => { if (ms === 0 || ms === 60 || ms === 80) return setImmediate(fn); return 0; };
-for (const f of ["ws-news", "ws-assets", "wall-street", "ws-corporate"]) vm.runInThisContext(fs.readFileSync(P(f + ".js"), "utf8"), { filename: f });
+for (const f of ["ws-news", "ws-assets", "wall-street", "ws-corporate", "ws-investor"]) vm.runInThisContext(fs.readFileSync(P(f + ".js"), "utf8"), { filename: f });
 function lcg(seed) { let s = seed; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 const tick = () => new Promise((r) => setImmediate(r));
 (async () => {
   await tick(); await tick();
   const X = global.FL_WS;
-  if (!X || !global.FL_WS_CORP) return bad("no cargó " + [!!X, !!global.FL_WS_CORP]);
+  if (!X || !global.FL_WS_CORP || !global.FL_WS_INVESTOR) return bad("no cargó " + [!!X, !!global.FL_WS_CORP, !!global.FL_WS_INVESTOR]);
   const drain = (n = 40) => { while (cards.length && n--) { const c = cards.pop(); cards = []; const ch = c.choices || []; if (ch.length) ch[0][1](); } };
   const clickId = (id) => { const el = global.document.getElementById(id); if (!el || !el.onclick) return false; el.onclick(); return true; };
   const yearPass = async () => { state.age++; ageHandlers.forEach((h) => h()); await tick(); cards = []; };
@@ -85,6 +85,32 @@ const tick = () => new Promise((r) => setImmediate(r));
   for (let y = 0; y < 5; y++) await yearPass();
   console.log(`holding: ${h ? h.subs.length : 0} subs, caja ${Math.round((h && h.cash) || 0)}, valor ${Math.round(C.holdingValue())}`);
   if (!isFinite(C.wealth())) bad("patrimonio NaN");
+  // ---- investor hub: estrategia, ratings, influencia, insiders, fondo, escándalos, legado
+  const H = global.FL_WS_INVESTOR;
+  state.money = 2e8; X.openWS(); clickId("wsInv"); if (!/id="wiStrat"/.test(HTML)) bad("hub no abrió");
+  if (!/id="wiRatings"/.test(HTML) || !/id="wiFund"/.test(HTML) || !/id="wiLegacy"/.test(HTML)) bad("hub sin filas");
+  clickId("wiStrat"); if (!/id="wps0"/.test(HTML)) bad("estrategia no abrió"); clickId("wps3"); drain();
+  if (H.strategy() !== "aggressive") bad("estrategia no cambió");
+  const rr = H.ratingOf(tk); if (!["Buy", "Hold", "Sell"].includes(rr.label) || !(rr.score >= 0 && rr.score <= 100)) bad("rating inválido");
+  X.company(tk, X.main); if (!/Analyst rating/.test(HTML)) bad("ficha sin rating");
+  H.open(X.main); clickId("wiRatings"); if (!/id="wl0"/.test(HTML)) bad("ratings lista"); clickId("wl0"); drain();
+  H.open(X.main); clickId("wiInfl"); clickId("wiScand"); H.open(X.main); clickId("wiOutlook"); if (!/id="weh0"/.test(HTML)) bad("outlook sin sectores");
+  H.open(X.main); clickId("wiIns"); if (!/id="wins0"/.test(HTML)) bad("insiders lista"); clickId("wins0"); if (!cards.length) bad("insider card"); drain();
+  const invS = H.state(); if (!invS || !invS.insiders || !invS.insiders.length) bad("sin insiders"); else {
+    invS.insiders[0].trust = 80; invS.insiders[0].metAge = -1; invS.insiders[0].tipAge = -1;
+    H.open(X.main); clickId("wiIns"); clickId("wins0"); const ic = cards.pop(); cards = [];
+    const tipCh = (ic.choices || []).find((c) => c[0] === "Ask for a tip"); if (!tipCh) bad("sin opción tip"); else { tipCh[1](); drain(); }
+  }
+  state.money = 2e8; H.open(X.main); clickId("wiFund"); if (!/id="wfcNew"/.test(HTML)) bad("fondo pantalla inicial");
+  clickId("wfcNew"); drain(); if (!invS.fund || !invS.fund.name) bad("fondo no creado");
+  H.open(X.main); clickId("wiFund"); if (!/id="wfiDep"/.test(HTML)) bad("fondo sin acciones");
+  clickId("wfiDep"); { const dc = cards.pop(); cards = []; const dep = (dc.choices || []).find((c) => String(c[0]).startsWith("Deposit")); if (dep) dep[1](); } drain();
+  if (!invS.fund || !(invS.fund.own > 0)) bad("depósito al fondo falló");
+  clickId("wfiRaise"); { const rc = cards.pop(); cards = []; const ra = (rc.choices || [])[0]; if (ra) ra[1](); } drain();
+  H.quarter(true); H.yearly(); if (!invS.fund || !isFinite(invS.fund.aum)) bad("AUM NaN");
+  H.open(X.main); clickId("wiLegacy"); if (!/Legacy score/.test(HTML)) bad("legado sin score");
+  H.open(X.main); if (/id="wiBoard"/.test(HTML)) clickId("wiBoard");
+  if (invS.fund && !isFinite(H.legacyScore())) bad("legacy score NaN");
   // ---- sanidad de largo plazo: 40 años de mercado, retorno anual medio de las empresas
   for (const seed of [11, 22, 33]) {
     Math.random = lcg(seed); state.ws = null; X.W(); const w0 = X.W(); const tks = X.allTk().filter((t) => !X.co(t).priv); const p0 = Object.fromEntries(tks.map((t) => [t, w0.px[t]]));

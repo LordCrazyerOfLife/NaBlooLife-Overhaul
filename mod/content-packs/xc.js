@@ -108,7 +108,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     let f = 0.38 * s.end + 0.22 * s.spd + 0.16 * s.str + 0.12 * s.rec + 0.12 * s.tac;
     f += ((n.coachQ || 50) - 50) * 0.05;
     if (n.fat > 45) f -= (n.fat - 45) * 0.12;
-    if (n.inj) f -= n.inj.pen;
+    if (n.inj) f -= n.inj.pen * (n.hidePain ? 0.3 : 1);
     return f + (extra || 0);
   }
   const t5 = (f, g) => (1400 - 5.6 * f) * (g === "w" ? 1.14 : 1);
@@ -343,6 +343,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     if (!first) { advanceMates(n); natural(n); }
     if (n.stage === "hs") n.cls = state.age - 13;
     n.teamQ = Math.round(teamStr(n));
+    riskSeason(n);
     const steps = n.stage === "hs" ? hsSteps(n) : n.stage === "college" ? colSteps(n) : proSteps(n);
     chain(steps, () => endSeason(n));
   }
@@ -742,6 +743,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       h += `<div class="sec">Work</div>`;
       h += row("train", "emoji/1f3cb-fe0f.png", "Extra training", n.sess > 0 ? `${n.sess} sessions left this year` : "No sessions left this year");
       h += row("team", ICON, "Team and role", `${n.stage === "pro" ? n.teamName : n.teamName} · you are ${ord(rankInTeam(n))} of ${roster(n).length}${n.captain ? " · Captain" : ""}`);
+      h += row("risk", "emoji/1f575-fe0f.png", "Risky moves", `Overtraining, hiding pain, helping a rival${(n.risk || []).filter((x) => !x.done).length ? " · " + n.risk.filter((x) => !x.done).length + " pending" : ""}`);
       if (n.stage === "hs" && n.cls >= 3) h += row("recruit", "emoji/1f393.png", "College recruiting", n.offers.length ? `${n.offers.length} offers` : `${n.interest} programs interested`);
     }
     h += `<div class="sec">Record</div>`;
@@ -752,7 +754,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     if (n.stage === "pro" && !n.retired) h += row("retire", "emoji/1f6d1.png", "Retire", "Hang up the spikes");
     sList.innerHTML = h;
     wire({
-      train: trainMenu, team: teamMenu, recruit: () => recruitMenu(n, () => openXc(), false), skills: () => info("Skills", Object.keys(SK).map((k) => `${SK[k]}: ${Math.round(n.sk[k])}`).join("<br>") + `<br><br>Endurance and strength matter most on long, hilly courses. Speed helps the kick and shorter races.`),
+      train: trainMenu, team: teamMenu, risk: riskMenu, recruit: () => recruitMenu(n, () => openXc(), false), skills: () => info("Skills", Object.keys(SK).map((k) => `${SK[k]}: ${Math.round(n.sk[k])}`).join("<br>") + `<br><br>Endurance and strength matter most on long, hilly courses. Speed helps the kick and shorter races.`),
       pbs: () => info("Personal bests", Object.keys(n.pbs).map((d) => `${d}: <b>${fmtT(n.pbs[d].t)}</b> (${esc(n.pbs[d].at)}, age ${n.pbs[d].age})${n.sb[d] ? ` · season best ${fmtT(n.sb[d])}` : ""}`).join("<br>") || "No races yet."),
       res: () => info("Race results", n.results.slice(0, 14).map((r) => `${r.age}: ${esc(r.name)} ${r.dist} · ${ord(r.place)}/${r.size} · ${fmtT(r.time)}${r.tp ? ` · team ${ord(r.tp)}` : ""}`).join("<br>") || "None."),
       awards: () => info("Medals and honors", (n.titles.concat(n.awards)).slice(-24).reverse().map((a) => esc(a)).join("<br>") || "Nothing yet. Keep running."),
@@ -760,6 +762,103 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     });
   }
   const info = (t, l) => card({ title: t, lead: l, ok: () => {} });
+  function rq(n) {
+    if (!Array.isArray(n.risk)) n.risk = [];
+    return n.risk;
+  }
+  function riskCard(o) {
+    const show = () => card(o);
+    if (typeof queuePopup === "function") queuePopup(show);
+    else show();
+  }
+  function riskMenu() {
+    const n = N();
+    if (!openScreen("RISKY MOVES", openXc)) return;
+    const pending = rq(n).filter((x) => !x.done).length;
+    let h = `<div class="sec">Risky moves</div>`;
+    h += row("xOver", "emoji/1f3cb-fe0f.png", "Overtrain", "Better time, injury risk · Events: stress fracture before State");
+    h += row("xPain", "emoji/1fa79.png", "Hide pain from the coach", n.inj ? `Keeping the ${n.inj.name} quiet · Events: collapse in a race` : "You are not carrying an injury");
+    h += row("xRival", "emoji/1f91d.png", "Help a rival", "Better relation, harder competition · Events: returns the favor, takes your scholarship");
+    h += `<div class="sec">Status</div>` + plain(`${pending} pending consequence${pending === 1 ? "" : "s"}`, `Fatigue ${Math.round(n.fat)}% · ${n.inj ? "Injury: " + n.inj.name : "No injury"}${n.hidePain ? " · pain hidden" : ""}`);
+    sList.innerHTML = h;
+    wire({ xOver: riskOvertrain, xPain: riskHidePain, xRival: riskHelpRival });
+  }
+  function riskOvertrain() {
+    card({
+      title: "Overtrain",
+      lead: "Add extra miles on top of the plan. You will be fitter now; your legs may pay for it before State.",
+      choices: [["Push the extra miles", () => {
+        const n = N();
+        const out = applyBlock(n, "base", 0.55);
+        n.fat = cl(n.fat + 10, 0, 100);
+        rq(n).push({ k: "over", y: state.age + 1, done: false });
+        card({ title: "Extra miles done", lead: (out.join("<br>") || "A hard block.") + `<br>Fatigue is now ${Math.round(n.fat)}%. Watch for a stress fracture before State.`, ok: openXc });
+      }], ["Back", () => riskMenu()]],
+    });
+  }
+  function riskHidePain() {
+    const n = N();
+    if (!n.inj) return card({ title: "Nothing to hide", lead: "You are not injured right now. See the coach or rest instead.", ok: openXc });
+    card({
+      title: "Hide pain from the coach",
+      lead: `You have a ${n.inj.name}. Tape it, say nothing, and keep racing. It will feel better now and much worse later.`,
+      choices: [["Hide it and compete", () => {
+        n.hidePain = true;
+        rq(n).push({ k: "pain", y: state.age + 1, done: false });
+        card({ title: "Pain hidden", lead: "You told the coach it feels fine. You keep your place in the lineup. Watch for a collapse in a race.", ok: openXc });
+      }], ["Back", () => riskMenu()]],
+    });
+  }
+  function riskHelpRival() {
+    const n = N();
+    card({
+      title: "Help a rival",
+      lead: "Share your training secrets with a rival. The team gets closer and the competition gets harder.",
+      choices: [["Help him", () => {
+        stat("Happiness", 3);
+        grow(n, "tac", 2);
+        n.mates = n.mates.map((f) => f + 2).sort((a, b) => b - a);
+        rq(n).push({ k: "rival", y: state.age + 1, done: false });
+        card({ title: "Rival helped", lead: "Your rival listened to every word. He is faster for it, and so is the rest of the team. Watch for a favor returned or a scholarship taken.", ok: openXc });
+      }], ["Back", () => riskMenu()]],
+    });
+  }
+  function riskSeason(n) {
+    for (const ev of rq(n)) {
+      if (ev.done || ev.y > state.age) continue;
+      ev.done = true;
+      if (ev.k === "over") {
+        if (ch(0.35)) {
+          n.inj = { name: "Stress fracture", pen: 16 };
+          n.fat = cl(n.fat + 10, 0, 100);
+          stat("Health", -5);
+          riskCard({ title: "Stress fracture before State", lead: "The extra miles caught up. A stress fracture in the shin rules you out of the biggest race of the season.", ok: openXc });
+        }
+      } else if (ev.k === "pain") {
+        n.hidePain = false;
+        if (ch(0.4)) {
+          n.inj = { name: "Collapse", pen: 14 };
+          n.fat = cl(n.fat + 20, 0, 100);
+          stat("Health", -6);
+          riskCard({ title: "You collapse in a race", lead: "Your body gave out on the course. The pain you hid all season came back at once.", ok: openXc });
+        }
+      } else if (ev.k === "rival") {
+        const roll = rnd();
+        if (roll < 0.35) {
+          n.coachQ = Math.min(100, (n.coachQ || 50) + 4);
+          grow(n, "tac", 3);
+          stat("Happiness", 4);
+          riskCard({ title: "Your rival returns the favor", lead: "He shared his own training tricks and put in a word with the coach. Your tactics and coaching improved.", ok: openXc });
+        } else if (roll < 0.6) {
+          if (n.pct > 0) n.pct = Math.max(0, n.pct - 25);
+          else n.mates = n.mates.map((f, i) => (i === 0 ? f + 4 : f));
+          stat("Happiness", -5);
+          riskCard({ title: "Your scholarship is gone", lead: n.pct > 0 || n.stage === "college" ? "Your rival took the scholarship money you were counting on. The coach says the decision is final." : "Your rival took your place at the top of the lineup. You are outside the top seven.", ok: openXc });
+        }
+      }
+    }
+    if (n.risk.length > 30) n.risk = n.risk.slice(-30);
+  }
   function trainMenu() {
     const n = N();
     if (n.sess <= 0) return info("Extra training", "You are out of sessions this year. Rest.");
@@ -798,6 +897,6 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     document.getElementById("ageBtn").addEventListener("click", () => setTimeout(() => { try { tick(); } catch (e) { warn("tick", e); } }, 700));
     console.log("[xc] loaded");
   }
-  window.FL_XC = { open: () => openXc(), start: startCareer, begin, state: () => N(), on, tick, sim, fit, api: { fmtT, t5, raceT, rankFrom, roster, makeOffers, qual, legacy, chain, LV, SCH, HSC, INV, PROT, NATIONS, N, hsSteps, colSteps, proSteps, playSeason, transition, recruitCheck, proEntry, score } };
+  window.FL_XC = { open: () => openXc(), start: startCareer, begin, state: () => N(), on, tick, sim, fit, riskMenu, api: { fmtT, t5, raceT, rankFrom, roster, makeOffers, qual, legacy, chain, LV, SCH, HSC, INV, PROT, NATIONS, N, hsSteps, colSteps, proSteps, playSeason, transition, recruitCheck, proEntry, score, riskSeason } };
   boot();
 })();

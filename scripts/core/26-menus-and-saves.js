@@ -343,16 +343,21 @@
           const e = getTheme();
           return themeOK(e) ? e : /dark/.test(e) ? "dark" : "light";
         };
+      let xmasMonth = new Date().getMonth();
+      const xmasSync = (e) => {
+        const t = new Date().getMonth();
+        xmasMonth = t;
+        document.documentElement.classList.toggle("xmas-theme", 11 === t && ("light" === e || "dark" === e));
+      };
       let applyTheme = (e) => {
         if (
           (phoneEl.classList.toggle(
             "dark",
-            "dark" === e || "halloween-dark" === e || "christmas-dark" === e || "famous-dark" === e || CUSTOM_THEMES.includes(e),
+            "dark" === e || "halloween-dark" === e || "famous-dark" === e || CUSTOM_THEMES.includes(e),
           ),
           CUSTOM_THEMES.forEach((t) => phoneEl.classList.toggle(t, t === e)),
           phoneEl.classList.toggle("theme-alt", THEME_ALT.includes(e)),
           phoneEl.classList.toggle("gold", "superstar" === e),
-          phoneEl.classList.toggle("christmas", "christmas" === e || "christmas-dark" === e),
           phoneEl.classList.toggle("rainbow", "rainbow" === e),
           phoneEl.classList.toggle("y2018", "2018" === e),
           phoneEl.classList.toggle("famous-theme", "famous" === e || "famous-dark" === e),
@@ -486,8 +491,6 @@
           a("superstar", "star-glowing", "Superstar Mode", "Go superstar", o("superstar")) +
           a("halloween", "ghost", "Halloween Mode", "Go spooky", o("halloween")) +
           a("halloween-dark", "bat", "Halloween Dark Mode", "Go extra spooky", o("halloween-dark")) +
-          a("christmas", "xmas-tree", "Christmas Mode", "Go festive", o("christmas")) +
-          a("christmas-dark", "snowflake", "Christmas Dark Mode", "Go frosty", o("christmas-dark")) +
           a("famous", "star-plain", "Famous Mode", "Live like a star", o("famous")) +
           a("famous-dark", "star-plain", "Famous Dark Mode", "Star of the night", o("famous-dark")) +
           a("rainbow", "../emoji/1f308", "Rainbow Mode", "Go RGB", o("rainbow")) +
@@ -531,12 +534,18 @@
           (sList.scrollTop = 0);
       }
       (applyTheme = (e) => {
-        if ((_applyTheme(e), swapAllIcons(phoneEl), "function" == typeof renderAvatar))
-          try {
-            renderAvatar();
-          } catch {}
+        xmasSync(e),
+          (_applyTheme(e), swapAllIcons(phoneEl), "function" == typeof renderAvatar) &&
+            (() => {
+              try {
+                renderAvatar();
+              } catch {}
+            })();
       }),
         applyTheme(liveTheme()),
+        setInterval(() => {
+          new Date().getMonth() !== xmasMonth && applyTheme(liveTheme());
+        }, 60000),
         document.querySelector(".menu-btn").addEventListener("click", () => {
           state.dead || (play("menu"), openMainMenu());
         });
@@ -1640,7 +1649,9 @@
         return JSON.stringify(walk(root));
       };
       function saveLife() {
-        if (!lifeLive || !state.lifeId || window.blTabInactive || (window.blAccount && window.blAccount.locked)) {
+        // [fix] state.lifeId is the real marker of a live life. lifeLive used to block saves
+        // if an earlier restore failed halfway; a loaded life must still be saveable.
+        if (!state.lifeId || window.blTabInactive || (window.blAccount && window.blAccount.locked)) {
           window.FL_SAVE_ERROR = window.blTabInactive
             ? "inactive"
             : window.blAccount && window.blAccount.locked
@@ -1875,6 +1886,7 @@
           state.bankOpenedAt = null;
           state.bankTx = [];
           state.bankAccts = [];
+          state.offshoreAccts = [];
           state.art = {
             skill: rint(0, 12),
             fame: 0,
@@ -1990,15 +2002,18 @@
         });
       const lookOf = (e) => (e ? { ...e } : null);
       function relationOf(e) {
-        return state.parents.includes(e)
-          ? "parent"
-          : "child" === e.kind
-            ? "child"
-            : "sibling" === e.kind
-              ? "sibling"
-              : (state.lovers || []).includes(e) || e === state.spouse
-                ? "partner"
-                : "other";
+        if (!e) return "other";
+        if (state.parents.includes(e)) return "parent";
+        if ((state.lovers || []).includes(e) || e === state.spouse) return "partner";
+        const k = String(e.kind || "");
+        if ("child" === k) return "child";
+        if ("sibling" === k) return "sibling";
+        if ("halfsibling" === k) return "halfsibling";
+        if (/^(ex)?step(sibling)$/.test(k)) return "stepsibling";
+        if (/^(ex)?step(parent)$/.test(k)) return "stepparent";
+        if (["grandparent", "auntuncle", "nibling"].includes(k)) return k;
+        if (["cousin", "cousinkid"].includes(k)) return "cousin";
+        return "other";
       }
       function switchToPerson(e, t, { died: a = !1 } = {}) {
         const o = state.age,
@@ -2027,6 +2042,13 @@
             notice: null,
             smarts: e.smarts,
             looks: e.looks,
+            // [fix] keep the job and education of the person you switch to
+            job:
+              (e.job && "object" == typeof e.job ? e.job.t : e.job) ||
+              (e.prof && e.prof.job) ||
+              null,
+            edu: e.edu || (e.prof && e.prof.edu) || null,
+            prof: e.prof ? { ...e.prof } : null,
           },
           p = (e, a) => ({
             g: e.g,
@@ -2085,6 +2107,52 @@
           [state.spouse, ...(state.lovers || []), ...(state.exes || [])].forEach(needProf);
           (state.friends || []).forEach(needProf);
         } catch {}
+        // [fix] switching to other relatives (grandparents, aunts/uncles, cousins, nieces/nephews,
+        // half and step siblings, stepparents) used to return "other" and build a generic new life.
+        const kin = (x, extra) => ({
+            g: x.g || x.gender,
+            first: x.first,
+            last: x.last || SURNAME,
+            look: lookOf(x.look),
+            rel: x.rel ?? 65,
+            job: x.job || (x.prof && x.prof.job),
+            edu: x.edu,
+            prof: x.prof ? { ...x.prof } : null,
+            ...(x._g ? { _g: x._g } : {}),
+            ...(x.celeb ? { celeb: { ...x.celeb } } : {}),
+            ...(x.famous ? { famous: { ...x.famous } } : {}),
+            ...(x.dead
+              ? { dead: !0, diedAgo: x.diedAt != null ? Math.max(0, o - x.diedAt) : 0 }
+              : {}),
+            ...extra,
+          }),
+          kinAge = (x) =>
+            null != x.ageOffset
+              ? o + x.ageOffset
+              : null != x.ageAtBirth
+                ? x.ageAtBirth + o
+                : null != x.age
+                  ? x.age
+                  : 30,
+          genKin = (sg, last, extra) => ({
+            g: sg,
+            first: "function" == typeof uname ? uname(sg) : "f" === sg ? "Mary" : "John",
+            last: last || SURNAME,
+            look: "function" == typeof randomLook ? randomLook(sg, 30) : null,
+            rel: 70,
+            ...extra,
+          }),
+          sideOld = (side) =>
+            state.parents.find((p) => ("paternal" === side ? "Father" === p.role : "Mother" === p.role)) ||
+            state.parents[0],
+          gpSide = (side) =>
+            state.family.filter(
+              (x) =>
+                "grandparent" === x.kind &&
+                ("paternal" === side
+                  ? (x.last || SURNAME) === SURNAME
+                  : (x.last || SURNAME) !== SURNAME),
+            );
         t >= 18 &&
           (h.friends = Array.from({ length: rint(3, 6) }, () => {
             const e = chance(0.5) ? "m" : "f",
@@ -2424,9 +2492,8 @@
                 ...(e.celeb ? { celeb: { ...e.celeb } } : {}),
                 ...(e.famous ? { famous: { ...e.famous } } : {}),
               })));
-        } else
-          "partner" === n &&
-            ((h.spouse = {
+        } else if ("partner" === n) {
+            (h.spouse = {
               first: state.first,
               last: SURNAME,
               g: r,
@@ -2453,7 +2520,244 @@
                 ...(e._g ? { _g: e._g } : {}),
                 ...(e.celeb ? { celeb: { ...e.celeb } } : {}),
                 ...(e.famous ? { famous: { ...e.famous } } : {}),
-              }))));
+              })));
+        } else if ("grandparent" === n) {
+          // new life = the grandparent: kids are the old parent (+ aunts on that side), spouse is the other grandparent
+          const last = e.last || SURNAME,
+            side = gpSide("paternal").includes(e)
+              ? "paternal"
+              : gpSide("maternal").includes(e)
+                ? "maternal"
+                : last === SURNAME
+                  ? "paternal"
+                  : "maternal",
+            par = sideOld(side),
+            otherGP =
+              state.family.find((x) => x !== e && "grandparent" === x.kind && (x.last || SURNAME) === last) ||
+              null;
+          h.spouse = otherGP
+            ? kin(otherGP, { age: kinAge(otherGP), married: !0, rel: otherGP.rel ?? 75 })
+            : null;
+          h.kids = [
+            kin(par, {
+              last: SURNAME,
+              age: par.ageAtBirth + o,
+              rel: e.rel ?? 75,
+              otherParent: otherGP ? `${otherGP.first} ${otherGP.last || last}` : "",
+            }),
+            ...state.family
+              .filter((x) => x !== e && "auntuncle" === x.kind && !x.dead && (x.last || SURNAME) === last)
+              .map((x) => kin(x, { age: kinAge(x), rel: x.rel ?? 70 })),
+          ];
+          h.parents = ["m", "f"].map((sg) => {
+            const ab = rint(22, 34),
+              gone = t + ab > 78 && chance(0.75);
+            return genKin(sg, last, {
+              ageAtBirth: ab,
+              rel: rint(60, 85),
+              ...(gone ? { dead: !0, diedAgo: rint(1, Math.max(2, Math.min(20, t + ab - 70))) } : {}),
+            });
+          });
+          h.sibs = Array.from({ length: rint(0, 2) }, () => {
+            const sg = chance(0.5) ? "m" : "f",
+              off = rint(-6, 8);
+            return genKin(sg, last, {
+              off,
+              rel: rint(55, 85),
+              look: "function" == typeof randomLook ? randomLook(sg, Math.max(1, t + off)) : null,
+            });
+          });
+        } else if ("auntuncle" === n) {
+          // new life = an aunt/uncle: parents are the grandparents of that side
+          const last = e.last || SURNAME,
+            side = last === SURNAME ? "paternal" : "maternal",
+            par = sideOld(side),
+            gps = gpSide(side)
+              .slice(0, 2)
+              .map((x) => kin(x, { ageAtBirth: Math.max(16, kinAge(x) - t), rel: x.rel ?? 65 }));
+          ["m", "f"].forEach((sg) => {
+            if (gps.length >= 2 || gps.some((x) => x.g === sg)) return;
+            const base = gps.length ? gps[0].ageAtBirth : rint(24, 36);
+            gps.push(genKin(sg, last, { ageAtBirth: Math.max(16, base + rint(-5, 5)), rel: rint(60, 85) }));
+          });
+          h.parents = gps;
+          h.sibs = [kin(par, { last: SURNAME, off: par.ageAtBirth + o - t, rel: e.rel ?? 65 })];
+          state.family
+            .filter((x) => x !== e && "auntuncle" === x.kind && !x.dead && (x.last || SURNAME) === last)
+            .forEach((x) => h.sibs.push(kin(x, { off: kinAge(x) - t, rel: x.rel ?? 55 })));
+          h.nibs = [
+            kin({ g: r, first: state.first, last: SURNAME, look: i, rel: e.rel ?? 75 }, {
+              age: o,
+              otherParent: state.spouse ? `${state.spouse.first} ${state.spouse.last}` : "",
+            }),
+            ...state.family
+              .filter((x) => x !== e && "sibling" === x.kind && !x.dead)
+              .map((x) => kin(x, { age: kinAge(x), rel: x.rel ?? 60 })),
+          ];
+        } else if ("halfsibling" === n) {
+          // new life = a half-sibling: one shared parent + their other partner
+          const of = e.of || ((e.last || SURNAME) === SURNAME ? "Father" : "Mother"),
+            shared = state.parents.find((p) => p.role === of) || state.parents[0],
+            sharedAge = shared.ageAtBirth + o,
+            sharedAb = Math.max(16, sharedAge - t),
+            step = state.family.find((x) => x !== e && "stepparent" === x.kind && x.of === of) || null;
+          h.parents = [
+            kin(shared, { last: SURNAME, ageAtBirth: sharedAb, rel: 85 }),
+            step
+              ? kin(step, { ageAtBirth: Math.max(16, kinAge(step) - t), rel: 70 })
+              : genKin("f" === shared.gender ? "m" : "f", e.last || SURNAME, {
+                  ageAtBirth: Math.max(16, sharedAb + rint(-4, 6)),
+                  rel: 70,
+                }),
+          ];
+          h.sibs = [
+            kin({ g: r, first: state.first, last: SURNAME, look: i, rel: e.rel ?? 70 }, { off: o - t }),
+            ...state.family
+              .filter(
+                (x) =>
+                  x !== e &&
+                  !x.dead &&
+                  ("sibling" === x.kind || ("halfsibling" === x.kind && (x.of || of) === of)),
+              )
+              .map((x) => kin(x, { off: kinAge(x) - t, rel: x.rel ?? 60 })),
+          ];
+          h.grand = gpSide("Father" === of ? "paternal" : "maternal").map((x) =>
+            kin(x, { age: kinAge(x), rel: x.rel ?? 60 }),
+          );
+        } else if ("stepsibling" === n) {
+          // new life = a step-sibling: child of the stepparent, not of your parent
+          const of = e.of || "Father",
+            last = e.last || SURNAME,
+            step =
+              state.family.find((x) => x !== e && /stepparent$/.test(x.kind || "") && x.of === of) ||
+              state.family.find((x) => x !== e && /stepparent$/.test(x.kind || "") && (x.last || "") === last) ||
+              null,
+            ownG = step ? step.g || step.gender || "m" : chance(0.5) ? "m" : "f",
+            ownAb = step ? Math.max(16, kinAge(step) - t) : rint(24, 36),
+            ownLast = step ? step.last || last : last;
+          h.parents = [
+            step ? kin(step, { last: ownLast, ageAtBirth: ownAb, rel: 80 }) : genKin(ownG, ownLast, { ageAtBirth: ownAb, rel: 80 }),
+            genKin("m" === ownG ? "f" : "m", ownLast, {
+              ageAtBirth: Math.max(16, ownAb + rint(-4, 6)),
+              rel: 70,
+            }),
+          ];
+          h.sibs = state.family
+            .filter(
+              (x) =>
+                x !== e &&
+                !x.dead &&
+                ((/^(?:ex)?stepsibling$/.test(x.kind || "") &&
+                  (x.of || "Father") === of &&
+                  (x.last || ownLast) === ownLast) ||
+                  ("halfsibling" === x.kind && (x.of || of) === of)),
+            )
+            .map((x) => kin(x, { off: kinAge(x) - t, rel: x.rel ?? 55 }));
+        } else if ("stepparent" === n) {
+          // new life = the stepparent: spouse is the old parent, kids are the stepsiblings
+          const of = e.of || "Father",
+            par = state.parents.find((p) => p.role === of) || state.parents[0],
+            last = e.last || SURNAME;
+          h.parents = ["m", "f"].map((sg) => genKin(sg, last, { ageAtBirth: rint(22, 34), rel: rint(55, 80) }));
+          h.spouse = kin(par, {
+            last: SURNAME,
+            age: par.ageAtBirth + o,
+            married: !/^ex/.test(e.kind || ""),
+            rel: e.rel ?? 60,
+          });
+          h.kids = state.family
+            .filter(
+              (x) =>
+                x !== e &&
+                /^(?:ex)?stepsibling$/.test(x.kind || "") &&
+                (x.of || "Father") === of &&
+                (x.last || last) === last,
+            )
+            .map((x) => kin(x, { age: kinAge(x), rel: x.rel ?? 60 }));
+        } else if ("cousin" === n) {
+          // new life = a cousin: the aunt/uncle with the same surname is the parent when there is one
+          const last = e.last || SURNAME,
+            parentAunt =
+              ("cousinkid" === e.kind
+                ? state.family.find((x) => x !== e && "cousin" === x.kind && (x.last || SURNAME) === last)
+                : null) ||
+              state.family.find((x) => x !== e && "auntuncle" === x.kind && (x.last || SURNAME) === last) ||
+              null,
+            gps = state.family.filter((x) => "grandparent" === x.kind && (x.last || SURNAME) === last);
+          if (parentAunt) {
+            const ab = Math.max(16, kinAge(parentAunt) - t);
+            h.parents = [
+              kin(parentAunt, { ageAtBirth: ab, rel: 80 }),
+              genKin("f" === (parentAunt.g || parentAunt.gender) ? "m" : "f", last, {
+                ageAtBirth: Math.max(16, ab + rint(-4, 6)),
+                rel: 75,
+              }),
+            ];
+          } else {
+            h.parents = ["m", "f"].map((sg) => genKin(sg, last, { ageAtBirth: rint(22, 34), rel: rint(60, 85) }));
+          }
+          h.grand = gps.map((x) => kin(x, { age: kinAge(x), rel: x.rel ?? 55 }));
+          const side = last === SURNAME || gpSide("paternal").some((x) => x.last === last) ? "paternal" : "maternal",
+            oldPar = sideOld(side);
+          h.aunts = [
+            kin(oldPar, { last: SURNAME, age: oldPar.ageAtBirth + o, rel: 65 }),
+            ...state.family
+              .filter(
+                (x) =>
+                  x !== e && x !== parentAunt && "auntuncle" === x.kind && !x.dead && (x.last || SURNAME) === last,
+              )
+              .map((x) => kin(x, { age: kinAge(x), rel: x.rel ?? 55 })),
+          ];
+          h.cousins = [
+            kin({ g: r, first: state.first, last: SURNAME, look: i, rel: e.rel ?? 70 }, { age: o }),
+            ...state.family.filter((x) => "sibling" === x.kind && !x.dead).map((x) => kin(x, { age: kinAge(x) })),
+          ];
+        } else if ("nibling" === n) {
+          // new life = a niece/nephew: parent is the old sibling, grandparents are the old parents
+          const last = e.last || SURNAME,
+            parentOf =
+              state.family.find((x) => x !== e && `${x.first} ${x.last}` === e.parentOf && /sibling$/.test(x.kind || "")) ||
+              state.family.find((x) => x !== e && !x.dead && /sibling$/.test(x.kind || "") && (x.last || SURNAME) === last) ||
+              state.family.find((x) => x !== e && !x.dead && /sibling$/.test(x.kind || "")) ||
+              null;
+          if (parentOf) {
+            const ab = Math.max(16, kinAge(parentOf) - t);
+            h.parents = [
+              kin(parentOf, { ageAtBirth: ab, rel: 85 }),
+              genKin("f" === (parentOf.g || parentOf.gender) ? "m" : "f", last, {
+                ageAtBirth: Math.max(16, ab + rint(-4, 6)),
+                rel: 75,
+              }),
+            ];
+          } else {
+            h.parents = ["m", "f"].map((sg) => genKin(sg, last, { ageAtBirth: rint(22, 34), rel: rint(60, 85) }));
+          }
+          const halfOf = parentOf && "halfsibling" === (parentOf.kind || "") ? parentOf.of || null : null;
+          h.grand = state.parents
+            .filter((x) => !halfOf || x.role === halfOf)
+            .map((x) => kin(x, { last: SURNAME, age: x.ageAtBirth + o, rel: 65 }));
+          h.aunts = [
+            kin({ g: r, first: state.first, last: SURNAME, look: i, rel: e.rel ?? 75 }, { age: o }),
+            ...state.family
+              .filter((x) => x !== e && x !== parentOf && !x.dead && /sibling$/.test(x.kind || ""))
+              .map((x) => kin(x, { age: kinAge(x), rel: x.rel ?? 60 })),
+          ];
+          h.cousins = [
+            ...state.family.filter((x) => "child" === x.kind && !x.dead).map((x) => kin(x, { age: kinAge(x) })),
+            ...state.family
+              .filter((x) => x !== e && "nibling" === x.kind && !x.dead)
+              .map((x) => kin(x, { age: kinAge(x) })),
+          ];
+          h.sibs = state.family
+            .filter(
+              (x) =>
+                x !== e &&
+                !x.dead &&
+                "nibling" === x.kind &&
+                (e.parentOf ? x.parentOf === e.parentOf : (x.last || SURNAME) === last),
+            )
+            .map((x) => kin(x, { off: kinAge(x) - t, rel: x.rel ?? 60 }));
+        }
         if (t >= 18 && !a)
           try {
             h.money = Math.max(0, Math.round(profileOf(e, t).money || e.money || 0));
@@ -2620,10 +2924,17 @@
             child: "f" === c ? "daughter" : "son",
             sibling: "f" === c ? "sister" : "brother",
             partner: e.married ? ("f" === c ? "wife" : "husband") : "partner",
+            grandparent: "f" === c ? "grandmother" : "grandfather",
+            auntuncle: "f" === c ? "aunt" : "uncle",
+            cousin: "cousin",
+            nibling: "f" === c ? "niece" : "nephew",
+            halfsibling: "f" === c ? "half-sister" : "half-brother",
+            stepsibling: "f" === c ? "stepsister" : "stepbrother",
+            stepparent: "f" === c ? "stepmother" : "stepfather",
           }[n];
           (h.intro = [
             t
-              ? `I switched lives from ${s}, my ${{ parent: "f" === c ? "daughter" : "son", child: "f" === r ? "mother" : "father", sibling: "f" === r ? "sister" : "brother", partner: e.married ? ("f" === r ? "wife" : "husband") : "partner" }[n]}.`
+              ? `I switched lives from ${s}, my ${{ parent: "f" === c ? "daughter" : "son", child: "f" === r ? "mother" : "father", sibling: "f" === r ? "sister" : "brother", partner: e.married ? ("f" === r ? "wife" : "husband") : "partner", grandparent: "f" === r ? "granddaughter" : "grandson", auntuncle: "f" === r ? "niece" : "nephew", cousin: "cousin", nibling: "f" === r ? "aunt" : "uncle", halfsibling: "f" === r ? "half-sister" : "half-brother", stepsibling: "f" === r ? "stepsister" : "stepbrother", stepparent: "f" === r ? "stepdaughter" : "stepson" }[n]}.`
               : "I'm living a brand new life.",
           ]),
             (h.notice = [
@@ -2651,8 +2962,41 @@
             ] || "Straight",
         };
         lifeLoading(() => {
-          const n = () => orderNewLife(w);
-          saveLife().then(n, n);
+          // [fix] saveLife() resolves false when the save fails; switch only if the old life was saved.
+          const go = () => orderNewLife(w),
+            stay = (why) => {
+              const err = window.FL_SAVE_ERROR;
+              notice(
+                "Not Saved",
+                "inactive" === err
+                  ? "This tab is paused because the game is open in another tab, so the switch was cancelled."
+                  : "locked" === err
+                    ? "The game is locked, so the switch was cancelled. Unlock it and try again."
+                    : "This life couldn't be saved, so the switch was cancelled. Your browser may block site storage (private mode), IndexedDB may be disabled, or storage is full." +
+                      (window.FL_SAVE_ERROR_MSG ? ` (${window.FL_SAVE_ERROR_MSG})` : ""),
+                null,
+                !0,
+              );
+              console.warn("[switch] save failed, switch cancelled:", why || err || "error");
+            };
+          saveLife().then(
+            (ok) => {
+              if (ok) return go();
+              // the old life is dead already: continuing as the heir must not get stuck
+              if (a) {
+                console.warn("[switch] save failed before continuing as heir:", window.FL_SAVE_ERROR || "error");
+                return go();
+              }
+              stay(window.FL_SAVE_ERROR || "save returned false");
+            },
+            (err) => {
+              if (a) {
+                console.warn("[switch] save failed before continuing as heir:", err);
+                return go();
+              }
+              stay(err);
+            },
+          );
         });
       }
       function pastLifeOf(e) {

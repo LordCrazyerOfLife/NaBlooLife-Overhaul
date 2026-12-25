@@ -135,7 +135,7 @@ que el usuario diga "es mio" no cuenta.
       ".cu-f input,.cu-f select{width:100%;box-sizing:border-box;padding:10px 11px;border:1px solid rgba(128,128,128,.5);border-radius:10px;font:inherit;font-size:16px;background:rgba(128,128,128,.1);color:#222}" +
       ".phone.dark .cu-f input,.phone.dark .cu-f select{color:#eceef1;background:#1a1b1e}" +
       ".cu-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}" +
-      "#sList .row.cu-save{justify-content:center;height:56px;background:var(--green);border-bottom-color:var(--green-dark)}" +
+      "#sList .row.cu-save{justify-content:center;height:auto;min-height:56px;background:var(--green);border-bottom-color:var(--green-dark)}" +
       "#sList .row.cu-save .t{flex:none;padding:0;text-align:center}" +
       "#sList .row.cu-save .t b{color:#fff}" +
       ".phone.dark #sList .row.cu-save .t b{color:#fff}" +

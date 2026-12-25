@@ -10,6 +10,45 @@
   // id unico, date YYYY-MM-DD, title, icon (ruta bajo unsorted/), items: lineas "NEW:", "FIX:" o "CHANGE:"
   const UPDATES = [
     {
+      id: "2026-12-25-risk-moves-hotel-empire-and-investor-hub", date: "2026-12-25", title: "Risky Moves, Hotel & Resort Empire and Investor Hub", icon: "emoji/1f575-fe0f.png",
+      items: [
+        "NEW: Hotel & Resort Empire content pack. Found a hotel company, buy hotels for sale, connect buildings from Land & Development, set room rates, services and staff, handle yearly events, compete with rival chains and grow into a global brand. Find it in Activities > Business.",
+        "NEW: Investor Hub inside Wall Street. Pick a portfolio strategy (Conservative, Balanced, Growth, Aggressive), see analyst ratings, build company influence and use the boardroom, face corporate scandals, keep insider relationships, run your own investment fund, follow economic cycles and leave a financial legacy.",
+        "NEW: Risky Moves in Land & Development, Indie Artist, Model, Horse Farm, Cross Country, Astronaut and Investor Hub. Take a fast gain now and face a possible consequence next year: bribed permits, lawsuits, designer vetoes, copied designs, injured racers, overtraining, protocol leaks and more.",
+        "NEW: Haggle slider to negotiate prices for zoo land, horse farms and hotel purchases.",
+        "CHANGE: Boxing and MMA are part of Combat Sports now. Fighter is no longer a duplicate row in the careers list or Global Search; the Combat Sports screen opens it from the sport picker.",
+        "CHANGE: Track & Field explains that you can run up to three events and change them later. Director, NBA, Special Life and Crime Life cards use the new row layout.",
+        "FIX: Duplicating or exporting a saved life in Settings Hub no longer fails on circular family links. Exported JSON is safe to import again.",
+        "FIX: Crime Life shared events only happen to adult members of a criminal organization, never to babies or children.",
+      ],
+    },
+    {
+      id: "2026-12-25-taxes-offshore-saves-log-money-and-ui", date: "2026-12-25", title: "Country taxes, offshore accounts, saves and money fixes", icon: "emoji/1f3e6.png",
+      items: [
+        "NEW: Modern country tax profiles. Denmark has high brackets (top rate 56%), Monaco and the UAE have 0% income tax, and the rest of the countries use their own top rate, contributions, deduction and credit. Taxes screens show your country profile and top rate.",
+        "NEW: Offshore bank accounts in Assets > Bank. Open an account in one of 10 tax havens, move money in and out and close the account. Offshore money is not taxed, does not count in declared wealth and is safe from hackers. A large balance or a criminal record can trigger a yearly tax authority audit with choices to settle, fight in court or refuse.",
+        "FIX: Saving works again after a life is restored. If a save lost its life ID, the game repairs it from the saved record. Switching lives is cancelled when the current life cannot be saved.",
+        "FIX: The yearly log always receives new entries. An empty or damaged log now creates the current year block instead of failing silently.",
+        "FIX: The balance on the top bar shows spendable money. Savings accounts are shown in the bank and in the tax summary, so the amount you see matches what shopping can use.",
+        "FIX: Switching to a grandparent, aunt or uncle, cousin, half or step sibling, stepparent or niece or nephew now builds the correct family tree. The chosen person keeps their job and education.",
+        "FIX: NPCs without their own look no longer copy the player's face. The chimera trait is only inherited from a parent who has it. A pregnancy is recorded as soon as it is detected, so the baby is born even if the Pregnancy card never appears.",
+        "FIX: The tutorial only shows on the first life. Country travel (Visit a Country) keeps your home, job and residence while you are away.",
+        "CHANGE: December now turns on the festive red and gold theme automatically. Christmas Mode and Christmas Dark Mode were removed from the theme list.",
+        "CHANGE: Long screen titles no longer touch the back and search buttons. Rows grow with their text and lists have room at the bottom for floating buttons.",
+      ],
+    },
+    {
+      id: "2026-12-25-android-launcher-mod-loader-and-performance", date: "2026-12-25", title: "Android launcher, mod loader and smoother minigames", icon: "emoji/1f4f1.png",
+      items: [
+        "NEW: Android launcher (app version 2.1.0). It loads from nabloolife.com/launcher, keeps a cached copy and a packaged fallback, checks for updates and still opens when you are offline.",
+        "NEW: Weapon mods editor (weapon-mod-editor.html) and weapon-mods.js to place attachments on weapon images with anchors and masks.",
+        "FIX: Mod Loader switches that use several flags now work. Family Pack, Military Expanded and Extended Hairstyles can be turned on and off again.",
+        "CHANGE: Mod from a file now has a visible Choose a .js file button, with no file type filter that hides .js files on Android or iOS.",
+        "CHANGE: Smoother minigames. Football penalty, basketball shot, drift, track, horse racing and the shooter now reuse cached sprites and backgrounds, lower resolution on weaker devices, and stop drawing while a popup is open or the tab is hidden.",
+        "CHANGE: The sports hub, Combat Sports, the zoo and other menus use cleaner cards and menus. The global search has one Fighter entry inside Combat Sports.",
+      ],
+    },
+    {
       id: "2026-12-23-switch-lives-mods-and-social-fixes", date: "2026-12-23", title: "Switch Lives, mods and social fixes", icon: "emoji/1f527.png",
       items: [
         "FIX: Switching lives no longer changes your dad's hair color, skin color or job. Looks, jobs and family data stay the same.",

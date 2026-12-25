@@ -1,0 +1,4437 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weapon Mods — Editor de anclas</title>
+<style>
+:root{color-scheme:dark;--bg:#0f1115;--panel:#171b22;--panel2:#1d222b;--line:#2a313c;--txt:#e8edf4;--dim:#93a0b4;--acc:#ffcc4d;--ok:#5ddc88;--warn:#ffb454;--bad:#ff6b5e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.45 system-ui,Segoe UI,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:#12151b;position:sticky;top:0;z-index:5}
+header h1{font-size:15px;margin:0 12px 0 0}
+header .sp{flex:1}
+button,.btn{background:#232a34;color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer;font:inherit}
+button:hover,.btn:hover{background:#303a48}
+button.primary{background:#3a2f12;border-color:#6b5417;color:var(--acc)}
+button:disabled{opacity:.45;cursor:default}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;padding:14px;max-width:1500px;margin:auto;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:12px 0 6px}
+h2:first-child{margin-top:0}
+.wlist{display:flex;flex-direction:column;gap:6px}
+.wrow{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 9px;border-radius:9px;border:1px solid var(--line);background:var(--panel2)}
+.wrow.sel{border-color:var(--acc);background:#242018}
+.wrow .id{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.badge{font:11px ui-monospace,Consolas,monospace;padding:1px 6px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.b-ok{color:var(--ok);border-color:#27593a}.b-warn{color:var(--warn);border-color:#6b4c1c}.b-bad{color:var(--bad);border-color:#6b2a24}.b-dim{color:var(--dim)}
+.slotrow{display:flex;align-items:center;gap:7px;width:100%;text-align:left;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);margin-bottom:5px}
+.slotrow.sel{border-color:var(--acc);background:#242018}
+.slotrow .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.slotrow .nm{flex:1;min-width:0}
+.slotrow .cn{font:11px ui-monospace,Consolas,monospace;color:var(--dim)}
+.slotrow .mini{font-size:10px;padding:2px 6px;border-radius:6px;background:#232a34;border:1px solid var(--line);color:var(--dim)}
+.stage{display:grid;justify-items:center;gap:10px}
+canvas#cv{width:100%;height:auto;max-width:980px;border-radius:10px;background-color:#20242c;background-image:linear-gradient(45deg,#292e37 25%,transparent 25%),linear-gradient(-45deg,#292e37 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#292e37 75%),linear-gradient(-45deg,transparent 75%,#292e37 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;touch-action:none;cursor:crosshair;display:block}
+.hint{font-size:11px;color:var(--dim)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.box{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 10px}
+.box h3{margin:0 0 6px;font-size:12px}
+label.ln{display:flex;align-items:center;gap:8px;margin:6px 0}
+label.ln span{color:var(--dim);width:88px;flex:none;font-size:12px}
+label.ln input[type=range]{flex:1;min-width:0}
+input[type=number],select{background:#0d1015;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font:12px ui-monospace,Consolas,monospace;min-width:0}
+input[type=number]{width:72px}
+select{font-family:inherit;width:100%}
+.chk{display:flex;align-items:center;gap:7px;margin:6px 0}
+.baked-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.baked-tags label{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--dim);background:#141821;border:1px solid var(--line);padding:2px 7px;border-radius:99px}
+.warn{background:#2a2112;border:1px solid #6b4c1c;color:#ffd58a;border-radius:8px;padding:7px 9px;font-size:12px;margin:6px 0}
+.formula{font:11px ui-monospace,Consolas,monospace;color:var(--dim);margin-top:6px}
+#itemCv{border-radius:8px;background-color:#20242c;background-image:linear-gradient(45deg,#292e37 25%,transparent 25%),linear-gradient(-45deg,#292e37 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#292e37 75%),linear-gradient(-45deg,transparent 75%,#292e37 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;touch-action:none;cursor:crosshair}
+#msg{font-size:12px;color:var(--dim);min-height:18px;margin-top:4px}
+.foot{font-size:11px;color:var(--dim);padding:0 14px 16px;max-width:1500px;margin:auto}
+@media(max-width:860px){.app{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Weapon Mods · Editor de anclas</h1>
+  <button id="expA" class="primary">Exportar weapon-anchors.json</button>
+  <button id="expT">Exportar attachments.json</button>
+  <label class="btn">Importar anclas<input id="impA" type="file" accept=".json" hidden></label>
+  <label class="btn">Importar accesorios<input id="impT" type="file" accept=".json" hidden></label>
+  <label class="btn" title="Aplica una propuesta nueva de anclas sin pisar las marcadas como aprobadas">Re-aplicar propuesta<input id="impFresh" type="file" accept=".json" hidden></label>
+  <span class="sp"></span>
+  <button id="reset">Restablecer</button>
+</header>
+
+<div class="app">
+  <aside class="panel">
+    <h2>Armas (confianza baja primero)</h2>
+    <div id="weaponList" class="wlist"></div>
+
+    <h2>Slots del arma (confianza baja primero)</h2>
+    <div id="slotList"></div>
+
+    <h2>Ajustes del arma</h2>
+    <div id="weaponCtl"></div>
+    <div id="msg"></div>
+  </aside>
+
+  <main class="panel stage">
+    <canvas id="cv" width="10" height="10"></canvas>
+    <div class="hint">Arrastra los marcadores de ancla sobre el arma. Si un accesorio está equipado, también puedes arrastrarlo a él. Un ancla aprobada queda bloqueada hasta desmarcarla.</div>
+    <div id="slotCtl" class="ctl" style="width:100%"></div>
+  </main>
+</div>
+<div class="foot">
+  Datos: <code>weapon-anchors.json</code> (un punto por slot en píxeles del PNG original del arma) y <code>attachments.json</code> (specs por slot + ancla de cada accesorio).
+  Fórmula: <code>pos = anclaArma − anclaAccesorio × scale</code>; <code>scale = weapon.scale × item.scale × multiplicador visual</code> (<code>slots[slot].visualScale[categoría] × items[item].visualScale</code>).
+</div>
+
+<script src="weapon-mods.js"></script>
+<script type="application/json" id="seed-anchors">{
+  "glock01": {
+    "png": "guns/glock/glock01.png",
+    "category": "pistol",
+    "size": [
+      262,
+      174
+    ],
+    "scale": 1.0,
+    "realMm": 204,
+    "realSource": "Glock 17: 204 mm (8.03 in) — Glock Buyer's Guide 2018 (us.glock.com)",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 80,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 43,
+      "y": 170,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 16,
+      "y": 27,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock02": {
+    "png": "guns/glock/glock02.png",
+    "category": "pistol",
+    "size": [
+      251,
+      167
+    ],
+    "scale": 1.056,
+    "realMm": 185,
+    "realSource": "Glock 19 Gen4: 185 mm (7.28 in) — us.glock.com/en/products/law-enforcement/pistols/g19-gen4",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 77,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 43,
+      "y": 159,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 14,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock03": {
+    "png": "guns/glock/glock03.png",
+    "category": "pistol",
+    "size": [
+      229,
+      143
+    ],
+    "scale": 1.094,
+    "realMm": 163,
+    "realSource": "Glock 26: 163 mm (6.42 in) — us.glock.com G26 Gen5 specs",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 70,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 41,
+      "y": 133,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 8,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock04": {
+    "png": "guns/glock/glock04.png",
+    "category": "pistol",
+    "size": [
+      228,
+      154
+    ],
+    "scale": 1.117,
+    "realMm": 159,
+    "realSource": "Glock 43: 159 mm (6.26 in) — us.glock.com G43 specs",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 70,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 35,
+      "y": 144,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 9,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock05": {
+    "png": "guns/glock/glock05.png",
+    "category": "pistol",
+    "size": [
+      277,
+      163
+    ],
+    "scale": 0.972,
+    "realMm": 222,
+    "realSource": "Glock 34 Gen4: 222 mm (8.74 in) — us.glock.com G34 Gen4 specs",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 79,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 41,
+      "y": 160,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 15,
+      "y": 28,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock06": {
+    "png": "guns/glock/glock06.png",
+    "category": "pistol",
+    "size": [
+      252,
+      175
+    ],
+    "scale": 1.038,
+    "realMm": 189,
+    "realSource": "Glock 19X: 189 mm (7.44 in) — us.glock.com 19X specs",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 77,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 47,
+      "y": 168,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 16,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock07": {
+    "png": "guns/glock/glock07.png",
+    "category": "pistol",
+    "size": [
+      252,
+      173
+    ],
+    "scale": 1.049,
+    "realMm": 187,
+    "realSource": "Glock 19: 187 mm (7.36 in) — us.glock.com G19 specs",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 77,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 43,
+      "y": 171,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 16,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock08": {
+    "png": "guns/glock/glock08.png",
+    "category": "pistol",
+    "size": [
+      269,
+      176
+    ],
+    "scale": 1.037,
+    "realMm": 202,
+    "realSource": "Glock 17 Gen5: 202 mm (7.95 in) — us.glock.com G17 Gen5 specs",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 82,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 44,
+      "y": 173,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 16,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock09": {
+    "png": "guns/glock/glock09.png",
+    "category": "pistol",
+    "size": [
+      261,
+      170
+    ],
+    "scale": 1.087,
+    "realMm": 187,
+    "realSource": "Glock 19: 187 mm (7.36 in) — us.glock.com G19 specs (base del sprite; sin dato propio del acabado)",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 80,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 43,
+      "y": 162,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 16,
+      "y": 28,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock10": {
+    "png": "guns/glock/glock10.png",
+    "category": "pistol",
+    "size": [
+      261,
+      200
+    ],
+    "scale": 0.996,
+    "realMm": 204,
+    "realSource": "Glock 17: 204 mm (8.03 in) — Glock Buyer's Guide 2018 (sin dato propio de la mira)",
+    "stockState": "none",
+    "baked": [
+      "optic"
+    ],
+    "optic": {
+      "x": 83,
+      "y": 31,
+      "rot": 0,
+      "confidence": 0.7,
+      "note": "mira ya dibujada en el PNG base (baked); el ancla marca su montaje"
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 45,
+      "y": 196,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 18,
+      "y": 51,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock11": {
+    "png": "guns/glock/glock11.png",
+    "category": "pistol",
+    "size": [
+      253,
+      170
+    ],
+    "scale": 1.053,
+    "realMm": 187,
+    "realSource": "Glock 19: 187 mm (7.36 in) — us.glock.com G19 specs (base del sprite; sin dato propio del acabado)",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 77,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 42,
+      "y": 161,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 13,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock12": {
+    "png": "guns/glock/glock12.png",
+    "category": "pistol",
+    "size": [
+      221,
+      151
+    ],
+    "scale": 1.14,
+    "realMm": 151,
+    "realSource": "Glock 42: 151 mm (5.94 in) — us.glock.com G42 specs",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 67,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 34,
+      "y": 141,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 9,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "m1911": {
+    "png": "guns/pistols/m1911.png",
+    "category": "pistol",
+    "size": [
+      252,
+      164
+    ],
+    "scale": 0.909,
+    "realMm": 216,
+    "realSource": "M1911 (Colt Government): 216 mm (8.5 in) — ficha Colt / Wikipedia M1911",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 80,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 45,
+      "y": 160,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "m1911w": {
+    "png": "guns/pistols/m1911w.png",
+    "category": "pistol",
+    "size": [
+      270,
+      174
+    ],
+    "scale": 0.974,
+    "realMm": 216,
+    "realSource": "M1911 (Colt Government): 216 mm (8.5 in) — ficha Colt / Wikipedia M1911",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 86,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 48,
+      "y": 169,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "m1911c": {
+    "png": "guns/pistols/m1911c.png",
+    "category": "pistol",
+    "size": [
+      260,
+      169
+    ],
+    "scale": 0.937,
+    "realMm": 216,
+    "realSource": "M1911 (Colt Government): 216 mm (8.5 in) — ficha Colt / Wikipedia M1911",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 83,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 45,
+      "y": 163,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "b92": {
+    "png": "guns/pistols/b92.png",
+    "category": "pistol",
+    "size": [
+      227,
+      150
+    ],
+    "scale": 0.815,
+    "realMm": 217,
+    "realSource": "Beretta 92FS: 217 mm (8.54 in) — ficha Beretta / GunSpec.io",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 77,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 22,
+      "y": 147,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "b92b": {
+    "png": "guns/pistols/b92b.png",
+    "category": "pistol",
+    "size": [
+      269,
+      177
+    ],
+    "scale": 0.965,
+    "realMm": 217,
+    "realSource": "Beretta 92FS: 217 mm (8.54 in) — ficha Beretta / GunSpec.io",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 81,
+      "y": 10,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 49,
+      "y": 174,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "b92c": {
+    "png": "guns/pistols/b92c.png",
+    "category": "pistol",
+    "size": [
+      264,
+      170
+    ],
+    "scale": 0.947,
+    "realMm": 217,
+    "realSource": "Beretta 92FS: 217 mm (8.54 in) — ficha Beretta / GunSpec.io",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 79,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 46,
+      "y": 167,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "deagle": {
+    "png": "guns/pistols/deagle.png",
+    "category": "pistol",
+    "size": [
+      280,
+      176
+    ],
+    "scale": 0.799,
+    "realMm": 273,
+    "realSource": "Desert Eagle Mark XIX (cañón 6 in): 273 mm (10.75 in) — Magnum Research / GunSpec.io",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 84,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 58,
+      "y": 173,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "p08": {
+    "png": "guns/pistols/p08.png",
+    "category": "pistol",
+    "size": [
+      267,
+      168
+    ],
+    "scale": 0.937,
+    "realMm": 222,
+    "realSource": "Luger P08 (cañón 4 in): 222 mm (8.75 in) — Wikipedia Luger P08",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 82,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 35,
+      "y": 163,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "c96": {
+    "png": "guns/pistols/c96.png",
+    "category": "pistol",
+    "size": [
+      278,
+      168
+    ],
+    "scale": 0.752,
+    "realMm": 288,
+    "realSource": "Mauser C96 (cañón 140 mm): 288 mm (11.3 in) — Wikipedia Mauser C96",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 76,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 25,
+      "y": 165,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "ppk": {
+    "png": "guns/pistols/ppk.png",
+    "category": "pistol",
+    "size": [
+      230,
+      172
+    ],
+    "scale": 1.156,
+    "realMm": 155,
+    "realSource": "Walther PPK: 155 mm (6.1 in) — ficha Walther / Wikipedia Walther PP",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 70,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 58,
+      "y": 167,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "cz75": {
+    "png": "guns/pistols/cz75.png",
+    "category": "pistol",
+    "size": [
+      251,
+      169
+    ],
+    "scale": 0.949,
+    "realMm": 206,
+    "realSource": "CZ 75 B: 206 mm (8.11 in) — manual CZ 75 / czub.cz",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 75,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 41,
+      "y": 166,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "p226": {
+    "png": "guns/pistols/p226.png",
+    "category": "pistol",
+    "size": [
+      272,
+      196
+    ],
+    "scale": 1.081,
+    "realMm": 196,
+    "realSource": "SIG Sauer P226: 196 mm (7.7 in) — catálogo SIG Sauer 2019",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 82,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 44,
+      "y": 193,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "usp": {
+    "png": "guns/pistols/usp.png",
+    "category": "pistol",
+    "size": [
+      264,
+      202
+    ],
+    "scale": 1.06,
+    "realMm": 194,
+    "realSource": "HK USP (full size): 194 mm (7.64 in) — manual HK USP",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 79,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 57,
+      "y": 197,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "mak": {
+    "png": "guns/pistols/mak.png",
+    "category": "pistol",
+    "size": [
+      249,
+      198
+    ],
+    "scale": 1.205,
+    "realMm": 161,
+    "realSource": "Makarov PM: 161 mm (6.34 in) — Shephard Infantry Equipment Handbook 2018",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 75,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 43,
+      "y": 194,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "python": {
+    "png": "guns/pistols/python.png",
+    "category": "pistol",
+    "size": [
+      281,
+      156
+    ],
+    "scale": 0.749,
+    "realMm": 292.1,
+    "realSource": "Colt Python 6' (cañón 6 in): 11.5 in = 292.1 mm — manual Colt Python 2020",
+    "stockState": "none",
+    "baked": [
+      "optic"
+    ],
+    "optic": null,
+    "grip": null,
+    "stock": null,
+    "mag": null,
+    "backplate": null
+  },
+  "magnum": {
+    "png": "guns/pistols/magnum.png",
+    "category": "pistol",
+    "size": [
+      224,
+      136
+    ],
+    "scale": 0.719,
+    "realMm": 242.8,
+    "realSource": "Revólver .357 genérico; representante S&W Model 686 4' (cañón 4 in): 9.56 in = 242.8 mm — catálogo S&W 2006",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 118,
+      "y": 10,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": null,
+    "backplate": null
+  },
+  "snub": {
+    "png": "guns/pistols/snub.png",
+    "category": "pistol",
+    "size": [
+      257,
+      185
+    ],
+    "scale": 1.267,
+    "realMm": 158.0,
+    "realSource": "Snub-nose .38 genérico; representante S&W Model 36 (cañón 2 in): 6.22 in = 158 mm — Wikipedia / GunSpec.io",
+    "stockState": "none",
+    "baked": [
+      "optic"
+    ],
+    "optic": null,
+    "grip": null,
+    "stock": null,
+    "mag": null,
+    "backplate": null
+  },
+  "pump": {
+    "png": "guns/rifles/pump.png",
+    "category": "shotgun",
+    "size": [
+      264,
+      75
+    ],
+    "scale": 0.21,
+    "realMm": 977.9,
+    "realSource": "Pump shotgun genérica; representante Remington 870 Express Tactical (cañón 18.5 in): 38.5 in = 977.9 mm — ficha Sportsman's Warehouse",
+    "stockState": "extended",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "optic": {
+      "x": 125,
+      "y": 5,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": {
+      "x": 102,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 152,
+      "y": 14,
+      "rot": 0,
+      "confidence": 0.3,
+      "note": "cargador tubular bajo el cañón, ya dibujado (baked); el ancla marca la boca"
+    },
+    "backplate": null
+  },
+  "m14": {
+    "png": "guns/rifles/m14.png",
+    "category": "rifle",
+    "size": [
+      264,
+      63
+    ],
+    "scale": 0.183,
+    "realMm": 1126.0,
+    "realSource": "M14: 44.3 in = 1126 mm (cañón 22 in) — Wikipedia M14 rifle",
+    "stockState": "extended",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 94,
+      "y": 2
+    },
+    "optic": {
+      "x": 94,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 80,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 122,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "backplate": null
+  },
+  "awm": {
+    "png": "guns/rifles/awm.png",
+    "category": "rifle",
+    "size": [
+      270,
+      71
+    ],
+    "scale": 0.175,
+    "realMm": 1200.0,
+    "realSource": "Accuracy International AWM (.308, cañón 660 mm): 47.24 in = 1200 mm — MilitaryFactory / ficha AWM",
+    "stockState": "extended",
+    "baked": [
+      "optic",
+      "stock",
+      "mag"
+    ],
+    "optic": {
+      "x": 115,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.7,
+      "note": "mira ya dibujada en el PNG base (baked); el ancla marca el montaje"
+    },
+    "grip": null,
+    "stock": {
+      "x": 80,
+      "y": 38,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 118,
+      "y": 50,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "svd": {
+    "png": "guns/rifles/svd.png",
+    "category": "rifle",
+    "size": [
+      271,
+      65
+    ],
+    "scale": 0.172,
+    "realMm": 1225.0,
+    "realSource": "SVD Dragunov: 1225 mm (48.2 in) — Wikipedia SVD / Kalashnikov Concern",
+    "stockState": "extended",
+    "baked": [
+      "optic",
+      "stock",
+      "mag"
+    ],
+    "optic": {
+      "x": 115,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.7,
+      "note": "mira ya dibujada en el PNG base (baked); el ancla marca el montaje"
+    },
+    "grip": null,
+    "stock": {
+      "x": 78,
+      "y": 34,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 118,
+      "y": 38,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "backplate": null
+  },
+  "mdraco": {
+    "png": "guns/ak/mdraco.png",
+    "category": "pistol",
+    "size": [
+      157,
+      90
+    ],
+    "scale": 0.275,
+    "realMm": 444.5,
+    "realSource": "Century Arms Mini Draco (HG2137-N): 17.5 in = 444.5 mm, cañón 7.75 in — manual Century Arms 2018",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 64,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "grip": {
+      "x": 112,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 8,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 56.5,
+      "y": 33,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_mdraco.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "akm": {
+    "png": "guns/ak/akm.png",
+    "category": "ak",
+    "size": [
+      268,
+      82
+    ],
+    "scale": 0.237,
+    "realMm": 880.0,
+    "realSource": "AKM: 880 mm (34.6 in), cañón 415 mm — Wikipedia AKM / Izhmash",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 152,
+      "y": 2
+    },
+    "optic": {
+      "x": 152,
+      "y": 6,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 178,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 86,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 123.0,
+      "y": 28,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akm.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "akml": {
+    "png": "guns/ak/akml.png",
+    "category": "ak",
+    "size": [
+      268,
+      82
+    ],
+    "scale": 0.237,
+    "realMm": 880.0,
+    "realSource": "AKML (base AKM con madera laminada): 880 mm (34.6 in) — Wikipedia AKM / Izhmash",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 151,
+      "y": 2
+    },
+    "optic": {
+      "x": 151,
+      "y": 6,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 178,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 86,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 123.0,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akml.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "akmd": {
+    "png": "guns/ak/akmd.png",
+    "category": "ak",
+    "size": [
+      278,
+      88
+    ],
+    "scale": 0.246,
+    "realMm": 880.0,
+    "realSource": "AKM (acabado madera oscura): 880 mm (34.6 in) — base AKM, Wikipedia AKM / Izhmash",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 156,
+      "y": 2
+    },
+    "optic": {
+      "x": 156,
+      "y": 6,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 190,
+      "y": 27,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 90,
+      "y": 27,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 128.0,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akmd.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "akms": {
+    "png": "guns/ak/akms.png",
+    "category": "ak",
+    "size": [
+      275,
+      81
+    ],
+    "scale": 0.233,
+    "realMm": 920.0,
+    "realSource": "AKMS: 920 mm (36.2 in) con culata desplegada; 655 mm (25.8 in) plegada — Wikipedia AKM",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 154,
+      "y": 3
+    },
+    "optic": {
+      "x": 154,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 183,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 80,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 129.0,
+      "y": 28,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akms.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "draco": {
+    "png": "guns/ak/draco.png",
+    "category": "pistol",
+    "size": [
+      165,
+      99
+    ],
+    "scale": 0.259,
+    "realMm": 495.3,
+    "realSource": "Century Arms Draco (HG1916-N): 19.5 in = 495.3 mm — catálogo Century Arms 2023",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 68,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "grip": {
+      "x": 118,
+      "y": 36,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 4,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 78.0,
+      "y": 54,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_draco.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "m4": {
+    "png": "guns/ar/m4.png",
+    "category": "rifle",
+    "size": [
+      259,
+      101
+    ],
+    "scale": 0.267,
+    "realMm": 755.7,
+    "realSource": "M4A1 con culata cerrada: 29.75 in = 755.7 mm — TM 9-1005-319-10 / especificaciones M4A1",
+    "stockState": "collapsed",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 83,
+      "y": 2
+    },
+    "optic": {
+      "x": 83,
+      "y": 4,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 165,
+      "y": 42,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "stock": {
+      "x": 62,
+      "y": 32,
+      "rot": 0,
+      "confidence": 0.3
+    },
+    "mag": {
+      "x": 116,
+      "y": 57,
+      "rot": 0,
+      "confidence": 0.55
+    },
+    "backplate": null
+  },
+  "ak103": {
+    "png": "guns/ak/ak103.png",
+    "category": "ak",
+    "size": [
+      282,
+      85
+    ],
+    "scale": 0.233,
+    "realMm": 943.0,
+    "realSource": "AK-103: 943 mm culata desplegada / 705 mm plegada — Wikipedia AK-103",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 98.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 98.5,
+      "y": 11,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 29.93,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 60,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 131.0,
+      "y": 32,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_ak103.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "ak12": {
+    "png": "guns/ak/ak12.png",
+    "category": "ak",
+    "size": [
+      279,
+      91
+    ],
+    "scale": 0.231,
+    "realMm": 940.0,
+    "realSource": "AK-12 (2018): 940 mm culata desplegada — Wikipedia AK-12",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 94.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 94.5,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 34.92,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 68,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 134.0,
+      "y": 38,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_ak12.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "ak74": {
+    "png": "guns/ak/ak74.png",
+    "category": "ak",
+    "size": [
+      281,
+      88
+    ],
+    "scale": 0.233,
+    "realMm": 940.0,
+    "realSource": "AK-74: 940 mm — Wikipedia AK-74",
+    "stockState": "none",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 153.5,
+      "y": 3
+    },
+    "optic": {
+      "x": 153.5,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 26.93,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 58,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 127.0,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_ak74.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "ak74f": {
+    "png": "guns/ak/ak74f.png",
+    "category": "ak",
+    "size": [
+      270,
+      90
+    ],
+    "scale": 0.224,
+    "realMm": 940.0,
+    "realSource": "AKS-74 (culata triangular desplegada): 940 mm / 690 mm plegada — Wikipedia AK-74",
+    "stockState": "extended",
+    "baked": [
+      "grip",
+      "stock"
+    ],
+    "stockSight": {
+      "x": 154,
+      "y": 2
+    },
+    "optic": {
+      "x": 154,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 58,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 123.5,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_ak74f.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "ak74m": {
+    "png": "guns/ak/ak74m.png",
+    "category": "ak",
+    "size": [
+      285,
+      84
+    ],
+    "scale": 0.235,
+    "realMm": 943.0,
+    "realSource": "AK-74M: 943 mm desplegada / 705 mm plegada — Wikipedia AK-74",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 153,
+      "y": 2
+    },
+    "optic": {
+      "x": 153,
+      "y": 6,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 25.94,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 62,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 125.5,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_ak74m.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "ak74p": {
+    "png": "guns/ak/ak74p.png",
+    "category": "ak",
+    "size": [
+      285,
+      84
+    ],
+    "scale": 0.236,
+    "realMm": 940.0,
+    "realSource": "AK-74 (muebles color ciruela): 940 mm — Wikipedia AK-74",
+    "stockState": "none",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 153,
+      "y": 2
+    },
+    "optic": {
+      "x": 153,
+      "y": 6,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 25.94,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 62,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 124.5,
+      "y": 28,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_ak74p.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "ak74p2": {
+    "png": "guns/ak/ak74p2.png",
+    "category": "ak",
+    "size": [
+      273,
+      89
+    ],
+    "scale": 0.226,
+    "realMm": 940.0,
+    "realSource": "AK-74 con cargador color ciruela: 940 mm — Wikipedia AK-74",
+    "stockState": "none",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 153,
+      "y": 2
+    },
+    "optic": {
+      "x": 153,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 27.9,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 60,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 126.0,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_ak74p2.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "akmod": {
+    "png": "guns/ak/akmod.png",
+    "category": "ak",
+    "size": [
+      269,
+      93
+    ],
+    "scale": 0.222,
+    "realMm": 943.0,
+    "realSource": "Variante custom 'AK · Modern'; largo tomado del AK-74M (943 mm) — PENDIENTE de confirmar",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "optic": {
+      "x": 108,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "grip": {
+      "x": 180,
+      "y": 31.89,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 60,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 129.5,
+      "y": 31,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akmod.png): boca arriba"
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "Variante custom: largo tomado del AK-74M (943 mm). Revisar."
+  },
+  "akmsw": {
+    "png": "guns/ak/akmsw.png",
+    "category": "ak",
+    "size": [
+      276,
+      89
+    ],
+    "scale": 0.234,
+    "realMm": 920.0,
+    "realSource": "Variante 'AKMS · Wood Folder'; largo aproximado del AKMS desplegado (920 mm) — PENDIENTE de confirmar",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 172.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 172.5,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 195,
+      "y": 28.94,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 64,
+      "y": 27,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 139.5,
+      "y": 31,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akmsw.png): boca arriba"
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "Variante de catalogo: largo aproximado AKMS (920 mm) y estado de culata. Revisar."
+  },
+  "akr": {
+    "png": "guns/ak/akr.png",
+    "category": "ak",
+    "size": [
+      270,
+      106
+    ],
+    "scale": 0.223,
+    "realMm": 943.0,
+    "realSource": "Variante custom 'AK · Rail'; largo tomado del AK-74M (943 mm) — PENDIENTE de confirmar",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "optic": {
+      "x": 95,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira en la parte trasera de la tapa del cajon (zona indicada); el sprite no trae mira de fabrica visible"
+    },
+    "grip": {
+      "x": 195,
+      "y": 37.89,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 60,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 141.0,
+      "y": 38,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akr.png): boca arriba"
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "Variante custom: largo tomado del AK-74M (943 mm). Revisar."
+  },
+  "aks74u": {
+    "png": "guns/ak/aks74u.png",
+    "category": "ak",
+    "size": [
+      227,
+      88
+    ],
+    "scale": 0.242,
+    "realMm": 730.0,
+    "realSource": "AKS-74U: 730 mm desplegada / 490 mm plegada — Wikipedia AKS-74U",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 123,
+      "y": 2
+    },
+    "optic": {
+      "x": 123,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 29.97,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 58,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 127.0,
+      "y": 32,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_aks74u.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "aks74uw": {
+    "png": "guns/ak/aks74uw.png",
+    "category": "ak",
+    "size": [
+      248,
+      97
+    ],
+    "scale": 0.265,
+    "realMm": 730.0,
+    "realSource": "AKS-74U con muebles de madera: 730 mm desplegada — Wikipedia AKS-74U",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 138,
+      "y": 2
+    },
+    "optic": {
+      "x": 138,
+      "y": 11,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 195,
+      "y": 35.06,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 72,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 139.0,
+      "y": 37,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_aks74uw.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "akt": {
+    "png": "guns/ak/akt.png",
+    "category": "ak",
+    "size": [
+      255,
+      98
+    ],
+    "scale": 0.211,
+    "realMm": 943.0,
+    "realSource": "Variante custom 'AK · Tactical'; largo tomado del AK-74M (943 mm) — PENDIENTE de confirmar",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 93,
+      "y": 2
+    },
+    "optic": {
+      "x": 93,
+      "y": 11,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 37.84,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 60,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 133.5,
+      "y": 37,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akt.png): boca arriba"
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "Variante custom: largo tomado del AK-74M (943 mm). Revisar."
+  },
+  "akth": {
+    "png": "guns/ak/akth.png",
+    "category": "ak",
+    "size": [
+      284,
+      83
+    ],
+    "scale": 0.235,
+    "realMm": 940.0,
+    "realSource": "Variante custom 'AK · Thumbhole'; largo tomado del AK-74 (940 mm) — PENDIENTE de confirmar",
+    "stockState": "none",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 154,
+      "y": 2
+    },
+    "optic": {
+      "x": 154,
+      "y": 6,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 25.94,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 58,
+      "y": 35,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 125.5,
+      "y": 28,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akth.png): boca arriba"
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "Variante custom: largo tomado del AK-74 (940 mm). Revisar."
+  },
+  "rpk": {
+    "png": "guns/ak/rpk.png",
+    "category": "ak",
+    "size": [
+      279,
+      95
+    ],
+    "scale": 0.209,
+    "realMm": 1040.0,
+    "realSource": "RPK: 1040 mm — Wikipedia RPK",
+    "stockState": "none",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 143,
+      "y": 3
+    },
+    "optic": {
+      "x": 143,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 190,
+      "y": 24.84,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 58,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 116.5,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_rpk.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "rpkb": {
+    "png": "guns/ak/rpkb.png",
+    "category": "ak",
+    "size": [
+      267,
+      82
+    ],
+    "scale": 0.2,
+    "realMm": 1040.0,
+    "realSource": "RPK con bipode: 1040 mm — Wikipedia RPK",
+    "stockState": "none",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 145.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 145.5,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 195,
+      "y": 23.8,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 58,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 122.5,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_rpkb.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "akrec": {
+    "png": "guns/ak/akrec.png",
+    "category": "ak",
+    "size": [
+      275,
+      110
+    ],
+    "scale": 0.227,
+    "realMm": 943.0,
+    "realSource": "Variante custom 'AK · Suppressed Recon'; largo tomado del AK-74M (943 mm) — PENDIENTE de confirmar",
+    "stockState": "extended",
+    "baked": [
+      "optic",
+      "stock"
+    ],
+    "optic": {
+      "x": 140,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "Mira holografica ya dibujada en el PNG (baked); el ancla marca el montaje."
+    },
+    "grip": {
+      "x": 175,
+      "y": 54.91,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 222,
+      "y": 42,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 132.5,
+      "y": 47,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akrec.png): boca arriba"
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "Variante custom: largo tomado del AK-74M (943 mm); el supresor no suma al largo."
+  },
+  "mp40": {
+    "png": "guns/smg/mp40.png",
+    "category": "smg",
+    "size": [
+      269,
+      144
+    ],
+    "scale": 0.333,
+    "realMm": 630.0,
+    "realSource": "MP 40: 833 mm desplegada / 630 mm plegada — Wikipedia MP 40",
+    "stockState": "folded",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 86.5,
+      "y": 5
+    },
+    "optic": {
+      "x": 86.5,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 38,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 160,
+      "y": 52,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "mp38": {
+    "png": "guns/smg/mp38.png",
+    "category": "smg",
+    "size": [
+      277,
+      144
+    ],
+    "scale": 0.342,
+    "realMm": 630.0,
+    "realSource": "MP 38: 833 mm desplegada / 630 mm plegada — Wikipedia MP 38",
+    "stockState": "folded",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 93,
+      "y": 5
+    },
+    "optic": {
+      "x": 93,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 40,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 142,
+      "y": 50,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "tommy": {
+    "png": "guns/smg/tommy.png",
+    "category": "smg",
+    "size": [
+      278,
+      150
+    ],
+    "scale": 0.254,
+    "realMm": 852.0,
+    "realSource": "Thompson M1928A1: 852 mm (33.5 in) — Wikipedia Thompson",
+    "stockState": "none",
+    "baked": [
+      "grip",
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 107.5,
+      "y": 8
+    },
+    "optic": {
+      "x": 107.5,
+      "y": 14,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 64,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 135,
+      "y": 31,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "ppsh": {
+    "png": "guns/smg/ppsh.png",
+    "category": "smg",
+    "size": [
+      283,
+      84
+    ],
+    "scale": 0.261,
+    "realMm": 843.0,
+    "realSource": "PPSh-41: 843 mm — Wikipedia PPSh-41",
+    "stockState": "none",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 119.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 119.5,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 62,
+      "y": 36,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 158,
+      "y": 42,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "uzi": {
+    "png": "guns/smg/uzi.png",
+    "category": "smg",
+    "size": [
+      264,
+      173
+    ],
+    "scale": 0.437,
+    "realMm": 470.0,
+    "realSource": "Uzi: 470 mm culata plegada / 650 mm desplegada — Wikipedia Uzi",
+    "stockState": "folded",
+    "baked": [
+      "optic",
+      "stock",
+      "mag"
+    ],
+    "optic": null,
+    "grip": null,
+    "stock": {
+      "x": 40,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 120,
+      "y": 165,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "mac10": {
+    "png": "guns/smg/mac10.png",
+    "category": "smg",
+    "size": [
+      280,
+      150
+    ],
+    "scale": 0.4,
+    "realMm": 545.0,
+    "realSource": "MAC-10 con supresor y culata retraida: 545 mm (21.45 in) — Wikipedia MAC-10 / manual MAC",
+    "stockState": "collapsed",
+    "baked": [
+      "optic",
+      "stock",
+      "mag"
+    ],
+    "optic": null,
+    "grip": null,
+    "stock": {
+      "x": 36,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 112,
+      "y": 140,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "mp5": {
+    "png": "guns/smg/mp5.png",
+    "category": "smg",
+    "size": [
+      287,
+      145
+    ],
+    "scale": 0.329,
+    "realMm": 680.0,
+    "realSource": "MP5 con culata retractil desplegada: 680 mm / 550 mm retraida — Wikipedia MP5",
+    "stockState": "extended",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 94.5,
+      "y": 7
+    },
+    "optic": {
+      "x": 94.5,
+      "y": 16,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 240,
+      "y": 49.32,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 45,
+      "y": 38,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 190,
+      "y": 52,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "mp5k": {
+    "png": "guns/smg/mp5k.png",
+    "category": "smg",
+    "size": [
+      256,
+      127
+    ],
+    "scale": 0.613,
+    "realMm": 325.0,
+    "realSource": "MP5K: 325 mm — Wikipedia MP5",
+    "stockState": "none",
+    "baked": [
+      "grip",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 89.5,
+      "y": 5
+    },
+    "optic": {
+      "x": 89.5,
+      "y": 16,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 165,
+      "y": 55,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "mp7": {
+    "png": "guns/smg/mp7.png",
+    "category": "smg",
+    "size": [
+      246,
+      134
+    ],
+    "scale": 0.308,
+    "realMm": 622.0,
+    "realSource": "HK MP7A1: 622 mm culata desplegada / 421 mm retraida — ficha HK MP7A1",
+    "stockState": "extended",
+    "baked": [
+      "grip",
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 87,
+      "y": 2
+    },
+    "optic": {
+      "x": 87,
+      "y": 15,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 35,
+      "y": 33,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 125,
+      "y": 120,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "p90": {
+    "png": "guns/smg/p90.png",
+    "category": "smg",
+    "size": [
+      283,
+      127
+    ],
+    "scale": 0.441,
+    "realMm": 500.0,
+    "realSource": "FN P90: 500 mm — Wikipedia FN P90",
+    "stockState": "none",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 176.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 176.5,
+      "y": 15,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 55,
+      "y": 60,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 160,
+      "y": 40,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "vector": {
+    "png": "guns/smg/vector.png",
+    "category": "smg",
+    "size": [
+      283,
+      145
+    ],
+    "scale": 0.311,
+    "realMm": 708.6,
+    "realSource": "KRISS Vector SMG Gen2: 708.6 mm desplegada (27.9 in) / 469.9 mm plegada — ficha KRISS USA",
+    "stockState": "extended",
+    "baked": [
+      "grip",
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 101.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 101.5,
+      "y": 17,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 40,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 160,
+      "y": 54,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null,
+    "note": "La empunadura delantera dibujada en el PNG es baked."
+  },
+  "ump": {
+    "png": "guns/smg/ump.png",
+    "category": "smg",
+    "size": [
+      283,
+      142
+    ],
+    "scale": 0.319,
+    "realMm": 690.0,
+    "realSource": "UMP45: 690 mm culata abierta / 450 mm plegada — ficha Dockery Armory / Wikipedia UMP",
+    "stockState": "extended",
+    "baked": [
+      "grip",
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 107.5,
+      "y": 3
+    },
+    "optic": {
+      "x": 107.5,
+      "y": 15,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 40,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 195,
+      "y": 55,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "scorpion": {
+    "png": "guns/smg/scorpion.png",
+    "category": "smg",
+    "size": [
+      282,
+      123
+    ],
+    "scale": 0.325,
+    "realMm": 675.0,
+    "realSource": "CZ Scorpion EVO 3 A1: 675 mm culata desplegada al maximo / 420 mm plegada — ficha CZ",
+    "stockState": "extended",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 107.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 107.5,
+      "y": 11,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 215,
+      "y": 50.3,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 38,
+      "y": 32,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 168,
+      "y": 50,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "mpx": {
+    "png": "guns/smg/mpx.png",
+    "category": "smg",
+    "size": [
+      281,
+      148
+    ],
+    "scale": 0.332,
+    "realMm": 660.0,
+    "realSource": "SIG MPX (canon 203 mm): 660 mm culata desplegada — catalogo SIG Sauer",
+    "stockState": "extended",
+    "baked": [
+      "grip",
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 87,
+      "y": 2
+    },
+    "optic": {
+      "x": 87,
+      "y": 12,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 35,
+      "y": 40,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 170,
+      "y": 55,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "vityaz": {
+    "png": "guns/smg/vityaz.png",
+    "category": "smg",
+    "size": [
+      284,
+      134
+    ],
+    "scale": 0.317,
+    "realMm": 698.0,
+    "realSource": "PP-19-01 Vityaz: 698 mm — ficha GunSpec",
+    "stockState": "extended",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 104.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 104.5,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 62,
+      "y": 38,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 158,
+      "y": 40,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "b93": {
+    "png": "guns/smg/b93.png",
+    "category": "pistol",
+    "size": [
+      256,
+      151
+    ],
+    "scale": 0.831,
+    "realMm": 240.0,
+    "realSource": "Beretta 93R: 240 mm — Wikipedia Beretta 93R (no aclara estado de la culata) — PENDIENTE de confirmar",
+    "stockState": "extended",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "optic": {
+      "x": 118,
+      "y": 6,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "grip": null,
+    "stock": {
+      "x": 24,
+      "y": 45,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 58,
+      "y": 138,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "El sprite muestra la culata desplegada y el largo de 240 mm de Wikipedia no aclara el estado de la culata. Revisar."
+  },
+  "m16": {
+    "png": "guns/ar/m16.png",
+    "category": "rifle",
+    "size": [
+      284,
+      121
+    ],
+    "scale": 0.22,
+    "realMm": 1006.0,
+    "realSource": "M16A1: 1006 mm (39.6 in) — Wikipedia M16",
+    "stockState": "none",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 115.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 115.5,
+      "y": 4,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 205,
+      "y": 47.88,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 85,
+      "y": 36,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 158,
+      "y": 44,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "hk416": {
+    "png": "guns/ar/hk416.png",
+    "category": "rifle",
+    "size": [
+      262,
+      109
+    ],
+    "scale": 0.23,
+    "realMm": 886.5,
+    "realSource": "HK416 D145RS (canon 14.5 in): 886.5 mm (34.9 in) desplegada / 787.4 mm retraida — manual HK416",
+    "stockState": "extended",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 89.5,
+      "y": 3
+    },
+    "optic": {
+      "x": 89.5,
+      "y": 16,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 47.92,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 58,
+      "y": 33,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 125,
+      "y": 42,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "famas": {
+    "png": "guns/ar/famas.png",
+    "category": "rifle",
+    "size": [
+      260,
+      118
+    ],
+    "scale": 0.267,
+    "realMm": 757.0,
+    "realSource": "FAMAS F1: 757 mm — manual FAMAS F1",
+    "stockState": "none",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "optic": {
+      "x": 140,
+      "y": 12,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "grip": null,
+    "stock": {
+      "x": 60,
+      "y": 48,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 125,
+      "y": 48,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "tavor": {
+    "png": "guns/ar/tavor.png",
+    "category": "rifle",
+    "size": [
+      281,
+      136
+    ],
+    "scale": 0.246,
+    "realMm": 890.0,
+    "realSource": "Tavor TAR-21 (725 mm) + supresor (~165 mm) = ~890 mm — PENDIENTE de confirmar",
+    "stockState": "none",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "optic": {
+      "x": 140,
+      "y": 15,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "grip": {
+      "x": 170,
+      "y": 58.98,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 38,
+      "y": 42,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 125,
+      "y": 50,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "Tavor Suppressed: largo = TAR-21 (725 mm) + supresor aproximado. Revisar."
+  },
+  "saw": {
+    "png": "guns/ar/saw.png",
+    "category": "rifle",
+    "size": [
+      263,
+      124
+    ],
+    "scale": 0.197,
+    "realMm": 1041.0,
+    "realSource": "M249 SAW: 1041 mm (41 in) — Wikipedia M249",
+    "stockState": "none",
+    "baked": [
+      "optic",
+      "stock",
+      "mag"
+    ],
+    "optic": {
+      "x": 155,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "Punto rojo ya dibujado en el PNG (baked); el ancla marca el montaje."
+    },
+    "grip": {
+      "x": 190,
+      "y": 58.79,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 28,
+      "y": 46,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 125,
+      "y": 52,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  }
+}</script>
+<script type="application/json" id="seed-attachments">{
+  "version": 3,
+  "reference": {
+    "pxPerMm": 1.284,
+    "basedOn": "glock01 = Glock 17: 262 px de ancho / 204 mm reales de largo",
+    "formula": "pos = anclaArma - anclaAccesorio * scale; scale = weapon.scale * (item.scale || 1) * visualScale(slot, categoría) * visualScale(item); weapon.scale = (anchoPngArma / largoRealArmaMm) / 1.284",
+    "visualScale": "Multiplicadores solo visuales (no cambian weapon.scale ni realMm): slots[slot].visualScale[categoría] por slot y categoría de arma (todos 1.0 ahora) e items[id].visualScale por accesorio (sight01 = 1.6; sight02 y sight03 = 1.15; foregrip = 1.8; el resto 1.0).",
+    "style": "Los PNG de armas son recortes laterales tipo foto (sin contorno dibujado), gris neutro, luz cenital suave, alfa limpio. Los accesorios siguen ese mismo estilo."
+  },
+  "slots": {
+    "optic": {
+      "label": "Mira",
+      "refSize": [
+        64,
+        40
+      ],
+      "anchorAt": [
+        0.5,
+        0.95
+      ],
+      "anchorHint": "centro de la base de montaje (abajo)",
+      "z": 30,
+      "visualScale": {
+        "default": 1.0,
+        "pistol": 1.0,
+        "rifle": 1.0,
+        "ak": 1.0,
+        "smg": 1.0,
+        "shotgun": 1.0
+      },
+      "bakedPolicy": "Nunca viene dibujada en el PNG base. Libre.",
+      "style": {
+        "view": "perfil lateral, apuntando a la derecha (misma direccion que el arma)",
+        "outline": "sin contorno; borde con alfa suave de 1-2 px, sin halo blanco",
+        "shading": "gris neutro (#181a1d a #5c6169), luz desde arriba, sin brillos fuertes",
+        "density": "1:1 con la densidad de referencia (1.284 px/mm, glock01); no reescalar (evitar desenfoque)",
+        "trim": "recorte al alfa con 1 px de margen, fondo transparente"
+      }
+    },
+    "grip": {
+      "label": "Empuñadura",
+      "refSize": [
+        30,
+        80
+      ],
+      "anchorAt": [
+        0.5,
+        0.08
+      ],
+      "anchorHint": "centro de la abrazadera superior (donde toca el riel o guardamanos)",
+      "z": 10,
+      "visualScale": {
+        "default": 1.0,
+        "pistol": 1.0,
+        "rifle": 1.0,
+        "ak": 1.0,
+        "smg": 1.0,
+        "shotgun": 1.0
+      },
+      "bakedPolicy": "Si el arma no tiene punto de montaje, el ancla del arma es null y el slot queda bloqueado. La empuñadura de pistola del PNG base no es este slot.",
+      "style": {
+        "view": "perfil lateral, vertical, hacia abajo",
+        "outline": "sin contorno; alfa suave de 1-2 px",
+        "shading": "polimero oscuro (#141619 a #565b62), luz cenital, ranuras sutiles, sin brillos duros",
+        "density": "1:1 con la densidad de referencia (1.284 px/mm, glock01)",
+        "trim": "recorte al alfa con 1 px de margen, fondo transparente"
+      }
+    },
+    "stock": {
+      "label": "Culata",
+      "refSize": [
+        112,
+        64
+      ],
+      "anchorAt": [
+        0.95,
+        0.47
+      ],
+      "anchorHint": "extremo derecho, centro del tubo (donde entra en el arma)",
+      "z": -20,
+      "visualScale": {
+        "default": 1.0,
+        "pistol": 1.0,
+        "rifle": 1.0,
+        "ak": 1.0,
+        "smg": 1.0,
+        "shotgun": 1.0
+      },
+      "bakedPolicy": "Varios PNG ya traen la culata dibujada. Conviene separarla en una capa PNG propia (como los cargadores Glock). Mientras tanto, el slot esta en baked y el renderer lo bloquea. La mascara es ultima opcion: al quitar la culata se pierde el pixel original.",
+      "style": {
+        "view": "perfil lateral, culata a la izquierda y tubo hacia la derecha",
+        "outline": "sin contorno; alfa suave de 1-2 px",
+        "shading": "polimero/metal oscuro (#101114 a #52565d), luz cenital, goma mas oscura",
+        "density": "1:1 con la densidad de referencia (1.284 px/mm, glock01)",
+        "trim": "recorte al alfa con 1 px de margen, fondo transparente"
+      }
+    },
+    "mag": {
+      "label": "Cargador",
+      "refSize": [
+        48,
+        100
+      ],
+      "anchorAt": [
+        0.5,
+        0.05
+      ],
+      "anchorHint": "centro de la boca del cargador (arriba)",
+      "z": -10,
+      "visualScale": {
+        "default": 1.0,
+        "pistol": 1.0,
+        "rifle": 1.0,
+        "ak": 1.0,
+        "smg": 1.0,
+        "shotgun": 1.0
+      },
+      "bakedPolicy": "Glock ya separa el cargador en capas (GLOCK_LAYERS base + mag), asi que no esta baked. En los rifles sueltos el cargador viene dibujado: separarlo en capa propia (recomendado) o bloquear. La mascara solo si se acepta perder el cargador base al quitarlo.",
+      "style": {
+        "view": "perfil lateral, arriba en la boca, curvo/recto segun familia",
+        "outline": "sin contorno; alfa suave de 1-2 px",
+        "shading": "acero/polimero oscuro (#121417 a #565b62), nervaduras finas, luz cenital",
+        "density": "1:1 con la densidad de referencia (1.284 px/mm, glock01)",
+        "trim": "recorte al alfa con 1 px de margen, fondo transparente"
+      }
+    },
+    "backplate": {
+      "label": "Backplate",
+      "refSize": [
+        18,
+        32
+      ],
+      "anchorAt": [
+        0.5,
+        0.5
+      ],
+      "anchorHint": "centro de la placa",
+      "z": 20,
+      "visualScale": {
+        "default": 1.0,
+        "pistol": 1.0,
+        "rifle": 1.0,
+        "ak": 1.0,
+        "smg": 1.0,
+        "shotgun": 1.0
+      },
+      "bakedPolicy": "Solo aplica a armas con placa trasera extraible (por ejemplo Glocks). En el resto el ancla es null. No separar capa.",
+      "style": {
+        "view": "perfil lateral: placa vertical fina en el borde trasero de la corredera",
+        "outline": "sin contorno; alfa suave de 1-2 px",
+        "shading": "gris neutro o color plano con bisel suave; luz cenital",
+        "density": "1:1 con la densidad de referencia (1.284 px/mm, glock01)",
+        "trim": "recorte al alfa con 1 px de margen, fondo transparente"
+      }
+    }
+  },
+  "items": {
+    "reddot_holosun": {
+      "slot": "optic",
+      "name": "Red dot (muestra, recortado de optic-02.png)",
+      "png": "guns/mods/optic.png",
+      "size": [
+        64,
+        37
+      ],
+      "anchor": {
+        "x": 30,
+        "y": 36
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "sample": true
+    },
+    "foregrip": {
+      "slot": "grip",
+      "name": "Empuñadura vertical (muestra)",
+      "png": "guns/mods/grip.png",
+      "size": [
+        30,
+        80
+      ],
+      "anchor": {
+        "x": 15,
+        "y": 6
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.8,
+      "sample": true
+    },
+    "stock_tac": {
+      "slot": "stock",
+      "name": "Culata tactica (muestra)",
+      "png": "guns/mods/stock.png",
+      "size": [
+        112,
+        64
+      ],
+      "anchor": {
+        "x": 106,
+        "y": 30
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "sample": true
+    },
+    "mag_glock_ext": {
+      "slot": "mag",
+      "name": "Cargador extendido Glock (muestra, de mag-extended-06.png)",
+      "png": "guns/mods/mag_glock.png",
+      "size": [
+        41,
+        88
+      ],
+      "anchor": {
+        "x": 20,
+        "y": 4
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "sample": true
+    },
+    "mag_ak": {
+      "slot": "mag",
+      "name": "Cargador AK curvo (muestra)",
+      "png": "guns/mods/mag_ak.png",
+      "size": [
+        52,
+        100
+      ],
+      "anchor": {
+        "x": 26,
+        "y": 5
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "sample": true
+    },
+    "mag_ar": {
+      "slot": "mag",
+      "name": "Cargador AR recto (muestra)",
+      "png": "guns/mods/mag_ar.png",
+      "size": [
+        44,
+        84
+      ],
+      "anchor": {
+        "x": 22,
+        "y": 4
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "sample": true
+    },
+    "mag_mdraco": {
+      "slot": "mag",
+      "name": "Cargador mdraco (capa separada del PNG base)",
+      "png": "guns/mods/mag_mdraco.png",
+      "size": [
+        48,
+        57
+      ],
+      "anchor": {
+        "x": 13.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 3.636364
+    },
+    "mag_akm": {
+      "slot": "mag",
+      "name": "Cargador akm (capa separada del PNG base)",
+      "png": "guns/mods/mag_akm.png",
+      "size": [
+        51,
+        54
+      ],
+      "anchor": {
+        "x": 12.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.219409
+    },
+    "mag_akml": {
+      "slot": "mag",
+      "name": "Cargador akml (capa separada del PNG base)",
+      "png": "guns/mods/mag_akml.png",
+      "size": [
+        51,
+        53
+      ],
+      "anchor": {
+        "x": 13.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.219409
+    },
+    "mag_akmd": {
+      "slot": "mag",
+      "name": "Cargador akmd (capa separada del PNG base)",
+      "png": "guns/mods/mag_akmd.png",
+      "size": [
+        55,
+        58
+      ],
+      "anchor": {
+        "x": 14.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.065041
+    },
+    "mag_akms": {
+      "slot": "mag",
+      "name": "Cargador akms (capa separada del PNG base)",
+      "png": "guns/mods/mag_akms.png",
+      "size": [
+        50,
+        53
+      ],
+      "anchor": {
+        "x": 12.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.291845
+    },
+    "mag_draco": {
+      "slot": "mag",
+      "name": "Cargador draco (capa separada del PNG base)",
+      "png": "guns/mods/mag_draco.png",
+      "size": [
+        36,
+        45
+      ],
+      "anchor": {
+        "x": 12.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 3.861004
+    },
+    "mag_ak103": {
+      "slot": "mag",
+      "name": "Cargador ak103 (capa separada del PNG base)",
+      "png": "guns/mods/mag_ak103.png",
+      "size": [
+        41,
+        53
+      ],
+      "anchor": {
+        "x": 13.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.291845
+    },
+    "mag_ak12": {
+      "slot": "mag",
+      "name": "Cargador ak12 (capa separada del PNG base)",
+      "png": "guns/mods/mag_ak12.png",
+      "size": [
+        47,
+        53
+      ],
+      "anchor": {
+        "x": 15.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.329004
+    },
+    "mag_ak74": {
+      "slot": "mag",
+      "name": "Cargador ak74 (capa separada del PNG base)",
+      "png": "guns/mods/mag_ak74.png",
+      "size": [
+        48,
+        59
+      ],
+      "anchor": {
+        "x": 15.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.291845
+    },
+    "mag_ak74f": {
+      "slot": "mag",
+      "name": "Cargador ak74f (capa separada del PNG base)",
+      "png": "guns/mods/mag_ak74f.png",
+      "size": [
+        54,
+        60
+      ],
+      "anchor": {
+        "x": 12.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.464286
+    },
+    "mag_ak74m": {
+      "slot": "mag",
+      "name": "Cargador ak74m (capa separada del PNG base)",
+      "png": "guns/mods/mag_ak74m.png",
+      "size": [
+        45,
+        55
+      ],
+      "anchor": {
+        "x": 12.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.255319
+    },
+    "mag_ak74p": {
+      "slot": "mag",
+      "name": "Cargador ak74p (capa separada del PNG base)",
+      "png": "guns/mods/mag_ak74p.png",
+      "size": [
+        45,
+        56
+      ],
+      "anchor": {
+        "x": 12.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.237288
+    },
+    "mag_ak74p2": {
+      "slot": "mag",
+      "name": "Cargador ak74p2 (capa separada del PNG base)",
+      "png": "guns/mods/mag_ak74p2.png",
+      "size": [
+        47,
+        59
+      ],
+      "anchor": {
+        "x": 14.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.424779
+    },
+    "mag_akmod": {
+      "slot": "mag",
+      "name": "Cargador akmod (capa separada del PNG base)",
+      "png": "guns/mods/mag_akmod.png",
+      "size": [
+        43,
+        62
+      ],
+      "anchor": {
+        "x": 10.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.504505
+    },
+    "mag_akmsw": {
+      "slot": "mag",
+      "name": "Cargador akmsw (capa separada del PNG base)",
+      "png": "guns/mods/mag_akmsw.png",
+      "size": [
+        56,
+        58
+      ],
+      "anchor": {
+        "x": 13.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.273504
+    },
+    "mag_akr": {
+      "slot": "mag",
+      "name": "Cargador akr (capa separada del PNG base)",
+      "png": "guns/mods/mag_akr.png",
+      "size": [
+        47,
+        68
+      ],
+      "anchor": {
+        "x": 11.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.484305
+    },
+    "mag_aks74u": {
+      "slot": "mag",
+      "name": "Cargador aks74u (capa separada del PNG base)",
+      "png": "guns/mods/mag_aks74u.png",
+      "size": [
+        38,
+        56
+      ],
+      "anchor": {
+        "x": 10.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.132231
+    },
+    "mag_aks74uw": {
+      "slot": "mag",
+      "name": "Cargador aks74uw (capa separada del PNG base)",
+      "png": "guns/mods/mag_aks74uw.png",
+      "size": [
+        45,
+        60
+      ],
+      "anchor": {
+        "x": 14.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 3.773585
+    },
+    "mag_akt": {
+      "slot": "mag",
+      "name": "Cargador akt (capa separada del PNG base)",
+      "png": "guns/mods/mag_akt.png",
+      "size": [
+        41,
+        61
+      ],
+      "anchor": {
+        "x": 13.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.739336
+    },
+    "mag_akth": {
+      "slot": "mag",
+      "name": "Cargador akth (capa separada del PNG base)",
+      "png": "guns/mods/mag_akth.png",
+      "size": [
+        45,
+        55
+      ],
+      "anchor": {
+        "x": 12.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.255319
+    },
+    "mag_rpk": {
+      "slot": "mag",
+      "name": "Cargador rpk (capa separada del PNG base)",
+      "png": "guns/mods/mag_rpk.png",
+      "size": [
+        44,
+        53
+      ],
+      "anchor": {
+        "x": 12.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.784689
+    },
+    "mag_rpkb": {
+      "slot": "mag",
+      "name": "Cargador rpkb (capa separada del PNG base)",
+      "png": "guns/mods/mag_rpkb.png",
+      "size": [
+        39,
+        47
+      ],
+      "anchor": {
+        "x": 13.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 5.0
+    },
+    "mag_akrec": {
+      "slot": "mag",
+      "name": "Cargador akrec (capa separada del PNG base)",
+      "png": "guns/mods/mag_akrec.png",
+      "size": [
+        54,
+        63
+      ],
+      "anchor": {
+        "x": 21.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.405286
+    },
+    "backplate_plate": {
+      "slot": "backplate",
+      "name": "Backplate (muestra)",
+      "png": "guns/mods/backplate.png",
+      "size": [
+        18,
+        32
+      ],
+      "anchor": {
+        "x": 9,
+        "y": 16
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "sample": true
+    },
+    "sight01": {
+      "slot": "optic",
+      "name": "Punto rojo micro (Sights #1)",
+      "type": "red dot micro",
+      "png": "guns/mods/sight01.png",
+      "size": [
+        53,
+        43
+      ],
+      "anchor": {
+        "x": 26,
+        "y": 41
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.6,
+      "realMm": 41,
+      "realSource": "Holosun HE509T-RD: 41x31x34 mm (VISIER 2021); holosun.eu: 38x29x28 mm",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 1,
+      "flipped": false
+    },
+    "sight02": {
+      "slot": "optic",
+      "name": "Red dot de tubo (Sights #2)",
+      "type": "red dot de tubo",
+      "png": "guns/mods/sight02.png",
+      "size": [
+        125,
+        103
+      ],
+      "anchor": {
+        "x": 60,
+        "y": 100
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.15,
+      "realMm": 97,
+      "realSource": "EOTech EXPS3: 96.5 mm de largo (catálogo EOTech 2021)",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 2,
+      "flipped": false
+    },
+    "sight03": {
+      "slot": "optic",
+      "name": "Mira prismática 4x32 con montura (Sights #3)",
+      "type": "prismática 4x32",
+      "png": "guns/mods/sight03.png",
+      "size": [
+        195,
+        125
+      ],
+      "anchor": {
+        "x": 84,
+        "y": 122
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.15,
+      "realMm": 152,
+      "realSource": "Trijicon ACOG 4x32: 152 mm con montura (147 mm sin montura), ficha Trijicon",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 3,
+      "flipped": false
+    },
+    "sight04": {
+      "slot": "optic",
+      "name": "Mira holográfica AA (Sights #4)",
+      "type": "holográfica 512",
+      "png": "guns/mods/sight04.png",
+      "size": [
+        182,
+        137
+      ],
+      "anchor": {
+        "x": 73,
+        "y": 133
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.0,
+      "realMm": 142,
+      "realSource": "EOTech 512.A65: 142.2 mm de largo (catálogo EOTech)",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 4,
+      "flipped": false
+    },
+    "sight05": {
+      "slot": "optic",
+      "name": "Mira holográfica (Sights #5)",
+      "type": "holográfica",
+      "png": "guns/mods/sight05.png",
+      "size": [
+        127,
+        99
+      ],
+      "anchor": {
+        "x": 61.5,
+        "y": 96
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.0,
+      "realMm": 99,
+      "realSource": "Vortex AMG UH-1 Gen II: 99 mm de largo (manual Vortex)",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 5,
+      "flipped": false
+    },
+    "sight06": {
+      "slot": "optic",
+      "name": "Mira prismática con riel (Sights #6)",
+      "type": "prismática 4x32",
+      "png": "guns/mods/sight06.png",
+      "size": [
+        195,
+        109
+      ],
+      "anchor": {
+        "x": 133,
+        "y": 106
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.0,
+      "realMm": 152,
+      "realSource": "Trijicon ACOG 4x32: 152 mm con montura (147 mm sin montura), ficha Trijicon",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 6,
+      "flipped": false
+    },
+    "sight07": {
+      "slot": "optic",
+      "name": "Mira de rifle con montura (Sights #7)",
+      "type": "rifle scope 3-9x40",
+      "png": "guns/mods/sight07.png",
+      "size": [
+        402,
+        146
+      ],
+      "anchor": {
+        "x": 218,
+        "y": 141
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.0,
+      "realMm": 313,
+      "realSource": "Mira 3-9x40 típica: 313 mm (Nikon 3-9x40: 313 mm; Trijicon AccuPower: 312 mm)",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 7,
+      "flipped": true
+    },
+    "sight08": {
+      "slot": "optic",
+      "name": "Mira de rifle 3-9x40 (Sights #8)",
+      "type": "rifle scope 3-9x40",
+      "png": "guns/mods/sight08.png",
+      "size": [
+        402,
+        122
+      ],
+      "anchor": {
+        "x": 197.5,
+        "y": 117
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.0,
+      "realMm": 313,
+      "realSource": "Mira 3-9x40 típica: 313 mm (Nikon 3-9x40: 313 mm; Trijicon AccuPower: 312 mm)",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 8,
+      "flipped": false
+    },
+    "sight09": {
+      "slot": "optic",
+      "name": "Mira de rifle 3-9x40 (Sights #9)",
+      "type": "rifle scope 3-9x40",
+      "png": "guns/mods/sight09.png",
+      "size": [
+        402,
+        125
+      ],
+      "anchor": {
+        "x": 187,
+        "y": 120
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.0,
+      "realMm": 313,
+      "realSource": "Mira 3-9x40 típica: 313 mm (Nikon 3-9x40: 313 mm; Trijicon AccuPower: 312 mm)",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 9,
+      "flipped": false
+    }
+  }
+}</script>
+<script>
+(() => {
+"use strict";
+const M = window.FL_WEAPON_MODS;
+const $ = (id) => document.getElementById(id);
+const SLOTS = M.SLOTS;
+const LABEL = { optic: "Mira (optic)", grip: "Empuñadura (grip)", stock: "Culata (stock)", mag: "Cargador (mag)", backplate: "Backplate" };
+const COLOR = { optic: "#ff6b5e", grip: "#5ddc88", stock: "#6aa2ff", mag: "#ffc14d", backplate: "#c59bff" };
+const LS_KEY = "fl-weapon-mods-editor-v12";
+const BASE = "unsorted/";
+const ZOOM = 2;
+
+let A = null, T = null, srcNote = "";
+const S = { weapon: null, slot: null, equipped: {}, ignoreBaked: false };
+const imgs = {};
+
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function seedA() { return JSON.parse($("seed-anchors").textContent); }
+function seedT() { return JSON.parse($("seed-attachments").textContent); }
+function save() { try { localStorage.setItem(LS_KEY, JSON.stringify({ anchors: A, attachments: T, equipped: S.equipped, srcNote })); } catch (e) {} }
+function msg(t) { $("msg").textContent = t || ""; }
+
+function normalizeAnchors(raw) {
+  const out = {};
+  Object.keys(raw || {}).forEach((id) => {
+    const w = raw[id] || {};
+    const o = { png: w.png || "", size: Array.isArray(w.size) ? w.size : [0, 0], scale: typeof w.scale === "number" ? w.scale : 1, baked: Array.isArray(w.baked) ? w.baked.filter((s) => SLOTS.indexOf(s) >= 0) : [] };
+    Object.keys(w).forEach((k) => { if (k === "png" || k === "size" || k === "scale" || k === "baked" || k === "_drag" || SLOTS.indexOf(k) >= 0) return; o[k] = clone(w[k]); });
+    SLOTS.forEach((s) => {
+      const a = w[s];
+      if (a && typeof a === "object" && typeof a.x === "number" && typeof a.y === "number") {
+        const c = { x: a.x, y: a.y, rot: typeof a.rot === "number" ? a.rot : 0, confidence: typeof a.confidence === "number" ? a.confidence : 0.2 };
+        if (typeof a.note === "string") c.note = a.note;
+        if (a.approved === true) c.approved = true;
+        o[s] = c;
+      } else o[s] = null;
+    });
+    out[id] = o;
+  });
+  return out;
+}
+
+function imgFor(path) {
+  const key = path;
+  if (!imgs[key]) {
+    const im = new Image();
+    im.onload = () => { redraw(); const it = itemOf(S.slot); if (it && it.png === path) drawItemPreview(it, S.slot); };
+    im.onerror = () => console.warn("No se pudo cargar", path);
+    im.src = M.assetUrl(path, BASE);
+    imgs[key] = im;
+  }
+  return imgs[key];
+}
+
+function curW() { return A && A[S.weapon]; }
+function itemOf(slot) {
+  const w = curW(); const id = S.equipped[S.weapon] && S.equipped[S.weapon][slot];
+  if (!w || !w[slot] || !id) return null;
+  const it = T.items && T.items[id];
+  if (!it || it.slot !== slot) return null;
+  return it;
+}
+function itemIdOf(slot) { return (S.equipped[S.weapon] || {})[slot] || ""; }
+function setItem(slot, id) {
+  S.equipped[S.weapon] = S.equipped[S.weapon] || {};
+  if (id) S.equipped[S.weapon][slot] = id; else delete S.equipped[S.weapon][slot];
+  save(); renderAll();
+}
+
+// ---------- defaults: un accesorio de muestra por slot aplicable (solo para la vista del editor)
+function ensureEquipped() {
+  SLOTS.forEach((slot) => {
+    const w = curW(); if (!w) return;
+    const eq = S.equipped[S.weapon] || {};
+    S.equipped[S.weapon] = eq;
+    const cur = eq[slot];
+    if (cur && T.items[cur] && T.items[cur].slot === slot) return;
+    if (cur) delete eq[slot];
+    if (!w[slot]) return;
+    const want = (DEFAULT_ITEMS[S.weapon] || {})[slot];
+    if (want && T.items[want] && T.items[want].slot === slot) { eq[slot] = want; return; }
+    const first = Object.keys(T.items || {}).find((k) => T.items[k].slot === slot);
+    if (first && !(w.baked || []).includes(slot)) eq[slot] = first;
+    S.equipped[S.weapon] = eq;
+  });
+}
+const DEFAULT_ITEMS = {
+  glock01: { optic: "reddot_holosun", mag: "mag_glock_ext", backplate: "backplate_plate" },
+  draco: { optic: "reddot_holosun", grip: "foregrip", stock: "stock_tac", mag: "mag_draco" },
+  mdraco: { mag: "mag_mdraco" },
+  akm: { mag: "mag_akm" },
+  akml: { mag: "mag_akml" },
+  akmd: { mag: "mag_akmd" },
+  akms: { mag: "mag_akms" },
+  ak103: { mag: "mag_ak103" },
+  ak12: { mag: "mag_ak12" },
+  ak74: { mag: "mag_ak74" },
+  ak74f: { mag: "mag_ak74f" },
+  ak74m: { mag: "mag_ak74m" },
+  ak74p: { mag: "mag_ak74p" },
+  ak74p2: { mag: "mag_ak74p2" },
+  akmod: { mag: "mag_akmod" },
+  akmsw: { mag: "mag_akmsw" },
+  akr: { mag: "mag_akr" },
+  aks74u: { mag: "mag_aks74u" },
+  aks74uw: { mag: "mag_aks74uw" },
+  akt: { mag: "mag_akt" },
+  akth: { mag: "mag_akth" },
+  rpk: { mag: "mag_rpk" },
+  rpkb: { mag: "mag_rpkb" },
+  akrec: { mag: "mag_akrec" },
+  m4: { optic: "reddot_holosun", grip: "foregrip" },
+};
+
+// ---------- lists
+function confClass(c) { return c == null ? "b-dim" : c < 0.4 ? "b-bad" : c < 0.6 ? "b-warn" : "b-ok"; }
+function renderWeapons() {
+  const wrap = $("weaponList"); wrap.innerHTML = "";
+  M.sortWeapons(A).forEach((row) => {
+    const w = row.weapon;
+    const btn = document.createElement("button");
+    btn.className = "wrow" + (row.id === S.weapon ? " sel" : "");
+    const mc = row.minConf == null ? "—" : row.minConf.toFixed(2);
+    const badge = row.pending === 0
+      ? '<span class="badge b-ok">✓ aprobada</span>'
+      : '<span class="badge ' + confClass(row.minConf) + '">min ' + mc + '</span><span class="badge b-dim">' + row.pending + ' sin aprobar</span>';
+    btn.innerHTML = '<span class="id">' + row.id + '</span>' + badge;
+    btn.onclick = () => { S.weapon = row.id; ensureEquipped(); S.slot = M.sortSlots(A[row.id]).find((s) => A[row.id][s]) || "optic"; save(); renderAll(); };
+    wrap.appendChild(btn);
+  });
+}
+
+function renderSlots() {
+  const wrap = $("slotList"); wrap.innerHTML = "";
+  const w = curW(); if (!w) return;
+  M.sortSlots(w).forEach((slot) => {
+    const a = w[slot];
+    const baked = (w.baked || []).includes(slot);
+    const row = document.createElement("button");
+    row.className = "slotrow" + (slot === S.slot ? " sel" : "");
+    let state;
+    if (!a) state = '<span class="cn">null</span>';
+    else state = '<span class="badge ' + confClass(a.confidence) + '">' + a.confidence.toFixed(2) + '</span><button class="mini" data-ap="' + slot + '">' + (a.approved ? "✓ aprobada" : "aprobar") + '</button>';
+    row.innerHTML = '<span class="dot" style="background:' + COLOR[slot] + '"></span><span class="nm">' + LABEL[slot] + (baked ? ' <span class="mini" style="color:var(--warn)">baked</span>' : '') + '</span>' + state;
+    row.onclick = (ev) => {
+      const ap = ev.target.closest("[data-ap]");
+      if (ap) {
+        ev.stopPropagation();
+        const aa = w[slot]; if (!aa) return;
+        if (aa.approved) delete aa.approved; else aa.approved = true;
+        save(); renderAll(); return;
+      }
+      S.slot = slot; save(); renderAll();
+    };
+    wrap.appendChild(row);
+  });
+}
+
+function renderWeaponCtl() {
+  const box = $("weaponCtl"); const w = curW(); if (!w) { box.innerHTML = ""; return; }
+  box.innerHTML =
+    '<div class="hint" style="margin-bottom:4px">PNG: <code>' + w.png + '</code> · ' + w.size[0] + '×' + w.size[1] + ' px</div>' +
+    '<label class="ln"><span>scale arma</span><input id="wScale" type="range" min="0.1" max="1.5" step="0.01" value="' + w.scale + '"><input id="wScaleN" type="number" step="0.001" min="0.1" max="1.5" value="' + w.scale + '"></label>' +
+    '<div class="hint">Baked (partes ya dibujadas en el PNG base que chocarían con el accesorio):</div>' +
+    '<div class="baked-tags">' + SLOTS.map((s) => '<label><input type="checkbox" data-baked="' + s + '"' + ((w.baked || []).includes(s) ? " checked" : "") + '>' + s + '</label>').join("") + '</div>' +
+    '<label class="chk"><input id="ignBaked" type="checkbox"' + (S.ignoreBaked ? " checked" : "") + '> Vista forzada de slots baked</label>' +
+    '<label class="chk"><input id="wFlip" type="checkbox"' + (w.flip ? " checked" : "") + '> PNG con el cañón a la izquierda (espejar accesorios)</label>';
+  const sync = (v) => {
+    w.scale = Math.max(0.1, Math.min(1.5, Math.round((+v || 1) * 1000) / 1000));
+    if ($("wScale")) $("wScale").value = w.scale;
+    if ($("wScaleN") && document.activeElement !== $("wScaleN")) $("wScaleN").value = w.scale;
+    save(); redraw(); updateSlotNumbers();
+  };
+  $("wScale").oninput = (e) => sync(e.target.value);
+  $("wScaleN").onchange = (e) => sync(e.target.value);
+  box.querySelectorAll("[data-baked]").forEach((c) => c.onchange = () => {
+    const s = c.getAttribute("data-baked");
+    w.baked = w.baked || [];
+    if (c.checked) { if (!w.baked.includes(s)) w.baked.push(s); } else w.baked = w.baked.filter((x) => x !== s);
+    save(); renderAll();
+  });
+  $("ignBaked").onchange = (e) => { S.ignoreBaked = e.target.checked; save(); redraw(); renderSlotCtl(); };
+  $("wFlip").onchange = (e) => { if (e.target.checked) w.flip = true; else delete w.flip; save(); renderAll(); };
+}
+
+function renderSlotCtl() {
+  const box = $("slotCtl"); const w = curW(); if (!w || !S.slot) { box.innerHTML = ""; return; }
+  const slot = S.slot; const a = w[slot]; const spec = (T.slots && T.slots[slot]) || {};
+  const baked = (w.baked || []).includes(slot);
+  if (!a) {
+    box.innerHTML = '<div class="box"><h3>' + LABEL[slot] + '</h3><div class="hint">Sin ancla (null): este slot no aplica a <b>' + S.weapon + '</b>.</div><div style="margin-top:8px"><button id="mkAnchor">Crear ancla en el centro</button></div></div>';
+    $("mkAnchor").onclick = () => {
+      w[slot] = { x: Math.round(w.size[0] / 2), y: Math.round(w.size[1] / 2), rot: 0, confidence: 0.2 };
+      save(); renderAll();
+    };
+    return;
+  }
+  const locked = a.approved === true;
+  const items = Object.keys(T.items || {}).filter((k) => T.items[k].slot === slot);
+  const curId = itemIdOf(slot);
+  const it = itemOf(slot);
+  const p = it ? M.place(a, it, w.scale, M.visualScale(T, slot, w)) : null;
+  box.innerHTML =
+    '<div class="box" style="flex:1 1 300px">' +
+      '<h3 style="color:' + COLOR[slot] + '">' + LABEL[slot] + ' <span class="hint">· ' + (spec.anchorHint || "") + '</span></h3>' +
+      (baked ? '<div class="warn">Parte <b>baked</b>: el PNG base ya trae esta pieza y chocaría con el accesorio. Propuesta: ' + (spec.bakedPolicy || "") + '</div>' : '') +
+      (locked ? '<div class="hint" style="margin-bottom:4px">Ancla aprobada: bloqueada. Desmarca «aprobado» para editar.</div>' : '') +
+      '<label class="ln"><span>ancla x</span><input id="aX" type="number" step="1" value="' + a.x + '"' + (locked ? " disabled" : "") + '><span>y</span><input id="aY" type="number" step="1" value="' + a.y + '"' + (locked ? " disabled" : "") + '></label>' +
+      '<label class="ln"><span>rotación</span><input id="aR" type="range" min="-45" max="45" step="0.5" value="' + a.rot + '"' + (locked ? " disabled" : "") + '><input id="aRN" type="number" step="0.5" value="' + a.rot + '"' + (locked ? " disabled" : "") + '><span>°</span></label>' +
+      '<label class="ln"><span>confidence</span><input id="aC" type="range" min="0" max="1" step="0.01" value="' + a.confidence + '"><input id="aCN" type="number" step="0.01" min="0" max="1" value="' + a.confidence + '"></label>' +
+      '<label class="chk"><input id="aAp" type="checkbox"' + (locked ? " checked" : "") + '> Aprobado (no se pisa al re-aplicar)</label>' +
+      '<div style="margin-top:4px"><button id="aNull">Quitar ancla (null)</button></div>' +
+    '</div>' +
+    '<div class="box" style="flex:1 1 300px">' +
+      '<h3>Accesorio del slot</h3>' +
+      '<select id="itemSel"><option value="">— ninguno —</option>' + items.map((k) => '<option value="' + k + '"' + (k === curId ? " selected" : "") + '>' + T.items[k].name + (T.items[k].sample ? " [muestra]" : "") + '</option>').join("") + '</select>' +
+      (it ?
+        '<div style="display:flex;gap:12px;align-items:flex-start;margin-top:8px">' +
+          '<canvas id="itemCv" width="176" height="176"></canvas>' +
+          '<div style="flex:1;min-width:120px">' +
+            '<div class="hint">' + it.png + ' · ' + (it.size ? it.size.join("×") : "") + ' px</div>' +
+            '<label class="ln"><span>ancla x</span><input id="iAX" type="number" step="1" value="' + it.anchor.x + '"></label>' +
+            '<label class="ln"><span>ancla y</span><input id="iAY" type="number" step="1" value="' + it.anchor.y + '"></label>' +
+            '<label class="ln"><span>escala item</span><input id="iS" type="number" step="0.05" min="0.1" value="' + (it.scale == null ? 1 : it.scale) + '"></label>' +
+            '<label class="ln"><span>visual item</span><input id="iV" type="number" step="0.05" min="0.1" value="' + (it.visualScale == null ? 1 : it.visualScale) + '"></label>' +
+            '<label class="ln"><span>rot item</span><input id="iR" type="number" step="0.5" value="' + (it.rot || 0) + '"></label>' +
+          '</div>' +
+        '</div>' +
+        '<div class="formula">' + (p ? 'pos = (' + a.x + ', ' + a.y + ') − (' + it.anchor.x + ', ' + it.anchor.y + ') × ' + p.scale.toFixed(3) + ' = (' + p.x.toFixed(1) + ', ' + p.y.toFixed(1) + ') · rot ' + p.rot + '°' : '') + '</div>' +
+        '<div class="hint">Arrastra el marcador de la vista chica para mover el ancla del accesorio.</div>'
+      : '<div class="hint" style="margin-top:6px">Elige un accesorio para ver y ajustar su ancla.</div>') +
+    '</div>';
+
+  // Editar sin reconstruir el panel (si no, el slider pierde el arrastre)
+  const setA = (patch, full) => {
+    Object.assign(a, patch);
+    if ($("aX") && document.activeElement !== $("aX")) $("aX").value = a.x;
+    if ($("aY") && document.activeElement !== $("aY")) $("aY").value = a.y;
+    if ($("aR")) $("aR").value = a.rot;
+    if ($("aRN") && document.activeElement !== $("aRN")) $("aRN").value = a.rot;
+    if ($("aC")) $("aC").value = a.confidence;
+    if ($("aCN") && document.activeElement !== $("aCN")) $("aCN").value = a.confidence;
+    save();
+    renderWeapons(); renderSlots(); redraw(); updateSlotNumbers();
+    if (full) renderSlotCtl();
+  };
+  if ($("aX")) $("aX").onchange = (e) => setA({ x: Math.round(+e.target.value || 0) });
+  if ($("aY")) $("aY").onchange = (e) => setA({ y: Math.round(+e.target.value || 0) });
+  const aRng = (v) => setA({ rot: Math.round(v * 2) / 2 });
+  if ($("aR")) $("aR").oninput = (e) => aRng(+e.target.value);
+  if ($("aRN")) $("aRN").onchange = (e) => aRng(+e.target.value);
+  const aConf = (v) => setA({ confidence: Math.max(0, Math.min(1, Math.round(v * 100) / 100)) });
+  if ($("aC")) $("aC").oninput = (e) => aConf(+e.target.value);
+  if ($("aCN")) $("aCN").onchange = (e) => aConf(+e.target.value);
+  if ($("aAp")) $("aAp").onchange = (e) => { if (e.target.checked) a.approved = true; else delete a.approved; save(); renderAll(); };
+  if ($("aNull")) $("aNull").onclick = () => { w[slot] = null; save(); renderAll(); };
+  if ($("itemSel")) $("itemSel").onchange = (e) => setItem(slot, e.target.value);
+
+  if (it) {
+    if ($("iAX")) $("iAX").onchange = (e) => { it.anchor.x = +e.target.value || 0; save(); renderAll(); };
+    if ($("iAY")) $("iAY").onchange = (e) => { it.anchor.y = +e.target.value || 0; save(); renderAll(); };
+    if ($("iS")) $("iS").onchange = (e) => { it.scale = Math.max(0.1, +e.target.value || 1); save(); renderAll(); };
+    if ($("iV")) $("iV").onchange = (e) => { it.visualScale = Math.max(0.1, +e.target.value || 1); save(); renderAll(); };
+    if ($("iR")) $("iR").onchange = (e) => { it.rot = +e.target.value || 0; save(); renderAll(); };
+    drawItemPreview(it, slot);
+  }
+}
+
+// ---------- canvas principal
+function canvasMetrics() {
+  const w = curW();
+  const W = w.size[0] || 10, H = w.size[1] || 10;
+  const cv = $("cv");
+  cv.width = (W + 2 * M.PAD) * ZOOM;
+  cv.height = (H + 2 * M.PAD) * ZOOM;
+  cv.style.maxWidth = Math.min(980, (W + 2 * M.PAD)) + "px";
+  return cv;
+}
+
+function redraw() {
+  const w = curW(); if (!w) return;
+  const cv = canvasMetrics();
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const used = {};
+  const wimg = imgFor(w.png);
+  const equipped = {};
+  SLOTS.forEach((s) => {
+    const it = itemOf(s);
+    if (!it) return;
+    if ((w.baked || []).includes(s) && !S.ignoreBaked) return;
+    used[it.png] = imgFor(it.png);
+    equipped[s] = itemIdOf(s);
+  });
+  used[w.png] = wimg;
+  M.drawComposite(ctx, {
+    weaponId: S.weapon, anchors: A, attachments: T, images: used, equipped,
+    pad: M.PAD, zoom: ZOOM, ignoreBaked: S.ignoreBaked,
+    overlay: (c) => drawMarkers(c, w),
+  });
+}
+
+function drawMarkers(ctx, w) {
+  SLOTS.forEach((slot) => {
+    const a = w[slot]; if (!a) return;
+    const sel = slot === S.slot;
+    const baked = (w.baked || []).includes(slot);
+    const col = COLOR[slot];
+    ctx.save();
+    ctx.lineWidth = sel ? 1.6 : 1;
+    ctx.strokeStyle = col;
+    ctx.fillStyle = col;
+    ctx.globalAlpha = sel ? 1 : 0.75;
+    const r = sel ? 7 : 4;
+    ctx.beginPath(); ctx.arc(a.x, a.y, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(a.x, a.y, 1.4, 0, Math.PI * 2); ctx.fill();
+    if (sel) {
+      ctx.setLineDash([3, 3]);
+      // eje de rotación
+      const rad = (a.rot || 0) * Math.PI / 180;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + Math.cos(rad) * 26, a.y + Math.sin(rad) * 26); ctx.stroke();
+      ctx.setLineDash([]);
+      if (a.approved) { ctx.font = "9px sans-serif"; ctx.fillText("✓", a.x + 9, a.y - 8); }
+    }
+    if (baked) { ctx.font = "8px sans-serif"; ctx.fillText("baked", a.x + 6, a.y + (sel ? 18 : 13)); }
+    ctx.restore();
+  });
+  const ss = w && w.stockSight;
+  if (ss) {
+    ctx.save();
+    ctx.strokeStyle = "#be5f0f"; ctx.fillStyle = "#be5f0f"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(ss.x, ss.y, 6, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ss.x - 11, ss.y); ctx.lineTo(ss.x + 11, ss.y); ctx.moveTo(ss.x, ss.y - 11); ctx.lineTo(ss.x, ss.y + 11); ctx.stroke();
+    ctx.font = "9px sans-serif"; ctx.fillText("mira stock", ss.x + 8, ss.y - 8);
+    ctx.restore();
+  }
+}
+
+function toWeaponPx(ev) {
+  const cv = $("cv"), r = cv.getBoundingClientRect(), w = curW();
+  const lw = w.size[0] + 2 * M.PAD, lh = w.size[1] + 2 * M.PAD;
+  return { x: ((ev.clientX - r.left) / r.width) * lw - M.PAD, y: ((ev.clientY - r.top) / r.height) * lh - M.PAD };
+}
+
+let drag = null;
+const cvEl = $("cv");
+cvEl.addEventListener("pointerdown", (ev) => {
+  const w = curW(); if (!w) return;
+  const p = toWeaponPx(ev);
+  let hit = null, best = 1e9;
+  SLOTS.forEach((s) => { const a = w[s]; if (!a) return; const d = Math.hypot(a.x - p.x, a.y - p.y); if (d < 12 && d < best) { best = d; hit = s; } });
+  if (!hit) {
+    // clic dentro del accesorio equipado del slot seleccionado -> arrastra su ancla de arma
+    const s = S.slot, a = w[s], it = itemOf(s);
+    if (a && it && a.approved !== true) {
+      const sc = w.scale * (it.scale || 1);
+      const itm = imgs[it.png]; const iw = (itm && itm.naturalWidth) || (it.size && it.size[0]) || 0, ih = (itm && itm.naturalHeight) || (it.size && it.size[1]) || 0;
+      const left = a.x - it.anchor.x * sc, top = a.y - it.anchor.y * sc;
+      if (p.x >= left && p.x <= left + iw * sc && p.y >= top && p.y <= top + ih * sc) hit = s;
+    }
+  }
+  if (!hit) return;
+  S.slot = hit;
+  const a = w[hit];
+  if (a && a.approved === true) { renderAll(); msg("Ancla aprobada: desmarca «aprobado» para moverla."); return; }
+  drag = { slot: hit };
+  try { cvEl.setPointerCapture(ev.pointerId); } catch (e) {}
+  renderAll();
+});
+cvEl.addEventListener("pointermove", (ev) => {
+  if (!drag) return;
+  const w = curW(), a = w && w[drag.slot]; if (!a) return;
+  const p = toWeaponPx(ev);
+  a.x = Math.max(0, Math.min(w.size[0], Math.round(p.x)));
+  a.y = Math.max(0, Math.min(w.size[1], Math.round(p.y)));
+  save(); renderSlots(); redraw(); updateSlotNumbers();
+});
+function endDrag() { if (drag) { drag = null; renderSlotCtl(); } }
+cvEl.addEventListener("pointerup", endDrag);
+cvEl.addEventListener("pointercancel", endDrag);
+
+function updateSlotNumbers() {
+  const w = curW(), a = w && w[S.slot];
+  const it = itemOf(S.slot);
+  if (a && $("aX") && document.activeElement !== $("aX")) $("aX").value = a.x;
+  if (a && $("aY") && document.activeElement !== $("aY")) $("aY").value = a.y;
+  const f = document.querySelector("#slotCtl .formula");
+  if (f && a && it) { const p = M.place(a, it, w.scale, M.visualScale(T, S.slot, w)); f.textContent = "pos = (" + a.x + ", " + a.y + ") − (" + it.anchor.x + ", " + it.anchor.y + ") × " + p.scale.toFixed(3) + " = (" + p.x.toFixed(1) + ", " + p.y.toFixed(1) + ") · rot " + p.rot + "°"; }
+}
+
+// ---------- vista chica del accesorio (arrastrar su ancla)
+function itemCanvasMetrics(it, slot) {
+  const c = $("itemCv"); if (!c) return null;
+  const im = imgFor(it.png);
+  const W = im.naturalWidth || (it.size && it.size[0]) || 64, H = im.naturalHeight || (it.size && it.size[1]) || 64;
+  const box = 176, pad = 14;
+  const z = Math.min((box - 2 * pad) / W, (box - 2 * pad) / H);
+  const ox = (box - W * z) / 2, oy = (box - H * z) / 2;
+  const ctx = c.getContext("2d");
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, box, box);
+  ctx.imageSmoothingEnabled = true;
+  if (im.complete && im.naturalWidth) ctx.drawImage(im, ox, oy, W * z, H * z);
+  ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.strokeRect(ox + .5, oy + .5, W * z - 1, H * z - 1);
+  const ax = ox + it.anchor.x * z, ay = oy + it.anchor.y * z;
+  ctx.strokeStyle = COLOR[slot]; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.arc(ax, ay, 6, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ax - 9, ay); ctx.lineTo(ax + 9, ay); ctx.moveTo(ax, ay - 9); ctx.lineTo(ax, ay + 9); ctx.stroke();
+  return { z, ox, oy, W, H };
+}
+function drawItemPreview(it, slot) { cM = itemCanvasMetrics(it, slot); }
+let cM = null, itemDrag = null;
+$("slotCtl").addEventListener("pointerdown", (ev) => {
+  if (ev.target && ev.target.id === "itemCv") {
+    const it = itemOf(S.slot); if (!it || !cM) return;
+    itemDrag = S.slot;
+    try { ev.target.setPointerCapture(ev.pointerId); } catch (e) {}
+  }
+});
+document.addEventListener("pointermove", (ev) => {
+  const it = itemOf(S.slot); if (!it || !itemDrag || !cM) return;
+  const c = $("itemCv"); if (!c) return;
+  const r = c.getBoundingClientRect();
+  const cx = (ev.clientX - r.left) / r.width * 176, cy = (ev.clientY - r.top) / r.height * 176;
+  const nx = Math.max(-32, Math.min(cM.W + 32, Math.round(((cx - cM.ox) / cM.z) * 10) / 10));
+  const ny = Math.max(-32, Math.min(cM.H + 32, Math.round(((cy - cM.oy) / cM.z) * 10) / 10));
+  if (nx === it.anchor.x && ny === it.anchor.y) return;
+  it.anchor.x = nx; it.anchor.y = ny;
+  if ($("iAX")) $("iAX").value = nx;
+  if ($("iAY")) $("iAY").value = ny;
+  save(); drawItemPreview(it, S.slot); redraw(); updateSlotNumbers();
+});
+document.addEventListener("pointerup", () => { if (itemDrag) { itemDrag = null; } });
+
+// ---------- render global
+function renderAll() {
+  if (!S.weapon || !A[S.weapon]) S.weapon = M.sortWeapons(A)[0] && M.sortWeapons(A)[0].id;
+  if (!S.slot) S.slot = M.sortSlots(A[S.weapon]).find((s) => A[S.weapon][s]) || "optic";
+  ensureEquipped();
+  renderWeapons(); renderSlots(); renderWeaponCtl(); renderSlotCtl(); redraw();
+}
+
+// ---------- exportar / importar
+function cleanAnchor(a) {
+  const o = { x: Math.round(a.x * 10) / 10, y: Math.round(a.y * 10) / 10, rot: Math.round((a.rot || 0) * 2) / 2, confidence: Math.round(a.confidence * 100) / 100 };
+  if (typeof a.note === "string") o.note = a.note;
+  if (a.approved === true) o.approved = true;
+  return o;
+}
+function exportAnchors() {
+  const out = {};
+  Object.keys(A).forEach((id) => {
+    const w = A[id];
+    const o = { png: w.png, size: w.size, scale: w.scale, baked: w.baked || [] };
+    Object.keys(w).forEach((k) => { if (!(k in o) && k !== "_drag" && SLOTS.indexOf(k) < 0) o[k] = clone(w[k]); });
+    SLOTS.forEach((s) => { o[s] = w[s] ? cleanAnchor(w[s]) : null; });
+    out[id] = o;
+  });
+  return out;
+}
+function exportAttachments() {
+  const out = clone(T);
+  Object.keys(out.items || {}).forEach((k) => {
+    const it = out.items[k];
+    it.anchor = { x: Math.round(it.anchor.x * 10) / 10, y: Math.round(it.anchor.y * 10) / 10 };
+    if (it._drag) delete it._drag;
+  });
+  return out;
+}
+function download(name, obj) {
+  const blob = new Blob([JSON.stringify(obj, null, 2) + "\n"], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  msg("Exportado " + name);
+}
+$("expA").onclick = () => download("weapon-anchors.json", exportAnchors());
+$("expT").onclick = () => download("attachments.json", exportAttachments());
+
+function readFile(input, cb) {
+  const f = input.files && input.files[0]; if (!f) return;
+  const fr = new FileReader();
+  fr.onload = () => { try { cb(JSON.parse(fr.result)); } catch (e) { msg("JSON inválido: " + e.message); } input.value = ""; };
+  fr.readAsText(f);
+}
+$("impA").onchange = (e) => readFile(e.target, (j) => {
+  A = normalizeAnchors(j); srcNote = "anclas importadas"; save();
+  if (!A[S.weapon]) S.weapon = null; S.slot = null; msg("Anclas importadas (" + Object.keys(A).length + " armas)."); renderAll();
+});
+$("impT").onchange = (e) => readFile(e.target, (j) => {
+  if (!j || !j.items) return msg("attachments.json sin 'items'.");
+  T = j; srcNote = "accesorios importados"; save(); msg("Accesorios importados (" + Object.keys(T.items).length + ")."); renderAll();
+});
+$("impFresh").onchange = (e) => readFile(e.target, (j) => {
+  const res = M.mergeAnchors(A, normalizeAnchors(j));
+  A = normalizeAnchors(res.merged); srcNote = "propuesta re-aplicada"; save();
+  msg("Propuesta re-aplicada. Anclas aprobadas conservadas: " + (res.kept.length ? res.kept.join(", ") : "ninguna") + ".");
+  renderAll();
+});
+$("reset").onclick = () => {
+  localStorage.removeItem(LS_KEY);
+  A = normalizeAnchors(seedA()); T = seedT(); S.equipped = {}; S.weapon = null; S.slot = null; S.ignoreBaked = false;
+  srcNote = "datos internos del editor"; save(); msg("Restablecido a la copia inicial. Vuelve a abrir el HTML para leer los JSON del disco."); renderAll();
+};
+
+// ---------- arranque: fetch de los JSON; si falla (file://), usa la copia interna
+async function boot() {
+  let stored = null;
+  try { stored = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) {}
+  if (stored && stored.anchors && stored.attachments) {
+    A = normalizeAnchors(stored.anchors); T = stored.attachments; S.equipped = stored.equipped || {}; srcNote = stored.srcNote || "localStorage";
+    msg("Cargado desde localStorage. Botón «Restablecer» para volver a los JSON del disco.");
+  } else {
+    try {
+      const [ra, rt] = await Promise.all([fetch("weapon-anchors.json", { cache: "no-store" }), fetch("attachments.json", { cache: "no-store" })]);
+      if (!ra.ok || !rt.ok) throw new Error("HTTP");
+      A = normalizeAnchors(await ra.json()); T = await rt.json(); srcNote = "JSON del disco";
+      msg("Cargados weapon-anchors.json y attachments.json.");
+    } catch (e) {
+      A = normalizeAnchors(seedA()); T = seedT(); srcNote = "copia interna (fetch bloqueado)";
+      msg("No se pudo leer por fetch (abre con un servidor local para editar los JSON del disco). Usando copia interna; puedes importar/exportar JSON.");
+    }
+  }
+  renderAll();
+}
+boot();
+})();
+</script>
+</body>
+</html>

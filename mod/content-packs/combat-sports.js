@@ -3,7 +3,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
 */
 /* [mod] Combat Sports (combat-sports.js). Kickboxing, Muay Thai, pro wrestling, amateur wrestling, judo,
  * karate, taekwondo, BJJ, sambo and fencing: a full fighting career plus the industry around it.
- * Boxing and MMA stay in unsorted/fighter.js (the "Fighter" career); the hub links to it instead of duplicating it.
+ * Boxing and MMA stay in unsorted/fighter.js (the "Fighter" career). It is not a separate row in the careers list:
+ * the Combat Sports row replaces it and opens it from the sport picker and from the hub.
  *
  * Career: pick a sport, join a gym, train (sessions per year, coach and gym quality), rank up, sign with a
  * promotion, fight on cards with rounds and judges, win belts, get sponsors, chase media, retire and open a gym,
@@ -715,14 +716,18 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
   const info = (t, l) => card({ title: t, lead: l, ok: () => {} });
   const back = () => { try { if (typeof openActivities === "function") openActivities(); else screen.classList.remove("open"); } catch { screen.classList.remove("open"); } };
 
+  const openFighter = () => {
+    if (window.FIGHTER && typeof window.FIGHTER.open === "function") return window.FIGHTER.open();
+    info("Boxing and MMA", "The Fighter career is not available right now.");
+  };
   function startCareer() {
     const n = N();
     const y = year();
     const avail = Object.keys(SPORTS).filter((k) => SPORTS[k].since <= y);
     if (!avail.length) return info("Nothing yet", `There is no organized combat sport in ${y} that you can start right now.`);
-    const choices = avail.map((k) => [SPORTS[k].n, () => pickGym(k)]);
+    const choices = [["Boxing or MMA (Fighter)", () => openFighter()], ...avail.map((k) => [SPORTS[k].n, () => pickGym(k)])];
     choices.push(["Cancel", () => {}]);
-    card({ title: "Pick a sport", lead: `It is ${y}. What do you want to compete in?<br><br>You compete in the ${pgender() === "f" ? "women's" : "men's"} divisions of the sport you pick. Managers, sponsors, merchandise and pay-per-view follow once you are ranked.<br><br><i>Boxing and MMA are their own career: Special Careers, Fighter.</i>`, choices });
+    card({ title: "Pick a sport", lead: `It is ${y}. What do you want to compete in?<br><br>You compete in the ${pgender() === "f" ? "women's" : "men's"} divisions of the sport you pick. Managers, sponsors, merchandise and pay-per-view follow once you are ranked.`, choices });
   }
   function pickGym(sport) {
     const choices = GYMS.filter((g) => g[4] === "any" || g[4] === sport).map((g) => {
@@ -783,7 +788,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     h += row("skills", "emoji/1f4aa.png", "Attributes", ATTR.map(([k]) => `${ATTR_NAME[k].slice(0, 3)} ${Math.round(n.attrs[k])}`).join(" · "));
     if (n.gen > 1) h += row("dynasty", "emoji/1f3ad.png", `${ord(n.gen)} generation`, `${n.dynasty} · ${dynFor(n.dynasty).length} fighter${dynFor(n.dynasty).length === 1 ? "" : "s"} before you`);
     h += row("legacy", "emoji/1f451.png", "Legends", `${hof().length} names in the record book`);
-    h += row("boxing", "emoji/1f94b.png", "Boxing and MMA", "The Fighter career (separate)");
+    h += row("boxing", "emoji/1f94b.png", "Boxing and MMA", "Open the Fighter career");
     if (!n.retired) h += row("retire", "emoji/1f6d1.png", "Retire", "End the career and pick what comes next");
     sList.innerHTML = h;
     wire({
@@ -803,10 +808,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       skills: () => info("Attributes", ATTR.map(([k]) => `${ATTR_NAME[k]}: <b>${Math.round(n.attrs[k])}</b>`).join("<br>") + `<br><br>Overall: ${Math.round(overall(n))}. Fatigue and health change how you actually perform.`),
       dynasty: () => info("Family", `${esc(n.dynasty)}<br><br>${dynFor(n.dynasty).map((x) => `${ord(x.gen || 1)} generation: ${esc(x.name)} — ${esc(x.sport)}, ${esc(x.rec)}, ${x.titles} title${x.titles === 1 ? "" : "s"} (${x.year})`).join("<br>") || "No family record yet."}<br><br>Retire, start a new life with the same last name and the next generation inherits the name, better tools and a small head start.`),
       legacy: () => info("Legends", hof().slice(0, 10).map((x) => `${esc(x.name)} — ${esc(x.sport)} · ${esc(x.rec)} · ${x.titles} title${x.titles === 1 ? "" : "s"}${x.gen > 1 ? ` · ${ord(x.gen)} generation` : ""}${x.legend ? " · Hall of Fame" : ""}`).join("<br>") || "Nobody yet. Be the first."),
-      boxing: () => {
-        if (window.FIGHTER && typeof window.FIGHTER.open === "function") return window.FIGHTER.open();
-        info("Boxing and MMA", "The Fighter career handles boxing and MMA. Start it in Occupation, Special Careers.");
-      },
+      boxing: openFighter,
       retire: () => card({ title: "Retire?", lead: "This ends your career for good. You can still run a gym, a promotion, a management company or a media career.", choices: [["Retire", () => { retire(n, "choice"); postMenu(); }], ["Keep fighting", () => {}]] }),
     });
   }
@@ -1024,14 +1026,26 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     window.openSpecialCareers = function () {
       const out = orig.apply(this, arguments);
       try {
+        const oldFighter = sList.querySelector('[data-pack="fighter"]');
         if (!document.getElementById("spCombat")) {
           const n = N();
-          const first = sList.querySelector(".sp-pack");
-          const sub = n.active && !n.retired ? `${S(n).n} · ${n.div}${n.champ ? " · champion" : ""} · #${rankIn(n) || "—"}` : "Kickboxing, Muay Thai, wrestling, judo, karate, BJJ and more";
+          const isFighter = !!(state.job && state.job.fighter && window.FIGHTER);
+          const first = oldFighter || sList.querySelector(".sp-pack");
+          const sub = isFighter
+            ? "Boxing and MMA · active fighter"
+            : n.active && !n.retired
+              ? `${S(n).n} · ${n.div}${n.champ ? " · champion" : ""} · #${rankIn(n) || "—"}`
+              : "Boxing, MMA, kickboxing, Muay Thai, wrestling, judo, karate, BJJ and more";
           const html = `<div class="row sp-pack" id="spCombat"><img src="${ICON}" alt="" style="object-fit:contain"><div class="t"><b>Combat Sports</b><span>${esc(sub)}</span></div>${chev()}</div>`;
           first ? first.insertAdjacentHTML("beforebegin", html) : sList.insertAdjacentHTML("beforeend", html);
-          document.getElementById("spCombat").onclick = () => (snd("choice"), openCombat());
+          document.getElementById("spCombat").onclick = () => {
+            snd("choice");
+            if (state.job && state.job.fighter && window.FIGHTER) return window.FIGHTER.open();
+            openCombat();
+          };
         }
+        // Fighter is part of Combat Sports now: keep one row in the careers list
+        if (oldFighter) oldFighter.remove();
       } catch (e) { warn("menu", e); }
       return out;
     };

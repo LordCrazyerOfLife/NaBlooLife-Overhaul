@@ -1190,19 +1190,26 @@
         name = sp[1],
         desc = sp[2] || "";
       if (!id || !name) continue;
-      const icon = (specialIcons && specialIcons[id]) || "special/" + id + ".png";
+      // Fighter (boxing and MMA) is now inside the Combat Sports career: one search entry only
+      const fighterEntry = id === "fighter";
+      const icon = fighterEntry ? "emoji/1f94a.png" : (specialIcons && specialIcons[id]) || "special/" + id + ".png";
       addEntry(
         ix,
         "Careers",
-        name,
-        desc + " · Special career",
+        fighterEntry ? "Combat Sports" : name,
+        fighterEntry ? "Boxing, MMA, kickboxing, Muay Thai, wrestling and more · Special career" : desc + " · Special career",
         icon,
         () => {
+          if (fighterEntry) {
+            try {
+              if (window.FL_COMBAT && typeof window.FL_COMBAT.open === "function") return window.FL_COMBAT.open();
+            } catch (e) {}
+          }
           // The Occupation merge script places special career packs directly in Occupation.
           runGlobal("openOccupation");
-          after(() => focusRow(findRow('[data-pack="' + id + '"]')));
+          after(() => focusRow(findRow(fighterEntry ? '[data-pack="fighter"], #spCombat' : '[data-pack="' + id + '"]')));
         },
-        { keywords: "career special job " + id },
+        { keywords: "career special job " + (fighterEntry ? "fighter combat sports boxing mma" : id) },
       );
     }
 

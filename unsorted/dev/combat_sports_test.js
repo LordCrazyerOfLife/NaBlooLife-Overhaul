@@ -25,7 +25,7 @@ w.notice = (t, b, cb) => { if (typeof cb === "function") cb(); };
 w.setTimeout = (f) => { try { f(); } catch (e) { console.log("FAIL boot " + e.message); } return 0; };
 
 let mode = "first";
-const STOP = /^(Cancel|Back|Not now|Keep fighting|Decline|Nothing)/;
+const STOP = /^(Cancel|Back|Not now|Keep fighting|Decline|Nothing|Boxing or MMA)/;
 const drain = (limit = 2000) => {
   let n = 0;
   while (cards.length && n++ < limit) {

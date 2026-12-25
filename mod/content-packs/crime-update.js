@@ -22,6 +22,8 @@
   };
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const statLabel = { attention: "Police Attention", evidence: "Evidence", wanted: "Wanted Status", rep: "Street Reputation", loyalty: "Loyalty", rivalry: "Rivalry" };
+  // [fix] Crime Life shared events only happen to members of a criminal organization, and never to babies or children
+  const SHARED_MIN_AGE = 13;
 
   function CU() {
     if (typeof state === "undefined") return null;
@@ -283,7 +285,14 @@
     return Array.isArray(window.FL_CRIME_EVENTS) ? window.FL_CRIME_EVENTS : [];
   }
   function eventFits(ev) {
-    if (!ev || !ev.cond) return true;
+    if (!ev) return false;
+    const age = typeof state !== "undefined" ? Number(state.age) || 0 : 0;
+    if (age < SHARED_MIN_AGE) return false;
+    const path = activePath();
+    if (!path) return false;
+    if (ev.path && ev.path !== path) return false;
+    if (ev.minAge != null && age < Number(ev.minAge)) return false;
+    if (!ev.cond) return true;
     const c = CU();
     for (const k of Object.keys(ev.cond)) if ((c.stats[k] || 0) < ev.cond[k]) return false;
     return true;
@@ -318,6 +327,9 @@
   function fireSharedEvent(force) {
     const c = CU();
     if (state.dead) return false;
+    // [fix] no Crime Life events without a criminal organization or for under-age characters
+    if (!activePath()) return false;
+    if ((Number(state.age) || 0) < SHARED_MIN_AGE) return false;
     if (!force && c.lastEventAge === state.age) return false;
     const ev = pickSharedEvent();
     if (!ev) return false;
@@ -440,7 +452,7 @@
     tickDelayed();
     if (!state.prison) {
       safeTick();
-      if (chance(0.55)) fireSharedEvent(false);
+      if (activePath() && (Number(state.age) || 0) >= SHARED_MIN_AGE && chance(0.55)) fireSharedEvent(false);
     }
     if (window.renderStats) { try { renderStats(); } catch (e) {} }
   }

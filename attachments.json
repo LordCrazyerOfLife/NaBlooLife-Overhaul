@@ -1,0 +1,815 @@
+{
+  "version": 3,
+  "reference": {
+    "pxPerMm": 1.284,
+    "basedOn": "glock01 = Glock 17: 262 px de ancho / 204 mm reales de largo",
+    "formula": "pos = anclaArma - anclaAccesorio * scale; scale = weapon.scale * (item.scale || 1) * visualScale(slot, categoría) * visualScale(item); weapon.scale = (anchoPngArma / largoRealArmaMm) / 1.284",
+    "visualScale": "Multiplicadores solo visuales (no cambian weapon.scale ni realMm): slots[slot].visualScale[categoría] por slot y categoría de arma (todos 1.0 ahora) e items[id].visualScale por accesorio (sight01 = 1.6; sight02 y sight03 = 1.15; foregrip = 1.8; el resto 1.0).",
+    "style": "Los PNG de armas son recortes laterales tipo foto (sin contorno dibujado), gris neutro, luz cenital suave, alfa limpio. Los accesorios siguen ese mismo estilo."
+  },
+  "slots": {
+    "optic": {
+      "label": "Mira",
+      "refSize": [
+        64,
+        40
+      ],
+      "anchorAt": [
+        0.5,
+        0.95
+      ],
+      "anchorHint": "centro de la base de montaje (abajo)",
+      "z": 30,
+      "visualScale": {
+        "default": 1.0,
+        "pistol": 1.0,
+        "rifle": 1.0,
+        "ak": 1.0,
+        "smg": 1.0,
+        "shotgun": 1.0
+      },
+      "bakedPolicy": "Nunca viene dibujada en el PNG base. Libre.",
+      "style": {
+        "view": "perfil lateral, apuntando a la derecha (misma direccion que el arma)",
+        "outline": "sin contorno; borde con alfa suave de 1-2 px, sin halo blanco",
+        "shading": "gris neutro (#181a1d a #5c6169), luz desde arriba, sin brillos fuertes",
+        "density": "1:1 con la densidad de referencia (1.284 px/mm, glock01); no reescalar (evitar desenfoque)",
+        "trim": "recorte al alfa con 1 px de margen, fondo transparente"
+      }
+    },
+    "grip": {
+      "label": "Empuñadura",
+      "refSize": [
+        30,
+        80
+      ],
+      "anchorAt": [
+        0.5,
+        0.08
+      ],
+      "anchorHint": "centro de la abrazadera superior (donde toca el riel o guardamanos)",
+      "z": 10,
+      "visualScale": {
+        "default": 1.0,
+        "pistol": 1.0,
+        "rifle": 1.0,
+        "ak": 1.0,
+        "smg": 1.0,
+        "shotgun": 1.0
+      },
+      "bakedPolicy": "Si el arma no tiene punto de montaje, el ancla del arma es null y el slot queda bloqueado. La empuñadura de pistola del PNG base no es este slot.",
+      "style": {
+        "view": "perfil lateral, vertical, hacia abajo",
+        "outline": "sin contorno; alfa suave de 1-2 px",
+        "shading": "polimero oscuro (#141619 a #565b62), luz cenital, ranuras sutiles, sin brillos duros",
+        "density": "1:1 con la densidad de referencia (1.284 px/mm, glock01)",
+        "trim": "recorte al alfa con 1 px de margen, fondo transparente"
+      }
+    },
+    "stock": {
+      "label": "Culata",
+      "refSize": [
+        112,
+        64
+      ],
+      "anchorAt": [
+        0.95,
+        0.47
+      ],
+      "anchorHint": "extremo derecho, centro del tubo (donde entra en el arma)",
+      "z": -20,
+      "visualScale": {
+        "default": 1.0,
+        "pistol": 1.0,
+        "rifle": 1.0,
+        "ak": 1.0,
+        "smg": 1.0,
+        "shotgun": 1.0
+      },
+      "bakedPolicy": "Varios PNG ya traen la culata dibujada. Conviene separarla en una capa PNG propia (como los cargadores Glock). Mientras tanto, el slot esta en baked y el renderer lo bloquea. La mascara es ultima opcion: al quitar la culata se pierde el pixel original.",
+      "style": {
+        "view": "perfil lateral, culata a la izquierda y tubo hacia la derecha",
+        "outline": "sin contorno; alfa suave de 1-2 px",
+        "shading": "polimero/metal oscuro (#101114 a #52565d), luz cenital, goma mas oscura",
+        "density": "1:1 con la densidad de referencia (1.284 px/mm, glock01)",
+        "trim": "recorte al alfa con 1 px de margen, fondo transparente"
+      }
+    },
+    "mag": {
+      "label": "Cargador",
+      "refSize": [
+        48,
+        100
+      ],
+      "anchorAt": [
+        0.5,
+        0.05
+      ],
+      "anchorHint": "centro de la boca del cargador (arriba)",
+      "z": -10,
+      "visualScale": {
+        "default": 1.0,
+        "pistol": 1.0,
+        "rifle": 1.0,
+        "ak": 1.0,
+        "smg": 1.0,
+        "shotgun": 1.0
+      },
+      "bakedPolicy": "Glock ya separa el cargador en capas (GLOCK_LAYERS base + mag), asi que no esta baked. En los rifles sueltos el cargador viene dibujado: separarlo en capa propia (recomendado) o bloquear. La mascara solo si se acepta perder el cargador base al quitarlo.",
+      "style": {
+        "view": "perfil lateral, arriba en la boca, curvo/recto segun familia",
+        "outline": "sin contorno; alfa suave de 1-2 px",
+        "shading": "acero/polimero oscuro (#121417 a #565b62), nervaduras finas, luz cenital",
+        "density": "1:1 con la densidad de referencia (1.284 px/mm, glock01)",
+        "trim": "recorte al alfa con 1 px de margen, fondo transparente"
+      }
+    },
+    "backplate": {
+      "label": "Backplate",
+      "refSize": [
+        18,
+        32
+      ],
+      "anchorAt": [
+        0.5,
+        0.5
+      ],
+      "anchorHint": "centro de la placa",
+      "z": 20,
+      "visualScale": {
+        "default": 1.0,
+        "pistol": 1.0,
+        "rifle": 1.0,
+        "ak": 1.0,
+        "smg": 1.0,
+        "shotgun": 1.0
+      },
+      "bakedPolicy": "Solo aplica a armas con placa trasera extraible (por ejemplo Glocks). En el resto el ancla es null. No separar capa.",
+      "style": {
+        "view": "perfil lateral: placa vertical fina en el borde trasero de la corredera",
+        "outline": "sin contorno; alfa suave de 1-2 px",
+        "shading": "gris neutro o color plano con bisel suave; luz cenital",
+        "density": "1:1 con la densidad de referencia (1.284 px/mm, glock01)",
+        "trim": "recorte al alfa con 1 px de margen, fondo transparente"
+      }
+    }
+  },
+  "items": {
+    "reddot_holosun": {
+      "slot": "optic",
+      "name": "Red dot (muestra, recortado de optic-02.png)",
+      "png": "guns/mods/optic.png",
+      "size": [
+        64,
+        37
+      ],
+      "anchor": {
+        "x": 30,
+        "y": 36
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "sample": true
+    },
+    "foregrip": {
+      "slot": "grip",
+      "name": "Empuñadura vertical (muestra)",
+      "png": "guns/mods/grip.png",
+      "size": [
+        30,
+        80
+      ],
+      "anchor": {
+        "x": 15,
+        "y": 6
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.8,
+      "sample": true
+    },
+    "stock_tac": {
+      "slot": "stock",
+      "name": "Culata tactica (muestra)",
+      "png": "guns/mods/stock.png",
+      "size": [
+        112,
+        64
+      ],
+      "anchor": {
+        "x": 106,
+        "y": 30
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "sample": true
+    },
+    "mag_glock_ext": {
+      "slot": "mag",
+      "name": "Cargador extendido Glock (muestra, de mag-extended-06.png)",
+      "png": "guns/mods/mag_glock.png",
+      "size": [
+        41,
+        88
+      ],
+      "anchor": {
+        "x": 20,
+        "y": 4
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "sample": true
+    },
+    "mag_ak": {
+      "slot": "mag",
+      "name": "Cargador AK curvo (muestra)",
+      "png": "guns/mods/mag_ak.png",
+      "size": [
+        52,
+        100
+      ],
+      "anchor": {
+        "x": 26,
+        "y": 5
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "sample": true
+    },
+    "mag_ar": {
+      "slot": "mag",
+      "name": "Cargador AR recto (muestra)",
+      "png": "guns/mods/mag_ar.png",
+      "size": [
+        44,
+        84
+      ],
+      "anchor": {
+        "x": 22,
+        "y": 4
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "sample": true
+    },
+    "mag_mdraco": {
+      "slot": "mag",
+      "name": "Cargador mdraco (capa separada del PNG base)",
+      "png": "guns/mods/mag_mdraco.png",
+      "size": [
+        48,
+        57
+      ],
+      "anchor": {
+        "x": 13.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 3.636364
+    },
+    "mag_akm": {
+      "slot": "mag",
+      "name": "Cargador akm (capa separada del PNG base)",
+      "png": "guns/mods/mag_akm.png",
+      "size": [
+        51,
+        54
+      ],
+      "anchor": {
+        "x": 12.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.219409
+    },
+    "mag_akml": {
+      "slot": "mag",
+      "name": "Cargador akml (capa separada del PNG base)",
+      "png": "guns/mods/mag_akml.png",
+      "size": [
+        51,
+        53
+      ],
+      "anchor": {
+        "x": 13.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.219409
+    },
+    "mag_akmd": {
+      "slot": "mag",
+      "name": "Cargador akmd (capa separada del PNG base)",
+      "png": "guns/mods/mag_akmd.png",
+      "size": [
+        55,
+        58
+      ],
+      "anchor": {
+        "x": 14.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.065041
+    },
+    "mag_akms": {
+      "slot": "mag",
+      "name": "Cargador akms (capa separada del PNG base)",
+      "png": "guns/mods/mag_akms.png",
+      "size": [
+        50,
+        53
+      ],
+      "anchor": {
+        "x": 12.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.291845
+    },
+    "mag_draco": {
+      "slot": "mag",
+      "name": "Cargador draco (capa separada del PNG base)",
+      "png": "guns/mods/mag_draco.png",
+      "size": [
+        36,
+        45
+      ],
+      "anchor": {
+        "x": 12.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 3.861004
+    },
+    "mag_ak103": {
+      "slot": "mag",
+      "name": "Cargador ak103 (capa separada del PNG base)",
+      "png": "guns/mods/mag_ak103.png",
+      "size": [
+        41,
+        53
+      ],
+      "anchor": {
+        "x": 13.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.291845
+    },
+    "mag_ak12": {
+      "slot": "mag",
+      "name": "Cargador ak12 (capa separada del PNG base)",
+      "png": "guns/mods/mag_ak12.png",
+      "size": [
+        47,
+        53
+      ],
+      "anchor": {
+        "x": 15.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.329004
+    },
+    "mag_ak74": {
+      "slot": "mag",
+      "name": "Cargador ak74 (capa separada del PNG base)",
+      "png": "guns/mods/mag_ak74.png",
+      "size": [
+        48,
+        59
+      ],
+      "anchor": {
+        "x": 15.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.291845
+    },
+    "mag_ak74f": {
+      "slot": "mag",
+      "name": "Cargador ak74f (capa separada del PNG base)",
+      "png": "guns/mods/mag_ak74f.png",
+      "size": [
+        54,
+        60
+      ],
+      "anchor": {
+        "x": 12.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.464286
+    },
+    "mag_ak74m": {
+      "slot": "mag",
+      "name": "Cargador ak74m (capa separada del PNG base)",
+      "png": "guns/mods/mag_ak74m.png",
+      "size": [
+        45,
+        55
+      ],
+      "anchor": {
+        "x": 12.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.255319
+    },
+    "mag_ak74p": {
+      "slot": "mag",
+      "name": "Cargador ak74p (capa separada del PNG base)",
+      "png": "guns/mods/mag_ak74p.png",
+      "size": [
+        45,
+        56
+      ],
+      "anchor": {
+        "x": 12.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.237288
+    },
+    "mag_ak74p2": {
+      "slot": "mag",
+      "name": "Cargador ak74p2 (capa separada del PNG base)",
+      "png": "guns/mods/mag_ak74p2.png",
+      "size": [
+        47,
+        59
+      ],
+      "anchor": {
+        "x": 14.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.424779
+    },
+    "mag_akmod": {
+      "slot": "mag",
+      "name": "Cargador akmod (capa separada del PNG base)",
+      "png": "guns/mods/mag_akmod.png",
+      "size": [
+        43,
+        62
+      ],
+      "anchor": {
+        "x": 10.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.504505
+    },
+    "mag_akmsw": {
+      "slot": "mag",
+      "name": "Cargador akmsw (capa separada del PNG base)",
+      "png": "guns/mods/mag_akmsw.png",
+      "size": [
+        56,
+        58
+      ],
+      "anchor": {
+        "x": 13.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.273504
+    },
+    "mag_akr": {
+      "slot": "mag",
+      "name": "Cargador akr (capa separada del PNG base)",
+      "png": "guns/mods/mag_akr.png",
+      "size": [
+        47,
+        68
+      ],
+      "anchor": {
+        "x": 11.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.484305
+    },
+    "mag_aks74u": {
+      "slot": "mag",
+      "name": "Cargador aks74u (capa separada del PNG base)",
+      "png": "guns/mods/mag_aks74u.png",
+      "size": [
+        38,
+        56
+      ],
+      "anchor": {
+        "x": 10.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.132231
+    },
+    "mag_aks74uw": {
+      "slot": "mag",
+      "name": "Cargador aks74uw (capa separada del PNG base)",
+      "png": "guns/mods/mag_aks74uw.png",
+      "size": [
+        45,
+        60
+      ],
+      "anchor": {
+        "x": 14.0,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 3.773585
+    },
+    "mag_akt": {
+      "slot": "mag",
+      "name": "Cargador akt (capa separada del PNG base)",
+      "png": "guns/mods/mag_akt.png",
+      "size": [
+        41,
+        61
+      ],
+      "anchor": {
+        "x": 13.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.739336
+    },
+    "mag_akth": {
+      "slot": "mag",
+      "name": "Cargador akth (capa separada del PNG base)",
+      "png": "guns/mods/mag_akth.png",
+      "size": [
+        45,
+        55
+      ],
+      "anchor": {
+        "x": 12.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.255319
+    },
+    "mag_rpk": {
+      "slot": "mag",
+      "name": "Cargador rpk (capa separada del PNG base)",
+      "png": "guns/mods/mag_rpk.png",
+      "size": [
+        44,
+        53
+      ],
+      "anchor": {
+        "x": 12.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.784689
+    },
+    "mag_rpkb": {
+      "slot": "mag",
+      "name": "Cargador rpkb (capa separada del PNG base)",
+      "png": "guns/mods/mag_rpkb.png",
+      "size": [
+        39,
+        47
+      ],
+      "anchor": {
+        "x": 13.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 5.0
+    },
+    "mag_akrec": {
+      "slot": "mag",
+      "name": "Cargador akrec (capa separada del PNG base)",
+      "png": "guns/mods/mag_akrec.png",
+      "size": [
+        54,
+        63
+      ],
+      "anchor": {
+        "x": 21.5,
+        "y": 0
+      },
+      "rot": 0,
+      "scale": 4.405286
+    },
+    "backplate_plate": {
+      "slot": "backplate",
+      "name": "Backplate (muestra)",
+      "png": "guns/mods/backplate.png",
+      "size": [
+        18,
+        32
+      ],
+      "anchor": {
+        "x": 9,
+        "y": 16
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "sample": true
+    },
+    "sight01": {
+      "slot": "optic",
+      "name": "Punto rojo micro (Sights #1)",
+      "type": "red dot micro",
+      "png": "guns/mods/sight01.png",
+      "size": [
+        53,
+        43
+      ],
+      "anchor": {
+        "x": 26,
+        "y": 41
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.6,
+      "realMm": 41,
+      "realSource": "Holosun HE509T-RD: 41x31x34 mm (VISIER 2021); holosun.eu: 38x29x28 mm",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 1,
+      "flipped": false
+    },
+    "sight02": {
+      "slot": "optic",
+      "name": "Red dot de tubo (Sights #2)",
+      "type": "red dot de tubo",
+      "png": "guns/mods/sight02.png",
+      "size": [
+        125,
+        103
+      ],
+      "anchor": {
+        "x": 60,
+        "y": 100
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.15,
+      "realMm": 97,
+      "realSource": "EOTech EXPS3: 96.5 mm de largo (catálogo EOTech 2021)",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 2,
+      "flipped": false
+    },
+    "sight03": {
+      "slot": "optic",
+      "name": "Mira prismática 4x32 con montura (Sights #3)",
+      "type": "prismática 4x32",
+      "png": "guns/mods/sight03.png",
+      "size": [
+        195,
+        125
+      ],
+      "anchor": {
+        "x": 84,
+        "y": 122
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.15,
+      "realMm": 152,
+      "realSource": "Trijicon ACOG 4x32: 152 mm con montura (147 mm sin montura), ficha Trijicon",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 3,
+      "flipped": false
+    },
+    "sight04": {
+      "slot": "optic",
+      "name": "Mira holográfica AA (Sights #4)",
+      "type": "holográfica 512",
+      "png": "guns/mods/sight04.png",
+      "size": [
+        182,
+        137
+      ],
+      "anchor": {
+        "x": 73,
+        "y": 133
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.0,
+      "realMm": 142,
+      "realSource": "EOTech 512.A65: 142.2 mm de largo (catálogo EOTech)",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 4,
+      "flipped": false
+    },
+    "sight05": {
+      "slot": "optic",
+      "name": "Mira holográfica (Sights #5)",
+      "type": "holográfica",
+      "png": "guns/mods/sight05.png",
+      "size": [
+        127,
+        99
+      ],
+      "anchor": {
+        "x": 61.5,
+        "y": 96
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.0,
+      "realMm": 99,
+      "realSource": "Vortex AMG UH-1 Gen II: 99 mm de largo (manual Vortex)",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 5,
+      "flipped": false
+    },
+    "sight06": {
+      "slot": "optic",
+      "name": "Mira prismática con riel (Sights #6)",
+      "type": "prismática 4x32",
+      "png": "guns/mods/sight06.png",
+      "size": [
+        195,
+        109
+      ],
+      "anchor": {
+        "x": 133,
+        "y": 106
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.0,
+      "realMm": 152,
+      "realSource": "Trijicon ACOG 4x32: 152 mm con montura (147 mm sin montura), ficha Trijicon",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 6,
+      "flipped": false
+    },
+    "sight07": {
+      "slot": "optic",
+      "name": "Mira de rifle con montura (Sights #7)",
+      "type": "rifle scope 3-9x40",
+      "png": "guns/mods/sight07.png",
+      "size": [
+        402,
+        146
+      ],
+      "anchor": {
+        "x": 218,
+        "y": 141
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.0,
+      "realMm": 313,
+      "realSource": "Mira 3-9x40 típica: 313 mm (Nikon 3-9x40: 313 mm; Trijicon AccuPower: 312 mm)",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 7,
+      "flipped": true
+    },
+    "sight08": {
+      "slot": "optic",
+      "name": "Mira de rifle 3-9x40 (Sights #8)",
+      "type": "rifle scope 3-9x40",
+      "png": "guns/mods/sight08.png",
+      "size": [
+        402,
+        122
+      ],
+      "anchor": {
+        "x": 197.5,
+        "y": 117
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.0,
+      "realMm": 313,
+      "realSource": "Mira 3-9x40 típica: 313 mm (Nikon 3-9x40: 313 mm; Trijicon AccuPower: 312 mm)",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 8,
+      "flipped": false
+    },
+    "sight09": {
+      "slot": "optic",
+      "name": "Mira de rifle 3-9x40 (Sights #9)",
+      "type": "rifle scope 3-9x40",
+      "png": "guns/mods/sight09.png",
+      "size": [
+        402,
+        125
+      ],
+      "anchor": {
+        "x": 187,
+        "y": 120
+      },
+      "rot": 0,
+      "scale": 1.0,
+      "visualScale": 1.0,
+      "realMm": 313,
+      "realSource": "Mira 3-9x40 típica: 313 mm (Nikon 3-9x40: 313 mm; Trijicon AccuPower: 312 mm)",
+      "sheet": "NO TOCAR - ASSETS/Sights.webp",
+      "sheetIndex": 9,
+      "flipped": false
+    }
+  }
+}

@@ -534,7 +534,9 @@ html.fl-side-right .phone .nav { flex-direction: row-reverse; }
     const S = F();
     if (!S || !slot || !slot.rec || !slot.rec.state) return;
     const newId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-      rec = JSON.parse(JSON.stringify(slot.rec));
+      // [fix] saved lives contain circular links (spouseOf, family): plain JSON.stringify throws
+      rec = JSON.parse(safeJson(slot.rec));
+    reviveSpecial(rec.state);
     rec.id = newId;
     rec.state.lifeId = newId;
     rec.summary = { ...(rec.summary || {}), id: newId, dead: !!rec.state.dead, alias: (slot.rec.summary && slot.rec.summary.alias) || slot.name };

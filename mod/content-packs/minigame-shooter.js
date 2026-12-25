@@ -249,6 +249,7 @@ que el usuario diga "es mio" no cuenta.
     particles(px, py, 3, "#b07a3c", 40, 0.4, true);
     if (m.hp[i] <= 0) {
       m.g[i] = 0;
+      G.breakDirty = true;
       particles(cx * TS + 5, cy * TS + 5, 16, "#8a5a28", 50, 0.9, true, 2);
       particles(cx * TS + 5, cy * TS + 5, 8, "#c48c4a", 35, 0.7, true, 1);
       if (Math.random() < 0.5) G.pickups.push({ x: cx * TS + 5, y: cy * TS + 5, t: 0 });
@@ -623,6 +624,7 @@ que el usuario diga "es mio" no cuenta.
     }
     // bloques estáticos por fila (para ordenar por profundidad con lo dinámico)
     G.rows = [];
+    G.breakList = null; G.breakDirty = true;
     for (let y = 0; y < GH; y++) {
       let any = false;
       for (let x = 0; x < GW; x++) { const v = m.g[y * GW + x]; if (v === 1 || v === 3 || v === 4) any = true; }
@@ -663,6 +665,100 @@ que el usuario diga "es mio" no cuenta.
     const v = G.map.g[cy * GW + cx];
     return v === 1 || v === 4;
   }
+  // [perf] pooled render list: entries are reused every frame and sorted with a comb sort over the
+  // used prefix, so render() allocates nothing per object and never rescans the whole 18x32 map.
+  const K_ROW = 0, K_BLOCK = 1, K_PICK = 2, K_ENEMY = 3, K_ALLY = 4, K_PLAYER = 5, K_BULLET = 6, K_PART = 7;
+  const RL = [];
+  let rlN = 0;
+  function rlReset() { rlN = 0; }
+  function rlAdd(d, k, o, i) {
+    let e = RL[rlN];
+    if (!e) e = RL[rlN] = { d: 0, k: 0, o: null, i: 0 };
+    e.d = d; e.k = k; e.o = o; e.i = i; rlN++;
+  }
+  function rlSort() {
+    let gap = rlN, sw = true;
+    while (gap > 1 || sw) {
+      gap = (gap / 1.3) | 0; if (gap < 1) gap = 1;
+      sw = false;
+      for (let i = 0; i + gap < rlN; i++) {
+        const a = RL[i], b = RL[i + gap];
+        if (a.d > b.d) { RL[i] = b; RL[i + gap] = a; sw = true; }
+      }
+    }
+  }
+  function ghostSil(c, o, col) {
+    if (!occluded(o)) return;
+    c.globalAlpha = 0.5;
+    const x = Math.round(o.x), y = SY(o.y);
+    c.fillStyle = col; c.fillRect(x - o.r, y - o.r * 2 - 4, o.r * 2, o.r * 2 + 2); c.fillRect(x - 1, y - o.r * 2 - 7, 3, 3);
+    c.globalAlpha = 1;
+  }
+  function rlDraw(c, showP) {
+    const p = G.p, kind = G.map.kind;
+    for (let j = 0; j < rlN; j++) {
+      const it = RL[j], o = it.o;
+      switch (it.k) {
+        case K_ROW: c.drawImage(o.canvas, 0, o.top); break;
+        case K_BLOCK: {
+          const i = it.i, cx = i % GW, cy = (i / GW) | 0, frac = clamp(G.map.hp[i] / 40, 0, 1);
+          drawBlock(c, cx, cy, SY(cy * TS), SY((cy + 1) * TS) - SY(cy * TS), Math.max(2, Math.round(BLOCK_H[2] * (0.5 + 0.5 * frac))), 2, kind, frac);
+          break;
+        }
+        case K_PICK: {
+          const k = o, x = Math.round(k.x), y = SY(k.y) - 5 - Math.round(Math.sin(k.t * 5) * 1.5);
+          c.fillStyle = "rgba(0,0,0,0.35)"; c.fillRect(x - 3, SY(k.y) - 1, 6, 2);
+          c.fillStyle = "#fff"; c.fillRect(x - 3, y - 3, 6, 6);
+          c.fillStyle = "#d22"; c.fillRect(x - 1, y - 2, 2, 4); c.fillRect(x - 2, y - 1, 4, 2);
+          break;
+        }
+        case K_ENEMY: {
+          const e = o, d = e.def;
+          if (e.aimT > 0 && e.tgt) {
+            c.fillStyle = "rgba(255,40,40,0.7)";
+            const dx = e.tgt.x - e.x, dy = e.tgt.y - e.y, l = Math.hypot(dx, dy);
+            for (let i = 6; i < l; i += 4) c.fillRect(Math.round(e.x + dx / l * i), SY(e.y + dy / l * i) - 6, 1, 1);
+          }
+          drawGuy(c, e.x, SY(e.y), e.r, d.col, d.dark, e.ang, e.flash, e.walk, !!d.gun, e.flashT);
+          const top = SY(e.y) - e.r * 2 - 6;
+          if (e.type === "heavy") { c.fillStyle = e.flash > 0 ? "#fff" : "#8a8a8a"; c.fillRect(Math.round(e.x) - 3, top + 1, 6, 2); }
+          if (d.boss) { c.fillStyle = "#f2c230"; const x = Math.round(e.x), y = top - 2; c.fillRect(x - 3, y, 7, 2); c.fillRect(x - 3, y - 2, 1, 2); c.fillRect(x, y - 2, 1, 2); c.fillRect(x + 3, y - 2, 1, 2); }
+          if (e.hp < e.max) {
+            const bw = e.r * 2 + 2;
+            c.fillStyle = "#300"; c.fillRect(Math.round(e.x - bw / 2), top - 3, bw, 1);
+            c.fillStyle = "#f33"; c.fillRect(Math.round(e.x - bw / 2), top - 3, Math.max(0, Math.round(bw * e.hp / e.max)), 1);
+          }
+          break;
+        }
+        case K_ALLY: {
+          const a = o;
+          drawGuy(c, a.x, SY(a.y), a.r, a.col, a.dark, a.ang, a.flash, a.walk, true, a.flashT);
+          txt(c, a.name.charAt(0).toUpperCase(), Math.round(a.x), SY(a.y) - 17, a.col, "center", 6);
+          break;
+        }
+        case K_PLAYER: {
+          if (!(p.dashT > 0 && Math.floor(G.anim * 30) % 2)) drawGuy(c, p.x, SY(p.y), p.r, "#3a7bd5", "#1d3f70", p.ang, p.flash, p.walk, !G.w.fists, p.flashT);
+          if (p.swing > 0) { c.fillStyle = "#ffffff"; for (let i = -2; i <= 2; i++) { const a = p.ang + i * 0.3; c.fillRect(Math.round(p.x + Math.cos(a) * 9), SY(p.y + Math.sin(a) * 9) - 6, 1, 1); } }
+          break;
+        }
+        case K_BULLET: {
+          const b = o, n = norm(b.vx, b.vy), y0 = SY(b.y);
+          c.fillStyle = "rgba(0,0,0,0.4)"; c.fillRect(Math.round(b.x), y0, 1, 1);
+          for (let i = 0; i < (b.mine ? 4 : 3); i++) {
+            c.fillStyle = i === 0 ? (b.mine ? (b.ally ? "#c8ffd0" : "#fff6b0") : "#ffb0b0") : b.mine ? "rgba(255,220,100," + (0.6 - i * 0.15) + ")" : "rgba(255,80,80," + (0.6 - i * 0.15) + ")";
+            c.fillRect(Math.round(b.x - n.x * i), Math.round(y0 - 6 - n.y * KY * i), 1, 1);
+          }
+          break;
+        }
+        case K_PART: {
+          const q = o, x = Math.round(q.x), y = SY(q.y);
+          if (q.z > 1) { c.fillStyle = "rgba(0,0,0,0.3)"; c.fillRect(x, y, q.size || 1, 1); }
+          c.fillStyle = q.col; c.fillRect(x, y - Math.round(q.z), q.shell ? 2 : q.size || 1, q.size || 1);
+          break;
+        }
+      }
+    }
+  }
   function render() {
     const c = G.ctx, p = G.p, kind = G.map.kind;
     if (!G.rows) buildStatic();
@@ -684,70 +780,34 @@ que el usuario diga "es mio" no cuenta.
       if (d.r) c.fillRect(Math.round(d.x - d.r), SY(d.y) - 1, d.r * 2, Math.max(2, Math.round(d.r * KY)));
       else c.fillRect(Math.round(d.x), SY(d.y), d.s || 1, 1);
     });
-    const items = [];
-    G.rows.forEach((r) => items.push({ d: (r.y + 1) * TS - 5, f: () => c.drawImage(r.canvas, 0, r.top) }));
-    for (let i = 0; i < GW * GH; i++) if (G.map.g[i] === 2) {
-      const cx = i % GW, cy = (i / GW) | 0, frac = clamp(G.map.hp[i] / 40, 0, 1);
-      items.push({ d: (cy + 1) * TS - 5, f: () => drawBlock(c, cx, cy, SY(cy * TS), SY((cy + 1) * TS) - SY(cy * TS), Math.max(2, Math.round(BLOCK_H[2] * (0.5 + 0.5 * frac))), 2, kind, frac) });
+    // [perf] reused draw list: no per-frame array, closures or full-map scan
+    if (!G.breakList || G.breakDirty) {
+      G.breakList = [];
+      for (let i = 0; i < GW * GH; i++) if (G.map.g[i] === 2) G.breakList.push(i);
+      G.breakDirty = false;
     }
-    G.pickups.forEach((k) => items.push({ d: k.y, f: () => {
-      const x = Math.round(k.x), y = SY(k.y) - 5 - Math.round(Math.sin(k.t * 5) * 1.5);
-      c.fillStyle = "rgba(0,0,0,0.35)"; c.fillRect(x - 3, SY(k.y) - 1, 6, 2);
-      c.fillStyle = "#fff"; c.fillRect(x - 3, y - 3, 6, 6);
-      c.fillStyle = "#d22"; c.fillRect(x - 1, y - 2, 2, 4); c.fillRect(x - 2, y - 1, 4, 2);
-    } }));
-    G.enemies.forEach((e) => items.push({ d: e.y, f: () => {
-      const d = e.def;
-      if (e.aimT > 0 && e.tgt) {
-        c.fillStyle = "rgba(255,40,40,0.7)";
-        const dx = e.tgt.x - e.x, dy = e.tgt.y - e.y, l = Math.hypot(dx, dy);
-        for (let i = 6; i < l; i += 4) c.fillRect(Math.round(e.x + dx / l * i), SY(e.y + dy / l * i) - 6, 1, 1);
-      }
-      drawGuy(c, e.x, SY(e.y), e.r, d.col, d.dark, e.ang, e.flash, e.walk, !!d.gun, e.flashT);
-      const top = SY(e.y) - e.r * 2 - 6;
-      if (e.type === "heavy") { c.fillStyle = e.flash > 0 ? "#fff" : "#8a8a8a"; c.fillRect(Math.round(e.x) - 3, top + 1, 6, 2); }
-      if (d.boss) { c.fillStyle = "#f2c230"; const x = Math.round(e.x), y = top - 2; c.fillRect(x - 3, y, 7, 2); c.fillRect(x - 3, y - 2, 1, 2); c.fillRect(x, y - 2, 1, 2); c.fillRect(x + 3, y - 2, 1, 2); }
-      if (e.hp < e.max) {
-        const bw = e.r * 2 + 2;
-        c.fillStyle = "#300"; c.fillRect(Math.round(e.x - bw / 2), top - 3, bw, 1);
-        c.fillStyle = "#f33"; c.fillRect(Math.round(e.x - bw / 2), top - 3, Math.max(0, Math.round(bw * e.hp / e.max)), 1);
-      }
-    } }));
-    G.allies.forEach((a, i) => { if (!a.dead) items.push({ d: a.y, f: () => {
-      drawGuy(c, a.x, SY(a.y), a.r, a.col, a.dark, a.ang, a.flash, a.walk, true, a.flashT);
-      txt(c, a.name.charAt(0).toUpperCase(), Math.round(a.x), SY(a.y) - 17, a.col, "center", 6);
-    } }); });
+    rlReset();
+    const rows = G.rows;
+    for (let j = 0; j < rows.length; j++) { const r = rows[j]; rlAdd((r.y + 1) * TS - 5, K_ROW, r, 0); }
+    const br = G.breakList, gArr = G.map.g;
+    for (let j = 0; j < br.length; j++) {
+      const i = br[j];
+      if (gArr[i] !== 2) continue;
+      rlAdd(((i / GW) | 0) * TS + TS - 5, K_BLOCK, null, i);
+    }
+    const pk = G.pickups; for (let j = 0; j < pk.length; j++) rlAdd(pk[j].y, K_PICK, pk[j], 0);
+    const en = G.enemies; for (let j = 0; j < en.length; j++) rlAdd(en[j].y, K_ENEMY, en[j], 0);
+    const al = G.allies; for (let j = 0; j < al.length; j++) if (!al[j].dead) rlAdd(al[j].y, K_ALLY, al[j], 0);
     const showP = G.phase === "play" || p.hp > 0;
-    if (showP) items.push({ d: p.y, f: () => {
-      if (!(p.dashT > 0 && Math.floor(G.anim * 30) % 2)) drawGuy(c, p.x, SY(p.y), p.r, "#3a7bd5", "#1d3f70", p.ang, p.flash, p.walk, !G.w.fists, p.flashT);
-      if (p.swing > 0) { c.fillStyle = "#ffffff"; for (let i = -2; i <= 2; i++) { const a = p.ang + i * 0.3; c.fillRect(Math.round(p.x + Math.cos(a) * 9), SY(p.y + Math.sin(a) * 9) - 6, 1, 1); } }
-    } });
-    G.bullets.forEach((b) => items.push({ d: b.y, f: () => {
-      const n = norm(b.vx, b.vy), y0 = SY(b.y);
-      c.fillStyle = "rgba(0,0,0,0.4)"; c.fillRect(Math.round(b.x), y0, 1, 1);
-      for (let i = 0; i < (b.mine ? 4 : 3); i++) {
-        c.fillStyle = i === 0 ? (b.mine ? (b.ally ? "#c8ffd0" : "#fff6b0") : "#ffb0b0") : b.mine ? "rgba(255,220,100," + (0.6 - i * 0.15) + ")" : "rgba(255,80,80," + (0.6 - i * 0.15) + ")";
-        c.fillRect(Math.round(b.x - n.x * i), Math.round(y0 - 6 - n.y * KY * i), 1, 1);
-      }
-    } }));
-    G.parts.forEach((q) => items.push({ d: q.y, f: () => {
-      const x = Math.round(q.x), y = SY(q.y);
-      if (q.z > 1) { c.fillStyle = "rgba(0,0,0,0.3)"; c.fillRect(x, y, q.size || 1, 1); }
-      c.fillStyle = q.col; c.fillRect(x, y - Math.round(q.z), q.shell ? 2 : q.size || 1, q.size || 1);
-    } }));
-    items.sort((a, b) => a.d - b.d);
-    items.forEach((it) => it.f());
+    if (showP) rlAdd(p.y, K_PLAYER, p, 0);
+    const bl = G.bullets; for (let j = 0; j < bl.length; j++) rlAdd(bl[j].y, K_BULLET, bl[j], 0);
+    const pt = G.parts; for (let j = 0; j < pt.length; j++) rlAdd(pt[j].y, K_PART, pt[j], 0);
+    rlSort();
+    rlDraw(c, showP);
     // siluetas de lo que queda detrás de bloques altos
-    const ghost = (o, col) => {
-      if (!occluded(o)) return;
-      c.globalAlpha = 0.5;
-      const x = Math.round(o.x), y = SY(o.y);
-      c.fillStyle = col; c.fillRect(x - o.r, y - o.r * 2 - 4, o.r * 2, o.r * 2 + 2); c.fillRect(x - 1, y - o.r * 2 - 7, 3, 3);
-      c.globalAlpha = 1;
-    };
-    if (showP) ghost(p, "#7fb6ff");
-    G.allies.forEach((a) => { if (!a.dead) ghost(a, a.col); });
-    G.enemies.forEach((e) => ghost(e, "#ff6a6a"));
+    if (showP) ghostSil(c, p, "#7fb6ff");
+    for (let j = 0; j < al.length; j++) if (!al[j].dead) ghostSil(c, al[j], al[j].col);
+    for (let j = 0; j < en.length; j++) ghostSil(c, en[j], "#ff6a6a");
     c.font = "bold 7px monospace"; c.textAlign = "center"; c.textBaseline = "middle";
     G.texts.forEach((t) => { const x = Math.round(t.x), y = SY(t.y) - Math.round(t.z); c.fillStyle = "#000"; c.fillText(t.txt, x + 1, y + 1); c.fillStyle = t.col; c.fillText(t.txt, x, y); });
     c.restore();

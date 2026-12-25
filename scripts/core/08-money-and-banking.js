@@ -990,6 +990,7 @@
       }
       function bankYear() {
         savingsInterestYear();
+        "function" == typeof offshoreYear && offshoreYear();
         const e = BANK_FATE[state.bank];
         if (!e || socYear() <= e[1] || !(state.emails || []).length) return;
         const t = state.bank;
@@ -1386,7 +1387,10 @@
         const e = state.taxHistory || [],
           t = e.reduce((e, t) => e + (t.tax || 0), 0),
           a = e.reduce((e, t) => e + (t.gross || 0), 0),
-          o = e[e.length - 1];
+          o = e[e.length - 1],
+          p =
+            window.BitLifeTaxEngine &&
+            (BitLifeTaxEngine.PROFILES[state.country] || BitLifeTaxEngine.PROFILES.default);
         jCard({
           tag: "Bank",
           iconSrc: "emoji/1f9fe.png",
@@ -1403,10 +1407,22 @@
                 .join("<br>")}`
             : "You haven't paid any taxes yet. Once you have a job, the taxes taken out of each year's pay show up here.",
           rows: [
+            ...(p
+              ? [
+                  [
+                    "Country Tax Profile",
+                    `${p.name} · top rate ${p.brackets && p.brackets.length ? Math.round(p.brackets[p.brackets.length - 1][1] * 100) : 0}%`,
+                  ],
+                ]
+              : []),
             ["Total Taxes Paid", usd(t)],
             ["Total Earned", usd(a)],
             ...(a ? [["Average Tax Rate", `${((t / a) * 100).toFixed(1)}%`]] : []),
             ...(o ? [["Last Year", `${usd(o.tax)} on ${usd(o.gross)}`]] : []),
+            ["Declared Bank Wealth", usd("function" == typeof bankWealth ? bankWealth() : bankTotal())],
+            ...("function" == typeof offshoreTotal && offshoreTotal()
+              ? [["Offshore (undeclared, not taxed)", usd(offshoreTotal())]]
+              : []),
           ],
           choices: state.job ? [["This year's paycheck breakdown", () => setTimeout(taxCard, 60)]] : [],
         });

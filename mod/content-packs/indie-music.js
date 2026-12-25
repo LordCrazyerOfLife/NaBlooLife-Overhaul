@@ -99,6 +99,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         row("iPromo", E("1f4e3"), "Promote", dis() ? doneTxt : "Challenges, lives, podcasts, ads. Beef if you dare.", dis()) +
         row("iReal", E("1f31f"), "Real Artist Feature", dis() ? doneTxt : "Ask a real star for a feature. Bigger names say no more often.", dis()) +
         row("iBiz", E("1f4bc"), "Business", dis() ? doneTxt : "Merch, tours, label offers, your own imprint.", dis()) +
+        row("iRisk", E("1f575-fe0f"), "Risky Moves", dis() ? doneTxt : `Big advance, sample without permission, change genre${(o.risky || []).filter((x) => !x.done).length ? " · " + o.risky.filter((x) => !x.done).length + " pending" : ""}`, dis()) +
         `<div class="sec">Your Music</div>` +
         row("iCat", E("1f3b5"), "Catalog", `${o.catalog.filter((s) => s.out).length} released · ${o.albums} album${o.albums === 1 ? "" : "s"} · ${fmt(o.catalog.reduce((n, s) => n + (s.streams || 0), 0))} streams`, false, X.CHEV_ ? "" : "") +
         row("iChart", E("1f4c8"), "Charts & News", `Rank #${W.chart(c, o).rank || "-"} in your city`, false) +
@@ -111,6 +112,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       click("iPerf", perform);
       click("iPromo", promote);
       click("iBiz", business);
+      click("iRisk", riskyMenu);
       click("iReal", () => window.FL_CREATIVE_REAL && window.FL_CREATIVE_REAL.open(ID, main));
       click("iCat", catalog);
       click("iChart", chartScreen);
@@ -119,6 +121,133 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       click("iQuit", retire);
       sList.scrollTop = 0;
     }
+
+    // ---------------------------------------------------------------- risky moves
+    const rq = (o) => (o.risky ||= []);
+    function riskyPop(title, lead, rows) {
+      const show = () => card(NAME, E("1f575-fe0f"), title, lead, rows || [], main);
+      typeof queuePopup === "function" ? queuePopup(show) : show();
+    }
+    function riskyMenu() {
+      const c = C(), o = O();
+      screenOpen("Risky Moves", main);
+      const pending = rq(o).filter((x) => !x.done).length;
+      sList.innerHTML =
+        `<div class="sec">Risky moves</div>` +
+        row("rAdv", E("1f4dd"), "Sign a big advance", "Money now, you lose the masters · Events: label delays the album, renegotiation", false) +
+        row("rSample", E("1f3b5"), "Use a sample without permission", "Cheaper and faster · Events: it catches on, a lawsuit arrives", false) +
+        row("rGenre", E("1f500"), `Change genre${o.genre ? " (now " + esc(o.genre) + ")" : ""}`, "New fans, old fans upset · Events: flop, unexpected hit", false) +
+        `<div class="sec">Status</div>` +
+        row("rStat", E("1f4ca"), `${pending} pending consequence${pending === 1 ? "" : "s"}`, `Contract: ${o.deal ? esc(o.deal.n) : "independent"} · Genre: ${esc(o.genre || "-")}`, false);
+      const run = (fn) => () => {
+        if (acts(ID).left <= 0) return card(NAME, ICON, "Done for this year", "You have no actions left this year.", [], main);
+        fn();
+      };
+      click("rAdv", run(riskyAdvance));
+      click("rSample", run(riskySample));
+      click("rGenre", run(riskyGenre));
+      sList.scrollTop = 0;
+    }
+    function riskyAdvance() {
+      const c = C(), o = O();
+      if (o.deal) return card(NAME, E("1f4dd"), "Already signed", "Finish your current deal first. You can only sign one big advance at a time.", [], riskyMenu);
+      const offers = W.labelOffer(c, c.fame) || [];
+      const base = offers.slice().sort((a, b) => (b.adv || 0) - (a.adv || 0))[0] || { n: "Major Label", kind: "Major", adv: Math.max(5000, Math.round((c.fame + 10) * 1500)), share: 0.3, years: 3, masters: true };
+      const L = { ...base, masters: true };
+      const adv = Math.round(nmAdv(base.adv) * 1.6);
+      jCard({
+        tag: NAME, iconSrc: E("1f4dd"), title: "Sign a big advance",
+        lead: `${L.n} offers ${money(price(adv))} up front. The catch: they keep your masters.`,
+        rows: [["Advance", money(price(adv))], ["Consequence", "Money now, you lose the masters"], ["Possible events", "Label delays the album · Renegotiation"]],
+        choices: [["Sign it", () => {
+          acts(ID).use();
+          o.deal = { n: L.n, share: clampN(nmAdv(L.share), 0.1, 0.4), adv, owed: adv, end: state.age + Math.max(2, nmAdv(L.years)), masters: true, kind: L.kind || "Major" };
+          rq(o).push({ k: "advance", y: state.age + 1, done: false, label: L.n });
+          const rows = apply(ID, { money: adv, news: `${o.name} signs a big advance with ${L.n}` });
+          card(NAME, E("1f4dd"), `Signed with ${L.n}`, `The advance is in your account. They own the masters now. Watch for delays and renegotiation.`, rows, main);
+        }], ["Back", () => riskyMenu()]],
+      });
+    }
+    function riskySample() {
+      const c = C(), o = O();
+      if (o.drafts.length >= DRAFTS_MAX) return card(NAME, E("1f3b5"), "Drafts folder full", "Release something before you make another song.", [], riskyMenu);
+      jCard({
+        tag: NAME, iconSrc: E("1f3b5"), title: "Use a sample without permission",
+        lead: "Take the hook from a hit and build a new song on top. It is cheap and quick. The original artist has not been asked.",
+        rows: [["Cost", "Free"], ["Consequence", "Cheaper and faster"], ["Possible events", "It catches on · A lawsuit arrives"]],
+        choices: [["Sample it", () => {
+          acts(ID).use();
+          const q = clampN(ri(58, 82) + Math.round(c.fame / 12), 30, 95);
+          const title = X.pick(X.NAMES.song) + " (Sample)";
+          o.drafts.push({ id: Date.now() + ri(0, 999), title, q, genre: o.genre, y: state.age, out: false, sampled: true });
+          rq(o).push({ k: "sample", y: state.age + 1, done: false, title });
+          card(NAME, E("1f3b5"), "Sample ready", `"${title}" is in your drafts. A lawsuit could follow if it catches on.`, [["Quality", String(q)], ["Where", "Drafts folder"]], main);
+        }], ["Back", () => riskyMenu()]],
+      });
+    }
+    function riskyGenre() {
+      const o = O();
+      const list = GENRES.filter((g) => g !== o.genre);
+      if (!list.length) return card(NAME, E("1f500"), "No other genre", "You have already tried every genre.", [], riskyMenu);
+      jCard({
+        tag: NAME, iconSrc: E("1f500"), title: "Change genre",
+        lead: `You make ${o.genre} now. Pick a new sound. New fans will find you; some old fans will not follow.`,
+        rows: [["Consequence", "New fans, old fans upset"], ["Possible events", "Flop · Unexpected hit"]],
+        choices: list.slice(0, 8).map((g) => [g[0].toUpperCase() + g.slice(1), () => {
+          acts(ID).use();
+          const old = o.genre;
+          o.genre = g;
+          const newFans = ri(150, 700) + Math.round(C().fame * 15);
+          rq(o).push({ k: "genre", y: state.age + 1, done: false, old, genre: g });
+          const rows = apply(ID, { fol: newFans, rep: -3, hype: -4, news: `${o.name} switches from ${old} to ${g}` });
+          card(NAME, E("1f500"), `New genre: ${g}`, "New fans are finding you. Some of the old ones are not happy.", rows, main);
+        }]).concat([["Back", () => riskyMenu()]]),
+      });
+    }
+    function riskyYearly(o, c) {
+      for (const ev of rq(o)) {
+        if (ev.done || ev.y > state.age) continue;
+        ev.done = true;
+        if (ev.k === "advance" && o.deal) {
+          if (rnd() < 0.4) {
+            if (rnd() < 0.5) {
+              const rows = apply(ID, { fame: -2, rep: -2, hype: -4, news: `${o.deal.n} delays the album release` });
+              riskyPop("Album delayed", `${o.deal.n} pushed the album back to fix the rollout. Fans are losing patience and the label is pointing at you.`, rows);
+            } else {
+              o.deal.share = clampN(nmAdv(o.deal.share) + 0.05, 0, 0.9);
+              if (o.deal.owed > 0) o.deal.owed = Math.max(0, Math.round(o.deal.owed * 0.85));
+              news(`${o.name} renegotiates better terms with ${o.deal.n}`);
+              riskyPop("Renegotiation", `You sat back down with ${o.deal.n}. Your share went up and the advance still owed dropped.`, [["Share", Math.round(o.deal.share * 100) + "%"], ["Still owed", money(price(Math.max(0, o.deal.owed)))]]);
+            }
+          }
+        } else if (ev.k === "sample") {
+          const song = o.catalog.find((s) => s.out && s.title === ev.title) || o.drafts.find((s) => s.title === ev.title);
+          const roll = rnd();
+          if (roll < 0.25) {
+            if (song) {
+              if (song.out) song.viral = Math.max(nmAdv(song.viral), 6);
+              else song.q = clampN(song.q + 8, 0, 98);
+            }
+            const rows = apply(ID, { fame: 3, fol: ri(400, 1500), news: `"${ev.title}" catches on` });
+            riskyPop("It catches on", `People cannot stop playing "${ev.title}". The sample is working. That also means more people will hear it.`, rows);
+          } else if (roll < 0.6) {
+            const cost = Math.round(4000 + c.fame * 80);
+            const rows = apply(ID, { money: -cost, rep: -5, fame: -2, news: `Lawsuit over the sample in "${ev.title}"` });
+            riskyPop("Lawsuit", `The original artist heard "${ev.title}" and sued. Legal costs and a public apology took ${money(price(cost))} out of your pocket.`, rows);
+          }
+        } else if (ev.k === "genre" && rnd() < 0.6) {
+          if (rnd() < 0.5) {
+            const rows = apply(ID, { fame: -2, rep: -2, hype: -4, news: `${o.name}'s ${ev.genre} era falls flat` });
+            riskyPop("Flop", `The ${ev.genre} switch did not land. Old fans stayed away and new ones did not show up.`, rows);
+          } else {
+            const rows = apply(ID, { fame: 4, fol: ri(1000, 4000), hype: 10, news: `${o.name}'s ${ev.genre} switch becomes a surprise hit` });
+            riskyPop("Unexpected hit", `The ${ev.genre} switch clicked. The new sound brought new fans and a hit.`, rows);
+          }
+        }
+      }
+      if (o.risky.length > 30) o.risky = o.risky.slice(-30);
+    }
+    const nmAdv = (v, d = 0) => (Number.isFinite(Number(v)) ? Number(v) : d);
 
     // ---------------------------------------------------------------- write & record
     function writeFlow() {
@@ -409,6 +538,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       o.hype = Math.round((o.hype || 0) * 0.5);
       // skill sube sola un poco
       o.skill = clampN(o.skill + (o.catalog.length ? 1 : 0), 0, 100);
+      riskyYearly(o, c);
       checkMilestones();
     }
 
@@ -445,7 +575,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       status: (o) => `${o.name} · ${LV[X.levelOf(C().fame).i]} · fame ${C().fame}`,
       events: (o, c) => [["ind_viral", o.catalog.some((s) => s.out) ? 1 : 0], ["ind_hater", c.fame >= 8 ? 1.2 : 0], ["ind_award", c.fame >= 15 ? 1 : 0], ["ind_burnout", 0.7], ["ind_tour", c.fame >= 12 ? 0.8 : 0], ["ind_label", c.fame >= 10 && !o.deal ? 1 : 0]],
     });
-    window.FL_INDIE = { open, state: O };
+    window.FL_INDIE = { open, state: O, riskyMenu, riskyYearly };
     console.log("[indie-music] loaded");
   }
 })();

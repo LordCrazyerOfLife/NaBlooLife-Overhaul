@@ -17,7 +17,7 @@ const dry = process.argv.includes("--dry");
 const doWebp = process.argv.includes("--webp");
 const doOgg = process.argv.includes("--ogg");
 
-const SKIP_DIRS = new Set([".git", ".github", "mobile", "desktop", "node_modules", "packs", "_art-src", "_original", "_rea-export", "GRIDS", "dev", "work", "www"]);
+const SKIP_DIRS = new Set([".git", ".github", "mobile", "desktop", "launcher", "node_modules", "packs", "_art-src", "_original", "_rea-export", "GRIDS", "dev", "work", "www"]);
 const SKIP_PATHS = new Set(["i18n/work", "i18n/_backup"]);
 const SKIP_FILES = /^(sw\.js|index\.html|CONTEXT\.md|README\.md|\.gitignore|\.nojekyll|cand_wide.*\.png|yl_preview\.png|p[0-9]\.png)$/i;
 // scratch screenshots that were leaking into the app (comida/_numbered-1.png, ropa/_preview_120x54.png...)

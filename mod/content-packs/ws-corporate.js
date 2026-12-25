@@ -105,7 +105,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       sList.innerHTML = sec("Stake") + row("wsk", E("1f4ca"), `${(s * 100).toFixed(2)}% of ${esc(c.n)}`, `Worth ${fm(s * mcap(tk))} · ${tier(s)}`, false, " ") + sec("Privileges") + (perks.length ? perks.map((p, i) => row("wp" + i, E("2705"), esc(p), "", false, " ")).join("") : row("wp0", E("1f4a1"), "None yet", "Reach 5% to unlock them.", false, " ")) +
         sec("Actions") + row("wsSeat", E("1f3db-fe0f"), seat(tk) ? "You hold a board seat" : "Request a board seat", seat(tk) ? "Vote on the company's big decisions" : "Needs 10%", seat(tk) || s < 0.1, CHEV_()) + row("wsTr", E("1f3e2"), "Move to holding company", cp.holding ? "Manage it from the holding" : "Create a holding first", !cp.holding || heldPos(tk) <= 0, CHEV_()) + row("wsCo", E("1f4c8"), "Open company page", "Trade, financials, news", false, CHEV_());
       click("wsSeat", () => {
-        const p = clampN(0.35 + s * 2, 0.2, 0.9);
+        const p = clampN(0.35 + s * 2 + (window.FL_WS_INVESTOR && FL_WS_INVESTOR.insiderBoost ? FL_WS_INVESTOR.insiderBoost(tk) : 0), 0.2, 0.95);
         if (rnd() < p) { cp.board.push(tk); log(`Joined the board of ${co(tk).n}`); pushNews(`${esc(co(tk).n)} adds a major shareholder to the board`, tk); card("Board seat", `The board voted you in at ${co(tk).n}.`, [], () => twist(tk, () => stakeScreen(tk, back))); }
         else card("Seat refused", "The board closed ranks. Buy more shares or try an activist campaign.", [], () => twist(tk, () => stakeScreen(tk, back)));
       });
@@ -174,7 +174,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         const v = c.votes[i], def = VOTES[v.i], s = stake(v.tk), name = esc(co(v.tk).n);
         jCard({ tag: NAME, iconSrc: E("1f3db-fe0f"), title: `${name}: ${def.t}`, lead: `The board is split. Your ${(s * 100).toFixed(1)}% decides how hard your side pushes. ${s >= 0.25 ? "You hold a blocking stake." : ""}`, rows: [], choices: [
           ...def.opts.map((o, k) => [o, () => {
-            const win = rnd() < clampN(0.3 + s * 2.2 + (k === 2 ? 0.1 : 0), 0.15, 0.95);
+            const win = rnd() < clampN(0.3 + s * 2.2 + (window.FL_WS_INVESTOR && FL_WS_INVESTOR.insiderBoost ? FL_WS_INVESTOR.insiderBoost(v.tk) * 0.5 : 0) + (k === 2 ? 0.1 : 0), 0.15, 0.95);
             const [dp, dm] = def.fx[k];
             c.votes.splice(i, 1);
             if (win) { W().px[v.tk] *= 1 + dp; W().fin[v.tk].m = clampN(W().fin[v.tk].m + dm, 0.005, 0.5); if (v.i === 0 && k !== 1) {} c.wins++; log(`Won a vote at ${co(v.tk).n}: ${def.t}`); diary(v.tk, `Board backs a shareholder: ${def.t}`); card("Your side won", `The board went your way. The market liked it.`, [["Stock move", pct(dp)]], () => twist(v.tk, () => board(back))); }
@@ -385,7 +385,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     }
     function onSell(tk) { const c = C(); if (c.board.includes(tk) && stake(tk) < 0.05) { c.board = c.board.filter((x) => x !== tk); log(`Lost your board seat at ${co(tk).n}`); } }
 
-    window.FL_WS_CORP = { open, sub, quarter, yearly, onSell, stake, tier, wealth, holdingValue, state: C };
+    window.FL_WS_CORP = { open, sub, quarter, yearly, onSell, stake, tier, wealth, holdingValue, state: C, board, stakeScreen, holdings };
     console.log("[ws-corporate] loaded");
   }
 })();

@@ -1056,8 +1056,14 @@
           `<img src="stat-emoji/${STAT_EMOJI[e](t)}.png" alt="" style="width:24px;height:24px;vertical-align:middle">`,
         apple = (e) =>
           `<img src="emoji/${[...e].map((e) => e.codePointAt(0).toString(16)).join("-")}.png" alt="${e}" style="width:20px;height:20px;vertical-align:middle">`;
+      // [fix] money on the top bar is the spendable balance. Shopping and most actions
+      // check state.money, so savings accounts must not make the player look richer than they can spend.
       function bankTotal() {
-        return (state.money || 0) + (state.bankAccts || []).reduce((e, t) => e + (t.bal || 0), 0);
+        return Number(state.money) || 0;
+      }
+      // Total money in checking plus savings accounts (used by the tax/bank summary).
+      function bankWealth() {
+        return (Number(state.money) || 0) + (state.bankAccts || []).reduce((e, t) => e + (Number(t.bal) || 0), 0);
       }
       document.querySelector("#pray span").innerHTML =
         '<img src="stat-emoji/pray.png" alt="" style="width:26px;height:26px;vertical-align:middle">';

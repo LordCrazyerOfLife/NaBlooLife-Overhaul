@@ -83,6 +83,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         row("mRun", E("1f457"), "Runway Season", d() ? dn : state.age < 16 ? "Age 16+" : c.fame < 8 ? "Needs fame 8" : "Fashion week. Fast, loud, exhausting.", d(state.age < 16 || c.fame < 8)) +
         row("mReal", E("1f31f"), "Shoot With a Real Model", d() ? dn : state.age < 16 ? "Age 16+" : "Share a set with a famous face. Fame and followers.", d(state.age < 16)) +
         row("mBrand", E("1f6cd-fe0f"), "Social & Brands", d() ? dn : "Content, collabs and brand deals.", d()) +
+        row("mRisk", E("1f575-fe0f"), "Risky Moves", d() ? dn : `Exclusivity, dropping a show, your own brand${(o.risky || []).filter((x) => !x.done).length ? " · " + o.risky.filter((x) => !x.done).length + " pending" : ""}`, d()) +
         row("mCare", E("1f9d8"), "Self-care", d() ? dn : "Gym, skin, sleep, therapy. Costs a little, saves a lot.", d()) +
         `<div class="sec">Your Career</div>` +
         row("mAg", E("1f3e2"), o.agency ? esc(o.agency.n) : "Agency", o.agency ? `Takes ${Math.round(o.agency.cut * 100)}% · until age ${o.agency.end}${o.agency.exclusive ? " · exclusive" : ""}` : "Freelance. Sign with an agency for better jobs.", false) +
@@ -97,6 +98,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       click("mShoot", () => doShoot());
       click("mRun", runway);
       click("mBrand", brandMenu);
+      click("mRisk", riskyMenu);
       click("mReal", () => window.FL_CREATIVE_REAL && window.FL_CREATIVE_REAL.open(ID, main));
       click("mCare", care);
       click("mAg", agency);
@@ -107,6 +109,122 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       click("mOwn", ownAgency);
       click("mQuit", retire);
       sList.scrollTop = 0;
+    }
+
+    // ---------------------------------------------------------------- risky moves
+    const rq = (o) => (o.risky ||= []);
+    function riskyPop(title, lead, rows) {
+      const show = () => card(NAME, E("1f575-fe0f"), title, lead, rows || [], main);
+      typeof queuePopup === "function" ? queuePopup(show) : show();
+    }
+    function riskyMenu() {
+      const c = C(), o = O();
+      screenOpen("Risky Moves", main);
+      const pending = rq(o).filter((x) => !x.done).length;
+      sList.innerHTML =
+        `<div class="sec">Risky moves</div>` +
+        row("mRExc", E("1f3e2"), "Accept exclusivity", o.agency ? (o.agency.exclusive ? "Already exclusive" : `Sell your exclusivity to ${esc(o.agency.n)}`) : "Requires an agency · Fixed pay, doors closed", false) +
+        row("mRDrop", E("1f4b5"), "Drop a show for a better-paid one", "More money, flaky reputation · Events: the designer vetoes you", false) +
+        row("mRBrand", E("1f457"), o.brand ? `Your brand: ${esc(o.brand.n)}` : "Launch your own brand", o.brand ? `Own income · debt ${money(price(o.brand.debt || 0))}` : "Own income, debt risk · Events: designs copied, product viral", false) +
+        `<div class="sec">Status</div>` +
+        row("mRStat", E("1f4ca"), `${pending} pending consequence${pending === 1 ? "" : "s"}`, `Agency: ${o.agency ? esc(o.agency.n) + (o.agency.exclusive ? " · exclusive" : "") : "freelance"} · Brand: ${o.brand ? esc(o.brand.n) : "none"}`, false);
+      const run = (fn) => () => {
+        if (acts(ID).left <= 0) return card(NAME, ICON, "Done for this year", "You have no actions left this year.", [], main);
+        fn();
+      };
+      click("mRExc", run(riskyExclusive));
+      click("mRDrop", run(riskyDrop));
+      click("mRBrand", run(riskyBrand));
+      sList.scrollTop = 0;
+    }
+    function riskyExclusive() {
+      const c = C(), o = O();
+      if (!o.agency) return card(NAME, E("1f3e2"), "No agency", "Sign with an agency first. Exclusivity is a deal you make with them.", [], riskyMenu);
+      if (o.agency.exclusive) return card(NAME, E("1f3e2"), "Already exclusive", `You are already exclusive to ${o.agency.n}.`, [], riskyMenu);
+      const fixed = Math.round(3000 + c.fame * 150);
+      jCard({
+        tag: NAME, iconSrc: E("1f3e2"), title: "Accept exclusivity",
+        lead: `Promise ${o.agency.n} you will not work for anyone else. They pay a fixed fee and keep the good rooms coming.`,
+        rows: [["Fixed pay", money(price(fixed))], ["Consequence", "Fixed pay, doors closed"], ["Possible events", "The brand falls in a scandal with you attached · Designer veto"]],
+        choices: [["Sign exclusively", () => {
+          acts(ID).use();
+          o.agency.exclusive = true;
+          o.agency.cut = Math.max(0.1, o.agency.cut - 0.03);
+          o.agency.end = Math.max(o.agency.end, state.age + 2);
+          const brand = pick(X.NAMES.brand) || "a fashion house";
+          rq(o).push({ k: "exclusive", y: state.age + 1, done: false, brand });
+          const rows = apply(ID, { money: fixed, rep: 1, news: `${o.name} signs an exclusive deal with ${o.agency.n}` });
+          card(NAME, E("1f3e2"), "Exclusive contract", `You are locked to ${o.agency.n}. Other brands and agencies are closed to you now.`, rows, main);
+        }], ["Back", () => riskyMenu()]],
+      });
+    }
+    function riskyDrop() {
+      const c = C();
+      const fee = Math.round(2500 + c.fame * 180 + ri(0, 1500));
+      jCard({
+        tag: NAME, iconSrc: E("1f4b5"), title: "Drop a show for a better-paid one",
+        lead: "Cancel a confirmed show and take a better-paying job the same night. The canceled designer will hear about it.",
+        rows: [["Better pay", money(price(fee))], ["Consequence", "More money, flaky reputation"], ["Possible events", "The designer vetoes you"]],
+        choices: [["Take the better show", () => {
+          acts(ID).use();
+          const show = pick(["an editorial shoot", "a runway show", "a campaign fitting"]);
+          rq(O()).push({ k: "drop", y: state.age + 1, done: false, show });
+          const rows = apply(ID, { money: fee, rep: -8, news: `${o.name} drops ${show} for a bigger payday` });
+          card(NAME, E("1f4b5"), "Better-paid show", `You took the check. Word is already going around that you are hard to book.`, rows, main);
+        }], ["Back", () => riskyMenu()]],
+      });
+    }
+    function riskyBrand() {
+      const c = C(), o = O();
+      if (o.brand) return card(NAME, E("1f457"), "Brand already running", `${o.brand.n} is already in stores. Debt left: ${money(price(o.brand.debt || 0))}.`, [], riskyMenu);
+      jCard({
+        tag: NAME, iconSrc: E("1f457"), title: "Launch your own brand",
+        lead: "Put your name on clothes and sell them yourself. You pay the launch cost now; the brand earns every year until the debt is clear.",
+        rows: [["Launch cost", money(price(4000))], ["Consequence", "Own income, debt risk"], ["Possible events", "Designs copied · Product goes viral"]],
+        choices: [["Launch it", () => {
+          if (!spendCash(4000)) return card(NAME, E("1f457"), "Can't afford it", "A launch costs money. Come back when you can pay.", [], riskyMenu);
+          acts(ID).use();
+          o.brand = { n: (o.name || "Your") + " Brand", since: state.age, debt: 8000 };
+          rq(o).push({ k: "brand", y: state.age + 1, done: false });
+          const rows = apply(ID, { rep: 2, news: `${o.name} launches ${o.brand.n}` });
+          card(NAME, E("1f457"), `${o.brand.n} is live`, `The first collection is out. The launch debt is ${money(price(8000))}; 40% of the brand's yearly income goes to pay it down.`, rows, main);
+        }], ["Back", () => riskyMenu()]],
+      });
+    }
+    function riskyYearly(o, c) {
+      for (const ev of rq(o)) {
+        if (ev.done || ev.y > state.age) continue;
+        ev.done = true;
+        if (ev.k === "exclusive" && rnd() < 0.45) {
+          if (rnd() < 0.5) {
+            const rows = apply(ID, { fame: -4, rep: -6, news: `${ev.brand} scandal drags ${o.name} down` });
+            riskyPop("Brand scandal", `${ev.brand} is in a scandal and your face was all over the campaign. The press is calling you part of it.`, rows);
+          } else {
+            const agency = o.agency ? o.agency.n : "your agency";
+            o.agency = null;
+            const rows = apply(ID, { rep: -4, fame: -1, news: `A designer vetoes ${o.name} over exclusivity` });
+            riskyPop("Designer veto", `A designer blacklisted you for being locked to ${agency}. Your agency let you go.`, rows);
+          }
+        } else if (ev.k === "drop" && rnd() < 0.45) {
+          const agency = o.agency ? o.agency.n : null;
+          o.agency = null;
+          o.vetoUntil = state.age + 1;
+          const rows = apply(ID, { rep: -5, fame: -1, news: `${o.name} is vetoed after dropping a show` });
+          riskyPop("Designer veto", `The designer you canceled blacklisted you. ${agency ? agency + " dropped you, and other" : "Other"} rooms are closed this year.`, rows);
+        } else if (ev.k === "brand" && o.brand) {
+          const roll = rnd();
+          if (roll < 0.3) {
+            o.brand.copiedUntil = state.age + 1;
+            const rows = apply(ID, { rep: -2, fame: -1, news: `Cheap copies of ${o.brand.n} flood the market` });
+            riskyPop("Designs copied", `Fast-fashion knockoffs of ${o.brand.n} are everywhere. Next year the brand earns much less.`, rows);
+          } else if (roll < 0.55) {
+            const boost = ri(2000, 6000);
+            const rows = apply(ID, { fame: 4, fol: ri(1500, 6000), money: boost, news: `${o.brand.n} goes viral` });
+            riskyPop("Product goes viral", `One piece blew up online. ${o.brand.n} is suddenly everywhere and the orders are piling up.`, rows);
+          }
+        }
+      }
+      if (o.risky.length > 30) o.risky = o.risky.slice(-30);
     }
 
     // ---------------------------------------------------------------- pago (con tutor y agencia)
@@ -349,12 +467,21 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       let inc = o.ambassador.length * (15000 + c.fame * 800);
       if (o.own) inc += 6000 + c.fame * 300;
       state.money += Math.round(price(inc));
+      if (o.brand) {
+        let binc = 3000 + c.fame * 250;
+        if (o.brand.copiedUntil && state.age < o.brand.copiedUntil) binc = Math.round(binc * 0.4);
+        const payBase = Math.min(o.brand.debt || 0, Math.round(binc * 0.4));
+        o.brand.debt = Math.max(0, (o.brand.debt || 0) - payBase);
+        binc -= payBase;
+        state.money += Math.round(price(binc));
+      }
       if (o.agency && state.age >= o.agency.end) { news(`${o.name}'s contract with ${o.agency.n} ends`); o.agency = null; }
       // el tiempo: looks sube hasta ~25 y baja suave después
       if (state.stats && state.age > 32) state.stats.Looks = clampN((state.stats.Looks || 0) - 1, 0, 100);
       if (state.age > 32) c.fame = clampN(c.fame - 1, 0, 100);
       o.camera = clampN(o.camera + 1, 0, 100);
       if (c.fol.ig > 0 || c.fol.tt > 0) { c.fol.ig += Math.round(c.fame * 15); }
+      riskyYearly(o, c);
       checkMilestones();
       awardsYear(o, c);
     }
@@ -400,7 +527,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       } catch (e) { console.warn("[modeling] assets row", e); }
       return r;
     };
-    window.FL_MODELING = { open, state: O, awards: awNoms, year: awardsYear, win: awWin, show: awShow };
+    window.FL_MODELING = { open, state: O, awards: awNoms, year: awardsYear, win: awWin, show: awShow, riskyMenu, riskyYearly };
     console.log("[modeling] loaded");
   }
 })();

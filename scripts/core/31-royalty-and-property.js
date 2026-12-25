@@ -349,6 +349,63 @@
               ...(e.famous ? { famous: { ...e.famous } } : {}),
             }),
           );
+        // [fix] keep the job and education of the person you switched to (profile saved before the switch)
+        {
+          const rawJob =
+            ke.job && "object" == typeof ke.job ? ke.job.t : ke.job || (ke.prof && ke.prof.job) || "";
+          const jt = String(rawJob || "").split(" at ")[0].trim(),
+            emp = String(rawJob || "").split(" at ").slice(1).join(" at ").trim();
+          if (jt && state.age >= 16 && !/^(Student|Unemployed|Retired|None)$/i.test(jt)) {
+            let src = null;
+            try {
+              const D = window.JOB_DATA || {};
+              for (const k of ["fulltime", "parttime", "freelance"]) {
+                for (const x of D[k] || []) {
+                  if (x && x.t === jt) {
+                    src = x;
+                    break;
+                  }
+                }
+                if (src) break;
+              }
+            } catch {}
+            src ||= {
+              t: jt,
+              c: "Private",
+              e: "1f4bc",
+              pay: Math.round(Math.max(16000, (+((ke.prof && ke.prof.money) || 0) || 30000) * 0.05)),
+            };
+            state.job = {
+              t: jt,
+              c: src.c || "Private",
+              pay: src.pay || 0,
+              emp: emp || ("function" == typeof employerFor ? employerFor(src) : "Private"),
+              icon: "function" == typeof jobIcon ? jobIcon(src) : `emoji/${src.e || "1f4bc"}.png`,
+              ladder: src.ladder || [src],
+              rank: 0,
+              perf: 50,
+              yrs: 0,
+              worked: !0,
+              asked: !0,
+              startMonths: 1,
+              group: src.group || null,
+              coworkers: "function" == typeof makeCoworkers ? makeCoworkers(src) : [],
+              kind: "fulltime",
+            };
+          }
+          const ed = String(ke.edu || (ke.prof && ke.prof.edu) || "");
+          if (/^ged$/i.test(ed)) state.ged = !0;
+          else if (state.age >= 18 && /high school|secondary school|university|graduate school|college/i.test(ed))
+            state.graduated = !0;
+          if (state.age >= 18 && /university|graduate school|college/i.test(ed)) {
+            let major = null;
+            try {
+              major = typeof MAJORS !== "undefined" && MAJORS.length ? pickR(MAJORS) : null;
+            } catch {}
+            state.degree = major || state.degree || null;
+            state.degrees = [{ prog: "uni", major: major || "General Studies" }];
+          }
+        }
         const $e = (e, t, a) => {
           e &&
             t &&

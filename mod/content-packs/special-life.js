@@ -173,7 +173,7 @@
     const r = R();
     const cars = state.cars || [];
     sList.innerHTML =
-      `<div class="row"><img src="${ICON.race}" alt=""><div class="t"><b>Illegal Street Racer</b><span>Run the underground circuit. The police are always listening.</span></div></div>` +
+      `<div class="row"><img src="${ICON.race}" alt=""><div class="t"><b>Illegal Street Racer</b></div></div>` +
       `<div class="sec">What you need</div>` +
       row("rcStart", ICON.car, cars.length ? "Start racing" : "Find a car first", cars.length ? `${cars.length} car${cars.length === 1 ? "" : "s"} in your garage` : "Buy a car or visit the underground auction", !cars.length) +
       row("rcAuctionIntro", ICON.money, "Underground auction", "Exotic cars, no paperwork, no normal dealership", false);
@@ -514,10 +514,9 @@
     if (!openScreen("Judge", openSpecialCareers)) return;
     const j = J();
     sList.innerHTML =
-      `<div class="row"><img src="${ICON.judge}" alt=""><div class="t"><b>Judge</b><span>Hear one case a year. Investigate the evidence, then sentence the accused.</span></div></div>` +
+      `<div class="row"><img src="${ICON.judge}" alt=""><div class="t"><b>Judge</b></div></div>` +
       `<div class="sec">Requirements</div>` +
-      row("jdStart", ICON.judge, state.stats.Smarts >= 55 ? "Take the bench" : "You need more Smarts", state.stats.Smarts >= 55 ? `Smarts ${Math.round(state.stats.Smarts)} · Age 25+` : "Study and come back when your Smarts are 55+", state.stats.Smarts < 55) +
-      `<div class="sec">The Job</div><div class="row"><img src="${ICON.money}" alt=""><div class="t"><b>Evidence and sentences</b><span>Video, messages, news and witnesses. You choose the sentence. Corruption has a price.</span></div></div>`;
+      row("jdStart", ICON.judge, state.stats.Smarts >= 55 ? "Take the bench" : "You need more Smarts", state.stats.Smarts >= 55 ? `Smarts ${Math.round(state.stats.Smarts)} · Age 25+` : "Study and come back when your Smarts are 55+", state.stats.Smarts < 55);
     tap("jdStart", startJudge);
     if (j.active) openJudge();
   }
@@ -791,7 +790,7 @@
     if (!openScreen("Artist", openSpecialCareers)) return;
     const a = A();
     sList.innerHTML =
-      `<div class="row"><img src="${ICON.art}" alt=""><div class="t"><b>Artist</b><span>Paint real pieces on a canvas and sell them to buyers from every walk of life.</span></div></div>` +
+      `<div class="row"><img src="${ICON.art}" alt=""><div class="t"><b>Artist</b></div></div>` +
       section("Requirements") +
       row("arStart", ICON.art, "Start painting", "Age 16+ · No degree required", false);
     tap("arStart", startArtist);

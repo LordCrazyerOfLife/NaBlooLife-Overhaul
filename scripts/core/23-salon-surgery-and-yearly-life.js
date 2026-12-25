@@ -1487,7 +1487,12 @@
             pretax: "us" === state.country && e.pay > 2e4 ? t.PROFILES.us.healthPremium : 0,
           }),
           n = (state.taxHistory || []).slice(-5).reverse(),
+          p = t.PROFILES[state.country] || t.PROFILES.default,
           s = [
+            [
+              "Country Tax Profile",
+              `${p.name} · top rate ${p.brackets && p.brackets.length ? Math.round(p.brackets[p.brackets.length - 1][1] * 100) : 0}%`,
+            ],
             ["Annual Salary", usd(o.gross)],
             ["Income Tax", `-${usd(o.incomeTax)}`],
             ...(o.regionalName

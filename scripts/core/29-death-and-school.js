@@ -345,8 +345,23 @@
           screen.classList.add("open");
       }
       const say = (e) => {
-        log.lastElementChild.insertAdjacentHTML("beforeend", `<p>${e}</p>`),
-          (log.scrollTop = log.scrollHeight);
+        if (!log) return;
+        // [fix] always write into the current age's year block. If the log is empty,
+        // or the last block belongs to another age, create the block first instead of throwing.
+        let y = log.lastElementChild;
+        const age = Number(state.age) || 0,
+          label = typeof state.birthYear === "number" ? `Age: ${age} years` : "",
+          head = y && y.querySelector ? y.querySelector("h3") : null;
+        if (!y || !y.classList || !y.classList.contains("year") || (label && (!head || !head.textContent.includes(label)))) {
+          const yr = typeof state.birthYear === "number" ? Number(state.birthYear) + age : "";
+          log.insertAdjacentHTML(
+            "beforeend",
+            `<div class="year"><h3>Age: ${age} years${yr !== "" ? `<span class="yr"> (${yr})</span>` : ""}</h3></div>`,
+          );
+          y = log.lastElementChild;
+        }
+        y.insertAdjacentHTML("beforeend", `<p>${e}</p>`);
+        log.scrollTop = log.scrollHeight;
       };
       function schoolAction(e) {
         const t = state.school;

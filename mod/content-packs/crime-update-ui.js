@@ -19,11 +19,39 @@
     { id: "careful", name: "Careful plan", d: "A week of watching, a bribe and a rehearsal.", cost: 1200, bonus: 0.08, heat: -1 },
   ];
 
+  function ensureCss() {
+    if (typeof document === "undefined" || !document.head || typeof document.createElement !== "function") return;
+    if (document.getElementById("cuUiCss")) return;
+    const st = document.createElement("style");
+    st.id = "cuUiCss";
+    st.textContent = `
+      #sList .row.cu-row{height:auto;min-height:76px;padding-top:8px;padding-bottom:8px}
+      #sList .row.sm.cu-row{min-height:66px}
+      #sList .row.cu-row .t b{white-space:normal;line-height:1.22}
+      #sList .row.cu-row .t span{display:block;line-height:1.32;white-space:normal;overflow-wrap:anywhere}
+      #sList .row.cu-block{display:block;height:auto;min-height:0;padding:10px 12px;cursor:default}
+      #sList .row.cu-block > b{display:block;color:var(--link,#1a6fd1);font-weight:900;font-size:17.5px;line-height:1.22;white-space:normal}
+      #sList .row.cu-block > span{display:block;margin-top:3px;color:var(--link,#1a6fd1);font-weight:600;font-size:13.5px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+      #sList .row.cu-block > div{white-space:normal}
+      #sList .row.cu-block.cu-stat{font-size:12px}
+      #sList .row.cu-block.cu-stat > b{font-weight:800}
+      #sList .row.cu-stat .cu-lbl{color:#3d4a5c;font-weight:600}
+      #sList .row.cu-stat .cu-val{color:#3d4a5c;font-weight:700}
+      .phone.dark #sList .row.cu-block > b{color:#27c3d1}
+      .phone.dark #sList .row.cu-block > span{color:#cfd3d8}
+      .phone.dark #sList .row.cu-stat .cu-lbl,.phone.dark #sList .row.cu-stat .cu-val{color:#cfd3d8}
+      .phone.gold #sList .row.cu-block > b{color:#8a5a12}
+      .phone.gold #sList .row.cu-block > span{color:#6b4a1a}
+      .phone.gold #sList .row.cu-stat .cu-lbl,.phone.gold #sList .row.cu-stat .cu-val{color:#6b4a1a}
+    `;
+    document.head.appendChild(st);
+  }
   function r(attr, img, title, sub, dis, ico) {
-    return `<div class="row${dis ? " dis" : ""}" ${attr || ""}><img src="${img || "crime/burglary.png"}"><div class="t"><b>${title}</b>${sub ? `<span>${sub}</span>` : ""}</div>${dis ? "" : ico || dotsIco()}</div>`;
+    return `<div class="row cu-row${dis ? " dis" : ""}" ${attr || ""}><img src="${img || "crime/burglary.png"}"><div class="t"><b>${title}</b>${sub ? `<span>${sub}</span>` : ""}</div>${dis ? "" : ico || dotsIco()}</div>`;
   }
   function openScreen(title, back, html) {
     if (typeof sTitle === "undefined" || !sList) return;
+    ensureCss();
     sTitle.textContent = title;
     if (sSub) sSub.style.display = "none";
     if (sBack) { sBack.innerHTML = backIco(); sBack.onclick = back || (() => {}); }
@@ -36,7 +64,7 @@
     const keys = ["attention", "evidence", "wanted", "rep", "loyalty", "rivalry"];
     return keys.map((k) => {
       const v = Math.round(c.stats[k] || 0);
-      return `<div style="padding:4px 0"><div style="display:flex;justify-content:space-between;font-size:12px"><span>${F.statLabel[k]}</span><span>${v}</span></div><div style="height:6px;background:#e6e8ec;border-radius:3px;overflow:hidden"><div style="height:100%;width:${v}%;background:${k === "attention" || k === "evidence" || k === "wanted" || k === "rivalry" ? "#e0402b" : "#22b04a"}"></div></div></div>`;
+      return `<div style="padding:4px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:12px"><span class="cu-lbl">${F.statLabel[k]}</span><span class="cu-val">${v}</span></div><div style="height:6px;background:#e6e8ec;border-radius:3px;overflow:hidden"><div style="height:100%;width:${v}%;background:${k === "attention" || k === "evidence" || k === "wanted" || k === "rivalry" ? "#e0402b" : "#22b04a"}"></div></div></div>`;
     }).join("");
   }
   function reqCheck(crime) {
@@ -74,7 +102,7 @@
     };
     const safe = F.safeState();
     const html =
-      `<div class="row sm" style="display:block"><b>Crime network</b><div style="margin-top:6px">${statBars()}</div></div>` +
+      `<div class="row sm cu-block cu-stat"><b>Crime network</b><div style="margin-top:6px">${statBars()}</div></div>` +
       `<div class="sec">Operations</div>` +
       pathRow("gang") + pathRow("cartel") + pathRow("mafia") +
       r('data-cu="police"', "emoji/1f46e.png", "Police Options", "Bribe cops, lose evidence, point them at rivals") +
@@ -104,7 +132,7 @@
     if (!a.joined) {
       html += r(`data-cu="join"`, "emoji/1f465.png", `Join ${i.label}`, "");
     } else {
-      html += `<div class="row sm" style="display:block"><b>${esc(a.label)}</b><span>Rank ${a.rank + 1} · ${a.members} crew · ${a.gear} gear · ${a.contacts} contacts · Heat ${Math.round(a.heat)} · Respect ${Math.round(a.rep)}</span></div>` +
+      html += `<div class="row sm cu-block"><b>${esc(a.label)}</b><span>Rank ${a.rank + 1} · ${a.members} crew · ${a.gear} gear · ${a.contacts} contacts · Heat ${Math.round(a.heat)} · Respect ${Math.round(a.rep)}</span></div>` +
         `<div class="sec">Faction Options</div>` +
         (F.optionsFor(path) || []).map((o) => {
           const used = F.optionUsed(o);
@@ -185,8 +213,8 @@
     const cost = (gear.cost || 0) + (plan.cost || 0);
     const odds = Math.round(baseOdds(crime, prep) * 100);
     let html =
-      `<div class="row sm" style="display:block"><b>${esc(crime.name)}</b><span>${esc(crime.d)}</span></div>` +
-      `<div class="row sm" style="display:block"><b>Requirements</b><span>Rank ${crime.req.rank + 1} · ${crime.req.members} crew · ${crime.req.gear} gear · ${crime.req.contacts} contacts · Charge: ${esc(crime.charge)} (${crime.chargeYears[0]}-${crime.chargeYears[1]} yrs)</span></div>` +
+      `<div class="row sm cu-block"><b>${esc(crime.name)}</b><span>${esc(crime.d)}</span></div>` +
+      `<div class="row sm cu-block"><b>Requirements</b><span>Rank ${crime.req.rank + 1} · ${crime.req.members} crew · ${crime.req.gear} gear · ${crime.req.contacts} contacts · Charge: ${esc(crime.charge)} (${crime.chargeYears[0]}-${crime.chargeYears[1]} yrs)</span></div>` +
       `<div class="sec">Preparation</div>` +
       r(`data-prep="crew"`, "emoji/1f465.png", `Crew: ${prep.crew} of ${maxCrew}`, `The job needs at least ${crime.req.members}. Extra hands raise the odds and take a larger cut.`) +
       `<div class="sec">Gear</div>` +
@@ -200,7 +228,7 @@
         return r(`data-plan="${idx}"`, "emoji/1f5d3-fe0f.png", `${prep.planIdx === idx ? "✓ " : ""}${p.name}`, `${p.d} · ${p.cost ? usd(p.cost) : "Free"} · odds ${p.bonus >= 0 ? "+" : ""}${Math.round(p.bonus * 100)}%`, !can);
       }).join("") +
       `<div class="sec">Ready</div>` +
-      `<div class="row sm" style="display:block"><b>Estimated chance: ${odds}%</b><span>Cost: ${cost ? usd(cost) : "free"} · You have ${usd(state.money || 0)}</span></div>` +
+      `<div class="row sm cu-block"><b>Estimated chance: ${odds}%</b><span>Cost: ${cost ? usd(cost) : "free"} · You have ${usd(state.money || 0)}</span></div>` +
       r(`data-run="1"`, "emoji/1f3c3.png", "Run the job", "Move in. A situation will come up during the job and you will decide on the spot.");
     openScreen(crime.name.toUpperCase(), () => openCrimePath(crime.path), html);
     sList.querySelectorAll("[data-prep]").forEach((el) => el.onclick = () => {
@@ -373,7 +401,7 @@
     const safe = F.safeState();
     const house = safe.list.find((h) => h.id === houseId) || { id: houseId, name: houseId, sprite: "house3.png", hide: 0 };
     const have = F.safeUpgradesOf(houseId);
-    const html = `<div class="row sm" style="display:block"><b>${esc(house.name)}</b><span>Base hide ${house.hide}% heat a year. Installed upgrades apply every year while you are free.</span></div>` +
+    const html = `<div class="row sm cu-block"><b>${esc(house.name)}</b><span>Base hide ${house.hide}% heat a year. Installed upgrades apply every year while you are free.</span></div>` +
       safe.upgrades.map((u) => {
         const own = have.includes(u.id);
         const parts = [];
@@ -395,15 +423,15 @@
   function openDelayed() {
     const c = CU();
     const html = c.delayed.length
-      ? c.delayed.map((d) => `<div class="row sm" style="display:block"><b>${esc(d.title)}</b><span>${d.atAge > state.age ? `Due around age ${d.atAge}` : d.ops ? `Due after about ${d.ops} more job${d.ops > 1 ? "s" : ""}` : "Due now"}</span></div>`).join("")
-      : `<div class="row sm" style="display:block"><b>Nothing pending</b><span>Old jobs can come back weeks or years later. Right now the street is quiet.</span></div>`;
+      ? c.delayed.map((d) => `<div class="row sm cu-block"><b>${esc(d.title)}</b><span>${d.atAge > state.age ? `Due around age ${d.atAge}` : d.ops ? `Due after about ${d.ops} more job${d.ops > 1 ? "s" : ""}` : "Due now"}</span></div>`).join("")
+      : `<div class="row sm cu-block"><b>Nothing pending</b><span>Old jobs can come back weeks or years later. Right now the street is quiet.</span></div>`;
     openScreen("DELAYED CONSEQUENCES", openHub, html);
   }
   function openHistory() {
     const c = CU();
     const html = c.history.length
-      ? c.history.slice().reverse().map((h) => `<div class="row sm" style="display:block"><b>Age ${h.age} · ${esc(h.title)}</b><span>${h.type === "crime" ? (h.win ? "Score" : h.caught ? "Arrested" : "Failed and got away") : h.type === "option" ? "Faction option" : "Event"}</span></div>`).join("")
-      : `<div class="row sm" style="display:block"><b>No record yet</b><span>Jobs, events and consequences show up here.</span></div>`;
+      ? c.history.slice().reverse().map((h) => `<div class="row sm cu-block"><b>Age ${h.age} · ${esc(h.title)}</b><span>${h.type === "crime" ? (h.win ? "Score" : h.caught ? "Arrested" : "Failed and got away") : h.type === "option" ? "Faction option" : "Event"}</span></div>`).join("")
+      : `<div class="row sm cu-block"><b>No record yet</b><span>Jobs, events and consequences show up here.</span></div>`;
     openScreen("CRIME RECORD", openHub, html);
   }
 
@@ -439,6 +467,7 @@
   }
   function boot() {
     if (typeof document === "undefined") return;
+    ensureCss();
     const origCrime = window.openCrime;
     if (typeof origCrime === "function" && !origCrime.__cuWrapped) {
       const wrapped = function () {

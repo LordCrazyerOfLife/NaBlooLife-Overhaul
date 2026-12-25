@@ -369,13 +369,13 @@
     const groups = GROUPS.filter(([k]) => DATA().events.some((e) => e.group === k && (!e.only || e.only === g) && availEv({ g }, e, stage)));
     card({
       iconSrc: ICON, title: "Track & Field",
-      lead: `Choose your discipline. You can run up to three events and change them later, but the event you start in becomes your main one. ${bodyOf() ? `At ${bodyOf().h} cm and ${bodyOf().w} kg your body shapes what suits you.` : ""}`,
+      lead: `${bodyOf() ? `At ${bodyOf().h} cm and ${bodyOf().w} kg your body shapes what suits you.` : ""}`,
       choices: [...groups.map(([k, nm]) => [nm, () => pickEvent(k, g, stage)]), ["Not now", () => {}]],
     });
   }
   function pickEvent(group, g, stage) {
     const evs = DATA().events.filter((e) => e.group === group && (!e.only || e.only === g) && availEv({ g }, e, stage));
-    card({ iconSrc: ICON, title: "Pick your event", lead: "This is your main event.", choices: [...evs.map((e) => [evName(e, g), () => begin(e.id, g)]), ["Back", startCareer]] });
+    card({ iconSrc: ICON, title: "Pick your event", lead: "This is your main event. You can run up to three events and change them later, but the event you start in becomes your main one.", choices: [...evs.map((e) => [evName(e, g), () => begin(e.id, g)]), ["Back", startCareer]] });
   }
   function begin(evId, g) {
     if (state.job && state.job.trackPost) state.job = null;

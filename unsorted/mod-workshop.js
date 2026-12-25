@@ -523,13 +523,30 @@ que el usuario diga "es mio" no cuenta.
             `<b>${f.label}</b>` +
             (f.textarea
               ? `<textarea class="mw-in mw-code" id="${f.id}" placeholder="${esc(f.ph || "")}" spellcheck="false"></textarea>`
-              : `<input class="mw-in" id="${f.id}" placeholder="${esc(f.ph || "")}" ${f.type === "file" ? 'type="file" accept=".js,text/javascript,application/javascript"' : 'type="text"'} ${f.value ? `value="${esc(f.value)}"` : ""}>`) +
+              : f.type === "file"
+                ? `<button type="button" class="mw-btn sec" id="${f.id}Pick" style="margin-top:0">Choose a .js file</button><input type="file" id="${f.id}" style="display:none"><small id="${f.id}Name">No file chosen</small>`
+                : `<input class="mw-in" id="${f.id}" placeholder="${esc(f.ph || "")}" type="text" ${f.value ? `value="${esc(f.value)}"` : ""}>`) +
             (f.hint ? `<small>${f.hint}</small>` : ""),
         )
         .join("") +
       `<button class="mw-btn" id="mwSave">Save mod</button><button class="mw-btn sec" id="mwCancel">Cancel</button></div>`;
     sList.scrollTop = 0;
     openScreen();
+    // File fields: the button opens the picker. The input has no accept filter on purpose:
+    // some Android and iOS pickers grey out .js files when a filter is set.
+    fields.forEach((f) => {
+      if (f.type !== "file") return;
+      const inp = document.getElementById(f.id), pick = document.getElementById(f.id + "Pick"), name = document.getElementById(f.id + "Name");
+      if (!inp || !pick) return;
+      pick.onclick = () => {
+        sfx("choice");
+        inp.click();
+      };
+      inp.onchange = () => {
+        const file = inp.files && inp.files[0];
+        if (name) name.textContent = file ? `${file.name} · ${bytes(file.size)}` : "No file chosen";
+      };
+    });
     document.getElementById("mwCancel").onclick = () => {
       sfx("choice");
       openWorkshop();

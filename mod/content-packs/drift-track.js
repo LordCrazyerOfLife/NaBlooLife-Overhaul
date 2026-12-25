@@ -65,7 +65,7 @@ que el usuario diga "es mio" no cuenta.
       pts: [[120, 700], [300, 720], [440, 690], [500, 600], [470, 500], [380, 460], [330, 390], [380, 310], [470, 260], [490, 160], [420, 90], [300, 90], [220, 150], [240, 250], [190, 330], [110, 380], [80, 480], [70, 600]],
     },
   };
-  const TRACKS = {};
+  const TRACKS = {}, WORLDS = {}, SPRC = {};
   function buildTrack(id) {
     if (TRACKS[id]) return TRACKS[id];
     const L = LAYOUTS[id];
@@ -1653,17 +1653,30 @@ que el usuario diga "es mio" no cuenta.
     S.end = (why) => finish(why);
     // world + sprites
     const T = S.T;
+    // [perf] the track bitmap and the car/police sprite frames are cached and reused between sessions;
+    // the session gets its own copy of the world canvas so skid marks never leak into the next run.
+    let wt = WORLDS[T.L.id];
+    if (!wt) {
+      wt = document.createElement("canvas");
+      wt.width = T.W; wt.height = T.H;
+      wt.getContext("2d").putImageData(worldData(T, document), 0, 0);
+      WORLDS[T.L.id] = wt;
+    }
     const wc = document.createElement("canvas");
     wc.width = T.W;
     wc.height = T.H;
     const wx = wc.getContext("2d");
-    wx.putImageData(worldData(T, document), 0, 0);
+    wx.drawImage(wt, 0, 0);
     S.world = wc;
     S.mark = wx;
     const pc = palette("#d9dbde");
     const pA = { ...pc, b: pack("#d9dbde"), r: pack("#e0352b"), u: pack("#1c2b5a") };
     const pB = { ...pc, b: pack("#d9dbde"), r: pack("#5a1512"), u: pack("#3b7bff") };
-    S.spr = { me: frames(document, spriteFor(c), palette(carHex(c))), pol: [frames(document, SPR.police, pA), frames(document, SPR.police, pB)] };
+    const sprKey = spriteFor(c).join("/") + "|" + carHex(c);
+    if (!SPRC[sprKey]) SPRC[sprKey] = frames(document, spriteFor(c), palette(carHex(c)));
+    if (!SPRC.polA) SPRC.polA = frames(document, SPR.police, pA);
+    if (!SPRC.polB) SPRC.polB = frames(document, SPR.police, pB);
+    S.spr = { me: SPRC[sprKey], pol: [SPRC.polA, SPRC.polB] };
     // input
     el.querySelectorAll("[data-k]").forEach((b) => {
       const k = b.dataset.k;
@@ -1735,6 +1748,7 @@ que el usuario diga "es mio" no cuenta.
       if (!S) return;
       S.paused = false;
       S.lastT = 0;
+      wake();
     };
     F.ask(quit ? "End the run?" : "Paused", quit ? "The session still counts as one of this year's activities." : "", [
       ["Resume", resume],
@@ -1753,15 +1767,36 @@ que el usuario diga "es mio" no cuenta.
       if (!S) return;
       S.paused = false;
       S.lastT = 0;
+      wake();
     });
+  }
+  // restarts the loop at once when a pause or popup closes
+  function wake() {
+    if (!S || S.closed || S.raf) return;
+    if (S.waitT) { clearTimeout(S.waitT); S.waitT = 0; }
+    S.raf = requestAnimationFrame(loop);
   }
   function loop(t) {
     if (!S || S.closed) return;
+    const blocked = S.paused || popupOpen();
+    if (blocked) {
+      // [perf] paused or popup open: stop the simulation, the drawing and the HUD every frame.
+      // A light timer only checks a few times per second when the game can resume.
+      S.raf = 0;
+      S.lastT = 0;
+      S.waitT = setTimeout(() => {
+        S.waitT = 0;
+        if (!S || S.closed) return;
+        if (S.paused || popupOpen()) return loop(0);
+        S.lastT = 0;
+        S.raf = requestAnimationFrame(loop);
+      }, 100);
+      return;
+    }
     S.raf = requestAnimationFrame(loop);
     const dt = Math.min(0.05, S.lastT ? (t - S.lastT) / 1000 : 0);
     S.lastT = t;
-    const blocked = S.paused || popupOpen();
-    if (!blocked && S.phase === "count") {
+    if (S.phase === "count") {
       S.cd -= dt;
       const n = Math.ceil(S.cd - 0.2);
       if (n < S.beeped) {
@@ -1769,7 +1804,7 @@ que el usuario diga "es mio" no cuenta.
         AU.play(n > 0 ? "beep" : "go");
       }
       if (S.cd <= 0) S.phase = "run";
-    } else if (!blocked && S.phase === "run") {
+    } else if (S.phase === "run") {
       let acc = dt;
       while (acc > 1e-6 && S.phase === "run") {
         const h = Math.min(1 / 120, acc);
@@ -1787,8 +1822,8 @@ que el usuario diga "es mio" no cuenta.
       }
     }
     if (!S) return;
-    if (!blocked) fx2(S, dt);
-    AU.update(S, blocked);
+    fx2(S, dt);
+    AU.update(S, false);
     draw(S, t / 1000);
     hud();
   }
@@ -1806,6 +1841,7 @@ que el usuario diga "es mio" no cuenta.
   function close() {
     if (!S) return;
     S.closed = true;
+    if (S.waitT) clearTimeout(S.waitT);
     cancelAnimationFrame(S.raf);
     G.removeEventListener("keydown", S.kd, true);
     G.removeEventListener("keyup", S.ku, true);

@@ -146,46 +146,83 @@
   const ADS = [["#1d3557", "FREE LIFE"], ["#e63946", "SPRINT"], ["#2a9d8f", "ATHLETICS"], ["#f4a261", "GO FAST"], ["#264653", "STRIDE"], ["#8e7dbe", "NEW PB"]];
   const CROWD = ["#e63946", "#f1faee", "#a8dadc", "#457b9d", "#ffb703", "#fb8500", "#8ecae6", "#e9c46a", "#d62828", "#2a9d8f"];
   // sky, stands (or city for road races) and the ad wall; top = where the track starts
-  function bg(c, W, H, camPx, top, road) {
-    const wallH = cl(H * 0.045, 12, 30), wallTop = top - wallH;
-    const sky = c.createLinearGradient(0, 0, 0, Math.max(1, wallTop));
-    sky.addColorStop(0, "#2f7fd0"); sky.addColorStop(1, "#bfe1ff");
-    c.fillStyle = sky; c.fillRect(0, 0, W, Math.max(0, wallTop));
+  // [perf] the backdrop no longer rebuilds hundreds of rects every frame. Sky, stands, crowd, towers,
+  // road buildings and the ad wall are prerendered once per size/config into offscreen canvases (at the
+  // device pixel ratio) and then only scrolled with drawImage.
+  let bgDpr = 1;
+  const BGC = { key: "", L: null };
+  const bgCv = (w, h, d) => {
+    const cv = document.createElement("canvas");
+    cv.width = Math.max(1, Math.round(w * d)); cv.height = Math.max(1, Math.round(h * d));
+    const x = cv.getContext("2d"); x.scale(d, d);
+    return { cv, w, h, x };
+  };
+  function bgLayers(W, H, top, road) {
+    const d = bgDpr || 1, wallH = cl(H * 0.045, 12, 30), wallTop = top - wallH;
+    const key = W + "|" + H + "|" + top + "|" + (road ? 1 : 0) + "|" + d;
+    if (BGC.key === key && BGC.L) return BGC.L;
+    const L = { wallH, wallTop, d };
+    const sky = bgCv(Math.max(1, W), Math.max(1, wallTop), d), sg = sky.x.createLinearGradient(0, 0, 0, Math.max(1, wallTop));
+    sg.addColorStop(0, "#2f7fd0"); sg.addColorStop(1, "#bfe1ff");
+    sky.x.fillStyle = sg; sky.x.fillRect(0, 0, W, Math.max(0, wallTop));
+    L.sky = sky;
     if (road) {
-      const o = camPx * 0.25;
-      for (let k = Math.floor(o / 46) - 2; k * 46 - o < W + 46; k++) {
-        const bx = k * 46 - o, hh = (0.25 + hash(k) * 0.6) * wallTop * 0.8, bw = 30 + hash(k + 9) * 22;
-        c.fillStyle = ["#5b6b82", "#6c7a91", "#4a586e", "#7d8aa0"][md(k, 4)]; c.fillRect(bx, wallTop - hh, bw, hh);
-        c.fillStyle = "rgba(255,240,180,.55)";
-        for (let r = 0; r * 10 + 12 < hh; r++) for (let q = 0; q * 9 + 10 < bw; q++) if (hash(k * 131 + r * 17 + q) > 0.45) c.fillRect(bx + 5 + q * 9, wallTop - hh + 6 + r * 10, 4, 5);
+      // road race: city buildings tile (period 46 px)
+      const tw = 46 * 64, rb = bgCv(tw, Math.max(1, wallTop), d), x = rb.x;
+      for (let j = 0; j < 64; j++) {
+        const bx = j * 46, hh = (0.25 + hash(j) * 0.6) * wallTop * 0.8, bw = 30 + hash(j + 9) * 22;
+        x.fillStyle = ["#5b6b82", "#6c7a91", "#4a586e", "#7d8aa0"][md(j, 4)]; x.fillRect(bx, wallTop - hh, bw, hh);
+        x.fillStyle = "rgba(255,240,180,.55)";
+        for (let r = 0; r * 10 + 12 < hh; r++) for (let q = 0; q * 9 + 10 < bw; q++) if (hash(j * 131 + r * 17 + q) > 0.45) x.fillRect(bx + 5 + q * 9, wallTop - hh + 6 + r * 10, 4, 5);
       }
+      L.road = rb;
     } else {
-      const sTop = Math.max(H * 0.05, wallTop - H * 0.3), cs = 7, o = camPx * 0.35, lo = camPx * 0.2;
-      for (let k = Math.floor(lo / 360) - 1; k * 360 - lo < W + 40; k++) {
-        const lx = k * 360 - lo + 120;
-        c.fillStyle = "#3a4458"; c.fillRect(lx, sTop - H * 0.1, 5, H * 0.1);
-        c.fillStyle = "#fff8d6"; c.fillRect(lx - 14, sTop - H * 0.1 - 10, 33, 10);
+      // stadium: light towers (period 360), static rows, crowd tile (256 cells of 7 px)
+      const sTop = Math.max(H * 0.05, wallTop - H * 0.3), cs = 7, rows = Math.max(0, Math.floor((wallTop - sTop) / cs));
+      const tws = bgCv(360, Math.max(1, wallTop), d), tx = tws.x, lx = 120;
+      tx.fillStyle = "#3a4458"; tx.fillRect(lx, sTop - H * 0.1, 5, H * 0.1);
+      tx.fillStyle = "#fff8d6"; tx.fillRect(lx - 14, sTop - H * 0.1 - 10, 33, 10);
+      L.towers = tws;
+      const rw = bgCv(Math.max(1, W), Math.max(1, wallTop), d), rx = rw.x;
+      rx.fillStyle = "#1b2230"; rx.fillRect(0, sTop - 8, W, 8);
+      rx.fillStyle = "#2b3447"; rx.fillRect(0, sTop, W, wallTop - sTop);
+      for (let r = 0; r < rows; r++) if (r % 4 === 3) { rx.fillStyle = "rgba(0,0,0,.3)"; rx.fillRect(0, sTop + (r + 1) * cs - 1, W, 2); }
+      L.rows = rw;
+      const NC = 256, cw = bgCv(cs * NC, Math.max(1, wallTop), d), cx = cw.x;
+      for (let r = 0; r < rows; r++) for (let j = 0; j < NC; j++) {
+        const hv = hash(j * 59 + r * 7.3);
+        if (hv < 0.2) continue;
+        cx.fillStyle = CROWD[Math.floor(hv * 1000) % CROWD.length];
+        cx.fillRect(j * cs + 1, sTop + r * cs + 1, cs - 2, cs - 2);
       }
-      c.fillStyle = "#1b2230"; c.fillRect(0, sTop - 8, W, 8);
-      c.fillStyle = "#2b3447"; c.fillRect(0, sTop, W, wallTop - sTop);
-      const rows = Math.floor((wallTop - sTop) / cs), i0 = Math.floor(o / cs);
-      for (let r = 0; r < rows; r++) {
-        for (let i = -1; i <= W / cs + 1; i++) {
-          const id = i0 + i, hv = hash(id * 59 + r * 7.3);
-          if (hv < 0.2) continue;
-          c.fillStyle = CROWD[Math.floor(hv * 1000) % CROWD.length];
-          c.fillRect(id * cs - o + 1, sTop + r * cs + 1, cs - 2, cs - 2);
-        }
-        if (r % 4 === 3) { c.fillStyle = "rgba(0,0,0,.3)"; c.fillRect(0, sTop + (r + 1) * cs - 1, W, 2); }
-      }
+      L.crowd = cw;
     }
-    const ao = camPx * 0.85, bw = 130;
-    c.font = "800 " + Math.round(wallH * 0.55) + "px system-ui,sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
-    for (let k = Math.floor(ao / bw); k * bw - ao < W; k++) {
-      const a = ADS[md(k, ADS.length)], bx = k * bw - ao;
-      c.fillStyle = a[0]; c.fillRect(bx, wallTop, bw - 2, wallH);
-      c.fillStyle = "#fff"; c.fillText(a[1], bx + bw / 2, wallTop + wallH / 2 + 1);
+    // ad wall (period 780 px = 6 ads of 130 px)
+    const ads = bgCv(ADS.length * 130, Math.max(1, wallH), d), ax = ads.x;
+    ax.font = "800 " + Math.round(wallH * 0.55) + "px system-ui,sans-serif"; ax.textAlign = "center"; ax.textBaseline = "middle";
+    for (let k = 0; k < ADS.length; k++) {
+      const a = ADS[k], bx = k * 130;
+      ax.fillStyle = a[0]; ax.fillRect(bx, 0, 128, wallH);
+      ax.fillStyle = "#fff"; ax.fillText(a[1], bx + 65, wallH / 2 + 1);
     }
+    L.ads = ads;
+    BGC.key = key; BGC.L = L;
+    return L;
+  }
+  function bg(c, W, H, camPx, top, road) {
+    const L = bgLayers(W, H, top, road);
+    const strip = (layer, off, y, th) => {
+      const tw = layer.w, x0 = -(((off % tw) + tw) % tw);
+      for (let x = x0; x < W; x += tw) c.drawImage(layer.cv, x, y, tw, th);
+    };
+    c.drawImage(L.sky.cv, 0, 0, L.sky.w, L.sky.h);
+    if (road) strip(L.road, camPx * 0.25, 0, L.road.h);
+    else {
+      strip(L.towers, camPx * 0.2, 0, L.towers.h);
+      c.drawImage(L.rows.cv, 0, 0, L.rows.w, L.rows.h);
+      strip(L.crowd, camPx * 0.35, 0, L.crowd.h);
+    }
+    strip(L.ads, camPx * 0.85, L.wallTop, L.wallH);
   }
   function ground(c, W, H, top, bot, col) {
     c.fillStyle = col; c.fillRect(0, top, W, bot - top);
@@ -964,7 +1001,7 @@
     const attempts = seq.length > 1 ? 1 : cl(Math.round(Number(opts.reps) || 2), 1, 3);
     const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3;
     const fine = !!(window.matchMedia && window.matchMedia("(pointer: fine)").matches);
-    let W = 0, H = 0, dpr = 1, raf = 0, last = 0, hintT = 0, dead = false, called = false, state = "intro", cd = 0, game = null, idx = 0, panelAct = null, btns = {};
+    let W = 0, H = 0, dpr = 1, raf = 0, last = 0, hintT = 0, dead = false, called = false, state = "intro", cd = 0, game = null, idx = 0, panelAct = null, btns = {}, fit = null;
     const scores = [], lines = [], held = {}, flashes = [];
     const el = (tag, css, text) => { const e = document.createElement(tag); if (css) e.style.cssText = css; if (text != null) e.textContent = text; return e; };
     const root = el("div", "position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#0b1220;display:flex;flex-direction:column;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none");
@@ -974,6 +1011,7 @@
     const close = (g, info) => {
       if (dead) return;
       dead = true;
+      BGC.key = ""; BGC.L = null; bgDpr = 1;
       try { cancelAnimationFrame(raf); } catch (e) {}
       if (unlisten) { try { unlisten(); } catch (e) {} }
       if (onKey) { window.removeEventListener("keydown", onKey, true); window.removeEventListener("keyup", onKey, true); }
@@ -1008,6 +1046,7 @@
           ctrl.style.height = "clamp(86px,19vh,150px)"; ctrl.style.opacity = ""; ctrl.style.padding = "10px 12px max(10px,env(safe-area-inset-bottom)) 12px";
           bar.style.padding = "8px 12px"; bar.style.paddingTop = "max(8px,env(safe-area-inset-top))";
         }
+        fit && fit();
       };
       const noScroll = (e) => e.preventDefault();
       const prevOv = document.body.style.overflow;
@@ -1111,17 +1150,19 @@
           card(opts.title || top.n, [g >= 85 ? "Perfect execution." : g >= 65 ? "Strong effort." : g >= 40 ? "Room to improve." : "Not your day."].concat(lines), "OK", () => close(g, lastInfo), false, g);
         }
       };
-      const fit = () => {
+      fit = () => {
         const w = wrap.clientWidth, h = wrap.clientHeight, d = Math.min(lowEnd ? 1.5 : 2, window.devicePixelRatio || 1);
+        bgDpr = d;
         if (w !== W || h !== H || d !== dpr) { W = w; H = h; dpr = d; cv.width = Math.max(1, Math.round(w * d)); cv.height = Math.max(1, Math.round(h * d)); }
       };
+      fit();
       const frame = (ts) => {
         if (dead) return;
         raf = requestAnimationFrame(frame);
         try {
           const dt = last ? Math.min(0.05, Math.max(0, (ts - last) / 1000)) : 1 / 60;
           last = ts;
-          fit();
+          if ((!W || !H) && fit) fit();
           if (state === "count") { cd -= dt; if (cd <= 0) { state = "play"; flash("GO!", "#7CFC8A", 0.7); if (game.start) game.start(); } }
           else if (state === "play") { game.update(dt); if (game.done) gameOver(); }
           for (let i = flashes.length - 1; i >= 0; i--) { flashes[i].t += dt; if (flashes[i].t > flashes[i].d) flashes.splice(i, 1); }

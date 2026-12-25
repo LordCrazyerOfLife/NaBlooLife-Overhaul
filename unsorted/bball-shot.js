@@ -449,6 +449,27 @@
     return c;
   }
 
+  // [perf] vignette and backboard flash baked once as sprites instead of radial gradients every frame
+  let VIG = null, FLARE = null;
+  function vigSprite() {
+    if (VIG) return VIG;
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    const vg = x.createRadialGradient(CX, H * 0.45, H * 0.3, CX, H * 0.45, H * 0.75);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.5)");
+    x.fillStyle = vg; x.fillRect(0, 0, W, H);
+    VIG = c; return c;
+  }
+  function flareSprite() {
+    if (FLARE) return FLARE;
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const x = c.getContext("2d");
+    const gl = x.createRadialGradient(64, 64, 1, 64, 64, 64);
+    gl.addColorStop(0, "rgba(255,250,210,0.75)"); gl.addColorStop(1, "rgba(255,250,210,0)");
+    x.fillStyle = gl; x.fillRect(0, 0, 128, 128);
+    FLARE = c; return c;
+  }
+
   function play(opts, cb) {
     if (typeof cb !== "function") cb = opts && typeof opts.onEnd === "function" ? opts.onEnd : null;
     if (G) close();
@@ -476,8 +497,11 @@
     const canvas = ov.querySelector("canvas");
     let ctx = null;
     try { ctx = canvas.getContext && canvas.getContext("2d"); } catch (e) { ctx = null; }
-    canvas.width = W * 2;
-    canvas.height = H * 2;
+    // [perf] lower internal resolution on weaker devices (1.5x instead of 2x pixels)
+    const LOW = typeof navigator !== "undefined" && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3);
+    const RS = LOW ? 1.5 : 2;
+    canvas.width = Math.round(W * RS);
+    canvas.height = Math.round(H * RS);
 
     let jn = 0;
     for (const ch of o.myTeam.name) jn = (jn * 31 + ch.charCodeAt(0)) >>> 0;
@@ -876,11 +900,16 @@
         ctx.fillRect(0, 0, W, H);
         return;
       }
-      const N = 22, sw = (CW * 2) / N, dw = CW / N;
       const bx = -40 - (g.cam.x - CAMX) * 30, by = -20 + g.co.y * 40 - g.co.z * 10;
-      for (let i = 0; i < N; i++) {
-        const dy = -g.excite * Math.abs(Math.sin(g.t * 13 + i * 1.7)) * 5 + g.sag * 2;
-        ctx.drawImage(g.crowd, i * sw, 0, Math.min(sw + 1, CW * 2 - i * sw), CH * 2, bx + i * dw, by + dy, dw + 0.5, CH);
+      if (g.excite <= 0.001 && g.sag <= 0.001) {
+        // [perf] still stands: one blit of the whole crowd instead of 22 slices with per-band offsets
+        ctx.drawImage(g.crowd, 0, 0, CW * 2, CH * 2, bx, by, CW, CH);
+      } else {
+        const N = 22, sw = (CW * 2) / N, dw = CW / N;
+        for (let i = 0; i < N; i++) {
+          const dy = -g.excite * Math.abs(Math.sin(g.t * 13 + i * 1.7)) * 5 + g.sag * 2;
+          ctx.drawImage(g.crowd, i * sw, 0, Math.min(sw + 1, CW * 2 - i * sw), CH * 2, bx + i * dw, by + dy, dw + 0.5, CH);
+        }
       }
       // camera flashes
       if (g.excite > 0.2) {
@@ -1370,14 +1399,41 @@
       }
     }
 
+    // [perf] the court (wall, LED board, wood, lines, gloss) is prerendered into an offscreen canvas
+    // for the current camera position; while the camera rests or aims the frame just blits it back.
+    const courtCache = { key: "", cv: null, cx: null };
+    function drawCourtCached(D) {
+      const key = D + "|" + Math.round(g.cam.x * 100) + "|" + Math.round(g.cam.y * 100) + "|" + Math.round(g.cam.z * 100);
+      if (courtCache.cv && courtCache.key === key) { ctx.drawImage(courtCache.cv, 0, 0, W, H); return; }
+      const atRest = Math.abs(g.co.x) < 0.01 && Math.abs(g.co.y) < 0.01 && Math.abs(g.co.z) < 0.01 && !(g.shake > 0.001);
+      if (!atRest) { drawCourt(D); return; }
+      if (!courtCache.cv) {
+        const cv = document.createElement("canvas");
+        cv.width = Math.round(W * RS); cv.height = Math.round(H * RS);
+        const cc = cv.getContext && cv.getContext("2d");
+        if (!cc) { drawCourt(D); return; }
+        courtCache.cv = cv; courtCache.cx = cc;
+      }
+      const main = ctx;
+      ctx = courtCache.cx;
+      ctx.setTransform(RS, 0, 0, RS, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = 1;
+      drawCourt(D);
+      ctx.globalAlpha = 1;
+      ctx = main;
+      courtCache.key = key;
+      ctx.drawImage(courtCache.cv, 0, 0, W, H);
+    }
+
     function draw() {
       if (!ctx) return;
-      ctx.setTransform(2, 0, 0, 2, 0, 0);
+      ctx.setTransform(RS, 0, 0, RS, 0, 0);
       ctx.globalAlpha = 1;
       const D = g.cfg ? g.cfg.D : o.mode === "freethrow" ? DIST.ft : DIST.mid;
       const bz = D + PH.boardOff, b = g.phase === "flight" || g.phase === "end" ? g.ball : null;
       drawCrowd();
-      drawCourt(D);
+      drawCourtCached(D);
       if (b) drawShadow(b.x, b.z, b.y);
       drawHoopBack(D);
       if (b && b.z > bz) drawBall(b.x, b.y, b.z, b.rot);
@@ -1388,22 +1444,16 @@
       if (g.flash > 0) {
         const p = P(0, PH.rimY, D);
         if (p) {
-          const gl = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, 70);
-          gl.addColorStop(0, "rgba(255,250,210," + 0.75 * g.flash + ")");
-          gl.addColorStop(1, "rgba(255,250,210,0)");
-          ctx.fillStyle = gl;
-          ctx.fillRect(p.x - 70, p.y - 70, 140, 140);
+          ctx.globalAlpha = cl(g.flash, 0, 1);
+          ctx.drawImage(flareSprite(), p.x - 70, p.y - 70, 140, 140);
+          ctx.globalAlpha = 1;
         }
       }
       if (b && b.z < D - PH.rimR && b.z >= 0.02) drawBall(b.x, b.y, b.z, b.rot);
       drawPlayer();
       if (b && b.z < 0.02) drawBall(b.x, b.y, b.z, b.rot);
-      // vignette
-      const vg = ctx.createRadialGradient(CX, H * 0.45, H * 0.3, CX, H * 0.45, H * 0.75);
-      vg.addColorStop(0, "rgba(0,0,0,0)");
-      vg.addColorStop(1, "rgba(0,0,0,.5)");
-      ctx.fillStyle = vg;
-      ctx.fillRect(0, 0, W, H);
+      // vignette (cached sprite)
+      ctx.drawImage(vigSprite(), 0, 0, W, H);
       drawReticle();
       drawPowerBar();
       drawHudCanvas();

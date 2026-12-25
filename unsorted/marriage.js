@@ -765,16 +765,25 @@
   function N(e, t = {}) {
     const o = "f" === BIO(),
       r = l(e),
-      a = (t, o, r = {}) =>
-        (state.babies ||= []).push({
+      a = (t, o, r = {}) => {
+        const rec = {
           due: state.age + 1,
           keep: t,
           role: o,
           other: { first: e.first, last: e.last, g: e.g, look: e.look },
           ...r,
-        });
+        };
+        return (state.babies ||= []).push(rec), rec;
+      },
+      // [fix] the pregnancy is recorded the moment it is detected, not only when the Pregnancy card
+      // is answered: if the card never shows (reload, closed tab, another popup), the baby is still born.
+      drop = (rec) => {
+        const i = (state.babies || []).indexOf(rec);
+        i >= 0 && state.babies.splice(i, 1);
+      };
     if (!o) {
-      const t = loverTitle(e).toLowerCase();
+      const t = loverTitle(e).toLowerCase(),
+        rec = a(!0, t);
       return (
         say(`My ${t}, ${e.first}, is pregnant with my baby!`),
         jCard({
@@ -787,7 +796,7 @@
             [
               "Keep the baby",
               () => {
-                a(!0, t), (e.rel = clamp(e.rel + rint(3, 8))), say("We decided to keep the baby.");
+                (rec.keep = !0), (e.rel = clamp(e.rel + rint(3, 8))), say("We decided to keep the baby.");
               },
             ],
             [
@@ -796,10 +805,11 @@
                 const o = chance(0.6);
                 if (((e.rel = clamp(e.rel - rint(o ? 2 : 10, o ? 8 : 20))), !o))
                   return (
-                    a(!0, t),
+                    (rec.keep = !0),
                     say(`I asked ${e.first} not to keep the baby, but ${r.he} decided to keep it anyway.`),
                     notice("Her choice", `${e.first} decided to keep the baby anyway.`, null, !0)
                   );
+                drop(rec);
                 say("We decided not to keep the baby.");
               },
             ],
@@ -811,7 +821,8 @@
     if (n) {
       const t = l(n),
         o = loverTitle(n).toLowerCase(),
-        r = rint(5, 100);
+        r = rint(5, 100),
+        rec = a(!0, "fling");
       return (
         say(`I found out I'm pregnant, but it's not my ${o}'s baby.`),
         jCard({
@@ -842,11 +853,14 @@
                             surprise: !0,
                             lead: `Your ${a}, ${e.first}, is arguing with you because you cheated on ${r.him}.<br><br>${r.He} says that ${r.he} still loves you and wants to raise the baby as ${r.his} own.`,
                             choices: [
-                              ["Don't keep the baby", () => say("I decided not to keep the baby.")],
+                              ["Don't keep the baby", () => (drop(rec), say("I decided not to keep the baby."))],
                               [
                                 `Thank ${r.him}`,
                                 () => {
-                                  o(!0, a, { other: { first: e.first, last: e.last, g: e.g, look: e.look } }),
+                                  (rec.role = a),
+                                    (rec.other = { first: e.first, last: e.last, g: e.g, look: e.look }),
+                                    (rec.keep = !0),
+                                    (rec.secretFrom = null),
                                     (e.rel = rint(5, 15)),
                                     say(`My ${a}, ${e.first}, agreed to raise the baby as ${r.his} own.`);
                                 },
@@ -854,7 +868,9 @@
                             ],
                           });
                         F(e, `${r.He} can't forgive you for cheating.`),
-                          o(!0, "fling", { other: { first: t.first, last: t.last, g: t.g, look: t.look } });
+                          (rec.role = "fling"),
+                          (rec.other = { first: t.first, last: t.last, g: t.g, look: t.look }),
+                          (rec.keep = !0);
                       })(n, e, a),
                     60,
                   );
@@ -863,13 +879,13 @@
             [
               "Don't keep the baby",
               () => {
-                say("I decided not to keep the baby.");
+                drop(rec), say("I decided not to keep the baby.");
               },
             ],
             [
               `${t.He}'ll never find out`,
               () => {
-                a(!0, o, { secretFrom: n.first, sim: r }),
+                (rec.role = o), (rec.secretFrom = n.first), (rec.sim = r), (rec.keep = !0),
                   say(`I decided to keep the baby and never tell my ${o}.`);
               },
             ],
@@ -877,6 +893,7 @@
         })
       );
     }
+    const rec = a(!0, t.partner ? loverTitle(e).toLowerCase() : "fling");
     say(
       t.partner
         ? `I found out I'm pregnant with my ${loverTitle(e).toLowerCase()}, ${e.first}'s baby!`
@@ -894,14 +911,14 @@
           [
             "Keep the baby",
             () => {
-              a(!0, t.partner ? loverTitle(e).toLowerCase() : "fling"), say("I decided to keep the baby.");
+              (rec.keep = !0), say("I decided to keep the baby.");
             },
           ],
-          ["Don't keep the baby", () => say("I decided not to keep the baby.")],
+          ["Don't keep the baby", () => (drop(rec), say("I decided not to keep the baby."))],
           [
             "Put it up for adoption",
             () => {
-              a(!1, "fling", { adopt: !0 }), say("I decided to put the baby up for adoption.");
+              (rec.keep = !1), (rec.adopt = !0), say("I decided to put the baby up for adoption.");
             },
           ],
         ],

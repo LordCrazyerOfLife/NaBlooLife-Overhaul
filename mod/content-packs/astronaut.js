@@ -50,12 +50,18 @@
     num("appliedYear", -1); num("applications", 0); num("groundedUntil", 0);
     num("joinedYear", -1); num("retiredYear", -1); num("lastYear", -1);
     num("pay", 0);
+    if (!Array.isArray(p.risky)) p.risky = [];
+    if (typeof p.heat !== "number") p.heat = 0;
     return p;
   }
   function YR(p) {
     const age = Number(state.age) || 0;
-    if (!p.yr || p.yr.age !== age) p.yr = { age, train: 0, mission: false, leave: false, public: false, promo: false, event: false };
-    return p.yr;
+    if (!p.yr || p.yr.age !== age) p.yr = { age, train: 0, mission: false, leave: false, public: false, promo: false, event: false, protocol: false, friendCrew: false, longMission: false };
+    const yr = p.yr;
+    if (typeof yr.protocol !== "boolean") yr.protocol = false;
+    if (typeof yr.friendCrew !== "boolean") yr.friendCrew = false;
+    if (typeof yr.longMission !== "boolean") yr.longMission = false;
+    return yr;
   }
   function onDuty() {
     return !!(typeof state !== "undefined" && state.job && state.job.astronaut && A().active);
@@ -198,7 +204,8 @@
     if (m.needSpacewalk && p.spacewalks < m.needSpacewalk) why.push(`${m.needSpacewalk} spacewalk${m.needSpacewalk > 1 ? "s" : ""}`);
     if (m.needMoon && !p.moon) why.push("a Moon landing first");
     const fitnessBonus = ((Number(state.stats && state.stats.Health) || 0) - 60) / 500 + (p.training - m.train) / 600;
-    const risk = clamp(m.risk - fitnessBonus, 0.025, 0.75);
+    const riskyBonus = (yr.protocol ? 0.12 : 0) + (yr.friendCrew ? 0.1 : 0);
+    const risk = clamp(m.risk + riskyBonus - fitnessBonus, 0.025, 0.75);
     const flown = p.missionCounts[m.id] || 0;
     return { ok: !why.length, why, risk, success: clamp(1 - risk, 0.25, 0.975), flown, firstTime: !flown };
   }
@@ -356,6 +363,113 @@
     refresh();
     return { ok: true, pension, yrs, title: p.retiredRank, text };
   }
+  // ------------------------------------------------------------------ risky moves
+  function riskyFlags() {
+    const p = A(), yr = YR(p);
+    if (!Array.isArray(p.risky)) p.risky = [];
+    return { p, yr };
+  }
+  function riskyAction(kind) {
+    const { p, yr } = riskyFlags();
+    if (!onDuty()) return { ok: false, msg: "You are not on active duty." };
+    if (kind === "protocol") {
+      if (yr.protocol) return { ok: false, msg: "You already ignored a protocol this year." };
+      yr.protocol = true;
+      yr.train = Math.max(0, (yr.train || 0) - 1);
+      p.performance = clamp(p.performance + 2);
+      p.riskHeat = (p.riskHeat || 0) + 1;
+      const rows = applyStatFx({});
+      p.risky.push({ k: "protocol", y: state.age + 1, done: false });
+      const text = "I skipped a safety protocol to save time. It gave me extra room in the schedule, and the flight surgeon will not like it.";
+      p.careerLog.push({ age: state.age, text });
+      if (logger()) logger()(text);
+      syncJob(); refresh();
+      return { ok: true, text, rows, detail: "Time saved, danger up. Possible events: a leak, you lose your rank." };
+    }
+    if (kind === "friend") {
+      if (yr.friendCrew) return { ok: false, msg: "You already put a friend on the crew this year." };
+      yr.friendCrew = true;
+      p.riskHeat = (p.riskHeat || 0) + 1;
+      const rows = applyStatFx({ happy: 6, perf: -2 });
+      p.risky.push({ k: "friend", y: state.age + 1, done: false });
+      const text = "I picked my friend for the crew over a stronger candidate. Morale in the cabin is high, but the crew is less skilled.";
+      p.careerLog.push({ age: state.age, text });
+      if (logger()) logger()(text);
+      syncJob(); refresh();
+      return { ok: true, text, rows, detail: "More morale, less skill. Possible event: failure in an emergency." };
+    }
+    if (kind === "long") {
+      if (yr.longMission) return { ok: false, msg: "You already accepted a long mission this year." };
+      yr.longMission = true;
+      const rows = applyStatFx({ prestige: 8, fame: 2, happy: -5 });
+      p.risky.push({ k: "long", y: state.age + 1, done: false });
+      const text = "I accepted a long mission. The agency is giving me prestige and the public is watching. My family is far away.";
+      p.careerLog.push({ age: state.age, text });
+      if (logger()) logger()(text);
+      syncJob(); refresh();
+      return { ok: true, text, rows, detail: "Great prestige, family far away. Possible events: divorce, historic discovery." };
+    }
+    return { ok: false, msg: "Unknown risky move." };
+  }
+  function riskPopup(title, lead, rows) {
+    const show = () => {
+      if (typeof jCard === "function") jCard({ tag: "Space Agency", iconSrc: "special/astronaut.png", title, lead, rows: rows || [], choices: [["Understood", () => {}]] });
+    };
+    if (typeof queuePopup === "function") queuePopup(show);
+    else show();
+  }
+  function riskyYear(p) {
+    const age = Number(state.age) || 0;
+    for (const ev of p.risky || []) {
+      if (ev.done || ev.y > age) continue;
+      ev.done = true;
+      if (ev.k === "protocol") {
+        if (chance(0.35)) {
+          if (chance(0.4)) {
+            p.groundedUntil = Math.max(p.groundedUntil || 0, age + 2);
+            const lines = applyStatFx({ prestige: -8, fame: -2 });
+            riskPopup("Protocol leak", "A report leaked showing you skipped a safety protocol. The agency grounded you for two years and the press is calling you careless.", lines);
+          } else {
+            p.rank = Math.max(0, p.rank - 1);
+            p.pay = wagePay(RANKS[p.rank].pay);
+            syncJob();
+            if (state.job) state.job.pay = p.pay;
+            const lines = applyStatFx({ prestige: -6 });
+            riskPopup("You lose your rank", `The review board found out about the skipped protocol. You were demoted to ${RANKS[p.rank].t}.`, lines);
+          }
+        }
+      } else if (ev.k === "friend") {
+        if (chance(0.35)) {
+          p.groundedUntil = Math.max(p.groundedUntil || 0, age + 1);
+          const lines = applyStatFx({ health: -8, perf: -6, prestige: -4 });
+          riskPopup("Failure in an emergency", "An emergency hit the crew and your friend did not have the skill to handle it. You got hurt and the agency noticed the weak link you chose.", lines);
+        }
+      } else if (ev.k === "long") {
+        if (chance(0.45)) {
+          const spouse = state.spouse && !state.spouse.dead ? state.spouse : null;
+          if (spouse && chance(0.5)) {
+            const doDivorce = () => {
+              if (window.MARRIAGE && typeof window.MARRIAGE.theyDivorce === "function") window.MARRIAGE.theyDivorce(spouse);
+              else {
+                const lines = applyStatFx({ happy: -12 });
+                riskPopup("Divorce", "The long mission cost you your marriage. Your spouse filed for divorce while you were away.", lines);
+              }
+            };
+            if (typeof queuePopup === "function") queuePopup(doDivorce);
+            else doDivorce();
+          } else if (chance(0.6)) {
+            const reward = Math.round((40000 + (p.rank + 1) * 10000) / 100) * 100;
+            p.historic = true;
+            const lines = applyStatFx({ prestige: 12, fame: 8, money: reward });
+            p.careerLog.push({ age, text: "I made a historic discovery on a long mission." });
+            if (logger()) logger()("I made a historic discovery on a long mission.");
+            riskPopup("Historic discovery", `The long mission paid off. You found something no one had seen before: the data is in every textbook and the agency gave you a bonus of ${usd(reward)}.`, lines);
+          }
+        }
+      }
+    }
+    if (p.risky && p.risky.length > 30) p.risky = p.risky.slice(-30);
+  }
   function yearTick() {
     if (typeof state === "undefined" || state.dead) return;
     const p = A();
@@ -372,7 +486,8 @@
     const health = Number(state.stats && state.stats.Health) || 0;
     p.performance = clamp(p.performance + rint(-2, 3) + (health >= 75 ? 1 : 0) - (health < 45 ? 3 : 0));
     syncJob();
-    p.yr = { age, train: 0, mission: false, leave: false, public: false, promo: false, event: false };
+    riskyYear(p);
+    p.yr = { age, train: 0, mission: false, leave: false, public: false, promo: false, event: false, protocol: false, friendCrew: false, longMission: false };
     if (chance(0.35) && CAREER_EVENTS.length) {
       const ev = pick(CAREER_EVENTS);
       p.yr.event = true;
@@ -424,6 +539,7 @@
     A, YR, onDuty, requirements, applyChance, attemptApplication, joinAstronaut, syncJob,
     train, missionInfo, missionEvents, resolveMission, promotionInfo, askPromotion,
     publicAction, takeLeave, retire, yearTick, wrapCareers, applyStatFx, wagePay,
+    riskyAction, riskyYear,
     RANKS, TRAINING, MISSIONS, PRE_FLIGHT, FLIGHT_EVENTS, CAREER_EVENTS, PUBLIC,
     esc, usd, clamp, rint, chance, pick,
   };

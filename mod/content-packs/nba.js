@@ -1641,7 +1641,7 @@
     const t = tm(n);
     const logo = t ? t.logo : ICON;
     const o = ovr(n);
-    let h = `<div class="sec">${esc(stageName(n))}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${logo}" alt="" style="width:44px;height:44px;object-fit:contain"><div><b style="color:#fff">${esc(POS[n.pos].n)} · ${n.stage === "pro" ? role(n) : stageLabel(n)}</b><div style="font-size:12px;opacity:.75">${n.contract ? `${esc(n.contract.kind || "Contract")} · ${money(n.contract.sal)}/yr · ${n.contract.yrs} yr left` : n.stage === "college" ? `Year ${n.collegeYr} of 4` : "Keep working"}</div></div></div>` + bar("Overall", o, col(o)) + bar("Fitness", n.fit, col(n.fit)) + bar("Fame", n.fame, "#6b2f8f") + bar("Coach trust", n.trust, col(n.trust)) + (n.stage !== "pro" ? bar("Draft hype", cl(n.hype), "#2d7dd2") : "") + (n.inj ? `<span style="font-size:12px;color:#b3261e">Injured: ${esc(n.inj.name)} (about ${Math.max(1, Math.round(n.inj.left))} games left)</span>` : "") + `</div>`;
+    let h = `<div class="sec">${esc(stageName(n))}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${logo}" alt="" style="width:44px;height:44px;object-fit:contain"><div><b>${esc(POS[n.pos].n)} · ${n.stage === "pro" ? role(n) : stageLabel(n)}</b><div style="font-size:12px;opacity:.75">${n.contract ? `${esc(n.contract.kind || "Contract")} · ${money(n.contract.sal)}/yr · ${n.contract.yrs} yr left` : n.stage === "college" ? `Year ${n.collegeYr} of 4` : "Keep working"}</div></div></div>` + bar("Overall", o, col(o)) + bar("Fitness", n.fit, col(n.fit)) + bar("Fame", n.fame, "#6b2f8f") + bar("Coach trust", n.trust, col(n.trust)) + (n.stage !== "pro" ? bar("Draft hype", cl(n.hype), "#2d7dd2") : "") + (n.inj ? `<span style="font-size:12px;color:#b3261e">Injured: ${esc(n.inj.name)} (about ${Math.max(1, Math.round(n.inj.left))} games left)</span>` : "") + `</div>`;
     h += `<div class="sec">Work</div>`;
     h += row("train", "emoji/1f3cb-fe0f.png", "Training", n.trainLeft > 0 ? `${n.trainLeft} sessions left this year` : "No sessions left this year");
     h += row("skills", "bball/ball.png", "Skills", `Overall ${o} · Potential ${potLabel(n)}`);
@@ -1763,7 +1763,7 @@
     const n = N();
     if (!openScreen("PLAYING STYLE", () => openNba())) return;
     const cur = styleOf(n);
-    let h = `<div class="sec">Current: ${esc(STYLES[cur].n)}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><b style="color:#fff">${esc(STYLES[cur].n)}</b><span style="font-size:12px;opacity:.8">${esc(STYLES[cur].d)}</span></div>`;
+    let h = `<div class="sec">Current: ${esc(STYLES[cur].n)}</div><div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><b>${esc(STYLES[cur].n)}</b><span style="font-size:12px;opacity:.8">${esc(STYLES[cur].d)}</span></div>`;
     if (n.stylePenalty && n.stylePenalty.year === yr()) h += `<div class="mm-foot" style="padding:8px 14px">You are still adjusting to a new style. Production is reduced this year.</div>`;
     h += `<div class="sec">Change style · costs one year</div>`;
     h += STYLE_KEYS.map((k, i) => row("sty" + i, "bball/ball.png", STYLES[k].n, k === cur ? "Current style" : STYLES[k].d)).join("");

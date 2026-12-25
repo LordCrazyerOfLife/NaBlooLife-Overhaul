@@ -4467,6 +4467,13 @@
         font-size: 22px;
         font-weight: 400;
         letter-spacing: 0.5px;
+        /* keep long screen titles clear of the round back and search buttons */
+        max-width: calc(100% - 112px);
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.1;
       }
       .s-head .ver {
         position: absolute;
@@ -4506,6 +4513,25 @@
         overflow-x: hidden;
         scrollbar-width: thin;
         scrollbar-color: rgba(120, 130, 145, 0.55) transparent;
+        /* room at the bottom so rows are not covered by floating buttons */
+        padding-bottom: 56px;
+      }
+      /* [ui fix] rows must grow with their text. Mod screens with fixed row heights or
+         long descriptions used to overlap the next row. */
+      .s-list .row {
+        height: auto !important;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .s-list .row .t span {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1.3;
+      }
+      .s-list .row > b,
+      .s-list .row > span {
+        min-width: 0;
+        overflow-wrap: anywhere;
       }
       .s-list::-webkit-scrollbar {
         width: 6px;
@@ -4520,9 +4546,11 @@
         border-bottom: 1px solid #6c7584;
         display: flex;
         align-items: center;
-        height: 76px;
-        padding: 0 14px 0 14px;
+        height: auto;
+        min-height: 76px;
+        padding: 8px 14px 8px 14px;
         cursor: pointer;
+        color: #3d4a5c;
       }
       .row:active {
         background: #f1f4f8;
@@ -4576,6 +4604,78 @@
       }
       .row .t span.sal {
         color: #3d4a5c;
+      }
+      .row > b {
+        display: block;
+        color: var(--link);
+        font-weight: 900;
+        font-size: clamp(15px, 4.55vw, 19px);
+        line-height: 1.2;
+        white-space: normal;
+        letter-spacing: -0.2px;
+      }
+      .row.sm > b {
+        font-size: 17.5px;
+      }
+      .row > span {
+        display: block;
+        color: var(--link);
+        font-weight: 600;
+        font-size: 14.5px;
+        line-height: 1.35;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .row.sm > span {
+        font-size: 13.5px;
+      }
+      .row > b + span {
+        margin-top: 2px;
+      }
+      .phone.dark .row {
+        color: #cfd3d8;
+      }
+      .phone.dark .row > b {
+        color: #27c3d1;
+      }
+      .phone.dark .row > span {
+        color: #cfd3d8;
+      }
+      .phone.gold .row {
+        color: #6b4a1a;
+      }
+      .phone.gold .row > b {
+        color: #8a5a12;
+      }
+      .phone.gold .row > span {
+        color: #6b4a1a;
+      }
+      .phone.luxury .row {
+        color: #d6c9a4;
+      }
+      .phone.luxury .row > b {
+        color: #d4af37;
+      }
+      .phone.luxury .row > span {
+        color: #d6c9a4;
+      }
+      .phone.y2018 .row {
+        color: #5c7da0;
+      }
+      .phone.y2018 .row > b {
+        color: #2f5378;
+      }
+      .phone.y2018 .row > span {
+        color: #5c7da0;
+      }
+      .phone.theme-alt .row {
+        color: var(--t-text);
+      }
+      .phone.theme-alt .row > b {
+        color: var(--t-pri);
+      }
+      .phone.theme-alt .row > span {
+        color: var(--t-text);
       }
       .row .chev svg {
         width: 16px;
@@ -4655,7 +4755,8 @@
         margin-top: 2px;
       }
       .row.sp-pack {
-        height: 90px;
+        height: auto;
+        min-height: 90px;
       }
       .row.sp-pack img {
         width: 46px;
@@ -4696,7 +4797,8 @@
       }
       .row.mkt-row {
         position: relative;
-        height: 80px;
+        height: auto;
+        min-height: 80px;
       }
       .row.mkt-row > img:first-child {
         width: 44px;
@@ -4809,8 +4911,9 @@
         display: none;
       }
       .row.sm {
-        height: 66px;
-        padding-left: 12px;
+        height: auto;
+        min-height: 66px;
+        padding: 8px 14px 8px 12px;
       }
       .row.sm img {
         width: 34px;
@@ -6142,14 +6245,6 @@
       .phone.halloween.dark .topbar {
         background: #000;
       }
-      .phone.christmas .topbar {
-        background: #071f87 url(../unsorted/christmas/snow.png) 0 0/110px 110px repeat;
-      }
-      .phone.christmas.dark .topbar {
-        background: #000 url(../unsorted/christmas/snow.png) 0 0/110px 110px repeat;
-      }
-      /* christmas theme used to swap in an old "BiTLiFE" wordmark image here; now it
-         just keeps the normal crowned NaBlooLife logo + text. */
       .phone.y2018 .topbar {
         background: #e8391d;
         justify-content: space-between;
@@ -12282,4 +12377,339 @@
         display: block;
         width: 100%;
         height: 100%;
+      }
+      /* =====================================================================
+         Christmas theme (December). 26-menus-and-saves.js adds .xmas-theme to
+         <html> automatically during December; manual preview:
+         document.documentElement.classList.add("xmas-theme")
+         Palette: red #B52B35, dark red #801F2A, green #176B45, dark green
+         #104B35, gold #D6AD55, cream #F5F0E5, text #30352F.
+         Static decorations only: no extra images, no particles, no JS
+         animation loops. Only the default light/dark look is themed; custom
+         themes, NaBlooLife mode (.flui), the 1800s era and jail keep their look.
+         ===================================================================== */
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) {
+        --xmas-red: #b52b35;
+        --xmas-red-dark: #801f2a;
+        --xmas-green: #176b45;
+        --xmas-green-dark: #104b35;
+        --xmas-gold: #d6ad55;
+        --xmas-cream: #f5f0e5;
+        --xmas-text: #30352f;
+        --xmas-muted: #77766c;
+        --red: var(--xmas-red);
+        --red-dark: var(--xmas-red-dark);
+        --blue: var(--xmas-green);
+        --blue-dark: var(--xmas-green-dark);
+        --blue-line: var(--xmas-green-dark);
+        --link: var(--xmas-green);
+        --green: #16834c;
+        --green-dark: var(--xmas-green-dark);
+        --money: #23804c;
+        --orange: #c99a42;
+        --bar: #23804c;
+        --track: #e5e4d9;
+        --text: var(--xmas-text);
+        --muted: var(--xmas-muted);
+        background: var(--xmas-cream);
+      }
+
+      /* Topbar: red with a thin gold line and tiny static lights */
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .topbar {
+        background: var(--xmas-red);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .topbar::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 4px;
+        pointer-events: none;
+        background:
+          radial-gradient(circle, rgba(245, 240, 229, 0.95) 0 1px, rgba(214, 173, 85, 0.9) 1.1px 1.6px, transparent 2px)
+            0 0 / 22px 4px repeat-x,
+          linear-gradient(90deg, rgba(214, 173, 85, 0), #d6ad55 18%, #f1d68f 50%, #d6ad55 82%, rgba(214, 173, 85, 0))
+            0 100% / 100% 1.5px no-repeat;
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .logo-text {
+        color: var(--xmas-cream);
+        text-shadow: 0 1px 0 var(--xmas-red-dark), 0 0 8px rgba(214, 173, 85, 0.35);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .menu-btn {
+        border-color: rgba(245, 240, 229, 0.9);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .menu-btn i {
+        background: var(--xmas-cream);
+        box-shadow: 0 -4.5px 0 var(--xmas-cream), 0 4.5px 0 var(--xmas-cream);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .topbar .pill {
+        border-color: rgba(245, 240, 229, 0.9);
+        color: var(--xmas-cream);
+      }
+
+      /* Profile and stats: warm cream, green/red bars, gold divider */
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .profile {
+        background: linear-gradient(180deg, #fbf7ef 0%, var(--xmas-cream) 100%);
+        border-bottom-color: var(--xmas-gold);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .profile .name,
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .profile .sub,
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .profile .money .lbl {
+        color: var(--xmas-green-dark);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .profile .money .amt {
+        color: var(--money);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .profile .money .amt.zero {
+        color: var(--xmas-muted);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .stats {
+        background: var(--xmas-cream);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .stat-l {
+        color: var(--xmas-green-dark);
+        border-right-color: #ded3bf;
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .stat-l.warn {
+        color: var(--xmas-red);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .bar {
+        background: var(--track);
+        box-shadow: inset 0 0 0 1px rgba(214, 173, 85, 0.22);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .bar .pct {
+        color: var(--xmas-green-dark);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .fill.crit,
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .fill.tier0 {
+        background: var(--xmas-red);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .fill.low,
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .fill.tier1 {
+        background: #c99a42;
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .fill.tier2 {
+        background: #d6ad55;
+        color: var(--xmas-text);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .fill.tier3 {
+        background: #23804c;
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .fill.tier4 {
+        background: var(--xmas-green);
+      }
+
+      /* Log and year headings, with very subtle static snow */
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .log {
+        background-color: var(--xmas-cream);
+        background-image:
+          radial-gradient(circle, rgba(120, 141, 139, 0.16) 0 1.2px, transparent 1.8px),
+          radial-gradient(circle, rgba(120, 141, 139, 0.1) 0 1px, transparent 1.6px);
+        background-size: 76px 76px, 49px 49px;
+        background-position: 10px 16px, 32px 36px;
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .year h3 {
+        color: var(--xmas-green);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .year p {
+        color: var(--xmas-text);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .year p.none {
+        color: var(--xmas-muted);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .home {
+        background: var(--xmas-cream);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .home i {
+        background: var(--xmas-green-dark);
+      }
+
+      /* Central Age button and navigation */
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .age-btn {
+        border-color: var(--xmas-cream);
+        box-shadow: 0 0 0 1px rgba(214, 173, 85, 0.8), 0 0 9px 1px rgba(0, 0, 0, 0.35);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .nav {
+        background: var(--xmas-green-dark);
+        border-top: 1px solid #287653;
+        border-bottom: 1px solid #0b3828;
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .tab {
+        color: var(--xmas-cream);
+        border-color: #1d7a53;
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .tab .ic:not(.img) {
+        box-shadow: 0 0 0 1.5px rgba(214, 173, 85, 0.4);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .tab:not(.locked):active .ic,
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .tab.press .ic {
+        box-shadow: 0 0 0 2px rgba(214, 173, 85, 0.95), 0 0 10px rgba(214, 173, 85, 0.35);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .tab:active,
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .tab.press {
+        color: var(--xmas-gold);
+      }
+
+      /* Screens, headers and rows */
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .screen {
+        background: var(--xmas-cream);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .s-head {
+        background: var(--xmas-green);
+        box-shadow: inset 0 -2px 0 rgba(214, 173, 85, 0.7);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .s-head h2 {
+        color: var(--xmas-cream);
+        text-shadow: 0 1px 0 rgba(16, 75, 53, 0.55);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .s-head .ver {
+        color: rgba(245, 240, 229, 0.55);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .sec,
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .s-sub {
+        background: var(--xmas-green-dark);
+        color: var(--xmas-cream);
+        box-shadow: inset 0 -1px 0 rgba(214, 173, 85, 0.55);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row {
+        background: #fffdf7;
+        border-bottom-color: #d9cfbd;
+        color: var(--xmas-text);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row:active {
+        background: #f2ead9;
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row.press:not(.dis) {
+        background: #f2ead9 !important;
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row .t b,
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row > b {
+        color: var(--xmas-green);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row .t span,
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row > span {
+        color: #5e5a50;
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row .t span.sal {
+        color: var(--xmas-green-dark);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row .chev path {
+        stroke: var(--xmas-green);
+      }
+      html.xmas-theme:not(.era1800) .phone:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row .dots i {
+        background: var(--xmas-green);
+      }
+
+      /* Dark mode: same red/green/gold with warm dark surfaces */
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) {
+        --track: #372f26;
+        --link: #9bd3b3;
+        --text: #e7dfd0;
+        --muted: #a59c8e;
+        --money: #7fc79b;
+        background: #1c1916;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .topbar::after {
+        background:
+          radial-gradient(circle, rgba(245, 240, 229, 0.9) 0 1px, rgba(214, 173, 85, 0.9) 1.1px 1.6px, transparent 2px)
+            0 0 / 22px 4px repeat-x,
+          linear-gradient(90deg, rgba(214, 173, 85, 0), #d6ad55 18%, #f1d68f 50%, #d6ad55 82%, rgba(214, 173, 85, 0))
+            0 100% / 100% 1.5px no-repeat;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .profile {
+        background: linear-gradient(180deg, #2b2621 0%, #221e1a 100%);
+        border-bottom-color: rgba(214, 173, 85, 0.75);
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .profile .name {
+        color: var(--xmas-cream);
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .profile .sub,
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .profile .money .lbl {
+        color: #d8cdb8;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .profile .money .amt {
+        color: #7fc79b;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .profile .money .amt.zero {
+        color: #a59c8e;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .log {
+        background-color: #1c1916;
+        background-image:
+          radial-gradient(circle, rgba(245, 240, 229, 0.16) 0 1.2px, transparent 1.8px),
+          radial-gradient(circle, rgba(245, 240, 229, 0.08) 0 1px, transparent 1.6px);
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .year h3 {
+        color: #8fd0aa;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .year p {
+        color: #e7dfd0;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .year p.none {
+        color: #9c9486;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .stats {
+        background: #1c1916;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .stat-l {
+        color: #e3d6b8;
+        border-right-color: #3a332a;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .stat-l.warn {
+        color: #ef8e8e;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .bar {
+        background: #372f26;
+        box-shadow: inset 0 0 0 1px rgba(214, 173, 85, 0.35);
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .bar .pct {
+        color: #e3d6b8;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .home {
+        background: #1c1916;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .home i {
+        background: var(--xmas-gold);
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .screen {
+        background: #1a1715;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .s-head {
+        background: var(--xmas-green-dark);
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row {
+        background: #24201c;
+        border-bottom-color: #3a332a;
+        color: #e7dfd0;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row:active {
+        background: #2d2822;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row.press:not(.dis) {
+        background: #2d2822 !important;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row .t b,
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row > b {
+        color: var(--xmas-cream);
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row .t span,
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row > span {
+        color: #cfc5b4;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row .t span.sal {
+        color: #8fd0aa;
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row .chev path {
+        stroke: var(--xmas-gold);
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .row .dots i {
+        background: var(--xmas-gold);
+      }
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .jm h4,
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .toast h4,
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .notice h4,
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .hr-lab,
+      html.xmas-theme:not(.era1800) .phone.dark:not(.theme-alt):not(.luxury):not(.gold):not(.rainbow):not(.y2018):not(.famous-theme):not(.halloween):not(.flui):not(.jailed) .ev-surprise {
+        color: #e7c97a;
       }

@@ -47,8 +47,10 @@
           const l = t.filter((e) => e.conds.some((e) => e.id === i.id));
           let c = l.length ? 1 - (1 - i.pass) ** l.length : t.length ? 0.6 * i.base : i.base;
           if ("gene" === i.grp) {
-            i.fOnly && r && (c *= 0.1),
-              (n[i.id] = Math.min(0.95, c)),
+            i.fOnly && r && (c *= 0.1);
+            // chimera (the two-headed look) is only inherited from a parent who has it, never a random roll on NPCs
+            if ("chimera" === i.id && e !== state && !l.length) c = 0;
+            (n[i.id] = Math.min(0.95, c)),
               (e.genes ? e.genes.includes(i.id) : (e.forceGenes || []).includes(i.id) || chance(c)) &&
                 o.push({ id: i.id, par: l, general: !1 });
             continue;

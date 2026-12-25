@@ -307,6 +307,7 @@
     raf = 0;
     bindWin(false);
     LY = null; // the cached stadium layers are big on phones: let them go
+    NETC = null;
     if (ov) ov.style.display = "none";
   }
 
@@ -1305,7 +1306,25 @@
 
   // confetti and flares when you score
   const conf = [];
-  let fxClock = 0;
+  const FLARES = [[90, 300], [870, 320], [250, 62], [710, 66]];
+  let fxClock = 0, flareCv = null, lowFx = null;
+  const isLowFx = () => {
+    if (lowFx === null) lowFx = typeof navigator !== "undefined" && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3);
+    return lowFx;
+  };
+  // [perf] the flare gradient is baked once into a small sprite instead of building 4 radial gradients per frame
+  function flareSprite() {
+    if (flareCv) return flareCv;
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const g = c.getContext("2d");
+    const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, "rgba(255,240,200,0.95)");
+    gr.addColorStop(0.25, "rgba(255,90,40,0.75)");
+    gr.addColorStop(1, "rgba(226,64,31,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    flareCv = c;
+    return c;
+  }
   function drawFx() {
     const t = S.clock || 0, dt = cl(t - fxClock, 0, 0.05);
     fxClock = t;
@@ -1318,20 +1337,20 @@
       S._fx = true;
       conf.length = 0;
       const cols = ["#27c3d1", "#36b34a", "#f5c242", "#fa6f00", "#e2401f", "#ffffff", hsl(S.kit ?? 210, 75, 55)];
-      for (let i = 0; i < 150; i++) conf.push({ x: rnd() * W, y: -rnd() * 140 - 6, vx: (rnd() - 0.5) * 50, vy: 80 + rnd() * 120, r: rnd() * 6, vr: (rnd() - 0.5) * 12, c: cols[i % cols.length], w: 4 + rnd() * 4 });
+      const n = isLowFx() ? 70 : 150;
+      for (let i = 0; i < n; i++) conf.push({ x: rnd() * W, y: -rnd() * 140 - 6, vx: (rnd() - 0.5) * 50, vy: 80 + rnd() * 120, r: rnd() * 6, vr: (rnd() - 0.5) * 12, c: cols[i % cols.length], w: 4 + rnd() * 4 });
     }
     const fade = Math.max(0, 1 - (S.cheerT || 0) / 3);
-    // flares in the stands
-    for (const [fx, fy] of [[90, 300], [870, 320], [250, 62], [710, 66]]) {
+    // flares in the stands (one cached sprite, fewer on slow devices)
+    const fl0 = flareSprite(), nFl = isLowFx() ? 2 : 4;
+    cx.globalAlpha = fade;
+    for (let i = 0; i < nFl; i++) {
+      const fx = FLARES[i][0], fy = FLARES[i][1];
       const fl = 0.75 + 0.25 * Math.sin(t * 31 + fx);
       const r = (fy < 100 ? 26 : 46) * fl;
-      const gr = cx.createRadialGradient(fx, fy, 0, fx, fy, r);
-      gr.addColorStop(0, `rgba(255,240,200,${0.95 * fade})`);
-      gr.addColorStop(0.25, `rgba(255,90,40,${0.75 * fade})`);
-      gr.addColorStop(1, "rgba(226,64,31,0)");
-      cx.fillStyle = gr;
-      cx.fillRect(fx - r, fy - r, 2 * r, 2 * r);
+      cx.drawImage(fl0, fx - r, fy - r, 2 * r, 2 * r);
     }
+    cx.globalAlpha = 1;
     for (const c of conf) {
       c.x += c.vx * dt + Math.sin(t * 3 + c.r) * 0.5;
       c.y += c.vy * dt;
@@ -1342,68 +1361,102 @@
     }
   }
 
-  function drawGoal(frontOnly) {
+  // back of the goal: one cached static layer when the net is still, or the net deformed around the impact
+  let NETC = null;
+  function drawBackNet(g, rp) {
     const { x, y, w, h } = G;
     const dep = 14; // how far the net's back frame sits in from the posts
-    if (!frontOnly) {
-      // inside of the goal, side nets and roof net
-      cx.fillStyle = "rgba(6,14,22,.42)";
-      cx.fillRect(x, y, w, h);
-      cx.fillStyle = "rgba(220,235,245,.07)";
-      poly(cx, [[x, y], [x + dep, y - 12], [x + dep, y + h - 14], [x, y + h]]);
-      cx.fill();
-      poly(cx, [[x + w, y], [x + w - dep, y - 12], [x + w - dep, y + h - 14], [x + w, y + h]]);
-      cx.fill();
-      poly(cx, [[x, y], [x + dep, y - 12], [x + w - dep, y - 12], [x + w, y]]);
-      cx.fill();
-      cx.strokeStyle = "rgba(255,255,255,.28)";
-      cx.lineWidth = 1;
-      cx.beginPath();
-      for (let i = 0; i <= 6; i++) {
-        const q = i / 6;
-        cx.moveTo(x, y + h * q);
-        cx.lineTo(x + dep, lerp(y - 12, y + h - 14, q));
-        cx.moveTo(x + w, y + h * q);
-        cx.lineTo(x + w - dep, lerp(y - 12, y + h - 14, q));
+    g.fillStyle = "rgba(6,14,22,.42)";
+    g.fillRect(x, y, w, h);
+    g.fillStyle = "rgba(220,235,245,.07)";
+    poly(g, [[x, y], [x + dep, y - 12], [x + dep, y + h - 14], [x, y + h]]);
+    g.fill();
+    poly(g, [[x + w, y], [x + w - dep, y - 12], [x + w - dep, y + h - 14], [x + w, y + h]]);
+    g.fill();
+    poly(g, [[x, y], [x + dep, y - 12], [x + w - dep, y - 12], [x + w, y]]);
+    g.fill();
+    g.strokeStyle = "rgba(255,255,255,.28)";
+    g.lineWidth = 1;
+    g.beginPath();
+    for (let i = 0; i <= 6; i++) {
+      const q = i / 6;
+      g.moveTo(x, y + h * q);
+      g.lineTo(x + dep, lerp(y - 12, y + h - 14, q));
+      g.moveTo(x + w, y + h * q);
+      g.lineTo(x + w - dep, lerp(y - 12, y + h - 14, q));
+    }
+    for (let i = 0; i <= 20; i++) {
+      const q = i / 20;
+      g.moveTo(x + w * q, y);
+      g.lineTo(lerp(x + dep, x + w - dep, q), y - 12);
+    }
+    g.moveTo(x + dep, y - 12);
+    g.lineTo(x + w - dep, y - 12);
+    g.stroke();
+    // back net (this one ripples when the ball hits it)
+    g.strokeStyle = "rgba(255,255,255,.42)";
+    const amp = !rp ? 0 : rp.t < 0.1 ? rp.t / 0.1 : Math.exp(-(rp.t - 0.1) * 2.4) * (0.55 + 0.45 * Math.cos((rp.t - 0.1) * 16));
+    if (!amp) {
+      g.beginPath();
+      for (let i = 0; i <= 28; i++) {
+        const px = x + (w * i) / 28;
+        g.moveTo(px, y);
+        g.lineTo(px, y + h);
       }
-      for (let i = 0; i <= 20; i++) {
-        const q = i / 20;
-        cx.moveTo(x + w * q, y);
-        cx.lineTo(lerp(x + dep, x + w - dep, q), y - 12);
+      for (let j = 1; j <= 10; j++) {
+        const py = y + (h * j) / 10;
+        g.moveTo(x, py);
+        g.lineTo(x + w, py);
       }
-      cx.moveTo(x + dep, y - 12);
-      cx.lineTo(x + w - dep, y - 12);
-      cx.stroke();
-      // back net (this one ripples)
-      cx.strokeStyle = "rgba(255,255,255,.42)";
-      // the net bulges where the ball hits it (pushed away from us = pulled toward the impact point), then wobbles back
-      const rp = S && S.ripple;
-      const amp = !rp ? 0 : rp.t < 0.1 ? rp.t / 0.1 : Math.exp(-(rp.t - 0.1) * 2.4) * (0.55 + 0.45 * Math.cos((rp.t - 0.1) * 16));
+      g.stroke();
+    } else {
       const D = (px, py) => {
-        if (!rp) return [px, py];
         const f = amp * Math.exp(-(((px - rp.x) ** 2 + (py - rp.y) ** 2) / 2600));
         return [px + (rp.x - px) * 0.3 * f, py + (rp.y - py) * 0.3 * f + 7 * f];
       };
       for (let i = 0; i <= 28; i++) {
-        cx.beginPath();
+        g.beginPath();
         for (let j = 0; j <= 10; j++) {
           const [px, py] = D(x + (w * i) / 28, y + (h * j) / 10);
-          if (j === 0) cx.moveTo(px, py);
-          else cx.lineTo(px, py);
+          if (j === 0) g.moveTo(px, py);
+          else g.lineTo(px, py);
         }
-        cx.stroke();
+        g.stroke();
       }
       for (let j = 0; j <= 10; j++) {
-        cx.beginPath();
+        g.beginPath();
         for (let i = 0; i <= 28; i++) {
           const [px, py] = D(x + (w * i) / 28, y + (h * j) / 10);
-          if (i === 0) cx.moveTo(px, py);
-          else cx.lineTo(px, py);
+          if (i === 0) g.moveTo(px, py);
+          else g.lineTo(px, py);
         }
-        cx.stroke();
+        g.stroke();
       }
-      // back stanchions
-      limb(cx, [x + dep, y + h - 14, x + dep, y - 12, x + w - dep, y - 12, x + w - dep, y + h - 14], 2, "#c9d2dc", 1.2);
+    }
+    // back stanchions
+    limb(g, [x + dep, y + h - 14, x + dep, y - 12, x + w - dep, y - 12, x + w - dep, y + h - 14], 2, "#c9d2dc", 1.2);
+  }
+  function drawGoal(frontOnly) {
+    const { x, y, w, h } = G;
+    const dep = 14; // how far the net's back frame sits in from the posts
+    if (!frontOnly) {
+      // [perf] with no ball in the net the whole back of the goal (inside fill, side/roof nets, net grid,
+      // stanchions) comes from one cached offscreen canvas; the deformed net is only built on a hit.
+      const rp = S && S.ripple;
+      if (!rp) {
+        const k = Math.max(1, cv.width) / W;
+        if (!NETC || NETC.k !== k) {
+          const cn = document.createElement("canvas");
+          cn.width = Math.max(1, cv.width); cn.height = Math.max(1, cv.height);
+          const gn = cn.getContext("2d");
+          gn.setTransform(k, 0, 0, k, 0, 0);
+          drawBackNet(gn, null);
+          NETC = { k, c: cn };
+        }
+        cx.drawImage(NETC.c, 0, 0, W, H);
+        return;
+      }
+      drawBackNet(cx, rp);
       return;
     }
     // shadows of the frame on the grass

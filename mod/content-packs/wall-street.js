@@ -132,7 +132,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       w.mood *= 0.75;
       const rg = REG[w.regime];
       w.regime = wpick(rg[2]);
-      const rm = REG[w.regime][0] + REG[w.regime][1] * gauss() + w.mood * 0.003;
+      const rm = (REG[w.regime][0] + REG[w.regime][1] * gauss() + w.mood * 0.003) * (window.FL_WS_INVESTOR && window.FL_WS_INVESTOR.riskMult ? window.FL_WS_INVESTOR.riskMult() : 1);
       const ev = rnd() < 0.7 ? macroStep(w) : null;
       const fxAll = ev && ev.fx ? ev.fx.all || 0 : 0, fxSec = (ev && ev.fx && ev.fx.sec) || {};
       const rateDrag = -(w.rate - 3.5) * 0.004; // tasas altas castigan, bajas ayudan
@@ -191,7 +191,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       for (const [tk, s] of Object.entries(w.short)) if (price_(tk) >= s.entry * 1.4) { cover(tk, true); !quiet && queue(() => card("Short squeezed", `${tk} ran up 40% against you. The broker covered your short.`, [])); }
       marginCheck(quiet);
       w.q++; w.qy++;
-      window.FL_WS_CORP && window.FL_WS_CORP.quarter && window.FL_WS_CORP.quarter(quiet);
+      window.FL_WS_CORP && window.FL_WS_CORP.quarter && window.FL_WS_CORP.quarter(quiet); window.FL_WS_INVESTOR && window.FL_WS_INVESTOR.quarter && window.FL_WS_INVESTOR.quarter(quiet);
       silent = false;
     }
     const queue = (f) => (typeof queuePopup === "function" ? queuePopup(f) : f());
@@ -347,7 +347,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       newStartups(w);
       // presupuesto del mundo: fama de la regla de bolsa
       w.mood = Math.round(w.mood * 0.6);
-      window.FL_WS_CORP && window.FL_WS_CORP.yearly && window.FL_WS_CORP.yearly();
+      window.FL_WS_CORP && window.FL_WS_CORP.yearly && window.FL_WS_CORP.yearly(); window.FL_WS_INVESTOR && window.FL_WS_INVESTOR.yearly && window.FL_WS_INVESTOR.yearly();
     }
     function newIpos(w) {
       w.ipos = [];
@@ -403,11 +403,12 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         sec("News") +
         row("wsNews", E("1f4f0"), "Market News", w.news[0] ? esc(w.news[0].t) : "Quiet so far", false, CHEV_()) +
         (w.qy < 3 ? row("wsNext", E("23f0"), "Next quarter", "Let the market move 3 months. Stops, interest and fees run.", false) : row("wsNext0", E("23f0"), "Next quarter", "The year ends when you age up.", true)) +
+        (window.FL_WS_INVESTOR ? sec("Investor") + row("wsInv", E("1f393"), "Investor Hub", window.FL_WS_INVESTOR.sub(), false, CHEV_()) : "") +
         (window.FL_WS_CORP ? row("wsCorp", E("1f3db-fe0f"), "Conglomerate", window.FL_WS_CORP.sub(), false, CHEV_()) : "");
       click("wsMkt", sectorList); click("wsPort", portfolio); click("wsCmd", commodities); click("wsReit", () => companyList("reit")); click("wsEnt", entertainment);
       click("wsIpo", ipoScreen); click("wsSu", startups); click("wsLev", leverage); click("wsNews", newsScreen); click("wsMac", macroScreen);
       click("wsNext", () => { stepQuarter(false); main(); });
-      click("wsCorp", () => window.FL_WS_CORP.open(main));
+      click("wsCorp", () => window.FL_WS_CORP.open(main)); click("wsInv", () => window.FL_WS_INVESTOR && window.FL_WS_INVESTOR.open(main));
     }
     function sectorList() {
       list("Stock Market", SECTORS.map((s) => ({ id: s, icon: E("1f3d7-fe0f"), t: SECN[s], s: `${allTk().filter((t) => co(t).sec === s && !co(t).reit).length} companies` })), (id) => companyList(id), main);
@@ -430,6 +431,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         row("wcF", E("1f4cb"), "Financial Statements", "Annual and quarterly", false, CHEV_()) +
         row("wcPf", E("1f4c8"), "Performance", "Growth, profitability, stability, projections", false, CHEV_()) +
         row("wcM", E("1f454"), "Management", `CEO ${esc(c.ceo)}`, false, CHEV_()) +
+        (window.FL_WS_INVESTOR && FL_WS_INVESTOR.ratingOf ? (() => { const ar = FL_WS_INVESTOR.ratingOf(tk); return row("wcAr", E("1f4b0"), `Analyst rating: ${ar.label} (${Math.round(ar.score)}/100)`, ar.label === "Buy" ? "Analysts see upside" : ar.label === "Sell" ? "Analysts see downside" : "Analysts expect it to hold steady", false, " "); })() : "") +
         row("wcN", E("1f4f0"), "Company News", `${(w.diary[tk] || []).length} recent items`, false, CHEV_()) +
         sec("Trade") +
         row("wcB", E("1f4b0"), "Buy", `Commission ${(FEE * 100).toFixed(1)}%`, false) +
@@ -653,7 +655,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       main();
     }
     document.getElementById("ageBtn").addEventListener("click", () => setTimeout(yearly, 0));
-    window.FL_WS = { sfx, W, co, allTk, price_, mcap, own, buy, sell, cover, fm, big, px2, pct, esc, row, sec, pc, click, open_, card, list, E, cashU, spendU, gainU, netWorthU, posVal, pushNews, diary, SECN, SECTORS, main, openWS, company, listCompany, stepQuarter, yearEnd: origYear, evalStartup, clampN, rnd, ri, pick, gauss, queue, PRIV, BASE, A, N, R, CHEV_, TAX, FEE };
+    window.FL_WS = { sfx, W, co, allTk, price_, mcap, own, buy, sell, cover, openShort, fm, big, px2, pct, esc, row, sec, pc, click, open_, card, list, E, cashU, spendU, gainU, netWorthU, posVal, pushNews, diary, SECN, SECTORS, main, openWS, company, listCompany, stepQuarter, yearEnd: origYear, evalStartup, clampN, rnd, ri, pick, gauss, queue, PRIV, BASE, A, N, R, CHEV_, TAX, FEE };
     console.log("[wall-street] loaded");
   }
 })();

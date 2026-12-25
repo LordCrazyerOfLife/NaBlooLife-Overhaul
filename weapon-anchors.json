@@ -1,0 +1,2998 @@
+{
+  "glock01": {
+    "png": "guns/glock/glock01.png",
+    "category": "pistol",
+    "size": [
+      262,
+      174
+    ],
+    "scale": 1.0,
+    "realMm": 204,
+    "realSource": "Glock 17: 204 mm (8.03 in) — Glock Buyer's Guide 2018 (us.glock.com)",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 80,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 43,
+      "y": 170,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 16,
+      "y": 27,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock02": {
+    "png": "guns/glock/glock02.png",
+    "category": "pistol",
+    "size": [
+      251,
+      167
+    ],
+    "scale": 1.056,
+    "realMm": 185,
+    "realSource": "Glock 19 Gen4: 185 mm (7.28 in) — us.glock.com/en/products/law-enforcement/pistols/g19-gen4",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 77,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 43,
+      "y": 159,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 14,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock03": {
+    "png": "guns/glock/glock03.png",
+    "category": "pistol",
+    "size": [
+      229,
+      143
+    ],
+    "scale": 1.094,
+    "realMm": 163,
+    "realSource": "Glock 26: 163 mm (6.42 in) — us.glock.com G26 Gen5 specs",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 70,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 41,
+      "y": 133,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 8,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock04": {
+    "png": "guns/glock/glock04.png",
+    "category": "pistol",
+    "size": [
+      228,
+      154
+    ],
+    "scale": 1.117,
+    "realMm": 159,
+    "realSource": "Glock 43: 159 mm (6.26 in) — us.glock.com G43 specs",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 70,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 35,
+      "y": 144,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 9,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock05": {
+    "png": "guns/glock/glock05.png",
+    "category": "pistol",
+    "size": [
+      277,
+      163
+    ],
+    "scale": 0.972,
+    "realMm": 222,
+    "realSource": "Glock 34 Gen4: 222 mm (8.74 in) — us.glock.com G34 Gen4 specs",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 79,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 41,
+      "y": 160,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 15,
+      "y": 28,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock06": {
+    "png": "guns/glock/glock06.png",
+    "category": "pistol",
+    "size": [
+      252,
+      175
+    ],
+    "scale": 1.038,
+    "realMm": 189,
+    "realSource": "Glock 19X: 189 mm (7.44 in) — us.glock.com 19X specs",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 77,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 47,
+      "y": 168,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 16,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock07": {
+    "png": "guns/glock/glock07.png",
+    "category": "pistol",
+    "size": [
+      252,
+      173
+    ],
+    "scale": 1.049,
+    "realMm": 187,
+    "realSource": "Glock 19: 187 mm (7.36 in) — us.glock.com G19 specs",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 77,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 43,
+      "y": 171,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 16,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock08": {
+    "png": "guns/glock/glock08.png",
+    "category": "pistol",
+    "size": [
+      269,
+      176
+    ],
+    "scale": 1.037,
+    "realMm": 202,
+    "realSource": "Glock 17 Gen5: 202 mm (7.95 in) — us.glock.com G17 Gen5 specs",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 82,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 44,
+      "y": 173,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 16,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock09": {
+    "png": "guns/glock/glock09.png",
+    "category": "pistol",
+    "size": [
+      261,
+      170
+    ],
+    "scale": 1.087,
+    "realMm": 187,
+    "realSource": "Glock 19: 187 mm (7.36 in) — us.glock.com G19 specs (base del sprite; sin dato propio del acabado)",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 80,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 43,
+      "y": 162,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 16,
+      "y": 28,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock10": {
+    "png": "guns/glock/glock10.png",
+    "category": "pistol",
+    "size": [
+      261,
+      200
+    ],
+    "scale": 0.996,
+    "realMm": 204,
+    "realSource": "Glock 17: 204 mm (8.03 in) — Glock Buyer's Guide 2018 (sin dato propio de la mira)",
+    "stockState": "none",
+    "baked": [
+      "optic"
+    ],
+    "optic": {
+      "x": 83,
+      "y": 31,
+      "rot": 0,
+      "confidence": 0.7,
+      "note": "mira ya dibujada en el PNG base (baked); el ancla marca su montaje"
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 45,
+      "y": 196,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 18,
+      "y": 51,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock11": {
+    "png": "guns/glock/glock11.png",
+    "category": "pistol",
+    "size": [
+      253,
+      170
+    ],
+    "scale": 1.053,
+    "realMm": 187,
+    "realSource": "Glock 19: 187 mm (7.36 in) — us.glock.com G19 specs (base del sprite; sin dato propio del acabado)",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 77,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 42,
+      "y": 161,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 13,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "glock12": {
+    "png": "guns/glock/glock12.png",
+    "category": "pistol",
+    "size": [
+      221,
+      151
+    ],
+    "scale": 1.14,
+    "realMm": 151,
+    "realSource": "Glock 42: 151 mm (5.94 in) — us.glock.com G42 specs",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 67,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 34,
+      "y": 141,
+      "rot": 0,
+      "confidence": 0.85
+    },
+    "backplate": {
+      "x": 9,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.5
+    }
+  },
+  "m1911": {
+    "png": "guns/pistols/m1911.png",
+    "category": "pistol",
+    "size": [
+      252,
+      164
+    ],
+    "scale": 0.909,
+    "realMm": 216,
+    "realSource": "M1911 (Colt Government): 216 mm (8.5 in) — ficha Colt / Wikipedia M1911",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 80,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 45,
+      "y": 160,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "m1911w": {
+    "png": "guns/pistols/m1911w.png",
+    "category": "pistol",
+    "size": [
+      270,
+      174
+    ],
+    "scale": 0.974,
+    "realMm": 216,
+    "realSource": "M1911 (Colt Government): 216 mm (8.5 in) — ficha Colt / Wikipedia M1911",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 86,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 48,
+      "y": 169,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "m1911c": {
+    "png": "guns/pistols/m1911c.png",
+    "category": "pistol",
+    "size": [
+      260,
+      169
+    ],
+    "scale": 0.937,
+    "realMm": 216,
+    "realSource": "M1911 (Colt Government): 216 mm (8.5 in) — ficha Colt / Wikipedia M1911",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 83,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 45,
+      "y": 163,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "b92": {
+    "png": "guns/pistols/b92.png",
+    "category": "pistol",
+    "size": [
+      227,
+      150
+    ],
+    "scale": 0.815,
+    "realMm": 217,
+    "realSource": "Beretta 92FS: 217 mm (8.54 in) — ficha Beretta / GunSpec.io",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 77,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 22,
+      "y": 147,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "b92b": {
+    "png": "guns/pistols/b92b.png",
+    "category": "pistol",
+    "size": [
+      269,
+      177
+    ],
+    "scale": 0.965,
+    "realMm": 217,
+    "realSource": "Beretta 92FS: 217 mm (8.54 in) — ficha Beretta / GunSpec.io",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 81,
+      "y": 10,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 49,
+      "y": 174,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "b92c": {
+    "png": "guns/pistols/b92c.png",
+    "category": "pistol",
+    "size": [
+      264,
+      170
+    ],
+    "scale": 0.947,
+    "realMm": 217,
+    "realSource": "Beretta 92FS: 217 mm (8.54 in) — ficha Beretta / GunSpec.io",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 79,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 46,
+      "y": 167,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "deagle": {
+    "png": "guns/pistols/deagle.png",
+    "category": "pistol",
+    "size": [
+      280,
+      176
+    ],
+    "scale": 0.799,
+    "realMm": 273,
+    "realSource": "Desert Eagle Mark XIX (cañón 6 in): 273 mm (10.75 in) — Magnum Research / GunSpec.io",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 84,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 58,
+      "y": 173,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "p08": {
+    "png": "guns/pistols/p08.png",
+    "category": "pistol",
+    "size": [
+      267,
+      168
+    ],
+    "scale": 0.937,
+    "realMm": 222,
+    "realSource": "Luger P08 (cañón 4 in): 222 mm (8.75 in) — Wikipedia Luger P08",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 82,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 35,
+      "y": 163,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "c96": {
+    "png": "guns/pistols/c96.png",
+    "category": "pistol",
+    "size": [
+      278,
+      168
+    ],
+    "scale": 0.752,
+    "realMm": 288,
+    "realSource": "Mauser C96 (cañón 140 mm): 288 mm (11.3 in) — Wikipedia Mauser C96",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 76,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 25,
+      "y": 165,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "ppk": {
+    "png": "guns/pistols/ppk.png",
+    "category": "pistol",
+    "size": [
+      230,
+      172
+    ],
+    "scale": 1.156,
+    "realMm": 155,
+    "realSource": "Walther PPK: 155 mm (6.1 in) — ficha Walther / Wikipedia Walther PP",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 70,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 58,
+      "y": 167,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "cz75": {
+    "png": "guns/pistols/cz75.png",
+    "category": "pistol",
+    "size": [
+      251,
+      169
+    ],
+    "scale": 0.949,
+    "realMm": 206,
+    "realSource": "CZ 75 B: 206 mm (8.11 in) — manual CZ 75 / czub.cz",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 75,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 41,
+      "y": 166,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "p226": {
+    "png": "guns/pistols/p226.png",
+    "category": "pistol",
+    "size": [
+      272,
+      196
+    ],
+    "scale": 1.081,
+    "realMm": 196,
+    "realSource": "SIG Sauer P226: 196 mm (7.7 in) — catálogo SIG Sauer 2019",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 82,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 44,
+      "y": 193,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "usp": {
+    "png": "guns/pistols/usp.png",
+    "category": "pistol",
+    "size": [
+      264,
+      202
+    ],
+    "scale": 1.06,
+    "realMm": 194,
+    "realSource": "HK USP (full size): 194 mm (7.64 in) — manual HK USP",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 79,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 57,
+      "y": 197,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "mak": {
+    "png": "guns/pistols/mak.png",
+    "category": "pistol",
+    "size": [
+      249,
+      198
+    ],
+    "scale": 1.205,
+    "realMm": 161,
+    "realSource": "Makarov PM: 161 mm (6.34 in) — Shephard Infantry Equipment Handbook 2018",
+    "stockState": "none",
+    "baked": [
+      "mag"
+    ],
+    "optic": {
+      "x": 75,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 43,
+      "y": 194,
+      "rot": 0,
+      "confidence": 0.4,
+      "note": "cargador dibujado dentro de la empuñadura (baked); el ancla marca la base"
+    },
+    "backplate": null
+  },
+  "python": {
+    "png": "guns/pistols/python.png",
+    "category": "pistol",
+    "size": [
+      281,
+      156
+    ],
+    "scale": 0.749,
+    "realMm": 292.1,
+    "realSource": "Colt Python 6' (cañón 6 in): 11.5 in = 292.1 mm — manual Colt Python 2020",
+    "stockState": "none",
+    "baked": [
+      "optic"
+    ],
+    "optic": null,
+    "grip": null,
+    "stock": null,
+    "mag": null,
+    "backplate": null
+  },
+  "magnum": {
+    "png": "guns/pistols/magnum.png",
+    "category": "pistol",
+    "size": [
+      224,
+      136
+    ],
+    "scale": 0.719,
+    "realMm": 242.8,
+    "realSource": "Revólver .357 genérico; representante S&W Model 686 4' (cañón 4 in): 9.56 in = 242.8 mm — catálogo S&W 2006",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 118,
+      "y": 10,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": null,
+    "mag": null,
+    "backplate": null
+  },
+  "snub": {
+    "png": "guns/pistols/snub.png",
+    "category": "pistol",
+    "size": [
+      257,
+      185
+    ],
+    "scale": 1.267,
+    "realMm": 158.0,
+    "realSource": "Snub-nose .38 genérico; representante S&W Model 36 (cañón 2 in): 6.22 in = 158 mm — Wikipedia / GunSpec.io",
+    "stockState": "none",
+    "baked": [
+      "optic"
+    ],
+    "optic": null,
+    "grip": null,
+    "stock": null,
+    "mag": null,
+    "backplate": null
+  },
+  "pump": {
+    "png": "guns/rifles/pump.png",
+    "category": "shotgun",
+    "size": [
+      264,
+      75
+    ],
+    "scale": 0.21,
+    "realMm": 977.9,
+    "realSource": "Pump shotgun genérica; representante Remington 870 Express Tactical (cañón 18.5 in): 38.5 in = 977.9 mm — ficha Sportsman's Warehouse",
+    "stockState": "extended",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "optic": {
+      "x": 125,
+      "y": 5,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "grip": null,
+    "stock": {
+      "x": 102,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 152,
+      "y": 14,
+      "rot": 0,
+      "confidence": 0.3,
+      "note": "cargador tubular bajo el cañón, ya dibujado (baked); el ancla marca la boca"
+    },
+    "backplate": null
+  },
+  "m14": {
+    "png": "guns/rifles/m14.png",
+    "category": "rifle",
+    "size": [
+      264,
+      63
+    ],
+    "scale": 0.183,
+    "realMm": 1126.0,
+    "realSource": "M14: 44.3 in = 1126 mm (cañón 22 in) — Wikipedia M14 rifle",
+    "stockState": "extended",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 94,
+      "y": 2
+    },
+    "optic": {
+      "x": 94,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 80,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 122,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "backplate": null
+  },
+  "awm": {
+    "png": "guns/rifles/awm.png",
+    "category": "rifle",
+    "size": [
+      270,
+      71
+    ],
+    "scale": 0.175,
+    "realMm": 1200.0,
+    "realSource": "Accuracy International AWM (.308, cañón 660 mm): 47.24 in = 1200 mm — MilitaryFactory / ficha AWM",
+    "stockState": "extended",
+    "baked": [
+      "optic",
+      "stock",
+      "mag"
+    ],
+    "optic": {
+      "x": 115,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.7,
+      "note": "mira ya dibujada en el PNG base (baked); el ancla marca el montaje"
+    },
+    "grip": null,
+    "stock": {
+      "x": 80,
+      "y": 38,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 118,
+      "y": 50,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "svd": {
+    "png": "guns/rifles/svd.png",
+    "category": "rifle",
+    "size": [
+      271,
+      65
+    ],
+    "scale": 0.172,
+    "realMm": 1225.0,
+    "realSource": "SVD Dragunov: 1225 mm (48.2 in) — Wikipedia SVD / Kalashnikov Concern",
+    "stockState": "extended",
+    "baked": [
+      "optic",
+      "stock",
+      "mag"
+    ],
+    "optic": {
+      "x": 115,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.7,
+      "note": "mira ya dibujada en el PNG base (baked); el ancla marca el montaje"
+    },
+    "grip": null,
+    "stock": {
+      "x": 78,
+      "y": 34,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 118,
+      "y": 38,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "backplate": null
+  },
+  "mdraco": {
+    "png": "guns/ak/mdraco.png",
+    "category": "pistol",
+    "size": [
+      157,
+      90
+    ],
+    "scale": 0.275,
+    "realMm": 444.5,
+    "realSource": "Century Arms Mini Draco (HG2137-N): 17.5 in = 444.5 mm, cañón 7.75 in — manual Century Arms 2018",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 64,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "grip": {
+      "x": 112,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 8,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 56.5,
+      "y": 33,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_mdraco.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "akm": {
+    "png": "guns/ak/akm.png",
+    "category": "ak",
+    "size": [
+      268,
+      82
+    ],
+    "scale": 0.237,
+    "realMm": 880.0,
+    "realSource": "AKM: 880 mm (34.6 in), cañón 415 mm — Wikipedia AKM / Izhmash",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 152,
+      "y": 2
+    },
+    "optic": {
+      "x": 152,
+      "y": 6,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 178,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 86,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 123.0,
+      "y": 28,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akm.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "akml": {
+    "png": "guns/ak/akml.png",
+    "category": "ak",
+    "size": [
+      268,
+      82
+    ],
+    "scale": 0.237,
+    "realMm": 880.0,
+    "realSource": "AKML (base AKM con madera laminada): 880 mm (34.6 in) — Wikipedia AKM / Izhmash",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 151,
+      "y": 2
+    },
+    "optic": {
+      "x": 151,
+      "y": 6,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 178,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 86,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 123.0,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akml.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "akmd": {
+    "png": "guns/ak/akmd.png",
+    "category": "ak",
+    "size": [
+      278,
+      88
+    ],
+    "scale": 0.246,
+    "realMm": 880.0,
+    "realSource": "AKM (acabado madera oscura): 880 mm (34.6 in) — base AKM, Wikipedia AKM / Izhmash",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 156,
+      "y": 2
+    },
+    "optic": {
+      "x": 156,
+      "y": 6,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 190,
+      "y": 27,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 90,
+      "y": 27,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 128.0,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akmd.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "akms": {
+    "png": "guns/ak/akms.png",
+    "category": "ak",
+    "size": [
+      275,
+      81
+    ],
+    "scale": 0.233,
+    "realMm": 920.0,
+    "realSource": "AKMS: 920 mm (36.2 in) con culata desplegada; 655 mm (25.8 in) plegada — Wikipedia AKM",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 154,
+      "y": 3
+    },
+    "optic": {
+      "x": 154,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 183,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 80,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 129.0,
+      "y": 28,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akms.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "draco": {
+    "png": "guns/ak/draco.png",
+    "category": "pistol",
+    "size": [
+      165,
+      99
+    ],
+    "scale": 0.259,
+    "realMm": 495.3,
+    "realSource": "Century Arms Draco (HG1916-N): 19.5 in = 495.3 mm — catálogo Century Arms 2023",
+    "stockState": "none",
+    "baked": [],
+    "optic": {
+      "x": 68,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "grip": {
+      "x": 118,
+      "y": 36,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 4,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 78.0,
+      "y": 54,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_draco.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "m4": {
+    "png": "guns/ar/m4.png",
+    "category": "rifle",
+    "size": [
+      259,
+      101
+    ],
+    "scale": 0.267,
+    "realMm": 755.7,
+    "realSource": "M4A1 con culata cerrada: 29.75 in = 755.7 mm — TM 9-1005-319-10 / especificaciones M4A1",
+    "stockState": "collapsed",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 83,
+      "y": 2
+    },
+    "optic": {
+      "x": 83,
+      "y": 4,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 165,
+      "y": 42,
+      "rot": 0,
+      "confidence": 0.5
+    },
+    "stock": {
+      "x": 62,
+      "y": 32,
+      "rot": 0,
+      "confidence": 0.3
+    },
+    "mag": {
+      "x": 116,
+      "y": 57,
+      "rot": 0,
+      "confidence": 0.55
+    },
+    "backplate": null
+  },
+  "ak103": {
+    "png": "guns/ak/ak103.png",
+    "category": "ak",
+    "size": [
+      282,
+      85
+    ],
+    "scale": 0.233,
+    "realMm": 943.0,
+    "realSource": "AK-103: 943 mm culata desplegada / 705 mm plegada — Wikipedia AK-103",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 98.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 98.5,
+      "y": 11,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 29.93,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 60,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 131.0,
+      "y": 32,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_ak103.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "ak12": {
+    "png": "guns/ak/ak12.png",
+    "category": "ak",
+    "size": [
+      279,
+      91
+    ],
+    "scale": 0.231,
+    "realMm": 940.0,
+    "realSource": "AK-12 (2018): 940 mm culata desplegada — Wikipedia AK-12",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 94.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 94.5,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 34.92,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 68,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 134.0,
+      "y": 38,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_ak12.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "ak74": {
+    "png": "guns/ak/ak74.png",
+    "category": "ak",
+    "size": [
+      281,
+      88
+    ],
+    "scale": 0.233,
+    "realMm": 940.0,
+    "realSource": "AK-74: 940 mm — Wikipedia AK-74",
+    "stockState": "none",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 153.5,
+      "y": 3
+    },
+    "optic": {
+      "x": 153.5,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 26.93,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 58,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 127.0,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_ak74.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "ak74f": {
+    "png": "guns/ak/ak74f.png",
+    "category": "ak",
+    "size": [
+      270,
+      90
+    ],
+    "scale": 0.224,
+    "realMm": 940.0,
+    "realSource": "AKS-74 (culata triangular desplegada): 940 mm / 690 mm plegada — Wikipedia AK-74",
+    "stockState": "extended",
+    "baked": [
+      "grip",
+      "stock"
+    ],
+    "stockSight": {
+      "x": 154,
+      "y": 2
+    },
+    "optic": {
+      "x": 154,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 58,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 123.5,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_ak74f.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "ak74m": {
+    "png": "guns/ak/ak74m.png",
+    "category": "ak",
+    "size": [
+      285,
+      84
+    ],
+    "scale": 0.235,
+    "realMm": 943.0,
+    "realSource": "AK-74M: 943 mm desplegada / 705 mm plegada — Wikipedia AK-74",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 153,
+      "y": 2
+    },
+    "optic": {
+      "x": 153,
+      "y": 6,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 25.94,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 62,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 125.5,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_ak74m.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "ak74p": {
+    "png": "guns/ak/ak74p.png",
+    "category": "ak",
+    "size": [
+      285,
+      84
+    ],
+    "scale": 0.236,
+    "realMm": 940.0,
+    "realSource": "AK-74 (muebles color ciruela): 940 mm — Wikipedia AK-74",
+    "stockState": "none",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 153,
+      "y": 2
+    },
+    "optic": {
+      "x": 153,
+      "y": 6,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 25.94,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 62,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 124.5,
+      "y": 28,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_ak74p.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "ak74p2": {
+    "png": "guns/ak/ak74p2.png",
+    "category": "ak",
+    "size": [
+      273,
+      89
+    ],
+    "scale": 0.226,
+    "realMm": 940.0,
+    "realSource": "AK-74 con cargador color ciruela: 940 mm — Wikipedia AK-74",
+    "stockState": "none",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 153,
+      "y": 2
+    },
+    "optic": {
+      "x": 153,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 27.9,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 60,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 126.0,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_ak74p2.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "akmod": {
+    "png": "guns/ak/akmod.png",
+    "category": "ak",
+    "size": [
+      269,
+      93
+    ],
+    "scale": 0.222,
+    "realMm": 943.0,
+    "realSource": "Variante custom 'AK · Modern'; largo tomado del AK-74M (943 mm) — PENDIENTE de confirmar",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "optic": {
+      "x": 108,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "grip": {
+      "x": 180,
+      "y": 31.89,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 60,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 129.5,
+      "y": 31,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akmod.png): boca arriba"
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "Variante custom: largo tomado del AK-74M (943 mm). Revisar."
+  },
+  "akmsw": {
+    "png": "guns/ak/akmsw.png",
+    "category": "ak",
+    "size": [
+      276,
+      89
+    ],
+    "scale": 0.234,
+    "realMm": 920.0,
+    "realSource": "Variante 'AKMS · Wood Folder'; largo aproximado del AKMS desplegado (920 mm) — PENDIENTE de confirmar",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 172.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 172.5,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 195,
+      "y": 28.94,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 64,
+      "y": 27,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 139.5,
+      "y": 31,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akmsw.png): boca arriba"
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "Variante de catalogo: largo aproximado AKMS (920 mm) y estado de culata. Revisar."
+  },
+  "akr": {
+    "png": "guns/ak/akr.png",
+    "category": "ak",
+    "size": [
+      270,
+      106
+    ],
+    "scale": 0.223,
+    "realMm": 943.0,
+    "realSource": "Variante custom 'AK · Rail'; largo tomado del AK-74M (943 mm) — PENDIENTE de confirmar",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "optic": {
+      "x": 95,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira en la parte trasera de la tapa del cajon (zona indicada); el sprite no trae mira de fabrica visible"
+    },
+    "grip": {
+      "x": 195,
+      "y": 37.89,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 60,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 141.0,
+      "y": 38,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akr.png): boca arriba"
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "Variante custom: largo tomado del AK-74M (943 mm). Revisar."
+  },
+  "aks74u": {
+    "png": "guns/ak/aks74u.png",
+    "category": "ak",
+    "size": [
+      227,
+      88
+    ],
+    "scale": 0.242,
+    "realMm": 730.0,
+    "realSource": "AKS-74U: 730 mm desplegada / 490 mm plegada — Wikipedia AKS-74U",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 123,
+      "y": 2
+    },
+    "optic": {
+      "x": 123,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 29.97,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 58,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 127.0,
+      "y": 32,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_aks74u.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "aks74uw": {
+    "png": "guns/ak/aks74uw.png",
+    "category": "ak",
+    "size": [
+      248,
+      97
+    ],
+    "scale": 0.265,
+    "realMm": 730.0,
+    "realSource": "AKS-74U con muebles de madera: 730 mm desplegada — Wikipedia AKS-74U",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 138,
+      "y": 2
+    },
+    "optic": {
+      "x": 138,
+      "y": 11,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 195,
+      "y": 35.06,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 72,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 139.0,
+      "y": 37,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_aks74uw.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "akt": {
+    "png": "guns/ak/akt.png",
+    "category": "ak",
+    "size": [
+      255,
+      98
+    ],
+    "scale": 0.211,
+    "realMm": 943.0,
+    "realSource": "Variante custom 'AK · Tactical'; largo tomado del AK-74M (943 mm) — PENDIENTE de confirmar",
+    "stockState": "extended",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 93,
+      "y": 2
+    },
+    "optic": {
+      "x": 93,
+      "y": 11,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 37.84,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 60,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 133.5,
+      "y": 37,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akt.png): boca arriba"
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "Variante custom: largo tomado del AK-74M (943 mm). Revisar."
+  },
+  "akth": {
+    "png": "guns/ak/akth.png",
+    "category": "ak",
+    "size": [
+      284,
+      83
+    ],
+    "scale": 0.235,
+    "realMm": 940.0,
+    "realSource": "Variante custom 'AK · Thumbhole'; largo tomado del AK-74 (940 mm) — PENDIENTE de confirmar",
+    "stockState": "none",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 154,
+      "y": 2
+    },
+    "optic": {
+      "x": 154,
+      "y": 6,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 25.94,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 58,
+      "y": 35,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 125.5,
+      "y": 28,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akth.png): boca arriba"
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "Variante custom: largo tomado del AK-74 (940 mm). Revisar."
+  },
+  "rpk": {
+    "png": "guns/ak/rpk.png",
+    "category": "ak",
+    "size": [
+      279,
+      95
+    ],
+    "scale": 0.209,
+    "realMm": 1040.0,
+    "realSource": "RPK: 1040 mm — Wikipedia RPK",
+    "stockState": "none",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 143,
+      "y": 3
+    },
+    "optic": {
+      "x": 143,
+      "y": 7,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 190,
+      "y": 24.84,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 58,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 116.5,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_rpk.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "rpkb": {
+    "png": "guns/ak/rpkb.png",
+    "category": "ak",
+    "size": [
+      267,
+      82
+    ],
+    "scale": 0.2,
+    "realMm": 1040.0,
+    "realSource": "RPK con bipode: 1040 mm — Wikipedia RPK",
+    "stockState": "none",
+    "baked": [
+      "stock"
+    ],
+    "stockSight": {
+      "x": 145.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 145.5,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 195,
+      "y": 23.8,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 58,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 122.5,
+      "y": 29,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_rpkb.png): boca arriba"
+    },
+    "backplate": null
+  },
+  "akrec": {
+    "png": "guns/ak/akrec.png",
+    "category": "ak",
+    "size": [
+      275,
+      110
+    ],
+    "scale": 0.227,
+    "realMm": 943.0,
+    "realSource": "Variante custom 'AK · Suppressed Recon'; largo tomado del AK-74M (943 mm) — PENDIENTE de confirmar",
+    "stockState": "extended",
+    "baked": [
+      "optic",
+      "stock"
+    ],
+    "optic": {
+      "x": 140,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "Mira holografica ya dibujada en el PNG (baked); el ancla marca el montaje."
+    },
+    "grip": {
+      "x": 175,
+      "y": 54.91,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 222,
+      "y": 42,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 132.5,
+      "y": 47,
+      "rot": 0,
+      "confidence": 0.5,
+      "note": "cargador separado en capa propia (guns/mods/mag_akrec.png): boca arriba"
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "Variante custom: largo tomado del AK-74M (943 mm); el supresor no suma al largo."
+  },
+  "mp40": {
+    "png": "guns/smg/mp40.png",
+    "category": "smg",
+    "size": [
+      269,
+      144
+    ],
+    "scale": 0.333,
+    "realMm": 630.0,
+    "realSource": "MP 40: 833 mm desplegada / 630 mm plegada — Wikipedia MP 40",
+    "stockState": "folded",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 86.5,
+      "y": 5
+    },
+    "optic": {
+      "x": 86.5,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 38,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 160,
+      "y": 52,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "mp38": {
+    "png": "guns/smg/mp38.png",
+    "category": "smg",
+    "size": [
+      277,
+      144
+    ],
+    "scale": 0.342,
+    "realMm": 630.0,
+    "realSource": "MP 38: 833 mm desplegada / 630 mm plegada — Wikipedia MP 38",
+    "stockState": "folded",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 93,
+      "y": 5
+    },
+    "optic": {
+      "x": 93,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 40,
+      "y": 25,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 142,
+      "y": 50,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "tommy": {
+    "png": "guns/smg/tommy.png",
+    "category": "smg",
+    "size": [
+      278,
+      150
+    ],
+    "scale": 0.254,
+    "realMm": 852.0,
+    "realSource": "Thompson M1928A1: 852 mm (33.5 in) — Wikipedia Thompson",
+    "stockState": "none",
+    "baked": [
+      "grip",
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 107.5,
+      "y": 8
+    },
+    "optic": {
+      "x": 107.5,
+      "y": 14,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 64,
+      "y": 26,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 135,
+      "y": 31,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "ppsh": {
+    "png": "guns/smg/ppsh.png",
+    "category": "smg",
+    "size": [
+      283,
+      84
+    ],
+    "scale": 0.261,
+    "realMm": 843.0,
+    "realSource": "PPSh-41: 843 mm — Wikipedia PPSh-41",
+    "stockState": "none",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 119.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 119.5,
+      "y": 9,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 62,
+      "y": 36,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 158,
+      "y": 42,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "uzi": {
+    "png": "guns/smg/uzi.png",
+    "category": "smg",
+    "size": [
+      264,
+      173
+    ],
+    "scale": 0.437,
+    "realMm": 470.0,
+    "realSource": "Uzi: 470 mm culata plegada / 650 mm desplegada — Wikipedia Uzi",
+    "stockState": "folded",
+    "baked": [
+      "optic",
+      "stock",
+      "mag"
+    ],
+    "optic": null,
+    "grip": null,
+    "stock": {
+      "x": 40,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 120,
+      "y": 165,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "mac10": {
+    "png": "guns/smg/mac10.png",
+    "category": "smg",
+    "size": [
+      280,
+      150
+    ],
+    "scale": 0.4,
+    "realMm": 545.0,
+    "realSource": "MAC-10 con supresor y culata retraida: 545 mm (21.45 in) — Wikipedia MAC-10 / manual MAC",
+    "stockState": "collapsed",
+    "baked": [
+      "optic",
+      "stock",
+      "mag"
+    ],
+    "optic": null,
+    "grip": null,
+    "stock": {
+      "x": 36,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 112,
+      "y": 140,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "mp5": {
+    "png": "guns/smg/mp5.png",
+    "category": "smg",
+    "size": [
+      287,
+      145
+    ],
+    "scale": 0.329,
+    "realMm": 680.0,
+    "realSource": "MP5 con culata retractil desplegada: 680 mm / 550 mm retraida — Wikipedia MP5",
+    "stockState": "extended",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 94.5,
+      "y": 7
+    },
+    "optic": {
+      "x": 94.5,
+      "y": 16,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 240,
+      "y": 49.32,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 45,
+      "y": 38,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 190,
+      "y": 52,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "mp5k": {
+    "png": "guns/smg/mp5k.png",
+    "category": "smg",
+    "size": [
+      256,
+      127
+    ],
+    "scale": 0.613,
+    "realMm": 325.0,
+    "realSource": "MP5K: 325 mm — Wikipedia MP5",
+    "stockState": "none",
+    "baked": [
+      "grip",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 89.5,
+      "y": 5
+    },
+    "optic": {
+      "x": 89.5,
+      "y": 16,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": null,
+    "mag": {
+      "x": 165,
+      "y": 55,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "mp7": {
+    "png": "guns/smg/mp7.png",
+    "category": "smg",
+    "size": [
+      246,
+      134
+    ],
+    "scale": 0.308,
+    "realMm": 622.0,
+    "realSource": "HK MP7A1: 622 mm culata desplegada / 421 mm retraida — ficha HK MP7A1",
+    "stockState": "extended",
+    "baked": [
+      "grip",
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 87,
+      "y": 2
+    },
+    "optic": {
+      "x": 87,
+      "y": 15,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 35,
+      "y": 33,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 125,
+      "y": 120,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "p90": {
+    "png": "guns/smg/p90.png",
+    "category": "smg",
+    "size": [
+      283,
+      127
+    ],
+    "scale": 0.441,
+    "realMm": 500.0,
+    "realSource": "FN P90: 500 mm — Wikipedia FN P90",
+    "stockState": "none",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 176.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 176.5,
+      "y": 15,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 55,
+      "y": 60,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 160,
+      "y": 40,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "vector": {
+    "png": "guns/smg/vector.png",
+    "category": "smg",
+    "size": [
+      283,
+      145
+    ],
+    "scale": 0.311,
+    "realMm": 708.6,
+    "realSource": "KRISS Vector SMG Gen2: 708.6 mm desplegada (27.9 in) / 469.9 mm plegada — ficha KRISS USA",
+    "stockState": "extended",
+    "baked": [
+      "grip",
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 101.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 101.5,
+      "y": 17,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 40,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 160,
+      "y": 54,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null,
+    "note": "La empunadura delantera dibujada en el PNG es baked."
+  },
+  "ump": {
+    "png": "guns/smg/ump.png",
+    "category": "smg",
+    "size": [
+      283,
+      142
+    ],
+    "scale": 0.319,
+    "realMm": 690.0,
+    "realSource": "UMP45: 690 mm culata abierta / 450 mm plegada — ficha Dockery Armory / Wikipedia UMP",
+    "stockState": "extended",
+    "baked": [
+      "grip",
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 107.5,
+      "y": 3
+    },
+    "optic": {
+      "x": 107.5,
+      "y": 15,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 40,
+      "y": 30,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 195,
+      "y": 55,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "scorpion": {
+    "png": "guns/smg/scorpion.png",
+    "category": "smg",
+    "size": [
+      282,
+      123
+    ],
+    "scale": 0.325,
+    "realMm": 675.0,
+    "realSource": "CZ Scorpion EVO 3 A1: 675 mm culata desplegada al maximo / 420 mm plegada — ficha CZ",
+    "stockState": "extended",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 107.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 107.5,
+      "y": 11,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 215,
+      "y": 50.3,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 38,
+      "y": 32,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 168,
+      "y": 50,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "mpx": {
+    "png": "guns/smg/mpx.png",
+    "category": "smg",
+    "size": [
+      281,
+      148
+    ],
+    "scale": 0.332,
+    "realMm": 660.0,
+    "realSource": "SIG MPX (canon 203 mm): 660 mm culata desplegada — catalogo SIG Sauer",
+    "stockState": "extended",
+    "baked": [
+      "grip",
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 87,
+      "y": 2
+    },
+    "optic": {
+      "x": 87,
+      "y": 12,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 35,
+      "y": 40,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 170,
+      "y": 55,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "vityaz": {
+    "png": "guns/smg/vityaz.png",
+    "category": "smg",
+    "size": [
+      284,
+      134
+    ],
+    "scale": 0.317,
+    "realMm": 698.0,
+    "realSource": "PP-19-01 Vityaz: 698 mm — ficha GunSpec",
+    "stockState": "extended",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 104.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 104.5,
+      "y": 8,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": null,
+    "stock": {
+      "x": 62,
+      "y": 38,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 158,
+      "y": 40,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "b93": {
+    "png": "guns/smg/b93.png",
+    "category": "pistol",
+    "size": [
+      256,
+      151
+    ],
+    "scale": 0.831,
+    "realMm": 240.0,
+    "realSource": "Beretta 93R: 240 mm — Wikipedia Beretta 93R (no aclara estado de la culata) — PENDIENTE de confirmar",
+    "stockState": "extended",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "optic": {
+      "x": 118,
+      "y": 6,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "grip": null,
+    "stock": {
+      "x": 24,
+      "y": 45,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 58,
+      "y": 138,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "El sprite muestra la culata desplegada y el largo de 240 mm de Wikipedia no aclara el estado de la culata. Revisar."
+  },
+  "m16": {
+    "png": "guns/ar/m16.png",
+    "category": "rifle",
+    "size": [
+      284,
+      121
+    ],
+    "scale": 0.22,
+    "realMm": 1006.0,
+    "realSource": "M16A1: 1006 mm (39.6 in) — Wikipedia M16",
+    "stockState": "none",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 115.5,
+      "y": 2
+    },
+    "optic": {
+      "x": 115.5,
+      "y": 4,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 205,
+      "y": 47.88,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 85,
+      "y": 36,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 158,
+      "y": 44,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "hk416": {
+    "png": "guns/ar/hk416.png",
+    "category": "rifle",
+    "size": [
+      262,
+      109
+    ],
+    "scale": 0.23,
+    "realMm": 886.5,
+    "realSource": "HK416 D145RS (canon 14.5 in): 886.5 mm (34.9 in) desplegada / 787.4 mm retraida — manual HK416",
+    "stockState": "extended",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "stockSight": {
+      "x": 89.5,
+      "y": 3
+    },
+    "optic": {
+      "x": 89.5,
+      "y": 16,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "mira stock (mira dibujada en el PNG): el ancla va en el centro de la mira"
+    },
+    "grip": {
+      "x": 180,
+      "y": 47.92,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 58,
+      "y": 33,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 125,
+      "y": 42,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "famas": {
+    "png": "guns/ar/famas.png",
+    "category": "rifle",
+    "size": [
+      260,
+      118
+    ],
+    "scale": 0.267,
+    "realMm": 757.0,
+    "realSource": "FAMAS F1: 757 mm — manual FAMAS F1",
+    "stockState": "none",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "optic": {
+      "x": 140,
+      "y": 12,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "grip": null,
+    "stock": {
+      "x": 60,
+      "y": 48,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 125,
+      "y": 48,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  },
+  "tavor": {
+    "png": "guns/ar/tavor.png",
+    "category": "rifle",
+    "size": [
+      281,
+      136
+    ],
+    "scale": 0.246,
+    "realMm": 890.0,
+    "realSource": "Tavor TAR-21 (725 mm) + supresor (~165 mm) = ~890 mm — PENDIENTE de confirmar",
+    "stockState": "none",
+    "baked": [
+      "stock",
+      "mag"
+    ],
+    "optic": {
+      "x": 140,
+      "y": 15,
+      "rot": 0,
+      "confidence": 0.45
+    },
+    "grip": {
+      "x": 170,
+      "y": 58.98,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 38,
+      "y": 42,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 125,
+      "y": 50,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null,
+    "pending": true,
+    "pendingNote": "Tavor Suppressed: largo = TAR-21 (725 mm) + supresor aproximado. Revisar."
+  },
+  "saw": {
+    "png": "guns/ar/saw.png",
+    "category": "rifle",
+    "size": [
+      263,
+      124
+    ],
+    "scale": 0.197,
+    "realMm": 1041.0,
+    "realSource": "M249 SAW: 1041 mm (41 in) — Wikipedia M249",
+    "stockState": "none",
+    "baked": [
+      "optic",
+      "stock",
+      "mag"
+    ],
+    "optic": {
+      "x": 155,
+      "y": 24,
+      "rot": 0,
+      "confidence": 0.45,
+      "note": "Punto rojo ya dibujado en el PNG (baked); el ancla marca el montaje."
+    },
+    "grip": {
+      "x": 190,
+      "y": 58.79,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "stock": {
+      "x": 28,
+      "y": 46,
+      "rot": 0,
+      "confidence": 0.35
+    },
+    "mag": {
+      "x": 125,
+      "y": 52,
+      "rot": 0,
+      "confidence": 0.4
+    },
+    "backplate": null
+  }
+}

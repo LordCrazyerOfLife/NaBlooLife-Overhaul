@@ -25,3 +25,6 @@ webview-app/ios/*.xcodeproj/
 webview-app/ios/build/
 .neon
 .env.local
+
+# Asistente IA local (clave y datos privados)
+unorouter-ia/

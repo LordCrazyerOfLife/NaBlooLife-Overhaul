@@ -47,6 +47,253 @@
           },
         });
       }
+      // [mod] offshore accounts: money kept outside your declared bank wealth.
+      // It is not taxed, not counted in your bank balance/net worth, and safe from hackers.
+      // Authorities can only freeze or seize it with a real reason.
+      const OFFSHORE_HAVENS = [
+          { code: "ch", bank: "Alpine Private Bank", fee: 15000, coop: 0.15, secrecy: 5, note: "Swiss bank secrecy" },
+          { code: "mc", bank: "Monte Carlo Trust", fee: 30000, coop: 0.1, secrecy: 5, note: "No income tax" },
+          { code: "bs", bank: "Nassau Offshore Bank", fee: 10000, coop: 0.05, secrecy: 5, note: "No income tax or reporting" },
+          { code: "pa", bank: "Panama Pacific Trust", fee: 7500, coop: 0.05, secrecy: 4, note: "Strong privacy laws" },
+          { code: "ae", bank: "Dubai International Bank", fee: 20000, coop: 0.25, secrecy: 4, note: "No income tax" },
+          { code: "sg", bank: "Singapore Private Bank", fee: 12000, coop: 0.35, secrecy: 3, note: "Low taxes" },
+          { code: "hk", bank: "Hong Kong Private Bank", fee: 15000, coop: 0.3, secrecy: 3, note: "Low taxes" },
+          { code: "li", bank: "Vaduz Private Bank", fee: 18000, coop: 0.1, secrecy: 5, note: "Alpine secrecy" },
+          { code: "ad", bank: "Andorra Private Bank", fee: 8000, coop: 0.15, secrecy: 4, note: "Low taxes" },
+          { code: "lu", bank: "Luxembourg Private Bank", fee: 10000, coop: 0.3, secrecy: 3, note: "Low taxes" },
+        ],
+        offshoreAccts = () => (state.offshoreAccts ||= []),
+        offshoreTotal = () => offshoreAccts().reduce((e, t) => e + (Number(t.bal) || 0), 0),
+        offshoreHaven = (code) => OFFSHORE_HAVENS.find((h) => h.code === code) || null,
+        offshoreName = (code) => (COUNTRIES[code] && COUNTRIES[code][0]) || String(code).toUpperCase();
+      function openOffshoreHavens() {
+        if (state.age < 18)
+          return notice("Too young", "You must be 18 to open an offshore account.", openBank, !0);
+        const home = (COUNTRIES[state.country] && COUNTRIES[state.country][0]) || "your country";
+        socSelCard({
+          icon: "emoji/1f30f.png",
+          title: "Open Offshore Account",
+          tag: "Bank",
+          lead: `Open a secret account outside ${home}. Money in it is not declared and not taxed, and it does not show in your bank balance. Authorities need a real reason to touch it.`,
+          label: "Tax haven:",
+          opts: OFFSHORE_HAVENS.map(
+            (h) => `${offshoreName(h.code)} · ${h.bank} · fee ${usd(localPrice(h.fee))} · secrecy ${"★".repeat(h.secrecy)}`,
+          ),
+          btn: "Open account",
+          onGo: (i) => {
+            const h = OFFSHORE_HAVENS[i],
+              fee = localPrice(h.fee);
+            if (state.money < fee)
+              return notice(
+                "Not enough money",
+                `You need ${usd(fee)} in checking to open an account at ${h.bank}.`,
+                openBank,
+                !0,
+              );
+            (state.money -= fee),
+              (state.offshoreAccts = offshoreAccts());
+            const num = String(rint(1e3, 9999));
+            offshoreAccts().push({ num, haven: h.code, bank: h.bank, bal: 0, opened: socYear() });
+            (txNote = { memo: "offshore", type: "Wire Transfer", desc: `OFFSHORE ACCOUNT OPENING FEE ${h.bank.toUpperCase()}` }),
+              play("choice"),
+              renderStats(),
+              say(`I opened a secret offshore account at ${h.bank} in ${offshoreName(h.code)}.`),
+              notice(
+                "Offshore account opened",
+                `Your account at ${h.bank} in ${offshoreName(h.code)} is open. Balance: ${usd(0)}. It will not count as declared wealth or be taxed.`,
+                () => openOffshoreAcct(num),
+                !0,
+              );
+          },
+        });
+      }
+      function openOffshoreAcct(num) {
+        const a = offshoreAccts().find((x) => x.num === num);
+        if (!a) return openBank();
+        const h = offshoreHaven(a.haven) || { bank: a.bank, secrecy: 2 };
+        (sTitle.textContent = "OFFSHORE"),
+          (sSub.style.display = "none"),
+          (sBack.innerHTML = BACK_ICON),
+          (sBack.onclick = openBank);
+        (sList.innerHTML =
+          `<div class="row"><img src="emoji/1f30f.png"><div class="t"><b>${h.bank} · ${offshoreName(a.haven)}</b><span>Undeclared · not taxed · balance ${usd(a.bal)}</span></div></div>` +
+          `<div class="row sm" id="ofIn"><img src="emoji/1f3e6.png"><div class="t"><b>Deposit</b><span>Move money from checking (${usd(state.money)})</span></div>${DOTS}</div>` +
+          `<div class="row sm" id="ofOut"><img src="emoji/1f4b5.png"><div class="t"><b>Withdraw</b><span>Move money back to checking (it becomes declared)</span></div>${DOTS}</div>` +
+          `<div class="row sm" id="ofClose"><img src="${socIcon("delete")}"><div class="t"><b>Close Account</b><span>Balance moves to checking</span></div>${DOTS}</div>`),
+          (sList.scrollTop = 0);
+        const again = () => openOffshoreAcct(num);
+        (document.getElementById("ofIn").onclick = () => {
+          play("choice"), offshoreMove(a, !0, again);
+        }),
+          (document.getElementById("ofOut").onclick = () => {
+            play("choice"), offshoreMove(a, !1, again);
+          }),
+          (document.getElementById("ofClose").onclick = () => {
+            play("choice"), closeOffshoreCard(a);
+          }),
+          screen.classList.add("open");
+      }
+      function offshoreMove(a, t, after) {
+        const have = t ? state.money : a.bal;
+        if (have < 1)
+          return notice(
+            t ? "No money" : "Empty account",
+            t ? "You have nothing in checking to move offshore." : "There is nothing in this offshore account.",
+            after,
+            !0,
+          );
+        moneySlider({
+          title: t ? "Offshore Deposit" : "Offshore Withdrawal",
+          icon: t ? "emoji/1f30f.png" : "emoji/1f4b5.png",
+          have,
+          btn: t ? "Deposit" : "Withdraw",
+          lead: t
+            ? `Move money from checking (${usd(state.money)}) into ${a.bank}. It will not be declared or taxed.`
+            : `Move money from ${a.bank} (${usd(a.bal)}) back to checking. It becomes declared again.`,
+          go: (n) => {
+            if (!offshoreAccts().includes(a)) return;
+            n = Math.min(n, t ? state.money : a.bal);
+            if (!(n > 0)) return;
+            t ? ((state.money -= n), (a.bal += n)) : ((a.bal -= n), (state.money += n)),
+              play("choice"),
+              renderStats(),
+              say(
+                t
+                  ? `I moved ${usd(n)} into my secret account at ${a.bank}.`
+                  : `I moved ${usd(n)} from ${a.bank} back to my checking account.`,
+              ),
+              after && after();
+          },
+        });
+      }
+      function closeOffshoreCard(a) {
+        socSelCard({
+          icon: "emoji/1f30f.png",
+          title: `${a.bank} **${a.num}`,
+          tag: "Bank",
+          lead: `Close this offshore account? Its ${usd(a.bal)} moves to your checking account and becomes declared.`,
+          btn: "Close account",
+          onGo: () => {
+            (state.money += a.bal || 0),
+              (state.offshoreAccts = offshoreAccts().filter((x) => x !== a)),
+              renderStats(),
+              say(`I closed my offshore account at ${a.bank}.`),
+              notice("Closed", "The offshore account is closed.", openBank, !0);
+          },
+        });
+      }
+      function offshoreYear() {
+        const list = offshoreAccts();
+        if (!list.length || state.dead) return;
+        const prof =
+            window.BitLifeTaxEngine &&
+            (BitLifeTaxEngine.PROFILES[state.country] || BitLifeTaxEngine.PROFILES.default),
+          top = prof && prof.brackets ? prof.brackets[prof.brackets.length - 1][1] : 0.3;
+        for (const a of list) {
+          if (!a || !(a.bal >= localPrice(25000))) continue;
+          const h = offshoreHaven(a.haven);
+          if (!h) continue;
+          const strong = !!state.felony || (state.record || 0) >= 1,
+            big = a.bal >= localPrice(1e6);
+          // Authorities need a real reason: a criminal record/felony or a very large balance.
+          // Without one they only look closely at random now and then, and a secretive haven protects you.
+          if (!strong && !big && !chance(0.35)) continue;
+          let risk = 0.02 + h.coop * 0.05 + (top >= 0.45 ? 0.03 : 0.015) + Math.min(0.05, a.bal / localPrice(2e7));
+          risk *= strong ? 2.2 : 1;
+          if (big) risk += 0.04;
+          if (!chance(Math.min(0.6, risk))) continue;
+          return offshoreAudit(a, h, top, strong);
+        }
+      }
+      function offshoreAudit(a, h, top, strong) {
+        const country = (COUNTRIES[state.country] && COUNTRIES[state.country][0]) || "your country",
+          due = Math.max(1, Math.round(a.bal * Math.max(0.1, Math.min(0.35, top * 0.6)))),
+          fee = localPrice(4000);
+        queuePopup(() =>
+          jCard({
+            tag: "Offshore",
+            iconSrc: "emoji/1f30f.png",
+            title: "Tax Investigation",
+            lead:
+              `Tax authorities in ${country} got records from ${offshoreName(h.code)} about your ${usd(a.bal)} account at ${h.bank}. ` +
+              (strong
+                ? "Your criminal record gives them a strong reason to push."
+                : "They have no clear reason to seize it yet, but they demand a look.") +
+              `<br><br>They say you owe ${usd(due)} in back taxes.`,
+            rows: [
+              ["Account", `${h.bank} **${a.num}`],
+              ["Balance", usd(a.bal)],
+              ["Secrecy", "★".repeat(h.secrecy) + "☆".repeat(Math.max(0, 5 - h.secrecy))],
+            ],
+            choices: [
+              [
+                `Pay ${usd(due)} to settle it`,
+                () => {
+                  const pay = Math.min(a.bal, due);
+                  a.bal -= pay;
+                  renderStats();
+                  say(`I paid ${usd(pay)} to settle the tax investigation on my ${offshoreName(h.code)} account.`);
+                  notice("Settled", `You paid ${usd(pay)} from the offshore account. The case is closed.`, openBank, !0);
+                },
+              ],
+              [
+                `Fight it in court (${usd(fee)})`,
+                () => {
+                  if (state.money < fee)
+                    return notice(
+                      "Not enough money",
+                      `You need ${usd(fee)} in your bank account to fight the case.`,
+                      openBank,
+                      !0,
+                    );
+                  state.money -= fee;
+                  const win = strong ? h.secrecy >= 5 && chance(0.35) : chance(0.5 + (h.secrecy - 3) * 0.1);
+                  if (win) {
+                    renderStats();
+                    say(`I fought the ${country} tax authority in court over my ${offshoreName(h.code)} account and won. They had no good reason to seize it.`);
+                    notice(
+                      "Case dismissed",
+                      `The judge ruled the authorities had no good reason to touch your ${offshoreName(h.code)} account.`,
+                      openBank,
+                      !0,
+                    );
+                  } else {
+                    const seized = Math.round(a.bal * 0.5);
+                    a.bal -= seized;
+                    if (!a.bal) state.offshoreAccts = offshoreAccts().filter((x) => x !== a);
+                    renderStats();
+                    say(`I lost the court fight and the authorities seized ${usd(seized)} from my offshore account.`);
+                    notice("Seized", `The court ordered ${usd(seized)} seized from your ${offshoreName(h.code)} account.`, openBank, !0);
+                  }
+                },
+              ],
+              [
+                "Refuse and say nothing",
+                () => {
+                  const shield = h.secrecy >= 4 && !strong;
+                  if (shield) {
+                    say(`I refused to answer the tax authority about my ${offshoreName(h.code)} account. Without a real reason they dropped it.`);
+                    notice(
+                      "No case",
+                      `${h.bank} does not share account details without a court order, and the authorities have no good reason. Nothing was seized.`,
+                      openBank,
+                      !0,
+                    );
+                  } else {
+                    const seized = Math.round(a.bal * 0.4);
+                    a.bal -= seized;
+                    if (!a.bal) state.offshoreAccts = offshoreAccts().filter((x) => x !== a);
+                    renderStats();
+                    say(`The authorities seized ${usd(seized)} from my ${offshoreName(h.code)} account.`);
+                    notice("Seized", `The authorities seized ${usd(seized)} from your ${offshoreName(h.code)} account after you refused to cooperate.`, openBank, !0);
+                  }
+                },
+              ],
+            ],
+            ok: () => {},
+          }),
+        );
+      }
       function openBank() {
         if (isOldEra()) return openBank1800();
         if (state.bankLock) return openBankLocked();
@@ -79,6 +326,16 @@
           `<div class="bkg">${r("chk", "chk")}${accts()
             .map((e) => r(e.num, e.type))
             .join("")}</div>` +
+          (offshoreAccts().length
+            ? `<div class="sec">Offshore</div>` +
+              offshoreAccts()
+                .map(
+                  (a) =>
+                    `<div class="row" data-off="${a.num}"><img src="emoji/1f30f.png"><div class="t"><b>${offshoreName(a.haven)} · ${a.bank}</b><span>Undeclared ${usd(a.bal)} · not taxed</span></div>${CHEV}</div>`,
+                )
+                .join("")
+            : "") +
+          `<div class="row sm" id="bkOff"><img src="emoji/1f30f.png"><div class="t"><b>Open Offshore Account</b><span>${offshoreAccts().length ? `${offshoreAccts().length} account${offshoreAccts().length > 1 ? "s" : ""} · ${usd(offshoreTotal())} hidden from the taxman` : "Hide money from the taxman in a tax haven"}</span></div>${DOTS}</div>` +
           activityRow(o, "bkAct") +
           `<div class="row sm" id="bkXfer"><img src="emoji/1f501.png"><div class="t"><b>Transfer Money</b><span>Between your checking and savings</span></div>${DOTS}</div>` +
           `<div class="row sm" id="bkNew"><img src="emoji/1f4dd.png"><div class="t"><b>Open an Account</b><span>Savings, money market and more</span></div>${DOTS}</div>` +
@@ -109,6 +366,12 @@
                     acctLabel("chk"),
                   );
                 openAcct(t);
+              }),
+          ),
+          sList.querySelectorAll("[data-off]").forEach(
+            (e) =>
+              (e.onclick = () => {
+                play("choice"), openOffshoreAcct(e.dataset.off);
               }),
           ),
           (document.getElementById("bkAct").onclick = () => {
@@ -144,6 +407,9 @@
           }),
           (document.getElementById("bkNew").onclick = () => {
             play("choice"), openAcctCard();
+          }),
+          (document.getElementById("bkOff").onclick = () => {
+            play("choice"), openOffshoreHavens();
           });
         const u = document.getElementById("bkOwn");
         u &&

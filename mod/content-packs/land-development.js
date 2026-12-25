@@ -36,6 +36,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
   const ico = (code) => "emoji/" + code + ".png";
   const cityIco = (c, cc) => (window.FL_CITY_IMG && c ? FL_CITY_IMG.cityImg(c, cc) : ico("1f5fa-fe0f"));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const nm = (v, d = 0) => (Number.isFinite(Number(v)) ? Number(v) : d);
   const round = (n) => Math.round(Number(n) || 0);
   const share = (n) => n.toLocaleString("en-US");
 
@@ -272,6 +273,10 @@ reutilizacion total o parcial sin permiso escrito del autor.
     d.home ??= null;
     d.investor ??= null;
     d.acquired ||= [];
+    d.risk ||= [];
+    d.rep ??= 60;
+    d.mayorBlockUntil ??= 0;
+    d.protestUntil ??= 0;
     d.seed ??= hash(`${state.country || ""}|${state.city || ""}|${state.lifeId || ""}`);
     d.lastYear ??= 0;
     d.nextId ??= 1;
@@ -438,6 +443,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
   }
   function permitChance(plot) {
     const y = yearNow();
+    if (y < nm(D().mayorBlockUntil) || y < nm(D().protestUntil)) return 0.05;
     let p = plot.zone === "industrial" ? 0.72 : 0.8;
     if (y >= 2000) p -= 0.12;
     if (y >= 2015) p -= 0.05;
@@ -562,6 +568,8 @@ reutilizacion total o parcial sin permiso escrito del autor.
       row("city", cityIco(state.city, state.country), "City Development", `${districtsFor().length} districts · land index ${growthOf(districtsFor()[0].name).toFixed(2)}`) +
       row("history", ico("1f4c5"), "Development History", `${d.history.length} entr${d.history.length === 1 ? "y" : "ies"}`) +
       row("fin", ico("1f4c8"), "Financial Performance", `Net ${money(t.income - t.expenses)} a year`) +
+      `<div class="sec">Shady deals</div>` +
+      row("risk", ico("1f575-fe0f"), "Risky Moves", `Public image ${Math.round(nm(d.rep))}/100 · ${d.risk.filter((x) => !x.done).length} consequence${d.risk.filter((x) => !x.done).length === 1 ? "" : "s"} pending`) +
       `<div class="mm-foot" style="padding:10px 14px;text-align:left">Land prices follow the city, the year and the district. Every loan is paid each year you age up.</div>`;
     openScreen("LAND & DEVELOPMENT", dashboardBack, html);
     const go = (k, fn) => {
@@ -576,6 +584,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
     go("myland", myLand);
     go("projects", projectsScreen);
     go("permits", permitsScreen);
+    go("risk", riskMenu);
     go("contractors", contractors);
     go("portfolio", portfolio);
     go("rentals", rentalScreen);
@@ -1305,6 +1314,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
   const built = () => D().projects.filter((p) => p.done);
 
   function yearlyIncome(p) {
+    if (p.hotelOp) return 0; // operated by Hotel & Resort Empire: income is counted there once
     const t = TYPE_BY.get(p.type);
     if (!t) return 0;
     if (p.group === "Agricultural") {
@@ -1318,6 +1328,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
     return Math.round(p.value * t.yield * p.occupancy * rentB * policy * (1 - (p.investor || 0)));
   }
   function yearlyCost(p) {
+    if (p.hotelOp) return 0; // operated by Hotel & Resort Empire: it pays the property costs itself
     const t = TYPE_BY.get(p.type) || { yield: 0.05 };
     const tax = p.value * 0.01 * (p.sub ? 0.75 : 1);
     const upkeep = p.value * (p.group === "Agricultural" ? 0.03 : 0.015) * (1 + p.age / 100);
@@ -1918,6 +1929,11 @@ reutilizacion total o parcial sin permiso escrito del autor.
       if (!p.permit || p.permit.status !== "pending") continue;
       const age = y - p.permit.year;
       if (age < (p.permit.years || 1)) continue;
+      if (y < nm(d.mayorBlockUntil) || y < nm(d.protestUntil)) {
+        p.permit.status = "rejected";
+        logLine(`Permit rejected for ${landName(p)}: the city is blocking new projects.`);
+        continue;
+      }
       if (chance(permitChance(p))) {
         p.permit.status = "approved";
         logLine(`Permit approved for ${landName(p)}.`);
@@ -1958,6 +1974,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
       const cap = 8 + d.execs.length * 8;
       const managed = p.manager || built().length <= cap;
       let occ = 0.7 + (managed ? 0.06 : -0.12) + (p.renovated ? 0.04 : 0);
+      if (p.tenantHitUntil && y < p.tenantHitUntil) occ -= 0.25;
       occ += p.rentPolicy === "low" ? 0.1 : p.rentPolicy === "high" ? -0.12 : 0;
       occ += clamp((growthOf(p.district) - 1) * 0.4, -0.1, 0.12);
       p.occupancy = clamp(occ, 0.35, 0.99);
@@ -1981,6 +1998,75 @@ reutilizacion total o parcial sin permiso escrito del autor.
     const net = income - costs + company + acquired - payroll - landTax;
     state.money += net;
     if (net !== 0) logLine(`${net >= 0 ? "Real estate earned" : "Real estate lost"} ${money(Math.abs(net))} this year.`);
+
+    // --- risk consequences that come due
+    for (const ev of d.risk || []) {
+      if (ev.done || nm(ev.y) > y) continue;
+      ev.done = true;
+      const roll = Math.random();
+      if (ev.k === "bribe") {
+        const target = built().find((p) => {
+          const plot = d.plots.find((x) => x.id === p.plotId);
+          return plot && plot.permit && plot.permit.bribed;
+        });
+        if (roll < 0.18 && target) {
+          target.value = Math.round(target.value * 0.82);
+          target.occupancy = Math.min(target.occupancy || 0.7, 0.5);
+          target.events ||= [];
+          target.events.push({ year: y, text: "A balcony collapsed. The building lost value and tenants." });
+          logLine(`A balcony collapsed at ${target.name}.`);
+          try { notice("Balcony collapse", `A balcony collapsed at ${target.name}. Repairs and lawsuits cut its value.`, null, true); } catch {}
+        } else if (roll < 0.36) {
+          const fine = Math.round(Math.min(Math.max(0, state.money), 4000 * eraMult(y) * priceLevel()));
+          if (fine > 0) state.money -= fine;
+          d.rep = clamp(nm(d.rep) - 8, 0, 100);
+          logLine(`The inspector talked. You paid ${money(fine)} and your name is in the file.`);
+          try { notice("The inspector talked", `The inspector told the city about the expedited permits. Fine: ${money(fine)}.`, null, true); } catch {}
+        }
+      } else if (ev.k === "displace") {
+        if (roll < 0.15) {
+          d.protestUntil = Math.max(nm(d.protestUntil), y + 1);
+          d.rep = clamp(nm(d.rep) - 5, 0, 100);
+          logLine(`Protests broke out over the displaced neighbors. Permits are frozen for a year.`);
+          try { notice("Protests", "Neighbors filled the street. The city froze your permits for a year.", null, true); } catch {}
+        } else if (roll < 0.3) {
+          const fine = Math.round(Math.min(Math.max(0, state.money), 8000 * eraMult(y) * priceLevel()));
+          if (fine > 0) state.money -= fine;
+          d.rep = clamp(nm(d.rep) - 6, 0, 100);
+          logLine(`A lawsuit over the displaced neighbors cost ${money(fine)}.`);
+          try { notice("Lawsuit", `Displaced families sued. You paid ${money(fine)} and your reputation took a hit.`, null, true); } catch {}
+        } else if (roll < 0.45) {
+          d.mayorBlockUntil = Math.max(nm(d.mayorBlockUntil), y + 2);
+          d.rep = clamp(nm(d.rep) - 10, 0, 100);
+          logLine(`A new mayor took office and froze your permits for two years.`);
+          try { notice("New mayor", "The new mayor ran against developers like you. Your permits are blocked for two years.", null, true); } catch {}
+        }
+      } else if (ev.k === "cheap") {
+        const p = d.projects.find((x) => x.id === ev.projectId);
+        if (p) {
+          if (roll < 0.15) {
+            p.value = Math.round(p.value * 0.85);
+            p.events ||= [];
+            p.events.push({ year: y, text: "Cracks appeared in the structure. Value fell." });
+            logLine(`Cracks appeared at ${p.name}. Value fell.`);
+            try { notice("Cracks", `Cracks showed up at ${p.name}. Repairs and lower value cost you.`, null, true); } catch {}
+          } else if (roll < 0.28) {
+            p.tenantHitUntil = y + 2;
+            p.events ||= [];
+            p.events.push({ year: y, text: "Tenants left after reporting leaks and shoddy work." });
+            logLine(`Tenants are leaving ${p.name} because of poor construction.`);
+            try { notice("Tenants leave", `Tenants walked out of ${p.name}. Occupancy will suffer for two years.`, null, true); } catch {}
+          } else if (roll < 0.4) {
+            p.value = Math.round(p.value * 0.78);
+            p.events ||= [];
+            p.events.push({ year: y, text: "A hurricane damaged the cheap structure." });
+            logLine(`A hurricane damaged ${p.name}.`);
+            try { notice("Hurricane", `A hurricane tore through ${p.name}. The cheap materials did not hold.`, null, true); } catch {}
+          }
+        }
+      }
+    }
+    if (d.risk.length > 30) d.risk = d.risk.slice(-30);
 
     // --- NPC developers
     for (const v of devs()) {
@@ -2109,6 +2195,101 @@ reutilizacion total o parcial sin permiso escrito del autor.
       notice("Finished", `${p.name} is done. It is worth ${money(p.value)} and can earn rent now.`, null, true);
     } catch {}
   }
+
+  // ------------------------------------------------------------------ risky moves
+  function riskMenu() {
+    const d = D();
+    const pending = d.risk.filter((x) => !x.done).length;
+    const rrow = (k, icon, name, sub) =>
+      `<div class="row" data-ld-risk="${k}"><img src="${icon}" alt=""><div class="t"><b>${name}</b><span>${sub}</span></div>${chev()}</div>`;
+    const html =
+      `<div class="sec">Risky moves</div>` +
+      `<div class="mm-foot" style="padding:10px 14px;text-align:left">Faster money, hidden risk. Every move you make comes back as a possible event when you age up.</div>` +
+      rrow("bribe", ico("1f575-fe0f"), "Bribe the inspector", "Fast permit, hidden record · Events: a balcony collapses, the inspector talks") +
+      rrow("displace", ico("1f4b0"), "Buy cheap and displace neighbors", "More profit, worse reputation · Events: protests, lawsuit, a new mayor blocks you") +
+      rrow("cheap", ico("1f9f1"), "Build with cheap materials", "Savings now, risk later · Events: cracks, tenants leave, hurricane") +
+      `<div class="sec">Status</div>` +
+      `<div class="mm-foot" style="padding:10px 14px;text-align:left">Public image ${Math.round(nm(d.rep))}/100 · Pending consequences: ${pending}</div>`;
+    openScreen("RISKY MOVES", open, html);
+    sList.querySelectorAll("[data-ld-risk]").forEach((el) => {
+      el.onclick = () => {
+        typeof play === "function" && play("choice");
+        const k = el.dataset.ldRisk;
+        if (k === "bribe") riskBribe();
+        else if (k === "displace") riskDisplace();
+        else if (k === "cheap") riskCheap();
+      };
+    });
+  }
+
+  function riskRows(kind) {
+    const d = D();
+    const y = yearNow();
+    if (kind === "bribe") {
+      const pending = d.plots.filter((p) => p.permit && p.permit.status === "pending");
+      const cost = Math.max(1000, Math.round(3000 * eraMult(y) * priceLevel()));
+      if (!pending.length) return notice("Nothing to rush", "File a permit application first. The inspector only speeds up paperwork already on his desk.", riskMenu, true);
+      return jCard({
+        tag: "Risky moves", iconSrc: ico("1f575-fe0f"), title: "Bribe the inspector",
+        lead: "Slip the planning inspector some cash and your pending permits are approved now.",
+        rows: [["Bribe", money(cost)], ["Permits rushed", String(pending.length)], ["Consequence", "Fast permit, hidden record"], ["Possible events", "A balcony collapses · The inspector talks"]],
+        choices: [["Pay the bribe", () => {
+          if (!pay(cost)) return notice("Not enough", `The bribe costs ${money(cost)}.`, riskMenu, true);
+          for (const p of pending) {
+            p.permit.status = "approved";
+            p.permit.bribed = true;
+            p.permit.year = y;
+            logLine(`Permit approved early for ${landName(p)} after a payment to the inspector.`);
+          }
+          d.rep = clamp(nm(d.rep) - 4, 0, 100);
+          d.risk.push({ k: "bribe", y: y + 1, done: false });
+          notice("Permits rushed", "The inspector approved the paperwork. A hidden record stays behind: watch for a balcony collapse or the inspector talking.", riskMenu, true);
+        }], ["Back", riskMenu]],
+      });
+    }
+    if (kind === "displace") {
+      if (state.age < 18) return notice("Too young", "You must be 18 to buy land in your name.", riskMenu, true);
+      const list = listings().filter((l) => Math.round(l.price * 0.65) <= state.money).sort((a, b) => b.price - a.price);
+      if (!list.length) return notice("Not enough", "No listing is affordable at the discount. Come back with more cash.", riskMenu, true);
+      const p = list[0];
+      const price = Math.round(p.price * 0.65);
+      return jCard({
+        tag: "Risky moves", iconSrc: ico("1f4b0"), title: "Buy cheap and displace neighbors",
+        lead: "A hard-pressed owner sells below market. The neighbors who rent there will be pushed out.",
+        rows: [["Plot", `${landName(p)} · ${share(p.area)} m²`], ["Market price", money(p.price)], ["Your price", money(price)], ["Consequence", "More profit, worse reputation"], ["Possible events", "Protests · Lawsuit · A new mayor blocks you"]],
+        choices: [["Buy and displace", () => {
+          if (!pay(price)) return notice("Not enough", `You need ${money(price)} for this plot.`, riskMenu, true);
+          d.plots.push({ ...p, bought: y, owner: "you", permit: null, price, displaced: true });
+          d.rep = clamp(nm(d.rep) - 12, 0, 100);
+          d.risk.push({ k: "displace", y: y + 1, done: false });
+          logLine(`Bought ${landName(p)} cheap after pushing out the neighbors (${money(price)}).`);
+          notice("Bought cheap", `${landName(p)} is yours for ${money(price)}, well below market. The neighborhood will remember it. Watch for protests, a lawsuit or a new mayor.`, riskMenu, true);
+        }], ["Back", riskMenu]],
+      });
+    }
+    const open = d.projects.filter((p) => !p.done);
+    if (!open.length) return notice("Nothing being built", "Have a project under construction to switch its materials.", riskMenu, true);
+    return jCard({
+      tag: "Risky moves", iconSrc: ico("1f9f1"), title: "Build with cheap materials",
+      lead: "Swap the good materials for the cheapest the supplier has. The budget drops now; the building remembers later.",
+      rows: [["Consequence", "Savings now, risk later"], ["Possible events", "Cracks · Tenants leave · Hurricane"]],
+      choices: open.map((p) => [`${p.name} · save ${money(Math.round(p.budget * 0.12))}`, () => {
+        if (p.cheap) return notice("Already cheap", `${p.name} is already built with cheap materials.`, riskMenu, true);
+        const save = Math.round(p.budget * 0.12);
+        p.cheap = true;
+        p.budget = Math.max(1000, p.budget - save);
+        p.value = Math.round(p.value * 0.9);
+        p.events ||= [];
+        p.events.push({ year: y, text: `Switched to cheap materials and saved ${money(save)}.` });
+        d.risk.push({ k: "cheap", y: y + 1, projectId: p.id, done: false });
+        logLine(`Used cheap materials on ${p.name}, saving ${money(save)}.`);
+        notice("Cheap materials", `${p.name} saved ${money(save)} on the budget. Final value is 10% lower. Watch for cracks, tenants leaving or a hurricane.`, riskMenu, true);
+      }]).concat([["Back", riskMenu]]),
+    });
+  }
+  const riskBribe = () => riskRows("bribe");
+  const riskDisplace = () => riskRows("displace");
+  const riskCheap = () => riskRows("cheap");
 
   // ------------------------------------------------------------------ menu entry (Occupation > Special Careers)
   function landRowHtml() {
@@ -2255,6 +2436,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
     cityScreen,
     historyScreen,
     finScreen,
+    riskMenu,
     listings,
     data: D,
     totals,
