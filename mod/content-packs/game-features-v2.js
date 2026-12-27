@@ -470,17 +470,19 @@ que el usuario diga "es mio" no cuenta.
         return notice("Not Famous Enough", "You need to become more famous before agents and producers book you for public gigs.", null, true);
       }
 
+      const choices = [
+        ["Write a Book / Memoir", () => this.writeBook()],
+        ["Talk Show TV Interview", () => this.giveInterview()],
+        ["Film a Brand Commercial", () => this.filmCommercial()],
+        ["Magazine Cover Photoshoot", () => this.photoshoot()],
+      ];
+      if (window.FL_CELEB && typeof FL_CELEB.openCareer === "function") choices.push(["Open Celebrity World", () => FL_CELEB.openCareer()]);
       jCard({
         tag: "Celebrity Life",
         iconSrc: "stat-emoji/star.png",
         title: "Celebrity Activities",
         lead: `Current Fame: <b>${fame}%</b>.<br>Leverage your celebrity status for massive deals and publicity!`,
-        choices: [
-          ["Write a Book / Memoir", () => this.writeBook()],
-          ["Talk Show TV Interview", () => this.giveInterview()],
-          ["Film a Brand Commercial", () => this.filmCommercial()],
-          ["Magazine Cover Photoshoot", () => this.photoshoot()],
-        ]
+        choices
       });
     },
 

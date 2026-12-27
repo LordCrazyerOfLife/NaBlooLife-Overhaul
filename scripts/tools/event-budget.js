@@ -16,6 +16,43 @@
   "use strict";
   const LS = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   const on = () => LS("fl_qol_evcap2") !== "0";
+  // ── Event importance / priority system (shared by every pack) ─────────────
+  // critical: life events that need attention now (death, birth, divorce, arrest, emergency)
+  // high: major relationship, family, career and money milestones
+  // normal: meaningful developments that can wait for the yearly budget
+  // low: minor updates, publicity and administrative notes (logged, never a main card)
+  // silent: processed quietly, only written to the life log
+  const LEVELS = ["silent", "low", "normal", "high", "critical"];
+  const RANK = { silent: 1, low: 2, normal: 3, high: 4, critical: 5 };
+  const CRIT_RE = /\b(death|died|dies|dead|passed away|funeral|murder|killed|divorce|divorced|broke up|breakup|break up|propos|engaged|wedding|married|marriage|pregnan|miscarriage|gives birth|born|baby|arrest|arrested|jail|prison|overdose|hospital|emergency|diagnos|cancer|heart attack|stroke|kidnap|assault|suicide)\b/i;
+  const HIGH_RE = /\b(dating|girlfriend|boyfriend|moved in|adopt|orphan|inherit|inheritance|bankrupt|foreclos|evict|homeless|lottery|jackpot|scholarship|graduat|accepted|rejected|promotion|promoted|fired|laid off|layoff|retire|contract|offer|signed|draft|drafted|award|won|nominee|nominated|breakout|smash hit|renewed|cancelled|surgery|trial|verdict|lawsuit|sued|accident|crash)\b/i;
+  const LOW_RE = /\b(celebrity world|name change|stage name|new name|changed (his|her|their) name|magazine cover|paparazzi|rumou?r|tabloid|minor update|follower|posted|profile|interview|commercial|photoshoot|talk show|red carpet|cameo|couple spotted|seen together)\b/i;
+  function norm(t) {
+    if (t && typeof t === "object") {
+      let level = String(t.level || t.importance || "").toLowerCase();
+      if (!RANK[level]) level = t.critical ? "critical" : t.silent ? "silent" : "normal";
+      const requiresInput = t.requiresInput != null ? !!t.requiresInput : !!t.requiresInteraction;
+      return {
+        level, rank: RANK[level], category: t.category || "general",
+        requiresInput, timeSensitive: !!t.timeSensitive,
+        groupable: !!t.groupable, silent: level === "silent" || !!t.silent,
+        summary: t.summary || "", groupKey: t.groupKey || "",
+      };
+    }
+    let level = "normal";
+    if (t === true || t === 3) level = "critical";
+    else if (t === 2 || t === 1) level = "high";
+    return { level, rank: RANK[level], category: "general", requiresInput: false, timeSensitive: false, groupable: false, silent: false, summary: "", groupKey: "" };
+  }
+  function infer(info, explicit) {
+    if (explicit && typeof explicit === "object" && explicit.level) return explicit;
+    const text = `${info.title || ""} ${info.tag || ""} ${info.lead || info.text || ""}`;
+    let level = "normal";
+    if (CRIT_RE.test(text)) level = "critical";
+    else if (LOW_RE.test(`${info.title || ""} ${info.tag || ""}`) && !HIGH_RE.test(`${info.title || ""} ${info.tag || ""}`)) level = "low";
+    else if (HIGH_RE.test(text)) level = "high";
+    return { level, rank: RANK[level], category: "general", requiresInput: false, timeSensitive: false, groupable: level === "low", silent: false, summary: "", groupKey: "" };
+  }
   const ESSENTIAL = /\b(death|died|dies|dead|funeral|murder|arrest|police|sentenc|verdict|trial|court|lawsuit|sued|jail|prison|parole|born|birth|pregnan|baby|propos|wedding|divorce|inherit|will reading|lottery|draft|drafted|offer|scholarship|recruit|contract|tryout|signed|promot|fired|laid off|layoff|retire|hall of fame|world record|olympic|championship|final|injur|diagnos|cancer|hospital|emergency|overdose|kidnap|war|deploy|conscript|expel|graduat|accepted|rejected|admission|schooling decision|inheritance|family estate|family business|family debts|election|elected|impeach|coup)\b/i;
   const S = { cur: undefined, win: false, chainAt: 0, shown: [], dropped: [], logged: [] };
 
@@ -66,10 +103,18 @@
       const L = document.getElementById("log");
       const host = L && (L.lastElementChild || L);
       if (!host) return;
-      const lead = info.lead.length > 220 ? info.lead.slice(0, 217) + "..." : info.lead;
-      host.insertAdjacentHTML("beforeend", `<p class="evb-log"><b>${esc(info.title || info.tag || "Event")}</b>${lead ? ": " + esc(lead) : ""}</p>`);
+      const lead = String(info.lead || "").length > 220 ? String(info.lead || "").slice(0, 217) + "..." : String(info.lead || "");
+      const cls = info.level === "low" || info.level === "silent" ? "evb-log evb-log-low" : "evb-log";
+      host.insertAdjacentHTML("beforeend", `<p class="${cls}"><b>${esc(info.title || info.tag || "Event")}</b>${lead ? ": " + esc(lead) : ""}</p>`);
       L.scrollTop = L.scrollHeight;
     } catch {}
+  }
+  // Small note that never interrupts the year: history/log only.
+  function logLow(title, text) {
+    const plain = String(text || "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    toLog({ title: String(title || ""), lead: plain, level: "low", btns: [] });
+    const s = st();
+    if (s) S.logged.push([s.age, String(title || "")]);
   }
 
   // decide: true = show it, false = it was handled silently
@@ -80,7 +125,20 @@
     const auto = S.cur !== undefined ? S.cur : isAuto();
     if (!s || s.dead || !auto) return true;
     const info = cardInfo(ev);
+    const qm = window.__FL_QUEUED_META;
+    const meta = infer(info, qm);
+    if (ev.dataset) ev.dataset.eventLevel = meta.level;
+    info.level = meta.level;
     const text = info.title + " " + info.tag + " " + info.lead;
+    // Low / silent automatic notes never take a card slot: write them to the life log.
+    // Choices stay visible so the player never loses a decision.
+    if ((meta.level === "low" || meta.silent) && !meta.requiresInput && info.btns.length <= 1) {
+      toLog(info);
+      S.logged.push([s.age, info.title]);
+      const btn = info.btns[0];
+      if (btn) setTimeout(() => { try { btn.click(); } catch (e) { console.warn("[evbudget] auto-ok", e); } }, 0);
+      return false;
+    }
     if (/^death$/i.test(info.title) || ev.classList.contains("death18")) {
       try {
         window.Engine && Engine.Year && Engine.Year.claimText(text, { essential: true, title: info.title });
@@ -89,7 +147,8 @@
     }
     const b = budget();
     if (!b) return true;
-    const essential = ESSENTIAL.test(info.title + " " + info.tag);
+    const important = meta.level === "critical" || meta.level === "high" || meta.requiresInput || meta.timeSensitive;
+    const essential = important || ESSENTIAL.test(info.title + " " + info.tag);
     // [Year Engine] an incompatible non-essential event does not show in the same year
     let blocked = false;
     try {
@@ -99,7 +158,7 @@
       S.dropped.push([s.age, info.title]);
       return false;
     }
-    if (b.n < b.max || (essential && info.btns.length > 1)) {
+    if (b.n < b.max || (essential && info.btns.length > 1) || meta.level === "critical" || meta.level === "high" || meta.timeSensitive) {
       b.n++;
       S.shown.push([s.age, info.title]);
       try {
@@ -179,7 +238,15 @@
       if (on() && d.auto && s && !s.dead && !d.counted) {
         const b = budget();
         const plain = String(text || "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-        const essential = ESSENTIAL.test(title + " " + plain.slice(0, 80));
+        const meta = infer({ title: String(title || ""), tag: "", text: plain.slice(0, 80) }, window.__FL_QUEUED_META);
+        const essential = meta.level === "critical" || meta.level === "high" || meta.requiresInput || meta.timeSensitive || ESSENTIAL.test(title + " " + plain.slice(0, 80));
+        if (meta.level === "low" || meta.silent) {
+          noticeAuto.delete(k);
+          toLog({ title: String(title || ""), tag: "", lead: plain, level: meta.level, btns: [] });
+          S.logged.push([s.age, title]);
+          if (typeof cb === "function") setTimeout(cb, 0);
+          return;
+        }
         if (b && b.n >= b.max && !essential) {
           noticeAuto.delete(k);
           toLog({ title: String(title || ""), tag: "", lead: plain, btns: [] });
@@ -205,4 +272,6 @@
     room: () => { const b = budget(); return !on() || !b || b.n < b.max; },
     report: () => `shown ${S.shown.length}, to log ${S.logged.length}, dropped ${S.dropped.length}` + (budget() ? `; this year ${budget().n}/${budget().max}` : ""),
   };
+  // Shared priority helpers used by queuePopup, acting, celebrity-world and other packs.
+  window.FL_EVENTS = { LEVELS, RANK, normalize: norm, infer, logLow, meta: () => window.__FL_QUEUED_META || null };
 })();

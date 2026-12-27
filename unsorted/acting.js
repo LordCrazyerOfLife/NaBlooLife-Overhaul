@@ -255,9 +255,13 @@
               !0,
               `<div class="ev-bars nb"><b>Fame</b><i><u style="width:${Math.max(t.fame, 3)}%;background:${C}"></u></i></div>`,
             ),
+            { level: "high", category: "career" },
           ));
       }
       renderStats();
+      try {
+        window.FL_CELEB && typeof FL_CELEB.syncFame === "function" && FL_CELEB.syncFame();
+      } catch (err) {}
     }
   }
   function R() {
@@ -418,8 +422,9 @@
       ) +
       a("classes", "mind/acting.png", "Acting Classes", "<span>Improve your skill</span>", CHEV) +
       (state.age >= 18 ? '<div class="sec">Career &amp; Celebrity</div>' +
+        (window.FL_CELEB ? a("world", "emoji/1f31f.png", "Celebrity World", "<span>Public image, followers, press and deals</span>", CHEV) : "") +
         a("opps", "emoji/1f4bc.png", "Opportunities", "<span>Invitations, exclusives, franchises and comebacks</span>", CHEV) +
-        a("celebs", "emoji/1f4f8.png", "Celebrity Life", "<span>Magazines, talk shows, endorsements and charity</span>", CHEV) +
+        a("celebs", "emoji/1f4f8.png", "Publicity", "<span>Magazines, talk shows, endorsements and charity</span>", CHEV) +
         a("develop", "emoji/1f3af.png", "Career Development", "<span>Specialization, coach, publicist, stage name</span>", CHEV) : "") +
       '<div class="sec">Your Work</div>' +
       a(
@@ -461,6 +466,7 @@
                 film: () => {},
                 practice: H,
                 classes: () => MB_DO.acting(),
+                world: () => window.FL_CELEB && typeof FL_CELEB.openCareer === "function" ? FL_CELEB.openCareer() : openCeleb(),
                 opps: () => openOpps(),
                 celebs: () => openCeleb(),
                 develop: () => openDevelop(),
@@ -957,13 +963,14 @@
                 !0,
                 `<div class="ev-bars nb"><b>Fame</b><i><u style="width:${Math.max(w(), 3)}%;background:${C}"></u></i></div>`,
               ),
+              { level: "high", category: "career" },
             );
         }),
       e.films
         .filter((e) => e.released && !e.awardRolled && !e.award && "Bit" !== e.tier)
         .forEach((e) => {
           const t = z(e);
-          t && queuePopup(() => J(t, e));
+          t && queuePopup(() => J(t, e), { level: "high", category: "career" });
         });
   }
   function K() {
@@ -1003,6 +1010,7 @@
               !0,
               `<div class="ev-bars nb"><b>Fame</b><i><u style="width:${Math.max(w(), 3)}%;background:${C}"></u></i></div>`,
             ),
+            { level: "high", category: "career" },
           ));
       const goodRoll = s >= 55 || r >= 60;
       (t.rep = clamp(repOf() + (goodRoll ? 3 : s < 35 ? -2 : 0), 0, 100)),
@@ -1034,9 +1042,10 @@
               a,
               `${"TV" === a.kind ? `Season ${a.seasons} of your TV show` : "Your movie"} '${a.title}' was ${"TV" === a.kind ? (r >= 55 ? "a hit with viewers" : "mostly ignored") : p}!<br><br>Critics called it ${f}.${l ? `<br><br>You earned a ${usd(l)} box office bonus!` : ""}`,
             ),
+            { level: r >= 55 ? "high" : "normal", category: "career" },
           ),
-        u && queuePopup(() => J(u, a)),
-        "Movie" === a.kind && !a.premiereDone && (a.premiereDone = !0, queuePopup(() => premiereCard(a))),
+        u && queuePopup(() => J(u, a), { level: "high", category: "career" }),
+        "Movie" === a.kind && !a.premiereDone && (a.premiereDone = !0, queuePopup(() => premiereCard(a), { level: "normal", category: "career" })),
         "TV" === a.kind &&
           (function (t, a, o) {
             if (t.real && (t.left || "Bit" === t.tier || state.birthYear + state.age > t.end))
@@ -1111,6 +1120,7 @@
                     ],
                   ],
                 }),
+                { level: "high", category: "career", requiresInput: true, timeSensitive: true },
               );
           })(a, r, s);
     });
@@ -1119,7 +1129,7 @@
       const loyal = t.coworkers.filter((x) => x.rel >= 65);
       if (loyal.length && chance(Math.min(0.35, loyal.length * 0.05))) {
         const c = pickR(loyal);
-        queuePopup(() => notice("An old colleague calls", `${c.first} ${c.last} recommends you for a new production.`, () => F(I(chance(0.5) ? "Supporting" : "Lead"), !0), !0));
+        queuePopup(() => notice("An old colleague calls", `${c.first} ${c.last} recommends you for a new production.`, () => F(I(chance(0.5) ? "Supporting" : "Lead"), !0), !0), { level: "high", category: "career", requiresInput: true });
       }
       if (state.age >= 25 && state.age - t.lastGoodAge >= 4 && t.comebackAge !== state.age && chance(0.55)) {
         t.comebackAge = state.age;
@@ -1131,7 +1141,7 @@
           lead: `After years without a major role, ${offer.studio} wants you for a big comeback in '${offer.title}'.`,
           rows: [["Role", `${offer.char} (${offer.tier})`], ["Script Quality", offer.quality], ["Pay", usd(offer.pay)]],
           choices: [["Take the meeting", () => { say("A major studio offered me a comeback role."); t.rep = clamp(repOf() + 5, 0, 100); F(offer, !0); }], ["Decline", () => {}]],
-        }));
+        }), { level: "high", category: "career", requiresInput: true, timeSensitive: true });
       }
     }
       i
@@ -1144,7 +1154,7 @@
       w() >= 35 &&
         !state.prison &&
         chance(Math.min(0.6, w() / 120)) &&
-        queuePopup(() => F(I(w() >= 60 && chance(0.6) ? "Lead" : "Supporting"), !0)),
+        queuePopup(() => F(I(w() >= 60 && chance(0.6) ? "Lead" : "Supporting"), !0), { level: "high", category: "career", requiresInput: true, timeSensitive: true }),
       state.job && state.job.acting && R(),
       L();
   }
@@ -1195,7 +1205,7 @@
         film: "Career",
         age: state.age,
       };
-      i.awards.push(e), queuePopup(() => J(e, null));
+      i.awards.push(e), queuePopup(() => J(e, null), { level: "high", category: "career" });
     }
     return n;
   }
@@ -3638,6 +3648,7 @@
   }
   function openCeleb() {
     const rows = [
+      ...(window.FL_CELEB && typeof FL_CELEB.openCareer === "function" ? [["world", e("1f31f"), "Celebrity World", "Public image, followers, press and deals"]] : []),
       ["mag", e("1f4f0"), "Magazine cover", "Appear on a magazine cover"],
       ["talk", e("1f4fa"), "Talk show appearance", "Visit a famous talk show"],
       ["carpet", e("1f3ac"), "Red carpet event", "Attend a big premiere or gala"],
@@ -3647,6 +3658,7 @@
       ["endorse", e("1f4b0"), "Celebrity endorsement", "Sign an advertising deal"],
     ];
     actScreen("CELEBRITY LIFE", rows, (id) => {
+      if (id === "world") return window.FL_CELEB && FL_CELEB.openCareer();
       const key = "celeb_" + id;
       if ($(key)) return notice("Busy", "You already did that this year.", openCeleb, !0);
       b(key);

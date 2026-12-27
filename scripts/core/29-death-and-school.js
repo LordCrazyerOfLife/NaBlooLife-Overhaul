@@ -977,12 +977,17 @@
           (e) => e && Z.observe(e, { attributes: !0, attributeFilter: ["class"] }),
         );
       }
-      // t = prioridad: true o 3 = critica (muerte, parto), 2 = necesaria (escuela, salud, arresto, ofertas),
-      // 1 = importante (ascensos, fin de servicio), 0/undefined = evento normal. Las de mas prioridad van primero.
+      // t: legacy true/3 critica, 2/1 importante, 0/undefined normal; o un objeto de prioridad
+      // { level: critical|high|normal|low|silent, category, requiresInput, timeSensitive, groupable, silent }.
+      // Las de mas prioridad van primero y las low/silent no ocupan tarjeta (van al registro).
       function queuePopup(e, t) {
-        const p = !0 === t ? 3 : "number" == typeof t ? t : 0;
-        p ? ((e.__flPrio = p), popupQueue.splice(qIndex(p), 0, e)) : popupQueue.push(e),
-          queueTimer || (queueTimer = setTimeout(runPopupQueue, 400));
+        const m = window.FL_EVENTS && FL_EVENTS.normalize
+          ? FL_EVENTS.normalize(t)
+          : { level: t === true || t === 3 ? "critical" : t === 2 || t === 1 ? "high" : "normal", rank: t === true || t === 3 ? 5 : t === 2 || t === 1 ? 4 : 3, requiresInput: false, silent: false };
+        e.__flPrio = m.rank;
+        e.__flMeta = m;
+        popupQueue.splice(qIndex(m.rank), 0, e);
+        queueTimer || (queueTimer = setTimeout(runPopupQueue, 400));
       }
       // primera posicion donde la tarjeta nueva puede entrar sin pasar a una de prioridad igual o mayor
       function qIndex(p) {
@@ -1014,11 +1019,13 @@
           return void (queueTimer = setTimeout(runPopupQueue, 300));
         const e = popupQueue.shift();
         runPopupQueue.auto = !0;
+        window.__FL_QUEUED_META = e.__flMeta || null;
         try {
           e();
-        } catch (e) {
-          console.error("popup failed", e);
+        } catch (err) {
+          console.error("popup failed", err);
         }
+        window.__FL_QUEUED_META = null;
         (runPopupQueue.auto = !1), popupQueue.length && (queueTimer = setTimeout(runPopupQueue, 300));
       }
       function eduCard({ icon: e, title: t, lead: a, rows: o }) {

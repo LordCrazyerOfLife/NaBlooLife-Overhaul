@@ -200,18 +200,24 @@ const heirs = [{ name: "locket", sprite: "locket", rarity: 0, value: 5000, from:
   ok(ev("document.getElementById('sList').scrollTop") === 220, "scroll position restored after closing and reopening the screen");
   await clean();
 
-  // ---------------------------------------------------------------- remember last position: tab/filter restore (Mod Loader)
+  // ---------------------------------------------------------------- remember last position: Mod Loader tabs are not auto-clicked
   ev("window.MOD_LOADER.open('mods'); true");
   await wait(150);
   ok(title() === "MOD LOADER", "Mod Loader opens (root tab)");
   ev("document.querySelector('[data-mltab=\"install\"]').click(); true");
   await wait(150);
   ok(listText().includes("Paste the code"), "Mod Loader switches to Install tab");
+  ev("document.querySelector('[data-mltab=\"switches\"]').click(); true");
+  await wait(150);
+  ok(title() === "MOD LOADER" && !!$('#sList [data-mod="neverCaught"]'), "Mod Loader switches to Switches tab");
+  ev("document.querySelector('[data-mltab=\"mods\"]').click(); true");
+  await wait(200);
+  ok(title() === "MOD LOADER" && !listText().includes("Paste the code") && $('.phone') !== null, "back to Mods without a tab restore loop");
   ev("openMainMenu(); true");
   await wait(120);
   ev("window.MOD_LOADER.open('mods'); true");
   await wait(250);
-  ok(title() === "MOD LOADER" && listText().includes("Paste the code"), "returning to Mod Loader restores the Install tab");
+  ok(title() === "MOD LOADER" && !listText().includes("Paste the code"), "returning to Mod Loader opens the Mods tab and does not auto-click tabs");
   await clean();
 
   // ---------------------------------------------------------------- remember last position: leaderboard sort (click restore)

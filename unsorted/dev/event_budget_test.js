@@ -113,4 +113,17 @@ runPopupQueue.auto = true; w.notice("Arrested", "The police arrested you."); run
 ok(notices === 1, "an essential notice still shows over budget");
 clickOn("#menu"); w.notice("Gym", "You worked out."); ok(notices === 2, "a notice from a menu always shows");
 
+// priority system: low notes are logged even with budget room; high/critical cards show over budget
+ok(!!w.FL_EVENTS && ["critical", "high", "normal", "low", "silent"].every((l) => w.FL_EVENTS.LEVELS.includes(l)), "FL_EVENTS exposes the 5 priority levels");
+ok(w.FL_EVENTS.normalize({ level: "critical" }).rank > w.FL_EVENTS.normalize({ level: "high" }).rank && w.FL_EVENTS.normalize({ level: "normal" }).rank > w.FL_EVENTS.normalize({ level: "low" }).rank, "priority ranks are ordered");
+w.state.age++; clickOn("#ageBtn");
+const lg2 = logged.length; notices = 0;
+runPopupQueue.auto = true; w.notice("Celebrity World", "A minor name change on the front page."); runPopupQueue.auto = false; flush();
+ok(notices === 0 && logged.length === lg2 + 1, "low priority auto notice goes to the history log, not an event card");
+for (const c of flavor(5)) { runPopupQueue.auto = true; w.jCard({ card: c }); runPopupQueue.auto = false; close(); }
+clickOn("#ageBtn");
+runPopupQueue.auto = true; w.jCard({ card: { title: "Breakup", tag: "Love", lead: "You broke up.", buttons: 2 } }); runPopupQueue.auto = false;
+ok(evWrap.classList.contains("open"), "a major life event still shows over budget");
+close();
+
 console.log(fails ? `FALLAS: ${fails}` : "event_budget OK");

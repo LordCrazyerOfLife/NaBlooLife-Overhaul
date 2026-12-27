@@ -941,7 +941,7 @@
                     ),
                   );
             (d.money -= g),
-              (state.money += g),
+              (state.cash = (state.cash || 0) + g),
               chaChing(),
               say(`My ${n} gave me ${usd(g)}.`),
               m("Money!", `You asked your ${n} for some money and ${i} gave you ${usd(g)}!`, p, !0);
@@ -1118,7 +1118,7 @@
                 );
               const o = rint(5, 120),
                 s = clamp(Math.round(o / 1.4));
-              (state.money += o),
+              (state.cash = (state.cash || 0) + o),
                 (d.money = Math.max(0, d.money - o)),
                 chaChing(),
                 say(`I sold ${a.toLowerCase()} to my ${n} for ${usd(o)}.`),

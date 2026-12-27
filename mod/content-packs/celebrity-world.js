@@ -281,14 +281,61 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     } catch (e) { /* sin carreras creativas */ }
     return null;
   }
+  // Acting career (unsorted/acting.js) and Celebrity World share one fame value and industry.
+  function actingCareer() {
+    try {
+      if (typeof state === "undefined" || !state || !window.ACTING) return null;
+      const a = state.acting;
+      if (!a) return null;
+      const job = !!(state.job && state.job.acting);
+      const works = Array.isArray(a.films) && a.films.length > 0;
+      const awards = Array.isArray(a.awards) && a.awards.length > 0;
+      if (!job && !works && !awards) return null;
+      const art = state.art || {};
+      const fame = art.fameOn ? Math.max(0, Math.min(100, Math.round(Number(art.fame) || 0))) : 0;
+      return { id: "acting", ind: "film", fame, prof: state.gender === "f" ? "Actress" : "Actor" };
+    } catch (e) { return null; }
+  }
   function syncCareer() {
-    const p = P(), cc = creativeCareer();
-    if (!cc) return null;
+    const p = P(), ac = actingCareer(), cc = creativeCareer();
+    if (ac) {
+      if (!p.ind) p.ind = "film";
+      if (!p.prof || /^(actor|actress)$/i.test(p.prof) || p.ind === "film") p.prof = ac.prof;
+      if (ac.fame > (p.fame || 0)) p.fame = cl(ac.fame, 0, 100);
+      else if (typeof state !== "undefined" && state.art && state.art.fameOn && (p.fame || 0) > ac.fame) state.art.fame = cl(p.fame, 0, 100);
+      return ac;
+    }
+    if (!cc) {
+      // Other fame sources (books, celebrity activities) share the same fame meter too.
+      if (typeof state !== "undefined" && state && state.art && state.art.fameOn) {
+        const af = cl(Number(state.art.fame) || 0, 0, 100);
+        if (af > (p.fame || 0)) p.fame = af;
+      }
+      return null;
+    }
     if (!p.ind) p.ind = cc.ind;
     if (cc.id === "model") p.prof = MODEL_LEVEL[cc.level] || p.prof || "Model";
     else if (!p.prof) p.prof = indOf(cc.ind).profs[0];
     if (cc.fame > (p.fame || 0)) p.fame = cl(cc.fame, 0, 100);
     return cc;
+  }
+  // Called by acting.js whenever acting fame changes, so both screens show the same number immediately.
+  function syncActingFame() {
+    const p = P(), ac = actingCareer();
+    if (!ac) return null;
+    if (!p.ind) p.ind = "film";
+    if (!p.prof || /^(actor|actress)$/i.test(p.prof) || p.ind === "film") p.prof = ac.prof;
+    if (ac.fame > (p.fame || 0)) p.fame = cl(ac.fame, 0, 100);
+    else if (typeof state !== "undefined" && state.art && state.acting && state.art.fameOn && (p.fame || 0) > ac.fame) state.art.fame = cl(p.fame, 0, 100);
+    return p;
+  }
+  function pushActingFame(p) {
+    if (typeof state === "undefined" || !state || !state.art || !state.acting) return;
+    const active = !!(state.job && state.job.acting) || (Array.isArray(state.acting.films) && state.acting.films.length > 0);
+    if (!active) return;
+    const f = cl(p.fame || 0, 0, 100);
+    if (f >= 10) state.art.fameOn = true;
+    if (state.art.fameOn) state.art.fame = f;
   }
 
   // ---------------------------------------------------------------- nombres
@@ -1091,7 +1138,10 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     playerYear(y);
     try {
       const head = s.news[0];
-      notice("Celebrity World", `${nameOf(celeb(head.who[0])) || "The industry"}: ${head.head}`, null, false);
+      const line = `${nameOf(celeb(head.who[0])) || "The industry"}: ${head.head}`;
+      // A rotating front-page headline is background news, not a life event: keep it in the life log.
+      if (window.FL_EVENTS && typeof FL_EVENTS.logLow === "function") FL_EVENTS.logLow("Celebrity World", line);
+      else notice("Celebrity World", line, null, false);
     } catch (e) { /* sin titular */ }
   }
 
@@ -1131,6 +1181,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     return hit ? hit[2] : null;
   }
   function guessIndustry() {
+    if ((state.job && state.job.acting) || (state.acting && ((state.acting.films && state.acting.films.length) || (state.acting.awards && state.acting.awards.length)))) return "film";
     const job = playerJobText();
     if (playerSportJob()) return "sport";
     const hit = IND_JOB.find(([id, re]) => re.test(job));
@@ -1206,6 +1257,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         }
       }
     }
+    try { pushActingFame(p); } catch (e) { /* sin carrera de actor */ }
   }
 
   const rollPaparazzi = (y) => {
@@ -2028,6 +2080,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
           INDS.filter((i) => i.since <= y).map((i) => ROW("cj", i.id, i.icon, i.n, i.profs.slice(0, 3).join(" · "))).join("")) +
       (p.ind
         ? SEC("Work") +
+          (window.ACTING && state.acting && ((state.job && state.job.acting) || (state.acting.films && state.acting.films.length) || (state.acting.awards && state.acting.awards.length))
+            ? ROW("act", "open", "1f3ac", "Acting career", "Auditions, contracts, filmography") : "") +
           ROW("ca", "post", "1f4f1", "Post something", plats.length ? "Picks your newest platform · once a year" : "No platforms in this era") +
           ROW("ca", "interview", "1f3a4", "Do an interview", "Attention, some risk") +
           ROW("ca", "charity", "1f49d", "Charity appearance", "Reputation, slowly") +
@@ -2043,12 +2097,16 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     paintMe();
     bind("[data-cj]", (d) => {
       playerAction("enter", d.cj);
+      if (d.cj === "film" && window.ACTING && typeof ACTING.open === "function") { try { ACTING.open(); return; } catch (e) {} }
       careerScreen();
     });
     bind("[data-ca]", (d) => {
       const r = playerAction(d.ca);
       notice("Career", r.msg, null, r.ok);
       careerScreen();
+    });
+    bind("[data-act]", () => {
+      if (window.ACTING && typeof ACTING.open === "function") ACTING.open();
     });
     bind("[data-kn]", (d) => controDetail(d.kn));
   }
@@ -2381,7 +2439,8 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
 
   // ---------------------------------------------------------------- API
   window.FL_CELEB = {
-    open, ensure, tick, sim, state: S, player: P,
+    open, ensure, tick, sim, state: S, player: P, openCareer: careerScreen,
+    syncCareer, syncFame: syncActingFame,
     people, celeb, articles, article, outlets: outletsNow, platforms: platformsNow,
     newsScreen, articleScreen, starsScreen, starScreen, rumourScreen, controScreen, feudScreen,
     awardsScreen, prScreen, partyScreen, careerScreen, papScreen, photoScreen, photoDeal, paidShoot,

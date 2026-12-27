@@ -128,6 +128,7 @@
 
   // ---------------------------------------------------------------- pantalla del loader
   let origModSettings = null;
+  let opening = false;
 
   function modsScreen() {
     const user = window.FL_MODS_USER && FL_MODS_USER.list ? FL_MODS_USER.list() : [];
@@ -160,6 +161,14 @@
         )}</b><span>${on ? "Enabled" : "Disabled"}${m.desc ? ` · ${esc(m.desc)}` : ""}</span></div>${checkImg(on)}</div>`
       );
     }).join("");
+    const packs = window.CONTENT_PACKS && Array.isArray(window.CONTENT_PACKS.MODS) ? window.CONTENT_PACKS.MODS : [];
+    if (packs.length) {
+      html += `<div class="sec">Content Packs · ${packs.length}</div>`;
+      html += packs.map((m) => {
+        const on = window.CONTENT_PACKS.isOn ? window.CONTENT_PACKS.isOn(m) : true;
+        return `<div class="row" data-mlcp="${esc(m.id)}"><img src="${esc(m.icon || "ui/ws-content.png")}" style="object-fit:contain"><div class="t"><b>${esc(m.name || m.src)}</b><span>${on ? "Enabled" : "Disabled"}${m.desc ? ` · ${esc(m.desc)}` : ""}</span></div>${checkImg(on)}</div>`;
+      }).join("");
+    }
     html += `<div class="sec">Game Features</div>`;
     if (window.MOD_FLAGS) {
       FEATURES.forEach((f) => {
@@ -191,122 +200,142 @@
     );
   }
 
-  function bindTabs() {
+    function bindTabs() {
     sList.querySelectorAll("[data-mltab]").forEach((btn) => {
       btn.onclick = (e) => {
         e.stopPropagation();
-        typeof play === "function" && play("choice");
         openModLoader(btn.getAttribute("data-mltab"));
       };
     });
   }
 
-  function openModLoader(tab) {
-    tab = tab || "mods";
-    typeof play === "function" && play("choice");
-    const back = () =>
-      window.SETTINGS_UI && SETTINGS_UI.openSettings
-        ? SETTINGS_UI.openSettings()
-        : typeof openMainMenu === "function"
+  function openModLoader(tab, noSound) {
+    if (opening) return;
+    opening = true;
+    try {
+      if (typeof tab !== "string" || !tab) tab = "mods";
+      const switches = tab === "switches" && typeof origModSettings === "function";
+      // origModSettings() plays the click sound itself, so only sound non-switch screens here
+      if (!noSound && !switches && typeof play === "function") play("choice");
+      const back = () =>
+        typeof openMainMenu === "function"
           ? openMainMenu()
-          : screen.classList.remove("open");
-    if (tab === "switches" && typeof origModSettings === "function") {
-      origModSettings();
+          : window.SETTINGS_UI && SETTINGS_UI.openSettings
+            ? SETTINGS_UI.openSettings()
+            : screen.classList.remove("open");
+      if (switches) {
+        origModSettings();
+        sTitle.textContent = "MOD LOADER";
+        sSub.style.display = "none";
+        sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;";
+        sBack.onclick = back;
+        const self = sList.querySelector('[data-mod="modLoader"]');
+        if (self) self.remove();
+        sList.insertAdjacentHTML("afterbegin", tabBar("switches"));
+        bindTabs();
+        return;
+      }
+      screen.classList.add("open");
       sTitle.textContent = "MOD LOADER";
       sSub.style.display = "none";
       sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;";
       sBack.onclick = back;
-      const self = sList.querySelector('[data-mod="modLoader"]');
-      if (self) self.remove();
-      sList.insertAdjacentHTML("afterbegin", tabBar("switches"));
+      sList.innerHTML = tabBar(tab) + (tab === "install" ? installScreen() : modsScreen());
       bindTabs();
-      return;
-    }
-    screen.classList.add("open");
-    sTitle.textContent = "MOD LOADER";
-    sSub.style.display = "none";
-    sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "&larr;";
-    sBack.onclick = back;
-    sList.innerHTML = tabBar(tab) + (tab === "install" ? installScreen() : modsScreen());
-    bindTabs();
 
-    const click = (el, fn) =>
-      (el.onclick = (ev) => {
-        ev.stopPropagation();
-        typeof play === "function" && play("choice");
-        fn(ev);
-      });
+      const click = (el, fn) =>
+        (el.onclick = (ev) => {
+          ev.stopPropagation();
+          typeof play === "function" && play("choice");
+          fn(ev);
+        });
 
-    if (tab === "mods") {
-      // user mods: tap = on/off, × = remove
-      sList.querySelectorAll("[data-um]").forEach((el) => {
-        click(el, () => {
-          const id = el.getAttribute("data-um");
-          const m = (FL_MODS_USER.list() || []).find((x) => x.id === id);
-          if (!m) return;
-          FL_MODS_USER.setOn(id, m.enabled === false);
-          openModLoader("mods");
+      if (tab === "mods") {
+        // user mods: tap = on/off, × = remove
+        sList.querySelectorAll("[data-um]").forEach((el) => {
+          click(el, () => {
+            const id = el.getAttribute("data-um");
+            const m = (FL_MODS_USER.list() || []).find((x) => x.id === id);
+            if (!m) return;
+            FL_MODS_USER.setOn(id, m.enabled === false);
+            openModLoader("mods", true);
+          });
         });
-      });
-      sList.querySelectorAll("[data-umdel]").forEach((el) => {
-        click(el, () => {
-          FL_MODS_USER.remove(el.getAttribute("data-umdel"));
-          openModLoader("mods");
+        sList.querySelectorAll("[data-umdel]").forEach((el) => {
+          click(el, () => {
+            FL_MODS_USER.remove(el.getAttribute("data-umdel"));
+            openModLoader("mods", true);
+          });
         });
-      });
-      // game features (famous life, hair pack, family pack...)
-      sList.querySelectorAll("[data-feat]").forEach((el) => {
-        click(el, () => {
-          if (!window.MOD_FLAGS) return;
-          const f = FEATURES[+el.getAttribute("data-feat")];
-          if (!f) return;
-          const nowOn = !MOD_FLAGS.get(f.flags);
-          MOD_FLAGS.set(f.flags, nowOn);
-          openModLoader("mods");
-          if (typeof notice === "function")
-            notice(
-              nowOn ? "Feature Enabled" : "Feature Disabled",
-              nowOn
-                ? `${f.name} is on.`
-                : `${f.name} is off. New lives and the New Life screen use the new setting right away; characters already in a saved life can change on your next life or reload.`,
-              null,
-              !0,
-            );
+        // game features (famous life, hair pack, family pack...)
+        sList.querySelectorAll("[data-feat]").forEach((el) => {
+          click(el, () => {
+            if (!window.MOD_FLAGS) return;
+            const f = FEATURES[+el.getAttribute("data-feat")];
+            if (!f) return;
+            const nowOn = !MOD_FLAGS.get(f.flags);
+            MOD_FLAGS.set(f.flags, nowOn);
+            openModLoader("mods", true);
+            if (typeof notice === "function")
+              notice(
+                nowOn ? "Feature Enabled" : "Feature Disabled",
+                nowOn
+                  ? `${f.name} is on.`
+                  : `${f.name} is off. New lives and the New Life screen use the new setting right away; characters already in a saved life can change on your next life or reload.`,
+                null,
+                !0,
+              );
+          });
         });
-      });
-      // verified mods
-      sList.querySelectorAll("[data-ml]").forEach((el) => {
-        click(el, () => {
-          const m = MODS.find((x) => x.id === el.getAttribute("data-ml"));
-          if (!m) return;
-          const nowOn = !isOn(m);
-          toggle(m, nowOn);
-          openModLoader("mods");
-          if (typeof notice === "function")
-            notice(
-              nowOn ? "Mod Enabled" : "Mod Disabled",
-              nowOn
-                ? `${m.name || m.src} is on.`
-                : `${m.name || m.src} is off. Changes it already made to your life, save or things on screen may stay until you reload.`,
-              null,
-              !0,
-            );
+        // verified mods
+        sList.querySelectorAll("[data-ml]").forEach((el) => {
+          click(el, () => {
+            const m = MODS.find((x) => x.id === el.getAttribute("data-ml"));
+            if (!m) return;
+            const nowOn = !isOn(m);
+            toggle(m, nowOn);
+            openModLoader("mods", true);
+            if (typeof notice === "function")
+              notice(
+                nowOn ? "Mod Enabled" : "Mod Disabled",
+                nowOn
+                  ? `${m.name || m.src} is on.`
+                  : `${m.name || m.src} is off. Changes it already made to your life, save or things on screen may stay until you reload.`,
+                null,
+                !0,
+              );
+          });
         });
-      });
-    } else {
-      sList.querySelectorAll("[data-mw]").forEach((el) => {
-        click(el, () => {
-          const k = el.getAttribute("data-mw");
-          if (!window.FL_MODS_USER) return;
-          if (k === "add-code" && FL_MODS_USER.addCode) return FL_MODS_USER.addCode();
-          if (k === "add-url" && FL_MODS_USER.addUrl) return FL_MODS_USER.addUrl();
-          if (k === "add-file" && FL_MODS_USER.addFile) return FL_MODS_USER.addFile();
-          if (k === "open-sources" && window.MOD_SOURCES && MOD_SOURCES.open) return MOD_SOURCES.open();
+        // content packs (same list as the old standalone screen, now inside the Mod Loader)
+        sList.querySelectorAll("[data-mlcp]").forEach((el) => {
+          click(el, () => {
+            const cp = window.CONTENT_PACKS;
+            if (!cp || typeof cp.toggle !== "function") return;
+            const m = (cp.MODS || []).find((x) => x.id === el.getAttribute("data-mlcp"));
+            if (!m) return;
+            const nowOn = !cp.isOn(m);
+            cp.toggle(m, nowOn);
+            openModLoader("mods", true);
+          });
         });
-      });
+      } else {
+        sList.querySelectorAll("[data-mw]").forEach((el) => {
+          click(el, () => {
+            const k = el.getAttribute("data-mw");
+            if (!window.FL_MODS_USER) return;
+            if (k === "add-code" && FL_MODS_USER.addCode) return FL_MODS_USER.addCode();
+            if (k === "add-url" && FL_MODS_USER.addUrl) return FL_MODS_USER.addUrl();
+            if (k === "add-file" && FL_MODS_USER.addFile) return FL_MODS_USER.addFile();
+            if (k === "open-sources" && window.MOD_SOURCES && MOD_SOURCES.open) return MOD_SOURCES.open();
+          });
+        });
+      }
+      sList.scrollTop = 0;
+    } finally {
+      opening = false;
     }
-    sList.scrollTop = 0;
   }
+
 
   // ---------------------------------------------------------------- menú principal + arranque
   let hooked = false;

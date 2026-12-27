@@ -157,7 +157,7 @@
       id: "celebrity-world",
       name: "Celebrity World",
       icon: "emoji/1f31f.png",
-      src: "../mod/content-packs/celebrity-world.js?v=4",
+      src: "../mod/content-packs/celebrity-world.js?v=5",
       desc: "A living entertainment industry from 1800 to today. More than a hundred simulated celebrities in music, film, fashion, sport, creators, business, comedy, journalism and food: they age, release projects, win awards, date, marry, break up, feud, retire and come back. Paparazzi, photo agencies and press outlets (fictional, with real founding eras) chase them; rumours carry a status that moves between unverified, disputed, substantiated and debunked; controversies bring sponsorships, apologies and slow recovery; social platforms arrive with their era; awards seasons, red carpets, diss tracks, leaks, viral moments, private parties and fanbase wars run on their own. Read the news archive, meet famous people, attend galas, hire a press office (publicist, manager, crisis consultant, lawyer), issue statements, sue over privacy, or go into show business yourself and build fame across regions.",
     },
     {
@@ -398,7 +398,7 @@
       id: "game-features-v2",
       name: "Game Features v2",
       icon: "emoji/1f91d.png",
-      src: "../mod/content-packs/game-features-v2.js?v=6",
+      src: "../mod/content-packs/game-features-v2.js?v=7",
       desc: "Nine life additions in one pack. Exes: call, gift or have a booty call, with consequences (your partner can find out, and there is a pregnancy risk), and rekindle old relationships. Make Friends at school and after work. Email your family and get contextual replies. Celebrity Life in Activities: write a book (from age 10), TV interviews, commercials and photoshoots, with pay that follows your fame. Currency Exchange in Activities. Visit a Country in Activities: travel abroad for a while without moving, with time off depending on your job. A 2020-2022 pandemic with lockdowns, virtual classes, remote work and closed venues. Armed self-defense when you carry a firearm and get attacked. Country-based skin, eye and hair looks (better with Demographics on).",
     },
     {
@@ -694,7 +694,7 @@
       id: "smart-ui",
       name: "Smart UI (Search, Memory & Bulk Actions)",
       icon: "ui/ws-browse.png",
-      src: "../mod/content-packs/smart-ui.js?v=2",
+      src: "../mod/content-packs/smart-ui.js?v=3",
       desc: "Global search from any screen (Ctrl+K or the small magnifier), remembers the scroll, tab and filters of each screen, and selects several vehicles, properties, paintings or heirlooms at once to sell or manage them with confirmation.",
     },
   ];
@@ -791,6 +791,8 @@
 
   // ---------------------------------------------------------------- pantalla del loader (standalone, no toca el Workshop)
   function openModLoader() {
+    // When the unified Mod Loader is present, Content Packs live in its Mods tab.
+    if (window.MOD_LOADER && typeof window.MOD_LOADER.open === "function") return window.MOD_LOADER.open("mods");
     typeof play === "function" && play("choice");
     sList.innerHTML = "";
     (sTitle.textContent = "CONTENT PACKS"), (sSub.style.display = "none");
@@ -842,7 +844,8 @@
     openMainMenu = function () {
       const r = orig.apply(this, arguments);
       try {
-        MOD_SWITCH.menuRow("cpRow", 2, "Content Packs", "Careers, events and extra content", openModLoader, "ui/ws-content.png");
+        // The Mod Loader's Mods tab already lists every content pack; only keep a separate row as a fallback.
+        if (!window.MOD_LOADER) MOD_SWITCH.menuRow("cpRow", 2, "Content Packs", "Careers, events and extra content", openModLoader, "ui/ws-content.png");
       } catch (e) {
         console.warn("[content-packs] menu", e);
       }

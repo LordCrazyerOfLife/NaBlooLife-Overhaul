@@ -202,7 +202,6 @@
   const CTRL_SEL = [
     ".fb-tabs button[data-tab]",
     ".ka-tabs button[data-kg]",
-    "[data-mltab]",
     ".lb-sort a[data-lb]",
     ".cm-sort a[data-cs]",
     "b[data-f]",
