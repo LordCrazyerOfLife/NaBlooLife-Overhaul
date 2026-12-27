@@ -284,9 +284,16 @@
       id: "movie-director",
       name: "Movie Director",
       icon: "emoji/1f3ac.png",
-      src: "../mod/content-packs/director.js?v=16",
-      deps: ["../mod/content-packs/director-data.js?v=2"],
+      src: "../mod/content-packs/director.js?v=17",
+      deps: ["../mod/content-packs/director-data.js?v=3", "../mod/content-packs/director-events-more.js?v=1"],
       desc: "Special Careers, Movie Director (18+). Write, finance, cast, shoot and release your own films. Pick genre, theme, plot twist and story; fix script problems; get a studio like Sony or Warner to fund and publicize you (or pay for it yourself); hire real actors who age with the years; survive casting, direction and budget problems; then watch Rotten Tomatoes, IMDb, Metacritic, Letterboxd, CinemaScore and the box office rate you. Viral combos, awards, sequels and a rank from Film Student to Hollywood Legend.",
+    },
+    {
+      id: "production-company",
+      name: "Production Company",
+      icon: "emoji/1f3ac.png",
+      src: "../mod/content-packs/production-company.js?v=3",
+      desc: "Occupation > Special Careers: run your own production company. Found a studio, greenlight films, series, limited series and streaming movies, hire staff, make financing and distribution deals, handle casting, production, investor and release events, and grow from Independent Studio to Major Production Company. You can produce without starring or play the lead yourself.",
     },
     {
       id: "my-cartel",
@@ -299,7 +306,7 @@
       id: "money-laundering",
       name: "Money Laundering",
       icon: "emoji/1f9fc.png",
-      src: "../mod/content-packs/laundering.js?v=4",
+      src: "../mod/content-packs/laundering.js?v=6",
       desc: "Dirty money is not spendable money. Proceeds from stolen art, fences and cartel business go to a dirty pool, and you launder them in Crime, Money Laundering through fronts: car wash, laundromat, bar, construction firm, casino, offshore shell company and a crypto mixer, each with its own cut, yearly capacity and audit risk. A legit special career can also front for you. Every dirty payment leaves a paper trail, and investigators may reopen old cases years later. If you switch it off, money already in the dirty pool stays there.",
     },
     {

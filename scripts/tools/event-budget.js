@@ -80,13 +80,31 @@
     const auto = S.cur !== undefined ? S.cur : isAuto();
     if (!s || s.dead || !auto) return true;
     const info = cardInfo(ev);
-    if (/^death$/i.test(info.title) || ev.classList.contains("death18")) return true;
+    const text = info.title + " " + info.tag + " " + info.lead;
+    if (/^death$/i.test(info.title) || ev.classList.contains("death18")) {
+      try {
+        window.Engine && Engine.Year && Engine.Year.claimText(text, { essential: true, title: info.title });
+      } catch {}
+      return true;
+    }
     const b = budget();
     if (!b) return true;
     const essential = ESSENTIAL.test(info.title + " " + info.tag);
+    // [Year Engine] an incompatible non-essential event does not show in the same year
+    let blocked = false;
+    try {
+      blocked = !essential && info.btns.length > 1 && window.Engine && Engine.Year && Engine.Year.blocks && Engine.Year.blocks(text);
+    } catch {}
+    if (blocked) {
+      S.dropped.push([s.age, info.title]);
+      return false;
+    }
     if (b.n < b.max || (essential && info.btns.length > 1)) {
       b.n++;
       S.shown.push([s.age, info.title]);
+      try {
+        window.Engine && Engine.Year && Engine.Year.claimText(text, { essential, title: info.title });
+      } catch {}
       return true;
     }
     if (info.btns.length <= 1) {

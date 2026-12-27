@@ -1030,39 +1030,414 @@
         relAge = (e) => state.age + e.ageOffset,
         EXT_KINDS = ["grandparent", "auntuncle", "cousin", "cousinkid"],
         famOn = (e) => !EXT_KINDS.includes(e.kind) || !!mods.extFamily,
-        famMember = (e, t, a, o) => {
+        FAMILY_GEN = 3;
+      let famSeq = 0;
+      const famFid = (kind) =>
+          `f${String(kind || "r").slice(0, 2)}${Date.now().toString(36)}${(++famSeq).toString(36)}${Math.floor(Math.random() * 46656).toString(36)}`,
+        famMember = (e, t, a, o, branch, parentId) => {
           const n = Math.max(0, a);
-          return {
+          const m = {
             kind: e,
             g: t,
             first: uname(t),
-            last: o,
-            ageOffset: a,
+            last: o || SURNAME,
+            ageOffset: Math.round(a),
             look: randomLook(t, n),
             rel: rint(55, 90),
+            fid: famFid(e),
           };
+          if (branch) m.branch = branch;
+          if (parentId) m.parentId = parentId;
+          return m;
+        },
+        famMaternalLast = () => {
+          const fam = Array.isArray(state.family) ? state.family : [];
+          const gp = fam.find((x) => x.kind === "grandparent" && x.branch === "maternal" && x.last && x.last !== SURNAME);
+          if (gp) return gp.last;
+          const other = fam.find((x) => x.kind === "grandparent" && x.last && x.last !== SURNAME);
+          if (other) return other.last;
+          return any(LAST.filter((l) => l !== SURNAME)) || "Smith";
+        },
+        famAddAunt = (fam, branch, last, maternalLast) => {
+          const base = Math.max(0, Number(state.age) || 0);
+          const target = base <= 20 ? rint(24, 44) : Math.min(78, base + rint(8, 24));
+          const m = famMember("auntuncle", Math.random() < 0.5 ? "m" : "f", target - base, last || (branch === "paternal" ? SURNAME : maternalLast), branch);
+          m.rel = rint(50, 82);
+          fam.push(m);
+          return m;
+        },
+        famAddCousin = (fam, parent) => {
+          const base = Math.max(0, Number(state.age) || 0);
+          const parentAge = parent ? base + parent.ageOffset : base + 30;
+          const maxAge = Math.max(0, Math.min(45, parentAge - 16));
+          let target = Math.max(0, Math.min(maxAge, base + rint(-6, 8)));
+          const m = famMember("cousin", Math.random() < 0.5 ? "m" : "f", target - base, parent ? parent.last : famMaternalLast(), parent ? parent.branch : undefined, parent ? parent.fid : undefined);
+          m.rel = rint(45, 80);
+          fam.push(m);
+          return m;
+        },
+        famAddGP = (fam, g, branch, last) => {
+          const base = Math.max(0, Number(state.age) || 0);
+          let target = base <= 40 ? rint(45, 68) : Math.min(108, base + rint(18, 32));
+          const m = famMember("grandparent", g, target - base, last, branch);
+          m.rel = rint(60, 86);
+          if (target >= 88 && base >= 55) {
+            m.dead = true;
+            m.diedAt = Math.max(0, base - rint(0, 4));
+            m.diedAge = Math.max(1, target - rint(0, 4));
+          }
+          fam.push(m);
+          return m;
+        },
+        seedFamily = () => {
+          const fam = [];
+          const mat = any(LAST.filter((l) => l !== SURNAME)) || ulast() || "Smith";
+          const base = Math.max(0, Number(state.age) || 0);
+          const gpAge = () => (base <= 40 ? rint(45, 68) : Math.min(90, base + rint(18, 32))) - base;
+          // both sets of grandparents: paternal share SURNAME, maternal share the mother's maiden name
+          fam.push(famMember("grandparent", "m", gpAge(), SURNAME, "paternal"));
+          fam.push(famMember("grandparent", "f", gpAge(), SURNAME, "paternal"));
+          fam.push(famMember("grandparent", "m", gpAge(), mat, "maternal"));
+          fam.push(famMember("grandparent", "f", gpAge(), mat, "maternal"));
+          // siblings share your surname
+          for (let i = 0, n = rint(0, 3); i < n; i++) {
+            let off = rint(-8, 8);
+            if (off === 0) off = 2;
+            fam.push(famMember("sibling", Math.random() < 0.5 ? "m" : "f", off, SURNAME));
+          }
+          // aunts and uncles belong to one branch and carry that branch's surname
+          const aunts = [];
+          const aunties = rint(2, 4);
+          for (let i = 0; i < aunties; i++) {
+            const branch = aunties === 1 ? "paternal" : i % 2 ? "maternal" : "paternal";
+            aunts.push(famAddAunt(fam, branch, branch === "paternal" ? SURNAME : mat, mat));
+          }
+          // cousins are linked to one of your aunts or uncles
+          const cousins = rint(1, 4);
+          for (let i = 0; i < cousins; i++) {
+            famAddCousin(fam, aunts[i % aunts.length]);
+          }
+          flFamStruct(fam);
+          return fam;
+        },
+        familyEnsure = () => {
+          if (typeof state === "undefined" || !state || state.dead) return false;
+          const changed = false;
+          state.family = Array.isArray(state.family) ? state.family : [];
+          const fam = state.family;
+          if (!fam.length) {
+            state.family = seedFamily();
+            state.familyVer = FAMILY_GEN;
+            try {
+              renderStats();
+            } catch {}
+            try {
+              window.blSaveLife && window.blSaveLife();
+            } catch {}
+            return true;
+          }
+          if ((Number(state.familyVer) || 0) >= FAMILY_GEN) {
+            // [Family v3] keep real links current when new relatives were added after the migration
+            const fixed = flFamStruct(fam);
+            if (fixed) {
+              try {
+                renderStats();
+              } catch {}
+              try {
+                window.blSaveLife && window.blSaveLife();
+              } catch {}
+            }
+            return fixed;
+          }
+          // Family Migration: repair old saves without resurrecting anyone who died.
+          for (const m of fam) {
+            if (m && !m.fid) m.fid = famFid(m.kind);
+          }
+          const mat = famMaternalLast();
+          // grandparents: assign branch and coherent surnames, add missing slots
+          const gps = fam.filter((x) => x.kind === "grandparent");
+          for (const gp of gps) {
+            if (!gp.branch) gp.branch = gp.last === SURNAME ? "paternal" : "maternal";
+            const wantLast = gp.branch === "paternal" ? SURNAME : mat;
+            if (!gp.last) gp.last = wantLast;
+            else if (gp.branch === "maternal" && gp.last === SURNAME) gp.last = mat;
+          }
+          for (const branch of ["paternal", "maternal"]) {
+            const wantLast = branch === "paternal" ? SURNAME : mat;
+            for (const g of ["m", "f"]) {
+              if (!gps.some((x) => x.branch === branch && (x.g || x.gender) === g)) {
+                const m = famAddGP(fam, g, branch, wantLast);
+                gps.push(m);
+              }
+            }
+          }
+          // aunts and uncles: coherent surnames and at least one per branch
+          const aunts = fam.filter((x) => x.kind === "auntuncle");
+          for (const a of aunts) {
+            if (!a.branch) a.branch = a.last === SURNAME ? "paternal" : "maternal";
+            const wantLast = a.branch === "paternal" ? SURNAME : mat;
+            a.last = wantLast;
+          }
+          for (const branch of ["paternal", "maternal"]) {
+            if (!aunts.some((x) => x.branch === branch)) {
+              const m = famAddAunt(fam, branch, branch === "paternal" ? SURNAME : mat, mat);
+              aunts.push(m);
+            }
+          }
+          // cousins: linked to an aunt or uncle, coherent surname, at least two when family exists
+          const cousins = fam.filter((x) => x.kind === "cousin" || x.kind === "cousinkid");
+          for (const c of cousins) {
+            let p = aunts.find((x) => x.fid === c.parentId);
+            if (!p) {
+              const same = aunts.filter((x) => !c.branch || x.branch === c.branch);
+              p = same.length ? any(same) : aunts.length ? any(aunts) : null;
+              if (p) c.parentId = p.fid;
+            }
+            if (p) {
+              c.branch = p.branch;
+              c.last = p.last;
+              if (!c.parentId) c.parentId = p.fid;
+            }
+          }
+          const needCousins = Math.max(0, 2 - cousins.length);
+          for (let i = 0; i < needCousins && aunts.length; i++) {
+            const m = famAddCousin(fam, aunts[i % aunts.length]);
+            cousins.push(m);
+          }
+          // [Family v3] build real parent/sibling/child links and relation types
+          flFamStruct(fam);
+          state.familyVer = FAMILY_GEN;
+          try {
+            renderStats();
+          } catch {}
+          try {
+            window.blSaveLife && window.blSaveLife();
+          } catch {}
+          return true;
         };
-      state.family = [
-        // [fix] always create both sets of grandparents, so switching to a parent keeps a real family
-        ...Array.from({ length: 4 }, (e, t) =>
-          famMember(
-            "grandparent",
-            t % 2 ? "f" : "m",
-            rint(48, 72),
-            t < 2 ? SURNAME : any(LAST.filter((l) => l !== SURNAME)) || ulast(),
-          ),
-        ),
-        ...Array.from({ length: rint(0, 3) }, () => {
-          let e = rint(-8, 8);
-          return 0 === e && (e = 2), famMember("sibling", Math.random() < 0.5 ? "m" : "f", e, SURNAME);
-        }),
-        ...Array.from({ length: rint(1, 4) }, () =>
-          famMember("auntuncle", Math.random() < 0.5 ? "m" : "f", rint(22, 42), any(LAST)),
-        ),
-        ...Array.from({ length: rint(0, 4) }, () =>
-          famMember("cousin", Math.random() < 0.5 ? "m" : "f", rint(-5, 6), any(LAST)),
-        ),
-      ];
+      // [Family v3] the tree is built from real ids and links, not from guessed surnames.
+      function flFamLinkClass(kind, m) {
+        const k = String(kind || (m && m.kind) || "");
+        if (m && m.adopted) return "adoptive";
+        if (m && (m.link === "in-law" || m.inLaw)) return "in-law";
+        if (/^adopt/i.test(k)) return "adoptive";
+        if (/in-?law/i.test(k)) return "in-law";
+        if (/^(ex)?step/i.test(k)) return "step";
+        if (/^half/i.test(k)) return "half";
+        return "blood";
+      }
+      function flFamGen(kind) {
+        if (kind === "grandparent") return 2;
+        if (kind === "auntuncle" || kind === "parent" || kind === "stepparent" || kind === "exstepparent") return 1;
+        if (kind === "child" || kind === "nibling" || kind === "cousinkid") return -1;
+        return 0;
+      }
+      function flFamSet(obj, key, list, box) {
+        const before = Array.isArray(obj[key]) ? obj[key].join("|") : "";
+        const next = [];
+        for (const x of list) if (x && !next.includes(x)) next.push(x);
+        obj[key] = next;
+        if (before !== next.join("|")) box.changed = true;
+      }
+      function flFamStruct(famRaw) {
+        const fam = Array.isArray(famRaw) ? famRaw : [];
+        const box = { changed: false };
+        const map = new Map();
+        for (const m of fam) {
+          if (!m || typeof m !== "object") continue;
+          const before = [m.fid, m.link, m.gen, m.branch, m.parentId].join("|");
+          if (!m.fid) m.fid = famFid(m.kind);
+          if (!m.link || m.link === "blood") m.link = flFamLinkClass(m.kind, m);
+          if (m.gen == null) m.gen = flFamGen(m.kind);
+          if (m.kind === "grandparent" && !m.branch) m.branch = m.last === SURNAME ? "paternal" : "maternal";
+          if (m.kind === "auntuncle" && !m.branch) m.branch = m.last === SURNAME ? "paternal" : "maternal";
+          map.set(m.fid, m);
+          if (before !== [m.fid, m.link, m.gen, m.branch, m.parentId].join("|")) box.changed = true;
+        }
+        const parents = Array.isArray(state.parents) ? state.parents : [];
+        const mat = famMaternalLast();
+        for (const p of parents) {
+          if (!p || typeof p !== "object") continue;
+          const before = [p.fid, p.link, p.branch, p.last].join("|");
+          if (!p.fid) p.fid = famFid("parent");
+          if (!p.link) p.link = flFamLinkClass(p.kind || "", p);
+          if (!p.branch) p.branch = p.role === "Mother" ? "maternal" : "paternal";
+          if (p.branch === "maternal") {
+            if (!p.maiden) p.maiden = mat;
+            if (!p.last || p.last === SURNAME) p.last = p.maiden;
+          } else if (!p.last) p.last = SURNAME;
+          if (p.gen == null) p.gen = 1;
+          map.set(p.fid, p);
+          if (before !== [p.fid, p.link, p.branch, p.last].join("|")) box.changed = true;
+        }
+        if (!state.fid) {
+          state.fid = state.lifeId || famFid("player");
+          box.changed = true;
+        }
+        const playerId = state.fid;
+        const gps = fam.filter((m) => m.kind === "grandparent");
+        const gpOf = (branch, g) => gps.find((m) => m.branch === branch && (m.g || m.gender) === g) || null;
+        const dad = parents.find((p) => p.role === "Father") || null;
+        const mom = parents.find((p) => p.role === "Mother") || null;
+        const sideOf = { paternal: dad, maternal: mom };
+        // parents are children of their own branch's grandparents
+        for (const p of parents) {
+          const branch = p.branch === "maternal" ? "maternal" : "paternal";
+          const gpm = gpOf(branch, "m"), gpf = gpOf(branch, "f");
+          flFamSet(p, "parents", [gpm && gpm.fid, gpf && gpf.fid], box);
+          if (gpm) flFamSet(gpm, "children", [...(gpm.children || []), p.fid], box);
+          if (gpf) flFamSet(gpf, "children", [...(gpf.children || []), p.fid], box);
+        }
+        // siblings share the player's parents
+        const sibs = fam.filter((m) => m.kind === "sibling" || m.kind === "halfsibling" || /^(ex)?step/i.test(m.kind || ""));
+        const fullSibs = sibs.filter((s) => s.kind === "sibling" || s.kind === "halfsibling");
+        for (const s of sibs) {
+          if (/^(ex)?step/i.test(s.kind || "")) {
+            if (!s.branch) s.branch = s.last === SURNAME ? "paternal" : "maternal";
+          } else {
+            flFamSet(s, "parents", [dad && dad.fid, mom && mom.fid], box);
+          }
+        }
+        for (const p of [dad, mom]) {
+          if (p) flFamSet(p, "children", [playerId, ...fullSibs.map((s) => s.fid)], box);
+        }
+        for (const s of sibs) {
+          const same = /^(ex)?step/i.test(s.kind || "")
+            ? sibs.filter((x) => x !== s && /^(ex)?step/i.test(x.kind || "") && x.branch === s.branch)
+            : fullSibs.filter((x) => x !== s);
+          flFamSet(s, "siblings", same.map((x) => x.fid), box);
+        }
+        // aunts/uncles are children of their branch's grandparents and siblings of that parent
+        const aunts = fam.filter((m) => m.kind === "auntuncle");
+        for (const a of aunts) {
+          const branch = a.branch === "maternal" ? "maternal" : "paternal";
+          const gpm = gpOf(branch, "m"), gpf = gpOf(branch, "f");
+          flFamSet(a, "parents", [gpm && gpm.fid, gpf && gpf.fid], box);
+          if (gpm) flFamSet(gpm, "children", [...(gpm.children || []), a.fid], box);
+          if (gpf) flFamSet(gpf, "children", [...(gpf.children || []), a.fid], box);
+          const side = sideOf[branch];
+          flFamSet(a, "siblings", [...aunts.filter((x) => x.branch === branch && x !== a).map((x) => x.fid), side && side.fid], box);
+        }
+        for (const p of parents) {
+          const branch = p.branch === "maternal" ? "maternal" : "paternal";
+          flFamSet(p, "siblings", aunts.filter((x) => x.branch === branch).map((x) => x.fid), box);
+        }
+        // cousins hang from one real aunt/uncle and share that branch
+        const cousins = fam.filter((m) => m.kind === "cousin" || m.kind === "cousinkid");
+        for (const c of cousins) {
+          let parent = map.get(c.parentId);
+          if (!parent || parent.kind !== "auntuncle") {
+            parent =
+              aunts.find((x) => x.fid === c.parentId) ||
+              aunts.find((x) => (!c.branch || x.branch === c.branch) && (!c.last || x.last === c.last)) ||
+              aunts.find((x) => !c.branch || x.branch === c.branch) ||
+              aunts[0] || null;
+            if (parent) { c.parentId = parent.fid; box.changed = true; }
+          }
+          if (!parent) continue;
+          if (!c.parentId) { c.parentId = parent.fid; box.changed = true; }
+          if (c.branch !== parent.branch) { c.branch = parent.branch; box.changed = true; }
+          if (c.last !== parent.last) { c.last = parent.last; box.changed = true; }
+          if (c.kind === "cousin") {
+            flFamSet(c, "parents", [parent.fid], box);
+            flFamSet(parent, "children", [...(parent.children || []), c.fid], box);
+          }
+        }
+        const fullCousins = cousins.filter((c) => c.kind === "cousin");
+        for (const c of fullCousins) {
+          flFamSet(c, "siblings", fullCousins.filter((x) => x !== c && x.parentId === c.parentId).map((x) => x.fid), box);
+        }
+        // nieces/nephews hang from a sibling
+        const niblings = fam.filter((m) => m.kind === "nibling");
+        for (const n of niblings) {
+          let parent = map.get(n.parentId);
+          if (!parent || !/sibling|step/i.test(parent.kind || "")) {
+            parent = sibs.find((s) => s.fid === n.parentId) || fullSibs.find((s) => (s.g || "m") === "f") || fullSibs[0] || sibs[0] || null;
+            if (parent) { n.parentId = parent.fid; box.changed = true; }
+          }
+          if (!parent) continue;
+          flFamSet(n, "parents", [parent.fid], box);
+          flFamSet(parent, "children", [...(parent.children || []), n.fid], box);
+        }
+        // children hang from the player (and spouse when the link is biological)
+        const kids = fam.filter((m) => m.kind === "child");
+        for (const k of kids) {
+          if (!k.link) k.link = flFamLinkClass(k.kind, k);
+          const ps = [playerId];
+          if (state.spouse && typeof state.spouse === "object" && k.link !== "adoptive" && k.link !== "step") {
+            if (!state.spouse.fid) state.spouse.fid = famFid("spouse");
+            ps.push(state.spouse.fid);
+          }
+          flFamSet(k, "parents", ps, box);
+          flFamSet(k, "siblings", kids.filter((x) => x !== k).map((x) => x.fid), box);
+        }
+        return box.changed;
+      }
+      state.family = seedFamily();
+      state.familyVer = FAMILY_GEN;
+      window.FAMILY_ENSURE = () => {
+        try {
+          familyEnsure();
+        } catch (e) {
+          console.warn("[family] migration", e);
+        }
+      };
+      window.FL_FAMILY = {
+        version: FAMILY_GEN,
+        ensure: familyEnsure,
+        deathChance: (age) => relDeathChance(age),
+        links: () => flFamStruct(Array.isArray(state.family) ? state.family : []),
+        members: () =>
+          (state.family || []).map((m) => ({
+            fid: m.fid,
+            kind: m.kind,
+            link: m.link,
+            gen: m.gen,
+            parents: (m.parents || []).slice(),
+            siblings: (m.siblings || []).slice(),
+            children: (m.children || []).slice(),
+            parentId: m.parentId || null,
+            branch: m.branch || null,
+            dead: !!m.dead,
+          })),
+      };
+      // [Engine.Systems] FamilySystem: one explicit interface for the rest of the engine
+      try {
+        if (window.Engine && Engine.Systems && typeof Engine.Systems.register === "function" && !Engine.Systems.has("family")) {
+          Engine.Systems.register("family", {
+            version: String(FAMILY_GEN),
+            api: Object.freeze({
+              ensure: () => familyEnsure(),
+              members: () => window.FL_FAMILY.members(),
+              links: () => window.FL_FAMILY.links(),
+              deathChance: (age) => relDeathChance(age),
+            }),
+            install() {},
+            start() {
+              try {
+                familyEnsure();
+              } catch (e) {
+                console.warn("[family] system start", e);
+              }
+            },
+            stop() {},
+            dispose() {},
+          });
+        }
+      } catch {}
+      window.addEventListener("bl-life-ready", () => setTimeout(window.FAMILY_ENSURE, 0));
+      setTimeout(() => {
+        window.FAMILY_ENSURE();
+        if (typeof window.openMainMenu === "function" && !window.openMainMenu.__famWrapped) {
+          const orig = window.openMainMenu;
+          window.openMainMenu = function () {
+            const r = orig.apply(this, arguments);
+            window.FAMILY_ENSURE();
+            return r;
+          };
+          window.openMainMenu.__famWrapped = true;
+        }
+      }, 0);
       const BIRTH_STORIES = [
         "I was the result of a random Tinder hookup.",
         "I was conceived on a family vacation.",
@@ -1130,16 +1505,18 @@
                 : relLabel(e)[0].toUpperCase() + relLabel(e).slice(1),
         relDeathChance = (e) =>
           e < 40
-            ? 0.001
+            ? 0.0008
             : e < 60
-              ? 0.004
+              ? 0.003 + 0.0001 * (e - 40)
               : e < 75
-                ? 0.02 + 0.004 * (e - 60)
+                ? 0.008 + 0.002 * (e - 60)
                 : e < 90
-                  ? 0.08 + 0.012 * (e - 75)
+                  ? 0.04 + 0.008 * (e - 75)
                   : e < 105
-                    ? 0.4
-                    : 1,
+                    ? 0.16 + 0.025 * (e - 90)
+                    : e < 115
+                      ? 0.54 + 0.04 * (e - 105)
+                      : 1,
         // [fix] natural deaths never go through the odds hook (Mod Menu > Odds).
         // With "Boost" or "Always pass" on, a 0.4% death chance became 100% and the
         // whole family died in the same year. Deaths are the one roll luck must not touch.
@@ -1155,7 +1532,11 @@
               look: randomLook(a, 0),
               rel: rint(60, 85),
               announced: !0,
+              fid: famFid(e),
+              link: flFamLinkClass(e),
+              gen: flFamGen(e),
             };
+          if (state.fid) o.parents = [state.fid];
           return state.family.push(o), o;
         },
         deathQueue = [],

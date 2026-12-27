@@ -1587,6 +1587,8 @@
           const e = log.innerHTML;
           let t = 0;
           for (let a = Math.max(0, e.length - 4e3); a < e.length; a++) t = (31 * t + e.charCodeAt(a)) | 0;
+          const famSig = (state.family || []).reduce((n, f) => n + (f && f.dead ? 7 : 0) + (f && Number(f.rel) || 0), 0);
+          const acctSig = (state.bankAccts || []).reduce((n, a) => n + (a && (Number(a.bal) || Number(a.balance) || 0)), 0);
           return [
             state.lifeId,
             e.length,
@@ -1602,6 +1604,13 @@
             (state.medals || []).length,
             state.first,
             state.country,
+            // [Save Manager] more relevant fields so a real change is not mistaken for a repeat
+            Number(state.cash) || 0,
+            state.launder ? Number(state.launder.dirty) || 0 : 0,
+            famSig,
+            acctSig,
+            (state.cars || []).length,
+            (state.spouse ? (state.spouse.first || "") + ":" + (state.spouse.dead ? 1 : 0) : ""),
           ].join("|");
         },
         lastSig = {};
@@ -1648,7 +1657,7 @@
         };
         return JSON.stringify(walk(root));
       };
-      function saveLife() {
+      function saveLifeCore(force) {
         // [fix] state.lifeId is the real marker of a live life. lifeLive used to block saves
         // if an earlier restore failed halfway; a loaded life must still be saveable.
         if (!state.lifeId || window.blTabInactive || (window.blAccount && window.blAccount.locked)) {
@@ -1660,17 +1669,27 @@
           window.FL_SAVE_ERROR_MSG = "";
           return Promise.resolve(!1);
         }
+        const t0 = window.Engine && Engine.Storage ? Engine.Storage.now() : 0;
         return (saving = (saving || Promise.resolve())
           .then(() => {
+            try { window.Engine && Engine.Events && Engine.Events.emit("save:before", { id: state.lifeId, age: state.age }); } catch {}
             const e = lifeSig(),
               t = livesIndex().find((e) => e.id === state.lifeId),
               a = lifeSummary(),
               stamp = Date.now();
+            // [Save Manager] skip serialization and the write when nothing relevant changed
+            if (!force && lastSig[state.lifeId] === e && t && t.savedAt) {
+              window.FL_SAVE_ERROR = null;
+              window.FL_SAVE_ERROR_MSG = "";
+              try { window.Engine && Engine.Storage && Engine.Storage.noteSkipped(); } catch {}
+              return !0;
+            }
             lastSig[state.lifeId] === e && t && t.savedAt && (a.savedAt = t.savedAt);
             if (!a.savedAt) a.savedAt = stamp;
-            lastSig[state.lifeId] = e;
+            const schema = window.Engine && Engine.Storage ? Engine.Storage.SCHEMA : 1;
             const o = {
               id: state.lifeId,
+              schema,
               state: lifeCopy(state),
               log: log.innerHTML,
               mods: { ...mods },
@@ -1687,6 +1706,7 @@
                 "bitlifepp-last-save",
                 backupJson({
                   id: o.id,
+                  schema,
                   savedAt: stamp,
                   state: o.state,
                   log: o.log,
@@ -1706,9 +1726,12 @@
                 if (b && b.id === o.id && b.savedAt === stamp) localStorage.removeItem("bitlifepp-last-save");
               } catch {}
             };
+            const sigKey = e;
             return dbDo("readwrite", (e) => e.put(o)).then(
               () => {
                 const e = livesIndex().filter((e) => e.id !== o.id);
+                lastSig[o.id] = sigKey;
+                try { window.Engine && Engine.Storage && Engine.Storage.noteSaved(Engine.Storage.now() - t0); } catch {}
                 return e.unshift(o.summary), setLivesIndex(e), (window.FL_SAVE_ERROR = null), (window.FL_SAVE_ERROR_MSG = ""), (window.FL_SAVE_AT = stamp), !0;
               },
               (err) => {
@@ -1721,8 +1744,17 @@
             console.warn("Could not save this life", e);
             window.FL_SAVE_ERROR = (e && e.name) || "error";
             window.FL_SAVE_ERROR_MSG = String((e && e.message) || e || "unknown error");
+            try { window.Engine && Engine.Storage && Engine.Storage.noteError(); } catch {}
             return !1;
           }));
+      }
+      // [Save Manager] one cross-tab lock per life around the core save (which keeps the per-page queue).
+      function saveLife(force) {
+        const S = window.Engine && Engine.Storage;
+        if (S && typeof S.withLock === "function" && state && state.lifeId) {
+          return S.withLock("save:" + state.lifeId, () => saveLifeCore(force));
+        }
+        return saveLifeCore(force);
       }
       function startNewLife() {
         openNewLifeMenu({ closable: lifeLive && !state.dead });
@@ -1986,6 +2018,11 @@
         liveTheme,
       }),
         (window.blSaveLife = saveLife),
+        (() => {
+          try {
+            window.Engine && Engine.Storage && Engine.Storage.setSave(saveLife);
+          } catch {}
+        })(),
         (window.blLifeStats = () => {
           if (!lifeLive || !state.lifeId || !COUNTRIES[state.country]) return null;
           const [e, t] = COUNTRIES[state.country];
@@ -2000,6 +2037,35 @@
             lovers: (state.lovers || []).length + (state.exes || []).length,
           };
         });
+      // [Engine.Systems] SaveSystem: one explicit interface for saving and migrations
+      try {
+        if (window.Engine && Engine.Systems && typeof Engine.Systems.register === "function" && !Engine.Systems.has("save")) {
+          Engine.Systems.register("save", {
+            version: "1",
+            api: Object.freeze({
+              save: (force) => saveLife(force),
+              migrate: (record) => Engine.Storage.migrate(record),
+              stats: () => Engine.Storage.stats(),
+            }),
+            install() {},
+            start() {
+              try {
+                Engine.Storage.setSave(saveLife);
+              } catch {}
+            },
+            stop() {
+              try {
+                Engine.Storage.clearSave();
+              } catch {}
+            },
+            dispose() {
+              try {
+                Engine.Storage.clearSave();
+              } catch {}
+            },
+          });
+        }
+      } catch {}
       const lookOf = (e) => (e ? { ...e } : null);
       function relationOf(e) {
         if (!e) return "other";

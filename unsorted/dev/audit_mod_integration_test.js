@@ -20,7 +20,9 @@ const b64 = (s) => Buffer.from(s, "utf8").toString("base64");
     await wait(150);
     if (w.FL_SAVES && w.MOD_LOADER && ev("typeof openModSettings === 'function'")) break;
   }
-  await wait(700);
+  // the Mod Loader hook runs on DOMContentLoaded (which can be late in jsdom while remote CSS times out)
+  for (let i = 0; i < 100 && !ev("typeof openModSettings === 'function' && openModSettings === MOD_LOADER.open"); i++) await wait(150);
+  await wait(300);
 
   ok(ev("typeof openModSettings === 'function' && openModSettings === MOD_LOADER.open"), "Settings > Mod Workshop now opens the unified Mod Loader");
 

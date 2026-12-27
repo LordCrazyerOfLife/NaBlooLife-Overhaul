@@ -1142,8 +1142,16 @@
         // [debt] a negative balance shows as -$500, not $-500
         (e.textContent = typeof usd === "function" ? usd(bankTotal()) : signOf(bankTotal()) + cur() + t(Math.abs(bankTotal()))), e.classList.toggle("zero", !bankTotal());
         const a = document.getElementById("cash");
-        a && ((a.textContent = typeof usd === "function" ? usd(state.cash || 0) : signOf(state.cash || 0) + cur() + t(Math.abs(state.cash || 0))), a.classList.toggle("zero", !state.cash)),
-          (document.querySelector(".home").style.backgroundPosition = `0 -${stats.offsetHeight}px`),
+        if (a) {
+          const la = window.FL_LAUNDER;
+          const dc = la && typeof la.dirtyNow === "function" ? Number(la.dirtyNow()) || 0 : 0;
+          a.textContent = typeof usd === "function" ? usd(state.cash || 0) : signOf(state.cash || 0) + cur() + t(Math.abs(state.cash || 0));
+          a.classList.toggle("zero", !state.cash);
+          a.classList.toggle("dirty", dc > 0);
+          const lb = a.parentElement && a.parentElement.querySelector(".lbl");
+          if (lb) lb.textContent = dc > 0 ? "Dirty Cash" : "Cash";
+        }
+        (document.querySelector(".home").style.backgroundPosition = `0 -${stats.offsetHeight}px`),
           "function" == typeof sadWatch && sadWatch(),
           // keep the line under the avatar in sync with special careers that do not set state.job
           "function" == typeof renderJobLine && renderJobLine();
@@ -1193,7 +1201,7 @@
         Happiness: (e, t) =>
           Math.floor(5 * Math.random()) - 2 + (Math.random() < 0.35 ? Math.sign(60 - t) : 0),
       };
-      document.getElementById("ageBtn").addEventListener("click", () => {
+      const ageUp = () => {
         state.age++,
           log.insertAdjacentHTML(
             "beforeend",
@@ -1208,7 +1216,11 @@
               (STAT_DRIFT[e] ? STAT_DRIFT[e](state.age, state.stats[e]) : Math.floor(3 * Math.random()) - 1),
           );
         renderStats(), (log.scrollTop = log.scrollHeight);
-      });
+      };
+      // [Year Engine] core age advance is the first step of the central year pipeline
+      if (window.Engine && Engine.Year && typeof Engine.Year.on === "function")
+        Engine.Year.on("advance", ageUp, { name: "core.ageUp", priority: 100 });
+      else document.getElementById("ageBtn").addEventListener("click", ageUp);
       const toast = document.getElementById("toast");
       function show(e, t) {
         notice(e, t, null, !0);

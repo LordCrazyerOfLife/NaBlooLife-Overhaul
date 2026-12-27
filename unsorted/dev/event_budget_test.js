@@ -96,9 +96,9 @@ ok(evWrap.classList.contains("open") && B.budget().n === before, "a card from a 
 close();
 
 // pref off -> unlimited
-store.fl_qol_evcap = "0";
+store.fl_qol_evcap2 = "0";
 ok(ageUp(flavor(10)) === 10, "Fewer event cards off -> every card shows");
-delete store.fl_qol_evcap;
+delete store.fl_qol_evcap2;
 
 // budget is stable per age (reload doesn't reroll)
 w.state.flCardBudget = null; const m1 = B.budget().max; w.state.flCardBudget = null; ok(B.budget().max === m1, "budget per age is deterministic");

@@ -33,8 +33,8 @@ const famDeathRoll = (p) => Math.random() < p; // same body as the source line c
 let deaths = 0;
 for (let i = 0; i < 20000; i++) if (famDeathRoll(relDeathChance(60))) deaths++;
 const rate = deaths / 20000;
-console.log(`TODO forced odds on, death roll at age 60: ${(rate * 100).toFixed(2)}% (table says 2%)`);
-ok(rate > 0.015 && rate < 0.025, "a forced odds hook cannot raise a natural death to 100%");
+console.log(`TODO forced odds on, death roll at age 60: ${(rate * 100).toFixed(2)}% (table says about 0.8%)`);
+ok(rate > 0.005 && rate < 0.012, "a forced odds hook cannot raise a natural death to 100%");
 
 // 3. the old path would have killed everyone: prove the hook really does return true
 let killed = 0;

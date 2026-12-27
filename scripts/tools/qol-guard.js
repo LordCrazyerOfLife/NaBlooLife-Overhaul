@@ -58,6 +58,8 @@
           catch (e) { rec.errors++; rec.last = String((e && e.message) || e); throw e; }
           finally { const d = performance.now() - t; rec.calls++; rec.ms += d; if (d > rec.max) rec.max = d; }
         };
+        // [Engine.Year] keep the original file:line for the Year Engine diagnostics
+        w.__flSrc = rec.src;
         wrapped.set(fn, w);
       }
       return origAdd.call(this, type, w, opts);
@@ -235,6 +237,7 @@ html.fl-anim-off *,html.fl-anim-off *::before,html.fl-anim-off *::after{animatio
   function diagText() {
     const parts = ["NaBlooLife diagnostics " + new Date().toISOString(), report()];
     try { parts.push("bad values blocked:\n" + (window.FL_NANGUARD ? FL_NANGUARD.report() : "n/a")); } catch {}
+    try { if (window.Engine && Engine.Diagnostics) parts.push(Engine.Diagnostics.report()); } catch {}
     try { parts.push("packs that did not load: " + JSON.stringify(window.FL_PACKFAIL || [])); } catch {}
     try { parts.push("boot errors: " + JSON.stringify((window.FL_BOOTGUARD && FL_BOOTGUARD.errors) || [])); } catch {}
     try { parts.push("age " + state.age + ", " + (state.country || "?") + ", era " + (state.era || "?")); } catch {}

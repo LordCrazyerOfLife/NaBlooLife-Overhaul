@@ -196,7 +196,8 @@ que el usuario diga "es mio" no cuenta.
   // ------------------------------------------------------------------ project
   const ROLES = (tier) => (tier <= 0 ? ["Lead", "Supporting"] : tier === 1 ? ["Lead", "Co-lead", "Villain"] : tier === 2 ? ["Lead", "Co-lead", "Villain", "Supporting"] : ["Lead", "Co-lead", "Villain", "Supporting", "Cameo"]);
   const RW = { Lead: 1, "Co-lead": 0.7, Villain: 0.55, Supporting: 0.35, Cameo: 0.2 };
-  const newProj = () => ({ id: Date.now(), start: yr(), stage: "story", genre: null, theme: null, twist: null, premise: "", title: "", sq: 0, flaws: [], writer: null, rewrites: 0, tier: null, B: 0, fund: null, cast: {}, declined: {}, issues: [], q: { script: 0, acting: 0, direction: 0, prod: 0, edit: 0 }, buzz: 0, viral: 0, chem: 0, overrun: 0, cutKind: null, score: null, polish: false, slot: null, ads: [], done: {}, rej: {}, sequel: false, miscast: false, cutLong: false, style: null, crew: {}, did: {}, place: [], presale: false, producer: false, castDir: false, plan: "std", trailer: null, rehearsed: false, screened: false, trimmed: false, cb: 0, ab: 0 });
+  const newProj = () => ({ id: Date.now(), start: yr(), stage: "story", genre: null, theme: null, twist: null, premise: "", title: "", sq: 0, flaws: [], writer: null, rewrites: 0, tier: null, B: 0, fund: null, cast: {}, declined: {}, issues: [], q: { script: 0, acting: 0, direction: 0, prod: 0, edit: 0 }, buzz: 0, viral: 0, chem: 0, overrun: 0, cutKind: null, score: null, polish: false, slot: null, ads: [], done: {}, rej: {}, sequel: false, seqType: null, miscast: false, cutLong: false, style: null, crew: {}, did: {}, place: [], presale: false, producer: false, castDir: false, plan: "std", trailer: null, rehearsed: false, screened: false, trimmed: false, cb: 0, ab: 0 });
+  const SEQ_LABEL = { direct: "Direct Sequel", prequel: "Prequel", spinoff: "Spin-off", reboot: "Reboot" };
   const castCost = (p) => Object.values(p.cast).reduce((s, c) => s + (c ? c.fee : 0), 0);
   const scriptBase = (p) => {
     let s = 44 + Math.round((Number(state.stats && state.stats.Smarts) || 50) * 0.12);
@@ -239,7 +240,7 @@ que el usuario diga "es mio" no cuenta.
     const flags = {
       genre: p.genre, theme: p.theme, twist: p.twist, budgetTier: p.tier, slot: p.slot, cast, ads: p.ads, q: p.q,
       gtGood: gtGood(p), chemGood: p.chem > 0 && !!(p.cast.Lead && p.cast["Co-lead"]), stuntOk: p.ads.includes("stunt") && ch(0.45 + ctx.rep / 250),
-      badTrailer: p.ads.includes("trailer") && p.q.direction < 48 && ch(0.35 * (p.trailer === "mystery" ? 1.4 : 1)), cutLong: p.cutLong, sequel: p.sequel, miscast: p.miscast,
+      badTrailer: p.ads.includes("trailer") && p.q.direction < 48 && ch(0.35 * (p.trailer === "mystery" ? 1.4 : 1)), cutLong: p.cutLong, sequel: p.sequel, seqType: p.seqType || null, miscast: p.miscast,
       crowded: p.crowded,
     };
     let viral = 12 + p.viral - 2 * (p.place || []).length + (p.buzz > 8 ? 4 : 0);
@@ -453,7 +454,7 @@ que el usuario diga "es mio" no cuenta.
     const stu = stOf(p.fund);
     const f = {
       id: p.id, title: p.title, year: y, genre: p.genre, theme: p.theme, twist: p.twist, premise: p.premise, tier: p.tier, B: p.B, fund: p.fund, slot: p.slot,
-      studio: stu ? stu[1] : p.fund === "grant" ? "Film school grant" : "Self-funded", sequel: p.sequel,
+      studio: stu ? stu[1] : p.fund === "grant" ? "Film school grant" : "Self-funded", sequel: p.sequel, seqType: p.seqType || null,
       cast: ROLES(p.tier).filter((r) => p.cast[r]).map((r) => ({ role: r, n: p.cast[r].name, age: p.cast[r].age, real: p.cast[r].real })),
       issues: p.issues.map((i) => ({ k: i.k, text: i.text, sev: i.sev })), q: p.q, crowded: p.crowded,
       ...res,
@@ -567,16 +568,35 @@ que el usuario diga "es mio" no cuenta.
     const mk = (sequel) => {
       const p = newProj();
       if (sequel && last) {
+        const kind = SEQ_LABEL[seqType] ? seqType : "direct";
+        const baseTitle = last.title.replace(/\s*\((Prequel|Reboot|Spin-off)\)$/i, "").replace(/ \d+$/, "");
         p.genre = last.genre;
         p.theme = last.theme;
         p.twist = "none";
         p.sequel = true;
-        p.premise = "The story continues. Everything is bigger, and the stakes are personal.";
-        const nm = last.title.replace(/ \d+$/, "");
-        p.title = `${nm} ${(last.title.match(/ (\d+)$/) ? +last.title.match(/ (\d+)$/)[1] : 1) + 1}`;
+        p.seqType = kind;
+        if (kind === "prequel") {
+          p.premise = `Before "${last.title}". The story of how it all began, and the price that was paid.`;
+          p.title = `${baseTitle}: Origins`;
+          p.viral = 3;
+          p.buzz = 3;
+        } else if (kind === "spinoff") {
+          p.premise = `A new story in the world of "${last.title}", following a character who always stood in the background.`;
+          p.title = `${baseTitle}: ${pick(["The Next Chapter", "New Blood", "After Hours", "The Other Side", "No Limits"])}`;
+          p.viral = 4;
+          p.buzz = 3;
+        } else if (kind === "reboot") {
+          p.premise = `A fresh take on "${last.title}". New faces, the same legend, reimagined for a new generation.`;
+          p.title = `${baseTitle} (Reboot)`;
+          p.viral = 5;
+          p.buzz = 4;
+        } else {
+          p.premise = "The story continues. Everything is bigger, and the stakes are personal.";
+          p.title = `${baseTitle} ${(last.title.match(/ (\d+)$/) ? +last.title.match(/ (\d+)$/)[1] : 1) + 1}`;
+          p.viral = 3;
+          p.buzz = 4;
+        }
         p.done.story = true;
-        p.viral = 3;
-        p.buzz = 4;
       }
       d.proj = p;
       sayIt("I started working on a new film.");
@@ -584,7 +604,14 @@ que el usuario diga "es mio" no cuenta.
       sequel ? openProject() : storyGenre();
     };
     if (last && !last.stream && last.gross >= last.B * 2 && last.genre) {
-      card({ title: "A sequel?", lead: `"${esc(last.title)}" made money. The studios are already asking about a follow-up. Sequels start with built-in buzz, but audiences punish lazy ones.`, choices: [["Make a sequel", () => mk(true)], ["Something new", () => mk(false)], ["Not now", () => {}]] });
+      card({ title: "A sequel?", lead: `"${esc(last.title)}" made money. The studios are already asking about a follow-up. Pick how to continue it: sequels start with built-in buzz, but audiences punish lazy ones.`, choices: [
+        ["Direct Sequel: continue the story", () => mk(true, "direct")],
+        ["Prequel: what happened before", () => mk(true, "prequel")],
+        ["Spin-off: follow another character", () => mk(true, "spinoff")],
+        ["Reboot: reimagine the original", () => mk(true, "reboot")],
+        ["Something new", () => mk(false)],
+        ["Not now", () => {}],
+      ] });
     } else mk(false);
   }
 
@@ -989,11 +1016,18 @@ que el usuario diga "es mio" no cuenta.
     const list = pool(y).sort((a, b) => (canPay(b) - canPay(a)) || power(b, y) - power(a, y));
     const shown = list.slice(0, page * 28);
     const unkFee = Math.max(loc(300), Math.round((p ? p.B : 0) * 0.02));
-    let h = sec(role ? `Casting a ${role.toLowerCase()} · ${y}` : `Working actors in ${y}`);
+    const established = !role ? list.filter((a) => (d.hired[a.id] || 0) >= 3).sort((a, b) => (d.hired[b.id] || 0) - (d.hired[a.id] || 0)) : [];
+    let h = "";
+    if (established.length) {
+      h += sec("Frequent Collaborators");
+      h += established.map((a) => row("c_" + a.id, "emoji/1f91d.png", a.name, `Established · ${d.hired[a.id] || 0} films together · Your established working relationship makes future casting easier`)).join("");
+    }
+    h += sec(role ? `Casting a ${role.toLowerCase()} · ${y}` : `Working actors in ${y}`);
     if (role) h += row("unk", "emoji/1f464.png", "Local unknown actor", `Always available · fee ${money(unkFee)} · talent around 45-55`, unkFee > room);
     h += shown.map((a) => {
       const age = aAge(a, y);
-      const hc = (d.hired[a.id] ? ` · worked together ${d.hired[a.id]}x` : "") + (p && role && p.castDir ? (() => { const q_ = acceptChance(p, a, 1, false); return q_ > 0.6 ? " · likely to say yes" : q_ > 0.35 ? " · might say yes" : " · unlikely"; })() : "");
+      const together = d.hired[a.id] || 0;
+      const hc = (together ? ` · worked together ${together}x` : "") + (together >= 3 ? " · Frequent Collaborator (Established, easier to cast)" : "") + (p && role && p.castDir ? (() => { const q_ = acceptChance(p, a, 1, false); return q_ > 0.6 ? " · likely to say yes" : q_ > 0.35 ? " · might say yes" : " · unlikely"; })() : "");
       const dis = role && (taken.has(a.id) || (p && p.declined[a.id]) || !canPay(a));
       return row("a_" + a.id, a.real ? "emoji/1f31f.png" : "emoji/1f3ad.png", a.name, `age ${age} (b. ${a.b}) · ${phase(a, y)} · star ${power(a, y)} · talent ${talentOf(a, y)} · ${money(feeOf(a, y))}${(p && a.tags.includes(p.genre)) ? " · fits your genre" : ""}${hc}${dis ? (taken.has(a.id) ? " · cast" : p && p.declined[a.id] ? " · passed" : " · out of your budget") : ""}`, dis);
     }).join("");
@@ -1001,6 +1035,17 @@ que el usuario diga "es mio" no cuenta.
     sList.innerHTML = h;
     wire((id) => () => {
       if (id === "more") return openTalent(role, page + 1);
+      if (id.startsWith("c_")) {
+        const a = pool(y).find((x) => "c_" + x.id === id);
+        if (a) card({
+          title: "Frequent Collaborator",
+          iconSrc: "emoji/1f91d.png",
+          lead: `<b>Established</b><br>${esc(a.name)}<br>${d.hired[a.id] || 0} films together<br><br>Your established working relationship makes future casting easier.`,
+          rows: [["Age", aAge(a, y)], ["Star power", power(a, y)], ["Fee", money(feeOf(a, y))]],
+          choices: [["Close", () => openTalent(null)]],
+        });
+        return;
+      }
       if (!role) return;
       if (id === "unk") {
         const nm = pick(DD().FIRST) + " " + pick(DD().LAST);
@@ -1019,7 +1064,9 @@ que el usuario diga "es mio" no cuenta.
     const pw = power(a, y);
     pr -= pw >= 80 ? 0.18 : pw >= 60 ? 0.08 : 0;
     pr += p.tier >= 3 ? 0.08 : 0;
-    pr += Math.min(0.24, (d.hired[a.id] || 0) * 0.12);
+    const together = d.hired[a.id] || 0;
+    pr += Math.min(0.24, together * 0.12);
+    if (together >= 3) pr += 0.08;
     pr += a.tags.includes(p.genre) ? 0.06 : 0;
     pr += stOf(p.fund) ? 0.1 : 0;
     pr += p.castDir ? 0.08 : 0;
@@ -1045,9 +1092,10 @@ que el usuario diga "es mio" no cuenta.
         note("They passed", `${a.name} ${pick(["has a schedule conflict", "wants a bigger part", "wants a higher fee", "is not into this kind of story right now"])}.`, () => openTalent(role));
       }
     };
+    const together = d.hired[a.id] || 0;
     card({
       title: a.name,
-      lead: `Age ${age} (born ${a.b}). ${phase(a, y)}. Star power ${power(a, y)}, talent ${talentOf(a, y)}. Asking ${money(fee)} for the ${role.toLowerCase()}.`,
+      lead: `Age ${age} (born ${a.b}). ${phase(a, y)}. Star power ${power(a, y)}, talent ${talentOf(a, y)}. Asking ${money(fee)} for the ${role.toLowerCase()}.${together >= 3 ? ` You have ${together} films together: an established collaborator, and easier to sign.` : together ? ` You have worked together ${together} time${together === 1 ? "" : "s"}.` : ""}`,
       choices: [["Offer the standard fee", () => mk(1, false)], ["Offer 130% to seal it (" + money(Math.round(fee * 1.3)) + ")", () => mk(1.3, false)], ["Lowball at 70% (" + money(Math.round(fee * 0.7)) + ")", () => mk(0.7, false)], ["Half fee plus profit points", () => mk(0.5, true)], ["Look at someone else", () => openTalent(role)]],
     });
   }
@@ -1217,7 +1265,8 @@ que el usuario diga "es mio" no cuenta.
     if (!f) return openFilms();
     if (!openScreen(f.title.toUpperCase(), openFilms)) return;
     const g = gOf(f.genre);
-    let h = `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${g[2]}" alt="" style="width:40px;height:40px;object-fit:contain"><div><b>${esc(f.title)} (${f.year})</b><div style="font-size:12px;opacity:.75">${esc(g[1])} · ${esc(tOf(f.theme)[1])} · ${esc(f.studio)}</div></div></div></div>`;
+    const seqLabel = f.seqType && SEQ_LABEL[f.seqType] ? SEQ_LABEL[f.seqType] : f.sequel ? "Sequel" : "";
+    let h = `<div class="row" style="flex-direction:column;align-items:stretch;height:auto;padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><img src="${g[2]}" alt="" style="width:40px;height:40px;object-fit:contain"><div><b>${esc(f.title)} (${f.year})</b><div style="font-size:12px;opacity:.75">${esc(g[1])} · ${esc(tOf(f.theme)[1])} · ${esc(f.studio)}${seqLabel ? " · " + esc(seqLabel) : ""}</div></div></div></div>`;
     const fs_ = f.fund && stOf(f.fund);
     if (fs_) h += `<div class="row"><img src="director/st_${fs_[0]}.png" alt="" style="object-fit:contain"><div class="t"><b>Released by ${esc(fs_[1])}</b><span>${esc(fs_[2])}</span></div></div>`;
     h += sec("Ratings");

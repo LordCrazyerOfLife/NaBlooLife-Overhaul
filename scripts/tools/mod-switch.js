@@ -14,6 +14,7 @@
   const autoOff = new Set(); // ids currently switched off
   const records = new Map(); // id -> { nodes: Set, hidden: [], waiting: Map }
   let context = null; // the mod whose callback is running
+  let currentMod = null; // mod whose file is running right now (for FL_MOD_REGISTER)
   const snapshots = new Map(); // id -> game functions as they were before one of its files ran
   const urls = new Map(); // script address -> mod id
   const ignored = new Set(); // mods that switch themselves with their own on() and off()
@@ -66,15 +67,25 @@
     }
   }
   function begin(id) {
+    currentMod = id;
     snapshots.set(id, gameFunctions());
   }
   function end(id) {
     const before = snapshots.get(id);
     snapshots.delete(id);
+    if (currentMod === id) currentMod = null;
     before && gateReplaced(id, before);
   }
 
   function autoSwitch(id, on) {
+    // [Engine.Plugins] a mod with an explicit lifecycle is started/stopped through it
+    try {
+      if (window.Engine && Engine.Plugins && Engine.Plugins.has(id)) {
+        const p = Engine.Plugins.get(id);
+        const ok = Engine.Plugins.setEnabled(id, on);
+        if (!ok || !p || !p.autoTrack) return;
+      }
+    } catch (e) { console.warn("[mod-switch] plugin lifecycle", e); }
     const r = record(id);
     if (!on) {
       autoOff.add(id);
@@ -221,6 +232,7 @@
     ignore: (id) => ignored.add(id),
     begin,
     end,
+    current: () => currentMod,
     set: autoSwitch, // set(id, false) switches a mod off, set(id, true) back on
     menuRow,
   };

@@ -201,7 +201,14 @@
         aud: { age: -1, n: 0 },
         board: null,
         seq: 0,
+        rep: 20,
+        lastGoodAge: -1,
+        pub: null,
+        coach: null,
+        stageName: null,
       }),
+    repOf = () => Number((g().rep ?? 20)),
+    lastGood = () => { const a = g(); return a.lastGoodAge == null || a.lastGoodAge < 0 ? state.age : a.lastGoodAge; },
     y = () => "acting" === state.talent,
     m = () => ("function" == typeof PG ? PG() : "f" === state.gender ? "f" : "m"),
     k = () => ("f" === m() ? "Actress" : "Actor"),
@@ -225,16 +232,9 @@
     M = () => !(!state.job || !state.job.acting),
     Y = () => (state.age < 18 && !M() ? He() : N());
   function L() {
-    const e = g(),
-      t = new Set(
-        e.films
-          .filter(
-            (e) =>
-              !e.left && (!e.released || ("TV" === e.kind && !e.cancelled && e.releasedAge === state.age)),
-          )
-          .map((e) => e.title),
-      );
-    e.coworkers = e.coworkers.filter((e) => t.has(e.film));
+    const e = g();
+    // Professional relationships survive after a production ends.
+    e.coworkers = e.coworkers.slice(0, 80);
   }
   function B(e) {
     const t = state.art;
@@ -417,6 +417,10 @@
         $("practice"),
       ) +
       a("classes", "mind/acting.png", "Acting Classes", "<span>Improve your skill</span>", CHEV) +
+      (state.age >= 18 ? '<div class="sec">Career &amp; Celebrity</div>' +
+        a("opps", "emoji/1f4bc.png", "Opportunities", "<span>Invitations, exclusives, franchises and comebacks</span>", CHEV) +
+        a("celebs", "emoji/1f4f8.png", "Celebrity Life", "<span>Magazines, talk shows, endorsements and charity</span>", CHEV) +
+        a("develop", "emoji/1f3af.png", "Career Development", "<span>Specialization, coach, publicist, stage name</span>", CHEV) : "") +
       '<div class="sec">Your Work</div>' +
       a(
         "filmo",
@@ -457,6 +461,9 @@
                 film: () => {},
                 practice: H,
                 classes: () => MB_DO.acting(),
+                opps: () => openOpps(),
+                celebs: () => openCeleb(),
+                develop: () => openDevelop(),
                 filmo: U,
                 co: ee,
                 awards: Q,
@@ -726,7 +733,9 @@
                               setTimeout(
                                 () =>
                                   s
-                                    ? F(e)
+                                    ? e.tier === "Lead" || e.tier === "Supporting" || e.quality >= 75
+                                      ? callback(e, i, () => F(e))
+                                      : F(e)
                                     : (say(`I didn't get the part in '${e.title}'.`),
                                       notice(
                                         "Didn't get the part",
@@ -853,7 +862,7 @@
                                       notice(
                                         "Good first impression",
                                         "Everyone on set seems to like you.",
-                                        null,
+                                        () => runAdultOnSet(a, t),
                                         !0,
                                       );
                                   },
@@ -867,7 +876,7 @@
                                       notice(
                                         "Diva",
                                         "People are already whispering that you think you're too good for them.",
-                                        null,
+                                        () => runAdultOnSet(a, t),
                                         !0,
                                       );
                                   },
@@ -893,10 +902,12 @@
               a();
             })(t),
         ],
+        ...(t.payTried ? [] : [["Ask for a higher salary", () => negotiate(t, a, "pay")]]),
+        ...(t.roleTried || "Lead" === t.tier ? [] : [["Request a larger role", () => negotiate(t, a, "role")]]),
         [
-          "Turn it down",
+          "Decline the offer",
           () => {
-            say(`I turned down a role in '${t.title}'.`);
+            (t.taken = !0), say(`I turned down a role in '${t.title}'.`), notice("Offer declined", "You walked away from the offer.", O, !0);
           },
         ],
       ],
@@ -993,6 +1004,9 @@
               `<div class="ev-bars nb"><b>Fame</b><i><u style="width:${Math.max(w(), 3)}%;background:${C}"></u></i></div>`,
             ),
           ));
+      const goodRoll = s >= 55 || r >= 60;
+      (t.rep = clamp(repOf() + (goodRoll ? 3 : s < 35 ? -2 : 0), 0, 100)),
+        goodRoll && (t.lastGoodAge = state.age);
       let l = 0;
       "Lead" === a.tier &&
         "Movie" === a.kind &&
@@ -1022,6 +1036,7 @@
             ),
           ),
         u && queuePopup(() => J(u, a)),
+        "Movie" === a.kind && !a.premiereDone && (a.premiereDone = !0, queuePopup(() => premiereCard(a))),
         "TV" === a.kind &&
           (function (t, a, o) {
             if (t.real && (t.left || "Bit" === t.tier || state.birthYear + state.age > t.end))
@@ -1098,7 +1113,27 @@
                 }),
               );
           })(a, r, s);
-    }),
+    });
+    if (state.age >= 18 && !state.dead) {
+      if (!(t.lastGoodAge >= 0)) t.lastGoodAge = state.age;
+      const loyal = t.coworkers.filter((x) => x.rel >= 65);
+      if (loyal.length && chance(Math.min(0.35, loyal.length * 0.05))) {
+        const c = pickR(loyal);
+        queuePopup(() => notice("An old colleague calls", `${c.first} ${c.last} recommends you for a new production.`, () => F(I(chance(0.5) ? "Supporting" : "Lead"), !0), !0));
+      }
+      if (state.age >= 25 && state.age - t.lastGoodAge >= 4 && t.comebackAge !== state.age && chance(0.55)) {
+        t.comebackAge = state.age;
+        const offer = I("Lead");
+        (offer.quality = S(rint(72, 96))), (offer.budget = v(localPrice(6e6 * rint(4, 20))));
+        offer.pay = v(localPrice(Math.round(offer.pay * (1.5 + (100 - repOf()) / 100))));
+        queuePopup(() => jCard({
+          tag: "Career Comeback", iconSrc: e("1f31f"), title: "Career Comeback", surprise: !0,
+          lead: `After years without a major role, ${offer.studio} wants you for a big comeback in '${offer.title}'.`,
+          rows: [["Role", `${offer.char} (${offer.tier})`], ["Script Quality", offer.quality], ["Pay", usd(offer.pay)]],
+          choices: [["Take the meeting", () => { say("A major studio offered me a comeback role."); t.rep = clamp(repOf() + 5, 0, 100); F(offer, !0); }], ["Decline", () => {}]],
+        }));
+      }
+    }
       i
         ? B(Math.round(i))
         : state.art &&
@@ -1424,6 +1459,30 @@
                             "New friend",
                             `You and ${t.first} are friends now. ${o[0].toUpperCase() + o.slice(1)}'s in your Relationships.`,
                           );
+                      },
+                    ],
+                    [
+                      "Reunite with them",
+                      () => {
+                        if ($(i + "re")) return n("Busy", `${t.first} is busy this year. Try again later.`);
+                        b(i + "re");
+                        (t.rel = clamp(t.rel + rint(4, 10))),
+                          (state.stats.Happiness = clamp(state.stats.Happiness + rint(1, 3))),
+                          say(`I reunited with ${t.first} ${t.last}, who I worked with on '${t.film}'.`),
+                          n("Reunion", `You and ${t.first} met up and swapped news from the industry. The old connection is still strong.`);
+                      },
+                    ],
+                    [
+                      "Ask for a recommendation",
+                      () => {
+                        if ($(i + "ref")) return n("Not now", `${t.first} already recommended you this year.`);
+                        b(i + "ref");
+                        if (chance(Math.min(0.85, 0.2 + t.rel / 160 + (t.famous ? 0.15 : 0) + repOf() / 300))) {
+                          (t.rel = clamp(t.rel + 3)),
+                            (g().rep = Math.min(100, repOf() + 3)),
+                            n("A glowing recommendation", `${t.first} ${t.last} put in a good word for you with a producer. A new offer is on the way.`);
+                          setTimeout(() => F(I(chance(0.6) ? "Supporting" : "Lead"), !0), 400);
+                        } else n("Not this time", `${t.first} likes you, but does not know anyone casting right now.`);
                       },
                     ],
                   ],
@@ -3434,6 +3493,191 @@
             notice(s.t, e.txt, null, !0);
         },
       ]),
+    });
+  }
+  function negotiate(t, a, kind) {
+    const actor = g(), fame = w(), skill = actor.skill, agentRep = actor.agent ? actor.agent.rep : 0;
+    const base = 0.12 + fame / 260 + skill / 320 + agentRep / 420 + repOf() / 400 + (a ? 0.1 : 0);
+    if (kind === "pay") {
+      t.payTried = !0;
+      if (chance(clamp(base - ("Lead" === t.tier ? 0.06 : 0.02), 0.05, 0.9))) {
+        t.pay = v(localPrice(Math.round(t.pay * (1.2 + Math.min(0.35, fame / 200 + skill / 400)))));
+        actor.rep = Math.min(100, repOf() + 2);
+        notice("They agreed", `${t.studio} raised your salary to ${"TV" === t.kind ? usd(t.pay) + "/episode" : usd(t.pay)}.`, () => F(t, a), !0);
+      } else notice("They said no", `${t.studio} says the original offer is their final number.`, () => F(t, a), !0);
+    } else {
+      t.roleTried = !0;
+      const next = "Bit" === t.tier ? "Supporting" : "Lead";
+      if (chance(clamp(base - 0.12 - ("Supporting" === t.tier ? 0.08 : 0), 0.04, 0.75))) {
+        (t.tier = next), (t.pay = v(localPrice(Math.round(t.pay * ("Lead" === next ? 3 : 2)))));
+        if ("Lead" === next && /^(A |An |The |Party |Mall |Taxi |Cop|Student)/i.test(t.char || "")) t.char = `${uname(m())} ${any(LAST)}`;
+        actor.rep = Math.min(100, repOf() + 3);
+        notice("A bigger role", `They loved your pitch: you are now up for the ${next.toLowerCase()} role of ${t.char}.`, () => F(t, a), !0);
+      } else notice("They said no", `${t.studio} wants you exactly for the ${t.tier.toLowerCase()} role they offered.`, () => F(t, a), !0);
+    }
+  }
+  function callback(film, perf, won) {
+    const actor = g(),
+      rivals = Array.from({ length: rint(2, 3) }, () => ({ n: `${uname(chance(0.5) ? "m" : "f")} ${any(LAST)}`, p: S(perf + rint(-18, 18)) })),
+      best = Math.max(...rivals.map((r) => r.p));
+    jCard({
+      tag: "Callback", iconSrc: e("1f3ac"), title: "Callback", surprise: !0,
+      lead: `You made it to the callback for '${film.title}'. You are in the room with ${rivals.map((r) => r.n).join(", ")}. One last chance at the ${film.tier.toLowerCase()} role of ${film.char}.`,
+      rows: [["Your audition", `${perf}%`], ...rivals.map((r) => ["Competition", `${r.n} · ${r.p}%`]), ["Rivals' best", `${best}%`]],
+      choices: [
+        ["Deliver the monologue cold", () => resolveCallback(film, perf, best, 0.2 + actor.skill / 250, won)],
+        ["Ask the director for notes", () => resolveCallback(film, perf, best, 0.12 + w() / 250 + (actor.agent ? actor.agent.rep / 400 : 0), won)],
+        ["Bring your own bold take", () => resolveCallback(film, perf, best, actor.skill >= 50 ? 0.1 + actor.skill / 220 : -0.15, won)],
+      ],
+    });
+  }
+  function resolveCallback(film, perf, best, bonus, won) {
+    const score = perf + bonus * 100 + rint(-8, 8) + (repOf() - 20) * 0.3;
+    if (score >= best) {
+      say(`I won the callback for '${film.title}'.`);
+      notice("You got the part!", `You beat the other actors in the callback for '${film.title}'.`, () => won(), !0);
+    } else {
+      say(`I lost the callback for '${film.title}'.`);
+      notice("Didn't get the part", `Another actor won the callback for '${film.title}'. You came close.`, O, !0);
+    }
+  }
+  const ADULT_SET = [
+    { t: "Rehearsal with co-star", ico: "1f3ad", lead: (n) => `You and ${n} have a quiet rehearsal before tomorrow's big scene.`, ch: (n) => [
+      ["Run lines late into the night", () => ({ txt: `You and ${n} worked until midnight and the scene clicked.`, perf: 4, skill: 1, rel: 5, hap: -1 })],
+      ["Keep it quick", () => ({ txt: "A short run-through. Solid, nothing special.", perf: 1, rel: 1 })],
+      ["Let them lead the rehearsal", () => ({ txt: `You followed ${n}'s instincts and learned a new approach.`, perf: 2, skill: 2, rel: 4 })],
+    ] },
+    { t: "Filming a difficult scene", ico: "1f3ac", lead: () => "The scene demands everything: tears, anger, a long speech and one uninterrupted take.", ch: () => [
+      ["Give it everything in one take", () => chance(Math.min(0.9, 0.3 + g().skill / 130)) ? { txt: "You nailed it in one take. The crew applauded.", perf: 6, skill: 2 } : { txt: "You burned out halfway through and needed five more takes.", perf: -3, hap: -1 }],
+      ["Ask to break it into shots", () => ({ txt: "Safer, and the editor can build the scene later.", perf: 2 })],
+      ["Ask your co-star for help", () => ({ txt: "They gave you a look that made the whole scene work.", perf: 3, rel: 4 })],
+    ] },
+    { t: "Director requests a retake", ico: "1f39e-fe0f", lead: () => "The director calls cut and asks for the whole scene again, with a different energy.", ch: () => [
+      ["Nail the new notes", () => chance(Math.min(0.9, 0.35 + g().skill / 130)) ? { txt: "The second take was exactly what the director wanted.", perf: 5, skill: 1 } : { txt: "You overthought it and the third take was worse.", perf: -2 }],
+      ["Ask what they really want", () => ({ txt: "The director explained the scene and you found it together.", perf: 3, skill: 1 })],
+      ["Push back politely", () => chance(0.55) ? { txt: "You defended your first take and the director kept it.", perf: 4, skill: 1 } : { txt: "The director insisted. You shot it their way.", perf: 1 }],
+    ] },
+    { t: "Improvising a scene", ico: "1f3ac", lead: (n) => `The director says to try the scene without script. ${n} is ready to play along.`, ch: (n) => [
+      ["Go totally wild", () => chance(g().skill >= 45 ? 0.65 : 0.35) ? { txt: "The room exploded with laughter. They are using your take.", perf: 6, skill: 2, hap: 2 } : { txt: "You went too far and knocked over the props.", perf: -3 }],
+      ["Play it safe", () => ({ txt: "A solid, careful take. Nobody complains.", perf: 1 })],
+      ["Build on your co-star's idea", () => ({ txt: `You and ${n} bounced ideas back and forth and found a great moment.`, perf: 4, rel: 5 })],
+    ] },
+    { t: "Last day of filming", ico: "1f389", lead: (n) => `The final day on set is here. The crew is tired, the cast is emotional and ${n} is giving out hugs.`, ch: () => [
+      ["Give a heartfelt speech to everyone", () => ({ txt: "You thanked the crew and half the room got teary.", perf: 2, relAll: 5, hap: 3 })],
+      ["Stay late for extra takes", () => ({ txt: "You gave the director every last bit of energy you had.", perf: 5, skill: 1, rel: 2 })],
+      ["Leave early and rest", () => ({ txt: "You slipped out after your last scene. Some of the crew noticed.", perf: -2, relAll: -2 })],
+    ] },
+  ];
+  function runAdultOnSet(film, crew) {
+    const actor = g();
+    let idx = 0;
+    const co = (crew || []).find((x) => x.job === "Co-star") || (crew || [])[0],
+      cname = co ? `${co.first} ${co.last}` : "your co-star";
+    const next = () => {
+      if (idx >= ADULT_SET.length) return renderStats();
+      const ev = ADULT_SET[idx++];
+      jCard({
+        tag: "On Set", iconSrc: e(ev.ico), title: ev.t, lead: ev.lead(cname, film),
+        choices: ev.ch(cname, film).map(([label, fn]) => [label, () => {
+          const out = fn(actor, co, crew || [], film);
+          if (out.rel && co) co.rel = clamp(co.rel + out.rel);
+          if (out.relAll) (crew || []).forEach((x) => (x.rel = clamp(x.rel + out.relAll)));
+          if (out.perf) film.bonus = Math.max(-20, Math.min(25, (film.bonus || 0) + out.perf));
+          if (out.skill) actor.skill = Math.min(100, actor.skill + out.skill);
+          if (out.fame) B(out.fame);
+          if (out.hap) state.stats.Happiness = clamp(state.stats.Happiness + out.hap);
+          renderStats();
+          const r = S(50 + 2 * (film.bonus || 0));
+          notice(ev.t, out.txt, () => setTimeout(next, 80), !0, `<div class="ev-bars nb"><b>On-Set Performance</b><i><u style="width:${Math.max(r, 2)}%;background:${barCol(r)}"></u></i></div>`);
+        }]),
+      });
+    };
+    next();
+  }
+  function premiereCard(film) {
+    jCard({
+      tag: "Premiere", iconSrc: e("1f3ac"), title: "Premiere Night", surprise: !0,
+      lead: `'${film.title}' is about to open. The studio sends you an invitation to the premiere.`,
+      rows: [["Movie", film.title], ["Your Role", `${film.char} (${film.tier})`], ["Release", state.birthYear + state.age]],
+      choices: [
+        ["Walk the red carpet", () => { B(rint(2, 5)); film.boxS = S(film.boxS + 3); film.boxOffice = Math.round((film.boxOffice || 0) * 1.05); state.stats.Happiness = clamp(state.stats.Happiness + 2); say(`I walked the red carpet for '${film.title}'.`); notice("Red carpet", "Photographers called your name all night. The film got a big push.", null, !0); }],
+        ["Give interviews for the film", () => { B(rint(1, 4)); film.boxS = S(film.boxS + 4); film.boxOffice = Math.round((film.boxOffice || 0) * 1.08); say(`I gave interviews for '${film.title}' at the premiere.`); notice("Press tour", "Every outlet wanted a quote. The promotion worked.", null, !0); }],
+        ["Skip the premiere", () => { const lose = rint(0, 2); if (lose && state.art && state.art.fameOn) state.art.fame = Math.max(0, (state.art.fame || 0) - lose); film.boxS = S(film.boxS - 2); say(`I skipped the premiere of '${film.title}'.`); notice("Not attending", "You stayed home. Some fans noticed your absence.", null, !0); }],
+      ],
+    });
+  }
+  function actScreen(title, rows, onPick) {
+    (sTitle.textContent = title), (sSub.style.display = "none"), (sBack.innerHTML = BACK_ICON), (sBack.onclick = N);
+    sList.innerHTML = rows.map(([id, ico, t_, s_, dis]) => `<div class="row${dis ? " dis" : ""}" data-ax="${id}"><img src="${ico}"><div class="t"><b>${t_}</b><span>${s_}</span></div>${dis ? "" : CHEV}</div>`).join("");
+    sList.scrollTop = 0;
+    screen.classList.add("open");
+    sList.querySelectorAll("[data-ax]").forEach((el) => (el.onclick = () => { if (el.classList.contains("dis")) return; play("choice"); onPick(el.dataset.ax); }));
+  }
+  function openOpps() {
+    const actor = g();
+    const rows = [
+      ["invite", e("1f4e8"), "Casting director invitation", "A private audition for an upcoming production"],
+      ["exclusive", e("1f4dd"), actor.exclusive ? `Exclusive contract: ${actor.exclusive}` : "Exclusive studio contract", actor.exclusive ? "Signed. Bigger offers from that studio" : "Exclusive deal with one studio"],
+      ["franchise", e("1f3ac"), actor.franchise ? `Franchise role: ${actor.franchise}` : "Franchise role", "Become a recurring face of a big franchise"],
+      ["intl", e("1f30d"), "International projects", actor.intl ? "Foreign productions and bigger pay" : "Hire international representation first", !actor.intl],
+      ["cameo", e("1f31f"), "Celebrity cameo", "A brief appearance in a big movie or show"],
+      ["replace", e("1f501"), "Replacement role", "Step in for an actor who left a production"],
+      ["comeback", e("1f31f"), "Career comeback", state.age >= 25 && state.age - lastGood() >= 4 && actor.comebackAge !== state.age ? "A major studio wants you back" : "Not available right now", !(state.age >= 25 && state.age - lastGood() >= 4 && actor.comebackAge !== state.age)],
+      ["reunion", e("1f91d"), "Old colleagues", "Reunite, ask for advice or a recommendation"],
+    ];
+    actScreen("OPPORTUNITIES", rows, (id) => {
+      if (id === "reunion") return ee();
+      if (id === "invite") return notice("Casting Director Invitation", "A casting director invites you to a private audition.", () => F(I(chance(0.6) ? "Supporting" : "Lead"), !0), !0);
+      if (id === "exclusive") { if (actor.exclusive) return notice("Exclusive deal", `You are under contract with ${actor.exclusive}.`, openOpps, !0); if (chance(Math.min(0.75, 0.2 + w() / 200 + repOf() / 250))) { const studio = pickR(n); actor.exclusive = studio; const bonus = v(localPrice(20000 + w() * 1500)); state.money += bonus; (actor.rep = Math.min(100, repOf() + 5)), renderStats(), notice("Exclusive contract", `${studio} signed you to an exclusive deal and paid you ${usd(bonus)}.`, openOpps, !0); } else notice("Not yet", "The studio is not ready to sign an exclusive deal with you.", openOpps, !0); }
+      else if (id === "franchise") { const offer = I("Supporting"); offer.title = pickR(o) + " " + rint(2, 6); offer.pay = v(localPrice(Math.round(offer.pay * 1.6))); actor.franchise = offer.title; say("I got a franchise role."); F(offer, !0); }
+      else if (id === "intl") { const offer = I("Lead"); (offer.studio = pickR(["Gaumont", "Toho", "StudioCanal", "Pathé", "Cinecittà"])), (offer.pay = v(localPrice(Math.round(offer.pay * 1.5)))); say("A foreign studio offered me a role."); F(offer, !0); }
+      else if (id === "cameo") { const pay = v(localPrice(Math.round(rint(5e3, 5e4) + w() * 300))); state.money += pay; B(rint(1, 3)); (actor.rep = Math.min(100, repOf() + 1)), renderStats(), say(`I made a celebrity cameo and got paid ${usd(pay)}.`), notice("Cameo", "It was one day of work for a big check and a little extra fame.", openOpps, !0); }
+      else if (id === "replace") { const offer = I(chance(0.6) ? "Supporting" : "Lead"); offer.pay = v(localPrice(Math.round(offer.pay * 1.2))); say("I replaced an actor who left a production."); notice("Replacement role", `An actor left '${offer.title}' and the studio wants you to step in.`, () => F(offer, !0), !0); }
+      else if (id === "comeback") { actor.comebackAge = -1; const offer = I("Lead"); (offer.quality = S(rint(72, 96))), (offer.pay = v(localPrice(Math.round(offer.pay * 1.8)))); say("A major studio offered me a comeback role."); F(offer, !0); }
+    });
+  }
+  function openCeleb() {
+    const rows = [
+      ["mag", e("1f4f0"), "Magazine cover", "Appear on a magazine cover"],
+      ["talk", e("1f4fa"), "Talk show appearance", "Visit a famous talk show"],
+      ["carpet", e("1f3ac"), "Red carpet event", "Attend a big premiere or gala"],
+      ["con", e("1f3ad"), "Fan convention", "Meet fans and sign autographs"],
+      ["brand", e("1f48e"), "Brand ambassador", "Represent a famous brand"],
+      ["charity", e("2764-fe0f"), "Charity event", "Give back and build your image"],
+      ["endorse", e("1f4b0"), "Celebrity endorsement", "Sign an advertising deal"],
+    ];
+    actScreen("CELEBRITY LIFE", rows, (id) => {
+      const key = "celeb_" + id;
+      if ($(key)) return notice("Busy", "You already did that this year.", openCeleb, !0);
+      b(key);
+      if (id === "mag") { B(rint(2, 5)); (g().rep = Math.min(100, repOf() + 2)), renderStats(), notice("Magazine cover", "Your face is on the cover of a big magazine this month.", openCeleb, !0); }
+      else if (id === "talk") { B(rint(1, 4)); state.stats.Happiness = clamp(state.stats.Happiness + 2); renderStats(), notice("Talk show", "You charmed the host and the audience. The clip went viral.", openCeleb, !0); }
+      else if (id === "carpet") { B(rint(1, 4)); (g().rep = Math.min(100, repOf() + 1)), state.stats.Happiness = clamp(state.stats.Happiness + 3), renderStats(), notice("Red carpet", "You posed for the cameras at a glamorous event.", openCeleb, !0); }
+      else if (id === "con") { const pay = v(localPrice(rint(5e3, 3e4))); state.money += pay; B(1); renderStats(), notice("Fan convention", `You signed autographs all day and earned ${usd(pay)}.`, openCeleb, !0); }
+      else if (id === "brand") { const pay = v(localPrice(rint(2e4, 12e4) + w() * 2000)); if (w() < 20 || !chance(0.55)) return notice("Not yet", "Brands want more fame before they sign you.", openCeleb, !0); state.money += pay; (g().rep = Math.min(100, repOf() + 2)), renderStats(), notice("Brand ambassador", `You became the face of a brand for ${usd(pay)}.`, openCeleb, !0); }
+      else if (id === "charity") { const cost = v(localPrice(5000)); if (state.money < cost) return notice("Not enough money", "", openCeleb, !0); state.money -= cost; (g().rep = Math.min(100, repOf() + 4)), B(1), renderStats(), notice("Charity event", "You donated and gave a speech. People respect you more.", openCeleb, !0); }
+      else { const pay = v(localPrice(rint(1e4, 6e4) + w() * 1200)); if (!chance(0.5)) return notice("No deal", "The brand went with someone else this time.", openCeleb, !0); state.money += pay; (g().rep = Math.min(100, repOf() + 1)), renderStats(), notice("Endorsement", `You signed an endorsement deal for ${usd(pay)}.`, openCeleb, !0); }
+    });
+  }
+  function openDevelop() {
+    const a = g();
+    const rows = [
+      ["spec", e("1f3ad"), "Acting specialization", a.spec ? `Focus: ${a.spec} genre` : "Pick a genre to master"],
+      ["method", e("1f3af"), "Method acting", a.method ? "Trained. Stronger dramatic scenes" : `Train intensely · ${usd(localPrice(1500))}`],
+      ["coach", e("1f9d1-200d-1f3eb"), "Acting coach", a.coach ? "Hired. Tap to train this year" : `Hire a personal coach · ${usd(localPrice(2000))}`],
+      ["pub", e("1f4f0"), "Publicist", a.pub ? "Hired. Manages your image" : `Hire a publicist · ${usd(localPrice(1800))}`],
+      ["name", e("270f-fe0f"), "Stage name", a.stageName || "Use your own name"],
+      ["intl", e("1f30d"), "International representation", a.intl ? "Hired. Access to foreign projects" : `Hire international agents · ${usd(localPrice(2500))}`],
+      ["pc", e("1f3ac"), "Production company", "Found your own studio and produce films and series"],
+    ];
+    actScreen("CAREER DEVELOPMENT", rows, (id) => {
+      if (id === "spec") { const genres = Object.keys(t); jCard({ title: "Acting specialization", lead: "Pick a genre where you want to become a specialist.", choices: genres.map((g_) => [g_, () => { a.spec = g_; notice("Specialization", `You now focus on ${g_} films. Auditions in that genre are easier.`, openDevelop, !0); }]).concat([["Cancel", openDevelop]]) }); }
+      else if (id === "method") { if (a.method) return notice("Already trained", "You are already trained in method acting.", openDevelop, !0); const cost = localPrice(1500); if (state.money < cost) return notice("Not enough money", "", openDevelop, !0); state.money -= cost; (a.method = !0), (a.skill = Math.min(100, a.skill + 4)), renderStats(), notice("Method acting", "You trained in method acting. Dramatic scenes hit harder now.", openDevelop, !0); }
+      else if (id === "coach") { if (!a.coach) { const cost = localPrice(2000); if (state.money < cost) return notice("Not enough money", "", openDevelop, !0); state.money -= cost; a.coach = 1; return notice("Coach hired", "Your personal acting coach will train you every year.", openDevelop, !0); } if ($("coachTrain")) return notice("Already trained", "You already trained with your coach this year.", openDevelop, !0); b("coachTrain"); const gain = rint(3, 7); a.skill = Math.min(100, a.skill + gain); renderStats(), notice("Coach session", `Your coach pushed you hard. Acting skill +${gain}.`, openDevelop, !0); }
+      else if (id === "pub") { if (!a.pub) { const cost = localPrice(1800); if (state.money < cost) return notice("Not enough money", "", openDevelop, !0); state.money -= cost; a.pub = 1; return notice("Publicist hired", "Your publicist will manage your image and get you press.", openDevelop, !0); } if ($("pubWork")) return notice("Already done", "Your publicist already worked on your image this year.", openDevelop, !0); b("pubWork"); (a.rep = Math.min(100, repOf() + 3)), B(1), renderStats(), notice("Good press", "Your publicist got you a glowing profile in the press.", openDevelop, !0); }
+      else if (id === "name") { let v_ = null; try { v_ = prompt("Your stage name", a.stageName || `${state.first || ""} ${state.last || ""}`.trim()); } catch {} if (v_) { a.stageName = String(v_).slice(0, 40).trim(); notice("Stage name", `From now on you are known as ${a.stageName}.`, openDevelop, !0); } else openDevelop(); }
+      else if (id === "intl") { if (a.intl) return notice("Already represented", "You already have international representation.", openDevelop, !0); const cost = localPrice(2500); if (state.money < cost) return notice("Not enough money", "", openDevelop, !0); state.money -= cost; (a.intl = !0), notice("International representation", "Agents abroad will now send you foreign offers.", openDevelop, !0); }
+      else if (id === "pc") { if (window.PC) window.PC.open(); else notice("Production company", "The Production Company pack is not loaded.", openDevelop, !0); }
     });
   }
   const _e = window.openSchool;

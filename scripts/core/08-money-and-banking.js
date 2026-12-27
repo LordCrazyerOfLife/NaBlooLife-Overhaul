@@ -1651,6 +1651,7 @@
                 go: (o) => {
                   if (state.bankLock && e) return;
                   if (((o = Math.min(o, e ? state.money : state.cash || 0)), !(o > 0))) return;
+                  if (!e && window.FL_LAUNDER && typeof FL_LAUNDER.depositCheck === "function" && !FL_LAUNDER.depositCheck(o)) return;
                   say(
                     e ? `I withdrew ${usd(o)} in cash from ${a}.` : `I deposited ${usd(o)} in cash at ${a}.`,
                   ),

@@ -12,7 +12,6 @@ on:
     paths-ignore:
       - "**/*.md"
       - "unsorted/_art-src/**"
-      - "unsorted/dev/**"
       - "offline/**"
       - "webview-ios/shell/**"
       - "webview-app/**"
@@ -30,7 +29,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  tests:
+    name: Tests (Node)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Install the test tools
+        working-directory: unsorted/dev
+        run: npm install --no-audit --no-fund --ignore-scripts
+
+      # The suite is a required step before any web, iOS or desktop package is built or published.
+      - name: Run the test suite
+        run: python3 unsorted/dev/_sweep_tests.py --jobs 2
+
   web:
+    needs: tests
     name: Web bundle (www.zip)
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -131,6 +150,7 @@ jobs:
           git push origin HEAD:main
 
   ios:
+    needs: tests
     name: iOS IPA (unsigned)
     runs-on: macos-15
     timeout-minutes: 75
@@ -213,6 +233,7 @@ jobs:
           gh release upload latest dist/NaBlooLife-unsigned.ipa --clobber
 
   desktop:
+    needs: tests
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60

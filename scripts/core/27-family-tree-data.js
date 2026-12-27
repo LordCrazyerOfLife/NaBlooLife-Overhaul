@@ -195,6 +195,12 @@
         }
         // [fix] if the app was suspended before IndexedDB finished, the synchronous backup is newer
         if (backup && (!t || !t.state || +backup.savedAt > +((t.summary && t.summary.savedAt) || 0))) t = backup;
+        // [Save Manager] bring old records up to the current schema before anything reads them
+        try {
+          if (t && window.Engine && Engine.Storage && typeof Engine.Storage.migrate === "function") t = Engine.Storage.migrate(t);
+        } catch (err) {
+          console.warn("[load] migration", err);
+        }
         if (!t || !t.state || t.state.dead === true || (t.state.dead == null && t.summary && t.summary.dead))
           throw new Error("no playable save");
         const a = t.state,
@@ -351,6 +357,9 @@
               else idx.unshift(fresh);
               setLivesIndex(idx);
             } catch {}
+          })(),
+          (() => {
+            try { window.Engine && Engine.Events && Engine.Events.emit("life:loaded", { id: state.lifeId }); } catch {}
           })(),
           window.dispatchEvent(new Event("bl-life-ready"));
       }

@@ -1,4 +1,4 @@
-// Mods de usuario: hasta 100 MB, guardados en IndexedDB del dispositivo (no en localStorage ni en servidores).
+// Mods de usuario: hasta 150 MB, guardados en IndexedDB del dispositivo (no en localStorage ni en servidores).
 // jsdom no trae IndexedDB: se inyecta uno falso en memoria con la misma interfaz minima (open/transaction/put/get/delete).
 const path = require("path");
 const { pathToFileURL } = require("url");
@@ -67,7 +67,7 @@ function fakeIDB() {
   await wait(800);
   const MSGS = [];
   w.notice = (t, m) => MSGS.push(String(t) + " " + String(m));
-  ok(ev("FL_MODS_USER.maxBytes") === 100 * 1024 * 1024, "limite por mod: 100 MB");
+  ok(ev("FL_MODS_USER.maxBytes") === 150 * 1024 * 1024, "limite por mod: 150 MB");
 
   // 1) pegar un mod de 6 MB (antes el limite era 1.5 MB): va al IndexedDB, no a localStorage
   const pad = "x".repeat(6 * 1024 * 1024);

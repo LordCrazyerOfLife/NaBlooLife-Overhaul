@@ -1,0 +1,8 @@
+{
+  "name": "nabloolife-dev-tests",
+  "private": true,
+  "description": "Node test harness for NaBlooLife (run from unsorted/: node dev/<name>_test.js)",
+  "dependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

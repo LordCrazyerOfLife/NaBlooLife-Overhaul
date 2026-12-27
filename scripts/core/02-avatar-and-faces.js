@@ -2153,7 +2153,6 @@ function zodiacSign() {
           ["occ/restaurants.png", "Restaurant Jobs", "Work at a real restaurant chain", CHEV, "restaurants"],
           ["occ/employers.png", "Big Employers", "Amazon, Walmart, DoorDash & Uber Eats", CHEV, "employers"],
           ["occ/special.png", "Special Careers", "Find a special career", CHEV, "special", "special"],
-          ["occ/painting.png", "Painting", "Paint, exhibit and sell your art", CHEV, "painting"],
         ];
       (OCC[1][4] = "freelance"),
         [

@@ -1,3 +1,30 @@
+NaBlooLife · December 26, 2026 (Money laundering, studios, acting and a new engine)
+
+Dirty cash, business fronts, a production company, a full acting career and a new engine under every year.
+
++ NEW: Money Laundering overhaul. Stolen and dirty money is now on-hand dirty cash, shown in red in the header. You can spend it in cash, but depositing cash in a bank can get you arrested (30% chance).
++ NEW: Business fronts in Crime > Money Laundering. Buy and run a Car Wash, Laundromat, Neighborhood Bar, Construction Firm, Casino Chips, Offshore Shell Company or Crypto Mixer. Each has legitimate income, upkeep, upgrades, a manager, expansion and business events. Laundering through a business is a separate action limited by its size and yearly capacity.
++ NEW: Career-based businesses for laundering: your film studio, record label and pro sports contract. They have bigger capacity and friendlier cuts.
++ NEW: Audits are now investigations. An audit opens a five-stage review (irregularity detected, investigation opened, funds held, legal notice, ready for resolution) that can take years. You can cooperate, contest the findings, hire legal counsel or fight in court. A case can close with a fine or criminal charges instead of an automatic arrest.
++ NEW: Cash purchases. Spend cash (including dirty cash) on a prepaid phone, a night out, a gold chain, designer clothes, a luxury watch or a used car.
++ FIX: Bank deposits now check dirty cash before you deposit it, and laundering risk depends on heat, open investigations and open cases.
++ NEW: Production Company content pack (Occupation > Special Careers, also from Acting > Career Development). Found your own studio and grow from Independent Studio to Established Studio to Major Production Company. Greenlight feature films, TV series, limited series and streaming movies; choose the script, director, budget, cast, your role, financing and distribution; hire seven staff roles, buy scripts and sign actors; make investor, studio, streaming, catalogue and marketing deals; visit sets, walk premieres, launch marketing and release or cancel projects; sell distribution, renew series, browse your filmography and expand the company. Yearly company events include investors, stars, rivals, festivals and awards.
++ NEW: Movie Director sequels. After a film you can make a Direct Sequel, a Prequel, a Spin-off or a Reboot, each with its own title, story and review effects. Reboots that miss the mark get bad reviews.
++ NEW: Movie Director frequent collaborators. Actors you worked with three or more times are marked as Frequent Collaborators, are easier to cast and appear in a special casting list. Film details show the sequel type.
++ NEW: More Movie Director events. A new event pack adds 152 production events (set problems, actors, weather, permits, unions, leaks and more) and 16 post-release events (rights, festivals, streaming deals, awards, remakes, piracy, restoration and more).
++ NEW: Acting career expansion. Adults get Career & Celebrity menus: Opportunities (casting director invitations, exclusive studio contract, international representation and projects, replacement roles, franchise roles, career comeback), Celebrity Life (magazine covers, talk shows, endorsements, brand ambassador, charity events, galas and franchise face) and Career Development (genre specialization, method acting, acting coach, publicist, stage name, international representation and a shortcut to your Production Company).
++ NEW: Acting offers and on-set life. Auditions for Lead, Supporting or high-quality roles go to a callback; you can ask for a higher salary or a larger role during an offer; a Premiere Night card opens after a movie release; adult on-set events play with your co-stars; reputation grows from good rolls; old colleagues recommend you for new offers; coworker relationships stay after a production ends.
++ NEW: New central game engine. Every year runs in six steps: advance the year, simulate the world, update the player, collect old events, pick new events and show results. Saves, mods and error diagnostics now use the same engine.
++ NEW: Yearly event scheduler. Events are ordered by priority and weight, respect cooldowns, are grouped by type and do not conflict with each other in the same year. Essential events such as deaths are never blocked.
++ NEW: Safer saves. Each save now has a format version and older lives migrate automatically when they load. A save is locked while it writes, skipped when nothing changed, backed up before writing and checked when it loads.
++ NEW: Real family structure. Every relative has a unique ID. Parents, children, siblings, grandparents, aunts and uncles, cousins, nieces and nephews are linked as real people. Links show biological, adoptive and step relationships, and new babies are recorded with their full family data.
++ CHANGE: Family deaths are now simulated separately for each person and no longer use the event odds modifier, so one setting cannot wipe out a whole family in the same year.
++ NEW: Mod lifecycle. Mods can install, start, stop and dispose; declare an API version, dependencies and permissions; and keep their own storage separate from other mods. Mod Loader switches use this system, and older mods keep working as before.
++ FIX: Error guards for NaN values and QoL crashes now react to important moments such as a new year, loading a life and saving, with a backup check every 15 seconds.
++ CHANGE: Five new test suites cover the engine, year phases, family structure and family deaths, plus a 500-life, 80-year simulation. The full automatic battery now has 118 passing tests.
++ CHANGE: Web, iOS and desktop builds now wait for the test job before they publish, so a broken build does not go out.
++ CHANGE: The duplicate Painting row was removed from the Occupation menu; painting stays available in its own career screen.
+
 NaBlooLife · December 25, 2026 (Risky Moves, Hotel & Resort Empire and Investor Hub)
 
 A hotel empire, an Investor Hub, risky choices in seven careers and a haggle slider for prices.
@@ -12,11 +39,6 @@ A hotel empire, an Investor Hub, risky choices in seven careers and a haggle sli
 + FIX: Hotels now use 120 designs and 12 award trophies. You can pick a design when you build, buy a Signature design for a fee and change the design later. Hotel news go to the world ticker.
 + FIX: Duplicating or exporting a saved life in Settings Hub no longer fails on circular family links. Exported JSON is safe to import again.
 + FIX: Crime Life shared events only happen to adult members of a criminal organization, never to babies or children.
-
-NaBlooLife · December 25, 2026 (Country taxes, offshore accounts, saves and money fixes)
-
-Every country has its own modern tax profile, and offshore accounts keep money out of the tax report.
-
 + NEW: Modern country tax profiles. Denmark has high brackets (top rate 56%), Monaco and the UAE have 0% income tax, and the rest of the countries use their own top rate, contributions, deduction and credit. Taxes screens show your country profile and top rate.
 + NEW: Offshore bank accounts in Assets > Bank. Open an account in one of 10 tax havens, move money in and out and close the account. Offshore money is not taxed, does not count in declared wealth and is safe from hackers. A large balance or a criminal record can trigger a yearly tax authority audit with choices to settle, fight in court or refuse.
 + FIX: Saving works again after a life is restored. If a save lost its life ID, the game repairs it from the saved record. Switching lives is cancelled when the current life cannot be saved.
@@ -28,10 +50,6 @@ Every country has its own modern tax profile, and offshore accounts keep money o
 + FIX: Crime Network, Police Options and other content pack screens no longer overlap text or show black text in dark theme. Rows grow with their text.
 + CHANGE: December now turns on the festive red and gold theme automatically. Christmas Mode and Christmas Dark Mode were removed from the theme list.
 + CHANGE: Long screen titles no longer touch the back and search buttons. Rows grow with their text and lists have room at the bottom for floating buttons.
-
-NaBlooLife · December 25, 2026 (Android launcher, mod loader and smoother minigames)
-
-A launcher that updates itself, a Mod Loader with working switches and faster minigames.
 
 + NEW: Android launcher (app version 2.1.0). It loads from nabloolife.com/launcher, keeps a cached copy and a packaged fallback, checks for updates and still opens when you are offline.
 + NEW: Weapon mods editor (weapon-mod-editor.html) and weapon-mods.js to place attachments on weapon images with anchors and masks.

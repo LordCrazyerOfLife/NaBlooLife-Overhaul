@@ -143,13 +143,28 @@
     else if (typeof state.age === "number" && lastAge != null) { record("age", state.age, lastAge); state.age = lastAge; }
   }
 
+  // [Engine] checks run on real operations (year results, life load, before save) and a slow fallback
+  // timer only catches stray writes. The old 1.5 s full-state sweep is gone.
   sweep();
-  const timer = setInterval(() => {
+  const runSweep = () => {
     if (typeof document !== "undefined" && document.hidden) return;
-    sweep();
-  }, 1500);
+    try { sweep(); } catch (e) { try { console.warn("[nan-guard]", e); } catch {} }
+  };
+  const offs = [];
+  try {
+    if (window.Engine && Engine.Events && typeof Engine.Events.on === "function") {
+      offs.push(Engine.Events.on("year:results", runSweep, { src: "nan-guard" }));
+      offs.push(Engine.Events.on("life:loaded", runSweep, { src: "nan-guard" }));
+      offs.push(Engine.Events.on("save:before", runSweep, { src: "nan-guard" }));
+      offs.push(Engine.Events.on("state:replaced", runSweep, { src: "nan-guard" }));
+    }
+  } catch {}
+  const timer = setInterval(runSweep, 15000);
   const report = () => LOG.map((e) => `[age ${e.age}] ${e.key} <- ${e.bad} (kept ${e.kept})\n  ${e.stack}`).join("\n\n") || "No bad values were blocked.";
   // same shape the old Money Guard pack had, in case something still reads it
   window.FL_MONEYGUARD = { log: () => LOG.slice(), installed: () => true, value: () => (typeof state !== "undefined" ? state.money : 0) };
-  window.FL_NANGUARD = { log: () => LOG.slice(), report, sweep, clear: () => (LOG.length = 0), _stop: () => clearInterval(timer) };
+  window.FL_NANGUARD = {
+    log: () => LOG.slice(), report, sweep, clear: () => (LOG.length = 0),
+    _stop: () => { clearInterval(timer); offs.forEach((off) => { try { off(); } catch {} }); },
+  };
 })();

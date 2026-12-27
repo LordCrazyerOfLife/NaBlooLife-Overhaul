@@ -15,7 +15,9 @@ const ok = (c, m) => { if (!c) fails++; console.log((c ? "  ok   " : "  FAIL ") 
     await wait(150);
     if (w.FL_SAVES && w.MOD_LOADER && ev("typeof openModSettings === 'function'")) break;
   }
-  await wait(700);
+  // the Mod Loader hook runs on DOMContentLoaded (which can be late in jsdom while remote CSS times out)
+  for (let i = 0; i < 100 && !ev("typeof openModSettings === 'function' && openModSettings === MOD_LOADER.open"); i++) await wait(150);
+  await wait(300);
   ok(!!w.MOD_LOADER && !!w.FL_MODS_USER, "cargan MOD_LOADER y FL_MODS_USER");
   ok(ev("openModSettings === MOD_LOADER.open"), "openModSettings (viejo Workshop) ahora abre el Mod Loader");
   const txt = () => ev("sList.textContent").replace(/\s+/g, " ");
