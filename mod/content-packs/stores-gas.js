@@ -29,7 +29,8 @@
   const vehicles = () => { try { const a = (state && (state.cars || state.vehicles)) || []; return Array.isArray(a) ? a : []; } catch { return []; } };
   const fuelOf = (car) => {
     if (!car) return null;
-    const n = Number(car.fuel);
+    const raw = car.fuel;
+    const n = raw == null || raw === "" ? 40 : Number(raw);
     return clamp(Number.isFinite(n) ? n : 40);
   };
   const isFamous = () => {
@@ -46,6 +47,7 @@
   };
   const S = () => {
     if (typeof state === "undefined") return null;
+    if (!state.storesGas || typeof state.storesGas !== "object") state.storesGas = {};
     const d = (state.storesGas ||= { visits: {}, storeName: "QuickStop Gas & Go", addiction: { nicotine: 0, alcohol: 0 }, robbed: 0, gas: 0 });
     d.visits ||= {}; d.addiction ||= { nicotine: 0, alcohol: 0 };
     if (!Number.isFinite(Number(d.robbed))) d.robbed = 0;
@@ -282,6 +284,7 @@
     if (typeof sBack !== "undefined") { sBack.innerHTML = typeof BACK_ICON !== "undefined" ? BACK_ICON : "‹"; sBack.onclick = () => { try { openActivities(); } catch {} }; }
     const notes = [];
     processTabs(d, notes);
+    if (notes.length && typeof renderStats === "function") renderStats();
     const v = Number(d.visits[d.storeName]) || 0;
     const clerk = syncClerk(d);
     const rel = Math.round(Number(clerk.rel) || 0);

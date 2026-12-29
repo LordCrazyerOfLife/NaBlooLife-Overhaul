@@ -1,14 +1,16 @@
-NaBlooLife · December 29, 2026 (Game Dev research, tutorial cleanup and Stores & Gas redesign)
-
-Game Dev research now changes real stats, games take years with a progress bar, tutorial blocks are removed from the UI, and Stores & Gas has a new card layout with events.
-
-+ NEW: Game Dev research technologies now improve real stats: graphics, gameplay, physics, audio, narrative, animation and world raise Quality; tools and cloud raise Speed; store and security raise Revenue; network, VR, accessibility and data raise Sales; mobile raises phone sales. Each technology and branch shows its effect.
-+ NEW: Game Dev projects now take time. Development duration depends on budget, platform, style, team speed and research. Small games can release the same year; longer games show a yearly progress bar, save progress in state and release automatically when complete.
-+ NEW: Stores & Gas redesign. A header card shows the persistent clerk (name, face and relationship that grows with visits), the clerk bond bar, addiction totals and the current vehicle fuel level. The five existing actions are cards under Store, and a new Today at QuickStop section shows a rotating event with choices.
-+ NEW: Stores & Gas events: broke regular on credit with a tab that must be paid back next year, robbery in line (intervene, record, leave), fan photo when the player is famous, winning scratch card on the floor (keep or return), bad gas station hot dog, leaving without paying for gas, and a shady parking lot offer. Each choice changes money, stats, relationship, fuel or legal record.
-+ CHANGE: Removed tutorial and explainer text blocks across Indie Games/Game Dev, Celebrity World, Production and Streaming, plus magic, Dexter, Wall Street investor, football, astronaut, restaurant, horse farm, school life and other screens. Gameplay info (prices, requirements, stats, warnings and labels) stays. Removed the old football life guide card and unused translation strings.
-+ CHANGE: Bumped content pack and core script versions and rebuilt i18n files.
-
+NaBlooLife · December 29, 2026 (Game Dev research, tutorial cleanup and Stores & Gas redesign)
+
+Game Dev research now changes real stats, games take years with a progress bar, tutorial blocks are removed from the UI, and Stores & Gas has a new card layout with events.
+
++ NEW: Game Dev research technologies now improve real stats: graphics, gameplay, physics, audio, narrative, animation and world raise Quality; tools and cloud raise Speed; store and security raise Revenue; network, VR, accessibility and data raise Sales; mobile raises phone sales. Each technology and branch shows its effect.
++ NEW: Game Dev projects now take time. Development duration depends on budget, platform, style, team speed and research. Small games can release the same year; longer games show a yearly progress bar, save progress in state and release automatically when complete.
++ NEW: Stores & Gas redesign. A header card shows the persistent clerk (name, face and relationship that grows with visits), the clerk bond bar, addiction totals and the current vehicle fuel level. The five existing actions are cards under Store, and a new Today at QuickStop section shows a rotating event with choices.
++ NEW: Stores & Gas events: broke regular on credit with a tab that must be paid back next year, robbery in line (intervene, record, leave), fan photo when the player is famous, winning scratch card on the floor (keep or return), bad gas station hot dog, leaving without paying for gas, and a shady parking lot offer. Each choice changes money, stats, relationship, fuel or legal record.
++ CHANGE: Removed tutorial and explainer text blocks across Indie Games/Game Dev, Celebrity World, Production and Streaming, plus magic, Dexter, Wall Street investor, football, astronaut, restaurant, horse farm, school life and other screens. Gameplay info (prices, requirements, stats, warnings and labels) stays. Removed the old football life guide card and unused translation strings.
++ CHANGE: Bumped content pack and core script versions and rebuilt i18n files.
++ FIX: Stores & Gas fuel display now matches the gas action for vehicles without a fuel value, tab payments refresh the money bar, and malformed store saves are repaired on open.
++ FIX: Removed remaining helper lines on Astronaut public appearances and records, Magic targets/expelled coven/Tome, and Restaurant empty venues.
+
 NaBlooLife · December 28, 2026 (Boxing fixes, new careers, crime, family, social, spy and banking)
 
 Boxing fixes, new playable careers, prison overhaul, family and social updates, crime additions and banking fixes.

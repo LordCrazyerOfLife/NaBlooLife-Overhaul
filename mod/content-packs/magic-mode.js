@@ -744,7 +744,7 @@
     h += sec("Who is the target?");
     h += row("self", icoE(sp.fx === "boon" || sp.fx === "charm" ? "2728" : "1fa84"), "Yourself", "Use it on yourself");
     const list = people();
-    if (!list.length) h += plainRow("Nobody around", "You do not know anyone yet.");
+    if (!list.length) h += plainRow("Nobody around", "No known people");
     for (const p of list) h += row("t:" + p.key, icoE(p.ref.g === "f" ? "1f469" : "1f468", null), `${p.name}`, `${p.kind} · relationship ${Math.round(Number(p.ref.rel) || 0)}/100${p.ref.magic ? " · " + p.ref.magic.name : ""}`);
     sList.innerHTML = h;
     const map = { self: () => { const res = castSpell(sp.id, null); note(sp.name, res ? res.text : err(), openHub); } };
@@ -834,7 +834,7 @@
       wire({ leave: () => card({ title: "Leave " + cv.name + "?", lead: "You keep everything you learned. The coven will remember it.", choices: [["Leave", () => { leaveCoven(); openCoven(); }], ["Stay", () => {}]] }) });
       return;
     }
-    if (r.expelledId && COVEN(r.expelledId)) h += plainRow("Expelled from " + COVEN(r.expelledId).name, `Fresh-start witches welcome in any other coven. ${COVEN(r.expelledId).name} will take you back after two years.`, icoE(COVEN(r.expelledId).hex));
+    if (r.expelledId && COVEN(r.expelledId)) h += plainRow("Expelled from " + COVEN(r.expelledId).name, `${COVEN(r.expelledId).name} will take you back after two years.`, icoE(COVEN(r.expelledId).hex));
     if ((Number(state.age) || 0) < 10) h += plainRow("Too young", "Magic wakes at age 10.");
     for (const side of ["good", "evil"]) {
       h += sec((side === "good" ? "Good" : "Evil") + " covens");
@@ -860,7 +860,7 @@
     for (const k of RANKS) h += plainRow(k.name, `${r.power >= k.at ? "Reached" : "At " + k.at + " power"} · ${k.casts} casts a year · tier ${RANKS.indexOf(k) + 1} magic · ${k.desc}`, icoE(r.power >= k.at ? "2b50" : "1f319"));
     h += sec("Recipes brewed (" + Object.keys(r.potions).length + "/" + POTIONS.length + ")");
     const known = POTIONS.filter((p) => r.potions[p.id]);
-    if (!known.length) h += plainRow("None yet", "Brew a potion to write it in the Tome.");
+    if (!known.length) h += plainRow("None yet", "0 brewed");
     for (const p of known) h += plainRow(p.name, p.desc, icoE(p.hex));
     h += sec("Recent magic");
     const log = r.castLog.slice(-10).reverse();

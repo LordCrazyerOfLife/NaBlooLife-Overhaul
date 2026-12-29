@@ -229,7 +229,7 @@ A.realScreen();
 ok(byData("rc").length > 0, "la lista de gente real no pinto");
 const realRow = byData("rc")[0];
 A.realStarScreen(realRow.dataset.rc);
-ok(/Known for/.test(HTML) && /Factual profile/.test(HTML), "la ficha real no pinto los datos");
+ok(/Known for/.test(HTML) && !/Factual profile/.test(HTML), "la ficha real pinta sus datos sin fila de tutorial");
 ok(!/Approach/.test(HTML), "la ficha real ofrece interacciones simuladas");
 
 // ---- peso y limpieza

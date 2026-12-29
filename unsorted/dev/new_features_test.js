@@ -387,7 +387,7 @@ async function ready(g, ms = 30000) {
   if (rowOk) {
     ev("document.querySelector('[data-pack=\"streaming\"]').click(); true");
     await wait(300);
-    ok(ev("sTitle.textContent === 'STREAMING' && /Subscribers & Ad Revenue/.test(sList.textContent)"), "Streaming hub opens from the Special Careers row");
+    ok(ev("sTitle.textContent === 'STREAMING' && /subscribers/i.test(sList.textContent) && /Streaming Records/.test(sList.textContent)"), "Streaming hub opens from the Special Careers row");
   } else {
     ok(false, "Streaming hub opens from the Special Careers row");
   }

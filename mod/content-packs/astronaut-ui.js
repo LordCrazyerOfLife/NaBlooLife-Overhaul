@@ -242,7 +242,7 @@
     const p = A.A(), info = A.promotionInfo();
     let html = `<div class="row sm" style="display:block"><b>Current rank: ${esc(RANKS[p.rank].t)}</b><span>Salary ${esc(usd(state.job ? state.job.pay : p.pay))}/yr · Performance ${Math.round(p.performance)}% · Prestige ${Math.round(p.prestige)}%</span></div>`;
     if (info.top) {
-      html += `<div class="row sm" style="display:block"><b>Top of the astronaut corps</b><span>You already hold the highest rank. The only way is up, into orbit.</span></div>`;
+      html += `<div class="row sm" style="display:block"><b>Top of the astronaut corps</b><span>Highest rank reached</span></div>`;
     } else {
       const reqs = [
         { label: `Training ${info.next.train}%`, ok: p.training >= info.next.train, value: `${Math.round(p.training)}%` },
@@ -268,7 +268,7 @@
   function openPublic() {
     if (!A.onDuty()) return openAstronaut();
     const p = A.A(), yr = A.YR(p);
-    const html = `<div class="row sm" style="display:block"><b>Fame ${Math.round(p.fame)}%</b><span>One public appearance a year. Fame and prestige help the promotion board.</span></div>` +
+    const html = `<div class="row sm" style="display:block"><b>Fame ${Math.round(p.fame)}%</b><span>1 public appearance a year · ${yr.public ? "done this year" : "available"}</span></div>` +
       PUBLIC.map((a) => {
         const locked = !!yr.public || (a.once && p.book);
         const fx = `Fame +${a.fx.fame || 0}${a.fx.money ? ` · Money +${usd(a.fx.money)}` : ""}${a.fx.happy ? ` · Happy +${a.fx.happy}` : ""}${a.fx.perf ? ` · Perf +${a.fx.perf}` : ""}`;
@@ -361,7 +361,7 @@
     const log = (p.careerLog || []).slice(-25).reverse().map((x) => `<div class="row sm" style="display:block"><b>Age ${x.age}</b><span>${esc(x.text)}</span></div>`).join("");
     const html = `<div class="row sm" style="display:block"><b>Astronaut record</b><span>Fame ${Math.round(p.fame)}% · Prestige ${Math.round(p.prestige)}%</span></div>` +
       rows.map(([k, v]) => `<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0"><span>${esc(k)}</span><span style="text-align:right;max-width:60%">${esc(v)}</span></div>`).join("") +
-      `<div class="sec">Career log</div>` + (log || `<div class="row sm" style="display:block"><b>Nothing yet</b><span>Training, flights and awards show up here.</span></div>`);
+      `<div class="sec">Career log</div>` + (log || `<div class="row sm" style="display:block"><b>No records yet</b></div>`);
     show("ASTRONAUT RECORD", A.onDuty() ? openCareer : openSpaceCenter, html);
   }
 

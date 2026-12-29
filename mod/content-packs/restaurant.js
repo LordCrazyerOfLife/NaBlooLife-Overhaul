@@ -584,7 +584,7 @@
     h += row("recipe", ico("restaurant/receta.png", "1f4d6"), "Recipe Book", `Level ${r.recipeLevel}/3 · ${Math.min(dishesOf("it").length, unlockCount(r.recipeLevel))}+ dishes per cuisine · ${capOf()} dishes on a menu`);
     h += row("trend", ico("restaurant/tendencia.png", "1f4c8"), "Foodie trend", `${trendNow().name} · ${trendText(trendNow())}`);
     h += sec("Your venues");
-    if (!n) h += plainRow("No venues yet", (Number(state.age) || 0) < 18 ? "Available at 18" : "");
+    if (!n) h += plainRow("No venues yet", (Number(state.age) || 0) < 18 ? "Available at 18" : "0 opened");
     for (const v of venues()) {
       const T = TYPES()[v.type] || TYPES().restaurant;
       h += row("venue:" + v.id, ico(venueArt(v), T.hex, "1f37d-fe0f"), v.name + awardStars(v), `${T.name} · ${CU(v.cuisine).name} · popularity ${v.popularity} · ${money(v.lastIncome)} last year`);
