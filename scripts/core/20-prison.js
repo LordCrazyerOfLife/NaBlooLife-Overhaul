@@ -25,8 +25,9 @@
           e.repeat &&
             (say(`Because of my prison record, the judge added ${e.repeat} year${e.repeat > 1 ? "s" : ""} to my sentence.`),
             plog(`${e.repeat} year(s) added for my prison record.`)),
-          jailUI(),
-          window.FL_CRIME && FL_CRIME.prison && FL_CRIME.prison.onIntake && FL_CRIME.prison.onIntake(e);
+          jailUI();
+        try { window.FL_PAROLE && FL_PAROLE.onPrison && FL_PAROLE.onPrison(e); } catch (err) {}
+        window.FL_CRIME && FL_CRIME.prison && FL_CRIME.prison.onIntake && FL_CRIME.prison.onIntake(e);
       }
       function jailUI() {
         phoneEl.classList.toggle("jailed", !!state.prison), updateDockTab(), renderAvatar(), renderStats();
@@ -57,7 +58,10 @@
       }
       const bribeNeed = (t) => ({ Minimum: 5e3, Medium: 4e4, Maximum: 2e5 }[t.sec] || 4e4) * Math.min(4, t.years / 5 + 0.5);
       const pjMul = () => (typeof window.inflFx === "function" ? window.inflFx() || 1 : 1);
-      const paroleEligible = (e) => !e.death && e.served >= Math.ceil(e.years / 2);
+      const parolePct = (e) => {
+        try { return window.FL_PAROLE && FL_PAROLE.pct ? Math.max(0.1, Math.min(0.9, Number(FL_PAROLE.pct(e)) || 0.5)) : 0.5; } catch (err) { return 0.5; }
+      };
+      const paroleEligible = (e) => !e.death && e.served >= Math.ceil(e.years * parolePct(e));
       function prisonIntake(e) {
         e.years0 = e.years;
         e.did = e.did || {};
@@ -75,7 +79,8 @@
       function prisonSummary(e) {
         if (e.death) return `<div class="sec">Execution at age ${e.death.age} · no parole</div>`;
         const left = Math.max(1, e.years - e.served);
-        const pe = paroleEligible(e) ? "parole hearing available" : `parole from age ${state.age + Math.max(1, Math.ceil(e.years / 2) - e.served)}`;
+        const need = Math.ceil(e.years * parolePct(e));
+        const pe = paroleEligible(e) ? "parole hearing available" : `parole from age ${state.age + Math.max(1, need - e.served)}`;
         return `<div class="sec">${yrs(left)} left · ${pe}</div>`;
       }
       function releaseExtras(a, t) {
@@ -91,6 +96,7 @@
         if (!esc && /^Parole$/i.test(t) && !a.death) {
           const left = Math.max(1, Math.min(5, Math.ceil(a.years - a.served)));
           state.paroleTerm = { until: state.age + left, crime: a.crime };
+          try { window.FL_PAROLE && FL_PAROLE.onRelease && FL_PAROLE.onRelease(a); } catch (err) {}
           x += `<br><br>You are on parole until age ${state.age + left}. Check in with your officer and stay out of trouble.`;
         }
         if (window.FL_CRIME && FL_CRIME.prison && FL_CRIME.prison.releaseHook) {
@@ -140,15 +146,15 @@
         const e = state.prison;
         if (!e) return;
         if (e.death) return prRes("Parole", "There is no parole on death row.");
-        if (!paroleEligible(e)) return prRes("Parole", `You are not eligible yet. You can ask for a hearing once you have served ${yrs(Math.ceil(e.years / 2))}.`);
+        if (!paroleEligible(e)) return prRes("Parole", `You are not eligible yet. You can ask for a hearing once you have served ${yrs(Math.ceil(e.years * parolePct(e)))}.`);
         if (e.behavior < 30) return prRes("Parole", "The board will not even hear you with a record like yours. Behave first.");
         if (!useDid(e, "parole", 1)) return prRes("Parole", "You already had a hearing this year.");
         screen.classList.remove("open");
-        paroleBoard(e);
+        (window.FL_PAROLE && FL_PAROLE.board ? FL_PAROLE.board(e) : paroleBoard(e));
       }
       const VISIT_NAMES = () => {
         const out = [];
-        const nm = (p, role) => ({ p, who: `${p.first || p.name || "Someone"}${role ? " (" + role + ")" : ""}` });
+        const nm = (p) => ({ p, who: [p.first || p.name || "Someone", p.last].filter(Boolean).join(" ") });
         (state.lovers || []).forEach((l) => l && !l.dead && typeof l.rel === "number" && out.push(nm(l, "partner")));
         state.spouse && typeof state.spouse.rel === "number" && out.push(nm(state.spouse, "spouse"));
         (state.parents || []).forEach((p) => p && !p.dead && typeof p.rel === "number" && out.push(nm(p, p.role)));
@@ -466,7 +472,7 @@
           a("jobs", "jobs", "Prison Jobs", o(e.job ? e.job[0] : "Get a prison job"), CHEV) +
           a("yard", "yard", "Prison Yard", sBar("Respect", e.respect), CHEV) +
           a("parole", "appeal", "Parole Hearing", o(e.death ? "No parole on death row" : paroleEligible(e) ? "Ask the board for a hearing" + lt(e, "parole") : "Not eligible yet")) +
-          a("visit", "letter", "Visitors", o("Family and partner visits" + lt(e, "visit"))) +
+          a("visit", "../emoji/1f46a", "Visitors", o("Family and partner visits" + lt(e, "visit"))) +
           a("routine", "mind", "Yearly Routine", o("Do your useful activities in one go")) +
           (window.FL_CRIME && FL_CRIME.prison ? a("crimenhub", "yard", "Prison Life", o("Prison respect, contraband, guards, tunnel and ways out"), CHEV) : "") +
           a("plog", "sentence", "Prison Log", o("What happened inside"), CHEV) +
@@ -502,12 +508,16 @@
       // the prison menu stays: after the notice closes you land back on the screen you were on
       const prRes = (e, t, a) => {
         a && (say(a), plog(a)),
-          renderStats(),
-          notice(e, t, () => {
-            if (state.prison && !state.dead && prBack) {
-              try { prBack(); } catch (er) {}
-            }
-          });
+          renderStats();
+        if (state.prison && !state.dead && prBack) {
+          const st = sList.scrollTop;
+          try { prBack(); sList.scrollTop = st; } catch (er) {}
+        }
+        notice(e, t, () => {
+          if (state.prison && !state.dead && !(screen && screen.classList && typeof screen.classList.contains === "function" && screen.classList.contains("open"))) {
+            try { prBack(); } catch (er) {}
+          }
+        });
       };
       function prisonAction(e) {
         const t = state.prison,
@@ -1711,7 +1721,7 @@
             400,
           );
         if (paroleEligible(e) && e.paroleAt !== state.age && chance(state.age >= (e.paroleNext || 0) ? 0.55 : 0.2))
-          return (e.paroleAt = state.age), setTimeout(() => whenClear(() => paroleBoard(e)), 450);
+          return (e.paroleAt = state.age), setTimeout(() => whenClear(() => (window.FL_PAROLE && FL_PAROLE.board ? FL_PAROLE.board(e) : paroleBoard(e))), 450);
         if (prisonGift(e)) return;
         const t = (e.evSeen ||= {}),
           a = (window.PRISON_EVENTS || []).filter((t) => !e.juv || t.juv),
@@ -2124,6 +2134,7 @@
       }
       // after a parole release you have conditions for a few years: random check-ins, and skipping them can send you back
       document.getElementById("ageBtn").addEventListener("click", () => {
+        if (window.FL_PAROLE && FL_PAROLE.active && FL_PAROLE.active()) return;
         const p = state.paroleTerm;
         if (!p || state.dead || state.prison) return;
         if (state.age >= p.until) {

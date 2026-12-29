@@ -513,7 +513,7 @@ que el usuario diga "es mio" no cuenta.
       }),
     },
     {
-      id: "cheapguy", t: T("Cheap Gun From a Guy", "Arma barata de un tipo", "Arma barata de um cara"), sel: null, icon: E("1f575"), cond: () => state.age >= 18,
+      id: "cheapguy", t: T("Cheap Gun From a Guy", "Arma barata de un tipo", "Arma barata de um cara"), sel: null, icon: E("1f440"), cond: () => state.age >= 18,
       make: (c) => ({
         lead: T("A guy in a parking lot pops his trunk. 'No papers, no questions, half price.'", "Un tipo en un parqueo abre su baúl. 'Sin papeles, sin preguntas, a mitad de precio.'", "Um cara num estacionamento abre o porta-malas. 'Sem papéis, sem perguntas, metade do preço.'"),
         choices: [

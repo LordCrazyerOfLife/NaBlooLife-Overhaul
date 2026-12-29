@@ -1,0 +1,272 @@
+{
+  "sources": [
+    {"name": "Official league and tour sites", "url": "https://www.olympics.com/"}
+  ],
+  "sports": {
+    "baseball": {
+      "id": "baseball", "name": "Baseball", "icon": "assets/sports/baseball/baseball.png",
+      "tagline": "From the sandlot to the World Series", "jobTitle": "Baseball Player", "jobCategory": "Pro Baseball", "tourName": "MLB", "majorTier": "Major",
+      "skillLabels": ["Power", "Contact", "Speed", "Fielding", "Focus", "Stamina"],
+      "athletes": [
+        {"name": "Shohei Ohtani", "country": "JPN", "position": "Two-way", "rating": 96, "seedRank": 1},
+        {"name": "Aaron Judge", "country": "USA", "position": "Outfield", "rating": 94, "seedRank": 2},
+        {"name": "Mookie Betts", "country": "USA", "position": "Outfield", "rating": 92, "seedRank": 3},
+        {"name": "Juan Soto", "country": "DOM", "position": "Outfield", "rating": 92, "seedRank": 4},
+        {"name": "Freddie Freeman", "country": "CAN", "position": "First base", "rating": 90, "seedRank": 5},
+        {"name": "Paul Skenes", "country": "USA", "position": "Pitcher", "rating": 90, "seedRank": 6}
+      ],
+      "tournaments": [
+        {"id": "worldseries", "name": "World Series", "tier": "Major", "rounds": 4, "basePrize": 22000, "venue": "MLB"},
+        {"id": "alcs", "name": "ALCS", "tier": "League", "rounds": 3, "basePrize": 12000, "venue": "American League"},
+        {"id": "nlcs", "name": "NLCS", "tier": "League", "rounds": 3, "basePrize": 12000, "venue": "National League"},
+        {"id": "wbc", "name": "World Baseball Classic", "tier": "International", "rounds": 3, "basePrize": 15000, "venue": "World"},
+        {"id": "cws", "name": "College World Series", "tier": "Amateur", "rounds": 3, "basePrize": 8000, "venue": "NCAA"},
+        {"id": "allstar", "name": "MLB All-Star Game", "tier": "Showcase", "rounds": 2, "basePrize": 6000, "venue": "MLB"}
+      ]
+    },
+    "f1": {
+      "id": "f1", "name": "F1", "icon": "assets/sports/f1/f1.png",
+      "tagline": "From karting to the chequered flag", "jobTitle": "F1 Driver", "jobCategory": "Motorsport", "tourName": "Formula 1", "majorTier": "Crown Jewel",
+      "skillLabels": ["Braking", "Cornering", "Top speed", "Racecraft", "Focus", "Stamina"],
+      "athletes": [
+        {"name": "Max Verstappen", "country": "NED", "position": "Driver", "rating": 96, "seedRank": 1},
+        {"name": "Lando Norris", "country": "GBR", "position": "Driver", "rating": 94, "seedRank": 2},
+        {"name": "Charles Leclerc", "country": "MON", "position": "Driver", "rating": 93, "seedRank": 3},
+        {"name": "Oscar Piastri", "country": "AUS", "position": "Driver", "rating": 92, "seedRank": 4},
+        {"name": "George Russell", "country": "GBR", "position": "Driver", "rating": 91, "seedRank": 5},
+        {"name": "Lewis Hamilton", "country": "GBR", "position": "Driver", "rating": 90, "seedRank": 6}
+      ],
+      "tournaments": [
+        {"id": "monaco", "name": "Monaco Grand Prix", "tier": "Crown Jewel", "rounds": 3, "basePrize": 30000, "venue": "Monaco"},
+        {"id": "british", "name": "British Grand Prix", "tier": "Classic", "rounds": 3, "basePrize": 20000, "venue": "Silverstone"},
+        {"id": "italian", "name": "Italian Grand Prix", "tier": "Classic", "rounds": 3, "basePrize": 20000, "venue": "Monza"},
+        {"id": "singapore", "name": "Singapore Grand Prix", "tier": "Night Race", "rounds": 3, "basePrize": 18000, "venue": "Marina Bay"},
+        {"id": "japanese", "name": "Japanese Grand Prix", "tier": "Classic", "rounds": 3, "basePrize": 18000, "venue": "Suzuka"},
+        {"id": "abudhabi", "name": "Abu Dhabi Grand Prix", "tier": "Finale", "rounds": 3, "basePrize": 18000, "venue": "Yas Marina"}
+      ]
+    },
+    "mma": {
+      "id": "mma", "name": "MMA", "icon": "assets/sports/mma/mma.png",
+      "tagline": "From the gym to the world title", "jobTitle": "MMA Fighter", "jobCategory": "Combat Sports", "tourName": "UFC", "majorTier": "World Title",
+      "skillLabels": ["Striking", "Grappling", "Speed", "Durability", "Focus", "Stamina"],
+      "athletes": [
+        {"name": "Islam Makhachev", "country": "RUS", "position": "Lightweight", "rating": 95, "seedRank": 1},
+        {"name": "Jon Jones", "country": "USA", "position": "Heavyweight", "rating": 94, "seedRank": 2},
+        {"name": "Alex Pereira", "country": "BRA", "position": "Light heavyweight", "rating": 93, "seedRank": 3},
+        {"name": "Ilia Topuria", "country": "GEO", "position": "Featherweight", "rating": 93, "seedRank": 4},
+        {"name": "Zhang Weili", "country": "CHN", "position": "Strawweight", "rating": 92, "seedRank": 5},
+        {"name": "Tom Aspinall", "country": "GBR", "position": "Heavyweight", "rating": 92, "seedRank": 6}
+      ],
+      "tournaments": [
+        {"id": "ufcworld", "name": "UFC World Championship", "tier": "World Title", "rounds": 3, "basePrize": 20000, "venue": "UFC"},
+        {"id": "ifw", "name": "UFC International Fight Week", "tier": "Numbered Event", "rounds": 2, "basePrize": 12000, "venue": "Las Vegas"},
+        {"id": "fightnight", "name": "UFC Fight Night", "tier": "Fight Night", "rounds": 2, "basePrize": 8000, "venue": "UFC Apex"},
+        {"id": "pfl", "name": "PFL World Championship", "tier": "World Title", "rounds": 3, "basePrize": 16000, "venue": "PFL"},
+        {"id": "one", "name": "ONE Championship", "tier": "World Title", "rounds": 3, "basePrize": 15000, "venue": "Singapore"},
+        {"id": "cage", "name": "Cage Warriors", "tier": "Regional", "rounds": 2, "basePrize": 6000, "venue": "Europe"}
+      ]
+    },
+    "golf": {
+      "id": "golf", "name": "Golf", "icon": "assets/sports/golf/golf.png",
+      "tagline": "From the range to major glory", "jobTitle": "Golfer", "jobCategory": "Pro Golf", "tourName": "PGA Tour", "majorTier": "Major",
+      "skillLabels": ["Driving", "Irons", "Putting", "Short game", "Focus", "Stamina"],
+      "athletes": [
+        {"name": "Scottie Scheffler", "country": "USA", "position": "Golfer", "rating": 96, "seedRank": 1},
+        {"name": "Rory McIlroy", "country": "NIR", "position": "Golfer", "rating": 94, "seedRank": 2},
+        {"name": "Xander Schauffele", "country": "USA", "position": "Golfer", "rating": 92, "seedRank": 3},
+        {"name": "Jon Rahm", "country": "ESP", "position": "Golfer", "rating": 91, "seedRank": 4},
+        {"name": "Collin Morikawa", "country": "USA", "position": "Golfer", "rating": 90, "seedRank": 5},
+        {"name": "Ludvig Åberg", "country": "SWE", "position": "Golfer", "rating": 90, "seedRank": 6}
+      ],
+      "tournaments": [
+        {"id": "masters", "name": "Masters Tournament", "tier": "Major", "rounds": 4, "basePrize": 22000, "venue": "Augusta"},
+        {"id": "pga", "name": "PGA Championship", "tier": "Major", "rounds": 4, "basePrize": 21000, "venue": "PGA"},
+        {"id": "usopen", "name": "U.S. Open", "tier": "Major", "rounds": 4, "basePrize": 21000, "venue": "USGA"},
+        {"id": "theopen", "name": "The Open Championship", "tier": "Major", "rounds": 4, "basePrize": 21000, "venue": "R&A"},
+        {"id": "players", "name": "The Players Championship", "tier": "Premier", "rounds": 3, "basePrize": 14000, "venue": "TPC Sawgrass"},
+        {"id": "ryder", "name": "Ryder Cup", "tier": "Team", "rounds": 2, "basePrize": 10000, "venue": "Europe vs USA"},
+        {"id": "presidents", "name": "Presidents Cup", "tier": "Team", "rounds": 2, "basePrize": 9000, "venue": "USA vs International"}
+      ]
+    },
+    "hockey": {
+      "id": "hockey", "name": "Hockey", "icon": "assets/sports/hockey/hockey.png",
+      "tagline": "From the rink to the Stanley Cup", "jobTitle": "Hockey Player", "jobCategory": "Pro Hockey", "tourName": "NHL", "majorTier": "Major",
+      "skillLabels": ["Skating", "Shooting", "Passing", "Checking", "Focus", "Stamina"],
+      "athletes": [
+        {"name": "Connor McDavid", "country": "CAN", "position": "Center", "rating": 96, "seedRank": 1},
+        {"name": "Nathan MacKinnon", "country": "CAN", "position": "Center", "rating": 94, "seedRank": 2},
+        {"name": "Leon Draisaitl", "country": "GER", "position": "Center", "rating": 93, "seedRank": 3},
+        {"name": "Cale Makar", "country": "CAN", "position": "Defense", "rating": 93, "seedRank": 4},
+        {"name": "Auston Matthews", "country": "USA", "position": "Center", "rating": 92, "seedRank": 5},
+        {"name": "Igor Shesterkin", "country": "RUS", "position": "Goaltender", "rating": 92, "seedRank": 6},
+        {"name": "David Pastrnak", "country": "CZE", "position": "Right wing", "rating": 91, "seedRank": 7}
+      ],
+      "tournaments": [
+        {"id": "stanley", "name": "Stanley Cup Finals", "tier": "Major", "rounds": 4, "basePrize": 24000, "venue": "NHL"},
+        {"id": "winter", "name": "Winter Classic", "tier": "Showcase", "rounds": 2, "basePrize": 9000, "venue": "NHL"},
+        {"id": "worlds", "name": "IIHF World Championship", "tier": "International", "rounds": 3, "basePrize": 14000, "venue": "IIHF"},
+        {"id": "worldcup", "name": "World Cup of Hockey", "tier": "International", "rounds": 3, "basePrize": 15000, "venue": "World"},
+        {"id": "juniors", "name": "IIHF World Juniors", "tier": "Youth", "rounds": 3, "basePrize": 9000, "venue": "IIHF"},
+        {"id": "chl", "name": "Champions Hockey League", "tier": "Club", "rounds": 3, "basePrize": 10000, "venue": "Europe"}
+      ]
+    },
+    "cricket": {
+      "id": "cricket", "name": "Cricket", "icon": "assets/sports/cricket/cricket.png",
+      "tagline": "From the nets to the World Cup", "jobTitle": "Cricket Player", "jobCategory": "Pro Cricket", "tourName": "ICC Circuit", "majorTier": "Major",
+      "skillLabels": ["Batting", "Bowling", "Fielding", "Running", "Focus", "Stamina"],
+      "athletes": [
+        {"name": "Virat Kohli", "country": "IND", "position": "Batter", "rating": 94, "seedRank": 1},
+        {"name": "Jasprit Bumrah", "country": "IND", "position": "Bowler", "rating": 94, "seedRank": 2},
+        {"name": "Pat Cummins", "country": "AUS", "position": "Bowler", "rating": 92, "seedRank": 3},
+        {"name": "Rohit Sharma", "country": "IND", "position": "Batter", "rating": 92, "seedRank": 4},
+        {"name": "Travis Head", "country": "AUS", "position": "Batter", "rating": 91, "seedRank": 5},
+        {"name": "Babar Azam", "country": "PAK", "position": "Batter", "rating": 90, "seedRank": 6},
+        {"name": "Ben Stokes", "country": "ENG", "position": "All-rounder", "rating": 90, "seedRank": 7}
+      ],
+      "tournaments": [
+        {"id": "cwc", "name": "ICC Cricket World Cup", "tier": "Major", "rounds": 4, "basePrize": 22000, "venue": "ICC ODI"},
+        {"id": "ashes", "name": "Ashes Series", "tier": "Rivalry", "rounds": 3, "basePrize": 16000, "venue": "AUS vs ENG"},
+        {"id": "ipl", "name": "Indian Premier League", "tier": "League", "rounds": 3, "basePrize": 18000, "venue": "India"},
+        {"id": "t20wc", "name": "T20 World Cup", "tier": "Major", "rounds": 3, "basePrize": 18000, "venue": "ICC T20"},
+        {"id": "champions", "name": "ICC Champions Trophy", "tier": "Major", "rounds": 3, "basePrize": 16000, "venue": "ICC"},
+        {"id": "bgt", "name": "Border-Gavaskar Trophy", "tier": "Test", "rounds": 3, "basePrize": 15000, "venue": "AUS vs IND"},
+        {"id": "wtc", "name": "World Test Championship", "tier": "Major", "rounds": 4, "basePrize": 20000, "venue": "ICC Test"}
+      ]
+    },
+    "rugby": {
+      "id": "rugby", "name": "Rugby", "icon": "assets/sports/rugby/rugby.png",
+      "tagline": "From the club to the Rugby World Cup", "jobTitle": "Rugby Player", "jobCategory": "Pro Rugby", "tourName": "World Rugby", "majorTier": "Major",
+      "skillLabels": ["Tackling", "Carrying", "Kicking", "Speed", "Focus", "Stamina"],
+      "athletes": [
+        {"name": "Antoine Dupont", "country": "FRA", "position": "Scrum-half", "rating": 95, "seedRank": 1},
+        {"name": "Ardie Savea", "country": "NZL", "position": "Flanker", "rating": 92, "seedRank": 2},
+        {"name": "Siya Kolisi", "country": "RSA", "position": "Flanker", "rating": 92, "seedRank": 3},
+        {"name": "Eben Etzebeth", "country": "RSA", "position": "Lock", "rating": 92, "seedRank": 4},
+        {"name": "Beauden Barrett", "country": "NZL", "position": "Full-back", "rating": 91, "seedRank": 5},
+        {"name": "Maro Itoje", "country": "ENG", "position": "Lock", "rating": 91, "seedRank": 6},
+        {"name": "Owen Farrell", "country": "ENG", "position": "Fly-half", "rating": 90, "seedRank": 7}
+      ],
+      "tournaments": [
+        {"id": "rwc", "name": "Rugby World Cup", "tier": "Major", "rounds": 4, "basePrize": 22000, "venue": "World Rugby"},
+        {"id": "sixnations", "name": "Six Nations", "tier": "Championship", "rounds": 3, "basePrize": 16000, "venue": "Europe"},
+        {"id": "rugbychamp", "name": "The Rugby Championship", "tier": "Championship", "rounds": 3, "basePrize": 16000, "venue": "Southern Hemisphere"},
+        {"id": "lions", "name": "British & Irish Lions Tour", "tier": "Tour", "rounds": 3, "basePrize": 15000, "venue": "Lions"},
+        {"id": "superrugby", "name": "Super Rugby", "tier": "League", "rounds": 3, "basePrize": 12000, "venue": "Oceania"},
+        {"id": "top14", "name": "Top 14", "tier": "League", "rounds": 3, "basePrize": 12000, "venue": "France"}
+      ]
+    },
+    "volleyball": {
+      "id": "volleyball", "name": "Volleyball", "icon": "assets/sports/volleyball/volleyball.png",
+      "tagline": "From the beach to the world stage", "jobTitle": "Volleyball Player", "jobCategory": "Pro Volleyball", "tourName": "FIVB Tour", "majorTier": "Major",
+      "skillLabels": ["Spiking", "Serving", "Blocking", "Setting", "Focus", "Stamina"],
+      "athletes": [
+        {"name": "Wilfredo León", "country": "POL", "position": "Outside hitter", "rating": 94, "seedRank": 1},
+        {"name": "Paola Egonu", "country": "ITA", "position": "Opposite", "rating": 94, "seedRank": 2},
+        {"name": "Earvin Ngapeth", "country": "FRA", "position": "Outside hitter", "rating": 92, "seedRank": 3},
+        {"name": "Gabriela Guimarães", "country": "BRA", "position": "Outside hitter", "rating": 92, "seedRank": 4},
+        {"name": "Simone Giannelli", "country": "ITA", "position": "Setter", "rating": 91, "seedRank": 5},
+        {"name": "Chiaka Ogbogu", "country": "USA", "position": "Middle blocker", "rating": 90, "seedRank": 6}
+      ],
+      "tournaments": [
+        {"id": "fivbwc", "name": "FIVB World Championship", "tier": "Major", "rounds": 4, "basePrize": 18000, "venue": "FIVB"},
+        {"id": "olympics", "name": "Olympic Games", "tier": "Major", "rounds": 4, "basePrize": 22000, "venue": "IOC"},
+        {"id": "vnl", "name": "Volleyball Nations League", "tier": "League", "rounds": 3, "basePrize": 12000, "venue": "FIVB"},
+        {"id": "cev", "name": "CEV Champions League", "tier": "Club", "rounds": 3, "basePrize": 14000, "venue": "Europe"},
+        {"id": "superlega", "name": "Italian SuperLega", "tier": "League", "rounds": 3, "basePrize": 12000, "venue": "Italy"},
+        {"id": "superliga", "name": "Brazilian Superliga", "tier": "League", "rounds": 3, "basePrize": 11000, "venue": "Brazil"},
+        {"id": "worldcup", "name": "FIVB World Cup", "tier": "Major", "rounds": 3, "basePrize": 14000, "venue": "FIVB"}
+      ]
+    },
+    "swimming": {
+      "id": "swimming", "name": "Swimming", "icon": "assets/sports/swimming/swimming.png",
+      "tagline": "From the lanes to Olympic gold", "jobTitle": "Swimmer", "jobCategory": "Pro Swimming", "tourName": "World Aquatics", "majorTier": "Major",
+      "skillLabels": ["Starts", "Turns", "Sprint", "Endurance", "Focus", "Stroke"],
+      "athletes": [
+        {"name": "Léon Marchand", "country": "FRA", "position": "Medley", "rating": 95, "seedRank": 1},
+        {"name": "Katie Ledecky", "country": "USA", "position": "Freestyle", "rating": 95, "seedRank": 2},
+        {"name": "Summer McIntosh", "country": "CAN", "position": "Medley", "rating": 93, "seedRank": 3},
+        {"name": "Pan Zhanle", "country": "CHN", "position": "Freestyle", "rating": 93, "seedRank": 4},
+        {"name": "Mollie O'Callaghan", "country": "AUS", "position": "Freestyle", "rating": 92, "seedRank": 5},
+        {"name": "Regan Smith", "country": "USA", "position": "Backstroke", "rating": 92, "seedRank": 6},
+        {"name": "Kyle Chalmers", "country": "AUS", "position": "Freestyle", "rating": 91, "seedRank": 7}
+      ],
+      "tournaments": [
+        {"id": "worlds", "name": "World Aquatics Championships", "tier": "Major", "rounds": 3, "basePrize": 16000, "venue": "World Aquatics"},
+        {"id": "olympics", "name": "Olympic Games", "tier": "Major", "rounds": 4, "basePrize": 22000, "venue": "IOC"},
+        {"id": "worldcup", "name": "Swimming World Cup", "tier": "Circuit", "rounds": 3, "basePrize": 10000, "venue": "World Aquatics"},
+        {"id": "european", "name": "European Aquatics Championships", "tier": "International", "rounds": 3, "basePrize": 11000, "venue": "Europe"},
+        {"id": "panpac", "name": "Pan Pacific Championships", "tier": "International", "rounds": 3, "basePrize": 12000, "venue": "Pacific"},
+        {"id": "commonwealth", "name": "Commonwealth Games", "tier": "Games", "rounds": 3, "basePrize": 10000, "venue": "Commonwealth"},
+        {"id": "shortcourse", "name": "World Short Course Championships", "tier": "Major", "rounds": 3, "basePrize": 12000, "venue": "World Aquatics"}
+      ]
+    },
+    "gymnastics": {
+      "id": "gymnastics", "name": "Gymnastics", "icon": "assets/sports/gymnastics/gymnastics.png",
+      "tagline": "From the gym to the world mat", "jobTitle": "Gymnast", "jobCategory": "Pro Gymnastics", "tourName": "FIG Circuit", "majorTier": "Major",
+      "skillLabels": ["Tumbling", "Balance", "Flexibility", "Strength", "Focus", "Stamina"],
+      "athletes": [
+        {"name": "Simone Biles", "country": "USA", "position": "All-around", "rating": 96, "seedRank": 1},
+        {"name": "Rebeca Andrade", "country": "BRA", "position": "All-around", "rating": 94, "seedRank": 2},
+        {"name": "Daiki Hashimoto", "country": "JPN", "position": "All-around", "rating": 93, "seedRank": 3},
+        {"name": "Sunisa Lee", "country": "USA", "position": "Uneven bars", "rating": 92, "seedRank": 4},
+        {"name": "Zhang Boheng", "country": "CHN", "position": "All-around", "rating": 92, "seedRank": 5},
+        {"name": "Carlos Yulo", "country": "PHI", "position": "Floor", "rating": 92, "seedRank": 6}
+      ],
+      "tournaments": [
+        {"id": "worlds", "name": "World Artistic Gymnastics Championships", "tier": "Major", "rounds": 3, "basePrize": 16000, "venue": "FIG"},
+        {"id": "olympics", "name": "Olympic Games", "tier": "Major", "rounds": 4, "basePrize": 22000, "venue": "IOC"},
+        {"id": "worldcup", "name": "FIG World Cup Series", "tier": "Circuit", "rounds": 2, "basePrize": 8000, "venue": "FIG"},
+        {"id": "european", "name": "European Championships", "tier": "International", "rounds": 3, "basePrize": 11000, "venue": "Europe"},
+        {"id": "panam", "name": "Pan American Championships", "tier": "Regional", "rounds": 2, "basePrize": 8000, "venue": "Americas"},
+        {"id": "asian", "name": "Asian Championships", "tier": "Regional", "rounds": 2, "basePrize": 8000, "venue": "Asia"},
+        {"id": "allaround", "name": "FIG All-Around Final", "tier": "Premier", "rounds": 2, "basePrize": 12000, "venue": "FIG"}
+      ]
+    },
+    "cycling": {
+      "id": "cycling", "name": "Cycling", "icon": "assets/sports/cycling/cycling.png",
+      "tagline": "From the first pedal to the Grand Tour", "jobTitle": "Cyclist", "jobCategory": "Pro Cycling", "tourName": "UCI WorldTour", "majorTier": "Grand Tour",
+      "skillLabels": ["Climbing", "Sprinting", "Time trial", "Descending", "Focus", "Stamina"],
+      "athletes": [
+        {"name": "Tadej Pogačar", "country": "SLO", "position": "All-rounder", "rating": 96, "seedRank": 1},
+        {"name": "Jonas Vingegaard", "country": "DEN", "position": "Climber", "rating": 94, "seedRank": 2},
+        {"name": "Remco Evenepoel", "country": "BEL", "position": "Time trial", "rating": 93, "seedRank": 3},
+        {"name": "Wout van Aert", "country": "BEL", "position": "All-rounder", "rating": 92, "seedRank": 4},
+        {"name": "Mathieu van der Poel", "country": "NED", "position": "Classics", "rating": 92, "seedRank": 5},
+        {"name": "Primož Roglič", "country": "SLO", "position": "Climber", "rating": 90, "seedRank": 6},
+        {"name": "Egan Bernal", "country": "COL", "position": "Climber", "rating": 89, "seedRank": 7}
+      ],
+      "tournaments": [
+        {"id": "tdf", "name": "Tour de France", "tier": "Grand Tour", "rounds": 4, "basePrize": 22000, "venue": "France"},
+        {"id": "giro", "name": "Giro d'Italia", "tier": "Grand Tour", "rounds": 4, "basePrize": 18000, "venue": "Italy"},
+        {"id": "vuelta", "name": "Vuelta a España", "tier": "Grand Tour", "rounds": 4, "basePrize": 18000, "venue": "Spain"},
+        {"id": "worlds", "name": "UCI Road World Championships", "tier": "Major", "rounds": 3, "basePrize": 16000, "venue": "UCI"},
+        {"id": "roubaix", "name": "Paris-Roubaix", "tier": "Monument", "rounds": 2, "basePrize": 14000, "venue": "France"},
+        {"id": "flanders", "name": "Tour of Flanders", "tier": "Monument", "rounds": 2, "basePrize": 14000, "venue": "Belgium"},
+        {"id": "dauphine", "name": "Critérium du Dauphiné", "tier": "Prep", "rounds": 3, "basePrize": 9000, "venue": "France"}
+      ]
+    },
+    "esports": {
+      "id": "esports", "name": "Esports", "icon": "assets/sports/esports/esports.png",
+      "tagline": "From ranked matches to the world stage", "jobTitle": "Esports Player", "jobCategory": "Esports", "tourName": "Pro Circuit", "majorTier": "Major",
+      "skillLabels": ["Aim", "Game sense", "Reflexes", "Strategy", "Focus", "Stamina"],
+      "athletes": [
+        {"name": "Faker", "country": "KOR", "position": "Mid laner", "rating": 96, "seedRank": 1},
+        {"name": "Chovy", "country": "KOR", "position": "Mid laner", "rating": 94, "seedRank": 2},
+        {"name": "ZywOo", "country": "FRA", "position": "AWPer", "rating": 94, "seedRank": 3},
+        {"name": "s1mple", "country": "UKR", "position": "AWPer", "rating": 92, "seedRank": 4},
+        {"name": "TenZ", "country": "CAN", "position": "Duelist", "rating": 92, "seedRank": 5},
+        {"name": "Nisha", "country": "POL", "position": "Mid laner", "rating": 91, "seedRank": 6},
+        {"name": "Arteezy", "country": "CAN", "position": "Carry", "rating": 90, "seedRank": 7}
+      ],
+      "tournaments": [
+        {"id": "lolworlds", "name": "League of Legends World Championship", "tier": "Major", "rounds": 4, "basePrize": 25000, "venue": "Riot Games"},
+        {"id": "msi", "name": "Mid-Season Invitational", "tier": "Major", "rounds": 3, "basePrize": 18000, "venue": "Riot Games"},
+        {"id": "ti", "name": "The International", "tier": "Major", "rounds": 4, "basePrize": 25000, "venue": "Dota 2"},
+        {"id": "valorant", "name": "Valorant Champions", "tier": "Major", "rounds": 4, "basePrize": 20000, "venue": "Riot Games"},
+        {"id": "cs2", "name": "CS2 Major", "tier": "Major", "rounds": 4, "basePrize": 20000, "venue": "Counter-Strike"},
+        {"id": "evo", "name": "EVO Championship", "tier": "Fighting", "rounds": 3, "basePrize": 12000, "venue": "Las Vegas"},
+        {"id": "katowice", "name": "IEM Katowice", "tier": "Premier", "rounds": 3, "basePrize": 15000, "venue": "Poland"}
+      ]
+    }
+  }
+}

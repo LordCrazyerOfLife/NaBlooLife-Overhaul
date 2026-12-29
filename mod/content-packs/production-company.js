@@ -48,8 +48,8 @@
     return true;
   };
   const row = (id, ic, t, s, dis) => `<div class="row${dis ? " dis" : ""}" data-pc="${id}"><img src="${ic}"><div class="t"><b>${esc(t)}</b><span>${esc(s)}</span></div>${dis ? "" : chev()}</div>`;
-  const list = (title, rows, onPick) => {
-    if (!screenOpen(title, open)) return;
+  const list = (title, rows, onPick, back) => {
+    if (!screenOpen(title, back || open)) return;
     sList.innerHTML = rows.join("");
     sList.querySelectorAll("[data-pc]").forEach((el) => (el.onclick = () => { if (el.classList.contains("dis")) return; play("choice"); onPick(el.dataset.pc); }));
   };
@@ -61,17 +61,42 @@
     if (typeof state === "undefined" || state.dead) return;
     if (typeof isOldEra === "function" && isOldEra()) return card({ title: "Not yet", lead: "Cinema has not been invented in this era.", choices: [["OK", () => {}]] });
     const d = D();
+    d.started = true;
     const acts = active();
-    list("PRODUCTION COMPANY", [
-      row("overview", ICON, "Company Overview", `${STAGES[d.stage]} · Reputation ${d.rep} · Funds ${money(d.funds)}`),
-      row("start", "emoji/1f4dd.png", "Start a Project", "Feature film, TV series, limited series or streaming movie"),
-      row("current", "emoji/1f39e-fe0f.png", "Current Productions", `${acts.length} in production · ${d.prods.length} total`),
-      row("staff", "emoji/1f465.png", "Staff & Talent", `${Object.keys(d.staff).length}/7 roles filled · ${d.scripts.length} script${d.scripts.length === 1 ? "" : "s"} · ${d.actors.length} actor${d.actors.length === 1 ? "" : "s"}`),
-      row("deals", "emoji/1f4bc.png", "Deals & Financing", `${d.deals.length} active deals`),
-      row("dist", "emoji/1f30d.png", "Distribution", "Release and sell your productions"),
-      row("film", "emoji/1f3ac.png", "Company Filmography", `${d.cat.length} released project${d.cat.length === 1 ? "" : "s"}`),
-      row("expand", "emoji/1f3e2.png", "Expand Company", d.stage < 2 ? `Next: ${STAGES[d.stage + 1]} · ${money(STAGE_COST[d.stage + 1])}` : "Major Production Company achieved"),
-    ], (id) => {
+    const exit = () => {
+      try {
+        if (typeof window.openSpecialCareers === "function") return window.openSpecialCareers();
+        if (typeof openOccupation === "function") return openOccupation();
+      } catch (e) {}
+      screen.classList.remove("open");
+    };
+    if (!screenOpen("PRODUCTION COMPANY", exit)) return;
+    const U = window.FL_CAREER_UI;
+    const sec = U ? U.sec : (t) => `<div class="sec">${t}</div>`;
+    const head = U
+      ? U.card({
+          icon: ICON, kicker: "Company Overview",
+          title: esc(STAGES[d.stage]),
+          meta: `Reputation ${d.rep}/100 · ${money(d.funds)} funds · ${acts.length} in production`,
+          next: d.stage < 2 ? `Next: ${STAGES[d.stage + 1]} · ${money(STAGE_COST[d.stage + 1])}` : "Major Production Company achieved",
+          bars: [["Reputation", d.rep, "#f5a623"]],
+        })
+      : `<div class="sec">${esc(STAGES[d.stage])} · Reputation ${d.rep}/100 · ${money(d.funds)} · ${acts.length} in production</div>`;
+    sList.innerHTML =
+      head +
+      sec("Projects") +
+      row("start", "emoji/1f4dd.png", "Start a Project", "") +
+      row("current", "emoji/1f39e-fe0f.png", "Current Productions", `${acts.length} in production · ${d.prods.length} total`) +
+      row("dist", "emoji/1f30e.png", "Distribution", "") +
+      row("film", "emoji/1f3ac.png", "Company Filmography", `${d.cat.length} released project${d.cat.length === 1 ? "" : "s"}`) +
+      sec("Company") +
+      row("staff", "emoji/1f465.png", "Staff & Talent", `${Object.keys(d.staff).length}/7 roles filled · ${d.scripts.length} script${d.scripts.length === 1 ? "" : "s"} · ${d.actors.length} actor${d.actors.length === 1 ? "" : "s"}`) +
+      row("deals", "emoji/1f4bc.png", "Deals & Financing", `${d.deals.length} active deal${d.deals.length === 1 ? "" : "s"}`) +
+      row("expand", "emoji/1f3e2.png", "Expand Company", d.stage < 2 ? `Next: ${STAGES[d.stage + 1]} · ${money(STAGE_COST[d.stage + 1])}` : "Major Production Company achieved");
+    sList.querySelectorAll("[data-pc]").forEach((el) => (el.onclick = () => {
+      if (el.classList.contains("dis")) return;
+      try { play("choice"); } catch (e) {}
+      const id = el.dataset.pc;
       if (id === "overview") overview();
       else if (id === "start") startProject();
       else if (id === "current") currentScreen();
@@ -80,7 +105,7 @@
       else if (id === "dist") distScreen();
       else if (id === "film") filmography();
       else if (id === "expand") expand();
-    });
+    }));
   }
   function overview() {
     const d = D();
@@ -135,11 +160,11 @@
       row("cast", "emoji/1f31f.png", "Cast", `${CASTS[dr.cast][0]}${d.actors.length ? ` · ${d.actors.length} signed actor${d.actors.length === 1 ? "" : "s"}` : ""}`),
       row("role", "emoji/1f464.png", "Your Role", ROLE_LABEL[dr.role] || dr.role),
       row("fin", "emoji/1f4bc.png", "Financing", `${FINANCE[dr.finance][0]} · you pay ${money(est.down)} now`),
-      row("dist", "emoji/1f30d.png", "Distribution", DIST[dr.dist][0]),
-      row("stars", "emoji/1f31f.png", "Hire Stars & Talent", `${(dr.stars || []).length} hired for this project · tap to sign a star or use your actors`),
-      row("staff", "emoji/1f465.png", "Staff & Talent", "Open your staff, script rights and signed actors"),
-      row("go", "emoji/1f3ac.png", "Greenlight Project", `Review and approve · total ${money(est.cost)}`),
-      row("back", "emoji/2b05-fe0f.png", "Back", "Company menu"),
+      row("dist", "emoji/1f30e.png", "Distribution", DIST[dr.dist][0]),
+      row("stars", "emoji/1f31f.png", "Hire Stars & Talent", `${(dr.stars || []).length} hired for this project`),
+      row("staff", "emoji/1f465.png", "Staff & Talent", ""),
+      row("go", "emoji/1f3ac.png", "Greenlight Project", `Total ${money(est.cost)}`),
+      row("back", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZD0iTTExIDJMNSA4bDYgNiIgc3Ryb2tlPSIjODg4IiBzdHJva2Utd2lkdGg9IjIuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+", "Back", "Company menu"),
     ];
     list("NEW PRODUCTION", rows, (id) => {
       if (id === "back") return open();
@@ -155,7 +180,7 @@
       if (id === "script") return opt(Object.entries(SCRIPTS).map(([k, v]) => [`${v[0]}${k === "buy" && D().scripts.length ? ` (you own ${D().scripts.length})` : ""} · ${money(loc(20000) + (v[1] > 0.05 ? loc(50000) : 0))}`, [k]]), "script", "Script", "Where does the script come from?");
       if (id === "director") return opt(Object.entries(DIRECTORS).map(([k, v]) => [`${v[0]} · quality +${v[2]}`, [k]]), "director", "Director", "Who will direct?");
       if (id === "budget") return opt(Object.entries(BUDGETS).map(([k, v]) => [`${v[0]} · ${money(v[1] * loc(1))}`, [k]]), "budget", "Budget", "How big is the budget?");
-      if (id === "cast") return opt(Object.entries(CASTS).map(([k, v]) => [`${v[0]} · quality +${v[2]}`, [k]]), "cast", "Cast", "Who will star? You can also hire individual stars from Hire Stars & Talent.");
+      if (id === "cast") return opt(Object.entries(CASTS).map(([k, v]) => [`${v[0]} · quality +${v[2]}`, [k]]), "cast", "Cast", "Who will star?");
       if (id === "role") return opt(Object.entries(ROLE_LABEL).map(([k, v]) => [v, [k]]), "role", "Your Role", "What is your role in the project?");
       if (id === "fin") return opt(Object.entries(FINANCE).map(([k, v]) => [`${v[0]}${v[0] === dr.finance ? "" : ""}`, [k]]), "finance", "Financing", "How will the project be financed?");
       if (id === "dist") return opt(Object.entries(DIST).map(([k, v]) => [v[0], [k]]), "dist", "Distribution", "How will it be released?");
@@ -185,7 +210,7 @@
     ];
     if (d.actors.length) rows.push(row("sign", "emoji/1f4b5.png", "Sign another actor", "Add exclusive acting talent to your company for future projects"));
     rows.push(row("script", "emoji/1f4dd.png", "Buy Script Rights", `${d.scripts.length} owned · a stronger script raises quality`));
-    rows.push(row("back", "emoji/2b05-fe0f.png", "Back to project menu", "Return to the production setup"));
+    rows.push(row("back", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZD0iTTExIDJMNSA4bDYgNiIgc3Ryb2tlPSIjODg4IiBzdHJva2Utd2lkdGg9IjIuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+", "Back to project menu", "Return to the production setup"));
     list("HIRE STARS & TALENT", rows, (id) => {
       if (id === "back") return startMenu();
       if (id.startsWith("st")) {
@@ -213,7 +238,7 @@
         d.funds -= cost;
         const title = pick(["The Long Night", "Paper Kings", "Hidden Current", "Last Signal", "Blue Winter", "The Glass House"]);
         d.scripts.push({ title, q });
-        return card({ title: "Script rights bought", lead: `You bought '${title}' (quality ${q}). Pick Buy a Script on this project to use it.`, choices: [["Back to project menu", startMenu], ["Back to stars & talent", starMenu]] });
+        return card({ title: "Script rights bought", lead: `You bought '${title}' (quality ${q}).`, choices: [["Back to project menu", startMenu], ["Back to stars & talent", starMenu]] });
       }
     });
   }
@@ -275,7 +300,7 @@
     sayIt(`My production company greenlit '${p.title}'.`);
     card({
       title: "Greenlit!",
-      lead: `'${esc(p.title)}' is in production. You paid ${money(down)}. Manage it from Current Productions: visit the set, handle events, launch marketing and release it when ready.`,
+      lead: `'${esc(p.title)}' is in production. You paid ${money(down)}.`,
       choices: [["Go to Current Productions", () => currentScreen()], ["Company menu", () => open()]],
     });
   }
@@ -284,7 +309,7 @@
     list("CURRENT PRODUCTIONS", acts.length ? acts.map((p) => {
       const b = BUDGETS[p.budget], t = TYPES[p.type];
       return row("p" + p.id, "emoji/1f39e-fe0f.png", p.title, `${t[0]} · ${b[0]} · ${p.dist} · quality ${p.quality} · hype ${p.hype}${p.visits ? ` · visits ${p.visits}` : ""}`);
-    }) : [row("none", "emoji/1f4ad.png", "Nothing in production", "Start a new project from the company menu", !0)], (id) => {
+    }) : [row("none", "emoji/1f4ac.png", "Nothing in production", "Start a new project from the company menu", !0)], (id) => {
       if (id === "none") return open();
       const p = D().prods.find((x) => "p" + x.id === id);
       if (p) projectCard(p);
@@ -297,7 +322,7 @@
       row("mkt", "emoji/1f4e2.png", "Launch Marketing Campaign", `${money(Math.round(p.budgetAmt * 0.1))} · raises hype`),
       row("release", "emoji/1f39e-fe0f.png", "Release the project", "Release event, distribution and results"),
       row("cancel", "emoji/1f5d1-fe0f.png", "Cancel Production", "Lose the investment and some reputation"),
-      row("back", "emoji/2b05-fe0f.png", "Back", "Current productions"),
+      row("back", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZD0iTTExIDJMNSA4bDYgNiIgc3Ryb2tlPSIjODg4IiBzdHJva2Utd2lkdGg9IjIuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+", "Back", "Current productions"),
     ];
     if (!screenOpen(p.title.toUpperCase(), currentScreen)) return;
     sList.innerHTML = `<div class="row" style="height:auto"><div class="t"><b>${esc(p.title)}</b><span>${TYPES[p.type][0]} · ${BUDGETS[p.budget][0]} · ${esc(p.financeLabel)} · quality ${p.quality} · hype ${p.hype} · Your role: ${esc(p.role)}</span></div></div>` + rows.join("");
@@ -430,7 +455,7 @@
     });
     rows.push(row("script", "emoji/1f4dd.png", "Buy Script Rights", `${d.scripts.length} owned · buy a script for a future project`));
     rows.push(row("actor", "emoji/1f31f.png", "Sign an Actor", `${d.actors.length} signed · exclusive acting talent for future projects`));
-    rows.push(row("back", "emoji/2b05-fe0f.png", "Back", "Company menu"));
+    rows.push(row("back", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZD0iTTExIDJMNSA4bDYgNiIgc3Ryb2tlPSIjODg4IiBzdHJva2Utd2lkdGg9IjIuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+", "Back", "Company menu"));
     list("STAFF & TALENT", rows, (id) => {
       if (id === "back") return open();
       if (id === "script") {
@@ -438,7 +463,7 @@
         if (d.funds < cost) return card({ title: "Not enough funds", lead: `The script rights cost ${money(cost)}.`, choices: [["Back", staffScreen]] });
         d.funds -= cost; const title = pick(["The Long Night", "Paper Kings", "Hidden Current", "Last Signal", "Blue Winter", "The Glass House"]);
         d.scripts.push({ title, q });
-        card({ title: "Script rights bought", lead: `You bought '${title}' (quality ${q}). Pick Buy a Script on your next project to use it.`, choices: [["Back", staffScreen]] });
+        card({ title: "Script rights bought", lead: `You bought '${title}' (quality ${q}).`, choices: [["Back", staffScreen]] });
         return;
       }
       if (id === "actor") {
@@ -467,7 +492,7 @@
       row("catalog", "emoji/1f4bc.png", "Sell catalogue rights", "A platform buys rights to your whole library"),
       row("script", "emoji/1f4dd.png", "Buy Script Rights", `${d.scripts.length} owned · buy a script for a future project`),
       row("mark", "emoji/1f4f1.png", "Marketing deals", "Promote your company for a reputation boost"),
-      row("back", "emoji/2b05-fe0f.png", "Back", "Company menu"),
+      row("back", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZD0iTTExIDJMNSA4bDYgNiIgc3Ryb2tlPSIjODg4IiBzdHJva2Utd2lkdGg9IjIuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+", "Back", "Company menu"),
     ];
     list("DEALS & FINANCING", rows, (id) => {
       if (id === "back") return open();
@@ -481,7 +506,7 @@
   }
   function distScreen() {
     const d = D();
-    const rows = [row("sell", "emoji/1f4b5.png", "Sell distribution rights", "Sell the rights to a released project"), row("back", "emoji/2b05-fe0f.png", "Back", "Company menu")];
+    const rows = [row("sell", "emoji/1f4b5.png", "Sell distribution rights", "Sell the rights to a released project"), row("back", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZD0iTTExIDJMNSA4bDYgNiIgc3Ryb2tlPSIjODg4IiBzdHJva2Utd2lkdGg9IjIuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+", "Back", "Company menu")];
     list("DISTRIBUTION", rows, (id) => {
       if (id === "back") return open();
       if (!d.cat.length) return card({ title: "Nothing to distribute", lead: "Release a project first.", choices: [["Back", distScreen]] });
@@ -492,9 +517,9 @@
   }
   function filmography() {
     const d = D();
-    const rows = d.cat.length ? d.cat.map((e) => row("c" + e.id, "emoji/1f3ac.png", `${e.title} (${e.year})`, `${e.type} · quality ${e.quality} · revenue ${money(e.revenue)} · ${e.profit >= 0 ? "profit" : "loss"} ${money(Math.abs(e.profit))}`)) : [row("none", "emoji/1f4ad.png", "No releases yet", "Produce and release your first project", !0)];
-    rows.push(row("renew", "emoji/1f504.png", "Renew a Series", "Renew one of your TV series for another season"));
-    rows.push(row("back", "emoji/2b05-fe0f.png", "Back", "Company menu"));
+    const rows = d.cat.length ? d.cat.map((e) => row("c" + e.id, "emoji/1f3ac.png", `${e.title} (${e.year})`, `${e.type} · quality ${e.quality} · revenue ${money(e.revenue)} · ${e.profit >= 0 ? "profit" : "loss"} ${money(Math.abs(e.profit))}`)) : [row("none", "emoji/1f4ac.png", "No releases yet", "Produce and release your first project", !0)];
+    rows.push(row("renew", "emoji/1f501.png", "Renew a Series", "Renew one of your TV series for another season"));
+    rows.push(row("back", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZD0iTTExIDJMNSA4bDYgNiIgc3Ryb2tlPSIjODg4IiBzdHJva2Utd2lkdGg9IjIuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+", "Back", "Company menu"));
     list("COMPANY FILMOGRAPHY", rows, (id) => {
       if (id === "back") return open();
       if (id === "renew") {
@@ -546,6 +571,8 @@
     };
   };
   function pcTick() {
+    // no year events for players who never opened their production company
+    if (!state.pc || !state.pc.started) return;
     const d = D();
     // Staff contracts last several years; when they expire you must hire again.
     Object.keys(d.staff).forEach((k) => {
@@ -577,7 +604,7 @@
     if (typeof state === "undefined" || typeof jCard !== "function" || typeof sList === "undefined" || typeof openSpecialCareers !== "function") return setTimeout(boot, 100);
     wrap();
     const ageBtn = document.getElementById("ageBtn");
-    if (ageBtn) ageBtn.addEventListener("click", () => setTimeout(() => { try { if (D().rep != null) pcTick(); } catch (e) { console.warn("[pc] tick", e); } }, 900));
+    if (ageBtn) ageBtn.addEventListener("click", () => setTimeout(() => { try { if (state.pc && state.pc.started) pcTick(); } catch (e) { console.warn("[pc] tick", e); } }, 900));
     console.log("[pc] loaded");
   };
   window.PC = { open, state: D };

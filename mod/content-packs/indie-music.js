@@ -22,6 +22,72 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const LV = ["Bedroom artist", "Local act", "Regional name", "National indie star", "International act", "Independent icon"];
     const GENRES = W.GENRES;
     const PLAT = { stream: { t: "Streaming app", rate: 3, mult: 1 }, video: { t: "Video platform", rate: 2, mult: 1.25 }, sc: { t: "Open audio site", rate: 1, mult: 0.7 } };
+    // Plataformas de escucha: reparto de plays y dinero por canción.
+    const PLATS = {
+      spotify: { t: "Spotify", share: 0.42, rate: 3.4, ic: "1f3b5" },
+      apple: { t: "Apple Music", share: 0.20, rate: 7.5, ic: "1f34e" },
+      ytmusic: { t: "YouTube Music", share: 0.23, rate: 1.5, ic: "1f4c9" },
+      soundcloud: { t: "SoundCloud", share: 0.15, rate: 1.2, ic: "26c8-fe0f" },
+    };
+    const STUDIOS = [
+      { id: "bandlab", t: "BandLab", pay: 0, bonus: -5, note: "Free browser studio. Rough, cheap and noisy." },
+      { id: "soundtrap", t: "Soundtrap", pay: 15, bonus: 2, note: "Cheap online studio with clean enough takes." },
+      { id: "flstudio", t: "FL Studio", pay: 99, bonus: 8, note: "Your own DAW and plugins. Solid home production." },
+      { id: "local", t: "Local studio", pay: 300, bonus: 14, note: "A rented booth with a real engineer." },
+      { id: "top", t: "Top studio", pay: 2500, bonus: 24, note: "Major-room sound and world-class gear." },
+    ];
+    const SAMPLES = ["0:00–0:07", "0:08–0:15", "0:16–0:24", "0:25–0:32"];
+    // Shows de YouTube: lista general y lista Drill / hip hop. Cada uno tiene fama mínima, género y recompensa propia.
+    const YT_GENERAL = [
+      { id: "mahogany", t: "Mahogany Sessions", fame: 20, pay: 1800, fameG: 2, fol: 900, rep: 1, skill: 1, desc: "Acoustic live session. All genres." },
+      { id: "colors", t: "COLORS", fame: 30, pay: 4500, fameG: 3, fol: 2200, rep: 2, skill: 1, desc: "Minimalist live performance. All genres." },
+      { id: "kexp", t: "KEXP Live", fame: 35, pay: 6500, fameG: 3, fol: 3000, rep: 2, skill: 2, desc: "Radio-studio live set. All genres." },
+      { id: "npr", t: "Tiny Desk Concert", fame: 45, pay: 12000, fameG: 5, fol: 6000, rep: 3, skill: 2, desc: "Intimate desk session. All genres." },
+      { id: "bbc", t: "BBC Live Lounge", fame: 55, pay: 22000, fameG: 6, fol: 10000, rep: 3, skill: 2, desc: "Big live room plus a cover. All genres." },
+    ];
+    const YT_HIPHOP = [
+      { id: "block", t: "From The Block", fame: 10, pay: 900, fameG: 2, fol: 700, rep: 1, skill: 1, desc: "Perform on your block. Hip hop / drill." },
+      { id: "whorun", t: "WhoRunItNYC Freestyle", fame: 15, pay: 1600, fameG: 2, fol: 1200, rep: 1, skill: 1, desc: "Raw street freestyle. Hip hop / drill." },
+      { id: "radar", t: "On The Radar Freestyle", fame: 20, pay: 2400, fameG: 3, fol: 1800, rep: 2, skill: 1, desc: "Studio freestyle with a live band. Hip hop / drill." },
+      { id: "genius", t: "Genius Open Mic", fame: 25, pay: 3200, fameG: 3, fol: 2400, rep: 2, skill: 2, desc: "Lyric-focused performance. Hip hop / drill." },
+      { id: "madabout", t: "Mad About Bars", fame: 30, pay: 4500, fameG: 4, fol: 3500, rep: 2, skill: 2, desc: "UK drill freestyle platform. Hip hop / drill." },
+      { id: "plugged", t: "Plugged In Freestyle", fame: 35, pay: 6000, fameG: 4, fol: 4500, rep: 2, skill: 2, desc: "Viral freestyle series. Hip hop / drill." },
+      { id: "64bars", t: "Red Bull 64 Bars", fame: 40, pay: 8000, fameG: 4, fol: 5500, rep: 3, skill: 2, desc: "One beat, 64 bars. Hip hop / drill." },
+      { id: "duppy", t: "Daily Duppy", fame: 45, pay: 10000, fameG: 5, fol: 7000, rep: 3, skill: 2, desc: "Long-form freestyle. Hip hop / drill." },
+      { id: "leakers", t: "LA Leakers Freestyle", fame: 50, pay: 14000, fameG: 5, fol: 9000, rep: 3, skill: 3, desc: "Radio freestyle with heavy reach. Hip hop / drill." },
+      { id: "funkflex", t: "Funk Flex Freestyle", fame: 60, pay: 25000, fameG: 7, fol: 14000, rep: 4, skill: 3, desc: "Legendary radio freestyle. Hip hop / drill." },
+    ];
+    const isHipHop = (g) => ["hip hop", "trap", "drill"].includes(String(g || "").toLowerCase());
+    const showYearAge = (o, id) => (o.ytShows && o.ytShows[id]) || -1;
+    const platformsOf = (s) => {
+      if (!s.platforms) s.platforms = {};
+      for (const k of Object.keys(PLATS)) if (!s.platforms[k]) s.platforms[k] = { plays: 0, rev: 0 };
+      return s.platforms;
+    };
+    function splitPlatforms(s, st, rev) {
+      const p = platformsOf(s);
+      const keys = Object.keys(PLATS);
+      let leftSt = Math.round(st), leftRev = Number(rev) || 0;
+      keys.forEach((k, i) => {
+        const ratio = PLATS[k].share;
+        const mySt = i === keys.length - 1 ? leftSt : Math.round(st * ratio);
+        const myRev = i === keys.length - 1 ? leftRev : Math.round(rev * ratio * 100) / 100;
+        p[k].plays += Math.max(0, mySt);
+        p[k].rev += Math.max(0, myRev);
+        leftSt -= mySt; leftRev = Math.round((leftRev - myRev) * 100) / 100;
+      });
+      return p;
+    }
+    function ratingFor(s) {
+      const base = 1 + (Number(s.q) || 0) / 25 + (s.viral ? 0.4 : 0);
+      return Math.round(clampN(base, 1, 5) * 10) / 10;
+    }
+    function refreshCharts(o) {
+      const out = (o.catalog || []).filter((s) => s.out);
+      const sorted = out.slice().sort((a, b) => ((b.yearStreams || 0) - (a.yearStreams || 0)) || ((b.streams || 0) - (a.streams || 0)));
+      sorted.forEach((s, i) => { s.chartPos = i + 1; s.chartYear = state.age; });
+      o.ytShows = o.ytShows || {};
+    }
     const VENUES = [
       { id: "mic", t: "Open mic", min: 12, fame: 0, pay: 20, ic: E("1f3a4") },
       { id: "bar", t: "Bar show", min: 16, fame: 4, pay: 250, ic: E("1f37b") },
@@ -93,26 +159,28 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         `<div class="sec">${esc(o.name)}</div>` +
         row("iStat", ICON, `${esc(o.name)} · ${lvl()}`, [piece(`Fame ${c.fame}`), piece(`Skill ${o.skill}`), piece(`${fmt(X.totalFol(c))} followers`), piece(`Bank ${money(state.money)}`)].join(" · "), false, " ") +
         `<div class="sec">${esc("This year")} · ${a.left}/${a.max}</div>` +
-        row("iWrite", E("1f4dd"), "Write & Record", songsLeft() <= 0 ? "You have recorded " + SONGS_YR + " songs this year. Rest your voice." : o.drafts.length >= DRAFTS_MAX ? "Your drafts folder is full. Release something." : `Make a new song (${songsLeft()}/${SONGS_YR} left this year). The studio you pick changes the quality.`, songsLeft() <= 0 || o.drafts.length >= DRAFTS_MAX) +
+        row("iWrite", E("1f4dd"), "Write & Record", songsLeft() <= 0 ? "You have recorded " + SONGS_YR + " songs this year. Rest your voice." : o.drafts.length >= DRAFTS_MAX ? "Your drafts folder is full. Release something." : `${songsLeft()}/${SONGS_YR} song(s) left this year`, songsLeft() <= 0 || o.drafts.length >= DRAFTS_MAX) +
+        row("iMix", E("1f3a4"), "Mixtape", dis() ? doneTxt : `Low-cost mixtape (${money(price(25))}). Risk: low production can make quality worse.`, dis() || songsLeft() <= 0 || o.drafts.length >= DRAFTS_MAX) +
         row("iRel", E("1f3b6"), "Release", dis() ? doneTxt : `${o.drafts.length} song${o.drafts.length === 1 ? "" : "s"} ready to drop`, dis(!o.drafts.length)) +
-        row("iPerf", E("1f3a4"), "Perform", dis() ? doneTxt : "Open mics, bars, festivals. Pays by your fame.", dis()) +
+        row("iPerf", E("1f3a4"), "Perform", dis() ? doneTxt : "YouTube shows: General and Drill / hip hop. Each has a fame and genre requirement.", dis()) +
         row("iPromo", E("1f4e3"), "Promote", dis() ? doneTxt : "Challenges, lives, podcasts, ads. Beef if you dare.", dis()) +
         row("iReal", E("1f31f"), "Real Artist Feature", dis() ? doneTxt : "Ask a real star for a feature. Bigger names say no more often.", dis()) +
         row("iBiz", E("1f4bc"), "Business", dis() ? doneTxt : "Merch, tours, label offers, your own imprint.", dis()) +
-        row("iRisk", E("1f575-fe0f"), "Risky Moves", dis() ? doneTxt : `Big advance, sample without permission, change genre${(o.risky || []).filter((x) => !x.done).length ? " · " + o.risky.filter((x) => !x.done).length + " pending" : ""}`, dis()) +
+        row("iNot", E("1f514"), "Risk Watch", (o.risky || []).filter((x) => !x.done).length ? `${o.risky.filter((x) => !x.done).length} pending consequence(s)` : "No pending consequences", false) +
         `<div class="sec">Your Music</div>` +
-        row("iCat", E("1f3b5"), "Catalog", `${o.catalog.filter((s) => s.out).length} released · ${o.albums} album${o.albums === 1 ? "" : "s"} · ${fmt(o.catalog.reduce((n, s) => n + (s.streams || 0), 0))} streams`, false, X.CHEV_ ? "" : "") +
+        row("iCat", E("1f3b5"), "Catalog", `${o.catalog.filter((s) => s.out).length} released · ${o.albums} album${o.albums === 1 ? "" : "s"} · ${fmt(o.catalog.reduce((n, s) => n + (s.streams || 0), 0))} streams · per-platform stats`, false, X.CHEV_ ? "" : "") +
         row("iChart", E("1f4c8"), "Charts & News", `Rank #${W.chart(c, o).rank || "-"} in your city`, false) +
         row("iTeam", E("1f91d"), "Team", Object.entries(c.team).filter(([, v]) => v).map(([k]) => k).join(", ") || "Nobody yet", false) +
         (o.deal ? row("iDeal", E("1f4dd"), `Signed: ${esc(o.deal.n)}`, `Until age ${o.deal.end} · you keep ${Math.round(o.deal.share * 100)}% · owed ${money(Math.max(0, o.deal.owed))}`, false) : "") +
         `<div class="sec">Get Out</div>` +
         row("iQuit", E("1f6aa"), "Retire", "Close the book on this career", false);
       click("iWrite", writeFlow);
+      click("iMix", mixtapeFlow);
       click("iRel", releaseFlow);
       click("iPerf", perform);
       click("iPromo", promote);
       click("iBiz", business);
-      click("iRisk", riskyMenu);
+      click("iNot", riskWatch);
       click("iReal", () => window.FL_CREATIVE_REAL && window.FL_CREATIVE_REAL.open(ID, main));
       click("iCat", catalog);
       click("iChart", chartScreen);
@@ -136,7 +204,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         `<div class="sec">Risky moves</div>` +
         row("rAdv", E("1f4dd"), "Sign a big advance", "Money now, you lose the masters · Events: label delays the album, renegotiation", false) +
         row("rSample", E("1f3b5"), "Use a sample without permission", "Cheaper and faster · Events: it catches on, a lawsuit arrives", false) +
-        row("rGenre", E("1f500"), `Change genre${o.genre ? " (now " + esc(o.genre) + ")" : ""}`, "New fans, old fans upset · Events: flop, unexpected hit", false) +
+        row("rGenre", E("1f3b5"), `Change genre${o.genre ? " (now " + esc(o.genre) + ")" : ""}`, "New fans, old fans upset · Events: flop, unexpected hit", false) +
         `<div class="sec">Status</div>` +
         row("rStat", E("1f4ca"), `${pending} pending consequence${pending === 1 ? "" : "s"}`, `Contract: ${o.deal ? esc(o.deal.n) : "independent"} · Genre: ${esc(o.genre || "-")}`, false);
       const run = (fn) => () => {
@@ -188,9 +256,9 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     function riskyGenre() {
       const o = O();
       const list = GENRES.filter((g) => g !== o.genre);
-      if (!list.length) return card(NAME, E("1f500"), "No other genre", "You have already tried every genre.", [], riskyMenu);
+      if (!list.length) return card(NAME, E("1f3b5"), "No other genre", "You have already tried every genre.", [], riskyMenu);
       jCard({
-        tag: NAME, iconSrc: E("1f500"), title: "Change genre",
+        tag: NAME, iconSrc: E("1f3b5"), title: "Change genre",
         lead: `You make ${o.genre} now. Pick a new sound. New fans will find you; some old fans will not follow.`,
         rows: [["Consequence", "New fans, old fans upset"], ["Possible events", "Flop · Unexpected hit"]],
         choices: list.slice(0, 8).map((g) => [g[0].toUpperCase() + g.slice(1), () => {
@@ -200,7 +268,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
           const newFans = ri(150, 700) + Math.round(C().fame * 15);
           rq(o).push({ k: "genre", y: state.age + 1, done: false, old, genre: g });
           const rows = apply(ID, { fol: newFans, rep: -3, hype: -4, news: `${o.name} switches from ${old} to ${g}` });
-          card(NAME, E("1f500"), `New genre: ${g}`, "New fans are finding you. Some of the old ones are not happy.", rows, main);
+          card(NAME, E("1f3b5"), `New genre: ${g}`, "New fans are finding you. Some of the old ones are not happy.", rows, main);
         }]).concat([["Back", () => riskyMenu()]]),
       });
     }
@@ -252,33 +320,72 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     // ---------------------------------------------------------------- write & record
     function writeFlow() {
       if (songsLeft() <= 0 || O().drafts.length >= DRAFTS_MAX) return main();
+      const rows = STUDIOS.map((s) => ["Studio", s.t]);
       jCard({
-        tag: NAME, iconSrc: E("1f4dd"), title: "Where Do You Record?", lead: "The room matters more than you'd think.", rows: [],
-        choices: [
-          ["In your bedroom (free)", () => cut(0, 0)],
-          [`Cheap studio (${money(price(300))})`, () => (spendCash(300) ? cut(1, 300) : broke())],
-          [`Top studio (${money(price(2500))})`, () => (spendCash(2500) ? cut(2, 2500) : broke())],
-          ["Back", main],
-        ],
+        tag: NAME, iconSrc: E("1f4dd"), title: "Where Do You Record?",
+        lead: "Pick your studio. Each one has its own price and quality.",
+        rows: STUDIOS.map((s) => [s.t, s.pay ? `${money(price(s.pay))} · quality +${s.bonus} · ${s.note}` : `Free · quality ${s.bonus} · ${s.note}`]),
+        choices: STUDIOS.map((s) => [`${s.t}${s.pay ? ` (${money(price(s.pay))})` : " (free)"}`, () => {
+          chooseSample((sample) => {
+            if (s.pay && !spendCash(s.pay)) return broke();
+            cut(s, sample);
+          });
+        }]).concat([["Back", main]]),
       });
       function broke() { card(NAME, ICON, "Can't afford it", "Studios want to be paid up front.", [], main); }
     }
-    function cut(tier, cost) {
+    function chooseSample(next) {
+      jCard({
+        tag: NAME, iconSrc: E("1f3b5"), title: "Add a Sample?",
+        lead: "Pick a short fragment from another record to build on. It adds flavor and a little quality, but unlicensed samples can bring a lawsuit event.",
+        rows: [["No sample", "Clean original recording"]].concat(SAMPLES.map((f) => ["Fragment " + f, "+2 to +6 quality · sample risk event"])),
+        choices: [["No sample", () => next(null)]].concat(SAMPLES.map((f) => [`Sample ${f}`, () => next({ fragment: f, source: W.randNpc ? W.randNpc(10, 90).name : "an old record", title: X.pick(X.NAMES.song) })]), [["Back", writeFlow]]),
+      });
+    }
+    function cut(studio, sample, opts = {}) {
       const c = C(), o = O();
       o.yr.songs = (o.yr.songs || 0) + 1; // recording counts toward the yearly song limit, not your actions
       scene(ID, "ind_write", () =>
         scene(ID, "ind_record", () => {
-          const q = clampN(Math.round(o.skill * 0.55 + tier * 12 + (c.team.engineer ? 8 : 0) + ri(0, 28) + (o.hype || 0) * 0.05), 5, 98);
+          let q = clampN(Math.round(o.skill * 0.55 + studio.bonus + (c.team.engineer ? 8 : 0) + ri(0, 28) + (o.hype || 0) * 0.05), 5, 98);
+          if (sample) q = clampN(q + ri(2, 6), 5, 98);
+          let mixtape = !!opts.mixtape;
+          if (mixtape) {
+            const rough = rnd() < 0.5;
+            if (rough) q = clampN(q - ri(10, 26), 5, 98);
+            opts.rough = rough;
+          }
           const fallback = X.pick(X.NAMES.song) + (rnd() < 0.3 ? " " + ri(2, 9) : "");
           const saved = (title) => {
-            if (o.drafts.length + o.catalog.length < MAXSONGS) o.drafts.push({ id: Date.now() + ri(0, 999), title, q, genre: o.genre, y: state.age, out: false });
-            apply(ID, { skill: tier > 0 ? 1 : 0 });
-            card(NAME, ICON, `"${title}" is done`, q >= 75 ? "You knew it the second the take ended. This one's special." : q >= 50 ? "It's solid. It could grow on people." : "It's rough. Maybe the next one.", [["Quality", String(q)]], main);
+            if (o.drafts.length + o.catalog.length < MAXSONGS) {
+              const d = { id: Date.now() + ri(0, 999), title, q, genre: o.genre, y: state.age, out: false };
+              if (sample) { d.sampled = true; d.sampleFragment = sample.fragment; d.sampleSource = sample.source; }
+              if (mixtape) { d.mixtape = true; d.rough = !!opts.rough; }
+              o.drafts.push(d);
+            }
+            if (!mixtape) apply(ID, { skill: studio.pay > 0 ? 1 : 0 });
+            const extra = [];
+            if (sample) extra.push(["Sample", `${sample.fragment} from ${sample.source}`]);
+            if (mixtape) extra.push(["Mixtape", opts.rough ? "Rough mix — quality dropped" : "Clean enough for a low-cost tape"]);
+            card(NAME, ICON, `"${title}" is done`, mixtape ? (opts.rough ? "The low-cost setup hurt the mix. It sounds rough, but it is done." : "The cheap setup held together. A raw tape with charm.") : sample ? "The sample sits perfectly in the beat. Hope nobody sends a letter." : q >= 75 ? "You knew it the second the take ended. This one's special." : q >= 50 ? "It's solid. It could grow on people." : "It's rough. Maybe the next one.", [["Quality", String(q)]].concat(extra), main);
           };
-          // you name your own songs (the dice and Cancel still give a random title)
-          X.askName({ tag: NAME, title: "Name the Song", lead: `The take is down (quality ${q}). What do you call it?`, def: fallback, dice: X.NAMES.song, btn: "Save song", onGo: saved, onNo: () => saved(fallback) });
+          X.askName({ tag: NAME, title: mixtape ? "Name the Mixtape" : "Name the Song", lead: `The take is down (quality ${q}). What do you call it?`, def: fallback, dice: X.NAMES.song, btn: "Save song", onGo: saved, onNo: () => saved(fallback) });
         }),
       );
+    }
+    function mixtapeFlow() {
+      const o = O();
+      if (songsLeft() <= 0 || o.drafts.length >= DRAFTS_MAX) return main();
+      const cost = 25;
+      jCard({
+        tag: NAME, iconSrc: E("1f3a4"), title: "Record a Mixtape",
+        lead: `A quick, low-cost tape (${money(price(cost))}) in a rough setup. It is cheap, but low production gives a 50% chance that quality comes out worse.`,
+        rows: [["Cost", money(price(cost))], ["Quality risk", "50% chance of a rough mix with lower quality"], ["Songs left this year", String(songsLeft())]],
+        choices: [["Record mixtape", () => {
+          if (!spendCash(cost)) return card(NAME, ICON, "Can't afford it", "You need " + money(price(cost)) + " for tape and cheap gear.", [], main);
+          cut(STUDIOS[0], null, { mixtape: true });
+        }], ["Back", main]],
+      });
     }
 
     // ---------------------------------------------------------------- release
@@ -322,20 +429,123 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       });
     }
 
-    // ---------------------------------------------------------------- perform
+    // ---------------------------------------------------------------- perform (YouTube shows)
     function perform() {
       const c = C(), o = O();
-      const avail = VENUES.filter((v) => state.age >= v.min && c.fame >= v.fame);
-      X.pickList("Perform", VENUES.map((v) => { const ok = state.age >= v.min && c.fame >= v.fame; return { id: v.id, icon: v.ic, t: v.t, s: ok ? `About ${money(price(v.pay))}` : state.age < v.min ? `Age ${v.min}+` : `Needs fame ${v.fame}`, dis: !ok }; }), (id) => {
-        const v = VENUES.find((x) => x.id === id);
-        acts(ID).use();
-        scene(ID, "ind_perform", () => {
+      o.ytShows = o.ytShows || {};
+      const canShow = (sh, cat) => {
+        if (c.fame < sh.fame) return { ok: false, why: `Needs fame ${sh.fame}` };
+        if (cat === "hiphop" && !isHipHop(o.genre)) return { ok: false, why: `Hip hop / drill only (your genre: ${o.genre})` };
+        if (showYearAge(o, sh.id) === state.age) return { ok: false, why: "Done this year" };
+        return { ok: true, why: `${cat === "hiphop" ? "Drill / hip hop" : "General"} · pays ${money(price(sh.pay))} · +${sh.fameG} fame · +${sh.fol} followers · +${sh.skill} skill · +${sh.rep} rep` };
+      };
+      screenOpen("Perform · YouTube Shows", main);
+      const section = (title, list, cat) =>
+        `<div class="sec">${title}</div>` + list.map((sh) => {
+          const chk = canShow(sh, cat);
+          const icon = E("1f3ac");
+          return `<div class="row${chk.ok ? "" : " dis"}" id="yt_${sh.id}"><img src="${icon}" alt=""><div class="t"><b>${esc(sh.t)}</b><span>${esc(chk.why)} · ${esc(sh.desc)} · Fame ${sh.fame}+${cat === "hiphop" ? " · Genre: Drill / hip hop" : " · Genre: any"}</span></div>${chk.ok ? X.DOTS_ || "" : ""}</div>`;
+        }).join("");
+      sList.innerHTML = section("General shows (all genres)", YT_GENERAL, "general") + section("Drill / hip hop shows", YT_HIPHOP, "hiphop") + row("ytBack", E("1f4c5"), "Back", "Artist hub", false);
+      const bind = (list, cat) => list.forEach((sh) => {
+        const el = document.getElementById("yt_" + sh.id);
+        if (!el || el.classList.contains("dis")) return;
+        el.onclick = () => {
+          const chk = canShow(sh, cat);
+          if (!chk.ok) return;
+          acts(ID).use();
+          o.ytShows[sh.id] = state.age;
           const best_ = o.catalog.filter((s) => s.out).reduce((m, s) => Math.max(m, s.q), 20);
-          const pay = Math.round(v.pay * (0.5 + best_ / 100) * (0.7 + rnd() * 0.6) * (c.team.manager ? 1.1 : 1));
-          const rows = apply(ID, { money: pay, fame: v.fame >= 15 ? 2 : 1, fol: Math.round(40 * (1 + v.fame / 6)), skill: 1, rep: 1 });
-          card(NAME, v.ic, `${v.t} done`, "The crowd knew a few words. By the end they knew more.", rows, () => (checkMilestones(), main()));
-        });
-      }, main);
+          const pay = Math.round(sh.pay * (0.65 + best_ / 160) * (0.85 + rnd() * 0.3) * (c.team.manager ? 1.1 : 1));
+          const rows = apply(ID, { money: pay, fame: sh.fameG, fol: sh.fol, rep: sh.rep, skill: sh.skill, hype: 3, news: `${o.name} performs on ${sh.t}` });
+          card(NAME, E("1f3ac"), `${sh.t} done`, `You performed on ${sh.t}. The clip is on YouTube and the comments are moving.`, [["Reward", money(price(pay))], ["Fame", `+${sh.fameG}`], ["Followers", `+${fmt(sh.fol)}`], ["Skill", `+${sh.skill}`], ["Reputation", `+${sh.rep}`]].concat(rows), () => (checkMilestones(), main()));
+        };
+      });
+      bind(YT_GENERAL, "general"); bind(YT_HIPHOP, "hiphop");
+      click("ytBack", main);
+      sList.scrollTop = 0;
+    }
+
+    // ---------------------------------------------------------------- risk events (random)
+    function riskWatch() {
+      const o = O();
+      o.risky = o.risky || [];
+      const pending = o.risky.filter((x) => !x.done);
+      jCard({
+        tag: NAME, iconSrc: E("1f514"), title: "Risk Watch",
+        rows: pending.length ? pending.map((x) => [x.k || "event", x.label || x.title || "pending"]) : [["Pending", "None"]],
+        choices: [["Back", main]],
+      });
+    }
+    function riskApply(outcome, title, text, rows) {
+      const r = apply(ID, rows || {});
+      card(NAME, E("1f514"), title, text, r, null);
+    }
+    function riskEvent(kind) {
+      const c = C(), o = O();
+      const k = kind || pick(["beef", "leak", "arrest", "viral", "scandal"].concat(o.catalog.some((s) => s.out && s.sampled) ? ["sampleLawsuit"] : []));
+      const show = (title, lead, choices) => {
+        const fn = () => jCard({ tag: NAME, iconSrc: E("1f514"), title, lead, rows: [], choices });
+        typeof queuePopup === "function" ? queuePopup(fn) : fn();
+      };
+      o.risky = o.risky || [];
+      if (k === "beef") {
+        const rival = W.randNpc ? W.randNpc(Math.max(0, c.fame - 25), Math.min(100, c.fame + 25)).name : "a rival";
+        show("Beef: someone calls you out", `${rival} dissed you on a livestream. The clip is going around. How do you respond?`, [
+          ["Drop a diss track", () => riskApply(ID, "Diss track out", "You hit back hard. Fans pick sides and the timeline explodes.", { fame: 3, hype: 8, rep: -1, fol: ri(300, 1200), news: `${o.name} drops a diss track against ${rival}` })],
+          ["Ignore it", () => riskApply(ID, "You stay quiet", "You let the clip die. Some call it maturity; some call it fear.", { rep: 1, hype: -2 })],
+          ["Apologize", () => riskApply(ID, "Beef squashed", "You apologize in public. The feud cools down, but some fans call you soft.", { rep: 2, fame: -1, hype: -2 })],
+        ]);
+      } else if (k === "leak") {
+        const song = pick(o.catalog.filter((s) => s.out)) || pick(o.drafts) || null;
+        const ttl = song ? song.title : "an unreleased track";
+        show("Song leak", `"${ttl}" leaked online before you could control it. What now?`, [
+          ["Release it now", () => riskApply(ID, "Leak turned release", "You rush it out while the buzz is hot.", { fame: 2, fol: ri(200, 900), hype: 6, rep: 1, news: `${o.name} releases leaked track "${ttl}"` })],
+          ["Send a lawyer", () => riskApply(ID, "Leak contained", "Cease-and-desist letters go out. The leak slows down and costs you legal fees.", { money: -Math.round(price(1500)), rep: 2, fame: 1 })],
+          ["Ignore it", () => riskApply(ID, "Leak ignored", "You say nothing. The leak keeps spreading, and so does the curiosity.", { hype: 4, fol: ri(100, 500) })],
+        ]);
+      } else if (k === "sampleLawsuit") {
+        const song = pick(o.catalog.filter((s) => s.out && s.sampled)) || { title: "a song" };
+        const cost = Math.round(price(4000 + c.fame * 80));
+        show("Sample lawsuit", `The original artist is suing over the sample in "${song.title}". Settle or fight in court?`, [
+          ["Settle", () => riskApply(ID, "Settled", `You pay ${money(cost)} and sign an agreement. The song stays up.`, { money: -cost, rep: -1, news: `Sample lawsuit over "${song.title}" settled` })],
+          ["Fight in court", () => {
+            if (rnd() < 0.45) riskApply(ID, "Court win", "The judge rules fair use. You keep the song and the story becomes a badge of honor.", { fame: 3, rep: 2, news: `${o.name} wins a sample lawsuit` });
+            else riskApply(ID, "Court loss", `You lose and pay ${money(cost * 2)} plus costs.`, { money: -cost * 2, rep: -4, fame: -2, news: `${o.name} loses a sample lawsuit` });
+          }],
+        ]);
+      } else if (k === "arrest") {
+        const fine = Math.round(price(1000 + c.fame * 40));
+        show("Questioned by police", "Police question you after a disturbance outside a show. How do you handle it?", [
+          ["Community service", () => riskApply(ID, "Community service", "You take community service. The story fades and your record stays clean.", { rep: 2, fame: -1, money: -Math.round(price(300)) })],
+          ["Deny everything", () => {
+            if (rnd() < 0.5) riskApply(ID, "Charges dropped", "They let you go without charges. You tell everyone you were innocent — because you were.", { rep: 1, fame: 1 });
+            else riskApply(ID, "Fined", `You are fined ${money(fine)} and get a minor mark.`, { money: -fine, rep: -2, fame: -1 });
+          }],
+          ["Call a lawyer", () => {
+            const fee = Math.round(price(2500));
+            if (c.debt + state.money < fee && state.money < fee) return riskApply(ID, "No lawyer", "You could not afford a lawyer and took the fine.", { money: -fine, rep: -2 });
+            riskApply(ID, "Lawyer handled it", `Your lawyer buries the case for ${money(fee)}.`, { money: -fee, rep: 1 });
+          }],
+        ]);
+      } else if (k === "viral") {
+        const song = pick(o.catalog.filter((s) => s.out)) || { title: "your song" };
+        show("Your song goes viral", `"${song.title}" is all over short videos. Everyone is asking what you do next.`, [
+          ["Ride the wave", () => riskApply(ID, "Riding the wave", "You post through the night and interact with fans. The number goes up again.", { fame: 4, fol: ri(1500, 5000), hype: 12, news: `"${song.title}" by ${o.name} goes viral` })],
+          ["Monetize with ads", () => riskApply(ID, "Ads and syncs", "Brands pay to use the sound. Some fans call it selling out.", { money: Math.round(price(2000 + c.fame * 100)), rep: -1, hype: 5 })],
+          ["Stay low", () => riskApply(ID, "Stay low", "You let the song breathe without flooding the feeds.", { rep: 1, fol: ri(400, 1200), hype: 4 })],
+        ]);
+      } else {
+        show("Scandal", "A tabloid story about your private life is trending. The label is quiet; the internet is not.", [
+          ["Apologize publicly", () => riskApply(ID, "Apology accepted", "You apologize without excuses. The story cools down fast.", { rep: 2, fame: -1, hype: -2 })],
+          ["Deny it", () => {
+            if (rnd() < 0.5) riskApply(ID, "Denial works", "Your denial holds and the story starts to look made up.", { rep: 1, fame: 1 });
+            else riskApply(ID, "Denial backfires", "The tabloid drops receipts. The story gets bigger and costs you.", { rep: -4, fame: 2, hype: 8, fol: ri(-500, -50) });
+          }],
+          ["Lean into it", () => riskApply(ID, "No comment", "You say nothing and let the mystery do the marketing. Some fans love it; others do not.", { fame: 2, rep: -3, hype: 10, fol: ri(200, 1000) })],
+        ]);
+      }
+      return k;
     }
 
     // ---------------------------------------------------------------- promote
@@ -451,10 +661,10 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     // ---------------------------------------------------------------- catálogo y charts
     function catalog() {
       const o = O();
-      const items = o.catalog.slice().reverse().map((s) => ({ id: s.id, icon: E("1f3b5"), t: `${s.title}${s.viral ? " 🔥" : ""}`, s: `Q${s.q} · ${fmt(s.streams || 0)} streams · age ${s.y}${s.album ? ` · on "${s.album}"` : ""}` }));
+      const items = o.catalog.slice().reverse().map((s) => ({ id: s.id, icon: E("1f3b5"), t: `${s.title}${s.viral ? " 🔥" : ""}`, s: `Q${s.q} · ★${s.rating || ratingFor(s)} · ${fmt(s.streams || 0)} streams · chart #${s.chartPos || "-"} · ${money(price(s.totalRev || 0))} earned${s.album ? ` · on "${s.album}"` : ""}` }));
       const albumReady = o.catalog.filter((s) => s.out && !s.inAlbum).length;
       const head = `<div class="sec">${o.catalog.length} songs · ${o.albums} albums</div>` + (albumReady >= 8 ? row("iAlb", E("1f3b6"), "Release an album", `Bundle ${Math.min(albumReady, 14)} songs. Big fame and sales boost.`, false) : row("iAlb0", E("1f3b6"), "Album", `Needs 8 released songs not yet in an album (${albumReady})`, true));
-      X.pickList("Catalog", items, () => catalog(), main, head);
+      X.pickList("Catalog", items, (id) => songDetail(id), main, head);
       click("iAlb", () => {
         const pool = o.catalog.filter((s) => s.out && !s.inAlbum).slice(0, 14);
         const avg = pool.reduce((n, s) => n + s.q, 0) / pool.length;
@@ -469,6 +679,27 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         // you name your own albums
         X.askName({ tag: NAME, title: "Name the Album", lead: `${pool.length} songs, one record. What is it called?`, def: fallback, dice: X.NAMES.song, btn: "Release album", onGo: out, onNo: () => catalog() });
       });
+    }
+    function songDetail(id) {
+      const o = O();
+      const s = o.catalog.find((x) => x.id === id);
+      if (!s) return catalog();
+      const p = platformsOf(s);
+      screenOpen("Song Stats", catalog);
+      const totalPlays = Object.keys(PLATS).reduce((n, k) => n + (p[k].plays || 0), 0);
+      const totalRev = Object.keys(PLATS).reduce((n, k) => n + (p[k].rev || 0), 0);
+      sList.innerHTML =
+        `<div class="sec">${esc(s.title)}</div>` +
+        row("sdInfo", E("1f3b5"), `${esc(s.title)} · ${esc(s.genre || "")}`, `Q${s.q} · ★${s.rating || ratingFor(s)}/5 · Chart #${s.chartPos || "-"} · ${fmt(totalPlays || s.streams || 0)} plays`, true) +
+        row("sdRev", E("1f4b8"), "Money by platform", `Total ${money(price(totalRev || s.totalRev || 0))}`, true) +
+        `<div class="sec">Platforms</div>` +
+        Object.keys(PLATS).map((k) => {
+          const pl = PLATS[k], d = p[k] || { plays: 0, rev: 0 };
+          return row("sd_" + k, E(pl.ic), pl.t, `${fmt(d.plays || 0)} plays · ${money(price(d.rev || 0))} earned (${Math.round((pl.share || 0) * 100)}% of listeners)`, true);
+        }).join("") +
+        row("sdBack", E("1f4c5"), "Back", "Catalog", false);
+      click("sdBack", catalog);
+      sList.scrollTop = 0;
     }
     function chartScreen() {
       const c = C(), o = O();
@@ -511,11 +742,18 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       let rev = 0, streams = 0;
       for (const s of o.catalog) {
         const r = songYear(s, c, o);
-        s.streams = (s.streams || 0) + r.st;
+        if (r.st > 0) {
+          s.streams = (s.streams || 0) + r.st;
+          s.yearStreams = r.st;
+          s.totalRev = (Number(s.totalRev) || 0) + r.rev;
+          s.platforms = splitPlatforms(s, r.st, r.rev);
+          s.rating = ratingFor(s);
+        }
         streams += r.st;
         rev += r.rev;
         if (s.viral) s.viral = 0; // el viral dura un año
       }
+      refreshCharts(o);
       // sync / licencia de vez en cuando
       if (o.catalog.some((s) => s.out && s.q >= 65) && rnd() < 0.08) { rev += 800 + rnd() * 3000; news(`${o.name} licenses a song for a show`); }
       let artistRev = rev;
@@ -539,6 +777,11 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       // skill sube sola un poco
       o.skill = clampN(o.skill + (o.catalog.length ? 1 : 0), 0, 100);
       riskyYearly(o, c);
+      // Eventos de riesgo aleatorios: uno por año como máximo.
+      if (o.catalog.some((s) => s.out) && state.age !== o.lastRiskAge && rnd() < 0.55) {
+        o.lastRiskAge = state.age;
+        riskEvent();
+      }
       checkMilestones();
     }
 
@@ -575,7 +818,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       status: (o) => `${o.name} · ${LV[X.levelOf(C().fame).i]} · fame ${C().fame}`,
       events: (o, c) => [["ind_viral", o.catalog.some((s) => s.out) ? 1 : 0], ["ind_hater", c.fame >= 8 ? 1.2 : 0], ["ind_award", c.fame >= 15 ? 1 : 0], ["ind_burnout", 0.7], ["ind_tour", c.fame >= 12 ? 0.8 : 0], ["ind_label", c.fame >= 10 && !o.deal ? 1 : 0]],
     });
-    window.FL_INDIE = { open, state: O, riskyMenu, riskyYearly };
+    window.FL_INDIE = { open, state: O, riskyMenu, riskyYearly, riskEvent, riskWatch, songDetail, refreshCharts, ratingFor, songYear, PLATS, STUDIOS, SAMPLES, YT_GENERAL, YT_HIPHOP, YT_SHOWS: YT_GENERAL.concat(YT_HIPHOP), isHipHop, mixtapeFlow, chooseSample, cut, writeFlow, perform, catalog };
     console.log("[indie-music] loaded");
   }
 })();

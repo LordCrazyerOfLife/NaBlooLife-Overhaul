@@ -1,0 +1,359 @@
+{
+ "0": [
+  "Sudden infant death syndrome",
+  "Congenital heart defect",
+  "Complications from premature birth",
+  "Severe respiratory infection",
+  "Meningitis"
+ ],
+ "1": [
+  "Whooping cough",
+  "Choked on a small object",
+  "Severe dehydration",
+  "Pneumonia",
+  "Congenital metabolic disorder"
+ ],
+ "2": [
+  "Accidental poisoning from a household cleaner",
+  "Drowned in a bathtub",
+  "Choked on food",
+  "Measles complications",
+  "Fall from a window"
+ ],
+ "3": [
+  "Drowned in a backyard pool",
+  "Childhood leukemia",
+  "House fire",
+  "Severe allergic reaction",
+  "Left in a hot car"
+ ],
+ "4": [
+  "Ran into traffic",
+  "Sepsis from an untreated infection",
+  "Brain tumor",
+  "Furniture tipped over",
+  "Drowned at the beach"
+ ],
+ "5": [
+  "Car accident as a passenger",
+  "Severe asthma attack",
+  "Kidney failure",
+  "House fire started by a faulty heater",
+  "Rabies from an animal bite"
+ ],
+ "6": [
+  "Hit by a car while crossing the street",
+  "Bacterial meningitis",
+  "Fell from a tree",
+  "Drowned in a river",
+  "Bone cancer"
+ ],
+ "7": [
+  "School bus crash",
+  "Anaphylaxis from a bee sting",
+  "Undiagnosed heart condition",
+  "Carbon monoxide leak",
+  "Severe flu"
+ ],
+ "8": [
+  "Bicycle accident",
+  "Burst appendix",
+  "Drowned in a lake",
+  "Lymphoma",
+  "Attacked by a dog"
+ ],
+ "9": [
+  "Car accident as a passenger",
+  "Type 1 diabetes complications",
+  "Electrocuted by a fallen power line",
+  "Flood",
+  "Brain aneurysm"
+ ],
+ "10": [
+  "Skateboarding accident",
+  "Leukemia",
+  "Fell through thin ice",
+  "Sudden cardiac arrest during gym class",
+  "Snake bite"
+ ],
+ "11": [
+  "Bike hit by a truck",
+  "Rip current",
+  "Asthma attack",
+  "Earthquake building collapse",
+  "Rare autoimmune disease"
+ ],
+ "12": [
+  "ATV accident",
+  "Sports head injury",
+  "Bone cancer",
+  "Lightning strike",
+  "Meningococcal disease"
+ ],
+ "13": [
+  "Hiking fall",
+  "Sudden cardiac arrest during a game",
+  "Drowned while swimming with friends",
+  "Severe pneumonia",
+  "Train tracks accident"
+ ],
+ "14": [
+  "Dirt bike crash",
+  "Fireworks accident",
+  "Brain tumor",
+  "Car accident as a passenger",
+  "Heatstroke at practice"
+ ],
+ "15": [
+  "Dared to jump into shallow water",
+  "Car crash with a new teen driver",
+  "Alcohol poisoning at a party",
+  "Undiagnosed heart condition",
+  "Lymphoma"
+ ],
+ "16": [
+  "Texting while driving",
+  "Motorcycle accident",
+  "Cliff diving accident",
+  "Sepsis",
+  "Caught in gang crossfire"
+ ],
+ "17": [
+  "Street racing crash",
+  "Drunk driver hit your car",
+  "Concert crowd crush",
+  "Testicular or ovarian cancer",
+  "Boating accident"
+ ],
+ "18": [
+  "Drunk driving crash",
+  "Accidental drug overdose",
+  "Workplace accident",
+  "Meningitis",
+  "Mugging gone wrong"
+ ],
+ "19": [
+  "Alcohol poisoning",
+  "Motorcycle crash",
+  "Selfie fall from a cliff",
+  "Aggressive leukemia",
+  "Apartment fire"
+ ],
+ "20": [
+  "Accidental overdose",
+  "Highway pileup",
+  "Drowned on vacation",
+  "Sudden cardiac arrest",
+  "Caught in a bar fight"
+ ],
+ "21": [
+  "Fell asleep at the wheel",
+  "Extreme sports accident",
+  "Military training accident",
+  "Skin cancer",
+  "Carbon monoxide poisoning"
+ ],
+ "22": [
+  "Drunk driving crash",
+  "Construction site fall",
+  "Robbery shooting",
+  "Brain aneurysm",
+  "Scuba diving accident"
+ ],
+ "23": [
+  "Hit and run",
+  "Accidental overdose",
+  "Avalanche",
+  "Cystic fibrosis complications",
+  "Electrocuted at work"
+ ],
+ "24": [
+  "Skydiving accident",
+  "Bar fight injury",
+  "Heart arrhythmia",
+  "Bus crash",
+  "Lupus complications"
+ ],
+ "25": [
+  "Car accident",
+  "Surgical complications",
+  "Brain tumor",
+  "Industrial machinery accident",
+  "Shark attack"
+ ],
+ "26": [
+  "Plane crash",
+  "Severe pneumonia",
+  "Road rage incident",
+  "Childbirth or emergency surgery complications",
+  "Mountain climbing fall"
+ ],
+ "27": [
+  "Motorcycle crash",
+  "Melanoma",
+  "Accidental overdose",
+  "Building collapse",
+  "Food poisoning complications"
+ ],
+ "28": [
+  "Stroke",
+  "Car accident",
+  "Home invasion",
+  "Cervical or testicular cancer",
+  "Jet ski collision"
+ ],
+ "29": [
+  "Drowned on a fishing trip",
+  "Heart attack",
+  "Workplace explosion",
+  "Blood clot",
+  "Wildfire"
+ ],
+ "30": [
+  "Liver failure",
+  "Car accident",
+  "Multiple sclerosis complications",
+  "Hiking heatstroke",
+  "Gas explosion at home"
+ ],
+ "31": [
+  "Colon cancer",
+  "Heart attack",
+  "Drunk driver hit your car",
+  "Kidney failure",
+  "Fell off a ladder"
+ ],
+ "32": [
+  "Brain aneurysm",
+  "Breast cancer",
+  "Highway crash",
+  "Accidental overdose",
+  "Sepsis"
+ ],
+ "33": [
+  "Heart attack",
+  "Stomach cancer",
+  "Work accident",
+  "Severe flu complications",
+  "Boating accident"
+ ],
+ "34": [
+  "Stroke",
+  "Lung infection",
+  "Liver cirrhosis",
+  "Car accident",
+  "Lymphoma"
+ ],
+ "35": [
+  "Breast cancer",
+  "Heart failure",
+  "Fall down the stairs",
+  "Pulmonary embolism",
+  "Motorcycle accident"
+ ],
+ "36": [
+  "Heart attack",
+  "Pancreatic cancer",
+  "Diabetes complications",
+  "Car accident",
+  "Choked at dinner"
+ ],
+ "37": [
+  "Colon cancer",
+  "Stroke",
+  "Sudden cardiac arrest while jogging",
+  "Liver disease",
+  "Roofing accident"
+ ],
+ "38": [
+  "Lung cancer",
+  "Heart attack",
+  "Kidney disease",
+  "Fell asleep at the wheel",
+  "Aneurysm"
+ ],
+ "39": [
+  "Breast cancer",
+  "Coronary artery disease",
+  "Stroke",
+  "Pneumonia",
+  "Electrical accident at home"
+ ],
+ "40": [
+  "Heart attack",
+  "Leukemia",
+  "Liver failure",
+  "Car accident",
+  "Surgical complications"
+ ],
+ "41": [
+  "Colon cancer",
+  "Heart failure",
+  "Diabetic emergency",
+  "Fall from the roof",
+  "Blood clot"
+ ],
+ "42": [
+  "Lung cancer",
+  "Stroke",
+  "Heart attack",
+  "ALS complications",
+  "Highway crash"
+ ],
+ "43": [
+  "Pancreatic cancer",
+  "Cirrhosis",
+  "Heart attack",
+  "Severe pneumonia",
+  "Accidental overdose"
+ ],
+ "44": [
+  "Prostate or ovarian cancer",
+  "Stroke",
+  "Kidney failure",
+  "Heart attack while shoveling snow",
+  "Car accident"
+ ],
+ "45": [
+  "Lung cancer",
+  "Coronary artery disease",
+  "Brain tumor",
+  "Sepsis",
+  "Early-onset Parkinson's complications"
+ ],
+ "46": [
+  "Colon cancer",
+  "Heart attack",
+  "Stroke",
+  "Diabetes complications",
+  "Boating accident"
+ ],
+ "47": [
+  "Breast cancer",
+  "Heart failure",
+  "Liver cancer",
+  "COPD",
+  "Fall injury"
+ ],
+ "48": [
+  "Heart attack",
+  "Lung cancer",
+  "Stroke",
+  "Early-onset Alzheimer's complications",
+  "Car accident"
+ ],
+ "49": [
+  "Heart attack",
+  "Colon cancer",
+  "Kidney failure",
+  "Highway crash",
+  "Severe pneumonia"
+ ],
+ "50": [
+  "Heart attack",
+  "Stroke",
+  "Lung cancer",
+  "Diabetes complications",
+  "Aortic aneurysm"
+ ]
+}

@@ -389,6 +389,12 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
           }
         const first = sList.querySelector(".sp-pack");
         for (const id of Object.keys(CAREERS)) {
+          // Indie Artist and Music Producer live inside the Musician menu (musician.js), not as separate rows.
+          if (id === "indie" || id === "prod") {
+            const old = document.getElementById("spCr_" + id);
+            old && old.remove();
+            continue;
+          }
           const d = CAREERS[id];
           if (document.getElementById("spCr_" + id)) continue;
           const o = state.creative && state.creative[id];

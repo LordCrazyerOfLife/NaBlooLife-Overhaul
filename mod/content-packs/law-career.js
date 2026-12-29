@@ -585,7 +585,7 @@ Solo el dueno puede autorizar cambios en este codigo.
       } catch {}
       return;
     }
-    if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Judge")) return;
+    if (window.FL_CAREERS && !window.FL_CAREERS.canStart("Legal Career")) return;
     d.active = true;
     d.rank = 0;
     d.spec = id;
@@ -1322,11 +1322,10 @@ Solo el dueno puede autorizar cambios en este codigo.
     const sub = d.active
       ? rankName(d) + " · " + specName(d) + " · " + T("Rep", "Rep", "Rep") + " " + d.rep + "%" + (d.judge ? " · " + T("Judge", "Juez", "Juiz") : "")
       : T("Start as a law student", "Empieza como estudiante de derecho", "Comece como estudante de direito");
-    sList.insertAdjacentHTML(
-      "afterbegin",
-      `<div class="sec">${T("Legal Career", "Carrera Legal", "Carreira Jurídica")}</div>` +
-        `<div class="row" id="flLawRow"><img src="act/lawsuit.png" alt=""><div class="t"><b>${d.active ? Esc(rankName(d)) : T("Law Career", "Carrera de Leyes", "Carreira de Direito")}</b><span>${Esc(sub)}</span></div>${chev()}</div>`,
-    );
+    const topSec = sList.querySelector(".sec");
+    const rowHtml = `<div class="row" id="flLawRow"><img src="act/lawsuit.png" alt=""><div class="t"><b>${d.active ? Esc(rankName(d)) : T("Law Career", "Carrera de Leyes", "Carreira de Direito")}</b><span>${Esc(sub)}</span></div>${chev()}</div>`;
+    if (topSec) topSec.insertAdjacentHTML("afterend", rowHtml);
+    else sList.insertAdjacentHTML("afterbegin", rowHtml);
     const row = document.getElementById("flLawRow");
     if (row)
       row.onclick = () => {
@@ -1355,6 +1354,13 @@ Solo el dueno puede autorizar cambios en este codigo.
       btn.__flLaw = true;
       btn.addEventListener("click", () => setTimeout(annual, 0));
     }
+    window.FL_JOBLINE = window.FL_JOBLINE || [];
+    window.FL_JOBLINE.push(function () {
+      try {
+        if (state.lawCareer && state.lawCareer.active) return ["act/lawsuit.png", "Legal Career"];
+      } catch {}
+      return null;
+    });
     window.FL_LAW = {
       open: menu,
       state: LC,

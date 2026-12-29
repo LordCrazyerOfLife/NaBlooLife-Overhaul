@@ -100,3 +100,44 @@ FL.open(null);
 console.log("migrated:", state.arms.guns.map((g) => g.id + (g.mag ? "[" + g.mag + "]" : "")).join(","), "| mags", JSON.stringify(state.arms.mags), "| carry", state.arms.carry, "| v", state.arms.v);
 checkIcons();
 console.log("MISSING ICON FILES:", missing.size ? [...missing].join(", ") : "none");
+// AK, Draco and Mini Draco: base PNG has no magazine; the icon is composed with guns/mods/mag_<id>.png
+handlers["aD_ortiz"]();
+console.log("AK dealer composite:", html.includes("COMPOSITE"));
+handlers["aB_g_akm"]();
+console.log("AK buy card composite:", String((cards[cards.length - 1] || {}).iconSrc || "").includes("COMPOSITE"));
+
+// swap magazines between owned guns of the same family
+state.arms.guns.push({ uid: 101, id: "akm", mag: null, att: {} }, { uid: 102, id: "draco", mag: "ak:ext", att: {} });
+FL.open(null); handlers["aG_101"]();
+console.log("swap row in gun detail:", /id="gSwap"/.test(html));
+handlers["gSwap"](); const sw = cards.pop().sel;
+console.log("swap opts:", sw.opts.join(" | "));
+sw.onGo(sw.opts.findIndex((o) => o.includes("Extended")));
+const akmS = state.arms.guns.find((g) => g.uid === 101), dracoS = state.arms.guns.find((g) => g.uid === 102);
+console.log("after item swap:", akmS.mag, akmS.ml, "|", dracoS.mag, dracoS.ml);
+state.arms.guns.push({ uid: 103, id: "akm", mag: null, att: {} }, { uid: 104, id: "mdraco", mag: null, att: {} });
+FL.open(null); handlers["aG_103"]();
+handlers["gSwap"](); const sw2 = cards.pop().sel;
+sw2.onGo(sw2.opts.findIndex((o) => o.includes("Mini Draco")));
+const akm2 = state.arms.guns.find((g) => g.uid === 103), mini2 = state.arms.guns.find((g) => g.uid === 104);
+console.log("std swap layers:", akm2.mag, akm2.ml, "|", mini2.mag, mini2.ml, "| label donor:", html.includes("Mini Draco"));
+checkIcons();
+
+// nuevos cargadores del grid (NO TOCAR - ASSETS/mags.webp)
+state.arms.guns.push({ uid: 105, id: "akm", mag: null, att: {} }, { uid: 106, id: "ak12", mag: null, att: {} });
+for (const k of ["ak:steel", "ak:plum", "ak:bakelite", "ak:poly", "ak:ext", "ak:drum"]) state.arms.mags[k] = 1;
+FL.open(null); handlers["aG_105"](); handlers["gMag"]();
+const newSel = cards.pop().sel;
+console.log("new mag options:", newSel.opts.filter((o) => /Steel|Plum|Bakelite|Polymer/.test(o)).join(" | "));
+newSel.onGo(newSel.opts.findIndex((o) => o.includes("Plum")));
+const akmP = state.arms.guns.find((g) => g.uid === 105);
+console.log("AKM + plum mag:", akmP.mag, "| composite icon:", String(FL.pic(akmP)).includes("COMPOSITE"));
+FL.open(null); handlers["aG_105"](); handlers["gSwap"]();
+const swNew = cards.pop().sel;
+swNew.onGo(swNew.opts.findIndex((o) => o.includes("AK-12")));
+const akmN = state.arms.guns.find((g) => g.uid === 105), ak12N = state.arms.guns.find((g) => g.uid === 106);
+console.log("new item swap:", akmN.mag, akmN.ml, "|", ak12N.mag, ak12N.ml);
+for (const d of ["ortiz", "viper", "ghost"]) { handlers["aD_" + d](); }
+const sheetIcons = Array.from(new Set(Array.from(html.matchAll(/mag_s_[a-z0-9]+\.png/g), (m) => m[0])));
+console.log("sheet icons in dealer html:", sheetIcons.join(", "));
+checkIcons();

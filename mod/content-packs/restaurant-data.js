@@ -70,7 +70,7 @@
       },
     },
     {
-      id: "jp", name: "Japanese", hex: "1f363", emojiFallback: "1f35c", art: "restaurant/cuisine-jp.png",
+      id: "jp", name: "Japanese", hex: "1f364", emojiFallback: "1f35c", art: "restaurant/cuisine-jp.png",
       ingredients: ["Rice", "Salmon", "Tuna", "Miso", "Soy Sauce", "Nori", "Matcha", "Mirin"],
       dishes: {
         s: ["Miso Soup", "Edamame", "Gyoza", "Seaweed Salad", "Tuna Tataki", "Tempura Shrimp"],
@@ -90,7 +90,7 @@
       },
     },
     {
-      id: "in", name: "Indian", hex: "1f35b", emojiFallback: "1f372", art: "restaurant/cuisine-in.png",
+      id: "in", name: "Indian", hex: "1f35c", emojiFallback: "1f372", art: "restaurant/cuisine-in.png",
       ingredients: ["Curry", "Basmati", "Yogurt", "Ginger", "Lamb", "Lentils", "Paneer", "Garam Masala"],
       dishes: {
         s: ["Vegetable Samosa", "Onion Bhaji", "Chicken Tikka", "Papadum & Chutney", "Aloo Tikki", "Paneer Pakora"],
@@ -120,7 +120,7 @@
       },
     },
     {
-      id: "ar", name: "Argentine", hex: "1f95f", emojiFallback: "1f969", art: "restaurant/cuisine-ar.png",
+      id: "ar", name: "Argentine", hex: "1f961", emojiFallback: "1f969", art: "restaurant/cuisine-ar.png",
       ingredients: ["Beef", "Chimichurri", "Dulce de Leche", "Empanada Dough", "Corn", "Provolone", "Malbec", "Mate"],
       dishes: {
         s: ["Beef Empanadas", "Provoleta", "Chorizo Sandwich", "Fainá", "Humita", "Matambre"],

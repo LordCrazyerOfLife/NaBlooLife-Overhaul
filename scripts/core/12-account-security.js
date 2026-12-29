@@ -473,6 +473,19 @@
         "gmx.com",
         "outlook.com",
       ];
+      function hackSuit(name, reason, loss) {
+        try {
+          if (!state || state.dead || !name) return;
+          state.suits = state.suits || [];
+          const clean = (state.suits || []).filter((x) => !(x.hackSuit && x.reason === reason));
+          state.suits = clean;
+          state.suits.push({
+            name: String(name), who: "hacker", reason: String(reason),
+            strength: 0.6, org: true, scale: Math.max(1000, Math.round(Number(loss) || 5000)),
+            hackLoss: Math.max(0, Number(loss) || 0), hackSuit: true, until: state.age + 5,
+          });
+        } catch (err) {}
+      }
       function hackedAcct(e, t) {
         const a = state.social[e];
         if (!a || a.banned) return;
@@ -523,6 +536,7 @@
         if ("spam" === n) {
           setPw(e, uniquePw());
           const t = hackMischief(e);
+          hackSuit(`The hacker who broke into your ${s} account`, `hacking your ${s} account`, 3000);
           return (
             say(`Hackers got into my ${s} account and ${t.log} before I got it back.`),
             notice(
@@ -534,6 +548,7 @@
           );
         }
         const l = `${pickR(["acct", "rec", "swap", "og", "xx", "zz"])}${rint(100, 99999)}@${pickR(HACK_DOMAINS.filter((e) => i >= 2013 || "tutanota.com" !== e))}`;
+        hackSuit(`The hacker who took over your ${s} account`, `hacking your ${s} account`, 0);
         (a.banned = !0),
           (a.banAge = state.age),
           (a.hackWhy = n),
@@ -709,6 +724,7 @@
           }),
           (e.pw = uniquePw()),
           (e.pwY = socYear()),
+          hackSuit(`The hacker who took over ${e.addr}`, `hacking your email ${e.addr}`, 0),
           say(
             a
               ? `Hackers who got into my backup email ${a.addr} used it to reset the password on my main email ${e.addr}.`
@@ -775,6 +791,7 @@
           }),
           (state.bankPw = uniquePw()),
           (state.bankPwY = a),
+          hackSuit("The hackers who emptied your bank account", `stealing ${usd(n)} from your bank account`, n),
           (state.bankHack = {
             amt: n,
             y: a,

@@ -45,10 +45,10 @@
       cigs: { name: "Cigarettes", icon: "emoji/1f6ac.png", d: "The currency of every cell block." },
       favors: { name: "Favors", icon: "emoji/1f91d.png", d: "Promises that can be called in when needed." },
       phone: { name: "Hidden phone", icon: "emoji/1f4f1.png", d: "A phone the guards have not found yet." },
-      blade: { name: "Shiv", icon: "emoji/1f5e1-fe0f.png", d: "Protection in a cell block." },
+      blade: { name: "Shiv", icon: "emoji/1f52b.png", d: "Protection in a cell block." },
       drugs: { name: "Pills", icon: "emoji/1f48a.png", d: "Sellable and risky if the dogs find them." },
-      tools: { name: "Digging tools", icon: "emoji/26cf-fe0f.png", d: "A spoon ground to an edge and a rope of sheets." },
-      papers: { name: "Forged release papers", icon: "emoji/1f4c4.png", d: "Documents that say you should not be here." },
+      tools: { name: "Digging tools", icon: "emoji/1f528.png", d: "A spoon ground to an edge and a rope of sheets." },
+      papers: { name: "Forged release papers", icon: "emoji/1f4cb.png", d: "Documents that say you should not be here." },
     },
     routine: [
       { id: "workout", name: "Weight pile", icon: "emoji/1f3cb-fe0f.png", d: "Push iron in the yard until the bell rings.", fx: { health: 4, respect: 2, injury: 0.04 } },
@@ -57,7 +57,7 @@
       { id: "trade", name: "Learn a trade", icon: "emoji/1f527.png", d: "Wiring, welding or cooking. Skills that pay after release.", fx: { smarts: 2, favors: 1, cigs: 1 } },
       { id: "hustle", name: "Cell block hustle", icon: "emoji/1f6ac.png", d: "Sell what you can and trade what you have.", fx: { cigs: 3, favors: 1, evidence: 0.02 } },
       { id: "infirmary", name: "Rest and recover", icon: "emoji/1f3e5.png", d: "Stay off the yard and let the body mend.", fx: { health: 6, injury: -1, illness: -1 } },
-      { id: "study", name: "Legal research", icon: "emoji/1f4d1.png", d: "Go through the case file line by line for an appeal.", fx: { smarts: 2, appeal: 1, years: 0.04 } },
+      { id: "study", name: "Legal research", icon: "emoji/1f4d6.png", d: "Go through the case file line by line for an appeal.", fx: { smarts: 2, appeal: 1, years: 0.04 } },
       { id: "crew", name: "Walk with the crew", icon: "emoji/1f465.png", d: "Show face on the yard and remind everyone whose side you are on.", fx: { respect: 3, power: 3, rivalry: 1 } },
     ],
     tunnelStages: [
@@ -72,8 +72,8 @@
       { id: "parole", name: "Parole hearing", icon: "emoji/1f4cb.png", d: "Ask the board for a hearing and argue that you have changed." },
       { id: "appeal", name: "Appeal the sentence", icon: "emoji/1f3db-fe0f.png", d: "Take the case back to a higher court with a lawyer and a file." },
       { id: "escape", name: "Escape attempt", icon: "emoji/1f3c3.png", d: "The old-fashioned way: break out during a work detail or yard day." },
-      { id: "tunnel", name: "Staged tunnel", icon: "emoji/1f573-fe0f.png", d: "Dig a tunnel over several years with tools, patience and good hiding spots." },
-      { id: "rescue", name: "Armed rescue", icon: "emoji/1f693.png", d: "Your people outside hit the transport or the gate with guns and a driver." },
+      { id: "tunnel", name: "Staged tunnel", icon: "emoji/1f6aa.png", d: "Dig a tunnel over several years with tools, patience and good hiding spots." },
+      { id: "rescue", name: "Armed rescue", icon: "emoji/1f694.png", d: "Your people outside hit the transport or the gate with guns and a driver." },
       { id: "judge", name: "Bought judge", icon: "emoji/1f4b5.png", d: "A judge with a price, a paper that moves and a door that opens." },
     ],
   };

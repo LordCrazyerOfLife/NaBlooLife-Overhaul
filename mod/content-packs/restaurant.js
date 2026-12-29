@@ -584,7 +584,7 @@
     h += row("recipe", ico("restaurant/receta.png", "1f4d6"), "Recipe Book", `Level ${r.recipeLevel}/3 · ${Math.min(dishesOf("it").length, unlockCount(r.recipeLevel))}+ dishes per cuisine · ${capOf()} dishes on a menu`);
     h += row("trend", ico("restaurant/tendencia.png", "1f4c8"), "Foodie trend", `${trendNow().name} · ${trendText(trendNow())}`);
     h += sec("Your venues");
-    if (!n) h += plainRow("No venues yet", (Number(state.age) || 0) < 18 ? "You can open your first café, bar or restaurant at 18." : "Open your first café, bar or restaurant.");
+    if (!n) h += plainRow("No venues yet", (Number(state.age) || 0) < 18 ? "Available at 18" : "");
     for (const v of venues()) {
       const T = TYPES()[v.type] || TYPES().restaurant;
       h += row("venue:" + v.id, ico(venueArt(v), T.hex, "1f37d-fe0f"), v.name + awardStars(v), `${T.name} · ${CU(v.cuisine).name} · popularity ${v.popularity} · ${money(v.lastIncome)} last year`);
@@ -862,7 +862,7 @@
       h += row("school", ico("restaurant/receta.png", "1f4d6", "1f9d1-200d-1f373"), "Culinary academy", `${money(25000)} · chef skill +8 to +15 (max 100)`);
       h += row("fire", ico(chefArt(v.chef.name), "1f6ab"), "Fire the chef", "No severance · you will need a new chef");
     } else {
-      h += plainRow("No chef yet", "Hire a chef to raise quality. A chef at skill 100 can earn Michelin stars.", ico("restaurant/chef.png", "1f9d1-200d-1f373", "1f454"));
+      h += plainRow("No chef yet", "Not hired", ico("restaurant/chef.png", "1f9d1-200d-1f373", "1f454"));
       h += sec("Candidates this year");
       candidates("chef").forEach((cand, i) => {
         h += row("hire:" + i, ico(chefArt(cand.name), "1f9d1-200d-1f373", "1f454"), cand.name, `Skill ${cand.skill}/100 · salary ${money(chefSalary(cand))} a year`);
@@ -911,7 +911,7 @@
       h += row("train", ico("restaurant/encargado.png", "1f454"), "Service training", `${money(4000)} · service +3 to +7 (max 100)`);
       h += row("fire", ico("restaurant/encargado.png", "1f6ab"), "Fire the manager", "No severance · service and popularity will suffer");
     } else {
-      h += plainRow("No manager yet", "A front-of-house manager raises popularity, hygiene and service.", ico("restaurant/encargado.png", "1f454"));
+      h += plainRow("No manager yet", "Not hired", ico("restaurant/encargado.png", "1f454"));
       h += sec("Candidates this year");
       candidates("mgr").forEach((cand, i) => {
         h += row("hire:" + i, ico("restaurant/encargado.png", "1f454"), cand.name, `Service ${cand.service}/100 · salary ${money(mgrSalary(cand))} a year`);
@@ -950,7 +950,7 @@
     const v = venueOf(id);
     if (!v) return openVenue(id);
     if (!openScreen("SUPPLIERS · " + v.name.toUpperCase(), () => openVenue(v.id))) return;
-    let h = plainRow("Suppliers", `Contracts last ${D().SUPPLIER_YEARS} years. Better suppliers cost more and raise quality.`, ico("restaurant/proveedor.png", "1f4e6"));
+    let h = plainRow("Suppliers", `Contracts last ${D().SUPPLIER_YEARS} years`, ico("restaurant/proveedor.png", "1f4e6"));
     h += sec("Choose a supplier");
     for (const s of D().SUPPLIERS) {
       const cur = v.supplier && v.supplier.tier === s.id;
@@ -976,8 +976,7 @@
     const v = venueOf(id);
     if (!v) return openVenue(id);
     if (!openScreen("AMENITIES · " + v.name.toUpperCase(), () => openVenue(v.id))) return;
-    let h = plainRow("Amenities", `Each one adds popularity, income or quality, and has a yearly upkeep.`, ico("restaurant/terraza.png", "1f3b2", "1f37d-fe0f"));
-    h += sec("Amenities");
+    let h = sec("Amenities");
     for (const a of D().AMENITIES) {
       const own = v.amenities.includes(a.id);
       const sub = own ? `Owned · upkeep ${money(a.upkeep)} a year · tap to remove (50% refund)` : `${money(a.cost)} · upkeep ${money(a.upkeep)} a year · +${a.pop} popularity, +${Math.round(a.inc * 100)}% income${a.qual ? ", +" + a.qual + " quality" : ""}`;

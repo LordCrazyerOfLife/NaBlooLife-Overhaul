@@ -1554,7 +1554,7 @@
       function propertyCard(e, t, a) {
         const o = Math.round(e.price * (0.8 + e.cond / 250));
         e.yearsLeft && Math.round(((e.loan || 0.8 * e.price) * e.yearsLeft) / 30);
-        ev.innerHTML = `\n      <div class="jm-x" id="propX"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="jm-tag">Property</div>\n      <h4><img src="houses/${e.sprite}.png" alt=""><span>${e.title || e.name}</span></h4>\n      <div class="lead">${t ? `Your ${e.br}br/${e.ba}ba ${e.name.toLowerCase()}.` : `Buy this ${e.br}br/${e.ba}ba ${e.name.toLowerCase()} today!`}</div>\n      <table><tbody>\n        <tr><td><b>${t ? "Value" : "Price"}:</b> ${usd(t ? o : e.price)}</td></tr>\n        <tr><td><b>Address:</b> ${e.addr}</td></tr>\n        <tr><td><b>Size:</b> ${e.br}br/${e.ba}ba</td></tr>\n        <tr><td><b>Age:</b> ${e.built} Years</td></tr>\n        <tr><td><b>Monthly Expense:</b> ${usd(e.expense)}</td></tr>\n        <tr><td><b>Monthly Mortgage:</b> ${t ? (e.yearsLeft ? `${usd(e.mortgage)} (${e.yearsLeft} yrs left)` : "Paid off") : usd(e.mortgage)}</td></tr>\n        ${t ? `<tr><td><b>Residence:</b> ${e.home ? "You live here" : "Not your home"}</td></tr>` : ""}\n        ${t && Array.isArray(e.residents) && e.residents.length ? `<tr><td><b>Living here:</b> ${e.residents.map((r) => r.name).join(", ")}</td></tr>` : ""}\n      </tbody></table>\n      <div class="ev-bars"><b>Condition</b><i><u class="${e.cond < 50 ? "o" : ""}" style="width:${e.cond}%"></u></i></div>\n      ${t ? `<button class="jm-apply ev-btn" data-p="sell">${e.forSale ? `Listed for ${usd(e.forSale.price)}` : "Sell it"}</button>` : '<button class="jm-apply ev-btn" data-p="mortgage">Apply for a mortgage</button><button class="jm-apply ev-btn" data-p="cash">Buy it with cash</button>'}`;
+        ev.innerHTML = `\n      <div class="jm-x" id="propX"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="jm-tag">Property</div>\n      <h4><img src="houses/${e.sprite}.png" alt=""><span>${e.title || e.name}</span></h4>\n      <div class="lead">${t ? `Your ${e.br}br/${e.ba}ba ${e.name.toLowerCase()}.` : `Buy this ${e.br}br/${e.ba}ba ${e.name.toLowerCase()} today!`}</div>\n      <table><tbody>\n        <tr><td><b>${t ? "Value" : "Price"}:</b> ${usd(t ? o : e.price)}</td></tr>\n        <tr><td><b>Address:</b> ${e.addr}</td></tr>\n        <tr><td><b>Size:</b> ${e.br}br/${e.ba}ba</td></tr>\n        <tr><td><b>Age:</b> ${e.built} Years</td></tr>\n        <tr><td><b>Monthly Expense:</b> ${usd(e.expense)}</td></tr>\n        <tr><td><b>Monthly Mortgage:</b> ${t ? (e.yearsLeft ? `${usd(e.mortgage)} (${e.yearsLeft} yrs left)` : "Paid off") : usd(e.mortgage)}</td></tr>\n        ${t ? `<tr><td><b>Residence:</b> ${e.home ? "You live here" : "Not your home"}</td></tr>` : ""}\n        ${t && Array.isArray(e.residents) && e.residents.length ? `<tr><td><b>Living here:</b> ${e.residents.map((r) => r.name).join(", ")}</td></tr>` : ""}\n      </tbody></table>\n      <div class="ev-bars"><b>Condition</b><i><u class="${e.cond < 50 ? "o" : ""}" style="width:${e.cond}%"></u></i></div>\n      ${t ? `<button class="jm-apply ev-btn" data-p="sell">${e.forSale ? `Listed for ${usd(e.forSale.price)}` : "Sell it"}</button>` : '<button class="jm-apply ev-btn" data-p="mortgage">Apply for a mortgage</button>' + (state.giBill ? '<button class="jm-apply ev-btn" data-p="gibill">Buy with a GI Bill loan</button>' : '') + '<button class="jm-apply ev-btn" data-p="cash">Buy it with cash</button>'}`;
         const n = () => evWrap.classList.remove("open");
         (document.getElementById("propX").onclick = n),
           ev.querySelectorAll("[data-p]").forEach(
@@ -1580,6 +1580,8 @@
                         `You need ${usd(e.price)} to buy this ${e.name.toLowerCase()} with cash.`,
                       );
                     (state.money -= e.price), (e.yearsLeft = 0);
+                  } else if ("gibill" === a) {
+                    (state.giBill = !1), (e.yearsLeft = 30), (e.loan = e.price);
                   } else {
                     const t = Math.round(0.2 * e.price);
                     if (state.money < t)
@@ -1599,7 +1601,7 @@
                     (state.homeless = null),
                     log.lastElementChild.insertAdjacentHTML(
                       "beforeend",
-                      `<p>I bought a ${e.name.toLowerCase()} at ${e.addr} for ${usd(e.price)}${"cash" === a ? "" : " with a mortgage"}.</p>`,
+                      `<p>I bought a ${e.name.toLowerCase()} at ${e.addr} for ${usd(e.price)}${"cash" === a ? "" : "gibill" === a ? " with a GI Bill loan" : " with a mortgage"}.</p>`,
                     ),
                     renderStats(),
                     screen.classList.remove("open"),

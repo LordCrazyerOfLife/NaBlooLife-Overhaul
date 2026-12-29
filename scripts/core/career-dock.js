@@ -43,6 +43,14 @@ que el usuario diga "es mio" no cuenta.
     if (s.job && s.job.politician) out.push("Politician");
     if (s.job && s.job.athlete) out.push("Pro Athlete");
     if (s.lawCareer && s.lawCareer.active) out.push("Legal Career");
+    if (s.astronaut && s.astronaut.active && !s.astronaut.retired) out.push("Astronaut");
+    if (s.combat && s.combat.active && !s.combat.retired) out.push("Combat Sports");
+    if (s.horse && s.horse.career && s.horse.career.active) out.push("Horse Trainer");
+    if (s.creative) {
+      if (s.creative.indie && s.creative.indie.on) out.push("Independent artist");
+      if (s.creative.prod && s.creative.prod.on) out.push("Music producer");
+      if (s.creative.model && s.creative.model.on) out.push("Model");
+    }
     return out.filter((n) => n !== except);
   }
   window.FL_CAREERS = {

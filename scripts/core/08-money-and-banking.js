@@ -896,7 +896,12 @@
       }
       const BANK_FATE = { "Washington Mutual": ["Chase", 2008], Wachovia: ["Wells Fargo", 2008] };
       state.bankOpen === void 0 && (state.bankOpen = !1);
-      const bankOpen = () => !!state.bankOpen,
+      // [fix] old saves can have bank money/account data without the newer bankOpen flag.
+      const repairBankOpen = () => {
+        if (!state.bankOpen && (!!state.bankAcct || (state.bankAccts || []).length > 0 || !!state.bankEmail || !!state.bankOpenedAt)) state.bankOpen = !0;
+        return !!state.bankOpen;
+      };
+      const bankOpen = () => repairBankOpen(),
         needBank = (what) =>
           bankOpen()
             ? !0

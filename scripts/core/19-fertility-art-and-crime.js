@@ -1027,7 +1027,7 @@
       }
       function murderCard(e) {
         const gunNow = window.FL_ARMS && FL_ARMS.carried && FL_ARMS.carried(),
-          MM = gunNow ? [...MURDER_METHODS, [`Shoot Them (${gunNow.name})`, `shot {v} with my ${gunNow.name}`]] : MURDER_METHODS;
+          MM = gunNow ? [[`Shoot Them (${gunNow.name})`, `shot {v} with my ${gunNow.name}`], ...MURDER_METHODS] : MURDER_METHODS;
         (ev.innerHTML = `\n      <div class="jm-x" id="propX" style="left:-14px;top:-14px"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="#e2401f" stroke-width="2.6" stroke-linecap="round"/></svg></div>\n      <div class="jm-tag" style="margin-top:12px">Crime</div>\n      <h4><img src="crime/knife.png" alt=""><span>Murder</span></h4>\n      <div class="lead">You're really feeling like you shouldn't be doing this.</div>\n      <label class="hr-lab">Pick your victim:</label>\n      <div class="hr-sel"><select id="mVictim">${e.map((e, t) => `<option value="${t}">${e.name} (${e.title})</option>`).join("")}</select></div>\n      <label class="hr-lab">Pick your method:</label>\n      <div class="hr-sel"><select id="mMethod">${MM.map(([e], t) => `<option value="${t}">${e}</option>`).join("")}</select></div>\n      <button class="jm-apply ev-btn" id="mGo">Commit the murder</button>`),
           (ev.style.overflow = "visible");
         const t = () => {
@@ -1037,7 +1037,7 @@
           (document.getElementById("mGo").onclick = () => {
             const a = e[+document.getElementById("mVictim").value],
               [, o] = MM[+document.getElementById("mMethod").value],
-              gunShot = !!gunNow && +document.getElementById("mMethod").value === MM.length - 1,
+              gunShot = !!gunNow && +document.getElementById("mMethod").value === 0 && /^Shoot Them/.test(MM[0][0]),
               n = "f" === a.g ? "She" : "He",
               s = a.rel.replace("your ", "my ");
             t(), screen.classList.remove("open"), mischief();

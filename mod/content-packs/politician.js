@@ -48,14 +48,14 @@
 
   // Temas de campaña. Cada acción pide elegir uno; el tema cambia el resultado.
   const TOPICS = [
-    { id: "environment", icon: E("1f30d"), t: T("Environment", "Medio Ambiente", "Meio Ambiente"), appeal: 1, risk: 1 },
+    { id: "environment", icon: E("1f30e"), t: T("Environment", "Medio Ambiente", "Meio Ambiente"), appeal: 1, risk: 1 },
     { id: "crime", icon: E("1f6a8"), t: T("Crime", "Crimen", "Crime"), appeal: 2, risk: 0 },
     { id: "corruption", icon: E("1f4b0"), t: T("Corruption", "Corrupción", "Corrupção"), appeal: 2, risk: 2 },
     { id: "economy", icon: E("1f4c8"), t: T("Economy", "Economía", "Economia"), appeal: 2, risk: 0 },
     { id: "education", icon: E("1f3eb"), t: T("Education", "Educación", "Educação"), appeal: 1, risk: 0 },
     { id: "healthcare", icon: E("1f3e5"), t: T("Healthcare", "Sanidad", "Saúde"), appeal: 1, risk: 0 },
-    { id: "immigration", icon: E("1f6c2"), t: T("Immigration", "Inmigración", "Imigração"), appeal: 1, risk: 2 },
-    { id: "infrastructure", icon: E("1f309"), t: T("Infrastructure", "Infraestructura", "Infraestrutura"), appeal: 1, risk: 0 },
+    { id: "immigration", icon: E("1f510"), t: T("Immigration", "Inmigración", "Imigração"), appeal: 1, risk: 2 },
+    { id: "infrastructure", icon: E("1f305"), t: T("Infrastructure", "Infraestructura", "Infraestrutura"), appeal: 1, risk: 0 },
     { id: "taxes", icon: E("1f4b8"), t: T("Taxes", "Impuestos", "Impostos"), appeal: 0, risk: 1 },
     { id: "housing", icon: E("1f3e0"), t: T("Housing", "Vivienda", "Moradia"), appeal: 1, risk: 1 },
     { id: "jobs", icon: E("1f4bc"), t: T("Employment", "Empleo", "Emprego"), appeal: 2, risk: 0 },
@@ -953,7 +953,7 @@
   const ANNUAL_EVENTS = [
     {
       id: "river",
-      icon: E("1f3ed"),
+      icon: E("1f3db-fe0f"),
       title: T("Factory Dumping", "Vertido de la fábrica", "Despejo da fábrica"),
       lead: T("A factory has been dumping waste into the river. The cameras are waiting for your response.", "Una fábrica ha estado vertiendo residuos al río. Las cámaras esperan tu respuesta.", "Uma fábrica vem despejando resíduos no rio. As câmeras esperam sua resposta."),
       choices: [
@@ -1019,7 +1019,7 @@
     },
     {
       id: "border",
-      icon: E("1f6c2"),
+      icon: E("1f510"),
       title: T("Border Surge", "Aumento en la frontera", "Aumento na fronteira"),
       lead: T("A surge at the border is dominating the news. Both sides want a clear answer.", "Un aumento en la frontera domina las noticias. Ambos lados quieren una respuesta clara.", "Um aumento na fronteira domina as notícias. Os dois lados querem uma resposta clara."),
       choices: [
@@ -1151,7 +1151,7 @@
     },
     {
       id: "drought",
-      icon: E("1f33e"),
+      icon: E("1f33b"),
       title: T("Farm Drought", "Sequía agrícola", "Seca agrícola"),
       lead: T("A drought is destroying crops. Farmers are asking for emergency aid.", "Una sequía está destruyendo las cosechas. Los agricultores piden ayuda de emergencia.", "Uma seca está destruindo as colheitas. Os agricultores pedem ajuda de emergência."),
       choices: [
@@ -1173,7 +1173,7 @@
     },
     {
       id: "homeless",
-      icon: E("26fa"),
+      icon: E("1f3d5-fe0f"),
       title: T("Homeless Camp", "Campamento de personas sin hogar", "Acampamento de moradores de rua"),
       lead: T("A large homeless camp has appeared downtown. Businesses want it gone.", "Un gran campamento de personas sin hogar apareció en el centro. Los comercios quieren que se vaya.", "Um grande acampamento de moradores de rua apareceu no centro. As empresas querem que ele suma."),
       choices: [

@@ -159,7 +159,7 @@ const byData = (attr, val) => sList.querySelectorAll(val == null ? `[data-${attr
 A.open();
 ok(/Public image/.test(HTML) && /Entertainment news/.test(HTML), "el hub no pinto");
 ok(byData("nav").length >= 9, "faltan accesos en el hub");
-ok(/Real stars \(facts only\)/.test(HTML), "falta el acceso a famosos reales");
+ok(/Real stars/.test(HTML) && !/facts only|no simulated stories/.test(HTML), "falta el acceso a famosos reales (sin notas de desarrollador)");
 A.newsScreen();
 ok(byData("nw").length > 0, "la prensa no pinto noticias");
 const art = s.news[0];

@@ -1677,7 +1677,7 @@
     let html = `<div class="sec">Your trainer</div>`;
     html += S.trainer
       ? `<div class="row"><div class="t"><b>${esc(S.trainer.name)}</b><span>Level ${S.trainer.level} · +${S.trainer.bonus} training · ${money(S.trainer.salary)} a year</span></div></div>` + row("fire", "emoji/1f6aa.png", "Fire the trainer", "Save the salary")
-      : `<div class="row"><div class="t"><b>No trainer hired</b><span>You can still train with the farm's own track.</span></div></div>`;
+      : `<div class="row"><div class="t"><b>No trainer hired</b></div></div>`;
     html += `<div class="sec">Available trainers</div>`;
     for (const tr of TRAINERS) {
       html += row("hire:" + tr.id, "emoji/1f454.png", tr.name, "Level " + tr.level + " · +" + tr.bonus + " training · " + money(tr.salary) + " a year · " + tr.desc);
@@ -2127,6 +2127,13 @@
     try { console.log("[horse] loaded"); } catch (e) {}
   }
 
+  window.FL_JOBLINE = window.FL_JOBLINE || [];
+  window.FL_JOBLINE.push(function () {
+    try {
+      if (state.horse && state.horse.career && state.horse.career.active) return ["pets/horse3c.png", "Horse Trainer"];
+    } catch {}
+    return null;
+  });
   window.FL_HORSE = {
     version: 1,
     LINES,

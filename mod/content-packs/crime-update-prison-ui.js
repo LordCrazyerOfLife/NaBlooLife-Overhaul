@@ -60,14 +60,14 @@
       row('data-pa="cell"', "prison/yard.png", "Cellmate & Hiding Spots", `Stash ${esc(itemList(p.contraband))} · spot ${esc(spot.name)}`) +
       row('data-pa="economy"', "emoji/1f6ac.png", "Cigarettes & Favors", `${p.cigs || 0} cigarettes · ${p.favors || 0} favors`) +
       row('data-pa="contraband"', "emoji/1f4e6.png", "Contraband Routes", "Bring in phones, pills, blades and digging tools") +
-      row('data-pa="routine"', "emoji/1f4d5.png", "Expanded Routine", "Extra useful activities once a year each") +
+      row('data-pa="routine"', "emoji/1f4d6.png", "Expanded Routine", "Extra useful activities once a year each") +
       row('data-pa="gang"', "emoji/1f465.png", "Gang Control", `Power ${power} · Phones ${p.gangControl.phones ? "held" : "open"} · Food ${p.gangControl.food ? "held" : "open"} · Drugs ${p.gangControl.drugs ? "held" : "open"}`) +
       row('data-pa="guards"', "prison/sentence.png", "Guards & Warden", `${esc(guard.name)} · ${esc(rl.name)}`) +
       row('data-pa="protect"', "emoji/1f91d.png", "Protection & Spared Rivals", `${isProtected() ? "Under protection" : "No protection"} · ${(CU().spared || []).length} spared`) +
       row('data-pa="contact"', "emoji/1f4de.png", "Contact the Outside", `${p.contactsUsed || 0}/${ruleContacts()} contacts used this year · ${esc(p.security)} limits`) +
       `<div class="sec">Getting out</div>` +
       row('data-pa="exits"', "emoji/1f6aa.png", "Ways Out (6)", `Parole, appeal, escape, staged tunnel, armed rescue, bought judge`) +
-      row('data-pa="tunnel"', "emoji/1f573-fe0f.png", "Staged Tunnel", `Stage ${Math.min((D.tunnelStages || []).length, p.tunnelStage || 0)}/${(D.tunnelStages || []).length} · hide spot ${esc(spot.name)}`);
+      row('data-pa="tunnel"', "emoji/1f6aa.png", "Staged Tunnel", `Stage ${Math.min((D.tunnelStages || []).length, p.tunnelStage || 0)}/${(D.tunnelStages || []).length} · hide spot ${esc(spot.name)}`);
     show("PRISON LIFE", () => (typeof openPrison === "function" ? openPrison() : null), html);
     sList.querySelectorAll("[data-pa]").forEach((el) => {
       el.onclick = () => {
@@ -101,7 +101,7 @@
       const unlocked = (p.spotUnlocked || []).includes(s.id);
       const current = p.spot === s.id;
       const cost = unlocked ? 0 : (Number(s.costCigs) || 0);
-      html += row(`data-spot="${s.id}"`, "emoji/1f573-fe0f.png", `${current ? "✓ " : ""}${esc(s.name)}`, `${esc(s.d)} · conceal ${Math.round(s.conceal * 100)}%${unlocked ? "" : ` · unlock ${cost} cigarettes`}`, false);
+      html += row(`data-spot="${s.id}"`, "emoji/1f6aa.png", `${current ? "✓ " : ""}${esc(s.name)}`, `${esc(s.d)} · conceal ${Math.round(s.conceal * 100)}%${unlocked ? "" : ` · unlock ${cost} cigarettes`}`, false);
     });
     html += `<div class="sec">Stash</div><div class="row sm" style="display:block"><b>${esc(itemList(p.contraband))}</b><span>Search risk this year depends on your spot, the guard and the warden's rules.</span></div>`;
     show("YOUR CELL", backToHub, html);
@@ -205,7 +205,7 @@
     if (!p) return;
     const html = (D.routine || []).map((a) => {
       const left = P.leftP(a.id, 1);
-      return row(`data-rt="${a.id}"`, a.icon || "emoji/1f4d5.png", esc(a.name), `${esc(a.d)} · ${left ? "1 left this year" : "done this year"}`, !left);
+      return row(`data-rt="${a.id}"`, a.icon || "emoji/1f4d6.png", esc(a.name), `${esc(a.d)} · ${left ? "1 left this year" : "done this year"}`, !left);
     }).join("");
     show("EXPANDED ROUTINE", backToHub, html);
     sList.querySelectorAll("[data-rt]").forEach((el) => el.onclick = () => {
@@ -242,7 +242,7 @@
     const html =
       `<div class="row sm" style="display:block"><b>Block power: ${power}</b><span>Control the phone line, the food cart and the drug trade. Each one pays every year and makes you harder to ignore.</span></div>` +
       row('data-gc="phones"', "emoji/1f4f1.png", `${gc.phones ? "✓ " : ""}Phone line`, gc.phones ? "Held · +1 cigarette a year · no phone tax" : "Needs power 15 · costs 1 favor · take the phone room") +
-      row('data-gc="food"', "emoji/1f35b.png", `${gc.food ? "✓ " : ""}Food cart`, gc.food ? "Held · +1 favor, +1 cigarette a year" : "Needs power 10 · costs 1 favor · control the kitchen") +
+      row('data-gc="food"', "emoji/1f35c.png", `${gc.food ? "✓ " : ""}Food cart`, gc.food ? "Held · +1 favor, +1 cigarette a year" : "Needs power 10 · costs 1 favor · control the kitchen") +
       row('data-gc="drugs"', "emoji/1f48a.png", `${gc.drugs ? "✓ " : ""}Drug trade`, gc.drugs ? "Held · +2 cigarettes and outside money a year, with risk" : "Needs power 20 · costs 2 favors · take the trade") +
       row('data-gc="shake"', "emoji/1f4b0.png", "Shake down the block", "Once a year · needs power 20 · +2 cigarettes, +1 favor, +2 respect") +
       row('data-gc="tax"', "emoji/1f6ac.png", "Pay the phone tax", "Set aside 1 cigarette so the ruling crew lets you use the phone this year");
@@ -290,7 +290,7 @@
       row('data-gd="bribe"', "emoji/1f4b5.png", "Bribe the guard", `Cost: ${g.bribeCost} cigarettes · once a year · lowers search and violence`) +
       row('data-gd="report"', "emoji/1f4e2.png", "Report the guard to the warden", "Once a year · costs 1 favor · may get him replaced") +
       row('data-gd="low"', "emoji/1f9d8.png", "Keep your head down", "Once a year · +2 Health · lowers search risk this year") +
-      row('data-gd="petition"', "emoji/1f4c4.png", "Petition the warden for better rules", "Once a year · costs 1 favor · may change the warden rule");
+      row('data-gd="petition"', "emoji/1f4cb.png", "Petition the warden for better rules", "Once a year · costs 1 favor · may change the warden rule");
     show("GUARDS & WARDEN", backToHub, html);
     sList.querySelectorAll("[data-gd]").forEach((el) => el.onclick = () => {
       const k = el.dataset.gd;
@@ -349,7 +349,7 @@
     const rank = Math.max(F.info("gang").rank || 0, F.info("cartel").rank || 0, F.info("mafia").rank || 0);
     let html = `<div class="row sm" style="display:block"><b>${isProtected() ? "You are under protection" : "No protection this year"}</b><span>Boss protection is permanent once called in. Bought protection and a bodyguard last until next year.</span></div>`;
     html += row('data-pt="boss"', "emoji/1f451.png", `${p.bossProtection ? "✓ " : ""}Call in boss protection`, p.bossProtection ? "Active" : `Needs rank ${4} or Respect 70 · costs 2 favors`, p.bossProtection);
-    html += row('data-pt="body"', "emoji/1f9d1-200d-1f4bc.png", "Hire a bodyguard on the block", "Once a year · costs 3 cigarettes · less injury and search");
+    html += row('data-pt="body"', "emoji/1f9d1-200d-1f4bb.png", "Hire a bodyguard on the block", "Once a year · costs 3 cigarettes · less injury and search");
     html += `<div class="sec">Spared rivals</div>`;
     if (!(c.spared || []).length) html += `<div class="row sm" style="display:block"><b>Nobody spared</b><span>People you let walk during a job can repay it inside.</span></div>`;
     (c.spared || []).forEach((name, idx) => {
@@ -402,7 +402,7 @@
     const html =
       `<div class="row sm" style="display:block"><b>${used}/${max} contacts used this year</b><span>${esc(p.security)} security allows ${max} contact${max === 1 ? "" : "s"} a year with current warden rules${rl.phoneban ? " and phones are banned" : ""}. A hidden phone or control of the phone line changes how you call.</span></div>` +
       row('data-cn="family"', "emoji/1f46a.png", "Call or visit family", used >= max ? "No contacts left this year" : "Uses 1 contact · +Happiness", used >= max) +
-      row('data-cn="letter"', "emoji/2709-fe0f.png", "Send a letter", used >= max ? "No contacts left this year" : "Uses 1 contact · slow but always possible", used >= max) +
+      row('data-cn="letter"', "emoji/1f4e7.png", "Send a letter", used >= max ? "No contacts left this year" : "Uses 1 contact · slow but always possible", used >= max) +
       row('data-cn="crew"', "emoji/1f4f1.png", "Run the organization from inside", used >= max ? "No contacts left this year" : `Uses 1 contact · needs phone access · income and wiretap risk`, used >= max);
     show("CONTACT OUTSIDE", backToHub, html);
     const canPhone = () => {
@@ -468,8 +468,8 @@
       const risk = clamp((st.risk || 0.1) * (P.guardOf(p.guard).search || 1) * (P.ruleOf(p.rule).tunnel || 1) * (1 - P.conceal(p) * 0.4) * (isProtected() ? 0.5 : 1) * (p.cellmate === "veteran" ? 0.85 : 1), 0.01, 0.8);
       const html =
         `<div class="row sm" style="display:block"><b>Tunnel stage ${idx}/${stages.length}: ${esc(st.name)}</b><span>${esc(st.d)}</span><span>Requirements: ${ready ? "met" : esc(needLines.join(" · "))}. Risk this year: ${Math.round(risk * 100)}%. Extra tunnel work: +${Math.round((p.tunnelBonus || 0) * 100)}%.</span></div>` +
-        row('data-tn="work"', "emoji/26cf-fe0f.png", "Work on the tunnel", "Once a year · uses no extra contact") +
-        row('data-tn="cell"', "emoji/1f573-fe0f.png", "Hiding spots & tools", "Better spots and tools make the work safer");
+        row('data-tn="work"', "emoji/1f528.png", "Work on the tunnel", "Once a year · uses no extra contact") +
+        row('data-tn="cell"', "emoji/1f6aa.png", "Hiding spots & tools", "Better spots and tools make the work safer");
       show("STAGED TUNNEL", backToHub, html);
       sList.querySelectorAll("[data-tn]").forEach((el) => el.onclick = () => {
         if (el.dataset.tn === "cell") return openCell();
@@ -510,8 +510,8 @@
       row('data-ex="parole"', "emoji/1f4cb.png", "1. Parole hearing", "Ask the board for a hearing and argue that you have changed.") +
       row('data-ex="appeal"', "emoji/1f3db-fe0f.png", "2. Appeal the sentence", "Take the case to a higher court with a lawyer and a file.") +
       row('data-ex="escape"', "emoji/1f3c3.png", "3. Escape attempt", "Break out during a work detail or yard day.") +
-      row('data-ex="tunnel"', "emoji/1f573-fe0f.png", "4. Staged tunnel", tunnelReady ? "Ready · go through the tunnel now" : `Stage ${Math.min(stagesLen, p.tunnelStage || 0)}/${stagesLen} · work on it first`, false) +
-      row('data-ex="rescue"', "emoji/1f693.png", "5. Armed rescue", `Costs ${usd(5000 + (state.prison.years || 1) * 800)} · chance rises with crew, contacts, reputation and spared rivals`) +
+      row('data-ex="tunnel"', "emoji/1f6aa.png", "4. Staged tunnel", tunnelReady ? "Ready · go through the tunnel now" : `Stage ${Math.min(stagesLen, p.tunnelStage || 0)}/${stagesLen} · work on it first`, false) +
+      row('data-ex="rescue"', "emoji/1f694.png", "5. Armed rescue", `Costs ${usd(5000 + (state.prison.years || 1) * 800)} · chance rises with crew, contacts, reputation and spared rivals`) +
       row('data-ex="judge"', "emoji/1f4b5.png", "6. Bought judge", `Costs ${usd(12000 + (state.prison.years || 1) * 2500)} · chance rises with favors and contacts, falls with Evidence`);
     show("WAYS OUT", backToHub, html);
     sList.querySelectorAll("[data-ex]").forEach((el) => el.onclick = () => {

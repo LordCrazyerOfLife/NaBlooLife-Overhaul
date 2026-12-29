@@ -2207,7 +2207,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
       `<div class="mm-foot" style="padding:10px 14px;text-align:left">Faster money, hidden risk. Every move you make comes back as a possible event when you age up.</div>` +
       rrow("bribe", ico("1f575-fe0f"), "Bribe the inspector", "Fast permit, hidden record · Events: a balcony collapses, the inspector talks") +
       rrow("displace", ico("1f4b0"), "Buy cheap and displace neighbors", "More profit, worse reputation · Events: protests, lawsuit, a new mayor blocks you") +
-      rrow("cheap", ico("1f9f1"), "Build with cheap materials", "Savings now, risk later · Events: cracks, tenants leave, hurricane") +
+      rrow("cheap", ico("1f3d7-fe0f"), "Build with cheap materials", "Savings now, risk later · Events: cracks, tenants leave, hurricane") +
       `<div class="sec">Status</div>` +
       `<div class="mm-foot" style="padding:10px 14px;text-align:left">Public image ${Math.round(nm(d.rep))}/100 · Pending consequences: ${pending}</div>`;
     openScreen("RISKY MOVES", open, html);
@@ -2270,7 +2270,7 @@ reutilizacion total o parcial sin permiso escrito del autor.
     const open = d.projects.filter((p) => !p.done);
     if (!open.length) return notice("Nothing being built", "Have a project under construction to switch its materials.", riskMenu, true);
     return jCard({
-      tag: "Risky moves", iconSrc: ico("1f9f1"), title: "Build with cheap materials",
+      tag: "Risky moves", iconSrc: ico("1f3d7-fe0f"), title: "Build with cheap materials",
       lead: "Swap the good materials for the cheapest the supplier has. The budget drops now; the building remembers later.",
       rows: [["Consequence", "Savings now, risk later"], ["Possible events", "Cracks · Tenants leave · Hurricane"]],
       choices: open.map((p) => [`${p.name} · save ${money(Math.round(p.budget * 0.12))}`, () => {

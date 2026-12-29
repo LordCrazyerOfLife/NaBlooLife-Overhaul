@@ -390,19 +390,38 @@
   };
   const R = window.openSpecialCareers;
   function C() {
-    return state.age < 18
-      ? notice("Musician", "You must be at least 18 to pursue a career in music.", null, !0)
-      : h()
-        ? D()
-        : ((sTitle.textContent = "MUSICIAN"),
-          (sSub.style.display = "none"),
-          (sBack.innerHTML = BACK_ICON),
-          (sBack.onclick = openSpecialCareers),
-          (sList.innerHTML = `<div class="row" data-mu="band"><img src="${e("band")}"><div class="t"><b>Band</b><span>Look for a band</span></div>${DOTS}</div><div class="row" data-mu="solo"><img src="${e("solo")}"><div class="t"><b>Solo Artist</b><span>Audition as a solo artist</span></div>${DOTS}</div>`),
-          (sList.querySelector('[data-mu="solo"]').onclick = A),
-          (sList.querySelector('[data-mu="band"]').onclick = I),
-          (sList.scrollTop = 0),
-          void screen.classList.add("open"));
+    if (h()) return D();
+    const under18 = state.age < 18;
+    const young = () => notice("Musician", "You must be at least 18 to pursue a career in music.", null, !0);
+    const cr = window.FL_CREATIVE;
+    const extra = [];
+    if (cr && cr.CAREERS) {
+      for (const [id, icon, label] of [["indie", "emoji/1f3a4.png", "Indie Artist"], ["prod", "emoji/1f3b9.png", "Music Producer"]]) {
+        const d = cr.CAREERS[id];
+        if (!d) continue;
+        const o = state.creative && state.creative[id];
+        const sub = o && o.on ? d.status(o) : d.pitch;
+        extra.push(`<div class="row" data-mu="${id}"><img src="${icon}"><div class="t"><b>${label}</b><span>${sub}</span></div>${DOTS}</div>`);
+      }
+    }
+    sTitle.textContent = "MUSICIAN";
+    sSub.style.display = "none";
+    sBack.innerHTML = BACK_ICON;
+    sBack.onclick = openSpecialCareers;
+    sList.innerHTML =
+      `<div class="row${under18 ? " dis" : ""}" data-mu="band"><img src="${e("band")}"><div class="t"><b>Band</b><span>Look for a band</span></div>${under18 ? "" : DOTS}</div>` +
+      `<div class="row${under18 ? " dis" : ""}" data-mu="solo"><img src="${e("solo")}"><div class="t"><b>Solo Artist</b><span>Audition as a solo artist</span></div>${under18 ? "" : DOTS}</div>` +
+      extra.join("");
+    const bs = sList.querySelector('[data-mu="solo"]');
+    const bb = sList.querySelector('[data-mu="band"]');
+    bs && ((bs.onclick = under18 ? young : A));
+    bb && ((bb.onclick = under18 ? young : I));
+    for (const id of ["indie", "prod"]) {
+      const row = sList.querySelector(`[data-mu="${id}"]`);
+      if (row) row.onclick = () => (typeof play === "function" && play("choice"), cr.openCareer(id));
+    }
+    sList.scrollTop = 0;
+    screen.classList.add("open");
   }
   window.openSpecialCareers = function () {
     const e = R.apply(this, arguments),
@@ -440,18 +459,22 @@
       }),
       evWrap.classList.add("open");
   }
-  const B = Object.keys(o);
+  const B = Object.keys(o), GN = Object.keys(t);
   function A() {
-    const t = T(),
-      a = p().lastRole ?? B.indexOf("Singer");
+    const labs = T(),
+      roleIdx = p().lastRole ?? B.indexOf("Singer"),
+      defGenre = p().lastGenre || (B[roleIdx] === "Rapper" ? "Rap" : "Pop"),
+      genreIdx = Math.max(0, GN.indexOf(defGenre));
     P(
       e("solo"),
       "Solo Artist",
-      `<div class="lead">Audition for a record contract as a solo artist today!</div>${L("muRole", "Pick your career type:", B, a)}${L("muLabel", "Pick your record label:", t)}`,
+      `<div class="lead">Audition for a record contract as a solo artist today!</div>${L("muRole", "Pick your career type:", B, roleIdx)}${L("muGenre", "Pick your music genre:", GN, genreIdx)}${L("muLabel", "Pick your record label:", labs)}`,
       () => {
-        const e = B[+document.getElementById("muRole").value],
-          a = t[+document.getElementById("muLabel").value];
-        (p().lastRole = B.indexOf(e)), setTimeout(() => E({ role: e, label: a, band: null }), 60);
+        const role = B[+document.getElementById("muRole").value],
+          genre = GN[+document.getElementById("muGenre").value],
+          label = labs[+document.getElementById("muLabel").value];
+        (p().lastRole = B.indexOf(role)), (p().lastGenre = genre),
+          setTimeout(() => E({ role, label, band: null, genre }), 60);
       },
       "Request an audition",
     );
@@ -512,7 +535,7 @@
     for (const [t, a] of e) if ((o -= a.w || 1) < 0) return t;
     return "Pop";
   };
-  function E({ role: e, label: t, band: a }) {
+  function E({ role: e, label: t, band: a, genre: g }) {
     const o = p(),
       n = `${t}|${a ? a.name : "solo"}`;
     if ((screen.classList.remove("open"), o.tried[n] === state.age))
@@ -552,7 +575,7 @@
         setTimeout(
           () =>
             d
-              ? j({ role: e, label: t, band: a })
+              ? j({ role: e, label: t, band: a, genre: g })
               : (say(`${s} decided against offering me a contract.`),
                 notice(
                   "No deal",
@@ -566,8 +589,8 @@
       `<div class="ev-bars nb"><b>Your Performance</b><i><u style="width:${Math.max(l, 2)}%;background:${barCol(l)}"></u></i></div>`,
     );
   }
-  function j({ role: o, label: n, band: r, note: s = "" }) {
-    const i = r ? r.genre : "Rapper" === o ? "Rap" : x(),
+  function j({ role: o, label: n, band: r, note: s = "", genre: g }) {
+    const i = r ? r.genre : g || ("Rapper" === o ? "Rap" : x()),
       l = y(o),
       c = localPrice(S(Math.round(1e3 * rint(4, 25) * (1 + l / 120) * (r ? 0.6 : 1)))),
       d = rint(10, 20),
@@ -1417,6 +1440,7 @@
           role: e.role,
           label: a,
           band: e.band,
+          genre: e.genre,
           note: `Word got out that you're no longer with ${e.label}.<br><br>`,
         }),
       150,
@@ -1464,7 +1488,7 @@
         $(),
         t.band && chance(0.2) && (t.band.rel = clamp(t.band.rel - rint(1, 5))),
         awYear();
-      const n = { label: t.label, role: t.role, band: t.band },
+      const n = { label: t.label, role: t.role, band: t.band, genre: t.genre },
         r = state.age >= t.start + t.term,
         s = state.age > t.start && t.released !== state.age - 1;
       !r && s && (t.snubs || 0) >= 1 && chance(0.25 * t.snubs)

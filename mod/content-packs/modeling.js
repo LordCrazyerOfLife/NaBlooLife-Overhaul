@@ -159,7 +159,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       });
     }
     function riskyDrop() {
-      const c = C();
+      const c = C(), o = O();
       const fee = Math.round(2500 + c.fame * 180 + ri(0, 1500));
       jCard({
         tag: NAME, iconSrc: E("1f4b5"), title: "Drop a show for a better-paid one",

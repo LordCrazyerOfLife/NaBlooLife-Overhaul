@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Weapon Attachments · Anchor Check</title>
+<style>
+  :root { --bg:#15161a; --card:#1f2127; --line:#33363f; --txt:#e8e9ee; --muted:#9aa0ad; --ok:#37b24d; --bad:#e03131; --acc:#4c8dff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.35 system-ui, Segoe UI, Arial, sans-serif; background:var(--bg); color:var(--txt); }
+  header { position:sticky; top:0; z-index:20; background:#101115ee; backdrop-filter:blur(6px); border-bottom:1px solid var(--line); padding:10px 14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  h1 { font-size:16px; margin:0 12px 0 0; }
+  select, input[type=text], button { background:#242731; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font:inherit; }
+  button { cursor:pointer; }
+  button:hover { border-color:var(--acc); }
+  button.primary { background:var(--acc); border-color:var(--acc); color:#fff; font-weight:600; }
+  button.ok { background:#1c5c2b; border-color:#2f8f45; }
+  button.bad { background:#5c1c1c; border-color:#8f2f2f; }
+  .counts { color:var(--muted); margin-left:auto; white-space:nowrap; }
+  main { padding:14px; display:grid; grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:8px; }
+  .card.unsafe { border-color:#7a2b2b; }
+  .card.safe { border-color:#2d5c38; }
+  .chead { display:flex; align-items:center; gap:8px; }
+  .chead b { font-size:15px; }
+  .chead .fid { color:var(--muted); font-size:12px; }
+  .badge { margin-left:auto; font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; letter-spacing:.03em; }
+  .badge.safe { background:#1c5c2b; color:#b8f5c4; }
+  .badge.unsafe { background:#5c1c1c; color:#ffc9c9; }
+  .motivo { color:#ffb3b3; font-size:12px; min-height:1px; }
+  .stage { position:relative; background:#2b2d34; border-radius:8px; overflow:hidden; display:flex; justify-content:center; align-items:center; padding:6px; }
+  canvas { display:block; max-width:100%; height:auto; touch-action:none; cursor:crosshair; }
+  .controls { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .controls label { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:4px; }
+  .controls select { padding:4px 6px; font-size:12px; }
+  .scales { display:flex; flex-direction:column; gap:4px; }
+  .scales label { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); }
+  .scales input[type=range] { flex:1; }
+  .hint { color:var(--muted); font-size:12px; }
+  .empty { padding:40px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Weapon Attachments · Anchor Check</h1>
+  <select id="fState" title="Estado">
+    <option value="all">Todas</option>
+    <option value="unsafe" selected>No seguras primero</option>
+    <option value="onlyunsafe">Solo no seguras</option>
+    <option value="onlysafe">Solo seguras</option>
+  </select>
+  <select id="fFam" title="Familia"><option value="all">Todas las familias</option></select>
+  <input type="text" id="fSearch" placeholder="Buscar arma..." />
+  <button id="btnSave" class="primary">Guardar JSON</button>
+  <button id="btnClear" title="Borra las marcas y ajustes guardados en este navegador">Borrar cambios locales</button>
+  <span class="counts" id="counts"></span>
+</header>
+<main id="grid"></main>
+<div class="empty" id="empty" style="display:none">Sin resultados.</div>
+
+<script src="weapons-data.js"></script>
+<script src="unsorted/weapon-attachments.js"></script>
+<script>
+(() => {
+  const data = window.WEAPONS_DATA;
+  const R = window.FL_WEAPON_ATTACH;
+  const BASE = "unsorted/";
+  const grid = document.getElementById("grid");
+  const counts = document.getElementById("counts");
+  const empty = document.getElementById("empty");
+  const fState = document.getElementById("fState");
+  const fFam = document.getElementById("fFam");
+  const fSearch = document.getElementById("fSearch");
+  let selected = {}; // weaponId -> {kind: attId}
+  const cards = new Map();
+
+  // --- Persistencia local: marcas segura/motivo y ajustes de posicion/escala ---
+  const LS_KEY = "fl-weapon-anchor-edits-v3";
+  const LS_OLD = ["fl-weapon-anchor-edits-v2", "fl-weapon-anchor-edits-v1"];
+  const edits = { segura: {}, placements: {} };
+  const BASE_W = JSON.parse(JSON.stringify(data.weapons)); // copia original (reset)
+  function loadEdits() {
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (raw) {
+        const e = JSON.parse(raw);
+        if (e && typeof e === "object") {
+          if (e.segura && typeof e.segura === "object") edits.segura = e.segura;
+          if (e.placements && typeof e.placements === "object") edits.placements = e.placements;
+        }
+        return;
+      }
+      // Migracion v2/v1: conserva marcas segura y placements de familias no-AK/no-AR.
+      let oldRaw = null;
+      for (const k of LS_OLD) { oldRaw = localStorage.getItem(k); if (oldRaw) break; }
+      if (!oldRaw) return;
+      const o = JSON.parse(oldRaw);
+      if (o && typeof o === "object") {
+        if (o.segura && typeof o.segura === "object") edits.segura = o.segura;
+        if (o.placements && typeof o.placements === "object") {
+          for (const [wid, pls] of Object.entries(o.placements)) {
+            const w = data.weapons[wid];
+            if (!w || w.family === "ak" || w.family === "ar") continue; // AK y AR usan nuevas posiciones de weapons-data.js
+            edits.placements[wid] = pls;
+          }
+        }
+      }
+      saveEdits();
+    } catch (err) { /* sin localStorage: sigue en memoria */ }
+  }
+  function saveEdits() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(edits)); } catch (err) {}
+  }
+  function recordSegura(wid) {
+    const w = data.weapons[wid];
+    edits.segura[wid] = { segura: !!w.segura, motivo: w.motivo || "" };
+    saveEdits();
+  }
+  function recordPlacement(wid, id) {
+    const w = data.weapons[wid];
+    if (!w || !w.placements || !w.placements[id]) return;
+    if (!edits.placements[wid]) edits.placements[wid] = {};
+    edits.placements[wid][id] = Object.assign({}, w.placements[id]);
+    saveEdits();
+  }
+  function applySavedEdits() {
+    for (const [wid, m] of Object.entries(edits.segura)) {
+      const w = data.weapons[wid];
+      if (!w || !m) continue;
+      w.segura = !!m.segura;
+      w.motivo = m.motivo || "";
+    }
+    for (const [wid, pls] of Object.entries(edits.placements)) {
+      const w = data.weapons[wid];
+      if (!w || !pls) continue;
+      if (!w.placements) w.placements = {};
+      for (const [aid, pl] of Object.entries(pls)) {
+        if (!data.attachments[aid] || !pl || typeof pl.x !== "number" || typeof pl.y !== "number") continue;
+        w.placements[aid] = Object.assign({}, pl);
+      }
+    }
+  }
+  loadEdits();
+  applySavedEdits();
+
+  // family filter
+  const fams = Array.from(new Set(Object.values(data.weapons).map((w) => w.family)));
+  fams.sort().forEach((f) => {
+    const o = document.createElement("option");
+    o.value = f; o.textContent = (data.families[f] && data.families[f].label) || f;
+    fFam.append(o);
+  });
+
+  function attsOf(wid) {
+    if (selected[wid]) return selected[wid];
+    const w = data.weapons[wid];
+    const d = R.defaults(wid, data);
+    const out = {};
+    for (const kind of ["mag", "stock", "optic"]) {
+      const comp = R.compatible(data, wid, kind);
+      if (!comp.length) continue;
+      out[kind] = d[kind] && comp.includes(d[kind]) ? d[kind] : comp[0];
+    }
+    selected[wid] = out;
+    return out;
+  }
+
+  function defaultPlacement(wid, id, kind) {
+    const base = BASE_W[wid] && BASE_W[wid].placements && BASE_W[wid].placements[id];
+    if (base) return Object.assign({}, base);
+    const a = data.attachments[id];
+    const sc = a.scale;
+    const iw = Math.max(1, Math.round(a.size[0] * sc));
+    const ih = Math.max(1, Math.round(a.size[1] * sc));
+    const wa = (data.weapons[wid].anchors && data.weapons[wid].anchors[kind]) || [0, 0];
+    return { x: Math.round((wa[0] - a.anchor[0] * iw) * 10) / 10, y: Math.round((wa[1] - a.anchor[1] * ih) * 10) / 10, scale: sc, size: [iw, ih] };
+  }
+  function ensurePlacement(wid, id, kind) {
+    const w = data.weapons[wid];
+    if (!w.placements) w.placements = {};
+    let p = w.placements[id];
+    if (!p || typeof p.x !== "number" || typeof p.y !== "number") {
+      p = w.placements[id] = defaultPlacement(wid, id, kind);
+    }
+    if (!p.size || !p.scale) {
+      const a = data.attachments[id];
+      const sc = p.scale || a.scale;
+      p.scale = sc;
+      p.size = [Math.max(1, Math.round(a.size[0] * sc)), Math.max(1, Math.round(a.size[1] * sc))];
+    }
+    return p;
+  }
+  function setScale(p, att, sc) {
+    p.scale = Math.max(0.1, Math.min(3, sc));
+    p.size = [Math.max(1, Math.round(att.size[0] * p.scale)), Math.max(1, Math.round(att.size[1] * p.scale))];
+  }
+
+  function refreshCounts() {
+    const ws = Object.values(data.weapons);
+    const safe = ws.filter((w) => w.segura).length;
+    counts.textContent = `${safe} seguras · ${ws.length - safe} no seguras · ${ws.length} armas`;
+  }
+
+  function orderedIds() {
+    const q = (fSearch.value || "").trim().toLowerCase();
+    const st = fState.value, fam = fFam.value;
+    let ids = Object.keys(data.weapons).filter((id) => {
+      const w = data.weapons[id];
+      if (fam !== "all" && w.family !== fam) return false;
+      if (st === "onlyunsafe" && w.segura) return false;
+      if (st === "onlysafe" && !w.segura) return false;
+      if (q && !(id + " " + (w.name || "")).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const order = { ak: 0, ar: 1, glock: 2, pistols: 3 };
+    ids.sort((a, b) => {
+      const A = data.weapons[a], B = data.weapons[b];
+      if (st !== "onlysafe" && A.segura !== B.segura) return A.segura ? 1 : -1; // no seguras primero
+      return (order[A.family] ?? 9) - (order[B.family] ?? 9) || a.localeCompare(b);
+    });
+    return ids;
+  }
+
+  function buildCard(wid) {
+    const w = data.weapons[wid];
+    const card = document.createElement("div");
+    card.className = "card " + (w.segura ? "safe" : "unsafe");
+    card.dataset.id = wid;
+    card.innerHTML = `
+      <div class="chead">
+        <div><b>${w.name}</b> <span class="fid">${wid} · ${w.family}</span></div>
+        <span class="badge ${w.segura ? "safe" : "unsafe"}">${w.segura ? "SEGURA" : "NO SEGURA"}</span>
+      </div>
+      <div class="motivo">${w.segura ? "" : esc(w.motivo || "")}</div>
+      <div class="stage"><canvas></canvas></div>
+      <div class="controls"></div>
+      <div class="scales"></div>
+      <div class="controls">
+        <button class="ok">Marcar segura</button>
+        <button class="bad">Marcar no segura</button>
+        <span class="hint">Arrastra cada cargador o mira para su propia posicion. Usa el slider o la rueda para su escala.</span>
+      </div>`;
+    const canvas = card.querySelector("canvas");
+    const controls = card.querySelector(".controls");
+    const scales = card.querySelector(".scales");
+    const sel = attsOf(wid);
+    for (const kind of ["mag", "stock", "optic"]) {
+      const comp = R.compatible(data, wid, kind);
+      if (!comp.length) continue;
+      const lab = document.createElement("label");
+      lab.textContent = kind;
+      const s = document.createElement("select");
+      s.dataset.kind = kind;
+      const none = document.createElement("option");
+      none.value = ""; none.textContent = "(ninguno)";
+      s.append(none);
+      comp.forEach((id) => {
+        const o = document.createElement("option");
+        o.value = id; o.textContent = data.attachments[id].name || id;
+        s.append(o);
+      });
+      s.value = sel[kind] || "";
+      s.onchange = () => {
+        if (s.value) sel[kind] = s.value; else delete sel[kind];
+        drawCard(wid);
+      };
+      lab.append(s);
+      controls.append(lab);
+    }
+    card.querySelector(".ok").onclick = () => { w.segura = true; w.motivo = ""; apply(wid); };
+    card.querySelector(".bad").onclick = () => {
+      const why = prompt("Motivo (no segura):", w.motivo || "anclaje dudoso");
+      if (why === null) return;
+      w.segura = false; w.motivo = why || "anclaje dudoso";
+      apply(wid);
+    };
+    // drag + wheel scale
+    let drag = null;
+    canvas.addEventListener("pointerdown", (e) => {
+      const L = card._layout; if (!L) return;
+      const r = canvas.getBoundingClientRect();
+      const px = (e.clientX - r.left) * (canvas.width / r.width);
+      const py = (e.clientY - r.top) * (canvas.height / r.height);
+      for (let i = L.items.length - 1; i >= 0; i--) {
+        const it = L.items[i];
+        if (px >= it.x && px <= it.x + it.w && py >= it.y && py <= it.y + it.h) {
+          drag = { kind: it.kind, id: it.id, sx: e.clientX, sy: e.clientY };
+          canvas.setPointerCapture(e.pointerId);
+          break;
+        }
+      }
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const L = card._layout; if (!L) return;
+      const r = canvas.getBoundingClientRect();
+      const k = canvas.width / r.width;
+      const dx = (e.clientX - drag.sx) * k;
+      const dy = (e.clientY - drag.sy) * k;
+      if (!dx && !dy) return;
+      const p = ensurePlacement(wid, drag.id, drag.kind);
+      p.x = Math.round((p.x + dx) * 10) / 10;
+      p.y = Math.round((p.y + dy) * 10) / 10;
+      recordPlacement(wid, drag.id);
+      drag.sx = e.clientX; drag.sy = e.clientY;
+      drawCard(wid);
+    });
+    canvas.addEventListener("pointerup", () => { drag = null; });
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const L = card._layout; if (!L) return;
+      const r = canvas.getBoundingClientRect();
+      const px = (e.clientX - r.left) * (canvas.width / r.width);
+      const py = (e.clientY - r.top) * (canvas.height / r.height);
+      const hit = L.items.slice().reverse().find((it) => px >= it.x && px <= it.x + it.w && py >= it.y && py <= it.y + it.h);
+      if (!hit) return;
+      const p = ensurePlacement(wid, hit.id, hit.kind);
+      setScale(p, data.attachments[hit.id], p.scale * (e.deltaY < 0 ? 1.08 : 0.92));
+      recordPlacement(wid, hit.id);
+      drawCard(wid);
+    }, { passive: false });
+    return card;
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function buildScales(card, wid) {
+    const box = card.querySelector(".scales");
+    box.innerHTML = "";
+    const sel = selected[wid] || {};
+    for (const [kind, id] of Object.entries(sel)) {
+      if (!id) continue;
+      const a = data.attachments[id]; if (!a) continue;
+      const p = ensurePlacement(wid, id, kind);
+      const lab = document.createElement("label");
+      lab.textContent = (kind + " " + id).slice(0, 30);
+      const rng = document.createElement("input");
+      rng.type = "range"; rng.min = "0.15"; rng.max = "2.5"; rng.step = "0.01";
+      rng.value = String(p.scale || a.scale);
+      const out = document.createElement("span"); out.textContent = (p.scale || a.scale).toFixed(2);
+      rng.oninput = () => {
+        const q = ensurePlacement(wid, id, kind);
+        setScale(q, a, Number(rng.value)); out.textContent = q.scale.toFixed(2);
+        recordPlacement(wid, id);
+        drawCard(wid);
+      };
+      const reset = document.createElement("button");
+      reset.textContent = "×"; reset.title = "Reset posicion/escala de este attachment";
+      reset.onclick = () => {
+        const w = data.weapons[wid];
+        if (!w.placements) w.placements = {};
+        const base = BASE_W[wid] && BASE_W[wid].placements && BASE_W[wid].placements[id];
+        if (base) w.placements[id] = Object.assign({}, base); else delete w.placements[id];
+        if (edits.placements[wid]) {
+          delete edits.placements[wid][id];
+          if (!Object.keys(edits.placements[wid]).length) delete edits.placements[wid];
+          saveEdits();
+        }
+        drawCard(wid);
+      };
+      lab.append(rng, out, reset);
+      box.append(lab);
+      const pos = document.createElement("span");
+      pos.className = "hint";
+      pos.textContent = `x ${Math.round(p.x)} · y ${Math.round(p.y)} · ${p.size[0]}×${p.size[1]} px`;
+      box.append(pos);
+    }
+  }
+
+  async function drawCard(wid) {
+    const card = cards.get(wid); if (!card) return;
+    const sel = attsOf(wid);
+    for (const [kind, id] of Object.entries(sel)) { if (id) ensurePlacement(wid, id, kind); }
+    const canvas = card.querySelector("canvas");
+    const L = await R.draw(canvas, data, wid, attsOf(wid), { base: BASE, bg: "#30333b" });
+    card._layout = L;
+    buildScales(card, wid);
+  }
+
+  function apply(wid) {
+    const w = data.weapons[wid];
+    recordSegura(wid);
+    const card = cards.get(wid);
+    if (card) {
+      card.className = "card " + (w.segura ? "safe" : "unsafe");
+      const badge = card.querySelector(".badge");
+      if (badge) {
+        badge.className = "badge " + (w.segura ? "safe" : "unsafe");
+        badge.textContent = w.segura ? "SEGURA" : "NO SEGURA";
+      }
+      const mot = card.querySelector(".motivo");
+      if (mot) mot.textContent = w.segura ? "" : (w.motivo || "");
+    }
+    // Reordena/oculta sin reconstruir las tarjetas (evita saltos y clics perdidos).
+    const ids = orderedIds();
+    for (const [id, el] of [...cards]) {
+      if (!ids.includes(id)) { el.remove(); cards.delete(id); }
+    }
+    empty.style.display = ids.length ? "none" : "block";
+    for (const id of ids) {
+      const c = cards.get(id);
+      if (c) grid.append(c);
+    }
+    refreshCounts();
+  }
+
+  function renderList() {
+    const ids = orderedIds();
+    for (const [id, el] of cards) { if (!ids.includes(id)) { el.remove(); cards.delete(id); } }
+    grid.innerHTML = "";
+    cards.clear();
+    empty.style.display = ids.length ? "none" : "block";
+    for (const wid of ids) {
+      const c = buildCard(wid);
+      cards.set(wid, c);
+      grid.append(c);
+      drawCard(wid);
+    }
+  }
+
+  document.getElementById("btnSave").onclick = () => {
+    const data2 = Object.assign({}, data, { updated: new Date().toISOString().slice(0, 19) });
+    const txt = JSON.stringify(data2, null, 1);
+    const blob = new Blob([txt], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "weapons.json";
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  [fState, fFam, fSearch].forEach((el) => el.addEventListener("input", renderList));
+  document.getElementById("btnClear").onclick = () => {
+    if (!confirm("Borrar marcas y ajustes guardados en este navegador?")) return;
+    try { localStorage.removeItem(LS_KEY); LS_OLD.forEach((k) => localStorage.removeItem(k)); } catch (err) {}
+    location.reload();
+  };
+
+  refreshCounts();
+  renderList();
+})();
+</script>
+</body>
+</html>

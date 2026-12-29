@@ -2956,7 +2956,7 @@
     if (bestGk && bestGk.me && P.gk) award(T("Yashin Trophy"), "1f9e4");
     if (P.gk && cleanSheets >= 13) award(T("Golden Glove"), "1f9e4", league.name);
     if (rating >= 7.8) award(T("Team of the Season"), "1f4dc", league.name);
-    if (rating >= 7.6 && goals >= 3 && rnd() < 0.04) award(T("Puskás Award"), "1f3af");
+    if (rating >= 7.6 && goals >= 3 && rnd() < 0.04) award(T("Puskás Award"), "26bd");
     const ballon = rankNo === 1;
     const awardTable = ranking.slice(0, 6).map((r) => ({
       name: r.name,
@@ -4406,27 +4406,6 @@ tap("fbCountryLeague", () => {
     sList.scrollTop = 0;
   }
 
-  function aboutCard() {
-    card({
-      iconSrc: E("1f4d6"),
-      title: T("How the football life works"),
-      lead:
-        T("You start in your high school team at 10 or older.") +
-        "<br><br>" +
-        T("Every year you pick a training focus, play a key match moment, live through events and get a season review. Nothing advances without you.") +
-        "<br><br>" +
-        T("At 15, if your skill is 85% or your potential is extraordinary, the scouts come. You can sign for an academy or wait for a bigger club.") +
-        "<br><br>" +
-        T("From 17 to 20 you can earn a first-team contract. Then come transfers, loans, cups, continental nights, the national team and the Ballon d'Or."),
-      rows: [
-        [T("Entry"), T("Occupation → Special Careers → Football Career")],
-        [T("Trophies"), T("Kept forever in your cabinet")],
-        [T("Rule"), T("One season per year of age")],
-      ],
-      ok: () => openFutbol(),
-    });
-  }
-
   // ------------------------------------------------------------------ start
   function schoolClub() {
     const home = leagueForCountry(state.country) || LEAGUES[0];
@@ -4905,10 +4884,8 @@ tap("fbCountryLeague", () => {
     openScreen(T("Pro Athlete"), () => typeof openSpecialCareers === "function" && openSpecialCareers());
     sList.innerHTML =
       section(T("Pro Athlete")) +
-      row("faFootball", ICON, T("Football Career"), T("Play football from youth leagues to the professional top"), state.age < 10) +
-      row("faAbout", E("1f4d6"), T("How football works"), T("Training, scouts, contracts, cups and the Ballon d'Or"));
+      row("faFootball", ICON, T("Football Career"), T("Play football from youth leagues to the professional top"), state.age < 10);
     tap("faFootball", () => openFutbol());
-    tap("faAbout", () => aboutCard());
     sList.scrollTop = 0;
   }
 

@@ -1613,12 +1613,25 @@
           nameSpammy(t) && (c = Math.min(c, 0.03));
         const d = (state.emailClaims ||= {}),
           u = `${a}:${t}`,
-          h = d[u];
-        if (h && h.t) return !0;
-        if (h && h.y === o) return !1;
-        const p = h ? h.p : 0,
+          h = d[u],
+          tries = (state.emailTries ||= {}),
+          tk = `${a}:${t}`,
+          exclusive = celebOf(t) || ["admin", "google", "gmail", "youtube", "support"].includes(t);
+        // [gmail] After 3 failed attempts, any Gmail is yours unless it is very exclusive.
+        if (a === "gmail.com" && !exclusive && (tries[tk] || 0) >= 3) {
+          d[u] = { y: o, p: 0, t: !1 };
+          return !1;
+        }
+        if (exclusive) {
+          d[u] = { y: o, p: 1, t: !0 };
+          return !0;
+        }
+        // Same-year retries count as new attempts (the 3-attempt Gmail rule above).
+        const p = h && h.y !== o ? h.p : 0,
           m = chance(p >= 1 ? 1 : Math.max(0, (c - p) / (1 - p)));
-        return (d[u] = { y: o, p: c, t: m }), m;
+        if (a === "gmail.com" && m) tries[tk] = (tries[tk] || 0) + 1;
+        d[u] = { y: o, p: c, t: m };
+        return m;
       }
       function newEmailCard(e) {
         if (state.age < 13) return notice("Too young", "You must be at least 13 to create an email address.", null, !0);

@@ -471,7 +471,7 @@ que el usuario diga "es mio" no cuenta.
         "Audits & Investigations",
         openInv() ? `${openInv()} active case${openInv() === 1 ? "" : "s"} moving through the stages` : "No active investigations",
       ) +
-      row(`data-fl="m:prev"`, "emoji/1f4c1.png", "Previous Cases", "Old payments and cold cases investigators can reopen");
+      row(`data-fl="m:prev"`, "emoji/1f4cb.png", "Previous Cases", "Old payments and cold cases investigators can reopen");
     openScreen("MONEY LAUNDERING", () => (typeof openCrime === "function" ? openCrime() : screen.classList.remove("open")), h);
     sList.querySelectorAll("[data-fl]").forEach((el) => {
       el.onclick = () => {
@@ -858,7 +858,7 @@ que el usuario diga "es mio" no cuenta.
       h += `<div class="sec">Recent outcomes</div>`;
       for (const inv of closed) {
         const txt = inv.outcome === "settled" ? `Settled for ${usdf(inv.fine || 0)}` : inv.outcome === "dismissed" ? "Dismissed in court" : "Convicted";
-        h += `<div class="row dis"><img src="emoji/1f4c1.png" alt=""><div class="t"><b>${esc(inv.frontName)} · ${usdf(inv.amount)}</b><span>${txt}</span></div></div>`;
+        h += `<div class="row dis"><img src="emoji/1f4cb.png" alt=""><div class="t"><b>${esc(inv.frontName)} · ${usdf(inv.amount)}</b><span>${txt}</span></div></div>`;
       }
     }
     openScreen("AUDITS & INVESTIGATIONS", openLaunder, h);
@@ -1338,7 +1338,7 @@ que el usuario diga "es mio" no cuenta.
   function openPrevious() {
     const l = S();
     let h = `<div class="sec">Previous Cases</div>`;
-    h += `<div class="row dis"><img src="emoji/1f4c1.png" alt=""><div class="t"><b>${openCases()} unexplained payment${openCases() === 1 ? "" : "s"}</b><span>Every dirty payment leaves a trail. Investigators can reopen old cases years later.</span></div></div>`;
+    h += `<div class="row dis"><img src="emoji/1f4cb.png" alt=""><div class="t"><b>${openCases()} unexplained payment${openCases() === 1 ? "" : "s"}</b><span>Every dirty payment leaves a trail. Investigators can reopen old cases years later.</span></div></div>`;
     const list = l.cases.slice(-30).reverse();
     if (!list.length) {
       h += `<div class="row dis"><img src="emoji/1f575-fe0f.png" alt=""><div class="t"><b>Nothing on file</b><span>No dirty payment has been recorded yet.</span></div></div>`;
@@ -1348,7 +1348,7 @@ que el usuario diga "es mio" no cuenta.
         const when = a <= 0 ? "this year" : a === 1 ? "1 year ago" : `${a} years ago`;
         if (c.closed) {
           const txt = c.outcome === "busted" ? "Closed · Criminally charged" : "Closed · No charge";
-          h += `<div class="row dis"><img src="emoji/1f4c1.png" alt=""><div class="t"><b>${esc(srcOf(c.tag).label)} · ${usdf(c.amount)}</b><span>${when} · ${txt}</span></div></div>`;
+          h += `<div class="row dis"><img src="emoji/1f4cb.png" alt=""><div class="t"><b>${esc(srcOf(c.tag).label)} · ${usdf(c.amount)}</b><span>${when} · ${txt}</span></div></div>`;
         } else {
           h += row(
             `data-fl="c:${c.id}"`,

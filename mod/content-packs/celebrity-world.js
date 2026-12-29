@@ -1276,7 +1276,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     manager: { n: "Talent manager", icon: "1f4bc", pay: 90000, desc: "Finds projects and negotiates deals" },
     social: { n: "Social media manager", icon: "1f4f1", pay: 40000, desc: "Runs accounts and posts" },
     crisis: { n: "Crisis consultant", icon: "1f6a8", pay: 70000, desc: "Cuts the damage when a story breaks" },
-    lawyer: { n: "Lawyer", icon: "2696", pay: 55000, desc: "Legal letters, corrections and privacy claims" },
+    lawyer: { n: "Lawyer", icon: "2696-fe0f", pay: 55000, desc: "Legal letters, corrections and privacy claims" },
     advisor: { n: "Media advisor", icon: "1f4ca", pay: 45000, desc: "Reads the room before you speak" },
   };
   const staffPay = (y) => Object.fromEntries(Object.keys(STAFF).map((k) => [k, eraMoney(STAFF[k].pay, y)]));
@@ -1520,15 +1520,15 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
 
   // ---------------------------------------------------------------- invitaciones
   const EVENT_TYPES = [
-    { id: "gala", n: "Charity gala", fame: 25, cost: 0, icon: "1f942", gain: { rep: 4, sent: 3, infl: 2 } },
+    { id: "gala", n: "Charity gala", fame: 25, cost: 0, icon: "1f37e", gain: { rep: 4, sent: 3, infl: 2 } },
     { id: "premiere", n: "Film premiere", fame: 30, cost: 0, icon: "1f3ac", gain: { media: 6, fame: 2 } },
     { id: "afterparty", n: "Award show afterparty", fame: 45, cost: 0, icon: "1f389", gain: { infl: 4, media: 5 } },
     { id: "fashion", n: "Fashion week party", fame: 35, cost: 0, icon: "1f457", gain: { infl: 3, media: 4 } },
     { id: "mansion", n: "Private mansion party", fame: 55, cost: 0, icon: "1f3e0", gain: { infl: 5, media: 4 } },
-    { id: "yacht", n: "Yacht gathering", fame: 60, cost: eraMoney(20000, 2026), icon: "1f6a2", gain: { infl: 4, rep: 2 } },
+    { id: "yacht", n: "Yacht gathering", fame: 60, cost: eraMoney(20000, 2026), icon: "1f6a4", gain: { infl: 4, rep: 2 } },
     { id: "launch", n: "Product launch", fame: 30, cost: 0, icon: "1f4e6", gain: { sponsor: 4, media: 3 } },
     { id: "label", n: "Music industry night", fame: 40, cost: 0, icon: "1f3b5", gain: { infl: 3, media: 3 } },
-    { id: "dinner", n: "Exclusive dinner", fame: 50, cost: 0, icon: "1f37d", gain: { infl: 3, rep: 3 } },
+    { id: "dinner", n: "Exclusive dinner", fame: 50, cost: 0, icon: "1f37d-fe0f", gain: { infl: 3, rep: 3 } },
   ];
   function rollInvites(y) {
     const p = P();
@@ -1693,28 +1693,44 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const top = s.news.slice(0, 4);
     const paps = p.paps.filter((e) => !e.done);
     const invs = p.invites.filter((i) => !i.done);
+    const totalFol = Object.values(p.followers).reduce((a, b) => a + b, 0);
+    const social = platformsNow(y).filter((x) => !["print", "broadcast"].includes(x.kind)).map((x) => x.n).join(" · ");
+    const U = window.FL_CAREER_UI;
+    const head = U
+      ? U.card({
+          iconHtml: ME,
+          kicker: "Public image",
+          title: esc(myName()),
+          meta: p.ind ? `${esc(p.prof)} · ${esc(IND_NAME[p.ind])}` : "Not in the industry yet",
+          bars: [["Fame", p.fame, "#f5a623"], ["Sentiment", p.sent, "#4da6ff"], ["Respect", p.rep, "#9b7bff"]],
+          lines: [
+            `${fmt(totalFol)} followers · ${social || "No social platforms in this era"}`,
+            `Fan loyalty ${Math.round(p.fan)} · Media attention ${Math.round(p.media)} · Sponsor confidence ${Math.round(p.sponsor)}`,
+          ],
+        })
+      : SEC("Public image") +
+        `<div class="row sm">${ME}<div class="t"><b>${esc(myName())}</b><span>${p.ind ? esc(p.prof) + " · " + esc(IND_NAME[p.ind]) : "Not in the industry yet"}</span></div></div>` +
+        `<div class="row sm"><div class="t"><b>Fame ${Math.round(p.fame)} · Sentiment ${Math.round(p.sent)} · Industry respect ${Math.round(p.rep)}</b><span>${fmt(totalFol)} followers · Fan loyalty ${Math.round(p.fan)} · Media attention ${Math.round(p.media)} · Sponsor confidence ${Math.round(p.sponsor)}</span></div></div>`;
     const html =
-      SEC("Public image") +
-      `<div class="row sm">${ME}<div class="t"><b>${esc(myName())}</b><span>${p.ind ? esc(p.prof) + " · " + esc(IND_NAME[p.ind]) : "Not in the industry yet"}</span></div></div>` +
-      `<div class="row sm"><img src="${ICON("1f31f")}"><div class="t"><b>Fame ${Math.round(p.fame)}</b><span>${p.fame > 80 ? "Household name" : p.fame > 55 ? "Well known" : p.fame > 30 ? "Recognisable" : p.fame > 10 ? "Local name" : "Nobody yet"}${p.ind ? " · " + esc(p.prof) : ""}</span></div></div>` +
-      `<div class="row sm"><div class="t"><b>Sentiment ${Math.round(p.sent)} · Industry respect ${Math.round(p.rep)}</b><span>Fan loyalty ${Math.round(p.fan)} · Media attention ${Math.round(p.media)} · Sponsor confidence ${Math.round(p.sponsor)}</span></div></div>` +
-      `<div class="row sm"><div class="t"><b>${fmt(Object.values(p.followers).reduce((a, b) => a + b, 0))} followers</b><span>${platformsNow(y).filter((x) => !["print", "broadcast"].includes(x.kind)).map((x) => x.n).join(" · ") || "No social platforms in this era"}</span></div></div>` +
-      (paps.length ? SEC("Paparazzi") + paps.map((e) => ROW("pp", e.id, "1f4f8", "You have been spotted " + (PAP_KINDS[e.k] || "in public"), "Decide how to handle it")).join("") : "") +
-      (invs.length ? SEC("Invitations") + invs.slice(0, 3).map((i) => ROW("iv", i.id, "1f48c", (EVENT_TYPES.find((e) => e.id === i.ev) || {}).n || "Event", (celeb(i.host) ? "Hosted by " + nameOf(celeb(i.host)) : "You are on the list"))).join("") : "") +
-      SEC("The industry") +
-      ROW("nav", "news", "1f4f0", "Entertainment news", `${s.news.length} stories archived · ${outletsNow(y).length} outlets publishing`) +
-      ROW("nav", "stars", "1f31f", "Celebrities", `${people().length} famous people · ${people().filter((c) => !c.retired).length} active`) +
-      ROW("nav", "real", "1f464", "Real stars (facts only)", `${realByYear(y).length} real people active in ${y} · no simulated stories`) +
-      ROW("nav", "rum", "1f5e3", "Rumours", `${Object.keys(s.rum).length} open or recent`) +
-      ROW("nav", "scandal", "1f525", "Controversies", `${tallyContro()} tracked, ${tallyContro("substantiated")} substantiated`) +
-      ROW("nav", "feud", "26a1", "Feuds and diss tracks", `${Object.keys(s.feud).length} rivalries`) +
-      ROW("nav", "awards", "1f3c6", "Awards and red carpet", `${s.awards.length} ceremonies recorded`) +
-      ROW("nav", "party", "1f389", "Parties and galas", `${invs.length} invitation${invs.length === 1 ? "" : "s"} waiting`) +
-      ROW("nav", "photos", "1f4f7", "Paparazzi and photo agencies", `${photoOffers().filter((o) => !o.done).length} offers · ${agenciesNow(y).length} agencies working`) +
+      head +
+      SEC("Front page") +
+      (top.length ? top.slice(0, 2).map((a) => ROW("nw", a.id, "1f4f0", esc(a.head), `${esc(outletOf(a.out).n)} · ${a.y} · ${CAT_NAME[a.cat] || a.cat}`)).join("") : EMPTY("No news yet", "Advance a year and the industry starts moving")) +
+      SEC("You") +
       (p.ind ? ROW("nav", "career", "1f4c8", "My career", `${esc(p.prof)} · fame ${Math.round(p.fame)}`) : ROW("nav", "career", "1f4c8", "Go into show business", "Music, film, sport, fashion, creators and more")) +
       ROW("nav", "pr", "1f4e3", "Press office", `${Object.keys(STAFF).filter((k) => p.staff[k]).length} staff hired · statements, apologies, lawyers`) +
-      SEC("Front page") +
-      (top.length ? top.map((a) => ROW("nw", a.id, "1f4f0", esc(a.head), `${esc(outletOf(a.out).n)} · ${a.y} · ${CAT_NAME[a.cat] || a.cat}`)).join("") : EMPTY("No news yet", "Advance a year and the industry starts moving"));
+      ROW("nav", "party", "1f389", "Parties and galas", `${invs.length} invitation${invs.length === 1 ? "" : "s"} waiting`) +
+      invs.slice(0, 3).map((i) => ROW("iv", i.id, "1f48c", (EVENT_TYPES.find((e) => e.id === i.ev) || {}).n || "Event", (celeb(i.host) ? "Hosted by " + nameOf(celeb(i.host)) : "You are on the list"))).join("") +
+      SEC("Drama") +
+      ROW("nav", "rum", "1f5e3-fe0f", "Rumours", `${Object.keys(s.rum).length} open or recent`) +
+      ROW("nav", "scandal", "1f525", "Controversies", `${tallyContro()} tracked, ${tallyContro("substantiated")} substantiated`) +
+      ROW("nav", "feud", "26a1", "Feuds and diss tracks", `${Object.keys(s.feud).length} rivalries`) +
+      ROW("nav", "photos", "1f4f7", "Paparazzi and photo agencies", `${photoOffers().filter((o) => !o.done).length} offers · ${agenciesNow(y).length} agencies working`) +
+      paps.map((e) => ROW("pp", e.id, "1f4f8", "You have been spotted " + (PAP_KINDS[e.k] || "in public"), "Decide how to handle it")).join("") +
+      SEC("Industry") +
+      ROW("nav", "news", "1f4f0", "Entertainment news", `${s.news.length} stories archived · ${outletsNow(y).length} outlets publishing`) +
+      ROW("nav", "stars", "1f31f", "Celebrities", `${people().length} famous people · ${people().filter((c) => !c.retired).length} active`) +
+      ROW("nav", "real", "1f464", "Real stars", `${realByYear(y).length} real people active in ${y}`) +
+      ROW("nav", "awards", "1f3c6", "Awards and red carpet", `${s.awards.length} ceremonies recorded`);
     show("CELEBRITY WORLD", () => screen.classList.remove("open"), html);
     paintMe();
     bind("[data-nav]", (d) => nav(d.nav));
@@ -1752,7 +1768,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
         ? list.map((a) => ROW("nw", a.id, "1f4f0", esc(a.head), `${esc(outletOf(a.out).n)} · ${a.y} · ${CAT_NAME[a.cat] || a.cat}${a.st !== "reported" ? " · " + (STATUS_NAME[a.st] || a.st) : ""}`)).join("")
         : EMPTY("Nothing filed yet", "This category is empty for now")) +
       SEC("Browse") +
-      ROW("ncat", "all", "1f5c2", "Everything", `${s.news.length} stories in the archive`) +
+      ROW("ncat", "all", "1f4cb", "Everything", `${s.news.length} stories in the archive`) +
       cats.map((c) => ROW("ncat", c[0], "1f4f0", c[1], `${s.news.filter((a) => a.cat === c[0]).length} stories`)).join("") +
       SEC("Outlets") +
       outletsNow(y).slice(-8).map((o) => `<div class="row sm"><div class="t"><b>${esc(o.n)}</b><span>${o.c} · since ${o.since} · reputation ${o.rep} · ${o.tone}</span></div></div>`).join("");
@@ -1788,7 +1804,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       list.map((c) => ROW("cs", c.id, "1f31f", `${esc(nameOf(c))}${c.retired ? " <em>(retired)</em>" : ""}`, `${esc(c.prof)} · ${ageOf(c)} · ${esc(c.nat)} · fame ${fameOf(c)}${c.rel && c.rel.st !== "single" ? " · " + esc(relText(c)) : ""}`)).join("") +
       SEC("By industry") +
       INDS.filter((i) => i.since <= y).map((i) => ROW("cind", i.id, i.icon, i.n, `${people().filter((c) => c.ind === i.id).length} names`)).join("") +
-      (ind ? ROW("cind", "all", "1f30d", "Everyone", `${people().length} famous people`) : "");
+      (ind ? ROW("cind", "all", "1f30e", "Everyone", `${people().length} famous people`) : "");
     show("CELEBRITIES", open, html);
     bind("[data-cs]", (d) => starScreen(d.cs));
     bind("[data-cind]", (d) => (d.cind === "all" ? starsScreen() : starsScreen(d.cind)));
@@ -1822,7 +1838,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       (c.mediaH.length ? SEC("Press history") + c.mediaH.slice(0, 5).map((aid) => { const a = article(aid); return a ? ROW("nw", a.id, "1f4f0", esc(a.head), `${esc(outletOf(a.out).n)} · ${a.y}`) : ""; }).join("") : "") +
       SEC("Approach") +
       ROW("sa", "photo", "1f4f8", "Ask for a photo", c.fame > 70 ? "Their security decides" : "Worth a try") +
-      ROW("sa", "talk", "1f5e8", "Introduce yourself", "A short conversation") +
+      ROW("sa", "talk", "1f4ac", "Introduce yourself", "A short conversation") +
       ROW("sa", "business", "1f4bc", "Propose a business deal", "Needs some standing") +
       ROW("sa", "endorse", "1f4b0", "Ask them to front your brand", "For established players only") +
       ROW("sa", "invite", "1f48c", "Invite them to your event", "Fame and contacts help");
@@ -1855,7 +1871,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const html =
       SEC("Rumour mill") +
       (list.length
-        ? list.map((r) => ROW("rm", r.id, "1f5e3", esc(r.txt), `${esc(outletOf(r.out).n)} · since ${r.y} · ${esc(RUMOUR_OUT_NAME[r.st] || r.st)}`)).join("")
+        ? list.map((r) => ROW("rm", r.id, "1f5e3-fe0f", esc(r.txt), `${esc(outletOf(r.out).n)} · since ${r.y} · ${esc(RUMOUR_OUT_NAME[r.st] || r.st)}`)).join("")
         : EMPTY("Quiet week", "Rumours start when people are seen together")) +
       SEC("Open questions") +
       list.filter((r) => r.st === "unverified" || r.st === "ongoing").slice(0, 5).map((r) => `<div class="row sm"><div class="t"><b>${esc(r.txt)}</b><span>Nobody has confirmed this. It may never be confirmed.</span></div></div>`).join("");
@@ -1890,9 +1906,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       SEC("Industry controversies") +
       (list.length
         ? list.map((k) => ROW("kn", k.id, "1f525", `${esc(nameOf(celeb(k.who)) || "A public figure")}: ${esc(cap(k.kind))}`, `${esc(STATUS_NAME[k.st] || k.st)} · ${k.y} · credibility ${k.cred}`)).join("")
-        : EMPTY("No open stories", "")) +
-      SEC("How to read this") +
-      `<div class="row sm"><div class="t"><b>An allegation is not a fact</b><span>Statuses move from unverified to allegation, investigating, substantiated or debunked. The game never treats a rumour as proof.</span></div></div>`;
+        : EMPTY("No open stories", ""));
     show("CONTROVERSIES", open, html);
     bind("[data-kn]", (d) => controDetail(d.kn));
   }
@@ -1906,7 +1920,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       `<div class="row sm"><div class="t"><b>Consequences so far</b><span>${k.dmg ? "Reputation and partnerships took a measurable hit." : k.st === "debunked" ? "The claim collapsed and the figure regained some ground." : "Nothing confirmed yet. Sponsors are watching."}</span></div></div>` +
       (k.brands.length ? `<div class="row sm"><div class="t"><b>Partnerships ended</b><span>${esc(k.brands.join(", "))}</span></div></div>` : "") +
       (k.apol.length ? `<div class="row sm"><div class="t"><b>Public apologies</b><span>${k.apol.join(", ")}</span></div></div>` : "") +
-      (k.who === "you" ? SEC("Respond") + ROW("ka", "apologise", "1f64f", "Apologise publicly", "Specific apologies work better than broad ones") + ROW("ka", "deny", "1f6ab", "Deny the story", "Risky if the story is true") + ROW("ka", "correct", "1f4dd", "Ask for a correction", "A lawyer helps") + ROW("ka", "legal", "2696", "Take legal action", "Costs money, may work") : "") +
+      (k.who === "you" ? SEC("Respond") + ROW("ka", "apologise", "1f64f", "Apologise publicly", "Specific apologies work better than broad ones") + ROW("ka", "deny", "1f6ab", "Deny the story", "Risky if the story is true") + ROW("ka", "correct", "1f4dd", "Ask for a correction", "A lawyer helps") + ROW("ka", "legal", "2696-fe0f", "Take legal action", "Costs money, may work") : "") +
       (c ? SEC("Their side") + ROW("cw", c.id, "1f31f", esc(nameOf(c)), "Open their profile") : "");
     show("STORY FILE", controScreen, html);
     bind("[data-ka]", (d) => {
@@ -1992,9 +2006,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       ROW("pa", "interview", "1f3a4", "Schedule an interview", "Attention, with risk") +
       ROW("pa", "charity", "1f49d", "Charity appearance", "Slow, real reputation work") +
       ROW("pa", "laylow", "1f319", "Reduce media appearances", "Fewer cameras for a year") +
-      ROW("pa", "legal", "2696", "Legal action over privacy", "Costs money") +
-      SEC("How recovery works") +
-      `<div class="row sm"><div class="t"><b>No quick fix</b><span>Reputation comes back through consistent behaviour, real accountability, good work and time. One apology never guarantees it.</span></div></div>` +
+      ROW("pa", "legal", "2696-fe0f", "Legal action over privacy", "Costs money") +
       (p.hist.length ? SEC("Recent moves") + p.hist.slice(0, 5).map((h) => `<div class="row sm"><div class="t"><b>${h.y}</b><span>${esc(h.t)}</span></div></div>`).join("") : "");
     show("PRESS OFFICE", open, html);
     bind("[data-ph]", (d) => {
@@ -2044,11 +2056,11 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const html =
       `<div class="row sm"><img src="${ICON(ev.icon)}"><div class="t"><b>${esc(ev.n)}</b><span>${inv.y}${h ? " · hosted by " + esc(nameOf(h)) : ""}</span></div></div>` +
       `<div class="row sm"><div class="t"><b>What you get</b><span>${Object.keys(ev.gain).map((k) => k + " +" + ev.gain[k]).join(" · ")}</span></div></div>` +
-      (ev.cost ? `<div class="row sm"><div class="t"><b>Cost ${money(ev.cost)}</b><span>Dress code enforced by the host, not the game.</span></div></div>` : "") +
+      (ev.cost ?       `<div class="row sm"><div class="t"><b>Cost ${money(ev.cost)}</b></div></div>` : "") +
       (h ? SEC("Host") + ROW("cw", h.id, "1f31f", esc(nameOf(h)), `${esc(h.prof)} · fame ${fameOf(h)}`) : "") +
       SEC("Decide") +
       ROW("ia", "go", "2705", "Attend", "You will be seen") +
-      ROW("ia", "skip", "274c", "Stay home", "No one will notice, probably");
+      ROW("ia", "skip", "26a0-fe0f", "Stay home", "No one will notice, probably");
     show(ev.n.toUpperCase(), partyScreen, html);
     bind("[data-ia]", (d) => {
       if (d.ia === "go") {
@@ -2076,7 +2088,6 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
           `<div class="row sm"><div class="t"><b>Fame by region</b><span>${REGIONS.map(([r, n]) => n.split(" ")[0] + " " + Math.round(p.reg[r] || 0)).join(" · ")}</span></div></div>` +
           `<div class="row sm"><div class="t"><b>Followers</b><span>${Object.keys(p.followers).map((k) => PLATFORM_NAME[k] + " " + fmt(p.followers[k])).join(" · ") || "No accounts yet"}</span></div></div>`
         : SEC("Get in") +
-          `<div class="row sm"><div class="t"><b>You are not famous yet</b><span>Pick a field. Fame starts small and takes years.</span></div></div>` +
           INDS.filter((i) => i.since <= y).map((i) => ROW("cj", i.id, i.icon, i.n, i.profs.slice(0, 3).join(" · "))).join("")) +
       (p.ind
         ? SEC("Work") +
@@ -2168,7 +2179,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
       ROW("pp2", "ignore", "1f6b6", "Walk past", "They publish anyway") +
       ROW("pp2", "privacy", "1f512", "Ask for privacy", "Calm and firm") +
       ROW("pp2", "statement", "1f4e3", "Let your team handle it", "Needs a publicist to work well") +
-      ROW("pp2", "legal", "2696", "Legal action", "Costs money, may remove the photos");
+      ROW("pp2", "legal", "2696-fe0f", "Legal action", "Costs money, may remove the photos");
     show("PAPARAZZI", open, html);
     bind("[data-pp2]", (d) => {
       const r = papAction(id, d.pp2 === "legal" ? "legal" : d.pp2);
@@ -2347,7 +2358,6 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const shown = list.slice(0, 80);
     const html =
       SEC(ind ? IND_NAME[ind] + " — real people" : "Real people in " + y) +
-      `<div class="row sm"><div class="t"><b>Facts only</b><span>These profiles are real and stay out of the simulation. No scandals, romances, rumours or invented awards are attached to them.</span></div></div>` +
       (shown.length
         ? shown.map((r) => ROW("rc", r.rid, "1f464", esc(realLabel(r)), `${esc(r.prof)} · ${esc(r.nat)} · ${esc(r.known)}`)).join("")
         : EMPTY("Nobody listed for this year", "Real profiles cover the years they were active")) +
@@ -2363,8 +2373,7 @@ Copyright (c) 2026 LordCrazyerOfLife - NaBlooLife. Todos los derechos reservados
     const html =
       `<div class="row sm"><img src="${ICON("1f464")}"><div class="t"><b>${esc(r.n)}</b><span>${esc(r.prof)} · ${esc(r.nat)} · ${esc(IND_NAME[r.ind])}</span></div></div>` +
       `<div class="row sm"><div class="t"><b>Born ${r.by}${r.dy ? " · died " + r.dy : ""}</b><span>${REGION_NAME[r.reg] || r.reg}</span></div></div>` +
-      `<div class="row sm"><div class="t"><b>Known for</b><span>${esc(r.known)}</span></div></div>` +
-      `<div class="row sm"><div class="t"><b>Factual profile</b><span>This is a real person. The game keeps them out of the simulated industry: no stories, relationships or controversies are generated about them.</span></div></div>`;
+      `<div class="row sm"><div class="t"><b>Known for</b><span>${esc(r.known)}</span></div></div>`;
     show(r.n.toUpperCase(), () => realScreen(r.ind), html);
   }
 

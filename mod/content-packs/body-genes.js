@@ -274,7 +274,7 @@
 
     if (kind === "tall")
       return card({
-        iconSrc: "stat-emoji/face-smile.png",
+        iconSrc: "stat-stat-emoji/face-smile.png",
         title: "You play basketball, right?",
         lead: `A stranger stops you in the street: "You're huge, do you play basketball?" You're ${cur.h} cm tall. What do you say?`,
         choices: [

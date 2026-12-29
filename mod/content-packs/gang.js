@@ -801,6 +801,13 @@ que el usuario diga "es mio" no cuenta.
         }
       }, 0),
     );
+    window.FL_JOBLINE = window.FL_JOBLINE || [];
+    window.FL_JOBLINE.push(function () {
+      try {
+        if (state.gangLife && state.gangLife.member) return ["special/gangbang.png", "Gang member"];
+      } catch {}
+      return null;
+    });
     window.FL_GANG = { open: openGang, state: () => state.gangLife, tick: yearTick };
     // API para gangwars.js / arms-events.js (comparten el estado, las tarjetas y las acciones de esta carrera)
     window.FL_GANG_API = { G, fx, card, busted, openGang, GANGS, ACTIONS, EVENTS, RANKS, ROLES, E, rnd, ri, pick, clampN, money, price, row, gunPower, carried, fullName, CAREER, ICON, MAX_ACTS, fxGun: () => (screenShake(), setBloodScreen(), playSound("augh")) };
@@ -812,7 +819,7 @@ que el usuario diga "es mio" no cuenta.
       el.src = src;
       document.head.append(el);
     };
-    if (!window.FL_ARMS) load("arms.js?v=17");
+    if (!window.FL_ARMS) load("arms.js?v=22");
     // Overhaul: gangwars.js and arms-events.js are their own Content Packs ("Gang Wars", "Arms Events"),
     // so they can be switched on and off. The shooter minigame and Go Live are not part of this build.
   }

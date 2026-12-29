@@ -438,6 +438,14 @@
           "ae",
         ],
         ROY_RANKS = {
+          knight: {
+            m: "Knight",
+            f: "Dame",
+            pay: 5e4,
+            fame: 45,
+            ico: "royal/crest.png",
+            crown: ["headwear100003", "headwear100103"],
+          },
           baron: {
             m: "Baron",
             f: "Baroness",
